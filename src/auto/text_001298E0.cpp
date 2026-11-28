@@ -161,27 +161,3 @@ int func_001298E0(int param_1, int param_2, uint param_3, uint param_4, undefine
   func_001293C0(*(undefined4 *)(iVar4 + 4),param_5,param_2,param_4);
   return iVar4;
 }
-
-void func_00129C50(undefined4 param_1)
-{
-  int func_00116A90(...);
-  undefined4 *puVar1;
-  
-  puVar1 = (undefined4 *)func_00116A90(0x18,1,1);
-  *puVar1 = param_1;
-  return;
-}
-
-void func_00129C70(int param_1, uint param_2, undefined4 param_3)
-{
-  *(undefined4 *)(param_1 + 8 + param_2 * 4) = param_3;
-  if (*(uint *)(param_1 + 4) <= param_2) {
-    *(uint *)(param_1 + 4) = param_2 + 1;
-  }
-  return;
-}
-
-void func_00129C90(void) {
-    int func_00116FB0(...);
-    func_00116FB0();
-}
