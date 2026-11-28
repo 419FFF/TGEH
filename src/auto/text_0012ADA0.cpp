@@ -1,6 +1,8 @@
 /* 15 functions from 0x0012ADA0 to 0x0012BD3A, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+extern "C" void *memcpy(void *, const void *, unsigned int);
+#pragma intrinsic(memcpy)
 struct AnimData12AE40 { char bits, flags; short pad2; int pad4; float *scale; short *rotation; void *size; void *position; void *rotationIndex; void *sizeIndex; void *positionIndex; };
 
 struct Chan12BB70 {
