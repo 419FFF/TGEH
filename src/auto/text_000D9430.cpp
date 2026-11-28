@@ -2,6 +2,7 @@
 #include "common.h"
 struct D9FB0_Obj { char pad0[2]; char flag; char pad3; float f4; char pad8[0x28]; float f30, f34, f38; };
 __declspec(align(16)) struct D9FB0_Mat { float f[16]; };
+struct E570_Ent { int a; int b; float f[6]; };
 struct D9FB0_Ent { int d; D9FB0_Obj *obj; float vx, vy, vz; int a, b, c; };
 
 void func_000D9430(void) { volatile int x[66]; x[0] = 0; x[1] = 0; }
@@ -10,6 +11,48 @@ void __cdecl _func_000D9B60(void) { extern int _D_0031E508; extern float _D_0030
 
 void __cdecl _func_000D9BF0(int p) { extern int _D_0031E514; extern char _D_001DB33C; extern int __cdecl _func_001031C0(int,void*,int); extern void __cdecl _func_00103990(int); extern void __cdecl _func_00110060(int,void*); extern void __cdecl _func_0007F4C0(int,void*); extern void __cdecl _func_00063F60(int,int,int); unsigned char local[64]; int x=_func_001031C0(*(int *)(_D_0031E514+0x10),&_D_001DB33C,0); _func_00103990(x); _func_00110060(p,local+8); _func_0007F4C0(0x43960000,local+0x40); _func_00063F60(0,0x40a00000,0x3f800000); }
 
+#pragma optimize("s", on)
+void __cdecl _func_000D9C50(void)
+{
+  extern int _D_0031E514, _D_0031B860;
+  extern char _D_0031B870;
+  extern int _D_0031E570[10][8];
+  int g = _D_0031E514;
+  int (*A)[8] = _D_0031E570;
+  A[0][0] = *(int *)(g + 0x404);
+  A[0][2] = 0; A[0][3] = 0xc3480000; A[0][4] = 0; A[0][5] = 0x3dcccccd; A[0][6] = 0x3dcccccd; A[0][7] = 0x3d4ccccd;
+  A[0][1] = g + 0x410;
+  A[1][0] = *(int *)(g + 0x4b4);
+  A[1][2] = 0xc3c80000; A[1][3] = 0x43c80000; A[1][4] = 0xc4480000; A[1][5] = 0x3d23d70a; A[1][6] = 0; A[1][7] = 0x3d8f5c29;
+  A[1][1] = g + 0x4c0;
+  A[2][0] = *(int *)(g + 0x544);
+  A[2][2] = 0x43c80000; A[2][3] = 0x44160000; A[2][4] = 0x44480000; A[2][5] = 0x3ca3d70a; A[2][6] = 0; A[2][7] = 0x3dcccccd;
+  A[2][1] = g + 0x550;
+  A[3][0] = *(int *)(g + 0x134);
+  A[3][1] = g + 0x140;
+  A[3][2] = 0x43c80000; A[3][3] = 0x43c80000; A[3][4] = 0x43960000; A[3][5] = 0x3ca3d70a; A[3][6] = 0x3d23d70a; A[3][7] = 0x3d23d70a;
+  A[4][0] = *(int *)(g + 0x1c4);
+  A[4][1] = g + 0x1d0;
+  A[4][2] = 0xc3c80000; A[4][3] = 0x44480000; A[4][4] = 0x43c80000; A[4][5] = 0xbd23d70a; A[4][6] = 0xbd4ccccd; A[4][7] = 0x3d23d70a;
+  A[5][0] = *(int *)(g + 0x254);
+  A[5][1] = g + 0x260;
+  A[5][2] = 0x43960000; A[5][3] = 0xc3480000; A[5][4] = 0xc3fa0000; A[5][5] = 0xbd75c28f; A[5][6] = 0xbcf5c28f; A[5][7] = 0x3d23d70a;
+  A[6][0] = *(int *)(g + 0x2e4);
+  A[6][1] = g + 0x2f0;
+  A[6][2] = 0x43480000; A[6][3] = 0x44160000; A[6][4] = 0x43960000; A[6][5] = 0x3cf5c28f; A[6][6] = 0xbda3d70a; A[6][7] = 0x3d4ccccd;
+  A[7][0] = *(int *)(g + 0x374);
+  A[7][1] = g + 0x380;
+  A[7][2] = 0xc4160000; A[7][3] = 0x43480000; A[7][4] = 0x43480000; A[7][5] = 0xbd23d70a; A[7][6] = 0x3cf5c28f; A[7][7] = 0x3d4ccccd;
+  A[8][0] = *(int *)(g + 0xa4);
+  A[8][1] = g + 0xb0;
+  A[8][2] = 0; A[8][3] = 0x44bb8000; A[8][4] = 0x43480000; A[8][5] = 0; A[8][6] = 0x3d4ccccd; A[8][7] = 0x3e4ccccd;
+  A[9][0] = _D_0031B860;
+  A[9][1] = (int)&_D_0031B870;
+  A[9][2] = 0; A[9][3] = 0x44bb8000; A[9][4] = 0x43480000; A[9][5] = 0; A[9][6] = 0x3d4ccccd; A[9][7] = 0x3e4ccccd;
+  *(char *)(g + 3) = 1;
+  *(int *)(g + 4) = 0;
+}
+#pragma optimize("", on)
 void func_000D9FB0(void)
 {
   extern D9FB0_Obj *D_0031E514;
