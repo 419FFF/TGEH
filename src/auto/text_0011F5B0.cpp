@@ -2,6 +2,7 @@
 #include "common.h"
 struct V3f { int x, y, z; };
 #include "ghidra.h"
+struct Slot80 { int ent; float w; unsigned pri; };
 
 float _func_0011F5B0(unsigned int *t, unsigned int n, unsigned int a, unsigned int b)
 {
