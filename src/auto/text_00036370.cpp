@@ -1,6 +1,16 @@
 /* 9 functions from 0x00036370 to 0x00037216, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
+#include <string.h>
+extern int _D_00313A68,_D_00307D08,_D_001E3A90,_D_003080FC,_D_00313B54;
+extern unsigned int _D_001E4618;
+extern float _D_001D27B8,_D_001E461C,_D_001D39B4,_D_001D3B18,_D_002EE848,_D_001D3E00,_D_001D2B64,_D_002EE850,_D_001D3F90,_D_001D290C,_D_001D3B2C;
+extern char _D_002EDDE8,_D_001D3FC4;
+float _func_000A2310(...);
+int _func_0012E6D0(...),_func_0012ECA0(...),_func_0012E590(...),_func_000A2370(...),_func_000A22B0(...),_func_0002E300(...),_func_0006D7A0(...);
+char _func_00011D20(...);
+
 
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
