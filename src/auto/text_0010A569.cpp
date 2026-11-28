@@ -13,7 +13,15 @@ extern "C" int (__stdcall *__imp__IoDeleteSymbolicLink)(void *);
 extern "C" int (__stdcall *__imp__IoCreateSymbolicLink)(void *, void *);
 extern "C" void *memset(void *, int, unsigned int);
 extern "C" int memcmp(const void *, const void *, unsigned int);
-#pragma optimize("s", on)
+extern "C" int (__stdcall *__imp__NtCreateFile)(void *, unsigned int, void *, void *, void *, unsigned int, unsigned int, unsigned int, unsigned int);
+extern "C" int (__stdcall *__imp__NtClose)(void *);
+extern "C" void (__stdcall *__imp__RtlInitAnsiString)(void *, char *);
+extern "C" void (__stdcall *__imp__KeQuerySystemTime)(void *);
+extern "C" int (__stdcall *__imp__NtSetInformationFile)(void *, void *, void *, unsigned int, unsigned int);
+extern "C" int (__stdcall *__imp__NtQueryInformationFile)(void *, void *, void *, unsigned int, unsigned int);
+extern "C" int (__stdcall *__imp__NtWriteFile)(void *, void *, void *, void *, void *, void *, unsigned int, void *);
+struct XOBA_0010ADBC { void *root; void *name; unsigned int attr; };
+#pragma optimize("sy", on)
 int __stdcall func_0010A569(char *name, int tid, int id, int unused)
 {
   extern char D_001DED64[];
@@ -27,14 +35,14 @@ int __stdcall func_0010A569(char *name, int tid, int id, int unused)
   void __stdcall XcSHAInit(void *);
   void __stdcall XcSHAUpdate(void *, void *, unsigned int);
   void __stdcall XcSHAFinal(void *, void *);
-  unsigned int size;
-  int ov[5];
-  unsigned int digest[5];
-  struct { unsigned int count; unsigned int ids[16]; } blk;
-  int hdr[34];
-  char sha[116];
-  char path[260];
   int info[0x1ec / 4];
+  char path[260];
+  char sha[116];
+  int hdr[34];
+  struct { unsigned int count; unsigned int ids[16]; } blk;
+  unsigned int digest[5];
+  int ov[5];
+  unsigned int size;
   unsigned int n;
   int h = -1;
   int result;
@@ -52,7 +60,7 @@ int __stdcall func_0010A569(char *name, int tid, int id, int unused)
   XcSHAInit(sha);
   XcSHAUpdate(sha, &blk, 0x44);
   XcSHAFinal(sha, digest);
-  if (digest[0] != (unsigned)hdr[15] || digest[1] != (unsigned)hdr[16] || digest[2] != (unsigned)hdr[17] || digest[3] != (unsigned)hdr[18] || digest[4] != (unsigned)hdr[19]) goto fail;
+  if (memcmp(digest, &hdr[15], 20) != 0) goto fail;
   if (blk.count > 0x10) goto fail;
   for (n = 0; n < blk.count; n++)
     if (blk.ids[n] == (unsigned)id) break;
