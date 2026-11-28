@@ -3,7 +3,8 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 #include <string.h>
-extern int _D_00307D10,_D_002EB5D8,_D_002EB5DC,_D_002EB5E0;
+extern int _D_00307D10;
+static int _D_002EB5D8,_D_002EB5DC,_D_002EB5E0;
 extern unsigned int _D_003104B4;
 extern int _D_0030C630[];
 extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D338C,_D_001D337C,_D_001D2878,_D_001D3370,_D_001D28FC,_D_001D3358,_D_001D3350,_D_001D29C7,_D_001D3344;
@@ -303,6 +304,51 @@ void func_00022650(int param_1)
 void _func_00022680(unsigned int *out,unsigned int *src,int param3,unsigned int param4){int _func_0012EA60(int);int _func_00131270(unsigned int,float*,float*);int _func_0012E8C0(unsigned int*,int);void _func_0012EE00(float*,float*,int);extern volatile float _D_001D27B8;float *pf;int i,j;long double scale,t;float a,b;volatile float local[9];_func_0012EA60(param3);_func_00131270(param4,&a,&b);scale=(long double)_func_0012E8C0(src,param3);i=0;do{pf=(float*)((char*)local+i+12);t=scale*(long double)*(float*)((char*)param3+i);j=i+4;*pf=(float)t;*(volatile float*)((char*)local+i+24)=(float)((long double)*(float*)((char*)src+i+12)-t);i=j;}while(j!=12);_func_0012EE00((float*)local,(float*)local+6,param3);if((long double)_D_001D27B8==(long double)local[0]&&(long double)_D_001D27B8==(long double)local[1]&&(long double)_D_001D27B8==(long double)local[2]){*out=*src;out[1]=src[1];out[2]=src[2];return;}i=0;do{j=i+4;*(float*)((char*)out+i)=(float)((long double)b*(long double)*(float*)((char*)local+i+24)+(long double)a*(long double)*(float*)((char*)local+i)+(long double)*(float*)((char*)local+i+12));i=j;}while(j!=12);}
 
 void func_00022780(int a,int b,int c,int d){int func_00022680(...);int func_0012EE00(...);float func_0012EA60(...);int func_0012E6D0(...);int func_0012E5F0(...);char tmp[12];func_00022680(a,a,c,d);func_00022680(a+16,a+16,c,d);func_0012EE00(a+32,a,a+16);(void)func_0012EA60(a+32);func_0012E6D0(tmp,a+48,b);func_00022680(tmp,tmp,c,d);func_0012E5F0(a+48,tmp,b);}
+
+#pragma optimize("y", on)
+void func_00022800(int a){
+__m128 dummy=_mm_setzero_ps();
+char m1[64],m2[64]; char name[10]; int i;
+int* p=(int*)_func_00116A90(0x300,1,1);
+*(int**)(a+0x110)=p;memset(p,0,0x300);
+_func_0004FA80(a,p+1);
+*(int*)(a+0x180)=0x3f800000;*(int*)(a+0x184)=0x3f800000;*(int*)(a+0x188)=0x3f800000;*(int*)(a+0x18c)=0x3f800000;
+*(int*)(a+0x194)=0x3f800000;*(int*)(a+0x198)=0x3f800000;*(int*)(a+0x19c)=0x3f800000;*(int*)(a+0x1a0)=0x3f800000;
+*(int*)(a+0x17c)=0;*(int*)(a+0x190)=0;*p=0;
+p[27]=_func_00048720(_D_00307D10,((int)((double)*(float*)(a+0x134)/ *(float*)(*(int*)(a+0x130)+0x74)))<<1,*(int*)(a+0x130),a);
+p[0xab]=_func_0009C7A0(a,&_D_001D33EC,1);
+if(!_D_002EB5D8)for(unsigned int n=0;n<_D_003104B4;++n){
+int v=_D_0030C630[n];
+if(v && *(char*)(v+0x13)=='L' && !_func_0011B530(*(int*)(v+0xc),&_D_001D33E4,7)){
+int* q=(int*)_func_00116E50(_D_002EB5D8,_D_002EB5DC*4+4,1,1);
+q[_D_002EB5DC]=_D_0030C630[n];_D_002EB5D8=(int)q;++_D_002EB5DC;
+}}
+++_D_002EB5E0;
+_func_00110060(*(int*)(a+0x2c),p+0x98);
+float f=_func_00047510(p[0xa0],p[0xa2]);*(float*)(p+0xb6)=f;*(float*)(p+0xb7)=f;
+int* v=(int*)_func_0009C7A0(a,&_D_001D33D0,1);
+_func_000A22B0(a+100,1,v[1],v[1],v[2],0);
+_func_00115170(*(int*)(a+0x98),0,m1);
+v=(int*)_func_0009C7A0(a,&_D_001D33BC,1);
+_func_000A22B0(a+100,1,v[0],v[1],v[2],0);
+_func_00115170(*(int*)(a+0x98),0,m2);
+_func_0012E6D0(p+0xa8,m2+48,m1+48);
+v=(int*)_func_0009CC90(a,&_D_001D33A4)+21;p[28]=v[0];p[29]=v[1];p[30]=v[2];
+v=(int*)_func_0009C7A0(a,&_D_001D338C,0);if(v){p[28]=v[0];p[29]=v[1];p[30]=v[2];}
+memcpy((void*)(a+0xa0),(void*)_func_0009CC90(a,&_D_001D337C),0x70);
+float* q=(float*)_func_0009C7A0(a,&_D_001D2878,0);
+if(q)*((char*)p+0x2f5)=(char)(__int64)(double)*q;else *((char*)p+0x2f5)=1;
+q=(float*)_func_0009C7A0(a,&_D_001D3370,0);
+if(q){switch((int)(__int64)(double)*q){case 2:*p=13;break;case 3:*p=15;break;default:*p=0;}}
+*(int*)name=_D_001D3364;*(int*)(name+4)=_D_001D3368;*(short*)(name+8)=_D_001D336C;
+for(i=0;i<3;++i){name[8]=(char)i+'1';p[0xb0+i]=_func_001031C0(a,name);}
+*(float*)(p+0xbc)=(double)(_func_0009A8A0()+(double)_D_001D27B0)*_D_001D31C8;
+v=(int*)_func_0009C7A0(a,&_D_001D28FC,3);p[0xac]=(int)v;*v=0x40400000;
+_func_00045A60(a);
+p[0xad]=_func_000A1BB0(a,&_D_001D3358);p[0xae]=_func_000A1BB0(a,&_D_001D3350);_func_00131990(&_D_001D29C7);
+v=(int*)_func_0009C7A0(a,&_D_001D3344,0);if(v)p[0xb4]=*v;
+}
+#pragma optimize("", on)
 
 undefined4 func_00022BD0(void)
 {
