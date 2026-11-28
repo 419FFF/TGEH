@@ -1,5 +1,6 @@
 /* 22 functions from 0x0008E780 to 0x0008F77B, found by Ghidra. */
 #include "common.h"
+#include <xmmintrin.h>
 
 void func_0008EBB0(int key, unsigned char value, int arg)
 {
@@ -95,7 +96,27 @@ void func_0008ED40(void)
  }
 }
 
-#pragma optimize("y", off)
+void __fastcall func_0008EDF0(float *p) {
+ extern float D_001D27B0,D_00329234,D_00302A04,D_003029A0,D_00332738,D_0033273C,D_00332740;
+ int func_00137870(float,float,float,float);void func_00137A20();void func_00137A60(int);void func_00137A90(float,float);
+ float c,b,a;float v[3];
+ a=(double)D_001D27B0-((double)D_00329234*p[0]+((double)D_001D27B0-D_00329234)*p[1])/p[2];
+ int color=func_00137870(0.49019608f,0.83529413f,0.74901962f,a);
+ a=(double)D_001D27B0-a;b=(double)a*p[3];a=(double)a*a*p[3];c=(double)D_00302A04*a;a=(double)D_003029A0*a;
+ v[2]=(double)a+p[6];v[1]=(double)b+p[5];v[0]=(double)c+p[4];
+ func_00137A20();*(unsigned*)&D_00332738=((unsigned*)v)[0];*(unsigned*)&D_0033273C=((unsigned*)v)[1];*(unsigned*)&D_00332740=((unsigned*)v)[2];func_00137A60(color);func_00137A90(1,0);
+ v[2]=(double)p[6]-a;v[1]=(double)b+p[5];v[0]=(double)p[4]-c;
+ func_00137A20();*(unsigned*)&D_00332738=((unsigned*)v)[0];*(unsigned*)&D_0033273C=((unsigned*)v)[1];*(unsigned*)&D_00332740=((unsigned*)v)[2];func_00137A60(color);func_00137A90(0,0);
+ v[2]=(double)p[6]-a;v[0]=(double)p[4]-c;v[1]=p[5];
+ func_00137A20();*(unsigned*)&D_00332738=((unsigned*)v)[0];*(unsigned*)&D_0033273C=((unsigned*)v)[1];*(unsigned*)&D_00332740=((unsigned*)v)[2];func_00137A60(color);func_00137A90(0,1);
+ v[2]=(double)p[6]-a;v[1]=p[5];v[0]=(double)p[4]-c;
+ func_00137A20();*(unsigned*)&D_00332738=((unsigned*)v)[0];*(unsigned*)&D_0033273C=((unsigned*)v)[1];*(unsigned*)&D_00332740=((unsigned*)v)[2];func_00137A60(color);func_00137A90(0,1);
+ v[2]=(double)a+p[6];v[1]=p[5];v[0]=(double)c+p[4];
+ func_00137A20();*(unsigned*)&D_00332738=((unsigned*)v)[0];*(unsigned*)&D_0033273C=((unsigned*)v)[1];*(unsigned*)&D_00332740=((unsigned*)v)[2];func_00137A60(color);func_00137A90(1,1);
+ v[2]=(double)a+p[6];v[1]=(double)b+p[5];v[0]=(double)c+p[4];
+ func_00137A20();*(unsigned*)&D_00332738=((unsigned*)v)[0];*(unsigned*)&D_0033273C=((unsigned*)v)[1];*(unsigned*)&D_00332740=((unsigned*)v)[2];func_00137A60(color);func_00137A90(1,0);
+}
+#pragma optimize("", on)
 void func_0008F070(void)
 {
  extern int _D_00302A0C,_D_00302A08,_D_00313B60,_D_00302A04,_D_003029A0,_D_003029B0;
@@ -166,9 +187,147 @@ void _func_0008F380(unsigned int *param) {
  }
 }
 
+void func_0008F400(void)
+{
+  struct E { int w[7]; };
+  extern unsigned int D_00302DA8;
+  extern int D_00302DA4;
+  extern float D_001D27B0, D_001D27B8, D_001D27FC;
+  extern unsigned int D_00302A18[];
+  int func_001383B0(...);
+  int func_00138440(...);
+  int func_0012F120(...);
+  int func_00084080(...);
+  int func_00095AA0(...);
+  int func_0011F8D0(...);
+  int func_0010FB70(...);
+  int func_0011FD20(...);
+  int func_0011F920(...);
+  float func_000957F0(...);
+  int func_001105E0(...);
+  int func_00110000(...);
+  int func_00096940(...);
+  int func_00095A30(...);
+  int func_001206B0(...);
+  int func_0011F960(...);
+  int func_00110420(...);
+  unsigned int i;
+  int *p;
+  int obj;
+  int h;
+  float *q;
+  double f;
+  __declspec(align(16)) float m[16];
+  int c[9];
+
+  p = (int *)D_00302A18;
+  if (D_00302DA8 != 0) {
+    func_001383B0();
+    func_00138440(1);
+    func_0012F120(m);
+    i = 0;
+    if (D_00302DA8 != 0) {
+      do {
+        q = (float *)p;
+        if ((q[4] = (double)q[5] + q[4]) > q[6]) {
+          D_00302DA8--;
+          *(E *)p = *(E *)((char *)D_00302A18 + D_00302DA8 * 0x1c);
+          i--;
+          p -= 7;
+        } else {
+          obj = func_00084080(p[0]);
+          if (obj != 0) {
+            func_00095AA0(obj);
+            f = D_001D27B0 - (double)q[4] / q[6];
+            c[1] = 0;
+            c[2] = 0;
+            c[3] = 0;
+            c[4] = 0;
+            c[5] = 0;
+            c[6] = 0;
+            c[7] = 0;
+            c[8] = 0;
+            c[0] = 0;
+            c[1] = 0x3f800000;
+            c[2] = 0x3f800000;
+            c[3] = 0x3f800000;
+            c[4] = 0x3f800000;
+            *(float *)&c[6] = f;
+            if (f < D_001D27B8) {
+              c[6] = 0;
+            }
+            func_0011F8D0(D_00302DA4, c);
+            func_0010FB70(obj, D_00302DA4, 3);
+            func_0011FD20();
+            h = func_0011F920(obj);
+            m[13] = q[2] - D_001D27FC;
+            m[0] = q[4];
+            m[12] = q[1];
+            m[14] = q[3];
+            m[5] = m[0];
+            m[10] = m[0];
+            m[13] = (double)func_000957F0(&m[12], c, 1) + m[13];
+            func_001105E0(obj, m, 0);
+            func_00110000(obj);
+            if (c[0] == 0 || func_00096940(c[0]) == 0) {
+              func_00095A30(obj);
+              func_001206B0();
+            }
+            func_0011F960(h);
+            func_00110420(obj, D_00302DA4);
+          }
+        }
+        i++;
+        p += 7;
+      } while (i < D_00302DA8);
+    }
+  }
+}
+
 void func_0008F610(void) {
     extern int D_001E7D64;
     D_001E7D64 = 10;
+}
+
+void func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9)
+{
+    extern int D_00307DF8;
+    extern int D_00324AFC;
+    int func_00123830(...);
+    int base;
+    unsigned int off;
+    int *node;
+    int obj;
+    unsigned char c;
+    int cur;
+    if (param_1 == *(int *)(D_00307DF8 + 0x60) && (cur = p5, 1)) {
+        base = D_00324AFC;
+        param_1 = 0;
+        if (*(unsigned int *)(base + 0xe4) > 0) {
+            do {
+                if (*(unsigned int *)(base + param_1 * 8 + 0xec) > 1)
+                    return;
+                for (off = 0x294; off < 0x2d0; off += 0xc) {
+                    if (off != 0x2a0 && off != 0x2ac && off != 0x2c4) {
+                        node = *(int **)(*(int *)(base + param_1 * 8 + 0xe8) + off);
+                        while (node) {
+                            obj = node[2];
+                            if (*(unsigned char *)(obj + 0x14) == 1) {
+                                c = *(unsigned char *)(obj + 0x13);
+                                if ((c == 0x39 || c == 5 || c == 0xd || c == 0x2d || c == 0x30 ||
+                                     c == 0x35 || c == 0x36 || c == 0x38 || c == 0x3e || c == 0x44 ||
+                                     c == 0x48) && obj != D_00307DF8)
+                                    cur = func_00123830(*(int *)(obj + 0x2c), p4, cur, p7, p9);
+                            }
+                            node = (int *)*node;
+                        }
+                    }
+                    base = D_00324AFC;
+                }
+                param_1 = param_1 + 1;
+            } while ((unsigned int)param_1 < *(unsigned int *)(base + 0xe4));
+        }
+    }
 }
 
 void _func_0008F740(int value)
