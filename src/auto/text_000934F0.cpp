@@ -1,6 +1,7 @@
 /* 17 functions from 0x000934F0 to 0x0009437C, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+struct Buf { int unk0; float *a; float *unk8; float *b; float *unk10; float *c; float *unk18; float *d; float *unk20; float *e; };
 struct S_00306E68_row { int a; int b; int c; };
 struct S_00306E68_in { int pad0[3]; unsigned int count; int pad1; S_00306E68_row *rows; };
 struct S_00306E68 {
