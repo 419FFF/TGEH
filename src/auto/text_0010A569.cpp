@@ -20,6 +20,8 @@ extern "C" void (__stdcall *__imp__KeQuerySystemTime)(void *);
 extern "C" int (__stdcall *__imp__NtSetInformationFile)(void *, void *, void *, unsigned int, unsigned int);
 extern "C" int (__stdcall *__imp__NtQueryInformationFile)(void *, void *, void *, unsigned int, unsigned int);
 extern "C" int (__stdcall *__imp__NtWriteFile)(void *, void *, void *, void *, void *, void *, unsigned int, void *);
+extern "C" __declspec(dllimport) void __stdcall KeQuerySystemTime(void *);
+extern "C" __declspec(dllimport) int __stdcall NtSetInformationFile(void *, void *, void *, unsigned int, unsigned int);
 struct XOBA_0010ADBC { void *root; void *name; unsigned int attr; };
 #pragma optimize("sy", on)
 int __stdcall func_0010A569(char *name, int tid, int id, int unused)
@@ -264,6 +266,20 @@ int __stdcall func_0010ACD5(int a0, char *path, int n, int a3)
     }
     return status;
 }
+
+int __stdcall func_0010ADBC(void *dev, int s, int sub, int h2, short *p4, int p5)
+{
+  void *h;
+  XOBA_0010ADBC oba;
+  int iosb[2];
+  XSTR_0010A86C *sp = (XSTR_0010A86C *)s;
+  oba.root = 0;
+  oba.attr = 0x40;
+  oba.name = sp;
+  s = __imp__NtCreateFile(&h, 0x100001, &oba, iosb, 0, 0x80, 3, 3, 0x4021);
+  return s;
+}
+
 #pragma optimize("t", on)
 int __stdcall func_0010B0F0(unsigned int a,unsigned int b){extern char D_001DED38;extern char D_001E62E0,D_001E62E8,D_001E62F0,D_001E62F8;void func_0013E469(void*,void*,unsigned int);int __stdcall func_0010ADBC(void*,void*,void*,unsigned int,unsigned int,unsigned int);char tmp[12];int r;func_0013E469(tmp,&D_001DED38,a);r=func_0010ADBC(&D_001E62E0,&D_001E62E8,tmp,1,0,0);if(r>=0)r=func_0010ADBC(&D_001E62F0,&D_001E62F8,tmp,1,b,0);return r;}
 
