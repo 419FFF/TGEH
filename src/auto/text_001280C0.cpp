@@ -1,6 +1,7 @@
 /* 30 functions from 0x001280C0 to 0x00129088, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <string.h>
 struct Desc36 { int d[9]; };
 struct F108_00128A80 { char pad[0x108]; unsigned char b0 : 1; unsigned char b1 : 1; };
 
