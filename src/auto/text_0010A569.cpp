@@ -22,6 +22,13 @@ extern "C" int (__stdcall *__imp__NtQueryInformationFile)(void *, void *, void *
 extern "C" int (__stdcall *__imp__NtWriteFile)(void *, void *, void *, void *, void *, void *, unsigned int, void *);
 extern "C" __declspec(dllimport) void __stdcall KeQuerySystemTime(void *);
 extern "C" __declspec(dllimport) int __stdcall NtSetInformationFile(void *, void *, void *, unsigned int, unsigned int);
+extern "C" int (__stdcall *__imp__NtSetInformationFile)(void *, void *, void *, unsigned int, unsigned int);
+extern "C" void (__stdcall *__imp__KeQuerySystemTime)(void *);
+extern "C" int (__stdcall *__imp__NtCreateFile)(void *, unsigned int, void *, void *, void *, unsigned int, unsigned int, unsigned int, unsigned int);
+extern "C" int (__stdcall *__imp__NtClose)(void *);
+extern "C" int (__stdcall *__imp__NtQueryInformationFile)(void *, void *, void *, unsigned int, unsigned int);
+extern "C" int (__stdcall *__imp__NtWriteFile)(void *, void *, void *, void *, void *, void *, unsigned int, void *);
+extern "C" void (__stdcall *__imp__RtlInitAnsiString)(void *, const char *);
 struct XOBA_0010ADBC { void *root; void *name; unsigned int attr; };
 #pragma optimize("sy", on)
 int __stdcall func_0010A569(char *name, int tid, int id, int unused)
@@ -269,14 +276,86 @@ int __stdcall func_0010ACD5(int a0, char *path, int n, int a3)
 
 int __stdcall func_0010ADBC(void *dev, int s, int sub, int h2, short *p4, int p5)
 {
+  extern char D_001DEF34[], D_001DEF28[], D_001DEF1C[], D_001DEE30[], D_001DEED4[], D_001DEEFC[], D_001DEE90[], D_001DEE44[], D_001DEE58[];
+  unsigned int __stdcall func_0010C510(char *);
   void *h;
   XOBA_0010ADBC oba;
   int iosb[2];
+  int c;
+  struct { unsigned short len, max; char *buf; } as1, as2;
+  char buf[0x104 + 0x64];
   XSTR_0010A86C *sp = (XSTR_0010A86C *)s;
   oba.root = 0;
   oba.attr = 0x40;
   oba.name = sp;
-  s = __imp__NtCreateFile(&h, 0x100001, &oba, iosb, 0, 0x80, 3, 3, 0x4021);
+  s = NtCreateFile(&h, 0x100001, &oba, iosb, 0, 0x80, 3, 3, 0x4021);
+  if (s >= 0) NtClose(h);
+  else if (s == 0xc0000103) s = 0;
+  if (s < 0) goto out;
+  {
+    char *src = sp->Buffer;
+    char *d = buf;
+    while ((*d++ = *src++) != 0) ;
+  }
+  if (buf[sp->Length - 1] != '\\') buf[sp->Length] = '\\';
+  else sp->Length--;
+  {
+    char *src = (char *)sub;
+    char *d = buf + 1 + sp->Length;
+    while ((*d++ = *src++) != 0) ;
+  }
+  RtlInitAnsiString(&as1, buf);
+  oba.name = &as1;
+  oba.root = 0;
+  oba.attr = 0x40;
+  s = NtCreateFile(&h, 0x120117, &oba, iosb, 0, 0x80, (h2 != 0) * 2 + 1, 3, 0x4021);
+  if (s < 0) return s;
+  if (p5) {
+    int bi[10];
+    memset(bi, 0, 40);
+    KeQuerySystemTime(&bi[4]);
+    NtSetInformationFile(h, iosb, bi, 0x28, 4);
+  }
+  if (p4) {
+    sub = func_0010C510(D_001DEF34);
+    p5 = func_0010C510(D_001DEF28);
+    c = func_0010C510(D_001DEF1C);
+    if (sub != -1 || *p4 != 0) {
+      char *e = buf;
+      int len;
+      while (*e++) ;
+      len = e - buf - 1;
+      e = buf + len;
+      func_0010AA16(e, D_001DEE30, 0x104 - len);
+      RtlInitAnsiString(&as2, buf);
+      oba.name = &as2;
+      oba.root = 0;
+      oba.attr = 0x40;
+      s = NtCreateFile(&h2, 0x40100000, &oba, iosb, 0, 4, 1, 3, 0x22);
+      *e = 0;
+      if (s < 0) {
+        if (s == 0xc0000035) s = 0;
+      } else {
+        int info[14];
+        s = NtQueryInformationFile((void *)h2, iosb, info, 0x38, 0x22);
+        if (s >= 0 && info[10] == 0 && info[11] == 0) {
+          void *m;
+          if (sub != -1 && (m = func_0010C577(sub)) != 0) {
+            s = NtWriteFile((void *)h2, 0, 0, 0, iosb, m, func_0010C5B6(sub), 0);
+            func_0010C598(sub);
+          }
+        }
+        NtClose((void *)h2);
+      }
+    }
+    if (s >= 0) {
+      if (p5 != -1) s = func_0010ACD5(p5, buf, 0x104, (int)D_001DEE44);
+      if (s >= 0 && c != -1) s = func_0010ACD5(c, buf, 0x104, (int)D_001DEE58);
+    }
+  }
+  NtClose(h);
+  if (s >= 0) s = __imp__IoCreateSymbolicLink(dev, &as1);
+out:
   return s;
 }
 
