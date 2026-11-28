@@ -1,6 +1,18 @@
 /* 7 functions from 0x00022020 to 0x00022D6F, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
+#include <string.h>
+extern int _D_00307D10,_D_002EB5D8,_D_002EB5DC,_D_002EB5E0;
+extern unsigned int _D_003104B4;
+extern int _D_0030C630[];
+extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D338C,_D_001D337C,_D_001D2878,_D_001D3370,_D_001D28FC,_D_001D3358,_D_001D3350,_D_001D29C7,_D_001D3344;
+extern int _D_001D3364,_D_001D3368;
+extern short _D_001D336C;
+extern float _D_001D27B0,_D_001D31C8;
+int _func_00116A90(...),_func_0004FA80(...),_func_00048720(...),_func_0009C7A0(...),_func_0011B530(...),_func_00116E50(...),_func_00110060(...),_func_000A22B0(...),_func_00115170(...),_func_0012E6D0(...),_func_0009CC90(...),_func_001031C0(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
+float _func_00047510(...),_func_0009A8A0(...);
+
 
 void func_00022020(int param_1)
 {
@@ -288,6 +300,8 @@ void func_00022650(int param_1)
   return;
 }
 
+void _func_00022680(unsigned int *out,unsigned int *src,int param3,unsigned int param4){int _func_0012EA60(int);int _func_00131270(unsigned int,float*,float*);int _func_0012E8C0(unsigned int*,int);void _func_0012EE00(float*,float*,int);extern volatile float _D_001D27B8;float *pf;int i,j;long double scale,t;float a,b;volatile float local[9];_func_0012EA60(param3);_func_00131270(param4,&a,&b);scale=(long double)_func_0012E8C0(src,param3);i=0;do{pf=(float*)((char*)local+i+12);t=scale*(long double)*(float*)((char*)param3+i);j=i+4;*pf=(float)t;*(volatile float*)((char*)local+i+24)=(float)((long double)*(float*)((char*)src+i+12)-t);i=j;}while(j!=12);_func_0012EE00((float*)local,(float*)local+6,param3);if((long double)_D_001D27B8==(long double)local[0]&&(long double)_D_001D27B8==(long double)local[1]&&(long double)_D_001D27B8==(long double)local[2]){*out=*src;out[1]=src[1];out[2]=src[2];return;}i=0;do{j=i+4;*(float*)((char*)out+i)=(float)((long double)b*(long double)*(float*)((char*)local+i+24)+(long double)a*(long double)*(float*)((char*)local+i)+(long double)*(float*)((char*)local+i+12));i=j;}while(j!=12);}
+
 void func_00022780(int a,int b,int c,int d){int func_00022680(...);int func_0012EE00(...);float func_0012EA60(...);int func_0012E6D0(...);int func_0012E5F0(...);char tmp[12];func_00022680(a,a,c,d);func_00022680(a+16,a+16,c,d);func_0012EE00(a+32,a,a+16);(void)func_0012EA60(a+32);func_0012E6D0(tmp,a+48,b);func_00022680(tmp,tmp,c,d);func_0012E5F0(a+48,tmp,b);}
 
 undefined4 func_00022BD0(void)
@@ -309,5 +323,35 @@ undefined4 func_00022BD0(void)
     } while (iVar2 != D_002EB5DC);
   }
   return 0;
+}
+
+float func_00022C10(int p, int q)
+{
+  float func_0004EF90(int); long double func_00012070(float, float);
+  int func_0012F120(...); int func_00115100(...); int func_00115170(...); int func_0012F2E0(...);
+  int func_00068DA0(...); int func_001105E0(...);
+  extern float D_001D27B8, D_001D2BF4; extern char D_001D3408;
+  float f = func_0004EF90(p);
+  long double d = func_00012070(f, *(float*)(q + 0x2dc));
+  float r;
+  __declspec(align(16)) char m[48]; int v[4]; int a[3]; int b[3]; int t[19];
+  if (d <= (long double)D_001D27B8) {
+    long double e = d + (long double)D_001D2BF4;
+    if (e < (long double)D_001D27B8) { *(float*)(q + 0x2dc) = *(float*)(q + 0x2dc) + D_001D2BF4; r = (float)e; }
+    else { *(float*)(q + 0x2dc) = f; r = 0.0f; }
+  } else {
+    long double e = d - (long double)D_001D2BF4;
+    if ((long double)D_001D27B8 < e) { *(float*)(q + 0x2dc) = *(float*)(q + 0x2dc) - D_001D2BF4; r = (float)e; }
+    else { *(float*)(q + 0x2dc) = f; r = 0.0f; }
+  }
+  func_0012F120(m);
+  a[0] = *(int*)(q + 0x290); a[1] = *(int*)(q + 0x294); a[2] = *(int*)(q + 0x298);
+  v[0] = *(int*)(q + 0x2dc);
+  b[0] = 0; b[1] = 0x3f800000; b[2] = 0;
+  func_00115170(*(int*)(p + 0x98), func_00115100(*(int*)(p + 0x98), &D_001D3408), t);
+  func_0012F2E0(t, m);
+  func_00068DA0(m, b, 0);
+  func_001105E0(*(int*)(p + 0x2c), m, 0);
+  return r;
 }
 
