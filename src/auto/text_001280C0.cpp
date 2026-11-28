@@ -1,6 +1,7 @@
 /* 30 functions from 0x001280C0 to 0x00129088, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+struct Desc36 { int d[9]; };
 struct F108_00128A80 { char pad[0x108]; unsigned char b0 : 1; unsigned char b1 : 1; };
 
 static inline int inl_strlen(const char *s)
@@ -197,7 +198,7 @@ void func_00128A80(int param_1, char param_2)
     if ((*(unsigned char *)(param_1 + 0x108) & 2) == 0) {
       func_00110060(param_1, local_50);
       func_0013ABE0(*(int *)(param_1 + 0xf0), *(int *)(param_1 + 0xf8), *(int *)(param_1 + 0xfc));
-      func_0013AC60(*(int *)(param_1 + 0xf0), (*(char *)(param_1 + 0x108) & 1) ? 1 : 0);
+      func_0013AC60(*(int *)(param_1 + 0xf0), ((F108_00128A80 *)param_1)->b0);
       func_0013AC50(*(int *)(param_1 + 0xf0), *(int *)(param_1 + 0x10c));
       func_001289C0(param_1, 0);
     }
