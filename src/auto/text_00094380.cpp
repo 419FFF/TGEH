@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 
+struct Buf { int unk0; float *a; float *unk8; float *b; float *unk10; float *c; float *unk18; float *d; float *unk20; float *e; };
+
 void _func_00094740(void)
 {
   extern int D_001D71B4;
