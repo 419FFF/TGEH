@@ -2,6 +2,12 @@
 #include "common.h"
 #include "ghidra.h"
 #include <xmmintrin.h>
+int _func_0009C7A0(int,void*,int);
+int _func_0009CC90(int,void*);
+int _func_00056D50(int,int*);
+int _func_00056C00(int,int*);
+extern int _D_001D2ACC,_D_001D3518,_D_001D3314,_D_001D2C3C,_D_001D2940;
+extern float _D_001E461C,_D_001D27B8,_D_001D27B0;
 extern int _D_001D2950,_D_001D34FC,_D_001D34E0,_D_001D3448,_D_0000FFFF,_D_0030809C;
 int _func_00099EB0(...),_func_00022BD0(...),_func_000A1D10(...),_func_00110420(...),_func_000F8F40(...),_func_00110480(...),_func_000A1F50(...),_func_000A22B0(...),_func_00115100(...),_func_00115170(...),_func_00110060(...),_func_0012F2E0(...),_func_00130590(...),_func_001105E0(...),_func_00110330(...),_func_00110000(...),_func_000F8FA0(...),_func_00014DB0(...);
 float _func_000A1EE0(...);
