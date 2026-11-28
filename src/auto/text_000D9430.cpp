@@ -3,6 +3,7 @@
 struct D9FB0_Obj { char pad0[2]; char flag; char pad3; float f4; char pad8[0x28]; float f30, f34, f38; };
 __declspec(align(16)) struct D9FB0_Mat { float f[16]; };
 struct E570_Ent { int a; int b; float f[6]; };
+static inline void E570_Set(int *e, int a, int b, int c0, int c1, int c2, int c3, int c4, int c5) { e[0] = a; e[2] = c0; e[3] = c1; e[4] = c2; e[5] = c3; e[6] = c4; e[7] = c5; e[1] = b; }
 struct D9FB0_Ent { int d; D9FB0_Obj *obj; float vx, vy, vz; int a, b, c; };
 
 void func_000D9430(void) { volatile int x[66]; x[0] = 0; x[1] = 0; }
