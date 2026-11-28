@@ -1,6 +1,7 @@
 /* 15 functions from 0x000E61A0 to 0x000E7115, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
 
 void func_000E6540(undefined4 a,int p){extern int D_001E5840;int func_0012F120(...);int func_0012F2E0(...);int func_001105E0(...);int func_00110000(...);int func_00110330(...);int i=0;char t[48];if(D_001E5840){int*item=(int*)(p+0x44);int*out=(int*)(p+0x2c4);do{func_0012F120(t);float f=(float)i*(float)(*(int*)(p+0x44)+0x38);f=f+f;*(int*)(t+0x30)=0;*(int*)(t+0x34)=0;*(float*)(t+0x38)=f;*((char*)item+8)=1;*out=(int)item;func_0012F2E0(t,p);func_001105E0(*(int*)(*item+0x2c),t,0);func_00110000(*(int*)(*item+0x2c));func_00110330(*(int*)(*item+0x2c),1);i++;out++;item+=4;}while(i!=D_001E5840);}}
 
