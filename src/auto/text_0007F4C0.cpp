@@ -2,7 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 extern float _D_001D27EC,_D_001D4270,_D_001D2BB4,_D_001D27B0,_D_001D2804;
-float _func_00131760(...),_func_0012EA60(...);
+longdouble _func_00131760(...);
+float _func_0012EA60(...);
 int _func_0011CD40(...),_func_0011CDF0(...),_func_0011CE10(...),_func_0011CE20(...),_func_0011CE30(...),_func_0011CE50(...),_func_0011CF30(...),_func_0011CFC0(...);
 
 
@@ -27,6 +28,112 @@ void func_0007F8C0(void) {
     extern int D_001D6748;
     int func_0011D0E0(...);
     func_0011D0E0((int)&D_001D6748);
+}
+
+void func_0007F8D0(int *param_1, undefined4 param_2)
+{
+  float *pfVar1;
+  int iVar2;
+  uint uVar3;
+  longdouble lVar4;
+  
+  iVar2 = _func_0011CD40(10,10,1,4,1);
+  *param_1 = iVar2;
+  uVar3 = 0;
+  do {
+    lVar4 = (longdouble)_func_00131760();
+    *(float *)(uVar3 + *(int *)(*param_1 + 4)) = (float)(lVar4 - (longdouble)_D_001D27EC);
+    lVar4 = (longdouble)_func_00131760();
+    *(float *)(*(int *)(*param_1 + 4) + 4 + uVar3) = (float)(lVar4 - (longdouble)_D_001D27EC);
+    lVar4 = (longdouble)_func_00131760();
+    *(float *)(*(int *)(*param_1 + 4) + 8 + uVar3) = (float)(lVar4 - (longdouble)_D_001D27EC);
+    _func_0012EA60(*(int *)(*param_1 + 4) + uVar3);
+    pfVar1 = (float *)(*(int *)(*param_1 + 4) + uVar3);
+    lVar4 = (longdouble)_func_00131760();
+    *pfVar1 = (float)(lVar4 * (longdouble)*pfVar1 * (longdouble)_D_001D4270);
+    pfVar1 = (float *)(*(int *)(*param_1 + 4) + 4 + uVar3);
+    lVar4 = (longdouble)_func_00131760();
+    *pfVar1 = (float)(lVar4 * (longdouble)*pfVar1 * (longdouble)_D_001D4270);
+    pfVar1 = (float *)(*(int *)(*param_1 + 4) + 8 + uVar3);
+    lVar4 = (longdouble)_func_00131760();
+    uVar3 = uVar3 + 0xc;
+    *pfVar1 = (float)(lVar4 * (longdouble)*pfVar1 * (longdouble)_D_001D4270);
+  } while (uVar3 < 0x78);
+  **(float **)(*param_1 + 0xc) = -(**(float **)(*param_1 + 4) * (longdouble)_D_001D2BB4);
+  *(undefined4 *)(*(int *)(*param_1 + 0xc) + 4) = 0x3f800000;
+  *(float *)(*(int *)(*param_1 + 0xc) + 8) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 8) * (longdouble)_D_001D2BB4);
+  *(float *)(*(int *)(*param_1 + 0xc) + 0xc) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0xc) * (longdouble)_D_001D2BB4);
+  *(undefined4 *)(*(int *)(*param_1 + 0xc) + 0x10) = 0x3f800000;
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x14) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x14) * (longdouble)_D_001D2BB4);
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x18) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x18) * (longdouble)_D_001D2BB4);
+  *(undefined4 *)(*(int *)(*param_1 + 0xc) + 0x1c) = 0x3f800000;
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x20) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x20) * (longdouble)_D_001D2BB4);
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x24) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x24) * (longdouble)_D_001D2BB4);
+  *(undefined4 *)(*(int *)(*param_1 + 0xc) + 0x28) = 0x3f800000;
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x2c) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x2c) * (longdouble)_D_001D2BB4);
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x30) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x30) * (longdouble)_D_001D2BB4);
+  *(undefined4 *)(*(int *)(*param_1 + 0xc) + 0x34) = 0x3f800000;
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x38) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x38) * (longdouble)_D_001D2BB4);
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x3c) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x3c) * (longdouble)_D_001D2BB4);
+  *(undefined4 *)(*(int *)(*param_1 + 0xc) + 0x40) = 0x3f800000;
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x44) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x44) * (longdouble)_D_001D2BB4);
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x48) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x48) * (longdouble)_D_001D2BB4);
+  *(undefined4 *)(*(int *)(*param_1 + 0xc) + 0x4c) = 0x3f800000;
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x50) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x50) * (longdouble)_D_001D2BB4);
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x54) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x54) * (longdouble)_D_001D2BB4);
+  *(undefined4 *)(*(int *)(*param_1 + 0xc) + 0x58) = 0x3f800000;
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x5c) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x5c) * (longdouble)_D_001D2BB4);
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x60) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x60) * (longdouble)_D_001D2BB4);
+  *(undefined4 *)(*(int *)(*param_1 + 0xc) + 100) = 0x3f800000;
+  uVar3 = 0;
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x68) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x68) * (longdouble)_D_001D2BB4);
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x6c) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x6c) * (longdouble)_D_001D2BB4);
+  *(undefined4 *)(*(int *)(*param_1 + 0xc) + 0x70) = 0x3f800000;
+  *(float *)(*(int *)(*param_1 + 0xc) + 0x74) =
+       -(*(float *)(*(int *)(*param_1 + 4) + 0x74) * (longdouble)_D_001D2BB4);
+  **(undefined4 **)(*param_1 + 0x14) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 4) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f800000;
+  do {
+    lVar4 = (longdouble)_func_00131760();
+    *(float *)(uVar3 + *(int *)(*param_1 + 0x1c)) =
+         (float)((lVar4 + (longdouble)_D_001D27B0) * (longdouble)_D_001D2804);
+    lVar4 = (longdouble)_func_00131760();
+    uVar3 = uVar3 + 8;
+    *(float *)(*(int *)(*param_1 + 0x1c) + -4 + uVar3) =
+         (float)((lVar4 + (longdouble)_D_001D27B0) * (longdouble)_D_001D2804);
+  } while (uVar3 < 0x20);
+  **(undefined4 **)(*param_1 + 0x24) = 0;
+  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 4) = 0;
+  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
+  _func_0011CDF0(param_2);
+  _func_0011CE10(param_2,0);
+  _func_0011CE20(param_2,0);
+  _func_0011CE30(param_2,0x43200000,0x432a0000);
+  _func_0011CE50(param_2,0,0xbeb33333,0xbeb33333,0);
+  _func_0011CF30(param_2,0xc37a0000,0xc37a0000);
+  _func_0011CFC0(param_2,0x41700000);
+  return;
 }
 
 void func_0007FC90(undefined4 param_1, int param_2)
