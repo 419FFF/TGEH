@@ -1,9 +1,104 @@
 /* 5 functions from 0x00033EB0 to 0x00034E4C, found by Ghidra. */
 #include "common.h"
+#include <xmmintrin.h>
 
 struct Ctl34360 { int s0; char p0[0x2dc]; int h2e0; char p1[0x2c]; int c310; int p314; int c318; float f31c; int p320; int c324; char p2[0x0c]; float f334; };
 struct Obj34360 { char p[0x2c]; int h2c; char q[4]; float f34; char r[0x2c]; char sub[1]; };
 #pragma optimize("y", on)
+void _func_00034360(Obj34360 *o, Ctl34360 *c)
+{
+  extern int D_002EEC00, D_00307D00, D_002EEA94, D_00307D08;
+  extern char D_001D3CD4, D_001D4188, D_001D4174, D_001D415C;
+  extern unsigned char D_00307CF8, D_002EDC00;
+  extern float D_001D27B8, D_001D27B0, D_001D2B64, D_00307DB4;
+  int _func_00033EB0(...);
+  unsigned *_func_0009C7A0(...);
+  void _func_000A1D10(...);
+  long double _func_000A2310(...);
+  void _func_000A22B0(...);
+  void _func_000A2350(...);
+  void _func_00110060(...);
+  unsigned _func_00131310();
+  void _func_0008F380(...);
+  int st, nx;
+  unsigned *p;
+  float t;
+  if (D_002EEC00 == 4) return;
+  st = _func_00033EB0(o, c);
+  if (c->c310 == st && c->c318 == 0) goto done;
+  {
+    char *s;
+    if (c->c310 == 1) s = &D_001D415C;
+    else if (c->c310 == 2) s = &D_001D4174;
+    else if (c->c310 == 3) s = &D_001D4188;
+    else s = &D_001D3CD4;
+    p = _func_0009C7A0(o, s, 0);
+  }
+  if ((int)o == D_00307D00 && c->c318 == 0) {
+    if (c->c310 == 0) _func_000A1D10(c->h2e0, 1, 0, 0xFFFF, 0x41c80000, 0);
+    else if (st == 0) _func_000A1D10(c->h2e0, 4, 0, 0xFFFF, 0x41c80000, 0);
+  }
+  if (p[0] == p[1]) t = 0;
+  else {
+    long double a = _func_000A2310(o->sub);
+    long double b = (long double)p[0];
+    long double d = (long double)(p[1] - p[0]);
+    t = (float)((a - b) / d);
+    if (t < D_001D27B8) t = 0;
+    else if (t > D_001D27B0) t = 1.0f;
+  }
+  switch (st) {
+  case 0: p = _func_0009C7A0(o, &D_001D3CD4, 0); nx = 4; D_00307CF8 = 0; break;
+  case 1: p = _func_0009C7A0(o, &D_001D415C, 0); nx = 5; D_00307CF8 = 1; break;
+  case 2: p = _func_0009C7A0(o, &D_001D4174, 0); nx = 6; D_00307CF8 = 1; break;
+  case 3: p = _func_0009C7A0(o, &D_001D4188, 0); nx = 7; D_00307CF8 = 0; break;
+  default: nx = st; break;
+  }
+  if ((unsigned)c->c318 < 2) {
+    c->c318++;
+    goto done;
+  }
+  t = (float)((long double)(p[1] - p[0]) * t + (long double)p[0]);
+  if ((int)o == D_00307D00 && (c->c310 == 0 || st == 0)) {
+    if (c->c310 == 0) _func_000A22B0(o->sub, 2, p[0], p[1], p[2], 0);
+    else _func_000A22B0(o->sub, 2, p[0], p[1], p[2], 0x3dcccccd);
+  } else {
+    _func_000A22B0(o->sub, 2, p[0], p[1], p[2], 0x3e4ccccd);
+    _func_000A2350(o->sub, t);
+  }
+  c->c310 = st;
+  c->c318 = 0;
+  D_002EEA94 = nx;
+done:
+  {
+    unsigned k;
+    int *tb = (int *)D_00307D08;
+    for (k = 0; k < (unsigned)tb[3]; k++) {
+      if (*(float *)(tb[4] + k * 0x18) != D_001D27B8) {
+        c->f31c = D_00307DB4;
+        tb = (int *)D_00307D08;
+      }
+    }
+  }
+  if (c->f31c + D_001D2B64 < D_00307DB4) {
+    if (c->c324 != 1) return;
+    c->s0 = 0x16;
+  }
+  if (c->c324 == 1) {
+    float tmp[16];
+    float v[3];
+    _func_00110060(o->h2c, tmp);
+    v[2] = tmp[14];
+    v[0] = tmp[12];
+    v[1] = o->f34 + o->f34 + c->f334;
+    if (D_002EDC00 == 0) {
+      D_002EDC00 = (unsigned char)(_func_00131310() % 5 + 10);
+      _func_0008F380(v);
+    }
+    D_002EDC00--;
+  }
+}
+
 void func_00034730(int a,int b){
  extern int D_00307D60,D_00307DF8,D_00307DB4,D_002EEA88,D_002EEA8C,D_002EEA90;
  extern char D_001D41EC,D_001D41D8,D_001D3BBC,D_001D3BE4,D_001D3BCC,D_001D41B8,D_001D41A0;
