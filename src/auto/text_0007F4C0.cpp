@@ -4,6 +4,11 @@
 extern float _D_001D27EC,_D_001D4270,_D_001D2BB4,_D_001D27B0,_D_001D2804;
 longdouble _func_00131760(...);
 float _func_0012EA60(...);
+struct SpVert { float pos[3]; unsigned char col[4]; unsigned q[4]; float f20, f24; int i28; int pad; };
+struct SpNode { char pad0[0x2c]; int **p2c; char pad1[0x11c]; SpVert *v; };
+struct SpPart { float f[5]; float pad[6]; };
+struct SpEmit { SpNode *a; SpNode *b; SpPart p[16]; float f2c8; float f2cc; };
+extern SpEmit D_002FB3E8[];
 int _func_0011CD40(...),_func_0011CDF0(...),_func_0011CE10(...),_func_0011CE20(...),_func_0011CE30(...),_func_0011CE50(...),_func_0011CF30(...),_func_0011CFC0(...);
 
 
@@ -49,15 +54,13 @@ void func_0007F8D0(int *param_1, undefined4 param_2)
     *(float *)(*(int *)(*param_1 + 4) + 8 + uVar3) = (float)(lVar4 - (longdouble)_D_001D27EC);
     _func_0012EA60(*(int *)(*param_1 + 4) + uVar3);
     pfVar1 = (float *)(*(int *)(*param_1 + 4) + uVar3);
-    lVar4 = (longdouble)_func_00131760();
-    *pfVar1 = (float)(lVar4 * (longdouble)*pfVar1 * (longdouble)_D_001D4270);
+    *pfVar1 = (float)((longdouble)_func_00131760() * (longdouble)*pfVar1 * (longdouble)_D_001D4270);
     pfVar1 = (float *)(*(int *)(*param_1 + 4) + 4 + uVar3);
-    lVar4 = (longdouble)_func_00131760();
-    *pfVar1 = (float)(lVar4 * (longdouble)*pfVar1 * (longdouble)_D_001D4270);
+    *pfVar1 = (float)((longdouble)_func_00131760() * (longdouble)*pfVar1 * (longdouble)_D_001D4270);
     pfVar1 = (float *)(*(int *)(*param_1 + 4) + 8 + uVar3);
-    lVar4 = (longdouble)_func_00131760();
+    lVar4 = (longdouble)_func_00131760() * (longdouble)*pfVar1 * (longdouble)_D_001D4270;
     uVar3 = uVar3 + 0xc;
-    *pfVar1 = (float)(lVar4 * (longdouble)*pfVar1 * (longdouble)_D_001D4270);
+    *pfVar1 = (float)lVar4;
   } while (uVar3 < 0x78);
   **(float **)(*param_1 + 0xc) = -(**(float **)(*param_1 + 4) * (longdouble)_D_001D2BB4);
   *(undefined4 *)(*(int *)(*param_1 + 0xc) + 4) = 0x3f800000;
