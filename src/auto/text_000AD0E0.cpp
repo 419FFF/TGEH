@@ -1,6 +1,7 @@
 /* 11 functions from 0x000AD0E0 to 0x000AE07E, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+__declspec(align(16)) struct M760 { float f[16]; };
 struct Item18 { int name; short type; short kind; union { int i; float f; } v[4]; };
 struct Table18 { int pad0; unsigned short count; short pad6; Item18 *items; };
 
