@@ -248,7 +248,7 @@ void func_00080A10(void) {
     D_002FBAF8 = 1;
 }
 
-void func_00080A30(void){extern int D_002FBA90,D_002FBA94,D_002FBAF4; void func_00116FB0(...);void func_0013C020(...);void func_0011B990(...); int x; x=D_002FBA90;if(x)func_00116FB0(x); x=D_002FBA94;if(x){func_0013C020(x); *(short*)(D_002FBAF4+0x2a)-=1; func_0011B990(D_002FBAF4);}}
+void func_00080A30(void){extern int D_002FBA90,D_002FBA94,D_002FBAF4; void func_00116FB0(...);void func_0013C020(...);void func_0011B990(...); int x; x=D_002FBA90;if(x)func_00116FB0(x); x=D_002FBA94;if(x){func_0013C020(x); x=D_002FBAF4; --*(short*)(x+0x2a); func_0011B990(x);}}
 
 void _func_00080A70(int *a, int *b, float *c)
 {
