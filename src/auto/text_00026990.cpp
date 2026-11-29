@@ -4,6 +4,144 @@
 extern "C" void *memset(void *, int, unsigned int);
 struct PathCell { unsigned short cost; unsigned char flags; unsigned char pad; };
 struct PathNode { unsigned char x, y; unsigned short idx; PathNode *next; PathNode *prev; };
+static inline unsigned short PathIndex(unsigned char *grid, unsigned char x, unsigned char y) { return (unsigned short)grid[0] * (unsigned short)y + (unsigned short)x; }
+static inline int PathTest(unsigned char *bits, unsigned int n) { return bits[n >> 3] & (1 << (n & 7)); }
+static inline void PathSet(unsigned char *bits, int n) { bits[n >> 3] |= 1 << (n & 7); }
+
+unsigned char func_00026990(unsigned char *obj, unsigned char x, unsigned char y)
+{
+  extern PathNode D_002EB608[];
+  extern unsigned char D_002EB609;
+  extern unsigned short D_002EB60A;
+  extern PathNode *D_002EB60C, *D_002EB610;
+  extern int D_002EB600;
+  extern PathNode *D_002ED354;
+  extern unsigned char D_0000FFFF;
+  unsigned int count;
+  unsigned int best;
+  unsigned int w;
+  PathCell *cells;
+  unsigned char vis[79];
+  unsigned int cand[621];
+  unsigned short start;
+  PathCell *cell;
+  PathNode *node;
+  unsigned int i;
+
+  start = (unsigned short)obj[0] * (unsigned short)y + (unsigned short)x;
+  cell = &(*(PathCell **)(obj + 4))[start];
+  if (!(cell->flags & 0x10))
+    return 0;
+  cell->flags |= 0x40;
+  (*(PathCell **)(obj + 4))[start].cost = 0;
+  *(unsigned short *)(obj + 0xc) = start;
+  obj[9] = x;
+  obj[10] = y;
+  D_002EB608[0].x = x;
+  D_002EB609 = y;
+  D_002EB60A = (unsigned short)obj[0] * (unsigned short)y + (unsigned short)x;
+  D_002EB610 = 0;
+  D_002EB60C = 0;
+  memset(vis, 0, sizeof(vis));
+  vis[start >> 3] |= (unsigned char)(1 << (start & 7));
+  D_002EB600 = 1;
+  D_002ED354 = D_002EB608;
+  do {
+    count = 0;
+    best = (unsigned int)&D_0000FFFF;
+    node = D_002ED354;
+    if (node) {
+      w = obj[0];
+      cells = *(PathCell **)(obj + 4);
+      do {
+        unsigned int idx = node->idx;
+        unsigned int hi = (unsigned int)cells[idx].cost << 16;
+        unsigned int n;
+        if (node->x != 0) {
+          n = idx - 1;
+          if (!(vis[n >> 3] & (1 << (n & 7))))
+            cand[count++] = n | hi;
+        }
+        if (node->x != w - 1) {
+          n = idx + 1;
+          if (!(vis[n >> 3] & (1 << (n & 7))))
+            cand[count++] = n | hi;
+        }
+        if (node->y != 0) {
+          n = idx - w;
+          if (!(vis[n >> 3] & (1 << (n & 7))))
+            cand[count++] = n | hi;
+        }
+        if (node->y != w - 1) {
+          n = w + idx;
+          if (!(vis[n >> 3] & (1 << (n & 7))))
+            cand[count++] = n | hi;
+        }
+        node = node->next;
+      } while (node);
+    }
+    for (i = 0; (int)i < (int)count; i++)
+      (*(PathCell **)(obj + 4))[(unsigned short)cand[i]].cost = 0xffff;
+    for (i = 0; (int)i < (int)count; i++) {
+      unsigned int c = cand[i];
+      PathCell *p = &(*(PathCell **)(obj + 4))[c & 0xffff];
+      unsigned char f = p->flags;
+      if (f & 0x10) {
+        unsigned int v = (unsigned short)(f & 0xf) + (c >> 16);
+        if ((unsigned short)v <= (unsigned short)best && (unsigned short)v < p->cost) {
+          p->cost = (unsigned short)v;
+          best = v;
+        }
+      }
+    }
+    for (i = 0; (int)i < (int)count; i++) {
+      int n = cand[i] & 0xffff;
+      PathCell *p = &(*(PathCell **)(obj + 4))[n];
+      if ((unsigned short)best < 0xffff && (unsigned short)best == p->cost && !(p->flags & 0x40)) {
+        unsigned char wb;
+        PathNode *nn;
+        p->flags |= 0x40;
+        wb = obj[0];
+        nn = &D_002EB608[D_002EB600++];
+        D_002ED354->prev = nn;
+        nn->next = D_002ED354;
+        nn->idx = (unsigned short)n;
+        D_002ED354 = nn;
+        nn->y = (unsigned char)(n / (int)wb);
+        nn->x = (unsigned char)(n % (int)wb);
+        vis[n >> 3] |= (unsigned char)(1 << (n & 7));
+      }
+    }
+    node = D_002ED354;
+    while (node) {
+      unsigned int ww;
+      PathNode *next, *prev;
+      if (node->x != 0 && !(vis[((unsigned int)node->idx - 1) >> 3] & (1 << (((unsigned int)node->idx - 1) & 7)))) {
+        node = node->next;
+        continue;
+      }
+      ww = obj[0];
+      if (node->x != ww - 1 && !(vis[((unsigned int)node->idx + 1) >> 3] & (1 << (((unsigned int)node->idx + 1) & 7)))) {
+        node = node->next;
+        continue;
+      }
+      if (node->y != 0 && !(vis[((unsigned int)node->idx - ww) >> 3] & (1 << (((unsigned int)node->idx - ww) & 7)))) {
+        node = node->next;
+        continue;
+      }
+      if (node->y != ww - 1 && !(vis[((unsigned int)node->idx + ww) >> 3] & (1 << (((unsigned int)node->idx + ww) & 7)))) {
+        node = node->next;
+        continue;
+      }
+      next = node->next;
+      prev = node->prev;
+      if (prev) prev->next = next;
+      if (next) next->prev = prev;
+      node = next;
+    }
+  } while ((unsigned short)best != 0xffff);
+  return 1;
+}
 
 unsigned char func_00026D90(unsigned char *m, int a, int b)
 {
