@@ -145,11 +145,10 @@ void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts
   float v20[4];
   float v10[4];
   unsigned int count, i, nfound, j, k, m;
-  int total, base;
+  int total, base, q;
   unsigned int *seg;
   float *p;
-  float d1;
-  double d2;
+  float d1, d2;
 
   func_0011FD20();
   for (node = *(int **)(root + 0x2c); node != 0; node = *(int **)(child + 0x2c)) {
@@ -159,13 +158,16 @@ void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts
   D_00329380++;
   count = func_00120170((int)root, (int)list, 0, n, (int)counts, (int)pts, 0);
   for (i = 0; i < count; i++) {
-    int rect[4] = { 0x42c80000, 0x42c80000, 0xc2c80000, 0xc2c80000 };
+    float rect[4];
     obj = (char *)list[i];
-    total = 0;
+    rect[0] = 100.0f;
+    rect[1] = 100.0f;
+    rect[2] = -100.0f;
+    rect[3] = -100.0f;
     nfound = 0;
+    total = 0;
     for (j = 0; j < *(unsigned int *)(obj + 0xe0); j++) {
-      base = 0;
-      for (k = 0; k < n; k++) {
+      for (base = 0, k = 0; k < n; k++) {
         m = func_0011C8A0(list[i], *(int *)(obj + 0xe4) + j * 0x18, counts[k], pts + base * 4, out + total * 4, rect, work);
         if (m > 2) {
           found[nfound++] = m;
@@ -184,7 +186,8 @@ void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts
         d2 = func_0012E8C0(v20, p) - func_0012E8C0((float *)seg[5], p);
         if (!(d2 < D_001D27B8) && !(d1 > D_001D27B8)) {
           for (m = 2; m < seg[0]; m++) {
-            if (func_00110A80(v10, v20, seg[5], seg[5] + m * 16 - 0x10, seg[5] + m * 16, 0, 0)) {
+            q = seg[5] + m * 16;
+            if (func_00110A80(v10, v20, seg[5], q - 0x10, q, 0, 0)) {
               _func_00120300((char *)func_0011CCD0(list[i]), n, counts, pts, bounds);
               break;
             }
@@ -193,9 +196,9 @@ void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts
         }
       }
     }
-    if (nfound != 0) {
+    if (nfound > 0) {
       func_0011CCD0(list[i]);
-      _func_00120300((char *)func_0011CCD0(list[i]), nfound, found, out, (float *)rect);
+      _func_00120300((char *)func_0011CCD0(list[i]), nfound, found, out, rect);
     }
   }
   D_00329380--;
