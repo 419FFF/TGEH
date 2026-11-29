@@ -135,6 +135,77 @@ void func_00118D90(int param_1) {
  object[2]=3;
 }
 
+void func_00118DC0(char *self, char **list)
+{
+  int func_00116A90(...);
+  int func_00117130(...);
+  struct Tex { int type; int alpha; int pad8[8]; int x28, x2c, x30, x34, x38, x3c, x40, x44, x48, x4c, x50; char *names[4]; };
+  bool found;
+  int i, j;
+  char *base;
+
+  found = false;
+  if (*(Tex **)(self + 0xb0) == 0) {
+    func_00117100();
+    *(Tex **)(self + 0xb0) = (Tex *)func_00116A90(1000, 1, 1);
+    func_00117130();
+  }
+#define T ((*(Tex **)(self + 0xb0))[*(int *)(self + 0xa8)])
+  for (i = 0; list[i] != 0; i++) {
+    if (strlen(list[i]) != 0) {
+      base = list[i];
+      for (j = 0; j < (int)strlen(list[i]); j++) {
+        if (list[i][j] == ':' || list[i][j] == '/' || list[i][j] == '\\')
+          base = &list[i][j + 1];
+      }
+      func_00117100();
+      T.names[i] = (char *)func_00116A90(strlen(base) + 1, 1, 1);
+      func_00117130();
+      strcpy(T.names[i], base);
+      if (i == 0) {
+        T.type = 2;
+        T.alpha = 0;
+        T.x28 = 1;
+        T.x2c = 0;
+        T.x48 = 0;
+        T.x44 = 1;
+        T.x30 = 0;
+        T.x4c = 0;
+        T.x34 = 0;
+        T.x38 = 0;
+        T.x3c = 0;
+        T.x40 = 0x3f800000;
+        T.x50 = 0;
+      }
+      if ((*base == 'a' || *base == 'A') && i == 0) {
+        T.alpha = 1;
+        T.x28 = 4;
+        T.x2c = 5;
+        T.x48 = 0;
+        T.x44 = 0;
+      }
+      found = true;
+    }
+  }
+  if (!found) {
+    T.type = 0;
+    T.alpha = 0;
+    T.x28 = 1;
+    T.x2c = 0;
+    T.x48 = 0;
+    T.x44 = 1;
+    T.x30 = 0;
+    T.x4c = 0;
+    T.x34 = 0;
+    T.x38 = 0;
+    T.x3c = 0;
+    T.x40 = 0x3f800000;
+    T.x50 = 0;
+  }
+#undef T
+  (*(int *)(self + 0xa8))++;
+}
+
 void func_001191B0(int param_1, unsigned char *param_2) {
  int p=*(int *)(param_1+0xb0);
  if (p) {
