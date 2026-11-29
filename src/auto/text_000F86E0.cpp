@@ -6,12 +6,14 @@ extern int D_002EED14, D_00307DF8, D_00313B60;
 static inline int GetCurrentCamera(void)
 {
     int cam;
-    if (D_002EED14 == 0)
-        return **(int **)(*(int *)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
-    cam = **(int **)(D_00313B60 + 0x2c);
-    if (cam != 0)
-        return cam;
-    return **(int **)(*(int *)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
+    if (D_002EED14 == 0) {
+        cam = **(int **)(*(int *)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
+    } else {
+        cam = **(int **)(D_00313B60 + 0x2c);
+        if (cam == 0)
+            cam = **(int **)(*(int *)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
+    }
+    return cam;
 }
 
 void func_000F86E0(int param_1)
