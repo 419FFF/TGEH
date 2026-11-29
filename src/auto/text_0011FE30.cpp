@@ -121,133 +121,83 @@ done:
   }
   return param_3;
 }
+
+#pragma optimize("y", on)
+void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts, float *bounds)
+{
+  int func_0011FD20(...);
+  int func_0011F920(...);
+  int func_0011CCD0(...);
+  unsigned int func_0011C8A0(...);
+  int func_0012F810(...);
+  char func_00110A80(...);
+  float func_0012E8C0(float *, float *);
+  extern int D_00329380, D_00329238;
+  extern char *D_003292E4;
+  extern float D_001D27B8;
+  int *node;
+  char *child;
+  char *obj;
+  int list[32];
+  unsigned int found[32];
+  float work[256];
+  float out[512];
+  float v20[4];
+  float v10[4];
+  unsigned int count, i, nfound, j, k, m;
+  int total, base;
+  unsigned int *seg;
+  float *p;
+  float d1;
+  double d2;
+
+  func_0011FD20();
+  for (node = *(int **)(root + 0x2c); node != 0; node = *(int **)(child + 0x2c)) {
+    child = (char *)*node;
+    func_0011F920(child);
+  }
+  D_00329380++;
+  count = func_00120170((int)root, (int)list, 0, n, (int)counts, (int)pts, 0);
+  for (i = 0; i < count; i++) {
+    int rect[4] = { 0x42c80000, 0x42c80000, 0xc2c80000, 0xc2c80000 };
+    obj = (char *)list[i];
+    total = 0;
+    nfound = 0;
+    for (j = 0; j < *(unsigned int *)(obj + 0xe0); j++) {
+      base = 0;
+      for (k = 0; k < n; k++) {
+        m = func_0011C8A0(list[i], *(int *)(obj + 0xe4) + j * 0x18, counts[k], pts + base * 4, out + total * 4, rect, work);
+        if (m > 2) {
+          found[nfound++] = m;
+          total += m;
+        }
+        base += counts[k];
+      }
+    }
+    if (nfound == 0 && *(int *)(D_003292E4 + 0xd4) == D_00329238) {
+      func_0012F810(v10, D_003292E4 + 0xb0 - *(unsigned char *)(D_003292E4 + 0x23) * 0x40, obj + (*(unsigned char *)(obj + 0x23) + 1) * 0x40);
+      func_0012F810(v20, D_003292E4 + *(unsigned char *)(D_003292E4 + 0x23) * 0x40 + 0x70, obj + (*(unsigned char *)(obj + 0x23) + 1) * 0x40);
+      for (j = 0; j < *(unsigned int *)(obj + 0xe0); j++) {
+        seg = (unsigned int *)(*(int *)(obj + 0xe4) + j * 0x18);
+        p = (float *)(seg + 1);
+        d1 = func_0012E8C0(v10, p) - func_0012E8C0((float *)seg[5], p);
+        d2 = func_0012E8C0(v20, p) - func_0012E8C0((float *)seg[5], p);
+        if (!(d2 < D_001D27B8) && !(d1 > D_001D27B8)) {
+          for (m = 2; m < seg[0]; m++) {
+            if (func_00110A80(v10, v20, seg[5], seg[5] + m * 16 - 0x10, seg[5] + m * 16, 0, 0)) {
+              _func_00120300((char *)func_0011CCD0(list[i]), n, counts, pts, bounds);
+              break;
+            }
+          }
+          if (m < seg[0]) break;
+        }
+      }
+    }
+    if (nfound != 0) {
+      func_0011CCD0(list[i]);
+      _func_00120300((char *)func_0011CCD0(list[i]), nfound, found, out, (float *)rect);
+    }
+  }
+  D_00329380--;
+}
 #pragma optimize("", on)
-void func_00120B60(undefined4 param_1, undefined4 param_2)
-{
-  int func_00120750(...);
-  int func_001206B0(...);
-  func_00120750(param_1,param_2);
-  func_001206B0();
-  return;
-}
-
-void func_00120B80(undefined4 param_1, undefined4 param_2)
-{
-  int func_001360A0(...);
-  extern undefined4 D_003292E0;
-  extern undefined4 D_00329330;
-  func_001360A0(param_1,param_2);
-  D_003292E0 = 0;
-  D_00329330 = 0;
-  return;
-}
-
-void func_00120BA0(void)
-{
-  int func_00136360(...);
-  extern undefined4 D_00329240;
-  extern undefined4 D_00329244;
-  extern undefined4 D_00329258;
-  extern undefined4 D_00329268;
-  extern undefined4 D_0032925C;
-  extern undefined4 D_0032926C;
-  extern undefined4 D_00329260;
-  extern undefined4 D_00329270;
-  extern undefined4 D_00329264;
-  extern undefined4 D_00329274;
-  extern undefined4 D_0032924C;
-  extern undefined4 D_00329248;
-  extern undefined4 D_00329250;
-  extern undefined4 D_00329254;
-  func_00136360();
-  D_00329240 = 0;
-  D_00329244 = 0;
-  D_00329258 = 0;
-  D_00329268 = 0;
-  D_0032925C = 0;
-  D_0032926C = 0;
-  D_00329260 = 0;
-  D_00329270 = 0;
-  D_00329264 = 0;
-  D_00329274 = 0;
-  D_0032924C = 0;
-  D_00329248 = 0;
-  D_00329250 = 0;
-  D_00329254 = 0;
-  return;
-}
-
-void *func_00120BF0(int name)
-{
-    extern char D_001DF658, D_001DF650;
-    int func_0013E469(...);
-    int func_0011BF40(...);
-    int func_0011BDD0(...);
-    int func_00131C80(...);
-    int func_0011B990(...);
-    char *func_00116A90(...);
-    short func_00135260(...);
-    short func_00135270(...);
-    int func_00131D60(...);
-    int func_00131D10(...);
-    char path[256];
-    char *obj;
-    int a, h, f;
-    unsigned char *p;
-    int i;
-    func_0013E469(path, &D_001DF658, name);
-    a = func_0011BF40(path, 0);
-    h = func_0011BDD0(a, 0);
-    func_0013E469(path, &D_001DF650, name);
-    f = func_00131C80(path, 0);
-    if (f == 0) {
-        (*(short *)(a + 0x2a))--;
-        func_0011B990(a);
-        return 0;
-    }
-    obj = func_00116A90(0x2598, 1, 1);
-    *(int *)(obj + 0x2590) = a;
-    *(int *)(obj + 0x2594) = h;
-    *(short *)(obj + 0x258a) = func_00135260(h);
-    *(short *)(obj + 0x258c) = func_00135270(h);
-    func_00131D60(f, obj, 0x2582);
-    func_00131D10(f);
-    p = (unsigned char *)(obj + 2);
-    for (i = 0; i < 0xf0; i++) {
-        unsigned short *q = (unsigned short *)p;
-        q[0] = (unsigned short)((p[1] << 8) | p[0]);
-        q[1] = (unsigned short)((p[3] << 8) | p[2]);
-        q[2] = (unsigned short)((p[5] << 8) | p[4]);
-        q[3] = (unsigned short)((p[7] << 8) | p[6]);
-        q[4] = (unsigned short)((p[9] << 8) | p[8]);
-        q[5] = (unsigned short)((p[11] << 8) | p[10]);
-        q[6] = (unsigned short)((p[13] << 8) | p[12]);
-        q[7] = (unsigned short)((p[15] << 8) | p[14]);
-        q[8] = (unsigned short)((p[17] << 8) | p[16]);
-        q[9] = (unsigned short)((p[19] << 8) | p[18]);
-        q[10] = (unsigned short)((p[21] << 8) | p[20]);
-        q[11] = (unsigned short)((p[23] << 8) | p[22]);
-        q[12] = (unsigned short)((p[25] << 8) | p[24]);
-        q[13] = (unsigned short)((p[27] << 8) | p[26]);
-        q[14] = (unsigned short)((p[29] << 8) | p[28]);
-        q[15] = (unsigned short)((p[31] << 8) | p[30]);
-        q[16] = (unsigned short)((p[33] << 8) | p[32]);
-        q[17] = (unsigned short)((p[35] << 8) | p[34]);
-        q[18] = (unsigned short)((p[37] << 8) | p[36]);
-        q[19] = (unsigned short)((p[39] << 8) | p[38]);
-        p += 40;
-    }
-    return obj;
-}
-
-void func_00120DD0(int p){int func_0011B990(int),func_00116FB0(int);int x=*(int*)(p+0x2590);--*(short*)(x+0x2a);func_0011B990(*(volatile int*)(p+0x2590));func_00116FB0(p);}
-
-void func_00120E00(int param_1)
-{
-  extern undefined4 D_0032B6F4;
-  extern undefined4 D_00329390;
-  D_0032B6F4 = param_1;
-  D_00329390 = *(undefined4 *)(param_1 + 0x2594);
-  return;
-}
-
