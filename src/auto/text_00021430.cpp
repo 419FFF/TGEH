@@ -1,6 +1,7 @@
 /* 7 functions from 0x00021430 to 0x0002201B, found by Ghidra. */
 #include "common.h"
 struct Vector21500 { int x,y,z; };
+struct State21500 { int state, mode; char pad08[0x38]; Vector21500 initial; char pad4c[4]; Vector21500 velocity, speed, rotation, delta, base, range; Vector21500 position; };
 
 void func_00021430(int param_1, char param_2)
 {
@@ -29,7 +30,7 @@ void func_00021500(int o)
  char func_00012360(...); int func_00021410(...),func_00020D20(...),func_00110000(...),func_000A2370(...); int func_00088A50(int,float,int);
  float func_000A2310(...);
  int *s=*(int **)(o+0x110); float *f=(float *)s;
- float z,y,t; double timer; int v[3],w[3]; __declspec(align(16)) int m[16]; int *p;
+ float z,y,t; float timer; int v[3],w[3]; __declspec(align(16)) int m[16]; int *p;
  if(s[1]==0 && ((double)f[20]!=(double)D_001D27B8 || (double)f[21]!=(double)D_001D27B8 || (double)f[22]!=(double)D_001D27B8)) {
  switch(s[0]) {
  case 0:
