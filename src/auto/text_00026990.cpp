@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 extern "C" void *memset(void *, int, unsigned int);
-struct PathCell { unsigned short cost; unsigned char flags; unsigned char pad; };
+struct PathCell { unsigned short cost; union { unsigned char flags; struct { unsigned char weight : 4; unsigned char walkable : 1; unsigned char b5 : 1; unsigned char done : 1; unsigned char b7 : 1; }; }; unsigned char pad; };
 struct PathNode { unsigned char x, y; unsigned short idx; PathNode *next; PathNode *prev; };
 static inline unsigned short PathIndex(unsigned char *grid, unsigned char x, unsigned char y) { return (unsigned short)grid[0] * (unsigned short)y + (unsigned short)x; }
 static inline int PathTest(unsigned char *bits, unsigned int n) { return bits[n >> 3] & (1 << (n & 7)); }
@@ -20,8 +20,6 @@ unsigned char func_00026990(unsigned char *obj, unsigned char x, unsigned char y
   extern unsigned char D_0000FFFF;
   unsigned int count;
   unsigned int best;
-  unsigned int w;
-  PathCell *cells;
   unsigned char vis[79];
   unsigned int cand[625];
   unsigned short start;
@@ -42,42 +40,37 @@ unsigned char func_00026990(unsigned char *obj, unsigned char x, unsigned char y
   D_002EB610 = 0;
   D_002EB60C = 0;
   memset(vis, 0, sizeof(vis));
-  PathSet(vis, start);
+  PathSetU(vis, start);
   D_002EB600 = 1;
   D_002ED354 = D_002EB608;
   do {
     count = 0;
     best = (unsigned int)&D_0000FFFF;
-    node = D_002ED354;
-    if (node) {
-      w = obj[0];
-      cells = *(PathCell **)(obj + 4);
-      do {
-        unsigned int idx = node->idx;
-        unsigned int hi = (unsigned int)cells[idx].cost << 16;
-        unsigned int n;
-        if (node->x != 0) {
-          n = idx - 1;
-          if (!PathTest(vis, n))
-            cand[count++] = n | hi;
-        }
-        if (node->x != w - 1) {
-          n = idx + 1;
-          if (!PathTest(vis, n))
-            cand[count++] = n | hi;
-        }
-        if (node->y != 0) {
-          n = idx - w;
-          if (!PathTest(vis, n))
-            cand[count++] = n | hi;
-        }
-        if (node->y != w - 1) {
-          n = w + idx;
-          if (!PathTest(vis, n))
-            cand[count++] = n | hi;
-        }
-        node = node->next;
-      } while (node);
+    for (node = D_002ED354; node; node = node->next) {
+      unsigned int w = obj[0];
+      unsigned int idx = node->idx;
+      unsigned int hi = (unsigned int)(*(PathCell **)(obj + 4))[idx].cost << 16;
+      unsigned int n;
+      if (node->x != 0) {
+        n = idx - 1;
+        if (!PathTest(vis, n))
+          cand[count++] = n | hi;
+      }
+      if (node->x != w - 1) {
+        n = idx + 1;
+        if (!PathTest(vis, n))
+          cand[count++] = n | hi;
+      }
+      if (node->y != 0) {
+        n = idx - w;
+        if (!PathTest(vis, n))
+          cand[count++] = n | hi;
+      }
+      if (node->y != w - 1) {
+        n = w + idx;
+        if (!PathTest(vis, n))
+          cand[count++] = n | hi;
+      }
     }
     for (i = 0; (int)i < (int)count; i++)
       (*(PathCell **)(obj + 4))[(unsigned short)cand[i]].cost = 0xffff;
@@ -86,7 +79,8 @@ unsigned char func_00026990(unsigned char *obj, unsigned char x, unsigned char y
       PathCell *p = &(*(PathCell **)(obj + 4))[c & 0xffff];
       unsigned char f = p->flags;
       if (f & 0x10) {
-        unsigned int v = (unsigned short)(unsigned char)(f & 0xf) + (c >> 16);
+        unsigned short lo = (unsigned char)(f & 0xf);
+        unsigned int v = lo + (c >> 16);
         if ((unsigned short)best >= (unsigned short)v && p->cost > (unsigned short)v) {
           p->cost = (unsigned short)v;
           best = v;
