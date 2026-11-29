@@ -7,7 +7,8 @@ static inline int GetCurrentCamera(void)
 {
     int cam;
     if (D_002EED14 == 0) {
-        cam = **(int **)(*(int *)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
+        int scene = *(int *)(D_00307DF8 + 0x2c);
+        cam = **(int **)(scene + 0x2c);
     } else {
         cam = **(int **)(D_00313B60 + 0x2c);
         if (cam == 0)
@@ -278,7 +279,7 @@ void func_000F8AE0(int param_1)
 
 void _func_000F8B60(char force, char keep)
 {
-  extern int D_002EED14, D_00307DF8, D_00313B60, D_00324AFC, D_00313B54, D_00308158;
+  extern int D_00324AFC, D_00313B54, D_00308158;
   extern unsigned int D_00324AF8;
   extern int D_00324968[];
   extern int D_00324884, D_0032485C, D_00324888;
@@ -303,12 +304,7 @@ void _func_000F8B60(char force, char keep)
   char a, b;
   unsigned short flags;
 
-  if (D_002EED14 == 0) {
-    cur = **(int **)(*(int *)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
-  } else {
-    cur = **(int **)(D_00313B60 + 0x2c);
-    if (cur == 0) cur = **(int **)(*(int *)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
-  }
+  cur = GetCurrentCamera();
   prev = 0;
   if (D_00324AFC != 0) prev = *(int *)(D_00324AFC + 0xe0);
   if (cur != prev || force) {
@@ -368,10 +364,9 @@ void _func_000F8B60(char force, char keep)
       if (*(char *)(e + 0x28c) != 0 && *(char *)(e + 0x28d) == 0) func_000F8AE0(e);
     }
   }
-  e = D_00324AFC;
-  if (e != 0 && !keep) {
+  if (D_00324AFC != 0 && !keep) {
     flags = *(unsigned short *)(D_00324884 + 0x10);
-    if (*(char *)(e + 0x308) != 0) {
+    if (*(char *)(D_00324AFC + 0x308) != 0) {
       if (flags & 8) {
         if (!(flags & 0x40)) func_0009D780(D_00324884);
         if (!(*(unsigned char *)(D_0032485C + 0x10) & 0x40)) func_0009D780(D_0032485C);
