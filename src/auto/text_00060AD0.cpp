@@ -5,8 +5,8 @@ struct Vec60 { float x,y,z,w; };
 struct Ent60 { char a[16]; char b[16]; char c[28]; int kind; };
 
 struct Entry61 { int a, b; float t0; int d, c0, c1; float t1; int z0, s0, s1; float t2; int z1, one; };
-static inline bool FEq61(float a, float b) { return a == b; }
-static inline float Lerp61(float a, float b, float t) { return (1.0f - t) * a + b * t; }
+static inline bool FEq61(const float &a, const float &b) { return a == b; }
+static inline float Lerp61(const float &a, const float &b, const float &t) { return (1.0f - t) * a + b * t; }
 
 unsigned char func_00060AD0(int p,int a,int b){int func_001100A0(...),func_0012F810(...);char func_0011B020(...);int func_0012F730(...);char x[16],y[16],z[16];int saved=p;int result;if((*(unsigned char *)(p+0xd0)&2)!=0)return 0;func_001100A0(p,&p);func_0012F810(y,a,p);func_0012F810(x,b,p);result=func_0011B020(saved,y,x,z,0,0);if(result){func_0012F730(b,z,p);return 1;}return 0;}
 
@@ -128,7 +128,7 @@ void func_00061130(void) {
   func_0012E590(&a,&b);
  }
  if(func_000B56A0()) D_002EF000=D_00307DB4-D_002EF004-0.04f;
- if(D_002EF004==0.0) t=0.0f;
+ if(0.0f==D_002EF004) t=0.0f;
  else t=(float)(unsigned int)(*(int*)(D_002EEFF8[0].a+4)-1)*((D_00307DB4-D_002EF000)/D_002EF004);
  func_0011F270(D_002EEFF8[0].a+4,t,&c,0);
  c.w=1.0f;
@@ -138,14 +138,15 @@ void func_00061130(void) {
  m[12]=c.x; m[13]=c.y; m[14]=c.z;
  m[3]=0; m[7]=0; m[11]=0; m[15]=1.0f;
  func_001105E0(D_00313B60,m,1);
- float g;
- if(D_002EF024==0.0) g=D_002EF018;
+ float f;
+ if(0.0f==D_002EF024) f=D_002EF018;
  else {
-  float f=(D_00307DB4-D_002EF020)/D_002EF024;
-  if(f<0.0f) f=0.0f; else if(f>1.0f) f=1.0f;
-  g=(1.0f-f)*D_002EF018+D_002EF01C*f;
+  float u=(D_00307DB4-D_002EF020)/D_002EF024;
+  if(u<0.0f) u=0.0f; else if(u>1.0f) u=1.0f;
+  f=(1.0f-u)*D_002EF018;
+  f+=D_002EF01C*u;
  }
- m[0]=g;
+ m[0]=f;
  func_001105E0(D_002EEFF0,m,0);
  if(D_002EF028){ func_00110000(D_00313B60); func_00110000(D_002EEFF0); D_002EF028=0; }
 }
