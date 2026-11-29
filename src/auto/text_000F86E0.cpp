@@ -301,7 +301,6 @@ void _func_000F8B60(char force, char keep)
   unsigned int i, j, k, n;
   int e;
   char a, b;
-  unsigned short flags;
 
   cur = GetCurrentCamera();
   prev = 0;
@@ -364,18 +363,17 @@ void _func_000F8B60(char force, char keep)
     }
   }
   if (D_00324AFC != 0 && !keep) {
-    flags = *(unsigned short *)(D_00324884 + 0x10);
     if (*(char *)(D_00324AFC + 0x308) != 0) {
-      if (flags & 8) {
-        if (!(flags & 0x40)) func_0009D780(D_00324884);
-        if (!(*(unsigned char *)(D_0032485C + 0x10) & 0x40)) func_0009D780(D_0032485C);
-        if (!(*(unsigned char *)(D_00324888 + 0x10) & 0x40)) func_0009D780(D_00324888);
+      if (*(unsigned short *)(D_00324884 + 0x10) & 8) {
+        if (!(*(unsigned short *)(D_00324884 + 0x10) & 0x40)) func_0009D780(D_00324884);
+        if (!(*(unsigned short *)(D_0032485C + 0x10) & 0x40)) func_0009D780(D_0032485C);
+        if (!(*(unsigned short *)(D_00324888 + 0x10) & 0x40)) func_0009D780(D_00324888);
       }
     } else {
-      if (!(flags & 8)) {
-        if (!(flags & 0x40)) func_0009D640(D_00324884);
-        if (!(*(unsigned char *)(D_0032485C + 0x10) & 0x40)) func_0009D640(D_0032485C);
-        if (!(*(unsigned char *)(D_00324888 + 0x10) & 0x40)) func_0009D640(D_00324888);
+      if (!(*(unsigned short *)(D_00324884 + 0x10) & 8)) {
+        if (!(*(unsigned short *)(D_00324884 + 0x10) & 0x40)) func_0009D640(D_00324884);
+        if (!(*(unsigned short *)(D_0032485C + 0x10) & 0x40)) func_0009D640(D_0032485C);
+        if (!(*(unsigned short *)(D_00324888 + 0x10) & 0x40)) func_0009D640(D_00324888);
       }
     }
   }
