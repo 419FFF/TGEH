@@ -19,29 +19,29 @@ void func_00021430(int param_1, char param_2)
  *(int*)p=1; *(int*)((char*)p+0xac)=0;
 }
 
-#pragma optimize("p", on)
+
 void func_00021500(int o)
 {
  extern float D_001D27B8,D_001E461C,D_001D32C8,D_001D32C4,D_001D27B0;
  extern char D_001D32A0; extern int D_00307DF8;
  int func_00110330(...); int *func_0009C7A0(...); float func_00131760(...);
- int func_0012ED20(...),func_0012E590(...),func_0012F120(...),func_0012FE20(...),func_001105E0(...);
- char func_00012360(...); int func_00021410(...),func_00020D20(...),func_00110000(...),func_000A2370(...),func_00088A50(...);
+ int func_0012ED20(void *,void *,float); int func_0012E590(...),func_0012F120(...),func_0012FE20(...),func_001105E0(...);
+ char func_00012360(...); int func_00021410(...),func_00020D20(...),func_00110000(...),func_000A2370(...); int func_00088A50(int,float,int);
  float func_000A2310(...);
  int *s=*(int **)(o+0x110); float *f=(float *)s;
- float z,y,t; int v[3],w[3]; __declspec(align(16)) int m[16]; int *p;
+ float z,y,t; double timer; int v[3],w[3]; __declspec(align(16)) int m[16]; int *p;
  if(s[1]==0 && ((double)f[20]!=(double)D_001D27B8 || (double)f[21]!=(double)D_001D27B8 || (double)f[22]!=(double)D_001D27B8)) {
  switch(s[0]) {
  case 0:
- f[43]=(float)((double)f[43]-(double)D_001E461C);
- if(!((double)f[43]<=(double)D_001D27B8)) break;
+ timer=(double)f[43]-(double)D_001E461C; f[43]=(float)timer;
+ if(!(timer<=(double)D_001D27B8)) break;
  if(*((char*)s+0xbc)) func_00110330(*(int*)(o+0x2c),1);
  s[0]=1;
  case 1:
- s[38]=s[16];s[39]=s[17];s[40]=s[18];
- s[23]=s[20];s[24]=s[21];s[25]=s[22];
+ *(Vector21500*)(s+38)=*(Vector21500*)(s+16);
+ *(Vector21500*)(s+23)=*(Vector21500*)(s+20);
  p=func_0009C7A0(o,&D_001D32A0,0);
- s[26]=p[0];s[27]=p[1];s[28]=p[2];
+ *(Vector21500*)(s+26)=*(Vector21500*)p;
  z=func_00131760()*f[37]+f[34];
  y=func_00131760()*f[36]+f[33];
  f[29]=func_00131760()*f[35]+f[32]; f[30]=y;f[31]=z;
@@ -53,10 +53,10 @@ void func_00021500(int o)
  func_0012F120(m);
  func_0012E590(s+26,s+29);
  func_0012FE20(m,s[26],s[27],s[28]);
- m[12]=s[38];m[13]=s[39];m[14]=s[40];
+ *(Vector21500*)(m+12)=*(Vector21500*)(s+38);
  func_001105E0(*(int*)(o+0x2c),m,1);
- func_0012ED20(w,o+0x30,1.05f);
- if(func_00012360(o,o+0xe8,*(int*)(o+0xf4),w,(int)**(float**)(s+46))) {
+ func_0012ED20(w,(void*)(o+0x30),1.05f);
+ if(func_00012360(o,o+0xe8,*(int*)(o+0xf4),w,(int)(double)**(float**)(s+46))) {
  *(int*)(D_00307DF8+0x178)=1;
  if(s[48]) func_00021410(o);
  }
@@ -71,8 +71,8 @@ void func_00021500(int o)
  func_001105E0(*(int*)(o+0x2c),s+4,1);
  func_00110000(*(int*)(o+0x2c));s[0]=1;return;
  case 2:
- f[43]=(float)((double)f[43]-(double)D_001E461C);
- if((double)f[43]<=(double)D_001D27B8) func_00020D20(o);
+ timer=(double)f[43]-(double)D_001E461C; f[43]=(float)timer;
+ if(timer<=(double)D_001D27B8) func_00020D20(o);
  return;
  case 1:
  if(!func_000A2370(s[48]+s[49]*64+0x34)) {
