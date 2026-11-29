@@ -7,7 +7,7 @@ struct S80570 { char pad[0xe0]; float e0, e4, e8, ec, f0, f4; unsigned int count
 struct V3_80570 { float x, y, z; };
 struct C80A70 { float x, y, z, w; };
 struct S80A70 { int p[3]; char r, g, b, a; int u[2]; int v[2]; int t[2]; int pad[2]; };
-static void Clear80860(int *t, int v)
+static __forceinline void Clear80860(int *t, int v)
 {
   t[0] = v; t[1] = v; t[2] = v; t[3] = v; t[4] = v; t[5] = v; t[6] = v; t[7] = v;
   t[8] = v; t[9] = v; t[10] = v; t[11] = v; t[12] = v; t[13] = v; t[14] = v; t[15] = v;
