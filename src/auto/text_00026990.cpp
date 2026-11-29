@@ -4,6 +4,7 @@
 extern "C" void *memset(void *, int, unsigned int);
 struct PathCell { unsigned short cost; union { unsigned char flags; struct { unsigned char weight : 4; unsigned char walkable : 1; unsigned char b5 : 1; unsigned char done : 1; unsigned char b7 : 1; }; }; unsigned char pad; };
 struct PathNode { unsigned char x, y; unsigned short idx; PathNode *next; PathNode *prev; };
+struct PathGrid { unsigned char width; unsigned char pad1[3]; PathCell *cells; unsigned char pad8; unsigned char startX; unsigned char startY; unsigned char padB; unsigned short start; };
 static inline unsigned short PathIndex(unsigned char *grid, unsigned char x, unsigned char y) { return (unsigned short)grid[0] * (unsigned short)y + (unsigned short)x; }
 static inline PathCell *PathGetCell(unsigned char *grid, unsigned int i) { return &(*(PathCell **)(grid + 4))[i]; }
 static inline int PathTest(unsigned char *bits, unsigned int n) { return bits[n >> 3] & (1 << (n & 7)); }
@@ -27,10 +28,10 @@ unsigned char func_00026990(unsigned char *obj, unsigned char x, unsigned char y
   unsigned int i;
 
   start = PathIndex(obj, x, y);
-  if (!(*(PathCell **)(obj + 4))[start].walkable)
+  if (!PathGetCell(obj, start)->walkable)
     return 0;
-  (*(PathCell **)(obj + 4))[start].done = 1;
-  (*(PathCell **)(obj + 4))[start].cost = 0;
+  PathGetCell(obj, start)->done = 1;
+  PathGetCell(obj, start)->cost = 0;
   *(unsigned short *)(obj + 0xc) = start;
   obj[9] = x;
   obj[10] = y;
@@ -40,9 +41,9 @@ unsigned char func_00026990(unsigned char *obj, unsigned char x, unsigned char y
   D_002EB610 = 0;
   D_002EB60C = 0;
   memset(vis, 0, sizeof(vis));
-  PathSetU(vis, start);
   D_002EB600 = 1;
   D_002ED354 = D_002EB608;
+  PathSetU(vis, start);
   do {
     count = 0;
     best = 0xffff;
@@ -67,7 +68,7 @@ unsigned char func_00026990(unsigned char *obj, unsigned char x, unsigned char y
           cand[count++] = n | hi;
       }
       if (node->y != w - 1) {
-        n = w + idx;
+        n = idx + w;
         if (!PathTest(vis, n))
           cand[count++] = n | hi;
       }
@@ -91,13 +92,11 @@ unsigned char func_00026990(unsigned char *obj, unsigned char x, unsigned char y
       if (best < 0xffff && best == p->cost && !p->done) {
         unsigned char wb;
         PathNode *nn, *head;
-        int k;
         p->done = 1;
         wb = obj[0];
-        k = D_002EB600;
+        nn = &D_002EB608[D_002EB600];
         head = D_002ED354;
-        nn = &D_002EB608[k];
-        D_002EB600 = k + 1;
+        D_002EB600++;
         head->prev = nn;
         nn->next = head;
         nn->idx = (unsigned short)c;
