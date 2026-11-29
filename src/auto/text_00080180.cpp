@@ -212,8 +212,6 @@ int _func_000688D0(...);
 int _func_00131990(...);
 int _func_0011BF40(...);
 int _func_0011BDD0(...);
-extern "C" void *memset(void *, int, unsigned int);
-#pragma intrinsic(memset)
 void _func_00080BE0(void)
 {
     if (_D_002FBAF0 != 0 && _D_002FBA94 == 0) {
