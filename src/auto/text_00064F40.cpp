@@ -152,6 +152,96 @@ float *_func_000655D0(unsigned int w, unsigned int h, float sx, float sy)
   return p;
 }
 
+void func_000658A0(Grid_658A0 *g)
+{
+  int func_00116FB0(...);
+  Spring_658A0 *func_00116A90(...);
+  float func_00131220(float);
+  unsigned nx, ny, x, y, n, i;
+  float dx, dy;
+
+  if (g->springs) {
+    func_00116FB0(g->springs);
+  }
+  nx = g->nx;
+  g->springs = 0;
+  g->count = 0;
+  ny = g->ny;
+  dx = g->w / (float)(nx - 1);
+  dy = g->h / (float)(ny - 1);
+  if (g->flags & 1) g->count = (ny - 1) * nx + (nx - 1) * ny;
+  if (g->flags & 2) g->count += (ny - 1) * (nx - 1) * 2;
+  if (g->flags & 4) g->count += (nx - 2) * ny + (ny - 2) * nx;
+  if (g->count) {
+    g->springs = func_00116A90(g->count * sizeof(Spring_658A0), 1, 1);
+    n = 0;
+    for (y = 0; y < ny; y++) {
+      for (x = 0; x < nx; x++) {
+        if (g->flags & 1) {
+          if (y > 0) {
+            g->springs[n].i0 = y * nx + x;
+            g->springs[n].i1 = (y - 1) * nx + x;
+            g->springs[n].k8 = g->a14;
+            g->springs[n].kc = g->a18;
+            g->springs[n].len = dy;
+            n++;
+          }
+          if (x > 0) {
+            g->springs[n].i0 = nx * y + x;
+            g->springs[n].i1 = nx * y + x - 1;
+            g->springs[n].k8 = g->a14;
+            g->springs[n].kc = g->a18;
+            g->springs[n].len = dx;
+            n++;
+          }
+        }
+        if ((g->flags & 2) && x > 0) {
+          if (y > 0) {
+            g->springs[n].i0 = y * nx + x;
+            g->springs[n].i1 = (y - 1) * nx + x - 1;
+            g->springs[n].k8 = g->a1c;
+            g->springs[n].kc = g->a20;
+            g->springs[n].len = func_00131220(dy * dy + dx * dx);
+            n++;
+          }
+          if (y < ny - 1) {
+            g->springs[n].i0 = y * nx + x;
+            g->springs[n].i1 = (y + 1) * nx + x - 1;
+            g->springs[n].k8 = g->a1c;
+            g->springs[n].kc = g->a20;
+            g->springs[n].len = func_00131220(dy * dy + dx * dx);
+            n++;
+          }
+        }
+        if (g->flags & 4) {
+          if (y > 1) {
+            g->springs[n].i0 = y * nx + x;
+            g->springs[n].i1 = (y - 2) * nx + x;
+            g->springs[n].k8 = g->a24;
+            g->springs[n].kc = g->a28;
+            g->springs[n].len = dy + dy;
+            n++;
+          }
+          if (x > 1) {
+            g->springs[n].i0 = nx * y + x;
+            g->springs[n].i1 = nx * y + x - 2;
+            g->springs[n].k8 = g->a24;
+            g->springs[n].kc = g->a28;
+            g->springs[n].len = dx + dx;
+            n++;
+          }
+        }
+      }
+    }
+    for (i = 0; i < g->count; i++) {
+      g->springs[i].f1c = g->springs[i].len * g->s3c;
+      g->springs[i].f20 = g->springs[i].len * g->s40;
+      g->springs[i].f14 = g->springs[i].f1c * g->springs[i].f1c;
+      g->springs[i].f18 = g->springs[i].f20 * g->springs[i].f20;
+    }
+  }
+}
+
 void func_00065C60(int p,volatile float f){extern volatile float D_001D27B8,D_001D27B0;unsigned int n=*(unsigned int*)(p+0x4c);int i=0;int off=0;while(i<(int)n){int base=*(int*)(p+0x50);*(volatile float*)(base+off+4)=f;if(f>D_001D27B8)*(volatile float*)(base+off)=D_001D27B0/f;else *(int*)(base+off)=0;i++;off+=0x58;}}
 
 void func_00065CC0(int p,int a,int b,float f){extern float D_001D27B8,D_001D27B0;int off=*(int*)(p+8)*b+a;off*=0x58;int base=*(int*)(p+0x50);*(float*)(base+off+4)=f;if(f>D_001D27B8){volatile float divisor=f;*(float*)(base+off)=D_001D27B0/divisor;}else *(int*)(base+off)=0;}
