@@ -11,13 +11,89 @@ struct S80A70 { int p[3]; char r, g, b, a; int u[2]; int v[2]; int t[2]; int pad
 int func_00080180(int param_1, int *pos, int *range)
 {
   extern int D_002FBA80;
+  extern int D_001D6770, D_001D6774, D_001D6778, D_001D677C;
+  extern short D_001D6780;
+  extern char D_001D6768;
   extern int D_002FBA00;
-  float func_00131760(void);
   int func_0010F750(...);
+  int func_00116A90(...);
+  int func_0011E840(...);
+  float func_00131760(void);
   int self;
+  unsigned int i;
+  float *p;
+  unsigned char *e;
+  int s[0x3d];
+
   self = func_0010F750(param_1, D_002FBA80, 0x110);
-  *(float *)(self + 4) = func_00131760();
-  (&D_002FBA00)[1] = self;
+  *(int *)(self + 0xfc) = func_00116A90(1000, 1, 0);
+  *(int *)(self + 0xf8) = 0x19;
+  *(int *)(self + 0xe0) = pos[0];
+  *(int *)(self + 0xe4) = pos[1];
+  *(int *)(self + 0xe8) = pos[2];
+  *(int *)(self + 0xec) = range[0];
+  *(int *)(self + 0xf0) = range[1];
+  *(int *)(self + 0xf4) = range[2];
+#define F(o) (*(float *)(self + (o)))
+  for (i = 0; i < 1000; i += 0x28) {
+    p = (float *)(*(int *)(self + 0xfc) + i);
+    p[0] = func_00131760() * F(0xec) * 2 + (F(0xe0) - F(0xec));
+    p[1] = func_00131760() * F(0xf0) * 2 + (F(0xe4) - F(0xf0));
+    p[2] = func_00131760() * F(0xf4) * 2 + (F(0xe8) - F(0xf4));
+    p[3] = func_00131760() * F(0xec) * 2 + (F(0xe0) - F(0xec));
+    p[4] = func_00131760() * F(0xf0) * 2 + (F(0xe4) - F(0xf0));
+    p[5] = func_00131760() * F(0xf4) * 2 + (F(0xe8) - F(0xf4));
+    p[6] = p[0] - p[3];
+    p[7] = p[1] - p[4];
+    p[8] = p[2] - p[5];
+    p[9] = func_00131760();
+  }
+#undef F
+  memset(s, 0, sizeof(s));
+  s[0x24] = 2;
+  s[0x25] = 2;
+  s[0x2a] = 3;
+  s[0x2b] = 3;
+  s[0x2c] = 3;
+  s[0x2d] = 3;
+  s[0] = D_001D6770;
+  s[1] = D_001D6774;
+  s[2] = D_001D6778;
+  s[0x2e] = 4;
+  s[0x2f] = 5;
+  s[0x20] = 0;
+  s[0x21] = 0;
+  s[0x22] = 0;
+  s[0x23] = 0;
+  s[0x30] = 0;
+  s[0x36] = 0;
+  s[0x35] = 0;
+  s[0x37] = 0;
+  s[0x3c] = 10;
+  s[0x39] = 0x19;
+  s[3] = D_001D677C;
+  *(short *)&s[4] = D_001D6780;
+  s[0x3b] = 0;
+  *(int *)(self + 0x100) = func_0011E840(&D_001D6768, s);
+  for (i = 0; i < 0x19; i++) {
+    e = (unsigned char *)(*(int *)(*(int *)(self + 0x100) + 0x14c) + i * 0x30);
+    *(int *)(e + 0x20) = 0x3fc00000;
+    *(int *)(e + 0x24) = 0x3f800000;
+    *(int *)(e + 0x18) = 0;
+    *(int *)(e + 0x1c) = 0;
+    *(int *)(e + 0x10) = 0x3f800000;
+    *(int *)(e + 0x14) = 0x3f800000;
+    e[0xc] = 0;
+    e[0xd] = 0;
+    e[0xe] = 0;
+    e[0xf] = 0xff;
+  }
+  for (i = 0; i < 0x20; i++) {
+    if ((&D_002FBA00)[i] == 0) {
+      (&D_002FBA00)[i] = self;
+      return self;
+    }
+  }
   return self;
 }
 
