@@ -1,14 +1,29 @@
 /* 13 functions from 0x00080180 to 0x00080F1F, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
 struct S80570 { char pad[0xe0]; float e0, e4, e8, ec, f0, f4; unsigned int count; float *items; int *obj; };
 struct V3_80570 { float x, y, z; };
 struct C80A70 { float x, y, z, w; };
 struct S80A70 { int p[3]; char r, g, b, a; int u[2]; int v[2]; int t[2]; int pad[2]; };
 
+int func_00080180(int param_1, int *pos, int *range)
+{
+  extern int D_002FBA80;
+  extern int D_002FBA00;
+  float func_00131760(void);
+  int func_0010F750(...);
+  int self;
+  self = func_0010F750(param_1, D_002FBA80, 0x110);
+  *(float *)(self + 4) = func_00131760();
+  (&D_002FBA00)[1] = self;
+  return self;
+}
+
 void func_00080540(void *p){void func_00110760(...); void func_00116FB0(...); func_00110760(*(int*)((char*)p+0x100)); func_00116FB0(*(int*)((char*)p+0xfc));}
 
-void __cdecl _func_00080570(S80570 *self)
+void __cdecl _func_00080570(unsigned int param_1)
 {
   extern unsigned int D_002FBA88, D_002FBA84;
   extern char D_002FB988[];
@@ -17,24 +32,26 @@ void __cdecl _func_00080570(S80570 *self)
   int func_0011E690(...);
   float t;
   unsigned int uVar7, local_4, off;
-  float *pfVar5, *pfVar8;
+  float *pfVar5, *pfVar8, *p;
   int iVar6, local_8;
+  S80570 *self = (S80570 *)param_1;
 
   D_002FBA88 = D_002FBA88 + 1;
-  uVar7 = (unsigned int)self;
+  uVar7 = param_1;
   if (D_002FBA88 >= D_002FBA84) {
     uVar7 = 0;
     do {
-      *(float *)(D_002FB988 + uVar7) = D_001D37D0 * *(float *)(D_002FB988 + uVar7) + (func_00131760() * D_001D31C8 - D_001D2B64) * D_001D386C;
-      *(float *)(D_002FB988 + uVar7 + 4) = D_001D37D0 * *(float *)(D_002FB988 + uVar7 + 4) + (func_00131760() * D_001D31C8 - D_001D2B64) * D_001D386C;
-      t = D_001D37D0 * *(float *)(D_002FB988 + uVar7 + 8) + (func_00131760() * D_001D31C8 - D_001D2B64) * D_001D386C;
-      *(float *)(D_002FB988 + uVar7 + 8) = t;
-      if (*(float *)(D_002FB988 + uVar7) < D_001D65B4) *(unsigned int *)(D_002FB988 + uVar7) = 0xc0a00000;
-      if (*(float *)(D_002FB988 + uVar7 + 4) < D_001D65B4) *(unsigned int *)(D_002FB988 + uVar7 + 4) = 0xc0a00000;
-      if (t < D_001D65B4) *(unsigned int *)(D_002FB988 + uVar7 + 8) = 0xc0a00000;
-      if (*(float *)(D_002FB988 + uVar7) > D_001D2B64) *(unsigned int *)(D_002FB988 + uVar7) = 0x40a00000;
-      if (*(float *)(D_002FB988 + uVar7 + 4) > D_001D2B64) *(unsigned int *)(D_002FB988 + uVar7 + 4) = 0x40a00000;
-      if (*(float *)(D_002FB988 + uVar7 + 8) > D_001D2B64) *(unsigned int *)(D_002FB988 + uVar7 + 8) = 0x40a00000;
+      p = (float *)(D_002FB988 + uVar7);
+      p[0] = (float)(((double)func_00131760() * D_001D31C8 - D_001D2B64) * D_001D386C + (double)p[0] * D_001D37D0);
+      p[1] = (func_00131760() * D_001D31C8 - D_001D2B64) * D_001D386C + p[1] * D_001D37D0;
+      t = (float)(((double)func_00131760() * D_001D31C8 - D_001D2B64) * D_001D386C + (double)p[2] * D_001D37D0);
+      p[2] = t;
+      if (p[0] < D_001D65B4) *(unsigned int *)&p[0] = 0xc0a00000;
+      if (p[1] < D_001D65B4) *(unsigned int *)&p[1] = 0xc0a00000;
+      if (t < D_001D65B4) *(unsigned int *)&p[2] = 0xc0a00000;
+      if (p[0] > D_001D2B64) *(unsigned int *)&p[0] = 0x40a00000;
+      if (p[1] > D_001D2B64) *(unsigned int *)&p[1] = 0x40a00000;
+      if (p[2] > D_001D2B64) *(unsigned int *)&p[2] = 0x40a00000;
       uVar7 = uVar7 + 0xc;
     } while (uVar7 < 0x78);
     D_002FBA88 = 0;
