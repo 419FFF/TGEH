@@ -2,7 +2,155 @@
 #include "common.h"
 #include "ghidra.h"
 
+struct Spring_658A0 {
+  short unk_0;
+  unsigned short i0;
+  unsigned short i1;
+  short unk_6;
+  int k8;
+  int kc;
+  float len;
+  float f14;
+  float f18;
+  float f1c;
+  float f20;
+};
+
+struct Grid_658A0 {
+  float w;
+  float h;
+  unsigned nx;
+  unsigned ny;
+  unsigned flags;
+  int a14, a18;
+  int a1c, a20;
+  int a24, a28;
+  char unk_2c[0x3c - 0x2c];
+  float s3c;
+  float s40;
+  char unk_44[0x68 - 0x44];
+  unsigned count;
+  Spring_658A0 *springs;
+};
+
+void func_00065420(void)
+{
+  int func_001383B0(...);
+  int func_00133F30(...);
+  int func_000688D0(...);
+  int func_0011E4A0(...);
+  int func_00120750(...);
+  extern int D_002F7714, D_002F770C, D_002F7718;
+  float func_001206B0(...);
+  unsigned int L[29];
+
+  if ((D_002F7714 != 0) && (D_002F770C != 3)) {
+    L[2] = 0;
+    L[3] = 0;
+    L[0] = 0x3f800000;
+    L[1] = 0x3f800000;
+    func_001383B0();
+    L[27] = 2;
+    L[26] = 6;
+    L[20] = 0;
+    L[14] = 0;
+    L[10] = 0;
+    L[9] = 0;
+    L[8] = 0;
+    L[25] = 1;
+    if (D_002F770C == 2) {
+      L[18] = 1;
+      L[19] = 0;
+      func_00133F30(&L[8]);
+      L[4] = 0;
+      L[5] = 0;
+      L[6] = 0;
+      L[7] = 0;
+      func_000688D0();
+      func_0011E4A0(0,0,0x44200000,0x43f00000,&L[2],&L[0],&L[4],0x3f800000);
+    }
+    else {
+      L[18] = 0;
+      L[19] = 1;
+      func_00133F30(&L[8]);
+      *(float *)&L[4] = 0.0f;
+      *(float *)&L[5] = 0.0f;
+      *(float *)&L[6] = 0.0f;
+      *(float *)&L[7] = 0.0f;
+      func_000688D0();
+      func_0011E4A0(0,0,0x44200000,0x43f00000,&L[2],&L[0],&L[4],0x3f800000);
+    }
+    func_000688D0();
+    func_00120750(D_002F7718,0);
+    func_001206B0();
+  }
+}
+
 void func_00065550(void){extern unsigned int D_002F7714,D_002F770C,D_002F7710;extern int D_002F7720,D_002F7730;int func_00064F40(...);int func_00110000(...);unsigned int mode=3;D_002F7714=1;D_002F770C=mode;D_002F7710=0x3f800000;func_00064F40();D_002F770C=mode;D_002F7710=0x3f800000;func_00064F40();D_002F770C=mode;D_002F7710=0x3f800000;func_00064F40();int v=*(int*)(D_002F7720+0x2c);D_002F770C=mode;D_002F7710=0x3f800000;func_00110000(v);func_00110000(D_002F7730);}
+
+float *_func_000655D0(unsigned int w, unsigned int h, float sx, float sy)
+{
+  int func_00116A90(...);
+  extern float D_001D27B8;
+  float *p;
+  int row;
+  unsigned int y;
+  if (w < 2) return 0;
+  if (h < 2) return 0;
+  if (sx <= D_001D27B8) return 0;
+  if (sy <= D_001D27B8) return 0;
+  p = (float *)func_00116A90(0x80, 1, 1);
+  p[0] = sx;
+  *(unsigned int *)(p + 0x13) = w * h;
+  *(unsigned int *)(p + 2) = w;
+  *(unsigned int *)(p + 3) = h;
+  p[1] = sy;
+  *(int *)(p + 0x14) = func_00116A90(w * h * 0x58, 1, 1);
+  p[0xf] = 1.01f;
+  p[0x10] = 0.9f;
+  p[0x11] = 100.0f;
+  float dx = sx / (float)(w - 1);
+  float dy = sy / (float)(h - 1);
+  for (y = 0, row = 0; y < h; y++, row += w) {
+    unsigned int x = 0;
+    if ((int)w >= 4) {
+      float hx = sx * 0.5f;
+      float fy = (float)y * dy - sy * 0.5f;
+      int j = 2;
+      int off = row * 0x58 + 0x58;
+      do {
+        *(float *)(off - 0x50 + *(int *)(p + 0x14)) = (float)x * dx - hx;
+        *(int *)(off - 0x4c + *(int *)(p + 0x14)) = 0;
+        *(float *)(off - 0x48 + *(int *)(p + 0x14)) = fy;
+        *(float *)(off + 8 + *(int *)(p + 0x14)) = (float)(unsigned)(j - 1) * dx - hx;
+        *(int *)(off + 0xc + *(int *)(p + 0x14)) = 0;
+        *(float *)(off + 0x10 + *(int *)(p + 0x14)) = fy;
+        *(float *)(off + 0x60 + *(int *)(p + 0x14)) = (float)(unsigned)j * dx - hx;
+        *(int *)(off + 0x64 + *(int *)(p + 0x14)) = 0;
+        *(float *)(off + 0x68 + *(int *)(p + 0x14)) = fy;
+        *(float *)(off + 0xb8 + *(int *)(p + 0x14)) = (float)(unsigned)(x + 3) * dx - hx;
+        *(int *)(off + 0xbc + *(int *)(p + 0x14)) = 0;
+        *(float *)(off + 0xc0 + *(int *)(p + 0x14)) = fy;
+        off += 0x160;
+        x += 4;
+        j += 4;
+      } while (x < w - 3);
+    }
+    if (x < w) {
+      float hx = sx * 0.5f;
+      float fy = (float)y * dy;
+      int off = (row + x) * 0x58;
+      do {
+        *(float *)(off + 8 + *(int *)(p + 0x14)) = (float)x * dx - hx;
+        *(int *)(off + 0xc + *(int *)(p + 0x14)) = 0;
+        *(float *)(off + 0x10 + *(int *)(p + 0x14)) = fy - sy * 0.5f;
+        x++;
+        off += 0x58;
+      } while (x < w);
+    }
+  }
+  return p;
+}
 
 void func_00065C60(int p,volatile float f){extern volatile float D_001D27B8,D_001D27B0;unsigned int n=*(unsigned int*)(p+0x4c);int i=0;int off=0;while(i<(int)n){int base=*(int*)(p+0x50);*(volatile float*)(base+off+4)=f;if(f>D_001D27B8)*(volatile float*)(base+off)=D_001D27B0/f;else *(int*)(base+off)=0;i++;off+=0x58;}}
 
@@ -30,6 +178,10 @@ void _func_00065D90(int param_1, float param_2, int param_3, int param_4)
   *(int *)(param_1 + 0x38) = param_4;
 }
 
+int func_00065DB0(int p,float value,int *src){int func_00116E50(...);int count=*(int *)(p+0x70);int size=count*20;int base=func_00116E50(*(int *)(p+0x74),size+20,1,1);*(int *)(p+0x74)=base;float *entry=(float *)(size+(char *)base);entry[4]=value;int *dst=(int *)(*(int *)(p+0x74)+size);dst[0]=src[0];dst[1]=src[1];dst[2]=src[2];dst[3]=src[3];*(int *)(p+0x70)=*(int *)(p+0x70)+1;return count;}
+
+int func_00065E10(int p,int *src,int value){int func_00116E50(...);float func_0012E8C0(...);int count=*(int *)(p+0x78);int size=count*16;int base=func_00116E50(*(int *)(p+0x7c),size+16,1,1);*(int *)(p+0x7c)=base;char *dst=(char *)size+base;*(int *)(dst)=src[0];*(int *)(dst+4)=src[1];*(int *)(dst+8)=src[2];float v=func_0012E8C0(src,value);*(float *)((char *)size+*(int *)(p+0x7c)+12)=v;*(int *)(p+0x78)=*(int *)(p+0x78)+1;return count;}
+
 void func_00065E70(int param_1)
 {
   int func_00116FB0(...);
@@ -48,4 +200,7 @@ void func_00065E70(int param_1)
   func_00116FB0(param_1);
   return;
 }
+
+extern void *memcpy(void *, const void *, unsigned int);
+void func_00065EC0(int param_1, int param_2, int *param_3){extern int D_002F7734;int func_0010F750(...);int p=func_0010F750(param_1,D_002F7734,0x140);memcpy((void*)(p+0xe0),param_3,0x54);*(int*)(p+0x134)=param_2;}
 
