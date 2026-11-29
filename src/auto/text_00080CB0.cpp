@@ -17,4 +17,4 @@ int _func_00131990(...);
 int _func_0011BF40(...);
 int _func_0011BDD0(...);
 
-void func_00080CB0(void){extern int D_002FBAF0,D_00313B60,D_002FBA90,D_002FBA94; extern char D_002FBA98; void func_0011FED0(...);void func_00136480(...);void func_0012F120(...);void func_001364D0(...);void func_00133F30(...);void func_0013C980(...); __declspec(align(16)) float a[16]; __declspec(align(16)) float b[16]; if(D_002FBAF0){func_0011FED0(D_00313B60,&a[0]);func_00136480(D_00313B60,&a[0]);func_0012F120(&b[0]);func_001364D0(&b[0]);func_00133F30(&D_002FBA98);func_0013C980(D_002FBA94,D_002FBA90,0);}}
+void func_00080CB0(void){extern int D_002FBAF0,D_00313B60,D_002FBA90,D_002FBA94; extern char D_002FBA98; void func_0011FED0(...);void func_00136480(...);void func_0012F120(...);void func_001364D0(...);void func_00133F30(...);void func_0013C980(...); __declspec(align(16)) char a[0x40]; __declspec(align(16)) char b[0x40]; if(D_002FBAF0){func_0011FED0(D_00313B60,a);func_00136480(D_00313B60,a);func_0012F120(b);func_001364D0(b);func_00133F30(&D_002FBA98);func_0013C980(D_002FBA94,D_002FBA90,0);}}
