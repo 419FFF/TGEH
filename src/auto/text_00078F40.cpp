@@ -209,6 +209,72 @@ void func_00079580(void) {
     func_0011D0E0((int)&D_001D6510);
 }
 
+void _func_00079590(int *param_1, undefined4 param_2)
+{
+  int func_0011CD40(...);
+  int func_0011CDF0(...);
+  int func_0011CE10(...);
+  int func_0011CE20(...);
+  int func_0011CE30(...);
+  int func_0011CE50(...);
+  int func_0011CF30(...);
+  int func_0011CFC0(...);
+  float func_00131760(...);
+  float func_0012EA60(...);
+  extern float D_001D27B0;
+  extern float D_001D29E0;
+  extern float D_001D411C;
+  unsigned int i;
+  float f;
+
+  *param_1 = func_0011CD40(10, 10, 1, 4, 1);
+  for (i = 0; i < 0x78; i += 0xc) {
+    f = func_00131760();
+    *(float *)(i + *(int *)(*param_1 + 4)) = f + f - D_001D27B0;
+    f = func_00131760();
+    *(float *)(*(int *)(*param_1 + 4) + 4 + i) = f + f - D_001D27B0;
+    f = func_00131760();
+    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = f + f - D_001D27B0;
+    func_0012EA60((float *)(*(int *)(*param_1 + 4) + i));
+    *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + i) * 2;
+    *(float *)(*(int *)(*param_1 + 4) + 4 + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 4 + i) * 2;
+    *(float *)(*(int *)(*param_1 + 4) + 8 + i) = func_00131760() * *(float *)(*(int *)(*param_1 + 4) + 8 + i) * 2;
+  }
+#define NEG(o) *(float *)(*(int *)(*param_1 + 0xc) + (o)) = (float)-((double)*(float *)(*(int *)(*param_1 + 4) + (o)) * D_001D29E0)
+#define ONE(o) *(undefined4 *)(*(int *)(*param_1 + 0xc) + (o)) = 0x3f800000
+  NEG(0); ONE(4); NEG(8);
+  NEG(0xc); ONE(0x10); NEG(0x14);
+  NEG(0x18); ONE(0x1c); NEG(0x20);
+  NEG(0x24); ONE(0x28); NEG(0x2c);
+  NEG(0x30); ONE(0x34); NEG(0x38);
+  NEG(0x3c); ONE(0x40); NEG(0x44);
+  NEG(0x48); ONE(0x4c); NEG(0x50);
+  NEG(0x54); ONE(0x58); NEG(0x5c);
+  NEG(0x60); ONE(0x64); NEG(0x68);
+  NEG(0x6c); ONE(0x70); NEG(0x74);
+#undef NEG
+#undef ONE
+  **(undefined4 **)(*param_1 + 0x14) = 0x3f000000;
+  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 4) = 0x3f000000;
+  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f000000;
+  *(undefined4 *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f800000;
+  for (i = 0; i < 0x20; i += 8) {
+    *(float *)(i + *(int *)(*param_1 + 0x1c)) = (func_00131760() + D_001D27B0) * D_001D411C;
+    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + i) = (func_00131760() + D_001D27B0) * D_001D411C;
+  }
+  **(undefined4 **)(*param_1 + 0x24) = 0;
+  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 4) = 0;
+  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
+  *(undefined4 *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
+  func_0011CDF0(param_2);
+  func_0011CE10(param_2, 0);
+  func_0011CE20(param_2, 0);
+  func_0011CE30(param_2, 0x41c80000, 0x41f00000);
+  func_0011CE50(param_2, 0xbf266666, 0xbf400000, 0xbf400000, 0xbe99999a);
+  func_0011CF30(param_2, 0xc1700000, 0xc1700000);
+  func_0011CFC0(param_2, 0x41700000);
+}
+
 void _func_00079950(void)
 {
   extern int D_001D651C;
