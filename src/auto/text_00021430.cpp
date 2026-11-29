@@ -1,5 +1,6 @@
 /* 7 functions from 0x00021430 to 0x0002201B, found by Ghidra. */
 #include "common.h"
+struct Vector21500 { int x,y,z; };
 
 void func_00021430(int param_1, char param_2)
 {
@@ -18,6 +19,77 @@ void func_00021430(int param_1, char param_2)
  *(int*)p=1; *(int*)((char*)p+0xac)=0;
 }
 
+#pragma optimize("p", on)
+void func_00021500(int o)
+{
+ extern float D_001D27B8,D_001E461C,D_001D32C8,D_001D32C4,D_001D27B0;
+ extern char D_001D32A0; extern int D_00307DF8;
+ int func_00110330(...); int *func_0009C7A0(...); float func_00131760(...);
+ int func_0012ED20(...),func_0012E590(...),func_0012F120(...),func_0012FE20(...),func_001105E0(...);
+ char func_00012360(...); int func_00021410(...),func_00020D20(...),func_00110000(...),func_000A2370(...),func_00088A50(...);
+ float func_000A2310(...);
+ int *s=*(int **)(o+0x110); float *f=(float *)s;
+ float z,y,t; int v[3],w[3]; __declspec(align(16)) int m[16]; int *p;
+ if(s[1]==0 && ((double)f[20]!=(double)D_001D27B8 || (double)f[21]!=(double)D_001D27B8 || (double)f[22]!=(double)D_001D27B8)) {
+ switch(s[0]) {
+ case 0:
+ f[43]=(float)((double)f[43]-(double)D_001E461C);
+ if(!((double)f[43]<=(double)D_001D27B8)) break;
+ if(*((char*)s+0xbc)) func_00110330(*(int*)(o+0x2c),1);
+ s[0]=1;
+ case 1:
+ s[38]=s[16];s[39]=s[17];s[40]=s[18];
+ s[23]=s[20];s[24]=s[21];s[25]=s[22];
+ p=func_0009C7A0(o,&D_001D32A0,0);
+ s[26]=p[0];s[27]=p[1];s[28]=p[2];
+ z=func_00131760()*f[37]+f[34];
+ y=func_00131760()*f[36]+f[33];
+ f[29]=func_00131760()*f[35]+f[32]; f[30]=y;f[31]=z;
+ s[0]=2;
+ case 2:
+ func_0012ED20(v,s+23,D_001E461C);
+ func_0012E590(s+38,v);
+ f[24]=(float)((double)f[24]-(double)D_001E461C*(double)f[45]);
+ func_0012F120(m);
+ func_0012E590(s+26,s+29);
+ func_0012FE20(m,s[26],s[27],s[28]);
+ m[12]=s[38];m[13]=s[39];m[14]=s[40];
+ func_001105E0(*(int*)(o+0x2c),m,1);
+ func_0012ED20(w,o+0x30,1.05f);
+ if(func_00012360(o,o+0xe8,*(int*)(o+0xf4),w,(int)**(float**)(s+46))) {
+ *(int*)(D_00307DF8+0x178)=1;
+ if(s[48]) func_00021410(o);
+ }
+ if((double)f[39]<=(double)f[44]) func_00021430(o,0);
+ break;
+ }
+ }
+ switch(s[1]) {
+ case 3:
+ s[1]=0;
+ func_00110330(*(int*)(o+0x2c),1);
+ func_001105E0(*(int*)(o+0x2c),s+4,1);
+ func_00110000(*(int*)(o+0x2c));s[0]=1;return;
+ case 2:
+ f[43]=(float)((double)f[43]-(double)D_001E461C);
+ if((double)f[43]<=(double)D_001D27B8) func_00020D20(o);
+ return;
+ case 1:
+ if(!func_000A2370(s[48]+s[49]*64+0x34)) {
+ s[1]=2;func_00021430(o,1);
+ if(s[0]==1) {
+ func_00020D20(o);s[1]=0;
+ func_00110330(*(int*)(o+0x2c),1);
+ func_001105E0(*(int*)(o+0x2c),s+4,1);
+ func_00110000(*(int*)(o+0x2c));
+ }
+ } else if(*((char*)s+0xbc)) {
+ t=(D_001D32C8-func_000A2310(s[48]+s[49]*64+0x34))*D_001D32C4;
+ if((double)t>=(double)D_001D27B0) func_00088A50(*(int*)(s[48]+s[49]*64+0x30),t,1);
+ }
+ }
+}
+#pragma optimize("", on)
 void func_000218D0(int param_1)
 {
   int func_000210D0(...);
@@ -26,6 +98,60 @@ void func_000218D0(int param_1)
     func_000210D0(param_1);
   }
   func_00116FB0(*(int *)(param_1 + 0x110));
+}
+
+void func_00021900(int o)
+{
+ extern char D_001D2940, D_001D3314, D_001D2A30, D_001D2AA4, D_001D3304, D_001D32F4, D_001D32E4, D_001D32D8, D_001D32CC; extern int D_00307D10;
+ int *func_00116A90(...); int func_00110060(...); float func_00047510(...); int func_0012F7A0(...); int *func_0009CD40(...); int *func_0009C7A0(...);
+ int func_00048720(...); int func_00048820(...); int func_00045CC0(...); float func_0012EA60(...); int func_000A22B0(...); int func_001313C0(...); int func_00110300(...);
+ int *s; float *f; __declspec(align(16)) int m[19]; int v[3]; int w[3]; int x[3]; int *q; int *p; int k; int r;
+ s = func_00116A90(0x8c, 1, 1);
+ *(int **)(o + 0x110) = s;
+ f = (float *)s;
+ func_00110060(*(int *)(o + 0x2c), m);
+ s[0xc] = 0; s[0xd] = 0x3f800000; s[0xe] = 0;
+ f[0x10] = func_00047510(m[10], m[12]);
+ v[0] = *(int *)(o + 0xe8); v[2] = *(int *)(o + 0xf0); v[1] = 0;
+ func_0012F7A0(v, m);
+ s[9] = v[0]; s[10] = v[1]; s[11] = v[2];
+ p = func_0009CD40(o, &D_001D2940);
+ if (p) { s[0x15] = p[0x15]; s[0x16] = p[0x16]; s[0x17] = p[0x17]; }
+ else { s[0x15] = 0x44480000; s[0x16] = 0x44160000; s[0x17] = 0x43480000; }
+ q = func_0009C7A0(o, &D_001D2940, 0);
+ if (q) { s[0x15] = q[0]; s[0x16] = q[1]; s[0x17] = q[2]; }
+ s[0x18] = (int)func_0009C7A0(o, &D_001D3314, 0);
+ s[0x19] = (int)func_0009C7A0(o, &D_001D2A30, 0);
+ q = func_0009C7A0(o, &D_001D2AA4, 0);
+ if (q) s[0x13] = *q; else s[0x13] = 0;
+ *(char *)(s + 0xf) = 0;
+ q = func_0009C7A0(o, &D_001D3304, 0);
+ if (q) { *(char *)(s + 0xf) = 1; s[0x11] = *q; }
+ q = func_0009C7A0(o, &D_001D32F4, 0);
+ if (q) s[0x12] = *q; else *(char *)((int)s + 0x3d) = 1;
+ s[1] = *(int *)(o + 0x130);
+ k = (int)(*(float *)(o + 0x134) / *(float *)(s[1] + 0x74));
+ s[2] = k << 1;
+ s[3] = func_00048720(D_00307D10, k << 1, s[1], o);
+ *(char *)(o + 0x174) = 0;
+ s[0] = 0;
+ w[0] = *(int *)(o + 0xe8); w[2] = *(int *)(o + 0xf0); w[1] = 0;
+ func_00110060(*(int *)(o + 0x2c), m);
+ func_0012F7A0(w, m);
+ func_00048820(*(int *)(s[3] + 8), w);
+ s[9] = w[0]; s[10] = w[1]; s[11] = w[2];
+ s[6] = w[0]; s[7] = w[1]; s[8] = w[2];
+ func_00045CC0(s[3], w);
+ x[0] = m[10]; x[1] = 0; x[2] = m[12];
+ func_0012EA60(x);
+ s[4] = x[0]; s[5] = x[2];
+ q = func_0009C7A0(o, &D_001D32E4, 0);
+ if (q) k = *q; else k = 0x41c00000;
+ func_000A22B0(o + 0x64, 2, 0, 0xFFFF, k, 0);
+ q = func_0009C7A0(o, &D_001D32D8, 0);
+ s[0x1a] = func_001313C0(*q);
+ r = func_00110300(*(int *)(o + 0x2c), &D_001D32CC, 0);
+ *(unsigned char *)(r + 0x20) &= 0xfb;
 }
 
 void func_00021BD0(int param_1)
