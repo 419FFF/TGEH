@@ -24,5 +24,5 @@ char _func_000E4FD0(int unused, int *obj)
  do { if (*p==0) { char *dst=(char *)obj+i*40; *(int *)(dst+0xd94)=1; _func_00131310(); *(int *)(dst+0xd9c)=*(int *)((char *)obj+0xe0c+i*4); return 1; } ++i; p+=10; } while(i!=3);
  return 0;
 }
-#pragma optimize("", off)
 
+#pragma optimize("", on)
