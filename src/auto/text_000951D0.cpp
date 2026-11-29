@@ -4,6 +4,14 @@
 #include <xmmintrin.h>
 
 
+void func_000951D0(int *p, undefined4 q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...); float func_00131760(...); float func_0012EA60(...); extern float _D_001D27EC,_D_001D5444,_D_001D4270,_D_001D3AE0,_D_001D313C,_D_001D6E28; unsigned int i; unsigned int j; *p=func_0011CD40(20,20,1,4,1); for(i=0;i<240;i+=12){*(float *)(*(int *)(*p+4)+i)=func_00131760()-_D_001D27EC;*(float *)(*(int *)(*p+4)+i+4)=func_00131760()-_D_001D27EC;*(float *)(*(int *)(*p+4)+i+8)=func_00131760()-_D_001D27EC;func_0012EA60((void *)(*(int *)(*p+4)+i));*(float *)(*(int *)(*p+4)+i)=func_00131760()**(float *)(*(int *)(*p+4)+i)*_D_001D5444;*(float *)(*(int *)(*p+4)+i+4)=func_00131760()**(float *)(*(int *)(*p+4)+i+4)*_D_001D5444;*(float *)(*(int *)(*p+4)+i+8)=func_00131760()**(float *)(*(int *)(*p+4)+i+8)*_D_001D4270;}
+ for(j=0;j<20;j++){
+  ((float *)*(int *)(*p+12))[j*3]=(float)-((double)((float *)*(int *)(*p+4))[j*3]*_D_001D3AE0);
+  ((float *)*(int *)(*p+12))[j*3+1]=(float)-((double)((float *)*(int *)(*p+4))[j*3+1]*_D_001D3AE0);
+  ((unsigned int *)*(int *)(*p+12))[j*3+2]=0x3f800000;
+ }
+ *(unsigned int *)(*(int *)(*p+20))=0x3f800000;*(unsigned int *)(*(int *)(*p+20)+4)=0x3f800000;*(unsigned int *)(*(int *)(*p+20)+8)=0x3f800000;*(unsigned int *)(*(int *)(*p+20)+12)=0x3f800000; for(i=0;i<32;i+=8){*(float *)(*(int *)(*p+28)+i)=func_00131760()*_D_001D313C+_D_001D6E28;*(float *)(*(int *)(*p+28)+i+4)=func_00131760()*_D_001D313C+_D_001D6E28;} *(unsigned int *)(*(int *)(*p+36))=0;*(unsigned int *)(*(int *)(*p+36)+4)=0;*(unsigned int *)(*(int *)(*p+36)+8)=0x3f800000;*(unsigned int *)(*(int *)(*p+36)+12)=0x3f800000;func_0011CDF0(q);func_0011CE10(q,0);func_0011CE20(q,0);func_0011CE30(q,0x43df0000,0x44030000);func_0011CE50(q,0,0xbe800000,0xbe800000,0xbfc00000);func_0011CF30(q,0xc28c0000,0xc2820000);func_0011CFC0(q,0x42480000);}
+
 void _func_000955D0(void)
 {
   extern int D_001D71F8;
@@ -205,6 +213,61 @@ int _func_00095C90(float *p) {
  return -1;
 }
 
+extern "C" double fmod(double, double);
+#pragma intrinsic(fmod)
+void _func_00095CF0(int n, float *v)
+{
+  extern int *D_00307C0C;
+  extern float D_001D27B4;
+  extern double D_001D7208;
+  int _func_00117100(void);
+  int _func_00116A90(int, int, int);
+  int _func_00117130(void);
+  int _func_00095C90(float *);
+  int _func_00116E50(int, int, int, int);
+  int _func_00116FB0(int);
+  int *g = D_00307C0C;
+  int r;
+  g[2] = 0;
+  g[1] = 100;
+  _func_00117100();
+  D_00307C0C[0] = _func_00116A90(D_00307C0C[1] * 0x30, 1, 0);
+  _func_00117130();
+  g = D_00307C0C;
+  float *q = v + 4;
+  for (; n != 0; n--, q += 16) {
+    float t[3];
+    t[0] = (q[-4] + q[4] + q[0]) * D_001D27B4;
+    t[1] = (q[5] + q[-3] + q[1]) * D_001D27B4;
+    t[2] = (q[6] + q[-2] + q[2]) * D_001D27B4;
+    t[0] = t[0] - (float)fmod(t[0], D_001D7208);
+    t[1] = t[1] - (float)fmod(t[1], D_001D7208);
+    t[2] = t[2] - (float)fmod(t[2], D_001D7208);
+    if (_func_00095C90(t) == -1) {
+      if (g[2] == g[1]) {
+        g = D_00307C0C;
+        g[0] = _func_00116E50(g[0], (g[1] * 3 + 300) * 16, 1, 1);
+        g[1] = g[1] + 100;
+      }
+      ((float *)g[0])[g[2] * 12] = t[0];
+      ((float *)g[0])[g[2] * 12 + 1] = t[1];
+      ((float *)g[0])[g[2] * 12 + 2] = t[2];
+      g[2]++;
+    }
+  }
+  r = _func_00116A90(g[2] * 0x30, 1, 0);
+  g = D_00307C0C;
+  for (unsigned i = 0; i < (unsigned)g[2]; i++) {
+    int *d = (int *)(r + i * 0x30);
+    int *s = (int *)(g[0] + i * 0x30);
+    d[0] = s[0]; d[1] = s[1]; d[2] = s[2];
+    d[7] = 0; d[6] = 0; d[8] = 0;
+  }
+  _func_00116FB0(g[0]);
+  g = D_00307C0C;
+  g[0] = r;
+  g[1] = g[2];
+}
 void func_00095EF0(void)
 {
  extern int *D_00307C0C;
