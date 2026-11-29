@@ -220,7 +220,7 @@ extern int D_00314170;
 extern int func_0009C590(...);
 extern void func_0011F8D0(...);
 extern void func_0009D280(...);
-extern void func_000B7C50(...);
+extern void func_000B7C50(int);
 extern void func_00110330(...);
 extern void func_00103990(...);
 extern void func_00110060(...);
