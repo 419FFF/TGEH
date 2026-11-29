@@ -2,6 +2,17 @@
 #include "common.h"
 #include "ghidra.h"
 #include <string.h>
+extern int D_002EED14, D_00307DF8, D_00313B60;
+static inline int GetCurrentCamera(void)
+{
+    int cam;
+    if (D_002EED14 == 0)
+        return **(int **)(*(int *)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
+    cam = **(int **)(D_00313B60 + 0x2c);
+    if (cam != 0)
+        return cam;
+    return **(int **)(*(int *)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
+}
 
 void func_000F86E0(int param_1)
 {
@@ -261,6 +272,117 @@ void func_000F8AE0(int param_1)
     } while (param_1 != 0);
   }
   return;
+}
+
+void _func_000F8B60(char force, char keep)
+{
+  extern int D_002EED14, D_00307DF8, D_00313B60, D_00324AFC, D_00313B54, D_00308158;
+  extern unsigned int D_00324AF8;
+  extern int D_00324968[];
+  extern int D_00324884, D_0032485C, D_00324888;
+  extern char D_001DD108, D_001DD0F0, D_001DD0D8;
+  extern int D_00324B08[10], D_00324B30[10];
+  int func_0013F2E9(...);
+  int func_000F9C00(...);
+  int func_0004F2E0(...);
+  char func_0011BE30(...);
+  char func_0010F8A0(...);
+  int func_000F86E0(...);
+  int func_000F8870(...);
+  int func_000F8A10(...);
+  int func_000F8AE0(...);
+  int func_0009D640(...);
+  int func_0009D780(...);
+  int list[100];
+  int cur;
+  int prev;
+  unsigned int i, j, k, n;
+  int e;
+  char a, b;
+  unsigned short flags;
+
+  if (D_002EED14 == 0) {
+    cur = **(int **)(*(int *)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
+  } else {
+    cur = **(int **)(D_00313B60 + 0x2c);
+    if (cur == 0) cur = **(int **)(*(int *)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
+  }
+  prev = 0;
+  if (D_00324AFC != 0) prev = *(int *)(D_00324AFC + 0xe0);
+  if (cur != prev || force) {
+    for (i = 0; i < D_00324AF8; i++) {
+      if (*(int *)(D_00324968[i] + 0xe0) == cur) break;
+    }
+    if (!keep && i < D_00324AF8) {
+      for (j = 0; j < D_00324AF8; j++) *(char *)(D_00324968[j] + 0x285) = 0;
+      *(char *)(D_00324968[i] + 0x285) = 1;
+      for (j = 0; j < *(unsigned int *)(D_00324968[i] + 0xe4); j++) {
+        *(char *)(*(int *)(D_00324968[i] + 0xe8 + j * 8) + 0x285) = 1;
+        *(unsigned int *)(*(int *)(D_00324968[i] + 0xe8 + j * 8) + 0x288) = j;
+      }
+    }
+    if (i < D_00324AF8) D_00324AFC = D_00324968[i];
+    else D_00324AFC = D_00324968[0];
+    if (D_00313B54 == 4 && prev != 0) {
+      if (func_0013F2E9(*(int *)(cur + 0x38), &D_001DD108) == 0) {
+        func_000F9C00(D_00308158, &D_001DD0F0);
+      } else if (func_0013F2E9(*(int *)(prev + 0x38), &D_001DD108) == 0) {
+        func_000F9C00(D_00308158, &D_001DD0D8);
+      }
+    }
+    if (*(int *)(D_00324AFC + 0x2dc) != 0) {
+      memcpy(D_00324B30, D_00324B08, 40);
+      memcpy(D_00324B08, (void *)(D_00324AFC + 0x2dc), 40);
+    }
+    func_0004F2E0();
+  }
+  for (i = 0; i < D_00324AF8; i++) {
+    if (*(char *)(D_00324968[i] + 0x285) == 0) func_000F86E0(D_00324968[i]);
+  }
+  a = func_0011BE30();
+  b = func_0010F8A0();
+  if (a == 0 && b == 0) {
+    n = 0;
+    for (j = 0; j < D_00324AF8; j++) {
+      e = D_00324968[j];
+      if (*(char *)(e + 0x285) != 0 && *(char *)(e + 0x284) == 0) {
+        for (k = 0; k < n; k++) {
+          if (*(unsigned int *)(e + 0x288) < *(unsigned int *)(list[k] + 0x288)) {
+            for (i = n; i > k; i--) list[i] = list[i - 1];
+            break;
+          }
+        }
+        list[k] = e;
+        n++;
+      }
+    }
+    for (j = 0; j < n; j++) func_000F8870(list[j]);
+  }
+  for (i = 0; i < D_00324AF8; i++) {
+    e = D_00324968[i];
+    if (*(char *)(e + 0x284) != 0) {
+      if (*(char *)(e + 0x28c) == 0) func_000F8A10(e);
+      e = D_00324968[i];
+      if (*(char *)(e + 0x28c) != 0 && *(char *)(e + 0x28d) == 0) func_000F8AE0(e);
+    }
+  }
+  e = D_00324AFC;
+  if (e != 0 && !keep) {
+    flags = *(unsigned short *)(D_00324884 + 0x10);
+    if (*(char *)(e + 0x308) != 0) {
+      if (flags & 8) {
+        if (!(flags & 0x40)) func_0009D780(D_00324884);
+        if (!(*(unsigned char *)(D_0032485C + 0x10) & 0x40)) func_0009D780(D_0032485C);
+        if (!(*(unsigned char *)(D_00324888 + 0x10) & 0x40)) func_0009D780(D_00324888);
+      }
+    } else {
+      if (!(flags & 8)) {
+        if (!(flags & 0x40)) func_0009D640(D_00324884);
+        if (!(*(unsigned char *)(D_0032485C + 0x10) & 0x40)) func_0009D640(D_0032485C);
+        if (!(*(unsigned char *)(D_00324888 + 0x10) & 0x40)) func_0009D640(D_00324888);
+      }
+    }
+  }
 }
 
 unsigned int func_000F8F40(int *p) {
