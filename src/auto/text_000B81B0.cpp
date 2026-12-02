@@ -25,10 +25,16 @@ static __inline void Tick_B81B0(float *p, float d)
   if ((*p = *p - d) < D_001D27B8)
     *p = 0.0f;
 }
-static __inline int FEq_B81B0(float a, float b)
-{
-  return a == b;
-}
+struct Slot_B81B0 {
+  int unk0;
+  int pad4[3];
+  int unk10;
+  int unk14;
+  float value;
+  int pad1C[3];
+  int unk28;
+  int pad2C[4];
+};
 extern int func_0009C590(...);
 extern void func_0011F8D0(...);
 extern void func_0009D280(...);
