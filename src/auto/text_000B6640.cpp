@@ -396,3 +396,7 @@ void __cdecl _func_000B6640(void)
 #include <xmmintrin.h>
 extern int D_00313EE8;
 extern unsigned char D_001E4740;
+void __cdecl _func_000B6640(int param1)
+{
+  return;
+}
