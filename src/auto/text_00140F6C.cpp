@@ -13,47 +13,207 @@ void _func_00140F6C(void)
   volatile unsigned char frame[720];
   if (_D_002E9688) {
     _func_00141253();
-    frame[0] |= 3;
+    *(volatile unsigned char*)((char*)frame + 632) |= 3;
     _func_00141036();
   }
 }
 
-void func_0014102F(void)
+void _func_00140FAA(void)
 {
-  unsigned char flag = 0;
-  flag &= 0xfe;
+  volatile unsigned char frame[720];
+  if (_D_002E9688 == 0) return;
+  _func_001411EC();
+  frame[632] = (unsigned char)((frame[632] | 1) & 0xfd);
+  _func_00141036();
+}
+
+void _func_00140FE7(int a, int b, int c, int d)
+{
+  volatile unsigned char frame[720];
+  _func_001411B0(b,a);
+  _func_001411B0(c,d);
+  frame[632] |= 2;
+  frame[0x279] = 1;
+  _func_00141253();
+  _func_0014102F();
+}
+
+void func_0014102F(void) { volatile unsigned char flag=0xfe; flag &= (unsigned char)0xfe; }
+
+void func_00141036(void)
+{
+  extern int D_0037B9DC;
+  if (D_0037B9DC != 0) return;
+}
+
+void __cdecl _func_0014117D(unsigned a, unsigned b)
+{
+  volatile unsigned char scratch[0x2c8];
+  extern long double __cdecl _func_001411B0(unsigned, unsigned);
+  extern void __cdecl _func_001411EC(void);
+  extern void __cdecl _func_0014102F(void);
+  volatile long double result = _func_001411B0(a, b);
+  scratch[0] &= 0xfd;
+  _func_001411EC();
+  _func_0014102F();
+}
+
+long double __cdecl _func_001411B0(unsigned low,unsigned high){ return (double)low + (double)high; }
+
+void __cdecl _func_001411EC(void)
+{
+}
+
+void __cdecl _func_00141253(void){ volatile unsigned char x=0; (void)x; }
+
+double func_001412DF(void)
+{
+  extern double D_002E8C3C;
+  return D_002E8C3C;
 }
 
 void func_0014145F(void)
 {
-  extern volatile unsigned char D_0037BBC0;
-  void func_00145812(void);
-  void func_0014562E(void);
+  extern char D_0037BBC0;
+  extern void func_00145812(void);
+  extern void func_0014562E(void);
   func_00145812();
-  if ((unsigned char)D_0037BBC0 == (unsigned char)0) {
-    return;
-  } else {
-    func_0014562E();
-  }
+  if (D_0037BBC0 == 0) return;
+  func_0014562E();
 }
 
-int __cdecl _func_00141473(unsigned int param_1)
-{
-    extern int _D_002E8C58;
-    extern int _D_002E8EB8;
-    extern int __cdecl _func_00143691(int);
-    register unsigned int base = (unsigned int)&_D_002E8C58;
-    if (param_1 < base || param_1 > (unsigned int)&_D_002E8EB8)
-        return RtlEnterCriticalSection(param_1 + 0x20);
-    return _func_00143691(((int)(param_1 - base) >> 5) + 0x10);
+int __cdecl _func_00141473(unsigned int p) {
+ extern unsigned char _D_002E8C58[],_D_002E8EB8[]; extern int __cdecl _func_00143691(int);
+ unsigned int base=(unsigned int)_D_002E8C58; int r;
+ if(p<base || p>(unsigned int)_D_002E8EB8) { r=RtlEnterCriticalSection(p+32); }
+ else { r=_func_00143691(((int)(p-base)>>5)+16); }
+ return r;
 }
 
 void __cdecl _func_001414A2(int value, int object)
 {
-  if (value < 0x14) {
+  if (value >= 0x14) {
+    RtlEnterCriticalSection(object + 0x20);
+  } else {
     extern int __cdecl _func_00143691(int);
     _func_00143691(value + 0x10);
-    return;
   }
-  RtlEnterCriticalSection(object + 0x20);
 }
+
+int __cdecl _func_00141517(int *p)
+{
+  extern int __cdecl _func_001454AF(int);
+  extern void *__cdecl _func_001439FB(unsigned);
+  extern unsigned char _D_002E8C78, _D_002E8C98;
+  extern int _D_0037B9E8;
+  extern int _D_0037B9EC[2];
+  int i, *slot;
+  if (_func_001454AF(p[4]) == 0) goto fail;
+  if (p == (int *)&_D_002E8C78) i = 0;
+  else if (p == (int *)&_D_002E8C98) i = 1;
+  else goto fail;
+  ++_D_0037B9E8;
+  if (*(unsigned short *)(p + 3) & 0x10c) goto fail;
+  slot = &_D_0037B9EC[i];
+  if (*slot == 0) {
+    *slot = (int)_func_001439FB(0x1000);
+    if (*slot == 0) {
+      p[2] = (int)(p + 5); p[0] = (int)(p + 5);
+      p[6] = 2; p[1] = 2;
+      goto success;
+    }
+  }
+  p[2] = *slot; p[0] = *slot; p[6] = 0x1000; p[1] = 0x1000;
+success:
+  *(unsigned short *)(p + 3) |= 0x1102;
+  return 1;
+fail:
+  return 0;
+}
+
+void __cdecl _func_0014159F(int flag, unsigned char *p)
+{
+  extern void __cdecl _func_001456B2(void *);
+  if (flag == 0) return;
+  if (!(p[0xd] & 0x10)) return;
+  _func_001456B2(p);
+  p[0xd] &= 0xee;
+  *(volatile unsigned *)(p+0x18) &= 0;
+  *(volatile unsigned *)p &= 0;
+  *(volatile unsigned *)(p+8) &= 0;
+}
+
+unsigned int __cdecl _func_001415C9(unsigned int index)
+{
+  extern int _D_002E8EE0;
+  extern unsigned char *_D_002E8ED8;
+  extern unsigned int __cdecl _func_0014167E(unsigned int, unsigned int);
+  if (index > 0xff) return 0;
+  if (_D_002E8EE0 > 1) {
+    unsigned int result = _func_0014167E(index, 8);
+    return result;
+  }
+  return _D_002E8ED8[index * 2] & 8;
+}
+
+#pragma optimize("y", off)
+void __cdecl _func_001415F9(unsigned int *out, int value)
+{
+  extern unsigned int __cdecl _func_0014581B(void *, void *, int, int, int, int, int);
+  extern int __cdecl _func_00144D1E(void *, void *);
+  struct Locals { unsigned char data[12]; unsigned int high; unsigned int low; int end; } locals;
+  unsigned int flags = 0;
+  unsigned int result = _func_0014581B(locals.data, &locals.end, value, 0, 0, 0, 0);
+  if (result & 4) {
+    flags = 0x200;
+    locals.low = 0;
+    locals.high = 0;
+  } else {
+    int kind = _func_00144D1E(locals.data, &locals.low);
+    if ((result & 2) || kind == 1) flags = 0x80;
+    if ((result & 1) || kind == 2) flags |= 0x100;
+  }
+  out[0] = flags;
+  out[1] = locals.end - value;
+  out[4] = locals.low;
+  out[5] = locals.high;
+}
+#pragma optimize("", on)
+unsigned int __cdecl _func_0014167E(unsigned int index, unsigned int mask)
+{
+  extern unsigned short *_D_002E8ED8;
+  if (index + 1 <= 0x100) return _D_002E8ED8[index] & mask;
+  return 0;
+}
+
+int __cdecl _func_0014169F(int p) {
+ extern int _D_002E8EE0; extern unsigned char *_D_002E8ED8; extern int __cdecl _func_0014167E(int,int);
+ int flag;
+ if(_D_002E8EE0>1) { flag=_func_0014167E(p,1); }
+ else { flag=(int)_D_002E8ED8[p*2]&1; }
+ return flag ? p+32:p;
+}
+
+int __cdecl _func_001416D0(const unsigned char *a,const unsigned char *b,int n) {
+ unsigned char x=0,y=0;
+ if(n!=0) {
+  while(n!=0) {
+   x=*a++; y=*b++;
+   if(x==0) break;
+   if(y==0) break;
+   if(x>=65 && x<=90)x+=32;
+   if(y>=65 && y<=90)y+=32;
+   if(x!=y) break;
+   n--;
+  }
+ }
+ if(x==y)return 0;
+ return x<y?-1:1;
+}
+
+void __cdecl _func_0014178E(int eax, int esi) { if ((*(unsigned char *)(eax+12)&64) && *(int *)(eax+8)==0) { int *p=(int *)esi; ++*p; return; } extern short __cdecl _func_00145C92(int,int); short v=_func_00145C92(*(int *)((char *)&eax+4),eax); if(v==-1) *(int *)esi=-1; else ++*(int *)esi; }
+
+extern void _func_0014178E(int); void _func_001417B3(int *p,int value,int count) { while(count>0) { --count; _func_0014178E(value); if(*p==-1) return; } }
+
+void __cdecl _func_001417D8(int *p,int value,unsigned short *words,int count) { extern unsigned char *Dctx; if ((Dctx[12]&64) && *(int *)(Dctx+8)==0) { *p+=count; return; } while(count>0){--count; _func_0014178E(value,*words++); if(*p==-1)break;} }
+static unsigned short D_002E8ED8[] = {0x153, 0x28e, 0x2c9, 0x2f2, 0x30a, 0x320, 0x334, 0x346};
