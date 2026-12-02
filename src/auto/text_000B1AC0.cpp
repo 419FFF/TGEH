@@ -14,8 +14,19 @@ extern int D_00313BB4;
 extern int D_00313B00;
 extern int D_00313D7C;
 extern int D_00313B88;
-int func_00136F80(int, int);
-int func_0013B380(int);
+extern unsigned int D_00313D60;
+extern int D_00313B94;
+extern int D_00313B98;
+extern char D_002FA5B7;
+extern char D_002FA5B6;
+int func_00136F80(...);
+unsigned int func_0013B380(int);
+Obj_000B0F10* func_001387C0(int);
+int func_001387D0(Obj_000B0F10*, void*, unsigned int*);
+void func_000688D0(Obj_000B0F10*);
+void func_001008C0(void);
+void func_00100DA0(void);
+void func_000B16E0(void);
 unsigned int _func_000B1AC0(int arg)
 {
     int zero = 0;
