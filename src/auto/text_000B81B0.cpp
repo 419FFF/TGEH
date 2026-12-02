@@ -19,6 +19,7 @@ static __inline void WorldPos_B81B0(float *v, char *e)
   func_0012F610(v, e + 0x10);
   func_0012E590(v, e + 0x40);
 }
+struct Ent_B81B0 { char pad0[0x10]; char m10[0x30]; char m40[0x40]; char m80[0x50]; char mD0[0x64]; float angle; char rest[0x28]; };
 static __inline void Tick_B81B0(float *p, float d)
 {
   if ((*p = *p - d) < D_001D27B8)
@@ -52,9 +53,6 @@ void func_000B81B0(void)
   extern int D_0031429C, D_00314174;
   void func_00102E80(...);
   int func_001313C0(float);
-  void func_0012E6D0(float *, char *, char *);
-  void func_0012F610(float *, char *);
-  void func_0012E590(float *, char *);
   float func_00131230(float);
   float func_00131250(float);
   void func_0012F120(float *);
@@ -62,10 +60,10 @@ void func_000B81B0(void)
   void func_000F9C00(int, char *);
   void func_0001B520(int, int, int);
   void func_001031A0(int, float);
-  int base;
   float *p;
   int obj;
   char *ent;
+  char *base;
   float t;
   int k;
   unsigned char reset;
@@ -74,8 +72,8 @@ void func_000B81B0(void)
   __m128 aligned = _mm_setzero_ps();
   float mat[16];
 
-  base = D_00314240;
-  ent = (char *)base + *(int *)(base + 0x27b0) * 0x160 + 0x10;
+  base = (char *)D_00314240;
+  ent = base + *(int *)(base + 0x27b0) * 0x160 + 0x10;
   t = (float)(*(float *)(ent + 0x134) * 0.159154937f + 0.1f);
   t = (float)(t - func_001313C0(t));
   reset = 1;
@@ -90,9 +88,7 @@ void func_000B81B0(void)
           if ((*p = (float)((D_001D8FB0 - *p) * D_001D4F8C + *p)) > D_001D27B0)
             *(int *)p = 0x3f800000;
           obj = func_0009C590(&D_001D8F64);
-          func_0012E6D0(vec, ent + 0xd0, ent + 0x80);
-          func_0012F610(vec, ent + 0x10);
-          func_0012E590(vec, ent + 0x40);
+          WorldPos_B81B0(vec, ent);
           *(int *)&pos[0] = *(int *)&vec[0];
           *(int *)&pos[1] = *(int *)&vec[1];
           *(int *)&pos[2] = *(int *)&vec[2];
