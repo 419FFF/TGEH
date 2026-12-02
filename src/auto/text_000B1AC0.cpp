@@ -39,12 +39,17 @@ int func_0011BDD0(Obj_0011BF40*, int);
 int func_00138E80(Obj_000B0F10*, int, int, void**, int*);
 int func_00138BD0(void*, int*, int);
 void func_0011B990(Obj_0011BF40*);
+struct Params_00138E80 {
+    int unk0;
+    int pad[0x3f];
+};
 unsigned int _func_000B1AC0(int arg)
 {
     int zero = 0;
     int b = 0;
     int s = D_00313DAC;
     Obj_000B0F10* obj;
+    Obj_0011BF40* res;
     int r;
     unsigned int t;
     void* buf;
@@ -63,7 +68,7 @@ unsigned int _func_000B1AC0(int arg)
             return D_00313DAC;
         }
         break;
-    case 3:
+    case 2:
         func_0013B380(D_00313B00);
         switch (D_00313D8C) {
         case 3:
@@ -100,24 +105,26 @@ unsigned int _func_000B1AC0(int arg)
         if (r == 0xd)
             r = 0;
         switch (r) {
-        case 1:
+        case 4:
+        case 5:
             D_00313DAC = 0x29;
             break;
-        case 3:
+        case 6:
+        case 7:
             D_00313DAC = 5;
             break;
-        case 4:
+        case 0:
             D_00313DAC = 0x26;
-            goto load;
-        case 5:
+            break;
+        case 14:
             D_00313DAC = 0x1d;
             func_000688D0(obj);
             return D_00313DAC;
-        case 8:
+        case 3:
             D_00313DAC = 0x28;
             func_000688D0(obj);
             return D_00313DAC;
-        case 9:
+        case 13:
             D_00313DAC = 0x12c;
             func_000688D0(obj);
             return D_00313DAC;
@@ -126,7 +133,6 @@ unsigned int _func_000B1AC0(int arg)
             break;
         }
         if (r == 0 || r == 7 || r == 6) {
-        load:
             if (func_001387D0(obj, &buf, &D_00313D60) == 0) {
                 memcpy(&D_00313B94, buf, D_00313D60);
             } else {
@@ -145,7 +151,7 @@ unsigned int _func_000B1AC0(int arg)
             return D_00313DAC;
         }
         break;
-    case 6:
+    case 7:
         t = func_0013B380(D_00313B00);
         D_00313B88 = D_00313DAC;
         obj = func_001387C0(D_00313D7C);
@@ -165,16 +171,17 @@ unsigned int _func_000B1AC0(int arg)
             }
         } else {
             switch (r) {
-            case 3:
+            case 4:
+            case 5:
                 D_00313DAC = 0x29;
                 break;
-            case 5:
+            case 14:
                 D_00313DAC = 0x1d;
                 break;
-            case 8:
+            case 3:
                 D_00313DAC = 0x28;
                 break;
-            case 9:
+            case 13:
                 D_00313DAC = 0x12c;
                 break;
             default:
@@ -190,15 +197,118 @@ unsigned int _func_000B1AC0(int arg)
             func_00100DA0();
         } while (func_0013B380(D_00313B00) - t <= 0x2ee);
         return D_00313DAC;
-    case 7:
+    case 8:
         func_000B16E0();
         return D_00313DAC;
-    case 8:
+    case 9:
         if (D_002FA5B6) {
             D_00313DAC = 0x12f;
             return D_00313DAC;
         }
         break;
+    case 10:
+        t = func_0013B380(D_00313B00);
+        D_00313B88 = 0x20;
+        obj = func_001387C0(D_00313D7C);
+        r = func_00136F80(obj, D_00313D7C);
+        while (r == 2) {
+            func_000688D0(obj);
+            obj = func_001387C0(D_00313D7C);
+            r = func_00136F80(obj, D_00313D7C);
+        }
+        switch (r) {
+        case 4:
+        case 5:
+            D_00313DAC = 0x29;
+            break;
+        case 6:
+        case 7:
+            D_00313DAC = 5;
+            break;
+        case 14:
+            D_00313DAC = 0x1d;
+            break;
+        case 3:
+        case 8:
+            D_00313DAC = 0x28;
+            break;
+        case 13:
+            D_00313DAC = 0x12c;
+            break;
+        default:
+            D_00313DAC = 0x13;
+            break;
+        case 0: {
+            int arr[0x40] = {0};
+            int r2;
+            res = func_0011BF40(D_001E471C, 0);
+            arr[0] = func_0011BDD0(res, 0);
+            r2 = func_00138E80(obj, D_00313B78, 0x3144, &buf, arr);
+            if (r2 == 0) {
+                memset(D_00313BAC, 0, 0xc51 * 4);
+                r2 = func_00138BD0(buf, D_00313BAC, 0x3144);
+                if (r2 == 0) {
+                    D_00313DAC = 0x2e;
+                } else {
+                    switch (r2) {
+                    case 4:
+                    case 5:
+                        D_00313DAC = 0x29;
+                        break;
+                    case 6:
+                    case 7:
+                        D_00313DAC = 5;
+                        break;
+                    case 14:
+                        D_00313DAC = 0x1d;
+                        break;
+                    case 3:
+                    case 8:
+                        D_00313DAC = 0x28;
+                        break;
+                    case 13:
+                        D_00313DAC = 0x12c;
+                        break;
+                    default:
+                        D_00313DAC = 0x13;
+                        break;
+                    }
+                }
+            } else {
+                switch (r2) {
+                case 3:
+                case 8:
+                    D_00313DAC = 0x28;
+                    break;
+                case 10:
+                    D_00313DAC = 0x14;
+                    break;
+                case 14:
+                    D_00313DAC = 0x1d;
+                    break;
+                case 13:
+                    D_00313DAC = 0x12c;
+                    break;
+                default:
+                    D_00313DAC = 0x13;
+                    break;
+                }
+            }
+            res->unk2A--;
+            func_0011B990(res);
+            break;
+        }
+        }
+        if (r == 0)
+            obj->func_000B0F10();
+        func_000688D0(obj);
+        if (func_0013B380(D_00313B00) - t > 0x1f4)
+            break;
+        do {
+            func_001008C0();
+            func_00100DA0();
+        } while (func_0013B380(D_00313B00) - t <= 0x1f4);
+        return D_00313DAC;
     }
     return D_00313DAC;
 }
