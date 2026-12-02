@@ -25,6 +25,10 @@ static __inline void Tick_B81B0(float *p, float d)
   if ((*p = *p - d) < D_001D27B8)
     *p = 0.0f;
 }
+static __inline int FEq_B81B0(float a, float b)
+{
+  return a == b;
+}
 extern int func_0009C590(...);
 extern void func_0011F8D0(...);
 extern void func_0009D280(...);
@@ -53,6 +57,9 @@ void func_000B81B0(void)
   extern int D_0031429C, D_00314174;
   void func_00102E80(...);
   int func_001313C0(float);
+  void func_0012E6D0(float *, char *, char *);
+  void func_0012F610(float *, char *);
+  void func_0012E590(float *, char *);
   float func_00131230(float);
   float func_00131250(float);
   void func_0012F120(float *);
@@ -88,7 +95,9 @@ void func_000B81B0(void)
           if ((*p = (float)((D_001D8FB0 - *p) * D_001D4F8C + *p)) > D_001D27B0)
             *(int *)p = 0x3f800000;
           obj = func_0009C590(&D_001D8F64);
-          WorldPos_B81B0(vec, ent);
+          func_0012E6D0(vec, ent + 0xd0, ent + 0x80);
+          func_0012F610(vec, ent + 0x10);
+          func_0012E590(vec, ent + 0x40);
           *(int *)&pos[0] = *(int *)&vec[0];
           *(int *)&pos[1] = *(int *)&vec[1];
           *(int *)&pos[2] = *(int *)&vec[2];
