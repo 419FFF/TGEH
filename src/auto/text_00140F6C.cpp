@@ -178,14 +178,15 @@ void __cdecl _func_001415F9(unsigned int *out, int value)
   out[4] = locals.low;
   out[5] = locals.high;
 }
-#pragma optimize("", on)
-unsigned int __cdecl _func_0014167E(unsigned int index, unsigned int mask)
+#pragma optimize("sy", on)
+int __cdecl _func_0014167E(int c, int mask)
 {
   extern unsigned short *_D_002E8ED8;
-  if (index + 1 <= 0x100) return _D_002E8ED8[index] & mask;
+  if ((unsigned)(c + 1) <= 256)
+    return _D_002E8ED8[c] & mask;
   return 0;
 }
-
+#pragma optimize("", on)
 int __cdecl _func_0014169F(int p) {
  extern int _D_002E8EE0; extern unsigned char *_D_002E8ED8; extern int __cdecl _func_0014167E(int,int);
  int flag;
