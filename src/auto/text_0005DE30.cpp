@@ -2,6 +2,17 @@
 #include "common.h"
 
 struct V3 { float x, y, z; };
+
+struct CameraScratch5E650 {
+    int transform;
+    V3 temp;
+    int unused0;
+    V3 probe;
+    int unused1;
+    V3 clipped;
+    int unused2;
+    V3 raised;
+};
 __declspec(align(16)) struct M5DE { int f[16]; };
 extern V3 D_002EEE58, D_002EEE94, D_002EEF08;
 extern float D_002EEECC, D_002EEEDC, D_001D27B8, D_001D2E24, D_001D29E0;
@@ -24,7 +35,8 @@ char func_0005DE30(void)
   extern int D_00313B1C;
   extern char D_0032F720, D_0032F728, D_0032F730;
   extern int D_0032F724, D_0032F72C, D_0032F710, D_0032F718, D_0032F71C, D_0032F714;
-  extern int D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
+  extern V3 D_0032F734;
+  extern float D_0032F740;
   extern float D_002EEE68, D_001D314C;
   int func_0012F120(...); int func_00110060(...); int func_0012F4C0(...); int func_0011AF80(...);
   int func_0012E6D0(...); int func_0012EE00(...); float func_0012EA60(...); float func_0012E8C0(...);
@@ -35,22 +47,20 @@ char func_0005DE30(void)
   unsigned int i;
   int n, p, cnt;
   float d;
-  char m120[0x30];
-  int f0[4];
+  M5DE m120;
   int d8[18];
   char m90[0x40];
-  char m50[0x4c];
+  char m50[0x40];
   char v144[12], v138[12], v12c[12], v154[12];
-  func_0012F120(m120);
-  f0[0] = *(int *)&D_002EEF08;
-  f0[2] = D_002EEF10;
-  f0[1] = D_002EEF0C;
-  f0[3] = D_002EEF14;
+  func_0012F120(&m120);
+  m120.f[12] = *(int *)&D_002EEF08;
+  m120.f[14] = D_002EEF10;
+  m120.f[13] = D_002EEF0C;
+  m120.f[15] = D_002EEF14;
   moved = 0;
   pass = 0;
   do {
     changed = 0;
-    i = 0;
     D_0032F720 = 1;
     D_0032F724 = 0;
     D_0032F728 = 0;
@@ -60,23 +70,20 @@ char func_0005DE30(void)
     D_0032F718 = 1000;
     D_0032F71C = 0x40;
     D_0032F714 = 0;
-    D_0032F73C = 0;
-    D_0032F738 = 0;
-    D_0032F734 = 0;
-    D_0032F740 = 0;
-    if (D_002EEF78 != 0) {
-      do {
-        if ((*(unsigned char *)(D_002EEF74[i] + 0xd0) & 2) == 0) {
-          f0[0] = *(int *)&D_002EEF08;
-          f0[1] = D_002EEF0C;
-          f0[2] = D_002EEF10;
-          f0[3] = D_002EEF14;
-          func_00110060(D_002EEF74[i], m90);
-          func_0012F4C0(m50, m120, m90);
-          func_0011AF80(D_002EEF74[i], m50, D_002EEE68, m90);
-        }
-        i++;
-      } while (i < D_002EEF78);
+    D_0032F734.z = 0.0f;
+    D_0032F734.y = 0.0f;
+    D_0032F734.x = 0.0f;
+    D_0032F740 = 0.0f;
+    for (i = 0; i < D_002EEF78; i++) {
+      if ((*(unsigned char *)(D_002EEF74[i] + 0xd0) & 2) == 0) {
+        m120.f[12] = *(int *)&D_002EEF08;
+        m120.f[13] = D_002EEF0C;
+        m120.f[14] = D_002EEF10;
+        m120.f[15] = D_002EEF14;
+        func_00110060(D_002EEF74[i], m90);
+        func_0012F4C0(m50, &m120, m90);
+        func_0011AF80(D_002EEF74[i], m50, D_002EEE68, m90);
+      }
     }
     cnt = D_0032F714;
     if (D_0032F714 != 0) {
@@ -115,10 +122,10 @@ char func_0005DE30(void)
     D_0032F718 = 0;
     D_0032F71C = 0;
     D_0032F714 = 0;
-    D_0032F73C = 0;
-    D_0032F738 = 0;
-    D_0032F734 = 0;
-    D_0032F740 = 0;
+    D_0032F734.z = 0.0f;
+    D_0032F734.y = 0.0f;
+    D_0032F734.x = 0.0f;
+    D_0032F740 = 0.0f;
   } while (cnt != 0 && ++pass < 0xb && changed);
   return moved;
 }
@@ -242,3 +249,163 @@ bool func_0005E4B0()
     func_0012E760(&D_002EEE58);
     return true;
 }
+
+void func_0005E650()
+{
+    extern int D_00307DF8, D_00307D08, D_00313A98, D_00313AFC;
+    extern V3 D_002EEEBC, D_002EEF18;
+    extern int D_002EEEA0, D_002EEEC8, D_002EEF14, D_002EEF24;
+    extern int D_002EEEAC, D_002EEEA8;
+    extern int* D_002EEF74;
+    extern int* D_00307C08;
+    extern unsigned int D_002EEF78, D_00307C04;
+    extern char D_002EEE84, D_002EEF29, D_002EEEB0, D_002EEEA4;
+    extern float D_001D2B64, D_001D32C4, D_002EEED0, D_001D4F8C, D_002EEE8C, D_002EEE90;
+    extern float D_001D2888, D_002EEE88;
+    void func_0005CCF0(V3*);
+    void func_00060980();
+    void func_0005DB00();
+    void func_0005DA90(V3*);
+    void func_0012E750(V3*);
+    int func_001100A0(...);
+    void func_0012F610(V3*, int);
+    void func_0012E590(V3*, V3*);
+    char func_00060B60(V3*, V3*, V3*);
+    void func_000A2DF0(int);
+    void func_0005DD10();
+    void func_0005DDA0();
+    float func_0012EB70(V3*, V3*);
+    float func_0012E8C0(V3*, V3*);
+    void func_0012E6D0(V3*, V3*, V3*);
+    float func_0012EA60(V3*);
+    void func_0005DC60();
+    void func_00060AA0();
+    void func_0005F310(int);
+
+    V3* correction = (V3*)&D_002EEECC;
+    int* mode = *(int**)(D_00307DF8 + 0x110);
+    D_002EEEBC = D_002EEE94;
+    D_002EEEC8 = D_002EEEA0;
+    func_0005CCF0(&D_002EEE94);
+    func_00060980();
+    if (*mode != 0x47 && !func_0005E4B0())
+        return;
+
+    func_0005DB00();
+    V3 temp;
+    func_0005DA90(&temp);
+    D_002EEEAC = *(int*)&temp.z;
+    D_002EEEA8 = *(int*)&temp.y;
+    D_002EEF18 = D_002EEF08;
+    D_002EEF24 = D_002EEF14;
+    func_0012ECA0(correction, 0.7f);
+    func_0012E750(&D_002EEE58);
+
+    V3 probe;
+    if (*mode == 0x13) {
+        int transform;
+        func_001100A0(*(int*)(D_00307DF8 + 0x2c), &transform);
+        probe.x = 0.0f;
+        probe.y = 0.0f;
+        probe.z = -400.0f;
+        func_0012F610(&probe, transform);
+        func_0012E590(&probe, &D_002EEE94);
+        if (!func_00060B60(&D_002EEF08, &probe, 0)) {
+            func_0012E650(&probe, &D_002EEF08);
+            func_0012ECA0(&probe, 0.04f);
+            func_0012E590(&D_002EEE58, &probe);
+        }
+    }
+    if (*mode == 0x47) {
+        D_002EEF08.x = (D_002EEF08.x * D_001D2B64 + D_002EEE94.x) * D_001D32C4;
+        D_002EEF08.z = (D_002EEF08.z * D_001D2B64 + D_002EEE94.z) * D_001D32C4;
+        return;
+    }
+
+    if (*(short*)(*(int*)(D_00307D08 + 0x10) + D_00313A98 * 0x18 + 0x10)) {
+        D_002EEE84 = !D_002EEE84;
+        func_000A2DF0(D_002EEE84);
+    }
+    if (!D_002EEE84) {
+        if (!D_002EEF29) {
+            func_0005DD10();
+            int state = *mode;
+            if (state == 0x12 || state == 0x13)
+                D_002EEED0 += (D_002EEE94.y - D_002EEF08.y) * D_001D4F8C;
+            else
+                func_0005DDA0();
+        }
+        D_002EEF29 = 0;
+    } else {
+        func_0012E590(&D_002EEE58, &D_002EEE94);
+        func_0012E650(&D_002EEE58, &D_002EEEBC);
+        func_0012E750(correction);
+    }
+
+    if (func_0012E9D0(&D_002EEE58) > D_001D27B8) {
+        func_0012EB70(&temp, &D_002EEE58);
+        func_0012ECA0(&temp, func_0012E8C0(&temp, correction));
+        func_0012E650(correction, &temp);
+    }
+    func_0012E590(&D_002EEF08, correction);
+    func_0012E590(&D_002EEF08, &D_002EEE58);
+
+    unsigned int pass = 0;
+    bool changed = true;
+    do {
+        if (!changed)
+            break;
+        changed = false;
+        if (func_0005DE30()) {
+            D_002EEE8C = -1.0f;
+            D_002EEE90 = 0.0f;
+            changed = true;
+        }
+        if (func_00060B60(&D_002EEF18, &D_002EEF08, &D_002EEF08)) {
+            func_0012E6D0(&temp, &D_002EEF18, &D_002EEF08);
+            func_0012EA60(&temp);
+            func_0012ECA0(&temp, 30.0f);
+            func_0012E590(&D_002EEF08, &temp);
+            D_002EEE8C = -1.0f;
+            D_002EEE90 = 0.0f;
+            changed = true;
+        }
+    } while (++pass < 10);
+    func_0005DC60();
+
+    unsigned int savedCount = D_002EEF78;
+    int* savedList = D_002EEF74;
+    D_002EEF74 = D_00307C08;
+    D_002EEF78 = D_00307C04;
+    if (func_00060B60(&D_002EEF18, &D_002EEF08, 0))
+        D_002EEEB0 = !D_002EEEB0;
+
+    V3 clipped, raised;
+    raised.x = D_002EEF08.x;
+    raised.y = D_002EEF08.y + D_001D2888;
+    clipped.y = D_002EEF08.y;
+    raised.z = D_002EEF08.z;
+    clipped.x = D_002EEF08.x;
+    clipped.z = D_002EEF08.z;
+    if (D_002EEEB0) {
+        if (!func_00060B60(&raised, &clipped, &clipped))
+            goto restore;
+        if (clipped.y > D_002EEF08.y) {
+            D_002EEE88 = clipped.y - D_002EEF08.y;
+            goto restore;
+        }
+        D_002EEEB0 = 0;
+    }
+    D_002EEE88 = 0.0f;
+
+restore:
+    D_002EEF74 = savedList;
+    D_002EEF78 = savedCount;
+    func_00060AA0();
+    if (*(short*)(*(int*)(D_00307D08 + 0x10) + D_00313AFC * 0x18 + 0x10) && !D_002EEEA4) {
+        D_002EEEA4 = 1;
+        func_0005F310(0);
+        D_002EEEA4 = 0;
+    }
+}
+
