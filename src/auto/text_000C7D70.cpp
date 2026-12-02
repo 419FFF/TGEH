@@ -138,6 +138,23 @@ void func_000C80F0(void) {
     D_0031617D = 0;
 }
 
+float func_000C8100(float x)
+{
+  extern float D_00316218;
+  extern int D_00316214;
+  extern float D_0031625C[];
+  int func_001313C0(float);
+  int i;
+  float d;
+  x = x / D_00316218;
+  d = (x - func_001313C0(x)) * D_00316218;
+  for (i = 0; i < D_00316214; i++) {
+    if (d < D_0031625C[i]) break;
+  }
+  i--;
+  return i + (d - D_0031625C[i]) / (D_0031625C[i + 1] - D_0031625C[i]);
+}
+
 void _func_000C8180(float param_1)
 {
   extern int D_00316930, D_003161CC, D_00316210, D_00316214;
