@@ -2,6 +2,10 @@
 #include "common.h"
 #include "ghidra.h"
 
+void __cdecl _func_000B6640(int param1)
+{
+}
+
 void _func_000B6AF0(void)
 {
   extern int D_00313ED8, D_00308158, D_00307DF8, D_00313EF4;
@@ -387,5 +391,5 @@ void func_000B7480(void)
         }
     }
 }
-
-
+extern int D_00313EE8;
+extern unsigned char D_001E4740;
