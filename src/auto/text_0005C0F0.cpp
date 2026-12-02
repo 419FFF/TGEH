@@ -1,6 +1,7 @@
 /* 13 functions from 0x0005C0F0 to 0x0005CF9A, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
 struct CameraVec { float x,y,z,w; };
 struct CameraPoint { float x,y,z; };
 struct CameraBits { unsigned int x,y,z; };
