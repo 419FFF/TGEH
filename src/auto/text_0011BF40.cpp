@@ -5,6 +5,139 @@ struct V3i { int x, y, z; };
 struct MeshSrc { unsigned count; int pos[3]; int pad; int* verts; };
 struct MeshDst { unsigned count; int pos[3]; int pad; int* verts; };
 #include "ghidra.h"
+#include <xmmintrin.h>
+
+int func_0011BF40(char *param_1, int param_2)
+{
+    extern int D_003278A8, D_003278A4, D_003278A0, D_003268D8;
+    extern unsigned char D_003268EC;
+    extern unsigned int D_003268E8;
+    extern unsigned int D_00326900[], D_00326904[];
+    extern unsigned int D_003278B0;
+    int func_0011B690(...);
+    int func_0013AF50(...);
+    int func_0011B700(...);
+    int func_0013AF70(...);
+    char *func_0013B1E0(...);
+    int func_00116A90(...);
+    int func_0013B050(...);
+    int func_0011B760(...);
+    int func_0013B280(...);
+    int func_0013EB10(...);
+    unsigned int func_0012B1A0(...);
+    int func_0011BCA0(...);
+    int func_0011C3B0(...);
+    char cVar1;
+    int iVar2;
+    char *iVar3;
+    char *pcVar4;
+    char *pcVar5;
+    char *pcVar6;
+    char *ps1, *ps2;
+    int iVar7, l1, l2;
+    unsigned int uVar8;
+    unsigned int uVar10;
+    int uVar9;
+#define F8(p, o) (*(unsigned char *)((p) + (o)))
+#define F16(p, o) (*(unsigned short *)((p) + (o)))
+#define F32(p, o) (*(int *)((p) + (o)))
+
+    iVar2 = func_0011B690(param_1);
+    func_0013AF50(D_003278A8);
+    iVar3 = (char *)func_0011B700(iVar2, param_1);
+    if (iVar3 != 0) {
+        if (F8(iVar3, 0x18) == 0 && (unsigned int)iVar3 == D_00326900[0]) {
+            F8(iVar3, 0x18) = 1;
+        }
+        F16(iVar3, 0x28) = F16(iVar3, 0x28) + 1;
+        if (F8(iVar3, 0x18) == 3) {
+            F16(iVar3, 0x2c) = F16(iVar3, 0x2c) + 1;
+            func_0011BCA0(iVar3, param_2);
+        }
+    } else {
+        func_0013AF70(D_003278A8);
+        pcVar4 = func_0013B1E0();
+        pcVar5 = param_1;
+        ps1 = param_1 + 1;
+        do {
+            cVar1 = *pcVar5;
+            pcVar5 = pcVar5 + 1;
+        } while (cVar1 != 0);
+        l1 = pcVar5 - ps1;
+        pcVar6 = pcVar4;
+        ps2 = pcVar4 + 1;
+        do {
+            cVar1 = *pcVar6;
+            pcVar6 = pcVar6 + 1;
+        } while (cVar1 != 0);
+        l2 = pcVar6 - ps2;
+        iVar3 = (char *)func_00116A90(l2 + l1 + 0x3a, 1, 1);
+        F16(iVar3, 0x2a) = 0;
+        F16(iVar3, 0x2c) = 0;
+        F16(iVar3, 0x28) = 1;
+        F32(iVar3, 0x1c) = (int)(iVar3 + 0x38);
+        pcVar5 = param_1;
+        ps1 = param_1 + 1;
+        do {
+            cVar1 = *pcVar5;
+            pcVar5 = pcVar5 + 1;
+        } while (cVar1 != 0);
+        F32(iVar3, 0x20) = (int)(iVar3 + 0x39) + (pcVar5 - ps1);
+        pcVar5 = param_1;
+        do {
+            cVar1 = *pcVar5;
+            pcVar5[(int)(iVar3 + 0x38) - (int)param_1] = cVar1;
+            pcVar5 = pcVar5 + 1;
+        } while (cVar1 != 0);
+        pcVar5 = *(char **)(iVar3 + 0x20);
+        pcVar6 = pcVar4;
+        do {
+            cVar1 = *pcVar6;
+            pcVar6 = pcVar6 + 1;
+            *pcVar5 = cVar1;
+            pcVar5 = pcVar5 + 1;
+        } while (cVar1 != 0);
+        F8(iVar3, 0x1a) = -(*(int *)(pcVar4 + 0x80) != 0);
+        if (*(int *)(pcVar4 + 0x84) < 0) {
+            F32(iVar3, 0x30) = 0;
+        } else {
+            F32(iVar3, 0x30) = *(int *)(pcVar4 + *(int *)(pcVar4 + 0x84) * 4 + 0x88);
+        }
+        iVar7 = func_0013B050();
+        if (iVar7 == D_003268D8 || (char)param_2 == 0) {
+            uVar9 = func_0011B760(iVar2, iVar3);
+            F32(iVar3, 0x24) = uVar9;
+            uVar9 = D_003278A0;
+            F8(iVar3, 0x18) = 2;
+            func_0013B280(uVar9, 1);
+            func_0013AF50(D_003278A8);
+        } else {
+            func_0013AF50(D_003278A8);
+            uVar10 = D_003268E8;
+            if (D_003268EC != 0 && (uVar8 = 1, 1 < D_003268E8) && 1 < D_003268E8) {
+                do {
+                    if (F8(D_00326900[uVar8], 0x1b) < D_003268EC) {
+                        func_0013EB10(&D_00326904[uVar8], &D_00326900[uVar8], (D_003268E8 - uVar8) * 4);
+                        uVar10 = uVar8;
+                        break;
+                    }
+                    uVar8 = uVar8 + 1;
+                } while (uVar8 < D_003268E8);
+            }
+            D_003278B0 = D_003278B0 + 1;
+            F8(iVar3, 0x1b) = D_003268EC;
+            uVar9 = D_003278A4;
+            D_003268E8 = D_003268E8 + 1;
+            D_00326900[uVar10] = (unsigned int)iVar3;
+            func_0013B280(uVar9, 1);
+            F8(iVar3, 0x18) = 1;
+        }
+        uVar10 = func_0012B1A0(param_1);
+        func_0011C3B0(iVar2 + 0x1c + ((uVar10 >> 8) + (uVar10 >> 0x10) + uVar10 + (uVar10 >> 0x18) & 0xff) * 0xc, iVar3, iVar3);
+    }
+    func_0013AF70(D_003278A8);
+    return (int)iVar3;
+}
 
 void _func_0011C1D0(void)
 {
