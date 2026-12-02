@@ -122,7 +122,7 @@ void func_000ACE50(void *arg) {
 }
 
 void func_000ACF20(void) {
- int func_001006C0(...); int func_000AC9C0(void); int func_00110330(...);
+ int func_001006C0(...); void func_000AC9C0(void); int func_00110330(...);
  extern int D_003138FC,D_00313880,D_00313818,D_00313800,D_003138B4,D_003138E8,D_00324AFC;
  extern unsigned char *D_00313900;
  func_001006C0(D_003138FC); func_000AC9C0();
