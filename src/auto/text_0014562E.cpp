@@ -70,6 +70,108 @@ int func_00145DDC(int a, int b) { int result=0; if (func_00147C34(b,a)==0) resul
 
 int _func_00145E12(int value) { extern int __stdcall func_00147D02(int); int result=0; if(func_00147D02(value)==0) result=1; return result; }
 
+extern unsigned char D_002E93E8[];
+extern int D_0037BCB0, D_0037C1A4, D_0037C09C, D_0037C094;
+extern unsigned char D_0037C0A0[];
+extern unsigned int D_0037C1C0[];
+extern struct CPinfo92 D_002E93F0[5];
+extern void __fastcall _func_00145E29(int);
+extern "C" void *__cdecl memset(void *, int, unsigned int);
+#pragma optimize("s", on)
+int __cdecl _func_00145E54(int cp)
+{
+  unsigned int i;
+  unsigned int k;
+  unsigned int j;
+  unsigned char *p;
+  if (cp != 0) {
+    for (i = 0; i < 5; i++) {
+      if (D_002E93F0[i].cp == (unsigned int)cp) {
+        memset(D_0037C0A0, 0, 0x101);
+        for (k = 0; k < 4; k++) {
+          p = &D_002E93F0[i].range[k * 8];
+          while (*p && p[1]) {
+            unsigned int c = *p;
+            unsigned int e = p[1];
+            for (; c <= e; c++)
+              D_0037C0A0[c + 1] |= D_002E93E8[k];
+            p += 2;
+          }
+        }
+        D_0037C1A4 = cp;
+        D_0037C09C = 1;
+        switch (cp) {
+        case 0x3a4: D_0037C094 = 0x411; break;
+        case 0x3a8: D_0037C094 = 0x804; break;
+        case 0x3b5: D_0037C094 = 0x412; break;
+        case 0x3b6: D_0037C094 = 0x404; break;
+        default: D_0037C094 = 0; break;
+        }
+        for (j = 0; j < 6; j++) D_0037C1C0[j] = D_002E93F0[i].w[j];
+        return 0;
+      }
+    }
+    if (D_0037BCB0 == 0) goto fail;
+  }
+  _func_00145E29(cp);
+  return 0;
+fail:
+  return -1;
+}
+
+void func_0014607B(void);
+extern int _func_001439FB(int);
+int func_00145F63(int arg) {
+    extern int _D_001E26C0;
+    extern int D_0037BA0C;
+    extern int D_0037C098;
+    extern unsigned char D_0037C1E0[];
+    int result = -1;
+    int slot = 0;
+    _func_0013EEE4(&_D_001E26C0, 0x14);
+    _func_00143691(0xd);
+    D_0037BCB0 = 0;
+    if (arg == -4) {
+        D_0037BCB0 = 1;
+        arg = D_0037BA0C;
+    }
+    if (arg == D_0037C1A4) {
+        result = 0;
+    } else {
+        slot = D_0037C098;
+        if (slot == 0 || *(int *)slot != 0) {
+            slot = _func_001439FB(0x220);
+        }
+        if (slot != 0) {
+            result = _func_00145E54(arg);
+            if (result == 0) {
+                int i;
+                *(int *)slot = 0;
+                *(int *)(slot + 4) = D_0037C1A4;
+                *(int *)(slot + 8) = D_0037C09C;
+                *(int *)(slot + 12) = D_0037C094;
+                for (i = 0; i < 5; i++) {
+                    *(unsigned short *)(slot + 0x10 + i * 2) = (unsigned short)D_0037C1C0[i];
+                }
+                for (i = 0; i < 0x101; i++) {
+                    *(unsigned char *)(slot + 0x1c + i) = D_0037C0A0[i];
+                }
+                for (i = 0; i < 0x100; i++) {
+                    *(unsigned char *)(slot + 0x11d + i) = D_0037C1E0[i];
+                }
+                D_0037C098 = slot;
+            }
+        }
+        if (result == -1 && slot != D_0037C098) {
+            _func_001436BF(slot);
+        }
+    }
+    func_0014607B();
+    _func_0013EF1F(result);
+    return result;
+}
+
+#pragma optimize("", on)
 void func_0014607B(void) {
     int func_001435DF(...);
     func_001435DF(13);
@@ -199,4 +301,5 @@ void _func_00146422(char *param_1,int param_2,uint *param_3)
         param_3[2] = 0;
     }
 }
-
+extern int _D_002E8EE0;
+extern unsigned char _D_002E8EE4;
