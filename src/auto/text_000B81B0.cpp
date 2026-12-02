@@ -10,6 +10,15 @@ extern float D_001D27B8, D_001D2868, D_001D286C, D_001D8F48;
 extern int D_00314240,D_003142E0,D_0031405C;
 extern float D_001D29F4,D_00314058,D_001D27B0,D_001D2808;
 extern int D_00314170;
+void func_0012E6D0(float *, char *, char *);
+void func_0012F610(float *, char *);
+void func_0012E590(float *, char *);
+static __inline void WorldPos_B81B0(float *v, char *e)
+{
+  func_0012E6D0(v, e + 0xd0, e + 0x80);
+  func_0012F610(v, e + 0x10);
+  func_0012E590(v, e + 0x40);
+}
 static __inline void Tick_B81B0(float *p, float d)
 {
   if ((*p = *p - d) < D_001D27B8)
