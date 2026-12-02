@@ -12,6 +12,7 @@ struct CameraScratch5E650 {
     V3 clipped;
     int unused2;
     V3 raised;
+    int unused3;
 };
 __declspec(align(16)) struct M5DE { int f[16]; };
 extern V3 D_002EEE58, D_002EEE94, D_002EEF08;
@@ -259,7 +260,8 @@ void func_0005E650()
     extern int* D_002EEF74;
     extern int* D_00307C08;
     extern unsigned int D_002EEF78, D_00307C04;
-    extern char D_002EEE84, D_002EEF29, D_002EEEB0, D_002EEEA4;
+    extern char D_002EEF29, D_002EEEB0, D_002EEEA4;
+    extern unsigned char D_002EEE84;
     extern float D_001D2B64, D_001D32C4, D_002EEED0, D_001D4F8C, D_002EEE8C, D_002EEE90;
     extern float D_001D2888, D_002EEE88;
     void func_0005CCF0(V3*);
@@ -282,6 +284,7 @@ void func_0005E650()
     void func_00060AA0();
     void func_0005F310(int);
 
+    CameraScratch5E650 work;
     V3* correction = (V3*)&D_002EEECC;
     int* mode = *(int**)(D_00307DF8 + 0x110);
     D_002EEEBC = D_002EEE94;
@@ -292,28 +295,25 @@ void func_0005E650()
         return;
 
     func_0005DB00();
-    V3 temp;
-    func_0005DA90(&temp);
-    D_002EEEAC = *(int*)&temp.z;
-    D_002EEEA8 = *(int*)&temp.y;
+    func_0005DA90(&work.temp);
+    D_002EEEAC = *(int*)&work.temp.z;
+    D_002EEEA8 = *(int*)&work.temp.y;
     D_002EEF18 = D_002EEF08;
     D_002EEF24 = D_002EEF14;
     func_0012ECA0(correction, 0.7f);
     func_0012E750(&D_002EEE58);
 
-    V3 probe;
     if (*mode == 0x13) {
-        int transform;
-        func_001100A0(*(int*)(D_00307DF8 + 0x2c), &transform);
-        probe.x = 0.0f;
-        probe.y = 0.0f;
-        probe.z = -400.0f;
-        func_0012F610(&probe, transform);
-        func_0012E590(&probe, &D_002EEE94);
-        if (!func_00060B60(&D_002EEF08, &probe, 0)) {
-            func_0012E650(&probe, &D_002EEF08);
-            func_0012ECA0(&probe, 0.04f);
-            func_0012E590(&D_002EEE58, &probe);
+        func_001100A0(*(int*)(D_00307DF8 + 0x2c), &work.transform);
+        work.probe.x = 0.0f;
+        work.probe.y = 0.0f;
+        work.probe.z = -400.0f;
+        func_0012F610(&work.probe, work.transform);
+        func_0012E590(&work.probe, &D_002EEE94);
+        if (!func_00060B60(&D_002EEF08, &work.probe, 0)) {
+            func_0012E650(&work.probe, &D_002EEF08);
+            func_0012ECA0(&work.probe, 0.04f);
+            func_0012E590(&D_002EEE58, &work.probe);
         }
     }
     if (*mode == 0x47) {
@@ -342,10 +342,10 @@ void func_0005E650()
         func_0012E750(correction);
     }
 
-    if (func_0012E9D0(&D_002EEE58) > D_001D27B8) {
-        func_0012EB70(&temp, &D_002EEE58);
-        func_0012ECA0(&temp, func_0012E8C0(&temp, correction));
-        func_0012E650(correction, &temp);
+    if ((float)func_0012E9D0(&D_002EEE58) > D_001D27B8) {
+        func_0012EB70(&work.temp, &D_002EEE58);
+        func_0012ECA0(&work.temp, func_0012E8C0(&work.temp, correction));
+        func_0012E650(correction, &work.temp);
     }
     func_0012E590(&D_002EEF08, correction);
     func_0012E590(&D_002EEF08, &D_002EEE58);
@@ -362,10 +362,10 @@ void func_0005E650()
             changed = true;
         }
         if (func_00060B60(&D_002EEF18, &D_002EEF08, &D_002EEF08)) {
-            func_0012E6D0(&temp, &D_002EEF18, &D_002EEF08);
-            func_0012EA60(&temp);
-            func_0012ECA0(&temp, 30.0f);
-            func_0012E590(&D_002EEF08, &temp);
+            func_0012E6D0(&work.temp, &D_002EEF18, &D_002EEF08);
+            func_0012EA60(&work.temp);
+            func_0012ECA0(&work.temp, 30.0f);
+            func_0012E590(&D_002EEF08, &work.temp);
             D_002EEE8C = -1.0f;
             D_002EEE90 = 0.0f;
             changed = true;
@@ -380,18 +380,17 @@ void func_0005E650()
     if (func_00060B60(&D_002EEF18, &D_002EEF08, 0))
         D_002EEEB0 = !D_002EEEB0;
 
-    V3 clipped, raised;
-    raised.x = D_002EEF08.x;
-    raised.y = D_002EEF08.y + D_001D2888;
-    clipped.y = D_002EEF08.y;
-    raised.z = D_002EEF08.z;
-    clipped.x = D_002EEF08.x;
-    clipped.z = D_002EEF08.z;
+    work.raised.x = D_002EEF08.x;
+    work.raised.y = D_002EEF08.y + D_001D2888;
+    work.clipped.y = D_002EEF08.y;
+    work.raised.z = D_002EEF08.z;
+    work.clipped.x = D_002EEF08.x;
+    work.clipped.z = D_002EEF08.z;
     if (D_002EEEB0) {
-        if (!func_00060B60(&raised, &clipped, &clipped))
+        if (!func_00060B60(&work.raised, &work.clipped, &work.clipped))
             goto restore;
-        if (clipped.y > D_002EEF08.y) {
-            D_002EEE88 = clipped.y - D_002EEF08.y;
+        if (work.clipped.y > D_002EEF08.y) {
+            D_002EEE88 = work.clipped.y - D_002EEF08.y;
             goto restore;
         }
         D_002EEEB0 = 0;
