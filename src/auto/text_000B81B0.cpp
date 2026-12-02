@@ -10,6 +10,12 @@ extern float D_001D27B8, D_001D2868, D_001D286C, D_001D8F48;
 extern int D_00314240,D_003142E0,D_0031405C;
 extern float D_001D29F4,D_00314058,D_001D27B0,D_001D2808;
 extern int D_00314170;
+int func_001313C0(float);
+static __inline float Phase_B81B0(char *e)
+{
+  float t = *(float *)(e + 0x134) * 0.159154937f + 0.1f;
+  return t - func_001313C0(t);
+}
 static __inline void Tick_B81B0(float *p, float d)
 {
   if ((*p = *p - d) < D_001D27B8)
@@ -53,10 +59,10 @@ void func_000B81B0(void)
   void func_000F9C00(int, char *);
   void func_0001B520(int, int, int);
   void func_001031A0(int, float);
-  char *base;
-  char *ent;
-  int obj;
+  int base;
   float *p;
+  int obj;
+  char *ent;
   float t;
   int k;
   unsigned char reset;
@@ -65,20 +71,17 @@ void func_000B81B0(void)
   __m128 aligned = _mm_setzero_ps();
   float mat[16];
 
-  base = (char *)D_00314240;
-  ent = base + *(int *)(base + 0x27b0) * 0x160 + 0x10;
+  base = D_00314240;
+  ent = (char *)base + *(int *)(base + 0x27b0) * 0x160 + 0x10;
   t = (float)(*(float *)(ent + 0x134) * 0.159154937f + 0.1f);
   t = (float)(t - func_001313C0(t));
   reset = 1;
   if (*(int *)(base + 0x27b0) == 1) {
-    p = (float *)(base + 0x157c);
-    if ((*p = (float)(*p - D_001D2BB4)) < D_001D27B8)
-      *(int *)p = 0;
-    if ((*(float *)(base + 0x15b8) = (float)(*(float *)(base + 0x15b8) - D_001D2BB4)) < D_001D27B8)
-      *(int *)(base + 0x15b8) = 0;
-    if ((*(float *)(base + 0x15f4) = (float)(*(float *)(base + 0x15f4) - D_001D2BB4)) < D_001D27B8)
-      *(int *)(base + 0x15f4) = 0;
+    Tick_B81B0((float *)(base + 0x157c), D_001D2BB4);
+    Tick_B81B0((float *)(base + 0x15b8), D_001D2BB4);
+    Tick_B81B0((float *)(base + 0x15f4), D_001D2BB4);
     if (*(char *)(base + 0x1a81)) {
+      p = (float *)(base + 0x157c);
       for (k = 0; k < 3; k++, p += 15) {
         if (t > D_001E4758[k] && t < D_001E4764[k] && *(int *)(p - 1) != 1) {
           if ((*p = (float)((D_001D8FB0 - *p) * D_001D4F8C + *p)) > D_001D27B0)
