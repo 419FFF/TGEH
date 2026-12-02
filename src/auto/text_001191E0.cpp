@@ -248,4 +248,9 @@ void func_0011A120(int *p, unsigned int *v)
  a=func_0013E9E0(v[0]); *(float *)(*(int *)(*p+0x24)+p[0x2b]*8)=a;
  a=func_0013E9E0(v[1]); *(float *)(*(int *)(*p+0x24)+p[0x2b]*8+4)=a;
 }
-
+extern undefined D_001DF368;
+extern undefined D_001DF364;
+extern undefined D_001DF360;
+extern undefined D_001DF35C;
+extern unsigned short D_002E8ED8[16];
+extern unsigned char D_002E8EE0;
