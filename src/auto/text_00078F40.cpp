@@ -61,6 +61,7 @@ void func_00078FA0(int *param_1, undefined4 param_2)
   return;
 }
 
+struct Arg_000790E0 { int v; };
 void func_000790E0(int a0)
 {
   int func_0011DEF0(...);
