@@ -2,65 +2,6 @@
 #include "common.h"
 #include <xmmintrin.h>
 
-/* fade a light's state toward on/off (func_000DEBE0, inlined) */
-#define FADE_SET(i, on) \
-  do { \
-    if (on) { \
-      if (fadeState[i] == 0) { \
-        fadeState[i] = 1; \
-        if ((i) != 12) fadeBits[i] = 0; \
-        else fadeBits[12] = 0x3ed70a3d; \
-      } \
-    } else if (fadeState[i] == 2) { \
-      fadeState[i] = 3; \
-      if ((i) != 12) fadeBits[i] = 0x3f000000; \
-      else fadeBits[12] = 0x3f6b851f; \
-    } \
-  } while (0)
-
-/* func_000DEC50, inlined */
-#define FADE_PAIR(a, b, c, d) \
-  do { \
-    if (doorState[a] == 0) { \
-      FADE_SET(b, lightOn[d]); \
-      FADE_SET(c, 0); \
-    } else if (doorState[a] == 1) { \
-      FADE_SET(b, 0); \
-      FADE_SET(c, lightOn[d]); \
-    } \
-  } while (0)
-
-#define SET_LIGHT(i, on) \
-  do { \
-    lightOn[i] = (on); \
-    func_00110330(lightSnd[i], (on)); \
-  } while (0)
-
-/* func_000DEBE0, inlined, with int-typed level stores */
-#define FADE_I(state, level, on) \
-  do { \
-    if (on) { \
-      if (state == 0) { \
-        state = 1; \
-        level = 0; \
-      } \
-    } else if (state == 2) { \
-      state = 3; \
-      level = 0x3f000000; \
-    } \
-  } while (0)
-
-#define FADE_DOOR_I(door, sb, lb, sc, lc, flag) \
-  do { \
-    if (door == 0) { \
-      FADE_I(sb, lb, flag); \
-      FADE_I(sc, lc, 0); \
-    } else if (door == 1) { \
-      FADE_I(sb, lb, 0); \
-      FADE_I(sc, lc, flag); \
-    } \
-  } while (0)
-
 /* func_000DEBE0, inlined: fade a light toward on/off */
 #define FADE(state, level, on) \
   do { \
@@ -135,6 +76,7 @@ void func_000DF450(void)
   int obj, node;
   int d4, d5;
   char f2;
+  float f;
   float rot[16];
   float m[16];
 
@@ -157,8 +99,10 @@ void func_000DF450(void)
         func_000DED00(i);
       }
     } else if (D_0031FD00[i] == 3) {
-      D_0031FE1C[i] += D_001DBAB0;
-      if (D_0031FE1C[i] > D_001DB884) {
+      f = D_0031FE1C[i];
+      f += D_001DBAB0;
+      D_0031FE1C[i] = f;
+      if (f > D_001DB884) {
         D_0031FE1C[i] = 0.15707964f;
         D_0031FD00[i] = 1;
         func_000DED00(i);
@@ -183,8 +127,10 @@ void func_000DF450(void)
       D_0031FD18[i] = 0.0f;
       break;
     case 1:
-      D_0031FD18[i] += D_001D3ADC;
-      if (D_0031FD18[i] > D_001DB3CC) {
+      f = D_0031FD18[i];
+      f += D_001D3ADC;
+      D_0031FD18[i] = f;
+      if (f > D_001DB3CC) {
         D_0031FD18[i] = 0.5f;
         D_0031FDE8[i] = 2;
         if (i == 0) {
@@ -259,8 +205,10 @@ void func_000DF450(void)
       D_0031FD18[i] = 0.5f;
       break;
     case 3:
-      D_0031FD18[i] += D_001D3ADC;
-      if (D_0031FD18[i] > D_001D7B70) {
+      f = D_0031FD18[i];
+      f += D_001D3ADC;
+      D_0031FD18[i] = f;
+      if (f > D_001D7B70) {
         D_0031FD18[i] = 0.0f;
         D_0031FDE8[i] = 0;
         if (i == 0) {
