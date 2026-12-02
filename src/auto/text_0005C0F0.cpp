@@ -181,7 +181,7 @@ void func_0005C800()
     void func_001105E0(int, void *, int), func_00110000(int), func_00122780(int), func_001227E0(int);
     void func_000B7190(), func_000E83C0(), func_000C76E0(), func_00066590();
     void func_000615C0(), func_000621D0(), func_000C16B0(), func_000688D0(), func_00063340(), func_0005F2F0();
-    int _func_000688D0();
+    void _func_000688D0();
     void func_0005F110(), func_00061E60(), func_00062040(), func_00062110(), func_00060F60();
     void func_000C17C0(), func_000C1B00(), func_000AA380(), func_0002DF20(int), func_00063320();
     void func_0005C780(), func_000617A0(), func_00061810();
