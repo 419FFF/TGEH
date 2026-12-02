@@ -96,7 +96,7 @@ extern "C" __declspec(dllimport) int __stdcall NtClearEvent(int);
 #pragma optimize("y", on)
 int __stdcall func_00109C3F(int event) { int result=NtClearEvent(event); if(result>=0) return 1; extern int __stdcall func_0010AAD1(int); func_0010AAD1(result); return 0; }
 #pragma optimize("", on)
-int __stdcall func_00109CA1(int a,int b) { int _func_0010AB75(...); int __stdcall KeDelayExecutionThread(...); int x=a,y=a; int r=(int)_func_0010AB75(a,&x); if(!r){x &= r; y=0x80000000;} do { r=KeDelayExecutionThread(1,a,b,&x); } while(b && r==0x101); if(r==0xc0)return 0xc0; else return 0; }
+__declspec(noinline) int __stdcall func_00109CA1(int a,int b) { int _func_0010AB75(...); int __stdcall KeDelayExecutionThread(...); int x=a,y=a; int r=(int)_func_0010AB75(a,&x); if(!r){x &= r; y=0x80000000;} do { r=KeDelayExecutionThread(1,a,b,&x); } while(b && r==0x101); if(r==0xc0)return 0xc0; else return 0; }
 
 extern void __stdcall _func_00109C5D(int, int, int);
 void __stdcall func_00109CF3(int a0, int a1)
@@ -154,6 +154,100 @@ int __stdcall func_00109D13(int path, unsigned long long *freeToCaller, unsigned
     return 1;
 }
 
+#pragma optimize("s", on)
+int __stdcall func_00109E07(int param_1, unsigned int *param_2, unsigned int *param_3)
+{
+  extern int *D_00010118;
+  extern char D_001DECF0[];
+  extern unsigned int D_001E6258;
+  void func_0013EB10(...);
+  unsigned int tmp;
+  int h;
+  int r;
+  unsigned int id = D_00010118[2];
+  int off[2];
+  int io[2];
+  int oa[3];
+  unsigned int sec[128];
+  unsigned int uVar2, uVar3, uVar5, uVar7, uVar9;
+  unsigned int *p;
+  int i;
+
+  oa[0] = 0;
+  oa[2] = 0x40;
+  oa[1] = (int)D_001DECF0;
+  if ((r = NtOpenFile(&h, 0xc0100000, oa, io, 3, 0x10)) < 0) return r;
+  off[0] = 0x800;
+  off[1] = 0;
+  if ((r = NtReadFile(h, 0, 0, 0, io, sec, 0x200, off)) >= 0) {
+    uVar2 = *HalDiskCachePartitionCount - 1;
+    if (sec[0] != 0x97315286 || sec[126] != 0xaa550000 || sec[1] != 2) {
+      for (i = 0; i < 128; i++) sec[i] = 0;
+      sec[0] = 0x97315286;
+      sec[1] = 2;
+      sec[126] = 0xaa550000;
+    }
+    *param_3 = 1;
+    uVar5 = *HalDiskCachePartitionCount;
+    if (uVar5 > 0x29) uVar5 = 0x29;
+    uVar9 = uVar5 - 1;
+    uVar7 = 0;
+    uVar3 = 0;
+    tmp = uVar9;
+    if (uVar5 != 0) {
+      p = &sec[2];
+      do {
+        if (id == *p && p[2] != 0) {
+          uVar7 = sec[uVar3 * 3 + 3] + 3;
+          *param_3 = 0;
+          uVar2 = uVar3;
+          uVar9 = tmp;
+          if (uVar7 != 0) goto L1;
+          break;
+        }
+        uVar3++;
+        p += 3;
+        uVar9 = tmp;
+      } while (uVar3 < uVar5);
+    }
+    uVar3 = uVar2;
+    param_3 = 0;
+    if (uVar5 == 0) {
+L0:
+      uVar7 = sec[uVar9 * 3 + 3] + 3;
+    } else {
+      do {
+        tmp = 0;
+        p = sec;
+        do {
+          p += 3;
+          if (p[1] != 0 && p[0] == (unsigned int)param_3) break;
+          tmp++;
+        } while (tmp < uVar5);
+        if (tmp == uVar5) uVar7 = (unsigned int)param_3 + 3;
+        param_3 = (unsigned int *)((int)param_3 + 1);
+      } while ((unsigned int)param_3 < uVar5);
+      if (uVar7 == 0) goto L0;
+    }
+L1:
+    if (uVar5 + 3 <= uVar7) uVar7 = uVar5 + 2;
+    *param_2 = uVar7;
+    D_001E6258 = -(param_1 != 0) & uVar9;
+    if (D_001E6258 < uVar3) {
+      func_0013EB10(&sec[2], &sec[5], uVar3 * 12);
+    } else if (uVar3 < D_001E6258) {
+      uVar9 = uVar9 - uVar3;
+      func_0013EB10(&sec[uVar3 * 3 + 2], &sec[uVar3 * 3 + 5], uVar9 * 12);
+    }
+    sec[D_001E6258 * 3 + 2] = id;
+    sec[D_001E6258 * 3 + 3] = uVar7 - 3;
+    sec[D_001E6258 * 3 + 4] = (param_1 == 0);
+    NtWriteFile(h, 0, 0, 0, io, sec, 0x200, off);
+  }
+  NtClose(h);
+  return r;
+}
+#pragma optimize("", on)
 int __stdcall func_0010A052(int p)
 {
     int __stdcall func_00109E07(int, int*, int*);
