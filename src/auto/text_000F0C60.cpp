@@ -1,6 +1,7 @@
 /* 1 function from 0x000F0C60 to 0x000F3224, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
 
 extern int D_002EEC00, D_002EECA0, D_00324694, D_003246EC, D_00313B6C, D_003246F0, D_00313A74;
 extern int D_00324698[3];
