@@ -3,13 +3,6 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 
-struct MotionScratch156D0 {
-    int direction[3];
-    int matrix[16];
-    int up[3];
-    int first[16];
-    int last[16];
-};
 
 #pragma optimize("y", on)
 void func_000156D0(char* object)
@@ -74,7 +67,8 @@ void func_000156D0(char* object)
     }
     case 4:
         if (!func_000A2370(object + 0x64)) {
-            int first[16], last[16], matrix[16], direction[3], position[3];
+            int first[16], last[16], matrix[16], direction[3];
+            int* position = matrix + 12;
             int* clip = func_0009C7A0(object, &D_001D2A74, 0);
             state[0] = 5;
             func_000A22B0(object + 0x64, 1, clip[0], clip[0], clip[2], 0);
@@ -91,7 +85,7 @@ void func_000156D0(char* object)
             func_000A22B0(object + 0x64, 2, clip[0], clip[1], clip[2], 0);
             *(float*)(state + 0xb3) = func_00047510(matrix[8], matrix[10]);
             clip = func_0009C7A0(object, &D_001D2A54, 0);
-            func_00047DA0(state + 0x97, state[1], *(float*)(state + 0x24) * D_001D27F4, -2, clip[0], position);
+            func_00047DA0(state + 0x97, state[1], (double)D_001D27F4 * *(float*)(state + 0x24), -2, clip[0], position);
             state[0xb4] = position[0];
             state[0xb5] = position[1];
             state[0xb6] = position[2];
@@ -99,10 +93,11 @@ void func_000156D0(char* object)
         break;
     case 5:
     {
-        int matrix[16], origin[3], up[3];
+        int matrix[16];
+        float origin[3], up[3];
         func_000476A0(state + 0x97, state + 0xb4, state + 0xb3);
         up[0] = 0;
-        up[1] = 0x3f800000;
+        up[1] = 1.0f;
         up[2] = 0;
         origin[0] = origin[1] = origin[2] = 0;
         func_000475E0(matrix, origin, state + 0xb4, state[0xb3], up);
@@ -114,10 +109,16 @@ void func_000156D0(char* object)
         double step = (double)D_001E461C * *(float*)(state + 0xb2) * D_001D28E4;
         if ((double)*y > target) {
             double height = *y - step;
-            *y = height > target ? height : target;
+            if (height > target)
+                *y = height;
+            else
+                *(int*)y = *(int*)&target;
         } else {
             double height = *y + step;
-            *y = height < target ? height : target;
+            if (height < target)
+                *y = height;
+            else
+                *(int*)y = *(int*)&target;
         }
         matrix[13] = state[0xb5];
         func_001105E0(*(int*)(object + 0x2c), matrix, 0);
@@ -125,10 +126,8 @@ void func_000156D0(char* object)
             if (func_00011D40(object) != D_001D27B8) {
                 int* clip = func_0009C7A0(object, &D_001D2A3C, 0);
                 func_000A22B0(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
-                int frames = clip[1] - clip[0];
+                unsigned int frames = clip[1] - clip[0];
                 double duration = frames;
-                if (frames < 0)
-                    duration += D_001D290C;
                 func_000120B0(object + 0x150, duration / *(float*)(clip + 2), 0, 0);
                 state[0] = 6;
             }
