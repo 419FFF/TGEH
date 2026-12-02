@@ -301,3 +301,8 @@ void _func_00146422(char *param_1,int param_2,uint *param_3)
         param_3[2] = 0;
     }
 }
+extern int D_002E8EE0;
+extern unsigned char D_002E8EE4;
+extern void func_0014167E(unsigned short, unsigned short);
+extern void func_00146CAD(unsigned short *, undefined4, unsigned short);
+extern void func_00146422(undefined4 *, unsigned char, undefined2 *);
