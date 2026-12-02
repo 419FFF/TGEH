@@ -193,7 +193,7 @@ void func_0005C800()
         int mode = D_002EEC00;
         if (mode == 0x13) {
             func_001105E0(D_00313B60, &D_002EED20, 0);
-            float scale = D_001D27B0 / func_00131300((double)D_002EED00 * D_001D2A0C);
+            float scale = D_001D27B0 / func_00131300((double)D_001D2A0C * D_002EED00);
             D_002EEC50 = (float)scale;
             D_002EECA8 = (float)((double)D_001D5410 * scale);
         } else if (mode == 0xf) {
@@ -251,7 +251,7 @@ void func_0005C800()
             break;
         case 19: {
             func_001105E0(D_00313B60, &D_002EED20, 0);
-            float scale = D_001D27B0 / func_00131300((double)D_002EED00 * D_001D2A0C);
+            float scale = D_001D27B0 / func_00131300((double)D_001D2A0C * D_002EED00);
             D_002EEC50 = (float)scale;
             D_002EECA8 = (float)((double)D_001D5410 * scale);
             func_001105E0(D_00313B60, &D_002EECC0, 0);
