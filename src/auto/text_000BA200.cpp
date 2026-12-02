@@ -1,5 +1,6 @@
 /* 7 functions from 0x000BA200 to 0x000BB014, found by Ghidra. */
 #include "common.h"
+#include <xmmintrin.h>
 
 struct BA200_Ent {
   float x;
@@ -15,6 +16,126 @@ struct BA200_Ent {
 };
 
 #pragma optimize("y", on)
+void func_000BA200(int param_1)
+{
+  extern unsigned char D_001D918C, D_00314B9C, D_00314374, D_00314B7C, D_003143A4, D_0031436C;
+  extern unsigned int D_00314B20, D_00314B8C, D_00307D08, D_00313B34, D_00314360, D_00314364, D_00313AF8, D_00314368, D_00313AA8, D_00314B94, D_00314B78, D_00314B74, D_001D8FB4, D_001D2868, D_00314B70, D_001E461C, D_001D27B0, D_001D2D4C;
+  int func_0009C590(...), func_00110060(...), func_0012E700(...), func_0011F270(...), func_00131610(...), func_00131460(...);
+  float func_0011F7C0(...);
+  unsigned char local_50[48], local_20[28];
+  int iVar2, iVar3;
+  float fVar1, lVar4;
+  iVar2=func_0009C590(&D_001D918C);
+  func_00110060(*(unsigned int*)((char*)iVar2+0x2c), local_50);
+  iVar2=param_1*0x1f0;
+  func_0012E700(&D_00314B9C,(char*)&D_00314374+iVar2,local_20);
+  lVar4=func_0011F7C0(D_00314B20,&D_00314B9C,100);
+  func_0011F270(D_00314B20,lVar4,&D_00314B7C,&D_00314B8C);
+  *(float*)((char*)&D_003143A4+iVar2)=lVar4;
+  if(param_1==0) {
+    unsigned int *p=(unsigned int*)(*(unsigned int*)(D_00307D08+0x10));
+    D_00314360=p[D_00313B34*6]; D_00314364=p[D_00313AF8*6];
+    D_00314368=(int)*(short*)((char*)p+D_00313AA8*0x18+0x10); return;
+  }
+  lVar4=func_00131610(D_00314B8C,D_00314B94);
+  D_00314B78=*(unsigned int*)&lVar4;
+  D_00314B74=lVar4-*(float*)((char*)&D_0031436C+iVar2);
+  fVar1=(lVar4-*(float*)((char*)&D_0031436C+iVar2))*D_001D8FB4;
+  iVar3=func_00131460(fVar1);
+  D_00314B74=(fVar1-iVar3)*D_001D2868;
+  *(float*)&D_00314B70=D_00314B74/(D_001E461C+D_001E461C);
+  if(*(float*)&D_00314B70<=*(float*)&D_001D27B0) *(float*)&D_00314B70=1.0f;
+  else if(*(float*)&D_00314B70<*(float*)&D_001D2D4C) *(float*)&D_00314B70=-1.0f;
+  *(float*)((char*)&D_00314360+iVar2)=*(float*)&D_00314B70;
+  *(unsigned int*)((char*)&D_00314364+iVar2)=0x3f800000;
+  *(unsigned int*)((char*)&D_00314368+iVar2)=0;
+}
+
+void func_000BA7E0(int param_1)
+{
+  extern unsigned char D_0031453C, D_0031453E, D_0031453D, D_00314540;
+  int func_00110060(...);
+  extern unsigned char D_0031444C, D_00314464, D_00314480, D_003144C0, D_00314378, D_00314414, D_00314418;
+  int func_0012F120(...);
+  int func_0012FCF0(...);
+  int func_0012F250(...);
+  extern float D_001D27EC, D_001D35FC;
+  extern int D_00314B48, D_00314B54;
+  float func_0012E7B0(...);
+  int func_001031C0(...);
+  extern char D_001D91C4, D_001D91B8, D_001D7040, D_001D7054;
+  int func_00103990(...);
+  int func_00091F00(...);
+  int func_00091510(...);
+  char cVar1;
+  char cVar2;
+  int *piVar4;
+  float local_15c[3];
+  __declspec(align(16)) float local_150[12];
+  float local_120[3];
+  float local_110[12];
+  float local_e0[3];
+  float local_d0[16];
+  float local_90[12];
+  float local_60[2];
+  float local_50[19];
+
+  param_1 = param_1 * 0x1f0;
+  cVar1 = (&D_0031453C)[param_1];
+  cVar2 = (&D_0031453E)[param_1];
+  (&D_0031453C)[param_1] = 0;
+  (&D_0031453E)[param_1] = 0;
+  func_00110060(*(int *)(*(int *)(&D_0031444C + param_1) + 0x2c), local_150);
+  func_00110060(*(int *)(*(int *)(&D_00314464 + param_1) + 0x2c), local_110);
+  func_00110060(*(int *)(*(int *)(&D_0031444C + param_1) + 0x2c), local_50);
+  func_0012F120(local_d0);
+  func_0012FCF0(local_d0, 0xbfc90fdb);
+  func_0012F250(&D_00314480 + param_1, local_d0, local_50);
+  func_00110060(*(int *)(*(int *)(&D_00314464 + param_1) + 0x2c), local_50);
+  func_0012F120(local_d0);
+  func_0012FCF0(local_d0, 0x3fc90fdb);
+  func_0012F250(&D_003144C0 + param_1, local_d0, local_50);
+  local_15c[0] = (float)(((long double)local_e0[0] + local_120[0]) * D_001D27EC);
+  local_15c[1] = (float)(((long double)local_e0[1] + local_120[1]) * D_001D27EC);
+  local_15c[2] = (float)(((long double)local_e0[2] + local_120[2]) * D_001D27EC);
+  piVar4 = &D_00314B48;
+  do {
+    if (piVar4[-3] != 0) {
+      func_00110060(*(int *)(piVar4[-3] + 0x2c), local_90);
+      *(int *)&local_60[1] = *(int *)(&D_00314378 + param_1);
+      if (func_0012E7B0(local_60, local_15c) < D_001D35FC) {
+        (&D_0031453C)[param_1] = 1;
+      }
+    }
+    if (*piVar4 != 0) {
+      func_00110060(*(int *)(*piVar4 + 0x2c), local_90);
+      *(int *)&local_60[1] = *(int *)(&D_00314378 + param_1);
+      if (func_0012E7B0(local_60, local_15c) < D_001D35FC) {
+        (&D_0031453E)[param_1] = 1;
+      }
+    }
+    piVar4 = piVar4 + 1;
+  } while ((int)piVar4 < (int)&D_00314B54);
+  (&D_0031453D)[param_1] = 0;
+  (&D_00314540)[param_1] = 0;
+  if ((&D_0031453C)[param_1] != 0 && cVar1 == 0) {
+    func_00103990(func_001031C0(*(int *)(&D_00314414 + param_1), &D_001D91C4, 0));
+    (&D_0031453D)[param_1] = 1;
+    func_00091F00(local_150);
+    func_00091F00(local_110);
+    func_00091510(&D_001D7040, *(int *)(&D_00314418 + param_1), local_150, 0, 0);
+    func_00091510(&D_001D7040, *(int *)(&D_00314418 + param_1), local_110, 0, 0);
+  }
+  if ((&D_0031453E)[param_1] != 0 && cVar2 == 0) {
+    func_00103990(func_001031C0(*(int *)(&D_00314414 + param_1), &D_001D91B8, 0));
+    (&D_00314540)[param_1] = 1;
+    func_00091F00(local_150);
+    func_00091F00(local_110);
+    func_00091510(&D_001D7054, *(int *)(&D_00314418 + param_1), local_150, 0, 0);
+    func_00091510(&D_001D7054, *(int *)(&D_00314418 + param_1), local_110, 0, 0);
+  }
+}
+
 void func_000BAAF0(int p,unsigned char flag){extern float D_001D27B8,D_001D37AC; extern unsigned char D_00314500; extern float D_003143B0,D_003143B8; extern int D_00314B54,D_00314414,D_001D91D4; int func_001031C0(...); int func_00103990(...); if(*(float*)((char*)&D_00314500+p*0x1f0)==D_001D27B8){*(float*)((char*)&D_003143B0+p*0x1f0)*=D_001D37AC; *(u32*)((char*)&D_00314500+p*0x1f0)=0x3f800000; *(float*)((char*)&D_003143B8+p*0x1f0)*=D_001D37AC; if(flag)func_00103990(func_001031C0(*(int*)((char*)&D_00314414+D_00314B54*0x1f0),&D_001D91D4,0));}}
 #pragma optimize("", on)
 void func_000BAB70(int a, int b)
