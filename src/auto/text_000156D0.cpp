@@ -1,6 +1,7 @@
 /* 3 functions from 0x000156D0 to 0x00015F29, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
 
 void func_00015BC0(int param_1)
 {
