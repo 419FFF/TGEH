@@ -105,12 +105,12 @@ void __stdcall func_00109CF3(int a0, int a1)
   return;
 }
 
+#pragma optimize("sy", on)
 void __stdcall func_00109D05(int a0)
 {
-  int __stdcall func_00109CA1(int, int);
-  int value = a0;
-  func_00109CA1(value, 0);
+  func_00109CA1(a0, 0);
 }
+#pragma optimize("", on)
 
 #pragma optimize("s", on)
 int __stdcall func_00109D13(int path, unsigned long long *freeToCaller, unsigned long long *total, unsigned long long *freeTotal)
