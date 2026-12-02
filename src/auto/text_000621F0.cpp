@@ -1,7 +1,11 @@
 /* 5 functions from 0x000621F0 to 0x000630C4, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
 
+#pragma optimize("y", off)
+void _func_000621F0(int a,int b,int c,int d){volatile char x[0xa74];x[9]=(char)b;}
+#pragma optimize("", on)
 undefined1 func_00062AB0(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4)
 {
   int func_000B5650(...);
