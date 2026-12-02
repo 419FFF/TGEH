@@ -1,5 +1,13 @@
 /* 18 functions from 0x000700B0 to 0x00070FC6, found by Ghidra. */
 #include "common.h"
+#include <xmmintrin.h>
+
+struct ModeCallbacks {
+    void (*enter)();
+    void (*exit)();
+    void (*update)();
+    void (*draw)();
+};
 struct EdgeSeg { char c; char pad[3]; int a, b, d, e; };
 
 int func_00133F30(...);
