@@ -27,11 +27,27 @@ void func_000688D0(Obj_000B0F10*);
 void func_001008C0(void);
 void func_00100DA0(void);
 void func_000B16E0(void);
+struct Obj_0011BF40 {
+    char pad0[0x2a];
+    short unk2A;
+};
+extern int D_001E471C;
+extern int D_00313B78;
+extern int* D_00313BAC;
+Obj_0011BF40* func_0011BF40(int, int);
+int func_0011BDD0(Obj_0011BF40*, int);
+int func_00138E80(Obj_000B0F10*, int, int, void**, int*);
+int func_00138BD0(void*, int*, int);
+void func_0011B990(Obj_0011BF40*);
 unsigned int _func_000B1AC0(int arg)
 {
     int zero = 0;
     int b = 0;
     int s = D_00313DAC;
+    Obj_000B0F10* obj;
+    int r;
+    unsigned int t;
+    void* buf;
     if (s == 2 || s == 4 || s == 10 || s == 0x1a || s == 0xe || s == 0x11 || s == 0x16 || s == 7 || s == 8 || s == 0x30)
         b = 1;
     D_00313B8C = 1;
@@ -69,6 +85,118 @@ unsigned int _func_000B1AC0(int arg)
                 return D_00313DAC;
             }
             break;
+        }
+        break;
+    case 4:
+        func_0013B380(D_00313B00);
+        D_00313B88 = D_00313DAC;
+        obj = func_001387C0(D_00313D7C);
+        r = func_00136F80(obj, D_00313D7C);
+        while (r == 2) {
+            func_000688D0(obj);
+            obj = func_001387C0(D_00313D7C);
+            r = func_00136F80(obj, D_00313D7C);
+        }
+        if (r == 0xd)
+            r = 0;
+        switch (r) {
+        case 1:
+            D_00313DAC = 0x29;
+            break;
+        case 3:
+            D_00313DAC = 5;
+            break;
+        case 4:
+            D_00313DAC = 0x26;
+            goto load;
+        case 5:
+            D_00313DAC = 0x1d;
+            func_000688D0(obj);
+            return D_00313DAC;
+        case 8:
+            D_00313DAC = 0x28;
+            func_000688D0(obj);
+            return D_00313DAC;
+        case 9:
+            D_00313DAC = 0x12c;
+            func_000688D0(obj);
+            return D_00313DAC;
+        default:
+            D_00313DAC = 0x13;
+            break;
+        }
+        if (r == 0 || r == 7 || r == 6) {
+        load:
+            if (func_001387D0(obj, &buf, &D_00313D60) == 0) {
+                memcpy(&D_00313B94, buf, D_00313D60);
+            } else {
+                D_00313B94 = 0;
+                D_00313B98 = 0;
+            }
+            if (r == 0)
+                obj->func_000B0F10();
+        }
+        func_000688D0(obj);
+        return D_00313DAC;
+    case 5:
+        if (D_002FA5B7) {
+            D_00313DAC = 0x12f;
+            D_002FA5B7 = 0;
+            return D_00313DAC;
+        }
+        break;
+    case 6:
+        t = func_0013B380(D_00313B00);
+        D_00313B88 = D_00313DAC;
+        obj = func_001387C0(D_00313D7C);
+        r = func_00136F80(obj, D_00313D7C);
+        while (r == 2) {
+            func_000688D0(obj);
+            obj = func_001387C0(D_00313D7C);
+            r = func_00136F80(obj, D_00313D7C);
+        }
+        if (r == 0 || r == 7 || r == 6) {
+            r = func_00136F80(obj);
+            if (r == 0) {
+                D_00313DAC = 6;
+                obj->func_000B0F10();
+            } else {
+                D_00313DAC = (r == 3) ? 0x28 : 0x1d;
+            }
+        } else {
+            switch (r) {
+            case 3:
+                D_00313DAC = 0x29;
+                break;
+            case 5:
+                D_00313DAC = 0x1d;
+                break;
+            case 8:
+                D_00313DAC = 0x28;
+                break;
+            case 9:
+                D_00313DAC = 0x12c;
+                break;
+            default:
+                D_00313DAC = 0x13;
+                break;
+            }
+        }
+        func_000688D0(obj);
+        if (func_0013B380(D_00313B00) - t > 0x2ee)
+            break;
+        do {
+            func_001008C0();
+            func_00100DA0();
+        } while (func_0013B380(D_00313B00) - t <= 0x2ee);
+        return D_00313DAC;
+    case 7:
+        func_000B16E0();
+        return D_00313DAC;
+    case 8:
+        if (D_002FA5B6) {
+            D_00313DAC = 0x12f;
+            return D_00313DAC;
         }
         break;
     }
