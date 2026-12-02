@@ -121,33 +121,15 @@ int __fastcall _func_0013EA40(int a,int b){int x=a;return b-1+(x-x);}
 
 char *_func_0013EA50(char *p, char ch) { unsigned int word, mask, t, s; char *q; while (((unsigned)p & 3)!=0) { if(*p==ch)return p; if(!*p)return 0; ++p; } mask=(unsigned char)ch; mask|=mask<<8; mask|=mask<<16; for(;;) { word=*(unsigned int *)p; t=word^mask; s=word^0xffffffff; if ((((t+0x7efefeff)^t^0xffffffff)&0x81010100)!=0) { if((char)word==ch)return p; if(!(char)word)return 0; if((char)(word>>8)==ch)return p+1; if(!(char)(word>>8))return 0; if((char)(word>>16)==ch)return p+2; if(!(char)(word>>16))return 0; if((char)(word>>24)==ch)return p+3; if(!(char)(word>>24))return 0; } else { t=word+0x7efefeff; if(((s^t)&0x81010100)&&((s^t)&0x1010100))return 0; } p+=4; } }
 
-void func_0013EDF8(void *dst, const void *src, unsigned n) { while(n--) ((char*)dst)[n]=((char*)src)[n]; }
-
-int func_0013EE4D(char *a, int b, int c) {
- int func_001407E2(...); int func_0014063B(...); int n=0x7fffffff; char *q=a; int tag=0x42; int r;
- r=func_001407E2(&q,b,c); if(a) { --n; if(n<0) func_0014063B(0,&q); else *q=0; } return r;
+void* __cdecl func_0013EB10(void* dst, const void* src, unsigned int count)
+{
+ unsigned char* d = (unsigned char*)dst;
+ const unsigned char* s = (const unsigned char*)src;
+ if (d > s && d < s + count) {
+  d += count; s += count;
+  while (count--) *--d = *--s;
+ } else {
+  while (count--) *d++ = *s++;
+ }
+ return dst;
 }
-
-unsigned long long __stdcall func_0013EEB0(unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
- unsigned int lo=a*c; unsigned int hi=(unsigned int)(((unsigned long long)a*c)>>32)+b*c+a*d;
- if (!(b|d)) return ((unsigned long long)hi<<32)|lo;
- return ((unsigned long long)hi<<32)|lo;
-}
-
-void __stdcall func_0013EEE4(int param_1, int param_2) {
-  /* SEH frame with exception handler at 0x13ef38 */
-}
-
-int _func_001415C9(int);
-int _func_0014167E(int,int);
-void *_func_001415F9(void *,char *,int,int,int);
-extern unsigned short _D_002E8ED8[];
-extern int _D_002E8EE0;
-void _func_0013EF1F(void) { }
-
-void __stdcall func_0013F00A(int param_1) {
-  int func_0013F06A(...);
-  func_0013F06A(*(int*)(param_1 + 0x18), *(int*)(param_1 + 0x1c));
-}
-
-struct Wrapper_0013E4C4 { void func_0013E4C4(void); };
