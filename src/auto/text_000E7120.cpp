@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 
 struct JointTrackingFrame {
+    int reserved;
     float direction[3];
     float axis[4];
     int playerPos[4];
@@ -155,35 +156,33 @@ void func_000E7460(char* actor, char track)
     void func_0012F610(void*, void*);
     void func_001156D0(int);
     __m128 alignment = _mm_setzero_ps();
-    float direction[3], axis[4];
-    int playerPos[3], jointPos[3];
-    float rotation[16], jointMatrix[16], actorMatrix[16], playerMatrix[16];
+    JointTrackingFrame frame;
 
     D_00323E40 = 1;
-    func_00110060(*(int*)(actor + 0x2c), actorMatrix);
-    func_0012F120(rotation);
+    func_00110060(*(int*)(actor + 0x2c), frame.actorMatrix);
+    func_0012F120(frame.rotation);
     int joint = func_00115100(*(int*)(actor + 0x98), &D_001DC4A8);
     func_00116800(D_00307D04);
-    func_001155F0(*(int*)(actor + 0x98), joint, rotation);
+    func_001155F0(*(int*)(actor + 0x98), joint, frame.rotation);
     func_00116820();
-    func_00115170(*(int*)(actor + 0x98), joint, jointMatrix);
-    func_00110060(*(int*)(D_00307DF8 + 0x2c), playerMatrix);
+    func_00115170(*(int*)(actor + 0x98), joint, frame.jointMatrix);
+    func_00110060(*(int*)(D_00307DF8 + 0x2c), frame.playerMatrix);
     char* player = D_00307DF8;
-    playerPos[0] = *(int*)(player + 0xe8);
-    playerPos[1] = *(int*)(player + 0xec);
-    playerPos[2] = *(int*)(player + 0xf0);
-    func_0012F7A0(playerPos, playerMatrix);
-    jointPos[0] = ((int*)jointMatrix)[12];
-    jointPos[1] = ((int*)jointMatrix)[13];
-    jointPos[2] = ((int*)jointMatrix)[14];
-    func_0012F7A0(jointPos, actorMatrix);
-    func_0012E6D0(direction, playerPos, jointPos);
-    func_0012EA60(direction);
-    func_0012F6D0(direction, actorMatrix);
-    ((int*)direction)[1] = 0;
-    func_0012EA60(direction);
+    frame.playerPos[0] = *(int*)(player + 0xe8);
+    frame.playerPos[1] = *(int*)(player + 0xec);
+    frame.playerPos[2] = *(int*)(player + 0xf0);
+    func_0012F7A0(frame.playerPos, frame.playerMatrix);
+    frame.jointPos[0] = ((int*)frame.jointMatrix)[12];
+    frame.jointPos[1] = ((int*)frame.jointMatrix)[13];
+    frame.jointPos[2] = ((int*)frame.jointMatrix)[14];
+    func_0012F7A0(frame.jointPos, frame.actorMatrix);
+    func_0012E6D0(frame.direction, frame.playerPos, frame.jointPos);
+    func_0012EA60(frame.direction);
+    func_0012F6D0(frame.direction, frame.actorMatrix);
+    ((int*)frame.direction)[1] = 0;
+    func_0012EA60(frame.direction);
     {
-    double desired = func_00131550((float)(-((double)direction[0] / direction[2])));
+    double desired = func_00131550((float)(-((double)frame.direction[0] / frame.direction[2])));
     if (!track) desired = D_001D27B8;
     if (D_00323E38 < desired) {
         double next = (double)D_001E461C * D_001D27EC + D_00323E38;
@@ -201,21 +200,21 @@ check38:
     if ((double)D_00323E38 > D_001DC4A4) *(unsigned*)&D_00323E38 = 0x3f9c61ab;
     else if ((double)D_00323E38 < D_001DC4A0) *(unsigned*)&D_00323E38 = 0xbf9c61ab;
     }
-    ((int*)axis)[0] = 0;
-    ((int*)axis)[1] = 0x3f800000;
-    ((int*)axis)[2] = 0;
-    ((int*)axis)[3] = *(int*)&D_00323E38;
-    func_00068DA0(rotation, axis, 0);
+    ((int*)frame.axis)[0] = 0;
+    ((int*)frame.axis)[1] = 0x3f800000;
+    ((int*)frame.axis)[2] = 0;
+    ((int*)frame.axis)[3] = *(int*)&D_00323E38;
+    func_00068DA0(frame.rotation, frame.axis, 0);
     func_00116800(D_00307D04);
-    func_001155F0(*(int*)(actor + 0x98), joint, rotation);
+    func_001155F0(*(int*)(actor + 0x98), joint, frame.rotation);
     func_00116820();
-    func_0012E6D0(direction, playerPos, jointPos);
-    func_0012EA60(direction);
-    func_0012F6D0(direction, actorMatrix);
-    ((int*)direction)[0] = 0;
-    func_0012EA60(direction);
+    func_0012E6D0(frame.direction, frame.playerPos, frame.jointPos);
+    func_0012EA60(frame.direction);
+    func_0012F6D0(frame.direction, frame.actorMatrix);
+    ((int*)frame.direction)[0] = 0;
+    func_0012EA60(frame.direction);
     {
-    double desired = func_00131550((float)((double)direction[1] / direction[2]));
+    double desired = func_00131550((float)((double)frame.direction[1] / frame.direction[2]));
     if (!track) desired = D_001D27B8;
     if (D_00323E3C < desired) {
         double next = (double)D_001E461C * D_001D27EC + D_00323E3C;
@@ -233,14 +232,14 @@ check3C:
     if ((double)D_00323E3C > D_001DC4A4) *(unsigned*)&D_00323E3C = 0x3f9c61ab;
     else if ((double)D_00323E3C < D_001DC4A0) *(unsigned*)&D_00323E3C = 0xbf9c61ab;
     }
-    ((int*)axis)[0] = 0x3f800000;
-    ((int*)axis)[1] = 0;
-    ((int*)axis)[2] = 0;
-    ((int*)axis)[3] = *(int*)&D_00323E3C;
-    func_0012F610(axis, rotation);
-    func_00068DA0(rotation, axis, 0);
+    ((int*)frame.axis)[0] = 0x3f800000;
+    ((int*)frame.axis)[1] = 0;
+    ((int*)frame.axis)[2] = 0;
+    ((int*)frame.axis)[3] = *(int*)&D_00323E3C;
+    func_0012F610(frame.axis, frame.rotation);
+    func_00068DA0(frame.rotation, frame.axis, 0);
     func_00116800(D_00307D04);
-    func_001155F0(*(int*)(actor + 0x98), joint, rotation);
+    func_001155F0(*(int*)(actor + 0x98), joint, frame.rotation);
     func_00116820();
     if (!track && D_00323E40) func_001156D0(*(int*)(actor + 0x98));
 }
