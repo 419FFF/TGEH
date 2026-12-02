@@ -12,8 +12,8 @@
       } \
     } else if (fadeState[i] == 2) { \
       fadeState[i] = 3; \
-      if ((i) != 12) fadeLevel[i] = 0.5f; \
-      else fadeLevel[12] = 0.92f; \
+      if ((i) != 12) fadeBits[i] = 0x3f000000; \
+      else fadeBits[12] = 0x3f6b851f; \
     } \
   } while (0)
 
