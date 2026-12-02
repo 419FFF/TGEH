@@ -238,6 +238,12 @@ s32 _func_000FD1B0(unsigned int param_1, undefined4 *param_2) {
     return 1;
 }
 
+unsigned char func_000FD2B0(int param_1)
+{
+  *(unsigned int *)(param_1 + 0x18) = *(unsigned short *)(*(int *)(param_1 + 0x10) + 6);
+  return 1;
+}
+
 unsigned char func_000FD500(void)
 {
   int func_0005F310(...);
