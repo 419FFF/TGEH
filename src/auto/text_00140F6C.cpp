@@ -216,4 +216,4 @@ void __cdecl _func_0014178E(int eax, int esi) { if ((*(unsigned char *)(eax+12)&
 extern void _func_0014178E(int); void _func_001417B3(int *p,int value,int count) { while(count>0) { --count; _func_0014178E(value); if(*p==-1) return; } }
 
 void __cdecl _func_001417D8(int *p,int value,unsigned short *words,int count) { extern unsigned char *Dctx; if ((Dctx[12]&64) && *(int *)(Dctx+8)==0) { *p+=count; return; } while(count>0){--count; _func_0014178E(value,*words++); if(*p==-1)break;} }
-static unsigned short D_002E8ED8[] = {0x153, 0x28e, 0x2c9, 0x2f2, 0x30a, 0x320, 0x334, 0x346};
+static unsigned short D_002E8ED8[16] = {0x153, 0x28e, 0x2c9, 0x2f2, 0x30a, 0x320, 0x334, 0x346, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
