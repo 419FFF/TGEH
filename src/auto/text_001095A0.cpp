@@ -99,13 +99,12 @@ int __stdcall func_00109C3F(int event) { int result=NtClearEvent(event); if(resu
 __declspec(noinline) int __stdcall func_00109CA1(int a,int b) { int _func_0010AB75(...); int __stdcall KeDelayExecutionThread(...); int x=a,y=a; int r=(int)_func_0010AB75(a,&x); if(!r){x &= r; y=0x80000000;} do { r=KeDelayExecutionThread(1,a,b,&x); } while(b && r==0x101); if(r==0xc0)return 0xc0; else return 0; }
 
 extern void __stdcall _func_00109C5D(int, int, int);
+#pragma optimize("sy", on)
 void __stdcall func_00109CF3(int a0, int a1)
 {
   _func_00109C5D(a0, a1, 0);
-  return;
 }
 
-#pragma optimize("sy", on)
 void __stdcall func_00109D05(int a0)
 {
   func_00109CA1(a0, 0);
