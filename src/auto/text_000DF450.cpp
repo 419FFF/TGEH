@@ -7,8 +7,8 @@
     if (on) { \
       if (fadeState[i] == 0) { \
         fadeState[i] = 1; \
-        if ((i) != 12) fadeLevel[i] = 0.0f; \
-        else fadeLevel[12] = 0.42f; \
+        if ((i) != 12) fadeBits[i] = 0; \
+        else fadeBits[12] = 0x3ed70a3d; \
       } \
     } else if (fadeState[i] == 2) { \
       fadeState[i] = 3; \
