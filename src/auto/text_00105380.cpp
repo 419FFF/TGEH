@@ -54,10 +54,11 @@ void func_001054B0(int a0) {
 
 void func_001054C0(int param_1, unsigned int *param_2, unsigned char param_3, unsigned int param_4)
 {
-      extern float D_0032509C[1];
-    extern float D_003250A0[1];
-    extern float D_003250A4[1];
-    extern float D_003250A8[1];
+      static float D_0032509C[1];
+static float D_003250A0[1];
+static float D_003250A4[1];
+static float D_003250A8[1];
+
   extern char D_00325098;
   extern char D_003250AC;
   int offset = param_1 * 24;
