@@ -61,12 +61,14 @@ void func_00078FA0(int *param_1, undefined4 param_2)
   return;
 }
 
-struct Arg_000790E0 { int v; };
+#pragma optimize("y", on)
+#pragma optimize("g", off)
 void func_000790E0(int a0)
 {
   int func_0011DEF0(...);
   func_0011DEF0(a0);
 }
+#pragma optimize("", on)
 void func_000790F0(int param_1, int param_2, int param_3)
 {
   float func_000957F0(...);
