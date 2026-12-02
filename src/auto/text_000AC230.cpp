@@ -1,6 +1,18 @@
 /* 7 functions from 0x000AC230 to 0x000AD0DE, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
+#include <string.h>
+
+struct CollisionQueryAC9C0 {
+    int header[2];
+    struct Hit {
+        int object;
+        int data[2];
+    } hits[200];
+    int extra;
+    int count;
+};
 
   void func_000AC230(void){
   extern int D_003138FC,D_00308158,D_003138C8,D_003138CC,D_00313804,D_00313808,D_0031380C,D_00313810,D_003138EC,D_003138F0,D_003138F4,D_003138F8,D_003138B8,D_003138BC,D_003138C0,D_003138C4,D_003138D0,D_003138D4,D_003138D8,D_003138DC,D_003138E4,D_003138E5,D_003138E6,D_003138E7,D_003138E8,D_00313900,D_00313904,D_00313908,D_00313800,D_003138B4,D_00313818,D_00313880;
