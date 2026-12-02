@@ -54,6 +54,11 @@ void func_00145812(void) {
     func_0014573D(1);
 }
 
+int _func_0014581B(undefined2 *param_1, int param_2, byte *param_3, uint param_4, int param_5, int param_6, int param_7)
+{
+  return 0;
+}
+
 #pragma optimize("y", off)
 #pragma auto_inline(off)
 unsigned short func_00145C92(unsigned short ch, F92 *f) { int size, i; char mbc[8]; int fh=f->_file; if(!(f->_flag&0x40) && ((fh==-1?&D_002E92A0:&D_0037C300[fh>>5][fh&0x1f])->osfile&0x80)){ size=func_001454D9(mbc,ch); if(size==-1){ *(int*)func_001460D6()=0x2a; return 0xffff; } for(i=0;i<size;i++){ int r; if(--f->_cnt<0) r=func_0014063B((int)mbc[i],f); else { *f->_ptr=mbc[i]; r=(unsigned char)*f->_ptr++; } if(r==-1) return 0xffff; } return ch; } f->_cnt-=2; if(f->_cnt<0) return (unsigned short)func_00146D23(ch,f); *(unsigned short*)f->_ptr=ch; f->_ptr+=2; return ch; }
@@ -301,8 +306,8 @@ void _func_00146422(char *param_1,int param_2,uint *param_3)
         param_3[2] = 0;
     }
 }
-extern int D_002E8EE0;
-extern unsigned char D_002E8EE4;
+extern int _D_002E8EE0;
+extern unsigned char _D_002E8EE4;
 extern void func_0014167E(unsigned short, unsigned short);
 extern void func_00146CAD(unsigned short *, undefined4, unsigned short);
 extern void func_00146422(undefined4 *, unsigned char, undefined2 *);
