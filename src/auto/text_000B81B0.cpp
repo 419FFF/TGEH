@@ -10,12 +10,6 @@ extern float D_001D27B8, D_001D2868, D_001D286C, D_001D8F48;
 extern int D_00314240,D_003142E0,D_0031405C;
 extern float D_001D29F4,D_00314058,D_001D27B0,D_001D2808;
 extern int D_00314170;
-int func_001313C0(float);
-static __inline float Phase_B81B0(char *e)
-{
-  float t = *(float *)(e + 0x134) * 0.159154937f + 0.1f;
-  return t - func_001313C0(t);
-}
 static __inline void Tick_B81B0(float *p, float d)
 {
   if ((*p = *p - d) < D_001D27B8)
