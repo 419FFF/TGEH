@@ -32,6 +32,18 @@ struct MovementQuery36370 {
     char unused4[0x14];
 };
 
+struct MovementScratch36370 {
+    int previous[16];
+    int point[3];
+    int unused0;
+    int current[16];
+    int bonePoint[3];
+    int unused1;
+    MovementQuery36370 query;
+    char name[64];
+    int boneMatrix[16];
+};
+
 struct S10 { char c[10]; };
 struct S6 { char c[6]; };
 struct S8 { char c[8]; };
@@ -43,6 +55,138 @@ int _func_00131310(...);
 int _func_0013E469(...);
 int _func_000A1BB0(...);
 int _func_0009C7A0(...);
+#pragma optimize("y", on)
+void func_00036370(int object, int* state)
+{
+    void func_00035770(...);
+    void func_00110060(...);
+    void func_00011CB0(...);
+    void func_0012F7A0(...);
+    float func_0012EA60(void*);
+    void func_0012ED20(void*, void*, float);
+    int func_00115100(...);
+    void func_00115170(...);
+    void func_0012F730(...);
+    void func_0012F120(...);
+    void func_0012EE00(...);
+    void func_0009D3E0(...);
+    int func_0009C590(...);
+    void func_001105E0(...);
+    void func_00110000(...);
+    void func_0006E280();
+    float func_0012E940(void*);
+    void __fastcall func_00034B80(MovementQuery36370*, int*, int);
+    extern char D_001D29E4, D_001D3CB8, D_001D42B8, D_001D4234;
+    extern float D_002EE84C, D_001D35F8, D_001D27EC, D_001D29D8;
+
+    __m128 aligned = _mm_setzero_ps();
+    MovementQuery36370 query;
+    int current[16], previous[16], boneMatrix[16];
+    int point[3], bonePoint[3], up[3], forward[3];
+    char name[64];
+
+    int yaw = state[0xd7], pitch = state[0xd6];
+    state[0xcf] = 0;
+    state[0xd3] = 0;
+    func_00035770(object, state);
+    int mode = state[199];
+    if (mode == 1)
+        return;
+    if (*(char*)(state + 0xe2)) {
+        *(char*)(state + 0xe2) = 0;
+        return;
+    }
+
+    func_00110060(*(int*)(object + 0x2c), current);
+    func_00011CB0(previous, current);
+    point[0] = *(int*)(object + 0xe8);
+    point[1] = *(int*)(object + 0xec);
+    point[2] = *(int*)(object + 0xf0);
+    func_0012F7A0(point, current);
+    current[1] = 0;
+    func_0012EA60(current);
+    memset(&query, 0, sizeof(query));
+    query.extra = 0;
+    query.type = 0x3a;
+    func_0012ED20(query.displacement, state + 0x26, _D_001E461C);
+    _func_0012E590(query.displacement, state + 0xe3);
+    query.callback = _func_0002E300;
+    _func_0006D7A0(object, current, &query);
+
+    if (query.flags & 0x10) {
+        float height = query.height;
+        if (state[199] == 2) {
+            int bone = func_00115100(*(int*)(object + 0x98), &D_001D29E4);
+            if (bone != -1) {
+                func_00115170(*(int*)(object + 0x98), bone, boneMatrix);
+                func_0012F730(bonePoint, boneMatrix + 12, state + 4);
+                if ((double)*(float*)&bonePoint[1] > height) {
+                    func_0012F120(previous);
+                    forward[0] = current[8];
+                    forward[1] = 0;
+                    forward[2] = current[10];
+                    func_0012EA60(forward);
+                    up[0] = 0;
+                    up[1] = 0x3f800000;
+                    up[2] = 0;
+                    func_0012EE00(previous, up, forward);
+                    func_0012EA60(previous);
+                    previous[12] = current[12];
+                    previous[13] = current[13];
+                    previous[14] = current[14];
+                    state[0] = 0x10;
+                    state[0x27] = 0xc2c80000;
+                    state[0x6c] = query.surface;
+                    _func_0013E469(name, &D_001D3CB8, *(int*)(object + 0xc));
+                    func_0009D3E0(func_0009C590(name));
+                    func_00011CB0(state + 4, previous);
+                    *(float*)(state + 0x11) = (double)query.height - D_002EE84C;
+                    *(int*)(object + 0xf4) = *(int*)&_D_002EE848;
+                    *(int*)(object + 0xf8) = *(int*)&D_002EE84C;
+                    *(int*)(object + 0xfc) = *(int*)&_D_002EE850;
+                    int* clip = (int*)_func_0009C7A0(object, &D_001D42B8, 0);
+                    _func_000A22B0(object + 0x64, 2, clip[0], clip[1], clip[2], 0);
+                    func_001105E0(*(int*)(object + 0x2c), state + 4, 1);
+                    func_00110000(*(int*)(object + 0x2c));
+                    return;
+                }
+            }
+        }
+    }
+    if (*(char*)(state + 0x68)) {
+        state[0] = 0x1e;
+        state[0x104] = _func_0009C7A0(object, &D_001D4234, 0);
+        return;
+    }
+
+    func_0006E280();
+    func_001105E0(*(int*)(object + 0x2c), current, 1);
+    func_00011CB0(state + 4, current);
+    if (query.flags & 0x20) {
+        if (state[199] == 2)
+            *(float*)&previous[13] += (double)_D_001E461C * D_001D35F8;
+        func_00011CB0(state + 4, previous);
+        state[0xd7] = yaw;
+        state[0x28] = 0;
+        state[0x27] = 0;
+        state[0x26] = 0;
+        state[0xd6] = pitch;
+        *(float*)(state + 0xc5) *= (double)D_001D27EC;
+        *(char*)(state + 0x6a) = 0;
+        func_0012ED20(state + 0xe3, state + 0xc, -10.0f);
+    } else {
+        state[0xe3] = 0;
+        state[0xe4] = 0;
+        state[0xe5] = 0;
+        *(char*)(state + 0x6a) = 1;
+    }
+    if ((double)func_0012E940(query.normal) > _D_001D2B64)
+        *(float*)(state + 0xc5) *= (double)D_001D29D8;
+    if ((query.flags & 0x40) && (double)func_0012E940(query.normal) > _D_001D27B8)
+        func_00034B80(&query, state, object);
+}
+#pragma optimize("", on)
+
 void __cdecl _func_00036820(int a, volatile int b)
 {
   char name[0x40];
