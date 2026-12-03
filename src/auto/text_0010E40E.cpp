@@ -49,14 +49,14 @@ int __stdcall func_0010EEF9(void*a,void*b){extern void __stdcall XcSHAFinal(void
 extern unsigned int *D_00010118;
 extern int D_003252D8, D_003252DC, D_003252E0;
 int __stdcall func_0010EF23(unsigned int, unsigned int);
-#pragma optimize("y", on)
+#pragma optimize("sy", on)
 void __stdcall func_0010EF64(unsigned int a)
 {
     extern unsigned int *D_00010118;
     extern int __stdcall func_0010EF23(unsigned int, unsigned int);
-    unsigned int *p = D_00010118;
-    func_0010EF23(a, p[2]);
+    func_0010EF23(a, D_00010118[2]);
 }
+#pragma optimize("", on)
 int __stdcall func_0010EF78(int *p, int a, int b)
 {
     unsigned int mode = *p;
