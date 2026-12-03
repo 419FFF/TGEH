@@ -422,10 +422,11 @@ void _func_001435B6(void) {
 extern int _D_002E9038[];
 extern void (__stdcall *___imp__RtlLeaveCriticalSection)(void *);
 extern "C" void (__stdcall * __imp__RtlLeaveCriticalSection)(void *);
-void _func_001435DF(int a0) {
-    ___imp__RtlLeaveCriticalSection((void *)_D_002E9038[a0 * 2]);
-}
-
+extern "C" void (__stdcall *__imp__RtlLeaveCriticalSection)(void *);
+extern "C" void (__stdcall *_imp__RtlLeaveCriticalSection)(void *);
+#pragma optimize("s", on)
+void _func_001435DF(int a0) { _imp__RtlLeaveCriticalSection((void *)_D_002E9038[a0 * 2]); }
+#pragma optimize("", on)
 extern int _func_001439FB(int);
 extern void _func_00143691(int);
 extern int *_func_001460D6(void);
