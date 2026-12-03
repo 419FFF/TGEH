@@ -101,6 +101,18 @@ void func_000A2D70(void)
   return;
 }
 
+void func_000A2DB0(char param_1)
+{
+  extern unsigned char D_00312490;
+  extern unsigned char D_00312600;
+  extern unsigned int D_00311F74;
+  unsigned char old = D_00312600;
+  D_00312490 = param_1;
+  if ((old | (unsigned char)param_1) == 0) {
+    if (D_00311F74 != 0) D_00311F74 = 3;
+  } else if (D_00311F74 != 1) D_00311F74 = 2;
+}
+
 void func_000A2DF0(int param_1)
 {
   extern undefined D_00312600;
