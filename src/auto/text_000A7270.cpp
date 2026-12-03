@@ -325,6 +325,22 @@ void func_000A7B60(void)
     D_00312D80 = 0.0f;
 }
 
+void _func_000A7B80(void)
+{
+ extern int D_00312D84, D_0032923C, D_00312D88, D_00313B60, D_003080AC;
+ extern float D_00312D80;
+ if (D_00312D84 == 0) {
+  D_00312D88 = D_0032923C;
+  D_00312D80 = 0.0f;
+ }
+ *(float *)(D_00313B60 + 0x10c) = -30.0f;
+ D_00312D84 = 2;
+ if (D_003080AC == 0) {
+  D_00312D80 = 120.0f;
+  D_00312D84 = 1;
+ }
+}
+
 void func_000A7BE0(void)
 {
     extern char *D_00313B60;
