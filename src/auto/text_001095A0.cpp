@@ -95,6 +95,23 @@ int __stdcall func_00109C1F(int a) { extern int __declspec(dllimport) __stdcall 
 extern "C" __declspec(dllimport) int __stdcall NtClearEvent(int);
 #pragma optimize("y", on)
 int __stdcall func_00109C3F(int event) { int result=NtClearEvent(event); if(result>=0) return 1; extern int __stdcall func_0010AAD1(int); func_0010AAD1(result); return 0; }
+
+extern "C" __declspec(dllimport) int __stdcall NtWaitForSingleObjectEx(int, int, int, int *);
+int __stdcall _func_0010AB75(int *, int);
+#pragma optimize("y", off)
+int __stdcall func_00109C5D(int handle, int timeout, int alertable)
+{
+  int __stdcall func_0010AAD1(int);
+  int r;
+  int buf[2];
+  do {
+    int *p = (int *)_func_0010AB75(buf, timeout);
+    r = NtWaitForSingleObjectEx(handle, 1, alertable, p);
+    if (r < 0) { func_0010AAD1(r); return -1; }
+  } while (alertable && r == 0x101);
+  return r;
+}
+
 #pragma optimize("", on)
 __declspec(noinline) int __stdcall func_00109CA1(int a,int b) { int _func_0010AB75(...); int __stdcall KeDelayExecutionThread(...); int x=a,y=a; int r=(int)_func_0010AB75(a,&x); if(!r){x &= r; y=0x80000000;} do { r=KeDelayExecutionThread(1,a,b,&x); } while(b && r==0x101); if(r==0xc0)return 0xc0; else return 0; }
 
