@@ -1,6 +1,7 @@
 /* 12 functions from 0x00094380 to 0x000951CC, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
 
 struct Part { int a[3]; int b[3]; float life; int next; };
 
@@ -180,5 +181,75 @@ void func_00094C90(void)
   *(short *)(D_00307BE8 + 0x2a) = *(short *)(D_00307BE8 + 0x2a) + -1;
   func_0011B990(iVar1);
   return;
+}
+
+void func_00094CB0(void)
+{
+    extern int D_00307DF8, D_00307BC4, D_003080B0, D_00307D00, D_00307CFC;
+    extern int D_00307B50, D_00307B54, D_00307B5C, D_00307B58, D_00307BE4;
+    extern char D_001D7138, D_001D71F0, D_001D3BC4;
+    extern unsigned int D_00307B60[25];
+    extern Part D_00306ED0[100];
+    extern Part D_00307BC8;
+    extern float D_001D29E0, D_001D27B8;
+    extern int D_00332738, D_0033273C, D_00332740;
+    int func_00115100(int, char *);
+    int func_00110300(int, char *, int);
+    void func_00115170(int, int, void *);
+    void func_00110060(int, void *);
+    void func_0012F2E0(void *, void *);
+    void func_001383B0(void);
+    void func_0012F120(void *);
+    void func_001364D0(void *);
+    void func_000688D0(void);
+    void func_00133F30(void *);
+    void func_001378E0(int, int);
+    void func_00137A20(void);
+    void func_00137A70(void *);
+    void func_00137A90(float, float);
+    void func_00137AB0(void);
+    char *used = (char *)D_00307B60;
+    int m1[12], m2[12], m3[16], m4[19];
+    int cfg[20];
+    int colA[4], colB[4];
+    int i, head, prev;
+    Part *pp, *p, *q;
+
+    if (D_00307BC4 != D_00307DF8) {
+        if (D_00307DF8 == D_003080B0) {
+            D_00307B50 = func_00115100(*(int *)(D_00307DF8 + 0x98), &D_001D7138);
+            D_00307B54 = func_00115100(*(int *)(D_00307DF8 + 0x98), &D_001D71F0);
+        }
+        if (D_00307DF8 == D_00307D00) {
+            D_00307B50 = func_00115100(*(int *)(D_00307DF8 + 0x98), &D_001D7138);
+            D_00307B54 = func_00115100(*(int *)(D_00307DF8 + 0x98), &D_001D71F0);
+        }
+        if (D_00307DF8 == D_00307CFC) {
+            D_00307B50 = func_00115100(*(int *)(D_00307DF8 + 0x98), &D_001D7138);
+            D_00307B54 = func_00115100(*(int *)(D_00307DF8 + 0x98), &D_001D71F0);
+        }
+        D_00307B5C = func_00110300(*(int *)(D_00307DF8 + 0x2c), &D_001D3BC4, 0);
+    }
+    D_00307BC4 = D_00307DF8;
+    if (D_00307B50 != -1 && D_00307B54 != -1) {
+        func_00115170(*(int *)(D_00307DF8 + 0x98), D_00307B50, m1);
+        func_00115170(*(int *)(D_00307DF8 + 0x98), D_00307B54, m2);
+        func_00110060(*(int *)(D_00307DF8 + 0x2c), m3);
+        func_0012F2E0(m1, m3);
+        func_0012F2E0(m2, m3);
+        head = D_00307BE4;
+        if (!(*(unsigned char *)(D_00307B5C + 0x20) & 1)) {
+            for (i = 0; i < 100; i++) {
+                if (used[i] == 0) {
+                    if (i != -1) {
+                        p = &D_00306ED0[i];
+                        p->a[0] = m1[12 - 12 + 0];
+                        break;
+                    }
+                    break;
+                }
+            }
+        }
+    }
 }
 
