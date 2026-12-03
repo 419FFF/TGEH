@@ -105,8 +105,8 @@ int __stdcall func_00109C5D(int handle, int timeout, int alertable)
   int __stdcall func_0010AAD1(int);
   int r;
   int buf[2];
+  int *p = (int *)_func_0010AB75(buf, timeout);
   do {
-    int *p = (int *)_func_0010AB75(buf, timeout);
     r = NtWaitForSingleObjectEx(handle, 1, alertable, p);
     if (r < 0) { func_0010AAD1(r); return -1; }
   } while (alertable && r == 0x101);
