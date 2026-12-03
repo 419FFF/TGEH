@@ -65,7 +65,7 @@ extern int D_0031405C;
 
 #pragma optimize("", on)
 
-#pragma optimize("y", on)
+#pragma optimize("yp", on)
 void func_000B81B0(void)
 {
   extern float D_001D8FB4, D_001D29E0, D_001D2BB4, D_001D27B8, D_001D8FB0, D_001D4F8C;
@@ -133,7 +133,7 @@ void func_000B81B0(void)
           *(int *)&mat[13] = *(int *)&pos[1];
           *(int *)&mat[14] = *(int *)&pos[2];
           func_001105E0(*(int *)(obj + 0x2c), mat, 0);
-          if ((double)D_001D27B8 == (double)*(float *)&D_0031405C)
+          if ((double)*(float *)&D_0031405C == (double)D_001D27B8)
             func_000F9C00(obj, &D_001D8FA4);
           reset = 0;
           if ((*(float *)&D_0031405C = (float)(D_001E461C + *(float *)&D_0031405C)) > D_001D2808) {
@@ -158,12 +158,11 @@ void func_000B81B0(void)
       }
     }
   }
-  if (reset)
-    if ((double)D_001D27B8 != (double)*(float *)&D_0031405C) {
-      obj = func_0009C590(&D_001D8F64);
-      func_000F9C00(obj, &D_001D8F58);
-      D_0031405C = 0;
-    }
+  if (reset && (double)*(float *)&D_0031405C != (double)D_001D27B8) {
+    obj = func_0009C590(&D_001D8F64);
+    func_000F9C00(obj, &D_001D8F58);
+    D_0031405C = 0;
+  }
   func_001031A0(D_00314174, (float)(*(float *)&D_0031405C * D_001D27EC));
 }
 #pragma optimize("", on)
