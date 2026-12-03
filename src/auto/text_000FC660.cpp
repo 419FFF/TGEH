@@ -13,6 +13,13 @@ static __declspec(noinline) void func_000FC890(int n)
 }
 
 // _func_000FC880 - simple function returning 1 after calling another
+unsigned char func_000FC710(undefined4 param_1, int param_2)
+{
+  int func_000AA6E0(...);
+  func_000AA6E0(**(undefined4 **)(param_2 + 4));
+  return 1;
+}
+
 unsigned char func_000FC730(void)
 {
   return 1;
