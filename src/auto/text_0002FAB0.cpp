@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <xmmintrin.h>
+struct M30 { float m[12]; float p[4]; };
 struct Vec30540 {
  float x,y,z;
  Vec30540(const float *v) { x=v[0];y=v[1];z=v[2]; }
