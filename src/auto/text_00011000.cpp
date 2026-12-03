@@ -91,13 +91,7 @@ void func_00011CB0(undefined4 *param_1, undefined4 *param_2)
   return;
 }
 
-undefined4 func_00011D20(int param_1)
-{
-  if ((*(char *)(param_1 + 0x175) == '\0') && (*(char *)(param_1 + 0x174) == '\0')) {
-    return 0;
-  }
-  return 1;
-}
+unsigned char func_00011D20(char* p) { if (p[0x175] != 0 || p[0x174] != 0) return 1; return 0; }
 
 long double func_00011D40(int param_1)
 {
