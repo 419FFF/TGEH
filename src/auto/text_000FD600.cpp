@@ -282,8 +282,9 @@ void func_000FDFB0(void) {
 
 extern void _func_000BC460(int);
 extern void __cdecl _func_000BC460(int);
-void _func_000FDFC0(int param_1,int param_2){int _func_000BC460(...);_func_000BC460(*(int*)(param_2+4));}
-
+#pragma optimize("t", on)
+unsigned char _func_000FDFC0(int param_1,int param_2){int _func_000BC460(...);return _func_000BC460(*(int*)(param_2+4));}
+#pragma optimize("", on)
 unsigned char _func_000FDFE0(unsigned int a,int* p){extern int func_001060A0(...);extern int func_00012D60(...);int* out=(int*)(*p+0x130);out[0]=func_001060A0(*(int*)(p[3]+0x40));out[1]=*(int*)p[5];func_00012D60(*p,0x3d);return 1;}
 
 unsigned char _func_000FE020(unsigned int a,int* p){extern int func_001060A0(...);extern int func_00012D60(...);int* out=(int*)(*p+0x130);out[0]=func_001060A0(*(int*)(p[3]+0x40));out[1]=*(int*)p[5];func_00012D60(*p,0x3e);return 1;}
