@@ -16,6 +16,13 @@ int func_0012F310(...);
 int __stdcall func_0014ADB0(int, int *);
 int func_00011CB0(...);
 
+extern short D_00332320, D_00332318;
+extern float D_001DF788, D_001DF784, D_001DF780, D_001D27B0, D_001D27EC;
+extern int D_0033232C, D_0033228C, D_00332454, D_00332434, D_00332438, D_0033243C, D_00332440, D_00332444, D_00332448;
+extern int D_003321C0;
+int func_001313C0(float);
+void func_0012F120(float *);
+void __stdcall func_0014B4E0(int);
 int func_00131460(float);
 static inline unsigned int pack_color_001360A0(float *color) {
  unsigned int c=func_00131460(color[3]*255.0f);
@@ -34,7 +41,6 @@ void func_001360A0(float *color,int *surface) {
  void __stdcall func_0014E4A0(int,int,int,unsigned int,float,int);
  int func_00131460(float); int func_0010BA93(void);
  int viewport[6];
- unsigned int c;
  RtlEnterCriticalSection(&D_003326AC);
  if(surface){
  D_00332454=func_0014E340(surface+8,0);
@@ -45,13 +51,13 @@ void func_001360A0(float *color,int *surface) {
  if(color){
  if(surface){
  if(surface[4]){
- c=func_00131460(color[3]*255.0f);
+ unsigned int c=func_00131460(color[3]*255.0f);
  c<<=8; c|=func_00131460(color[0]*255.0f)&255;
  c<<=8; c|=func_00131460(color[1]*255.0f)&255;
  c<<=8; c|=func_00131460(color[2]*255.0f)&255;
  func_0014E4A0(0,0,0xf1,c,1.0f,0);
  }else{
- c=func_00131460(color[3]*255.0f);
+ unsigned int c=func_00131460(color[3]*255.0f);
  c<<=8; c|=func_00131460(color[0]*255.0f)&255;
  c<<=8; c|=func_00131460(color[1]*255.0f)&255;
  c<<=8; c|=func_00131460(color[2]*255.0f)&255;
@@ -60,7 +66,7 @@ void func_001360A0(float *color,int *surface) {
  }else{
  viewport[0]=0;viewport[1]=0;viewport[2]=D_003326A0;viewport[3]=D_00332328;viewport[4]=0;viewport[5]=0x3f800000;
  func_0014B4E0(viewport);
- c=func_00131460(color[3]*255.0f);
+ unsigned int c=func_00131460(color[3]*255.0f);
  c<<=8; c|=func_00131460(color[0]*255.0f)&255;
  c<<=8; c|=func_00131460(color[1]*255.0f)&255;
  c<<=8; c|=func_00131460(color[2]*255.0f)&255;
@@ -134,6 +140,60 @@ int func_00136B30(void) {
 int func_00136B70(void) {
     extern int D_00332340;
     return (int)&D_00332340;
+}
+
+void func_00136B80(float *out, float **mats, unsigned int count, float *weights, unsigned int nw)
+{
+  void func_0012F120(float *);
+  unsigned int i;
+  int j;
+  float w;
+  float *m;
+
+  if (nw) {
+    for (i = 0; i < count; i++) {
+      m = mats[0] + i * 12;
+      w = weights[0];
+      out[0] = w * m[0];
+      out[1] = w * m[1];
+      out[2] = w * m[2];
+      out[4] = w * m[4];
+      out[5] = w * m[5];
+      out[6] = w * m[6];
+      out[8] = w * m[8];
+      out[9] = w * m[9];
+      out[10] = w * m[10];
+      out[12] = w * m[3];
+      out[13] = w * m[7];
+      out[14] = w * m[11];
+      out[3] = 0;
+      out[7] = 0;
+      out[11] = 0;
+      out[15] = 1;
+      for (j = 1; j < (int)nw; j++) {
+        m = mats[j] + i * 12;
+        w = weights[j];
+        out[0] += w * m[0];
+        out[1] += w * m[1];
+        out[2] += w * m[2];
+        out[4] += w * m[4];
+        out[5] += w * m[5];
+        out[6] += w * m[6];
+        out[8] += w * m[8];
+        out[9] += w * m[9];
+        out[10] += w * m[10];
+        out[12] += w * m[3];
+        out[13] += w * m[7];
+        out[14] += w * m[11];
+      }
+      out += 16;
+    }
+  } else {
+    for (i = 0; i < count; i++) {
+      func_0012F120(out);
+      out += 16;
+    }
+  }
 }
 
 int func_00136F80(void) {
