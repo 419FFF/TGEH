@@ -22,7 +22,7 @@ extern int D_0033232C, D_0033228C, D_00332454, D_00332434, D_00332438, D_0033243
 extern int D_003321C0;
 int func_001313C0(float);
 void func_0012F120(float *);
-void __stdcall func_0014B4E0(int);
+void __stdcall func_0014B4E0(void*);
 int func_00131460(float);
 static inline unsigned int pack_color_001360A0(float *color) {
  unsigned int c=func_00131460(color[3]*255.0f);
