@@ -2,6 +2,7 @@
 #include "common.h"
 
 extern "C" __declspec(dllimport) int __stdcall RtlEnterCriticalSection(int);
+extern "C" __declspec(dllimport) int __stdcall RtlLeaveCriticalSection(int);
 extern int _D_002E9688;
 extern void _func_00141253(void);
 extern void _func_00141036(void);
@@ -38,7 +39,7 @@ void _func_00140FE7(int a, int b, int c, int d)
   _func_0014102F();
 }
 
-void func_0014102F(void) { volatile unsigned char flag=0xfe; flag &= (unsigned char)0xfe; }
+void func_0014102F(void) { }
 
 void func_00141036(void)
 {
