@@ -11,6 +11,7 @@ extern "C" NtQueryFn __imp__NtQueryInformationFile;
 extern "C" NtSetFn __imp__NtSetInformationFile;
 typedef long (__stdcall *NtReadFn)(void*, void*, void*, void*, void*, void*, unsigned long, void*);
 extern "C" NtReadFn __imp__NtReadFile;
+extern "C" __declspec(dllimport) long __stdcall NtWaitForSingleObject(void*, int, void*);
 extern void __stdcall _func_0010AAD1(long);
 extern void __stdcall func_0010AAA3(long);
 struct XHdr { int a[5]; int magic; unsigned int size; int rest[26]; };
