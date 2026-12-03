@@ -46,12 +46,10 @@ void _func_00116590(void *p, unsigned int value)
     _func_00115FC0(p, f);
 }
 
-#pragma optimize("s", on)
 float func_001165C0(void *p)
 {
     return _func_001161D0(*(void **)((char *)*(void **)((char *)p + 4) + 8), 0);
 }
-#pragma optimize("", on)
 
 void _func_001165E0(void *p)
 {
