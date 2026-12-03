@@ -6,6 +6,77 @@ void func_0009A0D0(int param_1){extern int D_00307CC4,D_003080AC,D_003104B4; ext
 
 void func_0009A160(void){extern int D_00307CC4,D_003080AC,D_003104B4; extern int D_00307DDC,D_0030C630; int func_000A1EA0(...); int func_0001B4F0(...); int func_001015F0(...); int func_000ECB70(...); int i; --D_00307CC4; D_003080AC=*(int*)((char*)&D_00307DDC+D_00307CC4*4); for(i=0;i<D_003104B4;i++){int p=*(int*)((char*)&D_0030C630+i*4); if(p && !(*(unsigned char*)(p+0x11)&0x40)){int q=*(int*)(p+0x84); if(q)func_000A1EA0(q,0); p=*(int*)((char*)&D_0030C630+i*4); if(*(unsigned char*)(p+0x15)==0x19)func_0001B4F0(p,0);}} func_001015F0(0); func_000ECB70(0);}
 
+void func_0009A1E0(void)
+{
+  extern char D_00308153;
+  extern int D_00313B54;
+  extern int D_00313AB8;
+  extern int D_00332738[3];
+  extern char D_001D727C;
+  int func_000688D0(...);
+  int func_001383B0(...);
+  int func_0012F120(...);
+  int func_001364D0(...);
+  int func_00133F30(...);
+  int func_001378E0(...);
+  int func_00137A20(...);
+  int func_00137A70(...);
+  int func_00137AB0(...);
+  int func_00120EA0(...);
+  int func_00120E20(...);
+  int func_00120E00(...);
+  int func_00120ED0(...);
+  int func_00120E50(...);
+  int func_00120E70(...);
+  int func_00120F40(...);
+  int func_000AFD70(...);
+  int func_00121990(...);
+  int a[19];
+  __declspec(align(16)) int b[4];
+  char c[76];
+  if (D_00308153 != 0 && (D_00313B54 == 3 || D_00313B54 == 4 || D_00313B54 == 5 || D_00313B54 == 6 || D_00313B54 == 7 || D_00313B54 == 8)) {
+    func_000688D0();
+    func_001383B0();
+    func_0012F120(c);
+    func_001364D0(c);
+    a[0] = 0; a[1] = 0; a[2] = 0; a[6] = 0;
+    a[10] = 4; a[11] = 5; a[12] = 0;
+    a[16] = 6; a[15] = 0; a[17] = 2;
+    func_00133F30(a);
+    b[0] = 0; b[1] = 0; b[2] = 0; b[3] = 0x3f333333;
+    func_001378E0(8, 3);
+    func_00137A20();
+    D_00332738[0] = 0x41f00000; D_00332738[1] = 0x43200000; D_00332738[2] = 0x3f000000;
+    func_00137A70(b);
+    func_00137A20();
+    D_00332738[0] = 0x44188000; D_00332738[1] = 0x43200000; D_00332738[2] = 0x3f000000;
+    func_00137A70(b + 1);
+    func_00137A20();
+    D_00332738[0] = 0x44188000; D_00332738[1] = 0x43a00000; D_00332738[2] = 0x3f000000;
+    func_00137A70(b + 2);
+    func_00137A20();
+    D_00332738[0] = 0x41f00000; D_00332738[1] = 0x43200000; D_00332738[2] = 0x3f000000;
+    func_00137A70(b + 3);
+    func_00137A20();
+    D_00332738[0] = 0x41f00000; D_00332738[1] = 0x43a00000; D_00332738[2] = 0x3f000000;
+    func_00137A70(b + 4);
+    func_00137A20();
+    D_00332738[0] = 0x44188000; D_00332738[1] = 0x43a00000; D_00332738[2] = 0x3f000000;
+    func_00137A70(b + 5);
+    func_00137AB0();
+    func_000688D0();
+    func_00120EA0(1, 1, 1, 0);
+    func_00120E20(0x42700000, 0x42480000, 0x44020000, 0x43be0000);
+    func_00120E00(D_00313AB8);
+    func_00120ED0(4, 5);
+    func_00120E50(0x43820000, 0x433e0000);
+    func_00120E70(0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000);
+    func_00120F40(0x3f800000);
+    func_00121990(func_000AFD70(&D_001D727C));
+    func_00120E20(0, 0, 0x44200000, 0x43f00000);
+  }
+}
+
 void func_0009A460(void)
 {
   extern int D_00307DD0, D_00313B60, D_00324AFC, D_00307F08;
@@ -262,9 +333,9 @@ void func_0009A610(void)
 
 unsigned int func_0009A880(void){extern unsigned int D_003080A4; extern int D_00269EC3; D_003080A4=D_003080A4*0x343fd+(unsigned int)&D_00269EC3; return (D_003080A4>>16)&0x7fff;}
 
-float func_0009A8A0(void){extern unsigned int D_003080A4; extern unsigned char D_00269EC3; extern float D_001D72C0; D_003080A4=D_003080A4*0x343fd+D_00269EC3; return (float)((D_003080A4>>16)&0x7fff)*D_001D72C0;}
+float func_0009A8A0(void){extern unsigned int D_003080A4; extern unsigned int D_00269EC3; extern float D_001D72C0; D_003080A4=D_003080A4*0x343fd+D_00269EC3; return (float)((D_003080A4>>16)&0x7fff)*D_001D72C0;}
 
-unsigned int func_0009A8D0(unsigned int max,unsigned int avoid){extern unsigned int D_003080A4; extern int D_00269EC3; if(max<=1)return 0; unsigned int x; do {unsigned int n=D_003080A4*0x343fd+(unsigned int)&D_00269EC3; D_003080A4=n; x=((n>>16)&0x7fff)%max;}while(x==avoid); return x;}
+unsigned int _func_0009A8D0(unsigned int max,unsigned int avoid){extern unsigned int D_003080A4; extern int D_00269EC3; if(max<=1)return 0; unsigned int x; do {D_003080A4=D_003080A4*0x343fd+(unsigned int)&D_00269EC3; x=((D_003080A4>>16)&0x7fff)%max;}while((int)avoid==(int)x); return x;}
 
 void func_0009A920(int a0) {
     extern int D_00308154;
