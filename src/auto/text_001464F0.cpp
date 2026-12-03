@@ -597,9 +597,9 @@ void __stdcall func_001472B7(int *out) { int data[9]; data[0]=0x24; ((void (__st
 
 extern int __stdcall _ExQueryNonVolatileSetting(unsigned int, void*, void*, unsigned int, unsigned int);
 extern void __stdcall MmQueryStatistics(void*);
-#pragma optimize("y", on)
+#pragma optimize("sy", on)
 int __stdcall func_00147306(int value) { if (value <= 9) { value += 0x30; } else { value += 0x37; } return value; }
-
+#pragma optimize("", on)
 long long __stdcall func_0013EEB0(long long, long long);
 long long __stdcall func_00148B50(long long, long long);
 extern "C" char D_00010000, D_0000FFFF;
