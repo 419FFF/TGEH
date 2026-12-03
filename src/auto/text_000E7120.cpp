@@ -1,6 +1,9 @@
 /* 6 functions from 0x000E7120 to 0x000E7E3D, found by Ghidra. */
 #include "common.h"
 #include <xmmintrin.h>
+struct Slot { int a; int state; int obj; float t; int u; float f; };
+extern "C" double fabs(double);
+#pragma intrinsic(fabs)
 
 struct JointTrackingFrame {
     int reserved;
@@ -183,7 +186,7 @@ void func_000E7460(char* actor, char track)
     func_0012EA60(frame.direction);
     {
     double desired = func_00131550((float)(-((double)frame.direction[0] / frame.direction[2])));
-    if (!track) desired = D_001D27B8;
+    desired = track ? desired : D_001D27B8;
     if (D_00323E38 < desired) {
         double next = (double)D_001E461C * D_001D27EC + D_00323E38;
         D_00323E38 = (float)next;
@@ -215,7 +218,7 @@ check38:
     func_0012EA60(frame.direction);
     {
     double desired = func_00131550((float)((double)frame.direction[1] / frame.direction[2]));
-    if (!track) desired = D_001D27B8;
+    desired = track ? desired : D_001D27B8;
     if (D_00323E3C < desired) {
         double next = (double)D_001E461C * D_001D27EC + D_00323E3C;
         D_00323E3C = (float)next;
