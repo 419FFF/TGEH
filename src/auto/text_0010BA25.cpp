@@ -423,7 +423,8 @@ int __stdcall func_0010C2B9(unsigned int flags, unsigned char *s1, int n1, unsig
     return (n1 == 0) * 2 + 1;
 }
 
-#pragma optimize("y", on)
+#pragma optimize("sy", on)
+int __stdcall func_0010C442(int a, int b, int c){unsigned char __stdcall func_0010E21A(int,int,int); return func_0010E21A(a,b,c);}
 int func_0010C459(void) {
     extern int D_0037C074;
     return D_0037C074;
