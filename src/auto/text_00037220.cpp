@@ -141,3 +141,4 @@ void func_00037220(int a, int* s)
     }
     *s = 0x1b;
 }
+#pragma optimize("y", off)
