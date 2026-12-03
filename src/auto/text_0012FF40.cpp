@@ -2,6 +2,8 @@
 #include "common.h"
 
 extern float D_001D27B0;
+extern double D_001DF1B0;
+void func_00011CB0(float *dst, void *src);
 void func_001304A0(float *a, float *m)
 {
   float inv = D_001D27B0 /
@@ -112,5 +114,78 @@ void _func_001309B0(float *m, float *a, float *b)
   m[11] = 0.0f;
   m[15] = 1.0f;
   m[14] = t + t;
+}
+
+void func_00130AC0(float *m, float *axis, float *pivot, float angle)
+{
+  float func_00131250(float);
+  float func_00131230(float);
+  void func_0012EB70(float *, float *);
+  void func_00011CB0(float *, float *);
+  void func_0012F970(float *, float);
+  void func_0012EF70(float *, float *);
+  void __stdcall func_0010F29B(float *, float *, float *);
+  float c = func_00131250(angle);
+  float s = func_00131230(angle);
+  float a[16], r[16], t[16], u[16];
+  float n[3];
+  int i;
+  for (i = 0; i < 16; i++) { a[i] = 0; r[i] = 0; t[i] = 0; u[i] = 0; }
+  a[15] = 1.0f; t[15] = 1.0f;
+  func_0012EB70(n, axis);
+  a[0] = n[0] * n[0]; a[1] = n[1] * n[0]; a[2] = n[2] * n[0];
+  a[4] = n[1] * n[0]; a[5] = n[1] * n[1]; a[6] = n[2] * n[1];
+  a[8] = n[2] * n[0]; a[9] = n[2] * n[1]; a[10] = n[2] * n[2];
+  func_00011CB0(r, a);
+  func_0012F970(r, -1.0f);
+  func_0012EF70(u, r);
+  func_0012F970(u, c);
+  func_0012EF70(r, u);
+  func_0012F970(t, s);
+  func_0012EF70(r, t);
+  m[12] -= pivot[0]; m[13] -= pivot[1]; m[14] -= pivot[2];
+  func_0010F29B(t, m, r);
+  func_00011CB0(m, u);
+  m[12] += pivot[0]; m[13] += pivot[1]; m[14] = pivot[2] + m[14];
+}
+
+void func_00130DD0(float *out, float *pa, float *b, float t)
+{
+  extern double D_001DF1B0;
+  float func_0012EA60(float *);
+  void func_00131270(float, float *, float *);
+  float s;
+  float l[9];
+  float *pb;
+  float a0, a1, a2, b0, b1, b2;
+  float d;
+  int i;
+  pb = b;
+  func_0012EA60(b);
+  func_00131270(t, (float *)&b, &s);
+  a0 = *pa; b0 = *pb; a1 = pa[1]; b1 = pb[1]; b2 = pb[2]; a2 = pa[2];
+  d = b2 * a2 + a1 * b1 + a0 * b0;
+  i = 0;
+  do {
+    float *p = (float *)((char *)l + i + 0x18);
+    float v = d * *(float *)((char *)p + ((char *)pb - (char *)(l + 6)));
+    *p = v;
+    *(float *)((char *)l + i) = *(float *)((char *)p + ((char *)pa - (char *)(l + 6))) - v;
+    i += 4;
+  } while (i != 0xc);
+  l[3] = l[1] * pb[2] - l[2] * pb[1];
+  l[4] = l[2] * pb[0] - l[0] * pb[2];
+  l[5] = l[0] * pb[1] - l[1] * pb[0];
+  if (D_001DF1B0 == l[3] && D_001DF1B0 == l[4] && D_001DF1B0 == l[5]) {
+    out[0] = pa[0];
+    out[1] = pa[1];
+    out[2] = pa[2];
+    return;
+  }
+  i = 0;
+  do {
+    *(float *)((char *)out + i) = s * *(float *)((char *)l + i) + *(float *)&b * *(float *)((char *)l + i + 0xc) + *(float *)((char *)l + i + 0x18);
+    i += 4;
+  } while (i != 0xc);
 }
 
