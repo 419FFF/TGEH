@@ -197,6 +197,14 @@ void func_000AE9D0(undefined4 *param_1, undefined4 *param_2)
 
 void _func_000AE9F0(int p) { *(unsigned char *)(p+0xc)=1; }
 
+#pragma optimize("y", on)
+void func_000AEAC0(undefined4 *state, undefined4 *args)
+{
+    int func_001053E0(...);
+    extern undefined4 D_00307D18;
+    state[16] = func_001053E0(D_00307D18, *args);
+}
+
 void func_000AEAE0(int param_1, undefined4 *param_2)
 {
   int func_0013E9DB(...);
