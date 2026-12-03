@@ -270,7 +270,7 @@ unsigned char func_000FC5B0(unsigned int a,int *p){int func_001060A0(...);int fu
 
 unsigned char func_000FC5F0(unsigned int a,int *p){int __ftol2(...);int func_000ECB20(...);int z=__ftol2(**(int**)((char*)p+0xc),**(int**)((char*)p+0x14));func_000ECB20(z);return 1;}
 
-unsigned char func_000FC620(unsigned int a,int *p){int __fastcall __ftol2(float);int func_000ABE30(...);int z=__ftol2(**(float**)((char*)p+4));func_000ABE30(z);return 1;}
+int func_000FC620(int a, int *b){int func_000ABE30(int); double d = **(float **)(b + 1); return func_000ABE30((int)d);}
 
 unsigned char func_000FC640(unsigned int a,unsigned int *p){int func_00101680(int);func_00101680(*(unsigned int*)p[1]);return 1;}
 extern undefined4 L000FC3F0;
