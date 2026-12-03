@@ -90,6 +90,17 @@ void func_0010B733(void) {
  }
 }
 
+#pragma optimize("s", on)
+int __stdcall func_0010B7F8(void *h)
+{
+    long status = NtClose(h);
+    if (status >= 0)
+        return 1;
+    _func_0010AAD1(status);
+    return 0;
+}
+#pragma optimize("", on)
+
 int __stdcall func_0010B84E(void *handle,int priority) { extern void *__imp__PsThreadObjectType; extern int (__stdcall *__imp__ObReferenceObjectByHandle)(void *,void *,void *); extern void (__stdcall *__imp__KeSetBasePriorityThread)(void *,int); extern void (__stdcall *__imp__ObfDereferenceObject)(void *); int func_0010AAD1(...); int r=__imp__ObReferenceObjectByHandle(handle,__imp__PsThreadObjectType,&handle); if(r<0){func_0010AAD1(r);return 0;} if(priority==15)priority=16; else if(priority==-15)priority=-16; __imp__KeSetBasePriorityThread(handle,priority); __imp__ObfDereferenceObject(handle); return 1; }
 
 #pragma optimize("y", off)
