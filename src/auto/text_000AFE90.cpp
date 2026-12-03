@@ -286,6 +286,39 @@ void __cdecl _func_000B09A0(void)
     }
 }
 
+#pragma optimize("t", on)
+void func_000B0AC0(int *sum) {
+ extern int D_00313B90; extern int D_00313BAC;
+ int base, group, f, n, i;
+ if (!sum) sum=&D_00313B90;
+ *sum=0;
+ for(base=0;base<0x3144;base+=0x106c) {
+  for(i=0;i<32;i++) { *sum = *(signed char*)(D_00313BAC+base+i)+*sum; if(!*(signed char*)(D_00313BAC+base+i)) break; }
+  f=base+0x24; group=base; n=6; do {
+   *sum += *(unsigned char*)(D_00313BAC+group+0x20);
+   { int p=f; for(i=100;i;i--,p+=4) { volatile __int64 v=(__int64)*(float*)(D_00313BAC+p); *sum += v; } }
+   for(i=0;i<64;i++) *sum += *(unsigned char*)(D_00313BAC+group+0x27c+i);
+   *sum += *(unsigned short*)(D_00313BAC+group+0x2bc);
+   *sum += *(unsigned short*)(D_00313BAC+group+0x2be);
+   *sum += *(int*)(D_00313BAC+group+0x2c0);
+   *sum += *(int*)(D_00313BAC+group+0x2c4);
+  group+=0x2b4;f+=0x2b4; }while(--n);
+*sum += *(unsigned short*)(D_00313BAC+base+4184);
+*sum += *(unsigned char*)(D_00313BAC+base+4186);
+*sum += *(unsigned char*)(D_00313BAC+base+4187);
+*sum += *(unsigned char*)(D_00313BAC+base+4188);
+*sum += *(signed char*)(D_00313BAC+base+4189);
+*sum += *(signed char*)(D_00313BAC+base+4190);
+*sum += *(unsigned short*)(D_00313BAC+base+4192);
+*sum += *(signed char*)(D_00313BAC+base+4194);
+*sum += *(signed char*)(D_00313BAC+base+4195);
+*sum += *(unsigned char*)(D_00313BAC+base+4196);
+*sum += *(unsigned char*)(D_00313BAC+base+4197);
+*sum += *(short*)(D_00313BAC+base+4198);
+*sum += *(int*)(D_00313BAC+base+4200);
+}}
+#pragma optimize("", on)
+
 extern int D_00313D38,D_00313BB4,D_00313B9C,D_00313BA0,D_00313BA4,D_00313DAC;
 void func_000B0E00(void){D_00313D38=0x3144;D_00313BB4=1;D_00313B9C=1;D_00313BA0=1;D_00313BA4=1;D_00313DAC=1;}
 
