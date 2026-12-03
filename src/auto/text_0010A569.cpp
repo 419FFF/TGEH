@@ -371,6 +371,7 @@ extern "C" __declspec(dllimport) void __stdcall HalReturnToFirmware(unsigned lon
 
 #pragma optimize("sy", on)
 int __stdcall func_0010B1AA(int a0){int __stdcall func_0010AC5D(int,int);return func_0010AC5D(a0,0x4000);}
+#pragma optimize("", on)
 
 #pragma optimize("s", on)
 void func_0010B1BB(void)
