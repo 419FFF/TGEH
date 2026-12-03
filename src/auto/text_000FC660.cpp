@@ -270,6 +270,20 @@ s32 _func_000FD1B0(unsigned int param_1, undefined4 *param_2) {
     return 1;
 }
 
+int _func_000F8580(int);
+unsigned char _func_000FD260(void *a, int *b)
+{
+  int new_var;
+  int new_var3;
+  long new_var2;
+  unsigned char new_var4;
+  new_var = *b;
+  new_var2 = 0;
+  new_var3 = _func_000F8580(*((int *) (new_var + 0x2c)));
+  new_var4 = (new_var2, new_var3);
+  return new_var4 != 0;
+}
+
 unsigned char func_000FD2B0(int param_1)
 {
   *(unsigned int *)(param_1 + 0x18) = *(unsigned short *)(*(int *)(param_1 + 0x10) + 6);
