@@ -422,11 +422,13 @@ void func_000DF3D0(void){int func_001160B0(...);extern undefined D_0031FDB4;exte
 
 void func_000DF3F0(void)
 {
-  extern unsigned char D_0031FCFE,D_0031FCFD,D_0031FCFC,D_0031FCFB,D_0031FCFA,D_0031FCF9;
-  extern int D_0031FE18,D_0031FD48;
-  if ((D_0031FCFE|D_0031FCFD|D_0031FCFC|D_0031FCFB|D_0031FCFA|D_0031FCF9)==0) {
-    if (D_0031FE18==0) { D_0031FE18=1; D_0031FD48=0x3ed70a3d; }
-    else if (D_0031FE18==2) { D_0031FE18=3; D_0031FD48=0x3f6b851f; }
-  }
+ extern volatile unsigned char D_0031FCFE,D_0031FCFD,D_0031FCFC,D_0031FCFB,D_0031FCFA,D_0031FCF9;
+ extern volatile int D_0031FE18;
+ extern int D_0031FD48;
+ unsigned char flags=D_0031FCFE;
+ flags |= D_0031FCFD; flags |= D_0031FCFC; flags |= D_0031FCFB; flags |= D_0031FCFA; flags |= D_0031FCF9;
+ int state=D_0031FE18;
+ if (flags && !state) { D_0031FE18=1; D_0031FD48=0x3ed70a3d; return; }
+ if (!flags && state==2) { D_0031FE18=3; D_0031FD48=0x3f6b851f; }
 }
 
