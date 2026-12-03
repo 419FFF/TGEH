@@ -11,6 +11,7 @@ extern "C" NtQueryFn __imp__NtQueryInformationFile;
 extern "C" NtSetFn __imp__NtSetInformationFile;
 typedef long (__stdcall *NtReadFn)(void*, void*, void*, void*, void*, void*, unsigned long, void*);
 extern "C" NtReadFn __imp__NtReadFile;
+extern "C" __declspec(dllimport) long __stdcall NtReadFile(void*, void*, void*, void*, void*, void*, unsigned long, void*);
 extern "C" __declspec(dllimport) long __stdcall NtWaitForSingleObject(void*, int, void*);
 extern void __stdcall _func_0010AAD1(long);
 extern void __stdcall func_0010AAA3(long);
@@ -23,10 +24,43 @@ unsigned int func_0010BA93(void) { return *(unsigned int *)(__readfsdword(0x28) 
 extern long (__stdcall *__imp__NtReadFile)(void*, void*, void*, void*, void*, void*, unsigned long, void*);
 int __stdcall func_0010BAA0(void *h, void *buf, unsigned long n, unsigned long *nread, unsigned long *ov)
 {
+    unsigned long off[2];
     unsigned long iosb[2];
     long status;
+    if (nread != 0) *nread = 0;
+    if (ov != 0) {
+        off[0] = ov[2];
+        off[1] = ov[3];
+        ov[0] = 0x103;
+        status = __imp__NtReadFile(h, (void*)ov[4], 0, (ov[4] & 1) ? (void*)0 : (void*)ov, ov, buf, n, off);
+        if (status >= 0 && status != 0x103) {
+            if (nread != 0) *nread = ov[1];
+            return 1;
+        }
+        if (status == (long)0xc0000011) {
+            if (nread != 0) *nread = 0;
+        }
+        goto fail;
+    }
     status = __imp__NtReadFile(h, 0, 0, 0, iosb, buf, n, 0);
-    return status;
+    if (status == 0x103) {
+        status = NtWaitForSingleObject(h, 0, 0);
+        if (status < 0) goto err;
+        status = iosb[0];
+    }
+    if (status >= 0) {
+        *nread = iosb[1];
+        return 1;
+    }
+err:
+    if (status == (long)0xc0000011) {
+        *nread = 0;
+        return 1;
+    }
+    if ((status & 0xc0000000) == 0x80000000) *nread = iosb[1];
+fail:
+    _func_0010AAD1(status);
+    return 0;
 }
 
 extern "C" __declspec(dllimport) long __stdcall NtWriteFile(void*, void*, void*, void*, void*, void*, unsigned long, void*);
