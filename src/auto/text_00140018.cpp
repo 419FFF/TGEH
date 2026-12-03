@@ -5,7 +5,17 @@ int func_00140018(void) { return 0; }
 
 void __cdecl func_0014001E(void) { int __cdecl func_00140040(...); long double x=0.0L; func_00140040(x,x); }
 
-void func_00140037(void) { extern void __cdecl func_00142BE5(...); func_00142BE5(); }
+#pragma optimize("y", on)
+void __fastcall func_00140037(int context, int unused, int a, int b, int record) {
+    void __fastcall func_00142BE5(int, int *);
+    func_00142BE5(context, &record);
+}
+#pragma optimize("", on)
+double _func_00140040(double x)
+{
+    extern double log(double);
+    return log(x) * 1.4426950408889634;
+}
 
 extern double _D_002E8C04;
 int __cdecl func_00140205(void) { return 0; }
@@ -61,9 +71,9 @@ void func_0014054B(unsigned int *p,int a,int b,unsigned int d){int func_00144EDD
 
 void func_001405D8(int a,int b,volatile int c,int d,int e){int func_001403F4(...);int func_001404F9(...);int func_0014054B(...);if(c==0x65||c==0x45){func_0014054B(a,b,d,e);return;}if(c==0x66){func_001404F9(a,b,d);return;}func_001403F4(a,b,d,e);}
 
+#pragma optimize("s", on)
 void _func_00140629(void) { extern int _D_00010000; extern int _func_0014509D(int,int); _func_0014509D((int)&_D_00010000,196608); }
 
-#pragma optimize("s", on)
 int _func_0014063B(int ch, int *str) {
     extern int _D_002E8C78;
     extern int _D_002E8C98;
