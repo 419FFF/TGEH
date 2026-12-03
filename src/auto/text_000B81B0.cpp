@@ -53,7 +53,7 @@ extern int D_0031405C;
 
 #pragma optimize("", on)
 
-#pragma optimize("yp", on)
+#pragma optimize("y", on)
 void func_000B81B0(void)
 {
   extern float D_001D8FB4, D_001D29E0, D_001D2BB4, D_001D27B8, D_001D8FB0, D_001D4F8C;
