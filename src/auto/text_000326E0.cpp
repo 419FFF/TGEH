@@ -258,5 +258,4 @@ void __cdecl _func_00032F90(int *object, int arg1, int arg2)
   _func_0012EE00(object, object + 4, object + 8);
   (void)_func_0012EA60(object);
 }
-#include <xmmintrin.h>
-#pragma optimize("y", on)
+#pragma optimize("y", off)
