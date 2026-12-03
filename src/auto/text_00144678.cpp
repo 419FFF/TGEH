@@ -230,6 +230,7 @@ done:
 
 #pragma optimize("sy", on)
 void _func_00144D1E(unsigned int a0,unsigned int a1) { extern int D_002E9270; int _func_00144BC6(...); _func_00144BC6(a0,a1,&D_002E9270); }
+void _func_00144D34(unsigned int a0,unsigned int a1) { extern int D_002E9288; int _func_00144BC6(...); _func_00144BC6(a0,a1,&D_002E9288); }
 #pragma optimize("", off)
 extern "C" void __cdecl _func_0014581B(void*, void*, int, int, int, int, int);
 extern "C" void __cdecl _func_00144D1E(void*, int);
