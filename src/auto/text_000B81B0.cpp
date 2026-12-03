@@ -26,6 +26,10 @@ static __inline void Tick_B81B0(float *p, float d)
   if ((*p = *p - d) < D_001D27B8)
     *p = 0.0f;
 }
+static __inline int FEq_B81B0(float a, float b)
+{
+  return a == b;
+}
 struct Slot_B81B0 {
   int unk0;
   int pad4[3];
@@ -64,6 +68,9 @@ void func_000B81B0(void)
   extern int D_0031429C, D_00314174;
   void func_00102E80(...);
   int func_001313C0(float);
+  void func_0012E6D0(float *, char *, char *);
+  void func_0012F610(float *, char *);
+  void func_0012E590(float *, char *);
   float func_00131230(float);
   float func_00131250(float);
   void func_0012F120(float *);
@@ -73,8 +80,9 @@ void func_000B81B0(void)
   void func_001031A0(int, float);
   float *p;
   int obj;
-  char *base;
   char *ent;
+  char *volatile saved;
+  char *base;
   float t;
   int k;
   unsigned char reset;
@@ -82,10 +90,13 @@ void func_000B81B0(void)
   float pos[3];
   __m128 aligned = _mm_setzero_ps();
   float mat[16];
+  float ang;
 
   base = (char *)D_00314240;
-  ent = base + 0x10 + *(int *)(base + 0x27b0) * 0x160;
-  t = (float)(*(float *)(ent + 0x134) * 0.159154937f + 0.1f);
+  ent = base + *(int *)(base + 0x27b0) * 0x160 + 0x10;
+  t = *(float *)(ent + 0x134) * 0.159154937f;
+  saved = base;
+  t = (float)(t + 0.1f);
   t = (float)(t - func_001313C0(t));
   reset = 1;
   if (*(int *)(base + 0x27b0) == 1) {
@@ -99,14 +110,17 @@ void func_000B81B0(void)
           if ((*p = (float)((D_001D8FB0 - *p) * D_001D4F8C + *p)) > D_001D27B0)
             *(int *)p = 0x3f800000;
           obj = func_0009C590(&D_001D8F64);
-          WorldPos_B81B0(vec, ent);
+          func_0012E6D0(vec, ent + 0xd0, ent + 0x80);
+          func_0012F610(vec, ent + 0x10);
+          func_0012E590(vec, ent + 0x40);
           *(int *)&pos[0] = *(int *)&vec[0];
           *(int *)&pos[1] = *(int *)&vec[1];
           *(int *)&pos[2] = *(int *)&vec[2];
           pos[0] = (float)(func_00131230(*(float *)(ent + 0x134)) * D_001D8FAC + pos[0]);
           pos[2] = (float)(func_00131250(*(float *)(ent + 0x134)) * D_001D8FAC + pos[2]);
           func_0012F120(mat);
-          func_0012FCF0(mat, (float)(*(float *)(ent + 0x134) + 3.14159274f));
+          ang = *(float *)(ent + 0x134);
+          func_0012FCF0(mat, ang + 3.14159274f);
           *(int *)&mat[12] = *(int *)&pos[0];
           *(int *)&mat[13] = *(int *)&pos[1];
           *(int *)&mat[14] = *(int *)&pos[2];
@@ -130,7 +144,7 @@ void func_000B81B0(void)
             D_0031405C = 0;
             obj = func_0009C590(&D_001D8F64);
             func_000F9C00(obj, &D_001D8F58);
-            *(int *)(base + 0x1a84) = 0x40400000;
+            *(int *)(saved + 0x1a84) = 0x40400000;
           }
         }
       }
