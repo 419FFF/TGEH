@@ -56,7 +56,64 @@ void func_00145812(void) {
 
 int _func_0014581B(undefined2 *param_1, int param_2, byte *param_3, uint param_4, int param_5, int param_6, int param_7)
 {
-  return 0;
+  extern unsigned char _D_002E8EE4;
+  
+  byte bVar3;
+  
+  while (true) {
+    bVar3 = *param_3;
+    param_3 = param_3 + 1;
+    if ((bVar3 != 0x20) && (bVar3 != 9)) {
+      if (bVar3 != 10) {
+        if (bVar3 != 13) {
+          if (bVar3 == 8) {
+            continue;
+          }
+          else if (bVar3 == 22) {
+            continue;
+          }
+          else if (bVar3 == 48) {
+            return 0x64;
+          }
+          break;
+        }
+      }
+    }
+  }
+  
+  bVar3 = *param_3;
+  param_3 = param_3 + 1;
+  if (bVar3 == _D_002E8EE4) {
+    return 0x64;
+  }
+  
+  while (true) {
+    bVar3 = *param_3;
+    param_3 = param_3 + 1;
+    if (bVar3 == _D_002E8EE4) {
+      break;
+    }
+    
+    bVar3 = *param_3;
+    param_3 = param_3 + 1;
+    if (bVar3 == _D_002E8EE4) {
+      return 0x64;
+    }
+    
+    break;
+  }
+  
+  while (true) {
+    bVar3 = *param_3;
+    param_3 = param_3 + 1;
+    if (bVar3 == _D_002E8EE4) {
+      return 0x64;
+    }
+    
+    break;
+  }
+  
+  return 0x5c;
 }
 
 #pragma optimize("y", off)
@@ -208,7 +265,10 @@ int func_0014615B(void) {
     return 0;
 }
 
-extern "C" __declspec(dllimport) void __stdcall RtlInitializeCriticalSection(void *); int __stdcall func_0014615E(void *a,int b) { RtlInitializeCriticalSection(a); if(b==0)return 1; return 1; }
+extern "C" __declspec(dllimport) void __stdcall RtlInitializeCriticalSection(void *);
+#pragma optimize("s", on)
+int __stdcall func_0014615E(void *a,int b) { RtlInitializeCriticalSection(a); return 1; }
+#pragma optimize("", on)
 
 int _func_0014616E(int a,int b) { extern int _D_001E26D0; extern int D_0037BCB4; extern int _func_0013EEE4(...); extern void _func_0013EF1F(void); _func_0013EEE4(&_D_001E26D0,0x10); if(D_0037BCB4==0) { D_0037BCB4=0; } int r=((int (__cdecl *)(int,int))D_0037BCB4)(a,b); _func_0013EF1F(); return r; }
 
