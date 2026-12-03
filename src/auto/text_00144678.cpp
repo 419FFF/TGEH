@@ -5,90 +5,481 @@ int _func_00144A26(...);
 int _func_00144A58(...);
 int _func_00144A26(unsigned int *, int);
 int _func_00144A58(unsigned int *, int);
-int _func_00144AA5(unsigned int *bits, int index)
+double _D_001DF0B0;
+int __cdecl _func_0013FA80(double);
+int __cdecl _func_00146337(double);
+int __cdecl _func_00146348(unsigned int,unsigned int,unsigned int);
+int __cdecl _func_00144BC6(unsigned int,unsigned int,unsigned int);
+int __cdecl _func_0014581B(...);
+void _func_00144678(void)
 {
-    int result = 0;
-    int i = index - 1;
-    int word = (i + 1) / 32;
-    int shift = 31 - ((i + 1) % 32);
-    int mask = 1 << shift;
-    if (bits[word] & mask) {
-        if (_func_00144A26(bits, i + 1) == 0)
-            result = _func_00144A58(bits, i);
-    }
-    bits[word] &= -1 << shift;
-    word++;
-    if (word < 3) {
-        unsigned int *p = bits + word;
-        int count = 3 - word;
-        do { *p++ = 0; } while (--count != 0);
-    }
-    return result;
 }
 
-void _func_00144B17(int destination, unsigned int *source)
+void _func_0014486F(double x) {
+ if (_func_0013FA80(x) & 0x90) return;
+ if ((double)_func_00146337(x) != x) return;
+ x *= _D_001DF0B0;
+ if ((double)_func_00146337(x) == x) return (void)0;
+}
+
+extern double D_001DF1B0, D_001D3A30, D_002E8F10, D_002E8F18, D_002E8F30;
+#pragma optimize("s", on)
+int _func_001448D4(double x, double y, double *out)
 {
-    int offset = destination - (int)source;
-    int count = 3;
-    do {
-        *(unsigned int *)((char *)source + offset) = *source;
-        source++;
-    } while (--count != 0);
+  int r = 0;
+  double ax = x;
+  double res;
+  int xlo = ((int *)&x)[0], xhi = ((int *)&x)[1];
+  int ylo = ((int *)&y)[0], yhi = ((int *)&y)[1];
+  int odd;
+  if (ax < D_001DF1B0) ax = -ax;
+  if (yhi == 0x7ff00000) {
+    if (ylo != 0) goto notyinf;
+    if (ax > D_001D3A30) res = D_002E8F10;
+    else if (ax < D_001D3A30) res = 0.0;
+    else { r = 1; res = D_002E8F18; }
+    goto done;
+  }
+  if (yhi == (int)0xfff00000 && ylo == 0) {
+    if (ax > D_001D3A30) res = 0.0;
+    else if (ax < D_001D3A30) res = D_002E8F10;
+    else { r = 1; res = D_002E8F18; }
+    goto done;
+  }
+notyinf:
+  if (xhi == 0x7ff00000) {
+    if (xlo != 0) return r;
+    if (y > D_001DF1B0) res = D_002E8F10;
+    else if (y < D_001DF1B0) res = 0.0;
+    else res = 1.0;
+    goto done;
+  }
+  if (xhi != (int)0xfff00000 || xlo != 0) return r;
+  odd = ((int (__cdecl *)(double))_func_0014486F)(y);
+  if (y > D_001DF1B0) {
+    res = D_002E8F10;
+    if (odd == 1) res = -res;
+  } else if (y < D_001DF1B0) {
+    res = D_002E8F30;
+    if (odd != 1) res = 0.0;
+  } else res = 1.0;
+done:
+  *out = res;
+  return r;
+}
+#pragma optimize("", on)
+int _func_00144A26(unsigned int *bits, int index)
+{
+  u32 uVar1;
+  int iVar2;
+  
+  uVar1 = *(u32 *)(bits + index / 0x20);
+  while( true ) {
+    if (uVar1 != 0) {
+      return 0;
+    }
+    iVar2 = index / 0x20 + 1;
+    uVar1 = *(u32 *)(bits + iVar2 * 4);
+    if (iVar2 > 2) break;
+  }
+  return 1;
+}
+
+int _func_00144A58(unsigned int *bits, int index) { 
+    int word = index / 32;
+    unsigned int *p = bits + word;
+    unsigned int mask = 1u << (31 - index % 32);
+    int result = _func_00146348(*p, mask, (unsigned int)p);
+    for (word--; word >= 0 && result; --word, --p)
+        result = _func_00146348(*p, 1, (unsigned int)p);
+    return result; 
+}
+
+extern double _D_001DF0B0;
+int _func_00144AA5(unsigned int *bits, int index) {
+  int result = 0;
+  int i = index - 1;
+  volatile int divisor = 32;
+  int n = i + 1;
+  int word = n / divisor;
+  int rem = n % divisor;
+  int shift = 31 - rem;
+  unsigned int mask = 1u << shift;
+  if (bits[word] & mask) {
+    if (_func_00144A26(bits, n) == 0)
+      result = _func_00144A58(bits, i);
+  }
+  bits[word] &= ~0u << shift;
+  word++;
+  while (word < 3) bits[word++] = 0;
+  return result;
+}
+
+void _func_00144B17(unsigned int *destination, unsigned int *source)
+{
+    unsigned int *p = source;
+    unsigned int *q = destination;
+    for (int i = 0; i != 3; ++i) {
+        *q++ = *p++;
+    }
 }
 
 int _func_00144B32(int *values)
 {
     int i = 0;
-    do {
-        if (values[i] != 0)
+    while (i < 3) {
+        if (values[i])
             return 0;
         ++i;
-    } while (i < 3);
+    }
     return 1;
 }
 
-#pragma optimize("y", on)
-void func_00144D1E(unsigned int a0, unsigned int a1)
+void _func_00144B4B(unsigned int *words, int shift)
 {
-  extern unsigned int D_002E9270;
-  int func_00144BC6(unsigned int, unsigned int, unsigned int);
-  func_00144BC6(a0, a1, (unsigned int)&D_002E9270);
+    int bitShift = shift % 32;
+    int wordShift = shift / 32;
+    unsigned int carry = 0;
+    int i = 0;
+    do {
+        unsigned int value = words[i];
+        unsigned int mask = ~(0xffffffffu << bitShift);
+        unsigned int next = (value & mask) << (32 - bitShift);
+        words[i] = (value >> bitShift) | carry;
+        carry = next;
+        ++i;
+    } while (i < 3);
+    i = 2;
+    do {
+        if (i < wordShift)
+            words[i] &= 0;
+        else
+            words[i] = words[i - wordShift];
+        --i;
+    } while (i >= 0);
 }
+
+extern "C" void *__cdecl memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+#pragma optimize("s", on)
+int __cdecl _func_00144BC6(unsigned short *p, unsigned int *dst, int *fmt)
+{
+  int func_00144B32(...);
+  int func_00144B17(...);
+  int func_00144AA5(...);
+  int func_00144B4B(...);
+  unsigned int tmp[3];
+  unsigned int man[3];
+  unsigned int se = p[5];
+  unsigned int sign = se & 0x8000;
+  int e = (se & 0x7fff) - 0x3fff;
+  int result;
+  int exp;
+  man[0] = *(unsigned int *)((char *)p + 6);
+  man[1] = *(unsigned int *)((char *)p + 2);
+  man[2] = (unsigned int)p[0] << 16;
+  if (e == -0x3fff) {
+    exp = 0;
+    if (func_00144B32(man)) {
+      result = 0;
+      goto done;
+    }
+    memset(man, 0, 12);
+    result = 2;
+  } else {
+    func_00144B17(tmp, man);
+    if (func_00144AA5(man, fmt[2])) e++;
+    if (e < fmt[1] - fmt[2]) {
+      memset(man, 0, 12);
+      exp = 0;
+      result = 2;
+    } else if (e > fmt[1]) {
+      if (e >= fmt[0]) {
+        memset(man, 0, 12);
+        man[2] |= 0x80000000;
+        func_00144B4B(man, fmt[3]);
+        exp = fmt[5] + fmt[0];
+        result = 1;
+      } else {
+        man[2] &= 0x7fffffff;
+        exp = fmt[5] + e;
+        func_00144B4B(man, fmt[3]);
+        result = 0;
+      }
+      goto done;
+    } else {
+      func_00144B17(man, tmp);
+      func_00144B4B(man, fmt[1] - e);
+      func_00144AA5(man, fmt[2]);
+      func_00144B4B(man, fmt[3] + 1);
+      exp = 0;
+      result = 2;
+    }
+  }
+done:
+  man[2] = (exp << (0x1f - fmt[3])) | (sign ? 0x80000000 : 0) | man[2];
+  if (fmt[4] == 0x40) {
+    dst[1] = man[2];
+    dst[0] = man[1];
+  } else if (fmt[4] == 0x20) {
+    dst[0] = man[2];
+  }
+  return result;
+}
+#pragma optimize("", on)
+
+#pragma optimize("y", on)
+void _func_00144D1E(unsigned int a0,unsigned int a1) { extern int D_002E9270; int _func_00144BC6(...); _func_00144BC6(a0,a1,&D_002E9270); }
 #pragma optimize("", off)
 extern "C" void __cdecl _func_0014581B(void*, void*, int, int, int, int, int);
 extern "C" void __cdecl _func_00144D1E(void*, int);
 #pragma optimize("y", off)
-void __cdecl _func_00144D4A(int param_1, int param_2)
+void _func_00144D4A(int a, int b) { unsigned int x[4]; _func_0014581B(x, &x[3], b, 0, 0, 0, 0); _func_00144D1E(x, a); }
+
+void func_00144D77(int param_1, int param_2)
 {
-    char local_10[12];
-    int local_4;
-    _func_0014581B(local_10, &local_4, param_2, 0, 0, 0, 0);
-    _func_00144D1E(local_10, param_1);
+  int func_0014581B(...);
+  int func_00144D34(...);
+  int local_14[3];
+  int local_8;
+
+  func_0014581B(local_14, &local_8, param_2, 0, 0, 0, 0);
+  func_00144D34(local_14, param_1);
 }
+
+void func_00144DA4(char *param_1, int param_2, int param_3) {
+  int func_0013EB10(...);
+  char *pcVar1;
+  char *pcVar2;
+  char *pcVar3;
+  char *pcVar4;
+  char cVar5;
+  
+  pcVar2 = param_1;
+  pcVar4 = *(char **)(param_3 + 0xc);
+  pcVar1 = param_1 + 1;
+  *param_1 = '0';
+  pcVar3 = pcVar1;
+  if (0 < param_2) {
+    param_1 = (char *)param_2;
+    param_2 = 0;
+    do {
+      cVar5 = *pcVar4;
+      if (cVar5 == '\0') {
+        cVar5 = '0';
+      }
+      else {
+        pcVar4 = pcVar4 + 1;
+      }
+      *pcVar3 = cVar5;
+      pcVar3 = pcVar3 + 1;
+      param_1 = (char *)((int)param_1 + -1);
+    } while (param_1 != (char *)0x0);
+  }
+  *pcVar3 = '\0';
+  if ((-1 < param_2) && ('4' < *pcVar4)) {
+    while (pcVar3 = pcVar3 + -1, *pcVar3 == '9') {
+      *pcVar3 = '0';
+    }
+    *pcVar3 = *pcVar3 + '\x01';
+  }
+  if (*pcVar2 == '1') {
+    *(int *)(param_3 + 4) = *(int *)(param_3 + 4) + 1;
+  }
+  else {
+    pcVar4 = pcVar1;
+    do {
+      cVar5 = *pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (cVar5 != '\0');
+    func_0013EB10(pcVar2,pcVar1,pcVar4 + (1 - (int)(pcVar2 + 2)));
+  }
+  return;
+}
+
 #pragma optimize("", on)
 void func_00144F42(void) {
     int func_00141FD9(...);
     func_00141FD9(2);
 }
 
-int _func_00145125(void) { return 1; }
-
-void _func_001451AC(void)
+extern int func_0014506B(unsigned int, unsigned int);
+#pragma optimize("sy", on)
+int func_0014509D(unsigned int a, unsigned int b) { return func_0014506B(a, b & 0xfff7ffff); }
+#pragma optimize("", on)
+int _func_00145125(int index, int arg1, int arg2)
 {
-  int _func_00146891(...);
-  _func_00146891(-1);
+ int _func_001467F1(...); int _func_001450B3(...); int *_func_001460D6(...); int *_func_001460DF(...); int _func_00146891(...);
+ extern unsigned int _D_0037C2E0; extern char *_D_0037C300[];
+ int result;
+ if ((unsigned int)index < _D_0037C2E0 && (_D_0037C300[index >> 5][(index & 31) * 40 + 4] & 1)) {
+  _func_001467F1(index);
+  __try {
+   if (_D_0037C300[index >> 5][(index & 31) * 40 + 4] & 1)
+    result = _func_001450B3(index, arg1, arg2);
+   else {
+    *_func_001460D6() = 9;
+    *_func_001460DF() = 0;
+    result = -1;
+   }
+  }
+  __finally {
+   _func_00146891(index);
+  }
+  return result;
+ }
+ *_func_001460D6() = 9;
+ *_func_001460DF() = 0;
+ return -1;
 }
+#pragma optimize("", on)
+int _func_0013FA80(double);
+int _func_00146337(double);
+int _func_00146348(int, int, void *);
+int _func_00146891(int);
+void _func_001451AC(void) {
+  int __cdecl _func_00146891(int);
+  _func_00146891(1);
+}
+
+void _func_001451B4(void) { int *_func_001460D6(...); int *_func_001460DF(...); int _func_0013EF1F(...); int _func_001439FB(...); extern int D_0037C300,D_0037C2E0; *_func_001460D6()=9; *_func_001460DF()=0; _func_0013EF1F(); int x=_func_001439FB(0x500); if(x) return; D_0037C300=x; D_0037C2E0=0x20; }
+
+int __cdecl func_00145235(int fh, const char *buf, unsigned int cnt)
+{
+  extern int D_0037C300[];
+  int *func_001460D6(...);
+  int *func_001460DF(...);
+  int func_001468B3(...);
+  int func_001460E8(...);
+  int __stdcall func_0010BB8D(void *, const void *, unsigned long, int *, void *);
+  int func_0010AA7B(...);
+  int lfcount = 0;
+  int written = 0;
+  int err;
+  int n;
+  int *slot;
+  int off;
+  const char *p;
+  int total;
+  char tmp[0x400];
+  char *out;
+  char c;
+
+  if (cnt == 0) return 0;
+  slot = (int *)((char *)D_0037C300 + (fh >> 5) * 4);
+  off = (fh & 0x1f) * 0x28;
+  if (*(unsigned char *)(*slot + off + 4) & 0x20)
+    func_001468B3(fh, 0, 0, 2);
+  if (*(unsigned char *)(*slot + off + 4) & 0x80) {
+    p = buf;
+    err = 0;
+    if (cnt != 0) {
+      do {
+        unsigned int used = p - buf;
+        out = tmp;
+        n = 0;
+        do {
+          if (cnt <= used) break;
+          c = *p++;
+          used++;
+          if (c == '\n') {
+            lfcount++;
+            *out++ = '\r';
+            n++;
+          }
+          *out++ = c;
+          n++;
+        } while (n < 0x400);
+        total = out - tmp;
+        if (!func_0010BB8D(*(void **)(*slot + off), tmp, total, &n, 0)) {
+          err = func_0010AA7B();
+          break;
+        }
+        written += n;
+        if (n < total) break;
+      } while ((unsigned int)(p - buf) < cnt);
+    }
+  } else {
+    if (func_0010BB8D(*(void **)(*slot + off), buf, cnt, &n, 0)) {
+      err = 0;
+      written = n;
+    } else {
+      err = func_0010AA7B();
+    }
+  }
+  if (written != 0) return written - lfcount;
+  if (err != 0) {
+    if (err == 5) {
+      *func_001460D6() = 9;
+      *func_001460DF() = err;
+    } else {
+      func_001460E8(err);
+    }
+    return -1;
+  }
+  if ((*(unsigned char *)(*slot + off + 4) & 0x40) && *buf == 0x1a) return 0;
+  *func_001460D6() = 0x1c;
+  *func_001460DF() = 0;
+  return -1;
+}
+
+#pragma optimize("s", on)
+int _func_001453C0(int fh, const char *buf, unsigned int cnt)
+{
+ int _func_001467F1(...); int *_func_001460D6(...); int *_func_001460DF(...); int _func_00146891(...);
+ extern unsigned int _D_0037C2E0; extern char *_D_0037C300[];
+ int result;
+ if ((unsigned int)fh < _D_0037C2E0 && (_D_0037C300[fh >> 5][(fh & 31) * 40 + 4] & 1)) {
+  _func_001467F1(fh);
+  __try {
+   if (_D_0037C300[fh >> 5][(fh & 31) * 40 + 4] & 1)
+    result = func_00145235(fh, buf, cnt);
+   else {
+    *_func_001460D6() = 9;
+    *_func_001460DF() = 0;
+    result = -1;
+   }
+  }
+  __finally {
+   _func_00146891(fh);
+  }
+  return result;
+ }
+ *_func_001460D6() = 9;
+ *_func_001460DF() = 0;
+ return -1;
+}
+#pragma optimize("", on)
 
 int _func_001460D6(...);
 int _func_001460DF(...);
 int _func_0013EF1F(...);
 
-int _func_0014544F(void)
-{
-    int *p = (int *)_func_001460D6();
-    *p = 9;
-    p = (int *)_func_001460DF();
-    *p &= 0;
-    return _func_0013EF1F() | -1;
+int _func_0014544F(void) { *(int*)_func_001460D6()=9; *(volatile int*)_func_001460DF() &= 0; int result=-1; _func_0013EF1F(); return result; }
+
+void _func_0014546B(int *p) { extern int D_0037B9E8; int _func_001439FB(...); ++D_0037B9E8; int x=_func_001439FB(0x1000); p[2]=x; if(!x){p[3]|=4;p[2]=(int)(p+5);p[6]=2;}else{p[3]|=8;p[6]=0x1000;} p[1]=0; *p=p[2]; }
+
+int _func_001454AF(unsigned int i) { extern unsigned int D_0037C2E0; extern int *D_0037C300[]; if(i>=D_0037C2E0)return 0; return ((signed char*)((char*)D_0037C300[i>>5]+4))[((i&31)*40)] & 0x40; }
+
+unsigned int _func_001454D9(unsigned char *p,unsigned short v) { int func_001460D6(...); if(!p)return 0; if(v>255){ *(int*)func_001460D6()=42; return 0xffffffff; } *p=(unsigned char)v; return 1; }
+
+extern unsigned int _D_0037C090;
+extern unsigned int _D_0037BCBC;
+extern "C" void *__cdecl _func_0010C459(unsigned int, unsigned int);
+extern "C" int __cdecl _func_0010DA9F(void *);
+extern "C" int __cdecl _func_001461CF(unsigned int);
+int _func_001455E1(unsigned int a, unsigned int b) {
+    unsigned int n = a * b;
+    if (!n) n = 1;
+    for (;;) {
+        if (n < 0xffffffe1) {
+            if (_D_0037C090 == 3) n = (n + 15) & 0xfffffff0;
+            void *p = _func_0010C459(n, 8);
+            int r = _func_0010DA9F(p);
+            if (r) return r;
+        }
+        if (!_D_0037BCBC) return 0;
+        if (!_func_001461CF(n)) return 0;
+    }
 }
 
