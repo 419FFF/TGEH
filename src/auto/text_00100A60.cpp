@@ -107,7 +107,7 @@ void func_00100E70(void) {
     D_00324D64 = 1;
 }
 
-void _func_00101080(void) { extern int D_003080AC; void _func_001007D0(int); void _func_00102470(void); _func_001007D0(D_003080AC != 0); _func_00102470(); }
+void func_00101080(void) { extern int D_003080AC; void func_001007D0(char); void func_00102470(void); func_001007D0(D_003080AC != 0); func_00102470(); }
 
 void func_001010A0(void) {
     int func_00104B70(...);
@@ -306,12 +306,43 @@ void func_001019D0(int param_1)
 }
 void _func_00101430(void)
 {
-    extern int D_003080AC, D_00324D7C;
-    void _func_00101360(void);
+    extern int D_003080AC, D_00324D7C, D_00324D74, D_00324D80, D_00324D78, D_00307CFC;
+    extern volatile float D_001D28C0, D_001D515C, D_001D27EC;
+    extern char D_001DE4E4, D_001DE4D8, D_001DE4CC, D_001DE4C0, D_001DE4B4, D_001DE4A8, D_001DE49C;
+    float _func_00131760(void); int _func_00103990(int, int); void _func_00101360(void); int _func_001031C0(int, char *);
+    float f;
     if (D_003080AC == 2) {
         if (0 < D_00324D7C) {
             _func_00101360();
             return;
+        }
+    } else {
+        D_00324D7C = D_00324D7C + 1;
+        if (D_00324D74 != 0) {
+            if (D_00324D74 == 1 || D_00324D74 == 2 || D_00324D74 == 3) {
+                if (D_00324D7C < D_00324D80) return;
+            } else if (D_00324D74 == 4) {
+                if (D_00324D7C < D_00324D80) return;
+            } else return;
+        }
+        D_00324D74 = D_00324D78;
+        if (D_00324D78 == 4) D_00324D78 = 0;
+        f = _func_00131760();
+        if (D_00324D74 == 1) {
+            _func_00103990(_func_001031C0(D_00307CFC, D_001D28C0 > f ? &D_001DE4E4 : (D_001D515C > f ? &D_001DE4D8 : &D_001DE4CC)), 0);
+            D_00324D80 = D_00324D7C + 0x1a;
+        }
+        if (D_00324D74 == 2) {
+            _func_00103990(_func_001031C0(D_00307CFC, D_001D27EC > f ? &D_001DE4C0 : &D_001DE4B4), 0);
+            D_00324D80 = D_00324D7C + 0x1b;
+        }
+        if (D_00324D74 == 3) {
+            _func_00103990(_func_001031C0(D_00307CFC, &D_001DE4A8), 0);
+            D_00324D80 = D_00324D7C + 0x1c;
+        }
+        if (D_00324D74 == 4) {
+            _func_00103990(_func_001031C0(D_00307CFC, &D_001DE49C), 0);
+            D_00324D80 = D_00324D7C + 0x18;
         }
     }
 }
