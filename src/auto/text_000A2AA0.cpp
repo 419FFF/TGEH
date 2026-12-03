@@ -211,7 +211,26 @@ void func_000A3150(char a0, int a1) {
     D_00312580 = a1;
 }
 
-void func_000A3170(byte a,byte b){extern volatile byte D_00311F80,D_003124F0,D_0031078C,D_00310A40,D_00310CF4,D_00310FA8,D_0031125C,D_00312000,D_00311AB0; D_00311F80=a;D_003124F0=b;if(D_0031078C==0&&D_00310A40==0&&D_00310CF4==0&&D_00310FA8==0&&D_0031125C==0){D_00312000=a&b;D_00311AB0=a&b;return;}D_00312000=a&b;D_00311AB0=a&b;}
+void func_000A3170(unsigned char a, unsigned char b)
+{
+  extern unsigned char D_00311F80;
+  extern unsigned char D_003124F0;
+  extern unsigned char D_0031078C;
+  extern unsigned char D_00310A40;
+  extern unsigned char D_00310CF4;
+  extern unsigned char D_00310FA8;
+  extern unsigned char D_0031125C;
+  extern unsigned char D_00312000;
+  extern unsigned char D_00311AB0;
+  unsigned char value;
+  D_00311F80 = a;
+  D_003124F0 = b;
+  value = (D_00312000 = ((((D_0031078C || D_00310A40) || D_00310CF4) || D_00310FA8) || D_0031125C) ? (1) : (0));
+  value &= a;
+  value &= b;
+  D_00312000 = value;
+  D_00311AB0 = value;
+}
 
 extern uint D_00312620, D_00312624;extern uint D_00312620, D_00312624;
 extern uint D_00312620, D_00312624;
