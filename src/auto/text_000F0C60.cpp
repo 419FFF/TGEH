@@ -65,6 +65,7 @@ void func_00120E00(int a);
 #define RY(v) ((float)(long double)(v))
 #define RECT(a, b, c, d) RX(a), RY(b), RX(c), RY(d)
 
+#pragma optimize("y", on)
 void func_000F0C60(void)
 {
   struct Name { int a, b, c; char d; } name;
