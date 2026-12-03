@@ -26,10 +26,6 @@ static __inline void Tick_B81B0(float *p, float d)
   if ((*p = *p - d) < D_001D27B8)
     *p = 0.0f;
 }
-static __inline int FEq_B81B0(float a, float b)
-{
-  return a == b;
-}
 struct Slot_B81B0 {
   int unk0;
   int pad4[3];
