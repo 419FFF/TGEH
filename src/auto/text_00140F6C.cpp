@@ -73,16 +73,16 @@ double func_001412DF(void)
   return D_002E8C3C;
 }
 
+#pragma optimize("s", on)
 void func_0014145F(void)
 {
-  extern char D_0037BBC0;
+  extern bool D_0037BBC0;
   extern void func_00145812(void);
   extern void func_0014562E(void);
   func_00145812();
-  if (D_0037BBC0 == 0) return;
-  func_0014562E();
+  if (D_0037BBC0) func_0014562E();
 }
-
+#pragma optimize("", on)
 int __cdecl _func_00141473(unsigned int p) {
  extern unsigned char _D_002E8C58[],_D_002E8EB8[]; extern int __cdecl _func_00143691(int);
  unsigned int base=(unsigned int)_D_002E8C58; int r;
@@ -104,12 +104,15 @@ void __cdecl _func_001414A2(int value, int object)
 extern char _D_002E8C58[];
 extern char _D_002E8EB8[];
 extern void _func_001435DF(int);
-void _func_001414C5(char *p)
+void _func_001414C5(unsigned p)
 {
-  if (p >= _D_002E8C58 && p <= _D_002E8EB8)
-    _func_001435DF(((p - _D_002E8C58) >> 5) + 16);
-  else
-    RtlLeaveCriticalSection((int)p + 0x20);
+  extern char _D_002E8C58[], _D_002E8EB8[];
+  void func_001435DF(int);
+  if (p >= (unsigned)_D_002E8C58 && p <= (unsigned)_D_002E8EB8) {
+    func_001435DF(((int)(p - (unsigned)_D_002E8C58) >> 5) + 16);
+    return;
+  }
+  RtlLeaveCriticalSection(p + 0x20);
 }
 
 #pragma optimize("s", on)
