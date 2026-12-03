@@ -577,14 +577,13 @@ extern unsigned __int64 __rdtsc(void);
 #pragma intrinsic(__rdtsc)
 unsigned int __stdcall func_00147220(unsigned int *p) {
     unsigned __int64 t = __rdtsc();
-    int result = 0;
     p[0] = (unsigned int)t;
     p[1] = (unsigned int)(t >> 32);
-    return ++result;
+    return 1;
 }
-#pragma optimize("y", on)
-int __stdcall func_00147231(int *p){p[1]&=0;p[0]=0x2bb5c755;return (int)(char)1;}
-
+#pragma optimize("sy", on)
+int __stdcall func_00147231(int *p){p[1]=0;p[0]=0x2bb5c755;return 1;}
+#pragma optimize("", on)
 extern "C" int __stdcall _ExQueryNonVolatileSetting(int, void *, void *, int, int);
 extern int func_00147D10(void);
 #pragma optimize("y", off)
