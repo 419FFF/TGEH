@@ -85,6 +85,23 @@ void _func_001099A0(void) { extern unsigned int D_00313A70,D_00332730; int func_
 
 void __stdcall func_00109A27(unsigned int a,unsigned int b) { extern unsigned int D_001E3604,D_001E3608; int __stdcall _func_0010A6EB(unsigned int,unsigned int,int,int); unsigned int* p=&D_001E3604; while(p<&D_001E3608) { if(*p) { ((void (__cdecl *)(unsigned int,unsigned int,int,int))*p)(a,b,1,0); return; } p++; } _func_0010A6EB(a,b,0,0); }
 
+extern "C" __declspec(dllimport) int __stdcall HalReturnToFirmware(int);
+extern "C" __declspec(dllimport) int __stdcall RtlNtStatusToDosError(int);
+int __stdcall func_00109A69(int, int, int, int, int, int);
+extern "C" unsigned long __readfsdword(unsigned long);
+#pragma intrinsic(__readfsdword)
+#pragma optimize("s", on)
+int __stdcall func_00109B4A(int a, int b, int c, int d, int e)
+{
+  int status = func_00109A69(a, b, 1, c, d, e);
+  if (status >= 0) {
+    int *p = *(int **)(__readfsdword(0x20) + 0x250);
+    if (p != 0) ((void (__stdcall *)(int, int))p[5])(2, 0);
+    status = HalReturnToFirmware(2);
+  }
+  return RtlNtStatusToDosError(status);
+}
+#pragma optimize("", on)
 unsigned int _func_00109B91(void) { unsigned int a=0,b=0; int _ExQueryNonVolatileSetting(...); int r=_ExQueryNonVolatileSetting(7,&a,&b,4,0); if(r<0)return 0; if(a>9)return 1; return 0; }
 
 int __stdcall func_00109BBE(int a,int b,int c,int d) { int __stdcall NtCreateEvent(...); int __stdcall f(int,int*,int*); int x=0,y=0,z=0; if(d) z=f(d,&x,&y); int r=NtCreateEvent(&d,z,b==0,c,0); return r<0?0:d; }
