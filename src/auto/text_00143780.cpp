@@ -46,8 +46,10 @@ void _func_001439FB(unsigned int n){extern int _D_0037BCBC;extern int _func_0014
 #pragma optimize("", on)
 unsigned int __fastcall func_00143A0D(unsigned int value) { extern int D_002E8EE0,D_002E8ED8;int func_0014167E(...);unsigned int mask;if(D_002E8EE0>1)mask=func_0014167E(value,4);else mask=*((unsigned char*)D_002E8ED8+value*2)&4;if(mask==0)value=(value&0xffffffdf)-7;return value;}
 
-unsigned int __fastcall func_00143A3F(void *unused,unsigned int **p) { int func_001461EA(...);if(--((int*)p)[1] < 0){int v=func_001461EA(p);return (unsigned int)v;}unsigned char *c=(unsigned char*)p[0];unsigned int result=*c;p[0]=(unsigned int*)(c+1);return result;}
-
+extern int func_001461EA(void *);
+#pragma optimize("sy", on)
+unsigned int __fastcall func_00143A3F(void *unused, unsigned int **p) { if (--((int*)p)[1] >= 0) { unsigned char *c = (unsigned char*)p[0]; unsigned int r = *c; p[0] = (unsigned int*)(c + 1); return r; } return func_001461EA(p); }
+#pragma optimize("", on)
 int _func_00143A55(void* param_1, const char* param_2) { int func_0013EEE4(const void*, int); extern char D_001E22B0[]; func_0013EEE4(D_001E22B0,0x1cc); return param_1 != 0; }
 
 unsigned long long __stdcall func_001445E0(unsigned int a,unsigned int b,unsigned int c,unsigned int d) { if(d==0){unsigned int highQ=b/c;unsigned int rem=b%c;unsigned long long dividend=((unsigned long long)rem<<32)|a;unsigned int lowQ=(unsigned int)(dividend/c);return ((unsigned long long)highQ<<32)|lowQ;}unsigned int hi=b,lo=a,dh=d,dl=c;unsigned int shift=0;while(dh){dh>>=1;dl=(dl>>1)|(dh<<31);hi=(hi>>1)|(lo<<31);lo>>=1;shift++;}unsigned long long n=((unsigned long long)hi<<32)|lo;unsigned int q=(unsigned int)(n/dl);unsigned long long p=(unsigned long long)q*c;return p;}
