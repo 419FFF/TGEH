@@ -46,9 +46,11 @@ void _func_00116590(void *p, unsigned int value)
     _func_00115FC0(p, f);
 }
 
-float func_001165C0(void *p)
+float func_001165C0(char *p)
 {
-    return _func_001161D0(*(void **)((char *)*(void **)((char *)p + 4) + 8), 0);
+    char *o = *(char **)(p + 4);
+    void *q = *(void **)(o + 8);
+    return _func_001161D0(q, 0);
 }
 
 void _func_001165E0(void *p)
