@@ -9,8 +9,6 @@ extern char D_0032B700;
 extern char D_001E7D40;
 extern int D_001E7D38;
 int func_0013FF19(...);
-static inline void SetD_001E7D2C(int v) { D_001E7D2C = v; }
-static inline void SetD_001E7D30(int v) { extern int D_001E7D30; D_001E7D30 = v; }
 
 void func_00120E20(int a0, int a1, int a2, int a3) {
     extern int D_0032B6E4;
@@ -61,7 +59,7 @@ void _func_00120ED0(int a0,int a1) {
  _D_003293A0=3; _D_003293D0=6; _D_003293B0=a0; _D_003293B4=a1;
 }
 
-void _func_00120F40(int a0) { extern int _D_001E7D2C,_D_001E7D30; int b = a0; _D_001E7D2C=a0; _D_001E7D30=b; }
+void _func_00120F40(int a0) { struct P { int x, y; }; extern int _D_001E7D2C; P p; p.x = a0; p.y = a0; *(P*)&_D_001E7D2C = p; }
 
 void func_00120F60(int a0) {
     extern int D_001E7D2C;
