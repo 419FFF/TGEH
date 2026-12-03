@@ -20,6 +20,13 @@ static __inline void WorldPos_B81B0(float *v, char *e)
   func_0012F610(v, e + 0x10);
   func_0012E590(v, e + 0x40);
 }
+void func_0012F120(float *);
+void func_0012FCF0(float *, float);
+static __inline void Facing_B81B0(float *m, char *e)
+{
+  func_0012F120(m);
+  func_0012FCF0(m, *(float *)(e + 0x134) + 3.14159274f);
+}
 struct Ent_B81B0 { char pad0[0x10]; char m10[0x30]; char m40[0x40]; char m80[0x50]; char mD0[0x64]; float angle; char rest[0x28]; };
 static __inline void Tick_B81B0(float *p, float d)
 {
@@ -109,12 +116,12 @@ void func_000B81B0(void)
           pos[0] = (float)(func_00131230(*(float *)(ent + 0x134)) * D_001D8FAC + pos[0]);
           pos[2] = (float)(func_00131250(*(float *)(ent + 0x134)) * D_001D8FAC + pos[2]);
           func_0012F120(mat);
-          func_0012FCF0(mat, (float)(3.14159274f + *(float *)(ent + 0x134)));
+          func_0012FCF0(mat, (float)(*(float *)(ent + 0x134) + 3.14159274f));
           *(int *)&mat[12] = *(int *)&pos[0];
           *(int *)&mat[13] = *(int *)&pos[1];
           *(int *)&mat[14] = *(int *)&pos[2];
           func_001105E0(*(int *)(obj + 0x2c), mat, 0);
-          if ((double)*(float *)&D_0031405C == (double)D_001D27B8)
+          if ((double)*(float *)&D_0031405C == D_001D27B8)
             func_000F9C00(obj, &D_001D8FA4);
           reset = 0;
           if ((*(float *)&D_0031405C = (float)(D_001E461C + *(float *)&D_0031405C)) > D_001D2808) {
@@ -139,7 +146,7 @@ void func_000B81B0(void)
       }
     }
   }
-  if (reset && (double)*(float *)&D_0031405C != (double)D_001D27B8) {
+  if (reset && (double)*(float *)&D_0031405C != D_001D27B8) {
     obj = func_0009C590(&D_001D8F64);
     func_000F9C00(obj, &D_001D8F58);
     D_0031405C = 0;
