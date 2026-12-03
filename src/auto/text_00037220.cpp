@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 struct V3 { int x, y, z; };
 struct Best { int obj; float dist; int* vec; };
+static const unsigned int kFar = 0x47742400;
 extern char D_001D3BC4, D_001D439C, D_001D4380, D_001D4364, D_001D4354;
 extern int D_002EE754;
 extern int D_002EDDF0[];
@@ -28,9 +29,8 @@ void func_00037220(int a, int* s)
     __m128 dummy = _mm_setzero_ps();
     V3 pos, d, e, f, g;
     char m1[64], m2[64], m3[64], m4[76];
-    int best = 0;
-    int* bestv = 0;
-    float bestd;
+    Best b;
+    float dd;
     int* p;
     int n;
     int v;
@@ -45,7 +45,7 @@ void func_00037220(int a, int* s)
     switch (s[200]) {
     case 5: {
         V3* t = func_0009C7A0(a, &D_001D439C, 0);
-        s[0xe7] = *(int*)&t->x; s[0xe8] = *(int*)&t->y; s[0xe9] = *(int*)&t->z;
+        s[0xe7] = t->x; s[0xe8] = t->y; s[0xe9] = t->z;
         t = func_0009C7A0(a, &D_001D4380, 0);
         func_000A22B0((char*)a + 100, 2, t->x, t->y, t->z, 0);
         s[200] = 6;
@@ -53,11 +53,11 @@ void func_00037220(int a, int* s)
         *((char*)s + 0x399) = 0;
         *(char*)(s + 0xe5) = 0;
         s[0xea] = 0; s[0x7e] = 0; s[0x7f] = 0;
-        if (*((char*)s + 0x1a3) == 0) {
-            *((char*)s + 0x39a) = 0;
-        } else {
+        if (*((char*)s + 0x1a3) != 0) {
             *((char*)s + 0x39a) = 1;
             *((char*)s + 0x1a3) = 0;
+        } else {
+            *((char*)s + 0x39a) = 0;
         }
         func_00092240(a);
         break;
@@ -65,10 +65,10 @@ void func_00037220(int a, int* s)
     case 1: {
         V3* t = func_0009C7A0(a, &D_001D4364, 0);
         s[0xc9] = 0;
-        func_000A22B0((char*)a + 100, 1, t->x, t->y, t->z, 0.2f);
+        func_000A22B0((char*)a + 100, 1, t->x, t->y, t->z, 0x3e4ccccd);
         s[200] = 2;
-        pos = *(V3*)(a + 0xe8);
-        bestd = 62500.0f;
+        pos.x = *(int*)(a + 0xe8); pos.y = *(int*)(a + 0xec); pos.z = *(int*)(a + 0xf0);
+        b.obj = 0; b.vec = 0; b.dist = 62500.0f;
         func_0012F7A0(&pos, s + 4);
         n = 0;
         if (D_002EE754 != 0) {
@@ -78,35 +78,38 @@ void func_00037220(int a, int* s)
                     if ((*(char*)(*p + 0x13) == 4 && func_0013F2E9(&D_001D4354, **(void***)(*p + 0x1c)) == 0) || *(char*)(*p + 0x13) == 0x4f) {
                         int o = *p;
                         func_00110060(*(int*)(o + 0x2c), m1);
-                        d = *(V3*)(o + 0xe8);
+                        d.x = *(int*)(o + 0xe8); d.y = *(int*)(o + 0xec); d.z = *(int*)(o + 0xf0);
                         func_0012F7A0(&d, m1);
-                        if (func_0012E870(&pos, &d) < bestd) {
-                            bestd = func_0012E870(&pos, &d);
-                            bestv = 0;
-                            best = o;
+                        dd = func_0012E870(&pos, &d);
+                        if (dd < b.dist) {
+                            b.dist = dd;
+                            b.vec = 0;
+                            b.obj = o;
                         }
                     }
                     if (p[-2] == 1 && *p != 0 && (*(char*)(*p + 0x13) == 0x19 || *(char*)(*p + 0x13) == 0x17)) {
                         int o = *p;
                         func_00110060(*(int*)(o + 0x2c), m2);
-                        e = *(V3*)(o + 0xe8);
+                        e.x = *(int*)(o + 0xe8); e.y = *(int*)(o + 0xec); e.z = *(int*)(o + 0xf0);
                         func_0012F7A0(&e, m2);
-                        if (func_0012E870(&pos, &e) < bestd) {
-                            bestd = func_0012E870(&pos, &e);
-                            bestv = 0;
-                            best = o;
+                        dd = func_0012E870(&pos, &e);
+                        if (dd < b.dist) {
+                            b.dist = dd;
+                            b.vec = 0;
+                            b.obj = o;
                         }
                     }
                     V3* q = (V3*)p[-1];
                     if (q != 0) {
                         int o = *p;
                         func_00110060((int)q, m4);
-                        f = *q;
+                        f.x = q->x; f.y = q->y; f.z = q->z;
                         func_0012F7A0(&f, m4);
-                        if (func_0012E870(&pos, &f) < bestd) {
-                            bestd = func_0012E870(&pos, &f);
-                            best = o;
-                            bestv = (int*)q;
+                        dd = func_0012E870(&pos, &f);
+                        if (dd < b.dist) {
+                            b.dist = dd;
+                            b.obj = o;
+                            b.vec = (int*)q;
                         }
                     }
                 }
@@ -114,34 +117,36 @@ void func_00037220(int a, int* s)
                 p += 3;
             } while (n != D_002EE754);
         }
-        *(float*)(s + 199) = func_00047510(*(float*)(s + 0xc), *(float*)(s + 0xe));
+        float w0 = func_00047510(s[0xc], s[0xe]);
+        *(float*)(s + 199) = w0;
         V3 c;
-        if (bestv == 0) {
-            if (best != 0) {
-                func_00110060(*(int*)(best + 0x2c), m3);
-                c = *(V3*)(best + 0xe8);
+        if (b.vec == 0) {
+            if (b.obj != 0) {
+                func_00110060(*(int*)(b.obj + 0x2c), m3);
+                c.x = *(int*)(b.obj + 0xe8); c.y = *(int*)(b.obj + 0xec); c.z = *(int*)(b.obj + 0xf0);
                 goto L;
             }
         } else {
-            func_00110060((int)bestv, m3);
-            c = *(V3*)bestv;
+            func_00110060((int)b.vec, m3);
+            c.x = b.vec[0]; c.y = b.vec[1]; c.z = b.vec[2];
         L:
-            if (best != 0 || bestv != 0) {
+            if (b.obj != 0 || b.vec != 0) {
                 func_0012F7A0(&c, m3);
-                g = *(V3*)(a + 0xe8);
+                g.x = *(int*)(a + 0xe8); g.y = *(int*)(a + 0xec); g.z = *(int*)(a + 0xf0);
                 func_0012F7A0(&g, s + 4);
                 V3 r;
                 func_0012E6D0(&r, &c, &g);
                 r.y = 0;
-                float w = func_00012070(func_00047510(r.x, r.z), *(float*)(s + 199));
-                if (D_001D35A4 < func_00131210(w)) {
-                    best = 0;
-                    bestv = 0;
+                float w1 = func_00047510(r.x, r.z);
+                float w2 = func_00012070(*(int*)&w1, s[199]);
+                if (D_001D35A4 < func_00131210(*(int*)&w2)) {
+                    b.obj = 0;
+                    b.vec = 0;
                 }
             }
         }
-        s[0xc5] = best;
-        s[0xc6] = (int)bestv;
+        s[0xc5] = b.obj;
+        s[0xc6] = (int)b.vec;
         break;
     }
     }
