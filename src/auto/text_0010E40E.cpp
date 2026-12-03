@@ -2,7 +2,7 @@
 #include "common.h"
 #include <xmmintrin.h>
 
-extern "C" __declspec(dllimport) void __stdcall HalInitiateShutdown(void);
+extern "C" __declspec(dllimport) void __cdecl HalInitiateShutdown(void);
 extern "C" int (__stdcall *__imp__NtQueryDirectoryFile)(void *, void *, void *, void *, void *, void *, unsigned int, int, void *, int);
 extern "C" void (__stdcall *__imp__RtlInitAnsiString)(void *, const char *);
 extern "C" int (__stdcall *__imp__NtOpenFile)(void *, unsigned int, void *, void *, unsigned int, unsigned int);
@@ -13,7 +13,7 @@ int __stdcall func_0010E40E(int a,int b,int c,int d){return (a|b)+(c|d);}
 
 void _func_0010EB3C(void){extern void (__stdcall *__imp__KeSetTimer)(void*,unsigned int,int,void*);extern int _D_0037C020,_D_0037C040;unsigned int due=0xB5659000u;int period=-51;__imp__KeSetTimer(&_D_0037C040,due,period,&_D_0037C020);}
 
-void __stdcall _func_0010EB57(int a,int b,int c,int d){extern int _D_0037C068;extern void (__stdcall *__imp__HalInitiateShutdown)(void);if(_D_0037C068)__imp__HalInitiateShutdown();}
+void __stdcall _func_0010EB57(int a,int b,int c,int d){extern int _D_0037C068;if(_D_0037C068)HalInitiateShutdown();}
 
 void _func_0010EB69(void){extern int _D_0037C020,_D_0037C040,_D_0037C068,_D_0037C06C;extern void (__stdcall *__imp__KeInitializeDpc)(void*,void*,void*);extern void (__stdcall *__imp__KeInitializeTimerEx)(void*,int);extern unsigned char *__imp__XboxHardwareInfo;extern int __stdcall _func_0010F279(int,int*,int*,int*,int);extern void _func_0010EB3C(void);int a,b,c;__imp__KeInitializeDpc(&_D_0037C020,_func_0010EB57,0);__imp__KeInitializeTimerEx(&_D_0037C040,0);_D_0037C068=0;_D_0037C06C=0;if(!(*__imp__XboxHardwareInfo&8)){if(!_func_0010F279(0x11,&c,&a,(int*)&b,4))_D_0037C068=a&1;}else _D_0037C06C=1;_func_0010EB3C();}
 
