@@ -98,7 +98,8 @@ int __stdcall func_00109C3F(int event) { int result=NtClearEvent(event); if(resu
 
 extern "C" __declspec(dllimport) int __stdcall NtWaitForSingleObjectEx(int, int, int, int *);
 int __stdcall _func_0010AB75(int *, int);
-#pragma optimize("y", off)
+#pragma optimize("sy", off)
+#pragma optimize("s", on)
 int __stdcall func_00109C5D(int handle, int timeout, int alertable)
 {
   int __stdcall func_0010AAD1(int);
