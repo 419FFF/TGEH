@@ -1,7 +1,8 @@
 /* 1 function from 0x00037220 to 0x0003777B, found by Ghidra. */
 #include "common.h"
 #include <xmmintrin.h>
-struct V3 { float x, y, z; };
+struct V3 { int x, y, z; };
+struct Best { int obj; float dist; int* vec; };
 extern char D_001D3BC4, D_001D439C, D_001D4380, D_001D4364, D_001D4354;
 extern int D_002EE754;
 extern int D_002EDDF0[];
@@ -41,7 +42,27 @@ void func_00037220(int a, int* s)
     func_00110330(v, 1);
     *(char*)(s + 0x6a) = 1;
     *(char*)(s + 0xc4) = 0;
-    if (s[200] == 1) {
+    switch (s[200]) {
+    case 5: {
+        V3* t = func_0009C7A0(a, &D_001D439C, 0);
+        s[0xe7] = *(int*)&t->x; s[0xe8] = *(int*)&t->y; s[0xe9] = *(int*)&t->z;
+        t = func_0009C7A0(a, &D_001D4380, 0);
+        func_000A22B0((char*)a + 100, 2, t->x, t->y, t->z, 0);
+        s[200] = 6;
+        *(char*)(s + 0xe6) = 0;
+        *((char*)s + 0x399) = 0;
+        *(char*)(s + 0xe5) = 0;
+        s[0xea] = 0; s[0x7e] = 0; s[0x7f] = 0;
+        if (*((char*)s + 0x1a3) == 0) {
+            *((char*)s + 0x39a) = 0;
+        } else {
+            *((char*)s + 0x39a) = 1;
+            *((char*)s + 0x1a3) = 0;
+        }
+        func_00092240(a);
+        break;
+    }
+    case 1: {
         V3* t = func_0009C7A0(a, &D_001D4364, 0);
         s[0xc9] = 0;
         func_000A22B0((char*)a + 100, 1, t->x, t->y, t->z, 0.2f);
@@ -121,23 +142,8 @@ void func_00037220(int a, int* s)
         }
         s[0xc5] = best;
         s[0xc6] = (int)bestv;
-    } else if (s[200] == 5) {
-        V3* t = func_0009C7A0(a, &D_001D439C, 0);
-        s[0xe7] = *(int*)&t->x; s[0xe8] = *(int*)&t->y; s[0xe9] = *(int*)&t->z;
-        t = func_0009C7A0(a, &D_001D4380, 0);
-        func_000A22B0((char*)a + 100, 2, t->x, t->y, t->z, 0);
-        s[200] = 6;
-        *(char*)(s + 0xe6) = 0;
-        *((char*)s + 0x399) = 0;
-        *(char*)(s + 0xe5) = 0;
-        s[0xea] = 0; s[0x7e] = 0; s[0x7f] = 0;
-        if (*((char*)s + 0x1a3) == 0) {
-            *((char*)s + 0x39a) = 0;
-        } else {
-            *((char*)s + 0x39a) = 1;
-            *((char*)s + 0x1a3) = 0;
-        }
-        func_00092240(a);
+        break;
+    }
     }
     *s = 0x1b;
 }
