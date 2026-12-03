@@ -130,8 +130,8 @@ extern int __stdcall func_00147C34(int, int);
 int __stdcall func_00147C34(int,int);
 int func_00145DDC(int a, int b) { int result=0; if (func_00147C34(b,a)==0) result=1; return result; }
 
-int _func_00145E12(int value) { extern int __stdcall func_00147D02(int); int result=0; if(func_00147D02(value)==0) result=1; return result; }
-
+#pragma optimize("sy", on)
+int _func_00145E12(int value) { extern int __stdcall func_00147D02(int); int r = 1; if (func_00147D02(value)) r = 0; return r; }
 extern unsigned char D_002E93E8[];
 extern int D_0037BCB0, D_0037C1A4, D_0037C09C, D_0037C094;
 extern unsigned char D_0037C0A0[];
