@@ -124,17 +124,18 @@ void _func_00144B17(unsigned int *destination, unsigned int *source)
     }
 }
 
-int _func_00144B32(int *values)
+#pragma optimize("sy", on)
+int func_00144B32(int *values)
 {
     int i = 0;
-    while (i < 3) {
+    do {
         if (values[i])
             return 0;
-        ++i;
-    }
+        i++;
+    } while (i < 3);
     return 1;
 }
-
+#pragma optimize("", on)
 void _func_00144B4B(unsigned int *words, int shift)
 {
     int bitShift = shift % 32;
