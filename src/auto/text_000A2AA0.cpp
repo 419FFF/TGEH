@@ -139,7 +139,7 @@ void func_000A2E70(int *p, int a, int b, int c, int d, int e) { int func_000688D
 
 void func_000A2EE0(int **param_1) { int func_0011B990(...); int *p=*param_1; *(short*)((char*)p+0x2a) -= 1; *param_1=p; func_0011B990(p); }
 
-void func_000A2F00(void *p,float x,int y) { volatile float t=x; *(float*)((char*)p+8)=t; *(int*)((char*)p+12)=y; }
+void func_000A2F00(void *p,float x,int y) { *(float*)((char*)p+8)=x; *(int*)((char*)p+12)=y; }
 
 void func_000A2F20(float *p)
 {
