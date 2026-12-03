@@ -20,7 +20,7 @@ float func_0012E870(void*, void*);
 float func_00047510(int, int);
 int func_0012E6D0(void*, void*, void*);
 float func_00012070(int, int);
-float func_00131210(float);
+float func_00131210(int);
 
 #pragma optimize("y", on)
 void func_00037220(int a, int* s)
