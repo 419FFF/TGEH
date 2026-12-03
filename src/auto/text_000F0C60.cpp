@@ -61,8 +61,8 @@ void func_00120F70(float a);
 void func_00120E00(int a);
 
 /* a screen rectangle from the layout table: x is centred on 320 */
-#define RX(v) ((float)((double)((v) - 0x140) + D_001D2800))
-#define RY(v) ((float)(double)(v))
+#define RX(v) ((float)((long double)((v) - 0x140) + D_001D2800))
+#define RY(v) ((float)(long double)(v))
 #define RECT(a, b, c, d) RX(a), RY(b), RX(c), RY(d)
 
 void func_000F0C60(void)
