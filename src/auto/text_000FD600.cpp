@@ -330,7 +330,8 @@ unsigned char _func_000FE230(unsigned int a,unsigned int* p){extern int func_000
 
 unsigned char func_000FE250(int *p){int _func_00012D60(...);_func_00012D60(*(int*)((char*)p+0xc),0x46);return 1;}
 
-unsigned char func_000FE270(void) { extern int * volatile D_00307DF8; int func_00110060(int,void*); int func_0012ECA0(void*,int); int func_001105E0(int,void*,int); int func_00110000(int); __declspec(align(16)) char local[0x40]; func_00110060(D_00307DF8[0x2c/4],local); func_0012ECA0(local,0xbf800000); func_0012ECA0(local+0x20,0xbf800000); func_001105E0(D_00307DF8[0x2c/4],local,0); func_00110000(D_00307DF8[0x2c/4]); return 1; }
+#include <xmmintrin.h>
+unsigned char func_000FE270(void) { extern int * volatile D_00307DF8; int func_00110060(int,void*); int func_0012ECA0(void*,int); int func_001105E0(int,void*,int); int func_00110000(int); __m128 local[4]; func_00110060(D_00307DF8[0x2c/4],local); func_0012ECA0(local,0xbf800000); func_0012ECA0((char*)local+0x20,0xbf800000); func_001105E0(D_00307DF8[0x2c/4],local,0); func_00110000(D_00307DF8[0x2c/4]); return 1; }
 
 unsigned char _func_000FE2E0(int p,int q){int func_0002D9B0(...);extern int D_00307DF8;func_0002D9B0(D_00307DF8,*(int*)(q+4)+4);return 1;}
 
