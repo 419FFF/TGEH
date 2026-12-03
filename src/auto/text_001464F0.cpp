@@ -33,22 +33,22 @@ void _func_00146369(void *, void *);
 #pragma optimize("s", on)
 int _func_001464F0(LD80 ld, int ndigits, unsigned int flags, STRFLT_ *p)
 {
-    LD12_ tmp;
-    unsigned char tenth[12];
-    unsigned char ld12[12];
+    LDX_ ld12;
+    LD12_ tenth;
+    LDX_ tmp;
     int cnt2;
     volatile int retval;
     unsigned short sign = (unsigned short)(ld.se & 0x8000);
     unsigned short e = (unsigned short)(ld.se & 0x7fff);
     unsigned short exp2;
-    register unsigned int hi;
+    unsigned int hi;
     char *src;
     char *q, *first;
     int decexp, cnt, n;
 
-    tenth[0] = 0xcc; tenth[1] = 0xcc; tenth[2] = 0xcc; tenth[3] = 0xcc; tenth[4] = 0xcc;
-    tenth[5] = 0xcc; tenth[6] = 0xcc; tenth[7] = 0xcc; tenth[8] = 0xcc; tenth[9] = 0xcc;
-    tenth[10] = 0xfb; tenth[11] = 0x3f;
+    tenth.b[0] = 0xcc; tenth.b[1] = 0xcc; tenth.b[2] = 0xcc; tenth.b[3] = 0xcc; tenth.b[4] = 0xcc;
+    tenth.b[5] = 0xcc; tenth.b[6] = 0xcc; tenth.b[7] = 0xcc; tenth.b[8] = 0xcc; tenth.b[9] = 0xcc;
+    tenth.b[10] = 0xfb; tenth.b[11] = 0x3f;
     retval = 1;
     exp2 = e;
     if (sign) p->sign = '-'; else p->sign = ' ';
@@ -73,15 +73,15 @@ done0:
         retval = 0;
         return retval;
     }
-    *(unsigned short *)ld12 = 0;
-    *(unsigned int *)(ld12 + 2) = ld.lo;
-    *(unsigned int *)(ld12 + 6) = hi;
-    *(unsigned short *)(ld12 + 10) = exp2;
+    ld12.pad = 0;
+    ld12.lo = ld.lo;
+    ld12.hi = hi;
+    ld12.exp = exp2;
     decexp = (int)(((exp2 >> 8) + (hi >> 24) * 2) * 0x4d + exp2 * 0x4d10 - 0x134312f4) >> 16;
-    _func_00146CAD(ld12, -(short)decexp, 1);
-    if (*(unsigned short *)(ld12 + 10) >= 0x3fff) {
+    _func_00146CAD(&ld12, -(short)decexp, 1);
+    if (ld12.exp >= 0x3fff) {
         decexp++;
-        _func_00146A8B(ld12, tenth);
+        _func_00146A8B(&ld12, &tenth);
     }
     p->decpt = (short)decexp;
     if (flags & 1) {
@@ -93,27 +93,27 @@ zero:
         }
     }
     if (ndigits > 0x15) ndigits = 0x15;
-    e = *(unsigned short *)(ld12 + 10);
-    *(unsigned short *)(ld12 + 10) = 0;
+    e = ld12.exp;
+    ld12.exp = 0;
     cnt = 8;
-    do { _func_001463C7(ld12); } while (--cnt);
+    do { _func_001463C7(&ld12); } while (--cnt);
     n = (int)e - 0x3ffe;
     if (n < 0) {
         n = (-n) & 0xff;
-        while (n > 0) { _func_001463F5(ld12); n--; }
+        while (n > 0) { _func_001463F5(&ld12); n--; }
     }
     first = p->mant;
     q = first;
     if (ndigits + 1 > 0) {
         cnt2 = ndigits + 1;
         do {
-            tmp = *(LD12_ *)ld12;
-            _func_001463C7(ld12);
-            _func_001463C7(ld12);
-            _func_00146369(ld12, &tmp);
-            _func_001463C7(ld12);
-            *q++ = ld12[11] + '0';
-            ld12[11] = 0;
+            tmp = ld12;
+            _func_001463C7(&ld12);
+            _func_001463C7(&ld12);
+            _func_00146369(&ld12, &tmp);
+            _func_001463C7(&ld12);
+            *q++ = ((unsigned char *)&ld12)[11] + '0';
+            ((unsigned char *)&ld12)[11] = 0;
         } while (--cnt2);
     }
     q--;
@@ -154,14 +154,52 @@ void _func_00146891(unsigned int n) { RtlLeaveCriticalSection((char*)_D_0037C300
 
 unsigned long long _func_001468B3(unsigned int n, unsigned int a, unsigned int* b, unsigned int c) { int _func_001467B0(...); int z=_func_001467B0(n); if(z==-1){ int* e=(int*)func_001460D6(); *e=9; } return ((unsigned long long)c<<32)|((unsigned int)b); }
 
-void _func_00146980(unsigned int* p) { if(p[3]&0x40) p[3]=0; else { } }
-
-extern void __imp__RtlLeaveCriticalSection(void*);
-void func_001469C9(void)
+#pragma optimize("sy", on)
+int _func_00146934(int *stream)
 {
-  int func_001414C5(int);
-  func_001414C5(0);
+    int func_001456B2(...);
+    int func_001471E9(...);
+    int func_0014714E(...);
+    int func_001436BF(...);
+    int result = -1;
+    if (stream[3] & 0x83) {
+        result = func_001456B2(stream);
+        func_001471E9(stream);
+        if (func_0014714E(stream[4]) < 0)
+            result = -1;
+        else if (stream[7]) {
+            func_001436BF(stream[7]);
+            stream[7] = 0;
+        }
+    }
+    stream[3] = 0;
+    return result;
 }
+#pragma optimize("", on)
+
+#pragma optimize("s", on)
+int _func_00146980(unsigned int *stream)
+{
+    int func_00141473(...);
+    int func_00146934(...);
+    int result = -1;
+    if (stream[3] & 0x40) {
+        stream[3] = 0;
+    } else {
+        func_00141473(stream);
+        __try {
+            result = func_00146934(stream);
+        }
+        __finally {
+            void _func_001469C9(void);
+            _func_001469C9();
+        }
+    }
+    return result;
+}
+#pragma optimize("", on)
+extern void __imp__RtlLeaveCriticalSection(void*);
+void _func_001469C9(void) { func_001414C5(0); }
 
 void _func_001469D1(unsigned int n) {
     extern int _D_001E2720;
@@ -494,6 +532,34 @@ int _func_00146E4B(int fh, char *buf, unsigned int cnt)
     return 0;
 }
 
+#pragma optimize("s", on)
+int _func_00147022(int fh, char *buf, unsigned int cnt)
+{
+    int _func_001467F1(...);
+    int _func_00146891(...);
+    int r;
+    if ((unsigned int)fh < _D_0037C2E0 && (OSFILE_00146E4B(fh) & 1)) {
+        _func_001467F1(fh);
+        __try {
+            if (OSFILE_00146E4B(fh) & 1) {
+                r = _func_00146E4B(fh, buf, cnt);
+            } else {
+                *(int *)func_001460D6() = 9;
+                *(int *)func_001460DF() = 0;
+                r = -1;
+            }
+        }
+        __finally {
+            _func_00146891(fh);
+        }
+        return r;
+    }
+    *(int *)func_001460D6() = 9;
+    *(int *)func_001460DF() = 0;
+    return -1;
+}
+#pragma optimize("", on)
+
 #pragma optimize("", on)
 int _func_001460D6(...);
 int _func_001460DF(...);
@@ -545,18 +611,16 @@ void __stdcall func_0014731A(unsigned short* text, char* out, int unused)
  typedef long long (__stdcall *LL4)(int,int,int,int);
  long long v=0;
  volatile int *parts=(volatile int*)&v;
- unsigned short c=*text;
- if(!c) goto output;
- do {
+ unsigned int c=*(volatile unsigned short*)text;
+ if(c) do {
   long long prod=((LL4)func_0013EEB0)(parts[0],parts[1],(int)&D_00010000,0);
-  prod+=(int)c;
+  prod+=(int)(unsigned short)c;
   int *sum=(int*)&prod;
   long long next=((LL4)func_00148B50)(sum[0],sum[1],-59,(int)&D_0000FFFF);
   ++text;
   c=*text;
   v=next;
  }while((unsigned short)c);
- output:
  for(int i=11;i>=0;--i) out[i]=(char)func_00147306((int)(v>>((11-i)*4))&15);
  out[12]=0;
 }
