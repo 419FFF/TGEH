@@ -1,6 +1,7 @@
 /* 2 functions from 0x000DDB30 to 0x000DEA15, found by Ghidra. */
 #include "common.h"
 #include <xmmintrin.h>
+#include <string.h>
 
 extern void _func_00136450(void);
 extern void func_000F86E0(unsigned int);
@@ -16,6 +17,7 @@ void _func_000DDB30(void) {
     func_0011BE30(); func_0011BE30(); func_0011BE30();
 }
 
+#pragma optimize("ty", on)
 void func_000DE4F0(int *param_1)
 {
   extern undefined4 D_0031EA8C;
@@ -38,10 +40,10 @@ void func_000DE4F0(int *param_1)
   int func_000DCA80(...);
   int func_001105E0(...);
   int func_000D5250(...);
-  int func_000DD770(...);
+  int func_000DD770(void*,int*);
   int func_000DCB30(...);
   int func_0012E590(...);
-  int func_000DC740(...);
+  char func_000DC740(int,void*,float*,int,void*);
   int func_000DCAE0(...);
   int func_00091F00(...);
   float func_0012E940(...);
@@ -73,8 +75,9 @@ void func_000DE4F0(int *param_1)
   extern undefined4 D_0031EA68;
   extern undefined4 D_0031EA6C;
   extern undefined4 D_0031EA70;
+  __m128 aligned = _mm_setzero_ps();
   float *pfVar1;
-  float fVar2;
+  double fVar2;
   int iVar3;
   char cVar4;
   undefined4 uVar5;
@@ -84,12 +87,11 @@ void func_000DE4F0(int *param_1)
   float local_b4;
   int local_b0;
   int local_ac;
-  float local_a8 [2];
-  float local_a0;
+  float local_a8[3];
   undefined4 local_9c;
   undefined4 local_98;
   undefined4 local_94;
-  char local_90 [48];
+  __m128 local_90[3];
   float local_60 [2];
   float local_58;
   char local_50 [64];
@@ -99,9 +101,9 @@ void func_000DE4F0(int *param_1)
   
   if (D_0031EA8C != 0) {
     iVar3 = param_1[0xbd];
-    D_0031FC68 = ((D_0031EA74 - D_0031FC64) * D_001D4C68 + D_0031FC68) * D_001D29D8;
-    D_0031FC64 = D_0031FC68 * D_001E461C + D_0031FC64;
-    lVar6 = (float)func_00131610(D_0031FC64 - D_0031EA74,1200.0f);
+    D_0031FC68 = (((double)D_0031EA74 - D_0031FC64) * D_001D4C68 + D_0031FC68) * D_001D29D8;
+    D_0031FC64 = (double)D_0031FC68 * D_001E461C + D_0031FC64;
+    lVar6 = (float)func_00131610((double)D_0031FC64 - D_0031EA74,1200.0f);
     lVar6 = lVar6 * (float)D_001D38B8;
     lVar7 = (float)D_001D411C;
     *(float*)&param_1[0xbd] = (float)lVar6;
@@ -137,13 +139,13 @@ void func_000DE4F0(int *param_1)
     }
     func_0012EA60(local_a8);
     func_0012ECA0(local_a8,0x40a00000);
-    local_60[0] = local_60[0] + local_a8[0];
-    local_58 = local_58 + local_a0;
+    local_60[0] = (double)local_60[0] + local_a8[0];
+    local_58 = (double)local_58 + local_a8[2];
     func_0012EA60(local_a8);
     func_0012ECA0(local_a8,0x40a00000);
-    *pfVar1 = *pfVar1 * D_001D27EC;
-    pfVar1[1] = ((float)pfVar1[1] * D_001D27B8);
-    pfVar1[2] = ((float)pfVar1[2] * D_001D27EC);
+    *pfVar1 = (double)*pfVar1 * D_001D27EC;
+    pfVar1[1] = ((double)(float)pfVar1[1] * D_001D27B8);
+    pfVar1[2] = ((double)(float)pfVar1[2] * D_001D27EC);
     func_0012E590(pfVar1,local_a8);
   }
   func_000DC610(param_1,local_90);
@@ -153,7 +155,7 @@ void func_000DE4F0(int *param_1)
       D_0031FCA0 = *(float*)&param_1[0x12];
       D_0031FC9C = *(float*)&param_1[0x11];
       D_0031FC9C -= *(float *)(*param_1 + 0xf8);
-      func_0012ED20(&local_9c,pfVar1,-1.0f);
+      func_0012ED20((void*)&local_9c,pfVar1,-1.0f);
       iVar3 = *param_1;
       local_b8 = 0.0;
       if (iVar3 == D_0031EC00) {
@@ -175,7 +177,7 @@ void func_000DE4F0(int *param_1)
         local_b8 = local_b8 + local_b8;
         D_0031FC98 = local_b8 + D_0031FC98;
         func_000DC9E0();
-        D_0031FCA0 = local_b8 + D_0031FCA0;
+        D_0031FCA0 = (double)local_b8 + D_0031FCA0;
         func_000DC9E0();
         D_0031FC98 = D_0031FC98 - local_b8;
         func_000DC9E0();
@@ -216,4 +218,3 @@ LAB_00002e12:
   D_0031EA70 = local_ac;
   return;
 }
-
