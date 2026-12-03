@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 #include <xmmintrin.h>
+struct V3 { float x, y, z; };
+struct V4 { float x, y, z, w; };
 
 void func_0008F780(void)
 {
@@ -107,11 +109,12 @@ void func_0008FBD0(void)
 
 void func_0008FBF0(void) { extern int D_00304144; extern char D_00302E20; extern float D_001D27B8; int func_0008F9E0(...); int count=D_00304144; char *p=&D_00302E20; int i=0; if(count){ if(count>0){ do { float x=*(float*)(p+0x14)-*(float*)(p+0xc); *(float*)(p+0x14)=x; if(x<D_001D27B8){ D_00304144=--count; p-=0x70; for(int j=0;j<0x1c;j++) ((int*)p)[j]=((int*)(p+0x70))[j]; i--; } i++; p+=0x70; } while(i<count); } } func_0008F9E0(); }
 
+#pragma optimize("y", on)
 void func_0008FC60(void)
 {
   extern int D_00304144;
   extern char D_00303C28;
-  extern char D_00302E80[];
+  extern unsigned char D_00302E80[];
   extern float D_00332738, D_0033273C, D_00332740;
   int func_0012F120(...);
   int func_001364D0(...);
@@ -124,10 +127,11 @@ void func_0008FC60(void)
   int func_00137A60(...);
   int func_00137A90(...);
   int func_00137AB0(...);
-  char *p;
+  __m128 dummy = _mm_setzero_ps();
+  unsigned char *p;
   float a, b, c, e, f;
   int uVar6, n;
-  char cVar4, last;
+  unsigned char cVar4, last;
   int c1, c2, c3, c4;
   float v0[3], v1[3], v2[3], v3[3];
   char mtx[76];
@@ -145,7 +149,6 @@ void func_0008FC60(void)
       do {
         cVar4 = *p;
         if (last != cVar4) {
-          last = cVar4;
           switch (cVar4) {
           case 0: c3 = 0; c2 = 0; c1 = 0x3f000000; c4 = 0x3f000000; break;
           case 1: c2 = 0; c4 = 0x3f000000; goto L;
@@ -154,6 +157,7 @@ void func_0008FC60(void)
           L: c3 = 0x3f000000; c1 = 0x3f800000;
           }
         }
+        last = cVar4;
         a = *(float *)(p - 0x4c) * *(float *)(p - 0x4c);
         b = *(float *)(p - 0x50) - a * *(float *)(p - 0x50);
         uVar6 = func_00137870(a * *(float *)(p - 0x60), a * *(float *)(p - 0x5c), a * *(float *)(p - 0x58), 0x3f800000);
@@ -196,7 +200,7 @@ void func_0008FC60(void)
     func_00138440(1);
   }
 }
-
+#pragma optimize("y", off)
 void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6)
 {
   extern int D_00304144;
