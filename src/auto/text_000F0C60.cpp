@@ -227,3 +227,4 @@ void func_000F0C60(void)
   func_00120F70(1.0f);
   func_00120E00(D_00313A74);
 }
+#pragma optimize("y", off)
