@@ -63,6 +63,136 @@ void func_00125D20(int p,char *name,int arg) {
  *(int*)(s+0x40)=arg; *(int*)(p+0x50)=n+1;
 }
 
+void func_00125D90(int p)
+{
+ int func_00116FB0(...); extern int D_0033153C;
+ int iVar1; int *piVar2; int iVar3;
+ iVar3=*(int*)(p+0x48);
+ while(0<iVar3) { func_00125D90(**(int**)(p+0x4c)); iVar3=*(int*)(p+0x48); }
+ func_00116FB0(*(int*)(p+0x4c));
+ iVar3=0;
+ if(0<*(int*)(p+0x50)) do { func_00116FB0(*(int*)(*(int*)(p+0x54)+iVar3*4)); iVar3++; } while(iVar3<*(int*)(p+0x50));
+ func_00116FB0(*(int*)(p+0x54));
+ iVar3=*(int*)(p+0x58); iVar1=0;
+ if(0<*(int*)(iVar3+0x48)) { piVar2=*(int**)(iVar3+0x4c); do { iVar1++; if(*piVar2==p) { if(iVar1<*(int*)(iVar3+0x48)) do { *(int*)(*(int*)(iVar3+0x4c)+iVar1*4-4)=*(int*)(*(int*)(iVar3+0x4c)+iVar1*4); iVar1++; } while(iVar1<*(int*)(iVar3+0x48)); *(int*)(iVar3+0x48)=*(int*)(iVar3+0x48)-1; break; } piVar2++; } while(iVar1<*(int*)(iVar3+0x48)); }
+ func_00116FB0(p);
+ if(*(int*)(D_0033153C+0x48)==0) { func_00116FB0(*(int*)(D_0033153C+0x4c)); func_00116FB0(D_0033153C); D_0033153C=0; }
+}
+
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(strlen)
+void func_00125E80(char *path, int root)
+{
+    extern int D_0033153C;
+    int func_00131C80(...), func_00131FD0(...), func_00131D60(...), func_00131D10(...);
+    int func_00125CA0(...), func_00125CE0(...);
+    volatile int len;
+    int *cur, node, file;
+    struct { char line[2048]; int stack[100]; char *args[512]; } s;
+    int i, paren, entry, n, l;
+    char *p, *q;
+    char c, c2;
+#define line s.line
+#define stack s.stack
+#define args s.args
+
+    file = func_00131C80(path, 0);
+    node = D_0033153C;
+    stack[0] = root;
+    if ((char)func_00131FD0(file) == 0) {
+        cur = &stack[1];
+        do {
+            i = 0;
+            paren = -1;
+            while ((char)func_00131FD0(file) == 0) {
+                func_00131D60(file, &line[i], 1);
+                c = line[i];
+                if (c == '(' && paren == -1)
+                    paren = i;
+                if (c == '\r') {
+                    line[i] = 0;
+                    break;
+                }
+                if (c != '\n' && (c != '\t' || paren != -1) && (c != ' ' || paren != -1))
+                    i++;
+                line[i] = 0;
+            }
+            l = strlen(line);
+            len = l;
+            if (l == 0 || line[0] == '{')
+                continue;
+            if (line[0] == '}') {
+                if (*(int *)(node + 0x44) != 0)
+                    (*(void (**)(int))(node + 0x44))(cur[-1]);
+                node = *(int *)(node + 0x58);
+                cur--;
+            } else if (line[0] == '/' && line[1] == '/') {
+            } else if (paren >= 0) {
+                line[paren] = 0;
+                entry = func_00125CE0(node, line);
+                if (entry != 0) {
+                    p = &line[paren + 1];
+                    line[paren + strlen(p)] = 0;
+                    n = 0;
+                    for (;;) {
+                        c2 = *p;
+                        while (c2 == ' ') {
+                            q = p + 1;
+                            p++;
+                            c2 = *q;
+                        }
+                        c = *p;
+                        if (c == '{') {
+                            c2 = p[1];
+                            p++;
+                            args[n++] = p;
+                            for (; c2 != 0 && *p != '}'; p++)
+                                c2 = p[1];
+                            *p = 0;
+                            c2 = p[1];
+                            while (p++, c2 == ' ')
+                                c2 = p[1];
+                            if (*p == ')' || *p == 0)
+                                goto done;
+                            p++;
+                        } else {
+                            args[n++] = p;
+                            q = p;
+                            while (c != ',') {
+                                if (c == ')')
+                                    goto term;
+                                if (c == 0)
+                                    break;
+                                if (c != ' ')
+                                    q = p;
+                                c = p[1];
+                                p++;
+                            }
+                            if (*p == ')' || *p == 0)
+                                goto term;
+                            q[1] = 0;
+                            p++;
+                        }
+                    }
+term:
+                    q[1] = 0;
+done:
+                    args[n] = 0;
+                    if (*(int *)(entry + 0x40) != 0)
+                        (*(void (**)(int, char **))(entry + 0x40))(cur[-1], args);
+                }
+            } else {
+                node = func_00125CA0(node, line);
+                if (*(int *)(node + 0x40) != 0)
+                    *cur = (*(int (**)(int))(node + 0x40))(cur[-1]);
+                else
+                    *cur = 0;
+                cur++;
+            }
+        } while ((char)func_00131FD0(file) == 0);
+    }
+    func_00131D10(file);
+}
 undefined4 * func_00126120(undefined4 param_1)
 {
   int func_00117100(...);
@@ -129,3 +259,4 @@ void func_00126320(void) {
     D_00331540 = 0;
     D_00331544 = 0;
 }
+struct Mat16 { float f[16]; };
