@@ -457,7 +457,7 @@ unsigned char _func_000FB2D0(unsigned int a)
 
 unsigned char _func_000FB300(int a, int *p) { int func_0005D3F0(...); func_0005D3F0(p[1]); return 1; }
 
-undefined4 func_000FB320(undefined4 param_1, int param_2)
+unsigned char func_000FB320(undefined4 param_1, int param_2)
 {
   int func_0005D400(...);
   func_0005D400(*(undefined4 *)(param_2 + 4),*(undefined4 *)(param_2 + 0xc));
