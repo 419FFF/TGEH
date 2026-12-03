@@ -61,7 +61,9 @@ int func_0013F32C(char *p,int n,int arg,int out) {
 
 unsigned long long __stdcall func_0013F3A0(unsigned int a,int b,unsigned int c,int d) { unsigned long long x=((unsigned long long)(unsigned int)b<<32)|a; unsigned long long y=((unsigned long long)(unsigned int)d<<32)|c; return x/y; }
 
+#pragma optimize("s", on)
 int func_0013F47C(short *p) { short *start=p; short c; do { c=*p; p++; } while(c); return (((int)p-(int)start)>>1)-1; }
+#pragma optimize("", on)
 
 short *func_0013F492(short *dst,short *src,int n) { short *out=dst; int left=n; if(left) { do { short c=*src++; *out++=c; if(c==0) break; left--; } while(left); if(left && --left) { while(left) { *out++=0; *out++=0; left-=2; } } } return dst; }
 
@@ -161,7 +163,13 @@ void __fastcall func_0013FD91(char *self,int edx,unsigned int value,unsigned int
 
 int _func_0013FDCF(int value,char *out,int base) { extern void __fastcall func_0013FD91(char*,int,unsigned int,int); int neg=0; if(base==10 && value<0) { neg=1; base=10; } func_0013FD91(out,neg,(unsigned int)value,base); return (int)out; }
 
-unsigned int _func_0013FA6B(unsigned int a, unsigned long b) { volatile unsigned short *v=(volatile unsigned short*)((char*)&b+2); unsigned short x=*v; return (x & 0x7ff0) != 0x7ff0; }
+unsigned int _func_0013FA6B(unsigned int a, unsigned long long b)
+{
+  volatile unsigned short *v = (volatile unsigned short *) (((char *) (&b)) + 2);
+  unsigned short x = *v;
+  long long new_var;
+  return 0x7ff0 != (new_var = x & 0x7ff0);
+}
 
 int _func_0013FA80(int a, unsigned long long b) { return 1; }
 
