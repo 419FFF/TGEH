@@ -20,13 +20,6 @@ static __inline void WorldPos_B81B0(float *v, char *e)
   func_0012F610(v, e + 0x10);
   func_0012E590(v, e + 0x40);
 }
-void func_0012F120(float *);
-void func_0012FCF0(float *, float);
-static __inline void RotY_B81B0(float *m, float a)
-{
-  func_0012F120(m);
-  func_0012FCF0(m, a);
-}
 struct Ent_B81B0 { char pad0[0x10]; char m10[0x30]; char m40[0x40]; char m80[0x50]; char mD0[0x64]; float angle; char rest[0x28]; };
 static __inline void Tick_B81B0(float *p, float d)
 {
