@@ -2,8 +2,56 @@
 #include "common.h"
 #include "ghidra.h"
 
-void func_00083CE0(void) { extern unsigned int D_002EAF80, D_001E4774; D_002EAF80=(unsigned int)0L; D_001E4774=(unsigned int)0L; }
+void _func_00083B30(int *self)
+{
+    extern float _D_001D4274, _D_001D27F4, _D_001D29E0, _D_001D290C, _D_001D2808, _D_001D2A14, _D_001D27B8, _D_001D6740, _D_001D6008;
+    extern int _D_00307DF8;
+    float _func_00131220(...);
+    int _func_001100A0(...), _func_00083820(...);
+    struct Tbl { int p0, p1, p2, p3; unsigned int n10; float *v14; unsigned int n18; float *v1c; };
+    int mat[2];
+    float k;
+    int obj;
+    unsigned int i;
+    float f;
+    double t;
 
+    t = (double)_func_00131220(self[2]) * (double)_D_001D4274;
+    k = (float)t;
+    if (t <= (double)_D_001D27F4) {
+        if (k < _D_001D29E0) return;
+    } else {
+        k = 1.5f;
+    }
+    _func_001100A0(*(int *)(self[1] + 0x2c), mat);
+    obj = *(int *)(_func_00083820(**(int **)(*(int *)(_D_00307DF8 + 0x2c) + 0x2c), mat[0] + 0x30) + 4);
+#define T (*(Tbl **)(*(int *)(obj + 0x50) + 0x2c))
+    for (i = 0; i < T->n18; i++) {
+        f = ((float)i + _D_001D27F4) * _D_001D2808 * k * _D_001D2A14;
+        ((float *)((char *)T->v1c + i * 8))[0] = f;
+        ((float *)((char *)T->v1c + i * 8))[0] = f;
+    }
+    for (i = 0; i < T->n10; i++) {
+        f = (float)i / (float)T->n10 * _D_001D27B8 + _D_001D6740;
+        ((float *)((char *)T->v14 + i * 16))[0] = f;
+        ((float *)((char *)T->v14 + i * 16))[1] = f;
+        ((float *)((char *)T->v14 + i * 16))[2] = f;
+        ((float *)((char *)T->v14 + i * 16))[0] = ((float *)((char *)T->v14 + i * 16))[0] * _D_001D6008;
+        ((float *)((char *)T->v14 + i * 16))[1] = ((float *)((char *)T->v14 + i * 16))[1] * _D_001D6008;
+        ((float *)((char *)T->v14 + i * 16))[2] = ((float *)((char *)T->v14 + i * 16))[2] * _D_001D6008;
+    }
+#undef T
+}
+
+#pragma optimize("s", on)
+void func_00083CE0(void) {
+    extern void func_00083930(float);
+    extern void (*D_002EAF80)(float);
+    extern void (*D_001E4774)(int *);
+    D_002EAF80 = func_00083930;
+    D_001E4774 = _func_00083B30;
+}
+#pragma optimize("", on)
 void func_00083D00(int param_1, int param_2)
 {
   int func_00116A90(...);
@@ -53,6 +101,74 @@ void func_00083DD0(void) {
     extern int D_001D68D8;
     int func_0011D0E0(...);
     func_0011D0E0((int)&D_001D68D8);
+}
+
+int func_00083DE0(int param_1, int param_2)
+{
+  struct V { int w[9]; };
+  extern int D_002FC150;
+  extern int D_002FBBD8[];
+  extern char D_001D68E4;
+  int func_0010F750(...);
+  int func_00084750(...);
+  int func_0011F890(...);
+  int func_0012F120(...);
+  int func_0012FE20(...);
+  int func_001105E0(...);
+  int iVar1;
+  int iVar2;
+  __declspec(align(16)) float m[16];
+
+  iVar1 = func_0010F750(param_1, D_002FC150, 0xf0);
+  iVar2 = func_00084750(*(int *)(param_2 + 0xc));
+  *(int *)(iVar1 + 0xe0) = iVar2;
+  if (iVar2 != -1) {
+    D_002FBBD8[iVar2 * 5] = iVar1;
+    D_002FBBD8[*(int *)(iVar1 + 0xe0) * 5 + 1]++;
+    iVar2 = *(int *)(iVar1 + 0xe0);
+    if (D_002FBBD8[iVar2 * 5 + 1] == 1) {
+      {
+        V a = {0};
+        if (iVar2 != 4 && iVar2 != 0x18) {
+          a.w[0] = 1;
+          a.w[5] = 0;
+          a.w[6] = 0x3f800000;
+          a.w[7] = 0;
+          a.w[8] = 0;
+          a.w[1] = 0x3f800000;
+          a.w[2] = 0x3f800000;
+          a.w[3] = 0x3f800000;
+          D_002FBBD8[*(int *)(iVar1 + 0xe0) * 5 + 2] = func_0011F890(&D_001D68E4, &a);
+          func_0012F120(m);
+          func_0012FE20(m, 0x402fedd6, 0xbf490fd0, 0);
+          func_001105E0(D_002FBBD8[*(int *)(iVar1 + 0xe0) * 5 + 2], m, 0);
+          V b = {0};
+          b.w[5] = 0;
+          b.w[7] = 0;
+          b.w[8] = 0;
+          b.w[0] = 0;
+          b.w[6] = 0x3f800000;
+          b.w[1] = 0x3e99999a;
+          b.w[2] = 0x3e99999a;
+          b.w[3] = 0x3ecccccd;
+          D_002FBBD8[*(int *)(iVar1 + 0xe0) * 5 + 3] = func_0011F890(&D_001D68E4, &b);
+        }
+      }
+      {
+        V c = {0};
+        c.w[5] = 0;
+        c.w[7] = 0;
+        c.w[8] = 0;
+        c.w[0] = 0;
+        c.w[6] = 0;
+        c.w[1] = 0;
+        c.w[2] = 0;
+        c.w[3] = 0;
+        D_002FBBD8[*(int *)(iVar1 + 0xe0) * 5 + 4] = func_0011F890(&D_001D68E4, &c);
+      }
+    }
+  }
+  return iVar1;
 }
 
 void func_00083FF0(int p) {
