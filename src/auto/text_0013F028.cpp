@@ -24,11 +24,10 @@ int func_0013F0D2(void) {
 }
 
 extern int _D_002E8BE0;
-void __stdcall func_0013F0F5(int arg) {
+void __stdcall func_0013F0F5(int value) {
     extern int _D_002E8BE0;
-    extern void func_00143876(void);
-    func_00143876();
-    if (arg) _D_002E8BE0 = arg;
+    extern void __stdcall func_0013F0FE(int *);
+    func_0013F0FE(&_D_002E8BE0);
 }
 
 void __stdcall func_0013F0FE(int value) {
@@ -133,12 +132,13 @@ int _func_0013F980(void) { return 0; }
 void _func_00142C28(...); void _func_0013F9BD(void); void _func_0013F9A0(void) { volatile double v; _func_00142C28(v); _func_0013F9BD(); }
 
 extern __declspec(noreturn) void __fastcall func_00142BE5(void*, float*);
-__declspec(noreturn) void __fastcall _func_0013F9B4(void* self, float a0) { func_00142BE5(self, &a0); }
+void __fastcall _func_0013F9B4(void* self, float a0) { extern void __fastcall func_00142BE5(void*, float*); func_00142BE5(self, &a0); __assume(0); }
 
 void _func_0013F9BD(void) { }
 
-int func_0013FC97(int param_1) { int func_0013FC5F(...); return func_0013FC5F(param_1); }
-
+#pragma optimize("s", on)
+int _func_0013FC97(int a) { extern int _func_0013FC5F(int); return (_func_0013FC5F(a) != 0) - 1; }
+#pragma optimize("", on)
 int func_0013FCA9(int param_1) { extern int D_002E8EE0; int func_0014167E(int,int); extern unsigned short *D_002E8ED8; if (D_002E8EE0 > 1) return func_0014167E(param_1,0x103); return D_002E8ED8[param_1] & 0x103; }
 
 int func_0013FCD7(int param_1) { extern int D_002E8EE0; int func_0014167E(int,int); extern unsigned char *D_002E8ED8; if (D_002E8EE0 > 1) return func_0014167E(param_1,4); return D_002E8ED8[param_1*2] & 4; }
