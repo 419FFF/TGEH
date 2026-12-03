@@ -307,6 +307,7 @@ extern int func_0014506B(unsigned int, unsigned int);
 #pragma optimize("sy", on)
 int func_0014509D(unsigned int a, unsigned int b) { return func_0014506B(a, b & 0xfff7ffff); }
 #pragma optimize("", on)
+#pragma optimize("s", on)
 int _func_00145125(int index, int arg1, int arg2)
 {
  int _func_001467F1(...); int _func_001450B3(...); int *_func_001460D6(...); int *_func_001460DF(...); int _func_00146891(...);
@@ -339,7 +340,7 @@ int _func_00146348(int, int, void *);
 int _func_00146891(int);
 void _func_001451AC(void) {
   int __cdecl _func_00146891(int);
-  _func_00146891(1);
+  _func_00146891(-1);
 }
 
 void _func_001451B4(void) { int *_func_001460D6(...); int *_func_001460DF(...); int _func_0013EF1F(...); int _func_001439FB(...); extern int D_0037C300,D_0037C2E0; *_func_001460D6()=9; *_func_001460DF()=0; _func_0013EF1F(); int x=_func_001439FB(0x500); if(x) return; D_0037C300=x; D_0037C2E0=0x20; }
