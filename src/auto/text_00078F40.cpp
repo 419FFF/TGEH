@@ -61,11 +61,9 @@ void func_00078FA0(int *param_1, undefined4 param_2)
   return;
 }
 
-#pragma optimize("y", on)
-#pragma optimize("g", off)
-void func_000790E0(int a0)
+void func_000790E0(int a0, ...)
 {
-  int func_0011DEF0(...);
+  extern void func_0011DEF0(...);
   func_0011DEF0(a0);
 }
 #pragma optimize("", on)
