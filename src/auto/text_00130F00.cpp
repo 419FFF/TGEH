@@ -41,36 +41,38 @@ void func_00130F00(float *out, float *m)
   out[2] = q[2];
 }
 
+#pragma optimize("t", on)
 void func_00131060(float *p1, float *p2, float *out)
 {
     float func_0012EA60(...); float func_00131210(...); float func_00131260(...); int func_00130DD0(...);
     extern float D_001D27B8, D_001D27B0, D_001D5230;
-    float d[3], c[3], b[3], a[3];
+    float d[3], c[3];
+    V3_00131060 b, a;
     float ang, dot;
-    b[0] = p2[0]; b[1] = p2[1]; b[2] = p2[2];
-    a[0] = p1[0]; a[1] = p1[1]; a[2] = p1[2];
-    func_0012EA60(b);
-    func_0012EA60(a);
-    c[0] = (float)((double)a[1] * b[2] - (double)a[2] * b[1]);
-    c[1] = (float)((double)a[2] * b[0] - (double)b[2] * a[0]);
-    c[2] = (float)((double)b[1] * a[0] - (double)a[1] * b[0]);
-    if ((double)c[0] == D_001D27B8 && (double)c[1] == D_001D27B8 && (double)c[2] == D_001D27B8) {
+    b = *(V3_00131060*)p2;
+    a = *(V3_00131060*)p1;
+    func_0012EA60(&b);
+    func_0012EA60(&a);
+    c[0] = (float)((double)a.y * b.z - (double)a.z * b.y);
+    c[1] = (float)((double)a.z * b.x - (double)b.z * a.x);
+    c[2] = (float)((double)b.y * a.x - (double)a.y * b.x);
+    if (D_001D27B8 == (double)c[0] && D_001D27B8 == (double)c[1] && D_001D27B8 == (double)c[2]) {
         out[0] = 0; out[1] = 0; out[3] = 0; out[2] = 0;
         return;
     }
     func_0012EA60(c);
-    dot = (float)((double)a[0] * b[0] + (double)a[1] * b[1] + (double)a[2] * b[2]);
+    dot = (float)((double)a.x * b.x + (double)a.y * b.y + (double)a.z * b.z);
     if ((double)func_00131210(dot) > D_001D27B0) {
         out[0] = 0; out[1] = 0; out[3] = 0; out[2] = 0;
         return;
     }
     ang = func_00131260(dot);
-    func_00130DD0(d, b, c, ang);
-    if ((double)a[0] * d[0] + (double)d[1] * a[1] + (double)d[2] * a[2] < D_001D5230)
+    func_00130DD0(d, &b, c, ang);
+    if ((double)a.x * d[0] + (double)d[1] * a.y + (double)d[2] * a.z < D_001D5230)
         ang = -ang;
     out[0] = c[0]; out[3] = ang; out[1] = c[1]; out[2] = c[2];
 }
-
+#pragma optimize("", on)
 float func_00131210(volatile float param_1) {
     param_1 = (float)fabs((double)param_1);
     return param_1;
@@ -112,9 +114,10 @@ float func_00131260(float a0) {
 #pragma intrinsic(cos)
 extern void sincos(double, double *, double *);
 void func_00131270(float x, float *s, float *c) {
-    float a = (float)sin((double)x);
-    *s = a;
-    *c = (float)cos((double)x);
+    double sn = sin(x);
+    double cs = cos(x);
+    *c = (float)cs;
+    *s = (float)sn;
 }
 
 float func_00131290(float param_1, float param_2, float param_3) {
@@ -176,8 +179,13 @@ int func_00131460(float x) {
 }
 
 extern void _D_0014001C(float, float);
-float func_001314B0(float a,float b) { extern float D_0014001C(float,float); return D_0014001C(a,b); }
-
+extern "C" double __cdecl atan2(double, double);
+#pragma intrinsic(atan2)
+extern "C" double __cdecl fmod(double, double);
+float func_001314B0(float a, float b) {
+    float r = (float)fmod(a, b);
+    return r;
+}
 void func_001314C0(void) { }
 
 float func_00131550(float x) { return 0.0f; }
