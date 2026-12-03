@@ -271,8 +271,6 @@ int __stdcall func_0010C0F3(int hFile, int p2, unsigned int *p3, int p4) {
     func_0010ECE0(hdr, tmp, 0x14, p4);
     return 1;
 }
-typedef long (__stdcall *NtReadFn)(void*, void*, void*, void*, void*, void*, unsigned long, void*);
-extern NtReadFn __imp__NtReadFile;
 extern void __stdcall func_0010AAD1(long);
 extern void __stdcall func_0010AAA3(long);
 extern int __stdcall func_0010C0F3(int, int, int *, int *);
