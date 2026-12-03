@@ -205,7 +205,7 @@ unsigned char __stdcall func_0010AA16(char *dst,char *src,int n){extern int D_00
 
 int _func_0010AA7B(void){extern int D_003252D4;int fs;int *tls=*(int**)((char*)&fs+4);return *(int*)(tls[D_003252D4]+8);}
 
-void __stdcall func_0010AAA3(int value) { extern int D_003252D4; int fs; int *tls=*(int**)((char*)&fs+4); *(int*)(tls[D_003252D4]+8)=value; }
+__declspec(noinline) void __stdcall func_0010AAA3(int value) { extern int D_003252D4; int fs; int *tls=*(int**)((char*)&fs+4); *(int*)(tls[D_003252D4]+8)=value; }
 
 extern "C" __declspec(dllimport) int __stdcall RtlNtStatusToDosError(int);
 extern "C" __declspec(dllimport) void __stdcall RtlInitAnsiString(void*, const char*);
