@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include "xmmintrin.h"
+#include "string.h"
 
 extern float D_001D27B8, D_001D2868, D_001D286C, D_001D8F48;
 #pragma optimize("", on)
@@ -24,6 +25,10 @@ static __inline void Tick_B81B0(float *p, float d)
 {
   if ((*p = *p - d) < D_001D27B8)
     *p = 0.0f;
+}
+static __inline int FEq_B81B0(float a, float b)
+{
+  return a == b;
 }
 struct Slot_B81B0 {
   int unk0;
@@ -115,7 +120,7 @@ void func_000B81B0(void)
           *(int *)&mat[13] = *(int *)&pos[1];
           *(int *)&mat[14] = *(int *)&pos[2];
           func_001105E0(*(int *)(obj + 0x2c), mat, 0);
-          if ((long double)D_001D27B8 == (long double)*(float *)&D_0031405C)
+          if ((double)*(float *)&D_0031405C == (double)D_001D27B8)
             func_000F9C00(obj, &D_001D8FA4);
           reset = 0;
           if ((*(float *)&D_0031405C = (float)(D_001E461C + *(float *)&D_0031405C)) > D_001D2808) {
@@ -140,7 +145,7 @@ void func_000B81B0(void)
       }
     }
   }
-  if (reset && (long double)*(float *)&D_0031405C != (long double)D_001D27B8) {
+  if (reset && (double)*(float *)&D_0031405C != (double)D_001D27B8) {
     obj = func_0009C590(&D_001D8F64);
     func_000F9C00(obj, &D_001D8F58);
     D_0031405C = 0;
