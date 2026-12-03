@@ -26,10 +26,6 @@ static __inline void Tick_B81B0(float *p, float d)
   if ((*p = *p - d) < D_001D27B8)
     *p = 0.0f;
 }
-static __inline int FEq_B81B0(float a, float b)
-{
-  return a == b;
-}
 struct Slot_B81B0 {
   int unk0;
   int pad4[3];
@@ -68,9 +64,6 @@ void func_000B81B0(void)
   extern int D_0031429C, D_00314174;
   void func_00102E80(...);
   int func_001313C0(float);
-  void func_0012E6D0(float *, char *, char *);
-  void func_0012F610(float *, char *);
-  void func_0012E590(float *, char *);
   float func_00131230(float);
   float func_00131250(float);
   void func_0012F120(float *);
@@ -80,8 +73,8 @@ void func_000B81B0(void)
   void func_001031A0(int, float);
   float *p;
   int obj;
-  char *ent;
   char *base;
+  char *ent;
   float t;
   int k;
   unsigned char reset;
@@ -91,7 +84,7 @@ void func_000B81B0(void)
   float mat[16];
 
   base = (char *)D_00314240;
-  ent = base + *(int *)(base + 0x27b0) * 0x160 + 0x10;
+  ent = base + 0x10 + *(int *)(base + 0x27b0) * 0x160;
   t = (float)(*(float *)(ent + 0x134) * 0.159154937f + 0.1f);
   t = (float)(t - func_001313C0(t));
   reset = 1;
@@ -106,9 +99,7 @@ void func_000B81B0(void)
           if ((*p = (float)((D_001D8FB0 - *p) * D_001D4F8C + *p)) > D_001D27B0)
             *(int *)p = 0x3f800000;
           obj = func_0009C590(&D_001D8F64);
-          func_0012E6D0(vec, ent + 0xd0, ent + 0x80);
-          func_0012F610(vec, ent + 0x10);
-          func_0012E590(vec, ent + 0x40);
+          WorldPos_B81B0(vec, ent);
           *(int *)&pos[0] = *(int *)&vec[0];
           *(int *)&pos[1] = *(int *)&vec[1];
           *(int *)&pos[2] = *(int *)&vec[2];
