@@ -252,4 +252,4 @@ void func_00094CB0(void)
         }
     }
 }
-
+#pragma optimize("y", on)
