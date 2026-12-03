@@ -86,6 +86,7 @@ void func_000E72A0(void)
  func_00086AA0(*(int *)&D_00323B00);
 }
 
+#pragma optimize("y", off)
 void func_000E7300(void)
 {
   extern char D_00323504, D_001DC494, D_001DC484, D_001DC474, D_001DC460, D_001DC450, D_00323B10, D_00323E41, D_00323E48;
