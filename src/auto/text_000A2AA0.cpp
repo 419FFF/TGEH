@@ -115,20 +115,15 @@ void func_000A2DB0(char param_1)
 
 void func_000A2DF0(int param_1)
 {
-  extern undefined D_00312600;
-  extern undefined D_00312490;
-  extern undefined4 D_00311F74;
-  D_00312600 = param_1 != 0;
-  if (D_00312490 != '\0' || param_1 != 0) {
-    if (D_00311F74 != 1) {
-      D_00311F74 = 2;
-    }
-  }
-  else if (D_00311F74 != 0) {
-    D_00311F74 = 3;
-    return;
-  }
-  return;
+  extern unsigned char D_00312490;
+  extern unsigned char D_00312600;
+  extern unsigned int D_00311F74;
+  unsigned char old = D_00312490;
+  unsigned char value = param_1 != 0;
+  D_00312600 = value;
+  if ((old | value) == 0) {
+    if (D_00311F74 != 0) D_00311F74 = 3;
+  } else if (D_00311F74 != 1) D_00311F74 = 2;
 }
 
 void func_000A2E30(char a0) {
