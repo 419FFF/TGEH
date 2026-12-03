@@ -17,7 +17,7 @@ char func_00037190(void*);
 int func_0013F2E9(void*, void*);
 int func_00110060(int, void*);
 float func_0012E870(void*, void*);
-float func_00047510(float, float);
+float func_00047510(int, int);
 int func_0012E6D0(void*, void*, void*);
 float func_00012070(float, float);
 float func_00131210(float);
