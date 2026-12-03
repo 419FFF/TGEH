@@ -41,8 +41,9 @@ int _func_001439A8(unsigned int n){extern int _D_0037C090;extern int _func_0010C
 
 int _func_001439CF(unsigned int n,int b){extern int _func_001439A8(...),_func_001461CF(...);if(n>0xffffffe0)return 0;int r=_func_001439A8(n);if(r)return r;if(b)return 0;r=_func_001461CF(n);return r?0:0;}
 
-void _func_001439FB(unsigned int n){extern int _D_0037BCBC;extern int _func_001439CF(...);_func_001439CF(n,_D_0037BCBC);}
-
+#pragma optimize("s", on)
+void _func_001439FB(unsigned int n){extern int _D_0037BCBC;extern int _func_001439CF(unsigned int,int);_func_001439CF(n,_D_0037BCBC);}
+#pragma optimize("", on)
 unsigned int __fastcall func_00143A0D(unsigned int value) { extern int D_002E8EE0,D_002E8ED8;int func_0014167E(...);unsigned int mask;if(D_002E8EE0>1)mask=func_0014167E(value,4);else mask=*((unsigned char*)D_002E8ED8+value*2)&4;if(mask==0)value=(value&0xffffffdf)-7;return value;}
 
 unsigned int __fastcall func_00143A3F(void *unused,unsigned int **p) { int func_001461EA(...);if(--((int*)p)[1] < 0){int v=func_001461EA(p);return (unsigned int)v;}unsigned char *c=(unsigned char*)p[0];unsigned int result=*c;p[0]=(unsigned int*)(c+1);return result;}
