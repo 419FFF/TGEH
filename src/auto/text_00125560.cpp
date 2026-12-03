@@ -259,4 +259,3 @@ void func_00126320(void) {
     D_00331540 = 0;
     D_00331544 = 0;
 }
-struct Mat16 { float f[16]; };
