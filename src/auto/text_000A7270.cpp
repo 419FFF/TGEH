@@ -315,6 +315,16 @@ void func_000A7B40(void)
   D_00312D80 = 0.0f;
 }
 
+void func_000A7B60(void)
+{
+    extern char *D_00313B60;
+    extern int D_00312D84;
+    extern float D_00312D80;
+    *(int *)(D_00313B60 + 0x10c) = 0;
+    D_00312D84 = 0;
+    D_00312D80 = 0.0f;
+}
+
 void func_000A7C00(void)
 {
   int func_000688D0(...);
