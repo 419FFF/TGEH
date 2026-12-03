@@ -46,12 +46,12 @@ void _func_00116590(void *p, unsigned int value)
     _func_00115FC0(p, f);
 }
 
-void func_001165C0(int param_1)
+#pragma optimize("s", on)
+float func_001165C0(void *p)
 {
-  int func_001161D0(...);
-  func_001161D0(*(undefined4 *)(*(int *)(param_1 + 4) + 8),0);
-  return;
+    return _func_001161D0(*(void **)((char *)*(void **)((char *)p + 4) + 8), 0);
 }
+#pragma optimize("", on)
 
 void _func_001165E0(void *p)
 {
@@ -230,18 +230,119 @@ int *_func_00116960(int *pool, unsigned int size, unsigned int align, int *out)
     return found;
 }
 
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+unsigned int *func_00116A90(unsigned int param_1, unsigned int param_2, char param_3)
+{
+  int func_00116640(...);
+  int func_00116960(...);
+  extern int D_00326880, D_00326814;
+  extern unsigned char D_0032687C;
+  extern void (*D_00326888)(void);
+  int func_00116740(...);
+  int func_0013EB10(...);
+  int func_0013B1E0(...);
+  int func_0013AF50(...);
+  int func_0013AF70(...);
+  int func_00116830(...);
+  unsigned int *puVar1;
+  unsigned int *puVar4;
+  unsigned int uVar5, uVar6;
+  int iVar3, iVar7;
+
+  iVar3 = func_0013B1E0();
+  if (*(int *)(iVar3 + 0x84) >= 0 && *(int *)(iVar3 + 0x80) == 0)
+    iVar7 = *(int *)(iVar3 + 0x88 + *(int *)(iVar3 + 0x84) * 4);
+  else
+    iVar7 = D_00326880;
+  if (*(unsigned int *)(iVar7 + 0xdc) < 0x14)
+    func_00116640(iVar7);
+  func_0013AF50(D_00326814);
+  uVar5 = *(unsigned int *)(iVar7 + 4);
+  uVar6 = uVar5;
+  if (uVar6 < param_2)
+    uVar6 = param_2;
+  uVar6 = (uVar6 + 3 + param_1) & ~(uVar6 - 1);
+  if (param_2 < uVar5)
+    param_2 = uVar5;
+  puVar1 = *(unsigned int **)(iVar7 + 0xb4);
+  *(unsigned int *)(iVar7 + 0xb4) = *puVar1;
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  puVar1[2] = 0;
+  puVar1[3] = 0;
+  puVar1[4] = 0;
+  *(int *)(iVar7 + 0xdc) = *(int *)(iVar7 + 0xdc) - 1;
+  *(unsigned char *)((int)puVar1 + 0x12) = D_0032687C;
+  puVar1[3] = uVar6;
+  *(short *)(puVar1 + 4) = (short)uVar6 - (short)param_1;
+  *(unsigned char *)((int)puVar1 + 0x13) = *(unsigned char *)(iVar7 + 0xe8);
+  if (*(int *)(iVar3 + 0x80) == 0) {
+    puVar4 = (unsigned int *)func_00116830(iVar7, uVar6, param_2, puVar1);
+    if (puVar4 == 0) {
+      puVar4 = (unsigned int *)func_00116960(iVar7, uVar6, param_2, puVar1);
+      goto L_chk;
+    }
+  } else {
+    puVar4 = (unsigned int *)func_00116960(iVar7, uVar6, param_2, puVar1);
+    if (puVar4 == 0) {
+      puVar4 = (unsigned int *)func_00116830(iVar7, uVar6, param_2, puVar1);
+L_chk:
+      if (puVar4 == 0) {
+        func_0013AF70(D_00326814);
+        if (D_00326888 != 0)
+          D_00326888();
+        return 0;
+      }
+    }
+  }
+  if (puVar4[3] == 0) {
+    func_00116740(iVar7, puVar4);
+    *puVar4 = *(unsigned int *)(iVar7 + 0xb4);
+    *(unsigned int **)(iVar7 + 0xb4) = puVar4;
+    puVar4[2] = 0;
+    puVar4[3] = 0;
+    *(int *)(iVar7 + 0xdc) = *(int *)(iVar7 + 0xdc) + 1;
+  }
+  puVar4 = (unsigned int *)(puVar1[2] + *(int *)(iVar7 + 0x10));
+  if (*(int *)(iVar7 + 0xe0) != 0)
+    func_0013EB10(puVar4 + 1, *(int *)(iVar7 + 0xe0), *(unsigned int *)(iVar7 + 0xe4));
+  if (param_3 != 0) {
+    if (*(int *)(iVar7 + 0xe0) == 0) {
+      memset(puVar4 + 1, 0, param_1);
+    } else {
+      uVar5 = *(unsigned int *)(iVar7 + 0xe4);
+      if (param_1 > uVar5)
+        memset((char *)puVar4 + uVar5 + 4, 0, param_1 - uVar5);
+    }
+  }
+  *puVar4 = (unsigned int)puVar1;
+  uVar5 = *(int *)(iVar7 + 0xcc) + 1;
+  uVar6 = *(int *)(iVar7 + 0xc8) + uVar6;
+  *(unsigned int *)(iVar7 + 0xcc) = uVar5;
+  *(unsigned int *)(iVar7 + 0xc8) = uVar6;
+  if (*(unsigned int *)(iVar7 + 0xd4) < uVar5)
+    *(unsigned int *)(iVar7 + 0xd4) = uVar5;
+  if (*(unsigned int *)(iVar7 + 0xd0) < uVar6)
+    *(unsigned int *)(iVar7 + 0xd0) = uVar6;
+  func_0013AF70(D_00326814);
+  return puVar4 + 1;
+}
 void _func_00116CC0(HHeap *h, HNode *n)
 {
     extern void _func_001166D0(HHeap *, HNode *, HNode *);
     unsigned int addr;
+    unsigned int u;
     HNode *p;
     HNode *ins;
     HNode *nx;
     int i;
 
+    u = h->used;
     h->count--;
+    u -= n->size;
     p = h->tail;
-    h->used -= n->size;
+    h->used = u;
     if (p != 0) {
         do {
             if (p->addr <= n->addr) {
@@ -433,6 +534,53 @@ void _func_00117100(void) { _func_0013AF50(_D_00326814); int p=_func_0013B1E0();
 
 void _func_00117130(void) { _func_0013AF50(_D_00326814); int p=_func_0013B1E0(); volatile int *q=(volatile int *)(p+0x80); int v=*q; *q=v-1; _func_0013AF70(_D_00326814); }
 
+extern "C" void * __cdecl memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+unsigned int *func_00117160(int bytes, unsigned int align, unsigned int nodes)
+{
+ extern int D_00326880;
+ extern int D_00326790[];
+ int func_00136AF0(unsigned int*);
+ int func_00116A90(...);
+ unsigned int mask, arrayBytes, total, i, usable;
+ unsigned int *h;
+ HNode *list, *n;
+ if(D_00326880 && align<*(unsigned int*)(D_00326880+4)) align=*(unsigned int*)(D_00326880+4);
+ mask=~(align-1);
+ arrayBytes=nodes*20;
+ total=((bytes+align-1)&mask)+arrayBytes+0x4f0;
+ if(!D_00326880) h=(unsigned int*)func_00136AF0(&total);
+ else h=(unsigned int*)func_00116A90(total,1,1);
+ list=(HNode*)((char*)h+0xec);
+ h[0x19]=(unsigned int)list;
+ memset(list,0,arrayBytes);
+ unsigned int start=(((unsigned int)list+arrayBytes+0x403)&~1023)-4;
+ h[4]=start;
+ usable=((unsigned int)h-start+total)&mask;
+ h[2]=nodes;h[0x37]=nodes;h[5]=nodes;
+ h[0]=usable;
+ h[0x30]=0;h[0x31]=0;h[0x2e]=0;h[0x2f]=0;
+ h[0x33]=0;h[0x32]=0;h[0x35]=0;h[0x34]=0;
+ h[0x36]=usable;h[0x38]=0;h[0x39]=0;h[3]=1;
+ i=0;
+ if(nodes-1>0) do {
+ HNode *p=(HNode*)h[0x19]+i;
+ p->next=p+1;
+ ++i;
+ }while(i<nodes-1);
+ ((HNode*)h[0x19])[i].next=0;
+ h[0x2d]=h[0x19];
+ n=HAlloc((HHeap*)h);
+ n->addr=0;n->size=usable;n->prev=(HNode*)h[0x2f];n->next=0;
+ if(h[0x2f]) ((HNode*)h[0x2f])->next=n;
+ else h[0x2e]=(unsigned int)n;
+ h[0x2f]=(unsigned int)n;
+ h[1]=align;
+ for(i=0;i<32;++i){
+ if(!D_00326790[i]) {h[0x3a]=i;D_00326790[i]=(int)h;return h;}
+ }
+ return h;
+}
 void func_00117340(int p){extern int D_00326880; extern int D_00326790[]; void func_00116FB0(int); void func_00136B20(void); D_00326790[*(int*)(p+0xe8)]=0; if(p!=D_00326880){func_00116FB0(p);return;} func_00136B20();}
 
 void _func_00117370(int p)
