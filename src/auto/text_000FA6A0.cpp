@@ -321,9 +321,9 @@ unsigned char _func_000FAFD0(unsigned int a, int *p)
     if (!*(int *)(x + 0x84)) return 1;
     if ((*(unsigned char *)(x + 0x10) & 8) == 0) {
         if (*(unsigned char *)(x + 0x15) == 10)
-            *(unsigned char *)(x + 0x11) |= 8;
+            *(unsigned short *)(x + 0x10) |= 0x800;
         if (func_000A1F50(*(unsigned int *)(*p + 0x84)) == 0) {
-            *(unsigned char *)(*p + 0x11) &= 0xf7;
+            *(unsigned short *)(*p + 0x10) &= ~0x800;
             return 1;
         }
     }
