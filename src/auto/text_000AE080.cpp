@@ -193,14 +193,7 @@ void func_000AE3B0(int param_1, char **param_2)
   *(unsigned *)(param_1 + 0x2c) += (unsigned short)e[1];
 }
 
-int func_000AE8D0(int param_1)
-{
-  int iVar1;
-  
-  iVar1 = *(int *)(param_1 + 0x14) + 1;
-  *(int *)(param_1 + 0x14) = iVar1;
-  return iVar1 * 0x34 + -0x34 + *(int *)(param_1 + 0x18);
-}
+int func_000AE8D0(int *p) { int x = ++p[5]; return x * 0x34 + p[6] - 0x34; }
 
 void func_000AE8F0(int param_1, undefined4 *param_2)
 {
