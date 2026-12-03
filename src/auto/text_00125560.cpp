@@ -1,6 +1,7 @@
 /* 14 functions from 0x00125560 to 0x0012632D, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+struct Mat16 { float f[16]; };
 
 void func_00125B00(void) {
  extern int D_00331538,D_00331530,D_00331534; extern char D_001DC790,D_001DF6C8,D_001DF208,D_001DC8A4,D_001DF6C0;
