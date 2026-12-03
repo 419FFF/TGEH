@@ -71,7 +71,7 @@ static __inline int IsSelected(int id)
   return D_00324694 == 14 && D_003246EC == id;
 }
 
-static __inline void DrawButton(int id, unsigned short a, unsigned short b, unsigned short c, unsigned short d, int off)
+static __forceinline void DrawButton(int id, unsigned short a, unsigned short b, unsigned short c, unsigned short d, int off)
 {
   if (off)
     func_000EDBC0(RECT(a, b, c, d), 0);
