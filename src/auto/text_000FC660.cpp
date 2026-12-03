@@ -220,13 +220,14 @@ s32 _func_000FD080(s32 param_1, s32 *param_2) {
 }
 
 // _func_000FD140 - calls func_0002D030(D_00307DF8) then func_0007CED0(), returns 1
-s32 _func_000FD140(void) {
-    extern u16 D_00307DF8;
-    s32 func_0002D030(...);
-    s32 func_0007CED0(...);
-    func_0002D030(D_00307DF8);
-    func_0007CED0();
-    return 1;
+unsigned char func_000FD140(void)
+{
+  int func_0002D030(...);
+  extern undefined4 D_00307DF8;
+  int func_0007CED0(...);
+  func_0002D030(D_00307DF8);
+  func_0007CED0();
+  return 1;
 }
 
 // _func_000FD160 - calls func_0007CF70(), returns 1
