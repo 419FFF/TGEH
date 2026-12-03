@@ -10,7 +10,7 @@ extern float D_001D35A4;
 int func_00110300(int, void*, int);
 int func_00110330(int, int);
 V3* func_0009C7A0(int, void*, int);
-int func_000A22B0(void*, int, float, float, float, float);
+int func_000A22B0(void*, int, int, int, int, int);
 int func_00092240(int);
 int func_0012F7A0(void*, void*);
 char func_00037190(void*);
