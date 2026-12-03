@@ -240,6 +240,7 @@ void func_000328C0(int object, int *state)
  }
 
 #pragma optimize("", on)
+#pragma optimize("y", on)
 void __cdecl _func_00032F90(int *object, int arg1, int arg2)
 {
   extern void __cdecl _func_0012F4C0(void *, int *, int);
