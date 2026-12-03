@@ -336,6 +336,7 @@ int __stdcall func_00147C34(void *p, unsigned int n) { extern int _D_001E2860; e
 int __stdcall func_00147C99(void *p, unsigned int n) { extern int _D_001E2870; extern void _func_0013EEE4(int,int); extern void _func_0013EF1F(void); unsigned int a=(unsigned int)p,z,pg,end; _func_0013EEE4((int)&_D_001E2870,16); if(n && a) { z=a+n-1; if(z>=a) { volatile unsigned char v=*(volatile unsigned char *)a; *(volatile unsigned char *)a=v; pg=a&0xfffff000; end=z&0xfffff000; while(pg!=end){pg+=0x1000; v=*(volatile unsigned char *)pg; *(volatile unsigned char *)pg=v;} } } _func_0013EF1F(); return 1; }
 
 #pragma optimize("", on)
+#pragma optimize("y", on)
 void __stdcall func_00147D02(unsigned int a0) { extern void __stdcall _func_00147C34(int,int); _func_00147C34(1,a0); }
 #pragma optimize("y", off)
 extern int* __imp__HalBootSMCVideoMode;
@@ -348,6 +349,94 @@ int __stdcall func_00147D18(void *handle, void *unused) { char object_name[8], i
 
 int __stdcall func_00147D84(void *name) { char object_name[8], io_status[8], disposition; void *handle; int status, allocation_size=-3, attributes=0x40; char *object_name_ptr; extern void __stdcall _func_0010AAD1(int); extern int _func_00110000; __imp__RtlInitAnsiString(object_name,(const char*)name); object_name_ptr=object_name; status=__imp__NtOpenFile(&handle,0x3ff0,&allocation_size,io_status,7,&_func_00110000); if(status<0){_func_0010AAD1(status);return 0;} disposition=1; status=__imp__NtSetInformationFile(handle,io_status,&disposition,1,0xd); __imp__NtClose(handle); if(status<0)_func_0010AAD1(status); return status >= 0; }
 
+#pragma optimize("s", on)
+int __stdcall func_00147E12(unsigned int *param_1, char *param_2, int param_3)
+{
+  extern char D_001E299C[];
+  int func_0013E469(...);
+  unsigned int *hdr = param_1;
+  int tmp;
+  int zero;
+  int size;
+  int level;
+  unsigned int flag;
+  unsigned int type;
+  unsigned int word;
+  int xhdr[3];
+  char msg[0x100];
+  char pad[0x800];
+  unsigned int *pf;
+  unsigned int fmt, v;
+  int w, d;
+
+  type = *hdr & 0x70000;
+  if (type != 0x40000 && type != 0x50000)
+    return 0x80004005;
+  pf = hdr + 3;
+  fmt = *pf;
+  *(unsigned char *)&flag = (unsigned char)(fmt >> 2) & 1;
+  if (((fmt >> 4) & 0xf) == 3 && *(unsigned char *)&flag == 0)
+    *(unsigned char *)&param_1 = 1;
+  else
+    *(unsigned char *)&param_1 = 0;
+  if (hdr[4] == 0) {
+    v = *pf;
+    level = (v >> 16) & 0xf;
+    w = 1 << ((v >> 20) & 0xf);
+    tmp = 1 << ((v >> 24) & 0xf);
+    d = 1 << (*pf >> 28);
+  } else {
+    w = (hdr[4] & 0xfff) + 1;
+    tmp = ((hdr[4] >> 12) & 0xfff) + 1;
+    level = 1;
+    d = 1;
+  }
+  size = func_001647DD(w, tmp, d, level, *(unsigned char *)((char *)hdr + 0xd), 0, flag, (int)param_1, &flag, &flag);
+  tmp = func_0010BF49((int)param_2, 0x40000000, 0, 0, 2, 0, 0);
+  if (tmp == -1) {
+    func_0013E469(msg, D_001E299C, param_2, func_0010AA7B());
+    return 0x80004005;
+  }
+  xhdr[0] = 0x30525058;
+  xhdr[1] = size + 0x800;
+  xhdr[2] = 0x800;
+  func_0010BB8D(tmp, xhdr, 0xc, &param_1, 0);
+  word = *hdr;
+  if (type == 0x50000 && param_3 != 0)
+    word = (word & 0xfffcffff) | 0x40000;
+  word &= 0xffffff;
+  func_0010BB8D(tmp, &word, 4, &param_1, 0);
+  zero = 0;
+  func_0010BB8D(tmp, &zero, 4, &param_1, 0);
+  zero = 0;
+  func_0010BB8D(tmp, &zero, 4, &param_1, 0);
+  func_0010BB8D(tmp, pf, 8, &param_1, 0);
+  level = (int)(hdr[1] | 0x80000000);
+  if (type != 0x40000 && param_3 == 0) {
+    zero = 0;
+    func_0010BB8D(tmp, &zero, 4, &param_1, 0);
+    zero = -1;
+    func_0010BB8D(tmp, &zero, 4, &param_1, 0);
+    func_0010BB8D(tmp, pad, 0x7d8, &param_1, 0);
+  } else {
+    zero = -1;
+    func_0010BB8D(tmp, &zero, 4, &param_1, 0);
+    func_0010BB8D(tmp, pad, 0x7dc, &param_1, 0);
+  }
+  while (size > 0) {
+    int chunk = 0x800;
+    if (size <= 0x800)
+      chunk = size;
+    param_2 = (char *)chunk;
+    memcpy(pad, (char *)level, chunk);
+    func_0010BB8D(tmp, pad, chunk, &param_1, 0);
+    size -= chunk;
+    level += chunk;
+  }
+  func_0010B7F8(tmp);
+  return 0;
+}
+#pragma optimize("s", off)
 void __stdcall _func_001AFFC1(void*); void __fastcall _func_001480AA(void* self, void*) { _func_001AFFC1((char*)self-4); }
 
 #pragma optimize("y", on)
