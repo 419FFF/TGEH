@@ -351,14 +351,14 @@ longdouble func_0014343C(undefined4 param_1, undefined4 param_2, undefined8 para
 
 int func_001434DC(void)
 {
-  short sw;
-  sw = 0;
-  return sw;
+    extern unsigned int _statusfp(void);
+    volatile short status = (short)_statusfp();
+    return status;
 }
 extern unsigned int __cdecl _clear87(void);
 extern unsigned int __cdecl _clearfp(void);
 #pragma intrinsic(_statusfp)
-int _func_001434E7(void) { volatile signed short status=(signed short)_statusfp(); return status; }
+int _func_001434E7(void) { volatile signed short status=(signed short)_clear87(); return (int)status; }
 int func_001434F3(void)
 {
   short in_FPUControlWord;
@@ -482,7 +482,7 @@ void _func_00143691(int index) {
 
 extern void _func_0013EEE4(int,void*); extern void _func_00143691(void); extern void _func_0014370E(void); extern int _func_0010C459(int,int); extern void _func_0010C442(int,int,int); extern void _func_0013EF1F(void); extern char _D_001E2270; extern int _D_0037C090; void _func_001436BF(int arg) { _func_0013EEE4(12,&_D_001E2270); if(arg){ if(_D_0037C090==3){_func_00143691();_func_0014370E();} _func_0010C442(0,arg,_func_0010C459(0,arg)); } _func_0013EF1F(); }
 
-void _func_0014370C(void) { }
+void _func_0014370C(void) { register int x = 0; }
 
 void func_0014370E(void) {
     int func_001435DF(...);
@@ -505,5 +505,6 @@ undefined4 func_00143762(void)
   return 0;
 }
 
+#pragma optimize("s", on)
 void func_00143774(void){extern int D_0037BBB8;void __stdcall func_0010B8F6(int);func_0010B8F6(D_0037BBB8);}
-
+#pragma optimize("", on)
