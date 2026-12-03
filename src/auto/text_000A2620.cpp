@@ -32,6 +32,10 @@ int func_000A27D0(void) {
     return D_00312610;
 }
 
+void func_000A27E0(float x) { extern float D_001D314C; extern int D_00311678; extern float D_00311674; extern void func_001031A0(int, float); float y=(x + 0.0f) * D_001D314C; D_00311674=x; func_001031A0(D_00311678,y); }
+
+void func_000A2810(void) { extern int D_00311678; extern int D_00311674; extern void func_001031A0(int, int); extern void func_00103990(int, int); D_00311674=0; func_001031A0(D_00311678,0); func_00103990(D_00311678,1); }
+
 void func_000A2840(void) {
     extern int D_00311678;
     int func_00102E80(...);
