@@ -55,13 +55,22 @@ unsigned int func_00125CE0(int param_1,unsigned int param_2) {
  return 0;
 }
 
-void func_00125D20(int p,char *name,int arg) {
- int func_00116E50(...),func_00116A90(...);
- unsigned int n=*(unsigned int*)(p+0x50);
- if((n&15)==0) *(int*)(p+0x54)=func_00116E50(*(int*)(p+0x54),n*4+0x40,1,1);
- int s=func_00116A90(0x44,1,1); *(int*)(*(int*)(p+0x54)+n*4)=s;
- int d=s-(int)name; char c; do { c=*name; *(char*)(d+(int)name)=c; name++; } while(c);
- *(int*)(s+0x40)=arg; *(int*)(p+0x50)=n+1;
+void _func_00125D20(int *p, char *name, int arg) {
+  int _func_00116E50(...);
+  int _func_00116A90(...);
+  if ((p[20] & 15) == 0)
+    p[21] = _func_00116E50(p[21], p[20] * 4 + 0x40, 1, 1);
+  ((int *)p[21])[p[20]] = _func_00116A90(0x44, 1, 1);
+  int s = ((int *)p[21])[p[20]];
+  int d = s - (int)name;
+  char c;
+  do {
+    c = *name;
+    *(char *)(d + (int)name) = c;
+    name++;
+  } while (c);
+  *(int *)(s + 0x40) = arg;
+  p[20]++;
 }
 
 void func_00125D90(int p)
