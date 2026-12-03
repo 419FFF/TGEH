@@ -22,6 +22,7 @@ extern "C" unsigned long __readfsdword(unsigned long);
 unsigned int func_0010BA93(void) { return *(unsigned int *)(__readfsdword(0x28) + 0x12c); }
 
 extern long (__stdcall *__imp__NtReadFile)(void*, void*, void*, void*, void*, void*, unsigned long, void*);
+#pragma optimize("s", on)
 int __stdcall func_0010BAA0(void *h, void *buf, unsigned long n, unsigned long *nread, unsigned long *ov)
 {
     unsigned long off[2];
@@ -32,37 +33,38 @@ int __stdcall func_0010BAA0(void *h, void *buf, unsigned long n, unsigned long *
         off[0] = ov[2];
         off[1] = ov[3];
         ov[0] = 0x103;
-        status = __imp__NtReadFile(h, (void*)ov[4], 0, (ov[4] & 1) ? (void*)0 : (void*)ov, ov, buf, n, off);
+        status = NtReadFile(h, (void*)ov[4], 0, (ov[4] & 1) ? (void*)0 : (void*)ov, ov, buf, n, off);
         if (status >= 0 && status != 0x103) {
             if (nread != 0) *nread = ov[1];
             return 1;
-        }
-        if (status == (long)0xc0000011) {
+        } else if (status == (long)0xc0000011) {
             if (nread != 0) *nread = 0;
+            _func_0010AAD1(status);
+            return 0;
+        } else {
+            _func_0010AAD1(status);
+            return 0;
         }
-        goto fail;
+    } else {
+        status = NtReadFile(h, 0, 0, 0, iosb, buf, n, 0);
+        if (status == 0x103) {
+            status = NtWaitForSingleObject(h, 0, 0);
+            if (status >= 0) status = iosb[0];
+        }
+        if (status >= 0) {
+            *nread = iosb[1];
+            return 1;
+        } else if (status == (long)0xc0000011) {
+            *nread = 0;
+            return 1;
+        } else {
+            if ((status & 0xc0000000) == 0x80000000) *nread = iosb[1];
+            _func_0010AAD1(status);
+            return 0;
+        }
     }
-    status = __imp__NtReadFile(h, 0, 0, 0, iosb, buf, n, 0);
-    if (status == 0x103) {
-        status = NtWaitForSingleObject(h, 0, 0);
-        if (status < 0) goto err;
-        status = iosb[0];
-    }
-    if (status >= 0) {
-        *nread = iosb[1];
-        return 1;
-    }
-err:
-    if (status == (long)0xc0000011) {
-        *nread = 0;
-        return 1;
-    }
-    if ((status & 0xc0000000) == 0x80000000) *nread = iosb[1];
-fail:
-    _func_0010AAD1(status);
-    return 0;
 }
-
+#pragma optimize("", on)
 extern "C" __declspec(dllimport) long __stdcall NtWriteFile(void*, void*, void*, void*, void*, void*, unsigned long, void*);
 extern "C" __declspec(dllimport) long __stdcall NtWaitForSingleObject(void*, int, void*);
 int __stdcall func_0010BB8D(void *h, void *buf, unsigned long n, unsigned long *written, unsigned long *ov)
