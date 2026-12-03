@@ -224,13 +224,10 @@ void func_000AE930(int param_1, undefined4 *param_2)
   return;
 }
 
-int func_000AE9B0(int param_1)
+int func_000AE9B0(int *p)
 {
-  int iVar1;
-  
-  iVar1 = *(int *)(param_1 + 0x1c) + 1;
-  *(int *)(param_1 + 0x1c) = iVar1;
-  return iVar1 * 0x10 + -0x10 + *(int *)(param_1 + 0x20);
+  int x = ++p[7];
+  return x * 0x10 + p[8] - 0x10;
 }
 
 void func_000AE9D0(undefined4 *param_1, undefined4 *param_2)
