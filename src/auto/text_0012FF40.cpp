@@ -1,5 +1,6 @@
 /* 10 functions from 0x0012FF40 to 0x00130EFE, found by Ghidra. */
 #include "common.h"
+#include <math.h>
 
 extern float D_001D27B0;
 extern double D_001DF1B0;
