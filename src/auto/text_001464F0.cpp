@@ -233,13 +233,17 @@ void _func_001469D1(unsigned int n) {
     func_0013EF1F();
 }
 
+#pragma optimize("sy", on)
 int _func_00146A77(void) {
-    int func_001460D6(...);
-    int func_0013EF1F(...);
-    *(int *)func_001460D6() = 9;
-    return func_0013EF1F() | -1;
+    extern int func_001460D6(...);
+    extern int func_0013EF1F(...);
+    int *p = (int *)func_001460D6();
+    *p = 9;
+    int r = -1;
+    func_0013EF1F();
+    return r;
 }
-
+#pragma optimize("", on)
 void func_00146A8B(unsigned short *px, const unsigned short *py)
 {
   int func_00146348(unsigned int, unsigned int, unsigned int *);
@@ -575,12 +579,8 @@ void func_001471E9(unsigned int *p){int _func_001436BF(...);if((p[3]&0x83)&&(p[3
 
 extern unsigned __int64 __rdtsc(void);
 #pragma intrinsic(__rdtsc)
-unsigned int __stdcall func_00147220(unsigned int *p) {
-    unsigned __int64 t = __rdtsc();
-    p[0] = (unsigned int)t;
-    p[1] = (unsigned int)(t >> 32);
-    return 1;
-}
+#pragma optimize("sy", on)
+int __stdcall func_00147220(unsigned __int64 *counter) { *counter = __rdtsc(); return 1; }
 #pragma optimize("sy", on)
 int __stdcall func_00147231(int *p){p[1]=0;p[0]=0x2bb5c755;return 1;}
 #pragma optimize("", on)
@@ -610,7 +610,7 @@ void __stdcall func_0014731A(unsigned short* text, char* out, int unused)
  typedef long long (__stdcall *LL4)(int,int,int,int);
  long long v=0;
  volatile int *parts=(volatile int*)&v;
- unsigned int c=*(volatile unsigned short*)text;
+ unsigned int c=*text;
  if(c) do {
   long long prod=((LL4)func_0013EEB0)(parts[0],parts[1],(int)&D_00010000,0);
   prod+=(int)(unsigned short)c;
