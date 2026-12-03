@@ -157,6 +157,14 @@ void func_000AE8F0(int param_1, undefined4 *param_2)
   return;
 }
 
+#pragma optimize("y", on)
+void func_000AE910(undefined4 *state, undefined4 *args)
+{
+    int func_001053E0(...);
+    extern undefined4 D_00307D18;
+    state[3] = func_001053E0(D_00307D18, *args);
+}
+
 void func_000AE930(int param_1, undefined4 *param_2)
 {
   int func_001076A0(...);
@@ -207,10 +215,9 @@ void _func_000AED30(int param_1, int *param_2)
     float func_0013E9E0(...);
     int *piVar1;
     int *puVar2;
-    unsigned short uVar3;
+    unsigned short uVar3, typ;
     int iVar4;
     unsigned int uVar7;
-    unsigned char *tab;
 
     piVar1 = (int *)(*(int *)(param_1 + 0x30) + *(int *)(param_1 + 0x2c) * 0x14);
     uVar3 = *(unsigned short *)((int)piVar1 + 0xe);
@@ -230,9 +237,9 @@ void _func_000AED30(int param_1, int *param_2)
                 param_1 = param_1 + 0x18;
             } while (uVar7 < *(unsigned short *)(iVar4 + 4));
         }
-        tab = *(unsigned char **)(iVar4 + 8);
-        *(unsigned short *)((int)puVar2 + 6) = *(unsigned short *)(tab + uVar7 * 0x18 + 6);
-        switch (*(unsigned short *)(*(unsigned char **)(iVar4 + 8) + uVar7 * 0x18 + 6)) {
+        typ = *(unsigned short *)(*(int *)(iVar4 + 8) + uVar7 * 0x18 + 6);
+        *(unsigned short *)((int)puVar2 + 6) = typ;
+        switch (*(unsigned short *)(*(int *)(iVar4 + 8) + uVar7 * 0x18 + 6)) {
         case 0:
             *(float *)(puVar2 + 2) = func_0013E9E0(param_2[1]);
             break;
