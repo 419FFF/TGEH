@@ -101,6 +101,28 @@ void __cdecl _func_001414A2(int value, int object)
   }
 }
 
+extern char _D_002E8C58[];
+extern char _D_002E8EB8[];
+extern void _func_001435DF(int);
+void _func_001414C5(char *p)
+{
+  if (p >= _D_002E8C58 && p <= _D_002E8EB8)
+    _func_001435DF(((p - _D_002E8C58) >> 5) + 16);
+  else
+    RtlLeaveCriticalSection((int)p + 0x20);
+}
+
+#pragma optimize("s", on)
+void func_001414F4(int i, int p)
+{
+    void func_001435DF(int);
+    if (i < 0x14) {
+        func_001435DF(i + 0x10);
+        return;
+    }
+    RtlLeaveCriticalSection(p + 0x20);
+}
+#pragma optimize("", on)
 int __cdecl _func_00141517(int *p)
 {
   extern int __cdecl _func_001454AF(int);
