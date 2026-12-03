@@ -21,8 +21,10 @@ int func_0012E6D0(void*, void*, void*);
 float func_00012070(float, float);
 float func_00131210(float);
 
+#pragma optimize("y", on)
 void func_00037220(int a, int* s)
 {
+    __m128 dummy = _mm_setzero_ps();
     V3 pos, d, e, f, g;
     char m1[64], m2[64], m3[64], m4[76];
     int best = 0;
