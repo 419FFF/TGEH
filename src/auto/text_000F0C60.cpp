@@ -62,14 +62,15 @@ void func_00120E00(int a);
 
 /* a screen rectangle from the layout table: x is centred on 320 */
 #define RX(v) ((float)((long double)((v) - 0x140) + D_001D2800))
-#define RY(v) ((float)(long double)(v))
+#define RY(v) ((float)((long double)(v) + 0.0))
 #define RECT(a, b, c, d) RX(a), RY(b), RX(c), RY(d)
 
 #pragma optimize("y", on)
 void func_000F0C60(void)
 {
+  __m128 dummy = _mm_setzero_ps();
   struct Name { int a, b, c; char d; } name;
-  __declspec(align(16)) float m[16];
+  float m[16];
   float f;
   unsigned int i;
   unsigned int lvl;
@@ -79,13 +80,13 @@ void func_000F0C60(void)
   if (D_002EECA0 == 6) return;
   for (i = 0; i < 3; i++) {
     switch (i) {
-    case 0: f = (float)D_00313A78; break;
-    case 1: f = (float)D_00313A7A; break;
-    case 2: f = (float)D_00313A7C; break;
+    case 0: f = (long double)D_00313A78; break;
+    case 1: f = (long double)D_00313A7A; break;
+    case 2: f = (long double)D_00313A7C; break;
     }
-    f *= D_001D29E0;
+    f = (long double)f * D_001D29E0;
     func_0012F120(m);
-    m[12] = -(f * D_001D5278 - D_001DCDF4);
+    m[12] = -((long double)f * D_001D5278 - D_001DCDF4);
     func_0010FF70(D_00324698[i], m);
   }
   func_000688D0();
