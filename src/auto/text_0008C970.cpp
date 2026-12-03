@@ -41,6 +41,17 @@ void __fastcall _func_0008C970(void *self, float rate, float threshold, char mod
   }
 }
 
+void _func_0008D130(int unaff_EBX)
+{
+  int _func_00133F30(...);
+  int _func_001378E0(...);
+  int _func_00137AB0(...);
+  *(unsigned int *)(*(int *)(unaff_EBX + 0x28) + 0x30) = (unsigned int)*(unsigned char *)(unaff_EBX + 0x20);
+  _func_00133F30(*(int *)(unaff_EBX + 0x28));
+  _func_001378E0(4, 7);
+  _func_00137AB0();
+}
+
 #pragma optimize("", on)
 void func_0008D3A0(void)
 {
@@ -165,13 +176,12 @@ int func_00131990(int);
 int func_0011BF40(int,int);
 int func_0011BDD0(int,int);
 int func_0011B990(int);
+struct Blk0600 { char b[0x600]; };
 void func_0008D760(int param_1)
 {
-    int value = param_1;
-    value += value * 2;
-    value <<= 9;
-    value += (int)&D_002FE0D0;
-    func_00011CB0(value);
+    char *p = (char *)&D_002FE0D0;
+    param_1 = (int)(p + param_1 * 0x600);
+    func_00011CB0(param_1);
 }
 
 void func_0008D780(int index,int *values) { float func_00131290(...); extern float D_002FE110,D_002FE114,D_002FE118,D_002FE11C; if(!values)return; int off=index*0x600; *(float *)((char *)&D_002FE110+off)=func_00131290(values[0],0,0x3f800000); *(float *)((char *)&D_002FE114+off)=func_00131290(values[1],0,0x3f800000); *(float *)((char *)&D_002FE118+off)=func_00131290(values[2],0,0x3f800000); *(float *)((char *)&D_002FE11C+off)=func_00131290(values[3],0,0x3f800000); }
