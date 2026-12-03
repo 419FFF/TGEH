@@ -66,7 +66,7 @@ void func_00120E00(int a);
 #define RECT(a, b, c, d) RX(a), RY(b), RX(c), RY(d)
 
 /* a menu button: id is its slot in the menu */
-static __inline int IsSelected(int id)
+static __forceinline int IsSelected(int id)
 {
   return D_00324694 == 14 && D_003246EC == id;
 }
