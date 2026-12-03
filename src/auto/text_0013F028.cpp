@@ -62,7 +62,13 @@ int func_0013F32C(char *p,int n,int arg,int out) {
 unsigned long long __stdcall func_0013F3A0(unsigned int a,int b,unsigned int c,int d) { unsigned long long x=((unsigned long long)(unsigned int)b<<32)|a; unsigned long long y=((unsigned long long)(unsigned int)d<<32)|c; return x/y; }
 
 #pragma optimize("s", on)
-int func_0013F47C(short *p) { short *start=p; short c; do { c=*p; p++; } while(c); return (((int)p-(int)start)>>1)-1; }
+int func_0013F47C(const unsigned short *wcs)
+{
+  const unsigned short *eos = wcs;
+  while (*eos++)
+    ;
+  return (int)(eos - wcs - 1);
+}
 #pragma optimize("", on)
 
 short *func_0013F492(short *dst,short *src,int n) { short *out=dst; int left=n; if(left) { do { short c=*src++; *out++=c; if(c==0) break; left--; } while(left); if(left && --left) { while(left) { *out++=0; *out++=0; left-=2; } } } return dst; }
