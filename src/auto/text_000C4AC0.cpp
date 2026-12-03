@@ -1,10 +1,12 @@
 /* 4 functions from 0x000C4AC0 to 0x000C5622, found by Ghidra. */
 #include "common.h"
+#include <xmmintrin.h>
 
 extern float D_00314F0C, D_001E461C, D_001D29F4, D_001D27B0, D_001D27EC, D_001D2D4C, D_00314FCC, D_001D27B8, D_00314FD0, D_00315990, D_00315994, D_00315F98, D_00314FD4, D_001D39B4;
 extern int D_00314F08;
 extern float func_00131760(void);
 void func_000C4600(void);
+#pragma optimize("gy", off)
 void func_000C5040(void)
 {
     float a, b;
@@ -27,7 +29,7 @@ void func_000C5040(void)
     if (D_00314F08 % (int)((double)D_00315F98 / (double)D_001E461C) == 0 && (double)D_00314FD4 == (double)D_001D39B4)
         func_000C4600();
 }
-
+#pragma optimize("", on)
 void func_000C54B0(void)
 {
   int func_00110330(int, bool);
