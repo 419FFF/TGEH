@@ -160,6 +160,14 @@ unsigned char func_000FCF30(void)
   return 1;
 }
 
+unsigned char func_000FCF40(undefined4 param_1, int *param_2)
+{
+  int func_00012D60(...);
+  *(int *)(*param_2 + 0x130) = param_2[3] + 4;
+  func_00012D60(*param_2,0x25);
+  return 1;
+}
+
 // _func_000FD040 - complex pointer dereference with conditions
 s32 _func_000FD040(s32 param_1, s32 *param_2) {
     extern u16 D_003281F0;
