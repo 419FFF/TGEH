@@ -5,6 +5,7 @@ struct E_000AED30 { int a[1]; unsigned short b; unsigned short t; int c[4]; };
 
 int func_0011B4F0(...);
 int func_0013E9DB(...);
+extern "C" void *memcpy(void *, const void *, unsigned int);
 
 void func_000AE080(int param_1, undefined4 *param_2)
 {
