@@ -25,6 +25,14 @@ char __cdecl _func_000FC740(int a, int *b)
  return 1;
 }
 
+unsigned char func_000FC820(undefined4 param_1, int *param_2)
+{
+  int func_00012D60(...);
+  *(int *)(*param_2 + 0x130) = param_2[3] + 4;
+  func_00012D60(*param_2,0x1e);
+  return 1;
+}
+
 char _func_000FC880(void) {
     int func_000493C0(...);
     func_000493C0();
