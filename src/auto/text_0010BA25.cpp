@@ -9,6 +9,8 @@ typedef long (__stdcall *NtQueryFn)(void*, void*, unsigned long, unsigned long, 
 typedef long (__stdcall *NtSetFn)(void*, void*, unsigned long, unsigned long, unsigned long);
 extern "C" NtQueryFn __imp__NtQueryInformationFile;
 extern "C" NtSetFn __imp__NtSetInformationFile;
+typedef long (__stdcall *NtReadFn)(void*, void*, void*, void*, void*, void*, unsigned long, void*);
+extern "C" NtReadFn __imp__NtReadFile;
 extern void __stdcall _func_0010AAD1(long);
 extern void __stdcall func_0010AAA3(long);
 struct XHdr { int a[5]; int magic; unsigned int size; int rest[26]; };
@@ -16,6 +18,15 @@ struct XHdr { int a[5]; int magic; unsigned int size; int rest[26]; };
 extern "C" unsigned long __readfsdword(unsigned long);
 #pragma intrinsic(__readfsdword)
 unsigned int func_0010BA93(void) { return *(unsigned int *)(__readfsdword(0x28) + 0x12c); }
+
+extern long (__stdcall *__imp__NtReadFile)(void*, void*, void*, void*, void*, void*, unsigned long, void*);
+int __stdcall func_0010BAA0(void *h, void *buf, unsigned long n, unsigned long *nread, unsigned long *ov)
+{
+    unsigned long iosb[2];
+    long status;
+    status = __imp__NtReadFile(h, 0, 0, 0, iosb, buf, n, 0);
+    return status;
+}
 
 extern "C" __declspec(dllimport) long __stdcall NtWriteFile(void*, void*, void*, void*, void*, void*, unsigned long, void*);
 extern "C" __declspec(dllimport) long __stdcall NtWaitForSingleObject(void*, int, void*);
