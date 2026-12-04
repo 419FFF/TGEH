@@ -429,4 +429,4 @@ void func_00083930(float param_1)
   }
   return;
 }
-
+extern int __cdecl strncmp(const char *, const char *, unsigned int);
