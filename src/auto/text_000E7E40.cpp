@@ -3,6 +3,7 @@
 #include "ghidra.h"
 #include <math.h>
 #include <string.h>
+#include <xmmintrin.h>
 
 struct __declspec(align(16)) Mat16 { int a[16]; };
 extern int D_00307DF8;
@@ -31,13 +32,12 @@ void func_000E8320(void)
   return;
 }
 
-void func_000E8350(void)
+void __cdecl _func_000E8350(void)
 {
  extern int D_003080AC; extern int D_00323B50; extern float D_001D27B4;
- int func_000A2780(...);
+ extern int __cdecl func_000A2780(int, int, float);
  if (D_003080AC != 2) {
-   int n = 3-D_00323B50;
-   func_000A2780(0x34,1,(float)n*D_001D27B4);
+   func_000A2780(0x34, 1, (float)(3 - D_00323B50) * D_001D27B4);
  }
 }
 
