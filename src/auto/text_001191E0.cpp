@@ -115,6 +115,22 @@ void func_00119D10(int param_1, undefined4 *param_2)
   return;
 }
 
+void _func_00119D30(int *param_1, int *param_2)
+{
+  int func_0013E9DB(...);
+  void func_00117100(void);
+  int func_00116A90(...);
+  void func_00117130(void);
+  int value = func_0013E9DB(*param_2);
+  func_00117100();
+  int result = func_00116A90(value * 6, 1, 1);
+  int *obj = (int *)*param_1;
+  obj[0x38 / 4] = result;
+  func_00117130();
+  obj = (int *)*param_1;
+  obj[0x34 / 4] = 0;
+}
+
 void _func_00117100(void);
 void _func_00117130(void);
 int _func_00116A90(int, int, int);
