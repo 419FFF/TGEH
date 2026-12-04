@@ -25,7 +25,7 @@ void func_0012FCF0(float *, float);
 static __inline void Facing_B81B0(float *m, char *e)
 {
   func_0012F120(m);
-  func_0012FCF0(m, *(float *)(e + 0x134) + D_001D286C);
+  func_0012FCF0(m, *(float *)(e + 0x134) + 3.14159274f);
 }
 struct Ent_B81B0 { char pad0[0x10]; char m10[0x30]; char m40[0x40]; char m80[0x50]; char mD0[0x64]; float angle; char rest[0x28]; };
 static __inline void Tick_B81B0(float *p, float d)
