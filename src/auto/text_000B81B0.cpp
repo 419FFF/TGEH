@@ -133,7 +133,7 @@ void func_000B81B0(void)
           *(int *)&mat[13] = *(int *)&pos[1];
           *(int *)&mat[14] = *(int *)&pos[2];
           func_001105E0(*(int *)(obj + 0x2c), mat, 0);
-          if (FEq_B81B0(D_001D27B8, *(float *)&D_0031405C))
+          if ((double)D_001D27B8 == (double)*(float *)&D_0031405C)
             func_000F9C00(obj, &D_001D8FA4);
           reset = 0;
           if ((*(float *)&D_0031405C = (float)(D_001E461C + *(float *)&D_0031405C)) > D_001D2808) {
@@ -158,7 +158,7 @@ void func_000B81B0(void)
       }
     }
   }
-  if (reset && !FEq_B81B0(D_001D27B8, *(float *)&D_0031405C)) {
+  if (reset && (double)*(float *)&D_0031405C != (double)D_001D27B8) {
     obj = func_0009C590(&D_001D8F64);
     func_000F9C00(obj, &D_001D8F58);
     D_0031405C = 0;
