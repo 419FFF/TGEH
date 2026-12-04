@@ -29,6 +29,7 @@ int func_0013EE4D(char *param_1, int param_2, int param_3)
   }
   return result;
 }
+#pragma optimize("y", on)
 
 unsigned __int64 __emulu(unsigned int, unsigned int);
 #pragma intrinsic(__emulu)
