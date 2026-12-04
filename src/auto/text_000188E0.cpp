@@ -1,6 +1,8 @@
 /* 7 functions from 0x000188E0 to 0x000195A0, found by Ghidra. */
 #include "common.h"
 
+struct Block19480 { unsigned int x[0x44]; };
+
 extern int D_00307D10;
 extern int func_000487A0(int, int);
 extern int func_00116FB0(int);
