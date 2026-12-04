@@ -7,7 +7,7 @@ void func_0011FE30(unsigned int value)
     extern unsigned int D_00329238;
     extern float D_00329234, D_001E7D28, D_0032923C;
     D_00329238 = value;
-    D_0032923C = ((float)value + D_00329234) / D_001E7D28;
+    D_0032923C = (float)(((double)(float)value + D_00329234) / D_001E7D28);
 }
 
 void func_0011FE60(float p){extern int D_00329238,D_00329234,D_0032923C;extern volatile float D_001D290C,D_001E7D28;volatile float f=(float)D_00329238;D_00329234=*(int*)&p;if(D_00329238<0)D_0032923C=(f+D_001D290C+p)/D_001E7D28;}
