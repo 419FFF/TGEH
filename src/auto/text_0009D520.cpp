@@ -34,13 +34,13 @@ void _func_0009D520(int p)
     }
 }
 
-void _func_0009D620(int p)
+void func_0009D620(int p)
 {
-    unsigned char *flags=(unsigned char *)(p+0x10);
-    if (*flags & 0x40) {
-        _func_0009D520(p);
-        *flags = *flags & 0xbf;
-    }
+  unsigned short *flags = (unsigned short *)(p + 0x10);
+  if (*flags & 0x40) {
+    _func_0009D520(p);
+    *flags &= ~0x40;
+  }
 }
 
 int _func_00088940(int, int);
