@@ -343,10 +343,7 @@ int _func_00019440(int param_1) { func_000487A0(D_00307D10, *(int *)(*(int *)(pa
 void *func_00019480(void *arg)
 {
     void *p = func_00116A90(0x160, 1, 1);
-    unsigned int *dst = (unsigned int *)p;
-    unsigned int *src = (unsigned int *)arg;
-    for (int i = 0x44; i != 0; --i)
-        *dst++ = *src++;
+    *(Block19480 *)p = *(Block19480 *)arg;
     *((unsigned char *)p + 0x12) = 0xC;
     func_0009DAF0(p);
     func_00012D60(p, 0x28);
