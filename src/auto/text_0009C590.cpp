@@ -329,5 +329,13 @@ void func_0009D400(int p)
   }
 }
 
-void func_0009D500(int p) { int func_0009D400(...); if (!(*(unsigned char *)(p+16)&64)) { func_0009D400(p); *(unsigned char *)(p+16)=(unsigned char)(*(unsigned char *)(p+16)|64); } }
+void func_0009D500(int p)
+{
+  int func_0009D400(...);
+  unsigned short *flags = (unsigned short *)(p + 0x10);
+  if (!(*flags & 0x40)) {
+    func_0009D400(p);
+    *flags |= 0x40;
+  }
+}
 
