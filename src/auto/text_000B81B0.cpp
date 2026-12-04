@@ -66,6 +66,7 @@ extern int D_0031405C;
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
+#pragma optimize("g", off)
 void func_000B81B0(void)
 {
   extern float D_001D8FB4, D_001D29E0, D_001D2BB4, D_001D27B8, D_001D8FB0, D_001D4F8C;
@@ -133,7 +134,7 @@ void func_000B81B0(void)
           *(int *)&mat[13] = *(int *)&pos[1];
           *(int *)&mat[14] = *(int *)&pos[2];
           func_001105E0(*(int *)(obj + 0x2c), mat, 0);
-          if (!((double)D_001D27B8 != (double)*(float *)&D_0031405C))
+          if ((double)D_001D27B8 == (double)*(float *)&D_0031405C)
             func_000F9C00(obj, &D_001D8FA4);
           reset = 0;
           if ((*(float *)&D_0031405C = (float)(D_001E461C + *(float *)&D_0031405C)) > D_001D2808) {
