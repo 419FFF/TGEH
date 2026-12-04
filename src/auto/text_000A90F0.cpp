@@ -175,4 +175,4 @@ void func_000A9D70(void)
 
 #include <xmmintrin.h>
 #pragma optimize("y", on)
-void _func_000A9D90(void) { extern int D_00313158,D_00313B60; int _func_00110060(int,void *); int _func_001100A0(int,void *); int _func_0012E650(void *,int); int _func_001105E0(int,void *,int); unsigned char local[0x50]; int *object; int *values=(int *)(local+0x40); _func_00110060(D_00313158,local+0x10); _func_001100A0(D_00313B60,local+0x14); object=*(int **)(local+0x1c); values[0]=object[12]; values[1]=object[13]; values[2]=object[14]; _func_0012E650(values,D_00313158+0xc0); _func_001105E0(D_00313158,local+0x1c,0); }
+void _func_000A9D90(void) { extern int D_00313158,D_00313B60; int _func_00110060(int,void *); int _func_001100A0(int,void *); int _func_0012E650(void *,int); int _func_001105E0(int,void *,int); __m128 dummy = _mm_setzero_ps(); int a[16]; int *object; _func_00110060(D_00313158,a); _func_001100A0(D_00313B60,&object); a[12]=object[12]; a[13]=object[13]; a[14]=object[14]; _func_0012E650(a+12,D_00313158+0xc0); _func_001105E0(D_00313158,a,0); }
