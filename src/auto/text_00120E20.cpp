@@ -9,7 +9,7 @@ extern char D_0032B700;
 extern char D_001E7D40;
 extern int D_001E7D38;
 int func_0013FF19(...);
-static inline void Store2_120F40(int *a, int *b, int v) { *a = v; *b = v; }
+struct Pair_120F40 { int a; int b; };
 
 void func_00120E20(int a0, int a1, int a2, int a3) {
     extern int D_0032B6E4;
