@@ -338,7 +338,7 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
   return 1;
 }
 
-void _func_00113380(unsigned int *p, unsigned int x, unsigned int *q, unsigned int y) { void _func_0012F120(...); void _func_00011CB0(...); void _func_00113000(...); unsigned char a[0x48]; unsigned char b[0x48]; unsigned int l30,l2c,l28,l70,l6c,l68,l14; _func_0012F120(a); _func_00011CB0(b,a); l30=p[0];l2c=p[1];l28=p[2];l70=q[0];l6c=q[1];l68=q[2];l14=x; _func_00113000(a,y,b); }
+typedef struct { unsigned int a,b,c; } U3; void _func_00113380(U3 *p, unsigned int x, U3 *q, unsigned int y) { void _func_0012F120(...); void _func_00011CB0(...); void _func_00113000(...); unsigned char a[0x48]; unsigned char b[0x48]; U3 l=*p; U3 r=*q; _func_0012F120(a); _func_00011CB0(b,a); _func_00113000(a,y,b); }
 
 int func_00113400(undefined4 param_1)
 {
@@ -428,4 +428,3 @@ dst[15]=src[15];
 if(parent!=-1)func_0012F2E0(*(int*)(r+8)+off+0xb0,*(int*)(r+8)+parent*0xf0+0x70);
 }func_00116FB0(p[1]);func_00116FB0(p);
 }
-#include <xmmintrin.h>
