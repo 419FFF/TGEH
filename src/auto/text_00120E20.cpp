@@ -10,6 +10,8 @@ extern char D_001E7D40;
 extern int D_001E7D38;
 int func_0013FF19(...);
 struct Pair_120F40 { int a; int b; };
+extern int D_001E7D30;
+static __forceinline void Store2_120F40(int a, int b) { D_001E7D2C = a; D_001E7D30 = b; }
 
 void func_00120E20(int a0, int a1, int a2, int a3) {
     extern int D_0032B6E4;
