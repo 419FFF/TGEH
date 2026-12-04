@@ -35,7 +35,7 @@ static __inline void Tick_B81B0(float *p, float d)
 }
 static __inline int FEq_B81B0(float a, float b)
 {
-  return !(a < b) && !(a > b);
+  return (double)a == (double)b;
 }
 struct Slot_B81B0 {
   int unk0;
