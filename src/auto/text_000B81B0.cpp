@@ -25,7 +25,7 @@ void func_0012FCF0(float *, float);
 static __inline void Facing_B81B0(float *m, char *e)
 {
   func_0012F120(m);
-  func_0012FCF0(m, *(float *)(e + 0x134) + 3.14159274f);
+  func_0012FCF0(m, *(float *)(e + 0x134) + D_001D286C);
 }
 struct Ent_B81B0 { char pad0[0x10]; char m10[0x30]; char m40[0x40]; char m80[0x50]; char mD0[0x64]; float angle; char rest[0x28]; };
 static __inline void Tick_B81B0(float *p, float d)
@@ -75,13 +75,8 @@ void func_000B81B0(void)
   extern int D_0031429C, D_00314174;
   void func_00102E80(...);
   int func_001313C0(float);
-  void func_0012E6D0(float *, char *, char *);
-  void func_0012F610(float *, char *);
-  void func_0012E590(float *, char *);
   float func_00131230(float);
   float func_00131250(float);
-  void func_0012F120(float *);
-  void func_0012FCF0(float *, float);
   void func_000F9C00(int, char *);
   void func_0001B520(int, int, int);
   void func_001031A0(int, float);
@@ -117,23 +112,18 @@ void func_000B81B0(void)
           if ((*p = (float)((D_001D8FB0 - *p) * D_001D4F8C + *p)) > D_001D27B0)
             *(int *)p = 0x3f800000;
           obj = func_0009C590(&D_001D8F64);
-          func_0012E6D0(vec, ent + 0xd0, ent + 0x80);
-          func_0012F610(vec, ent + 0x10);
-          func_0012E590(vec, ent + 0x40);
+          WorldPos_B81B0(vec, ent);
           *(int *)&pos[0] = *(int *)&vec[0];
           *(int *)&pos[1] = *(int *)&vec[1];
           *(int *)&pos[2] = *(int *)&vec[2];
           pos[0] = (float)(func_00131230(*(float *)(ent + 0x134)) * D_001D8FAC + pos[0]);
           pos[2] = (float)(func_00131250(*(float *)(ent + 0x134)) * D_001D8FAC + pos[2]);
-          func_0012F120(mat);
-          ang = *(float *)(ent + 0x134);
-          ang = (float)(ang + 3.14159274f);
-          func_0012FCF0(mat, ang);
+          Facing_B81B0(mat, ent);
           *(int *)&mat[12] = *(int *)&pos[0];
           *(int *)&mat[13] = *(int *)&pos[1];
           *(int *)&mat[14] = *(int *)&pos[2];
           func_001105E0(*(int *)(obj + 0x2c), mat, 0);
-          if ((long double)D_001D27B8 == (long double)*(float *)&D_0031405C)
+          if (FEq_B81B0(D_001D27B8, *(float *)&D_0031405C))
             func_000F9C00(obj, &D_001D8FA4);
           reset = 0;
           if ((*(float *)&D_0031405C = (float)(D_001E461C + *(float *)&D_0031405C)) > D_001D2808) {
@@ -158,7 +148,7 @@ void func_000B81B0(void)
       }
     }
   }
-  if (reset && (long double)D_001D27B8 != (long double)*(float *)&D_0031405C) {
+  if (reset && !FEq_B81B0(D_001D27B8, *(float *)&D_0031405C)) {
     obj = func_0009C590(&D_001D8F64);
     func_000F9C00(obj, &D_001D8F58);
     D_0031405C = 0;
