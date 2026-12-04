@@ -105,6 +105,31 @@ int func_000B06A0(void) {
     return D_001E46C4;
 }
 
+int func_000B06B0()
+{
+    extern int D_001E46C4, D_00313AD4, D_00313AE8;
+    void func_00116780(int);
+    int func_00122B80(int, unsigned);
+    void func_00122D70(int);
+    void func_001167C0();
+    int *slots = &D_00313AD4;
+    func_00116780(0);
+    int index = D_001E46C4;
+    if (index == -1) {
+        unsigned i = 0;
+        do {
+            if (!slots[i])
+                slots[i] = func_00122B80(0, i);
+            func_00122D70(slots[i]);
+        } while (++i < 4);
+    } else {
+        func_00122D70(slots[index]);
+    }
+    D_00313AE8 = func_000B04F0();
+    func_001167C0();
+    return D_00313AE8;
+}
+
 void func_000B0730(int param_1)
 {
   int func_0011FD80(...);
@@ -317,6 +342,27 @@ void func_000B0AC0(int *sum) {
 *sum += *(short*)(D_00313BAC+base+4198);
 *sum += *(int*)(D_00313BAC+base+4200);
 }}
+
+void func_000B0D90()
+{
+    extern unsigned char D_001D8BAC;
+    extern int D_00313DAC,D_00313D7C,D_00313BB4,D_00313B90,D_00313B8C,D_00313B84,D_00313D84,D_00313BB0,D_00313BAC,D_00313DD4,D_00313B78;
+    extern __int64 D_00313D74;
+    int func_00116A90(int, int, int);
+    D_00313B8C = 0;
+    D_00313BB4 = 0;
+    D_00313DAC = 1;
+    D_00313D7C = -1;
+    D_00313B84 = 0;
+    D_00313D84 = -1;
+    D_00313BB0 = -1;
+    D_00313BAC = func_00116A90(0x3144, 1, 1);
+    D_00313D74 = 0;
+    D_00313DD4 = 0;
+    D_00313B90 = 0;
+    D_00313B78 = (int)&D_001D8BAC;
+}
+
 #pragma optimize("", on)
 
 extern int D_00313D38,D_00313BB4,D_00313B9C,D_00313BA0,D_00313BA4,D_00313DAC;
