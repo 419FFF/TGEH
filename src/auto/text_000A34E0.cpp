@@ -128,3 +128,34 @@ void func_000A4120(void)
     }
 }
 
+void func_000A4260(void)
+{
+  extern unsigned char D_00310776, D_003117AE;
+  extern volatile int D_00311E60;
+  extern int D_00311EE4, D_00311EEC;
+  int n = 0;
+  int p;
+  D_00311E60 = n;
+  p = (int)&D_00310776;
+  do {
+    int f = *(unsigned short *)p;
+    if (f & 1) n++;
+    if (f & 2) n++;
+    if (f & 4) n++;
+    if (f & 8) n++;
+    if (f & 0x10) n++;
+    if (f & 0x20) n++;
+    if (f & 0x40) n++;
+    if (f & 0x80) n++;
+    p += 0x2b4;
+  } while (p < (int)&D_003117AE);
+  D_00311E60 = n;
+  if (n != -1) {
+    if (D_00311EE4 != 1) {
+      D_00311EE4 = 2;
+      return;
+    }
+    *(int *)&D_00311EEC = 0x41200000;
+  }
+}
+
