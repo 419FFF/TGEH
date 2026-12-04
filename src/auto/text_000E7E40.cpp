@@ -240,6 +240,7 @@ void func_000E87E0(void)
     func_000A0690(1);
 }
 
+#pragma optimize("y", on)
 void func_000E8A70(int param_1)
 {
  int func_00110060(...); int func_000E78A0(...); int i;
