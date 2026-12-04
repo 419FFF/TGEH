@@ -5,6 +5,21 @@
 #include <string.h>
 
 #pragma optimize("y", on)
+int __cdecl func_0002BFE0(int param_1)
+{
+  extern int __cdecl func_0009CDE0(int);
+  extern int __cdecl func_0002A0C0(int);
+  extern int __cdecl func_00116FB0(int);
+  int p = *((int *) (param_1 + 0x110));
+  int q = *((int *) (p + 0x9c));
+  if (*((int *) (p + 0x9c)))
+  {
+    func_0009CDE0(q);
+  }
+  func_0002A0C0(param_1);
+  return func_00116FB0(*((int *) (param_1 + 0x110)));
+}
+
 void func_0002C170(int object)
 {
     extern float D_001D27B8, D_001E461C, D_001D27B0;
