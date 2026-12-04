@@ -158,7 +158,7 @@ void func_000B81B0(void)
       }
     }
   }
-  if (reset && (double)D_001D27B8 != (double)*(float *)&D_0031405C) {
+  if (reset && (long double)D_001D27B8 != (long double)*(float *)&D_0031405C) {
     obj = func_0009C590(&D_001D8F64);
     func_000F9C00(obj, &D_001D8F58);
     D_0031405C = 0;
