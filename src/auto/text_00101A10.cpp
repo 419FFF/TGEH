@@ -7,6 +7,8 @@ struct FlagBits {
     unsigned short b5:1;
 };
 
+struct S_102020 { char pad[0x32]; unsigned short b0:7; unsigned short b7:1; unsigned short b8:1; };
+
 struct SoundInfo {
     char *str;
     int one;
