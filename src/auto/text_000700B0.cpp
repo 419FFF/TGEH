@@ -66,7 +66,8 @@ void func_00070180(int a0) {
     D_002FA2F0 = a0;
 }
 
-void func_00070190(void) { int a[22]={0}; a[11]=4;a[12]=5;a[20]=6;a[21]=2; func_00133F30(a);func_001378E0(8,3); }
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+void func_00070190(void) { int a[21]; memset(a,0,sizeof(a)); a[0]=0;a[1]=0;a[2]=0;a[6]=0;a[12]=0;a[17]=0; a[10]=4;a[11]=5;a[18]=6;a[19]=2; func_00133F30(a);func_001378E0(8,3); }
 
 void func_00070200(float *param_1, float *param_2)
 {
