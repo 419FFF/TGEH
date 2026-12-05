@@ -55,6 +55,18 @@ int func_001139B0(undefined4 param_1)
   return iVar1;
 }
 
+void func_00113AB0(int *p, int *q)
+{
+    int func_0013E9DB(...); int func_00116A90(...); int func_00117100(...); int func_00117130(...);
+    p[1] = func_0013E9DB(*q);
+    p[2] = (unsigned int)(p[1] + 0xff) >> 8;
+    *(unsigned char *)(p + 3) = 0;
+    func_00117100();
+    p[4] = func_00116A90(p[1] << 6, 1, 1);
+    p[5] = func_00116A90(p[2] << 8, 1, 1);
+    func_00117130();
+}
+
 void func_00113B10(int param_1)
 {
   *(undefined1 *)(param_1 + 0xd) = 0;
