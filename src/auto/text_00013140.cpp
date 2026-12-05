@@ -26,40 +26,57 @@ extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcpy, strcat)
 void func_00013350(int arg)
 {
-  extern char D_001D28F0, D_001D28D0, D_001D28C4;
-  extern float D_001D28E4, D_001D28E0, D_001D28DC, D_001D2868, D_001E461C;
+  extern char D_001D28F0;
+  extern char D_001D28D0;
+  extern char D_001D28C4;
+  extern float D_001D28E4;
+  extern float D_001D28E0;
+  extern float D_001D28DC;
+  double new_var4;
+  extern float D_001D2868;
+  extern float D_001E461C;
   int func_00116A90(int, int, int);
   char **func_0009C7A0(int, char *, int);
   int func_00110300(int, char *, int);
   float func_00131760(void);
+  float new_var2;
   unsigned int func_00131310(void);
   int func_00110060(int, int);
   int func_0013E469(char *, char *, ...);
+  unsigned int new_var3;
+  int *new_var;
   int func_00103210(char *);
   char buf[0x80];
   float f;
   long double p;
   int s;
+  new_var3 = arg + 0xc;
   s = func_00116A90(0x60, 1, 1);
-  *(int *)(arg + 0x110) = s;
+  *((int *) (arg + 0x110)) = s;
   strcpy(buf, *func_0009C7A0(arg, &D_001D28F0, 0));
   strcat(buf, "spin");
-  *(int *)(s + 0x40) = func_00110300(*(int *)(arg + 0x2c), buf, 0x18);
-  f = (float)((long double)func_00131760() * D_001D28E4 + D_001D28E0);
-  if (func_00131310() & 1) {
-    p = (long double)D_001E461C * f;
-    *(float *)(s + 0x48) = (float)(p * D_001D2868);
-  } else {
-    p = (long double)D_001E461C * f;
-    *(float *)(s + 0x48) = (float)(p * D_001D28DC);
+  *((int *) (s + 0x40)) = func_00110300(*((int *) (arg + 0x2c)), buf, 0x18);
+  new_var = (int *) new_var3;
+  f = (((long double) func_00131760()) * D_001D28E4) + D_001D28E0;
+  if (func_00131310() & 1)
+  {
+    p = ((long double) D_001E461C) * f;
+    *((float *) (s + 0x48)) = (float) (p * D_001D2868);
   }
-  *(int *)(s + 0x44) = 0;
-  func_00110060(*(int *)(s + 0x40), s);
-  func_0013E469(buf, &D_001D28D0, *(int *)(arg + 0xc));
-  *(int *)(s + 0x4c) = func_00103210(buf);
-  func_0013E469(buf, &D_001D28C4, *(int *)(arg + 0xc));
-  *(int *)(s + 0x50) = func_00103210(buf);
-  *(char *)(s + 0x54) = 0;
+  else
+  {
+    p = ((long double) D_001E461C) * f;
+    new_var4 = p * D_001D28DC;
+    new_var2 = (float) new_var4;
+    *((float *) (s + 0x48)) = new_var2;
+  }
+  *((int *) (s + 0x44)) = 0;
+  func_00110060(*((int *) (s + 0x40)), s);
+  func_0013E469(buf, &D_001D28D0, *((int *) new_var3));
+  *((int *) (s + 0x4c)) = func_00103210(buf);
+  func_0013E469(buf, &D_001D28C4, *new_var);
+  *((int *) (s + 0x50)) = func_00103210(buf);
+  *((char *) (s + 0x54)) = 0;
 }
 
 void func_00013470(int param_1)
