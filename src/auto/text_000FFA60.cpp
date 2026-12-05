@@ -173,8 +173,8 @@ int __cdecl func_00100540(int arg)
     return e;
 }
 
-#pragma optimize("y", off)
-void func_001006C0(int p){int func_00110060(...);int func_001100A0(...);extern int D_00313B60;int func_0012E650(...);int func_001105E0(...);char buffer[48];int* out;int v[3];func_00110060(p,buffer);func_001100A0(D_00313B60,&out);v[0]=out[12];v[1]=out[13];v[2]=out[14];func_0012E650(v,p+0xc0);func_001105E0(p,buffer,0);}
+#pragma optimize("y", on)
+void func_001006C0(int p){int func_00110060(int,void*);int func_001100A0(int,void*);extern int D_00313B60;int func_0012E650(void*,int);int func_001105E0(int,void*,int);__m128 dummy = _mm_setzero_ps();int a[16];int* object;func_00110060(p,a);func_001100A0(D_00313B60,&object);a[12]=object[12];a[13]=object[13];a[14]=object[14];func_0012E650(a+12,p+0xc0);func_001105E0(p,a,0);}
 #pragma optimize("", on)
 void func_00100730(undefined4 param_1)
 {
