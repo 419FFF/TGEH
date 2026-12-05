@@ -217,8 +217,10 @@ extern undefined4 D_00313934,D_003291E0,D_00313944,D_0031394C,D_00313950,D_00313
 extern unsigned int D_001E46B4;
 extern float D_0031393C;
 extern unsigned char D_00313940,D_00313948;
+extern undefined4 D_00313934,D_003291E0,D_00313944,D_0031394C,D_0031392C,D_00313950,D_00313928,D_00313930,D_00313938,D_00313924,D_00313954,D_00313B00;
 #pragma optimize("s", off)
 #pragma optimize("t", on)
+#pragma optimize("b", on)
 #pragma optimize("y", on)
 void func_000AF7D0(void)
 {
@@ -266,7 +268,7 @@ int func_00116FB0(...); int func_0013B280(...); int func_0013B380(...); void fun
   undefined4 uVar2;
   int iVar3;
   uint uVar4;
-  
+  unsigned int matrix[16];
   char local_50[64];
   
   func_00116780(2);
@@ -307,7 +309,22 @@ int func_00116FB0(...); int func_0013B280(...); int func_0013B380(...); void fun
     } while (uVar4 < D_0030C498);
   }
   D_0030C498 = 0;
-  unsigned int matrix[16] = {0xbf75d5d4,0,0x3e8ed7e9,0,0xbc5a61e1,0x3f7fb528,0xbd3bea92,0,0xbe8eae3a,0xbd43afb8,0xbf758def,0,0x43c7b004,0x42f82bf4,0x449f675a,0x3f800000};
+  matrix[0] = 0xbf75d5d4;
+  matrix[1] = 0;
+  matrix[2] = 0x3e8ed7e9;
+  matrix[3] = 0;
+  matrix[4] = 0xbc5a61e1;
+  matrix[5] = 0x3f7fb528;
+  matrix[6] = 0xbd3bea92;
+  matrix[7] = 0;
+  matrix[8] = 0xbe8eae3a;
+  matrix[9] = 0xbd43afb8;
+  matrix[10] = 0xbf758def;
+  matrix[11] = 0;
+  matrix[12] = 0x43c7b004;
+  matrix[13] = 0x42f82bf4;
+  matrix[14] = 0x449f675a;
+  matrix[15] = 0x3f800000;
   func_00122A50(D_0031394C,0x3ff8e38a,0x4025e269);
   func_001105E0(D_0031394C,&matrix[0],0);
   func_00110000(D_0031394C);
@@ -375,17 +392,19 @@ void func_000AFD00(void) {
     func_001266B0();
 }
 
+extern "C" unsigned int strlen(const char *);
 char *func_000AFD10(char *param_1)
 {
-    char *s=(char *)func_001266F0(param_1);
-    if (!s) return param_1;
-    if (D_00313958) {
-        char *p=s;
-        do { char c=*p++; if (!c) break; } while (1);
-        unsigned int n=(unsigned int)(p-s-1);
-        for(unsigned int i=0;i<n;i++) s[i]=(char)((-(int)(i&1))&0x1f)+0x21;
+    char *s = (char *)func_001266F0(param_1);
+    if (s) {
+        if (D_00313958) {
+            unsigned int n = strlen(s);
+            for (unsigned int i = 0; i < n; i++)
+                s[i] = ((char)i & 1) ? 0x40 : 0x21;
+        }
+        return s;
     }
-    return s;
+    return param_1;
 }
 
 int func_000AFDF0(int param)
