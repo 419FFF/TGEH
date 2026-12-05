@@ -9,7 +9,7 @@ void func_000B50A0(void) {
     D_00313BB0 = -1;
 }
 
-bool func_000B50B0(int param_1, int param_2) { extern char _D_00313BAC[]; int func_0013F2E9(...); int i; for(i=0;i<0x3144;i+=0x106c) if(i!=param_2 && _D_00313BAC[i] && !func_0013F2E9(_D_00313BAC+i,param_1)) return 0; return 1; }
+bool func_000B50B0(int param_1, int param_2) { extern char* _D_00313BAC; int func_0013F2E9(...); int i; int off; for(i=0,off=0;off<0x3144;off+=0x106c,i++) { if(i==param_2) continue; if(_D_00313BAC[off]==0) continue; if(!func_0013F2E9(_D_00313BAC+off,param_1)) return 0; } return 1; }
 
 undefined4 *func_000B5100(char *param_1,int param_2,int param_3) { int func_00116A90(...); int func_0006EB60(...); char c; int n; undefined4 *p; unsigned int size; p=(undefined4*)func_00116A90(0x40,1,1); size=(param_3+31)&~63; p[3]=size; p[4]=0; p[5]=0; p[2]=param_2; p[6]=func_00116A90(size*param_2,1,1); p[0]=func_0006EB60(p[3]); p[1]=func_0006EB60(p[3]); *(char*)(p+15)=1; while((c=*param_1)!=0) { ((char*)p)[0x1c+(param_1-(char*)0)]=c; param_1++; } return p; }
 
