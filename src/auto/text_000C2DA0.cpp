@@ -97,59 +97,61 @@ void func_000C2F80(float *param_1, float *param_2)
   int func_00137A90(...);
   extern float D_001D2F24;
   extern float D_001D2A2C;
-extern char D_00315995;
+  extern char D_00315995;
   __m128 dummy = _mm_setzero_ps();
   float *pfVar8;
-  C2FVec first, second, temp;
+  C2FVec vertices[3];
   float fVar11;
   float *pfVar12;
   int local_88;
   char *local_84;
-  float matrix[16];
+  volatile float matrix[16];
   
   local_84 = (char *)&D_00315715;
   do {
     if ((local_84[-1] != '\0') && (*local_84 == '\0')) {
       func_0011FED0(*(undefined4 *)(*(int *)(local_84 + 0x23) + 0x2c),matrix);
-      first.x = (float)((double)*(volatile float*)&matrix[12] + (double)*param_1);
-      first.y = (float)((double)*(volatile float*)&matrix[13] + (double)param_1[1]);
-      first.z = (float)((double)*(volatile float*)&matrix[14] + (double)param_1[2]);
+      vertices[1].x = (float)((double)matrix[12] + (double)param_1[0]);
+      vertices[1].y = (float)((double)matrix[13] + (double)param_1[1]);
+      vertices[1].z = (float)((double)matrix[14] + (double)param_1[2]);
       func_00137A20();
-      *(C2FVec*)&D_00332738 = first;
+      D_00332738=*(volatile unsigned*)&vertices[1].x; D_0033273C=*(volatile unsigned*)&vertices[1].y; D_00332740=*(volatile unsigned*)&vertices[1].z;
       func_00137A60(0xffffffff);
       func_00137A90(0,0);
-      second.x = (float)((double)*(volatile float*)&matrix[12] + (double)*param_2);
-      second.y = (float)((double)*(volatile float*)&matrix[13] + (double)param_2[1]);
-      second.z = (float)((double)*(volatile float*)&matrix[14] + (double)param_2[2]);
+      vertices[2].x = (float)((double)matrix[12] + (double)param_2[0]);
+      vertices[2].y = (float)((double)matrix[13] + (double)param_2[1]);
+      vertices[2].z = (float)((double)matrix[14] + (double)param_2[2]);
       func_00137A20();
-      *(C2FVec*)&D_00332738 = first;
+      D_00332738=*(volatile unsigned*)&vertices[1].x; D_0033273C=*(volatile unsigned*)&vertices[1].y; D_00332740=*(volatile unsigned*)&vertices[1].z;
       func_00137A60(0xffffffff);
       func_00137A90(0,0x3f800000);
       func_00137A20();
-      *(C2FVec*)&D_00332738 = first;
+      D_00332738=*(volatile unsigned*)&vertices[1].x; D_0033273C=*(volatile unsigned*)&vertices[1].y; D_00332740=*(volatile unsigned*)&vertices[1].z;
       func_00137A60(0xffffffff);
       func_00137A90(0,0);
       func_00137A20();
-      *(C2FVec*)&D_00332738 = second;
+      D_00332738=*(volatile unsigned*)&vertices[2].x; D_0033273C=*(volatile unsigned*)&vertices[2].y; D_00332740=*(volatile unsigned*)&vertices[2].z;
       func_00137A60(0xffffffff);
       func_00137A90(0,0x3f800000);
       local_88 = 0;
       pfVar12 = param_1 + 5;
       pfVar8 = param_2;
       do {
-        temp.z = (float)((double)*(volatile float*)&matrix[14] + (double)pfVar12[1]);
-        temp.y = (float)((double)*(volatile float*)&matrix[13] + (double)*pfVar12);
-        temp.x = (float)((double)*(volatile float*)&matrix[12] + (double)pfVar12[-1]);
+        double t;
+        vertices[0].z = (float)((double)matrix[14] + (double)pfVar12[1]);
+        vertices[0].y = (float)((double)matrix[13] + (double)pfVar12[0]);
+        vertices[0].x = (float)((double)matrix[12] + (double)pfVar12[-1]);
         func_00137A20();
-        *(C2FVec*)&D_00332738 = temp;
+        D_00332738=*(volatile unsigned*)&vertices[0].x; D_0033273C=*(volatile unsigned*)&vertices[0].y; D_00332740=*(volatile unsigned*)&vertices[0].z;
         func_00137A60(0xffffffff);
-        fVar11 = (float)((double)local_88 * D_001D2F24 * D_001D2A2C);
+        t = (double)local_88 * D_001D2F24;
+        fVar11 = (float)(t * D_001D2A2C);
         func_00137A90(*(unsigned int*)&fVar11,0);
-        temp.z = (float)((double)*(volatile float*)&matrix[14] + (double)pfVar8[6]);
-        temp.y = (float)((double)*(volatile float*)&matrix[13] + (double)*(float *)(((int)param_2 - (int)param_1) + (int)pfVar12));
-        temp.x = (float)((double)*(volatile float*)&matrix[12] + (double)pfVar8[4]);
+        vertices[0].z = (float)((double)matrix[14] + (double)pfVar8[6]);
+        vertices[0].y = (float)((double)matrix[13] + (double)*(float*)(((int)param_2 - (int)param_1) + (int)pfVar12));
+        vertices[0].x = (float)((double)matrix[12] + (double)pfVar8[4]);
         func_00137A20();
-        *(C2FVec*)&D_00332738 = temp;
+        D_00332738=*(volatile unsigned*)&vertices[0].x; D_0033273C=*(volatile unsigned*)&vertices[0].y; D_00332740=*(volatile unsigned*)&vertices[0].z;
         func_00137A60(0xffffffff);
         func_00137A90(*(unsigned int*)&fVar11,0x3f800000);
         local_88 = local_88 + 1;
@@ -157,19 +159,19 @@ extern char D_00315995;
         pfVar8 = pfVar8 + 4;
       } while (local_88 < 0x18);
       func_00137A20();
-      *(C2FVec*)&D_00332738 = first;
+      D_00332738=*(volatile unsigned*)&vertices[1].x; D_0033273C=*(volatile unsigned*)&vertices[1].y; D_00332740=*(volatile unsigned*)&vertices[1].z;
       func_00137A60(0xffffffff);
       func_00137A90(0,0);
       func_00137A20();
-      *(C2FVec*)&D_00332738 = second;
+      D_00332738=*(volatile unsigned*)&vertices[2].x; D_0033273C=*(volatile unsigned*)&vertices[2].y; D_00332740=*(volatile unsigned*)&vertices[2].z;
       func_00137A60(0xffffffff);
       func_00137A90(0,0x3f800000);
       func_00137A20();
-      *(C2FVec*)&D_00332738 = first;
+      D_00332738=*(volatile unsigned*)&vertices[1].x; D_0033273C=*(volatile unsigned*)&vertices[1].y; D_00332740=*(volatile unsigned*)&vertices[1].z;
       func_00137A60(0xffffffff);
       func_00137A90(0,0);
       func_00137A20();
-      *(C2FVec*)&D_00332738 = first;
+      D_00332738=*(volatile unsigned*)&vertices[1].x; D_0033273C=*(volatile unsigned*)&vertices[1].y; D_00332740=*(volatile unsigned*)&vertices[1].z;
       func_00137A60(0xffffffff);
       func_00137A90(0,0x3f800000);
     }
@@ -352,26 +354,23 @@ void func_000C3760(char param_1)
 
 void func_000C3830(void)
 {
-  extern undefined D_00316098;
-  extern undefined D_00316058;
+  extern char D_00316098;
+  extern int *D_00316058[];
   int func_00110420(...);
   int func_00110760(...);
-  int iVar1;
-  int *piVar2;
-  
-  if (D_00316098 != '\0') {
-    piVar2 = (int *)((undefined *)&D_00316058);
+  int **pp;
+
+  if (D_00316098) {
+    pp = D_00316058;
     do {
-      iVar1 = *piVar2;
-      if (*(int *)(iVar1 + 0x2c) != 0) {
-        func_00110420(iVar1,**(undefined4 **)(iVar1 + 0x2c));
+      if (((int *volatile *)*pp)[11] != 0) {
+        func_00110420(*pp, *((int *volatile *)*pp)[11]);
       }
-      func_00110760(*piVar2);
-      piVar2 = piVar2 + 1;
-    } while ((int)piVar2 < 0x3ff8);
+      func_00110760(*pp);
+      pp++;
+    } while ((int)pp < (int)&D_00316098);
   }
   D_00316098 = 0;
-  return;
 }
 
 void func_000C3880(void)
