@@ -277,7 +277,10 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
+#pragma optimize("s", on)
 int __stdcall func_0010D0FD(int a,int b,int c) { unsigned char f=*(unsigned char *)(c-11); int result; if(!(f&1)){ result=-1; goto done; } if(f&8){ result=*(int *)(c-24)-*(unsigned short *)(c-16); goto done; } result=(*(unsigned short *)(c-16)<<4)-*(unsigned char *)(c-10); done: return result; }
+#pragma optimize("", on)
+#pragma optimize("y", on)
 
 #pragma optimize("y", off)
 #pragma optimize("s", on)
