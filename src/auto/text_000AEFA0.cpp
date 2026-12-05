@@ -347,13 +347,12 @@ int func_00116FB0(...); int func_0013B280(...); int func_0013B380(...); void fun
 
 void func_000AFB10(void)
 {
-    int value = func_00109B91();
-    switch (value) {
-    case 1: case 2: case 7: case 8: case 9: D_00313B6C=0; break;
-    case 3: D_00313B6C=2; return;
-    case 4: D_00313B6C=1; return;
-    case 5: D_00313B6C=3; return;
-    case 6: D_00313B6C=4; return;
+    switch (func_00109B91()) {
+    case 3: D_00313B6C = 2; break;
+    case 4: D_00313B6C = 1; break;
+    case 5: D_00313B6C = 3; break;
+    case 6: D_00313B6C = 4; break;
+    case 1: case 2: case 7: case 8: case 9: D_00313B6C = 0; break;
     }
 }
 
