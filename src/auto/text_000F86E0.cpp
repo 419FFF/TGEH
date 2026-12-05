@@ -468,7 +468,7 @@ int func_000F9220(int param_1, undefined4 param_2)
   int func_0013F2E9(...);
   unsigned int i;
   for (i = 0; i < *(unsigned int *)(param_1 + 0x27c); i++) {
-    if (!func_0013F2E9(*(undefined4 *)(**(int **)(param_1 + 0x280) + 0 + *(int *)(*(int *)(param_1 + 0x280) + i * 0x18) - **(int **)(param_1 + 0x280) + 0x38), param_2))
+    if (!func_0013F2E9(*(undefined4 *)(*(int *)(*(int *)(param_1 + 0x280) + i * 0x18) + 0x38), param_2))
       return *(int *)(param_1 + 0x280) + i * 0x18;
   }
   return 0;
