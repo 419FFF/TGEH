@@ -64,6 +64,12 @@ void func_00102020(int param_1, int param_2, float param_3)
     func_00128840(*(int *)(param_1 + 0xb8), param_3);
 }
 
+int func_00128870(...);
+void func_00102070(int param_1, int param_2, float param_3)
+{
+  func_00128870(*(int *)(param_1 + 0xb8), (int)param_3);
+}
+
 void func_00102090(char a0) {
     extern char D_001E6230;
     D_001E6230 = a0;
@@ -120,7 +126,7 @@ Obj21C0 *__cdecl _func_001021C0(char *param_1, Obj21C0 *param_2, unsigned int pa
 {
   extern unsigned int D_00308158;
   extern int D_00324E98, D_00326110, D_00324D00, D_001E5ED0;
-  extern unsigned char D_001E6230;
+  extern char D_001E6230;
   extern char D_00324BCC[], D_001D5814[], D_001DE724[], D_001DE71C[];
   extern float D_001D27B8;
   int func_000F91D0(...);
@@ -139,56 +145,57 @@ Obj21C0 *__cdecl _func_001021C0(char *param_1, Obj21C0 *param_2, unsigned int pa
   if (*param_1 != 0) {
     local_4 = func_000F91D0(param_1);
   }
-  if (param_3 == D_00308158 && ((*(volatile unsigned char *)&param_2->flags10) & 1) && local_4 == 0) {
-    *(volatile unsigned char *)&param_2->flags10 &= 0xfe;
+  if (param_3 == D_00308158 && (param_2->flags10 & 1) && local_4 == 0) {
+    param_2->flags10 &= 0xfe;
   }
   p = func_00116A90(0x110, 1, 1);
   *(Obj21C0Copy *)p = *(Obj21C0Copy *)param_2;
-  *(volatile unsigned char *)&p->flags11 |= 0x40;
+  p->flags11 |= 0x40;
   p->b12 = 9;
   func_0011C410(D_00324BCC, (char *)p + 0x68, p);
   D_00324E98 = D_00324E98 + 1;
   p->fb6 &= 0xffdf;
   p->f7c = param_3;
-  if (((Bit0Byte *)&p->flags10)->b0) {
+  if (p->flags10 & 1) {
     p->fb6 = p->fb6 | 0x10;
   } else {
     p->fb6 = p->fb6 & 0xffef;
   }
   p->f80 = 0;
   if (D_001E5EC9 == 0) {
+    int r = func_0010F750(D_001D5814, D_00326110, 0xe0);
     p->fb8 = 0;
-    p->f2c = func_0010F750(D_001D5814, D_00326110, 0xe0);
+    p->f2c = r;
     return p;
   }
-  if (D_001E6230 == 0xff) {
-    p->fb4 = 1;
-  } else {
+  if (D_001E6230 != -1) {
     pf = func_0009C7A0(p, D_001DE724, 0);
-    if (pf == 0) {
-      p->fb4 = 0xff;
-    } else {
+    if (pf != 0) {
       p->fb4 = (unsigned char)(int)*pf;
+    } else {
+      p->fb4 = 0xff;
     }
     p->fb4 = p->fb4 & D_001E6230;
+  } else {
+    p->fb4 = 1;
   }
   pf = func_0009C7A0(p, D_001DE71C, 0);
-  if (*pf != D_001D27B8 && *pf != (float)D_001E5ED0) {
+  if (D_001D27B8 != *pf && (float)D_001E5ED0 != *pf) {
     p->fb4 = 0;
   }
   if (p->fb4 != 0) {
     int a;
     func_00101A10((int)param_2, (int)p, param_3);
     a = p->f78;
-    if (((*(unsigned char *)(a + 0x32) >> 4) & 1) == 0) {
-      p->fb6 = p->fb6 & 0xfff7;
-    } else {
+    if ((*(unsigned char *)(a + 0x32) >> 4) & 1) {
       p->fb6 = p->fb6 | 8;
+    } else {
+      p->fb6 = p->fb6 & 0xfff7;
     }
     p->f94 = *(int *)(a + 0x3c);
     p->fb0 = 0;
     p->f98 = 0x3f800000;
-    if (*(unsigned char *)(a + 0x1b) != 0 && (unsigned short)*(unsigned char *)(a + 0x1b) < *(unsigned short *)(a + 0x18)) {
+    if (*(unsigned char *)(a + 0x1b) != 0 && *(unsigned short *)(a + 0x18) > (unsigned short)*(unsigned char *)(a + 0x1b)) {
       p->fb8 = 0;
       p->f2c = D_00324D00;
       return p;
