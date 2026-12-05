@@ -354,7 +354,7 @@ void func_0005C800()
     D_002EEC04 = D_002EED14;
 }
 
-void _func_0005CC80(void){extern int D_002EEC00;extern float D_002EECA4,D_002EEC50,D_002EECAC,D_002EECA8;extern int D_00313B60;int _func_00061500(...);int _func_00063F30(int,float,float);if(D_002EEC00==6)_func_00061500();_func_00063F30(D_00313B60,(float)((double)D_002EECA4*D_002EEC50),(float)((double)D_002EECAC*D_002EECA8));}
+void _func_0005CC80(void){extern int D_002EEC00;extern float D_002EECA4,D_002EEC50,D_002EECAC,D_002EECA8;extern int D_00313B60;int _func_00061500(...);int _func_00063F30(int,float,float);if(D_002EEC00==6)_func_00061500();_func_00063F30(D_00313B60,(float)((double)D_002EEC50*D_002EECA4),(float)((double)D_002EECA8*D_002EECAC));}
 
 void func_0005CCC0(int param_1)
 {
