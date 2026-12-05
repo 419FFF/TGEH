@@ -154,6 +154,22 @@ void func_00070430(void)
   func_000688D0();
 }
 
+void func_00070560(int param_1)
+{
+  extern int D_002FA2F4;
+  extern float D_002FA304;
+  extern float D_001D27B0;
+  extern float D_001E3EF8;
+  extern float D_002FA2E8;
+  extern float D_002FA2D4;
+  float t;
+  D_002FA2F4 = param_1;
+  t = D_001D27B0 / D_001E3EF8;
+  D_002FA304 = t + t;
+  D_002FA2E8 = D_002FA2E8 + D_002FA304;
+  D_002FA2D4 = D_002FA2E8;
+}
+
 int func_000705A0(void) { extern int D_002FA2EC; switch (D_002FA2EC) { case 1: return 2; case 2: return 1; } return 1; }
 
 void func_000705C0(void) {
