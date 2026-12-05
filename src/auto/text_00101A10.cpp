@@ -9,6 +9,8 @@ struct FlagBits {
 
 struct S_102020 { char pad[0x32]; unsigned short b0:7; unsigned short b7:1; unsigned short b8:1; };
 
+struct S_102810 { char pad[0x31]; unsigned char level; unsigned short b0:3; unsigned short b3:1; };
+
 struct SoundInfo {
     char *str;
     int one;
