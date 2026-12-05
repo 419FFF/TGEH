@@ -145,7 +145,7 @@ char func_000B5690(void) {
     return D_00313F0E;
 }
 
-unsigned char func_000B56A0(void) { extern int D_00313EE4,D_00313EEC,D_00313EE8; unsigned int x; if(D_00313EE4 || !D_00313EEC) return 0; x=D_00313EE8; if((int)x>=0x14) return 0; x &= 0x80000003; if(x & 0x80000000) x=(x-1|0xfffffffc)+1; if(x) return 0; return 1; }
+unsigned char func_000B56A0(void) { extern int D_00313EE4,D_00313EEC,D_00313EE8; if((D_00313EE4 != 0 || D_00313EEC != 0) && D_00313EE8 < 0x14 && D_00313EE8 % 4 == 0) return 1; return 0; }
 
 void func_000B56D0(int param_1, int param_2, int param_3, int param_4)
 {
