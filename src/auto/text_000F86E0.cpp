@@ -450,21 +450,15 @@ if(owner) {
 
 undefined4 func_000F91D0(undefined4 param_1)
 {
-  extern undefined4 D_00324AF8;
+  extern uint D_00324AF8;
   int func_0011B4F0(...);
-  extern undefined D_00324968;
-  int iVar1;
-  uint uVar2;
-  
-  uVar2 = 0;
-  if (D_00324AF8 != 0) {
-    do {
-      iVar1 = func_0011B4F0(*(undefined4 *)(*(int *)(((undefined *)&D_00324968) + uVar2 * 4) + 0x38),param_1);
-      if (iVar1 == 0) {
-        return *(undefined4 *)(((undefined *)&D_00324968) + uVar2 * 4);
-      }
-      uVar2 = uVar2 + 1;
-    } while (uVar2 < D_00324AF8);
+  extern int D_00324968[];
+  uint i;
+
+  for (i = 0; i < D_00324AF8; i++) {
+    if (func_0011B4F0(*(undefined4 *)(D_00324968[i] + 0x38), param_1) == 0) {
+      return D_00324968[i];
+    }
   }
   return 0;
 }
