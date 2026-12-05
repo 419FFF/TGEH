@@ -38,6 +38,8 @@ void func_00039140(int p, undefined4 *out) { int func_000A2370(...); char func_0
 int func_000ACFB0(int,int);
 int func_00039190(int a,int b) { return func_000ACFB0(2,0); }
 
+void func_000391B0(int p) { int func_0009C7A0(...); int func_000A22B0(...); void func_000120B0(int,float,int,int); extern char D_001D445C; extern float D_001D27B0; unsigned int *q=(unsigned int*)func_0009C7A0(p,&D_001D445C,0); func_000A22B0(p+100,1,q[0],q[1],q[2],0x3e4ccccd); func_000120B0(p+0x150,(float)(q[1]-q[0])/(*(float*)&q[2])+D_001D27B0,1,0); }
+
 void func_00039220(int param_1, undefined4 *param_2)
 {
   int func_000A2370(...);
@@ -51,5 +53,97 @@ void func_00039220(int param_1, undefined4 *param_2)
     param_2[0x26] = 0;
   }
   return;
+}
+
+void func_00039260(int param_1,int param_2) {
+ int func_00011D20(...),func_00107C40(...),func_0009C7A0(...),func_000A22B0(...),func_0002D030(...);
+ extern int D_003251B8,D_00325200,D_00325150; extern int D_001D3FC4;
+ *(int*)(param_2+0x98)=0;*(int*)(param_2+0x9c)=0;*(int*)(param_2+0xa0)=0;
+ if(!func_00011D20(param_1)) {
+ *(int*)(param_1+0x160)=0;*(char*)(param_1+0x174)=1;*(int*)(param_1+0x16c)=0;
+ *(int*)(param_1+0x150)=*(int*)(param_2+0x40);*(int*)(param_1+0x154)=*(int*)(param_2+0x44);*(int*)(param_1+0x158)=*(int*)(param_2+0x48);
+ *(int*)(param_1+0x160)=0;*(int*)(param_1+0x178)=1;
+ func_00107C40(D_003251B8,param_1,0);func_00107C40(D_00325200,param_1,0);func_00107C40(D_00325150,param_1,0);
+ }
+ int *v=(int*)func_0009C7A0(param_1,&D_001D3FC4,0);
+ func_000A22B0(param_1+0x64,1,v[0],v[1],v[2],0x3e4ccccd);func_0002D030(param_1);
+}
+
+void func_00039330(int p, undefined4 *out) { extern int D_00324B08,D_00324B30; int func_000A2370(...); int func_00039140(...); int func_00044E50(...); if(func_000A2370(p+100)!=0||D_00324B08||D_00324B30) { func_00044E50(); return; } *out=0x1e; *(int*)((char*)out+0x410)=0; func_00039140(p,out); }
+
+void __cdecl func_00039380(int a,int b) { extern int __cdecl _func_00011D20(int); _func_00011D20(a); _func_00011D20(b); }
+
+void func_00039550(int param_1, int *param_2)
+{
+  extern float D_001E461C, D_001D39B4, D_001D3B18, D_001D27B8, D_001D37AC, D_001D27F4;
+  extern int D_00313B54;
+  extern char D_002EDDE8, D_001D3F60;
+  int func_0002F450(...);
+  int func_0006D7A0(...);
+  float func_0012EA60(...);
+  int func_0008BFB0(...);
+  int func_00011D20(...);
+  int func_00103210(...);
+  int func_00103960(...);
+  __declspec(align(16)) unsigned int loc[88];
+  float *pf = (float *)param_2;
+  float *lf = (float *)loc;
+  int i;
+  int dead;
+
+  dead = pf[0x27] > D_001D27B8;
+  pf[0x27] = pf[0x27] - D_001E461C * D_001D39B4;
+  if (pf[0x27] < D_001D3B18) {
+    param_2[0x27] = 0xc53b8000;
+  }
+  func_0002F450(param_1,param_2);
+  for (i = 0; i < 88; i++) loc[i] = 0;
+  lf[1] = D_001E461C * pf[0x26];
+  lf[3] = D_001E461C * pf[0x28];
+  lf[2] = D_001E461C * pf[0x27];
+  loc[0] = 0x15b;
+  loc[0x53] = (int)&D_002EDDE8;
+  func_0006D7A0(param_1,param_2 + 4,loc);
+  if (((loc[0x10] & 2) != 0) || ((loc[0x10] & 0x100) != 0) ||
+      (((loc[0x10] & 0x40) != 0 &&
+        (!((double)D_001D27B8 == (double)lf[0x28]) && (func_0012EA60(&loc[0x27]), lf[0x28] > D_001D37AC)))) ||
+      ((loc[0x10] & 0x20) != 0)) {
+    *param_2 = 2;
+    param_2[0x27] = 0;
+    func_0008BFB0(2);
+  }
+  else {
+    if (((loc[0x10] & 0x480) != 0) &&
+        (D_00313B54 != 5 || (char)func_00011D20(param_1) == 0)) {
+      *(char *)(param_2 + 0x104) = (char)((loc[0x10] >> 10) & 1);
+      param_2[0x105] = loc[0x25];
+      *param_2 = 0x4c;
+      func_0008BFB0(2);
+      return;
+    }
+    if (((loc[0x10] & 0x10) != 0) && (pf[0x27] < D_001D27B8) &&
+        (*(float *)(param_1 + 0x34) * D_001D27F4 < lf[0x24])) {
+      *param_2 = 0x10;
+      param_2[0x26] = 0;
+      param_2[0x28] = 0;
+      return;
+    }
+    if (((loc[0x10] & 0x200) == 0) || (lf[0x25] - pf[0x11] <= D_001D27B8)) {
+      param_2[0x6f] = 0;
+      return;
+    }
+    if (param_2[0x6f] == 0) {
+      int v = func_00103210(&D_001D3F60);
+      func_00103960(v,param_1,0);
+      param_2[0x26] = 0;
+      param_2[0x27] = 0;
+      param_2[0x28] = 0;
+    }
+    param_2[0x6f] = 1;
+    if (pf[0x27] < D_001D27B8) {
+      *param_2 = 2;
+      return;
+    }
+  }
 }
 
