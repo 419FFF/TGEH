@@ -133,7 +133,7 @@ default:
 }
 }
 
-int func_00083190(void *a, void *b) { extern int D_002FBB28,D_002FBB30,D_002FBB34; int func_0010F750(...); int func_000832D0(...); int *p=(int*)func_0010F750(a,D_002FBB28,0xf0); int x=func_000832D0(*(int*)((char*)b+0xc)); *(int*)((char*)p+0xe0)=x; if(x!=-1){((int*)&D_002FBB30)[x*2]= (int)p; ((int*)&D_002FBB34)[x*2]++;} return (int)p; }
+int func_00083190(void *a, void *b) { extern int D_002FBB28,D_002FBB30,D_002FBB34; int func_0010F750(...); int func_000832D0(...); int *p=(int*)func_0010F750(a,D_002FBB28,0xf0); p[0xe0/4]=func_000832D0(*(int*)((char*)b+0xc)); if(p[0xe0/4]!=-1){((int*)&D_002FBB30)[p[0xe0/4]*2]= (int)p; ((int*)&D_002FBB34)[p[0xe0/4]*2]++;} return (int)p; }
 
 void func_000831E0(int param_1)
 {
@@ -165,7 +165,7 @@ void func_000832B0(void)
   return;
 }
 
-int func_000832D0(const char *s) { extern const char D_001D6838[]; int i; for(i=0;i<7 && s[i]==D_001D6838[i]; ++i) {} return i == 7 ? -1 : 0; }
+int func_000832D0(const char *s) { extern const char D_001D6838[]; unsigned int i=0; while (i != 7 && s[i] == D_001D6838[i]) i++; return (int)(i != 7) - 1; }
 
 void func_000832F0(int *p, undefined4 q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CF90(...); float func_00131760(...); float func_0012EA60(...); extern float D_001D27B0,D_001D2B60,D_001D31C8,D_001D28C0,D_001D2C00,D_001D29D8,D_001D29E0,D_001D37AC; unsigned int i; *p=func_0011CD40(0x32,0x32,4,4,1);
 for(i=0;i<600;){
@@ -223,7 +223,7 @@ void func_00083550(int param_1)
 }
 
 extern float D_001D27B8;
-void func_00083590(int param_1){ int func_0011CFC0(...); int p=*(int*)(param_1+0x17c); if(D_001D27B8==*(float*)(p+4)) func_0011CFC0(param_1+0x54,0); else {func_0011CFC0(param_1+0x54,100);*(int*)(p+4)=0;} }
+void func_00083590(int param_1){ int func_0011CFC0(int, float); int p=*(int*)(param_1+0x17c); if(D_001D27B8==*(float*)(p+4)) func_0011CFC0(param_1+0x54,0.0f); else {func_0011CFC0(param_1+0x54,100000.0f);*(int*)(p+4)=0;} }
 
 void func_000835E0(void) {
     extern int D_001D6840;
