@@ -406,6 +406,28 @@ char *func_000AFD10(char *param_1)
     return param_1;
 }
 
+unsigned char *func_000AFD70(unsigned char *param_1)
+{
+    unsigned char *s;
+    unsigned char *p;
+    s = (unsigned char *)func_001266F0(param_1);
+    if (s != 0) {
+        D_00313960[0] = 0;
+        strcpy((char *)D_00313960, (char *)s);
+        p = (unsigned char *)func_0013EA50(D_00313960, 0x23);
+        if (p != 0) {
+            switch (func_000B06A0()) {
+            case 1: *p = '2'; break;
+            case 2: *p = '3'; break;
+            case 3: *p = '4'; break;
+            default: *p = '1'; break;
+            }
+        }
+        return D_00313960;
+    }
+    return param_1;
+}
+
 int func_000AFDF0(int param)
 {
   extern char D_001D89C0;
