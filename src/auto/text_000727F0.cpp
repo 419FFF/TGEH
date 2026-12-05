@@ -59,7 +59,23 @@ void func_000731E0(void)
   return;
 }
 
-void func_00073200(void){extern short _D_00313A78;extern float _D_001D29E0;extern int _D_001D5FEC;extern void __cdecl func_0013BA90(float);extern void __cdecl func_000ECEE0(int,int,int,int);extern bool func_000730B0(void);extern int func_000705A0(void);extern void __cdecl func_00070560(int); double x=(double)(short)_D_00313A78*(double)(float)_D_001D29E0;func_0013BA90((float)x);func_000ECEE0((int)&_D_001D5FEC,0,0,(int)func_000730B0);func_00070560(func_000705A0());func_0013BA90(1.0f);}
+void func_00073200(void)
+{
+    extern short _D_00313A78;
+    extern float _D_001D29E0;
+    extern int _D_001D5FEC;
+    extern void __cdecl func_0013BA90(float);
+    extern void __cdecl func_000ECEE0(int,int,int,int);
+    extern bool func_000730B0(void);
+    extern int func_000705A0(void);
+    extern void __cdecl func_00070560(int);
+    int i = _D_00313A78;
+    double d = i;
+    func_0013BA90((float)(d * _D_001D29E0));
+    func_000ECEE0((int)&_D_001D5FEC,0,0,(int)func_000730B0);
+    func_00070560(func_000705A0());
+    func_0013BA90(1.0f);
+}
 
 char func_00073250(void) {
     extern char D_002FA5B4;
