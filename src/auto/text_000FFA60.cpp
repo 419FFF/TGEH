@@ -1,6 +1,7 @@
 /* 25 functions from 0x000FFA60 to 0x00100A53, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
 
 void func_000FFA60(void) {
     extern int D_00324BA4;
