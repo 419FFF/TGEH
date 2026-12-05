@@ -176,7 +176,8 @@ void _func_0007E330(int *param)
   }
 }
 
-void *memset(void*,int,unsigned int);
+extern "C" void *memset(void*,int,unsigned int);
+#pragma intrinsic(memset)
 void func_0007E420(undefined4 *p,undefined4 *a,undefined4 *b,int c) { memset(p,0,0x3c); p[10]=b[0];p[11]=b[1];p[8]=a[0];p[9]=a[1];p[3]=p[4]=0x49742400;p[12]=c;*(char*)(p+14)=0; }
 
 void func_0007E470(int p) { int func_00116A90(...); int *q; float x,y; int z; if(*(int*)(p+0x60)==0 && (*(unsigned char*)(p+0x11)&2)) { q=(int*)func_00116A90(0x3c,1,1); x=*(float*)(p+0x38);y=*(float*)(p+0x40);z=*(int*)(p+0x48); *(int**)(p+0x60)=q; memset(q,0,0x3c); q[10]=*(int*)&x;q[11]=*(int*)&y;q[8]=*(int*)&x;q[9]=z;q[3]=q[4]=0x49742400;q[12]=0x42480000;((char*)q)[0x38]=0;*(unsigned char*)(p+0x11)|=0x20; } }
