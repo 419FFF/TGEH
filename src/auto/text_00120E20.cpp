@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 struct RenderState215E0 { int fields[21]; };
+struct Pair120F40 { int x; };
 
 extern int D_001E7D2C;
 extern unsigned char *D_0032B6F4;
