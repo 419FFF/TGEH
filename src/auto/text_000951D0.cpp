@@ -35,7 +35,7 @@ void func_00095610(void) {
     func_0011D0E0((int)&D_001D71F8);
 }
 
-void _func_00095620(void) { extern int D_00307BF0,D_00307BF8,D_00307BEC,D_00307BF4; D_00307BF0=0U; D_00307BF8=0U; D_00307BEC=0U; *(volatile unsigned*)(&D_00307BF4)=0xbf800000U; }
+void _func_00095620(void) { extern float D_00307BF0,D_00307BF8,D_00307BEC,D_00307BF4; D_00307BF0=0.0f; D_00307BF8=0.0f; D_00307BEC=0.0f; D_00307BF4=-1.0f; }
 
 void func_00095650(int a0, int a1) {
     extern int D_00307BF0;
