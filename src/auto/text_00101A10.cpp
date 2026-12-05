@@ -56,12 +56,10 @@ int func_00128840(int, float);
 void func_00110760(int);
 void func_00102020(int param_1, int param_2, float param_3)
 {
-    unsigned short flags = *(unsigned short *)(*(int *)(param_1 + 0x78) + 0x32);
-    if ((flags & 0x80) == 0) {
-        float factor = D_00324D0C;
-        if (flags & 0x100)
-            factor = D_00324D08;
-        param_3 = factor * param_3;
+    struct S_102020 *s = *(struct S_102020 **)(param_1 + 0x78);
+    unsigned char b = s->b7;
+    if (!(b & 1)) {
+        param_3 = (s->b8 ? D_00324D08 : D_00324D0C) * param_3;
     }
     func_00128840(*(int *)(param_1 + 0xb8), param_3);
 }
