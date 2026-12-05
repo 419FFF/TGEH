@@ -466,22 +466,10 @@ undefined4 func_000F91D0(undefined4 param_1)
 int func_000F9220(int param_1, undefined4 param_2)
 {
   int func_0013F2E9(...);
-  int iVar1;
-  int iVar2;
-  uint uVar3;
-  
-  uVar3 = 0;
-  if (*(int *)(param_1 + 0x27c) != 0) {
-    iVar2 = 0;
-    do {
-      iVar1 = func_0013F2E9(*(undefined4 *)(*(int *)(iVar2 + *(int *)(param_1 + 0x280)) + 0x38),
-                             param_2);
-      if (iVar1 == 0) {
-        return *(int *)(param_1 + 0x280) + uVar3 * 0x18;
-      }
-      uVar3 = uVar3 + 1;
-      iVar2 = iVar2 + 0x18;
-    } while (uVar3 < *(uint *)(param_1 + 0x27c));
+  unsigned int i;
+  for (i = 0; i < *(unsigned int *)(param_1 + 0x27c); i++) {
+    if (!func_0013F2E9(*(undefined4 *)(**(int **)(param_1 + 0x280) + 0 + *(int *)(*(int *)(param_1 + 0x280) + i * 0x18) - **(int **)(param_1 + 0x280) + 0x38), param_2))
+      return *(int *)(param_1 + 0x280) + i * 0x18;
   }
   return 0;
 }
