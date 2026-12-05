@@ -181,13 +181,19 @@ int func_0009CD40(int param1, int param2)
 void func_0009CDE0(int self)
 {
   int func_00110760(...);
-  int node = *(int *)(self + 0x28);
-  while (node != 0) {
-    if ((*(unsigned char *)(node + 6) & 8) == 0) {
-      func_0009CDE0(*(int *)node);
-      break;
+  int node;
+  for (;;) {
+    node = *(int *)(self + 0x28);
+    if (node != 0) {
+      do {
+        if ((*(unsigned char *)(node + 6) & 8) == 0)
+          break;
+        node = *(int *)(node + 0xc);
+      } while (node != 0);
     }
-    node = *(int *)(node + 0xc);
+    if (node == 0)
+      break;
+    func_0009CDE0(*(int *)node);
   }
   func_00110760(self);
 }
