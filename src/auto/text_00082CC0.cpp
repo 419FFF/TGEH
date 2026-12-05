@@ -151,7 +151,7 @@ undefined4 func_00083200(int param_1)
 
 void func_00083210(int a, int b) { extern int D_002FBB30,D_00308158; int func_0011FD20(...); int func_0011F920(...); int func_001105E0(...); int func_00095A30(...); int func_001206B0(...); int func_0011F960(...); int p=((int*)&D_002FBB30)[a*2]; if(p){func_0011FD20(); int q=func_0011F920(*(int*)(D_00308158+0x2c)); func_001105E0(p,b,0);func_00095A30(p);func_001206B0();func_0011F960(q);} }
 
-void func_00083260(void) { extern int D_002FBB2C,D_002FBB28,D_002FBB30,D_002FBB34; int func_00110370(...); struct {int a,b; void *c; int d;} local; if(!D_002FBB2C){local.a=0;local.b=0;local.c=func_000831E0;local.d=0;D_002FBB28=func_00110370(&local);D_002FBB30=0;D_002FBB34=0;} ++D_002FBB2C; }
+void func_00083260(void) { extern int D_002FBB2C,D_002FBB28,D_002FBB30,D_002FBB34; int func_00110370(...); if(D_002FBB2C==0){int local[7];local[4]=0;local[3]=(int)func_000831E0;local[1]=0;local[2]=0;D_002FBB28=func_00110370(local);D_002FBB30=0;D_002FBB34=0;} D_002FBB2C++; }
 
 void func_000832B0(void)
 {
