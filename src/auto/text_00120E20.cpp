@@ -332,4 +332,4 @@ char func_00121B50(short *out, float *in, int a, float scale)
 
 extern int D_001E7D2C;
 extern int D_001E7D30;
-
+struct S120F40 { int x; };
