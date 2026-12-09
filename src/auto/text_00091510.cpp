@@ -306,4 +306,6 @@ void func_00092300(void)
 
 #pragma optimize("", on)
 void _func_00092330(int p) { extern int D_00306E4C,D_00307DF8,D_00306E38,D_00306E3C,D_00306E48,D_0030809C,D_00306E40; extern float D_001D27B8; int func_00115170(...),func_00110060(...),func_0012F2E0(...),func_00110420(...),func_00110480(...),func_0011CFC0(...); char a[0x30],b[0x4c],c[0x0c]; int i,n; float *v; func_00115170(*(int*)(D_00307DF8+0x98),D_00306E4C,a);func_00110060(*(int*)(D_00307DF8+0x2c),b);func_0012F2E0(a,c); if(D_00306E38){n=*(int*)(p+0x15c);i=0;if(n>=4){v=(float*)(*(int*)(p+0x160)+0x78);do{if(v[-0x16]!=D_001D27B8){i++;goto tail;}if(v[0]!=D_001D27B8){i++;goto tail;}if(v[0x16]!=D_001D27B8){i+=2;goto tail;}if(v[0x2c]!=D_001D27B8){i+=3;goto tail;}i+=4;v+=0x58;}while(i<n-3);}tail:while(i<n){v=(float*)(*(int*)(p+0x160)+0x20+i*0x58);if(v[0]!=D_001D27B8)break;++i;}if(i==n){D_00306E38=0;func_00110420(*(int*)(D_00306E48+0xe0),D_00306E3C);func_00110480(D_0030809C,D_00306E3C,8);}}if(**(int**)(D_00307DF8+0x110)!=0x1b&&D_00306E38==0){D_00306E38=10;func_0011CFC0(D_00306E40+0x54,0x3a83126f);}}
-
+struct S91DE0_E { char pad[0x20]; int a; int b; char pad2[0x58-0x28]; };
+struct S91DE0_O { char pad[0x15c]; int n; S91DE0_E *e; };
+struct S91DE0_R { S91DE0_O *o; char pad[0x64]; char f68; char pad2[0x90-0x69]; };
