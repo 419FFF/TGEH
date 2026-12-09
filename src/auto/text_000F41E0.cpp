@@ -1,6 +1,7 @@
 /* 10 functions from 0x000F41E0 to 0x000F4C88, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+struct S_F4390 { undefined4 a; undefined4 v[3]; undefined4 x10; float x14; float x18; undefined4 x1c; undefined4 x20; };
 struct F49Frame {
  char pad[0x2c]; int *volatile parent;
  __forceinline void detach() {
