@@ -83,6 +83,24 @@ void func_0008D3A0(void)
         func_00138440(1);
     }
 }
+
+void func_0008D4F0(void)
+{
+  extern char D_002FE120[];
+  extern char *D_003028D0;
+  extern int D_003028D4;
+  int func_0011B990(...);
+  unsigned i;
+  char *p;
+  for (i = 0; i < 0x4800; i += 0x600)
+    *(int *)(D_002FE120 + i) = 0;
+  p = D_003028D0;
+  --*(short *)(p + 0x2a);
+  func_0011B990(p);
+  D_003028D0 = 0;
+  D_003028D4 = 0;
+}
+
 void func_0008D540(void)
 {
   extern char D_002FE120[];
@@ -177,11 +195,10 @@ int func_0011BF40(int,int);
 int func_0011BDD0(int,int);
 int func_0011B990(int);
 struct Blk0600 { char b[0x600]; };
-void func_0008D760(int param_1)
+void func_0008D760(int i)
 {
-    char *p = (char *)&D_002FE0D0;
-    param_1 = (int)(p + param_1 * 0x600);
-    func_00011CB0(param_1);
+    i = (int)&D_002FE0D0 + i * 0x600;
+    func_00011CB0(i);
 }
 
 void func_0008D780(int index,int *values) { float func_00131290(...); extern float D_002FE110,D_002FE114,D_002FE118,D_002FE11C; if(!values)return; int off=index*0x600; *(float *)((char *)&D_002FE110+off)=func_00131290(values[0],0,0x3f800000); *(float *)((char *)&D_002FE114+off)=func_00131290(values[1],0,0x3f800000); *(float *)((char *)&D_002FE118+off)=func_00131290(values[2],0,0x3f800000); *(float *)((char *)&D_002FE11C+off)=func_00131290(values[3],0,0x3f800000); }
