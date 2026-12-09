@@ -44,7 +44,10 @@ void func_001045F0(void) {
     func_00104200();
 }
 
-extern int _D_00324F70; unsigned char _func_00104600(void) { return (unsigned char)(_D_00324F70 != 0); }
+unsigned char func_00104600(void) {
+    extern int D_00324F70;
+    return D_00324F70 != 0;
+}
 
 void func_00104610(void)
 {
