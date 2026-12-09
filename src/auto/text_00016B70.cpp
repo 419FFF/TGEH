@@ -120,6 +120,7 @@ found:
  func_00016B70(D_002EB0B0 + i);
  if (*(float*)(D_002EB0B0 + i + 0xc) < D_001D2BE8) *(unsigned int*)(D_002EB0B0 + i + 0xc) = 0xc3480000;
 }
+#pragma optimize("", on)
 
 #pragma optimize("y", on)
 void func_00017840(int p)
