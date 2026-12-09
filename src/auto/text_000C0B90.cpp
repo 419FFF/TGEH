@@ -1,6 +1,7 @@
 /* 13 functions from 0x000C0B90 to 0x000C1AFB, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
 
 extern int D_00307DF8, D_00314D90;
 extern float D_00307DB4, D_001D27B0, D_001D27B8, D_001D27F8, D_001D35F8, D_001E461C, D_001D2B64, D_001D35FC, D_001D4EB0, D_001D2C00, D_001D27EC, D_001D9A24, D_001D5D00;
