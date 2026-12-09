@@ -220,24 +220,19 @@ unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
   return count;
 }
 
-void func_0011FCC0(int param_1, uint param_2)
+void func_0011FCC0(int *param_1, unsigned int param_2)
 {
   int func_001383B0(...);
-  int func_0011FED0(...);
-  int func_00137EF0(...);
-  uint uVar1;
-  undefined1 local_50 [76];
-  
+  void func_0011FED0(int, __m128 *);
+  void func_00137EF0(int, __m128 *, int);
+  unsigned int i;
+  __m128 local[4];
+
   func_001383B0();
-  uVar1 = 0;
-  if (param_2 != 0) {
-    do {
-      func_0011FED0(*(undefined4 *)(param_1 + uVar1 * 4),local_50);
-      func_00137EF0(*(undefined4 *)(*(int *)(param_1 + uVar1 * 4) + 0xe0),local_50,1);
-      uVar1 = uVar1 + 1;
-    } while (uVar1 < param_2);
+  for (i = 0; i < param_2; i++) {
+    func_0011FED0(param_1[i], local);
+    func_00137EF0(*(int *)(param_1[i] + 0xe0), local, 1);
   }
-  return;
 }
 
 void func_0011FD20(void) {
