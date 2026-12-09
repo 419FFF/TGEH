@@ -6,7 +6,7 @@ struct V4_13790 { int a, b, c, d; };
 
 void func_00013140(void){extern int D_002EAF90,D_002EAF94,D_002EAF98,D_002EAF9C,D_002EAFA0,D_002EAFA4,D_002EAFA8,D_002EAFAC,D_002EAFB0,D_002EAFB4,D_003104B4,D_0030C630,D_001E3628,D_001E3620;int func_000F8FA0(...);int func_00049480(...);int func_00105F80(...);int i;D_002EAF90=D_002EAF94=D_002EAF98=D_002EAF9C=D_002EAFA0=D_002EAFA4=D_002EAFA8=D_002EAFAC=D_002EAFB0=D_002EAFB4=0;for(i=1;i!=D_003104B4;i++){int p=*(int*)(D_0030C630+i*4);if(p){int k=*(unsigned char*)(p+21);int f=*(int*)(D_001E3628+k*12);if(f)((void(*)(int))f)(p);*(unsigned char*)(p+21)=0;if(D_001E3620)((void(*)(int))D_001E3620)(p);func_000F8FA0(p);}}func_00049480();func_00105F80();}
 
-void func_000131E0(float*p){extern float D_001D27B8,D_001D28AC;if(*p<D_001D27B8)*p=*p+D_001D28AC;if(*p>D_001D28AC)*p=*p-D_001D28AC;}
+void func_000131E0(float*p){extern float D_001D27B8,D_001D28AC;if(*p<D_001D27B8)*p=(float)((double)*p+D_001D28AC);if(*p>D_001D28AC)*p-=D_001D28AC;}
 
 void func_00013220(int param_1)
 {
