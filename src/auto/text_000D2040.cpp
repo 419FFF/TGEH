@@ -1,6 +1,7 @@
 /* 11 functions from 0x000D2040 to 0x000D2FEB, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
 static unsigned D_00311524;
 extern unsigned D_00313B60, D_00318D14, D_00318D10, D_0031A9AC, D_0031A9E8, D_0031A9D8;
 extern float D_0031A9B0, D_0031A9C4;
