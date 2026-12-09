@@ -421,4 +421,3 @@ void func_00065E70(int param_1)
 
 extern void *memcpy(void *, const void *, unsigned int);
 int func_00065EC0(int param_1, int param_2, int *param_3){extern int D_002F7734;int func_0010F750(...);struct S21 { int v[21]; };char *p=(char*)func_0010F750(param_1,D_002F7734,0x140);*(S21*)(p+0xe0)=*(S21*)param_3;*(int*)(p+0x134)=param_2;return (int)p;}
-static inline void func_00065550_helper(int v){extern int D_002F770C;extern float D_002F7710;int func_00110000(...);D_002F770C=3;D_002F7710=1.0f;func_00110000(v);}
