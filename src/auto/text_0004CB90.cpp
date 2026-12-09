@@ -28,7 +28,7 @@ void func_0004CBF0(int param_1)
 
 void func_0004CC00(int p){int func_0009A8A0(...);int func_001100A0(...);int func_0012F120(...);int func_001105E0(...);extern float D_001D314C,D_001D27B8,D_001D27B0;float a[19];int*q=(int*)a;longdouble r;if(*(int*)(p+0x110)==2){*(int*)(p+0x110)=0;r=func_0009A8A0();a[0]=(float)(r+r);func_001100A0(*(int*)(p+0x2c),q);*(int*)(p+0x118)=*(int*)(q[0]+0x30);*(int*)(p+0x11c)=*(int*)(q[0]+0x34);*(int*)(p+0x120)=*(int*)(q[0]+0x38);func_0012F120(q+1);q[5]=*(int*)(p+0x118);q[6]=*(int*)(p+0x11c);q[7]=*(int*)(p+0x120);q[1]=0x3f800000;q[10]=0;q[13]=0x3f800000;func_001105E0(*(int*)(p+0x2c),q+1,0);}switch(*(int*)(p+0x110)){case 0:r=*(float*)(p+0x114)-D_001D314C;*(float*)(p+0x114)=(float)r;if(r<D_001D27B8){*(int*)(p+0x110)=1;*(float*)(p+0x114)=0;}break;case 1:r=*(float*)(p+0x114)+D_001D314C;*(float*)(p+0x114)=(float)r;func_0012F120(q+1);q[5]=*(int*)(p+0x118);q[6]=*(int*)(p+0x11c);q[12]=*(int*)(p+0x114);q[7]=*(int*)(p+0x120);q[1]=0x3f800000;q[13]=0x3f800000;func_001105E0(*(int*)(p+0x2c),q+1,0);if(D_001D27B0<*(float*)(p+0x114)){*(int*)(p+0x110)=0;r=func_0009A8A0();*(float*)(p+0x114)=(float)(r+D_001D27B0);func_0012F120(q+1);q[5]=*(int*)(p+0x118);q[6]=*(int*)(p+0x11c);q[7]=*(int*)(p+0x120);q[1]=0x3f800000;q[10]=0;q[13]=0x3f800000;func_001105E0(*(int*)(p+0x2c),q+1,0);}}}
 
-void _func_0004CDF0(int p) { extern float D_001D2808,D_001D29F4; extern float _func_00131760(void); float x=_func_00131760()*D_001D2808; *(int*)(p+0x114)=2; *(float*)(p+0x110)=x+D_001D29F4; }
+void func_0004CDF0(int p) { extern float D_001D2808,D_001D29F4; extern float func_00131760(void); *(int*)(p+0x114)=2; *(float*)(p+0x110)=func_00131760()*D_001D2808+D_001D29F4; }
 
 void func_0004CE20(int p)
 {
@@ -117,6 +117,8 @@ unsigned char _func_0004D210(int unused, int obj) {
 }
 
 void __cdecl _func_0004D320(void *obj) { volatile int local[29]; volatile int a=1,b=0,c=0; local[0]=a; local[1]=b; local[2]=c; }
+
+void func_0004D960(int arg) { extern int D_00307D10; extern void func_000487A0(int, int); extern void func_00116FB0(int); func_000487A0(D_00307D10, *(int*)(*(int*)(arg + 0x110) + 0x3c)); func_00116FB0(*(int*)(arg + 0x110)); }
 
 void func_0004D990(int param_1)
 {
