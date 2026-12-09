@@ -370,7 +370,7 @@ void func_000658A0(Grid_658A0 *g)
   }
 }
 
-void func_00065C60(int p,volatile float f){extern volatile float D_001D27B8,D_001D27B0;unsigned int n=*(unsigned int*)(p+0x4c);int i=0;int off=0;while(i<(int)n){int base=*(int*)(p+0x50);*(volatile float*)(base+off+4)=f;if(f>D_001D27B8)*(volatile float*)(base+off)=D_001D27B0/f;else *(int*)(base+off)=0;i++;off+=0x58;}}
+void func_00065C60(int p,float f){extern float D_001D27B8,D_001D27B0;unsigned int i;for(i=0;i<*(unsigned int*)(p+0x4c);i++){*(float*)(*(int*)(p+0x50)+i*0x58+4)=f;if(f>D_001D27B8)*(float*)(*(int*)(p+0x50)+i*0x58)=D_001D27B0/f;else *(float*)(*(int*)(p+0x50)+i*0x58)=0.0f;}}
 
 void func_00065CC0(int p,int a,int b,float f){extern float D_001D27B8,D_001D27B0;int i=*(int*)(p+8)*b+a;*(float*)(*(int*)(p+0x50)+i*0x58+4)=f;if(f>D_001D27B8)*(float*)(*(int*)(p+0x50)+i*0x58)=D_001D27B0/f;else *(int*)(*(int*)(p+0x50)+i*0x58)=0;}
 
