@@ -84,6 +84,8 @@ void func_0008D3A0(void)
     }
 }
 
+void func_0008D4A0(void) { extern char D_002FE120[]; extern char D_00302920[]; extern char D_001D29C7[]; extern char D_001D6F3C[]; extern int D_003028D0; extern int D_003028D4; void func_00131990(char *); int func_0011BF40(char *, int); int func_0011BDD0(int, int); int *p = (int *)D_002FE120; do { *p = 0; p += 0x180; } while ((int)p < (int)D_00302920); func_00131990(D_001D29C7); D_003028D0 = func_0011BF40(D_001D6F3C, 0); D_003028D4 = func_0011BDD0(D_003028D0, 0); }
+
 void func_0008D4F0(void)
 {
   extern char D_002FE120[];
