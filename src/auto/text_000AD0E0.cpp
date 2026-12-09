@@ -248,10 +248,9 @@ void func_000ADD30(undefined4 *param_1)
 
 void func_000ADD50(int param_1, undefined4 *param_2)
 {
-  int __stdcall func_0013E9DB(int,int,int);
+  int func_0013E9DB(...);
   int func_00116A90(...);
-  int iVar1=func_0013E9DB(*param_2,1,1);
-  *(undefined4 *)(param_1+8)=func_00116A90(iVar1*0x18);
+  *(undefined4 *)(param_1+8)=func_00116A90(func_0013E9DB(*param_2)*0x18,1,1);
 }
 
 void func_000ADD80(int param_1, undefined4 *param_2)
