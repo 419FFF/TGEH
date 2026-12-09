@@ -7,6 +7,87 @@ struct S36_00126EC0 { int v[9]; };
 struct Hdr_00126EC0 { int idlen, f1, f2, f3, f4, depth, f6, f7, w, h, bpp, f11; };
 static inline void clampb_00126750(unsigned char *p) { int v = *p; if (v <= 0) *p = 0; else if (v >= 255) *p = 255; else *p = (unsigned char)v; }
 
+int func_00126330(int name)
+{
+  extern int D_00331540;
+  int func_00116A90(...); int func_00117100(...); int func_00131C80(...);
+  int func_00131FD0(...); int func_00131D60(...); int func_00131D10(...);
+  int func_00117130(...); int func_00116E50(...); int func_00116FB0(...);
+  int func_0011C3B0(...);
+  char line[0x1000]; char key[0x1000]; char val[0x1000];
+  volatile int f;
+  int voff;
+  char *keys = 0;
+  char *vals = 0;
+  int *res = (int *)func_00116A90(0x20, 1, 1);
+  int koff = 0;
+  int len;
+  voff = 0;
+  func_00117100();
+  f = func_00131C80(name, 0);
+  while (!(char)func_00131FD0(f)) {
+    int i = 0;
+    while (!(char)func_00131FD0(f)) {
+      func_00131D60(f, &line[i], 1);
+      if (line[i] == '\r') { line[i] = 0; break; }
+      if (line[i] != '\n') i++;
+      line[i] = 0;
+    }
+    if (line[0] != ';') {
+      unsigned int n = 0;
+      len = slen_00127200(line);
+      while (n < (unsigned int)len) {
+        if (line[n] == ' ' || line[n] == '\t') break;
+        key[n] = line[n];
+        n++;
+        len = slen_00127200(line);
+      }
+      key[n] = 0;
+      while (n < (unsigned int)slen_00127200(line)) {
+        if (line[n] != ' ' && line[n] != '\t') break;
+        n++;
+      }
+      {
+        char *s = line + n; char c;
+        do { c = *s; s[val - line - n] = c; s++; } while (c);
+      }
+      if ((len = slen_00127200(key)) != 0 || (len = slen_00127200(val)) != 0) {
+        char *s; char c;
+        keys = (char *)func_00116E50(keys, slen_00127200(key) + koff + 1, 1, 1);
+        s = key;
+        do { c = *s; s[koff + keys - key] = c; s++; } while (c);
+        koff += slen_00127200(key) + 1;
+        vals = (char *)func_00116E50(vals, slen_00127200(val) + voff + 1, 1, 1);
+        s = val;
+        do { c = *s; s[voff + vals - val] = c; s++; } while (c);
+        voff += slen_00127200(val) + 1;
+        res[3]++;
+      }
+    }
+  }
+  func_00131D10(f);
+  func_00117130();
+  res[4] = func_00116A90(res[3] * 4, 1, 1);
+  res[5] = func_00116A90(res[3] * 4, 0x20, 1);
+  res[7] = func_00116A90(voff, 1, 1);
+  memcpy((void *)res[7], vals, voff);
+  res[6] = func_00116A90(koff, 1, 1);
+  memcpy((void *)res[6], keys, koff);
+  func_00116FB0(keys);
+  func_00116FB0(vals);
+  {
+    unsigned int i; int ko = 0, vo = 0;
+    for (i = 0; i < (unsigned int)res[3]; i++) {
+      ((int *)res[4])[i] = res[6] + ko;
+      ko += slen_00127200((char *)((int *)res[4])[i]) + 1;
+      ((int *)res[5])[i] = res[7] + vo;
+      vo += slen_00127200((char *)((int *)res[5])[i]) + 1;
+    }
+  }
+  func_0011C3B0(&D_00331540, res, res);
+  return (int)res;
+}
+
 void func_001266B0(int param_1)
 {
   int func_0011C3E0(...);
@@ -23,24 +104,14 @@ void func_001266B0(int param_1)
 #pragma intrinsic(memset)
 int func_001266F0(int key) {
  extern int *D_00331540; int func_0011B4F0(...);
- int *list=D_00331540;
- while(list!=0) {
+ int *list;
+ for(list=D_00331540;list!=0;list=(int *)list[0]) {
   int *block=(int *)list[2];
-  int count=*(int *)((char *)block+0xc);
-  unsigned int i=0;
-  if((unsigned int)count>0) {
-   while(i<(unsigned int)count) {
-    int *names=(int *)*(int *)((char *)block+0x10);
-    int name=names[i];
-    int r=func_0011B4F0(name,key);
-    if(r==0) {
-     int *out=(int *)*(int *)((char *)block+0x14);
-     return out[i];
-    }
-    ++i;
-   }
+  unsigned int i;
+  for(i=0;i<*(unsigned int *)((char *)block+0xc);i++) {
+   if(func_0011B4F0(((int *)block[4])[i],key)==0)
+    return ((int *)block[5])[i];
   }
-  list=(int *)list[0];
  }
  return 0;
 }
@@ -140,18 +211,18 @@ extern float D_001D66D8;
 extern double D_001DF0B0;
 unsigned char func_00126960(float, float, float);
 unsigned char __ftol2(float);
-void func_00126A40(unsigned char a,unsigned char c,unsigned char b,unsigned char *p4,unsigned char *p5,unsigned char *p6)
+void __fastcall func_00126A40(unsigned char c,unsigned char b,unsigned char a,unsigned char *p4,unsigned char *p5,unsigned char *p6)
 {
  unsigned char r;
  float hue,saturation;
- double light;
+ float light;
  if(a>0){int v=a;if(v<239)a=(unsigned char)v;else a=239;}else a=0;
  if(c>0){int v=c;if(v<240)c=(unsigned char)v;else c=240;}else c=0;
  if(b>0){int v=b;if(v<240)b=(unsigned char)v;else b=240;}else b=0;
  hue=(double)(int)(a*360)*D_001D6014;
  saturation=(double)(int)c*D_001D6014;
  light=(double)(int)b*D_001D6014;
- if((double)saturation!=D_001D27B8){
+ if(D_001D27B8!=(double)saturation){
   if(b<=120)saturation=((double)saturation+D_001D27B0)*light;
   else saturation=((double)saturation+light)-light*saturation;
   light=(light+light)-saturation;
