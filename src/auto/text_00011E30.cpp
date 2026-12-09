@@ -307,6 +307,21 @@ void func_000127A0(void)
   }
 }
 
+void _func_00012890(int param_1)
+{
+  extern unsigned int _D_002EAF90[];
+  int i;
+  if ((*(unsigned char *)(param_1 + 0x11) & 0x10) == 0) {
+    for (i = 0; i < 10; ++i) {
+      if (_D_002EAF90[i] == 0) {
+        _D_002EAF90[i] = param_1;
+        *(unsigned short *)(param_1 + 0x10) = (*(unsigned short *)(param_1 + 0x10) & 0xffcf) | 0x1000;
+        return;
+      }
+    }
+  }
+}
+
 extern unsigned int _D_002EAF90[10];
 extern float _D_001D286C, _D_001D2868, _D_001D2874;
 extern float _D_001E461C, _D_001D27B8;
