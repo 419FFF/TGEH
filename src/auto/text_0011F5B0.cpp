@@ -1,6 +1,7 @@
 /* 19 functions from 0x0011EE40 to 0x0011FE22, found by Ghidra. */
 #include "common.h"
 struct V3f { int x, y, z; };
+struct S6C_0011FD80 { int d[27]; };
 #include "ghidra.h"
 #include <xmmintrin.h>
 struct Slot80 { int ent; float w; unsigned pri; };
