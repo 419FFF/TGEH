@@ -279,13 +279,14 @@ void func_000BC4A0(void)
 }
 
 void func_000BC990(int a, int b) {
- int func_0009C590(...);
- int func_00110060(...);
- int func_001105E0(...);
- char local[64];
- int p=func_0009C590(b);
- func_00110060(*(int *)(p+0x2c), local);
- func_001105E0(*(int *)(a+0x2c), local, 1);
+ int func_0009C590(int);
+ void func_00110060(int, __m128 *);
+ void func_001105E0(int, __m128 *, int);
+ __m128 local[4];
+ int q=*(int *)(func_0009C590(b)+0x2c);
+ func_00110060(q, local);
+ int r=*(int *)(a+0x2c);
+ func_001105E0(r, local, 1);
 }
 
 void func_000BC9D0(float param_1)
