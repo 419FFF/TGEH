@@ -265,30 +265,22 @@ void __cdecl _func_0011FD40(void)
     ++_D_003291BC;
 }
 
-undefined4 func_0011FD80(undefined4 *param_1)
+char func_0011FD80(struct S6C_0011FD80 *p)
 {
-  extern undefined D_003291C8;
+  extern struct S6C_0011FD80 D_003291C8;
   int func_0013AEC0(...);
   int func_00117370(...);
   int func_00137690(...);
-  extern undefined4 D_003291C0;
+  extern int D_003291C0;
   int func_00128D90(...);
-  extern undefined4 D_003291F4;
-  extern undefined4 D_003291F0;
+  extern int D_003291F4;
+  extern int D_003291F0;
   int func_0011FEA0(...);
-  extern undefined D_00329278;
-  int iVar1;
-  undefined4 *puVar2;
-  
-  puVar2 = (undefined4 *)((undefined *)&D_003291C8);
-  for (iVar1 = 0x1b; iVar1 != 0; iVar1 = iVar1 + -1) {
-    *puVar2 = *param_1;
-    param_1 = param_1 + 1;
-    puVar2 = puVar2 + 1;
-  }
+  extern char D_00329278;
+  D_003291C8 = *p;
   func_0013AEC0();
-  func_00117370(((undefined *)&D_003291C8));
-  func_00137690(((undefined *)&D_003291C8));
+  func_00117370(&D_003291C8);
+  func_00137690(&D_003291C8);
   D_003291C0 = 1;
   func_00128D90(D_003291F4);
   if (D_003291F0 == 0) {
