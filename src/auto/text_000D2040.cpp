@@ -7,6 +7,8 @@ extern float D_0031A9B0, D_0031A9C4;
 extern bool D_0031A9F6, D_0031A9F4, D_0031A9F5, D_0031A954, D_0031A955, D_0031A9E4;
 extern char D_0031AC49, D_00318D1C, D_00318E30, D_0031A9B4, D_0031A9E0, D_001DAA80, D_001DAA94;
 extern unsigned short D_0031151E;
+struct S_0031B3C0 { int key; char val; char pad[0x3b]; };
+extern S_0031B3C0 D_0031B3C0[16];
 
 #pragma optimize("y", on)
 void _func_000D2040(void)
