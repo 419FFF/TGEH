@@ -356,4 +356,5 @@ void func_000D2F90(void* param_1) {
  func_0012F610(local+12,&D_0031B870);
  func_0012E5F0(param_1,&D_0031AE30,local+12);
 }
+#pragma optimize("y", off)
 
