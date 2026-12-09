@@ -315,6 +315,7 @@ int func_000D2D40(int key)
  return -1;
 }
 #pragma optimize("", on)
+#pragma optimize("y", on)
 unsigned char __fastcall func_000D2D70(void* p,int a,int b) {
  extern float _D_001D27B8,_D_001D27B0;
  *(char*)((char*)p+0xe0)=1;
