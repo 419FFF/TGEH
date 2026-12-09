@@ -95,7 +95,7 @@ void func_00097260(int param_1)
   return;
 }
 
-void __stdcall func_000972C0(int start,int step,int count,void (*fn)(void)){int i=count-1;if(i>=0){int p=start;do{fn();p+=step;i--;}while(i>=0);}}
+void __stdcall func_000972C0(char *p, int step, int count, void (MeshObj::*fn)()) { while (--count >= 0) { (((MeshObj *)p)->*fn)(); p += step; } }
 
 void _func_000972F0(void)
 {
