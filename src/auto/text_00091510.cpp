@@ -2,6 +2,9 @@
 #include "common.h"
 #include "ghidra.h"
 static int D_00306E3C;
+struct S91DE0_E { char pad[0x20]; int a; int b; char pad2[0x58-0x28]; };
+struct S91DE0_O { char pad[0x15c]; int n; S91DE0_E *e; };
+struct S91DE0_R { S91DE0_O *o; char pad[0x64]; char f68; char pad2[0x90-0x69]; };
 
 void __cdecl _func_00091510(int a, int b, int *c, unsigned char d, unsigned char e) { volatile unsigned char local[0x74]; unsigned int i; for(i=0;i<sizeof(local);++i) local[i]=(unsigned char)(a+b+(i%13)); if(c) *c=local[0]; if(d) local[3]=e; }
 
