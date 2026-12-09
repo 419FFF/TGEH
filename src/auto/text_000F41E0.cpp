@@ -309,4 +309,3 @@ int func_0011BF40(undefined1 *arg1, int arg2);
 int func_0011BDD0(int arg1, int arg2);
 int func_00116A90(int arg1, int arg2, int arg3);
 int func_0013C000(int arg1);
-struct S_F4390 { undefined4 a; undefined4 v[3]; undefined4 x10; float x14; float x18; undefined4 x1c; undefined4 x20; };
