@@ -60,11 +60,11 @@ float func_0011F6C0(int *spline, unsigned int steps)
 int __cdecl _func_0011F890(int a, unsigned int *b)
 {
     extern int _D_00328200;
-    extern void *memcpy(void *, const void *, unsigned int);
     int _func_0010F750(...), _func_00137CF0(...);
-    int *p = (int *)_func_0010F750(a, _D_00328200, 0x110);
-    p[0x38] = _func_00137CF0(b);
-    memcpy((char *)p + 0xe4, b, 0x24);
+    struct S9 { int v[9]; };
+    char *p = (char *)_func_0010F750(a, _D_00328200, 0x110);
+    *(int *)(p + 0xe0) = _func_00137CF0(b);
+    *(S9 *)(p + 0xe4) = *(S9 *)b;
     return (int)p;
 }
 void __cdecl _func_0011F8D0(int *a, unsigned int *b)
