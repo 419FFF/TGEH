@@ -344,4 +344,4 @@ void func_000903F0(int *param_1, undefined4 param_2)
   func_0011CFC0(param_2,0x447a0000);
   return;
 }
-
+struct S_00302E20 { int a[3]; float c; int d; float t; int r[22]; };
