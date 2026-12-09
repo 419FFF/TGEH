@@ -396,7 +396,7 @@ void _func_00065D90(int param_1, float param_2, int param_3, int param_4)
   *(int *)(param_1 + 0x38) = param_4;
 }
 
-int func_00065DB0(int p,float value,int *src){int func_00116E50(...);int count=*(int *)(p+0x70);int size=count*20;int base=func_00116E50(*(int *)(p+0x74),size+20,1,1);*(int *)(p+0x74)=base;float *entry=(float *)(size+(char *)base);entry[4]=value;int *dst=(int *)(*(int *)(p+0x74)+size);dst[0]=src[0];dst[1]=src[1];dst[2]=src[2];dst[3]=src[3];*(int *)(p+0x70)=*(int *)(p+0x70)+1;return count;}
+int func_00065DB0(int p,float value,int *src){struct E{int v[4];float f;};int func_00116E50(...);int count=*(int *)(p+0x70);int size=count*0x14;struct E *base=(struct E*)func_00116E50(*(int *)(p+0x74),size+0x14,1,1);*(struct E **)(p+0x74)=base;base[count].f=value;int *dst=(int *)(*(int *)(p+0x74)+size);dst[0]=src[0];dst[1]=src[1];dst[2]=src[2];dst[3]=src[3];*(int *)(p+0x70)=*(int *)(p+0x70)+1;return count;}
 
 int func_00065E10(int p,int *src,int value){int func_00116E50(...);float func_0012E8C0(...);int count=*(int *)(p+0x78);int size=count*16;int base=func_00116E50(*(int *)(p+0x7c),size+16,1,1);*(int *)(p+0x7c)=base;char *dst=(char *)size+base;*(int *)(dst)=src[0];*(int *)(dst+4)=src[1];*(int *)(dst+8)=src[2];float v=func_0012E8C0(src,value);*(float *)((char *)size+*(int *)(p+0x7c)+12)=v;*(int *)(p+0x78)=*(int *)(p+0x78)+1;return count;}
 
