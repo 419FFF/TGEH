@@ -106,13 +106,6 @@ found:
 }
 
 int func_00016B70(...);
-static __forceinline int FindSlot176F0(int id)
-{
- extern int D_00314240;
- int *p = (int*)(D_00314240 + 0x1b30);
- for (int i = 0; i < 0x14; i++, p += 0x28) if (*p == id) return i;
- return -1;
-}
 #pragma optimize("y", on)
 void func_000176F0(int param_1)
 {
