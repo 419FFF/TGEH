@@ -85,6 +85,19 @@ void func_000120B0(int param_1, undefined4 param_2, undefined4 param_3, undefine
   return;
 }
 
+void func_000120E0(int param_1)
+{
+  int func_00099EB0(...);
+  extern float D_001E461C;
+  extern float D_001D27B8;
+  if (*(int *)(param_1 + 0x14) != -0x40800000) {
+    if ((*(float *)(param_1 + 0x14) -= D_001E461C) < D_001D27B8) {
+      *(char *)(param_1 + 0x25) = 0;
+      func_00099EB0(param_1 + 0x20);
+    }
+  }
+}
+
 unsigned char func_00012120(int obj, int *pos, int *arg, int transform, unsigned char c)
 {
  extern int D_00307DF8, D_003251B8, D_00325200, D_00325150;
