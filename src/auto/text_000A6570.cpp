@@ -50,6 +50,59 @@ int func_000A6690(void) {
     return D_00312B00;
 }
 
+void func_000A66A0(void)
+{
+  extern int D_003080AC, D_00312B00;
+  extern int D_00312A90, D_00312A94, D_00312A98, D_00312A9C, D_00312AA0;
+  extern int D_00312A10, D_00312A14, D_00312A18, D_00312A1C, D_00312A20;
+  extern char D_00312AB0[], D_00312A30[], D_00312950[], D_003129C0[];
+  extern unsigned char D_001E48B8[], D_00314ED8;
+  extern float D_00314E78, D_001D2800, D_001D27EC, D_00312A80;
+  extern float D_00312930, D_003129A0;
+  extern int D_00312934, D_00312938, D_0031293C, D_00312940;
+  extern int D_003129A4, D_003129A8, D_003129AC, D_003129B0;
+  extern int func_000845F0(int, int, int, int, int, int, int, int, char *, int);
+  extern int func_0012F120(char *);
+  float fVar1, local_c;
+  int i;
+  unsigned uVar3;
+
+  if (D_00312B00 != 0 && D_003080AC != 5 && D_003080AC != 6 && D_003080AC != 2)
+  {
+    func_000845F0(D_00312A90, D_00312A94, D_00312A98, D_00312A9C, 0x3f060a8b, 0x447a0000,
+                  0x3faaaaab, D_00312AA0, D_00312AB0, 1);
+    func_000845F0(D_00312A10, D_00312A14, D_00312A18, D_00312A1C, 0x3f060a8b, 0x447a0000,
+                  0x3faaaaab, D_00312A20, D_00312A30, 1);
+    uVar3 = D_001E48B8[D_00314ED8];
+    D_00314E78 = (*(float *)&D_00312A10 - *(float *)&D_00312A90) / (int)(uVar3 + 1);
+    if ((uVar3 & 1) == 0) {
+      local_c = (float)((int)uVar3 >> 1);
+      fVar1 = (float)(local_c * (long double)D_00314E78);
+      fVar1 = (float)((D_001D2800 - fVar1) + D_00314E78 * (long double)D_001D27EC);
+    } else {
+      local_c = (float)((int)uVar3 >> 1);
+      fVar1 = (float)(local_c * (long double)D_00314E78);
+      fVar1 = (float)(D_001D2800 - fVar1);
+    }
+    for (i = 0; i < (int)uVar3; i++) {
+        D_00312934 = 0x43160000;
+        D_00312938 = 0x440c0000;
+        D_0031293C = 0x440c0000;
+        D_00312930 = (float)((float)i * (long double)D_00314E78 + fVar1);
+        func_0012F120(D_00312950);
+        func_000845F0(*(int *)&D_00312930, D_00312934, D_00312938, D_0031293C, 0x3f060a8b, 0x447a0000,
+                      0x3faaaaab, D_00312940, D_00312950, 1);
+    }
+    D_003129A4 = 0x43160000;
+    D_003129A8 = 0x440c0000;
+    D_003129AC = 0x440c0000;
+    D_003129A0 = (float)((local_c + (long double)D_00312A80) * D_00314E78 + fVar1);
+    func_0012F120(D_003129C0);
+    func_000845F0(*(int *)&D_003129A0, D_003129A4, D_003129A8, D_003129AC, 0x3f060a8b, 0x447a0000,
+                  0x3faaaaab, D_003129B0, D_003129C0, 1);
+  }
+}
+
 void func_000A68F0(int a0) {
     extern int D_00312A80;
     D_00312A80 = a0;
@@ -83,12 +136,13 @@ unsigned char __fastcall func_000A6970(int index, int unused)
   return result;
 }
 
-int func_000A6990(unsigned limit)
+char func_000A6990(unsigned limit)
 {
   extern unsigned _D_00313B00, _D_00312C4C;
   extern int func_0013B380(unsigned);
-  unsigned value = func_0013B380(_D_00313B00) - _D_00312C4C;
-  return value > limit;
+  char result = 0;
+  if (func_0013B380(_D_00313B00) - _D_00312C4C > limit) result = 1;
+  return result;
 }
 
 unsigned char __fastcall func_000A69C0(int unused, int unused2)
@@ -136,16 +190,16 @@ void func_000A6A40(void)
   }
 }
 
-void func_000A6B90(void *object, float x, float y, float w, float h)
-{
-  extern float D_001D27EC;
-  extern void func_000A6AA0(float, float, float, float);
-  float dw = w * D_001D27EC;
-  float dh = h * D_001D27EC;
-  func_000A6AA0(x, y, dw, dh);
-  func_000A6AA0(x + dw, y, dw, dh);
-  func_000A6AA0(x, y + dh, dw, dh);
-  func_000A6AA0(x + dw, y + dh, dw, dh);
+void func_000A6B90(float x,float y,float w,float h) {
+extern float D_001D27EC;
+extern void func_000A6AA0(float,float,float,float);
+w=w*0.5f; h=h*0.5f;
+func_000A6AA0(x,y,w,h);
+float right=(double)x+w;
+func_000A6AA0(right,y,w,h);
+y=(double)y+h;
+func_000A6AA0(x,y,w,h);
+func_000A6AA0(right,y,w,h);
 }
 
 void func_000A6C20(int param)
@@ -223,6 +277,91 @@ void func_000A6F80(void)
   default: func_0006E860(); return;
   }
 }
+
+void func_000A7030(void)
+{
+  extern int D_00312C40, D_00312C44, D_00312B08;
+  extern char D_001D76B0, D_001D76A8, D_001D76A4, D_001D7698, D_001D7688, D_001D7678, D_001D7668, D_001D7660, D_001D572C;
+  extern float D_001D2BF8, D_001D7600;
+  int func_000A6F80(...);
+  int func_000ECF20(...);
+  int func_00120B80(...);
+  int func_000A6DC0(...);
+  int func_000AFD10(...);
+  int func_000A6CE0(...);
+  int func_000A6C20(...);
+  int func_000727F0(...);
+  int func_0013E469(...);
+  float func_00121A30(...);
+  void func_00064460(int, float);
+  int func_0009A1E0(...);
+  int func_0006E960(...);
+  int func_00120BA0(...);
+  void func_000A6B90(int, int, int, int);
+  int local_90[4];
+  char local_80[128];
+
+  switch (D_00312C40) {
+  case 0:
+    D_00312C44 = 1;
+    func_000A6F80();
+    return;
+  case 1:
+    func_000ECF20(&D_001D76B0);
+    D_00312C44 = 2;
+    func_000A6F80();
+    return;
+  case 2:
+    func_000ECF20(&D_001D76A8);
+    D_00312C44 = 3;
+    func_000A6F80();
+    return;
+  case 5:
+    func_000ECF20(&D_001D76A4);
+    D_00312C44 = 9;
+    func_000A6F80();
+    return;
+  }
+  local_90[0] = 0;
+  local_90[1] = 0;
+  local_90[2] = 0;
+  local_90[3] = 0x3f800000;
+  func_00120B80(local_90, 0);
+  switch (D_00312C40) {
+  case 3:
+    func_000A6B90(0, 0, 0x44200000, 0x43f00000);
+    break;
+  case 4:
+    func_000A6DC0();
+    break;
+  case 6:
+    func_000A6B90(0, 0, 0x44200000, 0x43f00000);
+    func_000A6CE0(func_000AFD10(&D_001D7698, 0x42200000, 0x43aa0000, 0x3f800000));
+    break;
+  case 7:
+    func_000A6C20(&D_001D7688);
+    break;
+  case 10:
+    func_000727F0();
+    break;
+  case 0xc:
+  case 0xd:
+  case 0xe:
+  case 0x10:
+  case 0x11:
+    {
+    int a = func_000AFD10(&D_001D7678);
+    int b = func_000AFD10(&D_001D7668, a);
+    func_0013E469(local_80, &D_001D7660, b);
+    func_000A6C20(local_80);
+    func_00064460(D_00312B08, (long double)func_00121A30(&D_001D572C) * D_001D2BF8 + D_001D7600);
+    }
+  }
+  func_0009A1E0();
+  func_0006E960();
+  func_00120BA0();
+}
+
 int func_0006F4D0(int a, undefined4 b);
 void func_00120E00(undefined4 arg);
 int func_00120EA0(int a, int b, int c, int d);
