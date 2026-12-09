@@ -308,4 +308,3 @@ void func_0011FDF0(float p)
 }
 extern unsigned short D_001D290C;
 extern unsigned short D_001D2D4C;
-struct S6C_0011FD80 { int d[27]; };
