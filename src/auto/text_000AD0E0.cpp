@@ -271,10 +271,9 @@ void func_000ADDB0(int *param_1, int **param_2)
 int __stdcall func_0013E9DB(int a, int b, int c);
 void func_000ADDE0(undefined4 *param_1, undefined4 *param_2)
 {
+  int func_0013E9DB(...);
   int func_00116A90(...);
-  int iVar1 = func_0013E9DB(*param_2, 1, 1);
-  undefined4 uVar2 = func_00116A90(iVar1 * 0x34);
-  *(undefined4 *)((char *)param_1 + 0x18) = uVar2;
+  *(undefined4 *)((char *)param_1 + 0x18) = func_00116A90(func_0013E9DB(*param_2) * 0x34, 1, 1);
 }
 
 int __stdcall func_0013E9DB(int, int, int);
