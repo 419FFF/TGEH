@@ -1,5 +1,6 @@
 /* 10 functions from 0x00122D70 to 0x001238D5, found by Ghidra. */
 #include "common.h"
+#include <xmmintrin.h>
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
 struct Chan122 { float value; int pad4; int target; float limit; short over; short hit; float timer; };
