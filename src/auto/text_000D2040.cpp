@@ -343,6 +343,7 @@ void func_000D2ED0(void* obj,void* out) {
  for(int j=0;j<4;j++)((int*)out)[12+j]=((int*)(_D_0031AF14+i*0x18))[j];
 }
 
+#pragma optimize("y", on)
 void func_000D2F90(void* param_1) {
  int func_00110060(...); extern int D_0031ACB0;
  int func_0012F610(...); extern char D_0031B870;
