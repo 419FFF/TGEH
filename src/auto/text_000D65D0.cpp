@@ -3,6 +3,11 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 
+static inline short func_000D6B70_span(char *q)
+{
+  return *(short *)(q + 0x148) - *(short *)(q + 0x130);
+}
+
 #pragma optimize("y", on)
 void func_000D65D0(void)
 {
@@ -281,13 +286,17 @@ void func_000D6AB0(void)
 
 void func_000D6B70(void)
 {
- extern int D_00307D08,D_00313B34,D_0031B9D0,D_0031E4E0; extern char D_001DAF88;
- int func_001031C0(...); int func_00103990(...); int func_000D5750(...);
- int *g=(int *)D_00307D08; int i=D_00313B34; int p=g[4];
- short v=*(short *)(p+0x10+i*0x18);
- if(v==0) {int q=p; v=*(short *)(q+0x148)-*(short *)(q+0x130);}
- if(v!=0) {int x=D_0031B9D0; int y=func_001031C0(x,&D_001DAF88,0);func_00103990(y);}
- {char c=D_0031E4E0; int x=(signed char)c; int y=(signed short)v; int z=(x+y+4)&0x80000003; if(z<0){z--;z|=0xfffffffc;z++;} if((char)z!=c){volatile char tmp=z;func_000D5750(tmp);}}
+ extern int D_00307D08,D_00313B34,D_0031B9D0; extern char D_0031E4E0; extern char D_001DAF88;
+ int func_001031C0(...); int func_00103990(...); void func_000D5750(char);
+ char *p=*(char **)(D_00307D08+0x10);
+ short v=*(short *)(p+0x10+D_00313B34*0x18);
+ char c;
+ char n;
+ if(v==0) v=(short)(*(short *)(p+0x148)-*(short *)(p+0x130));
+ if(v!=0) func_00103990(func_001031C0(D_0031B9D0,&D_001DAF88),0);
+ c=D_0031E4E0;
+ n=(char)((c+v+4)%4);
+ if(n!=c) func_000D5750(n);
 }
 
 void func_000D6C00(void)
