@@ -2,8 +2,6 @@
 #include "common.h"
 #include "ghidra.h"
 
-static inline void func_00065550_helper(int v){extern int D_002F770C;extern float D_002F7710;int func_00110000(...);D_002F770C=3;D_002F7710=1.0f;func_00110000(v);}
-
 struct Spring_658A0 {
   short unk_0;
   unsigned short i0;
@@ -216,7 +214,7 @@ void func_00065420(void)
   }
 }
 
-void func_00065550(void){extern int D_002F7714,D_002F770C;extern float D_002F7710;extern int *D_002F7720;extern int D_002F7730;int func_00064F40(...);int func_00110000(...);D_002F7714=1;D_002F770C=3;D_002F7710=1.0f;func_00064F40();D_002F770C=3;D_002F7710=1.0f;func_00064F40();D_002F770C=3;D_002F7710=1.0f;func_00064F40();int v=D_002F7720[11];D_002F770C=3;D_002F7710=1.0f;func_00110000(v);func_00110000(D_002F7730);}
+void func_00065550(void){extern int D_002F7714,D_002F770C;extern float D_002F7710;extern int *D_002F7720;extern int D_002F7730;int func_00064F40(...);int func_00110000(...);D_002F7714=1;D_002F770C=3;D_002F7710=1.0f;func_00064F40();D_002F770C=3;D_002F7710=1.0f;func_00064F40();D_002F770C=3;D_002F7710=1.0f;func_00064F40();int *p=D_002F7720;int v=p[11];int w;D_002F770C=3;D_002F7710=1.0f;func_00110000(v);w=D_002F7730;func_00110000(w);}
 
 float *_func_000655D0(unsigned int w, unsigned int h, float sx, float sy)
 {
