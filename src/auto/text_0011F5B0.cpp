@@ -69,10 +69,9 @@ int __cdecl _func_0011F890(int a, unsigned int *b)
 }
 void __cdecl _func_0011F8D0(int *a, unsigned int *b)
 {
-    extern void *memcpy(void *, const void *, unsigned int);
     int _func_00137D20(...);
     _func_00137D20(a[0x38], b);
-    memcpy((char *)a + 0xe4, b, 0x24);
+    *(Blk9 *)((char *)a + 0xe4) = *(Blk9 *)b;
 }
 
 int func_0011F900(int *param_1)
