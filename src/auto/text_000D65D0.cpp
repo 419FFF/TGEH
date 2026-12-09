@@ -538,9 +538,15 @@ char *func_000D72B0(char *a,char *b,char c,char d)
 
 char *func_000D7340(char *param)
 {
- extern int D_0031E508;
- int i=0; char *entry=(char *)(D_0031E508+0xdce9); char *result;
- do { result=entry-1; if(*(int *)(entry+7)==2 && result[0]==param[0]&&entry[0]==param[1]&&entry[1]==param[2]&&entry[2]==param[3]) return result; ++i; entry+=0x14; } while(i<0x96);
+ extern char *D_0031E508;
+ struct E { char id[4]; int unk4; int type; int unkC; int unk10; };
+ unsigned int i;
+ char *base = D_0031E508;
+ E *e;
+ for (i = 0; i < 0x96; i++) {
+  e = (E *)(base + 0xdce8 + i * 0x14);
+  if (e->type==2 && e->id[0]==param[0]&&e->id[1]==param[1]&&e->id[2]==param[2]&&e->id[3]==param[3]) return (char *)e;
+ }
  return 0;
 }
 
