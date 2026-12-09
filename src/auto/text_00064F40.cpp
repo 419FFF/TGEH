@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 
+static inline void func_00065550_helper(int v){extern int D_002F770C;extern float D_002F7710;int func_00110000(...);D_002F770C=3;D_002F7710=1.0f;func_00110000(v);}
+
 struct Spring_658A0 {
   short unk_0;
   unsigned short i0;
