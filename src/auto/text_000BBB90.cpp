@@ -1,5 +1,6 @@
 /* 10 functions from 0x000BBB90 to 0x000BCAA4, found by Ghidra. */
 #include "common.h"
+#include <xmmintrin.h>
 
 struct Plr { int d[0x7c]; };
 extern int* D_00314414;
