@@ -469,12 +469,11 @@ void _func_0001B870(int param_1)
 
 unsigned char func_0001BB10(int a,int b,int c,int d,int depth)
 {
- int func_0011CCD0(int,int,int,int,int); int *n; int obj;
+ int func_0011CCD0(int); int *n; int obj;
  if(depth==2)return 0;
  if(a==b)return 1;
  for(n=*(int**)(a+0x30);n;n=(int*)n[3]) {obj=*n;
  if((*(unsigned char*)(obj+0x20)&0x10)==0&&obj!=c&&obj!=d) {
- int res=func_0011CCD0(obj,b,c,d,depth+1);
- if(res!=0)return 1;}}
+ if(func_0001BB10(func_0011CCD0(obj),b,c,d,depth+1))return 1;}}
  return 0;
 }
