@@ -10,7 +10,7 @@ struct MeshData { MeshEntry *entries; int pad0; unsigned int entryCount; unsigne
 
 void _func_00096F70(int param_1)
 {
-  int func_00096230(int);
+  struct MeshData *func_00096230(MeshObj *);
   void func_00096E40(int);
   int __stdcall func_0014E3D0(int);
   int *__stdcall func_0014E420(int, int);
@@ -21,48 +21,48 @@ void _func_00096F70(int param_1)
   int func_0011BDD0(int, int);
   void func_00110060(int, void *);
   extern char D_003326AC, D_001D6BFC, D_001D29C7;
-  int s = *(int *)(param_1 + 0x2c);
+  MeshObj *s = *(MeshObj **)(param_1 + 0x2c);
   unsigned int i, j, k;
   int *v;
   int **q;
   unsigned short *dst;
   __declspec(align(16)) int buf[15];
 
-  *(int *)(s + 0xf4) = func_00096230(s);
+  s->mesh = func_00096230(s);
   func_00096E40(param_1);
   __imp__RtlEnterCriticalSection(&D_003326AC);
-  *(int *)(s + 0xf8) = func_0014E3D0((*(MeshData **)(s + 0xf4))->vertCount << 4);
-  v = func_0014E420(*(int *)(s + 0xf8), 0);
-  for (i = 0; i < (*(MeshData **)(s + 0xf4))->vertCount; i++) {
-    v[0] = (*(MeshData **)(s + 0xf4))->verts[i * 3];
-    v[1] = (*(MeshData **)(s + 0xf4))->verts[i * 3 + 1];
-    v[2] = (*(MeshData **)(s + 0xf4))->verts[i * 3 + 2];
+  s->vbuf = func_0014E3D0(s->mesh->vertCount << 4);
+  v = func_0014E420(s->vbuf, 0);
+  for (i = 0; i < s->mesh->vertCount; i++) {
+    v[0] = s->mesh->verts[i * 3];
+    v[1] = s->mesh->verts[i * 3 + 1];
+    v[2] = s->mesh->verts[i * 3 + 2];
     v[3] = -1;
     v += 4;
   }
-  for (k = 0; k < (*(MeshData **)(s + 0xf4))->entryCount; k++) {
-    *(int *)(s + 0x108) += (*(MeshData **)(s + 0xf4))->entries[k].count;
+  for (k = 0; k < s->mesh->entryCount; k++) {
+    s->total += s->mesh->entries[k].count;
   }
-  *(int **)(s + 0xfc) = func_0014E390(*(int *)(s + 0x108) << 1);
-  *(int *)(s + 0x108) = 0;
-  for (j = 0; j < (*(MeshData **)(s + 0xf4))->entryCount; j++) {
-    dst = (unsigned short *)(*(int *)(*(int *)(s + 0xfc) + 4) + *(int *)(s + 0x108) * 2);
-    for (i = 0; i < (*(MeshData **)(s + 0xf4))->entries[j].count; i++) {
-      *dst = (*(MeshData **)(s + 0xf4))->entries[j].indices[i];
+  s->ibuf = func_0014E390(s->total << 1);
+  s->total = 0;
+  for (j = 0; j < s->mesh->entryCount; j++) {
+    dst = (unsigned short *)(s->ibuf[1] + s->total * 2);
+    for (i = 0; i < s->mesh->entries[j].count; i++) {
+      *dst = s->mesh->entries[j].indices[i];
       dst++;
     }
-    *(int *)(s + 0x108) += (*(MeshData **)(s + 0xf4))->entries[j].count;
+    s->total += s->mesh->entries[j].count;
   }
   q = func_0009C7A0(param_1, &D_001D6BFC, 0);
   if (q == 0)
     for (;;) ;
   func_00131990(&D_001D29C7);
-  *(int *)(s + 0x100) = func_0011BF40((int)*q, 0);
-  *(int *)(s + 0x104) = func_0011BDD0(*(int *)(s + 0x100), 0);
+  s->h1 = func_0011BF40((int)*q, 0);
+  s->h2 = func_0011BDD0(s->h1, 0);
   func_00131990(&D_001D29C7);
   __imp__RtlLeaveCriticalSection(&D_003326AC);
   func_00110060(*(int *)(param_1 + 0x2c), buf);
-  *(int *)(s + 0x118) = buf[14];
+  s->val = buf[14];
 }
 
 float func_00097180(void) {
@@ -96,6 +96,50 @@ void func_00097260(int param_1)
 }
 
 void __stdcall func_000972C0(int start,int step,int count,void (*fn)(void)){int i=count-1;if(i>=0){int p=start;do{fn();p+=step;i--;}while(i>=0);}}
+
+void _func_000972F0(void)
+{
+  extern int D_00307C74;
+  extern float D_001D290C, D_001D27EC, D_001D27B0, D_001D29D8, D_001D3330, D_001D3E00, D_001D2C00, D_001D27B8, D_001D2868, D_001D27D4, D_001D31CC, D_001D54D8, D_001D7238, D_001D7234;
+  int __stdcall func_0014E270(...); unsigned int __stdcall func_0014E320(int); int __stdcall func_0014E340(int, unsigned int);
+  int __stdcall func_0014E250(int, int, void *, int); int __stdcall func_0014E230(int, void *); int func_00116A90(...);
+  int __stdcall func_00165153(int); int __stdcall func_00165A09(...); int func_00116FB0(...); int __stdcall func_0014DF80(int);
+  char func_0013E3F4(float);
+  unsigned int idx, x, y, w, h, n;
+  int tex, buf, loc[4];
+  float fx, fy, s, c, v;
+  char b;
+  unsigned char *px;
+
+  D_00307C74 = func_0014E270();
+  n = func_0014E320(D_00307C74);
+  for (idx = 0; idx < n; ) {
+    tex = func_0014E340(D_00307C74, idx);
+    func_0014E250(tex, 0, loc, 0);
+    func_0014E230(tex, &w);
+    buf = func_00116A90((w * h * 32) >> 3, 1, 1);
+    for (y = 0; y < h; y++) {
+      for (x = 0; x < w; x++) {
+        fx = (float)x / (float)(w - 1) - D_001D27EC;
+        fy = (float)y / (float)(h - 1) - D_001D27EC;
+        switch (idx) {
+        case 0: v = D_001D27B0; break;
+        case 1: v = D_001D29D8; break;
+        case 2: v = D_001D3330; break;
+        case 3: v = D_001D3E00; break;
+        case 4: v = D_001D2C00; break;
+        case 5: v = D_001D27B8; break;
+        }
+        px = (unsigned char *)buf + (x * h + y) * 4;
+        px[0] = 0xff;
+        px[3] = 0xff;
+      }
+    }
+    func_00116FB0(buf);
+    idx++;
+    n = func_0014E320(D_00307C74);
+  }
+}
 
 extern float D_00307C98,D_001D7230,D_001D27B0,D_00307C9C,D_001D333C,D_00307CA0,D_001D27B8,D_0032923C,D_00307CA4;
 void __stdcall func_0014D2D0(int,int);
@@ -175,4 +219,4 @@ void func_00097840(void)
 }
 
 void func_000978B0(void *a,float b,float c){extern float D_001D27B8;float *p=*(float**)((char*)a+0x2c);float x=b-p[70];if(c>D_001D27B8){p[68]=x;p[69]=(x-p[67])/c;return;}p[67]=x;p[68]=x;}
-
+struct VecObj_972C0 { void f(); };
