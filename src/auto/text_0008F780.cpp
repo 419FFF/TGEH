@@ -24,7 +24,7 @@ void func_0008F780(void)
 
 void func_0008F7B0(void){int func_000688D0(...);int func_00124A10(...);char func_001226C0(...);int func_001226B0(char);int func_0007E720(...);func_000688D0();func_00124A10();char x=func_001226C0();func_001226B0(1);func_0007E720();func_001226B0(x);}
 
-void func_0008F7E0(int p){extern int D_00325314;extern int D_001D6F84;int func_0013F2E9(...);struct N{int a,b,c;struct N*next;};if(*(int*)((char*)&D_00325314+(*(unsigned char*)(p+0x22))*0x1c)&&!(*(unsigned char*)(p+0x20)&1)&&(*(char*)(p+0x20)<0)&&func_0013F2E9(&D_001D6F84,*(int*)(p+0x38))==0)*(unsigned char*)(p+0x20)&=0x7f;for(N*n=*(N**)(p+0x28);n;n=n->next)if(!(*(unsigned char*)((char*)n+6)&0x10))func_0008F7E0(n->a);}
+void func_0008F7E0(int p){extern int D_00325314;extern int D_001D6F84;int func_0013F2E9(...);struct N{int a,b,c;struct N*next;};unsigned short f;if(*(int*)((char*)&D_00325314+(*(unsigned char*)(p+0x22))*0x1c)&&(f=*(unsigned short*)(p+0x20),!(f&1))&&(f&0x80)&&func_0013F2E9(&D_001D6F84,*(int*)(p+0x38))==0)*(unsigned char*)(p+0x20)&=0x7f;for(N*n=*(N**)(p+0x28);n;n=n->next)if(!(*(unsigned char*)((char*)n+6)&0x10))func_0008F7E0(n->a);}
 
 void func_0008F840(undefined4 param_1, undefined4 param_2)
 {
