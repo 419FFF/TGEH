@@ -138,7 +138,23 @@ void func_00091E60(void)
   }
 }
 
-void func_00091EA0(void){extern int D_00305E20;extern int D_00304208[];extern int D_001E3FE0[],D_001E4064[];int func_001160B0(int),func_00110760(int),func_0011D0E0(int);int i=0,*p=D_00304208;if(D_00305E20>0)do{func_001160B0(p[2]);func_00110760(p[0]);func_00110760(p[1]);++i;p+=0x24;}while(i<D_00305E20);for(p=D_001E3FE0;p<D_001E4064;p+=0xb)func_0011D0E0(*p);}
+void func_00091EA0(void)
+{
+  extern int D_00305E20;
+  extern int D_00304208[];
+  extern int D_001E3FE0[];
+  int func_001160B0(int);
+  int func_00110760(int);
+  int func_0011D0E0(int);
+  int i;
+  for (i = 0; i < D_00305E20; i++) {
+    func_001160B0(D_00304208[i * 36 + 2]);
+    func_00110760(D_00304208[i * 36]);
+    func_00110760(D_00304208[i * 36 + 1]);
+  }
+  for (i = 0; i < 3; i++)
+    func_0011D0E0(D_001E3FE0[i * 11]);
+}
 
 void func_00091F00(int param_1)
 {
