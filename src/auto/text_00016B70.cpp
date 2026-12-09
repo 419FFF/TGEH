@@ -106,7 +106,20 @@ found:
 }
 
 int func_00016B70(...);
-int func_00016B70(...); void func_000176F0(int param_1) { extern int _D_00314240; extern char _D_002EB0B0; extern float _D_002EB0BC; extern float _D_001D2BE8; int i=0; int *p=(int*)(_D_00314240+0x1b30); int *q=p; do { if (*q==param_1) break; ++i; q+=0x28; } while(i<0x14); i=0; do { if (*p==param_1) goto found; ++i; p+=0x28; } while(i<0x14); i=-1; found: i*=0x40; func_00016B70((&_D_002EB0B0)+i); if (*((float*)(&_D_002EB0BC)+i/4)<_D_001D2BE8) *((unsigned int*)(&_D_002EB0BC)+i/4)=0xc3480000; }
+#pragma optimize("y", on)
+void func_000176F0(int param_1)
+{
+ extern int D_00314240; extern char D_002EB0B0[]; extern float D_001D2BE8;
+ int i = 0; int *p = (int*)(D_00314240 + 0x1b30); int *q = p;
+ do { if (*q == param_1) break; ++i; q += 0x28; } while (i < 0x14);
+ i = 0;
+ do { if (*p == param_1) goto found; ++i; p += 0x28; } while (i < 0x14);
+ i = -1;
+found:
+ i <<= 6;
+ func_00016B70(D_002EB0B0 + i);
+ if (*(float*)(D_002EB0B0 + i + 0xc) < D_001D2BE8) *(unsigned int*)(D_002EB0B0 + i + 0xc) = 0xc3480000;
+}
 
 #pragma optimize("y", on)
 void func_00017840(int p)
