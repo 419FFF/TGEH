@@ -221,15 +221,11 @@ void func_000C16B0(void)
   int func_00110330(...);
   extern undefined D_001D9A5C;
   extern undefined D_001D7D08;
-  undefined4 uVar1;
-  
-  uVar1 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D9A6C),0x18,1);
-  func_00110330(uVar1);
-  uVar1 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D9A5C),0x18,1);
-  func_00110330(uVar1);
-  uVar1 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7D08),0x18);
-  func_00110330(uVar1,0);
-  return;
+  int v;
+  func_00110330(func_00110300(*(undefined4 *)(D_00308158 + 0x2c),&D_001D9A6C,0x18),1);
+  func_00110330(func_00110300(*(undefined4 *)(D_00308158 + 0x2c),&D_001D9A5C,0x18),1);
+  v = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),&D_001D7D08,0x18);
+  func_00110330(v,0);
 }
 
 void func_000C1720(void) {
