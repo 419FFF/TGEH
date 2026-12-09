@@ -348,13 +348,13 @@ void func_000D2F90(void* param_1) {
  int func_00110060(...); extern int D_0031ACB0;
  int func_0012F610(...); extern char D_0031B870;
  int func_0012E5F0(...); extern char D_0031AE30;
- char local[80];
- func_00110060(D_0031ACB0,local+16);
- *(unsigned int*)(local+12)=0;
- *(unsigned int*)(local+16)=0xc38c0000;
- *(unsigned int*)(local+20)=0xc2f00000;
- func_0012F610(local+12,&D_0031B870);
- func_0012E5F0(param_1,&D_0031AE30,local+12);
+ __m128 dummy = _mm_setzero_ps();
+ unsigned int v[3];
+ int a[16];
+ func_00110060(D_0031ACB0,a);
+ v[0]=0; v[1]=0xc38c0000; v[2]=0xc2f00000;
+ func_0012F610(v,&D_0031B870);
+ func_0012E5F0(param_1,&D_0031AE30,v);
 }
 #pragma optimize("y", off)
 
