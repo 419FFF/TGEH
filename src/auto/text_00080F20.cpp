@@ -8,6 +8,7 @@ struct PEOut { float p[3]; float pad[5]; float s0, s1; float pad2[2]; };
 struct PEMgr { unsigned n; int a[64]; int b[64]; float c[64][3]; float d[64]; int unk[23]; int h; PEOut o[64]; int e[64]; int f[64]; };
 struct Emitter { int u0; float *pos; int u8; float *vel; int u10; float *col; int u18; float *size; int u20; float *tex; };
 
+#pragma optimize("a", off)
 void func_00080F20(int p,int object,int frame)
 {
  int func_0011E3D0(...);
@@ -26,9 +27,9 @@ void func_00080F20(int p,int object,int frame)
  switch(D_003080F4){
  case 1:case 2:case 3:case 5:case 6:case 10:case 12:case 13:case 14:case 0x200:{
   int emitter=p+0x54;
-  func_0011CE30(emitter,(float)(scale*(double)D_001D2B64),(float)(scale*(double)D_001D31C8));
-  func_0011CFC0(emitter,(float)(scale*(double)D_001D35F8));
-  scale=scale*(double)D_001D35FC;
+  func_0011CE30(emitter,(float)((double)scale*5.0f),(float)((double)scale*10.0f));
+  func_0011CFC0(emitter,(float)((double)scale*50.0f));
+  scale=(double)scale*200.0f;
   func_0011CF30(emitter,scale,scale);
   D_002FBAFD=1;
   break;
@@ -39,14 +40,14 @@ void func_00080F20(int p,int object,int frame)
  *(int*)(state+4)=*(int*)(frame+0x30);*(int*)(state+8)=*(int*)(frame+0x34);*(int*)(state+12)=*(int*)(frame+0x38);
  double value;
  switch(D_003080F4){
- default:
-  value=(double)func_00131760()*D_001D2C00+D_001D27EC;
+ case 1:
+  value=(double)func_00131760()*D_001D29E0+D_001D2C00;
   (*(float**)(*(int*)(*(int*)(p+0x50)+0x2c)+0x14))[0]=value;
-  value=(double)func_00131760()*D_001D2C00+D_001D27EC;
-  (*(float**)(*(int*)(*(int*)(p+0x50)+0x2c)+0x14))[1]=value;
-  value=(double)func_00131760()*D_001D2C00;
-  goto blue;
- case 2:case 10:
+  (*(int**)(*(int*)(*(int*)(p+0x50)+0x2c)+0x14))[1]=0x3f800000;
+  value=(double)func_00131760()*D_001D29E0+D_001D28C0;
+  (*(float**)(*(int*)(*(int*)(p+0x50)+0x2c)+0x14))[2]=value;
+  value=((double)func_00131760()+D_001D27B0)*D_001D29E0;
+  break; case 2:case 10:
   (*(int**)(*(int*)(*(int*)(p+0x50)+0x2c)+0x14))[0]=0x3f800000;
   value=(double)func_00131760()*D_001D29E0+D_001D29D8;
   (*(float**)(*(int*)(*(int*)(p+0x50)+0x2c)+0x14))[1]=value;
@@ -55,14 +56,14 @@ void func_00080F20(int p,int object,int frame)
   (*(float**)(*(int*)(*(int*)(p+0x50)+0x2c)+0x14))[2]=value+D_001D27EC;
   value=(double)func_00131760()*D_001D2C00+D_001D29E0;
   break;
- case 1:
-  value=(double)func_00131760()*D_001D29E0+D_001D2C00;
+ default:
+  value=(double)func_00131760()*D_001D2C00+D_001D27EC;
   (*(float**)(*(int*)(*(int*)(p+0x50)+0x2c)+0x14))[0]=value;
-  (*(int**)(*(int*)(*(int*)(p+0x50)+0x2c)+0x14))[1]=0x3f800000;
-  value=(double)func_00131760()*D_001D29E0+D_001D28C0;
-  (*(float**)(*(int*)(*(int*)(p+0x50)+0x2c)+0x14))[2]=value;
-  value=((double)func_00131760()+D_001D27B0)*D_001D29E0;
-  break;
+  value=(double)func_00131760()*D_001D2C00+D_001D27EC;
+  (*(float**)(*(int*)(*(int*)(p+0x50)+0x2c)+0x14))[1]=value;
+  value=(double)func_00131760()*D_001D2C00;
+  goto blue;
+
  }
  (*(float**)(*(int*)(*(int*)(p+0x50)+0x2c)+0x14))[3]=value;
  if(idle){
@@ -85,7 +86,7 @@ void func_00080F20(int p,int object,int frame)
  *(float*)(p+0x178)=0.0f;
  }else D_002FBAFC=0;
 }
-
+#pragma optimize("", on)
 void func_00081220(void) {
     extern int D_001D2F40;
     extern void func_00080D20(void);
@@ -431,7 +432,7 @@ void func_00081900(void)
 
 void func_00081A40(void) { extern int D_002FBB00; int func_0013C020(...); int func_0011B990(...); int func_00116FB0(...); int *p; if(D_002FBB00){func_0013C020(*(int*)(D_002FBB00+0x660)); p=(int*)D_002FBB00; --*(short*)(p[0x658/4]+0x2a); func_0011B990(p[0x658/4]); func_00116FB0(D_002FBB00); D_002FBB00=0;} }
 
-void *func_00081B80(unsigned int key) { extern int D_002FBB00; int *p=(int*)D_002FBB00; if(!p) return 0; unsigned n=p[0]; if(!n) return 0; for(unsigned i=0;i<n;i++) if(p[i+1]==(int)key) return (char*)p+i*48+0x670; return 0; }
+void *func_00081B80(unsigned int key) { extern int D_002FBB00; int *p=(int*)D_002FBB00; unsigned i; if(!p) return 0; for(i=0;i<(unsigned)p[0];i++) if(p[i+1]==(int)key) return (char*)p+i*48+0x670; return 0; }
 
 void func_00081BD0(void)
 {
