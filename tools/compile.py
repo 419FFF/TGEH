@@ -56,6 +56,61 @@ def wine_setup() -> tuple[str, dict]:
     return wine, {**os.environ, **WINE_QUIET, "WINEPREFIX": prefix}
 
 
+_MSPDB = ("mspdb80.dll", "mspdb100.dll", "mspdb110.dll", "mspdb120.dll", "mspdbcore.dll")  # (not mspdbsrv.exe: the server cl spawns, not a DLL it loads)
+
+
+def _has_mspdb(folder: Path) -> bool:
+    return any((folder / name).exists() for name in _MSPDB)
+
+
+def _dll_dirs(compiler: str) -> list[str]:
+    """DLL directories a cross-hosted cl.exe needs where its DLLs are looked for (_with_dll_dirs). A 2005-2013
+    x86_amd64 compiler's mspdb*.dll sits in its parent `bin`, not beside it; a 2017 Hostx86/x64 compiler's sit in the
+    sibling Hostx86/x86; and some tools are in Common7/IDE. Without these the x64 cross can't load mspdb*.dll. Empty
+    when they're already beside cl.exe (2015+ native x64 and ordinary compiles), so those are unchanged."""
+    cl = Path(compiler)
+    if _has_mspdb(cl.parent):
+        return []
+    dirs: list[str] = []
+    candidates: list[Path] = []
+    candidates.extend(cl.parents)  # the `bin` root and up: the 32-bit mspdb for an x86_amd64 cross lives here
+    grandparent = cl.parent.parent
+    if grandparent.is_dir():
+        try:
+            candidates.extend(sorted(x for x in grandparent.iterdir() if x.is_dir()))  # siblings, e.g. 2017 Hostx86/x86
+        except OSError:
+            pass
+    seen: set[str] = set()
+    for folder in candidates:
+        key = str(folder)
+        if key not in seen:
+            seen.add(key)
+            if _has_mspdb(folder):
+                dirs.append(key)
+                break
+    for up in cl.parents:
+        ide = up / "Common7" / "IDE"
+        if ide.is_dir():
+            dirs.append(str(ide))
+            break
+    return dirs
+
+
+def _winepath_from_dirs(dirs: list[str], existing: str = "") -> str:
+    """The WINEPATH a cross-hosted cl.exe needs so wibo and wine find its mspdb*.dll: `dirs` in Windows form (Z:\\),
+    joined with Windows' ';', then any existing WINEPATH. wibo and wine search here for a program's DLLs, not the
+    unix PATH."""
+    return ";".join(p for p in [*(windows_path(d) for d in dirs), existing] if p)
+
+
+def _with_dll_dirs(env: dict, dirs: list[str], platform: str = sys.platform) -> dict:
+    """`env` with _dll_dirs' folders where a cross-hosted cl.exe's DLLs are looked for: on Windows, where cl.exe runs
+    by itself (configure.py's runner), the front of PATH; under wibo or wine, WINEPATH, which Windows ignores."""
+    if platform == "win32":
+        return {**env, "PATH": ";".join(p for p in [*dirs, env.get("PATH", "")] if p)}
+    return {**env, "WINEPATH": _winepath_from_dirs(dirs, env.get("WINEPATH", ""))}
+
+
 def main() -> int:
     """Keep the compiler's arguments intact, and never rename symbols after a failed compile."""
     parser = argparse.ArgumentParser()
@@ -78,6 +133,9 @@ def main() -> int:
     command = ([wine] if wine else [args.wrapper] if args.wrapper else []) + [
         args.compiler, *flags, f"/I{path('include')}", *(f"/I{path(d)}" for d in args.include),
         f"/Fo{path(args.output)}", path(args.source)]
+    extra = _dll_dirs(args.compiler)
+    if extra:
+        env = _with_dll_dirs(env if env is not None else dict(os.environ), extra)
     if args.wine:
         # wine's output to a file, then ours: the services the first wine program after a new server starts
         # (services.exe, winedevice.exe, rpcss.exe...) keep what it was given for as long as the server runs, and
@@ -94,7 +152,7 @@ def main() -> int:
                 sys.stdout.write(text)
                 sys.stdout.flush()
     else:
-        result = subprocess.run(command, timeout=COMPILE_SECONDS, creationflags=NO_WINDOW)
+        result = subprocess.run(command, env=env, timeout=COMPILE_SECONDS, creationflags=NO_WINDOW)
     if result.returncode:
         return result.returncode
     return subprocess.run([sys.executable, str(Path(__file__).with_name("names.py")), args.config, args.output],

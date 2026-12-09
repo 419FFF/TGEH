@@ -27,7 +27,7 @@ import ninja_syntax
 
 # Settings (decompdecomp wrote these for this game; change them if the game was built differently)
 MSVC_VERSION = "7.1"  # every file's, unless config/<version>/file_compilers.json names another for it
-CL_FLAGS = ["/nologo", "/c", "/O2", "/G6", "/GF", "/Gy", "/arch:SSE", "/W3", "/D_XBOX"]
+CL_FLAGS = ["/nologo", "/c", "/O2", "/G6", "/GF", "/Gy", "/arch:SSE", "/W3", "/D_XBOX"]  # /GX: C++ exceptions, as games of the time were built
 # Link-time code generation (games built with /GL and /LTCG, many Xbox games): a unit whose driver in harness/ defines
 # HarnessEntry compiles with CL_FLAGS plus /GL and links in harness mode (tools/ltcg.py, run through wine); the rest
 # compile with CL_FLAGS alone.
