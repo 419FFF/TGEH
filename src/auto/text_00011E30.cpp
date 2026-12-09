@@ -76,6 +76,22 @@ void func_00012040(int param_1, undefined4 param_2)
   return;
 }
 
+extern float D_001D286C;
+extern float D_001D2868;
+extern float D_001D2874;
+float func_00012070(float a, float b)
+{
+    float d = b - a;
+    if (b >= a) {
+        if (d >= D_001D286C)
+            return d - D_001D2868;
+    } else {
+        if (d <= D_001D2874)
+            return d + D_001D2868;
+    }
+    return d;
+}
+
 void func_000120B0(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4)
 {
   int func_00099E70(...);
