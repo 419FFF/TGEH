@@ -121,7 +121,7 @@ void _func_00091CF0(void)
     } while ((int)r < (int)D_001E4068);
 }
 
-void func_00091DE0(void){ extern int D_00305E20; extern int D_00304204[]; int func_0011CFC0(int,int); int i=0; int *p=D_00304204; if(D_00305E20>0) do { p[0x1a]=0; func_0011CFC0(*p+0x54,0x3727c5ac); int j=0,n=*(int*)(*p+0x15c); if(n>0) do { int *a=*(int**)(*p+0x160); *(int*)((char*)a+j*0x58+0x20)=0; *(int*)((char*)a+j*0x58+0x24)=0; ++j;}while(j<n); ++i;p+=0x24;}while(i<D_00305E20);}
+void func_00091DE0(void){ extern int D_00305E20; extern S91DE0_R D_00304204[]; int func_0011CFC0(int,int); int i; for(i=0;i<D_00305E20;i++) { S91DE0_R *p=&D_00304204[i]; p->f68=0; func_0011CFC0((int)p->o+0x54,0x3727c5ac); for(int j=0;j<p->o->n;j++){ p->o->e[j].a=0; p->o->e[j].b=0; } } }
 
 void func_00091E60(void)
 {
