@@ -5,7 +5,7 @@
 extern int D_00313B60;
 extern void func_00110060(void*,void*);
 extern int func_0012E6D0(void*,void*,void*);
-void func_00016B70(void *p) {
+__declspec(noinline) void func_00016B70(void *p) {
     volatile char frame[0x124];
     void *obj=*(void**)p;
     func_00110060((char*)obj+0x2c, (char*)frame+0x70);
@@ -38,6 +38,72 @@ int func_000174F0(int *p)
 
 #pragma optimize("", on)
 void func_00017500(int param_1) { int func_0005C5E0(...); int func_0012F120(...); int func_0009C7A0(...); int func_0012FE20(...); int func_001105E0(...); int func_00110000(...); extern int _D_002EB078; extern int _D_001D2BD8; extern int _D_001D2BC4; extern float _D_001D2BC0; extern int _D_00314240; float local[12]; func_0005C5E0(&_D_002EB078); func_0012F120(local); int *p=(int*)func_0009C7A0(param_1,&_D_001D2BD8,0); ((int*)local)[8]=p[0]; ((int*)local)[9]=p[1]; ((int*)local)[10]=p[2]; float *q=(float*)func_0009C7A0(param_1,&_D_001D2BC4,0); func_0012FE20(local,q[0]*_D_001D2BC0,q[1]*_D_001D2BC0,q[2]*_D_001D2BC0); func_001105E0(*(int*)(param_1+0x2c),local,0); func_00110000(*(int*)(param_1+0x2c)); *(char*)(_D_00314240+0x19e0)=0; }
+
+void func_000175B0(int param_1)
+{
+  int func_0006B5A0(...);
+  extern char D_001D2B50, D_001D2B28;
+  extern int D_00314240;
+  extern char D_002EB0B0, D_002EB0B8, D_002EB0BC, D_002EB0C0, D_002EB0B4, D_002EB0E8, D_002EB0D4, D_002EB0ED;
+  int func_00110060(...);
+  int func_0012F7A0(...);
+  int func_000F8F40(...);
+  int func_0005C500(...);
+  double func_00131760(void);
+  extern float D_00307DB4, D_001D2808;
+  int func_001031C0(...);
+  int func_00103990(...);
+  int func_001031A0(...);
+  int func_00016970(...);
+  int iVar1;
+  int uVar2;
+  int *piVar3;
+  int *piVar4;
+  long double lVar5;
+  int local_60;
+  int local_5c;
+  int local_58;
+  char local_50[76];
+
+  func_0006B5A0(param_1, &D_001D2B50);
+  iVar1 = 0;
+  piVar4 = (int *)(D_00314240 + 0x1b30);
+  piVar3 = piVar4;
+  do {
+    if (*piVar3 == param_1) break;
+    iVar1 = iVar1 + 1;
+    piVar3 = piVar3 + 0x28;
+  } while (iVar1 < 0x14);
+  iVar1 = 0;
+  do {
+    if (*piVar4 == param_1) goto found;
+    iVar1 = iVar1 + 1;
+    piVar4 = piVar4 + 0x28;
+  } while (iVar1 < 0x14);
+  iVar1 = -1;
+found:
+  iVar1 = iVar1 * 0x40;
+  *(int *)(&D_002EB0B0 + iVar1) = param_1;
+  func_00110060(*(int *)(param_1 + 0x2c), local_50);
+  local_60 = *(int *)(param_1 + 0xe8);
+  local_5c = *(int *)(param_1 + 0xec);
+  local_58 = *(int *)(param_1 + 0xf0);
+  func_0012F7A0(&local_60, local_50);
+  uVar2 = func_000F8F40(*(int *)(param_1 + 0x2c), &local_60, 0x461c4000);
+  func_0005C500(&D_002EB0B8 + iVar1, uVar2);
+  *(int *)(&D_002EB0B8 + iVar1) = 0;
+  *(int *)(&D_002EB0BC + iVar1) = 0;
+  *(int *)(&D_002EB0C0 + iVar1) = 0;
+  lVar5 = func_00131760();
+  *(float *)(&D_002EB0B4 + iVar1) = (float)(lVar5 + lVar5 + (long double)D_00307DB4 + (long double)D_001D2808);
+  uVar2 = func_001031C0(param_1, &D_001D2B28);
+  *(int *)(&D_002EB0E8 + iVar1) = uVar2;
+  func_00103990(uVar2, 1);
+  func_001031A0(*(int *)(&D_002EB0E8 + iVar1), 0);
+  (&D_002EB0D4)[iVar1] = 0;
+  (&D_002EB0ED)[iVar1] = 0;
+  func_00016970(&D_002EB0B0 + iVar1);
+}
 
 int func_00016B70(...);
 int func_00016B70(...); void func_000176F0(int param_1) { extern int _D_00314240; extern char _D_002EB0B0; extern float _D_002EB0BC; extern float _D_001D2BE8; int i=0; int *p=(int*)(_D_00314240+0x1b30); int *q=p; do { if (*q==param_1) break; ++i; q+=0x28; } while(i<0x14); i=0; do { if (*p==param_1) goto found; ++i; p+=0x28; } while(i<0x14); i=-1; found: i*=0x40; func_00016B70((&_D_002EB0B0)+i); if (*((float*)(&_D_002EB0BC)+i/4)<_D_001D2BE8) *((unsigned int*)(&_D_002EB0BC)+i/4)=0xc3480000; }
