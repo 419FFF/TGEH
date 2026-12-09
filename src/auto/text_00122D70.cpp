@@ -153,6 +153,34 @@ void func_00123480(int p,int flag){int idx;int x;int child;idx=*(unsigned char*)
 
 void func_001234D0(int p,void* arg){int func_0011BDD0(...);int func_001364D0(...);int func_00132D50(...);int func_00133860(...);int h=func_0011BDD0(*(int*)(p+0xe0),0);if(!h)return;if(*(short*)(h+6)==0){(*(short*)(*(int*)(p+0xe0)+0x2a))--;return;}func_001364D0((int)arg);func_00132D50(*(int*)(p+0xe4),*(int*)(p+0xe8));for(int i=0;i<(unsigned short)*(short*)(h+6);i++)func_00133860(*(int*)(*(int*)(h+8)+0x2c+i*0x30),0);func_00132D50(0,0);(*(short*)(*(int*)(p+0xe0)+0x2a))--;}
 
+#pragma optimize("y", on)
+void func_00123570(int p)
+{
+  extern int D_003268B0;
+  extern int D_00329248;
+  extern int D_00331170;
+  int func_0011FED0(int, char *);
+  int func_001234D0(int, char *);
+  int n;
+  unsigned short f;
+  if (*(unsigned char *)(p + 0x22) == D_003268B0) {
+    f = *(unsigned short *)(p + 0x20);
+    if ((f & 0x80) && !(f & 0x201)) {
+      __m128 dummy = _mm_setzero_ps();
+      char b[0x40];
+      D_00329248++;
+      func_0011FED0(p, b);
+      func_001234D0(p, b);
+      D_00331170++;
+    }
+  }
+  for (n = *(int *)(p + 0x28); n; n = *(int *)(n + 0xc)) {
+    if (!(*(unsigned char *)(n + 6) & 0x30))
+      func_00123570(*(int *)n);
+  }
+}
+#pragma optimize("", on)
+
 void __cdecl _func_001235F0(int *s)
 {
     extern float _D_001DF678, _D_001D29F4;
