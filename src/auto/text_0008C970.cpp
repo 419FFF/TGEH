@@ -53,6 +53,28 @@ void _func_0008D130(int unaff_EBX)
 }
 
 #pragma optimize("", on)
+void func_0008D340(void)
+{
+    extern int* D_002FE0C4;
+    char func_0008C740(int);
+    void func_0008C120(int);
+    void func_00116FB0(void*);
+    int* prev = 0;
+    int* n = D_002FE0C4;
+    while (n) {
+        if (!func_0008C740(n[0])) {
+            int* dead = n;
+            if (prev) prev[1] = n[1];
+            else D_002FE0C4 = (int*)D_002FE0C4[1];
+            func_0008C120(n[0]);
+            n = (int*)n[1];
+            func_00116FB0(dead);
+        } else {
+            prev = n;
+            n = (int*)n[1];
+        }
+    }
+}
 void func_0008D3A0(void)
 {
     extern int **D_002FE0C4;
