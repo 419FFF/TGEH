@@ -305,13 +305,15 @@ void func_000D2BC0(void)
   } while ((int)puVar1 < 0x43f8);
 }
 
-int func_000D2D40(int key) {
- extern int _D_0031B3C0[]; extern char _D_0031B3C4[];
- int i=0; int* p=_D_0031B3C0;
- do { if(key==*p) return (signed char)_D_0031B3C4[i<<6]; p+=16; ++i; } while((int)p<0x4408);
+#pragma optimize("y", on)
+int func_000D2D40(int key)
+{
+ int i = 0;
+ for (S_0031B3C0 *p = D_0031B3C0; (int)p < (int)(D_0031B3C0 + 16); p++, i++)
+  if (key == p->key) return D_0031B3C0[i].val;
  return -1;
 }
-
+#pragma optimize("", on)
 unsigned char __fastcall func_000D2D70(void* p,int a,int b) {
  extern float _D_001D27B8,_D_001D27B0;
  *(char*)((char*)p+0xe0)=1;
