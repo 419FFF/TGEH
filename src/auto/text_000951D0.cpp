@@ -151,7 +151,7 @@ int func_000959D0(int param_1, undefined4 param_2)
   return iVar2;
 }
 
-#pragma optimize("y", off)
+#pragma optimize("y", on)
 void _func_00095A30(int p) { unsigned char *s=(unsigned char*)p; extern int D_00325314[]; int _func_0011FED0(int,char*); if(D_00325314[s[0x22]*7] && !(s[0x20]&1)){ char b[0x4c]; _func_0011FED0(p,b+0x10); ((void (*)(int,char*,int))D_00325314[s[0x22]*7])(p,b+0x14,0); } int n=*(int*)(s+0x28); while(n){ if(!(*(unsigned char*)(n+6)&1)) _func_00095A30(*(int*)n); n=*(int*)(n+0xc); } }
 #pragma optimize("", on)
 void _func_00095AA0(int p) {
@@ -201,14 +201,12 @@ void func_00095C80(void) {
     func_00131230();
 }
 
+extern "C" double __cdecl fabs(double);
 int _func_00095C90(float *p) {
  extern struct { float *items; int pad; int count; } *D_00307C0C; extern float D_001D333C;
- int i=0; float *q=D_00307C0C->items;
- while(i<D_00307C0C->count) {
-  if(!(q[0]-p[0] > D_001D333C || q[0]-p[0] < -D_001D333C) &&
-     !(q[1]-p[1] > D_001D333C || q[1]-p[1] < -D_001D333C) &&
-     !(q[2]-p[2] > D_001D333C || q[2]-p[2] < -D_001D333C)) return i;
-  q=(float*)((char*)q+0x30); ++i;
+ int i; float *q=D_00307C0C->items;
+ for(i=0;i<D_00307C0C->count;i++,q+=12) {
+  if(fabs(q[0]-p[0]) < D_001D333C && fabs(q[1]-p[1]) < D_001D333C && fabs(q[2]-p[2]) < D_001D333C) return i;
  }
  return -1;
 }
