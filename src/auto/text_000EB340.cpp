@@ -28,6 +28,32 @@ extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
 extern char _D_001DC788[];
 char _func_00131A10(char *);
+struct Entry_000EB6A0 {
+    char *name;
+    char *str;
+    char *ref;
+    int idx;
+    char pad10[0xa4 - 0x10];
+    char flagA4;
+    char flagA5;
+    char padA6[0xb0 - 0xa6];
+};
+struct Link_000EB6A0 {
+    char pad0[0x54];
+    char *name1;
+    int idx1;
+    char *name2;
+    int idx2;
+    char pad64[0x80 - 0x64];
+};
+struct Set_000EB6A0 {
+    int count;
+    Entry_000EB6A0 *entries;
+    unsigned int linkCount;
+    Link_000EB6A0 *links;
+    int pad10;
+    char flag;
+};
 void func_000EB340(void)
 {
     extern char D_001DC750, D_001D31B8, D_001D3448, D_001D2AF8, D_003244D0;
@@ -311,13 +337,25 @@ void func_000EBAE0(void) {
 
 void __cdecl _func_000EBB10(char *name,int *out) { int *p; int t; int n; int i; char b[0x1e4]; _D_0032458C=0; if(out[3]) { _D_0032458C=1; _func_00117100(); t=_func_0011BF40(name,0); p=(int*)_func_0011BDD0(t,0); _func_00117130(); n=p[4]; out[1]=n; if((unsigned)n>0) out[2]=_func_00116A90(n<<2,1,1); for(i=0;(b[i]=name[i])!=0;++i){} if((i=_func_0013E600(b,_D_001D73E4))) *(char*)i=0; if(out[3]) *(int*)(out[3]+12)=_func_001053E0(_D_00307D18,b); if(out[0]==0) { if(n<2 && !*(char*)(p[1]+0xa4)) return; out[0]=_func_0010F750(n<2?name:_D_001D748C,_D_00326110,0xe0); } } else { out[0]=out[1]=0; } }
 
-void func_000EC1F0(int *p) { extern int D_0032457C,D_00324578; int *q=(int *)(char *)p; *q=0; *(int *)((char *)q+4)=0; *(int *)((char *)q+8)=0; *(int *)((char *)q+12)=0; *(int *)((char *)q+16)=0; *(int *)((char *)q+20)=0; p[1]=D_0032457C*0xb0+D_00324578; }
+void func_000EC1F0(undefined4 *param_1)
+{
+  extern undefined4 D_0032457C;
+  extern undefined4 D_00324578;
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  param_1[3] = 0;
+  param_1[4] = 0;
+  param_1[5] = 0;
+  param_1[1] = D_0032457C * 0xb0 + D_00324578;
+  return;
+}
 
 unsigned int* func_000EC230(int* p) {
  unsigned int* result=(unsigned int*)(p[0]*0xb0+p[1]);
  for(int i=0;i<0x2c;i++) result[i]=0;
+ ((signed char*)result)[0x9d] |= 1;
  result[0x28]=(unsigned int)p;
- *((unsigned char*)result+0x9d) |= 1;
  ++p[0];
  return result;
 }
