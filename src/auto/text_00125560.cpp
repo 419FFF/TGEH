@@ -7,7 +7,8 @@ void func_00125B00(void) {
  extern int D_00331538,D_00331530,D_00331534; extern char D_001DC790,D_001DF6C8,D_001DF208,D_001DC8A4,D_001DF6C0;
  int func_00125560(...),func_00125530(...),func_00125500(...),func_00125440(...),func_00125350(...),func_00125160(...),func_00125120(...),func_00125250(...),func_001252B0(...),func_00125310(...);
  int func_00115D60(...),func_0011B5C0(...),func_00125BC0(...),func_00125D20(...);
- if(D_00331538==0) { int local[6]={0,(int)func_00125560,0,(int)func_00125530,(int)func_00125500,0};
+ if(D_00331538==0) { int local[6];
+ local[2]=0; local[1]=(int)func_00125560; local[3]=(int)func_00125530; local[4]=(int)func_00125500; local[5]=0;
  D_00331530=func_00115D60(local);
  func_0011B5C0(&D_001DC790,func_00125350,func_00125440);
  D_00331534=func_00125BC0(0,&D_001DF6C8,func_00125120,func_00125160);
