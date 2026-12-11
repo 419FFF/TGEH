@@ -61,9 +61,55 @@ void func_000F4320(void)
   return;
 }
 
-void func_000F4390(undefined4 param_1, undefined4 *param_2, undefined4 param_3, float param_4){extern int D_00324838;extern int D_00324824;extern float D_001D27B0;extern int D_00324834;extern float D_001D2B64;int func_00131760(...);int n=D_00324838;undefined4*p;if(D_00324824!=n){param_4=D_001D27B0/param_4;p=(undefined4 *)(D_00324834+n*0x24);p[0]=param_1;p[1]=param_2[0];p[2]=param_2[1];p[3]=param_2[2];*(float *)(p+6)=param_4*D_001D2B64;func_00131760();*(float *)(p+5)=*(float *)(p+6);p[4]=0;p[8]=0;D_00324838=n+1;}}
+void func_000F4390(undefined4 param_1, undefined4 *param_2, undefined4 param_3, float param_4)
+{
+ extern int D_00324838; extern int D_00324824; extern float D_001D27B0; extern S_F4390 *D_00324834; extern float D_001D2B64;
+ float func_00131760();
+ if (D_00324824 != D_00324838) {
+  float f = D_001D27B0 / param_4;
+  S_F4390 *p = &D_00324834[D_00324838];
+  p->a = param_1; p->v[0] = param_2[0]; p->v[1] = param_2[1]; p->v[2] = param_2[2];
+  p->x18 = f * D_001D2B64;
+  p = &D_00324834[D_00324838];
+  p->x14 = func_00131760() * p->x18;
+  p->x10 = 0; p->x20 = 0;
+  D_00324838++;
+ }
+}
 
-void func_000F4400(int param_1){struct R { int key; int pad[7]; int obj; };extern int D_00324838;extern int D_00324834;int i=0;int n=D_00324838;R *base=(R *)D_00324834;R *p=base;if(n>0){do{if(p->key==param_1){int o=p->obj;D_00324838=--n;if(o)*(int *)(o+0x20)=0;base[i]=base[n];return;}i++;p++;}while(i<n);}}
+void func_000F4400(int param_1)
+{
+  struct R
+  {
+    int key;
+    int pad[7];
+    int obj;
+  };
+  extern int D_00324838;
+  extern int D_00324834;
+  int i;
+  int n = D_00324838;
+  R *base = (R *) D_00324834;
+  R *p = base;
+  for (i = 0; i < D_00324838; i++, p++)
+  {
+    if (p->key == param_1)
+    {
+      int o = p->obj;
+      D_00324838 = --n;
+      if (o)
+      {
+        *((int *) (o + 0x20)) = 0;
+      }
+      base[i] = base[n];
+      return;
+    }
+  }
+
+  if (1)
+  {
+  }
+}
 
 void func_000F4460(void)
 {
