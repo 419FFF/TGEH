@@ -155,11 +155,9 @@ void func_0011B610(undefined4 param_1)
 int _func_0011B690(char *s)
 {
  int _func_0011B4F0(...); extern int *_D_003268DC;
- char *p=s; char *q=p+1;
- char c;
- do { c=*p++; } while(c);
- int len=p-q;
+ int len=strlen(s);
  char *end=s+len-1;
+ char c;
  while(len!=0 && (c=*end)!=0 && c!='.') { --len; --end; }
  int *head=_D_003268DC;
  while(head) {
