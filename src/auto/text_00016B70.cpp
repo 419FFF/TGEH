@@ -109,17 +109,47 @@ int func_00016B70(...);
 #pragma optimize("y", on)
 void func_000176F0(int param_1)
 {
- extern int D_00314240; extern char D_002EB0B0[]; extern char D_002EB0BC[]; extern float D_001D2BE8;
- int i; int *q; int *p;
- i = 0; p = (int*)(D_00314240 + 0x1b30); q = p;
- do { if (*q == param_1) break; ++i; q += 0x28; } while (i < 0x14);
- i = 0;
- do { if (*p == param_1) goto found; ++i; p += 0x28; } while (i < 0x14);
- i = -1;
-found:
- int off = i << 6;
- func_00016B70(D_002EB0B0 + off);
- if (*(float*)(D_002EB0BC + off) < D_001D2BE8) *(unsigned int*)(D_002EB0BC + off) = 0xc3480000;
+  char *new_var;
+  extern volatile unsigned int D_00314240;
+  char *new_var2;
+  extern char D_002EB0B0[];
+  extern char D_002EB0BC[];
+  extern float D_001D2BE8;
+  int i = 0;
+  int *p = (int *) (D_00314240 + 0x1b30);
+  int *q = p;
+  do
+  {
+    if ((*q) == param_1)
+    {
+      break;
+    }
+    ++i;
+    q += 0x28;
+  }
+  while (i < 0x14);
+  i = 0;
+  do
+  {
+    if ((*p) == param_1)
+    {
+      goto found;
+    }
+    ++i;
+    p += 0x28;
+  }
+  while (i < 0x14);
+  i = -1;
+  found:
+  ;
+
+  int off = i << 6;
+  func_00016B70(D_002EB0B0 + off);
+  new_var2 = D_002EB0BC;
+  if ((*((float *) (new_var2 + off))) < D_001D2BE8)
+  {
+    *((unsigned int *) ((new_var = D_002EB0BC) + off)) = 0xc3480000;
+  }
 }
 #pragma optimize("", on)
 
