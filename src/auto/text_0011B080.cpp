@@ -119,6 +119,21 @@ void func_0011B080(int capacity)
     }
     ++D_003268D0;
 }
+
+extern "C" char *strcpy(char *, const char *);
+#pragma intrinsic(strcpy)
+void func_0011B5C0(char *name, int a, int b)
+{
+    extern char D_003268DC;
+    int func_00116A90(...);
+    int func_0011C3B0(...);
+    char *p = (char *)func_00116A90(0xc1c, 1, 1);
+    strcpy(p + 0xc, name);
+    *(int *)(p + 0x10) = a;
+    *(int *)(p + 0x14) = b;
+    func_0011C3B0(&D_003268DC, p, p);
+}
+
 #pragma optimize("", on)
 
 void func_0011B610(undefined4 param_1)
