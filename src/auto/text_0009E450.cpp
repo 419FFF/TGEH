@@ -11,6 +11,10 @@ struct CfgEntry { char* name; short type; short sub; int v[4]; };
 struct CfgFile { int f0; unsigned short n; short pad6; CfgEntry* e; int padc[8]; unsigned int nchild; struct CfgChild* child; };
 struct CfgChild { int key; char* name; char* str; short padc; unsigned short n; CfgEntry* e; };
 struct ObjDesc { int f0, f4, f8; int name; unsigned char flags; char p11, p12; char type; char f14; char f15; short p16; int key; CfgFile* file; CfgChild* parent; int rest[0x3b]; };
+extern unsigned D_003104B4, D_00308158, D_0030C498;
+extern SortEnt* D_0030C630[];
+extern int D_00313B54; extern int D_001D74D4; extern float D_001D27B8;
+int* func_0009C7A0(...); void func_00110330(int, int);
 #pragma optimize("y", on)
 extern void* func_0011BDD0(void*, int); extern int D_00307D18; extern void* func_001053E0(int, int); unsigned int func_0009E450(unsigned int a, unsigned int b, char* c, int d, unsigned int e) { volatile unsigned char q[500]; unsigned int i; void* x=func_0011BDD0((void*)b,1); for(i=0;i<500;i++)q[i]=0; x=func_001053E0(d,D_00307D18); return (unsigned int)x+a+e; }
 
