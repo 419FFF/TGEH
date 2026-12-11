@@ -143,167 +143,98 @@ char __cdecl _func_000EB560(char *a, char *b) {
   return 0;
 }
 
-uint * func_000EB6A0(undefined4 param_1)
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(strlen)
+Set_000EB6A0 *func_000EB6A0(char *param_1)
 {
-  int func_00116A90(...);
-  extern undefined4 D_0032457C;
-  extern undefined4 D_00324578;
-  int func_00125E80(...);
-  int func_000EB560(...);
-  extern undefined D_001DC7E8;
-  extern undefined4 D_001E5998;
-  int func_0011B4F0(...);
-  extern undefined D_001DC7DC;
-  extern undefined D_001DC7CC;
-  extern undefined D_001DC7BC;
-  extern undefined D_001DC7AC;
-  extern undefined D_001DC7A0;
-  int func_0013EB10(...);
-  int func_0011B530(...);
-  extern undefined D_001DC794;
-  extern undefined D_001DC790;
-  extern undefined D_001DC78C;
-  undefined4 *puVar1;
-  uint uVar2;
-  char *pcVar3;
-  char cVar4;
-  uint *puVar5;
-  int iVar6;
-  char *pcVar7;
-  int iVar8;
-  int iVar9;
-  uint uVar10;
-  int iVar11;
-  bool bVar12;
-  uint local_8;
-  int local_4;
-  
-  puVar5 = (uint *)func_00116A90(0x18,1,1);
-  puVar5[1] = D_0032457C * 0xb0 + D_00324578;
-  func_00125E80(param_1,puVar5);
-  cVar4 = func_000EB560(param_1,((undefined *)&D_001DC7E8));
-  if (cVar4 != '\0') {
-    *(undefined1 *)(puVar5 + 5) = 1;
-  }
-  if (D_001E5998 != -1) {
-    uVar10 = 0;
-    if (*puVar5 == 0) goto LAB_000025d6;
-    iVar11 = 0;
-    do {
-      iVar6 = func_0011B4F0(*(undefined4 *)(iVar11 + 4 + puVar5[1]),((undefined *)&D_001DC7DC));
-      if ((((iVar6 == 0) ||
-           (iVar6 = func_0011B4F0(*(undefined4 *)(iVar11 + 4 + puVar5[1]),((undefined *)&D_001DC7CC)), iVar6 == 0
-           )) || (iVar6 = func_0011B4F0(*(undefined4 *)(iVar11 + 4 + puVar5[1]),((undefined *)&D_001DC7BC)),
-                 iVar6 == 0)) ||
-         ((iVar6 = func_0011B4F0(*(undefined4 *)(iVar11 + 4 + puVar5[1]),((undefined *)&D_001DC7AC)), iVar6 == 0
-          || (iVar6 = func_0011B4F0(*(undefined4 *)(iVar11 + 4 + puVar5[1]),((undefined *)&D_001DC7A0)),
-             iVar6 == 0)))) {
-        uVar2 = puVar5[1];
-        iVar6 = *puVar5 - uVar10;
-LAB_000024b8:
-        func_0013EB10(uVar2 + iVar11,uVar2 + iVar11 + 0xb0,iVar6 * 0xb0);
-        uVar10 = uVar10 - 1;
-        *puVar5 = *puVar5 - 1;
-        iVar11 = iVar11 + -0xb0;
-      }
-      else {
-        iVar6 = func_0011B530(*(undefined4 *)(iVar11 + 4 + puVar5[1]),((undefined *)&D_001DC794),10);
-        if (iVar6 == 0) {
-          uVar2 = puVar5[1];
-          pcVar3 = *(char **)(uVar2 + 4 + iVar11);
-          pcVar7 = pcVar3;
-          do {
-            cVar4 = *pcVar7;
-            pcVar7 = pcVar7 + 1;
-          } while (cVar4 != '\0');
-          if (((int)pcVar7 - (int)(pcVar3 + 1) == 0xb) && ((int)pcVar3[10] != D_001E5998 + 0x30))
-          {
-            iVar6 = *puVar5 - uVar10;
-            goto LAB_000024b8;
-          }
-        }
-      }
-      uVar10 = uVar10 + 1;
-      iVar11 = iVar11 + 0xb0;
-    } while (uVar10 < *puVar5);
-  }
-  if (*puVar5 != 0) {
-    local_8 = 1;
-    local_4 = 0xb0;
-    do {
-      iVar11 = local_8 - 2;
-      puVar1 = (undefined4 *)(local_4 + -0xb0 + puVar5[1]);
-      puVar1[3] = 0xffffffff;
-      if (-1 < iVar11) {
-        iVar6 = local_4 + -0x160;
-        do {
-          iVar8 = func_0011B4F0(*(undefined4 *)(iVar6 + 4 + puVar5[1]),puVar1[2]);
-          if (iVar8 == 0) {
-            puVar1[3] = iVar11;
-            break;
-          }
-          iVar11 = iVar11 + -1;
-          iVar6 = iVar6 + -0xb0;
-        } while (-1 < iVar11);
-      }
-      if ((puVar1[3] == -1) && (iVar11 = local_4, uVar10 = local_8, (int)local_8 < (int)*puVar5)) {
-        do {
-          iVar6 = func_0011B4F0(*(undefined4 *)(iVar11 + 4 + puVar5[1]),puVar1[2]);
-          if (iVar6 == 0) {
-            puVar1[3] = uVar10;
-            break;
-          }
-          uVar10 = uVar10 + 1;
-          iVar11 = iVar11 + 0xb0;
-        } while ((int)uVar10 < (int)*puVar5);
-      }
-      cVar4 = func_000EB560(*puVar1,((undefined *)&D_001DC790));
-      if (cVar4 != '\0') {
-        *(undefined1 *)(puVar1 + 0x29) = 1;
-      }
-      cVar4 = func_000EB560(*puVar1,((undefined *)&D_001DC78C));
-      if (cVar4 != '\0') {
-        *(undefined1 *)((int)puVar1 + 0xa5) = 1;
-      }
-      local_4 = local_4 + 0xb0;
-      bVar12 = local_8 < *puVar5;
-      local_8 = local_8 + 1;
-    } while (bVar12);
-  }
-LAB_000025d6:
-  local_8 = 0;
-  if (puVar5[2] == 0) {
-    D_0032457C = D_0032457C + *puVar5;
-    return puVar5;
-  }
-  local_4 = 0;
-  do {
-    iVar6 = puVar5[3] + local_4;
-    *(undefined4 *)(iVar6 + 0x58) = 0xffffffff;
-    *(undefined4 *)(iVar6 + 0x60) = 0xffffffff;
-    iVar11 = 0;
-    if (0 < (int)*puVar5) {
-      iVar8 = 0;
-      do {
-        iVar9 = func_0011B4F0(*(undefined4 *)(iVar6 + 0x54),*(undefined4 *)(iVar8 + 4 + puVar5[1]))
-        ;
-        if (((iVar9 == 0) && (*(int *)(iVar6 + 0x58) = iVar11, *(int *)(iVar6 + 0x60) != -1)) ||
-           ((iVar9 = func_0011B4F0(*(undefined4 *)(iVar6 + 0x5c),
-                                    *(undefined4 *)(iVar8 + 4 + puVar5[1])), iVar9 == 0 &&
-            (*(int *)(iVar6 + 0x60) = iVar11, *(int *)(iVar6 + 0x58) != -1)))) break;
-        iVar11 = iVar11 + 1;
-        iVar8 = iVar8 + 0xb0;
-      } while (iVar11 < (int)*puVar5);
-    }
-    local_8 = local_8 + 1;
-    local_4 = local_4 + 0x80;
-    if (puVar5[2] <= local_8) {
-      D_0032457C = D_0032457C + *puVar5;
-      return puVar5;
-    }
-  } while( true );
-}
+    extern Entry_000EB6A0 *D_00324578;
+    extern int D_0032457C;
+    extern int D_001E5998;
+    extern char D_001DC7E8[], D_001DC7DC[], D_001DC7CC[], D_001DC7BC[], D_001DC7AC[], D_001DC7A0[], D_001DC794[], D_001DC790[], D_001DC78C[];
+    int func_00125E80(char *, Set_000EB6A0 *);
+    char func_000EB560(char *, char *);
+    int func_0011B4F0(const char *, const char *);
+    int func_0011B530(const char *, const char *, int);
+    void func_0013EB10(void *, void *, int);
+    Set_000EB6A0 *set;
+    unsigned int i;
+    int j;
+    Entry_000EB6A0 *e;
+    Link_000EB6A0 *l;
+    char *s;
 
+    set = (Set_000EB6A0 *)_func_00116A90(0x18, 1, 1);
+    set->entries = &D_00324578[D_0032457C];
+    func_00125E80(param_1, set);
+    if (func_000EB560(param_1, D_001DC7E8))
+        set->flag = 1;
+    if (D_001E5998 != -1) {
+        for (i = 0; i < set->count; i++) {
+            if (func_0011B4F0(set->entries[i].str, D_001DC7DC) == 0 ||
+                func_0011B4F0(set->entries[i].str, D_001DC7CC) == 0 ||
+                func_0011B4F0(set->entries[i].str, D_001DC7BC) == 0 ||
+                func_0011B4F0(set->entries[i].str, D_001DC7AC) == 0 ||
+                func_0011B4F0(set->entries[i].str, D_001DC7A0) == 0) {
+                goto remove;
+            }
+            if (func_0011B530(set->entries[i].str, D_001DC794, 10) == 0) {
+                e = &set->entries[i];
+                s = e->str;
+                if (strlen(s) == 11 && s[10] != D_001E5998 + '0') {
+                    func_0013EB10(e, e + 1, (set->count - i) * sizeof(Entry_000EB6A0));
+                    set->count--;
+                    i--;
+                }
+            }
+            continue;
+        remove:
+            func_0013EB10(&set->entries[i], &set->entries[i + 1], (set->count - i) * sizeof(Entry_000EB6A0));
+            set->count--;
+            i--;
+        }
+    }
+    for (i = 0; i < set->count; i++) {
+        e = &set->entries[i];
+        e->idx = -1;
+        for (j = i - 1; j >= 0; j--) {
+            if (func_0011B4F0(set->entries[j].str, e->ref) == 0) {
+                e->idx = j;
+                break;
+            }
+        }
+        if (e->idx == -1) {
+            for (j = i + 1; j < set->count; j++) {
+                if (func_0011B4F0(set->entries[j].str, e->ref) == 0) {
+                    e->idx = j;
+                    break;
+                }
+            }
+        }
+        if (func_000EB560(e->name, D_001DC790))
+            e->flagA4 = 1;
+        if (func_000EB560(e->name, D_001DC78C))
+            e->flagA5 = 1;
+    }
+    for (i = 0; i < set->linkCount; i++) {
+        l = &set->links[i];
+        l->idx1 = -1;
+        l->idx2 = -1;
+        for (j = 0; j < set->count; j++) {
+            if (func_0011B4F0(l->name1, set->entries[j].str) == 0) {
+                l->idx1 = j;
+                if (l->idx2 != -1)
+                    break;
+            }
+            if (func_0011B4F0(l->name2, set->entries[j].str) == 0) {
+                l->idx2 = j;
+                if (l->idx1 != -1)
+                    break;
+            }
+        }
+    }
+    D_0032457C += set->count;
+    return set;
+}
 void func_000EBA20(int a, int *p) {
  int func_00116FB0(int);
  unsigned int i;
