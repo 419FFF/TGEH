@@ -23,34 +23,33 @@ extern char _D_00312AB0[], _D_00312A30[];
 int _func_0012F120(...);
 int _func_0012FCF0(...);
 extern "C" void _WriteBarrier(void);
-#pragma intrinsic(_WriteBarrier)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#pragma optimize("p", off)
+#pragma optimize("t", on)
 void _func_000A65B0(void)
 {
-    void func_0012F120(char *);
-    void func_0012FCF0(char *, float);
-    const float halfPi = 1.57079632679f;
-
     _D_00312AA0 = 0x12;
     _D_00312A20 = 0x14;
     _D_00312940 = 0x13;
     _D_003129B0 = 0x2c;
     _D_00312AF0 = 0;
-    func_0012F120(_D_00312AB0);
-    func_0012FCF0(_D_00312AB0, halfPi);
+    _func_0012F120(_D_00312AB0);
+    _func_0012FCF0(_D_00312AB0, 0x3fc90fdb);
     *(int *)&_D_00312A90 = 0x42c80000;
     *(int *)&_D_00312A94 = 0x43160000;
     *(int *)&_D_00312A98 = 0x44700000;
     *(int *)&_D_00312A9C = 0x44700000;
     _D_00312A70 = 0;
-    func_0012F120(_D_00312A30);
-    func_0012FCF0(_D_00312A30, -halfPi);
+    _func_0012F120(_D_00312A30);
+    _func_0012FCF0(_D_00312A30, 0xbfc90fdb);
     *(int *)&_D_00312A10 = 0x44070000;
     *(int *)&_D_00312A14 = 0x43160000;
-    _D_00312A18 = 960.0f;
+    *(volatile float *)&_D_00312A18 = (float)960.0;
     *(int *)&_D_00312A1C = 0x44700000;
     _D_00312B00 = 0;
 }
-
+#pragma optimize("", on)
 void func_000A6680(int a0) {
     extern int D_00312B00;
     D_00312B00 = a0;
@@ -215,21 +214,22 @@ void func_000A6A40(void)
   }
 }
 
-#pragma optimize("b", off)
+#pragma optimize("b", on)
 void __fastcall func_000A6AA0(int texture, float x, float y, float w, float h)
 {
   void func_00133F30(int *);
   void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
   void func_000688D0(void);
   int state[21];
+  static const float one = 1.0f;
   float color[4], uv0[2], uv1[2];
   state[0] = 1;
   state[1] = 1;
   state[10] = 1;
   state[11] = 1;
-  color[0] = 1.0f;
-  color[1] = 1.0f;
-  color[2] = 1.0f;
+  memcpy(&color[0], &one, sizeof(float));
+  memcpy(&color[1], &one, sizeof(float));
+  memcpy(&color[2], &one, sizeof(float));
   color[3] = 1.0f;
   uv0[0] = 0;
   uv0[1] = 0;
@@ -237,22 +237,24 @@ void __fastcall func_000A6AA0(int texture, float x, float y, float w, float h)
   uv1[1] = 1.0f;
   state[2] = texture;
   state[6] = 3;
-  state[12] = 0;
+  *(volatile int *)&state[12] = 0;
   state[18] = 6;
-  state[17] = 0;
+  *(volatile int *)&state[17] = 0;
   state[19] = 2;
   func_00133F30(state);
   func_0011E4A0(x, y, (double)x + w, (double)y + h, uv0, uv1, color, 1.0f);
   func_000688D0();
 }
 #pragma optimize("", on)
-void __fastcall func_000A6B90(const int *tiles, float x, float y, float w, float h)
+void __fastcall func_000A6B90(const volatile int (&tiles)[4], float x, float y, float w, float h)
 {
   void __fastcall func_000A6AA0(int, float, float, float, float);
   w *= 0.5f;
+  int first = tiles[0];
   h *= 0.5f;
-  func_000A6AA0(tiles[0], x, y, w, h);
+  func_000A6AA0(first, x, y, w, h);
   float right = (double)w + x;
+  _WriteBarrier();
   func_000A6AA0(tiles[1], right, y, w, h);
   y = (double)h + y;
   func_000A6AA0(tiles[2], x, y, w, h);
@@ -350,35 +352,67 @@ extern "C" void _ReadWriteBarrier(void);
 
 void func_000A6F80(void)
 {
-  extern int D_00312C40, *D_00313B00, D_00313A70;
-  extern int D_00312C4C;
+  extern int D_00312C40;
+  extern int *D_00313B00;
+  extern volatile unsigned short D_00313A70;
+  extern volatile int D_00312C4C;
   extern u64 func_0013B380(int *);
-  extern void func_000B0E30(void), func_00064440(int), func_00064450(int), func_000716C0(void), func_0006E860(void);
-  extern int D_00312C44;
-  if (D_00312C40 == 10) func_000B0E30();
-  int timer = (int)func_0013B380(D_00313B00);
-  unsigned int state = D_00312C44;
-  D_00312C40 = state;
-  D_00312C4C = timer;
-  switch (state) {
-  case 8: D_00313A70 = 3; return;
-  case 9: D_00313A70 = 2; return;
-  case 1: case 2: case 5:
-    func_00064440(1);
-    func_00064450(2);
-    return;
-  case 10: return;
-  case 12: case 13: case 14: case 16:
-    func_00064440(3);
-    func_00064450(3);
-    return;
-  case 11:
-    func_000716C0();
-    return;
-  default:
-    func_0006E860();
-    return;
+  extern void func_000B0E30(void);
+  extern void func_00064440(int);
+  extern void func_00064450(int);
+  extern void func_000716C0(void);
+  extern void func_0006E860(void);
+  extern volatile int D_00312C44;
+  if (D_00312C40 == 10)
+  {
+    func_000B0E30();
   }
+  int timer = (int) func_0013B380(D_00313B00);
+  unsigned int state = D_00312C44;
+  D_00312C4C = timer;
+  switch (D_00312C40 = state)
+  {
+    case 8:
+      D_00313A70 = 3;
+      return;
+
+    case 9:
+      D_00313A70 = 2;
+      return;
+
+    case 1:
+
+    case 2:
+
+    case 5:
+      func_00064440(1);
+      func_00064450(2);
+      return;
+
+    case 10:
+      return;
+
+    case 12:
+
+    case 13:
+
+    case 14:
+
+    case 16:
+      func_00064440(3);
+      func_00064450(3);
+      return;
+
+    case 11:
+      func_000716C0();
+      return;
+
+    default:
+      func_0006E860();
+      return;
+
+  }
+
 }
 void func_000A7030(void)
 {
