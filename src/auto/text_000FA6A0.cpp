@@ -257,13 +257,13 @@ unsigned char func_000FADC0(int param_1, int *param_2)
   return 1;
 }
 
-undefined4 func_000FADF0(undefined4 param_1, int *param_2)
+unsigned char func_000FADF0(int param_1, int *param_2)
 {
   int func_000A22B0(...);
-  undefined4 *puVar1;
+  int *puVar1;
   
-  puVar1 = (undefined4 *)param_2[3];
-  func_000A22B0(*param_2 + 100,2,*puVar1,puVar1[1],puVar1[2],*(undefined4 *)param_2[5]);
+  puVar1 = (int *)param_2[3];
+  func_000A22B0(*param_2 + 100,2,*puVar1,puVar1[1],puVar1[2],*(int *)param_2[5]);
   return 1;
 }
 
