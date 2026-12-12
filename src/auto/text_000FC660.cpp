@@ -162,6 +162,15 @@ static inline void unlinkObject(int obj)
   func_00110420(**(int **)(obj + 0x2c), obj);
 }
 
+struct ObjectLink {
+  int object;
+
+  void unlink() const {
+    if (*(int **)(object + 0x2c))
+      unlinkObject(object);
+  }
+};
+
 unsigned char func_000FCE40(void)
 {
   extern int D_00324884, D_0032485C, D_00324888;
@@ -368,10 +377,9 @@ unsigned char func_000FD510(int unused, int *msg)
   char *dst = buffer;
   while ((*dst++ = *src++) != 0) {}
 
-  memset(&D_002EEA60[0], 0, 4 * sizeof(int));
-  memset(&D_002EEA60[4], 0, 2 * sizeof(int));
-  memset(&D_002EEA60[6], 0, 2 * sizeof(int));
-  memset(&D_002EEA60[8], 0, 2 * sizeof(int));
+  memset(&D_002EEA60[0], 0, 5 * sizeof(int));
+  D_002EEA60[5] = 0;
+  memset(&D_002EEA60[6], 0, 4 * sizeof(int));
 
   char *p = buffer;
   int *out = D_002EEA60;
