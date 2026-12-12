@@ -318,13 +318,13 @@ unsigned char _func_000FAEE0(undefined4 param_1, int *param_2)
   return 1;
 }
 
-undefined4 func_000FAFA0(undefined4 param_1, int *param_2)
+unsigned char func_000FAFA0(int param_1, int *param_2)
 {
     int func_000A2270(...);
     int func_000A1C00(...);
     int iVar1;
     
-    iVar1 = func_000A2270(*param_2 + 100, *(undefined4 *)param_2[3]);
+    iVar1 = func_000A2270(*param_2 + 100, *(int *)param_2[3]);
     if (iVar1 != 0) {
         func_000A1C00(iVar1);
     }
