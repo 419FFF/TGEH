@@ -315,7 +315,36 @@ void _func_0009EEA0(int a)
   func_001053A0(D_003104B0);
 }
 
-void _func_0009F010(void){extern unsigned int D_003104B8,D_00311520;extern unsigned short D_00310774,D_00310A28,D_00310CDC,D_00310F90,D_00311244,D_003114F8,D_00311518;extern unsigned char D_0031151D,D_0031151C,D_00311513,D_00311514,D_0031151A,D_0031151B,D_00311515,D_00311516;extern unsigned short D_00313A78,D_00313A7A;unsigned int *p=&D_003104B8;for(int i=0;i<0x41b;i++)p[i]=0;D_00310774=3;D_00310A28=3;D_00310CDC=3;D_00310F90=3;D_00311244=3;D_003114F8=3;D_0031151D=9;D_0031151C=9;D_00311513=0;D_00311514=0;D_00311520=7;D_0031151A=(char)D_00313A78;D_0031151B=(char)D_00313A7A;D_00311515=0;D_00311516=0;}
+void func_0009F010(void)
+{
+  extern unsigned int D_003104B8, D_00311520;
+  extern unsigned short D_00310774, D_00310A28, D_00310CDC, D_00310F90, D_00311244, D_003114F8, D_00311518;
+  extern unsigned char D_0031151D, D_0031151C, D_00311513, D_00311514;
+  extern unsigned char D_0031151A, D_0031151B, D_00311515, D_00311516;
+  extern unsigned short D_00313A78, D_00313A7A;
+
+  unsigned char* data = (unsigned char*)&D_003104B8;
+  unsigned int saved18 = *(unsigned int*)(data + 0x1060);
+  unsigned char saved15 = data[0x105d];
+  unsigned char saved16 = data[0x105e];
+  memset(data, 0, 0x106c);
+  D_00310774 = 3;
+  D_00310A28 = 3;
+  D_00310CDC = 3;
+  D_00310F90 = 3;
+  D_00311244 = 3;
+  D_003114F8 = 3;
+  D_0031151D = 9;
+  D_0031151C = 9;
+  D_00311518 = saved18;
+  D_00311513 = 0;
+  D_00311514 = 0;
+  D_00311515 = saved15;
+  D_00311516 = saved16;
+  D_00311520 = 7;
+  D_0031151A = (unsigned char)D_00313A78;
+  D_0031151B = (unsigned char)D_00313A7A;
+}
 
 void func_0009F0C0(const void* data)
 {
