@@ -247,6 +247,16 @@ extern char D_001D29C7; unsigned char _func_000FAD30(undefined4 param_1, int par
 
 unsigned char _func_000FAD90(undefined4 param_1) { unsigned char func_00063C20(...); unsigned char func_00100D80(...); unsigned char func_00104600(...); void func_00104190(...); if(func_00063C20(param_1)) {func_00104190(); return 1;} if(func_00100D80() && func_00104600()) return 0; return 1; }
 
+unsigned char func_000FADC0(int param_1, int *param_2)
+{
+  int func_000A22B0(...);
+  int *puVar1;
+  
+  puVar1 = (int *)param_2[3];
+  func_000A22B0(*param_2 + 100,1,*puVar1,puVar1[1],puVar1[2],*(int *)param_2[5]);
+  return 1;
+}
+
 undefined4 func_000FADF0(undefined4 param_1, int *param_2)
 {
   int func_000A22B0(...);
