@@ -7,11 +7,10 @@ static __forceinline unsigned int findEntryIndex(const char *name)
 {
     extern unsigned int D_003251FC;
     extern char (*D_003251D0)[0x30];
-    int func_0011B4F0(...);
+    int func_0011B4F0(const char *, const char *);
 
     for (unsigned int i = 0; i < D_003251FC; ++i) {
-        const char *entry = D_003251D0[i];
-        if (func_0011B4F0(entry, name) == 0)
+        if (func_0011B4F0(D_003251D0[i], name) == 0)
             return i;
     }
     return 0;
