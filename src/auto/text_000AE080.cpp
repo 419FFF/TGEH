@@ -352,3 +352,14 @@ void _func_000AED30(int param_1, int *param_2)
     }
 }
 
+undefined4 *func_000AEF70(undefined4 arg)
+{
+    int func_00125E80(...);
+    int func_001053E0(...);
+    extern undefined4 D_00307D18;
+    undefined4 *entry;
+    func_00125E80(arg, &entry);
+    *entry = func_001053E0(D_00307D18, arg);
+    return entry;
+}
+
