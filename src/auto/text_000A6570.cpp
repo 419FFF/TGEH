@@ -50,7 +50,7 @@ void _func_000A65B0(void)
     *(int *)&_D_00312A1C = 0x44700000;
     _D_00312B00 = 0;
 }
-#pragma optimize("", on)
+
 void func_000A6680(int a0) {
     extern int D_00312B00;
     D_00312B00 = a0;
