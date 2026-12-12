@@ -322,7 +322,7 @@ void func_0006F4D0(unsigned int p) { extern int D_0032B70C; void func_0006EF70(v
 
 #pragma optimize("t", off)
 #pragma optimize("y", on)
-void func_0006F520(void) { extern volatile int D_002FA080; extern int D_001E3CD8; extern unsigned char D_002FA05C; D_002FA080=0; D_001E3CD8=3; D_002FA05C=0; }
+void func_0006F520(void) { extern volatile unsigned D_002FA080; extern int D_001E3CD8; extern unsigned char D_002FA05C; D_002FA080=0; D_001E3CD8=3; D_002FA05C=0; }
 #pragma optimize("", on)
 void func_0006F540(void)
 {
