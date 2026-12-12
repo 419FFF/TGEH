@@ -15,6 +15,16 @@ static __declspec(noinline) void func_000FC890(int n)
 }
 
 // _func_000FC880 - simple function returning 1 after calling another
+unsigned char func_000FC680(unsigned char *obj, float **msg)
+{
+  bool enabled = (*msg[1] != 0.0f);
+  if (enabled)
+    obj[0x15] |= 1;
+  else
+    obj[0x15] &= 0xfe;
+  return 1;
+}
+
 unsigned char func_000FC6C0(int unused, float **msg)
 {
   void func_000AA640(unsigned int *, unsigned int *);
@@ -198,6 +208,13 @@ char func_000FCEF0(void *param_1, int *param_2)
   return 1;
 }
 
+unsigned char func_000FCF10(void *param_1, int *param_2)
+{
+  int func_000F91D0(int);
+  char func_000F8610(int);
+  return func_000F8610(func_000F91D0(*(int *)param_2[1])) != 0;
+}
+
 unsigned char func_000FCF30(void)
 {
   int func_000F8B60(...);
@@ -361,7 +378,7 @@ unsigned char func_000FD500(void)
 unsigned char func_000FD510(int unused, int *msg)
 {
   extern int D_002EEA60[10];
-  int *func_000F91D0(char *);
+  int func_000F91D0(int);
   char buffer[512];
   char name[64];
   const char *src = **(char ***)(msg + 1);
@@ -375,7 +392,7 @@ unsigned char func_000FD510(int unused, int *msg)
   char *p = buffer;
   int *out = D_002EEA60;
   for (;;) {
-    char c = *p;
+    unsigned char c = *p;
     if (c) {
       dst = name;
       do {
@@ -386,7 +403,7 @@ unsigned char func_000FD510(int unused, int *msg)
         *dst = 0;
       } while (c);
     }
-    int *entry = func_000F91D0(name);
+    int *entry = (int *)func_000F91D0((int)name);
     if (entry)
       *out++ = entry[0x38];
     if (!*p)
