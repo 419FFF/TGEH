@@ -162,6 +162,20 @@ static inline void unlinkObject(int obj)
   func_00110420(**(int **)(obj + 0x2c), obj);
 }
 
+struct LinkedObject {
+  int unk_00[11];
+  int *owner;
+
+  void unlink() {
+    void func_00110420(int, int);
+    func_00110420(*owner, (int)this);
+  }
+  void detach() {
+    if (owner)
+      unlink();
+  }
+};
+
 unsigned char func_000FCE40(void)
 {
   extern int D_00324884, D_0032485C, D_00324888;
