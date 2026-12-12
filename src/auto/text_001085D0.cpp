@@ -6,11 +6,11 @@ struct Pts1090B0 { unsigned int cnt; float *pts; };
 static __forceinline unsigned int findEntryIndex(const char *name)
 {
     extern unsigned int D_003251FC;
-    extern unsigned int D_003251D0;
+    extern char (*D_003251D0)[0x30];
     int func_0011B4F0(...);
 
     for (unsigned int i = 0; i < D_003251FC; ++i) {
-        if (func_0011B4F0((const char *)D_003251D0 + i * 0x30, name) == 0)
+        if (func_0011B4F0(D_003251D0[i], name) == 0)
             return i;
     }
     return 0;
@@ -42,9 +42,6 @@ void func_001085D0(void)
   extern unsigned int D_00325178;
   extern char D_001DEB54;
   int func_00108120(...);
-  extern unsigned int D_003251FC;
-  int func_0011B4F0(...);
-  extern unsigned int D_003251D0;
   extern char D_001DEB48;
   extern unsigned int D_00325154;
   extern char D_001D6840;
@@ -159,10 +156,6 @@ void func_001085D0(void)
   extern unsigned int D_00325208;
   unsigned int root;
   unsigned int group;
-  int iVar3;
-  unsigned int lastTryA;
-  unsigned int uVar5;
-  int iVar6;
   char path [128];
   
   func_00117100();
@@ -178,477 +171,55 @@ void func_001085D0(void)
   func_00125D90(root);
   D_00325210 = func_001076A0(&D_001DEB64, &func_00108090);
   D_00325178 = func_001076A0(&D_001DEB54, &func_00108120);
-  lastTryA = 0;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEB48);
-      if (iVar3 == 0) goto LAB_000020fa;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_000020fa:
-  uVar5 = 0;
-  D_00325154 = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001D6840);
-      if (iVar3 == 0) goto LAB_0000213a;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_0000213a:
-  lastTryA = 0;
-  D_003251B8 = uVar5;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEB3C);
-      if (iVar3 == 0) goto LAB_00002179;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_00002179:
-  uVar5 = 0;
-  D_00325200 = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEB28);
-      if (iVar3 == 0) goto LAB_000021ba;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_000021ba:
-  D_00325150 = uVar5;
+  D_00325154 = findEntryIndex(&D_001DEB48);
+  D_003251B8 = findEntryIndex(&D_001D6840);
+  D_00325200 = findEntryIndex(&D_001DEB3C);
+  D_00325150 = findEntryIndex(&D_001DEB28);
   D_003251D4 = func_001076A0(&D_001DEB20, &func_00107F70);
-  lastTryA = 0;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEB14);
-      if (iVar3 == 0) goto LAB_0000221a;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_0000221a:
-  uVar5 = 0;
-  D_0032514C = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEB08);
-      if (iVar3 == 0) goto LAB_00002259;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_00002259:
-  D_003251F4 = uVar5;
+  D_0032514C = findEntryIndex(&D_001DEB14);
+  D_003251F4 = findEntryIndex(&D_001DEB08);
   D_00325180 = func_001076A0(&D_001DEB00, &func_001081B0);
   D_003251E4 = func_001076A0(&D_001DEAF4, &func_00108220);
-  lastTryA = 0;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001D6DF4);
-      if (iVar3 == 0) goto LAB_000022ca;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_000022ca:
-  D_00325164 = lastTryA;
+  D_00325164 = findEntryIndex(&D_001D6DF4);
   D_00325190 = func_001076A0(&D_001DEAE8, &func_00108040);
   D_00325170 = func_001076A0(&D_001DEAD4, &func_00107FA0);
   D_0032516C = func_001076A0(&D_001DEAC0, &func_00107FF0);
-  lastTryA = 0;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEAB8);
-      if (iVar3 == 0) goto LAB_0000234a;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_0000234a:
-  uVar5 = 0;
-  D_00325198 = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEAB0);
-      if (iVar3 == 0) goto LAB_00002389;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_00002389:
-  lastTryA = 0;
-  D_003251F0 = uVar5;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEAA4);
-      if (iVar3 == 0) goto LAB_000023ca;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_000023ca:
-  uVar5 = 0;
-  D_0032518C = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEA98);
-      if (iVar3 == 0) goto LAB_0000240a;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_0000240a:
-  lastTryA = 0;
-  D_00325194 = uVar5;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEA84);
-      if (iVar3 == 0) goto LAB_00002449;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_00002449:
-  uVar5 = 0;
-  D_00325168 = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEA70);
-      if (iVar3 == 0) goto LAB_0000248a;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_0000248a:
-  lastTryA = 0;
-  D_003251B4 = uVar5;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEA5C);
-      if (iVar3 == 0) goto LAB_000024ca;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_000024ca:
-  uVar5 = 0;
-  D_003251DC = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEA48);
-      if (iVar3 == 0) goto LAB_00002509;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_00002509:
-  lastTryA = 0;
-  D_003251A4 = uVar5;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEA34);
-      if (iVar3 == 0) goto LAB_0000254a;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_0000254a:
-  uVar5 = 0;
-  D_00325148 = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEA20);
-      if (iVar3 == 0) goto LAB_0000258a;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_0000258a:
-  lastTryA = 0;
-  D_003251D8 = uVar5;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DEA08);
-      if (iVar3 == 0) goto LAB_000025c9;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_000025c9:
-  uVar5 = 0;
-  D_00325144 = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DE9F4);
-      if (iVar3 == 0) goto LAB_0000260a;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_0000260a:
-  lastTryA = 0;
-  D_003251A8 = uVar5;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DE9DC);
-      if (iVar3 == 0) goto LAB_0000264a;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_0000264a:
-  D_003251BC = lastTryA;
+  D_00325198 = findEntryIndex(&D_001DEAB8);
+  D_003251F0 = findEntryIndex(&D_001DEAB0);
+  D_0032518C = findEntryIndex(&D_001DEAA4);
+  D_00325194 = findEntryIndex(&D_001DEA98);
+  D_00325168 = findEntryIndex(&D_001DEA84);
+  D_003251B4 = findEntryIndex(&D_001DEA70);
+  D_003251DC = findEntryIndex(&D_001DEA5C);
+  D_003251A4 = findEntryIndex(&D_001DEA48);
+  D_00325148 = findEntryIndex(&D_001DEA34);
+  D_003251D8 = findEntryIndex(&D_001DEA20);
+  D_00325144 = findEntryIndex(&D_001DEA08);
+  D_003251A8 = findEntryIndex(&D_001DE9F4);
+  D_003251BC = findEntryIndex(&D_001DE9DC);
   D_003251C8 = func_001076A0(&D_001DE9D4, &func_00108440);
   D_00325214 = func_001076A0(&D_001DE9C4, &func_00108480);
   D_00325220 = func_001076A0(&D_001DE9B8, &func_001084C0);
   D_00325140 = func_001076A0(&D_001DE9AC, &func_00108500);
-  lastTryA = 0;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DE99C);
-      if (iVar3 == 0) goto LAB_000026d9;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_000026d9:
-  uVar5 = 0;
-  D_00325174 = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DE98C);
-      if (iVar3 == 0) goto LAB_0000271a;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_0000271a:
-  lastTryA = 0;
-  D_003251A0 = uVar5;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DE978);
-      if (iVar3 == 0) goto LAB_0000275a;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_0000275a:
-  uVar5 = 0;
-  D_0032520C = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DE968);
-      if (iVar3 == 0) goto LAB_00002799;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_00002799:
-  D_003251E0 = uVar5;
+  D_00325174 = findEntryIndex(&D_001DE99C);
+  D_003251A0 = findEntryIndex(&D_001DE98C);
+  D_0032520C = findEntryIndex(&D_001DE978);
+  D_003251E0 = findEntryIndex(&D_001DE968);
   D_00325204 = func_001076A0(&D_001DC1C4, &func_00107690);
-  lastTryA = 0;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DE958);
-      if (iVar3 == 0) goto LAB_000027fa;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_000027fa:
-  uVar5 = 0;
-  D_0032515C = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DE944);
-      if (iVar3 == 0) goto LAB_0000283a;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_0000283a:
-  lastTryA = 0;
-  D_003251B0 = uVar5;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DE928);
-      if (iVar3 == 0) goto LAB_00002879;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_00002879:
-  uVar5 = 0;
-  D_003251C0 = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DE910);
-      if (iVar3 == 0) goto LAB_000028ba;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_000028ba:
-  D_0032517C = uVar5;
+  D_0032515C = findEntryIndex(&D_001DE958);
+  D_003251B0 = findEntryIndex(&D_001DE944);
+  D_003251C0 = findEntryIndex(&D_001DE928);
+  D_0032517C = findEntryIndex(&D_001DE910);
   D_003251E8 = func_001076A0(&D_001DE908, &func_00107F20);
   D_003251F8 = func_001076A0(&D_001DE8F8, &func_00108570);
-  lastTryA = 0;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DE8EC);
-      if (iVar3 == 0) goto LAB_0000292a;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_0000292a:
-  uVar5 = 0;
-  D_0032521C = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DE8D8);
-      if (iVar3 == 0) goto LAB_00002969;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_00002969:
-  lastTryA = 0;
-  D_003251C4 = uVar5;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(iVar6 + D_003251D0, &D_001DE8CC);
-      if (iVar3 == 0) goto LAB_000029aa;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_000029aa:
-  uVar5 = 0;
-  D_00325184 = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(D_003251D0 + iVar6, &D_001DE8C0);
-      if (iVar3 == 0) goto LAB_000029e9;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_000029e9:
-  D_00325188 = uVar5;
+  D_0032521C = findEntryIndex(&D_001DE8EC);
+  D_003251C4 = findEntryIndex(&D_001DE8D8);
+  D_00325184 = findEntryIndex(&D_001DE8CC);
+  D_00325188 = findEntryIndex(&D_001DE8C0);
   D_003251AC = func_001076A0(&D_001DE8B4, &func_00108530);
-  lastTryA = 0;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(D_003251D0 + iVar6, &D_001DE8A0);
-      if (iVar3 == 0) goto LAB_00002a3c;
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  lastTryA = 0;
-LAB_00002a3c:
-  uVar5 = 0;
-  D_003251EC = lastTryA;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(D_003251D0 + iVar6, &D_001DE88C);
-      if (iVar3 == 0) goto LAB_00002a78;
-      uVar5 = uVar5 + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (uVar5 < D_003251FC);
-  }
-  uVar5 = 0;
-LAB_00002a78:
-  lastTryA = 0;
-  D_00325158 = uVar5;
-  if (D_003251FC > 0) {
-    iVar6 = 0;
-    do {
-      iVar3 = func_0011B4F0(D_003251D0 + iVar6, &D_001DE878);
-      if (iVar3 == 0) {
-        D_00325208 = lastTryA;
-        return;
-      }
-      lastTryA = lastTryA + 1;
-      iVar6 = iVar6 + 0x30;
-    } while (lastTryA < D_003251FC);
-  }
-  D_00325208 = 0;
-  return;
+  D_003251EC = findEntryIndex(&D_001DE8A0);
+  D_00325158 = findEntryIndex(&D_001DE88C);
+  D_00325208 = findEntryIndex(&D_001DE878);
 }
 
 void func_001090B0(Buf1090B0 **param_1, int param_2)
