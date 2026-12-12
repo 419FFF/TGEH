@@ -1,6 +1,7 @@
 
 /* 47 functions from 0x000FC660 to 0x000FD5F2, found by Ghidra. */
 #include "common.h"
+#include "xmmintrin.h"
 
 void func_000F33B0(int);
 void func_000F3250(int);
@@ -183,6 +184,29 @@ unsigned char func_000FCF70(undefined4 param_1, int *param_2)
   return 1;
 }
 
+#pragma optimize("y", on)
+unsigned char func_000FCFA0(int unused, int *msg)
+{
+  void func_00110060(int, void *);
+  unsigned int func_001313C0(int);
+  void func_00115E70(int, int, void *);
+  extern float D_0032923C, D_001D6138;
+  __m128 dummy = _mm_setzero_ps();
+  __m128 matrix[4];
+  int obj = *(int *)(*msg + 0x2c);
+  int state = *(int *)(obj + 0x158);
+  func_00110060(obj, matrix);
+  float saved = D_0032923C;
+  for (unsigned int i = 0; i < func_001313C0(*(int *)msg[3]); ++i) {
+    func_00115E70(state, obj, matrix);
+    D_0032923C += D_001D6138;
+  }
+  *(float *)(*(int *)(obj + 0x158) + 0x168) = -1.0f;
+  D_0032923C = saved;
+  return 1;
+}
+#pragma optimize("", on)
+
 // _func_000FD040 - complex pointer dereference with conditions
 s32 _func_000FD040(s32 param_1, s32 *param_2) {
     extern u16 D_003281F0;
@@ -294,6 +318,45 @@ unsigned char func_000FD500(void)
 {
   int func_0005F310(...);
   func_0005F310(0);
+  return 1;
+}
+
+unsigned char func_000FD510(int unused, int *msg)
+{
+  extern int D_002EEA60[10];
+  int *func_000F91D0(char *);
+  char buffer[512];
+  char name[64];
+  const char *src = **(char ***)(msg + 1);
+  char *dst = buffer;
+  while ((*dst++ = *src++) != 0) {}
+
+  for (int i = 0; i < 10; i += 2) {
+    D_002EEA60[i] = 0;
+    D_002EEA60[i + 1] = 0;
+  }
+
+  char *p = buffer;
+  int *out = D_002EEA60;
+  for (;;) {
+    char c = *p;
+    if (c) {
+      dst = name;
+      do {
+        if (c == '-') break;
+        ++p;
+        *dst++ = c;
+        c = *p;
+        *dst = 0;
+      } while (c);
+    }
+    int *entry = func_000F91D0(name);
+    if (entry)
+      *out++ = entry[0x38];
+    if (!*p)
+      break;
+    ++p;
+  }
   return 1;
 }
 
