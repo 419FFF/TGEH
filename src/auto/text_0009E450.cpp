@@ -17,21 +17,21 @@ extern unsigned D_003104B4, D_00308158, D_0030C498;
 extern SortEnt* D_0030C630[];
 extern int D_00313B54; extern int D_001D74D4; extern float D_001D27B8;
 int* func_0009C7A0(...); void func_00110330(int, int);
-#pragma optimize("y", on)
+#pragma optimize("t", on)
 unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, unsigned int e)
 {
   CfgFile* func_0011BDD0(unsigned int, int); int func_001053E0(int, char*); extern int D_00307D18;
-  int func_0013F2E9(char*, void*); extern int D_0030C178[]; extern char D_001D7474[]; extern char D_001D32A0[];
+  int func_0013F2E9(char*, void*); extern CfgVal D_0030C178[]; extern char D_001D7474[]; extern char D_001D32A0[];
   extern int D_0030C4A0[]; extern int D_0030BFE8[]; int func_00116A90(int, int, int); int func_0011B4F0(char*, char*);
-  void func_0009C8B0(ObjDesc*, char*, int, int, int, int); extern char D_001D74C4[], D_001D74B4[]; int func_000F91D0(char*);
+  void func_0009C8B0(ObjDesc*, char*, CfgVal); extern char D_001D74C4[], D_001D74B4[]; int func_000F91D0(char*);
   char* func_0009DD00(ObjDesc*); char* func_0009E250(ObjDesc*); char* func_00027580(ObjDesc*, char*); char* func_0001CE80(ObjDesc*, unsigned int);
   char* func_00101080(char*, ObjDesc*, unsigned int); char* func_0009DD90(ObjDesc*); void func_0009DF20(ObjDesc*, unsigned int); void func_0009C240(ObjDesc*);
   char* func_0009E0D0(ObjDesc*); char* func_0009E190(ObjDesc*); char* func_0001A980(ObjDesc*); char* func_0001D160(ObjDesc*); char* func_0001B820(ObjDesc*);
   char* func_0009E050(ObjDesc*, unsigned int); char* func_0009E3B0(ObjDesc*); char* func_0001B2F0(ObjDesc*); char* func_001010A0(ObjDesc*, unsigned int);
   void func_0009DFB0(ObjDesc*, unsigned int); char* func_00019480(ObjDesc*); void func_000F7AC0(int, ObjDesc*);
   extern char D_001D2BD8[], D_001D2BC4[], D_001D74A4[]; void func_00110060(int, float*); void func_001105E0(int, float*, int); void func_00110000(int);
-  void func_0012FE20(float*, float, float, float); extern float D_001D2BC0; extern char D_001D73E4[];
-  void func_0011C3E0(char*); void func_0011C3B0(unsigned, char*, char*); void func_00110550(int, int, int); extern unsigned char D_00328200;
+  void func_0012FE20(float*, float, float, float); extern float D_001D2BC0;
+  void func_0011C3E0(char*); void func_0011C3B0(unsigned, char*, char*); void func_00110550(int, int, int); extern int D_00328200;
   void func_0010FB70(int, int, int); void func_00088520(char*); void func_0012E750(char*); void func_0009BF40(char*);
   __m128 dummy = _mm_setzero_ps();
   ObjDesc desc;
@@ -43,48 +43,47 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   desc.file = f;
   desc.parent = (CfgChild*)d;
   desc.name = func_001053E0(D_00307D18, path);
-  unsigned int i = 0;
+  unsigned int i;
   desc.f15 = 0;
-  desc.type = (char)(__int64)*(float*)func_0009C7A0(&desc, &D_001D74D4, 0);
-  char special = 0;
+  desc.type = (char)(int)*(float*)func_0009C7A0(&desc, &D_001D74D4, 0);
+  bool special = false;
   if (desc.type == 4 || desc.type == 8 || desc.type == 6 || desc.type == 0x29 || desc.type == 0x2a || desc.type == 0x13)
-    special = 1;
-  unsigned int count = 0;
-  if (f->n != 0) {
-    int* dst = D_0030C178;
-    do {
-      if (f->e[i].type == 2) {
-        count++;
-        if (special && (func_0013F2E9(f->e[i].name, D_001D7474) == 0 || func_0013F2E9(f->e[i].name, D_001D32A0) == 0)) {
-          f->e[i].type = 3;
-          count--;
-        }
+    special = true;
+  volatile unsigned int count = 0;
+  i = 0;
+  if (i < f->n) {
+  
+  do {
+    if (((CfgEnt*)f->e)[i].type == 2) {
+      count++;
+      if (special && (func_0013F2E9(f->e[i].name, D_001D7474) == 0 || func_0013F2E9(f->e[i].name, D_001D32A0) == 0)) {
+        f->e[i].type = 3;
+        count--;
       }
-      if (f->e[i].type == 3) {
-        dst[0] = f->e[i].v[0]; dst[1] = f->e[i].v[1]; dst[2] = f->e[i].v[2]; dst[3] = f->e[i].v[3];
-      }
-      dst += 4;
-      i++;
-    } while (i < f->n);
-    if (count != 0) {
+    }
+    CfgEnt* en = &((CfgEnt*)f->e)[i];
+    if (en->type == 3) D_0030C178[i] = en->val;
+  } while (++i < f->n);
+  const unsigned int needed = count;
+  if (needed > 0) {
       for (i = 0; i < D_0030C498; i++) {
-        if (D_0030C4A0[i] + count <= 1000) break;
+        if (D_0030C4A0[i] + needed <= 1000) break;
       }
       if (i >= D_0030C498) {
         D_0030BFE8[i] = func_00116A90(16000, 1, 1);
-        D_0030C498++;
         D_0030C4A0[i] = 0;
+        D_0030C498++;
       }
-      int* out = (int*)(D_0030C4A0[i] * 16 + D_0030BFE8[i]);
-      D_0030C4A0[i] += count;
+      desc.rest[0] = D_0030C4A0[i] * 16 + D_0030BFE8[i];
+      D_0030C4A0[i] += needed;
       unsigned int j;
-      int off = 0;
+      unsigned int outIndex = 0;
       for (j = 0; j < f->n; j++) {
         CfgEntry* en = &f->e[j];
-        if (en->type == 2) {
-          switch (en->sub) {
+        if (f->e[j].type == 2) {
+          switch ((unsigned short)en->sub) {
           case 0:
-            *(int*)((char*)out + off) = en->v[0];
+            *(int*)(desc.rest[0] + 16 * outIndex) = en->v[0];
             break;
           case 1:
             if (d != 0) {
@@ -94,37 +93,37 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
               }
               if (k < ((CfgChild*)d)->n) break;
             }
-            *(int*)((char*)out + off) = func_001053E0(D_00307D18, (char*)f->e[j].v[0]);
+            *(int*)(desc.rest[0] + 16 * outIndex) = func_001053E0(D_00307D18, (char*)f->e[j].v[0]);
             break;
           case 2:
-            *(int*)((char*)out + off) = f->e[j].v[0];
-            *(int*)((char*)out + off + 4) = f->e[j].v[1];
-            *(int*)((char*)out + off + 8) = f->e[j].v[2];
-            *(int*)((char*)out + off + 12) = f->e[j].v[3];
+            *(int*)(desc.rest[0] + 16 * outIndex) = f->e[j].v[0];
+            *(int*)(desc.rest[0] + 16 * outIndex + 4) = f->e[j].v[1];
+            *(int*)(desc.rest[0] + 16 * outIndex + 8) = f->e[j].v[2];
+            *(int*)(desc.rest[0] + 16 * outIndex + 12) = f->e[j].v[3];
             break;
           case 3:
-            *(int*)((char*)out + off) = f->e[j].v[0];
-            *(int*)((char*)out + off + 4) = f->e[j].v[1];
-            *(int*)((char*)out + off + 8) = f->e[j].v[2];
+            *(int*)(desc.rest[0] + 16 * outIndex) = f->e[j].v[0];
+            *(int*)(desc.rest[0] + 16 * outIndex + 4) = f->e[j].v[1];
+            *(int*)(desc.rest[0] + 16 * outIndex + 8) = f->e[j].v[2];
             break;
           }
-          off += 16;
+          ++outIndex;
         }
       }
-    }
+  }
   }
   if (d != 0) {
     for (i = 0; i < ((CfgChild*)d)->n; i++) {
-      CfgEntry* en = &((CfgChild*)d)->e[i];
-      func_0009C8B0(&desc, en->name, en->v[0], en->v[1], en->v[2], en->v[3]);
+      CfgEnt* en = &((CfgEnt*)((CfgChild*)d)->e)[i];
+      func_0009C8B0(&desc, en->name, en->val);
     }
   }
   float* p = (float*)func_0009C7A0(&desc, D_001D74C4, 0);
-  if (p) desc.f14 = (char)(__int64)*p;
+  if (p) desc.f14 = (char)(int)*p;
   else desc.f14 = 0;
   int mode;
   p = (float*)func_0009C7A0(&desc, D_001D74B4, 0);
-  if (p) mode = (int)(__int64)*p;
+  if (p) mode = (int)*p;
   else {
     mode = 0;
     if (D_003104B4 != 0 && D_00313B54 != 2 && desc.type != 0xc && desc.type != 0x42 &&
@@ -143,50 +142,20 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   switch ((unsigned char)desc.type) {
   case 0: case 0x4f: case 0x60:
     obj = func_0009DD00(&desc); break;
-  default:
-    obj = func_0009E250(&desc); break;
-  case 4: case 0x34:
-    obj = func_00027580(&desc, ((CfgChild*)d)->str); break;
+  case 9:
+    obj = func_0009DD90(&desc); break;
   case 6:
     obj = func_0001CE80(&desc, a); break;
+  case 0x18:
+    obj = func_0001D160(&desc); break;
   case 8:
     obj = func_00101080(((CfgChild*)d)->str, &desc, a);
     if (obj == 0) return 0;
     break;
-  case 9:
-    obj = func_0009DD90(&desc); break;
-  case 0xb:
-    func_0009DF20(&desc, a);
-    func_0009C240(&desc);
-    return 0;
-  case 0xc: case 0x33: case 0x42:
-    obj = func_0009E0D0(&desc); break;
-  case 0xe: case 0x10: case 0x3c:
-    obj = func_0009E190(&desc); break;
-  case 0x11:
-    obj = func_0001A980(&desc); break;
-  case 0x13: case 0x14:
-    obj = func_0009E0D0(&desc); break;
-  case 0x18:
-    obj = func_0001D160(&desc); break;
-  case 0x1b:
-    obj = func_0001B820(&desc); break;
-  case 0x28:
-    obj = func_0009E050(&desc, a); break;
-  case 0x2d:
-    obj = func_0009E3B0(&desc); break;
-  case 0x30:
-    obj = func_0001B2F0(&desc); break;
   case 0x37:
     obj = func_001010A0(&desc, a);
     if (obj == 0) return 0;
     break;
-  case 0x3a:
-    func_0009DFB0(&desc, a);
-    func_0009C240(&desc);
-    return 0;
-  case 0x43:
-    obj = func_00019480(&desc); break;
   case 0x5d: {
     char* s = ((CfgChild*)d)->str;
     if (*s != 0) {
@@ -200,6 +169,36 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
     obj = 0;
     break;
   }
+  case 0x11:
+    obj = func_0001A980(&desc); break;
+  case 4: case 0x34:
+    obj = func_00027580(&desc, ((CfgChild*)d)->str); break;
+  case 0xb:
+    func_0009DF20(&desc, a);
+    func_0009C240(&desc);
+    return 0;
+  case 0x3a:
+    func_0009DFB0(&desc, a);
+    func_0009C240(&desc);
+    return 0;
+  case 0x28:
+    obj = func_0009E050(&desc, a); break;
+  case 0x1b:
+    obj = func_0001B820(&desc); break;
+  case 0x30:
+    obj = func_0001B2F0(&desc); break;
+  case 0xc: case 0x33: case 0x42:
+    obj = func_0009E0D0(&desc); break;
+  case 0x13: case 0x14:
+    obj = func_0009E0D0(&desc); break;
+  case 0x43:
+    obj = func_00019480(&desc); break;
+  case 0x2d:
+    obj = func_0009E3B0(&desc); break;
+  case 0xe: case 0x10: case 0x3c:
+    obj = func_0009E190(&desc); break;
+  default:
+    obj = func_0009E250(&desc); break;
   }
   D_0030C630[D_003104B4] = (SortEnt*)obj;
   D_003104B4++;
@@ -221,13 +220,13 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
     func_00110000(*(int*)(obj + 0x2c));
   }
   p = (float*)func_0009C7A0(obj, D_001D74A4, 0);
-  if (p && *p == D_001D27B8) func_00110330(*(int*)(obj + 0x2c), 0);
+  if (p && (double)D_001D27B8 == (double)*p) func_00110330(*(int*)(obj + 0x2c), 0);
   for (i = 0; i < f->nchild; i++) {
     strcpy(buf, path);
-    if (strlen(buf) != 0) strcat(buf, D_001D73E4);
+    if (strlen(buf) != 0) strcat(buf, "/");
     strcat(buf, f->child[i].name);
     CfgChild* c = &f->child[i];
-    char* sub = (char*)func_0009E450((unsigned int)obj, c->key, buf, (int)c, flags & ~1u);
+    char* sub = (char*)func_0009E450((unsigned int)obj, f->child[i].key, buf, (int)&f->child[i], flags & ~1u);
     if (sub) {
       func_0011C3E0(sub);
       func_0011C3B0(D_00308158, sub, sub);
@@ -243,7 +242,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
       func_00088520(sub);
     }
   }
-  if (obj[0x10] & 8) {
+  if (*(unsigned short*)(obj + 0x10) & 8) {
     func_0012E750(obj + 0x40);
     *(int*)(obj + 0x30) = 0x49742400;
     *(int*)(obj + 0x34) = 0x49742400;
@@ -251,11 +250,10 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
     return (unsigned int)obj;
   }
   func_0009BF40(obj);
-  obj[0x11] |= 2;
+  *(unsigned short*)(obj + 0x10) |= 0x200;
   return (unsigned int)obj;
 }
-
-#pragma optimize("y", on)
+#pragma optimize("", on)
 extern unsigned D_003104B4, D_00308158, D_0030C498, D_00324AF8;
 extern void* D_003104B0;
 extern char D_001D74E0, D_001D29C7;
@@ -346,23 +344,16 @@ void func_0009F1C0(void)
   func_000A4260(0);
   func_000A4120(0);
   if (*p == 0) return;
-  char* tbl = *(char**)(D_00308158 + 0x1c);
-  unsigned i = 0;
-  int k = 0;
-  unsigned* src = (unsigned*)(p + 4);
-  if (*(unsigned short*)(tbl + 4)) {
-  int a = 0;
-  do {
-    char* e = *(char**)(tbl + 8) + a;
-    if (*(short*)(e + 4) == 2) {
-      if (*(short*)(e + 6) == 0) {
-        *(unsigned*)(*(char**)(D_00308158 + 0x24) + k) = *src;
-        src++;
+  CfgFile* tbl = ((ObjDesc*)D_00308158)->file;
+  unsigned k = 0, index = 0;
+  for (unsigned i = 0; i < tbl->n; i++) {
+    CfgEntry* e = &tbl->e[i];
+    if (e->type == 2) {
+      if (e->sub == 0) {
+        (*(CfgVal**)(D_00308158 + 0x24))[k].v[0] = ((int*)(p + 4))[index++];
       }
-      k += 0x10;
+      k++;
     }
-    i++; a += 0x18;
-  } while (i < *(unsigned short*)(tbl + 4));
   }
   unsigned n = 0, j;
   for (j = 0; j < D_003104B4; j++) {
@@ -381,8 +372,8 @@ void func_0009F1C0(void)
     float* f = (float*)func_0009C7A0(D_00308158, *nm, 0);
     if (f) {
       if (m != 1) {
-        if (m > 3 && m <= 7 && (double)*f > (double)D_001D27B8) func_000A40A0(m - 4, 2);
-      } else func_000A40E0((int)(double)*f);
+        if (m > 3 && m <= 7 && *f > D_001D27B8) func_000A40A0(m - 4, 2);
+      } else func_000A40E0((int)*f);
     }
     nm++; m++;
   } while (--c);
