@@ -72,6 +72,13 @@ void func_000AE0F0(int param_1)
   return;
 }
 
+void func_000AE180(int param_1, undefined4 *param_2)
+{
+  int func_0013E9DB(...);
+  int func_00116A90(...);
+  *(undefined4 *)(param_1 + 0x28) = func_00116A90(func_0013E9DB(*param_2) << 3, 1, 1);
+}
+
 void _func_000AE1B0(int param_1, int *param_2)
 {
   int func_0013E9DB(...);
