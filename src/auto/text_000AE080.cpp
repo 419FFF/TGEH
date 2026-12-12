@@ -284,6 +284,14 @@ void func_000AEAE0(int param_1, undefined4 *param_2)
   return;
 }
 
+void func_000AECB0(int *state, undefined4 *args)
+{
+    int func_001053E0(...);
+    extern undefined4 D_00307D18;
+    int *entry = (int *)(state[12] + state[11] * 0x14);
+    entry[1] = func_001053E0(D_00307D18, *args);
+}
+
 void _func_000AED30(int param_1, int *param_2)
 {
     extern int D_003104B0;
