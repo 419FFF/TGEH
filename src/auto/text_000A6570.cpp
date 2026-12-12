@@ -190,16 +190,17 @@ void func_000A6A40(void)
   }
 }
 
-void func_000A6B90(float x,float y,float w,float h) {
-extern float D_001D27EC;
-extern void func_000A6AA0(float,float,float,float);
-w=w*0.5f; h=h*0.5f;
-func_000A6AA0(x,y,w,h);
-float right=(double)x+w;
-func_000A6AA0(right,y,w,h);
-y=(double)y+h;
-func_000A6AA0(x,y,w,h);
-func_000A6AA0(right,y,w,h);
+void __fastcall func_000A6B90(const int *tiles, float x, float y, float w, float h)
+{
+  void __fastcall func_000A6AA0(int, float, float, float, float);
+  w *= 0.5f;
+  h *= 0.5f;
+  func_000A6AA0(tiles[0], x, y, w, h);
+  float right = (double)x + w;
+  func_000A6AA0(tiles[1], right, y, w, h);
+  float bottom = (double)y + h;
+  func_000A6AA0(tiles[2], x, bottom, w, h);
+  func_000A6AA0(tiles[3], right, bottom, w, h);
 }
 
 void func_000A6C20(int param)
@@ -262,106 +263,125 @@ void func_000A6DC0(void)
  func_000688D0();func_0006F4D0(0);
 }
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 void func_000A6F80(void)
 {
-  extern int _D_00312C40, _D_00313B00, _D_00312C4C, _D_00313A70;
-  extern int func_000B0E30(void), func_0013B380(int), func_00064440(int), func_00064450(int), func_000716C0(void), func_0006E860(void);
-  if (_D_00312C40 == 10) func_000B0E30();
-  _D_00312C4C = func_0013B380(_D_00313B00);
-  switch (_D_00312C40) {
-  case 8: _D_00313A70 = 3; return;
-  case 9: _D_00313A70 = 2; return;
-  case 1: case 2: case 5: func_00064440(1); func_00064450(2); return;
-  case 12: case 13: case 14: case 16: func_00064440(3); func_00064450(3); return;
-  case 11: func_000716C0(); return;
-  default: func_0006E860(); return;
+  extern int D_00312C40, *D_00313B00, D_00313A70;
+  extern int D_00312C4C;
+  extern u64 func_0013B380(int *);
+  extern void func_000B0E30(void), func_00064440(int), func_00064450(int), func_000716C0(void), func_0006E860(void);
+  extern int D_00312C44;
+  if (D_00312C40 == 10) func_000B0E30();
+  int timer = (int)func_0013B380(D_00313B00);
+  unsigned int state = D_00312C44;
+  D_00312C40 = state;
+  D_00312C4C = timer;
+  switch (state) {
+  case 8: D_00313A70 = 3; return;
+  case 9: D_00313A70 = 2; return;
+  case 1: case 2: case 5:
+    func_00064440(1);
+    func_00064450(2);
+    return;
+  case 10: return;
+  case 12: case 13: case 14: case 16:
+    func_00064440(3);
+    func_00064450(3);
+    return;
+  case 11:
+    func_000716C0();
+    return;
+  default:
+    func_0006E860();
+    return;
   }
 }
-
 void func_000A7030(void)
 {
   extern int D_00312C40, D_00312C44, D_00312B08;
-  extern char D_001D76B0, D_001D76A8, D_001D76A4, D_001D7698, D_001D7688, D_001D7678, D_001D7668, D_001D7660, D_001D572C;
+  extern char D_001D76B0[], D_001D76A8[], D_001D76A4[], D_001D7698[], D_001D7688[], D_001D7678[], D_001D7668[], D_001D7660[], D_001D572C[];
   extern float D_001D2BF8, D_001D7600;
-  int func_000A6F80(...);
-  int func_000ECF20(...);
-  int func_00120B80(...);
-  int func_000A6DC0(...);
-  int func_000AFD10(...);
-  int func_000A6CE0(...);
-  int func_000A6C20(...);
-  int func_000727F0(...);
-  int func_0013E469(...);
-  float func_00121A30(...);
+  void __fastcall func_000A6F80(unsigned int);
+  void func_000ECF20(char *);
+  void func_00120B80(unsigned int *, int);
+  void func_000A6DC0(void);
+  int func_000AFD10(char *);
+  void func_000A6CE0(int, float, float, float);
+  void func_000A6C20(char *);
+  void func_000727F0(void);
+  int func_0013E469(char *, const char *, ...);
+  float func_00121A30(char *);
   void func_00064460(int, float);
-  int func_0009A1E0(...);
-  int func_0006E960(...);
-  int func_00120BA0(...);
-  void func_000A6B90(int, int, int, int);
-  int local_90[4];
-  char local_80[128];
+  void func_0009A1E0(void);
+  void func_0006E960(void);
+  void func_00120BA0(void);
+  extern int D_00312C80[], D_00312CB0[];
+  void func_000A6B90(int *, float, float, float, float);
+  unsigned int color[4];
+  char text[128];
 
   switch (D_00312C40) {
   case 0:
     D_00312C44 = 1;
-    func_000A6F80();
+    func_000A6F80(D_00312C44);
     return;
   case 1:
-    func_000ECF20(&D_001D76B0);
+    func_000ECF20(D_001D76B0);
     D_00312C44 = 2;
-    func_000A6F80();
+    func_000A6F80(D_00312C44);
     return;
   case 2:
-    func_000ECF20(&D_001D76A8);
+    func_000ECF20(D_001D76A8);
     D_00312C44 = 3;
-    func_000A6F80();
+    func_000A6F80(D_00312C44);
     return;
   case 5:
-    func_000ECF20(&D_001D76A4);
+    func_000ECF20(D_001D76A4);
     D_00312C44 = 9;
-    func_000A6F80();
+    func_000A6F80(D_00312C44);
     return;
   }
-  local_90[0] = 0;
-  local_90[1] = 0;
-  local_90[2] = 0;
-  local_90[3] = 0x3f800000;
-  func_00120B80(local_90, 0);
+  color[0] = 0;
+  color[1] = 0;
+  color[2] = 0;
+  color[3] = 0x3f800000;
+  func_00120B80(color, 0);
   switch (D_00312C40) {
   case 3:
-    func_000A6B90(0, 0, 0x44200000, 0x43f00000);
+    func_000A6B90(D_00312C80, 0.0f, 0.0f, 640.0f, 480.0f);
     break;
   case 4:
     func_000A6DC0();
     break;
   case 6:
-    func_000A6B90(0, 0, 0x44200000, 0x43f00000);
-    func_000A6CE0(func_000AFD10(&D_001D7698, 0x42200000, 0x43aa0000, 0x3f800000));
+    func_000A6B90(D_00312CB0, 0.0f, 0.0f, 640.0f, 480.0f);
+    func_000A6CE0(func_000AFD10(D_001D7698), 40.0f, 340.0f, 1.0f);
     break;
   case 7:
-    func_000A6C20(&D_001D7688);
+    func_000A6C20(D_001D7688);
     break;
+  case 12: case 13: case 14: case 16: case 17: {
+    func_0013E469(text, D_001D7660, func_000AFD10(D_001D7668), func_000AFD10(D_001D7678));
+    func_000A6C20(text);
+    float width = func_00121A30(D_001D572C);
+    int font = D_00312B08;
+    _ReadWriteBarrier();
+    func_00064460(font, D_001D7600 + D_001D2BF8 * (long double)width);
+    break;
+  }
   case 10:
     func_000727F0();
+    // fall through
+  case 8: case 9: case 11:
+    _ReadWriteBarrier();
     break;
-  case 0xc:
-  case 0xd:
-  case 0xe:
-  case 0x10:
-  case 0x11:
-    {
-    int a = func_000AFD10(&D_001D7678);
-    int b = func_000AFD10(&D_001D7668, a);
-    func_0013E469(local_80, &D_001D7660, b);
-    func_000A6C20(local_80);
-    func_00064460(D_00312B08, (long double)func_00121A30(&D_001D572C) * D_001D2BF8 + D_001D7600);
-    }
   }
   func_0009A1E0();
   func_0006E960();
   func_00120BA0();
 }
-
 int func_0006F4D0(int a, undefined4 b);
 void func_00120E00(undefined4 arg);
 int func_00120EA0(int a, int b, int c, int d);
