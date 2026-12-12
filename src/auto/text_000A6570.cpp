@@ -1,6 +1,7 @@
 /* 20 functions from 0x000A6570 to 0x000A7263, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "string.h"
 struct R65B0 { int x, y, z, w; };
 
 void func_000A6570(void)
@@ -30,13 +31,17 @@ void _func_000A65B0(void)
     _D_00312AF0 = 0;
     _func_0012F120(_D_00312AB0);
     _func_0012FCF0(_D_00312AB0, 0x3fc90fdb);
-    *(__int64 *)&_D_00312A90 = 0x43160000LL << 32 | 0x42c80000;
-    *(__int64 *)&_D_00312A98 = 0x4470000044700000LL;
+    *(int *)&_D_00312A90 = 0x42c80000;
+    *(int *)&_D_00312A94 = 0x43160000;
+    *(int *)&_D_00312A98 = 0x44700000;
+    *(int *)&_D_00312A9C = 0x44700000;
     _D_00312A70 = 0;
     _func_0012F120(_D_00312A30);
     _func_0012FCF0(_D_00312A30, 0xbfc90fdb);
-    *(__int64 *)&_D_00312A10 = 0x43160000LL << 32 | 0x44070000;
-    *(__int64 *)&_D_00312A18 = 0x4470000044700000LL;
+    *(int *)&_D_00312A10 = 0x44070000;
+    *(int *)&_D_00312A14 = 0x43160000;
+    _D_00312A18 = 960.0f;
+    *(int *)&_D_00312A1C = 0x44700000;
     _D_00312B00 = 0;
 }
 
@@ -50,59 +55,71 @@ int func_000A6690(void) {
     return D_00312B00;
 }
 
+#pragma optimize("b", off)
 void func_000A66A0(void)
 {
   extern int D_003080AC, D_00312B00;
-  extern int D_00312A90, D_00312A94, D_00312A98, D_00312A9C, D_00312AA0;
-  extern int D_00312A10, D_00312A14, D_00312A18, D_00312A1C, D_00312A20;
+  extern float D_00312A90, D_00312A94, D_00312A98, D_00312A9C;
+  extern int D_00312AA0;
+  extern float D_00312A10, D_00312A14, D_00312A18, D_00312A1C;
+  extern int D_00312A20;
   extern char D_00312AB0[], D_00312A30[], D_00312950[], D_003129C0[];
   extern unsigned char D_001E48B8[], D_00314ED8;
   extern float D_00314E78, D_001D2800, D_001D27EC, D_00312A80;
   extern float D_00312930, D_003129A0;
-  extern int D_00312934, D_00312938, D_0031293C, D_00312940;
-  extern int D_003129A4, D_003129A8, D_003129AC, D_003129B0;
-  extern int func_000845F0(int, int, int, int, int, int, int, int, char *, int);
+  extern float D_00312934, D_00312938, D_0031293C;
+  extern int D_00312940;
+  extern float D_003129A4, D_003129A8, D_003129AC;
+  extern int D_003129B0;
+  extern int func_000845F0(float, float, float, float, float, float, float, int, char *, int);
   extern int func_0012F120(char *);
-  float fVar1, local_c;
-  int i;
-  unsigned uVar3;
+  volatile float halfCount;
+  struct { float start; int index; } layout;
+  int count;
 
   if (D_00312B00 != 0 && D_003080AC != 5 && D_003080AC != 6 && D_003080AC != 2)
   {
-    func_000845F0(D_00312A90, D_00312A94, D_00312A98, D_00312A9C, 0x3f060a8b, 0x447a0000,
-                  0x3faaaaab, D_00312AA0, D_00312AB0, 1);
-    func_000845F0(D_00312A10, D_00312A14, D_00312A18, D_00312A1C, 0x3f060a8b, 0x447a0000,
-                  0x3faaaaab, D_00312A20, D_00312A30, 1);
-    uVar3 = D_001E48B8[D_00314ED8];
-    D_00314E78 = (*(float *)&D_00312A10 - *(float *)&D_00312A90) / (int)(uVar3 + 1);
-    if ((uVar3 & 1) == 0) {
-      local_c = (float)((int)uVar3 >> 1);
-      fVar1 = (float)(local_c * (long double)D_00314E78);
-      fVar1 = (float)((D_001D2800 - fVar1) + D_00314E78 * (long double)D_001D27EC);
+    func_000845F0(D_00312A90, D_00312A94, D_00312A98, D_00312A9C, 0.523598373f, 1000.0f,
+                  4.0f / 3.0f, D_00312AA0, D_00312AB0, 1);
+    func_000845F0(D_00312A10, D_00312A14, D_00312A18, D_00312A1C, 0.523598373f, 1000.0f,
+                  4.0f / 3.0f, D_00312A20, D_00312A30, 1);
+    count = D_001E48B8[D_00314ED8];
+    *(volatile int *)&layout.index = count + 1;
+    D_00314E78 = ((double)D_00312A10 - D_00312A90) / (float)layout.index;
+    if (count & 1) {
+      layout.index = count >> 1;
+      double half = (double)layout.index;
+      halfCount = (float)half;
+      layout.start = half * D_00314E78;
+      layout.start = D_001D2800 - layout.start;
     } else {
-      local_c = (float)((int)uVar3 >> 1);
-      fVar1 = (float)(local_c * (long double)D_00314E78);
-      fVar1 = (float)(D_001D2800 - fVar1);
+      layout.index = count >> 1;
+      double half = (double)layout.index;
+      halfCount = (float)half;
+      layout.start = half * D_00314E78;
+      layout.start = D_001D2800 - layout.start + (double)D_00314E78 * D_001D27EC;
     }
-    for (i = 0; i < (int)uVar3; i++) {
-        D_00312934 = 0x43160000;
-        D_00312938 = 0x440c0000;
-        D_0031293C = 0x440c0000;
-        D_00312930 = (float)((float)i * (long double)D_00314E78 + fVar1);
+    for (layout.index = 0; layout.index < count; layout.index++) {
+        *(int *)&D_00312934 = 0x43160000;
+        *(int *)&D_00312938 = 0x440c0000;
+        D_0031293C = 560.0f;
+        D_00312930 = (float)((float)layout.index * (double)D_00314E78 + layout.start);
         func_0012F120(D_00312950);
-        func_000845F0(*(int *)&D_00312930, D_00312934, D_00312938, D_0031293C, 0x3f060a8b, 0x447a0000,
-                      0x3faaaaab, D_00312940, D_00312950, 1);
+        func_000845F0(D_00312930, D_00312934, D_00312938, D_0031293C, 0.523598373f, 1000.0f,
+                      4.0f / 3.0f, D_00312940, D_00312950, 1);
     }
-    D_003129A4 = 0x43160000;
-    D_003129A8 = 0x440c0000;
-    D_003129AC = 0x440c0000;
-    D_003129A0 = (float)((local_c + (long double)D_00312A80) * D_00314E78 + fVar1);
+    double position = halfCount;
+    position += *(volatile float *)&D_00312A80;
+    *(volatile int *)&D_003129A4 = 0x43160000;
+    *(volatile int *)&D_003129A8 = 0x440c0000;
+    *(volatile float *)&D_003129AC = 560.0f;
+    D_003129A0 = (float)((float)position * (double) *(volatile float *)&D_00314E78 + layout.start);
     func_0012F120(D_003129C0);
-    func_000845F0(*(int *)&D_003129A0, D_003129A4, D_003129A8, D_003129AC, 0x3f060a8b, 0x447a0000,
-                  0x3faaaaab, D_003129B0, D_003129C0, 1);
+    func_000845F0(D_003129A0, D_003129A4, D_003129A8, D_003129AC, 0.523598373f, 1000.0f,
+                  4.0f / 3.0f, D_003129B0, D_003129C0, 1);
   }
 }
-
+#pragma optimize("", on)
 void func_000A68F0(int a0) {
     extern int D_00312A80;
     D_00312A80 = a0;
