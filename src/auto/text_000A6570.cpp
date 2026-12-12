@@ -23,8 +23,6 @@ extern char _D_00312AB0[], _D_00312A30[];
 int _func_0012F120(...);
 int _func_0012FCF0(...);
 extern "C" void _WriteBarrier(void);
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 #pragma optimize("p", off)
 #pragma optimize("t", on)
 void _func_000A65B0(void)
