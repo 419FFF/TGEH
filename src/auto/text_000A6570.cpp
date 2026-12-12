@@ -22,6 +22,8 @@ extern float _D_00312A90, _D_00312A94, _D_00312A98, _D_00312A9C, _D_00312A10, _D
 extern char _D_00312AB0[], _D_00312A30[];
 int _func_0012F120(...);
 int _func_0012FCF0(...);
+extern "C" void _WriteBarrier(void);
+#pragma optimize("p", on)
 void _func_000A65B0(void)
 {
     _D_00312AA0 = 0x12;
@@ -44,7 +46,7 @@ void _func_000A65B0(void)
     *(int *)&_D_00312A1C = 0x44700000;
     _D_00312B00 = 0;
 }
-
+#pragma optimize("", on)
 void func_000A6680(int a0) {
     extern int D_00312B00;
     D_00312B00 = a0;
@@ -209,17 +211,48 @@ void func_000A6A40(void)
   }
 }
 
+#pragma optimize("b", off)
+void __fastcall func_000A6AA0(int texture, float x, float y, float w, float h)
+{
+  void func_00133F30(int *);
+  void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
+  void func_000688D0(void);
+  int state[21];
+  float color[4], uv0[2], uv1[2];
+  state[0] = 1;
+  state[1] = 1;
+  state[10] = 1;
+  state[11] = 1;
+  color[0] = 1.0f;
+  color[1] = 1.0f;
+  color[2] = 1.0f;
+  color[3] = 1.0f;
+  uv0[0] = 0;
+  uv0[1] = 0;
+  uv1[0] = 1.0f;
+  uv1[1] = 1.0f;
+  state[2] = texture;
+  state[6] = 3;
+  state[12] = 0;
+  state[18] = 6;
+  state[17] = 0;
+  state[19] = 2;
+  func_00133F30(state);
+  func_0011E4A0(x, y, (double)x + w, (double)y + h, uv0, uv1, color, 1.0f);
+  func_000688D0();
+}
+#pragma optimize("", on)
 void __fastcall func_000A6B90(const int *tiles, float x, float y, float w, float h)
 {
   void __fastcall func_000A6AA0(int, float, float, float, float);
   w *= 0.5f;
   h *= 0.5f;
   func_000A6AA0(tiles[0], x, y, w, h);
-  float right = (double)x + w;
+  float right = (double)w + x;
   func_000A6AA0(tiles[1], right, y, w, h);
-  float bottom = (double)y + h;
-  func_000A6AA0(tiles[2], x, bottom, w, h);
-  func_000A6AA0(tiles[3], right, bottom, w, h);
+  y = (double)h + y;
+  func_000A6AA0(tiles[2], x, y, w, h);
+  func_000A6AA0(tiles[3], right, y, w, h);
 }
 
 void func_000A6C20(int param)
@@ -238,6 +271,32 @@ void func_000A6C20(int param)
   func_00120E50(0x43a00000,0x43480000);
   func_00120E70(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
   func_00121990(param);
+  func_000688D0();
+}
+
+void func_000A6CE0(int text, float x, float y, float scale)
+{
+  extern int D_00312B08;
+  extern volatile float D_001D557C;
+  void func_00120E00(int), func_00120EA0(int, int, int, int), func_00120ED0(int, int);
+  void func_00120F60(float), func_00120F70(float), func_00120F80(float, float);
+  void func_00120E70(float, float, float, float), func_00120E50(float, float);
+  void func_0006F4D0(int), func_00121990(int), func_000688D0(void);
+
+  func_0006F4D0(1);
+  func_00120E00(D_00312B08);
+  func_00120EA0(0, 1, 1, 0);
+  func_00120ED0(4, 5);
+  long double denom = *(unsigned short *)(D_00312B08 + 0x258a);
+  func_00120F60((float)((D_001D557C / denom) * scale));
+  denom = *(unsigned short *)(D_00312B08 + 0x258a);
+  func_00120F70((float)((D_001D557C / denom) * scale));
+  scale *= 2.5f;
+  func_00120F80(scale, scale);
+  func_00120E50(x, y);
+  func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
+  func_00121990(text);
+  func_0006F4D0(0);
   func_000688D0();
 }
 
