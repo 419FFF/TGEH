@@ -2,6 +2,7 @@
 /* 47 functions from 0x000FC660 to 0x000FD5F2, found by Ghidra. */
 #include "common.h"
 #include "xmmintrin.h"
+#include "string.h"
 
 void func_000F33B0(int);
 void func_000F3250(int);
@@ -14,6 +15,16 @@ static __declspec(noinline) void func_000FC890(int n)
 }
 
 // _func_000FC880 - simple function returning 1 after calling another
+unsigned char func_000FC6C0(int unused, float **msg)
+{
+  void func_000AA640(unsigned int *, unsigned int *);
+  unsigned int x, y;
+  func_000AA640(&x, &y);
+  *msg[1] = (float)x;
+  *msg[3] = (float)y;
+  return 1;
+}
+
 unsigned char func_000FC710(undefined4 param_1, int param_2)
 {
   int func_000AA6E0(...);
@@ -155,23 +166,15 @@ unsigned char func_000FCE40(void)
 {
   extern int D_00324884, D_0032485C, D_00324888;
   int _func_000F8FA0(int);
-  void func_00110420(int, int);
-  int obj;
 
-  obj = *(int *)(D_00324884 + 0x2c);
-  if (*(int *volatile *)(obj + 0x2c)) {
-    int *link = *(int **)(obj + 0x2c);
-    func_00110420(*link, obj);
+  if (*(int **)(*(int *)(D_00324884 + 0x2c) + 0x2c)) {
+    unlinkObject(*(volatile int *)(D_00324884 + 0x2c));
   }
-  obj = *(int *)(D_0032485C + 0x2c);
-  if (*(int *volatile *)(obj + 0x2c)) {
-    int *link = *(int **)(obj + 0x2c);
-    func_00110420(*link, obj);
+  if (*(int **)(*(int *)(D_0032485C + 0x2c) + 0x2c)) {
+    unlinkObject(*(volatile int *)(D_0032485C + 0x2c));
   }
-  obj = *(int *)(D_00324888 + 0x2c);
-  if (*(int *volatile *)(obj + 0x2c)) {
-    int *link = *(int **)(obj + 0x2c);
-    func_00110420(*link, obj);
+  if (*(int **)(*(int *)(D_00324888 + 0x2c) + 0x2c)) {
+    unlinkObject(*(volatile int *)(D_00324888 + 0x2c));
   }
   _func_000F8FA0(D_00324884);
   _func_000F8FA0(D_0032485C);
@@ -365,10 +368,10 @@ unsigned char func_000FD510(int unused, int *msg)
   char *dst = buffer;
   while ((*dst++ = *src++) != 0) {}
 
-  for (int i = 0; i < 10; i += 2) {
-    D_002EEA60[i] = 0;
-    D_002EEA60[i + 1] = 0;
-  }
+  memset(&D_002EEA60[0], 0, 4 * sizeof(int));
+  memset(&D_002EEA60[4], 0, 2 * sizeof(int));
+  memset(&D_002EEA60[6], 0, 2 * sizeof(int));
+  memset(&D_002EEA60[8], 0, 2 * sizeof(int));
 
   char *p = buffer;
   int *out = D_002EEA60;
