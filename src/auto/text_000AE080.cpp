@@ -250,6 +250,13 @@ void func_000AE9D0(undefined4 *param_1, undefined4 *param_2)
 
 void _func_000AE9F0(int p) { *(unsigned char *)(p+0xc)=1; }
 
+void func_000AEA00(int param_1, undefined4 *param_2)
+{
+  int func_0013E9DB(...);
+  int func_00116A90(...);
+  *(undefined4 *)(param_1 + 8) = func_00116A90(func_0013E9DB(*param_2) << 4, 1, 1);
+}
+
 #pragma optimize("y", on)
 void func_000AEAC0(undefined4 *state, undefined4 *args)
 {
