@@ -312,14 +312,18 @@ void func_0006F1F0(int param_1, float *param_2, float *param_3, int param_4, int
   func_00137A90(param_5[0], param_6[0]);
 }
 
+#pragma optimize("t", off)
+#pragma optimize("y", on)
 void _func_0006F3F0(void){extern int _D_001E3CD0,_D_002FA048,_D_002FA04C;_D_001E3CD0=1;_D_002FA048=0;_D_002FA04C=0;}
-
+#pragma optimize("", on)
 void func_0006F410(void) { extern int D_001E3CD0; extern float D_0032923C,D_002FA048,D_001D31C8,D_001D27B0,D_002FA04C,D_001D2868,D_001D290C,D_001D4F28,D_001D2C00; extern float D_002FA024[8]; float func_00131230(float); int i; if(D_001E3CD0) D_001E3CD0=0; else { float f=(D_0032923C-D_002FA048)*D_001D31C8; if(f<D_001D27B0) D_002FA04C += D_001D27B0; } D_002FA048=D_0032923C; if(D_002FA04C>D_001D2868) D_002FA04C-=D_001D2868; for(i=0;i<8;i++) D_002FA024[i]=func_00131230((float)i*D_001D4F28+D_002FA04C)*D_001D2C00; }
 
 void func_0006F4D0(unsigned int p) { extern int D_0032B70C; void func_0006EF70(void); void func_0006F1F0(void); void func_0006ED30(void); switch(p) { case 0: D_0032B70C=0; return; case 1: D_0032B70C=(int)func_0006EF70; return; case 2: D_0032B70C=(int)func_0006F1F0; return; case 3: D_0032B70C=(int)func_0006ED30; return; } }
 
-void func_0006F520(void) { extern int D_002FA080; extern int D_001E3CD8; extern unsigned char D_002FA05C; D_002FA05C=0; D_001E3CD8=3; D_002FA080=0; }
-
+#pragma optimize("t", off)
+#pragma optimize("y", on)
+void func_0006F520(void) { extern volatile int D_002FA080; extern int D_001E3CD8; extern unsigned char D_002FA05C; D_002FA080=0; D_001E3CD8=3; D_002FA05C=0; }
+#pragma optimize("", on)
 void func_0006F540(void)
 {
   extern undefined D_001D582C;
