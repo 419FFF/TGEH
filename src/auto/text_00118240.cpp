@@ -125,14 +125,15 @@ void __cdecl _func_00118CB0(int *param_1, unsigned int *param_2)
   _func_00117130();
 }
 
-void func_00118D90(int param_1) {
+int func_00118D90(int param_1) {
  unsigned short *idx=(unsigned short *)(param_1+6);
  unsigned short n=*idx;
  int entry=*(int *)(param_1+0x10)+(unsigned int)n*0xb8;
  *idx=n+1;
- int *slot=(int *)entry;
- int *object=(int *)*slot;
- object[2]=3;
+ int **slot=(int **)entry;
+ int *obj=*slot;
+ *(int *)(obj+2)=3;
+ return (int)entry;
 }
 
 void func_00118DC0(char *self, char **list)
@@ -206,11 +207,11 @@ void func_00118DC0(char *self, char **list)
   (*(int *)(self + 0xa8))++;
 }
 
-void func_001191B0(int param_1, unsigned char *param_2) {
- int p=*(int *)(param_1+0xb0);
- if (p) {
-  int v=*param_2;
-  *(float *)(p+0x50)=(float)(volatile int)v;
- }
+void func_001191B0(int param_1, unsigned char *param_2)
+{
+  int p = *(int *)(param_1 + 0xb0);
+  if (p) {
+    *(float *)(p + 0x50) = (float)(unsigned int)*param_2;
+  }
 }
 
