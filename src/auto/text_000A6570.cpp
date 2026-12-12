@@ -46,9 +46,9 @@ void _func_000A65B0(void)
     func_0012FCF0(_D_00312A30, -halfPi);
     memcpy(&_D_00312A10, &xRight, sizeof(float));
     memcpy(&_D_00312A14, &y, sizeof(float));
-    static const float rightWidth = 960.0f;
-    _D_00312A18 = rightWidth;
-    memcpy(&_D_00312A1C, &rightWidth, sizeof(float));
+    const float width[] = {960.0f};
+    memcpy(&_D_00312A18, &width, sizeof(width));
+    memcpy(&_D_00312A1C, &size, sizeof(float));
     _D_00312B00 = 0;
 }
 #pragma optimize("", on)
@@ -263,22 +263,29 @@ void __fastcall func_000A6B90(const volatile int (&tiles)[4], float x, float y, 
   func_000A6AA0(tiles[3], right, y, w, h);
 }
 
-void func_000A6C20(int param)
+void func_000A6C20(int text)
 {
-  extern unsigned _D_00312B08;
-  extern float D_001D557C;
-  extern int func_00120E00(...), func_00120EA0(...), func_00120ED0(...);
-  extern int func_00120F60(...), func_00120F70(...), func_00120F80(...);
-  extern int func_00120E50(...), func_00120E70(...), func_00121990(...), func_000688D0(...);
-  func_00120E00(_D_00312B08);
-  func_00120EA0(1,1,1,0);
-  func_00120ED0(4,5);
-  func_00120F60(D_001D557C / *(unsigned short *)((char *)&_D_00312B08 + 0x258a));
-  func_00120F70(D_001D557C / *(unsigned short *)((char *)&_D_00312B08 + 0x258a));
-  func_00120F80(0x40200000,0x40200000);
-  func_00120E50(0x43a00000,0x43480000);
-  func_00120E70(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  func_00121990(param);
+  extern int D_00312B08;
+  extern volatile float D_001D557C;
+  void func_00120E00(int), func_00120EA0(int, int, int, int), func_00120ED0(int, int);
+  void func_00120F60(float), func_00120F70(float), func_00120F80(float, float);
+  void func_00120E70(float, float, float, float), func_00120E50(float, float);
+  void func_0006F4D0(int), func_00121990(int), func_000688D0(void);
+
+
+  func_00120E00(D_00312B08);
+  func_00120EA0(1, 1, 1, 0);
+  func_00120ED0(4, 5);
+  long double denom = *(unsigned short *)(D_00312B08 + 0x258a);
+  func_00120F60((float)((D_001D557C / denom)));
+  denom = *(unsigned short *)(D_00312B08 + 0x258a);
+  func_00120F70((float)((D_001D557C / denom)));
+  
+  func_00120F80(2.5f, 2.5f);
+  func_00120E50(320.f, 200.f);
+  func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
+  func_00121990(text);
+
   func_000688D0();
 }
 
