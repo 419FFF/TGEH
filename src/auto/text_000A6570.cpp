@@ -97,7 +97,7 @@ void func_000A66A0(void)
       double half = (double)layout.index;
       halfCount = (float)half;
       layout.start = half * D_00314E78;
-      layout.start = D_001D2800 - layout.start + (double)D_00314E78 * D_001D27EC;
+      layout.start = D_001D2800 - layout.start + (double)D_001D27EC * D_00314E78;
     }
     for (layout.index = 0; layout.index < count; layout.index++) {
         *(int *)&D_00312934 = 0x43160000;
