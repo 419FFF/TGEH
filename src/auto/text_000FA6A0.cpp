@@ -117,6 +117,16 @@ void func_000FA750(int param_1)
   }
 }
 
+void func_000FA8A0()
+{
+    int *node = (int *)D_00324B68;
+    while (node) {
+        int value = node[2];
+        node = (int *)node[0];
+        func_000FA750(value);
+    }
+}
+
 void _func_000FA8D0(void) {
  int func_00063C40(...); extern int D_003104B4; extern int D_0030C630[]; extern int D_001DD164; int func_000F9C00(...); int func_000FA750(...);
  func_00063C40();
