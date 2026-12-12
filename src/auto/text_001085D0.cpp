@@ -156,7 +156,11 @@ void func_001085D0(void)
   extern unsigned int D_00325208;
   unsigned int root;
   unsigned int group;
-  char path [128];
+  char path[128];
+  extern unsigned int D_003251FC;
+  extern char (*D_003251D0)[0x30];
+  int func_0011B4F0(const char *, const char *);
+  unsigned int i;
   
   func_00117100();
   root = func_00125BC0(0, &D_001DEB80, &func_001073A0, 0);
@@ -215,11 +219,59 @@ void func_001085D0(void)
   D_0032521C = findEntryIndex(&D_001DE8EC);
   D_003251C4 = findEntryIndex(&D_001DE8D8);
   D_00325184 = findEntryIndex(&D_001DE8CC);
-  D_00325188 = findEntryIndex(&D_001DE8C0);
+  i = 0;
+  if (D_003251FC > 0) {
+    unsigned int offset = 0;
+    do {
+      if (!func_0011B4F0((const char *)D_003251D0 + offset, &D_001DE8C0))
+        goto found_E8C0;
+      ++i;
+      offset += 0x30;
+    } while (i < D_003251FC);
+  }
+  i = 0;
+found_E8C0:
+  D_00325188 = i;
   D_003251AC = func_001076A0(&D_001DE8B4, &func_00108530);
-  D_003251EC = findEntryIndex(&D_001DE8A0);
-  D_00325158 = findEntryIndex(&D_001DE88C);
-  D_00325208 = findEntryIndex(&D_001DE878);
+  i = 0;
+  if (D_003251FC > 0) {
+    unsigned int offset = 0;
+    do {
+      if (!func_0011B4F0((const char *)D_003251D0 + offset, &D_001DE8A0))
+        goto found_E8A0;
+      ++i;
+      offset += 0x30;
+    } while (i < D_003251FC);
+  }
+  i = 0;
+found_E8A0:
+  D_003251EC = i;
+  i = 0;
+  if (D_003251FC > 0) {
+    unsigned int offset = 0;
+    do {
+      if (!func_0011B4F0((const char *)D_003251D0 + offset, &D_001DE88C))
+        goto found_E88C;
+      ++i;
+      offset += 0x30;
+    } while (i < D_003251FC);
+  }
+  i = 0;
+found_E88C:
+  D_00325158 = i;
+  i = 0;
+  if (D_003251FC > 0) {
+    unsigned int offset = 0;
+    do {
+      if (!func_0011B4F0((const char *)D_003251D0 + offset, &D_001DE878))
+        goto found_E878;
+      ++i;
+      offset += 0x30;
+    } while (i < D_003251FC);
+  }
+  i = 0;
+found_E878:
+  D_00325208 = i;
 }
 
 void func_001090B0(Buf1090B0 **param_1, int param_2)
