@@ -145,6 +145,40 @@ char _func_000FCC40(void)
   return 0;
 }
 
+static inline void unlinkObject(int obj)
+{
+  void func_00110420(int, int);
+  func_00110420(**(int **)(obj + 0x2c), obj);
+}
+
+unsigned char func_000FCE40(void)
+{
+  extern int D_00324884, D_0032485C, D_00324888;
+  int _func_000F8FA0(int);
+  void func_00110420(int, int);
+  int obj;
+
+  obj = *(int *)(D_00324884 + 0x2c);
+  if (*(int *volatile *)(obj + 0x2c)) {
+    int *link = *(int **)(obj + 0x2c);
+    func_00110420(*link, obj);
+  }
+  obj = *(int *)(D_0032485C + 0x2c);
+  if (*(int *volatile *)(obj + 0x2c)) {
+    int *link = *(int **)(obj + 0x2c);
+    func_00110420(*link, obj);
+  }
+  obj = *(int *)(D_00324888 + 0x2c);
+  if (*(int *volatile *)(obj + 0x2c)) {
+    int *link = *(int **)(obj + 0x2c);
+    func_00110420(*link, obj);
+  }
+  _func_000F8FA0(D_00324884);
+  _func_000F8FA0(D_0032485C);
+  _func_000F8FA0(D_00324888);
+  return 1;
+}
+
 char func_000FCED0(void *param_1, int *param_2)
 {
   int func_000F91D0(int);
