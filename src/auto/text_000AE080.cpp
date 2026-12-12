@@ -257,6 +257,14 @@ void func_000AEA00(int param_1, undefined4 *param_2)
   *(undefined4 *)(param_1 + 8) = func_00116A90(func_0013E9DB(*param_2) << 4, 1, 1);
 }
 
+int func_000AEA90(int *p)
+{
+    void func_0012F120(void *);
+    func_0012F120((void *)(p[9] * 0x70 + p[10]));
+    int x = ++p[9];
+    return x * 0x70 + p[10] - 0x70;
+}
+
 #pragma optimize("y", on)
 void func_000AEAC0(undefined4 *state, undefined4 *args)
 {
