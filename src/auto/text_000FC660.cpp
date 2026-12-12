@@ -199,7 +199,7 @@ unsigned char func_000FCFA0(int unused, int *msg)
   float saved = D_0032923C;
   for (unsigned int i = 0; i < func_001313C0(*(int *)msg[3]); ++i) {
     func_00115E70(state, obj, matrix);
-    D_0032923C += D_001D6138;
+    D_0032923C = D_001D6138 + D_0032923C;
   }
   *(float *)(*(int *)(obj + 0x158) + 0x168) = -1.0f;
   D_0032923C = saved;
