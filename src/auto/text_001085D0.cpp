@@ -636,6 +636,75 @@ LAB_00002a78:
   return;
 }
 
+void func_001090B0(Buf1090B0 **param_1, int param_2)
+{
+    Buf1090B0 *func_0011CD40(...);
+    float func_00131760(void);
+    float func_0012E7F0(float *, float *);
+    extern Pts1090B0 *D_003252AC;
+    extern float D_003252B0, D_001D27FC, D_001D2C00, D_001D29D8, D_001D27B0, D_001D27EC, D_001D28C0, D_001D5444;
+    int func_0011CDF0(...);
+    int func_0011CE20(...);
+    int func_0011CE10(...);
+    int func_0011CE30(...);
+    int func_0011CE50(...);
+    int func_0011CF30(...);
+    int func_0011CFC0(...);
+    int func_0011CF90(...);
+    unsigned int cnt;
+    unsigned int i, n, j, k;
+    float *a, *b;
+    *param_1 = func_0011CD40(100, 10, 10, 10, 1);
+    cnt = 0;
+    for (i = 0; i < D_003252AC->cnt - 1; i++) {
+        a = D_003252AC->pts + i * 4;
+        b = D_003252AC->pts + (i + 1) * 4;
+        n = (unsigned int)((double)func_0012E7F0(a, b) / D_003252B0 * D_001D27FC);
+        for (; n > 0; n--) {
+            if (cnt < 99) {
+                (*param_1)->f4[cnt * 3] = (b[0] - a[0]) * (double)func_00131760() + a[0];
+                (*param_1)->f4[cnt * 3 + 1] = (b[1] - a[1]) * (double)func_00131760() + a[1];
+                (*param_1)->f4[cnt * 3 + 2] = (b[2] - a[2]) * (double)func_00131760() + a[2];
+                cnt++;
+            }
+        }
+    }
+    i = 100 - cnt;
+    if (i) do {
+        (*param_1)->f4[cnt * 3] = (b[0] - a[0]) * (double)func_00131760() + a[0];
+        (*param_1)->f4[cnt * 3 + 1] = (b[1] - a[1]) * (double)func_00131760() + a[1];
+        (*param_1)->f4[cnt * 3 + 2] = (b[2] - a[2]) * (double)func_00131760() + a[2];
+        cnt++;
+    } while (--i);
+    for (k = 0; k < 0x78; k += 12) {
+        *(float *)((char *)(*param_1)->fc + k) = (double)func_00131760() * D_001D2C00 + D_001D29D8;
+        *(int *)((char *)(*param_1)->fc + k + 4) = 0;
+        *(int *)((char *)(*param_1)->fc + k + 8) = 0;
+    }
+    for (k = 0; k < 0xa0; k += 16) {
+        *(float *)((char *)(*param_1)->f14 + k) = (float)((double)func_00131760() + D_001D27B0) * 0.5f;
+        *(int *)((char *)(*param_1)->f14 + k + 4) = *(int *)((char *)(*param_1)->f14 + k);
+        *(int *)((char *)(*param_1)->f14 + k + 8) = *(int *)((char *)(*param_1)->f14 + k);
+        *(float *)((char *)(*param_1)->f14 + k + 12) = (float)((double)func_00131760() + D_001D27B0) * 0.3f;
+    }
+    for (k = 0; k < 0x50; k += 8) {
+        *(float *)((char *)(*param_1)->f1c + k) = (float)((double)func_00131760() + D_001D27B0) * 60.0f;
+        *(float *)((char *)(*param_1)->f1c + k + 4) = (float)((double)func_00131760() + D_001D27B0) * 60.0f;
+    }
+    *(int *)&(*param_1)->f24[0] = 0;
+    *(int *)&(*param_1)->f24[1] = 0;
+    *(int *)&(*param_1)->f24[2] = 0x3f800000;
+    *(int *)&(*param_1)->f24[3] = 0x3f800000;
+    func_0011CDF0(param_2);
+    func_0011CE20(param_2, 0);
+    func_0011CE10(param_2, 0x40e80000);
+    func_0011CE30(param_2, 0x41c80000, 0x420c0000);
+    func_0011CE50(param_2, 0, 0, 0, 0);
+    func_0011CF30(param_2, 0, 0x41700000);
+    func_0011CFC0(param_2, 0x40800000);
+    func_0011CF90(param_2, 0, 0, 0xc2c80000, 0);
+}
+
 void func_001093A0(int param_1, int *param_2)
 {
   float func_0012E7F0(...);
@@ -659,19 +728,14 @@ void func_001093A0(int param_1, int *param_2)
   int a[61];
   char buf[32];
   float sum;
-  unsigned long off;
   unsigned int i;
 
   if (param_1 != 0 && param_2 != 0) {
     i = 0;
     *(int *)&sum = 0;
-    if (*param_2 != 1) {
-      off = 0;
-      do {
-        sum = func_0012E7F0(param_2[1] + off, param_2[1] + off + 0x10) + sum;
-        i++;
-        off += 0x10;
-      } while (i < *param_2 - 1U);
+    for (; i < *param_2 - 1U; i++) {
+      float *points = *(float *volatile *)&param_2[1];
+      sum += func_0012E7F0(4*i + points, (4*i + points) + 4);
     }
     D_003252AC = (int)param_2;
     D_003252B0 = *(int *)&sum;
@@ -699,8 +763,8 @@ void func_001093A0(int param_1, int *param_2)
     a[60] = 8;
     a[57] = 300;
     *(short *)&a[2] = D_001DEB94;
+    D_00325268[D_003252A8] = func_0011E840((s32)buf, a);
     D_00325228[D_003252A8] = func_0011E480(buf, 300);
-    D_00325268[D_003252A8] = func_0011E840(buf, a);
     func_0011DED0(D_00325228[D_003252A8]);
     func_0011E830(D_00325268[D_003252A8], D_00325228[D_003252A8]);
     func_00110550(param_1, D_00325268[D_003252A8], 8);
