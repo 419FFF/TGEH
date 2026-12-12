@@ -6,14 +6,17 @@ struct MeshSrc { unsigned count; int pos[3]; int pad; int* verts; };
 struct MeshDst { unsigned count; int pos[3]; int pad; int* verts; };
 #include "ghidra.h"
 #include <xmmintrin.h>
+#include "string.h"
 
+#pragma optimize("a", on)
 int func_0011BF40(char *param_1, int param_2)
 {
-    extern int D_003278A8, D_003278A4, D_003278A0, D_003268D8;
+    extern int D_003278A8, D_003268D8;
+    extern undefined4 *D_003278A4, *D_003278A0;
     extern unsigned char D_003268EC;
-    extern unsigned int D_003268E8;
+    extern volatile unsigned int D_003268E8;
     extern unsigned int D_00326900[], D_00326904[];
-    extern unsigned int D_003278B0;
+    extern volatile unsigned int D_003278B0;
     int func_0011B690(...);
     int func_0013AF50(...);
     int func_0011B700(...);
@@ -22,7 +25,7 @@ int func_0011BF40(char *param_1, int param_2)
     int func_00116A90(...);
     int func_0013B050(...);
     int func_0011B760(...);
-    int func_0013B280(...);
+    void func_0013B280(undefined4 *, char);
     int func_0013EB10(...);
     unsigned int func_0012B1A0(...);
     int func_0011BCA0(...);
@@ -57,79 +60,50 @@ int func_0011BF40(char *param_1, int param_2)
     } else {
         func_0013AF70(D_003278A8);
         pcVar4 = func_0013B1E0();
-        pcVar5 = param_1;
-        ps1 = param_1 + 1;
-        do {
-            cVar1 = *pcVar5;
-            pcVar5 = pcVar5 + 1;
-        } while (cVar1 != 0);
-        l1 = pcVar5 - ps1;
-        pcVar6 = pcVar4;
-        ps2 = pcVar4 + 1;
-        do {
-            cVar1 = *pcVar6;
-            pcVar6 = pcVar6 + 1;
-        } while (cVar1 != 0);
-        l2 = pcVar6 - ps2;
+        l1 = strlen(param_1);
+        l2 = strlen(pcVar4);
         iVar3 = (char *)func_00116A90(l2 + l1 + 0x3a, 1, 1);
         F16(iVar3, 0x2a) = 0;
         F16(iVar3, 0x2c) = 0;
         F16(iVar3, 0x28) = 1;
         F32(iVar3, 0x1c) = (int)(iVar3 + 0x38);
-        pcVar5 = param_1;
-        ps1 = param_1 + 1;
-        do {
-            cVar1 = *pcVar5;
-            pcVar5 = pcVar5 + 1;
-        } while (cVar1 != 0);
-        F32(iVar3, 0x20) = (int)(iVar3 + 0x39) + (pcVar5 - ps1);
-        pcVar5 = param_1;
-        do {
-            cVar1 = *pcVar5;
-            pcVar5[(int)(iVar3 + 0x38) - (int)param_1] = cVar1;
-            pcVar5 = pcVar5 + 1;
-        } while (cVar1 != 0);
-        pcVar5 = *(char **)(iVar3 + 0x20);
-        pcVar6 = pcVar4;
-        do {
-            cVar1 = *pcVar6;
-            pcVar6 = pcVar6 + 1;
-            *pcVar5 = cVar1;
-            pcVar5 = pcVar5 + 1;
-        } while (cVar1 != 0);
-        F8(iVar3, 0x1a) = -(*(int *)(pcVar4 + 0x80) != 0);
-        if (*(int *)(pcVar4 + 0x84) < 0) {
-            F32(iVar3, 0x30) = 0;
+        F32(iVar3, 0x20) = F32(iVar3, 0x1c) + strlen(param_1) + 1;
+        strcpy(*(char **)(iVar3+0x1c), param_1);
+        strcpy(*(char **)(iVar3+0x20), pcVar4);
+        unsigned char flag = 0u < *(unsigned int *)(pcVar4 + 0x80) ? 255u : 0u;
+        *(volatile unsigned char *)(iVar3 + 0x1a) = flag;
+        int index = *(volatile int *)(pcVar4 + 0x84);
+        if (index >= 0) {
+            F32(iVar3, 0x30) = *(int *)(pcVar4 + index * 4 + 0x88);
         } else {
-            F32(iVar3, 0x30) = *(int *)(pcVar4 + *(int *)(pcVar4 + 0x84) * 4 + 0x88);
+            F32(iVar3, 0x30) = 0;
         }
         iVar7 = func_0013B050();
         if (iVar7 == D_003268D8 || (char)param_2 == 0) {
             uVar9 = func_0011B760(iVar2, iVar3);
             F32(iVar3, 0x24) = uVar9;
-            uVar9 = D_003278A0;
             F8(iVar3, 0x18) = 2;
-            func_0013B280(uVar9, 1);
+            func_0013B280(D_003278A0, 1);
             func_0013AF50(D_003278A8);
         } else {
             func_0013AF50(D_003278A8);
             uVar10 = D_003268E8;
-            if (D_003268EC != 0 && (uVar8 = 1, 1 < D_003268E8) && 1 < D_003268E8) {
+            if (D_003268EC > 0 && (uVar8 = 1, 1 < D_003268E8) && (uVar10=D_003268E8, 1 < D_003268E8)) {
                 do {
                     if (F8(D_00326900[uVar8], 0x1b) < D_003268EC) {
-                        func_0013EB10(&D_00326904[uVar8], &D_00326900[uVar8], (D_003268E8 - uVar8) * 4);
                         uVar10 = uVar8;
+                        func_0013EB10(&D_00326904[uVar10], &D_00326900[uVar10], (D_003268E8 - uVar10) * 4);
                         break;
                     }
                     uVar8 = uVar8 + 1;
                 } while (uVar8 < D_003268E8);
             }
             D_003278B0 = D_003278B0 + 1;
-            F8(iVar3, 0x1b) = D_003268EC;
-            uVar9 = D_003278A4;
-            D_003268E8 = D_003268E8 + 1;
+            *(volatile unsigned char *)(iVar3 + 0x1b) = D_003268EC;
+            undefined4 *event = D_003278A4;
             D_00326900[uVar10] = (unsigned int)iVar3;
-            func_0013B280(uVar9, 1);
+            ++D_003268E8;
+            func_0013B280(event, 1);
             F8(iVar3, 0x18) = 1;
         }
         uVar10 = func_0012B1A0(param_1);
@@ -138,7 +112,7 @@ int func_0011BF40(char *param_1, int param_2)
     func_0013AF70(D_003278A8);
     return (int)iVar3;
 }
-
+#pragma optimize("", on)
 void _func_0011C1D0(void)
 {
     extern int D_003278A4, D_003278A8, D_003278A0;
@@ -418,6 +392,120 @@ undefined4 func_0011C7E0(int param_1)
   return 0;
 }
 
+#pragma optimize("y", on)
+unsigned int func_0011C8A0(int camera, MeshSrc *mesh, unsigned int planeCount,
+                         const unsigned int (*planes)[4], float (*edges)[4],
+                         float *bounds, unsigned int (*vertices)[4])
+{
+    extern float D_003278B8[][4], D_003280D0[];
+    extern float D_00329320[4], D_003292F0[4];
+    extern float D_003280BC, D_003280C0, D_003280C4, D_003280C8;
+    extern float D_001D27B8, D_001D27B0, D_001D29E0;
+    extern unsigned int D_003280B8;
+    void func_0011FED0(int, void *), func_0012F5B0(float *, const void *, const void *);
+    void func_0012F730(float *, const void *, const void *), func_0012E650(float *, float *);
+    void func_0012F890(float *, float *), func_0012EE00(float *, float *, float *);
+    longdouble func_0012E8C0(float *, float *), func_0012E870(float *, float *), func_0012EA60(float *);
+    char func_0011C7E0(unsigned int);
+    void func_0011C5F0(unsigned int);
+
+    __m128 matrix[4];
+    float point[4], direction[4];
+    func_0011FED0(camera, matrix);
+    func_0012F5B0(direction, mesh->pos, matrix);
+    func_0012F730(point, mesh->verts, matrix);
+    func_0012E650(point, D_00329320);
+    if (func_0012E8C0(direction, point) >= D_001D27B8)
+        return 0;
+
+    for (unsigned int i = 0, offset = 0; i < mesh->count; ++i, offset += 16) {
+        float *dest = (float *)((char *)D_003278B8 + offset);
+        func_0012F730(dest, (const char *)mesh->verts + offset, matrix);
+        func_0012F890(dest, D_003292F0);
+    }
+    unsigned int count = mesh->count;
+    D_003280B8 = count;
+    for (unsigned int p = 0; p < planeCount; ++p) {
+        *(unsigned int *)&D_003280BC = planes[p][0];
+        *(unsigned int *)&D_003280C0 = planes[p][1];
+        *(unsigned int *)&D_003280C4 = planes[p][2];
+        *(unsigned int *)&D_003280C8 = planes[p][3];
+        unsigned int i = 0;
+        if ((int)count >= 4) {
+            float *coord = &D_003278B8[0][1];
+            do {
+                D_003280D0[i] = (double)D_003280C4 * coord[1] + (double)D_003280BC * coord[-1]
+                    + (double)D_003280C0 * coord[0] + D_003280C8;
+                D_003280D0[i + 1] = (double)D_003280C4 * coord[5] + (double)D_003280C0 * coord[4]
+                    + (double)D_003280BC * coord[3] + D_003280C8;
+                D_003280D0[i + 2] = (double)D_003280C4 * coord[9] + (double)D_003280C0 * coord[8]
+                    + (double)D_003280BC * coord[7] + D_003280C8;
+                D_003280D0[i + 3] = (double)D_003280C4 * coord[13] + (double)D_003280C0 * coord[12]
+                    + (double)D_003280BC * coord[11] + D_003280C8;
+                i += 4;
+                coord += 16;
+            } while (i < count - 3);
+        }
+        if (i < count) {
+            float *coord = &D_003278B8[i][1];
+            do {
+                D_003280D0[i] = (double)D_003280C4 * coord[1] + (double)D_003280BC * coord[-1]
+                    + (double)D_003280C0 * coord[0] + D_003280C8;
+                ++i;
+                coord += 4;
+            } while (i < count);
+        }
+        for (i = 0; i < count; ++i) {
+            if ((double)D_003280D0[i] > (double)D_001D27B8) {
+                char removed = func_0011C7E0(i);
+                count = D_003280B8;
+                if (removed)
+                    --i;
+            }
+        }
+        if (count < 3)
+            return 0;
+    }
+
+    unsigned int next = 1;
+    float (*pointIn)[4] = D_003278B8;
+    float *z = &D_003278B8[0][2], *y = &D_003278B8[0][1];
+    for (unsigned int i = 0; i < count; ++i, ++next, ++pointIn, y += 4, z += 4, ++vertices, ++edges) {
+        if (func_0012E870(*pointIn, D_003278B8[next % count]) < D_001D29E0) {
+            func_0011C5F0(i);
+            --i;
+            --next;
+            --pointIn;
+            y -= 4;
+            z -= 4;
+            --vertices;
+            --edges;
+        } else {
+            func_0012EE00(*edges, *pointIn, D_003278B8[next % D_003280B8]);
+            func_0012EA60(*edges);
+            double invZ = D_001D27B0 / (double)*z;
+            *(unsigned int *)&(*edges)[3] = 0;
+            float px = (float)((double)(*pointIn)[0] * invZ);
+            longdouble py = *y * invZ;
+            if ((double)bounds[0] > (double)px)
+                *(unsigned int *)&bounds[0] = *(unsigned int *)&px;
+            if (py < bounds[1])
+                bounds[1] = py;
+            if ((double)bounds[2] < (double)px)
+                *(unsigned int *)&bounds[2] = *(unsigned int *)&px;
+            if (py > bounds[3])
+                bounds[3] = py;
+            (*vertices)[0] = ((unsigned int *)*pointIn)[0];
+            (*vertices)[1] = ((unsigned int *)*pointIn)[1];
+            (*vertices)[2] = ((unsigned int *)*pointIn)[2];
+            (*vertices)[3] = ((unsigned int *)*pointIn)[3];
+        }
+        count = D_003280B8;
+    }
+    return count;
+}
+#pragma optimize("", on)
+
 undefined4 func_0011CCD0(int param_1)
 {
   undefined4 *puVar1;
@@ -476,7 +564,7 @@ void func_0011CE20(int param_1, float param_2)
   *(float *)(param_1 + 4) = (float)value;
 }
 
-void func_0011CE30(int p,float a,float b) { double x=a; *(float*)(p+0xc)=(float)x; double z=b; *(float*)(p+0x10)=(float)(z-(double)a); }
+void func_0011CE30(int p, float a, float b) { double x = a; *(float *)(p + 0xc) = (float)x; *(float *)(p + 0x10) = (float)((double)b - (double)a); }
 
 void _func_0011CE50(int param_1, float param_2, float param_3, float param_4, float param_5)
 {
