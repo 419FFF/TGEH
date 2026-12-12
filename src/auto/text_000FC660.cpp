@@ -190,7 +190,8 @@ unsigned char func_000FCFA0(int unused, int *msg)
   void func_00110060(int, void *);
   unsigned int func_001313C0(int);
   void func_00115E70(int, int, void *);
-  extern float D_0032923C, D_001D6138;
+  extern float D_0032923C;
+  extern const float D_001D6138;
   __m128 dummy = _mm_setzero_ps();
   __m128 matrix[4];
   int obj = *(int *)(*msg + 0x2c);
@@ -199,7 +200,8 @@ unsigned char func_000FCFA0(int unused, int *msg)
   float saved = D_0032923C;
   for (unsigned int i = 0; i < func_001313C0(*(int *)msg[3]); ++i) {
     func_00115E70(state, obj, matrix);
-    D_0032923C = D_001D6138 + D_0032923C;
+    float time = D_0032923C;
+    D_0032923C = time + D_001D6138;
   }
   *(float *)(*(int *)(obj + 0x158) + 0x168) = -1.0f;
   D_0032923C = saved;
