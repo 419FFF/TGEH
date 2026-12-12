@@ -384,25 +384,19 @@ void func_000A7C00(void)
     local[21] = 0;
     local[23] = 2;
     func_00133F30(&local[4]);
-    func_0011E4A0(0, 0.0f, 640.0f, (float)((double)D_00312D80 - (double)D_001D5444), 0, 0, local, 1.0f);
-    func_0011E4A0(0, (float)((double)D_001D5728 - (double)D_00312D80), 640.0f, 480.0f, 0, 0, local, 1.0f);
+    func_0011E4A0(0, 0.0f, 640.0f, (D_00312D80 - D_001D5444), 0, 0, local, 1.0f);
+    func_0011E4A0(0, (D_001D5728 - D_00312D80), 640.0f, 480.0f, 0, 0, local, 1.0f);
     if (D_00312D84 == 3) {
-      double d = (double)D_00312D80 - ((double)D_0032923C - (double)D_00312D88) * (double)D_001D27D0;
-      D_00312D80 = (float)d;
-      if (d <= (double)D_001D27B8) {
+      D_00312D80 -= (D_0032923C - D_00312D88) * D_001D27D0;
+      if (D_00312D80 <= D_001D27B8) {
         D_00312D80 = 0.0f;
         D_00312D84 = 0;
-        D_00312D88 = D_0032923C;
-        return;
       }
     } else if (D_00312D84 == 2) {
-      double d = (double)D_00312D80 + ((double)D_0032923C - (double)D_00312D88) * (double)D_001D27D0;
-      D_00312D80 = (float)d;
-      if (d >= (double)D_001D4524) {
+      D_00312D80 += (D_0032923C - D_00312D88) * D_001D27D0;
+      if (D_00312D80 >= D_001D4524) {
         D_00312D80 = 120.0f;
         D_00312D84 = 1;
-        D_00312D88 = D_0032923C;
-        return;
       }
     }
     D_00312D88 = D_0032923C;
