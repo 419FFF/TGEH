@@ -23,23 +23,27 @@ extern char _D_00312AB0[], _D_00312A30[];
 int _func_0012F120(...);
 int _func_0012FCF0(...);
 extern "C" void _WriteBarrier(void);
-#pragma optimize("p", on)
+#pragma intrinsic(_WriteBarrier)
 void _func_000A65B0(void)
 {
+    void func_0012F120(char *);
+    void func_0012FCF0(char *, float);
+    const float halfPi = 1.57079632679f;
+
     _D_00312AA0 = 0x12;
     _D_00312A20 = 0x14;
     _D_00312940 = 0x13;
     _D_003129B0 = 0x2c;
     _D_00312AF0 = 0;
-    _func_0012F120(_D_00312AB0);
-    _func_0012FCF0(_D_00312AB0, 0x3fc90fdb);
+    func_0012F120(_D_00312AB0);
+    func_0012FCF0(_D_00312AB0, halfPi);
     *(int *)&_D_00312A90 = 0x42c80000;
     *(int *)&_D_00312A94 = 0x43160000;
     *(int *)&_D_00312A98 = 0x44700000;
     *(int *)&_D_00312A9C = 0x44700000;
     _D_00312A70 = 0;
-    _func_0012F120(_D_00312A30);
-    _func_0012FCF0(_D_00312A30, 0xbfc90fdb);
+    func_0012F120(_D_00312A30);
+    func_0012FCF0(_D_00312A30, -halfPi);
     *(int *)&_D_00312A10 = 0x44070000;
     *(int *)&_D_00312A14 = 0x43160000;
     _D_00312A18 = 960.0f;
