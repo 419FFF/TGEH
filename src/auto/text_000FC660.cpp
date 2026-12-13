@@ -15,6 +15,13 @@ static __declspec(noinline) void func_000FC890(int n)
 }
 
 // _func_000FC880 - simple function returning 1 after calling another
+unsigned char func_000FC660(int context, float **args)
+{
+    extern void func_00101690(unsigned int);
+    func_00101690((unsigned int)*args[1]);
+    return 1;
+}
+
 unsigned char func_000FC680(unsigned char *obj, float **msg)
 {
   bool enabled = (*msg[1] != 0.0f);
