@@ -26,29 +26,24 @@ extern "C" void _WriteBarrier(void);
 #pragma optimize("b", off)
 void _func_000A65B0(void)
 {
-    extern void func_0012F120(char *);
-    extern void func_0012FCF0(char *, float);
-    const float halfPi = 1.57079637f;
-    static const float xLeft = 100.0f, xRight = 540.0f, y = 150.0f, size = 960.0f;
     _D_00312AA0 = 0x12;
     _D_00312A20 = 0x14;
     _D_00312940 = 0x13;
     _D_003129B0 = 0x2c;
     _D_00312AF0 = 0;
-    func_0012F120(_D_00312AB0);
-    func_0012FCF0(_D_00312AB0, halfPi);
-    memcpy(&_D_00312A90, &xLeft, sizeof(float));
-    memcpy(&_D_00312A94, &y, sizeof(float));
-    memcpy(&_D_00312A98, &size, sizeof(float));
-    memcpy(&_D_00312A9C, &size, sizeof(float));
+    _func_0012F120(_D_00312AB0);
+    _func_0012FCF0(_D_00312AB0, 0x3fc90fdb);
+    *(int *)&_D_00312A90 = 0x42c80000;
+    *(int *)&_D_00312A94 = 0x43160000;
+    _D_00312A98 = 960.0f;
+    *(int *)&_D_00312A9C = 0x44700000;
     _D_00312A70 = 0;
-    func_0012F120(_D_00312A30);
-    func_0012FCF0(_D_00312A30, -halfPi);
-    memcpy(&_D_00312A10, &xRight, sizeof(float));
-    memcpy(&_D_00312A14, &y, sizeof(float));
-    const float width[] = {960.0f};
-    memcpy(&_D_00312A18, &width, sizeof(width));
-    memcpy(&_D_00312A1C, &size, sizeof(float));
+    _func_0012F120(_D_00312A30);
+    _func_0012FCF0(_D_00312A30, 0xbfc90fdb);
+    *(int *)&_D_00312A10 = 0x44070000;
+    *(int *)&_D_00312A14 = 0x43160000;
+    *(int *)&_D_00312A18 = 0x44700000;
+    *(int *)&_D_00312A1C = 0x44700000;
     _D_00312B00 = 0;
 }
 #pragma optimize("", on)
