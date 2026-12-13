@@ -131,17 +131,17 @@ if(_func_00102810(p)){float f=*(float*)((char*)p+0xa0)+_D_001D2B60;*(float*)((ch
 else{float f=*(float*)((char*)p+0xa0)-_D_001D2B60;*(float*)((char*)p+0xa0)=f;if(f<=_D_001D27B8)*(int*)((char*)p+0xa0)=0;}
 }
 
-void func_00102F50(float p)
+void func_00102F50(int p)
 {
     int func_001100A0(...); int func_0012E6D0(...); float func_0012E940(...); int func_00102A80(...); int func_0011C3E0(...); int func_00128C00(...);
     extern int D_00324BD4; extern char D_001E5EC9;
     int loc; char v[16];
     int best = 0;
     int *n;
-    int self = *(int*)&p;
+    int self = p;
     func_001100A0(D_00324BD4, &loc);
     func_0012E6D0(v, self + 0xe4, loc + 0x30);
-    p = func_0012E940(v);
+    *(float*)&p = func_0012E940(v);
     for (n = *(int**)(*(int*)(self + 0x78) + 8); n; n = (int*)*n) {
         int o = n[1];
         unsigned char fl;
@@ -152,7 +152,7 @@ void func_00102F50(float p)
                 func_001100A0(D_00324BD4, &loc);
                 func_0012E6D0(v, o + 0xe4, loc + 0x30);
                 float d = func_0012E940(v);
-                if (d > p) { p = d; best = o; }
+                if (d > *(float*)&p) { *(float*)&p = d; best = o; }
             }
         }
     }
@@ -180,7 +180,7 @@ void func_00102F50(float p)
     }
 }
 
-char _func_00103130(int p) { extern char D_001E5EC9; int _func_00128C50(int); if (D_001E5EC9 == 0) { return 1; } else { int v=*(int*)(p+0xb8); if(v == 0) return 1; else return (_func_00128C50(v) == 0) ? 1 : 0; } }
+unsigned char _func_00103130(int p) { extern char D_001E5EC9; int _func_00128C50(int); if (D_001E5EC9 == 0) { return 1; } else { int v=*(int*)(p+0xb8); if(v == 0) return 1; else return (_func_00128C50(v) == 0) ? (unsigned char)1 : (unsigned char)0; } }
 
 void _func_00103160(int p,int value) { extern char D_001E5EC9; if(D_001E5EC9 && p) *(int*)(p+0x98)=value; }
 
