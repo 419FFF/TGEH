@@ -467,6 +467,19 @@ undefined4 func_000FB220(undefined4 param_1, undefined4 *param_2)
   return 1;
 }
 
+unsigned char func_000FB2A0(void)
+{
+  extern undefined4 D_002EEC00;
+  extern undefined4 D_002EECA0;
+  int func_00061600(...);
+  int func_0005CCC0(...);
+  if ((D_002EEC00 == 6) && (D_002EECA0 == 6)) {
+    func_00061600();
+    func_0005CCC0(1);
+  }
+  return 1;
+}
+
 unsigned char _func_000FB2D0(unsigned int a)
 {
     unsigned char func_00063C20(unsigned int);
