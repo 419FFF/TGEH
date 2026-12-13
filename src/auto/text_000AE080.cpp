@@ -292,6 +292,14 @@ void _func_000AEB00(float *out, int *args)
     out[20] = (float)func_0013E9E0(args[2]);
 }
 
+void _func_000AEB80(float *out, int *v)
+{
+    extern float func_0013E9E0(int);
+    out[21] = func_0013E9E0(v[0]);
+    out[22] = func_0013E9E0(v[1]);
+    out[23] = func_0013E9E0(v[2]);
+}
+
 void func_000AECB0(int *state, undefined4 *args)
 {
     int func_001053E0(...);
