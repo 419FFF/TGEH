@@ -260,7 +260,14 @@ unsigned char func_000FC4E0(unsigned int a,int *p){int obj=*p;int *q=*(int**)(ob
 
 unsigned char func_000FC510(unsigned int a,unsigned int *p){int func_00103180(...);func_00103180(*p,p[3]);return 1;}
 
-unsigned char func_000FC530(unsigned int a,int *p){int func_001060A0(...);int __ftol2(float);int func_00106150(...);int x=func_001060A0(**(int**)((char*)p+4));int z=__ftol2(*(float*)((char*)p+0x14));func_00106150(x,*(int*)((char*)p+8),z);return 1;}
+unsigned char func_000FC530(unsigned int a,int *p)
+{
+    extern int func_001060A0(...);
+    extern int func_00106150(int, int, unsigned int);
+    int x = func_001060A0(*(int *)p[1]);
+    func_00106150(x, p[2], (unsigned int)*(float *)p[5]);
+    return 1;
+}
 
 unsigned char func_000FC560(unsigned int a,int *p){int func_000F8F40(...);**(unsigned int**)((char*)p+4)=0x40400000;int *q=*(int**)((char*)p+0xc);func_000F8F40(q[0xb]);*(unsigned char*)((char*)q+0x308)=1;return 1;}
 
