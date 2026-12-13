@@ -114,7 +114,12 @@ unsigned char _func_000FDB10(void *a, float **args)
     return 1;
 }
 
-unsigned char _func_000FDB30(void *unused, void *a) { int _func_0013E3F4(float); int _func_000A2BF0(int,int); int v = _func_0013E3F4(*(float *)((char *)a + 4)); _func_000A2BF0(2,v); return 1; }
+unsigned char _func_000FDB30(void *unused, float **args)
+{
+    extern int _func_000A2BF0(int, unsigned int);
+    _func_000A2BF0(2, (unsigned int)*args[1]);
+    return 1;
+}
 
 unsigned char _func_000FDB50(void *u, void *a) { int __ftol2(float); int _func_000A2BF0(int,int); int v=__ftol2(*(float *)((char *)a+4)); _func_000A2BF0(3,v); return 1; }
 
