@@ -135,7 +135,12 @@ unsigned char _func_000FDB70(void *unused, float **args)
     return 1;
 }
 
-unsigned char _func_000FDB90(void *unused, void *a) { int __ftol2(float); int _func_000A2BF0(int,int); int v=__ftol2(*(float *)((char *)a+4)); _func_000A2BF0(5,v); return 1; }
+unsigned char _func_000FDB90(void *unused, float **args)
+{
+    extern int _func_000A2BF0(int, unsigned int);
+    _func_000A2BF0(5, (unsigned int)*args[1]);
+    return 1;
+}
 
 unsigned char _func_000FDBB0(void *u, void *a) { int __ftol2(float); int _func_000A2BF0(int,int); int v=__ftol2(**(float **)((char *)a+4)); _func_000A2BF0(6,v); return 1; }
 
