@@ -7,16 +7,18 @@ void func_0013F028(void *p) {
     RtlUnwind(p, (void*)target, 0, 0);
 }
 
+#pragma optimize("w", off)
 unsigned int func_0013F048(unsigned int *p, unsigned int a1, unsigned int a2, unsigned int *a3) {
-    unsigned int value = *(unsigned int*)((char*)p + 4);
+    struct Flags { signed int reserved:1, unwind:2; };
+    Flags *flags = (Flags *)(p + 1);
     unsigned int result = 1;
-    if (value & 6) {
+    if (flags->unwind) {
         *a3 = a1;
         result = 3;
     }
     return result;
 }
-
+#pragma optimize("", on)
 void func_0013F06A(void *p) { (void)p; }
 
 int func_0013F0D2(void) {
@@ -25,9 +27,9 @@ int func_0013F0D2(void) {
 
 extern int _D_002E8BE0;
 void __stdcall func_0013F0F5(int value) {
+    extern void __stdcall func_0013F0FE(int);
     extern int _D_002E8BE0;
-    extern void __stdcall func_0013F0FE(int *);
-    func_0013F0FE(&_D_002E8BE0);
+    func_0013F0FE((int)&_D_002E8BE0);
 }
 
 void __stdcall func_0013F0FE(int value) {
@@ -85,7 +87,7 @@ void func_0013F58E(void)
   func_00141FD9(0x19);
 }
 
-void __stdcall func_0013F5A2(void *target,void *frame) { ((void (*)(void))target)(); }
+void __stdcall func_0013F5A2(void *target, void *frame) { ((void (*)(void))target)(); }
 
 #pragma optimize("y", off)
 extern void helper(void); void __stdcall func_0013F5CD(int a,int b) { register int x=a; helper(); if(x) return; }
@@ -169,6 +171,7 @@ void __fastcall func_0013FD91(char *self,int edx,unsigned int value,unsigned int
 
 int _func_0013FDCF(int value,char *out,int base) { extern void __fastcall func_0013FD91(char*,int,unsigned int,int); int neg=0; if(base==10 && value<0) { neg=1; base=10; } func_0013FD91(out,neg,(unsigned int)value,base); return (int)out; }
 
+#pragma optimize("s", on)
 unsigned int _func_0013FA6B(unsigned int a, unsigned long long b)
 {
   volatile unsigned short *v = (volatile unsigned short *) (((char *) (&b)) + 2);
@@ -176,7 +179,7 @@ unsigned int _func_0013FA6B(unsigned int a, unsigned long long b)
   long long new_var;
   return 0x7ff0 != (new_var = x & 0x7ff0);
 }
-
+#pragma optimize("", on)
 int _func_0013FA80(int a, unsigned long long b) { return 1; }
 
 void __fastcall func_0013FB1C(int a,int b) { extern int func_0013EEE4(...); extern int func_00143691(...); extern int func_001436BF(...); extern void func_0013FB59(void); extern void func_0013EF1F(void); extern int D_001E1AB8; extern int D_001E1AB4; int *p=(int*)func_0013EEE4(8,&D_001E1AB8); *p=D_001E1AB4; func_00143691(14); p=(int*)p[1]; if(p) func_001436BF(p); func_0013FB59(); func_0013EF1F(); }
@@ -196,7 +199,12 @@ int func_0013FC37(void) { extern int D_0037C404,D_0037C400; extern int func_0014
 
 #pragma optimize("y", off)
 void _func_0013FC5F(int arg) { extern int _D_001E1AE8; extern void _func_0013EEE4(...); extern void _func_0014386D(void); extern int _func_0013FBB7(void); extern void _func_0013FC91(void); extern void _func_0013EF1F(int); volatile int result; _func_0013EEE4(&_D_001E1AE8,0xc); _func_0014386D(); result=_func_0013FBB7(); _func_0013FC91(); _func_0013EF1F(result); }
-#pragma optimize("", on)
-void func_0013FC91(void) { extern void (__cdecl *volatile f)(void); f=0; }
-#pragma optimize("t", on)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+void func_0013FC91()
+{
+    extern void func_00143876();
+    func_00143876();
+    _ReadWriteBarrier();
+}
 struct S_0013F69C { unsigned int a,b,c,d,e,f,g; };
