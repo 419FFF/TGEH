@@ -304,6 +304,13 @@ s32 _func_000FD080(s32 param_1, s32 *param_2) {
     return 1;
 }
 
+unsigned char func_000FD0C0(int unused, float **msg)
+{
+  extern unsigned char D_00310774[];
+  *(unsigned short *)(D_00310774 + (unsigned int)*msg[1] * 0x2b4) |= 1 << ((unsigned int)*msg[3] - 1);
+  return 1;
+}
+
 unsigned char func_000FD100(int unused, float **msg)
 {
   extern unsigned char D_00310776[];
