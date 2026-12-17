@@ -99,7 +99,8 @@
     "/Od"
   ],
   "src/auto/text_00051E50.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/text_00052D00.cpp": [
     "/Oy-"
