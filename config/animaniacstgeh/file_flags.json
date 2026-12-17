@@ -99,6 +99,9 @@
   "src/auto/text_00042590.cpp": [
     "/Od"
   ],
+  "src/auto/text_000461D0.cpp": [
+    "/Op"
+  ],
   "src/auto/text_000498E0.cpp": [
     "/Op"
   ],
