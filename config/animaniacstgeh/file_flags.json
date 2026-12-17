@@ -147,6 +147,9 @@
   "src/auto/text_000700B0.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_000760B0.cpp": [
+    "/Oy-"
+  ],
   "src/auto/text_00076760.cpp": [
     "/Oy-"
   ],
