@@ -247,6 +247,9 @@
   "src/auto/text_000BFCD0.cpp": [
     "/GS"
   ],
+  "src/auto/text_000C0B90.cpp": [
+    "/Op"
+  ],
   "src/auto/text_000C1B00.cpp": [
     "/Oy-"
   ],
