@@ -419,7 +419,8 @@
     "/O1"
   ],
   "src/auto/text_001427DE.cpp": [
-    "/O1"
+    "/O1",
+    "/Ob1"
   ],
   "src/auto/text_00143780.cpp": [
     "/O1"
