@@ -352,6 +352,9 @@
   "src/auto/text_0012BD40.cpp": [
     "/Od"
   ],
+  "src/auto/text_0012EF70.cpp": [
+    "/Op"
+  ],
   "src/auto/text_00133F30.cpp": [
     "/Od"
   ],
