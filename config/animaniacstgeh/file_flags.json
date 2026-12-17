@@ -251,7 +251,8 @@
     "/Od"
   ],
   "src/auto/text_000DB0D0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/Od"
   ],
   "src/auto/text_000DDB30.cpp": [
     "/Oy-"
