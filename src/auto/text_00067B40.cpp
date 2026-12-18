@@ -311,7 +311,10 @@ void func_000684F0(void) {
 #pragma optimize("", on)
 void func_00068740(void){extern unsigned char D_001E5ECA,D_002F7F01,D_002F7EF8;extern int D_002F7B10,D_002F7B00;int func_000684F0(...),func_00068100(...),func_00067EF0(...);if(D_001E5ECA){if(D_002F7F01){func_00067EF0(D_002F7B10,0);func_00067EF0(D_002F7B00,0);if(D_002F7EF8){func_00067EF0(D_002F7B10,1);func_00067EF0(D_002F7B00,1);}}else{func_000684F0();func_00068100(D_002F7B10);func_00068100(D_002F7B00);}}}
 
+#pragma optimize("t", off)
+#pragma optimize("y", on)
 void func_000687C0(int p){extern int D_002F7E30,D_002F7E34,D_002F7EE8;extern unsigned char D_002F7E3C,D_002F7F00;D_002F7E30=p;D_002F7E34=(p-p);D_002F7E3C=1;D_002F7F00=1;D_002F7EE8=(p-p);}
+#pragma optimize("", on)
 
 void func_000687F0(void) {
     extern char D_002F7F00;
