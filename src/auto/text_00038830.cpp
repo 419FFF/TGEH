@@ -55,18 +55,41 @@ void func_00039220(int param_1, undefined4 *param_2)
   return;
 }
 
-void func_00039260(int param_1,int param_2) {
- int func_00011D20(...),func_00107C40(...),func_0009C7A0(...),func_000A22B0(...),func_0002D030(...);
- extern int D_003251B8,D_00325200,D_00325150; extern int D_001D3FC4;
- *(int*)(param_2+0x98)=0;*(int*)(param_2+0x9c)=0;*(int*)(param_2+0xa0)=0;
- if(!func_00011D20(param_1)) {
- *(int*)(param_1+0x160)=0;*(char*)(param_1+0x174)=1;*(int*)(param_1+0x16c)=0;
- *(int*)(param_1+0x150)=*(int*)(param_2+0x40);*(int*)(param_1+0x154)=*(int*)(param_2+0x44);*(int*)(param_1+0x158)=*(int*)(param_2+0x48);
- *(int*)(param_1+0x160)=0;*(int*)(param_1+0x178)=1;
- func_00107C40(D_003251B8,param_1,0);func_00107C40(D_00325200,param_1,0);func_00107C40(D_00325150,param_1,0);
- }
- int *v=(int*)func_0009C7A0(param_1,&D_001D3FC4,0);
- func_000A22B0(param_1+0x64,1,v[0],v[1],v[2],0x3e4ccccd);func_0002D030(param_1);
+void func_00039260(int param_1, int param_2)
+{
+  int func_00011D20(...);
+  int func_00107C40(...);
+  extern int D_003251B8;
+  extern int D_00325200;
+  extern int D_00325150;
+  int func_0009C7A0(...);
+  extern undefined D_001D3FC4;
+  int func_000A22B0(...);
+  int func_0002D030(...);
+  char cVar1;
+  undefined4 *puVar2;
+  
+  *(undefined4 *)(param_2 + 0x98) = 0;
+  *(undefined4 *)(param_2 + 0x9c) = 0;
+  *(undefined4 *)(param_2 + 0xa0) = 0;
+  cVar1 = func_00011D20(param_1);
+  if (cVar1 == '\0') {
+    *(undefined4 *)(param_1 + 0x160) = 0;
+    *(undefined1 *)(param_1 + 0x174) = 1;
+    *(undefined4 *)(param_1 + 0x16c) = 0;
+    *(undefined4 *)(param_1 + 0x150) = *(undefined4 *)(param_2 + 0x40);
+    *(undefined4 *)(param_1 + 0x154) = *(undefined4 *)(param_2 + 0x44);
+    *(undefined4 *)(param_1 + 0x158) = *(undefined4 *)(param_2 + 0x48);
+    *(undefined4 *)(param_1 + 0x160) = 0;
+    *(undefined4 *)(param_1 + 0x178) = 1;
+    func_00107C40(D_003251B8,param_1,0);
+    func_00107C40(D_00325200,param_1,0);
+    func_00107C40(D_00325150,param_1,0);
+  }
+  puVar2 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001D3FC4),0);
+  func_000A22B0(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+  func_0002D030(param_1);
+  return;
 }
 
 void func_00039330(int param_1, undefined4 *param_2)
