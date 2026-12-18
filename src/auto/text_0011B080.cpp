@@ -414,7 +414,7 @@ void func_0011BB00(char* s)
     void func_0013AF70(int);
     static int D_003278A8;
     extern volatile unsigned int D_003268E8;
-    extern int D_00326900;
+    extern int D_00326900, D_00326904;
     int* o = (int*)func_0011B690(*(int*)(s + 0x1c));
     func_0013AF50(D_003278A8);
     switch ((unsigned char)s[0x18]) {
