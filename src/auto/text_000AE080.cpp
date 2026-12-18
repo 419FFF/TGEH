@@ -446,6 +446,22 @@ void _func_000AED30(int param_1, int *param_2)
     }
 }
 
+void func_000AEF00(int p, char **args)
+{
+    char *func_0013E600(...);
+    int func_001053E0(...);
+    extern char D_001D73E4[];
+    extern int D_00307D18;
+    int *e = (int *)(*(int *)(p + 0x30) + *(int *)(p + 0x2c) * 0x14);
+    char buf[128];
+    char *s;
+    strcpy(buf, args[0]);
+    s = func_0013E600(buf, D_001D73E4);
+    if (s)
+        *s = 0;
+    e[2] = func_001053E0(D_00307D18, buf);
+}
+
 undefined4 *func_000AEF70(undefined4 arg)
 {
     int func_00125E80(...);
