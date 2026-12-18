@@ -66,6 +66,8 @@ void func_0010B64E(void){extern void (*D_002E8B78)(void);extern void (*D_001E35D
 void func_0010B6A6(void){extern void (*D_001E35A0[])(void);extern void (*D_001E35AC[])(void);void (**p)(void);for(p=D_001E35A0;p<D_001E35AC;p++){if(*p&&*p!=(void(*)(void))-1)(**p)();}}
 
 unsigned long long func_0010EC54(unsigned short, unsigned int);
+struct GdtEntry_0010B6CF { unsigned short LimitLow; unsigned short BaseLow; unsigned int HighWord; };
+unsigned __int64 __stdcall func_0010EC54(GdtEntry_0010B6CF entry);
 void func_0010B6CF(void){extern int D_0037C080,D_0037C084;unsigned int base=*(unsigned int*)0x8001003c-0x7fff0000;unsigned short a=*(unsigned short*)(base+6),b=*(unsigned short*)(base+0x14);int*p=(int*)(base+b+a*0x28-0x10);if(*p==0x54494e49){unsigned int v=p[3]+0x80010000;unsigned int desc=((v>>28)<<16)|0xc09b00;unsigned long long x=func_0010EC54((unsigned short)(v>>12),desc);D_0037C080=(int)x;D_0037C084=(int)(x>>32);}}
 
 extern void *__imp__XboxHardwareInfo;
