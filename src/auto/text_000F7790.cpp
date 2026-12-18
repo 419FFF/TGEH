@@ -138,14 +138,17 @@ void *memset(void*,int,unsigned int);
 void func_000F7C60(void){extern int D_001DD024,D_00324968[100],D_00324AF8,D_00324B00,D_00324B08[20],D_00324AFC;int func_0011B5C0(...),func_00110370(...);void func_000F7C10(...),func_000688D0(...),func_000F7C40(...);int z[7];func_0011B5C0(&D_001DD024,func_000F7C10,func_000688D0);memset(D_00324968,0,400);D_00324AF8=0;z[0]=0;z[1]=(int)func_000F7C40;z[2]=0;z[3]=(int)func_000688D0;D_00324B00=func_00110370(&z[1]);memset(D_00324B08,0,80);D_00324AFC=0;}
 
 void func_000F7D70(int param_1, int param_2, unsigned int param_3) {
-  unsigned int n=*(unsigned int*)(param_1+0xe4);
-  for(unsigned int i=0;i<n;i++) {
-    int *p=(int*)(param_1+0xe8+i*8);
-    if(p[0]==param_2) { if((unsigned int)p[1]>=param_3) return; p[1]=param_3; return; }
+  unsigned int *cnt = (unsigned int*)(param_1+0xe4);
+  unsigned int i;
+  for(i=0;i<*cnt;i++) {
+    if(*(int*)(param_1+0xe8+i*8)==param_2) {
+      if(*(unsigned int*)(param_1+0xec+i*8)>=param_3) *(unsigned int*)(param_1+0xec+i*8)=param_3;
+      return;
+    }
   }
-  *(int*)(param_1+0xe8+n*8)=param_2;
-  *(unsigned int*)(param_1+0xec+n*8)=param_3;
-  *(unsigned int*)(param_1+0xe4)=n+1;
+  *(int*)(param_1+0xe8+*cnt*8)=param_2;
+  *(unsigned int*)(param_1+0xec+*cnt*8)=param_3;
+  (*cnt)++;
 }
 
 void func_000F7DE0(int p)
