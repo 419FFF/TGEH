@@ -238,7 +238,18 @@ int func_00115E10(int param_1, undefined4 param_2)
   return iVar1;
 }
 
-int __stdcall _func_00115E40(int a1) { return a1; }
+void func_00115E40(int param_1)
+{
+  struct HandlerEntry { void (*fn)(int); int unk4[5]; };
+  extern void *_D_00326198[];
+  int func_0011C3E0(...);
+  int func_00116FB0(...);
+  unsigned short *def = *(unsigned short **)(param_1 + 0xc);
+  if (((struct HandlerEntry *)_D_00326198)[*def].fn)
+    ((struct HandlerEntry *)_D_00326198)[*def].fn(param_1);
+  func_0011C3E0(param_1);
+  func_00116FB0(param_1);
+}
 
 unsigned char __cdecl _func_00115E70(unsigned short *arg)
 {
