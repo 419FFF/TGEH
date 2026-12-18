@@ -98,8 +98,8 @@ void func_000BC360(void) {
     int func_0009C1F0(...); extern char D_001D68E4; extern int D_00314B30; extern int D_0033116C;
     func_0008F610(0);
     func_0008F740(0);
-    __declspec(align(16)) char m[64];
     int d[10] = {0};
+    __declspec(align(16)) char m[64];
     d[0] = 1; d[1] = 0x3f800000; d[2] = 0x3f800000; d[3] = 0x3f800000;
     d[6] = 0x3f800000;
     D_00314B38 = func_0011F890(&D_001D68E4, d);
@@ -276,6 +276,57 @@ void func_000BC4A0(void)
   func_000B5520(1);
 }
 
+void func_000BC800(void)
+{
+  extern int D_00324884, D_0032485C, D_00324888;
+  int func_001031C0(...);
+  int func_00012040(...);
+  int *p;
+  int obj;
+  int ent;
+
+  p = (int *)&D_00314414;
+  do {
+    func_00102E80(func_001031C0(*p, &D_001D9210));
+    p += 0x7c;
+  } while ((int)p < (int)&D_00314BD4);
+  obj = func_0009C590((int)&D_001D918C);
+  func_000687F0();
+  func_00068800(1);
+  func_00136450();
+  func_000F86E0(func_000F91D0((int)&D_001D8484));
+  ent = func_000F91D0((int)&D_001D84D4);
+  func_00110420(D_00313B60, **(int ***)(D_00313B60 + 0x2c));
+  func_00110480(*(int **)(ent + 0xe0), D_00313B60, 0);
+  D_00324AFC = ent;
+  D_0033116C = D_00314300;
+  func_00124AD0();
+  func_00110760(D_00314B38);
+  func_0008F610(1);
+  func_0008F740(1);
+  func_0005CCC0(1);
+  func_0002DF20(D_00307DF8);
+  func_00012040(D_00307DF8, *(int *)(ent + 0xe0));
+  D_00314B28 = 2;
+  func_0009D3E0(obj);
+  func_0009D640(obj);
+  func_0010F8A0();
+  func_0010F8A0();
+  func_0010F8A0();
+  func_0011BE30();
+  func_0011BE30();
+  func_0011BE30();
+  func_000F8B60(1, 0);
+  func_000F9700();
+  if (*(char *)(D_00324AFC + 0x308)) {
+    func_000F9610(*(int **)(D_00324884 + 0x2c));
+    func_000F9610(*(int **)(D_0032485C + 0x2c));
+    func_000F9610(*(int **)(D_00324888 + 0x2c));
+  }
+  if (D_00314B24 == 0)
+    func_00107C40(D_003251A8, D_00308158, D_00308158);
+}
+
 void func_000BC990(int a, int b) {
  int func_0009C590(int);
  void func_00110060(int, __m128 *);
@@ -287,48 +338,34 @@ void func_000BC990(int a, int b) {
  func_001105E0(r, local, 1);
 }
 
-void func_000BC9D0(float param_1)
+void func_000BC9D0(float mode)
 {
-  extern int D_001D27B8;
-  extern int D_00314CD4;
-  extern int D_00314CD8;
-  extern int D_00314CDC;
-  extern int D_00314CF0;
-  extern int D_00314CF4;
-  extern int D_001D27B0;
-  extern int D_001D29F4;
-  extern int D_00314C74;
-  extern int D_002EEC40;
-  extern int D_002EEC44;
-  extern int D_00314CF8;
-  extern int D_00314CE4;
-  extern int D_002EEC48;
-  extern int D_00314CE8;
-  extern int D_002EEC4C;
-  extern int D_00314CEC;
-
-  // Attempting to match the float comparison logic by comparing param_1 directly 
-  // against the integer addresses, hoping the compiler handles the type conversion.
-  if (param_1 == (float)D_001D27B8) {
+  extern float D_001D27B8, D_001D27B0, D_001D29F4;
+  extern int D_00314CD4, D_00314CD8, D_00314CDC, D_00314CF0, D_00314CF4, D_00314CF8;
+  extern int D_00314C74, D_00314CE0, D_00314CE4, D_00314CE8, D_00314CEC;
+  extern int D_002EEC40, D_002EEC44, D_002EEC48, D_002EEC4C;
+  if (mode == D_001D27B8) {
     D_00314CD4 = 0;
     D_00314CD8 = 0;
     D_00314CDC = 0;
     D_00314CF0 = 0;
     D_00314CF4 = 0;
-  } else if (param_1 == (float)D_001D27B0) {
-    // Using hex literals for float constants where possible, assuming they are stored as floats.
-    D_00314CD4 = 0x3f800000; // Float(1.0)
+  }
+  if (mode == D_001D27B0) {
+    D_00314CD4 = 0x3f800000;
     D_00314CD8 = 0;
-    D_00314CDC = 0x3cf5c28f; // Float(0.5)
+    D_00314CDC = 0x3cf5c28f;
     D_00314CF0 = 0;
     D_00314CF4 = 1;
-  } else if (param_1 == (float)D_001D29F4) {
+  }
+  if (mode == D_001D29F4) {
     D_00314CF0 = D_00314C74;
+    D_00314CE0 = D_002EEC40;
+    D_00314CF4 = 2;
+    D_00314CF8 = 0x3f800000;
     D_00314CE4 = D_002EEC44;
     D_00314CE8 = D_002EEC48;
     D_00314CEC = D_002EEC4C;
-    D_00314CF4 = 2;
-    D_00314CF8 = 0x3f800000; // Float(1.0)
   }
 }
 
