@@ -22,16 +22,16 @@ bool func_000FA6A0(char *name)
   int func_0013F2E9(...);
   extern int *_D_00324B68;
   int *head = _D_00324B68;
+  int item;
   while (head) {
-    int item = head[2];
+    item = head[2];
     head = (int *)*head;
-    if (func_0013F2E9(**(int **)(item + 0x10), name) == 0) {
-      if (*(unsigned int *)(item + 0x18) < *(unsigned short *)(*(int *)(item + 0x10) + 6) && *(char *)(item + 0x14) == 0)
-        return true;
-      return false;
-    }
+    if (func_0013F2E9(**(int **)(item + 0x10), name) == 0)
+      goto found;
   }
   return false;
+found:
+  return *(unsigned int *)(item + 0x18) < *(unsigned short *)(*(int *)(item + 0x10) + 6) && *(char *)(item + 0x14) == 0;
 }
 
 void _func_000FA700(char *name)
