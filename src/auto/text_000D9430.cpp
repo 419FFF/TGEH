@@ -15,11 +15,9 @@ extern int D_00326110;
 extern char D_001DB1DC, D_001D29C7;
 static __forceinline void D9430_Copy(D9430_Ent *d, D9430_Ent *s)
 {
-  d->a = s->a;
-  d->b = s->b;
-  d->c = s->c;
-  d->d = s->d;
-  d->e = s->e;
+  int n;
+  for (n = 0; n < 5; n++)
+    ((int *)d)[n] = ((int *)s)[n];
 }
 static __forceinline void D9430_Load(D9430_Ent *e, char *name)
 {
@@ -66,6 +64,10 @@ void func_000D9430(void)
   extern unsigned char D_0031151E;
   char *g;
   D9430_Ent *e;
+  D9430_Ent *s;
+  D9430_Ent *row;
+  char **names;
+  char *name;
   unsigned int i;
   int k;
   char buf[256];
@@ -87,34 +89,41 @@ void func_000D9430(void)
   *(float *)(g + 0xefe4) = 1.0f;
   *(float *)(g + 0xefe8) = 1.0f;
   e = (D9430_Ent *)(g + 0xdaa4);
-  for (i = 0; i < 5; i++, e++)
-    D9430_Load(e, D_001E5394[i]);
+  for (i = 0; i < 5; i++, e++) {
+    name = D_001E5394[i];
+    D9430_Load(e, name);
+  }
   e = (D9430_Ent *)(g + 0xdb08);
   for (i = 0; i < 14; i++, e++) {
-    D9430_Load(e, (char *)D_001E53C0[i][0]);
+    name = (char *)D_001E53C0[i][0];
+    D9430_Load(e, name);
     e->d = D_001E53C0[i][1];
     e->e = D_001E53C0[i][2];
   }
-  e = (D9430_Ent *)(g + 0xdaa4);
-  e[20] = e[13];
-  e[21] = e[13];
-  e[22] = e[13];
-  e[23] = e[14];
-  e[24] = e[18];
-  {
-    D9430_Ent (*grp)[8] = (D9430_Ent (*)[8])(g + 0xd80c);
-    D9430_Load(&grp[1][0], &D_001DB2F0);
-    grp[0][0] = grp[1][0];
-    grp[2][0] = grp[1][0];
-    grp[3][0] = grp[1][0];
-    for (k = 0; k < 4; k++) {
-      e = &grp[k][1];
-      for (i = 1; i < 8; i++, e++) {
-        func_0013E469(buf, &D_001DB2E0, D_001E54B0[k], i + 1, &D_001DB2E8);
-        D9430_Load(e, buf);
-      }
+  s = (D9430_Ent *)(g + 0xdba8);
+  D9430_Copy((D9430_Ent *)(g + 0xdc34), s);
+  D9430_Copy((D9430_Ent *)(g + 0xdc48), s);
+  D9430_Copy((D9430_Ent *)(g + 0xdc5c), s);
+  D9430_Copy((D9430_Ent *)(g + 0xdc70), (D9430_Ent *)(g + 0xdbbc));
+  D9430_Copy((D9430_Ent *)(g + 0xdc84), (D9430_Ent *)(g + 0xdc0c));
+  e = (D9430_Ent *)(g + 0xd8ac);
+  D9430_Load(e, &D_001DB2F0);
+  D9430_Copy((D9430_Ent *)(g + 0xd80c), e);
+  D9430_Copy((D9430_Ent *)(g + 0xd94c), e);
+  D9430_Copy((D9430_Ent *)(g + 0xd9ec), e);
+  names = D_001E54B0;
+  row = (D9430_Ent *)(g + 0xd820);
+  k = 4;
+  do {
+    e = row;
+    for (i = 1; i < 8; i++, e++) {
+      func_0013E469(buf, &D_001DB2E0, *names, i + 1, &D_001DB2E8);
+      D9430_Load(e, buf);
     }
-  }
+    row += 8;
+    names++;
+  } while (--k);
+  func_000688D0();
   *(int *)(g + 0xefec) = func_0009C590(&D_001DB1D0);
   func_0009D280(*(int *)(g + 0xefec));
   func_0009D780(*(int *)(g + 0xefec));
