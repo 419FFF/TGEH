@@ -142,36 +142,35 @@ void _func_000CC190(void)
     D_00318D1C = 0;
 }
 
-void func_000CC2C0(void)
+bool func_000CC2C0(void)
 {
-  extern undefined D_00318D20;
-  extern undefined D_00318D40;
-  extern undefined D_00318DE0;
-  extern undefined D_00318D1C;
-  extern undefined D_0031A954;
-  bool bVar1;
-  int *piVar2;
-  int *piVar3;
-  bVar1 = true;
-  piVar3 = (int *) ((undefined *) (&D_00318D20));
-  piVar2 = (int *) ((undefined *) (&D_00318D40));
-  piVar3 = (int *) ((undefined *) (&D_00318D20));
+  extern int D_00318D20[];
+  extern int D_00318D40[];
+  extern int D_00318DE0[];
+  extern char D_00318D1C;
+  extern char D_0031A954;
+  bool ok;
+  int *a;
+  int *b;
+  ok = true;
+  a = D_00318D20;
+  b = D_00318D40;
   do
   {
-    if ((*piVar2) != (*piVar3))
+    if (*a != *b)
     {
-      bVar1 = false;
+      ok = false;
     }
-    piVar2 = piVar2 + 5;
-    piVar3 = piVar3 + 1;
+    b += 5;
+    a++;
   }
-  while (piVar2 != ((int *) ((undefined *) (&D_00318DE0))));
-  if (bVar1)
+  while (b != D_00318DE0);
+  if (ok)
   {
     D_00318D1C = 1;
     D_0031A954 = 1;
   }
-  return;
+  return ok;
 }
 
 void func_000CC300(int param_1)
