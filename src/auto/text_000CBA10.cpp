@@ -88,18 +88,22 @@ int func_000CBEB0(void) {
 void func_000CC130(void)
 {
   extern int D_00318D20[];
+  extern int D_00318D44[];
   extern int D_00318DF4;
   extern char D_0031AC4A;
   void func_00110060(int, void *);
   void func_001105E0(int, void *, int);
   __declspec(align(16)) unsigned local[16];
-  int i;
+  int *p;
   D_00318DF4 = D_0031AC4A ? 0 : 3;
-  for (i = 0; i < 9; i++)
+  p = D_00318D20;
+  do
   {
-    func_00110060(D_00318D20[i], local);
-    func_001105E0(D_00318D20[i], local, 1);
+    func_00110060(*p, local);
+    func_001105E0(*p, local, 1);
+    p++;
   }
+  while ((int)p < (int)D_00318D44);
 }
 #pragma optimize("", on)
 
