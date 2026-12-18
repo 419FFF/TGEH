@@ -71,19 +71,51 @@ int _func_000B8A40(int param){extern char *_D_00314240;extern float _D_001D27B8;
 #pragma optimize("y", on)
 void func_000B8B30(void)
 {
-  int func_0009CBE0(...); int func_00110060(...); int func_0013E469(...);
-  extern int D_001D904C,D_003142A0,D_001D9040,D_00313F30,D_001D9034,D_00314130,D_001D9024,D_001D9014,D_00313F90,D_001D9004,D_00314180;
-  int iVar1,iVar2,iVar3,iVar4; undefined1 local_100[256];
-  iVar1=func_0009CBE0(&D_001D904C);func_00110060(*(undefined4*)(iVar1+0x2c),&D_003142A0);
-  iVar1=func_0009CBE0(&D_001D9040);func_00110060(*(undefined4*)(iVar1+0x2c),&D_00313F30);
-  iVar1=func_0009CBE0(&D_001D9034);func_00110060(*(undefined4*)(iVar1+0x2c),&D_00314130);
-  iVar3=1;iVar4=0;iVar1=3;
+  int func_0009CBE0(...);
+  extern int D_001D904C;
+  int func_00110060(...);
+  extern int D_003142A0;
+  extern int D_001D9040;
+  extern int D_00313F30;
+  extern int D_001D9034;
+  extern int D_00314130;
+  int func_0013E469(...);
+  extern int D_001D9024;
+  extern undefined D_00314060;
+  extern int D_001D9014;
+  extern int D_00313F90;
+  extern int D_001D9004;
+  extern int D_00314180;
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  undefined1 local_100 [256];
+  
+  iVar1 = func_0009CBE0(((undefined *)&D_001D904C));
+  func_00110060(*(undefined4 *)(iVar1 + 0x2c),((undefined *)&D_003142A0));
+  iVar1 = func_0009CBE0(((undefined *)&D_001D9040));
+  func_00110060(*(undefined4 *)(iVar1 + 0x2c),((undefined *)&D_00313F30));
+  iVar1 = func_0009CBE0(((undefined *)&D_001D9034));
+  func_00110060(*(undefined4 *)(iVar1 + 0x2c),((undefined *)&D_00314130));
+  iVar3 = 1;
+  iVar4 = 0;
+  iVar1 = 3;
   do {
-    func_0013E469(local_100,&D_001D9024,iVar3);iVar2=func_0009CBE0(local_100);func_00110060(*(undefined4*)(iVar2+0x2c),iVar4+0x3f80);
-    func_0013E469(local_100,&D_001D9014,iVar3);iVar2=func_0009CBE0(local_100);func_00110060(*(undefined4*)(iVar2+0x2c),((undefined*)&D_00313F90)+iVar4);
-    func_0013E469(local_100,&D_001D9004,iVar3);iVar2=func_0009CBE0(local_100);func_00110060(*(undefined4*)(iVar2+0x2c),((undefined*)&D_00314180)+iVar4);
-    iVar3++;iVar4+=0x40;iVar1--;
-  } while(iVar1);
+    func_0013E469(local_100,((undefined *)&D_001D9024),iVar3);
+    iVar2 = func_0009CBE0(local_100);
+    func_00110060(*(undefined4 *)(iVar2 + 0x2c),((undefined *)&D_00314060) + iVar4);
+    func_0013E469(local_100,((undefined *)&D_001D9014),iVar3);
+    iVar2 = func_0009CBE0(local_100);
+    func_00110060(*(undefined4 *)(iVar2 + 0x2c),((undefined *)&D_00313F90) + iVar4);
+    func_0013E469(local_100,((undefined *)&D_001D9004),iVar3);
+    iVar2 = func_0009CBE0(local_100);
+    func_00110060(*(undefined4 *)(iVar2 + 0x2c),((undefined *)&D_00314180) + iVar4);
+    iVar3 = iVar3 + 1;
+    iVar4 = iVar4 + 0x40;
+    iVar1 = iVar1 + -1;
+  } while (iVar1 != 0);
+  return;
 }
 #pragma optimize("", on)
 void func_000B8C30(void) {
