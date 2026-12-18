@@ -17,24 +17,21 @@ extern void* _func_0001CC10(void* param_1);
 extern int func_000F9C00(int param_1);
 extern undefined1 func_00063C40(undefined4 param_1, int param_2);
 
-void func_000FA6A0(undefined4 param_1)
+bool func_000FA6A0(char *name)
 {
-  int func_0011C3E0(...);
-  int func_00116FB0(...);
-  undefined4 *puVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  
-  puVar3 = *(undefined4 **)(param_1 + 4);
-  while (puVar3 != (undefined4 *)0x0) {
-    puVar1 = (undefined4 *)*puVar3;
-    func_0011C3E0(puVar3);
-    iVar2 = puVar3[2];
-    func_00116FB0(*(undefined4 *)(iVar2 + 0x10));
-    func_00116FB0(iVar2);
-    puVar3 = puVar1;
+  int func_0013F2E9(...);
+  extern int *_D_00324B68;
+  int *head = _D_00324B68;
+  while (head) {
+    int item = head[2];
+    head = (int *)*head;
+    if (func_0013F2E9(**(int **)(item + 0x10), name) == 0) {
+      if (*(unsigned int *)(item + 0x18) < *(unsigned short *)(*(int *)(item + 0x10) + 6) && *(char *)(item + 0x14) == 0)
+        return true;
+      return false;
+    }
   }
-  func_00116FB0(param_1);
+  return false;
 }
 
 void _func_000FA700(char *name)
@@ -245,7 +242,8 @@ unsigned char _func_000FACD0(undefined4 param_1, undefined4 *param_2) { unsigned
 
 unsigned char _func_000FAD00(undefined4 param_1, undefined4 *param_2) { unsigned char func_00063C20(...); void func_001045F0(...); if (!func_00063C20(param_1)) func_001045F0(*param_2); return 1; }
 
-extern char D_001D29C7; unsigned char _func_000FAD30(undefined4 param_1, int param_2) { unsigned char func_00063C20(...); void func_00101240(...); int func_000AFD10(...); if (func_00063C20(param_1)) return 1; char *str=*(char**)*(int**)(param_2+4); char *end=str; volatile int len; do { end++; } while(end[-1]); len=(int)end-(int)(str+1); if(len==0) func_00101240(&D_001D29C7); else { int r=func_000AFD10(str,(int)len); if(r) func_00101240(r); } return 1; }
+extern char D_001D29C7;
+unsigned char _func_000FAD30(undefined4 param_1, int param_2) { unsigned char func_00063C20(...); void func_00101240(...); int func_000AFD10(...); if (!func_00063C20(param_1)) { char *str=*(char**)*(int**)(param_2+4); int n=strlen(str); volatile int len=n; if(n==0) { func_00101240(&D_001D29C7); return 1; } int r=func_000AFD10(str); if(r) { func_00101240(r); return 1; } } return 1; }
 
 unsigned char _func_000FAD90(undefined4 param_1) { unsigned char func_00063C20(...); unsigned char func_00100D80(...); unsigned char func_00104600(...); void func_00104190(...); if(func_00063C20(param_1)) {func_00104190(); return 1;} if(func_00100D80() && func_00104600()) return 0; return 1; }
 
