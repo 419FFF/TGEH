@@ -199,7 +199,7 @@ void func_00061540(int a0, int a1) {
     D_002EF014 = a1;
 }
 
-void func_00061570(int a, volatile int b,int c){extern int D_00307DB4,D_002EF01C,D_002EEF80,D_002EF018,D_002EF020,D_002EF024;extern int D_002EF050;D_002EF01C=b;D_002EF018=a;D_002EF020=D_00307DB4;D_002EF024=c;if((unsigned)D_002EEF80>1){int*p=&D_002EF050;int i=D_002EEF80-1;do{p[-1]=b;p[0]=b;p+=13;i--;}while(i);}}
+void func_00061570(float a, float b,float c){extern float D_00307DB4,D_002EF01C,D_002EF018,D_002EF020,D_002EF024;extern unsigned D_002EEF80;extern float D_002EF050;D_002EF018=a;D_002EF01C=b;D_002EF020=D_00307DB4;D_002EF024=c;for(unsigned i=1;i<D_002EEF80;i++){(&D_002EF050)[i*13-14]=b;(&D_002EF050)[i*13-13]=b;}}
 
 void func_000615C0(void) { extern int D_00307DF8,D_002EEF80,D_002EEC50,D_002EECA8; extern unsigned char D_002EEFEC,D_002EEFD0; void func_0002DF20(...); void func_000A7BE0(...); func_0002DF20(D_00307DF8); D_002EEF80=0; D_002EEC50=0x4019999a; D_002EECA8=0x404ccccd; D_002EEFEC=0; D_002EEFD0=0; func_000A7BE0(); }
 
