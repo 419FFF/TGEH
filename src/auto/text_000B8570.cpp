@@ -3,6 +3,9 @@
 #include "ghidra.h"
 #include "xmmintrin.h"
 
+struct Vec3_B8570 { float x, y, z; };
+struct __declspec(align(16)) Mat44_B8570 { float m[4][4]; };
+
 #pragma optimize("y", on)
 
 #pragma optimize("y", on)
@@ -103,7 +106,7 @@ void func_000B8570(void)
           func_00103990(D_0031429C, 0);
           base[0x1b22] = 0;
           D_0031429C = 0x1b21;
-          base[0x1b21] = 0;
+          base[D_0031429C] = 0;
           *((float *) (base + 0x1b24)) = 0.0f;
           D_003142EC = 0.0f;
         }
