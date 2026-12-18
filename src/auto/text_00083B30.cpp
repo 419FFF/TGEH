@@ -207,25 +207,46 @@ void func_00084090(int id, unsigned int a, unsigned int b, unsigned int c, unsig
  }
 }
 
-void func_000841F0(int id, char* p) {
- extern int D_002FBBD8[], D_002FBBE8[];
- extern float D_001D2B64;
- int func_0010FB70(int,int,int), func_0011FD20(void), func_0011F920(int);
- int func_001105E0(int,void*,int), func_00110000(int), func_00095B30(int);
- int func_001206B0(void), func_0011F960(int), func_00110420(int,int);
- int ix=id*5, obj=D_002FBBD8[ix];
- if (obj && id!=4 && id!=0x18) {
-   int model=D_002FBBE8[ix];
-   func_0010FB70(obj,model,3); func_0011FD20();
-   int token=func_0011F920(obj);
-   int x=*(int*)(p+0x30), y=*(int*)(p+0x34);
-   *(float*)(p+0x30)=*(float*)(p+0x30)-D_001D2B64;
-   *(float*)(p+0x34)=*(float*)(p+0x34)-D_001D2B64;
-   func_001105E0(obj,p,0); func_00110000(obj);
-   *(int*)(p+0x30)=x; *(int*)(p+0x34)=y;
-   func_00095B30(obj); func_001206B0(); func_0011F960(token);
-   func_00110420(obj,model);
- }
+void func_000841F0(int param_1, int param_2)
+{
+  extern undefined D_002FBBD8;
+  int func_0010FB70(...);
+  extern volatile D_002FBBE8[];
+  int func_0011FD20(...);
+  int func_0011F920(...);
+  extern float D_001D2B64;
+  int func_001105E0(...);
+  int func_00110000(...);
+  int func_00095B30(...);
+  int func_001206B0(...);
+  int func_0011F960(...);
+  int func_00110420(...);
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  int iVar5;
+  
+  iVar5 = param_1 * 0x14;
+  iVar1 = *(int *)(((undefined *)&D_002FBBD8) + iVar5);
+  if (((iVar1 != 0) && (param_1 != 4)) && (param_1 != 0x18)) {
+    func_0010FB70(iVar1,*(undefined4 *)(((undefined *)&D_002FBBE8) + iVar5),3);
+    func_0011FD20();
+    uVar4 = func_0011F920(iVar1);
+    uVar2 = *(undefined4 *)(param_2 + 0x30);
+    uVar3 = *(undefined4 *)(param_2 + 0x34);
+    *(float *)(param_2 + 0x30) = *(float *)(param_2 + 0x30) - D_001D2B64;
+    *(float *)(param_2 + 0x34) = *(float *)(param_2 + 0x34) - D_001D2B64;
+    func_001105E0(iVar1,param_2,0);
+    func_00110000(iVar1);
+    *(undefined4 *)(param_2 + 0x30) = uVar2;
+    *(undefined4 *)(param_2 + 0x34) = uVar3;
+    func_00095B30(iVar1);
+    func_001206B0();
+    func_0011F960(uVar4);
+    func_00110420(iVar1,*(undefined4 *)(((undefined *)&D_002FBBE8) + iVar5));
+  }
+  return;
 }
 
 void func_00084390(void) {
