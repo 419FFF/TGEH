@@ -428,7 +428,7 @@ void func_0011BB00(char* s)
                         if (*(int*)((char*)&D_00326900 + i * 4) == (int)s) {
                             D_003268E8--;
                             while (i < D_003268E8) {
-                                *(int*)((char*)&D_00326900 + i * 4) = *(int*)((char*)&D_00326900 + i * 4 + 4);
+                                *(int*)((char*)&D_00326900 + i * 4) = *(int*)((char*)&D_00326904 + i * 4);
                                 i++;
                             }
                             break;
