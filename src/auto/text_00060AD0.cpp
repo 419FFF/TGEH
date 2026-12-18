@@ -228,15 +228,3 @@ void _func_00061650(int a, int b, int c, int d)
     func_00060ED0();
     func_0005CCC0(6);
 }
-
-void func_000617A0(void) {
- extern int D_00313B60,D_002EF410,D_002EF414,D_002EF418;
- extern float D_002EF40C,D_002EF408;
- int func_00110060(...); float func_00131610(float,float); float func_00131240(float);
- __declspec(align(16)) float v[13];
- func_00110060(D_00313B60,v);
- D_002EF410=*(int *)&v[12]; D_002EF414=*(int *)&v[13]; D_002EF418=*(int *)&v[14];
- D_002EF40C=func_00131610(v[8],v[10]);
- D_002EF408=-func_00131240(v[9]);
-}
-
