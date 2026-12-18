@@ -135,7 +135,7 @@ void func_00070430(void)
   c.x = 0;
   c.y = 0;
   c.z = 0;
-  float f = (D_001D27B0 - D_00329234) * D_002FA2D4 + D_00329234 * D_002FA2E8;
+  float f = (D_001D27B0 - D_00329234) * D_002FA2D4 + D_002FA2E8 * D_00329234;
   if (D_002FA2FC > D_001D27B8) {
     c.w = D_002FA2FC * D_002FA2FC;
     if ((long double)D_001D27B8 != (long double)f)
