@@ -22,7 +22,14 @@ void func_0011CF90(int param_1, int param_2, int param_3, int param_4, int param
 int func_0011D1E0(int);
 extern float D_001D27B8;
 extern float D_001D27B0;
-void func_0011CFC0(int param_1, float param_2) { *(float *)(param_1 + 0xf4) = param_2; if (!(param_2 <= D_001D27B8)) { *(float *)(param_1 + 0xf8) = D_001D27B0 / param_2; return; } *(unsigned int *)(param_1 + 0xf8) = 0; }
+void func_0011CFC0(int param_1, float param_2)
+{
+  *(float *)(param_1 + 0xf4) = param_2;
+  if (param_2 > D_001D27B8)
+    *(float *)(param_1 + 0xf8) = D_001D27B0 / param_2;
+  else
+    *(int *)(param_1 + 0xf8) = 0;
+}
 
 void func_0011D000(char *param_1, undefined4 param_2)
 {
