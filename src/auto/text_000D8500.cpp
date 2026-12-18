@@ -154,6 +154,23 @@ void func_000D87B0(char *param_1)
   return;
 }
 
+void func_000D88D0(int param_1)
+{
+  extern int D_0031E508;
+  extern int D_00307DB4;
+  int func_000D87B0(...);
+  int func_001031C0(...);
+  int func_00103990(...);
+  int base = D_0031E508;
+  char *p;
+  *(char *)(base + 0xda98) = 0;
+  *(int *)(base + 0xda9c) = D_00307DB4;
+  p = (char *)(base + 0xd804);
+  *(int *)(D_0031E508 + 4 + ((((p[0] * 6 + p[1]) * 16 + p[2]) * 12 + p[3]) * 12)) = 0;
+  func_000D87B0(p);
+  func_00103990(func_001031C0(*(int *)(D_0031E508 + 0xefec), param_1), 0);
+}
+
 void _func_000D8960(void)
 {
   extern int D_0031E508;
