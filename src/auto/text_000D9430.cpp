@@ -5,6 +5,24 @@ __declspec(align(16)) struct D9FB0_Mat { float f[16]; };
 struct E570_Ent { int a; int b; float f[6]; };
 static inline void E570_Set(int *e, int a, int b, int c0, int c1, int c2, int c3, int c4, int c5) { e[0] = a; e[2] = c0; e[3] = c1; e[4] = c2; e[5] = c3; e[6] = c4; e[7] = c5; e[1] = b; }
 struct D9FB0_Ent { int d; D9FB0_Obj *obj; float vx, vy, vz; int a, b, c; };
+struct D9430_Ent { int a, b, c, d, e; };
+extern "C" int func_0011BF40(...);
+extern "C" int func_0011BDD0(...);
+extern "C" int func_0010F750(...);
+extern "C" void func_00131990(...);
+extern "C" void func_000688D0(...);
+extern int D_00326110;
+extern char D_001DB1DC, D_001D29C7;
+static __forceinline void D9430_Load(D9430_Ent *e, char *name)
+{
+  func_000688D0();
+  func_00131990(&D_001DB1DC);
+  e->a = func_0011BF40(name, 0);
+  func_00131990(&D_001D29C7);
+  e->b = func_0011BDD0(e->a, 0);
+  e->c = func_0010F750(name, D_00326110, 0xe0);
+  func_000688D0();
+}
 
 void func_000D9430(void) { volatile int x[66]; x[0] = 0; x[1] = 0; }
 
