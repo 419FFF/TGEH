@@ -5,6 +5,21 @@
 
 #pragma optimize("y", on)
 
+static __inline void ClearA_B8570(char *b)
+{
+  b[0x1b22] = 0;
+  b[0x1b21] = 0;
+  *(float *)(b + 0x1b24) = 0.0f;
+}
+static __inline void ClearB_B8570(char *b)
+{
+  b[0x1b21] = 0;
+}
+static __inline int *Slot_B8570(char *b, int i)
+{
+  return (int *)(b + 0x158c + i * 0x3c);
+}
+
 #pragma optimize("y", on)
 void func_000B8570(void)
 {
