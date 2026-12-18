@@ -290,7 +290,7 @@ void func_00108220(int param_1)
   }
 }
 int _func_001074C0(...);
-void _func_00108440(char *p) { extern float _D_00307DB4; char _func_001074C0(int,char *); void _func_00107BF0(...); long double a=*(float *)(p+0x1c), b=_D_00307DB4; if (a < b) { if (_func_001074C0(*(int *)(p+4),p)) _func_00107BF0(p,0); *(float *)(p+0x1c)=(float)((long double)*(float *)(p+0x30)+(long double)_D_00307DB4); } }
+void _func_00108440(char *p) { extern float _D_00307DB4; char _func_001074C0(int,char *); void _func_00107BF0(...); if (*(float *)(p+0x1c) < _D_00307DB4) { if (_func_001074C0(*(int *)(p+4),p)) _func_00107BF0(p,0); *(float *)(p+0x1c)=_D_00307DB4+*(float *)(p+0x30); } }
 
 void _func_00108480(char *p) { char _func_001074C0(int,char *); void _func_00107BF0(...); unsigned char now; now=_func_001074C0(*(int *)(p+4),p); if (!*(unsigned char *)(p+0x18) && now) _func_00107BF0(p,0); *(unsigned char *)(p+0x18)=now; }
 
