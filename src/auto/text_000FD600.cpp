@@ -68,7 +68,6 @@ undefined4 func_000FD900(undefined4 param_1, undefined4 *param_2)
   func_00044C90(*param_2,&local_c);
   return 1;
 }
-#pragma optimize("", on)
 
 char func_000FD940(void) { int func_00044E50(...); func_00044E50(); return 1; }
 
