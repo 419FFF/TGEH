@@ -178,17 +178,19 @@ void func_0009C240(int p)
  *(short *)(*(int *)(p+0x18)+0x2a) -= 1;
 }
 
-void func_0013F2E9(int, int);
-void func_0013F2E9(int,int);
-#pragma optimize("gy", on)
-void func_0009C2E0(int *volatile *a, int **b)
+int func_0013F2E9(const char *, const char *);
+
+struct NamedEntry { int unk0[3]; const char *name; };
+
+static inline int CompareEntryNames(NamedEntry *x, NamedEntry *y)
 {
-    int *y = *b;
-    int *x = *a;
-    int right = y[3];
-    func_0013F2E9(x[3], right);
+    return func_0013F2E9(x->name, y->name);
 }
-#pragma optimize("", on)
+
+int func_0009C2E0(const void *a, const void *b)
+{
+    return CompareEntryNames(*(NamedEntry **)a, *(NamedEntry **)b);
+}
 void func_0009C300(void)
 {
   extern undefined4 D_003104B4;
