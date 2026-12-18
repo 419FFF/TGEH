@@ -14,7 +14,7 @@ void func_0012FCF0(float *, float);
 void func_001105E0(int, float *, int);
 extern float D_001D8FAC;
 
-static __inline int SpawnEffect_B8570(char *name, char *ent)
+static __forceinline int SpawnEffect_B8570(char *name, char *ent)
 {
   int obj;
   float vec[3];
