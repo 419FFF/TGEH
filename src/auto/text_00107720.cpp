@@ -196,7 +196,7 @@ void func_00107DC0(int param_1)
   int iVar4;
   
   uVar3 = 0;
-  if (*(int *)(*(int *)(param_1 + 0x1c) + 0x14) != 0) {
+  if (uVar3 < *(uint *)(*(int *)(param_1 + 0x1c) + 0x14)) {
     iVar4 = 0;
     do {
       psVar2 = (short *)(*(int *)(param_1 + 0x28) + iVar4);
