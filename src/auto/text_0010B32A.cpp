@@ -5,6 +5,10 @@ extern "C" __declspec(dllimport) long __stdcall NtClose(void *);
 void __stdcall _func_0010AAD1(int);
 extern "C" void (__stdcall *_imp__RtlEnterCriticalSection)(void *);
 extern "C" void (__stdcall *_imp__RtlLeaveCriticalSection)(void *);
+extern "C" void *_imp__PsThreadObjectType;
+extern "C" long (__stdcall *_imp__ObReferenceObjectByHandle)(void *, void *, void *);
+extern "C" void (__stdcall *_imp__KeSetBasePriorityThread)(void *, long);
+extern "C" void (__fastcall *_imp__ObfDereferenceObject)(void *);
 
 int __stdcall func_0010B32A(void *name, unsigned size)
 {
