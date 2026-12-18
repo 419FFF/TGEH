@@ -83,8 +83,16 @@ void func_0012F250(int a0, int a1, int a2) {
 
 #pragma optimize("y", off)
 void _func_0012F270(int *param_1,int param_2){int _func_0012F160(int *,int *,int);int local[19];int *p=local;_func_0012F160(p+2,param_1,param_2);param_1[0]=p[2];param_1[1]=p[3];param_1[2]=p[4];param_1[4]=p[6];param_1[5]=p[7];param_1[6]=p[8];param_1[8]=p[10];param_1[9]=p[11];param_1[10]=p[12];}
-void _func_0012F2E0(int *param_1,int param_2){int _func_0010F29B(...);int _func_00011CB0(...);int local1[19],local2[3];_func_0010F29B(local1,param_1,param_2);_func_00011CB0(param_1,local2);}
-
+#pragma optimize("y", on)
+void func_0012F2E0(undefined4 *matrix, undefined4 *rhs)
+{
+  int __stdcall func_0010F29B(int, int, int);
+  void func_00011CB0(undefined4 *, undefined4 *);
+  __declspec(align(16)) undefined4 result[16];
+  func_0010F29B((int)result, (int)matrix, (int)rhs);
+  func_00011CB0(matrix, result);
+}
+#pragma optimize("y", off)
 void func_0012F310(float *param_1, float *param_2)
 {
   float fVar1;
