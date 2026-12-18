@@ -282,7 +282,36 @@ void func_00105F20(int param_1, int param_2, float *param_3)
   param_3[1] = ((float)y + (float)(*(int *)(param_1 + 0x6c) - 1) * D_001D288C) * scale;
 }
 
-void func_00105F80(int param_1) {}
+void func_00105F80(void)
+{
+  extern undefined4 D_0032511C;
+  extern undefined4 D_00325120;
+  int func_00116FB0(...);
+  extern undefined4 D_00325124;
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = 0;
+  if (D_0032511C != 0) {
+    do {
+      iVar1 = *(int *)(D_00325120 + iVar2 * 4);
+      func_00116FB0(*(undefined4 *)(iVar1 + 0xd8));
+      func_00116FB0(*(undefined4 *)(iVar1 + 0xd0));
+      func_00116FB0(*(undefined4 *)(iVar1 + 0xc4));
+      func_00116FB0(*(undefined4 *)(iVar1 + 0xc0));
+      func_00116FB0(*(undefined4 *)(iVar1 + 0xf8));
+      func_00116FB0(iVar1);
+      iVar2 = iVar2 + 1;
+    } while (iVar2 != D_0032511C);
+  }
+  D_0032511C = 0;
+  if (D_00325120 != 0) {
+    func_00116FB0(D_00325120);
+  }
+  D_00325120 = 0;
+  D_00325124 = 0;
+  return;
+}
 
 void func_00106010(undefined4 param_1) {}
 
