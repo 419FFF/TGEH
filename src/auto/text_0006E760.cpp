@@ -67,10 +67,7 @@ void func_0006E8C0(void) { extern float D_002FA010,D_002FA008,D_001D27B8,D_001D2
 
 void func_0006E960(void) { extern float D_002FA010,D_002FA008,D_001D27B8,D_001D288C; extern unsigned char D_002FA00D; void func_0006E680(void); void func_000688D0(void); void func_0006E760(void); if(D_002FA010>D_001D27B8) { func_0006E680(); func_000688D0(); } if(D_002FA008>D_001D288C && D_002FA00D) { func_0006E760(); func_000688D0(); } }
 
-#pragma optimize("t", off)
-#pragma optimize("y", on)
 void func_0006E9B0(void) { extern int D_002FA008,D_002FA010; extern unsigned char D_002FA00C,D_002FA00D; D_002FA008=0xbf800000; D_002FA010=0xbf800000; D_002FA00C=0; D_002FA00D=0; }
-#pragma optimize("", on)
 
 unsigned char _func_0006E9E0(unsigned int *p,unsigned int *out){unsigned int count=p[1]>>2,index=0;unsigned int *words=(unsigned int*)p[0];while(index<count){unsigned int value=*words;if(value!=0xffffffff){unsigned int bit=0;do{if(!(value&(1u<<bit))){*out=index*32+bit;return 1;}bit++;}while(bit<32);}index++;words++;}return 0;}
 
