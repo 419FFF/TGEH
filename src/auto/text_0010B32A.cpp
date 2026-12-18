@@ -142,5 +142,4 @@ extern "C" int __stdcall ObReferenceObjectByHandle(void *,void *,void *);
 extern "C" void __stdcall KeSetBasePriorityThread(void *,int);
 extern "C" void __stdcall ObfDereferenceObject(void *);
 extern "C" void __stdcall RtlRaiseException(void *);
-#pragma optimize("y", off)
 void __stdcall func_0010B908(void *node,int insert) { extern char D_001E6300; extern void *D_001E6320; extern char D_001E631C; extern void __stdcall RtlEnterCriticalSection(void *); extern void __stdcall RtlLeaveCriticalSection(void *); RtlEnterCriticalSection(&D_001E6300); if(insert!=0){void *head=D_001E6320; *(void **)node=&D_001E631C; *((void **)node+1)=head; *(void **)head=node; D_001E6320=node;}else{void *next=*(void **)node;void *prev=*((void **)node+1);*(void **)prev=next;*((void **)next+1)=prev;}RtlLeaveCriticalSection(&D_001E6300); }
