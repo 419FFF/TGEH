@@ -412,7 +412,7 @@ void func_0011BB00(char* s)
     int func_0011B690(...);
     void func_0013AF50(int);
     void func_0013AF70(int);
-    extern int D_003278A8;
+    static int D_003278A8;
     extern volatile unsigned int D_003268E8;
     extern int D_00326900;
     int* o = (int*)func_0011B690(*(int*)(s + 0x1c));
