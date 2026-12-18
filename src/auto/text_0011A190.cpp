@@ -111,7 +111,7 @@ void _func_0011A570(int p) { int _func_0011BAE0(...); int _func_0011B990(...); i
 
 void func_0011A5A0(int p){int func_0011BB00(...);func_0011BB00(*(int*)(p+0xe0));*(unsigned short*)(p+0x20)|=0x4000;}
 
-void _func_0011A5C0(int p, unsigned int a) { int _func_0011BC10(...); _func_0011BC10(*(unsigned int *)(p+0xe0),a); *(volatile unsigned char*)(p+0x21) |= 0x40; }
+void func_0011A5C0(int p, int a){int func_0011BC10(...);func_0011BC10(*(int*)(p+0xe0),a);*(unsigned short*)(p+0x20)|=0x4000;}
 
 void _func_0011A5E0(int p, unsigned int a) { int _func_0011BCA0(...); _func_0011BCA0(*(unsigned int *)(p+0xe0),a); ((FlagByteAt21*)p)->bit6 &= 0; }
 
