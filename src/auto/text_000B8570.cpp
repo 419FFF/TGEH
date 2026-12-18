@@ -5,60 +5,6 @@
 
 #pragma optimize("y", on)
 
-static __inline void ClearA_B8570(char *b)
-{
-  b[0x1b22] = 0;
-  b[0x1b21] = 0;
-  *(float *)(b + 0x1b24) = 0.0f;
-}
-static __inline void ClearB_B8570(char *b)
-{
-  b[0x1b21] = 0;
-}
-static __inline int *Slot_B8570(char *b, int i)
-{
-  return (int *)(b + 0x158c + i * 0x3c);
-}
-extern char D_001D8FD4, D_001D8FA4;
-extern float D_001D8FAC;
-int func_0009C590(char *);
-void func_0012E6D0(float *, char *, char *);
-void func_0012F610(float *, char *);
-void func_0012E590(float *, char *);
-float func_00131230(float);
-float func_00131250(float);
-void func_0012F120(float *);
-void func_0012FCF0(float *, float);
-void func_001105E0(int, float *, int);
-void func_000F9C00(int, char *);
-static __inline void Spawn_B8570(char *ent)
-{
-  int obj;
-  float vec[3];
-  float pos[3];
-  __m128 aligned = _mm_setzero_ps();
-  float mat[16];
-  float ang;
-  obj = func_0009C590(&D_001D8FD4);
-  func_0012E6D0(vec, ent + 0xd0, ent + 0x80);
-  func_0012F610(vec, ent + 0x10);
-  func_0012E590(vec, ent + 0x40);
-  *((int *) (&pos[0])) = *((int *) (&vec[0]));
-  *((int *) (&pos[1])) = *((int *) (&vec[1]));
-  *((int *) (&pos[2])) = *((int *) (&vec[2]));
-  pos[0] += func_00131230(*((float *) (ent + 0x134))) * D_001D8FAC;
-  pos[2] += func_00131250(*((float *) (ent + 0x134))) * D_001D8FAC;
-  func_0012F120(mat);
-  ang = *((float *) (ent + 0x134));
-  ang = (float) (ang + 3.14159274f);
-  func_0012FCF0(mat, ang);
-  *((int *) (&mat[12])) = *((int *) (&pos[0]));
-  *((int *) (&mat[13])) = *((int *) (&pos[1]));
-  *((int *) (&mat[14])) = *((int *) (&pos[2]));
-  func_001105E0(*((int *) (obj + 0x2c)), mat, 0);
-  func_000F9C00(obj, &D_001D8FA4);
-}
-
 #pragma optimize("y", on)
 void func_000B8570(void)
 {
