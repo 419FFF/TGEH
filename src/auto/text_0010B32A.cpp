@@ -3,6 +3,8 @@
 #include "ghidra.h"
 extern "C" __declspec(dllimport) long __stdcall NtClose(void *);
 void __stdcall _func_0010AAD1(int);
+extern "C" void (__stdcall *_imp__RtlEnterCriticalSection)(void *);
+extern "C" void (__stdcall *_imp__RtlLeaveCriticalSection)(void *);
 
 int __stdcall func_0010B32A(void *name, unsigned size)
 {
