@@ -354,6 +354,18 @@ void func_000AEBC0(int p)
     --*(int *)(p + 0x2c);
 }
 
+extern "C" char *strcpy(char *, const char *);
+extern "C" char *strcat(char *, const char *);
+#pragma intrinsic(strcpy, strcat)
+void func_000AEC50(int p, char **args)
+{
+    int func_0011BF40(...);
+    int *e = (int *)(*(int *)(p + 0x30) + *(int *)(p + 0x2c) * 0x14);
+    char buf[64];
+    strcpy(buf, args[0]);
+    strcat(buf, ".lvl");
+    e[0] = func_0011BF40(buf, 0);
+}
 void func_000AECB0(int *state, undefined4 *args)
 {
     int func_001053E0(...);
