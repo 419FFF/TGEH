@@ -37,21 +37,19 @@ void func_000FA6A0(undefined4 param_1)
   func_00116FB0(param_1);
 }
 
-void _func_000FA700(undefined4 param_1, undefined4 param_2)
+void _func_000FA700(char *name)
 {
   int func_0013F2E9(...);
-  
-  if (D_00324B68 == 0) {
-    return;
-  }
-  
-  for( ; ; ) {
-    if (D_00324B68 == 0) {
-      break;
+  int *node;
+  int item;
+
+  node = (int *)D_00324B68;
+  while (node != 0) {
+    item = node[2];
+    node = (int *)node[0];
+    if (func_0013F2E9(**(char ***)(item + 0x10), name) == 0) {
+      *(int *)(item + 0x18) = *(unsigned short *)(*(int *)(item + 0x10) + 6) + 1;
     }
-    
-    func_0013F2E9(*(void **)(param_1 + 8), param_2);
-    param_1 = *(undefined4 *)(param_1 + 8);
   }
 }
 
