@@ -100,11 +100,10 @@ void _func_0004EBF0(int p){ int *o=(int*)_func_00116A90(0x254,1,1); *(int**)(p+0
 #pragma optimize("y", on)
 void _func_0004ECA0(int a, int b)
 {
-    int value = *(int *)(b + 0x58);
-    *(volatile int *)&b = 1;
-    if (!value)
-        *(volatile int *)&b = 0;
-    _func_00045BC0(a, b);
+    if (*(int *)(b + 0x58))
+        _func_00045BC0(a, 1);
+    else
+        _func_00045BC0(a, 0);
 }
 #pragma optimize("", on)
 void _func_0004ECC0(int a,int b){unsigned short id=*(unsigned short*)(**(int**)(*(int*)(a+0x84)+0x10)+0x18);_func_000A2310(a+0x64);int*v=*(int**)(b+0x48);float f=id==*(unsigned short*)v?*(float*)(v+8):*(float*)(*(int*)(b+0x50)+8);float s=*(float*)(*(int*)(b+0x68)+0x600);if(s<_D_001D505C)s=_D_001D505C;_func_000A23B0(a+0x64,s*f);}
