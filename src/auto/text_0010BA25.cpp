@@ -274,7 +274,7 @@ unsigned int __stdcall func_0010BF49(const char *name, unsigned int access, unsi
   func_0010AAA3((((disp == 2) && (iosb[1] == 3)) || new_var) ? (0xb7) : (0));
   return handle;
 }
-void __stdcall func_0010C0D4(int a,int b){extern unsigned char __imp__XboxHDKey[];extern void __stdcall XcHMAC(void*,unsigned int,void*,unsigned int,unsigned int,unsigned int,int);XcHMAC(__imp__XboxHDKey,0x10,&a,4,0,0,b);}
+void __stdcall func_0010C0D4(int a,int b){extern void __stdcall XcHMAC(void*,unsigned int,void*,unsigned int,unsigned int,unsigned int,int);XcHMAC(XboxHDKey,0x10,&a,4,0,0,b);}
 
 #pragma optimize("sy", off)
 #pragma optimize("gs", on)
