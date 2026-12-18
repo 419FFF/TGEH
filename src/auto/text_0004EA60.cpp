@@ -106,7 +106,19 @@ void _func_0004ECA0(int a, int b)
         _func_00045BC0(a, 0);
 }
 #pragma optimize("", on)
-void _func_0004ECC0(int a,int b){unsigned short id=*(unsigned short*)(**(int**)(*(int*)(a+0x84)+0x10)+0x18);_func_000A2310(a+0x64);int*v=*(int**)(b+0x48);float f=id==*(unsigned short*)v?*(float*)(v+8):*(float*)(*(int*)(b+0x50)+8);float s=*(float*)(*(int*)(b+0x68)+0x600);if(s<_D_001D505C)s=_D_001D505C;_func_000A23B0(a+0x64,s*f);}
+void _func_0004ECC0(int a, int b)
+{
+    float _func_000A2310(int);
+    void _func_000A23B0(int, float);
+    int id = *(unsigned short *)(**(int **)(*(int *)(a + 0x84) + 0x10) + 0x18);
+    _func_000A2310(a + 0x64);
+    int *v = *(int **)(b + 0x48);
+    float f = (id == *v) ? *(float *)(v + 2) : *(float *)(*(int *)(b + 0x50) + 8);
+    float s = *(float *)(*(int *)(b + 0x68) + 0x600);
+    if (s < _D_001D505C)
+        s = _D_001D505C;
+    _func_000A23B0(a + 0x64, s * f);
+}
 
 #pragma optimize("p", off)
 void func_0004ED30(int actor,int state,char active) {
