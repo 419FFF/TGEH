@@ -39,6 +39,37 @@ static __forceinline void PlaceAtEntity_B8570(int obj, char *ent)
   func_001105E0(*(int *)(obj + 0x2c), mat, 0);
 }
 
+static __forceinline void FinishSlot_B8570(char *base, int *slot)
+{
+  extern float D_003142EC;
+  extern char D_003142E8;
+  extern char D_001D8FD4;
+  extern char D_001D8FB8;
+  extern char D_001D8F58;
+  extern int D_0031429C;
+  int func_0009C590(char *);
+  void func_000F9C00(int, char *);
+  void func_0001B520(int, int, int);
+  void func_000B7160(void);
+  void func_00103990(int, int);
+  int obj;
+  slot[-10] = 1;
+  slot[-5] = 1;
+  slot[0] = 1;
+  obj = func_0009C590(&D_001D8FB8);
+  func_000F9C00(obj, &D_001D8F58);
+  obj = func_0009C590(&D_001D8FD4);
+  func_000F9C00(obj, &D_001D8F58);
+  D_003142E8 = 0;
+  func_0001B520(slot[-1], 0xff, 1);
+  func_000B7160();
+  func_00103990(D_0031429C, 0);
+  base[0x1b22] = 0;
+  base[0x1b21] = 0;
+  *(float *)(base + 0x1b24) = 0.0f;
+  D_003142EC = 0.0f;
+}
+
 #pragma optimize("y", on)
 void func_000B8570(void)
 {
