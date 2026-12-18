@@ -92,10 +92,13 @@ void func_0007CE20(char *param_1)
   int func_0011E3D0(char *);
   int func_000E8390(void);
   int func_0011CFC0(char *, int);
+  int n;
   func_0011E3D0(param_1);
-  func_000E8390();
-  func_0011CFC0(param_1 + 0x54,0);
-  return;
+  n = func_000E8390();
+  if (n != -1 && n > 0 && n <= 2)
+    func_0011CFC0(param_1 + 0x54, 0);
+  else
+    func_0011CFC0(param_1 + 0x54, 0);
 }
 #pragma optimize("", on)
 void func_0007CE50(void) {
