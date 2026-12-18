@@ -49,7 +49,30 @@ void func_000CBAB0(void) {
 }
 #pragma optimize("", on)
 #pragma optimize("y", on)
-float func_000CBE10(int param_1,float param_2,int param_3) { int func_0012E8C0(...),func_0012ED20(...); extern float D_001D27B8; int best=0;int i=0;float max=-1.0f;float x=param_2;if(param_3){do{float v=(float)func_0012E8C0(param_1,x);if(max<v){max=v;best=i;}i++;x+=12.0f;}while(i!=param_3);}float dir=1.0f;if(max<=D_001D27B8)dir=-1.0f;func_0012ED20(param_1,(int)param_2+best*12,dir);return (float)best;}
+int func_000CBE10(int obj, char *arr, int count)
+{
+  float func_0012E8C0(int, char *);
+  void func_0012ED20(int, char *, float);
+  extern float D_001D27B8;
+  int best;
+  float bestv;
+  float max;
+  float v;
+  int i;
+  max = -1.0f;
+  for (i = 0; i != count; i++)
+  {
+    v = func_0012E8C0(obj, arr + i * 12);
+    if (v > max)
+    {
+      max = v;
+      best = i;
+      bestv = v;
+    }
+  }
+  func_0012ED20(obj, arr + best * 12, bestv > D_001D27B8 ? 1.0f : -1.0f);
+  return best;
+}
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
