@@ -3,6 +3,14 @@
 #include "ghidra.h"
 #include "string.h"
 
+static inline unsigned int *NewState_56D50(int p)
+{
+    int func_00116A90(...);
+    unsigned int *q = (unsigned int *)func_00116A90(0x254, 1, 1);
+    *(unsigned int **)(p + 0x110) = q;
+    return q;
+}
+
 void _func_00056D50(int self, int *msg)
 {
     int _func_00110060(...), _func_0012F7A0(...);
