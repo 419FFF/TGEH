@@ -34,25 +34,21 @@ void func_000BC190(void)
   int func_001313C0(float);
   int func_000AFD10(...);
   int func_00120E50(...), func_00120EA0(...), func_00121990(...), func_000A2E40(...);
-  int iVar1, uVar2;
-  char local_100[256];
+  int level;
+  char buf[256];
   if (D_00314B2C != 0 && D_00313B54 == 8 && D_003080AC != 2) {
     func_000A2560(0x3f99999a);
-    iVar1 = func_001313C0((float)((double)D_00314338 * D_001D29E0));
-    iVar1 = iVar1 + 1;
-    if (7 < iVar1) {
-      iVar1 = 7;
-    }
-    uVar2 = func_000AFD10(&D_001D93F4, iVar1, 7);
-    func_0013E469(local_100, &D_001D93E8, uVar2);
+    level = func_001313C0((float)((double)D_00314338 * D_001D29E0)) + 1;
+    if (level > 7)
+      level = 7;
+    func_0013E469(buf, &D_001D93E8, func_000AFD10(&D_001D93F4), level, 7);
     func_00120E50(0x41c00000, 0x42700000);
     func_00120EA0(0, 1, 0, 0);
-    func_00121990(local_100);
-    uVar2 = func_000AFD10(&D_001D93E0, D_00314B34);
-    func_0013E469(local_100, &D_001D93D8, uVar2);
+    func_00121990(buf);
+    func_0013E469(buf, &D_001D93D8, func_000AFD10(&D_001D93E0), D_00314B34);
     func_00120E50(0x441a0000, 0x42700000);
     func_00120EA0(2, 1, 0, 0);
-    func_00121990(local_100);
+    func_00121990(buf);
     func_00120EA0(1, 1, 0, 0);
     func_00120E50(0x44020000, 0x43660000);
     func_00121990(&D_001D93D4, D_00314348);
