@@ -1,5 +1,6 @@
 /* 33 functions from 0x001464F0 to 0x001473F4, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
 struct LD80 { unsigned int lo; unsigned int hi; unsigned short se; };
 struct STRFLT_ { short decpt; char sign; char len; char mant[24]; };
 struct S6_ { char c[6]; };
@@ -140,7 +141,26 @@ zero2:
 #pragma optimize("", on)
 unsigned int _func_00146767(unsigned int n) { int *e; if(n<_D_0037C2E0){e=(int*)((char*)_D_0037C300[n>>5]+(n&31)*40);if((((unsigned char*)e)[4]&1)&&*e!=-1){*e|=-1;return 0;}}*(unsigned int*)func_001460D6()=9;*(unsigned int*)func_001460DF()&=0;return -1;}
 
-unsigned int _func_001467B0(unsigned int n) { unsigned int *e; if(n<_D_0037C2E0){e=(unsigned int*)((char*)_D_0037C300[n>>5]+(n&31)*40);if(((unsigned char*)e)[4]&1)return *e;}*(unsigned int*)func_001460D6()=9;*(unsigned int*)func_001460DF()&=0;return -1;}
+undefined4 func_001467B0(uint param_1)
+{
+  extern undefined4 D_0037C2E0;
+  extern undefined D_0037C300;
+  extern int func_001460D6(...);
+  extern int func_001460DF(...);
+  undefined4 *puVar1;
+  
+  if ((param_1 < D_0037C2E0) &&
+     (puVar1 = (undefined4 *)
+               (*(int *)(((undefined *)&D_0037C300) + ((int)param_1 >> 5) * 4) + (param_1 & 0x1f) * 0x28),
+     (*(byte *)(puVar1 + 1) & 1) != 0)) {
+    return *puVar1;
+  }
+  puVar1 = (undefined4 *)func_001460D6();
+  *puVar1 = 9;
+  puVar1 = (undefined4 *)func_001460DF();
+  *puVar1 = 0;
+  return 0xffffffff;
+}
 
 void _func_001467F1(unsigned int n) { int f(...); int e; f(8); f(8); f(8); }
 
@@ -199,8 +219,9 @@ int _func_00146980(unsigned int *stream)
 }
 #pragma optimize("", on)
 extern void __imp__RtlLeaveCriticalSection(void*);
+#pragma optimize("sy", on)
 void _func_001469C9(void) { func_001414C5(0); }
-
+#pragma optimize("", on)
 void _func_001469D1(unsigned int n) {
     extern int _D_001E2720;
     int func_0013EEE4(...), func_001467B0(...), func_0010BEA9(...), func_0010AA7B(...);
@@ -233,15 +254,17 @@ void _func_001469D1(unsigned int n) {
     func_0013EF1F();
 }
 
+void func_00146A6F(void)
+{
+  int func_00146891(int);
+  func_00146891(0);
+}
+
 #pragma optimize("sy", on)
 int _func_00146A77(void) {
-    extern int func_001460D6(...);
     extern int func_0013EF1F(...);
-    int *p = (int *)func_001460D6();
-    *p = 9;
-    int r = -1;
-    func_0013EF1F();
-    return r;
+    *(int *)func_001460D6() = 9;
+    return (func_0013EF1F(), -1);
 }
 #pragma optimize("", on)
 void func_00146A8B(unsigned short *px, const unsigned short *py)
@@ -562,6 +585,14 @@ int _func_00147022(int fh, char *buf, unsigned int cnt)
     *(int *)func_001460DF() = 0;
     return -1;
 }
+
+void func_001470A9(void)
+{
+  int func_00146891(...);
+  func_00146891();
+  return;
+}
+
 #pragma optimize("", on)
 
 #pragma optimize("", on)
@@ -573,6 +604,22 @@ int _func_001470B1(void) { *(int*)_func_001460D6()=9; *(int*)_func_001460DF() &=
 int func_001470CD(unsigned int id){int _func_001467B0(...);int _func_0010B7F8(...);int _func_0010AA7B(...);int _func_00146767(...);int _func_001460E8(...);extern unsigned int _D_0037C300[];int a=0,b=0,found=0,r;unsigned int i;unsigned char *ptr;r=_func_001467B0(id);if(r==-1)goto skip;if(id==1)goto skip;if(id==2){a=_func_001467B0(2);b=_func_001467B0(1);if(a==b)goto skip;}a=_func_001467B0(id);if(_func_0010B7F8(a)==0){found=_func_0010AA7B();}skip:_func_00146767(id);i=id;ptr=(unsigned char*)_D_0037C300[i>>5];ptr+=(i&31)*40+4;*ptr=0;if(found){_func_001460E8(found);return -1;}return 0;}
 
 void func_0014714E(unsigned int value){int _func_0013EEE4(...);int _func_001467F1(...);int _func_001470CD(...);int _func_001460D6(...);int _func_001471C5(...);extern int _D_001E2740;_func_0013EEE4(&_D_001E2740,12);if(value>=_D_0037C2E0)return;unsigned int off=(value&31)*40;unsigned char *base=(unsigned char*)_D_0037C300[value>>5];if((base[off+4]&1)==0)return;_func_001467F1(value);*(int*)_func_001460D6()=9;if(base[off+4]&1){_func_001470CD(value);}else *(int*)_func_001460D6()=9;_func_001471C5();}
+
+void func_001471C5(void)
+{
+  int func_00146891(...);
+  func_00146891();
+}
+
+#pragma optimize("s", on)
+int func_001471CD()
+{
+    void func_0013EF1F();
+    *(int *)func_001460D6() = 9;
+    *(int *)func_001460DF() = 0;
+    return (func_0013EF1F(), -1);
+}
+#pragma optimize("", on)
 
 void func_001471E9(unsigned int *p){int _func_001436BF(...);if((p[3]&0x83)&&(p[3]&8)){_func_001436BF(p[2]);*(unsigned short*)(p+3)&=0xfbf7;*p=0;p[2]=0;p[1]=0;}}
 #pragma optimize("", on)
