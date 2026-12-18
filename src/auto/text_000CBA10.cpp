@@ -84,6 +84,7 @@ int func_000CBEB0(void) {
  }return 0;
 }
 #pragma optimize("", on)
+#pragma optimize("y", on)
 void func_000CC130(void)
 {
   extern undefined D_00318D20;
@@ -103,6 +104,7 @@ void func_000CC130(void)
   } while ((int)puVar1 < 0x4160);
   return;
 }
+#pragma optimize("", on)
 
 void _func_000CC190(void)
 {
