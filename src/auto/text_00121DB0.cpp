@@ -2,6 +2,9 @@
 #include "common.h"
 #include "ghidra.h"
 
+extern "C" char *strcpy(char *, const char *);
+#pragma intrinsic(strcpy)
+
 struct V3_ { float x; int y, z; };
 
 unsigned short func_00121DB0(short*out,float bias,float scale,int *v){extern float D_001E7D70,D_001E7D74,D_001E7D78,D_001DF668,D_001DF664;extern int func_001313C0(...);float x=*(float*)((char*)v+0x30),y=*(float*)((char*)v+0x34),z=*(float*)((char*)v+0x38);unsigned i=0;do{long double q=(long double)x**(float*)((char*)&D_001E7D78+i)+(long double)y**(float*)((char*)&D_001E7D74+i)+(long double)z**(float*)((char*)&D_001E7D70+i);q=(q-bias)*scale;if(q>D_001DF668)return 0;if(q<D_001DF664)q=-32767.0;out[i/12]=(short)func_001313C0((float)q);i+=12;}while(i<0x138);return 1;}
