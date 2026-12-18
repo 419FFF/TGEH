@@ -56,7 +56,26 @@ void func_00109670(undefined4 param_1, undefined4 param_2)
 }
 
 #pragma optimize("y", on)
-void _func_001096B0(unsigned int a, unsigned int b) { int func_0013F2E9(...); extern int D_001D4D38; extern unsigned int D_003252BC,D_003252B8,D_003252B4,D_001E3A48,D_00307DB4; if(func_0013F2E9(a,&D_001D4D38)) return; D_003252BC=0; D_003252B8=0xbf800000; D_003252B4=b; D_001E3A48=D_00307DB4; }
+void func_001096B0(undefined4 param_1, undefined4 param_2)
+{
+  int func_0013F2E9(...);
+  extern undefined D_001D4D38;
+  extern int D_003252BC;
+  extern undefined4 D_003252B8;
+  extern undefined4 D_003252B4;
+  extern undefined4 D_001E3A48;
+  extern undefined4 D_00307DB4;
+  int iVar1;
+  
+  iVar1 = func_0013F2E9(param_1,((undefined *)&D_001D4D38));
+  if (iVar1 == 0) {
+    D_003252BC = 0;
+  }
+  D_003252B8 = 0xbf800000;
+  D_003252B4 = param_2;
+  D_001E3A48 = D_00307DB4;
+  return;
+}
 #pragma optimize("", on)
 
 unsigned int _func_001096F0(void) { extern double D_003252C4,D_001D27B8,D_001D27B0; if(D_003252C4==D_001D27B8)return 0; if(D_003252C4==D_001D27B0)return 2; return 1; }
