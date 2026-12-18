@@ -38,7 +38,7 @@ void func_000BC190(void)
   char buf[256];
   if (D_00314B2C != 0 && D_00313B54 == 8 && D_003080AC != 2) {
     func_000A2560(0x3f99999a);
-    level = func_001313C0((float)((double)D_00314338 * D_001D29E0)) + 1;
+    level = func_001313C0((float)((double)D_001D29E0 * D_00314338)) + 1;
     if (level > 7)
       level = 7;
     func_0013E469(buf, &D_001D93E8, func_000AFD10(&D_001D93F4), level, 7);
