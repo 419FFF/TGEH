@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 
 extern "C" __declspec(dllimport) void __cdecl HalInitiateShutdown(void);
+extern "C" __declspec(dllimport) unsigned char XboxHDKey[];
 extern "C" int (__stdcall *__imp__NtQueryDirectoryFile)(void *, void *, void *, void *, void *, void *, unsigned int, int, void *, int);
 extern "C" void (__stdcall *__imp__RtlInitAnsiString)(void *, const char *);
 extern "C" int (__stdcall *__imp__NtOpenFile)(void *, unsigned int, void *, void *, unsigned int, unsigned int);
