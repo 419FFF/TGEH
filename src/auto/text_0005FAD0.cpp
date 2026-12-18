@@ -286,20 +286,19 @@ char func_000604D0(int p1, int p2)
     return 1;
 }
 
-#pragma optimize("y", off)
-void func_000606C0(unsigned int *param_1)
+#pragma optimize("y", on)
+void func_000606C0(float *out)
 {
-    unsigned char local_50[48];
-    unsigned int local_20;
-    float local_1c;
-    unsigned int local_18;
-    func_00110060(*(unsigned int *)(D_002EED64+0x2c),local_50);
-    *param_1=local_20;
-    local_1c=local_1c+D_001D5420;
-    param_1[2]=local_18;
-    param_1[1]=*(unsigned int *)&local_1c;
+    __declspec(align(16)) float m[16];
+    double x, y;
+    func_00110060(*(unsigned int *)(D_002EED64 + 0x2c), m);
+    x = m[12];
+    y = m[13];
+    out[0] = x;
+    out[1] = y + D_001D5420;
+    ((int *)out)[2] = ((int *)m)[14];
 }
-
+#pragma optimize("y", off)
 unsigned int func_00060700(void)
 {
     unsigned int local_60;
