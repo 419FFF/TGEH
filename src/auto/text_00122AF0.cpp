@@ -9,20 +9,21 @@ struct Slots_122AF0 { char unk0[0x14]; unsigned int count; Slot_122AF0 *slots; }
 
 float func_00122AF0(float a, float b)
 {
+    extern float D_001D27B8, D_001D27B0, D_001D2D4C;
     float x;
-    if (a > 0.0f) {
-        x = (a - b) / (1.0f - b);
-        if (x < 0.0f)
-            return 0.0f;
+    if (a > D_001D27B8) {
+        x = (a - b) / (D_001D27B0 - b);
+        if (x < D_001D27B8)
+            return D_001D27B8;
     } else {
-        x = (a + b) / (1.0f - b);
-        if (x > 0.0f)
-            return 0.0f;
+        x = (a + b) / (D_001D27B0 - b);
+        if (x > D_001D27B8)
+            return D_001D27B8;
     }
-    if (x < -1.0f)
-        return -1.0f;
-    if (x > 1.0f)
-        return 1.0f;
+    if (x < D_001D2D4C)
+        return D_001D2D4C;
+    if (x > D_001D27B0)
+        return D_001D27B0;
     return x;
 }
 
