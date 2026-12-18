@@ -63,7 +63,7 @@ int __stdcall func_0010B32A(void *name, unsigned size)
 
 void func_0010B64E(void){extern int D_002E8B78;extern int *D_001E35D4,*D_001E35E8,*D_001E35B0,*D_001E35D0;if(D_002E8B78)((void(__cdecl*)(void))D_002E8B78)();int*p=D_001E35D4,*e=D_001E35E8;while(p<e){int f=*p;if(f&&f!=-1)((void(__cdecl*)(void))f)();p++;}p=D_001E35B0;e=D_001E35D0;while(p<e){int f=*p;if(f&&f!=-1)((void(__cdecl*)(void))f)();p++;}}
 
-void func_0010B6A6(void){extern int *D_001E35A0,*D_001E35AC;int*p=D_001E35A0,*end=D_001E35AC;while(p<end){int f=*p;if(f&&f!=-1)((void(__cdecl*)(void))f)();p++;}}
+void func_0010B6A6(void){extern void (*D_001E35A0[])(void);extern void (*D_001E35AC[])(void);void (**p)(void);for(p=D_001E35A0;p<D_001E35AC;p++){if(*p&&*p!=(void(*)(void))-1)(**p)();}}
 
 unsigned long long func_0010EC54(unsigned short, unsigned int);
 void func_0010B6CF(void){extern int D_0037C080,D_0037C084;unsigned int base=*(unsigned int*)0x8001003c-0x7fff0000;unsigned short a=*(unsigned short*)(base+6),b=*(unsigned short*)(base+0x14);int*p=(int*)(base+b+a*0x28-0x10);if(*p==0x54494e49){unsigned int v=p[3]+0x80010000;unsigned int desc=((v>>28)<<16)|0xc09b00;unsigned long long x=func_0010EC54((unsigned short)(v>>12),desc);D_0037C080=(int)x;D_0037C084=(int)(x>>32);}}
