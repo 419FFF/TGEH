@@ -5,6 +5,8 @@
 
 struct Part { int a[3]; int b[3]; float life; int next; };
 
+struct Bits94C00 { unsigned int v : 32; };
+
 struct Buf { int unk0; float *a; float *unk8; float *b; float *unk10; float *c; float *unk18; float *d; float *unk20; float *e; };
 
 void _func_00094380(Buf **out, int obj)
