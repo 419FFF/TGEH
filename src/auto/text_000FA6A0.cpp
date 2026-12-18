@@ -456,15 +456,14 @@ unsigned char func_000FB1A0(int unused, float **msg)
   return 1;
 }
 
-void func_000FB1D0(undefined4 param_1, int param_2)
+unsigned char func_000FB1D0(int unused, float **msg)
 {
-  extern undefined4 D_001D27B8;
-  if (D_001D27B8 < **(float **)(param_2 + 0xc)) {
-    *(undefined1 *)(*(int *)(param_2 + 4) + 0x60) = 1;
-    return;
-  }
-  *(undefined1 *)(*(int *)(param_2 + 4) + 0x60) = 0;
-  return;
+  extern float D_001D27B8;
+  if (*msg[3] > D_001D27B8)
+    *((unsigned char *)msg[1] + 0x60) = 1;
+  else
+    *((unsigned char *)msg[1] + 0x60) = 0;
+  return 1;
 }
 
 unsigned char _func_000FB200(undefined4 a, undefined4 *p) { int func_0001CC10(...); func_0001CC10(*p); return (unsigned char)1; }
