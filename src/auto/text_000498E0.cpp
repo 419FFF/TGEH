@@ -163,7 +163,15 @@ void func_00049DD0(undefined4*a,undefined4*b,undefined4 c){int func_0012E6D0(...
 
 longdouble func_00049E40(int a,undefined4 b){int func_0012E6D0(...);int func_00131210(...);extern float D_001D27B8,D_001D27B0;float q[3];func_0012E6D0(q,b,a);float x=func_00131210(*(float*)(a+12)),y=func_00131210(*(float*)(a+20));float r=(x<=y)?q[1]/(*(float*)(a+32)* *(float*)(a+20)):q[0]/(*(float*)(a+32)* *(float*)(a+12));if(r<D_001D27B8)r=D_001D27B8;if(r>D_001D27B0)r=D_001D27B0;return r;}
 
-void func_00049ED0(int a,float*b,int c,float d){int func_0012ED20(...);int func_0012E590(...);extern float D_001E461C,D_001D27B0;func_0012ED20(c,a+12,*b**(float*)(a+32));func_0012E590(c,a);*b=*b+d*(D_001E461C/ *(float*)(a+32));if(*b>D_001D27B0)*b=1.0f;}
+void func_00049ED0(int a,float *b,int c,float d)
+{
+  int func_0012ED20(int,int,float); int func_0012E590(int,int);
+  extern float D_001E461C; extern float D_001D27B0;
+  func_0012ED20(c,a+0xc,*b**(float *)(a+0x20));
+  func_0012E590(c,a);
+  *b=(D_001E461C/ *(float *)(a+0x20))*d+*b;
+  if(*b>D_001D27B0) *b=1.0f;
+}
 
 void func_00049F30(int a,float *b,int c,float d){int func_0012ED20(...);int func_0012E590(...);extern float D_001E461C,D_001D27B8;func_0012ED20(c,a+0xc,*b**(float *)(a+0x20));func_0012E590(c,a);float x=*b-(D_001E461C/ *(float *)(a+0x20))*d;*b=x;if(!(x>=D_001D27B8))*b=0.0f;}
 
