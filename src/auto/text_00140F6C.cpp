@@ -212,15 +212,15 @@ int __cdecl _func_0014167E(int c, int mask)
     return _D_002E8ED8[c] & mask;
   return 0;
 }
-#pragma optimize("", on)
-int __cdecl _func_0014169F(int p) {
- extern int _D_002E8EE0; extern unsigned char *_D_002E8ED8; extern int __cdecl _func_0014167E(int,int);
+#pragma optimize("sy", on)
+int __cdecl func_0014169F(int p) {
+ extern int D_002E8EE0; extern unsigned char *D_002E8ED8; extern int __cdecl func_0014167E(int,int);
  int flag;
- if(_D_002E8EE0>1) { flag=_func_0014167E(p,1); }
- else { flag=(int)_D_002E8ED8[p*2]&1; }
+ if(D_002E8EE0>1) { flag=func_0014167E(p,1); }
+ else { flag=(int)D_002E8ED8[p*2]&1; }
  return flag ? p+32:p;
 }
-
+#pragma optimize("", on)
 int __cdecl _func_001416D0(const unsigned char *a,const unsigned char *b,int n) {
  unsigned char x=0,y=0;
  if(n!=0) {
