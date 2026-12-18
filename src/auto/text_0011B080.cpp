@@ -120,6 +120,18 @@ void func_0011B080(int capacity)
     ++D_003268D0;
 }
 
+int _func_0011B580(char *name)
+{
+ int _func_0011B4F0(...); extern int *_D_003268DC;
+ int *head=_D_003268DC;
+ while(head) {
+   int item=head[2];
+   if(_func_0011B4F0(item+0xc,name)==0) return item;
+   head=(int *)*head;
+ }
+ return 0;
+}
+
 extern "C" char *strcpy(char *, const char *);
 #pragma intrinsic(strcpy)
 void func_0011B5C0(char *name, int a, int b)
