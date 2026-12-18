@@ -143,6 +143,8 @@ int __stdcall func_0010B84E(void *handle, int priority)
 }
 #pragma optimize("", on)
 
+extern "C" void (__stdcall *_imp__RtlRaiseException)(void *);
+#pragma optimize("s", on)
 #pragma optimize("y", off)
 void __stdcall func_0010B8A0(void *param_1,unsigned param_2,unsigned param_3,unsigned *param_4) { extern void *__imp__RtlRaiseException; unsigned record[20]; record[0]=(unsigned)param_1; record[1]=param_2&1; record[2]=0; record[3]=0; record[4]=(unsigned)func_0010B8A0; if(param_4==0)record[5]=0;else{if(param_3>15)param_3=15;record[5]=param_3; if(param_3) { unsigned i; for(i=0;i<param_3;i++)record[6+i]=param_4[i]; }} ((void (__stdcall *)(void *))__imp__RtlRaiseException)(record); }
 #pragma optimize("", on)
