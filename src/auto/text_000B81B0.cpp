@@ -1,6 +1,5 @@
 /* 12 functions from 0x000B75C0 to 0x000B8569, found by Ghidra. */
 #include "common.h"
-#include "ghidra.h"
 #include "xmmintrin.h"
 #include "string.h"
 
@@ -11,62 +10,17 @@ extern float D_001D27B8, D_001D2868, D_001D286C, D_001D8F48;
 extern int D_00314240,D_003142E0,D_0031405C;
 extern float D_001D29F4,D_00314058,D_001D27B0,D_001D2808;
 extern int D_00314170;
-void func_0012E6D0(float *, char *, char *);
-void func_0012F610(float *, char *);
-void func_0012E590(float *, char *);
-static __inline void WorldPos_B81B0(float *v, char *e)
-{
-  func_0012E6D0(v, e + 0xd0, e + 0x80);
-  func_0012F610(v, e + 0x10);
-  func_0012E590(v, e + 0x40);
-}
-void func_0012F120(float *);
-void func_0012FCF0(float *, float);
-static __inline void Facing_B81B0(float *m, char *e)
-{
-  func_0012F120(m);
-  func_0012FCF0(m, *(float *)(e + 0x134) + 3.14159274f);
-}
-struct Ent_B81B0 { char pad0[0x10]; char m10[0x30]; char m40[0x40]; char m80[0x50]; char mD0[0x64]; float angle; char rest[0x28]; };
 static __inline void Tick_B81B0(float *p, float d)
 {
   if ((*p = *p - d) < D_001D27B8)
     *p = 0.0f;
 }
-static __inline int FEq_B81B0(float a, float b)
-{
-  return (double)a == (double)b;
-}
-struct Slot_B81B0 {
-  int unk0;
-  int pad4[3];
-  int unk10;
-  int unk14;
-  float value;
-  int pad1C[3];
-  int unk28;
-  int pad2C[4];
-};
-extern int func_0009C590(...);
-extern void func_0011F8D0(...);
-extern void func_0009D280(...);
-extern void func_000B7C50(...);
-extern void func_00110330(...);
-extern void func_00103990(...);
-extern void func_00110060(...);
-extern void func_000400C0(...);
-extern void func_001105E0(...);
-extern int D_00314240;
-extern int D_003142E0;
-extern int D_0031405C;
+extern int func_0009C590(char *);
+extern void func_00110330(int, int);
+extern void func_00103990(int, int);
+extern void func_000400C0(int);
+extern void func_001105E0(int, float *, int);
 #pragma optimize("y", on)
-
-#pragma optimize("", off)
-
-#pragma optimize("", on)
-
-#pragma optimize("y", on)
-static inline int FloatEq_B81B0(float a, float b) { return a == b; }
 
 void func_000B81B0(void)
 {
