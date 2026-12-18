@@ -271,23 +271,13 @@ char* _func_0011C430(unsigned n, int** src, int arg)
   return obj;
 }
 
-void func_0011C540(int param_1)
+void func_0011C540(int p)
 {
-  int func_00116FB0(...);
-  int iVar1;
-  uint uVar2;
-  
-  uVar2 = 0;
-  if (*(int *)(param_1 + 0xe0) != 0) {
-    iVar1 = 0;
-    do {
-      func_00116FB0(*(undefined4 *)(iVar1 + 0x14 + *(int *)(param_1 + 0xe4)));
-      uVar2 = uVar2 + 1;
-      iVar1 = iVar1 + 0x18;
-    } while (uVar2 < *(uint *)(param_1 + 0xe0));
-  }
-  func_00116FB0();
-  return;
+  int func_00116FB0(int);
+  unsigned int i;
+  for (i = 0; i < *(unsigned int *)(p + 0xe0); ++i)
+    func_00116FB0(*(int *)(*(int *)(p + 0xe4) + i * 0x18 + 0x14));
+  func_00116FB0(*(int *)(p + 0xe4));
 }
 
 void func_0011C590(unsigned int x) { extern unsigned int D_003280B8; extern unsigned int D_003280CC[256], D_003280D0[256], D_003278B0[]; unsigned int i=D_003280B8; if(i>x){for(;;){unsigned int *p=(unsigned int*)((char*)D_003278B0+i*16);p[2]=p[-2];p[3]=p[-1];p[4]=p[0];p[5]=p[1];D_003280D0[i]=D_003280CC[i];i--;if(i<=x)break;}}D_003280B8=i+1;}
@@ -566,47 +556,25 @@ void func_0011CE20(int param_1, float param_2)
 
 void func_0011CE30(int p, float a, float b) { double x = *(volatile float *)&a; *(float *)(p + 0xc) = (float)x; *(float *)(p + 0x10) = (float)((double)b - (double)a); }
 
-void _func_0011CE50(int param_1, float param_2, float param_3, float param_4, float param_5)
+void _func_0011CE50(int p, float a, float b, float c, float d)
 {
-  // Assuming D_001D27B8 is available globally.
-  float fGlobal = 1.0f; // Placeholder for the global read value
-
-  uint uVar2 = *(uint *)(param_1 + 0x14);
-  
-  // Store parameters (assuming param_1 points to a structure)
-  *(float *)(param_1 + 0x18) = param_2;
-  *(float *)(param_1 + 0x1c) = param_3;
-  *(float *)(param_1 + 0x24) = param_5;
-  *(float *)(param_1 + 0x20) = param_4;
-
-  uVar2 = *(uint *)(param_1 + 0x14); // Re-read original value
-  
-  // Check 1: fcomp st, dword ptr [_D_001D27B8] vs param_2 (float) -> Bit 1 set if fGlobal < param_2
-  if (fGlobal < param_2) {
-    uVar2 |= 1;
-  }
-  
-  // Check 2: fcomp st, dword ptr [_D_001D27B8] vs param_3 (float) -> Bit 2 set if fGlobal < param_3
-  if (fGlobal < param_3) {
-    uVar2 |= 2;
-  }
-  
-  // Check 3: fcomp st, dword ptr [_D_001D27B8] vs param_4 (float) -> Bit 4 set if fGlobal < param_4
-  if (fGlobal < param_4) {
-    uVar2 |= 4;
-  }
-  
-  // Check 4: fcomp st, dword ptr [_D_001D27B8] vs param_5 (float) -> Bit 8 set if fGlobal < param_5
-  if (fGlobal < param_5) {
-    uVar2 |= 8;
-  }
-  
-  // Check 5: complex condition involving all parameters.
-  if (((param_2 != fGlobal) || (param_3 != fGlobal)) || 
-      ((param_4 != fGlobal) && (param_5 != fGlobal))) {
-    uVar2 |= 0x10;
-  }
-
-  *(uint *)(param_1 + 0x14) = uVar2;
+    extern float D_001D27B8;
+    double x = a;
+    *(float *)(p + 0x18) = (float)x;
+    *(int *)(p + 0x1c) = *(int *)&b;
+    *(int *)(p + 0x20) = *(int *)&c;
+    *(int *)(p + 0x24) = *(int *)&d;
+    *(unsigned int *)(p + 0x14) &= ~0x1f;
+    if ((double)a > (double)D_001D27B8)
+        *(unsigned int *)(p + 0x14) |= 1;
+    if ((double)b > (double)D_001D27B8)
+        *(unsigned int *)(p + 0x14) |= 2;
+    if ((double)c > (double)D_001D27B8)
+        *(unsigned int *)(p + 0x14) |= 4;
+    if ((double)d > (double)D_001D27B8)
+        *(unsigned int *)(p + 0x14) |= 8;
+    if ((double)D_001D27B8 != (double)a || (double)D_001D27B8 != (double)b ||
+        (double)D_001D27B8 != (double)c || (double)D_001D27B8 != (double)d)
+        *(unsigned int *)(p + 0x14) |= 0x10;
 }
 
