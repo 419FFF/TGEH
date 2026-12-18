@@ -239,7 +239,54 @@ void func_000CC300(int param_1)
 }
 
 #pragma optimize("y", on)
-void func_000CC440(void) { extern int D_00318D44,D_00318DF8,D_00318D14,D_00318DC8; int *reset=&D_00318D44;do{*reset=-1;reset+=5;}while(reset!=(int*)&D_00318DF8);int i=0;int *base=&D_00318D14;do{if(base[11]==0){int left=i%3-1;if(left>=0){base[7]=i;base[8]=0xc1200000;base[9]=0;base[10]=0;}int right=i%3+1;if(right<=2){base[17]=i;base[18]=0x41200000;base[19]=0;base[20]=0;}int up=i-3;if(up>=0){base[-3]=i;base[-2]=0;base[-1]=0xc1200000;base[0]=0;}int down=i+3;if(down<=8){base[27]=i;base[28]=0;base[29]=0x41200000;base[30]=0;}}base+=5;i++;}while(base!=(int*)&D_00318DC8);}
+void func_000CC440(void)
+{
+  struct Cell { int occupied; int from; float dir[3]; };
+  extern int D_00318D14;
+  int i;
+  int col;
+  for (i = 0; i != 9; i++)
+  {
+    ((struct Cell *)((char *)&D_00318D14 + 0x2c))[i].from = -1;
+  }
+  for (i = 0; i != 9; i++)
+  {
+    struct Cell *cells = (struct Cell *)((char *)&D_00318D14 + 0x2c);
+    if (cells[i].occupied == 0)
+    {
+      col = i % 3;
+      if (col - 1 >= 0)
+      {
+        cells[i - 1].from = i;
+        cells[i - 1].dir[0] = -10.0f;
+        cells[i - 1].dir[1] = 0.0f;
+        cells[i - 1].dir[2] = 0.0f;
+      }
+      if (col + 1 <= 2)
+      {
+        cells[i + 1].from = i;
+        cells[i + 1].dir[0] = 10.0f;
+        cells[i + 1].dir[1] = 0.0f;
+        cells[i + 1].dir[2] = 0.0f;
+      }
+      if (i - 3 >= 0)
+      {
+        float *d = cells[i - 3].dir;
+        cells[i - 3].from = i;
+        d[0] = 0.0f;
+        d[1] = -10.0f;
+        d[2] = 0.0f;
+      }
+      if (i + 3 <= 8)
+      {
+        cells[i + 3].from = i;
+        cells[i + 3].dir[0] = 0.0f;
+        cells[i + 3].dir[1] = 10.0f;
+        cells[i + 3].dir[2] = 0.0f;
+      }
+    }
+  }
+}
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
