@@ -311,7 +311,15 @@ int _func_000A22D0(int);
 extern unsigned int D_001D2E34, D_001D2E38;
 extern unsigned short D_001D2E30;
 extern float D_001D27B8, D_001D290C;
-void _func_00045D00(int a, unsigned int *b) { int *out=(int *)a; int x; x=out[2]; out[0x3f]=b[0]; out[0x40]=b[1]; out[0x41]=b[2]; _func_00106410(x,(int)b,(int)(out+0x42)); }
+void func_00045D00(int param_1, float *param_2)
+{
+  int func_00106410(...);
+  float *d = (float *)(param_1 + 0xfc);
+  d[0] = param_2[0];
+  d[1] = param_2[1];
+  d[2] = param_2[2];
+  func_00106410(*(int *)(param_1 + 8), param_2, param_1 + 0x108);
+}
 
 void _func_00045D40(int a, int b, int *c, int *d, float f0, float f1, int v, float *state, int flag){extern float _D_001D27B8;int _func_0012EA60(...),_func_00058890(...);int x[7];if(!flag){x[0]=c[0];x[1]=c[2];x[2]=d[0];x[3]=d[2];if(state[1]!=_D_001D27B8){state[1]=0;_func_0012EA60(state);}x[5]=*(int*)state;x[6]=((int*)state)[2];x[4]=v;_func_00058890(a,x);*(char*)(a+0x78)=1;}*(int*)(a+0x7c)=0;*(int*)(a+0x84)=*(int*)&f0;*(int*)(a+0x80)=v;*(float*)(a+0x88)=f1/f0;}
 
