@@ -146,7 +146,22 @@ unsigned char _func_001222C0(int param_1, int param_2, int param_3, int param_4)
     return local_1a9;
 }
 
-void _func_00122470(void) { extern void _func_0012EB70(void*,void*); extern void _func_0012EE00(void*,void*); }
+void __fastcall _func_00122470(char *dst, char *src)
+{
+  float func_0012EB70(void *, void *);
+  void func_0012EE00(void *, void *, void *);
+  *(int *)(dst + 0xc) = 0;
+  *(int *)(dst + 0x1c) = 0;
+  *(int *)(dst + 0x2c) = 0;
+  *(int *)(dst + 0x30) = *(int *)(src + 0x30);
+  *(int *)(dst + 0x34) = *(int *)(src + 0x34);
+  *(int *)(dst + 0x38) = *(int *)(src + 0x38);
+  *(int *)(dst + 0x3c) = *(int *)(src + 0x3c);
+  func_0012EB70(dst + 0x20, src + 0x20);
+  func_0012EE00(dst + 0x10, dst + 0x20, src);
+  func_0012EB70(dst + 0x10, dst + 0x10);
+  func_0012EE00(dst, dst + 0x10, dst + 0x20);
+}
 
 unsigned char func_001224D0(int p0,int p1,int p2,int p3) {
  void __fastcall func_00068D10(int,void *); void __fastcall func_00122470(int,void *);
@@ -220,44 +235,37 @@ if (D_0032F900 > 0) *(int*)((char*)D_0032F76C[D_0032F900]+0x4c) -= eax;
 
 int *func_00122830(void)
 {
-    extern int D_0032F904, D_0032F768, D_0032F900;
+    extern int D_0032F904, D_0032F768;
+    extern unsigned int D_0032F900;
     extern int *D_0032F76C[];
     extern int *D_0032F75C;
-    extern float D_001D27B8, D_001D290C, D_001DF108, D_001D27B0, D_001D55B4, D_001D29E0;
+    extern float D_001D27B8, D_001D29E0, D_001D27B0;
     int func_0013B380(...);
     int *p;
     int t;
-    float sum, f, g;
+    float sum, f;
     if (D_0032F904 == 0) return 0;
     t = func_0013B380(D_0032F904);
-    D_0032F768 = D_0032F768 + 1;
-    if (D_0032F768 == 1 && D_0032F900 != 0) {
+    if (++D_0032F768 == 1 && D_0032F900 > 0) {
         D_0032F76C[D_0032F900][0x4c / 4] += t;
     }
     sum = D_001D27B8;
     for (p = D_0032F75C; p != 0; p = (int *)*p) {
         int o = p[2];
-        int c = *(int *)(o + 0x4c);
-        f = (float)c;
-        f = f * D_001DF108;
-        *(unsigned int *)(o + 0x4c) = (unsigned int)(c * 3) >> 2;
-        *(float *)(o + 0x50) = f;
-        sum = sum + *(float *)(o + 0x50);
+        *(float *)(o + 0x50) = (float)*(unsigned int *)(o + 0x4c) * 0.00001f;
+        *(unsigned int *)(o + 0x4c) = (*(unsigned int *)(o + 0x4c) * 3) >> 2;
+        sum += *(float *)(o + 0x50);
     }
-    if (D_0032F75C != 0) {
-        g = D_001D27B0 / sum;
-        for (p = D_0032F75C; p != 0; p = (int *)*p) {
-            int o = p[2];
-            f = g * *(float *)(o + 0x50);
-            *(float *)(o + 0x54) = f;
-            *(float *)(o + 0x5c) = (*(float *)(o + 0x5c) * D_001D55B4 + f) * D_001D29E0;
-            if (*(float *)(o + 0x58) < f) *(float *)(o + 0x58) = f;
-        }
+    for (p = D_0032F75C; p != 0; p = (int *)*p) {
+        int o = p[2];
+        f = 1.0f / sum * *(float *)(o + 0x50);
+        *(float *)(o + 0x54) = f;
+        *(float *)(o + 0x5c) = (*(float *)(o + 0x5c) * 9.0f + f) * D_001D29E0;
+        if (f > *(float *)(o + 0x58)) *(float *)(o + 0x58) = f;
     }
     if (D_0032F904 != 0) {
         t = func_0013B380(D_0032F904);
-        D_0032F768 = D_0032F768 - 1;
-        if (D_0032F768 == 0 && D_0032F900 != 0) {
+        if (--D_0032F768 == 0 && D_0032F900 > 0) {
             D_0032F76C[D_0032F900][0x4c / 4] -= t;
         }
     }
