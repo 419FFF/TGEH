@@ -135,7 +135,7 @@ void _func_0011A600(undefined4 param_1)
 }
 #pragma optimize("", on)
 
-void func_0011A6A0(char on) { extern unsigned char D_003268C4; extern float D_0032923C; extern float D_003268CC; extern float D_003268C8; if(on) { if(D_003268C4==0) { D_003268CC=D_0032923C; D_003268C4=1; D_003268C8=0; return; } } else if(D_003268C4==1) { D_003268C8=D_0032923C-D_003268CC; D_003268C4=0; D_003268CC=0; } }
+void func_0011A6A0(char on) { extern unsigned char D_003268C4; extern float D_0032923C; extern float D_003268CC; extern float D_003268C8; if(on) { if(D_003268C4==0) { int t=*(int*)&D_0032923C; D_003268C4=1; *(int*)&D_003268CC=t; D_003268C8=0; return; } } else if(D_003268C4==1) { D_003268C8=D_0032923C-D_003268CC; D_003268C4=0; D_003268CC=0; } }
 
 void _func_0011A700(float *p,int q){extern char D_003268C4;extern float D_003268CC,D_0032923C,D_003268C8;extern void _func_0012F120(void*);extern int _func_001313C0(float);extern void _func_0013BB50(...);long double f;float v[12],x,y;int a,b;if(D_003268C4)f=D_003268CC;else f=(long double)D_0032923C-D_003268C8;_func_0012F120(v);x=(float)(f*p[0]);y=(float)(f*p[1]);a=_func_001313C0(x);x-=(float)a;b=_func_001313C0(y);y-=(float)b;v[0]=x;v[1]=y;_func_0013BB50(q,v);}
 
