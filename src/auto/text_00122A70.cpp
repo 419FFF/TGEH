@@ -58,8 +58,10 @@ void func_00122D30(int *param_1)
     unsigned int i;
     if (param_1 != 0) {
         for (i = 0; i < (unsigned int)param_1[5]; ++i) {
-            func_0013D070((int)param_1, (int)i);
-            *(int *)((char *)param_1[6] + i * 0x14 + 8) = 0;
+            if (i < (unsigned int)param_1[5]) {
+                func_0013D070((int)param_1, (int)i);
+                *(int *)((char *)param_1[6] + i * 0x14 + 8) = 0;
+            }
         }
     }
 }
