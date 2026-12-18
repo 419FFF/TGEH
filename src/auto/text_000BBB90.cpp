@@ -3,10 +3,7 @@
 #include <xmmintrin.h>
 
 struct Plr { int d[0x7c]; };
-struct BC360Params {
- int kind; int color[3]; int flags[2]; int scale; int tail[2];
- BC360Params() { volatile BC360Params *p=this; p->kind=0; p->color[0]=0; p->color[1]=0; p->color[2]=0; p->flags[0]=0; p->flags[1]=0; p->scale=0; p->tail[0]=0; p->tail[1]=0; }
-};
+struct BC360Params { int kind; float color[3]; int flags0; float flags1; float scale; float tail[2]; };
 extern int* D_00314414;
 extern int D_001D9210;
 extern int D_003251A8;
