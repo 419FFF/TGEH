@@ -70,7 +70,13 @@ static float D_003250A8[1];
   *(unsigned int *)((char *)&D_003250AC + offset) = param_4;
 }
 
-void _func_00105510(undefined4 param_1) {}
+void _func_00105510(undefined4 param_1) {
+    extern int D_003250E4;
+    extern float *D_003250F8;
+    extern byte D_0032509C[1];
+    
+    D_003250E4 = D_003250E4 - 1;
+}
 
 void func_00105990(void)
 {
@@ -315,7 +321,27 @@ undefined4 func_001060A0(undefined4 param_1)
   return 0;
 }
 
-void func_001060F0(undefined4 param_1) {}
+void func_001060F0(void)
+{
+  extern undefined4 D_00307D08;
+  extern undefined4 D_00313B38;
+  extern undefined4 D_0032512C;
+  extern undefined4 D_00313AC0;
+  extern undefined4 D_0032511C;
+  if (((*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313B38 * 0x18) != 0) &&
+      (D_0032512C != 0)) && (D_0032512C != -1)) {
+    D_0032512C = D_0032512C + -1;
+  }
+  if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313AC0 * 0x18) != 0) {
+    if (D_0032512C != -1) {
+      D_0032512C = D_0032512C + 1;
+    }
+    if (D_0032512C == D_0032511C) {
+      D_0032512C = D_0032511C + -1;
+    }
+  }
+  return;
+}
 
 void _func_00106210(void *thisPtr, void *param_2, void *param_3)
 {
