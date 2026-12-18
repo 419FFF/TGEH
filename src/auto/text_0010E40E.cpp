@@ -5,6 +5,9 @@
 extern "C" __declspec(dllimport) void __cdecl HalInitiateShutdown(void);
 extern "C" __declspec(dllimport) unsigned char XboxHDKey[];
 extern "C" unsigned char (__stdcall *__imp__KeSetTimer)(void *timer, __int64 dueTime, void *dpc);
+extern "C" void (__stdcall *__imp__KeInitializeDpc)(void *dpc, void *routine, void *context);
+extern "C" void (__stdcall *__imp__KeInitializeTimerEx)(void *timer, int type);
+extern "C" unsigned char *__imp__XboxHardwareInfo;
 extern "C" int (__stdcall *__imp__NtQueryDirectoryFile)(void *, void *, void *, void *, void *, void *, unsigned int, int, void *, int);
 extern "C" void (__stdcall *__imp__RtlInitAnsiString)(void *, const char *);
 extern "C" int (__stdcall *__imp__NtOpenFile)(void *, unsigned int, void *, void *, unsigned int, unsigned int);
