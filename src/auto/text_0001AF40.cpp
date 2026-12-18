@@ -253,12 +253,12 @@ void func_0001B400(int param_1)
   return;
 }
 
-void func_0001B4F0(int p)
+void func_0001B4F0(int p, int flag)
 {
-    int func_000A22F0(int);
-    unsigned int n = *(unsigned short *)(p + 0x110);
-    if (--n == 0) {
-        func_000A22F0(*(int *)(p + 0x114) + (*(int *)(p + 0x118) << 6) + 0x34);
+    int func_000A22F0(int, int);
+    switch (*(unsigned short *)(p + 0x110)) {
+    case 1:
+        func_000A22F0(*(int *)(p + 0x114) + (*(int *)(p + 0x118) << 6) + 0x34, flag);
     }
 }
 
