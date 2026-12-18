@@ -581,7 +581,7 @@ unsigned int *func_00117160(int bytes, unsigned int align, unsigned int nodes)
  }
  return h;
 }
-void func_00117340(int p){extern int D_00326880; extern int D_00326790[]; void func_00116FB0(int); void func_00136B20(void); D_00326790[*(int*)(p+0xe8)]=0; if(p!=D_00326880){func_00116FB0(p);return;} func_00136B20();}
+void func_00117340(int p){extern int D_00326880; extern int D_00326790[]; void func_00116FB0(int); void func_00136B20(int); D_00326790[*(int*)(p+0xe8)]=0; if(p!=D_00326880){func_00116FB0(p);return;} func_00136B20(p);}
 
 void _func_00117370(int p)
 {
