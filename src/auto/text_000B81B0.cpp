@@ -10,11 +10,12 @@ extern float D_001D27B8, D_001D2868, D_001D286C, D_001D8F48;
 extern int D_00314240,D_003142E0,D_0031405C;
 extern float D_001D29F4,D_00314058,D_001D27B0,D_001D2808;
 extern int D_00314170;
-static __forceinline bool TimerEqual_B81B0(float a, float b)
+#pragma optimize("p", on)
+static __forceinline bool TimerEqual_B81B0(double a, double b)
 {
   return a == b;
 }
-#pragma optimize("", on)
+#pragma optimize("p", off)
 #pragma optimize("y", on)
 static __inline void Tick_B81B0(float *p, float d)
 {
