@@ -365,7 +365,14 @@ void func_0013AAC0(int p, char arg) { int state=*(int *)(p+0x14); if(state==2 &&
 
 void func_0013AB30(int p) { if (*(int *)(p+0x14)) { func_0013AF50(D_00334C98); func_0013A470(p); func_0011C3E0(p); func_0011C3B0((int)&D_00334C8C,p,p); int x=D_00334C98; *(char *)(p+0x1e)=0; *(int *)(p+0x14)=0; func_0013AF70(x); } }
 
-void _func_0013AB80(int p,undefined4 *q){int *d=(int*)p;d[14]=q[0];d[15]=q[1];d[16]=q[2];d[4]=d[4]|2;}
+void _func_0013AB80(Snd3D *s, SndVec *v)
+{
+  SndVec *d = &s->velocity;
+  d->x = v->x;
+  d->y = v->y;
+  d->z = v->z;
+  s->dirty |= 2;
+}
 
 void _func_0013ABA0(int p,undefined4 *q){int *d=(int*)p;d[10]=q[0];d[11]=q[1];d[12]=q[2];d[4]=d[4]|1;}
 
