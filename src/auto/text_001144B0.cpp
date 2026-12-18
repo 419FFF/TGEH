@@ -69,7 +69,7 @@ void func_00115170(int a,int b,int c){int func_0013E4F0(...);int func_0011BDD0(i
 
 void func_001153F0(int p){int func_0011BB00(...);func_0011BB00(*(int*)(p+0x1c));*(unsigned short*)(p+2)|=1;}
 
-void func_00115410(int p,int q){int func_0011BCA0(...);char *x=(char*)p;func_0011BCA0(*(int*)(p+0x1c),q);x[2]&=(char)0xfe;}
+void func_00115410(int p,int q){int func_0011BCA0(...);func_0011BCA0(*(int*)(p+0x1c),q);*(unsigned short*)(p+2)&=~1;}
 
 unsigned char func_00115430(int p){int func_0011BDD0(...);int x=func_0011BDD0(*(int*)(p+0x1c),0);if(x){(*(short*)(*(int*)(p+0x1c)+0x2a))--;return 1;}return 0;}
 
