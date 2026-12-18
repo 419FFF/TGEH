@@ -165,8 +165,13 @@ void func_000832B0(void)
   return;
 }
 
-int func_000832D0(const char *s) { extern const char D_001D6838[]; unsigned int i=0; while (i != 7 && s[i] == D_001D6838[i]) i++; return (int)(i != 7) - 1; }
-
+extern "C" int memcmp(const void *, const void *, unsigned int);
+extern "C" int strcmp(const char *, const char *);
+#pragma intrinsic(strcmp)
+int func_000832D0(const char *s)
+{
+  return (strcmp(s, "gun_gb") == 0) - 1;
+}
 void func_000832F0(int *p, undefined4 q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CF90(...); float func_00131760(...); float func_0012EA60(...); extern float D_001D27B0,D_001D2B60,D_001D31C8,D_001D28C0,D_001D2C00,D_001D29D8,D_001D29E0,D_001D37AC; unsigned int i; *p=func_0011CD40(0x32,0x32,4,4,1);
 for(i=0;i<600;){
 *(float *)(*(int *)(*p+4)+i)=func_00131760()*2-D_001D27B0;
