@@ -1,17 +1,12 @@
 /* 3 functions from 0x000C1E50 to 0x000C2DA0, found by Ghidra. */
 #include "common.h"
 
-int func_000C2BF0(void)
+bool func_000C2BF0(void)
 {
  int func_0009C590(...);
  extern int D_001D9AAC;
  int *p = (int *)(func_0009C590(&D_001D9AAC) + 0x110);
- int *q = (int *)*p;
- int value = *q;
- int result;
- if (value == 0xf) result = 1;
- else result = 0;
- return result;
+ return *(int *)*p == 0xf;
 }
 
 void func_000C2C20(void)
