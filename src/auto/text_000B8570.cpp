@@ -39,6 +39,25 @@ static __forceinline void PlaceAtEntity_B8570(int obj, char *ent)
   func_001105E0(*(int *)(obj + 0x2c), mat, 0);
 }
 
+static __forceinline void ResetFlags_B8570(char *base)
+{
+  base[0x1b22] = 0;
+  base[0x1b21] = 0;
+  *(float *)(base + 0x1b24) = 0.0f;
+}
+
+static __forceinline void LockSlot_B8570(int *slot)
+{
+  slot[-10] = 1;
+  slot[-5] = 1;
+  slot[0] = 1;
+}
+
+static __forceinline char *CurEnt_B8570(char *base)
+{
+  return base + *(int *)(base + 0x27b0) * 0x160 + 0x10;
+}
+
 #pragma optimize("y", on)
 void func_000B8570(void)
 {
