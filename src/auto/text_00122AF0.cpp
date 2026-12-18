@@ -22,7 +22,7 @@ int func_00122B80(undefined4 param_1, undefined4 param_2)
   return iVar1;
 }
 
-void func_00122BB0(int p,unsigned int i,int a,float b){extern float D_0032923C;int func_0013D030(...);if(i<*(unsigned int*)(p+20)){func_0013D030(p,i,a);int o=i*20;*(float*)(*(int*)(p+24)+o+8)=*(float*)&a;*(float*)(*(int*)(p+24)+o+12)=b;*(char*)(*(int*)(p+24)+o+4)=0;*(float*)(*(int*)(p+24)+o+16)=D_0032923C;}}
+void func_00122BB0(Slots_122AF0 *p,unsigned int i,int a,float b){extern float D_0032923C;int func_0013D030(...);if(i<p->count){func_0013D030(p,i,a);p->slots[i].unk8=*(float*)&a;p->slots[i].unkC=b;p->slots[i].unk4=0;p->slots[i].unk10=D_0032923C;}}
 
 void func_00122C10(int param_1,float param_2,float param_3){ extern float D_0032923C; int func_0013D030(...); unsigned int i; int off; for(i=0,off=0;i<*(unsigned int *)(param_1+0x14);++i,off+=0x14){func_0013D030(param_1,i,*(int *)&param_2);*(float *)(*(int *)(param_1+0x18)+off+8)=param_2;*(float *)(*(int *)(param_1+0x18)+off+0xc)=param_3;*(char *)(*(int *)(param_1+0x18)+off+4)=0;*(float *)(*(int *)(param_1+0x18)+off+0x10)=D_0032923C;}}
 
