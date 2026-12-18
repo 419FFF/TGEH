@@ -350,9 +350,6 @@
   "src/auto/text_00100A60.cpp": [
     "/Ob1"
   ],
-  "src/auto/text_00106340.cpp": [
-    "/Op"
-  ],
   "src/auto/text_00106B00.cpp": [
     "/GS"
   ],
