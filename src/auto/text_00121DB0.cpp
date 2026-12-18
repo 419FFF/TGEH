@@ -189,7 +189,18 @@ char func_001226C0(void) {
     return D_0032F754;
 }
 
-int _func_001226D0(void) { extern int _D_0032F75C; extern char _D_001DF66C; int func_00116A90(int,int,int); int func_0011C3B0(...); int i,p; char c; i=func_00116A90(0x60,1,1); func_0011C3B0(&_D_0032F75C,i,i); p=(int)&_D_001DF66C; do { c=*(char*)p; *(char*)(i+0xc+(p-(int)&_D_001DF66C))=c; ++p; } while(c); *(int*)(i+0x4c)=0; return i; }
+int _func_001226D0(const char *name)
+{
+  extern int D_0032F75C;
+  int func_00116A90(int, int, int);
+  int func_0011C3B0(...);
+  int i;
+  i = func_00116A90(0x60, 1, 1);
+  func_0011C3B0(&D_0032F75C, i, i);
+  strcpy((char *)(i + 0xc), name);
+  *(int *)(i + 0x4c) = 0;
+  return i;
+}
 
 void _func_00122710(int key) { extern unsigned int D_0032F900; extern int D_0032F770[],D_0032F774[]; extern void _func_0013EB10(int*,int*,unsigned); extern void _func_0011C3E0(int); extern void _func_00116FB0(int); unsigned i; for(i=0;i<D_0032F900;i++)if(D_0032F770[i]==key){_func_0013EB10(&D_0032F770[i],&D_0032F774[i],D_0032F900-i);i--;D_0032F900--;} _func_0011C3E0(key);_func_00116FB0(key);}
 
