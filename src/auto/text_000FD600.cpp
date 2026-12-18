@@ -261,7 +261,12 @@ char func_000FDE10(void) {
     return 1;
 }
 
-unsigned char _func_000FDE20(void*u,int*a){int __ftol2(void);int _func_000B6510(...);volatile float value=*(float*)a[1];int v=__ftol2();_func_000B6510(0xf,v);return 1;}
+unsigned char _func_000FDE20(void *u, float **args)
+{
+    int _func_000B6510(int, unsigned int);
+    _func_000B6510(0xf, (unsigned int)*args[1]);
+    return 1;
+}
 
 unsigned char _func_000FDE40(void){extern char D_001DD1B8;int _func_0009C590(...);int _func_00044C90(...);int _func_000B6510(...);int local[3]={0,0,0x42c80000};int v=_func_0009C590(&D_001DD1B8);_func_00044C90(v,local);_func_000B6510(8,0);return 1;}
 
