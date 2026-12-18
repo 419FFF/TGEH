@@ -9,6 +9,7 @@ struct DsDesc { int size; int flags; int bytes; void *wfx; void *mix; int mixIn;
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 struct Wfx { unsigned short tag, ch; unsigned int rate, avg; unsigned short align, bits, cb; };
 struct SndVec { float x, y, z; };
+struct Snd3D { char pad0[0x10]; unsigned int dirty; char pad14[0x14]; SndVec position; float pad34; SndVec velocity; float pad44; SndVec orientation; };
 extern int _D_001E8878;
 int _func_00139F00(...);
 int _func_00126180(...);
