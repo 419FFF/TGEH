@@ -3,9 +3,6 @@
 #include "ghidra.h"
 #include "xmmintrin.h"
 
-struct Vec3_B8570 { float x, y, z; };
-struct __declspec(align(16)) Mat44_B8570 { float m[4][4]; };
-
 #pragma optimize("y", on)
 
 #pragma optimize("y", on)
