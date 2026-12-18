@@ -3,20 +3,6 @@
 #include "ghidra.h"
 #include "xmmintrin.h"
 
-static inline void ClearHunt_B8570(char *s)
-{
-  s[0x1b22] = 0;
-  s[0x1b21] = 0;
-  *((float *) (s + 0x1b24)) = 0.0f;
-}
-
-static inline void ClearHunt2_B8570(char *s, int v)
-{
-  s[0x1b22] = v;
-  s[0x1b21] = v;
-  *((int *) (s + 0x1b24)) = v;
-}
-
 #pragma optimize("y", on)
 
 #pragma optimize("y", on)
