@@ -173,7 +173,19 @@ void func_00061600(void) {
     D_002EEF80 = 0;
 }
 
-unsigned char func_00061610(void){extern int D_002EEC00,D_002EECA0,D_002EEF80;extern float D_002EF004,D_002EF000,D_00307DB4;if(D_002EEC00==6)return 0;if(D_002EECA0!=6)return 0;if((unsigned)D_002EEF80<=1 && D_002EF004+D_002EF000 < D_00307DB4)return 1;return 0;}
+unsigned char func_00061610(void)
+{
+  extern int D_002EEC00, D_002EECA0, D_002EEF80;
+  extern float D_002EF004, D_002EF000, D_00307DB4;
+
+  if (D_002EEC00 == 6 || D_002EECA0 == 6) {
+    if ((unsigned)D_002EEF80 > 1)
+      return 1;
+    if ( D_002EF000 + D_002EF004 >= D_00307DB4)
+      return 1;
+  }
+  return 0;
+}
 
 void _func_00061650(int a, int b, int c, int d)
 {
