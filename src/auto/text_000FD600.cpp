@@ -55,8 +55,6 @@ unsigned char _func_000FD8C0(unsigned int a, unsigned int *p) { int _func_0002A2
 
 unsigned char _func_000FD8E0(unsigned int a, unsigned int *p) { int _func_00021410(unsigned int); _func_00021410(*p); return 1; }
 
-#pragma optimize("t", off)
-#pragma optimize("y", on)
 undefined4 func_000FD900(undefined4 param_1, undefined4 *param_2)
 {
   int func_00044C90(...);
