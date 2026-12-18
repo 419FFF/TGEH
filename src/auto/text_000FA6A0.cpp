@@ -540,7 +540,7 @@ unsigned char _func_000FB450(int a, int *p)
     void func_0009D3E0(int);
     void func_0009D280(int);
     if (*p) {
-        if (*(float *)p[3] < D_001D27B8)
+        if (*(float *)p[3] == D_001D27B8)
             func_0009D3E0(*p);
         else
             func_0009D280(*p);
