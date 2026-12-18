@@ -482,6 +482,20 @@ unsigned char func_000FB220(undefined4 param_1, undefined4 *param_2)
   return 1;
 }
 
+unsigned char func_000FB260(undefined4 param_1, undefined4 *param_2)
+{
+  unsigned char func_00063C20(...);
+  int func_00061600(...);
+  int func_00061650(...);
+
+  if (func_00063C20(param_1)) {
+    func_00061600();
+    return 1;
+  }
+  func_00061650(param_2[1], *param_2, param_2[2], *(undefined4 *)param_2[5], 1);
+  return 1;
+}
+
 unsigned char func_000FB2A0(void)
 {
   extern undefined4 D_002EEC00;
