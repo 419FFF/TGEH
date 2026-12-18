@@ -146,7 +146,28 @@ int __stdcall func_0010B84E(void *handle, int priority)
 extern "C" void (__stdcall *_imp__RtlRaiseException)(void *);
 #pragma optimize("s", on)
 #pragma optimize("y", off)
-void __stdcall func_0010B8A0(void *param_1,unsigned param_2,unsigned param_3,unsigned *param_4) { extern void *__imp__RtlRaiseException; unsigned record[20]; record[0]=(unsigned)param_1; record[1]=param_2&1; record[2]=0; record[3]=0; record[4]=(unsigned)func_0010B8A0; if(param_4==0)record[5]=0;else{if(param_3>15)param_3=15;record[5]=param_3; if(param_3) { unsigned i; for(i=0;i<param_3;i++)record[6+i]=param_4[i]; }} ((void (__stdcall *)(void *))__imp__RtlRaiseException)(record); }
+void __stdcall func_0010B8A0(unsigned code, unsigned flags, unsigned count, unsigned *args)
+{
+  unsigned record[20];
+  unsigned *src;
+  unsigned *dst;
+  record[0] = code;
+  record[1] = flags & 1;
+  record[2] = 0;
+  record[3] = (unsigned)func_0010B8A0;
+  if (args != 0) {
+    if (count > 15)
+      count = 15;
+    record[4] = count;
+    src = args;
+    dst = &record[5];
+    while (count--)
+      *dst++ = *src++;
+  } else {
+    record[4] = 0;
+  }
+  _imp__RtlRaiseException(record);
+}
 #pragma optimize("", on)
 undefined4 __stdcall func_0010B8F6(undefined4 param_1)
 {
