@@ -31,7 +31,7 @@ char *__cdecl _func_00100A80(char *s)
 #pragma intrinsic(strcat)
 void _func_00100B90(void) { extern unsigned char D_001E5EC8; int _func_0013ACC0(...); int _func_000688D0(...); int _func_00128830(...); if(D_001E5EC8){ _func_0013ACC0(0x3c23d70a); _func_000688D0(3,0x3e4ccccd,0x40,0x40); _func_00128830(0x19); } }
 
-void _func_00100BC0(float v) { extern unsigned char D_001E5EC8; extern float D_001D3330,D_00324D04; if(D_001E5EC8) D_00324D04=(float)(v*(double)D_001D3330); }
+void _func_00100BC0(float v) { extern unsigned char D_001E5EC8; extern float D_00324D04, D_001D3330; if(D_001E5EC8) { double d = v; D_00324D04=(float)(d*D_001D3330); } }
 
 void _func_00100BE0(float v) { extern unsigned char D_001E5EC8; extern volatile float D_001D3330,D_00324D10; extern unsigned int D_00324D0C; if(D_001E5EC8){ D_00324D0C=*(unsigned int*)&v; D_00324D10=v*D_001D3330; } }
 
