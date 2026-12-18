@@ -2,6 +2,7 @@
 #include "common.h"
 extern "C" __declspec(dllimport) int __stdcall XeLoadSection(int);
 extern "C" __declspec(dllimport) int __stdcall XeUnloadSection(int);
+extern "C" __declspec(dllimport) unsigned char XboxHDKey[];
 
 #include <string.h>
 union LI64 { struct { unsigned long lo; long hi; } p; long long q; };
