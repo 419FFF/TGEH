@@ -5,7 +5,7 @@
 
 #pragma optimize("y", on)
 
-static __inline void PlaceAtEntity_B8570(int obj, char *ent)
+static __forceinline void PlaceAtEntity_B8570(int obj, char *ent)
 {
   extern float D_001D8FAC;
   void func_0012E6D0(float *, char *, char *);
