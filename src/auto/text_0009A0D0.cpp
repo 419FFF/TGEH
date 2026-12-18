@@ -333,7 +333,7 @@ void func_0009A610(void)
 
 unsigned int func_0009A880(void){extern unsigned int D_003080A4; extern int D_00269EC3; D_003080A4=D_003080A4*0x343fd+(unsigned int)&D_00269EC3; return (D_003080A4>>16)&0x7fff;}
 
-float func_0009A8A0(void){extern unsigned int D_003080A4; extern unsigned int D_00269EC3; extern float D_001D72C0; D_003080A4=D_003080A4*0x343fd+D_00269EC3; return (float)((D_003080A4>>16)&0x7fff)*D_001D72C0;}
+float func_0009A8A0(void){extern float D_001D72C0; return (float)(int)func_0009A880()*D_001D72C0;}
 
 unsigned int _func_0009A8D0(unsigned int max,unsigned int avoid){extern unsigned int D_003080A4; extern int D_00269EC3; if(max<=1)return 0; unsigned int x; do {D_003080A4=D_003080A4*0x343fd+(unsigned int)&D_00269EC3; x=((D_003080A4>>16)&0x7fff)%max;}while((int)avoid==(int)x); return x;}
 
