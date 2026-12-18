@@ -294,7 +294,12 @@ unsigned char func_000FC590(int *p){extern unsigned int _D_00324840;int func_000
 
 unsigned char func_000FC5B0(unsigned int a,int *p){int func_001060A0(...);int func_00012D60(...);int *out=(int*)(*p+0x130);out[0]=func_001060A0(*(int*)(p[3]+0x40));out[1]=*(int*)p[5];func_00012D60(*p,0x18);return 1;}
 
-unsigned char func_000FC5F0(unsigned int a,int *p){int __ftol2(...);int func_000ECB20(...);int z=__ftol2(**(int**)((char*)p+0xc),**(int**)((char*)p+0x14));func_000ECB20(z);return 1;}
+unsigned char func_000FC5F0(void *self, float **args)
+{
+    int func_000ECB20(unsigned int, float, float);
+    func_000ECB20((unsigned int)*args[1], *args[3], *args[5]);
+    return 1;
+}
 
 int func_000FC620(int a, int *b){int func_000ABE30(int); double d = **(float **)(b + 1); return func_000ABE30((int)d);}
 
