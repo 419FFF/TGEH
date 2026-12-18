@@ -108,7 +108,12 @@ void func_0011A5A0(int p){int func_0011BB00(...);func_0011BB00(*(int*)(p+0xe0));
 
 void func_0011A5C0(int p, int a){int func_0011BC10(...);func_0011BC10(*(int*)(p+0xe0),a);*(unsigned short*)(p+0x20)|=0x4000;}
 
-void _func_0011A5E0(int p, unsigned int a) { int _func_0011BCA0(...); _func_0011BCA0(*(unsigned int *)(p+0xe0),a); ((FlagByteAt21*)p)->bit6 &= 0; }
+void func_0011A5E0(int p, int a)
+{
+  int func_0011BCA0(...);
+  func_0011BCA0(*(int *)(p + 0xe0), a);
+  *(unsigned short *)(p + 0x20) &= ~0x4000;
+}
 
 #pragma optimize("y", off)
 void _func_0011A600(undefined4 param_1)
