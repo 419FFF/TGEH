@@ -274,12 +274,13 @@ void _func_00105D40(float param_1, char param_2)
 void func_00105F20(int param_1, int param_2, float *param_3)
 {
   extern float D_001D288C;
-  int width = *(int *)(param_1 + 0x68);
-  int x = param_2 % width;
-  int y = param_2 / width;
-  float scale = *(float *)(param_1 + 0x74);
-  param_3[0] = ((float)x + (float)(width - 1) * D_001D288C) * scale;
-  param_3[1] = ((float)y + (float)(*(int *)(param_1 + 0x6c) - 1) * D_001D288C) * scale;
+  int x = param_2 % *(int *)(param_1 + 0x68);
+  int y = param_2 / *(int *)(param_1 + 0x68);
+  float half[2];
+  half[0] = (float)(*(int *)(param_1 + 0x68) - 1) * D_001D288C;
+  half[1] = (float)(*(int *)(param_1 + 0x6c) - 1) * D_001D288C;
+  param_3[0] = ((float)x + half[0]) * *(float *)(param_1 + 0x74);
+  param_3[1] = ((float)y + half[1]) * *(float *)(param_1 + 0x74);
 }
 
 void func_00105F80(void)
@@ -416,22 +417,23 @@ void _func_00106210(void *thisPtr, void *param_2, void *param_3)
   func_0012F7A0((float *)&s4, 0);
 }
 
-void func_001062C0(int *param_1, int param_2, float *param_3)
+void func_001062C0(int param_1, int *param_2, float *param_3)
 {
-  extern undefined4 D_001D27EC;
-  
-  __declspec(align(8)) float local_10[4];
-  local_10[1] = 0.0f;
-  local_10[0] = ((float)*param_1 + D_001D27EC) - (float)*(int *)(param_1 + 0x68) * D_001D27EC;
-  local_10[0] *= *(float *)(param_1 + 0x74);
-  local_10[2] = ((float)param_2 + D_001D27EC) - (float)*(int *)(param_1 + 0x6c) * D_001D27EC;
-  local_10[2] *= *(float *)(param_1 + 0x74);
-  
-  extern int func_0012F7A0(...);
-  func_0012F7A0(local_10, param_1 + 0x80);
-  
-  *param_3 = local_10[0];
-  param_3[1] = local_10[2];
+  extern float D_001D27EC;
+  int func_0012F7A0(float *v, int ptr);
+  float v[4];
+  float c[2];
+
+  v[1] = 0.0f;
+  c[0] = (float)param_2[0] + D_001D27EC;
+  c[1] = (float)param_2[1] + D_001D27EC;
+  v[0] = c[0] - (float)*(int *)(param_1 + 0x68) * D_001D27EC;
+  v[2] = c[1] - (float)*(int *)(param_1 + 0x6c) * D_001D27EC;
+  v[0] *= *(float *)(param_1 + 0x74);
+  v[2] *= *(float *)(param_1 + 0x74);
+  func_0012F7A0(v, param_1 + 0x80);
+  param_3[0] = v[0];
+  *(int *)(param_3 + 1) = *(int *)(v + 2);
 }
 extern float D_001D27EC;
 extern float D_001D27EC;
