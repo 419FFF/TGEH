@@ -210,7 +210,7 @@ extern int D_001D29C7;
 extern int D_001D6F3C;
 extern int D_003028D0;
 extern int D_003028D4;
-int func_00011CB0(int);
+void func_00011CB0(void *, void *);
 char func_0008C740(int);
 void func_0008C120(int);
 void func_00116FB0(int);
@@ -219,14 +219,10 @@ int func_0011BF40(int,int);
 int func_0011BDD0(int,int);
 int func_0011B990(int);
 struct Blk0600 { char b[0x600]; };
-#pragma optimize("py", on)
-void func_0008D760(int index)
+void func_0008D760(int index, void *src)
 {
-    typedef char Entry[1536];
-    Entry *entries = (Entry *)&D_002FE0D0;
-    func_00011CB0((int)&entries[index]);
+    func_00011CB0((char *)&D_002FE0D0 + index * 0x600, src);
 }
-#pragma optimize("", on)
 void func_0008D780(int index,int *values) { float func_00131290(...); extern float D_002FE110,D_002FE114,D_002FE118,D_002FE11C; if(!values)return; int off=index*0x600; *(float *)((char *)&D_002FE110+off)=func_00131290(values[0],0,0x3f800000); *(float *)((char *)&D_002FE114+off)=func_00131290(values[1],0,0x3f800000); *(float *)((char *)&D_002FE118+off)=func_00131290(values[2],0,0x3f800000); *(float *)((char *)&D_002FE11C+off)=func_00131290(values[3],0,0x3f800000); }
 
 void func_0008D800(int param_1)
