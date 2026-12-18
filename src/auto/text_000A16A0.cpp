@@ -12,20 +12,16 @@ void func_000A1C00(int param_1) { int func_00115E40(...);int func_0011C3E0(...);
 
 void func_000A1C50(int param_1,int param_2) { int func_000A18A0(...);extern int D_001D756C,D_001D29C7;int a,b;if(*(char*)(param_1+0x30)){a=func_000A18A0(param_1,&D_001D756C,param_2);*(int*)(param_1+0x18)=a;b=func_000A18A0(param_1,&D_001D756C,param_2);*(int*)(param_1+0x1c)=b;}else{a=func_000A18A0(param_1,&D_001D29C7,param_2);*(int*)(param_1+0x18)=a;b=func_000A18A0(param_1,&D_001D29C7,param_2);*(int*)(param_1+0x1c)=b;}}
 
-static void _func_000A1CB0(int param_1,int param_2)
+void func_000A1CB0(int *p)
 {
-  int func_000A1C00(...);
-  if (!* (int*)(param_1)) {
-    return;
-  }
-  int i=0, v2 = *(int*)(param_1+8);
-  while(i<v2) {
-    void* ptr = (void*)*(int**)param_1;
-    if (*(int*)((char*)ptr + 8)) {
-      func_000A1C00(ptr, 0);
-    }
-    i++;
-  }
+  int func_00116160(int);
+  void func_00116FB0(...);
+  unsigned int i;
+  while (*p)
+    func_000A1C00(*(int *)(*p + 8));
+  for (i = 0; i < (unsigned int)p[4]; i++)
+    func_00116160(*(int *)(p[5] + i * 0x18 + 0x10));
+  func_00116FB0(p[5]);
 }
 
 void func_000A1D10(int param_1, int param_2, int param_3, int param_4, int param_5, float param_6)
