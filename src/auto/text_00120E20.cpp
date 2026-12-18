@@ -65,7 +65,7 @@ void _func_00120ED0(int a0,int a1) {
 
 void func_00120F60(int);
 void func_00120F70(int);
-void _func_00120F40(int a0) { extern int _D_001E7D2C,_D_001E7D30; volatile int *p = &_D_001E7D2C; volatile int *q = &_D_001E7D30; *p = a0; *q = *p; }
+void _func_00120F40(float a0) { *(float *)&D_001E7D2C = a0; *(float *)&D_001E7D30 = a0; }
 
 void func_00120F60(int a0) {
     extern int D_001E7D2C;
