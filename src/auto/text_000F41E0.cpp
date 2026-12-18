@@ -22,6 +22,62 @@ struct F4Out { float x, y, z; char pad0[3]; char shade; char pad1[0x10]; float s
 struct F4Ent { F4Obj *obj; float x, y, z; int state; float t; float limit; float phase; F4Out *out; };
 struct F4St { int state; float t; float limit; float phase; F4Out *out; int pad[4]; };
 
+void func_000F41E0(void)
+{
+  extern int D_00324828;
+  extern int D_00324834;
+  extern int D_00324824;
+  extern int D_0032483C;
+  void func_000688D0(void);
+  int func_00131990(undefined1 *arg1);
+  extern undefined1 D_001D29C7;
+  extern int D_0032482C;
+  int func_0011BF40(undefined1 *arg1, int arg2);
+  extern undefined1 D_001DCDF8;
+  extern int D_00324820;
+  int func_0011BDD0(int arg1, int arg2);
+  extern int D_00324830;
+  extern int D_00324838;
+  int func_00116A90(int arg1, int arg2, int arg3);
+  int func_0013C000(int arg1);
+  undefined1 *puVar1;
+  int iVar2;
+  
+  D_00324828 = 0;
+  D_00324834 = 0;
+  D_00324824 = 0;
+  D_0032483C = 0;
+  func_000688D0();
+  func_00131990((undefined1 *)(((undefined *)&D_001D29C7)));
+  D_0032482C = func_0011BF40((undefined1 *)(((undefined *)&D_001DCDF8)), (int)(0));
+  func_00131990((undefined1 *)(((undefined *)&D_001D29C7)));
+  D_00324820 = func_0011BDD0((int)(D_0032482C), (int)(0));
+  func_000688D0();
+  D_00324824 = 700;
+  D_00324830 = 10;
+  D_00324838 = 0;
+  D_00324828 = func_00116A90((int)(0x1e0), (int)(1), (int)(1));
+  D_00324834 = func_00116A90((int)(D_00324824 * 0x24), (int)(1), (int)(1));
+  D_0032483C = func_0013C000((int)(D_00324830));
+  if (0 < D_00324830) {
+    puVar1 = (undefined1 *)(D_00324828 + 0xd);
+    iVar2 = D_00324830;
+    do {
+      puVar1[-1] = 0xff;
+      *puVar1 = 0xff;
+      puVar1[1] = 0xff;
+      puVar1[2] = 0xff;
+      *(undefined4 *)(puVar1 + 0xb) = 0x3f800000;
+      *(undefined4 *)(puVar1 + 0xf) = 0x3f800000;
+      *(undefined4 *)(puVar1 + 0x13) = 0;
+      *(undefined4 *)(puVar1 + 0x17) = 0;
+      puVar1 = puVar1 + 0x30;
+      iVar2 = iVar2 + -1;
+    } while (iVar2 != 0);
+  }
+  return;
+}
+
 int func_000F42D0(void)
 {
  extern int D_00324830; extern int D_00324828; extern float D_001D27B8;
