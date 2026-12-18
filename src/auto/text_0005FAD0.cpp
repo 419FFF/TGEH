@@ -298,21 +298,17 @@ void func_000606C0(float *out)
     out[1] = y + D_001D5420;
     ((int *)out)[2] = ((int *)m)[14];
 }
-#pragma optimize("y", off)
-unsigned int func_00060700(void)
+unsigned char func_00060700(void)
 {
-    unsigned int local_60;
-    float local_5c;
-    unsigned int local_58;
-    unsigned char local_50[48];
-    unsigned int local_20;
-    float local_1c;
-    unsigned int local_18;
-    func_00110060(*(unsigned int *)(D_002EED64+0x2c),local_50);
-    local_5c=local_1c+D_001D5420;
-    local_60=local_20;
-    local_58=local_18;
-    if (!func_000604D0(&D_002EEF08,&local_60)) {
+    __declspec(align(16)) float m[16];
+    float v[4];
+    double y;
+    func_00110060(*(unsigned int *)(D_002EED64 + 0x2c), m);
+    y = m[13];
+    ((int *)v)[0] = ((int *)m)[12];
+    v[1] = y + D_001D5420;
+    ((int *)v)[2] = ((int *)m)[14];
+    if (!func_000604D0(&D_002EEF08, v)) {
         if (!D_002EEEA4) {
             D_002EEEA4=1;
             func_0005F310(0);
