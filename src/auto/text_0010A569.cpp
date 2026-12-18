@@ -226,7 +226,15 @@ int __stdcall func_0010AAD1(int s) { int e=RtlNtStatusToDosError(s); func_0010AA
 
 int __stdcall func_0010AAE8(int a0, int *a1, int *out, int a3) { int e; if(a1[0]==0x103){ if(a3==0) e=0x102; else { e=a1[4]; if(!e)e=a0; e=func_00109CF3(e,-1); } if(e==0x102){func_0010AAA3(0x3e4);return 0;} if(e!=0)return 0; } *out=a1[1]; if(a1[0]<0){func_0010AAD1(a1[0]);return 0;} return 1; }
 
-void __stdcall func_0010AB4D(int *a0, const char *a1, void *a2) { RtlInitAnsiString(a2,a1); a0[1]=(int)a2; a0[0]=-4; a0[2]=0x80; }
+void __stdcall func_0010AB4D(void *a0, void *a1, const char *a2)
+{
+  int new_var;
+  RtlInitAnsiString(a1, a2);
+  ((int *) a0)[1] = (int) a1;
+  ((int *) a0)[0] = -4;
+  new_var = 2;
+  ((int *) a0)[new_var] = 0x80;
+}
 
 long long * __stdcall func_0010AB75(long long *out, unsigned int n) { unsigned long long x; if(n==0xffffffff) return 0; x=(unsigned long long)n*10000; *out=-(long long)x; return out; }
 
