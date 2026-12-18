@@ -4,6 +4,9 @@
 
 struct V3_ { float x; int y, z; };
 
+struct Slot_122AF0 { int unk0; char unk4; float unk8; float unkC; float unk10; };
+struct Slots_122AF0 { char unk0[0x14]; unsigned int count; Slot_122AF0 *slots; };
+
 long double _func_00122AF0(float a,float b) { extern float _D_001D27B8,_D_001D27B0,_D_001D2D4C; float x; if(a==_D_001D27B8)return _D_001D27B8; if(a>_D_001D27B8)x=(a-b)/(_D_001D27B0-b);else x=(a+b)/(_D_001D27B0-b);if(x==_D_001D27B8)return _D_001D27B8;if(x<_D_001D2D4C)return _D_001D2D4C;if(x>_D_001D27B0)return _D_001D27B0;return x;}
 
 int func_00122B80(undefined4 param_1, undefined4 param_2)
