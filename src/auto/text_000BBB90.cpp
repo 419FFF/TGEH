@@ -118,20 +118,17 @@ void func_000BC450(void) {
 
 unsigned char func_000BC460(int *out)
 {
-  unsigned char new_var;
   extern int D_00314B28;
   extern int D_00314B24;
   if (D_00314B28 == 2)
   {
-    int value = D_00314B24;
-    new_var = 0x3f800000;
     D_00314B28 = 0;
-    if (value)
+    if (D_00314B24 == 0)
     {
-      *out = 0;
+      *out = 0x3f800000;
       return 1;
     }
-    *out = new_var;
+    *out = 0;
     return 1;
   }
   return 0;
