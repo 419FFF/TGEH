@@ -240,6 +240,7 @@ void func_000CC300(int param_1)
 
 #pragma optimize("y", on)
 void func_000CC440(void) { extern int D_00318D44,D_00318DF8,D_00318D14,D_00318DC8; int *reset=&D_00318D44;do{*reset=-1;reset+=5;}while(reset!=(int*)&D_00318DF8);int i=0;int *base=&D_00318D14;do{if(base[11]==0){int left=i%3-1;if(left>=0){base[7]=i;base[8]=0xc1200000;base[9]=0;base[10]=0;}int right=i%3+1;if(right<=2){base[17]=i;base[18]=0x41200000;base[19]=0;base[20]=0;}int up=i-3;if(up>=0){base[-3]=i;base[-2]=0;base[-1]=0xc1200000;base[0]=0;}int down=i+3;if(down<=8){base[27]=i;base[28]=0;base[29]=0x41200000;base[30]=0;}}base+=5;i++;}while(base!=(int*)&D_00318DC8);}
+#pragma optimize("", on)
 
 #pragma optimize("y", on)
 bool func_000CC4F0(int param_1)
