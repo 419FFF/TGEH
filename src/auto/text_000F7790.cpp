@@ -135,7 +135,7 @@ void func_000F7C40(int param_1, undefined4 param_2, undefined4 param_3)
 }
 
 void *memset(void*,int,unsigned int);
-void func_000F7C60(void){extern int D_001DD024,D_00324968[100],D_00324AF8,D_00324B00,D_00324B08[20],D_00324AFC;int func_0011B5C0(...),func_00110370(...);void func_000F7C10(...),func_000688D0(...),func_000F7C40(...);int z[7];func_0011B5C0(&D_001DD024,func_000F7C10,func_000688D0);memset(D_00324968,0,400);D_00324AF8=0;z[0]=0;z[1]=(int)func_000F7C40;z[2]=0;z[3]=(int)func_000688D0;D_00324B00=func_00110370(&z[1]);memset(D_00324B08,0,80);D_00324AFC=0;}
+void func_000F7C60(void){extern int D_001DD024,D_00324968[100],D_00324AF8,D_00324B00,D_00324B08[20],D_00324AFC;int func_0011B5C0(...),func_00110370(...);void func_000F7C10(...),func_000688D0(...),func_000F7C40(...);int z[7];int i;func_0011B5C0(&D_001DD024,func_000F7C10,func_000688D0);for(i=0;i<100;i++)D_00324968[i]=0;D_00324AF8=0;z[4]=0;z[1]=(int)func_000F7C40;z[2]=0;z[3]=(int)func_000688D0;D_00324B00=func_00110370(z);for(i=0;i<20;i++)D_00324B08[i]=0;D_00324AFC=0;}
 
 void func_000F7D70(int param_1, int param_2, unsigned int param_3) {
   unsigned int *cnt = (unsigned int*)(param_1+0xe4);
