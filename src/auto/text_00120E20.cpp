@@ -52,14 +52,15 @@ void func_00120EA0(int a0, int a1, char a2, char a3) {
 }
 
 void _func_00120ED0(int a0,int a1) {
- extern unsigned int _D_00329388;
+ extern unsigned int _D_00329388[21];
  extern int *_D_0032B6F4;
  extern unsigned int _D_0032938C,_D_003293B8,_D_003293CC,_D_003293D4,
         _D_00329390,_D_003293A0,_D_003293D0,_D_003293B0,_D_003293B4;
- extern void *memset(void *,int,unsigned int);
- memset(&_D_00329388,0,0x54);
- _D_00329388=2; _D_0032938C=2; _D_003293B8=0; _D_003293CC=0;
- _D_003293D4=2; _D_00329390=*(unsigned int *)((char *)_D_0032B6F4+0x2594);
+ int i;
+ for(i=0;i<21;i++)_D_00329388[i]=0;
+ _D_00329388[0]=2; _D_0032938C=2; _D_00329390=*(unsigned int *)((char *)_D_0032B6F4+0x2594);
+ _D_003293B8=0; _D_003293CC=0;
+ _D_003293D4=2;
  _D_003293A0=3; _D_003293D0=6; _D_003293B0=a0; _D_003293B4=a1;
 }
 
@@ -291,11 +292,19 @@ void _func_00121990(int a0) {
 }
 
 float _func_001219C0(int a0) {
- extern void _func_0013EE4D(void *,int,void *); extern void *_func_00120FA0(void *,void *,float *);
- union { unsigned int bits; float f; } maximum; float current; unsigned char buffer[0x800]; void *next;
- _func_0013EE4D(buffer,a0,(char *)&a0+4); maximum.bits=0; next=buffer;
- do { next=_func_00120FA0(next,buffer+0x400,&current); if(maximum.f<current) maximum.f=current; if(!next) break; } while(1);
- return maximum.f;
+ extern void _func_0013EE4D(void *,int,void *);
+ extern void *_func_00120FA0(void *,void *,float *);
+ float maximum,current;
+ unsigned char buffer[0x800];
+ void *next;
+ _func_0013EE4D(buffer,a0,(char *)&a0+4);
+ next=buffer;
+ maximum=0.0f;
+ do {
+   next=_func_00120FA0(next,buffer+0x400,&current);
+   if(current>maximum) maximum=current;
+ } while(next);
+ return maximum;
 }
 
 void _func_00121AD0(unsigned int p1,unsigned int p2,unsigned int p3,unsigned int p4){extern unsigned char D_0032F720,D_0032F730;extern unsigned int D_0032F714,D_0032F718,D_0032F710,D_0032F71C,D_0032F724;void _func_0012F730(...);if(D_0032F720){if(D_0032F714==D_0032F718)return;unsigned int base=D_0032F710+D_0032F71C*D_0032F714;D_0032F714++;_func_0012F730(base,p1,(unsigned int)&D_0032F730);_func_0012F730(base+0x10,p2,(unsigned int)&D_0032F730);_func_0012F730(base+0x20,p3,(unsigned int)&D_0032F730);*(unsigned int*)(base+0x3c)=p4;if(D_0032F714!=D_0032F724)return;}D_0032F730=1;}
