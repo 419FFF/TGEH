@@ -138,7 +138,7 @@ void func_000A1F10(int param_1, int param_2)
   }
 }
 
-undefined4 func_000A1F50(int p){unsigned int i=0;unsigned int n=*(unsigned short*)(p+0xc);int *base=*(int**)(p+0x10);int func_001163C0(int);while(i<n){if(*base)return func_001163C0(*base);++i;base+=2;}return 0;}
+undefined4 func_000A1F50(int p){int func_001163C0(int);unsigned int i;for(i=0;i<*(unsigned short*)(p+0xc);i++){int *e=*(int**)(p+0x10)+i*2;if(*e)return func_001163C0(*e);}return 0;}
 
 void func_000A1F80(int param_1, int param_2)
 {
@@ -272,7 +272,7 @@ void _func_000A2350(int param_1)
   if (param_1) func_000A1F10(param_1);
 }
 
-unsigned char _func_000A2370(int p){int func_001163C0(...);int *obj=*(int**)(p+0x18);unsigned int i=0;if(obj){unsigned int n=*(unsigned short*)(obj+3);if(n>0){int *a=*(int**)(obj+4);do{if(*a)return func_001163C0(*a);++i;a+=2;}while(i<n);}}return 0;}
+int _func_000A2370(int p){int func_001163C0(...);int obj=*(int*)(p+0x18);unsigned int i=0;if(obj){unsigned int n=*(unsigned short*)(obj+0xc);if(n>0){int *a=*(int**)(obj+0x10);do{if(*a)return func_001163C0(*a);++i;a+=2;}while(i<n);}}return 0;}
 
 void func_000A23B0(int param_1)
 {
