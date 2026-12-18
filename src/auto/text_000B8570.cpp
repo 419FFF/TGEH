@@ -61,12 +61,9 @@ static __forceinline char *CurEnt_B8570(char *base)
 #pragma optimize("y", on)
 void func_000B8570(void)
 {
-  extern float D_001D8FB4;
-  extern float D_001D29E0;
   extern float D_001E461C;
   extern float D_001D27EC;
   extern float D_001D8FAC;
-  extern float D_001D286C;
   extern float D_001D4C98;
   extern float D_001E4758[];
   extern float D_001E4764[];
@@ -101,44 +98,43 @@ void func_000B8570(void)
   unsigned char reset;
   float vec[3];
   float pos[3];
-  __m128 aligned = _mm_setzero_ps();
-  float mat[16];
+  __declspec(align(16)) float mat[16];
   float ang;
   base = D_00314240;
-  ent = (base + ((*((int *) (base + 0x27b0))) * 0x160)) + 0x10;
-  t = (*((float *) (ent + 0x134))) * 0.159154937f;
+  ent = base + *(int *)(base + 0x27b0) * 0x160 + 0x10;
+  t = (*(float *)(ent + 0x134)) * 0.159154937f;
   t = (float) (t + 0.1f);
   t = (float) (t - func_001313C0(t));
   reset = 1;
-  if (((*((int *) (base + 0x27b0))) == 2) && (*(base + 0x1b22)))
+  if (*(int *)(base + 0x27b0) == 2 && base[0x1b22])
   {
     p = (int *) (base + 0x158c);
     for (k = 0; k < 3; k++, p += 15)
     {
-      if (((t > D_001E4758[k]) && (t < D_001E4764[k])) && ((*p) != 1))
+      if (t > D_001E4758[k] && t < D_001E4764[k] && *p != 1)
       {
         D_003142EC = (float) (D_001E461C + D_003142EC);
         reset = 0;
-        if ((!D_003142E8) && (D_003142EC > D_001D27EC))
+        if (!D_003142E8 && D_003142EC > D_001D27EC)
         {
           D_003142E8 = 1;
           obj = func_0009C590(&D_001D8FD4);
           func_0012E6D0(vec, ent + 0xd0, ent + 0x80);
           func_0012F610(vec, ent + 0x10);
           func_0012E590(vec, ent + 0x40);
-          *((int *) (&pos[0])) = *((int *) (&vec[0]));
-          *((int *) (&pos[1])) = *((int *) (&vec[1]));
-          *((int *) (&pos[2])) = *((int *) (&vec[2]));
-          pos[0] += func_00131230(*((float *) (ent + 0x134))) * D_001D8FAC;
-          pos[2] += func_00131250(*((float *) (ent + 0x134))) * D_001D8FAC;
+          pos[0] = vec[0];
+          pos[1] = vec[1];
+          pos[2] = vec[2];
+          pos[0] += func_00131230(*(float *)(ent + 0x134)) * D_001D8FAC;
+          pos[2] += func_00131250(*(float *)(ent + 0x134)) * D_001D8FAC;
           func_0012F120(mat);
-          ang = *((float *) (ent + 0x134));
+          ang = *(float *)(ent + 0x134);
           ang = (float) (ang + 3.14159274f);
           func_0012FCF0(mat, ang);
-          *((int *) (&mat[12])) = *((int *) (&pos[0]));
-          *((int *) (&mat[13])) = *((int *) (&pos[1]));
-          *((int *) (&mat[14])) = *((int *) (&pos[2]));
-          func_001105E0(*((int *) (obj + 0x2c)), mat, 0);
+          mat[12] = pos[0];
+          mat[13] = pos[1];
+          mat[14] = pos[2];
+          func_001105E0(*(int *)(obj + 0x2c), mat, 0);
           func_000F9C00(obj, &D_001D8FA4);
         }
         if (D_003142EC > D_001D4C98)
@@ -155,14 +151,12 @@ void func_000B8570(void)
           func_000B7160();
           func_00103990(D_0031429C, 0);
           base[0x1b22] = 0;
-          D_0031429C = 0x1b21;
-          base[D_0031429C] = 0;
-          *((float *) (base + 0x1b24)) = 0.0f;
+          base[0x1b21] = 0;
+          *(int *)(base + 0x1b24) = 0;
           D_003142EC = 0.0f;
         }
       }
     }
-
   }
   if (reset)
   {
