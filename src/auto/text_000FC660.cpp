@@ -294,21 +294,22 @@ s32 _func_000FD040(s32 param_1, s32 *param_2) {
 }
 
 // _func_000FD080 - similar to FD040 but different conditions and helper call
-s32 _func_000FD080(s32 param_1, s32 *param_2) {
-    extern u16 D_003281F0;
-    extern u16 D_003281E4;
-    s32 func_0011DED0(...);
-    
-    if (*(u8 *)(*(s32 *)(*param_2 + 0x2c) + 0x22) == D_003281F0) {
-        u16 *puVar1 = *(u16 **)(*(s32 *)(*param_2 + 0x2c) + 0x158);
-        if (*puVar1 == D_003281E4) {
-            func_0011DED0(puVar1);
-            return 1;
-        } else {
-            puVar1[0x26] = 1;
-        }
+unsigned char func_000FD080(int param_1, int *param_2)
+{
+  extern int D_003281F0;
+  extern int D_003281E4;
+  int func_0011DED0(...);
+  unsigned short *puVar1;
+  
+  if (*(unsigned char *)(*(int *)(*param_2 + 0x2c) + 0x22) == D_003281F0) {
+    puVar1 = *(unsigned short **)(*(int *)(*param_2 + 0x2c) + 0x158);
+    if (*puVar1 == D_003281E4) {
+      func_0011DED0(puVar1);
+      return 1;
     }
-    return 1;
+    *(unsigned char *)(puVar1 + 0x26) = 1;
+  }
+  return 1;
 }
 
 unsigned char func_000FD0C0(int unused, float **msg)
