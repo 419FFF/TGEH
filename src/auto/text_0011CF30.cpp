@@ -31,16 +31,6 @@ void func_0011CFC0(int param_1, float param_2)
     *(int *)(param_1 + 0xf8) = 0;
 }
 
-static int NameSum_0011D000(const char *s)
-{
-  int sum = 0;
-  while (*s) {
-    sum += *s;
-    s++;
-  }
-  return sum;
-}
-
 void func_0011D000(char *name, int arg)
 {
   extern unsigned int D_003281E0;
@@ -51,8 +41,8 @@ void func_0011D000(char *name, int arg)
   unsigned int slot;
   char **tbl;
   char *p;
+  char *d;
   char c;
-  int sum;
   for (;;) {
     slot = (unsigned int)-1;
     for (i = 0; i < D_003281E0; i++) {
@@ -69,17 +59,26 @@ void func_0011D000(char *name, int arg)
   p = func_00116A90(0x14c, 1, 1);
   tbl = D_003281D8;
   tbl[slot] = p;
+  d = p;
   do {
-    c = *name++;
-    *p++ = c;
-  } while (c);
-  p = tbl[slot];
-  sum = 0;
-  while (*p) {
-    sum += *p;
-    p++;
+    c = *name;
+    name++;
+    *d = c;
+    d++;
+  } while (c != 0);
+  {
+    int sum = 0;
+    char *q;
+    d = tbl[slot];
+    c = *d;
+    while (c != 0) {
+      sum += c;
+      q = d + 1;
+      d++;
+      c = *q;
+    }
+    *(int *)(tbl[slot] + 0x20) = sum;
   }
-  *(int *)(tbl[slot] + 0x20) = sum;
   *(int *)(tbl[slot] + 0x24) = arg;
   *(int *)(tbl[slot] + 0x138) = 0;
   *(int *)(tbl[slot] + 0x13c) = 0;
