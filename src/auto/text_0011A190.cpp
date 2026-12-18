@@ -94,13 +94,8 @@ void func_0011A450(int param_1)
 
 undefined4 func_0011A470(int param_1)
 {
-  int iVar1;
-  
-  iVar1 = *(int *)(param_1 + 0xc) + 1;
-  *(int *)(param_1 + 0xc) = iVar1;
-  return *(undefined4 *)
-          (*(int *)(*(int *)(iVar1 * 0xb8 + -0xb8 + *(int *)(param_1 + 0x10)) + 0x48) + -4 +
-          *(int *)(param_1 + 8) * 4);
+  int n = ++*(int *)(param_1 + 0xc);
+  return (*(int **)(*(int *)(*(int *)(param_1 + 0x10) + (n - 1) * 0xb8) + 0x48))[*(int *)(param_1 + 8) - 1];
 }
 
 void func_0011A4A0(int a, int *b) { int n=func_0013E9DB(*b); float *p=(float *)(a+n*12); p[0]=func_0013E9E0(b[1]); p[1]=func_0013E9E0(b[2]); p[2]=func_0013E9E0(b[3]); }
