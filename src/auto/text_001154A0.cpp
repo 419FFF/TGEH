@@ -226,12 +226,16 @@ void func_00115DE0(undefined2 param_1, undefined4 param_2)
   return;
 }
 
-void _func_00115E10(int param_1, unsigned int param_2, void *param_3, unsigned int param_4) {
-    extern void func_00116A90(...);
-    extern void func_0011C3B0(...);
-    
-    *(unsigned int *)(param_1 + 0x10) = param_2;
-    func_00116A90(param_3, param_4);
+int func_00115E10(int param_1, undefined4 param_2)
+{
+  int func_00116A90(...);
+  extern void func_0011C3B0(...);
+  int iVar1;
+  
+  iVar1 = func_00116A90(param_2,1,1);
+  *(int *)(iVar1 + 0xc) = param_1;
+  func_0011C3B0(*(undefined4 *)(param_1 + 0x14),iVar1,iVar1);
+  return iVar1;
 }
 
 int __stdcall _func_00115E40(int a1) { return a1; }
