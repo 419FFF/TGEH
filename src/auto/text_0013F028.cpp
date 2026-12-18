@@ -222,7 +222,20 @@ void func_0013FB59(void) {
 
 void* __fastcall func_0013FB62(void* self,int edx,int flags) { extern void __fastcall func_0013FB1C(void*,int); extern void func_00143717(void*); func_0013FB1C(self,edx); if(flags&1) { func_00143717(self); } return self; }
 
-void __stdcall func_0013FB7E(int a,int b) { extern int D_001E1AC4[8]; extern void __stdcall func_0010B8A0(int,int,int,int); int local[8]; for(int i=0;i<8;i++) local[i]=D_001E1AC4[i]; local[5]=a; local[6]=b; func_0010B8A0(local[0],local[1],local[4],(int)&local[3]); }
+void __stdcall func_0013FB7E(int a, int b)
+{
+  extern int D_001E1AC4[8];
+  extern void __stdcall func_0010B8A0(int, int, int, int);
+  int local[8];
+  for (int i = 0; i <= (8 - 1); i++)
+  {
+    local[i] = D_001E1AC4[i];
+  }
+
+  local[6] = a;
+  local[7] = b;
+  func_0010B8A0(local[0], local[1], local[4], (int) (&local[5]));
+}
 
 void func_0013FBB7(void) { extern unsigned int D_0037C404,D_0037C400; extern int func_0014394F(...),func_00143780(...); unsigned int n=func_0014394F(D_0037C404); if(n < D_0037C400+4-D_0037C404) { unsigned int sz=n<0x800?n:0x800; int p=func_00143780(D_0037C404,sz+n); if(!p) { p=func_00143780(D_0037C404,n+0x10); if(!p)return; } D_0037C400=p+((D_0037C400-D_0037C404)>>2)*4; D_0037C404=p; } *(int*)D_0037C400=0; D_0037C400+=4; }
 
