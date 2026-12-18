@@ -22,6 +22,16 @@ void _func_0010EBDD(void){extern void *__imp__IdexChannelObject;extern void (__s
 
 int __fastcall _func_0010EC50(unsigned int x,void *unused){return 0;}
 
+extern "C" long _InterlockedExchange(long volatile *, long);
+#pragma intrinsic(_InterlockedExchange)
+long __stdcall func_0010EC54(long low, long high)
+{
+    long *GetGdtBase();
+    long *table = GetGdtBase();
+    long old = _InterlockedExchange(table + 2, low);
+    _InterlockedExchange(table + 3, high);
+    return old;
+}
 void __stdcall func_0010EC79(unsigned char *p,unsigned int n,void *c){unsigned int b[16];unsigned int i;if(n>64)n=64;for(i=0;i<16;i++)b[i]=0;for(i=0;i<n;i++)((unsigned char*)b)[i]=p[i];for(i=0;i<16;i++)b[i]^=0x36363636;extern void __stdcall XcSHAInit(void*);extern void __stdcall XcSHAUpdate(void*,void*,unsigned int);XcSHAInit(c);XcSHAUpdate(c,b,64);}
 
 void func_0010ECDB(void)

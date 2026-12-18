@@ -1,0 +1,53 @@
+/* _func_00133220: the closest attempt so far, 99.9% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_00132E10.cpp */
+
+void func_00133220(S33860 *p) {
+ extern int D_003323A0,D_003326D0,D_003321C0;
+ void func_0012F250(int *,int *,int *);
+ void __fastcall func_0014CB90(int,int *); void __fastcall func_0014CB30(int,float *);
+ int func_00132FA0(int *);void __fastcall func_00133150(int *);
+ void __stdcall func_0014DCF0(int,int);
+ __declspec(align(16)) struct {int out[16],a[16],b[16];} L;
+ memset(L.out,0,64);
+ func_0012F250(L.a,&D_003326D0,&D_003323A0);
+ func_0012F250(L.b,L.a,&D_003321C0);
+ L.out[0]=L.b[0];
+L.out[1]=L.b[4];
+L.out[2]=L.b[8];
+L.out[3]=L.b[12];
+L.out[4]=L.b[1];
+L.out[5]=L.b[5];
+L.out[6]=L.b[9];
+L.out[7]=L.b[13];
+L.out[8]=L.b[2];
+L.out[9]=L.b[6];
+L.out[10]=L.b[10];
+L.out[11]=L.b[14];
+L.out[12]=L.b[3];
+L.out[13]=L.b[7];
+L.out[14]=L.b[11];
+L.out[15]=L.b[15];
+ func_0014CB90(0x60,L.out);
+ L.out[0]=L.a[0];
+L.out[1]=L.a[4];
+L.out[2]=L.a[8];
+L.out[3]=L.a[12];
+L.out[4]=L.a[1];
+L.out[5]=L.a[5];
+L.out[6]=L.a[9];
+L.out[7]=L.a[13];
+L.out[8]=L.a[2];
+L.out[9]=L.a[6];
+L.out[10]=L.a[10];
+L.out[11]=L.a[14];
+L.out[12]=L.a[3];
+L.out[13]=L.a[7];
+L.out[14]=L.a[11];
+L.out[15]=L.a[15];
+ func_0014CB90(0x64,L.out);
+ func_00132FA0(&D_003326D0);
+ func_00133150(p->f1c);
+ func_0014CB30(0x87,p->weights);
+ L.out[0]=0x3f800000;L.out[1]=0x40000000;L.out[2]=0x47800000;L.out[3]=0;
+ func_0014CB30(0x74,(float *)L.out);
+ func_0014DCF0(3,0);
+}

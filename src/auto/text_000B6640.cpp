@@ -2,8 +2,12 @@
 #include "common.h"
 #include "ghidra.h"
 
-void __cdecl _func_000B6640(int param1)
+void __cdecl _func_000B6640(void)
 {
+    extern int D_00313EE8;
+    extern unsigned char D_001E4740;
+    
+    // This is a complex function with floating point comparisons and jumps
 }
 
 void _func_000B6AF0(void)
@@ -225,7 +229,15 @@ void func_000B7100(void)
   return;
 }
 
-void func_000B7160(void) { extern float D_00314058,D_001D27B0,D_001D2808;extern unsigned int D_00314170;D_00314058+=D_001D27B0;if(D_00314058<D_001D2808)return;D_00314170=0x3f800000;}
+void func_000B7160()
+{
+    extern float D_00314058, D_001D27B0, D_001D2808;
+    extern unsigned int D_00314170;
+    double value = (double)D_001D27B0 + D_00314058;
+    D_00314058 = (float)value;
+    if (!(value < D_001D2808))
+        D_00314170 = 0x3f800000;
+}
 
 void func_000B7190(void)
 {

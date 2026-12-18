@@ -291,7 +291,7 @@ void func_00125160(int *param_1)
 
 void _func_00125250(int *p,undefined4 *q){int func_0013E9DB(...);int func_00116A90(...);int func_00117100(...);int func_00117130(...);p[1]=func_0013E9DB(q[0]);func_00117100();p[2]=func_00116A90(p[1]<<6,1,1);func_00117130();*(short*)(*p+2)=(short)p[1];*(int*)(*p+8)=func_00116A90(p[1],1,1);}
 
-void _func_001252B0(int p,undefined4 *q){int func_0013E9DB(...);longdouble func_0013E9E0(...);int i=func_0013E9DB(q[0])<<6;float *dst=(float*)(i+*(int*)(p+8));q++;for(int outer=0;outer<4;outer++){int inner=4;do{*dst++=(float)func_0013E9E0(*q++);--inner;}while(inner);}}
+void _func_001252B0(int p,undefined4 *q){int func_0013E9DB(...);longdouble func_0013E9E0(...);unsigned int off=func_0013E9DB(*q)<<6;q++;for(int outer=4;outer!=0;outer--){for(int inner=4;inner!=0;inner--){*(float*)(((int*)p)[2]+off)=(float)func_0013E9E0(*q);q++;off+=4;}}}
 
 void _func_00125310(int *p,undefined4 *q){int func_0013E9DB(...);int a=func_0013E9DB(q[0]);int b=func_0013E9DB(q[1]);if(b)*(unsigned char*)(a+*(int*)(*p+8))=0;else *(unsigned char*)(a+*(int*)(*p+8))=1;}
 

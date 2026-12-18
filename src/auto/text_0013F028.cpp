@@ -88,7 +88,11 @@ void func_0013F58E(void)
   func_00141FD9(0x19);
 }
 
-void __stdcall func_0013F5A2(void *target, void *frame) { ((void (*)(void))target)(); }
+void __stdcall func_0013F5A2(void *target, void *frame)
+{
+ void *p = (char *)frame + 0xc;
+ ((void (*)(void *))target)(p);
+}
 
 #pragma optimize("y", off)
 extern void helper(void); void __stdcall func_0013F5CD(int a,int b) { register int x=a; helper(); if(x) return; }

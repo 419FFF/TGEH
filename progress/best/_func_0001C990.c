@@ -1,0 +1,3 @@
+/* _func_0001C990: the closest attempt so far, 87.0% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_0001BE60.cpp */
+
+extern unsigned short D_003281E4; extern char D_001D2F4C,D_001D2F40,D_001D2F38,D_001D2F30,D_001D2F28; int func_0011B4F0(...); int func_0011E7E0(...); void _func_0001C990(int p){ int *a=*(int**)(p+0x2c); int *o=*(int**)((char*)a+0x158); if(*(unsigned short*)o==D_003281E4){ if(func_0011B4F0(*(int*)((char*)o+0x50),&D_001D2F4C)&&func_0011B4F0(*(int*)((char*)o+0x50),&D_001D2F40)&&func_0011B4F0(*(int*)((char*)o+0x50),&D_001D2F38)&&func_0011B4F0(*(int*)((char*)o+0x50),&D_001D2F30)&&func_0011B4F0(*(int*)((char*)o+0x50),&D_001D2F28)) func_0011E7E0((int)a); } }

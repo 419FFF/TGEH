@@ -17,12 +17,13 @@ int func_00116FB0(...);
 extern char D_0000FF00;
 int _func_0012DFD0(int path)
 {
-    int buf, a, b, bpp, c;
-    char out[44];
+    int buf, a, b, bpp;
     unsigned char *src;
     unsigned int x, y;
     Tex_0012DFD0 *tex;
     bool is32;
+    char out[44];
+    S9_0012DFD0 fmt;
     func_00117100();
     buf = func_00132140(path, 0);
     func_00117130();
@@ -36,7 +37,7 @@ int _func_0012DFD0(int path)
     a = func_0012DF90(4);
     func_0012DF90(4);
     b = func_0012DF90(4);
-    c = func_0012DF90(4);
+    path = func_0012DF90(4);
     func_0012DF90(2);
     bpp = func_0012DF90(2);
     func_0012DF90(4);
@@ -48,7 +49,8 @@ int _func_0012DFD0(int path)
     if (bpp == 0x18) is32 = false;
     else if (bpp == 0x20) is32 = true;
     else return 0;
-    tex = (Tex_0012DFD0 *)func_00127B70(b, c, *func_00128050(out, 0xff000000, 0xff0000, (unsigned int)&D_0000FF00, 0xff, 0));
+    fmt = *func_00128050(out, 0xff000000, 0xff0000, (unsigned int)&D_0000FF00, 0xff, 0);
+    tex = (Tex_0012DFD0 *)func_00127B70(b, path, fmt);
     src = (unsigned char *)(buf + a);
     if (!is32) {
         for (y = 0; y < tex->h; y++) {

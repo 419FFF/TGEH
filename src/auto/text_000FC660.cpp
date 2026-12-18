@@ -24,8 +24,7 @@ unsigned char func_000FC660(int context, float **args)
 
 unsigned char func_000FC680(unsigned char *obj, float **msg)
 {
-  bool enabled = (*msg[1] != 0.0f);
-  if (enabled)
+  if ((double)*msg[1] != (double)0.0f)
     obj[0x15] |= 1;
   else
     obj[0x15] &= 0xfe;

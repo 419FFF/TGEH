@@ -4,6 +4,7 @@
 #include "ghidra.h"
 struct V4_13790 { int a, b, c, d; };
 
+#pragma code_seg(".text$reset")
 void func_00012DC0(void) {
  int func_000688D0(...);
  extern int D_003104B4,D_002EB028,D_00307DF8;
@@ -116,3 +117,4 @@ case 76:
  }while(i!=D_003104B4);
  func_00011DA0();func_0004F2E0();
 }
+#pragma code_seg()

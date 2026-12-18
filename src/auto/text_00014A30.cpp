@@ -3,33 +3,70 @@
 struct V3 { int x, y, z; };
 
 #pragma optimize("y", on)
+float func_00014A30(int origin,int basis,float* direction,float angle,float* output,float gravity)
+{
+ float func_00131210(float);float func_00131220(float);float func_00131610(float,float);float func_00131300(float);
+ void func_0012ED20(float*,float*,float); int func_0012E590(...),func_0012E6D0(...);
+ extern float D_001D280C,D_001D27B8,D_001D29FC,D_001D29F8,D_001D29E0,D_001D29F4,D_001D27B0;
+ float ratio,h,t=0.0f,tangent,y;
+ float delta[3],scaled[3];
+ bool still=func_00131210(direction[0])<=D_001D280C && func_00131210(direction[1])<=D_001D280C && func_00131210(direction[2])<=D_001D280C;
+ int i;
+ double speed;
+ for(i=0;i<5;++i) {
+  func_0012ED20(scaled,direction,t);
+  func_0012E590(scaled,basis);
+  func_0012E6D0(delta,scaled,origin);
+  h=func_00131220(delta[0]*delta[0]+delta[2]*delta[2]);
+  if(D_001D27B8==h){
+   ratio=func_00131220(D_001D29F4/gravity);
+   speed=D_001D27B8;tangent=0.0f;break;
+  }
+  y=delta[1];
+  ratio=func_00131610(y,h)+(double)angle;
+  if(ratio>D_001D29FC)ratio=1.39626348f;
+  else if(ratio<D_001D29F8)ratio=-1.39626348f;
+  tangent=func_00131300(ratio);
+  ratio=gravity/((y-tangent*h)*2.0f);
+  if(ratio>D_001D27B8)speed=func_00131220(ratio)*(double)h;
+  else speed=h;
+  ratio=h/speed;
+  if(still || ratio-t<=D_001D29E0)break;
+  t=ratio;
+ }
+ float inv=D_001D27B0/ratio;
+ output[0]=inv*delta[0];output[1]=tangent*speed;output[2]=inv*delta[2];
+ return ratio;
+}
+
 float func_00014C40(int p, int q, int r)
 {
   char func_00012120(...); int func_00011CB0(...); int func_0012F7A0(...); int func_000F8F40(...);
   int func_00069540(...); int func_00110060(...); char func_0011AFD0(...);
   extern float D_001D27B0; extern float D_001D27B8;
-  int a[3]; int b[3]; int c[3];
-  __declspec(align(16)) char m[64];
-  __declspec(align(16)) char m2[64];
-  int cnt[1]; int list[602];
-  int n; int i; int *e;
-  if (func_00012120(p, p + 0xe8, p + 0xf4, q, r)) return D_001D27B0;
-  a[0] = *(int*)(p + 0xf4); a[1] = *(int*)(p + 0xf8); a[2] = *(int*)(p + 0xfc);
-  func_00011CB0(m, q);
-  b[0] = *(int*)(p + 0xe8); b[1] = *(int*)(p + 0xec); b[2] = *(int*)(p + 0xf0);
-  func_0012F7A0(b, q);
-  c[0] = b[0]; c[1] = b[1]; c[2] = b[2];
-  n = func_00069540(q + 0x30, 0x42c80000, cnt, func_000F8F40(*(int*)(p + 0x2c)));
+  V3 *ps = (V3*)(p + 0xf4); V3 *pd = (V3*)(p + 0xe8);
+  struct { int cnt; int list[602]; int n; } buf;
+  int m[16];
+  __declspec(align(16)) union { V3 c; char raw[64]; } w;
+  V3 a; V3 b;
+  int i;
+  if (func_00012120(p, pd, ps, q, r)) return D_001D27B0;
+  a = *ps;
+  func_00011CB0(&m, q);
+  b = *pd;
+  func_0012F7A0(&b, q);
+  w.c = b;
+  buf.n = func_00069540(q + 0x30, 0x42c80000, &buf, func_000F8F40(*(int*)(p + 0x2c)));
   i = 0;
-  if (n != 0) {
-    e = list;
+  if (buf.n != 0) {
+    int *e = buf.list;
     do {
       if (*e != 0) {
-        func_00110060(*e, c);
-        if (func_0011AFD0(*e, m, a, m2)) return D_001D27B0;
+        func_00110060(*e, &w);
+        if (func_0011AFD0(*e, m, &a, &w)) return D_001D27B0;
       }
       i++; e += 3;
-    } while (i != n);
+    } while (i != buf.n);
   }
   return D_001D27B8;
 }
@@ -39,5 +76,5 @@ void func_00014D90(int p) { int *x=*(int**)(p+0x110); if(*x==1)*x=0; }
 #pragma optimize("y", on)
 void func_00014DB0(int p) { int *x=*(int**)(p+0x110); int v=*(int*)((char*)x+0x50); int t=(v!=0)?4:2; *x=t;}
 
-#pragma optimize("y", on)
-void func_00015680(int p) { int func_00116A90(...); int func_0004FA80(...); int func_0009C7A0(...); extern char D_001D2A30; unsigned int *x=(unsigned int*)func_00116A90(0x2dc,1,1); *(unsigned int**)(p+0x110)=x; x[1]=*(unsigned int*)(p+0x130); x[0]=0; func_0004FA80(p,x+2); unsigned int *y=(unsigned int*)func_0009C7A0(p,&D_001D2A30,0); x[0xb2]=*y;}
+void func_00015680(int p) { int func_00116A90(...); int func_0004FA80(...); int func_0009C7A0(...); extern char D_001D2A30; unsigned int *x; unsigned int *y; *(unsigned int **)(p + 0x110) = x = (unsigned int *)func_00116A90(0x2dc, 1, 1); x[1] = *(unsigned int *)(p + 0x130); x[0] = 0; func_0004FA80(p, x + 2); y = (unsigned int *)func_0009C7A0(p, &D_001D2A30, 0); x[0xb2] = *y; }
+#pragma optimize("s", on)

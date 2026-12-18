@@ -29,9 +29,9 @@ void func_00021500(int o)
  int func_0012ED20(void *,void *,float); int func_0012E590(...),func_0012F120(...),func_0012FE20(...),func_001105E0(...);
  char func_00012360(...); int func_00021410(...),func_00020D20(...),func_00110000(...),func_000A2370(...); int func_00088A50(int,float,int);
  float func_000A2310(...);
- int *s=*(int **)(o+0x110); float *f=(float *)s;
+ int *s=*(int **)(o+0x110); float *f=(float *)s; State21500 *state=(State21500*)s;
  float z,y,t; float timer; int v[3],w[3]; __declspec(align(16)) int m[16]; int *p;
- if(s[1]==0 && ((double)f[20]!=(double)D_001D27B8 || (double)f[21]!=(double)D_001D27B8 || (double)f[22]!=(double)D_001D27B8)) {
+ if(s[1]==0 && ((long double)D_001D27B8!=(long double)f[20] || (long double)D_001D27B8!=(long double)f[21] || (long double)D_001D27B8!=(long double)f[22])) {
  switch(s[0]) {
  case 0:
  timer=(double)f[43]-(double)D_001E461C; f[43]=(float)timer;
@@ -39,13 +39,13 @@ void func_00021500(int o)
  if(*((char*)s+0xbc)) func_00110330(*(int*)(o+0x2c),1);
  s[0]=1;
  case 1:
- *(Vector21500*)(s+38)=*(Vector21500*)(s+16);
- *(Vector21500*)(s+23)=*(Vector21500*)(s+20);
+ state->position.x=state->initial.x;state->position.y=state->initial.y;state->position.z=state->initial.z;
+ state->speed.x=state->velocity.x;state->speed.y=state->velocity.y;state->speed.z=state->velocity.z;
  p=func_0009C7A0(o,&D_001D32A0,0);
- *(Vector21500*)(s+26)=*(Vector21500*)p;
- z=func_00131760()*f[37]+f[34];
- y=func_00131760()*f[36]+f[33];
- f[29]=func_00131760()*f[35]+f[32]; f[30]=y;f[31]=z;
+ state->rotation.x=p[0];state->rotation.y=p[1];state->rotation.z=p[2];
+ z=(double)func_00131760()*(double)f[37]+(double)f[34];
+ y=(double)func_00131760()*(double)f[36]+(double)f[33];
+ f[29]=(double)func_00131760()*(double)f[35]+(double)f[32]; f[30]=y;f[31]=z;
  s[0]=2;
  case 2:
  func_0012ED20(v,s+23,D_001E461C);
@@ -54,10 +54,10 @@ void func_00021500(int o)
  func_0012F120(m);
  func_0012E590(s+26,s+29);
  func_0012FE20(m,s[26],s[27],s[28]);
- *(Vector21500*)(m+12)=*(Vector21500*)(s+38);
+ *(Vector21500*)(m+12)=state->position;
  func_001105E0(*(int*)(o+0x2c),m,1);
  func_0012ED20(w,(void*)(o+0x30),1.05f);
- if(func_00012360(o,o+0xe8,*(int*)(o+0xf4),w,(int)(double)**(float**)(s+46))) {
+ if(func_00012360(o,o+0xe8,*(int*)(o+0xf4),m,(int)(long double)**(float**)(s+46))) {
  *(int*)(D_00307DF8+0x178)=1;
  if(s[48]) func_00021410(o);
  }

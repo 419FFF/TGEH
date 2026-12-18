@@ -19,8 +19,11 @@ void __fastcall func_0013E4CE(int x) {
     func_00140F6C(x, &D_002E8B84);
 }
 
-long double _func_0013E4D8(long double a, long double b) { return a - (long long)(a / b) * b; }
-
+extern "C" double __cdecl fmod(double, double);
+#pragma intrinsic(fmod)
+double _func_0013E4D8(double dividend, double divisor) {
+    return dividend - divisor * (double)(long)(dividend / divisor);
+}
 void _func_0013E4F0(unsigned int n)
 {
     volatile char *p = (volatile char *)((char *)&n - n);
@@ -42,13 +45,18 @@ void _func_0013E531(void)
  func_0013EF1F(b);
 }
 
-void __fastcall func_0013E587(int a,int b) { extern int D_002E8C78; int x=D_002E8C78; (void)a;(void)b;(void)x; }
+void __fastcall func_0013E587(int a,int b) { extern int _D_002E8C78; int x=_D_002E8C78; (void)a;(void)b;(void)x; }
 
 void func_0013E58C(void) { extern int _D_002E8C78; void func_001414F4(int); func_001414F4(_D_002E8C78); }
 
-unsigned __int64 __fastcall _func_0013E5A0(unsigned int a,unsigned int b,unsigned int c){if(c>=0x40)return 0;if(c<0x20)return (((unsigned __int64)((b<<c)|(a>>(32-c)))<<32)|(unsigned int)(a<<c));return (unsigned __int64)(a<<(c&31))<<32;}
+__int64 __fastcall func_0013E5A0(unsigned int low,unsigned int high,unsigned char count){if(count>=0x40)return 0;if(count<0x20)return ((__int64)((high<<count)|(low>>(32-count)))<<32)|(unsigned int)(low<<count);return (__int64)((unsigned long long)(low<<(count&31))<<32);}
 
-unsigned int _func_0013E5C0(char *a,char *b,int n){if(n==0)return 0;int limit=0;while(limit<n&&a[limit]!=0)limit++;if(limit<n)limit++;int i=0;while(i<limit&&a[i]==b[i])i++;if(i==limit||a[i]==b[i])return 0;if((unsigned char)b[i]>(unsigned char)a[i])return 1;return 0;}
+int func_0013E5C0(const char *a, const char *b, unsigned int n)
+{
+    if (n == 0) return 0;
+    while (--n && *a && *a == *b) { a++; b++; }
+    return (unsigned char)*a - (unsigned char)*b;
+}
 
 char *_func_0013E600(char *hay,char *needle){extern int _func_0013EA56(char);char *start;if(!needle[0])return hay;if(!needle[1])return (char*)_func_0013EA56(needle[0]);for(start=hay;*start;start++){char *h=start,*n=needle;while(*n&&*h==*n){n++;h++;}if(!*n)return start;}return 0;}
 
@@ -117,5 +125,5 @@ void func_0013E9DB(void) {
     func_0013E983();
 }
 
-int __fastcall _func_0013EA40(int a,int b){int x=a;return b-1+(x-x);}
+char *__fastcall _func_0013EA40(char wanted, char *p) { char ch; do { ch = *p++; if (ch == wanted) return p - 1; } while (ch); return 0; }
 

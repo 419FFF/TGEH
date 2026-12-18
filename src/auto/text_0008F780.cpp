@@ -107,7 +107,7 @@ void func_0008FBD0(void)
   return;
 }
 
-void func_0008FBF0(void) { extern int D_00304144; extern char D_00302E20; extern float D_001D27B8; int func_0008F9E0(...); int count=D_00304144; char *p=&D_00302E20; int i=0; if(count){ if(count>0){ do { float x=*(float*)(p+0x14)-*(float*)(p+0xc); *(float*)(p+0x14)=x; if(x<D_001D27B8){ D_00304144=--count; p-=0x70; for(int j=0;j<0x1c;j++) ((int*)p)[j]=((int*)(p+0x70))[j]; i--; } i++; p+=0x70; } while(i<count); } } func_0008F9E0(); }
+void func_0008FBF0(void) { struct S { int a[3]; float c; int d; float t; int r[22]; }; extern int D_00304144; extern int D_00302E20[0x380]; extern float D_001D27B8; int func_0008F9E0(...); S *p=(S*)D_00302E20; if(D_00304144){ int i=0; int n=D_00304144; if(n>0){ S *end=p+n; do { if((p->t-=p->c)<D_001D27B8){ n--; end--; D_00304144=n; i--; memcpy(p,end,sizeof(S)); n=D_00304144; p--; } i++; p++; } while(i<n); } } func_0008F9E0(); }
 
 #pragma optimize("y", on)
 void func_0008FC60(void)

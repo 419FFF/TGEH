@@ -219,12 +219,14 @@ int func_0011BF40(int,int);
 int func_0011BDD0(int,int);
 int func_0011B990(int);
 struct Blk0600 { char b[0x600]; };
-void func_0008D760(int i)
+#pragma optimize("py", on)
+void func_0008D760(int index)
 {
-    i = (int)&D_002FE0D0 + i * 0x600;
-    func_00011CB0(i);
+    typedef char Entry[1536];
+    Entry *entries = (Entry *)&D_002FE0D0;
+    func_00011CB0((int)&entries[index]);
 }
-
+#pragma optimize("", on)
 void func_0008D780(int index,int *values) { float func_00131290(...); extern float D_002FE110,D_002FE114,D_002FE118,D_002FE11C; if(!values)return; int off=index*0x600; *(float *)((char *)&D_002FE110+off)=func_00131290(values[0],0,0x3f800000); *(float *)((char *)&D_002FE114+off)=func_00131290(values[1],0,0x3f800000); *(float *)((char *)&D_002FE118+off)=func_00131290(values[2],0,0x3f800000); *(float *)((char *)&D_002FE11C+off)=func_00131290(values[3],0,0x3f800000); }
 
 void func_0008D800(int param_1)

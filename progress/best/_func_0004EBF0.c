@@ -1,0 +1,3 @@
+/* _func_0004EBF0: the closest attempt so far, 68.1% match, by codex-gpt-6-luna-medium-10; it belongs in src/auto/text_0004EA60.cpp */
+
+void _func_0004EBF0(int p){ int *o=(int*)_func_00116A90(0x254,1,1); *(int**)(p+0x110)=o; o[0x18]=*(int*)(p+0x134); _func_0004FA80(p,o); int n=_func_0013E3F4((int)(*(float*)(p+0x138)/(*(float*)(*(int*)(p+0x130)+0x74))),p); o[0x1a]=_func_00048720(_D_00307D10,n*2); *o=5; _func_00056D50(p,o); *(int*)(p+0x17c)=0; *(int*)(p+0x180)=0x3f800000; *(int*)(p+0x184)=0;*(int*)(p+0x188)=0;*(int*)(p+0x18c)=0;*(int*)(p+0x190)=0;*(int*)(p+0x194)=0;*(int*)(p+0x198)=0;*(int*)(p+0x19c)=0x3f800000;*(int*)(p+0x1a0)=0;*(unsigned char*)(p+0x10)|=0x80;}

@@ -1,0 +1,3 @@
+/* _func_000DA0A0: the closest attempt so far, 85.1% match, by codex-gpt-6-luna-medium-9; it belongs in src/auto/text_000D9430.cpp */
+
+void __cdecl _func_000DA0A0(void) { extern int _D_0031E514; extern char _D_001DB34C; extern float _D_001DB348,_D_001D27B8; extern int __cdecl _func_001031C0(int,void*,int); extern void __cdecl _func_00103990(int); extern void __cdecl _func_000D9C50(void); int p=_D_0031E514; int x=_func_001031C0(*(int *)(p+0x10),&_D_001DB34C,0); _func_00103990(x); float *t=(float *)(p+0xc08); double f=(double)*t-(double)_D_001DB348; *t=(float)f; if(f<(double)_D_001D27B8){ *(int *)t=0; _func_000D9C50(); } }

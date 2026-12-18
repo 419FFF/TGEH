@@ -10,6 +10,61 @@ struct S_000C44A0 { int obj; char on; char pad[3]; float x, y, z, vx, vy; int w;
 struct Q_000C44A0 { float x, y, z, w; };
 struct P_000C48B0 { float w; char on; char pad[3]; float x, y, z; };
 
+void func_000C3BE0(void) {
+ extern float D_00314FA8,D_00314FAC,D_00314FB0,D_00315C80,D_00315C84,D_00315C88,D_00314F70,D_00314F74,D_00314F78;
+ extern float D_001D9CC0,D_001D9CBC,D_001D9CB8,D_001D9CB4,D_001D9CB0,D_001D4EB0,D_001D35FC;
+ extern float D_00315720,D_003159BC;
+ extern char D_0031599C,D_003159A0,D_00315C8C,D_003159D5,D_00315CA5;
+ extern S_000C3F00_A D_00315714[10]; extern S_000C3F00_B D_003159B4[5];
+ extern int D_00315018,D_00314F00;
+ unsigned char func_0011B020(int,void*,void*,void*,int,void*);
+ int scratch[5]; float *v=(float*)scratch; float out[3]; char buf[64];
+ D_0031599C=0;
+ D_00314F70=D_00314FA8*D_001D9CC0+D_00315C80;
+ D_00314F74=D_00314FAC*D_001D9CBC+D_00315C84;
+ D_00314F78=D_00314FB0+D_00315C88+D_001D9CB8;
+ float *p=&D_00315720;
+ do {
+ if(*((char*)p-12) && *((char*)p-11)){
+ long double dz=(long double)*p-D_00315C88;
+ long double scale=(long double)D_001D9CB4*dz;
+ ((int*)v)[2]=*(int*)p;
+ v[0]=D_00314FA8; v[0]*=(float)scale; v[0]*=D_001D9CC0;v[0]+=D_00315C80;
+ v[1]=(float)scale;v[1]*=D_00314FAC;v[1]*=D_001D9CBC;v[1]+=D_00315C84;
+ if((float)fabs((long double)v[0]-p[-2])<D_001D4EB0 && (float)fabs((long double)v[1]-p[-1])<D_001D4EB0){
+ if((float)dz<D_001D9CB0){
+ *((char*)p+0x1c)=1;
+ *(int*)&D_00314F70=((int*)v)[0];*(int*)&D_00314F74=((int*)v)[1];*(int*)&D_00314F78=((int*)v)[2];
+ D_0031599C=1;
+ }
+ }else *((char*)p+0x1c)=0;
+ }
+ p+=16;
+ }while((int)p<(int)&D_003159A0);
+ if(func_0011B020(D_00315018,&D_00315C80,&D_00314F70,out,0,buf)){
+ *(int*)&D_00314F70=((int*)out)[0];*(int*)&D_00314F74=((int*)out)[1];*(int*)&D_00314F78=((int*)out)[2];
+ }
+ if(D_00314F00==7){
+ p=&D_003159BC;
+ do {
+ if(((unsigned int*)p)[4]!=0){
+ long double scale=((long double)*p-D_00315C88)*D_001D9CB4;
+ int z=*(int*)p;
+ float x=(float)((long double)D_00314FA8*scale*D_001D9CC0+D_00315C80);
+ long double y=scale*D_00314FAC*D_001D9CBC+D_00315C84;
+ if((float)fabs((long double)x-p[-2])<D_001D35FC && (float)fabs(y-p[-1])<D_001D35FC){
+ *((char*)p+0x19)=1;
+ D_00314F74=(float)y;D_00314F70=x;*(int*)&D_00314F78=z;D_0031599C=1;
+ } else *((char*)p+0x19)=0;
+ }
+ p+=36;
+ }while((int)p<(int)&D_00315C8C);
+ }else{
+ char *q=&D_003159D5;
+ do{*q=0;q+=0x90;}while((int)q<(int)&D_00315CA5);
+ }
+}
+
 void func_000C3E40(void) {
  extern unsigned char D_00315718;extern float D_00314F60,D_001D2B98,D_00314F64,D_00314F68,D_001D4EB0,D_0031601C;extern int D_00315CC8,D_00315998,D_00315F88;float fabsf(float);int func_00103990(...),func_00110330(...);float *p=(float *)&D_00315718;
  do{if(*((char *)p-4)&&!*((char *)p-3)&&fabsf(p[0]-D_00314F60)<D_001D2B98&&fabsf(p[1]-D_00314F64)<D_001D2B98&&fabsf(p[2]-D_00314F68)<D_001D4EB0){func_00103990(D_00315CC8,0);*((char *)p-4)=0;++D_00315998;D_0031601C=(float)D_00315998/(float)D_00315F88;func_00110330(*(int *)(*(int *)((char *)p-8)+0x2c),0);}p+=16;}while(p<(float *)&D_00315998);
@@ -164,8 +219,7 @@ void func_000C44A0(float a, float b, int n)
 {
   extern char D_00315194, D_00315454;
   extern float D_001D35FC, D_001D41D4, D_00314F64, D_00314F68, D_00314F60, D_001D27B0, D_001D9CC8, D_001D9CCC;
-  extern int D_00315CC4, D_00315190, D_00315198, D_003151A0, D_003151A4, D_003151A8, D_003151AC, D_003151B0, D_00315718, D_00315720;
-  extern float D_0031519C, D_0031571C;
+  extern int D_00315CC4, D_00315190, D_00315198, D_0031519C, D_003151A0, D_003151A4, D_003151A8, D_003151AC, D_003151B0, D_00315718, D_0031571C, D_00315720;
   int func_0012F120(void *), func_0012FE20(void *, int, int, int), func_001105E0(int, void *, int), func_00110330(int, int), func_00110000(int), func_00103990(int, int);
   __declspec(align(16)) struct { char pad[0x30]; int x, y, z; } buf;
   int i = 0;
@@ -202,6 +256,70 @@ found:
   func_00110330(*(int *)(*(int *)((char *)&D_00315190 + i) + 0x2c), 1);
   func_00110000(*(int *)(*(int *)((char *)&D_00315190 + i) + 0x2c));
   func_00103990(D_00315CC4, 0);
+}
+
+void func_000C4600(void)
+{
+  extern char D_00315454, D_00315714;
+  extern int D_00315450, D_00315458, D_0031545C, D_00315460, D_0031546C, D_00315474;
+  extern float D_00315464, D_00315468, D_00315478;
+  extern float D_00314F80, D_00314F84, D_00314F88, D_00314F60, D_00314F64, D_00314F68;
+  extern float D_001D4F28, D_001D3418, D_001D27B0, D_001D9CD0, D_001D27F8;
+  extern int D_00315CCC;
+  double func_00131230(float);
+  double func_00131250(float);
+  double func_00131760(void);
+  int func_0012F120(void *);
+  int func_0012FE20(void *, int, int, int);
+  int func_001105E0(int, void *, int);
+  int func_00110330(int, int);
+  int func_00110000(int);
+  int func_00103990(int, int);
+  __declspec(align(16)) struct {
+    char pad[0x30];
+    int x;
+    int y;
+    int z;
+  } buf;
+  int n, i;
+  char *p;
+  float f, x;
+  double y, k;
+
+  for (n = 0; n < 8; n++) {
+    i = 0;
+    p = &D_00315454;
+    do {
+      if (*p == 0) {
+        i *= 0x2c;
+        f = (float)n * D_001D4F28;
+        *(int *)((char *)&D_00315458 + i) = *(int *)&D_00314F80;
+        *(int *)((char *)&D_0031545C + i) = *(int *)&D_00314F84;
+        *(int *)((char *)&D_00315460 + i) = *(int *)&D_00314F88;
+        x = (float)(func_00131230(f) * D_001D3418 + D_00314F60 - D_00314F80);
+        y = func_00131250(f) * D_001D3418 + D_00314F64 - D_00314F84;
+        *(int *)((char *)&D_0031546C + i) = 0xc4fa0000;
+        *((char *)&D_00315454 + i) = 1;
+        *(int *)((char *)&D_00315474 + i) = 0;
+        k = D_001D27B0 / (D_00314F68 - D_00314F88);
+        *(float *)((char *)&D_00315464 + i) = (float)(k * x * D_001D9CD0);
+        *(float *)((char *)&D_00315468 + i) = (float)(y * k * D_001D9CD0);
+        *(float *)((char *)&D_00315478 + i) = (float)(func_00131760() * D_001D27F8 - D_001D3418);
+        func_0012F120(&buf);
+        func_0012FE20(&buf, 0, 0, 0);
+        buf.x = *(int *)((char *)&D_00315458 + i);
+        buf.y = *(int *)((char *)&D_0031545C + i);
+        buf.z = *(int *)((char *)&D_00315460 + i);
+        func_001105E0(*(int *)(*(int *)((char *)&D_00315450 + i) + 0x2c), &buf, 0);
+        func_00110330(*(int *)(*(int *)((char *)&D_00315450 + i) + 0x2c), 1);
+        func_00110000(*(int *)(*(int *)((char *)&D_00315450 + i) + 0x2c));
+        func_00103990(D_00315CCC, 0);
+        break;
+      }
+      p += 0x2c;
+      i++;
+    } while ((int)p < (int)&D_00315714);
+  }
 }
 
 void func_000C47A0(void)

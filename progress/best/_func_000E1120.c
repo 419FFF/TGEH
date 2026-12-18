@@ -1,0 +1,37 @@
+/* _func_000E1120: the closest attempt so far, 91.2% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_000E08C0.cpp */
+
+void func_000E1120(void)
+{
+  extern int D_0031FE80, D_00308158, D_0031FE84, D_0031FEA4, D_0031FEA8, D_0031FE8C, D_0031FECC;
+  extern int D_0031FEE4, D_0031FEDC, D_0031FEE0, D_0031FEE8, D_0031FEEC;
+  extern int D_0031FE94, D_0031FE98, D_0031FE9C, D_0031FEA0;
+  extern char D_001DBB54, D_0031FE40, D_001DBB44, D_001DBB34, D_001DBB24, D_001DBB14, D_001DBB04;
+  extern char D_001D6B24, D_001D6B1C, D_001D6B14, D_001D6B0C;
+  extern unsigned short D_0031151E;
+  int func_00110300(...), func_00110060(...), func_00103210(...), func_0009CBE0(...), func_00110330(...);
+  int h, s;
+  h = D_0031FE80 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBB54, 0);
+  if (h != 0) {
+    func_00110060(h, &D_0031FE40);
+    D_0031FE84 = 0;
+    D_0031FEA4 = 0;
+    D_0031FEA8 = 0;
+    D_0031FE8C = 0;
+    D_0031FECC = 0;
+    D_0031FEE4 = func_00103210(&D_001DBB44);
+    D_0031FEDC = func_00103210(&D_001DBB34);
+    D_0031FEE0 = func_00103210(&D_001DBB24);
+    D_0031FEE8 = func_00103210(&D_001DBB14);
+    D_0031FEEC = func_0009CBE0(&D_001DBB04);
+    D_0031151E |= 0x100;
+    s = *(int *)(D_00308158 + 0x2c);
+    D_0031FE94 = func_00110300(s, &D_001D6B24, 0);
+    D_0031FE98 = func_00110300(s, &D_001D6B1C, 0);
+    D_0031FE9C = func_00110300(s, &D_001D6B14, 0);
+    D_0031FEA0 = func_00110300(s, &D_001D6B0C, 0);
+    func_00110330(D_0031FE94, 1);
+    func_00110330(D_0031FE98, 1);
+    func_00110330(D_0031FE9C, 1);
+    func_00110330(D_0031FEA0, 1);
+  }
+}

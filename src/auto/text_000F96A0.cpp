@@ -397,6 +397,22 @@ unsigned char func_000FA580(void){extern int D_00324B68;unsigned char r=0;int p=
 
 void func_000FA5B0(int param_1,int param_2,int param_3) { extern int D_00324B68; int p=D_00324B68;while(p){int node=*(int*)(p+8);p=*(int*)p;if(node!=param_1&&*(int*)(node+0xc)==param_2&&*(int*)(node+0x10)==param_3)*(unsigned int*)(node+0x18)=*(unsigned short*)(*(int*)(node+0x10)+6);}}
 
+void func_000FA600(void)
+{
+ extern int D_00324B68;
+ extern int D_00324B74;
+ void func_0011C3E0(...);
+ void func_0011C3B0(...);
+ int value = D_00324B68;
+ if (!value) return;
+ for (;;) {
+  func_0011C3E0(value);
+  func_0011C3B0(&D_00324B74, value, value);
+  value = D_00324B68;
+  if (!value) break;
+ }
+}
+
 void func_000FA640(int param_1, char param_2)
 {
   if (param_2 != '\0') {

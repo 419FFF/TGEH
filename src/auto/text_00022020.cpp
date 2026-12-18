@@ -325,7 +325,7 @@ q[_D_002EB5DC]=_D_0030C630[n];_D_002EB5D8=(int)q;++_D_002EB5DC;
 }}
 ++_D_002EB5E0;
 _func_00110060(*(int*)(a+0x2c),p+0x98);
-float f=_func_00047510(p[0xa0],p[0xa2]);*(float*)(p+0xb6)=f;*(float*)(p+0xb7)=f;
+double f=_func_00047510(p[0xa0],p[0xa2]);*(float*)(p+0xb6)=f;*(float*)(p+0xb7)=f;
 int* v=(int*)_func_0009C7A0(a,&_D_001D33D0,1);
 _func_000A22B0(a+100,1,v[1],v[1],v[2],0);
 _func_00115170(*(int*)(a+0x98),0,m1);
@@ -337,9 +337,9 @@ v=(int*)_func_0009CC90(a,&_D_001D33A4)+21;p[28]=v[0];p[29]=v[1];p[30]=v[2];
 v=(int*)_func_0009C7A0(a,&_D_001D338C,0);if(v){p[28]=v[0];p[29]=v[1];p[30]=v[2];}
 memcpy((void*)(a+0xa0),(void*)_func_0009CC90(a,&_D_001D337C),0x70);
 float* q=(float*)_func_0009C7A0(a,&_D_001D2878,0);
-if(q)*((char*)p+0x2f5)=(char)(__int64)(double)*q;else *((char*)p+0x2f5)=1;
+if(q)*((char*)p+0x2f5)=(char)(unsigned int)(double)*q;else *((char*)p+0x2f5)=1;
 q=(float*)_func_0009C7A0(a,&_D_001D3370,0);
-if(q){switch((int)(__int64)(double)*q){case 2:*p=13;break;case 3:*p=15;break;default:*p=0;}}
+if(q){switch((unsigned int)(double)*q){case 2:*p=13;break;case 3:*p=15;break;default:*p=0;}}
 *(int*)name=_D_001D3364;*(int*)(name+4)=_D_001D3368;*(short*)(name+8)=_D_001D336C;
 for(i=0;i<3;++i){name[8]=(char)i+'1';p[0xb0+i]=_func_001031C0(a,name);}
 *(float*)(p+0xbc)=(double)(_func_0009A8A0()+(double)_D_001D27B0)*_D_001D31C8;

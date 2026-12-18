@@ -81,10 +81,11 @@ void func_000F0C60(void)
   if (D_002EECA0 == 6) return;
   for (i = 0; i < 3; i++) {
     switch (i) {
-    case 0: f = (D_00313A78 + 0.0) * D_001D29E0; break;
-    case 1: f = (D_00313A7A + 0.0) * D_001D29E0; break;
-    case 2: f = (D_00313A7C + 0.0) * D_001D29E0; break;
+    case 0: f = D_00313A78; break;
+    case 1: f = D_00313A7A; break;
+    case 2: f = D_00313A7C; break;
     }
+    f = f * 0.1f;
     func_0012F120(m);
     m[12] = -(f * (long double)D_001D5278 - D_001DCDF4);
     func_0010FF70(D_00324698[i], m);

@@ -316,18 +316,16 @@ int func_000D2D40(int key)
 }
 #pragma optimize("", on)
 #pragma optimize("y", on)
-unsigned char __fastcall func_000D2D70(void* p,int a,int b) {
+unsigned char func_000D2D70(void* p,int a,int b) {
  extern float _D_001D27B8,_D_001D27B0;
  *(char*)((char*)p+0xe0)=1;
- if (*(char*)((char*)p+a*8+0xe4)) {
-   if (*(float*)((char*)p+a*8+0xe8) <= _D_001D27B8) { *(char*)((char*)p+a*8+0xe4)=0; return 1; }
-   *(float*)((char*)p+a*8+0xe8)-=_D_001D27B0; return 0;
+ if (!*(char*)((char*)p+a*8+0xe4)) {
+   if (!*(char*)((char*)p+b*8+0xe4)) return 0;
+   a=b;
  }
- if (*(char*)((char*)p+b*8+0xe4)) {
-   if (*(float*)((char*)p+b*8+0xe8) <= _D_001D27B8) { *(char*)((char*)p+b*8+0xe4)=0; return 1; }
-   *(float*)((char*)p+b*8+0xe8)-=_D_001D27B0;
- }
- return 0;
+ if (*(float*)((char*)p+a*8+0xe8) > _D_001D27B8) { *(float*)((char*)p+a*8+0xe8)-=_D_001D27B0; return 0; }
+ *(char*)((char*)p+a*8+0xe4)=0;
+ return 1;
 }
 
 void func_000D2ED0(void* obj,void* out) {

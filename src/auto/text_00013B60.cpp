@@ -4,7 +4,7 @@
 struct Vec13B60 { float x, y, z; };
 
 #pragma optimize("t", on)
-void func_00013B60(char *p)
+void func_00013B60(int p)
 {
  int func_0007E470(...), func_000A22B0(...), func_00047960(...), func_001100A0(...), func_0012F7A0(...), func_0012ECA0(...), func_000A2370(...), func_00110060(...), func_0009C7A0(...), func_0003F820(...);
  float func_0012EA60(...); char func_00012120(...);
@@ -41,7 +41,9 @@ void func_00013B60(char *p)
  }
  v=(int*)s[1]; func_000A22B0(p+100,1,v[0],v[1],v[2],0x3e4ccccd); *s=3;
  *(char*)(p+0x174)=0; return;
- case 3:
+ case 3: break;
+ default: goto done;
+ }
  if (!func_000A2370(p+100)) { *s=0; s[10]=s[11]; *(char*)(p+0x174)=0; return; }
  func_00110060(*(int*)(p+0x2c),m);
  v=(int*)func_0009C7A0(p,&D_001D2878,0);
@@ -54,7 +56,7 @@ void func_00013B60(char *p)
  clear:
  q[0x26]=0; q[0x27]=0; q[0x28]=0;
  }
- }
+ done:
  *(char*)(p+0x174)=0; return;
  special: if(q[0xc4]>=5) goto setflag; *((char*)q+0x347)=1; goto clear;
 }

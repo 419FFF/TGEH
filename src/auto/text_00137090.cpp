@@ -79,14 +79,24 @@ void func_00137260(float a0, float a1, float a2, float a3, int *a4, int *a5)
     func_00137AB0();
 }
 
-void *func_001373A0(void)
+void * func_001373A0(void)
 {
- extern unsigned int D_00332298[32]; extern unsigned int D_0033231C; extern unsigned int D_001E8B70;
- int __stdcall func_00165A09(...); int func_00133CF0(...); unsigned int i;
- for(i=0;i<32;i++)D_00332298[i]=0;
- func_00165A09(&D_001E8B70,0,0,D_0033231C,0x200,0x200,0,1);
- func_00133CF0(0x200,0x200,1,1,D_00332298,D_0033231C);
- return D_00332298;
+  extern undefined D_00332298;
+  int __stdcall func_00165A09(int, int, int, int, int, int, int, int);
+  extern undefined D_001E8B70;
+  extern int D_0033231C;
+  int func_00133CF0(...);
+  undefined4 *puVar2;
+  int iVar1;
+  
+  puVar2 = (undefined4 *)((undefined *)&D_00332298);
+  for (iVar1 = 0x20; iVar1 != 0; iVar1 = iVar1 + -1) {
+    *puVar2 = 0;
+    puVar2 = puVar2 + 1;
+  }
+  func_00165A09((int)(((undefined *)&D_001E8B70)), (int)(0), (int)(0), (int)(D_0033231C), (int)(0x200), (int)(0x200), (int)(0), (int)(1));
+  func_00133CF0(0x200,0x200,1,1,((undefined *)&D_00332298),D_0033231C);
+  return ((undefined *)&D_00332298);
 }
 
 void func_00137400(void)
@@ -168,16 +178,17 @@ unsigned char func_00137690(int* s) {
 }
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
-unsigned int func_00137870(float a,float b,float c,float d)
-{
+#pragma optimize("s", on)
+unsigned int func_00137870(float a,float b,float c,float d) {
  extern float D_001D66D8;
- int x=(int)(a*D_001D66D8);
- int y=(int)(b*D_001D66D8);
- int z=(int)(c*D_001D66D8);
- int w=(int)(d*D_001D66D8);
- return ((x&255)<<24)|((w&255)<<16)|((y&255)<<8)|(z&255);
+ int pixels[4];
+ pixels[0]=(int)(a*D_001D66D8);
+ pixels[1]=(int)(d*D_001D66D8);
+ pixels[2]=(int)(b*D_001D66D8);
+ pixels[3]=(int)(c*D_001D66D8);
+ return (pixels[0]&255)|((pixels[1]&255)<<8)|((pixels[2]&255)<<16)|((pixels[3]&255)<<24);
 }
-
+#pragma optimize("", on)
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 void func_001378E0(int a, unsigned int b)

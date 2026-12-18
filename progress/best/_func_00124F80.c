@@ -1,0 +1,3 @@
+/* _func_00124F80: the closest attempt so far, 72.0% match, by codex-gpt-6-luna-medium-13; it belongs in src/auto/text_00124700.cpp */
+
+unsigned char _func_00124F80(int p1,int p2) { int _func_0011BDD0(...); int _func_00116490(...); int owner=*(int *)(*(int *)(p1+4)+8); int item=_func_0011BDD0(*(int *)(owner+0x30),0); if(item==0)return 0; if(*(int *)(item+4)==0){--*(short *)(*(int *)(owner+0x30)+0x2a);return 0;} float a,b; int x,y; _func_00116490(owner,*(int *)(item+4),&x); unsigned int i=0,n=*(unsigned int *)item; if(n>0) do { float v1=*(float *)(*(int *)(*(int *)(item+8)+x*4)+i*4); float v2=*(float *)(*(int *)(*(int *)(item+8)+y*4)+i*4); *(float *)(*(int *)(p2+0xf8)+i*4)=a*v1+b*v2; ++i; }while(i<n); --*(short *)(*(int *)(owner+0x30)+0x2a);return 1;}

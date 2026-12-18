@@ -1,15 +1,9 @@
 /* 10 functions from 0x000204F0 to 0x0002142E, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "string.h"
 
-void __fastcall func_000204F0(int param_1)
-{
- *(undefined4 *)(param_1+0x17c)=0;
- *(undefined4 *)(param_1+0x180)=0x3f800000;*(undefined4 *)(param_1+0x184)=0x3f800000;
- *(undefined4 *)(param_1+0x188)=0x3f800000;*(undefined4 *)(param_1+0x18c)=0x3f800000;
- *(undefined4 *)(param_1+0x190)=0x3f800000;*(undefined4 *)(param_1+0x194)=0x3f800000;
- *(undefined4 *)(param_1+0x198)=0x3f800000;*(undefined4 *)(param_1+0x19c)=0x3f800000;*(undefined4 *)(param_1+0x1a0)=0;
-}
+void __fastcall func_000204F0(int param_1) { unsigned int *p=(unsigned int *)param_1; unsigned int zero=0; unsigned int one=0x3f800000; p[0x17c/4]=zero; p[0x180/4]=one; p[0x184/4]=one; p[0x188/4]=one; p[0x18c/4]=one; p[0x190/4]=one; p[0x194/4]=one; p[0x198/4]=one; p[0x19c/4]=one; p[0x1a0/4]=zero; }
 
 void func_00020540(int p)
 {
@@ -79,6 +73,90 @@ void func_00020D20(int param_1)
  }
 }
 
+void func_00020DC0(int p)
+{
+  int func_00020D20(...); int func_00110060(...); int func_00110330(...);
+  float func_000A2310(...);
+  int func_001105E0(...); int func_00110000(...); int func_00110480(...); int func_000A22B0(...);
+  int ctx = *(int *)(p + 0x110);
+  int slots, saved;
+  int e;
+  unsigned int best;
+  float bv;
+  unsigned int i;
+  __declspec(align(16)) char buf[76];
+  if (*(int *)(ctx + 0xc4) != 0xff) func_00020D20(p);
+  saved = **(int **)(*(int *)(p + 0x2c) + 0x2c);
+  slots = *(int *)(ctx + 0xc0);
+  func_00110060(*(int *)(p + 0x2c), buf);
+  func_00110330(*(int *)(p + 0x2c), 0);
+  e = slots + 0x34;
+  best = 0xff;
+  *(int *)&bv = 0xbf800000;
+  i = 0;
+  while (i < 8) {
+    if (*(int *)(e + 0x38) == 0) break;
+    if (!(func_000A2310(e) <= bv)) { *(int *)&bv = 0; best = i; }
+    i++;
+    e += 0x40;
+  }
+  if (i >= 8) {
+    func_00020D20(*(int *)(best * 0x40 + 0x6c + slots));
+    i = best;
+  }
+  slots += i * 0x40;
+  *(int *)(slots + 0x6c) = p;
+  *(unsigned int *)(ctx + 0xc4) = i;
+  func_00110330(*(int *)(slots + 0x30), 1);
+  func_001105E0(*(int *)(slots + 0x30), buf, 0);
+  func_00110000(*(int *)(slots + 0x30));
+  func_00110480(saved, *(int *)(slots + 0x30), 8);
+  func_000A22B0(slots + 0x34, 1, 1, 0x18, 0x41c00000, 0);
+  *(int *)(ctx + 0xc8) = *(int *)(p + 0x2c);
+  *(int *)(p + 0x2c) = *(int *)(slots + 0x30);
+  if (*(int *)(p + 0x60) != 0) *(unsigned char *)(*(int *)(p + 0x60) + 0x38) |= 1;
+}
+
+int func_00020F20(char *name)
+{
+ extern int *D_002EB5CC;
+ extern char D_001D29C7;
+ int func_00116A90(...),func_00131990(...),func_000EBB10(...),func_00110170(...),func_00110330(...),func_0011C3B0(...),func_0011B4F0(...);
+ int *node;
+ int obj;
+ char buf[0x7c];
+ int loc[5];
+ unsigned int i;
+ int *p;
+ for(node=D_002EB5CC;node!=0;node=(int*)*node){
+  obj=node[2];
+  if(func_0011B4F0(name,obj+0xc)==0){
+   ++*(int*)(obj+0x2c); return obj;
+  }
+ }
+ obj=func_00116A90(0x230,1,1);
+ strcpy((char*)(obj+0xc),name);
+ *(int*)(obj+0x2c)=1;
+ strcpy(buf,"models/");
+ strcat(buf,name);
+ strcat(buf,"/");
+ func_00131990(buf);
+ strcpy(buf+4,name);
+ strcat(buf,".mdl");
+ for(i=0,p=(int*)(obj+0x30);i!=8;i++,p+=0x10){
+  loc[0]=loc[1]=loc[2]=0;
+  loc[3]=(int)(p+1);
+  *(unsigned short*)&loc[4]=1;
+  func_000EBB10(buf+4,loc);
+  *p=loc[0];
+  func_00110170(loc[0]);
+  func_00110330(*p,0);
+ }
+ func_00131990(&D_001D29C7);
+ func_0011C3B0(&D_002EB5CC,obj,obj);
+ return obj;
+}
+
 void _func_00020D20(void *);
 void _func_00088940(void *, int);
 void _func_0009CDE0(void *);
@@ -106,6 +184,57 @@ void _func_000210D0(char *a)
             _func_00116FB0(b);
         }
     }
+}
+
+void func_00021140(int o)
+{
+ extern int D_00307D04; extern char D_001D32BC, D_001D32B4, D_001D32A0, D_001D3294, D_001D3288, D_001D327C, D_001D3270, D_001D3264, D_001D3258, D_001D3248, D_001D323C, D_001D2E3C;
+ extern float D_001D27F8, D_001D27B8;
+ int func_00116800(...); int func_00116A90(...); int func_00116820(...); int func_0009D110(...); int func_001105E0(...); int func_00110000(...);
+ int *func_0009C7A0(...); int func_0012F610(...); float func_00131220(...); void func_0012ECA0(int, float); int func_0012E6D0(...); float func_00131760(...); int func_00020F20(...);
+ int *s; float *f; float r; int *q; float *g; int *e; int i;
+ func_00116800(D_00307D04);
+ *(int *)(o + 0x110) = func_00116A90(0xd0, 1, 1);
+ func_00116820();
+ s = *(int **)(o + 0x110);
+ f = (float *)s;
+ for (i = 0; i < 0x34; i++) s[i] = 0;
+ func_0009D110(o, s + 4);
+ func_001105E0(*(int *)(o + 0x2c), s + 4, 0);
+ func_00110000(*(int *)(o + 0x2c));
+ q = func_0009C7A0(o, &D_001D32BC, 0);
+ r = 200.0f;
+ if (q) r = *(float *)q;
+ g = (float *)func_0009C7A0(o, &D_001D32B4, 0);
+ if (g) f[0x2d] = *g * D_001D27F8; else f[0x2d] = 1000.0f;
+ g = (float *)func_0009C7A0(o, &D_001D32A0, 0);
+ if (g && g[0] == D_001D27B8 && g[1] == D_001D27B8 && g[2] == D_001D27B8) {
+  f[0x14] = 0; f[0x15] = 1.0f; f[0x16] = 0;
+ } else {
+  f[0x14] = 0; f[0x15] = 0; f[0x16] = 1.0f;
+  func_0012F610(s + 0x14, s + 4);
+ }
+ func_0012ECA0((int)(s + 0x14), func_00131220(r * f[0x2d] + r * f[0x2d]) / f[0x15]);
+ q = func_0009C7A0(o, &D_001D3294, 0);
+ if (q) s[0x29] = *q;
+ g = (float *)func_0009C7A0(o, &D_001D3288, 0);
+ if (g) f[0x2a] = *g - f[0x29];
+ q = func_0009C7A0(o, &D_001D327C, 0);
+ if (q) { s[0x20] = q[0]; s[0x21] = q[1]; s[0x22] = q[2]; }
+ q = func_0009C7A0(o, &D_001D3270, 0);
+ if (q) func_0012E6D0(s + 0x23, q, s + 0x20);
+ g = (float *)func_0009C7A0(o, &D_001D3264, 0);
+ if (g) f[0x2c] = f[0x11] + *g; else s[0x2c] = s[0x11];
+ g = (float *)func_0009C7A0(o, &D_001D3258, 0);
+ if (g && *g != D_001D27B8) *(char *)(s + 0x2f) = 1;
+ s[0x2e] = (int)func_0009C7A0(o, &D_001D3248, 0);
+ s[0] = 1;
+ g = (float *)func_0009C7A0(o, &D_001D323C, 0);
+ if (g) { f[0x2b] = func_00131760() * *g; s[0] = 0; }
+ s[1] = 0;
+ q = func_0009C7A0(o, &D_001D2E3C, 0);
+ if (q) s[0x30] = func_00020F20(*q);
+ s[0x31] = 0xff;
 }
 
 void func_00021410(int param_1)

@@ -16,7 +16,7 @@ void func_000E5AC0(void)
     void func_00103990(int, int);
     void func_00110060(int, void *);
     void func_0007E330(void *);
-    void func_000120B0(int, float, int, int);
+    void func_000120B0(char *, float, int, int);
     void func_000E45C0(int, int);
     void func_000E3C00(int, int);
     int func_001100A0(int, void *);
@@ -31,17 +31,17 @@ void func_000E5AC0(void)
     int iVar7 = func_0009CBE0(D_001D7BE0);
     int iVar4 = *(int *)(iVar7 + 0x110);
     int iVar5, h;
+    char *p;
+    char c;
     float fVar6;
 
     local_58 = iVar7;
     func_000E59B0();
     func_000E39C0();
-    iVar5 = *(int *)(iVar4 + 0x40);
-    if (iVar5 != 1) {
-        if (iVar5 == 2)
-            *(int *)(iVar4 + 0x40) = 3;
-        else if (iVar5 != 3)
-            goto L_end;
+    switch (*(int *)(iVar4 + 0x40)) {
+    case 2:
+        *(int *)(iVar4 + 0x40) = 3;
+    case 3:
         fVar6 = *(float *)(iVar4 + 0xb80) - D_001E461C * D_001D27FC;
         *(float *)(iVar4 + 0xb80) = fVar6;
         if (fVar6 < D_001D27B8) {
@@ -51,45 +51,51 @@ void func_000E5AC0(void)
             func_000B6BE0();
         }
         goto L_end;
+    case 1:
+        break;
+    default:
+        goto L_end;
     }
     if (*(float *)(iVar4 + 0xb80) < *(float *)(iVar4 + 0xb7c))
         *(float *)(iVar4 + 0xb80) = D_001E461C * D_001D5420 + *(float *)(iVar4 + 0xb80);
-    iVar5 = *(int *)(iVar4 + 0xba4);
-    if (*(char *)(iVar5 + 0x175) != 0) {
-        *(char *)(iVar5 + 0x174) = 0;
+    p = *(char **)(iVar4 + 0xba4);
+    c = p[0x175];
+    p += 0x150;
+    if (c != 0) {
+        p[0x24] = 0;
         fVar6 = D_001E461C + *(float *)(iVar4 + 0xba0);
         *(float *)(iVar4 + 0xba0) = fVar6;
         if (D_001D27B0 < fVar6)
-            *(char *)(iVar5 + 0x175) = 0;
+            p[0x25] = 0;
     }
-    if (*(char *)(iVar5 + 0x174) == 0)
+    if (p[0x24] == 0)
         goto L_after;
     h = func_00103210(D_001DC170);
-    *(char *)(iVar5 + 0x174) = 0;
+    p[0x24] = 0;
     switch (*(int *)(iVar4 + 0xb8c)) {
     case 3:
-        *(unsigned char *)(*(int *)(iVar4 + 0xb90) + 0x20) |= 1;
-        *(short *)(*(int *)(iVar4 + 0xb94) + 0x20) -= 1;
+        *(unsigned short *)(*(int *)(iVar4 + 0xb90) + 0x20) |= 1;
+        *(unsigned short *)(*(int *)(iVar4 + 0xb94) + 0x20) -= 1;
         *(int *)(iVar4 + 0xb8c) = 0;
         func_00103990(h, 0);
         *(unsigned short *)(*(int *)(iVar4 + 0xb90) + 0x20) |= 1;
         *(unsigned short *)(*(int *)(iVar4 + 0xb94) + 0x20) |= 1;
         *(unsigned short *)(*(int *)(iVar4 + 0xb98) + 0x20) |= 1;
-        *(unsigned char *)(*(int *)(iVar4 + 0xb9c) + 0x20) &= 0xfe;
+        *(unsigned short *)(*(int *)(iVar4 + 0xb9c) + 0x20) &= ~1;
         *(int *)(iVar4 + 0x40) = 2;
         goto L_sw;
     case 2:
         *(unsigned short *)(*(int *)(iVar4 + 0xb94) + 0x20) |= 1;
-        *(short *)(*(int *)(iVar4 + 0xb98) + 0x20) -= 1;
+        *(unsigned short *)(*(int *)(iVar4 + 0xb98) + 0x20) -= 1;
         *(int *)(iVar4 + 0xb8c) = 1;
         break;
     case 1:
-        *(unsigned char *)(*(int *)(iVar4 + 0xb98) + 0x20) |= 1;
-        *(short *)(*(int *)(iVar4 + 0xb9c) + 0x20) -= 1;
+        *(unsigned short *)(*(int *)(iVar4 + 0xb98) + 0x20) |= 1;
+        *(unsigned short *)(*(int *)(iVar4 + 0xb9c) + 0x20) -= 1;
         *(int *)(iVar4 + 0xb8c) = 0;
         break;
     case 0:
-        *(unsigned char *)(*(int *)(iVar4 + 0xb9c) + 0x20) |= 1;
+        *(unsigned short *)(*(int *)(iVar4 + 0xb9c) + 0x20) |= 1;
         *(int *)(iVar4 + 0x40) = 2;
         break;
     }
@@ -97,7 +103,7 @@ void func_000E5AC0(void)
 L_sw:
     func_00110060(*(int *)(iVar4 + 0xb90), local_50);
     func_0007E330(local_20);
-    func_000120B0(iVar5 + 0x150, -1.0f, 0, 0);
+    func_000120B0(p, -1.0f, 0, 0);
     *(int *)(iVar4 + 0xba0) = 0;
 L_after:
     iVar5 = *(int *)(iVar4 + 0xb88);

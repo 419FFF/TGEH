@@ -1,0 +1,3 @@
+/* _func_0010ECE0@16: the closest attempt so far, 77.8% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_0010E40E.cpp */
+
+void __stdcall func_0010ECE0(void *ctx,unsigned char *data,unsigned int len,void *out){unsigned int block[16];unsigned int i;unsigned char digest[20];if(len>64)len=64;for(i=0;i<16;i++)block[i]=0;for(i=0;i<len;i++)((unsigned char*)block)[i]=data[i];for(i=0;i<16;i++)block[i]^=0x5c5c5c5c;extern void __stdcall XcSHAFinal(void*,void*);extern void __stdcall XcSHAInit(void*);extern void __stdcall XcSHAUpdate(void*,const void*,unsigned int);XcSHAFinal(ctx,digest);XcSHAInit(ctx);XcSHAUpdate(ctx,block,0x54);XcSHAFinal(ctx,out);}

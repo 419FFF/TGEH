@@ -72,7 +72,7 @@ void _func_000DDB30(void) {
     int n;
     struct { int type; int r, g, b; int f4; int f5; int f6; int f7; int f8; } s;
     float v[4];
-    int e;
+    unsigned e;
     float m[16];
     char buf[256];
     __m128 aligned = _mm_setzero_ps();
@@ -151,9 +151,9 @@ void _func_000DDB30(void) {
     D_0031E9C4 = *func_0009C7A0(D_0031E760, D_001DB6BC, 0);
     D_0031E9C8 = *func_0009C7A0(D_0031E760, D_001DB6A8, 0);
     D_0031E9CC = *func_0009C7A0(D_0031E760, D_001DB690, 0);
+    D_0031E9C0 = D_0031E9C4;
     D_0031FC10 = D_0031FBC0;
     D_0031FC14 = D_0031FBC4;
-    D_0031E9C0 = D_0031E9C4;
     D_0031FC18 = D_0031FBC8;
     D_0031E6C8 = *func_0009C7A0(D_0031E6D0, D_001DAC74, 0);
     D_0031E6CC = D_00307DB4;
@@ -219,13 +219,12 @@ void _func_000DDB30(void) {
     func_0012FE20(m, D_001E5554, D_001E5558, 0);
     func_001105E0(D_0031FC40, m, 0);
     p = (char *)&D_0031EC00;
-    n = 5;
-    do {
+    for (int j = 0; j < 5; ++j) {
         obj = *(int *)(*(int *)p + 0x2c);
         func_0010FB70(obj, D_0031FC38, 3);
         func_0010FB70(obj, D_0031FC3C, 3);
         p += 0x310;
-    } while (--n);
+    }
     obj = *(int *)(D_0031E760 + 0x2c);
     func_0010FB70(obj, D_0031FC38, 3);
     func_0010FB70(obj, D_0031FC3C, 3);
@@ -236,15 +235,15 @@ void _func_000DDB30(void) {
     func_00110300(*(int *)(D_0031E7F0 + 0x2c), D_001DB764, 0x18);
     func_00110300(*(int *)(D_0031E760 + 0x2c), D_001DB758, 0x18);
     q = func_0009CC90(D_0031E6D0, D_001DB678);
-    func_001100A0(D_0031E6D4, &e);
+    func_001100A0(D_0031E6D4, (int *)&e);
     ((int *)v)[0] = *(int *)(q + 0x48);
     ((int *)v)[1] = *(int *)(q + 0x4c);
     ((int *)v)[2] = *(int *)(q + 0x50);
     func_0012F7A0(v, e);
     D_0031FC70 = (float)((double)v[0] - (double)*(float *)(q + 0x54));
-    D_0031FC74 = (float)((double)v[0] + (double)*(float *)(q + 0x54));
+    D_0031FC74 = (float)((double)*(float *)(q + 0x54) + (double)v[0]);
     D_0031FC90 = (float)((double)v[1] - (double)*(float *)(q + 0x58));
-    D_0031FC94 = (float)((double)v[1] + (double)*(float *)(q + 0x58));
+    D_0031FC94 = (float)((double)*(float *)(q + 0x58) + (double)v[1]);
     func_00103990(func_00103210(D_001DB628), 1);
     func_001031A0(func_00103210(D_001DB628), 0.5f);
     func_00103990(func_00103210(D_001DB640), 1);

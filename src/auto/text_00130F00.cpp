@@ -114,10 +114,8 @@ float func_00131260(float a0) {
 #pragma intrinsic(cos)
 extern void sincos(double, double *, double *);
 void func_00131270(float x, float *s, float *c) {
-    double sn = sin(x);
-    double cs = cos(x);
-    *c = (float)cs;
-    *s = (float)sn;
+    *s = (float)sin(x);
+    *c = (float)cos(x);
 }
 
 float func_00131290(float param_1, float param_2, float param_3) {
@@ -137,11 +135,10 @@ float func_001312C0(float param_1, float param_2) {
     return param_2;
 }
 
-float func_001312E0(float param_1, float param_2) {
-    if (param_1 < param_2) {
-        return param_1;
-    }
-    return param_2;
+float func_001312E0(float a, float b)
+{
+  if (!(a <= b)) return a;
+  return b;
 }
 
 extern "C" double __cdecl tan(double);

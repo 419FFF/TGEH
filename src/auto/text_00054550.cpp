@@ -27,23 +27,17 @@ void _func_00054CB0(int param_1)
  _func_00116FB0(p);
 }
 
-void _func_00054CE0(int item,int *object)
+void _func_00054CE0(int *object,int item)
 {
- int i=0; int *root; int *node; int count;
+ int i; int *p;
+ p=*(int **)((char *)object+0x68);
  object[0x98/4]=0x5e; object[0x174/4]=0x41200000; object[0x178/4]=0x40f00000;
  *((unsigned char *)object+0x12c)=0xff;
- root=*(int **)((char *)object+0x68);
- node=*(int **)((char *)root+8);
- count=*(int *)((char *)node+0xd4);
- if(count) {
-   do {
-     if(item==*(int *)(*(int *)((char *)node+0xd8)+i*8))
-       *((unsigned char *)object+0x12c)=(unsigned char)i;
-     ++i;
-     node=*(int **)((char *)*(int **)((char *)object+0x68)+8);
-     count=*(int *)((char *)node+0xd4);
-   } while(i!=count);
- }
+ i=0;
+ if (*(int *)(*(int **)((char *)p+8)+0xd4)) do {
+   if (item==*(int *)(*(int *)(*(int **)((char *)p+8)+0xd8)+i*8)) *((unsigned char *)object+0x12c)=i;
+   ++i;
+ } while(i!=*(int *)(*(int **)((char *)*(int **)((char *)object+0x68)+8)+0xd4));
 }
 #pragma optimize("", off)
 

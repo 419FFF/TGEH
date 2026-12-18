@@ -141,9 +141,9 @@ void func_0011D310(unsigned int *o, unsigned int *e, int p)
   o[9] = ((unsigned int *)e[7])[idx * 2 + 1];
   idx = func_00131310() % e[8];
   o[6] = *(unsigned int *)(e[9] + idx * 16);
-  o[7] = *(unsigned int *)(e[9] + idx * 16 + 4);
-  o[4] = *(unsigned int *)(e[9] + idx * 16 + 8);
-  o[5] = *(unsigned int *)(e[9] + idx * 16 + 12);
+  o[7] = *(unsigned int *)(e[9] + (idx * 16 + 4));
+  o[4] = *(unsigned int *)(e[9] + (idx * 16 + 8));
+  o[5] = *(unsigned int *)(e[9] + (idx * 16 + 12));
   o[0x13] = 0;
   o[0x14] = *(unsigned int *)(p + 8);
   o[0x15] = func_00131310();

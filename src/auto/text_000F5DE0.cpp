@@ -2,6 +2,87 @@
 #include "common.h"
 #include "ghidra.h"
 
+void func_000F5DE0(void)
+{
+  extern unsigned int D_00324848, D_00324844, D_00313A74, D_003250F8;
+  void func_00120B60(unsigned int, int);
+  void func_00120E00(unsigned int);
+  void func_00120F60(float);
+  void func_00120F70(float);
+  void func_00120E20(int, int, float, float);
+  void func_00120EA0(int, int, int, int);
+  void func_00120E70(float, float, float, float);
+  int func_000AFD10(...);
+  extern char D_001DCED0, D_001DCEC4;
+  float func_001219C0(int);
+  void func_00120E50(float);
+  extern float D_001D56E8, D_001D31C8, D_001DCEC0;
+  void func_00121990(int);
+  void func_001054C0(int, unsigned int *, int, int);
+  void func_001054B0(int);
+  void func_00105990(void);
+  unsigned int r[4];
+  float *f = (float *)r;
+
+  if (D_00324848 >= 2) {
+    func_00120B60(D_00324844, 0);
+    if (D_00324848 == 3) {
+      func_00120E00(D_00313A74);
+      func_00120F60(1.0f);
+      func_00120F70(1.0f);
+      func_00120E20(0, 0, 640.0f, 480.0f);
+      func_00120EA0(0, 1, 0, 0);
+      func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
+      func_00120E50(D_001D56E8 - func_001219C0(func_000AFD10(&D_001DCED0, 0x43c08000)));
+      func_00121990(func_000AFD10(&D_001DCED0));
+      func_00120E50(D_001D56E8 - func_001219C0(func_000AFD10(&D_001DCEC4, 0x43d20000)));
+      func_00121990(func_000AFD10(&D_001DCEC4));
+      D_003250F8 = 2;
+      r[0] = 0x44110000;
+      r[1] = 0x43b90000;
+      r[2] = 0x44188000;
+      r[3] = 0x43c60000;
+      func_001054C0(0, r, 0x6a, -1);
+      f[1] = f[3] + (long double)D_001D31C8;
+      f[3] = f[1] + (long double)D_001DCEC0;
+      r[0] = 0x44110000;
+      r[2] = 0x44188000;
+      func_001054C0(1, r, 0x61, -1);
+      func_001054B0(0);
+      func_00105990();
+    }
+  }
+}
+
+void func_000F5F70(void)
+{
+ int func_001229B0(...); void func_00063F30(...); int func_0011F890(...);
+ void func_0012F120(...); void func_0012FE20(...); void func_001105E0(...);
+ void func_0010FB70(...); int func_0009C590(...); void func_00110420(...); void func_00131990(...);
+ extern char D_001D5580,D_001D68E4,D_001DCEFC,D_001DCEEC,D_001DCEDC,D_001D29C7;
+ extern int D_00324928,D_0032491C,D_00324920,D_00324930,D_00324934,D_00324938,D_003248C4,D_00324924;
+ __declspec(align(16)) int a[9],b[9],vec[3];
+ int p;
+ D_00324928=func_001229B0(&D_001D5580);
+ func_00063F30(D_00324928,0x3f99999a,0x3fcccccd);
+ a[0]=a[1]=a[2]=a[3]=a[4]=a[5]=a[6]=a[7]=a[8]=0;
+ a[0]=1; a[1]=a[2]=a[3]=0x3f800000; a[6]=0x3f800000;
+ D_0032491C=func_0011F890(&D_001D68E4,a);
+ func_0012F120(vec); func_0012FE20(vec,0xc02fedd6,0x4016cbdc,0);
+ func_001105E0(D_0032491C,vec,0);
+ b[0]=b[1]=b[2]=b[3]=b[4]=b[5]=b[6]=b[7]=b[8]=0;
+ b[2]=0x3e99999a; b[3]=0x3e99999a; b[4]=0x3ecccccd; b[6]=0x3f800000;
+ D_00324920=func_0011F890(&D_001D68E4,b);
+ func_0010FB70(D_00324928,D_0032491C,3); func_0010FB70(D_00324928,D_00324920,3);
+ D_00324930=func_0009C590(&D_001DCEFC);
+ if(D_00324930 && (p=*(int*)(D_00324930+0x2c),*(int*)(p+0x2c))) func_00110420(**(int**)(p+0x2c),p);
+ D_00324934=func_0009C590(&D_001DCEEC);
+ if(D_00324934 && (p=*(int*)(D_00324934+0x2c),*(int*)(p+0x2c))) func_00110420(**(int**)(p+0x2c),p);
+ D_00324938=func_0009C590(&D_001DCEDC);
+ if(D_00324938 && (p=*(int*)(D_00324938+0x2c),*(int*)(p+0x2c))) func_00110420(**(int**)(p+0x2c),p);
+ func_00131990(&D_001D29C7); D_003248C4=0; D_00324924=0;
+}
+
 void func_000F6170(void)
 {
   extern undefined4 D_00324930;
@@ -20,19 +101,65 @@ void func_000F6170(void)
   return;
 }
 
-void func_000F61B0(int param_1)
-{
-  undefined4 *puVar1;
-  
-  *(byte *)(param_1 + 0xd0) = *(byte *)(param_1 + 0xd0) | 1;
-  for (puVar1 = *(undefined4 **)(param_1 + 0x28); puVar1 != (undefined4 *)0x0;
-      puVar1 = (undefined4 *)puVar1[3]) {
-    func_000F61B0(*puVar1);
-  }
-  return;
-}
+void func_000F61B0(int param_1) { unsigned char *flag=(unsigned char*)(param_1+0xd0); *flag |= 1; int *node=*(int**)(param_1+0x28); if(node==0) return; do { int child=*node; func_000F61B0(child); node=(int*)node[3]; } while(node!=0); }
 
-void __cdecl _func_000F61E0(int p) { extern void _func_000F6170(int); *(volatile unsigned char *)(p+0xd0)=(*(volatile unsigned char *)(p+0xd0)&0xfe); int *n=*(int **)(p+0x28); if(n) do { _func_000F6170(*n); n=(int *)n[3]; } while(n); }
+void __cdecl _func_000F61E0(int p) { extern void _func_000F6170(int); *(volatile unsigned char *)(p+0xd0) &= 0xfe; int *node=*(int **)(p+0x28); for(;node;node=(int *)node[3]) _func_000F6170(*node); }
+
+void func_000F6210(int p1)
+{
+ extern int D_00324924; extern int D_003248C4; extern unsigned int D_003268B0; extern char D_001D2E7C[], D_001DCEA0[];
+ int func_0011B4F0(...); int func_0011BDD0(...); int func_00110330(...);
+ int stk[100];
+ unsigned int n, i;
+ int *node;
+ D_00324924 = *(int*)(p1+0x2c);
+ n = 0;
+ for (node = *(int**)(D_00324924+0x28); node != 0; node = (int*)node[3]) {
+  int *c = *(int**)(*(int*)node+0x28);
+  while (c != 0) {
+   int v = *c;
+   c = (int*)c[3];
+   stk[n] = v;
+   n++;
+  }
+  if (func_0011B4F0(*(int*)(*node+0x38), D_001D2E7C) == 0) {
+   stk[n] = *node;
+   n++;
+  }
+ }
+ i = 0;
+ D_003248C4 = 0;
+ D_00324924 = 0;
+ if (n > 0) {
+  do {
+   int o = stk[i];
+   if (*(unsigned char*)(o+0x22) == D_003268B0) {
+    if (func_0011B4F0(*(int*)(o+0x38), D_001DCEA0) == 0) D_003248C4 = o;
+    if (func_0011B4F0(*(int*)(o+0x38), D_001D2E7C) == 0) D_00324924 = o;
+   }
+   i++;
+  } while (i < n);
+  if (D_00324924 != 0 && D_003248C4 != 0) {
+   int *pp = (int*)(D_003248C4 + 0xe0);
+   int r = func_0011BDD0(*(int*)(D_003248C4+0xe0), 0);
+   if (r != 0) {
+    unsigned int k = 0;
+    int off = 0;
+    *(unsigned short*)(r+6) = *(unsigned short*)(r+4);
+    if (*(unsigned short*)(r+4) > 0) {
+     do {
+      int t = *(int*)(off + 0x28 + *(int*)(r+8));
+      if (t != 0) *(int*)(t+0x54) = 0;
+      k++;
+      off += 0x30;
+     } while (k < *(unsigned short*)(r+4));
+    }
+   }
+   *(short*)(*pp + 0x2a) = *(short*)(*pp + 0x2a) - 1;
+   func_00110330(D_00324924, 0);
+  }
+ }
+}
 
 void __cdecl _func_000F6360(void) { extern int _D_00324924,_D_003248C4; extern int __cdecl _func_0011BDD0(int,int); extern void __cdecl _func_00110330(int,int); int *p; int r; unsigned int i; int j; if(!_D_00324924||!_D_003248C4)goto done; p=(int *)(_D_003248C4+0xe0); r=_func_0011BDD0(*p,0); if(r){ *(unsigned short *)(r+6)=0; for(i=0;i<*(unsigned short *)(r+4);i++){ j=*(int *)(*(int *)(r+8)+0x28+i*0x30); if(j)*(int *)(j+0x54)=1; } } *(short *)(*p+0x2a)-=1; _func_00110330(_D_00324924,1); done:_D_00324924=0;_D_003248C4=0; }
 

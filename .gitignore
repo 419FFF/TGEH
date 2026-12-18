@@ -1,6 +1,7 @@
 # made from your copy of the game, or by the build
 orig/
 build/
+notes/
 build.ninja
 .ninja_*
 objdiff.json

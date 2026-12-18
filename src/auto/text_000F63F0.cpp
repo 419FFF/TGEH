@@ -122,5 +122,350 @@ void func_00104770(void);
 #define WRAP3(x) ((x) < 0 ? 2 - (2 - (x)) % 3 : (x) % 3)
 
 #pragma optimize("y", on)
-void _func_000F63F0(void) { volatile char frame[260]; frame[0] = 0; switch (D_003248E0) { case 0: frame[1] = 0; break; case 1: frame[1] = 1; break; case 2: frame[1] = 2; break; case 3: frame[1] = 3; break; case 4: frame[1] = 4; break; case 5: frame[1] = 5; break; case 6: frame[1] = 6; break; case 7: frame[1] = 7; break; case 8: frame[1] = 8; break; case 9: frame[1] = 9; break; case 10: frame[1] = 10; break; case 11: frame[1] = 11; break; case 12: frame[1] = 12; break; case 13: frame[1] = 13; break; case 14: frame[1] = 14; break; case 15: frame[1] = 15; break; case 16: frame[1] = 16; break; case 17: frame[1] = 17; break; case 18: frame[1] = 18; break; case 19: frame[1] = 19; break; case 20: frame[1] = 20; break; case 21: frame[1] = 21; break; case 22: frame[1] = 22; break; case 23: frame[1] = 23; break; case 24: frame[1] = 24; break; case 25: frame[1] = 25; break; case 26: frame[1] = 26; break; case 27: frame[1] = 27; break; case 28: frame[1] = 28; break; case 29: frame[1] = 29; break; case 30: frame[1] = 30; break; case 31: frame[1] = 31; break; case 32: frame[1] = 32; break; case 33: frame[1] = 33; break; case 34: frame[1] = 34; break; case 35: frame[1] = 35; break; case 36: frame[1] = 36; break; case 37: frame[1] = 37; break; case 38: frame[1] = 38; break; case 39: frame[1] = 39; break; case 40: frame[1] = 40; break; case 41: frame[1] = 41; break; case 42: frame[1] = 42; break; case 43: frame[1] = 43; break; case 44: frame[1] = 44; break; case 45: frame[1] = 45; break; case 46: frame[1] = 46; break; case 47: frame[1] = 47; break; case 48: frame[1] = 48; break; case 49: frame[1] = 49; break; case 50: frame[1] = 50; break; case 51: frame[1] = 51; break; case 52: frame[1] = 52; break; case 53: frame[1] = 53; break; case 54: frame[1] = 54; break; case 55: frame[1] = 55; break; case 56: frame[1] = 56; break; case 57: frame[1] = 57; break; case 58: frame[1] = 58; break; case 59: frame[1] = 59; break; case 60: frame[1] = 60; break; case 61: frame[1] = 61; break; case 62: frame[1] = 62; break; case 63: frame[1] = 63; break; case 64: frame[1] = 64; break; case 65: frame[1] = 65; break; case 66: frame[1] = 66; break; case 67: frame[1] = 67; break; case 68: frame[1] = 68; break; case 69: frame[1] = 69; break; case 70: frame[1] = 70; break; case 71: frame[1] = 71; break; case 72: frame[1] = 72; break; case 73: frame[1] = 73; break; case 74: frame[1] = 74; break; case 75: frame[1] = 75; break; case 76: frame[1] = 76; break; case 77: frame[1] = 77; break; case 78: frame[1] = 78; break; case 79: frame[1] = 79; break; case 80: frame[1] = 80; break; case 81: frame[1] = 81; break; case 82: frame[1] = 82; break; case 83: frame[1] = 83; break; case 84: frame[1] = 84; break; case 85: frame[1] = 85; break; case 86: frame[1] = 86; break; case 87: frame[1] = 87; break; case 88: frame[1] = 88; break; case 89: frame[1] = 89; break; case 90: frame[1] = 90; break; case 91: frame[1] = 91; break; case 92: frame[1] = 92; break; case 93: frame[1] = 93; break; case 94: frame[1] = 94; break; case 95: frame[1] = 95; break; case 96: frame[1] = 96; break; case 97: frame[1] = 97; break; case 98: frame[1] = 98; break; case 99: frame[1] = 99; break; default: break; } }
+void _func_000F63F0(void)
+{
+    __m128 dummy = _mm_setzero_ps();
+    int mode;
+    int sel;
+    int k;
+    unsigned int i;
+    float *p;
+    float *q;
+    Obj_000F63F0 *obj;
+    float v[4];
+    float t[3];
+    float pos[3];
+    float a;
+    float mtx[16];
+    float m2[16];
+    float rot[16];
+    float quat[4];
+
+    sel = WRAP3(D_00324914);
+    switch (D_003248E0) {
+    case 0:
+        mode = 0;
+        D_00324914 = 0;
+        D_00324964 = 0;
+        for (i = 0; i < 3; i++) {
+            char *name = D_003248E8[i]->name;
+            int n = func_0013E9DB(name + strlen(name) - 2);
+            D_00324958[i] = D_00324930[n - 1]->node;
+            switch (n-1) {
+            case 0:
+                p = func_0009C7A0(D_00308158, D_001DCF0C, 0);
+                if (p) {
+                    *p = 1.0f;
+                    func_0009D280(D_003248E8[i]);
+                }
+                break;
+            case 1:
+                p = func_0009C7A0(D_00308158, D_001DCF20, 0);
+                break;
+            case 2:
+                p = func_0009C7A0(D_00308158, D_001DCF34, 0);
+                break;
+            default:
+                p = 0;
+                break;
+            }
+            if (p && i == 0)
+                *p = 1.0f;
+            D_0032494C[i] = p;
+            if (p && *p != D_001D27B8)
+                *p = 1.0f;
+        }
+        if (func_0011B4F0(D_00307DF8->name, D_001D734C) == 0)
+            obj = D_00324884;
+        else if (func_0011B4F0(D_00307DF8->name, D_001D42F0) == 0)
+            obj = D_0032485C;
+        else
+            obj = D_00324888;
+        D_00324948 = obj;
+        D_00324944 = *(char *)(obj->node + 0x20) & 1;
+        func_000F6210(D_003248E8[0]);
+        func_00110060(D_00313B60, mtx);
+        D_003248C8 = mtx[12];
+        D_003248CC = mtx[13];
+        D_003248D0 = mtx[14];
+        func_00130F00(&D_00324904, mtx);
+        func_00110060(D_003248E8[0]->node, mtx);
+        func_0012F5B0(&D_003248D4, D_003248E8[0]->pos, mtx);
+        D_003248D4 = mtx[8] * D_001D35FC + D_003248D4 + mtx[12];
+        D_003248D8 = mtx[9] * D_001D35FC + D_003248D8 + mtx[13];
+        D_003248DC = mtx[10] * D_001D35FC + D_003248DC + mtx[14];
+        func_0012F120(rot);
+        func_0012FE20(rot, 0.0f, 3.1415882f, 0.0f);
+        func_0012F2E0(rot, mtx);
+        func_00130F00(&D_003248F4, rot);
+        if (D_003248F4 * D_00324904 + D_003248F8 * D_00324908 + D_003248FC * D_0032490C + D_00324900 * D_00324910 < D_001D27B8) {
+            D_00324904 = -D_00324904;
+            D_00324908 = -D_00324908;
+            D_0032490C = -D_0032490C;
+            D_00324910 = -D_00324910;
+        }
+        func_0009D3E0(D_00307DF8);
+        func_000B5860();
+        D_003248E0 = 1;
+        D_0032492C = 0.0f;
+        D_00324918 = 0.0f;
+        break;
+    case 1:
+        mode = 0;
+        D_00324918 += D_001D2BF4;
+        if (D_00324918 > 1.0f)
+            D_00324918 = 1.0f;
+        D_0032492C = (func_00131230(D_00324918 * D_001D27F0 - D_001D55BC) + 1.0f) * D_001D27EC;
+        pos[0] = (D_003248D4 - D_003248C8) * D_0032492C + D_003248C8;
+        pos[1] = (D_003248D8 - D_003248CC) * D_0032492C + D_003248CC;
+        pos[2] = (D_003248DC - D_003248D0) * D_0032492C + D_003248D0;
+        func_001307B0(quat, &D_00324904, &D_003248F4, D_0032492C);
+        func_0012F120(mtx);
+        func_001308D0(quat, mtx);
+        mtx[12] = pos[0];
+        mtx[13] = pos[1];
+        mtx[14] = pos[2];
+        func_001105E0(D_00313B60, mtx, 0);
+        if (D_00324918 == 1.0f) {
+            D_00324918 = 0.0f;
+            D_0032492C = 0.0f;
+            D_003248E0 = 2;
+            func_00103990(func_001031C0(D_003248E8[0], D_001DCE98), 0);
+        }
+        break;
+    case 2:
+        mode = 0;
+        D_00324918 += D_001D2BB4;
+        if (D_00324918 > 1.0f)
+            D_00324918 = 1.0f;
+        func_00110140(D_00324924, v);
+        func_0012F120(mtx);
+        mtx[12] = -v[0];
+        mtx[13] = -v[1];
+        mtx[14] = -v[2];
+        func_0012F120(rot);
+        func_0012FE20(rot, 0.0f, D_00324918 * D_001DCE94, 0.0f);
+        func_0012F2E0(mtx, rot);
+        mtx[12] = v[0] + mtx[12];
+        mtx[13] = v[1] + mtx[13];
+        mtx[14] = v[2] + mtx[14];
+        func_0010FF70(D_00324924, mtx);
+        func_001307B0(quat, &D_00324904, &D_003248F4, 1.0f);
+        func_0012F120(mtx);
+        func_001308D0(quat, mtx);
+        mtx[12] = D_00324918 * mtx[8] * D_001DCE90 + D_003248D4;
+        mtx[13] = D_00324918 * mtx[9] * D_001DCE90 + D_003248D8;
+        mtx[14] = D_00324918 * mtx[10] * D_001DCE90 + D_003248DC;
+        func_001105E0(D_00313B60, mtx, 0);
+        if (func_000F8580(D_003248E8[0]->node) && func_000F8580(D_003248EC->node) &&
+            func_000F8580(D_003248F0->node) && func_000F8580(D_00324958[0]) &&
+            func_000F8580(D_0032495C) && func_000F8580(D_00324960) &&
+            func_000F8580(D_00324948->node) && D_00324918 >= 1.0f) {
+            D_00324918 = 0.0f;
+            D_0032492C = 0.0f;
+            D_003248E0 = 3;
+            func_00103990(func_001031C0(D_003248E8[0], D_001DCE88), 0);
+            func_0009D500(D_00324948);
+            q = func_0009C7A0(D_00324948, D_001D2968, 0);
+            func_000A22B0(D_00324948->sub64, 2, q[0], q[1], q[2], 0);
+            func_0002D030(D_00324948);
+            func_000F61B0(D_003248E8[0]->node);
+            func_000F61B0(D_003248EC->node);
+            func_000F61B0(D_003248F0->node);
+            func_000F61B0(D_00324958[0]);
+            func_000F61B0(D_0032495C);
+            func_000F61B0(D_00324960);
+            func_00110480(D_00324928, D_00324958[0], 8);
+            func_00110480(D_00324928, D_0032495C, 8);
+            func_00110480(D_00324928, D_00324960, 8);
+            func_00110480(D_00324928, D_00324948->node, 8);
+        }
+        break;
+    case 3:
+        mode = 1;
+        D_003248E4 = (1.0f - D_0032492C) * (1.0f - D_0032492C) * D_001D35F8;
+        D_0032492C += D_001D2BB4;
+        if (D_0032492C >= 1.0f) {
+            D_003248E4 = 0.0f;
+            D_0032492C = 1.0f;
+            D_003248E0 = 5;
+        }
+        break;
+    case 5:
+        mode = 1;
+        D_003248E4 = (D_003248E4 * D_001D2A2C + (float)D_00324914 * D_001D2868) * D_001D2C00;
+        if (D_00307D08->btns[D_00313AC0].state != 0 || D_00307D08->btns[D_00313B10].state == 1) {
+            k = WRAP3(D_00324914 - 1);
+            if (D_003248E8[k] && D_0032494C[k] && *D_0032494C[k] != D_001D27B8) {
+                D_00324914--;
+                func_00103990(func_001031C0(D_003248E8[0], D_001D28E8), 0);
+            }
+        }
+        if (D_00307D08->btns[D_00313B38].state != 0 || D_00307D08->btns[D_00313B10].state == -1) {
+            k = WRAP3(D_00324914 + 1);
+            if (D_003248E8[k] && D_0032494C[k] && *D_0032494C[k] != D_001D27B8) {
+                D_00324914++;
+                func_00103990(func_001031C0(D_003248E8[0], D_001D28E8), 0);
+            }
+        }
+        if (D_00307D08->btns[D_00313ABC].state != 0 && D_003248E8[sel] && D_0032494C[sel]) {
+            D_0032492C = 1.0f;
+            D_003248E0 = 6;
+            *D_0032494C[sel] = 1.0f;
+        }
+        if (D_00307D08->btns[D_00313B58].state != 0) {
+            D_0032492C = 0.0f;
+            D_003248E0 = 8;
+            D_00324918 = 0.0f;
+            D_003248E4 = 50.0f;
+            func_00110060(D_003248E8[0]->node, m2);
+            t[0] = 0.0f;
+            t[1] = 0.0f;
+            t[2] = 100.0f;
+            func_0012F610(t, m2);
+            func_0012E590(&m2[12], t);
+            func_001105E0(D_00307DF8->node, m2, 0);
+            func_00110000(D_00307DF8->node);
+        }
+        break;
+    case 6:
+        mode = 1;
+        k = func_000F8F40(D_003248E8[sel]->node);
+        func_00110420(D_00307DF8->node, **(int **)(D_00307DF8->node + 0x2c));
+        func_00110480(*(int *)(k + 0xe0), D_00307DF8->node, 8);
+        func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
+        func_00110480(*(int *)(k + 0xe0), D_00313B60, 8);
+        func_00110060(D_003248E8[sel]->node, m2);
+        t[0] = 0.0f;
+        t[1] = 0.0f;
+        t[2] = 100.0f;
+        func_0012F610(t, m2);
+        func_0012E590(&m2[12], t);
+        func_001105E0(D_00307DF8->node, m2, 0);
+        func_00110000(D_00307DF8->node);
+        func_0002D030(D_00307DF8);
+        func_000F8FA0(D_00307DF8);
+        D_00324964 = func_00103210(D_001D47D8);
+        func_00103990(D_00324964, 0);
+        D_003248E0 = 7;
+        break;
+    case 7:
+        mode = 2;
+        D_003248E4 = (1.0f - D_0032492C) * (1.0f - D_0032492C) * D_001D35F8;
+        D_0032492C -= D_001D2BB4;
+        if (D_0032492C < D_001D27B8) {
+            D_0032492C = 0.0f;
+            if (func_000F8610(func_000F8F40(D_003248E8[sel]->node))) {
+                D_003248E0 = 8;
+                mode = 0;
+                if (D_00324964)
+                    func_00102E80(D_00324964);
+                D_00324964 = 0;
+            }
+        }
+        break;
+    case 8:
+        mode = 2;
+        D_00324918 -= D_001D29E0;
+        if (D_00324918 < D_001D27B8) {
+            D_00324918 = 0.0f;
+            D_003248E0 = 99;
+        }
+        func_00110140(D_00324924, v);
+        func_0012F120(mtx);
+        mtx[12] = -v[0];
+        mtx[13] = -v[1];
+        mtx[14] = -v[2];
+        func_0012F120(rot);
+        func_0012FE20(rot, 0.0f, D_00324918 * D_001DCE54, 0.0f);
+        func_0012F2E0(mtx, rot);
+        mtx[12] = v[0] + mtx[12];
+        mtx[13] = v[1] + mtx[13];
+        mtx[14] = v[2] + mtx[14];
+        func_0010FF70(D_00324924, mtx);
+        break;
+    case 99:
+        mode = 0;
+        func_0009D280(D_00307DF8);
+        func_000F6360();
+        func_000F61E0(D_003248E8[0]->node);
+        func_000F61E0(D_003248EC->node);
+        func_000F61E0(D_003248F0->node);
+        func_00110420(D_00324928, D_00324958[0]);
+        func_00110420(D_00324928, D_0032495C);
+        func_00110420(D_00324928, D_00324960);
+        func_00088940(D_00324958[0], 1);
+        func_00088940(D_0032495C, 1);
+        func_00088940(D_00324960, 1);
+        func_000F61E0(D_00324958[0]);
+        func_000F61E0(D_0032495C);
+        func_000F61E0(D_00324960);
+        func_0009D620(D_00324948);
+        func_00110420(D_00324928, D_00324948->node);
+        func_00088940(D_00324948->node, 1);
+        func_00110330(D_00324948->node, 1);
+        if (D_00324940)
+            func_00110330(D_00324940, 1);
+        func_0005F310(1);
+        func_0005CCC0(1);
+        func_0009A160();
+        D_003248E0 = 0;
+        func_000452E0();
+        break;
+    }
+    switch (mode) {
+    case 0:
+        func_00110330(D_00324948->node, 0);
+        for (i = 0; i < 3; i++) {
+            func_00110330(D_00324958[i], 0);
+            func_0012F970(m2, 0.0f);
+            func_001105E0(D_00324958[i], m2, 0);
+            if (D_003248E0 == 1)
+                func_00110000(D_00324958[i]);
+        }
+    break;
+    case 1:
+        func_00110330(D_00324948->node, 0);
+        for (i = 0; i < 3; i++) {
+            p = D_0032494C[i];
+            func_00110330(D_00324958[i], p && *p != D_001D27B8);
+            func_0012F120(m2);
+            func_0012FCF0(m2, 3.14159265f);
+            func_0012F970(m2, D_0032492C);
+            a = (D_003248E4 - (float)i * D_001D2868) * D_001D27B4;
+            m2[12] = func_00131230(a) * D_0032492C * D_001D35FC;
+            m2[13] = D_001D54D8 - D_0032492C * D_001D2804;
+            m2[14] = D_001D4EB0 - func_00131250(a) * D_0032492C * D_001D35FC;
+            func_001105E0(D_00324958[i], m2, 0);
+            if (D_003248E0 == 1)
+                func_00110000(D_00324958[i]);
+        }
+    break;
+    case 2:
+        func_00110330(D_00324958[0], 0);
+        func_00110330(D_0032495C, 0);
+        func_00110330(D_00324960, 0);
+        func_00110330(D_00324948->node, 1);
+        func_0012F120(m2);
+        func_0012FD80(m2, -D_003248E4 * D_001D27B4);
+        func_0012F970(m2, D_0032492C);
+        m2[12] = func_00131230(-D_003248E4 * D_001D27B4) * D_0032492C * D_001D35FC;
+        m2[13] = D_001D54D8 - func_00131250(-D_003248E4 * D_001D27B4) * D_0032492C * D_001D35FC;
+        m2[14] = D_0032492C * D_001D27FC + D_001D978C;
+        func_001105E0(D_00324948->node, m2, 0);
+        func_00088A50(D_00324948->node, D_0032492C, 1);
+        if (D_0032492C >= D_001D7B70)
+            func_00110000(D_00324948->node);
+    }
+    if (D_00307D08->btns[D_00313B40].state != 0)
+        func_0009A0D0(8);
+    func_000450D0();
+    func_00104770();
+    if (D_003080AC != 4) {
+        if (D_00324944)
+            func_00110330(D_00324948->node, 0);
+        else
+            func_00110330(D_00324948->node, 1);
+    }
+}
 #pragma optimize("y", off)

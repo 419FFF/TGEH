@@ -292,10 +292,10 @@ void func_00096E40(int param_1) {
  extern int D_00307C10;
  int *p = *(int **)(*(int *)(param_1 + 0x2c) + 0x28);
  if (D_00307C10 == 0) {
-  while (p != 0) { func_00110760(*p); p=(int *)p[3]; }
+  while (p) { func_00110760(*p); p=(int *)p[3]; }
  } else {
-  while (p != 0) {
-   if (((char (__cdecl *)(int))D_00307C10)(*p) != 0) func_00110330(0, *p);
+  while (p) {
+   if (((char (__cdecl *)(int))D_00307C10)(*p)) func_00110330(*p,0);
    else func_00110760(*p);
    p=(int *)p[3];
   }

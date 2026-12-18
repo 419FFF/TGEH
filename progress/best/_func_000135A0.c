@@ -1,0 +1,3 @@
+/* _func_000135A0: the closest attempt so far, 67.8% match, by codex-gpt-6-luna-medium-11; it belongs in src/auto/text_00013140.cpp */
+
+void func_000135A0(int a){int func_0009C7A0(...);int func_000A22B0(...);int func_00099E70(...);extern char D_001D2910,D_001D28FC;extern float D_001D290C;int*p=(int*)func_0009C7A0(a,&D_001D2910,0);func_000A22B0(a+100,1,p[0],p[1],p[2],0x3e4ccccd);*(char*)(a+0x110)=0;float v=(float)(p[1]-p[0]);if(p[1]-p[0]<0)v+=D_001D290C;*(float*)(a+0x114)=v/p[2];*(int*)(a+0x118)=0;*(float*)(a+0x164)=*(float*)(a+0x114);*(char*)(a+0x175)=1;func_00099E70(a+0x170,0,0);*(char*)(a+0x10)|=0x80;*(int*)func_0009C7A0(a,&D_001D28FC,3)=0;}

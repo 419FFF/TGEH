@@ -143,8 +143,7 @@ void func_000AC9C0()
         if ((double)D_001D27B8 == *phase || reinterpret_cast<int*>(&D_003138EC)[i] == 0x3f800000)
             continue;
 
-        float progress = (double)*phase + D_001D4F8C;
-        *phase = progress;
+        float progress = *phase = (double)*phase + D_001D4F8C;
         D_00313814 = (double)D_001E461C + D_00313814;
         if ((double)progress > D_001D27B0) {
             int sound = D_00313908;
@@ -168,27 +167,31 @@ void func_000AC9C0()
         func_001105E0(*(int*)(&D_00313804)[i], work.matrix, 0);
         func_0012F730((&D_00313804)[i] + 8, *(int*)(&D_00313804)[i], work.matrix);
 
-        if (!((double)D_00313814 > D_001D28E4))
+        if (D_001D28E4 >= (double)D_00313814)
             continue;
 
         func_00011CB0(work.worldMatrix, work.matrix);
         float* extents = (float*)((&D_00313804)[i] + 8);
         int* center = work.worldMatrix + 12;
-        *(float*)&center[0] = (double)extents[0];
-        *(float*)&center[1] = (double)extents[1];
-        center[2] = ((int*)extents)[2];
+        double x = extents[0];
+        int z = ((int*)extents)[2];
+        double y = extents[1];
+        center[2] = z;
+        *(float*)&center[0] = x;
+        *(float*)&center[1] = y;
         double maxExtent = extents[0];
+        *(volatile float*)&progress = maxExtent;
         for (int axis = 1; axis != 3; ++axis) {
             if (maxExtent < extents[axis])
                 maxExtent = extents[axis];
         }
         float radius = maxExtent;
         func_000696A0(center, *(int*)&radius, &query, 0);
+        int index = 0;
         if (!query.count)
             continue;
         int count = D_003138E0;
         CollisionQueryAC9C0::Hit* hit = query.hits;
-        int index = 0;
         do {
             int entity = hit->object;
             if (entity) {
@@ -203,18 +206,18 @@ void func_000AC9C0()
                 }
                 if (unseen && (*(char*)(entity + 0x13) == 0x19 || entity == D_00307DF8)) {
                     func_00110060(*(int*)(entity + 0x2c), work.targetMatrix);
-                    int position[3];
+                    int* position = work.position;
                     position[0] = *(int*)(entity + 0xe8);
                     position[1] = *(int*)(entity + 0xec);
                     position[2] = *(int*)(entity + 0xf0);
                     func_0012F7A0(position, work.targetMatrix);
-                    work.worldMatrix[0] = position[0];
-                    work.worldMatrix[1] = position[1];
-                    work.worldMatrix[2] = position[2];
+                    work.targetMatrix[12 + 0] = position[0];
+                    work.targetMatrix[12 + 1] = position[1];
+                    work.targetMatrix[12 + 2] = position[2];
                     func_0012F310(work.inverse, work.targetMatrix);
                     func_0012F250(work.combined, work.worldMatrix, work.inverse);
                     int* effect = (int*)(&D_00313804)[processed];
-                    float bounds[3];
+                    float* bounds = work.bounds;
                     bounds[0] = (double)*(float*)(*effect + 0x10) * D_001D85BC;
                     bounds[2] = (double)*(float*)(*effect + 0x18) * D_001D85BC;
                     *(int*)&bounds[1] = *(int*)(*effect + 0x14);
@@ -225,13 +228,12 @@ void func_000AC9C0()
                         event[6] = event[7] = 0x437f0000;
                         event[4] = D_00308158;
                         event[10] = 1;
-                        int impact[3];
+                        int* impact = work.impact;
                         impact[0] = *(int*)(entity + 0xe8);
                         impact[1] = *(int*)(entity + 0xec);
                         impact[2] = *(int*)(entity + 0xf0);
-                        int transform;
-                        func_001100A0(*(int*)(entity + 0x2c), &transform);
-                        func_0012F7A0(impact, transform);
+                        func_001100A0(*(int*)(entity + 0x2c), &work.transform);
+                        func_0012F7A0(impact, work.transform);
                         event[0] = impact[0];
                         event[1] = impact[1];
                         event[2] = impact[2];

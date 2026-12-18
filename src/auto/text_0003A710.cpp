@@ -51,12 +51,16 @@ void _func_0003AD10(int param_1, int param_2)
     p = func_0009C7A0(param_1, &D_001D4578, 0);
     func_000A22B0(param_1 + 100, 1, p[1], p[1], 0x3f800000, 0x3e4ccccd);
   } else {
+    int t4, t8, t0;
     *(int *)(param_2 + 0x310) = 0;
     puVar2 = func_0009C7A0(param_1, &D_001D3D50, 0);
     func_00115170(*(int *)(param_1 + 0x98), 0, L.A);
-    *(int *)(param_2 + 0x378) = *(int *)(L.A + 0x38);
-    *(int *)(param_2 + 0x370) = *(int *)(L.A + 0x30);
-    *(int *)(param_2 + 0x374) = *(int *)(L.A + 0x34);
+    t4 = *(int *)(L.A + 0x34);
+    t8 = *(int *)(L.A + 0x38);
+    t0 = *(int *)(L.A + 0x30);
+    *(int *)(param_2 + 0x378) = t8;
+    *(int *)(param_2 + 0x370) = t0;
+    *(int *)(param_2 + 0x374) = t4;
     func_000A22B0(param_1 + 100, 1, *puVar2, *puVar2, 0, 0);
     func_00115170(*(int *)(param_1 + 0x98), 0, L.A);
     func_000A22B0(param_1 + 100, 1, puVar2[1], puVar2[1], 0, 0);

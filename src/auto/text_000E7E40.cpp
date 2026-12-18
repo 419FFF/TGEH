@@ -145,10 +145,11 @@ void func_000E8630(void)
 
 void func_000E8780(void)
 {
- int func_00103210(...); extern undefined D_001DC55C; int func_00102E80(...); extern unsigned char D_0031151C; extern undefined D_001DC548; int func_0009C590(...); int func_00044C90(...); int func_000E8630(...); int func_000A4010(...);
- int local[3]; unsigned char v;
- func_00102E80(func_00103210(&D_001DC55C)); v=D_0031151C; local[0]=0;local[1]=0;local[2]=0x42c80000;
- func_00044C90(func_0009C590(&D_001DC548),local);func_000E8630();func_000A4010(v);
+ int func_00103210(...); extern unsigned char D_0031151C; extern char D_001DC55C, D_001DC548;
+ int func_00102E80(...); int func_0009C590(...); int func_00044C90(...); int func_000E8630(...); int func_000A4010(...);
+ unsigned char v; int local[3]; int obj;
+ func_00102E80(func_00103210(&D_001DC55C)); v=D_0031151C; obj=func_0009C590(&D_001DC548); local[0]=0;local[1]=0;local[2]=0x42c80000;
+ func_00044C90(obj,local);func_000E8630();func_000A4010(v);
 }
 
 void func_000E87E0(void)
@@ -241,11 +242,12 @@ void func_000E87E0(void)
 }
 
 #pragma optimize("y", on)
-void func_000E8A70(int param_1)
+void _func_000E8A70(int param_1)
 {
- int func_00110060(...); int func_000E78A0(...); int i;
- undefined1 local[76];
- func_00110060(*(undefined4 *)(param_1+0x2c),local);
- i=0; do {func_000E78A0(param_1,local,i);i++;}while(i!=30);
+  int func_00110060(...); int func_000E78A0(...); int i;
+  undefined1 local[60];
+  __m128 dummy = _mm_setzero_ps();
+  func_00110060(*(undefined4 *)(param_1+0x2c),local);
+  i=0; do {func_000E78A0(param_1,local,i);i++;}while(i!=30);
 }
 #pragma optimize("", on)

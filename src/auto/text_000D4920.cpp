@@ -12,6 +12,11 @@ extern "C" void * __cdecl memcpy(void *,const void *,unsigned int);
 extern short D_001DAE50,D_001DAE48;
 extern char D_001DAE52,D_001DAE4A;
 
+void func_000D4920(int param_1) {
+    float local_a0, local_8c;
+    int i = 0;
+}
+
 void func_000D4D90(void)
 {
   extern unsigned char D_0031B164;

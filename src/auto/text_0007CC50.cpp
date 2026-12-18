@@ -86,8 +86,17 @@ void func_0007CC50(int *param_1, undefined4 param_2)
   return;
 }
 
-#pragma optimize("y", on)
-void func_0007CE20(int param_1) { extern void func_0011E3D0(int); extern void func_000E8390(void); extern void func_0011CFC0(int, int); func_0011E3D0(param_1); func_000E8390(); { int q = param_1 + 0x54; func_0011CFC0(q, 0); } }
+#pragma optimize("gy", on)
+void func_0007CE20(char *param_1)
+{
+  int func_0011E3D0(char *);
+  int func_000E8390(void);
+  int func_0011CFC0(char *, int);
+  func_0011E3D0(param_1);
+  func_000E8390();
+  func_0011CFC0(param_1 + 0x54,0);
+  return;
+}
 #pragma optimize("", on)
 void func_0007CE50(void) {
     extern int D_001D667C;

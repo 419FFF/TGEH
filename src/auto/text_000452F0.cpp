@@ -103,7 +103,7 @@ void _func_000455A0(int param_1)
   int local_a8[3];
   float local_9c[3];
   __declspec(align(16)) char local_90[16];
-  char local_80[16];
+  __declspec(align(16)) char local_80[16];
   int local_70[3];
   int local_60[3];
   char local_50[76];
@@ -150,6 +150,99 @@ void _func_000455A0(int param_1)
   func_0013E469(local_50,&D_001D4D64,*(int *)(param_1 + 0xc));
   iVar3 = func_00103210(local_50);
   piVar2[0xd] = iVar3;
+}
+
+void func_00045790(int param_1)
+{
+  int func_00110060(...);
+  int func_00110420(...);
+  int func_00110480(...);
+  int func_001105E0(...);
+  int func_00110000(...);
+  int func_00131310(...);
+  int func_00103990(...);
+  int func_0012E6D0(...);
+  int func_0012ECA0(...);
+  int func_0012E590(...);
+  extern float D_001E461C, D_001D27B0;
+  int *s;
+  int *p;
+  int h;
+  unsigned int u;
+  float t;
+  long double ld;
+  int v[3];
+  __declspec(align(16)) float m[16];
+
+  s = *(int **)(param_1 + 0x110);
+  func_00110060(*(int *)(param_1 + 0x2c), m);
+  switch (s[3]) {
+  case 0:
+    h = **(int **)(*(int *)(param_1 + 0x2c) + 0x2c);
+    if (h != 0) {
+      func_00110420(h, *(int *)(param_1 + 0x2c));
+    }
+    func_00110480(s[7], *(int *)(param_1 + 0x2c), 8);
+    p = *(int **)(*s + 4);
+    *(int *)&m[12] = p[0];
+    *(int *)&m[13] = p[1];
+    *(int *)&m[14] = p[2];
+    func_001105E0(*(int *)(param_1 + 0x2c), m, 0);
+    func_00110000(*(int *)(param_1 + 0x2c));
+    s[3] = 1;
+    s[8] = 0;
+    if (s[10] != 0) {
+      u = func_00131310() & 1;
+      h = s[u + 10];
+      while (h == 0) {
+        u = (u - 1) & 1;
+        h = s[u + 10];
+      }
+      func_00103990(s[u + 10], 0);
+      return;
+    }
+    break;
+  case 1:
+    ld = ((float *)s)[8] + ((float *)s)[1] * (long double)D_001E461C;
+    ((float *)s)[8] = ld;
+    ld = ld / ((float *)s)[9];
+    t = ld;
+    if (ld > D_001D27B0) {
+      *(int *)&t = 0x3f800000;
+      s[3] = 2;
+    }
+    func_0012E6D0(v, *(int *)(*s + 4) + 0x10, *(int *)(*s + 4));
+    func_0012ECA0(v, *(int *)&t);
+    func_0012E590(v, *(int *)(*s + 4));
+    *(int *)&m[12] = v[0];
+    *(int *)&m[13] = v[1];
+    *(int *)&m[14] = v[2];
+    func_001105E0(*(int *)(param_1 + 0x2c), m, 1);
+    return;
+  case 2:
+    s[4] = 0;
+    s[5] = s[2];
+    s[3] = 3;
+    if (s[12] != 0) {
+      u = func_00131310() & 1;
+      h = s[u + 12];
+      while (h == 0) {
+        u = (u - 1) & 1;
+        h = s[u + 12];
+      }
+      func_00103990(s[u + 12], 0);
+      return;
+    }
+    break;
+  case 3:
+    if (s[2] != 0xbf800000 && (char)s[6] == 0) {
+      ld = (long double)D_001E461C + ((float *)s)[4];
+      ((float *)s)[4] = ld;
+      if (ld > ((float *)s)[5]) {
+        s[3] = 0;
+      }
+    }
+  }
 }
 
 void func_000459A0(int param_1, undefined1 param_2)
@@ -290,5 +383,91 @@ undefined4 func_00045E00(int param_1, undefined4 param_2, int param_3, undefined
     }
   }
   return 0;
+}
+
+int func_00045F80(char *param_1, int param_2)
+{
+  int func_00106830(...);
+  int func_00106080(...);
+  int func_00106070(int, int *);
+  double func_0012E840(float *, float *);
+  int func_00105F20(...);
+  int func_00026F50(...);
+  int func_00026EA0(...);
+  int iVar1;
+  int iVar2;
+  int idx;
+  int pt[2];
+  int best[2];
+  int row, col;
+  int p;
+  float bestd;
+  float a[2], b[2];
+  float out[3];
+  double d, t;
+  int ref[2];
+
+  if (*param_1 == '\0') {
+    return 3;
+  }
+  iVar2 = func_00106830(*(int *)(param_1 + 8), param_2);
+  if (iVar2 != -1) {
+    func_00106080(*(int *)(*(int *)(param_1 + 8) + 0x68), iVar2, ref);
+    pt[0] = ref[0] - *(int *)(param_1 + 0x18);
+    pt[1] = ref[1] - *(int *)(param_1 + 0x1c);
+    iVar2 = 0;
+    if ((pt[0] >= 0 && pt[0] < *(int *)(param_1 + 0xc)) && (pt[1] >= 0 && pt[1] < *(int *)(param_1 + 0xc))) {
+      func_00106070(*(int *)(param_1 + 0xc), pt);
+      p = *(int *)(*(int *)(param_1 + 0x28) + 4);
+      *(int *)&bestd = 0;
+      idx = -1;
+      row = 0;
+      if (*(int *)(param_1 + 0xc) != 0) {
+        do {
+          col = 0;
+          if (*(int *)(param_1 + 0xc) != 0) {
+            do {
+              if ((*(unsigned char *)(p + 2) & 0x50) == 0x50) {
+                t = pt[0]; a[0] = t;
+                t = pt[1]; a[1] = t;
+                t = col; b[0] = t;
+                t = row; b[1] = t;
+                d = func_0012E840(a, b);
+                if (d > bestd) {
+                  bestd = d;
+                  best[1] = row;
+                  idx = iVar2;
+                  best[0] = col;
+                }
+              }
+              p += 4;
+              iVar2++;
+              col++;
+            } while (col != *(int *)(param_1 + 0xc));
+          }
+          row++;
+        } while (row != *(int *)(param_1 + 0xc));
+        if (idx != -1) {
+          ref[0] = *(int *)(param_1 + 0x18) + best[0];
+          ref[1] = *(int *)(param_1 + 0x1c) + best[1];
+          iVar1 = func_00106070(*(int *)(*(int *)(param_1 + 8) + 0x68), ref);
+          func_00105F20(*(int *)(param_1 + 8), iVar1, out);
+          out[0] = (double)out[0] + *(float *)(*(int *)(param_1 + 8) + 0xb0);
+          out[2] = (double)out[2] + *(float *)(*(int *)(param_1 + 8) + 0xb8);
+          *(int *)(param_1 + 0x5d8) = 0;
+          *(int *)&out[1] = 0;
+          *(float *)(param_1 + 0x5d4) = out[0];
+          *(float *)(param_1 + 0x5dc) = out[2];
+          iVar2 = func_00026F50(*(int *)(param_1 + 0x28), idx, param_1 + 0x118, 300);
+          if (2 < iVar2) {
+            *(int *)(param_1 + 0x5c8) = func_00026EA0(*(int *)(param_1 + 0x28), param_1 + 0x118, iVar2);
+            return 0;
+          }
+        }
+      }
+      return 2;
+    }
+  }
+  return 1;
 }
 

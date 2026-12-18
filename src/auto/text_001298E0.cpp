@@ -22,8 +22,8 @@ int func_001298E0(int param_1, int param_2, uint param_3, uint param_4, undefine
   int func_00128EE0(...);
   int func_00129820(...);
   int func_00129710(...);
-  float uVar1;
- float z;
+  double uVar1;
+ double z;
   int *piVar2;
   int iVar3;
   int iVar4;
@@ -105,59 +105,17 @@ int func_001298E0(int param_1, int param_2, uint param_3, uint param_4, undefine
   func_00116FB0(piVar2[2]);
   func_00116FB0(piVar2);
   uVar6 = func_00116A90(param_3 * 0xc,1,0);
-  uVar7 = 0;
-  *(float *)(iVar4 + 0xc) = z;
-  *(undefined4 *)(iVar4 + 8) = 0;
-  if (3 < (int)param_3) {
-    puVar9 = (undefined4 *)(param_1 + 4);
-    iVar3 = (param_3 - 4 >> 2) + 1;
-    uVar7 = iVar3 * 4;
-    do {
-      z = *(float *)&puVar9[1];
-      uVar1 = *(float *)puVar9;
-      *(undefined4 *)(*(int *)(iVar4 + 0xc) + *(int *)(iVar4 + 8) * 0xc) = puVar9[-1];
-      *(float *)(*(int *)(iVar4 + 0xc) + 4 + *(int *)(iVar4 + 8) * 0xc) = uVar1;
-      *(float *)(*(int *)(iVar4 + 0xc) + 8 + *(int *)(iVar4 + 8) * 0xc) = z;
-      iVar8 = *(int *)(iVar4 + 8) + 1;
-      *(int *)(iVar4 + 8) = iVar8;
-      z = *(float *)&puVar9[5];
-      uVar1 = *(float *)&puVar9[4];
-      *(undefined4 *)(*(int *)(iVar4 + 0xc) + iVar8 * 0xc) = puVar9[3];
-      *(float *)(*(int *)(iVar4 + 0xc) + 4 + *(int *)(iVar4 + 8) * 0xc) = uVar1;
-      *(float *)(*(int *)(iVar4 + 0xc) + 8 + *(int *)(iVar4 + 8) * 0xc) = z;
-      iVar8 = *(int *)(iVar4 + 8) + 1;
-      *(int *)(iVar4 + 8) = iVar8;
-      z = *(float *)&puVar9[9];
-      uVar1 = *(float *)&puVar9[8];
-      *(undefined4 *)(*(int *)(iVar4 + 0xc) + iVar8 * 0xc) = puVar9[7];
-      *(float *)(*(int *)(iVar4 + 0xc) + 4 + *(int *)(iVar4 + 8) * 0xc) = uVar1;
-      *(float *)(*(int *)(iVar4 + 0xc) + 8 + *(int *)(iVar4 + 8) * 0xc) = z;
-      iVar8 = *(int *)(iVar4 + 8) + 1;
-      *(int *)(iVar4 + 8) = iVar8;
-      z = *(float *)&puVar9[0xd];
-      uVar1 = *(float *)&puVar9[0xc];
-      *(undefined4 *)(*(int *)(iVar4 + 0xc) + iVar8 * 0xc) = puVar9[0xb];
-      *(float *)(*(int *)(iVar4 + 0xc) + 4 + *(int *)(iVar4 + 8) * 0xc) = uVar1;
-      *(float *)(*(int *)(iVar4 + 0xc) + 8 + *(int *)(iVar4 + 8) * 0xc) = z;
-      puVar9 = puVar9 + 0x10;
-      iVar3 = iVar3 + -1;
-      *(int *)(iVar4 + 8) = *(int *)(iVar4 + 8) + 1;
-    } while (iVar3 != 0);
-  }
-  if (uVar7 < param_3) {
-    iVar3 = param_3 - uVar7;
-    puVar9 = (undefined4 *)(uVar7 * 0x10 + 4 + param_1);
-    do {
-      z = *(float *)&puVar9[1];
-      uVar1 = *(float *)puVar9;
-      *(undefined4 *)(*(int *)(iVar4 + 0xc) + *(int *)(iVar4 + 8) * 0xc) = puVar9[-1];
-      *(float *)(*(int *)(iVar4 + 0xc) + 4 + *(int *)(iVar4 + 8) * 0xc) = uVar1;
-      *(float *)(*(int *)(iVar4 + 0xc) + 8 + *(int *)(iVar4 + 8) * 0xc) = z;
-      puVar9 = puVar9 + 4;
-      iVar3 = iVar3 + -1;
-      *(int *)(iVar4 + 8) = *(int *)(iVar4 + 8) + 1;
-    } while (iVar3 != 0);
-  }
+  *(int *)(iVar4+0xc)=uVar6;
+ *(int *)(iVar4+8)=0;
+ for(uint k=0;k<param_3;k++){
+ int *v=(int*)(param_1+k*16);
+ double vz=*(float*)(v+2),vy=*(float*)(v+1);
+ int vx=v[0];
+ *(int*)(*(int*)(iVar4+12)+*(int*)(iVar4+8)*12)=vx;
+ *(float*)(*(int*)(iVar4+12)+*(int*)(iVar4+8)*12+4)=vy;
+ *(float*)(*(int*)(iVar4+12)+*(int*)(iVar4+8)*12+8)=vz;
+ ++*(int*)(iVar4+8);
+ }
   func_001293C0(*(undefined4 *)(iVar4 + 4),param_5,param_2,param_4);
   return iVar4;
 }

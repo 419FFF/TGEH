@@ -1,0 +1,3 @@
+/* _func_000E1EA0: the closest attempt so far, 71.3% match, by codex-gpt-6-luna-medium-11; it belongs in src/auto/text_000E1330.cpp */
+
+char _func_000E1EA0(int value) { extern unsigned char* D_00322478; extern int D_001E55D4, D_001E5600, D_001E5598, D_001E55B4; int p; if (D_00322478[0x1f11]) { p = (int)&D_001E55D4; do { if (*(int*)p == value + 1) return 0; p += 4; } while (p < (int)&D_001E5600); } if (D_00322478[0x1fa1]) { p = (int)&D_001E5598; do { if (*(int*)p == value + 1) return 0; p += 4; } while (p < (int)&D_001E55B4); } if (D_00322478[0x1f59]) { p = (int)&D_001E55B4; do { if (*(int*)p == value + 1) return 0; p += 4; } while (p < (int)&D_001E55D4); } return 1; }

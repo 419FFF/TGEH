@@ -1,0 +1,53 @@
+/* _func_000F5DE0: the closest attempt so far, 92.9% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000F5DE0.cpp */
+
+void func_000F5DE0(void)
+{
+  extern unsigned int D_00324848, D_00324844, D_00313A74, D_003250F8;
+  void func_00120B60(unsigned int, int);
+  void func_00120E00(unsigned int);
+  void func_00120F60(float);
+  void func_00120F70(float);
+  void func_00120E20(int, int, float, float);
+  void func_00120EA0(int, int, int, int);
+  void func_00120E70(float, float, float, float);
+  int func_000AFD10(...);
+  extern char D_001DCED0, D_001DCEC4;
+  float func_001219C0(int);
+  void func_00120E50(float);
+  extern float D_001D56E8, D_001D31C8, D_001DCEC0;
+  void func_00121990(int);
+  void func_001054C0(int, unsigned int *, int, int);
+  void func_001054B0(int);
+  void func_00105990(void);
+  unsigned int r[4];
+  float *f = (float *)r;
+
+  if (D_00324848 >= 2) {
+    func_00120B60(D_00324844, 0);
+    if (D_00324848 == 3) {
+      func_00120E00(D_00313A74);
+      func_00120F60(1.0f);
+      func_00120F70(1.0f);
+      func_00120E20(0, 0, 640.0f, 480.0f);
+      func_00120EA0(0, 1, 0, 0);
+      func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
+      func_00120E50(D_001D56E8 - func_001219C0(func_000AFD10(&D_001DCED0, 0x43c08000)));
+      func_00121990(func_000AFD10(&D_001DCED0));
+      func_00120E50(D_001D56E8 - func_001219C0(func_000AFD10(&D_001DCEC4, 0x43d20000)));
+      func_00121990(func_000AFD10(&D_001DCEC4));
+      D_003250F8 = 2;
+      r[0] = 0x44110000;
+      r[1] = 0x43b90000;
+      r[2] = 0x44188000;
+      r[3] = 0x43c60000;
+      func_001054C0(0, r, 0x6a, -1);
+      f[1] = (long double)f[3] + D_001D31C8;
+      f[3] = (long double)f[1] + D_001DCEC0;
+      r[0] = 0x44110000;
+      r[2] = 0x44188000;
+      func_001054C0(1, r, 0x61, -1);
+      func_001054B0(0);
+      func_00105990();
+    }
+  }
+}

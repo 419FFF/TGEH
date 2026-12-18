@@ -11,9 +11,9 @@ void func_000B0F00(int a0) {
     D_00313BB0 = a0;
 }
 
-void __fastcall _func_000B0F10(int self){extern int D_00313D74,D_00313D78;int _func_00138DC0(...);int pair[2];if(!_func_00138DC0(self,0,0,pair)){D_00313D74=pair[0];D_00313D78=pair[1];}}
+void __fastcall _func_000B0F10(int self){extern int D_00313D74,D_00313D78;int _func_00138DC0(int,int,int,void * (*)[2]);void * pair[2];if(!_func_00138DC0(self,0,0,&pair)){D_00313D74=(int)pair[0];D_00313D78=(int)pair[1];}}
 
-extern char D_00313B7C; int __fastcall _func_000B0F40(int input,int *out){int _func_001387D0(...);char *text;int count;*out=0;int status;do status=_func_001387D0(input,&text,&count);while(status==2);if(status)return status;if(count>0){int offset=(int)&D_00313B7C-(int)text;char *p=text;do{if(*p!=p[offset])*out=1;p++;}while(--count);}return 0;}
+extern char D_00313B7C; int __fastcall _func_000B0F40(int input, int *out){int _func_001387D0(...);char *text;unsigned int count;*out=0;int status;do{status=_func_001387D0(input,&text,&count);}while(status==2);if(status)return status;if(count>0){int offset=(int)&D_00313B7C-(int)text;unsigned int left=count;char *p=text;do{if(*p!=p[offset])*out=1;++p;--left;}while(left);}return 0;}
 
 extern int D_00313DAC, D_00313D88, D_00313B90, D_00313B54, D_00313B88, D_00313BA8;
 int _func_00077180(...);

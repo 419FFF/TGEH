@@ -81,6 +81,18 @@ void __fastcall func_000ED300(int self, int unused, float x, float y, float w, f
   func_000688D0();
 }
 
+void func_000ED3F0(float x, float y, float w, float h, int *objs)
+{
+  extern float D_001D27EC;
+  void __fastcall func_000ED300(int self, int unused, float x, float y, float w, float h);
+  w = w * D_001D27EC;
+  h = h * D_001D27EC;
+  func_000ED300(objs[0], 0, x, y, w, h);
+  func_000ED300(objs[1], 0, x + w, y, w, h);
+  func_000ED300(objs[2], 0, x, y + h, w, h);
+  func_000ED300(objs[3], 0, x + w, y + h, w, h);
+}
+
 void func_000ED480(void)
 {
   extern char D_001D29C7, D_001D5CC4, D_001D788C, D_001DC9E4, D_001DC9CC, D_001DC9B4, D_001DC99C, D_001DC984;

@@ -1,7 +1,7 @@
 /* 2 functions from 0x0013E3F4 to 0x0013E4C1, found by Ghidra. */
 #include "common.h"
 
-long long __ftol2(float in) {
+long long func_0013E3F4(float in) {
     unsigned int uin = *(unsigned int*)&in;
     if ((uin & 0x80000000) == 0) {
         long long result = in;

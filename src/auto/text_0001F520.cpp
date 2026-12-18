@@ -425,10 +425,10 @@ void func_000200C0(int param_1)
   case 2:
     iVar8 = _func_000A2370(param_1 + 100);
     if (iVar8 == 0) {
-      iVar8 = _func_0009CC90(param_1,((undefined *)&_D_001D2940));
-      *(undefined4 *)(iVar1 + 0x74) = *(undefined4 *)(iVar8 + 0x54);
-      *(undefined4 *)(iVar1 + 0x78) = *(undefined4 *)(iVar8 + 0x58);
-      *(undefined4 *)(iVar1 + 0x7c) = *(undefined4 *)(iVar8 + 0x5c);
+      iVar8 = _func_0009CC90(param_1,((undefined *)&_D_001D2940))+0x54;
+      *(undefined4 *)(iVar1 + 0x74) = *(undefined4 *)(iVar8);
+      *(undefined4 *)(iVar1 + 0x78) = *(undefined4 *)(iVar8 + 4);
+      *(undefined4 *)(iVar1 + 0x7c) = *(undefined4 *)(iVar8 + 8);
       *(undefined4 *)(iVar1 + 0x260) = 0;
       *(undefined4 *)(iVar1 + 0x270) = 0;
       *(undefined4 *)(iVar1 + 8) = 8;
@@ -465,11 +465,11 @@ void func_000200C0(int param_1)
     uVar5 = _D_00307CF8;
     _D_00307CF8 = 1;
     _func_00056C00(param_1,iVar1 + 8);
+    _D_00307CF8 = uVar5;
     first[0] = *(undefined4 *)(iVar1 + 0x140);
     first[1] = *(undefined4 *)(iVar1 + 0x148);
     second[0] = **(undefined4 **)(*(int *)(iVar1 + 0x25c) + 4);
     second[1] = *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x25c) + 4) + 8);
-    _D_00307CF8 = uVar5;
     lVar9 = (longdouble)_func_0012E840(&first[0],&second[0]);
     if (lVar9 < (longdouble)_D_001D322C) {
       *(undefined4 *)(iVar1 + 4) = 3;

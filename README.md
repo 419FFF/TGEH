@@ -3,6 +3,22 @@
 Started from scratch with [decompdecomp](https://github.com/n-delic/decompdecomp): the game's functions, found by Ghidra, are cut out of your
 copy of its program and compared with what `src/` compiles to, function by function, with objdiff.
 
+## Progress (18 December 2026)
+
+| | Functions | Bytes of code |
+|---|---|---|
+| Matched | 2,021 of 4,290 (47.1%) | 209,447 of 1,251,796 (16.7%) |
+| Still open | 2,269 | 1,042,349 |
+
+The totals are the game's own code. 1,758 more functions (540,782 bytes), nearly all from Microsoft's XDK libraries, are set
+aside. More functions than bytes are done because the small ones tend to match first.
+
+![Decompilation progress map](progress/decompdecomp-progress.svg)
+
+The closest attempts at unmatched functions are in [progress/](progress/README.md).
+
+## Building
+
 1. `orig/animaniacstgeh.exe` is your copy of the game's default.xbe made a Windows program at the same addresses: decompdecomp makes it from your default.xbe or disc image when you open the project (never commit it).
 2. `python tools/configure.py animaniacstgeh --msvc <Visual C++ folder> [--wibo <wibo>]`, then `ninja`. A file built with
    Visual C++ 2017 on Linux or macOS runs it through wine: set `DECOMPNET_WINE` (or have wine on the PATH) and

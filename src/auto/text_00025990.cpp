@@ -9,9 +9,9 @@ struct S_00026510 {
 
 void _func_00025990(int a){extern int D_00307D10;int _func_000487A0(...);int _func_000A1C00(...);int _func_00116FB0(...);int*s=*(int**)(a+0x110);_func_000487A0(D_00307D10,s[0x6c/4]);_func_000A1C00(s[0x25c/4]);_func_00116FB0((int)s);}
 
-void __fastcall _func_000259D0(int a,int unused){int*p=(int*)(a+0x17c);p[0]=0;p[1]=0x3f800000;p[2]=0;p[3]=0;p[4]=0x3f800000;p[5]=0;p[6]=0;p[7]=0;p[8]=0x3f800000;p[9]=0;}
+void __fastcall _func_000259D0(int a){int*p=(int*)(a+0x17c);p[0]=0;p[1]=0x3f800000;p[2]=0;p[3]=0;p[4]=0x3f800000;p[5]=0;p[6]=0;p[7]=0;p[8]=0x3f800000;p[9]=0;}
 
-void __fastcall _func_00025A20(int a,int unused){int*p=(int*)(a+0x17c);p[0]=0;p[1]=0x3f800000;p[2]=0x3f800000;p[3]=0x3f800000;p[4]=0x3f800000;p[5]=0;p[6]=0x3f800000;p[7]=0x3f800000;p[8]=0x3f800000;p[9]=0;}
+void __fastcall _func_00025A20(int a){int*p=(int*)(a+0x17c);p[0]=0;p[1]=0x3f800000;p[2]=0x3f800000;p[3]=0x3f800000;p[4]=0x3f800000;p[5]=0;p[6]=0x3f800000;p[7]=0x3f800000;p[8]=0x3f800000;p[9]=0;}
 
 void func_00025A70(int param_1)
 {

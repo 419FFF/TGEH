@@ -161,18 +161,20 @@ void func_0005F310(char param_1)
   D_002EED18 = func_000F8F40(**(undefined4 **)(D_00313B60 + 0x2c));
   func_00110060(*(undefined4 *)(D_002EED64 + 0x2c),local_50);
   func_0005DB00();
-  for (uVar12 = 0; uVar12 < 5; ++uVar12) {
+  uVar12 = 0;
+  do {
     func_000606C0(&D_002EEE94);
     fVar6 = (double)D_002EEE6C * D_002EEEDC * D_002EEEE0 * D_001D27EC;
-    float local_b0 = (D_002EEEF8 - D_002EEEE8) * fVar6 + D_002EEEE8;
-    float local_ac = (D_002EEEFC - D_002EEEEC) * fVar6 + D_002EEEEC;
+    volatile float (&trial)[3] = distance;
+    trial[0] = (D_002EEEF8 - D_002EEEE8) * fVar6 + D_002EEEE8;
+    trial[1] = (D_002EEEFC - D_002EEEEC) * fVar6 + D_002EEEEC;
     double local_a8 = (D_002EEF00 - D_002EEEF0) * fVar6 + D_002EEEF0;
     if (param_1 == '\0') {
       local_a8 = local_a8 * D_001D2D4C;
     }
-    *(int *)&D_002EEF08 = 0;
-    *(int *)&D_002EEF0C = *(int *)&local_ac;
-    *(int *)&D_002EEF10 = 0;
+    D_002EEF08 = 0.0f;
+    *(int *)&D_002EEF0C = *(volatile int *)&trial[1];
+    D_002EEF10 = 0.0f;
     if (uVar12 == 0 || uVar12 == 4) {
       D_002EEF10 = local_a8;
     } else if (uVar12 == 1) {
@@ -228,20 +230,21 @@ void func_0005F310(char param_1)
     if (!cVar8 && (double)D_002EEE98 - D_001D35F8 < D_002EEF0C &&
         func_0012E7B0(&D_002EEF08, &D_002EEE94) > D_001D27FC)
       break;
-  }
+  } while (++uVar12 < 5);
   *(int *)&D_002EEEDC = 0x3f800000;
   func_00110000(D_00313B60);
-  uVar5 = D_002EEF78;
   uVar4 = D_002EEF74;
+  uVar5 = D_002EEF78;
   camera[1] = (double)D_002EEF0C + D_001D2888;
+  unsigned int count = D_00307C04;
   D_002EEF74 = D_00307C08;
   ((int *)camera)[2] = *(int *)&D_002EEF10;
   ((int *)camera)[0] = *(int *)&D_002EEF08;
   ((int *)target)[0] = *(int *)&D_002EEF08;
   ((int *)target)[1] = *(int *)&D_002EEF0C;
-  D_002EEF78 = D_00307C04;
+  D_002EEF78 = count;
   ((int *)target)[2] = *(int *)&D_002EEF10;
-  int mode = **(int **)(D_00307DF8 + 0x110);
+  const int mode = **(int **)(D_00307DF8 + 0x110);
   if (mode == 0x13 || (mode == 0x43 && D_002ED780 == 0x13)) {
     ((int *)camera)[0] = *(int *)&D_002EEF08;
     ((int *)camera)[1] = *(int *)&D_002EEF0C;
@@ -254,9 +257,9 @@ void func_0005F310(char param_1)
 LAB_00002c2c:
     cVar8 = func_00060B60(camera,target,target);
     if (cVar8 != '\0') {
-      if ((double)target[1] > D_002EEF0C) {
+      if (target[1] > D_002EEF0C) {
         D_002EEEB0 = 1;
-        D_002EEE88 = (double)target[1] - D_002EEF0C;
+        D_002EEE88 = target[1] - D_002EEF0C;
       } else {
         D_002EEEB0 = 0;
         *(int *)&D_002EEE88 = 0;
@@ -267,7 +270,7 @@ LAB_00002c2c:
     uVar12 = 0;
     D_002EEEB0 = 0;
     *(int *)&D_002EEE88 = 0;
-    if (D_00307C04 != 0) {
+    if (count != 0) {
       do {
         iVar11 = *(int *)(D_002EEF74 + uVar12 * 4);
         piVar1 = *(int **)(iVar11 + 0x2c);

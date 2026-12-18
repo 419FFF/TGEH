@@ -85,7 +85,7 @@ void func_000156D0(char* object)
             func_000A22B0(object + 0x64, 2, clip[0], clip[1], clip[2], 0);
             *(float*)(state + 0xb3) = func_00047510(matrix[8], matrix[10]);
             clip = func_0009C7A0(object, &D_001D2A54, 0);
-            func_00047DA0(state + 0x97, state[1], (double)D_001D27F4 * *(float*)(state + 0x24), -2, clip[0], position);
+            func_00047DA0(state + 0x97, state[1], (double)*(float*)(state + 0x24) * D_001D27F4, -2, clip[0], position);
             state[0xb4] = position[0];
             state[0xb5] = position[1];
             state[0xb6] = position[2];

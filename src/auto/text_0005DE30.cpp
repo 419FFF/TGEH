@@ -286,7 +286,7 @@ void func_0005E650()
 
     CameraScratch5E650 work;
     V3* correction = (V3*)&D_002EEECC;
-    int* mode = *(int**)(D_00307DF8 + 0x110);
+    register int* mode = *(int**)(D_00307DF8 + 0x110);
     D_002EEEBC = D_002EEE94;
     D_002EEEC8 = D_002EEEA0;
     func_0005CCF0(&D_002EEE94);
@@ -327,9 +327,9 @@ void func_0005E650()
         func_000A2DF0(D_002EEE84);
     }
     if (!D_002EEE84) {
-        if (!D_002EEF29) {
+        if (D_002EEF29 == 0) {
             func_0005DD10();
-            int state = *mode;
+            unsigned long state = *mode;
             if (state == 0x12 || state == 0x13)
                 D_002EEED0 += (D_002EEE94.y - D_002EEF08.y) * D_001D4F8C;
             else
@@ -353,7 +353,7 @@ void func_0005E650()
     unsigned int pass = 0;
     bool changed = true;
     do {
-        if (!changed)
+        if (changed == 0)
             break;
         changed = false;
         if (func_0005DE30()) {
@@ -380,12 +380,16 @@ void func_0005E650()
     if (func_00060B60(&D_002EEF18, &D_002EEF08, 0))
         D_002EEEB0 = !D_002EEEB0;
 
-    work.raised.x = D_002EEF08.x;
-    work.raised.y = D_002EEF08.y + D_001D2888;
-    work.clipped.y = D_002EEF08.y;
-    work.raised.z = D_002EEF08.z;
-    work.clipped.x = D_002EEF08.x;
-    work.clipped.z = D_002EEF08.z;
+    int x = *(int*)&D_002EEF08.x;
+    float lifted = D_001D2888 + D_002EEF08.y;
+    int z = *(int*)&D_002EEF08.z;
+    *(int*)&work.raised.x = x;
+    s32 y = *(int*)&D_002EEF08.y;
+    work.raised.y = lifted;
+    *(int*)&work.raised.z = z;
+    *(int*)&work.clipped.y = y;
+    *(int*)&work.clipped.x = x;
+    *(int*)&work.clipped.z = z;
     if (D_002EEEB0) {
         if (!func_00060B60(&work.raised, &work.clipped, &work.clipped))
             goto restore;

@@ -1,0 +1,3 @@
+/* _func_000D58C0: the closest attempt so far, 71.8% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_000D58C0.cpp */
+
+void _func_000D58C0(unsigned char *p,char count,char enable){extern unsigned char D_0031BCA0,D_0031BCB0[];extern unsigned int func_0009A880(void),func_00131310(void);int i;unsigned char n,v;if(p==&D_0031BCA0&&enable){n=(unsigned char)count;--n;if((signed char)n<0)return;i=(signed char)n;do{v=(unsigned char)(func_0009A880()%10u);p[i]=v;while(v==D_0031BCB0[i]){v=(unsigned char)(func_00131310()%10u);p[i]=v;}--i;--n;}while(n);return;}n=(unsigned char)count;--n;if((signed char)n<0)return;i=(signed char)n;do{v=(unsigned char)(func_00131310()%10u);p[i]=v;--i;--n;}while(n);}

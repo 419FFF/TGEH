@@ -4,7 +4,7 @@
   "version": "animaniacstgeh",
   "compiler": "MSVC/7.1",
   "analysis": 7,
-  "tools": "5242cc835575",
+  "tools": "901f411efb21",
   "game": {
     "what": "the PE view of your copy of the game's program (default.xbe), which decompdecomp makes from it",
     "path": "orig/animaniacstgeh.exe",
@@ -25,8 +25,9 @@
   ],
   "rebuild": {
     "identical": true,
-    "detail": "identical: the whole program (3,046,141 bytes); its 6,048 functions (1,792,578 bytes of code), 0 of them from C",
-    "what": "The game's program, rebuilt from the project,"
+    "detail": "identical: the whole program (3,046,141 bytes); its 6,048 functions (1,792,578 bytes of code), 1,781 of them from C",
+    "what": "The game's program, rebuilt from the project,",
+    "t": 1796789653.7102604
   },
   "ltcg_detected": {
     "ltcg": false,

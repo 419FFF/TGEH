@@ -5,6 +5,129 @@
 
 extern "C" void (__stdcall * __imp__RtlEnterCriticalSection)(void*);
 extern "C" void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
+void func_00137EF0(float *p, int ctx, char flag)
+{
+  extern float D_001D66D8, D_001D27B0, D_001D557C, D_001D2A10;
+  extern float D_00332AAC, D_00332AB0, D_00332AB4, D_00332AB8;
+  extern unsigned char D_00332AA8;
+  extern int D_003326AC;
+  extern int D_00332A88[8];
+  extern char D_00332748[];
+  extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);
+  extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
+  void func_00137E30(void);
+  void func_00088F10(int);
+  int func_00131460(float);
+  float func_00131220(float);
+  void __stdcall func_0014B9D0(int, int);
+  void __stdcall func_0014B710(int, void *);
+  int *ip = (int *)p;
+  float v[26];
+  int i, k, rgb;
+  float f, g;
+
+  if (flag == 0) {
+    if (ip[0] == 0) {
+      f = p[6] * D_001D66D8;
+      D_00332AAC = D_00332AAC - f * p[1];
+      D_00332AB0 = D_00332AB0 - f * p[2];
+      D_00332AB4 = D_00332AB4 - f * p[3];
+      D_00332AB8 = D_00332AB8 - f * p[4];
+      func_00137E30();
+      return;
+    }
+    if (ip[9] == -1) return;
+    __imp__RtlEnterCriticalSection(&D_003326AC);
+    func_0014B9D0(ip[9], 0);
+    D_00332A88[ip[9]] = 0;
+    ip[9] = -1;
+    __imp__RtlLeaveCriticalSection(&D_003326AC);
+    return;
+  }
+  if (ip[0] == 4) {
+    __imp__RtlEnterCriticalSection(&D_003326AC);
+    rgb = func_00131460(p[1] * D_001D66D8) | 0xffffff00;
+    rgb = (rgb << 8) | (func_00131460(p[2] * D_001D66D8) & 0xff);
+    rgb = (rgb << 8) | (func_00131460(p[3] * D_001D66D8) & 0xff);
+    func_00088F10(0x8a);
+    switch (ip[5]) {
+    case 1:
+      func_00088F10(0x5c);
+      func_00088F10(0x5d);
+      func_00088F10(0x60);
+      break;
+    case 2:
+      func_00088F10(0x5c);
+      func_00088F10(0x5d);
+      func_00088F10(0x60);
+      break;
+    case 3:
+      func_00088F10(0x5c);
+      func_00088F10(0x5d);
+      func_00088F10(0x5e);
+      func_00088F10(0x5f);
+      break;
+    default:
+      func_00088F10(0x5c);
+      break;
+    }
+    __imp__RtlLeaveCriticalSection(&D_003326AC);
+    return;
+  }
+  memset(v, 0, sizeof(v));
+  ((int *)v)[1] = ip[1]; ((int *)v)[2] = ip[2]; ((int *)v)[3] = ip[3]; ((int *)v)[4] = ip[4];
+  ((int *)v)[5] = ip[1]; ((int *)v)[6] = ip[2]; ((int *)v)[7] = ip[3]; ((int *)v)[8] = ip[4];
+  D_00332AA8 = 0;
+  switch (ip[0]) {
+  case 0:
+    f = p[6] * D_001D66D8;
+    D_00332AAC = f * p[1] + D_00332AAC;
+    D_00332AB0 = f * p[2] + D_00332AB0;
+    D_00332AB4 = f * p[3] + D_00332AB4;
+    D_00332AB8 = f * p[4] + D_00332AB8;
+    __imp__RtlEnterCriticalSection(&D_003326AC);
+    func_00137E30();
+    func_00088F10(0x66);
+    __imp__RtlLeaveCriticalSection(&D_003326AC);
+    return;
+  case 1:
+    if (ip[9] != -1) return;
+    ((int *)v)[0x12] = *(int *)(ctx + 0x20); ((int *)v)[0x13] = *(int *)(ctx + 0x24); ((int *)v)[0x14] = *(int *)(ctx + 0x28);
+    v[1] = v[1] * p[6]; v[0] = 0; ((int *)v)[0] = 3;
+    v[2] = v[2] * p[6]; v[3] = v[3] * p[6]; v[4] = v[4] * p[6];
+    break;
+  case 2:
+    if (ip[9] != -1) return;
+    ((int *)v)[0xf] = *(int *)(ctx + 0x30); ((int *)v)[0x10] = *(int *)(ctx + 0x34); ((int *)v)[0x11] = *(int *)(ctx + 0x38);
+    ((int *)v)[0] = 1;
+    switch (ip[5]) {
+    case 0: v[0x19] = D_001D27B0 / p[6]; g = 3.4028235e+38f; v[0x15] = func_00131220(g); break;
+    case 1: v[0x19] = D_001D27B0 / p[6]; v[0x15] = p[6] * D_001D557C; break;
+    case 2: v[0x18] = D_001D27B0 / p[6]; v[0x15] = func_00131220(p[6] * D_001D557C); break;
+    default: break;
+    }
+    break;
+  case 3:
+    if (ip[9] != -1) return;
+    break;
+  default:
+    break;
+  }
+  for (i = 0; i < 8; i++) {
+    if (D_00332A88[i] == 0) {
+      D_00332A88[i] = (int)p;
+      ip[9] = i;
+      memcpy(D_00332748 + i * 0x68, v, 0x68);
+      __imp__RtlEnterCriticalSection(&D_003326AC);
+      func_0014B710(i, v);
+      func_0014B9D0(i, 1);
+      func_00088F10(0x66);
+      __imp__RtlLeaveCriticalSection(&D_003326AC);
+      return;
+    }
+  }
+}
+
 void _func_001383B0(void){extern unsigned char _D_00332AA8;extern int _D_00332A88,_D_003326AC,_D_00332AAC,_D_00332AB0,_D_00332AB4,_D_00332AB8;extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);int _func_00137EF0(...),_func_00088F10(...);int *p=&_D_00332A88;_D_00332AA8=1;do{int x=*p;if(x)_func_00137EF0(x,0,0);p++;}while((int)p<(int)&_D_00332AA8);_D_00332AAC=0;_D_00332AB0=0;_D_00332AB4=0;_D_00332AB8=0;__imp__RtlEnterCriticalSection(&_D_003326AC);_func_00088F10(0x73);_func_00088F10(0x66);_func_00088F10(0x5c);__imp__RtlLeaveCriticalSection(&_D_003326AC);}
 
 void _func_00138440(unsigned char a){extern unsigned char _D_00332AA9;extern int _D_003326AC;extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);int _func_00088F10(...);_D_00332AA9=a;__imp__RtlEnterCriticalSection(&_D_003326AC);if(a)_func_00088F10(0x66);__imp__RtlLeaveCriticalSection(&_D_003326AC);}
@@ -20,6 +143,28 @@ void _func_00138490(unsigned char a){extern unsigned char _D_00332AA8;extern int
 void func_001384D0(int p){extern int D_003326AC;extern void __stdcall RtlEnterCriticalSection(void*);extern void __stdcall RtlLeaveCriticalSection(void*);void func_00137EF0(...);int func_00116FB0(...);extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);__imp__RtlEnterCriticalSection(&D_003326AC);func_00137EF0(p,0,0);__imp__RtlLeaveCriticalSection(&D_003326AC);func_00116FB0(p);}
 
 int func_00138510(int a,int b,int c){int __stdcall func_0010EF64(int);int __stdcall func_0010EF78(int,int,int);int __stdcall func_0010EFC6(int,int);int handle;int result=1;handle=func_0010EF64(0);if(handle==-1)return 0;if(func_0010EF78(handle,a,b))result=0;if(func_0010EFC6(handle,c))result=0;return result;}
+
+int func_00138560(char *s)
+{
+  int __stdcall func_0010BF49(char *, int, int, int, int, int, int);
+  int __stdcall func_0010B7F8(int);
+  char path[0x200];
+  int h;
+
+  strcpy(path, s);
+  strcat(path, "SaveImage.xbx");
+  h = func_0010BF49(path, 0x80000000, 0, 0, 3, 0x80, 0);
+  if (h == -1) {
+    strcpy(path, s);
+    strcat(path, "SaveMeta.xbx");
+    h = func_0010BF49(path, 0x80000000, 0, 0, 3, 0x80, 0);
+  }
+  if (h != -1) {
+    func_0010B7F8(h);
+    return 1;
+  }
+  return 0;
+}
 
 int _func_00138650(char *s, int h, int x)
 {
@@ -147,6 +292,48 @@ int func_00138950(int unused, char *s, int *out)
     *(unsigned short *)(obj + 0x1f8) = st[6];
     *out = (int)obj;
     return 0;
+}
+
+int _func_00138BD0(int a1, int a2, int a3)
+{
+  int __stdcall _func_0010BF0E(int, int);
+  int __stdcall _func_0010BCE7(int, int, int, int);
+  int __stdcall _func_0010BB8D(int, void *, int, void *, int);
+  int __stdcall _func_0010F1F7(int, int, void *);
+  void __stdcall _func_00147B97(void *, void *);
+  int func_00138510(int, int, void *);
+  unsigned char tmp[20];
+  unsigned char buf[12];
+  int out3;
+  int out2;
+  int out1;
+  int s0[6];
+  int r;
+
+  if (a3 + 0x18 != _func_0010BF0E(*(int *)(a1 + 0x1f4), 0))
+    return 0xc;
+  memset(s0, 0, sizeof(s0));
+  if (_func_0010BCE7(*(int *)(a1 + 0x1f4), 0, 0, 0) == -1) return 1;
+  if (!_func_0010BB8D(*(int *)(a1 + 0x1f4), s0, 0x18, &out1, 0)) return 1;
+  if (_func_0010BCE7(*(int *)(a1 + 0x1f4), 0x18, 0, 0) == -1) return 1;
+  if (!_func_0010BB8D(*(int *)(a1 + 0x1f4), (void *)a2, a3, &out2, 0)) return 1;
+  r = func_00138510(a2, a3, &s0[3]);
+  s0[2] = a3 + 0x18;
+  if (r != 1) return 1;
+  if (_func_0010BCE7(*(int *)(a1 + 0x1f4), 0, 0, 0) == -1) return 1;
+  if (!_func_0010BB8D(*(int *)(a1 + 0x1f4), s0, 0x18, &out3, 0)) return 1;
+  if (!_func_0010F1F7(a1, 0, buf)) return 1;
+  {
+    short y[8];
+    _func_00147B97(tmp, y);
+    *(short *)(a1 + 0x200) = y[1];
+    *(short *)(a1 + 0x1fe) = y[3];
+    *(short *)(a1 + 0x202) = y[0];
+    *(short *)(a1 + 0x1fa) = y[5];
+    *(short *)(a1 + 0x1fc) = y[4];
+    *(short *)(a1 + 0x1f8) = y[6];
+  }
+  return 0;
 }
 
 int func_00138D60(int p){int __stdcall func_0010B7F8(int);int func_00116FB0(...);if(p){int x=*(int*)(p+0x1f4);if(x!=-1)func_0010B7F8(x);func_00116FB0(p);}return 0;}

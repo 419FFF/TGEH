@@ -4,6 +4,15 @@ extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void*);
 
 struct S33860 { char kind; char pad[3]; int f4; void (__cdecl *f8)(S33860 *, int); int fc; unsigned int f10; char *f14; unsigned int f18; int *f1c; unsigned int f20; char *f24; unsigned short f28; unsigned short indices[4]; unsigned short f32; float weights[4]; int f44; unsigned short f48; };
+extern int D_00332248[16];
+extern int D_00332200[16];
+void _func_00132E10(void)
+{
+    for (int k = 0; k < 16; k++) {
+        D_00332248[k] = 0; D_00332200[k] = 0;
+    }
+}
+
 signed char _func_00132F90(signed char index) { extern signed char _D_001E82AC[]; return _D_001E82AC[(int)index]; }
 
 extern "C" void *memset(void *, int, unsigned int);
@@ -72,6 +81,95 @@ int _func_00132FA0(float *arg)
     }
     return m + n;
 }
+
+void __fastcall func_00133150(int *data)
+{
+  extern float D_003326D0[], D_00332370[];
+  int func_0013BB70(int);
+  int *func_0013BB80(int);
+  void func_0012F810(float *, float *, float *);
+  void __fastcall func_0014CB30(int, float *);
+  void __fastcall func_0014CD20(int, int *, int);
+  float out[4];
+  int m[16];
+  unsigned int reg;
+  int i;
+  char any;
+  int *src;
+
+  if (data) {
+    any = 0;
+    i = 0;
+    for (reg = 0x68; reg < 0x74; reg += 3) {
+      if (func_0013BB70(i) == 3)
+        any = 1;
+      src = func_0013BB80(i);
+      m[0] = src[0]; m[1] = src[4]; m[2] = src[8]; m[3] = src[12];
+      m[4] = src[1]; m[5] = src[5]; m[6] = src[9]; m[7] = src[13];
+      m[8] = src[2]; m[9] = src[6]; m[10] = src[10]; m[11] = src[14];
+      func_0014CD20(reg, m, 12);
+      i++;
+    }
+    if (any) {
+      func_0012F810(out, D_00332370, D_003326D0);
+      func_0014CB30(0x88, out);
+    }
+  }
+}
+
+#pragma optimize("p", on)
+void func_00133220(S33860 *p) {
+ extern int D_003323A0,D_003326D0,D_003321C0;
+ void func_0012F250(int *,int *,int *);
+ void __fastcall func_0014CB90(int,int *); void __fastcall func_0014CB30(int,float *);
+ int func_00132FA0(int *);void __fastcall func_00133150(int *);
+ void __stdcall func_0014DCF0(int,int);
+ __declspec(align(16)) struct {int out[16],a[16],b[16];} L;
+ memset(L.out,0,64);
+ func_0012F250(L.a,&D_003326D0,&D_003323A0);
+ func_0012F250(L.b,L.a,&D_003321C0);
+ L.out[0]=L.b[0];
+L.out[1]=L.b[4];
+L.out[2]=L.b[8];
+L.out[3]=L.b[12];
+L.out[4]=L.b[1];
+L.out[5]=L.b[5];
+L.out[6]=L.b[9];
+L.out[7]=L.b[13];
+L.out[8]=L.b[2];
+L.out[9]=L.b[6];
+L.out[10]=L.b[10];
+L.out[11]=L.b[14];
+L.out[12]=L.b[3];
+L.out[13]=L.b[7];
+L.out[14]=L.b[11];
+L.out[15]=L.b[15];
+ func_0014CB90(0x60,L.out);
+ L.out[0]=L.a[0];
+L.out[1]=L.a[4];
+L.out[2]=L.a[8];
+L.out[3]=L.a[12];
+L.out[4]=L.a[1];
+L.out[5]=L.a[5];
+L.out[6]=L.a[9];
+L.out[7]=L.a[13];
+L.out[8]=L.a[2];
+L.out[9]=L.a[6];
+L.out[10]=L.a[10];
+L.out[11]=L.a[14];
+L.out[12]=L.a[3];
+L.out[13]=L.a[7];
+L.out[14]=L.a[11];
+L.out[15]=L.a[15];
+ func_0014CB90(0x64,L.out);
+ func_00132FA0(&D_003326D0);
+ int *data=p->f1c; func_00133150(data);
+ func_0014CB30(0x87,p->weights);
+ L.out[0]=0x3f800000;L.out[1]=0x40000000;L.out[2]=0x47800000;L.out[3]=0;
+ func_0014CB30(0x74,(float *)L.out);
+ func_0014DCF0(3,0);
+}
+#pragma optimize("", on)
 int _func_00133430(void) { return 0; }
 
 void _func_00133490(void *p) { extern unsigned int _D_001E82DC,_D_00331D68,_D_00331D6C,_D_00331D70; extern unsigned short _D_00331D74,_D_00331D78,_D_00331D7C,_D_00331D80; unsigned char*q=(unsigned char*)p; *(unsigned int*)(q+52)=_D_001E82DC; *(unsigned int*)(q+56)=_D_00331D68; *(unsigned int*)(q+60)=_D_00331D6C; *(unsigned int*)(q+64)=_D_00331D70; *(unsigned short*)(q+42)=_D_00331D74; *(unsigned short*)(q+44)=_D_00331D78; *(unsigned short*)(q+46)=_D_00331D7C; *(unsigned short*)(q+48)=_D_00331D80; }
@@ -108,7 +206,7 @@ void func_001334F0(S33860 *p) {
  if(b==65)idx[1]=a;if(c==65)idx[2]=idx[1];if(d==65)idx[3]=idx[2];
 }
 
-void func_001336F0(int *s)
+void __fastcall func_001336F0(int *s)
 {
   extern float *D_00331C84;
   extern signed char D_001E82AC[];
@@ -117,15 +215,35 @@ void func_001336F0(int *s)
   unsigned int k;
   if (D_00331C84) {
     for (k = 0; k < (unsigned int)s[1]; k++) {
-      unsigned int idx = ((unsigned char *)s)[8 + k];
+      unsigned int idx = ((volatile unsigned char *)s)[k + 8];
       if (D_00331C84) {
-        float *src = D_00331C84 + idx * 16;
-        m[0] = src[0]; m[1] = src[4]; m[2] = src[8]; m[3] = src[12];
-        m[4] = src[1]; m[5] = src[5]; m[6] = src[9]; m[7] = src[13];
-        m[8] = src[2]; m[9] = src[6]; m[10] = src[10]; m[11] = src[14];
+        idx *= 16;
+        m[0] = D_00331C84[idx + 0]; m[1] = D_00331C84[idx + 4]; m[2] = D_00331C84[idx + 8]; m[3] = D_00331C84[idx + 12];
+        m[4] = D_00331C84[idx + 1]; m[5] = D_00331C84[idx + 5]; m[6] = D_00331C84[idx + 9]; m[7] = D_00331C84[idx + 13];
+        m[8] = D_00331C84[idx + 2]; m[9] = D_00331C84[idx + 6]; m[10] = D_00331C84[idx + 10]; m[11] = D_00331C84[idx + 14];
       }
       func_0014CD20(D_001E82AC[(signed char)k] + 0x60, m, 12);
     }
+  }
+ else {
+    int identity[16];
+    void func_0012F120(int *);
+    func_0012F120(identity);
+    int *dst = (int *)m;
+    dst[0] = identity[0];
+    dst[1] = identity[4];
+    dst[2] = identity[8];
+    dst[3] = identity[12];
+    dst[4] = identity[1];
+    dst[5] = identity[5];
+    dst[6] = identity[9];
+    dst[7] = identity[13];
+    dst[8] = identity[2];
+    dst[9] = identity[6];
+    dst[10] = identity[10];
+    dst[11] = identity[14];
+    for (k = 0; k < (unsigned int)s[1]; k++)
+      func_0014CD20(D_001E82AC[(signed char)k] + 0x60, m, 12);
   }
 }
 

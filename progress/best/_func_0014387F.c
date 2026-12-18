@@ -1,0 +1,3 @@
+/* _func_0014387F: the closest attempt so far, 28.8% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_00143780.cpp */
+
+void func_0014387F(int a, unsigned char b) { extern int _D_0037BBC4,_D_0037C404; extern unsigned char _D_0037BBC0; extern unsigned int _D_0037C400; extern void _func_0013EEE4(...),_func_00143691(...),_func_00143935(void),_func_0013EF1F(void); _func_0013EEE4(16);_func_00143691(8);_D_0037BBC4=1;_D_0037BBC0=b;if(!a){while(_D_0037C400>_D_0037C404){unsigned int p=_D_0037C400-4;_D_0037C400=p;unsigned int f=*(unsigned int *)p;if(f)((void(*)(void))f)();}}_func_00143935();_func_0013EF1F();}

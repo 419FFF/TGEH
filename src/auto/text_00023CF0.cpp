@@ -87,7 +87,20 @@ void func_00024550(void *p)
 }
 #pragma optimize("y", off)
 
-void __fastcall func_00024580(unsigned int* p){unsigned int z=0;p[0x17c/4]=z;p[0x180/4]=0x3f800000;p[0x184/4]=z;p[0x188/4]=z;p[0x18c/4]=z;p[0x190/4]=z;p[0x194/4]=z;p[0x198/4]=z;p[0x19c/4]=z;p[0x1a0/4]=z;}
-
-void __fastcall func_000245D0(unsigned int* p){unsigned int one=0x3f800000;unsigned int z=0;p[0x17c/4]=z;p[0x180/4]=one;p[0x184/4]=one;p[0x188/4]=one;p[0x18c/4]=one;p[0x190/4]=z;p[0x194/4]=one;p[0x198/4]=one;p[0x19c/4]=z;p[0x1a0/4]=z;}
+#pragma optimize("y", on)
+static __declspec(noinline) void func_00024580(unsigned int *p)
+{
+    p[0x17c/4]=0;
+    p[0x180/4]=0x3f800000;
+    p[0x184/4]=0;
+    p[0x188/4]=0;
+    p[0x18c/4]=0;
+    p[0x190/4]=0;
+    p[0x194/4]=0;
+    p[0x198/4]=0;
+    p[0x19c/4]=0;
+    p[0x1a0/4]=0;
+}
+#pragma optimize("y", off)
+ void __fastcall func_000245D0(unsigned int *p){p[0x17c/4]=0;p[0x180/4]=0x3f800000;p[0x184/4]=0x3f800000;p[0x188/4]=0x3f800000;p[0x18c/4]=0x3f800000;p[0x190/4]=0;p[0x194/4]=0x3f800000;p[0x198/4]=0x3f800000;p[0x19c/4]=0;p[0x1a0/4]=0;}
 

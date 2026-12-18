@@ -25,7 +25,11 @@ void func_0014387F(int a, unsigned char b) { extern int _D_0037BBC4,_D_0037C404;
 void func_00143933(void) { }
 
 #pragma optimize("y", off)
-void __fastcall _func_00143935(int a,int b){int _func_001435DF(...);if(b!=a)_func_001435DF(8);}
+void __fastcall _func_00143935(const int *frame, int zero) {
+    int _func_001435DF(...);
+    if (*(const volatile int *)(frame+3) != zero)
+        _func_001435DF(8);
+}
 #pragma optimize("s", on)
 void func_00143943(void) { void __cdecl func_0014387F(int,unsigned char); func_0014387F(1,0); }
 #pragma optimize("", on)
@@ -44,7 +48,7 @@ int _func_001439CF(unsigned int n,int b){extern int _func_001439A8(...),_func_00
 #pragma optimize("s", on)
 void _func_001439FB(unsigned int n){extern int _D_0037BCBC;extern int _func_001439CF(unsigned int,int);_func_001439CF(n,_D_0037BCBC);}
 #pragma optimize("", on)
-unsigned int __fastcall func_00143A0D(unsigned int value) { extern int D_002E8EE0,D_002E8ED8;int func_0014167E(...);unsigned int mask;if(D_002E8EE0>1)mask=func_0014167E(value,4);else mask=*((unsigned char*)D_002E8ED8+value*2)&4;if(mask==0)value=(value&0xffffffdf)-7;return value;}
+unsigned int __fastcall func_00143A0D(int, unsigned int value) { extern int D_002E8EE0; extern unsigned char *D_002E8ED8;int func_0014167E(...);unsigned int result;if(D_002E8EE0>1)result=func_0014167E(value,4);else result=D_002E8ED8[value*2]&4;if(!result)value=(value&0xffffffdf)-7;return value;}
 
 extern int func_001461EA(void *);
 #pragma optimize("sy", on)

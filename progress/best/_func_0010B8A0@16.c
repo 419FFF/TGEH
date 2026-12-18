@@ -1,0 +1,3 @@
+/* _func_0010B8A0@16: the closest attempt so far, 32.2% match, by codex-gpt-6-luna-medium-13; it belongs in src/auto/text_0010B32A.cpp */
+
+void __stdcall func_0010B8A0(void *param_1,unsigned param_2,unsigned param_3,unsigned *param_4) { extern void *__imp__RtlRaiseException; unsigned record[20]; record[0]=(unsigned)param_1; record[1]=param_2&1; record[2]=0; record[3]=0; record[4]=(unsigned)func_0010B8A0; if(param_4==0)record[5]=0;else{if(param_3>15)param_3=15;record[5]=param_3; if(param_3) { unsigned i; for(i=0;i<param_3;i++)record[6+i]=param_4[i]; }} ((void (__stdcall *)(void *))__imp__RtlRaiseException)(record); }

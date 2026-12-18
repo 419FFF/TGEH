@@ -128,7 +128,7 @@ void func_00061130(void) {
   func_0012E590(&a,&b);
  }
  if(func_000B56A0()) D_002EF000=D_00307DB4-D_002EF004-0.04f;
- if(0.0f==D_002EF004) t=0.0f;
+ if(FEq61(D_002EF004,0.0f)) t=0.0f;
  else t=(float)(unsigned int)(*(int*)(D_002EEFF8[0].a+4)-1)*((D_00307DB4-D_002EF000)/D_002EF004);
  func_0011F270(D_002EEFF8[0].a+4,t,&c,0);
  c.w=1.0f;
@@ -138,15 +138,14 @@ void func_00061130(void) {
  m[12]=c.x; m[13]=c.y; m[14]=c.z;
  m[3]=0; m[7]=0; m[11]=0; m[15]=1.0f;
  func_001105E0(D_00313B60,m,1);
- float f;
- if(0.0f==D_002EF024) f=D_002EF018;
+ float g;
+ if(FEq61(D_002EF024,0.0f)) g=D_002EF018;
  else {
-  float u=(D_00307DB4-D_002EF020)/D_002EF024;
-  if(u<0.0f) u=0.0f; else if(u>1.0f) u=1.0f;
-  f=(1.0f-u)*D_002EF018;
-  f+=D_002EF01C*u;
+  float f=(D_00307DB4-D_002EF020)/D_002EF024;
+  if(f<0.0f) f=0.0f; else if(f>1.0f) f=1.0f;
+  g=Lerp61(D_002EF018,D_002EF01C,f);
  }
- m[0]=f;
+ m[0]=g;
  func_001105E0(D_002EEFF0,m,0);
  if(D_002EF028){ func_00110000(D_00313B60); func_00110000(D_002EEFF0); D_002EF028=0; }
 }

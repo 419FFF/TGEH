@@ -1,0 +1,3 @@
+/* _func_001317D0: the closest attempt so far, 41.2% match, by codex-gpt-6-luna-low-2; it belongs in src/auto/text_00130F00.cpp */
+
+void func_001317D0(char *name) { extern int *D_00331B64; extern int func_0011C3E0(int); extern int func_00148540(int); extern int func_00116FB0(int); int *node=D_00331B64; while(node){ volatile unsigned char *a=(unsigned char*)node+12; volatile unsigned char *b=(unsigned char*)name; while(*a==*b && *a){ if(a[1]!=b[1]) break; a+=2;b+=2; } if(*a==*b)break; node=(int*)*node; } if(node){int obj=(int)node;func_0011C3E0(obj);func_00148540(*(int*)(obj+140));func_00116FB0(obj);} }

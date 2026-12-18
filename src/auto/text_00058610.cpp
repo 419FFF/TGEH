@@ -119,7 +119,8 @@ void func_00058890(float *out,float *in)
   out[10]=(double)out[10]*in[4];out[11]=(double)out[11]*in[4];
   out[10]=(double)out[10]+in[0];out[11]=(double)in[1]+out[11];
   dir[0]=(double)in[2]-out[10];out[4]=(double)in[3]-out[11];
-  float inv=1.0f/func_0012E910(dir);
+  double length=func_0012E910(dir);
+  float inv=(double)D_001D27B0/length;
   dir[0]=(double)inv*dir[0];out[4]=(double)inv*out[4];
   *(int*)(out+5)=*(int*)(dir+1);out[6]=-(double)dir[0];
   out[9]=func_00131260((float)(inv*in[4]));
@@ -132,7 +133,8 @@ void func_00058890(float *out,float *in)
   out[10]=(double)out[10]*in[4];out[11]=(double)out[11]*in[4];
   out[10]=(double)out[10]+in[0];out[11]=(double)in[1]+out[11];
   dir[0]=(double)in[2]-out[10];out[4]=(double)in[3]-out[11];
-  float inv=1.0f/func_0012E910(dir);
+  double length=func_0012E910(dir);
+  float inv=(double)D_001D27B0/length;
   dir[0]=(double)inv*dir[0];out[4]=(double)inv*out[4];
   out[5]=-(double)dir[1];*(int*)(out+6)=*(int*)(dir+0);
   out[9]=func_00131260((float)(inv*in[4]));
@@ -378,7 +380,7 @@ switchD_00002720_default:
 
 void func_00059260(char*a,int*b){int func_00131220(...);float func_000587D0(...);float func_00012070(...);a[0]=1;*(int*)(a+40)=b[0];*(int*)(a+44)=b[1];*(int*)(a+48)=b[2];*(int*)(a+52)=b[3];*(int*)(a+36)=b[8];double x=(double)*(float*)(a+48)-*(float*)(a+40);double y=(double)*(float*)(a+52)-*(float*)(a+44);*(float*)(a+4)=(float)x;*(float*)(a+8)=(float)y;double z=x*x+y*y;*(float*)(a+64)=(float)z;func_00131220((float)z);*(float*)(a+64)=100;*(float*)(a+4)=1;*(float*)(a+8)=0;float*p=(float*)(a+4);*(float*)(a+112)=func_000587D0((float*)(b+4),p);*(float*)(a+116)=func_000587D0((float*)(b+6),p);*(float*)(a+68)=func_00012070(*(float*)(a+112),*(float*)(a+116));*(int*)(a+56)=b[4];*(int*)(a+60)=b[5];}
 
-void func_00059320(int a,float t,int c){extern float D_001D27B0;int func_000139C0(...);if(t>=D_001D27B0)t=1.f;float*p=(float*)a,*q=(float*)c;q[6]=(p[12]-p[10])*t+p[10];q[7]=(p[13]-p[11])*t+p[11];q[3]=p[1];q[4]=p[2];func_000139C0(q+3,t*p[17]+p[28]);}
+void func_00059320(int a,float t,int c){extern float D_001D27B0;void func_000139C0(void*, int);struct P2{int x,y;};struct Q{int pad[3];P2 v;int pad2;float f6,f7;};float*p=(float*)a;Q*q=(Q*)c;int lt=(double)t<D_001D27B0;if(!lt)*(int*)&t=0x3f800000;q->f6=((double)p[12]-p[10])*t+p[10];q->f7=((double)p[13]-p[11])*t+p[11];t=p[28]+(double)t*(double)p[17];q->v=*(P2*)(p+1);func_000139C0(&q->v,*(int*)&t);}
 
 void func_00059390(char *param_1, float *param_2)
 {

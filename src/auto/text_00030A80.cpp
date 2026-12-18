@@ -6,25 +6,19 @@ extern int func_000120B0(int *, unsigned int, int, int);
 extern int func_0012ED20(int *, int *, float);
 
 float func_00131220(float);
-void func_00030A80(int p1,int p2,float p3)
+void _func_00030A80(int p1,int p2,float p3)
 {
  extern float D_001D3E44,D_001D290C,D_001D3E40;
- double t=func_00131220(p3*D_001D3E44);
- int *q=*(int**)(p2+0x31c); int n=*q;
+ volatile float scaled=p3*D_001D3E44;
+ double t=func_00131220(scaled);
+ int *q=*(int **)(p2+0x31c);
+ int n=*q;
  if(n<0) n+=(int)D_001D290C;
- *(float*)(p2+0x334)=(float)((*(float*)(p2+0x33c)-n)/(t*D_001D3E40));
- *(float*)(p2+0x9c)=(float)t;
+ *(float *)(p2+0x334)=(float)((*(float *)(p2+0x33c)-n)/(t*D_001D3E40));
+ *(float *)(p2+0x9c)=(float)t;
 }
 
-void func_00030AD0(int p1,int p2,float p3)
-{
- extern float D_001D3E44,D_001D290C,D_001D3E40;
- double t=func_00131220(p3*D_001D3E44);
- int *q=*(int**)(p2+0x32c); int n=*q;
- if(n<0) n+=(int)D_001D290C;
- *(float*)(p2+0x334)=(float)((*(float*)(p2+0x33c)-n)/(t*D_001D3E40));
- *(float*)(p2+0x9c)=(float)t;
-}
+void _func_00030AD0(int a,int b,float c){extern float D_001D3E44,D_001D290C,D_001D3E40; volatile float x=c*D_001D3E44; double t=func_00131220(x); int *q=*(int**)(b+0x32c); int n=*q; if(n<0)n+=(int)D_001D290C; *(float*)(b+0x334)=(float)((*(float*)(b+0x33c)-n)/(t*D_001D3E40)); *(float*)(b+0x9c)=(float)t;}
 
 void func_00030B20(int p1, int p2)
 {

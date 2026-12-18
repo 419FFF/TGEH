@@ -6,7 +6,7 @@ void func_00078F40(void)
 {
  extern float _D_002FA680,_D_001D4F8C,_D_002FA684; extern int _D_001D64F8;
  int func_00103210(...),func_00103990(...);
- _D_002FA680 += _D_001D4F8C;
+ _D_002FA680 += (s32)_D_001D4F8C;
  if (_D_002FA680 < _D_002FA684) return;
  while (_D_002FA680 >= _D_002FA684) _D_002FA680 -= _D_002FA684;
  if (_D_002FA680 >= _D_002FA684) _D_002FA680 = _D_002FA684;
@@ -388,19 +388,20 @@ void func_00079D10(void *a)
  func_00116FB0(*(int *)((unsigned char *)a+0x17c));
 }
 
-void func_00079D30(void *a,void *b,void *p)
-{
- extern float _D_001D6534,_D_001D2A2C;
- int func_0011E3D0(...),func_0012E7B0(...),func_0011CFC0(...);
- unsigned char *base=(unsigned char *)a,*q=(unsigned char *)p;
- func_0011E3D0(a);
- unsigned char *o=*(unsigned char **)(base+0x17c);
- float d=func_0012E7B0(o+4,q+0x30);
- if (*(float *)(q+0x34) > _D_001D6534) func_0011CFC0(base+0x54,0);
- else func_0011CFC0(base+0x54,d*_D_001D2A2C);
- *(int *)(o+4)=*(int *)(q+0x30);
- *(int *)(o+8)=*(int *)(q+0x34);
- *(int *)(o+0xc)=*(int *)(q+0x38);
+void func_00079D30(void *a,void *b,void *p) {
+    extern float _D_001D6534,_D_001D2A2C;
+    int func_0011E3D0(...),func_0012E7B0(...);
+    void func_0011CFC0(void *, float);
+    unsigned char *base=(unsigned char *)a,*q=(unsigned char *)p;
+    func_0011E3D0(a);
+    unsigned char *o=*(unsigned char **)(base+0x17c);
+    float d=func_0012E7B0(o+4,q+0x30);
+    float v=*(float *)(q+0x34);
+    if(v>_D_001D6534) func_0011CFC0(base+0x54,0.0f);
+    else func_0011CFC0(base+0x54,d*_D_001D2A2C);
+    *(int *)(o+4)=*(int *)(q+0x30);
+    *(int *)(o+8)=*(int *)(q+0x34);
+    *(int *)(o+0xc)=*(int *)(q+0x38);
 }
 
 void func_00079DB0(void) {

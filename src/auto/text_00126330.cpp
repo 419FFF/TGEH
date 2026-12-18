@@ -211,7 +211,7 @@ extern float D_001D66D8;
 extern double D_001DF0B0;
 unsigned char func_00126960(float, float, float);
 unsigned char __ftol2(float);
-void __fastcall func_00126A40(unsigned char c,unsigned char b,unsigned char a,unsigned char *p4,unsigned char *p5,unsigned char *p6)
+void __fastcall func_00126A40(unsigned char a,unsigned char b,unsigned char c,unsigned char *p4,unsigned char *p5,unsigned char *p6)
 {
  unsigned char r;
  float hue,saturation;
@@ -219,17 +219,17 @@ void __fastcall func_00126A40(unsigned char c,unsigned char b,unsigned char a,un
  if(a>0){int v=a;if(v<239)a=(unsigned char)v;else a=239;}else a=0;
  if(c>0){int v=c;if(v<240)c=(unsigned char)v;else c=240;}else c=0;
  if(b>0){int v=b;if(v<240)b=(unsigned char)v;else b=240;}else b=0;
- hue=(double)(int)(a*360)*D_001D6014;
- saturation=(double)(int)c*D_001D6014;
- light=(double)(int)b*D_001D6014;
- if(D_001D27B8!=(double)saturation){
-  if(b<=120)saturation=((double)saturation+D_001D27B0)*light;
-  else saturation=((double)saturation+light)-light*saturation;
+ hue=(int)(a*360)*(1.0f / 240.0f);
+ saturation=(int)c*(1.0f / 240.0f);
+ light=(int)b*(1.0f / 240.0f);
+ if(saturation!=0.0f){
+  if(b<=120)saturation=(saturation+1.0f)*light;
+  else saturation=(saturation+light)-light*saturation;
   light=(light+light)-saturation;
   float low=light;
-  *p4=func_00126960(low,saturation,(float)((double)hue+D_001D4524));
+  *p4=func_00126960(low,saturation,(float)(hue+120.0f));
   *p5=func_00126960(low,saturation,hue);
-  *p6=func_00126960(low,saturation,(float)((double)hue-D_001D4524));
+  *p6=func_00126960(low,saturation,(float)(hue-120.0f));
   return;
  }
  r=(unsigned char)(int)(light*D_001D66D8+D_001DF0B0);

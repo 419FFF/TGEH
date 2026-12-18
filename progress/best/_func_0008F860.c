@@ -1,0 +1,3 @@
+/* _func_0008F860: the closest attempt so far, 69.7% match, by codex-gpt-6-luna-medium-6; it belongs in src/auto/text_0008F780.cpp */
+
+void func_0008F860(void){extern int D_00303C80[0x130];extern int D_00304140;extern int D_00303EDC[];extern int D_0030439C[];int func_0008C380(...);for(int i=0;i<0x130;i++)D_00303C80[i]=0;D_00304140=0;struct A{int a,b,c,d,e,f,g;char h,i,j,k,l,m;int n;} volatile a;a.a=8;a.b=0x41200000;a.c=(int)0xff5d7df5;a.d=(int)0xff7fb6f5;a.e=0;a.f=0x40000000;a.g=0x19;a.h=a.i=a.j=a.k=a.l=a.m=0;a.n=1;int*p=D_00303EDC;do{*p=func_0008C380((void*)&a);p+=0x98;}while((int)p<(int)D_0030439C);}

@@ -312,9 +312,9 @@ int func_0014509D(unsigned int a, unsigned int b) { return func_0014506B(a, b & 
 #pragma optimize("s", on)
 int _func_00145125(int index, int arg1, int arg2)
 {
- int _func_001467F1(...); int _func_001450B3(...); int *_func_001460D6(...); int *_func_001460DF(...); int _func_00146891(...);
+ int _func_001467F1(...); int _func_001450B3(...); int *_func_001460D6(...); int *_func_001460DF(...); int _func_001451AC(...);
  extern unsigned int _D_0037C2E0; extern char *_D_0037C300[];
- int result;
+ int result = 0;
  if ((unsigned int)index < _D_0037C2E0 && (_D_0037C300[index >> 5][(index & 31) * 40 + 4] & 1)) {
   _func_001467F1(index);
   __try {
@@ -327,13 +327,10 @@ int _func_00145125(int index, int arg1, int arg2)
    }
   }
   __finally {
-   _func_00146891(index);
+   _func_001451AC();
   }
-  return result;
  }
- *_func_001460D6() = 9;
- *_func_001460DF() = 0;
- return -1;
+ return result;
 }
 #pragma optimize("", on)
 int _func_0013FA80(double);
@@ -431,7 +428,7 @@ int _func_001453C0(int fh, const char *buf, unsigned int cnt)
 {
  int _func_001467F1(...); int *_func_001460D6(...); int *_func_001460DF(...); int _func_00146891(...);
  extern unsigned int _D_0037C2E0; extern char *_D_0037C300[];
- int result;
+ long result;
  if ((unsigned int)fh < _D_0037C2E0 && (_D_0037C300[fh >> 5][(fh & 31) * 40 + 4] & 1)) {
   _func_001467F1(fh);
   __try {
@@ -451,6 +448,11 @@ int _func_001453C0(int fh, const char *buf, unsigned int cnt)
  *_func_001460D6() = 9;
  *_func_001460DF() = 0;
  return -1;
+}
+void func_00145447(void)
+{
+  int func_00146891(int);
+  func_00146891(0);
 }
 #pragma optimize("", on)
 

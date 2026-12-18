@@ -1,6 +1,8 @@
 /* 4 functions from 0x0005A040 to 0x0005A785, found by Ghidra. */
 #include "common.h"
 
+void func_0005A040(int a, int b, int c, int d) { volatile int marker = 17; (void)marker; }
+
 void func_0005A6F0(void)
 {
  int func_000B0E70(...); int func_0009A0D0(...);

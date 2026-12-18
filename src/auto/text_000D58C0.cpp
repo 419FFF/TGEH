@@ -1,11 +1,49 @@
 /* 12 functions from 0x000D58C0 to 0x000D65C4, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
 struct S_D5E00 { float x; float rest[0x23]; };
 
 struct S0x40 { int v[16]; };
 #define CP(off) (*(S0x40 *)(c + (off)) = *(S0x40 *)(c + (off) - 0x40))
 
 void _func_000D58C0(unsigned char *p,register char count,register char enable){extern unsigned char D_0031BCA0,D_0031BCB0[];extern unsigned int func_0009A880(void),func_00131310(void);register int i;register unsigned int v;if(p==&D_0031BCA0&&enable){count--;if(count<0)return;i=count;do{v=func_0009A880();p[i]=(unsigned char)(v%10u);while(p[i]==D_0031BCB0[i]){v=func_00131310();p[i]=(unsigned char)(v%10u);}--i;--count;}while(count);return;}count--;if(count<0)return;i=count;do{v=func_00131310();p[i]=(unsigned char)(v%10u);--i;--count;}while(count);}
+
+undefined1 func_000D5A30(void)
+{
+  extern undefined D_0031BCA4;
+  int func_000D5950(...);
+  extern undefined D_0031D614;
+  int func_00110330(int, char);
+  int iVar1;
+  undefined1 uVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  int *piVar5;
+  int local_c [3];
+  
+  puVar3 = (undefined4 *)((undefined *)&D_0031BCA4);
+  iVar4 = 3;
+  do {
+    puVar3[4] = 0;
+    *puVar3 = 0;
+    puVar3 = puVar3 + 1;
+    iVar4 = iVar4 + -1;
+  } while (iVar4 != 0);
+  uVar2 = func_000D5950(local_c);
+  piVar5 = local_c;
+  puVar3 = (undefined4 *)((undefined *)&D_0031D614);
+  iVar4 = 3;
+  do {
+    iVar1 = *piVar5;
+    func_00110330((int)(puVar3[-0x6c]), (char)((u32)iVar1 == 1));
+    func_00110330((int)(*puVar3), (char)(iVar1 == 2));
+    func_00110330((int)(puVar3[0x6c]), (char)(iVar1 == 3));
+    piVar5 = piVar5 + 1;
+    puVar3 = puVar3 + 0x24;
+    iVar4 = iVar4 + -1;
+  } while (iVar4 != 0);
+  return uVar2;
+}
 
 void func_000D5AD0(char *param_1)
 {

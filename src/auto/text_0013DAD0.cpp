@@ -159,7 +159,18 @@ void func_0013E3A5(void) {
 
 void func_0013E3A6(void);
 void func_00140629(void);
-void func_0013E3DE(int x) { func_0013E3A6(); if (!x) return; func_00140629(); }
+#pragma optimize("s", on)
+extern "C" unsigned int __cdecl _clearfp(void);
+#pragma intrinsic(_clearfp)
+void func_0013E3DE(int x) {
+    extern void func_0013E3A6(void);
+    extern void func_00140629(void);
+    func_0013E3A6();
+    if (x) {
+        func_00140629();
+        _clearfp();
+    }
+}
 extern unsigned int D_002E8C10, D_002E8C14, D_002E8C18, D_002E8C1C, D_002E8C20, D_002E8C24;
 extern unsigned int D_001E8AA8, D_001E8B14;
 extern char D_003785D8[], D_001E1A98[];

@@ -1,0 +1,3 @@
+/* _func_00068AC0: the closest attempt so far, 54.5% match, by codex-gpt-6-luna-medium-9; it belongs in src/auto/text_00068AC0.cpp */
+
+void func_00068AC0(int p,float t,int *out,int *out2){ extern float D_001D27B8; int func_000688E0(int); void func_0011F270(); unsigned type=*(unsigned*)(p+4); if(type==0){if(out){out[0]=0;out[1]=0;out[2]=0;}if(out2){out2[0]=0;out2[1]=0x3f800000;out2[2]=0;}return;} if(type==1){if(out){int*q=*(int**)(p+8);out[0]=q[0];out[1]=q[1];out[2]=q[2];}if(out2){out2[0]=0;out2[1]=0x3f800000;out2[2]=0;}return;} int x=func_000688E0(p); if(t<D_001D27B8)t=0; if((float)*(int*)(x+0xc)<t)func_0011F270();else func_0011F270(); }

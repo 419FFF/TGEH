@@ -218,5 +218,5 @@ void func_00097840(void)
   return;
 }
 
-void func_000978B0(void *a,float b,float c){extern float D_001D27B8;float *p=*(float**)((char*)a+0x2c);float x=b-p[70];if(c>D_001D27B8){p[68]=x;p[69]=(x-p[67])/c;return;}p[67]=x;p[68]=x;}
+void func_000978B0(void *a,float b,float c){extern float D_001D27B8;float*p=*(float**)((char*)a+0x2c);double x=(double)b-p[0x118/4];if(!((double)c<=D_001D27B8)){p[0x110/4]=(float)x;p[0x114/4]=(float)((x-p[0x10c/4])/c);}else{p[0x10c/4]=(float)x;p[0x110/4]=(float)x;}}
 struct VecObj_972C0 { void f(); };

@@ -23,8 +23,11 @@ void _func_00142B4C(void) { volatile unsigned int local_20,local_10,local_0c; lo
 
 long double _func_00142B63(long double x) { volatile double d=(double)x; return (long double)d; }
 
-long double _func_00142BA0(long double x) { return (long double)(int)x; }
-
+extern "C" double __cdecl pow(double, double);
+#pragma intrinsic(pow)
+double _func_00142BA0(double x) {
+    return pow(2.0, x);
+}
 unsigned int __cdecl _controlfp(unsigned int, unsigned int);
 void _func_00142BB5(unsigned int value) { volatile unsigned short control = (unsigned short)((value & 0x300) | 0x7f); (void)control; }
 
@@ -35,13 +38,13 @@ int _func_00142BCC(unsigned int value) { if ((value & 0x80000) != 0) return 7; r
 
 long double _func_00142BE5(unsigned int unused, double *p) { return (long double)*p; }
 
-unsigned int _func_00142C28(unsigned int a0, volatile unsigned int a1) { unsigned int bits=a1&0x7ff00000; if(bits==0x7ff00000) return a1; return bits; }
+unsigned int _func_00142C28(unsigned int a0, volatile unsigned int a1) { unsigned int bits = a1 & 0x7ff00000; if (bits == 0x7ff00000) goto nan; return bits; nan: return a1; }
 
 void _func_00142C3E(volatile unsigned short value) { volatile unsigned short copy=value; if (copy != 0x27f) return; }
 
 void _func_00142C4B(void) { _func_00142B63(8); }
 
-unsigned int _func_00142C75(double value,int a,int b) { volatile double copy=value; return ((unsigned int*)&copy)[1]&0x7ff00000; }
+unsigned int _func_00142C75(volatile double value) { volatile double copy = value; return ((volatile unsigned int*)&copy)[1]&0x7ff00000; }
 
 void _func_00142C89(void) { _func_00142B63(8); }
 
@@ -483,7 +486,7 @@ void _func_00143691(int index) {
 
 extern void _func_0013EEE4(int,void*); extern void _func_00143691(void); extern void _func_0014370E(void); extern int _func_0010C459(int,int); extern void _func_0010C442(int,int,int); extern void _func_0013EF1F(void); extern char _D_001E2270; extern int _D_0037C090; void _func_001436BF(int arg) { _func_0013EEE4(12,&_D_001E2270); if(arg){ if(_D_0037C090==3){_func_00143691();_func_0014370E();} _func_0010C442(0,arg,_func_0010C459(0,arg)); } _func_0013EF1F(); }
 
-void _func_0014370C(void) { register int x = 0; }
+void _func_0014370C(void) { }
 
 void func_0014370E(void) {
     int func_001435DF(...);

@@ -1,0 +1,39 @@
+/* _func_000D4130: the closest attempt so far, 75.6% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_000D3A60.cpp */
+
+void func_000D4130(int index) {
+ extern char D_0031B090[];extern int D_0031ACB0;extern int D_001D7BD4,D_001D7CDC;
+ extern float D_001D27EC,D_001D27F8,D_0031B7E0,D_0031B7E4,D_001D2B64,D_001D55B4;
+ int func_00110060(...),func_0012F7A0(...),func_0012E590(...),func_0009C590(...),func_00110300(...),func_001100A0(...),func_0012F890(...),func_0012E700(...),func_00130590(...),func_001105E0(...),func_00110000(...);
+ char func_000D2AF0(...),func_0011B020(...);
+ float func_0009A8A0(...),func_0012EBF0(...),func_00131610(float,float); int func_0012FE20(float*,float,float,float);unsigned int func_0009A880(...);
+ float value;int matrixPtr;
+ float matrix[12];
+ float pos[4],start[3],dir[3],hit[3],cross[3];
+ float world[12];
+ float temp[4];
+ char *s=D_0031B090+index*0x110;
+ func_00110060(D_0031ACB0,world);func_00110060(*(int*)s,matrix);
+ if(!func_000D2AF0(s))return;
+ float *velocity=(float*)(s+0xc0);
+ *(int*)&pos[3]=0x3f800000;*(int*)&pos[1]=0;
+ if(func_0009A8A0()<D_001D27EC){*(int*)(s+0xd8)=0;*(int*)&pos[0]=0x44960000;*(int*)&pos[2]=*(int*)(s+0xdc);*(int*)&velocity[0]=0xc2c80000;}
+ else{*(int*)(s+0xd8)=1;*(int*)&pos[0]=0xc4960000;*(int*)&pos[2]=*(int*)(s+0xdc);*(int*)&velocity[0]=0x42c80000;}
+ *(int*)&velocity[1]=0;*(int*)&velocity[2]=0;*(int*)&velocity[3]=0x3f800000;
+ func_0012F7A0(pos,world);
+ *(int*)&start[0]=*(int*)&pos[0];start[1]=(long double)pos[1]+D_001D27F8;*(int*)&start[2]=*(int*)&pos[2];
+ *(int*)&dir[0]=0;*(int*)&dir[1]=0xc5bb8000;*(int*)&dir[2]=0;
+ func_0012E590(dir,start);
+ int obj=func_0009C590(&D_001D7BD4,&D_001D7CDC,0x18);
+ int handle=func_00110300(*(int*)(obj+0x2c));
+ func_001100A0(handle,&matrixPtr);
+ func_0012F890(start,matrixPtr);func_0012F890(dir,matrixPtr);
+ if(func_0011B020(handle,start,dir,hit,0,0)){func_0012F7A0(hit,matrixPtr);*(int*)&pos[0]=*(int*)&hit[0];*(int*)&pos[1]=*(int*)&hit[1];*(int*)&pos[2]=*(int*)&hit[2];}
+ *(int*)(s+0xb0)=*(int*)&pos[0];*(int*)(s+0xb4)=*(int*)&pos[1];*(int*)(s+0xb8)=*(int*)&pos[2];*(int*)(s+0xbc)=*(int*)&pos[3];
+ *(int*)(s+0x94)=*(int*)&pos[0];*(int*)(s+0x98)=*(int*)&pos[1];*(int*)(s+0x9c)=*(int*)&pos[2];*(int*)(s+0xa0)=*(int*)&pos[3];
+ func_0012F7A0(velocity,world);func_0012E700(cross,velocity,temp);func_0012EBF0(velocity,cross);
+ value=func_00131610(cross[0],cross[2]);func_0012FE20(matrix,0,value,0);func_00130590(matrix);func_001105E0(*(int*)s,matrix,0);func_00110000(*(int*)s);
+ value=D_0031B7E0;float *p=(float*)(s+0xe8);int i=4;
+ do{*p=value;*((char*)p-4)=1;value=(long double)func_0009A8A0()*D_0031B7E4+value;p+=2;}while(--i);
+ i=20;do{char a=func_0009A880()&3;char b=func_0009A880()&3;float f=*(float*)(s+a*8+0xe8);*(int*)(s+a*8+0xe8)=*(int*)(s+b*8+0xe8);*(float*)(s+b*8+0xe8)=f;}while(--i);
+ *(int*)(s+0xa0)=0;s[0x104]=0;*(float*)(s+0xd0)=(long double)func_0009A8A0()*D_001D2B64+D_001D55B4;s[0x105]=func_0009A880()%15;s[0xd4]=1;
+}

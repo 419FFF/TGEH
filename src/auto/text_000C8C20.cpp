@@ -268,7 +268,7 @@ void func_000C93F0(int param_1)
   extern int D_001E49D0[], D_001E49A0[], D_001E49B8[], D_001E49AC[];
   extern int D_00316940, D_00316944[], D_00316964, D_00316968[];
   extern char D_00316990[], D_00316B50[], D_002EECC0;
-  extern float D_001D2BC0;
+  extern const float D_001D2BC0;
   void func_0005CCC0(int);
   void func_0013E469(char *, char *, ...);
   int func_0009C590(char *);
@@ -311,7 +311,7 @@ void func_000C93F0(int param_1)
   func_0013E469(name, &D_001DA948, D_00316D58);
   func_00110060(*(int *)(func_0009C590(name) + 0x2c), m2);
   func_0012F120(m1);
-  fVar1 = (float)((double)D_001D2BC0 * (double)fVar1);
+  fVar1 = fVar1 * D_001D2BC0;
   m1[12] = m2[12];
   m1[13] = m2[13];
   m1[14] = m2[14];

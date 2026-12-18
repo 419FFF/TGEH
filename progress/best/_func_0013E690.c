@@ -1,0 +1,3 @@
+/* _func_0013E690: the closest attempt so far, 81.8% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_0013E4C4.cpp */
+
+void _func_0013E690(unsigned char *end,unsigned char *first,int width,int (__cdecl *cmp)(void *,void *)) { unsigned char *best; unsigned char *next; unsigned char tmp; int result; for (; first<end; end-=width) { best=first; next=first; for (;;) { next+=width; if (next>end) break; result=cmp(next,best); if (result>0) best=next; } if (best!=end && width!=0) { next=end; do { tmp=next[(int)best-(int)end]; next[(int)best-(int)end]=*next; *next=tmp; next++; width--; } while(width!=0); } } }

@@ -1,0 +1,95 @@
+/* _func_000BF2B0: the closest attempt so far, 92.3% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000BF200.cpp */
+
+void _func_000BF2B0(void)
+{
+  int _func_0009C590(...);
+  extern int D_00314D90, D_00307D04, D_00307D10, D_00314D94, D_00314E40, D_00314DE0, D_00314DBC;
+  extern char D_001D9794, D_001D98B8, D_001D98AC, D_001D98A0, D_001D9894, D_001D9888, D_001D69C8;
+  extern char D_001D9874, D_001D9860, D_001D984C, D_001D9830, D_001D9814, D_001D97F8, D_001D97E0;
+  extern char D_001D9688, D_001D97D4, D_001D29C7, D_001D97BC;
+  int _func_00116800(...);
+  int _func_00116A90(...);
+  int _func_0013E469(...);
+  int _func_0009CBE0(...);
+  int _func_0004FA80(...);
+  int _func_001060A0(...);
+  int _func_00048720(...);
+  int _func_00110300(...);
+  int *_func_0009C7A0(...);
+  int _func_00131990(...);
+  int _func_000A1BB0(...);
+  int _func_0011BF40(...);
+  int _func_00116820(...);
+  int iVar1, iVar3, iVar5;
+  int *puVar2;
+  int *local_6c;
+  char local_68[104];
+
+  iVar1 = _func_0009C590(&D_001D9794);
+  D_00314D90 = iVar1;
+  _func_00116800(D_00307D04);
+  puVar2 = (int *)_func_00116A90(0x484, 1, 1);
+  *(int **)(iVar1 + 0x110) = puVar2;
+  iVar3 = 0;
+  local_6c = puVar2 + 1;
+  do {
+    iVar3 = iVar3 + 1;
+    _func_0013E469(local_68, &D_001D98B8, iVar3);
+    *local_6c = _func_0009CBE0(local_68);
+    local_6c = local_6c + 1;
+  } while (iVar3 < 0xf);
+  local_6c = puVar2 + 0x10;
+  iVar3 = 0;
+  do {
+    iVar3 = iVar3 + 1;
+    _func_0013E469(local_68, &D_001D98AC, iVar3);
+    *local_6c = _func_0009CBE0(local_68);
+    local_6c = local_6c + 1;
+  } while (iVar3 < 0x2d);
+  *puVar2 = 0x11;
+  _func_0004FA80(iVar1, puVar2 + 0x41);
+  iVar3 = _func_001060A0(&D_001D98A0, iVar1);
+  puVar2[0x5b] = _func_00048720(D_00307D10, 0x11, iVar3);
+  puVar2[0x3f] = 0;
+  iVar3 = _func_00110300(*(int *)(iVar1 + 0x2c), &D_001D9894, 0);
+  *(unsigned short *)(iVar3 + 0x20) &= 0xfffe;
+  iVar3 = _func_00110300(*(int *)(iVar1 + 0x2c), &D_001D9888, 0);
+  *(unsigned short *)(iVar3 + 0x20) &= 0xfffe;
+  iVar3 = _func_00110300(*(int *)(iVar1 + 0x2c), &D_001D69C8, 0);
+  *(unsigned short *)(iVar3 + 0x20) &= 0xfffe;
+  iVar3 = _func_0009CBE0(&D_001D9874);
+  iVar5 = _func_00110300(*(int *)(iVar3 + 0x2c), &D_001D9894, 0);
+  *(unsigned short *)(iVar5 + 0x20) |= 1;
+  iVar5 = _func_00110300(*(int *)(iVar3 + 0x2c), &D_001D9888, 0);
+  *(unsigned short *)(iVar5 + 0x20) |= 1;
+  iVar3 = _func_00110300(*(int *)(iVar3 + 0x2c), &D_001D69C8, 0);
+  *(unsigned short *)(iVar3 + 0x20) |= 1;
+  iVar3 = _func_0009CBE0(&D_001D9860);
+  iVar5 = _func_00110300(*(int *)(iVar3 + 0x2c), &D_001D9894, 0);
+  *(unsigned short *)(iVar5 + 0x20) |= 1;
+  iVar5 = _func_00110300(*(int *)(iVar3 + 0x2c), &D_001D9888, 0);
+  *(unsigned short *)(iVar5 + 0x20) |= 1;
+  iVar3 = _func_00110300(*(int *)(iVar3 + 0x2c), &D_001D69C8, 0);
+  *(unsigned short *)(iVar3 + 0x20) |= 1;
+  iVar3 = _func_0009CBE0(&D_001D984C);
+  iVar5 = _func_00110300(*(int *)(iVar3 + 0x2c), &D_001D9894, 0);
+  *(unsigned short *)(iVar5 + 0x20) |= 1;
+  iVar5 = _func_00110300(*(int *)(iVar3 + 0x2c), &D_001D9888, 0);
+  *(unsigned short *)(iVar5 + 0x20) |= 1;
+  iVar3 = _func_00110300(*(int *)(iVar3 + 0x2c), &D_001D69C8, 0);
+  *(unsigned short *)(iVar3 + 0x20) |= 1;
+  puVar2 = _func_0009C7A0(iVar1, &D_001D9830, 0);
+  *(int *)(*(int *)(iVar1 + 0x110) + 0x470) = *puVar2;
+  puVar2 = _func_0009C7A0(iVar1, &D_001D9814, 0);
+  *(int *)(*(int *)(iVar1 + 0x110) + 0x474) = *puVar2;
+  puVar2 = _func_0009C7A0(iVar1, &D_001D97F8, 0);
+  *(int *)(*(int *)(iVar1 + 0x110) + 0x478) = *puVar2;
+  D_00314D94 = 0;
+  *(char *)(*(int *)(iVar1 + 0x110) + 0x480) = 0;
+  _func_00131990(&D_001D97E0);
+  D_00314E40 = _func_000A1BB0(iVar1, &D_001D9688);
+  D_00314DE0 = _func_000A1BB0(iVar1, &D_001D97D4);
+  _func_00131990(&D_001D29C7);
+  D_00314DBC = _func_0011BF40(&D_001D97BC, 0);
+  _func_00116820();
+}

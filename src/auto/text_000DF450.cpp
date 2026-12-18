@@ -80,8 +80,9 @@ void func_000DF450(void)
   float rot[16];
   float m[16];
 
-  for (i = 0; i < 13; i++) {
-    obj = D_0031FCB8[i];
+  int *objects = D_0031FCB8;
+  for (i = 13; i; --i, ++objects) {
+    obj = *objects;
     node = func_0011BDD0(*(int *)(obj + 0xe0), 0);
     if (node != 0) {
       *(int *)(*(int *)(node + 8) + 8) = 0;
@@ -90,7 +91,7 @@ void func_000DF450(void)
     }
   }
 
-  for (i = 0; i < 6; i++) {
+  i = 0; do {
     if (D_0031FD00[i] == 2) {
       D_0031FE1C[i] -= D_001DBAB0;
       if (D_0031FE1C[i] < D_001DB888) {
@@ -115,7 +116,7 @@ void func_000DF450(void)
     func_0012F2E0(m, rot);
     func_0012E590(&m[12], D_0031FD4C[i]);
     func_001105E0(D_0031FD4C[i], m, 0);
-  }
+  } while (++i < 6);
 
   func_0012F120(m);
   for (i = 0; i < 13; i++) {
@@ -128,7 +129,7 @@ void func_000DF450(void)
       break;
     case 1:
       f = D_0031FD18[i];
-      f += D_001D3ADC;
+      f = 0.005f + f;
       D_0031FD18[i] = f;
       if (f > D_001DB3CC) {
         D_0031FD18[i] = 0.5f;
@@ -206,7 +207,7 @@ void func_000DF450(void)
       break;
     case 3:
       f = D_0031FD18[i];
-      f += D_001D3ADC;
+      f = 0.005f + f;
       D_0031FD18[i] = f;
       if (f > D_001D7B70) {
         D_0031FD18[i] = 0.0f;

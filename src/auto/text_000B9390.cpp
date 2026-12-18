@@ -37,6 +37,103 @@ void func_000B9E10(void) {
  if(func_000400D0()) func_000B6C80();
 }
 
+void func_000B9EE0(int param_1)
+{
+  int func_0009C590(...);
+  extern char D_001D918C, D_001D9168;
+  int func_00110060(...);
+  extern char D_00314414[];
+  int func_0012E700(...);
+  int func_001313C0(int);
+  extern float D_00314338[];
+  extern float D_001D2BB4, D_001D4F88, D_001D31C8;
+  extern int* D_00314310[];
+  int func_0012F810(...);
+  double func_00131210(int);
+  int func_00103210(...);
+  int func_00103990(...);
+  int iVar1, iVar3, iVar4, uVar2;
+  float local_cc;
+  int local_c0[3];
+  char local_b0[16];
+  char local_a0[16];
+  char local_90[48];
+  char local_60[16];
+  char local_50[48];
+  char local_20[28];
+
+  iVar1 = func_0009C590(&D_001D918C);
+  func_00110060(*(int*)(iVar1 + 0x2c), local_90);
+  func_00110060(*(int*)(*(int*)(D_00314414 + param_1 * 0x1f0) + 0x2c), local_50);
+  func_0012E700(local_a0, local_20, local_60);
+  iVar1 = func_001313C0(((int*)D_00314338)[param_1]);
+  iVar3 = iVar1 % 10;
+  local_cc = (float)((double)D_00314338[param_1] - (double)iVar1 + (double)D_001D2BB4);
+  iVar1 = (iVar1 - iVar3) / 10;
+  if ((double)local_cc > (double)D_001D4F88) local_cc = 0.99f;
+  iVar4 = 0;
+  do {
+    func_0012E700(local_b0, local_a0, (char*)D_00314310[iVar4] + 0x48);
+    func_0012F810(local_c0, local_b0, D_00314310[iVar4]);
+    if (func_00131210(local_c0[0]) < *(float*)((char*)D_00314310[iVar4] + 0x54) &&
+        func_00131210(local_c0[1]) < *(float*)((char*)D_00314310[iVar4] + 0x58) &&
+        func_00131210(local_c0[2]) < *(float*)((char*)D_00314310[iVar4] + 0x5c)) {
+      if (iVar4 - iVar3 == 1 || (iVar4 == 0 && iVar3 == 9)) {
+        iVar3++;
+        local_cc = 0.0f;
+        if (iVar3 == 10) {
+          iVar3 = 0;
+          iVar1++;
+          if (param_1 == 0) {
+            uVar2 = func_00103210(&D_001D9168, 0);
+            func_00103990(uVar2);
+          }
+        }
+      } else if (iVar4 - iVar3 == -1 || (iVar4 == 9 && iVar3 == 0)) {
+        iVar3--;
+        local_cc = 0.0f;
+        if (iVar3 == -1) {
+          iVar1--;
+          iVar3 = 9;
+          if (iVar1 < 0) { iVar3 = 0; iVar1 = 0; }
+        }
+      }
+    }
+    iVar4++;
+  } while (iVar4 < 10);
+  D_00314338[param_1] = (float)((double)iVar1 * (double)D_001D31C8 + (double)iVar3 + (double)local_cc);
+}
+
+int func_000BA0F0(void)
+{
+    extern int D_00314348[];
+    extern float D_001D2D4C, D_001D5D00;
+    extern float D_00314338[4];
+    int func_000B9EE0(...);
+    char used[8];
+    int i, best, k;
+    float v;
+    int *out;
+
+    for (i = 0; i < 4; i++) func_000B9EE0(i);
+    *(int *)used = 0;
+    out = D_00314348;
+    do {
+        best = -1;
+        v = D_001D2D4C;
+        if (!used[0] && D_00314338[0] > v) { best = 0; v = D_00314338[0]; }
+        if (!used[1] && D_00314338[1] > v) { best = 1; v = D_00314338[1]; }
+        if (!used[2] && D_00314338[2] > v) { best = 2; v = D_00314338[2]; }
+        if (!used[3] && D_00314338[3] > v) { best = 3; }
+        *out++ = best;
+        used[best] = 1;
+    } while ((int)out < 0x314358);
+    for (k = 0; k < 4; k++) {
+        if (D_00314338[k] >= D_001D5D00) return k;
+    }
+    return -1;
+}
+
 extern int D_00314240;
 extern int D_003142E4;
 extern char D_003142FC;

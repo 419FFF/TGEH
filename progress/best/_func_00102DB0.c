@@ -1,0 +1,3 @@
+/* _func_00102DB0: the closest attempt so far, 75.2% match, by codex-gpt-6-luna-medium-5; it belongs in src/auto/text_00102870.cpp */
+
+void _func_00102DB0(int p,char flag) { extern char D_001E5EC9; int func_00128C50(...); int func_00128BE0(...); if(!D_001E5EC9)return; int obj=*(int*)(p+0xb8); if(!obj)return; unsigned short bits=*(unsigned short*)(p+0xb6); unsigned char a=(unsigned char)bits; unsigned char d=a; d>>=5; if(d&1)return; a>>=4; if(a&1)return; if(!*(unsigned char*)(p+0xb4))return; if(flag){if(func_00128C50(obj)==2)func_00128BE0(obj,1);}else if(func_00128C50(obj)==1)func_00128BE0(obj,0); }

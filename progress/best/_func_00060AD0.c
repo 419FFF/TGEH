@@ -1,0 +1,3 @@
+/* _func_00060AD0: the closest attempt so far, 90.0% match, by codex-gpt-6-luna-medium-3; it belongs in src/auto/text_00060AD0.cpp */
+
+unsigned char func_00060AD0(int param_1, int param_2, int param_3){int func_001100A0(...);int func_0012F810(...);unsigned char func_0011B020(...);int func_0012F730(...);int iVar1=param_1;int uVar2=param_3;char local_30[16],local_20[16],local_10[16];if((*(unsigned char *)(param_1+0xd0)&2)!=0)return 0;func_001100A0(param_1,&param_1);func_0012F810(local_20,param_2,param_1);func_0012F810(local_30,param_3,param_1);if(func_0011B020(iVar1,local_20,local_30,local_10,0,0)){func_0012F730(uVar2,local_10,param_1);return 1;}return 0;}

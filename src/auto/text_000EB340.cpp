@@ -282,13 +282,13 @@ void func_000EC1F0(undefined4 *param_1)
   return;
 }
 
-unsigned int* func_000EC230(int* p) {
- unsigned int* result=(unsigned int*)(p[0]*0xb0+p[1]);
- for(int i=0;i<0x2c;i++) result[i]=0;
- ((signed char*)result)[0x9d] |= 1;
- result[0x28]=(unsigned int)p;
- ++p[0];
- return result;
+undefined4* func_000EC230(int* p) {
+  unsigned int* result = (unsigned int*)(p[0] * 0xb0 + p[1]);
+  for (int i=0;i<0x2c;i++) result[i]=0;
+  *((unsigned char*)result+0x9d) |= 1;
+  result[0x28]=(unsigned int)p;
+  ++p[0];
+  return (undefined4*)result;
 }
 
 void func_000EC260(int param_1, undefined4 *param_2)

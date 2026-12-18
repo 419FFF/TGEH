@@ -30,7 +30,7 @@ void func_0007BDB0(void)
 int func_0011E3D0(...);
 int func_000E8390(...);
 int func_0011CFC0(...);
-void func_0007BDD0(void) { extern int D_002FA71C; extern char D_002FA900; extern float D_001D27B8; struct E { int a[3]; float x,y; int z[2]; }; struct E *e=(struct E*)&D_002FA900; int n=D_002FA71C; int i=0; while(i<n) { float next=e[i].y-e[i].x; e[i].y=next; if(next<D_001D27B8) { D_002FA71C--; for(int j=i;j<D_002FA71C;j++) ((int*)&e[j])[0]=((int*)&e[j+1])[0],((int*)&e[j])[1]=((int*)&e[j+1])[1],((int*)&e[j])[2]=((int*)&e[j+1])[2],((int*)&e[j])[3]=((int*)&e[j+1])[3],((int*)&e[j])[4]=((int*)&e[j+1])[4],((int*)&e[j])[5]=((int*)&e[j+1])[5],((int*)&e[j])[6]=((int*)&e[j+1])[6]; --i; } ++i; } }
+void func_0007BDD0(void) { extern int D_002FA71C; extern char D_002FA900; extern float D_001D27B8; struct E { int a[3]; float x,y; int z[2]; }; struct E *e=(struct E*)&D_002FA900; int i; if (D_002FA71C) { for (i=0; i<D_002FA71C; i++) { struct E *p=&e[i]; if ((p->y -= p->x) < D_001D27B8) { D_002FA71C--; *p = e[D_002FA71C]; i--; } } } }
 
 void func_0007BE40(void)
 {

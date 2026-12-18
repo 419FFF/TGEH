@@ -1,0 +1,3 @@
+/* _func_0010EB69: the closest attempt so far, 93.7% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_0010E40E.cpp */
+
+void _func_0010EB69(void){extern int _D_0037C020,_D_0037C040,_D_0037C068,_D_0037C06C;extern void (__stdcall *__imp__KeInitializeDpc)(void*,void*,void*);extern void (__stdcall *__imp__KeInitializeTimerEx)(void*,int);extern unsigned char *__imp__XboxHardwareInfo;extern int __stdcall _func_0010F279(int,int*,int*,int*,int);extern void _func_0010EB3C(void);int a,b,c;__imp__KeInitializeDpc(&_D_0037C020,_func_0010EB57,0);__imp__KeInitializeTimerEx(&_D_0037C040,0);_D_0037C068=0;_D_0037C06C=0;if(!(*__imp__XboxHardwareInfo&8)){if(!_func_0010F279(0x11,&c,&a,(int*)&b,4))_D_0037C068=a&1;}else _D_0037C06C=1;_func_0010EB3C();}

@@ -1,0 +1,121 @@
+/* _func_000AF7D0: the closest attempt so far, 98.8% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_000AEFA0.cpp */
+
+void func_000AF7D0(void)
+{
+int func_00116FB0(...); int func_0013B280(...); int func_0013B380(...); void func_000AF5D0();
+  int func_00116780(...);
+  int func_00117100(...);
+  int func_00117000(...);
+  int func_000F7C60(...);
+  int func_00105380(...);
+  extern undefined4 D_001E5998;
+  extern undefined4 D_00313B54;
+  extern undefined4 D_00307D18;
+  int func_0013E469(...);
+  extern undefined D_001D8970;
+  int func_0009EEA0(...);
+  extern undefined D_001D895C;
+  int func_001229B0(...);
+  extern undefined D_001D894C;
+  int func_00063F30(...);
+  int func_00110480(...);
+  extern undefined4 D_0030C630;
+  extern undefined4 D_0030C634;
+  int func_00110300(...);
+  extern undefined D_001D8940;
+  extern undefined D_001D8934;
+  int func_0011AF70(...);
+  extern undefined D_001D8924;
+  extern undefined D_001D8918;
+  extern undefined D_001D8908;
+  extern undefined4 D_0030C638;
+  extern undefined4 D_003104B4;
+  extern undefined4 D_00308158;
+  extern unsigned int D_0030C498;
+  extern undefined D_0030BFE8;
+  int func_00122A50(...);
+  int func_001105E0(...);
+  int func_00110000(...);
+  int func_0013B250(...);
+  int func_0013AFB0(...);
+  int func_000F7CE0(...);
+  int func_00117130(...);
+  int func_001167C0(...);
+  __m128 dummy = _mm_setzero_ps();
+  float fVar1;
+  undefined4 uVar2;
+  int iVar3;
+  uint uVar4;
+  unsigned int matrix[16];
+  char local_50[64];
+  
+  func_00116780(2);
+  func_00117100();
+  func_00117000(1);
+  func_000F7C60();
+  D_00313934 = D_003291E0;
+  D_003291E0 = 1;
+  D_00313944 = func_00105380(0x800);
+  D_00307D18 = D_00313944;
+  D_001E5998 = D_00313B54 + -3;
+  func_0013E469(local_50,((undefined *)&D_001D8970),D_001E5998);
+  func_0009EEA0(((undefined *)&D_001D895C));
+  D_001E5998 = 0xffffffff;
+  D_0031394C = func_001229B0(((undefined *)&D_001D894C));
+  func_00063F30(D_0031394C,0x3ff8e475,0x4025e304);
+  func_00110480(*(undefined4 *)(D_0030C630 + 0x2c),D_0031394C,8);
+  D_0031392C = *(undefined4 *)(D_0030C634 + 0x2c);
+  D_00313950 = func_00110300(*(undefined4 *)(D_0030C630 + 0x2c),((undefined *)&D_001D8940),0x18);
+  if (D_00313B54 != 9) {
+    func_0011AF70(func_00110300(*(undefined4 *)(D_0030C630 + 0x2c),((undefined *)&D_001D8934),0x18),1);
+    func_0011AF70(func_00110300(*(undefined4 *)(D_0030C630 + 0x2c),((undefined *)&D_001D8924),0x18),1);
+    func_0011AF70(func_00110300(*(undefined4 *)(D_0030C630 + 0x2c),((undefined *)&D_001D8918),0x18),1);
+    func_0011AF70(func_00110300(*(undefined4 *)(D_0030C630 + 0x2c),((undefined *)&D_001D8908),0x18),1);
+    uVar2 = func_00110300(*(undefined4 *)(D_0030C630 + 0x2c),local_50,0x18);
+    func_0011AF70(uVar2,2);
+  }
+  D_00313928 = D_0030C634;
+  uVar4 = 0;
+  D_00313930 = D_0030C630;
+  D_00313938 = D_0030C638;
+  D_003104B4 = 0;
+  D_00308158 = 0;
+  if (D_0030C498 > 0) {
+    do {
+      func_00116FB0(*(undefined4 *)(((undefined *)&D_0030BFE8) + uVar4 * 4));
+      uVar4 = uVar4 + 1;
+    } while (uVar4 < D_0030C498);
+  }
+  D_0030C498 = 0;
+  matrix[0] = 0xbf75d5d4;
+  matrix[1] = 0;
+  matrix[2] = 0x3e8ed7e9;
+  matrix[3] = 0;
+  matrix[4] = 0xbc5a61e1;
+  matrix[5] = 0x3f7fb528;
+  matrix[6] = 0xbd3bea92;
+  matrix[7] = 0;
+  matrix[8] = 0xbe8eae3a;
+  matrix[9] = 0xbd43afb8;
+  matrix[10] = 0xbf758def;
+  matrix[11] = 0;
+  matrix[12] = 0x43c7b004;
+  matrix[13] = 0x42f82bf4;
+  matrix[14] = 0x449f675a;
+  matrix[15] = 0x3f800000;
+  func_00122A50(D_0031394C,0x3ff8e38a,0x4025e269);
+  func_001105E0(D_0031394C,&matrix[0],0);
+  func_00110000(D_0031394C);
+  D_00313940 = 0;
+  D_00313924 = func_0013B250();
+  func_0013B280(D_00313924,0);
+  iVar3 = func_0013B380(D_00313B00);
+  D_0031393C = (float)(unsigned int)iVar3 / (float)D_001E46B4;
+  D_00313948 = 0;
+  D_00313954 = func_0013AFB0(&func_000AF5D0,0,0x2800);
+  func_000F7CE0();
+  func_00117130();
+  func_001167C0();
+  func_00117000(1);
+  return;
+}

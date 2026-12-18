@@ -1,0 +1,3 @@
+/* _func_001470CD: the closest attempt so far, 60.4% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_001464F0.cpp */
+
+int func_001470CD(unsigned int esi){int _func_001467B0(...);int _func_0010B7F8(...);int _func_0010AA7B(...);int _func_00146767(...);int _func_001460E8(...);extern unsigned int _D_0037C300[];int a,b,edi=0; if(_func_001467B0(esi)==-1)goto end;if(esi==1)goto end;if(esi==2){a=_func_001467B0(2);b=_func_001467B0(1);if(a==b)goto end;}a=_func_001467B0(esi);if(_func_0010B7F8(a))goto end;edi=_func_0010AA7B();end:_func_00146767(esi);unsigned int i=esi;unsigned char *ptr=(unsigned char*)_D_0037C300[i>>5];ptr+=(i&31)*40+4;*ptr=0;if(edi){_func_001460E8(edi);return -1;}return 0;}

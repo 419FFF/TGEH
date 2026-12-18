@@ -144,10 +144,11 @@ int func_00113CB0(int a0) {
 
 void func_00113CC0(int out, int *in)
 {
-    int base=func_0013E9DB(*in)<<6;
+    int rows;
     int i=1;
-    int rows=4;
-    do {
+    int row=func_0013E9DB(in[0])*64;
+    for(rows=4;rows!=0;rows--) {
+        int base=row;
         int cols=4;
         do {
             double value=func_0013E9E0(in[i]);
@@ -155,7 +156,8 @@ void func_00113CC0(int out, int *in)
             base+=4;
             ++i;
         } while(--cols);
-    } while(--rows);
+        row=base;
+    }
 }
 
 unsigned char *func_00113D30(char *param_1)

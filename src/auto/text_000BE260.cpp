@@ -36,7 +36,7 @@ void __cdecl _func_000BEB80(int param_1)
 #pragma optimize("y", off)
 
 #pragma optimize("y", on)
-void __cdecl _func_000BEC50(void) { extern int _D_00314D98[]; extern float _D_00314DC0[]; extern float _D_001D5414; extern float _D_001D27B8; extern void __cdecl _func_00088A50(int,float,int); int i=0; do { int p=*(int *)((char *)_D_00314D98+i); if(p){ double f=(double)*(float *)((char *)_D_00314DC0+i)-(double)_D_001D5414; *(float *)((char *)_D_00314DC0+i)=(float)f; if(f<=(double)_D_001D27B8){ _func_00088A50(p,(float)f,1); } else { _func_00088A50(p,1.0f,1); *(unsigned char *)(p+0x20)|=1; *(int *)((char *)_D_00314D98+i)=0; } } i+=4; } while(i<0x20); }
+void __cdecl _func_000BEC50(void) { extern char *_D_00314D98[]; extern float _D_00314DC0[]; extern float _D_001D5414; extern float _D_001D27B8; extern void __cdecl _func_00088A50(char *,float,int); int i; for (i = 0; i < 8; i++) { char *p = _D_00314D98[i]; if (p) { double d = _D_00314DC0[i] - (double)_D_001D5414; _D_00314DC0[i] = (float)d; if (!(d <= _D_001D27B8)) { _func_00088A50(p, (float)d, 1); } else { _func_00088A50(p, 1.0f, 1); *(unsigned short *)(_D_00314D98[i] + 0x20) |= 1; _D_00314D98[i] = 0; } } } }
 
 extern float D_00307DB4, D_00314DE4, D_001D28E0, D_001D28C0;
 extern int D_00307DF8, D_00314D90;

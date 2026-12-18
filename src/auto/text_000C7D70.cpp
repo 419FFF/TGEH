@@ -143,16 +143,21 @@ float func_000C8100(float x)
   extern float D_00316218;
   extern int D_00316214;
   extern float D_0031625C[];
+  extern float D_00316260[];
   int func_001313C0(float);
   int i;
   float d;
   x = x / D_00316218;
   d = (x - func_001313C0(x)) * D_00316218;
-  for (i = 0; i < D_00316214; i++) {
-    if (d < D_0031625C[i]) break;
+  i = 0;
+  if (D_00316214 > 0) {
+    do {
+      if (d < D_0031625C[i]) break;
+      i++;
+    } while (i < D_00316214);
   }
   i--;
-  return i + (d - D_0031625C[i]) / (D_0031625C[i + 1] - D_0031625C[i]);
+  return i + (d - D_0031625C[i]) / (D_00316260[i] - D_0031625C[i]);
 }
 
 void _func_000C8180(float param_1)
@@ -284,7 +289,7 @@ void _func_000C8180(float param_1)
   func_000B5520(0);
 }
 
-void func_000C84C0(void) { extern float D_001E461C,D_001D27B8; extern int D_00316258; extern char D_00316850,D_00316930; float *p=(float*)&D_00316850; do { if(((char*)(p+1))[0]) { float f=*p-D_001E461C; *p=f; p[-5]=D_001E461C*p[-3]+p[-5]; p[-4]=D_001E461C*p[-2]+p[-4]; if(f<D_001D27B8) { ((char*)(p+1))[0]=0; D_00316258+=(int)p[-1]; if(D_00316258<0) D_00316258=0; } } p+=7; } while((int)p<0x3f98); }
+void func_000C84C0(void) { extern float D_001E461C,D_001D27B8; extern int D_00316258; extern char D_00316850,D_00316930; float *p=(float*)&D_00316850; do { if(*(char*)(p+1)) { double f=*p-(double)D_001E461C; *p=f; p[-5]=(double)D_001E461C*p[-3]+p[-5]; p[-4]=(double)D_001E461C*p[-2]+p[-4]; if(f<D_001D27B8) { *(char*)(p+1)=0; *(volatile int*)&D_00316258+=((int*)p)[-1]; if(D_00316258<0) D_00316258=0; } } p+=7; } while((int)p<(int)&D_00316930); }
 
 void func_000C8530(unsigned int x,unsigned int y) { extern float D_001D2800,D_001D27D0,D_001D2BF8,D_001D5D00; extern unsigned char D_00316854; int func_00063090(...); float a,b; func_00063090(&a); a+=D_001D2800; b+=D_001D27D0; int i=0; unsigned char*p=&D_00316854; do { if(!*p) break; p+=0x1c; ++i; } while(p<(unsigned char*)0x4080); if(i<16) { extern unsigned char D_0031683C; float *f=(float*)((char*)&D_0031683C+i*0x1c); f[0]=a; f[5]=0.4f; f[1]=b; *(unsigned int*)((char*)f+0x10)=y; *((unsigned char*)f+6)=1; f[2]=(D_001D2800-a)*D_001D2BF8; f[3]=(D_001D5D00-b)*D_001D2BF8; }}
 

@@ -96,8 +96,17 @@ void func_0004EA60(void)
 
 void _func_0004EBF0(int p){ int *o=(int*)_func_00116A90(0x254,1,1); *(int**)(p+0x110)=o; o[0x18]=*(int*)(p+0x134); _func_0004FA80(p,o); int n=__ftol2((int)(*(float*)(p+0x138)/(*(float*)(*(int*)(p+0x130)+0x74))),p); o[0x1a]=_func_00048720(_D_00307D10,n*2); *o=5; _func_00056D50(p,o); *(int*)(p+0x17c)=0; *(int*)(p+0x180)=0x3f800000; *(int*)(p+0x184)=0;*(int*)(p+0x188)=0;*(int*)(p+0x18c)=0;*(int*)(p+0x190)=0;*(int*)(p+0x194)=0;*(int*)(p+0x198)=0;*(int*)(p+0x19c)=0x3f800000;*(int*)(p+0x1a0)=0;*(unsigned char*)(p+0x10)|=0x80;}
 
-void _func_0004ECA0(int a,int b){_func_00045BC0(a,*(int*)(b+0x58)?1:0);}
-
+#pragma optimize("s", off)
+#pragma optimize("y", on)
+void _func_0004ECA0(int a, int b)
+{
+    int value = *(int *)(b + 0x58);
+    *(volatile int *)&b = 1;
+    if (!value)
+        *(volatile int *)&b = 0;
+    _func_00045BC0(a, b);
+}
+#pragma optimize("", on)
 void _func_0004ECC0(int a,int b){unsigned short id=*(unsigned short*)(**(int**)(*(int*)(a+0x84)+0x10)+0x18);_func_000A2310(a+0x64);int*v=*(int**)(b+0x48);float f=id==*(unsigned short*)v?*(float*)(v+8):*(float*)(*(int*)(b+0x50)+8);float s=*(float*)(*(int*)(b+0x68)+0x600);if(s<_D_001D505C)s=_D_001D505C;_func_000A23B0(a+0x64,s*f);}
 
 #pragma optimize("p", off)
@@ -184,6 +193,115 @@ void func_0004F2E0(void) {
     D_002EEB98 = 0;
     D_002EEB9C = 0;
     D_002EEB9D = 0;
+}
+
+void func_0004F310(int obj, int *st)
+{
+  extern void (*D_002EAF80)(int *);
+  extern float D_001D288C;
+  extern float D_001D280C;
+  extern float D_001D314C;
+  extern float D_001D290C;
+  int func_000471B0(...);
+  int func_00047040(...);
+  int func_00012D60(...);
+  int func_0004F290(...);
+  float func_00011D40(...);
+  int func_00028B40(...);
+  int func_000120B0(...);
+  int func_000A22B0(...);
+  int func_000A22D0(...);
+  int lo, hi;
+  int loc[8];
+  int i;
+  float dt, f;
+  float *p;
+  int *q;
+  unsigned x;
+  int diff;
+
+  if (st[0x1a]) {
+    func_000471B0(st[0x1a], st + 0x4e, 1);
+    func_00047040(st[0x1a]);
+  }
+  *(char *)(obj + 0x174) = 0;
+  switch (st[0]) {
+  case 0:
+    if (*(char *)(obj + 0x13) == 'V') {
+      func_00012D60(obj, 0x2e);
+      return;
+    }
+    for (i = 0; i < 11; i++)
+      ((int *)(obj + 0x150))[i] = 0;
+    return;
+  default:
+    hi = (int)st;
+    lo = (int)st;
+    break;
+  case 2: hi = 0x1c; lo = 0x17; break;
+  case 3: hi = 0x2a; lo = 0x26; break;
+  case 4: hi = 0xf; lo = 0xd; break;
+  case 5: hi = 0x39; lo = 0x32; break;
+  case 6: hi = 0x46; lo = 0x42; break;
+  case 7: hi = 0x53; lo = 0x4d; break;
+  case 8: hi = 0x5c; lo = 0x5a; break;
+  case 10: hi = 0x6d; lo = 0x65; break;
+  case 11: hi = 0x76; lo = 0x72; break;
+  case 12: hi = 0x7e; lo = 0x7c; break;
+  }
+  if (st[0x4d]) {
+    if (D_002EAF80) {
+      loc[2] = *(int *)(obj + 0x150);
+      loc[3] = *(int *)(obj + 0x154);
+      loc[4] = *(int *)(obj + 0x158);
+      loc[0] = *(int *)(obj + 0x160);
+      loc[7] = 0;
+      loc[6] = 0;
+      loc[5] = 0;
+      loc[1] = obj;
+      D_002EAF80(loc);
+    }
+    func_0004F290(obj);
+    dt = func_00011D40(obj);
+    *(int *)(obj + 0x160) = 0;
+    p = (float *)st[0x4d];
+    if (*p > D_001D288C && dt > D_001D280C) {
+      st[0x5a] = *(int *)p;
+      *p = *p - dt;
+      p = (float *)st[0x4d];
+      if (*p < D_001D314C) {
+        func_00028B40(obj);
+        st[0x26] = 0x81;
+        func_000120B0(obj + 0x150, 0xbf800000, 0, 0);
+        *(int *)st[0x4d] = 0;
+        return;
+      }
+    }
+    q = (int *)st[7];
+    if (q) {
+      x = 0x3e4ccccd;
+      if (!*(char *)((int)st + 0x96))
+        x = 0;
+      func_000A22B0(obj + 0x64, 1, q[0], q[1], q[2], x);
+      st[0x26] = hi;
+      diff = q[1] - q[0];
+      f = (float)diff;
+      if (diff < 0)
+        f = f + D_001D290C;
+      f = f / *(float *)(q + 2);
+      if (*(float *)st[0x4d] > D_001D288C)
+        func_000120B0(obj + 0x150, *(unsigned *)&f, 1, 1);
+      else
+        func_000120B0(obj + 0x150, *(unsigned *)&f, 0, 0);
+      return;
+    }
+    st[0x26] = lo;
+    if (*p > D_001D288C)
+      func_000120B0(obj + 0x150, 0x3f800000, 1, 1);
+    else
+      func_000120B0(obj + 0x150, 0x3f800000, 0, 0);
+    func_000A22D0(obj + 0x64);
+  }
 }
 
 void func_0004F660(undefined4 param_1, int param_2, undefined4 param_3, undefined4 param_4)

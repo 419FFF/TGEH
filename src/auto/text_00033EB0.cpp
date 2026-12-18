@@ -5,10 +5,160 @@
 struct Ctl34360 { int s0; char p0[0x2dc]; int h2e0; char p1[0x2c]; int c310; int p314; int c318; float f31c; int p320; int c324; char p2[0x0c]; float f334; };
 struct Obj34360 { char p[0x2c]; int h2c; char q[4]; float f34; char r[0x2c]; char sub[1]; };
 #pragma optimize("y", on)
+int func_00033EB0(char *entity, char *state)
+{
+    extern char *D_00307D08;
+    extern int D_00313AD0, D_00313B34, D_00313B60;
+    extern char D_001D3CD4, D_001D4150, D_001D4144, D_001D4138;
+    extern unsigned char D_00307CF8;
+    extern float D_001D27B8, D_001D29E0, D_001D2C00, D_001D28C0, D_001D27EC, D_001D28E0;
+    float func_00131210(float);
+    float func_00131610(float, float);
+    float func_0012E910(const float *);
+    signed char func_0009F820(void);
+    int func_0002F380(char *, char *, int, float);
+    float *func_0009C7A0(char *, const char *, int);
+    void func_00110060(int, float *);
+    void func_0012F610(float *, const float *);
+    void func_0012F670(float *, const float *, const float *);
+    float func_0012EA60(float *);
+    void func_0012F120(float *);
+    void func_0012FE20(float *, float, float, float);
+    void func_001105E0(int, const float *, int);
+    void func_00011CB0(char *, const float *);
+    void func_0012FCF0(float *, float);
+    float func_0012E940(const float *);
+    void func_0012ED20(float *, const float *, float);
+
+    __m128 alignment = _mm_setzero_ps();
+    float amount;
+    float angle;
+    float direction[3];
+    float raw[2];
+    float sign;
+    float movement[3];
+    float projected[3];
+    float matrix[16];
+    float rotation[16];
+    float camera[16];
+    char *input = D_00307D08;
+    float *axes = *(float **)(input + 0x10);
+    if (*(int *)(input + 4) == 3) {
+        angle = func_00131210(axes[D_00313AD0 * 6]);
+    } else {
+        raw[0] = axes[D_00313B34 * 6];
+        raw[1] = (*(float **)(input + 0x10))[D_00313AD0 * 6];
+        func_00131610(raw[0], raw[1]);
+        angle = func_0012E910(raw);
+    }
+    if (*(int *)(state + 0x324) == 0 && func_0009F820() >= 0)
+        *(int *)&angle = 0;
+    int mode = func_0002F380(entity, state, *(int *)(state + 0x310), angle);
+    float &speed = *(float *)(state + 0x314);
+    switch (mode) {
+    case 0:
+        func_0009C7A0(entity, &D_001D3CD4, 0);
+        *(int *)&speed = 0;
+        break;
+    case 1:
+        speed = *func_0009C7A0(entity, &D_001D4150, 0);
+        break;
+    case 2:
+        speed = *func_0009C7A0(entity, &D_001D4144, 0);
+        goto mark;
+    case 3:
+        speed = *func_0009C7A0(entity, &D_001D4138, 0);
+    mark:
+        D_00307CF8 = 1;
+        break;
+    }
+
+    *(int *)&movement[0] = 0;
+    *(int *)&movement[1] = 0;
+    movement[2] = speed;
+    input = D_00307D08;
+    if (*(int *)(input + 4) == 3) {
+        if ((*(float **)(input + 0x10))[D_00313AD0 * 6] < D_001D27B8)
+            movement[2] = -movement[2];
+        func_00110060(*(int *)(entity + 0x2c), matrix);
+        func_0012FCF0(matrix, (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6] * D_001D29E0);
+        func_001105E0(*(int *)(entity + 0x2c), matrix, 0);
+        func_00011CB0(state + 0x10, matrix);
+        func_0012F610(movement, matrix);
+        *(float *)(state + 0xb8) = movement[2];
+        *(float *)(state + 0xb0) = movement[0];
+        movement[0] = matrix[4];
+        *(int *)&movement[1] = 0;
+        movement[2] = matrix[6];
+        func_0012EA60(movement);
+        float length = func_0012E940((float *)(state + 0xb0));
+        func_0012ED20((float *)(state + 0xb0), movement, length);
+        return mode;
+    }
+
+    func_00110060(*(int *)(entity + 0x2c), matrix);
+    func_00110060(D_00313B60, camera);
+    direction[0] = raw[0];
+    *(int *)&direction[1] = 0;
+    direction[2] = raw[1];
+    func_0012F610(direction, camera);
+    func_0012F670(projected, direction, matrix);
+    *(int *)&direction[1] = 0;
+    *(int *)&projected[1] = 0;
+    func_0012EA60(direction);
+    func_0012EA60(projected);
+    float turn = func_00131610(projected[0], projected[2]);
+    sign = -1.0f;
+    if (turn >= D_001D27B8)
+        sign = 1.0f;
+    amount = func_00131210(turn);
+    switch (mode) {
+    case 0:
+        if (amount > D_001D29E0) {
+            *(int *)&speed = 0;
+            amount = 0.1f;
+        }
+        break;
+    case 1:
+        if (amount > D_001D2C00) {
+            *(int *)&speed = 0;
+            amount = 0.2f;
+        }
+        break;
+    case 2:
+        if (amount > D_001D28C0) {
+            amount = 0.3f;
+            *(int *)&speed = 0;
+        }
+        break;
+    case 3:
+        if (amount > D_001D28C0) {
+            amount = 0.3f;
+            speed *= D_001D27EC;
+        }
+        break;
+    }
+
+    func_0012F120(rotation);
+    float heading = func_00131610(matrix[4], matrix[6]);
+    func_0012FE20(rotation, 0.0f, sign * amount * D_001D28E0 + heading, 0.0f);
+    *(float *)(state + 0xb0) = direction[0] * speed;
+    matrix[12] = rotation[12];
+    matrix[13] = rotation[13];
+    matrix[14] = rotation[14];
+    *(float *)(state + 0xb8) = direction[2] * speed;
+    if (angle != D_001D27B8) {
+        func_001105E0(*(int *)(entity + 0x2c), rotation, 0);
+        func_00011CB0(state + 0x10, rotation);
+    }
+    return mode;
+}
+#pragma optimize("y", off)
+
 void _func_00034360(Obj34360 *o, Ctl34360 *c)
 {
   extern int D_002EEC00, D_00307D00, D_002EEA94, D_00307D08;
-  extern char D_001D3CD4, D_001D4188, D_001D4174, D_001D415C;
+  extern char D_001D3CD4, D_001D4188, D_001D4174, D_001D415C, D_0000FFFF;
   extern unsigned char D_00307CF8, D_002EDC00;
   extern float D_001D27B8, D_001D27B0, D_001D2B64, D_00307DB4;
   int _func_00033EB0(...);
@@ -20,6 +170,7 @@ void _func_00034360(Obj34360 *o, Ctl34360 *c)
   void _func_00110060(...);
   unsigned _func_00131310();
   void _func_0008F380(...);
+  __m128 dummy = _mm_setzero_ps();
   int st, nx;
   unsigned *p;
   float t;
@@ -28,24 +179,26 @@ void _func_00034360(Obj34360 *o, Ctl34360 *c)
   if (c->c310 == st && c->c318 == 0) goto done;
   {
     char *s;
-    if (c->c310 == 1) s = &D_001D415C;
-    else if (c->c310 == 2) s = &D_001D4174;
-    else if (c->c310 == 3) s = &D_001D4188;
-    else s = &D_001D3CD4;
+    switch (c->c310) {
+    case 1: s = &D_001D415C; break;
+    case 2: s = &D_001D4174; break;
+    case 3: s = &D_001D4188; break;
+    default: s = &D_001D3CD4; break;
+    }
     p = _func_0009C7A0(o, s, 0);
   }
   if ((int)o == D_00307D00 && c->c318 == 0) {
-    if (c->c310 == 0) _func_000A1D10(c->h2e0, 1, 0, 0xFFFF, 0x41c80000, 0);
-    else if (st == 0) _func_000A1D10(c->h2e0, 4, 0, 0xFFFF, 0x41c80000, 0);
+    if (c->c310 == 0) _func_000A1D10(c->h2e0, 1, 0, &D_0000FFFF, 0x41c80000, 0);
+    else if (st == 0) _func_000A1D10(c->h2e0, 4, 0, &D_0000FFFF, 0x41c80000, 0);
   }
-  if (p[0] == p[1]) t = 0;
+  if (p[0] == p[1]) *(int *)&t = 0;
   else {
     long double a = _func_000A2310(o->sub);
-    long double b = (long double)p[0];
-    long double d = (long double)(p[1] - p[0]);
+    float b = (float)p[0];
+    float d = (float)(p[1] - p[0]);
     t = (float)((a - b) / d);
-    if (t < D_001D27B8) t = 0;
-    else if (t > D_001D27B0) t = 1.0f;
+    if ((long double)t < D_001D27B8) *(int *)&t = 0;
+    else if ((long double)t > D_001D27B0) *(int *)&t = 0x3f800000;
   }
   switch (st) {
   case 0: p = _func_0009C7A0(o, &D_001D3CD4, 0); nx = 4; D_00307CF8 = 0; break;
@@ -58,7 +211,7 @@ void _func_00034360(Obj34360 *o, Ctl34360 *c)
     c->c318++;
     goto done;
   }
-  t = (float)((long double)(p[1] - p[0]) * t + (long double)p[0]);
+  t = (float)((float)(p[1] - p[0]) * t + (float)p[0]);
   if ((int)o == D_00307D00 && (c->c310 == 0 || st == 0)) {
     if (c->c310 == 0) _func_000A22B0(o->sub, 2, p[0], p[1], p[2], 0);
     else _func_000A22B0(o->sub, 2, p[0], p[1], p[2], 0x3dcccccd);
@@ -74,13 +227,13 @@ done:
     unsigned k;
     int *tb = (int *)D_00307D08;
     for (k = 0; k < (unsigned)tb[3]; k++) {
-      if (*(float *)(tb[4] + k * 0x18) != D_001D27B8) {
+      if ((long double)*(float *)(tb[4] + k * 0x18) != D_001D27B8) {
         c->f31c = D_00307DB4;
         tb = (int *)D_00307D08;
       }
     }
   }
-  if (c->f31c + D_001D2B64 < D_00307DB4) {
+  if ((long double)c->f31c + D_001D2B64 < D_00307DB4) {
     if (c->c324 != 1) return;
     c->s0 = 0x16;
   }
@@ -90,7 +243,7 @@ done:
     _func_00110060(o->h2c, tmp);
     v[2] = tmp[14];
     v[0] = tmp[12];
-    v[1] = o->f34 + o->f34 + c->f334;
+    v[1] = (float)((long double)o->f34 + o->f34 + c->f334);
     if (D_002EDC00 == 0) {
       D_002EDC00 = (unsigned char)(_func_00131310() % 5 + 10);
       _func_0008F380(v);

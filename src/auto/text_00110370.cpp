@@ -58,37 +58,34 @@ void *memcpy(void *dst,const void *src,unsigned int n);
 typedef struct { unsigned char pad[0x20]; unsigned char bit0:1; unsigned char bit1:1; } S_00110480_flags;
 void func_00110480(int a,int b,int c){int func_0010FC60(...);int func_0012F4C0(...);extern int D_00329238;int func_0010F970(...);int func_0010F930(...);__declspec(align(16)) unsigned char local[0x40];__declspec(align(16)) unsigned char local2[0x40];unsigned char pad[4];func_0010FC60(b);func_0010FC60(a);unsigned x=*(unsigned char *)(a+0x23),y=*(unsigned char *)(b+0x23);func_0012F4C0(local2,(y+1)*64+b,(x+1)*64+a);if(*(int *)(b+0xd4)==D_00329238)y=1-y;if(*(int *)(a+0xd4)==D_00329238)x=1-x;func_0012F4C0(local,(y+1)*64+b,(x+1)*64+a);func_0010F970(a,b,0,c,1,c,local2,local);S_00110480_flags *f=(S_00110480_flags *)(b+0x20);f->bit1=1;func_0010F930(b);}
 
-void func_001105E0(int param_1, unsigned int *param_2, char param_3)
+void func_001105E0(S_1105E0 *obj, unsigned int *param_2, char param_3)
 {
     extern int D_003291C0, D_00329238;
     int func_0010FC60(...); int func_0010FDA0(...); int func_00110420(...); int func_00110480(...);
     int func_0010FBA0(...); int func_0012F4C0(...); int func_0010F930(...);
-    unsigned int *d;
-    int *q, *n;
     int iVar2;
-    int *p;
     int iVar5;
-    if (param_1 != 0) {
+    int *p;
+    int *q;
+    unsigned int *d;
+    if (obj != 0) {
         if (param_3 != 0) {
-            func_0010FC60(param_1);
+            func_0010FC60(obj);
             iVar5 = 0;
             do {
-                p = *(int **)(param_1 + 0x2c);
-                *(int *)(param_1 + 0x24) = D_003291C0;
+                p = obj->f2c;
+                obj->f24 = D_003291C0;
                 while (p != 0) {
                     if ((*((unsigned char *)p + 6) & 0x10) == 0) {
-                        iVar5 = func_0010FDA0(param_1, *p, param_2);
+                        iVar5 = func_0010FDA0(obj, *p, param_2);
                         if (iVar5 != 0) {
                             iVar2 = p[4];
-                            func_00110420(*p, param_1);
-                            n = *(int **)(iVar5 + 0x2c);
-                            while (n != 0 && (*(unsigned char *)(iVar5 + 0x20) & 8) == 0) {
-                                iVar5 = *n;
-                                n = *(int **)(iVar5 + 0x2c);
-                            }
-                            func_00110420(iVar5, param_1);
-                            func_00110480(iVar5, param_1, 8);
-                            if (iVar2 != 0) func_0010FBA0(param_1, iVar2);
+                            func_00110420(*p, obj);
+                            while (*(int *)(iVar5 + 0x2c) != 0 && (*(unsigned char *)(iVar5 + 0x20) & 8) == 0)
+                                iVar5 = **(int **)(iVar5 + 0x2c);
+                            func_00110420(iVar5, obj);
+                            func_00110480(iVar5, obj, 8);
+                            if (iVar2 != 0) func_0010FBA0(obj, iVar2);
                             break;
                         }
                     }
@@ -97,7 +94,7 @@ void func_001105E0(int param_1, unsigned int *param_2, char param_3)
                 D_003291C0++;
             } while (iVar5 != 0);
         }
-        q = *(int **)(param_1 + 0x2c);
+        q = obj->f2c;
         if (q != 0) {
             func_0010FC60(*q);
             if (q[5] != D_00329238) q[6] ^= 1;
@@ -105,11 +102,11 @@ void func_001105E0(int param_1, unsigned int *param_2, char param_3)
             func_0012F4C0(q + q[6] * 16 + 8, param_2, *q + (*(unsigned char *)(*q + 0x23) + 1) * 64);
             *((unsigned char *)q + 6) &= 0xfe;
         }
-        if (*(int *)(param_1 + 0xd4) != D_00329238) *(unsigned char *)(param_1 + 0x23) ^= 1;
-        *(int *)(param_1 + 0xd4) = D_00329238;
-        d = (unsigned int *)(param_1 + (*(unsigned char *)(param_1 + 0x23) + 1) * 64);
+        if (obj->fd4 != D_00329238) obj->f23 ^= 1;
+        obj->fd4 = D_00329238;
+        d = (unsigned int *)((char *)obj + (obj->f23 + 1) * 64);
         for (int i = 0; i < 16; i++) d[i] = param_2[i];
-        q = *(int **)(param_1 + 0x28);
+        q = obj->f28;
         while (q != 0) {
             if ((*(unsigned char *)(*q + 0x20) & 2) == 0) {
                 *(unsigned short *)(*q + 0x20) |= 2;
@@ -204,6 +201,26 @@ unsigned char func_00110A20(float a,float b,float c,float d,float *out)
     return 0;
 }
 
+#pragma optimize("p", off)
+unsigned char func_00110A80(float *p,float *q,float *a,float *b,float *c,float *out,float *normal)
+{
+ void func_0012E6D0(float *,float *,float *); void func_0012EE00(float *,float *,float *);
+ float x,y; float t[3],hit[3],n[3],d[3],e1[3],e2[3],v[3],e3[3];
+ func_0012E6D0(e1,a,b); func_0012E6D0(e2,b,c); func_0012E6D0(e3,c,a);
+ func_0012EE00(n,e1,e2); func_0012E6D0(d,q,p); func_0012E6D0(v,a,p);
+ x=func_0012E8C0(n,v); y=func_0012E8C0(n,d);
+ if(D_001D27B8==(double)y)return 0;
+ if(x<D_001D27B8 && x<y)return 0;
+ if(x>D_001D27B8 && x>y)return 0;
+ x=x/y;
+ hit[0]=d[0]*x+p[0];hit[1]=d[1]*x+p[1];hit[2]=d[2]*x+p[2];
+ func_0012EE00(t,e1,n);x=func_0012E8C0(t,a);if(func_0012E8C0(t,hit)<x)return 0;
+ func_0012EE00(t,e2,n);x=func_0012E8C0(t,b);if(func_0012E8C0(t,hit)<x)return 0;
+ func_0012EE00(t,e3,n);x=func_0012E8C0(t,c);if(func_0012E8C0(t,hit)<x)return 0;
+ if(out){((unsigned int *)out)[0]=((unsigned int *)hit)[0];((unsigned int *)out)[1]=((unsigned int *)hit)[1];((unsigned int *)out)[2]=((unsigned int *)hit)[2];if(normal){((unsigned int *)normal)[0]=((unsigned int *)n)[0];((unsigned int *)normal)[1]=((unsigned int *)n)[1];((unsigned int *)normal)[2]=((unsigned int *)n)[2];}}
+ return 1;
+}
+#pragma optimize("", on)
 char _func_00110CD0(int param_1, int param_2, int param_3, float param_4, int param_5)
 {
   float func_0012E7B0(...);

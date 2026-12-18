@@ -3,7 +3,6 @@
 static int D_00323EA8;
 
 #pragma optimize("y", on)
-#pragma optimize("r", off)
 void func_000E9740(void)
 {
  int func_0005CCC0(...); int func_0009C590(...); int func_00110060(...); int func_001105E0(...); int func_00131990(...); int func_000A1BB0(...); int func_0009D3E0(...);

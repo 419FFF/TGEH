@@ -1,0 +1,3 @@
+/* _func_00045D40: the closest attempt so far, 58.5% match, by codex-gpt-6-luna-medium-5; it belongs in src/auto/text_000452F0.cpp */
+
+void _func_00045D40(int a, int b, int *c, int *d, float f0, float f1, int v, float *state, int flag){extern float _D_001D27B8;int _func_0012EA60(...),_func_00058890(...);int x[7];if(!flag){x[0]=c[0];x[1]=c[2];x[2]=d[0];x[3]=d[2];if(state[1]!=_D_001D27B8){state[1]=0;_func_0012EA60(state);}x[5]=*(int*)state;x[6]=((int*)state)[2];x[4]=v;_func_00058890(a,x);*(char*)(a+0x78)=1;}*(int*)(a+0x7c)=0;*(int*)(a+0x84)=*(int*)&f0;*(int*)(a+0x80)=v;*(float*)(a+0x88)=f1/f0;}

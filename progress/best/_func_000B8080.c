@@ -1,0 +1,3 @@
+/* _func_000B8080: the closest attempt so far, 49.9% match, by codex-gpt-6-luna-medium-4; it belongs in src/auto/text_000B75C0.cpp */
+
+extern int D_00314240; extern float D_001D29F4; extern void func_00110060(...); extern void func_000400C0(...); extern void func_001105E0(...); void func_000B8080(void){ float *p=(float*)(D_00314240+0x1570); int outer=3; do { int i=3; do { if((int)p[-3]==2){ p[0]+=D_001D29F4; float temp[13]; func_00110060(*(int*)((int)p[-4]+0x2c),temp); float v=temp[12]-p[0]; if(v<p[-1]){v=p[-1];p[-3]=0;func_000400C0(0);} temp[12]=v; func_001105E0(*(int*)((int)p[-4]+0x2c),temp,0); } p+=5; }while(--i); }while(--outer); }

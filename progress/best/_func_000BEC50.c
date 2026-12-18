@@ -1,0 +1,3 @@
+/* _func_000BEC50: the closest attempt so far, 89.5% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_000BE260.cpp */
+
+void __cdecl _func_000BEC50(void) { extern char *_D_00314D98[]; extern float _D_00314DC0[]; extern float _D_001D5414; extern float _D_001D27B8; extern void __cdecl _func_00088A50(char *,float,int); int i; for (i = 0; i < 8; i++) { char *p = _D_00314D98[i]; if (p) { double d = _D_00314DC0[i] - (double)_D_001D5414; _D_00314DC0[i] = (float)d; if (!(d <= _D_001D27B8)) { _func_00088A50(p, (float)d, 1); } else { _func_00088A50(p, 1.0f, 1); *(unsigned short *)(_D_00314D98[i] + 0x20) |= 1; _D_00314D98[i] = 0; } } } }

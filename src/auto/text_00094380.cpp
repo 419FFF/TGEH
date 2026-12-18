@@ -166,9 +166,13 @@ void func_00094BF0(void) {
     func_0011D0E0((int)&D_001D71D0);
 }
 
-void _func_00094C00(void) { extern int D_00306EC0,D_00306EC4,D_00306EC8; D_00306EC0=0; D_00306EC4=0; D_00306EC8=0; }
-
-#pragma intrinsic(memset)
+extern "C" void _ReadWriteBarrier(void);
+extern "C" void _WriteBarrier(void);
+extern "C" void _ReadBarrier(void);
+#pragma optimize("t", off)
+#pragma optimize("y", on)
+void func_00094C00(void) { extern volatile int D_00306EC0,D_00306EC4,D_00306EC8; *(volatile double *)&D_00306EC0=0.0; D_00306EC8=0; }
+#pragma optimize("", on)
 extern "C" void *memset(void *,int,unsigned int);
 void _func_00094C20(void) { extern int D_00307BC4,D_00307BE4,D_00307BE8,D_00307B58; extern unsigned int D_00307B60[25]; extern char D_001D29C7,D_001D71DC; void _func_000688D0(void); int _func_00131990(const char *); int _func_0011BF40(const char *,int); int _func_0011BDD0(int,int); D_00307BC4=0; D_00307BE4=-1; memset(D_00307B60,0,100); _func_000688D0(); _func_00131990(&D_001D29C7); D_00307BE8=_func_0011BF40(&D_001D71DC,0); _func_00131990(&D_001D29C7); D_00307B58=_func_0011BDD0(D_00307BE8,0); _func_000688D0(); }
 void func_00094C90(void)
@@ -208,12 +212,15 @@ void func_00094CB0(void)
     void func_00137A70(void *);
     void func_00137A90(float, float);
     void func_00137AB0(void);
+    __m128 dummy = _mm_setzero_ps();
     char *used = (char *)D_00307B60;
-    int m1[12], m2[12], m3[16], m4[19];
+    int m4[13];
     int cfg[20];
-    int colA[4], colB[4];
-    int i, head, prev;
-    Part *pp, *p, *q;
+    int X[4], Y[4];
+    int m1[16], m2[16], m3[16];
+    int i, head, cur;
+    Part *p, *q, *prev;
+    int *pn;
 
     if (D_00307BC4 != D_00307DF8) {
         if (D_00307DF8 == D_003080B0) {
@@ -238,18 +245,93 @@ void func_00094CB0(void)
         func_0012F2E0(m1, m3);
         func_0012F2E0(m2, m3);
         head = D_00307BE4;
+        cur = D_00307BE4;
         if (!(*(unsigned char *)(D_00307B5C + 0x20) & 1)) {
             for (i = 0; i < 100; i++) {
                 if (used[i] == 0) {
                     if (i != -1) {
                         p = &D_00306ED0[i];
-                        p->a[0] = m1[12 - 12 + 0];
-                        break;
+                        p->a[0] = m1[12];
+                        p->a[1] = m1[13];
+                        p->a[2] = m1[14];
+                        p->b[0] = m2[12];
+                        p->b[1] = m2[13];
+                        p->b[2] = m2[14];
+                        p->next = D_00307BE4;
+                        p->life = 1.0f;
+                        D_00307BE4 = i;
+                        used[i] = 1;
+                        head = i;
+                        cur = i;
                     }
                     break;
                 }
             }
         }
+        for (; head != -1; head = D_00306ED0[head].next)
+            D_00306ED0[head].life -= D_001D29E0;
+        prev = &D_00307BC8;
+        while (cur != -1) {
+            q = &D_00306ED0[prev->next];
+            if (q->life < D_001D27B8) {
+                used[prev->next] = 0;
+                prev->next = q->next;
+                q = prev;
+            }
+            prev = q;
+            cur = prev->next;
+        }
+        func_001383B0();
+        func_0012F120(m4);
+        func_001364D0(m4);
+        func_000688D0();
+        cfg[0] = 2; cfg[1] = 2; cfg[19] = 2;
+        cfg[2] = D_00307B58;
+        cfg[6] = 0; cfg[10] = 4; cfg[11] = 5; cfg[12] = 0;
+        cfg[18] = 0; cfg[17] = 0;
+        func_00133F30(cfg);
+        Y[0] = 0x3f800000; X[0] = 0x3f800000;
+        Y[1] = 0x3f800000; X[1] = 0x3f800000;
+        Y[2] = 0x3e4ccccd; X[2] = 0x3e4ccccd;
+        func_001378E0(3, 7);
+        prev = &D_00307BC8;
+        if (D_00307BE4 != -1) {
+            pn = &D_00307BE4;
+            do {
+                q = &D_00306ED0[*pn];
+                if (prev != &D_00307BC8) {
+                    X[3] = *(int *)&prev->life;
+                    Y[3] = *(int *)&q->life;
+                    func_00137A20();
+                    D_00332738 = prev->a[0]; D_0033273C = prev->a[1]; D_00332740 = prev->a[2];
+                    func_00137A70(X);
+                    func_00137A90(0, 0);
+                    func_00137A20();
+                    D_00332738 = prev->b[0]; D_0033273C = prev->b[1]; D_00332740 = prev->b[2];
+                    func_00137A70(Y);
+                    func_00137A90(1.0f, 0);
+                    func_00137A20();
+                    D_00332738 = q->a[0]; D_0033273C = q->a[1]; D_00332740 = q->a[2];
+                    func_00137A70(Y);
+                    func_00137A90(0, 1.0f);
+                    func_00137A20();
+                    D_00332738 = prev->b[0]; D_0033273C = prev->b[1]; D_00332740 = prev->b[2];
+                    func_00137A70(Y);
+                    func_00137A90(1.0f, 0);
+                    func_00137A20();
+                    D_00332738 = q->a[0]; D_0033273C = q->a[1]; D_00332740 = q->a[2];
+                    func_00137A70(Y);
+                    func_00137A90(0, 1.0f);
+                    func_00137A20();
+                    D_00332738 = q->b[0]; D_0033273C = q->b[1]; D_00332740 = q->b[2];
+                    func_00137A70(Y);
+                    func_00137A90(1.0f, 1.0f);
+                }
+                prev = &D_00306ED0[*pn];
+                pn = &prev->next;
+            } while (prev->next != -1);
+        }
+        func_00137AB0();
     }
 }
 #pragma optimize("y", on)
