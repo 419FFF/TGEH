@@ -12,8 +12,18 @@ void func_000B0F00(int a0) {
 }
 
 struct Task_B0F10 { void func_000B0F10(); };
+struct Pair_B0F10 { int a; int b; };
 
-void __fastcall _func_000B0F10(int self){extern int D_00313D74,D_00313D78;int _func_00138DC0(int,int,int,void * (*)[2]);void * pair[2];if(!_func_00138DC0(self,0,0,&pair)){D_00313D74=(int)pair[0];D_00313D78=(int)pair[1];}}
+void Task_B0F10::func_000B0F10()
+{
+    extern int D_00313D74, D_00313D78;
+    int _func_00138DC0(Task_B0F10 *, int, int, int *);
+    int pair[2];
+    if (!_func_00138DC0(this, 0, 0, pair)) {
+        D_00313D74 = pair[0];
+        D_00313D78 = pair[1];
+    }
+}
 
 extern char D_00313B7C; int __fastcall _func_000B0F40(int input, int *out){int _func_001387D0(...);char *text;unsigned int count;*out=0;int status;do{status=_func_001387D0(input,&text,&count);}while(status==2);if(status)return status;if(count>0){int offset=(int)&D_00313B7C-(int)text;unsigned int left=count;char *p=text;do{if(*p!=p[offset])*out=1;++p;--left;}while(left);}return 0;}
 
