@@ -232,5 +232,14 @@ void func_0008D800(int param_1)
   return;
 }
 
-void func_0008D820(int index,float a,float b) { extern int D_002FE134; extern float D_002FE140,D_002FE144; int off=index*0x600; unsigned n=*(unsigned *)((char *)&D_002FE134+off); if(n>=0x80)return; int slot=index*0xc0+n; *(float *)((char *)&D_002FE140+slot*8)=a; *(float *)((char *)&D_002FE144+slot*8)=b; *(unsigned *)((char *)&D_002FE134+off)=n+1; }
+void func_0008D820(int index, float a, float b)
+{
+    struct Ent { unsigned count; int pad[2]; float pts[0x80][2]; char rest[0x1f4]; };
+    extern int D_002FE134;
+    if (((Ent *)&D_002FE134)[index].count < 0x80) {
+        ((Ent *)&D_002FE134)[index].pts[((Ent *)&D_002FE134)[index].count][0] = a;
+        ((Ent *)&D_002FE134)[index].pts[((Ent *)&D_002FE134)[index].count][1] = b;
+        ((Ent *)&D_002FE134)[index].count++;
+    }
+}
 
