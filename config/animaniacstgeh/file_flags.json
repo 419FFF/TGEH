@@ -318,7 +318,8 @@
   ],
   "src/auto/text_000DB0D0.cpp": [
     "/Oy-",
-    "/GS"
+    "/GS",
+    "/Od"
   ],
   "src/auto/text_000DCD80.cpp": [
     "/Op"
