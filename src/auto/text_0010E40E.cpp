@@ -21,7 +21,7 @@ extern "C" void *memset(void *, int, unsigned int);
 int __stdcall func_0010E40E(int a,int b,int c,int d){return (a|b)+(c|d);}
 
 #pragma optimize("s", on)
-void _func_0010EB3C(void){extern int _D_0037C020,_D_0037C040;union { struct { unsigned long lo; long hi; } p; __int64 q; } due;due.p.lo=0xB5659000;due.p.hi=-51;__imp__KeSetTimer(&_D_0037C040,due.q,&_D_0037C020);}
+void _func_0010EB3C(void){extern int _D_0037C020,_D_0037C040;union { struct { unsigned long lo; long hi; } p; __int64 q; } due;due.p.lo=0xB5659000;due.p.hi=-51;_imp__KeSetTimer(&_D_0037C040,due.q,&_D_0037C020);}
 
 #pragma optimize("s", on)
 void __stdcall _func_0010EB57(int a,int b,int c,int d){extern int _D_0037C068;if(_D_0037C068!=0)HalInitiateShutdown();}
