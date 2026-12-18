@@ -82,7 +82,7 @@ void func_0008C290(void) {
  extern int D_002FE070,D_002FE0C0;
  int func_0011B990(...),func_00116FB0(...),func_0008C120(...);
  int i;
- extern int D_002FE0C4;
+ extern int *D_002FE0C4;
  for(i=0;i<D_002FE070;i++) {
   unsigned b=D_002FE0C0;
   --*(short *)(*(int *)(b+i*0x60+0x5c)+0x2a);
