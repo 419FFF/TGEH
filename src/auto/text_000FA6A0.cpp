@@ -468,15 +468,13 @@ unsigned char func_000FB1D0(int unused, float **msg)
 
 unsigned char _func_000FB200(undefined4 a, undefined4 *p) { int func_0001CC10(...); func_0001CC10(*p); return (unsigned char)1; }
 
-undefined4 func_000FB220(undefined4 param_1, undefined4 *param_2)
+unsigned char func_000FB220(undefined4 param_1, undefined4 *param_2)
 {
-  int func_00063C20(...);
+  unsigned char func_00063C20(...);
   int func_00061600(...);
   int func_00061650(...);
-  char cVar1;
-  
-  cVar1 = (char)func_00063C20(param_1);
-  if (cVar1 != 0) {
+
+  if (func_00063C20(param_1)) {
     func_00061600();
     return 1;
   }
