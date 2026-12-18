@@ -61,7 +61,7 @@ int __stdcall func_0010B32A(void *name, unsigned size)
   return 0;
 }
 
-void func_0010B64E(void){extern int D_002E8B78;extern int *D_001E35D4,*D_001E35E8,*D_001E35B0,*D_001E35D0;if(D_002E8B78)((void(__cdecl*)(void))D_002E8B78)();int*p=D_001E35D4,*e=D_001E35E8;while(p<e){int f=*p;if(f&&f!=-1)((void(__cdecl*)(void))f)();p++;}p=D_001E35B0;e=D_001E35D0;while(p<e){int f=*p;if(f&&f!=-1)((void(__cdecl*)(void))f)();p++;}}
+void func_0010B64E(void){extern void (*D_002E8B78)(void);extern void (*D_001E35D4[])(void);extern void (*D_001E35E8[])(void);extern void (*D_001E35B0[])(void);extern void (*D_001E35D0[])(void);void (**p)(void);if(D_002E8B78)D_002E8B78();for(p=D_001E35D4;p<D_001E35E8;p++){if(*p&&*p!=(void(*)(void))-1)(**p)();}for(p=D_001E35B0;p<D_001E35D0;p++){if(*p&&*p!=(void(*)(void))-1)(**p)();}}
 
 void func_0010B6A6(void){extern void (*D_001E35A0[])(void);extern void (*D_001E35AC[])(void);void (**p)(void);for(p=D_001E35A0;p<D_001E35AC;p++){if(*p&&*p!=(void(*)(void))-1)(**p)();}}
 
