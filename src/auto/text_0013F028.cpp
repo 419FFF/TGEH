@@ -100,7 +100,20 @@ void __stdcall func_0013F5D9(void *a, int *b) { }
 extern int _D_002E8F08;
 extern int func_001427DE(...);
 extern int func_00142880(void);
-int _func_0013F661(void*a,void*b,int c){int x=*(int*)((char*)b+8);if(x!=_D_002E8F08){*(int*)((char*)a+4)|=8;return 1;}return func_001427DE(a,*(int*)((char*)b+16),c,0,*(int*)((char*)b+12),*(int*)((char*)b+20),b,0);}
+undefined4 func_0013F661(int param_1, int param_2, undefined4 param_3)
+{
+  extern unsigned int D_002E8F08;
+  register undefined4 uVar1;
+  extern int func_001427DE(...);
+  
+  if (*(int *)(param_2 + 8) != D_002E8F08) {
+    *(uint *)(param_1 + 4) = *(uint *)(param_1 + 4) | 8;
+    return 1;
+  }
+  uVar1 = func_001427DE((uint)param_1,*(undefined4 *)(param_2 + 0x10),param_3,0,
+                         *(undefined4 *)(param_2 + 0xc),*(undefined4 *)(param_2 + 0x14),param_2,0);
+  return uVar1;
+}
 
 extern unsigned int D_002E8F08;
 extern int func_00142880(...);
