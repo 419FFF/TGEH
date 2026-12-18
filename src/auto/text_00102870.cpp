@@ -116,12 +116,22 @@ void *it=_D_00324BCC;
 while(it){void *obj=((void**)it)[1];void *v=*(void**)((char*)obj+0x78);if(!v || ((*(unsigned char*)((char*)v+0x32)>>5)&1)==0)_func_00102DB0(*(void**)((char*)it+4),arg);it=*(void**)it;}
 }
 
-void _func_00102E80(void *p) {
-extern char _D_001E5EC9;void _func_0011C3E0(void*);void _func_00128C00(void*);
-if(!_D_001E5EC9||!p)return;
-int a=*(int*)((char*)p+0x88);int b=*(int*)((char*)p+0x8c);
-if(a){*(int*)((char*)p+0x8c)=0;}else if(b){_func_0011C3E0((char*)p+0x88);*(int*)((char*)p+0x8c)=0;}
-void*q=*(void**)((char*)p+0xb8);*(int*)((char*)p+0x88)=0;if(q)_func_00128C00(q);
+void func_00102E80(int param_1)
+{
+  extern unsigned char D_001E5EC9;
+  int func_0011C3E0(...);
+  int func_00128C00(...);
+  if ((D_001E5EC9 != '\0') && (param_1 != 0)) {
+    if ((*(int *)(param_1 + 0x88) != 0) || (*(int *)(param_1 + 0x8c) != 0)) {
+      func_0011C3E0((undefined4 *)(param_1 + 0x88));
+    }
+    *(undefined4 *)(param_1 + 0x8c) = 0;
+    *(undefined4 *)(param_1 + 0x88) = 0;
+    if (*(int *)(param_1 + 0xb8) != 0) {
+      func_00128C00(*(int *)(param_1 + 0xb8));
+    }
+  }
+  return;
 }
 
 void _func_00102EE0(void *p) {
