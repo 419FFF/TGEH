@@ -241,13 +241,7 @@ int func_00136B30(void) {
   extern int D_0033269C, D_0033268C, D_00332694;
   int local[8];
   func_001472B7((int)local);
-  int result = D_0033269C;
-  result -= local[7];
-  result -= local[2];
-  result -= local[5];
-  result += D_0033268C;
-  result += D_00332694;
-  return result;
+  return D_00332694 - local[5] - local[3] - local[7] + D_0033268C + D_0033269C;
 }
 
 int func_00136B70(void) {
