@@ -551,10 +551,11 @@ unsigned char _func_000FB450(int a, int *p)
 unsigned char _func_000FB490(int a, int *p)
 {
     extern float D_001D27B8;
-    if (*(float *)p[3] < D_001D27B8)
-        *(unsigned char *)(*p + 0x11) |= 8;
+    int x = *p;
+    if (*(float *)p[3] == D_001D27B8)
+        *(unsigned short *)(x + 0x10) |= 0x800;
     else
-        *(unsigned char *)(*p + 0x11) &= 0xf7;
+        *(unsigned short *)(x + 0x10) &= ~0x800;
     return 1;
 }
 
