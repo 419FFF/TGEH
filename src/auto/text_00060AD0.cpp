@@ -1,6 +1,7 @@
 /* 17 functions from 0x00060AD0 to 0x00061804, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "xmmintrin.h"
 struct Vec60 { float x,y,z,w; };
 struct Ent60 { char a[16]; char b[16]; char c[28]; int kind; };
 
@@ -51,7 +52,30 @@ void func_00060EC0(void) {
     func_00110760(D_002EEFF0);
 }
 
-void func_00060ED0(void){extern int D_00313B60,D_002EF008,D_00307DB4,D_002EF010,D_002EF000;extern char D_002EEFED;int func_00110420(...);int func_0009DAC0(...);int func_00110480(...);int func_00110060(...);int func_001105E0(...);int func_00110000(...);__declspec(align(16)) char t[64];int p=*(int*)(D_00313B60+0x2c);if(*(int*)p)func_00110420(*(int*)p,D_00313B60);int q=func_0009DAC0(D_002EF008);func_00110480(q,D_00313B60,0);func_00110060(*(int*)(D_002EF008+0x2c),t);func_001105E0(D_00313B60,t,0);func_00110000(D_00313B60);D_002EF010=D_00307DB4;D_002EF000=*(volatile int*)&D_00307DB4;D_002EEFED=1;}
+void func_00060ED0(void)
+{
+  extern int D_00313B60, D_002EF008, D_00307DB4, D_002EF010, D_002EF000;
+  extern char D_002EEFED;
+  int func_00110420(...);
+  int func_0009DAC0(...);
+  int func_00110480(...);
+  int func_00110060(...);
+  int func_001105E0(...);
+  int func_00110000(...);
+  __declspec(align(16)) float mat[16];
+
+  int parent = **(int **)(D_00313B60 + 0x2c);
+  if (parent)
+    func_00110420(parent, D_00313B60);
+  int node = func_0009DAC0(D_002EF008);
+  func_00110480(node, D_00313B60, 0);
+  func_00110060(*(int *)(D_002EF008 + 0x2c), mat);
+  func_001105E0(D_00313B60, mat, 0);
+  func_00110000(D_00313B60);
+  *(float *)&D_002EF010 = *(float *)&D_00307DB4;
+  *(float *)&D_002EF000 = *(float *)&D_00307DB4;
+  D_002EEFED = 1;
+}
 
 void func_00060F60(void)
 {
@@ -150,7 +174,17 @@ void func_00061130(void) {
  if(D_002EF028){ func_00110000(D_00313B60); func_00110000(D_002EEFF0); D_002EF028=0; }
 }
 
-void func_00061500(void){int func_0011FED0(...);extern int D_002EEFF0;extern volatile float D_001D5434,D_001D5430;extern volatile float D_002EEC50,D_002EECA8;volatile float a[16];func_0011FED0(D_002EEFF0,(float*)a);D_002EEC50=a[2]*D_001D5434;D_002EECA8=a[0]*D_001D5430;}
+void func_00061500(void)
+{
+  int func_0011FED0(int, float *);
+  extern int D_002EEFF0;
+  extern float D_002EEC50, D_002EECA8;
+  __declspec(align(16)) float mat[16];
+
+  func_0011FED0(D_002EEFF0, mat);
+  D_002EEC50 = mat[0] * 2.4f;
+  D_002EECA8 = mat[0] * 3.2f;
+}
 
 void func_00061540(int a0, int a1) {
     extern int D_002EF00C;
