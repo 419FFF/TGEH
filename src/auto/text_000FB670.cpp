@@ -273,7 +273,7 @@ extern int _D_0032511C;
 extern float _D_001D27B0;
 unsigned char func_000FC460(void *a,int *p){int func_00012D60(...);int *out=(int*)(*p+0x130);out[0]=p[3]+4;out[1]=*(int*)p[5];if(*(float*)p[7]==_D_001D27B0)out[2]=1;else out[2]=0;func_00012D60(*p,0x16);return 1;}
 
-unsigned char func_000FC4C0(unsigned int a,int *p){int obj=*p;if(*(int*)(obj+0x11c)!=2){*(unsigned char*)(obj+0x10)|=0x80;return 0;}*(unsigned char*)(obj+0x10)&=0x7f;return 1;}
+unsigned char func_000FC4C0(unsigned int a,int *p){int obj=*p;if(*(int*)(obj+0x11c)!=2){*(unsigned short*)(obj+0x10)|=0x80;return 0;}*(unsigned short*)(obj+0x10)&=~0x80;return 1;}
 
 unsigned char func_000FC4E0(unsigned int a,int *p){int obj=*p;int *q=*(int**)(obj+0x110);if(q[0]==4&&q[0x26]!=0x10){*(unsigned char*)(obj+0x10)|=0x80;return 0;}*(unsigned char*)(obj+0x10)&=0x7f;return 1;}
 
