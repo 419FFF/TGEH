@@ -250,8 +250,29 @@ int *func_00122830(void)
     return D_0032F75C;
 }
 
-void _func_00122940(void) { extern int _D_0032F904,_D_0032F900,_D_0032F768,_D_0032F75C,_D_0032F760,_D_0032F758; extern char _D_001DF66C; int func_0013B320(int); int func_00116A90(int,int,int); int func_0011C3B0(...); void func_00122780(int); int i; char*s; char c; _D_0032F904=func_0013B320(0x47c35000); _D_0032F900=0; _D_0032F768=0; _D_0032F75C=0; _D_0032F760=0; i=func_00116A90(0x60,1,1); func_0011C3B0(&_D_0032F75C,i,i); s=&_D_001DF66C; do {c=*s; *(char*)((char*)i+0xc+(s-&_D_001DF66C))=c; ++s;}while(c); *(int*)(i+0x4c)=0; _D_0032F758=i; func_00122780(i);}
-
+extern "C" char *strcpy(char *, const char *);
+#pragma intrinsic(strcpy)
+void func_00122940(void)
+{
+  extern int D_0032F904, D_0032F900, D_0032F768, D_0032F75C, D_0032F760, D_0032F758;
+  extern char D_001DF66C[];
+  int func_0013B320(int);
+  int func_00116A90(int, int, int);
+  int func_0011C3B0(...);
+  void func_00122780(int);
+  int i;
+  D_0032F904 = func_0013B320(0x47c35000);
+  D_0032F900 = 0;
+  D_0032F768 = 0;
+  D_0032F75C = 0;
+  D_0032F760 = 0;
+  i = func_00116A90(0x60, 1, 1);
+  func_0011C3B0(&D_0032F75C, i, i);
+  strcpy((char *)(i + 0xc), D_001DF66C);
+  *(int *)(i + 0x4c) = 0;
+  D_0032F758 = i;
+  func_00122780(i);
+}
 void func_001229B0(int a)
 {
   extern int D_0032F908;
