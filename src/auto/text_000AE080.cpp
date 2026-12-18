@@ -374,6 +374,18 @@ void func_000AECB0(int *state, undefined4 *args)
     entry[1] = func_001053E0(D_00307D18, *args);
 }
 
+void func_000AECE0(int *state, undefined4 *args)
+{
+    int func_00117100(...);
+    int func_0013E9DB(...);
+    int func_00116A90(...);
+    int func_00117130(...);
+    int *entry = (int *)(state[12] + state[11] * 0x14);
+    func_00117100();
+    entry[4] = func_00116A90(func_0013E9DB(*args) * 0x18, 1, 1);
+    func_00117130();
+}
+
 void _func_000AED30(int param_1, int *param_2)
 {
     extern int D_003104B0;
