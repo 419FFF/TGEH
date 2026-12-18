@@ -433,9 +433,6 @@
   "src/auto/text_00133F30.cpp": [
     "/Od"
   ],
-  "src/auto/text_0013AD40.cpp": [
-    "/GS"
-  ],
   "src/auto/text_0013E3F4.cpp": [
     "/Oy-",
     "/O1"
