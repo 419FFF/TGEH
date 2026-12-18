@@ -313,7 +313,19 @@ void func_00105F80(void)
   return;
 }
 
-void func_00106010(undefined4 param_1) {}
+int func_00026910(unsigned char *p);
+void func_00106010(int *p, int n, int unused, int v)
+{
+    unsigned char c;
+    p[0] = v;
+    if (n % 2 == 0)
+        n++;
+    if (n > 25)
+        n = 25;
+    c = (unsigned char)n;
+    p[9] = func_00026910(&c);
+    p[2] = c;
+}
 
 int _func_00106060(int *p) { int _func_00026970(...); return _func_00026970(p[9]); }
 
