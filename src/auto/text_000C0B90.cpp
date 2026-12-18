@@ -325,6 +325,46 @@ void func_000C1870(void)
   return;
 }
 
+void func_000C19D0(void)
+{
+  int func_0009C590(...);
+  extern undefined D_001D9AAC;
+  extern undefined4 D_00314E70;
+  int func_001105E0(...);
+  extern undefined D_00314E80;
+  int func_00110000(...);
+  int func_000A1C00(...);
+  extern undefined4 D_00314EF8;
+  int func_0011B990(...);
+  int func_00012D60(...);
+  extern int D_00307DF8;
+  int func_0005CCC0(...);
+  int func_0005F310(...);
+  int func_000A6680(...);
+  undefined4 *puVar1;
+  int iVar2;
+  
+  iVar2 = func_0009C590(((undefined *)&D_001D9AAC));
+  puVar1 = *(undefined4 **)(iVar2 + 0x110);
+  if (D_00314E70 != 0) {
+    D_00314E70 = 0;
+  }
+  func_001105E0(*(undefined4 *)(iVar2 + 0x2c),((undefined *)&D_00314E80),0);
+  func_00110000(*(undefined4 *)(iVar2 + 0x2c));
+  iVar2 = puVar1[0xb1];
+  if (iVar2 != 0) {
+    func_000A1C00(iVar2);
+  }
+  *(short *)(D_00314EF8 + 0x2a) = *(short *)(D_00314EF8 + 0x2a) + -1;
+  func_0011B990(D_00314EF8);
+  func_00012D60(D_00307DF8,0x15);
+  *puVar1 = 0x10;
+  func_0005CCC0(1);
+  func_0005F310(0);
+  func_000A6680(0);
+  return;
+}
+
 void func_000C1A70(void)
 {
   int func_0009C590(...);
