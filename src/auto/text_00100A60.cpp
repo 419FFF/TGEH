@@ -202,7 +202,7 @@ void func_00101610(void)
   return;
 }
 
-void _func_00101650(int value) { extern int D_00324D84; int _func_000B57F0(void); void _func_001031A0(int,int); if(D_00324D84 && _func_000B57F0()) { value=0; _func_001031A0(D_00324D84,value); } }
+void _func_00101650(volatile int value) { extern int D_00324D84; int _func_000B57F0(void); void _func_001031A0(int,int); if(D_00324D84) { if(_func_000B57F0()) value=0; _func_001031A0(D_00324D84,value); } }
 
 void func_00101680(int a0) {
     extern int D_001E5ED8;
