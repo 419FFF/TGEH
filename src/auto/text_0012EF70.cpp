@@ -124,9 +124,14 @@ void func_0012F310(float *param_1, float *param_2)
 #pragma optimize("y", off)
 void _func_0012F3C0(int *p){int a=p[1],b=p[2],c=p[4],d=p[6];p[1]=p[4];p[2]=p[8];p[4]=a;p[6]=p[9];p[8]=b;p[9]=d;}
 
-#pragma optimize("y", off)
-void _func_0012F420(void *param_1){int _func_0012F310(...);int _func_00011CB0(...);volatile int local[19];_func_0012F310((int*)local,param_1);_func_00011CB0(param_1,(int*)local+6);}
-
+#pragma optimize("y", on)
+void func_0012F420(float *matrix)
+{
+  void func_00011CB0(undefined4 *, undefined4 *);
+  __declspec(align(16)) float inverse[16];
+  func_0012F310(inverse, matrix);
+  func_00011CB0((undefined4 *)matrix, (undefined4 *)inverse);
+}
 #pragma optimize("y", off)
 void _func_0012F450(int param_1,int param_2,int *p3){int _func_0012F160(int,int,int *);char pad[16];int local[12];local[0]=p3[0];local[1]=p3[4];local[2]=p3[8];local[4]=p3[1];local[5]=p3[5];local[6]=p3[9];local[8]=p3[2];local[9]=p3[6];local[10]=p3[10];_func_0012F160(param_1,param_2,local);}
 
