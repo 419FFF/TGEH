@@ -126,7 +126,21 @@ void __stdcall func_0010B816(int arg)
 
 #pragma optimize("s", on)
 #pragma optimize("y", off)
-int __stdcall func_0010B84E(void *handle,int priority) { extern void *__imp__PsThreadObjectType; extern int (__stdcall *__imp__ObReferenceObjectByHandle)(void *,void *,void *); extern void (__stdcall *__imp__KeSetBasePriorityThread)(void *,int); extern void (__stdcall *__imp__ObfDereferenceObject)(void *); int func_0010AAD1(...); int r=__imp__ObReferenceObjectByHandle(handle,__imp__PsThreadObjectType,&handle); if(r<0){func_0010AAD1(r);return 0;} if(priority==15)priority=16; else if(priority==-15)priority=-16; __imp__KeSetBasePriorityThread(handle,priority); __imp__ObfDereferenceObject(handle); return 1; }
+int __stdcall func_0010B84E(void *handle, int priority)
+{
+  long status = _imp__ObReferenceObjectByHandle(handle, _imp__PsThreadObjectType, &handle);
+  if (status >= 0) {
+    if (priority == 15)
+      priority = 16;
+    else if (priority == -15)
+      priority = -16;
+    _imp__KeSetBasePriorityThread(handle, priority);
+    _imp__ObfDereferenceObject(handle);
+    return 1;
+  }
+  _func_0010AAD1(status);
+  return 0;
+}
 #pragma optimize("", on)
 
 #pragma optimize("y", off)
