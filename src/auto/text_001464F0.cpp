@@ -139,7 +139,27 @@ zero2:
     return retval;
 }
 #pragma optimize("", on)
-unsigned int _func_00146767(unsigned int n) { int *e; if(n<_D_0037C2E0){e=(int*)((char*)_D_0037C300[n>>5]+(n&31)*40);if((((unsigned char*)e)[4]&1)&&*e!=-1){*e|=-1;return 0;}}*(unsigned int*)func_001460D6()=9;*(unsigned int*)func_001460DF()&=0;return -1;}
+undefined4 func_00146767(uint param_1)
+{
+  extern undefined4 D_0037C2E0;
+  extern undefined D_0037C300;
+  extern int func_001460D6(...);
+  extern int func_001460DF(...);
+  int *piVar1;
+  undefined4 *puVar2;
+  
+  if (((param_1 < D_0037C2E0) &&
+      (piVar1 = (int *)(*(int *)(((undefined *)&D_0037C300) + ((int)param_1 >> 5) * 4) + (param_1 & 0x1f) * 0x28),
+      (*(byte *)(piVar1 + 1) & 1) != 0)) && (*piVar1 != -1)) {
+    *piVar1 = -1;
+    return 0;
+  }
+  puVar2 = (undefined4 *)func_001460D6();
+  *puVar2 = 9;
+  puVar2 = (undefined4 *)func_001460DF();
+  *puVar2 = 0;
+  return 0xffffffff;
+}
 
 undefined4 func_001467B0(uint param_1)
 {
