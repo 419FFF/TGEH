@@ -5,7 +5,7 @@
 void _func_000B0E80(int a,int b){extern int D_00313DAC,D_00313DB8[],D_00313BA8,D_00313D88;int state=D_00313DAC;if(state!=11&&state!=28)return;D_00313BA8=a;D_00313D88=(state==11)*2+28;int kind=D_00313DB8[a];if(kind==12){switch(a){case 0:D_00313DAC=400;return;case 1:D_00313DAC=401;return;case 2:D_00313DAC=402;return;default:return;}}D_00313DAC=b?0xffffff02+0x12e:0x12d;}
 
 struct Handle_000B0F10 { int unk0; };
-struct Obj_000B0F10 : Handle_000B0F10 { void func_000B0F10(); };
+struct Obj_000B0F10 : Handle_000B0F10 { int func_000B0F10(); };
 
 void func_000B0F00(int a0) {
     extern int D_00313BA8;
@@ -15,18 +15,17 @@ void func_000B0F00(int a0) {
 }
 
 
-void __fastcall _func_000B0F10(int self)
+int __fastcall _func_000B0F10(int self)
 {
     extern int D_00313D74, D_00313D78;
-    int _func_00138DC0(int, int, int, int *);
-    struct Q {
-        static int Get(int h, int *out) { return _func_00138DC0(h, 0, 0, out); }
-    };
+    int _func_00138DC0(...);
     int pair[2];
-    if (!Q::Get(self, pair)) {
+    int r = _func_00138DC0(self, 0, 0, pair);
+    if (r == 0) {
         D_00313D74 = pair[0];
-        D_00313D78 = pair[1];
+        return D_00313D78 = pair[1];
     }
+    return r;
 }
 
 extern char D_00313B7C; int __fastcall _func_000B0F40(int input, int *out){int _func_001387D0(...);char *text;unsigned int count;*out=0;int status;do{status=_func_001387D0(input,&text,&count);}while(status==2);if(status)return status;if(count>0){int offset=(int)&D_00313B7C-(int)text;unsigned int left=count;char *p=text;do{if(*p!=p[offset])*out=1;++p;--left;}while(left);}return 0;}
