@@ -334,6 +334,26 @@ void _func_000AEB80(float *out, int *v)
     out[23] = func_0013E9E0(v[2]);
 }
 
+void func_000AEBC0(int p)
+{
+    int func_0013F2E9(...);
+    int func_00116FB0(...);
+    int func_0011B990(...);
+    extern char D_001D87E8[], D_001D87E4[], D_001D87E0[], D_001D87D8[];
+    int *e = (int *)(*(int *)(p + 0x30) + *(int *)(p + 0x2c) * 0x14);
+    ++*(int *)(p + 0x2c);
+    do {
+        if (func_0013F2E9(e[1], D_001D87E8) == 0) break;
+        if (func_0013F2E9(e[1], D_001D87E4) == 0) break;
+        if (func_0013F2E9(e[1], D_001D87E0) == 0) break;
+        func_0013F2E9(e[1], D_001D87D8);
+        return;
+    } while (0);
+    func_00116FB0(e[4]);
+    func_0011B990(e[0]);
+    --*(int *)(p + 0x2c);
+}
+
 void func_000AECB0(int *state, undefined4 *args)
 {
     int func_001053E0(...);
