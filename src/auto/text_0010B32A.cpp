@@ -127,6 +127,7 @@ void __stdcall func_0010B816(int arg)
 #pragma optimize("s", on)
 #pragma optimize("y", off)
 int __stdcall func_0010B84E(void *handle,int priority) { extern void *__imp__PsThreadObjectType; extern int (__stdcall *__imp__ObReferenceObjectByHandle)(void *,void *,void *); extern void (__stdcall *__imp__KeSetBasePriorityThread)(void *,int); extern void (__stdcall *__imp__ObfDereferenceObject)(void *); int func_0010AAD1(...); int r=__imp__ObReferenceObjectByHandle(handle,__imp__PsThreadObjectType,&handle); if(r<0){func_0010AAD1(r);return 0;} if(priority==15)priority=16; else if(priority==-15)priority=-16; __imp__KeSetBasePriorityThread(handle,priority); __imp__ObfDereferenceObject(handle); return 1; }
+#pragma optimize("", on)
 
 #pragma optimize("y", off)
 void __stdcall func_0010B8A0(void *param_1,unsigned param_2,unsigned param_3,unsigned *param_4) { extern void *__imp__RtlRaiseException; unsigned record[20]; record[0]=(unsigned)param_1; record[1]=param_2&1; record[2]=0; record[3]=0; record[4]=(unsigned)func_0010B8A0; if(param_4==0)record[5]=0;else{if(param_3>15)param_3=15;record[5]=param_3; if(param_3) { unsigned i; for(i=0;i<param_3;i++)record[6+i]=param_4[i]; }} ((void (__stdcall *)(void *))__imp__RtlRaiseException)(record); }
