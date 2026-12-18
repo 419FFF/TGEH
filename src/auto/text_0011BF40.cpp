@@ -564,7 +564,7 @@ void func_0011CE20(int param_1, float param_2)
   *(float *)(param_1 + 4) = (float)value;
 }
 
-void func_0011CE30(int p, float a, float b) { double x = a; *(float *)(p + 0xc) = (float)x; *(float *)(p + 0x10) = (float)((double)b - (double)a); }
+void func_0011CE30(int p, float a, float b) { double x = *(volatile float *)&a; *(float *)(p + 0xc) = (float)x; *(float *)(p + 0x10) = (float)((double)b - (double)a); }
 
 void _func_0011CE50(int param_1, float param_2, float param_3, float param_4, float param_5)
 {
