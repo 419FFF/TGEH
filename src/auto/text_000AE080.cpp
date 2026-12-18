@@ -231,6 +231,24 @@ void func_000AE930(int param_1, undefined4 *param_2)
   return;
 }
 
+void func_000AE950(int p, int *args)
+{
+    int func_0013E9DB(...);
+    int func_00107700(...);
+    extern double func_0013E9E0(int);
+    int func_001053E0(...);
+    extern undefined4 D_00307D18;
+    int i = func_0013E9DB(args[0]) - 1;
+    switch (func_00107700(*(int *)(p + 4), i)) {
+    case 0:
+        *(float *)(p + i * 16 + 0x14) = (float)func_0013E9E0(args[1]);
+        break;
+    case 1:
+        *(int *)(p + i * 16 + 0x14) = func_001053E0(D_00307D18, args[1]);
+        break;
+    }
+}
+
 int func_000AE9B0(int *p)
 {
   int x = ++p[7];
