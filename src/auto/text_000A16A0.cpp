@@ -260,21 +260,14 @@ void func_000A22F0(int param_1)
 
 extern float _D_001D27B8;
 extern float _func_00116480(int);
-float _func_000A2310(void *arg0)
+float func_000A2310(int a)
 {
-    void *obj = *(void **)((char *)arg0 + 0x18);
-    unsigned int i = 0;
-    unsigned int count;
-    int *entry;
-    if (obj == 0) return _D_001D27B8;
-    count = *(unsigned short *)((char *)obj + 0x0c);
-    entry = *(int **)((char *)obj + 0x10);
-    while (i < count) {
-        if (*entry != 0) return _func_00116480(*entry);
-        ++i;
-        entry += 2;
-    }
-    return _D_001D27B8;
+  float func_000A1EE0(int);
+  extern float D_001D27B8;
+  int p = *(int *)(a + 0x18);
+  if (p)
+    return func_000A1EE0(p);
+  return D_001D27B8;
 }
 
 void _func_000A2350(int param_1)
