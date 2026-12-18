@@ -252,6 +252,22 @@ int *func_00122830(void)
 
 void _func_00122940(void) { extern int _D_0032F904,_D_0032F900,_D_0032F768,_D_0032F75C,_D_0032F760,_D_0032F758; extern char _D_001DF66C; int func_0013B320(int); int func_00116A90(int,int,int); int func_0011C3B0(...); void func_00122780(int); int i; char*s; char c; _D_0032F904=func_0013B320(0x47c35000); _D_0032F900=0; _D_0032F768=0; _D_0032F75C=0; _D_0032F760=0; i=func_00116A90(0x60,1,1); func_0011C3B0(&_D_0032F75C,i,i); s=&_D_001DF66C; do {c=*s; *(char*)((char*)i+0xc+(s-&_D_001DF66C))=c; ++s;}while(c); *(int*)(i+0x4c)=0; _D_0032F758=i; func_00122780(i);}
 
-void _func_001229B0(int a) { extern int _D_0032F908,_D_003291CC,_D_003291D0; extern float _D_001D290C,_D_001D8FB0; int func_0010F750(int,int,int,int); int *p=(int*)func_0010F750(a,_D_0032F908,0x110,0); p[0x39]=0x3f99999a; *(float*)((char*)p+0xe8)=((float)_D_003291CC*_D_001D8FB0)/(float)_D_003291D0; p[0x3b]=0x41200000;p[0x3c]=0x49742400;p[0x3f]=0;p[0x3d]=0;p[0x40]=0;p[0x3e]=0;p[0x42]=0;p[0x43]=0; }
+void func_001229B0(int a)
+{
+  extern int D_0032F908;
+  extern unsigned int D_003291CC, D_003291D0;
+  int func_0010F750(int, int, int);
+  char *p = (char *)func_0010F750(a, D_0032F908, 0x110);
+  *(float *)(p + 0xe4) = 1.2f;
+  *(float *)(p + 0xe8) = (float)D_003291CC * 1.2f / (float)D_003291D0;
+  *(float *)(p + 0xec) = 10.0f;
+  *(float *)(p + 0xf0) = 1000000.0f;
+  *(int *)(p + 0xfc) = 0;
+  *(int *)(p + 0xf4) = 0;
+  *(int *)(p + 0x100) = 0;
+  *(int *)(p + 0xf8) = 0;
+  *(int *)(p + 0x108) = 0;
+  *(int *)(p + 0x10c) = 0;
+}
 
 void func_00122A50(int p,float x,int y){*(float*)(p+0xe4)=x;*(int*)(p+0xe8)=y;}
