@@ -96,7 +96,7 @@ void func_0008C290(void) {
   node=(int *)node[1];
   func_00116FB0(cur);
  }
- register D_002FE0C4=0;
+ D_002FE0C4=0;
 }
 
 void func_0008C310(void) {
