@@ -1,5 +1,6 @@
 /* 55 functions from 0x0013F028 to 0x0013FEB8, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
 
 void func_0013F028(void *p) {
     extern void __stdcall RtlUnwind(void*, void*, void*, void*);
@@ -117,6 +118,19 @@ int _func_0013F763(int *a, int *b, int c) {
  func_001427DE(a,*(int*)((char*)b+0x10),c,0,*(int*)((char*)b+0xc),*(int*)((char*)b+0x14),*(int*)((char*)b+0x18),1);
  if (!*(int*)((char*)b+0x24)) { extern void __stdcall func_0013F5D9(void*,void*); func_0013F5D9(b,a); extern int func_0013F69C(...); int x; func_0013F69C(0x123,&x,0,0,0,0,0); }
  return 1;
+}
+
+undefined4 * func_0013F88F(undefined4 *param_1, undefined4 param_2)
+{
+  extern int func_00142880(void);
+  int iVar1;
+  
+  *param_1 = param_2;
+  iVar1 = func_00142880();
+  param_1[1] = *(undefined4 *)(iVar1 + 0x84);
+  iVar1 = func_00142880();
+  *(undefined4 **)(iVar1 + 0x84) = param_1;
+  return param_1;
 }
 
 int _func_0013F8B7(int param_1) {
