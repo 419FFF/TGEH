@@ -10,7 +10,23 @@ void func_0011FE30(unsigned int value)
     D_0032923C = ((float)value + D_00329234) / D_001E7D28;
 }
 
-void func_0011FE60(float p){extern int D_00329238,D_00329234,D_0032923C;extern volatile float D_001D290C,D_001E7D28;volatile float f=(float)D_00329238;D_00329234=*(int*)&p;if(D_00329238<0)D_0032923C=(f+D_001D290C+p)/D_001E7D28;}
+void func_0011FE60(float param_1)
+{
+  extern unsigned int D_00329238;
+  extern float D_00329234;
+  extern undefined4 D_001D290C;
+  extern float D_0032923C;
+  extern float D_001E7D28;
+  float fVar1;
+  
+  fVar1 = (float)D_00329238;
+  D_00329234 = param_1;
+  if (D_00329238 < 0) {
+    fVar1 = fVar1 + D_001D290C;
+  }
+  D_0032923C = (fVar1 + param_1) / D_001E7D28;
+  return;
+}
 
 void func_0011FEA0(int param_1)
 {
