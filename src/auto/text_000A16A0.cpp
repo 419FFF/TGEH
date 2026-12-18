@@ -92,7 +92,19 @@ void func_000A1D10(int param_1, int param_2, int param_3, int param_4, int param
   *(short *)(*(int *)(param_1 + 0x18) + 0x2a) = (short)param_2;
 }
 
-void _func_000A1E60(int p) { int _func_001165E0(int); unsigned int i=0; unsigned short n=*(unsigned short*)(p+0xc); if(n>0){ do { int *base=*(int**)(p+0x10); int x=base[i*2]; if(x)_func_001165E0(x); ++i; } while(i<*(unsigned short*)(p+0xc)); } }
+void func_000A1E60(int param_1)
+{
+  int func_001165E0(...);
+  unsigned int i;
+  int *e;
+
+  for (i = 0; i < *(unsigned short *)(param_1 + 0xc); i++) {
+    e = (int *)(*(int *)(param_1 + 0x10) + i * 8);
+    if (*e != 0) {
+      func_001165E0(*e);
+    }
+  }
+}
 
 extern int func_00115F60(int, int);
 extern void func_000A1C00(...);
