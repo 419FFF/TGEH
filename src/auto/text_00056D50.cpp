@@ -11,6 +11,27 @@ static inline unsigned int *NewState_56D50(int p)
     return q;
 }
 
+int func_00116A90(...);
+
+struct StateData_56D50
+{
+    static void *operator new(unsigned int n) { return (void *)func_00116A90(n, 1, 1); }
+    unsigned int f[0x95];
+};
+
+static inline unsigned int *AllocInto_56D50(unsigned int **slot)
+{
+    unsigned int *r = (unsigned int *)func_00116A90(0x254, 1, 1);
+    *slot = r;
+    return r;
+}
+
+static inline unsigned int *AllocRef_56D50(unsigned int *&slot)
+{
+    slot = (unsigned int *)func_00116A90(0x254, 1, 1);
+    return slot;
+}
+
 void _func_00056D50(int self, int *msg)
 {
     int _func_00110060(...), _func_0012F7A0(...);
@@ -75,7 +96,7 @@ void func_00056FA0(int param_1)
   return;
 }
 
-void func_00056FF0(int p){ int func_00116A90(...); int func_0004FA80(...); int func_00056D50(...); unsigned int *q=(unsigned int*)func_00116A90(0x254,1,1); *(unsigned int**)(p+0x110)=q; unsigned int x=*(unsigned int*)(p+0x130); q[0x18]=x; func_0004FA80(p,q); *q=4; func_00056D50(p,q); }
+void func_00056FF0(int p){ int func_0004FA80(...); int func_00056D50(...); unsigned int *q=NewState_56D50(p); q[0x18]=*(unsigned int*)(p+0x130); func_0004FA80(p,q); *q=4; func_00056D50(p,q); }
 
 void func_00057030(int param_1)
 {
