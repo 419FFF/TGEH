@@ -2,14 +2,11 @@
 #include "common.h"
 #include "ghidra.h"
 
-void func_000B7160()
+void func_000B7160(void)
 {
-    extern float D_00314058, D_001D27B0, D_001D2808;
-    extern unsigned int D_00314170;
-    double value = (double)D_001D27B0 + D_00314058;
-    D_00314058 = (float)value;
-    if (value < D_001D2808)
-        D_00314170 = 0x3f800000;
+    extern float D_00314058, D_00314170;
+    if ((D_00314058 += 1.0f) < 3.0f)
+        D_00314170 = 1.0f;
 }
 
 void func_000B7190(void)
