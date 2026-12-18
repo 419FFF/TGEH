@@ -1,4 +1,4 @@
-/* _func_00133C60: the closest attempt so far, 73.5% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_00132E10.cpp */
+/* _func_00133C60: the closest attempt so far, 86.0% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_00132E10.cpp */
 
 unsigned char _func_00133C60(float *out,int i) {
  extern unsigned char _D_00331D84[],_D_00331D88[],_D_00331D8C[]; extern float _D_001D290C;

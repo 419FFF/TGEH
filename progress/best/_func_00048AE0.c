@@ -1,4 +1,4 @@
-/* _func_00048AE0: the closest attempt so far, 44.6% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000480E0.cpp */
+/* _func_00048AE0: the closest attempt so far, 81.8% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000480E0.cpp */
 
 unsigned char func_00048AE0(char* a, float* b, float* c)
 {

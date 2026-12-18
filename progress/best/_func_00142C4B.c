@@ -1,3 +1,3 @@
-/* _func_00142C4B: the closest attempt so far, 16.2% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_001427DE.cpp */
+/* _func_00142C4B: the closest attempt so far, 36.9% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_001427DE.cpp */
 
 void _func_00142C4B(void) { _func_00142B63(8); }

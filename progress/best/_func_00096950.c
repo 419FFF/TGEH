@@ -1,4 +1,4 @@
-/* _func_00096950: the closest attempt so far, 85.7% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_00096090.cpp */
+/* _func_00096950: the closest attempt so far, 86.9% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_00096090.cpp */
 
 void func_00096950(int *p, int q){int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...),func_0011CF90(...),func_00131310(...); float func_00131760(...); extern float D_001D27B8,D_001D27EC,D_001D3418,D_001D27F4,D_001D27B0,D_001D515C,D_001D3F50,D_001D2C00,D_001D29D8,D_001D31C8,D_001D605C; unsigned int i; float f;
 *p=func_0011CD40(0x23,10,5,5,1);

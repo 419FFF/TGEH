@@ -1,4 +1,4 @@
-/* _func_00111380: the closest attempt so far, 73.2% match, by codex-gpt-6.2-astra-medium-1; it belongs in src/auto/text_00110E00.cpp */
+/* _func_00111380: the closest attempt so far, 77.7% match, by codex-gpt-6.2-astra-medium-1; it belongs in src/auto/text_00110E00.cpp */
 
 bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
 {

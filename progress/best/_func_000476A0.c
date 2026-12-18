@@ -1,4 +1,4 @@
-/* _func_000476A0: the closest attempt so far, 60.7% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_000471B0.cpp */
+/* _func_000476A0: the closest attempt so far, 74.2% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_000471B0.cpp */
 
 unsigned char func_000476A0(PathWalker_000476A0 *p, int *pos, float *ang)
 {

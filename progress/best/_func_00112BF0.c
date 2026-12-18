@@ -1,4 +1,4 @@
-/* _func_00112BF0: the closest attempt so far, 24.5% match, by autopilot; it belongs in src/auto/text_001127A0.cpp */
+/* _func_00112BF0: the closest attempt so far, 52.2% match, by autopilot; it belongs in src/auto/text_001127A0.cpp */
 
 undefined2 func_00112BF0(float *param_1, float *param_2, float *param_3, float *param_4)
 {

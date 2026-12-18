@@ -1,4 +1,4 @@
-/* _func_00120FA0: the closest attempt so far, 15.5% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00120E20.cpp */
+/* _func_00120FA0: the closest attempt so far, 34.2% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00120E20.cpp */
 
 char *_func_00120FA0(char *s, char *out, float *width) {
     char *p = s;

@@ -1,4 +1,4 @@
-/* _func_0013F763: the closest attempt so far, 45.2% match, by codex-gpt-6-luna-low-2; it belongs in src/auto/text_0013F028.cpp */
+/* _func_0013F763: the closest attempt so far, 56.4% match, by codex-gpt-6-luna-low-2; it belongs in src/auto/text_0013F028.cpp */
 
 int _func_0013F763(int *a, int *b, int c) {
  if (*(int*)((char*)b+8) != _D_002E8F08) { *(int*)((char*)a+4) |= 8; return 1; }

@@ -1,4 +1,4 @@
-/* _func_00145235: the closest attempt so far, 16.3% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00144678.cpp */
+/* _func_00145235: the closest attempt so far, 35.5% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00144678.cpp */
 
 int __cdecl func_00145235(int fh, const char *buf, unsigned int cnt)
 {

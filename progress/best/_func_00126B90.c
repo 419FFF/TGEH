@@ -1,4 +1,4 @@
-/* _func_00126B90: the closest attempt so far, 74.1% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_00126330.cpp */
+/* _func_00126B90: the closest attempt so far, 77.1% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_00126330.cpp */
 
 void func_00126B90(unsigned char *dst,int info,unsigned char *src,int stride)
 {

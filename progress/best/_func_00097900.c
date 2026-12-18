@@ -1,4 +1,4 @@
-/* _func_00097900: the closest attempt so far, 55.3% match, by codex-gpt-6.2-astra-medium-1; it belongs in src/auto/text_00097900.cpp */
+/* _func_00097900: the closest attempt so far, 74.1% match, by codex-gpt-6.3-astra-low-1; it belongs in src/auto/text_00097900.cpp */
 
 void _func_00097900(void) {
   extern int D_00332380, D_00307C74, D_00332458, D_00159EE8, D_00159EF0, D_0033245C, D_00159EF4, D_00332490, D_00159F28, D_00332494, D_00159F2C, D_00332488, D_00159F20, D_003324A0, D_00159F38, D_003324A4, D_00159F3C, D_00332498, D_00159F30, D_00332508, D_00159FA0, D_00332518, D_00159FB0, D_003324C8, D_003324AC, D_00159F44, D_00307C7C, D_003326AC, D_00332468, D_00159F00, D_00332464, D_00159EFC, D_0033246C, D_00159F04, D_00159EE4;
@@ -36,7 +36,7 @@ void _func_00097900(void) {
   void __stdcall func_0014C250(int,int);
   void __stdcall func_0014D880(int,int,void *,int);
   void __stdcall func_0014D320(int);
-  void func_001339F0(int,int);
+  void __fastcall func_001339F0(int,int);
   void func_00133DD0(int,int,int);
   void func_00136510(float,float,float,float);
   extern int D_00307C8C,D_00307C84,D_00313B54,D_00307C90;
@@ -50,14 +50,14 @@ void _func_00097900(void) {
   extern int D_003325C8;
   extern float D_00307C9C,*D_00313B60,D_001D27EC,D_001D288C,D_001D3320;
   __m128 alignment = _mm_setzero_ps();
-  float world[16], view[16], temp[16], transform[16] = {0};
+  float world[16], view[16], temp[16], transform[16];
   if (!_D_00307C78) return;
   _func_001383B0();
   _func_0012F120(world);
   _func_001364D0(world);
-  int target = _func_0014B4A0();
+  volatile int target = _func_0014B4A0();
   int determinant;
-  int saved = _func_0014B4C0();
+  volatile int saved = _func_0014B4C0();
   if (D_00332380 != D_00307C74) {
     int texture = D_00307C74;
     func_0014BB30(0,texture);
@@ -130,6 +130,9 @@ void _func_00097900(void) {
   func_00088F10(57);
   func_00088F10(60);
   func_00088F10(147);
+  transform[1] = transform[2] = transform[3] = transform[4] =
+  transform[6] = transform[7] = transform[8] = transform[9] =
+  transform[11] = transform[12] = transform[13] = transform[14] = 0;
   transform[0] = transform[5] = transform[10] = transform[15] = 1.0f;
   func_0014AED0(0,view);
   func_0010F399(temp,&determinant,view);
@@ -204,7 +207,7 @@ void _func_00097900(void) {
   D_00307C80 = (int)texture;
   int destination = func_0014E340(D_00307C88,0);
   func_0014B1D0(destination,0);
-  int sample = func_0014E340(D_00307C80,0);
+  const int sample = func_0014E340(D_00307C80,0);
   func_0014E230(sample,desc);
   float width = (float)desc[5], height = (float)desc[6];
   float quad[4][6] = {{0,0,1,1,0,16},{256,0,1,1,width,16},
@@ -292,12 +295,12 @@ void _func_00097900(void) {
   func_0014AED0(0,oldWorld);
   func_0014AED0(6,oldModel);
   func_0014AED0(1,oldProjection);
-  float identity[16]={1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1};
-  func_0014ADB0(0,identity);
-  func_0014ADB0(6,identity);
-  func_0014ADB0(1,identity);
-  func_0014ADB0(2,identity);
-  func_0014ADB0(3,identity);
+  
+  func_0014ADB0(0,world);
+  func_0014ADB0(6,world);
+  func_0014ADB0(1,world);
+  func_0014ADB0(2,world);
+  func_0014ADB0(3,world);
   float quad2[4][8]={{0,0,1,1,0,0,0,0},{256,0,1,1,1,0,1,0},{0,256,1,1,0,1,0,1},{256,256,1,1,1,1,1,1}};
   if (D_00332380 != D_00307C8C) {
     int tex = D_00307C8C;
@@ -400,7 +403,7 @@ void _func_00097900(void) {
   }
 
 
-  memcpy(transform,identity,sizeof(transform));
+  memcpy(transform,world,sizeof(transform));
   func_0014AED0(0,view);
   func_0010F399(temp,&determinant,view);
   func_0010F29B(transform,transform,temp);
@@ -416,7 +419,7 @@ void _func_00097900(void) {
     D_00332548 = 0x20000;
   }
   func_001339F0(1,21);
-  memcpy(transform,identity,sizeof(transform));
+  memcpy(transform,world,sizeof(transform));
   func_0014AED0(0,view);
   func_0010F399(temp,&determinant,view);
   func_0010F29B(transform,transform,temp);

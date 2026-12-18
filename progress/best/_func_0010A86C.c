@@ -1,4 +1,4 @@
-/* _func_0010A86C: the closest attempt so far, 64.2% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0010A569.cpp */
+/* _func_0010A86C: the closest attempt so far, 90.9% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0010A569.cpp */
 
 int func_0010A86C(void)
 {

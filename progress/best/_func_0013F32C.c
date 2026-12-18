@@ -1,4 +1,4 @@
-/* _func_0013F32C: the closest attempt so far, 25.2% match, by codex-gpt-6-luna-low-2; it belongs in src/auto/text_0013F028.cpp */
+/* _func_0013F32C: the closest attempt so far, 41.4% match, by codex-gpt-6-luna-low-2; it belongs in src/auto/text_0013F028.cpp */
 
 int func_0013F32C(char *p, int n, int arg, int out) {
     extern int func_00141815(...);

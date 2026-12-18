@@ -1,4 +1,4 @@
-/* _func_000876D0: the closest attempt so far, 77.3% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_00087300.cpp */
+/* _func_000876D0: the closest attempt so far, 81.2% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_00087300.cpp */
 
 void func_000876D0(const float *origin, const float *target)
 {

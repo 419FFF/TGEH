@@ -1,4 +1,4 @@
-/* _func_00121B50: the closest attempt so far, 92.1% match, by autopilot; it belongs in src/auto/text_00120E20.cpp */
+/* _func_00121B50: the closest attempt so far, 99.5% match, by autopilot; it belongs in src/auto/text_00120E20.cpp */
 
 char func_00121B50(undefined2 *param_1, int param_2, undefined4 param_3, float param_4)
 {

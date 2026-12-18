@@ -1,4 +1,4 @@
-/* _func_000CB150: the closest attempt so far, 60.4% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_000CAA90.cpp */
+/* _func_000CB150: the closest attempt so far, 85.4% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_000CAA90.cpp */
 
 char func_000CB150(int a, int b)
 {

@@ -1,4 +1,4 @@
-/* _func_00129CA0: the closest attempt so far, 7.9% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_00129CA0.cpp */
+/* _func_00129CA0: the closest attempt so far, 8.2% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_00129CA0.cpp */
 
 void _func_00129CA0(int a,int b,char c) {
  int i,j,k; int *src=(int*)b; volatile float lo[9],hi[3]; volatile int pad[45]; int n2;

@@ -1,4 +1,4 @@
-/* _func_0003CA30: the closest attempt so far, 89.1% match, by claude-opus-5-5-medium-1; it belongs in src/auto/text_0003BD10.cpp */
+/* _func_0003CA30: the closest attempt so far, 91.6% match, by claude-opus-5-5-medium-1; it belongs in src/auto/text_0003BD10.cpp */
 
 void func_0003CA30(int param_1, int *param_2)
 {

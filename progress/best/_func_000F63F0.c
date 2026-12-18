@@ -1,4 +1,4 @@
-/* _func_000F63F0: the closest attempt so far, 67.4% match, by codex-gpt-6.2-astra-high-1; it belongs in src/auto/text_000F63F0.cpp */
+/* _func_000F63F0: the closest attempt so far, 89.5% match, by codex-gpt-6.2-astra-high-1; it belongs in src/auto/text_000F63F0.cpp */
 
 void _func_000F63F0(void)
 {

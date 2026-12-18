@@ -1,4 +1,4 @@
-/* _func_000E5040: the closest attempt so far, 64.5% match, by claude-opus-medium-1; it belongs in src/auto/text_000E5040.cpp */
+/* _func_000E5040: the closest attempt so far, 91.5% match, by claude-opus-medium-1; it belongs in src/auto/text_000E5040.cpp */
 
 void func_000E5040(int a, int obj)
 {

@@ -1,4 +1,4 @@
-/* _func_001454AF: the closest attempt so far, 89.6% match, by autopilot; it belongs in src/auto/text_00144678.cpp */
+/* _func_001454AF: the closest attempt so far, 95.3% match, by autopilot; it belongs in src/auto/text_00144678.cpp */
 
 byte func_001454AF(uint param_1)
 {

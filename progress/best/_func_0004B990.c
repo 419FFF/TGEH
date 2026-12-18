@@ -1,4 +1,4 @@
-/* _func_0004B990: the closest attempt so far, 18.7% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0004B5E0.cpp */
+/* _func_0004B990: the closest attempt so far, 20.9% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0004B5E0.cpp */
 
 unsigned char __cdecl _func_0004B990(int p, int a)
 {

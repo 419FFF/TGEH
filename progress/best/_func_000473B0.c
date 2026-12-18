@@ -1,4 +1,4 @@
-/* _func_000473B0: the closest attempt so far, 41.7% match, by codex-gpt-6-luna-medium-13; it belongs in src/auto/text_000471B0.cpp */
+/* _func_000473B0: the closest attempt so far, 62.3% match, by codex-gpt-6-luna-medium-13; it belongs in src/auto/text_000471B0.cpp */
 
 void __cdecl _func_000473B0(volatile float *p)
 {

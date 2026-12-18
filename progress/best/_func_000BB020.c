@@ -1,4 +1,4 @@
-/* _func_000BB020: the closest attempt so far, 50.6% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_000BB020.cpp */
+/* _func_000BB020: the closest attempt so far, 54.0% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_000BB020.cpp */
 
 void __fastcall func_000BB020(int index)
 {

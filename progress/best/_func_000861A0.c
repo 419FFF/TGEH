@@ -1,3 +1,3 @@
-/* _func_000861A0: the closest attempt so far, 48.0% match, by codex-gpt-6-luna-medium-9; it belongs in src/auto/text_000856F0.cpp */
+/* _func_000861A0: the closest attempt so far, 61.5% match, by codex-gpt-6-luna-medium-9; it belongs in src/auto/text_000856F0.cpp */
 
 void func_000861A0(void) { extern int D_002FDDBC; extern float D_001D333C; int func_00116A90(...); int ecx=D_002FDDBC; int *esi=(int*)(ecx+0x10c); int eax=*(int*)(ecx+0xf8); int count=*(int*)(eax+0xc); *esi=func_00116A90(count<<3,1,0); ecx=D_002FDDBC; int edx=*(int*)(ecx+0xf8); int edi=*(int*)(edx+0xc); int eax2=0; if(edi>0){ int off=0; do { edx=*(int*)(ecx+0xf8); float *src=(float*)(*(int*)(edx+0x14)+off); float *dst=(float*)*esi; dst[eax2*2]=src[0]*D_001D333C; eax2++; off+=0xc; edx=*(int*)(ecx+0xf8); src=(float*)(*(int*)(edx+0x14)+off-4); dst=(float*)*esi; dst[eax2*2-1]=*src*D_001D333C; } while(eax2<*(int*)(*(int*)(ecx+0xf8)+0xc)); } }

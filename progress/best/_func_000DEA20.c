@@ -1,4 +1,4 @@
-/* _func_000DEA20: the closest attempt so far, 63.9% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000DEA20.cpp */
+/* _func_000DEA20: the closest attempt so far, 92.1% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000DEA20.cpp */
 
 void func_000DEA20(void)
 {

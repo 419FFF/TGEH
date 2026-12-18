@@ -1,4 +1,4 @@
-/* _func_0001A980: the closest attempt so far, 95.3% match, by permuter; it belongs in src/auto/text_0001A000.cpp */
+/* _func_0001A980: the closest attempt so far, 96.2% match, by permuter; it belongs in src/auto/text_0001A000.cpp */
 
 unsigned int* func_0001A980(unsigned int *source){
  int func_00116A90(...),func_0009C7A0(...),func_00065C60(...),func_00065D10(...),func_00065D30(...),func_00065D50(...),func_00065D70(...),func_00065D90(...),func_00065CC0(...),func_000688D0(...),func_0011BF40(...),func_0011BDD0(...),func_00065E10(...),func_00065DB0(...),func_00065EC0(...),func_00012D60(...);

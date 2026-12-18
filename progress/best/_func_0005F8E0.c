@@ -1,4 +1,4 @@
-/* _func_0005F8E0: the closest attempt so far, 45.2% match, by codex-gpt-6-sol-medium-1; it belongs in src/auto/text_0005EB20.cpp */
+/* _func_0005F8E0: the closest attempt so far, 54.7% match, by codex-gpt-6-sol-medium-1; it belongs in src/auto/text_0005EB20.cpp */
 
 unsigned char __cdecl _func_0005F8E0(int p,int q,float *out,int axis)
 {

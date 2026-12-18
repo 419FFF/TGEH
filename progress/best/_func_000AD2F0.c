@@ -1,4 +1,4 @@
-/* _func_000AD2F0: the closest attempt so far, 85.2% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_000AD0E0.cpp */
+/* _func_000AD2F0: the closest attempt so far, 87.5% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_000AD0E0.cpp */
 
 void func_000AD2F0(const char *title, const char *leftArg, const char *middleArg, const char *right)
 {

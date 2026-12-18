@@ -1,4 +1,4 @@
-/* _func_00047C90: the closest attempt so far, 79.2% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000471B0.cpp */
+/* _func_00047C90: the closest attempt so far, 83.4% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000471B0.cpp */
 
 float __cdecl _func_00047C90(int a, float f, int *out)
 {

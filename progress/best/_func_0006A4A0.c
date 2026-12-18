@@ -1,4 +1,4 @@
-/* _func_0006A4A0: the closest attempt so far, 7.8% match, by codex-gpt-6-luna-medium-7; it belongs in src/auto/text_0006A4A0.cpp */
+/* _func_0006A4A0: the closest attempt so far, 12.7% match, by codex-gpt-6-luna-medium-7; it belongs in src/auto/text_0006A4A0.cpp */
 
 unsigned int func_0006A4A0(unsigned int param_1,int param_2,float *param_3,int param_4,float *param_5,int param_6,float param_7,void (*param_8)(void *))
 {

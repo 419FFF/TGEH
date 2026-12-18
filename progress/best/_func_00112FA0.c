@@ -1,4 +1,4 @@
-/* _func_00112FA0: the closest attempt so far, 90.8% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_001127A0.cpp */
+/* _func_00112FA0: the closest attempt so far, 97.5% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_001127A0.cpp */
 
 void _func_00112FA0(unsigned int *p, float x)
 {

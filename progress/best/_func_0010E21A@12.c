@@ -1,4 +1,4 @@
-/* _func_0010E21A@12: the closest attempt so far, 6.6% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0010D67B.cpp */
+/* _func_0010E21A@12: the closest attempt so far, 9.1% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0010D67B.cpp */
 
 unsigned char __stdcall func_0010E21A(int heap, unsigned int flags, int mem)
 {

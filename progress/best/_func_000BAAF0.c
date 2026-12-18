@@ -1,3 +1,3 @@
-/* _func_000BAAF0: the closest attempt so far, 61.3% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_000BA200.cpp */
+/* _func_000BAAF0: the closest attempt so far, 86.6% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_000BA200.cpp */
 
 void func_000BAAF0(int p,unsigned char flag){extern float D_001D27B8,D_001D37AC; extern unsigned char D_00314500; extern float D_003143B0,D_003143B8; extern int D_00314B54,D_00314414,D_001D91D4; int func_001031C0(...); int func_00103990(...); if(*(float*)((char*)&D_00314500+p*0x1f0)==D_001D27B8){*(float*)((char*)&D_003143B0+p*0x1f0)*=D_001D37AC; *(u32*)((char*)&D_00314500+p*0x1f0)=0x3f800000; *(float*)((char*)&D_003143B8+p*0x1f0)*=D_001D37AC; if(flag)func_00103990(func_001031C0(*(int*)((char*)&D_00314414+D_00314B54*0x1f0),&D_001D91D4),0);}}

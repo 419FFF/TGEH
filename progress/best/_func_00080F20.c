@@ -1,4 +1,4 @@
-/* _func_00080F20: the closest attempt so far, 87.7% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_00080F20.cpp */
+/* _func_00080F20: the closest attempt so far, 89.9% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_00080F20.cpp */
 
 void func_00080F20(int p,int object,int frame)
 {

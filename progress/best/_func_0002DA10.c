@@ -1,4 +1,4 @@
-/* _func_0002DA10: the closest attempt so far, 10.2% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_0002CF30.cpp */
+/* _func_0002DA10: the closest attempt so far, 27.0% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_0002CF30.cpp */
 
 void func_0002DA10(int a, char *s)
 {

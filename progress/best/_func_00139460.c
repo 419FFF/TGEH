@@ -1,4 +1,4 @@
-/* _func_00139460: the closest attempt so far, 44.3% match, by claude-opus-5-5-medium-2; it belongs in src/auto/text_00138E80.cpp */
+/* _func_00139460: the closest attempt so far, 95.2% match, by claude-opus-5-5-medium-2; it belongs in src/auto/text_00138E80.cpp */
 
 void func_00139460(int p, float v)
 {

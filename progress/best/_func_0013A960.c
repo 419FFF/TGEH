@@ -1,4 +1,4 @@
-/* _func_0013A960: the closest attempt so far, 84.6% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_00139D80.cpp */
+/* _func_0013A960: the closest attempt so far, 89.8% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_00139D80.cpp */
 
 void _func_0013A960(S960 *p)
 {

@@ -1,3 +1,3 @@
-/* _func_00143780: the closest attempt so far, 29.7% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_00143780.cpp */
+/* _func_00143780: the closest attempt so far, 42.1% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_00143780.cpp */
 
 void func_00143780(int a, unsigned int n) { extern int _D_0037C090,_D_0037BCBC; extern char _D_001E2280; extern void _func_0013EEE4(...),_func_001439FB(...),_func_001436BF(...),_func_00143691(...),_func_00143827(void),_func_001461CF(...); extern int _func_0010C459(...); extern void __stdcall _func_0010E40E(int,int,int,int); _func_0013EEE4(16,&_D_001E2280); if(!a){_func_001439FB(n);return;} if(!n){_func_001436BF(a);return;} if(_D_0037C090!=3)return; if(n>0xffffffe0)return; _func_00143691(4);_func_00143827(); if(!n)n=1; n=(n+15)&0xfffffff0; int x=_func_0010C459(0,a,n); _func_0010E40E(x,0,0,0); if(!x&&_D_0037BCBC)_func_001461CF(n); }

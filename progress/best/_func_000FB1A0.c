@@ -1,4 +1,4 @@
-/* _func_000FB1A0: the closest attempt so far, 12.1% match, by autopilot; it belongs in src/auto/text_000FA6A0.cpp */
+/* _func_000FB1A0: the closest attempt so far, 21.9% match, by autopilot; it belongs in src/auto/text_000FA6A0.cpp */
 
 void func_000FB1A0(undefined4 param_1, int param_2)
 {

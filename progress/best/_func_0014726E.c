@@ -1,4 +1,4 @@
-/* _func_0014726E: the closest attempt so far, 57.1% match, by autopilot; it belongs in src/auto/text_001464F0.cpp */
+/* _func_0014726E: the closest attempt so far, 84.5% match, by autopilot; it belongs in src/auto/text_001464F0.cpp */
 
 uint C_0014726E::func_0014726E(void)
 {

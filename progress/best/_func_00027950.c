@@ -1,4 +1,4 @@
-/* _func_00027950: the closest attempt so far, 66.1% match, by codex-gpt-6-luna-medium-6; it belongs in src/auto/text_00027950.cpp */
+/* _func_00027950: the closest attempt so far, 73.4% match, by codex-gpt-6-luna-medium-6; it belongs in src/auto/text_00027950.cpp */
 
 void func_00027950(int param_1,int param_2) { int func_001100A0(...); extern int D_00313B60; float *local[7]; float *m; float *a=(float*)param_1; float *b=(float*)param_2; longdouble v0,v1,v2; func_001100A0(D_00313B60,local); m=local[0];
 v0=(longdouble)m[6]*a[0x12c/4]+(longdouble)m[2]*a[0x128/4]+(longdouble)m[10]*a[0x130/4]+m[14];

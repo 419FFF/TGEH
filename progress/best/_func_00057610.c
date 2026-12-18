@@ -1,4 +1,4 @@
-/* _func_00057610: the closest attempt so far, 66.2% match, by autopilot; it belongs in src/auto/text_00056D50.cpp */
+/* _func_00057610: the closest attempt so far, 98.5% match, by autopilot; it belongs in src/auto/text_00056D50.cpp */
 
 longdouble func_00057610(int param_1, int param_2)
 {

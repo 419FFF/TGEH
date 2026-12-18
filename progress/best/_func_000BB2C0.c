@@ -1,4 +1,4 @@
-/* _func_000BB2C0: the closest attempt so far, 61.5% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_000BB020.cpp */
+/* _func_000BB2C0: the closest attempt so far, 66.1% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_000BB020.cpp */
 
 void func_000BB2C0(int param_1){int func_000A2310(...);int func_0009C7A0(...);int func_000A22B0(...);int func_000A23B0(...);int func_001313C0(...);int func_000BB220(...);extern int D_00314414,D_00314370,D_00314394,D_00314544;extern float D_001D27FC,D_001D290C,D_001D314C,D_001D27F8,D_001D2A1C,D_001E461C,D_001D6784;extern int D_001D2968,D_001D2ACC;int off=param_1*0x1f0;int *p;volatile float f;float g;f=(float)func_000A2310(*(int *)((char *)&D_00314414+off)+100);
 if(*(float *)((char *)&D_00314370+off)<D_001D27FC){p=(int *)func_0009C7A0(*(int *)((char *)&D_00314414+off),&D_001D2968,0);g=(float)p[0];if(p[0]<0)g+=D_001D290C;if(g<=f){g=(float)p[1];if(p[1]<0)g+=D_001D290C;if(f<=g)return;}func_000A22B0(*(int *)((char *)&D_00314414+off)+100,2,p[0],p[1],p[2],0x3e4ccccd);return;}

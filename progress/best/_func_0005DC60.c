@@ -1,4 +1,4 @@
-/* _func_0005DC60: the closest attempt so far, 76.2% match, by codex-gpt-6-luna-medium-3; it belongs in src/auto/text_0005CFA0.cpp */
+/* _func_0005DC60: the closest attempt so far, 96.8% match, by codex-gpt-6-luna-medium-3; it belongs in src/auto/text_0005CFA0.cpp */
 
 void func_0005DC60(void) {
  extern float D_002EEEDC,D_001D27B0,D_001D27FC,D_001D2BB4; extern int D_002EEF0C,D_002EEF08,D_002EEF10,D_002EEF14,D_002EEE94;

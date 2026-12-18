@@ -1,4 +1,4 @@
-/* _func_001402EA: the closest attempt so far, 45.8% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_00140018.cpp */
+/* _func_001402EA: the closest attempt so far, 89.6% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_00140018.cpp */
 
 void _func_001402EA(int input,int *out,unsigned int arg) {
  extern void _func_00144D4A(void *,unsigned int);

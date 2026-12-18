@@ -1,4 +1,4 @@
-/* _func_00144A26: the closest attempt so far, 10.3% match, by api-qwen3.5-4b-xhigh-2; it belongs in src/auto/text_00144678.cpp */
+/* _func_00144A26: the closest attempt so far, 37.0% match, by api-qwen3.5-4b-xhigh-2; it belongs in src/auto/text_00144678.cpp */
 
 int _func_00144A26(unsigned int *bits, int index)
 {

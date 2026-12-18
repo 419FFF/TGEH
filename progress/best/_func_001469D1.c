@@ -1,4 +1,4 @@
-/* _func_001469D1: the closest attempt so far, 16.8% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_001464F0.cpp */
+/* _func_001469D1: the closest attempt so far, 24.4% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_001464F0.cpp */
 
 void _func_001469D1(unsigned int n) {
     extern int _D_001E2720;

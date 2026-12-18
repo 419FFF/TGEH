@@ -1,4 +1,4 @@
-/* _func_0013FEB9@16: the closest attempt so far, 5.2% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_0013FEB9.cpp */
+/* _func_0013FEB9@16: the closest attempt so far, 5.9% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_0013FEB9.cpp */
 
 void __stdcall func_0013FEB9(int *a, int step, int count, int (*callback)(int))
 {

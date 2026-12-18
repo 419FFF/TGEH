@@ -1,4 +1,4 @@
-/* _func_000C4AC0: the closest attempt so far, 84.7% match, by claude-opus-medium-2; it belongs in src/auto/text_000C4AC0.cpp */
+/* _func_000C4AC0: the closest attempt so far, 86.4% match, by claude-opus-medium-2; it belongs in src/auto/text_000C4AC0.cpp */
 
 void func_000C4AC0(void)
 {

@@ -1,4 +1,4 @@
-/* _func_00143109: the closest attempt so far, 41.9% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_001427DE.cpp */
+/* _func_00143109: the closest attempt so far, 51.1% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_001427DE.cpp */
 
 bool _func_00143109(unsigned int p1, double *p2, unsigned int p3)
 {

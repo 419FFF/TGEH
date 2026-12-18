@@ -1,4 +1,4 @@
-/* _func_00146A8B: the closest attempt so far, 34.5% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_001464F0.cpp */
+/* _func_00146A8B: the closest attempt so far, 65.2% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_001464F0.cpp */
 
 void func_00146A8B(unsigned short *px, const unsigned short *py)
 {

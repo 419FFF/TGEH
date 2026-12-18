@@ -1,4 +1,4 @@
-/* _func_001127A0: the closest attempt so far, 77.1% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_001127A0.cpp */
+/* _func_001127A0: the closest attempt so far, 86.1% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_001127A0.cpp */
 
 bool func_001127A0(float* inverse, float* extents, float* pose)
 {

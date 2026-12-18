@@ -1,4 +1,4 @@
-/* _func_000DA320: the closest attempt so far, 0.0% match, by autopilot; it belongs in src/auto/text_000D9430.cpp */
+/* _func_000DA320: the closest attempt so far, 47.8% match, by autopilot; it belongs in src/auto/text_000D9430.cpp */
 
 longdouble func_000DA320(float param_1, float param_2)
 {

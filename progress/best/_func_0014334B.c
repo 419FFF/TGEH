@@ -1,4 +1,4 @@
-/* _func_0014334B: the closest attempt so far, 38.1% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_001427DE.cpp */
+/* _func_0014334B: the closest attempt so far, 60.7% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_001427DE.cpp */
 
 double _func_0014334B(void *p0, int key, unsigned int a2, unsigned int a3,
                       unsigned int a4, unsigned int a5, double result, unsigned int a8) {

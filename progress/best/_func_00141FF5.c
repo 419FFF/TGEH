@@ -1,4 +1,4 @@
-/* _func_00141FF5: the closest attempt so far, 42.1% match, by codex-gpt-6-luna-low-2; it belongs in src/auto/text_00141815.cpp */
+/* _func_00141FF5: the closest attempt so far, 63.0% match, by codex-gpt-6-luna-low-2; it belongs in src/auto/text_00141815.cpp */
 
 int _func_00141FF5(void *a, void *b, unsigned int *c) {
   unsigned char *x=(unsigned char *)*(void **)((char *)a+4);

@@ -1,4 +1,4 @@
-/* _func_000FB490: the closest attempt so far, 5.6% match, by codex-gpt-6-luna-medium-10; it belongs in src/auto/text_000FA6A0.cpp */
+/* _func_000FB490: the closest attempt so far, 22.1% match, by codex-gpt-6-luna-medium-10; it belongs in src/auto/text_000FA6A0.cpp */
 
 unsigned char _func_000FB490(int a, int *p)
 {

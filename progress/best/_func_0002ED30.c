@@ -1,4 +1,4 @@
-/* _func_0002ED30: the closest attempt so far, 71.2% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0002ED30.cpp */
+/* _func_0002ED30: the closest attempt so far, 97.9% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0002ED30.cpp */
 
 void _func_0002ED30(int o, int *arr, int a2, int a3, int a4, int a5){
  int func_001100A0(...); int func_0012F7A0(...); char func_00011D20(...); char func_0002EC40(...);

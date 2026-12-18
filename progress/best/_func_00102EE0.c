@@ -1,4 +1,4 @@
-/* _func_00102EE0: the closest attempt so far, 64.6% match, by codex-gpt-6-luna-medium-6; it belongs in src/auto/text_00102870.cpp */
+/* _func_00102EE0: the closest attempt so far, 70.7% match, by codex-gpt-6-luna-medium-6; it belongs in src/auto/text_00102870.cpp */
 
 void _func_00102EE0(void *p) {
 char __cdecl _func_00102810(void*);

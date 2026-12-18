@@ -1,4 +1,4 @@
-/* _func_0013A1B0: the closest attempt so far, 75.8% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00139D80.cpp */
+/* _func_0013A1B0: the closest attempt so far, 76.4% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00139D80.cpp */
 
 void func_0013A1B0(SndObj *obj, int mode)
 {

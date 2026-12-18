@@ -1,4 +1,4 @@
-/* _func_00113000: the closest attempt so far, 69.9% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_001127A0.cpp */
+/* _func_00113000: the closest attempt so far, 90.8% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_001127A0.cpp */
 
 unsigned char _func_00113000(float *mat, float *p2, int obj)
 {

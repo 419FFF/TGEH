@@ -1,4 +1,4 @@
-/* _func_000D4130: the closest attempt so far, 75.6% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_000D3A60.cpp */
+/* _func_000D4130: the closest attempt so far, 77.4% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_000D3A60.cpp */
 
 void func_000D4130(int index) {
  extern char D_0031B090[];extern int D_0031ACB0;extern int D_001D7BD4,D_001D7CDC;

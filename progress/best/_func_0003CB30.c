@@ -1,4 +1,4 @@
-/* _func_0003CB30: the closest attempt so far, 89.3% match, by opencode-grok-4.7-1; it belongs in src/auto/text_0003BD10.cpp */
+/* _func_0003CB30: the closest attempt so far, 91.0% match, by opencode-grok-4.7-1; it belongs in src/auto/text_0003BD10.cpp */
 
 void func_0003CB30(int param_1, int *param_2)
 {

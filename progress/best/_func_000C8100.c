@@ -1,4 +1,4 @@
-/* _func_000C8100: the closest attempt so far, 58.0% match, by claude-opus-medium-2; it belongs in src/auto/text_000C7D70.cpp */
+/* _func_000C8100: the closest attempt so far, 95.4% match, by claude-opus-medium-2; it belongs in src/auto/text_000C7D70.cpp */
 
 float func_000C8100(float x)
 {

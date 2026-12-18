@@ -1,3 +1,3 @@
-/* _func_0010B84E@8: the closest attempt so far, 38.1% match, by codex-gpt-6-luna-medium-13; it belongs in src/auto/text_0010B32A.cpp */
+/* _func_0010B84E@8: the closest attempt so far, 67.1% match, by codex-gpt-6-luna-medium-13; it belongs in src/auto/text_0010B32A.cpp */
 
 int __stdcall func_0010B84E(void *handle,int priority) { extern void *__imp__PsThreadObjectType; extern void *__imp__ObReferenceObjectByHandle; extern void *__imp__KeSetBasePriorityThread; extern void *__imp__ObfDereferenceObject; int func_0010AAD1(...); int r=((int (__stdcall *)(void *,void *,void *))__imp__ObReferenceObjectByHandle)(handle,__imp__PsThreadObjectType,&handle); if(r<0){func_0010AAD1(r);return 0;} if(priority==15)priority=16; else if(priority==-15)priority=-16; ((void (__stdcall *)(void *,int))__imp__KeSetBasePriorityThread)(handle,priority); ((void (__stdcall *)(void *))__imp__ObfDereferenceObject)(handle); return 1; }

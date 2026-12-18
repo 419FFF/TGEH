@@ -1,4 +1,4 @@
-/* _func_0004DB80: the closest attempt so far, 69.3% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0004DB80.cpp */
+/* _func_0004DB80: the closest attempt so far, 87.6% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0004DB80.cpp */
 
 float __cdecl _func_0004DB80(int a, int b)
 {

@@ -1,4 +1,4 @@
-/* _func_0001D160: the closest attempt so far, 74.1% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0001CC10.cpp */
+/* _func_0001D160: the closest attempt so far, 76.8% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0001CC10.cpp */
 
 Obj1D160 *func_0001D160(Obj1D160 *param_1)
 {

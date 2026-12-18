@@ -1,4 +1,4 @@
-/* _func_0013FD91: the closest attempt so far, 59.3% match, by codex-gpt-6-luna-low-2; it belongs in src/auto/text_0013F028.cpp */
+/* _func_0013FD91: the closest attempt so far, 63.4% match, by codex-gpt-6-luna-low-2; it belongs in src/auto/text_0013F028.cpp */
 
 void __fastcall func_0013FD91(char *self,int edx,unsigned int value,unsigned int base,int negative) {
  if(base==0)return;

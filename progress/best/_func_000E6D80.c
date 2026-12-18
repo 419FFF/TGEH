@@ -1,4 +1,4 @@
-/* _func_000E6D80: the closest attempt so far, 72.1% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000E61A0.cpp */
+/* _func_000E6D80: the closest attempt so far, 79.0% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000E61A0.cpp */
 
 float func_000E6D80(float param_1)
 {

@@ -1,4 +1,4 @@
-/* _func_00146CAD: the closest attempt so far, 30.5% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_001464F0.cpp */
+/* _func_00146CAD: the closest attempt so far, 99.8% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_001464F0.cpp */
 
 void _func_00146CAD(unsigned short *out, int value, int mode) {
     extern unsigned char D_002E96F8;

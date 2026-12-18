@@ -1,4 +1,4 @@
-/* _func_00047260: the closest attempt so far, 64.5% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_000471B0.cpp */
+/* _func_00047260: the closest attempt so far, 76.3% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_000471B0.cpp */
 
 bool _func_00047260(int self, int world, int *pos, int out)
 {

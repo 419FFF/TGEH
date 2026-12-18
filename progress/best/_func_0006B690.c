@@ -1,4 +1,4 @@
-/* _func_0006B690: the closest attempt so far, 3.0% match, by codex-gpt-6-luna-medium-5; it belongs in src/auto/text_0006B690.cpp */
+/* _func_0006B690: the closest attempt so far, 3.7% match, by codex-gpt-6-luna-medium-5; it belongs in src/auto/text_0006B690.cpp */
 
 void _func_0006B690(void *a, void *b, void *c, void *d, void *e, void *f, void *g) {
     volatile unsigned char frame[0x1FC4];

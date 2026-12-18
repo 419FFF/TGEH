@@ -1,4 +1,4 @@
-/* _func_000B7950: the closest attempt so far, 79.9% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_000B75C0.cpp */
+/* _func_000B7950: the closest attempt so far, 85.6% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_000B75C0.cpp */
 
 unsigned char func_000B7950(char *param)
 {

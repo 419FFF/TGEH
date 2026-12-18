@@ -1,4 +1,4 @@
-/* _func_001064C0: the closest attempt so far, 37.9% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_00106340.cpp */
+/* _func_001064C0: the closest attempt so far, 66.6% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_00106340.cpp */
 
 void func_001064C0(int self,int object,unsigned char clear,unsigned char set,unsigned char mapClear,unsigned char mapSet,float scale,int transform)
 {

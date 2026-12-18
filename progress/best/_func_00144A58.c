@@ -1,4 +1,4 @@
-/* _func_00144A58: the closest attempt so far, 39.8% match, by codex-gpt-6-luna-medium-3; it belongs in src/auto/text_00144678.cpp */
+/* _func_00144A58: the closest attempt so far, 81.4% match, by codex-gpt-6-luna-medium-3; it belongs in src/auto/text_00144678.cpp */
 
 int _func_00144A58(unsigned int *bits, int index) {
     int word = index / 32;

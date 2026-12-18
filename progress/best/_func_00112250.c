@@ -1,4 +1,4 @@
-/* _func_00112250: the closest attempt so far, 46.1% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_001118C0.cpp */
+/* _func_00112250: the closest attempt so far, 74.9% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_001118C0.cpp */
 
 bool _func_00112250(float *p, int src, float *b)
 {

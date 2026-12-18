@@ -1,3 +1,3 @@
-/* _func_0013EA50: the closest attempt so far, 22.5% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_0013EA50.cpp */
+/* _func_0013EA50: the closest attempt so far, 32.8% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_0013EA50.cpp */
 
 char *_func_0013EA50(char *p, char ch) { unsigned int word, mask, t, s; char *q; while (((unsigned)p & 3)!=0) { if(*p==ch)return p; if(!*p)return 0; ++p; } mask=(unsigned char)ch; mask|=mask<<8; mask|=mask<<16; for(;;) { word=*(unsigned int *)p; t=word^mask; s=word^0xffffffff; if ((((t+0x7efefeff)^t^0xffffffff)&0x81010100)!=0) { if((char)word==ch)return p; if(!(char)word)return 0; if((char)(word>>8)==ch)return p+1; if(!(char)(word>>8))return 0; if((char)(word>>16)==ch)return p+2; if(!(char)(word>>16))return 0; if((char)(word>>24)==ch)return p+3; if(!(char)(word>>24))return 0; } else { t=word+0x7efefeff; if(((s^t)&0x81010100)&&((s^t)&0x1010100))return 0; } p+=4; } }

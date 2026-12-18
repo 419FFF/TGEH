@@ -1,4 +1,4 @@
-/* _func_00113F50: the closest attempt so far, 29.5% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_00113780.cpp */
+/* _func_00113F50: the closest attempt so far, 33.8% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_00113780.cpp */
 
 void _func_00113F50(unsigned int *p1, unsigned int p2, unsigned int p3, int *p4, char *p5, unsigned int p6, char *p7, unsigned int p8, char *p9, unsigned int p10, unsigned int p11, unsigned int p12, unsigned int p13, unsigned int p14, unsigned int p15)
 {

@@ -1,4 +1,4 @@
-/* _func_0010EF78@12: the closest attempt so far, 55.4% match, by codex-gpt-6-luna-medium-9; it belongs in src/auto/text_0010E40E.cpp */
+/* _func_0010EF78@12: the closest attempt so far, 76.3% match, by codex-gpt-6-luna-medium-9; it belongs in src/auto/text_0010E40E.cpp */
 
 int __stdcall func_0010EF78(int *p, int a, int b)
 {

@@ -1,4 +1,4 @@
-/* _func_000D4FB0: the closest attempt so far, 77.5% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_000D4920.cpp */
+/* _func_000D4FB0: the closest attempt so far, 86.5% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_000D4920.cpp */
 
 unsigned char func_000D4FB0(int param_1, int param_2, float param_3, float param_4, int param_5, int param_6) {
     extern float D_001D27B8;

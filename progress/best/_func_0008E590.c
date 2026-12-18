@@ -1,4 +1,4 @@
-/* _func_0008E590: the closest attempt so far, 51.1% match, by codex-gpt-6-sol-medium-1; it belongs in src/auto/text_0008D870.cpp */
+/* _func_0008E590: the closest attempt so far, 75.4% match, by codex-gpt-6-sol-medium-1; it belongs in src/auto/text_0008D870.cpp */
 
 void _func_0008E590(float *param_1,float *param_2,float *param_3,char param_4)
 {

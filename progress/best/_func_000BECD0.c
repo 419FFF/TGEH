@@ -1,4 +1,4 @@
-/* _func_000BECD0: the closest attempt so far, 85.2% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000BE260.cpp */
+/* _func_000BECD0: the closest attempt so far, 93.0% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000BE260.cpp */
 
 void __cdecl _func_000BECD0(void)
 {

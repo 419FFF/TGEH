@@ -1,4 +1,4 @@
-/* _func_0010B733: the closest attempt so far, 44.2% match, by codex-gpt-6-luna-medium-3; it belongs in src/auto/text_0010B32A.cpp */
+/* _func_0010B733: the closest attempt so far, 63.3% match, by codex-gpt-6-luna-medium-3; it belongs in src/auto/text_0010B32A.cpp */
 
 void func_0010B733(void) {
  unsigned int v=*(unsigned short *)((char *)__imp__XboxKrnlVersion+4);

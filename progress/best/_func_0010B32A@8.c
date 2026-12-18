@@ -1,4 +1,4 @@
-/* _func_0010B32A@8: the closest attempt so far, 18.1% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0010B32A.cpp */
+/* _func_0010B32A@8: the closest attempt so far, 20.8% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0010B32A.cpp */
 
 int __stdcall func_0010B32A(void *name, unsigned size)
 {

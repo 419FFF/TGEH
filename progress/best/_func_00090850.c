@@ -1,3 +1,3 @@
-/* _func_00090850: the closest attempt so far, 76.4% match, by codex-gpt-6-luna-medium-9; it belongs in src/auto/text_000905C0.cpp */
+/* _func_00090850: the closest attempt so far, 79.3% match, by codex-gpt-6-luna-medium-9; it belongs in src/auto/text_000905C0.cpp */
 
 void func_00090850(int param_1,float *param_2) { float func_00131760(void); extern float D_001D27EC,D_001D2C00,D_001D2B64; int func_0011CFC0(...); int root=*(int*)(*(int*)(param_1+0x50)+0x2c); float x=param_2[0],y=param_2[2]; int i=0; do {float v=func_00131760();*(float*)(*(int*)(root+0xc)+i)=((v-D_001D27EC)*D_001D2C00+x)*D_001D2B64;v=func_00131760();*(float*)(*(int*)(root+0xc)+i+4)=v+v;v=func_00131760();i+=0xc;*(float*)(*(int*)(root+0xc)+i-4)=((v-D_001D27EC)*D_001D2C00+y)*D_001D2B64;}while(i<0x3c);func_0011CFC0(param_1+0x54,0x42700000); }

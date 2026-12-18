@@ -1,4 +1,4 @@
-/* _func_00056C00: the closest attempt so far, 96.9% match, by permuter; it belongs in src/auto/text_00055E00.cpp */
+/* _func_00056C00: the closest attempt so far, 97.7% match, by permuter; it belongs in src/auto/text_00055E00.cpp */
 
 char func_00056C00(char *a, char *b)
 {

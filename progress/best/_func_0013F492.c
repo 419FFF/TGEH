@@ -1,4 +1,4 @@
-/* _func_0013F492: the closest attempt so far, 48.1% match, by codex-gpt-6-luna-low-2; it belongs in src/auto/text_0013F028.cpp */
+/* _func_0013F492: the closest attempt so far, 54.0% match, by codex-gpt-6-luna-low-2; it belongs in src/auto/text_0013F028.cpp */
 
 short *func_0013F492(short *dst,short *src,int n) {
  short *out=dst; int left=n;

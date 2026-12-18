@@ -1,4 +1,4 @@
-/* _func_00142D56: the closest attempt so far, 39.5% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_001427DE.cpp */
+/* _func_00142D56: the closest attempt so far, 75.2% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_001427DE.cpp */
 
 int _func_00142D56(unsigned int lo, unsigned int hi) {
  if (hi == 0x7ff00000 && lo == 0) return 1;

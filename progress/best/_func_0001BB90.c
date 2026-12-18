@@ -1,4 +1,4 @@
-/* _func_0001BB90: the closest attempt so far, 83.6% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_0001BB90.cpp */
+/* _func_0001BB90: the closest attempt so far, 89.9% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_0001BB90.cpp */
 
 void func_0001BB90(int p) {
 unsigned char func_0001BB10(int,int,int,int,int);

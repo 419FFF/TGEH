@@ -1,3 +1,3 @@
-/* _func_000D9230: the closest attempt so far, 86.2% match, by codex-gpt-6-luna-medium-4; it belongs in src/auto/text_000D8500.cpp */
+/* _func_000D9230: the closest attempt so far, 92.1% match, by codex-gpt-6-luna-medium-4; it belongs in src/auto/text_000D8500.cpp */
 
 void func_000D9230(void){extern int D_0031E508;extern float D_00307DB4,D_001DADE4;int func_000D8960(...);int func_000D85F0(...);char*base=(char*)D_0031E508;int i;for(i=0;i<0x96;i++){*(char*)(base+0xdcf4+i*20)=0;*(int*)(base+0xdcf0+i*20)=0;}for(i=0;i<0x32;i++){*(char*)(base+0xe964+i*28)=0;*(int*)(base+0xe95c+i*28)=0;*(int*)(base+0xe960+i*28)=3;*(int*)(base+0xe96c+i*28)=0;}func_000D8960();*(float*)(base+0xda8c)=D_00307DB4+D_001DADE4;*(char*)(base+0xd804)=*(char*)(base+0xd808);*(char*)(base+0xd805)=*(char*)(base+0xd809);*(char*)(base+0xd806)=*(char*)(base+0xd80a);*(char*)(base+0xd807)=*(char*)(base+0xd80b);*(int*)(base+0xda94)=0;*(char*)(base+0xda98)=1;func_000D85F0(base+0xd804,1);}

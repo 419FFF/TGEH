@@ -1,4 +1,4 @@
-/* _func_00142198: the closest attempt so far, 69.8% match, by autopilot; it belongs in src/auto/text_00141815.cpp */
+/* _func_00142198: the closest attempt so far, 74.8% match, by autopilot; it belongs in src/auto/text_00141815.cpp */
 
 int func_00142198(int param_1, undefined4 param_2, int *param_3)
 {

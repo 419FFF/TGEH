@@ -1,4 +1,4 @@
-/* _func_0008DD60: the closest attempt so far, 30.6% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_0008D870.cpp */
+/* _func_0008DD60: the closest attempt so far, 48.2% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_0008D870.cpp */
 
 char _func_0008DD60(int o, int q, float r)
 {

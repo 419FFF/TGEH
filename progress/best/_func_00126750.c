@@ -1,4 +1,4 @@
-/* _func_00126750: the closest attempt so far, 61.0% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_00126330.cpp */
+/* _func_00126750: the closest attempt so far, 62.6% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_00126330.cpp */
 
 int func_00126750(unsigned char r, unsigned char g, unsigned char b, unsigned char *h, unsigned char *s, unsigned char *l)
 {

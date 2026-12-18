@@ -1,4 +1,4 @@
-/* _func_0009BDB0: the closest attempt so far, 50.7% match, by codex-gpt-6-sol-medium-1; it belongs in src/auto/text_0009B5C0.cpp */
+/* _func_0009BDB0: the closest attempt so far, 87.1% match, by codex-gpt-6-sol-medium-1; it belongs in src/auto/text_0009B5C0.cpp */
 
 void func_0009BDB0(int param_1, volatile float *param_2, volatile float *param_3, undefined4 param_4)
 {

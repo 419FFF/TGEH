@@ -1,4 +1,4 @@
-/* _func_001219C0: the closest attempt so far, 70.9% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_00120E20.cpp */
+/* _func_001219C0: the closest attempt so far, 89.5% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_00120E20.cpp */
 
 float _func_001219C0(int a0) {
  extern void _func_0013EE4D(void *,int,void *);

@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" role="img" aria-labelledby="title desc">
-<title id="title">2,021 / 4,290 functions matched (47.1%)</title>
+<title id="title">2,025 / 4,290 functions matched (47.2%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="560" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">xbox</text>
-<text x="20" y="59" font-size="16">2,021 / 4,290 functions matched (47.1%)</text>
+<text x="20" y="59" font-size="16">2,025 / 4,290 functions matched (47.2%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="376.876" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="377.622" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 2,021</text>
+<text x="36" y="118" font-size="13">Matched: 2,025</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 2,188</text>
+<text x="236" y="118" font-size="13">Attempt: 2,184</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 81</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -1497,9 +1497,8 @@
 <rect x="300.000" y="210" width="4.000" height="8" fill="#238636"/>
 <rect x="304.000" y="210" width="4.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>Functions 859–860: {&#x27;attempt&#x27;: 1, &#x27;matched&#x27;: 1}</title>
-<rect x="310.000" y="210" width="4.000" height="8" fill="#238636"/>
-<rect x="314.000" y="210" width="4.000" height="8" fill="#bf8700"/>
+<g><title>Functions 859–860: {&#x27;matched&#x27;: 2}</title>
+<rect x="310.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>Functions 861–862: {&#x27;matched&#x27;: 2}</title>
 <rect x="320.000" y="210" width="8.000" height="8" fill="#238636"/>
@@ -3364,8 +3363,9 @@
 <rect x="170.000" y="280" width="4.000" height="8" fill="#238636"/>
 <rect x="174.000" y="280" width="4.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>Functions 1,953–1,954: {&#x27;attempt&#x27;: 2}</title>
-<rect x="180.000" y="280" width="8.000" height="8" fill="#bf8700"/>
+<g><title>Functions 1,953–1,954: {&#x27;attempt&#x27;: 1, &#x27;matched&#x27;: 1}</title>
+<rect x="180.000" y="280" width="4.000" height="8" fill="#238636"/>
+<rect x="184.000" y="280" width="4.000" height="8" fill="#bf8700"/>
 </g>
 <g><title>Functions 1,955–1,956: {&#x27;attempt&#x27;: 1, &#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="280" width="4.000" height="8" fill="#238636"/>
@@ -5083,8 +5083,9 @@
 <rect x="440.000" y="340" width="4.000" height="8" fill="#238636"/>
 <rect x="444.000" y="340" width="4.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>Functions 2,967–2,968: {&#x27;attempt&#x27;: 2}</title>
-<rect x="450.000" y="340" width="8.000" height="8" fill="#bf8700"/>
+<g><title>Functions 2,967–2,968: {&#x27;attempt&#x27;: 1, &#x27;matched&#x27;: 1}</title>
+<rect x="450.000" y="340" width="4.000" height="8" fill="#238636"/>
+<rect x="454.000" y="340" width="4.000" height="8" fill="#bf8700"/>
 </g>
 <g><title>Functions 2,969–2,970: {&#x27;attempt&#x27;: 2}</title>
 <rect x="460.000" y="340" width="8.000" height="8" fill="#bf8700"/>
@@ -6846,8 +6847,9 @@
 <rect x="60.000" y="410" width="4.000" height="8" fill="#238636"/>
 <rect x="64.000" y="410" width="4.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>Functions 4,011–4,012: {&#x27;attempt&#x27;: 2}</title>
-<rect x="70.000" y="410" width="8.000" height="8" fill="#bf8700"/>
+<g><title>Functions 4,011–4,012: {&#x27;matched&#x27;: 1, &#x27;attempt&#x27;: 1}</title>
+<rect x="70.000" y="410" width="4.000" height="8" fill="#238636"/>
+<rect x="74.000" y="410" width="4.000" height="8" fill="#bf8700"/>
 </g>
 <g><title>Functions 4,013–4,014: {&#x27;attempt&#x27;: 2}</title>
 <rect x="80.000" y="410" width="8.000" height="8" fill="#bf8700"/>

@@ -1,4 +1,4 @@
-/* _func_000DE4F0: the closest attempt so far, 70.2% match, by codex-gpt-6.2-astra-medium-1; it belongs in src/auto/text_000DDB30.cpp */
+/* _func_000DE4F0: the closest attempt so far, 80.2% match, by codex-gpt-6.2-astra-medium-1; it belongs in src/auto/text_000DDB30.cpp */
 
 void func_000DE4F0(int *param_1)
 {

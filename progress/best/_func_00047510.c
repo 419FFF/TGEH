@@ -1,4 +1,4 @@
-/* _func_00047510: the closest attempt so far, 44.9% match, by codex-gpt-6-luna-medium-13; it belongs in src/auto/text_000471B0.cpp */
+/* _func_00047510: the closest attempt so far, 79.1% match, by codex-gpt-6-luna-medium-13; it belongs in src/auto/text_000471B0.cpp */
 
 float __cdecl _func_00047510(float x, float y)
 {

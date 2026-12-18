@@ -1,4 +1,4 @@
-/* _func_000463C0: the closest attempt so far, 66.1% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000461D0.cpp */
+/* _func_000463C0: the closest attempt so far, 72.9% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000461D0.cpp */
 
 int func_000463C0(char *p, float *pos, float radius)
 {

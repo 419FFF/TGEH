@@ -1,4 +1,4 @@
-/* _func_0011CFC0: the closest attempt so far, 87.0% match, by autopilot; it belongs in src/auto/text_0011CF30.cpp */
+/* _func_0011CFC0: the closest attempt so far, 95.7% match, by autopilot; it belongs in src/auto/text_0011CF30.cpp */
 
 void func_0011CFC0(int param_1, float param_2)
 {

@@ -1,4 +1,4 @@
-/* _func_000BA3A0: the closest attempt so far, 68.8% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_000BA200.cpp */
+/* _func_000BA3A0: the closest attempt so far, 83.3% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_000BA200.cpp */
 
 void func_000BA3A0(int index)
 {

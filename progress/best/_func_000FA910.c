@@ -1,4 +1,4 @@
-/* _func_000FA910: the closest attempt so far, 84.7% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000FA6A0.cpp */
+/* _func_000FA910: the closest attempt so far, 87.3% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000FA6A0.cpp */
 
 unsigned char func_000FA910(int a, int *p)
 {

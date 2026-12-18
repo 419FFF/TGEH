@@ -1,4 +1,4 @@
-/* _func_00030F10: the closest attempt so far, 44.0% match, by codex-gpt-6.2-astra-medium-1; it belongs in src/auto/text_00030F10.cpp */
+/* _func_00030F10: the closest attempt so far, 77.0% match, by codex-gpt-6.3-astra-low-1; it belongs in src/auto/text_00030F10.cpp */
 
 void _func_00030F10(int param_1, int *p)
 {
@@ -38,7 +38,7 @@ void _func_00030F10(int param_1, int *p)
   int func_00103210(char *);
   void func_00103990(int, int);
   void func_001031A0(int, float);
-  void func_000459C0(float *, int *);
+  void __fastcall func_000459C0(float *, int *);
   char func_0002D0F0(int *, int *, int *, int);
   float func_0012E7B0(int *, int *);
   void func_00103960(int, int, int);
@@ -80,9 +80,9 @@ void _func_00030F10(int param_1, int *p)
     break;
   case 2:
     if (*((char *)p + 0x347)) {
-      p[0x2c] = p[0x53];
-      p[0x2d] = p[0x54];
-      p[0x2e] = p[0x55];
+      pf[0x2c] = pf[0x53];
+      pf[0x2d] = pf[0x54];
+      pf[0x2e] = pf[0x55];
       break;
     }
     if (D_002EEAA1 == 0) {
@@ -147,7 +147,7 @@ void _func_00030F10(int param_1, int *p)
     func_000700B0(p + 0x29);
     a[0] = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313B34 * 0x18);
     a[2] = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AD0 * 0x18);
-    if (a[0] == D_001D27B8 && a[2] == D_001D27B8 && *((char *)p + 0x1a5) == 0 && func_000302F0(param_1, p)) {
+    if (D_001D27B8 == a[0] && D_001D27B8 == a[2] && *((char *)p + 0x1a5) == 0 && func_000302F0(param_1, p)) {
       p[0] = 8;
       p[0x26] = 0;
       p[0x27] = 0;
@@ -164,7 +164,7 @@ void _func_00030F10(int param_1, int *p)
       *((char *)p + 0x346) = 0;
       return;
     }
-    if (a[0] == D_001D27B8 && a[2] == D_001D27B8) {
+    if (D_001D27B8 == a[0] && D_001D27B8 == a[2]) {
       s = p + 0xc4;
       if (s[1] == 8 && D_00307DF8 == D_00307CFC) {
         if (!func_000A21A0(p[0xa5])) goto keep;
@@ -193,7 +193,7 @@ void _func_00030F10(int param_1, int *p)
       p[0] = 0x18;
       return;
     }
-    if (a[0] != D_001D27B8 || a[1] != D_001D27B8) {
+    if (D_001D27B8 != a[0] || D_001D27B8 != a[1]) {
       p[0] = 2;
       p[0x26] = 0;
       p[0x27] = 0;

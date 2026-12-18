@@ -1,4 +1,4 @@
-/* _func_000D2ED0: the closest attempt so far, 51.9% match, by codex-gpt-6-luna-medium-3; it belongs in src/auto/text_000D2040.cpp */
+/* _func_000D2ED0: the closest attempt so far, 61.1% match, by codex-gpt-6-luna-medium-3; it belongs in src/auto/text_000D2040.cpp */
 
 void func_000D2ED0(void* obj,void* out) {
  extern char _D_0031AF24[],_D_0031B0A4[],_D_0031AF14[];

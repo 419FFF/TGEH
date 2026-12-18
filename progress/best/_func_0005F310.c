@@ -1,4 +1,4 @@
-/* _func_0005F310: the closest attempt so far, 88.4% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_0005EB20.cpp */
+/* _func_0005F310: the closest attempt so far, 92.8% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_0005EB20.cpp */
 
 void func_0005F310(char param_1)
 {

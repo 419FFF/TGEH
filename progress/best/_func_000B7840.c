@@ -1,4 +1,4 @@
-/* _func_000B7840: the closest attempt so far, 0.0% match, by autopilot; it belongs in src/auto/text_000B75C0.cpp */
+/* _func_000B7840: the closest attempt so far, 56.9% match, by autopilot; it belongs in src/auto/text_000B75C0.cpp */
 
 longdouble func_000B7840(float param_1, float param_2)
 {
