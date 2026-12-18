@@ -173,7 +173,15 @@ void func_00049ED0(int a,float *b,int c,float d)
   if(*b>D_001D27B0) *b=1.0f;
 }
 
-void func_00049F30(int a,float *b,int c,float d){int func_0012ED20(...);int func_0012E590(...);extern float D_001E461C,D_001D27B8;func_0012ED20(c,a+0xc,*b**(float *)(a+0x20));func_0012E590(c,a);float x=*b-(D_001E461C/ *(float *)(a+0x20))*d;*b=x;if(!(x>=D_001D27B8))*b=0.0f;}
+void func_00049F30(int a,float *b,int c,float d)
+{
+  int func_0012ED20(int,int,float); int func_0012E590(int,int);
+  extern float D_001E461C; extern float D_001D27B8;
+  func_0012ED20(c,a+0xc,*b**(float *)(a+0x20));
+  func_0012E590(c,a);
+  *b=*b-(D_001E461C/ *(float *)(a+0x20))*d;
+  if(*b<D_001D27B8) *b=0.0f;
+}
 
 void func_00049F90(int *p)
 {
