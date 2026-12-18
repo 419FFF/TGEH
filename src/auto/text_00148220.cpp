@@ -234,19 +234,21 @@ unsigned long long __stdcall func_00148B50(unsigned int a,unsigned int b,unsigne
  }
 }
 
-unsigned short *func_00148BC5(unsigned short *s,unsigned short *p)
+#pragma optimize("s", on)
+unsigned short *func_00148BC5(const unsigned short *wcs1,const unsigned short *wcs2)
 {
- unsigned short *start=s;
- if(*p==0)return s;
- while(*s){
-  unsigned short *a=s; unsigned short *b=p;
-  while(*a && *b && *a==*b){++a;++b;}
-  if(*b==0)return s;
-  ++s;
+ unsigned short *cp=(unsigned short *)wcs1;
+ unsigned short *s1,*s2;
+ if(!*wcs2)return (unsigned short *)wcs1;
+ while(*cp){
+  s1=cp; s2=(unsigned short *)wcs2;
+  while(*s1 && *s2 && !(*s1-*s2)) s1++, s2++;
+  if(!*s2)return cp;
+  cp++;
  }
  return 0;
 }
-
+#pragma optimize("", on)
 int _func_00148C23(void) {
     // Logic to be filled in after analyzing the assembly/brief.
     return 0;
