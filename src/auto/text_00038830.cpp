@@ -69,7 +69,27 @@ void func_00039260(int param_1,int param_2) {
  func_000A22B0(param_1+0x64,1,v[0],v[1],v[2],0x3e4ccccd);func_0002D030(param_1);
 }
 
-void func_00039330(int p, undefined4 *out) { extern int D_00324B08,D_00324B30; int func_000A2370(...); int func_00039140(...); int func_00044E50(...); if(func_000A2370(p+100)!=0||D_00324B08||D_00324B30) { func_00044E50(); return; } *out=0x1e; *(int*)((char*)out+0x410)=0; func_00039140(p,out); }
+void func_00039330(int param_1, undefined4 *param_2)
+{
+  int func_000A2370(...);
+  extern undefined4 D_00324B08;
+  extern undefined4 D_00324B30;
+  int func_00044E50(...);
+  void func_00039140(int p, undefined4 *out);
+  int iVar1;
+  
+  iVar1 = func_000A2370(param_1 + 100);
+  if (iVar1 == 0) {
+    if ((D_00324B08 != 0) || (D_00324B30 != 0)) {
+      func_00044E50();
+      return;
+    }
+    *param_2 = 0x1e;
+    param_2[0x104] = 0;
+    func_00039140((int)(param_1), (undefined4 *)(param_2));
+  }
+  return;
+}
 
 void __cdecl func_00039380(int a,int b) { extern int __cdecl _func_00011D20(int); _func_00011D20(a); _func_00011D20(b); }
 
