@@ -210,13 +210,43 @@ tail:
   param_3[0] = 0;
 }
 #pragma optimize("", on)
-int func_0006DEA0(void){extern int D_002F9C04;int func_0013F2E9(...);int* p=(int*)D_002F9C04;while(p){int* obj=(int*)p[2];if(func_0013F2E9(obj[3],0)==0)return *p;p=(int*)p[4];}return 0;}
+int func_0006DEA0(void)
+{
+  extern int D_002F9C04;
+  int func_0013F2E9(...);
+  int *p = (int *) D_002F9C04;
+  while (p)
+  {
+    if (func_0013F2E9(((int *) p[2])[3], 0) == 0)
+    {
+      return *p;
+    }
+    p = (int *) p[4];
+  }
+  return 0;
+}
 
 unsigned int func_0006DEE0(void){extern unsigned int D_002F9C10;extern int D_002F8300;int func_0013F2E9(...);unsigned int i=0;while(i<D_002F9C10){int* entry=(int*)(D_002F8300+i*0x40);if(func_0013F2E9(entry,0)==0)break;++i;}return i;}
 
 unsigned int func_0006DF20(void){extern unsigned int D_002F9C10;extern char D_002F8300;int func_0013F2E9(...);unsigned int count=0;while(count<D_002F9C10){if(func_0013F2E9((char*)&D_002F8300+count*0x40,0)==0)break;++count;}return count;}
 
-void func_0006E060(void) { extern int D_002F9C04,D_00313B54,D_002F9C1C,D_002F9C18;int func_0009D280(...),func_0009D3E0(...);int *p=(int*)D_002F9C04;while(p){int idx=(D_00313B54*9-0x1b+*p)*8;int item=p[2];if(p[1]==*(int*)((char*)&D_002F9C1C+idx)&&*(int*)((char*)&D_002F9C18+idx)==1){if(item)func_0009D280(item);}else if(item)func_0009D3E0(item);p=(int*)p[4];}}
+void func_0006E060(void)
+{
+    extern int D_002F9C04, D_00313B54, D_002F9C1C, D_002F9C18;
+    int func_0009D280(...), func_0009D3E0(...);
+
+    for (int *p = (int *)D_002F9C04; p; p = (int *)p[4]) {
+        int offset = ((D_00313B54 - 3) * 9 + p[0]) * 8;
+        if (p[1] == *(int *)((char *)&D_002F9C1C + offset) &&
+            *(int *)((char *)&D_002F9C18 + offset) == 1) {
+            if (p[2])
+                func_0009D280(p[2]);
+        } else {
+            if (p[2])
+                func_0009D3E0(p[2]);
+        }
+    }
+}
 
 void func_0006E0C0(void)
 {
@@ -235,6 +265,27 @@ void func_0006E0C0(void)
   D_002F9C04 = 0;
   D_002F9C10 = 0;
   return;
+}
+
+void func_0006E100(int index, char *name, char *key)
+{
+    extern undefined4 D_002F9C04, D_002F9C00;
+    int func_00116A90(int, int, int);
+    unsigned int __fastcall func_0006DF20(char *);
+    int func_0009C590(char *);
+
+    undefined4 *entry = (undefined4 *)func_00116A90(0x14, 1, 1);
+    entry[0] = index;
+    entry[1] = func_0006DF20(key);
+    entry[2] = func_0009C590(name);
+    volatile undefined4 *headPtr = &D_002F9C04;
+    volatile undefined4 *countPtr = &D_002F9C00;
+    undefined4 head = *headPtr;
+    undefined4 count = *countPtr;
+    entry[3] = count;
+    entry[4] = head;
+    *headPtr = (undefined4)entry;
+    *countPtr = count + 1;
 }
 
 void func_0006E160(int a0, int a1) {
