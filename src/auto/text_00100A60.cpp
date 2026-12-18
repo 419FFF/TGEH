@@ -33,7 +33,7 @@ void _func_00100B90(void) { extern unsigned char D_001E5EC8; int _func_0013ACC0(
 
 void _func_00100BC0(float v) { extern unsigned char D_001E5EC8; extern float D_00324D04, D_001D3330; if(D_001E5EC8) { double d = v; D_00324D04=(float)(d*D_001D3330); } }
 
-void _func_00100BE0(float v) { extern unsigned char D_001E5EC8; extern volatile float D_001D3330,D_00324D10; extern unsigned int D_00324D0C; if(D_001E5EC8){ D_00324D0C=*(unsigned int*)&v; D_00324D10=v*D_001D3330; } }
+void _func_00100BE0(float v) { extern unsigned char D_001E5EC8; extern float D_001D3330, D_00324D10; extern unsigned int D_00324D0C; if(D_001E5EC8){ double d = v; D_00324D0C = *(unsigned int *)&v; D_00324D10 = (float)(d * D_001D3330); } }
 
 void func_00100C10(unsigned int param_1) {
     extern unsigned char D_001E5EC8;
