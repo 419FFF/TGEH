@@ -87,22 +87,19 @@ int func_000CBEB0(void) {
 #pragma optimize("y", on)
 void func_000CC130(void)
 {
-  extern undefined D_00318D20;
-  extern undefined4 D_00318DF4;
-  extern undefined D_0031AC4A;
-  int func_00110060(...);
-  int func_001105E0(...);
-  undefined4 *puVar1;
-  undefined1 local_50 [76];
-  
-  puVar1 = (undefined4 *)((undefined *)&D_00318D20);
-  D_00318DF4 = (D_0031AC4A != '\0') - 1 & 3;
-  do {
-    func_00110060(*puVar1,local_50);
-    func_001105E0(*puVar1,local_50,1);
-    puVar1 = puVar1 + 1;
-  } while ((int)puVar1 < 0x4160);
-  return;
+  extern int D_00318D20[];
+  extern int D_00318DF4;
+  extern char D_0031AC4A;
+  void func_00110060(int, void *);
+  void func_001105E0(int, void *, int);
+  __declspec(align(16)) unsigned local[16];
+  int i;
+  D_00318DF4 = D_0031AC4A ? 0 : 3;
+  for (i = 0; i < 9; i++)
+  {
+    func_00110060(D_00318D20[i], local);
+    func_001105E0(D_00318D20[i], local, 1);
+  }
 }
 #pragma optimize("", on)
 
