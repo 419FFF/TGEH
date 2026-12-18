@@ -202,7 +202,7 @@ void __fastcall func_0013FD91(char *self,int edx,unsigned int value,unsigned int
 
 int _func_0013FDCF(int value,char *out,int base) { extern void __fastcall func_0013FD91(char*,int,unsigned int,int); int neg=0; if(base==10 && value<0) { neg=1; base=10; } func_0013FD91(out,neg,(unsigned int)value,base); return (int)out; }
 
-#pragma optimize("t", on)
+#pragma optimize("s", on)
 int _func_0013FA6B(double x)
 {
   return (*((unsigned short *)&x + 3) & 0x7ff0) != 0x7ff0;
