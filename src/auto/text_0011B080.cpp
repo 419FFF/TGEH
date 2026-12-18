@@ -120,6 +120,22 @@ void func_0011B080(int capacity)
     ++D_003268D0;
 }
 
+int _func_0011B4F0(char *a, char *b)
+{
+  char c1;
+  char c2;
+
+  do {
+    c1 = *a++;
+    if (c1 >= 'a' && c1 <= 'z')
+      c1 -= 0x20;
+    c2 = *b++;
+    if (c2 >= 'a' && c2 <= 'z')
+      c2 -= 0x20;
+  } while (c1 != 0 && c1 == c2);
+  return c1 - c2;
+}
+
 int _func_0011B580(char *name)
 {
  int _func_0011B4F0(...); extern int *_D_003268DC;
