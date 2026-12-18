@@ -25,6 +25,7 @@ void func_0008C120(int param_1)
 }
 
 extern "C" void *memset(void *, int, unsigned int);
+#pragma optimize("g", on)
 void __cdecl _func_0008C180(void)
 {
     extern int D_001E3FAC[];
@@ -35,8 +36,8 @@ void __cdecl _func_0008C180(void)
     int func_0011BDD0(int, int);
     int iVar2, iVar7, iVar8, uVar3, uVar6;
     int *q;
-    D_002FE070 = 0;
     q = D_001E3FAC;
+    D_002FE070 = 0;
     while (*q != 0) {
         q++;
         D_002FE070++;
@@ -49,21 +50,24 @@ void __cdecl _func_0008C180(void)
             iVar8 = iVar7 * 0x60;
             memset((void *)(iVar8 + 4 + iVar2), 0, 0x54);
             uVar3 = func_0011BF40(D_001E3FAC[iVar7], 0);
-            *(int *)(iVar8 + 0x5c + D_002FE0C0) = uVar3;
+            ((int (*)[24])D_002FE0C0)[iVar7][23] = uVar3;
             uVar3 = func_0011BDD0(uVar3, 0);
             iVar2 = D_002FE0C0;
             iVar7 = iVar7 + 1;
+            *(int *)(iVar8 + 0x58 + iVar2) = uVar3;
             uVar6 = 4;
-            *(int *)(iVar8 + 0x58 + D_002FE0C0) = uVar3;
-            if (iVar7 == 4) {
+            if (iVar7 == uVar6) {
                 uVar6 = 1;
                 *(int *)(iVar8 + 0x30 + iVar2) = 1;
+                *(int *)(iVar8 + 0x2c + iVar2) = uVar6;
             } else if (iVar7 == 3) {
+                *(int *)(iVar8 + 0x2c + iVar2) = uVar6;
                 *(int *)(iVar8 + 0x30 + iVar2) = 5;
             } else {
+                *(int *)(iVar8 + 0x2c + iVar2) = uVar6;
                 *(int *)(iVar8 + 0x30 + iVar2) = 1;
             }
-            *(int *)(iVar8 + 0x2c + iVar2) = uVar6;
+            
             *(int *)(iVar8 + 4 + iVar2) = 2;
             *(int *)(iVar8 + 8 + iVar2) = 2;
             *(int *)(iVar8 + 0x34 + iVar2) = 1;
@@ -77,7 +81,7 @@ void __cdecl _func_0008C180(void)
         } while (iVar7 < D_002FE070);
     }
 }
-
+#pragma optimize("", on)
 void func_0008C290(void) {
  extern int D_002FE070,D_002FE0C0;
  int func_0011B990(...),func_00116FB0(...),func_0008C120(...);
