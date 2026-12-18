@@ -302,7 +302,8 @@
     "/Oy-"
   ],
   "src/auto/text_000D1220.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/Od"
   ],
   "src/auto/text_000D2040.cpp": [
     "/Oy-"
