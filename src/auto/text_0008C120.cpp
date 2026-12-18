@@ -80,24 +80,23 @@ void __cdecl _func_0008C180(void)
 
 void func_0008C290(void) {
  extern int D_002FE070,D_002FE0C0;
- extern int *D_002FE0C4;
  int func_0011B990(...),func_00116FB0(...),func_0008C120(...);
- int i=0, off=0;
- while(i<D_002FE070) {
-  int p=*(int *)(D_002FE0C0+off+0x5c);
-  --*(short *)(p+0x2a);
-  func_0011B990(p);
-  ++i; off+=0x60;
+ int i;
+ extern int D_002FE0C4;
+ for(i=0;i<D_002FE070;i++) {
+  unsigned b=D_002FE0C0;
+  --*(short *)(*(int *)(b+i*0x60+0x5c)+0x2a);
+  func_0011B990(*(int *)(b+i*0x60+0x5c));
  }
  func_00116FB0(D_002FE0C0);
  int *node=D_002FE0C4;
  while(node) {
   func_0008C120(*node);
-  int *next=(int *)node[1];
-  func_00116FB0(node);
-  node=next;
+  register int *cur=node;
+  node=(int *)node[1];
+  func_00116FB0(cur);
  }
- D_002FE0C4=0;
+ register D_002FE0C4=0;
 }
 
 void func_0008C310(void) {
@@ -211,22 +210,33 @@ char *func_0008C380(char *s)
 }
 
 #pragma auto_inline(off)
-int __fastcall func_0008C600(int a,int d) {
- int *table=(int *)(*(int *)(d+0x1c)+a*0x28);
- short *idx=(short *)table;
- if (*idx < *(short *)d) return 0;
- *idx=0;
- int i=*idx;
- int *entry=(int *)(*(int *)(table+0x18)+i*0x28);
- if (*(char *)entry==1) {
-  int q=*(int *)((char *)entry+0x24);
-  if(q) { *(int *)(q+0x20)=0; *(int *)(table+0x20)=q; }
- } else {
-  (*(short *)(table+2))++;
-  *(char *)entry=1; *(int *)((char *)entry+0x20)=0; *(int *)((char *)entry+0x24)=0;
- }
- ++*idx;
- return 0;
+int __fastcall func_0008C600(int a, int d)
+{
+  struct N { char flag; char pad[0x1f]; int f20; int f24; };
+  struct E { short idx; short cnt; char pad[0x14]; N *arr; char pad2[4]; int f20; char pad3[4]; };
+  struct S { short count; char pad[0x1a]; E *e; };
+  S *s = (S *)d;
+  E *e = &s->e[a];
+  N *n;
+  int q;
+  if (e->idx >= s->count) {
+    e->idx = 0;
+  }
+  n = &e->arr[e->idx];
+  if (n->flag == 1) {
+    q = n->f24;
+    if (q != 0) {
+      ((N *)q)->f20 = 0;
+      e->f20 = n->f24;
+    }
+  } else {
+    e->cnt++;
+    n->flag = 1;
+    n->f20 = 0;
+    n->f24 = 0;
+  }
+  e->idx = e->idx + 1;
+  return (int)n;
 }
 #pragma auto_inline(on)
 
