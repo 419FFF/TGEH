@@ -257,6 +257,15 @@ void func_000AEA00(int param_1, undefined4 *param_2)
   *(undefined4 *)(param_1 + 8) = func_00116A90(func_0013E9DB(*param_2) << 4, 1, 1);
 }
 
+void func_000AEA30(int p, int *v)
+{
+    extern double func_0013E9E0(int);
+    *(float *)(*(int *)(p + 8) + (*(int *)(p + 4) << 4)) = (float)func_0013E9E0(v[0]);
+    *(float *)(*(int *)(p + 8) + (*(int *)(p + 4) << 4) + 4) = (float)func_0013E9E0(v[1]);
+    *(float *)(*(int *)(p + 8) + (*(int *)(p + 4) << 4) + 8) = (float)func_0013E9E0(v[2]);
+    ++*(int *)(p + 4);
+}
+
 int func_000AEA90(int *p)
 {
     void func_0012F120(void *);
