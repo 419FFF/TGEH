@@ -109,7 +109,7 @@ int func_0011A4F0(int a, int b, int c) { int p=func_0010F750(a,D_003268B0,0x140)
 
 void _func_0011A570(int p) { int _func_0011BAE0(...); int _func_0011B990(...); if (*(unsigned char *)(p+0x21)&0x40) _func_0011BAE0(*(int *)(p+0xe0)); else _func_0011B990(*(int *)(p+0xe0)); }
 
-void func_0011A5A0(int *p) { int func_0011BB00(...); func_0011BB00(*(int *)((char *)p+0xe0)); *(unsigned char *)((char *)p+0x21) = *(unsigned char *)((char *)p+0x21) | 0x40; }
+void func_0011A5A0(int p){int func_0011BB00(...);func_0011BB00(*(int*)(p+0xe0));*(unsigned short*)(p+0x20)|=0x4000;}
 
 void _func_0011A5C0(int p, unsigned int a) { int _func_0011BC10(...); _func_0011BC10(*(unsigned int *)(p+0xe0),a); *(volatile unsigned char*)(p+0x21) |= 0x40; }
 
