@@ -99,7 +99,7 @@ void func_00067D50(void)
 
 void func_00067D90(void){extern int D_00313B60,D_002F77B4,*D_002F77B0; int func_001100A0(int,int*); unsigned char func_000679D0(int,int); int local=0; if(D_00313B60){func_001100A0(D_00313B60,&local); if((unsigned)D_002F77B4>0){int *base=D_002F77B0; unsigned i=0; do{int *entry=(int*)((char*)base+i*12); if(entry[2]==1&&func_000679D0(entry[1],local+0x30))*(unsigned char*)(entry[0]+6)|=0x10;i++;}while(i<(unsigned)D_002F77B4);}}}
 
-void func_00067E00(void){extern int D_002F77B4; extern int *D_002F77B0; int n=D_002F77B4; if(n<=0)return; int *p=D_002F77B0; do {int c=p[2]; c--; if(c==0)*(unsigned char*)(p[0]+6)&=0xef;p+=3;}while(--n);}
+void func_00067E00(void){extern unsigned int D_002F77B4; extern int *D_002F77B0; unsigned int n=D_002F77B4; if(n>0){int *base=D_002F77B0; unsigned int i; for(i=0;i<n;i++){int *entry=(int*)((char*)base+i*12); switch(entry[2]){case 1:*(unsigned char*)(entry[0]+6)&=0xef;break;}}}}
 
 int func_00067E30(void){extern int D_002F7EF0; extern unsigned char D_002F7E50[]; for(int i=0;i<D_002F7EF0;i++)if(!D_002F7E50[i]){D_002F7E50[i]=1;return i;}return 0;}
 
