@@ -451,6 +451,9 @@
   "src/auto/text_00148CF8.cpp": [
     "/O1"
   ],
+  "src/auto/text_00148D74.cpp": [
+    "/Od"
+  ],
   "src/auto/text_00148E64.cpp": [
     "/Oy-",
     "/Od"
