@@ -97,8 +97,24 @@ void func_0011D000(char *param_1, undefined4 param_2)
   } while (true);
 }
 
-int func_0011D1E0(char *s) { extern unsigned int D_003281E0; extern char **D_003281D8; int sum=0; char *p=s; while(*p){sum+=(signed char)*p; p++;} unsigned int i=0; while(i<D_003281E0){char *entry=D_003281D8[i];if(entry&&sum==*(int*)(entry+0x20)){char *x=entry;char *y=s;while(*x==*y&&*x){if(x[1]!=y[1])break;x+=2;y+=2;}if(*x==*y&&!*x)return (int)entry;}i++;}return 0;}
-
+extern "C" int strcmp(const char *, const char *);
+#pragma intrinsic(strcmp)
+int func_0011D1E0(char *s)
+{
+  extern unsigned int D_003281E0;
+  extern char **D_003281D8;
+  int sum = 0;
+  char *p;
+  unsigned int i;
+  for (p = s; *p; p++)
+    sum += *p;
+  for (i = 0; i < D_003281E0; i++) {
+    char **tbl = D_003281D8;
+    if (tbl[i] && sum == *(int *)(tbl[i] + 0x20) && strcmp(tbl[i], s) == 0)
+      return (int)tbl[i];
+  }
+  return 0;
+}
 void func_0011D270(undefined4 param_1, undefined4 param_2)
 {
   int func_0011D1E0(...);
