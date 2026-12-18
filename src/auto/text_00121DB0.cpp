@@ -254,4 +254,4 @@ void _func_00122940(void) { extern int _D_0032F904,_D_0032F900,_D_0032F768,_D_00
 
 void _func_001229B0(int a) { extern int _D_0032F908,_D_003291CC,_D_003291D0; extern float _D_001D290C,_D_001D8FB0; int func_0010F750(int,int,int,int); int *p=(int*)func_0010F750(a,_D_0032F908,0x110,0); p[0x39]=0x3f99999a; *(float*)((char*)p+0xe8)=((float)_D_003291CC*_D_001D8FB0)/(float)_D_003291D0; p[0x3b]=0x41200000;p[0x3c]=0x49742400;p[0x3f]=0;p[0x3d]=0;p[0x40]=0;p[0x3e]=0;p[0x42]=0;p[0x43]=0; }
 
-void func_00122A50(int p,float x,int y){*(float*)(p+0xe4)=(float)(double)x;*(int*)(p+0xe8)=y;}
+void func_00122A50(int p,float x,int y){*(float*)(p+0xe4)=x;*(int*)(p+0xe8)=y;}
