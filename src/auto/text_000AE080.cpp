@@ -7,28 +7,16 @@ int func_0011B4F0(...);
 int func_0013E9DB(...);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 
-void func_000AE080(int param_1, undefined4 *param_2)
+void func_000AE080(int param_1, int *param_2)
 {
   int func_0011B4F0(...);
-  int iVar1;
-  int iVar2;
-  uint uVar3;
-  
-  uVar3 = 0;
-  if (*(short *)(param_1 + 4) != 0) {
-    iVar2 = 0;
-    while( true ) {
-      iVar1 = func_0011B4F0(*(undefined4 *)(*(int *)(param_1 + 8) + iVar2),*param_2);
-      if (iVar1 == 0) break;
-      uVar3 = uVar3 + 1;
-      iVar2 = iVar2 + 0x18;
-      if (*(ushort *)(param_1 + 4) <= uVar3) {
-        return;
-      }
+  unsigned int i;
+  for (i = 0; i < *(unsigned short *)(param_1 + 4); i++) {
+    if (!func_0011B4F0(*(int *)(*(int *)(param_1 + 8) + i * 0x18), *param_2)) {
+      *(short *)(*(int *)(param_1 + 8) + 4 + i * 0x18) = 3;
+      return;
     }
-    *(undefined2 *)(*(int *)(param_1 + 8) + 4 + uVar3 * 0x18) = 3;
   }
-  return;
 }
 
 void func_000AE0F0(int param_1)
@@ -137,6 +125,24 @@ void _func_000AE1B0(int param_1, int *param_2)
       *(int *)(param_1 + 8 + idx * 4) = 9;
     }
   }
+}
+
+char *func_000AE320(char *s, char *out)
+{
+    char c;
+    for (;;) {
+        c = *s;
+        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') ||
+              c == '_' || c == '.' || c == '>' || c == '<' || c == '=' || c == '-' ||
+              c == '+' || c == '*' || c == '!' || c == '/'))
+            break;
+        if (out) {
+            *out++ = c;
+            *out = 0;
+        }
+        s++;
+    }
+    return s;
 }
 
 char *_func_000AE390(char *p) { while (*p == ' ' || *p == '\t') p++; return p; }
