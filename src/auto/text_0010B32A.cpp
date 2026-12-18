@@ -101,6 +101,23 @@ int __stdcall func_0010B7F8(void *h)
     _func_0010AAD1(status);
     return 0;
 }
+
+void __stdcall func_0010B816(int arg)
+{
+  extern char D_001E6300;
+  extern void *D_001E631C;
+  void *node;
+  void *cur;
+  _imp__RtlEnterCriticalSection(&D_001E6300);
+  node = D_001E631C;
+  while (node != &D_001E631C) {
+    cur = node;
+    node = *(void **)node;
+    ((void (__stdcall *)(int))((void **)cur)[2])(arg);
+  }
+  _imp__RtlLeaveCriticalSection(&D_001E6300);
+}
+
 #pragma optimize("", on)
 
 int __stdcall func_0010B84E(void *handle,int priority) { extern void *__imp__PsThreadObjectType; extern int (__stdcall *__imp__ObReferenceObjectByHandle)(void *,void *,void *); extern void (__stdcall *__imp__KeSetBasePriorityThread)(void *,int); extern void (__stdcall *__imp__ObfDereferenceObject)(void *); int func_0010AAD1(...); int r=__imp__ObReferenceObjectByHandle(handle,__imp__PsThreadObjectType,&handle); if(r<0){func_0010AAD1(r);return 0;} if(priority==15)priority=16; else if(priority==-15)priority=-16; __imp__KeSetBasePriorityThread(handle,priority); __imp__ObfDereferenceObject(handle); return 1; }
