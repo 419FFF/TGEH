@@ -31,70 +31,62 @@ void func_0011CFC0(int param_1, float param_2)
     *(int *)(param_1 + 0xf8) = 0;
 }
 
-void func_0011D000(char *param_1, undefined4 param_2)
+static int NameSum_0011D000(const char *s)
 {
-  extern undefined4 D_003281E0;
-  extern undefined4 D_003281D8;
-  int func_00116A90(...);
-  int func_00116E50(...);
-  char *pcVar1;
-  char cVar2;
-  int iVar3;
-  char *pcVar4;
-  uint uVar5;
-  int iVar6;
-  
-  do {
-    uVar5 = 0;
-    if (D_003281E0 != 0) {
-      do {
-        // Check if slot is empty. Using the pattern from the target assembly's comparison logic.
-        if (*(int *)(D_003281D8 + uVar5 * 4) == 0) {
-          if (uVar5 != 0xffffffff) {
-            // Allocate space for the string using func_00116A90.
-            pcVar4 = (char *)func_00116A90(0x14c, 1, 1);
-            iVar3 = D_003281D8;
-            *(char **)(D_003281D8 + uVar5 * 4) = pcVar4;
+  int sum = 0;
+  while (*s) {
+    sum += *s;
+    s++;
+  }
+  return sum;
+}
 
-            // Copy string from param_1 to allocated buffer (pcVar4).
-            do {
-              cVar2 = *param_1;
-              param_1++;
-              *pcVar4++ = cVar2;
-            } while (cVar2 != '\0');
-
-            // Calculate length and sum.
-            pcVar4 = *(char **)(iVar3 + uVar5 * 4);
-            iVar6 = 0;
-            cVar2 = *pcVar4;
-            while (cVar2 != '\0') {
-              iVar6 += cVar2; // Sum of characters
-              pcVar1 = pcVar4 + 1;
-              pcVar4++;
-              cVar2 = *pcVar1;
-            }
-
-            // Write results back to the structure, using explicit offsets.
-            *(int *)(*(int *)(iVar3 + uVar5 * 4) + 0x20) = iVar6;
-            *(undefined4 *)(*(int *)(iVar3 + uVar5 * 4) + 0x24) = param_2;
-            *(undefined4 *)(*(int *)(iVar3 + uVar5 * 4) + 0x138) = 0;
-            *(undefined4 *)(*(int *)(iVar3 + uVar5 * 4) + 0x13c) = 0;
-            *(undefined4 *)(*(int *)(iVar3 + uVar5 * 4) + 0x140) = 0;
-            *(undefined4 *)(*(int *)(iVar3 + uVar5 * 4) + 0x144) = 0;
-            *(undefined4 *)(*(int *)(iVar3 + uVar5 * 4) + 0x148) = 0;
-            *(undefined4 *)(*(int *)(iVar3 + uVar5 * 4) + 0x28) = 0;
-            return;
-          }
-          // If slot is not empty, we break (as per original logic).
-          break;
-        }
-        uVar5++;
-      } while (uVar5 < D_003281E0);
+void func_0011D000(char *name, int arg)
+{
+  extern unsigned int D_003281E0;
+  extern char **D_003281D8;
+  char *func_00116A90(int, int, int);
+  char **func_00116E50(char **, int, int, int);
+  unsigned int i;
+  unsigned int slot;
+  char **tbl;
+  char *p;
+  char c;
+  int sum;
+  for (;;) {
+    slot = (unsigned int)-1;
+    for (i = 0; i < D_003281E0; i++) {
+      if (D_003281D8[i] == 0) {
+        slot = i;
+        break;
+      }
     }
-    // Update global pointers/counters.
+    if (slot != (unsigned int)-1)
+      break;
     D_003281D8 = func_00116E50(D_003281D8, D_003281E0 * 4 + 0x28, 1, 1);
     D_003281E0 += 10;
-  } while (true);
+  }
+  p = func_00116A90(0x14c, 1, 1);
+  tbl = D_003281D8;
+  tbl[slot] = p;
+  do {
+    c = *name++;
+    *p++ = c;
+  } while (c);
+  p = tbl[slot];
+  sum = 0;
+  while (*p) {
+    sum += *p;
+    p++;
+  }
+  *(int *)(tbl[slot] + 0x20) = sum;
+  *(int *)(tbl[slot] + 0x24) = arg;
+  *(int *)(tbl[slot] + 0x138) = 0;
+  *(int *)(tbl[slot] + 0x13c) = 0;
+  *(int *)(tbl[slot] + 0x140) = 0;
+  *(int *)(tbl[slot] + 0x144) = 0;
+  *(int *)(tbl[slot] + 0x148) = 0;
+  *(int *)(tbl[slot] + 0x28) = 0;
 }
 
 extern "C" int strcmp(const char *, const char *);
@@ -238,7 +230,23 @@ char *_func_0011DD60(int a, unsigned int count, int cbArg, char *buf)
     if (cb) cb(obj, cbArg);
     return obj;
 }
+
 #pragma optimize("", on)
+void func_0011DE70(int obj)
+{
+  void func_00116FB0(int);
+  void (*cb)(int);
+  if (obj) {
+    cb = *(void (**)(int))(*(int *)(obj + 0x50) + 0x13c);
+    if (cb)
+      cb(obj);
+    if (*(int *)(obj + 0x160) && !*(int *)(obj + 0x164))
+      func_00116FB0(*(int *)(obj + 0x160));
+    *(int *)(*(int *)(obj + 0x50) + 0x28) -= 1;
+    if (*(int *)(*(int *)(obj + 0x50) + 0x28) == 0 && *(int *)(*(int *)(obj + 0x50) + 0x2c))
+      func_00116FB0(*(int *)(*(int *)(obj + 0x50) + 0x2c));
+  }
+}
 void func_0011DED0(int param_1)
 {
   *(undefined4 *)(param_1 + 0x4c) = 2;
