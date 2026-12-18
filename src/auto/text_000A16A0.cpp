@@ -230,15 +230,6 @@ int _func_000A2270(undefined4 *param_1, undefined4 param_2)
   return 0;
 }
 
-int _func_000A1D10(int);
-static inline void FlipBuffers_A22B0(int *p, int cur, int next) { p[6] = next; p[7] = cur; }
-static inline void SwapInts_A22B0(int &a, int &b) { int t = a; a = b; b = t; }
-static inline void ShowBuffer_A22B0(int buf) { _func_000A1D10(buf); }
-static inline int SwapRet_A22B0(int *p, int cur) { int next = p[7]; p[6] = next; p[7] = cur; return next; }
-static inline int SwapRef_A22B0(int &a, int &b) { int t = a; int n = b; a = n; b = t; return n; }
-static inline int SwapRef2_A22B0(int &a, int &b) { int t = a; a = b; b = t; return a; }
-static inline void SwapPtr_A22B0(int *a, int *b) { int t = *a; *a = *b; *b = t; }
-
 void _func_000A22B0(int *p) { int _func_000A1D10(int); const int x=p[6]; if(!x)return; int y=p[7]; p[7]=x; p[6]=y; p=(int*)y; _func_000A1D10((int)p); }
 
 void _func_000A22D0(int param_1)
