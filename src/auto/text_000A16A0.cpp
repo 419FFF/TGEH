@@ -230,7 +230,7 @@ int _func_000A2270(undefined4 *param_1, undefined4 param_2)
   return 0;
 }
 
-void _func_000A22B0(int *p) { int _func_000A1D10(int); const int x=p[6]; if(!x)return; int y=p[7]; p[7]=x; p[6]=y; p=(int*)y; _func_000A1D10((int)p); }
+void _func_000A22B0(int *p, int a, int b, int c, int d, int e) { int _func_000A1D10(int, int, int, int, int, int); int x=p[6]; if(!x)return; p[6]=p[7]; p[7]=x; _func_000A1D10(p[6], a, b, c, d, e); }
 
 void _func_000A22D0(int param_1)
 {
