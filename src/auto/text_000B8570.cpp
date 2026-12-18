@@ -14,6 +14,23 @@ void func_0012FCF0(float *, float);
 void func_001105E0(int, float *, int);
 extern float D_001D8FAC;
 
+int func_001313C0(float);
+
+static __forceinline char *GetPlayer_B8570(char *base)
+{
+  return base + *(int *)(base + 0x27b0) * 0x160 + 0x10;
+}
+
+static __forceinline float Frac_B8570(float x)
+{
+  return x - func_001313C0(x);
+}
+
+static __forceinline int *GetSlot_B8570(char *base, int k)
+{
+  return (int *)(base + 0x1564 + k * 0x3c);
+}
+
 static __forceinline int SpawnEffect_B8570(char *name, char *ent)
 {
   int obj;
