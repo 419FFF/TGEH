@@ -293,7 +293,15 @@ void _func_00045C20(unsigned char *p, int a, int b)
   }
 }
 
-void _func_00045CC0(int a,int* b){int _func_00106410(...);*(int*)(a+0xf0)=b[0];*(int*)(a+0xf4)=b[1];*(int*)(a+0xf8)=b[2];_func_00106410(*(int*)(a+8),b,a+0x110);}
+void func_00045CC0(int param_1, float *param_2)
+{
+  int func_00106410(...);
+  float *d = (float *)(param_1 + 0xf0);
+  d[0] = param_2[0];
+  d[1] = param_2[1];
+  d[2] = param_2[2];
+  func_00106410(*(int *)(param_1 + 8), param_2, param_1 + 0x110);
+}
 
 int _func_00106410(int,int,int);
 int _func_000A2310(int);
