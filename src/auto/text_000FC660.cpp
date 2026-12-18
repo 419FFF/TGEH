@@ -276,21 +276,23 @@ unsigned char func_000FCFA0(int unused, int *msg)
 #pragma optimize("", on)
 
 // _func_000FD040 - complex pointer dereference with conditions
-s32 _func_000FD040(s32 param_1, s32 *param_2) {
-    extern u16 D_003281F0;
-    extern u16 D_003281E4;
-    s32 func_0011DEF0(...);
-    
-    if (*(u8 *)(*(s32 *)(*param_2 + 0x2c) + 0x22) == D_003281F0) {
-        u16 *puVar1 = *(u16 **)(*(s32 *)(*param_2 + 0x2c) + 0x158);
-        if (*puVar1 == D_003281E4) {
-            func_0011DEF0(puVar1);
-            return 1;
-        } else {
-            puVar1[0x26] = 0;
-        }
+unsigned char func_000FD040(int param_1, int *param_2)
+{
+  extern int D_003281F0;
+  extern int D_003281E4;
+  int func_0011DEF0(...);
+  int obj = *(int *)(*param_2 + 0x2c);
+  if (*(unsigned char *)(obj + 0x22) == D_003281F0) {
+    unsigned short *entry = *(unsigned short **)(obj + 0x158);
+    if (entry) {
+      if (*entry == D_003281E4) {
+        func_0011DEF0(entry);
+        return 1;
+      }
+      *(unsigned char *)(entry + 0x26) = 0;
     }
-    return 1;
+  }
+  return 1;
 }
 
 // _func_000FD080 - similar to FD040 but different conditions and helper call
@@ -395,6 +397,81 @@ unsigned char func_000FD2B0(int param_1)
 {
   *(unsigned int *)(param_1 + 0x18) = *(unsigned short *)(*(int *)(param_1 + 0x10) + 6);
   return 1;
+}
+
+unsigned char func_000FD450(int unused, float **msg)
+{
+  extern unsigned char D_00311512;
+  extern int D_00313B54;
+  extern int D_00308158;
+  extern char D_001D3758;
+  extern unsigned int D_0031077C[];
+  float *func_0009C7A0(int, char *, int);
+  float sum;
+  unsigned int *p;
+  int i;
+  int n;
+  if (D_00311512 & 0x10) {
+    *msg[1] = 36.0f;
+    return 1;
+  }
+  sum = 0.0f;
+  i = 3;
+  p = D_0031077C;
+  n = 6;
+  do {
+    if (D_00313B54 == i)
+      sum += *func_0009C7A0(D_00308158, &D_001D3758, 0);
+    else
+      sum += (float)(int)((*p >> 4) & 0xf);
+    i++;
+    p += 0xad;
+  } while (--n);
+  *msg[1] = sum;
+  return 1;
+}
+
+unsigned char func_000FD46F(int a, int b, int c, float **msg)
+{
+  extern int D_00313B54;
+  extern int D_00308158;
+  extern char D_001D3758;
+  extern unsigned int D_0031077C[];
+  float *func_0009C7A0(int, char *, int);
+  float sum;
+  unsigned int *p;
+  int i;
+  int n;
+  int new_var;
+  sum = 0.0f;
+  i = 3;
+  p = D_0031077C;
+  n = 6;
+  do
+  {
+    if (D_00313B54 == i)
+    {
+      new_var = D_00308158;
+      sum += *func_0009C7A0(new_var, &D_001D3758, 0);
+    }
+    else
+    {
+      sum += (float) (((*p) >> 4) & 0xf);
+    }
+    i++;
+    p += 0xad;
+  }
+  while (--n);
+  if (i)
+  {
+    *msg[1] = sum;
+    return 1;
+  }
+  else
+  {
+    *msg[1] = sum;
+    return 1;
+  }
 }
 
 unsigned char func_000FD500(void)
