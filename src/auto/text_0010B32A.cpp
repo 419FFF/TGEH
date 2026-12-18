@@ -65,7 +65,6 @@ void func_0010B64E(void){extern void (*D_002E8B78)(void);extern void (*D_001E35D
 
 void func_0010B6A6(void){extern void (*D_001E35A0[])(void);extern void (*D_001E35AC[])(void);void (**p)(void);for(p=D_001E35A0;p<D_001E35AC;p++){if(*p&&*p!=(void(*)(void))-1)(**p)();}}
 
-unsigned long long func_0010EC54(unsigned short, unsigned int);
 struct GdtEntry_0010B6CF { unsigned short LimitLow; unsigned short BaseLow; unsigned int HighWord; };
 unsigned __int64 __stdcall func_0010EC54(GdtEntry_0010B6CF entry);
 #pragma optimize("y", off)
