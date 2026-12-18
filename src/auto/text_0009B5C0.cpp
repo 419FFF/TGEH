@@ -189,7 +189,9 @@ static inline int CompareEntryNames(NamedEntry *x, NamedEntry *y)
 
 int func_0009C2E0(const void *a, const void *b)
 {
-    return CompareEntryNames(*(NamedEntry **)a, *(NamedEntry **)b);
+    NamedEntry *x = *(NamedEntry **)a;
+    NamedEntry *y = *(NamedEntry **)b;
+    return CompareEntryNames(x, y);
 }
 void func_0009C300(void)
 {
