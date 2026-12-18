@@ -68,6 +68,14 @@ unsigned char func_000FC820(undefined4 param_1, int *param_2)
   return 1;
 }
 
+unsigned char func_000FC850(int unused, float **msg)
+{
+  extern float D_00307DB0, D_00307DB4, D_00307DF4;
+  D_00307DB0 = D_00307DB4 + *msg[1];
+  D_00307DF4 = *msg[3] * 0.01f;
+  return 1;
+}
+
 char _func_000FC880(void) {
     int func_000493C0(...);
     func_000493C0();
