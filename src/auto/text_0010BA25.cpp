@@ -16,6 +16,8 @@ extern "C" __declspec(dllimport) long __stdcall NtReadFile(void*, void*, void*, 
 extern "C" __declspec(dllimport) long __stdcall NtWaitForSingleObject(void*, int, void*);
 extern void __stdcall _func_0010AAD1(long);
 extern void __stdcall func_0010AAA3(long);
+extern "C" __declspec(dllimport) void __stdcall RtlInitAnsiString(void *, const char *);
+extern "C" __declspec(dllimport) unsigned char __stdcall RtlEqualString(void *, void *, unsigned char);
 extern "C" __declspec(dllimport) void *__stdcall MmAllocateContiguousMemoryEx(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 struct XHdr { int a[5]; int magic; unsigned int size; int rest[26]; };
 #pragma intrinsic(memset, memcmp)
