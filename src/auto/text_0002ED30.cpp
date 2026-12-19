@@ -67,9 +67,70 @@ void _func_0002ED30(int o, int *arr, int a2, int a3, int a4, int a5){
  }
 }
 
-unsigned int func_0002F2A0(int p1,int p2,int p3,int p4){int func_00115100(...);int func_001151F0(...);int func_0012F2E0(...);int func_0012F7A0(...);int func_0002EFC0(...);extern int D_002EE754;extern char D_002EDDE8[];int x=*(int*)(p1+0x110),i;char frame[84];int a=func_00115100(*(int*)(p1+0x98),p4);func_001151F0(*(int*)(p1+0x98),a,frame+40);func_0012F2E0(frame+40,p2);int *v=(int*)(frame+44);v[0]=*(int*)(p3+0x48);v[1]=*(int*)(p3+0x4c);v[2]=*(int*)(p3+0x50);func_0012F7A0(v,frame+40);for(i=0;i<D_002EE754;++i)func_0002EFC0(D_002EDDE8+i*12,x+0x32c,frame+40,p3+0x54);return D_002EE754&0xffffff00;}
+char func_0002F2A0(int p1, int p2, int p3, int p4)
+{
+  int func_00115100(...);
+  int func_001151F0(...);
+  int func_0012F2E0(...);
+  int func_0012F7A0(...);
+  int func_0002EFC0(...);
+  extern int D_002EE754;
+  extern char D_002EDDE8[];
+  __declspec(align(16)) int m[16];
+  int v[4];
+  int x;
+  int a;
+  int i;
+  char *e;
+  int *b;
+  x = *((int *) (p1 + 0x110));
+  a = func_00115100(*((int *) (p1 + 0x98)), p4);
+  func_001151F0(*((int *) (p1 + 0x98)), a, m);
+  func_0012F2E0(m, p2);
+  v[0] = *((int *) (p3 + 0x48));
+  v[1] = *((int *) (p3 + 0x4c));
+  v[2] = *((int *) (p3 + 0x50));
+  func_0012F7A0(v, m);
+  m[12] = v[0];
+  m[13] = v[1];
+  m[14] = v[2];
+  i = 0;
+  if (D_002EE754 != 0)
+  {
+    b = (int *) (p3 + 0x54);
+    a = x + 0x32c;
+    e = D_002EDDE8;
+    do
+    {
+      func_0002EFC0(e, a, m, b);
+      i++;
+      e += 12;
+    }
+    while (i != D_002EE754);
+  }
+  return 0;
+}
 
-extern float _D_001D27B8; extern float _D_002EEA98; int func_0002F380(int a,int b,int n,float f) { volatile unsigned int x[4],y[4]; int i=0; x[0]= n<0 ? *(unsigned int*)&_D_001D27B8 : 0; x[1]=0x3c23d70a; x[2]=0x3f400000; x[3]=0x3f733333; y[0]=0; y[1]=0x3c23d70a; y[2]=0x3f400000; y[3]=0x3f733333; if(n<3) y[3]=0x3f733333; while(i<3) { float lo=*(volatile float*)&x[i]; float hi=*(volatile float*)&y[i+1]; if(f>=lo && f<hi) break; ++i; } _D_002EEA98=f; return i; }
+extern float _D_002EEA98;
+int func_0002F380(int a, int b, int n, float f)
+{
+  volatile int lo[4] = {0x3c23d70a, 0x3f400000, 0x3f733333, 0};
+  volatile int hi[5] = {0, 0x3c23d70a, 0x3f400000, 0x3f733333, 0};
+  int thr[4];
+  int i;
+  float z = 0.0f;
+  thr[0] = (n >= 0) ? hi[0] : *(int*)&z;
+  thr[1] = (n >= 1) ? hi[1] : lo[0];
+  thr[2] = (n >= 2) ? hi[2] : lo[1];
+  thr[3] = (n >= 3) ? hi[3] : lo[2];
+  for (i = 0; i < 3; i++)
+  {
+    if (f >= *(float*)&thr[i] && f < *(float*)&thr[i + 1])
+      break;
+  }
+  _D_002EEA98 = f;
+  return i;
+}
 
 void func_0002F950(int p1)
 {
