@@ -219,6 +219,17 @@ void func_00128830(int a0) {
     D_00331B04 = a0;
 }
 
+void _func_00128840(int param_1, float param_2)
+{
+  void _func_0013AC00(int, float);
+  *(float *)(param_1 + 0x100) = param_2;
+  if (*(int *)(param_1 + 0xf0) != 0) {
+    double d = param_2;
+    d *= *(float *)(param_1 + 0xf4);
+    _func_0013AC00(*(int *)(param_1 + 0xf0), (float)d);
+  }
+}
+
 void func_00128870(int param_1, undefined4 param_2)
 {
   int func_0013AC20(...);
@@ -229,6 +240,16 @@ void func_00128870(int param_1, undefined4 param_2)
   }
   *(undefined4 *)(param_1 + 0x104) = param_2;
   return;
+}
+
+void func_0013AC60(int, char);
+void func_0013AC60(int, bool);
+void func_00128920(int p, bool b)
+{
+  if (b) *(unsigned int *)(p + 0x108) |= 1;
+  else *(unsigned int *)(p + 0x108) &= ~1u;
+  int q = *(int *)(p + 0xf0);
+  if (q) func_0013AC60(q, b);
 }
 
 void func_0013AC50(int);
