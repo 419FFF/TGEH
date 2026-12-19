@@ -261,6 +261,7 @@ B9E *func_0009DD90(B9E *src)
   return obj;
 }
 
+struct Int1 { int v; };
 void _func_000F4390(...);
 extern char _D_001D7474, _D_001D7424, _D_001D7468;
 void _func_0009DF20(int p, int a)
