@@ -97,26 +97,37 @@ extern "C" void *__imp__XboxHardwareInfo;
 extern "C" void *__imp__XboxKrnlVersion;
 extern "C" void *__imp__MmQueryAddressProtect;
 extern "C" void *__imp__MmSetAddressProtect;
+extern "C" unsigned long *_imp__XboxHardwareInfo;
+extern "C" unsigned short *_imp__XboxKrnlVersion;
+extern "C" unsigned long (__stdcall *_imp__MmQueryAddressProtect)(void *);
+extern "C" void (__stdcall *_imp__MmSetAddressProtect)(void *, unsigned long, unsigned long);
+extern "C" unsigned long __readfsdword(unsigned long);
+extern "C" void _disable(void);
+extern "C" void _enable(void);
+#pragma intrinsic(__readfsdword, _disable, _enable)
 void func_0010B733(void) {
- unsigned int v=*(unsigned short *)((char *)__imp__XboxKrnlVersion+4);
- unsigned int b=~(*(unsigned int *)__imp__XboxHardwareInfo>>1)&1;
- int *p;
+ bool b=!(*_imp__XboxHardwareInfo&2);
+ int v=_imp__XboxKrnlVersion[2];
+ unsigned long *p;
  switch(v) {
- case 0xf68: p=(int *)((-(int)b&0xffff1471)+0x80039749); break;
- case 0xfc2: p=(int *)(-(int)b&0x8002ab88); break;
- case 0xfc7: p=(int *)((-(int)b&0xffff12cb)+0x800398cd); break;
- case 0x12d1: case 0x12d2: p=(int *)((-(int)b&0xffff1611)+0x8003838f); break;
- default: return;
+ case 0xf68: p=(unsigned long *)(b?0x8002abba:0x80039749); break;
+ case 0xfc2: p=(unsigned long *)(b?0x8002ab88:0); break;
+ case 0xfc7: p=(unsigned long *)(b?0x8002ab98:0x800398cd); break;
+ case 0x12d1: case 0x12d2: p=(unsigned long *)(b?0x800299a0:0x8003838f); break;
+ default: p=0; break;
  }
- if(*p==0x20c5048d) {
-  ((int (__stdcall *)(void))__imp__MmQueryAddressProtect)();
-  ((int (__stdcall *)(int *,int,int))__imp__MmSetAddressProtect)(p,4,4);
+ if(p&&*p==0x20c5048d) {
+  void (__stdcall *set)(void *, unsigned long, unsigned long);
+  unsigned long old=_imp__MmQueryAddressProtect(p);
+  set=_imp__MmSetAddressProtect;
+  set(p,4,4);
+  _disable();
   *p=0x28c5048d;
-  ((int (__stdcall *)(int *,int,int))__imp__MmSetAddressProtect)(p,4,4);
+  _enable();
+  set(p,4,old);
  }
+ if(*(int *)(__readfsdword(0x20)+0x250)==0) func_0010B6CF();
 }
-
-#pragma optimize("s", on)
 int __stdcall func_0010B7F8(void *h)
 {
     long status = NtClose(h);
@@ -226,3 +237,6 @@ void __stdcall func_0010B908(void *node, int insert)
   }
   _imp__RtlLeaveCriticalSection(&D_001E6300);
 }
+
+int _func_0010B951(int arg) { return 0; }
+
