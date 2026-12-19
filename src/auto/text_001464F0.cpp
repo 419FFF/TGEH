@@ -428,7 +428,7 @@ void _func_00146CAD(unsigned short *out, int value, int mode) {
             if (*src >= 0x8000) {
                 unsigned int i;
                 for (i = 0; i < 12; ++i) temp[i] = ((unsigned char *)src)[i];
-                ((unsigned short *)temp)[1]--;
+                (*(int *)(temp + 2))--;
                 src = (unsigned short *)temp;
             }
             func_00146A8B(out, src);
@@ -658,7 +658,7 @@ extern int func_00147D10(void);
 unsigned int C_00147245::func_00147245(void) { unsigned int local_8; unsigned int local_4; if(_ExQueryNonVolatileSetting(0x103,&local_8,&local_4,4,0)>=0) return ((local_4>>8)&0xff); return 0; }
 #pragma optimize("", on)
 extern int func_00147245(void);
-unsigned int func_0014726E(void) { int local_4; int local_8; int status=_ExQueryNonVolatileSetting(8,&local_8,&local_4,4,0); if (status < 0) local_4 &= 0; else local_4 = ((unsigned int)local_4 >> 16) & 0x5f; if (func_00147D10() - 1 == 0 && func_00147245() == 3) local_4 &= 0xfffffff1; return local_4; }
+unsigned int func_0014726E(void) { int local_8; int local_4; if(_ExQueryNonVolatileSetting(8,&local_8,&local_4,4,0)>=0) local_4=((unsigned int)local_4>>16)&0x5f; else local_4=0; if(func_00147D10()-1==0) { if(func_00147245()==3) local_4&=0xfffffff1; } return local_4; }
 
 extern void* __imp__MmQueryStatistics;
 void __stdcall func_001472B7(int *out) { int data[9]; data[0]=0x24; ((void (__stdcall *)(void*))__imp__MmQueryStatistics)(data); out[1]=0; out[4]=0; out[5]=0; out[2]=data[1]<<12; out[3]=data[2]<<12; out[6]=0x7ffe0000; out[7]=0x7ffe0000-data[4]; out[0]=0x20; }
