@@ -329,23 +329,17 @@ double _func_0014334B(void *p0, int key, unsigned int a2, unsigned int a3,
     return result;
 }
 
-longdouble func_001433E9(undefined4 param_1, double param_2, undefined4 param_3)
-{
-  extern undefined4 D_002E9688;
-  int func_0014334B(...);
-  int func_001460D6(...);
-  int func_001434F3(...);
-  undefined4 *puVar1;
-  longdouble lVar2;
-  
-  if (D_002E9688 == 0) {
-    lVar2 = (longdouble)func_0014334B(1,param_1,param_2,0,param_2,param_3);
-    return lVar2;
-  }
-  puVar1 = (undefined4 *)func_001460D6();
-  *puVar1 = 0x21;
-  func_001434F3();
-  return (longdouble)param_2;
+double func_001433E9(int a, double x, int c) {
+    extern int D_002E9688;
+    extern char D_0000FFFF;
+    double func_0014334B(int, int, double, double, double, int);
+    int *func_001460D6(void);
+    void func_001434F3(int, int);
+    if (D_002E9688 == 0)
+        return func_0014334B(1, a, x, 0.0, x, c);
+    *func_001460D6() = 0x21;
+    func_001434F3(c, (int)&D_0000FFFF);
+    return x;
 }
 
 longdouble func_0014343C(undefined4 param_1, undefined4 param_2, undefined8 param_3, double param_4, undefined4 param_5)
