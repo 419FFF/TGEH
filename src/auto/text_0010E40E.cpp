@@ -78,7 +78,40 @@ void __stdcall func_0010ECE0(void *ctx,unsigned char *data,unsigned int len,void
 int __stdcall func_0010ED52(unsigned char*ctx,unsigned char*data,void*out){extern unsigned char _D_0000FFFF;extern int __stdcall func_0010F279(const void*,unsigned int*,unsigned char*,unsigned int,unsigned int*);extern void __stdcall func_0010EC79(unsigned char*,unsigned int,void*);extern void __stdcall func_0010ECE0(void*,unsigned char*,unsigned int,void*);extern void __stdcall XcSHAUpdate(void*,void*,unsigned int);unsigned char tmp[256];unsigned int a,b;unsigned char *key=XboxHDKey;int i;unsigned char any=0;for(i=0;i<16;i++)any|=key[i];if(!any){func_0010F279(&_D_0000FFFF,&a,tmp,256,&b);key=tmp+54;}func_0010EC79(key,16,ctx+8);XcSHAUpdate(ctx+8,data,20);func_0010ECE0(ctx+8,key,16,out);return 1;}
 
 #pragma auto_inline(off)
-void *__stdcall func_0010EDC7(unsigned int a,unsigned int b){return 0;}
+extern "C" unsigned char *_imp__XboxSignatureKey;
+extern "C" unsigned char *_imp__XboxAlternateSignatureKeys;
+extern "C" void *__stdcall func_0010ABA3(unsigned int, unsigned int);
+extern "C" void __stdcall func_0010AAA3(int);
+void __stdcall func_0010EC79(unsigned char *data,unsigned int len,void *ctx);
+void *__stdcall func_0010EDC7(unsigned int a,unsigned int b){
+    extern unsigned char *_D_00010118;
+    unsigned char *cert = _D_00010118;
+    unsigned int *h;
+    unsigned int i;
+    h = (unsigned int *)func_0010ABA3(0x7c, 0x24830000);
+    if (h == 0) {
+        func_0010AAA3(8);
+        return (void *)-1;
+    }
+    h[0] = a;
+    if (*(unsigned int *)(cert + 8) == b) {
+        h[1] = (unsigned int)_imp__XboxSignatureKey;
+    } else {
+        for (i = 0; i < 16; i++) {
+            unsigned int t = ((unsigned int *)(cert + 0x5c))[i];
+            if (t == 0) goto fail;
+            if (b == t) break;
+        }
+        if (i >= 0x40) {
+fail:
+            func_0010AAA3(5);
+            return (void *)-1;
+        }
+        h[1] = (unsigned int)(_imp__XboxAlternateSignatureKeys + i * 16);
+    }
+    func_0010EC79((unsigned char *)h[1], 0x10, h + 2);
+    return h;
+}
 #pragma auto_inline(on)
 
 extern "C" int __stdcall func_0010ECE0(void*,int,int,void*);
@@ -241,7 +274,7 @@ int __stdcall func_0010F00B(void *dir, char *buf)
 }
 #pragma optimize("", on)
 int __stdcall func_0010F188(const char *name,unsigned int value){struct L{unsigned char buffer[328];unsigned char io[8];unsigned char ansi[8];unsigned int access;void*ansiPtr;unsigned int attr;} l;extern void (__stdcall *__imp__RtlInitAnsiString)(void*,const char*);extern int (__stdcall *__imp__NtOpenFile)(void*,unsigned int,void*,void*,unsigned int,unsigned int);extern int (__stdcall *__imp__NtClose)(void*);extern int __stdcall _func_0010F00B(void*,void*);int status;__imp__RtlInitAnsiString(l.ansi,name);l.access=value;l.ansiPtr=l.ansi;l.attr=0x40;status=__imp__NtOpenFile((void*)&name,0x110101,&l.access,l.io,3,0x4021);if(status>=0){status=_func_0010F00B((void*)name,l.buffer);__imp__NtClose((void*)name);}return status;}
-int __stdcall func_0010F1F7(const char*name,unsigned int unused,unsigned int*out){extern void (__stdcall *__imp__RtlInitAnsiString)(void*,const char*);extern int (__stdcall *__imp__NtQueryFullAttributesFile)(void*,void*);extern void __stdcall _func_0010AAD1(int);struct L{unsigned int info[13];unsigned int fields[6];} l;int status;__imp__RtlInitAnsiString(&l.fields[2],name);l.fields[3]=(unsigned int)&l.fields[2];l.fields[0]=0xfffffffd;l.fields[2]=0x40;status=__imp__NtQueryFullAttributesFile(&l.fields[0],l.info);if(status>=0){unsigned int *q=out; q[0]=l.info[12];q[1]=l.info[0];q[2]=l.info[1];q[3]=l.info[2];q[4]=l.info[3];q[5]=l.info[4];q[6]=l.info[5];q[7]=l.info[10];q[8]=l.info[9];return 1;}_func_0010AAD1(status);return 0;}
+int __stdcall func_0010F1F7(const char*name,unsigned int unused,unsigned int*out){extern void (__stdcall *__imp__RtlInitAnsiString)(void*,const char*);extern int (__stdcall *__imp__NtQueryFullAttributesFile)(void*,void*);extern void __stdcall _func_0010AAD1(int);struct L{unsigned int info[14];unsigned int oa[3];unsigned int str[2];} l;int status;__imp__RtlInitAnsiString(l.str,name);l.oa[1]=(unsigned int)l.str;l.oa[0]=0xfffffffd;l.oa[2]=0x40;status=__imp__NtQueryFullAttributesFile(l.oa,l.info);if(status>=0){out[0]=l.info[12];out[1]=l.info[0];out[2]=l.info[1];out[3]=l.info[2];out[4]=l.info[3];out[5]=l.info[4];out[6]=l.info[5];out[7]=l.info[11];out[8]=l.info[10];return 1;}_func_0010AAD1(status);return 0;}
 #pragma optimize("", on)
 
 #pragma optimize("", on)
