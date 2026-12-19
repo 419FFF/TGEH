@@ -375,7 +375,7 @@ void func_000844E0(void)
   int func_00110370(void *);
   void func_00122A70();
   char *func_001229B0(char *);
-  void func_0012F120(float *, int);
+  void func_0012F120(float *);
   struct { int a; int b; int c; void *d; void *e; int f; int g; } s;
   unsigned int i;
 
@@ -395,7 +395,7 @@ void func_000844E0(void)
     *(float *)(D_002FBBD0 + 0xec) = 10.0f;
     *(float *)(D_002FBBD0 + 0xf0) = 1000000.0f;
     *(float *)(D_002FBBD0 + 0x104) = 1.0f;
-    func_0012F120(&D_002FBB90, 0);
+    func_0012F120(&D_002FBB90);
     D_002FBB90 = -D_002FBB90;
     D_002FBBB8 = -D_002FBBB8;
   }
