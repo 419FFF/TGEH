@@ -226,6 +226,32 @@ void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts
   D_00329380--;
 }
 
+void func_001206B0(void)
+{
+    extern int D_003292E0, D_00329330;
+    extern char *D_00329338;
+    extern char D_00325314[];
+    int func_000688D0(...);
+    char *func_00124BF0(...);
+    char *p;
+    int saved;
+    func_000688D0();
+    if (D_003292E0 != 0) {
+        saved = D_00329330;
+        *(int *)(D_00329338 + D_003292E0 * 0x60 - 0x5c) = 0;
+        for (p = func_00124BF0(D_00329338); p != 0; p = *(char **)(p + 4)) {
+            char *o = *(char **)(p + 8);
+            if (*(int *)(D_00325314 + *(unsigned char *)(o + 0x22) * 0x1c) != 0) {
+                D_00329330 = *(int *)(p + 0x50);
+                (*(void (**)(char *, char *, int))(D_00325314 + *(unsigned char *)(o + 0x22) * 0x1c))(o, p + 0x10, 1);
+                func_000688D0();
+            }
+        }
+        D_00329330 = saved;
+        D_003292E0 = 0;
+    }
+}
+
 #pragma optimize("y", on)
 void func_00120750(char* camera, int* viewport)
 {
