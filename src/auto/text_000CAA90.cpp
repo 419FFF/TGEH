@@ -42,13 +42,13 @@ void func_000CAB50(void)
 
 void func_000CABE0(void)
 {
- extern float D_001D27F4,D_0031A9D8,D_001D27B8,D_001D27B0,D_001D27FC;
+ extern float D_001D27F4,D_0031A9D8,D_001D27B8,D_001D27B0;
  extern int D_0031A9EC;
- int func_00116130(...);
+ int func_00116130(int,float);
  float value=D_001D27F4-D_0031A9D8;
- if(value>=D_001D27B8) value=D_001D27B8;
- else if(value<D_001D27B0) value=D_001D27B0;
- func_00116130(D_0031A9EC,value*D_001D27FC);
+ if(value<D_001D27B8) value=D_001D27B8;
+ else if(value>D_001D27B0) value=D_001D27B0;
+ func_00116130(D_0031A9EC,value*100.0f);
 }
 
 #pragma optimize("y", on)
