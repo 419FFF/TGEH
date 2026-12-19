@@ -627,9 +627,13 @@ extern int _D_001E7EAC[];
 int _func_0012BC90(int a, int b)
 {
     int c = _D_001E7EA8[a];
-    if (b < 0 && a != 0)
-        return c + ((c - _D_001E7EA8[a - 1]) * b) / 128;
-    return c + ((_D_001E7EAC[a] - c) * b) / 128;
+    if (b < 0 && a != 0) {
+        int *p = &_D_001E7EA8[a];
+        c += ((c - p[-1]) * b) / 128;
+    } else {
+        c += ((_D_001E7EAC[a] - c) * b) / 128;
+    }
+    return c;
 }
 
 void func_0012BCF0(int param_1)
