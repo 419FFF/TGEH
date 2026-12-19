@@ -65,10 +65,13 @@ int __stdcall func_0010EEF9(void*a,void*b){extern void __stdcall XcSHAFinal(void
 
 #pragma optimize("s", on)
 int __stdcall func_0010EF23(unsigned int a, unsigned int b){extern void __stdcall func_0010AAA3(unsigned int);extern int D_003252D8;
-if(a<2) return (int)func_0010EDC7(a,b);
-if(a==2||a==4) return (int)func_0010EEA9();
-if(a==8) return ((int (__stdcall *)(unsigned int))D_003252D8)(a);
-func_0010AAA3(0x32);return -1;}
+int r;
+switch(a){
+case 0: case 1: r=(int)func_0010EDC7(a,b); break;
+case 2: case 4: r=(int)func_0010EEA9(); break;
+case 8: r=((int (__stdcall *)(unsigned int))D_003252D8)(a); break;
+default: func_0010AAA3(0x32); r=-1;}
+return r;}
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
