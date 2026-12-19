@@ -3,6 +3,12 @@ struct FpuG_00142E65 { unsigned f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1; };
 /* 47 functions from 0x001427DE to 0x00143780, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+extern "C" unsigned long __readfsdword(unsigned long);
+extern "C" unsigned char __readfsbyte(unsigned long);
+#pragma intrinsic(__readfsdword, __readfsbyte)
+extern int D_003252D4;
+extern int D_0037C40C;
+void __stdcall func_00142902(int);
 
 unsigned int _func_001427DE(int *a0, unsigned int a1, unsigned int a2, unsigned int a3, unsigned int *a4, int a5, unsigned int a6, unsigned int a7) { int func_00142ACC(...); int func_00142085(...); int func_001425FF(...); unsigned int r=1; if ((*a4 & 0x1fffffff)!=0x19930520) func_00142ACC(); if ((*(unsigned char *)(a0+1)&0x66)!=0) { if(a4[1]!=0 && a5==0) func_00142085(a1,a3,a4,0xffffffff); } else if(a4[3]!=0) func_001425FF(a0,a1,a2,a3,a4,a7,a5,a6); return r; }
 
