@@ -186,7 +186,7 @@ int __stdcall func_0010BED0(void *h, int *out)
     return 1;
 }
 
-int __stdcall func_0010BF0E(void *h,int *out){int __stdcall func_0010BED0(void*,int*);void __stdcall func_0010AAA3(unsigned int);int local[2];if(!func_0010BED0(h,local))local[0]=-1;else{if(out)*out=local[1];if(local[0]==-1)func_0010AAA3(0);}return local[0];}
+int __stdcall func_0010BF0E(void *h,int *out){int __stdcall func_0010BED0(void*,int*);void __stdcall func_0010AAA3(unsigned int);int local[2];if(func_0010BED0(h,local)){if(out)*out=local[1];if(local[0]==-1)func_0010AAA3(0);}else local[0]=-1;return local[0];}
 
 #pragma optimize("s", on)
 typedef long (__stdcall *NtCreateFn)(void*, unsigned long, void*, void*, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long);
