@@ -24,8 +24,16 @@ int _func_00141FF5(void *a, void *b, unsigned int *c) {
   return 1;
 }
 
-int _func_00142067(unsigned int **p) { extern int _func_00142880(void); extern int _func_00142A90(void); if (**p != 0xe06d7363) return 0; *(volatile unsigned int *)(_func_00142880()+0x80) &= 0; return _func_00142A90(); }
-
+#pragma optimize("s", on)
+int func_00142067(unsigned int **p)
+{
+  int *func_00142880(...);
+  int func_00142A90(...);
+  if (**p != 0xe06d7363) return 0;
+  func_00142880()[0x20] = 0;
+  return func_00142A90();
+}
+#pragma optimize("", on)
 void _func_00142085(void *a, int b, int c, void *d) { extern int _D_001E20E0; extern void _func_0013EEE4(int,int); _func_0013EEE4((int)&_D_001E20E0,16); }
 
 void func_00142138(void)
@@ -37,7 +45,21 @@ void func_00142138(void)
   }
 }
 
-int _func_00142153(void *a, int b) { extern int _D_001E20F8; extern void _func_0013EEE4(int,int); extern void _func_0013F5D2(int,int); extern void _func_0013EF1F(void); _func_0013EEE4((int)&_D_001E20F8,8); if(a) { int *q=*(int **)((char *)a+0x1c); int x=q[1]; if(x) _func_0013F5D2(x,*(int *)((char *)a+0x18)); } _func_0013EF1F(); return b != 0; }
+void func_00142153(void *a, char b)
+{
+  void __stdcall func_0013F5D2(int, int);
+  __declspec(noreturn) void func_00142A90(void);
+  if (a) {
+    int x = (*(int **)((char *)a + 0x1c))[1];
+    if (x) {
+      __try {
+        func_0013F5D2(*(int *)((char *)a + 0x18), x);
+      } __except (b != 0) {
+        func_00142A90();
+      }
+    }
+  }
+}
 
 int __fastcall _func_00142198(int *p, int a) { int x=a+*p; if(p[1]>=0) x += p[1]+*(int *)(*(int *)(p[1]+a)+p[2]); return x; }
 
@@ -90,7 +112,7 @@ void __fastcall func_0014235E(unsigned char *self, int off, int *obj, int *hdr)
 #pragma optimize("s", on)
 int _func_001424CE(void) { return 1; }
 #pragma optimize("", on)
-void _func_001424DA(void *a) { extern void _func_0014235E(int); extern void _func_0013F5D9(int,int); extern void _func_0013F5A2(int,int); extern void _func_00142085(void); extern int _func_001421B7(void); if(a) _func_0014235E((int)a); _func_0013F5D9(0,0); _func_00142085(); if(_func_001421B7()) _func_0013F5A2(0,0); }
+void _func_001424DA(int a,int b,int c,int d,int e,int f) { extern void _func_0014235E(int); extern void __stdcall _func_0013F5D9(int,int); extern void __stdcall _func_0013F5A2(int,int); extern void _func_00142085(int,int,int,int); extern int _func_001421B7(int,int,int,int,int,int); int s; _func_0014235E(a); _func_0013F5D9(f?f:s,a); _func_00142085(s,c,d,0); if(int r=_func_001421B7(a,s,b,d,e,0x100)) _func_0013F5A2(r,s); }
 
 #pragma optimize("sy", off)
 #pragma optimize("s", on)
