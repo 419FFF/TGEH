@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <xmmintrin.h>
+struct Bit20 { char pad[0x20]; unsigned short b0:1; };
 
 #pragma optimize("y", on)
 void _func_000E61A0(void)
@@ -108,7 +109,7 @@ skip:
 
 void func_000E6540(undefined4 a,int p){extern int D_001E5840;int func_0012F120(...);int func_0012F2E0(...);int func_001105E0(...);int func_00110000(...);int func_00110330(...);int i=0;char t[48];if(D_001E5840){int*item=(int*)(p+0x44);int*out=(int*)(p+0x2c4);do{func_0012F120(t);float f=(float)i*(float)(*(int*)(p+0x44)+0x38);f=f+f;*(int*)(t+0x30)=0;*(int*)(t+0x34)=0;*(float*)(t+0x38)=f;*((char*)item+8)=1;*out=(int)item;func_0012F2E0(t,p);func_001105E0(*(int*)(*item+0x2c),t,0);func_00110000(*(int*)(*item+0x2c));func_00110330(*(int*)(*item+0x2c),1);i++;out++;item+=4;}while(i!=D_001E5840);}}
 
-void func_000E6600(undefined4 a,int p){int func_0009CBE0(...);int func_0013E469(...);int func_00110300(...);extern char D_001DBD80,D_001DC1E8;char tmp[52];*(int*)(p+0xba4)=func_0009CBE0(&D_001DBD80);int i=0;int*out=(int*)(p+0xb90);do{i++;func_0013E469(tmp,&D_001DC1E8,i);int x=func_00110300(*(int*)(*(int*)(p+0xba4)+0x2c),tmp,0x18);*out=x;*(unsigned char*)(x+0x20)|=1;out++;}while(i!=4);short*q=(short*)(*(int*)(p+0xb90)+0x20);*q-=1;*(int*)(p+0xb8c)=3;*(int*)(p+0xba0)=0xbf800000;}
+void func_000E6600(undefined4 a,int p){int func_0009CBE0(...);int func_0013E469(...);unsigned char *func_00110300(...);extern char D_001DBD80,D_001DC1E8;char tmp[52];int i;int n;unsigned char **out;unsigned char *x;*(int*)(p+0xba4)=func_0009CBE0(&D_001DBD80);i=0;out=(unsigned char**)(p+0xb90);do{n=i+1;func_0013E469(tmp,&D_001DC1E8,n);x=func_00110300(*(int*)(*(int*)(p+0xba4)+0x2c),tmp,0x18);*out=x;x[0x20]|=1;i=n;out++;}while(i!=4);(*(short*)(*(char**)(p+0xb90)+0x20))--;*(int*)(p+0xb8c)=3;*(int*)(p+0xba0)=0xbf800000;}
 
 void func_000E6690(int a, char *p)
 {
