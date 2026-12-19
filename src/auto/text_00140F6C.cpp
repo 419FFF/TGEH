@@ -91,14 +91,14 @@ int __cdecl _func_00141473(unsigned int p) {
  return r;
 }
 
-void __cdecl _func_001414A2(int value, int object)
+void func_001414A2(int i, int p)
 {
-  if (value >= 0x14) {
-    RtlEnterCriticalSection(object + 0x20);
-  } else {
-    extern int __cdecl _func_00143691(int);
-    _func_00143691(value + 0x10);
-  }
+    void func_00143691(int);
+    if (i < 0x14) {
+        func_00143691(i + 0x10);
+        return;
+    }
+    RtlLeaveCriticalSection(p + 0x20);
 }
 
 extern char _D_002E8C58[];
