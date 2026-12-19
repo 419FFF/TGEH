@@ -99,19 +99,19 @@ int __stdcall func_0010EF78(int *p, int a, int b)
     return func_0010EEDF(p, a, b);
 }
 
+#pragma optimize("s", on)
 int __stdcall func_0010EFC6(unsigned int *p, unsigned char *a)
 {
-    unsigned int mode = *p;
-    if (mode > 1) {
-        if (mode == 2 || mode == 4) return func_0010EEF9(p, a);
-        if (mode == 8) return ((int (__cdecl *)(void *, void *))D_003252E0)(p, a);
-        return 0x32;
+    int r;
+    switch (*p) {
+    case 0: case 1: r = func_0010EE47(p, a); break;
+    case 2: case 4: r = func_0010EEF9(p, a); break;
+    case 8: r = ((int (__stdcall *)(void *, void *))D_003252E0)(p, a); break;
+    default: r = 0x32;
     }
-    return func_0010EE47(p, a);
+    return r;
 }
-
-#pragma optimize("s", on)
-#pragma optimize("y", off)
+#pragma optimize("", on)
 int __stdcall func_0010F00B(void *dir, char *buf)
 {
   struct 
