@@ -428,9 +428,31 @@ int __stdcall func_0010A157(int path) { int __stdcall func_0010AAD1(int);int fun
 
 int _func_0010A1F6(void) { extern void _func_0010B733(void);extern void _func_0010B1BB(void);extern void _func_0010B6A6(void);extern void _func_0010B64E(void);extern void _func_001099A0(int,int,int);extern int __stdcall _func_0010B145(int,int,int);extern unsigned int D_003252D4;extern char* __stdcall NtCurrentTeb(void);_func_0010B733();_func_0010B1BB();char*t=NtCurrentTeb();int* p=*(int**)(*(int*)(t+0x20)+0x250);char*q=p?*(char**)((char*)p+0x24):0;if(q){int d=*(int*)(*(int*)(t+4)+D_003252D4*4)-*(int*)(t+0x50);*q=1;*(int*)(q+4)=d+8;}_func_0010B6A6();_func_0010B64E();_func_001099A0(0,0,0);_func_0010B145(1,1,0);return 0;}
 
-void _func_0010A26A(void) { extern int *D_00010118;extern int D_00010108,D_00010000,D_001DEF50,D_001DEF40,D_001DEF44,D_0037C07C;extern int *D_001DEF48;extern int _func_0010A1F6(void);extern int __stdcall _func_0010BA25(int,int,int,void*,int,int);extern int __stdcall _func_0010B145(int,int,int);extern int __stdcall _func_0010B7F8(int);int*p=D_00010118;int a=D_00010108-(int)p+(int)&D_00010000;if(a<*p)*p=a;int n=(((D_001DEF50-D_001DEF40)+D_001DEF44+15)&0xfffffff0)+4;D_0037C07C=n;*D_001DEF48=n/-4;int zero=0;int r=_func_0010BA25(zero,zero,zero,_func_0010A1F6,zero,zero);if(!r)_func_0010B145(1,1,zero);_func_0010B7F8(r);}
-
+#pragma optimize("s", on)
 #pragma optimize("y", on)
+void func_0010A26A(void)
+{
+  extern unsigned int *D_00010118;
+  extern unsigned int D_00010108, D_00010000, D_001DEF50, D_001DEF40, D_001DEF44;
+  extern int D_0037C07C;
+  extern int *D_001DEF48;
+  extern int func_0010A1F6(void);
+  extern int __stdcall func_0010BA25(int, int, void *, int, int, int);
+  extern int __stdcall func_0010B145(int, int, int);
+  extern int __stdcall func_0010B7F8(int);
+  unsigned int *p = D_00010118;
+  unsigned int a = D_00010108 - (unsigned int)p + (unsigned int)&D_00010000;
+  if (a < *p)
+    *p = a;
+  int n = (((D_001DEF50 - D_001DEF40) + D_001DEF44 + 15) & 0xfffffff0) + 4;
+  D_0037C07C = n;
+  *D_001DEF48 = n / -4;
+  int r = func_0010BA25(0, 0, func_0010A1F6, 0, 0, 0);
+  if (!r)
+    func_0010B145(1, 1, 0);
+  func_0010B7F8(r);
+}
+#pragma optimize("", on)
 int __stdcall func_0010A2DC(char *param_1, int param_2, int *param_3)
 {
   int func_0013F116(...);
@@ -486,17 +508,37 @@ done:
     return result;
 }
 
-int __stdcall func_0010A3F2(int *result,int *status,int *buffer) {
- extern int* __declspec(dllimport) LaunchDataPage;
- int *p=0; int active=0; *status=-1; *result=0;
- if(LaunchDataPage && (p=(int*)*LaunchDataPage)!=0) {
-  if((*((unsigned char*)p+0x214)&1)){*status=p[0x86];*result=(int)&p[0x87];active=1;}
-  else *status=*p;
- }
- if(*status!=-1){int *src=p?(int*)((char*)p+0x400):status;int i;for(i=0;i<0x300;i++)buffer[i]=src[i];}
- return active;
+extern "C" void *memcpy(void *, const void *, unsigned int);
+#pragma intrinsic(memcpy)
+#pragma optimize("y", off)
+int __stdcall func_0010A3F2(int *result, int *status, int *buffer)
+{
+  int *p;
+  unsigned int *q;
+  int active;
+  *status |= -1;
+  active = 0;
+  *result = active;
+  if ((int)LaunchDataPage != active && (p = (int *)*LaunchDataPage) != (int *)active) {
+    q = (unsigned int *)((char *)p + 0x214);
+    if (*q & 1) {
+      q++;
+      *status = *q;
+      q++;
+      active = 0;
+      *result = (int)q;
+      active++;
+    } else {
+      *status = *p;
+    }
+  } else {
+    p = status;
+  }
+  if (*status != -1)
+    memcpy(buffer, (char *)p + 0x400, 0xc00);
+  return active;
 }
-
+#pragma optimize("y", on)
 int __stdcall func_0010A456(char *out,unsigned int capacity) {
  extern int __stdcall func_0010AA16(char*,char*,unsigned int);extern int D_001E62C8,D_001DED54;
  union {char data[0x210];struct{unsigned short len,max;char*buf;} us;} u;
