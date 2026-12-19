@@ -32,8 +32,9 @@ int func_000492F0(int param_1, unsigned int *param_2, unsigned int *param_3) {
 int func_0013E469(...);
 int func_0009CBE0(...);
 int func_00012D60(...);
-void _func_000493C0(void){extern unsigned char D_001D4E38,D_001D4E44,D_001D4E28;extern unsigned short D_001D4E34;extern unsigned D_001D4E20,D_001D4E24,D_001D4E2C,D_001D4E30;char local[256];int i=0;do{int q=i/3,r=i%3,p;if(q){func_0013E469(local,&D_001D4E44,i-2);}else{func_0013E469(local,&D_001D4E38,i+1);}p=func_0009CBE0(local);if(q){*(unsigned*)(p+0x130)=D_001D4E2C;*(unsigned*)(p+0x134)=D_001D4E30;*(unsigned short*)(p+0x138)=D_001D4E34;}else{*(unsigned*)(p+0x130)=D_001D4E20;*(unsigned*)(p+0x134)=D_001D4E24;*(unsigned char*)(p+0x138)=D_001D4E28;}*(int*)(p+0x13c)=r;func_00012D60(p,31);i=i+1;}while(i!=6);}
-
+extern "C" char *strcpy(char *, const char *);
+#pragma intrinsic(strcpy)
+void _func_000493C0(void){int func_0013E469(...);int func_0009CBE0(...);int func_00012D60(...);char local[256];int i=0;do{int q=i/3,r=i%3,p;char *s;if(q!=0)func_0013E469(local,"jason_%i",i-2);else func_0013E469(local,"freddie_%i",i+1);p=func_0009CBE0(local);s=(char*)(p+0x130);if(q!=0)strcpy(s,"jasonshed");else strcpy(s,"fredshed");*(int*)(s+0xc)=r;func_00012D60(p,0x1f);i++;}while(i!=6);}
 void func_00049480(void) {
     extern int D_002EEB78;
     extern int D_002EEB7C;
