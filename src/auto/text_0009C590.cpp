@@ -154,29 +154,7 @@ int func_0009CC90(int param1, int param2)
   return 0;
 }
 
-int func_0009CD40(int param1, int param2)
-{
-  int func_0009C510(...), func_0009C590(...), func_0011B4F0(...);
-  char local[0x100], local2[0x100];
-  func_0009C510(param2, local, local2);
-  if (param1 == 0) param1 = func_0009C590(local);
-  int object = *(int *)(param1 + 0x1c);
-  unsigned int count = *(unsigned int *)(object + 0x24);
-  unsigned int offset;
-  unsigned int i;
-  i = 0;
-  if (count > 0) {
-    offset = 0;
-    do {
-      if (func_0011B4F0(*(int *)(*(int *)(object + 0x28) + offset + 0x40), local2) == 0)
-        return i * 0x70 + *(int *)(object + 0x28);
-      ++i;
-      offset += 0x70;
-      count = *(unsigned int *)(object + 0x24);
-    } while (i < count);
-  }
-  return 0;
-}
+int func_0009CD40(int p,int q) { int func_0009C510(...),func_0009C590(...),func_0011B4F0(...); char x[512]; int *s; int i; func_0009C510(q,x,x+256); if(!p)p=func_0009C590(x); s=*(int **)(p+28); i=0; if((unsigned)s[9]>0) { do { if(!func_0011B4F0(*(int *)((char *)s[10]+i*112+64),x+256)) return (int)((char *)s[10]+i*112); ++i; } while((unsigned)i<(unsigned)s[9]); } return 0; }
 
 void func_0009CDE0(int self)
 {
