@@ -154,11 +154,9 @@ void func_0010FBA0(int p, int value)
  int func_00116A90(...),func_0011C3B0(...),func_0011C3E0(...),func_00116FB0(...);
  extern int *D_00326128;
  int obj=*(int *)(p+0x2c);
- int old;
  if(!obj) return;
- old=*(int *)(obj+0x10);
- *(int *)(obj+0x10)=value;
- if(old!=0) {
+ if(*(int *)(obj+0x10)!=0) {
+  *(int *)(obj+0x10)=value;
   if(value==0) {
    int *it=D_00326128;
    while(it) {
@@ -172,6 +170,7 @@ void func_0010FBA0(int p, int value)
   }
   return;
  }
+ *(int *)(obj+0x10)=value;
  {
   int h=func_00116A90(0xc,1,1);
   func_0011C3B0(&D_00326128,h,p);
