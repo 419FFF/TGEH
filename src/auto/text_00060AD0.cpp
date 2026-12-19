@@ -11,7 +11,31 @@ static inline float Lerp61(const float &a, const float &b, const float &t) { ret
 
 unsigned char func_00060AD0(int param_1, int param_2, int param_3){int func_001100A0(...);int func_0012F810(...);unsigned char func_0011B020(...);int func_0012F730(...);char local_30[16],local_20[16],local_10[16];int pos;if(*(unsigned char *)(param_1+0xd0)&2)return 0;func_001100A0(param_1,&pos);func_0012F810(local_20,param_2,pos);func_0012F810(local_30,param_3,pos);if(func_0011B020(param_1,local_20,local_30,local_10,0,0)){func_0012F730(param_3,local_10,pos);return 1;}return 0;}
 
-unsigned char func_00060B60(int p1,int *p2,int *p3){extern int D_002EEF74,D_002EEF78,D_00307C08;int func_00060AD0(...);int v0=p2[0],v1=p2[1],v2=p2[2],v3=p2[3];unsigned char result=0;unsigned int i=0;int list=D_002EEF74;if(D_002EEF78){while(i<(unsigned int)D_002EEF78){int obj=((int *)list)[i];int *q=*(int **)(obj+0x2c);if(list!=D_00307C08||!q||!(*(unsigned char *)(*q+0x20)&1)){if(func_00060AD0(obj,p1,&v0)){if(p3==0)return 1;result=1;}}i++;}}if(p3){p3[0]=v0;p3[1]=v1;p3[2]=v2;p3[3]=v3;}return result;}
+unsigned char func_00060B60(int p1, int *p2, int *p3)
+{
+  extern int *D_002EEF74; extern unsigned int D_002EEF78; extern int *D_00307C08;
+  int func_00060AD0(...);
+  int v[4];
+  unsigned char result = 0;
+  unsigned int i;
+  v[0] = p2[0]; v[1] = p2[1]; v[2] = p2[2]; v[3] = p2[3];
+  for (i = 0; i < D_002EEF78; i++) {
+    if (D_002EEF74 == D_00307C08) {
+      int *q = *(int **)(D_002EEF74[i] + 0x2c);
+      if (q && (*(unsigned char *)(*q + 0x20) & 1))
+        continue;
+    }
+    if ((unsigned char)func_00060AD0(D_002EEF74[i], p1, v)) {
+      if (p3 == 0)
+        return 1;
+      result = 1;
+    }
+  }
+  if (p3) {
+    p3[0] = v[0]; p3[1] = v[1]; p3[2] = v[2]; p3[3] = v[3];
+  }
+  return result;
+}
 
 unsigned char func_00060C20(int p1,unsigned int *p2,unsigned int *p3){
 extern unsigned int D_002EEF78; extern int D_002EEF74,D_00313B1C,D_0032F724,D_0032F72C,D_0032F718,D_0032F71C,D_0032F714; extern int *D_0032F710; extern float D_0032F73C,D_0032F738,D_0032F734,D_0032F740; extern unsigned char D_0032F720,D_0032F728,D_0032F730;
