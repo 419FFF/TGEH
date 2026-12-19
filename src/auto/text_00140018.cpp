@@ -20,21 +20,26 @@ double _func_00140040(double x)
 extern double _D_002E8C04;
 int __cdecl func_00140205(void) { return 0; }
 
-void _func_0014022D(char *s) {
- extern int _D_002E8EE0; extern unsigned char *_D_002E8ED8; extern unsigned char _D_002E8EE4;
- extern int _func_0014169F(int); extern int _func_0014167E(int,int);
- int r;
- char ch;
- r=_func_0014169F((signed char)*s);
- if(r!=0x65) {
-  do {
-   ++s; ch=*s;
-   if(_D_002E8EE0>1) r=_func_0014167E((signed char)ch,4);
-   else r=_D_002E8ED8[(unsigned char)ch*2]&4;
-  } while(r!=0);
- }
- ch=*s; *s=_D_002E8EE4;
- do { ++s; char next=*s; *s=ch; ch=next; } while(*s!='\0');
+void _func_0014022D(char *s)
+{
+    extern int _D_002E8EE0; extern unsigned char *_D_002E8ED8; extern unsigned char _D_002E8EE4;
+    extern int _func_0014169F(int); extern int _func_0014167E(int,int);
+    int r;
+    char ch, next;
+    if (_func_0014169F(*s) != 0x65) {
+        do {
+            ++s;
+            if (_D_002E8EE0 > 1) r = _func_0014167E(*s, 4);
+            else r = _D_002E8ED8[*s * 2] & 4;
+        } while (r != 0);
+    }
+    ch = *s;
+    *s++ = _D_002E8EE4;
+    do {
+        next = *s;
+        *s = ch;
+        ch = next;
+    } while (*s++);
 }
 
 int _func_00140285(char *p) {
@@ -67,7 +72,18 @@ int _func_001403F4(int* spec,int width,int prec,int mode) { int func_00144EDD(..
 
 char* __fastcall _func_00140452(int* spec,char* out,int digits,char mode) { extern char D_002E8EE4; int _func_00140328(...); int n=spec[1]; if(mode && n-1==digits){int off=(spec[0]==45)+n-1;out[off]='0';out[off+1]=0;} if(*spec==45)*out='-'; if(n<1){_func_00140328(out,0);*out='0';} if(digits>0){out[n]=D_002E8EE4;} return out; }
 
-int _func_001404F9(int* p,int width,int prec) { int func_00144EDD(...); int func_00144DA4(...); int func_00140452(...); unsigned char temp[24]; int sign; int len; func_00144EDD(p[0],p[1],&sign,temp); int adjust=(sign==45); int pos=len+prec; func_00144DA4(adjust+width,pos,&sign); func_00140452(width,prec,0); return width; }
+extern int func_00144EDD(int, int, int *, char *);
+extern int func_00144DA4(int, int, int *);
+extern int func_00140452(int, int, int);
+int func_001404F9(int *p, int width, int prec)
+{
+    char temp[24];
+    int f[4];
+    func_00144EDD(p[0], p[1], f, temp);
+    func_00144DA4((f[0] == 0x2d) + width, f[1] + prec, f);
+    func_00140452(width, prec, 0);
+    return width;
+}
 
 void func_0014054B(unsigned int *p,int a,int b,unsigned int d){int func_00144EDD(...);int func_00144DA4(...);int func_0014034B(...);int func_00140452(...);char buf[24];int n;int q;func_00144EDD(p[0],p[1],&n,buf);int i=n-1;int *marker=(int*)buf;char *s=(char*)((n==45)+a);func_00144DA4(s,b,&n);int t=n-1;if(t>=-4&&t<b){if(i<t){char *z=s;while(*z++){}z[-2]=0;}func_00140452(a,b,1);}else func_0014034B(a,b,d,1);}
 
