@@ -3,6 +3,42 @@
 struct Vec3_C1BD0 { float x, y, z; };
 
 #pragma optimize("y", on)
+void func_000C1B00(void)
+{
+  extern int D_00314E74;
+  extern int D_00314EC4;
+  extern int D_00314ECC;
+  extern int D_00314ED0;
+  extern int D_00314ED4;
+  extern float D_001D35FC;
+  extern float D_001D7FA0;
+  extern float D_00314EC8;
+  extern float D_00314EE0[];
+  extern char D_001D9AAC;
+  int func_0009C590(...);
+  int func_00110060(...);
+  int func_00115170(...);
+  int func_0012F2E0(...);
+  int func_0012ED20(...);
+  int *new_var;
+  int func_0012E590(...);
+  __declspec(align(16)) float a[16];
+  __declspec(align(16)) float b[16];
+  D_00314E74 = func_0009C590(&D_001D9AAC);
+  new_var = &(*((int *) (D_00314E74 + 0x2c)));
+  func_00110060(*new_var, a);
+  func_00115170(*((int *) (D_00314E74 + 0x98)), 0, b);
+  func_0012F2E0(b, a);
+  D_00314EC4 = *((int *) (&b[12]));
+  D_00314EC8 = ((double) b[13]) + D_001D35FC;
+  D_00314ECC = *((int *) (&b[14]));
+  D_00314ED0 = *((int *) (&b[15]));
+  func_0012ED20(D_00314EE0, &a[8], 0xc4480000);
+  func_0012E590(D_00314EE0, &b[12]);
+  D_00314ED4 = 0;
+  D_00314EE0[1] = ((double) D_00314EE0[1]) + D_001D7FA0;
+}
+
 void func_000C1BD0(void)
 {
   extern int D_00314ED4, D_00308158, D_00307DF8, D_00313B60, D_00314E74;
