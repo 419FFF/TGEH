@@ -311,48 +311,54 @@ LAB_000023b1:
   return uVar8;
 }
 
-void __cdecl _func_00044BC0(int param_1)
+void func_00044BC0(int param_1)
 {
-  extern void __cdecl _func_00047040(int);
-  extern void __cdecl _func_000487A0(int, int);
-  extern void __cdecl _func_00116FB0(int);
-  extern void __cdecl _func_000128D0(int);
-  extern int _D_00307D10;
-  extern int _D_002EEAE4[];
-  extern int _D_002EEAE0[];
-  int iVar1 = *(int *)(param_1 + 0x110);
-  int iVar2, iVar3;
-  int i = 0;
-  if (*(int *)(iVar1 + 0x258) != 0) {
-    iVar2 = *(int *)(*(int *)(iVar1 + 0x258) + 0x110);
-    *(int *)(iVar2 + 0x25c) = 0;
-    *(int *)(iVar2 + 0x714) = 0;
-    *(int *)(iVar2 + 0x710) = 0;
-    *(int *)(iVar1 + 0x258) = 0;
-    _func_00047040(*(int *)(iVar1 + 0x6c));
+  int func_00047040(...);
+  int func_000487A0(...);
+  extern undefined4 D_00307D10;
+  int func_00116FB0(...);
+  int func_000128D0(...);
+  extern undefined D_002EEAE4;
+  extern undefined4 D_002EEAE0;
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  iVar1 = *((int *) (param_1 + 0x110));
+ iVar4 = 0; if ((*((int *) (iVar1 + 600))) != 0) {
+    iVar2 = *((int *) ((*((int *) (iVar1 + 600))) + 0x110));
+    *((undefined4 *) (iVar2 + 0x25c)) = 0;
+    *((undefined4 *) (iVar2 + 0x714)) = 0;
+    *((undefined4 *) (iVar2 + 0x710)) = 0;
+    *((undefined4 *) (iVar1 + 600)) = 0;
+    func_00047040(*((undefined4 *) (iVar1 + 0x6c)));
   }
-  if (*(int *)(iVar1 + 0x25c) != 0) {
-    iVar2 = *(int *)(param_1 + 0x110);
-    iVar3 = *(int *)(*(int *)(iVar1 + 0x25c) + 0x110);
-    *(int *)(iVar2 + 0x25c) = 0;
-    *(int *)(iVar2 + 0x714) = 0;
-    *(int *)(iVar2 + 0x710) = 0;
-    *(int *)(iVar3 + 0x258) = 0;
-    _func_00047040(*(int *)(iVar3 + 0x6c));
+  if ((*((int *) (iVar1 + 0x25c))) != 0)
+  {
+    iVar2 = *((int *) (param_1 + 0x110));
+    iVar3 = *((int *) ((*((int *) (iVar1 + 0x25c))) + 0x110));
+    *((undefined4 *) (iVar2 + 0x25c)) = 0;
+    *((undefined4 *) (iVar2 + 0x714)) = 0;
+    *((undefined4 *) (iVar2 + 0x710)) = 0;
+    *((undefined4 *) (iVar3 + 600)) = 0;
+    func_00047040(*((undefined4 *) (iVar3 + 0x6c)));
   }
-  _func_000487A0(_D_00307D10, *(int *)(iVar1 + 0x6c));
-  _func_00116FB0(iVar1);
-  _func_000128D0(param_1);
-  do {
-    if (_D_002EEAE4[i] == param_1) {
-      int n = _D_002EEAE0[0];
-      int v = _D_002EEAE0[n];
-      _D_002EEAE0[0] = n - 1;
-      _D_002EEAE4[i] = v;
+  func_000487A0(D_00307D10, *((undefined4 *) (iVar1 + 0x6c)));
+  func_00116FB0(iVar1);
+  func_000128D0(param_1);
+  do
+  {
+    if ((*((int *) (((undefined *) (&D_002EEAE4)) + (iVar4 * 4)))) == param_1)
+    {
+      *((undefined4 *) (((undefined *) (&D_002EEAE4)) + (iVar4 * 4))) = *((undefined4 *) (((undefined *) (&D_002EEAE0)) + (D_002EEAE0 * 4)));
+      D_002EEAE0 = -1;
+      D_002EEAE0 = D_002EEAE0 + D_002EEAE0;
       return;
     }
-    i++;
-  } while (i < 3);
+    iVar4 = iVar4 + 1;
+  }
+  while (iVar4 < 3);
+  return;
 }
 
 void __cdecl func_00044C90(int p, float *v) { extern int __cdecl _func_000F8F40(int); int x=_func_000F8F40(*(int*)(p+0x2c)); v[2]=(float)(x+1); }
@@ -473,7 +479,7 @@ void func_000450D0(void)
   return;
 }
 
-void func_000450F0(void) { extern float _D_002EEB70,_D_001D29E0,_D_001D4D34; extern int _D_00313AB8,_D_002EEB04; extern void __cdecl func_00120E00(int); extern void __cdecl func_00120EA0(int,int,int,int); extern void __cdecl func_00120ED0(int,int); extern void __cdecl func_00120E70(float,float,float,float); extern void __cdecl func_00120F60(float); extern void __cdecl func_00120F70(float); extern void __cdecl func_00120F80(float,float); extern void __cdecl func_00120E50(float,float); extern void __cdecl func_00121990(int); double a=(double)_D_002EEB70; if(a<=(double)_D_001D29E0)return; func_00120E00(_D_00313AB8);func_00120EA0(1,1,0,0);func_00120ED0(4,5);func_00120E70(1.f,1.f,1.f,1.f);a=(double)_D_002EEB70*_D_001D4D34;func_00120F60((float)a);a=(double)_D_002EEB70*_D_001D4D34;func_00120F70((float)a);a=(double)_D_002EEB70*_D_001D4D34;func_00120F80((float)a,(float)a);func_00120E50(320.f,240.f);func_00121990(_D_002EEB04);}
+void func_000450F0(void) { extern float _D_002EEB70,_D_001D29E0,_D_001D4D34; extern int _D_00313AB8,_D_002EEB04; extern void __cdecl func_00120E00(int); extern void __cdecl func_00120EA0(int,int,int,int); extern void __cdecl func_00120ED0(int,int); extern void __cdecl func_00120E70(float,float,float,float); extern void __cdecl func_00120F60(float); extern void __cdecl func_00120F70(float); extern void __cdecl func_00120F80(float,float); extern void __cdecl func_00120E50(float,float); extern void __cdecl func_00121990(int); volatile float *a=&_D_002EEB70,*c=&_D_001D4D34; double v; v=(double)*a; if(v > _D_001D29E0) { func_00120E00(_D_00313AB8);func_00120EA0(1,1,0,0);func_00120ED0(4,5);func_00120E70(1.f,1.f,1.f,1.f);v=(double)*a*(double)*c;func_00120F60((float)v);v=(double)*a*(double)*c;func_00120F70((float)v);v=(double)*a*(double)*c;func_00120F80((float)v,(float)v);func_00120E50(320.f,240.f);func_00121990(_D_002EEB04);} }
 
 void func_000451B0(int a0) {
     extern int D_002EEB58;
@@ -526,12 +532,12 @@ void _func_000451F0(void)
     if (D_00313B54 != 9)
         D_002EEAF0 = func_0009C590(*r);
     func_001100A0(*(int *)(D_00307DF8 + 0x2c), (int *)&local);
-    D_002EEB5C = local[0x30 / 4];
-    D_002EEB60 = local[0x34 / 4];
-    D_002EEB64 = local[0x38 / 4];
-    int t = local[0x3c / 4];
+    int *p = local;
+    D_002EEB5C = p[0x30 / 4];
+    D_002EEB60 = p[0x34 / 4];
+    D_002EEB64 = p[0x38 / 4];
+    D_002EEB68 = p[0x3c / 4];
     D_002EEAFC = 0;
-    D_002EEB68 = t + 0;
 }
 
 void func_000452E0(void) {
