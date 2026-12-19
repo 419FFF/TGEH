@@ -252,7 +252,17 @@ float func_00131610(float a, float b)
 
 float func_00131760(void) { extern unsigned int func_00131310(void); extern float D_001D27B0; unsigned int u=func_00131310(); u=(u&0x7fffff)|0x3f800000; return *(float*)&u-D_001D27B0; }
 
-void func_00131780(int arg0,char *arg1) { extern int func_00148220(int); extern int func_00116A90(int,int,int); extern int func_0011C3B0(int,int,int); extern char D_00331B64; int value=func_00148220(arg0); int obj=func_00116A90(0x90,1,1); char *dst=(char*)(obj+0xc); char *src=arg1; int off=(int)dst-(int)src; char c; do { c=*src; dst[off+(int)src]=c; src++; } while(c); *(int*)(obj+0x8c)=value; func_0011C3B0((int)&D_00331B64,obj,obj); }
+void func_00131780(int arg0, char *arg1) {
+    extern int func_00148220(int); extern int func_00116A90(int,int,int); extern int func_0011C3B0(int,int,int); extern char D_00331B64;
+    int value = func_00148220(arg0);
+    int obj = func_00116A90(0x90, 1, 1);
+    char *s = arg1;
+    char *d = (char *)(obj + 0xc);
+    char c;
+    do { c = *s; *d = c; s++; d++; } while (c);
+    *(int *)(obj + 0x8c) = value;
+    func_0011C3B0((int)&D_00331B64, obj, obj);
+}
 
 void func_001317D0(char *name) { extern int *D_00331B64; extern int func_0011C3E0(int); extern int func_00148540(int); extern int func_00116FB0(int); int *node=D_00331B64; while(node){ volatile unsigned char *a=(unsigned char*)node+12; volatile unsigned char *b=(unsigned char*)name; while(*a==*b && *a){ if(a[1]!=b[1]) break; a+=2;b+=2; } if(*a==*b)break; node=(int*)*node; } if(node){int obj=(int)node;func_0011C3E0(obj);func_00148540(*(int*)(obj+140));func_00116FB0(obj);} }
 
