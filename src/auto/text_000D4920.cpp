@@ -196,11 +196,19 @@ void func_000D5360(int *param_1,unsigned int param_2,int *out)
  else func_0013E469(error,&D_001DAE24,param_2);
 }
 
-int func_000D53E0(int *param_1,unsigned int param_2,int *out)
+bool func_000D53E0(int *param_1,unsigned int param_2,char *out)
 {
- int func_00110300(...); int func_00110060(...); int func_00011CB0(...); int local[16]; int obj=func_00110300(*(int *)(*param_1+0x2c),param_2,0);
- if(obj==0)return 0;
- out[1]=obj; func_00110060(obj,local); for(int i=0;i<16;i++)out[4+i]=local[i]; func_00011CB0(out+20,out+4);return 1;
+ struct M16 { int m[16]; };
+ int func_00110300(...); int func_00110060(...); int func_00011CB0(...);
+ __declspec(align(16)) M16 local;
+ int obj=func_00110300(*(int *)(*param_1+0x2c),param_2,0);
+ if(obj!=0) {
+  *(int *)(out+4)=obj; func_00110060(obj,&local);
+  *(M16 *)(out+0x10)=local;
+  func_00011CB0(out+0x50,out+0x10);
+  return true;
+ }
+ return false;
 }
 
 void func_000D54E0(int p, int a, int b) {
