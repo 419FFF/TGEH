@@ -65,9 +65,9 @@ int func_0006E890(void) { extern float D_002FA010,D_002FA008,D_001D27B8; if(D_00
 
 void func_0006E8C0(void) { extern float D_002FA010,D_002FA008,D_001D27B8,D_001D2BF4; extern unsigned char D_002FA00C,D_002FA00D; D_002FA00C=0; D_002FA00D=0; if(D_002FA010>=D_001D27B8) { D_002FA010=D_002FA010-D_001D2BF4; if(D_002FA010<D_001D27B8) { D_002FA010=-1.0f; D_002FA00C=1; return; } } else if(D_002FA008>=D_001D27B8) { D_002FA008=D_002FA008-D_001D2BF4; if(D_002FA008<D_001D27B8) { D_002FA00D=1; D_002FA008=-1.0f; } } }
 
-void func_0006E960(void) { extern float D_002FA010,D_002FA008,D_001D27B8,D_001D288C; extern unsigned char D_002FA00D; void func_0006E680(void); void func_000688D0(void); void func_0006E760(void); if(D_002FA010>D_001D27B8) { func_0006E680(); func_000688D0(); } if(D_002FA008>D_001D288C && D_002FA00D) { func_0006E760(); func_000688D0(); } }
+void func_0006E960(void) { extern float D_002FA010,D_002FA008,D_001D27B8,D_001D288C; extern unsigned char D_002FA00D; void func_0006E680(void); void func_000688D0(void); void func_0006E760(void); if(!((double)D_002FA010<=(double)D_001D27B8)) { func_0006E680(); func_000688D0(); } if(!((double)D_002FA008<=(double)D_001D288C) || D_002FA00D) { func_0006E760(); func_000688D0(); } }
 
-void func_0006E9B0(void) { extern int D_002FA008,D_002FA010; extern unsigned char D_002FA00C,D_002FA00D; D_002FA008=0xbf800000; D_002FA010=0xbf800000; D_002FA00C=0; D_002FA00D=0; }
+void func_0006E9B0(void) { extern float D_002FA008; extern int D_002FA010; extern unsigned char D_002FA00C,D_002FA00D; D_002FA008=-1.0f; D_002FA010=0xbf800000; D_002FA00C=0; D_002FA00D=0; }
 
 unsigned char _func_0006E9E0(unsigned int *p,unsigned int *out){unsigned int count=p[1]>>2,index=0;unsigned int *words=(unsigned int*)p[0];while(index<count){unsigned int value=*words;if(value!=0xffffffff){unsigned int bit=0;do{if(!(value&(1u<<bit))){*out=index*32+bit;return 1;}bit++;}while(bit<32);}index++;words++;}return 0;}
 
@@ -118,8 +118,9 @@ void func_0006EB40(undefined4 *param_1)
 }
 
 int _func_00116A90(...);
-void *_func_0006EB60(unsigned int n){unsigned int b=(n+31)>>3,i;int *p=(int*)_func_00116A90(8,1,1);void*d=(void*)_func_00116A90(b,1,1);p[1]=b;p[0]=(int)d;for(i=0;i<b;i++)((unsigned char*)d)[i]=0;return p;}
-
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+void *_func_0006EB60(unsigned int n){unsigned int *p=(unsigned int*)_func_00116A90(8,1,1);p[1]=(n+31)>>3;void*d=(void*)_func_00116A90(p[1],1,1);p[0]=(unsigned int)d;memset(d,0,p[1]);return p;}
 void func_0006EBB0(void) { extern int D_002FA024,D_002FA014,D_002FA018,D_002FA01C; extern const char D_001D57EC,D_001D57E0; int func_0009C590(const char*); int func_0009C7A0(int,const char*,int); int p; p=func_0009C590(&D_001D57EC); D_002FA024=p; if(p) { D_002FA014=0; D_002FA018=0x3f800000; D_002FA01C=*(int*)func_0009C7A0(p,&D_001D57E0,1); } }
 
 void func_0006EC00(int a0) {
