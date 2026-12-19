@@ -1,6 +1,7 @@
 /* 23 functions from 0x000F96A0 to 0x000FA693, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <string.h>
 struct S3_ { char c[3]; };
 struct S11_ { char c[11]; };
 struct S12_ { int a, b, c; };
