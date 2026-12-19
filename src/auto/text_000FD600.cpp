@@ -159,7 +159,7 @@ unsigned char _func_000FDBB0(void *u, float **args)
 
 unsigned char _func_000FDBD0(void *u, void *a) { int _func_00063F60(int,int,int); _func_00063F60(0, **(int **)((char *)a+4), **(int **)((char *)a+0xc)); return 1; }
 
-unsigned char _func_000FDBF0(void *u, void *a) { int __ftol2(float); int _func_0006E100(int,const char *,const char *); char first[512]; char second[512]; int key=__ftol2(**(float **)((char *)a+4)); char *p=**(char ***)((char *)a+0xc); char *q=first; do {*q=*p++;} while(*q++); p=**(char ***)((char *)a+0x14); q=second; do {*q=*p++;} while(*q++); _func_0006E100(key,first,second); return 1; }
+unsigned char _func_000FDBF0(void *u, void *a) { int _func_0006E100(unsigned int,char *,char *); char second[512]; char first[512]; unsigned int key=(unsigned int)**(float **)((char *)a+4); char *p=**(char ***)((char *)a+0xc); char *q=first; char c; do { c=*p; p++; *q=c; q++; } while(c); p=**(char ***)((char *)a+0x14); q=second; do { c=*p; p++; *q=c; q++; } while(c); _func_0006E100(key,first,second); return 1; }
 
 unsigned char _func_000FDC60(void *u, void *a) { int _func_0006E180(unsigned int,char *); char buf[512]; unsigned int key=(unsigned int)**(float **)((char *)a+4); char *p=**(char ***)((char *)a+0xc); char *q=buf; char c; do { c=*p; p++; *q=c; q++; } while(c); _func_0006E180(key,buf); return 1; }
 
