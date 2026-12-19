@@ -1,6 +1,7 @@
 /* 10 functions from 0x000F41E0 to 0x000F4C88, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <string.h>
 struct S_F4390 { undefined4 a; undefined4 v[3]; undefined4 x10; float x14; float x18; undefined4 x1c; undefined4 x20; };
 struct F49Frame {
  char pad[0x2c]; int *volatile parent;
@@ -240,7 +241,36 @@ cleanup:
   }
 }
 
-void func_000F46A0(void){int func_000B5650(...);int func_0012F120(...);int func_001364D0(...);int func_00133F30(...);int func_0013C980(...);extern int D_00324820;extern int D_00324824;extern int D_00324828;extern int D_0032483C;char a[0x50];char b[0x50];int t[21]={0};if(!func_000B5650(5)){func_0012F120(a);func_001364D0(b);t[0]=2;t[1]=2;t[3]=D_00324820;t[7]=3;t[11]=4;t[12]=5;func_00133F30(t);if(D_00324824)func_0013C980(D_0032483C,D_00324828,0);}}
+void func_000F46A0(void)
+{
+  char func_000B5650(...);
+  int func_0012F120(...);
+  int func_001364D0(...);
+  int func_00133F30(...);
+  int func_0013C980(...);
+  extern int D_00324820;
+  extern int D_00324824;
+  extern int D_00324828;
+  extern int D_0032483C;
+  __declspec(align(16)) float m[16];
+  if (!func_000B5650(5)) {
+    func_0012F120(m);
+    func_001364D0(m);
+    int t[21] = {0};
+    t[0] = 2;
+    t[1] = 2;
+    t[10] = 4;
+    t[11] = 5;
+    t[2] = D_00324820;
+    t[6] = 3;
+    t[18] = 0;
+    t[17] = 0;
+    t[19] = 0;
+    func_00133F30(t);
+    if (D_00324824)
+      func_0013C980(D_0032483C, D_00324828, 0);
+  }
+}
 
 void func_000F4760(void)
 {
