@@ -158,6 +158,30 @@ void func_000D3300(void) {
 #pragma optimize("", on)
 void func_000D3550(void) { extern char D_0031B130,D_0031AF24,D_0031B3C4,D_0031B460,D_0031B7C4; int func_0012E750(...); int *p=(int *)&D_0031B130; do { ((char *)p)[0x34]=0;*p=0;p[-4]=0;p+=0x44;}while((int)p<(int)&D_0031B460); char *b=&D_0031AF24,*a=&D_0031B3C4; do{func_0012E750(a+0x10);*a=0;*b=0;a+=0x40;b+=0x18;}while((int)a<(int)&D_0031B7C4); }
 
+void func_000D35B0(float *a, float *b)
+{
+  extern int D_0031ACB4; extern char D_001DAC3C[]; extern float D_0031ACAC, D_001D27B8, D_001E461C, D_0031B7D8;
+  extern char D_0031AD9C; extern int D_0031ADC0, D_0031ADC4, D_0031ADC8;
+  int func_0009C6A0(int, char *); void func_000ECB20(int, int, int); void func_000ECB60(); void func_001031A0(int, float);
+  int h = func_0009C6A0(D_0031ACB4, D_001DAC3C);
+  if (D_0031ACAC > D_001D27B8)
+    D_0031ACAC = D_0031ACAC - D_001E461C;
+  if (D_0031AD9C == 1) {
+    if (D_0031ACAC <= D_001D27B8)
+      func_000ECB20(D_0031ADC0, D_0031ADC4, D_0031ADC8);
+    a[12] += D_0031B7D8;
+    b[12] += D_0031B7D8;
+    func_001031A0(h, 0.5f);
+    return;
+  }
+  a[12] -= D_0031B7D8;
+  b[12] -= D_0031B7D8;
+  D_0031B7D8 = 0.0f;
+  if (D_0031ACAC <= D_001D27B8)
+    func_000ECB60();
+  func_001031A0(h, 0.0f);
+}
+
 void func_000D36B0(void) {
  extern int *D_0031ACB0; extern int D_00313B60;
  int func_0012F120(...),func_00110060(...),func_0012F7A0(...),func_00011E30(...),func_001105E0(...);
