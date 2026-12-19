@@ -446,7 +446,7 @@ unsigned int __stdcall func_0010C47C(unsigned int p)
 
 void *__stdcall func_0010C49A(unsigned int a,unsigned int b,unsigned int c,unsigned int d) { extern void *__stdcall __imp__MmAllocateContiguousMemoryEx(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int); void __stdcall func_0010AAA3(int); unsigned int lo,hi; void*p; if(b==0xffffffff){lo=0;hi=0xffffffff;}else{lo=b;hi=a+b-1;c=0;}p=__imp__MmAllocateContiguousMemoryEx(a,lo,hi,c,d);if(!p)func_0010AAA3(8);return p;}
 
-void *__stdcall func_0010C4DD(unsigned int a,unsigned int b,unsigned int c,unsigned int d,unsigned int e) { extern void *__stdcall __imp__MmAllocateContiguousMemoryEx(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int); void __stdcall func_0010AAA3(int);void*p=__imp__MmAllocateContiguousMemoryEx(a,b,c,d,e);if(!p)func_0010AAA3(8);return p;}
+void *__stdcall func_0010C4DD(unsigned int a,unsigned int b,unsigned int c,unsigned int d,unsigned int e) { void*p=MmAllocateContiguousMemoryEx(a,b,c,d,e);if(!p)func_0010AAA3(8);return p;}
 
 unsigned int __stdcall func_0010C510(char*name) { extern long __stdcall __imp__RtlInitAnsiString(void*,const char*);extern unsigned char __stdcall __imp__RtlEqualString(void*,void*,int);extern int D_0001011C;extern unsigned int D_00010120;void __stdcall func_0010AAA3(int);unsigned char n[8],v[8];unsigned char*p;unsigned int end;__imp__RtlInitAnsiString(n,name);p=(unsigned char*)D_00010120;end=(unsigned int)(p+D_0001011C*0x38);do{__imp__RtlInitAnsiString(v,*(char**)(p+0x14));if(__imp__RtlEqualString(n,v,1))return(unsigned int)p;p+=0x38;}while(p<(unsigned char*)end);func_0010AAA3(0x490);return 0xffffffff;}
 
