@@ -245,7 +245,7 @@ void func_0007C3F0(float scale, unsigned int color, int a, int b) {
  extern unsigned char D_002FA900;
  extern float D_001D290C;
  extern float D_001D6008;
- extern int D_001E4618;
+ extern unsigned int D_001E4618;
  extern float D_001D27B0;
  if (D_002FA71C < 0x20) {
   char *entry = (char *)&D_002FA900 + D_002FA71C * 0x1c;
@@ -254,8 +254,8 @@ void func_0007C3F0(float scale, unsigned int color, int a, int b) {
   *(float *)(entry+0x8) = (float)(color & 0xff) * D_001D6008;
   *(int *)(entry+0x10) = 0x3f800000;
   *(float *)(entry+0xc) = D_001D27B0 / ((float)D_001E4618 * scale);
-  *(int *)(entry+0x14) = a;
-  *(int *)(entry+0x18) = b;
+  *(int *)(entry+0x18) = a;
+  *(int *)(entry+0x14) = b;
   D_002FA71C++;
  }
 }
