@@ -13,7 +13,30 @@ void __stdcall func_00142902(int);
 
 unsigned int _func_001427DE(int *a0, unsigned int a1, unsigned int a2, unsigned int a3, unsigned int *a4, int a5, unsigned int a6, unsigned int a7) { int func_00142ACC(...); int func_00142085(...); int func_001425FF(...); unsigned int r=1; if ((*a4 & 0x1fffffff)!=0x19930520) func_00142ACC(); if ((*(unsigned char *)(a0+1)&0x66)!=0) { if(a4[1]!=0 && a5==0) func_00142085(a1,a3,a4,0xffffffff); } else if(a4[3]!=0) func_001425FF(a0,a1,a2,a3,a4,a7,a5,a6); return r; }
 
-void *_func_00142880(void) { int func_001455E1(...); int func_0010BA93(...); int func_00141FD9(...); int *p=0; p=(int *)func_001455E1(1,0x88); if(p) { p[0x15]=0; p[5]=1; p[1]=-1; p[0]=func_0010BA93(); } else func_00141FD9(0x10); return p; }
+void *_func_00142880(void) {
+    extern int D_002E9360;
+    int func_001455E1(...); int func_0010BA93(...); int func_00141FD9(...);
+    int *slot, *p;
+    unsigned char irql = __readfsbyte(0x24);
+    if (irql >= 2) KeBugCheck(10);
+    if (*(int *)(__readfsdword(0x28) + 0x28) != 0)
+        slot = (int *)(*(int *)(__readfsdword(4) + D_003252D4 * 4) + 0xc);
+    else
+        slot = &D_0037C40C;
+    p = (int *)*slot;
+    if (p == 0) {
+        p = (int *)func_001455E1(1, 0x88);
+        if (p) {
+            *slot = (int)p;
+            p[0x15] = (int)&D_002E9360;
+            p[5] = 1;
+            p[0] = func_0010BA93();
+            p[1] = -1;
+        } else
+            func_00141FD9(0x10);
+    }
+    return p;
+}
 
 void func_001429C2(void) {
     int func_001435DF(...);
@@ -43,7 +66,6 @@ int _func_00142A1D(void) {
 }
 
 struct Ptd_00142A90 { char pad[0x68]; void (*handler)(void); };
-extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall KeBugCheck(unsigned long);
 void _func_00142A90(void) { void *_func_00142880(...); if (((Ptd_00142A90 *)_func_00142880())->handler) { __try { ((Ptd_00142A90 *)_func_00142880())->handler(); } __except (1) { } } KeBugCheck(0xc0000144); }
 
 void _func_00142ACC(void) {
