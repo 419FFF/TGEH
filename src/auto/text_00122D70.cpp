@@ -259,3 +259,27 @@ int _func_00123760(unsigned char *p, int *out, unsigned int n, int a, int b, flo
     return n;
 }
 
+int _func_00123830(unsigned char *p, int *out, unsigned int n, int a, float r)
+{
+    int _func_001100A0(...);
+    int _func_0012F730(...);
+    float _func_0012E940(...);
+    float _func_0012E7B0(...);
+    float v[4];
+    if (p[0x21] & 1) {
+        void *m;
+        _func_001100A0(p, &m);
+        _func_0012F730(v, p, m);
+        float d = _func_0012E940(p + 0x10);
+        if (_func_0012E7B0(a, v) < d + r && n < 0x100) {
+            out[n] = (int)p;
+            n++;
+        }
+    }
+    for (unsigned char *q = *(unsigned char **)(p + 0x28); q; q = *(unsigned char **)(q + 0xc)) {
+        if (!(q[6] & 0x38))
+            n = _func_00123830(*(unsigned char **)q, out, n, a, r);
+    }
+    return n;
+}
+
