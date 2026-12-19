@@ -67,7 +67,7 @@ void _func_00056D50(int self, int *msg)
     }
 }
 
-void func_00056F00(int p){ int func_00116A90(...); int func_0004FA80(...); int func_0013F2E9(...); int func_00056D50(...); extern char D_001D5168; unsigned int*q=(unsigned int*)func_00116A90(0x254,1,1); *(unsigned int**)(p+0x110)=q; *q=0; func_0004FA80(p,q); unsigned int *obj=*(unsigned int**)(p+0x1c); unsigned int value=*obj; int r=func_0013F2E9(value,(int)&D_001D5168); *((unsigned char*)q+0x174)=(r==0); if(q[0x1e]==0x41200000&&q[0x1f]==0x41200000){q[0x1e]=0x40800000;q[0x1f]=0x40000000;} func_00056D50(p,q);}
+void func_00056F00(int p){ int func_00116A90(...); int func_0004FA80(...); int func_0013F2E9(...); int func_00056D50(...); extern char D_001D5168; int **s=(int **)(p+0x110); unsigned int*q=(unsigned int*)func_00116A90(0x254,1,1); *s=(int*)q; *q=0; p=(int)(s-0x44); func_0004FA80(p,q); *((unsigned char*)q+0x174)=(func_0013F2E9(**(int**)(p+0x1c),(int)&D_001D5168)==0); if(q[0x1e]==0x41200000&&q[0x1f]==0x41200000){q[0x1e]=0x40800000;q[0x1f]=0x40000000;} func_00056D50(p,q); }
 
 void func_00056F80(int param_1)
 {
