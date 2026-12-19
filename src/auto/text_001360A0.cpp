@@ -77,6 +77,50 @@ void func_001360A0(float *color,int *surface) {
  D_00332711=1;D_00332714=func_0010BA93();
 }
 
+#pragma optimize("t", off)
+#pragma optimize("y", on)
+void func_00136320(void)
+{
+    volatile int *a = &D_00332738;
+    int i;
+    func_001378E0(8, 1);
+    i = 0xb4;
+    do {
+        func_00137A20();
+        i--;
+        *(volatile int *)&D_00332738 = 0;
+        *(volatile int *)&D_0033273C = 0;
+        *(volatile int *)&D_00332740 = 0;
+    } while (i);
+    func_00137AB0();
+}
+
+#pragma optimize("", on)
+void func_00136360(void) {
+ extern int D_003326A8,D_00332240,D_00332334,D_00332714,D_001E832C;
+ extern char D_00332711,D_00332720;
+ void __stdcall func_0014B1D0(int,int); void __stdcall func_0014DF80(int);
+ void func_00136320(void); void __stdcall func_0014F2F0(int);
+ void func_000688D0(void); void func_0013CDD0(void);
+ if(D_00332454){
+  func_0014B1D0(D_00332334,D_00332240);
+  func_0014DF80(D_00332454);
+  D_00332454=0;
+  if(D_003326A8){func_0014DF80(D_003326A8);D_003326A8=0;}
+  RtlLeaveCriticalSection(&D_003326AC);
+ }else{
+  func_00136320();
+  if(D_00332720)func_0014F2F0(4); else func_0014F2F0(0);
+  D_00332720=0;
+  int h=func_0014B050();
+  if(D_001E832C!=-1)func_0014AF40(D_001E832C);
+  D_001E832C=h;
+  func_000688D0();func_000688D0();func_000688D0();
+  RtlLeaveCriticalSection(&D_003326AC);
+  func_0013CDD0();
+ }
+ D_00332711=0;D_00332714=0;D_0033244C=0;
+}
 int _func_00136440(void){return 0;}
 
 void func_00136450(void) {
@@ -317,12 +361,10 @@ void func_00136F90(short x, short y) {
   D_00332318 = y;
 }
 
-void func_00136FF0(int n) {
+void func_00136FF0(unsigned int n) {
   RtlEnterCriticalSection(&D_003326AC);
-  unsigned int q = (unsigned __int64)(unsigned)n * 0x51eb851f >> 32;
-  q >>= 5;
-  int __cdecl func_00088F10(int);
-  func_00088F10(0x95);
+  int __cdecl func_00088F10(int, unsigned int);
+  func_00088F10(0x95, n / 100);
   RtlLeaveCriticalSection(&D_003326AC);
 }
 
