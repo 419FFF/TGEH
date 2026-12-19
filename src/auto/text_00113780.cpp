@@ -55,6 +55,28 @@ int func_001139B0(undefined4 param_1)
   return iVar1;
 }
 
+void func_001139E0(unsigned int *p)
+{
+  int func_00116A90(int, int, int);
+  void func_00116FB0(void *);
+  unsigned int y, x;
+  *(int *)p[6] = func_00116A90(0x1c, 1, 1);
+  *(short *)(*(int *)p[6] + 2) = (short)p[0];
+  *(short *)(*(int *)p[6] + 4) = (short)p[2];
+  *(short *)(*(int *)p[6] + 6) = (short)p[1];
+  *(int *)(*(int *)p[6] + 0xc) = func_00116A90(p[2] * p[0] * 4, 1, 1);
+  for (y = 0; y < p[2]; y++) {
+    for (x = 0; x < p[0]; x++) {
+      ((int *)*(int *)(*(int *)p[6] + 0xc))[p[0] * y + x] = ((int (*)[64])p[5])[y][x];
+      if (((int (*)[64])p[5])[y][x] == 0)
+        **(unsigned char **)p[6] |= 2;
+    }
+  }
+  func_00116FB0((void *)p[5]);
+  func_00116FB0((void *)p[4]);
+  func_00116FB0(p);
+}
+
 void func_00113AB0(int *p, int *q)
 {
     int func_0013E9DB(...); int func_00116A90(...); int func_00117100(...); int func_00117130(...);
