@@ -3,6 +3,7 @@
 #include "ghidra.h"
 extern "C" __declspec(dllimport) int __stdcall IoCreateSymbolicLink(void *, void *);
 extern "C" __declspec(dllimport) int *LaunchDataPage;
+extern "C" __declspec(dllimport) long __stdcall NtSetEvent(void *, void *);
 extern "C" __declspec(dllimport) int __stdcall NtOpenSymbolicLinkObject(int *, unsigned int, void *);
 extern "C" __declspec(dllimport) int __stdcall NtQuerySymbolicLinkObject(int, void *, unsigned int *);
 extern "C" __declspec(dllimport) int __stdcall NtClose(int);
