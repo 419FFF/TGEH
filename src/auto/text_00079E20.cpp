@@ -438,5 +438,21 @@ void _func_0007AC20(int obj, int arg1, int arg2) {
     }
 }
 #pragma optimize("", on)
-void func_0007AD30(int p) { int func_00110060(...); extern undefined4 D_002FA6E0; float func_00131760(...); extern float D_001D27EC,D_001D3E00,D_001D27B0; int a,b; longdouble x; unsigned char buf[68];float t30,t38;a=*(int *)(*(int *)(p+0x50)+0x2c);func_00110060(*(undefined4 *)(((undefined *)&D_002FA6E0)+0x2c),buf);for(b=0;b<0x3c;b+=0xc){x=((longdouble)func_00131760()-D_001D27EC)*D_001D3E00+t30;*(float *)(*(int *)(a+0xc)+b)=(float)(x+x);x=(longdouble)func_00131760()+D_001D27B0;*(float *)(*(int *)(a+0xc)+b+4)=(float)(x+x);x=((longdouble)func_00131760()-D_001D27EC)*D_001D3E00+t38;*(float *)(*(int *)(a+0xc)+b+8)=(float)(x+x);}}
+void func_0007AD30(int param_1) {
+ int func_00110060(...); extern int D_002FA6E0;
+ float func_00131760(void); extern float D_001D27EC,D_001D3E00;
+ int iVar1=*(int*)(*(int*)(param_1+0x50)+0x2c);
+ __declspec(align(16)) struct { char pad0[32]; float first; char pad[4]; float second; char rest[12]; } local;
+ func_00110060(*(int*)(D_002FA6E0+0x2c),&local);
+ int i=0; do {
+  float v=func_00131760();
+  float r=(v-D_001D27EC)*D_001D3E00+local.first;
+  *(float*)(*(int*)(iVar1+0xc)+i)=r+r;
+  r=func_00131760()+1.0f;
+  *(float*)(*(int*)(iVar1+0xc)+i+4)=r+r;
+  v=func_00131760(); i+=0xc;
+  r=(v-D_001D27EC)*D_001D3E00+local.second;
+  *(float*)(*(int*)(iVar1+0xc)+i-4)=r+r;
+ } while(i<0x3c);
+}
 #pragma optimize("", on)
