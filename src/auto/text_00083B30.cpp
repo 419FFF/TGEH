@@ -208,6 +208,29 @@ void func_00084090(int id, unsigned int a, unsigned int b, unsigned int c, unsig
  }
 }
 
+extern "C" float func_00131300(float);
+extern "C" void func_00136480(char *, float *);
+void func_00084110(float a, float b, int c, float d, float e, float f, float g)
+{
+  extern char *D_002FBBD0;
+  extern float D_002FBB90;
+  extern float D_001D27B0, D_001D2B60, D_002FBBC8, D_001D6014, D_001D68EC;
+  int func_00136510(float,float,float,float);
+  float t;
+  a = a * 0.5f;
+  *(float *)(D_002FBBD0 + 0xe8) = a;
+  b = D_001D27B0 / b;
+  *(float *)(D_002FBBD0 + 0xe4) = b * *(float *)(D_002FBBD0 + 0xe8);
+  D_002FBBC8 = D_001D2B60 / func_00131300(a);
+  func_00136480(D_002FBBD0, &D_002FBB90);
+  t = b * g * 0.5f;
+  float u = f * 0.5f;
+  func_00136510((d - u) * D_001D68EC - D_001D27B0,
+                (d + u) * D_001D68EC - D_001D27B0,
+                -((e + t) * D_001D6014 - D_001D27B0),
+                -((e - t) * D_001D6014 - D_001D27B0));
+}
+
 void func_000841F0(int param_1, int param_2)
 {
   extern undefined D_002FBBD8;
