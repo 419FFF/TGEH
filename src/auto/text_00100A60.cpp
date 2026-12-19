@@ -177,6 +177,8 @@ void func_00101250(void) {
     func_00105D40(D_00307DB4, 0);
 }
 
+void _func_00101270(unsigned char *a, unsigned char *b, unsigned char *c) { extern int D_00307DF8, D_003080B0, D_00307D00, D_00307CFC; extern Str7_101270 D_001DE494, D_001DE48C; extern Str5_101270 D_001DE484; extern char D_001DB2E0[]; unsigned char _func_0009A8D0(int, int); int _func_0013E469(char *, char *, ...); void _func_00104380(int, char *); char name[64]; char buf[64]; unsigned char *p = 0; unsigned char k; if (D_00307DF8 == D_003080B0) { *(Str7_101270 *)name = D_001DE494; p = a; } if (D_00307DF8 == D_00307D00) { *(Str7_101270 *)name = D_001DE48C; p = b; } if (D_00307DF8 == D_00307CFC) { *(Str5_101270 *)name = D_001DE484; p = c; } if (p) { k = _func_0009A8D0(p[8], p[0]); p[0] = k; _func_0013E469(buf, D_001DB2E0, *(int *)(p + 4), p[k + 9], name); _func_00104380(D_00307DF8, buf); } }
+
 void _func_00101360(void) { extern int D_00307CFC,D_00324D78,D_00324D74,D_00324D7C; extern char D_001DE4E4,D_001DE4D8,D_001DE4CC,D_001DE4C0,D_001DE4B4,D_001DE4A8,D_001DE49C; int _func_001031C0(int,const char*); void _func_00102E80(int); D_00324D78=0; D_00324D74=0; if(D_00307CFC){ _func_00102E80(_func_001031C0(D_00307CFC,&D_001DE4E4)); _func_00102E80(_func_001031C0(D_00307CFC,&D_001DE4D8)); _func_00102E80(_func_001031C0(D_00307CFC,&D_001DE4CC)); _func_00102E80(_func_001031C0(D_00307CFC,&D_001DE4C0)); _func_00102E80(_func_001031C0(D_00307CFC,&D_001DE4B4)); _func_00102E80(_func_001031C0(D_00307CFC,&D_001DE4A8)); _func_00102E80(_func_001031C0(D_00307CFC,&D_001DE49C)); } D_00324D7C=0; }
 
 void func_001015F0(undefined4 param_1)
