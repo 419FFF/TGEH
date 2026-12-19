@@ -64,11 +64,12 @@ bool _func_00047260(int self, int world, int *pos, int out)
     return false;
 }
 
-void __cdecl _func_000473B0(volatile float *p)
+void __cdecl _func_000473B0(float *p)
 {
-    extern volatile float _D_001D27B8, _D_001D2868;
-    while (*p < _D_001D27B8) *p = *p + _D_001D2868;
-    while (*p >= _D_001D2868) *p = *p - _D_001D2868;
+    extern float _D_001D27B8, _D_001D2868;
+    float v;
+    if (*p < _D_001D27B8) { v = *p; do { v = v + _D_001D2868; } while (v < _D_001D27B8); *p = v; }
+    if (*p >= _D_001D2868) { v = *p; do { v = v - _D_001D2868; } while (v >= _D_001D2868); *p = v; }
 }
 
 void _func_00047420(int *dst, int *src, int *p)
