@@ -109,7 +109,7 @@ void _func_00102A80(int p)
 float func_00131230(float);
 void _func_00102C50(int p) { extern int D_00324D2C; extern float D_001DE730,D_001D27B0; float t=func_00131230((float)(D_00324D2C-*(int*)(p+0xe0)) * *(float*)(*(int*)(p+0x78)+0x7c) * D_001DE730); int e=*(int*)(p+0x78); *(float*)(p+0xac)=t* *(float*)(e+0x84)+D_001D27B0; *(float*)(p+0x9c)=t* *(float*)(e+0x80)+D_001D27B0; }
 
-void _func_00102DB0(int p,char flag) { extern char D_001E5EC9; int func_00128C50(...); int func_00128BE0(...); if(!D_001E5EC9)return; int obj=*(int*)(p+0xb8); if(!obj)return; unsigned short bits=*(unsigned short*)(p+0xb6); unsigned char a=(unsigned char)bits; unsigned char d=a; d>>=5; if(d&1)return; a>>=4; if(a&1)return; if(!*(unsigned char*)(p+0xb4))return; if(flag){if(func_00128C50(obj)==2)func_00128BE0(obj,1);}else if(func_00128C50(obj)==1)func_00128BE0(obj,0); }
+void _func_00102DB0(int p,char flag) { extern char D_001E5EC9; int func_00128C50(int); int func_00128BE0(int,int); if(!D_001E5EC9)return; if(!*(int*)(p+0xb8))return; unsigned short b=*(unsigned short*)(p+0xb6); if((b>>5)&1)return; if((b>>4)&1)return; if(!*(unsigned char*)(p+0xb4))return; if(flag){if(func_00128C50(*(int*)(p+0xb8))==2)func_00128BE0(*(int*)(p+0xb8),1);}else if(func_00128C50(*(int*)(p+0xb8))==1)func_00128BE0(*(int*)(p+0xb8),0); }
 
 void _func_00102E40(void *arg) {
 extern void *_D_00324BCC; void _func_00102DB0(void*,void*);
@@ -228,27 +228,26 @@ int func_001031C0(int key, int value)
     return 0;
 }
 
-void func_00103210(char *path)
+extern "C" char *strcpy(char *, const char *);
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(strcpy, strlen)
+int func_00103210(char *path)
 {
     char local[128];
-    char *s = path;
-    do {
-        *(&local[0] + (s - path)) = *s;
-    } while (*s++ != 0);
-    s = path;
-    while (*s++ != 0) {}
-    int len = (int)(s - path) - 2;
-    while (len > 0 && path[len] != '.') --len;
-    if (len <= 0) {
-        func_001031C0(D_00308158, (int)path);
-        return;
+    int i;
+    int found;
+    strcpy(local, path);
+    for (i = strlen(path) - 1; i > 0; i--) {
+        if (path[i] == '.') {
+            local[i] = 0;
+            found = func_0009C590(local);
+            if (!found)
+                return 0;
+            return func_001031C0(found, (int)(path + i + 1));
+        }
     }
-    local[len] = 0;
-    int found = func_0009C590(local);
-    if (found)
-        func_001031C0(found, (int)(path + len + 1));
+    return func_001031C0(D_00308158, (int)path);
 }
-
 void _func_001032A0(void) { extern int D_00324EA8,D_00324EA0,D_00324E9C,D_00324E98,D_00324BEC,D_00324BCC,D_00324BF4,D_00324BDC; D_00324EA8=0; D_00324EA0=0; D_00324E9C=0; D_00324E98=0; D_00324BEC=0; D_00324BCC=0; D_00324BF4=0; D_00324BDC=0; }
 
 void _func_001032D0(void) {
