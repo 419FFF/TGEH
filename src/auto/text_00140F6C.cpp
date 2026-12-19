@@ -157,6 +157,7 @@ fail:
   return 0;
 }
 
+#pragma optimize("s", on)
 void __cdecl _func_0014159F(int flag, unsigned char *p)
 {
   extern void __cdecl _func_001456B2(void *);
@@ -164,11 +165,11 @@ void __cdecl _func_0014159F(int flag, unsigned char *p)
   if (!(p[0xd] & 0x10)) return;
   _func_001456B2(p);
   p[0xd] &= 0xee;
-  *(volatile unsigned *)(p+0x18) &= 0;
-  *(volatile unsigned *)p &= 0;
-  *(volatile unsigned *)(p+8) &= 0;
+  *(unsigned *)(p+0x18) = 0;
+  *(unsigned *)p = 0;
+  *(unsigned *)(p+8) = 0;
 }
-
+#pragma optimize("", on)
 unsigned int __cdecl _func_001415C9(unsigned int index)
 {
   extern int _D_002E8EE0;
@@ -240,7 +241,7 @@ int __cdecl _func_001416D0(const unsigned char *a,const unsigned char *b,int n) 
 
 void __cdecl _func_0014178E(int eax, int esi) { if ((*(unsigned char *)(eax+12)&64) && *(int *)(eax+8)==0) { int *p=(int *)esi; ++*p; return; } extern short __cdecl _func_00145C92(int,int); short v=_func_00145C92(*(int *)((char *)&eax+4),eax); if(v==-1) *(int *)esi=-1; else ++*(int *)esi; }
 
-extern void _func_0014178E(int); void _func_001417B3(int *p,int value,int count) { while(count>0) { --count; _func_0014178E(value); if(*p==-1) return; } }
+extern void _func_0014178E(int); void _func_001417B3(int *p,int value,int count) { while(count>0) { --count; _func_0014178E(value); if(*p==-1) break; } }
 
 void __cdecl _func_001417D8(int *p,int value,unsigned short *words,int count) { extern unsigned char *Dctx; if ((Dctx[12]&64) && *(int *)(Dctx+8)==0) { *p+=count; return; } while(count>0){--count; _func_0014178E(value,*words++); if(*p==-1)break;} }
 static unsigned short D_002E8ED8[16] = {0x153, 0x28e, 0x2c9, 0x2f2, 0x30a, 0x320, 0x334, 0x346, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
