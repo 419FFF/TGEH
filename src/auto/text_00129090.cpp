@@ -40,17 +40,17 @@ int _func_00129180(int param_1, int param_2)
     int result = _func_00116A90(0x70, 1, 0);
     unsigned short *a = (unsigned short *)(param_1 + 0x68);
     unsigned short *b = (unsigned short *)(param_2 + 0x68);
-    *(unsigned short *)(result + 0x68) = *a + *b;
-    unsigned short *out = (unsigned short *)_func_00116A90((*a + *b) * 8, 1, 1);
-    *(unsigned short **)(result + 0x6c) = out;
+    *(unsigned short *)(result + 0x68) = *b + *a;
+    unsigned short *out = (unsigned short *)_func_00116A90((*b + *a) * 8, 1, 1);
     unsigned int i;
-    for (i = 0; i < (unsigned int)*b * 4; ++i) out[i] = ((unsigned short *)*(int *)(param_2 + 0x6c))[i];
-    for (i = 0; i < (unsigned int)*a * 4; ++i) out[*b * 4 + i] = ((unsigned short *)*(int *)(param_1 + 0x6c))[i];
-    _func_00129090(result, param_2, param_1);
-    _func_00116FB0(*(int *)(param_2 + 0x6c));
+    *(unsigned short **)(result + 0x6c) = out;
+    for (i = 0; i < (unsigned int)*a * 4; ++i) *out++ = ((unsigned short *)*(int *)(param_1 + 0x6c))[i];
+    for (i = 0; i < (unsigned int)*b * 4; ++i) *out++ = ((unsigned short *)*(int *)(param_2 + 0x6c))[i];
+    _func_00129090(result, param_1, param_2);
     _func_00116FB0(*(int *)(param_1 + 0x6c));
-    _func_00116FB0(param_2);
+    _func_00116FB0(*(int *)(param_2 + 0x6c));
     _func_00116FB0(param_1);
+    _func_00116FB0(param_2);
     return result;
 }
 
@@ -268,27 +268,32 @@ void _func_00129790(int param_1, int param_2, float param_3)
     *(int *)(param_2 + 0x38) = _func_0012B360(*(int *)(param_1 + 0x6c), *(unsigned short *)(param_1 + 0x68));
 }
 
+#pragma intrinsic(memset)
 int *_func_00129820(int *param_1)
 {
-    int _func_00116A90(...);
+    int _func_00116A90(int, int, int);
     float _func_00131210(int);
-    void _func_00129790(...);
+    void _func_00129790(int, int, float);
     extern float _D_001DF708;
-    int *object=(int *)_func_00116A90(0x14,1,0);
-    unsigned int i=0,j;
-    unsigned int n=(unsigned int)param_1[1];
-    float max=0.0f;
-    object[0]=0; object[1]=0; object[2]=0; object[3]=0; object[4]=0;
-    if(n!=0) do {
-        for(j=0;j<26;j++) {
-            float v=_func_00131210(*(int *)(param_1[2]+i));
-            if(max<v) max=v;
-            i+=4;
+    struct Obj { unsigned char flag; char pad[3]; int child; int u8; int uc; float scale; } *object;
+    float max;
+    unsigned int i;
+    int off;
+    object = (struct Obj *)_func_00116A90(0x14, 1, 0);
+    memset(object, 0, 0x14);
+    object->flag = 0;
+    max = 0.0f;
+    off = 0;
+    for (i = 0; i < (unsigned int)param_1[1]; i++) {
+        int j;
+        for (j = 0; j < 0x1a; j++) {
+            float v = _func_00131210(*(int *)(param_1[2] + off));
+            if (v > max) max = v;
+            off += 4;
         }
-        --n;
-    } while(n!=0);
-    *(float *)(object+4)=(float)((longdouble)_D_001DF708/(longdouble)max);
-    object[1]=_func_00116A90(0x40,1,1);
-    _func_00129790(param_1[0],object[1],*(float *)(object+4));
-    return object;
+    }
+    object->scale = _D_001DF708 / max;
+    object->child = _func_00116A90(0x40, 1, 1);
+    _func_00129790(param_1[0], object->child, object->scale);
+    return (int *)object;
 }
