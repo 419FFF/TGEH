@@ -141,6 +141,8 @@ void _func_000972F0(void)
   }
 }
 
+void func_00097600(void){void __stdcall func_0014D2D0(int,int);extern char D_00307C90;__declspec(align(8)) unsigned int a[60];for(int i=0;i<60;i++)a[i]=0;a[55]=0;a[56]=0;a[42]=0;a[45]=0xc0;a[26]=0xc0;a[54]=0xc1;a[53]=1;a[34]=0x9200000;a[0]=0x30200000;a[8]=0xc0c00;a[9]=0x1c00;func_0014D2D0((int)a,(int)&D_00307C90);}
+
 extern float D_00307C98,D_001D7230,D_001D27B0,D_00307C9C,D_001D333C,D_00307CA0,D_001D27B8,D_0032923C,D_00307CA4;
 void __stdcall func_0014D2D0(int,int);
 extern char D_00307C90;
