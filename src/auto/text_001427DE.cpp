@@ -17,7 +17,7 @@ int _func_00142A1D(void) { int func_0014356D(...); int func_001435B6(...); if(fu
 
 struct Ptd_00142A90 { char pad[0x68]; void (*handler)(void); };
 extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall KeBugCheck(unsigned long);
-void _func_00142A90(void) { void *_func_00142880(...); __try { if (((Ptd_00142A90 *)_func_00142880())->handler) ((Ptd_00142A90 *)_func_00142880())->handler(); } __except (1) { } KeBugCheck(0xc0000144); }
+void _func_00142A90(void) { void *_func_00142880(...); if (((Ptd_00142A90 *)_func_00142880())->handler) { __try { ((Ptd_00142A90 *)_func_00142880())->handler(); } __except (1) { } } KeBugCheck(0xc0000144); }
 
 void _func_00142ACC(void) {
  __declspec(noreturn) void func_00142A90(void);
