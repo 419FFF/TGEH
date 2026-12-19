@@ -173,23 +173,18 @@ found:
 }
 void func_000BF130(void)
 {
- extern int D_00314D90;
- int *p = (int *)(*(int *)(D_00314D90 + 0x110) + 8);
- int n = 10;
- do {
-  int *q = p - 1;
-  int a = *q;
-  unsigned char f = *(unsigned char *)(*(int *)(a + 0x2c) + 0x20);
-  *(int *)(a + 0x110) = ((f & 1) ? 0 : 10);
-  a = p[0]; f = *(unsigned char *)(*(int *)(a + 0x2c) + 0x20); *(int *)(a + 0x110) = ((f & 1) ? 0 : 10);
-  a = p[1]; f = *(unsigned char *)(*(int *)(a + 0x2c) + 0x20); *(int *)(a + 0x110) = ((f & 1) ? 0 : 10);
-  a = p[2]; f = *(unsigned char *)(*(int *)(a + 0x2c) + 0x20); *(int *)(a + 0x110) = ((f & 1) ? 0 : 10);
-  a = p[3]; f = *(unsigned char *)(*(int *)(a + 0x2c) + 0x20); *(int *)(a + 0x110) = ((f & 1) ? 0 : 10);
-  p += 4;
-  --n;
-  a = *p; f = *(unsigned char *)(*(int *)(a + 0x2c) + 0x20); *(int *)(a + 0x110) = ((f & 1) ? 0 : 10);
-  p += 2;
- } while (n);
+  extern int D_00314D90;
+  int *p = (int *)(*(int *)(D_00314D90 + 0x110) + 8);
+  int i, j;
+  for (i = 0; i < 10; i++)
+  {
+    for (j = 0; j < 6; j++)
+    {
+      int a = p[j - 1];
+      *(int *)(a + 0x110) = (*(unsigned char *)(*(int *)(a + 0x2c) + 0x20) & 1) ? 0 : 10;
+    }
+    p += 6;
+  }
 }
 
 #pragma optimize("", on)
