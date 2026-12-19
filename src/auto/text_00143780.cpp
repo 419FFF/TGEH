@@ -43,7 +43,7 @@ void func_0014399F(void) {
 
 int _func_001439A8(unsigned int n){extern int _D_0037C090;extern int __stdcall _func_0010C459(void);extern int __stdcall _func_0010DA9F(int,int,int);if(!n)n=1;if(_D_0037C090!=1)n=(n+15)&0xfffffff0;return _func_0010DA9F(_func_0010C459(),0,n);}
 
-int _func_001439CF(unsigned int n,int b){extern int _func_001439A8(...),_func_001461CF(...);if(n>0xffffffe0)return 0;int r=_func_001439A8(n);if(r)return r;if(b)return 0;r=_func_001461CF(n);return r?0:0;}
+int _func_001439CF(unsigned int n,int b){extern int _func_001439A8(...),_func_001461CF(...);for(;;){if(n>0xffffffe0)return 0;int r=_func_001439A8(n);if(r||b==0)return r;if(!_func_001461CF(n))return 0;}}
 
 #pragma optimize("s", on)
 void _func_001439FB(unsigned int n){extern int _D_0037BCBC;extern int _func_001439CF(unsigned int,int);_func_001439CF(n,_D_0037BCBC);}
