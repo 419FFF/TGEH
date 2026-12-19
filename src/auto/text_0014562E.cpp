@@ -14,33 +14,7 @@ void func_001456A9(void) {
     func_001435DF(1);
 }
 
-undefined4 func_001456B2(int *param_1)
-{
-  int func_001453C0(...);
-  int iVar1;
-  undefined4 uVar2;
-  int iVar3;
-  
-  uVar2 = 0;
-  if ((((byte)param_1[3] & 3) == 2) && ((param_1[3] & 0x108U) != 0)) {
-    iVar3 = *param_1 - param_1[2];
-    if (0 < iVar3) {
-      iVar1 = func_001453C0(param_1[4],param_1[2],iVar3);
-      if (iVar1 == iVar3) {
-        if ((char)param_1[3] < '\0') {
-          param_1[3] = param_1[3] & 0xfffffffd;
-        }
-      }
-      else {
-        param_1[3] = param_1[3] | 0x20;
-        uVar2 = 0xffffffff;
-      }
-    }
-  }
-  param_1[1] = 0;
-  *param_1 = param_1[2];
-  return uVar2;
-}
+int _func_001453C0(...); int _func_001456B2(int *s) { int r=0; int fl=s[3]; if((fl&3)==2 && (fl&0x108)) { int n=s[0]-s[2]; if(n>0) { if(_func_001453C0(s[4],s[2],n)==n) { fl=s[3]; if(fl&0x80) s[3]=fl&~2; } else { s[3]|=0x20; r=-1; } } } s[1]=0; s[0]=s[2]; return r; }
 
 int _func_001456B2(...); int _func_001469D1(...); int _func_0014570F(int p) { if(_func_001456B2(p)) return -1; if((*(unsigned char *)(p+0xd)&0x40)!=0) return _func_001469D1(*(int *)(p+0x10)) ? -1 : 0; return 0; }
 
