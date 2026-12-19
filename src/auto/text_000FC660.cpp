@@ -22,9 +22,10 @@ unsigned char func_000FC660(int context, float **args)
     return 1;
 }
 
-unsigned char func_000FC680(unsigned char *obj, float **msg)
+unsigned char func_000FC680(unsigned char *obj, const volatile float **msg)
 {
-  if ((double)*msg[1] != (double)0.0f)
+  extern float D_001D27B8;
+  if ((long double)D_001D27B8 != (long double)*msg[1])
     obj[0x15] |= 1;
   else
     obj[0x15] &= 0xfe;
@@ -376,6 +377,13 @@ s32 _func_000FD1B0(unsigned int param_1, undefined4 *param_2) {
     out[0] = func_001060A0(*(undefined4 *)(param_2 + 0x40));
     out[1] = *(undefined4 *)param_2[5];
     func_00012D60(*param_2, 0x27);
+    return 1;
+}
+
+unsigned char func_000FD1F0(int unused, int **args)
+{
+    void func_0009C1F0(int, unsigned int);
+    func_0009C1F0(*(int *)(*args + 0x2c / 4), (unsigned int)*(float *)args[3]);
     return 1;
 }
 
