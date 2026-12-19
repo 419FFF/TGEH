@@ -5,6 +5,28 @@
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 void __fastcall func_000BB020(int index) { extern char D_00314374,D_0031436C,D_00314398,D_00314414,D_00314420,D_003143AC,D_00314438,D_0031443C,D_00314440,D_00314418; extern float D_001D386C,D_001D2D4C; int func_000475E0(...),func_001105E0(...),func_00110060(...),func_0012F120(...),func_0012FCF0(...),func_0012F610(...),func_0012E590(...),func_0012EE00(...),func_0012EA60(...),func_00130590(...); char *p=(char*)&D_00314398+index*0x1f0; float a[3],b[3],c[3]; char x[64],y[64],z[64],w[64]; func_000475E0(x,a,(char*)&D_00314374+index*0x1f0,-*(float*)((char*)&D_0031436C+index*0x1f0),p);func_001105E0(*(int*)(*(int*)((char*)&D_00314414+index*0x1f0)+44),x,0);a[0]=a[1]=a[2]=0;*(float*)((char*)&D_003143AC+index*0x1f0)=(*(float*)((char*)&D_0031436C+index*0x1f0)-*(float*)((char*)&D_003143AC+index*0x1f0))*D_001D386C+*(float*)((char*)&D_003143AC+index*0x1f0);func_00110060(*(int*)(*(int*)((char*)&D_00314420+index*0x1f0)+44),y);a[0]=*(float*)((char*)&D_00314438+index*0x1f0)*D_001D2D4C;a[1]=*(float*)((char*)&D_0031443C+index*0x1f0)*D_001D2D4C;a[2]=*(float*)((char*)&D_00314440+index*0x1f0)*D_001D2D4C;func_0012F120(x);func_0012FCF0(x,*(int*)((char*)&D_003143AC+index*0x1f0));func_0012F610(a,x);func_0012E590(a,z);func_0012F120(x);func_0012FCF0(x,*(int*)((char*)&D_003143AC+index*0x1f0));b[0]=*(float*)p;b[1]=*(float*)(p+4);b[2]=*(float*)(p+8);c[0]=a[0];c[1]=a[1];c[2]=a[2];func_0012EE00(x,b,w);func_0012EA60(x);func_0012EE00(w,x,c);func_0012EA60(w);func_00130590(x);func_001105E0(*(int*)(*(int*)((char*)&D_00314418+index*0x1f0)+44),x,0);}
+
+#pragma optimize("t", on)
+#pragma optimize("y", on)
+void func_000BB220(int i)
+{
+    extern char D_00314370[], D_00314544[], D_003143A4[], D_00314414[];
+    extern char D_001D91F4[], D_001D91E4[];
+    int func_001031C0(...);
+    int func_00103990(...);
+    int o = i * 0x1f0;
+    if (*(float *)(D_00314370 + o) < 500.0f) {
+        if (D_00314544[o] & 1)
+            return;
+    } else if (*(int *)(D_00314544 + o) == 3) {
+        return;
+    }
+    if (*(float *)(D_003143A4 + o) >= 4.0f && *(float *)(D_003143A4 + o) <= 7.0f) {
+        func_00103990(func_001031C0(*(int *)(D_00314414 + o), D_001D91F4), 0);
+        return;
+    }
+    func_00103990(func_001031C0(*(int *)(D_00314414 + o), D_001D91E4), 0);
+}
 #pragma optimize("", on)
 
 void func_000BB2C0(int param_1){int func_000A2310(...);int func_0009C7A0(...);int func_000A22B0(...);int func_000A23B0(...);int func_001313C0(...);int func_000BB220(...);extern int D_00314414,D_00314370,D_00314394,D_00314544;extern float D_001D27FC,D_001D290C,D_001D314C,D_001D27F8,D_001D2A1C,D_001E461C,D_001D6784;extern int D_001D2968,D_001D2ACC;int off=param_1*0x1f0;int *p;volatile float f;float g;f=(float)func_000A2310(*(int *)((char *)&D_00314414+off)+100);
