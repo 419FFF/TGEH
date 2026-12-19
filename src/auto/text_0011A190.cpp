@@ -79,6 +79,37 @@ int func_0011BF40(int, int);
 extern int D_003268B0;
 void func_0011A350(int a, int *b) { if (func_0013E9DB(*b)) *(unsigned int *)(a + 0x14) |= 4; }
 
+void func_0011A370(uint *param_1, float *param_2)
+{
+  uint func_0013E9DB(float);
+  int func_00117100(...);
+  int func_00116A90(...);
+  int func_00117130(...);
+  uint n;
+  uint j;
+  int off;
+  uint i;
+
+  n = func_0013E9DB(*param_2);
+  off = 0;
+  i = 0;
+  if (*param_1 != 0) {
+    do {
+      *(uint *)(*(int *)(off + param_1[4]) + 0x44) = n;
+      func_00117100();
+      *(int *)(*(int *)(off + param_1[4]) + 0x48) = func_00116A90(n * 4, 1, 1);
+      for (j = 0; j < n; j++) {
+        *(int *)(*(int *)(*(int *)(off + param_1[4]) + 0x48) + j * 4) = func_00116A90(*(int *)(*(int *)(off + param_1[4]) + 0xc) * 0xc, 1, 1);
+      }
+      func_00117130();
+      *(uint *)(off + 4 + param_1[4]) |= 0x40000;
+      i++;
+      off += 0xb8;
+    } while (i < *param_1);
+  }
+  param_1[2] = 0;
+}
+
 void func_0011A450(int param_1)
 {
   *(undefined4 *)(param_1 + 0xc) = 0;
@@ -109,26 +140,22 @@ void func_0011A5E0(int p, int a)
   *(unsigned short *)(p + 0x20) &= ~0x4000;
 }
 
-#pragma optimize("y", off)
+#pragma optimize("y", on)
 void _func_0011A600(undefined4 param_1)
 {
   int _func_0012F120(...); int _func_0012F4F0(...); int _func_0012F2E0(...); int _func_0013BB50(...);
   extern undefined4 _D_003268BC;
-  unsigned char local_90[8];
-  undefined4 local_88, local_78, local_68, local_58;
-  undefined4 local_50[5];
-  undefined4 local_3c, local_20, local_1c;
-  _func_0012F120(local_90);
-  _func_0012F4F0(local_90,param_1);
-  _func_0012F120(local_50);
-  local_50[0]=0x3f000000; local_3c=0xbf000000;
-  local_20=0x3f000000; local_1c=0x3f000000;
-  _func_0012F2E0(local_90,local_50);
-  local_88=0; local_78=0; local_68=0; local_58=0x3f800000;
-  _func_0013BB50(_D_003268BC,local_90);
+  struct M { float m[16]; };
+  __declspec(align(16)) M a;
+  __declspec(align(16)) M b;
+  _func_0012F120(&a);
+  _func_0012F4F0(&a, param_1);
+  _func_0012F120(&b);
+  b.m[0] = 0.5f; b.m[5] = -0.5f; b.m[12] = 0.5f; b.m[13] = 0.5f;
+  _func_0012F2E0(&a, &b);
+  a.m[2] = 0.0f; a.m[6] = 0.0f; a.m[10] = 0.0f; a.m[14] = 1.0f;
+  _func_0013BB50(_D_003268BC, &a);
 }
-#pragma optimize("", on)
-
 void func_0011A6A0(char on) { extern unsigned char D_003268C4; extern float D_0032923C; extern float D_003268CC; extern float D_003268C8; if(on) { if(D_003268C4==0) { int t=*(int*)&D_0032923C; D_003268C4=1; *(int*)&D_003268CC=t; D_003268C8=0; return; } } else if(D_003268C4==1) { D_003268C8=D_0032923C-D_003268CC; D_003268C4=0; D_003268CC=0; } }
 
 #pragma optimize("y", on)
@@ -218,6 +245,29 @@ bool func_0011A930(char *obj, float *pos, unsigned int n, unsigned int *counts, 
     if (i >= n)
         return false;
     return true;
+}
+
+int func_0011BDD0(int, int);
+void func_0012E6D0(float *, int, int);
+void func_0012E5F0(float *, int, int);
+bool func_0011AE50(int p, float *mn, float *mx)
+{
+    float a[4];
+    float b[4];
+    int s = func_0011BDD0(*(int *)(p + 0xe0), 0);
+    if (s != 0) {
+        func_0012E6D0(b, s + 0x10, s + 0x24);
+        func_0012E5F0(a, s + 0x10, s + 0x24);
+        if (mx[0] < a[0]) mx[0] = a[0];
+        if (mx[1] < a[1]) mx[1] = a[1];
+        if (mx[2] < a[2]) mx[2] = a[2];
+        if (mn[0] > b[0]) mn[0] = b[0];
+        if (mn[1] > b[1]) mn[1] = b[1];
+        if (mn[2] > b[2]) mn[2] = b[2];
+        (*(short *)(*(int *)(p + 0xe0) + 0x2a))--;
+        return true;
+    }
+    return false;
 }
 
 void func_0011AF30(int param_1, undefined4 param_2)
