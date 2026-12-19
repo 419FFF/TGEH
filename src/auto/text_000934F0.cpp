@@ -141,7 +141,7 @@ void func_00093990(void)
   D_00306E68->flag = 0;
 }
 
-void _func_00093B10(int p){extern int _D_00306E68;int _func_00116FB0(...);int _func_000968D0(...);int _func_0011B990(...);int x=*(int*)(p+0x104);_D_00306E68=p;if(x){_func_00116FB0(x);p=_D_00306E68;*(int*)(p+0x104)=0;}_func_000968D0(*(int*)(p+0xf8));_func_00116FB0(*(int*)(_D_00306E68+0x514));_func_00116FB0(*(int*)(_D_00306E68+0x518));p=_D_00306E68;if(*(int*)(p+0x508)){--*(short*)(*(int*)(p+0x508)+0x2a);_func_0011B990(*(int*)(p+0x508));*(int*)(p+0x508)=0;}}
+void _func_00093B10(int p){extern int _D_00306E68;int _func_00116FB0(...);int _func_000968D0(...);int _func_0011B990(...);int x=*(int*)(p+0x104);_D_00306E68=p;if(x){_func_00116FB0(x);p=_D_00306E68;*(int*)(p+0x104)=0;}_func_000968D0(*(int*)(p+0xf8));_func_00116FB0(*(int*)(_D_00306E68+0x514));_func_00116FB0(*(int*)(_D_00306E68+0x518));int base=_D_00306E68;x=*(int*)(base+0x508);if(x){*(short*)(x+0x2a)=*(short*)(x+0x2a)-1;x=*(int*)(base+0x508);_func_0011B990(x);*(int*)(_D_00306E68+0x508)=0;}}
 
 void func_00093BA0(void)
 {
@@ -155,7 +155,7 @@ void func_00093BA0(void)
   return;
 }
 
-void _func_00093BC0(void){extern int _D_00306E68;extern float _D_001D333C;int _func_00116A90(...);int _func_00093990(...);int *piVar1=(int*)(_D_00306E68+0x104);int iVar4=_func_00116A90(*(int*)(*(int*)(_D_00306E68+0xf8)+0xc)<<3,1,0);int iVar3=_D_00306E68;int iVar6=*(int*)(_D_00306E68+0xf8);*piVar1=iVar4;unsigned int uVar5=0;if(*(int*)(iVar6+0xc)){iVar6=0;do{float *pfVar2=(float*)(*(int*)(*(int*)(iVar3+0xf8)+0x14)+iVar6);uVar5++;iVar6+=0xc;*(float*)(*piVar1-8+uVar5*8)=*pfVar2*_D_001D333C;*(float*)(*piVar1-4+uVar5*8)=*(float*)(*(int*)(*(int*)(iVar3+0xf8)+0x14)-4+iVar6)*_D_001D333C;}while(uVar5<(unsigned int)*(int*)(*(int*)(iVar3+0xf8)+0xc));}_func_00093990();}
+void _func_00093BC0(void){extern int _D_00306E68;extern float _D_001D333C;int _func_00116A90(...);int _func_00093990(...);struct V3{float x,y,z;};float **out=(float**)(_D_00306E68+0x104);float *r=(float*)_func_00116A90(*(int*)(*(int*)(_D_00306E68+0xf8)+0xc)<<3,1,0);int g=_D_00306E68;*out=r;for(unsigned int i=0;i<*(unsigned int*)(*(int*)(g+0xf8)+0xc);i++){V3 *s=&(*(V3**)(*(int*)(g+0xf8)+0x14))[i];(*out)[i*2]=(float)((double)s->x*_D_001D333C);s=&(*(V3**)(*(int*)(g+0xf8)+0x14))[i];(*out)[i*2+1]=(float)((double)s->z*_D_001D333C);}_func_00093990();}
 
 void func_00093C50(undefined4 param_1, int param_2)
 {
