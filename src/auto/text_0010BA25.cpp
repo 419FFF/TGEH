@@ -450,7 +450,7 @@ void *__stdcall func_0010C49A(unsigned int a,unsigned int b,unsigned int c,unsig
 
 void *__stdcall func_0010C4DD(unsigned int a,unsigned int b,unsigned int c,unsigned int d,unsigned int e) { void*p=MmAllocateContiguousMemoryEx(a,b,c,d,e);if(!p)func_0010AAA3(8);return p;}
 
-unsigned int __stdcall func_0010C510(char*name) { extern long __stdcall __imp__RtlInitAnsiString(void*,const char*);extern unsigned char __stdcall __imp__RtlEqualString(void*,void*,int);extern int D_0001011C;extern unsigned int D_00010120;void __stdcall func_0010AAA3(int);unsigned char n[8],v[8];unsigned char*p;unsigned int end;__imp__RtlInitAnsiString(n,name);p=(unsigned char*)D_00010120;end=(unsigned int)(p+D_0001011C*0x38);do{__imp__RtlInitAnsiString(v,*(char**)(p+0x14));if(__imp__RtlEqualString(n,v,1))return(unsigned int)p;p+=0x38;}while(p<(unsigned char*)end);func_0010AAA3(0x490);return 0xffffffff;}
+unsigned int __stdcall func_0010C510(char*name) { extern int D_0001011C;extern unsigned int D_00010120;unsigned char n[8],v[8];unsigned char*p;unsigned char*end;RtlInitAnsiString(n,name);p=(unsigned char*)D_00010120;end=p+D_0001011C*0x38;for(;p<end;p+=0x38){RtlInitAnsiString(v,*(char**)(p+0x14));if(RtlEqualString(n,v,1))return(unsigned int)p;}func_0010AAA3(0x490);return 0xffffffff;}
 
 unsigned int __stdcall func_0010C577(int p){extern void __stdcall func_0010AAD1(int);int r=XeLoadSection(p);if(r<0){func_0010AAD1(r);r=0;goto done;}r=*(int*)(p+4);done:return r;}
 
