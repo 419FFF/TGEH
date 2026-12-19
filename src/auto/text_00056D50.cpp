@@ -126,58 +126,24 @@ void func_000570A0(int p) {
  o[0x1a]=func_00048720(D_00307D10,o[0x20],o[0x19],p); func_00056D50(p,o);
 }
 
-void func_00057110(int param_1)
-{
-  int func_00116A90(...);
-  int func_0004FA80(...);
-  int __ftol2(...);
-  int func_00048720(...);
-  extern undefined4 D_00307D10;
-  int func_00056D50(...);
-  undefined4 *puVar1;
-  int iVar2;
-  undefined4 uVar3;
-  
-  puVar1 = (undefined4 *)func_00116A90(0x254,1,1);
-  *(undefined4 **)(param_1 + 0x110) = puVar1;
-  *puVar1 = 5;
-  func_0004FA80(param_1,puVar1);
-  uVar3 = *(undefined4 *)(param_1 + 0x134);
-  puVar1[0x19] = uVar3;
-  puVar1[0x18] = *(undefined4 *)(param_1 + 0x130);
-  iVar2 = __ftol2();
-  puVar1[0x20] = iVar2 << 1;
-  uVar3 = func_00048720(D_00307D10,iVar2 << 1,uVar3,param_1);
-  puVar1[0x1a] = uVar3;
-  func_00056D50(param_1,puVar1);
-  return;
+void func_00057110(int p) {
+ int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_00056D50(...);
+ extern int D_00307D10;
+ int *o=(int *)func_00116A90(0x254,1,1); *(int **)(p+0x110)=o; *o=5;
+ func_0004FA80(p,o); o[0x19]=*(int *)(p+0x134); o[0x18]=*(int *)(p+0x130);
+ o[0x20]=(unsigned int)(*(float *)(p+0x138) / *(float *)(o[0x19]+0x74))*2;
+ o[0x1a]=func_00048720(D_00307D10,o[0x20],o[0x19],p); func_00056D50(p,o);
 }
 
-void func_00057190(int param_1)
-{
-  int func_00116A90(...);
-  int func_0004FA80(...);
-  int __ftol2(...);
-  int func_00048720(...);
-  extern undefined4 D_00307D10;
-  int func_00056D50(...);
-  undefined4 *puVar1;
-  int iVar2;
-  undefined4 uVar3;
-  
-  puVar1 = (undefined4 *)func_00116A90(0x254,1,1);
-  *(undefined4 **)(param_1 + 0x110) = puVar1;
-  *puVar1 = 6;
-  func_0004FA80(param_1,puVar1);
-  uVar3 = *(undefined4 *)(param_1 + 0x134);
-  puVar1[0x19] = uVar3;
-  puVar1[0x18] = *(undefined4 *)(param_1 + 0x130);
-  iVar2 = __ftol2();
-  puVar1[0x20] = iVar2 << 1;
-  uVar3 = func_00048720(D_00307D10,iVar2 << 1,uVar3,param_1);
-  puVar1[0x1a] = uVar3;
-  func_00056D50(param_1,puVar1);
-  return;
+void func_00057190(int p) {
+ int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_00056D50(...);
+ extern int D_00307D10;
+ int **s=(int **)(p+0x110);
+ int *o=(int *)func_00116A90(0x254,1,1); *s=o; *o=6;
+ p=(int)(s-0x44);
+ func_0004FA80(p,o); int q=*(int *)(p+0x134); o[0x19]=q; o[0x18]=*(int *)(p+0x130);
+ o[0x20]=(unsigned int)(*(float *)(p+0x138) / *(float *)(q+0x74))*2;
+ o[0x1a]=func_00048720(D_00307D10,o[0x20],q,p); func_00056D50(p,o);
 }
 
 int _func_00116A90(...);
