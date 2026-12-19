@@ -62,6 +62,26 @@ int func_0013F116(char *p, int n, int a, int b) {
     return result;
 }
 
+#pragma optimize("y", off)
+int func_0013F294(const unsigned char *dst, const unsigned char *src, unsigned int n)
+{
+  extern int D_0037B9FC;
+  int func_001416D0(const unsigned char *, const unsigned char *, unsigned int);
+  int func_0014169F(int);
+  int f, l;
+  if (n) {
+    if (D_0037B9FC == 0)
+      return func_001416D0(dst, src, n);
+    do {
+      f = func_0014169F(*dst++);
+      l = func_0014169F(*src++);
+    } while (--n && f && f == l);
+    return f - l;
+  }
+  return 0;
+}
+#pragma optimize("", on)
+
 int func_0013F2E9(const unsigned char *dst, const unsigned char *src)
 {
   extern int D_0037B9FC;
@@ -143,7 +163,8 @@ extern void helper(void); void __stdcall func_0013F5CD(int a,int b) { register i
 #pragma optimize("", on)
 void __stdcall _func_0013F5D2(void) {}
 
-void __stdcall func_0013F5D9(void *a, int *b) { }
+extern "C" __declspec(dllimport) void __stdcall RtlUnwind(void *, void *, void *, void *);
+void __stdcall func_0013F5D9(void *a, int *b) { RtlUnwind(a, 0, b, 0); b[1] &= ~2; }
 
 int func_0013F62B(int a, int b, int c, int d)
 {
@@ -207,7 +228,7 @@ int _func_0013F8B7(int param_1) {
     return 1;
 }
 
-void _func_0013F8D8(void *node) { extern int func_00142880(void); extern void func_00142ACC(void); void *head=(void*)(*(int*)((char*)func_00142880()+0x84)); void *p; if(node==head){*(int*)((char*)func_00142880()+0x84)=*(int*)((char*)node+4);return;} p=head; while(p){if(*(void**)((char*)p+4)==node){*(int*)((char*)p+4)=*(int*)((char*)node+4);return;} p=*(void**)((char*)p+4);} func_00142ACC();}
+void _func_0013F8D8(int *node) { extern int func_00142880(void); extern void func_00142ACC(void); int *p; int *q; if(node==*(int**)(func_00142880()+0x84)){*(int*)(func_00142880()+0x84)=node[1];return;} p=*(int**)(func_00142880()+0x84); do { q=(int*)p[1]; if(node==q){p[1]=node[1];return;} p=q; } while(p[1]!=0); func_00142ACC(); }
 
 int _func_0013F924(int a, int b, int c, int d, int e) {
     extern int _D_002E8F08;
