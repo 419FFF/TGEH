@@ -64,7 +64,7 @@ void func_000480E0(int param_1, float param_2)
   return;
 }
 
-void func_00048240(undefined4 a, int b, int c, int d, float e) { int func_00106410(...); int func_00106340(...); int x,y; double z; char q,local[4]; func_00106410(d,c,&x); if(x>=0&&x<*(int*)(d+0x68)&&y>=0&&y<*(int*)(d+0x6c)){q=func_00106340(d,&x,local);if(q){z=(double)*(float*)(d+0x74)+(double)e;*(float*)(b+0x34)=(float)z;*(float*)(c+4)=(float)z;}} }
+void func_00048240(undefined4 a, int b, int c, int d, float e) { int func_00106410(...); int func_00106340(...); int xy[2]; double z; char q; float local[3]; func_00106410(d,c,xy); if(xy[0]>=0&&xy[0]<*(int*)(d+0x68)&&xy[1]>=0&&xy[1]<*(int*)(d+0x6c)){q=func_00106340(d,xy,local);if(q){z=(double)local[1]+(double)e;*(float*)(b+0x34)=(float)z;*(float*)(c+4)=(float)z;}} }
 
 int func_000482B0(unsigned int *p, void *ctx) {
   void func_0012E6D0(...); float func_0012E9D0(...);
@@ -110,6 +110,21 @@ void func_00048510(int *p, float *q, float *out, int n, float v)
       if (v >= m) *q = (float)(v - m);
     }
   }
+}
+
+void func_00048640(int *param_1, float *param_2, float *param_3, int param_4, float param_5, int param_6)
+{
+  extern float D_001D27B8;
+  void func_00048510(int *p, float *q, float *out, int n, float v);
+  int n;
+  float step;
+
+  n = (param_5 > D_001D27B8) ? param_6 : 1;
+  step = param_5 / (float)n;
+  for (param_6 = n; param_6 != 0; param_6--) {
+    func_00048510(param_1, param_2, param_3, param_4, step);
+  }
+  param_5 = step;
 }
 
 void func_000486B0(void) {
