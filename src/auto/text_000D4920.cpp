@@ -169,21 +169,25 @@ void func_000D5290(int param_1)
   return;
 }
 
-void func_000D52C0(int *param_1,unsigned int param_2,int *out)
+void func_000D52C0(int *param_1,unsigned int param_2,char *out)
 {
  int func_00110300(...); int func_00110060(...); int func_0012F730(...); int func_00011CB0(...); int func_0013E469(...); extern char D_001DAE24;
- char fallback[268]; char shape[64]; int local[3];
+ __declspec(align(16)) int local[16];
+ float v[4];
+ char error[256];
  int obj=func_00110300(*(int *)(*param_1+0x2c),param_2,0x18);
- if(obj) {
-   out[1]=obj;
-   func_00110060(obj,shape);
-   func_00110060(obj,out+4);
-   func_0012F730(local,obj,out+4);
-   out[16]=local[0]; out[17]=local[1]; out[18]=local[2];
-   func_00011CB0(out+20,out+4);
- } else {
-   func_0013E469(fallback,&D_001DAE24,param_2);
+ if(obj!=0) {
+  char *m;
+  *(int *)(out+4)=obj;
+  func_00110060(obj,local);
+  m=out+0x10;
+  func_00110060(obj,m);
+  func_0012F730(v,obj,m);
+  *(float *)(m+0x30)=v[0]; *(float *)(m+0x34)=v[1]; *(float *)(m+0x38)=v[2];
+  func_00011CB0(out+0x50,m);
+  return;
  }
+ func_0013E469(error,&D_001DAE24,param_2);
 }
 
 void func_000D5360(int *param_1,unsigned int param_2,char *out)
@@ -215,6 +219,30 @@ bool func_000D53E0(int *param_1,unsigned int param_2,char *out)
   return true;
  }
  return false;
+}
+
+void func_000D5450(int param_1, float *param_2)
+{
+  extern int D_00313B60;
+  extern void func_00110060(int, char*);
+  extern void func_0012F310(char*, char*);
+  extern void func_0012F730(float*, int, char*);
+  extern float D_001D27B0;
+  float s[2];
+  float v[3];
+  int obj;
+  __declspec(align(16)) char m1[64];
+  __declspec(align(16)) char m2[64];
+
+  obj = D_00313B60;
+  func_00110060(obj, m1);
+  func_0012F310(m2, m1);
+  s[0] = *(float *)(obj + 0xe4);
+  s[1] = *(float *)(obj + 0xe8);
+  func_0012F730(v, param_1, m2);
+  v[2] = D_001D27B0 / v[2];
+  param_2[0] = v[0] * v[2] * s[0] * 640.0f;
+  param_2[1] = v[1] * v[2] * s[1] * 480.0f;
 }
 
 void func_000D54E0(int p, int a, int b) {
