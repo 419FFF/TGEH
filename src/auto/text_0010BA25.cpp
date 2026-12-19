@@ -455,7 +455,8 @@ int __stdcall func_0010C598(int p){extern void __stdcall func_0010AAD1(int);int 
 #pragma optimize("y", on)
 void *__stdcall func_0010C5B6(void *arg) { return *(void **)((char *)arg + 8); }
 
-struct C_0010C5C0{unsigned int func_0010C5C0(void);}; unsigned int C_0010C5C0::func_0010C5C0(void){extern int _ExQueryNonVolatileSetting(...);unsigned int a,b;int r=_ExQueryNonVolatileSetting(10,&a,&b,4,0);if(r>=0)return a;return 0;}
+extern "C" long __stdcall ExQueryNonVolatileSetting(unsigned long, unsigned long *, void *, unsigned long, unsigned long *);
+struct C_0010C5C0{unsigned int func_0010C5C0(void);}; unsigned int C_0010C5C0::func_0010C5C0(void){unsigned long type; unsigned int value; if(ExQueryNonVolatileSetting(10,&type,&value,4,0)>=0)return value;return 0;}
 
 extern "C" __declspec(dllimport) long __stdcall NtAllocateVirtualMemory(char **base, unsigned long zeroBits, unsigned long *size, unsigned long type, unsigned long protect);
 extern "C" __declspec(dllimport) long __stdcall NtFreeVirtualMemory(char **base, unsigned long *size, unsigned long type);
