@@ -313,17 +313,17 @@ int func_0014509D(unsigned int a, unsigned int b) { return func_0014506B(a, b & 
 int _func_00145125(int index, int arg1, int arg2)
 {
  int _func_001467F1(...); int _func_001450B3(...); int *_func_001460D6(...); int *_func_001460DF(...); int _func_001451AC(...);
- extern unsigned int _D_0037C2E0; extern char *_D_0037C300[];
  int result = 0;
+ extern unsigned int _D_0037C2E0; extern char *_D_0037C300[];
  if ((unsigned int)index < _D_0037C2E0 && (_D_0037C300[index >> 5][(index & 31) * 40 + 4] & 1)) {
   _func_001467F1(index);
   __try {
    if (_D_0037C300[index >> 5][(index & 31) * 40 + 4] & 1)
-    result = _func_001450B3(index, arg1, arg2);
+    register result = _func_001450B3(index, arg1, arg2);
    else {
     *_func_001460D6() = 9;
     *_func_001460DF() = 0;
-    result = -1;
+    register result = -1;
    }
   }
   __finally {
@@ -428,7 +428,7 @@ int _func_001453C0(int fh, const char *buf, unsigned int cnt)
 {
  int _func_001467F1(...); int *_func_001460D6(...); int *_func_001460DF(...); int _func_00146891(...);
  extern unsigned int _D_0037C2E0; extern char *_D_0037C300[];
- long result;
+ int result;
  if ((unsigned int)fh < _D_0037C2E0 && (_D_0037C300[fh >> 5][(fh & 31) * 40 + 4] & 1)) {
   _func_001467F1(fh);
   __try {
@@ -464,7 +464,7 @@ int _func_0014544F(void) { *(int*)_func_001460D6()=9; *(volatile int*)_func_0014
 
 void _func_0014546B(int *p) { extern int D_0037B9E8; int _func_001439FB(...); ++D_0037B9E8; int x=_func_001439FB(0x1000); p[2]=x; if(!x){p[3]|=4;p[2]=(int)(p+5);p[6]=2;}else{p[3]|=8;p[6]=0x1000;} p[1]=0; *p=p[2]; }
 
-int _func_001454AF(unsigned int i) { extern unsigned int D_0037C2E0; extern int *D_0037C300[]; if(i>=D_0037C2E0)return 0; return ((signed char*)((char*)D_0037C300[i>>5]+4))[((i&31)*40)] & 0x40; }
+int _func_001454AF(int i) { extern unsigned int D_0037C2E0; extern int *D_0037C300[]; if((unsigned int)i>=D_0037C2E0)return 0; return ((signed char*)((char*)D_0037C300[i>>5]+4))[((i&31)*40)] & 0x40; }
 
 unsigned int _func_001454D9(unsigned char *p,unsigned short v) { int func_001460D6(...); if(!p)return 0; if(v>255){ *(int*)func_001460D6()=42; return 0xffffffff; } *p=(unsigned char)v; return 1; }
 
