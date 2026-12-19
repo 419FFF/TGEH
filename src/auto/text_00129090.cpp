@@ -182,7 +182,7 @@ void _func_00129540(int a, int p)
     *(int*)(p+0x38)=_func_00126180(a);
 }
 
-int func_00129580(int a,int p){return 0;}
+void _func_00129580(int a,int p){int _func_00126180(...);while(*(char*)(p+0x34)==0){_func_00129580(a,*(int*)(p+0x38)); p=*(int*)(p+0x38)+0x40;} if(*(int*)(p+0x3c)) *(int*)(p+0x3c)=_func_00126180(a);}
 
 undefined1 * func_001295D0(undefined4 param_1)
 {
