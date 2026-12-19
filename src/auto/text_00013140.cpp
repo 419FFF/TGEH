@@ -73,6 +73,34 @@ void func_00013220(int param_1)
   return;
 }
 
+void func_00013250(int p)
+{
+  int func_00011CB0(...);
+  int func_0012F7A0(...);
+  int func_00068DA0(...);
+  int func_001105E0(...);
+  __declspec(align(16)) float v[3];
+  __declspec(align(16)) float dir[4];
+  __declspec(align(16)) char mat[64];
+  volatile float *ang = (volatile float *)(p + 0x114);
+  float *src;
+  func_00011CB0(mat, p + 0x120);
+  *ang = *ang + 0.3f;
+  if (*ang < 0.0f) *ang = *ang + 6.283185f;
+  if (*ang > 6.283185f) *ang = *ang - 6.283185f;
+  *(unsigned int *)&dir[3] = *(volatile unsigned int *)ang;
+  dir[0] = 0.0f;
+  dir[1] = 0.0f;
+  dir[2] = -1.0f;
+  src = *(float **)(p + 0x110);
+  ((unsigned int *)v)[0] = ((unsigned int *)src)[0];
+  ((unsigned int *)v)[1] = ((unsigned int *)src)[1];
+  ((unsigned int *)v)[2] = ((unsigned int *)src)[2];
+  func_0012F7A0(v, mat);
+  func_00068DA0(mat, dir, v);
+  func_001105E0(*(int *)(p + 0x110), mat, 0);
+}
+
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcpy, strcat)
