@@ -355,7 +355,6 @@ void func_000194C0(char *p)
   int func_00110300(int, void *, int);
   float *func_0009C7A0(void *, void *, int);
   extern char D_001D2D40, D_001D2D34, D_001D2D28, D_001D2D20, D_001D2D14, D_001D2D08, D_001D2CFC, D_001D2CF0;
-  extern float D_001D28E4;
 
   *(int *)(p + 0x120) = 0;
   *(int *)(p + 0x110) = func_00110300(*(int *)(p + 0x2c), &D_001D2D40, 0x18);
@@ -363,10 +362,10 @@ void func_000194C0(char *p)
   *(int *)(p + 0x118) = func_00110300(*(int *)(p + 0x2c), &D_001D2D28, 0x18);
   *(int *)(p + 0x11c) = func_00110300(*(int *)(p + 0x2c), &D_001D2D20, 0x18);
   *(int *)(p + 0x12c) = *(int *)func_0009C7A0(p, &D_001D2D14, 0);
-  *(float *)(p + 0x130) = (float)((long double)*func_0009C7A0(p, &D_001D2D08, 0) * D_001D28E4);
+  *(float *)(p + 0x130) = *func_0009C7A0(p, &D_001D2D08, 0) * 0.25f;
   *(int *)(p + 0x134) = *(int *)func_0009C7A0(p, &D_001D2CFC, 0);
   {
-    float v = (float)((long double)*func_0009C7A0(p, &D_001D2CF0, 0) * D_001D28E4);
+    float v = *func_0009C7A0(p, &D_001D2CF0, 0) * 0.25f;
     *(int *)(p + 0x120) = 0;
     *(char *)(p + 0x150) = 1;
     *(float *)(p + 0x138) = v;
