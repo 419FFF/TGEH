@@ -98,25 +98,35 @@ _func_0011C3E0(p);_func_0011C3B0(_D_00332AC0,p,p);*(int*)((char*)p+0x90)=0;
 }
 
 #pragma optimize("g", on)
-void __fastcall func_00139200(char* self)
+void __fastcall func_00139200(char *self)
 {
- int __stdcall func_001AEBB6(int,int,void*);
- int __stdcall func_0010C49A(int,int,int,int);
- int __stdcall func_001B1540(void*,void*);
- int __stdcall D_001AFA16(int,int);
- int __stdcall D_001AFA1B(int,int);
- Wave139200 a;
- Desc139200 b;
- int* data=*(int**)(self+12);
- memset(&a,0,sizeof(a));
- func_001AEBB6(1,data[2],&a);
- a.channels=2;a.average*=2;a.block*=2;
- int* dest=(int*)(self+0xa0);int i=3;
- do{*dest++=func_0010C49A(0x12000,-1,0,0x204);}while(--i);
- memset(&b,0,sizeof(b));b.size=3;b.format=&a;
- func_001B1540(&b,self+0x9c);
- D_001AFA16(*(int*)(self+0x9c),600);
- D_001AFA1B(*(int*)(self+0x9c),1);
+  int __stdcall func_001AEBB6(int, int, void *);
+  int __stdcall func_0010C49A(int, int, int, int);
+  int __stdcall func_001B1540(void *, void *);
+  int __stdcall D_001AFA16(int, int);
+  int __stdcall D_001AFA1B(int, int);
+  Wave139200 a;
+  Desc139200 b;
+  int *data = *((int **) (self + 12));
+  memset(&a, 0, sizeof(a));
+  func_001AEBB6(1, data[2], &a);
+  a.channels = 2;
+  a.average *= 2;
+  a.block *= 2;
+  int *dest = (int *) (self + 0xa0);
+  int i = 3;
+  do
+  {
+    *(dest++) = func_0010C49A(0x12000, -1, 0, 0x204);
+  }
+  while (--i);
+  memset(&b, 0, 16);
+  memset(&b.b, 0, 8);
+  b.size = 3;
+  b.format = &a;
+  func_001B1540(&b, self + 0x9c);
+  D_001AFA16(*((int *) (self + 0x9c)), 600);
+  D_001AFA1B(*((int *) (self + 0x9c)), 1);
 }
 #pragma optimize("", on)
 void func_001392D0(void) {
@@ -157,10 +167,9 @@ void func_001393E0(int self, char flag)
   if (self) {
     func_0013AF50(D_00332AD8);
     int state = *(int *)(self + 0x90);
-    if (state != 4 && state == 3) {
-      int value = *(int *)(self + 0x9c);
-      if (flag) _D_001AFA1B(value, 1);
-      else _D_001AFA1B(value, 0);
+    if (state == 4 || state == 3) {
+      if (flag) _D_001AFA1B(*(int *)(self + 0x9c), 1);
+      else _D_001AFA1B(*(int *)(self + 0x9c), 0);
     }
     func_0013AF70(D_00332AD8);
   }
@@ -208,15 +217,17 @@ void func_00139460(int p, float v)
 
 int func_00139570(int param_1)
 {
+  int r = 0;
   if (param_1 != 0) {
     switch (*(int *)(param_1 + 0x90)) {
-    case 1: return 4;
-    case 2: return 3;
     case 3:
-    case 4: return 0;
+    case 4: r = 0; break;
+    case 1: r = 4; break;
+    case 2: r = 3; break;
+    case 0: r = 1; break;
     }
   }
-  return 1;
+  return r;
 }
 
 void func_001395C0(void)
@@ -239,7 +250,7 @@ void func_00139630(int p) { extern int func_00139170(...),func_0011C3E0(...),fun
 
 void func_00139690(int self)
 {
-  int _D_001AFA1B(...), func_00139460(...);
+  int __stdcall _D_001AFA1B(int, int); int func_00139460(...);
   _D_001AFA1B(*(int *)(self + 0x9c), 0);
   *(int *)(self + 0x90) = 4;
   func_00139460(self, *(int *)(self + 0xbc));
@@ -394,7 +405,7 @@ unsigned char func_00139A70(void) { extern int D_00332AF0,D_00332AE0,D_00332AE4,
 
 void func_00139B10(int p){extern int D_00332AD8,D_00332ACC;extern int func_0013AF50(...),func_00139370(...),func_00139630(...),func_0013AF70(...);extern void __stdcall func_00109C1F(int);if(!p)return;func_0013AF50(D_00332AD8);func_00139370(p);if(!*(int*)(p+0x90)){func_00139630(p);func_0013AF70(D_00332AD8);return;}*(int*)(p+0x90)=6;func_00109C1F(D_00332ACC);func_0013AF70(D_00332AD8);}
 
-void func_00139C70(void) { extern int D_00334CA0,D_00332B88[64],D_00332B84[64]; unsigned i=0; while(i<(unsigned)D_00334CA0 && D_00332B88[i])i++; if(i<(unsigned)D_00334CA0){D_00332B88[i]=D_00332B84[D_00334CA0];D_00334CA0--;D_00332B88[D_00334CA0]=0;} }
+void func_00139C70(int v) { extern unsigned D_00334CA0; extern int D_00332B88[64],D_00332B84[64]; extern int __stdcall func_001AF9D9(int,int*); unsigned i; int st; unsigned n=D_00334CA0; for(i=0;i<n;i++)if(D_00332B88[i]==v)break; if(i!=n){ D_00332B88[i]=D_00332B84[n]; n--; D_00334CA0=n; D_00332B88[n]=v; } do func_001AF9D9(v,&st); while(st==1); }
 
 void _func_00139CD0(char enabled) {
 extern int _D_00332B84; extern int _D_00332B88[64]; int __stdcall _func_001B12C7(int,int*,void*,int);
