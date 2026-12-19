@@ -7,7 +7,7 @@ int _func_00144A26(unsigned int *, int);
 int _func_00144A58(unsigned int *, int);
 double _D_001DF0B0;
 int __cdecl _func_0013FA80(double);
-double __cdecl _func_00146337(double);
+long double __cdecl _func_00146337(double);
 int __cdecl _func_00146348(unsigned int,unsigned int,unsigned int);
 int __cdecl _func_00144BC6(unsigned int,unsigned int,unsigned int);
 int __cdecl _func_0014581B(...);
@@ -15,11 +15,15 @@ void _func_00144678(void)
 {
 }
 
-void _func_0014486F(double x) {
- if (_func_0013FA80(x) & 0x90) return;
- if ((double)_func_00146337(x) != x) return;
- x *= _D_001DF0B0;
- if ((double)_func_00146337(x) == x) return (void)0;
+int _func_0014486F(double x) {
+ if (!(_func_0013FA80(x) & 0x90)) {
+  if (x == _func_00146337(x)) {
+   double h = x * _D_001DF0B0;
+   if (h == _func_00146337(h)) return 2;
+   return 1;
+  }
+ }
+ return 0;
 }
 
 extern double D_001DF1B0, D_001D3A30, D_002E8F10, D_002E8F18, D_002E8F30;
