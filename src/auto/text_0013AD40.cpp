@@ -130,16 +130,25 @@ void _func_0013B140(void *param_1)
     (*__imp__RtlLeaveCriticalSection)(&_D_00334E14);
 }
 
-int _func_0013B1E0(void) {
- extern unsigned char D_00334E31;extern int D_00334E14,D_00334E10,D_00334DC0[];
- extern void *__imp__RtlEnterCriticalSection;extern void *__imp__RtlLeaveCriticalSection;
- int _func_0010BA93(void);
- int result=0;
- if(!D_00334E31)((void (__stdcall *)(void*))__imp__RtlEnterCriticalSection)(&D_00334E14);
- int key=_func_0010BA93();
- for(unsigned int i=0;i<(unsigned int)D_00334E10;i++){int *entry=(int*)D_00334DC0[i];if(entry[1]==key){result=(int)(entry+4);break;}}
- if(!D_00334E31)((void (__stdcall *)(void*))__imp__RtlLeaveCriticalSection)(&D_00334E14);
- return result;
+int _func_0013B1E0(void)
+{
+    extern unsigned char _D_00334E31;
+    extern int _D_00334E14;
+    extern volatile unsigned int _D_00334E10;
+    extern int _D_00334DC0[];
+    extern void (__stdcall *__imp__RtlEnterCriticalSection)(void *);
+    extern void (__stdcall *__imp__RtlLeaveCriticalSection)(void *);
+    int _func_0010BA93(void);
+    unsigned int i;
+    int result, key;
+    if(!_D_00334E31) (*__imp__RtlEnterCriticalSection)(&_D_00334E14);
+    result=0;
+    key=_func_0010BA93();
+    for(i=0;i<_D_00334E10;i++) {
+        if(*(int *)(_D_00334DC0[i]+4)==key) { result=_D_00334DC0[i]+0x10; break; }
+    }
+    if(!_D_00334E31) (*__imp__RtlLeaveCriticalSection)(&_D_00334E14);
+    return result;
 }
 
 void* __stdcall _func_00109BBE(unsigned int,unsigned int,unsigned int,unsigned int);
@@ -203,22 +212,24 @@ void _func_0013B3F0(int *self, int param_2)
     *(longlong *)(self+6)=_func_0013EEB0(self[2],self[3],param_2,0);
 }
 
-void _func_0013B440(int index, int arg2, int arg3) {
+void __fastcall _func_0013B440(int edi_arg, int ecx_arg, int index) {
     extern int _D_00334E34;
-    extern int _D_001E8900;
+    extern char _D_001E8900[];
     extern int _D_001E88FC;
     extern int _D_001E88F8;
-    int _func_0017E7A8(int, int, int);
-    int _func_0017E591(int, int, int);
-    int _func_001AFA11(int, int);
-    int _func_001B04BC(int, int);
-    _func_0017E7A8(0, arg2, arg3);
-    if (_D_00334E34) {
-        _func_0017E591(0, 0, arg3);
-        _D_001E88FC = (int)&_D_001E8900 + index * 16;
-        _func_001AFA11(0, _D_00334E34);
-        _func_001B04BC(0, _D_001E88F8);
-        (*(void (**)(void))(*(int *)_D_001E88F8 + 4))();
+    int __stdcall _func_0017E7A8(int, int, int **);
+    int __stdcall _func_0017E591(int, int, void *);
+    int __stdcall _func_001AFA11(int *, int);
+    int __stdcall _func_001B04BC(int *, void *);
+    int *obj;
+    char buf[20];
+    _func_0017E7A8(edi_arg, ecx_arg, &obj);
+    if (obj) {
+        _func_0017E591(edi_arg, 0, buf);
+        _D_001E88FC = (int)(_D_001E8900 + index * 16);
+        _func_001AFA11(obj, _D_00334E34);
+        _func_001B04BC(obj, &_D_001E88F8);
+        ((void (__stdcall *)(int *))(*(int **)obj)[1])(obj);
     }
 }
 
