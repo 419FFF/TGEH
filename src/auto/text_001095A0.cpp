@@ -436,7 +436,7 @@ void func_0010A26A(void)
   extern unsigned int D_00010108, D_00010000, D_001DEF50, D_001DEF40, D_001DEF44;
   extern int D_0037C07C;
   extern int *D_001DEF48;
-  extern int func_0010A1F6(void);
+  extern int __stdcall func_0010A1F6(int);
   extern int __stdcall func_0010BA25(int, int, void *, int, int, int);
   extern int __stdcall func_0010B145(int, int, int);
   extern int __stdcall func_0010B7F8(int);
