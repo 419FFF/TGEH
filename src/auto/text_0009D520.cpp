@@ -4,6 +4,7 @@
 #include <string.h>
 
 struct B9E { unsigned int v[68]; };
+struct Flag11 { char pad[0x11]; unsigned char b0:1; unsigned char b1:1; };
 extern int _D_003104B4;
 extern int _D_0030C630[];
 struct Flags9D520 { char pad[0x10]; unsigned int lo : 6; unsigned int dirty : 1; unsigned int hi : 25; };
