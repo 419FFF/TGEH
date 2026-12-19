@@ -399,7 +399,35 @@ switchD_00002720_default:
   return 0;
 }
 
-void func_00059260(char*a,int*b){int func_00131220(...);float func_000587D0(...);float func_00012070(...);a[0]=1;*(int*)(a+40)=b[0];*(int*)(a+44)=b[1];*(int*)(a+48)=b[2];*(int*)(a+52)=b[3];*(int*)(a+36)=b[8];double x=(double)*(float*)(a+48)-*(float*)(a+40);double y=(double)*(float*)(a+52)-*(float*)(a+44);*(float*)(a+4)=(float)x;*(float*)(a+8)=(float)y;double z=x*x+y*y;*(float*)(a+64)=(float)z;func_00131220((float)z);*(float*)(a+64)=100;*(float*)(a+4)=1;*(float*)(a+8)=0;float*p=(float*)(a+4);*(float*)(a+112)=func_000587D0((float*)(b+4),p);*(float*)(a+116)=func_000587D0((float*)(b+6),p);*(float*)(a+68)=func_00012070(*(float*)(a+112),*(float*)(a+116));*(int*)(a+56)=b[4];*(int*)(a+60)=b[5];}
+void func_00059260(char *a, int *b)
+{
+  float func_00131220(float);
+  float func_000587D0(float *a, float *b);
+  float func_00012070(float, float);
+  float dx, dy, d, r;
+  a[0] = 1;
+  *(int *)(a + 0x28) = b[0];
+  *(int *)(a + 0x2c) = b[1];
+  *(int *)(a + 0x30) = b[2];
+  *(int *)(a + 0x34) = b[3];
+  *(int *)(a + 0x24) = b[8];
+  dx = *(float *)(a + 0x30) - *(float *)(a + 0x28);
+  *(float *)(a + 4) = dx;
+  dy = *(float *)(a + 0x34) - *(float *)(a + 0x2c);
+  *(float *)(a + 8) = dy;
+  d = dx * dx + dy * dy;
+  *(float *)(a + 0x40) = d;
+  func_00131220(d);
+  *(float *)(a + 0x40) = 100.0f;
+  *(float *)(a + 4) = 1.0f;
+  *(float *)(a + 8) = 0.0f;
+  *(float *)(a + 0x70) = func_000587D0((float *)(b + 4), (float *)(a + 4));
+  r = func_000587D0((float *)(b + 6), (float *)(a + 4));
+  *(float *)(a + 0x74) = r;
+  *(float *)(a + 0x44) = func_00012070(r, *(float *)(a + 0x70));
+  *(int *)(a + 0x38) = b[4];
+  *(int *)(a + 0x3c) = b[5];
+}
 
 void func_00059320(int a,float t,int c){extern float D_001D27B0;void func_000139C0(void*, int);struct P2{int x,y;};struct Q{int pad[3];P2 v;int pad2;float f6,f7;};float*p=(float*)a;Q*q=(Q*)c;int lt=(double)t<D_001D27B0;if(!lt)*(int*)&t=0x3f800000;q->f6=((double)p[12]-p[10])*t+p[10];q->f7=((double)p[13]-p[11])*t+p[11];t=p[28]+(double)t*(double)p[17];q->v=*(P2*)(p+1);func_000139C0(&q->v,*(int*)&t);}
 
