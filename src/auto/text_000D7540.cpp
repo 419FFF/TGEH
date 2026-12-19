@@ -215,6 +215,21 @@ void func_000D7E40(void)
 #pragma optimize("", on)
 unsigned char func_000D7FE0(int *p){int *x;if(p[1]!=20){x=&D_001E54E8;while(*x!=-1){if(*x++==p[1])goto done;}if(*p==0)return 1;}done:return 0;}
 
+void func_000D8020(char *p)
+{
+  extern int D_0031E508;
+  extern char D_001DB200[];
+  int func_000D7390(...);
+  int func_001031C0(...);
+  int func_00103990(...);
+  int r = func_000D7390(p);
+  if (r != 0) {
+    *(int *)(D_0031E508 + 4 + ((((p[0] * 6 + p[1]) * 16 + p[2]) * 12 + p[3]) * 12)) = 0;
+    *(int *)(r + 8) = 0;
+  }
+  func_00103990(func_001031C0(*(int *)(D_0031E508 + 0xefec), D_001DB200), 0);
+}
+
 extern char D_001DB228, D_001DB20C, D_001DB1E8;
 extern int D_00307DF8, D_002EECA0, D_00308158, D_003251A4;
 void _func_000D8090(void)
