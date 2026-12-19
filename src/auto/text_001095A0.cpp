@@ -14,10 +14,11 @@ extern "C" __declspec(dllimport) int __stdcall NtQueryVolumeInformationFile(int,
 extern "C" __declspec(dllimport) int __stdcall NtReadFile(int, int, int, int, void *, void *, unsigned int, void *);
 extern "C" __declspec(dllimport) int __stdcall NtWriteFile(int, int, int, int, void *, void *, unsigned int, void *);
 extern "C" __declspec(dllimport) unsigned int *HalDiskCachePartitionCount;
+extern "C" __declspec(dllimport) int __stdcall KeDelayExecutionThread(int, int, void *);
 
 void _func_001095A0(void) { int func_001160B0(...); int func_0011D0E0(...); int func_00110760(...); extern unsigned int D_003252A8; extern unsigned int D_00325228[]; extern unsigned int D_00325268[]; unsigned int i=0; if(D_003252A8>0) do { func_001160B0(D_00325228[i]); func_0011D0E0(*(unsigned int*)((char*)D_00325268[i]+0x38)); func_00110760(D_00325268[i]); i++; } while(i<D_003252A8); D_003252A8=0; }
 
-void _func_00109600(void) { extern unsigned int D_003252C4,D_003252B8,D_003252B4,D_003252C8,D_003252C0; extern int D_001DEBA4; int func_000688D0(...); int func_0011BF40(...); D_003252C4=0; D_003252B8=1065353216; D_003252B4=1065353216; D_003252C8=0; func_000688D0(); D_003252C0=func_0011BF40(&D_001DEBA4,0); func_000688D0(); }
+void _func_00109600(void) { extern unsigned int D_003252C4,D_003252C8,D_003252C0; extern volatile unsigned int D_003252B8; extern unsigned int D_003252B4; extern int D_001DEBA4; int func_000688D0(...); int func_0011BF40(...); D_003252C4=0; D_003252B8=0x3f800000; D_003252B4=0x3f800000; D_003252C8=0; func_000688D0(); D_003252C0=func_0011BF40(&D_001DEBA4,0); func_000688D0(); }
 
 void func_00109650(void)
 {
@@ -392,6 +393,30 @@ int __stdcall func_0010A157(int path) { int __stdcall func_0010AAD1(int);int fun
 int _func_0010A1F6(void) { extern void _func_0010B733(void);extern void _func_0010B1BB(void);extern void _func_0010B6A6(void);extern void _func_0010B64E(void);extern void _func_001099A0(int,int,int);extern int __stdcall _func_0010B145(int,int,int);extern unsigned int D_003252D4;extern char* __stdcall NtCurrentTeb(void);_func_0010B733();_func_0010B1BB();char*t=NtCurrentTeb();int* p=*(int**)(*(int*)(t+0x20)+0x250);char*q=p?*(char**)((char*)p+0x24):0;if(q){int d=*(int*)(*(int*)(t+4)+D_003252D4*4)-*(int*)(t+0x50);*q=1;*(int*)(q+4)=d+8;}_func_0010B6A6();_func_0010B64E();_func_001099A0(0,0,0);_func_0010B145(1,1,0);return 0;}
 
 void _func_0010A26A(void) { extern int *D_00010118;extern int D_00010108,D_00010000,D_001DEF50,D_001DEF40,D_001DEF44,D_0037C07C;extern int *D_001DEF48;extern int _func_0010A1F6(void);extern int __stdcall _func_0010BA25(int,int,int,void*,int,int);extern int __stdcall _func_0010B145(int,int,int);extern int __stdcall _func_0010B7F8(int);int*p=D_00010118;int a=D_00010108-(int)p+(int)&D_00010000;if(a<*p)*p=a;int n=(((D_001DEF50-D_001DEF40)+D_001DEF44+15)&0xfffffff0)+4;D_0037C07C=n;*D_001DEF48=n/-4;int zero=0;int r=_func_0010BA25(zero,zero,zero,_func_0010A1F6,zero,zero);if(!r)_func_0010B145(1,1,zero);_func_0010B7F8(r);}
+
+#pragma optimize("y", on)
+int __stdcall func_0010A2DC(char *param_1, int param_2, int *param_3)
+{
+  int func_0013F116(...);
+  extern char D_001DED48[];
+  int __stdcall func_0010AAA3(int);
+  char *pcVar1;
+  char cVar2;
+  int iVar3;
+  iVar3 = func_0013F116(param_2, *param_3, D_001DED48, param_1);
+  if (iVar3 < 0) {
+    pcVar1 = param_1 + 1;
+    do {
+      cVar2 = *param_1;
+      param_1 = param_1 + 1;
+    } while (cVar2 != '\0');
+    *param_3 = (int)(param_1 + (7 - (int)pcVar1));
+    func_0010AAA3(0x7a);
+    return 0;
+  }
+  *param_3 = iVar3 + 1;
+  return 1;
+}
 
 int __stdcall _func_0010BF49(int, int, int, int, int, int, int);
 int __stdcall _func_0010BAA0(int, void *, int, unsigned int *, int);
