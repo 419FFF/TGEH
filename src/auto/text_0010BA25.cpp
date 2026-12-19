@@ -161,11 +161,14 @@ extern "C" NtSetFn __imp__NtSetInformationFile;
 extern void __stdcall func_0010AAA3(long);
 extern NtFlushFn __imp__NtFlushBuffersFile;
 extern void __stdcall _func_0010AAD1(long);
-long __stdcall func_0010BEA9(void *h) {
- unsigned int io[2];
- long r=__imp__NtFlushBuffersFile(h,io);
- if(r<0) _func_0010AAD1(r);
- return r>=0;
+int __stdcall func_0010BEA9(void *h)
+{
+    unsigned int io[2];
+    long status = __imp__NtFlushBuffersFile(h, io);
+    if (status >= 0)
+        return 1;
+    _func_0010AAD1(status);
+    return 0;
 }
 
 int __stdcall func_0010BED0(void *h, int *out)
