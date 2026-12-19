@@ -288,7 +288,11 @@ undefined4 func_00127930(int param_1)
 
 int _func_00127A10(unsigned int n,void *src){int b=_func_00116070(_D_00331AD0,0x54);*(unsigned int*)(b+0x4c)=n;void *d=(void*)_func_00116A90(n,1,1);*(void**)(b+0x50)=d;memcpy(d,src,n);return b;}
 
-void _func_00127A60(int *p){_func_00116FB0(p[20]);}
+int func_00116FB0(int);
+int func_00127A60(int p)
+{
+  return func_00116FB0(*(int *)(p + 0x50));
+}
 
 unsigned char func_00127A80(int param1, int param2)
 {
@@ -365,7 +369,7 @@ void func_00127C30(int param_1)
   return;
 }
 
-int _func_00127C50(unsigned int *p){unsigned int n,a,b;int sum;if(!(*p&0x10000)){p[0xb]=1;return p[10]*p[9];}n=p[0xb];a=p[9];b=p[10];sum=0;while(n>0){sum+=a*b;a>>=1;b>>=1;n--;}return sum;}
+int _func_00127C50(unsigned int *p){unsigned int i,a,b;int sum;if(!(*p&0x10000)){p[0xb]=1;return p[10]*p[9];}a=p[9];b=p[10];sum=0;for(i=0;i<p[0xb];i++){sum+=b*a;a>>=1;b>>=1;}return sum;}
 
 unsigned int _func_00127CA0(unsigned int *p){unsigned int flags=*p,a,b,n,prod;unsigned int tmp[9];int i; if(!(flags&0x10000)){prod=p[10]*p[9];p[0xb]=1;}else{a=p[9];b=p[10];n=p[0xb];prod=0;while(n){prod+=a*b;a>>=1;b>>=1;--n;}}memcpy(tmp,p,0x24);if(tmp[0]&0x20)i=8;else if(tmp[0]&0x40)i=4;else{unsigned int x=tmp[1]|tmp[3]|tmp[5]|tmp[6];if(x&0xffff0000)i=32;else i=((x&0xff00)?0:8)+8;}prod*=i;prod>>=3;if(flags&1)return prod>>3;if((signed char)flags<0)return prod>>1;return prod;}
 
