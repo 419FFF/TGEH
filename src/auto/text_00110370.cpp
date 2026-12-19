@@ -35,32 +35,48 @@ void func_00110420(int param_1, int param_2)
 {
   int func_0010FC60(...);
   int func_0010F7F0(...);
-  int *piVar1;
-  int *piVar2;
-  undefined4 *puVar3;
-  int local_4;
-  
+  int i;
+  int **lists;
+  int *p;
+  int *next;
+
   func_0010FC60(param_1);
   func_0010FC60(param_2);
-  puVar3 = (undefined4 *)(param_1 + 0x28);
-  local_4 = 4;
-  do {
-    piVar1 = (int *)*puVar3;
-    while (piVar2 = piVar1, piVar2 != (int *)0x0) {
-      piVar1 = (int *)piVar2[3];
-      if (*piVar2 == param_2) {
-        func_0010F7F0(param_1,piVar2);
+  lists = (int **)(param_1 + 0x28);
+  for (i = 0; i < 4; i++, lists++) {
+    for (p = *lists; p != 0; p = next) {
+      next = (int *)p[3];
+      if (*p == param_2) {
+        func_0010F7F0(param_1, p);
       }
     }
-    puVar3 = puVar3 + 1;
-    local_4 = local_4 + -1;
-  } while (local_4 != 0);
-  return;
+  }
 }
 
 void *memcpy(void *dst,const void *src,unsigned int n);
 typedef struct { unsigned char pad[0x20]; unsigned char bit0:1; unsigned char bit1:1; } S_00110480_flags;
-void func_00110480(int a,int b,int c){int func_0010FC60(...);int func_0012F4C0(...);extern int D_00329238;int func_0010F970(...);int func_0010F930(...);__declspec(align(16)) unsigned char local[0x40];__declspec(align(16)) unsigned char local2[0x40];unsigned char pad[4];func_0010FC60(b);func_0010FC60(a);unsigned x=*(unsigned char *)(a+0x23),y=*(unsigned char *)(b+0x23);func_0012F4C0(local2,(y+1)*64+b,(x+1)*64+a);if(*(int *)(b+0xd4)==D_00329238)y=1-y;if(*(int *)(a+0xd4)==D_00329238)x=1-x;func_0012F4C0(local,(y+1)*64+b,(x+1)*64+a);func_0010F970(a,b,0,c,1,c,local2,local);S_00110480_flags *f=(S_00110480_flags *)(b+0x20);f->bit1=1;func_0010F930(b);}
+void func_00110480(int a,int b,int c){int func_0010FC60(...);int func_0012F4C0(...);extern int D_00329238;int func_0010F970(...);int func_0010F930(...);__declspec(align(16)) unsigned char local[0x40];__declspec(align(16)) unsigned char local2[0x40];unsigned char pad[4];func_0010FC60(b);func_0010FC60(a);unsigned x=*(unsigned char *)(a+0x23),y=*(unsigned char *)(b+0x23);func_0012F4C0(local2,(y+1)*64+b,(x+1)*64+a);if(*(int *)(b+0xd4)==D_00329238)y=1-y;if(*(int *)(a+0xd4)==D_00329238)x=1-x;func_0012F4C0(local,(y+1)*64+b,(x+1)*64+a);func_0010F970(a,b,0,c,1,c,local2,local);*(int *)(b+0x20)|=2;func_0010F930(b);}
+
+extern "C" void func_00110550(int a, char *p, int c)
+{
+  extern int D_00329238;
+  void func_0010FC60(char *);
+  void func_00011CB0(void *, void *);
+  void func_0010F970(int, char *, int, int, int, int, void *, void *);
+  void func_0010F930(char *);
+  struct Flags { unsigned char b0 : 1; unsigned char b1 : 1; };
+  __declspec(align(16)) float m1[16];
+  __declspec(align(16)) float m0[16];
+  unsigned int i;
+  func_0010FC60(p);
+  i = *(unsigned char *)(p + 0x23);
+  func_00011CB0(m0, p + (i + 1) * 0x40);
+  if (*(int *)(p + 0xd4) == D_00329238) i = 1 - i;
+  func_00011CB0(m1, p + (i + 1) * 0x40);
+  func_0010F970(a, p, 0, c, 1, c, m0, m1);
+  ((Flags *)(p + 0x20))->b1 = 1;
+  func_0010F930(p);
+}
 
 void func_001105E0(S_1105E0 *obj, unsigned int *param_2, char param_3)
 {
@@ -156,13 +172,13 @@ void func_00011CB0(void *,void *);
 int func_0010F970(...);
 int func_0010F930(int);
 int func_0013E9DB(int);
-void __fastcall func_001107C0(float *min,float *max,int initial,float a,float b,float c)
+void __fastcall func_001107C0(float *min,float *max,float initial,float a,float b)
 {
-    *min=(float)initial; *max=(float)initial;
-    if(a<*max)*max=a;
-    if(*min<a)*min=a;
-    if(b<*max)*max=b;
-    if(*min<b)*min=b;
+    *min=initial; *max=initial;
+    if(a<*min)*min=a;
+    if(a>*max)*max=a;
+    if(b<*min)*min=b;
+    if(b>*max)*max=b;
 }
 
 extern float D_001D27B8;
@@ -194,12 +210,36 @@ void func_00110930(void) {
     func_001224D0();
 }
 
+char func_00110940(float a, float b, float c, float d)
+{
+    extern float D_00326150;
+    extern float D_00326138, D_0032613C, D_00326140, D_00326144, D_00326148, D_0032614C;
+    if (a > d || c > b) return 1;
+    if (b > c) {
+        float t = b - c;
+        if (t < D_00326150) {
+            D_00326150 = t;
+            D_00326144 = D_00326138;
+            D_00326148 = D_0032613C;
+            D_0032614C = D_00326140;
+        }
+    }
+    if (d > a) {
+        float t = d - a;
+        if (t < D_00326150) {
+            D_00326150 = t;
+            D_00326144 = -D_00326138;
+            D_00326148 = -D_0032613C;
+            D_0032614C = -D_00326140;
+        }
+    }
+    return 0;
+}
+
 unsigned char func_00110A20(float a,float b,float c,float d,float *out)
 {
-    float x=b-D_001D333C;
-    float y=d-D_001D333C;
-    if (x<c && y<a) {
-        if(c<b) {*out=b-c;return 1;}
+    if (c>=b-D_001D333C && a>=d-D_001D333C) {
+        if(b>c) {*out=b-c;return 1;}
         *out=d-a;return 1;
     }
     return 0;
