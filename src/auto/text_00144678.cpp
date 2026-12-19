@@ -70,17 +70,12 @@ done:
 #pragma optimize("", on)
 int _func_00144A26(unsigned int *bits, int index)
 {
-  u32 uVar1;
-  int iVar2;
-  
-  uVar1 = *(u32 *)(bits + index / 0x20);
-  while( true ) {
-    if (uVar1 != 0) {
+  int i = index / 32;
+  if (bits[i] & ~(-1 << (31 - index % 32)))
+    return 0;
+  while (++i < 3) {
+    if (bits[i] != 0)
       return 0;
-    }
-    iVar2 = index / 0x20 + 1;
-    uVar1 = *(u32 *)(bits + iVar2 * 4);
-    if (iVar2 > 2) break;
   }
   return 1;
 }
@@ -304,6 +299,10 @@ void func_00144F42(void) {
     int func_00141FD9(...);
     func_00141FD9(2);
 }
+
+unsigned int _func_00144F4B();
+unsigned int _func_00144FDD();
+unsigned int _func_0014506B(unsigned int a,unsigned int b){unsigned int r=(_func_00144F4B()&~b)|(a&b);b=_func_00144FDD();return r;}
 
 extern int func_0014506B(unsigned int, unsigned int);
 #pragma optimize("sy", on)
