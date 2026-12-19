@@ -2,6 +2,17 @@
 #include "common.h"
 #include "ghidra.h"
 
+int func_000D74D0(...);
+static inline bool func_000D8500_blocked(int *grid, char x, char y)
+{
+    if (x >= 0 && x < 16 && y >= 0 && y < 12) {
+        int *c = grid + (x * 12 + y) * 3;
+        if (c[1] != 0x14 && !(char)func_000D74D0(c))
+            return true;
+    }
+    return false;
+}
+
 uint func_000D8500(int param_1, char param_2, char param_3)
 {
   int func_000D74D0(...);
