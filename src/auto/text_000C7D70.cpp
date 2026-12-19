@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
+struct S_000C8530 { float a, b, c, d; unsigned int y; float e; unsigned char active; };
 struct Ent_C8180 { int obj; char c; char pad[0x1b]; int a; int b; int d; };
 struct Mtx_C85E0 { float m[16]; };
 struct Pt_C84C0 { float x, y, vx, vy; int score; float timer; char active; };
