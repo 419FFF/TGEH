@@ -399,9 +399,10 @@ void _func_000AED30(int param_1, int *param_2)
     float func_0013E9E0(...);
     int *piVar1;
     int *puVar2;
-    unsigned short uVar3, typ;
+    unsigned short uVar3;
     int iVar4;
     unsigned int uVar7;
+    int off;
 
     piVar1 = (int *)(*(int *)(param_1 + 0x30) + *(int *)(param_1 + 0x2c) * 0x14);
     uVar3 = *(unsigned short *)((int)piVar1 + 0xe);
@@ -421,9 +422,9 @@ void _func_000AED30(int param_1, int *param_2)
                 param_1 = param_1 + 0x18;
             } while (uVar7 < *(unsigned short *)(iVar4 + 4));
         }
-        typ = *(unsigned short *)(*(int *)(iVar4 + 8) + uVar7 * 0x18 + 6);
-        *(unsigned short *)((int)puVar2 + 6) = typ;
-        switch (*(unsigned short *)(*(int *)(iVar4 + 8) + uVar7 * 0x18 + 6)) {
+        off = uVar7 * 0x18;
+        *(unsigned short *)((int)puVar2 + 6) = *(unsigned short *)(*(int *)(iVar4 + 8) + off + 6);
+        switch (*(unsigned short *)(*(int *)(iVar4 + 8) + off + 6)) {
         case 0:
             *(float *)(puVar2 + 2) = func_0013E9E0(param_2[1]);
             break;
