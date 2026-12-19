@@ -235,6 +235,29 @@ int _func_0013F763(int *a, int *b, int c) {
  return 1;
 }
 
+int *func_0013F815(int *pFuncInfo, int CatchDepth, int curState, unsigned *pStart, unsigned *pEnd)
+{
+  extern void func_00142ACC(void);
+  int *pEntry = (int *)pFuncInfo[4];
+  unsigned start = pFuncInfo[3];
+  unsigned end = start;
+  unsigned end1 = start;
+  while (CatchDepth >= 0) {
+    if (start == (unsigned)-1) func_00142ACC();
+    start--;
+    if ((pEntry[start * 5 + 1] < curState && curState <= pEntry[start * 5 + 2]) || start == (unsigned)-1) {
+      CatchDepth--;
+      end = end1;
+      end1 = start;
+    }
+  }
+  start++;
+  *pStart = start;
+  *pEnd = end;
+  if (end > (unsigned)pFuncInfo[3] || start > end) func_00142ACC();
+  return &pEntry[start * 5];
+}
+
 undefined4 * func_0013F88F(undefined4 *param_1, undefined4 param_2)
 {
   extern int func_00142880(void);
