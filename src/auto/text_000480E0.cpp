@@ -77,7 +77,14 @@ int func_000482B0(unsigned int *p, void *ctx) {
 
 void _func_00048350(...); void _func_00048430(unsigned int a,unsigned int b,unsigned int c,unsigned int d,float e,int n) { extern float D_001D27B8; volatile long double v=e; if (v <= D_001D27B8) n=1; for(; n; --n) _func_00048350(a,b,c,d,(float)(v/n)); }
 
-void func_000484A0(undefined4 a,undefined4 b,undefined4 c,undefined4 d,float e,int n){extern float D_001D27B8;void func_00048350(...);if(!(e>D_001D27B8))n=1;while(n){func_00048350(a,b,c,d,-e/n);--n;}}
+void func_000484A0(undefined4 a, undefined4 b, undefined4 c, undefined4 d, float e, int n) {
+  extern float D_001D27B8;
+  void func_00048350(undefined4, undefined4, undefined4, undefined4, float);
+  float step;
+  n = (e > D_001D27B8) ? n : 1;
+  step = -(e / (float)n);
+  while (n != 0) { func_00048350(a,b,c,d,step); n--; }
+}
 
 void func_00048510(int *p, float *q, float *out, int n, float v)
 {
@@ -157,7 +164,7 @@ void func_000486C0(int *param_1)
 
 int func_00048720(int *p,undefined4 a,undefined4 b,undefined4 c){int func_00116A90(...);int func_00106010(...);int r;if(!p[1])p[1]=func_00116A90(0x640,1,1);*(int*)(p[1]+p[0]*8)=c;r=func_00116A90(0x614,1,1);func_00106010(r+4,a,a,c);*(int*)(r+8)=b;*(int*)(r+0x5cc)=-1;*(int*)(r+0x604)=2;*(int*)(p[1]+p[0]*8+4)=r;p[0]++;return r;}
 
-void func_000487A0(int *p,int key){int func_00106060(...);int func_00116FB0(...);int i=0;if(p[0]){int *q=(int*)(p[1]+4);while(*q!=key){i++;q+=2;if(i==p[0])return;}func_00106060(*(int*)(p[1]+4+i*8)+4);func_00116FB0(*(int*)(p[1]+4+i*8));*(int*)(p[1]+4+i*8)=*(int*)(p[1]-4+p[0]*8);*(int*)(p[1]+i*8)=*(int*)(p[1]-8+p[0]*8);p[0]--;}}
+void func_000487A0(int *p,int key){int func_00106060(...);int func_00116FB0(...);int i;for(i=0;i!=p[0];i++){if(*(int*)(p[1]+4+i*8)==key){func_00106060(*(int*)(p[1]+4+i*8)+4);func_00116FB0(*(int*)(p[1]+4+i*8));*(int*)(p[1]+4+i*8)=*(int*)(p[1]-4+p[0]*8);*(int*)(p[1]+i*8)=*(int*)(p[1]-8+p[0]*8);p[0]--;return;}}}
 
 void func_00048820(int param_1, float *param_2)
 {
