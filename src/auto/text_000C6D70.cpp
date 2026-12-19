@@ -1,6 +1,7 @@
 /* 5 functions from 0x000C6D70 to 0x000C7D65, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
 
 void func_000C6D70(void) { for (volatile int i=0;i<4;i++) {} }
 
