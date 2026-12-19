@@ -7,7 +7,8 @@ struct IO92 { int h; unsigned char osfile; char pad[35]; };
 extern IO92 *D_0037C300[]; extern IO92 D_002E92A0;
 int func_001454D9(...); int func_0014063B(...); int func_00146D23(...); int func_001460D6(void);
 
-extern int _D_001E2320; extern int _D_0037C414; extern int *_D_0037C410; int _func_0013EEE4(...); int _func_00143691(...); int _func_00146980(...); int _func_001436BF(...); void _func_001456A9(void); int _func_0013EF1F(...); void _func_0014562E(void) { int count; int i; count=0; _func_0013EEE4(&_D_001E2320,16); _func_00143691(1); for(i=3;i<_D_0037C414;i++){int *slot=&_D_0037C410[i]; int p=*slot; if(p){ if((*(unsigned char*)(p+12)&0x83) && _func_00146980(p)!=-1) count++; if(i>=20){_func_001436BF(p);*slot=0;} }} _func_001456A9(); _func_0013EF1F(count); }
+extern int _D_001E2320; extern int _D_0037C414; extern int *_D_0037C410; int _func_0013EEE4(...); int _func_00143691(...); int _func_00146980(...); int _func_001436BF(...); void _func_001456A9(void); int _func_0013EF1F(...);
+void _func_0014562E(void) { int count; int i; count=0; _func_0013EEE4(&_D_001E2320,16); _func_00143691(1); for(i=3;i<_D_0037C414;i++){int *slot=&_D_0037C410[i]; int p=*slot; if(p){ if((*(unsigned char*)(p+12)&0x83) && _func_00146980(p)!=-1) count++; if(i>=20){_func_001436BF(p);*slot=0;} }} _func_001456A9(); _func_0013EF1F(count); }
 
 void func_001456A9(void) {
     int func_001435DF(...);
@@ -282,9 +283,10 @@ extern "C" __declspec(dllimport) void __stdcall RtlInitializeCriticalSection(voi
 int __stdcall func_0014615E(void *a,int b) { RtlInitializeCriticalSection(a); return 1; }
 #pragma optimize("", on)
 
-int _func_0014616E(int a,int b) { extern int _D_001E26D0; extern int D_0037BCB4; extern int _func_0013EEE4(...); extern void _func_0013EF1F(void); _func_0013EEE4(&_D_001E26D0,0x10); if(D_0037BCB4==0) { D_0037BCB4=0; } int r=((int (__cdecl *)(int,int))D_0037BCB4)(a,b); _func_0013EF1F(); return r; }
-
+extern "C" void * __cdecl _exception_info(void);
 #pragma optimize("s", on)
+int _func_0014616E(int a,int b) { extern int (__stdcall *D_0037BCB4)(int,int); extern void __stdcall _func_0010AAA3(int); int r; unsigned long code; if(D_0037BCB4==0) *(volatile int*)&D_0037BCB4=0; __try { r=D_0037BCB4(a,b); } __except(code=**(unsigned long**)_exception_info(), 1) { if(code==0xc0000017) _func_0010AAA3(8); r=0; } return r; }
+#pragma optimize("", on)
 int _func_001461CF(int value) { extern int (__cdecl *D_0037BCB8)(int); if (D_0037BCB8 != 0 && D_0037BCB8(value) != 0) return 1; return 0; }
 #pragma optimize("", on)
 int _func_001461EA(F92 *f)
@@ -326,7 +328,7 @@ fail:
   return -1;
 }
 #pragma optimize("", on)
-int _func_0014546B(...); unsigned int _func_001462CB(unsigned int value,int *p) { int flags; char *q; if(value==0xffffffff)goto fail; flags=p[3]; if((flags&1)||flags>=0||(flags&2))goto fail; if(p[2]==0)_func_0014546B(p); if(p[0]==p[2]){if(p[1]!=0)goto fail;++p[0];} --p[0]; q=(char*)p[0]; if(flags&0x40){if(*q!=(char)value){p[0]=(int)(q+1);goto fail;}}else *q=(char)value; ++p[1]; p[3]=(p[3]&0xffffffef)|1; return value&0xff; fail:return 0xffffffff; }
+int _func_0014546B(...); unsigned int _func_001462CB(unsigned int value,int *p) { int flags; char *q; if(value==0xffffffff)goto fail; flags=p[3]; if((flags&1)||!(flags&0x80)||(flags&2))goto fail; if(p[2]==0)_func_0014546B(p); if(p[0]==p[2]){if(p[1]!=0)goto fail;++p[0];} --p[0]; q=(char*)p[0]; if(p[3]&0x40){if(*q!=(char)value){p[0]=(int)(q+1);goto fail;}}else *q=(char)value; ++p[1]; p[3]=(p[3]&0xffffffef)|1; return value&0xff; fail:return 0xffffffff; }
 
 long double _func_00146337(double value) { return (long double)(int)value; }
 
