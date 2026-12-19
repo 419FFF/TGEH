@@ -265,7 +265,7 @@ void __stdcall func_0010AC43(void *p, unsigned int flags) {
  else func_0010C47C(p);
 }
 #pragma optimize("", on)
-int __stdcall func_0010AC5D(void *file,unsigned int expected) { extern int __stdcall NtOpenFile(void*,unsigned int,void*,void*,unsigned int,unsigned int); extern int __stdcall NtQueryVolumeInformationFile(void*,void*,void*,unsigned int,unsigned int); extern int __stdcall NtClose(void*); unsigned char oa[12],iosb[8],info[16]; unsigned int attr=0x40; int status; status=NtOpenFile(&file,0x100001,&attr,oa,3,0x800021); if(status<0) return status; status=NtQueryVolumeInformationFile(file,iosb,info,0x18,3); NtClose(file); if(status>=0&&*(unsigned int*)(info+0x10)**(unsigned int*)(info+0x0c)!=expected) status=0xc000014f; return status; }
+int __stdcall func_0010AC5D(void *file,unsigned int expected){struct L{unsigned int info[6];void*root;void*ansiPtr;unsigned int attr;unsigned char io[8];} l;extern int (__stdcall *__imp__NtOpenFile)(void*,unsigned int,void*,void*,unsigned int,unsigned int);extern int (__stdcall *__imp__NtQueryVolumeInformationFile)(void*,void*,void*,unsigned int,unsigned int);extern int (__stdcall *__imp__NtClose)(void*);int status;l.root=0;l.ansiPtr=file;l.attr=0x40;status=__imp__NtOpenFile(&file,0x100001,&l.root,l.io,3,0x800021);if(status>=0){status=__imp__NtQueryVolumeInformationFile(file,l.io,l.info,0x18,3);__imp__NtClose(file);if(status>=0&&l.info[5]*l.info[4]!=expected)status=0xc000014f;}return status;}
 
 #pragma optimize("s", on)
 int __stdcall func_0010ACD5(int a0, char *path, int n, int a3)
