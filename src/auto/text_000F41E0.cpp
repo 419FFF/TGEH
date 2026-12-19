@@ -256,7 +256,8 @@ void func_000F46A0(void)
   if (!func_000B5650(5)) {
     func_0012F120(m);
     func_001364D0(m);
-    int t[21] = {0};
+    int t[21];
+    memset(t, 0, sizeof(t));
     t[0] = 2;
     t[1] = 2;
     t[10] = 4;
