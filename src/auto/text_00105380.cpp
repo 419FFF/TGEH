@@ -36,6 +36,30 @@ void func_001053A0(int param_1)
   return;
 }
 
+extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
+extern "C" unsigned int __cdecl strlen(const char *);
+#pragma intrinsic(memcpy, strlen)
+char *func_001053E0(unsigned int *pool, const char *s)
+{
+  int func_00116A90(...);
+  int func_0011C3B0(...);
+  unsigned int len = strlen(s) + 1;
+  int b;
+  int *n;
+  for (n = (int *)pool[1]; n != 0; n = (int *)*n) {
+    b = n[2];
+    if (*(unsigned int *)(b + 0xc) + len < pool[0])
+      goto found;
+  }
+  b = func_00116A90(0x14, 1, 1);
+  func_0011C3B0(&pool[1], b, b);
+  *(int *)(b + 0x10) = func_00116A90(pool[0], 1, 1);
+  *(int *)(b + 0xc) = 0;
+found:
+  memcpy((char *)(*(int *)(b + 0x10) + *(int *)(b + 0xc)), s, len);
+  *(int *)(b + 0xc) += len;
+  return (char *)(*(int *)(b + 0x10) - len + *(int *)(b + 0xc));
+}
 void func_00105480(int a0, int a1, int a2) {
     int func_00137A20(...);
     extern int D_00332738;
