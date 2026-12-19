@@ -212,6 +212,39 @@ void func_00107DC0(int param_1)
   return;
 }
 
+void func_00107E20(void)
+{
+  void func_00107DC0(int param_1);
+  extern int D_00308158;
+  extern int D_00324AFC;
+  extern unsigned int D_003251CC;
+  extern int D_0032519C;
+  int *func_000F9BB0(int a, int b);
+  unsigned int i, j;
+  func_00107DC0(D_00308158);
+  for (i = 0; i < *(unsigned int *)(D_00324AFC + 0xe4); i++) {
+    int obj = *(int *)(D_00324AFC + 0xe8 + i * 8);
+    if (*(char *)(obj + 0x284) != 0) {
+      int *list = (int *)(obj + 0x294);
+      int n;
+      for (n = 0; n < 5; n++) {
+        int *node;
+        for (node = (int *)list[n * 3]; node != 0; node = (int *)*node)
+          func_00107DC0(node[2]);
+      }
+    }
+  }
+  for (j = 0; j < D_003251CC; j++) {
+    int *e = (int *)(D_0032519C + j * 0x24);
+    int *r = func_000F9BB0(*(int *)(*(int *)(D_0032519C + j * 0x24) + 0xc), *(int *)(*(int *)(D_0032519C + j * 0x24) + 0x10));
+    r[7] = *(int *)(D_0032519C + j * 0x24 + 4);
+    r[8] = *(int *)(D_0032519C + j * 0x24 + 8);
+    r[9] = *(int *)(D_0032519C + j * 0x24 + 12);
+    r[10] = *(int *)(D_0032519C + j * 0x24 + 16);
+  }
+  D_003251CC = 0;
+}
+
 void _func_00107F20(short *param_1) { extern int D_003251CC; extern char *D_0032519C; int *slot; if(*param_1 && !(*(unsigned char *)(*(int *)(*(int *)(param_1+2)+0x2c)+0x20)&1)){ slot=(int *)(D_0032519C+D_003251CC*36); ++D_003251CC; slot[0]=(int)param_1; slot[1]=*(int *)(param_1+2); slot[3]=0; } *param_1=0; }
 
 void _func_00107F70(short *p){extern float _D_001D27B8;float *q=*(float **)(p+10);if(q){if(*q<=_D_001D27B8){_func_00107BF0(p,0);*p=0;}}}
