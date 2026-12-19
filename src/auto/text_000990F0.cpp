@@ -229,27 +229,20 @@ extern int D_00324AFC;
 int func_00110330(int,int);
 void func_0009A030(void)
 {
- extern int D_00324AFC;
- int base=D_00324AFC;
- int count=*(int *)(base+0xe4);
- int i=0,off=0xe8;
- if(count) {
-  do {
-   int *c=*(int **)(base+off);
-   int *n=*(int **)((char *)c+0x294);
-   while(n) {
-    int o=*(int *)(n+2);
-    char t=*(char *)(o+0x12);
-    int p=0;
-    if(t==1)p=o+0x170;
-    else if(t==11)p=o+0x120;
-    if(*(char *)(o+0x13)==0x34)p=*(int *)(o+0x15c);
-    if(p && ((*(char *)(p+3)&1)!=0) && ((*(char *)(p+3)&8)==0))
-      func_00110330(*(int *)(o+0x2c),1);
-    n=*(int **)n;
-   }
-   base=D_00324AFC; count=*(int *)(base+0xe4); i++; off+=8;
-  } while(i!=count);
- }
+    int i;
+    for (i = 0; i != *(int *)(D_00324AFC + 0xe4); i++) {
+        int *node = *(int **)(*(int *)(D_00324AFC + 0xe8 + i * 8) + 0x294);
+        while (node) {
+            int obj = *(int *)(node + 2);
+            char kind = *(char *)(obj + 0x12);
+            int check = 0;
+            if (kind == 1) check = obj + 0x170;
+            else if (kind == 11) check = obj + 0x120;
+            if (*(char *)(obj + 0x13) == '4') check = *(int *)(obj + 0x15c);
+            if (check && ((*(unsigned char *)(check + 3) & 1) != 0) && ((*(unsigned char *)(check + 3) & 8) == 0))
+                func_00110330(*(int *)(obj + 0x2c), 1);
+            node = *(int **)node;
+        }
+    }
 }
 
