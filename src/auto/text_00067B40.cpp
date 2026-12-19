@@ -80,7 +80,7 @@ top:
     goto top;
 }
 
-void func_00067CD0(void){extern int D_00308158,D_001D573C,D_002F77B4,D_002F77B8,*D_002F77B0; int func_0009C7A0(int,void*,int); int __ftol2(void); int func_00116A90(int,int,int); void func_00067B40(int); D_002F77B4=0;D_002F77B8=0;D_002F77B0=0; int x=func_0009C7A0(D_00308158,&D_001D573C,0); if(x){D_002F77B8=__ftol2();} int n=D_002F77B8; if((unsigned)n>0)D_002F77B0=(int*)func_00116A90(n*12,1,1); func_00067B40(D_00308158);}
+void func_00067CD0(void){extern int D_00308158; extern int D_001D573C; extern int D_002F77B4,*D_002F77B0; extern unsigned int D_002F77B8; float *func_0009C7A0(int,void*,int); int func_00116A90(int,int,int); void func_00067B40(int); D_002F77B4=0;D_002F77B8=0;D_002F77B0=0; float *x=func_0009C7A0(D_00308158,&D_001D573C,0); if(x){D_002F77B8=(unsigned int)*x;} unsigned int n=D_002F77B8; if(n>0)D_002F77B0=(int*)func_00116A90(n*12,1,1); func_00067B40(D_00308158);}
 
 void func_00067D50(void)
 {
@@ -97,7 +97,7 @@ void func_00067D50(void)
   return;
 }
 
-void func_00067D90(void){extern int D_00313B60,D_002F77B4,*D_002F77B0; int func_001100A0(int,int*); unsigned char func_000679D0(int,int); int local=0; if(D_00313B60){func_001100A0(D_00313B60,&local); if((unsigned)D_002F77B4>0){int *base=D_002F77B0; unsigned i=0; do{int *entry=(int*)((char*)base+i*12); if(entry[2]==1&&func_000679D0(entry[1],local+0x30))*(unsigned char*)(entry[0]+6)|=0x10;i++;}while(i<(unsigned)D_002F77B4);}}}
+void func_00067D90(void){extern int D_00313B60; extern unsigned int D_002F77B4; extern int *D_002F77B0; int func_001100A0(int,int*); unsigned char func_000679D0(int,int); int local=0; unsigned int i; int *base; if(D_00313B60){func_001100A0(D_00313B60,&local); if(D_002F77B4>0){ base=D_002F77B0; i=0; do{ switch(base[i*3+2]){ case 1: { unsigned char r=func_000679D0(base[i*3+1],local+0x30); base=D_002F77B0; if(r)*(unsigned char*)(base[i*3]+6)|=0x10;} break; } i++;}while(i<D_002F77B4);}}}
 
 void func_00067E00(void){extern unsigned int D_002F77B4; extern int *D_002F77B0; unsigned int n=D_002F77B4; if(n>0){int *base=D_002F77B0; unsigned int i; for(i=0;i<n;i++){int *entry=(int*)((char*)base+i*12); switch(entry[2]){case 1:*(unsigned char*)(entry[0]+6)&=0xef;break;}}}}
 
@@ -411,7 +411,7 @@ void func_00068920(int param)
     }
 }
 
-void _func_00068A40(int param_1) { extern int D_002F82F0; extern int D_002F7F08[256]; extern int D_002F7F04[256]; void _func_00116FB0(int); int i; if(D_002F82F0) { i=0; if(D_002F82F0>0) { while(*(int*)D_002F7F08[i]!=param_1) { ++i; if(D_002F82F0<=i)return; } if(*(int*)(D_002F7F08[i]+4)) _func_00116FB0(*(int*)(D_002F7F08[i]+4)); _func_00116FB0(D_002F7F08[i]); D_002F7F08[i]=D_002F7F04[D_002F82F0]; D_002F7F04[D_002F82F0]=0; --D_002F82F0; } } }
+void _func_00068A40(int param_1) { extern int D_002F82F0; extern int D_002F7F08[256]; void _func_00116FB0(int); int i; if(D_002F82F0) { for(i=0; i<D_002F82F0; i++) { if(*(int*)D_002F7F08[i]==param_1) { if(*(int*)(D_002F7F08[i]+4)) _func_00116FB0(*(int*)(D_002F7F08[i]+4)); _func_00116FB0(D_002F7F08[i]); D_002F7F08[i]=D_002F7F08[D_002F82F0-1]; D_002F7F08[D_002F82F0-1]=0; D_002F82F0--; return; } } } }
 // Struct definition derived from guess_struct
 typedef struct {
     void* p_func;     // +0x0 pointer (1 function)
