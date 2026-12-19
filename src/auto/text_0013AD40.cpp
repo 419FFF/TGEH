@@ -34,11 +34,13 @@ extern int _D_00332B00,_D_00334C98,_D_00332B84;void _func_001AFA38(void);void _f
 _func_001AFA38();int *list=(int*)_D_00332B00;if(list){int *node=list;do{int *next=(int*)node[0];int *it=(int*)node[2];if(it[0x1d/4]==0||it[0x14/4]==1){_func_0013A960(it);}else{_func_0013AF50(_D_00334C98);_func_001AF9D9(it[0x88/4],0);_func_0013AF70(_D_00334C98);if((*(unsigned char*)((char*)list+0x10)&1)==0)_func_0013AB30(it[0x24/4]);else _func_0013A960(it);}node=next;}while(node);} _func_001B0FA1(_D_00332B84);
 }
 
+extern "C" __declspec(dllimport) void __stdcall RtlInitializeCriticalSection(void*);
+#pragma optimize("s", on)
 void _func_0013AEC0(void) {
-int _func_0010BA93(void); extern int _D_00334DC0,_D_00334E10,_D_00334CAC,_D_00334D38,_D_00334D3C,_D_00334E14; extern unsigned char _D_00334CB8; extern void *__imp__RtlInitializeCriticalSection;
-_D_00334DC0=0; _D_00334E10=1; _D_00334CAC=_func_0010BA93(); _D_00334CB8=0; _D_00334D38=0; _D_00334D3C=-1; ((void (__stdcall *)(void*))__imp__RtlInitializeCriticalSection)(&_D_00334E14);
+int _func_0010BA93(void); extern int _D_00334DC0,_D_00334E10,_D_00334CAC,_D_00334D38,_D_00334D3C,_D_00334E14; extern unsigned char _D_00334CB8;
+_D_00334DC0=0; _D_00334E10=1; _D_00334CAC=_func_0010BA93(); _D_00334CB8=0; _D_00334D38=0; _D_00334D3C=-1; RtlInitializeCriticalSection(&_D_00334E14);
 }
-
+#pragma optimize("", on)
 extern "C" void (__stdcall *__imp__RtlInitializeCriticalSection)(void*);
 void* _func_0013AF00(void) {
 extern unsigned char _D_00334E31; void* _func_00116A90(int,int,int);
@@ -156,12 +158,9 @@ void func_0013B280(undefined4 *param_1, char param_2)
 }
 
 int _func_0013B2B0(int *param_1,float param_2) {
- extern float D_001D27B8,D_001D27F8;
- int __stdcall func_00109CF3(int,int);int func_001313C0(...);
- if(param_2<D_001D27B8){func_00109CF3(*param_1,-1);return 0;}
- float v=param_2*D_001D27F8;
- int n=func_001313C0(v);
- return func_00109CF3(*param_1,n)==0x102;
+ int __stdcall func_00109CF3(int,int);int func_001313C0(float);
+ if((double)param_2<(double)0.0f){func_00109CF3(*param_1,-1);return 0;}
+ return func_00109CF3(*param_1,func_001313C0((float)((double)param_2*(double)1000.0f)))==0x102;
 }
 
 void func_0013B300(undefined4 *param_1)
@@ -175,7 +174,7 @@ void func_0013B300(undefined4 *param_1)
 
 extern "C" void *__imp__RtlEnterCriticalSection;
 extern "C" void *__imp__RtlLeaveCriticalSection;
-int _func_0013B320(void){void *_func_00116A90(...);int __stdcall _func_00147220(int*);int __stdcall _func_00147231(int*);long long __ftol2(...);int *p=(int*)_func_00116A90(0x28,1,1);int a[2];int b[2];_func_00147220(a);_func_00147231(b);p[6]=0;p[7]=0;p[4]=a[0];p[5]=b[0];long long result=__ftol2();*(long long*)(p+2)=result;return (int)p;}
+int _func_0013B320(float d){void *_func_00116A90(...);int __stdcall _func_00147220(long long*);int __stdcall _func_00147231(long long*);int *p=(int*)_func_00116A90(0x28,1,1);long long a;long long b;_func_00147220(&a);_func_00147231(&b);p[6]=0;p[7]=0;*(long long*)(p+4)=a;*(long long*)(p+2)=(long long)(b/d);return (int)p;}
 
 void _func_0013B380(int *p) {
  int __stdcall _func_00147220(int*);void __stdcall _func_0013F4D0(int,int,int,int);
@@ -202,11 +201,11 @@ void _func_0013B3F0(int *self, int param_2)
     void __stdcall _func_00147220(int *);
     void __stdcall _func_00147231(int *);
     longlong __stdcall _func_0013EEB0(int, int, int, int);
-    int first;
-    int second[3];
-    _func_00147220(&first);
-    _func_00147231(&second[1]);
-    self[4]=first;
+    int first[2];
+    int second[2];
+    _func_00147220(first);
+    _func_00147231(second);
+    self[4]=first[0];
     self[5]=second[0];
     *(longlong *)(self+6)=_func_0013EEB0(self[2],self[3],param_2,0);
 }
