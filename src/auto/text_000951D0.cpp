@@ -160,8 +160,7 @@ void _func_00095AA0(int p) {
  if(D_00325314[i*7] && !(s[0x20]&1) && i==D_003268B0) {
   int a=_func_0011BDD0(*(int*)(s+0xe0),0);
   if(a) {
-   unsigned short count=*(unsigned short*)(a+4);
-   if(count) { int j=0; do { int c=*(int*)(a+8)+j*0x30+0x28; if(*(int*)c) *(int*)(*(int*)c+0x54)=0; j++; } while(j<count); }
+   for(unsigned int j=0; j<*(unsigned short*)(a+4); j++) { int c=*(int*)(*(int*)(a+8)+j*0x30+0x28); if(c) *(int*)(c+0x54)=0; }
    (*(unsigned short*)(*(int*)(s+0xe0)+0x2a))--;
   }
  }
