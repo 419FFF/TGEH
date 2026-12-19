@@ -36,9 +36,9 @@ int func_000174F0(int *p)
   return func_00016B70(p);
 }
 
+#pragma optimize("y", on)
+void func_00017500(int param_1) { int func_0005C5E0(...); int func_0012F120(...); int func_0009C7A0(...); int func_0012FE20(float*,float,float,float); int func_001105E0(...); int func_00110000(...); extern int _D_002EB078; extern int _D_001D2BD8; extern int _D_001D2BC4; extern int _D_00314240; __declspec(align(16)) float local[16]; func_0005C5E0(&_D_002EB078); func_0012F120(local); int *p=(int*)func_0009C7A0(param_1,&_D_001D2BD8,0); ((int*)local)[12]=p[0]; ((int*)local)[13]=p[1]; ((int*)local)[14]=p[2]; float *q=(float*)func_0009C7A0(param_1,&_D_001D2BC4,0); func_0012FE20(local,q[0]*0.0174532942f,q[1]*0.0174532942f,q[2]*0.0174532942f); func_001105E0(*(int*)(param_1+0x2c),local,0); func_00110000(*(int*)(param_1+0x2c)); *(char*)(_D_00314240+0x19e0)=0; }
 #pragma optimize("", on)
-void func_00017500(int param_1) { int func_0005C5E0(...); int func_0012F120(...); int func_0009C7A0(...); int func_0012FE20(...); int func_001105E0(...); int func_00110000(...); extern int _D_002EB078; extern int _D_001D2BD8; extern int _D_001D2BC4; extern float _D_001D2BC0; extern int _D_00314240; float local[12]; func_0005C5E0(&_D_002EB078); func_0012F120(local); int *p=(int*)func_0009C7A0(param_1,&_D_001D2BD8,0); ((int*)local)[8]=p[0]; ((int*)local)[9]=p[1]; ((int*)local)[10]=p[2]; float *q=(float*)func_0009C7A0(param_1,&_D_001D2BC4,0); func_0012FE20(local,q[0]*_D_001D2BC0,q[1]*_D_001D2BC0,q[2]*_D_001D2BC0); func_001105E0(*(int*)(param_1+0x2c),local,0); func_00110000(*(int*)(param_1+0x2c)); *(char*)(_D_00314240+0x19e0)=0; }
-
 void func_000175B0(int param_1)
 {
   int func_0006B5A0(...);
