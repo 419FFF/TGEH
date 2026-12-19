@@ -190,10 +190,12 @@ int _func_00048820(...);
 extern int _D_00307D10;
 extern char _D_001D5180;
 extern char _D_001D5174;
-void _func_00057210(char *p) {
- int *o=(int *)_func_00116A90(0x254,1,1); *(int **)(p+0x110)=o; *o=7;
- _func_0004FA80((int)p,o); o[0x19]=*(int *)(p+0x134); o[0x20]=(unsigned int)(*(float *)(o+0x1b) / *(float *)(o[0x19]+0x74))*2;
- o[0x1a]=_func_00048720(_D_00307D10,o[0x20],o[0x19],(int)p); _func_00056D50((int)p,o);
+void _func_00057210(int p) {
+ int **s=(int **)(p+0x110);
+ int *o=(int *)_func_00116A90(0x254,1,1); *s=o; *o=7;
+ p=(int)(s-0x44);
+ _func_0004FA80(p,o); o[0x19]=*(int *)(p+0x134); o[0x20]=(unsigned int)(*(float *)(o+0x1b) / *(float *)(o[0x19]+0x74))*2;
+ o[0x1a]=_func_00048720(_D_00307D10,o[0x20],o[0x19],p); _func_00056D50(p,o);
 }
 
 void func_00057280(int param_1)
