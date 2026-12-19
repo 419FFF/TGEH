@@ -66,29 +66,21 @@ void _func_00063270(int *out) { extern int D_00307DF8; int func_001100A0(...); i
 
 void func_000632D0(void)
 {
-  extern undefined4 D_002F7308;
-  extern undefined D_002EF5FC;
-  undefined4 *puVar1;
-  undefined4 *puVar2;
-  int iVar3;
-  
+  extern int D_002F7308;
+  extern int D_002EF508[][0x7e];
+  int j;
+  int i;
+
   D_002F7308 = 0;
-  puVar2 = (undefined4 *)((undefined *)&D_002EF5FC);
-  do {
-    puVar2[-0x3d] = 0;
-    *puVar2 = 0;
-    puVar2[0x3e] = 0;
-    puVar1 = puVar2 + 2;
-    iVar3 = 0x3c;
-    do {
-      puVar1[-0x3e] = 0;
-      *puVar1 = 0;
-      puVar1 = puVar1 + 1;
-      iVar3 = iVar3 + -1;
-    } while (iVar3 != 0);
-    puVar2 = puVar2 + 0x7e;
-  } while ((int)puVar2 < 0x3fa0);
-  return;
+  for (j = 0; j < 0x41; j++) {
+    D_002EF508[j][0] = 0;
+    D_002EF508[j][0x3d] = 0;
+    D_002EF508[j][0x7b] = 0;
+    for (i = 0; i < 0x3c; i++) {
+      D_002EF508[j][1 + i] = 0;
+      D_002EF508[j][0x3f + i] = 0;
+    }
+  }
 }
 
 void func_00063320(void) {
@@ -178,14 +170,25 @@ float _func_00063490(void *self, void *a, void *b) { return 0.0f; }
 
 void _func_00063530(float value);
 
-void __fastcall _func_00063690(int *self) {
- extern int D_00313B60,D_002EF4F4,D_002EF4F8,D_002EF4FC,D_002EF500;
- int func_00110060(...);float func_00068CF0(...);
- __declspec(align(16)) int m[16];
- func_00110060(D_00313B60,m);
- D_002EF4F4=m[12];D_002EF4F8=m[13];D_002EF4FC=m[14];D_002EF500=m[15];
- float f=func_00068CF0(*self,&D_002EF4F4,10);
- _func_00063530(f);
+void __fastcall _func_00063690(int, int *self)
+{
+  extern int D_00313B60;
+  extern int D_002EF4F4;
+  extern int D_002EF4F8;
+  extern int D_002EF4FC;
+  extern int D_002EF500;
+  int func_00110060(...);
+  float func_00068CF0(...);
+  __declspec(align(16)) int m[16];
+  int *s = self;
+  int ctx = D_00313B60;
+  func_00110060(ctx, m);
+  D_002EF4F4 = m[12];
+  D_002EF4F8 = m[13];
+  D_002EF4FC = m[14];
+  D_002EF500 = m[15];
+  float f = func_00068CF0(*s, &D_002EF4F4, 10);
+  _func_00063530(f);
 }
 
 void _func_00063700(void) {
