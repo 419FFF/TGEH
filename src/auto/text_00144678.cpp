@@ -334,7 +334,7 @@ int _func_00145125(int index, int arg1, int arg2)
 }
 #pragma optimize("", on)
 int _func_0013FA80(double);
-int _func_00146337(double);
+
 int _func_00146348(int, int, void *);
 int _func_00146891(int);
 void _func_001451AC(void) {
