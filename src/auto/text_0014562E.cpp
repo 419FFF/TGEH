@@ -149,7 +149,8 @@ int _func_00145D57(unsigned short *out, unsigned char *s, int flag)
   return 1;
 }
 
-void _func_00145D8E(int value) { extern int _D_002E92C8[40]; extern void _func_00147C02(int); int i=0; do { if(value==_D_002E92C8[i*2]) break; ++i; } while((unsigned)i<19); if(value==_D_002E92C8[i*2]) _func_00147C02(_D_002E92C8[i*2+1]); }
+void __stdcall _func_00147C02(int);
+void _func_00145D8E(int value) { extern int _D_002E92C8[40]; unsigned int i=0; do { if(value==_D_002E92C8[i*2]) break; ++i; } while(i<0x13); if(value==_D_002E92C8[i*2]) _func_00147C02(_D_002E92C8[i*2+1]); }
 
 void _func_00145DBA(void) { extern void _func_00145D8E(int); extern void (__cdecl *D_0037BCAC)(void); _func_00145D8E(0xfc); if(D_0037BCAC) { D_0037BCAC(); } _func_00145D8E(0xff); }
 
@@ -163,6 +164,12 @@ int _func_00145DF7(int a, int b) { extern int __stdcall func_00147C99(int, int);
 
 #pragma optimize("sy", on)
 int _func_00145E12(int value) { extern int __stdcall func_00147D02(int); int r = 1; if (func_00147D02(value)) r = 0; return r; }
+
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+void _func_00145E29(void) { extern unsigned char D_0037C0A0[257]; extern int D_0037C1C0[6]; extern int D_0037C1A4, D_0037C09C, D_0037C094;
+memset(D_0037C0A0, 0, 257); memset(D_0037C1C0, 0, 24); D_0037C1A4 = 0; D_0037C09C = 0; D_0037C094 = 0; }
+
 extern unsigned char D_002E93E8[];
 extern int D_0037BCB0, D_0037C1A4, D_0037C09C, D_0037C094;
 extern unsigned char D_0037C0A0[];
