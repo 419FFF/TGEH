@@ -1,5 +1,6 @@
 /* 19 functions from 0x00127310 to 0x001280BC, found by Ghidra. */
 #include "common.h"
+struct S_00128050 { int v[9]; };
 #include "ghidra.h"
 #include <string.h>
 
