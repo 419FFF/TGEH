@@ -100,15 +100,12 @@ int _func_00144A58(unsigned int *bits, int index) {
 extern double _D_001DF0B0;
 int _func_00144AA5(unsigned int *bits, int index) {
   int result = 0;
+  int word, shift;
   int i = index - 1;
-  volatile int divisor = 32;
-  int n = i + 1;
-  int word = n / divisor;
-  int rem = n % divisor;
-  int shift = 31 - rem;
-  unsigned int mask = 1u << shift;
-  if (bits[word] & mask) {
-    if (_func_00144A26(bits, n) == 0)
+  word = (i + 1) / 32;
+  shift = 31 - (i + 1) % 32;
+  if (bits[word] & (1u << shift)) {
+    if (_func_00144A26(bits, i + 1) == 0)
       result = _func_00144A58(bits, i);
   }
   bits[word] &= ~0u << shift;
@@ -140,26 +137,23 @@ int func_00144B32(int *values)
 #pragma optimize("", on)
 void _func_00144B4B(unsigned int *words, int shift)
 {
-    int bitShift = shift % 32;
     int wordShift = shift / 32;
+    int bitShift = shift % 32;
+    unsigned int mask = ~(0xffffffffu << bitShift);
     unsigned int carry = 0;
-    int i = 0;
-    do {
+    int i;
+    for (i = 0; i < 3; i++) {
         unsigned int value = words[i];
-        unsigned int mask = ~(0xffffffffu << bitShift);
-        unsigned int next = (value & mask) << (32 - bitShift);
+        volatile unsigned int low = value & mask;
         words[i] = (value >> bitShift) | carry;
-        carry = next;
-        ++i;
-    } while (i < 3);
-    i = 2;
-    do {
-        if (i < wordShift)
-            words[i] &= 0;
-        else
+        carry = low << (32 - bitShift);
+    }
+    for (i = 2; i >= 0; i--) {
+        if (i >= wordShift)
             words[i] = words[i - wordShift];
-        --i;
-    } while (i >= 0);
+        else
+            words[i] &= 0;
+    }
 }
 
 extern "C" void *__cdecl memset(void *, int, unsigned int);
