@@ -144,6 +144,31 @@ void _func_0009D8D0(int p)
     _func_000F9610(*(int *)(p + 0x2c));
 }
 
+void _func_0009D9E0(int p)
+{
+    char _func_0009CE20(...);
+    char _func_000F8580(...);
+    int _func_0009BF40(...);
+    char buf[256];
+    unsigned int i;
+    if (*(unsigned char *)(p + 0x11) & 2) return;
+    strcpy(buf, *(char **)(p + 0xc));
+    strcat(buf, ".");
+    for (i = *(unsigned short *)(p + 0x54) + 1; i < (unsigned int)_D_003104B4; i++) {
+        if (_D_0030C630[i] != 0) {
+            if (_func_0009CE20(buf, _D_0030C630[i])) {
+                _func_0009D9E0(_D_0030C630[i]);
+            } else if (_func_0011B530(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
+                break;
+            }
+        }
+    }
+    if (_func_000F8580(*(int *)(p + 0x2c))) {
+        _func_0009BF40(p);
+        *(unsigned char *)(p + 0x11) |= 2;
+    }
+}
+
 undefined4 func_0009DAC0(int param_1)
 {
   undefined4 *puVar1;
@@ -262,6 +287,7 @@ B9E *func_0009DD90(B9E *src)
 }
 
 struct Int1 { int v; };
+struct Bit11 { char pad[0x11]; unsigned char b0:1; unsigned char b1:1; };
 void _func_000F4390(...);
 extern char _D_001D7474, _D_001D7424, _D_001D7468;
 void _func_0009DF20(int p, int a)
