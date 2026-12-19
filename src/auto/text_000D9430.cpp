@@ -23,14 +23,15 @@ static inline void D9430_Copy(D9430_Ent *d, D9430_Ent *s)
 }
 static inline void D9430_Copy2(D9430_Ent *d, D9430_Ent *s)
 {
+  int *dp = (int *)d, *sp = (int *)s;
   int x, y;
-  d->a = s->a;
-  d->b = s->b;
-  d->c = s->c;
-  x = s->d;
-  y = s->e;
-  d->d = x;
-  d->e = y;
+  dp[0] = sp[0];
+  dp[1] = sp[1];
+  dp[2] = sp[2];
+  x = sp[3];
+  y = sp[4];
+  dp[3] = x;
+  dp[4] = y;
 }
 static __forceinline void D9430_Load(D9430_Ent *e, char *name)
 {
@@ -114,16 +115,16 @@ void func_000D9430(void)
     e->e = D_001E53C0[i][2];
   }
   s = (D9430_Ent *)(g + 0xdba8);
-  D9430_Copy((D9430_Ent *)(g + 0xdc34), s);
-  D9430_Copy((D9430_Ent *)(g + 0xdc48), s);
-  D9430_Copy((D9430_Ent *)(g + 0xdc5c), s);
-  D9430_Copy((D9430_Ent *)(g + 0xdc70), (D9430_Ent *)(g + 0xdbbc));
-  D9430_Copy((D9430_Ent *)(g + 0xdc84), (D9430_Ent *)(g + 0xdc0c));
+  D9430_Copy2((D9430_Ent *)(g + 0xdc34), s);
+  D9430_Copy2((D9430_Ent *)(g + 0xdc48), s);
+  D9430_Copy2((D9430_Ent *)(g + 0xdc5c), s);
+  D9430_Copy2((D9430_Ent *)(g + 0xdc70), (D9430_Ent *)(g + 0xdbbc));
+  D9430_Copy2((D9430_Ent *)(g + 0xdc84), (D9430_Ent *)(g + 0xdc0c));
   e = (D9430_Ent *)(g + 0xd8ac);
   D9430_Load(e, &D_001DB2F0);
-  D9430_Copy((D9430_Ent *)(g + 0xd80c), e);
-  D9430_Copy((D9430_Ent *)(g + 0xd94c), e);
-  D9430_Copy((D9430_Ent *)(g + 0xd9ec), e);
+  D9430_Copy2((D9430_Ent *)(g + 0xd80c), e);
+  D9430_Copy2((D9430_Ent *)(g + 0xd94c), e);
+  D9430_Copy2((D9430_Ent *)(g + 0xd9ec), e);
   names = D_001E54B0;
   row = (D9430_Ent *)(g + 0xd820);
   k = 4;
