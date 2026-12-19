@@ -94,7 +94,16 @@ int func_0013F47C(const unsigned short *wcs)
 }
 #pragma optimize("", on)
 
-short *func_0013F492(short *dst,short *src,int n) { short *out=dst; int left=n; if(left) { do { short c=*src++; *out++=c; if(c==0) break; left--; } while(left); if(left && --left) { while(left) { *out++=0; *out++=0; left-=2; } } } return dst; }
+unsigned short *func_0013F492(unsigned short *dest, const unsigned short *source, unsigned int count)
+{
+  unsigned short *start = dest;
+  while (count && (*dest++ = *source++))
+    count--;
+  if (count)
+    while (--count)
+      *dest++ = 0;
+  return start;
+}
 
 unsigned long long __stdcall func_0013F4D0(unsigned int a,unsigned int b,unsigned int c,unsigned int d) { unsigned long long x=((unsigned long long)b<<32)|a; unsigned long long y=((unsigned long long)d<<32)|c; return x/y; }
 
@@ -131,19 +140,15 @@ int func_0013F62B(int a, int b, int c, int d)
 extern int _D_002E8F08;
 extern int func_001427DE(...);
 extern int func_00142880(void);
-undefined4 func_0013F661(int param_1, int param_2, undefined4 param_3)
-{
-  extern unsigned int D_002E8F08;
-  register undefined4 uVar1;
-  extern int func_001427DE(...);
-  
-  if (*(int *)(param_2 + 8) != D_002E8F08) {
-    *(uint *)(param_1 + 4) = *(uint *)(param_1 + 4) | 8;
-    return 1;
-  }
-  uVar1 = func_001427DE((uint)param_1,*(undefined4 *)(param_2 + 0x10),param_3,0,
-                         *(undefined4 *)(param_2 + 0xc),*(undefined4 *)(param_2 + 0x14),param_2,0);
-  return uVar1;
+extern "C" void __cdecl _cld_dummy(void);
+int func_0013F661(int p1, int p2, int p3) {
+    extern unsigned int D_002E8F08;
+    extern int func_001427DE(...);
+    if (*(int *)(p2 + 8) != D_002E8F08) {
+        *(unsigned int *)(p1 + 4) |= 8;
+        return 1;
+    }
+    return func_001427DE(p1, *(int *)(p2 + 0x10), p3, 0, *(int *)(p2 + 0xc), *(int *)(p2 + 0x14), p2, 0);
 }
 
 extern unsigned int D_002E8F08;
