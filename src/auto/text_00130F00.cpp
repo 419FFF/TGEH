@@ -124,14 +124,10 @@ void func_00131270(float x, float *s, float *c)
   *c = (float) new_var2;
 }
 
-float func_00131290(float param_1, float param_2, float param_3) {
-    if (param_1 < param_2) {
-        return param_2;
-    }
-    if (param_1 < param_3) {
-        return param_1;
-    }
-    return param_3;
+float func_00131290(volatile float x, volatile float lo, volatile float hi) {
+    if (x < lo) return lo;
+    if (x > hi) return hi;
+    return x;
 }
 
 float func_001312C0(volatile float param_1, volatile float param_2)
@@ -172,6 +168,36 @@ void _func_00131310(void) {
     if (D_00331B28 > 9) {
         D_00331B28 = 10;
     }
+}
+
+void func_00131370(unsigned int seed)
+{
+    extern unsigned int D_00331B34[];
+    extern unsigned int D_00331B60;
+    extern volatile int D_00331B30;
+    extern int D_00331B28;
+    unsigned int *p;
+    if (seed == 0) seed = 0xffffffff;
+    p = D_00331B34;
+    do {
+        seed ^= seed << 13;
+        seed ^= seed >> 17;
+        seed ^= seed << 5;
+        *p = seed;
+        p++;
+    } while ((int)p < (int)&D_00331B60);
+    D_00331B30 = 0;
+    D_00331B28 = 7;
+}
+
+int func_001313C0(float x) {
+    extern float D_001D27B8;
+    unsigned int u = *(unsigned int *)&x;
+    unsigned int sh = 0x9d - ((u >> 23) & 0xff);
+    if (sh > 0x1f) sh = 0x1f;
+    int m = (int)((u & 0x7fffff) + 0x800000) << 7;
+    if (x * 1.0f < D_001D27B8) m = -m;
+    return m >> sh;
 }
 
 int func_00131460(float x) {
