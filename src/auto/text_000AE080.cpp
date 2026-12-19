@@ -21,45 +21,23 @@ void func_000AE080(int param_1, int *param_2)
   }
 }
 
-void func_000AE0F0(int param_1)
+void func_000AE0F0(Obj_AE0F0 *o)
 {
   int func_00116A90(...);
   int func_00116FB0(...);
-  short *psVar1;
-  int iVar2;
-  int iVar3;
-  undefined4 uVar4;
-  int iVar5;
-  uint uVar6;
-  uint uVar7;
-  
-  iVar3 = param_1;
-  uVar4 = func_00116A90(*(int *)(param_1 + 0x2c) << 2,1,1);
-  uVar6 = 0;
-  psVar1 = (short *)(param_1 + 6);
-  *(undefined4 *)(param_1 + 0x30) = uVar4;
-  param_1 = 0;
-  if (*psVar1 != 0) {
-    do {
-      iVar2 = *(int *)(iVar3 + 0x28) + uVar6 * 8;
-      uVar7 = 0;
-      if (*(short *)(iVar2 + 2) != 0) {
-        iVar5 = param_1 << 2;
-        do {
-          *(undefined4 *)(iVar5 + *(int *)(iVar3 + 0x30)) =
-               *(undefined4 *)(*(int *)(iVar2 + 4) + uVar7 * 4);
-          uVar7 = uVar7 + 1;
-          iVar5 = iVar5 + 4;
-        } while (uVar7 < *(ushort *)(iVar2 + 2));
-      }
-      func_00116FB0(*(undefined4 *)(iVar2 + 4));
-      iVar5 = param_1 * 4;
-      param_1 = param_1 + uVar7;
-      *(int *)(iVar2 + 4) = *(int *)(iVar3 + 0x30) + iVar5;
-      uVar6 = uVar6 + 1;
-    } while (uVar6 < *(ushort *)(iVar3 + 6));
+  unsigned int i, j, k;
+  Ent_AE0F0 *e;
+
+  o->out = (unsigned int *)func_00116A90(o->total << 2, 1, 1);
+  k = 0;
+  for (i = 0; i < o->count; i++) {
+    e = &o->ents[i];
+    for (j = 0; j < e->n; j++)
+      o->out[k + j] = e->p[j];
+    func_00116FB0(e->p);
+    e->p = o->out + k;
+    k += j;
   }
-  return;
 }
 
 void func_000AE180(int param_1, undefined4 *param_2)
