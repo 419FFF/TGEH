@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
-void *_func_0008A190(unsigned int p1,unsigned int p2){extern int D_002FDF78,D_002FDF70,D_002FDF74,D_002FDF7C;extern int D_0030809C;int _func_0012F120(...);int _func_00110420(...);int _func_001105E0(...);int _func_00110000(...);int _func_00110550(...);int _func_0011DED0(...);int local[19];int i=0;while(i<10&&*(int*)((char*)&D_002FDF78+i*16)!=0)i++;if(i==10)return 0;_func_0012F120(&local[4]);int off=i*16;int *slot=(int*)((char*)&D_002FDF70+off);_func_00110420(D_0030809C,*slot);_func_001105E0(*slot,&local[4],0);_func_00110000(*slot);_func_00110550(p1,*slot,8);_func_0011DED0(*(int*)((char*)&D_002FDF74+off));*(int*)((char*)&D_002FDF7C+off)=p2;*(int*)((char*)&D_002FDF78+off)=1;return (void*)slot;}
+void *_func_0008A190(unsigned int p1,unsigned int p2){extern int D_002FDF78,D_002FDF70,D_002FDF74,D_002FDF7C;extern int D_0030809C;int _func_0012F120(...);int _func_00110420(...);int _func_001105E0(...);int _func_00110000(...);int _func_00110550(...);int _func_0011DED0(...);__declspec(align(16)) char local[64];unsigned int i=0;int *q=&D_002FDF78;do{if(*q==0){int off;int *slot;_func_0012F120(local);off=i*16;slot=(int*)((char*)&D_002FDF70+off);_func_00110420(D_0030809C,*slot);_func_001105E0(*slot,local,0);_func_00110000(*slot);_func_00110550(p1,*slot,8);_func_0011DED0(*(int*)((char*)&D_002FDF74+off));*(int*)((char*)&D_002FDF7C+off)=p2;*(int*)((char*)&D_002FDF78+off)=1;return slot;}i++;q+=4;}while(i<10);return 0;}
 
 void func_0008A230(undefined4 param_1, int param_2)
 {
