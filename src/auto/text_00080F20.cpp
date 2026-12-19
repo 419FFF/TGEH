@@ -7,7 +7,7 @@ static char D_002FBAFD;
 struct PEOut { float p[3]; float pad[5]; float s0, s1; float pad2[2]; };
 struct PEMgr { unsigned n; int a[64]; int b[64]; float c[64][3]; float d[64]; int unk[23]; int h; PEOut o[64]; int e[64]; int f[64]; };
 struct PENode { char pad[0x20]; unsigned char flags; char pad2[0xb]; PENode **parent; };
-static inline PENode *PENode_Root(PENode *n) { PENode **p = n->parent; while (p) { if (n->flags & 8) break; n = *p; p = n->parent; } return n; }
+static inline PENode *PENode_Root(PENode *n) { PENode *r = n; PENode **p = n->parent; while (p) { if (r->flags & 8) break; r = *p; p = r->parent; } return r; }
 struct Emitter { int u0; float *pos; int u8; float *vel; int u10; float *col; int u18; float *size; int u20; float *tex; };
 
 #pragma optimize("a", off)
@@ -442,8 +442,7 @@ void func_00081A90(int obj, int key, int ent, float *pos)
  extern char D_001D67E4, D_001D67D8;
  PEMgr *m = (PEMgr *)D_002FBB00;
  unsigned i;
- int *n;
- int e, r, c;
+ int e, r;
  if (m) {
   i = m->n++;
   m->a[i] = key;
@@ -459,9 +458,7 @@ void func_00081A90(int obj, int key, int ent, float *pos)
   if (r == 0)
    *(int *)&m->d[i] = 0x43020000;
   e = m->b[i];
-  for (c = e; (n = *(int **)(c + 0x2c)) != 0 && !(*(char *)(c + 0x20) & 8); c = *n)
-   ;
-  m->e[i] = c;
+  m->e[i] = (int)PENode_Root((PENode *)e);
   ((PEMgr *)D_002FBB00)->f[i] = func_000F8F40(e);
  }
 }
