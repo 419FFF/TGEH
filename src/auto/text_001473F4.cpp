@@ -336,7 +336,7 @@ int __stdcall func_00147986(unsigned char *src, int len, int used, int max)
 #pragma optimize("", on)
 int __stdcall func_00147ADC(void* a,int b,char* c,int d,int e,int f) { return e == -1 ? 0 : e; }
 
-int __stdcall func_00147B97(int* a,unsigned short* b) { int x=1; return x; }
+int __stdcall func_00147B97(int* a, unsigned short* b) { extern void (__stdcall *__imp__RtlTimeToTimeFields)(void*,void*); unsigned short tf[8]; int t[2]; t[0]=a[0]; t[1]=a[1]; __imp__RtlTimeToTimeFields(t,tf); b[0]=tf[0]; b[1]=tf[1]; b[3]=tf[2]; b[2]=tf[7]; b[4]=tf[3]; b[5]=tf[4]; b[6]=tf[5]; b[7]=tf[6]; return 1; }
 
 int _func_00147C02(char *p) { int len=0; char *start=p; while(*p++) ; return p-start; }
 
@@ -345,7 +345,7 @@ void __stdcall _func_00147C30(int arg) { (void)arg; }
 #pragma optimize("s", on)
 int __stdcall func_00147C34(void *p, unsigned int n) { char *a=(char*)p; char *z; if(n!=0) { if(a==0) return 1; z=a+n-1; if(z<a) return 1; __try { *(volatile char*)a; a=(char*)((unsigned int)a&0xfffff000); z=(char*)((unsigned int)z&0xfffff000); while(a!=z){ a+=0x1000; *(volatile char*)a; } } __except(1) { return 1; } } return 0; }
 #pragma optimize("", on)
-int __stdcall func_00147C99(void *p, unsigned int n) { char *a; char *z; unsigned int pg,end; if(n==0) return 0; a=(char*)p; if(a==0) return 1; z=a+n-1; if(z<a) return 1; __try { *(volatile char*)a=*(volatile char*)a; pg=(unsigned int)a&0xfffff000; end=(unsigned int)z&0xfffff000; while(pg!=end){pg+=0x1000; *(volatile char*)pg=*(volatile char*)pg;} } __except(1) { return 1; } return 0; }
+int __stdcall func_00147C99(void *p, unsigned int n) { unsigned int pg,end; char *z; if(n==0) return 0; if(p==0) return 1; z=(char*)p+n-1; if(z<(char*)p) return 1; __try { *(volatile char*)p=*(volatile char*)p; pg=(unsigned int)p&0xfffff000; end=(unsigned int)z&0xfffff000; while(pg!=end){pg+=0x1000; *(volatile char*)pg=*(volatile char*)pg;} } __except(1) { return 1; } return 0; }
 
 #pragma optimize("", on)
 #pragma optimize("sy", on)
