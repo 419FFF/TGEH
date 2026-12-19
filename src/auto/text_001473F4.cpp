@@ -357,7 +357,26 @@ int func_00147D10(void)
   return *__imp__HalBootSMCVideoMode;
 }
 
-int __stdcall func_00147D18(void *handle, void *unused) { char object_name[8], io_status[8]; int allocation_size=-3, attributes=0x40, status; char *object_name_ptr; extern void __stdcall _func_0010AAD1(int); __imp__RtlInitAnsiString(object_name,(const char*)handle); object_name_ptr=object_name; status=__imp__NtCreateFile(&handle,0x100001,&allocation_size,io_status,0,0x80,3,2,&object_name_ptr); if(status<0){_func_0010AAD1(status);return 0;} __imp__NtClose(handle); return 1; }
+int __stdcall func_00147D18(const char *name, void *unused)
+{
+    struct L { int root; void *ansiPtr; unsigned int attr; unsigned char io[8]; unsigned char ansi[8]; } l;
+    extern void (__stdcall * __imp__RtlInitAnsiString)(void*, const char*);
+    extern int (__stdcall * __imp__NtCreateFile)(void*, unsigned int, void*, void*, void*, unsigned int, unsigned int, unsigned int, unsigned int);
+    extern int (__stdcall * __imp__NtClose)(void*);
+    extern void __stdcall _func_0010AAD1(int);
+    int status;
+    __imp__RtlInitAnsiString(l.ansi, name);
+    l.ansiPtr = l.ansi;
+    l.root = -3;
+    l.attr = 0x40;
+    status = __imp__NtCreateFile((void*)&name, 0x100001, &l.root, l.io, 0, 0x80, 3, 2, 0x4021);
+    if (status >= 0) {
+        __imp__NtClose((void*)name);
+        return 1;
+    }
+    _func_0010AAD1(status);
+    return 0;
+}
 
 int __stdcall func_00147D84(void *name) { char object_name[8], io_status[8], disposition; void *handle; int status, allocation_size=-3, attributes=0x40; char *object_name_ptr; extern void __stdcall _func_0010AAD1(int); extern int _func_00110000; __imp__RtlInitAnsiString(object_name,(const char*)name); object_name_ptr=object_name; status=__imp__NtOpenFile(&handle,0x3ff0,&allocation_size,io_status,7,&_func_00110000); if(status<0){_func_0010AAD1(status);return 0;} disposition=1; status=__imp__NtSetInformationFile(handle,io_status,&disposition,1,0xd); __imp__NtClose(handle); if(status<0)_func_0010AAD1(status); return status >= 0; }
 
