@@ -401,6 +401,13 @@ unsigned char _func_000FD260(void *a, int *b)
   return new_var4 != 0;
 }
 
+unsigned char func_000FD280(int unused, float **args)
+{
+    void func_000688D0(unsigned int, unsigned int);
+    func_000688D0((unsigned int)*args[1], (unsigned int)*args[3]);
+    return 1;
+}
+
 unsigned char func_000FD2B0(int param_1)
 {
   *(unsigned int *)(param_1 + 0x18) = *(unsigned short *)(*(int *)(param_1 + 0x10) + 6);
