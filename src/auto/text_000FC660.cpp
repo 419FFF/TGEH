@@ -137,6 +137,8 @@ unsigned char _func_000FCA30(int unused, int *msg)
 
 unsigned char func_000FCBD0(unsigned int a, int *p){int func_001060A0(...);int func_00012D60(...);int *out=(int*)(*p+0x130);*out=func_001060A0(*(int*)(p[3]+0x40));func_00012D60(*p,0x22);return 1;}
 
+unsigned char func_000FCC00(unsigned int a,int* p){extern int func_001060A0(...);extern int func_00012D60(...);int* out=(int*)(*p+0x130);out[0]=func_001060A0(*(int*)(p[3]+0x40));out[1]=*(int*)p[7];out[2]=p[5]+4;func_00012D60(*p,0x23);return 1;}
+
 char _func_000FCC40(void)
 {
   char _func_000F8580(int);
