@@ -153,7 +153,7 @@ void _func_0009D9E0(int p)
     int _func_0009BF40(...);
     char buf[256];
     unsigned int i;
-    if (((Flag11 *)p)->b1) return;
+    if (((Flag10 *)p)->b9) return;
     strcpy(buf, *(char **)(p + 0xc));
     strcat(buf, ".");
     for (i = *(unsigned short *)(p + 0x54) + 1; i < (unsigned int)_D_003104B4; i++) {
@@ -167,7 +167,7 @@ void _func_0009D9E0(int p)
     }
     if (_func_000F8580(*(int *)(p + 0x2c))) {
         _func_0009BF40(p);
-        ((Flag11 *)p)->b1 = 1;
+        ((Flag10 *)p)->b9 = 1;
     }
 }
 
