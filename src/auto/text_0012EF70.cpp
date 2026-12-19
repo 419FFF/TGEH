@@ -161,9 +161,30 @@ void _func_0012F7A0(float *o,float *m){o[0]=(float)((long double)m[0]*(long doub
 
 void _func_0012F810(float *o,float *v,float *m){o[0]=(v[2]-m[14])*m[2]+(v[1]-m[13])*m[1]+(v[0]-m[12])*m[0];o[1]=(v[0]-m[12])*m[4]+(v[2]-m[14])*m[6]+(v[1]-m[13])*m[5];o[2]=(v[0]-m[12])*m[8]+(v[2]-m[14])*m[10]+(v[1]-m[13])*m[9];o[3]=1.0f;}
 
-void _func_0012F890(float *m,float *v){long double x=(long double)v[0]-m[12],y=(long double)v[1]-m[13],z=(long double)v[2]-m[14];v[0]=(float)(x*m[0]+y*m[1]+z*m[2]);v[1]=(float)(x*m[4]+y*m[5]+z*m[6]);v[2]=(float)(x*m[8]+y*m[9]+z*m[10]);v[3]=1.0f;}
+void _func_0012F890(float *v,float *m){float z=v[2]-m[14];float y=v[1]-m[13];float x=v[0]-m[12];v[0]=y*m[1]+z*m[2]+x*m[0];v[1]=x*m[4]+y*m[5]+z*m[6];v[2]=x*m[8]+y*m[9]+z*m[10];v[3]=1.0f;}
 
 void _func_0012F910(float *m,float s){m[0]=s*m[0];m[1]=s*m[1];m[2]=s*m[2];m[4]=s*m[4];m[5]=s*m[5];m[6]=s*m[6];m[8]=s*m[8];m[9]=s*m[9];m[10]=s*m[10];}
+
+void func_0012F970(float *param_1, float param_2)
+{
+  *param_1 = param_2 * *param_1;
+  param_1[1] = param_2 * param_1[1];
+  param_1[2] = param_2 * param_1[2];
+  param_1[3] = param_2 * param_1[3];
+  param_1[4] = param_2 * param_1[4];
+  param_1[5] = param_2 * param_1[5];
+  param_1[6] = param_2 * param_1[6];
+  param_1[7] = param_2 * param_1[7];
+  param_1[8] = param_2 * param_1[8];
+  param_1[9] = param_2 * param_1[9];
+  param_1[10] = param_2 * param_1[10];
+  param_1[0xb] = param_2 * param_1[0xb];
+  param_1[0xc] = param_2 * param_1[0xc];
+  param_1[0xd] = param_2 * param_1[0xd];
+  param_1[0xe] = param_2 * param_1[0xe];
+  param_1[0xf] = param_2 * param_1[0xf];
+  return;
+}
 
 #pragma optimize("y", on)
 void func_0012FA20(float *param_1, float *param_2, float param_3, float *param_4, float param_5)
@@ -188,7 +209,8 @@ void func_0012FA20(float *param_1, float *param_2, float param_3, float *param_4
 #pragma optimize("", on)
 void _func_0012FB60(float *p,float a,float b,float c,float d){extern float _D_001D29F4,_D_001D27B0;p[0]=_D_001D29F4/a;p[1]=0;p[2]=0;p[3]=0;p[4]=0;p[6]=0;p[7]=0;p[8]=0;p[9]=0;p[11]=0;p[12]=0;p[13]=0;p[15]=1;p[5]=_D_001D29F4/(a/b);p[14]=(p[10]=_D_001D27B0/(c-d))*c;}
 
-void _func_0012FBD0(float *p,float a,float b,float c,float d){int func_00131300(...);extern float _D_001D27EC,_D_001D27B0;float t=func_00131300(a*_D_001D27EC);float y=_D_001D27B0/t;p[1]=p[2]=p[3]=p[4]=0;p[5]=y;p[6]=p[7]=p[8]=p[9]=0;p[10]=0;p[11]=1;p[12]=p[13]=0;p[14]=(c*d)/(c-d);p[15]=0;p[0]=y/b;}
+float _func_00131300(float);
+void _func_0012FBD0(float *p,float a,float b,float c,float d){long double y=1.0f/_func_00131300(a*0.5f);p[1]=0;p[2]=0;p[3]=0;p[4]=0;p[6]=0;p[7]=0;p[8]=0;p[9]=0;p[12]=0;p[13]=0;p[15]=0;p[11]=1;p[0]=(float)(y/b);p[5]=(float)y;p[10]=d/(c-d);p[14]=c*d/(c-d);}
 
 #pragma optimize("", on)
 
