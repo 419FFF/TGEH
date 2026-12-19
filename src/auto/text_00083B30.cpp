@@ -278,7 +278,26 @@ void func_000845C0(void)
   return;
 }
 
-void func_000845F0(int a,int b,int c,int d,int e,int f,int g,int h,int *src,int j) { extern unsigned int D_002FDD60; extern int D_002FC160; if(D_002FDD60<0x40){int *p=(int*)((char*)&D_002FC160+D_002FDD60*0x70);p[0]=a;p[1]=b;p[2]=c;p[3]=d;p[4]=e;p[5]=f;p[6]=g;p[7]=h;for(int i=0;i<16;i++)p[8+i]=src[i];p[24]=j;D_002FDD60++;}}
+void func_000845F0(int a,int b,int c,int d,int e,int f,int g,int h,int *src,int j) { extern unsigned int D_002FDD60; extern int D_002FC160; struct M { int m[16]; }; unsigned int n=D_002FDD60; if(n<0x40){int *p=(int*)((char*)&D_002FC160+n*0x70);p[0]=a;p[1]=b;p[2]=c;p[3]=d;p[4]=e;p[5]=f;p[6]=g;p[7]=h;*(M*)(p+8)=*(M*)src;p[24]=j;D_002FDD60=n+1;}}
+
+void _func_000846D0(void)
+{
+  extern unsigned int _D_002FDD60;
+  extern char _D_002FC168[];
+  extern int _func_00084080(int);
+  extern void _func_00084110(...);
+  extern void _func_000842B0(...);
+  extern void _func_00084390(void);
+  unsigned int i;
+  char *p = _D_002FC168;
+  for (i = 0; i < _D_002FDD60; i++, p += 0x70) {
+    if (_func_00084080(*(int *)(p + 0x14)) != 0) {
+      _func_00084110(*(int *)(p + 8), *(int *)(p + 0x10), *(int *)(p + 0xc), *(int *)(p - 8), *(int *)(p - 4), *(int *)p, *(int *)(p + 4));
+      _func_000842B0(*(int *)(p + 0x14), p + 0x18);
+      _func_00084390();
+    }
+  }
+}
 
 void func_00084740(void) {
     extern int D_002FDD60;
