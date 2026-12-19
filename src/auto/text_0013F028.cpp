@@ -22,10 +22,19 @@ unsigned int func_0013F048(unsigned int *p, unsigned int a1, unsigned int a2, un
 #pragma optimize("", on)
 void func_0013F06A(void *p) { (void)p; }
 
+extern "C" unsigned long __readfsdword(unsigned long);
+#pragma intrinsic(__readfsdword)
+unsigned int func_0013F048(unsigned int *p, unsigned int a1, unsigned int a2, unsigned int *a3);
+#pragma intrinsic(__readfsdword)
 int func_0013F0D2(void) {
-    return 0;
+    int r = 0;
+    int *rec = (int *)__readfsdword(0);
+    if (rec[1] == (int)func_0013F048) {
+        if (*(int *)(rec[3] + 0xc) == rec[2])
+            r = 1;
+    }
+    return r;
 }
-
 extern int _D_002E8BE0;
 void __stdcall func_0013F0F5(int value) {
     extern void __stdcall func_0013F0FE(int);
@@ -180,7 +189,7 @@ int _func_0013F980(void) { return 0; }
 void _func_00142C28(...); void _func_0013F9BD(void); void _func_0013F9A0(void) { volatile double v; _func_00142C28(v); _func_0013F9BD(); }
 
 extern __declspec(noreturn) void __fastcall func_00142BE5(void*, float*);
-void __fastcall _func_0013F9B4(void* self, float a0) { extern void __fastcall func_00142BE5(void*, float*); func_00142BE5(self, &a0); }
+void __fastcall _func_0013F9B4(void* self, double a0) { extern void __fastcall func_00142BE5(void*, double*); func_00142BE5(self, &a0); }
 
 void _func_0013F9BD(void) { }
 
@@ -247,7 +256,7 @@ void __stdcall func_0013FB7E(int a, int b)
 
 void func_0013FBB7(void) { extern unsigned int D_0037C404,D_0037C400; extern int func_0014394F(...),func_00143780(...); unsigned int n=func_0014394F(D_0037C404); if(n < D_0037C400+4-D_0037C404) { unsigned int sz=n<0x800?n:0x800; int p=func_00143780(D_0037C404,sz+n); if(!p) { p=func_00143780(D_0037C404,n+0x10); if(!p)return; } D_0037C400=p+((D_0037C400-D_0037C404)>>2)*4; D_0037C404=p; } *(int*)D_0037C400=0; D_0037C400+=4; }
 
-int func_0013FC37(void) { extern int D_0037C404,D_0037C400; extern int func_001439FB(...); int p=func_001439FB(0x80); D_0037C404=p; if(!p) return 0x18; *(int*)p=0; D_0037C400=p; return 0; }
+int func_0013FC37(void) { extern int D_0037C404,D_0037C400; extern int func_001439FB(...); int *p=(int*)func_001439FB(0x80); D_0037C404=(int)p; if(!p) return 0x18; *p=0; D_0037C400=D_0037C404; return 0; }
 
 #pragma optimize("y", off)
 void _func_0013FC5F(int arg) { extern int _D_001E1AE8; extern void _func_0013EEE4(...); extern void _func_0014386D(void); extern int _func_0013FBB7(void); extern void _func_0013FC91(void); extern void _func_0013EF1F(int); volatile int result; _func_0013EEE4(&_D_001E1AE8,0xc); _func_0014386D(); result=_func_0013FBB7(); _func_0013FC91(); _func_0013EF1F(result); }
