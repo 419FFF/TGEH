@@ -227,24 +227,31 @@ void func_000584D0(int p) {
  func_00116FB0(s);
 }
 
-void func_00058510(void *p) {
- int func_00116A90(...),func_0004FA80(...),__ftol2(...),func_00048720(...),func_00056D50(...),func_00045A60(...),func_000A1BB0(...),func_00131990(...);
- extern int D_00307D10; extern char D_001D5210,D_001D29C7;
- int *s=(int*)func_00116A90(0x260,1,1);
- *(int**)((char*)p+0x110)=s;
- for(int i=0;i<0x98;i++) s[i]=0;
- func_0004FA80(p,s+1);
- *(int*)((char*)p+0x17c)=0; *(int*)((char*)p+0x180)=0x3f800000; *(int*)((char*)p+0x19c)=0x3f800000;
- *(int*)((char*)p+0x184)=0; *(int*)((char*)p+0x188)=0; *(int*)((char*)p+0x18c)=0; *(int*)((char*)p+0x190)=0; *(int*)((char*)p+0x194)=0; *(int*)((char*)p+0x198)=0; *(int*)((char*)p+0x1a0)=0;
- *((char*)s+0x99)=0;
- s[0x1a]=*(int*)((char*)p+0x130);
- int n=__ftol2();
- s[0x21]=n*2;
- s[0x1b]=func_00048720(D_00307D10,s[0x21],s[0x1a],p);
- s[1]=10; func_00056D50(p,s+1);
- func_00045A60(p);
- s[0x96]=func_000A1BB0(p,&D_001D5210);
- func_00131990(&D_001D29C7);
- s[0]=0; s[0x97]=-1;
+void func_00058510(int p)
+{
+    int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_00056D50(...);
+    int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...);
+    extern int D_00307D10;
+    extern char D_001D5210, D_001D29C7;
+    int *w = (int *)(p + 0x17c);
+    unsigned int *x = (unsigned int *)func_00116A90(0x260, 1, 1);
+    int n;
+    *(unsigned int **)(p + 0x110) = x;
+    for (int i = 0; i < 0x98; i++) x[i] = 0;
+    func_0004FA80(p, x + 1);
+    w[0] = 0; w[1] = 0x3f800000; w[8] = 0x3f800000;
+    w[2] = 0; w[3] = 0; w[4] = 0; w[5] = 0; w[6] = 0; w[7] = 0; w[9] = 0;
+    *((char *)x + 0x99) = 0;
+    x[0x1a] = *(unsigned int *)(p + 0x130);
+    n = (int)((double)*(float *)(p + 0x134) / (double)*(float *)(x[0x1a] + 0x74)) << 1;
+    x[0x21] = n;
+    x[0x1b] = func_00048720(D_00307D10, n, x[0x1a], p);
+    x[1] = 10;
+    func_00056D50(p, x + 1);
+    func_00045A60(p);
+    x[0x96] = func_000A1BB0(p, &D_001D5210);
+    func_00131990(&D_001D29C7);
+    x[0] = 0;
+    x[0x97] = 0xffffffff;
 }
 
