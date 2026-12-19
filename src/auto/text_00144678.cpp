@@ -7,7 +7,7 @@ int _func_00144A26(unsigned int *, int);
 int _func_00144A58(unsigned int *, int);
 double _D_001DF0B0;
 int __cdecl _func_0013FA80(double);
-int __cdecl _func_00146337(double);
+double __cdecl _func_00146337(double);
 int __cdecl _func_00146348(unsigned int,unsigned int,unsigned int);
 int __cdecl _func_00144BC6(unsigned int,unsigned int,unsigned int);
 int __cdecl _func_0014581B(...);
