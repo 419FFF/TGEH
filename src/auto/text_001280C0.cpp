@@ -444,10 +444,10 @@ void func_00128E60(void)
   if (D_00331B00 == 0) {
     func_0011C340();
     func_00139D80();
-    local[5] = 0;
-    local[4] = (int)func_00128DC0;
+    local[4] = 0;
+    local[3] = (int)func_00128DC0;
+    local[1] = 0;
     local[2] = 0;
-    local[3] = 0;
     D_00331ADC = func_00110370(local);
     func_0011B5C0(&D_001DF704, func_001285D0, func_001286B0);
     D_00331AE0 = 0;
