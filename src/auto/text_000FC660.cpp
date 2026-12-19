@@ -388,6 +388,8 @@ unsigned char func_000FD1F0(int unused, int **args)
     return 1;
 }
 
+unsigned char func_000FD220(unsigned int a,int* p){extern int func_001060A0(...);extern int func_00012D60(...);int* out=(int*)(*p+0x130);out[0]=func_001060A0(*(int*)(p[3]+0x40));out[1]=p[5]+4;out[2]=*(int*)p[7];func_00012D60(*p,0x29);return 1;}
+
 int _func_000F8580(int);
 unsigned char _func_000FD260(void *a, int *b)
 {
