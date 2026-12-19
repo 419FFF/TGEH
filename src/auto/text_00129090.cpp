@@ -44,6 +44,23 @@ int _func_00129180(int param_1, int param_2)
     return result;
 }
 
+int _func_00129240(int a, int b)
+{
+    struct B70 { unsigned int v[28]; };
+    int _func_00116A90(...);
+    void _func_00116FB0(...);
+    B70 *buf = (B70 *)_func_00116A90(0xe0, 1, 0);
+    buf[0] = *(B70 *)a;
+    buf[1] = *(B70 *)b;
+    int r = _func_00116A90(0x70, 1, 0);
+    *(B70 **)(r + 0x6c) = buf;
+    *(unsigned short *)(r + 0x68) = 0;
+    _func_00129090(r, (float *)buf, (int)(buf + 1));
+    _func_00116FB0(a);
+    _func_00116FB0(b);
+    return r;
+}
+
 int func_001292B0(int *list, int arg)
 {
     int func_0011C3E0(...);
