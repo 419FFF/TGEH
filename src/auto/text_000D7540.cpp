@@ -146,7 +146,7 @@ void func_000D7B60(void)
 }
 #pragma optimize("", on)
 
-void func_000D7C70(void){extern void func_000688D0(...); extern void func_000D7540(...); int *s=(int*)D_0031E508; signed char r=*(signed char*)((char*)s+0xd805),c=*(signed char*)((char*)s+0xd804); char b=D_001E53A8[c+r*4]; int a[4]={0x43a00000,0x43700000,0x44200000,0x43f00000};func_000688D0();func_000D7540((char*)s+0xdaa4+b*0x14,&a[0],&a[2],1,0,0);}
+void func_000D7C70(void){extern void func_000688D0(...); extern void func_000D7540(...); int *s=(int*)D_0031E508; signed char r=*(signed char*)((char*)s+0xd805),c=*(signed char*)((char*)s+0xd804); char b=D_001E53A8[c+r*4]; unsigned int a[4]; a[2]=0x43a00000; a[3]=0x43700000; a[0]=0x44200000; a[1]=0x43f00000;func_000688D0();func_000D7540((char*)s+0xdaa4+b*0x14,&a[2],&a[0],1,0,0);}
 
 void func_000D7CF0(void) {
     extern E_001E5488 D_001E5488[]; extern char D_001DB1F4;
