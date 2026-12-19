@@ -543,10 +543,12 @@ void __cdecl _func_0002CEF0(int arg1, int arg2)
   extern unsigned char _D_002EDC00;
   extern unsigned int __cdecl _func_00131310(void);
   extern void __cdecl _func_0008F380(int);
-  if (_D_002EDC00 == 0) {
-    _D_002EDC00 = (unsigned char)(_func_00131310() % 5 + 10);
+  int new_var;
+  if (_D_002EDC00 == 0)
+  {
+    _D_002EDC00 = (unsigned char) (((_func_00131310() % 5) ^ 0) + (new_var = 10));
+    _func_0008F380(arg2);
   }
-  _func_0008F380(arg2);
   --_D_002EDC00;
 }
 static unsigned char _D_002EDC00;
