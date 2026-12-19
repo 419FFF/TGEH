@@ -99,28 +99,19 @@ void func_00063340(void) {
     func_0005D410(D_001E3B30, (int)&D_002EF4E4, (int)&D_002EF4F4);
 }
 
-void func_00063360(int param_1, undefined4 param_2)
+void func_00063360(int param_1, int param_2)
 {
-  extern undefined4 D_002F7308;
-  extern undefined D_002EF508;
-  extern undefined D_002EF5FC;
-  int iVar1;
-  undefined4 *puVar2;
-  
-  iVar1 = 0;
-  if (0 < D_002F7308) {
-    puVar2 = (undefined4 *)((undefined *)&D_002EF508);
-    while (*(int *)*puVar2 != param_1) {
-      iVar1 = iVar1 + 1;
-      puVar2 = puVar2 + 0x7e;
-      if (D_002F7308 <= iVar1) {
-        return;
-      }
+  extern int D_002F7308;
+  extern int D_002EF508[][0x7e];
+  int i;
+
+  for (i = 0; i < D_002F7308; i++) {
+    if (*(int *)D_002EF508[i][0] == param_1) {
+      D_002EF508[i][1 + D_002EF508[i][0x3d]] = param_2;
+      D_002EF508[i][0x3d]++;
+      return;
     }
-    *(undefined4 *)((iVar1 * 0x7e + *(int *)(((undefined *)&D_002EF5FC) + iVar1 * 0x1f8)) * 4 + 0x3fe0) = param_2;
-    *(int *)(((undefined *)&D_002EF5FC) + iVar1 * 0x1f8) = *(int *)(((undefined *)&D_002EF5FC) + iVar1 * 0x1f8) + 1;
   }
-  return;
 }
 
 void func_000633C0(float param_1, int *self)
