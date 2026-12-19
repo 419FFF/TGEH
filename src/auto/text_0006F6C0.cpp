@@ -3,6 +3,23 @@
 
 #pragma optimize("t", off)
 #pragma optimize("y", on)
+#pragma optimize("t", on)
+void func_0006F7B0(int p)
+{
+  void func_0011B990(int);
+  void func_00116FB0(int);
+  if (*(int *)(p + 0x304) != 0) {
+    int s = *(int *)(*(int *)(p + 0x304) + 0x54);
+    if (s != 0) {
+      --*(short *)(s + 0x2a);
+      func_0011B990(*(int *)(*(int *)(p + 0x304) + 0x54));
+    }
+    func_00116FB0(*(int *)(p + 0x304));
+  }
+}
+#pragma optimize("t", off)
+#pragma optimize("y", on)
+
 void func_0006F7F0(int p,int q){ extern volatile int D_002FA080; extern int D_001E3CD8; extern int D_002FA060; D_002FA080=0; if(p!=1) D_002FA080=0x3f800000; D_001E3CD8=p; D_002FA060=q; }
 #pragma optimize("", on)
 void func_0006F820(void)
