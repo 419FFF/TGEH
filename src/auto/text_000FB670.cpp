@@ -59,35 +59,17 @@ unsigned char func_000FB7C0(int param_1, int *param_2)
 
 unsigned char func_000FB8F0(unsigned int a,int *p){extern float D_001D27B8;int func_0008F840(...);int obj=*p;if(*(int*)(obj+0x60)){double x=*(float*)p[3];func_0008F840(*(int*)(obj+0x2c),!((double)D_001D27B8==x));}return 1;}
 
-unsigned char func_000FB940(int a, int *p)
+unsigned char func_000FB940(unsigned int param_1, int *p)
 {
-  extern void func_0007E4F0(int, float *);
-  float v[2];
-  float *new_var;
-  int new_var2;
-  do
-  {
-  }
-  while (0);
-  if (!(*((int *) ((*p) + 0x60))))
-  {
-    new_var2 = *p;
-    new_var2 = p[3];
-    new_var = &v[0];
-    if (p)
-    {
-      {
-      }
-      *((int *) (&v[0])) = *((int *) ((char) p[3]));
-      func_0007E4F0(new_var2, v);
-      v[1] = *((float *) new_var2);
-    }
-    else
-    {
-      v[1] = *((float *) new_var2);
-      *((int *) new_var) = *((int *) p[3]);
-      func_0007E4F0(new_var2, v);
-    }
+  int func_0007E4F0(...);
+  int a = *p;
+  if (*(int *)(a + 0x60) == 0) {
+    struct { int x; float y; } v;
+    float *s = (float *)p[3];
+    double d = *s;
+    v.x = *(int *)s;
+    v.y = (float)d;
+    func_0007E4F0(a, &v);
   }
   return 1;
 }
