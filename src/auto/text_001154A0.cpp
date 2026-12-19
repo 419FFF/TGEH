@@ -135,9 +135,7 @@ void func_00115AB0(undefined4 param_1, undefined4 param_2)
 
 static int D_0032678A;
 static int D_0032678B;
-void _func_00115AD0(void) {
-    D_0032678A = 0;
-}
+unsigned int _func_00115AD0(int *p){extern int _func_0011BDD0(...);extern unsigned int D_0000FFFF;unsigned int r=(unsigned int)&D_0000FFFF;int x=_func_0011BDD0(*(int*)((char*)p+0x30),0);if(x){r=*(unsigned short*)((char*)x+2);r--;(*(unsigned short*)((char*)*(int*)((char*)p+0x30)+0x2a))--;}return r;}
 
 void func_00115B10(unsigned int param_1)
 {
