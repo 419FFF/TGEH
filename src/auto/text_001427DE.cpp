@@ -22,10 +22,12 @@ void _func_00142A90(void) { void *_func_00142880(...); if (((Ptd_00142A90 *)_fun
 void _func_00142ACC(void) {
  __declspec(noreturn) void func_00142A90(void);
  extern void (*D_002E8F0C)(void);
- __try {
-  if (D_002E8F0C) D_002E8F0C();
- } __except (1) {
-  func_00142A90();
+ if (D_002E8F0C) {
+  __try {
+   D_002E8F0C();
+  } __except (1) {
+   func_00142A90();
+  }
  }
 }
 
@@ -46,7 +48,14 @@ extern unsigned int __cdecl _statusfp(void);
 extern double D_001E215C;
 int _func_00142BCC(unsigned int value) { if ((value & 0x80000) != 0) return 7; return (int)(value ? D_001E215C : D_001E215C); }
 
-long double _func_00142BE5(unsigned int unused, double *p) { return (long double)*p; }
+long double __fastcall _func_00142BE5(unsigned int unused, unsigned int *p) {
+ if ((p[1] & 0x7ff00000) != 0x7ff00000) return *(double *)p;
+ struct { unsigned int lo, hi; unsigned short e; } t;
+ t.e = (unsigned short)((p[1] | 0x7fff0000) >> 16);
+ t.hi = (p[1] << 11) | (p[0] >> 21);
+ t.lo = p[0] << 11;
+ return *(long double *)&t;
+}
 
 unsigned int _func_00142C28(unsigned int a0, volatile unsigned int a1) { unsigned int bits = a1 & 0x7ff00000; if (bits == 0x7ff00000) goto nan; return bits; nan: return a1; }
 
@@ -514,7 +523,17 @@ void func_00143717(void) {
     func_001436BF();
 }
 
-int __stdcall func_0014371C(int *arg) { return 0; }
+int __stdcall func_0014371C(int **arg) {
+ int func_00145E12(...);
+ void func_00142A90(void);
+ extern int (__stdcall *D_0037BBB8)(int **);
+ int *rec = *arg;
+ if (rec[0] == 0xe06d7363 && rec[4] == 3 && rec[5] == 0x19930520)
+  func_00142A90();
+ if (D_0037BBB8 && func_00145E12(D_0037BBB8))
+  return D_0037BBB8(arg);
+ return 0;
+}
 
 undefined4 func_00143762(void)
 {
