@@ -37,6 +37,38 @@ void _func_00117460(unsigned int *p) {
 
 #pragma optimize("p", on)
 unsigned int _func_00117650(unsigned char *p) { unsigned int _func_00129C50(...); int _func_0011B4F0(...); void _func_00129C70(...); extern unsigned int _D_003268A8,_D_003268BC,_D_00326890,_D_00326898[4]; extern float _D_001D27B8; extern char _D_001DF26C,_D_001DF260,_D_001DF254; unsigned int obj=_func_00129C50(*(unsigned int*)(p+4)); unsigned int i=0; for(;i<4;i++){ int r=_func_0011B4F0(p+8+i*32,&_D_001DF26C); unsigned int x; if(r==0)x=_D_003268A8; else {r=_func_0011B4F0(p+8+i*32,&_D_001DF260); if(!r)x=_D_003268BC; else {r=_func_0011B4F0(p+8+i*32,&_D_001DF254); if(!r)x=_D_00326890; else {float *f=(float*)(p+0x88+i*8); if(f[-1]==_D_001D27B8 && f[0]==_D_001D27B8)continue; x=_D_00326898[i];}}} _func_00129C70(obj,i,x);} return obj;}
+
+void _func_00117710(int a, unsigned int *o) {
+  int _func_00116A90(...); int _func_001319B0(...); int _func_00131990(...); int _func_0011BF40(...);
+  extern char _D_001D54B8;
+  int i, k, p, v;
+  unsigned int n, off;
+  char buf[128];
+  n = *(unsigned int *)(a + 0xa8);
+  *o = n;
+  o[10] = _func_00116A90(n * 100, 1, 1);
+  _func_001319B0(buf, 0x80);
+  _func_00131990(&_D_001D54B8);
+  n = 0;
+  if (n < *o) {
+    off = 0;
+    do {
+      *(S21 *)(o[10] + 0x10 + off) = **(S21 **)(a + 0xb0);
+      p = off + 0x54;
+      k = 4;
+      do {
+        v = *(int *)(p + *(int *)(a + 0xb0));
+        if (v != 0) *(int *)(o[10] + p - 0x54) = _func_0011BF40(v, 0);
+        p += 4;
+        k--;
+      } while (k != 0);
+      n++;
+      off += 100;
+    } while (n < *o);
+  }
+  _func_00131990(buf);
+}
+
 #pragma optimize("", on)
 void func_001177F0(uint *param_1)
 {
