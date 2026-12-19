@@ -331,15 +331,20 @@ unsigned char func_000D2D70(void* p,int a,int b) {
 void func_000D2ED0(void* obj,void* out) {
  extern char _D_0031AF24[],_D_0031B0A4[],_D_0031AF14[];
  extern float _D_001D29FC,_D_001DABB0,_D_001D27B8,_D_001DABAC,_D_001DABA8;
- int _func_0009A8A0(...); void _func_0012FE20(...);
- char *p=_D_0031AF24; int i=0;
- while (*p != 0) { p += 0x18; ++i; if (p >= _D_0031B0A4) break; }
- _D_0031AF24[i*0x18]=1; *(char*)((char*)obj+4)=5; *(int*)((char*)obj+0x3c)=0;
- float v=(float)_func_0009A8A0()*_D_001D29FC-_D_001DABB0; *(float*)((char*)obj+0x38)=v;
- if (v >= _D_001D27B8) v += _D_001DABA8; else v += _D_001DABAC;
- *(float*)((char*)obj+0x38)=v;
- _func_0012FE20(out,0,0);
- for(int j=0;j<4;j++)((int*)out)[12+j]=((int*)(_D_0031AF14+i*0x18))[j];
+ float _func_0009A8A0(...); void _func_0012FE20(...);
+ char *p; int i; int idx=-1; float *f; int *s;
+ i=0; p=_D_0031AF24;
+ do { if (!*p) { idx=i; break; } p+=0x18; i++; } while ((int)p < (int)_D_0031B0A4);
+ _D_0031AF24[idx*0x18]=1; *(char*)((char*)obj+4)=5; *(int*)((char*)obj+0x3c)=0;
+ f=(float*)((char*)obj+0x38);
+ *f=_func_0009A8A0()*_D_001D29FC-_D_001DABB0;
+ *f += (*f < 0.0f) ? _D_001DABAC : _D_001DABA8;
+ ((void(*)(void*,int,int,float))_func_0012FE20)(out,0,0,*f);
+ s=(int*)(_D_0031AF14+i*0x18);
+ *(int*)((char*)out+0x30)=s[0];
+ *(int*)((char*)out+0x34)=s[1];
+ *(int*)((char*)out+0x38)=s[2];
+ *(int*)((char*)out+0x3c)=s[3];
 }
 
 #pragma optimize("y", on)
