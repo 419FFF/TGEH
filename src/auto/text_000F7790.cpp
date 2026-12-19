@@ -7,6 +7,15 @@ static inline void clear10_000F7FB0(int *p)
   for (int i = 0; i < 10; i++) p[i] = 0;
 }
 
+extern unsigned int _D_00324AF8, _D_00324968[];
+static inline unsigned int find_000F7E60(int p)
+{
+  unsigned int i;
+  for (i = 0; i < _D_00324AF8; i++)
+    if (*(int *)(_D_00324968[i] + 0xe0) == p) return i;
+  return i;
+}
+
 void _func_000F7790(void)
 {
     extern unsigned int D_003248E0;
@@ -176,24 +185,23 @@ void func_000F7DE0(int p)
  }
 }
 
-void func_000F7E60(int a, int p, int mode)
+void _func_000F7E60(int a, int p, int mode)
 {
- extern unsigned int D_00324AF8, D_00324968[];
- int func_000F7D70(...), func_0011CCD0(...);
- unsigned int i;
- for(i=0;i<D_00324AF8;i++) if (*(int *)(D_00324968[i]+0xe0)==p) break;
- if(i>=D_00324AF8) return;
- func_000F7D70(a,D_00324968[i],mode);
- if(mode==2) return;
- {
-  int *node=*(int **)(p+0x30);
-  while(node) {
+ extern unsigned int _D_00324AF8, _D_00324968[];
+ int _func_000F7D70(int, int, int), _func_0011CCD0(int);
+ unsigned int i = 0;
+ while (i < _D_00324AF8) {
+  if (*(int *)(_D_00324968[i]+0xe0)==p) break;
+  i++;
+ }
+ if(i<_D_00324AF8) {
+  int *node;
+  _func_000F7D70(a,_D_00324968[i],mode);
+  if(mode==2) return;
+  for (node=*(int **)(p+0x30); node; node=(int *)node[3]) {
    int obj=*node;
-   if ((*(unsigned char *)(obj+0x20)&0x10)==0) {
-    int id=func_0011CCD0(obj,mode+1);
-    func_000F7E60(a,id,mode+1);
-   }
-   node=(int *)node[3];
+   if (!(*(unsigned char *)(obj+0x20)&0x10))
+    _func_000F7E60(a,_func_0011CCD0(obj),mode+1);
   }
  }
 }
