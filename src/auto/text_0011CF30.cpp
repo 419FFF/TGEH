@@ -272,4 +272,31 @@ void func_0011DEF0(int param_1)
 }
 extern float D_001D27B8;
 extern float D_001D27B0;
-
+void func_0011D0E0(char *s)
+{
+  extern unsigned int D_003281E0;
+  extern char **D_003281D8;
+  void func_00116FB0(int);
+  int sum = 0;
+  char *p;
+  unsigned int i;
+  for (p = s; *p; p++)
+    sum += *p;
+  for (i = 0; i < D_003281E0; i++) {
+    char **tbl = D_003281D8;
+    if (tbl[i] && sum == *(int *)(tbl[i] + 0x20) && strcmp(tbl[i], s) == 0) {
+      func_00116FB0((int)D_003281D8[i]);
+      D_003281D8[i] = 0;
+      break;
+    }
+  }
+  if (D_003281E0 != 0) {
+    for (i = 0; i < D_003281E0; i++)
+      if (D_003281D8[i] != 0) break;
+    if (i == D_003281E0) {
+      func_00116FB0((int)D_003281D8);
+      D_003281D8 = 0;
+      D_003281E0 = 0;
+    }
+  }
+}
