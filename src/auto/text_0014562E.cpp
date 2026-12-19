@@ -42,7 +42,7 @@ undefined4 func_001456B2(int *param_1)
   return uVar2;
 }
 
-int _func_001456B2(...); int _func_001469D1(...); int _func_0014570F(int p) { int r=_func_001456B2(p); if(r)return -1; if((*(unsigned char *)(p+0xd)&0x40)!=0)return -_func_001469D1(*(int *)(p+0x10)); return 0; }
+int _func_001456B2(...); int _func_001469D1(...); int _func_0014570F(int p) { if(_func_001456B2(p)) return -1; if((*(unsigned char *)(p+0xd)&0x40)!=0) return _func_001469D1(*(int *)(p+0x10)) ? -1 : 0; return 0; }
 
 void func_00145809(void) {
     int func_001435DF(...);
@@ -392,9 +392,20 @@ void func_00146369(undefined4 *param_1, undefined4 *param_2)
   return;
 }
 
-void _func_001463C7(unsigned int *p) { unsigned int a=p[0]; unsigned int b=p[1]; unsigned int c=p[2]; unsigned int first=a+a; unsigned int carryA=a>>31; p[0]=first; unsigned int second=b+b|carryA; p[1]=second; unsigned int third=c+c; unsigned int carryB=b>>31; p[2]=third|carryB; }
+void func_001463C7(uint *param_1)
+{
+  uint uVar1;
+  uint uVar2;
+  
+  uVar1 = *param_1;
+  uVar2 = param_1[1];
+  *param_1 = uVar1 * 2;
+  param_1[1] = uVar2 * 2 | uVar1 >> 0x1f;
+  param_1[2] = param_1[2] << 1 | uVar2 >> 0x1f;
+  return;
+}
 
-void _func_001463F5(unsigned int *p) { unsigned int high=p[2]; unsigned int mid=p[1]; unsigned int low=p[0]; unsigned int outMid=(mid>>1)|(high<<31); p[1]=outMid; unsigned int outLow=(low>>1)|(mid<<31); p[0]=outLow; p[2]=high>>1; }
+void _func_001463F5(unsigned int *p) { unsigned int low=p[0]; unsigned int mid=p[1]; unsigned int high=p[2]; p[1]=(mid>>1)|(high<<31); p[0]=(low>>1)|(mid<<31); p[2]=high>>1; }
 
 void _func_00146422(char *param_1,int param_2,uint *param_3)
 {
