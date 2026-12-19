@@ -137,9 +137,9 @@ void func_00102E80(int param_1)
 
 void _func_00102EE0(void *p) {
 char __cdecl _func_00102810(void*);
-extern volatile float _D_001D2B60,_D_001D27B0,_D_001D27B8;
-if(_func_00102810(p)){float f=*(float*)((char*)p+0xa0)+_D_001D2B60;*(float*)((char*)p+0xa0)=f;if(_D_001D27B0<=f)*(int*)((char*)p+0xa0)=0x3f800000;}
-else{float f=*(float*)((char*)p+0xa0)-_D_001D2B60;*(float*)((char*)p+0xa0)=f;if(f<=_D_001D27B8)*(int*)((char*)p+0xa0)=0;}
+float *f=(float*)((char*)p+0xa0);
+if(_func_00102810(p)){*f+=25.0f;if(*f>1.0f)*f=1.0f;}
+else{*f-=25.0f;if(*f<0.0f)*f=0.0f;}
 }
 
 void func_00102F50(int p)
