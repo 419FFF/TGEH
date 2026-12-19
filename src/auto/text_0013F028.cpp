@@ -62,6 +62,21 @@ int func_0013F116(char *p, int n, int a, int b) {
     return result;
 }
 
+int func_0013F2E9(const unsigned char *dst, const unsigned char *src)
+{
+  extern int D_0037B9FC;
+  int func_00141740(const unsigned char *, const unsigned char *);
+  int func_0014169F(int);
+  int f, l;
+  if (D_0037B9FC == 0)
+    return func_00141740(dst, src);
+  do {
+    f = func_0014169F(*dst++);
+    l = func_0014169F(*src++);
+  } while (f && f == l);
+  return f - l;
+}
+
 int func_0013F32C(char *p,int n,int arg,int out) {
  extern int func_00141815(...); extern void func_0014063B(...);
  char *local=p; char *saved=p; int count=n+n; int tag=0x42;
@@ -257,8 +272,9 @@ int _func_0013FA6B(double x)
 #pragma optimize("", on)
 int _func_0013FA80(int a, unsigned long long b) { return 1; }
 
-void __fastcall func_0013FB1C(int a,int b) { extern int func_0013EEE4(...); extern int func_00143691(...); extern int func_001436BF(...); extern void func_0013FB59(void); extern void func_0013EF1F(void); extern int D_001E1AB8; extern int D_001E1AB4; int *p=(int*)func_0013EEE4(8,&D_001E1AB8); *p=D_001E1AB4; func_00143691(14); p=(int*)p[1]; if(p) func_001436BF(p); func_0013FB59(); func_0013EF1F(); }
-
+#pragma optimize("s", on)
+void __fastcall func_0013FB1C(int *a,int b) { extern int func_00143691(int); extern int func_001436BF(void*); extern int D_001E1AB4; extern int func_00143703(int); a[0]=(int)&D_001E1AB4; func_00143691(14); __try { if((void*)a[1]) func_001436BF((void*)a[1]); } __finally { func_00143703(14); } }
+#pragma optimize("", on)
 void func_0013FB59(void) {
     int func_001435DF(...);
     func_001435DF(14);
