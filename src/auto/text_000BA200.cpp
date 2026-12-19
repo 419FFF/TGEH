@@ -254,19 +254,18 @@ void func_000BAAF0(int p,unsigned char flag){extern float D_001D27B8,D_001D37AC;
 void func_000BAB70(int a, int b)
 {
  extern char D_00314374;
- extern double D_001D2B98;
- extern double D_003143B0,D_003143B4,D_003143B8;
- void func_0012E6D0(...); double func_0012EA60(...);
- double v[3];
+ extern float D_003143B0,D_003143B4,D_003143B8;
+ void func_0012E6D0(...); float func_0012EA60(...);
+ float v[4];
+ float x, y, z;
  func_0012E6D0(v, (char*)&D_00314374+a*0x1f0, (char*)&D_00314374+b*0x1f0);
  func_0012EA60(v);
- v[0]*=D_001D2B98; v[1]*=D_001D2B98; v[2]*=D_001D2B98;
- *(double*)((char*)&D_003143B0+a*0x1f0)+=v[0];
- *(double*)((char*)&D_003143B4+a*0x1f0)+=v[1];
- *(double*)((char*)&D_003143B8+a*0x1f0)+=v[2];
- *(double*)((char*)&D_003143B0+b*0x1f0)-=v[0];
- *(double*)((char*)&D_003143B4+b*0x1f0)-=v[1];
- *(double*)((char*)&D_003143B8+b*0x1f0)-=v[2];
+ x = v[0]*300.0f; *(float*)((char*)&D_003143B0+a*0x1f0)+=x;
+ y = v[1]*300.0f; *(float*)((char*)&D_003143B4+a*0x1f0)+=y;
+ z = v[2]*300.0f; *(float*)((char*)&D_003143B8+a*0x1f0)+=z;
+ *(float*)((char*)&D_003143B0+b*0x1f0)-=x;
+ *(float*)((char*)&D_003143B4+b*0x1f0)-=y;
+ *(float*)((char*)&D_003143B8+b*0x1f0)-=z;
 }
 
 #pragma optimize("y", on)
