@@ -131,6 +131,8 @@ unsigned char _func_000FCA30(int unused, int *msg)
     return 1;
 }
 
+unsigned char func_000FCBD0(unsigned int a, int *p){int func_001060A0(...);int func_00012D60(...);int *out=(int*)(*p+0x130);*out=func_001060A0(*(int*)(p[3]+0x40));func_00012D60(*p,0x22);return 1;}
+
 char _func_000FCC40(void)
 {
   char _func_000F8580(int);
