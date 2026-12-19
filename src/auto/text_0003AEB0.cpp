@@ -64,8 +64,23 @@ void _func_0003B990(int a, undefined4 *p)
   _func_0009D3E0(_func_0009C590(&D_001D45E0));
 }
 
-void _func_0003BBE0(int a, undefined4 *p) { int _func_00131990(...); int _func_000A1BB0(...); extern undefined4 D_001D2E34,D_001D2E38,D_001D4624; extern unsigned short D_001D4628; extern unsigned char D_001D462A; extern undefined D_001D461C,D_001D29C7; char s[0x80]; *(undefined4*)(s+8)=D_001D2E34;*(undefined4*)(s+12)=D_001D2E38; char *d=s+7; do { ++d; } while(*d); *(undefined4*)d=D_001D4624;*(unsigned short*)(d+4)=D_001D4628;d[6]=D_001D462A;_func_00131990(s+8);p[0xa6]=_func_000A1BB0(a,&D_001D461C);_func_00131990(&D_001D29C7);*p=0x35;}
-
+extern "C" char *strcpy(char *, const char *);
+extern "C" char *strcat(char *, const char *);
+#pragma intrinsic(strcpy, strcat)
+void _func_0003BBE0(int a, undefined4 *p)
+{
+  int _func_00131990(...);
+  int _func_000A1BB0(...);
+  extern char D_001D461C[];
+  extern char D_001D29C7[];
+  int buf[0x20];
+  strcpy((char *)buf, "models/");
+  strcat((char *)buf, "wakko/");
+  _func_00131990((char *)buf);
+  p[0xa6] = _func_000A1BB0(a, D_001D461C);
+  _func_00131990(D_001D29C7);
+  *p = 0x35;
+}
 void _func_0003BC70(int a, undefined4 *p) { char _func_000A21A0(...); int _func_0009C7A0(...); int _func_000A1D10(...); int _func_0009C590(...); int _func_0009D280(...); extern undefined D_001D462C,D_001D45E0; char c=_func_000A21A0(p[0xa6]); if(c) { int *q=(int*)_func_0009C7A0(a,&D_001D462C,0); _func_000A1D10(p[0xa6],1,q[0],q[1],0x41a00000,0); *p=0x36; _func_0009D280(_func_0009C590(&D_001D45E0)); } }
 
 void func_0003BCD0(undefined4 param_1, undefined4 *param_2)
