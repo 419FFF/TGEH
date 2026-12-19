@@ -74,20 +74,37 @@ void _func_00125D20(int *p, char *name, int arg) {
   p[20]++;
 }
 
-void func_00125D90(int p)
+void func_00125D90(int param_1)
 {
- int func_00116FB0(...); extern int D_0033153C;
- int iVar1; int *piVar2; int iVar3;
- iVar3=*(int*)(p+0x48);
- while(0<iVar3) { func_00125D90(**(int**)(p+0x4c)); iVar3=*(int*)(p+0x48); }
- func_00116FB0(*(int*)(p+0x4c));
- iVar3=0;
- if(0<*(int*)(p+0x50)) do { func_00116FB0(*(int*)(*(int*)(p+0x54)+iVar3*4)); iVar3++; } while(iVar3<*(int*)(p+0x50));
- func_00116FB0(*(int*)(p+0x54));
- iVar3=*(int*)(p+0x58); iVar1=0;
- if(0<*(int*)(iVar3+0x48)) { piVar2=*(int**)(iVar3+0x4c); do { iVar1++; if(*piVar2==p) { if(iVar1<*(int*)(iVar3+0x48)) do { *(int*)(*(int*)(iVar3+0x4c)+iVar1*4-4)=*(int*)(*(int*)(iVar3+0x4c)+iVar1*4); iVar1++; } while(iVar1<*(int*)(iVar3+0x48)); *(int*)(iVar3+0x48)=*(int*)(iVar3+0x48)-1; break; } piVar2++; } while(iVar1<*(int*)(iVar3+0x48)); }
- func_00116FB0(p);
- if(*(int*)(D_0033153C+0x48)==0) { func_00116FB0(*(int*)(D_0033153C+0x4c)); func_00116FB0(D_0033153C); D_0033153C=0; }
+  int func_00116FB0(...);
+  extern undefined4 D_0033153C;
+  int i;
+  int *a;
+
+  while (0 < *(int *)(param_1 + 0x48)) {
+    func_00125D90(**(undefined4 **)(param_1 + 0x4c));
+  }
+  func_00116FB0(*(undefined4 *)(param_1 + 0x4c));
+  for (i = 0; i < *(int *)(param_1 + 0x50); i++) {
+    func_00116FB0(*(undefined4 *)(*(int *)(param_1 + 0x54) + i * 4));
+  }
+  func_00116FB0(*(undefined4 *)(param_1 + 0x54));
+  a = *(int **)(param_1 + 0x58);
+  for (i = 0; i < a[0x12]; i++) {
+    if (((int *)a[0x13])[i] == param_1) {
+      for (i++; i < a[0x12]; i++) {
+        ((int *)a[0x13])[i - 1] = ((int *)a[0x13])[i];
+      }
+      a[0x12]--;
+      break;
+    }
+  }
+  func_00116FB0(param_1);
+  if (*(int *)(D_0033153C + 0x48) == 0) {
+    func_00116FB0(*(undefined4 *)(D_0033153C + 0x4c));
+    func_00116FB0(D_0033153C);
+    D_0033153C = 0;
+  }
 }
 
 extern "C" unsigned int strlen(const char *);
