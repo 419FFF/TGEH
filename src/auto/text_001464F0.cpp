@@ -190,8 +190,7 @@ void func_00146888(void) {
     func_001435DF(10);
 }
 
-extern void __stdcall RtlLeaveCriticalSection(void*);
-void _func_00146891(unsigned int n) { RtlLeaveCriticalSection((char*)_D_0037C300[n>>5]+(n&31)*40+12); }
+void _func_00146891(int n) { RtlLeaveCriticalSection((char*)_D_0037C300[n>>5]+(n&31)*40+12); }
 
 unsigned long long _func_001468B3(unsigned int n, unsigned int a, unsigned int* b, unsigned int c) { int _func_001467B0(...); int z=_func_001467B0(n); if(z==-1){ int* e=(int*)func_001460D6(); *e=9; } return ((unsigned long long)c<<32)|((unsigned int)b); }
 
