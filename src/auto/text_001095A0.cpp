@@ -145,8 +145,16 @@ unsigned int _func_00109B91(void) { unsigned int a=0,b=0; int _ExQueryNonVolatil
 
 int __stdcall func_00109BBE(int a,int b,int c,int d) { int __stdcall NtCreateEvent(...); int __stdcall f(int,int*,int*); int x=0,y=0,z=0; if(d) z=f(d,&x,&y); int r=NtCreateEvent(&d,z,b==0,c,0); return r<0?0:d; }
 
-int __stdcall func_00109C1F(int a) { extern int __declspec(dllimport) __stdcall NtSetEvent(int,int); int __stdcall func_0010AAD1(int); int r=NtSetEvent(a,0); if(r<0) { func_0010AAD1(r); return 0; } else { return 1; } }
-
+#pragma optimize("sy", on)
+int __stdcall func_00109C1F(void *h)
+{
+  int __stdcall func_0010AAD1(int);
+  long status = NtSetEvent(h, 0);
+  if (status >= 0)
+    return 1;
+  func_0010AAD1(status);
+  return 0;
+}
 #pragma optimize("", on)
 extern "C" __declspec(dllimport) int __stdcall NtClearEvent(int);
 #pragma optimize("y", on)
