@@ -1,5 +1,8 @@
 /* 8 functions from 0x0001BE60 to 0x0001CC08, found by Ghidra. */
 #include "common.h"
+struct Inner_1CB60 { unsigned short tag; char pad2[0x4c]; int res; char sub[4]; char pad58[0xf8]; unsigned int count; char *buf; };
+struct Mid_1CB60 { char pad0[0x14c]; char *buf; int kind; Inner_1CB60 *in; };
+struct Obj_1CB60 { char pad0[0x2c]; Mid_1CB60 *m; };
 #include "ghidra.h"
 
 void func_0001BE60(int p)
