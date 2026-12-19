@@ -338,10 +338,10 @@ int _func_00138BD0(int a1, int a2, int a3)
 
 int func_00138D60(int p){int __stdcall func_0010B7F8(int);int func_00116FB0(...);if(p){int x=*(int*)(p+0x1f4);if(x!=-1)func_0010B7F8(x);func_00116FB0(p);}return 0;}
 
-unsigned int func_00138D90(int p, unsigned int *out) {
+unsigned int func_00138D90(int p, float *out) {
+ struct V { float v[3]; };
  if (!p) return 1;
- unsigned int *src=(unsigned int *)(p+0x1f8);
- out[0]=src[0]; out[1]=src[1]; out[2]=src[2];
+ *(V *)out = *(V *)(p+0x1f8);
  return 0;
 }
 
