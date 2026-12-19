@@ -73,6 +73,17 @@ int func_0013F32C(char *p,int n,int arg,int out) {
 
 unsigned long long __stdcall func_0013F3A0(unsigned int a,int b,unsigned int c,int d) { unsigned long long x=((unsigned long long)(unsigned int)b<<32)|a; unsigned long long y=((unsigned long long)(unsigned int)d<<32)|c; return x/y; }
 
+int func_0013F44A(const unsigned short *src, const unsigned short *dst) {
+    int ret = 0;
+    while (!(ret = (int)(*src - *dst)) && *dst)
+        ++src, ++dst;
+    if (ret < 0)
+        ret = -1;
+    else if (ret > 0)
+        ret = 1;
+    return ret;
+}
+
 #pragma optimize("s", on)
 int func_0013F47C(const unsigned short *wcs)
 {
@@ -206,8 +217,7 @@ int func_0013FD29(int param_1) { extern int D_002E8EE0; int func_0014167E(int,in
 
 void func_0013FD57(char *s,int n) { int func_00143A55(...); struct {char *p; int n; int flag; char x[16];} l; char *p=s; l.flag=0x49; l.p=s; while(*p++){} l.n=(int)(p-s-1); func_00143A55(&l,n,&n+1); }
 
-void __fastcall func_0013FD91(char *self,int edx,unsigned int value,unsigned int base,int negative) {
- if(base==0)return;
+void __fastcall func_0013FD91(char *self, unsigned int value, unsigned int base, int negative) {
  if(negative){*self++='-';value=-value;}
  char *end=self;
  do { unsigned int rem=value%base; value/=base; if(rem>9) rem+=0x57; else rem+=0x30; *end++=(char)rem; } while(value>0);
@@ -216,7 +226,7 @@ void __fastcall func_0013FD91(char *self,int edx,unsigned int value,unsigned int
  do { char a=*self; char b=*end; *self=b; --end; *end=a; ++self; } while(self<end);
 }
 
-int _func_0013FDCF(int value,char *out,int base) { extern void __fastcall func_0013FD91(char*,int,unsigned int,int); int neg=0; if(base==10 && value<0) { neg=1; base=10; } func_0013FD91(out,neg,(unsigned int)value,base); return (int)out; }
+int _func_0013FDCF(int value,char *out,int base) { extern void __fastcall func_0013FD91(char*, ...); if(base==10 && value<0) func_0013FD91(out,10,1); else func_0013FD91(out,base,0); return (int)out; }
 
 #pragma optimize("s", on)
 int _func_0013FA6B(double x)
