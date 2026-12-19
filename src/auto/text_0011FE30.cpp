@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 
+struct Ent { unsigned key; Ent *next; int obj; int pad; char m[0x40]; int unk50; char pad2[12]; };
+
 void func_0011FE30(unsigned int value)
 {
     extern unsigned int D_00329238;
