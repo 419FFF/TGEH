@@ -41,10 +41,11 @@ void func_00057E80(int param_1)
 void func_00057EB0(int p) {
  extern int D_00307D04,D_00307D10; extern char D_001D51C4,D_001D51BC,D_001D2AF8;
  int func_00116800(...),func_00116A90(...),func_001060A0(...),func_0013E531(...),func_0004FA80(...),func_00048720(...),func_00110060(...),func_0009C7A0(...),func_00116820(...);
- int s;
+ int *f=(int*)(p+0x110);
  func_00116800(D_00307D04);
- s=func_00116A90(0x2b0,1,1);
- *(int*)(p+0x110)=s;
+ int s=func_00116A90(0x2b0,1,1);
+ *f=s;
+ p=(int)(f-0x44);
  int b=func_001060A0(&D_001D51C4);
  func_0013E531(&D_001D51BC,0x2b0);
  func_0004FA80(p,s);
