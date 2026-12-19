@@ -309,7 +309,7 @@ void func_00090F20(void)
 
 void func_00091050(void) { extern int D_00304158,D_003041BC; int func_001160B0(...),func_00110760(...); int *p=&D_00304158; do {func_001160B0(p[1]);func_00110760(p[0]);p+=5;}while((int)p<(int)&D_003041BC); }
 
-void func_00091080(void) { extern int D_003041E0,D_003041E4; extern int D_003041BC; extern float D_001D4210,D_001D27AC,D_001D2B64,D_001D27D4; int func_00131230(...),func_001313C0(...),__ftol2(...); if(D_003041E0){for(int i=0;i<8;i++){float x=(float)*(int*)((char*)&D_003041BC+i*4)*D_001D4210*D_001D27AC;float y=(float)func_00131230(x)*D_001D2B64;func_001313C0(y);D_003041E4=(D_003041E4&~(0xff<<(i*8)))|(__ftol2()<<(i*8));int *p=(int*)&D_003041BC;p[i]++;if(p[i]>0x28)p[i]=0;}}D_003041E0=0;}
+void func_00091080(void) { extern int D_003041E0; extern unsigned char D_003041E4[]; extern int D_003041BC[]; extern float D_001D4210,D_001D27AC,D_001D2B64,D_001D27D4; float func_00131230(int); int func_001313C0(float); int i; if(D_003041E0){for(i=0;i<8;i++){float a=(float)D_003041BC[i]*D_001D27AC*D_001D4210;D_003041E4[i]=(unsigned char)((float)func_001313C0(func_00131230(*(int*)&a)*D_001D2B64)+D_001D27D4);if(++D_003041BC[i]>0x28)D_003041BC[i]=0;}}D_003041E0=0;}
 
 void func_00091110(int param_1, undefined4 param_2, float param_3)
 {
