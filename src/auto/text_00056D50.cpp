@@ -141,7 +141,8 @@ void func_00057190(int p) {
  int **s=(int **)(p+0x110);
  int *o=(int *)func_00116A90(0x254,1,1); *s=o; *o=6;
  p=(int)(s-0x44);
- func_0004FA80(p,o); int q=*(int *)(p+0x134); o[0x19]=q; o[0x18]=*(int *)(p+0x130);
+ func_0004FA80(p,o); o[0x19]=*(int *)(p+0x134); o[0x18]=*(int *)(p+0x130);
+ int q=o[0x19];
  o[0x20]=(unsigned int)(*(float *)(p+0x138) / *(float *)(q+0x74))*2;
  o[0x1a]=func_00048720(D_00307D10,o[0x20],q,p); func_00056D50(p,o);
 }
