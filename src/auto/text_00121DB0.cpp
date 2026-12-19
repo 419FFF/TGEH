@@ -7,9 +7,24 @@ extern "C" char *strcpy(char *, const char *);
 
 struct V3_ { float x; int y, z; };
 
-unsigned short func_00121DB0(short*out,float bias,float scale,int *v){extern float D_001E7D70,D_001E7D74,D_001E7D78,D_001DF668,D_001DF664;extern int func_001313C0(...);float x=*(float*)((char*)v+0x30),y=*(float*)((char*)v+0x34),z=*(float*)((char*)v+0x38);unsigned i=0;do{long double q=(long double)x**(float*)((char*)&D_001E7D78+i)+(long double)y**(float*)((char*)&D_001E7D74+i)+(long double)z**(float*)((char*)&D_001E7D70+i);q=(q-bias)*scale;if(q>D_001DF668)return 0;if(q<D_001DF664)q=-32767.0;out[i/12]=(short)func_001313C0((float)q);i+=12;}while(i<0x138);return 1;}
+unsigned char func_00121DB0(short*out,float bias,int *v,float scale){extern float D_001E7D70,D_001E7D74,D_001E7D78,D_001DF668,D_001DF664;int func_001313C0(float);float x=*(float*)((char*)v+0x30),y=*(float*)((char*)v+0x34),z=*(float*)((char*)v+0x38);for(unsigned i=0;i<0x138;i+=12){float q=(z*(*(float*)((char*)&D_001E7D78+i))+y*(*(float*)((char*)&D_001E7D74+i))+x*(*(float*)((char*)&D_001E7D70+i))-bias)*scale;if(q>D_001DF668)return 0;if(q<D_001DF664)q=-32767.0f;*out++=(short)func_001313C0(q);}return 1;}
 
-unsigned short func_00121E60(short*out,float*a,float*b,float scale){extern float D_001E7D70,D_001E7D74,D_001E7D78,D_001DF668,D_001DF664;extern int func_001313C0(...);for(unsigned i=0;i<0x138;i+=12){long double x=(long double)*(float*)((char*)&D_001E7D70+i)*a[0]+(long double)*(float*)((char*)&D_001E7D74+i)*a[1]+(long double)*(float*)((char*)&D_001E7D78+i)*a[2];long double y=(long double)*(float*)((char*)&D_001E7D70+i)*b[0]+(long double)*(float*)((char*)&D_001E7D74+i)*b[1]+(long double)*(float*)((char*)&D_001E7D78+i)*b[2];if(x<y)y=x;y*=scale;if(y>D_001DF668)return 0;if(y<D_001DF664)y=-32767.0;out[i/12]=(short)func_001313C0((float)y);}return 1;}
+unsigned char func_00121E60(short*out,float*a,float*b,float scale){extern float D_001E7D70[],D_001E7D74[],D_001E7D78[],D_001DF668,D_001DF664;extern short func_001313C0(float);
+ for(unsigned i=0;i<0x138;i+=12){
+  float vx=*(float*)((char*)D_001E7D70+i);
+  float vy=*(float*)((char*)D_001E7D74+i);
+  float vz=*(float*)((char*)D_001E7D78+i);
+  float x=vx*a[0]+vy*a[1]+vz*a[2];
+  float y=vx*b[0];
+  y=vy*b[1]+(y+vz*b[2]);
+  float v;
+  if(x<y) v=x; else v=y;
+  v*=scale;
+  if(v>D_001DF668) return 0;
+  if(v<D_001DF664) v=-32767.0f;
+  *out++=func_001313C0(v);
+ }
+ return 1;}
 
 void func_00121F20(short *p,int list){extern int D_0032B710[],D_0032F750;unsigned int n,count,j,k;D_0032B710[0]=list;n=0;count=1;for(j=0;j<count;j++){short *d=(short*)D_0032B710[j];for(k=0;k<0x1a;k+=2){if(p[k]>d[k])break;if(p[k+1]>d[k+1]){k++;break;}}if(k==0x1a){if(*(char*)((char*)d+0x34))D_0032B710[n++]=(int)d;else{D_0032B710[count++]=*(int*)((char*)d+0x38);D_0032B710[count++]=*(int*)((char*)d+0x38)+0x40;}}}D_0032F750=n;}
 
