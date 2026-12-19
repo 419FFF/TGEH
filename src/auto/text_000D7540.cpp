@@ -213,7 +213,7 @@ void func_000D7E40(void)
     }
 }
 #pragma optimize("", on)
-unsigned char func_000D7FE0(int *p,int *q){int *x=&D_001E54E8;if(q[1]!=20){while(*x!=-1){if(*x++==q[1])goto done;}if(*p==0)return 1;}done:return 0;}
+unsigned char func_000D7FE0(int *p){int *x;if(p[1]!=20){x=&D_001E54E8;while(*x!=-1){if(*x++==p[1])goto done;}if(*p==0)return 1;}done:return 0;}
 
 extern char D_001DB228, D_001DB20C, D_001DB1E8;
 extern int D_00307DF8, D_002EECA0, D_00308158, D_003251A4;
