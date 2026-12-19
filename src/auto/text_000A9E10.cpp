@@ -213,15 +213,12 @@ void func_000AA470(void)
 
 void _func_000AA640(unsigned int *out1,unsigned int *out2){
  int func_001313C0(float); int func_00131460(float);
- extern float D_00313088,D_001D6138,D_001D5444,D_001D7FAC,D_001D3F8C; extern unsigned char D_003130F8;
- float firstArg=D_00313088*D_001D6138;
- int first=func_001313C0(firstArg);
- float rem=D_00313088-(float)first*D_001D5444;
- float secondArg=D_00313088*D_001D7FAC;
- int second=func_001313C0(secondArg);
- float finalValue=D_00313088*D_001D6138-(float)second*D_001D3F8C;
- *out1=func_00131460(finalValue);
- *out2=func_001313C0(rem);
+ extern float D_00313088; extern unsigned char D_003130F8;
+ float r=D_00313088-(float)func_001313C0(D_00313088*0.016666668f)*60.0f;
+ float n=(float)func_001313C0(D_00313088*0.0013888889f);
+ float c=D_00313088*0.016666668f-n*12.0f;
+ *out1=func_00131460(r);
+ *out2=func_001313C0(c);
  D_003130F8=0;
 }
 void _func_000AA6E0(int value)
