@@ -22,7 +22,7 @@ void func_00143876(void) {
 
 void func_0014387F(int a, unsigned char b) { extern int _D_0037BBC4,_D_0037C404; extern unsigned char _D_0037BBC0; extern unsigned int _D_0037C400; extern void _func_0013EEE4(...),_func_00143691(...),_func_00143935(void),_func_0013EF1F(void); _func_0013EEE4(16);_func_00143691(8);_D_0037BBC4=1;_D_0037BBC0=b;if(!a){while(_D_0037C400>_D_0037C404){unsigned int p=_D_0037C400-4;_D_0037C400=p;unsigned int f=*(unsigned int *)p;if(f)((void(*)(void))f)();}}_func_00143935();_func_0013EF1F();}
 
-void func_00143933(void) { }
+void func_00143933(void) { return; }
 
 #pragma optimize("y", off)
 void __fastcall _func_00143935(const int *frame, int zero) {
@@ -41,7 +41,7 @@ void func_0014399F(void) {
     func_001435DF(4);
 }
 
-int _func_001439A8(unsigned int n){extern int _D_0037C090;extern int _func_0010C459(...);extern int __stdcall _func_0010DA9F(int,int,int);if(!n)n=1;if(_D_0037C090!=1)n=(n+15)&0xfffffff0;int x=_func_0010C459(0,n);return _func_0010DA9F(x,0,0);}
+int _func_001439A8(unsigned int n){extern int _D_0037C090;extern int __stdcall _func_0010C459(void);extern int __stdcall _func_0010DA9F(int,int,int);if(!n)n=1;if(_D_0037C090!=1)n=(n+15)&0xfffffff0;return _func_0010DA9F(_func_0010C459(),0,n);}
 
 int _func_001439CF(unsigned int n,int b){extern int _func_001439A8(...),_func_001461CF(...);if(n>0xffffffe0)return 0;int r=_func_001439A8(n);if(r)return r;if(b)return 0;r=_func_001461CF(n);return r?0:0;}
 
