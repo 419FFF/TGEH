@@ -162,7 +162,41 @@ void func_000A1F80(int param_1, int param_2)
   }
 }
 
-void func_000A1FC0(int p){int func_00116480(...);int __ftol2(...);int func_001163C0(...);int func_00115E40(...);extern float _D_001D27B8;unsigned int i;int *a;unsigned short x;if(p==*(int*)(*(int*)(p+0x18)+0x20)){i=0;if(*(unsigned short*)(p+0xc)){a=*(int**)(p+0x10);do{if(*a){func_00116480(*a);break;}i++;a+=2;}while(i<*(unsigned short*)(p+0xc));}x=__ftol2();*(unsigned short*)(*(int*)(p+0x18)+0x28)=x;i=0;if(*(unsigned short*)(p+0xc)){a=*(int**)(p+0x10);do{if(*a){x=func_001163C0(*a);goto done;}i++;a+=2;}while(i<*(unsigned short*)(p+0xc));}x=0;done:*(unsigned short*)(*(int*)(p+0x18)+0x2a)=x;}i=0;while(i<*(unsigned short*)(p+0xc)){a=*(int**)(p+0x10);if(a[i*2])func_00115E40(a[i*2]);a[i*2]=0;i++;}}
+void func_000A1FC0(int p)
+{
+  float func_00116480(int);
+  int func_001163C0(...);
+  int func_00115E40(...);
+  unsigned int i;
+  unsigned int n;
+  int *a;
+  float f;
+  unsigned short s;
+  int *r;
+  if (p == *(int *)(*(int *)(p + 0x18) + 0x20)) {
+    n = *(unsigned short *)(p + 0xc);
+    for (i = 0; i < n; i++) {
+      a = *(int **)(p + 0x10) + i * 2;
+      if (*a) { f = func_00116480(*a); goto got1; }
+    }
+    f = 0.0f;
+got1:
+    *(unsigned short *)(*(int *)(p + 0x18) + 0x28) = (unsigned int)f;
+    n = *(unsigned short *)(p + 0xc);
+    for (i = 0; i < n; i++) {
+      a = *(int **)(p + 0x10) + i * 2;
+      if (*a) { s = func_001163C0(*a); goto got2; }
+    }
+    s = 0;
+got2:
+    *(unsigned short *)(*(int *)(p + 0x18) + 0x2a) = s;
+  }
+  for (i = 0; i < *(unsigned short *)(p + 0xc); i++) {
+    r = (int *)(*(int *)(p + 0x10) + i * 8);
+    func_00115E40(*r);
+    *r = 0;
+  }
+}
 
 void func_000A2070(int param_1, char param_2)
 {
@@ -201,7 +235,7 @@ void func_000A2070(int param_1, char param_2)
   func_00131990(&_D_001D29C7);
 }
 
-unsigned char _func_000A21A0(int p){int _func_00124F50(int);unsigned int i=0;unsigned char seen=0;unsigned short n=*(unsigned short*)(p+0xc);if(n==0)return 0;do{int *a=*(int**)(p+0x10)+i*2;int x=*a;if(x){int t=*(int*)(a[1]+0x14)-1;seen=1;switch(t){case 0:if(!_func_00124F50(x))return 0;break;case 1:if(!_func_00124F50(x))return 0;break;case 2:if(!_func_00124F50(x))return 0;break;case 4:if(!_func_00124F50(x))return 0;break;}}++i;}while(i<n);return seen;}
+bool _func_000A21A0(int p){bool _func_00124F50(int);unsigned int i;bool seen=false;for(i=0;i<*(unsigned short*)(p+0xc);i++){int *a=*(int**)(p+0x10)+i*2;int x=*a;if(x){bool ok;seen=true;switch(*(int*)(a[1]+0x14)){case 1:ok=_func_00124F50(x);break;case 2:ok=_func_00124F50(x);break;case 3:ok=_func_00124F50(x);break;case 5:ok=_func_00124F50(x);break;default:continue;}if(!ok)return false;}}return seen;}
 
 int func_000A2230(undefined4 *param_1, undefined4 param_2)
 {
