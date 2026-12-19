@@ -166,47 +166,34 @@ void func_000E3FF0(int param_1, int param_2)
   D_003234BC = 0;
 }
 
+#pragma optimize("y", on)
 void func_000E4340(int param_1)
 {
   int func_00110060(...);
-  extern undefined4 D_001DBF48;
   int func_0012F120(...);
   int func_0012FE20(...);
   int func_00011CB0(...);
-  extern undefined4 D_003234BC;
-  extern undefined D_00322838;
-  extern undefined D_0032283C;
-  extern undefined D_00322840;
+  extern int D_003234BC;
+  extern float D_00322838[];
   int func_001105E0(...);
   int func_00110000(...);
-  int iVar1;
-  undefined1 local_d0 [48];
-  float local_a0;
-  float local_9c;
-  float local_98;
-  undefined1 local_90 [48];
-  float local_60;
-  float local_5c;
-  float local_58;
-  undefined1 local_50 [76];
-  
-  func_00110060(*(undefined4 *)(*(int *)(param_1 + 0xba8) + 0x2c),local_90);
-  *(float *)(param_1 + 0xed0) = *(float *)(param_1 + 0xed0) + D_001DBF48;
-  func_0012F120(local_50);
-  func_0012FE20(local_50,0,*(undefined4 *)(param_1 + 0xed0),0);
-  func_00011CB0(local_d0,local_50);
-  iVar1 = D_003234BC * 0x10;
-  local_a0 = local_60 + *(float *)(((undefined *)&D_00322838) + iVar1);
-  local_9c = local_5c + *(float *)(((undefined *)&D_0032283C) + iVar1);
-  local_98 = local_58 + *(float *)(((undefined *)&D_00322840) + iVar1);
-  func_001105E0(*(undefined4 *)(*(int *)(param_1 + 0xbc0) + 0x2c),local_d0,0);
-  if (D_003234BC < 2) {
-    func_00110000(*(undefined4 *)(*(int *)(param_1 + 0xbc0) + 0x2c));
+  struct L { float d0[16]; float a90[16]; float b50[16]; };
+  __declspec(align(16)) L l;
+  func_00110060(*(int *)(*(int *)(param_1 + 0xba8) + 0x2c),l.a90);
+  *(float *)(param_1 + 0xed0) = *(float *)(param_1 + 0xed0) + 0.25f;
+  func_0012F120(l.b50);
+  func_0012FE20(l.b50,0,*(int *)(param_1 + 0xed0),0);
+  func_00011CB0(l.d0,l.b50);
+  l.d0[12] = l.a90[12] + D_00322838[D_003234BC*4];
+  l.d0[13] = l.a90[13] + D_00322838[D_003234BC*4+1];
+  l.d0[14] = l.a90[14] + D_00322838[D_003234BC*4+2];
+  func_001105E0(*(int *)(*(int *)(param_1 + 0xbc0) + 0x2c),l.d0,0);
+  if (D_003234BC <= 1) {
+    func_00110000(*(int *)(*(int *)(param_1 + 0xbc0) + 0x2c));
   }
   D_003234BC = D_003234BC + 1;
-  return;
 }
-
+#pragma optimize("y", off)
 void func_000E4430(int param_1)
 {
   int func_00110060(...);
