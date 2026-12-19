@@ -100,13 +100,22 @@ int func_0013F2E9(const unsigned char *dst, const unsigned char *src)
   return f - l;
 }
 
-int func_0013F32C(char *p,int n,int arg,int out) {
- extern int func_00141815(...); extern void func_0014063B(...);
- char *local=p; char *saved=p; int count=n+n; int tag=0x42;
- int result=func_00141815(&local,arg,&out);
- if (--count<0) func_0014063B(0,&local); else *local++=0;
- if (--count<0) func_0014063B(0,&local); else *local=0;
- return result;
+int func_0013F32C(char *param_1, int param_2, int param_3, int param_4)
+{
+  extern int func_00141815(void *, int, void *);
+  extern int func_0014063B(int, void *);
+  struct Local { char *p; int limit; char *base; int magic; int rest[4]; } local;
+  int result;
+  local.base = param_1;
+  local.p = param_1;
+  local.limit = param_2 + param_2;
+  local.magic = 0x42;
+  result = func_00141815(&local, param_3, &param_4);
+  if (--local.limit >= 0) { *local.p = 0; local.p++; }
+  else func_0014063B(0, &local);
+  if (--local.limit >= 0) *local.p = 0;
+  else func_0014063B(0, &local);
+  return result;
 }
 
 unsigned long long __stdcall func_0013F3A0(unsigned int a,int b,unsigned int c,int d) { unsigned long long x=((unsigned long long)(unsigned int)b<<32)|a; unsigned long long y=((unsigned long long)(unsigned int)d<<32)|c; return x/y; }
