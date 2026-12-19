@@ -113,12 +113,9 @@ void func_000E3430(void)
     extern float D_001D288C, D_001E461C, D_001D27B8;
     extern int D_0032249C[];
     int i;
-    for (i = 0; i < D_00322498; ++i) {
-        float v = D_003224A0[i * 2];
-        if (v > D_001D288C) {
-            v -= D_001E461C;
-            D_003224A0[i * 2] = v;
-            if (v < D_001D27B8) {
+    for (i = 0; i != D_00322498; ++i) {
+        if (D_003224A0[i * 2] > D_001D288C) {
+            if ((D_003224A0[i * 2] -= D_001E461C) < D_001D27B8) {
                 D_003224A0[i * 2] = -1.0f;
                 *(unsigned char *)(D_0032249C[i * 2] + 0x14) = 1;
             }
