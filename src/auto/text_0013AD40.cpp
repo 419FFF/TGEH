@@ -159,8 +159,8 @@ void func_0013B280(undefined4 *param_1, char param_2)
 
 int _func_0013B2B0(int *param_1,float param_2) {
  int __stdcall func_00109CF3(int,int);int func_001313C0(float);
- if((double)param_2<(double)0.0f){func_00109CF3(*param_1,-1);return 0;}
- return func_00109CF3(*param_1,func_001313C0((float)((double)param_2*(double)1000.0f)))==0x102;
+ if((double)param_2<0.0){func_00109CF3(*param_1,-1);return 0;}
+ return func_00109CF3(*param_1,func_001313C0((float)((double)param_2*1000.0)))==0x102;
 }
 
 void func_0013B300(undefined4 *param_1)
@@ -177,23 +177,14 @@ extern "C" void *__imp__RtlLeaveCriticalSection;
 int _func_0013B320(float d){void *_func_00116A90(...);int __stdcall _func_00147220(long long*);int __stdcall _func_00147231(long long*);int *p=(int*)_func_00116A90(0x28,1,1);long long a;long long b;_func_00147220(&a);_func_00147231(&b);p[6]=0;p[7]=0;*(long long*)(p+4)=a;*(long long*)(p+2)=(long long)(b/d);return (int)p;}
 
 void _func_0013B380(int *p) {
- int __stdcall _func_00147220(int*);void __stdcall _func_0013F4D0(int,int,int,int);
- int a[2];
+ int __stdcall _func_00147220(__int64*);void __stdcall _func_0013F4D0(__int64,int,int);
+ __int64 now;
  if(!*((char*)p+0x20)){
-  _func_00147220(a);
-  unsigned int oldlo=*(unsigned int*)((char*)p+0x18);
-  unsigned int oldhi=*(unsigned int*)((char*)p+0x1c);
-  unsigned int newlo=(unsigned int)a[0],newhi=(unsigned int)a[1];
-  unsigned int elapsedlo=newlo-*(unsigned int*)((char*)p+0x10);
-  unsigned int borrow=(newlo<*(unsigned int*)((char*)p+0x10));
-  unsigned int elapsedhi=newhi-*(unsigned int*)((char*)p+0x14)-borrow;
-  unsigned int sum=oldlo+elapsedlo;
-  unsigned int carry=(sum<oldlo);
-  *(unsigned int*)((char*)p+0x18)=sum;
-  *(unsigned int*)((char*)p+0x1c)=oldhi+elapsedhi+carry;
-  *(unsigned int*)((char*)p+0x10)=newlo;*(unsigned int*)((char*)p+0x14)=newhi;
+  _func_00147220(&now);
+  *(__int64*)(p+6) += now - *(__int64*)(p+4);
+  *(__int64*)(p+4) = now;
  }
- _func_0013F4D0(p[3],p[2],p[7],p[6]);
+ _func_0013F4D0(*(__int64*)(p+6),p[2],p[3]);
 }
 
 void _func_0013B3F0(int *self, int param_2)
