@@ -2,6 +2,26 @@
 #include "common.h"
 #include "ghidra.h"
 
+void func_000A2620(float *p)
+{
+    float func_00095C80(float);
+    void func_0012F120(float *);
+    void func_0012FE20(float *, float, float, float);
+    void func_0012F250(float *, float *, float *);
+    __declspec(align(16)) float m1[16];
+    __declspec(align(16)) float m2[16];
+    float s;
+    s = func_00095C80(p[24] * 6.2831855f);
+    func_0012F120(m1);
+    m1[0] = s * 0.05f + 0.95f;
+    m1[5] = p[8];
+    m1[10] = p[8];
+    func_0012F120(m2);
+    s = s * 0.25f;
+    func_0012FE20(m2, s, s, s);
+    func_0012F250(p + 8, m2, m1);
+}
+
 void func_000A2770(void) {
     int func_000688D0(...);
     func_000688D0();
