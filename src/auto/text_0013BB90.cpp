@@ -3,6 +3,11 @@
 extern "C" void (__stdcall * __imp__RtlEnterCriticalSection)(void*);
 extern "C" void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
 #include "ghidra.h"
+
+#pragma pack(push, 2)
+struct PadState { int a, b, c, d, e; short f; };
+#pragma pack(pop)
+struct PadDev { int pad[0x1e]; int handle; int pad2[3]; };
 #include <string.h>
 struct Matrix16 { float m[16]; };
 extern float _D_00334E50[4][16];
