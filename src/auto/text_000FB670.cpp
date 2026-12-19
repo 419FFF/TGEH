@@ -108,7 +108,7 @@ unsigned char func_000FB980(unsigned int param_1, int *p)
 
 unsigned char func_000FB9C0(unsigned int a,int *p){int o=*p;if(*(unsigned char*)(o+0x11)&0x20){int *q=(int*)p[3];*(int*)(*(int*)(o+0x60)+0x30)=*q;}return 1;}
 
-unsigned char func_000FB9E0(unsigned int a,int p){extern float D_001D6008;int func_00123170(...);func_00123170(**(float**)(p+0x14)*D_001D6008,**(float**)(p+0xc)*D_001D6008,**(float**)(p+4)*D_001D6008);return 1;}
+unsigned char func_000FB9E0(unsigned int a,int p){extern float D_001D6008;int func_00123170(float,float,float);func_00123170((float)((double)**(float**)(p+4)*D_001D6008),(float)((double)**(float**)(p+0xc)*D_001D6008),(float)((double)**(float**)(p+0x14)*D_001D6008));return 1;}
 
 unsigned char func_000FBA20(unsigned int a,int *p){int __ftol2(float);int func_000ACFB0(...);int n=__ftol2(*(float*)((char*)p+4));switch(n){case 0:func_000ACFB0(3,1);break;case 1:func_000ACFB0(4,1);break;case 2:func_000ACFB0(5,1);break;case 3:func_000ACFB0(6,1);break;case 4:func_000ACFB0(7,1);break;case 5:func_000ACFB0(8,1);}return 1;}
 
