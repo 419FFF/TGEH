@@ -143,7 +143,7 @@ uint func_00148710(undefined4 param_1, undefined4 param_2)
   return 0;
 }
 
-void* _func_00148740(unsigned int* p, void* q) { _func_0013AF50(p[0x20b]); int* d=(int*)_func_00148590(p,q); if(d){ int* r=(int*)_func_00116A90(20,1,1); r[0]=(int)d;r[1]=(int)p;r[3]=0; int n=d[3]; if(n<0){ n&=0x7fffffff; if(n<=0x20000)r[2]=(int)_func_00116A90(n,1,1);else r[2]=(int)_func_00116A90(0x20000,1,1);} _func_00131EB0(p[0],d[2],0);r[4]=d[2];_func_0013AF70(p[0x20b]);return r;} _func_00148590(p,q);_func_0013AF70(p[0x20b]);return 0;}
+void* _func_00148740(unsigned int* p, void* q) { _func_0013AF50(p[0x20b]); int* d=(int*)_func_00148590(p,q); if(d){ int* r=(int*)_func_00116A90(20,1,1); r[0]=(int)d;r[1]=(int)p;r[3]=0; int n=d[3]; if(n&0x80000000){ n&=0x7fffffff; if(n<=0x20000)r[2]=(int)_func_00116A90(n,1,1);else r[2]=(int)_func_00116A90(0x20000,1,1);} _func_00131EB0(p[0],d[2],0);r[4]=d[2];_func_0013AF70(p[0x20b]);return r;} _func_00148590(p,q);_func_0013AF70(p[0x20b]);return 0;}
 
 void func_001489A0(int *obj, int amount, int mode)
 {
@@ -220,18 +220,7 @@ unsigned long long _func_00148B30(unsigned int a,unsigned int b,unsigned char c)
 
 unsigned long long __stdcall func_00148B50(unsigned int a,unsigned int b,unsigned int c,unsigned int d)
 {
- if(!d){unsigned int t=b%c; t=t; return a%c;}
- {
- unsigned int x=d,y=c,h=b,l=a;
- while(x){unsigned int bit=x&1;x>>=1;y=(y>>1)|(bit<<31);bit=h&1;h>>=1;l=(l>>1)|(bit<<31);}
- unsigned int q=((h%y)<<31)/y; q=(unsigned)(((unsigned long long)h<<32|l)/y);
- unsigned long long p=(unsigned long long)q*d; unsigned int pl=(unsigned)p,ph=(unsigned)(p>>32);
- unsigned long long t=(unsigned long long)q*c; unsigned int tl=(unsigned)t,th=(unsigned)(t>>32);
- unsigned old=th;th+=pl;
- if(th<old||th>b||(th==b&&tl>l)){unsigned borrow=tl<c;tl-=c;th-=d+borrow;}
- tl-=l;th-=h+(tl>l);
- return ((unsigned long long)(0-th)<<32)|(0-tl);
- }
+ return (((unsigned long long)b<<32)|a)%(((unsigned long long)d<<32)|c);
 }
 
 #pragma optimize("s", on)
