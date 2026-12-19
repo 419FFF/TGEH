@@ -41,7 +41,7 @@ void _func_00102870(int p)
     *(int*)(p + 0xe4) = v[0]; *(int*)(p + 0xe8) = v[1]; *(int*)(p + 0xec) = v[2];
 }
 
-void _func_00102A20(int p) { int func_00110060(...); int func_001105E0(...); __declspec(align(16)) unsigned char b[0x5c]; int obj=*(int*)(p+0xb8); if(obj){func_00110060(obj,b+0x10); *(int*)(b+0x48)=*(int*)(p+0xe4); *(int*)(b+0x50)=*(int*)(p+0xe8); *(int*)(b+0x5c)=*(int*)(p+0xec); func_001105E0(obj,b+0x1c,0);} }
+void _func_00102A20(int p) { int func_00110060(int,void*); int func_001105E0(int,void*,int); __declspec(align(16)) int a[16]; if(*(int*)(p+0xb8)){func_00110060(*(int*)(p+0xb8),a); a[12]=*(int*)(p+0xe4); a[13]=*(int*)(p+0xe8); a[14]=*(int*)(p+0xec); func_001105E0(*(int*)(p+0xb8),a,0);} }
 
 void _func_00102A80(int p)
 {
