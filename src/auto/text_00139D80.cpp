@@ -383,7 +383,14 @@ void _func_0013ABA0(Snd3D *s, SndVec *v)
   s->dirty |= 1;
 }
 
-void _func_0013ABC0(int p,undefined4 *q){int *d=(int*)p;d[18]=q[0];d[19]=q[1];d[20]=q[2];d[4]=d[4]|4;}
+void _func_0013ABC0(Snd3D *s, SndVec *v)
+{
+  SndVec *d = &s->orientation;
+  d->x = v->x;
+  d->y = v->y;
+  d->z = v->z;
+  s->dirty |= 4;
+}
 
 #pragma optimize("s", on)
 void _func_0013ABE0(int *p, float x, int y)
