@@ -173,7 +173,7 @@ void func_0004EF90(int param_1)
   func_00047510(r[0], r[2]);
 }
 
-void _func_0004F060(int p,int q){int a[4],b[2],c[2];_func_001100A0(*(int*)(p+0x2c),a);a[0]=*(int*)(p+0xe8);a[1]=*(int*)(p+0xec);a[2]=*(int*)(p+0xf0);_func_0012F7A0(a,q);_func_0012E6D0(b,q,a);b[1]=0;(void)_func_0012EA60(b);_func_00047510(b[0],b[1]);(void)c;}
+void _func_0004F060(int p,int q){ int t; int m[3]; int v[4]; _func_001100A0(*(int*)(p+0x2c),&t); v[0]=*(int*)(p+0xe8);v[1]=*(int*)(p+0xec);v[2]=*(int*)(p+0xf0); _func_0012F7A0(v,t); _func_0012E6D0(m,q,v); m[1]=0; ((float(*)(int*))_func_0012EA60)(m); _func_00047510(m[0],m[2]); }
 
 unsigned char func_0004F1D0(int p) { extern unsigned char D_00311512,D_002EEB9C,D_002EEB9D; extern int D_002EEB8C[3],D_002EEB98; int i; unsigned char k; if(D_00311512&8){*(char*)(p+0x174)=1;*(int*)(p+0x178)=1;*(int*)(p+0x168)=0x437f0000;return 0;} for(i=0;i<3;i++)if(D_002EEB8C[i]==p)return 1; k=*(unsigned char*)(p+0x15); if(k==0x3e&&D_002EEB9C)return 0; if(k==0x3d&&D_002EEB9D)return 0; if(D_002EEB98>=3)return 0; for(i=0;i<3;i++)if(!D_002EEB8C[i])break; if(i<3)D_002EEB8C[i]=p; D_002EEB98++; if(k==0x3e)D_002EEB9C=1; if(k==0x3d)D_002EEB9D=1; return 1; }
 
