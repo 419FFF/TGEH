@@ -7,6 +7,7 @@ extern "C" unsigned long __readfsdword(unsigned long);
 extern "C" unsigned char __readfsbyte(unsigned long);
 #pragma intrinsic(__readfsdword, __readfsbyte)
 extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall KeBugCheck(unsigned long);
+namespace kb { extern "C" __declspec(dllimport) void __stdcall KeBugCheck(unsigned long); }
 extern int D_003252D4;
 extern int D_0037C40C;
 void __stdcall func_00142902(int);
@@ -17,11 +18,12 @@ void *_func_00142880(void) {
     extern int D_002E9360;
     int func_001455E1(...); int func_0010BA93(...); int func_00141FD9(...);
     int *slot, *p;
-    unsigned char irql = __readfsbyte(0x24);
+    unsigned int irql = __readfsbyte(0x24);
     if (irql >= 2) KeBugCheck(10);
-    if (*(int *)(__readfsdword(0x28) + 0x28) != 0)
-        slot = (int *)(*(int *)(__readfsdword(4) + D_003252D4 * 4) + 0xc);
-    else
+    if (*(int *)(__readfsdword(0x28) + 0x28) != 0) {
+        int idx = D_003252D4;
+        slot = (int *)(((int *)__readfsdword(4))[idx] + 0xc);
+    } else
         slot = &D_0037C40C;
     p = (int *)*slot;
     if (p == 0) {
