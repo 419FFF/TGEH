@@ -11,14 +11,24 @@ void _func_00129090(int param_1, float *param_2, int param_3)
 }
 
 void _func_00129090(float *, int);
-longdouble _func_001290F0(int param_1, float param_2)
+double _func_001290F0(int param_1, float param_2)
 {
-    float values[32];
-    int i;
-    _func_00129090((int)values, (float *)param_1, *(int *)&param_2);
-    longdouble total = (longdouble)values[0] + (longdouble)values[1];
-    for (i = 1; i < 12; ++i)
-        total += (longdouble)values[i] + (longdouble)values[i + 1];
+    float v[28];
+    unsigned int i;
+    double total;
+    _func_00129090((int)v, (float *)param_1, *(int *)&param_2);
+    total = v[13] + v[0];
+    i = 8;
+    total += v[1] + v[14];
+    total += v[2] + v[15];
+    total += v[3] + v[16];
+    total += v[4] + v[17];
+    total += v[5] + v[18];
+    total += v[6] + v[19];
+    total += v[7] + v[20];
+    do {
+        total += v[i] + v[i + 13];
+    } while (++i < 13);
     return total;
 }
 
@@ -236,20 +246,22 @@ void func_00129750(int p){while(*(short*)(p+0x68)==0){func_001296C0(*(int*)(p+0x
 
 void _func_00129790(int param_1, int param_2, float param_3)
 {
-    int _func_00131410(...);
-    int _func_00116A90(...);
-    int _func_0012B360(...);
-    float scale = param_3;
-    int i = 0;
-    *(unsigned char *)(param_2 + 0x34) = *(unsigned short *)(param_1 + 0x68) != 0;
-    do {
-        *(unsigned short *)(param_2 + i * 2) = _func_00131410(scale * *(float *)(param_1 + i * 4));
-        ++i;
-    } while (i < 0x1a);
-    if (*(unsigned char *)(param_2 + 0x34) == 0) {
-        int child = _func_00116A90(0x80, 1, 1);
+    int _func_00131410(float);
+    int _func_00116A90(int, int, int);
+    int _func_0012B360(int, int);
+    unsigned int i;
+    int child;
+    for (;;) {
+        *(unsigned char *)(param_2 + 0x34) = *(short *)(param_1 + 0x68) != 0;
+        i = 0;
+        do {
+            *(unsigned short *)(param_2 + i * 2) = _func_00131410(param_3 * *(float *)(param_1 + i * 4));
+            i++;
+        } while (i < 0x1a);
+        if (*(char *)(param_2 + 0x34) != 0) break;
+        child = _func_00116A90(0x80, 1, 1);
         *(int *)(param_2 + 0x38) = child;
-        _func_00129790(*(int *)(param_1 + 0x6c), child, scale);
+        _func_00129790(*(int *)(param_1 + 0x6c), child, param_3);
         param_2 = *(int *)(param_2 + 0x38) + 0x40;
         param_1 = *(int *)(param_1 + 0x6c) + 0x70;
     }
