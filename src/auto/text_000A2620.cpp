@@ -22,6 +22,27 @@ void func_000A2620(float *p)
     func_0012F250(p + 8, m2, m1);
 }
 
+extern float D_001D27AC, D_001D2BF4, D_00311610, D_001D2A28, D_001D27F4, D_001D28E4, D_001D27F0;
+extern float D_00311610;
+void func_000A26C0(float *p)
+{
+    float func_00095C80(float);
+    void func_0012F120(float *);
+    void func_0012FE20(float *, float, float, float);
+    void func_0012F250(float *, float *, float *);
+    __declspec(align(16)) float m1[16];
+    __declspec(align(16)) float m2[16];
+    float s;
+    s = func_00095C80(p[24] * 6.2831855f);
+    func_0012F120(m1);
+    m1[0] = (s * 0.05f + 0.95f) * 1.5f;
+    m1[5] = D_00311610;
+    m1[10] = D_00311610;
+    func_0012F120(m2);
+    func_0012FE20(m2, 0, 0, s * 0.25f + 3.1415927f);
+    func_0012F250(p + 8, m2, m1);
+}
+
 void func_000A2770(void) {
     int func_000688D0(...);
     func_000688D0();
