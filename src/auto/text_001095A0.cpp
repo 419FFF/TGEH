@@ -80,7 +80,7 @@ void func_001096B0(undefined4 param_1, undefined4 param_2)
 }
 #pragma optimize("", on)
 
-unsigned int _func_001096F0(void) { extern double D_003252C4,D_001D27B8,D_001D27B0; if(D_003252C4==D_001D27B8)return 0; if(D_003252C4==D_001D27B0)return 2; return 1; }
+unsigned int _func_001096F0(void) { extern float D_003252C4,D_001D27B8,D_001D27B0; if((long double)D_001D27B8==(long double)D_003252C4)return 0; if((long double)D_001D27B0==(long double)D_003252C4)return 2; return 1; }
 
 #pragma optimize("y", on)
 void _func_00109830(void)
@@ -123,8 +123,9 @@ void _func_00109830(void)
 #pragma optimize("", on)
 void _func_001099A0(void) { extern unsigned int D_00313A70,D_00332730; int func_000B0730(...); int func_000B09A0(...); unsigned int x[27]={0}; x[4]=2;x[5]=2;x[6]=1;D_00313A70=1;x[1]=0x280;x[2]=0x1e0;x[3]=0x20;x[7]=0x2800000;x[8]=30000;x[9]=0x20;x[16]=0x400000;x[12]=8;D_00332730=0;func_000B0730(x);for(;;)func_000B09A0(); }
 
-void __stdcall func_00109A27(unsigned int a,unsigned int b) { extern unsigned int D_001E3604,D_001E3608; int __stdcall _func_0010A6EB(unsigned int,unsigned int,int,int); unsigned int* p=&D_001E3604; while(p<&D_001E3608) { if(*p) { ((void (__cdecl *)(unsigned int,unsigned int,int,int))*p)(a,b,1,0); return; } p++; } _func_0010A6EB(a,b,0,0); }
-
+#pragma optimize("sy", on)
+void __stdcall func_00109A27(unsigned int a,unsigned int b) { extern unsigned int D_001E3604,D_001E3608; int __stdcall _func_0010A6EB(unsigned int,unsigned int,int,int); unsigned int* p=&D_001E3604; while(p<&D_001E3608) { if(*p) { ((void (__stdcall *)(unsigned int,unsigned int,int,int))*p)(a,b,1,0); return; } p++; } _func_0010A6EB(a,b,0,0); }
+#pragma optimize("", on)
 extern "C" __declspec(dllimport) int __stdcall HalReturnToFirmware(int);
 extern "C" __declspec(dllimport) int __stdcall RtlNtStatusToDosError(int);
 int __stdcall func_00109A69(int, int, int, int, int, int);
@@ -141,9 +142,16 @@ int __stdcall func_00109B4A(int a, int b, int c, int d, int e)
   }
   return RtlNtStatusToDosError(status);
 }
+#pragma optimize("sy", on)
+unsigned int _func_00109B91(void)
+{
+  unsigned int type;
+  volatile unsigned int value;
+  if (_ExQueryNonVolatileSetting(7, &type, (void *)&value, 4, 0) >= 0 && value > 9)
+    return 1;
+  return 0;
+}
 #pragma optimize("", on)
-unsigned int _func_00109B91(void) { unsigned int a=0,b=0; int _ExQueryNonVolatileSetting(...); int r=_ExQueryNonVolatileSetting(7,&a,&b,4,0); if(r<0)return 0; if(a>9)return 1; return 0; }
-
 int __stdcall func_00109BBE(int a,int b,int c,int d) { int __stdcall NtCreateEvent(...); int __stdcall f(int,int*,int*); int x=0,y=0,z=0; if(d) z=f(d,&x,&y); int r=NtCreateEvent(&d,z,b==0,c,0); return r<0?0:d; }
 
 #pragma optimize("sy", on)
