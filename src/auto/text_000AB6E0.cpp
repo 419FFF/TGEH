@@ -61,8 +61,27 @@ void func_000ABAC0(void) {
     func_00100730(D_003137C8);
 }
 
-#pragma optimize("y", off)
-void __cdecl _func_000ABAD0(void) { extern int _D_00313B60,_D_003137F4; extern float _D_001D286C; extern void __cdecl _func_001100A0(int,void*); extern float __cdecl _func_00131610(float,float); extern void __cdecl _func_0012F120(void*); extern void __cdecl _func_0012FE20(void*,int,float,int); extern void __cdecl _func_0012E650(void*,int); extern void __cdecl _func_0012F2E0(void*,void*); extern void __cdecl _func_0012E590(void*,int); extern void __cdecl _func_001105E0(int,void*,int); int *context; unsigned char frame[0x80]; _func_001100A0(_D_00313B60,&context); float value=_func_00131610(*(float*)((char*)context+0x20),*(float*)((char*)context+0x28))+3.14159274f; _func_0012F120(frame+0x60); _func_0012FE20(frame+0x6c,0,value,0); _func_0012F120(frame+0x34); _func_0012E650(frame+0x6c,_D_003137F4); _func_0012F2E0(frame+0x80,frame+0x44); _func_0012E590(frame+0x7c,_D_003137F4); _func_001105E0(_D_003137F4,frame+0x14,0); }
+#pragma optimize("y", on)
+void _func_000ABAD0(void)
+{
+  extern int _D_00313B60, _D_003137F4;
+  extern float _D_001D286C;
+  int _func_001100A0(...); float _func_00131610(...); void _func_0012F120(...); void _func_0012FE20(...);
+  void _func_0012E650(...); void _func_0012F2E0(...); void _func_0012E590(...); void _func_001105E0(...);
+  struct { char a[0x30]; char b[16]; } s;
+  __declspec(align(16)) char c[0x40];
+  int p;
+  float f;
+  _func_001100A0(_D_00313B60, &p);
+  f = _func_00131610(*(int*)(p + 0x20), *(int*)(p + 0x28)) + _D_001D286C;
+  _func_0012F120(c);
+  _func_0012FE20(c, 0, *(int*)&f, 0);
+  _func_0012F120(s.a);
+  _func_0012E650(s.b, _D_003137F4);
+  _func_0012F2E0(s.a, c);
+  _func_0012E590(s.b, _D_003137F4);
+  _func_001105E0(_D_003137F4, s.a, 0);
+}
 #pragma optimize("", on)
 void __cdecl _func_000ABB80(void)
 {
