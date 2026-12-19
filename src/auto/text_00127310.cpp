@@ -419,13 +419,13 @@ void _func_00127FF0(unsigned short *p)
  }
 }
 
-void _func_00128050(int *out, int a, int b, int c, int d, int e)
+S_00128050 _func_00128050(int a, int b, int c, int d, int e)
 {
- int _func_00127FF0(...); void *memcpy(void *, const void *, unsigned int);
- int local[9];
- local[7]=a; local[1]=b; local[3]=c; local[8]=d; local[2]=e;
- _func_00127FF0(&local[1]);
- memcpy(out,&local[2],36);
+ int _func_00127FF0(...);
+ S_00128050 s;
+ s.v[7]=a; s.v[1]=b; s.v[3]=c; s.v[5]=d; s.v[0]=e;
+ _func_00127FF0(&s);
+ return s;
 }
 
 void func_001280B0(int a0, int a1) {
