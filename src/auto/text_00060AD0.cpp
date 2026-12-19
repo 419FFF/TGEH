@@ -9,7 +9,7 @@ struct Entry61 { int a, b; float t0; int d, c0, c1; float t1; int z0, s0, s1; fl
 static inline bool FEq61(const float &a, const float &b) { return a == b; }
 static inline float Lerp61(const float &a, const float &b, const float &t) { return (1.0f - t) * a + b * t; }
 
-unsigned char func_00060AD0(int p,int a,int b){int func_001100A0(...),func_0012F810(...);char func_0011B020(...);int func_0012F730(...);char x[16],y[16],z[16];int saved=p;int result;if((*(unsigned char *)(p+0xd0)&2)!=0)return 0;func_001100A0(p,&p);func_0012F810(y,a,p);func_0012F810(x,b,p);result=func_0011B020(saved,y,x,z,0,0);if(result){func_0012F730(b,z,p);return 1;}return 0;}
+unsigned char func_00060AD0(int param_1, int param_2, int param_3){int func_001100A0(...);int func_0012F810(...);unsigned char func_0011B020(...);int func_0012F730(...);char local_30[16],local_20[16],local_10[16];int pos;if(*(unsigned char *)(param_1+0xd0)&2)return 0;func_001100A0(param_1,&pos);func_0012F810(local_20,param_2,pos);func_0012F810(local_30,param_3,pos);if(func_0011B020(param_1,local_20,local_30,local_10,0,0)){func_0012F730(param_3,local_10,pos);return 1;}return 0;}
 
 unsigned char func_00060B60(int p1,int *p2,int *p3){extern int D_002EEF74,D_002EEF78,D_00307C08;int func_00060AD0(...);int v0=p2[0],v1=p2[1],v2=p2[2],v3=p2[3];unsigned char result=0;unsigned int i=0;int list=D_002EEF74;if(D_002EEF78){while(i<(unsigned int)D_002EEF78){int obj=((int *)list)[i];int *q=*(int **)(obj+0x2c);if(list!=D_00307C08||!q||!(*(unsigned char *)(*q+0x20)&1)){if(func_00060AD0(obj,p1,&v0)){if(p3==0)return 1;result=1;}}i++;}}if(p3){p3[0]=v0;p3[1]=v1;p3[2]=v2;p3[3]=v3;}return result;}
 
@@ -174,17 +174,19 @@ void func_00061130(void) {
  if(D_002EF028){ func_00110000(D_00313B60); func_00110000(D_002EEFF0); D_002EF028=0; }
 }
 
-#pragma optimize("5", on)
+#pragma optimize("y", on)
 void func_00061500(void)
 {
-  void func_0011FED0(int, Vec60 (&)[4]);
+  int func_0011FED0(int, float *);
   extern int D_002EEFF0;
   extern float D_002EEC50, D_002EECA8;
-  __declspec(align(16)) Vec60 mat[4];
+  __declspec(align(16)) float mat[16];
+  float x;
 
   func_0011FED0(D_002EEFF0, mat);
-  D_002EEC50 = mat[0].x * 2.4f;
-  D_002EECA8 = mat[0].x * 3.2f;
+  x = mat[0];
+  D_002EEC50 = x * 2.4f;
+  D_002EECA8 = mat[0] * 3.2f;
 }
 #pragma optimize("", on)
 void func_00061540(int a0, int a1) {
