@@ -73,14 +73,16 @@ void func_00130590(float *p)
   ((int *)p)[11] = 0;
   func_0012EA60(u);
   v = p + 4;
-  v[0] = p[2] * u[1] - u[2] * p[1];
-  v[1] = u[2] * p[0] - p[2] * u[0];
-  v[2] = u[0] * p[1] - p[0] * u[1];
+  v[0] = p[2] * u[1] - p[1] * u[2];
+  v[1] = p[0] * u[2] - p[2] * u[0];
+  v[2] = p[1] * u[0] - p[0] * u[1];
   func_0012EA60(v);
-  p[0] = v[1] * u[2] - v[2] * u[1];
+  p[0] = u[2] * v[1] - u[1] * v[2];
   p[1] = u[0] * v[2] - u[2] * v[0];
-  p[2] = v[0] * u[1] - v[1] * u[0];
+  p[2] = u[1] * v[0] - u[0] * v[1];
 }
+
+void func_00130700(float *out, float *m) { extern float _func_00131220(float); extern float _func_00131610(float, float); extern float D_001DF750; float len = _func_00131220(m[4] * m[4] + m[0] * m[0]); if (len > D_001DF750) { out[0] = _func_00131610(-m[9], m[10]); out[1] = _func_00131610(m[8], len); out[2] = _func_00131610(-m[4], m[0]); } else { out[0] = _func_00131610(m[6], m[5]); out[1] = _func_00131610(m[8], len); out[2] = 0.0f; } }
 
 void func_001307B0(float *out, float *a, float *b, float t)
 {
