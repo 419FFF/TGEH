@@ -130,7 +130,7 @@ void _func_000A86D0(void)
   D_00312DA8 = -1;
   D_00312DAC = func_0009C7A0(D_00308158, &D_001D7AC8, 0);
   pfVar1 = (float *)func_0009C7A0(D_00308158, &D_001D7AB8, 0);
-  if (*pfVar1 != D_001D27B8) {
+  if ((double)D_001D27B8 != (double)*pfVar1) {
     func_0009D3E0(func_0009C590(&D_001D7AAC));
   }
   D_00312D8C = func_00100540(&D_001D7AA4);
@@ -245,22 +245,21 @@ void func_000A89C0(void)
   extern float D_001D286C;
   int func_001100A0(...); float func_00131610(...); void func_0012F120(...); void func_0012FE20(...);
   void func_0012E650(...); void func_0012F2E0(...); void func_0012E590(...); void func_001105E0(...);
+  struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
-  __declspec(align(16)) char a[0x30];
-  char b[16];
-  float f;
   int p;
+  float f;
   func_001100A0(D_00313B60, &p);
   f = func_00131610(*(int*)(p + 0x20), *(int*)(p + 0x28)) + D_001D286C;
   func_0012F120(c);
   func_0012FE20(c, 0, *(int*)&f, 0);
   for (unsigned int i = 0; i < 0x18; i += 4) {
     if (*(int*)((char*)D_00312DB4 + i) != 0) {
-      func_0012F120(a);
-      func_0012E650(b, *(int*)((char*)D_00312DB4 + i));
-      func_0012F2E0(a, c);
-      func_0012E590(b, *(int*)((char*)D_00312DB4 + i));
-      func_001105E0(*(int*)((char*)D_00312DB4 + i), a, 0);
+      func_0012F120(s.a);
+      func_0012E650(s.b, *(int*)((char*)D_00312DB4 + i));
+      func_0012F2E0(s.a, c);
+      func_0012E590(s.b, *(int*)((char*)D_00312DB4 + i));
+      func_001105E0(*(int*)((char*)D_00312DB4 + i), s.a, 0);
     }
   }
 }
