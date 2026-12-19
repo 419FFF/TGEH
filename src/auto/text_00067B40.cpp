@@ -411,7 +411,17 @@ void func_00068920(int param)
     }
 }
 
-void _func_00068A40(int param_1) { extern int D_002F82F0; extern int D_002F7F08[256]; void _func_00116FB0(int); int i; if(D_002F82F0) { for(i=0; i<D_002F82F0; i++) { if(*(int*)D_002F7F08[i]==param_1) { if(*(int*)(D_002F7F08[i]+4)) _func_00116FB0(*(int*)(D_002F7F08[i]+4)); _func_00116FB0(D_002F7F08[i]); D_002F7F08[i]=D_002F7F08[D_002F82F0-1]; D_002F7F08[D_002F82F0-1]=0; D_002F82F0--; return; } } } }
+void _func_00068A40(int param_1)
+{
+  extern int D_002F82F0;
+  extern int D_002F7F08[256];
+  void _func_00116FB0(int);
+  int i;
+  if (D_002F82F0)
+  {
+ do { for (i = 0; i < D_002F82F0; i++) { if (!D_002F82F0) { } if ((*((int *) D_002F7F08[i])) == param_1) { if (*((int *) (D_002F7F08[i] + 4))) { _func_00116FB0(*((int *) (D_002F7F08[i] + 4))); } _func_00116FB0(D_002F7F08[i]); D_002F7F08[i] = D_002F7F08[D_002F82F0 - 1]; D_002F7F08[D_002F82F0 - 1] = 0; D_002F82F0--; return; } } } while (0);
+  }
+}
 // Struct definition derived from guess_struct
 typedef struct {
     void* p_func;     // +0x0 pointer (1 function)
