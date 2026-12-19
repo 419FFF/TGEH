@@ -78,17 +78,15 @@ void func_000DA480(void)
 }
 
 void func_000DA4E0(void) {
- int func_000A2780(...); int func_000A30A0(...);
- extern int D_0031E514,D_003080AC; extern float D_001D2BF4,D_001DB3CC,D_001DB3C8;
+ int func_000A2780(int,int,int); int func_000A30A0(int,float);
+ extern int D_0031E514,D_003080AC; extern float D_001DB3CC,D_001DB3C8;
  int self=D_0031E514;
  func_000A2780(0x3a,1,*(int *)(self+0xc08));
  if(D_003080AC!=2) {
-   double delta=(double)*(float *)(self+0xbf0)-(double)*(float *)(self+0xbf4);
-   if(delta>(double)D_001D2BF4) *(float *)(self+0xbf4)=*(float *)(self+0xbf0);
-   else *(float *)(self+0xbf4)=(float)((double)*(float *)(self+0xbf4)+(double)D_001D2BF4);
-   double v=(double)*(float *)(self+0xbf4)/(double)*(float *)(self+8);
-   float result=(float)(v*(double)D_001DB3CC+(double)D_001DB3C8);
-   func_000A30A0(self+0x9ec,result);
+   float *t=(float *)(self+0xbf4);
+   if(*(float *)(self+0xbf0)-*t<0.05f) *t=*(float *)(self+0xbf0);
+   else *t+=0.05f;
+   func_000A30A0(self+0x9ec,*t / *(float *)(self+8)*D_001DB3CC+D_001DB3C8);
  }
 }
 
