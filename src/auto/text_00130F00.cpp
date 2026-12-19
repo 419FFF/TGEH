@@ -274,8 +274,25 @@ void func_00131780(int arg0, char *arg1) {
     func_0011C3B0((int)&D_00331B64, obj, obj);
 }
 
-void func_001317D0(char *name) { extern int *D_00331B64; extern int func_0011C3E0(int); extern int func_00148540(int); extern int func_00116FB0(int); int *node=D_00331B64; while(node){ volatile unsigned char *a=(unsigned char*)node+12; volatile unsigned char *b=(unsigned char*)name; while(*a==*b && *a){ if(a[1]!=b[1]) break; a+=2;b+=2; } if(*a==*b)break; node=(int*)*node; } if(node){int obj=(int)node;func_0011C3E0(obj);func_00148540(*(int*)(obj+140));func_00116FB0(obj);} }
-
+#pragma intrinsic(strcmp)
+void _func_001317D0(char *name) {
+    extern char *D_00331B64;
+    extern int func_0011C3E0(char *);
+    extern int func_00148540(int);
+    extern int func_00116FB0(char *);
+    char *node = D_00331B64;
+    char *obj;
+    if (node) {
+        do {
+            obj = node;
+            if (strcmp(node + 12, name) == 0) break;
+            node = *(char **)node;
+        } while (node);
+    }
+    func_0011C3E0(node);
+    func_00148540(*(int *)(obj + 0x8c));
+    func_00116FB0(obj);
+}
 int *_func_00131850(void *name){extern int *D_00331B64;extern int _func_0013F294(...),_func_001486F0(...);extern void _func_0011C3E0(int),_func_0011C3B0(...);int *node=D_00331B64;int result=0;while(node){char *s=(char*)node+0xc;char *end=s+1;while(*end)end++;int len=(int)end-(int)node-0xd;if(len>=0&&_func_0013F294(name,s,len)==0&&_func_001486F0(node[0x23],name)){_func_0011C3E0((int)node);_func_0011C3B0(&D_00331B64,node,node);result=(int)node;break;}node=(int*)*node;}return (int*)result;}
 
 void _func_001318D0(unsigned int a,char*p){int func_0013B1E0(unsigned int);int func_0013E469(void*,int,int);extern int _D_001DED74;int x=func_0013B1E0(a);func_0013E469(p,(int)&_D_001DED74,x);while(*p){char c=*p;if(c=='\\')*p='/';else if(c>='A'&&c<='Z')*p=c+32;p++;}}
@@ -367,7 +384,28 @@ bool _func_00131A10(unsigned int a) {
     return true;
 }
 
-void *_func_00131B00(unsigned int a){void _func_001318D0(unsigned int,char*);int _func_00131850(char*);int _func_00148740(int,char*);void _func_00117100(void);void *_func_00116A90(int,int,int);void _func_00117130(void);char b[128];_func_001318D0(a,b);int x=_func_00131850(b);if(x==0)return 0;int y=_func_00148740(*(int*)(x+0x8c),b);if(y==0)return 0;_func_00117100();void*p=_func_00116A90(0x2c,1,1);*(int*)((char*)p+8)=y;*(char*)p=0;_func_00117130();return p;}
+void *_func_00131B00(unsigned int a) {
+    extern void _func_001318D0(unsigned int, char *);
+    extern int func_00131850(char *);
+    extern int func_00148740(int, char *);
+    extern void func_00117100(void);
+    extern void *func_00116A90(int, int, int);
+    extern void func_00117130(void);
+    char b[128];
+    _func_001318D0(a, b);
+    int x = func_00131850(b);
+    if (x != 0) {
+        int y = func_00148740(*(int *)(x + 0x8c), b);
+        if (y == 0) return 0;
+        func_00117100();
+        void *p = func_00116A90(0x2c, 1, 1);
+        *(int *)((char *)p + 8) = y;
+        *(char *)p = 0;
+        func_00117130();
+        return p;
+    }
+    return 0;
+}
 
 extern void _func_00117100(void);
 extern void *_func_00116A90(int, int, int);
