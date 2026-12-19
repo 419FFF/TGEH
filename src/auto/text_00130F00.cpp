@@ -3,6 +3,8 @@
 
 extern "C" unsigned int __cdecl _rotl(unsigned int, int);
 #pragma intrinsic(_rotl)
+#include <string.h>
+#pragma intrinsic(memcpy)
 struct V3_00131060 { float x, y, z; };
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -153,23 +155,16 @@ float _func_00131300(float x) {
     return (float)tan((double)x);
 }
 void _func_00131310(void) {
-    extern u16 D_00331B34;
-    extern u16 D_00331B30;
-    extern u16 D_00331B28;
-    
-    int val = *(int*)(D_00331B34 + D_00331B30 * 4);
-    int other = *(int*)(D_00331B34 + D_00331B28 * 4);
-    val += other;
-    
-    D_00331B30--;
-    if (D_00331B30 > 9) {
-        D_00331B30 = 10;
-    }
-    
-    D_00331B28--;
-    if (D_00331B28 > 9) {
-        D_00331B28 = 10;
-    }
+    extern unsigned int D_00331B34[];
+    extern unsigned int D_00331B30;
+    extern unsigned int D_00331B28;
+    unsigned int a = D_00331B30;
+    unsigned int b = D_00331B28;
+    D_00331B34[a] = _rotl(D_00331B34[b] + D_00331B34[a], 3);
+    D_00331B30 = --a;
+    if (a > 10) D_00331B30 = 10;
+    D_00331B28 = --b;
+    if (b > 10) D_00331B28 = 10;
 }
 
 void func_00131370(unsigned int seed)
