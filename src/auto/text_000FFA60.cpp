@@ -129,8 +129,26 @@ void func_00100400(undefined4 param_1, undefined2 param_2, undefined2 param_3)
   return;
 }
 
-#pragma optimize("y", off)
-unsigned char func_00100430(int a,int b){int func_0011BDD0(...);float func_001165C0(...);extern float D_001D314C;int func_00129C70(...);extern int D_00326898;int func_0012F120(...);int func_001313C0(...);int func_0013BB50(...);int manager=func_0011BDD0(*(int*)(b+0xe0),0);int item=*(int*)(manager+8)+*(int*)(a+0x4c)*0x30;double value=(double)func_001165C0(a)*(double)D_001D314C;unsigned int id=*(unsigned short*)(a+0x52);func_00129C70(*(int*)(item+4),id,((int*)&D_00326898)[id]);char temp[32];func_0012F120(temp);unsigned int slot=*(unsigned short*)(a+0x50);float vals[11];vals[slot]=(float)value;int n=func_001313C0((float)value);vals[slot]=vals[slot]-(float)n;func_0013BB50(*(int*)(*(int*)(item+4)+8+id*4),temp);short* count=(short*)(*(int*)(b+0xe0)+0x2a);--*count;return 1;}
+#pragma optimize("y", on)
+unsigned char func_00100430(int a,int b){int func_0011BDD0(...);float func_001165C0(...);extern float D_001D314C;int func_00129C70(...);extern int D_00326898;int func_0012F120(...);int func_001313C0(float);int func_0013BB50(...);
+  float value;
+  __declspec(align(16)) float temp[16];
+  int item;
+  unsigned int id;
+  float *slot;
+  double d;
+  item=*(int*)(func_0011BDD0(*(int*)(b+0xe0),0)+8)+*(int*)(a+0x4c)*0x30;
+  value=func_001165C0(a)*D_001D314C;
+  id=*(unsigned short*)(a+0x52);
+  func_00129C70(*(int*)(item+4),id,((int*)&D_00326898)[id]);
+  func_0012F120(temp);
+  slot=&temp[8+*(unsigned short*)(a+0x50)];
+  *slot=value;
+  d=func_001313C0(value);
+  temp[8+*(unsigned short*)(a+0x50)]=(float)(*slot-d);
+  func_0013BB50(*(int*)(*(int*)(item+4)+8+*(unsigned short*)(a+0x52)*4),temp);
+  --*(short*)(*(int*)(b+0xe0)+0x2a);
+  return 1;}
 #pragma optimize("", on)
 void func_001004F0(void){extern int D_00324BC0;extern int D_00324BBC;int func_00115D60(...);int local[6];if(D_00324BC0==0){local[1]=0;local[2]=(int)func_00100430;local[3]=0;local[4]=0;local[5]=0;D_00324BBC=func_00115D60(local);}++D_00324BC0;}
 
@@ -232,7 +250,7 @@ void func_001007D0(unsigned char param_1) {
     }
 }
 
-void func_001007F0(void){extern unsigned char D_001E5EC8;extern int D_00324D2C;extern unsigned char D_00324D46;extern int D_00324D30,D_00324D14,D_00324D18,D_00324D1C,D_00324D20,D_00326110,D_00324BD4,D_00324D00;extern int D_001D5814;int func_001051F0(...);int func_001032A0(...);int func_0010F750(...);if(D_001E5EC8){D_00324D2C=0;D_00324D46=0;D_00324D30=0x3f800000;D_00324D14=0x3f800000;D_00324D18=0x3f800000;D_00324D1C=0x3f800000;D_00324D20=0x3f800000;func_001051F0();func_001032A0();D_00324BD4=func_0010F750(&D_001D5814,D_00326110,0xe0);D_00324D00=func_0010F750(&D_001D5814,D_00326110,0xe0);}}
+void func_001007F0(void){extern unsigned char D_001E5EC8;extern int D_00324D2C;extern unsigned char D_00324D46;extern int D_00324D30,D_00324D14,D_00324D18,D_00324D1C,D_00324D20;extern int D_00326110,D_00324BD4,D_00324D00;extern int D_001D5814;int func_001051F0(...);int func_001032A0(...);int func_0010F750(...);if(D_001E5EC8){D_00324D2C=0;D_00324D46=0;*(volatile int *)&D_00324D30=0x3f800000;*(volatile int *)&D_00324D14=0x3f800000;*(volatile int *)&D_00324D18=0x3f800000;*(volatile int *)&D_00324D1C=0x3f800000;*(volatile int *)&D_00324D20=0x3f800000;func_001051F0();func_001032A0();D_00324BD4=func_0010F750(&D_001D5814,D_00326110,0xe0);D_00324D00=func_0010F750(&D_001D5814,D_00326110,0xe0);}}
 
 void func_00100880(void){extern unsigned char D_001E5EC8,D_00324D46;extern unsigned int D_00324D00,D_00324BD4;void func_001032D0(void),func_00110760(unsigned int),func_00105270(void);if(D_001E5EC8){func_001032D0();func_00110760(D_00324D00);func_00110760(D_00324BD4);D_00324D46=0;func_00105270();}}
 
