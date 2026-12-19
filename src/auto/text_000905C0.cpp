@@ -132,7 +132,7 @@ void func_00090A70(void)
   func_00110760(D_0030414C);
 }
 
-void func_00090A90(int param_1,int param_2) { extern int D_0030414C,D_00304150,D_00304154; int func_0012F120(...),func_00110420(...),func_001105E0(...),func_00110000(...),func_000F8F40(...),func_00110480(...),func_0011E3A0(...),func_0011DED0(...); __declspec(align(16)) char local[0x4c]; func_0012F120(local+0xc); int root=D_0030414C; int q=*(int*)(root+0x2c); if(q)func_00110420(root,*(int*)q);func_001105E0(root,local+0xc,0);func_00110000(root); int r=func_000F8F40(*(int*)(param_1+0x2c));func_00110480(*(int*)(r+0xe0),D_0030414C,8);D_00304154=param_1;func_0011E3A0(D_00304150,param_2);func_0011DED0(D_00304150);}
+void func_00090A90(int param_1,int param_2) { extern int D_0030414C,D_00304150,D_00304154; int func_0012F120(...),func_00110420(...),func_001105E0(...),func_00110000(...),func_000F8F40(...),func_00110480(...),func_0011E3A0(...),func_0011DED0(...); __declspec(align(16)) char local[64]; func_0012F120(local); if (*(int **)(D_0030414C + 0x2c)) func_00110420(D_0030414C, **(int **)(D_0030414C + 0x2c)); func_001105E0(D_0030414C,local,0);func_00110000(D_0030414C); int r=func_000F8F40(*(int*)(param_1+0x2c));func_00110480(*(int*)(r+0xe0),D_0030414C,8);D_00304154=param_1;func_0011E3A0(D_00304150,param_2);func_0011DED0(D_00304150);}
 
 void func_00090B30(int *param_1, int param_2)
 {
