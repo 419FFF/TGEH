@@ -14,6 +14,22 @@ void func_0005D400(void) {
     func_00063360();
 }
 
+void _func_0005D410(int a, int *b, int *c)
+{
+  extern int D_002EEE48, D_002EEDB0, D_002EEDB4, D_002EEDB8, D_002EEDBC, D_002EED04, D_002EED08, D_002EED0C, D_002EEE44, D_002EED10;
+  D_002EEE48 = a;
+  D_002EEDB0 = b[0];
+  D_002EEDB4 = b[1];
+  D_002EEDB8 = b[2];
+  D_002EEDBC = b[3];
+  D_002EED04 = c[0];
+  D_002EED08 = c[1];
+  D_002EED0C = c[2];
+  int t = c[3];
+  D_002EEE44 = 0;
+  D_002EED10 = t;
+}
+
 void _func_0005D480(int param_1, int *param_2, int *param_3)
 {
     extern float D_002EEE44, D_001E461C, D_002EEE48, D_001D27B8, D_001D27B0;
@@ -178,6 +194,8 @@ void _func_0005DA70(float value)
     result = result * _D_001D2BC0;
     _D_002EEE80 = (float)result;
 }
+
+void _func_0005DA90(float *out) { extern float D_002EEE6C, D_002EEEDC, D_002EEEE0, D_001D27EC; extern float D_002EEEE8[3]; extern float D_002EEEF8[3]; float t = D_002EEE6C * D_002EEEDC * D_002EEEE0 * D_001D27EC; out[0] = (D_002EEEF8[0] - D_002EEEE8[0]) * t + D_002EEEE8[0]; out[1] = (D_002EEEF8[1] - D_002EEEE8[1]) * t + D_002EEEE8[1]; out[2] = (D_002EEEF8[2] - D_002EEEE8[2]) * t + D_002EEEE8[2]; }
 
 void func_0005DC60(void) {
  extern float D_002EEEDC,D_001D27B0,D_001D27FC,D_001D2BB4; extern int D_002EEF0C,D_002EEF08,D_002EEF10,D_002EEF14,D_002EEE94;
