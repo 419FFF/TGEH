@@ -151,6 +151,48 @@ void func_000176F0(int param_1)
     *((unsigned int *) ((new_var = D_002EB0BC) + off)) = 0xc3480000;
   }
 }
+
+void func_00017760(int param_1)
+{
+    int func_0005C5E0(...);
+    int func_0012F120(...);
+    int func_0009C7A0(...);
+    int func_0012FE20(float*,float,float,float);
+    int func_001105E0(...);
+    int func_00110000(...);
+    extern char _D_002EB0B8[];
+    extern int _D_00314240;
+    extern int _D_001D2BD8;
+    extern int _D_001D2BC4;
+    __declspec(align(16)) float local[16];
+    int i;
+    int *e;
+    i = 0;
+    e = (int*)(_D_00314240 + 0x1b30);
+    do {
+        if (*e == param_1) break;
+        i++;
+        e += 0x28;
+    } while (i < 20);
+    i = 0;
+    e = (int*)(_D_00314240 + 0x1b30);
+    do {
+        if (*e == param_1) goto found;
+        i++;
+        e += 0x28;
+    } while (i < 20);
+    i = -1;
+found:
+    func_0005C5E0(_D_002EB0B8 + i * 0x40);
+    func_0012F120(local);
+    int *p=(int*)func_0009C7A0(param_1,&_D_001D2BD8,0);
+    ((int*)local)[12]=p[0]; ((int*)local)[13]=p[1]; ((int*)local)[14]=p[2];
+    float *q=(float*)func_0009C7A0(param_1,&_D_001D2BC4,0);
+    func_0012FE20(local,q[0]*0.0174532942f,q[1]*0.0174532942f,q[2]*0.0174532942f);
+    func_001105E0(*(int*)(param_1+0x2c),local,0);
+    func_00110000(*(int*)(param_1+0x2c));
+}
+
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
@@ -187,5 +229,19 @@ void func_00017840(int p)
     x[0x9a] = 0xffffffff;
 }
 #pragma optimize("", on)
-void func_00017960(float param_1) { extern float _D_001D2BF4; extern float _D_001D27B8; int func_00131210(...); float v=func_00131210(param_1); if(v < _D_001D2BF4) return; if(v == 0.0f) { func_00131210(param_1); return; } if(param_1 == 0.0f) return; func_00131210(param_1); }
+float func_00131210(float);
+extern float _D_001D2BF4;
+extern float _D_001D27B8;
+void __fastcall func_00017960(char *s, int unused, float a)
+{
+  if (func_00131210(a) < _D_001D2BF4) { *(float *)(s + 0x260) = 0.0f; return; }
+  if (_D_001D27B8 == *(float *)(s + 0x260)) {
+    char f = s[0x26c];
+    if (!(f && a >= _D_001D27B8) && !(!f && a > _D_001D27B8)) {
+      *(float *)(s + 0x260) = func_00131210(a) + *(float *)(s + 0x260); return;
+    }
+  }
+  s[0x26c] = a > _D_001D27B8;
+  *(float *)(s + 0x260) = func_00131210(a);
+}
 
