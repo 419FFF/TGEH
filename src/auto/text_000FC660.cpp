@@ -4,6 +4,7 @@
 #include "xmmintrin.h"
 #include "string.h"
 
+union MsgArg { float **p; unsigned char c; };
 void func_000F33B0(int);
 void func_000F3250(int);
 void func_0009A0D0(int);
@@ -428,6 +429,22 @@ unsigned char func_000FD2D0(int unused, int *args)
 }
 
 unsigned char func_000FD330(unsigned int a,int* p){extern float D_001D27B8;extern int func_000F91D0(int);extern int func_0008EAD0(...);int v=func_000F91D0(*(int*)p[3]);volatile bool b=true;if((long double)D_001D27B8==(long double)*(float*)p[5])b=false;func_0008EAD0(p[1],v,*(volatile int*)&b,*(int*)p[7]);return 1;}
+
+unsigned char func_000FD380(int unused, float **msg)
+{
+  extern float D_001D27B8;
+  void func_0008EBB0(int, int, float *);
+  float v[4];
+  volatile unsigned char flag = 1;
+  if ((long double)D_001D27B8 == (long double)*msg[3])
+    flag = 0;
+  v[0] = *msg[5];
+  v[1] = *msg[7];
+  v[2] = *msg[9];
+  v[3] = *msg[11];
+  func_0008EBB0((int)msg[1], flag, v);
+  return 1;
+}
 
 unsigned char func_000FD450(int unused, float **msg)
 {
