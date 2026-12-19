@@ -1,6 +1,8 @@
 /* 41 functions from 0x00100A60 to 0x00101A0D, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+struct Str7_101270 { char c[7]; };
+struct Str5_101270 { char c[5]; };
 
 void func_00100A60(int a0) {
     extern int D_001E5ED0;
@@ -55,6 +57,8 @@ other:
     return D_00324D14;
 }
 
+void func_00100CA0(float value) { extern unsigned char D_001E5EC8; extern volatile float D_001D27B8,D_001D27B0,D_00324D18; if(D_001E5EC8){ if(value<D_001D27B8){D_00324D18=D_001D27B8;return;} if(value>D_001D27B0){D_00324D18=D_001D27B0;return;} D_00324D18=value; } }
+
 float _func_00100CF0(void) {
     extern unsigned char D_001E5EC8;
     extern volatile float D_001D27B8;
@@ -64,6 +68,8 @@ float _func_00100CF0(void) {
 other:
     return D_00324D18;
 }
+
+void func_00100D10(float value) { extern unsigned char D_001E5EC8; extern volatile float D_001D27B8,D_001D27B0,D_00324D20; if(D_001E5EC8){ if(value<D_001D27B8){D_00324D20=D_001D27B8;return;} if(D_001D27B0<value){D_00324D20=D_001D27B0;return;} D_00324D20=value; } }
 
 float _func_00100D60(void) {
     extern unsigned char D_001E5EC8;
