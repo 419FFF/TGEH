@@ -182,21 +182,19 @@ void func_0010FC10(void)
 {
  extern int *D_00326128;
  int func_0010F930(...);
- unsigned short mask=2;
- int *outer=D_00326128;
- while(outer) {
-  int obj=outer[2];
-  int *node=*(int **)(obj+0x28);
-  *(unsigned short *)(obj+0x20)|=mask;
-  while(node) {
-   int value=*node;
-   if ((*(unsigned char *)(value+0x20)&mask)==0) {
-    *(unsigned short *)(value+0x20)|=mask;
-    func_0010F930(*node);
+ int *it;
+ for(it=D_00326128;it;it=(int *)*it) {
+  int obj=it[2];
+  int *child=*(int **)(obj+0x28);
+  *(unsigned short *)(obj+0x20)|=2;
+  while(child) {
+   int c=*child;
+   if ((*(unsigned char *)(c+0x20)&2)==0) {
+    *(unsigned short *)(c+0x20)|=2;
+    func_0010F930(*child);
    }
-   node=(int *)node[3];
+   child=(int *)child[3];
   }
-  outer=(int *)*outer;
  }
 }
 
@@ -314,13 +312,15 @@ void func_0010FF70(int p, unsigned int *data)
 
 void func_00110000(int p)
 {
- int func_0010F930(...);
+ struct M { int m[16]; };
+ void func_0010F930(int);
  if(p) {
-   int child=*(int *)(p+0x2c), *src, *dst;
-   if(child) { int n=*(int *)(child+0x18); src=(int *)(child+n*64+32); dst=(int *)(child-n*64+96); }
-   else { int n=*(unsigned char *)(p+0x23); src=(int *)(p+(n+1)*64); dst=(int *)(p+(2-n)*64); }
-   for(int i=16;i>0;--i) *dst++=*src++;
-   *(unsigned char *)(p+0x20)|=2; func_0010F930(p);
+   int d=*(int *)(p+0x2c);
+   int s;
+   if(d) { int n=*(int *)(d+0x18)*64; s=d+n+32; d=d+96-n; }
+   else { int n=*(unsigned char *)(p+0x23); s=p+(n+1)*64; d=p+(2-n)*64; }
+   *(struct M *)d=*(struct M *)s;
+   *(unsigned short *)(p+0x20)|=2; func_0010F930(p);
  }
 }
 
@@ -344,17 +344,15 @@ void func_001100A0(int param_1, int *param_2)
   return;
 }
 
-void func_001100D0(int p,int *out)
+void func_001100D0(int p, struct CopyBlock *out)
 {
  int func_0010FC60(...); int child=*(int *)(p+0x2c);
  if(child) {
    if(*(unsigned char *)(p+0x20)&2)func_0010FC60(p);
-   int n=*(int *)(child+0x18);
-   memcpy(out,(void *)(child+n*64+0x20),64);
+   *out=*(struct CopyBlock *)(child+*(int *)(child+0x18)*64+0x20);
  } else if(out) {
    if(*(unsigned char *)(p+0x20)&2)func_0010FC60(p);
-   unsigned int n=(unsigned int)*(unsigned char *)(p+0x23)+1;
-   memcpy(out,(void *)(p+n*64),64);
+   *out=*(struct CopyBlock *)(p+((*(unsigned char *)(p+0x23)+1)*64));
  }
 }
 
