@@ -28,7 +28,7 @@ void func_000E9AE0(int *p)
  case 1:
  p[1]=2; p[2]=0;p[3]=0;p[4]=0;*(int*)&D_00323ED8=0; return;
  case 2:
- f[3]+=D_001E461C*D_001D4EB0;
+ f[3]+=D_001D4EB0*D_001E461C;
  f[4]-=D_001E461C*D_001D2B98;
  func_00110060(*(int*)(p[0]+0x2c),m);
  func_00110060(*(int*)(D_00323EAC+0x2c),n);
@@ -59,6 +59,43 @@ void func_000E9AE0(int *p)
  if(m[13]<n[13]) {m[13]=n[13];p[1]=5;f[2]=0.0f;}
  func_001105E0(*(int*)(p[0]+0x2c),m,1);return;
  }
+}
+
+void func_000EA0D0(int param_1)
+{
+  int func_00110330(...);
+  extern int D_00324194;
+  extern int D_00324198;
+  int func_0009D3E0(...);
+  int func_0009D280(...);
+  int func_00110300(...);
+  extern char D_001DC6F4;
+  int func_000120B0(...);
+  int func_00110060(...);
+  int func_001105E0(...);
+  int func_00110000(...);
+  extern int D_00324190;
+  extern int D_00323F20;
+  int func_001031C0(...);
+  extern char D_001DC6E8;
+  int func_00103990(...);
+  __declspec(align(16)) int m[16];
+  int h;
+  func_00110330(*(int *)(param_1 + 0x2c), 0);
+  func_00110330(*(int *)(D_00324194 + 0x2c), 1);
+  func_00110330(*(int *)(D_00324198 + 0x2c), 0);
+  func_0009D3E0(param_1);
+  func_0009D280(D_00324194);
+  func_0009D3E0(D_00324198);
+  func_00110330(func_00110300(*(int *)(D_00324194 + 0x2c), &D_001DC6F4, 0x18), 1);
+  func_000120B0(param_1 + 0x150, 0xbf800000, 0, 1);
+  func_00110060(*(int *)(param_1 + 0x2c), m);
+  func_001105E0(*(int *)(D_00324194 + 0x2c), m, 0);
+  func_00110000(*(int *)(D_00324194 + 0x2c));
+  D_00324190 = 6;
+  D_00323F20 = 5;
+  h = func_001031C0(param_1, &D_001DC6E8);
+  func_00103990(h, 0);
 }
 
 void func_000EA1C0(int param_1)
