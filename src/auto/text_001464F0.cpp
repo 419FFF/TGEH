@@ -192,7 +192,7 @@ void func_00146888(void) {
 
 void _func_00146891(int n) { RtlLeaveCriticalSection((char*)_D_0037C300[n>>5]+(n&31)*40+12); }
 
-unsigned long long _func_001468B3(unsigned int n, unsigned int a, unsigned int* b, unsigned int c) { int _func_001467B0(...); int z=_func_001467B0(n); if(z==-1){ int* e=(int*)func_001460D6(); *e=9; } return ((unsigned long long)c<<32)|((unsigned int)b); }
+__int64 func_001468B3(int fh, int plo, int phi, int origin){struct PS{int lo;int hi;};int _func_001467B0(...);int _func_001460D6(...);int __stdcall _func_0010BCE7(int,int,int*,int);int _func_0010AA7B(...);int _func_001460E8(...);int h;int e;PS s;s.lo=plo;s.hi=phi;h=_func_001467B0(fh);if(h==-1){*(int*)_func_001460D6()=9;return -1;}s.lo=_func_0010BCE7(h,s.lo,&s.hi,origin);if(s.lo==-1&&(e=_func_0010AA7B())!=0){_func_001460E8(e);return -1;}OSFILE_00146E4B(fh)&=0xfd;return *(__int64*)&s;}
 
 #pragma optimize("sy", on)
 int _func_00146934(int *stream)
@@ -622,9 +622,9 @@ int _func_001460DF(...);
 int _func_0013EF1F(...);
 int _func_001470B1(void) { *(int*)_func_001460D6()=9; *(int*)_func_001460DF() &= 0; int result=-1; _func_0013EF1F(); return result; }
 
-int func_001470CD(unsigned int id){int _func_001467B0(...);int _func_0010B7F8(...);int _func_0010AA7B(...);int _func_00146767(...);int _func_001460E8(...);extern unsigned int _D_0037C300[];int a=0,b=0,found=0,r;unsigned int i;unsigned char *ptr;r=_func_001467B0(id);if(r==-1)goto skip;if(id==1)goto skip;if(id==2){a=_func_001467B0(2);b=_func_001467B0(1);if(a==b)goto skip;}a=_func_001467B0(id);if(_func_0010B7F8(a)==0){found=_func_0010AA7B();}skip:_func_00146767(id);i=id;ptr=(unsigned char*)_D_0037C300[i>>5];ptr+=(i&31)*40+4;*ptr=0;if(found){_func_001460E8(found);return -1;}return 0;}
+int func_001470CD(int fh){int _func_001467B0(...);int __stdcall _func_0010B7F8(int);int _func_0010AA7B(...);int _func_00146767(...);int _func_001460E8(...);int doserr;int a,b;if(_func_001467B0(fh)!=-1&&(fh==1||fh!=2||((a=_func_001467B0(1+1)),(b=_func_001467B0(1)),b!=a))){if(_func_0010B7F8(_func_001467B0(fh))==0)doserr=_func_0010AA7B();else doserr=0;}else doserr=0;_func_00146767(fh);OSFILE_00146E4B(fh)=0;if(doserr){_func_001460E8(doserr);return -1;}return 0;}
 
-void func_0014714E(unsigned int value){int _func_0013EEE4(...);int _func_001467F1(...);int _func_001470CD(...);int _func_001460D6(...);int _func_001471C5(...);extern int _D_001E2740;_func_0013EEE4(&_D_001E2740,12);if(value>=_D_0037C2E0)return;unsigned int off=(value&31)*40;unsigned char *base=(unsigned char*)_D_0037C300[value>>5];if((base[off+4]&1)==0)return;_func_001467F1(value);*(int*)_func_001460D6()=9;if(base[off+4]&1){_func_001470CD(value);}else *(int*)_func_001460D6()=9;_func_001471C5();}
+int func_0014714E(int fh){int _func_001467F1(...);int _func_001470CD(...);int _func_001460D6(...);int _func_001471C5(...);int r;if((unsigned int)fh<_D_0037C2E0&&(OSFILE_00146E4B(fh)&1)){_func_001467F1(fh);__try{if(OSFILE_00146E4B(fh)&1){r=_func_001470CD(fh);}else{*(int*)_func_001460D6()=9;r=-1;}}__finally{_func_001471C5();}return r;}return 0;}
 
 void func_001471C5(void)
 {
