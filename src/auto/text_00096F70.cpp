@@ -147,7 +147,7 @@ extern float D_00307C98,D_001D7230,D_001D27B0,D_00307C9C,D_001D333C,D_00307CA0,D
 void __stdcall func_0014D2D0(int,int);
 extern char D_00307C90;
 extern char D_00307C84;
-void func_00097690(void){unsigned int local[0x3c]={0};local[0x30]=0xc00;local[0x8]=0xc00;local[0x38]=0x842;local[0x3a]=0xffffff20;local[0x3b]=0xfffffff1;local[0x37]=0x11002;local[0x26]=0x1080209;local[0x31]=0xd00;local[0x27]=0x10a0d20;local[0x35]=0x2080;func_0014D2D0((int)local,(int)&D_00307C84);}
+void func_00097690(void){void __stdcall func_0014D2D0(int,int);extern char D_00307C84;__declspec(align(8)) unsigned int a[60];for(int i=0;i<60;i++)a[i]=0;a[55]=0;a[56]=0;a[42]=0;a[46]=0xc00;a[8]=0xc00;a[54]=0x842;a[57]=0xffffff20;a[58]=0xfffffff1;a[53]=0x11002;a[34]=0x1080209;a[45]=0xd00;a[35]=0x10a0d20;a[9]=0x2080;func_0014D2D0((int)a,(int)&D_00307C84);}
 
 void func_00097740(void)
 {
