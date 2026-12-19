@@ -64,9 +64,15 @@ int __stdcall func_0010EE47(unsigned int*p,unsigned char*out){
     int r = 1;
     unsigned int f = p[0] & r;
     if (out) {
-        if (f) func_0010ECE0(p + 2, p[1], 0x10, buf);
-        if (f) r = func_0010ED52(p, buf, out);
+        if (f) {
+            func_0010ECE0(p + 2, p[1], 0x10, buf);
+        }
+        if (f) {
+            r = func_0010ED52(p, buf, out);
+        }
+        else goto done;
     }
+done:
     func_0010AC43(p, 0x24830000);
     if (r) return 0;
     return func_0010AA7B();
@@ -77,7 +83,7 @@ int __stdcall func_0010EE47(unsigned int*p,unsigned char*out){
 unsigned int *func_0010EEA9(void){extern void *__stdcall func_0010ABA3(unsigned int,unsigned int);extern void __stdcall func_0010AAA3(unsigned int);extern void __stdcall XcSHAInit(void*);unsigned int *p=(unsigned int*)func_0010ABA3(0x7c,0x24830000);if(!p){func_0010AAA3(8);return (unsigned int*)-1;}p[1]=0;p[0]=2;XcSHAInit(p+2);return p;}
 #pragma optimize("", on)
 #pragma auto_inline(off)
-static int __stdcall func_0010EEDF_md(int *ctx,int data,int n){extern void __stdcall XcSHAUpdate(int,int,unsigned int);XcSHAUpdate((int)(ctx+2),data,n);return 0;}
+int __stdcall func_0010EEDF_md(int *ctx,int data,int n){extern void __stdcall XcSHAUpdate(int,int,unsigned int);XcSHAUpdate((int)(ctx+2),data,n);return 0;}
 #pragma auto_inline(on)
 int __stdcall func_0010EEDF(int *ctx,int data,int n){extern void __stdcall XcSHAUpdate(int,int,unsigned int);XcSHAUpdate((int)(ctx+2),data,n);return 0;}
 #pragma optimize("", on)
@@ -107,12 +113,12 @@ void __stdcall func_0010EF64(unsigned int a)
 }
 #pragma optimize("s", on)
 #pragma optimize("y", off)
-int __stdcall func_0010EF78(int *p, int a, int b)
+int __stdcall func_0010EF78(unsigned int *p, int a, int b)
 {
     int r;
-    switch ((unsigned int)*p) {
-    case 0: case 1: r = ((int (__stdcall *)(int *, int, int))func_0010EEDF)(p, a, b); break;
-    case 2: case 4: r = func_0010EEDF(p, a, b); break;
+    switch (*p) {
+    case 0: case 1: r = func_0010EEDF_md((int *)p, a, b); break;
+    case 2: case 4: r = func_0010EEDF((int *)p, a, b); break;
     case 8: r = ((int (__stdcall *)(void *, int, int))D_003252DC)(p, a, b); break;
     default: r = 0x32;
     }
