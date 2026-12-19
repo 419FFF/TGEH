@@ -96,8 +96,8 @@ void func_00136480(int a, int b) {
 }
 
 void func_001364D0(int a) {
-  __imp__RtlEnterCriticalSection(&D_003326AC);
-  func_0014ADB0(6, &a);
+  RtlEnterCriticalSection(&D_003326AC);
+  func_0014ADB0(6, (int *)a);
   func_00011CB0(&D_003326D0, a);
   RtlLeaveCriticalSection(&D_003326AC);
 }
@@ -329,7 +329,7 @@ void func_00136FF0(int n) {
 void func_00137030(void) {
   RtlEnterCriticalSection(&D_003326AC);
   int __cdecl func_00088F10(int);
-  volatile unsigned int value = 0;
+  volatile int edi = 0;
   func_00088F10(0x95);
   RtlLeaveCriticalSection(&D_003326AC);
 }
