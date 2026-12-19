@@ -469,17 +469,16 @@ unsigned int _func_001454D9(unsigned char *p,unsigned short v) { int func_001460
 
 extern unsigned int _D_0037C090;
 extern unsigned int _D_0037BCBC;
-extern "C" void *__cdecl _func_0010C459(unsigned int, unsigned int);
-extern "C" int __cdecl _func_0010DA9F(void *);
+extern "C" int __stdcall _func_0010C459(void);
+extern "C" int __stdcall _func_0010DA9F(int, int, int);
 extern "C" int __cdecl _func_001461CF(unsigned int);
 int _func_001455E1(unsigned int a, unsigned int b) {
     unsigned int n = a * b;
     if (!n) n = 1;
     for (;;) {
-        if (n < 0xffffffe1) {
+        if (n <= 0xffffffe0) {
             if (_D_0037C090 == 3) n = (n + 15) & 0xfffffff0;
-            void *p = _func_0010C459(n, 8);
-            int r = _func_0010DA9F(p);
+            int r = _func_0010DA9F(_func_0010C459(), 8, n);
             if (r) return r;
         }
         if (!_D_0037BCBC) return 0;
