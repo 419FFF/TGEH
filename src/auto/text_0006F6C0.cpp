@@ -4,6 +4,8 @@
 #pragma optimize("t", off)
 #pragma optimize("y", on)
 #pragma optimize("t", on)
+void func_0006F6C0(void) { extern unsigned int D_00324AF8; extern int D_00324968[]; extern int D_00313B54; extern char D_001D5858[]; extern char D_001D5834[]; extern int _func_0013E469(void *, const char *, ...); extern char _func_00131A10(void *); extern int _func_00116A90(int, int, int); extern int _func_0011BF40(void *, int); extern int _func_0011BDD0(int, int); int a[32]; int b[32]; unsigned int i; int p; for (i = 0; i < D_00324AF8; i++) { p = D_00324968[i]; _func_0013E469(a, D_001D5858, D_00313B54 - 3, D_00313B54 - 3, *(int *)(*(int *)(p + 0xe0) + 0x38)); _func_0013E469(b, D_001D5834, D_00313B54 - 3, D_00313B54 - 3, *(int *)(*(int *)(p + 0xe0) + 0x38)); if (_func_00131A10(b) || _func_00131A10(a)) { *(int *)(p + 0x304) = _func_00116A90(0x5c, 1, 1); *(int *)(*(int *)(p + 0x304) + 0x54) = _func_0011BF40(a, 0); *(int *)(*(int *)(p + 0x304) + 0x58) = _func_0011BDD0(*(int *)(*(int *)(p + 0x304) + 0x54), 0); } } }
+
 void func_0006F7B0(int p)
 {
   void func_0011B990(int);
