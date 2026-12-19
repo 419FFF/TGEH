@@ -31,6 +31,37 @@ void func_00113800(float *out,int *in) { int i=0; float *dst=(float*)((char*)out
 
 void func_00113850(float *out,int *in) { int i=0; float *dst=(float*)((char*)out+0x80); for(int outer=0;outer<4;outer++){int inner=4; do { *dst++=func_0013E9E0(in[i++]); inner--; }while(inner); } }
 
+extern "C" char *strcpy(char *, const char *);
+extern "C" char *strcat(char *, const char *);
+extern "C" unsigned int strlen(const char *);
+char *func_001138A0(char *name)
+{
+  char func_00131A10(char *);
+  int func_00126120(char *);
+  char *func_00126180(int);
+  void func_00126300(int);
+  void func_00125E80(char *, char **);
+  char buf[256];
+  char *res;
+  int h;
+  strcpy(buf, name);
+  buf[strlen(buf) - 3] = 0;
+  strcat(buf, "bskl");
+  if (func_00131A10(buf)) {
+    h = func_00126120(buf);
+    res = func_00126180(h);
+    *res = 1;
+    *(char **)(res + 8) = func_00126180(h);
+    func_00126300(h);
+    return res;
+  }
+  if (func_00131A10(name)) {
+    func_00125E80(name, &res);
+    return res;
+  }
+  return 0;
+}
+
 void func_00113980(undefined4 param_1, char *param_2)
 {
   int func_00116FB0(...);
