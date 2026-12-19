@@ -351,22 +351,22 @@ unsigned char func_000FD160(void)
 }
 
 // _func_000FD170 - conditional pointer traversal based on D_003080AC
-s32 _func_000FD170(int param_1, undefined4 *param_2) {
-    s32 func_000ECF20(...);
-    extern u16 D_003080AC;
-    if (D_003080AC != 1) {
-        char cVar1;
-        do {
-            cVar1 = *param_2;
-            param_2++;
-        } while (cVar1 != '\0');
-    } else {
-        char cVar1;
-        do {
-            cVar1 = *param_2;
-            param_2++;
-        } while (cVar1 != '\0');
+unsigned char func_000FD170(int a, int *p)
+{
+    extern int D_003080AC;
+    extern char D_00307CC8[];
+    void func_000ECF20(char *);
+    if (D_003080AC == 1) {
+        func_000ECF20(**(char ***)(p + 1));
+        return 1;
     }
+    char *src = **(char ***)(p + 1);
+    char *dst = D_00307CC8;
+    char c;
+    do {
+        c = *src++;
+        *dst++ = c;
+    } while (c);
     return 1;
 }
 
