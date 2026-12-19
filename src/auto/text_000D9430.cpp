@@ -21,6 +21,17 @@ static inline void D9430_Copy(D9430_Ent *d, D9430_Ent *s)
   d->d = s->d;
   d->e = s->e;
 }
+static inline void D9430_Copy2(D9430_Ent *d, D9430_Ent *s)
+{
+  int x, y;
+  d->a = s->a;
+  d->b = s->b;
+  d->c = s->c;
+  x = s->d;
+  y = s->e;
+  d->d = x;
+  d->e = y;
+}
 static __forceinline void D9430_Load(D9430_Ent *e, char *name)
 {
   func_000688D0();
