@@ -278,7 +278,7 @@ unsigned char _func_000FDE20(void *u, float **args)
 
 unsigned char _func_000FDE40(void){extern char D_001DD1B8;int _func_0009C590(...);int _func_00044C90(...);int _func_000B6510(...);int local[3]={0,0,0x42c80000};int v=_func_0009C590(&D_001DD1B8);_func_00044C90(v,local);_func_000B6510(8,0);return 1;}
 
-unsigned char _func_000FDE80(void){extern char D_001DD1B8;int _func_0009C590(...);int _func_00044C90(...);int _func_000B6510(...);int local[3]={0,0,0x42c80000};int v=_func_0009C590(&D_001DD1B8);_func_00044C90(v,local);_func_000B6510(8,1);return 1;}
+unsigned char _func_000FDE80(void){extern char _D_001DD1B8;int _func_0009C590(void*);int _func_00044C90(int,int*);int _func_000B6510(int,int);int v[3]={0,0,0x42c80000};int p=_func_0009C590(&_D_001DD1B8);_func_00044C90(p,v);_func_000B6510(8,1);return 1;}
 
 char func_000FDEC0(void) {
     int func_000B6510(...);
@@ -321,7 +321,7 @@ char func_000FDF30(void) {
 
 unsigned char _func_000FDF40(void){extern char _D_001D7248;int _func_0009C590(void*);int _func_000688D0(int);int p=_func_0009C590(&_D_001D7248);_func_000688D0(*(int*)(p+0x2c));return 1;}
 
-unsigned char _func_000FDF60(int x,int y,int* p){extern int func_0009CBE0(...);extern int func_00110060(...);extern int func_000B6510(...);extern int _D_001D7BE0;int result=func_0009CBE0(&_D_001D7BE0);int* c=(int*)*p;int* d=(int*)*(int*)((char*)c+0x2c);int value=**(int**)((char*)d+0x2c);int* slot=(int*)(result+0x110);int* base=(int*)*slot;*(int*)((char*)base+0xd90)=value;func_00110060(*(int*)((char*)c+0x2c),(int)((char*)base+0xd50));func_000B6510(5,0);return 1;}
+unsigned char _func_000FDF60(void* self,int* p){extern int* func_0009CBE0(...);extern int func_00110060(...);extern int func_000B6510(...);extern int _D_001D7BE0;int** slot=(int**)(func_0009CBE0(&_D_001D7BE0)+0x110/4);int* c=(int*)*p;int value=*(int*)(*(int*)(c[0x2c/4]+0x2c));char* base=(char*)*slot;*(int*)(base+0xd90)=value;func_00110060(c[0x2c/4],base+0xd50);func_000B6510(5,0);return 1;}
 
 void func_000FDFB0(void) {
     int func_000C1370(...);
