@@ -373,16 +373,7 @@ unsigned char func_000FD170(int a, int *p)
 }
 
 // _func_000FD1B0 - complex function with pointer arithmetic and multiple calls
-s32 _func_000FD1B0(unsigned int param_1, undefined4 *param_2) {
-    s32 func_001060A0(...);
-    s32 func_00012D60(...);
-    int iVar1 = *(int *)param_2;
-    int *out = (int *)(*(undefined4 *)(param_2 + 0x130));
-    out[0] = func_001060A0(*(undefined4 *)(param_2 + 0x40));
-    out[1] = *(undefined4 *)param_2[5];
-    func_00012D60(*param_2, 0x27);
-    return 1;
-}
+unsigned char func_000FD1B0(unsigned int a,int* p){extern int func_001060A0(...);extern int func_00012D60(...);int* out=(int*)(*p+0x130);out[1]=func_001060A0(*(int*)(p[3]+0x40));out[0]=*(int*)p[5];func_00012D60(*p,0x27);return 1;}
 
 unsigned char func_000FD1F0(int unused, int **args)
 {
