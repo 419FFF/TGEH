@@ -118,13 +118,14 @@ LAB_00002315:
 }
 #pragma optimize("", on)
 
+#pragma optimize("y", on)
 void _func_0012B140(int param_1, int *param_2, int param_3)
 {
-    volatile char local_110[0x40];
-    volatile char local_d0[0xC0];
-    _func_0012AE40(param_1, param_2[0], (void *)local_110);
-    _func_0012AE40(param_1, param_2[1], (void *)local_d0);
-    _func_0012FA20(param_3, (void *)local_110, param_2[2], (void *)local_d0, param_2[3]);
+    __declspec(align(16)) float local_110[16];
+    __declspec(align(16)) float local_d0[48];
+    _func_0012AE40(param_1, param_2[0], local_110);
+    _func_0012AE40(param_1, param_2[1], local_d0);
+    _func_0012FA20(param_3, local_110, param_2[2], local_d0, param_2[3]);
 }
 #pragma optimize("", on)
 unsigned int _func_0012B1A0(char *p) {
@@ -357,20 +358,16 @@ unsigned char *_func_0012B360(unsigned short *param_1, unsigned param_2)
 
 void _func_0012B700(int p)
 {
-    int cur = *(int *)(p + 8);
-    int end = *(int *)(p + 0x7c);
-    if (cur < end) {
-        cur += (unsigned int)*(unsigned char *)(p + 0x80) * 4;
-        *(int *)(p + 8) = cur;
-        if (cur > end) {
-            *(int *)(p + 8) = end;
+    if (*(int *)(p + 8) < *(int *)(p + 0x7c)) {
+        *(int *)(p + 8) += *(unsigned char *)(p + 0x80) * 4;
+        if (*(int *)(p + 8) > *(int *)(p + 0x7c)) {
+            *(int *)(p + 8) = *(int *)(p + 0x7c);
             *(unsigned char *)(p + 2) |= 1;
         }
-    } else if (cur > end) {
-        cur -= (unsigned int)*(unsigned char *)(p + 0x80) * 4;
-        *(int *)(p + 8) = cur;
-        if (cur < end) {
-            *(int *)(p + 8) = end;
+    } else if (*(int *)(p + 8) > *(int *)(p + 0x7c)) {
+        *(int *)(p + 8) -= *(unsigned char *)(p + 0x80) * 4;
+        if (*(int *)(p + 8) < *(int *)(p + 0x7c)) {
+            *(int *)(p + 8) = *(int *)(p + 0x7c);
             *(unsigned char *)(p + 2) |= 1;
         }
     }
