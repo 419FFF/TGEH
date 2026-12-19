@@ -126,10 +126,10 @@ void func_0008EBB0(int key, unsigned char value, int arg)
  extern int _D_003028D8, _D_00302998, _D_003028EC;
  extern unsigned char _D_003028E0;
  int func_0008D780(...);
- int *entry;
  int i;
+ int *entry;
  if(key) {
-   entry=&_D_003028D8; i=0;
+   i=0; entry=&_D_003028D8;
    do {
      if(*entry==key) goto found;
      entry=(int *)((char *)entry+0x18); ++i;
