@@ -37,7 +37,8 @@ void func_00089440(void) {}
 
 void func_00089A60(void)
 {
-  extern int D_002FDF68, D_002FDF58, D_002FDF50, D_002FDF54, D_002FDF5C, D_00307DF8, D_00313B00;
+  extern int D_002FDF68, D_002FDF58, D_002FDF50, D_002FDF54, D_00307DF8, D_00313B00;
+  extern float D_002FDF5C;
   extern char D_002FDF64;
   int func_00110760(...);
   int func_0011B990(...);
@@ -48,7 +49,7 @@ void func_00089A60(void)
   int iVar1;
 
   func_00110760(D_002FDF68);
-  D_002FDF68 = 0;
+  *(float *)&D_002FDF68 = 0.0f;
   func_0011B990(D_002FDF58);
   func_0011B990(D_002FDF50);
   func_0011B990(D_002FDF54);
@@ -63,7 +64,7 @@ void func_00089A60(void)
     D_002FDF64 = 0;
     func_0013B380(D_00313B00);
   }
-  D_002FDF5C = 0;
+  D_002FDF5C = 0.0f;
 }
 
 void func_00089B20(int *param_1, undefined4 param_2)
