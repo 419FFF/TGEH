@@ -63,6 +63,8 @@ char __cdecl _func_000FC740(int a, int *b)
 
 unsigned char func_000FC760(unsigned int a,int* p){extern int func_001060A0(...);extern int func_00012D60(...);int* out=(int*)(*p+0x130);out[1]=func_001060A0(*(int*)(p[3]+0x40));out[0]=p[5]+4;func_00012D60(*p,0x1a);return 1;}
 
+unsigned char func_000FC7A0(unsigned int a,int* p){extern int func_001060A0(...);extern int func_00012D60(...);int* out=(int*)(*p+0x130);out[0]=func_001060A0(*(int*)(p[3]+0x40));out[1]=p[5]+4;out[2]=*(int*)p[7];func_00012D60(*p,0x1b);return 1;}
+
 unsigned char func_000FC7E0(unsigned int a,int* p){extern int func_001060A0(...);extern int func_00012D60(...);int* out=(int*)(*p+0x130);out[0]=func_001060A0(*(int*)(p[3]+0x40));out[1]=*(int*)p[5];func_00012D60(*p,0x1c);return 1;}
 
 unsigned char func_000FC820(undefined4 param_1, int *param_2)
