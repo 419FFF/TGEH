@@ -37,6 +37,32 @@ int _func_0009C590(char *name)
   return 0;
 }
 
+int func_0009C6A0(int p, char *name)
+{
+    extern unsigned int D_003104B4;
+    extern int D_0030C630[];
+    int func_0011B4F0(...), func_0011B530(...);
+    char buf[256];
+    unsigned int i;
+    int n = strlen(name);
+    volatile int len = n;
+    if (n == 0)
+        return p;
+    strcpy(buf, *(char **)(p + 0xc));
+    if (buf[0] != 0)
+        strcat(buf, ".");
+    n = strlen(buf);
+    for (i = *(unsigned short *)(p + 0x54) + 1; i < D_003104B4; i++) {
+        if (D_0030C630[i] != 0) {
+            if (func_0011B530(*(char **)(D_0030C630[i] + 0xc), buf, n) != 0)
+                break;
+            if (func_0011B4F0(*(char **)(D_0030C630[i] + 0xc) + n, name) == 0)
+                return D_0030C630[i];
+        }
+    }
+    return 0;
+}
+
 char *_func_0009C7A0(int p, int q)
 {
   int func_0009C510(...), func_0009C590(...), func_0011B4F0(...);
@@ -260,8 +286,8 @@ void _func_0009D1A0(int p)
 {
     char buf[256];
     unsigned int i;
-    *(unsigned char *)(p + 0x10) &= 0xfb;
-    if ((*(unsigned char *)(p + 0x10) & 2) == 0) {
+    *(unsigned int *)(p + 0x10) &= ~4;
+    if ((*(unsigned int *)(p + 0x10) & 2) == 0) {
         strcpy(buf, *(char **)(p + 0xc));
         strcat(buf, ".");
         for (i = *(unsigned short *)(p + 0x54) + 1; i < (unsigned int)_D_003104B4; i++) {
