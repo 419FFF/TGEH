@@ -1,6 +1,49 @@
 /* 16 functions from 0x00089220 to 0x0008A18B, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <string.h>
+
+void func_00089220(void)
+{
+  extern int D_002FDF58, D_002FDF50, D_002FDF54, D_002FDF68;
+  extern char D_002FDF64;
+  extern float D_002FDF5C, D_00307DB4, D_001D28C0;
+  extern char D_001D6DE0[], D_001D6DCC[], D_001D6DB4[], D_001D6D58[], D_001D6D44[], D_001D6D30[];
+  extern int D_002FDF60;
+  int func_000688D0(...);
+  int func_0011BF40(...);
+  int func_0011F890(...);
+  int __stdcall func_00164770(char *, char *, int, int, int, int *, int, int, int, int, int);
+  int __stdcall func_0015CBDC(int);
+  int __stdcall func_0014D2D0(int, int *);
+  int __stdcall func_0016072D(int);
+  int h;
+  float s[9];
+  char *p, *e;
+  int r;
+
+  func_000688D0();
+  D_002FDF58 = func_0011BF40(D_001D6DE0, 0);
+  D_002FDF50 = func_0011BF40(D_001D6DCC, 0);
+  D_002FDF54 = func_0011BF40(D_001D6DB4, 0);
+  p = D_001D6D58;
+  e = p + 1;
+  while (*p++);
+  func_00164770(D_001D6D44, D_001D6D58, p - e, 0, 0, &h, 0, 0, 0, 0, 0);
+  r = func_0015CBDC(h);
+  func_0014D2D0(r, &D_002FDF60);
+  func_0016072D(h);
+  func_000688D0();
+  s[0] = 0.0f;
+  s[1] = 1.0f;
+  s[2] = 1.0f;
+  s[3] = 1.0f;
+  s[4] = 0.0f;
+  s[6] = 0.4f;
+  D_002FDF68 = func_0011F890(D_001D6D30, s);
+  D_002FDF64 = 0;
+  D_002FDF5C = D_00307DB4 - D_001D28C0;
+}
 
 void func_00089320(char a, char b) {
     extern int D_002FDF68, D_00307DF8, D_00313B00, D_001E46B4; extern char D_002FDF64; extern float D_002FDF5C, D_001D290C;
@@ -232,11 +275,11 @@ void func_00089D50(int *param_1, int param_2)
   func_0011CF90(param_2, 0, 0, 0x42480000, 0x3f800000);
 }
 
-void _func_00089EE0(int param_1, int param_2)
+void _func_00089EE0(int param_1, int param_2, int param_3)
 {
-  extern float D_001D2B64, D_001D27EC, D_001D504C, D_001D6784, D_001D411C;
+  extern float D_001D2B64, D_001D27EC, D_001D504C, D_001D411C;
   float func_000957F0(int, int, int);
-  char func_0011DF40(int);
+  unsigned char func_0011DF40(int);
   void func_0011DEF0(int);
   void func_0011DED0(int);
   float func_00131760(void);
@@ -244,25 +287,30 @@ void _func_00089EE0(int param_1, int param_2)
   void func_0011CFC0(int, float);
   float fVar2;
   float fVar3;
-  char cVar1;
+  float fVar4;
+  float scale;
+  int active;
+  int has;
 
-  fVar2 = func_000957F0(param_2 + 0x30, 0, 0);
-  cVar1 = func_0011DF40(param_1);
-  if (fVar2 <= D_001D2B64) {
-    if (cVar1 != '\0') {
-      func_0011DEF0(param_1);
-    }
-  }
-  else {
-    if (cVar1 == '\0') {
+  fVar2 = func_000957F0(param_3 + 0x30, 0, 0);
+  active = fVar2 > D_001D2B64;
+  has = func_0011DF40(param_1);
+  if (active) {
+    if (has == 0) {
       func_0011DED0(param_1);
     }
     fVar3 = func_00131760() + D_001D27EC;
     if (fVar2 < D_001D504C) {
-      fVar3 = fVar2 * D_001D6784 * fVar3;
+      scale = fVar2 * 0.004f;
+      fVar3 = scale * fVar3;
     }
     func_0011CE10(param_1 + 0x54, fVar3);
-    func_0011CFC0(param_1 + 0x54, func_00131760() * D_001D411C);
+    fVar4 = func_00131760() * D_001D411C;
+    func_0011CFC0(param_1 + 0x54, fVar4);
+  }
+  else {
+    if (has == 0) return;
+    func_0011DEF0(param_1);
   }
 }
 
