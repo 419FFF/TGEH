@@ -6,7 +6,7 @@ extern int D_00332738, D_0033273C, D_00332740;
 extern int D_003326AC, D_003323A0, D_0033244C, D_00332340, D_003326D0;
 extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(int *);
 extern void __stdcall __imp__RtlEnterCriticalSection(int *);
-extern void __stdcall RtlLeaveCriticalSection(int *);
+extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(int *);
 int func_001378E0(...);
 int func_00137A20(...);
 int func_00137AB0(...);
@@ -77,7 +77,7 @@ void func_001360A0(float *color,int *surface) {
  D_00332711=1;D_00332714=func_0010BA93();
 }
 
-int _func_00136440(void) { return 0; }
+int _func_00136440(void){return 0;}
 
 void func_00136450(void) {
   RtlEnterCriticalSection(&D_003326AC);
