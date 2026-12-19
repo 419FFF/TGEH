@@ -201,8 +201,17 @@ void func_00115B10(unsigned int param_1)
   D_00326184 = D_00326184 + 1;
 }
 
-void _func_00115D60(void) {
-    D_0032678B = 0;
+unsigned int func_00115D60(unsigned int *src)
+{
+ struct E { unsigned int w[6]; };
+ extern unsigned int D_00326788; extern char D_00326188;
+ E *a=(E*)&D_00326188;
+ unsigned int i;
+ for(i=0;i<D_00326788;i++) if(!*(char*)&a[i]) break;
+ if(i>=D_00326788){ i=D_00326788; D_00326788++; }
+ a[i]=*(E*)src;
+ *(char*)&a[i]=1;
+ return i;
 }
 
 void func_00115DD0(int param_1)
@@ -299,7 +308,7 @@ void func_00115EB0(int param_1, undefined4 param_2, undefined *param_3, undefine
   return;
 }
 
-int __stdcall _func_00115F60(int a1) { return a1; }
+void _func_00115F60(char *p, char on) { extern double D_0032923C_d; extern float D_0032923C; extern float D_001D27B8; float *f = (float*)(p+0x24); if (on) { if (!(*f != D_001D27B8) && *(int*)(p+0x10)) { *(int*)f = *(int*)&D_0032923C; } } else if ((double)*f > (double)D_001D27B8 && *(int*)(p+0x10)) { *(float*)(p+0x20) = (float)(((double)D_0032923C - (double)*f) + (double)*(float*)(p+0x20)); *(int*)f = 0; } }
 
 void _func_00115FC0(float* p, float v) { int mode=*((int*)p+4); if(mode==0) { p[8]=v; } else { float a=p[9]; if(a==0.0f) a=p[9]; switch(mode-1){case 0:p[8]=*(unsigned short*)((char*)p+0x18);break;case 1:p[8]=v;break;case 2:p[8]=*(unsigned short*)((char*)p+0x1a);break;case 3:p[8]=v;break;case 4:p[8]=v;break;} } }
 
