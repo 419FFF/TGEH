@@ -195,7 +195,7 @@ void func_000A3020(undefined4 *param_1, undefined4 param_2, undefined4 param_3, 
 
 void func_000A3070(int p) { int func_0011B990(...); int a=*(int*)(p+4); *(short*)(a+0x2a)-=1; func_0011B990(*(int*)(p+4)); int b=*(int*)(p+0x2c); *(short*)(b+0x2a)-=1; func_0011B990(*(int*)(p+0x2c)); }
 
-void func_000A30A0(int *p,float x) { extern float D_001D27B8,D_001D27B0; int func_000A2F20(...); float f; if(x<D_001D27B8) f=D_001D27B8; else if(D_001D27B0<x) f=D_001D27B0; else f=x; if(p[0]==1) { f=D_001D27B0-f; p[7]=0; p[9]=0x3f800000; p[10]=0x3f800000; p[8]=*(int*)&f; } else if(p[0]==0) {p[9]=*(int*)&f;p[7]=0;p[8]=0;p[10]=0x3f800000;} func_000A2F20(p+1); func_000A2F20(p+11); }
+void func_000A30A0(int *p,float x) { extern float D_001D27B8,D_001D27B0; int func_000A2F20(...); float *q=(float*)p; if(x<D_001D27B8) x=D_001D27B8; else if(x>D_001D27B0) x=D_001D27B0; switch(p[0]) { case 1: q[8]=D_001D27B0-x; p[7]=0; q[9]=1.0f; q[10]=1.0f; break; case 0: q[9]=x; p[7]=0; p[8]=0; q[10]=1.0f; break; } func_000A2F20(p+1); func_000A2F20(p+11); }
 
 void func_000A3130(char a0, int a1) {
     extern char D_00312824;
