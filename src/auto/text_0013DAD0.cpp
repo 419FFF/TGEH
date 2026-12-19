@@ -2,6 +2,7 @@
 #include "common.h"
 
 struct S_0013E290 { unsigned char b; };
+struct S_0013E290b { unsigned char b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
 
 void __fastcall func_0013DAD0(int idx, int type, char *dst)
 {
@@ -137,20 +138,20 @@ void func_0013E290(unsigned int *param_1)
   int func_0013DF30(...);
   int func_0013E140(...);
   unsigned int flags;
-  unsigned char result;
+  S_0013E290 result;
 
   func_0013DF30();
   flags = *param_1;
-  result = 0;
+  result.b = 0;
   if ((flags & 0x40000) != 0) {
-    result = 1;
-    if ((flags & 1) != 0) result |= 2;
-    if ((flags & 2) != 0) result |= 4;
-    if ((flags & 4) != 0) result |= 8;
-    if ((flags & 8) != 0) result |= 0x10;
-    if ((flags & 0x10) != 0) result |= 0x20;
-    if ((flags & 0x100000) != 0) result |= 0x40;
-    if ((flags & 0x20000) != 0) result |= 0x80;
+    result.b = 1;
+    if ((flags & 1) != 0) result.b |= 2;
+    if ((flags & 2) != 0) result.b |= 4;
+    if ((flags & 4) != 0) result.b |= 8;
+    if ((flags & 8) != 0) result.b |= 0x10;
+    if ((flags & 0x10) != 0) result.b |= 0x20;
+    if ((flags & 0x100000) != 0) result.b |= 0x40;
+    if ((flags & 0x20000) != 0) result.b |= 0x80;
   }
   func_0013E140(result);
 }
