@@ -319,12 +319,14 @@ void _func_0012ED80(float *out, float *a, float *b, float t)
 
 void _func_0012EDC0(float *a, float *b)
 {
-    float x = b[2] * a[1] - b[1] * a[2];
-    float y = b[0] * a[2] - b[2] * a[0];
-    float z = b[1] * a[0] - b[0] * a[1];
-    a[2] = z;
-    a[0] = x;
-    a[1] = y;
+  float new_var;
+  float x = (a[1] * b[2]) - (a[2] * b[1]);
+  float y = (a[2] * b[0]) - (a[0] * b[2]);
+  float z = (a[0] * b[1]) - (a[1] * b[0]);
+  new_var = y;
+  a[2] = z;
+  a[0] = x;
+  a[1] = new_var;
 }
 
 void _func_0012EE00(float *out, float *a, float *b)
