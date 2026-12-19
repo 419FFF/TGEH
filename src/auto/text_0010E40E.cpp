@@ -54,7 +54,9 @@ int __stdcall func_0010ED52(unsigned char*ctx,unsigned char*data,void*out){exter
 void *__stdcall func_0010EDC7(unsigned int a,unsigned int b){return 0;}
 #pragma auto_inline(on)
 
+#pragma auto_inline(off)
 int __stdcall func_0010EE47(unsigned int*p,unsigned char*out){return 0;}
+#pragma auto_inline(on)
 
 #pragma optimize("s", on)
 unsigned int *func_0010EEA9(void){extern void *__stdcall func_0010ABA3(unsigned int,unsigned int);extern void __stdcall func_0010AAA3(unsigned int);extern void __stdcall XcSHAInit(void*);unsigned int *p=(unsigned int*)func_0010ABA3(0x7c,0x24830000);if(!p){func_0010AAA3(8);return (unsigned int*)-1;}p[1]=0;p[0]=2;XcSHAInit(p+2);return p;}
