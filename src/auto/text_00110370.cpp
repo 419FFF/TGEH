@@ -5,11 +5,14 @@ struct S_1105E0 { unsigned char pad0[0x23]; unsigned char f23; int f24; int *f28
 
 void func_00110370(unsigned int *src)
 {
+ struct E { unsigned int w[7]; };
  extern unsigned int D_00326114; extern char D_00325310;
- unsigned int i=0;
- if(D_00326114) { char *p=&D_00325310; do {if(*p==0){if(i<D_00326114)goto found;break;} i++;p+=0x1c;} while(i<D_00326114);}
- i=D_00326114;D_00326114++;
- found: {unsigned int *d=(unsigned int *)(&D_00325310+i*0x1c); int n=7; do{*d++=*src++;}while(--n);} ((char *)&D_00325310)[i*0x1c]=1;
+ E *a=(E*)&D_00325310;
+ unsigned int i;
+ for(i=0;i<D_00326114;i++) if(!*(char*)&a[i]) break;
+ if(i>=D_00326114){ i=D_00326114; D_00326114++; }
+ a[i]=*(E*)src;
+ *(char*)&a[i]=1;
 }
 
 void func_001103C0(int param_1)
@@ -22,8 +25,8 @@ void func_001103C0(int param_1)
 void func_001103D0(void)
 {
  extern int D_00326134,D_00326114,D_00326110,D_00326128,D_0032612C; int func_00110370(...);
- unsigned char local[28];
- if(D_00326134==0){D_00326114=0;*(int *)(local+0x18)=0;*(int *)(local+0x14)=0;*(int *)(local+0xc)=0;*(int *)(local+0x10)=0;D_00326110=func_00110370((int *)local);D_00326128=0;D_0032612C=0;}
+ int local[7];
+ if(D_00326134==0){D_00326114=0;local[4]=0;local[3]=0;local[1]=0;local[2]=0;D_00326110=func_00110370(local);D_00326128=0;D_0032612C=0;}
  D_00326134++;
 }
 
