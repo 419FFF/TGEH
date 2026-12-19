@@ -302,6 +302,25 @@ void __fastcall func_0013FD91(char *self, unsigned int value, unsigned int base,
 
 int _func_0013FDCF(int value,char *out,int base) { extern void __fastcall func_0013FD91(char*, ...); if(base==10 && value<0) func_0013FD91(out,10,1); else func_0013FD91(out,base,0); return (int)out; }
 
+extern "C" void * __cdecl _exception_info(void);
+__declspec(noreturn) void func_00142A90(void);
+#pragma optimize("s", on)
+void __stdcall func_0013FE5B(void *ptr, unsigned size, int count, void (__fastcall *dtor)(void *))
+{
+    __declspec(noreturn) extern void func_00142A90_nr(void);
+    unsigned long **ep;
+    unsigned long *rec;
+    int r;
+    __try {
+        while (--count >= 0) {
+            ptr = (char *)ptr - size;
+            dtor(ptr);
+        }
+    } __except (ep = (unsigned long **)_exception_info(), rec = *ep, (*rec != 0xe06d7363 ? 0 : (func_00142A90_nr(), 0)), r = 0, r) {
+    }
+}
+#pragma optimize("", on)
+
 #pragma optimize("s", on)
 int _func_0013FA6B(double x)
 {
