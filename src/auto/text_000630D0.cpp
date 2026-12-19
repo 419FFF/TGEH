@@ -183,24 +183,18 @@ void __fastcall _func_00063690(int, int *self)
 }
 
 void _func_00063700(void) {
- extern int D_002F7308, D_002EF6F4;
+ extern int D_002EF6F4[];
+ extern int D_002F7308;
  int func_00116FB0(...), func_00068A40(...);
- int outer=0;
- int *record=&D_002EF6F4;
- if (D_002F7308 > 0) {
-  do {
-   int inner=0;
-   if (record[0] > 0) {
-    int *entry=record-0x3c;
-    do { func_00116FB0(*entry); ++inner; ++entry; } while(inner < record[0]);
-   }
-   int *object=(int *)record[-0x7b];
-   if(object) { func_00068A40(object[0]); func_00116FB0(object); }
-   record[-0x7b]=0;
-   record[-0x3e]=0;
-   ++outer;
-   record += 0x7e;
-  } while(outer < D_002F7308);
+ int i, j;
+ for (j = 0; j < D_002F7308; j++) {
+  int *record = &D_002EF6F4[j * 0x7e];
+  for (i = 0; i < record[0]; i++)
+   func_00116FB0(record[i - 0x3c]);
+  int *object=(int *)record[-0x7b];
+  if(object) { func_00068A40(object[0]); func_00116FB0(object); }
+  record[-0x7b]=0;
+  record[-0x3e]=0;
  }
 }
 
@@ -473,7 +467,7 @@ void func_00063F40(void) {
     D_002F7328 = 0;
 }
 
-void _func_00063F60(int p,int a,int b){extern int _D_002F732C,_D_002F7330,_D_002F7334,_D_002F7338,_D_002F733C,_D_002F7340,_D_002F7344;if(p){_D_002F732C=*(int*)p;_D_002F7330=*(int*)(p+4);_D_002F7334=*(int*)(p+8);}else{_D_002F732C=0;_D_002F7330=0;_D_002F7334=0;}_D_002F7338=a;_D_002F733C=b;_D_002F7340=0;_D_002F7344=0x3f800000;}
+void _func_00063F60(int *p,int a,int b){extern volatile int _D_002F732C,_D_002F7330,_D_002F7334,_D_002F7338,_D_002F733C,_D_002F7340,_D_002F7344;if(p){_D_002F732C=p[0];_D_002F7330=p[1];_D_002F7334=p[2];}else{_D_002F732C=0;_D_002F7330=0;_D_002F7334=0;}_D_002F7338=a;_D_002F733C=b;_D_002F7340=0;_D_002F7344=0x3f800000;}
 
 extern float D_002F7324, D_001D27B8, D_001E461C, D_002EECA4, D_002EECAC, D_001D54E4, D_002F7328, D_001D54E0, D_001D27B0, D_001D54DC;
 float func_00131250(float);
