@@ -110,7 +110,29 @@ void func_00070370(void) {
     func_00137AB0();
 }
 
-void func_00070380(int x,int *p) { int a[22]={0}; float b[4]={0,0,1,1}; a[11]=4;a[12]=5;a[20]=6;a[21]=2;func_00133F30(a);func_0011E4A0(p[0],p[1],p[2],p[3],a,b+2,x,1.0f);func_000688D0(); }
+void func_00070380(int x, int *p)
+{
+    int a[21];
+    float r[4];
+    memset(a, 0, sizeof(a));
+    a[0] = 0;
+    a[1] = 0;
+    a[2] = 0;
+    a[6] = 0;
+    a[12] = 0;
+    a[17] = 0;
+    a[10] = 4;
+    a[11] = 5;
+    a[18] = 6;
+    a[19] = 2;
+    func_00133F30(a);
+    r[0] = 0.0f;
+    r[1] = 0.0f;
+    r[2] = 1.0f;
+    r[3] = 1.0f;
+    func_0011E4A0(p[0], p[1], p[2], p[3], r, r + 2, x, 0x3f800000);
+    func_000688D0();
+}
 
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
