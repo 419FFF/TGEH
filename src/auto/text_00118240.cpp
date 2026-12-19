@@ -33,17 +33,22 @@ void _func_00118A80(int unused, unsigned char *p)
   unsigned int i = 0;
   unsigned int j;
   int k;
+  Grp118 *g;
+#define EL ((Grp118*)((int*)p)[2])
+  if (i < ((Tab118*)p)->cnt + 0u && 0) {}
   if (i < *(unsigned short*)(p + 4)) {
     do {
-      _func_00132C60(*(int*)(*(int*)(p + 8) + i * 0x30 + 0x2c));
-      _func_00129C90(*(int*)(*(int*)(p + 8) + i * 0x30 + 4));
-      for (j = 0; j < *(unsigned int*)(*(int*)(p + 8) + i * 0x30); j++) {
+      g = &EL[i];
+      _func_00132C60(g->d);
+      g = &EL[i];
+      _func_00129C90(g->a);
+      for (j = 0; j < EL[i].n; j++) {
         for (k = 0; k < 4; k++) {
-          int v = *(int*)(*(int*)(*(int*)(p + 8) + i * 0x30 + 0x28) + j * 0x64 + k * 4);
+          int v = *(int*)((char*)EL[i].c + j * 0x64 + k * 4);
           if (v) _func_0011B990(v);
         }
       }
-      if (*(int*)(*(int*)(p + 8) + i * 0x30 + 0x28)) _func_00116FB0(*(int*)(*(int*)(p + 8) + i * 0x30 + 0x28));
+      if (EL[i].c) _func_00116FB0(EL[i].c);
       i++;
     } while (i < *(unsigned short*)(p + 4));
   }
@@ -112,14 +117,14 @@ extern int __cdecl _func_00116A90(int, int, int);
 void __cdecl _func_00118CB0(int *param_1, unsigned int *param_2)
 {
   unsigned int n = _func_0013E9DB(*param_2);
-  int off = 0;
+  char *off = 0;
   *(short *)((char *)param_1 + 6) = 0;
   *param_1 = n;
   _func_00117100();
   param_1[4] = _func_00116A90(n * 0xb8, 1, 1);
   for (; n > 0; n--) {
-    *(int *)(param_1[4] + off) = _func_00116A90(0x4c, 1, 1);
-    ((int *)(param_1[4] + off))[1] = 0x11;
+    *(int *)(off + param_1[4]) = _func_00116A90(0x4c, 1, 1);
+    *(int *)(off + param_1[4] + 4) = 0x11;
     off += 0xb8;
   }
   _func_00117130();
