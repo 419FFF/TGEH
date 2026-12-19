@@ -240,8 +240,14 @@ long long * __stdcall func_0010AB75(long long *out, unsigned int n) { unsigned l
 
 void *__stdcall func_0010ABA3(unsigned int size,int flags){extern unsigned int D_001E62B8[4];void *__stdcall func_0010C4DD(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int);void *__stdcall func_0010C49A(unsigned int,unsigned int,unsigned int,unsigned int);void *__stdcall func_0010C45F(unsigned int,unsigned int);unsigned int t,prot;void*r;if(flags<0){if(!(flags&0xf000000))flags=(flags&0xfcffffff)|0xc000000;t=((unsigned int)flags>>24)&15;prot=D_001E62B8[((unsigned int)flags>>28)&3];if(t==1)r=func_0010C4DD(size,0,0xffffff,0x1000,prot);else r=func_0010C49A(size,0xffffffff,1<<t,prot);if(r&&(flags&0x40000000)){unsigned int i;for(i=0;i<size;i++)((unsigned char*)r)[i]=0;}}else r=func_0010C45F(size,((unsigned int)flags>>24)&0x40);return r;}
 
-#pragma optimize("y", off)
-void __stdcall func_0010AC43(void*p,unsigned int f){extern void __stdcall MmFreeContiguousMemory(void*);void __stdcall func_0010C47C(void*);if(f&0x80000000)MmFreeContiguousMemory(p);else func_0010C47C(p);}
+#pragma optimize("y", on)
+void __stdcall func_0010AC43(void *p, unsigned int flags) {
+ extern void __stdcall MmFreeContiguousMemory(void *);
+ void __stdcall func_0010C47C(void *);
+ if (flags & 0x80000000) MmFreeContiguousMemory(p);
+ else func_0010C47C(p);
+}
+#pragma optimize("", on)
 int __stdcall func_0010AC5D(void *file,unsigned int expected) { extern int __stdcall NtOpenFile(void*,unsigned int,void*,void*,unsigned int,unsigned int); extern int __stdcall NtQueryVolumeInformationFile(void*,void*,void*,unsigned int,unsigned int); extern int __stdcall NtClose(void*); unsigned char oa[12],iosb[8],info[16]; unsigned int attr=0x40; int status; status=NtOpenFile(&file,0x100001,&attr,oa,3,0x800021); if(status<0) return status; status=NtQueryVolumeInformationFile(file,iosb,info,0x18,3); NtClose(file); if(status>=0&&*(unsigned int*)(info+0x10)**(unsigned int*)(info+0x0c)!=expected) status=0xc000014f; return status; }
 
 #pragma optimize("s", on)
