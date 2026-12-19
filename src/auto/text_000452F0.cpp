@@ -251,9 +251,21 @@ void func_000459A0(int param_1, undefined1 param_2)
   return;
 }
 
-void __cdecl _func_000459C0(int *q, int *p) { int _func_0012E6D0(...), _func_0012EE00(...); float _func_0012EA60(...); char x[12], y[12]; _func_0012E6D0(x,p+4,p); _func_0012E6D0(y,p+8,p); _func_0012EE00(q,x,y); _func_0012EA60(q); }
+void __cdecl _func_000459C0(float *q, const float *p)
+{
+    void _func_0012E6D0(float *, const float *, const float *);
+    void _func_0012EE00(float *, const float *, const float *);
+    float _func_0012EA60(float *);
+    float x[3];
+    float y[3];
 
-unsigned char _func_00045A10(int s,int* b){int _func_00106070(...);int a=b[0];if(a&&a!=*(int*)(s+0x68)-1){int c=b[1];if(c&&c!=*(int*)(s+0x6c)-1){int x=_func_00106070(*(int*)(s+0x68),b);unsigned char v=*(unsigned char*)(x+*(int*)(s+0xc4));return (v>>2)&1;}}return 1;}
+    _func_0012E6D0(x, p + 4, p);
+    _func_0012E6D0(y, p + 8, p);
+    _func_0012EE00(q, x, y);
+    _func_0012EA60(q);
+}
+
+unsigned char _func_00045A10(int s,int* b){int _func_00106070(...);int a=b[0];if(a&&a!=*(int*)(s+0x68)-1){int c=b[1];if(c&&c!=*(int*)(s+0x6c)-1){int x=_func_00106070(*(int*)(s+0x68),b);struct F{unsigned char a:2,f:1;};return ((struct F*)(x+*(int*)(s+0xc4)))->f;}}return 1;}
 
 extern unsigned int _D_001D2E34, _D_001D2E38;
 extern unsigned short _D_001D2E30;
