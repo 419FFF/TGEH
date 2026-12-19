@@ -113,9 +113,15 @@ float func_00131260(float a0) {
 #pragma intrinsic(sin)
 #pragma intrinsic(cos)
 extern void sincos(double, double *, double *);
-void func_00131270(float x, float *s, float *c) {
-    *s = (float)sin(x);
-    *c = (float)cos(x);
+void func_00131270(float x, float *s, float *c)
+{
+  double new_var2;
+  double new_var;
+  new_var2 = sin(x);
+  new_var2 = cos(x);
+  new_var = new_var2;
+  *s = (float) new_var;
+  *c = (float) new_var2;
 }
 
 float func_00131290(float param_1, float param_2, float param_3) {
@@ -128,11 +134,13 @@ float func_00131290(float param_1, float param_2, float param_3) {
     return param_3;
 }
 
-float func_001312C0(float param_1, float param_2) {
-    if (param_1 >= param_2) {
-        return param_1;
-    }
-    return param_2;
+float func_001312C0(volatile float param_1, volatile float param_2)
+{
+  if (param_1 < (param_2 + 1))
+  {
+    return param_1;
+  }
+  return param_2;
 }
 
 float func_001312E0(float a, float b)
@@ -228,18 +236,15 @@ void _func_001318D0(unsigned int a,char*p){int func_0013B1E0(unsigned int);int f
 
 void func_00131990(char *param_1)
 {
-  int func_0013B1E0(...);
+  char *func_0013B1E0(...);
   char cVar1;
-  char *pcVar2;
-  
-  pcVar2 = (char *)func_0013B1E0();
-  do {
-    cVar1 = *param_1;
-    param_1 = param_1 + 1;
-    *pcVar2 = cVar1;
-    pcVar2 = pcVar2 + 1;
-  } while (cVar1 != '\0');
-  return;
+  char *s = param_1;
+  char *d = func_0013B1E0();
+  while (1) {
+    cVar1 = *s++;
+    *d++ = cVar1;
+    if (cVar1 == 0) break;
+  }
 }
 
 void _func_001319B0(char *out,unsigned int size){extern char *_func_0013B1E0(void);char *src=_func_0013B1E0();char *end=src;while(*end)end++;unsigned int n=(unsigned int)(end-src-1);if(size<=n){unsigned int i=0;while(i<size-1){out[i]=src[i];i++;}out[size-1]=0;return;}int off=(int)out-(int)src;do{char c=*src;*(char*)((int)src+off)=c;src++;}while(src[-1]);}
