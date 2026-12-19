@@ -30,15 +30,11 @@ void _func_00142085(void *a, int b, int c, void *d) { extern int _D_001E20E0; ex
 
 void func_00142138(void)
 {
-  int func_00142880(...);
-  int iVar1;
-  
-  iVar1 = func_00142880();
-  if (0 < *(int *)(iVar1 + 0x80)) {
-    iVar1 = func_00142880();
-    *(int *)(iVar1 + 0x80) = *(int *)(iVar1 + 0x80) + -1;
+  int *func_00142880(...);
+  if (0 < func_00142880()[0x20]) {
+    int *p = &func_00142880()[0x20];
+    --*p;
   }
-  return;
 }
 
 int _func_00142153(void *a, int b) { extern int _D_001E20F8; extern void _func_0013EEE4(int,int); extern void _func_0013F5D2(int,int); extern void _func_0013EF1F(void); _func_0013EEE4((int)&_D_001E20F8,8); if(a) { int *q=*(int **)((char *)a+0x1c); int x=q[1]; if(x) _func_0013F5D2(x,*(int *)((char *)a+0x18)); } _func_0013EF1F(); return b != 0; }
