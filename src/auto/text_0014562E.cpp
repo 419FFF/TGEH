@@ -303,9 +303,9 @@ int __stdcall func_0014615E(void *a,int b) { RtlInitializeCriticalSection(a); re
 
 int _func_0014616E(int a,int b) { extern int _D_001E26D0; extern int D_0037BCB4; extern int _func_0013EEE4(...); extern void _func_0013EF1F(void); _func_0013EEE4(&_D_001E26D0,0x10); if(D_0037BCB4==0) { D_0037BCB4=0; } int r=((int (__cdecl *)(int,int))D_0037BCB4)(a,b); _func_0013EF1F(); return r; }
 
-int _func_001461CF(int value) { extern int D_0037BCB8; int f=D_0037BCB8; if(f==0)return 0; int result=((int (__cdecl *)(int))f)(value); if(result==0) return 0; return 1; }
-
 #pragma optimize("s", on)
+int _func_001461CF(int value) { extern int (__cdecl *D_0037BCB8)(int); if (D_0037BCB8 != 0 && D_0037BCB8(value) != 0) return 1; return 0; }
+#pragma optimize("", on)
 int _func_001461EA(F92 *f)
 {
   int _func_0014546B(...);
