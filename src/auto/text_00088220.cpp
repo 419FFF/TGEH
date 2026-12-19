@@ -297,20 +297,17 @@ void *memcpy(void *,const void *,unsigned int);
 void _func_00088840(unsigned int p) {
  int func_0011BDD0(...),func_000B5240(...); extern int D_002FDF4C;
  int s;
+ unsigned int i;
  if(D_002FDF4C==0)return;
  s=func_0011BDD0(*(unsigned int*)(p+0xe0),0);
  if(s){
-  unsigned short n=*(unsigned short*)(s+4);
-  if(n && *(int*)(p+0x128)==0){
-   int d=func_000B5240(D_002FDF4C,n);*(int*)(p+0x12c)=d;
-   if(d){unsigned int count=*(unsigned short*)(s+4);*(int*)(p+0x128)=count;
-    unsigned int i=0;
-    do {
-     struct Copy100 *src=(struct Copy100*)(*(unsigned int*)(s+8)+0x28+i*0x30);
-     struct Copy100 *dst=(struct Copy100*)(d+i*0x64);
-     *dst=*src;
-     i++;
-    } while(i<count);
+  if(*(unsigned short*)(s+4) && *(int*)(p+0x128)==0){
+   *(int*)(p+0x12c)=func_000B5240(D_002FDF4C,*(unsigned short*)(s+4));
+   if(*(int*)(p+0x12c)){
+    *(unsigned int*)(p+0x128)=*(unsigned short*)(s+4);
+    for(i=0;i<*(unsigned int*)(p+0x128);i++){
+     *(struct Copy100*)(*(int*)(p+0x12c)+i*0x64)=**(struct Copy100**)(*(int*)(s+8)+i*0x30+0x28);
+    }
    }
   }
   --*(short*)(*(unsigned int*)(p+0xe0)+0x2a);
@@ -491,25 +488,53 @@ void func_00088F00(void) {
 
 void func_00088F10(unsigned char idx, int val)
 {
-  extern int D_00331DC0[], D_0015A0F0[], D_001D5BF0[], D_00159EE8;
+  extern int D_00331DC0[], D_0015A0F0[], D_001D5BF0[], D_00159EE8, D_001D5E10[];
   void __fastcall func_001496B0(int, int);
-  void __stdcall func_00149680(int);
-  void __stdcall func_00149ED0(int);
-  unsigned n = idx;
+  void __stdcall func_00149680(int); void __stdcall func_00149ED0(int); void __stdcall func_00149A30(int);
+  void __stdcall func_00149DA0(int); void __stdcall func_00149DF0(int); void __stdcall func_00149E50(int);
+  void __stdcall func_00149B30(int); void __stdcall func_0014A900(int); void __stdcall func_0014A990(int);
+  void __stdcall func_0014AA30(int); void __stdcall func_00149A80(int); void __stdcall func_00149AF0(int);
+  void __stdcall func_00149B70(int); void __stdcall func_00149CC0(int); void __stdcall func_00149D40(int);
+  void __stdcall func_001499B0(int); void __stdcall func_0014AC70(int); void __stdcall func_0014ACF0(int);
+  void __stdcall func_0014AC10(int); void __stdcall func_0014AC40(int); void __stdcall func_001499F0(int);
+  void __stdcall func_00149BD0(int); void __stdcall func_0014AD40(int); void __stdcall func_00149C40(int);
+  void __stdcall func_0014AAA0(int); void __stdcall func_0014AAD0(int); void __stdcall func_0014AB40(int);
+  void __stdcall func_0014ABB0(int); void __stdcall func_0014ABD0(int); void __stdcall func_0014ABF0(int);
+  int n = idx;
   if (D_00331DC0[n] == val) return;
-  if (n < 0x5c) {
-    func_001496B0(*(int *)((char *)0x001D5E10 + n * 4), val);
-    D_0015A0F0[n] = val;
-    D_00331DC0[n] = val;
-    return;
-  }
-  if (n < 0x88) {
-    D_00159EE8 |= D_001D5BF0[n];
-    D_0015A0F0[n] = val;
-    D_00331DC0[n] = val;
-    return;
-  }
-  if (n == 0x88) { func_00149680(val); D_00331DC0[n] = val; return; }
-  if (n == 0x89) { func_00149ED0(val); D_00331DC0[n] = val; return; }
+  if (n < 0x5c) { func_001496B0(D_001D5E10[n], val); D_0015A0F0[n] = val; D_00331DC0[n] = val; return; }
+  if (n < 0x88) { D_00159EE8 |= D_001D5BF0[n]; D_0015A0F0[n] = val; D_00331DC0[n] = val; return; }
+  if (n == 0x88) func_00149680(val);
+  else if (n == 0x89) func_00149ED0(val);
+  else if (n == 0x8a) func_00149A30(val);
+  else if (n == 0x8b) func_00149DA0(val);
+  else if (n == 0x8c) func_00149DF0(val);
+  else if (n == 0x8d) func_00149E50(val);
+  else if (n == 0x8e) func_00149B30(val);
+  else if (n == 0x8f) func_0014A900(val);
+  else if (n == 0x90) func_0014A990(val);
+  else if (n == 0x91) func_0014AA30(val);
+  else if (n == 0x93) func_00149A80(val);
+  else if (n == 0x92) func_00149AF0(val);
+  else if (n == 0x94) func_00149B70(val);
+  else if (n == 0x95) func_00149CC0(val);
+  else if (n == 0x96) func_00149D40(val);
+  else if (n == 0x97) func_001499B0(val);
+  else if (n == 0x98) func_0014AC70(val);
+  else if (n == 0x99) func_0014ACF0(val);
+  else if (n == 0x9a) func_0014AC10(val);
+  else if (n == 0x9b) func_0014AC40(val);
+  else if (n == 0x9c) func_001499F0(val);
+  else if (n == 0x9d) func_00149BD0(val);
+  else if (n == 0x9e) func_0014AD40(val);
+  else if (n == 0x9f) func_00149C40(val);
+  else if (n == 0xa0) func_0014AAA0(val);
+  else if (n == 0xa1) func_0014AAD0(val);
+  else if (n == 0xa2) func_0014AB40(val);
+  else if (n == 0xa3) func_0014ABB0(val);
+  else if (n == 0xa4) func_0014ABD0(val);
+  else if (n == 0xa5) func_0014ABF0(val);
+  else return;
+  D_00331DC0[n] = val;
 }
 
