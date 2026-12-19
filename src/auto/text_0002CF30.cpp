@@ -247,6 +247,33 @@ unsigned char __fastcall func_0002D4F0(int *param_1)
   return 0;
 }
 
+void func_0002D720(int param_1)
+{
+    extern char D_002EDCD0;
+    extern void (*D_002EEAB4)(void);
+    extern unsigned int D_00325160;
+    extern int D_00325218;
+    extern int D_00325188;
+    void func_000A2990(int);
+    char func_001074C0(int, int);
+    void func_00107BF0(int, int);
+    **(int **)(param_1 + 0x110) = 2;
+    func_000A2990(0);
+    D_002EDCD0 = 0;
+    if (D_002EEAB4)
+        D_002EEAB4();
+    for (unsigned u = 0; u < D_00325160; ++u) {
+        int x = *(int *)(D_00325218 + u * 4);
+        if (*(unsigned short *)(x + 2) == D_00325188) {
+            if (*(int *)(x + 0x14)) {
+                if (func_001074C0(param_1, x))
+                    func_00107BF0(*(int *)(D_00325218 + u * 4), 0);
+            } else
+                func_00107BF0(x, 0);
+        }
+    }
+}
+
 #pragma optimize("s", on)
 #pragma optimize("y", off)
 void func_0002D7B0(int param_1, char param_2) {
