@@ -236,7 +236,7 @@ void __stdcall func_0010AB4D(void *a0, void *a1, const char *a2)
   ((int *) a0)[new_var] = 0x80;
 }
 
-long long * __stdcall func_0010AB75(long long *out, unsigned int n) { unsigned long long x; if(n==0xffffffff) return 0; x=(unsigned long long)n*10000; *out=-(long long)x; return out; }
+long long * __stdcall func_0010AB75(long long *out, unsigned int n) { if(n==0xffffffff) return 0; *out=(unsigned long long)n*10000u; *out=-*out; return out; }
 
 void *__stdcall func_0010ABA3(unsigned int size,int flags){extern unsigned int D_001E62B8[4];void *__stdcall func_0010C4DD(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int);void *__stdcall func_0010C49A(unsigned int,unsigned int,unsigned int,unsigned int);void *__stdcall func_0010C45F(unsigned int,unsigned int);unsigned int t,prot;void*r;if(flags<0){if(!(flags&0xf000000))flags=(flags&0xfcffffff)|0xc000000;t=((unsigned int)flags>>24)&15;prot=D_001E62B8[((unsigned int)flags>>28)&3];if(t==1)r=func_0010C4DD(size,0,0xffffff,0x1000,prot);else r=func_0010C49A(size,0xffffffff,1<<t,prot);if(r&&(flags&0x40000000)){unsigned int i;for(i=0;i<size;i++)((unsigned char*)r)[i]=0;}}else r=func_0010C45F(size,((unsigned int)flags>>24)&0x40);return r;}
 
