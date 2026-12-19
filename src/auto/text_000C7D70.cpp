@@ -399,9 +399,35 @@ void func_000C85E0(void)
   }
 }
 
-#pragma optimize("y", off)
-void func_000C8AA0(void){extern unsigned int D_001E495C,D_001E4960,D_00316180[16],D_00316928;int func_0012F7A0(...),func_0012F120(...),func_0012FCF0(...),func_0012F250(...),func_001105E0(...);unsigned char b[0xd8];unsigned int v[3];v[1]=D_001E495C;v[2]=D_001E4960;v[0]=0;func_0012F7A0(v,D_00316180);func_0012F120(b+0xa8);func_0012FCF0(b+0xac,0);func_0012F250(b+0x3c,b+0xb8,b+0x74);*(unsigned int*)(b+0x70)=v[0];*(unsigned int*)(b+0x74)=v[1];*(unsigned int*)(b+0x7c)=v[2];func_001105E0(*(unsigned int*)(D_00316928+0x2c),b+0x44,0);}
 #pragma optimize("y", on)
+void func_000C8AA0(void)
+{
+  extern Mtx_C85E0 D_00316180;
+  extern float D_001E495C, D_001E4960;
+  int func_0012F7A0(...);
+  int func_0012F120(...);
+  void func_0012FCF0(void *, float);
+  int func_0012F250(...);
+  int func_001105E0(...);
+  extern int D_00316928;
+  __declspec(align(16)) Mtx_C85E0 m;
+  __declspec(align(16)) float v[4];
+  __declspec(align(16)) char out[0x40];
+  __declspec(align(16)) char b[0x40];
+  v[1] = D_001E495C;
+  v[2] = D_001E4960;
+  v[0] = 0.0f;
+  m = D_00316180;
+  func_0012F7A0(v, &m);
+  func_0012F120(b);
+  func_0012FCF0(b, 0.0f);
+  func_0012F250(out, b, &m);
+  *(float *)(out + 0x30) = v[0];
+  *(float *)(out + 0x34) = v[1];
+  *(float *)(out + 0x38) = v[2];
+  func_001105E0(*(int *)(D_00316928 + 0x2c), out, 0);
+}
+#pragma optimize("", on)
 void func_000C8B60(void)
 {
   extern Mtx_C85E0 D_00316180;
