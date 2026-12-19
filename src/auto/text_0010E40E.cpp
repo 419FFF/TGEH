@@ -50,7 +50,9 @@ void __stdcall func_0010ECE0(void*c,unsigned char*p,unsigned int n,void*out){uns
 
 int __stdcall func_0010ED52(unsigned char*ctx,unsigned char*data,void*out){extern unsigned char _D_0000FFFF;extern int __stdcall func_0010F279(const void*,unsigned int*,unsigned char*,unsigned int,unsigned int*);extern void __stdcall func_0010EC79(unsigned char*,unsigned int,void*);extern void __stdcall func_0010ECE0(void*,unsigned char*,unsigned int,void*);extern void __stdcall XcSHAUpdate(void*,void*,unsigned int);unsigned char tmp[256];unsigned int a,b;unsigned char *key=XboxHDKey;int i;unsigned char any=0;for(i=0;i<16;i++)any|=key[i];if(!any){func_0010F279(&_D_0000FFFF,&a,tmp,256,&b);key=tmp+54;}func_0010EC79(key,16,ctx+8);XcSHAUpdate(ctx+8,data,20);func_0010ECE0(ctx+8,key,16,out);return 1;}
 
+#pragma auto_inline(off)
 void *__stdcall func_0010EDC7(unsigned int a,unsigned int b){return 0;}
+#pragma auto_inline(on)
 
 int __stdcall func_0010EE47(unsigned int*p,unsigned char*out){return 0;}
 
@@ -60,6 +62,14 @@ unsigned int *func_0010EEA9(void){extern void *__stdcall func_0010ABA3(unsigned 
 int __stdcall func_0010EEDF(int *ctx,int data,int n){extern void __stdcall XcSHAUpdate(int,int,unsigned int);XcSHAUpdate((int)(ctx+2),data,n);return 0;}
 #pragma optimize("", on)
 int __stdcall func_0010EEF9(void*a,void*b){extern void __stdcall XcSHAFinal(void*,void*);extern int __stdcall func_0010AC43(void*,unsigned int);if(b)XcSHAFinal((char*)a+8,b);func_0010AC43(a,0x24830000);return 0;}
+
+#pragma optimize("s", on)
+int __stdcall func_0010EF23(unsigned int a, unsigned int b){extern void __stdcall func_0010AAA3(unsigned int);extern int D_003252D8;
+if(a<2) return (int)func_0010EDC7(a,b);
+if(a==2||a==4) return (int)func_0010EEA9();
+if(a==8) return ((int (__stdcall *)(unsigned int))D_003252D8)(a);
+func_0010AAA3(0x32);return -1;}
+#pragma optimize("", on)
 
 #pragma optimize("y", on)
 extern unsigned int *D_00010118;
