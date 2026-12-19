@@ -156,15 +156,24 @@ void _func_00073B40(unsigned char flags) {
 }
 
 void func_00073DD0(void) {
- extern int D_002FA574,D_002FA544,D_002FA380[]; extern unsigned char D_002FA3D8[],D_002FA4F8[];
+ extern int D_002FA574,D_002FA544,D_002FA380[]; extern unsigned char D_002FA3D8[];
  extern float D_001D2E24,D_001D2A24,D_001D27B0,D_001E3EF8,D_001D6018,D_001D3E00;
- struct Entry { char *text; int unk; void (*callback)(int); }; int *out=(int*)D_002FA3D8; int i=0,offset=0; D_002FA574=0;
- do { struct Entry *entry=(struct Entry *)(*(int *)(D_002FA380+D_002FA544)+offset); if(entry->text&&entry->text[0]=='-') return;
- out[0]=0x436b0000;out[1]=0x44750000;out[6]=0;out[7]=0;out[8]=0;
- *(float*)(out+3)=(float)((longdouble)i*D_001D2E24+D_001D2A24);
- { longdouble t=(longdouble)D_001D27B0/(longdouble)D_001E3EF8*D_001D6018; *(float*)(out+4)=(float)t; *(float*)(out+5)=(float)(((longdouble)D_001D27B0-t*t)*D_001D3E00); }
- if(entry->callback)entry->callback(-1);++i;out+=9;offset+=0xc;
- } while ((unsigned char*)out<D_002FA4F8);
+ MenuMotion737 *m = (MenuMotion737 *)D_002FA3D8;
+ int i;
+ D_002FA574 = 0;
+ for (i = 0; i < 8; i++) {
+   MenuEntry737 *entry = (MenuEntry737 *)D_002FA380[D_002FA544] + i;
+   float t, u;
+   if (entry->text && entry->text[0] == '-') return;
+   m[i].y = 980.0f; m[i].x = 235.0f;
+   m[i].d = 0.0f; m[i].active = 0; m[i].enabled = 0;
+   m[i].a = i * D_001D2E24 + D_001D2A24;
+   t = D_001D27B0 / D_001E3EF8 * D_001D6018;
+   m[i].b = t;
+   u = D_001D27B0 - t;
+   m[i].c = (D_001D27B0 - u * u) * D_001D3E00;
+   if (entry->callback) entry->callback(-1);
+ }
 }
 
 void func_00073EA0(int param_1)
@@ -192,10 +201,11 @@ void func_00073EC0(void) {
  char save[32]; int i=0;
  char a=D_0031151A,b=D_0031151B;
  do { save[i]=D_003104B8[i]; } while(save[i++] != 0);
+ char c=D_00311516; char d=D_00311515; int e=*(int*)&D_00311518;
  func_00103430(D_002FA548); func_00103430(D_002FA59C); func_0009F010();
  i=0; do { D_003104B8[i]=save[i]; } while(save[i++] != 0);
  D_0031151A=a; D_0031151B=b;
- D_00311518=D_00311518; D_00311514=3;
+ D_00311518=(short)e; D_00311515=d; D_00311516=c; D_00311514=3;
  D_00313A78=a; D_00313A7A=b;
 }
 
