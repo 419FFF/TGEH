@@ -211,7 +211,7 @@ void func_00128800(int param_1, int param_2)
 {
   int func_0011BB00(...);
   func_0011BB00(*(int *)(param_1 + 0xec + param_2 * 0x14));
-  *(unsigned char *)(param_1 + 0x21) |= 0x40;
+  *(unsigned short *)(param_1 + 0x20) |= 0x4000;
 }
 
 void func_00128830(int a0) {
@@ -230,6 +230,9 @@ void func_00128870(int param_1, undefined4 param_2)
   *(undefined4 *)(param_1 + 0x104) = param_2;
   return;
 }
+
+void func_0013AC50(int);
+void func_00128960(int p, float v) { *(float *)(p+0x10c)=(float)(long double)v; int q=*(int *)(p+0xf0); if(q) func_0013AC50(q); }
 
 void func_00128990(int param_1, char param_2)
 {
