@@ -188,9 +188,15 @@ void func_00057280(int param_1)
 }
 
 void _func_000572F0(int p) {
- int *o=(int *)_func_00116A90(0x254,1,1); *(int **)(p+0x110)=o; *o=10; _func_0004FA80(p,o);
+ int **s=(int **)(p+0x110);
+ int *o=(int *)_func_00116A90(0x254,1,1); *s=o; *o=10;
+ p=(int)(s-0x44);
+ _func_0004FA80(p,o);
  if (_func_0013F2E9(**(int **)(p+0x1c),&_D_001D5180)==0 || _func_0013F2E9(**(int **)(p+0x1c),&_D_001D5174)==0) { o[2]=0; o[1]=0; o[5]=0; }
- o[0x19]=*(int *)(p+0x134); o[0x20]=__ftol2()*2; o[0x1a]=_func_00048720(_D_00307D10,o[0x20],o[0x19],p);
+ o[0x19]=*(int *)(p+0x134);
+ int q=o[0x19];
+ o[0x20]=(unsigned int)(*(float *)(p+0x138) / *(float *)(q+0x74))*2;
+ o[0x1a]=_func_00048720(_D_00307D10,o[0x20],o[0x19],p);
  _func_00056D50(p,o); _func_00048820(*(int *)(o[0x1a]+8),o+0x4e);
 }
 
