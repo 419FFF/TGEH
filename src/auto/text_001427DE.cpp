@@ -83,13 +83,15 @@ double _func_00142D2C(double x, int exp) {
 }
 
 int* _func_001460D6(void);
-int _func_00142D56(unsigned int lo, unsigned int hi) {
- if (hi == 0x7ff00000 && lo == 0) return 1;
- if (hi == 0xfff00000 && lo == 0) return 2;
- if ((hi >> 16 & 0x7ff8) == 0x7ff8) return 3;
- if ((hi >> 16 & 0x7ff8) == 0x7ff0 && (hi & 0x7ffff) == 0 && lo == 0) return 0;
- if ((hi >> 16 & 0x7ff8) == 0x7ff0) return 4;
- return 0;
+int _func_00142D56(double x) {
+    unsigned int *p = (unsigned int *)&x;
+    unsigned short e;
+    if (p[1] == 0x7ff00000 && p[0] == 0) return 1;
+    if (p[1] == 0xfff00000 && p[0] == 0) return 2;
+    e = ((unsigned short *)&x)[3];
+    if ((e & 0x7ff8) == 0x7ff8) return 3;
+    if ((e & 0x7ff8) == 0x7ff0 && ((p[1] & 0x7ffff) || p[0] != 0)) return 4;
+    return 0;
 }
 
 double _func_00142DB1(double x, int *exp) { *exp=0; return x; }
@@ -388,7 +390,15 @@ int _func_001434F3(unsigned int newval, unsigned int mask)
     return cw;
 }
 
-void func_00143517(void){volatile unsigned char flags=0;volatile long double x=0.0L;if(flags&1)x=2.0L;if(flags&8)x=1.0L;if(flags&16)x=0.0L;if(flags&4)x=1.0L/x;if(flags&32)x=3.1415926535897932384626433832795029L;(void)x;}
+void func_00143517(unsigned char flags) {
+    extern long double D_002E9020, D_002E902C;
+    volatile double r;
+    if (flags & 1) { *(volatile int *)&flags = (int)D_002E9020; }
+    if (flags & 8) { _statusfp(); r = D_002E9020; }
+    if (flags & 0x10) r = D_002E902C;
+    if (flags & 4) { volatile double z = 0.0; (void)(1.0 / z); }
+    if (flags & 0x20) r = 3.14159265358979323846;
+}
 
 undefined4 func_0014356D(void)
 {
