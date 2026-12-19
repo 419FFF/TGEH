@@ -244,9 +244,3 @@ void func_00130DD0(float *out, float *pa, float *b, float t)
     i += 4;
   } while (i != 0xc);
 }
-static inline void Cross_00130590(float *out, const float *a, const float *b)
-{
-  out[0] = a[1] * b[2] - a[2] * b[1];
-  out[1] = a[2] * b[0] - a[0] * b[2];
-  out[2] = a[0] * b[1] - a[1] * b[0];
-}
