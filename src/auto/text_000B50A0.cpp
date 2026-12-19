@@ -63,20 +63,15 @@ int func_000B5240(unsigned int *p, unsigned int n) {
 void func_000B5350(unsigned int *p, unsigned int a)
 {
     int func_00116FB0(...);
-    unsigned int base = p[6];
-    if (a >= base && a < p[3] * p[2] + base) {
-        unsigned int i = (a - base) / p[2];
-        unsigned int m = 1 << (i & 0x1f);
-        int o = (i >> 5) * 4;
-        while (*(unsigned int *)(o + *(int *)p[1]) & m) {
-            *(unsigned int *)(*(int *)p[1] + o) &= ~m;
-            *(unsigned int *)(*(int *)p[0] + o) &= ~m;
+    if (a >= p[6] && a < p[3] * p[2] + p[6]) {
+        unsigned int i = (a - p[6]) / p[2];
+        while ((*(unsigned int **)p[1])[i >> 5] & (1 << (i & 0x1f))) {
+            (*(unsigned int **)p[1])[i >> 5] &= ~(1 << (i & 0x1f));
+            (*(unsigned int **)p[0])[i >> 5] &= ~(1 << (i & 0x1f));
             i++;
             p[4]--;
-            m = 1 << (i & 0x1f);
-            o = (i >> 5) * 4;
         }
-        *(unsigned int *)(*(int *)p[0] + (i >> 5) * 4) &= ~(1 << (i & 0x1f));
+        (*(unsigned int **)p[0])[i >> 5] &= ~(1 << (i & 0x1f));
         p[4]--;
         return;
     }
