@@ -346,18 +346,17 @@ void func_0004F6A0(int a,int b,int c) {
  *(float *)(b+0x158)=(float)_func_00047510(out[0],out[2]);
 }
 
-unsigned char func_0004F750(int a,int b) {
- int _func_000A2310(...),_func_00048AE0(...);
- extern float D_001D290C;
- int *r; long double x,y; unsigned char z;
+bool func_0004F750(int a,int b) {
+ float _func_000A2310(int);
+ bool _func_00048AE0(int,int,int);
+ unsigned int *r; float x;
  if(*(int *)(b+0x58)!=0) {
-  x=(long double)_func_000A2310(a+100); r=*(int **)(b+0x58);
-  y=(long double)r[0]; if(r[0]<0)y+=(long double)D_001D290C;
-  if(!(x>y))return 0;
-  y=(long double)r[1]; if(r[1]<0)y+=(long double)D_001D290C;
-  if(!(y>x))return 0;
+  x=_func_000A2310(a+100); r=*(unsigned int **)(b+0x58);
+  if(!(x>(float)r[0] && x<(float)r[1]))goto fail;
  }
- z=_func_00048AE0(b+0x9c,b+0x138,b+0x158); return z?1:0;
+ if(_func_00048AE0(b+0x9c,b+0x138,b+0x158)) return true;
+fail:
+ return false;
 }
 
 #pragma optimize("s", on)
