@@ -176,7 +176,7 @@ void func_000E6690(int a, char *p)
   } while (n != 0);
 }
 
-void func_000E68E0(undefined4 a,int p){int func_0009CBE0(...);int func_0013E469(...);int func_00110330(...);int func_0009CBF0(...);extern char D_001DBD80,D_001DC3A4,D_001DC39C;char t[256];int b=func_0009CBE0(&D_001DBD80);int i=0;int*basep=(int*)(p+0xd94);do{i++;func_0013E469(t,&D_001DC3A4,i);int x=func_0009CBE0(t);basep[1]=x;func_00110330(*(int*)(x+0x2c),0);basep[0]=0;int n=i;basep+=10;if(n==3)break;}while(1);*(int*)(p+0xe18)=0x40a00000;i=0;int*out=(int*)(p+0xe0c);do{i++;func_0013E469(t,&D_001DC39C,i);int v=func_0009CBF0(b,t)+4;*out=v;int n=i;out++;if(n==3)break;}while(1);}
+void func_000E68E0(undefined4 a,int p){int func_0009CBE0(...);int func_0013E469(...);int func_00110330(...);int func_0009CBF0(...);extern char D_001DBD80,D_001DC3A4,D_001DC39C;char tmp[256];int base=func_0009CBE0(&D_001DBD80);int i=0;int*out=(int*)(p+0xd94);do{func_0013E469(tmp,&D_001DC3A4,i+1);int x=func_0009CBE0(tmp);out[1]=x;func_00110330(*(int*)(x+0x2c),0);out[0]=0;out+=10;i++;}while(i!=3);*(int*)(p+0xe18)=0x40a00000;i=0;out=(int*)(p+0xe0c);do{func_0013E469(tmp,&D_001DC39C,i+1);*out=func_0009CBF0(base,tmp)+4;out++;i++;}while(i!=3);}
 
 void func_000E69A0(int param_1)
 {
@@ -338,7 +338,7 @@ void func_000E6C30(void)
   return;
 }
 
-void func_000E6CD0(void) { extern int D_00307DF8,D_00313B34,D_00307D08; extern float D_001D27B8; int func_00110060(...); int func_0012FE20(...); int func_001105E0(...); char buf[64]; int ptr=*(int*)(D_00307DF8+0x2c);func_00110060(ptr,buf);float v=*(float*)(*(int*)(D_00307D08+0x10)+D_00313B34*0x18);if(v>D_001D27B8)func_0012FE20(buf,0,0,0);if(v<D_001D27B8)func_0012FE20(buf,0,0x40490fdb,0);func_001105E0(ptr,buf,0); }
+void func_000E6CD0(void) { extern int * volatile D_00307DF8; extern int D_00313B34, D_00307D08; extern float D_001D27B8; int func_00110060(int,void*); int func_0012FE20(void*,int,int,int); int func_001105E0(int,void*,int); __m128 buf[4]; int n; func_00110060(D_00307DF8[0x2c/4],buf); n=D_00313B34; if(*(float*)(*(int*)(D_00307D08+0x10)+n*0x18)>D_001D27B8)func_0012FE20(buf,0,0,0); n=D_00313B34; if(*(float*)(*(int*)(D_00307D08+0x10)+n*0x18)<D_001D27B8)func_0012FE20(buf,0,0x40490fdb,0); func_001105E0(D_00307DF8[0x2c/4],buf,0); }
 
 float func_000E6D80(float param_1)
 {
