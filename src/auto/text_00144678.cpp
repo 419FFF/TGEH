@@ -461,7 +461,7 @@ int _func_0013EF1F(...);
 
 int _func_0014544F(void) { *(int*)_func_001460D6()=9; *(volatile int*)_func_001460DF() &= 0; int result=-1; _func_0013EF1F(); return result; }
 
-void _func_0014546B(int *p) { extern int D_0037B9E8; int _func_001439FB(...); ++D_0037B9E8; int x=_func_001439FB(0x1000); p[2]=x; if(!x){p[3]|=4;p[2]=(int)(p+5);p[6]=2;}else{p[3]|=8;p[6]=0x1000;} p[1]=0; *p=p[2]; }
+void _func_0014546B(int *p) { extern int D_0037B9E8; int _func_001439FB(...); ++D_0037B9E8; int x=_func_001439FB(0x1000); p[2]=x; if(x){p[3]|=8;p[6]=0x1000;}else{p[3]|=4;p[2]=(int)(p+5);p[6]=2;} p[1]=0; *p=p[2]; }
 
 int _func_001454AF(int i) { extern unsigned int D_0037C2E0; extern int *D_0037C300[]; if((unsigned int)i>=D_0037C2E0)return 0; return ((signed char*)((char*)D_0037C300[i>>5]+4))[((i&31)*40)] & 0x40; }
 
