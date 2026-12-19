@@ -3,7 +3,7 @@
 #include "ghidra.h"
 struct S_1105E0 { unsigned char pad0[0x23]; unsigned char f23; int f24; int *f28; int *f2c; unsigned char pad30[0xd4-0x30]; int fd4; };
 
-void func_00110370(unsigned int *src)
+unsigned int func_00110370(unsigned int *src)
 {
  struct E { unsigned int w[7]; };
  extern unsigned int D_00326114; extern char D_00325310;
@@ -13,6 +13,7 @@ void func_00110370(unsigned int *src)
  if(i>=D_00326114){ i=D_00326114; D_00326114++; }
  a[i]=*(E*)src;
  *(char*)&a[i]=1;
+ return i;
 }
 
 void func_001103C0(int param_1)
