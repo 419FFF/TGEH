@@ -11,7 +11,7 @@ unsigned short func_00121DB0(short*out,float bias,float scale,int *v){extern flo
 
 unsigned short func_00121E60(short*out,float*a,float*b,float scale){extern float D_001E7D70,D_001E7D74,D_001E7D78,D_001DF668,D_001DF664;extern int func_001313C0(...);for(unsigned i=0;i<0x138;i+=12){long double x=(long double)*(float*)((char*)&D_001E7D70+i)*a[0]+(long double)*(float*)((char*)&D_001E7D74+i)*a[1]+(long double)*(float*)((char*)&D_001E7D78+i)*a[2];long double y=(long double)*(float*)((char*)&D_001E7D70+i)*b[0]+(long double)*(float*)((char*)&D_001E7D74+i)*b[1]+(long double)*(float*)((char*)&D_001E7D78+i)*b[2];if(x<y)y=x;y*=scale;if(y>D_001DF668)return 0;if(y<D_001DF664)y=-32767.0;out[i/12]=(short)func_001313C0((float)y);}return 1;}
 
-void func_00121F20(int p,int *list){extern int D_0032B710[],D_0032F750;int n=0;D_0032B710[0]=(int)list;int count=1;for(int j=0;j<count;j++){int d=D_0032B710[j];int k=0;for(;k<0x1a;k+=2){short a=*(short*)(p+k),b=*(short*)(d+k);if(a>b)break;if(*(short*)(p+k+2)>*(short*)(d+k+2)){k++;break;}}if(k==0x1a){if(*(char*)(d+0x34))D_0032B710[n++]=d;else {D_0032B710[count++]=*(int*)(d+0x38);D_0032B710[count++]=*(int*)(d+0x38)+0x40;}}}D_0032F750=n;}
+void func_00121F20(short *p,int list){extern int D_0032B710[],D_0032F750;unsigned int n,count,j,k;D_0032B710[0]=list;n=0;count=1;for(j=0;j<count;j++){short *d=(short*)D_0032B710[j];for(k=0;k<0x1a;k+=2){if(p[k]>d[k])break;if(p[k+1]>d[k+1]){k++;break;}}if(k==0x1a){if(*(char*)((char*)d+0x34))D_0032B710[n++]=(int)d;else{D_0032B710[count++]=*(int*)((char*)d+0x38);D_0032B710[count++]=*(int*)((char*)d+0x38)+0x40;}}}D_0032F750=n;}
 
 unsigned char _func_00121FC0(int param_1, int param_2, int *param_3, V3_ *param_4, int param_5, int *param_6, int param_7)
 {
