@@ -428,7 +428,7 @@ void _func_0013AC60(int param_1, char param_2)
   }
 }
 
-int _func_0013ACA0(int p){int x=*(int*)(p+0x14);if(x==1)return 1;int y=*(char*)(p+0x1e);return (y<<31)>>30;}
+int _func_0013ACA0(int p){if(*(int*)(p+0x14)==1)return 1;return *(char*)(p+0x1e)?2:0;}
 
 void _func_0013ACC0(unsigned int p){extern unsigned int D_001E8878,D_00332B18,D_00332B10;if(D_001E8878==8){D_00332B18=p;return;}unsigned int x=D_00332B10;x|=0x100;D_00332B18=p;D_00332B10=x;}
 
