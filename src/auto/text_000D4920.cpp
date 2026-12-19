@@ -240,6 +240,25 @@ void func_000D54E0(int p, int a, int b) {
  D_0031B9A0=0; D_0031B8F0=0;
 }
 
+void func_000D56C0(int a, int b)
+{
+  int func_0009C7A0(...), func_000A22B0(...);
+  float func_000A2310(int);
+  extern int D_0031B914;
+  extern int D_0031B9A0;
+  extern int D_0031B9B0;
+  int base = D_0031B914;
+  int *p = (int *)func_0009C7A0(base, a, 0);
+  float f;
+  if (p != (int *)D_0031B9A0) {
+    D_0031B9A0 = (int)p;
+    func_000A22B0(base + 0x64, 1, p[0], p[1], p[2], 0x3e4ccccd);
+  }
+  f = func_000A2310(D_0031B914 + 0x64);
+  if (f >= (float)(unsigned int)((int *)D_0031B9A0)[1])
+    D_0031B9B0 = b;
+}
+
 extern int D_0031B914;
 extern int D_0031B9A0;
 extern int D_0031B9B0;
