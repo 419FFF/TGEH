@@ -153,10 +153,27 @@ unsigned int _func_00109B91(void)
     return 1;
   return 0;
 }
-#pragma optimize("", on)
-int __stdcall func_00109BBE(int a,int b,int c,int d) { int __stdcall NtCreateEvent(...); int __stdcall f(int,int*,int*); int x=0,y=0,z=0; if(d) z=f(d,&x,&y); int r=NtCreateEvent(&d,z,b==0,c,0); return r<0?0:d; }
-
-#pragma optimize("sy", on)
+#pragma optimize("y", off)
+int __stdcall func_00109BBE(int a, int b, int c, int d)
+{
+  int __stdcall func_0010AB4D(int *, int *, int);
+  int __stdcall func_0010AAA3(int);
+  int __stdcall func_0010AAD1(int);
+  int u[3];
+  int v[2];
+  int p = d ? func_0010AB4D(u, v, d) : 0;
+  int r = NtCreateEvent(&d, p, b == 0, c);
+  if (r >= 0) {
+    if (r == 0x40000000)
+      func_0010AAA3(0xb7);
+    else
+      func_0010AAA3(0);
+    return d;
+  }
+  func_0010AAD1(r);
+  return 0;
+}
+#pragma optimize("y", on)
 int __stdcall func_00109C1F(void *h)
 {
   int __stdcall func_0010AAD1(int);
