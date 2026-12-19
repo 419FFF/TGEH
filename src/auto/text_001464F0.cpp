@@ -655,7 +655,7 @@ int __stdcall func_00147231(int *p){p[1]=0;p[0]=0x2bb5c755;return 1;}
 extern "C" int __stdcall _ExQueryNonVolatileSetting(int, void *, void *, int, int);
 extern int func_00147D10(void);
 #pragma optimize("y", off)
-unsigned int C_00147245::func_00147245(void) { unsigned int local_4; unsigned int local_8; if(_ExQueryNonVolatileSetting(0x103,&local_4,&local_8,4,0)>=0) return ((local_4>>8)&0xff); return 0; }
+unsigned int C_00147245::func_00147245(void) { unsigned int local_8; unsigned int local_4; if(_ExQueryNonVolatileSetting(0x103,&local_8,&local_4,4,0)>=0) return ((local_4>>8)&0xff); return 0; }
 #pragma optimize("", on)
 extern int func_00147245(void);
 unsigned int func_0014726E(void) { int local_4; int local_8; int status=_ExQueryNonVolatileSetting(8,&local_8,&local_4,4,0); if (status < 0) local_4 &= 0; else local_4 = ((unsigned int)local_4 >> 16) & 0x5f; if (func_00147D10() - 1 == 0 && func_00147245() == 3) local_4 &= 0xfffffff1; return local_4; }
