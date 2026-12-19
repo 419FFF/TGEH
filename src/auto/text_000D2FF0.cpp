@@ -126,7 +126,7 @@ int func_000D37F0(void){int func_00110330(...);int func_0012FE20(...);int func_0
 
 int func_000D3960(void){extern float D_00307DB4,D_0031ACA8,D_0031ACA4,D_001D27FC;int func_000B6C80(...);int func_000A27E0(...);int func_000B55C0(...);float delta=D_00307DB4-D_0031ACA8;float x=(delta/D_0031ACA4)*D_001D27FC;unsigned char b=0;if(D_001D27FC<x){func_000B6C80();x=100.0f;b=1;}else{func_000B55C0(D_0031ACA4-delta);}func_000A27E0(x);return b;}
 
-void func_000D39E0(int a,int b,int c,int *out) { extern int D_0031ACB0; extern unsigned char D_003268B0; int *p=*(int **)(D_0031ACB0+0x28); unsigned n=0; while(p){ if((*(unsigned char *)((char *)p+6)&0x18)==0){int *obj=(int *)*p; if(*(unsigned char *)((char *)obj+0x22)==D_003268B0){out[n]=*p;++n;}} p=(int *)p[3];} }
+int func_000D39E0(int a,int b,int c,int *out) { extern int D_0031ACB0; extern int D_003268B0; int n=0; int *p; for(p=*(int **)(D_0031ACB0+0x28);p;p=(int *)p[3]){ if((*(unsigned short *)((char *)p+6)&0x18)==0){int obj=*p; if(*(unsigned char *)(obj+0x22)==D_003268B0){out[n]=obj;++n;}}} return n; }
 
 void func_000D3A20(void)
 {
