@@ -11,6 +11,7 @@ long double __cdecl _func_00146337(double);
 int __cdecl _func_00146348(unsigned int,unsigned int,unsigned int);
 int __cdecl _func_00144BC6(unsigned int,unsigned int,unsigned int);
 int __cdecl _func_0014581B(...);
+struct _STRFLT_ { int sign; int decpt; int flag; char *mantissa; };
 void _func_00144678(void)
 {
 }
