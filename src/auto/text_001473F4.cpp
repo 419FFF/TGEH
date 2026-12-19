@@ -18,6 +18,7 @@ extern "C" int (__stdcall * __imp__NtClose)(void*);
 extern "C" int (__stdcall * __imp__NtOpenFile)(void*, unsigned int, void*, void*, unsigned int, void*);
 extern "C" int (__stdcall * __imp__NtSetInformationFile)(void*, void*, void*, unsigned int, unsigned int);
 extern int _D_001E27B4;
+extern "C" void (__stdcall * __imp__KeQuerySystemTime)(void*);
 extern "C" unsigned int __cdecl strlen(const char *);
 #pragma intrinsic(strlen)
 extern "C" int (__stdcall * __imp__RtlNtStatusToDosError)(int);
