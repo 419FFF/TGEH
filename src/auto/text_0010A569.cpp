@@ -201,6 +201,22 @@ int func_0010A86C(void)
   }
   return 0;
 }
+
+int __stdcall func_0010A9D1(const char *a, const char *b)
+{
+  int __stdcall func_0010C2B9(int, const char *, int, const char *, int);
+  int func_0013F2E9(const char *, const char *);
+  int r = func_0010C2B9(1, a, -1, b, -1);
+  if (r == 0) {
+    if (a != 0) {
+      if (b != 0) return func_0013F2E9(a, b);
+      return 1;
+    }
+    return b ? -1 : 0;
+  }
+  return r - 2;
+}
+
 unsigned char __stdcall func_0010AA16(char *dst,char *src,int n){extern int D_001DED88;int _func_0013EEE4(...);int _func_0013EF1F(...);_func_0013EEE4(&D_001DED88,0x10);char *out=dst;char *in=src;while(n){if(*in==0)break;*out=*in;out++;in++;n--;}if(n==0){out--;*out=0;_func_0013EF1F();return 1;}*out=0;_func_0013EF1F();return 0;}
 
 int _func_0010AA7B(void){extern int D_003252D4;int fs;int *tls=*(int**)((char*)&fs+4);return *(int*)(tls[D_003252D4]+8);}
