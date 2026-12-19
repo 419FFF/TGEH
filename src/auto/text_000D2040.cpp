@@ -10,6 +10,7 @@ extern char D_0031AC49, D_00318D1C, D_00318E30, D_0031A9B4, D_0031A9E0, D_001DAA
 extern unsigned short D_0031151E;
 struct S_0031B3C0 { int key; char val; char pad[0x3b]; };
 extern S_0031B3C0 D_0031B3C0[16];
+struct V3_D2DF0 { float x, y, z; };
 
 #pragma optimize("y", on)
 void _func_000D2040(void)
@@ -235,8 +236,27 @@ void func_000D2A00(void)
   return;
 }
 
-int func_000D2AF0(void* o) { extern float _D_001DABA0,_D_001DAB9C; extern char _D_0031B094[],_D_0031B3C4[]; int _func_0009A8A0(...); volatile char done=0; int count=10; float f=0; while(count-- > 0 && !done) { f=_D_001DAB9C-_func_0009A8A0()*_D_001DABA0; done=1; } *(float*)((char*)o+0xdc)=f; return done; }
-
+#pragma optimize("y", on)
+char func_000D2AF0(void* o) { extern float _D_001DABA0,_D_001DAB9C; extern char _D_0031B094[],_D_0031B3C4[]; float _func_0009A8A0(); void _func_00110060(int, float*); float _func_00131210(float);
+ struct E { int id; char* obj; char pad[0xcc]; char flag; char pad2[7]; float z; char pad3[0x30]; };
+ char done=0; int count=10; float f; char found;
+ do {
+  if(count-- <= 0) goto out;
+  f=_D_001DAB9C-_func_0009A8A0()*_D_001DABA0; found=0;
+  char** p=(char**)_D_0031B094;
+  do {
+   E* e=(E*)(p-1);
+   if(e->flag) { __declspec(align(16)) float v[16]; _func_00110060(e->id, v);
+    float d=e->z-v[0]; v[0]=*(float*)(e->obj+0x30);
+    float r=_func_00131210(d);
+    if(v[0]*4.0f > r) found=1; }
+   p+=0x44;
+  } while((int)p<(int)_D_0031B3C4);
+ } while(found);
+ done=1;
+out:
+ *(float*)((char*)o+0xdc)=f; return done; }
+#pragma optimize("", on)
 void func_000D2BC0(void)
 {
   extern char D_0031B12C, D_001D2A60;
@@ -326,6 +346,45 @@ unsigned char func_000D2D70(void* p,int a,int b) {
  if (*(float*)((char*)p+a*8+0xe8) > _D_001D27B8) { *(float*)((char*)p+a*8+0xe8)-=_D_001D27B0; return 0; }
  *(char*)((char*)p+a*8+0xe4)=0;
  return 1;
+}
+
+char _func_000D2DF0(int *pos, int *dst)
+{
+    extern S_0031B3C0 D_0031B7C0[];
+    void _func_00110060(unsigned, float *);
+    float _func_0009A8A0(void);
+    void _func_0012FE20(float *, float, float, float);
+    void _func_001105E0(unsigned, float *, int);
+    void _func_00110000(unsigned);
+    __declspec(align(16)) float m[16];
+    S_0031B3C0 *e;
+    float *f;
+    float t;
+    e = D_0031B3C0;
+    do {
+        if (e->val == 0) {
+            f = (float *)e;
+            _func_00110060(e->key, m);
+            ((int *)m)[12] = pos[0]; ((int *)m)[13] = pos[1]; ((int *)m)[14] = pos[2];
+            t = _func_0009A8A0() * 6.2831855f;
+            f[11] = 0.0f;
+            f[12] = 0.0f;
+            f[13] = t - 3.1415927f;
+            t = _func_0009A8A0() * 6.2831855f;
+            f[8] = 1.5707964f;
+            f[9] = 0.0f;
+            f[10] = t - 3.1415927f;
+            _func_0012FE20(m, f[8], f[9], f[10]);
+            _func_001105E0(e->key, m, 0);
+            _func_00110000(e->key);
+            ((int *)f)[2] = dst[0]; ((int *)f)[3] = dst[1]; ((int *)f)[4] = dst[2];
+            f[5] = 0.0f; f[6] = 0.0f; f[7] = 0.0f;
+            e->val = 1;
+            return 1;
+        }
+        e++;
+    } while ((int)e < (int)D_0031B7C0);
+    return 0;
 }
 
 void func_000D2ED0(void* obj,void* out) {
