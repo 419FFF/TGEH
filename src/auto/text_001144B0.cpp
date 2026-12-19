@@ -63,6 +63,27 @@ void func_00114E80(int a, int b, float *dst, unsigned int idx)
     }
 }
 
+unsigned char func_00115060(int param_1, int param_2)
+{
+  int func_0011BDD0(int,int);
+  int func_001144B0(...);
+  int func_00136B80(...);
+  int buf[17];
+  int obj = func_0011BDD0(*(int *)(param_1 + 0x1c), 0);
+  if (obj) {
+    func_001144B0(param_1, obj, buf);
+    --*(short *)(*(int *)(param_1 + 0x1c) + 0x2a);
+    func_00136B80(*(int *)(param_2 + 0xf4), buf, *(int *)(obj + 4), buf + 8, buf[16]);
+    for (int *n = *(int **)(param_1 + 0x30); n; n = (int *)*n) {
+      int *cb = (int *)n[2];
+      if (!*(char *)(cb + 5))
+        ((void (*)(int, int))cb[0])(cb[1], *(int *)(param_2 + 0xf4));
+    }
+    return 1;
+  }
+  return 0;
+}
+
 unsigned int func_00115100(int a,int b){int func_0011BDD0(int,int);int func_0011B4F0(int,int);int r=func_0011BDD0(*(int*)(a+0x1c),1);if(r){unsigned int i;for(i=0;i<*(unsigned int*)(r+4);i++)if(!func_0011B4F0(*(int*)(r+8)+i*0xf0,b))break;--*(short*)(*(int*)(a+0x1c)+0x2a);if(i<*(unsigned int*)(r+4))return i;}return 0xffffffff;}
 
 void func_00115170(int a,int b,int c){int func_0011BDD0(int,int);int func_00114E80(...);int func_0012F250(...);int func_0012F120(int);__declspec(align(16)) char x[0x1000];int r=func_0011BDD0(*(int*)(a+0x1c),0);if(r){func_00114E80(a,r,x,b);func_0012F250(c,*(int*)(r+8)+b*0xf0+0x30,x+b*0x40);--*(short*)(*(int*)(a+0x1c)+0x2a);}else func_0012F120(c);}
