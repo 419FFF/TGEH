@@ -54,13 +54,31 @@ int __stdcall func_0010ED52(unsigned char*ctx,unsigned char*data,void*out){exter
 void *__stdcall func_0010EDC7(unsigned int a,unsigned int b){return 0;}
 #pragma auto_inline(on)
 
-#pragma auto_inline(off)
-int __stdcall func_0010EE47(unsigned int*p,unsigned char*out){return 0;}
-#pragma auto_inline(on)
+extern "C" int __stdcall func_0010ECE0(void*,int,int,void*);
+extern "C" int __stdcall func_0010ED52(unsigned int*,unsigned char*,unsigned char*);
+extern "C" void __stdcall func_0010AC43(void*,int);
+extern "C" int func_0010AA7B();
+#pragma optimize("s", on)
+int __stdcall func_0010EE47(unsigned int*p,unsigned char*out){
+    unsigned char buf[20];
+    int r = 1;
+    unsigned int f = p[0] & r;
+    if (out) {
+        if (f) func_0010ECE0(p + 2, p[1], 0x10, buf);
+        if (f) r = func_0010ED52(p, buf, out);
+    }
+    func_0010AC43(p, 0x24830000);
+    if (r) return 0;
+    return func_0010AA7B();
+}
+#pragma optimize("", on)
 
 #pragma optimize("s", on)
 unsigned int *func_0010EEA9(void){extern void *__stdcall func_0010ABA3(unsigned int,unsigned int);extern void __stdcall func_0010AAA3(unsigned int);extern void __stdcall XcSHAInit(void*);unsigned int *p=(unsigned int*)func_0010ABA3(0x7c,0x24830000);if(!p){func_0010AAA3(8);return (unsigned int*)-1;}p[1]=0;p[0]=2;XcSHAInit(p+2);return p;}
 #pragma optimize("", on)
+#pragma auto_inline(off)
+static int __stdcall func_0010EEDF_md(int *ctx,int data,int n){extern void __stdcall XcSHAUpdate(int,int,unsigned int);XcSHAUpdate((int)(ctx+2),data,n);return 0;}
+#pragma auto_inline(on)
 int __stdcall func_0010EEDF(int *ctx,int data,int n){extern void __stdcall XcSHAUpdate(int,int,unsigned int);XcSHAUpdate((int)(ctx+2),data,n);return 0;}
 #pragma optimize("", on)
 int __stdcall func_0010EEF9(void*a,void*b){extern void __stdcall XcSHAFinal(void*,void*);extern int __stdcall func_0010AC43(void*,unsigned int);if(b)XcSHAFinal((char*)a+8,b);func_0010AC43(a,0x24830000);return 0;}
@@ -87,19 +105,20 @@ void __stdcall func_0010EF64(unsigned int a)
     extern int __stdcall func_0010EF23(unsigned int, unsigned int);
     func_0010EF23(a, D_00010118[2]);
 }
-#pragma optimize("", on)
+#pragma optimize("s", on)
+#pragma optimize("y", off)
 int __stdcall func_0010EF78(int *p, int a, int b)
 {
-    unsigned int mode = *p;
-    if (mode > 1) {
-        if (mode == 2 || mode == 4) return func_0010EEDF(p, a, b);
-        if (mode == 8) return ((int (__cdecl *)(void *, int, int))D_003252DC)(p, a, b);
-        return 0x32;
+    int r;
+    switch ((unsigned int)*p) {
+    case 0: case 1: r = ((int (__stdcall *)(int *, int, int))func_0010EEDF)(p, a, b); break;
+    case 2: case 4: r = func_0010EEDF(p, a, b); break;
+    case 8: r = ((int (__stdcall *)(void *, int, int))D_003252DC)(p, a, b); break;
+    default: r = 0x32;
     }
-    return func_0010EEDF(p, a, b);
+    return r;
 }
-
-#pragma optimize("s", on)
+#pragma optimize("", on)
 int __stdcall func_0010EFC6(unsigned int *p, unsigned char *a)
 {
     int r;
