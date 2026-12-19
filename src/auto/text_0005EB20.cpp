@@ -286,6 +286,31 @@ LAB_00002c2c:
   func_00063F10();
   return;
 }
+
+void _func_0005F7D0(int param_1)
+{
+  extern int _D_00313B60;
+  int _func_00110420(...); int _func_001100A0(...); int _func_0012E5F0(...); int _func_0012E6D0(...); int _func_0012E590(...); int _func_00110480(...);
+  extern char _D_002EEF08, _D_002EEE94, _D_002EEE70;
+  int local_34;
+  char local_30[16];
+  char local_20[16];
+  char local_10[16];
+  int uVar1 = **(int **)(_D_00313B60 + 0x2c);
+  _func_00110420(_D_00313B60,uVar1);
+  _func_001100A0(param_1,&local_34);
+  _func_0012E5F0(local_10,param_1,local_34 + 0x30);
+  _func_001100A0(uVar1,&local_34);
+  _func_0012E5F0(local_20,uVar1,local_34 + 0x30);
+  _func_0012E6D0(local_30,local_10,local_20);
+  _func_0012E590(_D_00313B60 + 0x70,local_30);
+  _func_0012E590(_D_00313B60 + 0xb0,local_30);
+  _func_0012E590(&_D_002EEF08,local_30);
+  _func_0012E590(&_D_002EEE94,local_30);
+  _func_0012E590(&_D_002EEE70,local_30);
+  _func_00110480(param_1,_D_00313B60,8);
+}
+
 #pragma optimize("y", off)
 
 void func_0005F8B0(void) {
