@@ -1,8 +1,10 @@
 /* 13 functions from 0x0006F6C0 to 0x000700A1, found by Ghidra. */
 #include "common.h"
 
-void func_0006F7F0(int p,int q){ extern int D_002FA080; extern int D_001E3CD8; extern int D_002FA060; D_002FA080=0; if(p!=1) D_002FA080=0x3f800000; D_001E3CD8=p; D_002FA060=q; }
-
+#pragma optimize("t", off)
+#pragma optimize("y", on)
+void func_0006F7F0(int p,int q){ extern volatile int D_002FA080; extern int D_001E3CD8; extern int D_002FA060; D_002FA080=0; if(p!=1) D_002FA080=0x3f800000; D_001E3CD8=p; D_002FA060=q; }
+#pragma optimize("", on)
 void func_0006F820(void)
 {
   extern int D_001E3CD8, D_002FA068, D_002FA078;
@@ -204,5 +206,12 @@ void func_0006FE60(void)
 
 void func_00070006(void) { extern int D_002FA2C4; extern float D_001D27B8; extern char D_00324AFC[]; extern void _func_0013ABC0(void); extern void _func_0013AB80(int,void*); extern void _func_0013ABE0(int,float,float); extern void _func_0013AC00(int,int); extern void _func_0013AC60(int,int); extern void _func_0013AA30(int,int); int temp[20]; _func_0013ABC0(); _func_0013AB80(D_002FA2C4,&temp[0x50/4]); _func_0013ABE0(D_002FA2C4,1000.0f,626.0f); _func_0013AC00(D_002FA2C4,temp[0]); if(*(float *)(D_00324AFC+0x320)>D_001D27B8) _func_0013AC60(D_002FA2C4,1); else _func_0013AC60(D_002FA2C4,0); _func_0013AA30(D_002FA2C4,0); }
 
-void _func_00070091(unsigned char *a) { ++*a; }
+void _func_00070091(unsigned char *a)
+{
+  unsigned char *new_var2;
+  unsigned char *new_var;
+  ++(*new_var);
+  new_var2 = a;
+  new_var = new_var2;
+}
 
