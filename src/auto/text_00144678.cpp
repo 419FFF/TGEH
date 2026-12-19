@@ -17,9 +17,11 @@ void _func_00144678(void)
 
 int _func_0014486F(double x) {
  if (!(_func_0013FA80(x) & 0x90)) {
-  if (x == _func_00146337(x)) {
-   double h = x * _D_001DF0B0;
-   if (h == _func_00146337(h)) return 2;
+  long double f = _func_00146337(x);
+  if (f == x) {
+   double h = x * 0.5;
+   long double g = _func_00146337(h);
+   if (g == h) return 2;
    return 1;
   }
  }
@@ -312,6 +314,36 @@ unsigned int _func_0014506B(unsigned int a,unsigned int b){unsigned int r=(_func
 extern int func_0014506B(unsigned int, unsigned int);
 #pragma optimize("sy", on)
 int func_0014509D(unsigned int a, unsigned int b) { return func_0014506B(a, b & 0xfff7ffff); }
+
+int _func_001450B3(int fh, int off, int origin)
+{
+  int _func_001467B0(...);
+  int *_func_001460D6(...);
+  int __stdcall _func_0010BCE7(int, int, int, int);
+  int _func_0010AA7B(...);
+  int _func_001460E8(...);
+  extern char *_D_0037C300[];
+  int h;
+  int r;
+  int e;
+  h = _func_001467B0(fh);
+  if (h == -1) {
+    *_func_001460D6() = 9;
+    return -1;
+  }
+  r = _func_0010BCE7(h, off, 0, origin);
+  if (r == -1)
+    e = _func_0010AA7B();
+  else
+    e = 0;
+  if (e) {
+    _func_001460E8(e);
+    return -1;
+  }
+  _D_0037C300[fh >> 5][(fh & 31) * 40 + 4] &= 0xfd;
+  return r;
+}
+
 #pragma optimize("", on)
 #pragma optimize("s", on)
 int _func_00145125(int index, int arg1, int arg2)
