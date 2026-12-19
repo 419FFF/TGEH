@@ -440,10 +440,13 @@ int func_00110290(int param_1, undefined4 param_2, uint param_3)
   return iVar2;
 }
 
-void func_00110300(int param_1,int param_2,int param_3)
+int func_00110300(int param_1,int param_2,int param_3)
 {
- extern int D_003291C0; int func_00110290(...); int n;
- if(param_1){func_00110290(param_1,param_2,param_3);n=D_003291C0;n++;D_003291C0=n;}
+ extern int D_003291C0; int func_00110290(...); int r;
+ if(!param_1) return 0;
+ r=func_00110290(param_1,param_2,param_3);
+ D_003291C0++;
+ return r;
 }
 
 void func_00110330(int p,unsigned char flag)
