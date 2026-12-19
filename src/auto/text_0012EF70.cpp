@@ -143,10 +143,11 @@ void func_0012F420(float *matrix)
 #pragma optimize("y", off)
 void _func_0012F450(int param_1,int param_2,int *p3){int _func_0012F160(int,int,int *);char pad[16];int local[12];local[0]=p3[0];local[1]=p3[4];local[2]=p3[8];local[4]=p3[1];local[5]=p3[5];local[6]=p3[9];local[8]=p3[2];local[9]=p3[6];local[10]=p3[10];_func_0012F160(param_1,param_2,local);}
 
-void _func_0012F4C0(void *a,void *b,void *c){char x[64];void _func_0012F310(void *,void *);void __stdcall _func_0010F29B(void *,void *,void *);_func_0012F310(x,c);_func_0010F29B(a,b,x);}
-
-void _func_0012F560(void *a,void *b){char x[52],y[12],z[76];void _func_0012F310(void *,void *);void __stdcall _func_0010F29B(void *,void *,void *);void _func_00011CB0(void *,void *);_func_0012F310(z,b);_func_0010F29B(a,x,z);_func_00011CB0(a,y);}
-
+#pragma optimize("y", on)
+void _func_0012F4C0(void *a,void *b,void *c){__declspec(align(16)) char x[64];void _func_0012F310(void *,void *);void __stdcall _func_0010F29B(void *,void *,void *);_func_0012F310(x,c);_func_0010F29B(a,b,x);}
+#pragma optimize("y", on)
+void _func_0012F560(void *a,void *b){__declspec(align(16)) float t[16];__declspec(align(16)) float r[16];void _func_0012F310(void *,void *);void __stdcall _func_0010F29B(void *,void *,void *);void _func_00011CB0(void *,void *);_func_0012F310(t,b);_func_0010F29B(r,a,t);_func_00011CB0(a,r);}
+#pragma optimize("", on)
 void _func_0012F610(float *o,float *m){o[0]=m[8]*o[2]+m[4]*o[1]+m[0]*o[0];o[1]=m[9]*o[2]+m[5]*o[1]+m[1]*o[0];o[2]=m[10]*o[2]+m[6]*o[1]+m[2]*o[0];}
 
 void _func_0012F670(float *o,float *v,float *m){o[0]=(float)((long double)m[1]*(long double)v[1]+(long double)m[2]*(long double)v[2]+(long double)m[0]*(long double)v[0]);o[1]=(float)((long double)m[5]*(long double)v[1]+(long double)m[4]*(long double)v[0]+(long double)m[6]*(long double)v[2]);o[2]=(float)((long double)m[9]*(long double)v[1]+(long double)m[8]*(long double)v[0]+(long double)m[10]*(long double)v[2]);}
