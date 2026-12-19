@@ -1,6 +1,7 @@
 /* 21 functions from 0x0009C590 to 0x0009D51A, found by Ghidra. */
 #include "common.h"
 #include <string.h>
+struct S_9D1A0_flags { unsigned char b0 : 1, b1 : 1, b2 : 1; };
 
 extern char D_0030C178[];
 int _func_0009C590(char *name)
@@ -248,6 +249,34 @@ void func_0009CE80(int p)
 void func_0009D080(void){extern int D_00308158,D_003104B4,D_0030BFE0,D_0030C498;extern int D_0030C630[],D_0030BFE8[];extern int func_0009CE80(...),func_0011B990(...),func_00116FB0(...);int i;int base=D_00308158;int obj=*(int*)(base+0x18);i=D_003104B4;--i;if(i<0)goto done1;do{int x=D_0030C630[i];if(x)func_0009CE80(x);}while(--i>=0);done1:func_0011B990(obj);if(D_0030BFE0){func_00116FB0(D_0030BFE0);D_0030BFE0=0;}unsigned i2=0;if((unsigned)D_0030C498>0)do{func_00116FB0(D_0030BFE8[i2]);}while(++i2<(unsigned)D_0030C498);D_0030C498=0;D_003104B4=0;}
 
 unsigned char func_0009D110(int a,int p){extern int func_0012F120(...),func_0009C7A0(...);extern void func_0012FE20(int,float,float,float);extern float D_001D2BC0;extern char D_001D2BC4,D_001D2BD8;func_0012F120(p);float*v=(float*)func_0009C7A0(a,&D_001D2BC4,0);if(!v)return 0;float z=(float)((long double)v[2]*(long double)D_001D2BC0);float y=(float)((long double)v[1]*(long double)D_001D2BC0);float x=(float)((long double)v[0]*(long double)D_001D2BC0);func_0012FE20(p,x,y,z);int*w=(int*)func_0009C7A0(a,&D_001D2BD8,0);if(!w)return 0;*(int*)(p+0x30)=w[0];*(int*)(p+0x34)=w[1];*(int*)(p+0x38)=w[2];return 1;}
+
+extern int _D_003104B4;
+extern int _D_0030C630[];
+int _func_0011B530(char *, char *, int);
+char _func_0009CE20(char *, int);
+void _func_00110330(int, int);
+void _func_000F8FA0(int);
+void _func_0009D1A0(int p)
+{
+    char buf[256];
+    unsigned int i;
+    *(unsigned char *)(p + 0x10) &= 0xfb;
+    if ((*(unsigned char *)(p + 0x10) & 2) == 0) {
+        strcpy(buf, *(char **)(p + 0xc));
+        strcat(buf, ".");
+        for (i = *(unsigned short *)(p + 0x54) + 1; i < (unsigned int)_D_003104B4; i++) {
+            if (_D_0030C630[i] != 0) {
+                if (_func_0009CE20(buf, _D_0030C630[i])) {
+                    _func_0009D1A0(_D_0030C630[i]);
+                } else if (_func_0011B530(*(char **)(_D_0030C630[i] + 0xc), buf, strlen(buf)) != 0) {
+                    break;
+                }
+            }
+        }
+        _func_00110330(*(int *)(p + 0x2c), 1);
+        _func_000F8FA0(p);
+    }
+}
 
 void func_0009D280(unsigned char *p){extern void func_0009D1A0(...); unsigned short v=*(unsigned short*)(p+0x10); if(v&2){v&=0xfffd;*(unsigned short*)(p+0x10)=v;if(!(v&4))func_0009D1A0(p);}}
 
