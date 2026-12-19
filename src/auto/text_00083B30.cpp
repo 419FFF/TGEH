@@ -260,7 +260,37 @@ void func_000843B0(int id, char* p, float a,float b,float c,float d,float e,floa
  if(D_002FBBD8[id*5]) { func_00084110(a,b,c,d,e,f,g);func_000841F0(id,p);func_000842B0(id,p);int func_00136510(float,float,float,float);func_00136510(-1,1,-1,1); }
 }
 
-int func_00084420(int obj,float *out1,float *out2) { extern float D_001D68F0; extern int D_002FBBD8; int func_00110170(...); int local=0; int id=*(int*)(obj+0xe0); if(id==-1)return 1; int table=*(int*)(D_002FBBD8+id*20); int *node=*(int**)(table+0x28); while(node){func_00110170(*node);if(id==0x16||id==0x17)*(float*)(*node+0xd8)*=D_001D68F0; if(local<*(float*)(*node+0xd8))local=*(float*)(*node+0xd8);node=(int*)node[3];} float x=*(float*)&local;out1[0]=out1[1]=out1[2]=-x;out2[0]=out2[1]=out2[2]=x;return 1;}
+bool func_00084420(int param_1, float *param_2, float *param_3)
+{
+  extern int D_002FBBD8[];
+  int func_00110170(...);
+  int *piVar1;
+  float fVar2;
+  float local_4;
+
+  local_4 = 0.0f;
+  if (*(int *)(param_1 + 0xe0) == -1) {
+    return true;
+  }
+  for (piVar1 = *(int **)(D_002FBBD8[*(int *)(param_1 + 0xe0) * 5] + 0x28);
+      piVar1 != (int *)0x0; piVar1 = (int *)piVar1[3]) {
+    func_00110170(*piVar1);
+    if ((*(int *)(param_1 + 0xe0) == 0x16) || (*(int *)(param_1 + 0xe0) == 0x17)) {
+      *(float *)(*piVar1 + 0xd8) = *(float *)(*piVar1 + 0xd8) * 4.5f;
+    }
+    if (*(float *)(*piVar1 + 0xd8) > local_4) {
+      local_4 = *(float *)(*piVar1 + 0xd8);
+    }
+  }
+  fVar2 = -local_4;
+  *param_2 = fVar2;
+  param_2[1] = fVar2;
+  param_2[2] = fVar2;
+  *param_3 = local_4;
+  param_3[1] = local_4;
+  param_3[2] = local_4;
+  return true;
+}
 
 void func_000845C0(void)
 {
