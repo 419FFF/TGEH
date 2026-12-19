@@ -204,7 +204,7 @@ void func_001287D0(int param_1, int param_2, int param_3)
 {
   int func_0011BCA0(...);
   func_0011BCA0(*(int *)(param_1 + 0xec + param_2 * 0x14), param_3);
-  *(unsigned char *)(param_1 + 0x21) &= 0xbf;
+  *(unsigned short *)(param_1 + 0x20) &= ~0x4000;
 }
 
 void func_00128800(int param_1, int param_2)
