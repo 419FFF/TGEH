@@ -12,6 +12,7 @@ struct LDX_ { unsigned short pad; unsigned int lo; unsigned int hi; unsigned sho
 
 struct C_00147245 { unsigned int func_00147245(void); };
 struct C_0014726E { unsigned int func_0014726E(void); };
+extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
 extern unsigned int _D_0037C2E0;
 extern unsigned int _D_0037C300[];
 extern int func_001414C5(...);
@@ -282,9 +283,10 @@ void func_00146A6F(void)
 
 #pragma optimize("sy", on)
 int _func_00146A77(void) {
-    extern int func_0013EF1F(...);
+    int func_001460D6(...);
+    int __fastcall func_0013EF1F(int);
     *(int *)func_001460D6() = 9;
-    return (func_0013EF1F(), -1);
+    return func_0013EF1F(-1);
 }
 #pragma optimize("", on)
 void func_00146A8B(unsigned short *px, const unsigned short *py)
@@ -677,16 +679,19 @@ void __stdcall func_0014731A(unsigned short* text, char* out, int unused)
  typedef long long (__stdcall *LL4)(int,int,int,int);
  long long v=0;
  volatile int *parts=(volatile int*)&v;
- unsigned int c=*text;
- if(c) do {
-  long long prod=((LL4)func_0013EEB0)(parts[0],parts[1],(int)&D_00010000,0);
-  prod+=(int)(unsigned short)c;
-  int *sum=(int*)&prod;
-  long long next=((LL4)func_00148B50)(sum[0],sum[1],-59,(int)&D_0000FFFF);
-  ++text;
-  c=*text;
-  v=next;
- }while((unsigned short)c);
+ unsigned short first=*text;
+ if(first) {
+  unsigned int c=first;
+  do {
+   long long prod=((LL4)func_0013EEB0)(parts[0],parts[1],(int)&D_00010000,0);
+   prod+=(int)(unsigned short)c;
+   int *sum=(int*)&prod;
+   long long next=((LL4)func_00148B50)(sum[0],sum[1],-59,(int)&D_0000FFFF);
+   ++text;
+   c=*text;
+   v=next;
+  } while((unsigned short)c);
+ }
  for(int i=11;i>=0;--i) out[i]=(char)func_00147306((int)(v>>((11-i)*4))&15);
  out[12]=0;
 }
