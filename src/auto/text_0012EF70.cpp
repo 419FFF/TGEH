@@ -159,7 +159,7 @@ void _func_0012F730(float *o,float *v,float *m){o[0]=m[8]*v[2]+m[4]*v[1]+v[0]*m[
 
 void _func_0012F7A0(float *o,float *m){o[0]=(float)((long double)m[0]*(long double)o[0]+((long double)m[4]*(long double)o[1]+(long double)m[8]*(long double)o[2])+(long double)m[12]);o[1]=(float)((long double)m[1]*(long double)o[0]+((long double)m[5]*(long double)o[1]+(long double)m[9]*(long double)o[2])+(long double)m[13]);o[2]=(float)((long double)m[2]*(long double)o[0]+((long double)m[6]*(long double)o[1]+(long double)m[10]*(long double)o[2])+(long double)m[14]);o[3]=1.0f;}
 
-void _func_0012F810(float *m,float *v,float *o){long double x=(long double)v[0]-m[12],y=(long double)v[1]-m[13],z=(long double)v[2]-m[14];o[0]=(float)(m[0]*x+m[4]*y+m[8]*z);o[1]=(float)(m[1]*x+m[5]*y+m[9]*z);o[2]=(float)(m[2]*x+m[6]*y+m[10]*z);o[3]=1.0f;}
+void _func_0012F810(float *o,float *v,float *m){o[0]=(v[2]-m[14])*m[2]+(v[1]-m[13])*m[1]+(v[0]-m[12])*m[0];o[1]=(v[0]-m[12])*m[4]+(v[2]-m[14])*m[6]+(v[1]-m[13])*m[5];o[2]=(v[0]-m[12])*m[8]+(v[2]-m[14])*m[10]+(v[1]-m[13])*m[9];o[3]=1.0f;}
 
 void _func_0012F890(float *m,float *v){long double x=(long double)v[0]-m[12],y=(long double)v[1]-m[13],z=(long double)v[2]-m[14];v[0]=(float)(x*m[0]+y*m[1]+z*m[2]);v[1]=(float)(x*m[4]+y*m[5]+z*m[6]);v[2]=(float)(x*m[8]+y*m[9]+z*m[10]);v[3]=1.0f;}
 
@@ -186,7 +186,7 @@ void func_0012FA20(float *param_1, float *param_2, float param_3, float *param_4
   param_1[15] = param_3 * param_2[15] + param_5 * param_4[15];
 }
 #pragma optimize("", on)
-void _func_0012FB60(float *p,float a,float b,float c,float d){extern float _D_001D29F4,_D_001D27B0;*p=_D_001D29F4/a;p[1]=0;p[2]=0;p[3]=0;p[4]=0;p[5]=_D_001D29F4/(a/b);p[6]=0;p[7]=0;p[8]=0;p[9]=0;p[10]=_D_001D27B0/(c-d);p[11]=0;p[12]=0;p[13]=0;p[14]=p[10]*c;p[15]=1;}
+void _func_0012FB60(float *p,float a,float b,float c,float d){extern float _D_001D29F4,_D_001D27B0;p[0]=_D_001D29F4/a;p[1]=0;p[2]=0;p[3]=0;p[4]=0;p[6]=0;p[7]=0;p[8]=0;p[9]=0;p[11]=0;p[12]=0;p[13]=0;p[15]=1;p[5]=_D_001D29F4/(a/b);p[14]=(p[10]=_D_001D27B0/(c-d))*c;}
 
 void _func_0012FBD0(float *p,float a,float b,float c,float d){int func_00131300(...);extern float _D_001D27EC,_D_001D27B0;float t=func_00131300(a*_D_001D27EC);float y=_D_001D27B0/t;p[1]=p[2]=p[3]=p[4]=0;p[5]=y;p[6]=p[7]=p[8]=p[9]=0;p[10]=0;p[11]=1;p[12]=p[13]=0;p[14]=(c*d)/(c-d);p[15]=0;p[0]=y/b;}
 
