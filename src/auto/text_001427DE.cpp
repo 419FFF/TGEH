@@ -6,6 +6,7 @@ struct FpuG_00142E65 { unsigned f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1; };
 extern "C" unsigned long __readfsdword(unsigned long);
 extern "C" unsigned char __readfsbyte(unsigned long);
 #pragma intrinsic(__readfsdword, __readfsbyte)
+extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall KeBugCheck(unsigned long);
 extern int D_003252D4;
 extern int D_0037C40C;
 void __stdcall func_00142902(int);
@@ -19,7 +20,27 @@ void func_001429C2(void) {
     func_001435DF(13);
 }
 
-int _func_00142A1D(void) { int func_0014356D(...); int func_001435B6(...); if(func_0014356D()) return 0; func_001435B6(); return 0; }
+int _func_00142A1D(void) {
+    int func_0014356D(...); int func_001435B6(...);
+    extern int D_002E9360, D_0037BA14, D_0037BA1C;
+    int func_001455E1(...);
+    int func_0010BA93(...);
+    void __stdcall func_0010B908(void *, int);
+    if (func_0014356D() == 0) { func_001435B6(); return 0; }
+    int *p = (int *)func_001455E1(1, 0x88);
+    int *ent = (int *)((int *)__readfsdword(4))[D_003252D4];
+    ent[3] = (int)p;
+    if (p == 0) {
+        p[0x15] = (int)&D_002E9360;
+        p[5] = 1;
+    }
+    int id = func_0010BA93();
+    p[1] = -1;
+    p[0] = id;
+    D_0037BA1C = 0x1460ac;
+    func_0010B908(&D_0037BA14, 1);
+    return 0;
+}
 
 struct Ptd_00142A90 { char pad[0x68]; void (*handler)(void); };
 extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall KeBugCheck(unsigned long);
