@@ -2,6 +2,31 @@
 #include "common.h"
 #include "ghidra.h"
 
+void func_00038830(int param_1, int param_2)
+{
+  extern float *func_0009C7A0(int, void *, int);
+  extern char D_001D43EC[];
+  extern void func_000A22B0(int, int, float, float, float, float);
+  extern int func_00110300(int, void *, int);
+  extern char D_001D3BBC[];
+  extern void func_00110330(int, int);
+  float *v;
+  int r;
+  v = func_0009C7A0(param_1, D_001D43EC, 0);
+  func_000A22B0(param_1 + 100, 1, v[0], v[1], v[2], 0.2f);
+  *(int *)(param_2 + 0x310) = 0;
+  *(int *)(param_2 + 0x314) = 0;
+  *(int *)(param_2 + 0x318) = 0;
+  *(char *)(param_2 + 0x1a8) = 1;
+  if (*(float *)(param_2 + 0x9c) < -300.0f)
+    *(float *)(param_2 + 0x9c) = -75.0f;
+  else if (*(float *)(param_2 + 0x9c) < 0.0f)
+    *(float *)(param_2 + 0x9c) = *(float *)(param_2 + 0x9c) * 0.25f;
+  r = func_00110300(*(int *)(param_1 + 0x2c), D_001D3BBC, 0);
+  *(int *)(param_2 + 0x31c) = r;
+  func_00110330(r, 1);
+}
+
 void func_00038900(int param_1, int *p) {
 int func_0002F450(...); int func_00131220(...);
 extern float D_001E461C, D_001D2808, D_001D27B8, D_001D314C, D_001E3A8C, D_001D3B20;
