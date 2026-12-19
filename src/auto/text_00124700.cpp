@@ -262,7 +262,7 @@ int func_0011B990(int); void func_00125020(int *a0) { func_0011B990(a0[12]); }
 
 unsigned int _func_00125030(int *p){extern int _func_0011BDD0(...);extern unsigned int D_0000FFFF;unsigned int r=(unsigned int)&D_0000FFFF;int x=_func_0011BDD0(*(int*)((char*)p+0x30),0);if(x){r=*(unsigned*)((char*)x+4);r--;(*(unsigned short*)((char*)*(int*)((char*)p+0x30)+0x2a))--;}return r;}
 
-void _func_00125060(void){extern int D_0033152C,D_00331524,D_00331528;extern int D_001DC78C,D_001DF6A8,D_001D88C0,D_001DF208,D_001DF538;extern int _func_00115D60(void*);extern void _func_0011B5C0(...);extern int _func_00125BC0(...);extern void _func_00125D20(...);extern void _func_00124F80(void),_func_00125030(void),_func_00125020(void),_func_00124EC0(void),_func_00124E90(void),_func_00124DC0(void),_func_00124DE0(void),_func_00124E00(void),_func_00124E30(void);if(D_0033152C){D_0033152C++;return;}int local[6];local[2]=(int)_func_00124F80;local[1]=0;local[3]=(int)_func_00125030;local[4]=(int)_func_00125020;local[5]=0;D_00331528=_func_00115D60(local);_func_0011B5C0(&D_001DC78C,_func_00124E90,_func_00124EC0);D_00331524=_func_00125BC0(0,&D_001DF6A8,_func_00124DC0,0);_func_00125D20(D_00331524,&D_001D88C0,_func_00124DE0);_func_00125D20(D_00331524,&D_001DF208,_func_00124E00);_func_00125D20(D_00331524,&D_001DF538,_func_00124E30);D_0033152C++;}
+void _func_00125060(void){extern int D_0033152C,D_00331524,D_00331528;extern char D_001DC78C,D_001DF6A8,D_001D88C0,D_001DF208,D_001DF538;int _func_00115D60(...),_func_0011B5C0(...),_func_00125BC0(...),_func_00125D20(...);int _func_00124F80(...),_func_00125030(...),_func_00125020(...),_func_00124EC0(...),_func_00124E90(...),_func_00124DC0(...),_func_00124DE0(...),_func_00124E00(...),_func_00124E30(...);if(D_0033152C==0){int local[6];local[2]=(int)_func_00124F80;local[1]=0;local[3]=(int)_func_00125030;local[4]=(int)_func_00125020;local[5]=0;D_00331528=_func_00115D60(local);_func_0011B5C0(&D_001DC78C,_func_00124E90,_func_00124EC0);D_00331524=_func_00125BC0(0,&D_001DF6A8,_func_00124DC0,0);_func_00125D20(D_00331524,&D_001D88C0,_func_00124DE0);_func_00125D20(D_00331524,&D_001DF208,_func_00124E00);_func_00125D20(D_00331524,&D_001DF538,_func_00124E30);}++D_0033152C;}
 
 int *_func_00125120(int *p){extern void _func_00117100(void),_func_00117130(void);extern int _func_00116A90(int,int,int);_func_00117100();int *a=(int*)_func_00116A90(0xc,1,1);_func_00117130();int b=_func_00116A90(0xc,1,1);*a=b;*p=b;return a;}
 
@@ -295,21 +295,20 @@ void _func_001252B0(int p,undefined4 *q){int func_0013E9DB(...);longdouble func_
 
 void _func_00125310(int *p,undefined4 *q){int func_0013E9DB(...);int a=func_0013E9DB(q[0]);int b=func_0013E9DB(q[1]);if(b)*(unsigned char*)(a+*(int*)(*p+8))=0;else *(unsigned char*)(a+*(int*)(*p+8))=1;}
 
+extern "C" char *strcpy(char *, const char *);
+extern "C" char *strcat(char *, const char *);
+#pragma intrinsic(strcpy, strcat)
 S_125350* _func_00125350(char *name)
 {
   unsigned char _func_00131A10(...); int _func_00126120(...); S_125350* _func_00126180(...); int _func_0012ADA0(...); int _func_00126300(...); int _func_00125E80(...);
-  S_125350 *r;
   char buf[0x100];
-  char *p;
-  int i = 0;
-  do { buf[i] = name[i]; } while (name[i++]);
-  buf[strlen(buf) + 1] = 0;
-  p = buf + 3;
-  do { p++; } while (*p);
-  *(unsigned int*)p = D_001DF6B8;
-  p[4] = D_001DF6BC;
+  S_125350 *r;
+  int h;
+  strcpy(buf, name);
+  buf[strlen(buf) - 3] = 0;
+  strcat(buf, "banr");
   if (_func_00131A10(buf)) {
-    int h = _func_00126120(buf);
+    h = _func_00126120(buf);
     r = _func_00126180(h);
     r->c = (int)_func_00126180(h);
     r->b = _func_0012ADA0(h, 1);
@@ -323,7 +322,6 @@ S_125350* _func_00125350(char *name)
   }
   return 0;
 }
-
 void func_00125440(undefined4 param_1, short *param_2)
 {
   int func_00129C90(...);
