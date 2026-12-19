@@ -480,29 +480,18 @@ void _func_000F9330(int p){extern int _D_00324AF8,_D_00324968[]; int _func_000F7
 
 void func_000F93A0(int a,int b) {
  int _func_000F91D0(...); int _func_0011B4F0(...);
- int *p=(int *)_func_000F91D0(a); unsigned i=0; unsigned count=*(unsigned *)((char *)p+0xe4);
- if(count==0)return;
+ struct Ent { int *node; int extra; };
+ char *p=(char *)_func_000F91D0(a); unsigned i=0;
+ if(i>=*(unsigned *)(p+0xe4))return;
  {
-   int **cur=(int **)((char *)p+0xe8);
+   Ent *cur=(Ent *)(p+0xe8);
    do {
-     int *node=*cur++;
-     int *state=*(int **)((char *)node+0xe0);
-     int value=*(int *)((char *)state+0x38);
-     if(!_func_0011B4F0(value,b)) goto found;
-     ++i;
-   } while(i<*(unsigned *)((char *)p+0xe4));
+     if(!_func_0011B4F0(*(int *)(*(int *)((char *)cur->node+0xe0)+0x38),b)) goto found;
+     ++i; ++cur;
+   } while(i<*(unsigned *)(p+0xe4));
    return;
  found:
-   count=*(unsigned *)((char *)p+0xe4)-1;
-   *(unsigned *)((char *)p+0xe4)=count;
-   if(i>=count)return;
-   {
-     unsigned *dst=(unsigned *)((char *)p+0xe8+i*8);
-     do {
-       dst[0]=dst[2]; dst[1]=dst[3];
-       ++i; dst+=2;
-     } while(i<*(unsigned *)((char *)p+0xe4));
-   }
+   for(--*(unsigned *)(p+0xe4);i<*(unsigned *)(p+0xe4);i++) ((Ent *)(p+0xe8))[i]=((Ent *)(p+0xe8))[i+1];
  }
 }
 
@@ -588,16 +577,15 @@ void func_000F9440(int param_1)
 void func_000F9610(int param_1) {
  int _func_0012F120(...); char _func_000F8580(...); int _func_001360A0(...); int _func_00136480(...); int _func_001364D0(...); int _func_00109730(...); int _func_00136360(...);
  extern unsigned int _D_00313B60;
- __declspec(align(16)) char local[0x4c];
- int v0=0,v1=0,v2=0,v3=0;
+ __declspec(align(16)) float local[16];
  _func_0012F120(local);
- if(!_func_000F8580(param_1)) {
-   _func_001360A0(&v0,0);
-   _func_00136480(_D_00313B60,local+0xc);
-   _func_001364D0(local+0x14);
+ float v[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+ while(!_func_000F8580(param_1)) {
+   _func_001360A0(v,0);
+   _func_00136480(_D_00313B60,local);
+   _func_001364D0(local);
    _func_00109730();
    _func_00136360();
-   if(!_func_000F8580(param_1))return;
  }
 }
 
