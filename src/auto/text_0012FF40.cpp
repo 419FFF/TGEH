@@ -57,6 +57,25 @@ void func_001304A0(float *a, float *m)
   a[10] = (m[5] * m[0] - m[4] * m[1]) * inv;
 }
 
+void func_00130590(float *p)
+{
+  float func_0012EA60(float *);
+  float *u = p + 8;
+  float *v;
+  ((int *)p)[3] = 0;
+  ((int *)p)[7] = 0;
+  ((int *)p)[11] = 0;
+  func_0012EA60(u);
+  v = p + 4;
+  v[0] = p[2] * u[1] - u[2] * p[1];
+  v[1] = u[2] * p[0] - p[2] * u[0];
+  v[2] = u[0] * p[1] - p[0] * u[1];
+  func_0012EA60(v);
+  p[0] = v[1] * u[2] - v[2] * u[1];
+  p[1] = u[0] * v[2] - u[2] * v[0];
+  p[2] = v[0] * u[1] - v[1] * u[0];
+}
+
 void func_001307B0(float *out, float *a, float *b, float t)
 {
   extern float D_001D27B8, D_001DF754;
@@ -225,4 +244,9 @@ void func_00130DD0(float *out, float *pa, float *b, float t)
     i += 4;
   } while (i != 0xc);
 }
-
+static inline void Cross_00130590(float *out, const float *a, const float *b)
+{
+  out[0] = a[1] * b[2] - a[2] * b[1];
+  out[1] = a[2] * b[0] - a[0] * b[2];
+  out[2] = a[0] * b[1] - a[1] * b[0];
+}
