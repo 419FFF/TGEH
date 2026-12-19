@@ -99,9 +99,20 @@ int __stdcall func_001473F4(int h, unsigned short *name, unsigned short *out, in
 #pragma optimize("", on)
 __declspec(noinline) int __stdcall func_00147577(int a,int b) { return b ? 0x491 : 0; }
 
-void __stdcall func_001475F7(int a) { int x=0; }
-
-#pragma optimize("s", on)
+extern "C" void *__cdecl memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+void __stdcall func_001475F7(int name)
+{
+    int info[10];
+    int iosb[2];
+    int h = func_0010BF49(name, 0xc0000000, 3, 0, 3, 0x2000000, 0);
+    if (h != -1) {
+        memset(info, 0, sizeof(info));
+        __imp__KeQuerySystemTime(&info[4]);
+        __imp__NtSetInformationFile((void*)h, iosb, info, 0x28, 4);
+        func_0010B7F8(h);
+    }
+}
 unsigned int __stdcall func_00147653(char *name, int arg2, int mode, unsigned int flags, char *outbuf, unsigned int outlen)
 {
   extern char D_001E282C[], D_001DEEFC[], D_001E280C[], D_001E2804[], D_001E27B4[], D_001E274C[];
