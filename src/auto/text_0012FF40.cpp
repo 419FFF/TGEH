@@ -3,6 +3,12 @@
 #include <math.h>
 #include <xmmintrin.h>
 struct Row4 { float v[4]; };
+static inline void Cross_00130590(float *out, const float *a, const float *b)
+{
+  out[0] = a[1] * b[2] - a[2] * b[1];
+  out[1] = a[2] * b[0] - a[0] * b[2];
+  out[2] = a[0] * b[1] - a[1] * b[0];
+}
 
 extern float D_001D27B0;
 extern double D_001DF1B0;
