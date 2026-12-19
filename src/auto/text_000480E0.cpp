@@ -81,9 +81,9 @@ void func_000484A0(undefined4 a, undefined4 b, undefined4 c, undefined4 d, float
   extern float D_001D27B8;
   void func_00048350(undefined4, undefined4, undefined4, undefined4, float);
   float step;
-  n = (e > D_001D27B8) ? n : 1;
+  if (!(e > D_001D27B8)) n = 1;
   step = -(e / (float)n);
-  while (n != 0) { func_00048350(a,b,c,d,step); n--; }
+  for (; n != 0; --n) func_00048350(a,b,c,d,step);
 }
 
 void func_00048510(int *p, float *q, float *out, int n, float v)
@@ -244,7 +244,7 @@ void func_00048950(char *p, float *q, float v)
   func_0012EA60(p);
 }
 
-longdouble func_00048A60(float *p,undefined4 *q,float v){int func_00047510(...);int func_00012070(...);longdouble a=func_00047510(q[0],q[2]);longdouble b=func_00012070(*p,(float)a);if((longdouble)v<b){*p=(float)((longdouble)*p+v);return v;}if((longdouble)(float)b<-(longdouble)v){*p=(float)((longdouble)*p-v);return -v;}*p=(float)a;return b;}
+float func_00048A60(float *p,undefined4 *q,float v){float func_00047510(int,int);float func_00012070(float,float);float a=func_00047510(q[0],q[2]);float d=func_00012070(*p,a);if(d>v){*p+=v;return v;}if(d<-v){*p-=v;return -v;}*p=a;return d;}
 
 unsigned char func_00048AE0(char* a, float* b, float* c)
 {
