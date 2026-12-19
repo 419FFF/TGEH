@@ -4,7 +4,59 @@
 #include "ghidra.h"
 struct V4_13790 { int a, b, c, d; };
 
-void func_00013140(void){extern int D_002EAF90,D_002EAF94,D_002EAF98,D_002EAF9C,D_002EAFA0,D_002EAFA4,D_002EAFA8,D_002EAFAC,D_002EAFB0,D_002EAFB4,D_003104B4,D_0030C630,D_001E3628,D_001E3620;int func_000F8FA0(...);int func_00049480(...);int func_00105F80(...);int i;D_002EAF90=D_002EAF94=D_002EAF98=D_002EAF9C=D_002EAFA0=D_002EAFA4=D_002EAFA8=D_002EAFAC=D_002EAFB0=D_002EAFB4=0;for(i=1;i!=D_003104B4;i++){int p=*(int*)(D_0030C630+i*4);if(p){int k=*(unsigned char*)(p+21);int f=*(int*)(D_001E3628+k*12);if(f)((void(*)(int))f)(p);*(unsigned char*)(p+21)=0;if(D_001E3620)((void(*)(int))D_001E3620)(p);func_000F8FA0(p);}}func_00049480();func_00105F80();}
+void func_00013140(void)
+{
+  extern int D_002EAF90;
+  extern int D_002EAF94;
+  extern int D_002EAF98;
+  extern volatile unsigned int D_002EAF9C;
+  extern int D_002EAFA0;
+  extern int D_002EAFA4;
+  extern int D_002EAFA8;
+  extern volatile int D_002EAFAC;
+  extern int D_002EAFB4;
+  extern int D_003104B4;
+  extern int D_0030C630;
+  extern int D_001E3628;
+  extern int D_001E3620;
+  int func_000F8FA0(...);
+  unsigned char new_var;
+  int func_00049480(...);
+  int func_00105F80(...);
+  int i;
+  D_002EAF90 = (D_002EAF94 = D_002EAFA8);
+  D_002EAFA8 = (D_002EAF98 = (D_002EAF9C = (D_002EAFA0 = (D_002EAFA4 = (D_002EAFA8 = (D_002EAFAC = (D_002EAFA8 = (D_002EAFB4 = 0))))))));
+  for (i = 1 ^ 0; i != D_003104B4; i++)
+  {
+    int p = *((int *) (D_0030C630 + (i * 4)));
+    new_var = p;
+    D_002EAF94 = new_var;
+    if (p)
+    {
+      int k = *((unsigned char *) (D_002EAF94 + 21));
+      int f = *((int *) (D_001E3628 + (k * 12)));
+      if (f)
+      {
+        ((void (*)(int)) f)(p);
+      }
+      *((unsigned char *) (p + 21)) = 0;
+      if (D_001E3620)
+      {
+        ((void (*)(int)) D_001E3620)(p);
+      }
+      func_000F8FA0(p);
+    }
+  }
+
+  dummy_label_128259:
+  ;
+
+  ;
+  ;
+  ;
+  func_00049480();
+  func_00105F80();
+}
 
 void func_000131E0(float*p){extern float D_001D27B8,D_001D28AC;if(*p<D_001D27B8)*p=(float)((double)*p+D_001D28AC);if(*p>D_001D28AC)*p-=D_001D28AC;}
 
@@ -125,7 +177,25 @@ void func_00013470(int param_1)
   }
 }
 
-void func_000135A0(int a){int func_0009C7A0(...);int func_000A22B0(...);int func_00099E70(...);extern char D_001D2910,D_001D28FC;extern float D_001D290C;int*p=(int*)func_0009C7A0(a,&D_001D2910,0);func_000A22B0(a+100,1,p[0],p[1],p[2],0x3e4ccccd);*(char*)(a+0x110)=0;float v=(float)(p[1]-p[0]);if(p[1]-p[0]<0)v+=D_001D290C;*(float*)(a+0x114)=v/p[2];*(int*)(a+0x118)=0;*(float*)(a+0x164)=*(float*)(a+0x114);*(char*)(a+0x175)=1;func_00099E70(a+0x170,0,0);*(char*)(a+0x10)|=0x80;*(int*)func_0009C7A0(a,&D_001D28FC,3)=0;}
+void func_000135A0(char *a)
+{
+  int func_0009C7A0(...);
+  int func_000A22B0(...);
+  int func_00099E70(...);
+  extern char D_001D2910;
+  extern char D_001D28FC;
+  unsigned int *p = (unsigned int *) func_0009C7A0(a, &D_001D2910, 0);
+  func_000A22B0(a + 100, 1, p[0], p[1], p[2], 0x3e4ccccd);
+  a[0x110] = 0;
+  float *f = (float *) (a + 0x114);
+  *f = (float)(p[1] - p[0]) / *(float *)&p[2];
+  *((int *) (a + 0x118)) = 0;
+  *((float *) (a + 0x164)) = *(volatile float *)f;
+  a[0x175] = 1;
+  func_00099E70(a + 0x170, 0, 0);
+  *(unsigned int *)(a + 0x10) |= 0x80;
+  *((int *) func_0009C7A0(a, &D_001D28FC, 3)) = 0;
+}
 
 void _func_00013650(int param_1)
 {
@@ -277,7 +347,7 @@ void func_00013790(int param_1)
   }
 }
 
-void func_000139C0(float*p,undefined4 q){int func_00131220(...);int func_00131270(...);extern float D_001D27B0;float x=*p,y=p[1];int n=func_00131220(x*x+y*y);float s=D_001D27B0/n;x*=s;y*=s;*p=x;p[1]=y;float a,b;func_00131270(q,&a,&b);*p=(b*x-a*y)*n;p[1]=(b*y+a*x)*n;}
+void func_000139C0(float*p,undefined4 q){float func_00131220(float);int func_00131270(...);extern float D_001D27B0;float u[2];float c,s;float w[2];float d=p[0]*p[0]+p[1]*p[1];float len=func_00131220(d);float inv=D_001D27B0/len;p[0]*=inv;p[1]*=inv;w[0]=p[0];w[1]=p[1];u[0]=-p[1];u[1]=p[0];func_00131270(q,&c,&s);p[0]=(c*u[0]+s*w[0])*len;p[1]=(c*u[1]+s*w[1])*len;}
 
 void _func_00013A70(int *param_1)
 {
