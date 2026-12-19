@@ -509,7 +509,14 @@ void _func_00143691(int index) {
     RtlEnterCriticalSection((void *)*slot);
 }
 
-extern void _func_0013EEE4(int,void*); extern void _func_00143691(void); extern void _func_0014370E(void); extern int _func_0010C459(int,int); extern void _func_0010C442(int,int,int); extern void _func_0013EF1F(void); extern char _D_001E2270; extern int _D_0037C090; void _func_001436BF(int arg) { _func_0013EEE4(12,&_D_001E2270); if(arg){ if(_D_0037C090==3){_func_00143691();_func_0014370E();} _func_0010C442(0,arg,_func_0010C459(0,arg)); } _func_0013EF1F(); }
+extern "C" unsigned long __readfsdword(unsigned long);
+extern "C" unsigned char __readfsbyte(unsigned long);
+#pragma intrinsic(__readfsdword, __readfsbyte)
+extern int D_003252D4;
+extern int D_0037C40C;
+void __stdcall func_00142902(int);
+extern int _D_0037C090;
+void _func_001436BF(int arg) { void func_00143691(int); void func_0014370E(void); int func_0010C459(int,int); void func_0010C442(int,int,int); int r = 0; if (arg) { if (_D_0037C090 == 3) { func_00143691(4); __try { r = 0; } __finally { func_0014370E(); } if (r) return; } func_0010C442(0, arg, func_0010C459(0, arg)); } }
 
 void _func_0014370C(void) { return; }
 
