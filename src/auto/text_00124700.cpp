@@ -256,7 +256,7 @@ int func_00124F20(undefined4 param_1, undefined4 param_2, undefined4 param_3)
 
 unsigned char _func_00124F50(int p) { int _func_0011BDD0(...); int esi=p; int eax=*(int *)(esi+0x30); if(_func_0011BDD0(eax,0)){eax=*(int *)(esi+0x30); --*(short *)(eax+0x2a);return 1;}return 0;}
 
-unsigned char _func_00124F80(int p1,int p2) { int _func_0011BDD0(...); int _func_00116490(...); int owner=*(int *)(*(int *)(p1+4)+8); int item=_func_0011BDD0(*(int *)(owner+0x30),0); if(item==0)return 0; if(*(int *)(item+4)==0){--*(short *)(*(int *)(owner+0x30)+0x2a);return 0;} float a,b; int x,y; _func_00116490(owner,*(int *)(item+4),&x); unsigned int i=0,n=*(unsigned int *)item; if(n>0) do { float v1=*(float *)(*(int *)(*(int *)(item+8)+x*4)+i*4); float v2=*(float *)(*(int *)(*(int *)(item+8)+y*4)+i*4); *(float *)(*(int *)(p2+0xf8)+i*4)=a*v1+b*v2; ++i; }while(i<n); --*(short *)(*(int *)(owner+0x30)+0x2a);return 1;}
+unsigned char _func_00124F80(int p1,int p2) { int _func_0011BDD0(...); int _func_00116490(...); struct { int i0; int i1; float f0; float f1; } w; int owner=*(int *)(*(int *)(p1+4)+8); unsigned int *item=(unsigned int *)_func_0011BDD0(*(int *)(owner+0x30),0); if(item==0)return 0; if(item[1]==0){--*(short *)(*(int *)(owner+0x30)+0x2a);return 0;} _func_00116490(owner,item[1],&w); for(unsigned int i=0;i<item[0];i++) { float **rows=(float **)item[2]; *(float *)(*(int *)(p2+0xf8)+i*4)=w.f0*rows[w.i0][i]+w.f1*rows[w.i1][i]; } --*(short *)(*(int *)(owner+0x30)+0x2a);return 1;}
 
 int func_0011B990(int); void func_00125020(int *a0) { func_0011B990(a0[12]); }
 
