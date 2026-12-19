@@ -216,7 +216,7 @@ void func_001295D0(int);
 void func_00126180(int);
 void func_00129620(int);
 void func_00116FB0(int);
-void func_00129660(int p){if(*(char*)(p+0x34)==0){int q=*(int*)(p+0x38);func_001295D0(q); q=*(int*)(p+0x38)+0x40; if(*(char*)(q+0x34))func_00116FB0(*(int*)(q+0x38));}}
+void func_00129660(int p){while(*(char*)(p+0x34)==0){func_001295D0(*(int*)(p+0x38)); p=*(int*)(p+0x38)+0x40;} func_00116FB0(*(int*)(p+0x38));}
 
 void func_001296A0(char *p){if(!p[0]){int a=*(int*)(p+4);if(a){func_00129660(a);if(!*(char*)(a+0x34)){int q=*(int*)(a+0x38);func_00129620(q);func_00129620(q+0x40);func_00116FB0(q);}func_00116FB0(a);}a=*(int*)(p+0xc);if(a)func_00116FB0(a);}func_00116FB0((int)p);}
 
