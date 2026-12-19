@@ -588,4 +588,13 @@ void func_000D92E0(void)
         i += 1;
     } while (i < 0x32);
 }
-
+char func_000D74D0(int *cell);
+static inline bool func_000D8500_blocked(int *grid, char x, char y)
+{
+    if (x >= 0 && x < 16 && y >= 0 && y < 12) {
+        int *c = grid + (x * 12 + y) * 3;
+        if (c[1] != 0x14 && !func_000D74D0(c))
+            return true;
+    }
+    return false;
+}
