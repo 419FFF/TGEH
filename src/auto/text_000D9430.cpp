@@ -170,7 +170,7 @@ void func_000D9430(void)
   func_000B5520(1);
 }
 
-void __cdecl _func_000D9B60(void) { extern int _D_0031E508; extern float _D_00307DB4,_D_001D2808; extern void __cdecl _func_000D8EC0(void); extern void __cdecl _func_000D8C60(void); extern void __cdecl _func_000D92E0(void); extern void __cdecl _func_000D76B0(void); extern void __cdecl _func_000D9230(void); extern char __cdecl _func_000D5120(void); extern void __cdecl _func_000B6C80(void); extern void __cdecl _func_000B6BE0(void); char *p=(char *)_D_0031E508; _func_000D8EC0(); _func_000D8C60(); _func_000D92E0(); _func_000D76B0(); if(!p[0xda98] && _D_00307DB4-*(float *)(p+0xda9c)>_D_001D2808){ --*(int *)(p+0xdaa0); _func_000D9230(); } if(_func_000D5120() || *p) { *p=1; if(!*(char *)_D_0031E508) return; _func_000B6BE0(); return; } if(*(int *)(p+0xdaa0)>=0)return; if(!*(char *)_D_0031E508){_func_000B6C80();return;} *p=1; if(!*(char *)_D_0031E508)return; _func_000B6BE0(); }
+void __cdecl _func_000D9B60(void) { extern int _D_0031E508; extern float _D_00307DB4,_D_001D2808; extern void __cdecl _func_000D8EC0(void); extern void __cdecl _func_000D8C60(void); extern void __cdecl _func_000D92E0(void); extern void __cdecl _func_000D76B0(void); extern void __cdecl _func_000D9230(void); extern char __cdecl _func_000D5120(void); extern void __cdecl _func_000B6C80(void); extern void __cdecl _func_000B6BE0(void); char *p=(char *)_D_0031E508; _func_000D8EC0(); _func_000D8C60(); _func_000D92E0(); _func_000D76B0(); if(!p[0xda98] && _D_00307DB4-*(float *)(p+0xda9c)>_D_001D2808){ --*(int *)(p+0xdaa0); _func_000D9230(); } if(_func_000D5120() || *p) { *p=1; if(*(char *)_D_0031E508) _func_000B6BE0(); } else if(*(int *)(p+0xdaa0)<0) { if(!*(char *)_D_0031E508) _func_000B6C80(); } }
 
 void __cdecl _func_000D9BF0(int p) { extern int _D_0031E514; extern char _D_001DB33C; extern int __cdecl _func_001031C0(int,void*); extern void __cdecl _func_00103990(int,int); extern void __cdecl _func_00110060(int,void*); extern void __cdecl _func_0007F4C0(int,void*); extern void __cdecl _func_00063F60(int,int,int); __declspec(align(16)) float m[16]; _func_00103990(_func_001031C0(*(int *)(_D_0031E514+0x10),&_D_001DB33C),0); _func_00110060(p,m); _func_0007F4C0(0x43960000,&m[12]); _func_00063F60(0,0x40a00000,0x3f800000); }
 
@@ -216,7 +216,7 @@ void __cdecl _func_000D9C50(void)
   *(int *)(g + 4) = 0;
 }
 #pragma optimize("", on)
-void func_000D9FB0(void)
+void _func_000D9FB0(void)
 {
   extern D9FB0_Obj *D_0031E514;
   extern D9FB0_Ent D_0031E570[10];
@@ -229,7 +229,7 @@ void func_000D9FB0(void)
   D9FB0_Obj *g = D_0031E514;
   D9FB0_Ent *e;
   g->f4 = D_001E461C + g->f4;
-  for (e = D_0031E570; e < &D_0031E570[10]; e++) {
+  for (e = D_0031E570; (int)&e->obj < (int)&D_0031E570[10].obj; e++) {
     e->vy = e->vy - D_001E461C * D_001D3AE4;
     e->obj->f30 = D_001E461C * e->vx + e->obj->f30;
     e->obj->f34 = D_001E461C * e->vy + e->obj->f34;
