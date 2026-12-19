@@ -225,7 +225,7 @@ __declspec(noinline) void __stdcall func_0010AAA3(int value) { extern int D_0032
 
 extern "C" __declspec(dllimport) int __stdcall RtlNtStatusToDosError(int);
 extern "C" __declspec(dllimport) void __stdcall RtlInitAnsiString(void*, const char*);
-extern int func_00109CF3(int, int);
+int __stdcall func_00109CF3(int, int);
 extern "C" __declspec(dllimport) int __stdcall NtCreateFile(void*, unsigned int, void*, void*, void*, unsigned int, unsigned int, unsigned int, unsigned int);
 extern "C" __declspec(dllimport) int __stdcall NtQueryInformationFile(void*, void*, void*, unsigned int, unsigned int);
 extern "C" __declspec(dllimport) int __stdcall NtWriteFile(void*, void*, void*, void*, void*, void*, unsigned int, void*);
@@ -240,8 +240,9 @@ int __stdcall func_0010AAD1(int);
 int __stdcall func_0010AAD1(int s) { int e=RtlNtStatusToDosError(s); func_0010AAA3(e); return e; }
 #pragma optimize("", on)
 
-int __stdcall func_0010AAE8(int a0, int *a1, int *out, int a3) { int e; if(a1[0]==0x103){ if(a3==0) e=0x102; else { e=a1[4]; if(!e)e=a0; e=func_00109CF3(e,-1); } if(e==0x102){func_0010AAA3(0x3e4);return 0;} if(e!=0)return 0; } *out=a1[1]; if(a1[0]<0){func_0010AAD1(a1[0]);return 0;} return 1; }
-
+#pragma optimize("s", on)
+int __stdcall func_0010AAE8(int a0, int *a1, int *out, int a3) { int e; if(a1[0]==0x103){ if(a3!=0){ e=a1[4]; if(e==0)e=a0; e=func_00109CF3(e,-1); } else e=0x102; if(e==0x102){func_0010AAA3(0x3e4);return 0;} if(e!=0)return 0; } *out=a1[1]; e=a1[0]; if(e>=0) return 1; func_0010AAD1(e); return 0; }
+#pragma optimize("", on)
 void __stdcall func_0010AB4D(void *a0, void *a1, const char *a2)
 {
   int new_var;
