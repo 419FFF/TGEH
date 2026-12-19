@@ -85,29 +85,25 @@ void func_0011A370(uint *param_1, float *param_2)
   int func_00117100(...);
   int func_00116A90(...);
   int func_00117130(...);
+  struct E { int *obj; uint flags; char pad[0xb0]; };
+  struct P { uint count; int a; int b; int c; E *e; };
+  P *s = (P *)param_1;
   uint n;
   uint j;
-  int off;
   uint i;
 
   n = func_0013E9DB(*param_2);
-  off = 0;
-  i = 0;
-  if (*param_1 != 0) {
-    do {
-      *(uint *)(*(int *)(off + param_1[4]) + 0x44) = n;
-      func_00117100();
-      *(int *)(*(int *)(off + param_1[4]) + 0x48) = func_00116A90(n * 4, 1, 1);
-      for (j = 0; j < n; j++) {
-        *(int *)(*(int *)(*(int *)(off + param_1[4]) + 0x48) + j * 4) = func_00116A90(*(int *)(*(int *)(off + param_1[4]) + 0xc) * 0xc, 1, 1);
-      }
-      func_00117130();
-      *(uint *)(off + 4 + param_1[4]) |= 0x40000;
-      i++;
-      off += 0xb8;
-    } while (i < *param_1);
+  for (i = 0; i < s->count; i++) {
+    s->e[i].obj[0x11] = n;
+    func_00117100();
+    s->e[i].obj[0x12] = func_00116A90(n * 4, 1, 1);
+    for (j = 0; j < n; j++) {
+      ((int *)s->e[i].obj[0x12])[j] = func_00116A90(s->e[i].obj[3] * 0xc, 1, 1);
+    }
+    func_00117130();
+    s->e[i].flags |= 0x40000;
   }
-  param_1[2] = 0;
+  s->b = 0;
 }
 
 void func_0011A450(int param_1)
@@ -169,28 +165,27 @@ void func_0011A7A0(int param_1)
     int func_0013BB50(...);
     extern int D_00326890;
     unsigned int i;
+    unsigned int n;
     int *p;
     int obj;
     char *a;
     float v[3];
     __declspec(align(16)) float m[16];
     __declspec(align(16)) char buf[64];
-    func_0012F120(a = buf);
+    a = buf;
+    func_0012F120(a);
     obj = *(int *)(param_1 + 0x130);
-    if (obj == 0) {
-        i = 0;
-        if (*(unsigned short *)(param_1 + 0xfe) != 0) {
-            p = (int *)(param_1 + 0x100);
-            do {
-                obj = *p;
-                if (*(int *)(obj + 0xe4) == 1) goto found;
-                i++;
-                p++;
-            } while (i < *(unsigned short *)(param_1 + 0xfe));
-        }
-    } else {
-    found:
+    if (obj != 0) {
         func_001100A0(obj, &a);
+    } else {
+        n = *(unsigned short *)(param_1 + 0xfe);
+        p = (int *)(param_1 + 0x100);
+        for (i = 0; i < n; i++, p++) {
+            if (*(int *)(*p + 0xe4) == 1) {
+                func_001100A0(*p, &a);
+                break;
+            }
+        }
     }
     v[0] = -*(float *)(a + 0x20);
     v[1] = -*(float *)(a + 0x24);
