@@ -132,8 +132,7 @@ void func_000D5170(int param1, int param2)
 {
   int func_00011CB0(...), func_0012ED20(...), func_0012F7A0(...), func_001105E0(...);
   __declspec(align(16)) char local[0x40];
-  char dummy[16];
-  int *v = (int *)local;
+  __declspec(align(16)) int v[4];
   func_00011CB0(local, param1);
   func_0012ED20(v, param2, 0xbf800000);
   func_0012F7A0(v, param1);
