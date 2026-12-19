@@ -196,16 +196,24 @@ int* func_001356B0(int a)
     return p;
 }
 
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
 void func_001357C0(int a,int b,int *v,int d,int e)
 {
  int func_00133F30(...);
- unsigned int local[21]={0};
+ unsigned int local[21];
+ memset(local,0,sizeof(local));
  local[0]=a; local[1]=b;
  if(v) {local[2]=v[0];local[3]=v[1];local[4]=v[2];local[5]=v[3];}
- local[10]=d; local[12]=e; local[18]=(e==0);
+ else {local[2]=0;local[3]=0;local[4]=0;local[5]=0;}
+ local[6]=0; local[7]=0; local[8]=0; local[9]=0;
+ local[10]=d;
+ local[11]=e;
+ local[12]=0;
+ local[17]=(e==0);
+ local[18]=0; local[19]=0;
  func_00133F30(local);
 }
-
 int *func_00135860(int param_1, int param_2, int param_3, char param_4)
 {
   int *func_00116A90(...);
