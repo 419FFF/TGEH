@@ -42,18 +42,25 @@ unsigned int _func_00142C28(unsigned int a0, volatile unsigned int a1) { unsigne
 
 void _func_00142C3E(volatile unsigned short value) { volatile unsigned short copy=value; if (copy != 0x27f) return; }
 
-void _func_00142C4B(void) { _func_00142B63(8); }
+void _func_00142C4B(void)
+{
+    _func_00142B63(8);
+}
 
-unsigned int _func_00142C75(volatile double value) { volatile double copy = value; return ((volatile unsigned int*)&copy)[1]&0x7ff00000; }
+unsigned int _func_00142C75(volatile double value)
+{
+  value = value;
+  return ((volatile unsigned int *) (&value))[1] & 0x7ff00000;
+}
 
 void _func_00142C89(void) { _func_00142B63(8); }
 
 #pragma optimize("y", off)
 double _func_00142D2C(double x, int exp) {
- volatile union { double d; unsigned int u[2]; } v;
- v.d=x;
- v.u[1]=(v.u[1]&0xffff800fU)|((exp+0x3fe)<<4);
- return v.d;
+ double r = x;
+ unsigned short *p = (unsigned short *)&r + 3;
+ *p = (*((unsigned short *)&x + 3) & 0x800f) | ((exp + 0x3fe) << 4);
+ return r;
 }
 
 int* _func_001460D6(void);
@@ -362,11 +369,12 @@ extern unsigned int __cdecl _clear87(void);
 extern unsigned int __cdecl _clearfp(void);
 #pragma intrinsic(_statusfp)
 int _func_001434E7(void) { volatile signed short status=(signed short)_clear87(); return (int)status; }
-int func_001434F3(void)
+int _func_001434F3(unsigned int newval, unsigned int mask)
 {
-  short in_FPUControlWord;
-  
-  return (int)in_FPUControlWord;
+    volatile short cw;
+    unsigned int v = (newval & mask) | (~mask & (unsigned short)cw);
+    cw = (short)v;
+    return cw;
 }
 
 void func_00143517(void){volatile unsigned char flags=0;volatile long double x=0.0L;if(flags&1)x=2.0L;if(flags&8)x=1.0L;if(flags&16)x=0.0L;if(flags&4)x=1.0L/x;if(flags&32)x=3.1415926535897932384626433832795029L;(void)x;}
@@ -486,7 +494,7 @@ void _func_00143691(int index) {
 
 extern void _func_0013EEE4(int,void*); extern void _func_00143691(void); extern void _func_0014370E(void); extern int _func_0010C459(int,int); extern void _func_0010C442(int,int,int); extern void _func_0013EF1F(void); extern char _D_001E2270; extern int _D_0037C090; void _func_001436BF(int arg) { _func_0013EEE4(12,&_D_001E2270); if(arg){ if(_D_0037C090==3){_func_00143691();_func_0014370E();} _func_0010C442(0,arg,_func_0010C459(0,arg)); } _func_0013EF1F(); }
 
-void _func_0014370C(void) { }
+void _func_0014370C(void) { return; }
 
 void func_0014370E(void) {
     int func_001435DF(...);
