@@ -146,6 +146,35 @@ void func_000F7C40(int param_1, undefined4 param_2, undefined4 param_3)
 void *memset(void*,int,unsigned int);
 void func_000F7C60(void){extern int D_001DD024,D_00324968[100],D_00324AF8,D_00324B00,D_00324B08[20],D_00324AFC;int func_0011B5C0(...),func_00110370(...);void func_000F7C10(...),func_000688D0(...),func_000F7C40(...);int z[7];int i;func_0011B5C0(&D_001DD024,func_000F7C10,func_000688D0);for(i=0;i<100;i++)D_00324968[i]=0;D_00324AF8=0;z[4]=0;z[1]=(int)func_000F7C40;z[2]=0;z[3]=(int)func_000688D0;D_00324B00=func_00110370(z);for(i=0;i<20;i++)D_00324B08[i]=0;D_00324AFC=0;}
 
+void func_000F7CE0(void)
+{
+  extern unsigned int D_00324AF8;
+  extern int D_00324968[];
+  extern char D_001DD024[];
+  extern int D_00324B00;
+  int func_0011B990(...);
+  int func_0006F7B0(...);
+  int func_00116FB0(...);
+  int func_00110760(...);
+  int func_0011B610(...);
+  int func_001103C0(...);
+  unsigned int i = 0;
+  if (D_00324AF8 > 0) {
+    do {
+      if (*(int *)(D_00324968[i] + 0x278) != 0) {
+        func_0011B990(*(int *)(D_00324968[i] + 0x278));
+        *(int *)(D_00324968[i] + 0x278) = 0;
+      }
+      func_0006F7B0(D_00324968[i]);
+      func_00116FB0(*(int *)(D_00324968[i] + 0x280));
+      func_00110760(D_00324968[i]);
+      i++;
+    } while (i < D_00324AF8);
+  }
+  func_0011B610(D_001DD024);
+  func_001103C0(D_00324B00);
+}
+
 void func_000F7D70(int param_1, int param_2, unsigned int param_3) {
   unsigned int *cnt = (unsigned int*)(param_1+0xe4);
   unsigned int i;
@@ -187,21 +216,19 @@ void func_000F7DE0(int p)
 
 void _func_000F7E60(int a, int p, int mode)
 {
- extern unsigned int _D_00324AF8, _D_00324968[];
  int _func_000F7D70(int, int, int), _func_0011CCD0(int);
- unsigned int i = 0;
- while (i < _D_00324AF8) {
-  if (*(int *)(_D_00324968[i]+0xe0)==p) break;
-  i++;
- }
- if(i<_D_00324AF8) {
+ unsigned int i = find_000F7E60(p);
+ if(i>=_D_00324AF8) return;
+ {
+  int b = a;
+  int m = mode;
   int *node;
-  _func_000F7D70(a,_D_00324968[i],mode);
-  if(mode==2) return;
+  _func_000F7D70(b,_D_00324968[i],m);
+  if(m==2) return;
   for (node=*(int **)(p+0x30); node; node=(int *)node[3]) {
    int obj=*node;
    if (!(*(unsigned char *)(obj+0x20)&0x10))
-    _func_000F7E60(a,_func_0011CCD0(obj),mode+1);
+    _func_000F7E60(b,_func_0011CCD0(obj),m+1);
   }
  }
 }
