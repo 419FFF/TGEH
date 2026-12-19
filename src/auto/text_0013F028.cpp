@@ -215,7 +215,19 @@ int func_0013FD00(int param_1) { extern int D_002E8EE0; int func_0014167E(int,in
 
 int func_0013FD29(int param_1) { extern int D_002E8EE0; int func_0014167E(int,int); extern unsigned short *D_002E8ED8; if (D_002E8EE0 > 1) { return func_0014167E(param_1,0x107); } else { return D_002E8ED8[param_1] & 0x107; } }
 
-void func_0013FD57(char *s,int n) { int func_00143A55(...); struct {char *p; int n; int flag; char x[16];} l; char *p=s; l.flag=0x49; l.p=s; while(*p++){} l.n=(int)(p-s-1); func_00143A55(&l,n,&n+1); }
+void func_0013FD57(char *s, int n) {
+    int func_00143A55(...);
+    struct { char *ptr; int cnt; char *base; int flag; int file; int charbuf; int bufsiz; char *tmpfname; } str;
+    str.flag = 0x49;
+    str.base = s;
+    str.ptr = s;
+    const char *e = s + 1;
+    const char *p = s;
+    char c;
+    do { c = *p++; } while (c);
+    str.cnt = (int)(p - e);
+    func_00143A55(&str, n, &n + 1);
+}
 
 void __fastcall func_0013FD91(char *self, unsigned int value, unsigned int base, int negative) {
  if(negative){*self++='-';value=-value;}
