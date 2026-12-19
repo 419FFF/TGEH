@@ -15,9 +15,19 @@ void func_001429C2(void) {
 
 int _func_00142A1D(void) { int func_0014356D(...); int func_001435B6(...); if(func_0014356D()) return 0; func_001435B6(); return 0; }
 
-void _func_00142A90(void) { int func_0013EEE4(...); void *_func_00142880(...); extern int D_001E2140; func_0013EEE4(&D_001E2140,8); _func_00142880(); }
+struct Ptd_00142A90 { char pad[0x68]; void (*handler)(void); };
+extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall KeBugCheck(unsigned long);
+void _func_00142A90(void) { void *_func_00142880(...); __try { if (((Ptd_00142A90 *)_func_00142880())->handler) ((Ptd_00142A90 *)_func_00142880())->handler(); } __except (1) { } KeBugCheck(0xc0000144); }
 
-void _func_00142ACC(void) { int func_0013EEE4(...); int func_00142A90(...); extern int D_001E2150; extern int D_002E8F0C; func_0013EEE4(&D_001E2150,8); if(D_002E8F0C) ((void (*)(void))D_002E8F0C)(); func_00142A90(); }
+void _func_00142ACC(void) {
+ __declspec(noreturn) void func_00142A90(void);
+ extern void (*D_002E8F0C)(void);
+ __try {
+  if (D_002E8F0C) D_002E8F0C();
+ } __except (1) {
+  func_00142A90();
+ }
+}
 
 void _func_00142B4C(void) { volatile unsigned int local_20,local_10,local_0c; local_20=0; local_10=0; local_0c=0; }
 
@@ -271,14 +281,12 @@ void _func_001432F6(int n) {
  }
  *_func_001460D6() = 0x21;
 }
-int _func_0014331E(unsigned char value) {
- int result;
- if (value & 0x20) result=5;
- else if (value & 8) result=1;
- else if (value & 4) result=2;
- else if (value & 1) result=3;
- else result=(value & 2) << 1;
- return result;
+int _func_0014331E(char value) {
+ if (value & 0x20) return 5;
+ if (value & 8) return 1;
+ if (value & 4) return 2;
+ if (value & 1) return 3;
+ return (unsigned char)value & 2 ? 4 : 0;
 }
 
 double _func_0014334B(void *p0, int key, unsigned int a2, unsigned int a3,
