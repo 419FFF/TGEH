@@ -5,6 +5,7 @@
 
 struct B9E { unsigned int v[68]; };
 struct Flag11 { char pad[0x11]; unsigned char b0:1; unsigned char b1:1; };
+struct Flag10 { char pad[0x10]; unsigned short lo:9; unsigned short b9:1; };
 extern int _D_003104B4;
 extern int _D_0030C630[];
 struct Flags9D520 { char pad[0x10]; unsigned int lo : 6; unsigned int dirty : 1; unsigned int hi : 25; };
@@ -152,7 +153,7 @@ void _func_0009D9E0(int p)
     int _func_0009BF40(...);
     char buf[256];
     unsigned int i;
-    if (*(unsigned char *)(p + 0x11) & 2) return;
+    if (((Flag11 *)p)->b1) return;
     strcpy(buf, *(char **)(p + 0xc));
     strcat(buf, ".");
     for (i = *(unsigned short *)(p + 0x54) + 1; i < (unsigned int)_D_003104B4; i++) {
@@ -166,7 +167,7 @@ void _func_0009D9E0(int p)
     }
     if (_func_000F8580(*(int *)(p + 0x2c))) {
         _func_0009BF40(p);
-        *(unsigned char *)(p + 0x11) |= 2;
+        ((Flag11 *)p)->b1 = 1;
     }
 }
 
