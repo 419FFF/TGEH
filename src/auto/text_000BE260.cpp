@@ -20,18 +20,18 @@ void func_000BE260(void) {
 void __cdecl _func_000BEB30(void) { extern char _D_001D9794[]; extern int _D_003080AC; extern int _D_00314D90; extern float _D_001D32C4; extern void __cdecl _func_0009C590(void*); extern void __cdecl _func_000A2780(int,int,float); _func_0009C590(_D_001D9794); if (_D_003080AC != 2) { char *q = *(char **)(_D_00314D90 + 0x110); double v = *(int *)(q + 0xfc) * (double)_D_001D32C4; _func_000A2780(0x33, 1, 1.0f - (float)v); } }
 
 #pragma optimize("y", on)
-void __cdecl _func_000BEB80(int param_1)
+void func_000BEB80(int param_1)
 {
-    extern int _D_00314D98, _D_00314D9C, _D_00314DA0, _D_00314DA4, _D_00314DA8, _D_00314DAC, _D_00314DB0, _D_00314DB4;
-    extern int _D_00314DC0, _D_00314DC4, _D_00314DC8, _D_00314DCC, _D_00314DD0, _D_00314DD4, _D_00314DD8, _D_00314DDC;
-    if (_D_00314D98 == 0) { _D_00314D98 = param_1; _D_00314DC0 = 0x3f800000; }
-    if (_D_00314D9C == 0) { _D_00314D9C = param_1; _D_00314DC4 = 0x3f800000; }
-    if (_D_00314DA0 == 0) { _D_00314DA0 = param_1; _D_00314DC8 = 0x3f800000; }
-    if (_D_00314DA4 == 0) { _D_00314DA4 = param_1; _D_00314DCC = 0x3f800000; }
-    if (_D_00314DA8 == 0) { _D_00314DA8 = param_1; _D_00314DD0 = 0x3f800000; }
-    if (_D_00314DAC == 0) { _D_00314DAC = param_1; _D_00314DD4 = 0x3f800000; }
-    if (_D_00314DB0 == 0) { _D_00314DB0 = param_1; _D_00314DD8 = 0x3f800000; }
-    if (_D_00314DB4 == 0) { _D_00314DB4 = param_1; _D_00314DDC = 0x3f800000; }
+  extern int D_00314D98, D_00314D9C, D_00314DA0, D_00314DA4, D_00314DA8, D_00314DAC, D_00314DB0, D_00314DB4;
+  extern float D_00314DC0, D_00314DC4, D_00314DC8, D_00314DCC, D_00314DD0, D_00314DD4, D_00314DD8, D_00314DDC;
+  if (D_00314D98 == 0) { D_00314D98 = param_1; D_00314DC0 = 1.0f; }
+  if (D_00314D9C == 0) { D_00314D9C = param_1; D_00314DC4 = 1.0f; }
+  if (D_00314DA0 == 0) { D_00314DA0 = param_1; D_00314DC8 = 1.0f; }
+  if (D_00314DA4 == 0) { D_00314DA4 = param_1; D_00314DCC = 1.0f; }
+  if (D_00314DA8 == 0) { D_00314DA8 = param_1; D_00314DD0 = 1.0f; }
+  if (D_00314DAC == 0) { D_00314DAC = param_1; D_00314DD4 = 1.0f; }
+  if (D_00314DB0 == 0) { D_00314DB0 = param_1; D_00314DD8 = 1.0f; }
+  if (D_00314DB4 == 0) { D_00314DB4 = param_1; D_00314DDC = 1.0f; }
 }
 #pragma optimize("y", off)
 
