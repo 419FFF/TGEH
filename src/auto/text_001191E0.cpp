@@ -180,28 +180,14 @@ void func_00119E30(int param_1)
   return;
 }
 
-void func_00119E40(int *param_1, undefined4 *param_2)
+void func_00119E40(int *p, unsigned int *v)
 {
-  int func_00117100(...);
-  int func_00116A90(...);
-  int func_00117130(...);
-  int func_0013E9E0(...);
-  undefined4 uVar1;
-  longdouble lVar2;
-  
-  if (param_1[0x2b] == 0) {
-    func_00117100();
-    uVar1 = func_00116A90(*(int *)(*param_1 + 0xc) * 0xc,1,1);
-    *(undefined4 *)(*param_1 + 0x10) = uVar1;
-    func_00117130();
-  }
-  lVar2 = (longdouble)func_0013E9E0(*param_2);
-  *(float *)(*(int *)(*param_1 + 0x10) + param_1[0x2b] * 0xc) = (float)lVar2;
-  lVar2 = (longdouble)func_0013E9E0(param_2[1]);
-  *(float *)(*(int *)(*param_1 + 0x10) + 4 + param_1[0x2b] * 0xc) = (float)lVar2;
-  lVar2 = (longdouble)func_0013E9E0(param_2[2]);
-  *(float *)(*(int *)(*param_1 + 0x10) + 8 + param_1[0x2b] * 0xc) = (float)lVar2;
-  return;
+ int func_00117100(...); int func_00116A90(...); int func_00117130(...); float func_0013E9E0(...);
+ int x; float a;
+ if (p[0x2b]==0) { func_00117100(); x=func_00116A90(*(int *)(*p+0xc)*12,1,1); *(int *)(*p+0x10)=x; func_00117130(); }
+ a=func_0013E9E0(v[0]); *(float *)(*(int *)(*p+0x10)+p[0x2b]*12)=a;
+ a=func_0013E9E0(v[1]); *(float *)(*(int *)(*p+0x10)+p[0x2b]*12+4)=a;
+ a=func_0013E9E0(v[2]); *(float *)(*(int *)(*p+0x10)+p[0x2b]*12+8)=a;
 }
 
 void func_00119ED0(int *param_1, undefined4 *param_2)
