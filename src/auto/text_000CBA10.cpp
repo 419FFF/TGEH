@@ -3,6 +3,7 @@
 #include "ghidra.h"
 
 struct S11 { char c[11]; };
+struct V3i { int x, y, z; };
 struct __declspec(align(16)) MtxCC5F0 { float m[16]; };
 extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcat)
