@@ -4,6 +4,7 @@
 
 struct S11 { char c[11]; };
 struct V3i { int x, y, z; };
+struct S_00318E40 { int h0; unsigned char active; char pad5[7]; int hC; int pad10; V3i pos; char pad20[0x10]; char b30[0x40]; char b70[0x40]; int vB0; int padB4; char cB8; char padB9[7]; };
 struct __declspec(align(16)) MtxCC5F0 { float m[16]; };
 extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcat)
