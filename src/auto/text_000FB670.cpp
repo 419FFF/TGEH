@@ -7,9 +7,8 @@ extern "C" char* strcat(char*, const char*);
 extern int _D_0032511C;
 extern float _D_001D27B0;
 
-#pragma optimize("y", off)
-unsigned char func_000FB670(unsigned int a,int *p){extern unsigned int D_00307DF8,D_00307DB4,D_001E3A48;int func_0009DAC0(...),func_000F8F40(...),func_00110060(...),func_001105E0(...),func_00110000(...),func_00110420(...),func_00110480(...),func_000F8FA0(...);int *o=p;int obj=o[0],child=*(int*)((char*)o+8),node=*(int*)(obj+0x2c),r;unsigned char local[68];if(obj==D_00307DF8)D_001E3A48=D_00307DB4;r=func_000F8F40(func_0009DAC0(child));func_00110060(*(int*)(child+0x2c),local);func_001105E0(node,local,0);func_00110000(node);if(*(int*)(node+0x2c))func_00110420(node,**(int**)(node+0x2c));if(r)func_00110480(*(int*)(r+0xe0),node,8);func_000F8FA0(obj);return 1;}
-#pragma optimize("", on)
+#pragma optimize("y", on)
+unsigned char func_000FB670(unsigned int a,int **p){extern int *D_00307DF8;extern int D_00307DB4,D_001E3A48;int func_0009DAC0(...),func_000F8F40(...),func_00110060(...),func_001105E0(...),func_00110000(...),func_00110420(...),func_00110480(...),func_000F8FA0(...);int r;int child;int node;__declspec(align(16)) char local[64];child=p[2][11];node=p[0][11];if(p[0]==D_00307DF8)D_001E3A48=D_00307DB4;r=func_000F8F40(func_0009DAC0(p[2]));func_00110060(child,local);func_001105E0(node,local,0);func_00110000(node);if(*(int**)(node+0x2c))func_00110420(node,**(int**)(node+0x2c));if(r)func_00110480(*(int*)(r+0xe0),node,8);func_000F8FA0(p[0]);return 1;}
 unsigned char func_000FB720(unsigned int param_1, int p) { int func_000F91D0(...); int i=func_000F91D0(**(int**)(p+4)); if(*(char*)(i+0x284)) **(unsigned int**)(p+12)=0x3f800000; else **(unsigned int**)(p+12)=0; return 1; }
 
 unsigned char func_000FB760(unsigned int param_1,int *p) { int func_00124BE0(...); int a=*p,b=*(int*)(a+0x60); if(b)func_00124BE0(b,*(int*)p[3]); return 1; }
@@ -249,6 +248,7 @@ char func_000FC430(void) {
     return 1;
 }
 
+extern int _D_0032511C;
 unsigned char func_000FC440(void *a,int *p){int func_00105F80(...);int func_00106B00(...);func_00105F80();func_00106B00(**(int **)((char*)p+4),&_D_0032511C);return 1;}
 
 extern int _D_0032511C;
