@@ -38,8 +38,21 @@ long __stdcall func_0010EC54(long low, long high)
     _InterlockedExchange(table + 3, high);
     return old;
 }
-void __stdcall func_0010EC79(unsigned char *p,unsigned int n,void *c){unsigned int b[16];unsigned int i;if(n>64)n=64;for(i=0;i<16;i++)b[i]=0;for(i=0;i<n;i++)((unsigned char*)b)[i]=p[i];for(i=0;i<16;i++)b[i]^=0x36363636;extern void __stdcall XcSHAInit(void*);extern void __stdcall XcSHAUpdate(void*,void*,unsigned int);XcSHAInit(c);XcSHAUpdate(c,b,64);}
-
+extern "C" void * __cdecl memset(void*,int,unsigned int);
+extern "C" void * __cdecl memcpy(void*,const void*,unsigned int);
+#pragma intrinsic(memset, memcpy)
+extern void __stdcall XcSHAInit(void*);
+extern void __stdcall XcSHAUpdate(void*,const void*,unsigned int);
+void __stdcall func_0010EC79(unsigned char *data,unsigned int len,void *ctx){
+    unsigned int block[16];
+    unsigned int i;
+    if (len > 64) len = 64;
+    memset(block, 0, 64);
+    memcpy(block, data, len);
+    for (i = 0; i < 16; i++) block[i] ^= 0x36363636;
+    XcSHAInit(ctx);
+    XcSHAUpdate(ctx, block, 64);
+}
 void func_0010ECDB(void)
 {
   extern void XcSHAUpdate(void);
