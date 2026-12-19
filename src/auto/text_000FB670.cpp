@@ -57,7 +57,7 @@ unsigned char func_000FB7C0(int param_1, int *param_2)
   return 1;
 }
 
-unsigned char func_000FB8F0(unsigned int a,int *p){extern float D_001D27B8;int func_0008F840(...);int obj=*p;if(*(int*)(obj+0x60)){float x=*(float*)p[3];func_0008F840(*(int*)(obj+0x2c),x!=D_001D27B8);}return 1;}
+unsigned char func_000FB8F0(unsigned int a,int *p){extern float D_001D27B8;int func_0008F840(...);int obj=*p;if(*(int*)(obj+0x60)){double x=*(float*)p[3];func_0008F840(*(int*)(obj+0x2c),!((double)D_001D27B8==x));}return 1;}
 
 unsigned char func_000FB940(int a, int *p)
 {
@@ -169,7 +169,7 @@ void func_000FBC40(int a0, int a1) {
     func_000FBAB0(a0, a1, 0);
 }
 
-unsigned char func_000FBC60(unsigned int a,int p){extern float D_001D2BC0;int func_000F9280(...),func_00100340(...);float x=**(float**)(p+0xc)*D_001D2BC0,y=**(float**)(p+0x14)*D_001D2BC0,z=**(float**)(p+0x1c)*D_001D2BC0,w=**(float**)(p+0x24)*D_001D2BC0;int q=func_000F9280(**(int**)(p+4));func_00100340(*(int*)q,q,&x,w,1);return 1;}
+unsigned char func_000FBC60(unsigned int a,int p){extern float D_001D2BC0;int *func_000F9280(int);int func_00100340(int,int*,float*,float,int);float v[3];v[0]=(double)**(float**)(p+0xc)*D_001D2BC0;v[1]=(double)**(float**)(p+0x14)*D_001D2BC0;v[2]=(double)**(float**)(p+0x1c)*D_001D2BC0;int *q=func_000F9280(**(int**)(p+4));func_00100340(*q,q,v,(double)**(float**)(p+0x24)*D_001D2BC0,1);return 1;}
 
 unsigned char func_000FBCD0(unsigned int a,unsigned int *p){int func_00012D60(...);func_00012D60(*p,10);return 1;}
 
@@ -271,7 +271,7 @@ unsigned char func_000FC440(void *a,int *p){int func_00105F80(...);int func_0010
 
 extern int _D_0032511C;
 extern float _D_001D27B0;
-unsigned char func_000FC460(void *a,int *p){int func_00012D60(...);int *out=(int*)(*p+0x130);out[0]=p[3]+4;out[1]=*(int*)p[5];if(*(float*)p[7]==_D_001D27B0)out[2]=1;else out[2]=0;func_00012D60(*p,0x16);return 1;}
+unsigned char func_000FC460(void *a,int *p){int func_00012D60(...);int *out=(int*)(*p+0x130);out[0]=p[3]+4;out[1]=*(int*)p[5];*(unsigned char*)(out+2)=(unsigned char)(int)((double)_D_001D27B0==(double)*(float*)p[7]);func_00012D60(*p,0x16);return 1;}
 
 unsigned char func_000FC4C0(unsigned int a,int *p){int obj=*p;if(*(int*)(obj+0x11c)!=2){*(unsigned short*)(obj+0x10)|=0x80;return 0;}*(unsigned short*)(obj+0x10)&=~0x80;return 1;}
 
