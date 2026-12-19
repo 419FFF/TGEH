@@ -91,23 +91,24 @@ void *__stdcall func_0010EDC7(unsigned int a,unsigned int b){
     h = (unsigned int *)func_0010ABA3(0x7c, 0x24830000);
     if (h == 0) {
         func_0010AAA3(8);
-        return (void *)-1;
+        goto fail;
     }
     h[0] = a;
-    if (*(unsigned int *)(cert + 8) == b) {
-        h[1] = (unsigned int)_imp__XboxSignatureKey;
-    } else {
+    if (*(unsigned int *)(cert + 8) != b) {
         for (i = 0; i < 16; i++) {
             unsigned int t = ((unsigned int *)(cert + 0x5c))[i];
-            if (t == 0) goto fail;
+            if (t == 0) goto bad;
             if (b == t) break;
         }
         if (i >= 0x40) {
-fail:
+bad:
             func_0010AAA3(5);
+fail:
             return (void *)-1;
         }
         h[1] = (unsigned int)(_imp__XboxAlternateSignatureKeys + i * 16);
+    } else {
+        h[1] = (unsigned int)_imp__XboxSignatureKey;
     }
     func_0010EC79((unsigned char *)h[1], 0x10, h + 2);
     return h;
