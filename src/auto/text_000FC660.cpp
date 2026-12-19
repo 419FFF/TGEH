@@ -446,6 +446,21 @@ unsigned char func_000FD380(int unused, float **msg)
   return 1;
 }
 
+unsigned char func_000FD3E0(int unused, float **msg)
+{
+  extern int D_00313B54, D_00308158;
+  extern char D_001D3758[];
+  extern unsigned int D_0031077C[];
+  float *func_0009C7A0(int, char *, int);
+  int i = (int)*msg[1];
+  if (D_00313B54 - 3 == i) {
+    *msg[3] = *func_0009C7A0(D_00308158, D_001D3758, 0);
+    return 1;
+  }
+  *msg[3] = (float)((*(unsigned int *)((char *)D_0031077C + i * 0x2b4) >> 4) & 0xf);
+  return 1;
+}
+
 unsigned char func_000FD450(int unused, float **msg)
 {
   extern unsigned char D_00311512;
