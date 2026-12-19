@@ -230,7 +230,8 @@ void func_00129710(char *p)
     }
 }
 
-void func_00129750(int p){if(*(short*)(p+0x68)==0){int q=*(int*)(p+0x6c);func_001295D0(q);q=*(int*)(p+0x6c)+0x70;if(*(short*)(q+0x68))func_00116FB0(*(int*)(q+0x6c));}}
+void func_001296C0(int p);
+void func_00129750(int p){while(*(short*)(p+0x68)==0){func_001296C0(*(int*)(p+0x6c)); p=*(int*)(p+0x6c)+0x70;} func_00116FB0(*(int*)(p+0x6c));}
 
 void _func_00129790(int param_1, int param_2, float param_3)
 {
