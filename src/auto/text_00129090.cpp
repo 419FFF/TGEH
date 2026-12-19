@@ -172,13 +172,8 @@ void _func_00129540(int a, int p)
 {
     int _func_00126180(...);
     void _func_001294B0(...);
-    char c=*(char*)(p+0x34);
-    int q=*(int*)(p+0x38);
-    if(!c) _func_001294B0(a,q);
-    q=*(int*)(p+0x38);
-    char x=*(char*)(q+0x74);
-    q+=0x40;
-    if(x) *(int*)(q+0x38)=_func_00126180(a);
+    while(*(char*)(p+0x34)==0){ _func_001294B0(a,*(int*)(p+0x38)); p=*(int*)(p+0x38)+0x40; }
+    *(int*)(p+0x38)=_func_00126180(a);
 }
 
 int func_00129580(int a,int p){return 0;}
