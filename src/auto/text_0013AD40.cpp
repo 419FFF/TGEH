@@ -39,9 +39,10 @@ int _func_0010BA93(void); extern int _D_00334DC0,_D_00334E10,_D_00334CAC,_D_0033
 _D_00334DC0=0; _D_00334E10=1; _D_00334CAC=_func_0010BA93(); _D_00334CB8=0; _D_00334D38=0; _D_00334D3C=-1; ((void (__stdcall *)(void*))__imp__RtlInitializeCriticalSection)(&_D_00334E14);
 }
 
-void _func_0013AF00(void) {
-extern unsigned char _D_00334E31; extern void* __imp__RtlInitializeCriticalSection; void* _func_00116A90(int,int,int);
-_D_00334E31=1; void*p=_func_00116A90(0x1c,1,1); ((void (__stdcall *)(void*))__imp__RtlInitializeCriticalSection)(p); _D_00334E31=0;
+extern "C" void (__stdcall *__imp__RtlInitializeCriticalSection)(void*);
+void* _func_0013AF00(void) {
+extern unsigned char _D_00334E31; void* _func_00116A90(int,int,int);
+_D_00334E31=1; void*p=_func_00116A90(0x1c,1,1); __imp__RtlInitializeCriticalSection(p); _D_00334E31=0; return p;
 }
 
 void _func_0013AF30(void *p) { extern unsigned char _D_00334E31; void _func_00116FB0(void*); _D_00334E31=1; if(p)_func_00116FB0(p); _D_00334E31=0; }
