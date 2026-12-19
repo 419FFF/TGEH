@@ -280,6 +280,25 @@ int *_func_00131850(void *name){extern int *D_00331B64;extern int _func_0013F294
 
 void _func_001318D0(unsigned int a,char*p){int func_0013B1E0(unsigned int);int func_0013E469(void*,int,int);extern int _D_001DED74;int x=func_0013B1E0(a);func_0013E469(p,(int)&_D_001DED74,x);while(*p){char c=*p;if(c=='\\')*p='/';else if(c>='A'&&c<='Z')*p=c+32;p++;}}
 
+void _func_00131920(unsigned int a, char *p) {
+    extern char *func_0013B1E0(void);
+    extern int func_0013E469(char *, const char *, ...);
+    extern char D_001DF768[], D_001DF770[];
+    char *path = func_0013B1E0();
+    if (*path == '\\' || *path == '/')
+        func_0013E469(p, D_001DF768, path, a);
+    else
+        func_0013E469(p, D_001DF770, path, a);
+    while (*p) {
+        char c = *p;
+        if (c == '/')
+            *p = '\\';
+        else if (c >= 'A' && c <= 'Z')
+            *p = c + 32;
+        p++;
+    }
+}
+
 void func_00131990(char *param_1)
 {
   char *func_0013B1E0(...);
@@ -293,7 +312,25 @@ void func_00131990(char *param_1)
   }
 }
 
-void _func_001319B0(char *out,unsigned int size){extern char *_func_0013B1E0(void);char *src=_func_0013B1E0();char *end=src;while(*end)end++;unsigned int n=(unsigned int)(end-src-1);if(size<=n){unsigned int i=0;while(i<size-1){out[i]=src[i];i++;}out[size-1]=0;return;}int off=(int)out-(int)src;do{char c=*src;*(char*)((int)src+off)=c;src++;}while(src[-1]);}
+void _func_001319B0(char *out, unsigned int size) {
+    extern char *_func_0013B1E0(void);
+    char *src = _func_0013B1E0();
+    char *e = src;
+    char *base = e + 1;
+    while (*e++) ;
+    if ((unsigned int)(e - base) >= size) {
+        memcpy(out, src, size - 1);
+        out[size - 1] = 0;
+        return;
+    }
+    int off = out - src;
+    char c;
+    do {
+        c = *src;
+        src[off] = c;
+        src++;
+    } while (c);
+}
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern volatile int D_00331B70;
