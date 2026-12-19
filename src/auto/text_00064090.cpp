@@ -17,8 +17,28 @@ extern float D_002F7334;
 extern void* D_00313B60;
 void func_00110060(void*,void*);
 void func_001105E0(void*,void*,int);
-#pragma optimize("y", off)
-void _func_00064090(void) { float a[12]; long double f; D_002F7340=(float)((long double)D_002F7340+(long double)D_001E461C); if(D_002F7340<D_002F733C){ f=((long double)D_001D27B0-(long double)D_002F7340/(long double)D_002F733C)*(long double)D_002F7338; D_002F7344=(float)((long double)D_002F7344*(long double)D_001D2D4C); func_00110060(D_00313B60,a); a[8]=(float)(((long double)D_002F732C+f)*(long double)D_001E3B3C*(long double)D_002F7344+a[8]); a[9]=(float)(((long double)D_002F7330+f)*(long double)D_001E3B3C*(long double)D_002F7344+a[9]); a[10]=(float)(((long double)D_002F7334+f)*(long double)D_001E3B3C*(long double)D_002F7344+a[10]); func_001105E0(D_00313B60,&a[8],1); } }
+#pragma optimize("y", on)
+void _func_00064090(void)
+{
+  __declspec(align(16)) float m[16];
+  float f;
+  __declspec(align(16)) float v[3];
+  int new_var;
+  D_002F7340 = D_002F7340 + 0.04f;
+  if (D_002F7340 < D_002F733C)
+  {
+    new_var = 2;
+    f = (1.0f - (D_002F7340 / D_002F733C)) * D_002F7338;
+    D_002F7344 = D_002F7344 * (-1.0f);
+    func_00110060(D_00313B60, m);
+    v[0] = (((D_002F732C + f) * D_001E3B3C) * D_002F7344) + m[12];
+    v[1] = (((D_002F7330 + f) * D_001E3B3C) * D_002F7344) + m[13];
+    v[new_var] = (((D_002F7334 + f) * D_001E3B3C) * D_002F7344) + m[14];
+    m[12] = v[0];
+    m[13] = v[1];
+ m[14] = v[2]; func_001105E0(D_00313B60, m, 1);
+  }
+}
 #pragma optimize("", on)
 void func_00064180(void)
 {
@@ -357,7 +377,7 @@ void func_00064B50(int a, char b, char c)
  }
 }
 
-void _func_00064DF0(void) { extern volatile int D_001E3B48,D_001E3B4C,D_001E3B50,D_001E3B54,D_001E3B58,D_001E3B5C,D_001E3B60,D_001E3B64,D_001E3B68; extern volatile int D_002F7714,D_002F771C,D_002F7700,D_002F7704,D_002F7708,D_002F7724,D_002F7728,D_002F772C,D_002F76F0,D_002F76F4,D_002F76F8,D_002F76FC,D_002F770C,D_002F7718; extern char D_001D5580; extern int _func_001229B0(...); extern int _func_00063F30(...); int a=D_001E3B58; int b=D_001E3B5C; int z=0; D_002F7714=z; D_002F771C=z; int c=D_001E3B54; D_002F7700=c; int d=D_001E3B48; D_002F7704=a; int e=D_001E3B4C; D_002F7708=b; int f=D_001E3B50; D_002F7724=d; int g=D_001E3B60; D_002F7728=e; int h=D_001E3B64; D_002F772C=f; int i=D_001E3B68; D_002F76F0=g; D_002F76F4=h; D_002F76F8=i; D_002F76FC=0; D_002F770C=5; int x=_func_001229B0(&D_001D5580); D_002F7718=x; _func_00063F30(x,0x4019999a,0x404ccccd); }
+void _func_00064DF0(void) { extern volatile int D_001E3B48,D_001E3B4C,D_001E3B50,D_001E3B54,D_001E3B58,D_001E3B5C,D_001E3B60,D_001E3B64,D_001E3B68; extern volatile int D_002F7700,D_002F7704,D_002F7708,D_002F7724,D_002F7728,D_002F772C,D_002F76F0,D_002F76F4,D_002F76F8,D_002F76FC,D_002F770C,D_002F7718; extern int D_002F7714,D_002F771C; extern char D_001D5580; extern int _func_001229B0(...); extern int _func_00063F30(...); int a=D_001E3B58; int b=D_001E3B5C; D_002F7714=0; D_002F771C=0; int c=D_001E3B54; D_002F7700=c; int d=D_001E3B48; D_002F7704=a; int e=D_001E3B4C; D_002F7708=b; int f=D_001E3B50; D_002F7724=d; int g=D_001E3B60; D_002F7728=e; int h=D_001E3B64; D_002F772C=f; int i=D_001E3B68; D_002F76F0=g; D_002F76F4=h; D_002F76F8=i; D_002F76FC=0; D_002F770C=5; int x=_func_001229B0(&D_001D5580); D_002F7718=x; _func_00063F30(x,0x4019999a,0x404ccccd); }
 
 void func_00064EA0(void) {
     extern int D_002F7718;
