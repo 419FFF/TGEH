@@ -80,14 +80,15 @@ int _func_00144A26(unsigned int *bits, int index)
   return 1;
 }
 
-int _func_00144A58(unsigned int *bits, int index) { 
-    int word = index / 32;
-    unsigned int *p = bits + word;
-    unsigned int mask = 1u << (31 - index % 32);
-    int result = _func_00146348(*p, mask, (unsigned int)p);
-    for (word--; word >= 0 && result; --word, --p)
-        result = _func_00146348(*p, 1, (unsigned int)p);
-    return result; 
+int _func_00144A58(unsigned int *bits, int index) {
+    int i = index / 32;
+    unsigned int *p = bits + i;
+    int r = _func_00146348(*p, 1u << (31 - index % 32), (unsigned int)p);
+    while (--i >= 0 && r) {
+        p = bits + i;
+        r = _func_00146348(*p, 1, (unsigned int)p);
+    }
+    return r;
 }
 
 extern double _D_001DF0B0;
@@ -475,14 +476,15 @@ extern "C" int __cdecl _func_001461CF(unsigned int);
 int _func_001455E1(unsigned int a, unsigned int b) {
     unsigned int n = a * b;
     if (!n) n = 1;
-    for (;;) {
+    do {
+        int r = 0;
         if (n <= 0xffffffe0) {
             if (_D_0037C090 == 3) n = (n + 15) & 0xfffffff0;
-            int r = _func_0010DA9F(_func_0010C459(), 8, n);
-            if (r) return r;
+            r = _func_0010DA9F(_func_0010C459(), 8, n);
         }
+        if (r) return r;
         if (!_D_0037BCBC) return 0;
-        if (!_func_001461CF(n)) return 0;
-    }
+    } while (_func_001461CF(n));
+    return 0;
 }
 
