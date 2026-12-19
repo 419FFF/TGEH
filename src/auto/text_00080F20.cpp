@@ -7,7 +7,7 @@ static char D_002FBAFD;
 struct PEOut { float p[3]; float pad[5]; float s0, s1; float pad2[2]; };
 struct PEMgr { unsigned n; int a[64]; int b[64]; float c[64][3]; float d[64]; int unk[23]; int h; PEOut o[64]; int e[64]; int f[64]; };
 struct PENode { char pad[0x20]; unsigned char flags; char pad2[0xb]; PENode **parent; };
-static inline PENode *PENode_Root(PENode *n) { while (n->parent && !(n->flags & 8)) n = *n->parent; return n; }
+static inline PENode *PENode_Root(PENode *n) { PENode **p = n->parent; while (p) { if (n->flags & 8) break; n = *p; p = n->parent; } return n; }
 struct Emitter { int u0; float *pos; int u8; float *vel; int u10; float *col; int u18; float *size; int u20; float *tex; };
 
 #pragma optimize("a", off)
