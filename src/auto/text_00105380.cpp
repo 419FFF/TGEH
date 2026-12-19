@@ -442,21 +442,22 @@ void func_00106210(int param_1, int *param_2, float *param_3)
   int func_0012F7A0(float *v, int ptr);
   int q[2];
   float v[4];
+  int new_var;
   int p;
-
-  q[0] = *(int *)(param_1 + 0x14) + param_2[0];
-  q[1] = *(int *)(param_1 + 0x18) + param_2[1];
-  v[0] = (float)q[0] + D_001D27EC;
+  q[0] = (*((int *) (param_1 + 0x14))) + param_2[0];
+  q[1] = (*((int *) (param_1 + 0x18))) + param_2[1];
+  p = *((int *) (param_1 + 4));
+  new_var = 0;
+  v[new_var] = ((float) q[new_var]) + D_001D27EC;
   v[1] = 0.0f;
-  v[2] = (float)q[1] + D_001D27EC;
-  p = *(int *)(param_1 + 4);
-  v[0] = v[0] - (float)*(int *)(p + 0x68) * D_001D27EC;
-  v[2] = v[2] - (float)*(int *)(p + 0x6c) * D_001D27EC;
-  v[0] *= *(float *)(p + 0x74);
-  v[2] *= *(float *)(p + 0x74);
+  v[2] = ((float) q[1]) + D_001D27EC;
+  v[new_var] = v[new_var] - (((float) (*((int *) (p + 0x68)))) * D_001D27EC);
+  v[2] = v[2] - (((float) (*((int *) (p + 0x6c)))) * D_001D27EC);
+  v[new_var] *= *((float *) (p + 0x74));
+  v[2] *= *((float *) (p + 0x74));
   func_0012F7A0(v, p + 0x80);
-  param_3[0] = v[0];
-  *(int *)(param_3 + 1) = *(int *)(v + 2);
+  param_3[new_var] = v[0];
+  *((int *) (param_3 + 1)) = *((int *) (v + 2));
 }
 
 void func_001062C0(int param_1, int *param_2, float *param_3)
