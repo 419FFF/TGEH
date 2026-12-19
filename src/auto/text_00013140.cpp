@@ -349,7 +349,7 @@ void func_00013790(int param_1)
 
 void func_000139C0(float*p,undefined4 q){float func_00131220(float);int func_00131270(...);extern float D_001D27B0;float u[2];float c,s;float w[2];float d=p[0]*p[0]+p[1]*p[1];float len=func_00131220(d);float inv=D_001D27B0/len;p[0]*=inv;p[1]*=inv;w[0]=p[0];w[1]=p[1];u[0]=-p[1];u[1]=p[0];func_00131270(q,&c,&s);p[0]=(c*u[0]+s*w[0])*len;p[1]=(c*u[1]+s*w[1])*len;}
 
-void _func_00013A70(int *param_1)
+void _func_00013A70(int param_1)
 {
   int func_00116A90(...);
   int func_0009C7A0(...);
@@ -360,8 +360,11 @@ void _func_00013A70(int *param_1)
   int uVar2;
   int *puVar3;
   int iVar4;
+  int **s = (int **)(param_1 + 0x110);
 
-  param_1[0x44] = (int)(puVar1 = (int *)func_00116A90(0x34, 1, 1));
+  puVar1 = (int *)func_00116A90(0x34, 1, 1);
+  *s = puVar1;
+  param_1 = (int)s - 0x110;
   memset(puVar1, 0, 0x34);
   uVar2 = func_0009C7A0(param_1, &D_001D2968, 0);
   puVar1[2] = uVar2;
