@@ -452,7 +452,7 @@ int func_00110300(int param_1,int param_2,int param_3)
 void func_00110330(int p,unsigned char flag)
 {
  int node;
- if(flag) *(unsigned char *)(p+0x20) &= 0xfe; else *(unsigned char *)(p+0x20) |= 1;
+ if(flag) *(unsigned short *)(p+0x20) &= ~1; else *(unsigned short *)(p+0x20) |= 1;
  node=*(int *)(p+0x28);
- while(node) { if(flag) *(unsigned char *)(node+6) &= 0xef; else *(unsigned short *)(node+6) |= 0x10; node=*(int *)(node+0xc); }
+ while(node) { if(flag) *(unsigned short *)(node+6) &= ~0x10; else *(unsigned short *)(node+6) |= 0x10; node=*(int *)(node+0xc); }
 }
