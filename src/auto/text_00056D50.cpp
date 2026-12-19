@@ -194,21 +194,19 @@ void _func_000572F0(int p) {
  _func_00056D50(p,o); _func_00048820(*(int *)(o[0x1a]+8),o+0x4e);
 }
 
-void _func_000573B0(int p) {
- int *o=(int*)_func_00116A90(0x254,1,1);
- *(int**)(p+0x110)=o;
- _func_0004FA80(p,o);
- float value=*(float*)(p+0x138);
- int *base=*(int**)(p+0x134);
- float doubled=value+value;
- float normalized=doubled/(*(float*)((char*)base+0x74));
- int result=__ftol2(base,p);
- o[0x1a]=_func_00048720(_D_00307D10,result);
+void func_000573B0(int p) {
+ int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_00056D50(...); int func_00048820(...);
+ extern int D_00307D10;
+ int **s=(int **)(p+0x110);
+ int *o=(int *)func_00116A90(0x254,1,1); *s=o;
+ p=(int)(s-0x44);
+ func_0004FA80(p,o);
+ float f=*(float *)(p+0x138);
+ o[0x1a]=func_00048720(D_00307D10,(unsigned int)((f+f) / *(float *)(*(int *)(p+0x134)+0x74)),*(int *)(p+0x134),p);
  *o=0xb;
- _func_00056D50(p,o);
+ func_00056D50(p,o);
  *((char*)o+0x174)=1;
- int *resource=(int*)o[0x1a];
- _func_00048820(resource[2],o+0x4e);
+ func_00048820(*(int*)(o[0x1a]+8),o+0x4e);
 }
 
 void func_00057430(int param_1)
