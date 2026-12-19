@@ -102,6 +102,28 @@ skip:
   }
 }
 
+void func_00110060(int, float *);
+void func_0011AFD0(int, int, int, float *);
+void func_000691E0(int param_1, int param_2, int param_3)
+{
+    unsigned int i;
+    int *p;
+    __declspec(align(16)) float local[16];
+
+    i = 0;
+    if (*(unsigned int *)(param_3 + 0x96c) != 0) {
+        p = (int *)(param_3 + 4);
+        do {
+            if (*p != 0 && p[-1] == 10) {
+                func_00110060(*p, local);
+                func_0011AFD0(*p, param_1, param_2, local);
+            }
+            i++;
+            p += 3;
+        } while (i != *(unsigned int *)(param_3 + 0x96c));
+    }
+}
+
 int _func_000692C0(int a,int b,int *out,int max,int *data,unsigned int count)
 {
  int _func_00068D10(...); char _func_001118C0(...);
@@ -186,16 +208,14 @@ void func_000693E0(int self, float *pos, float r, int out, int *cnt)
 int _func_00069540(int a, int b, int c, int ctx)
 {
  int _func_000693E0(...);
- int count=*(int *)(ctx+0xe4);
  int result=0;
- int *entry=(int *)(ctx+0xe8);
- int i=0;
- if(count) {
-  do {
-   if(entry[1]>1) return result;
+ int i;
+ for(i=0;i!=*(int *)(ctx+0xe4);i++) {
+  unsigned int *entry=(unsigned int *)(ctx+0xe8)+i*2;
+  switch(entry[1]) {
+  case 0: case 1:
    _func_000693E0(entry[0],a,b,c,&result);
-   ++i; entry+=2;
-  } while(i!=*(int *)(ctx+0xe4));
+  }
  }
  return result;
 }
