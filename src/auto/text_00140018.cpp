@@ -44,17 +44,19 @@ int _func_00140285(char *p) {
  return *((double *)p)<_D_001DF1B0;
 }
 
-void _func_001402EA(int input,int *out,unsigned int arg) {
- extern void _func_00144D4A(void *,unsigned int);
- extern void _func_00144D77(void *);
- int local[2];
- if(input) {
-   _func_00144D4A(local,arg);
-   out[0]=local[0]; out[1]=local[1];
- } else {
-   _func_00144D77(&input);
-   *out=input;
- }
+extern void func_00144D4A(void *, unsigned int);
+extern void func_00144D77(void *, unsigned int);
+void func_001402EA(int input, int *out, unsigned int arg)
+{
+    int local[2];
+    if (input) {
+        func_00144D4A(local, arg);
+        out[0] = local[0];
+        out[1] = local[1];
+    } else {
+        func_00144D77(&input, arg);
+        *out = input;
+    }
 }
 
 void __fastcall _func_00140328(char* p,int n) { int _func_0013EB10(...); if(n){char* q=p; do {q++;} while(q[-1]!=0); int count=(int)(q-p); _func_0013EB10(p+n,p,count);} }
@@ -142,12 +144,48 @@ int _func_0014063B(int ch, int *str) {
 }
 #pragma optimize("", on)
 
-int __fastcall func_00140754(int value,void *p){extern int func_0014063B(...);int *x=(int*)p;extern int *g; if((*(unsigned char*)((char*)p+12)&0x40)&&x[2]==0){(*g)++;return 0;}x[1]--;int a;if(x[1]<0)a=func_0014063B((signed char)value,p);else{*(unsigned char*)x[0]=value;x[0]++;a=(unsigned char)value;}if(a==-1){*g=-1;return -1;}(*g)++;return a;}
+extern "C" int func_0014063B(int c, void *p);
+extern int *g;
+void __fastcall func_00140754(void *p, int c)
+{
+    int *x = (int *)p;
+    int r;
+    if ((*((unsigned char *)p + 12) & 0x40) && x[2] == 0) {
+        (*g)++;
+        return;
+    }
+    if (--x[1] >= 0) {
+        *(char *)x[0] = (char)c;
+        x[0]++;
+        r = (unsigned char)c;
+    } else {
+        r = func_0014063B((signed char)c, p);
+    }
+    if (r == -1)
+        *g |= r;
+    else
+        (*g)++;
+}
 
 int func_00140754(...);
 void func_00140787(int *p, int a, int n){do{if(n<=0)return;n--;func_00140754();}while(*p!=-1);}
 
-void func_001407AB(void){extern unsigned char func_00140754(int); extern int D_001407AB_context; (void)D_001407AB_context; }
+extern void __fastcall func_00140754(void *p, int c);
+void __fastcall func_001407AB(const char *buf, int *written, int n, void *f)
+{
+    if ((*((unsigned char *)f + 12) & 0x40) && *(int *)((char *)f + 8) == 0) {
+        *written += n;
+        return;
+    }
+    do {
+        char c = *buf;
+        n--;
+        func_00140754(f, c);
+        buf++;
+        if (*written == -1)
+            return;
+    } while (n > 0);
+}
 
 int func_001407E2(void* a,const char* b,void* c){ volatile char buffer[0x250]; int i=0; while(b[i] && i<601){buffer[i]=b[i];i++;} return i;}
 
