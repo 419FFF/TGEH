@@ -82,7 +82,7 @@ void func_000CCCE0(void) {
     D_0031A9E4 = 0;
 }
 
-void _func_000CCCF0(int object) { extern int func_00110060(int, void*); extern void func_0012EA60(unsigned int*); extern void func_0012F7A0(int*, void*); extern void func_00068DA0(void*, unsigned int*, int*); extern void func_001105E0(int, void*, int); extern char D_0031A9E4; extern void func_00012D60(int, int); __declspec(align(16)) unsigned char area[0x5c]; unsigned int* matrix=(unsigned int*)area; int* pos=(int*)(area+0x14); unsigned char* buffer=area+0x18; func_00110060(*(int*)(object+0x2c),buffer); matrix[0]=0x3f800000; matrix[1]=0x3f800000; matrix[2]=0; matrix[3]=0x3e19999a; func_0012EA60(matrix); pos[0]=*(int*)(object+0x40); pos[1]=*(int*)(object+0x44); pos[2]=*(int*)(object+0x48); func_0012F7A0(pos,buffer); func_00068DA0(buffer,matrix,pos); func_001105E0(*(int*)(object+0x2c),buffer,0); if (D_0031A9E4) func_00012D60(object,0); }
+void _func_000CCCF0(int object) { extern int func_00110060(int, float*); extern float func_0012EA60(float*); extern void func_0012F7A0(float*, float*); extern void func_00068DA0(float*, float*, float*); extern void func_001105E0(int, float*, int); extern char D_0031A9E4; extern void func_00012D60(int, int); __declspec(align(16)) float buffer[16]; __declspec(align(16)) float pos[4]; __declspec(align(16)) float m[4]; func_00110060(*(int*)(object+0x2c),buffer); m[0]=1.0f; m[1]=1.0f; m[2]=0.0f; m[3]=0.15f; func_0012EA60(m); pos[0]=*(float*)(object+0x40); pos[1]=*(float*)(object+0x44); pos[2]=*(float*)(object+0x48); func_0012F7A0(pos,buffer); func_00068DA0(buffer,m,pos); func_001105E0(*(int*)(object+0x2c),buffer,0); if (D_0031A9E4) func_00012D60(object,0); }
 
 void func_000CCDA0(void) {
     int func_000B6510(...);
