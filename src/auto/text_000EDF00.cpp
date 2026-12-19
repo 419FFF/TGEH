@@ -289,9 +289,9 @@ void func_000EE7B0(void)
   func_0012F120(local);
   func_0012FE20(local, 0, f, 0);
   func_001105E0(*(int *)(D_00324620[D_003246CC] + 0x2c), local, 0);
-  func_0012FE20(local, 0, (float)((long double)f + D_001DCA80), 0);
+  func_0012FE20(local, 0, f + 2.09439349f, 0);
   func_001105E0(*(int *)(D_00324620[D_003246F4] + 0x2c), local, 0);
-  func_0012FE20(local, 0, (float)((long double)f - D_001DCA80), 0);
+  func_0012FE20(local, 0, (float)((long double)f - (long double)D_001DCA80), 0);
   func_001105E0(*(int *)(D_00324620[D_003246E8] + 0x2c), local, 0);
 }
 
