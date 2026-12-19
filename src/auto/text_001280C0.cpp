@@ -222,11 +222,9 @@ void func_00128830(int a0) {
 void _func_00128840(int param_1, float param_2)
 {
   void _func_0013AC00(int, float);
-  *(float *)(param_1 + 0x100) = param_2;
+  *(float *)(param_1 + 0x100) = (float)(double)param_2;
   if (*(int *)(param_1 + 0xf0) != 0) {
-    double d = param_2;
-    d *= *(float *)(param_1 + 0xf4);
-    _func_0013AC00(*(int *)(param_1 + 0xf0), (float)d);
+    _func_0013AC00(*(int *)(param_1 + 0xf0), (float)((double)param_2 * (double)*(float *)(param_1 + 0xf4)));
   }
 }
 
@@ -317,6 +315,20 @@ void func_00128A80(int param_1, char param_2)
 }
 
 void func_00128BE0(int p) { int func_0013AAC0(...); int q=*(int *)(p+0xf0); if(q) func_0013AAC0(q); }
+
+void func_00128C00(int param_1)
+{
+  extern int D_00331AE0;
+  int func_0013ADF0(...);
+  int func_0011C3E0(...);
+  int func_0011C3B0(...);
+  if (*(int *)(param_1 + 0xf0) != 0) {
+    func_0013ADF0(*(int *)(param_1 + 0xf0));
+    *(int *)(param_1 + 0xf0) = 0;
+  }
+  func_0011C3E0(param_1 + 0xe0);
+  func_0011C3B0(&D_00331AE0, param_1 + 0xe0, param_1);
+}
 
 int func_00128C50(int *obj)
 {
