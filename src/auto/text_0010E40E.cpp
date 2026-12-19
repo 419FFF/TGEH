@@ -24,7 +24,9 @@ void __stdcall _func_0010EB57(int a,int b,int c,int d){extern int _D_0037C068;if
 
 void _func_0010EB69(void){extern int _D_0037C020,_D_0037C040,_D_0037C068,_D_0037C06C;extern int __stdcall func_0010F279(int,int*,int*,int,int*);int a,b,c;_imp__KeInitializeDpc(&_D_0037C020,_func_0010EB57,0);_imp__KeInitializeTimerEx(&_D_0037C040,0);_D_0037C068=0;_D_0037C06C=0;if(!(*_imp__XboxHardwareInfo&8)){if(!func_0010F279(0x11,&c,&a,4,&b))_D_0037C068=a&1;else _D_0037C06C=1;}_func_0010EB3C();}
 
-void _func_0010EBDD(void){extern void *__imp__IdexChannelObject;extern void (__stdcall *__imp__KeSetEvent)(void*,int,int);extern int _D_001E6780;void *p=__imp__IdexChannelObject;*(int*)((char*)p+0x20)=0;__imp__KeSetEvent(&_D_001E6780,1,0);}
+extern "C" unsigned char *_imp__IdexChannelObject;
+extern "C" long (__stdcall *_imp__KeSetEvent)(void*,long,unsigned char);
+void _func_0010EBDD(void){extern int _D_001E6780;*(int*)(_imp__IdexChannelObject+0x20)=0;_imp__KeSetEvent(&_D_001E6780,1,0);}
 
 int __fastcall _func_0010EC50(unsigned int x,void *unused){return 0;}
 
@@ -59,7 +61,19 @@ void func_0010ECDB(void)
   XcSHAUpdate();
 }
 
-void __stdcall func_0010ECE0(void*c,unsigned char*p,unsigned int n,void*out){unsigned int b[16],i;unsigned char d[20];if(n>64)n=64;for(i=0;i<16;i++)b[i]=0;for(i=0;i<n;i++)((unsigned char*)b)[i]=p[i];for(i=0;i<16;i++)b[i]^=0x5c5c5c5c;extern void __stdcall XcSHAFinal(void*,void*);extern void __stdcall XcSHAInit(void*);extern void __stdcall XcSHAUpdate(void*,void*,unsigned int);XcSHAFinal(c,d);XcSHAInit(c);XcSHAUpdate(c,b,0x54);XcSHAFinal(c,out);}
+void __stdcall func_0010ECE0(void *ctx,unsigned char *data,unsigned int len,void *out){
+    extern void __stdcall XcSHAFinal(void*,void*);
+    unsigned int block[21];
+    unsigned int i;
+    if (len > 64) len = 64;
+    memset(block, 0, 64);
+    memcpy(block, data, len);
+    for (i = 0; i < 16; i++) block[i] ^= 0x5c5c5c5c;
+    XcSHAFinal(ctx, block + 16);
+    XcSHAInit(ctx);
+    XcSHAUpdate(ctx, block, 0x54);
+    XcSHAFinal(ctx, out);
+}
 
 int __stdcall func_0010ED52(unsigned char*ctx,unsigned char*data,void*out){extern unsigned char _D_0000FFFF;extern int __stdcall func_0010F279(const void*,unsigned int*,unsigned char*,unsigned int,unsigned int*);extern void __stdcall func_0010EC79(unsigned char*,unsigned int,void*);extern void __stdcall func_0010ECE0(void*,unsigned char*,unsigned int,void*);extern void __stdcall XcSHAUpdate(void*,void*,unsigned int);unsigned char tmp[256];unsigned int a,b;unsigned char *key=XboxHDKey;int i;unsigned char any=0;for(i=0;i<16;i++)any|=key[i];if(!any){func_0010F279(&_D_0000FFFF,&a,tmp,256,&b);key=tmp+54;}func_0010EC79(key,16,ctx+8);XcSHAUpdate(ctx+8,data,20);func_0010ECE0(ctx+8,key,16,out);return 1;}
 
