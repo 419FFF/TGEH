@@ -92,16 +92,16 @@ unsigned char func_000FB940(int a, int *p)
   return 1;
 }
 
-undefined4 func_000FB980(undefined4 param_1, int *param_2)
+unsigned char func_000FB980(unsigned int param_1, int *p)
 {
   int func_0007E4F0(...);
-  undefined4 local_8;
-  undefined4 local_4;
-  
-  if (*(int *)(*param_2 + 0x60) == 0) {
-    local_4 = *(undefined4 *)param_2[5];
-    local_8 = *(undefined4 *)param_2[3];
-    func_0007E4F0(*param_2,&local_8);
+  int a = *p;
+  if (*(int *)(a + 0x60) == 0) {
+    struct { int x; float y; } v;
+    double d = *(float *)p[5];
+    v.x = *(int *)p[3];
+    v.y = (float)d;
+    func_0007E4F0(a, &v);
   }
   return 1;
 }
@@ -259,7 +259,7 @@ unsigned char func_000FC300(unsigned int param_1, unsigned int *param_2)
   return 1;
 }
 
-unsigned char func_000FC400(void *a,int *p){int func_00099E10(...);int func_00099E30(...);int *q=(int*)((char*)p+0xc);int x=**(int**)q;int y=**(int**)((char*)p+4);func_00099E10(y,x);func_00099E30(x);return 1;}
+unsigned char func_000FC400(void *a, volatile int p){int func_00099E10(...);int func_00099E30(...);int q=p;int x=**(int **)(q+0xc);func_00099E10((p=x, **(int **)(q+4)));func_00099E30(p);return 1;}
 
 char func_000FC430(void) {
     int func_00099E50(...);
