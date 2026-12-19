@@ -1,6 +1,8 @@
 /* 36 functions from 0x00130F00 to 0x00131EB0, found by Ghidra. */
 #include "common.h"
 
+extern "C" unsigned int __cdecl _rotl(unsigned int, int);
+#pragma intrinsic(_rotl)
 struct V3_00131060 { float x, y, z; };
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -200,13 +202,26 @@ int func_001313C0(float x) {
     return m >> sh;
 }
 
+int func_00131410(float x) {
+    extern float D_001D27B8;
+    x = -x;
+    unsigned int u = *(unsigned int *)&x;
+    unsigned int sh = 0x9d - ((u >> 23) & 0xff);
+    if (sh > 0x1f) sh = 0x1f;
+    int m = (int)((u & 0x7fffff) + 0x800000) << 7;
+    if (x < D_001D27B8) m = -m;
+    return -(m >> sh);
+}
+
 int func_00131460(float x) {
- extern float D_001D27EC, D_001D27B8;
- unsigned int u = 0x9d - (((unsigned int)(x + D_001D27EC) >> 23) & 255);
- if (u > 31) u = 31;
- int v = (((unsigned int)(x + D_001D27EC) & 0x7fffff) + 0x800000) << 7;
- if (x + D_001D27EC < D_001D27B8) v = -v;
- return v >> u;
+ extern double D_001D27EC, D_001D27B8;
+ volatile float y = (float)(x + D_001D27EC);
+ unsigned int b = *(volatile unsigned int *)&y;
+ unsigned int s = 0x9d - ((b >> 23) & 255);
+ if (s > 31) s = 31;
+ int v = ((b & 0x7fffff) + 0x800000) << 7;
+ if (y < D_001D27B8) v = -v;
+ return v >> s;
 }
 
 extern void _D_0014001C(float, float);
