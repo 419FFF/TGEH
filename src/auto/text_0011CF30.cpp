@@ -4,6 +4,17 @@ struct Blob108 { int d[0x42]; };
 #include "ghidra.h"
 struct V4u { unsigned int a, b, c, d; };
 
+#pragma optimize("p", on)
+void func_0011CF30(int p, float x, float y)
+{
+  *(unsigned int *)(p + 0x14) &= ~0x20;
+  *(float *)(p + 0x28) = x;
+  *(float *)(p + 0x2c) = y;
+  if (0.0f != x || 0.0f != y) {
+    *(unsigned int *)(p + 0x14) |= 0x20;
+  }
+}
+#pragma optimize("", on)
 void func_0011CF80(int param_1, float param_2)
 {
   double value = param_2;
@@ -261,6 +272,4 @@ void func_0011DEF0(int param_1)
 }
 extern float D_001D27B8;
 extern float D_001D27B0;
-extern undefined4 D_003281E0;
-extern undefined4 D_003281D8;
-int func_00116FB0(undefined4);
+
