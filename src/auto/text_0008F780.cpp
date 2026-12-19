@@ -35,7 +35,7 @@ void func_0008F840(undefined4 param_1, undefined4 param_2)
   return;
 }
 
-void func_0008F860(void){extern int D_00303C80[0x130];extern int D_00304140;extern int D_00303EDC[];extern int D_0030439C[];int func_0008C380(...);for(int i=0;i<0x130;i++)D_00303C80[i]=0;D_00304140=0;struct A{int a,b,c,d,e,f,g;char h,i,j,k,l,m;int n;} volatile a;a.a=8;a.b=0x41200000;a.c=(int)0xff5d7df5;a.d=(int)0xff7fb6f5;a.e=0;a.f=0x40000000;a.g=0x19;a.h=a.i=a.j=a.k=a.l=a.m=0;a.n=1;int*p=D_00303EDC;do{*p=func_0008C380((void*)&a);p+=0x98;}while((int)p<(int)D_0030439C);}
+void func_0008F860(void){extern int D_00303C80[0x130];extern int D_00304140;extern int D_00303EDC[];extern int D_0030439C[];int func_0008C380(...);for(int i=0;i<0x130;i++)D_00303C80[i]=0;D_00304140=0;struct A{int a;float b;int c,d,e;float f;int g;char h,i,j,k,l,m;int n;} a;a.a=8;a.b=10.0f;a.c=(int)0xff5d7df5;a.d=(int)0xff7fb6f5;a.e=0;a.f=2.0f;a.g=0x19;a.h=0;a.i=0;a.j=0;a.k=0;a.l=0;a.m=0;a.n=1;int*p=D_00303EDC;do{*p=func_0008C380(&a);p+=0x98;}while((int)p<(int)D_0030439C);}
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
 void func_0008F9E0(void)
