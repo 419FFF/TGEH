@@ -222,18 +222,20 @@ void func_000C6A00(void)
  if(i>=10) break;
  }
 }
-#pragma optimize("", on)
+extern "C" double __cdecl fabs(double);
+#pragma intrinsic(fabs)
 void func_000C6CE0(void) {
-    unsigned char *p = D_0031519C;
-    if (D_003159A0 != 0) return;
-    do {
-        if (p[-8] && *(float *)(p-4) == D_00314F60 &&
-            *(float *)p == D_00314F64 && *(float *)(p+4) == D_00314F68) {
-            p[-8] = 0;
-            func_00110330(*(int *)(*(int *)(p-12)+0x2c),0);
+    struct E { int *obj; char on; char pad[3]; float x, y, z; char rest[0x18]; };
+    int i;
+    if (D_003159A0) return;
+    for (i = 0; i < 16; i++) {
+        struct E *e = &((struct E *)(D_0031519C - 12))[i];
+        if (e->on && (float)fabs(e->x - *(float *)&D_00314F60) < 300.0f &&
+            (float)fabs(e->y - *(float *)&D_00314F64) < 300.0f &&
+            (float)fabs(e->z - *(float *)&D_00314F68) < 400.0f) {
+            e->on = 0;
+            func_00110330(e->obj[11], 0);
             func_000C40A0();
         }
-        p += 0x2c;
-    } while (p < D_0031545C);
+    }
 }
-
