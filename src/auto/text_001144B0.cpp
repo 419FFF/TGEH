@@ -92,6 +92,26 @@ void func_001151F0(int a,int b,int c){int func_0011BDD0(int,int);int func_00114E
 
 void func_00115260(int a,int b,int c){int func_0011BDD0(int,int);int func_00011CB0(...);int func_0012F120(int);int r=func_0011BDD0(*(int*)(a+0x1c),0);if(r){func_00011CB0(c,*(int*)(r+8)+b*0xf0+0x30);--*(short*)(*(int*)(a+0x1c)+0x2a);}else func_0012F120(c);}
 
+void func_001152B0(int a,int b)
+{
+  int func_0011BDD0(int,int);
+  int func_00114E80(...);
+  int func_0012F250(...);
+  int func_0012F120(int);
+  __declspec(align(16)) char x[0x1000];
+  unsigned int i;
+  int r=func_0011BDD0(*(int*)(a+0x1c),0);
+  if(r){
+    func_00114E80(a,r,x,-1);
+    for(i=0;i<*(unsigned int*)(r+4);i++)
+      func_0012F250(b+i*0x40,*(int*)(r+8)+i*0xf0+0x30,x+i*0x40);
+    --*(short*)(*(int*)(a+0x1c)+0x2a);
+  } else {
+    for(i=0;i<*(unsigned int*)(r+4);i++)
+      func_0012F120(b+i*0x40);
+  }
+}
+
 int func_00115380(int q,int mode){int func_00115DE0(...);int func_0011B820(...);int func_0011BF40(...);extern int D_00326158;int obj=func_00115DE0(D_00326158,0x3c);switch(mode){case 1:*(int*)(obj+0x1c)=func_0011BF40(q,0);break;case 2:*(int*)(obj+0x1c)=func_0011BF40(q,1);break;case 3:*(int*)(obj+0x1c)=func_0011B820(q);*(unsigned short*)(obj+2)|=1;break;}return obj;}
 
 void func_001153F0(int p){int func_0011BB00(...);func_0011BB00(*(int*)(p+0x1c));*(unsigned short*)(p+2)|=1;}
