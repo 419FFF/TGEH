@@ -42,7 +42,30 @@ void func_0011FEA0(int param_1)
 
 void func_0011FED0(int p,int q){extern int D_00329238,D_00329234,D_00329330;extern float D_001D27B0;extern int D_00329340;int func_0010FC60(int),func_00011CB0(int,int),func_0012FA20(int,int,float,int,float),func_0012F2E0(int,int);if(*(unsigned char*)(p+0x20)&2)func_0010FC60(p);if(*(int*)(p+0xd4)!=D_00329238)func_00011CB0(q,p+((unsigned char)*(char*)(p+0x23)+1)*64);else {int a=(unsigned char)*(char*)(p+0x23);float x=D_001D27B0-*(float*)&D_00329234;func_0012FA20(q,p+(2-a)*64,x,p+(a+1)*64,*(float*)&D_00329234);}if((unsigned)D_00329330>0)func_0012F2E0(q,(int)&D_00329340);}
 
-void func_0011FF70(int a, int b) { extern int D_003292E0,D_00329338,D_003292F0,D_00329330; int func_00011CB0(int,int),func_0012F730(unsigned*,int,int),func_0012F890(unsigned*,int); unsigned v[4]; *(int*)(D_003292E0*0x60+8+D_00329338)=a; func_00011CB0(D_003292E0*0x60+0x10+D_00329338,b); func_0012F730(v,a,b); func_0012F890(v,(int)&D_003292F0); *(int*)(D_003292E0*0x60+0x50+D_00329338)=D_00329330; int p=D_00329338+D_003292E0*0x60; unsigned t=v[2]; v[2]=t; if(t&0x80000000)t=~t; else t=t^0x80000000; *(unsigned*)p=t; int q=D_00329338+D_003292E0*0x60; *(int*)(q+4)=q+0x60; D_003292E0=D_003292E0+1; }
+void func_0011FF70(int a, int b)
+{
+    extern int D_003292E0, D_00329330, D_003292F0;
+    extern Ent *D_00329338;
+    void func_00011CB0(void *, int);
+    void func_0012F730(volatile unsigned *, int, int);
+    void func_0012F890(volatile unsigned *, int);
+    volatile unsigned v[4];
+    unsigned t;
+    Ent *e;
+    D_00329338[D_003292E0].obj = a;
+    func_00011CB0(D_00329338[D_003292E0].m, b);
+    func_0012F730(v, a, b);
+    func_0012F890(v, (int)&D_003292F0);
+    D_00329338[D_003292E0].unk50 = D_00329330;
+    e = &D_00329338[D_003292E0];
+    t = v[2];
+    v[2] = t;
+    if (t & 0x80000000) t = ~t; else t ^= 0x80000000;
+    e->key = t;
+    e = (Ent *)(D_003292E0 * 0x60 + (int)D_00329338);
+    e->next = (Ent *)((int)e + 0x60);
+    D_003292E0++;
+}
 
 bool func_00120040(char *obj, int arg, unsigned int n, unsigned int *counts, float *pts)
 {
@@ -53,23 +76,17 @@ bool func_00120040(char *obj, int arg, unsigned int n, unsigned int *counts, flo
     extern int D_003292F0;
     extern float D_001D27B8;
     unsigned int i, j, k;
-    float v[3];
-    float t, d, r;
-    __declspec(align(16)) float m[12];
-    float tmp[3];
+    float v[4];
+    __declspec(align(16)) float m[16];
 
     func_0012F4C0(m, &D_003292F0, arg);
-    k = 0;
-    for (i = 0; i < n; i++) {
+    for (i = 0, k = 0; i < n; i++) {
         for (j = 0; j < counts[i]; j++, k++) {
             float *p = pts + k * 4;
             func_0012F5B0(v, p, m);
-            t = p[3] - func_0012E8C0(tmp, v);
-            d = func_00131210(v[1]) * *(float *)(obj + 0x14);
-            d = func_00131210(v[0]) * *(float *)(obj + 0x10) + d;
-            d = func_00131210(v[2]) * *(float *)(obj + 0x18) + d;
-            r = d - (func_0012E8C0((float *)obj, v) + t);
-            if (D_001D27B8 > r)
+            v[3] = p[3] - func_0012E8C0(&m[12], v);
+            if (func_00131210(v[2]) * *(float *)(obj + 0x18) + (func_00131210(v[0]) * *(float *)(obj + 0x10) + func_00131210(v[1]) * *(float *)(obj + 0x14))
+                - (func_0012E8C0((float *)obj, v) + v[3]) < D_001D27B8)
                 return false;
         }
     }
