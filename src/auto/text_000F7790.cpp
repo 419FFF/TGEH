@@ -3,6 +3,17 @@
 #include "ghidra.h"
 
 struct VarFlags_000F80F0 { char pad[0x20]; unsigned char on : 1; };
+extern "C" VarFlags_000F80F0 *func_00110300(...);
+extern "C" int func_00110330(...);
+extern int D_00308158;
+static inline bool getVar_000F80F0(char *name)
+{
+  return func_00110300(*(int *)(D_00308158 + 0x2c), name, 0)->on;
+}
+static inline void setVar_000F80F0(char *name, bool on)
+{
+  func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), name, 0), on);
+}
 
 static inline void clear10_000F7FB0(int *p)
 {
@@ -312,32 +323,21 @@ void func_000F80F0(char param_1)
   extern int D_00313B54, D_00308158;
   extern char D_001DD0C0[], D_001DD0B0[], D_001DD0A0[], D_001DD090[], D_001DD07C[], D_001DD06C[], D_001DD05C[], D_001DD04C[], D_001DD03C[], D_001DD028[];
   extern unsigned char D_00324B61, D_00324B60, D_00324B5F, D_00324B5E, D_00324B5D, D_00324B5C, D_00324B5B, D_00324B5A, D_00324B59, D_00324B58;
-  char *func_00110300(...);
+  VarFlags_000F80F0 *func_00110300(...);
   int func_00110330(...);
-  unsigned char a0, a1, a2, a3, a4, a5, a6, a7, a8, a9;
 
   if (D_00313B54 == 7) {
     if (param_1 != 0) {
-      a0 = *(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0C0, 0) + 0x20) & 1;
-      D_00324B61 = a0;
-      a1 = *(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0B0, 0) + 0x20) & 1;
-      D_00324B60 = a1;
-      a2 = *(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0A0, 0) + 0x20) & 1;
-      D_00324B5F = a2;
-      a3 = *(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD090, 0) + 0x20) & 1;
-      D_00324B5E = a3;
-      a4 = *(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD07C, 0) + 0x20) & 1;
-      D_00324B5D = a4;
-      a5 = *(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD06C, 0) + 0x20) & 1;
-      D_00324B5C = a5;
-      a6 = *(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD05C, 0) + 0x20) & 1;
-      D_00324B5B = a6;
-      a7 = *(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD04C, 0) + 0x20) & 1;
-      D_00324B5A = a7;
-      a8 = *(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD03C, 0) + 0x20) & 1;
-      D_00324B59 = a8;
-      a9 = *(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD028, 0) + 0x20) & 1;
-      D_00324B58 = a9;
+      D_00324B61 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0C0, 0)->on;
+      D_00324B60 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0B0, 0)->on;
+      D_00324B5F = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0A0, 0)->on;
+      D_00324B5E = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD090, 0)->on;
+      D_00324B5D = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD07C, 0)->on;
+      D_00324B5C = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD06C, 0)->on;
+      D_00324B5B = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD05C, 0)->on;
+      D_00324B5A = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD04C, 0)->on;
+      D_00324B59 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD03C, 0)->on;
+      D_00324B58 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD028, 0)->on;
       func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0C0, 0), 1);
       func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0B0, 0), 1);
       func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0A0, 0), 1);
