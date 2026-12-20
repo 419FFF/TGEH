@@ -174,8 +174,8 @@ void func_000794C0(void *a,void *b,void *p)
  unsigned char *o=*(unsigned char **)(base+0x17c);
  int v=*(int *)(o+0x10); *(int *)(o+0x14)=v;
  *(float *)(o+0x10)=*(float *)(o+0x10)+_D_001E461C;
- if (*(float *)((unsigned char *)p+0x34) > _D_001D650C) func_0011CFC0(base+0x54,20.0f);
- else func_0011CFC0(base+0x54,0);
+ if (*(float *)((unsigned char *)p+0x34) > _D_001D650C) func_0011CFC0(base+0x54,0);
+ else func_0011CFC0(base+0x54,0x41a00000);
 }
 
 void func_00079520(void) {
