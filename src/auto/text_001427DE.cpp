@@ -19,7 +19,7 @@ void *_func_00142880(void) {
     int func_001455E1(...); int func_0010BA93(...); int func_00141FD9(...);
     int *slot, *p;
     unsigned int irql = __readfsbyte(0x24);
-    if (irql >= 2) KeBugCheck(10);
+    if (irql >= 2) ((void (__stdcall *)(unsigned long))KeBugCheck)(10);
     if (*(int *)(__readfsdword(0x28) + 0x28) != 0) {
         int idx = D_003252D4;
         slot = (int *)(((int *)__readfsdword(4))[idx] + 0xc);
@@ -351,35 +351,40 @@ int _func_0014331E(char value) {
  return (unsigned char)value & 2 ? 4 : 0;
 }
 
-double _func_0014334B(void *p0, int key, unsigned int a2, unsigned int a3,
-                      unsigned int a4, unsigned int a5, double result, unsigned int a8) {
+double _func_0014334B(void *type, unsigned int opcode, double arg1, double arg2, double retval, unsigned int cw) {
     extern unsigned int _D_002E8F38[];
-    extern unsigned int _D_002E8F3C[];
     extern unsigned int _D_0000FFFF;
     extern int _func_001434F3(unsigned int, unsigned int *);
     extern int _func_0014615B(void *);
     extern int _func_001432F6(void *);
+    struct { void *type; unsigned int name; unsigned int a1[2]; unsigned int a2[2]; double retval; } exc;
+    unsigned int name;
     int i;
-    int found = 0;
-    unsigned int local;
-    for (i=0; i<0x1d; ++i) {
-        if (_D_002E8F38[i*2] == (unsigned int)key) {
-            found = _D_002E8F3C[i*2];
-            break;
+    for (i = 0; i < 0x1d; i++) {
+        if (_D_002E8F38[i * 2] == opcode) {
+            name = _D_002E8F38[i * 2 + 1];
+            goto found;
         }
     }
-    if (found) {
-        struct { void *p; unsigned int v[6]; } args;
-        args.p=p0; args.v[0]=a2; args.v[1]=a3; args.v[2]=a4;
-        args.v[3]=a5; args.v[4]=*(unsigned int *)&result; args.v[5]=*((unsigned int *)&result+1);
-        _func_001434F3(a8, &_D_0000FFFF);
-        local = _func_0014615B(&args);
-        if (!local) _func_001432F6(p0);
-        return result;
+    name = 0;
+found:
+    exc.name = name;
+    if (name) {
+        exc.a1[0] = ((unsigned int *)&arg1)[0];
+        exc.a1[1] = ((unsigned int *)&arg1)[1];
+        exc.a2[0] = ((unsigned int *)&arg2)[0];
+        exc.a2[1] = ((unsigned int *)&arg2)[1];
+        ((unsigned int *)&exc.retval)[0] = ((unsigned int *)&retval)[0];
+        exc.type = type;
+        ((unsigned int *)&exc.retval)[1] = ((unsigned int *)&retval)[1];
+        _func_001434F3(cw, &_D_0000FFFF);
+        if (!_func_0014615B(&exc))
+            _func_001432F6(type);
+        return exc.retval;
     }
-    _func_001434F3(a8, &_D_0000FFFF);
-    _func_001432F6(p0);
-    return result;
+    _func_001434F3(cw, &_D_0000FFFF);
+    _func_001432F6(type);
+    return retval;
 }
 
 double func_001433E9(int a, double x, int c) {
@@ -518,35 +523,36 @@ extern void _func_0013EEE4(void *,int);
 extern void _func_0013EF1F(void);
 extern void _func_00143688(void);
 extern void _func_0013F06A(void *,int);
-void _func_001435F1(int index) {
-    extern undefined D_001E2260;
+#pragma optimize("s", on)
+int _func_001435F1(int index) {
     extern undefined D_002E9038;
     int *slot = (int *)((char *)&D_002E9038 + index * 8);
     int value;
-    _func_0013EEE4(&D_001E2260, 8);
     if (*slot == 0) {
         value = _func_001439FB(0x1c);
         if (value == 0) {
             *_func_001460D6() = 0xc;
-        } else {
-            _func_00143691(10);
+            return 0;
+        }
+        _func_00143691(10);
+        __try {
             if (*slot == 0) {
                 if (_func_0014616E(value, 4000) == 0) {
                     _func_001436BF(value);
                     *_func_001460D6() = 0xc;
-                    _func_0013F06A((char *)&value - 0x10, -1);
-                } else {
-                    *slot = value;
+                    return 0;
                 }
+                *slot = value;
             } else {
                 _func_001436BF(value);
             }
+        } __finally {
             _func_00143688();
         }
     }
-    _func_0013EF1F();
+    return 1;
 }
-
+#pragma optimize("", on)
 void func_00143688(void) {
     int func_001435DF(...);
     func_001435DF(10);
