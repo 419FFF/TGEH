@@ -9,6 +9,8 @@ struct ModeCallbacks {
     void (*draw)();
 };
 struct EdgeSeg { char c; char pad[3]; int a, b, d, e; };
+struct PadButton_000708D0 { int pad0[4]; short value; short pad12; int pad14; };
+struct PadState_000708D0 { int pad0[4]; PadButton_000708D0 *buttons; };
 
 int func_00133F30(...);
 int func_001378E0(...);
