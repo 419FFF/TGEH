@@ -190,6 +190,31 @@ unsigned char func_000CAE20(int p, char flag)
   return 1;
 }
 
+void func_000CAFA0(int a, int b, int c)
+{
+  char func_000CAD00(int, int, int, int, int);
+  int func_001031C0(int, void *);
+  void func_00103990(int, int);
+  extern int D_00318D14, D_0031A9F8, D_0031AA04;
+  extern char D_001DAA10[];
+  extern float D_0031A9FC, D_0031AA00, D_0031AC70, D_0031AC74;
+  extern float D_001E4AC0[], D_001E4ADC[];
+  __declspec(align(16)) Mat64 m;
+  int nb = -b;
+  if (func_000CAD00(a, nb, 0, c, 1)) {
+    D_0031A9FC = b * 6;
+    D_0031AA00 = c * 6;
+    D_0031A9F8 = 4;
+    D_0031AA04 = a;
+    D_0031AC70 = -D_0031A9FC;
+    D_0031AC74 = -D_0031AA00;
+    func_00103990(func_001031C0(D_00318D14, D_001DAA10), 0);
+    D_001E4AC0[a] += b;
+    D_001E4ADC[a] += c;
+    func_000CAD00(a, nb, 0, c, 0);
+  }
+}
+
 #pragma optimize("", on)
 void func_000CB080(int a, int b, int c)
 {
@@ -223,6 +248,45 @@ char func_000CB150(int a, int b)
     return 1;
   }
   return 0;
+}
+
+void func_000CB2F0(void)
+{
+  extern int D_0031A950;
+  extern int D_00318D18;
+  extern float D_001D2BF4;
+  extern float D_001D28E4;
+  extern float D_001D27B8, D_001D27B0;
+  extern int D_0031A96C[7];
+  extern volatile char D_0031A9A4[7];
+  extern int D_0031A9B0, D_0031A9C4, D_0031A9AC;
+  int func_00088A50(...), func_00110330(...);
+  struct Flag { bool b; };
+  int i;
+  Flag on;
+  volatile int val;
+
+  if (D_0031A950 == 3 && D_00318D18 != 2) {
+    *(float *)&D_0031A9C4 = *(float *)&D_0031A9C4 + D_001D2BF4;
+    if (*(float *)&D_0031A9C4 > D_001D27B0)
+      *(float *)&D_0031A9C4 = 1.0f;
+  } else {
+    *(float *)&D_0031A9C4 = *(float *)&D_0031A9C4 - D_001D28E4;
+    if (*(float *)&D_0031A9C4 < D_001D27B8)
+      *(float *)&D_0031A9C4 = 0.0f;
+  }
+  for (i = 0; i < 7; i++) {
+    on.b = true;
+    if (!(*(float *)&D_0031A9C4 > D_001D27B8))
+      on.b = false;
+    val = D_0031A9C4;
+    if (D_0031A9A4[i]) {
+      on.b = true;
+      val = 0x3f800000;
+    }
+    func_00088A50(D_0031A96C[i], val, 1);
+    func_00110330(D_0031A96C[i], on);
+  }
 }
 
 #pragma optimize("y", on)
