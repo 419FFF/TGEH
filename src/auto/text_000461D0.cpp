@@ -526,19 +526,17 @@ void func_00047040(int param_1)
 
 bool func_00047050(int param_1, int param_2)
 {
-  int iVar2;
-  int i;
+  unsigned int n;
+  unsigned int i;
   int local_30[3];
-  float local_24[6];
-  int local_c;
-  int local_8;
+  int buf[9];
 
-  iVar2 = __ftol2(*(float *)(param_2 + 0x1c) / *(float *)(param_1 + 0x74) * D_001D2B64);
-  for (i = 0; i != iVar2; i++) {
-    func_00058B80(param_2,(float)i / (float)iVar2,local_24);
-    local_30[0] = local_c;
+  n = (unsigned int)(*(float *)(param_2 + 0x1c) / *(float *)(param_1 + 0x74) * D_001D2B64);
+  for (i = 0; i != n; i++) {
+    func_00058B80(param_2,(float)(int)i / (float)(int)n,buf);
+    local_30[0] = buf[6];
     local_30[1] = 0;
-    local_30[2] = local_8;
+    local_30[2] = buf[7];
     int r = func_00106830(param_1,local_30);
     if (r == -1 || (*(unsigned char *)(r + *(int *)(param_1 + 0xc4)) & 3) != 3) {
       return 0;
