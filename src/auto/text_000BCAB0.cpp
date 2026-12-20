@@ -1,6 +1,12 @@
 /* 6 functions from 0x000BCAB0 to 0x000BD9CC, found by Ghidra. */
 #include "common.h"
 
+extern int D_00307DF8;
+extern char D_001D44F8[];
+extern void func_0005CCC0(int);
+extern void func_00102E80(int);
+extern int func_001031C0(int, char *);
+
 static inline bool float_equal(float a, float b) { return a == b; }
 
 struct S_BD6E0 {
