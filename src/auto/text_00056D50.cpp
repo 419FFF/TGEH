@@ -91,26 +91,14 @@ void func_00056FA0(int p) {
 
 void func_00056FF0(int p){ int func_00116A90(...); int func_0004FA80(...); int func_00056D50(...); int **s=(int**)(p+0x110); int *q=(int*)func_00116A90(0x254,1,1); *s=q; p=(int)(s-0x44); q[0x18]=*(int*)(p+0x130); func_0004FA80(p,q); *q=4; func_00056D50(p,q); }
 
-void func_00057030(int param_1)
-{
-  int func_00116A90(...);
-  int func_0004FA80(...);
-  int func_00048720(...);
-  extern int D_00307D10;
-  int func_00056D50(...);
-  int *p;
-  int n;
-  volatile int o = param_1;
-
-  p = (int *)func_00116A90(0x254,1,1);
-  *(int **)(param_1 + 0x110) = p;
-  *p = 2;
-  func_0004FA80(param_1,p);
-  p[0x19] = *(int *)(param_1 + 0x134);
-  n = (int)(*(float *)(param_1 + 0x138) / *(float *)(p[0x19] + 0x74)) << 1;
-  p[0x20] = n;
-  p[0x1a] = func_00048720(D_00307D10,n,p[0x19],param_1);
-  func_00056D50(param_1,p);
+void func_00057030(int p) {
+ int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_00056D50(...);
+ extern int D_00307D10;
+ int **s=(int **)(p+0x110);
+ int *o=(int *)func_00116A90(0x254,1,1); *s=o; *o=2;
+ p=(int)(s-0x44);
+ func_0004FA80(p,o); o[0x19]=*(int *)(p+0x134); o[0x20]=(unsigned int)(*(float *)(p+0x138) / *(float *)(o[0x19]+0x74))*2;
+ o[0x1a]=func_00048720(D_00307D10,o[0x20],o[0x19],p); func_00056D50(p,o);
 }
 
 void func_000570A0(int p) {
