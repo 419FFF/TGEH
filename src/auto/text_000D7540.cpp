@@ -224,8 +224,8 @@ void func_000D7B60(void)
         do {
             int id = *(int *)cell;
             if (id != 0x14 && id != 0x15) {
-                int *e = (int *)(object + 0xdb08) + id * 5;
-                func_000D7540((int)e, cur, step, e[3], e[4], *(unsigned char *)(cell + 4));
+                int *e = (int *)object + id * 5;
+                func_000D7540((int)(e + 0x36c2), cur, step, e[0x36c5], e[0x36c6], *(unsigned char *)(cell + 4));
             }
             cell += 0x90;
             cur[0] = cur[0] + step[0];
