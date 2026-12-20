@@ -8,6 +8,43 @@ struct S0x40 { int v[16]; };
 
 void _func_000D58C0(unsigned char *p,char count,char enable){extern unsigned char D_0031BCA0,D_0031BCB0[];extern unsigned int func_0009A880(void),func_00131310(void);char i;if(p==&D_0031BCA0&&enable){unsigned char *q=D_0031BCB0;for(i=count-1;i>=0;i--){p[i]=(unsigned char)(func_0009A880()%10u);while(p[i]==q[i])p[i]=(unsigned char)(func_00131310()%10u);}return;}for(i=count-1;i>=0;i--)p[i]=(unsigned char)(func_00131310()%10u);}
 
+char func_000D5950(int *out)
+{
+    extern unsigned char D_0031BCA0, D_0031BCB0[];
+    extern undefined D_0031BCA4;
+    extern int D_0031BCB4[];
+    unsigned char *a = &D_0031BCA0;
+    int *s = (int *)&D_0031BCA4;
+    char count = 0;
+    int i;
+    char j, k;
+    for (i = 0; i < 3; i++) {
+        if (a[i] == D_0031BCB0[i]) {
+            D_0031BCB4[i] = 3;
+            s[i] = 3;
+            out[i] = 3;
+            count++;
+        }
+    }
+    for (j = 0; j < 3; j++) {
+        for (k = 0; k < 3; k++) {
+            if (j != k && a[k] == D_0031BCB0[j] && s[k] == 0 && D_0031BCB4[j] == 0) {
+                D_0031BCB4[j] = 2;
+                s[k] = 2;
+                out[k] = 2;
+                break;
+            }
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        if (s[i] == 0) {
+            s[i] = 1;
+            out[i] = 1;
+        }
+    }
+    return count;
+}
+
 undefined1 func_000D5A30(void)
 {
   extern undefined D_0031BCA4;
@@ -335,6 +372,65 @@ void func_000D5FF0(void)
       iVar4 = iVar4 + -1;
     } while (iVar4 != 0);
     puVar1 = puVar1 + 0x1f8;
+    iVar3 = iVar3 + -1;
+  } while (iVar3 != 0);
+}
+
+void func_000D6390(void)
+{
+  int func_00011CB0(...);
+  extern undefined D_0031B870;
+  extern undefined D_0031B8B0;
+  int func_000D51E0(...);
+  extern undefined4 D_0031B864;
+  int func_000D5290(...);
+  extern undefined D_0031BA60;
+  extern undefined D_0031BAF0;
+  extern undefined D_0031BB80;
+  extern char D_0031D460[3][0x1b0];
+  extern undefined D_0031BCC0;
+  extern undefined D_0031BC10;
+  extern undefined D_0031D980;
+  undefined *puVar1;
+  undefined *puVar2;
+  int iVar3;
+  int iVar4;
+  int j;
+  
+  func_00011CB0(&D_0031B870,&D_0031B8B0);
+  func_000D51E0(&D_0031B870,D_0031B864);
+  func_000D5290(&D_0031BA60);
+  func_000D5290(&D_0031BAF0);
+  func_000D5290(&D_0031BB80);
+  j = 0;
+  iVar3 = 3;
+  do {
+    func_000D5290(&D_0031D460[0][j]);
+    func_000D5290(&D_0031D460[1][j]);
+    func_000D5290(&D_0031D460[2][j]);
+    j += 0x90;
+    iVar3 = iVar3 + -1;
+  } while (iVar3 != 0);
+  puVar1 = ((undefined *)&D_0031BCC0);
+  iVar3 = 3;
+  do {
+    iVar4 = 7;
+    puVar2 = puVar1;
+    do {
+      func_000D5290(puVar2 + 0x3f0);
+      func_000D5290(puVar2);
+      puVar2 = puVar2 + 0x90;
+      iVar4 = iVar4 + -1;
+    } while (iVar4 != 0);
+    puVar1 = puVar1 + 0x7e0;
+    iVar3 = iVar3 + -1;
+  } while (iVar3 != 0);
+  func_000D5290(&D_0031BC10);
+  puVar1 = ((undefined *)&D_0031D980);
+  iVar3 = 0x14;
+  do {
+    func_000D5290(puVar1);
+    puVar1 = puVar1 + 0x90;
     iVar3 = iVar3 + -1;
   } while (iVar3 != 0);
 }
