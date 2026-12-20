@@ -109,12 +109,50 @@ void _func_00102A80(int p)
 float func_00131230(float);
 void _func_00102C50(int p) { extern int D_00324D2C; extern float D_001DE730,D_001D27B0; float t=func_00131230((float)(D_00324D2C-*(int*)(p+0xe0)) * *(float*)(*(int*)(p+0x78)+0x7c) * D_001DE730); int e=*(int*)(p+0x78); *(float*)(p+0xac)=t* *(float*)(e+0x84)+D_001D27B0; *(float*)(p+0x9c)=t* *(float*)(e+0x80)+D_001D27B0; }
 
-void _func_00102DB0(int p,char flag) { extern char D_001E5EC9; int func_00128C50(int); int func_00128BE0(int,int); if(!D_001E5EC9)return; if(!*(int*)(p+0xb8))return; unsigned short b=*(unsigned short*)(p+0xb6); if((b>>5)&1)return; if((b>>4)&1)return; if(!*(unsigned char*)(p+0xb4))return; if(flag){if(func_00128C50(*(int*)(p+0xb8))==2)func_00128BE0(*(int*)(p+0xb8),1);}else if(func_00128C50(*(int*)(p+0xb8))==1)func_00128BE0(*(int*)(p+0xb8),0); }
+void func_00102CB0(char *p)
+{
+    extern int D_00324D2C;
+    float a, b, c, d, total, t, r;
+    char *q;
+    t = ((float)D_00324D2C - *(int *)(p + 0xe0)) * 0.04f;
+    q = *(char **)(p + 0x78);
+    a = *(float *)(q + 0x6c);
+    b = *(float *)(q + 0x70);
+    c = *(float *)(q + 0x74);
+    d = *(float *)(q + 0x78);
+    r = 0.0f;
+    if (t < a) {
+        r = 0.0f;
+    } else if (t < b + a) {
+        r = (t - a) / b;
+    } else {
+        total = c + b + a;
+        if (t < total)
+            r = 1.0f;
+        else if (t < d + c + b + a)
+            r = 1.0f - (t - total) / d;
+    }
+    *(float *)(p + 0xa8) = r;
+}
 
-void _func_00102E40(void *arg) {
-extern void *_D_00324BCC; void _func_00102DB0(void*,void*);
-void *it=_D_00324BCC;
-while(it){void *obj=((void**)it)[1];unsigned char *v=*(unsigned char**)((char*)obj+0x78);if(!v || !(bool)((unsigned char)(v[0x32]>>5)&1))_func_00102DB0(obj,arg);it=*(void**)it;}
+void _func_00102DB0(int p,char flag) { extern char D_001E5EC9; int func_00128C50(int); int func_00128BE0(int,int); if(!D_001E5EC9)return; int o=*(int*)(p+0xb8); if(!o)return; unsigned short b=*(unsigned short*)(p+0xb6); bool a=(unsigned char)(b>>5)&1; bool c=(unsigned char)(b>>4)&1; if(a||c)return; if(!*(unsigned char*)(p+0xb4))return; if(flag){if(func_00128C50(o)==2)func_00128BE0(*(int*)(p+0xb8),1);}else if(func_00128C50(o)==1)func_00128BE0(*(int*)(p+0xb8),0); }
+
+void _func_00102E40(void *arg)
+{
+  extern void *_D_00324BCC;
+  void _func_00102DB0(void *, void *);
+  void *it = _D_00324BCC;
+  while (it)
+  {
+    void *obj = ((void **) it)[1];
+    void *v = *((void **) (((char *) obj) + 0x78));
+    if ((!v) || ((unsigned short) ((((*((unsigned char *) (((char *) v) + 0x32))) >> 5) & 1) == 0)))
+    {
+      _func_00102DB0(*((void **) (((char *) it) + 4)), arg);
+    }
+    it = *((void **) it);
+  }
+
 }
 
 void func_00102E80(int param_1)
@@ -340,18 +378,18 @@ void func_00103440(int param_1, char param_2)
   return;
 }
 
-void func_00103480(int param_1, char param_2)
+#pragma optimize("s", on)
+void func_00103480(unsigned char *object, char enable)
 {
-  if (param_1 != 0) {
-    if (param_2 != '\0') {
-      *(byte *)(param_1 + 0xb6) = *(byte *)(param_1 + 0xb6) | 8;
-      return;
+    if (object) {
+        if (enable) {
+            object[0xb6] |= 8;
+            return;
+        }
+        object[0xb6] &= 0xf7;
     }
-    *(byte *)(param_1 + 0xb6) = *(byte *)(param_1 + 0xb6) & 0xf7;
-  }
-  return;
 }
-
+#pragma optimize("", on)
 undefined4 func_001034A0(int param_1)
 {
   extern undefined4 D_00324BD8;
