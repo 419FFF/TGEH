@@ -119,42 +119,39 @@ void func_000497B0(int param_1)
 {
   int func_00110060(...);
   int func_0012ED20(void *, void *, float);
-  extern float D_001E461C, D_001D341C, D_001D27B0, D_001D27F4;
+  extern float D_001E461C, D_001D341C, D_001D27F4;
   int func_0012E590(...);
   int func_0012F7A0(...);
   int func_00068DA0(...);
   int func_001105E0(...);
   int func_00088A50(int, float, int);
   int func_00110330(...);
-  int *puVar1;
-  float fVar2;
-  char local_20[28];
-  __declspec(align(16)) char local_50[48];
-  int local_60, local_5c, local_58;
-  char local_6c[12];
+  int v[4];
+  char a[12];
+  float f;
+  int *p;
+  __declspec(align(16)) float m[16];
 
-  func_00110060(*(int *)(param_1 + 4), local_50);
-  func_0012ED20(local_6c, (void *)(param_1 + 0xc), D_001E461C);
-  *(float *)(param_1 + 0x10) = (long double)*(float *)(param_1 + 0x10) - (long double)D_001E461C * D_001D341C;
-  func_0012E590(local_20, local_6c);
-  puVar1 = *(int **)(param_1 + 4);
-  local_60 = *puVar1;
-  local_5c = puVar1[1];
-  local_58 = puVar1[2];
-  func_0012F7A0(&local_60, local_50);
-  func_00068DA0(local_50, param_1 + 0x18, &local_60);
-  func_001105E0(*(int *)(param_1 + 4), local_50, 0);
-  if (*(float *)(param_1 + 0x28) > (long double)D_001D27B0) {
+  func_00110060(*(int *)(param_1 + 4), m);
+  func_0012ED20(a, (void *)(param_1 + 0xc), D_001E461C);
+  *(float *)(param_1 + 0x10) -= D_001E461C * D_001D341C;
+  func_0012E590(&m[12], a);
+  p = *(int **)(param_1 + 4);
+  v[0] = p[0];
+  v[1] = p[1];
+  v[2] = p[2];
+  func_0012F7A0(v, m);
+  func_00068DA0(m, param_1 + 0x18, v);
+  func_001105E0(*(int *)(param_1 + 4), m, 0);
+  if (*(float *)(param_1 + 0x28) > 1.0f) {
     *(int *)(param_1 + 8) = 2;
     func_00088A50(*(int *)(param_1 + 4), 1.0f, 1);
     func_00110330(*(int *)(param_1 + 4), 0);
-    *(float *)(param_1 + 0x28) = (long double)D_001E461C + *(float *)(param_1 + 0x28);
-    return;
+  } else {
+    f = (1.0f - *(float *)(param_1 + 0x28)) * D_001D27F4;
+    if (f < 1.0f)
+      func_00088A50(*(int *)(param_1 + 4), f, 1);
   }
-  fVar2 = ((long double)D_001D27B0 - *(float *)(param_1 + 0x28)) * D_001D27F4;
-  if (fVar2 < (long double)D_001D27B0) {
-    func_00088A50(*(int *)(param_1 + 4), fVar2, 1);
-  }
-  *(float *)(param_1 + 0x28) = (long double)D_001E461C + *(float *)(param_1 + 0x28);
+  *(float *)(param_1 + 0x28) += D_001E461C;
 }
 
