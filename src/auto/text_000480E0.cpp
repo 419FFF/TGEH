@@ -155,17 +155,20 @@ void func_00048510(int *p, float *q, float *out, int n, float v)
 
 void func_00048640(int *param_1, float *param_2, float *param_3, int param_4, float param_5, int param_6)
 {
+  volatile int new_var;
   extern float D_001D27B8;
   void func_00048510(int *p, float *q, float *out, int n, float v);
   int n;
   float step;
-
-  n = (param_5 > D_001D27B8) ? param_6 : 1;
-  step = param_5 / (float)n;
-  for (param_6 = n; param_6 != 0; param_6--) {
-    func_00048510(param_1, param_2, param_3, param_4, step);
+  n = (param_5 > D_001D27B8) ? (param_6) : (1);
+  step = param_5 / ((float) n);
+  for (param_6 = n; param_6 != 0; param_6--)
+  {
+    n = param_4;
+    new_var = n;
+    func_00048510(param_1, param_2, param_3, new_var, step);
   }
-  param_5 = step;
+
 }
 
 void func_000486B0(void) {
@@ -248,33 +251,36 @@ void func_00048950(char *p, float *q, float v)
   float func_00047510(float, float);
   float func_00012070(int, int);
   int func_00130DD0(...);
-  int func_0012EA60(...);
+  float func_0012EA60(...);
   int func_0012EE00(...);
   float r;
-  float s;
-  longdouble b;
-  undefined4 l[6];
+  float &s = *(float *)&q;
+  float b;
+  float l[6];
   r = func_00047510(q[0], q[2]);
   s = func_00047510(*(float *)(p + 0x20), *(float *)(p + 0x28));
   b = func_00012070(*(int *)&s, *(int *)&r);
-  if ((longdouble)v < b) {
-    r = (float)((longdouble)s + v);
-  } else if (b < -(longdouble)v) {
-    r = (float)((longdouble)s - v);
+  if (b > v) {
+    s = (float)(s + v);
+  } else if (b < -v) {
+    s = (float)(s - v);
+  } else {
+    s = r;
   }
-  l[0] = 0;
-  l[1] = 0x3f800000;
-  l[2] = 0;
-  l[3] = 0;
-  l[4] = 0;
-  l[5] = 0x3f800000;
-  func_00130DD0(p + 0x20, &l[3], &l[0], *(int *)&r);
-  *(undefined4 *)(p + 0x24) = 0;
+  l[0] = 0.0f;
+  l[1] = 1.0f;
+  l[2] = 0.0f;
+  l[3] = 0.0f;
+  l[4] = 0.0f;
+  l[5] = 1.0f;
+  func_00130DD0(p + 0x20, &l[3], &l[0], *(int *)&s);
+  *(float *)(p + 0x24) = 0.0f;
   func_0012EA60(p + 0x20);
-  *(undefined4 *)(p + 0x10) = 0;
-  *(undefined4 *)(p + 0x14) = 0x3f800000;
-  *(undefined4 *)(p + 0x18) = 0;
-  func_0012EE00(p, p + 0x10, p + 0x20);
+  float * up = (float *)(p + 0x10);
+   up[0] = 0.0f;
+  up[1] = 1.0f;
+  up[2] = 0.0f;
+  func_0012EE00(p, (float *)up, p + 0x20);
   func_0012EA60(p);
 }
 
@@ -285,19 +291,25 @@ unsigned char func_00048AE0(char* a, float* b, float* c)
     extern float D_001D27B0, D_001D29E0, D_001D28E4, D_001D2868, D_001E461C;
     void func_00058B80(char*, float, float*);
     float func_00047510(float, float);
-    float f[8];
+    float f[9];
     unsigned char r = 0;
     if (a[0x78] == 1) {
-        float t = D_001D27B0;
+        float t;
         if (*(float*)(a + 0x7c) <= *(float*)(a + 0x40))
             t = *(float*)(a + 8) / *(float*)(a + 0x80);
-        if (t - D_001D29E0 <= *(float*)(a + 0x88))
-            *(float*)(a + 0x88) = t;
         else
-            *(float*)(a + 0x88) = *(float*)(a + 0x88) + D_001D29E0;
-        if (t < D_001D28E4)
-            *(float*)(a + 0x88) = *(float*)(a + 8) / *(float*)(a + 0x84) * D_001D2868;
-        t = *(float*)(a + 0x84) / *(float*)(a + 0x1c) * *(float*)(a + 0x88) * D_001E461C + *(float*)(a + 0x7c);
+            t = D_001D27B0;
+        if (t - D_001D29E0 > *(float*)(a + 0x88)) {
+            *(float*)(a + 0x88) += 0.1f;
+        } else {
+            *(float*)(a + 0x88) = t;
+            if (t < D_001D28E4)
+                *(float*)(a + 0x88) = *(float*)(a + 8) / *(float*)(a + 0x84) * D_001D2868;
+        }
+        t = *(float*)(a + 0x84) / *(float*)(a + 0x1c);
+        t *= *(float*)(a + 0x88);
+        t *= D_001E461C;
+        t += *(float*)(a + 0x7c);
         *(float*)(a + 0x7c) = t;
         if (t >= D_001D27B0) {
             t = t - D_001D27B0;
