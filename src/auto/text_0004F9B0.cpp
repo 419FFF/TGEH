@@ -197,8 +197,8 @@ void func_000500D0(int param_1, int param_2)
       int func_00012070(...);
       extern float D_001D35A0;
       extern float D_001D359C;
-      int func_0004FE30(...);
-      int func_0004FF10(...);
+             void func_0004FE30(int, int);
+       int func_0004FF10(...);
       int func_0012F120(...);
       int func_000475E0(...);
       int func_0004F0F0(...);
