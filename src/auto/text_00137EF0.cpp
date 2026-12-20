@@ -138,11 +138,11 @@ bool func_00138480(void)
   return D_00332AA8 == '\0';
 }
 
-void _func_00138490(unsigned char a){extern unsigned char _D_00332AA8;extern int _D_003326AC;extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);int _func_00088F10(...);__imp__RtlEnterCriticalSection(&_D_003326AC);if(!_D_00332AA8&&a)_func_00088F10(0x5c);__imp__RtlLeaveCriticalSection(&_D_003326AC);}
+void _func_00138490(unsigned char a){extern unsigned char _D_00332AA8;extern int _D_003326AC;extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);int _func_00088F10(...);__imp__RtlEnterCriticalSection(&_D_003326AC);_func_00088F10(0x5c, (!_D_00332AA8&&a)?1:0);__imp__RtlLeaveCriticalSection(&_D_003326AC);}
 
 void func_001384D0(int p){extern int D_003326AC;extern void __stdcall RtlEnterCriticalSection(void*);extern void __stdcall RtlLeaveCriticalSection(void*);void func_00137EF0(...);int func_00116FB0(...);extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);__imp__RtlEnterCriticalSection(&D_003326AC);func_00137EF0(p,0,0);__imp__RtlLeaveCriticalSection(&D_003326AC);func_00116FB0(p);}
 
-int func_00138510(int a,int b,int c){int __stdcall func_0010EF64(int);int __stdcall func_0010EF78(int,int,int);int __stdcall func_0010EFC6(int,int);int handle;int result=1;handle=func_0010EF64(0);if(handle==-1)return 0;if(func_0010EF78(handle,a,b))result=0;if(func_0010EFC6(handle,c))result=0;return result;}
+int func_00138510(int a,int b,int c){int __stdcall func_0010EF64(int);int __stdcall func_0010EF78(int,int,int);int __stdcall func_0010EFC6(int,int);register int result=1;int s=func_0010EF64(0);if(s==-1)return 0;if(func_0010EF78(s,a,b))result=0;if(func_0010EFC6(s,c))result=0;return result;}
 
 int func_00138560(char *s)
 {
@@ -345,5 +345,27 @@ unsigned int func_00138D90(int p, float *out) {
  return 0;
 }
 
-int func_00138DC0(unsigned int *out,int flag,unsigned int count){extern int D_001D89C0;int __stdcall func_0010A157(int*);int __stdcall func_00109D13(int*,unsigned long long*,int,int);unsigned long long value=0;func_0010A157(&D_001D89C0);func_00109D13(&D_001D89C0,&value,0,0);unsigned int first=(unsigned int)((value+0x3fff)>>14);if(!out)return 0;if(flag){out[0]=first;int a=func_0010A157(&D_001D89C0);unsigned int second=(unsigned int)(((unsigned long long)(count*2+0x4018+a)+0x3fff)>>14);out[1]=second;if(flag&&count){int b=func_0010A157(&D_001D89C0);unsigned int third=(unsigned int)(((unsigned long long)(count*2+0x4018+b)+0x3fff)>>14);if(third>first)return 10;}}return 0;}
+int func_00138DC0(int unused, unsigned int count, int flag, unsigned int *out)
+{
+  extern int D_001D89C0;
+  int __stdcall func_0010A157(int*);
+  int __stdcall func_00109D13(int*,unsigned long long*,int,int);
+  unsigned long long value;
+  unsigned int first;
+
+  func_0010A157(&D_001D89C0);
+  func_00109D13(&D_001D89C0,&value,0,0);
+  first = (unsigned int)((value + 0x3fff) >> 14);
+  if (out) {
+    out[0] = first;
+    if (!flag)
+      return 0;
+    out[1] = (unsigned int)(((unsigned long long)(count + func_0010A157(&D_001D89C0) * 2 + 0x4018) + 0x3fff) >> 14);
+  }
+  if (flag && count > 0) {
+    if ((unsigned int)(((unsigned long long)(count + func_0010A157(&D_001D89C0) * 2 + 0x4018) + 0x3fff) >> 14) > first)
+      return 10;
+  }
+  return 0;
+}
 
