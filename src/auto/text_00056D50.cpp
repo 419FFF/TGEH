@@ -217,14 +217,15 @@ void func_00057430(int param_1)
   int func_00116A90(...);
   int func_0004FA80(...);
   int func_00056D50(...);
-  int *s;
-
-  *(int **)(param_1 + 0x110) = s = (int *)func_00116A90(0x254, 1, 1);
-  s[0x18] = *(int *)(param_1 + 0x130);
-  func_0004FA80(param_1, s);
-  *s = 4;
-  func_00056D50(param_1, s);
-  s[0x26] = 0xb;
+  int **s = (int **)(param_1 + 0x110);
+  int *q = (int *)func_00116A90(0x254, 1, 1);
+  *s = q;
+  param_1 = (int)(s - 0x44);
+  q[0x18] = *(int *)(param_1 + 0x130);
+  func_0004FA80(param_1, q);
+  *q = 4;
+  func_00056D50(param_1, q);
+  q[0x26] = 0xb;
 }
 
 void func_00057480(int param_1)
