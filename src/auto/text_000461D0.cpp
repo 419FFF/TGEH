@@ -456,7 +456,8 @@ extern float D_001D27B0;
 void func_00046EB0(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, float *param_6);
 void func_00046EB0(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, float *param_6)
 {
-  // Initialize structure fields (assuming param_1 is the struct pointer 'this')
+  float v[2];
+
   *(undefined4 *)(param_1 + 0x5f4) = param_4;
   *(undefined4 *)(param_1 + 0x5cc) = 0;
   *(undefined4 *)(param_1 + 0x5d0) = 0xbf800000;
@@ -465,29 +466,20 @@ void func_00046EB0(int param_1, undefined4 param_2, undefined4 param_3, undefine
   *(undefined4 *)(param_1 + 0x5f8) = 0x3f000000;
   *(undefined4 *)(param_1 + 0x5fc) = 0;
   *(undefined4 *)(param_1 + 0x604) = 0;
-
-  // Calculate local variables (using explicit stack/register handling based on diff analysis)
-  float local_8 = *param_6 - *(float *)(param_1 + 0x5d4);
-  float local_4 = param_6[2] - *(float *)(param_1 + 0x5dc);
-  
-  // Call external function and check condition
-  longdouble lVar1 = func_0012E910(&local_8);
-
-  if (D_001D27B0 < lVar1) {
-    func_0012EA00(&local_8); 
+  v[0] = *param_6 - *(float *)(param_1 + 0x5d4);
+  v[1] = param_6[2] - *(float *)(param_1 + 0x5dc);
+  if ((float)func_0012E910(v) > D_001D27B0) {
+    ((float (*)(float *))func_0012EA00)(v);
     *(undefined1 *)(param_1 + 0x5e9) = 0;
-    *(float *)(param_1 + 0x5e0) = local_8;
-    *(float *)(param_1 + 0x5e4) = local_4;
+    *(float *)(param_1 + 0x5e0) = v[0];
+    *(float *)(param_1 + 0x5e4) = v[1];
     *(undefined1 *)(param_1 + 0x5e8) = 1;
     return;
   }
-
-  // Else block
   *(undefined4 *)(param_1 + 0x5e4) = 0;
   *(undefined4 *)(param_1 + 0x5e0) = 0;
   *(undefined1 *)(param_1 + 0x5e8) = 0;
   *(undefined1 *)(param_1 + 0x5e9) = 0;
-  return;
 }
 
 void func_00046F90(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, float param_5, undefined4 *param_6)
