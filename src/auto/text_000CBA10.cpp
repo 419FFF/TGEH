@@ -135,6 +135,7 @@ void func_000CC130(void)
 }
 #pragma optimize("", on)
 
+#pragma optimize("y", on)
 void _func_000CC190(void)
 {
     extern S11 D_001DAA5C;
@@ -145,34 +146,37 @@ void _func_000CC190(void)
     extern void func_0012ECA0(float *, float);
     extern void func_0012F610(float *, void *);
     extern void func_0012E590(void *, float *);
-    char mat[0x30];
-    char out[0x1c];
-    int i = 0;
-    do {
-        S11 name = D_001DAA5C;
+    __declspec(align(16)) struct Locals {
+        float v[3];
+        S11 name;
+        char nameSpace[0x29];
+        char mat[0x30];
+        char out[0x10];
+    } local;
+    for (int i = 0; i != 8; i++) {
+        local.name = D_001DAA5C;
         union { char c[2]; unsigned short w; } suf;
         suf.w = 0x31;
         suf.c[0] = (char)(i + 0x31);
-        strcat(name.c, suf.c);
-        int h = func_00110300(*(int *)(D_00318D10 + 0x2c), name.c, 0x18);
+        strcat(local.name.c, suf.c);
+        int h = func_00110300(*(int *)(D_00318D10 + 0x2c), local.name.c, 0x18);
         D_00318D20[i] = h;
-        func_00110060(h, mat);
+        func_00110060(h, local.mat);
         D_00318D40[i * 5] = h;
         if (i == 7) {
-            float v[3];
-            v[0] = -1.0f;
-            v[1] = 0.0f;
-            v[2] = 0.0f;
-            func_0012ECA0(v, *(float *)(h + 0x10) + *(float *)(h + 0x10));
-            func_0012F610(v, mat);
-            func_0012E590(out, v);
+            double distance = (double)*(float *)(h + 0x10) * 2.0;
+            local.v[0] = -1.0f;
+            local.v[1] = 0.0f;
+            local.v[2] = 0.0f;
+            func_0012ECA0(local.v, (float)distance);
+            func_0012F610(local.v, local.mat);
+            func_0012E590(local.out, local.v);
             D_00318DE0 = 0;
         }
-        i++;
-    } while (i != 8);
+    }
     D_00318D1C = 0;
 }
-
+#pragma optimize("", on)
 bool func_000CC2C0(void)
 {
   extern int D_00318D20[];
@@ -439,21 +443,22 @@ void func_000CC8A0(void)
 {
   extern int D_00307D08, D_00313AD0, D_00313B34;
   extern float D_0031AA0C, D_0031AA10;
-  float func_0012E940(float *);
-  int func_0012ECA0(float *, float);
-  int func_0012E590(float *, float *);
+  float func_0012E940(V3f *);
+  int func_0012ECA0(V3f *, float);
+  int func_0012E590(float *, V3f *);
+  V3f v;
   float len;
-  float v[3];
   int base = *(int *)(D_00307D08 + 0x10);
   float y = -*(float *)(base + D_00313AD0 * 0x18);
-  v[0] = *(float *)(base + D_00313B34 * 0x18);
-  v[1] = y;
-  v[2] = 0.0f;
-  len = func_0012E940(v);
+  float x = *(float *)(base + D_00313B34 * 0x18);
+  v.z = 0.0f;
+  v.x = x;
+  v.y = y;
+  len = func_0012E940(&v);
   if (len < 0.0001f)
     return;
-  func_0012ECA0(v, len * len * 10.0f);
-  func_0012E590(&D_0031AA0C, v);
+  func_0012ECA0(&v, len * len * 10.0f);
+  func_0012E590(&D_0031AA0C, &v);
   if (D_0031AA0C < 32.0f)
     D_0031AA0C = 32.0f;
   else if (D_0031AA0C > 608.0f)
