@@ -13,6 +13,21 @@ extern void __cdecl _func_0011CE30(int, int, int);
 extern void __cdecl _func_0011CE50(int, int, int, int, int);
 extern void __cdecl _func_0011CF30(int, int, int);
 
+struct V3_7BE40 { float x, y, z; };
+extern void __cdecl _func_00137A20(void);
+extern void __cdecl _func_00137A60(int);
+extern void __cdecl _func_00137A90(int, int);
+static inline void vtx_7BE40(struct V3_7BE40 v, int col, int u, int w)
+{
+  extern undefined4 D_00332738;
+  extern undefined4 D_0033273C;
+  extern undefined4 D_00332740;
+  _func_00137A20();
+  *(struct V3_7BE40 *)&D_00332738 = v;
+  _func_00137A60(col);
+  _func_00137A90(u, w);
+}
+
 void func_0007BDB0(void)
 {
   extern undefined4 D_002FA718;
