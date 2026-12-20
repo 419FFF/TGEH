@@ -65,6 +65,7 @@ void func_000ECF20(char *name)
   func_00068800(0);
 }
 
+#pragma optimize("p", on)
 void __fastcall func_000ED300(int self, int unused, float x, float y, float w, float h)
 {
   void func_00133F30(int *);
@@ -80,7 +81,7 @@ void __fastcall func_000ED300(int self, int unused, float x, float y, float w, f
   func_0011E4A0(x, y, x + w, y + h, a, b, c, 1.0f);
   func_000688D0();
 }
-
+#pragma optimize("", on)
 void func_000ED3F0(float x, float y, float w, float h, int *objs)
 {
   extern float D_001D27EC;
@@ -201,7 +202,7 @@ LAB_skip:
   _func_0006E8C0();
 }
 
-#pragma optimize("t", on)
+#pragma optimize("p", on)
 void __fastcall _func_000ED750(int a)
 {
     extern char D_001DCA6C[], D_001DCA60[], D_001DCA50[], D_001DCA3C[], D_001DCA24[], D_001DCA10[], D_001DCA00[], D_001DC9F0[];
@@ -241,14 +242,13 @@ void _func_000ED830(int a, int b, int c, int d, int e, int g)
   int func_00137870(int, int, int, float);
   int func_00105510(int, int, int, int, int, int);
   char buf[0x400];
-  int n;
   long double v;
-  if (D_0032464C < 1)
-    D_0032464C = D_00324648;
-  n = D_0032464C - 1;
-  memcpy(buf, D_00324650, n);
-  buf[D_0032464C - 1] = 0;
-  D_0032464C = n;
+  if (D_0032464C <= 0) {
+    int n = D_00324648 - 1;
+    memcpy(buf, D_00324650, n);
+    D_0032464C = n;
+    buf[n] = 0;
+  }
   v = func_001219C0(buf);
   v = func_00131210((float)(((long double)D_001D2800 - (v + (long double)D_00324654)) / (long double)D_0032465C));
   v = (long double)D_001D27B0 - v;
@@ -264,6 +264,7 @@ void __cdecl _func_000ED920(void)
     extern int _D_00324650, _D_00313A74, _D_0032B70C, _D_003250F8, _D_00324648, _D_0032464C;
     extern float _D_001D27B0, _D_00329234, _D_00324660, _D_00324654;
     if (_D_00324650) {
+        float d;
         _func_00120E20(0, 0, 0x459c4000, 0x43f00000);
         _D_0032B70C = 0;
         _func_00120E00(_D_00313A74);
@@ -272,7 +273,8 @@ void __cdecl _func_000ED920(void)
         _func_00120F60(0x3f4ccccd);
         _func_00120F70(0x3f4ccccd);
         _func_00120F80(0x3fe66666, 0x3fe66666);
-        _func_00120E50((_D_001D27B0 - _D_00329234) * (double)_D_00324660 + _D_00329234 * (double)_D_00324654, 395.0f);
+        d = (float)((double)_D_001D27B0 - _D_00329234);
+        _func_00120E50((float)((double)d * _D_00324660 + (double)_D_00329234 * _D_00324654), 395.0f);
         _D_003250F8 = 0;
         _func_001054B0(_D_00324648);
         _D_0032464C = _D_00324648;
@@ -284,6 +286,7 @@ void __cdecl _func_000ED920(void)
     }
 }
 
+#pragma optimize("p", on)
 void func_000EDA30(void)
 {
   extern int D_00324650, D_00324660, D_00324664;
@@ -296,14 +299,44 @@ void func_000EDA30(void)
     func_00120F60(0x3f4ccccd);
     func_00120F70(0x3f4ccccd);
     func_00120E20(0,0,0x459c4000,0x43f00000);
-    if (!(func_001219C0(D_00324650) + D_00324654 >= D_001D2800 - D_0032465C)) {
+    if (!(func_001219C0(D_00324650) + D_00324654 >= (float)(D_001D2800 - D_0032465C))) {
+      *(int *)&D_00324654 = *(int *)&D_00324658;
       D_00324664++;
-      D_00324654 = D_00324658;
     }
     func_00120E20(0,0,0x44200000,0x43f00000);
   }
 }
 
+#pragma optimize("p", off)
+void func_000EDAE0(float x1, float y1, float x2, float y2, float scale, const char *fmt, ...)
+{
+ extern float _D_001D27EC;
+ extern int _D_00313A74, _D_00313AB8;
+ int func_0013EE4D(...);
+ int func_00120E00(...);
+ int func_00120E50(float, float);
+ int func_00120EA0(...);
+ int func_00120ED0(...);
+ int func_00120F60(float);
+ int func_00120F70(float);
+ int func_00120F80(...);
+ int func_00121990(...);
+ char buf[128];
+ func_0013EE4D(buf, fmt, (char *)&fmt + sizeof(fmt));
+ if (!((double)scale <= (double)0.99f))
+   func_00120E00(_D_00313A74);
+ else
+   func_00120E00(_D_00313AB8);
+ func_00120E50(((double)x2 - (double)x1) * (double)_D_001D27EC + (double)x1,
+               ((double)y2 - (double)y1) * (double)_D_001D27EC + (double)y1);
+ func_00120EA0(1, 1, 0, 0);
+ func_00120ED0(4, 5);
+ func_00120F60(scale);
+ func_00120F70(scale);
+ func_00120F80(0x3f800000, 0x3f800000);
+ func_00121990(buf);
+}
+#pragma optimize("", on)
 void _func_000EDBC0(float param_1, float param_2, float param_3, float param_4, char param_5)
 {
   extern float D_00324640, D_001D27B0, D_001D27EC, D_003246E0, D_001D31C8;
@@ -345,63 +378,33 @@ extern undefined4 D_001D27B0;
 extern undefined4 D_001D27AC;
 longdouble func_00131250(float param_1, float param_2);
 void func_000EDBC0(float param_1, float param_2, float param_3, float param_4, int param_5);
-void _func_000EDD30(float param_1, float param_2, float param_3, float param_4)
+#pragma optimize("p", on)
+void _func_000EDD30(float x0, float y0, float x1, float y1)
 {
-  // fld st, dword ptr [esp+0x10]; fsub st, dword ptr [esp+0x8]; fmul st, dword ptr [_D_001D27EC]
-  float temp1 = param_3; // Assume param_3 is at esp+0x10 (or similar)
-  float temp2 = param_1; // Assume param_1 is at esp+0x8 (or similar)
-  float fVar5 = (temp1 - temp2) * D_001D27EC; 
-
-  // fld st, dword ptr [esp+0x14]; fsub st, dword ptr [esp+0xc]; fmul st, dword ptr [_D_001D27EC]
-  float temp3 = param_4; // Assume param_4 is at esp+0x14
-  float temp4 = param_2; // Assume param_2 is at esp+0xc (or similar)
-  float fVar1 = (temp3 - temp4) * D_001D27EC;
-
-  // fld st, dword ptr [esp]; fadd st, dword ptr [esp+0x8]; ffstp dword ptr [esp+0x14], st
-  float p1_new = fVar5 + param_1; 
-  
-  // fld st, dword ptr [esp+0x10]; fadd st, dword ptr [esp+0xc]; ffstp dword ptr [esp+0x8], st
-  float p2_new = fVar1 + param_2;
-
-  // fld st, dword ptr [_D_003246D4]; fld st, dword ptr [_D_003246D4]
-  float fVar2 = D_003246D4; 
-  if (D_001D27B0 < D_003246D4) { // Original: fcomp st, dword ptr [_D_001D27B0]; fnstsw ax; test ah, 0x41; jne short 0xe6c
-    fVar2 = D_001D27B0;
-  }
-
-  // lVar3 calculation:
-  longdouble lVar3 = (longdouble)func_00131250(fVar2 * D_001D27AC, fVar5);
-
-  // Replicating the arithmetic structure for lVar3:
-  lVar3 = ((longdouble)D_001D27B0 - (lVar3 + (longdouble)D_001D27B0) * (longdouble)D_001D27EC) 
-          + (longdouble)D_001D27B0;
-
-  // lVar4 calculation:
-  longdouble lVar4 = (longdouble)fVar1 * lVar3; 
-
-  // fVar5 update:
-  float fVar5_new = (float)(lVar3 * (longdouble)fVar5);
-
-  // temp_var and temp_var2 calculations:
-  float temp_var = param_1 - fVar5_new; 
-  float temp_var2 = (param_2 - lVar4) / 2.0f; 
-
-  // final_var calculation (unused in the call below, but keeping structure):
-  float final_var = (param_1 - temp_var) + (param_2 - lVar4); 
-
-  func_000EDBC0(temp_var, temp_var2, fVar5_new + param_1, 
-                 (float)((longdouble)param_2 - lVar4), 0);
+    double _func_00131250(float);
+    float dx = (x1 - x0) * (double)*(float *)&D_001D27EC;
+    float t;
+    double s;
+    x1 = (y1 - y0) * (double)*(float *)&D_001D27EC;
+    y1 = dx + x0;
+    x0 = x1 + y0;
+    t = *(float *)&D_003246D4;
+    if (*(float *)&D_003246D4 > 1.0f)
+        t = *(float *)&D_001D27B0;
+    s = *(float *)&D_001D27B0 - (_func_00131250(t * *(float *)&D_001D27AC) + *(float *)&D_001D27B0) * *(float *)&D_001D27EC + *(float *)&D_001D27B0;
+    y0 = s * dx;
+    _func_000EDBC0(y1 - y0, x0 - x1 * s, y0 + y1, x0 + x1 * s, 0);
 }
-
+#pragma optimize("", on)
 int __fastcall func_000EDE10(int a) {
-  switch (a) {
-  case 2: return 6;
-  case 4: return 1;
-  case 5: return 2;
-  case 6: return 3;
-  case 7: return 4;
-  case 8: return 5;
-  case 9: return 7;
+  switch (a - 2) {
+  case 0: return 6;
+  case 2: return 1;
+  case 3: return 2;
+  case 4: return 3;
+  case 5: return 4;
+  case 6: return 5;
+  case 7: return 7;
   default: return 0;
   }
 }
