@@ -57,7 +57,7 @@ extern void func_0012F120(void *);
 extern void func_000475E0(void *, void *, int, int, int);
 extern void func_0004F0F0(int, void *, int);
 extern void func_001105E0(int, void *, int);
-extern void func_0004ED30(int, int, int);
+extern void func_0004ED30(int, int, char);
 extern void func_0004F310(int, int);
 void _func_00051E50(int object, int q) {
     char saved;
