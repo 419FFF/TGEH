@@ -73,22 +73,23 @@ int _func_00129240(int a, int b)
 
 int func_001292B0(int *list, int arg)
 {
-    int func_0011C3E0(...);
-    int func_00116FB0(...);
-    float func_001290F0(...);
-    int func_00129240(...);
-    int func_00129180(...);
-    int func_0011C3B0(...);
-    int func_00116A90(...);
+    int func_0011C3E0(int *);
+    int func_00116FB0(int *);
+    float func_001290F0(int, int);
+    int func_00129240(int, int);
+    int func_00129180(int, int);
+    int func_0011C3B0(int, int, int);
+    int func_00116A90(int, int, int);
     int count = 0;
-    int *node = (int *)*list;
+    int node = *list;
     while (node != 0) {
-        int a = node[2];
+        int a = ((int *)node)[2];
         int *best;
         int *p;
+        int m;
         float bestd;
-        func_0011C3E0(node);
-        func_00116FB0(node);
+        func_0011C3E0((int *)node);
+        func_00116FB0((int *)node);
         best = 0;
         bestd = 3.4028235e38f;
         for (p = (int *)*list; p != 0; p = (int *)*p) {
@@ -102,17 +103,21 @@ int func_001292B0(int *list, int arg)
             int b = best[2];
             func_0011C3E0(best);
             func_00116FB0(best);
-            if (*(unsigned short *)(a + 0x68) == 0 || *(unsigned short *)(b + 0x68) == 0) {
-                a = func_00129240(a, b);
-            } else if ((unsigned int)*(unsigned short *)(b + 0x68) + (unsigned int)*(unsigned short *)(a + 0x68) <= 0x20) {
-                a = func_00129180(a, b);
+            if (*(unsigned short *)(a + 0x68) != 0 && *(unsigned short *)(b + 0x68) != 0) {
+                if ((int)(*(unsigned short *)(b + 0x68) + *(unsigned short *)(a + 0x68)) > 0x20)
+                    node = func_00129240(a, b);
+                else
+                    node = func_00129180(a, b);
             } else {
-                a = func_00129240(a, b);
+                node = func_00129240(a, b);
             }
+        } else {
+            node = a;
         }
-        func_0011C3B0(arg, func_00116A90(0xc, 1, 1), a);
+        m = func_00116A90(0xc, 1, 1);
+        func_0011C3B0(arg, m, node);
         count++;
-        node = (int *)*list;
+        node = *list;
     }
     return count;
 }
