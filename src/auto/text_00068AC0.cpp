@@ -3,11 +3,31 @@
 
 struct Ent_000693E0 { int *o; float r2; float p[3]; int pad; };
 
-void func_00068AC0(int p,float t,int *out,int *out2){ extern float D_001D27B8; int func_000688E0(int); void func_0011F270(); unsigned type=*(unsigned*)(p+4); if(type==0){if(out){out[0]=0;out[1]=0;out[2]=0;}if(out2){out2[0]=0;out2[1]=0x3f800000;out2[2]=0;}return;} if(type==1){if(out){int*q=*(int**)(p+8);out[0]=q[0];out[1]=q[1];out[2]=q[2];}if(out2){out2[0]=0;out2[1]=0x3f800000;out2[2]=0;}return;} int x=func_000688E0(p); if(t<D_001D27B8)t=0; if((float)*(int*)(x+0xc)<t)func_0011F270();else func_0011F270(); }
+void func_00068AC0(int p,float t,int *out,int *out2){ extern float D_001D27B8; int func_000688E0(int); void func_0011F270(int,float,int*,int*); unsigned type=*(unsigned*)(p+4); if(type==0){if(out){out[0]=0;out[1]=0;out[2]=0;} up: if(out2){out2[0]=0;out2[1]=0x3f800000;out2[2]=0;} return;} if(type==1){if(out){out[0]=(*(int**)(p+8))[0];out[1]=(*(int**)(p+8))[1];out[2]=(*(int**)(p+8))[2];} goto up;} int x=func_000688E0(p); if(t<D_001D27B8)t=0; if(t>(float)*(int*)(x+0xc))t=(float)*(int*)(x+0xc); func_0011F270(*(int*)x+4,t,out,out2); }
 
 float func_00068B80(int p) { extern float D_001D27B8; int func_000688E0(int); if ((unsigned)*(int*)(p+4)<2) return D_001D27B8; int x=func_000688E0(p); return *(float*)(x+8); }
 
-long double func_00068BA0(int p,float t){extern float D_001D27B8; int func_000688E0(int); int __ftol2(); if((unsigned)*(int*)(p+4)<2)return D_001D27B8; int x=func_000688E0(p); if((double)t<(double)D_001D27B8)t=0; int n=__ftol2(); long double s=D_001D27B8; int i=0; float *v=*(float**)(x+4); for(;i<n;i++)s+=v[i]; if(t<(float)*(int*)(x+12))s+=(t-n)*v[n]; return s;}
+float func_00068BA0(int p, float t)
+{
+  extern float D_001D27B8;
+  int func_000688E0(int);
+  int x;
+  int n;
+  int i;
+  float s;
+  if (*(unsigned int *)(p + 4) < 2)
+    return D_001D27B8;
+  x = func_000688E0(p);
+  if (t < D_001D27B8)
+    t = 0.0f;
+  n = (int)t;
+  s = D_001D27B8;
+  for (i = 0; i < n; i++)
+    s += (*(float **)(x + 4))[i];
+  if ((float)*(int *)(x + 0xc) > t)
+    s += (t - n) * (*(float **)(x + 4))[n];
+  return s;
+}
 
 float func_00068C50(int p, float t)
 {
@@ -55,6 +75,36 @@ void __fastcall func_00068D10(float *src, int unused, float *dst) {
 void func_00068D90(int a0) {
     extern int D_002F82F8;
     D_002F82F8 = a0;
+}
+
+void func_00068DA0(int *dst, int *src, int *p)
+{
+    void func_00130DD0(...);
+    void func_0012E6D0(...);
+    void func_0012E5F0(...);
+    void func_00130590(...);
+    int L[17];
+    int *a = L, *t = L + 3, *u = L + 6, *w = L + 9, *q = L + 13;
+    int i;
+    int *d;
+    a[0] = src[0]; a[1] = src[1]; a[2] = src[2];
+    d = dst;
+    for (i = 3; i != 0; i--) {
+        func_00130DD0(t, d, a, src[3]);
+        d[0] = t[0]; d[1] = t[1]; d[2] = t[2];
+        d += 4;
+    }
+    if (p) {
+        int *e;
+        q[0] = p[0]; q[1] = p[1]; q[2] = p[2];
+        e = dst + 12;
+        func_0012E6D0(t, e, q);
+        func_00130DD0(u, t, a, src[3]);
+        w[3] = 0x3f800000;
+        func_0012E5F0(w, u, q);
+        e[0] = w[0]; e[1] = w[1]; e[2] = w[2]; e[3] = w[3];
+    }
+    func_00130590(dst);
 }
 
 float func_00068EA0(float a, float b, int p)
