@@ -74,6 +74,41 @@ int func_000482B0(unsigned int *p, void *ctx) {
   return best;
 }
 
+void func_00048350(int *param_1, float *param_2, float *param_3, int param_4, float param_5)
+{
+  int func_0011F270(...);
+  float func_0012E940(...);
+  extern float D_001D27B0;
+  extern float D_001D27B8;
+  extern float D_001D2D4C;
+  int func_0012ED20(int, float*, float);
+  extern float D_001E461C;
+  extern float D_001D290C;
+  float len;
+  float lim;
+  float v[4];
+  float m[4];
+
+  func_0011F270(param_1, *(int *)param_2, v, m);
+  len = func_0012E940(m);
+  if (param_4 != 0) {
+    if (param_5 < D_001D27B8)
+      func_0012ED20(param_4, m, D_001D2D4C / len);
+    else
+      func_0012ED20(param_4, m, D_001D27B0 / len);
+  }
+  param_3[0] = v[0];
+  ((int *)param_3)[1] = ((int *)v)[1];
+  ((int *)param_3)[2] = ((int *)v)[2];
+  param_5 = D_001E461C / len * param_5 + *param_2;
+  *param_2 = param_5;
+  if ((char)param_1[2] != 0) {
+    lim = (float)(unsigned int)*param_1;
+    if (param_5 >= lim)
+      *param_2 = param_5 - lim;
+  }
+}
+
 void _func_00048350(...); void _func_00048430(unsigned int a,unsigned int b,unsigned int c,unsigned int d,float e,int n) { extern float D_001D27B8; volatile long double v=e; if (v <= D_001D27B8) n=1; for(; n; --n) _func_00048350(a,b,c,d,(float)(v/n)); }
 
 void func_000484A0(undefined4 a, undefined4 b, undefined4 c, undefined4 d, float e, int n) {
