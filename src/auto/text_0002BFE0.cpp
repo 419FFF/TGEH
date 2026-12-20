@@ -20,6 +20,55 @@ int __cdecl func_0002BFE0(int param_1)
   return func_00116FB0(*((int *) (param_1 + 0x110)));
 }
 
+void func_0002C020(int *param)
+{
+    extern int func_00116A90(int, int, int);
+    extern int *func_0009C7A0(int *, void *, int);
+    extern int func_0009C590(int);
+    extern int func_00110300(int, int, int);
+    extern int func_00116FB0(int);
+    extern void func_00110060(int, int);
+    extern void func_001100A0(int, int **);
+    extern int D_00308158;
+    extern char D_001D3A84, D_001D3A78, D_001D3A70, D_001D3A68, D_001D3A60, D_001D3A58, D_001D3A4C, D_001D3A40;
+    int *obj = param;
+    int *v;
+    char flag;
+    int *s = (int *)func_00116A90(0x80, 1, 1);
+    obj[0x44] = (int)s;
+    int *name = func_0009C7A0(obj, &D_001D3A84, 0);
+    if (func_0009C590(*name))
+        s[1] = obj[0xb];
+    else
+        s[1] = func_00110300(*(int *)(D_00308158 + 0x2c), *name, 0);
+    if (s[1] == 0) {
+        func_00116FB0(obj[0x44]);
+        return;
+    }
+    s[0x1b] = *func_0009C7A0(obj, &D_001D3A78, 0);
+    s[0x17] = *func_0009C7A0(obj, &D_001D3A70, 0);
+    s[0x19] = *func_0009C7A0(obj, &D_001D3A68, 0);
+    s[0x18] = *func_0009C7A0(obj, &D_001D3A60, 0);
+    s[0x1a] = *func_0009C7A0(obj, &D_001D3A58, 0);
+    v = func_0009C7A0(obj, &D_001D3A4C, 0);
+    if (v != 0 && *v == 0x3f800000)
+        flag = 1;
+    else
+        flag = 0;
+    *(char *)(s + 0x1e) = flag;
+    v = func_0009C7A0(obj, &D_001D3A40, 0);
+    if (v)
+        s[0x1d] = *v;
+    else
+        s[0x1d] = 0;
+    func_00110060(s[1], (int)(s + 4));
+    func_001100A0(obj[0xb], &param);
+    int *m = param;
+    s[0x14] = m[0];
+    s[0x15] = m[1];
+    s[0x16] = m[2];
+}
+
 void func_0002C170(int object)
 {
     extern float D_001D27B8, D_001E461C, D_001D27B0;
@@ -176,17 +225,17 @@ void func_0002C170(int object)
 }
 #pragma optimize("y", off)
 
+#pragma optimize("y", on)
 void func_0002C640(int param_1)
 {
   int func_00116A90(...);
   int func_0009C7A0(...);
   extern char D_001D3AD4, D_001D3ACC, D_001D3A70, D_001D3A68, D_001D3AC4, D_001D3A60, D_001D3A58, D_001D3ABC, D_001D3AB4, D_001D3A40;
-  extern float D_001D27B8;
   int func_00110060(...);
-  char uVar1;
   int iVar2;
   int *puVar3;
   float *pfVar4;
+  int flag;
 
   iVar2 = func_00116A90(0x80, 1, 1);
   *(int *)(param_1 + 0x110) = iVar2;
@@ -207,12 +256,8 @@ void func_0002C640(int param_1)
   puVar3 = (int *)func_0009C7A0(param_1, &D_001D3ABC, 1);
   *(int *)(iVar2 + 100) = *puVar3;
   pfVar4 = (float *)func_0009C7A0(param_1, &D_001D3AB4, 0);
-  if ((pfVar4 == 0) || ((long double)D_001D27B8 == *pfVar4)) {
-    uVar1 = 0;
-  } else {
-    uVar1 = 1;
-  }
-  *(char *)(iVar2 + 0x78) = uVar1;
+  flag = (pfVar4 != 0 && (double)*pfVar4 != 0.0);
+  *(char *)(iVar2 + 0x78) = flag;
   puVar3 = (int *)func_0009C7A0(param_1, &D_001D3A40, 0);
   if (puVar3 != 0) {
     *(int *)(iVar2 + 0x74) = *puVar3;
@@ -222,7 +267,7 @@ void func_0002C640(int param_1)
   *(int *)(iVar2 + 0x74) = 0;
   func_00110060(*(int *)(param_1 + 0x2c), iVar2 + 0x10);
 }
-
+#pragma optimize("", on)
 void func_0002C770(int param_1)
 {
   extern float D_001D27B8;
