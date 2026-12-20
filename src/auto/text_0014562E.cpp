@@ -228,16 +228,14 @@ int func_00145F63(int arg) {
     extern unsigned char D_0037C1E0[];
     int result = -1;
     int slot = 0;
-    _func_0013EEE4(&_D_001E26C0, 0x14);
     _func_00143691(0xd);
+    __try {
     D_0037BCB0 = 0;
     if (arg == -4) {
         D_0037BCB0 = 1;
         arg = D_0037BA0C;
     }
-    if (arg == D_0037C1A4) {
-        result = 0;
-    } else {
+    if (arg != D_0037C1A4) {
         slot = D_0037C098;
         if (slot == 0 || *(int *)slot != 0) {
             slot = _func_001439FB(0x220);
@@ -251,7 +249,7 @@ int func_00145F63(int arg) {
                 *(int *)(slot + 8) = D_0037C09C;
                 *(int *)(slot + 12) = D_0037C094;
                 for (i = 0; i < 5; i++) {
-                    *(unsigned short *)(slot + 0x10 + i * 2) = (unsigned short)D_0037C1C0[i];
+                    *(unsigned short *)(slot + 0x10 + i * 2) = ((unsigned short *)D_0037C1C0)[i];
                 }
                 for (i = 0; i < 0x101; i++) {
                     *(unsigned char *)(slot + 0x1c + i) = D_0037C0A0[i];
@@ -265,9 +263,13 @@ int func_00145F63(int arg) {
         if (result == -1 && slot != D_0037C098) {
             _func_001436BF(slot);
         }
+    } else {
+        result = 0;
     }
-    func_0014607B();
-    _func_0013EF1F(result);
+    } __finally {
+        void (__cdecl *unlock)(void) = func_0014607B;
+        unlock();
+    }
     return result;
 }
 
@@ -407,7 +409,7 @@ void func_001463C7(uint *param_1)
   return;
 }
 
-void _func_001463F5(volatile unsigned *p){unsigned mid=p[1],high=p[2];p[1]=(high<<31)|(mid>>1);unsigned low=(mid<<31)|(p[0]>>1);p[2]=high>>1;p[0]=low;}
+void _func_001463F5(unsigned *p){unsigned c2=p[2]<<31;unsigned c1=p[1]<<31;p[2]>>=1;p[1]=(p[1]>>1)|c2;p[0]=(p[0]>>1)|c1;}
 
 #pragma optimize("s", on)
 void func_00146422(char *manptr, unsigned int manlen, uint *ld12)
