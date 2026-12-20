@@ -6,7 +6,7 @@ struct S91DE0_E { char pad[0x20]; int a; int b; char pad2[0x58-0x28]; };
 struct S91DE0_O { char pad[0x15c]; int n; S91DE0_E *e; };
 struct S91DE0_R { S91DE0_O *o; char pad[0x64]; char f68; char pad2[0x90-0x69]; };
 int func_0013F2E9(...);
-static inline int find_91510(char *name)
+static __forceinline int find_91510(char *name)
 {
     extern char D_001E4068[];
     int i;
