@@ -146,18 +146,26 @@ void func_0004FFB0(int param_1, int param_2)
 void func_000500D0(int param_1, int param_2)
 {
   int iVar1;
-  
-  *(undefined4 *)(param_2 + 0x98) = 0x79;
-  *(undefined1 *)(param_2 + 300) = 0xff;
+  int new_var;
+  int iVar2;
+  int iVar3;
+  iVar2 = *((int *) (param_2 + 0x68));
+  *((undefined4 *) (param_2 + 0x98)) = 0x79;
+  *((undefined1 *) (param_2 + 300)) = 0xff;
+  new_var = 300;
+  iVar3 = *((int *) (iVar2 + 8));
   iVar1 = 0;
-  if (*(int *)(*(int *)(*(int *)(param_2 + 0x68) + 8) + 0xd4) != 0) {
-    do {
-      if (param_1 == *(int *)(*(int *)(*(int *)(*(int *)(param_2 + 0x68) + 8) + 0xd8) + iVar1 * 8))
+  if ((*((int *) (iVar3 + 0xd4))) != 0)
+  {
+    do
+    {
+      if (param_1 == (*((int *) ((*((int *) ((*((int *) (iVar2 + 8))) + 0xd8))) + (iVar1 * 8)))))
       {
-        *(char *)(param_2 + 300) = (char)iVar1;
+        *((char *) (param_2 + new_var)) = (char) iVar1;
       }
       iVar1 = iVar1 + 1;
-    } while (iVar1 != *(int *)(*(int *)(*(int *)(param_2 + 0x68) + 8) + 0xd4));
+    }
+    while (iVar1 != (*((int *) ((*((int *) ((*((int *) (param_2 + 0x68))) + 8))) + 0xd4))));
   }
   return;
 }
