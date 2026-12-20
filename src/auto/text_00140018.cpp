@@ -1,13 +1,13 @@
 /* 21 functions from 0x00140018 to 0x00140F69, found by Ghidra. */
 #include "common.h"
 
-int func_00140018(void) { return 0; }
+void func_00140018(void) { for (;;) {} }
 
 void __cdecl func_0014001E(void) { int __cdecl func_00140040(...); long double x=0.0L; func_00140040(x,x); }
 
 #pragma optimize("y", on)
 void __fastcall func_00140037(int context, int unused, int a, int b, int record) {
-    void __fastcall func_00142BE5(int, int *);
+    __declspec(noreturn) void __fastcall func_00142BE5(int, int *);
     func_00142BE5(context, &record);
 }
 #pragma optimize("", on)
@@ -42,11 +42,29 @@ void _func_0014022D(char *s)
     } while (*s++);
 }
 
-int _func_00140285(char *p) {
- extern unsigned char _D_002E8EE4; extern double _D_001DF1B0; char c; char *q,*r;
- for(;*p&&*p!=_D_002E8EE4;p++){}
- if(*p){do{++p;c=*p;q=p;if(c==0||c=='e')break;}while(c!='E');r=q;while(r[-1]=='0')--r;if(r[-1]==_D_002E8EE4)r-=2;do{c=*p++;*++r=c;}while(c);}
- return *((double *)p)<_D_001DF1B0;
+int _func_00140285(char *p)
+{
+    extern unsigned char _D_002E8EE4; extern double _D_001DF1B0;
+    char c;
+    char *q;
+    while ((c = *p) != 0) {
+        if (c == (char)_D_002E8EE4) break;
+        p++;
+    }
+    if (*p++ != 0) {
+        while ((c = *p) != 0 && c != 'e' && c != 'E')
+            p++;
+        q = p--;
+        while (*p == '0') p--;
+        if (*p == (char)_D_002E8EE4) p--;
+        do {
+            c = *q;
+            p++;
+            q++;
+            *p = c;
+        } while (c);
+    }
+    return *((double *)p) < _D_001DF1B0;
 }
 
 extern void func_00144D4A(void *, unsigned int);
@@ -68,7 +86,18 @@ void __fastcall _func_00140328(char* p,int n) { int _func_0013EB10(...); if(n){c
 
 char* _func_0014034B(char* out,int precision,int exp,char mode) { int _func_00140328(...); extern char D_002E8EE4; extern char D_001E1B24[]; char* p=out; if(mode){_func_00140328(out,precision);} if(*p==45){*p++='-';} if(precision>0){p[0]=p[1];p[1]=D_002E8EE4;} int n=exp; if(n){*p++='E';} if(n<0){*p++='-';n=-n;} if(n>=100){int q=n/100;*p+=(char)q;n%=100;} if(n>=10){int q=n/10;*p+++=(char)q;n%=10;} *p+=(char)n; return out; }
 
-int _func_001403F4(int* spec,int width,int prec,int mode) { int func_00144EDD(...); int func_00144DA4(...); int func_0014034B(...); unsigned char b[24]; int d[4]; func_00144EDD(spec[0],spec[1],d,b); int sign=d[0]==45; int greater=prec>0; int n=width+sign+greater; func_00144DA4(n,prec+1,d); func_0014034B(width,prec,mode,0); return width; }
+int _func_001403F4(int *p, int width, int prec, int mode)
+{
+    extern int func_00144EDD(int, int, int *, char *);
+    extern int func_00144DA4(int, int, int *);
+    extern int func_0014034B(int, int, int, int);
+    char temp[24];
+    int f[4];
+    func_00144EDD(p[0], p[1], f, temp);
+    func_00144DA4((prec > 0) + (f[0] == 0x2d) + width, prec + 1, f);
+    func_0014034B(width, prec, mode, 0);
+    return width;
+}
 
 char* __fastcall _func_00140452(int* spec,char* out,int digits,char mode) { extern char D_002E8EE4; int _func_00140328(...); int n=spec[1]; if(mode && n-1==digits){int off=(spec[0]==45)+n-1;out[off]='0';out[off+1]=0;} if(*spec==45)*out='-'; if(n<1){_func_00140328(out,0);*out='0';} if(digits>0){out[n]=D_002E8EE4;} return out; }
 
@@ -204,4 +233,4 @@ void __fastcall func_001407AB(const char *buf, int *written, int n, void *f)
 }
 
 int func_001407E2(void* a,const char* b,void* c){ volatile char buffer[0x250]; int i=0; while(b[i] && i<601){buffer[i]=b[i];i++;} return i;}
-
+struct STRFLT_0014054B { int sign; int decpt; int flag; char *mantissa; };
