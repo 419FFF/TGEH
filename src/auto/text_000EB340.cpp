@@ -122,25 +122,16 @@ void func_000EB340(void)
 char __cdecl _func_000EB560(char *a, char *b) {
   char buf[128];
   char buf2[128];
-  if (_D_0032458C) {
-    strcpy(buf, a);
-    char *p = (char *)_func_0013E600(buf, _D_001D73E4);
-    if (p) *p = 0;
-    strcpy(buf2, buf);
-    char *e = buf - 1;
-    while (*++e);
-    *(short *)e = *(short *)_D_001D73E4;
-    strcat(buf, b);
-    char *f = buf2 - 1;
-    while (*++f);
-    short w = *(short *)_D_001DC788;
-    char c = _D_001DC788[2];
-    *(short *)f = w;
-    f[2] = c;
-    strcat(buf2, b);
-    if (_func_00131A10(buf2) || _func_00131A10(buf)) return 1;
-  }
-  return 0;
+  if (!_D_0032458C) return 0;
+  strcpy(buf, a);
+  char *p = (char *)_func_0013E600(buf, ".");
+  if (p) *p = 0;
+  strcpy(buf2, buf);
+  strcat(buf, ".");
+  strcat(buf, b);
+  strcat(buf2, ".b");
+  strcat(buf2, b);
+  return _func_00131A10(buf2) || _func_00131A10(buf);
 }
 
 extern "C" unsigned int strlen(const char *);
