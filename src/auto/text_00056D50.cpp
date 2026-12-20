@@ -92,7 +92,7 @@ void func_00056FA0(char *p)
   func_00056D50(p,o);
 }
 
-void func_00056FF0(int p){ int func_0004FA80(...); int func_00056D50(...); unsigned int *q=NewState_56D50(p); q[0x18]=*(unsigned int*)(p+0x130); func_0004FA80(p,q); *q=4; func_00056D50(p,q); }
+void func_00056FF0(int p){ int func_00116A90(...); int func_0004FA80(...); int func_00056D50(...); int **s=(int**)(p+0x110); int *q=(int*)func_00116A90(0x254,1,1); *s=q; p=(int)(s-0x44); q[0x18]=*(int*)(p+0x130); func_0004FA80(p,q); *q=4; func_00056D50(p,q); }
 
 void func_00057030(int param_1)
 {
