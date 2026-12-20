@@ -118,41 +118,32 @@ void func_000D7870(signed char *p){if(p){int i=(((p[1]+p[0]*6)*0x10+p[2])*0xc+p[
 
 void func_000D78C0(void)
 {
-    extern int D_0031E508;
-    extern float D_001D313C, D_001D27EC, D_00307DB4;
-    int __ftol2(...);
-    int func_000688D0(...);
-    int func_000D7540(...);
-    char c1, c2;
-    unsigned int r;
-    int base, n;
-    char *p;
-    float dt;
-    float v[2];
-    int ix, iy;
-
-    base = D_0031E508;
-    dt = (D_00307DB4 - *(float *)(base + 0xda8c)) * D_001D313C;
-    r = __ftol2();
-    v[0] = *(float *)(base + 0xefe4) * D_001D313C;
-    c1 = *(char *)(base + 0xd805);
-    c2 = *(char *)(base + 0xd804);
-    v[1] = *(float *)(base + 0xefe8) * D_001D313C;
-    func_000688D0();
-    p = (char *)(base + 0xe955);
-    n = 0x32;
-    do {
-        if (*(int *)(p + 7) != 0 && p[-1] == c2 && *p == c1) {
-            float w[2];
-            ix = p[1];
-            iy = p[2];
-            w[0] = ((float)ix + D_001D27EC) * *(float *)(base + 0xefe4) * D_001D313C;
-            w[1] = ((float)iy + D_001D27EC) * *(float *)(base + 0xefe8) * D_001D313C;
-            func_000D7540(base + 0xe8b4 + (r & 7) * 0x14, w, v, 4, 5, 0);
-        }
-        p += 0x1c;
-        n--;
-    } while (n != 0);
+  extern int D_0031E508;
+  extern float D_00307DB4;
+  int func_000688D0(...);
+  void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int param_5, char param_6);
+  int base = D_0031E508;
+  int frame = (int)((D_00307DB4 - *(float *)(base + 0xda8c)) * 40.0f) & 7;
+  float size[2];
+  float pos[2];
+  int x, y;
+  size[0] = *(float *)(base + 0xefe4) * 40.0f;
+  char c2 = *(char *)(base + 0xd804);
+  char c1 = *(char *)(base + 0xd805);
+  size[1] = *(float *)(base + 0xefe8) * 40.0f;
+  func_000688D0();
+  char *e = (char *)(base + 0xe955);
+  int i = 0x32;
+  do {
+    if (*(int *)(e + 7) != 0 && e[-1] == c2 && e[0] == c1) {
+      x = e[1];
+      y = e[2];
+      pos[0] = ((float)x + 0.5f) * *(float *)(base + 0xefe4) * 40.0f;
+      pos[1] = ((float)y + 0.5f) * *(float *)(base + 0xefe8) * 40.0f;
+      func_000D7540(base + 0xe8b4 + frame * 0x14, pos, size, 4, 5, 0);
+    }
+    e += 0x1c;
+  } while (--i);
 }
 
 char func_000D79D0(signed char *a, signed char *b, int value)
