@@ -16,10 +16,6 @@ static __inline void Tick_B81B0(float *p, float d)
   if ((*p = *p - d) < D_001D27B8)
     *p = 0.0f;
 }
-static __inline bool FloatEq_B81B0(float a, float b)
-{
-  return a == b;
-}
 extern int func_0009C590(char *);
 extern void func_00110330(int, int);
 extern void func_00103990(int, int);
