@@ -34,7 +34,7 @@ void func_00066200(void)
   do { *(int *)(p - 4) = 0x3f800000; *(char *)p = 0; p += 12; } while (p < (int)&D_002F7774);
 }
 
-float _func_00066480(unsigned int *tbl, int ctx, int scale)
+float _func_00066480(unsigned int *tbl, int ctx, unsigned int scale)
 {
     extern float _func_0012E870(int, int);
     extern void _func_0011F270(unsigned int*, float, float*, int);
@@ -51,8 +51,9 @@ float _func_00066480(unsigned int *tbl, int ctx, int scale)
     }
     hi = ((int)bestIdx + 2) * scale;
     lo = ((int)bestIdx - 2) * scale;
+    
     for (; lo < hi; lo++) {
-        float t = (float)lo / (float)scale;
+        float t = (float)lo / (float)(unsigned int)scale;
         float d;
         _func_0011F270(tbl, t, tmp, 0);
         d = _func_0012E870((int)tmp, ctx);
