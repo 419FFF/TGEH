@@ -250,6 +250,34 @@ char func_000CB150(int a, int b)
   return 0;
 }
 
+void func_000CB1F0(int a)
+{
+  int func_001031C0(int, void *);
+  void func_00103990(int, int);
+  void func_00022780(Mat64 *, float *, float *, int);
+  extern int D_00318D14;
+  extern char D_001DAA1C[];
+  extern char D_0031AC40;
+  extern float D_0031AC70, D_0031AC74, D_00317658, D_00317640;
+  extern float D_001E4AC0[], D_001E4ADC[];
+  __declspec(align(16)) Mat64 m;
+  float pos[3];
+  float up[3];
+  if (func_000CAE20(a, 1)) {
+    m = D_0031AA80[a];
+    pos[0] = D_00317658 - (D_001E4AC0[a] * 6.0f + D_0031AC70);
+    pos[1] = D_00317640 - (D_001E4ADC[a] * 6.0f + D_0031AC74);
+    pos[2] = *(float *)&D_0031AC40;
+    up[0] = 0.0f;
+    up[1] = 0.0f;
+    up[2] = 1.0f;
+    func_00022780(&m, pos, up, 0x3fc90fdb);
+    D_0031AA80[a] = m;
+    func_000CAE20(a, 0);
+    func_00103990(func_001031C0(D_00318D14, D_001DAA1C), 0);
+  }
+}
+
 void func_000CB2F0(void)
 {
   extern int D_0031A950;
