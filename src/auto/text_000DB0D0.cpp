@@ -325,6 +325,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
     }
 }
 
+#pragma optimize("", on)
 extern float D_001D7B70, D_001D27D4, D_001D27B0;
 extern char D_001DB5B8[];
 int func_0012E590(...);
