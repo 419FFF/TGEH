@@ -1,24 +1,46 @@
 /* 2 functions from 0x00076760 to 0x00077190, found by Ghidra. */
 #include "common.h"
 
-extern int D_002FA590;
-int func_0011BDD0(...);
-int func_00133F30(...);
-extern int D_002FA590, D_002FA55C, D_002FA5B0, D_002FA58C, D_002FA584;
-extern float D_00329234, D_001D27B0, D_002FA3EC, D_002FA3F0, D_001D27FC;
-int func_0011E4A0(...);
-int func_000688D0(...);
-int func_00063F30(...);
-int func_0012F120(...);
-int func_00116130(...);
-int func_000A2350(...);
-extern int D_002FA590, D_002FA55C, D_002FA5B0, D_002FA58C, D_002FA584, D_002FA500, D_002FA530, D_002FA568, D_002FA580, D_002FA3CC;
-extern float D_00329234, D_001D27B0, D_002FA3EC, D_002FA3F0, D_001D27FC, D_001D6164, D_001D6160;
-extern int D_002FA590, D_002FA55C, D_002FA5B0, D_002FA58C, D_002FA584, D_002FA500, D_002FA530, D_002FA568, D_002FA580, D_002FA3CC, D_002FA57C, D_002FA3C8, D_002FA3E8, D_002FA378, D_002FA520, D_002FA518, D_002FA538, D_002FA3D8, D_002FA380, D_002FA544, D_002FA574;
+struct MenuEntry { char *name; int unk4; void (*fn)(int); };
+struct MenuItem { float a; float b; float t; int unkC; int pad[5]; };
+extern int D_002FA590, D_002FA55C, D_002FA5B0, D_002FA58C, D_002FA584, D_002FA500, D_002FA530, D_002FA568, D_002FA580, D_002FA3CC, D_002FA3C8;
+extern int D_002FA54C, D_002FA504, D_002FA5A8, D_002FA528, D_002FA534, D_002FA564, D_002FA578, D_002FA3D0, D_002FA5A0, D_002FA56C, D_002FA37C, D_002FA4FC;
+extern int D_002FA544, D_002FA574, D_00313B6C;
+extern char D_002FA57C, D_002FA5B5;
 extern float D_00329234, D_001D27B0, D_002FA3EC, D_002FA3F0, D_001D27FC, D_001D6164, D_001D6160, D_001D3F8C;
-int func_001105E0(...);
-int func_00120B60(...);
-int func_001383B0(...);
+extern float D_002FA3E8, D_002FA378, D_002FA520, D_002FA518, D_002FA538, D_001D6144, D_002FA594, D_001D6138, D_001D27B8, D_002FA5A4;
+extern float D_001D27EC, D_001D3E00, D_001D2C00;
+extern MenuItem D_002FA3D8[8];
+extern MenuEntry *D_002FA380[];
+extern char D_001D6154[], D_001D6148[], D_001D613C[], D_001D6128[], D_001D6118[];
+int func_0011BDD0(int, int);
+void func_00133F30(int *);
+void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
+void func_000688D0(void);
+void func_00063F30(int, float, float);
+void func_0012F120(float *);
+void func_00116130(int, float);
+void func_000A2350(int, float);
+void func_001105E0(int, void *, int);
+void func_00120B60(int, int);
+void func_001383B0(void);
+void func_000737F0(char *, float, int, int);
+void func_00110330(int, int);
+void func_00120E00(int);
+void func_00120EA0(int, int, int, int);
+void func_00120ED0(int, int);
+void func_00120F60(float);
+void func_00120F70(float);
+void func_00120F80(float, float);
+void func_00120E70(float, float, float, float);
+void func_00120E50(float, float);
+int func_000AFD10(char *);
+float func_001219C0(int, float);
+void func_00121990(int);
+void func_00075620(int);
+void func_0006F4D0(int);
+void func_000727F0(void);
+void func_0006F410(void);
 #pragma optimize("y", off)
 void func_00076760(void) {
     int local[22] = {0};
