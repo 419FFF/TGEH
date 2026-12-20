@@ -2,6 +2,14 @@
 #include "common.h"
 #include "ghidra.h"
 
+/* A float constant from its IEEE-754 bits, folded at compile time. */
+#define FBITS(b) ((float)((((b) >> 31) ? -1.0 : 1.0) * (double)(((b) & 0x7fffffu) | 0x800000u) / (double)((__int64)1 << (150 - (((b) >> 23) & 0xff)))))
+#define SETF(sym, bits) (*(float *)&_D_##sym = FBITS(0x##bits##u))
+/* One vertex: position (x, y, z) and its texture coordinate. */
+#define VERT(px, py, pz, pu, x, y, z, u) SETF(px, x); SETF(py, y); SETF(pz, z); SETF(pu, u)
+/* One triangle's three vertex indices. */
+#define TRI(pa, pb, pc, a, b, c) _D_##pa = a; _D_##pb = b; _D_##pc = c
+
 extern unsigned int _D_00317660;
 extern unsigned int _D_00317664;
 extern unsigned int _D_00317668;
