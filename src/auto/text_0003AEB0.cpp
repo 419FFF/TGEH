@@ -2,6 +2,11 @@
 #include "common.h"
 #include "ghidra.h"
 
+struct Mtx44 { float m[16]; };
+struct HitInfo { int unk0; int unk4; Mtx44 mtx; int unk48; float unk4C; };
+struct PathBuf { char data[0x96C]; int count; };
+extern Mtx44 D_002EDDA8;
+
 void func_0003AEB0(undefined4 param_1, undefined4 *param_2) { volatile unsigned char local[0xc34]; local[0]=1; int state=param_2[0x310/4]; if(state==0) param_2[0x310/4]=1; if(state==1) param_2[0x310/4]=2; if(state==11) param_2[0x310/4]=12; }
 
 void _func_0003B8D0(int a, undefined4 *p) { int _func_0009C7A0(...); int _func_000A22B0(...); int _func_00011CB0(...); int _func_0007BAC0(...); int _func_0009C590(...); int _func_0009D280(...); char _func_00104600(...); int _func_00101270(...); extern undefined D_001D45F0,D_001D45E0,D_001E3A60; int *q=(int*)_func_0009C7A0(a,&D_001D45F0,0); _func_000A22B0(a+100,2,q[0],q[1],q[2],0x3e4ccccd); p[0x36c/4]=0;p[0x310/4]=0;_func_00011CB0((char*)p+0x320,(char*)p+0x410);int x=p[0x450/4];p[0x360/4]=x;p[0x364/4]=p[0x454/4];p[0x368/4]=p[0x458/4];_func_0007BAC0(*(int*)(x+0x2c),x);_func_0009D280(_func_0009C590(&D_001D45E0));if(!_func_00104600())_func_00101270(0,&D_001E3A60,0);}
