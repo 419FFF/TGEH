@@ -85,7 +85,7 @@ void func_000E7E40(Obj_E7E40 *o)
     }
     break;
   case 4:
-    if ((o->height = D_001E461C * D_001D2B64 + o->height) > D_001D27B8)
+    if ((o->height = D_001D2B64 * D_001E461C + o->height) > D_001D27B8)
       o->height = 0.0f;
     break;
   case 6:
