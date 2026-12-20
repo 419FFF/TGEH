@@ -15,8 +15,7 @@ char func_000FD6D0(int unused, int *args)
   extern int D_00307DC4;
   extern int *D_00307DC0;
   int key = args[1];
-  int n = func_00131460(*(int *)args[3]);
-  float value = (float)(long double)n;
+  float value = (float)func_00131460(*(int *)args[3]);
   int i;
   for (i = 0; i != D_00307DC4; i++) {
     if (key == D_00307DC0[i * 2]) {
