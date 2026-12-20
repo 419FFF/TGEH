@@ -138,6 +138,9 @@ extern const float _D_001DCE54; /* -1.256636f */
 extern const float _D_001DCE90; /* 165.0f */
 extern const float _D_001DCE94; /* -1.8849541f */
 
+/* Stores a float constant as an immediate (this file's build would go through xmm0). */
+#define SET_FLOAT_BITS(var, bits) (*(u32 *)&(var) = (bits))
+
 bool _func_00104600(void);
 void _func_00101270(char *, char *, char *);
 void _func_0009D280(S_000F4C90_Obj *);
@@ -217,7 +220,7 @@ void _func_000F4C90(void)
     int sel;
     int x;
     int id;
-    float t;
+    double t;
     float angle;
 
     objs[0] = _D_00324884;
@@ -293,18 +296,18 @@ void _func_000F4C90(void)
         _func_00130F00(_D_00324860, &m1);
         _func_00110060(_D_00324840->unk_0x2C, &m1);
         _func_0012F5B0(&_D_003248B8, &_D_00324840->unk_0x40, &m1);
-        _D_003248B8.x = m1.m[8] * 200.0f + _D_003248B8.x + m1.pos.x;
-        _D_003248B8.y = m1.m[9] * 200.0f + _D_003248B8.y + m1.pos.y;
-        _D_003248B8.z = m1.m[10] * 200.0f + _D_003248B8.z + m1.pos.z;
+        _D_003248B8.x = (float)((double)m1.m[8] * _D_001D35FC + _D_003248B8.x + m1.pos.x);
+        _D_003248B8.y = (float)((double)m1.m[9] * _D_001D35FC + _D_003248B8.y + m1.pos.y);
+        _D_003248B8.z = (float)((double)m1.m[10] * _D_001D35FC + _D_003248B8.z + m1.pos.z);
         _func_0012F120(&m2);
         _func_0012FE20(&m2, 0.0f, 3.14159f, 0.0f);
         _func_0012F2E0(&m2, &m1);
         _func_00130F00(_D_0032488C, &m2);
-        if (_D_0032488C[3] * _D_00324860[3] + _D_0032488C[2] * _D_00324860[2] + _D_0032488C[1] * _D_00324860[1] + _D_0032488C[0] * _D_00324860[0] < 0.0f) {
-            _D_00324860[0] = -_D_00324860[0];
-            _D_00324860[1] = -_D_00324860[1];
-            _D_00324860[2] = -_D_00324860[2];
-            _D_00324860[3] = -_D_00324860[3];
+        if ((double)_D_0032488C[3] * _D_00324860[3] + (double)_D_0032488C[2] * _D_00324860[2] + (double)_D_0032488C[1] * _D_00324860[1] + (double)_D_0032488C[0] * _D_00324860[0] < _D_001D27B8) {
+            _D_00324860[0] = (float)-(double)_D_00324860[0];
+            _D_00324860[1] = (float)-(double)_D_00324860[1];
+            _D_00324860[2] = (float)-(double)_D_00324860[2];
+            _D_00324860[3] = (float)-(double)_D_00324860[3];
         }
         _func_0009D3E0(_D_00307DF8);
         _func_000B5860();
@@ -315,20 +318,19 @@ void _func_000F4C90(void)
         break;
 
     case 6:
-        _D_003248A4 += 0.05f;
-        if (_D_003248A4 > 1.0f) {
+        if ((double)(_D_003248A4 = (float)((double)_D_003248A4 + _D_001D2BF4)) > _D_001D27B0) {
             _D_003248A4 = 1.0f;
         }
-        _D_00324858 = (_func_00131230(_D_003248A4 * 3.14159f - 1.5707951f) + 1.0f) * 0.5f;
-        pos.x = (_D_003248B8.x - _D_003248A8.x) * _D_00324858 + _D_003248A8.x;
-        pos.y = (_D_003248B8.y - _D_003248A8.y) * _D_00324858 + _D_003248A8.y;
-        pos.z = (_D_003248B8.z - _D_003248A8.z) * _D_00324858 + _D_003248A8.z;
+        _D_00324858 = (float)(((double)_func_00131230((float)((double)_D_003248A4 * _D_001D27F0 - _D_001D55BC)) + _D_001D27B0) * _D_001D27EC);
+        pos.x = (float)(((double)_D_003248B8.x - _D_003248A8.x) * _D_00324858 + _D_003248A8.x);
+        pos.y = (float)(((double)_D_003248B8.y - _D_003248A8.y) * _D_00324858 + _D_003248A8.y);
+        pos.z = (float)(((double)_D_003248B8.z - _D_003248A8.z) * _D_00324858 + _D_003248A8.z);
         _func_001307B0(q, _D_00324860, _D_0032488C, _D_00324858);
         _func_0012F120(&m1);
         _func_001308D0(q, &m1);
         m1.pos = pos;
         _func_001105E0((S_000F4C90_Frame *)_D_00313B60, &m1, 1);
-        if (_D_003248A4 == 1.0f) {
+        if ((double)_D_003248A4 == _D_001D27B0) {
             _D_00324848 = 1;
             _func_00103990(_func_001031C0(_D_00324840, _D_001DCE98), 0);
         }
@@ -336,30 +338,29 @@ void _func_000F4C90(void)
         break;
 
     case 1:
-        _D_003248A4 += 0.02f;
-        if (_D_003248A4 > 1.0f) {
+        if ((double)(_D_003248A4 = (float)((double)_D_003248A4 + _D_001D2BB4)) > _D_001D27B0) {
             _D_003248A4 = 1.0f;
         }
         _func_00110140(_D_003248A0, &v0);
         _func_0012F120(&m1);
-        m1.pos.x = -v0.x;
-        m1.pos.y = -v0.y;
-        m1.pos.z = -v0.z;
+        m1.pos.x = (float)-(double)v0.x;
+        m1.pos.y = (float)-(double)v0.y;
+        m1.pos.z = (float)-(double)v0.z;
         _func_0012F120(&m2);
-        _func_0012FE20(&m2, 0.0f, _D_003248A4 * -1.8849541f, 0.0f);
+        _func_0012FE20(&m2, 0.0f, (float)((double)_D_003248A4 * _D_001DCE94), 0.0f);
         _func_0012F2E0(&m1, &m2);
-        m1.pos.x = v0.x + m1.pos.x;
-        m1.pos.y = v0.y + m1.pos.y;
-        m1.pos.z = v0.z + m1.pos.z;
+        m1.pos.x = (float)((double)v0.x + m1.pos.x);
+        m1.pos.y = (float)((double)v0.y + m1.pos.y);
+        m1.pos.z = (float)((double)v0.z + m1.pos.z);
         _func_0010FF70(_D_003248A0, &m1);
         _func_001307B0(q, _D_00324860, _D_0032488C, 1.0f);
         _func_0012F120(&m1);
         _func_001308D0(q, &m1);
-        m1.pos.x = _D_003248A4 * m1.m[8] * 165.0f + _D_003248B8.x;
-        m1.pos.y = _D_003248A4 * m1.m[9] * 165.0f + _D_003248B8.y;
-        m1.pos.z = _D_003248A4 * m1.m[10] * 165.0f + _D_003248B8.z;
+        m1.pos.x = (float)((double)_D_003248A4 * m1.m[8] * _D_001DCE90 + _D_003248B8.x);
+        m1.pos.y = (float)((double)_D_003248A4 * m1.m[9] * _D_001DCE90 + _D_003248B8.y);
+        m1.pos.z = (float)((double)_D_003248A4 * m1.m[10] * _D_001DCE90 + _D_003248B8.z);
         _func_001105E0((S_000F4C90_Frame *)_D_00313B60, &m1, 1);
-        if (_func_000F8580(_D_00324884->unk_0x2C) && _func_000F8580(_D_0032485C->unk_0x2C) && _func_000F8580(_D_00324888->unk_0x2C) && _D_003248A4 >= 1.0f) {
+        if (_func_000F8580(_D_00324884->unk_0x2C) && _func_000F8580(_D_0032485C->unk_0x2C) && _func_000F8580(_D_00324888->unk_0x2C) && (double)_D_003248A4 >= _D_001D27B0) {
             _D_00324848 = 2;
             _D_003248A4 = 0.0f;
             _D_00324858 = 0.0f;
@@ -369,10 +370,9 @@ void _func_000F4C90(void)
         break;
 
     case 2:
-        t = 1.0f - _D_00324858;
-        _D_0032484C = t * t * 50.0f;
-        _D_00324858 += 0.02f;
-        if (_D_00324858 >= 1.0f) {
+        t = (double)_D_001D27B0 - _D_00324858;
+        _D_0032484C = (float)(t * t * _D_001D35F8);
+        if ((double)(_D_00324858 = (float)((double)_D_00324858 + _D_001D2BB4)) >= _D_001D27B0) {
             _D_0032484C = 0.0f;
             _D_00324858 = 1.0f;
             _D_00324848 = 3;
@@ -381,7 +381,7 @@ void _func_000F4C90(void)
         break;
 
     case 3:
-        _D_0032484C = ((float)_D_0032489C * 6.2831853f + _D_0032484C * 4.0f) * 0.2f;
+        _D_0032484C = (float)(((double)_D_0032489C * _D_001D2868 + (double)_D_0032484C * _D_001D2A2C) * _D_001D2C00);
         keys = _D_00307D08->unk_0x10;
         if (keys[_D_00313AC0].unk_0x10 != 0 || keys[_D_00313B10].unk_0x10 == 1) {
             x = _D_0032489C - 1;
@@ -436,7 +436,7 @@ void _func_000F4C90(void)
                 break;
             }
         }
-        if (_func_00131210(_D_0032484C - (float)_D_0032489C * 6.2831853f) < 0.02f && !_func_00104600()) {
+        if ((double)_func_00131210((float)(_D_0032484C - (double)_D_0032489C * _D_001D2868)) < _D_001D2BB4 && !_func_00104600()) {
             x = _D_0032489C;
             if (x < 0) {
                 sel = 2 - (2 - x) % 3;
@@ -486,10 +486,9 @@ void _func_000F4C90(void)
         break;
 
     case 4:
-        t = 1.0f - _D_00324858;
-        _D_0032484C = t * t * 50.0f + (float)_D_0032489C * 6.2831853f;
-        _D_00324858 -= 0.02f;
-        if (_D_00324858 < 0.0f) {
+        t = (double)_D_001D27B0 - _D_00324858;
+        _D_0032484C = (float)(t * t * _D_001D35F8 + (double)_D_0032489C * _D_001D2868);
+        if ((double)(_D_00324858 = (float)((double)_D_00324858 - _D_001D2BB4)) < _D_001D27B8) {
             _D_00324858 = 0.0f;
             if (_func_000F8580(_D_00307DF8->unk_0x2C) && _func_000A24B0(&_D_00307DF8->unk_0x64)) {
                 _D_00324848 = 7;
@@ -513,22 +512,21 @@ void _func_000F4C90(void)
         break;
 
     case 5:
-        _D_003248A4 -= 0.1f;
-        if (_D_003248A4 < 0.0f) {
+        if ((double)(_D_003248A4 = (float)((double)_D_003248A4 - _D_001D29E0)) < _D_001D27B8) {
             _D_003248A4 = 0.0f;
             _D_00324848 = 0x63;
         }
         _func_00110140(_D_003248A0, &v0);
         _func_0012F120(&m1);
-        m1.pos.x = -v0.x;
-        m1.pos.y = -v0.y;
-        m1.pos.z = -v0.z;
+        m1.pos.x = (float)-(double)v0.x;
+        m1.pos.y = (float)-(double)v0.y;
+        m1.pos.z = (float)-(double)v0.z;
         _func_0012F120(&m2);
-        _func_0012FE20(&m2, 0.0f, _D_003248A4 * -1.256636f, 0.0f);
+        _func_0012FE20(&m2, 0.0f, (float)((double)_D_003248A4 * _D_001DCE54), 0.0f);
         _func_0012F2E0(&m1, &m2);
-        m1.pos.x = v0.x + m1.pos.x;
-        m1.pos.y = v0.y + m1.pos.y;
-        m1.pos.z = v0.z + m1.pos.z;
+        m1.pos.x = (float)((double)v0.x + m1.pos.x);
+        m1.pos.y = (float)((double)v0.y + m1.pos.y);
+        m1.pos.z = (float)((double)v0.z + m1.pos.z);
         _func_0010FF70(_D_003248A0, &m1);
         mode = 0;
         break;
@@ -578,10 +576,10 @@ void _func_000F4C90(void)
             _func_0012F120(&m4);
             _func_0012FCF0(&m4, 3.1415927f);
             _func_0012F970(&m4, _D_00324858);
-            angle = (float)i * 6.2831853f;
-            m4.pos.x = _func_00131230((angle + _D_0032484C) * (1.0f / 3.0f)) * _D_00324858 * 200.0f;
-            m4.pos.y = _D_00324858 * -80.0f;
-            m4.pos.z = 400.0f - _func_00131250((angle + _D_0032484C) * (1.0f / 3.0f)) * _D_00324858 * 200.0f;
+            angle = (float)((double)i * _D_001D2868);
+            m4.pos.x = (float)((double)_func_00131230((float)(((double)angle + _D_0032484C) * _D_001D27B4)) * _D_00324858 * _D_001D35FC);
+            m4.pos.y = (float)((double)_D_00324858 * _D_001DCE50);
+            m4.pos.z = (float)(_D_001D4EB0 - (double)_func_00131250((float)(((double)angle + _D_0032484C) * _D_001D27B4)) * _D_00324858 * _D_001D35FC);
             _func_001105E0(obj->unk_0x2C, &m4, 0);
             if (_D_00324848 == 1) {
                 _func_00110000(obj->unk_0x2C);
