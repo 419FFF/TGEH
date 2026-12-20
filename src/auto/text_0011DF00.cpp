@@ -22,20 +22,11 @@ struct Blk30 { int d[12]; };
 
 void func_0011DF00(int param_1)
 {
-  uint uVar1;
-  int iVar2;
-  
-  uVar1 = 0;
-  *(undefined4 *)(param_1 + 0x4c) = 0;
-  if (*(int *)(param_1 + 0x15c) != 0) {
-    iVar2 = 0;
-    do {
-      *(undefined4 *)(*(int *)(param_1 + 0x160) + 0x20 + iVar2) = 0;
-      uVar1 = uVar1 + 1;
-      iVar2 = iVar2 + 0x58;
-    } while (uVar1 < *(uint *)(param_1 + 0x15c));
+  uint i;
+  *(volatile int *)(param_1 + 0x4c) = 0;
+  for (i = 0; i < *(uint *)(param_1 + 0x15c); i++) {
+    *(undefined4 *)(*(int *)(param_1 + 0x160) + i * 0x58 + 0x20) = 0;
   }
-  return;
 }
 
 bool func_0011DF40(int param_1)
