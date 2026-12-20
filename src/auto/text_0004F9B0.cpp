@@ -9,24 +9,27 @@ char func_0004F9B0(int param_1, int param_2, unsigned char param_3)
   char alt = 0;
   unsigned int n, r;
   int *v;
-  if ((param_3 & 0x10) && *(int *)(param_2 + 0x38) != 0) {
+  if (param_3 & 0x10) {
     alt = 1;
-    n = 1;
-    if (*(int *)(param_2 + 0x3c) != 0) {
-      n = 2;
-      if (*(int *)(param_2 + 0x40) != 0)
-        n = 3;
-    }
-  } else {
-    if (*(int *)(param_2 + 8) == 0)
-      return 0;
-    n = 1;
-    if (*(int *)(param_2 + 0xc) != 0) {
-      n = 2;
-      if (*(int *)(param_2 + 0x10) != 0)
-        n = 3;
+    if (*(int *)(param_2 + 0x38) != 0) {
+      n = 1;
+      if (*(int *)(param_2 + 0x3c) != 0) {
+        n = 2;
+        if (*(int *)(param_2 + 0x40) != 0)
+          n = 3;
+      }
+      goto have;
     }
   }
+  if (*(int *)(param_2 + 8) == 0)
+    return 0;
+  n = 1;
+  if (*(int *)(param_2 + 0xc) != 0) {
+    n = 2;
+    if (*(int *)(param_2 + 0x10) != 0)
+      n = 3;
+  }
+have:
   v = 0;
   r = (unsigned int)func_00131310() % n;
   if (alt) {
@@ -41,6 +44,21 @@ char func_0004F9B0(int param_1, int param_2, unsigned char param_3)
   }
   func_000A22B0(param_1 + 100, 1, v[0], v[1], v[2], 0x3e4ccccd);
   return 1;
+}
+
+void func_0004FDE0(int *param_1)
+{
+  extern int D_00307DF8;
+  int func_001100A0(...);
+  int func_0012F7A0(...);
+  int *dst = param_1;
+  int *src = (int *)(D_00307DF8 + 0xe8);
+  dst[0] = src[0];
+  dst[1] = src[1];
+  dst[2] = src[2];
+  dst[1] = 0;
+  func_001100A0(*(int *)(D_00307DF8 + 0x2c), &param_1);
+  func_0012F7A0(dst, param_1);
 }
 
 void func_0004FEC0(int param_1, int param_2)
