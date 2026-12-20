@@ -1,5 +1,6 @@
 /* 15 functions from 0x000E2F50 to 0x000E3EBC, found by Ghidra. */
 #include "common.h"
+struct E35C0Node { char pad0[0xc]; int state; int *obj; char pad14[8]; float y; char pad20[0xc]; int val; char pad30[0x44]; };
 
 struct V3 { int x, y, z; };
 #include <xmmintrin.h>
