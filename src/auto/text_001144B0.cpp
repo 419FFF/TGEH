@@ -1,6 +1,13 @@
 /* 13 functions from 0x001144B0 to 0x00115495, found by Ghidra. */
 
     #include "common.h"
+struct BlendOut { int ofs[8]; float w[8]; unsigned int n; };
+void _func_00011CB0(float *, float *); void _func_0012FA20(float *, float *, float, float *, float);
+float _func_00131210(int); float _func_00131290(float, float, float); int *_func_0011BDD0(int, int);
+void _func_00116490(int, int, float *); void _func_0013AF50(int); void _func_0013AF70(int);
+void _func_0011C3E0(int); void _func_0011C3B0(int, int, int);
+void _func_00113F50(int, int, int, float *, float *, int, int, float *, int);
+extern int D_00329238; extern float D_00329234; extern float D_0032923C; extern int D_0032615C; extern int D_00326164; extern int D_00326178[];
     void func_001144B0(void* self){volatile int x=1;(void)x;}
 
 void func_00114E80(int a, int b, float *dst, unsigned int idx)
