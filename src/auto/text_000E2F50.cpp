@@ -64,6 +64,34 @@ void func_000E30B0(int param_1, unsigned int param_2)
     func_00110330(param_1, param_2);
 }
 
+void func_000E30F0(void)
+{
+  extern int D_00307DF8;
+  extern int D_0032280C;
+  int func_0009D280(...);
+  int func_00110060(...);
+  int func_001105E0(...);
+  int func_0009D3E0(...);
+  __declspec(align(16)) float b[16];
+  __declspec(align(16)) float a[16];
+
+  char *s = (char *)D_00307DF8 + 0x150;
+  if (s[0x25] == 0) {
+    s[0x24] = 1;
+    func_0009D280(D_0032280C);
+    func_00110060(*(int *)(D_00307DF8 + 0x2c), a);
+    func_00110060(*(int *)(D_0032280C + 0x2c), b);
+    b[12] = a[12];
+    b[13] = a[13];
+    b[14] = a[14] + 100.0f;
+    func_001105E0(*(int *)(D_0032280C + 0x2c), b, 0);
+    *(int *)(s + 0x10) = D_0032280C;
+    *(int *)(s + 0x28) = 0;
+    *(float *)(s + 0x18) = 1.0f;
+    func_0009D3E0(D_0032280C);
+  }
+}
+
 void func_000E31C0(int param_1)
 {
   int func_00110060(...);
@@ -216,11 +244,11 @@ void func_000E3690(int param_1, int param_2, float param_3)
 
 int func_000E37C0(unsigned int param_1)
 {
- int func_0009C6A0(...); int func_0009D3E0(...); int func_00110330(...); int func_00131760(...); int func_0009D280(...);
- extern char D_001DC054,D_001DC04C,D_001DC044,D_001DC03C; extern float D_003234B8,D_001D2C00;
+ int func_0009C6A0(...); int func_0009D3E0(...); int func_00110330(...); float func_00131760(void); int func_0009D280(...);
+ extern char D_001DC054,D_001DC04C,D_001DC044,D_001DC03C; extern int D_003234B8; extern float D_001D2C00;
  int a[4]; a[0]=func_0009C6A0(param_1,&D_001DC054); a[1]=func_0009C6A0(param_1,&D_001DC04C); a[2]=func_0009C6A0(param_1,&D_001DC044); a[3]=func_0009C6A0(param_1,&D_001DC03C);
  int result=0, bit=1; int i=0;
- do { int p=a[i]; if(p) { func_0009D3E0(p); func_00110330(*(int *)(p+0x2c),0); if((float)func_00131760() < D_003234B8*D_001D2C00) { result+=bit; func_00110330(*(int *)(p+0x2c),1); func_0009D280(p); } } bit+=bit; ++i; } while(i!=4);
+ do { int p=a[i]; if(p) { func_0009D3E0(p); func_00110330(*(int *)(p+0x2c),0); if(!(func_00131760() > D_003234B8*D_001D2C00)) { result+=bit; func_00110330(*(int *)(p+0x2c),1); func_0009D280(p); } } bit+=bit; ++i; } while(i!=4);
  return result;
 }
 
