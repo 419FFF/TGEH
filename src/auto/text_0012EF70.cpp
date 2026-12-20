@@ -4,7 +4,25 @@
 
 void _func_0012EF70(double *a,double *b){a[0]=a[0]+b[0];a[1]=a[1]+b[1];a[2]=a[2]+b[2];a[3]=a[3]+b[3];a[4]=a[4]+b[4];a[5]=a[5]+b[5];a[6]=a[6]+b[6];a[7]=a[7]+b[7];}
 
-void _func_0012F010(double *a,double *b){a[0]=a[0]-b[0];a[1]=a[1]-b[1];a[2]=a[2]-b[2];a[3]=a[3]-b[3];a[4]=a[4]-b[4];a[5]=a[5]-b[5];a[6]=a[6]-b[6];a[7]=a[7]-b[7];}
+void _func_0012F010(float *a, float *b)
+{
+  a[0] = a[0] - b[0];
+  a[1] = a[1] - b[1];
+  a[2] = a[2] - b[2];
+  a[3] = a[3] - b[3];
+  a[4] = a[4] - b[4];
+  a[5] = a[5] - b[5];
+  a[6] = a[6] - b[6];
+  a[7] = a[7] - b[7];
+  a[8] = a[8] - b[8];
+  a[9] = a[9] - b[9];
+  a[10] = a[10] - b[10];
+  a[11] = a[11] - b[11];
+  a[12] = a[12] - b[12];
+  a[13] = a[13] - b[13];
+  a[14] = a[14] - b[14];
+  a[15] = a[15] - b[15];
+}
 
 void func_0012F0B0(undefined4 *param_1)
 {
@@ -212,6 +230,23 @@ void _func_0012FB60(float *p,float a,float b,float c,float d){extern float _D_00
 float _func_00131300(float);
 void _func_0012FBD0(float *p,float a,float b,float c,float d){long double y=1.0f/_func_00131300(a*0.5f);p[1]=0;p[2]=0;p[3]=0;p[4]=0;p[6]=0;p[7]=0;p[8]=0;p[9]=0;p[12]=0;p[13]=0;p[15]=0;p[11]=1;p[0]=(float)(y/b);p[5]=(float)y;p[10]=d/(c-d);p[14]=c*d/(c-d);}
 
+extern "C" void _func_00131270(float a, float *s, float *c);
+extern "C" void _func_0012FC50(float *m, float a)
+{
+  float c, s;
+  float t;
+  _func_00131270(a, &s, &c);
+  t = m[4];
+  m[4] = s * m[8] + t * c;
+  m[8] = c * m[8] - t * s;
+  t = m[5];
+  m[5] = s * m[9] + t * c;
+  m[9] = c * m[9] - t * s;
+  t = m[6];
+  m[6] = s * m[10] + t * c;
+  m[10] = c * m[10] - t * s;
+}
+
 void _func_00131270(float a, float *s, float *c);
 void _func_0012FCF0(float *m, float a)
 {
@@ -227,6 +262,22 @@ void _func_0012FCF0(float *m, float a)
   t = m[2];
   m[2] = c * t - s * m[10];
   m[10] = c * m[10] + t * s;
+}
+
+void _func_0012FD80(float *m, float a)
+{
+  float s, c;
+  float t;
+  _func_00131270(a, &c, &s);
+  t = m[0];
+  m[0] = t * s + c * m[4];
+  m[4] = s * m[4] - t * c;
+  t = m[1];
+  m[1] = t * s + c * m[5];
+  m[5] = s * m[5] - t * c;
+  t = m[2];
+  m[2] = c * m[6] + s * t;
+  m[6] = s * m[6] - t * c;
 }
 
 #pragma optimize("", on)
