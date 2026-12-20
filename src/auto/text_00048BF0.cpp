@@ -119,7 +119,7 @@ void func_000497B0(int param_1)
 {
   int func_00110060(...);
   int func_0012ED20(void *, void *, float);
-  extern float D_001E461C, D_001D341C, D_001D27F4;
+  extern float D_001E461C, D_001D341C, D_001D27F4, D_001D27B0;
   int func_0012E590(...);
   int func_0012F7A0(...);
   int func_00068DA0(...);
@@ -134,7 +134,7 @@ void func_000497B0(int param_1)
 
   func_00110060(*(int *)(param_1 + 4), m);
   func_0012ED20(a, (void *)(param_1 + 0xc), D_001E461C);
-  *(float *)(param_1 + 0x10) -= D_001E461C * D_001D341C;
+  *(float *)(param_1 + 0x10) -= D_001D341C * D_001E461C;
   func_0012E590(&m[12], a);
   p = *(int **)(param_1 + 4);
   v[0] = p[0];
@@ -143,13 +143,13 @@ void func_000497B0(int param_1)
   func_0012F7A0(v, m);
   func_00068DA0(m, param_1 + 0x18, v);
   func_001105E0(*(int *)(param_1 + 4), m, 0);
-  if (*(float *)(param_1 + 0x28) > 1.0f) {
+  if (*(float *)(param_1 + 0x28) > D_001D27B0) {
     *(int *)(param_1 + 8) = 2;
     func_00088A50(*(int *)(param_1 + 4), 1.0f, 1);
     func_00110330(*(int *)(param_1 + 4), 0);
   } else {
-    f = (1.0f - *(float *)(param_1 + 0x28)) * D_001D27F4;
-    if (f < 1.0f)
+    f = (D_001D27B0 - *(float *)(param_1 + 0x28)) * D_001D27F4;
+    if (f < D_001D27B0)
       func_00088A50(*(int *)(param_1 + 4), f, 1);
   }
   *(float *)(param_1 + 0x28) += D_001E461C;
