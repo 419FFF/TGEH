@@ -3,8 +3,207 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 
-__declspec(noinline) void func_0005EB20(char param_1) { __declspec(align(16)) volatile char local[204]; local[0] = param_1; }
+#pragma optimize("y", on)
+void func_0005EB20(char param_1)
+{
+  extern int D_00307DF8;
+  int func_0012F120(...);
+  int func_00130620(...);
+  extern float D_002EEF08, D_002EEF0C, D_002EEF10;
+  extern float D_002EEE94, D_002EEE98, D_002EEE9C;
+  int func_001100A0(...);
+  extern int D_002EED64;
+  extern void __cdecl func_0012F810(float *, float *, float *);
+  extern float D_002EECA8;
+  extern float D_001D515C;
+  extern float D_001D37D0;
+  int *func_0009C7A0(...);
+  extern char D_001D3D68[];
+  extern float D_001D290C;
+  int func_0005D410(float, float *, float *);
+  extern float D_002EEEE4;
+  extern float D_002EEEB8;
+  extern float D_001D27B8;
+  void func_0012E6D0(float *, float *, float *);
+  int func_0012EDC0(...);
+  float func_0012EA60(float *);
+  int func_0012E750(...);
+  int func_0012E650(...);
+  int func_00130AC0(...);
+  int func_0012F610(...);
+  int func_0012E590(...);
+  extern float D_001D2BF4;
+  extern float D_001D35F8;
+  extern float D_001D27B0;
+  extern float D_002EEE70, D_002EEE74, D_002EEE78;
+  void func_0012ECA0(float *, float);
+  float func_0012E9B0(...);
+  extern float D_001D333C;
+  int func_0005D480(...);
+  int func_00011CB0(...);
+  extern char D_002EEF30[];
+  int func_001105E0(...);
+  extern int D_00313B60;
+  extern int D_00307D08;
+  extern int D_00313B64;
+  char func_000B5850(...);
+  extern int D_003080FC;
+  extern int D_002EE7D0, D_002EE7D4, D_002EE7D8;
+  extern char D_002ED710;
+  extern char D_001D2C4C[];
+  extern char D_001D42B8[];
+  int func_000A22B0(...);
+  int func_0005CCC0(...);
+  int func_00089320(...);
+  int func_0002D450(...);
+  extern char D_001D3BE4[];
+  int func_00110330(...);
+  int *state;
+  int *r;
+  int obj;
+  char c;
+  char *name;
+  float scale;
+  float out[4];
+  float a[4];
+  float b[4];
+  float d[2];
+  float t;
+  __declspec(align(16)) float m2[16];
+  __declspec(align(16)) float m1[16];
 
+  state = *(int **)(D_00307DF8 + 0x110);
+  func_0012F120(m1);
+  func_0012F120(m2);
+  func_00130620(m2, &D_002EEF08, &D_002EEE94, 0);
+  m2[12] = D_002EEF08;
+  m2[13] = D_002EEF0C;
+  m2[14] = D_002EEF10;
+  func_001100A0(*(int *)(D_00307DF8 + 0x2c), &obj);
+  a[0] = D_002EEE94;
+  a[1] = D_002EEE98;
+  a[2] = D_002EEE9C;
+  a[1] = a[1] - (*(float *)(D_002EED64 + 0x34) + *(float *)(D_002EED64 + 0x34));
+  a[3] = 1.0f;
+  func_0012F810(out, a, m2);
+  a[1] = (out[2] / D_002EECA8) * D_001D515C + a[1];
+  b[0] = *(float *)(obj + 0x30);
+  b[1] = *(float *)(obj + 0x34);
+  b[2] = *(float *)(obj + 0x38);
+  b[1] = (*(float *)(D_002EED64 + 0x34) + *(float *)(D_002EED64 + 0x34)) + b[1];
+  b[3] = 1.0f;
+  func_0012F810(out, b, m2);
+  b[1] = b[1] - (out[2] / D_002EECA8) * D_001D37D0;
+  if (b[1] > a[1]) {
+    out[0] = b[0]; out[1] = b[1]; out[2] = b[2]; out[3] = b[3];
+  } else {
+    out[0] = a[0]; out[1] = a[1]; out[2] = a[2]; out[3] = a[3];
+  }
+  func_0012F120(m2);
+  switch (*state) {
+  case 0xf:
+    r = func_0009C7A0(D_00307DF8, D_001D3D68, 0);
+    if (state[0xd5] == 1) {
+      unsigned int n = r[1] - r[0];
+      func_0005D410((float)n / ((float *)r)[2], out, &D_002EEF08);
+    }
+    break;
+  case 0x1c:
+    D_002EEEE4 = out[1];
+  case 0x1d:
+    if (D_002EEEB8 < D_001D27B0)
+      D_002EEEB8 = D_002EEEB8 + D_001D2BF4;
+    else
+      D_002EEEB8 = 1.0f;
+    out[1] = D_002EEEE4 - (D_002EEEE4 - (*(float *)(obj + 0x34) + 50.0f)) * D_002EEEB8;
+    break;
+  default:
+    if (D_002EEEB8 > D_001D27B8) {
+      D_002EEEB8 = D_002EEEB8 - D_001D2BF4;
+      out[1] = out[1] - (out[1] - (*(float *)(obj + 0x34) + 50.0f)) * D_002EEEB8;
+    } else {
+      D_002EEEB8 = 0.0f;
+      func_0012E6D0(a, &D_002EEE94, &D_002EEF08);
+      b[0] = 0.0f; b[1] = 1.0f; b[2] = 0.0f;
+      func_0012EDC0(a, b);
+      func_0012EA60(a);
+      func_0012E750(b);
+      func_0012E650(out, &D_002EEF08);
+      func_00130AC0(m2, a, b, 0);
+      func_0012F610(out, m2);
+      func_0012E590(out, &D_002EEF08);
+    }
+    break;
+  }
+  scale = 1.0f;
+  switch (*state) {
+  case 10:
+  case 11:
+    scale = 0.0f;
+    break;
+  case 14:
+  case 15:
+    scale = 4.0f;
+    break;
+  }
+  if (param_1) {
+    func_0012ECA0(&D_002EEE70, scale);
+    func_0012E590(&D_002EEE70, out);
+    func_0012ECA0(&D_002EEE70, 1.0f / (scale + 1.0f));
+  } else {
+    D_002EEE70 = out[0];
+    D_002EEE74 = out[1];
+    D_002EEE78 = out[2];
+  }
+  d[0] = D_002EEF08 - D_002EEE70;
+  d[1] = D_002EEF10 - D_002EEE78;
+  if (func_0012E9B0(d) < (D_002EEF0C - D_002EEE74) * D_001D333C) {
+    func_00011CB0(m1, D_002EEF30);
+    m1[12] = D_002EEF08;
+    m1[13] = D_002EEF0C;
+    m1[14] = D_002EEF10;
+  } else {
+    func_0005D480(m1, &D_002EEE70, &D_002EEF08);
+    func_00011CB0(D_002EEF30, m1);
+  }
+  func_001105E0(D_00313B60, m1, 1);
+  if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313B64 * 0x18) == 0)
+    return;
+  if (!func_000B5850())
+    return;
+  if (D_003080FC != 0) {
+    c = *(char *)(D_003080FC + 0x13);
+    if (c != '0' && c != '5') {
+      if (c != 5 || *(char *)(D_003080FC + 0x15) != 3)
+        return;
+    }
+  }
+  D_002EE7D0 = *(int *)(obj + 0x30);
+  D_002EE7D4 = *(int *)(obj + 0x34);
+  D_002EE7D8 = *(int *)(obj + 0x38);
+  D_002ED710 = 0;
+  switch (*state) {
+  case 3:
+  case 0x15:
+    r = func_0009C7A0(D_00307DF8, D_001D2C4C, 0);
+    func_000A22B0(D_00307DF8 + 100, 2, r[0], r[1], r[2], 0x3e4ccccd);
+    func_0005CCC0(2);
+    break;
+  case 0x11:
+    if (state[0xc9] != 1)
+      break;
+    r = func_0009C7A0(D_00307DF8, D_001D42B8, 0);
+    func_000A22B0(D_00307DF8 + 100, 2, r[0], r[1], r[2], 0x3e4ccccd);
+    func_0005CCC0(2);
+    break;
+  }
+  state = *(int **)(D_00307DF8 + 0x110);
+  func_00089320(0, 1);
+  func_0002D450(D_001D3BE4);
+  func_00110330(state[0x210 / 4], 0);
+  *(char *)((char *)state + 0x1ac) = 0;
+}
+#pragma optimize("", on)
 void _func_0005F110(void)
 {
   int func_00110420(...);
