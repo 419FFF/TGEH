@@ -37,19 +37,251 @@ void _func_0009D3E0(void*);
 void _func_0009F840(int);
 void _func_000F33B0(int);
 extern int _D_001E4618;
-void _func_00027E00(void* p) {
- volatile char scratch[0x94]; volatile int* state=(volatile int*)((char*)p+0x114);
- if(*state==_D_0000FFFF) _func_00027A70(p);
- unsigned char* obj=*(unsigned char**)((char*)p+0x2c);
- if(obj[0x22]==_D_003268B0) { if((obj[0x124]&1)&&*(int*)(obj+0x128)==0)_func_00088840(obj); int n=*(int*)(obj+0x128),i=0; if(n)do{*(int*)(*(char**)(obj+0x12c)+i*0x64+0x10)=2;++i;}while(i<n); if(i)_func_00088900(obj); }
- if(*state>9)return;
- switch(*state){
- case 0:{unsigned char*q=*(unsigned char**)((char*)p+0x2c); if(q[0x20]&1)return;if(*(int*)((char*)p+0x118)==21)return;if(_D_0031151C)return;scratch[0]=0;break;}
- case 1:{int x=*(int*)((char*)p+0x118); if(x==15||x==18||x==19||x==20)return; *state=5; *(int*)((char*)p+0x11c)=0; _func_000276E0(p); _func_000F4400(p); void* r=_func_0008A190(p,obj); if(r)_func_0011DED0(*(int*)((char*)r+4)); _func_00107C40(p,_D_00308158,_D_003251F0); _func_00107C40(p,(int)p,_D_003251F0); _func_001010B0(); if(*(int*)((char*)p+0x118)!=14)return; if(_func_00104600())return; _func_00101270(_D_001E3A30,_D_001E3A1C,_D_001E3A08); break;}
- case 4:{int x=*(int*)((char*)p+0x118); if(x==1)_func_000A28D0(1); else if(x==2)_func_000A2910(1); else if(x==3)_func_000A2950(1); else if(x>=4&&x<=7)_func_000A40A0(x-4,1); else if(x==8)_func_000A2890(1); else if(x==9)_func_000A2850(1); _func_000F3250(); int a=_func_00103210(0,_D_001D37D4); _func_00103990(a); _func_0009A0D0(2); _func_00027C80(p); _func_000F4400(p); _func_0009D280(p); _func_00107C40(p,_D_00308158,_D_003251F0); _func_00107C40(p,(int)p,_D_003251F0); _func_0009D3E0(p); break;}
- case 2:{int x=*(int*)((char*)p+0x118)-15; if(x==0){_func_0009F840(4);_func_000F33B0(15);}else if(x==1){_func_0009F840(2);_func_000F33B0(16);}else if(x==2){_func_0009F840(1);_func_000F33B0(17);}else if(x==3){_func_0009F840(8);_func_000F33B0(18);} _func_000F3250(); break;}case 3:scratch[0]=3;break;case 5:scratch[0]=5;break;case 6:scratch[0]=6;break;case 7:{int x=*(int*)((char*)p+0x118); if(x==1)_func_000A28D0(1); else if(x==2)_func_000A2910(1); else if(x==3)_func_000A2950(1); else if(x>=4&&x<=7)_func_000A40A0(x-4,1); else if(x==8)_func_000A2890(1); else if(x==9)_func_000A2850(1); *state=1; int tick=_D_001E4618; float delta=(float)tick/2.5f; float accum=*(float*)((char*)p+0x11c)+delta; *(float*)((char*)p+0x11c)=accum; if(accum>=1.0f){*state=2;*(float*)((char*)p+0x11c)=1.0f;} break;}case 8:scratch[0]=8;break;case 9:scratch[0]=9;break;
- }}
+void _func_00027E00(void* arg)
+{
+    extern char *_D_00307DF8; extern float _D_001D37FC, _D_001D332C, _D_001D27B0, _D_001D290C, _D_001D2BF8, _D_001D3330, _D_001D27FC, _D_001D27EC, _D_001D37D0, _D_001D2B64, _D_001E461C, _D_001D2808, _D_00307DB4;
+    extern float *_D_002ED388; extern int _D_001D37EC; extern char _D_002ED358[]; extern char _D_002ED35C[]; extern char _D_002ED37F[];
+    extern float *_D_002ED37C[]; extern char *_D_00324AFC; extern int _D_00325164; extern int _D_00313B54; extern float _D_002ED3E0[];
+    void _func_001100A0(void*, void*); float _func_0012E870(void*, void*); float _func_0012EE40(void*, void*, void*);
+    char *_func_000F9C00(void*, void*); void _func_000FA660(void*, int); void _func_0006E240(int); void _func_000A4260(int);
+    void _func_00027CE0(void*); void _func_00099E70(void*, int, int); int _func_001313C0(float); void _func_000A40E0(int); int _func_000A27D0(void);
+    void _func_0006E160(int, int); void _func_000A4120(int); void _func_000A4010(int); void _func_0008A230(void*, void*); void _func_0008A270(void*, void*);
+    void _func_00110060(void*, void*); void _func_0005C500(void*, int, void*, float); void _func_0012ECA0(void*, float); float _func_00131760(void);
+    float _func_0012EA60(void*); float _func_0012E8C0(void*, void*); void _func_0012ED20(void*, void*, float); void _func_001105E0(void*, void*, int);
+    void _func_0005C520(void*, void*, void*, int, int, int); float _func_0012E7B0(void*, void*); void _func_0005C5E0(void*); void _func_0012F7A0(void*, void*);
+    float _func_0012E940(void*); void _func_0011C3E0(void*); char *_func_000F8F40(void*); void _func_0011C3B0(void*, void*, void*);
+    char *p = (char*)arg;
+    char *obj; char *a; char *b; float r; float f;
+    float v[3]; float w[3]; float m[16]; float o[3]; float pos[3]; float d;
+    unsigned int i; unsigned int x; int keep;
+    if (*(int*)(p + 0x114) == (int)&_D_0000FFFF) _func_00027A70(p);
+    obj = *(char**)(p + 0x2c);
+    if (*(unsigned char*)(obj + 0x22) == _D_003268B0) {
+        if (obj[0x124] & 1) {
+            if (*(unsigned int*)(obj + 0x128) == 0) {
+                _func_00088840(obj);
+                for (i = 0; i < *(unsigned int*)(obj + 0x128); i++)
+                    *(int*)(*(char**)(obj + 0x12c) + i * 0x64 + 0x10) = 2;
+            }
+        } else if (*(unsigned int*)(obj + 0x128) != 0) {
+            _func_00088900(obj);
+        }
+    }
+    switch (*(int*)(p + 0x114)) {
+    case 0:
+        if (*(unsigned char*)(*(char**)(p + 0x2c) + 0x20) & 1) return;
+        if (*(int*)(p + 0x118) == 21) return;
+        if (_D_0031151C) {
+            _func_001100A0(*(char**)(p + 0x2c), &a);
+            _func_001100A0(*(char**)(_D_00307DF8 + 0x2c), &b);
+            r = *(float*)(_D_00307DF8 + 0x34);
+            f = _func_0012E870(a + 0x30, b + 0x30);
+        } else {
+            f = _D_001D37FC;
+            r = 0.0f;
+        }
+        if (f <= r * r + _D_001D332C) {
+            v[0] = *(float*)(b + 0x30);
+            v[1] = *(float*)(_D_00307DF8 + 0x44) + *(float*)(b + 0x34) - r;
+            v[2] = *(float*)(b + 0x38);
+            w[0] = 0.0f; w[1] = r + r; w[2] = 0.0f;
+            if (_func_0012EE40(v, w, a + 0x30) <= _D_001D332C) {
+                x = *(int*)(p + 0x118);
+                if (x == 3) {
+                    *_D_002ED388 += _D_001D27B0;
+                    x = **(int**)(_D_00307DF8 + 0x110);
+                    if (x != 0x11 && x != 0x13) _func_00027CE0(p);
+                    char *e = _func_000F9C00(_D_00307DF8, &_D_001D37EC);
+                    *(char**)(e + 0x20) = e + 0x5c;
+                    *(char**)(e + 0x1c) = p;
+                    _func_000FA660(e, 1);
+                    _func_00027C80(p);
+                    _func_000F4400(p);
+                    _func_0009D280(p);
+                    _func_00107C40((void*)_D_003251F0, _D_00308158, (int)p);
+                    _func_00107C40((void*)_D_003251F0, (int)p, (int)p);
+                    _func_0009D3E0(p);
+                    _func_0006E240(*(int*)(p + 0xc));
+                    _func_000A4260(0);
+                    return;
+                }
+                if (x == 15 || x == 18 || x == 19 || x == 20) {
+                    switch (x) {
+                    case 15: _func_0009F840(4); _func_000F33B0(0x15); _func_000F3250(); break;
+                    case 18: _func_0009F840(2); _func_000F33B0(0x16); _func_000F3250(); break;
+                    case 19: _func_0009F840(1); _func_000F33B0(0x11); _func_000F3250(); break;
+                    case 20: _func_0009F840(8); _func_000F33B0(0x12); _func_000F3250(); break;
+                    }
+                    _func_00103990(((int(*)(void*))_func_00103210)(&_D_001D37D4));
+                    _func_0009A0D0(2);
+                    _func_00027C80(p);
+                    _func_000F4400(p);
+                    _func_0009D280(p);
+                    _func_00107C40((void*)_D_003251F0, _D_00308158, (int)p);
+                    _func_00107C40((void*)_D_003251F0, (int)p, (int)p);
+                    _func_0009D3E0(p);
+                    return;
+                }
+                *(int*)(p + 0x114) = 5;
+                *(int*)(p + 0x11c) = 0;
+                _func_000276E0(p);
+                _func_000F4400(p);
+                {
+                    void *rr = _func_0008A190(*(void**)(p + 0x2c), p);
+                    if (rr) _func_0011DED0(*(int*)((char*)rr + 4));
+                }
+                _func_00107C40((void*)_D_003251F0, _D_00308158, (int)p);
+                _func_00107C40((void*)_D_003251F0, (int)p, (int)p);
+                _func_001010B0();
+                if (*(int*)(p + 0x118) != 14) return;
+                if (_func_00104600()) return;
+                _func_00101270((int)&_D_001E3A08, (int)&_D_001E3A1C, (int)&_D_001E3A30);
+            }
+            return;
+        }
+        if (p[0x13] != 0x34) return;
+        if (!(_D_00307DB4 > *(float*)(p + 0x138))) return;
+        if (*(char**)(p + 0x15c) == 0) {
+            char *s; int n = 0;
+            for (s = _D_002ED35C; s != _D_002ED37F; s += 5, n++) {
+                if (*s == 0) {
+                    *(char**)(p + 0x15c) = _D_002ED358 + n * 5;
+                    _D_002ED35C[n * 5] = 1;
+                    break;
+                }
+            }
+            if (*(char**)(p + 0x15c)) _func_00099E70(*(char**)(p + 0x15c), 1, 1);
+            return;
+        }
+        if (*(float*)(p + 0x138) + _D_001D27B0 <= _D_00307DB4) {
+            char *s;
+            for (s = _D_002ED35C; s != _D_002ED37F; s += 5)
+                if (*(char**)(p + 0x15c) == s - 4) *s = 0;
+            *(int*)(p + 0x15c) = 0;
+            *(int*)(p + 0x114) = 6;
+            _func_0009D3E0(p);
+        }
+        return;
+    case 5:
+        switch (*(int*)(p + 0x118)) {
+        case 1: _func_000A28D0(1); break;
+        case 2: _func_000A2910(1); break;
+        case 3: _func_000A2950(1); break;
+        case 4: case 5: case 6: case 7: _func_000A40A0(*(int*)(p + 0x118) - 4, 1); break;
+        case 8: case 9: case 10: case 11: case 12: case 13: case 22: _func_000A2890(1); break;
+        case 14: _func_000A2850(1); break;
+        }
+        *(int*)(p + 0x114) = 1;
+    case 1:
+        f = *(float*)(p + 0x11c) + _D_001D2BF8 / (float)(unsigned int)_D_001E4618;
+        *(float*)(p + 0x11c) = f;
+        if (f > _D_001D27B0) {
+            *(int*)(p + 0x114) = 2;
+            *(float*)(p + 0x11c) = 1.0f;
+        }
+        return;
+    case 2:
+        x = *(int*)(p + 0x118);
+        if (x != 15 && x != 18 && x != 19 && x != 20 && _D_002ED37C[x]) {
+            *_D_002ED37C[x] += _D_001D27B0;
+            f = *_D_002ED37C[x];
+            switch (*(int*)(p + 0x118)) {
+            case 1:
+                _func_000A40E0(_func_001313C0(f));
+                if (_func_000A27D0() == 300) _func_0006E160(1, *(int*)(_D_00324AFC + 0x38));
+                else if (_func_000A27D0() == 125) _func_0006E160(0, *(int*)(_D_00324AFC + 0x38));
+                break;
+            case 2: _func_000A4120(_func_001313C0(f)); break;
+            case 4: case 5: case 6: case 7: _func_000A40A0(*(int*)(p + 0x118) - 4, 2); break;
+            case 14: _func_000A4010(_D_0031151C + 3); break;
+            }
+        }
+        _func_00107C40((void*)_D_00325164, _D_00308158, (int)p);
+        _func_00107C40((void*)_D_00325164, (int)p, (int)p);
+        _func_0008A230(*(void**)(p + 0x2c), p);
+        *(int*)(p + 0x114) = 3;
+        *(int*)(p + 0x11c) = 0;
+        return;
+    case 3:
+        f = *(float*)(p + 0x11c) + _D_001D2BF8 / (float)(unsigned int)_D_001E4618;
+        *(float*)(p + 0x11c) = f;
+        if (f > _D_001D3330) {
+            _func_0008A270(*(void**)(p + 0x2c), p);
+            if (p[0x13] == 0x34) {
+                *(int*)(p + 0x114) = 6;
+                _func_0009D3E0(p);
+            } else {
+                _func_00027C80(p);
+            }
+        }
+        return;
+    case 7:
+        if (p[0x12] == 0x15) p[0x14] = 0;
+        _func_00110060(*(void**)(p + 0x2c), m);
+        if (_D_00313B54 == 8 && *(int*)(p + 0x118) == 13) {
+            _func_0005C500(p + 0x140, *(int*)(p + 0x110), &m[12], 200.0f);
+            *(float*)(p + 0x140) = m[8];
+            *(float*)(p + 0x144) = m[9];
+            *(float*)(p + 0x148) = m[10];
+            _func_0012ECA0(p + 0x140, 10.0f);
+            *(float*)(p + 0x144) = 60.0f;
+            *(int*)(p + 0x13c) = 0xff7fffff;
+        } else {
+            *(float*)(p + 0x13c) = m[13];
+            m[13] += _D_001D27FC;
+            _func_0005C500(p + 0x140, *(int*)(p + 0x110), &m[12], 200.0f);
+            *(float*)(p + 0x140) = _func_00131760() - _D_001D27EC;
+            *(float*)(p + 0x144) = 0.0f;
+            *(float*)(p + 0x148) = _func_00131760() - _D_001D27EC;
+            _func_0012EA60(p + 0x140);
+            _func_0012ECA0(p + 0x140, _func_0012E8C0(p + 0x140, _D_002ED3E0) > _D_001D37D0 ? -7.0f : 7.0f);
+            _func_0012ED20(_D_002ED3E0, p + 0x140, 0.14285715f);
+            *(float*)(p + 0x144) = 40.0f;
+            _func_001105E0(*(void**)(p + 0x2c), m, 0);
+        }
+        *(int*)(p + 0x114) = 8;
+        *(int*)(p + 0x11c) = 0;
+        return;
+    case 8:
+        keep = 1;
+        _func_00110060(*(void**)(p + 0x2c), m);
+        pos[0] = m[12]; pos[1] = m[13]; pos[2] = m[14];
+        o[0] = -5.0f; o[1] = 30.0f; o[2] = 0.0f;
+        _func_0005C520(p + 0x140, o, &m[12], 0, 0, 0);
+        if (_func_0012E7B0(pos, &m[12]) <= _D_001D2B64) keep = 0;
+        *(float*)(p + 0x11c) += _D_001E461C;
+        if (*(float*)(p + 0x11c) > _D_001D2808) keep = 0;
+        if (m[13] <= *(float*)(p + 0x13c)) {
+            m[13] = *(float*)(p + 0x13c);
+        } else if (keep) goto done8;
+        _func_0005C5E0(p + 0x140);
+        *(int*)(p + 0x114) = *(int*)(p + 0x118) == 21 ? 9 : 0;
+done8:
+        _func_001105E0(*(void**)(p + 0x2c), m, 0);
+        return;
+    case 9:
+        v[0] = *(float*)(_D_00307DF8 + 0xe8);
+        v[1] = *(float*)(_D_00307DF8 + 0xec);
+        v[2] = *(float*)(_D_00307DF8 + 0xf0);
+        _func_001100A0(*(void**)(_D_00307DF8 + 0x2c), &a);
+        _func_0012F7A0(v, a);
+        obj = *(char**)(p + 0x2c);
+        w[0] = *(float*)(obj + 0); w[1] = *(float*)(obj + 4); w[2] = *(float*)(obj + 8);
+        _func_001100A0(obj, &b);
+        _func_0012F7A0(w, b);
+        d = _func_0012E7B0(v, w);
+        if (_func_0012E940(_D_00307DF8 + 0xf4) + *(float*)(*(char**)(p + 0x2c) + 0xd8) <= d) {
+            _func_0011C3E0(p);
+            _func_0011C3B0(_func_000F8F40(*(void**)(p + 0x2c)) + 0x2b8, p, p);
+            for (i = 0; i < *(unsigned int*)(*(char**)(p + 0x1c) + 0x14); i++)
+                *(short*)(*(char**)(p + 0x28) + i * 0x40) = 1;
+            p[0x14] = 2;
+        }
+        return;
+    }
+}
 
+#pragma optimize("", on)
 void func_00028960(void)
 {
   int func_001313C0(...); int func_000A4060(...);
