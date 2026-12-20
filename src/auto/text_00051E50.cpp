@@ -54,32 +54,34 @@ extern void func_0004FEC0(int, int);
 extern void func_0004FF10(int, int);
 extern char func_0004F750(int, int);
 extern void func_0012F120(void *);
-extern void func_000475E0(void *, void *, int, float, int);
+extern void func_000475E0(void *, void *, int, int, int);
 extern void func_0004F0F0(int, void *, int);
 extern void func_001105E0(int, void *, int);
 extern void func_0004ED30(int, int, int);
 extern void func_0004F310(int, int);
 void _func_00051E50(int object, int q) {
-    int flags;
-    int mp;
-    int mat;
     char saved;
-    char flag2;
+    int flags;
+    int mat;
+    int mp;
+    int flag2;
+    Vec3_51E50 w;
+    Vec3_51E50 v;
+    Vec3_51E50 u;
+    Vec3_51E50 a;
+    Vec3_51E50 b;
+    float m2[16];
     float t;
     float d;
     float *p;
-    Vec3_51E50 v;
-    Vec3_51E50 w;
-    Vec3_51E50 a;
-    Vec3_51E50 b;
-    Vec3_51E50 u;
-    float m2[16];
-    float M[16];
+    __declspec(align(16)) float M[16];
     int D;
 
     flags = func_00047960(object, q + 0x6c, QI(0x90), QI(0x84), 0, 0);
     D = D_00307DF8;
-    v = *(Vec3_51E50 *)(D + 0xe8);
+    v.x = *(float *)(D + 0xe8);
+    v.y = *(float *)(D + 0xec);
+    v.z = *(float *)(D + 0xf0);
     v.y = 0.0f;
     func_001100A0(*(int *)(D + 0x2c), &mp);
     func_0012F7A0(&v, mp);
@@ -106,8 +108,9 @@ void _func_00051E50(int object, int q) {
             }
             func_0004F290(object);
         }
-        QF(0x150) = D_001E461C + QF(0x150);
-        if (QF(0x150) > QF(0x154) && func_0004F9B0(object, q, flags))
+        d = D_001E461C + QF(0x150);
+        QF(0x150) = d;
+        if (d > QF(0x154) && func_0004F9B0(object, q, flags))
             QI(0x98) = 0x13;
         break;
     case 0x13:
@@ -187,7 +190,7 @@ void _func_00051E50(int object, int q) {
         if (!*(char *)(q + 0x12d))
             d = d * D_001D27EC;
         if (d > D_001D35A0)
-            QF(0x158) = QF(0x158) + D_001D35A0;
+            QF(0x158) = QF(0x158) + *&D_001D35A0;
         else if (d < D_001D359C)
             QF(0x158) = QF(0x158) - D_001D35A0;
         else {
@@ -200,7 +203,11 @@ void _func_00051E50(int object, int q) {
         func_00045CC0(Q68, (void *)(q + 0x174));
         func_00045D00(Q68, (void *)(q + 0x138));
         func_00045C20(Q68, 0, 0);
-        if (func_00046300(Q68, (void *)(q + 0x174)) != 0) {
+        if (func_00046300(Q68, (void *)(q + 0x174)) == 0) {
+            func_00046F90(Q68, **(float **)(q + 0x4c), D_001E461C, QI(0x88), 3.4028235e38f, (void *)(q + 0x180));
+            func_0004ECA0(object, q);
+            QI(0x98) = 0x1b;
+        } else {
             w = *(Vec3_51E50 *)(q + 0x174);
             func_00045CC0(Q68, &w);
             func_00045D00(Q68, &w);
@@ -213,9 +220,6 @@ void _func_00051E50(int object, int q) {
                 QI(0x98) = 0x81;
             break;
         }
-        func_00046F90(Q68, **(float **)(q + 0x4c), D_001E461C, QI(0x88), 3.4028235e38f, (void *)(q + 0x180));
-        func_0004ECA0(object, q);
-        QI(0x98) = 0x1b;
     case 0x1b:
         if ((flags & 3) && func_0004F1D0(object)) {
             if (func_000471B0(Q68, (void *)(q + 0x138), 0)) {
@@ -258,7 +262,7 @@ void _func_00051E50(int object, int q) {
         t = func_0004EF90(object);
         d = func_00012070(QF(0x158), t);
         if (d > D_001D29E0)
-            QF(0x158) = QF(0x158) + D_001D29E0;
+            QF(0x158) += D_001D29E0;
         else if (d < D_001D29DC)
             QF(0x158) = QF(0x158) - D_001D29E0;
         else
@@ -344,9 +348,11 @@ void _func_00051E50(int object, int q) {
         break;
     }
     func_0012F120(M);
-    u = *(Vec3_51E50 *)(object + 0xe8);
+    u.x = *(float *)(object + 0xe8);
+    u.y = *(float *)(object + 0xec);
+    u.z = *(float *)(object + 0xf0);
     u.y = 0.0f;
-    func_000475E0(M, &u, q + 0x138, QF(0x158), q + 0x144);
+    func_000475E0(M, &u, q + 0x138, QI(0x158), q + 0x144);
     func_0004F0F0(object, M, q);
     func_001105E0(*(int *)(object + 0x2c), M, 1);
     if (QI(0x16c))
