@@ -264,35 +264,40 @@ void func_000DED90(void)
     D_0031FDF4 = 2;
     D_0031FD24 = 0.5f;
     D_0031FCF9 = 1;
-    c = D_0031FD9C;
+    D_0031FE18 = 2;
+    D_0031FD48 = 0.5f;
+    func_00110330(D_0031FD9C, 1);
+    D_0031FCF8 = 1;
+    func_00110330(D_0031FD98, 1);
   } else if (i == 2) {
     D_0031FCF6 = 1;
     func_00110330(D_0031FD90, 1);
     D_0031FDF8 = 2;
     D_0031FD28 = 0.5f;
     D_0031FCFA = 1;
-    c = D_0031FDA0;
-  } else {
-    if (i != 3) goto skip;
+    D_0031FE18 = 2;
+    D_0031FD48 = 0.5f;
+    func_00110330(D_0031FDA0, 1);
+    D_0031FCF8 = 1;
+    func_00110330(D_0031FD98, 1);
+  } else if (i == 3) {
     D_0031FCF7 = 1;
     func_00110330(D_0031FD94, 1);
     D_0031FDFC = 2;
     D_0031FD2C = 0.5f;
     D_0031FCFB = 1;
-    c = D_0031FDA4;
+    D_0031FE18 = 2;
+    D_0031FD48 = 0.5f;
+    func_00110330(D_0031FDA4, 1);
+    D_0031FCF8 = 1;
+    func_00110330(D_0031FD98, 1);
   }
-  D_0031FE18 = 2;
-  D_0031FD48 = 0.5f;
-  func_00110330(c, 1);
-  D_0031FCF8 = 1;
-  func_00110330(D_0031FD98, 1);
-skip:
-  D_0031FE1C = D_0031FD00 == 0 ? D_001DB888 : D_001DB884;
-  D_0031FE20 = D_0031FD04 == 0 ? D_001DB888 : D_001DB884;
-  D_0031FE24 = D_0031FD08 == 0 ? D_001DB888 : D_001DB884;
-  D_0031FE28 = D_0031FD0C == 0 ? D_001DB888 : D_001DB884;
-  D_0031FE2C = D_0031FD10 == 0 ? D_001DB888 : D_001DB884;
-  D_0031FE30 = D_0031FD14 == 0 ? D_001DB888 : D_001DB884;
+  D_0031FE1C = (float)(D_0031FD00 == 0 ? (double)D_001DB888 : (double)D_001DB884);
+  D_0031FE20 = (float)(D_0031FD04 == 0 ? (double)D_001DB888 : (double)D_001DB884);
+  D_0031FE24 = (float)(D_0031FD08 == 0 ? (double)D_001DB888 : (double)D_001DB884);
+  D_0031FE28 = (float)(D_0031FD0C == 0 ? (double)D_001DB888 : (double)D_001DB884);
+  D_0031FE2C = (float)(D_0031FD10 == 0 ? (double)D_001DB888 : (double)D_001DB884);
+  D_0031FE30 = (float)(D_0031FD14 == 0 ? (double)D_001DB888 : (double)D_001DB884);
   D_0031FD64 = func_0009C590(&D_001DB87C);
 }
 
