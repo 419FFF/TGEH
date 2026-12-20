@@ -246,8 +246,29 @@ int func_00132660(int *s) {
  return (int)d;
 }
 
-void func_00132890(int p, int q) {(void)p;(void)q;}
-
+extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
+#pragma intrinsic(memcpy)
+extern "C" void __stdcall func_001649F2(int, int, int, int, char *, int);
+extern "C" void __stdcall func_0014E060(char *, char *);
+extern "C" void *__stdcall func_0014E420(char *, int);
+void __fastcall func_00132890(char *s, int unused, char *a, char *buf)
+{
+    unsigned int n = *(unsigned short *)(s + 0x28);
+    unsigned int off;
+    unsigned int i;
+    *(char **)(s + 0x44) = buf;
+    buf = buf + n * 12;
+    for (i = 0, off = 0; i < *(unsigned short *)(s + 0x28); i++, off += 12) {
+        char *dst = buf;
+        buf += *(unsigned short *)(s + 0x48) * (*(int **)(s + 0x50))[3];
+        func_001649F2(0, 0, 0, 0, *(char **)(s + 0x44) + off, 0);
+        func_0014E060(*(char **)(s + 0x44) + off, dst);
+        unsigned int len = (*(int **)(s + 0x50))[3];
+        void *src = (*(void ***)(a + 0x48))[i];
+        unsigned int sz = *(unsigned short *)(s + 0x48);
+        memcpy(func_0014E420(*(char **)(s + 0x44) + off, 0), src, sz * len);
+    }
+}
 int func_00132950(int *p) {
  int func_0013D090(void); int func_0013D0A0(int);
  int func_00116A90(int,int,int);
@@ -318,49 +339,33 @@ undefined4 func_00132B80(undefined4 param_1, undefined4 param_2)
   uint uVar4;
   int *piVar5;
   byte bVar6;
-  // Keeping stack size based on previous attempt, hoping the compiler handles it.
-  int local_c0 [47]; 
+  union { int a[46]; double d; } local_c0;
   
   bVar6 = 0;
   func_00117100();
   iVar1 = func_00126180(param_1);
   func_00117130();
   *(undefined4 *)(iVar1 + 4) = param_2;
-  uVar2 = func_00126180(param_1);
-  *(undefined4 *)(iVar1 + 0x38) = uVar2;
-  uVar2 = func_00126180(param_1);
-  *(undefined4 *)(iVar1 + 0x10) = uVar2;
-  uVar2 = func_00126180(param_1);
-  *(undefined4 *)(iVar1 + 0x14) = uVar2;
-  uVar2 = func_00126180(param_1);
-  *(undefined4 *)(iVar1 + 0x18) = uVar2;
-  uVar2 = func_00126180(param_1);
-  *(undefined4 *)(iVar1 + 0x1c) = uVar2;
-  uVar2 = func_00126180(param_1);
-  *(undefined4 *)(iVar1 + 0x20) = uVar2;
-  uVar2 = func_00126180(param_1);
-  *(undefined4 *)(iVar1 + 0x24) = uVar2;
-  uVar2 = func_00126180(param_1);
-  *(undefined4 *)(iVar1 + 0x28) = uVar2;
-  uVar2 = func_00126180(param_1);
-  *(undefined4 *)(iVar1 + 0x30) = uVar2;
-  uVar2 = func_00126180(param_1);
-  *(undefined4 *)(iVar1 + 0x48) = uVar2;
-  uVar4 = 0;
-  if (*(int *)(iVar1 + 0x44) != 0) {
-    do {
-      uVar2 = func_00126180(param_1);
-      *(undefined4 *)(*(int *)(iVar1 + 0x48) + uVar4 * 4) = uVar2;
-      uVar4 = uVar4 + 1;
-    } while (uVar4 < *(uint *)(iVar1 + 0x44));
+  *(undefined4 *)(iVar1 + 0x38) = func_00126180(param_1);
+  *(undefined4 *)(iVar1 + 0x10) = func_00126180(param_1);
+  *(undefined4 *)(iVar1 + 0x14) = func_00126180(param_1);
+  *(undefined4 *)(iVar1 + 0x18) = func_00126180(param_1);
+  *(undefined4 *)(iVar1 + 0x1c) = func_00126180(param_1);
+  *(undefined4 *)(iVar1 + 0x20) = func_00126180(param_1);
+  *(undefined4 *)(iVar1 + 0x24) = func_00126180(param_1);
+  *(undefined4 *)(iVar1 + 0x28) = func_00126180(param_1);
+  *(undefined4 *)(iVar1 + 0x30) = func_00126180(param_1);
+  *(undefined4 *)(iVar1 + 0x48) = func_00126180(param_1);
+  for (uVar4 = 0; uVar4 < *(uint *)(iVar1 + 0x44); uVar4++) {
+    *(undefined4 *)(*(int *)(iVar1 + 0x48) + uVar4 * 4) = func_00126180(param_1);
   }
-  piVar5 = local_c0;
+  piVar5 = local_c0.a;
   for (iVar3 = 0x2e; iVar3 != 0; iVar3 = iVar3 + -1) {
     *piVar5 = 0;
     piVar5 = piVar5 + (uint)bVar6 * -2 + 1;
   }
-  local_c0[0] = iVar1;
-  uVar2 = func_001329E0(local_c0);
+  local_c0.a[0] = iVar1;
+  uVar2 = func_001329E0(&local_c0);
   func_00116FB0(iVar1);
   return uVar2;
 }
@@ -400,19 +405,23 @@ void func_00132C60(S_00132C60 *p)
 }
 
 void func_00132D50(int a,int b) {
- extern int D_00331C84,D_00331C88,D_00331B84,D_00331B80;
- extern long double D_00331D60,D_0032923C;
+ extern int D_00331C84,D_00331B84,D_00331B80;
+ extern volatile int D_00331C88;
+ extern float D_00331D60,D_0032923C;
  extern unsigned char D_00331BB2,D_003268B0;
  extern int D_00331B90;
  char func_00115E70(int,void*,int);
  D_00331C84=0; D_00331C88=0;
  if(a) {
-  if(a!=D_00331B84 || D_00331D60!=D_0032923C || D_00331B80==0) {
-   D_00331BB2=D_003268B0; D_00331C84=D_00331B80;
-   if(!func_00115E70(a,&D_00331B90,0)) D_00331C84=0;
-   else {D_00331B84=a; D_00331D60=D_0032923C;}
+  if(a==D_00331B84 && (double)D_0032923C==(double)D_00331D60) {
+   D_00331C84=D_00331B80;
+   if(D_00331B80) goto next;
   }
+  D_00331BB2=D_003268B0; D_00331C84=D_00331B80;
+  if(!func_00115E70(a,&D_00331B90,0)) D_00331C84=0;
+  else {D_00331B84=a; *(int*)&D_00331D60=*(int*)&D_0032923C;}
  }
+next:
  if(b) {
   D_00331BB2=D_003268B0; D_00331C88=0;
   if(!func_00115E70(b,&D_00331B90,0)) D_00331C88=0;
