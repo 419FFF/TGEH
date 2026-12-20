@@ -180,8 +180,8 @@ void __cdecl func_00126A40(unsigned char a, unsigned char c, unsigned char b, un
   unsigned char *p6 = blue;
   unsigned int new_var;
   unsigned char r;
-  float hue;
   float saturation;
+  float hue;
   float light;
   if (a > 0)
   {
@@ -461,6 +461,10 @@ void func_001271F0(int param_1, undefined4 param_2)
   return;
 }
 
+extern "C" char* __cdecl strcpy(char*, const char*);
+extern "C" unsigned int __cdecl strlen(const char*);
+extern "C" char* __cdecl strcat(char*, const char*);
+#pragma intrinsic(strcpy, strlen, strcat)
 char* func_00127200(char* name)
 {
     char func_00131A10(char*);
@@ -475,28 +479,12 @@ char* func_00127200(char* name)
     char buf[256];
     char c;
     char* p;
-    char* q;
     int h;
     char* r;
 
-    p = name;
-    do {
-        c = *p;
-        p[buf - name] = c;
-        p++;
-    } while (c != 0);
-    p = buf;
-    q = p + 1;
-    do {
-        c = *p++;
-    } while (c != 0);
-    *(char*)((int)buf + ((int)p - (int)q) - 2) = c;
-    p = buf - 1;
-    do {
-        q = p + 1;
-        p = p + 1;
-    } while (*q != 0);
-    *(int*)p = D_001DF6E8;
+    strcpy(buf, name);
+    buf[strlen(buf) - 2] = 0;
+    strcat(buf, "bxm");
     if (func_00131A10(buf)) {
         h = func_00126120(buf);
         r = (char*)func_0012DE60(h);
@@ -519,4 +507,3 @@ char* func_00127200(char* name)
     *(short*)(r + 0x1a) = 0;
     return r;
 }
-
