@@ -65,7 +65,7 @@ char func_00127310(S127310 *p)
   return 1;
 }
 
-int _func_00127460(int p){int i;int *q;if(!p)return 0;for(i=0;i<(unsigned short)*(short*)(p+0x18);i++){int *r=(int*)(*(int*)(p+8)+i*0xc8);if(r[0x2f]){_func_0013AB30(r[0x2f]);_func_0013ADF0(r[0x2f]);r[0x2f]=0;}}q=(int*)(p+0x164);for(i=0;i<32;i++,q++){if(*q){_func_0013AB30(*q);_func_0013ADF0(*q);*q=0;}}*(short*)(p+0x1a)=0;return 1;}
+bool _func_00127460(int p){unsigned int i;int *q;if(!p)return false;for(i=0;i<*(short*)(p+0x18);i++){int *r=(int*)(*(int*)(p+8)+i*0xc8);if(r[0x2f]){_func_0013AB30(r[0x2f]);_func_0013ADF0(r[0x2f]);r[0x2f]=0;}}q=(int*)(p+0x164);for(i=0;i<32;i++,q++){if(*q){_func_0013AB30(*q);_func_0013ADF0(*q);*q=0;}}*(short*)(p+0x1a)=0;return true;}
 
 void func_00127500(int param_1, int param_2)
 {
