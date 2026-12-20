@@ -185,14 +185,15 @@ void func_000C4160(void)
 
 void func_000C4240(void)
 {
-  extern S_000C4240 D_00315450[16];
+  extern char D_00315460;
   extern char D_00315720;
   extern float D_001E461C, D_00314F68, D_00314F60, D_00314F64, D_001D4EB0;
   extern int D_00315CBC;
   int func_0012F120(...), func_0012FE20(...), func_0012F910(...), func_001105E0(...), func_00103990(...), func_0007F4C0(...), func_00110330(...);
   __declspec(align(16)) float m[16];
-  S_000C4240 *p = D_00315450;
+  char *position = &D_00315460;
   do {
+    S_000C4240 *p = (S_000C4240 *)(position - 0x10);
     if (p->on) {
       p->x = D_001E461C * p->vx + p->x;
       p->y = D_001E461C * p->vy + p->y;
@@ -213,8 +214,8 @@ void func_000C4240(void)
           func_000C40A0();
       }
     }
-    p++;
-  } while ((int)p < (int)&D_00315720 - 0x10 + 0x10 - 0x10 + 0x10 - 0x10 + 0x10 - 0x10 + 0x10 - 0x10 + 0x10 - 0x10 + 0x10 - 0x10 + 0x10 - 0x10 + 0x10);
+    position += sizeof(S_000C4240);
+  } while ((int)position < (int)&D_00315720);
 }
 
 void func_000C4370(float param_1, float param_2, float param_3)
@@ -417,6 +418,7 @@ void func_000C48B0(void)
   }
 }
 
+#pragma optimize("p", off)
 void func_000C49A0(void)
 {
   extern P_000C48B0 D_00315CE8[34];
@@ -430,9 +432,9 @@ void func_000C49A0(void)
     if (p[1].on == 0) {
       p->x = (func_00131760() * 2 - D_001D27B0) * D_001D5050 + D_00315C80;
       p->y = (func_00131760() * 2 - D_001D27B0) * D_001D2A1C + D_00315C84;
-      f = D_00315C88;
+      f = *(volatile float *)&D_00315C88;
       p[1].on = 1;
-      p->z = D_001D9CD8 + f;
+      p->z = f + 20000.0f;
       p[1].w = func_00131760() * D_001D341C + D_001D2A1C;
       *(float *)(D_002FBA90 + i * 0x30 + 0x20) = (func_00131760() + D_001D27B0) * D_001D27F8;
       char *q = D_002FBA90 + i * 0x30;
@@ -446,5 +448,6 @@ void func_000C49A0(void)
     }
   }
 }
+#pragma optimize("", on)
 struct C4160_Ent { int *obj; char active; char pad[3]; float x, y, z, vx, vy, vz; int pad2[3]; };
 extern C4160_Ent D_00315190[16];
