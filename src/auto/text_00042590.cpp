@@ -72,7 +72,7 @@ extern void (*D_002EAF80)(void *);
 extern unsigned int D_001E4618;
 extern int D_002EDCB0, D_002EDCB4, D_002EDCB8;
 extern float D_002EDCA0, D_002EDCA4, D_002EDCA8;
-#pragma optimize("gty", on)
+#pragma optimize("gpty", on)
 #pragma intrinsic(memset)
 
 void _func_00042590(int a)
@@ -92,13 +92,16 @@ void _func_00042590(int a)
     struct { int who; int obj; float pos[3]; float zero[3]; } msg;
 
     p = func_0009CC90(a, &D_001D2B50) + 0x15;
-    D_002EE848 = p[0];
-    D_002EE84C = p[1];
+    float x, y;
+    x = p[0];
+    D_002EE848 = x;
+    y = p[1];
+    D_002EE84C = y;
     D_002EE850 = ((int *)p)[2];
-    D_002EEA88 = p[0];
+    D_002EEA88 = x;
     memset(D_003080B8, 0, sizeof(D_003080B8));
-    D_002EEA8C = p[1];
-    D_002EEA90 = p[1];
+    D_002EEA8C = y;
+    D_002EEA90 = y;
     s = *(int **)(D_00307DF8 + 0x110);
     s[0x2c] = 0;
     s[0x2d] = 0;
@@ -220,7 +223,7 @@ void _func_00042590(int a)
             goto clear_timer;
         if (b[10] != 10) {
             s[0x81] = 0;
-            if (b[4] != 0 && (((float *)b)[7] != D_001D27B8 || ((float *)b)[6] != D_001D27B8))
+            if (b[4] != 0 && (((float *)b)[7] != 0.0f || ((float *)b)[6] != 0.0f))
                 func_00103990(func_001031C0(D_00307DF8, &D_001D4D0C), 0);
         }
         o = b[4];
@@ -229,7 +232,7 @@ void _func_00042590(int a)
             *((char *)s + 0x1a1) = 1;
             break;
         case 0x21:
-            if (((float *)b)[7] != D_001D27B8) {
+            if (((float *)b)[7] != 0.0f) {
                 if (!(D_00311512 & 2))
                     func_000A4010(D_0031151C - (unsigned char)(unsigned int)((float *)b)[7]);
                 func_000ECB20(0, 60.0f, 0.2f);
@@ -351,7 +354,7 @@ void _func_00042590(int a)
                     if (*((char *)s + 0x1a0))
                         break;
                     o = *(int *)(a + 0x160);
-                    if (o != 0 && *(char *)(o + 0x15) == 0x41 && *(float *)(a + 0x168) != D_001D27B8)
+                    if (o != 0 && *(char *)(o + 0x15) == 0x41 && *(float *)(a + 0x168) != 0.0f)
                         break;
                     func_0012ED20(s + 0x53, s + 0xc, -300.0f);
                     o = *(int *)(a + 0x160);
