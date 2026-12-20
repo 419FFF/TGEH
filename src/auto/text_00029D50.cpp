@@ -231,7 +231,7 @@ void func_0002A1D0(int param_1, char param_2)
 
 void func_00048640(void*,void*,void*,void*,int,int);
 extern float D_001D290C;
-void func_0002A1F0(int p){int *s=*(int**)(p+0x110);float *pf=(float*)(s+0x14);int n=*(int*)s[0x15];float f;if(--n<0){f=(float)n;f+=D_001D290C;}else f=(float)n;*pf=f;char local_c[12];func_00048640(s+0x15,pf,s+8,local_c,0,3);if(!*(char*)(s+0x16)&&!*(char*)(s[0x15]+8))*s=0;}
+void func_0002A1F0(int p){int *s=*(int**)(p+0x110);float *pf=(float*)(s+0x14);*pf=(float)(unsigned int)(*(int*)s[0x15]-1);char local_c[12];func_00048640(s+0x15,pf,s+8,local_c,0,3);if(!*(char*)(s+0x16)&&!*(char*)(s[0x15]+8))*s=0;}
 
 void func_0002A260(int param_1)
 {
