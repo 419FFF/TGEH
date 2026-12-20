@@ -298,6 +298,40 @@ void func_000D7E40(void)
         } while (i < n);
     }
 }
+
+void func_000D7EE0(void)
+{
+  extern int D_0031E508;
+  int func_000688D0(...);
+  extern float D_00307DB4;
+  extern float D_001D411C;
+  void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int param_5, char param_6);
+  int base = D_0031E508;
+  float size[2];
+  float pos[2];
+  int x, y;
+  short n;
+  func_000688D0();
+  char *e = (char *)(base + 0xeece);
+  int i = 10;
+  do {
+    if (e[-2] != 0 && e[-1] == *(char *)(base + 0xd804) && e[0] == *(char *)(base + 0xd805)) {
+      x = e[1];
+      y = e[2];
+      size[0] = 160.0f;
+      size[1] = 160.0f;
+      pos[0] = ((float)x + 0.5f) * *(float *)(base + 0xefe4) * 40.0f;
+      pos[1] = ((float)y + 0.5f) * *(float *)(base + 0xefe8) * 40.0f;
+      n = (short)((D_00307DB4 - *(float *)(e + 6)) * D_001D411C);
+      if (n < 8)
+        func_000D7540(base + 0xef44 + n * 0x14, pos, size, 4, 5, 0);
+      else
+        e[-2] = 0;
+    }
+    e += 0xc;
+  } while (--i);
+}
+
 #pragma optimize("", on)
 unsigned char func_000D7FE0(int *p){int *x;if(p[1]!=20){x=&D_001E54E8;while(*x!=-1){if(*x++==p[1])goto done;}if(*p==0)return 1;}done:return 0;}
 
