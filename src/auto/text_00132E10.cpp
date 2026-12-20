@@ -332,9 +332,47 @@ done:
   RtlLeaveCriticalSection(&D_003326AC);
 }
 
-void _func_001339F0(int a, int b, int c) { if (a != b) (void)c; }
+void __fastcall _func_001339F0(int port, int idx, int v) { extern int _D_00332458[]; extern int _D_00159EE8; extern int _D_00159EF0[]; extern int _D_001D5D08[]; extern void __stdcall _func_00149F20(int,int); extern void __stdcall _func_0014A0A0(int,int); extern void __stdcall _func_0014A0E0(int,int); extern void __stdcall _func_0014A030(int,int,int); int i = port * 32 + idx; if (_D_00332458[i] == v) return; if (idx < 12) { _D_00159EF0[i] = v; _D_00332458[i] = v; _D_00159EE8 |= 1 << port; return; } if (idx < 22) { _D_00159EF0[i] = v; _D_00332458[i] = v; _D_00159EE8 |= _D_001D5D08[idx]; return; } if (idx == 28) _func_00149F20(port, v); else if (idx == 29) _func_0014A0A0(port, v); else if (idx == 30) _func_0014A0E0(port, v); else if (idx <= 27) _func_0014A030(port, idx, v); else return; _D_00332458[i] = v; }
 
 void _func_00133AB0(unsigned char i) { extern int _D_00332380[]; extern void __stdcall _func_0014BB30(int,int); if (_D_00332380[i] != 0) { _func_0014BB30(i,0); _D_00332380[i]=0; } }
+
+extern "C" void __stdcall func_0014BB30(int, int);
+void func_00133AD0(unsigned char idx, unsigned char flags, int v)
+{
+    extern int D_00332380[];
+    extern int D_00332458[], D_0033245C[], D_00159EF0[], D_00159EF4[];
+    extern unsigned int D_00159EE8;
+    if (D_00332380[idx] != v) {
+        func_0014BB30(idx, v);
+        D_00332380[idx] = v;
+    }
+    if (flags & 1) {
+        if (D_00332458[idx * 32] != 3) {
+            D_00159EF0[idx * 32] = 3;
+            D_00332458[idx * 32] = 3;
+            D_00159EE8 |= 1 << idx;
+        }
+    } else {
+        if (D_00332458[idx * 32] != 1) {
+            D_00159EF0[idx * 32] = 1;
+            D_00332458[idx * 32] = 1;
+            D_00159EE8 |= 1 << idx;
+        }
+    }
+    if (flags & 2) {
+        if (D_0033245C[idx * 32] != 3) {
+            D_00159EF4[idx * 32] = 3;
+            D_0033245C[idx * 32] = 3;
+            D_00159EE8 |= 1 << idx;
+        }
+    } else {
+        if (D_0033245C[idx * 32] != 1) {
+            D_00159EF4[idx * 32] = 1;
+            D_0033245C[idx * 32] = 1;
+            D_00159EE8 |= 1 << idx;
+        }
+    }
+}
 
 void _func_00133BB0(void *p) { extern int _D_00331DB4; extern int _D_00332380,_D_00332384,_D_00332388,_D_0033238C; extern void *_D_003326AC; extern void __stdcall _func_0014BCE0(int,int); extern void __stdcall _func_0014BB30(int,int); extern void __stdcall _func_0014E090(void*); extern void __stdcall _func_0014DF80(int); extern void _func_00116FB0(void*); _D_00331DB4--; RtlEnterCriticalSection(&_D_003326AC); _D_00332380=0; _func_0014BCE0(0,0); _func_0014BB30(0,0); _D_00332384=0; _func_0014BCE0(1,0); _func_0014BB30(1,0); _D_00332388=0; _func_0014BCE0(2,0); _func_0014BB30(2,0); _D_0033238C=0; _func_0014BCE0(3,0); _func_0014BB30(3,0); _func_0014E090((char*)p+0x48); _func_0014E090((char*)p+0x20); if(*(int*)((char*)p+0x54))_func_0014DF80(*(int*)((char*)p+0x54)); RtlLeaveCriticalSection(&_D_003326AC); _func_00116FB0(p); }
 
@@ -348,6 +386,36 @@ unsigned char _func_00133C60(float *out,int i) {
  p[6]=0;p[7]=0;p[8]=0;p[9]=0;
  p[10]=0x3f800000;p[11]=0;p[12]=0;p[13]=0;p[14]=0x3f800000;p[15]=0; return 1;
 }
+
+extern "C" int __stdcall func_00165197(int);
+extern "C" int __stdcall func_0010C49A(unsigned int, int, int, int);
+extern "C" void __stdcall func_001649C8(unsigned int, unsigned int, unsigned int, int, int, int, void *, int, int);
+extern "C" void __stdcall func_0014E060(void *, int);
+void func_00133CF0(unsigned int w, unsigned int h, unsigned int levels, int fmt, char *obj, int mem)
+{
+    if (mem == 0) {
+        unsigned int x = w, y = h, n;
+        int bpp = func_00165197(fmt);
+        unsigned int size = 0;
+        for (n = levels; n != 0; n--) {
+            size += bpp * y * x;
+            x >>= 1;
+            y >>= 1;
+            levels--;
+        }
+        mem = func_0010C49A(size, -1, 0x1000, 0x404);
+    }
+    if (fmt != 0x30 && fmt != 0x2e) {
+        func_001649C8(w, h, levels, 0, fmt, 0, obj + 0x20, 0, 0);
+        func_0014E060(obj + 0x20, mem);
+        *(int *)(obj + 0x10) = 0;
+    } else {
+        func_001649C8(w, h, levels, 0, fmt, 0, obj + 0x34, 0, 0);
+        func_0014E060(obj + 0x34, mem);
+        *(int *)(obj + 0x10) = 1;
+    }
+}
+
 extern int _D_00332380[256];
 extern int _D_00332458[]; // Array size needs to be determined or assumed large enough (e.g., 1024)
 extern int _D_00159EF0[];
