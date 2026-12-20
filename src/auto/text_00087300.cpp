@@ -102,27 +102,32 @@ extern unsigned char D_002FDE6D[12][8];
 extern float func_00131760(void);
 extern unsigned char __ftol2(void);
 void func_00087570(void) {
-    int func_0013E3F4(void);
     int i;
     for (i = 0; i < 12; ++i) {
-        D_002FDE6C[i][0] = (unsigned char)func_0013E3F4();
-        D_002FDE68[i][0] = ((double)i * D_001D6C2C - D_001D27EC) * D_001D2A1C;
-        D_002FDE6D[i][0] = func_00131760() >= D_001D27EC ? 1 : 0xff;
+        D_002FDE6C[i][0] = (unsigned char)(int)(func_00131760() * 31.0f);
+        D_002FDE68[i][0] = (i * D_001D6C2C - D_001D27EC) * D_001D2A1C;
+        D_002FDE6D[i][0] = func_00131760() < D_001D27EC ? 1 : -1;
     }
 }
 
 void func_000875E0(void) {
- extern int D_001E3F98,D_002FDE60,D_002FDEC8,D_002FDE64,D_001D6744,D_001D2868,D_001D411C;
- extern int func_0008C380(...),func_00131230(...),func_00131250(...),func_00087570(...);
- extern float D_002FDDE0,D_002FDDDC;
- float v; int i; int cfg[14];
- cfg[0]=D_001E3F98;cfg[1]=0x41200000;cfg[2]=0xffa061ff;cfg[3]=0xff7fb6f5;cfg[4]=0;cfg[5]=0x40000000;cfg[6]=12;
+ extern int D_001E3F98,D_002FDE60,D_002FDEC8,D_002FDE64;
+ extern int func_0008C380(...);
+ extern void func_00087570(void);
+ extern float func_00131230(float), func_00131250(float);
+ extern float D_002FDDE0[],D_002FDDDC[];
+ int cfg[10]; int i; float v;
+ cfg[0]=D_001E3F98;cfg[1]=0x41200000;cfg[2]=0xffa061ff;cfg[3]=0xff7fb6f5;*(float*)&cfg[4]=0;cfg[5]=0x40000000;cfg[6]=12;
  *((char*)&cfg[7])=0;*((char*)&cfg[7]+1)=0;*((char*)&cfg[7]+2)=0;*((char*)&cfg[7]+3)=0;*((char*)&cfg[7]+4)=0;*((char*)&cfg[7]+5)=0;cfg[9]=1;
  D_002FDE60=func_0008C380(cfg);D_002FDEC8=0;D_002FDE64=0;
- for(i=0;i<16;i++){v=(float)i*(float)D_001D6744*(float)D_001D2868;
- *(float*)((char*)&D_002FDDE0+i*8)=(float)func_00131230(v)*(float)D_001D411C;
- *(float*)((char*)&D_002FDDDC+(i+1)*8)=(float)func_00131250(v)*(float)D_001D411C;}
+ for(i=0;i<16;i++){
+  float t=i*0.0625f;
+  v=t*6.2831855f;
+  D_002FDDE0[i*2]=func_00131230(v)*15.0f;
+  D_002FDDDC[(i+1)*2]=func_00131250(v)*15.0f;
+ }
  func_00087570();
+ cfg[0]=0;
 }
 
 void func_000876D0(const float *origin, const float *target)
