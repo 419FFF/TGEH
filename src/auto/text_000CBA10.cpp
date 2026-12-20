@@ -164,11 +164,11 @@ void _func_000CC190(void)
         func_00110060(h, local.mat);
         D_00318D40[i * 5] = h;
         if (i == 7) {
-            double distance = (double)*(float *)(h + 0x10) * 2.0;
+            float radius = *(float *)(h + 0x10);
             local.v[0] = -1.0f;
             local.v[1] = 0.0f;
             local.v[2] = 0.0f;
-            func_0012ECA0(local.v, (float)distance);
+            func_0012ECA0(local.v, radius + radius);
             func_0012F610(local.v, local.mat);
             func_0012E590(local.out, local.v);
             D_00318DE0 = 0;
