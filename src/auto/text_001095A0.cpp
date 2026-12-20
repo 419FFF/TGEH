@@ -5,7 +5,7 @@ extern "C" __declspec(dllimport) int __stdcall IoCreateSymbolicLink(void *, void
 extern "C" __declspec(dllimport) int *LaunchDataPage;
 extern "C" int __stdcall _ExQueryNonVolatileSetting(int, void *, void *, int, int);
 extern "C" __declspec(dllimport) long __stdcall NtSetEvent(void *, void *);
-extern "C" __declspec(dllimport) int __stdcall NtOpenSymbolicLinkObject(int *, unsigned int, void *);
+extern "C" __declspec(dllimport) int __stdcall NtOpenSymbolicLinkObject(void *, void *);
 extern "C" __declspec(dllimport) int __stdcall NtQuerySymbolicLinkObject(int, void *, unsigned int *);
 extern "C" __declspec(dllimport) int __stdcall NtClose(int);
 extern "C" __declspec(dllimport) int __stdcall RtlInitAnsiString(void*, const char*);
@@ -123,7 +123,8 @@ void _func_00109830(void)
   }
 }
 #pragma optimize("", on)
-void _func_001099A0(void) { extern unsigned int D_00313A70,D_00332730; int func_000B0730(...); int func_000B09A0(...); unsigned int x[27]={0}; x[4]=2;x[5]=2;x[6]=1;D_00313A70=1;x[1]=0x280;x[2]=0x1e0;x[3]=0x20;x[7]=0x2800000;x[8]=30000;x[9]=0x20;x[16]=0x400000;x[12]=8;D_00332730=0;func_000B0730(x);for(;;)func_000B09A0(); }
+extern "C" void *memset(void *, int, unsigned int);
+void _func_001099A0(void) { extern int D_00313A70; extern volatile int D_00332730; int func_000B0730(...); int func_000B09A0(...); int x[27]; memset(x,0,sizeof(x)); x[4]=2;x[5]=2;D_00313A70=x[6]=1;x[1]=640;x[2]=480;x[3]=x[9]=32;x[7]=0x2800000;x[8]=30000;x[15]=0x400000;x[11]=8;D_00332730=0;func_000B0730(x);for(;;)func_000B09A0(); }
 
 #pragma optimize("sy", on)
 void __stdcall func_00109A27(unsigned int a,unsigned int b) { extern unsigned int D_001E3604,D_001E3608; int __stdcall _func_0010A6EB(unsigned int,unsigned int,int,int); unsigned int* p=&D_001E3604; while(p<&D_001E3608) { if(*p) { ((void (__stdcall *)(unsigned int,unsigned int,int,int))*p)(a,b,1,0); return; } p++; } _func_0010A6EB(a,b,0,0); }
@@ -424,8 +425,38 @@ extern "C" __declspec(dllimport) int __stdcall RtlInitAnsiString(void*, const ch
 extern "C" __declspec(dllimport) int __stdcall NtOpenFile(int*, unsigned int, void*, void*, unsigned int, unsigned int);
 extern "C" __declspec(dllimport) int __stdcall NtQueryVolumeInformationFile(int, void*, void*, unsigned int, unsigned int);
 extern "C" __declspec(dllimport) int __stdcall NtClose(int);
-int __stdcall func_0010A157(int path) { int __stdcall func_0010AAD1(int);int func_0010AA7B(void);int __stdcall func_0010AAA3(int);char name[8];int io[2];int oa[4];int info[24];int r;RtlInitAnsiString(name,(char*)path);oa[0]=-3;oa[1]=(int)name;oa[2]=0x40;r=NtOpenFile(&path,0x100001,oa,io,3,0x800021);if(r<0){func_0010AAD1(r);if(func_0010AA7B()==2)func_0010AAA3(3);return 0;}r=NtQueryVolumeInformationFile(path,io,info,0x18,3);NtClose(path);if(r<0){func_0010AAD1(r);return 0;}return info[4]*info[5];}
-
+#pragma optimize("s", on)
+int __stdcall func_0010A157(const char *path)
+{
+    struct L { unsigned int info[6]; int root; void *ansiPtr; unsigned int attr; unsigned char io[8]; unsigned char ansi[8]; } l;
+    extern void (__stdcall * __imp__RtlInitAnsiString)(void*, const char*);
+    extern int (__stdcall * __imp__NtOpenFile)(void*, unsigned int, void*, void*, unsigned int, unsigned int);
+    extern int (__stdcall * __imp__NtQueryVolumeInformationFile)(void*, void*, void*, unsigned int, unsigned int);
+    extern int (__stdcall * __imp__NtClose)(void*);
+    extern void __stdcall _func_0010AAD1(int);
+    extern int _func_0010AA7B(void);
+    extern void __stdcall _func_0010AAA3(int);
+    int status;
+    __imp__RtlInitAnsiString(l.ansi, path);
+    l.ansiPtr = l.ansi;
+    l.root = -3;
+    l.attr = 0x40;
+    status = __imp__NtOpenFile(&path, 0x100001, &l.root, l.io, 3, 0x800021);
+    if (status < 0) {
+        _func_0010AAD1(status);
+        if (_func_0010AA7B() == 2)
+            _func_0010AAA3(3);
+        return 0;
+    }
+    status = __imp__NtQueryVolumeInformationFile((void*)path, l.io, l.info, 0x18, 3);
+    __imp__NtClose((void*)path);
+    if (status < 0) {
+        _func_0010AAD1(status);
+        return 0;
+    }
+    return l.info[4] * l.info[5];
+}
+#pragma optimize("", on)
 int _func_0010A1F6(void) { extern void _func_0010B733(void);extern void _func_0010B1BB(void);extern void _func_0010B6A6(void);extern void _func_0010B64E(void);extern void _func_001099A0(int,int,int);extern int __stdcall _func_0010B145(int,int,int);extern unsigned int D_003252D4;extern char* __stdcall NtCurrentTeb(void);_func_0010B733();_func_0010B1BB();char*t=NtCurrentTeb();int* p=*(int**)(*(int*)(t+0x20)+0x250);char*q=p?*(char**)((char*)p+0x24):0;if(q){int d=*(int*)(*(int*)(t+4)+D_003252D4*4)-*(int*)(t+0x50);*q=1;*(int*)(q+4)=d+8;}_func_0010B6A6();_func_0010B64E();_func_001099A0(0,0,0);_func_0010B145(1,1,0);return 0;}
 
 #pragma optimize("s", on)
@@ -538,19 +569,19 @@ int __stdcall func_0010A3F2(int *result, int *status, int *buffer)
     memcpy(buffer, (char *)p + 0x400, 0xc00);
   return active;
 }
-#pragma optimize("y", on)
+#pragma optimize("s", on)
 int __stdcall func_0010A456(char *out,unsigned int capacity) {
  extern int __stdcall func_0010AA16(char*,char*,unsigned int);extern int D_001E62C8,D_001DED54;
- union {char data[0x210];struct{unsigned short len,max;char*buf;} us;} u;
- struct OA{int length;int name;int attrs;} oa;int result;
- out[0]=0;oa.length=0;oa.name=(int)&D_001E62C8;oa.attrs=0x40;
- result=NtOpenSymbolicLinkObject((int*)&out,0x40,&oa);
- if(result>=0){u.us.len&=0;u.us.max=0x208;u.us.buf=u.data;result=NtQuerySymbolicLinkObject(*(int*)&out,&u.us,0);NtClose(*(int*)&out);if(result>=0){unsigned int n=u.us.len+1;if(capacity>=n)return func_0010AA16(out,u.data,n);}}
- return func_0010AA16(out,(char*)&D_001DED54,capacity);
+ extern int (__stdcall *__imp__NtOpenSymbolicLinkObject)(void*,void*);extern int (__stdcall *__imp__NtQuerySymbolicLinkObject)(void*,void*,void*);extern int (__stdcall *__imp__NtClose)(void*);
+ struct US{unsigned short len,max;char*buf;} us; struct OA{int root;void*name;int attrs;} oa; char data[0x208]; int result; char *dst=out;
+ oa.root=0;dst[0]=0;oa.attrs=0x40;oa.name=&D_001E62C8;
+ result=__imp__NtOpenSymbolicLinkObject(&out,&oa);
+ if(result>=0){us.len=0;us.buf=data;us.max=0x208;result=__imp__NtQuerySymbolicLinkObject(out,&us,0);__imp__NtClose(out);if(result>=0){if(capacity>=us.len+1u)return func_0010AA16(dst,data,capacity);}}
+ return func_0010AA16(dst,(char*)&D_001DED54,capacity);
 }
-
+#pragma optimize("", on)
 void __stdcall func_0010A4E8(char *a,char *b) {
- int *page=(int*)*LaunchDataPage; int n1,n2; char c; char *p;
+ int *page=(int*)*LaunchDataPage; unsigned int n1,n2; char c; char *p;
  p=a+1; do { c=*a++; } while(c); n1=(int)(a-p);
  p=b+1; do { c=*b++; } while(c); n2=(int)(b-p);
  if(n1+n2+8>=0x1ec) return;
@@ -559,7 +590,6 @@ void __stdcall func_0010A4E8(char *a,char *b) {
  p=a-n1-1; int d=(int)x-(int)p; do { c=*p; *(p+d)=c; ++p; } while(c);
  p=b-n2-1; d=(int)(x+n1)-(int)p; do { c=*p; *(p+d)=c; ++p; } while(c);
 }
-
 #pragma optimize("", on)
 extern undefined4 *__imp__LaunchDataPage;
 extern void* __imp__MmAllocateContiguousMemory();
