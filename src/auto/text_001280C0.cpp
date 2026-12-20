@@ -206,10 +206,8 @@ int func_001286C0(int p) { int func_0010F750(...); extern void func_0011C3B0(...
 
 void func_00128710(int base,int idx,unsigned int *d) { int func_0011BF40(...),func_0011BDD0(...),func_00148AE0(...); int v=func_0011BF40(d[0],0); int p=base+idx*20; *(int *)(p+0xec)=v; *(int *)(p+0xf8)=d[2]; *(int *)(p+0xfc)=d[3]; *(int *)(p+0xf4)=d[1]; int x=func_0011BDD0(v,0); if(x) *(int *)(base+0x104)=func_00148AE0(x); --*(short *)(*(int *)(p+0xec)+0x2a); }
 
-#pragma optimize("t", off)
-#pragma optimize("y", on)
-void func_00128780(int base,int idx,unsigned int *d) { int func_0011B820(...); int p=base+idx*20; *(int *)(p+0xec)=func_0011B820(d[0]); *(int *)(p+0xf8)=d[2]; *(int *)(p+0xfc)=d[3]; *(int *)(p+0xf4)=d[1]; *(unsigned char *)(base+0x21)|=0x40; }
 #pragma optimize("", on)
+void func_00128780(int base,int idx,unsigned int *d) { int func_0011B820(unsigned int); int *p=(int *)(base+idx*20); p[0xec/4]=func_0011B820(d[0]); p[0xf8/4]=d[2]; p[0xfc/4]=d[3]; p[0xf4/4]=d[1]; *(unsigned short *)(base+0x20)|=0x4000; }
 void func_001287D0(int param_1, int param_2, int param_3)
 {
   int func_0011BCA0(...);
@@ -229,15 +227,9 @@ void func_00128830(int a0) {
     D_00331B04 = a0;
 }
 
-void _func_00128840(int param_1, float param_2)
-{
-  void _func_0013AC00(int, float);
-  *(float *)(param_1 + 0x100) = (float)(double)param_2;
-  if (*(int *)(param_1 + 0xf0) != 0) {
-    _func_0013AC00(*(int *)(param_1 + 0xf0), (float)((double)param_2 * (double)*(float *)(param_1 + 0xf4)));
-  }
-}
-
+#pragma optimize("p", off)
+void _func_00128840(int p,volatile float v){void _func_0013AC00(int,float);*(float*)(p+0x100)=(float)(long double)v; int h=*(int*)(p+0xf0); if(h){ _func_0013AC00(h,(float)((long double)v * *(float*)(p+0xf4)));}}
+#pragma optimize("", on)
 void func_00128870(int param_1, undefined4 param_2)
 {
   int func_0013AC20(...);
@@ -285,8 +277,16 @@ void func_00128920(int p, bool b)
 }
 
 void func_0013AC50(int);
-void func_00128960(int p, float v) { *(float *)(p+0x10c)=(float)(long double)v; int q=*(int *)(p+0xf0); if(q) func_0013AC50(q); }
-
+#pragma optimize("p", on)
+void func_00128960(int p, float v)
+{
+    void func_0013AC50(int, float);
+    *(volatile float *)(p + 0x10c) = v;
+    p = *(int *)(p + 0xf0);
+    if (p)
+        func_0013AC50(p, v);
+}
+#pragma optimize("", on)
 void func_00128990(int param_1, char param_2)
 {
   if (param_2 != '\0') {
@@ -534,9 +534,34 @@ void func_00128EE0(int param_1, unsigned int *param_2)
   int iVar4;
   int local_8;
   unsigned int local_4;
-  for (uVar3 = 0; uVar3 < 26; uVar3++) param_2[uVar3] = 0xff7fffff;
-  local_4 = 0;
   pi = *(unsigned short **)((char *)param_2 + 0x6c);
+  puVar2[0] = 0xff7fffff;
+  puVar2[1] = 0xff7fffff;
+  puVar2[2] = 0xff7fffff;
+  puVar2[3] = 0xff7fffff;
+  puVar2[4] = 0xff7fffff;
+  puVar2[5] = 0xff7fffff;
+  puVar2[6] = 0xff7fffff;
+  puVar2[7] = 0xff7fffff;
+  puVar2[8] = 0xff7fffff;
+  puVar2[9] = 0xff7fffff;
+  puVar2[10] = 0xff7fffff;
+  puVar2[11] = 0xff7fffff;
+  puVar2[12] = 0xff7fffff;
+  puVar2[13] = 0xff7fffff;
+  puVar2[14] = 0xff7fffff;
+  puVar2[15] = 0xff7fffff;
+  puVar2[16] = 0xff7fffff;
+  puVar2[17] = 0xff7fffff;
+  puVar2[18] = 0xff7fffff;
+  puVar2[19] = 0xff7fffff;
+  puVar2[20] = 0xff7fffff;
+  puVar2[21] = 0xff7fffff;
+  puVar2[22] = 0xff7fffff;
+  puVar2[23] = 0xff7fffff;
+  puVar2[24] = 0xff7fffff;
+  puVar2[25] = 0xff7fffff;
+  local_4 = 0;
   if (*(unsigned short *)((char *)param_2 + 0x68) != 0) {
     do {
       local_8 = 3;
@@ -545,11 +570,13 @@ void func_00128EE0(int param_1, unsigned int *param_2)
         uVar3 = 0;
         iVar4 = (unsigned int)*puVar5 * 0x68;
         do {
-          if ((double)*(float *)(*(int *)(param_1 + 8) + iVar4) > (double)*(float *)&puVar2[uVar3]) {
-            puVar2[uVar3] = *(unsigned int *)(*(int *)(param_1 + 8) + iVar4);
+          unsigned int *value1 = (unsigned int *)(*(int *)(param_1 + 8) + iVar4);
+          if ((double)*(float *)value1 > (double)*(float *)&puVar2[uVar3]) {
+            puVar2[uVar3] = *value1;
           }
-          if ((double)*(float *)(*(int *)(param_1 + 8) + 4 + iVar4) > (double)*(float *)&puVar2[uVar3 + 1]) {
-            puVar2[uVar3 + 1] = *(unsigned int *)(*(int *)(param_1 + 8) + 4 + iVar4);
+          unsigned int *value2 = (unsigned int *)(*(int *)(param_1 + 8) + 4 + iVar4);
+          if ((double)*(float *)value2 > (double)*(float *)&puVar2[uVar3 + 1]) {
+            puVar2[uVar3 + 1] = *value2;
           }
           uVar3 = uVar3 + 2;
           iVar4 = iVar4 + 8;
