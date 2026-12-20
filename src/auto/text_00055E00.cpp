@@ -6,7 +6,32 @@
 void _func_00055E00(int arg) { extern int D_00307D10; extern void func_000487A0(int, int); extern void func_00116FB0(int); func_000487A0(D_00307D10, *(int*)(*(int*)(arg + 0x110) + 0x68)); func_00116FB0(*(int*)(arg + 0x110)); }
 
 #pragma optimize("y", on)
-void _func_00055E30(int value, void* object) { int i=0; void* a=*(void**)((char*)object+0x68); *(int*)((char*)object+0x98)=0x6f; *(unsigned char*)((char*)object+0x12c)=0xff; void* b=*(void**)((char*)a+8); int n=*(int*)((char*)b+0xd4); if(n) { do { if(value==*(int*)(*(int*)((char*)b+0xd8)+i*8)) *(unsigned char*)((char*)object+0x12c)=(unsigned char)i; ++i; b=*(void**)((char*)*(void**)((char*)object+0x68)+8); } while(i!=*(int*)((char*)b+0xd4)); } }
+void _func_00055E30(int value, char *object)
+{
+  int i = 0;
+  char *new_var;
+  char *a = *((char **) (object + 0x68));
+  char *b;
+  int n;
+  *((int *) (object + 0x98)) = 0x6f;
+  *((unsigned char *) (object + 0x12c)) = 0xff;
+  b = *((char **) (a + 8));
+  n = *((int *) (b + 0xd4));
+  if (n)
+  {
+    do
+    {
+      new_var = object + 0x68;
+      if (value == (*((int *) ((*((char **) ((*((char **) (a + 8))) + 0xd8))) + (i * 8)))))
+      {
+        *((unsigned char *) (object + 0x12c)) = (unsigned char) i;
+      }
+      ++i;
+      b = *((char **) ((*((char **) new_var)) + 8));
+    }
+    while (i != (*((int *) (b + 0xd4))));
+  }
+}
 
 #pragma optimize("y", on)
 void func_000567A0(char* actor)
@@ -153,12 +178,11 @@ char func_00056C00(char* a, char* b)
         v[0] = *(int*)(a + 0xf4);
         v[1] = *(int*)(a + 0xfc);
         double d = func_0012E910(v);
-        *(float*)(b + 0x88) = (float)(d + d);
-        if (d + d == D_001D27B8) {
+        *(float*)(b + 0x88) = d + d;
+        if (!(d + d != D_001D27B8)) {
             v[0] = *(int*)(a + 0x30);
             v[1] = *(int*)(a + 0x38);
-            d = func_0012E910(v);
-            *(float*)(b + 0x88) = (float)(d + d);
+            *(float*)(b + 0x88) = func_0012E910(v) * 2;
         }
         b[0x172] = 0;
     }
