@@ -611,36 +611,34 @@ done:
 }
 #pragma optimize("", on)
 extern "C" void *memcpy(void *, const void *, unsigned int);
-#pragma intrinsic(memcpy)
+#pragma optimize("s", on)
 #pragma optimize("y", off)
 int __stdcall func_0010A3F2(int *result, int *status, int *buffer)
 {
   int *p;
-  unsigned int *q;
+  char *q;
   int active;
-  *status |= -1;
+  *status = -1;
   active = 0;
   *result = active;
-  if ((int)LaunchDataPage != active && (p = (int *)*LaunchDataPage) != (int *)active) {
-    q = (unsigned int *)((char *)p + 0x214);
+  if (&LaunchDataPage != 0 && LaunchDataPage != 0) {
+    p = (int *)LaunchDataPage;
+    q = (char *)p + 0x214;
     if (*q & 1) {
-      q++;
-      *status = *q;
-      q++;
-      active = 0;
+      q += 4;
+      *status = *(int *)q;
+      q += 4;
       *result = (int)q;
-      active++;
+      active = 1;
     } else {
       *status = *p;
     }
-  } else {
-    p = status;
   }
   if (*status != -1)
     memcpy(buffer, (char *)p + 0x400, 0xc00);
   return active;
 }
-#pragma optimize("s", on)
+#pragma optimize("", on)
 int __stdcall func_0010A456(char *out,unsigned int capacity) {
  extern int __stdcall func_0010AA16(char*,char*,unsigned int);extern int D_001E62C8,D_001DED54;
  char *dst=out; struct US{unsigned short len,max;char*buf;} us; struct OA{int root;void*name;int attrs;} oa; char data[0x208]; int result; unsigned int n;
