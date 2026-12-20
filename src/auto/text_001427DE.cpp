@@ -97,9 +97,9 @@ void _func_00142ACC(void) {
   __try {
    D_002E8F0C();
   } __except (1) {
-   func_00142A90();
   }
  }
+ func_00142A90();
 }
 
 void _func_00142B4C(void) { volatile unsigned int local_20,local_10,local_0c; local_20=0; local_10=0; local_0c=0; }
@@ -165,7 +165,36 @@ int _func_00142D56(double x) {
     return 0;
 }
 
-double _func_00142DB1(double x, int *exp) { *exp=0; return x; }
+double _func_00142DB1(double x, int *pexp) {
+    extern double _D_001DF1B0;
+    double man;
+    int exp;
+    if (x == _D_001DF1B0) {
+        man = 0.0;
+        exp = 0;
+    } else if ((((unsigned short *)&x)[3] & 0x7ff0) == 0 &&
+               ((((unsigned int *)&x)[1] & 0xfffff) || ((unsigned int *)&x)[0])) {
+        int neg;
+        exp = -1021;
+        neg = x < _D_001DF1B0;
+        do {
+            ((unsigned int *)&x)[1] <<= 1;
+            if (((unsigned char *)&x)[3] & 0x80)
+                ((unsigned int *)&x)[1] |= 1;
+            ((unsigned int *)&x)[0] <<= 1;
+            exp--;
+        } while (!(((unsigned char *)&x)[6] & 0x10));
+        ((unsigned char *)&x)[6] &= 0xef;
+        if (neg)
+            ((unsigned char *)&x)[7] |= 0x80;
+        man = _func_00142D2C(x, 0);
+    } else {
+        man = _func_00142D2C(x, 0);
+        exp = ((*(unsigned int *)((char *)&x + 6) >> 4) & 0x7ff) - 0x3fe;
+    }
+    *pexp = exp;
+    return man;
+}
 
 void __cdecl _func_00142E65(unsigned int *param_1, unsigned int *param_2, unsigned int param_3, int param_4, double *param_5, double *param_6)
 {
@@ -430,19 +459,17 @@ double _func_0014343C(int flags, unsigned int opcode, double arg, double res, un
     extern int _func_001432F6(void *);
     extern int _func_001434F3(unsigned int, unsigned int *);
     void *type;
-    __declspec(align(16)) struct { unsigned int pad[16]; unsigned int f40; unsigned int rest[11]; } rec;
     if (!_func_00143109(flags, &res, cw)) {
+        __declspec(align(16)) struct { unsigned int pad[16]; unsigned int f40; unsigned int rest[11]; } rec;
         rec.f40 &= ~1u;
         _func_00142E65(&rec, &cw, flags, opcode, &arg, &res);
     }
     type = _func_0014331E(flags);
-    if (_D_002E9688 == 0 && type) {
+    if (_D_002E9688 == 0 && type)
         return _func_0014334B(type, opcode, arg, 0.0, res, cw);
-    } else {
-        _func_001432F6(type);
-        _func_001434F3(cw, &_D_0000FFFF);
-        return res;
-    }
+    _func_001432F6(type);
+    _func_001434F3(cw, &_D_0000FFFF);
+    return res;
 }
 
 int func_001434DC(void)
