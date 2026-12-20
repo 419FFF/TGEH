@@ -58,6 +58,34 @@ L1:
   func_0011E4A0(x, y, x + *param_3, y + param_3[1], &A0, &B0, 0, 1.0f);
 }
 
+extern "C" double __cdecl fabs(double);
+void func_000D76B0(void)
+{
+  extern float D_001D27B8;
+  extern float D_001D27B0;
+  extern char D_001DB1E8[];
+  int *func_000D72B0(char *, float *, int, int);
+  int func_001031C0(int, char *, float);
+  void func_001031A0(int);
+  char *g = (char *)D_0031E508;
+  float sum = D_001D27B8;
+  float tmp = sum;
+  char *p = g + 0xe955;
+  int i = 0x32;
+  do {
+    if (*(int *)(p + 7) != 0) {
+      if (*func_000D72B0(p - 1, &tmp, 0, 0) == 2 && g[0xd804] == p[-1] && g[0xd805] == p[0]) {
+        sum += D_001D27B0 / (float)(fabs((float)(g[0xd807] - p[2])) + fabs((float)(g[0xd806] - p[1])));
+      }
+    }
+    p += 0x1c;
+  } while (--i);
+  tmp = sum;
+  if (sum > D_001D27B0)
+    tmp = 1.0f;
+  func_001031A0(func_001031C0(*(int *)(g + 0xefec), D_001DB1E8, tmp));
+}
+
 void func_000D7790(void)
 {
   extern int D_0031E508;
@@ -128,6 +156,30 @@ void func_000D78C0(void)
 }
 
 char func_000D79D0(signed char *a,signed char *b,int value){char *base=(char*)D_0031E508;int off=(((a[0]*6+a[1])*16+a[2])*12+a[3])*12;if(*(int*)(base+off+4)==value)((int*)((char*)D_0031E508+off))[1]=0;if(b[0]==1&&b[1]==5&&b[3]==11&&b[2]>=9&&b[2]<=10){*base=1;return 1;}*(int*)((char*)D_0031E508+(((b[0]*6+b[1])*16+b[2])*12+b[3])*12+4)=value;return *base;}
+
+void func_000D7A80(void)
+{
+  extern int D_0031E508;
+  extern float D_00307DB4;
+  int func_000688D0(...);
+  void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int param_5, char param_6);
+  int base = D_0031E508;
+  float size[2];
+  float pos[2];
+  int x, y;
+  unsigned int f;
+  if (*(char *)(base + 0xda98) == 0) return;
+  f = (unsigned int)((D_00307DB4 - *(float *)(base + 0xda8c)) * 20.0f);
+  if (f >= 8) f = 0;
+  x = *(char *)(base + 0xd806);
+  y = *(char *)(base + 0xd807);
+  size[0] = *(float *)(base + 0xefe4) * 40.0f;
+  size[1] = *(float *)(base + 0xefe8) * 40.0f;
+  pos[0] = ((float)x + 0.5f) * *(float *)(base + 0xefe4) * 40.0f;
+  pos[1] = ((float)y + 0.5f) * *(float *)(base + 0xefe8) * 40.0f;
+  func_000688D0();
+  func_000D7540(base + 0xd80c + (f + *(char *)(base + 0xda90) * 8) * 0x14, pos, size, 4, 5, 0);
+}
 
 #pragma optimize("y", on)
 void func_000D7B60(void)
