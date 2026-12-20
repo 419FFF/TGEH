@@ -126,9 +126,9 @@ void func_00048510(int *p, float *q, float *out, int n, float v)
   int func_0011F270(...);
   float func_0012E940(...);
   int func_0012ED20(int, float*, float);
-  float dir[3];
+  float dir[4];
   float len;
-  float tmp[3];
+  float tmp[4];
   if (((char*)p)[5]) v = (float)-(longdouble)v;
   func_0011F270(*p, *(int*)q, tmp, dir);
   len = (float)(longdouble)func_0012E940(dir);
@@ -138,16 +138,14 @@ void func_00048510(int *p, float *q, float *out, int n, float v)
   *q = v;
   if (((char*)p)[4]) {
     int *s = (int*)*p;
-    int k = *s - 1;
-    longdouble m = k;
-    if (k < 0) m += D_001D290C;
+    unsigned int k = (unsigned int)*s - 1;
+    float m = k;
     if (v >= m) { *q = (float)(m + m - v); ((char*)p)[5] = 1; }
-    if (!(*q > D_001D27B8)) { *q = (float)-(longdouble)*q; ((char*)p)[5] = 0; }
+    if (*q <= D_001D27B8) { *q = (float)-(longdouble)*q; ((char*)p)[5] = 0; }
   } else {
     int *s = (int*)*p;
     if (((char*)s)[8]) {
-      longdouble m = *s;
-      if (*s < 0) m += D_001D290C;
+      float m = *(unsigned int *)s;
       if (v >= m) *q = (float)(v - m);
     }
   }
