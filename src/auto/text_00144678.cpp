@@ -232,10 +232,18 @@ void _func_00144D34(unsigned int a0,unsigned int a1) { extern int D_002E9288; in
 #pragma optimize("", off)
 extern "C" void __cdecl _func_0014581B(void*, void*, int, int, int, int, int);
 extern "C" void __cdecl _func_00144D1E(void*, int);
-#pragma optimize("y", off)
-void _func_00144D4A(int a, int b) { unsigned int x[4]; _func_0014581B(x, &x[3], b, 0, 0, 0, 0); _func_00144D1E(x, a); }
-
 #pragma optimize("g", on)
+void func_00144D4A(int destination, int source)
+{
+    int func_0014581B(...);
+    int func_00144D1E(...);
+    struct {
+        int value[3];
+        int status;
+    } local;
+    func_0014581B(local.value, &local.status, source, 0, 0, 0, 0);
+    func_00144D1E(local.value, destination);
+}
 void func_00144D77(int destination, int source)
 {
     int func_0014581B(...);
