@@ -20,6 +20,33 @@ int _func_001453C0(...); int _func_001456B2(int *s) { int r=0; int fl=s[3]; if((
 
 int _func_001456B2(...); int _func_001469D1(...); int _func_0014570F(int p) { if(_func_001456B2(p)) return -1; if((*(unsigned char *)(p+0xd)&0x40)!=0) return _func_001469D1(*(int *)(p+0x10)) ? -1 : 0; return 0; }
 
+extern "C" void func_00143691(int);
+extern "C" void func_00145809(void);
+extern "C" void func_001414A2(int, void *);
+extern "C" void func_001414F4(int, void *);
+extern "C" int func_0014570F(void *);
+int func_0014573D(int mode)
+{
+    extern int D_0037C414; extern char **D_0037C410;
+    int count = 0, err = 0, i;
+    func_00143691(1);
+    __try {
+        for (i = 0; i < D_0037C414; i++) {
+            if (D_0037C410[i] && (*(int *)(D_0037C410[i] + 0xc) & 0x83)) {
+                func_001414A2(i, D_0037C410[i]);
+                __try {
+                    if (*(int *)(D_0037C410[i] + 0xc) & 0x83) {
+                        if (mode == 1) { if (func_0014570F(D_0037C410[i]) != -1) count++; }
+                        else if (mode == 0 && (*(int *)(D_0037C410[i] + 0xc) & 2)) { if (func_0014570F(D_0037C410[i]) == -1) err = -1; }
+                    }
+                } __finally { func_001414F4(i, D_0037C410[i]); }
+            }
+        }
+    } __finally { func_00145809(); }
+    if (mode == 1) return count;
+    return err;
+}
+
 void func_00145809(void) {
     int func_001435DF(...);
     func_001435DF(1);
@@ -131,7 +158,7 @@ void _func_00145DBA(void) { extern void _func_00145D8E(int); extern void (__cdec
 
 extern int __stdcall func_00147C34(int, int);
 int __stdcall func_00147C34(int,int);
-int func_00145DDC(int a, int b) { int result=0; if (func_00147C34(b,a)==0) result=1; return result; }
+int _func_00145DDC(int a, int b) { extern int __stdcall func_00147C34(int, int); int r = 1; if (func_00147C34(a, b)) r = 0; return r; }
 
 #pragma optimize("sy", on)
 int _func_00145DF7(int a, int b) { extern int __stdcall func_00147C99(int, int); int r = 1; if (func_00147C99(a, b)) r = 0; return r; }
@@ -384,14 +411,38 @@ void func_001463C7(uint *param_1)
 
 void _func_001463F5(unsigned int *p) { unsigned int low=p[0]; unsigned int mid=p[1]; unsigned int high=p[2]; p[1]=(mid>>1)|(high<<31); p[0]=(low>>1)|(mid<<31); p[2]=high>>1; }
 
-void _func_00146422(char *param_1,int param_2,uint *param_3)
+#pragma optimize("s", on)
+void func_00146422(char *manptr, unsigned int manlen, uint *ld12)
 {
-    if (param_2 != 0) {
-        param_3[0] = 0;
-        param_3[1] = 0;
-        param_3[2] = 0;
+    struct L12 { uint w[3]; } tmp;
+    unsigned short expn = 0x404e;
+    ld12[0] = 0;
+    ld12[1] = 0;
+    ld12[2] = 0;
+    for (; manlen > 0; manlen--, manptr++) {
+        tmp = *(L12 *)ld12;
+        func_001463C7(ld12);
+        func_001463C7(ld12);
+        func_00146369((undefined4 *)ld12, (undefined4 *)&tmp);
+        func_001463C7(ld12);
+        tmp.w[0] = (int)*manptr;
+        tmp.w[1] = 0;
+        tmp.w[2] = 0;
+        func_00146369((undefined4 *)ld12, (undefined4 *)&tmp);
     }
+    while (ld12[2] == 0) {
+        ld12[2] = ld12[1] >> 16;
+        ld12[1] = (ld12[1] << 16) | (ld12[0] >> 16);
+        ld12[0] <<= 16;
+        expn -= 16;
+    }
+    while ((ld12[2] & 0x8000) == 0) {
+        func_001463C7(ld12);
+        expn--;
+    }
+    *(unsigned short *)((char *)ld12 + 10) = expn;
 }
+#pragma optimize("", on)
 extern void func_0014167E(unsigned short, unsigned short);
 extern void func_00146CAD(unsigned short *, undefined4, unsigned short);
 extern void func_00146422(undefined4 *, unsigned char, undefined2 *);
