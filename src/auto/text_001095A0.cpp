@@ -647,16 +647,18 @@ int __stdcall func_0010A456(char *out,unsigned int capacity) {
  if(result>=0){us.len=0;us.buf=data;us.max=0x208;result=NtQuerySymbolicLinkObject((int)out,&us,0);NtClose((int)out);if(result>=0){n=us.len+1;if(capacity<n)n=capacity;return func_0010AA16(dst,data,n);}}
  return func_0010AA16(dst,(char*)&D_001DED54,capacity);
 }
-#pragma optimize("", on)
+#pragma intrinsic(strlen, strcpy)
+#pragma optimize("s", on)
 void __stdcall func_0010A4E8(char *a,char *b) {
- int *page=(int*)*LaunchDataPage; unsigned int n1,n2; char c; char *p;
- p=a+1; do { c=*a++; } while(c); n1=(int)(a-p);
- p=b+1; do { c=*b++; } while(c); n2=(int)(b-p);
- if(n1+n2+8>=0x1ec) return;
- char *x=(char*)page+0x214; *(unsigned short*)x=1; x++; x++; *(unsigned short*)x=(unsigned short)n1;
- int v=page[0]; x++; x++; *(int*)x=v; x+=8; if(v==-1) page[0]=0;
- p=a-n1-1; int d=(int)x-(int)p; do { c=*p; *(p+d)=c; ++p; } while(c);
- p=b-n2-1; d=(int)(x+n1)-(int)p; do { c=*p; *(p+d)=c; ++p; } while(c);
+ int *page=(int*)LaunchDataPage; unsigned short *x;
+ unsigned int n1=strlen(a)+1;
+ if(strlen(b)+n1+8>=0x1ec) return;
+ x=(unsigned short*)((char*)page+0x214);
+ *x++=1; *x++=(unsigned short)n1;
+ *(int*)x=page[0]; x+=2;
+ if(page[0]==-1) page[0]=0;
+ strcpy((char*)x,a);
+ strcpy((char*)x+n1,b);
 }
 #pragma optimize("", on)
 extern undefined4 *__imp__LaunchDataPage;
