@@ -8,7 +8,6 @@ void func_000DEA20(void)
   extern char *D_0031FB50;
   extern float D_0031FC2C;
   extern float D_001D2B64;
-  extern float D_001D515C;
   extern int D_0031EA68;
   extern int D_0031EA6C;
   extern int D_0031EA70;
@@ -21,16 +20,16 @@ void func_000DEA20(void)
   int func_000DCA80(...);
   int func_000DE4F0(...);
   int func_000DCE40(...);
-  int func_00110330(...);
+  void func_00110330(int, char);
   char *p = D_0031EA8C;
   char i;
   float *pf;
-  int flag;
+  char flag;
   if (p == 0) {
     if (D_0031FB50 != 0) {
       func_0012ECA0(D_0031FB50 + 0x26c, 0x3f733333);
       *(float *)(D_0031FB50 + 0x270) = D_0031FC2C * D_001D2B64 + *(float *)(D_0031FB50 + 0x270);
-      *(float *)(D_0031FB50 + 0x2f4) = *(float *)(D_0031FB50 + 0x2f4) * D_001D515C;
+      *(float *)(D_0031FB50 + 0x2f4) = *(float *)(D_0031FB50 + 0x2f4) * 0.7f;
       func_000DCA80(D_0031FB50 + 0x10, D_0031FB50);
       func_000DE4F0(D_0031FB50);
     }
@@ -66,46 +65,39 @@ void func_000DEB50(void)
   int func_000DEA20(...);
   int func_000DCC40(...);
   int func_000DD050(...);
-  extern undefined D_0031EC00;
+  extern char D_0031EC00[];
   int func_000DCFC0(...);
   int func_000DCE40(...);
   int func_000DD390(...);
-  int func_000D5120(...);
-  extern undefined D_0031E6C0;
-  int func_000DD0D0(...);
+  char func_000D5120(...);
+  extern volatile char D_0031E6C0;
+  char func_000DD0D0(...);
   int func_000B6C80(...);
   int func_000B6BE0(...);
-  char cVar1;
-  undefined *puVar2;
-  int iVar3;
-  
+  char *p;
+  int i;
   func_000B54C0(1);
   func_000DD930();
   func_000DEA20();
   func_000DCC40();
   func_000DD050();
-  puVar2 = ((undefined *)&D_0031EC00);
-  iVar3 = 5;
-  do {
-    func_000DCFC0(puVar2,puVar2 + 0x10);
-    puVar2 = puVar2 + 0x310;
-    iVar3 = iVar3 + -1;
-  } while (iVar3 != 0);
+  p = D_0031EC00;
+  for (i = 5; i != 0; i--) {
+    func_000DCFC0(p, p + 0x10);
+    p += 0x310;
+  }
   func_000DCE40();
   func_000DD390();
-  cVar1 = func_000D5120();
-  if ((cVar1 == '\0') && (D_0031E6C0 == '\0')) {
-    cVar1 = func_000DD0D0();
-    if (cVar1 != '\0') {
-      D_0031E6C0 = 0;
-      func_000B6C80();
-      return;
-    }
+  if (func_000D5120() != 0 || D_0031E6C0 != 0) {
+    D_0031E6C0 = 1;
+    func_000B6BE0();
     return;
   }
-  D_0031E6C0 = 1;
-  func_000B6BE0();
-  return;
+  if (func_000DD0D0() != 0) {
+    D_0031E6C0 = 0;
+    func_000B6C80();
+    return;
+  }
 }
 
 void func_000DEBE0(int param_1, char param_2)
