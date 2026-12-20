@@ -15,11 +15,344 @@ extern float D_001D37D0;
 #define QF(o) (*(float *)(q + (o)))
 #define QI(o) (*(int *)(q + (o)))
 #define Q68 (*(int *)(q + 0x68))
+#pragma optimize("y", on)
 
-void _func_00051E50(void* object, void* actor) {
- char buffer[0xd4];
- int (*create)(...); create=(int(*)(...))0x47960;
- create(buffer, actor, *(int*)((char*)actor+0x84), *(int*)((char*)actor+0x90), (char*)actor+0x6c, object, 0, 0);
+extern int func_00047960(int, int, int, int, int, int);
+extern void func_001100A0(int, int *);
+extern void func_00110060(int, void *);
+extern void func_0012F7A0(void *, int);
+extern float func_00131760(void);
+extern int func_00131310(void);
+extern void func_000A22B0(int, int, float, float, float, float);
+extern int func_000A2370(int);
+extern char func_0004F1D0(int);
+extern void func_0004F290(int);
+extern char func_0004F9B0(int, int, int);
+extern void func_00045CC0(int, void *);
+extern void func_00045D00(int, void *);
+extern void func_00045C20(int, int, int);
+extern int func_000463C0(int, void *, int);
+extern int func_00046300(int, void *);
+extern void func_00046EB0(int, float, float, int, float, void *);
+extern void func_00046F90(int, float, float, int, float, void *);
+extern char func_000471B0(int, void *, int);
+extern char func_00047260(int, int, void *, void *);
+extern void func_00047040(int);
+extern float func_00047510(int, int);
+extern void func_0004ECA0(int, int);
+extern void func_0004ECC0(int, int);
+extern int func_0004F910(int, int, int);
+extern float func_00012070(float, float);
+extern float func_0004EF90(int);
+extern void func_000124E0(int, void *, float, float);
+extern void func_00045AF0(int, int, int);
+extern char func_00045E00(int, int, int, int, float, int, int, int);
+extern void func_0012ED20(void *, int, float);
+extern void func_0012E5F0(void *, void *, void *);
+extern void func_0004FE30(int, int);
+extern void func_0004FEC0(int, int);
+extern void func_0004FF10(int, int);
+extern char func_0004F750(int, int);
+extern void func_0012F120(void *);
+extern void func_000475E0(void *, void *, int, float, int);
+extern void func_0004F0F0(int, void *, int);
+extern void func_001105E0(int, void *, int);
+extern void func_0004ED30(int, int, int);
+extern void func_0004F310(int, int);
+void _func_00051E50(int object, int q) {
+    int flags;
+    int mp;
+    int mat;
+    char saved;
+    char flag2;
+    float t;
+    float d;
+    float *p;
+    Vec3_51E50 v;
+    Vec3_51E50 w;
+    Vec3_51E50 a;
+    Vec3_51E50 b;
+    Vec3_51E50 u;
+    float m2[16];
+    float M[16];
+    int D;
+
+    flags = func_00047960(object, q + 0x6c, QI(0x90), QI(0x84), 0, 0);
+    D = D_00307DF8;
+    v = *(Vec3_51E50 *)(D + 0xe8);
+    v.y = 0.0f;
+    func_001100A0(*(int *)(D + 0x2c), &mp);
+    func_0012F7A0(&v, mp);
+    saved = *(char *)(D_00307DF8 + 0x175);
+    if (QF(0x164) > D_001D27B8)
+        QF(0x164) = QF(0x164) - D_001E461C;
+    flag2 = 0;
+    switch (QI(0x98)) {
+    case 0x11:
+        QI(0x150) = 0;
+        QF(0x154) = func_00131760() * QF(0x78) + QF(0x7c);
+        QI(0x98) = 0x12;
+        p = *(float **)(q + 0x4);
+        func_000A22B0(object + 0x64, 2, p[0], p[1], p[2], 0.2f);
+        *(int *)(Q68 + 0x600) = 0;
+    case 0x12:
+        if ((flags & 3) && func_0004F1D0(object)) {
+            func_00045CC0(Q68, (void *)(q + 0x174));
+            func_00045D00(Q68, (void *)(q + 0x138));
+            func_00045C20(Q68, 1, 0);
+            if (func_000463C0(Q68, &v, QI(0x188)) == 0) {
+                QI(0x98) = QI(0x14) == 0 ? 0x16 : 0x14;
+                break;
+            }
+            func_0004F290(object);
+        }
+        QF(0x150) = D_001E461C + QF(0x150);
+        if (QF(0x150) > QF(0x154) && func_0004F9B0(object, q, flags))
+            QI(0x98) = 0x13;
+        break;
+    case 0x13:
+        if (func_000A2370(object + 0x64) == 0)
+            QI(0x98) = 0x11;
+        if ((flags & 3) && func_0004F1D0(object)) {
+            func_00045CC0(Q68, (void *)(q + 0x174));
+            func_00045D00(Q68, (void *)(q + 0x138));
+            func_00045C20(Q68, 1, 0);
+            if (func_000463C0(Q68, &v, QI(0x188)) == 0) {
+                QI(0x98) = QI(0x14) == 0 ? 0x16 : 0x14;
+                break;
+            }
+            func_0004F290(object);
+        }
+        break;
+    case 0x14:
+        p = *(float **)(q + 0x14);
+        func_000A22B0(object + 0x64, 1, p[0], p[1], p[2], 0.2f);
+        QI(0x98) = 0x15;
+    case 0x15:
+        if (func_000A2370(object + 0x64) == 0)
+            QI(0x98) = 0x16;
+        break;
+    case 0x16:
+        p = *(float **)(q + 0x50);
+        func_000A22B0(object + 0x64, 2, p[0], p[1], p[2], 0.2f);
+        func_00046EB0(Q68, **(float **)(q + 0x54), D_001E461C, QI(0x88), 0.5f, &v);
+        QI(0x98) = 0x17;
+    case 0x17:
+        flags = func_00047960(object, q + 0x6c, QI(0x90), QI(0x84), 1, 0);
+        flag2 = 1;
+        if (func_000A2370(object + 0x64) == 0) {
+            p = *(float **)(q + 0x50);
+            func_000A22B0(object + 0x64, 2, p[0], p[1], p[2], 0.0f);
+        }
+        if (func_000471B0(Q68, (void *)(q + 0x138), 0)) {
+            if (*(char *)(q + 0x95) && QF(0x164) <= D_001D27B8 && (flags & 0x40)) {
+                QI(0x98) = 0x20;
+                break;
+            }
+            if ((flags & 8) && QI(0x30) && *(float *)(Q68 + 0x600) >= D_001D505C)
+                QI(0x98) = 0x1e;
+            if ((flags & 4) && QI(0x18)) {
+                QI(0x98) = 0x18;
+                break;
+            }
+            if (saved || !(flags & 0x20)) {
+                func_0004ECA0(object, q);
+                func_0004F290(object);
+                QI(0x98) = 0x1a;
+            }
+        }
+        switch (func_0004F910(object, q, Q68)) {
+        case 1:
+        case 2:
+            func_00045CC0(Q68, (void *)(q + 0x174));
+            func_00045D00(Q68, (void *)(q + 0x138));
+            func_00045C20(Q68, 1, 0);
+            if (func_000463C0(Q68, &v, QI(0x188)) == 0) {
+                func_00046EB0(Q68, **(float **)(q + 0x54), D_001E461C, QI(0x88), 0.5f, &v);
+            } else {
+                func_0004F290(object);
+                QI(0x98) = 0x1a;
+            }
+            break;
+        case 3:
+            QF(0x130) = func_00047510(*(int *)(Q68 + 0x608), *(int *)(Q68 + 0x610));
+            *(char *)(q + 0x12d) = 1;
+            QI(0x98) = 0x80;
+            break;
+        }
+        func_0004ECC0(object, q);
+        break;
+    case 0x80:
+        d = func_00012070(QF(0x158), QF(0x130));
+        if (!*(char *)(q + 0x12d))
+            d = d * D_001D27EC;
+        if (d > D_001D35A0)
+            QF(0x158) = QF(0x158) + D_001D35A0;
+        else if (d < D_001D359C)
+            QF(0x158) = QF(0x158) - D_001D35A0;
+        else {
+            *(int *)(Q68 + 0x600) = 0;
+            QI(0x158) = QI(0x130);
+            QI(0x98) = *(char *)(q + 0x12d) == 0 ? 0x1a : 0x16;
+        }
+        break;
+    case 0x1a:
+        func_00045CC0(Q68, (void *)(q + 0x174));
+        func_00045D00(Q68, (void *)(q + 0x138));
+        func_00045C20(Q68, 0, 0);
+        if (func_00046300(Q68, (void *)(q + 0x174)) != 0) {
+            w = *(Vec3_51E50 *)(q + 0x174);
+            func_00045CC0(Q68, &w);
+            func_00045D00(Q68, &w);
+            func_00045C20(Q68, 0, 0);
+            func_001100A0(*(int *)(object + 0x2c), &mat);
+            if (func_00045E00(Q68, q + 0x9c, q + 0x138, mat + 0x20, **(float **)(q + 0x4c), 0, QI(0x88), 0)) {
+                func_0004ECA0(object, q);
+                QI(0x98) = 0x22;
+            } else
+                QI(0x98) = 0x81;
+            break;
+        }
+        func_00046F90(Q68, **(float **)(q + 0x4c), D_001E461C, QI(0x88), 3.4028235e38f, (void *)(q + 0x180));
+        func_0004ECA0(object, q);
+        QI(0x98) = 0x1b;
+    case 0x1b:
+        if ((flags & 3) && func_0004F1D0(object)) {
+            if (func_000471B0(Q68, (void *)(q + 0x138), 0)) {
+                func_00045CC0(Q68, (void *)(q + 0x174));
+                func_00045D00(Q68, (void *)(q + 0x138));
+                func_00045C20(Q68, 1, 0);
+                if (func_000463C0(Q68, &v, QI(0x188)) == 0) {
+                    func_0004ECA0(object, q);
+                    func_00046F90(Q68, **(float **)(q + 0x54), D_001E461C, QI(0x88), 0.0f, 0);
+                    QI(0x98) = 0x17;
+                    break;
+                }
+            }
+            func_0004F290(object);
+        }
+        switch (func_0004F910(object, q, Q68)) {
+        case 2:
+            QI(0x98) = 0x11;
+            break;
+        case 3:
+            QF(0x130) = func_00047510(*(int *)(Q68 + 0x608), *(int *)(Q68 + 0x610));
+            *(char *)(q + 0x12d) = 0;
+            QI(0x98) = 0x80;
+            break;
+        }
+        *(int *)(Q68 + 0x5fc) = 0;
+        if (func_000A2370(object + 0x64) == 0) {
+            p = *(float **)(q + 0x48);
+            func_000A22B0(object + 0x64, 2, p[0], p[1], p[2], 0.2f);
+        }
+        func_0004ECC0(object, q);
+        break;
+    case 0x18:
+        p = *(float **)(q + 0x18);
+        func_000A22B0(object + 0x64, 1, p[0], p[1], p[2], 0.2f);
+        QI(0x98) = 0x19;
+        *(int *)(Q68 + 0x600) = 0;
+        break;
+    case 0x19:
+        t = func_0004EF90(object);
+        d = func_00012070(QF(0x158), t);
+        if (d > D_001D29E0)
+            QF(0x158) = QF(0x158) + D_001D29E0;
+        else if (d < D_001D29DC)
+            QF(0x158) = QF(0x158) - D_001D29E0;
+        else
+            QF(0x158) = t;
+        func_00110060(*(int *)(object + 0x2c), m2);
+        if (func_000A2370(object + 0x64) == 0) {
+            if (flags & 4) {
+                QI(0x98) = 0x18;
+                break;
+            }
+            p = *(float **)(q + 0x50);
+            func_000A22B0(object + 0x64, 2, p[0], p[1], p[2], 0.2f);
+            QI(0x98) = 0x17;
+            break;
+        }
+        if (QI(0x2c))
+            func_000124E0(object, m2, **(float **)(q + 0x2c), 15.0f);
+        break;
+    case 0x1e:
+        p = *(float **)(q + 0x30);
+        if (QI(0x34) && (func_00131310() & 1))
+            p = *(float **)(q + 0x34);
+        func_000A22B0(object + 0x64, 1, p[0], p[1], *(float *)(Q68 + 0x600) * p[2], 0.1f);
+        QI(0x98) = 0x1f;
+        if (*(float *)(Q68 + 0x600) < D_001D37D0)
+            *(float *)(Q68 + 0x600) = 0.85f;
+        QF(0x15c) = **(float **)(q + 0x54) * *(float *)(Q68 + 0x600);
+        func_00047040(Q68);
+        *(int *)(Q68 + 0x600) = 0;
+    case 0x1f:
+        func_001100A0(*(int *)(object + 0x2c), &mat);
+        func_0012ED20(&a, mat + 0x20, D_001E461C * QF(0x15c));
+        func_0012E5F0(&w, &a, (void *)(q + 0x138));
+        if (!func_00047260(*(int *)(Q68 + 4), *(int *)(Q68 + 8), &w, &b) && func_000471B0(Q68, &w, 0))
+            *(Vec3_51E50 *)(q + 0x138) = w;
+        if (func_000A2370(object + 0x64) == 0) {
+            p = *(float **)(q + 0x50);
+            func_000A22B0(object + 0x64, 2, p[0], p[1], p[2], 0.1f);
+            QI(0x98) = 0x17;
+        }
+        break;
+    case 0x1c:
+        if (func_000A2370(object + 0x64))
+            break;
+        if (func_0004F1D0(object)) {
+            func_00045CC0(Q68, (void *)(q + 0x174));
+            func_00045D00(Q68, (void *)(q + 0x138));
+            func_00045C20(Q68, 1, 0);
+            if (func_000463C0(Q68, &v, QI(0x188)) == 0) {
+                func_00045AF0(object, QI(0x50), 1);
+                func_00046F90(Q68, **(float **)(q + 0x54), D_001E461C, QI(0x88), 0.0f, 0);
+                QI(0x98) = 0x17;
+                break;
+            }
+            func_0004F290(object);
+        }
+        QI(0x98) = 0x1a;
+        break;
+    case 0x1d:
+        if (func_000A2370(object + 0x64) == 0) {
+            *(char *)(object + 0x175) = 0;
+            QI(0x98) = 0x16;
+            p = *(float **)(q + 0x4);
+            func_000A22B0(object + 0x64, 1, p[0], p[1], p[2], 0.2f);
+        }
+        break;
+    case 0x81:
+        func_0004FE30(object, q);
+        break;
+    case 0x82:
+        func_0004FEC0(object, q);
+        break;
+    case 0x83:
+        func_0004FF10(object, q);
+        break;
+    case 0x22:
+        if (func_000A2370(object + 0x64) == 0) {
+            p = *(float **)(q + 0x48);
+            func_000A22B0(object + 0x64, 2, p[0], p[1], p[2], 0.1f);
+        }
+        if (func_0004F750(object, q))
+            QI(0x98) = 0x1a;
+        break;
+    }
+    func_0012F120(M);
+    u = *(Vec3_51E50 *)(object + 0xe8);
+    u.y = 0.0f;
+    func_000475E0(M, &u, q + 0x138, QF(0x158), q + 0x144);
+    func_0004F0F0(object, M, q);
+    func_001105E0(*(int *)(object + 0x2c), M, 1);
+    if (QI(0x16c))
+        func_0004ED30(object, q, flag2);
+    if (*(char *)(object + 0x174))
+        func_0004F310(object, q);
 }
 
 #pragma optimize("y", on)
