@@ -107,7 +107,7 @@ skip:
 }
 #pragma optimize("", on)
 
-void func_000E6540(undefined4 a,int p){extern int D_001E5840;int func_0012F120(...);int func_0012F2E0(...);int func_001105E0(...);int func_00110000(...);int func_00110330(...);int i=0;char t[48];if(D_001E5840){int*item=(int*)(p+0x44);int*out=(int*)(p+0x2c4);do{func_0012F120(t);float f=(float)i*(float)(*(int*)(p+0x44)+0x38);f=f+f;*(int*)(t+0x30)=0;*(int*)(t+0x34)=0;*(float*)(t+0x38)=f;*((char*)item+8)=1;*out=(int)item;func_0012F2E0(t,p);func_001105E0(*(int*)(*item+0x2c),t,0);func_00110000(*(int*)(*item+0x2c));func_00110330(*(int*)(*item+0x2c),1);i++;out++;item+=4;}while(i!=D_001E5840);}}
+void func_000E6540(undefined4 a,int p){extern int D_001E5840;int func_0012F120(void*);int func_0012F2E0(void*,int);int func_001105E0(int,void*,int);int func_00110000(int);int func_00110330(int,int);int i=0;__declspec(align(16)) float tmp[16];int*item;int*out;if(D_001E5840){item=(int*)(p+0x44);out=(int*)(p+0x2c4);do{func_0012F120(tmp);tmp[12]=0;tmp[13]=0;tmp[14]=(float)i**(float*)(*(int*)(p+0x44)+0x38)*2.0f;*((char*)item+8)=1;*out=(int)item;func_0012F2E0(tmp,p);func_001105E0(*(int*)(*item+0x2c),tmp,0);func_00110000(*(int*)(*item+0x2c));func_00110330(*(int*)(*item+0x2c),1);i++;out++;item+=4;}while(i!=D_001E5840);}}
 
 void func_000E6600(undefined4 a,int p){int func_0009CBE0(...);int func_0013E469(...);Bit20 *func_00110300(...);extern char D_001DBD80,D_001DC1E8;char tmp[52];int i;Bit20 **out;Bit20 *x;*(int*)(p+0xba4)=func_0009CBE0(&D_001DBD80);i=0;out=(Bit20**)(p+0xb90);do{func_0013E469(tmp,&D_001DC1E8,i+1);x=func_00110300(*(int*)(*(int*)(p+0xba4)+0x2c),tmp,0x18);*out=x;x->b0=1;out++;i++;}while(i!=4);(*(short*)(*(char**)(p+0xb90)+0x20))--;*(int*)(p+0xb8c)=3;*(int*)(p+0xba0)=0xbf800000;}
 
@@ -416,7 +416,7 @@ float func_000E6D80(float param_1)
   return fVar1;
 }
 
-void func_000E6FC0(void) { extern float D_001E461C,D_003227F4,D_001DBF44,D_001D6508,D_001D27FC;extern char D_001D7BE0;int *func_0009CBE0(void*);void func_000B6C80(void);void func_000A27E0(float);char func_000400D0(void);void func_000E5AC0(void);int **pp=(int**)(func_0009CBE0(&D_001D7BE0)+0x110/4);if((*pp)[0x40/4]==1)D_003227F4=(float)((double)D_001E461C+D_003227F4);if(!((double)D_003227F4<(double)D_001DBF44)){*(int*)&D_003227F4=0x43160000;func_000B6C80();}func_000A27E0((float)((double)D_003227F4*D_001D6508*D_001D27FC));if(func_000400D0())func_000B6C80();func_000E5AC0();}
+void func_000E6FC0(void) { extern float D_001E461C,D_003227F4,D_001DBF44,D_001D6508,D_001D27FC;extern char D_001D7BE0;int *func_0009CBE0(void*);void func_000B6C80(void);void func_000A27E0(float);char func_000400D0(void);void func_000E5AC0(void);int **pp=(int**)(func_0009CBE0(&D_001D7BE0)+0x110/4);if((*pp)[0x40/4]==1)D_003227F4=(float)((double)D_001E461C+D_003227F4);if(D_003227F4>=150.0f){*(int*)&D_003227F4=0x43160000;func_000B6C80();}func_000A27E0((float)((double)D_003227F4*D_001D6508*D_001D27FC));if(func_000400D0())func_000B6C80();func_000E5AC0();}
 
 void func_000E7050(void)
 {
