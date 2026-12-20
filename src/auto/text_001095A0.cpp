@@ -23,7 +23,7 @@ extern "C" __declspec(dllimport) void __stdcall MmPersistContiguousMemory(void *
 
 void _func_001095A0(void) { int func_001160B0(...); int func_0011D0E0(...); int func_00110760(...); extern unsigned int D_003252A8; extern unsigned int D_00325228[]; extern unsigned int D_00325268[]; unsigned int i=0; if(D_003252A8>0) do { func_001160B0(D_00325228[i]); func_0011D0E0(*(unsigned int*)((char*)D_00325268[i]+0x38)); func_00110760(D_00325268[i]); i++; } while(i<D_003252A8); D_003252A8=0; }
 
-void _func_00109600(void) { extern unsigned int D_003252C4,D_003252C8,D_003252C0; extern volatile unsigned int D_003252B8; extern unsigned int D_003252B4; extern int D_001DEBA4; int func_000688D0(...); int func_0011BF40(...); D_003252C4=0; D_003252B8=0x3f800000; D_003252B4=0x3f800000; D_003252C8=0; func_000688D0(); D_003252C0=func_0011BF40(&D_001DEBA4,0); func_000688D0(); }
+void _func_00109600(void) { extern unsigned int D_003252C4,D_003252B8,D_003252B4,D_003252C8,D_003252C0; extern int D_001DEBA4; int func_000688D0(...); int func_0011BF40(...); D_003252C4=0; D_003252B8=0x3f800000; D_003252B4=0x3f800000; D_003252C8=0; func_000688D0(); D_003252C0=func_0011BF40(&D_001DEBA4,0); func_000688D0(); }
 
 void func_00109650(void)
 {
@@ -86,8 +86,9 @@ void func_001096B0(undefined4 param_1, undefined4 param_2)
 }
 #pragma optimize("", on)
 
-unsigned int _func_001096F0(void) { extern float D_003252C4,D_001D27B8,D_001D27B0; if((long double)D_001D27B8==(long double)D_003252C4)return 0; if((long double)D_001D27B0==(long double)D_003252C4)return 2; return 1; }
-
+#pragma optimize("p", off)
+unsigned int _func_001096F0(void) { extern float D_003252C4,D_001D27B8,D_001D27B0; if((long double)D_003252C4==(long double)D_001D27B8)return 0; if((long double)D_003252C4==(long double)D_001D27B0)return 2; return 1; }
+#pragma optimize("", on)
 void _func_00109730(void) {
  extern char *D_003252C0; void func_00136510(float,float,float,float); int func_0011BDD0(void*,int); void func_00133F30(int*); void func_0011E4A0(float,float,float,float,void*,void*,void*,float);
  struct V2{float x,y;}; struct V4{float r,g,b,a;};
@@ -285,9 +286,7 @@ int __stdcall func_00109CA1(int a, int b)
     if (!b)
       break;
   } while (r == 0x101);
-  if (r == 0xc0)
-    return 0xc0;
-  return 0;
+  return r == 0xc0 ? 0xc0 : 0;
 }
 extern void __stdcall _func_00109C5D(int, int, int);
 #pragma optimize("sy", on)
@@ -437,7 +436,8 @@ L1:
   NtClose(h);
   return r;
 }
-#pragma optimize("", on)
+#pragma optimize("s", on)
+#pragma optimize("y", off)
 int __stdcall func_0010A052(int p)
 {
     int __stdcall func_00109E07(int, int*, int*);
@@ -449,39 +449,45 @@ int __stdcall func_0010A052(int p)
     extern char D_001DECD0[], D_001DECC0[];
     char buf[0x104];
     int blk[4];
-    int r, size, ok;
+    int r, size, ok, error;
+    int initial, zero = 0;
 
-    r = func_00109E07(p, &blk[3], &blk[1]);
-    if (r >= 0) {
-        p = (p != 0 || blk[1] != 0) ? 1 : 0;
-        size = 0x4000 << (D_00010124 >> 30);
-        func_0013F116(buf, 0x104, D_001DECD0, blk[3]);
-        RtlInitAnsiString(&blk[0], buf);
-        RtlInitAnsiString(&blk[2], buf);
-        (*(short*)&blk[2])--;
-        if (p) {
-            ok = func_0010B32A(&blk[2], size);
-            if (ok == 0)
-                return ok;
-        }
-        r = func_0010AC5D(&blk[0], size);
-        if (r < 0 && !p) {
-            if (func_0010B32A(&blk[2], size))
-                r = func_0010AC5D(&blk[0], size);
-        }
-        if (r >= 0) {
-            r = IoCreateSymbolicLink(D_001DECC0, &blk[2]);
-            ok = r >= 0;
-            if (ok)
-                return ok;
-        }
-    } else {
-        ok = 0;
+    initial = func_00109E07(p, &blk[3], &blk[1]);
+    if (initial < zero) goto initial_error;
+    if (p != 0 || blk[1] != 0)
+        p = 1;
+    else
+        p = 0;
+    size = 0x4000 << (D_00010124 >> 30);
+    func_0013F116(buf, 0x104, D_001DECD0, blk[3]);
+    RtlInitAnsiString(&blk[0], buf);
+    RtlInitAnsiString(&blk[2], buf);
+    --*(short*)&blk[2];
+    if (p != zero) {
+        ok = func_0010B32A(&blk[2], size);
+        if (ok == zero) goto done;
     }
-    func_0010AAD1(r);
+    r = func_0010AC5D(&blk[0], size);
+    if (r < 0) {
+        if (!p && func_0010B32A(&blk[2], size))
+            r = func_0010AC5D(&blk[0], size);
+    }
+    if (r >= 0) {
+        r = IoCreateSymbolicLink(D_001DECC0, &blk[2]);
+        ok = r >= 0;
+        if (ok) goto done;
+    }
+    error = r;
+    ok = 0;
+    goto report;
+initial_error:
+    error = initial;
+    ok = 0;
+report:
+    func_0010AAD1(error);
+done:
     return ok;
 }
-
 #pragma optimize("", on)
 extern "C" __declspec(dllimport) int __stdcall RtlInitAnsiString(void*, const char*);
 extern "C" __declspec(dllimport) int __stdcall NtOpenFile(int*, unsigned int, void*, void*, unsigned int, unsigned int);
@@ -545,30 +551,32 @@ void func_0010A26A(void)
     func_0010B145(1, 1, 0);
   func_0010B7F8(r);
 }
-#pragma optimize("", on)
+#pragma optimize("y", on)
 int __stdcall func_0010A2DC(char *param_1, int param_2, int *param_3)
 {
   int func_0013F116(...);
   extern char D_001DED48[];
   int __stdcall func_0010AAA3(int);
-  char *pcVar1;
-  char cVar2;
+  char *p;
+  char *q;
+  char c;
   int iVar3;
   iVar3 = func_0013F116(param_2, *param_3, D_001DED48, param_1);
   if (iVar3 < 0) {
-    pcVar1 = param_1 + 1;
+    p = param_1;
+    q = param_1 + 1;
     do {
-      cVar2 = *param_1;
-      param_1 = param_1 + 1;
-    } while (cVar2 != '\0');
-    *param_3 = (int)(param_1 + (7 - (int)pcVar1));
+      c = *p;
+      p++;
+    } while (c != '\0');
+    *param_3 = (int)(p - q) + 7;
     func_0010AAA3(0x7a);
     return 0;
   }
   *param_3 = iVar3 + 1;
   return 1;
 }
-
+#pragma optimize("", on)
 int __stdcall _func_0010BF49(int, int, int, int, int, int, int);
 int __stdcall _func_0010BAA0(int, void *, int, unsigned int *, int);
 int __stdcall _func_0010BCE7(int, unsigned int, int, int);
