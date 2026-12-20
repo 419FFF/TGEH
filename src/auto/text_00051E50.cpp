@@ -12,6 +12,9 @@ extern float D_001D359C;
 extern float D_001D29E0;
 extern float D_001D29DC;
 extern float D_001D37D0;
+#define QF(o) (*(float *)(q + (o)))
+#define QI(o) (*(int *)(q + (o)))
+#define Q68 (*(int *)(q + 0x68))
 
 void _func_00051E50(void* object, void* actor) {
  char buffer[0xd4];
