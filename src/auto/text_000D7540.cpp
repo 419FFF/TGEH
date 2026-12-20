@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
-struct T_000D7540 { int f0, f4, f8, pc, p10, p14, f18, p1c, p20, p24, f28, f2c, f30, p34, p38, p3c, p40, f44, f48, f4c; };
+struct T_000D7540 { int f0, f4, f8, pc, p10, p14, f18, p1c, p20, p24, f28, f2c, f30, p34, p38, p3c, p40, f44, f48, f4c, p50; };
 void func_0011E4A0(float, float, float, float, void *, void *, int, float);
 struct E_001E5488 { unsigned char a, b; short x, y; unsigned char z, pad; };
 extern int D_001E54E8;
@@ -10,38 +10,37 @@ extern int D_0031E508;
 extern unsigned char D_001E53A8[];
 void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int param_5, char param_6)
 {
-  extern float D_001D27EC;
   int func_00133F30(...);
   int func_001383B0(...);
-  int B0, B1, A0, A1;
+  float B[2], A[2];
   float x, y;
   T_000D7540 t;
 
-  x = *param_2 - *param_3 * D_001D27EC;
-  y = param_2[1] - param_3[1] * D_001D27EC;
+  x = *param_2 - *param_3 * 0.5f;
+  y = param_2[1] - param_3[1] * 0.5f;
   switch (param_6) {
   case 0:
-    A0 = 0;
-    A1 = 0;
-    B0 = 0x3f800000;
-    B1 = 0x3f800000;
+    A[0] = 0.0f;
+    A[1] = 0.0f;
+    B[0] = 1.0f;
+    B[1] = 1.0f;
     break;
   case 1:
-    A1 = 0;
-    B1 = 0x3f800000;
+    A[1] = 0.0f;
+    B[1] = 1.0f;
     goto L1;
   case 2:
-    A0 = 0;
-    A1 = 0x3f800000;
-    B0 = 0x3f800000;
-    B1 = 0;
+    A[0] = 0.0f;
+    A[1] = 1.0f;
+    B[0] = 1.0f;
+    B[1] = 0.0f;
     break;
   case 3:
-    A1 = 0x3f800000;
-    B1 = 0;
+    A[1] = 1.0f;
+    B[1] = 0.0f;
 L1:
-    A0 = 0x3f800000;
-    B0 = 0;
+    A[0] = 1.0f;
+    B[0] = 0.0f;
   }
   t.f0 = 1;
   t.f4 = 1;
@@ -55,7 +54,7 @@ L1:
   t.f4c = 0;
   func_00133F30(&t);
   func_001383B0();
-  func_0011E4A0(x, y, x + *param_3, y + param_3[1], &A0, &B0, 0, 1.0f);
+  func_0011E4A0(x, y, x + *param_3, y + param_3[1], A, B, 0, 1.0f);
 }
 
 extern "C" double __cdecl fabs(double);
