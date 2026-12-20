@@ -189,6 +189,32 @@ void func_00128590(void)
   return;
 }
 
+int _func_001285D0(char *name)
+{
+  extern char *D_00331AF0;
+  unsigned char _func_00131A10(...); int _func_00126120(...); int _func_00139FC0(...); int _func_00126300(...);
+  void _func_00117100(); void _func_00117130(); int _func_0012E2E0(...); int _func_00139F00(...); int _func_00116FB0(...);
+  char buf[0x100];
+  int h, r;
+  strcpy(buf, name);
+  buf[strlen(buf) - 3] = 0;
+  strcat(buf, "banr");
+  if (_func_00131A10(buf)) {
+    h = _func_00126120(buf);
+    D_00331AF0 = name;
+    r = _func_00139FC0(h);
+    _func_00126300(h);
+    return r;
+  }
+  _func_00117100();
+  h = _func_0012E2E0(name);
+  _func_00117130();
+  r = _func_00139F00(h);
+  _func_00116FB0(*(int *)(h + 0x24));
+  _func_00116FB0(h);
+  return r;
+}
+
 void func_001286B0(int a0, int a1) {
     int func_0013A000(...);
     func_0013A000(a1);
