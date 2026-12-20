@@ -1,6 +1,22 @@
 /* 3 functions from 0x000D3A60 to 0x000D4920, found by Ghidra. */
 #include "common.h"
 
+struct Vec3_000D44A0 { float x, y, z; };
+struct Piece_000D44A0 {
+  int handle;
+  char state;
+  char pad5[3];
+  Vec3_000D44A0 pos;
+  Vec3_000D44A0 vel;
+  float angle;
+  float axisY;
+  float axisZ;
+  float targetAngle;
+  int pad30[2];
+  float spin;
+  float spinSpeed;
+};
+
 extern int func_0009C590(int);
 extern void func_0009D280(int);
 extern void func_0009D780(int);
