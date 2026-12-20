@@ -3,7 +3,7 @@
 #include "ghidra.h"
 #include <string.h>
 struct Desc36 { int d[9]; };
-struct F108_00128A80 { char pad[0x108]; unsigned char b0 : 1; unsigned char b1 : 1; };
+struct F108_00128A80 { char pad[0x108]; bool b0 : 1; unsigned char b1 : 1; };
 
 static inline int inl_strlen(const char *s)
 {
