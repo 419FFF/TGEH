@@ -56,21 +56,21 @@ void func_00062B10()
     int func_0012F160(...);
     int func_0009F820(...);
     int func_0012E730(...);
-    unsigned char func_00062AB0(unsigned int, unsigned int, unsigned int, unsigned int);
+    unsigned char func_00062AB0(bool, unsigned int, unsigned int, unsigned int);
     int func_000B5850(...);
     int func_0005CCC0(...);
     __m128 aligned = _mm_setzero_ps();
     float matrix[16], yaw[16], pitch[16];
-    int* transform;
+    unsigned int* transform;
     float projected[4];
-    int origin[4];
+    unsigned int origin[4];
 
-    if ((double)D_00307DB4 > D_002EF4C4) {
+    if (D_00307DB4 > D_002EF4C4) {
         if (!(char)func_00104600()) {
             func_00101270(&D_001E3AF4, &D_001E3B08, &D_001E3B1C);
-            D_002EF4C4 = (double)D_001D2A14 + *(volatile float*)&D_00307DB4;
+            D_002EF4C4 = D_00307DB4 + 8.0f;
         } else {
-            D_002EF4C4 = (double)D_001D2808 + *(volatile float*)&D_00307DB4;
+            D_002EF4C4 = D_00307DB4 + 3.0f;
         }
     }
     int camera = D_00313B60;
@@ -80,10 +80,10 @@ void func_00062B10()
     origin[1] = transform[13];
     origin[2] = transform[14];
     origin[3] = transform[15];
-    projected[0] = ((double)D_002EF4D0 + matrix[12]) / ((double)D_001D2800 * *(float*)(camera + 0xe4));
-    projected[1] = -(((double)D_002EF4D4 + matrix[13]) / ((double)D_001D27D0 * *(float*)(camera + 0xe8)));
-    reinterpret_cast<unsigned int*>(projected)[2] = 0x3f800000;
-    reinterpret_cast<unsigned int*>(projected)[3] = 0x3f800000;
+    projected[0] = (D_002EF4D0 + matrix[12]) / (*(float*)(camera + 0xe4) * 320.0f);
+    projected[1] = -((D_002EF4D4 + matrix[13]) / (*(float*)(camera + 0xe8) * 240.0f));
+    projected[2] = 1.0f;
+    projected[3] = 1.0f;
     func_0012ECA0(projected, 10000.0f);
     func_0012F7A0(projected, transform);
 
@@ -92,34 +92,34 @@ void func_00062B10()
             int axes = *(int*)(D_00307D08 + 0x10);
             float x = *(float*)(axes + D_00313B34 * 24);
             float y = *(float*)(axes + D_00313AD0 * 24);
-            x = (double)func_00131210((double)x + x) * x;
-            double curvedY = (double)func_00131210((double)y + y) * y;
-            matrix[12] += (double)x * D_001D4270;
-            matrix[13] -= curvedY * D_001D4270;
-            if ((double)matrix[12] < D_001D5494) {
+            x = func_00131210(x + x) * x;
+            y = func_00131210(y + y) * y;
+            matrix[12] += x * 20.0f;
+            matrix[13] -= y * 20.0f;
+            if (matrix[12] < D_001D5494) {
                 *(unsigned int*)&matrix[12] = 0xc38c0000;
-                D_002EF4BC = (double)D_002EF4BC - D_001D2BF4;
-            } else if ((double)matrix[12] > D_001D5490) {
+                D_002EF4BC = D_002EF4BC - 0.05f;
+            } else if (matrix[12] > D_001D5490) {
                 *(unsigned int*)&matrix[12] = 0x438c0000;
-                D_002EF4BC = (double)D_002EF4BC + D_001D2BF4;
+                D_002EF4BC = D_002EF4BC + 0.05f;
             }
-            if ((double)matrix[13] < D_001D2BE8) {
+            if (matrix[13] < D_001D2BE8) {
                 *(unsigned int*)&matrix[13] = 0xc3480000;
-                if ((D_002EF474 = D_002EF474 - D_001D2BF4) < (double)D_001D548C)
+                if ((D_002EF474 = D_002EF474 - 0.05f) < D_001D548C)
                     *(unsigned int*)&D_002EF474 = 0xbf32b8c3;
-            } else if ((double)matrix[13] > D_001D35FC) {
+            } else if (matrix[13] > D_001D35FC) {
                 *(unsigned int*)&matrix[13] = 0x43480000;
-                if ((D_002EF474 = D_002EF474 + D_001D2BF4) > (double)D_001D5488)
+                if ((D_002EF474 = D_002EF474 + 0.05f) > D_001D5488)
                     *(unsigned int*)&D_002EF474 = 0x3f5f66f3;
             }
         }
         func_001105E0(D_002EF494, matrix, 0);
     } else {
         int axes = *(int*)(D_00307D08 + 0x10);
-        D_002EF4BC = (double)*(float*)(axes + D_00313B34 * 24) * D_001D2BF4 + D_002EF4BC;
-        if ((D_002EF474 = D_002EF474 - (double)*(float*)(axes + D_00313AD0 * 24) * D_001D2BF4) < (double)D_001D548C)
+        D_002EF4BC = *(float*)(axes + D_00313B34 * 24) * 0.05f + D_002EF4BC;
+        if ((D_002EF474 = D_002EF474 - *(float*)(axes + D_00313AD0 * 24) * 0.05f) < D_001D548C)
             *(unsigned int*)&D_002EF474 = 0xbf32b8c3;
-        else if ((double)D_002EF474 > D_001D5488)
+        else if (D_002EF474 > D_001D5488)
             *(unsigned int*)&D_002EF474 = 0x3f5f66f3;
     }
 
@@ -142,13 +142,13 @@ void func_00062B10()
         if (D_002EF478 == 1) {
             if (!(func_0009F820() & 0x40))
                 active = false;
-            if (!D_00311548)
-                active = false;
-            else if (active)
-                D_002EF4C4 = (double)D_001D2A14 + *(volatile float*)&D_00307DB4;
-        } else {
-            active = false;
+            if (D_00311548)
+                goto check;
         }
+        active = false;
+    check:
+        if (active)
+            D_002EF4C4 = D_00307DB4 + 8.0f;
         func_0012E730(&D_002EF4D0);
         func_00062AB0(active, D_002EF478, (unsigned int)origin, (unsigned int)projected);
         if (*(short*)(*(int*)(D_00307D08 + 0x10) + D_00313B30 * 24 + 16) && (char)func_000B5850()) {
@@ -204,18 +204,22 @@ void func_00063000(void)
   return;
 }
 
-void func_00063090(float *param_1)
+#pragma optimize("p", off)
+void func_00063090(float *out)
 {
- extern unsigned int D_002EF494;
- extern float D_002EF4D0, D_002EF4D4;
- int func_001100A0(...);
- int local_4;
- local_4 = (int)param_1;
- func_001100A0(D_002EF494, &local_4);
- *(float *)((char *)param_1) = D_002EF4D0 + *(float *)((char *)local_4 + 0x30);
- *(float *)((char *)param_1 + 4) = D_002EF4D4 + *(float *)((char *)local_4 + 0x34);
+  extern unsigned int D_002EF494;
+  extern float D_002EF4D0, D_002EF4D4;
+  int func_001100A0(...);
+  float *transform;
+  func_001100A0(D_002EF494, &transform);
+  double a = D_002EF4D0;
+  double x = transform[12];
+  out[0] = a + x;
+  a = D_002EF4D4;
+  x = transform[13];
+  out[1] = a + x;
 }
-
+#pragma optimize("", on)
 struct C_00063090 {
   void func_00063090(float *param_1);
 };
