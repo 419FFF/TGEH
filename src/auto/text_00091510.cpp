@@ -8,22 +8,26 @@ struct S91DE0_R { S91DE0_O *o; char pad[0x64]; char f68; char pad2[0x90-0x69]; }
 int func_0013F2E9(...);
 static __forceinline int find_91510(char *name)
 {
-    extern char D_001E4068[];
-    int i;
-    for (i = 0; i < 17; i++) {
-        if (func_0013F2E9(*(char **)(D_001E4068 + i * 0x54), name) == 0) return i;
-    }
+    extern char D_001E4068[], D_001E45FC[];
+    int i = 0;
+    char *p = D_001E4068;
+    do {
+        if (func_0013F2E9(*(char **)p, name) == 0) return i;
+        p += 0x54;
+        i++;
+    } while ((int)p < (int)D_001E45FC);
     return -1;
 }
 
 void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned char e)
 {
-    extern char D_001E4068[];
-    extern char D_001E45FC[];
+    extern char D_001E4070[], D_001E4074[], D_001E4078[], D_001E407C[], D_001E4080[], D_001E4084[];
+    extern char D_001E4088[], D_001E408C[], D_001E408D[], D_001E4090[], D_001E4094[], D_001E4095[];
+    extern char D_001E4098[], D_001E409C[], D_001E409D[], D_001E40A0[], D_001E40A4[], D_001E40A5[];
+    extern char D_001E40A8[], D_001E40AC[], D_001E40B0[], D_001E40B8[];
     extern int D_00305E20;
-    extern char D_00304200[];
+    extern char D_00304200[], D_00304260[];
     extern float D_001D7134, D_001D6008, D_001D286C, D_001D2868;
-    int func_0013F2E9(...);
     float func_00131760(...);
     int func_0011CDF0(...);
     int func_0011CE20(...);
@@ -41,41 +45,34 @@ void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned
     int func_000F8F40(...);
     int func_00110480(...);
     int func_0011DED0(...);
-    char *ent;
     int idx;
     int best;
     int i;
     float min;
     char *o;
-    char *E;
+    int off;
     float lo, range;
     float c0, c1, c2, c3, d0, d1, d2, d3;
     float ang, rot;
     float vec[3];
     __declspec(align(16)) float mat[16];
 
-    idx = 0;
-    for (ent = D_001E4068; ent < D_001E45FC; ent += 0x54, idx++) {
-        if (func_0013F2E9(*(char **)ent, name) == 0) goto found;
-    }
-    return;
-found:
+    idx = find_91510(name);
     if (idx == -1) return;
     min = D_001D7134;
     best = -1;
     for (i = 0; i < D_00305E20; i++) {
-        char *t = D_00304200 + i * 0x90;
-        if (*(int *)(t + 0x70) == *(int *)(D_001E4068 + idx * 0x54 + 0x50) && *(float *)(t + 0x60) < min) {
+        if (*(int *)(D_00304260 + i * 0x90 + 0x10) == *(int *)(D_001E40B8 + idx * 0x54) && *(float *)(D_00304260 + i * 0x90) < min) {
             best = i;
-            min = *(float *)(t + 0x60);
+            min = *(float *)(D_00304260 + i * 0x90);
         }
     }
-    E = D_001E4068 + idx * 0x54;
+    off = idx * 0x54;
     o = D_00304200 + best * 0x90;
     *(int *)(o + 0x64) = idx;
-    *(int *)(o + 0x60) = *(int *)(E + 0x8);
-    lo = *(float *)(E + 0x18);
-    range = *(float *)(E + 0x1c) - lo;
+    *(int *)(o + 0x60) = *(int *)(D_001E4070 + off);
+    lo = *(float *)(D_001E4080 + off);
+    range = *(float *)(D_001E4084 + off) - lo;
     for (i = 0; i < 0x50; i += 8) {
         *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x1c) + i) = func_00131760() * range + lo;
         {
@@ -86,14 +83,14 @@ found:
     *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 4)) = 0;
     *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 4) + 4) = 0;
     *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 4) + 8) = 0;
-    c0 = (float)*(unsigned char *)(E + 0x24);
-    c1 = (float)*(unsigned char *)(E + 0x2c);
-    c2 = (float)*(unsigned char *)(E + 0x34);
-    c3 = (float)*(unsigned char *)(E + 0x3c);
-    d0 = (float)*(unsigned char *)(E + 0x25) - c0;
-    d1 = (float)*(unsigned char *)(E + 0x2d) - c1;
-    d2 = (float)*(unsigned char *)(E + 0x35) - c2;
-    d3 = (float)*(unsigned char *)(E + 0x3d) - c3;
+    c0 = (float)*(unsigned char *)(D_001E408C + off);
+    c1 = (float)*(unsigned char *)(D_001E4094 + off);
+    c2 = (float)*(unsigned char *)(D_001E409C + off);
+    c3 = (float)*(unsigned char *)(D_001E40A4 + off);
+    d0 = (float)*(unsigned char *)(D_001E408D + off) - c0;
+    d1 = (float)*(unsigned char *)(D_001E4095 + off) - c1;
+    d2 = (float)*(unsigned char *)(D_001E409D + off) - c2;
+    d3 = (float)*(unsigned char *)(D_001E40A5 + off) - c3;
     for (i = 0; i < 0xa0; i += 0x10) {
         *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i) = (func_00131760() * d0 + c0) * D_001D6008;
         *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 4) = (func_00131760() * d1 + c1) * D_001D6008;
@@ -107,10 +104,10 @@ found:
     func_0011CDF0(*(int *)(*(int *)(o + 4) + 0x50) + 0x30);
     func_0011CE20(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, 0);
     func_0011CE10(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, 0x40a00000);
-    func_0011CE30(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(E + 0x44), *(int *)(E + 0x48));
-    func_0011CE50(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(E + 0x28), *(int *)(E + 0x30), *(int *)(E + 0x38), *(int *)(E + 0x40));
-    func_0011CF30(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(E + 0x20), *(int *)(E + 0x20));
-    func_0011CFC0(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(E + 0xc));
+    func_0011CE30(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(D_001E40AC + off), *(int *)(D_001E40B0 + off));
+    func_0011CE50(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(D_001E4090 + off), *(int *)(D_001E4098 + off), *(int *)(D_001E40A0 + off), *(int *)(D_001E40A8 + off));
+    func_0011CF30(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(D_001E4088 + off), *(int *)(D_001E4088 + off));
+    func_0011CFC0(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(D_001E4074 + off));
     {
         struct S108 { int v[0x42]; };
         struct S40 { int v[0x10]; };
@@ -124,8 +121,8 @@ found:
     } else {
         *(char **)(o + 0x68) = o + 0x20;
     }
-    lo = *(float *)(E + 0x10);
-    range = *(float *)(E + 0x14) - lo;
+    lo = *(float *)(D_001E4078 + off);
+    range = *(float *)(D_001E407C + off) - lo;
     for (i = 0; i < 0x258; i += 0xc) {
         ang = (func_00131760() * range + lo) * D_001D286C;
         rot = func_00131760() * D_001D2868;
@@ -154,7 +151,7 @@ found:
         r = func_000F8F40(*(int *)(b + 0x2c));
         *(int *)(o + 0x14) = r;
         func_00110480(*(int *)(r + 0xe0), *(int *)(o + 0xc), 8);
-        func_0011CFC0(ten + 0x54, *(int *)(D_001E4068 + *(int *)(o + 0x64) * 0x54 + 0xc));
+        func_0011CFC0(ten + 0x54, *(int *)(D_001E4074 + *(int *)(o + 0x64) * 0x54));
         *(int *)(o + 0x18) = 1;
         func_0011DED0(*(int *)(o + 0x10));
         *(unsigned char *)(o + 0x6c) = 1;
