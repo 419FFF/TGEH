@@ -1,6 +1,9 @@
 /* 4 functions from 0x000D1220 to 0x000D2034, found by Ghidra. */
 #include "common.h"
 
+struct Mtx_D13B0 { float m[16]; };
+struct Ent_D13B0 { float f; int pad[3]; short s; short pad2; int pad3; };
+
 void _func_000D1220(void)
 {
   int func_000CABE0(...);
@@ -70,7 +73,7 @@ void func_00120E50(float, float);
 char* func_000AFD10(char*);
 void func_0013E469(char*, char*, char*);
 void func_00121990(char*);
-#pragma optimize("y", on)
+#pragma optimize("yp", on)
 void func_000D19D0(void)
 {
     char buf[64];
@@ -78,7 +81,7 @@ void func_000D19D0(void)
     func_000CC830();
     func_000A2500(1.7f);
     func_00120E50(320.0f, 430.0f);
-    if (D_001D27B8 != D_0031AC58) {
+    if (D_0031AC58 != 0.0f) {
         switch (D_0031A950) {
         case 1:
             func_0013E469(buf, D_001DAB58, func_000AFD10(D_001DAB60));
@@ -103,7 +106,7 @@ void func_000D19D0(void)
         func_00121990(func_000AFD10(D_001D9B80));
     }
 }
-
+#pragma optimize("", on)
 void func_000D1AF0(void)
 {
   struct Pair {
