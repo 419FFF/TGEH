@@ -155,7 +155,22 @@ void func_000D78C0(void)
     } while (n != 0);
 }
 
-char func_000D79D0(signed char *a,signed char *b,int value){char *base=(char*)D_0031E508;int off=(((a[0]*6+a[1])*16+a[2])*12+a[3])*12;if(*(int*)(base+off+4)==value)((int*)((char*)D_0031E508+off))[1]=0;if(b[0]==1&&b[1]==5&&b[3]==11&&b[2]>=9&&b[2]<=10){*base=1;return 1;}*(int*)((char*)D_0031E508+(((b[0]*6+b[1])*16+b[2])*12+b[3])*12+4)=value;return *base;}
+char func_000D79D0(signed char *a, signed char *b, int value)
+{
+  char *base = (char *) D_0031E508;
+  int off = ((((((a[0] * 6) + a[1]) * 16) + a[2]) * 12) + a[3]) * 12;
+  if ((*((int *) ((base + off) + 4))) == value)
+  {
+    *((int *) (((((((((a[0] * 6) + a[1]) * 16) + a[2]) * 12) + a[3]) * 12) + ((char *) D_0031E508)) + 4)) = 0;
+  }
+  if (((((b[0] == 1) && (b[1] == 5)) && (b[3] == 11)) && (b[2] >= 9)) && (b[2] <= 10))
+  {
+    *base = 1;
+    return 1;
+  }
+  *((int *) ((((char *) D_0031E508) + (((((((b[0] * 6) + b[1]) * 16) + b[2]) * 12) + b[3]) * 12)) + 4)) = value;
+  return *base;
+}
 
 void func_000D7A80(void)
 {
@@ -185,10 +200,8 @@ void func_000D7A80(void)
 void func_000D7B60(void)
 {
     extern int D_0031E508;
-    extern float D_001D313C;
-    extern float D_001D27EC;
     int func_000688D0(...);
-    int func_000D7540(...);
+    void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int param_5, char param_6);
     int object = D_0031E508;
     float cur[2];
     float step[2];
@@ -196,14 +209,14 @@ void func_000D7B60(void)
     int rows, cols;
     char *row;
     char *cell;
-    step[0] = *(float *)(object + 0xefe4) * D_001D313C;
-    step[1] = *(float *)(object + 0xefe8) * D_001D313C;
-    row = (char *)(object + (((int)*(signed char *)(object + 0xd805) + *(signed char *)(object + 0xd804) * 6) * 0x900));
-    start = step[0] * D_001D27EC;
-    cur[1] = step[1] * D_001D27EC;
+    step[0] = *(float *)(object + 0xefe4) * 40.0f;
+    step[1] = *(float *)(object + 0xefe8) * 40.0f;
+    cell = (char *)(object + (*(signed char *)(object + 0xd804) * 6 + *(signed char *)(object + 0xd805)) * 0x900 + 4);
+    start = step[0] * 0.5f;
     cur[0] = start;
+    cur[1] = step[1] * 0.5f;
     func_000688D0();
-    row += 8;
+    row = cell + 4;
     rows = 12;
     do {
         cell = row;
@@ -211,18 +224,16 @@ void func_000D7B60(void)
         do {
             int id = *(int *)cell;
             if (id != 0x14 && id != 0x15) {
-                int base = object + id * 0x14;
-                func_000D7540(base + 0xdb08, cur, step, *(int *)(base + 0xdb14), *(int *)(object + 0xdb18 + id * 0x14), *(unsigned char *)(cell + 4));
+                int *e = (int *)(object + 0xdb08) + id * 5;
+                func_000D7540((int)e, cur, step, e[3], e[4], *(unsigned char *)(cell + 4));
             }
             cell += 0x90;
-            cols--;
             cur[0] = cur[0] + step[0];
-        } while (cols != 0);
+        } while (--cols);
         cur[1] = cur[1] + step[1];
         row += 12;
-        rows--;
         cur[0] = start;
-    } while (rows != 0);
+    } while (--rows);
 }
 #pragma optimize("", on)
 
