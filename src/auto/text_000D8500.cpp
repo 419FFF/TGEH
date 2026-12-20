@@ -86,8 +86,8 @@ void func_000D87B0(char *param_1)
   char *func_000D72B0(char *a, char *b, char c, char d);
   int func_000D85F0(char *a, int b);
   int func_000D88D0(void *a);
-  int func_001031C0(int a, void *b, int c);
-  int func_00103990(int a, ...);
+  int func_001031C0(int a, void *b);
+  int func_00103990(int a, int b);
   char *puVar1;
   int iVar2;
   int *piVar3;
@@ -125,8 +125,7 @@ void func_000D87B0(char *param_1)
           } while (cVar6 < 2);
           cVar5 = cVar5 + 1;
         } while (cVar5 < 2);
-        uVar4 = func_001031C0(*(int *)(iVar2 + 0xefec),&D_001DB23C,0);
-        func_00103990(uVar4);
+        func_00103990(func_001031C0(*(int *)(iVar2 + 0xefec),&D_001DB23C), 0);
       }
       return;
     }
