@@ -405,18 +405,7 @@ void func_00146369(undefined4 *param_1, undefined4 *param_2)
   return;
 }
 
-void func_001463C7(uint *param_1)
-{
-  uint uVar1;
-  uint uVar2;
-  
-  uVar1 = *param_1;
-  uVar2 = param_1[1];
-  *param_1 = uVar1 * 2;
-  param_1[1] = uVar2 * 2 | uVar1 >> 0x1f;
-  param_1[2] = param_1[2] << 1 | uVar2 >> 0x1f;
-  return;
-}
+void func_001463C7(uint *p){uint c0=p[0]>>31;uint c1=p[1]>>31;p[0]<<=1;p[1]=(p[1]<<1)|c0;p[2]=(p[2]<<1)|c1;}
 
 void _func_001463F5(unsigned *p){unsigned c2=p[2]<<31;unsigned c1=p[1]<<31;p[2]>>=1;p[1]=(p[1]>>1)|c2;p[0]=(p[0]>>1)|c1;}
 
