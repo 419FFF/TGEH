@@ -23,6 +23,9 @@ struct XHdr { int a[5]; int magic; unsigned int size; int rest[26]; };
 #pragma intrinsic(memset, memcmp)
 extern "C" unsigned long __readfsdword(unsigned long);
 #pragma intrinsic(__readfsdword)
+extern "C" unsigned char __readfsbyte(unsigned long);
+#pragma intrinsic(__readfsbyte, __readfsdword)
+int __stdcall func_0010BA25(int a, int stack, int c, int d, unsigned int flags, int f) { extern long (__stdcall *__imp__PsCreateSystemThreadEx)(int*,int,int,int,int,int,int,int,int,int); extern int D_00010130; extern int D_0037C07C; void __stdcall func_0010AAD1(long); long r; int s=stack; if(s==0) s=D_00010130; r=__imp__PsCreateSystemThreadEx(&stack,0,s,D_0037C07C,f,c,d,(flags>>2)&~0xfe,0,0x10b98d); if(r<0 && (unsigned char)__readfsbyte(0x24)<2 && *(int*)(__readfsdword(0x28)+0x28)!=0){func_0010AAD1(r);return 0;} return stack;}
 unsigned int func_0010BA93(void) { return *(unsigned int *)(__readfsdword(0x28) + 0x12c); }
 
 extern long (__stdcall *__imp__NtReadFile)(void*, void*, void*, void*, void*, void*, unsigned long, void*);
@@ -101,6 +104,36 @@ err:
 fail:
     return 0;
 }
+
+#pragma optimize("s", on)
+int __stdcall func_0010BC63(void *h)
+{
+    unsigned long io[2];
+    unsigned long alloc[2];
+    unsigned long eof[2];
+    unsigned long pos[2];
+    long status;
+    NtSetFn pSet;
+    status = __imp__NtQueryInformationFile(h, io, (unsigned long)pos, 8, 0xe);
+    if (status < 0) {
+        _func_0010AAD1(status);
+        return 0;
+    }
+    pSet = __imp__NtSetInformationFile;
+    eof[0] = pos[0];
+    eof[1] = pos[1];
+    status = pSet(h, io, (unsigned long)eof, 8, 0x14);
+    if (status >= 0) {
+        alloc[0] = pos[0];
+        alloc[1] = pos[1];
+        status = pSet(h, io, (unsigned long)alloc, 8, 0x13);
+        if (status >= 0)
+            return 1;
+    }
+    _func_0010AAD1(status);
+    return 0;
+}
+#pragma optimize("", on)
 
 #pragma optimize("s", on)
 unsigned long __stdcall func_0010BCE7(void *h, long off, long *hiPtr, int method)
