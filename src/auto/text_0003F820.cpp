@@ -1,0 +1,124 @@
+/* 6 functions from 0x0003EA60 to 0x0003F98C, found by Ghidra. */
+#include "common.h"
+#include "ghidra.h"
+#include <string.h>
+#pragma intrinsic(memset)
+struct Vec3_3EC00 { float x, y, z; };
+
+#pragma optimize("y", off)
+extern int _D_00311548;
+extern float _D_001D31CC;
+extern float __cdecl func_000A1EE0(int);
+extern int __cdecl func_000A1F50(int);
+extern void __cdecl func_00110330(int,int);
+extern void __cdecl func_000860B0(void);
+#pragma optimize("y", off)
+extern int _D_00307DF8;
+extern char _D_001D486C;
+extern char _D_001D4858;
+extern int __cdecl func_001031C0(int,const void*);
+extern int __cdecl func_00103130(int);
+extern int __cdecl func_00102E80(int);
+extern int __cdecl func_00103990(int,int);
+#pragma optimize("y", off)
+extern int D_00307D08;
+extern int D_00313ACC;
+extern int D_00313B4C;
+extern int D_00313B34;
+extern int D_00313AD0;
+extern int D_00313B54;
+extern int D_0000FFFF;
+extern unsigned char D_002EF4DD;
+extern float D_002EEE80;
+extern int D_003080FC;
+extern int D_002EDDE8;
+extern char D_001D3FC4;
+extern unsigned int D_001E4618;
+extern float D_001E461C, D_001D27B8, D_001D27B0, D_001D27EC, D_001D31D0, D_001D39B4, D_001D3B18, D_001D3E00, D_002EE848, D_002EE850, D_001D2B64, D_001D3F90, D_001D3FA8;
+extern float D_001D4854, D_001D4850, D_001D484C, D_001D4848, D_001D4844, D_001D4840, D_001D483C, D_001D4838;
+extern Vec3_3EC00 D_002EF4B0, D_003115B4, D_003115A0;
+extern void __cdecl func_000A1D10(int, int, int, void *, float, float);
+extern void __cdecl func_000A1E60(int);
+extern void __cdecl func_000A1F10(int, float);
+extern float __cdecl func_00131210(float);
+extern void __cdecl func_00115170(int, int, float *);
+extern void __cdecl func_0012F7A0(float *, float *);
+extern void __cdecl func_0012FE20(float *, float, float, int);
+extern void __cdecl func_0012F610(float *, float *);
+extern void __cdecl func_0012E590(float *, float *);
+extern void __cdecl func_0012E730(float *);
+extern void __cdecl func_0012F120(float *);
+extern void __cdecl func_0012FCF0(float *, float);
+extern void __cdecl func_0012F270(float *, float *);
+extern char __cdecl func_00062AB0(int, int, float *, float *);
+extern void __cdecl func_000876D0(float *, float *);
+extern void __cdecl func_0006D7A0(unsigned char *, float *, int *);
+extern void __cdecl func_0002E300(void);
+extern int __cdecl func_0009C7A0(unsigned char *, const void *, int);
+extern char __cdecl func_00011D20(unsigned char *);
+
+#pragma optimize("y", on)
+
+void func_0003F820(int param_1, int *param_2)
+{
+    extern char D_001D2B50, D_001D2B20, D_001D44F8, D_002EDCD0;
+    int func_00036970(...);
+    int func_00036B00(...);
+    int func_0009CC90(...);
+    int func_0002D450(...);
+    int func_0003AC60(...);
+    int func_0009C6A0(...);
+    int func_0009D3E0(...);
+    int func_000A2990(...);
+    int func_00101970(...);
+    int func_00110330(...);
+    int *p;
+    int iVar1;
+
+    switch (*param_2) {
+    case 0x19:
+        p = (int *)(func_0009CC90(param_1, &D_001D2B50) + 0x48);
+        *(int *)(param_1 + 0xe8) = p[0];
+        *(int *)(param_1 + 0xec) = p[1];
+        *(int *)(param_1 + 0xf0) = p[2];
+        return;
+    case 0x28:
+        *((char *)param_2 + 0x1a1) = 0;
+        return;
+    case 0x15:
+        func_00036970(param_1, param_2);
+        *param_2 = 2;
+        return;
+    case 0x17:
+        func_00036B00(param_1, param_2);
+        return;
+    case 0x3a:
+    case 0x3b:
+    case 0x3c:
+    case 0x3d:
+        iVar1 = func_0009C6A0(param_1, &D_001D2B20);
+        if (*(char *)(iVar1 + 0x15) != 0x1d) {
+            func_0009D3E0(iVar1);
+            return;
+        }
+        break;
+    case 0x31:
+        func_0003AC60(param_1);
+        return;
+    case 0x2c:
+    case 0x2d:
+        func_0002D450(&D_001D44F8);
+        return;
+    case 0x58:
+        func_00110330(param_2[0x85], 0);
+        func_00110330(param_2[0x86], 0);
+        return;
+    case 0x3f:
+        func_000A2990(0);
+        D_002EDCD0 = 0;
+        func_00101970(0);
+        break;
+    }
+}
+
+#pragma optimize("", on)
