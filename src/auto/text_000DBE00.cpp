@@ -186,7 +186,7 @@ void func_000DBE00(void)
 
 void func_000DC430(void) { extern int D_0031E514,D_00307DF8,D_002EECA0,D_00308158,D_003251D8; extern char D_001D8018; int func_000687F0(...); int func_00136450(...); int func_000A29C0(...); int func_000A2840(...); int func_000A2780(...); int func_000A3070(...); int func_000DAE60(...); int func_0002DF20(...); int func_0009C590(...); int func_0009D3E0(...); int func_0009D640(...); int func_00107C40(...); int func_00116FB0(...); int func_000A2E30(...); char *p=(char*)D_0031E514,*q; func_000687F0();func_00136450();func_000A29C0(0);func_000A2840();q=(char*)D_0031E514;func_000A2780(0x3a,0,0);func_000A3070(q+0x9ec);func_000DAE60();func_0002DF20(D_00307DF8);D_002EECA0=1;func_0009D3E0(func_0009C590(&D_001D8018));func_0009D640(func_0009C590(&D_001D8018));if(*p)func_00107C40(D_003251D8,D_00308158,D_00308158);func_00116FB0(p);func_000A2E30(0); }
 
-#pragma float_control(precise, on)
+#pragma optimize("p", off)
 void _func_000DC4E0(void)
 {
   extern char D_0031E6B2;
@@ -218,9 +218,8 @@ void _func_000DC4E0(void)
   }
   func_000DAFF0();
   if (*(float *)(s + 0xbf4) >= *(float *)(s + 8)) {
-    if ((double)D_001D27B8 == (double)D_0031E510) {
-      int *p = (int *)func_001031C0(*(int *)(D_0031E514 + 0x10), &D_001DB5E0, 0);
-      func_00103990(p);
+    if ((long double)D_001D27B8 == (long double)D_0031E510) {
+      func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), &D_001DB5E0), 0);
     }
     D_0031E510 = D_0031E510 + D_001E461C;
     if (D_0031E510 > D_001D28E0) *s = 1;
@@ -236,6 +235,7 @@ void _func_000DC4E0(void)
     func_000B6C80();
   }
 }
+#pragma optimize("", on)
 extern float D_0031FC70, D_0031FC74, D_0031FC90, D_0031FC94;
 extern unsigned char D_0031FCA8;
 extern void __cdecl _func_0012F7A0(void *, void *);
@@ -245,24 +245,28 @@ bool __cdecl _func_000DC610(int *param_1, float *param_2)
   float ox, oy;
   long double lo, hi;
   bool r;
-  bool ch = false;
+  bool ch;
   int base = *param_1;
-  v[0] = *(float *)(base + 0xe8);
-  v[1] = *(float *)(base + 0xec);
-  v[2] = *(float *)(base + 0xf0);
+  const int *src = (int *)(base + 0xe8);
+  ((int *)v)[0] = src[0];
+  ((int *)v)[1] = src[1];
+  ((int *)v)[2] = src[2];
   _func_0012F7A0(v, param_2);
   ox = v[0];
   oy = v[1];
   base = *param_1;
-  D_0031FCA8 = 0;
+  volatile float yMin = D_0031FC90, yMax = D_0031FC94;
   lo = (long double)D_0031FC70 + *(float *)(base + 0xf4);
-  if ((long double)v[0] < lo) { v[0] = (float)lo; ch = true; }
+  bool belowX = (long double)v[0] < lo;
+  D_0031FCA8 = 0;
+  ch = false;
+  if (belowX) { v[0] = (float)lo; ch = true; }
   hi = (long double)D_0031FC74 - *(float *)(base + 0xf4);
   if ((long double)v[0] > hi) { v[0] = (float)hi; ch = true; }
-  hi = (long double)D_0031FC94 - *(float *)(base + 0xf8);
+  hi = (long double)yMax - *(float *)(base + 0xf8);
   if ((long double)v[1] > hi) { v[1] = (float)hi; ch = true; }
   r = ch;
-  lo = (long double)D_0031FC90 + *(float *)(base + 0xf8);
+  lo = (long double)yMin + *(float *)(base + 0xf8);
   if ((long double)v[1] < lo) { v[1] = (float)lo; D_0031FCA8 = 1; ch = true; }
   if (ch) {
     param_2[12] = (float)((long double)v[0] - ox + param_2[12]);
@@ -362,7 +366,23 @@ void func_000DCA80(unsigned int *dst, unsigned int *src)
   func_0012FD80(dst, (*((float *) (((char *) src) + 0x2f4))) * D_001D2BC0);
 }
 
-void func_000DCAE0(void) { extern int D_0031EA8C,D_00307DB4,D_0031EA94,D_0031E9D0; extern unsigned char D_0031EA90; extern char D_001DB5F4; void func_000ECB60(...); int __stdcall func_00103210(char *, int); int func_00103990(int); void func_00110330(...); int r; if(D_0031EA8C){D_0031EA90=0;D_0031EA94=D_00307DB4;func_000ECB60();r=func_00103210(&D_001DB5F4,0);func_00103990(r);} func_00110330(D_0031E9D0,(unsigned char)D_0031EA90); }
+void func_000DCAE0(void)
+{
+  extern int D_0031EA8C,D_00307DB4,D_0031EA94,D_0031E9D0;
+  extern unsigned char D_0031EA90;
+  extern char D_001DB5F4;
+  void func_000ECB60(void);
+  int func_00103210(char *);
+  void func_00103990(int, int);
+  void func_00110330(int, unsigned char);
+  if(D_0031EA8C){
+    D_0031EA90=0;
+    D_0031EA94=D_00307DB4;
+    func_000ECB60();
+    func_00103990(func_00103210(&D_001DB5F4), 0);
+  }
+  func_00110330(D_0031E9D0,D_0031EA90);
+}
 
 extern char D_0031E9B0[], D_0031E7E0[], D_0031E770[], D_0031E970[], D_0031E940[], D_0031E870[], D_0031E830[], D_0031E800[], D_0031E910[], D_0031E8D0[], D_0031E8A0[], D_0031EA74[], D_0031E7A0[];
 extern char* D_0031E934;
