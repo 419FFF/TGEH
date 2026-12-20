@@ -188,6 +188,45 @@ fail:
     _func_0010AAD1(status);
     return 0xffffffff;
 }
+
+int __stdcall func_0010BDE1(void *h, long long dist, long long *newPos, int method)
+{
+    unsigned long iosb[2];
+    LI64 pos;
+    unsigned long info[14];
+    long status;
+    switch (method) {
+    case 0:
+        pos.q = dist;
+        break;
+    case 1:
+        goto cur;
+    case 2:
+        status = __imp__NtQueryInformationFile(h, iosb, (unsigned long)info, 0x38, 0x22);
+        if (status < 0) goto fail;
+        pos.q = *(long long*)&info[10] + dist;
+        break;
+    default:
+    cur:
+        status = __imp__NtQueryInformationFile(h, iosb, (unsigned long)&pos, 8, 0xe);
+        if (status < 0) goto fail;
+        pos.q += dist;
+        break;
+    }
+    if (pos.q < 0) {
+        func_0010AAA3(0x83);
+        return 0;
+    }
+    status = __imp__NtSetInformationFile(h, iosb, (unsigned long)&pos, 8, 0xe);
+    if (status >= 0) {
+        if (newPos) *newPos = pos.q;
+        return 1;
+    }
+fail:
+    _func_0010AAD1(status);
+    return 0;
+}
+
 #pragma optimize("", on)
 typedef long (__stdcall *NtQueryFn)(void*, void*, unsigned long, unsigned long, unsigned long);
 typedef long (__stdcall *NtSetFn)(void*, void*, unsigned long, unsigned long, unsigned long);
@@ -567,18 +606,37 @@ void __stdcall func_0010C726(void *p,unsigned int a,unsigned int b) {
     unsigned char *base=(unsigned char*)p;
     unsigned int *link=(unsigned int*)(base+0x38);
     unsigned int *n;
-    unsigned int end=a+b;
     while ((n=(unsigned int*)*link)!=0) {
-        unsigned int start=n[1], len=n[2];
-        if (start > a) break;
-        if (start+len == a) {
-            n[2]+=b;
-            if (n[2] > *(unsigned int*)(base+0x1c)) *(unsigned int*)(base+0x1c)=n[2];
-            return;
+        unsigned int s=n[1];
+        if (s > a) {
+            if (a+b == n[1]) {
+                n[2]+=b;
+                n[1]=a;
+                if (n[2] > *(unsigned int*)(base+0x1c)) *(unsigned int*)(base+0x1c)=n[2];
+                return;
+            }
+            break;
         }
-        link=n;
+        if (n[2]+s == a) {
+            b+=n[2];
+            a=s;
+            *link=n[0];
+            func_0010C705(p,n);
+            (*(int*)(base+0x34))--;
+            if (b > *(unsigned int*)(base+0x1c)) *(unsigned int*)(base+0x1c)=b;
+        } else {
+            link=n;
+        }
     }
-    if (end > *(unsigned int*)(base+0x1c)) *(unsigned int*)(base+0x1c)=end;
+    n=(unsigned int*)func_0010C5E5(p);
+    if (n) {
+        n[1]=a;
+        n[2]=b;
+        n[0]=*link;
+        *link=(unsigned int)n;
+        (*(int*)(base+0x34))++;
+        if (b >= *(unsigned int*)(base+0x1c)) *(unsigned int*)(base+0x1c)=b;
+    }
 }
 
 unsigned short * __stdcall func_0010C7B9(unsigned int *param_1, unsigned short *param_2, unsigned int *param_3, unsigned short *param_4)
