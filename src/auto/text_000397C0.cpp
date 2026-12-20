@@ -67,6 +67,38 @@ void __cdecl _func_000397C0(int a, int *p)
     _func_0002D030(a);
 }
 
+extern "C" char func_000B5650(int);
+extern "C" int func_000A2370(int);
+extern "C" void func_0008BFB0(int);
+extern "C" void func_00044E50();
+extern "C" void func_000E8780();
+extern "C" void func_00039140(int, int *);
+extern "C" int D_00324B08;
+extern "C" int D_00324B30;
+extern "C" char D_0031151C;
+extern "C" void func_00039960(int param_1, int *param_2)
+{
+  if (func_000B5650(0xc)) {
+    if (func_000A2370(param_1 + 100) != 0) return;
+    if (D_0031151C) {
+      *param_2 = 2;
+      func_000E8780();
+      return;
+    }
+  }
+  else {
+    if (func_000A2370(param_1 + 100) != 0) return;
+    func_0008BFB0(0);
+    if (D_00324B08 != 0 || D_00324B30 != 0) {
+      func_00044E50();
+      return;
+    }
+  }
+  *param_2 = 0x1e;
+  param_2[0x104] = 0;
+  func_00039140(param_1, param_2);
+}
+
 void _func_00039AA0(int a, int *p)
 {
     extern int *D_00307D08;
