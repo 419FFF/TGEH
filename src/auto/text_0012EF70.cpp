@@ -131,23 +131,23 @@ void func_0012F2E0(undefined4 *matrix, undefined4 *rhs)
 #pragma optimize("y", on)
 void func_0012F310(float *d, float *s)
 {
-  int *di = (int *)d;
-  int *si = (int *)s;
-  di[0] = si[0];
-  di[1] = si[4];
-  di[2] = si[8];
+  int *di = (int *) d;
+  int *si;
+  di[0] = ((int *) s)[0];
+  di[1] = ((int *) s)[4];
+  di[2] = ((int *) s)[8];
   di[3] = 0;
-  di[4] = si[1];
-  di[5] = si[5];
-  di[6] = si[9];
+  di[4] = ((int *) s)[1];
+  di[5] = ((int *) s)[5];
+  di[6] = ((int *) s)[9];
   di[7] = 0;
-  di[8] = si[2];
-  di[9] = si[6];
-  di[10] = si[10];
+  di[8] = ((int *) s)[2];
+  di[9] = ((int *) s)[6];
+  di[10] = ((int *) s)[10];
   di[11] = 0;
-  d[12] = -(s[12] * s[0]) - s[1] * s[13] - s[14] * s[2];
-  d[13] = -(s[4] * s[12]) - s[13] * s[5] - s[14] * s[6];
-  d[14] = -(s[12] * s[8]) - s[13] * s[9] - s[14] * s[10];
+  d[12] = ((-(s[12] * s[0])) - (s[1] * s[13])) - (s[14] * s[2]);
+  d[13] = ((-(s[4] * s[12])) - (s[13] * s[5])) - (s[14] * s[6]);
+  d[14] = ((-((s[12] * s[8]) * 1.0f)) - (s[13] * s[9])) - (s[14] * s[10]);
   d[15] = 1.0f;
 }
 #pragma optimize("y", off)
