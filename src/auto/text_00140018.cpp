@@ -1,5 +1,6 @@
 /* 21 functions from 0x00140018 to 0x00140F69, found by Ghidra. */
 #include "common.h"
+struct STRFLT_0014054B { int sign; int decpt; int flag; char *mantissa; };
 
 void func_00140018(void) { for (;;) {} }
 
