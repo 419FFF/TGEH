@@ -11,10 +11,10 @@ extern void _func_001411B0(int, int);
 extern void _func_0014102F(void);
 void _func_00140F6C(void)
 {
-  volatile unsigned char frame[720];
+  volatile unsigned char frame[0x2d0];
   if (_D_002E9688) {
     _func_00141253();
-    *(volatile unsigned char*)((char*)frame + 632) |= 3;
+    frame[0x2d0 - 0x2c8 + 0x2c8 - 0x2d0 + 0x58] |= 3;
     _func_00141036();
   }
 }
@@ -31,10 +31,10 @@ void _func_00140FAA(void)
 void _func_00140FE7(int a, int b, int c, int d)
 {
   volatile unsigned char frame[720];
-  _func_001411B0(b,a);
+  _func_001411B0(a,b);
   _func_001411B0(c,d);
-  frame[632] |= 2;
-  frame[0x279] = 1;
+  frame[0] |= 2;
+  frame[1] = 1;
   _func_00141253();
   _func_0014102F();
 }
@@ -188,22 +188,22 @@ void __cdecl _func_001415F9(unsigned int *out, int value)
 {
   extern unsigned int __cdecl _func_0014581B(void *, void *, int, int, int, int, int);
   extern int __cdecl _func_00144D1E(void *, void *);
-  struct Locals { unsigned char data[12]; unsigned int high; unsigned int low; int end; } locals;
+  struct Locals { unsigned char data[12]; unsigned int lo; unsigned int hi; int end; } locals;
   unsigned int flags = 0;
   unsigned int result = _func_0014581B(locals.data, &locals.end, value, 0, 0, 0, 0);
   if (result & 4) {
     flags = 0x200;
-    locals.low = 0;
-    locals.high = 0;
+    locals.lo = 0;
+    locals.hi = 0;
   } else {
-    int kind = _func_00144D1E(locals.data, &locals.low);
+    int kind = _func_00144D1E(locals.data, &locals.lo);
     if ((result & 2) || kind == 1) flags = 0x80;
     if ((result & 1) || kind == 2) flags |= 0x100;
   }
   out[0] = flags;
   out[1] = locals.end - value;
-  out[4] = locals.low;
-  out[5] = locals.high;
+  out[4] = locals.lo;
+  out[5] = locals.hi;
 }
 #pragma optimize("sy", on)
 int __cdecl _func_0014167E(int c, int mask)
@@ -239,9 +239,25 @@ int __cdecl _func_001416D0(const unsigned char *a,const unsigned char *b,int n) 
  return x<y?-1:1;
 }
 
+extern "C" int __cdecl func_00141740(const unsigned char *a, const unsigned char *b)
+{
+    unsigned char c1, c2;
+    unsigned char n = 0xff;
+    while (n) {
+        c2 = *b++;
+        c1 = *a++;
+        if (c1 == c2) continue;
+        c2 = c2 + ((unsigned char)(c2 - 0x41) < 0x1a ? 0x20 : 0);
+        c1 = c1 + ((unsigned char)(c1 - 0x41) < 0x1a ? 0x20 : 0);
+        if (c1 == c2) continue;
+        return (c1 < c2) ? -1 : 1;
+    }
+    return 0;
+}
+
 void __cdecl _func_0014178E(int eax, int esi) { if ((*(unsigned char *)(eax+12)&64) && *(int *)(eax+8)==0) { int *p=(int *)esi; ++*p; return; } extern short __cdecl _func_00145C92(int,int); short v=_func_00145C92(*(int *)((char *)&eax+4),eax); if(v==-1) *(int *)esi=-1; else ++*(int *)esi; }
 
 extern void _func_0014178E(int); void _func_001417B3(int *p,int value,int count) { while(count>0) { --count; _func_0014178E(value); if(*p==-1) break; } }
 
-void __cdecl _func_001417D8(int *p,int value,unsigned short *words,int count) { extern unsigned char *Dctx; if ((Dctx[12]&64) && *(int *)(Dctx+8)==0) { *p+=count; return; } while(count>0){--count; _func_0014178E(value,*words++); if(*p==-1)break;} }
+void __fastcall _func_001417D8(int *esi, unsigned short *p, int count) { extern int edi; extern void __cdecl _func_0014178E(int,int); if (((*(unsigned char *)(edi+12)&64)==0) || *(int *)(edi+8)!=0) { while(count>0) { --count; _func_0014178E(edi,*p++); if(*esi==-1)break; } } else *esi+=count; }
 static unsigned short D_002E8ED8[16] = {0x153, 0x28e, 0x2c9, 0x2f2, 0x30a, 0x320, 0x334, 0x346, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
