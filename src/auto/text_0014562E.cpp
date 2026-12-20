@@ -5,11 +5,12 @@ struct CPinfo92 { unsigned int cp; unsigned int w[6]; unsigned char range[32]; }
 struct F92 { char *_ptr; int _cnt; char *_base; int _flag; int _file; int _charbuf; int _bufsiz; };
 struct IO92 { int h; unsigned char osfile; char pad[35]; };
 extern IO92 *D_0037C300[]; extern IO92 D_002E92A0;
-int func_001454D9(...); int func_0014063B(...); int func_00146D23(...); int func_001460D6(void);
+int func_001454D9(...); int func_0014063B(...); int func_00146D23(...); __declspec(noinline) int func_001460D6(void);
 
 extern int _D_001E2320; extern int _D_0037C414; extern int *_D_0037C410; int _func_0013EEE4(...); int _func_00143691(...); int _func_00146980(...); int _func_001436BF(...); void _func_001456A9(void); int _func_0013EF1F(...);
-void _func_0014562E(void) { int count; int i; count=0; _func_0013EEE4(&_D_001E2320,16); _func_00143691(1); for(i=3;i<_D_0037C414;i++){int *slot=&_D_0037C410[i]; int p=*slot; if(p){ if((*(unsigned char*)(p+12)&0x83) && _func_00146980(p)!=-1) count++; if(i>=20){_func_001436BF(p);*slot=0;} }} _func_001456A9(); _func_0013EF1F(count); }
-
+#pragma optimize("s", on)
+int _func_0014562E(void) { int count = 0; int i; _func_00143691(1); __try { for (i = 3; i < _D_0037C414; i++) { if (_D_0037C410[i] != 0) { if ((*(unsigned char*)(_D_0037C410[i] + 12) & 0x83) && _func_00146980(_D_0037C410[i]) != -1) count++; if (i >= 20) { _func_001436BF(_D_0037C410[i]); _D_0037C410[i] = 0; } } } } __finally { _func_001456A9(); } return count; }
+#pragma optimize("", on)
 void func_001456A9(void) {
     int func_001435DF(...);
     func_001435DF(1);
@@ -91,9 +92,10 @@ int _func_0014581B(undefined2 *param_1, int param_2, byte *param_3, uint param_4
   return 0x5c;
 }
 
-#pragma optimize("y", off)
+#pragma optimize("s", on)
 #pragma auto_inline(off)
-unsigned short func_00145C92(unsigned short ch, F92 *f) { int size, i; char mbc[8]; int fh=f->_file; if(!(f->_flag&0x40) && ((fh==-1?&D_002E92A0:&D_0037C300[fh>>5][fh&0x1f])->osfile&0x80)){ size=func_001454D9(mbc,ch); if(size==-1){ *(int*)func_001460D6()=0x2a; return 0xffff; } for(i=0;i<size;i++){ int r; if(--f->_cnt<0) r=func_0014063B((int)mbc[i],f); else { *f->_ptr=mbc[i]; r=(unsigned char)*f->_ptr++; } if(r==-1) return 0xffff; } return ch; } f->_cnt-=2; if(f->_cnt<0) return (unsigned short)func_00146D23(ch,f); *(unsigned short*)f->_ptr=ch; f->_ptr+=2; return ch; }
+unsigned short func_00145C92(int ch, F92 *f) { int size, i; char mbc[8]; if(!(f->_flag&0x40) && ((f->_file!=-1?&D_0037C300[f->_file>>5][f->_file&0x1f]:(IO92*)&D_002E92A0)->osfile&0x80)){ if((size=func_001454D9(mbc,ch))==-1){ *(int*)func_001460D6()=0x2a; return 0xffff; } for(i=0;i<size;i++){ if((--f->_cnt>=0 ? 0xff & (*f->_ptr++=mbc[i]) : func_0014063B((int)mbc[i],f))==-1) return 0xffff; } return (unsigned short)ch; } if((f->_cnt-=2)>=0){ *(unsigned short*)f->_ptr=(unsigned short)ch; f->_ptr+=2; return (unsigned short)ch; } return (unsigned short)func_00146D23((unsigned short)ch,f); }
+#pragma auto_inline(on)
 #pragma optimize("", on)
 int _func_00145D57(unsigned short *out, unsigned char *s, int flag)
 {
@@ -330,8 +332,9 @@ fail:
 #pragma optimize("", on)
 int _func_0014546B(...); unsigned int _func_001462CB(unsigned int value,int *p) { int flags; char *q; if(value==0xffffffff)goto fail; flags=p[3]; if((flags&1)||!(flags&0x80)||(flags&2))goto fail; if(p[2]==0)_func_0014546B(p); if(p[0]==p[2]){if(p[1]!=0)goto fail;++p[0];} --p[0]; q=(char*)p[0]; if(p[3]&0x40){if(*q!=(char)value){p[0]=(int)(q+1);goto fail;}}else *q=(char)value; ++p[1]; p[3]=(p[3]&0xffffffef)|1; return value&0xff; fail:return 0xffffffff; }
 
-long double _func_00146337(double value) { return (long double)(int)value; }
-
+#pragma optimize("y", on)
+long double _func_00146337(double value) { volatile double r = value; return r; }
+#pragma optimize("", on)
 int _func_0014546B(...);
 int _func_00146348(unsigned int,unsigned int,unsigned int*);
 undefined4 func_00146348(uint param_1, uint param_2, uint *param_3)
