@@ -231,20 +231,21 @@ void func_000D7C70(void){extern void func_000688D0(...); extern void func_000D75
 void func_000D7CF0(void) {
     extern E_001E5488 D_001E5488[]; extern char D_001DB1F4;
     int func_001031C0(...); int func_000688D0(...); int func_00103130(...); int func_00103990(...); int func_00102E80(...);
-    void func_000D7540(...);
+    void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int param_5, char param_6);
     char *g = (char *)D_0031E508;
     bool done = false;
     int h = func_001031C0(*(int *)(g + 0xefec), &D_001DB1F4);
-    unsigned int sz[2]; float pos[2]; volatile int t;
+    float sz[2]; float pos[2]; int x, y;
     func_000688D0();
     if (D_001E5488[0].a != 0xff) {
         E_001E5488 *e = D_001E5488;
         do {
             if ((unsigned char)g[0xd804] == e->a && (unsigned char)g[0xd805] == e->b) {
-                sz[0] = 0x43a00000; sz[1] = 0x43a00000;
-                t = e->x; pos[0] = (float)t;
-                t = e->y; pos[1] = (float)t;
-                func_000D7540(g + 0xe8a0, pos, sz, 4, 5, e->z);
+                x = e->x; y = e->y;
+                sz[0] = 320.0f; sz[1] = 320.0f;
+                pos[0] = (float)x;
+                pos[1] = (float)y;
+                func_000D7540((int)(g + 0xe8a0), pos, sz, 4, 5, e->z);
                 if ((char)func_00103130(h)) func_00103990(h, 1);
                 done = true;
             }
