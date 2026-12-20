@@ -46,13 +46,13 @@ float func_00014C40(int p, int q, int r)
   extern float D_001D27B0; extern float D_001D27B8;
   V3 *ps = (V3*)(p + 0xf4); V3 *pd = (V3*)(p + 0xe8);
   struct { int cnt; int list[602]; int n; } buf;
-  int m[16];
-  __declspec(align(16)) union { V3 c; char raw[64]; } w;
+  __declspec(align(16)) float m[4][4];
+  __declspec(align(16)) struct { int pad[12]; V3 c; int w; } w;
   V3 a; V3 b;
   int i;
   if (func_00012120(p, pd, ps, q, r)) return D_001D27B0;
   a = *ps;
-  func_00011CB0(&m, q);
+  func_00011CB0(m, q);
   b = *pd;
   func_0012F7A0(&b, q);
   w.c = b;
@@ -76,5 +76,5 @@ void func_00014D90(int p) { int *x=*(int**)(p+0x110); if(*x==1)*x=0; }
 #pragma optimize("y", on)
 void func_00014DB0(int p) { int *x=*(int**)(p+0x110); int v=*(int*)((char*)x+0x50); int t=(v!=0)?4:2; *x=t;}
 
-void func_00015680(int p) { int func_00116A90(...); int func_0004FA80(...); int func_0009C7A0(...); extern char D_001D2A30; unsigned int *x; unsigned int *y; *(unsigned int **)(p + 0x110) = x = (unsigned int *)func_00116A90(0x2dc, 1, 1); x[1] = *(unsigned int *)(p + 0x130); x[0] = 0; func_0004FA80(p, x + 2); y = (unsigned int *)func_0009C7A0(p, &D_001D2A30, 0); x[0xb2] = *y; }
+void func_00015680(int p) { int func_00116A90(...); int func_0004FA80(...); int func_0009C7A0(...); extern char D_001D2A30; int **s = (int **)(p + 0x110); int *x = (int *)func_00116A90(0x2dc, 1, 1); *s = x; p = (int)(s - 0x44); x[1] = *(int *)(p + 0x130); x[0] = 0; func_0004FA80(p, x + 2); x[0xb2] = *(int *)func_0009C7A0(p, &D_001D2A30, 0); }
 #pragma optimize("s", on)
