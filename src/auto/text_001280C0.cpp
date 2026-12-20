@@ -289,6 +289,38 @@ void func_00128990(int param_1, char param_2)
   return;
 }
 
+void func_001289C0(char *obj, int idx)
+{
+  void func_001100A0(char *, char **);
+  void func_0013AB80(int, char *);
+  void func_0013ABA0(int, char *);
+  extern int D_00329238;
+  void func_0012E6D0(char *, char *, char *);
+  void func_0012ECA0(char *, int);
+  extern int D_001E7D28;
+  void func_0012E750(char *);
+  void func_0013ABC0(int, char *);
+  char m[16];
+  char *self = obj;
+  int *slot;
+  unsigned b;
+
+  if ((self[0x108] & 2) == 0) {
+    func_001100A0(self, &obj);
+    slot = (int *)(self + (idx * 5 + 0x3c) * 4);
+    func_0013AB80(*slot, obj + 0x20);
+    func_0013ABA0(*slot, obj + 0x30);
+    if (*(int *)(self + 0xd4) == D_00329238) {
+      b = (unsigned char)self[0x23] & 1;
+      func_0012E6D0(m, self + b * -0x40 + 0xb0, self + b * 0x40 + 0x70);
+      func_0012ECA0(m, D_001E7D28);
+    } else {
+      func_0012E750(m);
+    }
+    func_0013ABC0(*slot, m);
+  }
+}
+
 void func_00128A80(int param_1, char param_2)
 {
   extern undefined D_00331AF4;
