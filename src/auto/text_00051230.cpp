@@ -8,6 +8,49 @@ int func_0012F7A0(...);
 extern int D_00307DF8;
 int func_00047960(int,int,int,int,int,int);
 void func_001100A0(int,void*);
+
+#define I32(p, o) (*(int *)((char *)(p) + (o)))
+#define F32(p, o) (*(float *)((char *)(p) + (o)))
+#define U8(p, o) (*(unsigned char *)((char *)(p) + (o)))
+struct Vec3 { float x, y, z; };
+struct AxisAngle { float x, y, z, angle; };
+struct CamEvent { int id; char *obj; float pos[3]; float zero[3]; };
+extern float D_001D27B0, D_001E461C, D_001D286C, D_001D2868, D_001D2874, D_001D27B8;
+extern float D_001D288C, D_001D280C, D_001D314C;
+extern int D_00307D04;
+extern void (*D_002EAF80)(CamEvent *);
+extern char D_001D28FC[];
+void func_0012F7A0(Vec3 *, void *);
+void func_0012E6D0(Vec3 *, Vec3 *, Vec3 *);
+void func_0012F6D0(Vec3 *, void *);
+float func_0012E940(Vec3 *);
+float func_0012EA60(Vec3 *);
+void func_0012ECA0(Vec3 *, float);
+void func_000A22B0(char *, int, float, float, float, float);
+int func_000A2370(char *);
+char func_0004F1D0(char *);
+char func_0004F9B0(char *, char *, int);
+void func_0004F290(char *);
+void func_0004FE30(char *, char *);
+void func_0004FEC0(char *, char *);
+void func_0004FF10(char *, char *);
+float func_00131760(void);
+void func_00110060(int, void *);
+char func_00011D20(int);
+float func_00011D40(char *);
+float func_00012070(float, float);
+float func_00047510(float, float);
+int func_00115100(int, int);
+void func_0012F120(void *);
+void func_00068DA0(void *, AxisAngle *, Vec3 *);
+void func_00116800(int);
+void func_001155F0(int, int, void *);
+void func_00116820(void);
+void func_001156D0(int);
+void func_000124E0(char *, void *, int, float);
+float *func_0009C7A0(char *, char *, int);
+void func_00028B40(char *);
+void func_000120B0(char *, float, int, int);
 void func_00051230(int p1, int p2) {
     unsigned char *a = (unsigned char *)p1;
     unsigned char *b = (unsigned char *)p2;
