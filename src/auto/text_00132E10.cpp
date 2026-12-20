@@ -334,7 +334,7 @@ done:
 
 void __fastcall _func_001339F0(int port, int idx, int v) { extern int _D_00332458[]; extern int _D_00159EE8; extern int _D_00159EF0[]; extern int _D_001D5D08[]; extern void __stdcall _func_00149F20(int,int); extern void __stdcall _func_0014A0A0(int,int); extern void __stdcall _func_0014A0E0(int,int); extern void __stdcall _func_0014A030(int,int,int); int i = port * 32 + idx; if (_D_00332458[i] == v) return; if (idx < 12) { _D_00159EF0[i] = v; _D_00332458[i] = v; _D_00159EE8 |= 1 << port; return; } if (idx < 22) { _D_00159EF0[i] = v; _D_00332458[i] = v; _D_00159EE8 |= _D_001D5D08[idx]; return; } if (idx == 28) _func_00149F20(port, v); else if (idx == 29) _func_0014A0A0(port, v); else if (idx == 30) _func_0014A0E0(port, v); else if (idx <= 27) _func_0014A030(port, idx, v); else return; _D_00332458[i] = v; }
 
-void _func_00133AB0(unsigned char i) { extern int _D_00332380[]; extern void __stdcall _func_0014BB30(int,int); if (_D_00332380[i] != 0) { _func_0014BB30(i,0); _D_00332380[i]=0; } }
+void _func_00133AB0(unsigned char i) { extern int _D_00332380[]; extern void __stdcall _func_0014BB30(int,int); int *p = &_D_00332380[i]; if (*p) { _func_0014BB30(i,0); *p=0; } }
 
 extern "C" void __stdcall func_0014BB30(int, int);
 void func_00133AD0(unsigned char idx, unsigned char flags, int v)
@@ -377,14 +377,14 @@ void func_00133AD0(unsigned char idx, unsigned char flags, int v)
 void _func_00133BB0(void *p) { extern int _D_00331DB4; extern int _D_00332380,_D_00332384,_D_00332388,_D_0033238C; extern void *_D_003326AC; extern void __stdcall _func_0014BCE0(int,int); extern void __stdcall _func_0014BB30(int,int); extern void __stdcall _func_0014E090(void*); extern void __stdcall _func_0014DF80(int); extern void _func_00116FB0(void*); _D_00331DB4--; RtlEnterCriticalSection(&_D_003326AC); _D_00332380=0; _func_0014BCE0(0,0); _func_0014BB30(0,0); _D_00332384=0; _func_0014BCE0(1,0); _func_0014BB30(1,0); _D_00332388=0; _func_0014BCE0(2,0); _func_0014BB30(2,0); _D_0033238C=0; _func_0014BCE0(3,0); _func_0014BB30(3,0); _func_0014E090((char*)p+0x48); _func_0014E090((char*)p+0x20); if(*(int*)((char*)p+0x54))_func_0014DF80(*(int*)((char*)p+0x54)); RtlLeaveCriticalSection(&_D_003326AC); _func_00116FB0(p); }
 
 unsigned char _func_00133C60(float *out,int i) {
- extern unsigned char _D_00331D84[],_D_00331D88[],_D_00331D8C[]; extern float _D_001D290C;
- int n=i*12,x,y; int *p=(int*)out;
+ extern unsigned char _D_00331D84[],_D_00331D88[],_D_00331D8C[];
+ int n=i*12; int *p=(int*)out;
  if (_D_00331D84[n] == 0) return 0;
- x=*(int*)(_D_00331D88+n); if(x<0) out[0]=(float)x+_D_001D290C; else out[0]=(float)x;
+ out[0]=(float)*(unsigned int*)(_D_00331D88+n);
  p[1]=0;p[2]=0;p[3]=0;p[4]=0;
- y=*(int*)(_D_00331D8C+n); if(y<0) out[5]=(float)y+_D_001D290C; else out[5]=(float)y;
+ out[5]=(float)*(unsigned int*)(_D_00331D8C+n);
  p[6]=0;p[7]=0;p[8]=0;p[9]=0;
- p[10]=0x3f800000;p[11]=0;p[12]=0;p[13]=0;p[14]=0x3f800000;p[15]=0; return 1;
+ out[10]=1.0f;p[11]=0;p[12]=0;p[13]=0;out[14]=1.0f;p[15]=0; return 1;
 }
 
 extern "C" int __stdcall func_00165197(int);
