@@ -72,7 +72,7 @@ void _func_0009D640(int p)
     if (!(*(unsigned char *)(p + 0x10) & 8)) {
         _func_00088940(*(int *)(p + 0x2c), 1);
         _func_000F8680(*(int *)(p + 0x2c));
-        if (!(*(unsigned char *)(p + 0x11) & 0x40)) {
+        if (!(*(unsigned short *)(p + 0x10) & 0x4000)) {
             _func_000A23D0(p + 0x64);
         }
         if (*(char *)(p + 0x13) == 8) {
