@@ -332,16 +332,14 @@ unsigned int *func_00127B70(unsigned int a1, unsigned int a2, unsigned char flag
   if (flags & 0x20) size = 8;
   else if (flags & 0x40) size = 4;
   else {
-    unsigned int value = a6 | a4 | a2 | a8;
+    unsigned int value = a10 | a4 | a8 | a6;
     if (value & 0xffff0000) size = 0x20;
-    else size = (-(unsigned int)((value & 0xff00)!=0) & 8) + 8;
+    else size = (value & 0xff00) ? 16 : 8;
   }
-  size *= a1;
-  size *= a2;
-  size >>= 3;
+  size = size * a1 * a2 >> 3;
   unsigned int bits = *obj;
   if (bits & 1) size >>= 3;
-  if ((signed char)bits < 0) size >>= 1;
+  if (bits & 0x80) size >>= 1;
   obj[12] = func_00116A90(size,1,1);
   return obj;
 }
@@ -358,7 +356,53 @@ void func_00127C30(int param_1)
 
 int _func_00127C50(unsigned int *p){unsigned int i,a,b;int sum;if(!(*p&0x10000)){p[0xb]=1;return p[10]*p[9];}a=p[9];b=p[10];sum=0;for(i=0;i<p[0xb];i++){sum+=b*a;a>>=1;b>>=1;}return sum;}
 
-unsigned int _func_00127CA0(unsigned int *p){unsigned int flags=*p,a,b,n,prod;unsigned int tmp[9];int i; if(!(flags&0x10000)){prod=p[10]*p[9];p[0xb]=1;}else{a=p[9];b=p[10];n=p[0xb];prod=0;while(n){prod+=a*b;a>>=1;b>>=1;--n;}}memcpy(tmp,p,0x24);if(tmp[0]&0x20)i=8;else if(tmp[0]&0x40)i=4;else{unsigned int x=tmp[1]|tmp[3]|tmp[5]|tmp[6];if(x&0xffff0000)i=32;else i=((x&0xff00)?0:8)+8;}prod*=i;prod>>=3;if(flags&1)return prod>>3;if((signed char)flags<0)return prod>>1;return prod;}
+unsigned int _func_00127CA0(unsigned int *p)
+{
+  unsigned int flags = *p;
+  unsigned int a;
+  unsigned int b;
+  unsigned int n;
+  unsigned int prod;
+  unsigned int tmp[9];
+  int i;
+  if (!(flags & 0x10000))
+  {
+    prod = p[10] * p[9];
+    p[0xb] = 1;
+  }
+  else
+  {
+    a = p[9];
+    b = p[10];
+    prod = 0;
+    for (n = 0; n < p[0xb]; n++)
+    {
+      prod += a * b;
+      a >>= 1;
+      b >>= 1;
+    }
+  }
+  memcpy(tmp, p, 0x24);
+  if (tmp[0] & 0x20)
+    i = 8;
+  else if (tmp[0] & 0x40)
+    i = 4;
+  else
+  {
+    unsigned int x = tmp[7] | tmp[1] | tmp[3] | tmp[5];
+    if (x & 0xffff0000)
+      i = 32;
+    else
+      i = (x & 0xff00) ? 16 : 8;
+  }
+  prod *= i;
+  prod >>= 3;
+  if (flags & 1)
+    return prod >> 3;
+  if (flags & 0x80)
+    return prod >> 1;
+  return prod;
+}
 
 #pragma optimize("", on)
 void func_00127D60(unsigned *p,PixelFormat127D60 format) {
