@@ -46,6 +46,7 @@ void func_0001BE60(int p)
 }
 
 #pragma optimize("y", on)
+#pragma optimize("p", off)
 void _func_0001BFD0(char *o)
 {
   extern char D_001D2CA0, D_0000FFFF, D_001D2F14, D_001D28FC, D_001D2F04, D_001D2878;
@@ -112,8 +113,7 @@ void _func_0001BFD0(char *o)
     func_0004F290(o);
     func_000A1D10(*(int *)(s + 0x270), 1, 0, &D_0000FFFF, 24.0f, 0.2f);
     *(int *)s = 2;
-    n = *(unsigned short *)(**(int **)(*(int *)(s + 0x270) + 0x10) + 0x1a);
-    *(float *)(s + 0x26c) = n * D_001D2F24;
+    *(float *)(s + 0x26c) = *(unsigned short *)(**(int **)(*(int *)(s + 0x270) + 0x10) + 0x1a) * D_001D2F24;
     if (*(char *)(s + 0x264))
     {
       func_0011DEF0(*(int *)(s + 0x260));
@@ -160,8 +160,7 @@ void _func_0001BFD0(char *o)
       func_000A1D10(*(int *)(s + 0x278), 1, 0, &D_0000FFFF, 24.0f, 0.2f);
       *(int *)s = 4;
       func_00024580(o);
-      n = *(unsigned short *)(**(int **)(*(int *)(s + 0x278) + 0x10) + 0x1a);
-      *(float *)(s + 0x26c) = n * D_001D2F24;
+      *(float *)(s + 0x26c) = *(unsigned short *)(**(int **)(*(int *)(s + 0x278) + 0x10) + 0x1a) * D_001D2F24;
     }
     break;
   case 4:
@@ -204,10 +203,9 @@ void _func_0001BFD0(char *o)
     break;
   case 5:
     func_000A1D10(*(int *)(s + 0x27c), 1, 0, &D_0000FFFF, 24.0f, 0.2f);
-    n = *(unsigned short *)(**(int **)(*(int *)(s + 0x27c) + 0x10) + 0x1a);
-    func_000120B0(o + 0x150, n * D_001D2F24, 0, 0);
+    func_000120B0(o + 0x150, *(unsigned short *)(**(int **)(*(int *)(s + 0x27c) + 0x10) + 0x1a) * D_001D2F24, 0, 0);
     *(int *)s = 6;
-    *(o + 0x10) |= 0x80;
+    *(unsigned char *)(o + 0x10) |= 0x80;
     break;
   case 6:
     if (!*(o + 0x175))
