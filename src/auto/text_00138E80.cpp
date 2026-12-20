@@ -89,26 +89,35 @@ int func_00138E80(int a0, char *name, int size, int *out, int a4, int **a5)
 }
 
 void _func_00139170(void *p) {
-extern int _D_00332AC0;extern void __stdcall MmFreeContiguousMemory(void*);void _func_00131D10(void*);void _func_00116FB0(void*);void _func_0011C3E0(void*);void _func_0011C3B0(int,void*,void*);
-if(!*(int*)((char*)p+0x90))return;void*q=*(void**)((char*)p+0x9c);
-if(q){(*(void(**)(void*))(*(char**)q+4))(q);*(void**)((char*)p+0x9c)=0;int n=3;void**m=(void**)((char*)p+0xa0);while(n--){void*z=*m;MmFreeContiguousMemory(z);*m=0;m++;}}
-int x=*(int*)((char*)p+0x94);if(x){_func_00131D10((void*)x);*(int*)((char*)p+0x94)=0;}
-x=*(int*)((char*)p+0xc);if(x){_func_00116FB0((void*)x);*(int*)((char*)p+0xc)=0;}
-_func_0011C3E0(p);_func_0011C3B0(_D_00332AC0,p,p);*(int*)((char*)p+0x90)=0;
+extern int _D_00332AC0;
+extern void __stdcall MmFreeContiguousMemory(void*);
+void _func_00131D10(void*);
+void _func_00116FB0(void*);
+void _func_0011C3E0(void*);
+void _func_0011C3B0(int*,void*,void*);
+int *v;
+if(!*(int*)((char*)p+0x90))return;
+void*q=*(void**)((char*)p+0x9c);
+if(q){(*(void(__stdcall**)(void*))(*(char**)q+4))(q);*(void**)((char*)p+0x9c)=0;v=(int*)((char*)p+0xa0);for(int i=0;i<3;i++){MmFreeContiguousMemory((void*)*v);*v++=0;}}
+if(*(void**)((char*)p+0x94)){_func_00131D10(*(void**)((char*)p+0x94));*(void**)((char*)p+0x94)=0;}
+if(*(void**)((char*)p+0xc)){_func_00116FB0(*(void**)((char*)p+0xc));*(void**)((char*)p+0xc)=0;}
+_func_0011C3E0(p);_func_0011C3B0(&_D_00332AC0,p,p);*(int*)((char*)p+0x90)=0;
 }
 
 #pragma optimize("g", on)
 void __fastcall func_00139200(char *self)
 {
   int __stdcall func_001AEBB6(int, int, void *);
+  int *new_var;
   int __stdcall func_0010C49A(int, int, int, int);
   int __stdcall func_001B1540(void *, void *);
   int __stdcall D_001AFA16(int, int);
   int __stdcall D_001AFA1B(int, int);
   Wave139200 a;
   Desc139200 b;
-  int *data = *((int **) (self + 12));
+  int *data;
   memset(&a, 0, sizeof(a));
+  new_var = (int *) (self + 0x9c);
   func_001AEBB6(1, data[2], &a);
   a.channels = 2;
   a.average *= 2;
@@ -121,12 +130,14 @@ void __fastcall func_00139200(char *self)
   }
   while (--i);
   memset(&b, 0, 16);
-  memset(&b.b, 0, 8);
+  memset(&(&b)->b, 0, 8);
+  data = *((int **) (self + 12));
   b.size = 3;
+  i = 0x9c;
   b.format = &a;
   func_001B1540(&b, self + 0x9c);
-  D_001AFA16(*((int *) (self + 0x9c)), 600);
-  D_001AFA1B(*((int *) (self + 0x9c)), 1);
+  D_001AFA16(*((int *) (self + i)), 600);
+  D_001AFA1B(*new_var, 1);
 }
 #pragma optimize("", on)
 void func_001392D0(void) {
@@ -135,17 +146,17 @@ void func_001392D0(void) {
     func_00109C1F(D_00332ACC);
 }
 
+#pragma intrinsic(strcpy)
 void *_func_001392E0(char *s,int a,unsigned short b) {
 void *_func_00116A90(int,int,int); int _func_00131C80(char*,int); void _func_00116FB0(void*);
 void _func_0011C3B0(void*,void*,void*); int __stdcall _func_00109C1F(int);
 extern char _D_00332AE0; extern int _D_00332ACC;
-char*p=(char*)_func_00116A90(0xd0,0x20,1); char *src=s; int delta=(int)(p+0x10)-(int)src; char c;
-do {c=*src; *(char*)(delta+(int)src)=c; ++src;}while(c);
+char*p=(char*)_func_00116A90(0xd0,0x20,1);
+strcpy(p+0x10,s);
 *(int*)(p+0x90)=1;int h=_func_00131C80(p+0x10,0);*(int*)(p+0x94)=h;
 if(!h){_func_00116FB0(p);return 0;}
 *(unsigned short*)(p+0xb8)=b;*(unsigned int*)(p+0xbc)=0x3f800000;_func_0011C3B0(&_D_00332AE0,p,p);_func_00109C1F(_D_00332ACC);return p;
 }
-
 void _func_00139370(void *p) {
 extern int _D_00332AD8,_D_00332ACC;
 extern void __stdcall _D_001AFA1B(void*,int);
@@ -246,7 +257,7 @@ void func_001395C0(void)
   }
 }
 
-void func_00139630(int p) { extern int func_00139170(...),func_0011C3E0(...),func_00139460(...),func_00116FB0(...); extern int D_00332AEC; extern void __stdcall func_00109C1F(int); func_00139170(); if(p){if(*(int*)(p+0xc0))func_0011C3E0(p+0xc4);func_00139460(p,*(int*)(p+0xbc));*(int*)(p+0xc0)=0;}func_0011C3E0(p);func_00116FB0(p);func_00109C1F(D_00332AEC);}
+void func_00139630(int p) { extern int func_00139170(...),func_0011C3E0(...),func_00139460(...),func_00116FB0(...); extern int D_00332AEC; func_00139170(); if(p){ if(*(int*)(p+0xc0))func_0011C3E0(p+0xc4); int b=*(int*)(p+0xbc); *(int*)(p+0xc0)=0; func_00139460(p,b); } func_0011C3E0(p); func_00116FB0(p); extern void __stdcall func_00109C1F(int); func_00109C1F(D_00332AEC); }
 
 void func_00139690(int self)
 {
