@@ -143,12 +143,12 @@ float func_001312C0(volatile float param_1, volatile float param_2)
   return param_2;
 }
 
-float func_001312E0(float a, float b)
-{
-  if (!(a <= b)) return a;
-  return b;
+#pragma optimize("t", off)
+float func_001312E0(float a, float b) {
+    if (a > b) return a;
+    return b;
 }
-
+#pragma optimize("", on)
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(tan)
 float _func_00131300(float x) {
@@ -158,13 +158,15 @@ void _func_00131310(void) {
     extern unsigned int D_00331B34[];
     extern unsigned int D_00331B30;
     extern unsigned int D_00331B28;
-    unsigned int a = D_00331B30;
-    unsigned int b = D_00331B28;
-    D_00331B34[a] = _rotl(D_00331B34[b] + D_00331B34[a], 3);
-    D_00331B30 = --a;
-    if (a > 10) D_00331B30 = 10;
-    D_00331B28 = --b;
-    if (b > 10) D_00331B28 = 10;
+    D_00331B34[D_00331B30] = _rotl(D_00331B34[D_00331B28] + D_00331B34[D_00331B30], 3);
+    D_00331B30--;
+    if (D_00331B30 > 10) {
+        *(float *)&D_00331B30 = 1.40129846e-44f;
+    }
+    D_00331B28--;
+    if (D_00331B28 > 10) {
+        *(float *)&D_00331B28 = 1.40129846e-44f;
+    }
 }
 
 void func_00131370(unsigned int seed)
@@ -193,7 +195,7 @@ int func_001313C0(float x) {
     unsigned int sh = 0x9d - ((u >> 23) & 0xff);
     if (sh > 0x1f) sh = 0x1f;
     int m = (int)((u & 0x7fffff) + 0x800000) << 7;
-    if (x * 1.0f < D_001D27B8) m = -m;
+    if ((double)x < (double)D_001D27B8) m = -m;
     return m >> sh;
 }
 
@@ -258,9 +260,22 @@ void func_001314C0(void)
     *(char*)D_00331B60 = 1;
 }
 
-float func_00131550(float x) { return 0.0f; }
-
-#pragma intrinsic(fabs)
+#pragma optimize("p", on)
+float func_00131550(float x)
+{
+    int func_00131460(float);
+    extern float* D_00331B2C;
+    extern float D_001D27B8, D_001D27B0, D_001DF760, D_001D342C, D_001D2D4C, D_001DF75C;
+    if (x * 1.0f > D_001D27B8) {
+        if (x * 1.0f > D_001D27B0)
+            return D_001D342C - D_00331B2C[func_00131460((float)(D_001DF760 / (x * 1.0f)))];
+        return D_00331B2C[func_00131460((float)(x * 1.0f * D_001DF760))];
+    }
+    if (x * 1.0f < D_001D2D4C)
+        return D_00331B2C[func_00131460((float)(D_001DF75C / (x * 1.0f)))] - D_001D342C;
+    return -D_00331B2C[func_00131460((float)(x * 1.0f * D_001DF75C))];
+}
+#pragma optimize("", on)
 float func_00131610(float a, float b)
 {
   extern float D_001DF760, D_001D27B8, D_001D286C, D_001D342C, D_001DF764;
@@ -311,18 +326,38 @@ void _func_001317D0(char *name) {
     extern int func_00116FB0(char *);
     char *node = D_00331B64;
     char *obj;
-    if (node) {
-        do {
-            obj = node;
-            if (strcmp(node + 12, name) == 0) break;
-            node = *(char **)node;
-        } while (node);
+    while (node) {
+        obj = node;
+        if (strcmp(node + 12, name) == 0) break;
+        node = *(char **)node;
     }
     func_0011C3E0(node);
     func_00148540(*(int *)(obj + 0x8c));
     func_00116FB0(obj);
 }
-int *_func_00131850(void *name0){extern int *D_00331B64;extern int _func_0013F294(...),_func_001486F0(...);extern void _func_0011C3E0(int),_func_0011C3B0(...);void *name=name0;int *node=D_00331B64;int *result=0;while(node){char *s=(char*)node+0xc;char *e=s;char *base=e+1;while(*e++);int len=e-base;if(len>-1&&_func_0013F294(name,s,len)==0&&(char)_func_001486F0(node[0x23],name)){_func_0011C3E0((int)node);_func_0011C3B0(&D_00331B64,node,node);result=node;break;}node=(int*)*node;}return result;}
+int *_func_00131850(void *name)
+{
+  extern int *D_00331B64;
+  extern int _func_0013F294(...);
+  extern int _func_001486F0(...);
+  extern void _func_0011C3E0(int);
+  extern void _func_0011C3B0(...);
+  int *result = 0;
+  int *node;
+  for (node = D_00331B64; node; node = (int *) (*node))
+  {
+    char *s = ((char *) node) + 0xc;
+    int len = strlen(s);
+    if (len > -1 && _func_0013F294(name, s, len) == 0 && (char) _func_001486F0(node[0x23], name))
+    {
+      _func_0011C3E0((int) node);
+      _func_0011C3B0(&D_00331B64, node, node);
+      result = node;
+      break;
+    }
+  }
+  return result;
+}
 
 void _func_001318D0(unsigned int a,char*p){int func_0013B1E0(unsigned int);int func_0013E469(void*,int,int);extern int _D_001DED74;int x=func_0013B1E0(a);func_0013E469(p,(int)&_D_001DED74,x);while(*p){char c=*p;if(c=='\\')*p='/';else if(c>='A'&&c<='Z')*p=c+32;p++;}}
 
