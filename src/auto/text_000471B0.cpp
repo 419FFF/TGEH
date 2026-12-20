@@ -6,14 +6,22 @@ struct PathWalker_000476A0 { PathTbl_000476A0 *tbl; int sub[7]; float f20; int u
 unsigned char __cdecl _func_000471B0(int a, int *b, char c)
 {
     int _func_00106410(...), _func_00045C20(...), _func_00106AC0(...);
-    int xy[2], n, x,y;
+    int xy[2];
     if (*(int *)(a+0x604) && c) {
-        *(int *)(a+0xfc)=b[0];*(int *)(a+0x100)=b[1];*(int *)(a+0x104)=b[2];
-        _func_00106410(*(int *)(a+8),b,a+0x108);_func_00045C20(a,0,0);
+        int *p = (int *)(a+0xfc);
+        p[0]=b[0]; p[1]=b[1]; p[2]=b[2];
+        _func_00106410(*(int *)(a+8),b,p+3); _func_00045C20(a,0,0);
     }
-    _func_00106AC0(a+4,b,xy);x=xy[0];y=xy[1];n=*(int *)(a+0xc)-1;
-    if(x<0||x>n||y<0||y>n)return 0;
-    return (unsigned char)((*(unsigned char *)(*(int *)(*(int *)(a+0x28)+4)+(x+*(int *)(a+0xc)*y)*4+2)&0x50)==0x50);
+    _func_00106AC0(a+4,b,xy);
+    if (xy[0]>=0) {
+        int max=*(int *)(a+0xc)-1;
+        if (xy[0]<=max && xy[1]>=0 && xy[1]<=max) {
+            unsigned char value=*(unsigned char *)(*(int *)(*(int *)(a+0x28)+4)+(xy[0]+*(int *)(a+0xc)*xy[1])*4+2);
+            value &= 0x50;
+            return (unsigned char)(value==0x50);
+        }
+    }
+    return 0;
 }
 
 bool _func_00047260(int self, int world, int *pos, int out)
@@ -311,14 +319,33 @@ float __cdecl _func_00047C90(int a, float f, int *out)
     return len;
 }
 
-void __cdecl _func_00047DA0(int v0,int v1,int v2,int v3,int *out,int d)
+void __cdecl _func_00047DA0(int *out, int *list, int a2, int a3, int a4, int d)
 {
     float _func_0012E870(...);extern float _D_001D27B8;
-    int *list=(int *)v3;*(int *)((char *)out+0x58)=v0;*(int *)out=v1;*(int *)((char *)out+0x5c)=0xbf800000;*(int *)((char *)out+0x60)=v2;*(int *)((char *)out+0x54)=v3;
-    int n=*list,best=0;float min=3.402823466e+38f;
-    if(!n){*(int *)((char *)out+0x50)=0;return;}
-    for(int i=0;i<n;i++){float x=_func_0012E870(list[1]+i*16,d);if(x<min&&x!=_D_001D27B8){min=x;best=i;}}
-    *(int *)((char *)out+0x50)=best;
+    int best, i;
+    float min;
+    out[0x16] = a2;
+    out[0] = (int)list;
+    out[0x17] = 0xbf800000;
+    out[0x18] = a4;
+    out[0x15] = a3;
+    best = 0;
+    i = 0;
+    min = 3.402823466e+38f;
+    if (list[0] != 0) {
+        do {
+            float x = _func_0012E870(list[1] + i * 16, d);
+            if (x < min) {
+                double z = _D_001D27B8;
+                if (z != x) {
+                    min = x;
+                    best = i;
+                }
+            }
+            i++;
+        } while (i != list[0]);
+    }
+    out[0x14] = best;
 }
 
 void __cdecl _func_00047E40(float *src, float *dst, float limit)
