@@ -93,9 +93,7 @@ int _func_0014581B(undefined2 *param_1, int param_2, byte *param_3, uint param_4
 }
 
 #pragma optimize("s", on)
-#pragma auto_inline(off)
 unsigned short func_00145C92(int ch, F92 *f) { int size, i; char mbc[8]; if(!(f->_flag&0x40) && ((f->_file!=-1?&D_0037C300[f->_file>>5][f->_file&0x1f]:(IO92*)&D_002E92A0)->osfile&0x80)){ if((size=func_001454D9(mbc,ch))==-1){ *(int*)func_001460D6()=0x2a; return 0xffff; } for(i=0;i<size;i++){ if((--f->_cnt>=0 ? 0xff & (*f->_ptr++=mbc[i]) : func_0014063B((int)mbc[i],f))==-1) return 0xffff; } return (unsigned short)ch; } if((f->_cnt-=2)>=0){ *(unsigned short*)f->_ptr=(unsigned short)ch; f->_ptr+=2; return (unsigned short)ch; } return (unsigned short)func_00146D23((unsigned short)ch,f); }
-#pragma auto_inline(on)
 #pragma optimize("", on)
 int _func_00145D57(unsigned short *out, unsigned char *s, int flag)
 {
