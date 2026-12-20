@@ -195,16 +195,17 @@ void func_000CB080(int a, int b, int c)
 {
   char func_000CAD00(int, int, int, int, int);
   extern float D_001E4AC0[], D_001E4ADC[];
-  if (!func_000CAD00(a, -b, 0, c, 1)) return;
-  {
-    Mat64 m = D_0031AA80[a];
-    m.f[12] = m.f[12] - (float)(b * 6);
-    m.f[13] = m.f[13] - (float)(c * 6);
+  __declspec(align(16)) Mat64 m;
+  int nb = -b;
+  if (func_000CAD00(a, nb, 0, c, 1)) {
+    m = D_0031AA80[a];
+    m.f[12] -= b * 6;
+    m.f[13] -= c * 6;
     D_0031AA80[a] = m;
+    D_001E4AC0[a] += b;
+    D_001E4ADC[a] += c;
+    func_000CAD00(a, nb, 0, c, 0);
   }
-  D_001E4AC0[a] = (float)b + D_001E4AC0[a];
-  D_001E4ADC[a] = (float)c + D_001E4ADC[a];
-  func_000CAD00(a, -b, 0, c, 0);
 }
 
 char func_000CB150(int a, int b)
