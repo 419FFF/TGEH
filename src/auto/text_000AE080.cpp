@@ -130,17 +130,29 @@ char *func_000AE320(char *s, char *out)
 
 char *_func_000AE390(char *p) { while (*p == ' ' || *p == '\t') p++; return p; }
 
+#pragma intrinsic(strlen, strcpy, strcat, memcpy)
 void func_000AE3B0(int param_1, char **param_2)
 {
   int func_0011B530(...);
+  int func_0011B4F0(...);
   extern char D_001D87D4[];
+  extern char D_001D87D0[];
+  extern char D_001D87CC[];
+  extern char D_001D87C0[];
+  extern char D_001D87BC[];
+  extern char D_001D87B4[];
+  extern char D_001D87B0[];
+  extern char D_001D87AC[];
+  extern char D_001D87A8[];
   extern int D_00307D18;
   char *func_000AE320(...);
+  char *func_000AE390(...);
   short func_000F9D00(...);
   int func_00117100(...);
   int func_00116A90(...);
   int func_00117130(...);
   int func_001053E0(...);
+  int len;
   char buf[0x80];
   char tab[16][0x80];
   char *p, *q, *r, *s;
@@ -152,8 +164,8 @@ void func_000AE3B0(int param_1, char **param_2)
   p = *param_2;
   while (*p == ' ' || *p == '\t') p++;
   if (func_0011B530(p, D_001D87D4, 2) == 0) return;
-  for (q = p; *q++; ) ;
-  if (q == p + 1) return;
+  len = strlen(p);
+  if (len == 0) return;
   for (i = 0; i < 16; i++) tab[i][0] = 0;
   e = (short *)(*(int *)(param_1 + 0x28) + *(unsigned short *)(param_1 + 6) * 8);
   (*(unsigned short *)(param_1 + 6))++;
@@ -177,6 +189,49 @@ void func_000AE3B0(int param_1, char **param_2)
       e[1]++;
       p = q;
     }
+  } else if (func_0011B4F0(buf, D_001D87D0) == 0) {
+    *e = func_000F9D00(D_001D87CC);
+    while (*p == ' ' || *p == '\t') p++;
+    q = func_000AE320(p, buf);
+    strcpy(tab[(unsigned short)e[1]], buf);
+    e[1]++;
+    while (*q == ' ' || *q == '\t') q++;
+    r = func_000AE320(q, buf);
+    strcpy(tab[(unsigned short)e[1]], "\"");
+    strcat(tab[(unsigned short)e[1]], buf);
+    strcat(tab[(unsigned short)e[1]], "\"");
+    e[1]++;
+    while (*r == ' ' || *r == '\t') r++;
+    s = func_000AE320(r, buf);
+    strcpy(tab[(unsigned short)e[1]], buf);
+    e[1]++;
+    while (*s == ' ' || *s == '\t') s++;
+    s = func_000AE320(s, buf);
+    while (*s == ' ' || *s == '\t') s++;
+  } else if (func_0011B4F0(buf, D_001D87C0) == 0) {
+    *e = func_000F9D00(D_001D87BC);
+    while (*p == ' ' || *p == '\t') p++;
+  } else if (func_0011B4F0(buf, D_001D87B4) == 0) {
+    *e = func_000F9D00(D_001D87B0);
+  } else {
+    *e = func_000F9D00(D_001D87AC);
+    strcpy(tab[(unsigned short)e[1]], buf);
+    e[1]++;
+    q = func_000AE320(func_000AE390(func_000AE320(func_000AE390(p), buf)), buf);
+    strcpy(tab[(unsigned short)e[1]], buf);
+    e[1]++;
+    s = func_000AE390(q);
+    if (*s) {
+      *e = func_000F9D00(D_001D87A8);
+      r = func_000AE320(s, buf);
+      strcpy(tab[(unsigned short)e[1]], "\"");
+      strcat(tab[(unsigned short)e[1]], buf);
+      strcat(tab[(unsigned short)e[1]], "\"");
+      e[1]++;
+      func_000AE320(func_000AE390(r), buf);
+      strcpy(tab[(unsigned short)e[1]], buf);
+      e[1]++;
+    }
   }
   func_00117100();
   *(int *)(e + 2) = func_00116A90((unsigned short)e[1] << 2, 1, 1);
@@ -188,7 +243,6 @@ void func_000AE3B0(int param_1, char **param_2)
   }
   *(unsigned *)(param_1 + 0x2c) += (unsigned short)e[1];
 }
-
 int func_000AE8D0(int *p) { int x = ++p[5]; return x * 0x34 + p[6] - 0x34; }
 
 void func_000AE8F0(int param_1, undefined4 *param_2)
