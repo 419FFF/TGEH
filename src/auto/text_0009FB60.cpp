@@ -1,7 +1,34 @@
 /* 8 functions from 0x0009FB60 to 0x000A0778, found by Ghidra. */
 #include "common.h"
 
-int _func_000B5650(int); void _func_0009FB60(void) { volatile int v=*(int*)0x00311548; if(!v)return; int a=_func_000B5650(12); int b=_func_000B5650(8); a|=b; }
+struct Vec3 { float x, y, z; };
+struct Color4 { float r, g, b, a; };
+char func_000B5650(int);
+extern int D_00311548, D_00311538;
+extern Vec3 D_003115A0, D_003115B4;
+extern float D_00311558, D_003115CC, D_00329234, D_00311534, D_003115AC;
+extern float D_001D27B0, D_001D7508, D_001D7504, D_001D7500, D_001D74FC, D_001D74F8, D_001D74F4;
+extern float D_001D2A1C, D_001D2BB4, D_001D27EC, D_001D313C, D_001D386C, D_001D2808, D_001D2B64, D_001D74F0;
+extern Vec3 D_00332738;
+void func_0012E6D0(Vec3 *, Vec3 *, Vec3 *);
+float func_0012E940(Vec3 *);
+void func_0012ECA0(Vec3 *, float);
+void func_0012EE00(Vec3 *, Vec3 *, Vec3 *);
+float func_0012EA60(Vec3 *);
+void func_00133F30(int *);
+void func_0012F120(void *);
+void func_001364D0(void *);
+void func_001383B0(void);
+void func_001378E0(int, int);
+float func_00131760(void);
+int func_001313C0(float);
+void func_00137A20(void);
+void func_00137A70(Color4 *);
+void func_00137A90(float, float);
+void func_00137AB0(void);
+void func_0009F9C0(void);
+
+void func_0009FB60(void) { }
 
 float func_000A05A0(void) {
     extern float D_003115CC;
