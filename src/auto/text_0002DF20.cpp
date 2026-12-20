@@ -188,7 +188,50 @@ void func_0002E990(int param_1, char param_2)
 
 typedef unsigned int u32;
 extern int func_00110060(...),func_0012F7A0(...),func_0012F4C0(...),func_00112250(...);
-bool func_0002EB20(int a,int b,int *p) { extern int func_00110060(...),func_0012F7A0(...),func_0012F4C0(...),func_00112250(...); __declspec(align(16)) char local_90[0x30]; unsigned int v[3]; char local_50[0x4c]; char pad[0x10]; func_00110060(p[11],local_90); v[0]=p[16];v[1]=p[17];v[2]=p[18];func_0012F7A0(v,local_90); func_0012F4C0(local_50,a,local_90); return (bool)func_00112250(p+12,local_50,b); }
+bool func_0002EB20(int a,int b,int *p) { extern int func_00110060(...),func_0012F7A0(...),func_0012F4C0(...),func_00112250(...); struct T { int h[2]; float m[12]; float pos[3]; }; char out[0x34]; T t; __declspec(align(16)) float v[4]; func_00110060(p[11],&t); v[0]=((float*)p)[16]; v[1]=((float*)p)[17]; v[2]=((float*)p)[18]; func_0012F7A0(v,t.m); t.pos[0]=v[0]; t.pos[1]=v[1]; t.pos[2]=v[2]; func_0012F4C0(out,a,t.m); return (bool)(char)func_00112250(p+12,out,b); }
 
-bool func_0002EBB0(int a,int b,int *p) { extern int func_00110060(...),func_0012F7A0(...),func_0012F4C0(...),func_00112250(...); __declspec(align(16)) char local_90[0x30]; char local_50[0x4c]; unsigned int v[3]; func_00110060(p,local_90);v[0]=p[0];v[1]=p[1];v[2]=p[2];func_0012F7A0(v,local_90);func_0012F4C0(local_50,a,local_90);return (bool)func_00112250(p+4,local_50,b); }
+bool func_0002EBB0(int a, int b, int *p)
+{
+  extern int func_00110060(...);
+  extern int func_0012F7A0(...);
+  extern int func_0012F4C0(...);
+  extern int func_00112250(...);
+  __declspec(align(16)) unsigned int v[4];
+  __declspec(align(16)) char local_90[0x30];
+  __declspec(align(16)) unsigned int w[20];
+  func_00110060(p, local_90);
+  v[0] = p[0];
+  v[1] = p[1];
+  v[2] = p[2];
+  func_0012F7A0(v, local_90);
+  w[0] = v[0];
+  w[1] = v[1];
+  w[2] = v[2];
+  func_0012F4C0(w + 4, a, local_90);
+  return ((unsigned char (*)(...))func_00112250)(p + 4, w + 4, b);
+}
+
+bool _func_0002EC40(float *p, float r, float h, int obj, float *out) {
+  int _func_001100A0(...); void _func_0012F7A0(...); double _func_00131220(float); double _func_00131210(float);
+  float m[4];
+  float v[3];
+  float s;
+  double d, e;
+  _func_001100A0(*(int *)(obj + 0x2c), m);
+  v[0] = *(float *)(obj + 0x40);
+  v[1] = *(float *)(obj + 0x44);
+  v[2] = *(float *)(obj + 0x48);
+  _func_0012F7A0(v, *(int *)&m[2]);
+  m[0] = *(float *)(obj + 0x34);
+  d = _func_00131220(*(float *)(obj + 0x38) * *(float *)(obj + 0x38) + *(float *)(obj + 0x30) * *(float *)(obj + 0x30));
+  e = _func_00131210(p[1] - v[1]);
+  if (e <= (double)m[0] + (double)h) {
+    s = (p[2] - v[2]) * (p[2] - v[2]) + (p[0] - v[0]) * (p[0] - v[0]);
+    if (s <= ((float)d + r) * ((float)d + r)) {
+      if (out) *out = s;
+      return true;
+    }
+  }
+  return false;
+}
 
