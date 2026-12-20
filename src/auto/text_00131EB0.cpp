@@ -30,16 +30,30 @@ int func_00131FB0(int p)
  return *(int *)(p+0x14);
 }
 
-int func_00131FD0(int p)
+bool func_00131FD0(int p)
 {
- extern int D_00331B70; int func_00148AF0(...); int __stdcall func_0010BF0E(int,int);
- int v; if(D_00331B70) return 0;
+ extern int D_00331B70; bool func_00148AF0(...); int __stdcall func_0010BF0E(int,int);
+ int v; if(D_00331B70) return false;
  v=*(int *)(p+8); if(v)return func_00148AF0(v);
  if(*(int *)(p+0x24)==-1) *(int *)(p+0x24)=func_0010BF0E(*(int *)(p+4),0);
- return *(int *)(p+0x14)>=*(int *)(p+0x24);
+ return (bool)(*(int *)(p+0x14)>=*(int *)(p+0x24));
 }
 
-int func_00132010(int p,int *out) { int func_001318D0(int,char *); int func_00131850(char *); int func_00148710(int,char *); int func_00116A90(int,int,int); int func_00148740(int,char *); int func_00148800(int,int,int); int func_00148B10(int); char name[256]; int obj; int size; int data; func_001318D0(p,name); obj=func_00131850(name); if(!obj) return 0; size=func_00148710(*(int *)(obj+0x8c),name); if(!size) return 0; data=func_00116A90(size,1,1); if(!data) return 0; obj=func_00148740(*(int *)(obj+0x8c),name); func_00148800(obj,data,size); func_00148B10(obj); if(out) *out=size; return data; }
+int func_00132010(int p,int *out)
+{
+ int func_001318D0(...); int func_00131850(...); int func_00148710(...); int func_00116A90(...); int func_00148740(...); int func_00148800(...); int func_00148B10(...);
+ char local[256];
+ func_001318D0(p,local); int obj=func_00131850(local);
+ if(obj){
+ int v=func_00148710(*(int *)(obj+0x8c),local); if(!v)return 0;
+ int alloc=func_00116A90(v,1,1); if(!alloc)return 0;
+ int data=func_00148740(*(int *)(obj+0x8c),local);
+ func_00148800(data,alloc,v); func_00148B10(data);
+ if(out)*out=v;
+ return alloc;
+ }
+ return 0;
+}
 
 int func_001320D0(int p,int *out)
 {
@@ -118,11 +132,43 @@ int C_001321C0::func_001321C0(void)
   return iVar1;
 }
 
-int func_00132210(void) { return 0; }
+int func_00132210(char *o, int base)
+{
+  extern void __stdcall func_001649F2(int,int,int,int,int,int);
+  extern void __stdcall func_0014E060(int,int);
+  unsigned int i;
+  int cur = base;
+  i = (*(int *)(o + 0x18) & 0x40000) ? 3 : 0;
+  for (; i < *(unsigned int *)(o + 0x4c); i++) {
+    int e = *(int *)(o + 0x50) + i * 16;
+    int start = cur;
+    cur += *(unsigned short *)(o + 0x48) * *(int *)(e + 0xc);
+    func_001649F2(0,0,0,0,e,0);
+    func_0014E060(e,start);
+  }
+  return cur;
+}
 
-void func_00132280(float *param) { (void)param; }
+void func_00132280(float *src, unsigned int n, int a) {
+ int __stdcall func_0014E420(int, int);
+ unsigned int *out=(unsigned int *)func_0014E420(a,0);
+ for (unsigned int i=0;i<n;i++,src+=3) {
+  unsigned int v=(unsigned int)(src[1]*2047.0f)&0x7ff;
+  v=(v|((unsigned int)(src[2]*1023.0f)<<11))<<11;
+  out[i]=v|((unsigned int)(src[0]*2047.0f)&0x7ff);
+ }
+}
 
-void func_00132300(int *param) { (void)param; }
+int * __stdcall func_0014E420(int size, int flags);
+int func_00137870(int a, int b, int c, int d);
+void func_00132300(int size, unsigned int count, int *src)
+{
+  unsigned int i;
+  int *out = func_0014E420(size, 0);
+  for (i = 0; i < count; i++) {
+    out[i] = func_00137870(src[i * 4], src[i * 4 + 1], src[i * 4 + 2], src[i * 4 + 3]);
+  }
+}
 
 void func_00132350(S_132350_dst *a, S_132350_src *b)
 {
@@ -168,11 +214,18 @@ void func_00132350(S_132350_dst *a, S_132350_src *b)
     func_00136440();
 }
 
-void func_001325C0(int *p) {
+void __fastcall func_001325C0(int *p) {
  int __cdecl func_00116FB0(int);
- if(p[4])func_00116FB0(p[4]); if(p[5])func_00116FB0(p[5]); if(p[7])func_00116FB0(p[7]);
- if(p[8])func_00116FB0(p[8]); if(p[9])func_00116FB0(p[9]); if(p[10])func_00116FB0(p[10]);
- if(p[6])func_00116FB0(p[6]); if(p[12])func_00116FB0(p[12]); if(p[14])func_00116FB0(p[14]); func_00116FB0((int)p);
+ if (p[4]) func_00116FB0(p[4]);
+ if (p[5]) func_00116FB0(p[5]);
+ if (p[7]) func_00116FB0(p[7]);
+ if (p[8]) func_00116FB0(p[8]);
+ if (p[9]) func_00116FB0(p[9]);
+ if (p[10]) func_00116FB0(p[10]);
+ if (p[6]) func_00116FB0(p[6]);
+ if (p[12]) func_00116FB0(p[12]);
+ if (p[14]) func_00116FB0(p[14]);
+ func_00116FB0((int)p);
 }
 
 int func_00132660(int *s) {
@@ -196,14 +249,14 @@ int func_00132660(int *s) {
 void func_00132890(int p, int q) {(void)p;(void)q;}
 
 int func_00132950(int *p) {
- int __stdcall func_0013D090(void); int __stdcall func_0013D0A0(int);
- int __stdcall func_00116A90(int,int,int);
+ int func_0013D090(void); int func_0013D0A0(int);
+ int func_00116A90(int,int,int);
  unsigned int flags=*(unsigned int *)(*(int *)(p[1]));
  int n=1;
  if(flags&0x40000)n=4;
  if(flags&1)n++; if(flags&2)n++; if(flags&4)n++; if(flags&8)n++; if(flags&0x10)n++;
  if(flags&0x100000)n++; if(flags&0x20000)n++;
- int size=((n*8+((p[0x44/4]+7)*6)+p[0x34/4])*2);
+ int size=(p[0x34/4]+n*8+(p[0x44/4]+7)*6)*2;
  size+=func_0013D090()*p[0x44/4]*p[3];
  size+=func_0013D0A0(*(int *)p[1])*p[3];
  return func_00116A90(size,1,0);
