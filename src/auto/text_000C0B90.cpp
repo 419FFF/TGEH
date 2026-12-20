@@ -177,34 +177,31 @@ void func_000C14F0(void)
   return;
 }
 
+#pragma optimize("p", off)
 void func_000C1570(void)
 {
   int func_001100A0(...);
   extern int D_00307DF8, D_00314D90, D_00313B60;
   int func_0012E5F0(...);
   int func_0012ECA0(...);
-  extern float D_001D35FC, D_001D9A58, D_001D27FC, D_001D2AF4, D_001D29E0, D_00314DE8, D_001D9A54;
+  extern float D_001D9A58, D_00314DE8, D_001D9A54;
   int func_00130620(...);
   int func_00130590(...);
   int func_001105E0(...);
   float *pa, *pb;
-  float t[3];
+  float t[4];
   float v[4];
   __declspec(align(16)) float m[16];
   func_001100A0(*(int *)(D_00307DF8 + 0x2c), &pa);
   func_001100A0(*(int *)(D_00314D90 + 0x2c), &pb);
-  func_0012E5F0(v, (int)pa + 0x30, (int)pb + 0x30);
+  func_0012E5F0(v, pa + 12, pb + 12);
   func_0012ECA0(v, 0x3f000000);
-  v[1] = (double)v[1] + D_001D35FC;
-  if ((double)pb[12] <= pa[12])
-    t[0] = pb[12];
-  else
-    t[0] = pa[12];
-  t[0] = (double)t[0] - D_001D9A58;
-  t[1] = (double)v[1] + D_001D27FC;
-  t[2] = (double)pa[14] * D_001D2AF4 - (double)pb[14] * D_001D29E0;
-  if ((double)D_00314DE8 - D_001D9A54 < t[2])
-    t[2] = (double)D_00314DE8 - D_001D9A54;
+  v[1] = v[1] + 200.0f;
+  t[0] = (pa[12] < pb[12] ? pa[12] : pb[12]) - D_001D9A58;
+  t[1] = v[1] + 100.0f;
+  t[2] = pa[14] * 1.1f - pb[14] * 0.1f;
+  if (t[2] > D_00314DE8 - D_001D9A54)
+    t[2] = D_00314DE8 - D_001D9A54;
   func_00130620(m, t, v, 0);
   m[12] = t[0];
   m[13] = t[1];
@@ -213,7 +210,7 @@ void func_000C1570(void)
   m[15] = 1.0f;
   func_001105E0(D_00313B60, m, 1);
 }
-
+#pragma optimize("", on)
 void func_000C16B0(void)
 {
   int func_00110300(...);
