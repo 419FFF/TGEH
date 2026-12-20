@@ -1,6 +1,8 @@
 /* 9 functions from 0x00084750 to 0x000856E2, found by Ghidra. */
 #include "common.h"
 
+static inline int FloatNotEqual(float a, float b) { return a != b; }
+
 int func_00084750(char *param_1)
 {
   int func_0011B4F0(...);
@@ -470,18 +472,19 @@ void func_000850A0(int param_1, int *param_2)
   func_0011CF30(param_1 + 0x54, 0x428c0000, 0x428c0000);
 }
 
+#pragma optimize("p", on)
 void func_000851F0(int p, int q)
 {
   extern float D_001D27B8;
   extern char D_002FDD68[], D_002FDD64[];
   extern int D_0030809C;
   int func_000F8F40(...); int func_00110420(...); int func_00110480(...);
-  int n, i;
+  unsigned int n, i;
   unsigned int k;
   if (*(int *)(p + 0x4c) == 0) {
     n = *(int *)(p + 0x15c);
     for (i = 0; i < n; i++) {
-      if (*(float *)(*(int *)(p + 0x160) + i * 0x58 + 0x20) != D_001D27B8) break;
+      if (D_001D27B8 != *(float *)(*(int *)(p + 0x160) + i * 0x58 + 0x20)) break;
     }
     if (i == n) {
       for (k = 0; k < 0x30; k += 0x10) {
@@ -494,7 +497,7 @@ void func_000851F0(int p, int q)
     }
   }
 }
-
+#pragma optimize("", on)
 void func_00085310(void)
 {
   extern int D_001D6B84;
