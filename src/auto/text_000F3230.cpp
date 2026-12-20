@@ -195,4 +195,4 @@ extern int D_00324620[1024];
 int func_0009D3E0(int);
 int func_00110420(int, int);
 void _func_000F3890(void) { volatile int x=0; (void)x; }
-
+#include <string.h>
