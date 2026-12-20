@@ -248,7 +248,7 @@ int func_000E37C0(unsigned int param_1)
  extern char D_001DC054,D_001DC04C,D_001DC044,D_001DC03C; extern int D_003234B8; extern float D_001D2C00;
  int a[4]; a[0]=func_0009C6A0(param_1,&D_001DC054); a[1]=func_0009C6A0(param_1,&D_001DC04C); a[2]=func_0009C6A0(param_1,&D_001DC044); a[3]=func_0009C6A0(param_1,&D_001DC03C);
  int result=0, bit=1; int i=0;
- do { int p=a[i]; if(p) { func_0009D3E0(p); func_00110330(*(int *)(p+0x2c),0); if(!(func_00131760() > D_003234B8*D_001D2C00)) { result+=bit; func_00110330(*(int *)(p+0x2c),1); func_0009D280(p); } } bit+=bit; ++i; } while(i!=4);
+ do { int p=a[i]; if(p) { func_0009D3E0(p); func_00110330(*(int *)(p+0x2c),0); if(func_00131760() < (float)D_003234B8*D_001D2C00) { result+=bit; func_00110330(*(int *)(p+0x2c),1); func_0009D280(p); } } bit+=bit; ++i; } while(i!=4);
  return result;
 }
 
@@ -435,3 +435,4 @@ extern unsigned int D_00322820;
 extern unsigned int D_00307DF8;
 extern float D_001D35F8; // Used in comparison (ABS(float - float) < float)
 extern unsigned int D_0032280C;
+struct E35C0Node { char pad0[0xc]; int state; int *obj; char pad14[8]; float y; char pad20[0xc]; int val; char pad30[0x44]; };
