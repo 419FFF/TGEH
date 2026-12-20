@@ -1,5 +1,9 @@
 /* 25 functions from 0x0013E4C4 to 0x0013F025, found by Ghidra. */
 #include "common.h"
+extern int D_002E8EE0;
+extern int D_002E8ED8;
+int func_0014167E(...);
+int func_001415F9(...);
 static __inline void qs_swap(char *a, char *b, unsigned width)
 {
     char t;
@@ -31,36 +35,51 @@ void _func_0013E4F0(unsigned int n)
     *p = *p;
 }
 
-void _func_0013E531(void)
+#pragma optimize("s", on)
+int __cdecl _func_0013E531(const char *fmt, ...)
 {
- extern int D_001E1AA8, D_002E8C78;
- int func_0013EEE4(...),func_001414A2(...),func_00141517(...),func_001407E2(...),func_0014159F(...),func_0013E58C(...),func_0013EF1F(...);
- int a,b;
- func_0013EEE4(0x10,&D_001E1AA8);
- func_001414A2(1,&D_002E8C78);
- a=func_00141517(&D_002E8C78);
- b=func_001407E2(&D_002E8C78, *(int *)((char *)&b+0x2c), (char *)&b+0x30);
- func_0014159F(a,&D_002E8C78);
- func_0013E58C();
- func_0013EF1F(b);
+  extern int D_002E8C78;
+  int func_001414A2(int, void *), func_00141517(void *), func_001407E2(void *, const char *, void *), func_0014159F(int, void *), func_001415F1(int, void *);
+  int buffing, ret;
+  func_001414A2(1, &D_002E8C78);
+  __try {
+    buffing = func_00141517(&D_002E8C78);
+    ret = func_001407E2(&D_002E8C78, fmt, (char *)&fmt + sizeof(fmt));
+    func_0014159F(buffing, &D_002E8C78);
+  } __finally {
+    func_001415F1(1, &D_002E8C78);
+  }
+  return ret;
 }
-
+#pragma optimize("", on)
 void __fastcall func_0013E587(int a,int b) { extern int _D_002E8C78; int x=_D_002E8C78; (void)a;(void)b;(void)x; }
 
-void func_0013E58C(void) { extern int _D_002E8C78; void func_001414F4(int); func_001414F4(_D_002E8C78); }
+void func_0013E58C(void)
+{
+ extern int _D_002E8C78;
+ int func_001414F4(...);
+ func_001414F4(_D_002E8C78);
+}
 
 __int64 __fastcall func_0013E5A0(unsigned int low,unsigned int high,unsigned char count){if(count>=0x40)return 0;if(count<0x20)return ((__int64)((high<<count)|(low>>(32-count)))<<32)|(unsigned int)(low<<count);return (__int64)((unsigned long long)(low<<(count&31))<<32);}
 
-int func_0013E5C0(const char *a, const char *b, unsigned int n)
+int func_0013E5C0(const unsigned char *left, const unsigned char *right, unsigned int count)
 {
-    if (n == 0) return 0;
-    while (--n && *a && *a == *b) { a++; b++; }
-    return (unsigned char)*a - (unsigned char)*b;
+    while (count != 0) {
+        unsigned char a = *left++;
+        unsigned char b = *right++;
+        if (a != b)
+            return a < b ? -1 : 1;
+        if (a == 0)
+            break;
+        --count;
+    }
+    return 0;
 }
 
 char *_func_0013E600(char *hay,char *needle){extern int _func_0013EA56(char);char *start;if(!needle[0])return hay;if(!needle[1])return (char*)_func_0013EA56(needle[0]);for(start=hay;*start;start++){char *h=start,*n=needle;while(*n&&*h==*n){n++;h++;}if(!*n)return start;}return 0;}
 
-static void _func_0013E690(unsigned char *end,unsigned char *first,int width,int (__cdecl *cmp)(void *,void *)) { unsigned char *best; unsigned char *next; unsigned char tmp; int result; for (; first<end; end-=width) { best=first; next=first; for (;;) { next+=width; if (next>end) break; result=cmp(next,best); if (result>0) best=next; } if (best!=end && width!=0) { next=end; do { tmp=next[(int)best-(int)end]; next[(int)best-(int)end]=*next; *next=tmp; next++; width--; } while(width!=0); } } }
+static void _func_0013E690(unsigned char *hi,unsigned char *lo,unsigned int width,int (__cdecl *comp)(void *,void *)) { unsigned char *p, *max; while (hi > lo) { max = lo; for (p = lo+width; p <= hi; p += width) { if (comp(p, max) > 0) max = p; } if (max != hi) { unsigned char *a = hi; unsigned int n = width; while (n--) { unsigned char t = *a; *a = a[max-hi]; a[max-hi] = t; a++; } } hi -= width; } }
 
 typedef int (__cdecl *cmpfn)(const void *, const void *);
 void _func_0013E690(char *hi, char *lo, unsigned width, cmpfn comp);
@@ -127,5 +146,5 @@ void func_0013E9DB(void) {
     func_0013E983();
 }
 
-char *__fastcall _func_0013EA40(char wanted, char *p) { char ch; do { ch = *p++; if (ch == wanted) return p - 1; } while (ch); return 0; }
+char *__fastcall _func_0013EA40(int unused, char *p) { return p - 1; }
 
