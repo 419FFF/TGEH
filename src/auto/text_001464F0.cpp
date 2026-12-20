@@ -652,7 +652,7 @@ int _func_0013EF1F(...);
 #pragma optimize("s", on)
 int _func_001470B1(void) { *(int*)_func_001460D6()=9; *(int*)_func_001460DF()=0; int result = -1; _func_0013EF1F(); return result; }
 #pragma optimize("", on)
-int func_001470CD(int fh){int _func_001467B0(...);int __stdcall _func_0010B7F8(int);int _func_0010AA7B(...);int _func_00146767(...);int _func_001460E8(...);int doserr;int a,b;if(_func_001467B0(fh)!=-1&&(fh==1||fh!=2||((a=_func_001467B0(1+1)),(b=_func_001467B0(1)),b!=a))){if(_func_0010B7F8(_func_001467B0(fh))==0)doserr=_func_0010AA7B();else doserr=0;}else doserr=0;_func_00146767(fh);OSFILE_00146E4B(fh)=0;if(doserr){_func_001460E8(doserr);return -1;}return 0;}
+int func_001470CD(int fh){int _func_001467B0(...);int __stdcall _func_0010B7F8(int);int _func_0010AA7B(...);int _func_00146767(...);int _func_001460E8(...);int doserr;if(_func_001467B0(fh)==-1||((fh==1||fh==2)&&_func_001467B0(1)==_func_001467B0(2)))doserr=0;else if(_func_0010B7F8(_func_001467B0(fh))==0)doserr=_func_0010AA7B();else doserr=0;_func_00146767(fh);OSFILE_00146E4B(fh)=0;if(doserr){_func_001460E8(doserr);return -1;}return 0;}
 
 int func_0014714E(int fh){int _func_001467F1(...);int _func_001470CD(...);int _func_001460D6(...);int _func_001471C5(...);int r;if((unsigned int)fh<_D_0037C2E0&&(OSFILE_00146E4B(fh)&1)){_func_001467F1(fh);__try{if(OSFILE_00146E4B(fh)&1){r=_func_001470CD(fh);}else{*(int*)_func_001460D6()=9;r=-1;}}__finally{_func_001471C5();}return r;}return 0;}
 
