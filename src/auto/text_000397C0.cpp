@@ -168,7 +168,28 @@ skip:
     D_00307DD8 = s[58];
 }
 
-#pragma optimize("p", off)
+#pragma optimize("", on)
+void func_00039C70(int p, int q)
+{
+  extern char D_001D3550;
+  int new_var;
+  __declspec(align(16)) int m[16];
+  int *r;
+  float v;
+  r = (int *) func_0009C7A0(p, &D_001D3550, 0);
+  func_000A22B0(p + 100, 1, r[0], r[1], r[2], 0x3e4ccccd);
+  *((int *) (q + 0x318)) = 0;
+  *((int *) (q + 0x31c)) = 0x3e99999a;
+  v = *func_0009C7A0(p, &D_001D3314, 0);
+  *((float *) (q + 0x310)) = v;
+  *((float *) (q + 0x314)) = -(v / (*((float *) (q + 0x31c))));
+  func_00110060(*((int *) (p + 0x2c)), m);
+  *((int *) (q + 0x320)) = m[12];
+  *((int *) (q + 0x324)) = m[13];
+  *((int *) (q + 0x328)) = m[14];
+  new_var = q + 0x9c;
+  *((int *) new_var) = 0;
+}
 void func_00039D30(int a,int *p) {
  extern int *D_00307D08; extern int D_00313AF8,D_00313A68,D_00313B34,D_00313AD0;
  extern float D_001D39B4,D_001D3B18;
@@ -338,4 +359,29 @@ void func_0003A090(int a, int *p, int *s)
         if (h) func_00102E80(h);
     }
 }
+
+void func_0003A570(int a, int *p)
+{
+  int func_000A1F50(int);
+  void func_00030540(int, int *);
+  void func_0002D450(void *);
+  __declspec(align(16)) int s[0x58];
+  if (*((char *)p + 0x311) == 0) {
+    if (func_000A21A0(p[0x9f])) {
+      func_000A1D10(p[0x9f], 1, 0, (int)&D_0000FFFF, 0x42480000, 0);
+      *((char *)p + 0x311) = 1;
+      func_0002D450(&D_001D44F8);
+      func_0003A090(a, p, s);
+      return;
+    }
+  }
+  else {
+    if (func_000A1F50(p[0x9f]) == 0) {
+      func_00030540(a, p);
+      p[0x27] = 0;
+    }
+  }
+  func_0003A090(a, p, s);
+}
+
 #pragma optimize("", on)
