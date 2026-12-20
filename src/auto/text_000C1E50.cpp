@@ -1,5 +1,7 @@
 /* 3 functions from 0x000C1E50 to 0x000C2DA0, found by Ghidra. */
 #include "common.h"
+#include <string.h>
+#pragma intrinsic(memset)
 
 extern float D_00307DB4;
 extern float D_001D29F4;
