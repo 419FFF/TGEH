@@ -35,6 +35,8 @@ void _func_00088F10(int idx, int value);
         _D_00332488[stage][idx] = (value); \
     } else (void)0
 
+#pragma optimize("gty", on)
+
 void _func_00133F30(S_00133F30 *p)
 {
     unsigned int n;
