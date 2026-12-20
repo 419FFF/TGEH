@@ -67,37 +67,43 @@ char func_00127310(S127310 *p)
 
 bool _func_00127460(int p){unsigned int i;int *q;if(!p)return false;for(i=0;i<*(short*)(p+0x18);i++){int *r=(int*)(*(int*)(p+8)+i*0xc8);if(r[0x2f]){_func_0013AB30(r[0x2f]);_func_0013ADF0(r[0x2f]);r[0x2f]=0;}}q=(int*)(p+0x164);for(i=0;i<32;i++,q++){if(*q){_func_0013AB30(*q);_func_0013ADF0(*q);*q=0;}}*(short*)(p+0x1a)=0;return true;}
 
-void func_00127500(int param_1, int param_2)
+void func_00127500(int param_1, unsigned int param_2)
 {
   extern float D_001D27FC;
-  int func_0013AB30(...); int func_0013ADF0(...); int func_0013AC00(...);
-  int ptr = *(int*)(param_2 + 0xbc);
-  if (ptr != 0) {
-    unsigned int i = 0;
-    unsigned int best = param_2;
-    float min = D_001D27FC;
-    float *t = (float*)(param_1 + 0x1e4);
+  int func_0013AB30(...);
+  int func_0013ADF0(...);
+  int func_0013AC00(...);
+  float fVar1;
+  unsigned int uVar2;
+  float *pfVar3;
+  unsigned int uVar4;
+
+  if (*(int *)(param_2 + 0xbc) != 0) {
+    uVar2 = 0;
+    pfVar3 = (float *)(param_1 + 0x1e4);
+    uVar4 = param_2;
+    fVar1 = D_001D27FC;
     do {
-      if (t[-0x20] == 0) {
-        *(int*)(param_1 + 0x164 + i * 4) = ptr;
-        *(int*)(param_1 + 0x1e4 + i * 4) = *(int*)(param_2 + 0xc0);
-        if (i < 0x20) goto done;
+      if (((int*)pfVar3)[-0x20] == 0) {
+        *(int *)(param_1 + 0x164 + uVar2 * 4) = *(int *)(param_2 + 0xbc);
+        *(int *)(param_1 + 0x1e4 + uVar2 * 4) = *(int *)(param_2 + 0xc0);
+        if (uVar2 < 0x20) goto done;
         break;
       }
-      if (*t < min) {
-        min = *t;
-        best = i;
+      if (*pfVar3 < fVar1) {
+        fVar1 = *pfVar3;
+        uVar4 = uVar2;
       }
-      i++;
-      t++;
-    } while (i < 0x20);
-    func_0013AB30(*(int*)(param_1 + 0x164 + best * 4));
-    func_0013ADF0(*(int*)(param_1 + 0x164 + best * 4));
-    *(int*)(param_1 + 0x164 + best * 4) = *(int*)(param_2 + 0xbc);
-    *(int*)(param_1 + 0x1e4 + best * 4) = *(int*)(param_2 + 0xc0);
+      uVar2 = uVar2 + 1;
+      pfVar3 = pfVar3 + 1;
+    } while (uVar2 < 0x20);
+    func_0013AB30(*(int *)(param_1 + 0x164 + uVar4 * 4));
+    func_0013ADF0(*(int *)(param_1 + 0x164 + uVar4 * 4));
+    *(int *)(param_1 + 0x164 + uVar4 * 4) = *(int *)(param_2 + 0xbc);
+    *(int *)(param_1 + 0x1e4 + uVar4 * 4) = *(int *)(param_2 + 0xc0);
 done:
-    func_0013AC00(*(int*)(param_2 + 0xbc), *(int*)(param_2 + 0xc0));
-    *(int*)(param_2 + 0xbc) = 0;
+    func_0013AC00(*(int *)(param_2 + 0xbc), *(int *)(param_2 + 0xc0));
+    *(int *)(param_2 + 0xbc) = 0;
   }
 }
 
@@ -222,57 +228,36 @@ void func_001278C0(int param_1, undefined4 param_2, undefined1 param_3)
   }
 }
 
-undefined4 func_00127930(int param_1)
+#pragma intrinsic(memset)
+char func_00127930(int param_1)
 {
   int func_00127460(...);
-  int iVar1;
-  uint uVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  byte bVar5;
-  
-  bVar5 = 0;
-  if (param_1 == 0) {
+  int i;
+  if (param_1 == 0)
     return 0;
-  }
-  if (*(short *)(param_1 + 0x1a) != 0) {
+  if (*(short *)(param_1 + 0x1a) != 0)
     func_00127460(param_1);
+  *(unsigned int *)(param_1 + 0x130) = *(unsigned char *)(param_1 + 300);
+  *(int *)(param_1 + 0x13c) = *(short *)(param_1 + 0x28);
+  *(int *)(param_1 + 0x140) = *(short *)(param_1 + 0x2a);
+  *(int *)(param_1 + 0x154) = -1;
+  *(int *)(param_1 + 0x150) = -1;
+  *(int *)(param_1 + 0x264) = -1;
+  *(int *)(param_1 + 0x144) = 0;
+  *(int *)(param_1 + 0x148) = 0;
+  *(int *)(param_1 + 0xc) = 0;
+  *(int *)(param_1 + 0x138) = 0;
+  *(int *)(param_1 + 0x14c) = 0;
+  *(int *)(param_1 + 0x158) = 0;
+  memset(*(void **)(param_1 + 8), 0, *(short *)(param_1 + 0x18) * 200);
+  for (i = 0; i < *(short *)(param_1 + 0x18); i++)
+  {
+    *(int *)(*(int *)(param_1 + 8) + 0xc4 + i * 200) = 0x3f800000;
+    *(short *)(*(int *)(param_1 + 8) + 0xb2 + i * 200) = 0;
   }
-  *(int *)(param_1 + 0x13c) = (int)*(short *)(param_1 + 0x28);
-  *(uint *)(param_1 + 0x130) = (uint)*(byte *)(param_1 + 300);
-  *(int *)(param_1 + 0x140) = (int)*(short *)(param_1 + 0x2a);
-  *(undefined4 *)(param_1 + 0x154) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x150) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x264) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x144) = 0;
-  *(undefined4 *)(param_1 + 0x148) = 0;
-  *(undefined4 *)(param_1 + 0xc) = 0;
-  *(undefined4 *)(param_1 + 0x138) = 0;
-  *(undefined4 *)(param_1 + 0x14c) = 0;
-  *(undefined4 *)(param_1 + 0x158) = 0;
-  puVar4 = *(undefined4 **)(param_1 + 8);
-  for (uVar2 = (uint)(*(short *)(param_1 + 0x18) * 200) >> 2; uVar2 != 0; uVar2 = uVar2 - 1) {
-    *puVar4 = 0;
-    puVar4 = puVar4 + (uint)bVar5 * -2 + 1;
-  }
-  for (iVar3 = 0; iVar3 != 0; iVar3 = iVar3 + -1) {
-    *(undefined1 *)puVar4 = 0;
-    puVar4 = (undefined4 *)((int)puVar4 + (uint)bVar5 * -2 + 1);
-  }
-  iVar3 = 0;
-  if (0 < *(short *)(param_1 + 0x18)) {
-    iVar1 = 0;
-    do {
-      *(undefined4 *)(*(int *)(param_1 + 8) + 0xc4 + iVar1) = 0x3f800000;
-      *(undefined2 *)(*(int *)(param_1 + 8) + 0xb2 + iVar1) = 0;
-      iVar3 = iVar3 + 1;
-      iVar1 = iVar1 + 200;
-    } while (iVar3 < *(short *)(param_1 + 0x18));
-  }
-  *(undefined2 *)(param_1 + 0x1a) = 1;
+  *(short *)(param_1 + 0x1a) = 1;
   return 1;
 }
-
 int _func_00127A10(unsigned int n,void *src){int b=_func_00116070(_D_00331AD0,0x54);*(unsigned int*)(b+0x4c)=n;void *d=(void*)_func_00116A90(n,1,1);*(void**)(b+0x50)=d;memcpy(d,src,n);return b;}
 
 int func_00116FB0(int);
