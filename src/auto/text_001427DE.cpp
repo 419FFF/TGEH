@@ -12,7 +12,27 @@ extern int D_003252D4;
 extern int D_0037C40C;
 void __stdcall func_00142902(int);
 
-unsigned int _func_001427DE(int *a0, unsigned int a1, unsigned int a2, unsigned int a3, unsigned int *a4, int a5, unsigned int a6, unsigned int a7) { int func_00142ACC(...); int func_00142085(...); int func_001425FF(...); unsigned int r=1; if ((*a4 & 0x1fffffff)!=0x19930520) func_00142ACC(); if ((*(unsigned char *)(a0+1)&0x66)!=0) { if(a4[1]!=0 && a5==0) func_00142085(a1,a3,a4,0xffffffff); } else if(a4[3]!=0) func_001425FF(a0,a1,a2,a3,a4,a7,a5,a6); return r; }
+void __cdecl _func_00142ACC(void);
+void __cdecl _func_00142085(unsigned int, unsigned int, unsigned int *, int);
+void __cdecl _func_001425FF(unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int *, unsigned char, unsigned int, unsigned int);
+typedef int (__cdecl *FwdFn)(unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int *, unsigned int, unsigned int, unsigned char);
+typedef int (__cdecl *FwdFnI)(unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int *, unsigned int, unsigned int, int);
+int _func_001427DE(unsigned int *pExcept, unsigned int pRN, unsigned int pContext, unsigned int pDC, unsigned int *pFuncInfo, unsigned int depth, unsigned int pMarkerRN, unsigned char recursive)
+{
+    FwdFnI pfn;
+    if ((pFuncInfo[0] & 0x1fffffff) != 0x19930520)
+        _func_00142ACC();
+    if (*(unsigned char *)(pExcept + 1) & 0x66) {
+        if (pFuncInfo[1] != 0 && depth == 0)
+            _func_00142085(pRN, pDC, pFuncInfo, -1);
+    } else if (pFuncInfo[3] != 0) {
+        if (pExcept[0] == 0xe06d7363 && pExcept[5] > 0x19930520 &&
+            (pfn = (FwdFnI)((unsigned int *)pExcept[7])[2]) != 0)
+            return pfn(pExcept, pRN, pContext, pDC, pFuncInfo, depth, pMarkerRN, recursive);
+        _func_001425FF(pExcept, pRN, pContext, pDC, pFuncInfo, recursive, depth, pMarkerRN);
+    }
+    return 1;
+}
 
 void *_func_00142880(void) {
     extern int D_002E9360;
@@ -400,32 +420,29 @@ double func_001433E9(int a, double x, int c) {
     return x;
 }
 
-longdouble func_0014343C(undefined4 param_1, undefined4 param_2, undefined8 param_3, double param_4, undefined4 param_5)
-{
-  int func_00143109(...);
-  int func_00142E65(...);
-  int func_0014331E(...);
-  extern undefined4 D_002E9688;
-  int func_0014334B(...);
-  int func_001432F6(...);
-  int func_001434F3(...);
-  int iVar1;
-  longdouble lVar2;
-  
-  iVar1 = func_00143109(param_1,&param_4,param_5);
-  if (iVar1 == 0) {
-    func_00142E65();
-  }
-  iVar1 = func_0014331E(param_1);
-  if ((D_002E9688 == 0) && (iVar1 != 0)) {
-    lVar2 = (longdouble)func_0014334B(iVar1,param_2,param_3,0,param_4,param_5);
-  }
-  else {
-    func_001432F6(iVar1);
-    func_001434F3();
-    lVar2 = (longdouble)param_4;
-  }
-  return lVar2;
+double _func_0014343C(int flags, unsigned int opcode, double arg, double res, unsigned int cw) {
+    extern int _func_00143109(int, double *, unsigned int);
+    extern void _func_00142E65(void *, unsigned int *, int, unsigned int, double *, double *);
+    extern void *_func_0014331E(int);
+    extern int _D_002E9688;
+    extern unsigned int _D_0000FFFF;
+    extern double _func_0014334B(void *, unsigned int, double, double, double, unsigned int);
+    extern int _func_001432F6(void *);
+    extern int _func_001434F3(unsigned int, unsigned int *);
+    void *type;
+    __declspec(align(16)) struct { unsigned int pad[16]; unsigned int f40; unsigned int rest[11]; } rec;
+    if (!_func_00143109(flags, &res, cw)) {
+        rec.f40 &= ~1u;
+        _func_00142E65(&rec, &cw, flags, opcode, &arg, &res);
+    }
+    type = _func_0014331E(flags);
+    if (_D_002E9688 == 0 && type) {
+        return _func_0014334B(type, opcode, arg, 0.0, res, cw);
+    } else {
+        _func_001432F6(type);
+        _func_001434F3(cw, &_D_0000FFFF);
+        return res;
+    }
 }
 
 int func_001434DC(void)
