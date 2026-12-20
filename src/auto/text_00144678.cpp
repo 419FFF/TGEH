@@ -235,17 +235,19 @@ extern "C" void __cdecl _func_00144D1E(void*, int);
 #pragma optimize("y", off)
 void _func_00144D4A(int a, int b) { unsigned int x[4]; _func_0014581B(x, &x[3], b, 0, 0, 0, 0); _func_00144D1E(x, a); }
 
-void func_00144D77(int param_1, int param_2)
+#pragma optimize("g", on)
+void func_00144D77(int destination, int source)
 {
-  int func_0014581B(...);
-  int func_00144D34(...);
-  int local_14[3];
-  int local_8;
-
-  func_0014581B(local_14, &local_8, param_2, 0, 0, 0, 0);
-  func_00144D34(local_14, param_1);
+    int func_0014581B(...);
+    int func_00144D34(...);
+    struct {
+        int value[3];
+        int status;
+    } local;
+    func_0014581B(local.value, &local.status, source, 0, 0, 0, 0);
+    func_00144D34(local.value, destination);
 }
-
+#pragma optimize("", on)
 int _func_0013EB10(...);
 #pragma optimize("", on)
 #pragma optimize("s", on)
@@ -528,7 +530,7 @@ int _func_001453C0(int fh, const char *buf, unsigned int cnt)
    else {
     *_func_001460D6() = 9;
     *_func_001460DF() = 0;
-    result = -1;
+    result = ~0;
    }
   }
   __finally {
