@@ -52,38 +52,61 @@ void __stdcall func_0010F399(float *out, float *pdet, float *m)
   }
 }
 
+extern "C" size_t __cdecl strlen(const char *);
+extern "C" char *__cdecl strcpy(char *, const char *);
+#pragma intrinsic(strlen, strcpy)
 unsigned int *func_0010F750(char *param_1,unsigned char param_2,int param_3)
 {
- int func_00116A90(...);int func_0012F120(...);char *pcVar2;char c;unsigned int *puVar3;int iVar4;
+ int func_00116A90(...);int func_0012F120(...);unsigned int *p;
  if(param_1){
-  pcVar2=param_1;do{c=*pcVar2;pcVar2++;}while(c);
-  puVar3=(unsigned int*)func_00116A90((int)pcVar2+param_3+(1-(int)(param_1+1)),1,1);
-  puVar3[14]=(int)puVar3+param_3;
-  iVar4=((int)puVar3+param_3)-(int)param_1;
-  do{c=*param_1;param_1[iVar4]=c;param_1++;}while(c);
- }else puVar3=(unsigned int*)func_00116A90(param_3,1,1);
- *(unsigned char*)((int)puVar3+0x22)=param_2;
- func_0012F120((char*)puVar3+0x40);func_0012F120((char*)puVar3+0x80);
- puVar3[4]=0;puVar3[5]=0;puVar3[6]=0;puVar3[7]=0x3f800000;puVar3[3]=0x3f800000;*puVar3=0;puVar3[1]=0;puVar3[2]=0;return puVar3;
+  p=(unsigned int*)func_00116A90(strlen(param_1)+param_3+1,1,1);
+  p[14]=(int)p+param_3;
+  strcpy((char*)p+param_3,param_1);
+ }else p=(unsigned int*)func_00116A90(param_3,1,1);
+ *((unsigned char*)p+0x22)=param_2;
+ func_0012F120((char*)p+0x40);func_0012F120((char*)p+0x80);
+ p[4]=0;p[5]=0;p[6]=0;p[7]=0x3f800000;
+ p[3]=p[7];p[0]=0;p[1]=0;p[2]=0;return p;
 }
-
-void func_0010F7F0(int obj,int *node)
+extern int *D_00326128;int func_0011C3E0(...);int func_00116FB0(...);
+static int *Unlink_0010F7F0(int obj,int *node)
 {
- extern int *D_00326128;int func_0011C3E0(...);int func_00116FB0(...);
  int *entry=node;int owner=obj;int count=2;int *prev,*cur;
- while(count!=0){
+ do{
   unsigned short type=*(unsigned short*)((char*)entry+4);
   cur=*(int**)(owner+0x28+type*4);prev=0;
   while(cur!=0){
    if(cur==entry){
     if(type==1){int *s=D_00326128;while(s!=0){if(s[2]==owner){func_0011C3E0(s);func_00116FB0(s);break;}s=(int*)s[0];}}
-    if(prev==0)*(int**)(owner+0x28+type*4)=(int*)entry[3];else prev[3]=entry[3];
+    if(prev!=0)prev[3]=entry[3];else *(int**)(owner+0x28+*(unsigned short*)((char*)entry+4)*4)=(int*)entry[3];
     break;
    }prev=cur;cur=(int*)cur[3];
   }
-  count--;owner=entry[0];entry=(int*)entry[2];
+  owner=node[0];entry=(int*)node[2];
+ }while(--count);
+ return entry;
+}
+void func_0010F7F0(int obj,int *node)
+{
+ extern int *D_00326128;int func_0011C3E0(...);int func_00116FB0(...);
+ int *entry=node;int owner=obj;int count=2;int *prev,*cur;
+ do{
+  unsigned short type=*(unsigned short*)((char*)entry+4);
+  cur=*(int**)(owner+0x28+type*4);prev=0;
+  while(cur!=0){
+   if(cur==entry){
+    if(type==1){int *s=D_00326128;while(s!=0){if(s[2]==owner){func_0011C3E0(s);func_00116FB0(s);break;}s=(int*)s[0];}}
+    if(prev!=0)prev[3]=entry[3];else *(int**)(owner+0x28+*(unsigned short*)((char*)entry+4)*4)=(int*)entry[3];
+    break;
+   }prev=cur;cur=(int*)cur[3];
+  }
+  owner=node[0];entry=(int*)node[2];
+ }while(--count);
+ {
+  int *other=entry;
+  if(node<other){func_00116FB0(node);return;}
+  func_00116FB0(other);
  }
- if((int)entry<(int)node)func_00116FB0(node);else func_00116FB0(entry);
 }
 
 bool func_0010F8A0(void)
