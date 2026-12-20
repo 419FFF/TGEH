@@ -37,6 +37,35 @@ void func_0008F840(undefined4 param_1, undefined4 param_2)
 
 void func_0008F860(void){extern int D_00303C80[0x130];extern int D_00304140;extern int D_00303EDC[];extern int D_0030439C[];int func_0008C380(...);for(int i=0;i<0x130;i++)D_00303C80[i]=0;D_00304140=0;struct A{int a;float b;int c,d,e;float f;int g;char h,i,j,k,l,m;int n;} a;a.a=8;a.b=10.0f;a.c=(int)0xff5d7df5;a.d=(int)0xff7fb6f5;a.e=0;a.f=2.0f;a.g=0x19;a.h=0;a.i=0;a.j=0;a.k=0;a.l=0;a.m=0;a.n=1;int*p=D_00303EDC;do{*p=func_0008C380(&a);p+=0x98;}while((int)p<(int)D_0030439C);}
 
+void func_0008F900(float *p)
+{
+  extern int D_00304140; extern int D_00303C80[0x130];
+  extern float D_001D27EC, D_001D54E4, D_001D2E24, D_001D4270;
+  float func_00131760(void);
+  int func_0008C660(...);
+  struct O { float pos[25][3]; float vel[25][3]; int n; int h; } *o;
+  float *cur;
+  int i;
+  if (D_00304140 < 2) {
+    o = (O *)D_00303C80 + D_00304140++;
+    o->n = 0x14;
+    i = 0;
+    cur = o->pos[0];
+    do {
+      float *v = o->vel[i];
+      o->pos[i][0] = p[0];
+      o->pos[i][1] = p[1];
+      o->pos[i][2] = p[2];
+      v[0] = (func_00131760() - D_001D27EC) * 16.0f;
+      v[1] = func_00131760() * D_001D2E24 + D_001D4270;
+      v[2] = (func_00131760() - D_001D27EC) * 16.0f;
+      func_0008C660(o->h, cur, 0x3f800000, i, 0x3e000000, 0x3f800000);
+      i++;
+      cur += 3;
+    } while (i < 0x19);
+  }
+}
+
 extern "C" void *memcpy(void *, const void *, unsigned int);
 void func_0008F9E0(void)
 {
@@ -107,7 +136,7 @@ void func_0008FBD0(void)
   return;
 }
 
-void func_0008FBF0(void) { struct S { int a[3]; float c; int d; float t; int r[22]; }; extern int D_00304144; extern int D_00302E20[0x380]; extern float D_001D27B8; int func_0008F9E0(...); S *p=(S*)D_00302E20; if(D_00304144){ int i=0; int n=D_00304144; if(n>0){ S *end=p+n; do { if((p->t-=p->c)<D_001D27B8){ n--; end--; D_00304144=n; i--; memcpy(p,end,sizeof(S)); n=D_00304144; p--; } i++; p++; } while(i<n); } } func_0008F9E0(); }
+void func_0008FBF0(void) { struct S { int a[3]; float c; int d; float t; int r[22]; }; extern int D_00304144; extern int D_00302E20[0x380]; extern float D_001D27B8; int func_0008F9E0(...); S *p=(S*)D_00302E20; if(D_00304144){ int i=0; int n=D_00304144; if(n>0){ S *q=p; S *end=p+n; do { if((p->t-=p->c)<D_001D27B8){ D_00304144=--n; end--; *q=*end; i--; n=*(volatile int*)&D_00304144; q--; p=q; } i++; q++; p++; } while(i<n); } } func_0008F9E0(); }
 
 #pragma optimize("y", on)
 void func_0008FC60(void)
@@ -121,19 +150,20 @@ void func_0008FC60(void)
   int func_00138440(...);
   int func_00133F30(...);
   int func_001378E0(...);
-  int func_00137870(...);
+  int func_00137870(float, float, float, float);
   int func_0012F610(...);
   int func_00137A20(...);
   int func_00137A60(...);
-  int func_00137A90(...);
+  int func_00137A90(float, float);
   int func_00137AB0(...);
   __m128 dummy = _mm_setzero_ps();
   unsigned char *p;
   float a, b;
   int uVar6, n;
   unsigned char last;
-  int c1, c2, c3, c4;
+  float c1, c2, c3, c4;
   V4 v0, v1, v2, v3;
+  float ox, oy;
   V3 off;
   V3 t;
   char mtx[76];
@@ -151,30 +181,32 @@ void func_0008FC60(void)
       do {
         if (last != *p) {
           switch (*p) {
-          case 0: c3 = 0; c2 = 0; c1 = 0x3f000000; c4 = 0x3f000000; break;
-          case 1: c2 = 0; c4 = 0x3f000000; goto L;
-          case 2: c3 = 0; c2 = 0x3f000000; c1 = 0x3f000000; c4 = 0x3f800000; break;
-          case 3: c2 = 0x3f000000; c4 = 0x3f800000;
-          L: c3 = 0x3f000000; c1 = 0x3f800000;
+          case 0: c3 = 0.0f; c2 = 0.0f; c1 = 0.5f; c4 = 0.5f; break;
+          case 1: c2 = 0.0f; c4 = 0.5f; goto L;
+          case 2: c3 = 0.0f; c2 = 0.5f; c1 = 0.5f; c4 = 1.0f; break;
+          case 3: c2 = 0.5f; c4 = 1.0f;
+          L: c3 = 0.5f; c1 = 1.0f;
           }
+          last = *p;
         }
-        last = *p;
         a = *(float *)(p - 0x4c) * *(float *)(p - 0x4c);
         b = *(float *)(p - 0x50) - a * *(float *)(p - 0x50);
-        uVar6 = func_00137870(a * *(float *)(p - 0x60), a * *(float *)(p - 0x5c), a * *(float *)(p - 0x58), 0x3f800000);
+        uVar6 = func_00137870(a * *(float *)(p - 0x60), a * *(float *)(p - 0x5c), a * *(float *)(p - 0x58), 1.0f);
         v0.x = v0.y = v2.x = v3.y = -b;
         v1.x = v1.y = v2.y = v3.x = b;
-        v0.z = v1.z = v2.z = v3.z = 0;
-        v0.w = v1.w = v2.w = v3.w = 0;
+        v0.z = v1.z = v2.z = v3.z = 0.0f;
+        v0.w = v1.w = v2.w = v3.w = 0.0f;
         func_0012F610(&v0, p - 0x40);
         func_0012F610(&v1, p - 0x40);
         func_0012F610(&v2, p - 0x40);
         func_0012F610(&v3, p - 0x40);
-        off = *(V3 *)(p - 0x10);
-        v0.x += off.x; v0.y += off.y; v0.z += off.z;
-        v1.x += off.x; v1.y += off.y; v1.z += off.z;
-        v2.x += off.x; v2.y += off.y; v2.z += off.z;
-        v3.x += off.x; v3.y += off.y; v3.z += off.z;
+        ox = *(float *)(p - 0x10);
+        oy = *(float *)(p - 0xc);
+        off.z = *(float *)(p - 0x8);
+        v0.x += ox; v0.y += oy; v0.z += off.z;
+        v1.x += ox; v1.y += oy; v1.z += off.z;
+        v2.x += ox; v2.y += oy; v2.z += off.z;
+        v3.x += ox; v3.y += oy; v3.z += off.z;
         t = *(V3 *)&v0; func_00137A20(); D_00332738 = t;
         func_00137A60(uVar6); func_00137A90(c3, c2);
         t = *(V3 *)&v1; func_00137A20(); D_00332738 = t;
