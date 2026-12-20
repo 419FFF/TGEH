@@ -1,5 +1,7 @@
 /* 11 functions from 0x000397C0 to 0x0003A709, found by Ghidra. */
 #include "common.h"
+
+struct V3_397C0 { float x, y, z; };
 #include <string.h>
 extern unsigned int D_0000FFFF;
 extern float D_001E461C;
