@@ -12,6 +12,7 @@ int __cdecl _func_00146348(unsigned int,unsigned int,unsigned int);
 int __cdecl _func_00144BC6(unsigned int,unsigned int,unsigned int);
 int __cdecl _func_0014581B(...);
 struct _STRFLT_ { int sign; int decpt; int flag; char *mantissa; };
+struct Func144EDDArg { int a; int b; short c; };
 void _func_00144678(void)
 {
 }
@@ -336,6 +337,33 @@ void func_00144E23(unsigned int *pld, unsigned int *px)
     *(unsigned short *)(pld + 2) = sign | ldexp;
 }
 
+int * _func_00144EDD(int param_1, int param_2, int *param_3, int param_4)
+{
+  int func_00144E23(int *, int);
+  int func_001464F0(int, int, int, int);
+  char buf[24];
+  short s1;
+  char c1;
+  int local_c[2];
+  short s2;
+  int r;
+  char *p;
+  char c;
+  func_00144E23(local_c, param_1);
+  r = func_001464F0(0x11, 0, 0x287a, local_c[0]);
+  param_3[2] = r;
+  param_3[0] = c1;
+  param_3[1] = s1;
+  p = buf;
+  do {
+    c = *p;
+    p[param_4 - (int)buf] = c;
+    p++;
+  } while (c != 0);
+  param_3[3] = param_4;
+  return param_3;
+}
+
 void func_00144F42(void) {
     int func_00141FD9(...);
     func_00141FD9(2);
@@ -374,8 +402,15 @@ unsigned int _func_00144FDD(unsigned int cw)
 
 unsigned int _func_00144F4B();
 unsigned int _func_00144FDD();
-unsigned int _func_0014506B(unsigned int a,unsigned int b){unsigned int r=(_func_00144F4B()&~b)|(a&b);b=_func_00144FDD();return r;}
-
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+unsigned int _func_0014506B(unsigned int value,unsigned int mask){
+    unsigned int result=_func_00144F4B();
+    result=(result & ~mask) | (value & mask);
+    *(volatile unsigned int *)&mask=_func_00144FDD();
+    return result;
+}
+#pragma optimize("", on)
 extern int func_0014506B(unsigned int, unsigned int);
 #pragma optimize("sy", on)
 int func_0014509D(unsigned int a, unsigned int b) { return func_0014506B(a, b & 0xfff7ffff); }
@@ -538,7 +573,7 @@ int _func_001453C0(int fh, const char *buf, unsigned int cnt)
    else {
     *_func_001460D6() = 9;
     *_func_001460DF() = 0;
-    result = ~0;
+    result = -1;
    }
   }
   __finally {
@@ -553,7 +588,7 @@ int _func_001453C0(int fh, const char *buf, unsigned int cnt)
 void func_00145447(void)
 {
   int func_00146891(int);
-  func_00146891(1);
+  func_00146891(0);
 }
 #pragma optimize("", on)
 
@@ -628,15 +663,15 @@ extern "C" int __cdecl _func_001461CF(unsigned int);
 int _func_001455E1(unsigned int a, unsigned int b) {
     unsigned int n = a * b;
     if (!n) n = 1;
-    do {
-        int r = 0;
+    int r = 0;
+    for (;;) {
         if (n <= 0xffffffe0) {
             if (_D_0037C090 == 3) n = (n + 15) & 0xfffffff0;
             r = _func_0010DA9F(_func_0010C459(), 8, n);
+            if (r) return r;
         }
-        if (r) return r;
         if (!_D_0037BCBC) return 0;
-    } while (_func_001461CF(n));
-    return 0;
+        if (!_func_001461CF(n)) return 0;
+    }
 }
 
