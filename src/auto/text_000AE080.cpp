@@ -8,6 +8,9 @@ struct Obj_AE0F0 { char pad0[6]; unsigned short count; char pad8[0x20]; Ent_AE0F
 int func_0011B4F0(...);
 int func_0013E9DB(...);
 extern "C" void *memcpy(void *, const void *, unsigned int);
+extern "C" unsigned int strlen(const char *);
+extern "C" char *strcpy(char *, const char *);
+extern "C" char *strcat(char *, const char *);
 
 void func_000AE080(int param_1, int *param_2)
 {
