@@ -175,7 +175,7 @@ char func_000CB150(int a, int b)
   __declspec(align(16)) Mat64 m;
   if (func_000CAD00(a, 0, b, 0, 1)) {
     m = D_0031AA80[a];
-    m.f[12] = (float)((long double)m.f[12] - (long double)(float)(b * 3));
+    m.f[14] -= b * 3;
     D_0031AA80[a] = m;
     func_000CAD00(a, 0, b, 0, 0);
     if (b > 0) D_0031A9AC = 1;
