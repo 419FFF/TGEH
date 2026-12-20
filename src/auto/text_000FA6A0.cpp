@@ -318,22 +318,22 @@ undefined1 func_000FAE80(undefined4 param_1, int *param_2)
 unsigned char _func_000FAEE0(undefined4 param_1, int *param_2)
 {
   extern char D_001D28F0, D_001D29C7;
-  int func_0009C7A0(int, char *, int);
-  int func_000A2230(int, int);
-  void func_00131990(char *);
-  int func_000A1BB0(int, int);
+  int func_0009C7A0(...);
+  int func_000A2230(...);
+  int func_00131990(...);
+  int func_000A1BB0(...);
   char buf[0x40];
+  short *r;
   char *name = *(char **)func_0009C7A0(*param_2, &D_001D28F0, 0);
   strcpy(buf, "1234567");
   strcat(buf, name);
   strcat(buf, "x");
   func_000A2230(*param_2 + 100, *(int *)param_2[3]);
   func_00131990(buf);
-  short *r = (short *)func_000A1BB0(*param_2, *(int *)param_2[3]);
-  if (r) {
-    r[7] = 1;
-    func_00131990(&D_001D29C7);
-  }
+  if ((r = (short *)func_000A1BB0(*param_2, *(int *)param_2[3])) == 0)
+    return 1;
+  r[7] = 1;
+  func_00131990(&D_001D29C7);
   return 1;
 }
 
@@ -541,6 +541,24 @@ unsigned char _func_000FB360(int a, int *p)
 }
 
 unsigned char _func_000FB380(int a,int*p){int func_001313C0(unsigned int);int func_0009A8D0(int,int);extern float D_001D290C;int x=func_001313C0(*(unsigned int*)p[1]);int y=func_001313C0(*(unsigned int*)p[3]);int z=func_0009A8D0(y,x);*(float*)p[1]=(unsigned int)z;return 1;}
+
+bool func_000FB3D0(int p, int q)
+{
+  extern float D_001D27B8;
+  extern float D_00307DB4;
+  extern float D_001D4F8C;
+  bool func_000B56A0();
+  bool func_00063C20(int);
+  if (*(float *)(p + 0x4dc) == D_001D27B8)
+    *(float *)(p + 0x4dc) = D_00307DB4 + **(float **)(q + 4);
+  if (func_000B56A0())
+    *(float *)(p + 0x4dc) = D_00307DB4 - D_001D4F8C;
+  if (func_00063C20(p))
+    return true;
+  if (D_00307DB4 > *(float *)(p + 0x4dc))
+    return true;
+  return false;
+}
 
 unsigned char _func_000FB450(int a, int *p)
 {
