@@ -269,46 +269,42 @@ void __stdcall func_0010AC43(void *p, unsigned int flags) {
 #pragma optimize("", on)
 int __stdcall func_0010AC5D(void *file,unsigned int expected){struct L{unsigned int info[6];void*root;void*ansiPtr;unsigned int attr;unsigned char io[8];} l;extern int (__stdcall *__imp__NtOpenFile)(void*,unsigned int,void*,void*,unsigned int,unsigned int);extern int (__stdcall *__imp__NtQueryVolumeInformationFile)(void*,void*,void*,unsigned int,unsigned int);extern int (__stdcall *__imp__NtClose)(void*);int status;l.root=0;l.ansiPtr=file;l.attr=0x40;status=__imp__NtOpenFile(&file,0x100001,&l.root,l.io,3,0x800021);if(status>=0){status=__imp__NtQueryVolumeInformationFile(file,l.io,l.info,0x18,3);__imp__NtClose(file);if(status>=0&&l.info[5]*l.info[4]!=expected)status=0xc000014f;}return status;}
 
-#pragma optimize("s", on)
+extern "C" unsigned int __cdecl strlen(const char *);
+#pragma intrinsic(strlen)
 int __stdcall func_0010ACD5(int a0, char *path, int n, int a3)
 {
     struct { int root; void *name; int attr; } oa;
     struct { unsigned short len, max; char *buf; } name;
     unsigned char iosb[8];
     int info[14];
-    char *f = path;
-    char *s = f;
-    char *q = s + 1;
-    char c;
+    char *h;
     int len;
     char *p;
     int status;
-    do { c = *s; s++; } while (c != 0);
-    len = s - q;
-    p = f + len;
+    len = strlen(path);
+    p = path + len;
     func_0010AA16(p, (char*)a3, n - len);
-    RtlInitAnsiString(&name, f);
+    RtlInitAnsiString(&name, path);
     oa.root = 0;
     oa.name = &name;
     oa.attr = 0x40;
-    status = NtCreateFile(&path, 0x40100000, &oa, iosb, 0, 4, 1, 3, 0x22);
+    status = NtCreateFile(&h, 0x40100000, &oa, iosb, 0, 4, 1, 3, 0x22);
     *p = 0;
     if (status >= 0) {
-        status = NtQueryInformationFile(path, iosb, info, 0x38, 0x22);
+        status = NtQueryInformationFile(h, iosb, info, 0x38, 0x22);
         if (status >= 0 && info[10] == 0 && info[11] == 0) {
             void *buf = func_0010C577(a0);
             if (buf) {
-                status = NtWriteFile(path, 0, 0, 0, iosb, buf, func_0010C5B6(a0), 0);
+                status = NtWriteFile(h, 0, 0, 0, iosb, buf, func_0010C5B6(a0), 0);
                 func_0010C598(a0);
             }
         }
-        NtClose(path);
+        NtClose(h);
     } else if (status == 0xc0000035) {
         status = 0;
     }
     return status;
 }
-
 int __stdcall func_0010ADBC(void *dev, XSTR_0010A86C *sp, int sub, int share, short *p4, int stamp)
 {
   extern char D_001DEF34[], D_001DEF28[], D_001DEF1C[], D_001DEE30[], D_001DEED4[], D_001DEEFC[], D_001DEE90[], D_001DEE44[], D_001DEE58[];
