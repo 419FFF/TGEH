@@ -125,6 +125,7 @@ void func_00133220(S33860 *p) {
  int func_00132FA0(int *);void __fastcall func_00133150(int *);
  void __stdcall func_0014DCF0(int,int);
  __declspec(align(16)) struct {int out[16],a[16],b[16];} L;
+ int i;
  memset(L.out,0,64);
  func_0012F250(L.a,&D_003326D0,&D_003323A0);
  func_0012F250(L.b,L.a,&D_003321C0);
@@ -163,16 +164,36 @@ L.out[14]=L.a[11];
 L.out[15]=L.a[15];
  func_0014CB90(0x64,L.out);
  func_00132FA0(&D_003326D0);
- int *data=p->f1c; func_00133150(data);
+ func_00133150(p->f1c);
  func_0014CB30(0x87,p->weights);
  L.out[0]=0x3f800000;L.out[1]=0x40000000;L.out[2]=0x47800000;L.out[3]=0;
  func_0014CB30(0x74,(float *)L.out);
  func_0014DCF0(3,0);
 }
 #pragma optimize("", on)
-int _func_00133430(void) { return 0; }
+float _func_00131210(int);
+int _func_00133430(int *arr, int a, int b)
+{
+    if (b != 0x41) {
+        float f = _func_00131210(arr[a]);
+        if (_func_00131210(arr[b]) < f) return 1;
+    }
+    {
+        float f = _func_00131210(arr[a]);
+        if (_func_00131210(arr[b]) > f) return -1;
+    }
+    return 0;
+}
 
-void _func_00133490(void *p) { extern unsigned int _D_001E82DC,_D_00331D68,_D_00331D6C,_D_00331D70; extern unsigned short _D_00331D74,_D_00331D78,_D_00331D7C,_D_00331D80; unsigned char*q=(unsigned char*)p; *(unsigned int*)(q+52)=_D_001E82DC; *(unsigned int*)(q+56)=_D_00331D68; *(unsigned int*)(q+60)=_D_00331D6C; *(unsigned int*)(q+64)=_D_00331D70; *(unsigned short*)(q+42)=_D_00331D74; *(unsigned short*)(q+44)=_D_00331D78; *(unsigned short*)(q+46)=_D_00331D7C; *(unsigned short*)(q+48)=_D_00331D80; }
+void _func_00133490(void *p) {
+ extern unsigned int _D_001E82DC, _D_00331D68, _D_00331D6C, _D_00331D70;
+ extern unsigned short _D_00331D74, _D_00331D78, _D_00331D7C, _D_00331D80;
+ unsigned char *q=(unsigned char*)p;
+ *(unsigned int*)(q+0x34)=_D_001E82DC; *(unsigned int*)(q+0x38)=_D_00331D68;
+ *(unsigned int*)(q+0x3c)=_D_00331D6C; *(unsigned int*)(q+0x40)=_D_00331D70;
+ *(unsigned short*)(q+0x2a)=_D_00331D74; *(unsigned short*)(q+0x2c)=_D_00331D78;
+ *(unsigned short*)(q+0x2e)=_D_00331D7C; *(unsigned short*)(q+0x30)=_D_00331D80;
+}
 
 void func_001334F0(S33860 *p) {
  extern float *D_00331C88; extern float D_001D27B8,D_001D27B0;
@@ -215,7 +236,7 @@ void __fastcall func_001336F0(int *s)
   unsigned int k;
   if (D_00331C84) {
     for (k = 0; k < (unsigned int)s[1]; k++) {
-      unsigned int idx = ((volatile unsigned char *)s)[k + 8];
+      unsigned int idx = ((volatile unsigned char *)s)[8 + k];
       if (D_00331C84) {
         idx *= 16;
         m[0] = D_00331C84[idx + 0]; m[1] = D_00331C84[idx + 4]; m[2] = D_00331C84[idx + 8]; m[3] = D_00331C84[idx + 12];
@@ -225,23 +246,14 @@ void __fastcall func_001336F0(int *s)
       func_0014CD20(D_001E82AC[(signed char)k] + 0x60, m, 12);
     }
   }
- else {
+  else {
     int identity[16];
     void func_0012F120(int *);
     func_0012F120(identity);
     int *dst = (int *)m;
-    dst[0] = identity[0];
-    dst[1] = identity[4];
-    dst[2] = identity[8];
-    dst[3] = identity[12];
-    dst[4] = identity[1];
-    dst[5] = identity[5];
-    dst[6] = identity[9];
-    dst[7] = identity[13];
-    dst[8] = identity[2];
-    dst[9] = identity[6];
-    dst[10] = identity[10];
-    dst[11] = identity[14];
+    dst[0] = identity[0]; dst[1] = identity[4]; dst[2] = identity[8]; dst[3] = identity[12];
+    dst[4] = identity[1]; dst[5] = identity[5]; dst[6] = identity[9]; dst[7] = identity[13];
+    dst[8] = identity[2]; dst[9] = identity[6]; dst[10] = identity[10]; dst[11] = identity[14];
     for (k = 0; k < (unsigned int)s[1]; k++)
       func_0014CD20(D_001E82AC[(signed char)k] + 0x60, m, 12);
   }
@@ -324,7 +336,7 @@ void _func_001339F0(int a, int b, int c) { if (a != b) (void)c; }
 
 void _func_00133AB0(unsigned char i) { extern int _D_00332380[]; extern void __stdcall _func_0014BB30(int,int); if (_D_00332380[i] != 0) { _func_0014BB30(i,0); _D_00332380[i]=0; } }
 
-void _func_00133BB0(void *p) { extern int _D_00331DB4; extern int _D_00332380,_D_00332384,_D_00332388,_D_0033238C; extern void *_D_003326AC; extern void __stdcall _func_0014BCE0(int,int); extern void __stdcall _func_0014BB30(int,int); extern void _func_0014E090(void*); extern void __stdcall _func_0014DF80(int); extern void _func_00116FB0(void*); int n=_D_00331DB4-1; _D_00331DB4=n; RtlEnterCriticalSection(&_D_003326AC); _D_00332380=0; _func_0014BCE0(0,0); _func_0014BB30(0,0); _D_00332384=0; _func_0014BCE0(1,0); _func_0014BB30(1,0); _D_00332388=0; _func_0014BCE0(2,0); _func_0014BB30(2,0); _D_0033238C=0; _func_0014BCE0(3,0); _func_0014BB30(3,0); _func_0014E090((char*)p+0x48); _func_0014E090((char*)p+0x20); if(*(int*)((char*)p+0x54))_func_0014DF80(*(int*)((char*)p+0x54)); RtlLeaveCriticalSection(&_D_003326AC); _func_00116FB0(p); }
+void _func_00133BB0(void *p) { extern int _D_00331DB4; extern int _D_00332380,_D_00332384,_D_00332388,_D_0033238C; extern void *_D_003326AC; extern void __stdcall _func_0014BCE0(int,int); extern void __stdcall _func_0014BB30(int,int); extern void __stdcall _func_0014E090(void*); extern void __stdcall _func_0014DF80(int); extern void _func_00116FB0(void*); _D_00331DB4--; RtlEnterCriticalSection(&_D_003326AC); _D_00332380=0; _func_0014BCE0(0,0); _func_0014BB30(0,0); _D_00332384=0; _func_0014BCE0(1,0); _func_0014BB30(1,0); _D_00332388=0; _func_0014BCE0(2,0); _func_0014BB30(2,0); _D_0033238C=0; _func_0014BCE0(3,0); _func_0014BB30(3,0); _func_0014E090((char*)p+0x48); _func_0014E090((char*)p+0x20); if(*(int*)((char*)p+0x54))_func_0014DF80(*(int*)((char*)p+0x54)); RtlLeaveCriticalSection(&_D_003326AC); _func_00116FB0(p); }
 
 unsigned char _func_00133C60(float *out,int i) {
  extern unsigned char _D_00331D84[],_D_00331D88[],_D_00331D8C[]; extern float _D_001D290C;
