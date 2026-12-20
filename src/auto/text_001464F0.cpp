@@ -183,8 +183,31 @@ undefined4 func_001467B0(uint param_1)
   return 0xffffffff;
 }
 
-void _func_001467F1(unsigned int n) { int f(...); int e; f(8); f(8); f(8); }
-
+extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void *);
+#pragma optimize("s", on)
+int _func_001467F1(int fh)
+{
+    int func_00143691(...);
+    int func_0014616E(...);
+    void func_00146888(void);
+    char *entry = (char *)_D_0037C300[fh >> 5] + (fh & 31) * 40;
+    if (*(int *)(entry + 8) == 0) {
+        func_00143691(10);
+        __try {
+            if (*(int *)(entry + 8) == 0) {
+                if (!func_0014616E(entry + 12, 4000))
+                    return 0;
+                (*(int *)(entry + 8))++;
+            }
+        }
+        __finally {
+            func_00146888();
+        }
+    }
+    RtlEnterCriticalSection((char *)_D_0037C300[fh >> 5] + (fh & 31) * 40 + 12);
+    return 1;
+}
+#pragma optimize("", on)
 void func_00146888(void) {
     int func_001435DF(...);
     func_001435DF(10);
@@ -241,43 +264,43 @@ int _func_00146980(unsigned int *stream)
 extern void __imp__RtlLeaveCriticalSection(void*);
 #pragma optimize("sy", on)
 void _func_001469C9(void) { func_001414C5(0); }
-#pragma optimize("", on)
-void _func_001469D1(unsigned int n) {
-    extern int _D_001E2720;
-    int func_0013EEE4(...), func_001467B0(...), func_0010BEA9(...), func_0010AA7B(...);
-    int func_001460D6(...), func_001460DF(...), func_00146A6F(...), func_00146A77(...), func_0013EF1F(...);
-    void func_001467F1(...);
-    int *entry;
-    int result;
-    func_0013EEE4(&_D_001E2720, 0xc);
-    if (n >= _D_0037C2E0) {
-        func_00146A77();
-        return;
-    }
-    entry = (int *)((char *)_D_0037C300[n >> 5] + (n & 31) * 40);
-    if ((((unsigned char *)entry)[4] & 1) == 0) {
-        *(int *)func_001460D6() = 9;
-        func_0013EF1F();
-        return;
-    }
-    func_001467F1(n);
-    if ((((unsigned char *)entry)[4] & 1) != 0) {
-        result = func_001467B0(n);
-        if (func_0010BEA9(result) == 0) result = func_0010AA7B();
-        else result = 0;
-        if (result != 0) {
-            *(int *)func_001460DF() = result;
-            *(int *)func_001460D6() = 9;
-            func_00146A6F();
-        }
-    }
-    func_0013EF1F();
-}
-
-void func_00146A6F(void)
+#pragma optimize("s", on)
+int _func_001469D1(int fh)
 {
-  int func_00146891(int);
-  func_00146891(0);
+    int func_001467F1(...), func_001467B0(...), func_0010AA7B(...);
+    int __stdcall _func_0010BEA9(int);
+    int func_001460D6(...), func_001460DF(...);
+    void func_00146891(int);
+    int retcode;
+    if ((unsigned int)fh < _D_0037C2E0 && (OSFILE_00146E4B(fh) & 1)) {
+        func_001467F1(fh);
+        __try {
+            if (OSFILE_00146E4B(fh) & 1) {
+                if (!_func_0010BEA9(func_001467B0(fh)))
+                    retcode = func_0010AA7B();
+                else
+                    retcode = 0;
+                if (retcode == 0)
+                    goto good;
+                *(int *)func_001460DF() = retcode;
+            }
+            *(int *)func_001460D6() = 9;
+            retcode = -1;
+good:       ;
+        }
+        __finally {
+            func_00146891(fh);
+        }
+        return retcode;
+    }
+    *(int *)func_001460D6() = 9;
+    return -1;
+}
+#pragma optimize("", on)
+void __fastcall func_00146A6F(int unused, int lock)
+{
+    void _func_00146891(int);
+    _func_00146891(lock);
 }
 
 #pragma optimize("sy", on)
@@ -437,7 +460,8 @@ void _func_00146CAD(unsigned short *out, int value, int mode) {
 }
 
 #pragma optimize("s", on)
-unsigned short _func_00146D23(int ch, int *str) {
+int _func_00146D23(int ch, int *str) {
+    extern int _D_0000FFFF;
     extern int _D_002E8C78;
     extern int _D_002E8C98;
     extern int _D_002E92A0;
@@ -449,6 +473,7 @@ unsigned short _func_00146D23(int ch, int *str) {
     int fh;
     int flag;
     int written;
+    int value;
     int charcount;
     char *base;
     char *p;
@@ -458,22 +483,23 @@ unsigned short _func_00146D23(int ch, int *str) {
     flag = stream[3];
     if (!(flag & 0x82) || (flag & 0x40)) {
         stream[3] = flag | 0x20;
-        return 0xFFFF;
+        return (int)&_D_0000FFFF;
     }
     if (flag & 1) {
         stream[1] = 0;
         if (!(flag & 0x10)) {
             stream[3] = flag | 0x20;
-            return 0xFFFF;
+            return (int)&_D_0000FFFF;
         }
         stream[0] = stream[2];
         stream[3] = flag & ~1;
     }
     flag = stream[3];
+    flag = (flag & ~0x10) | 2;
+    stream[3] = flag;
     stream[1] = 0;
     written = 0;
-    stream[3] = (flag & ~0x10) | 2;
-    if (!(*(unsigned short *)&stream[3] & 0x10c) && ((stream != (int *)&_D_002E8C78 && stream != (int *)&_D_002E8C98) || !_func_001454AF(fh)))
+    if (!(flag & 0x10c) && ((stream != (int *)&_D_002E8C78 && stream != (int *)&_D_002E8C98) || !_func_001454AF(fh)))
         _func_0014546B(stream);
     if (*(unsigned short *)&stream[3] & 0x108) {
         base = (char *)stream[2];
@@ -490,18 +516,21 @@ unsigned short _func_00146D23(int ch, int *str) {
             if (p[4] & 0x20)
                 _func_00145125(fh, 0, 2);
         }
-        *(unsigned short *)stream[2] = (unsigned short)ch;
+        value = ch;
+        *(unsigned short *)stream[2] = (unsigned short)value;
     } else {
+        value = ch;
         charcount = 2;
-        written = _func_001453C0(fh, &ch, charcount);
+        *(unsigned short *)&written = (unsigned short)value;
+        written = _func_001453C0(fh, &written, charcount);
     }
     if (written != charcount) {
         stream[3] |= 0x20;
-        return 0xFFFF;
+        return (int)&_D_0000FFFF;
     }
-    return ch & 0xffff;
+    return value & 0xffff;
 }
-
+#pragma optimize("", on)
 int _func_00146E4B(int fh, char *buf, unsigned int cnt)
 {
     int bytes_read = 0;
@@ -609,9 +638,8 @@ int _func_00147022(int fh, char *buf, unsigned int cnt)
 
 void func_001470A9(void)
 {
-  int func_00146891(...);
-  func_00146891();
-  return;
+    void _func_00146891(int);
+    _func_00146891(-1);
 }
 
 #pragma optimize("", on)
@@ -620,16 +648,17 @@ void func_001470A9(void)
 int _func_001460D6(...);
 int _func_001460DF(...);
 int _func_0013EF1F(...);
-int _func_001470B1(void) { *(int*)_func_001460D6()=9; *(int*)_func_001460DF() &= 0; int result=-1; _func_0013EF1F(); return result; }
-
+#pragma optimize("s", on)
+int _func_001470B1(void) { *(int*)_func_001460D6()=9; *(int*)_func_001460DF()=0; int result = -1; _func_0013EF1F(); return result; }
+#pragma optimize("", on)
 int func_001470CD(int fh){int _func_001467B0(...);int __stdcall _func_0010B7F8(int);int _func_0010AA7B(...);int _func_00146767(...);int _func_001460E8(...);int doserr;int a,b;if(_func_001467B0(fh)!=-1&&(fh==1||fh!=2||((a=_func_001467B0(1+1)),(b=_func_001467B0(1)),b!=a))){if(_func_0010B7F8(_func_001467B0(fh))==0)doserr=_func_0010AA7B();else doserr=0;}else doserr=0;_func_00146767(fh);OSFILE_00146E4B(fh)=0;if(doserr){_func_001460E8(doserr);return -1;}return 0;}
 
 int func_0014714E(int fh){int _func_001467F1(...);int _func_001470CD(...);int _func_001460D6(...);int _func_001471C5(...);int r;if((unsigned int)fh<_D_0037C2E0&&(OSFILE_00146E4B(fh)&1)){_func_001467F1(fh);__try{if(OSFILE_00146E4B(fh)&1){r=_func_001470CD(fh);}else{*(int*)_func_001460D6()=9;r=-1;}}__finally{_func_001471C5();}return r;}return 0;}
 
 void func_001471C5(void)
 {
-  int func_00146891(...);
-  func_00146891();
+    void _func_00146891(int);
+    _func_00146891(0);
 }
 
 #pragma optimize("s", on)
@@ -638,7 +667,8 @@ int func_001471CD()
     void func_0013EF1F();
     *(int *)func_001460D6() = 9;
     *(int *)func_001460DF() = 0;
-    return (func_0013EF1F(), -1);
+    int result = ((int (__fastcall *)(int))func_0013EF1F)(-1);
+    return result;
 }
 #pragma optimize("", on)
 
