@@ -199,19 +199,19 @@ void func_000CAFA0(int a, int b, int c)
   extern char D_001DAA10[];
   extern float D_0031A9FC, D_0031AA00, D_0031AC70, D_0031AC74;
   extern float D_001E4AC0[], D_001E4ADC[];
-  __declspec(align(16)) Mat64 m;
-  int nb = -b;
-  if (func_000CAD00(a, nb, 0, c, 1)) {
+  if (func_000CAD00(a, -b, 0, c, 1)) {
+    __declspec(align(16)) Mat64 m;
     D_0031A9FC = b * 6;
     D_0031AA00 = c * 6;
     D_0031A9F8 = 4;
     D_0031AA04 = a;
-    D_0031AC70 = -D_0031A9FC;
+    m.f[0] = D_0031A9FC;
+    D_0031AC70 = -m.f[0];
     D_0031AC74 = -D_0031AA00;
     func_00103990(func_001031C0(D_00318D14, D_001DAA10), 0);
     D_001E4AC0[a] += b;
     D_001E4ADC[a] += c;
-    func_000CAD00(a, nb, 0, c, 0);
+    func_000CAD00(a, -b, 0, c, 0);
   }
 }
 
