@@ -9,6 +9,7 @@ struct Obj_DB0D0 {
 };
 void func_0012E750(void*);
 void func_000D5170(int,void*);
+extern float D_001D7B70, D_001D27D4, D_001D27B0;
 extern int D_0031E514,D_0031E518,D_0031E51C,D_0031E520;
 void func_000DB0D0(void* p){volatile char frame[0xa64];char*s=(char*)p;int state=*(int*)(s+0xb0);if(state==0){func_0012E750(s+0x9c);*(int*)(s+0xa8)=0;*(int*)(s+0x40)=D_0031E518;*(int*)(s+0x44)=D_0031E51C;*(int*)(s+0x48)=D_0031E520;func_000D5170(*(int*)(s+4),s+0x10);s[0xc0]=1;*(int*)(s+0xb0)=2;}frame[0]=1;}
 
