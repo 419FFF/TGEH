@@ -292,9 +292,6 @@
   "src/auto/text_000E7E40.cpp": [
     "-/arch:SSE"
   ],
-  "src/auto/text_000E8AB0.cpp": [
-    "/Oy-"
-  ],
   "src/auto/text_000E9970.cpp": [
     "/Oy-"
   ],
