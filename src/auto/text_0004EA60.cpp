@@ -390,5 +390,15 @@ unsigned char func_0004F7D0(int a, int b, int *c) {
 }
 #pragma optimize("", on)
 int _func_000492F0(...);
-int _func_0004F910(int a,int p,int c){int *r=*(int**)(p+0x58);if(r){longdouble x=(longdouble)_func_000A2310(a+100),y=(longdouble)r[0];if(r[0]<0)y+=(longdouble)_D_001D290C;if(x>y){y=(longdouble)r[1];if(r[1]<0)y+=(longdouble)_D_001D290C;if(x<y)return _func_000492F0(c,p+0x138,p+0x158);}return 0;}return _func_000492F0(c,p+0x138,p+0x158);}
+int func_0004F910(int a,int b,int c) {
+ float _func_000A2310(int);
+ int _func_000492F0(int,int,int);
+ unsigned int *r; float x; int ret=0;
+ if(*(int *)(b+0x58)!=0) {
+  x=_func_000A2310(a+100); r=*(unsigned int **)(b+0x58);
+  if(x>(float)r[0] && x<(float)r[1]) ret=_func_000492F0(c,b+0x138,b+0x158);
+ }
+ else ret=_func_000492F0(c,b+0x138,b+0x158);
+ return ret;
+}
 
