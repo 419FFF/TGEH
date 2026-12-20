@@ -68,12 +68,13 @@ undefined4 func_00046300(char *param_1, undefined4 *param_2)
   if (pos[0] >= 0) {
     iVar1 = *(int *)(param_1 + 0xc) - 1;
     if (pos[0] <= iVar1 && pos[1] >= 0 && pos[1] <= iVar1) {
-      iVar1 = func_00026F50(*(undefined4 *)(param_1 + 0x28),
-                             pos[0] + *(int *)(param_1 + 0xc) * pos[1],param_1 + 0x118,300);
+      char *buf = param_1 + 0x118;
+      int idx = *(int *)(param_1 + 0xc) * pos[1] + pos[0];
+      iVar1 = func_00026F50(*(undefined4 *)(param_1 + 0x28),idx,buf,300);
       if (iVar1 == 0) {
         return 2;
       }
-      *(int *)(param_1 + 0x5c8) = func_00026EA0(*(undefined4 *)(param_1 + 0x28),param_1 + 0x118,iVar1);
+      *(int *)(param_1 + 0x5c8) = func_00026EA0(*(undefined4 *)(param_1 + 0x28),buf,iVar1);
       *(undefined4 *)(param_1 + 0x5d4) = *param_2;
       *(undefined4 *)(param_1 + 0x5d8) = param_2[1];
       *(undefined4 *)(param_1 + 0x5dc) = param_2[2];
