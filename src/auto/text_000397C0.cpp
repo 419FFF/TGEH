@@ -99,6 +99,29 @@ extern "C" void func_00039960(int param_1, int *param_2)
   func_00039140(param_1, param_2);
 }
 
+extern "C" void func_000A22B0(int, int, int, int, int, int);
+extern "C" int func_00103210(void *);
+extern int D_00307CFC;
+extern char D_001D44E0;
+extern char D_001D44D4;
+extern float D_00307DB4;
+extern float D_001D31C8;
+void func_000399F0(int param_1, int param_2)
+{
+  if (D_00307DF8 == D_00307CFC) {
+    if (func_000A21A0(*(int *)(param_2 + 0x29c))) {
+      func_000A1D10(*(int *)(param_2 + 0x29c), 1, 0, (int)&D_0000FFFF, 0x41c00000, 0);
+    }
+  }
+  else {
+    int *p = (int *)func_0009C7A0(param_1, &D_001D44E0, 0);
+    func_000A22B0(param_1 + 100, 2, p[0], p[1], p[2], 0x3e4ccccd);
+  }
+  *(int *)(param_2 + 0x310) = 0;
+  *(float *)(param_2 + 0x31c) = D_00307DB4 + D_001D31C8;
+  func_00103990(func_00103210(&D_001D44D4), 0);
+}
+
 void _func_00039AA0(int a, int *p)
 {
     extern int *D_00307D08;
