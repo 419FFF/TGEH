@@ -72,7 +72,7 @@ extern void (*D_002EAF80)(void *);
 extern unsigned int D_001E4618;
 extern int D_002EDCB0, D_002EDCB4, D_002EDCB8;
 extern float D_002EDCA0, D_002EDCA4, D_002EDCA8;
-#pragma optimize("gpty", on)
+#pragma optimize("gty", on)
 #pragma intrinsic(memset)
 
 void _func_00042590(int a)
