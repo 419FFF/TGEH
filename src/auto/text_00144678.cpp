@@ -20,10 +20,10 @@ void _func_00144678(void)
 int _func_0014486F(double x) {
  if (!(_func_0013FA80(x) & 0x90)) {
   long double f = _func_00146337(x);
-  if (f == x) {
+  if (x == f) {
    double h = x * 0.5;
    long double g = _func_00146337(h);
-   if (g == h) return 2;
+   if (h == g) return 2;
    return 1;
   }
  }
@@ -100,19 +100,29 @@ int _func_00144A58(unsigned int *bits, int index) {
 }
 
 extern double _D_001DF0B0;
-int _func_00144AA5(unsigned int *bits, int index) {
+int _func_00144AA5(unsigned int *bits, int index)
+{
   int result = 0;
-  int word, shift;
   int i = index - 1;
-  word = (i + 1) / 32;
-  shift = 31 - (i + 1) % 32;
-  if (bits[word] & (1u << shift)) {
-    if (_func_00144A26(bits, i + 1) == 0)
+  int n = i + 1;
+  int word = n / 32;
+  int shift = 31 - (n % 32);
+  unsigned int mask = 1u << shift;
+  if (bits[word] & mask)
+  {
+    result = 0;
+    if (_func_00144A26(bits, n) == result)
+    {
       result = _func_00144A58(bits, i);
+    }
   }
-  bits[word] &= ~0u << shift;
+  bits[word] &= (~0u) << shift;
   word++;
-  while (word < 3) bits[word++] = 0;
+  while (word < 3)
+  {
+    bits[word++] = 0;
+  }
+
   return result;
 }
 
@@ -258,27 +268,31 @@ void func_00144D77(int destination, int source)
 }
 #pragma optimize("", on)
 int _func_0013EB10(...);
-#pragma optimize("", on)
-#pragma optimize("s", on)
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(strlen)
 void _func_00144DA4(char *buf, int digits, _STRFLT_ *pflt)
 {
     char *mant = pflt->mantissa;
-    char *p = buf + 1;
     char *start = buf + 1;
+    char *p;
     *buf = '0';
+    p = start;
     if (digits > 0) {
         int n = digits;
         digits = 0;
         do {
             char c = *mant;
-            if (c == '\0')
-                c = '0';
-            else
+            int v;
+            if (c != '\0') {
+                v = c;
                 mant++;
-            *p++ = c;
+            } else {
+                v = '0';
+            }
+            *p++ = (char)v;
         } while (--n != 0);
     }
-    *p = '\0';
+    *(volatile char *)p = '\0';
     if (digits >= 0 && *mant >= '5') {
         while (*--p == '9')
             *p = '0';
@@ -287,15 +301,9 @@ void _func_00144DA4(char *buf, int digits, _STRFLT_ *pflt)
     if (*buf == '1') {
         pflt->decpt++;
     } else {
-        char *q = start;
-        char c;
-        do {
-            c = *q++;
-        } while (c != '\0');
-        _func_0013EB10(buf, start, q - (buf + 2) + 1);
+        _func_0013EB10(buf, start, strlen(start) + 1);
     }
 }
-
 void func_00144E23(unsigned int *pld, unsigned int *px)
 {
     unsigned short exp;
