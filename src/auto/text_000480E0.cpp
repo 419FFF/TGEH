@@ -210,14 +210,16 @@ void func_00048820(int param_1, float *param_2)
     int a[2];
     int total, best, y, x, i;
     float bestd;
-    int w = *(int *)(param_1 + 0x68);
     func_00106410(param_1, param_2, a);
+    int w = *(int *)(param_1 + 0x68);
     total = w * a[1] + a[0];
     i = 0;
     bestd = 3.4028235e+38f;
     best = -1;
-    for (y = 0; y != *(int *)(param_1 + 0x6c); y++) {
-        for (x = 0; x != *(int *)(param_1 + 0x68); x++, i++) {
+    y = 0;
+    if (*(int *)(param_1 + 0x6c) != 0) do {
+        x = 0;
+        if (*(int *)(param_1 + 0x68) != 0) do {
             if ((*(unsigned char *)(i + *(int *)(param_1 + 0xc4)) & 3) == 3) {
                 int in[2];
                 float out[2];
@@ -233,8 +235,12 @@ void func_00048820(int param_1, float *param_2)
                     best = i;
                 }
             }
-        }
-    }
+            i++;
+            x++;
+            w = *(int *)(param_1 + 0x68);
+        } while (x != w);
+        y++;
+    } while (y != *(int *)(param_1 + 0x6c));
     if (best != total) {
         int in2[2];
         float out2[2];
