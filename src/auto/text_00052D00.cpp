@@ -4,10 +4,12 @@
 
 struct C_00053350 { void func_00053350(int, float); };
 
+#pragma optimize("y", on)
+#pragma optimize("p", off)
 void func_00052D00(int param_1, int param_2)
 {
   int func_00047960(...);
-  int func_00131760(...);
+  float func_00131760(...);
   int func_000A22B0(...);
   int func_00110060(...);
   extern undefined4 D_00307DF8;
@@ -16,7 +18,7 @@ void func_00052D00(int param_1, int param_2)
   int func_0004F660(...);
   int func_00046F90(...);
   extern undefined4 D_001E461C;
-  int func_0004F9B0(...);
+  char func_0004F9B0(...);
   int func_000A2370(...);
   int func_0004F910(...);
   int func_00046300(...);
@@ -32,10 +34,8 @@ void func_00052D00(int param_1, int param_2)
   int func_0004F310(...);
   undefined4 *puVar1;
   float fVar2;
-  char cVar3;
   uint uVar4;
   int iVar5;
-  longdouble lVar6;
   undefined4 uVar7;
   undefined4 uVar8;
   undefined4 uVar9;
@@ -44,19 +44,16 @@ void func_00052D00(int param_1, int param_2)
   undefined4 local_94;
   undefined1 local_90 [48];
   undefined1 local_60 [16];
-  undefined1 local_50 [85];
+  __declspec(align(16)) undefined1 local_50 [64];
   
   uVar4 = func_00047960(param_1,param_2 + 0x6c,*(undefined4 *)(param_2 + 0x90),
                          *(undefined4 *)(param_2 + 0x84),0,0);
   switch(*(undefined4 *)(param_2 + 0x98)) {
   case 0x23:
     *(undefined4 *)(param_2 + 0x150) = 0;
-    lVar6 = (longdouble)func_00131760();
-    puVar1 = *(undefined4 **)(param_2 + 4);
+    *(float *)(param_2 + 0x154) = func_00131760() * *(float *)(param_2 + 0x78) + *(float *)(param_2 + 0x7c);
     *(undefined4 *)(param_2 + 0x98) = 0x24;
-    *(float *)(param_2 + 0x154) =
-         (float)(lVar6 * (longdouble)*(float *)(param_2 + 0x78) +
-                (longdouble)*(float *)(param_2 + 0x7c));
+    puVar1 = *(undefined4 **)(param_2 + 4);
     func_000A22B0(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
     *(undefined4 *)(*(int *)(param_2 + 0x68) + 0x600) = 0;
     break;
@@ -74,10 +71,8 @@ void func_00052D00(int param_1, int param_2)
         *(undefined4 *)(param_2 + 0x98) = 0x27;
       }
     }
-    fVar2 = D_001E461C + *(float *)(param_2 + 0x150);
-    *(float *)(param_2 + 0x150) = fVar2;
-    if ((*(float *)(param_2 + 0x154) < fVar2) &&
-       (cVar3 = func_0004F9B0(param_1,param_2,uVar4), cVar3 != '\0')) {
+    if (((*(float *)(param_2 + 0x150) = *(float *)&D_001E461C + *(float *)(param_2 + 0x150)) > *(float *)(param_2 + 0x154)) &&
+       (func_0004F9B0(param_1,param_2,uVar4) != '\0')) {
       *(undefined4 *)(param_2 + 0x98) = 0x25;
     }
     break;
@@ -125,7 +120,7 @@ LAB_000022b4:
     iVar5 = func_0004F660(param_1,param_2,param_2 + 0x138,local_60);
     if (iVar5 == 0) {
       func_00046F90(*(undefined4 *)(param_2 + 0x68),**(undefined4 **)(param_2 + 0x54),D_001E461C,
-                     *(undefined4 *)(param_2 + 0x88),0,0);
+                     *(undefined4 *)(param_2 + 0x88),iVar5,iVar5);
       break;
     }
     goto LAB_000024bd;
@@ -203,14 +198,38 @@ _L000531C9:
   }
   return;
 }
-
-void C_00053350::func_00053350(int param_1, float param_2)
+#pragma optimize("", on)
+void func_00053350(int a, int s)
 {
-  int func_001100A0(...); int func_0012E870(...); extern float D_001D290C;
-  int self=(int)param_2, local_4=(int)this, best=-1, i=0; float f=3.4028235e+38F;
-  *(int *)(self+0x98)=0x2c; func_001100A0(*(int *)(param_1+0x2c),&local_4);
-  for(i=0;i<**(int **)(self+0x60);i++){float d=func_0012E870(*(int *)(*(int *)(self+0x60)+4)+i*0x10,local_4+0x30);if(d<f){f=d;best=i;}}
-  *(float *)(self+0x184)=(float)best+(best<0?D_001D290C:0.0f); *(unsigned char *)(self+0x12c)=0xff;
-  {int *obj=(int *)*(int *)(*(int *)(self+0x68)+8);int n=0;while(n<obj[0xd4/4]){if(param_1==((int *)obj[0xd8/4])[n*2]){*(unsigned char *)(self+0x12c)=(unsigned char)n;break;}n++;}}
+  int func_001100A0(...); float func_0012E870(...);
+  int local;
+  unsigned int best = a;
+  unsigned int i;
+  unsigned int n;
+  float f;
+  int *obj;
+  *(int *)(s+0x98)=0x2c;
+  func_001100A0(*(int *)(a+0x2c),&local);
+  i = 0;
+  f = 3.4028235e+38F;
+  if (**(unsigned int **)(s+0x60) != 0) {
+    int off = 0;
+    do {
+      float d=func_0012E870(*(int *)(*(int *)(s+0x60)+4)+off,local+0x30);
+      if(f>d){f=d;best=i;}
+      i++; off += 0x10;
+    } while (i != **(unsigned int **)(s+0x60));
+  }
+  *(float *)(s+0x184)=(float)best;
+  *(unsigned char *)(s+0x12c)=0xff;
+  obj=(int *)*(int *)(*(int *)(s+0x68)+8);
+  n=0;
+  if (obj[0xd4/4] != 0) {
+    int *e = (int *)obj[0xd8/4];
+    do {
+      if(*(volatile int *)&a==*e){*(unsigned char *)(s+0x12c)=(unsigned char)n;return;}
+      n++; e+=2;
+    } while (n != *(unsigned int *)(*(int *)(*(int *)(s+0x68)+8)+0xd4));
+  }
 }
-
+#pragma optimize("", on)
