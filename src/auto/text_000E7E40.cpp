@@ -28,9 +28,10 @@ void func_000E7E40(Obj_E7E40 *o)
   extern char D_001DC518, D_001DC50C, D_001D7074, D_001DC4F4, D_001D5010, D_001DC4D8;
   extern float D_001D27B0, D_001D2A18, D_001E461C, D_001D27F8, D_001D27FC, D_001D504C;
   extern float D_001D2B64, D_001D27B8, D_001D9B6C, D_001D27EC, D_00323E44, D_001D31C8;
-  extern int D_003234E4, D_003234E0, D_003234E8;
+  extern int D_003234E4, D_003234E0;
+  extern float D_003234E8;
   int func_001031C0(...);
-  int func_00103160(...);
+  int func_00103160(int, float);
   void func_00110060(int, void *);
   int func_0012F730(...);
   int func_00102E80(...);
@@ -43,15 +44,15 @@ void func_000E7E40(Obj_E7E40 *o)
   int func_0001B520(...);
   float func_00131760(void);
   int func_001105E0(...);
-  Mat16f m;
-  float pos[3];
+  __declspec(align(16)) Mat16f m;
+  float pos[4];
   float cam[16];
   float tgt[16];
   float h;
 
   switch (o->state) {
   case 2:
-    func_00103160(func_001031C0(o->ent, &D_001DC518), D_001D27B0 / (o->height * D_001D2A18 + D_001D27B0));
+    func_00103160(func_001031C0(o->ent, &D_001DC518), D_001D27B0 / (o->height * 0.0005f + D_001D27B0));
     o->height = D_001E461C * o->vel + o->height;
     o->vel = D_001E461C * D_001D27F8 + o->vel;
     if (o->maxHeight - D_001D27FC < o->height) {
@@ -62,7 +63,7 @@ void func_000E7E40(Obj_E7E40 *o)
         memset((void *)(D_00307DF8 + 0x150), 0, 0xb * 4);
         *(char *)(D_00307DF8 + 0x174) = 1;
         *(int *)(D_00307DF8 + 0x160) = o->ent;
-        *(int *)(D_00307DF8 + 0x178) = 0;
+        *(float *)(D_00307DF8 + 0x178) = 0.0f;
         pos[0] = *(float *)(D_00307DF8 + 0xe8);
         pos[1] = *(float *)(D_00307DF8 + 0xec);
         pos[2] = *(float *)(D_00307DF8 + 0xf0);
@@ -77,7 +78,8 @@ void func_000E7E40(Obj_E7E40 *o)
       func_00102E80(func_001031C0(o->ent, &D_001DC518));
       func_00103990(func_001031C0(o->ent, &D_001DC50C), 0);
       m = o->mat;
-      m.m[13] = m.m[13] - o->height - D_001D504C;
+      m.m[13] = m.m[13] - o->height;
+      m.m[13] = m.m[13] - D_001D504C;
       func_00091F00(&m);
       func_00091510(&D_001D7074, D_003234E4, &m, 0, 0);
     }
@@ -87,15 +89,15 @@ void func_000E7E40(Obj_E7E40 *o)
       o->height = 0.0f;
     break;
   case 6:
-    func_00103160(func_001031C0(o->ent, &D_001DC518), D_001D27B0 / (o->height * D_001D2A18 + D_001D27B0));
+    func_00103160(func_001031C0(o->ent, &D_001DC518), D_001D27B0 / (o->height * 0.0005f + D_001D27B0));
     o->height = D_001E461C * o->vel + o->height;
     o->vel = D_001E461C * D_001D27F8 + o->vel;
     if (o->height > D_001D9B6C && D_003234E0 == 8) {
       func_00103990(func_00103210(&D_001DC4F4), 0);
       D_003234E0 = 9;
       int *p = func_0009C7A0(D_003234E4, &D_001D5010, 0);
-      func_000A22B0(D_003234E4 + 100, 1, p[0], p[1], p[2], 0.2f);
-      D_003234E8 = 0;
+      func_000A22B0(D_003234E4 + 100, 1, p[0], p[1], p[2], 0x3e4ccccd);
+      D_003234E8 = 0.0f;
       func_00103990(func_00103210(&D_001DC4D8), 1);
       func_00102E80(func_001031C0(o->ent, &D_001DC518));
       func_00103990(func_001031C0(o->ent, &D_001DC50C), 0);
