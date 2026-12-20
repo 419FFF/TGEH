@@ -157,7 +157,44 @@ done:
   func_0012EAE0(self + 5);
 }
 
-float _func_00063490(void *self, void *a, void *b) { return 0.0f; }
+void __fastcall _func_00063490(float *self, float *a)
+{
+  extern unsigned int D_001E4618;
+  extern float D_001D27B0;
+  extern void _func_0012E6D0(float *, float *, float *);
+  extern float _func_0012E940(float *);
+  extern float _func_0012EB70(float *, float *);
+  extern float _func_0012E8C0(float *, float *);
+  extern void _func_000633C0(float);
+  float t;
+  int v[4];
+  float d[4];
+  float w[4];
+  float r;
+  _func_0012E6D0(d, a, self + 1);
+  v[0] = ((int *)self)[5];
+  v[1] = ((int *)self)[6];
+  v[2] = ((int *)self)[7];
+  t = (_func_0012E940(d) - self[0xb]) * self[0xc];
+  _func_0012EB70(w, d);
+  r = _func_0012E8C0(w, (float *)v) * t;
+  _func_000633C0(D_001D27B0 / (float)D_001E4618 * r);
+}
+
+void _func_00063530(int *obj, float value) {
+ extern float D_001D27B8;
+ int func_00135270(int);
+ float func_00068BA0(int, float);
+ void func_00068AC0(int, float, int *, int *);
+ float func_0012EA60(int *);
+ int n = func_00135270(obj[0]);
+ if (value < D_001D27B8) value = 0;
+ else if (value > (float)(n - 1)) value = (float)(n - 1);
+ *(float *)&obj[9] = value;
+ *(float *)&obj[10] = func_00068BA0(obj[0], value);
+ func_00068AC0(obj[0], *(float *)&obj[9], obj + 1, obj + 5);
+ func_0012EA60(obj + 5);
+}
 
 void _func_00063530(float value);
 
@@ -467,31 +504,9 @@ void func_00063F40(void) {
     D_002F7328 = 0;
 }
 
-void _func_00063F60(int *p,int a,int b){extern volatile int _D_002F732C,_D_002F7330,_D_002F7334,_D_002F7338,_D_002F733C,_D_002F7340,_D_002F7344;if(p){_D_002F732C=p[0];_D_002F7330=p[1];_D_002F7334=p[2];}else{_D_002F732C=0;_D_002F7330=0;_D_002F7334=0;}_D_002F7338=a;_D_002F733C=b;_D_002F7340=0;_D_002F7344=0x3f800000;}
+void _func_00063F60(int *p,int a,int b){extern int _D_002F732C,_D_002F7330,_D_002F7334,_D_002F7338,_D_002F733C,_D_002F7340,_D_002F7344;if(p){_D_002F732C=p[0];_D_002F7330=p[1];_D_002F7334=p[2];}else{_D_002F732C=0;_D_002F7330=0;_D_002F7334=0;}_D_002F7338=a;_D_002F733C=b;_D_002F7340=0;_D_002F7344=0x3f800000;}
 
 extern float D_002F7324, D_001D27B8, D_001E461C, D_002EECA4, D_002EECAC, D_001D54E4, D_002F7328, D_001D54E0, D_001D27B0, D_001D54DC;
 float func_00131250(float);
 float func_00131230(float);
 void func_000885F0(void);
-void func_00063FD0(void)
-{
-  if (D_002F7324 <= D_001D27B8) {
-    func_000885F0();
-    return;
-  }
-  D_002F7324 = D_002F7324 - D_001E461C;
-  if (D_002F7324 <= D_001D27B8) {
-    D_002EECA4 = 1.0f;
-    D_002EECAC = 1.0f;
-    return;
-  }
-  D_002F7328 = D_001E461C * D_001D54E4 + D_002F7328;
-  D_002EECA4 = func_00131250(D_002F7328) * D_002F7324 * D_001D54E0 + D_001D27B0;
-  D_002EECAC = func_00131230(D_002F7328) * D_002F7324 * D_001D54DC + D_001D27B0;
-}
-extern int D_00307DF8;
-extern float D_002EF4E0;
-extern float D_001D41D4;
-extern float D_001E3B34;
-extern float D_001D3D68;
-extern float D_001D290C;
