@@ -8,20 +8,24 @@ extern Mat64 D_0031AA80[];
 void func_000CAA90(float *param_1)
 {
  int func_00110300(...),func_00110060(...),func_0012F890(...);
- extern int D_00318D10,D_00313B60;
+ extern int D_00318D10,D_00313B60,D_001DA9F0;
  extern float D_001D27B0,D_001DA9EC,D_001D2800,D_0031AA10,D_0031AA0C;
- float fVar1,fVar2,local_60,local_5c,local_58;
- char local_50[76];
- func_00110300(*(int *)(D_00318D10+0x2c),0x1da9f0,0x18);
+ float v[4];
+ float fVar1,fVar2;
+ __declspec(align(16)) float local_50[16];
+ func_00110300(*(int *)(D_00318D10+0x2c),&D_001DA9F0,0x18);
  {
   int p=D_00313B60;
   func_00110060(p,local_50);
   fVar1=*(float *)(p+0xe4); fVar2=*(float *)(p+0xe8);
  }
- local_60=param_1[0]; local_5c=param_1[1]; local_58=param_1[2];
- func_0012F890(&local_60,local_50);
- D_0031AA10=(float)(((double)local_5c*((double)D_001D27B0/local_58)*fVar2)-D_001D27B0)*D_001DA9EC;
- D_0031AA0C=(float)((((double)D_001D27B0/local_58)*local_60*fVar1)+D_001D27B0)*D_001D2800;
+ v[0]=param_1[0]; v[1]=param_1[1]; v[2]=param_1[2];
+ func_0012F890(v,local_50);
+ {
+ float inv=D_001D27B0/v[2];
+ D_0031AA10=(v[1]*inv*fVar2-D_001D27B0)*D_001DA9EC;
+ D_0031AA0C=(v[0]*inv*fVar1+D_001D27B0)*D_001D2800;
+ }
 }
 
 void func_000CAB50(void)
@@ -50,6 +54,41 @@ void func_000CABE0(void)
  if(value<D_001D27B8) value=D_001D27B8;
  else if(value>D_001D27B0) value=D_001D27B0;
  func_00116130(D_0031A9EC,value*100.0f);
+}
+
+void func_000CAC40(void)
+{
+  int func_0013E469(...), func_00110300(...), func_00110330(...), func_00110060(...);
+  extern char D_001DAA04;
+  extern int D_00318D10;
+  extern int D_0031A96C[7];
+  extern volatile char D_0031A9A4[7];
+  extern int D_0031A9B0, D_0031A9C4, D_0031A9AC;
+  extern char D_0031A9B4, D_0031AC49, D_0031AC40;
+  char name[64];
+  int i, n;
+  int *o;
+  int m;
+  i = 0;
+  do {
+    n = i + 1;
+    func_0013E469(name, &D_001DAA04, n);
+    D_0031A96C[i] = func_00110300(*(int *)(D_00318D10 + 0x2c), name, 0);
+    func_00110330(D_0031A96C[i], 1);
+    D_0031A9A4[i] = 1;
+    i = n;
+  } while (i < 7);
+  o = D_0031A96C;
+  m = (int)D_0031AA80;
+  do {
+    func_00110060(*o, m);
+    m += 0x40;
+    o++;
+  } while (m < (int)&D_0031AC40);
+  D_0031A9B0 = 0;
+  D_0031A9B4 = 0;
+  D_0031A9C4 = 0;
+  D_0031A9AC = D_0031AC49 ? 0 : 2;
 }
 
 #pragma optimize("y", on)
