@@ -94,10 +94,10 @@ void func_0004EA60(void)
   }
 }
 
-void _func_0004EBF0(int p){ int *o=(int*)_func_00116A90(0x254,1,1); *(int**)(p+0x110)=o; o[0x18]=*(int*)(p+0x134); _func_0004FA80(p,o); int n=__ftol2((int)(*(float*)(p+0x138)/(*(float*)(*(int*)(p+0x130)+0x74))),p); o[0x1a]=_func_00048720(_D_00307D10,n*2); *o=5; _func_00056D50(p,o); *(int*)(p+0x17c)=0; *(int*)(p+0x180)=0x3f800000; *(int*)(p+0x184)=0;*(int*)(p+0x188)=0;*(int*)(p+0x18c)=0;*(int*)(p+0x190)=0;*(int*)(p+0x194)=0;*(int*)(p+0x198)=0;*(int*)(p+0x19c)=0x3f800000;*(int*)(p+0x1a0)=0;*(unsigned char*)(p+0x10)|=0x80;}
-
-#pragma optimize("s", off)
+#pragma optimize("t", off)
 #pragma optimize("y", on)
+void func_0004EBF0(int p){ int *s=(int*)(p+0x110); int *o=(int*)_func_00116A90(0x254,1,1); *s=(int)o; p=(int)(s-0x44); o[0x18]=*(int*)(p+0x134); _func_0004FA80(p,o); float d=*(float*)(p+0x138); int b=*(int*)(p+0x130); d/=*(float*)(b+0x74); o[0x1a]=_func_00048720(*(volatile int*)&_D_00307D10,(int)d<<1,b,p); *o=5; _func_00056D50(p,o); int *f=(int*)(p+0x17c); f[0]=0; f[1]=0x3f800000; f[2]=0;f[3]=0;f[4]=0;f[5]=0;f[6]=0;f[7]=0;f[8]=0x3f800000;f[9]=0;*(unsigned char*)(p+0x10)|=0x80;}
+#pragma optimize("", on)
 void _func_0004ECA0(int a, int b)
 {
     if (*(int *)(b + 0x58))
@@ -328,22 +328,19 @@ void func_0004F660(undefined4 param_1, int param_2, undefined4 param_3, undefine
 }
 
 void func_0004F6A0(int a,int b,int c) {
- int _func_000A2310(...),_func_00048430(...),_func_0012EA60(...),_func_00047510(...);
- extern float D_001D290C;
- int *r; longdouble x,y; int out[3];
- if(*(int *)(b+0x58)==0) goto work;
- x=(longdouble)_func_000A2310(a+100);
- r=*(int **)(b+0x58);
- y=(longdouble)r[0]; if(r[0]<0)y+=(longdouble)D_001D290C;
- if(x<y)return;
- y=(longdouble)r[1]; if(r[1]<0)y+=(longdouble)D_001D290C;
- if(y<x)return;
- work:
+ float _func_000A2310(int);
+ int _func_00048430(...);
+ float _func_0012EA60(int *);
+ float _func_00047510(int, int);
+ unsigned int *r; float x; int out[3];
+ if(*(int *)(b+0x58)!=0) {
+  x=_func_000A2310(a+100); r=*(unsigned int **)(b+0x58);
+  if(!(x>(float)r[0] && x<(float)r[1]))return;
+ }
  _func_00048430(*(int *)(b+0x60),c,b+0x138,out,**(int **)(b+0x4c),3);
  out[1]=0;
  _func_0012EA60(out);
- out[2]=0;
- *(float *)(b+0x158)=(float)_func_00047510(out[0],out[2]);
+ *(float *)(b+0x158)=_func_00047510(out[0],out[2]);
 }
 
 bool func_0004F750(int a,int b) {
