@@ -217,7 +217,7 @@ int __stdcall func_0010A9D1(const char *a, const char *b)
   return r - 2;
 }
 
-unsigned char __stdcall func_0010AA16(char *dst,char *src,int n){extern int D_001DED88;int _func_0013EEE4(...);int _func_0013EF1F(...);_func_0013EEE4(&D_001DED88,0x10);char *out=dst;char *in=src;while(n){if(*in==0)break;*out=*in;out++;in++;n--;}if(n==0){out--;*out=0;_func_0013EF1F();return 1;}*out=0;_func_0013EF1F();return 0;}
+int __stdcall func_0010AA16(char *dst,char *src,unsigned int n){char *s;char *d;__try{s=src;d=dst;if(n!=0){while(n!=0&&*s!=0){*d=*s;d++;s++;n--;}if(n==0){d--;}*d=0;}}__except(1){return 0;}return (int)dst;}
 
 int _func_0010AA7B(void){extern int D_003252D4;int fs;int *tls=*(int**)((char*)&fs+4);return *(int*)(tls[D_003252D4]+8);}
 
@@ -255,9 +255,11 @@ void __stdcall func_0010AB4D(void *a0, void *a1, const char *a2)
 
 long long * __stdcall func_0010AB75(long long *out, unsigned int n) { if(n==0xffffffff) return 0; *out=(unsigned long long)n*10000u; *out=-*out; return out; }
 
-void *__stdcall func_0010ABA3(unsigned int size,int flags){extern unsigned int D_001E62B8[4];void *__stdcall func_0010C4DD(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int);void *__stdcall func_0010C49A(unsigned int,unsigned int,unsigned int,unsigned int);void *__stdcall func_0010C45F(unsigned int,unsigned int);unsigned int t,prot;void*r;if(flags<0){if(!(flags&0xf000000))flags=(flags&0xfcffffff)|0xc000000;t=((unsigned int)flags>>24)&15;prot=D_001E62B8[((unsigned int)flags>>28)&3];if(t==1)r=func_0010C4DD(size,0,0xffffff,0x1000,prot);else r=func_0010C49A(size,0xffffffff,1<<t,prot);if(r&&(flags&0x40000000)){unsigned int i;for(i=0;i<size;i++)((unsigned char*)r)[i]=0;}}else r=func_0010C45F(size,((unsigned int)flags>>24)&0x40);return r;}
-
-#pragma optimize("y", on)
+extern "C" void *__cdecl memset(void *,int,unsigned int);
+#pragma intrinsic(memset)
+#pragma optimize("s", on)
+void *__stdcall func_0010ABA3(unsigned int size,unsigned int flags){extern unsigned int D_001E62B8[4];void *__stdcall func_0010C4DD(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int);void *__stdcall func_0010C49A(unsigned int,unsigned int,unsigned int,unsigned int);void *__stdcall func_0010C45F(unsigned int,unsigned int);void*r;if(flags&0x80000000){if(!(flags&0xf000000))flags=(flags&0xfcffffff)|0xc000000;if(((flags>>24)&15)==1)r=func_0010C4DD(size,0,0xffffff,0x1000,D_001E62B8[(flags>>28)&3]);else r=func_0010C49A(size,0xffffffff,1<<((flags>>24)&15),D_001E62B8[(flags>>28)&3]);if(r&&(flags&0x40000000))memset(r,0,size);}else r=func_0010C45F((flags>>24)&0x40,size);return r;}
+#pragma optimize("", on)
 void __stdcall func_0010AC43(void *p, unsigned int flags) {
  extern void __stdcall MmFreeContiguousMemory(void *);
  void __stdcall func_0010C47C(void *);
