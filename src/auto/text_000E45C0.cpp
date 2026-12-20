@@ -2,6 +2,7 @@
 #include "common.h"
 struct Vec3E5 { float x, y, z; };
 struct __declspec(align(16)) MtxE5 { float m[16]; };
+struct ShowEv { char *obj; float timer; int state; float *anim0; float *anim1; };
 struct EntE5 { int state; int obj; int arg; float f; Vec3E5 v; float timer; float speed; float scale; };
 
 void func_000E45C0(unsigned int a, int b) {
