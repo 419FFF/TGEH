@@ -106,7 +106,7 @@ void func_000F6360(void);
 void func_000F61E0(int);
 void func_00088940(int, int);
 void func_0009D620(void *);
-void func_00110330(int, int);
+void func_00110330(int, bool);
 void func_0005F310(int);
 void func_0005CCC0(int);
 void func_0009A160(void);
