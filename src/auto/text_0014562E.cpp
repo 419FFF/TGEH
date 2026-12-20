@@ -169,8 +169,17 @@ int _func_00145E12(int value) { extern int __stdcall func_00147D02(int); int r =
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-void _func_00145E29(void) { extern unsigned char D_0037C0A0[257]; extern int D_0037C1C0[6]; extern int D_0037C1A4, D_0037C09C, D_0037C094;
-memset(D_0037C0A0, 0, 257); memset(D_0037C1C0, 0, 24); D_0037C1A4 = 0; D_0037C09C = 0; D_0037C094 = 0; }
+void _func_00145E29(void)
+{
+  extern unsigned char D_0037C0A0[257];
+  extern int D_0037C1C0[6];
+  extern int D_0037C1A4;
+  extern int D_0037C09C;
+  extern int D_0037C094;
+  memset(D_0037C0A0, 0, 257);
+  D_0037C094 = D_0037C09C = D_0037C1A4 = 0;
+  memset(D_0037C1C0, 0, 24);
+}
 
 extern unsigned char D_002E93E8[];
 extern int D_0037BCB0, D_0037C1A4, D_0037C09C, D_0037C094;
