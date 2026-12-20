@@ -128,44 +128,29 @@ void func_0012F2E0(undefined4 *matrix, undefined4 *rhs)
   func_0010F29B((int)result, (int)matrix, (int)rhs);
   func_00011CB0(matrix, result);
 }
-#pragma optimize("y", off)
-void func_0012F310(float *param_1, float *param_2)
-{
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  
-  *param_1 = *param_2;
-  param_1[1] = param_2[4];
-  param_1[2] = param_2[8];
-  param_1[3] = 0.0;
-  param_1[4] = param_2[1];
-  param_1[5] = param_2[5];
-  param_1[6] = param_2[9];
-  param_1[7] = 0.0;
-  param_1[8] = param_2[2];
-  param_1[9] = param_2[6];
-  param_1[10] = param_2[10];
-  param_1[0xb] = 0.0;
-  param_1[0xc] = (-(param_2[0xc] * *param_2) - param_2[1] * param_2[0xd]) -
-                 param_2[0xe] * param_2[2];
-  param_1[0xd] = (-(param_2[4] * param_2[0xc]) - param_2[0xd] * param_2[5]) -
-                 param_2[0xe] * param_2[6];
-  fVar1 = param_2[0xc];
-  fVar2 = param_2[8];
-  fVar3 = param_2[0xd];
-  fVar4 = param_2[9];
-  fVar5 = param_2[0xe];
-  fVar6 = param_2[10];
-  param_1[0xf] = 1.0;
-  param_1[0xe] = (-(fVar1 * fVar2) - fVar3 * fVar4) - fVar5 * fVar6;
-  return;
-}
-
 #pragma optimize("y", on)
+void func_0012F310(float *d, float *s)
+{
+  int *di = (int *)d;
+  int *si = (int *)s;
+  di[0] = si[0];
+  di[1] = si[4];
+  di[2] = si[8];
+  di[3] = 0;
+  di[4] = si[1];
+  di[5] = si[5];
+  di[6] = si[9];
+  di[7] = 0;
+  di[8] = si[2];
+  di[9] = si[6];
+  di[10] = si[10];
+  di[11] = 0;
+  d[12] = -(s[12] * s[0]) - s[1] * s[13] - s[14] * s[2];
+  d[13] = -(s[4] * s[12]) - s[13] * s[5] - s[14] * s[6];
+  d[14] = -(s[12] * s[8]) - s[13] * s[9] - s[14] * s[10];
+  d[15] = 1.0f;
+}
+#pragma optimize("y", off)
 void _func_0012F3C0(float *p){__declspec(align(16)) volatile int t[16];int *q=(int*)p;t[4]=q[1];t[6]=q[9];t[8]=q[2];t[9]=q[6];double a=p[4];double b=p[8];p[1]=(float)a;p[2]=(float)b;q[4]=t[4];q[6]=t[9];q[8]=t[8];q[9]=t[6];}
 #pragma optimize("", on)
 void func_0012F420(float *matrix)
@@ -296,6 +281,26 @@ void _func_0012FD80(float *m, float a)
   t = m[2];
   m[2] = c * m[6] + s * t;
   m[6] = s * m[6] - t * c;
+}
+
+extern "C" void func_00131270(float, float *, float *);
+extern "C" void func_0012FE20(float *m, float x, float y, float z)
+{
+    float sx, cx, sz, cz, sy, cy;
+    func_00131270(x, &sx, &cx);
+    func_00131270(y, &sy, &cy);
+    func_00131270(z, &sz, &cz);
+    float a = sz * sy;
+    float b = cz * sy;
+    *(int *)&m[8] = *(int *)&sy;
+    m[0] = cz * cy;
+    m[4] = -(sz * cy);
+    m[1] = sx * b + sz * cx;
+    m[5] = cz * cx - a * sx;
+    m[9] = -(cy * sx);
+    m[2] = sz * sx - b * cx;
+    m[6] = cz * sx + a * cx;
+    m[10] = cy * cx;
 }
 
 #pragma optimize("", on)
