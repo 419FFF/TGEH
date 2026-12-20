@@ -5,6 +5,37 @@ int _func_00117100(void);
 int _func_00116A90(int, int, int);
 float _func_00131210(int);
 float _func_0012E940(int);
+#include <math.h>
+#include <string.h>
+
+void func_00117100(void);
+void func_00117130(void);
+void *func_00116A90(unsigned int, int, int);
+void func_00116FB0(void *);
+float func_00131210(float);
+float func_0012E940(float *);
+float func_0012EA60(float *);
+short func_00131460(float);
+extern float D_001DF668, D_001DF71C, D_001D72C0, D_001D27B0, D_001DF718;
+extern double D_001DF710;
+
+struct Key9 { short v[9]; };
+struct Key3 { short v[3]; };
+struct Vec3 { float v[3]; };
+struct Track {
+    unsigned char bits;
+    unsigned char flags;
+    unsigned short numRot;
+    unsigned short numScale;
+    unsigned short numTrans;
+    float *consts;
+    void *rot;
+    void *scale;
+    void *trans;
+    unsigned char *rotIdx;
+    unsigned char *scaleIdx;
+    unsigned char *transIdx;
+};
 void _func_00129CA0(int a,int b,char c) {
  int i,j,k; int *src=(int*)b; volatile float lo[9],hi[3]; volatile int pad[45]; int n2;
  _func_00117100(); n2=a+a;
