@@ -1,6 +1,8 @@
 /* 2 functions from 0x000E8AB0 to 0x000E996D, found by Ghidra. */
 #include "common.h"
 static int D_00323EA8;
+struct Ent_00323500 { int obj; int state; int unk8; int unkC; float m[16]; float f50; int f54; };
+struct Mat_00323AB0 { float m[16]; };
 
 #pragma optimize("y", on)
 void func_000E9740(void)
