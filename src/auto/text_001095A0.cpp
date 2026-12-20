@@ -89,14 +89,14 @@ void func_001096B0(undefined4 param_1, undefined4 param_2)
 unsigned int _func_001096F0(void) { extern float D_003252C4,D_001D27B8,D_001D27B0; if((long double)D_001D27B8==(long double)D_003252C4)return 0; if((long double)D_001D27B0==(long double)D_003252C4)return 2; return 1; }
 
 void _func_00109730(void) {
- extern char *D_003252C0; void func_00136510(float,float,float,float); int func_0011BDD0(void*,int); void func_00133F30(int*); void func_0011E4A0(float,float,float,float,float*,float*,float*,float);
- float a[2]; float b[2]; float c[4]; int s[21];
- b[0]=0.0f;b[1]=0.0f;a[0]=1.0f;a[1]=1.0f;c[0]=1.0f;c[1]=1.0f;c[2]=1.0f;c[3]=1.0f;
+ extern char *D_003252C0; void func_00136510(float,float,float,float); int func_0011BDD0(void*,int); void func_00133F30(int*); void func_0011E4A0(float,float,float,float,void*,void*,void*,float);
+ struct V2{float x,y;}; struct V4{float r,g,b,a;};
+ V2 a={1.0f,1.0f}; V2 b={0.0f,0.0f}; V4 c={1.0f,1.0f,1.0f,1.0f}; int s[21];
  func_00136510(-1.0f,1.0f,-1.0f,1.0f);
  s[0]=1;s[1]=0;s[2]=func_0011BDD0(D_003252C0,0);
  s[6]=3;s[10]=1;s[11]=0;s[12]=0;s[18]=6;s[17]=0;s[19]=2;
  func_00133F30(s);
- func_0011E4A0(64.0f,-16.0f,576.0f,496.0f,b,a,c,1.0f);
+ func_0011E4A0(64.0f,-16.0f,576.0f,496.0f,&b,&a,&c,1.0f);
  (*(short*)(D_003252C0+0x2a))--;
 }
 
@@ -237,9 +237,17 @@ int __stdcall func_00109C1F(void *h)
 }
 #pragma optimize("", on)
 extern "C" __declspec(dllimport) int __stdcall NtClearEvent(int);
-#pragma optimize("y", on)
-int __stdcall func_00109C3F(int event) { int result=NtClearEvent(event); if(result>=0) return 1; extern int __stdcall func_0010AAD1(int); func_0010AAD1(result); return 0; }
-
+#pragma optimize("s", on)
+int __stdcall func_00109C3F(int event)
+{
+    int __stdcall func_0010AAD1(int);
+    long status = NtClearEvent(event);
+    if (status >= 0)
+        return 1;
+    func_0010AAD1(status);
+    return 0;
+}
+#pragma optimize("", on)
 extern "C" __declspec(dllimport) int __stdcall NtWaitForSingleObjectEx(int, int, int, int *);
 int __stdcall _func_0010AB75(int *, int);
 #pragma optimize("sy", off)
