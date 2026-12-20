@@ -3,7 +3,7 @@
 #include "ghidra.h"
 extern "C" __declspec(dllimport) int __stdcall IoCreateSymbolicLink(void *, void *);
 extern "C" __declspec(dllimport) int *LaunchDataPage;
-extern "C" int __stdcall _ExQueryNonVolatileSetting(int, void *, void *, int, int);
+extern "C" int __stdcall ExQueryNonVolatileSetting(int, void *, void *, int, int);
 extern "C" __declspec(dllimport) long __stdcall NtSetEvent(void *, void *);
 extern "C" __declspec(dllimport) int __stdcall NtOpenSymbolicLinkObject(void *, void *);
 extern "C" __declspec(dllimport) int __stdcall NtQuerySymbolicLinkObject(int, void *, unsigned int *);
@@ -200,7 +200,7 @@ int __stdcall func_00109B4A(int a, int b, int c, int d, int e)
 unsigned int _func_00109B91(void)
 {
     unsigned int type, value;
-    if (_ExQueryNonVolatileSetting(7, &type, &value, 4, 0) >= 0)
+    if (ExQueryNonVolatileSetting(7, &type, &value, 4, 0) >= 0)
     {
         if (value <= 9)
             return value;
