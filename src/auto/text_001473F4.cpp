@@ -97,7 +97,7 @@ int __stdcall func_001473F4(int h, unsigned short *name, unsigned short *out, in
   }
 }
 #pragma optimize("", on)
-__declspec(noinline) int __stdcall func_00147577(int a,int b) { return b ? 0x491 : 0; }
+int __stdcall func_00147577(int a,int b) { int r = 0; int h; char buf[256]; h = func_0010BF49(a, 0x80100000, r, r, 4, 4, r); if (h != -1) { if (!func_001473AC(h, 1) || !func_001473F4(h, (unsigned short*)&_D_001E27B4, (unsigned short*)buf, 0x80) || ((int (__cdecl*)(void*,int))func_0013F44A)(buf, b)) r = 0x491; func_0010B7F8(h); } else r = func_0010AA7B(); return r; }
 
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
@@ -378,7 +378,34 @@ int __stdcall func_00147D18(const char *name, void *unused)
     return 0;
 }
 
-int __stdcall func_00147D84(void *name) { char object_name[8], io_status[8], disposition; void *handle; int status, allocation_size=-3, attributes=0x40; char *object_name_ptr; extern void __stdcall _func_0010AAD1(int); extern int _func_00110000; __imp__RtlInitAnsiString(object_name,(const char*)name); object_name_ptr=object_name; status=__imp__NtOpenFile(&handle,0x3ff0,&allocation_size,io_status,7,&_func_00110000); if(status<0){_func_0010AAD1(status);return 0;} disposition=1; status=__imp__NtSetInformationFile(handle,io_status,&disposition,1,0xd); __imp__NtClose(handle); if(status<0)_func_0010AAD1(status); return status >= 0; }
+int __stdcall func_00147D84(const char *name)
+{
+    struct L { int root; void *ansiPtr; unsigned int attr; unsigned char io[8]; unsigned char ansi[8]; } l;
+    extern void (__stdcall * __imp__RtlInitAnsiString)(void*, const char*);
+    extern int (__stdcall * __imp__NtOpenFile)(void*, unsigned int, void*, void*, unsigned int, unsigned int);
+    extern int (__stdcall * __imp__NtSetInformationFile)(void*, void*, void*, unsigned int, unsigned int);
+    extern int (__stdcall * __imp__NtClose)(void*);
+    extern void __stdcall _func_0010AAD1(int);
+    extern int _func_00110000;
+    void *handle;
+    int status;
+    __imp__RtlInitAnsiString(l.ansi, name);
+    l.ansiPtr = l.ansi;
+    l.root = -3;
+    l.attr = 0x40;
+    status = __imp__NtOpenFile(&handle, (unsigned int)&_func_00110000, &l.root, l.io, 7, 0x4021);
+    if (status < 0) {
+        _func_0010AAD1(status);
+        return 0;
+    }
+    *(unsigned char *)((char *)&name + 3) = 1;
+    status = __imp__NtSetInformationFile(handle, l.io, (char *)&name + 3, 1, 0xd);
+    __imp__NtClose(handle);
+    if (status >= 0)
+        return 1;
+    _func_0010AAD1(status);
+    return 0;
+}
 
 #pragma optimize("s", on)
 int __stdcall func_00147E12(unsigned int *param_1, char *param_2, int param_3)
