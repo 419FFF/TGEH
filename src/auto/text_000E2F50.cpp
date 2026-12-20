@@ -224,6 +224,49 @@ int func_000E37C0(unsigned int param_1)
  return result;
 }
 
+void func_000E3B00(int a, char *b)
+{
+  extern char D_003227C8;
+  extern int D_003234B8;
+  extern int D_001E583C;
+  extern int D_001E57DC[];
+  extern int D_001DBF54[][8];
+  unsigned int func_00131310(void);
+  void func_000E3880(int, char *, char *, int);
+  int row, n, i;
+  __declspec(align(16)) char *slot;
+  unsigned int r;
+
+  if (!D_003227C8)
+    row = D_003234B8 * 2;
+  else if (D_001E583C == D_001E57DC[D_003234B8] - 1)
+    row = D_003234B8 * 2;
+  else
+    row = D_003234B8 * 2 - 1;
+  do {
+    int *q;
+    r = func_00131310() % 100;
+    n = 1;
+    q = D_001DBF54[row];
+    do {
+      r -= *q;
+      if ((int)r <= 0) break;
+      n++;
+      q++;
+    } while (n < 8);
+    if (n == 8)
+      n = 1;
+    slot = 0;
+    for (i = 0; i != 40; i++) {
+      if (b[0x4c + i * 16] == 0 && *(int *)(b + 0x48 + i * 16) == n) {
+        slot = b + 0x44 + i * 16;
+        break;
+      }
+    }
+  } while (!slot);
+  func_000E3880(a, b, slot, n);
+}
+
 int func_000E3BB0(int param_1,int param_2)
 {
  int i=0; int *p=(int *)(param_1+0x2f0); int result;
