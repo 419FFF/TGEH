@@ -122,13 +122,13 @@ float __cdecl _func_00047510(float x, float y)
     _func_000473B0(&angle);return angle;
 }
 
-void __cdecl _func_000475E0(int a, int b, int c, int d, int *e)
+void __cdecl _func_000475E0(int a, int b, int c, float d, int *e)
 {
     int _func_0012F120(...), _func_0012E6D0(...), _func_0012E5F0(...), _func_00047420(...), _func_0012EE00(...), _func_00130590(...);
     float _func_0012EA60(...);
-    int aa[4],bb[4];
+    int aa[4]; float bb[4];
     _func_0012F120(a);_func_0012E6D0(a+0x30,c,b);_func_0012E5F0(aa,c,b);
-    bb[0]=0;bb[1]=0x3f800000;bb[2]=0;bb[3]=d;
+    bb[0]=0.0f;bb[1]=1.0f;bb[2]=0.0f;bb[3]=d;
     _func_00047420(a,bb,aa);
     if(e){int *p=(int *)(a+0x10),*q=(int *)(a+0x20);
       p[0]=e[0];p[1]=e[1];p[2]=e[2];
