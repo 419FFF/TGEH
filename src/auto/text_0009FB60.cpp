@@ -1,6 +1,7 @@
 /* 8 functions from 0x0009FB60 to 0x000A0778, found by Ghidra. */
 #include "common.h"
 
+#include <string.h>
 struct Vec3 { float x, y, z; };
 struct Color4 { float r, g, b, a; };
 char func_000B5650(int);
