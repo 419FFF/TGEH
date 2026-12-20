@@ -10,6 +10,17 @@ extern int D_00307DF8;
 extern unsigned char D_001D5450,D_001D5448,D_001DC53C;
 extern float D_001D2888,D_001D28C0,D_001DC538,D_001D2B98,D_001D74E8;
 extern Mat16 D_002EED70;
+struct Mat16f { float m[16]; };
+struct Obj_E7E40 {
+  int ent;
+  int state;
+  float timer;
+  int pad;
+  Mat16f mat;
+  float vel;
+  float height;
+  float maxHeight;
+};
 
 #pragma optimize("y", on)
 void func_000E8310(char a0) {
