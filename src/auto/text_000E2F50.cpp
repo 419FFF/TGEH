@@ -135,6 +135,38 @@ void func_000E31C0(int param_1)
   }
 }
 
+extern "C" double __cdecl fabs(double);
+#pragma intrinsic(fabs)
+void func_000E3340(void)
+{
+    extern int D_00322820, D_00307DF8, D_0032280C;
+    extern float D_001D35F8;
+    int func_00110060(...);
+    int func_0009D3E0(...);
+    int p = *(int *)(D_00322820 + 0x110);
+    int o = *(int *)(p + 0xcf4);
+    if (o != 0) {
+        int t = *(int *)(o + 8);
+        if (t == 8 || t == 9 || t == 10) {
+            __declspec(align(16)) float a[16];
+            __declspec(align(16)) float b[16];
+            func_00110060(*(int *)(*(int *)(p + 0xbc0) + 0x2c), a);
+            func_00110060(*(int *)(D_00307DF8 + 0x2c), b);
+            if (*(char *)(p + 0xee4) != 0 && (float)fabs(a[13] - b[13]) < D_001D35F8 &&
+                (float)fabs(a[14] - b[14]) < D_001D35F8) {
+                int s = D_00307DF8 + 0x150;
+                *(char *)(s + 0x24) = 1;
+                *(int *)(s + 0x10) = *(int *)(p + 0xbc0);
+                *(int *)(s + 0x28) = 0;
+                func_0009D3E0(D_0032280C);
+                *(float *)(s + 0x18) = 1.0f;
+                *(int *)(s + 0x1c) = 0;
+                *(char *)(p + 0xee4) = 0;
+            }
+        }
+    }
+}
+
 void func_000E3430(void)
 {
     extern int D_00322498;
@@ -198,7 +230,39 @@ void _func_000E34A0(int param_1, float *param_2)
   func_00068DA0(mat, rot, v1);
   func_001105E0(*(int *)((char *)*(float **)&param_2[4] + 0x2c), mat, 0);
 }
-#pragma optimize("", on)
+
+#pragma optimize("y", on)
+void func_000E35C0(char *base, E35C0Node *target)
+{
+  int func_00110000(...);
+  E35C0Node *arr = (E35C0Node *)(base + 0x2e0);
+  int i;
+  bool found = false;
+  for (i = 0x11; i >= 0; i--) {
+    if (found) {
+      arr[i].val = 0;
+      arr[i].state = 5;
+    } else {
+      arr[i].state = 1;
+      if (target == &arr[i])
+        found = true;
+    }
+  }
+  int val = *(int *)(base + 0xb80);
+  float sum = 0.0f;
+  _func_000E34A0((int)base, (float *)&arr[0x12]);
+  func_00110000(arr[0x12].obj[0xb]);
+  for (i = 0x11; i >= 0; i--) {
+    if (arr[i].state == 1) {
+      sum += *(float *)&arr[i + 1].obj[0xe];
+      sum += *(float *)&arr[i].obj[0xe];
+      arr[i].val = val;
+      arr[i].y = *(float *)(base + 0xb24) - sum;
+      _func_000E34A0((int)base, (float *)&arr[0x12]);
+      func_00110000(arr[i].obj[0xb]);
+    }
+  }
+}
 void func_000E3690(int param_1, int param_2, float param_3)
 {
   extern int D_00307DF8, D_003080FC;
