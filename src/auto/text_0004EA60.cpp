@@ -156,7 +156,7 @@ void func_0004EF90(int param_1)
 {
   int func_001100A0(...); extern int D_00307DF8; int func_0012F7A0(...); int func_0012E6D0(...);
   float func_0012EA60(...); int func_00047510(...);
-  int v1[3], v2[4], r[4], s1, s2;
+  int s1, s2, r[3], v2[4], v1[4];
   func_001100A0(*(int*)(D_00307DF8 + 0x2c), &s1);
   func_001100A0(*(int*)(param_1 + 0x2c), &s2);
   v1[0] = *(int*)(D_00307DF8 + 0xe8);
@@ -175,7 +175,26 @@ void func_0004EF90(int param_1)
 
 void _func_0004F060(int p,int q){ int t; int m[3]; int v[4]; _func_001100A0(*(int*)(p+0x2c),&t); v[0]=*(int*)(p+0xe8);v[1]=*(int*)(p+0xec);v[2]=*(int*)(p+0xf0); _func_0012F7A0(v,t); _func_0012E6D0(m,q,v); m[1]=0; ((float(*)(int*))_func_0012EA60)(m); _func_00047510(m[0],m[2]); }
 
-unsigned char func_0004F1D0(int p) { extern unsigned char D_00311512,D_002EEB9C,D_002EEB9D; extern int D_002EEB8C[3],D_002EEB98; int i; unsigned char k; if(D_00311512&8){*(char*)(p+0x174)=1;*(int*)(p+0x178)=1;*(int*)(p+0x168)=0x437f0000;return 0;} for(i=0;i<3;i++)if(D_002EEB8C[i]==p)return 1; k=*(unsigned char*)(p+0x15); if(k==0x3e&&D_002EEB9C)return 0; if(k==0x3d&&D_002EEB9D)return 0; if(D_002EEB98>=3)return 0; for(i=0;i<3;i++)if(!D_002EEB8C[i])break; if(i<3)D_002EEB8C[i]=p; D_002EEB98++; if(k==0x3e)D_002EEB9C=1; if(k==0x3d)D_002EEB9D=1; return 1; }
+unsigned char func_0004F1D0(int p) {
+ extern unsigned char D_00311512,D_002EEB9C,D_002EEB9D;
+ extern int D_002EEB8C[3],D_002EEB98;
+ int *s; int i;
+ if (D_00311512 & 8) { *(char *)(p+0x174)=1; *(int *)(p+0x178)=1; *(int *)(p+0x168)=0x437f0000; return 0; }
+ for(s=D_002EEB8C;s<D_002EEB8C+3;s++) { if(*s==p) return 1; }
+ if(*(char *)(p+0x15)==0x3e) { if(D_002EEB9C) return 0; }
+ else if(*(char *)(p+0x15)==0x3d && D_002EEB9D) return 0;
+ if(D_002EEB98>=3) return 0;
+ for(i=0;i<3;i++) {
+  if(D_002EEB8C[i]==0) {
+   D_002EEB8C[i]=p;
+   D_002EEB98++;
+   if(*(char *)(p+0x15)==0x3e) D_002EEB9C=1;
+   else if(*(char *)(p+0x15)==0x3d) D_002EEB9D=1;
+   return 1;
+  }
+ }
+ return 1;
+}
 
 void func_0004F290(int p) {
  extern int D_002EEB8C[3],D_002EEB98; extern unsigned char D_002EEB9C,D_002EEB9D;
