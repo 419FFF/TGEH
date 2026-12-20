@@ -159,11 +159,13 @@ void func_00057280(int param_1)
   int func_00056D50(...);
   int *p;
   int n;
-  volatile int o = param_1;
+  int **s;
 
+  s = (int **)(param_1 + 0x110);
   p = (int *)func_00116A90(0x254,1,1);
-  *(int **)(param_1 + 0x110) = p;
+  *s = p;
   *p = 8;
+  param_1 = (int)(s - 0x44);
   func_0004FA80(param_1,p);
   p[0x19] = *(int *)(param_1 + 0x134);
   n = (int)(*(float *)(p + 0x1b) / *(float *)(*(int *)(param_1 + 0x134) + 0x74)) << 1;
