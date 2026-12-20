@@ -1,11 +1,6 @@
 /* 8 functions from 0x000DEA20 to 0x000DF44D, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
-static __forceinline float sign_angle_DED90(int on)
-{
-    extern float D_001DB884, D_001DB888;
-    return on ? D_001DB884 : D_001DB888;
-}
 
 void func_000DEA20(void)
 {
