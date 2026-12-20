@@ -1,6 +1,7 @@
 /* 7 functions from 0x000F3230 to 0x000F41D8, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+struct Ent_F3890 { char pad[0x10]; unsigned short w; char pad2[6]; };
 
 undefined4 func_000F3230(void)
 {
@@ -18,35 +19,31 @@ extern char *D_00324650;
 extern char D_001DC9F0[], D_001DCA24[], D_001DCA10[], D_001DCA00[];
 char *func_000AFD10(const char *);
 void func_000ED750(int);
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(strlen)
 void func_000F3250(int a0)
 {
-    const char *s;
-    const char *p;
     D_003246EC = a0;
     D_003246B8 = 1;
     switch (a0) {
-    case 10: s = D_001DC9F0; break;
-    case 11: s = D_001DCA24; break;
-    case 12: s = D_001DCA10; break;
-    case 19: s = D_001DCA00; break;
+    case 10: D_00324650 = func_000AFD10(D_001DC9F0); break;
+    case 11: D_00324650 = func_000AFD10(D_001DCA24); break;
+    case 12: D_00324650 = func_000AFD10(D_001DCA10); break;
+    case 19: D_00324650 = func_000AFD10(D_001DCA00); break;
     case 17: func_000ED750(1); return;
     case 18: func_000ED750(8); return;
     case 21: func_000ED750(4); return;
     case 22: func_000ED750(2); return;
     default: return;
     }
-    D_00324650 = func_000AFD10(s);
-    p = D_00324650;
-    while (*p++) {}
-    D_00324648 = p - (D_00324650 + 1);
+    D_00324648 = strlen((const char *)D_00324650);
     D_0032464C = 0;
-    *(int *)&D_0032465C = 0x43250000;
-    *(int *)&D_00324654 = 0x43f28000;
-    *(int *)&D_00324658 = 0x43f28000;
-    *(int *)&D_00324660 = 0x43f28000;
+    D_0032465C = 165.0f;
+    D_00324654 = 485.0f;
+    D_00324658 = 485.0f;
+    D_00324660 = 485.0f;
     D_00324664 = 0;
 }
-
 void func_000F33B0(int a0) {
     extern int D_001E59A4;
     D_001E59A4 = a0;
