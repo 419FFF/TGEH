@@ -98,14 +98,27 @@ void __cdecl _func_000DA570(void)
     float func_00131760(void);
     void func_0009D280(int);
     void func_00110330(int, int);
-    int *g = D_0031E514;
-    char *e;
+    char *e = (char *)D_0031E514;
+    int *volatile saved;
     __declspec(align(16)) M_000DA570 a;
     __declspec(align(16)) M_000DA570 b;
-    int n = g[0xc10 / 4];
-    g[0x6a0 / 4] = 0;
-    g[0x770 / 4] = 0;
-    e = (char *)g + ((g[0xc0c / 4] <= n && (g[0xc0c / 4] < n || func_00131760() > D_001D27EC)) ? 0x5f0 : 0x6c0);
+    ((int *)e)[0x6a0 / 4] = 0;
+    ((int *)e)[0x770 / 4] = 0;
+    int count = ((int *)e)[0xc0c / 4];
+    int n = ((int *)e)[0xc10 / 4];
+    saved = (int *)e;
+    if (count > n) goto second;
+    if (count < n) {
+        e += 0x5f0;
+        goto selected;
+    }
+    if (func_00131760() > D_001D27EC) {
+        e += 0x5f0;
+        goto selected;
+    }
+second:
+    e += 0x6c0;
+selected:
     a = *(M_000DA570 *)(e + 0x10);
     b = *(M_000DA570 *)(e + 0x50);
     b.v[12] = a.v[12];
@@ -113,6 +126,7 @@ void __cdecl _func_000DA570(void)
     b.v[14] = a.v[14];
     b.v[15] = a.v[15];
     *(M_000DA570 *)(e + 0x10) = b;
+    int *g = saved;
     if (e == (char *)g + 0x6c0) {
         g[0xc10 / 4]++;
     } else {
