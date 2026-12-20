@@ -297,7 +297,7 @@ void func_00128A80(int param_1, char param_2)
   int func_0013A020(...);
   int func_00110060(...);
   int func_0013ABE0(...);
-  int func_0013AC60(...);
+  int func_0013AC60(int, unsigned char);
   int func_0013AC50(...);
   int func_001289C0(...);
   int func_0013AC00(int, float);
@@ -323,7 +323,7 @@ void func_00128A80(int param_1, char param_2)
     if ((*(unsigned char *)(param_1 + 0x108) & 2) == 0) {
       func_00110060(param_1, local_50);
       func_0013ABE0(*(int *)(param_1 + 0xf0), *(int *)(param_1 + 0xf8), *(int *)(param_1 + 0xfc));
-      func_0013AC60(*(int *)(param_1 + 0xf0), ((F108_00128A80 *)param_1)->b0);
+      func_0013AC60(*(int *)(param_1 + 0xf0), *(unsigned char *)(param_1 + 0x108) & 1);
       func_0013AC50(*(int *)(param_1 + 0xf0), *(int *)(param_1 + 0x10c));
       func_001289C0(param_1, 0);
     }
