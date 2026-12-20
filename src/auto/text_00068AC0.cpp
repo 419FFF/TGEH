@@ -9,13 +9,48 @@ float func_00068B80(int p) { extern float D_001D27B8; int func_000688E0(int); if
 
 long double func_00068BA0(int p,float t){extern float D_001D27B8; int func_000688E0(int); int __ftol2(); if((unsigned)*(int*)(p+4)<2)return D_001D27B8; int x=func_000688E0(p); if((double)t<(double)D_001D27B8)t=0; int n=__ftol2(); long double s=D_001D27B8; int i=0; float *v=*(float**)(x+4); for(;i<n;i++)s+=v[i]; if(t<(float)*(int*)(x+12))s+=(t-n)*v[n]; return s;}
 
-long double func_00068C50(int p,float t){extern float D_001D27B8; int func_000688E0(int); if((unsigned)*(int*)(p+4)<2)return D_001D27B8; int x=func_000688E0(p); int n=*(int*)(x+12); float *a=*(float**)(x+4); long double sum=D_001D27B8; int i=0; if(t>D_001D27B8){while(i<n){if(!(sum<t))break;sum+=a[i];++i;}} --i; long double v=((long double)t-(sum-a[i]))/a[i]+i; if(v<D_001D27B8)v=D_001D27B8; if((long double)n<v)v=n; return v;}
+float func_00068C50(int p, float t)
+{
+  extern float D_001D27B8;
+  int func_000688E0(int);
+  if ((unsigned)*(int *)(p + 4) < 2)
+    return D_001D27B8;
+  int x = func_000688E0(p);
+  float sum = D_001D27B8;
+  int i = 0;
+  if (D_001D27B8 <= t) {
+    do {
+      if (i >= *(int *)(x + 0xc)) break;
+      sum += (*(float **)(x + 4))[i];
+      i++;
+    } while (sum <= t);
+  }
+  i--;
+  float v = (t - (sum - (*(float **)(x + 4))[i])) / (*(float **)(x + 4))[i] + i;
+  if (v < D_001D27B8)
+    v = D_001D27B8;
+  float nf = (float)*(int *)(x + 0xc);
+  if (v > nf)
+    v = nf;
+  return v;
+}
 
 extern float D_001D27B8;
 extern float func_0011F7C0(void *);
 float func_00068CF0(int *p) { if ((unsigned)p[1] < 2) return D_001D27B8; return func_0011F7C0(p+1); }
 
-void __fastcall func_00068D10(float *src,int unused,float *dst) { float x=src[0],y=src[1],z=src[2]; dst[0]=-x;dst[1]=-y;dst[2]=-z;dst[3]=x;dst[4]=-y;dst[5]=-z;dst[6]=x;dst[7]=y;dst[8]=-z;dst[9]=-x;dst[10]=y;dst[11]=-z;dst[12]=-x;dst[13]=-y;dst[14]=z;dst[15]=x;dst[16]=-y;dst[17]=z;dst[18]=x;dst[19]=y;dst[20]=z;dst[21]=-x;dst[22]=y;dst[23]=z; }
+void __fastcall func_00068D10(float *src, int unused, float *dst) {
+ float x=src[0], y=src[1], z=src[2];
+ float nx=-x;
+ dst[0]=nx; dst[1]=-y; dst[2]=-z;
+ dst[3]=x; dst[4]=-y; dst[5]=-z;
+ dst[6]=x; dst[7]=y; dst[8]=-z;
+ dst[9]=nx; dst[10]=y; dst[11]=-z;
+ dst[12]=nx; dst[13]=-y; dst[14]=z;
+ dst[15]=x; dst[16]=-y; dst[17]=z;
+ dst[18]=x; dst[19]=y; dst[20]=z;
+ dst[21]=nx; dst[22]=y; dst[23]=z;
+}
 
 void func_00068D90(int a0) {
     extern int D_002F82F8;
@@ -124,20 +159,39 @@ void func_000691E0(int param_1, int param_2, int param_3)
     }
 }
 
+char func_001118C0(int, float *, float *, float *, float *, float *);
+char func_00069250(int param_1, float *param_2, unsigned int param_3, float *param_4)
+{
+    float local[24];
+    unsigned int i;
+    float *p;
+
+    func_00068D10(param_2, 0, local);
+    i = 0;
+    if (param_3 != 0) {
+        p = param_4 + 4;
+        do {
+            if (func_001118C0(param_1, param_2, local, p - 4, p, p + 4))
+                return 1;
+            i++;
+            p += 16;
+        } while (i != param_3);
+    }
+    return 0;
+}
+
 int _func_000692C0(int a,int b,int *out,int max,int *data,unsigned int count)
 {
- int _func_00068D10(...); char _func_001118C0(...);
- char buffer[96]; int result=0; int i=0;
- _func_00068D10();
- if(count!=0) {
-  data+=4;
-  do {
-   if(_func_001118C0(a,b,buffer,data-4,data,data+4)) {
-    out[result]=i;
-    if(++result==max) return result;
-   }
-   ++i; data+=16;
-  } while((unsigned)i!=count);
+ int __fastcall _func_00068D10(int, char *); char _func_001118C0(...);
+ char buffer[96]; unsigned int i; int result;
+ result=0;
+ _func_00068D10(b, buffer);
+ for(i=0;i!=count;i++) {
+  int *p=&data[i*16];
+  if(_func_001118C0(a,b,buffer,p,p+4,p+8)) {
+   out[result++]=i;
+   if(result==max) break;
+  }
  }
  return result;
 }
@@ -212,10 +266,8 @@ int _func_00069540(int a, int b, int c, int ctx)
  int i;
  for(i=0;i!=*(int *)(ctx+0xe4);i++) {
   unsigned int *entry=(unsigned int *)(ctx+0xe8)+i*2;
-  switch(entry[1]) {
-  case 0: case 1:
+  if(entry[1]<=1)
    _func_000693E0(entry[0],a,b,c,&result);
-  }
  }
  return result;
 }
