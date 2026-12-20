@@ -7,7 +7,6 @@ void func_000DEA20(void)
   extern char *D_0031EA8C;
   extern char *D_0031FB50;
   extern float D_0031FC2C;
-  extern float D_001D2B64;
   extern int D_0031EA68;
   extern int D_0031EA6C;
   extern int D_0031EA70;
@@ -28,7 +27,7 @@ void func_000DEA20(void)
   if (p == 0) {
     if (D_0031FB50 != 0) {
       func_0012ECA0(D_0031FB50 + 0x26c, 0x3f733333);
-      *(float *)(D_0031FB50 + 0x270) = D_0031FC2C * D_001D2B64 + *(float *)(D_0031FB50 + 0x270);
+      *(float *)(D_0031FB50 + 0x270) = D_0031FC2C * 0.5f + *(float *)(D_0031FB50 + 0x270);
       *(float *)(D_0031FB50 + 0x2f4) = *(float *)(D_0031FB50 + 0x2f4) * 0.7f;
       func_000DCA80(D_0031FB50 + 0x10, D_0031FB50);
       func_000DE4F0(D_0031FB50);
