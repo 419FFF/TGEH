@@ -491,16 +491,17 @@ void func_00046EB0(int param_1, undefined4 param_2, undefined4 param_3, undefine
 
 void func_00046F90(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, float param_5, undefined4 *param_6)
 {
+  float z = 0.0f;
   *(undefined4 *)(param_1 + 0x5f4) = param_4;
   *(undefined4 *)(param_1 + 0x5f0) = param_3;
   *(undefined4 *)(param_1 + 0x5ec) = param_2;
   *(undefined4 *)(param_1 + 0x5cc) = 0;
   *(undefined4 *)(param_1 + 0x5d0) = 0xbf800000;
-  if (param_5 == D_001D27B8) {
-    *(undefined4 *)(param_1 + 0x5f8) = 0x3f000000;
+  if (z != param_5) {
+    *(float *)(param_1 + 0x5f8) = param_5;
   }
   else {
-    *(float *)(param_1 + 0x5f8) = param_5;
+    *(undefined4 *)(param_1 + 0x5f8) = 0x3f000000;
   }
   *(undefined4 *)(param_1 + 0x5fc) = 0;
   *(undefined4 *)(param_1 + 0x604) = 0;
@@ -546,36 +547,30 @@ bool func_00047050(int param_1, int param_2)
   return 1;
 }
 
-undefined4 func_00047100(int param_1, int param_2)
+unsigned char func_00047100(int param_1, int param_2)
 {
-  int __ftol2(...);
-  int func_00059630(...);
-  int func_00106830(...);
-  undefined4 uVar1;
-  int iVar2;
+  void func_00059630(int, float, void *);
+  int func_00106830(int, void *);
+  unsigned int n;
+  unsigned int i;
   int iVar3;
-  undefined4 local_30;
-  undefined4 local_2c;
-  undefined4 local_28;
-  undefined1 local_24 [24];
-  undefined4 local_c;
-  undefined4 local_8;
-  
-  uVar1 = param_2;
-  iVar2 = __ftol2();
-  param_2 = 0;
-  if (iVar2 != 0) {
+  int key[3];
+  int buf[9];
+
+  n = (unsigned int)(*(float *)(param_2 + 0x40) / *(float *)(param_1 + 0x74) * 5.0f);
+  i = 0;
+  if (n != 0) {
     do {
-      func_00059630(uVar1,(float)param_2 / (float)iVar2,local_24);
-      local_30 = local_c;
-      local_2c = 0;
-      local_28 = local_8;
-      iVar3 = func_00106830(param_1,&local_30);
-      if ((iVar3 == -1) || ((*(byte *)(iVar3 + *(int *)(param_1 + 0xc4)) & 3) != 3)) {
+      func_00059630(param_2, (float)(int)i / (float)(int)n, buf);
+      key[0] = buf[6];
+      key[1] = 0;
+      key[2] = buf[7];
+      iVar3 = func_00106830(param_1, key);
+      if ((iVar3 == -1) || ((*(unsigned char *)(iVar3 + *(int *)(param_1 + 0xc4)) & 3) != 3)) {
         return 0;
       }
-      param_2 = param_2 + 1;
-    } while (param_2 != iVar2);
+      i++;
+    } while (i != n);
   }
   return 1;
 }
