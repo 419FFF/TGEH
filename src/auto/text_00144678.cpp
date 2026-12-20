@@ -246,60 +246,120 @@ void func_00144D77(int param_1, int param_2)
   func_00144D34(local_14, param_1);
 }
 
-void func_00144DA4(char *param_1, int param_2, int param_3) {
-  int func_0013EB10(...);
-  char *pcVar1;
-  char *pcVar2;
-  char *pcVar3;
-  char *pcVar4;
-  char cVar5;
-  
-  pcVar2 = param_1;
-  pcVar4 = *(char **)(param_3 + 0xc);
-  pcVar1 = param_1 + 1;
-  *param_1 = '0';
-  pcVar3 = pcVar1;
-  if (0 < param_2) {
-    param_1 = (char *)param_2;
-    param_2 = 0;
-    do {
-      cVar5 = *pcVar4;
-      if (cVar5 == '\0') {
-        cVar5 = '0';
-      }
-      else {
-        pcVar4 = pcVar4 + 1;
-      }
-      *pcVar3 = cVar5;
-      pcVar3 = pcVar3 + 1;
-      param_1 = (char *)((int)param_1 + -1);
-    } while (param_1 != (char *)0x0);
-  }
-  *pcVar3 = '\0';
-  if ((-1 < param_2) && ('4' < *pcVar4)) {
-    while (pcVar3 = pcVar3 + -1, *pcVar3 == '9') {
-      *pcVar3 = '0';
+int _func_0013EB10(...);
+#pragma optimize("", on)
+#pragma optimize("s", on)
+void _func_00144DA4(char *buf, int digits, _STRFLT_ *pflt)
+{
+    char *mant = pflt->mantissa;
+    char *p = buf + 1;
+    char *start = buf + 1;
+    *buf = '0';
+    if (digits > 0) {
+        int n = digits;
+        digits = 0;
+        do {
+            char c = *mant;
+            if (c == '\0')
+                c = '0';
+            else
+                mant++;
+            *p++ = c;
+        } while (--n != 0);
     }
-    *pcVar3 = *pcVar3 + '\x01';
-  }
-  if (*pcVar2 == '1') {
-    *(int *)(param_3 + 4) = *(int *)(param_3 + 4) + 1;
-  }
-  else {
-    pcVar4 = pcVar1;
-    do {
-      cVar5 = *pcVar4;
-      pcVar4 = pcVar4 + 1;
-    } while (cVar5 != '\0');
-    func_0013EB10(pcVar2,pcVar1,pcVar4 + (1 - (int)(pcVar2 + 2)));
-  }
-  return;
+    *p = '\0';
+    if (digits >= 0 && *mant >= '5') {
+        while (*--p == '9')
+            *p = '0';
+        ++*p;
+    }
+    if (*buf == '1') {
+        pflt->decpt++;
+    } else {
+        char *q = start;
+        char c;
+        do {
+            c = *q++;
+        } while (c != '\0');
+        _func_0013EB10(buf, start, q - (buf + 2) + 1);
+    }
 }
 
-#pragma optimize("", on)
+void func_00144E23(unsigned int *pld, unsigned int *px)
+{
+    unsigned short exp;
+    unsigned short sign;
+    unsigned int manhi, manlo;
+    unsigned int msb = 0x80000000;
+    unsigned short ldexp = 0;
+
+    exp = (unsigned short)((*((unsigned short *)px + 3) >> 4) & 0x7ff);
+    sign = *((unsigned short *)px + 3) & 0x8000;
+    manhi = px[1] & 0xfffff;
+    manlo = px[0];
+    switch (exp) {
+    case 0:
+        if (manhi == 0 && manlo == 0) {
+            pld[1] = 0;
+            pld[0] = 0;
+            *(unsigned short *)(pld + 2) = 0;
+            return;
+        }
+        ldexp = (unsigned short)(exp + 0x3c01);
+        msb = 0;
+        break;
+    case 0x7ff:
+        ldexp = 0x7fff;
+        break;
+    default:
+        ldexp = (unsigned short)(exp + 0x3c00);
+        break;
+    }
+    pld[1] = (manlo >> 21) | (manhi << 11) | msb;
+    pld[0] = manlo << 11;
+    while ((pld[1] & 0x80000000) == 0) {
+        unsigned int hi = pld[1], lo = pld[0];
+        pld[1] = (hi << 1) | (lo >> 31);
+        pld[0] = lo + lo;
+        ldexp--;
+    }
+    *(unsigned short *)(pld + 2) = sign | ldexp;
+}
+
 void func_00144F42(void) {
     int func_00141FD9(...);
     func_00141FD9(2);
+}
+
+unsigned int _func_00144F4B(unsigned short cw) {
+ unsigned int r=0;
+ if(cw&1)r=0x10; if(cw&4)r|=8; if(cw&8)r|=4; if(cw&0x10)r|=2; if(cw&0x20)r|=1; if(cw&2)r|=0x80000;
+ if(cw&0xc00) switch(cw&0xc00){ case 0x400:r|=0x100;break; case 0x800:r|=0x200;break; case 0xc00:r|=0x300;break; }
+ switch(cw&0x300){ case 0:r|=0x20000;break; case 0x200:r|=0x10000;break; }
+ if(cw&0x1000)r|=0x40000;
+ return r;
+}
+
+unsigned int _func_00144FDD(unsigned int cw)
+{
+    unsigned int r = 0;
+    if (cw & 0x10) r = 1;
+    if (cw & 0x8) r |= 4;
+    if (cw & 0x4) r |= 8;
+    if (cw & 0x2) r |= 0x10;
+    if (cw & 0x1) r |= 0x20;
+    if (cw & 0x80000) r |= 2;
+    switch (cw & 0x300) {
+    case 0x100: r |= 0x400; break;
+    case 0x200: r |= 0x800; break;
+    case 0x300: r |= 0xc00; break;
+    }
+    switch (cw & 0x30000) {
+    case 0: r |= 0x300; break;
+    case 0x10000: r |= 0x200; break;
+    }
+    if (cw & 0x40000) r |= 0x1000;
+    return r;
 }
 
 unsigned int _func_00144F4B();
@@ -373,7 +433,7 @@ void _func_001451AC(void) {
   _func_00146891(-1);
 }
 
-void _func_001451B4(void) { int *_func_001460D6(...); int *_func_001460DF(...); int _func_0013EF1F(...); int _func_001439FB(...); extern int D_0037C300,D_0037C2E0; *_func_001460D6()=9; *_func_001460DF()=0; _func_0013EF1F(); int x=_func_001439FB(0x500); if(x) return; D_0037C300=x; D_0037C2E0=0x20; }
+void _func_001451B4(void) { int *_func_001460D6(...); int *_func_001460DF(...); int _func_0013EF1F(...); int _func_001439FB(...); extern int D_0037C300,D_0037C2E0; *_func_001460D6()=9; int *p=_func_001460DF(); *p=0; _func_0013EF1F(); if(_func_001439FB(0x500)) return; D_0037C300=0; D_0037C2E0=0x20; }
 
 int __cdecl func_00145235(int fh, const char *buf, unsigned int cnt)
 {
@@ -483,7 +543,7 @@ int _func_001453C0(int fh, const char *buf, unsigned int cnt)
 void func_00145447(void)
 {
   int func_00146891(int);
-  func_00146891(0);
+  func_00146891(1);
 }
 #pragma optimize("", on)
 
@@ -498,6 +558,57 @@ void _func_0014546B(int *p) { extern int D_0037B9E8; int _func_001439FB(...); ++
 int _func_001454AF(int i) { extern unsigned int D_0037C2E0; extern int *D_0037C300[]; if((unsigned int)i>=D_0037C2E0)return 0; return ((signed char*)((char*)D_0037C300[i>>5]+4))[((i&31)*40)] & 0x40; }
 
 unsigned int _func_001454D9(unsigned char *p,unsigned short v) { int func_001460D6(...); if(!p)return 0; if(v>255){ *(int*)func_001460D6()=42; return 0xffffffff; } *p=(unsigned char)v; return 1; }
+
+int __cdecl _func_00143109(int, void *, unsigned int);
+void __cdecl _func_00142E65(void *, unsigned int *, int, int, void *, void *);
+void __cdecl _func_001434F3(unsigned int, unsigned int);
+int __cdecl _func_0014615B(int *);
+void __cdecl _func_001432F6(int);
+extern int D_002E9688;
+extern "C" char D_0000FFFF;
+void _func_00145504(int op, int *exc, unsigned short *pcw)
+{
+    unsigned int cw = *pcw;
+    int flags;
+    __declspec(align(16)) struct { char pad[0x30]; double d; char pad2[8]; unsigned int f; char pad3[0x2c]; } rec;
+    switch (*exc) {
+    case 1:
+    case 5:
+        flags = 8;
+        break;
+    case 2:
+        flags = 4;
+        break;
+    case 3:
+        flags = 0x11;
+        break;
+    case 4:
+        flags = 0x12;
+        break;
+    case 7:
+        *exc = 1;
+        goto done;
+    case 8:
+        flags = 0x10;
+        break;
+    default:
+        goto done;
+    }
+    if (_func_00143109(flags, exc + 6, cw) == 0) {
+        if (op == 0x10 || op == 0x16 || op == 0x1d) {
+            rec.d = *(double *)(exc + 4);
+            rec.f = (rec.f & 0xffffffe3) | 3;
+        } else {
+            rec.f &= 0xfffffffe;
+        }
+        _func_00142E65(&rec, &cw, flags, op, exc + 2, exc + 6);
+    }
+done:
+    _func_001434F3(cw, (unsigned int)&D_0000FFFF);
+    if (*exc != 8 && D_002E9688 == 0 && _func_0014615B(exc) != 0)
+        return;
+    _func_001432F6(*exc);
+}
 
 extern unsigned int _D_0037C090;
 extern unsigned int _D_0037BCBC;
