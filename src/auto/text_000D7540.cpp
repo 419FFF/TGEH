@@ -58,6 +58,34 @@ L1:
   func_0011E4A0(x, y, x + *param_3, y + param_3[1], &A0, &B0, 0, 1.0f);
 }
 
+void func_000D7790(void)
+{
+  extern int D_0031E508;
+  int func_000688D0(...);
+  void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int param_5, char param_6);
+  int base = D_0031E508;
+  char c2 = *(char *)(base + 0xd804);
+  char c1 = *(char *)(base + 0xd805);
+  float size[2];
+  float pos[2];
+  int x, y;
+  size[0] = *(float *)(base + 0xefe4) * 40.0f;
+  size[1] = *(float *)(base + 0xefe8) * 40.0f;
+  func_000688D0();
+  char *e = (char *)(base + 0xdce9);
+  int i = 0x96;
+  do {
+    if (*(int *)(e + 7) > 1 && e[-1] == c2 && e[0] == c1) {
+      x = e[1];
+      y = e[2];
+      pos[0] = ((float)x + 0.5f) * *(float *)(base + 0xefe4) * 40.0f;
+      pos[1] = ((float)y + 0.5f) * *(float *)(base + 0xefe8) * 40.0f;
+      func_000D7540(base + 0xdcd4, pos, size, 4, 5, 0);
+    }
+    e += 0x14;
+  } while (--i);
+}
+
 void func_000D7870(signed char *p){if(p){int i=(((p[1]+p[0]*6)*0x10+p[2])*0xc+p[3])*0xc;*(int*)(D_0031E508+i+4)=0;*(int*)(p+8)=1;}}
 
 void func_000D78C0(void)
@@ -99,7 +127,7 @@ void func_000D78C0(void)
     } while (n != 0);
 }
 
-int func_000D79D0(signed char *a,signed char *b,int value){int x=(int)a[0];int y=(int)a[1];int z=(int)a[2];int w=(int)a[3];int i=(((y+x*6)*16+z)*12+w)*12;int *base=(int*)D_0031E508;int *slot=(int*)((char*)base+i+4);if(*slot==value)*slot=0;if(b[0]==1&&b[1]==5&&b[3]==11&&b[2]>=9&&b[2]<=10){*(char*)base=1;return 1;}x=(int)b[0];y=(int)b[1];z=(int)b[2];w=(int)b[3];i=(((y+x*6)*16+z)*12+w)*12;*(int*)((char*)base+i+4)=value;return *(char*)base;}
+char func_000D79D0(signed char *a,signed char *b,int value){char *base=(char*)D_0031E508;int off=(((a[0]*6+a[1])*16+a[2])*12+a[3])*12;if(*(int*)(base+off+4)==value)((int*)((char*)D_0031E508+off))[1]=0;if(b[0]==1&&b[1]==5&&b[3]==11&&b[2]>=9&&b[2]<=10){*base=1;return 1;}*(int*)((char*)D_0031E508+(((b[0]*6+b[1])*16+b[2])*12+b[3])*12+4)=value;return *base;}
 
 #pragma optimize("y", on)
 void func_000D7B60(void)
