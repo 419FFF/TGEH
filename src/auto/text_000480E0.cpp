@@ -277,10 +277,7 @@ void func_00048950(char *p, float *q, float v)
   *(float *)(p + 0x24) = 0.0f;
   func_0012EA60(p + 0x20);
   float * up = (float *)(p + 0x10);
-   up[0] = 0.0f;
-  up[1] = 1.0f;
-  up[2] = 0.0f;
-  func_0012EE00(p, (float *)up, p + 0x20);
+   func_0012EE00(p, (up[0] = 0.0f, up[1] = 1.0f, up[2] = 0.0f, up), p + 0x20);
   func_0012EA60(p);
 }
 
