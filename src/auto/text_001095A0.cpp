@@ -16,6 +16,10 @@ extern "C" __declspec(dllimport) int __stdcall NtWriteFile(int, int, int, int, v
 extern "C" __declspec(dllimport) unsigned int *HalDiskCachePartitionCount;
 extern "C" __declspec(dllimport) int __stdcall KeDelayExecutionThread(int, int, void *);
 extern "C" __declspec(dllimport) int __stdcall NtCreateEvent(int *, int, int, int);
+extern "C" __declspec(dllimport) void * __stdcall MmAllocateContiguousMemory(unsigned int);
+extern "C" __declspec(dllimport) void __stdcall MmPersistContiguousMemory(void *, unsigned int, int);
+#include <string.h>
+#pragma intrinsic(memset, memcpy, strlen)
 
 void _func_001095A0(void) { int func_001160B0(...); int func_0011D0E0(...); int func_00110760(...); extern unsigned int D_003252A8; extern unsigned int D_00325228[]; extern unsigned int D_00325268[]; unsigned int i=0; if(D_003252A8>0) do { func_001160B0(D_00325228[i]); func_0011D0E0(*(unsigned int*)((char*)D_00325268[i]+0x38)); func_00110760(D_00325268[i]); i++; } while(i<D_003252A8); D_003252A8=0; }
 
