@@ -3,9 +3,10 @@
 #include "ghidra.h"
 
 void _func_0013AD40(void *p,void *arg) {
-void _func_0011C3E0(void*);void _func_0011C3B0(void*,void*,void*);void _func_0013A120(float);extern volatile int _D_001E8878;
-if(*(int*)((char*)p+0x78)){_func_0011C3E0((char*)p+0x7c);*(int*)((char*)p+0x78)=0;}*(void**)((char*)p+0x78)=arg;if(arg)_func_0011C3B0(arg,(char*)p+0x7c,p);
-if(!*((char*)p+0x1c)){register int flags=*(int*)((char*)p+0x10);register int mode=_D_001E8878;flags|=0x40;*(int*)((char*)p+0x10)=flags;if(mode==8){void*q=*(void**)((char*)p+0x78);if(q){float v=*(float*)((char*)q+0x18);v*=*(float*)((char*)p+0x6c);_func_0013A120(v);}else _func_0013A120(*(float*)((char*)p+0x6c));}}
+void _func_0011C3E0(void*);void _func_0011C3B0(void*,void*,void*);void _func_0013A120(float);extern int _D_001E8878;
+void*old=*(void**)((char*)p+0x78);if(old){_func_0011C3E0((char*)p+0x7c);*(int*)((char*)p+0x78)=0;}
+*(void**)((char*)p+0x78)=arg;if(arg)_func_0011C3B0(arg,(char*)p+0x7c,p);
+if(!*((char*)p+0x1c)){int mode=_D_001E8878;int flags=*(int*)((char*)p+0x10)|0x40;*(int*)((char*)p+0x10)=flags;if(mode==8){void*q=*(void**)((char*)p+0x78);if(q){double d=*(float*)((char*)q+0x18);d*=*(float*)((char*)p+0x6c);_func_0013A120((float)d);}else _func_0013A120(*(float*)((char*)p+0x6c));}}
 }
 
 longdouble func_0013ADC0(int param_1)
@@ -30,8 +31,9 @@ _func_0011C3E0(p);if(*(int*)((char*)p+0x78))_func_0011C3E0((char*)p+0x7c);_func_
 }
 
 void _func_0013AE30(void) {
-extern int _D_00332B00,_D_00334C98,_D_00332B84;void _func_001AFA38(void);void _func_0013AF50(int);void _func_0013AF70(int);void _func_0013A960(void*);void _func_0013AB30(int);void __stdcall _func_001AF9D9(int,int);int __stdcall _func_001B0FA1(int);
-_func_001AFA38();int *list=(int*)_D_00332B00;if(list){int *node=list;do{int *next=(int*)node[0];int *it=(int*)node[2];if(it[0x1d/4]==0||it[0x14/4]==1){_func_0013A960(it);}else{_func_0013AF50(_D_00334C98);_func_001AF9D9(it[0x88/4],0);_func_0013AF70(_D_00334C98);if((*(unsigned char*)((char*)list+0x10)&1)==0)_func_0013AB30(it[0x24/4]);else _func_0013A960(it);}node=next;}while(node);} _func_001B0FA1(_D_00332B84);
+extern int _D_00332B00,_D_00334C98,_D_00332B84;void _func_001AFA38(void);void _func_0013AF50(int);void _func_0013AF70(int);void _func_0013A960(void*);void _func_0013AB30(int,void*);void __stdcall _func_001AF9D9(int,int*);int __stdcall _func_001B0FA1(int);
+int st;
+_func_001AFA38();int *node=(int*)_D_00332B00;if(node){do{int *next=(int*)node[0];char *it=(char*)node[2];if(it[0x1d]==0||*(int*)(it+0x14)==1){_func_0013A960(it);}else{_func_0013AF50(_D_00334C98);_func_001AF9D9(*(int*)(it+0x88),&st);_func_0013AF70(_D_00334C98);if((st&1)==0)_func_0013AB30(*(int*)(it+0x24),it);else _func_0013A960(it);}node=next;}while(node);} _func_001B0FA1(_D_00332B84);
 }
 
 extern "C" __declspec(dllimport) void __stdcall RtlInitializeCriticalSection(void*);
@@ -67,14 +69,23 @@ void func_0013AF70(void *param_1)
 
 int __stdcall func_0013AF90(int *a0) { ((void (__cdecl *)(int))a0[2])(a0[3]); return 0; }
 
-void _func_0013AFB0(int rate) {
-extern int _D_00334E14; extern void *__imp__RtlEnterCriticalSection,*__imp__RtlLeaveCriticalSection; extern void* _func_00116A90(int,int,int); extern int __stdcall _func_0010BA25(int,int,int,int,int,int); extern int __stdcall _func_0013AF90(int*);
-if(rate<0x8000) rate=0x8000;
+void *_func_0013AFB0(int a, int b, unsigned int size) {
+extern int _D_00334E14; extern void *__imp__RtlEnterCriticalSection,*__imp__RtlLeaveCriticalSection; extern void* _func_00116A90(int,int,int); extern int __stdcall _func_0010BA25(int,unsigned int,void*,void*,int,void*); extern int __stdcall _func_0013AF90(int*);
+extern volatile int _D_00334E10; extern int *_D_00334DC0[];
+if(size<0x8000) size=0x8000;
 ((void (__stdcall *)(void*))__imp__RtlEnterCriticalSection)(&_D_00334E14);
-void*p=_func_00116A90(0x118,1,1);
+int *p=(int*)_func_00116A90(0x118,1,1);
+p[2]=a;
+p[0]=_func_0010BA25(0,size,(void*)_func_0013AF90,p,0,p+1);
+int n=_D_00334E10+1;
+int i=_D_00334E10;
+p[3]=b;
+p[0x90/4]=0;
+p[0x94/4]=-1;
+_D_00334DC0[i]=p;
+_D_00334E10=n;
 ((void (__stdcall *)(void*))__imp__RtlLeaveCriticalSection)(&_D_00334E14);
-_func_0010BA25((int)p, rate,0,0,0,0);
-_func_0013AF90((int*)p);
+return p;
 }
 
 int _func_0013B050(void)
@@ -111,21 +122,25 @@ void _func_0013B0B0(int *param_1, int param_2)
 
 void _func_0013B140(void *param_1)
 {
-    extern int _D_00334E14, _D_00334E10;
-    extern int _D_00334DC0[], _D_00334DBC[];
+    extern int _D_00334E14;
+    extern volatile unsigned int _D_00334E10;
+    extern int _D_00334DC0[];
+    extern volatile int _D_00334DBC[];
     extern void (__stdcall *__imp__RtlEnterCriticalSection)(void *);
     extern void (__stdcall *__imp__RtlLeaveCriticalSection)(void *);
     void __stdcall _func_0010B7F8(int);
     void _func_00116FB0(int);
-    int i, n;
+    unsigned int i;
     (*__imp__RtlEnterCriticalSection)(&_D_00334E14);
     _func_0010B7F8(*(int *)param_1);
     _func_00116FB0((int)param_1);
-    n=_D_00334E10;
-    for(i=0;i<n;i++) if((void *)_D_00334DC0[i]==param_1) break;
-    if(i<n) {
-        for(;i<n-1;i++) _D_00334DBC[i]=_D_00334DC0[i+1];
-        _D_00334E10=n-1;
+    for(i=0;i<_D_00334E10;) {
+        int v=_D_00334DC0[i++];
+        if((void *)v==param_1) {
+            for(;i<_D_00334E10;i++) _D_00334DBC[i]=_D_00334DC0[i];
+            _D_00334E10--;
+            break;
+        }
     }
     (*__imp__RtlLeaveCriticalSection)(&_D_00334E14);
 }
@@ -319,7 +334,25 @@ void __cdecl _func_0013B7E0(int a, unsigned int b)
   *(char *)(p + 1) = D_001DFA20;
 }
 
-void _func_0013BA90(void){extern double _D_0014001C(void);extern float _D_001D27B8,_D_001DF7D8;extern int _D_00334E34;int _func_001313C0(float);float v=(float)-_D_0014001C();if(v<=_D_001D27B8){if(v<_D_001DF7D8)v=-10000.0f;}else v=0.0f;_D_00334E34=_func_001313C0(v);if(_D_00334E34>0){_D_00334E34=0;return;}if(_D_00334E34< -10000)_D_00334E34=-10000;}
+void _func_0013BA90(void) {
+    extern double _D_0014001C(void);
+    extern float _D_001D27B8;
+    extern float _D_001DF7D8;
+    extern int _D_00334E34;
+    int _func_001313C0(float);
+    float value = (float)-_D_0014001C();
+    if (value <= _D_001D27B8) {
+        if (value < _D_001DF7D8)
+            value = -10000.0f;
+    } else {
+        value = 0.0f;
+    }
+    _D_00334E34 = _func_001313C0(value);
+    if (_D_00334E34 > 0)
+        _D_00334E34 = 0;
+    else if (_D_00334E34 < -10000)
+        _D_00334E34 = -10000;
+}
 
 void func_0013BB20(void) {
     extern char D_00334F50;
