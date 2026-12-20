@@ -114,17 +114,18 @@ float func_00068EA0(float a, float b, int p)
   void func_0012EE00(float *, float *, float *);
   float func_0012EA60(float *);
   float func_00131260(float);
+  float t;
   float v[3], u[3], w[3];
-  float s, f;
+  volatile float f;
   func_0012E6D0(v, p + 0x10, p);
   func_0012E6D0(u, p + 0x20, p);
   func_0012EE00(w, v, u);
   func_0012EA60(w);
-  s = w[2];
-  if (s > D_001D27B0) s = 1.0f;
-  else if (s < D_001D2D4C) s = -1.0f;
-  f = func_00131260(s);
-  if (s >= D_001D27B8 && (f < a || (f >= a && f <= b && f != b)))
+  if (w[1] > D_001D27B0) w[1] = 1.0f;
+  else if (w[1] < D_001D2D4C) w[1] = -1.0f;
+  t = w[1];
+  f = func_00131260(w[1]);
+  if (!(t < D_001D27B8) && ((f < a) || (f >= a && f <= b)))
     return D_001D27B0;
   return D_001D27B8;
 }
