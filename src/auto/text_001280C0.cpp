@@ -428,6 +428,33 @@ void func_00128DB0(int a0) {
     D_00331B08 = a0;
 }
 
+void _func_00128DC0(int a)
+{
+  extern int D_00331AE0;
+  int _func_0013ADF0(...);int _func_0011C3E0(...);int _func_0011C3B0(...);int _func_0011B990(...);int _func_0011BAE0(...);
+  int e;
+  if (*(int *)(a + 0xf0) != 0) {
+    _func_0013ADF0(*(int *)(a + 0xf0));
+    *(int *)(a + 0xf0) = 0;
+  }
+  e = a + 0xe0;
+  _func_0011C3E0(e);
+  _func_0011C3B0(&D_00331AE0, e, a);
+  if (*(int *)(a + 0xf0) != 0) {
+    _func_0013ADF0(*(int *)(a + 0xf0));
+    *(int *)(a + 0xf0) = 0;
+  }
+  if (*(int *)(a + 0xec) != 0) {
+    if (*(unsigned char *)(a + 0x21) & 0x40)
+      _func_0011BAE0(*(int *)(a + 0xec));
+    else
+      _func_0011B990(*(int *)(a + 0xec));
+    *(int *)(a + 0xec) = 0;
+  }
+  *(int *)(a + 0x104) = -1;
+  _func_0011C3E0(e);
+}
+
 void func_00128E60(void)
 {
   extern int D_00331B00, D_00331ADC, D_00331AE0, D_00331AE4, D_00331AF8;
@@ -494,6 +521,17 @@ void func_00128EE0(int param_1, unsigned int *param_2)
       pi = pi + 4;
     } while (local_4 < *(unsigned short *)((char *)puVar2 + 0x68));
   }
+}
+
+extern float D_001E7D70[26][3];
+void func_00129000(int *p, volatile float x, volatile float y, volatile float z)
+{
+    unsigned i;
+    for (i = 0; i < 26; i += 2) {
+        ((float *)p[2])[p[1] * 26 + i] = (float)(x * (double)D_001E7D70[i][0] + y * (double)D_001E7D70[i][1] + z * (double)D_001E7D70[i][2]);
+        ((float *)p[2])[p[1] * 26 + i + 1] = (float)(x * (double)D_001E7D70[i + 1][0] + y * (double)D_001E7D70[i + 1][1] + z * (double)D_001E7D70[i + 1][2]);
+    }
+    p[1]++;
 }
 
 // Prototypes
