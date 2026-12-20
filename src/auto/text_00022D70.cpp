@@ -11,6 +11,10 @@ extern float _D_001E461C,_D_001D27B8,_D_001D27B0;
 extern int _D_001D2950,_D_001D34FC,_D_001D34E0,_D_001D3448,_D_0000FFFF,_D_0030809C;
 int _func_00099EB0(...),_func_00022BD0(...),_func_000A1D10(...),_func_00110420(...),_func_000F8F40(...),_func_00110480(...),_func_000A1F50(...),_func_000A22B0(...),_func_00115100(...),_func_00115170(...),_func_00110060(...),_func_0012F2E0(...),_func_00130590(...),_func_001105E0(...),_func_00110330(...),_func_00110000(...),_func_000F8FA0(...),_func_00014DB0(...);
 float _func_000A1EE0(...);
+int _func_000120B0(...),_func_0004F290(...),_func_00014D90(...),_func_00047960(...),_func_0004F1D0(...),_func_000A2370(...),_func_000473B0(...),_func_0012F120(...),_func_00068DA0(...),_func_0013E469(...),_func_00103210(...),_func_00103990(...),_func_0012F5B0(...),_func_0012E590(...),_func_00069540(...),_func_0012F7A0(...),_func_00069E60(...),_func_0012E6D0(...),_func_0012F610(...),_func_0012E650(...);
+float _func_00011D40(...),_func_00022C10(...),_func_000A2310(...),_func_00012070(...),_func_00131210(...);
+extern int D_001D34CC,D_001D34B4,D_001D3498,D_001D347C,D_001D3468,D_001D3454,D_001D3430,D_001D3408,D_001D3420,D_001D2B50,D_001D2C4C;
+extern float D_001D27EC,D_001D342C,D_001D286C,D_001D341C,D_001D3418;
 
 void func_00022D70(int param_1, uint *param_2) { int func_000120B0(...); int func_00011D40(...); extern undefined4 D_001D29F4; int func_0004F290(...); int func_00014D90(...); int func_00110330(...); uint uVar1; longdouble lVar2; if (((int)*param_2 < 9) && (*(char *)(param_1 + 0x174) != '\0')) { *(undefined1 *)(param_1 + 0x174) = 0; func_000120B0(param_1 + 0x150,0x3f800000,1,1); lVar2 = (longdouble)func_00011D40(param_1); *(float *)param_2[0xac] = (float)((longdouble)*(float *)param_2[0xac] - lVar2); if (*(float *)param_2[0xac] < D_001D29F4 != (*(float *)param_2[0xac] == D_001D29F4)) { func_0004F290(param_1); *param_2 = 9; uVar1 = *param_2; if (param_2[0xaf] == 0) goto LAB_000020b8; func_00014D90(param_2[0xaf]); func_00110330(*(undefined4 *)(param_2[0xaf] + 0x2c),0); param_2[0xaf] = 0; } } uVar1 = *param_2; if (0xc < uVar1) return; LAB_000020b8: if (param_1 == 109) return; }
 
