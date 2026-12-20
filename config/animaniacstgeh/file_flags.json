@@ -20,6 +20,9 @@
   "src/auto/text_0001BE60.cpp": [
     "/Op"
   ],
+  "src/auto/text_00022020.cpp": [
+    "/Oy-"
+  ],
   "src/auto/text_00023CF0.cpp": [
     "/Oy-"
   ],
@@ -48,6 +51,9 @@
     "/Op"
   ],
   "src/auto/text_00030F10.cpp": [
+    "/Oy-"
+  ],
+  "src/auto/text_000328C0.cpp": [
     "/Oy-"
   ],
   "src/auto/text_00033EB0.cpp": [
@@ -108,6 +114,12 @@
   "src/auto/text_0004CB90.cpp": [
     "/Oy-"
   ],
+  "src/auto/text_00050860.cpp": [
+    "/Oy-"
+  ],
+  "src/auto/text_00051230.cpp": [
+    "/Oy-"
+  ],
   "src/auto/text_00051E50.cpp": [
     "/Oy-",
     "/GS"
@@ -148,6 +160,9 @@
     "/GS",
     "/Oy-"
   ],
+  "src/auto/text_00069AC0.cpp": [
+    "/Oy-"
+  ],
   "src/auto/text_0006A4A0.cpp": [
     "/Oy-",
     "/Od",
@@ -186,6 +201,12 @@
     "/Oy-",
     "/Od"
   ],
+  "src/auto/text_0007D780.cpp": [
+    "/Oy-"
+  ],
+  "src/auto/text_0007E720.cpp": [
+    "/Oy-"
+  ],
   "src/auto/text_0008D870.cpp": [
     "/Oy-"
   ],
@@ -197,6 +218,9 @@
     "/Od"
   ],
   "src/auto/text_000A0780.cpp": [
+    "/Oy-"
+  ],
+  "src/auto/text_000A42E0.cpp": [
     "/Oy-"
   ],
   "src/auto/text_000A6570.cpp": [
@@ -222,6 +246,9 @@
     "/Oy-"
   ],
   "src/auto/text_000B7840.cpp": [
+    "/Oy-"
+  ],
+  "src/auto/text_000B81B0.cpp": [
     "/Oy-"
   ],
   "src/auto/text_000B8570.cpp": [
@@ -258,6 +285,9 @@
   "src/auto/text_000CBA10.cpp": [
     "/Oy-"
   ],
+  "src/auto/text_000D1220.cpp": [
+    "/Oy-"
+  ],
   "src/auto/text_000D2040.cpp": [
     "/Oy-"
   ],
@@ -280,11 +310,20 @@
   "src/auto/text_000E45C0.cpp": [
     "/Oy-"
   ],
+  "src/auto/text_000E5040.cpp": [
+    "/Oy-"
+  ],
+  "src/auto/text_000E5AC0.cpp": [
+    "/Oy-"
+  ],
   "src/auto/text_000E7120.cpp": [
     "/Oy-"
   ],
   "src/auto/text_000E7E40.cpp": [
     "-/arch:SSE"
+  ],
+  "src/auto/text_000E8AB0.cpp": [
+    "/Oy-"
   ],
   "src/auto/text_000E9970.cpp": [
     "/Oy-"
@@ -347,6 +386,9 @@
   ],
   "src/auto/text_00118240.cpp": [
     "/GS"
+  ],
+  "src/auto/text_00125560.cpp": [
+    "/Oy-"
   ],
   "src/auto/text_00129CA0.cpp": [
     "/Oy-"
