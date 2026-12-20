@@ -37,6 +37,7 @@ void _func_0009D3E0(void*);
 void _func_0009F840(int);
 void _func_000F33B0(int);
 extern int _D_001E4618;
+#pragma optimize("y", on)
 void _func_00027E00(void* arg)
 {
     extern char *_D_00307DF8; extern float _D_001D37FC, _D_001D332C, _D_001D27B0, _D_001D290C, _D_001D2BF8, _D_001D3330, _D_001D27FC, _D_001D27EC, _D_001D37D0, _D_001D2B64, _D_001E461C, _D_001D2808, _D_00307DB4;
