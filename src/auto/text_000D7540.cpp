@@ -13,11 +13,11 @@ void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int
   int func_00133F30(...);
   int func_001383B0(...);
   float B[2], A[2];
-  float x, y;
+  float p[2];
   T_000D7540 t;
 
-  x = *param_2 - *param_3 * 0.5f;
-  y = param_2[1] - param_3[1] * 0.5f;
+  p[0] = *param_2 - *param_3 * 0.5f;
+  p[1] = param_2[1] - param_3[1] * 0.5f;
   switch (param_6) {
   case 0:
     A[0] = 0.0f;
@@ -54,7 +54,7 @@ L1:
   t.f4c = 0;
   func_00133F30(&t);
   func_001383B0();
-  func_0011E4A0(x, y, x + *param_3, y + param_3[1], A, B, 0, 1.0f);
+  func_0011E4A0(p[0], p[1], p[0] + *param_3, p[1] + param_3[1], A, B, 0, 1.0f);
 }
 
 extern "C" double __cdecl fabs(double);
