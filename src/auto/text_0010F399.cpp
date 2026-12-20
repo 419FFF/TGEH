@@ -86,13 +86,13 @@ void func_0010F7F0(int obj,int *node)
  if((int)entry<(int)node)func_00116FB0(node);else func_00116FB0(entry);
 }
 
-int func_0010F8A0(void)
+bool func_0010F8A0(void)
 {
  extern int *D_00326124;extern int D_0032531C[];int func_00116FB0(...);
  int *prev=0,*p=D_00326124,*next,*owner;unsigned int type;int fn;
- if(p){do{next=(int*)p[3];if((short)p[1])*(short*)(p+1)=(short)p[1]-1;if((short)p[1]==0){owner=(int*)*p;if(prev)prev[3]=(int)next;else D_00326124=next;func_00116FB0(*(int*)((char*)owner+0x28));type=*(unsigned char*)((char*)owner+0x22);fn=*(int*)((char*)D_0032531C+type*0x1c);if(fn)((void(*)(int))fn)((int)owner);func_00116FB0((int)owner);}else prev=p;p=next;}while(p);}
- if(D_00326124==0)return 0;
- return 1;
+ if(p){do{next=(int*)p[3];if(*(unsigned short*)(p+1)>0)*(unsigned short*)(p+1)=*(unsigned short*)(p+1)-1;if(*(unsigned short*)(p+1)==0){owner=(int*)*p;if(prev)prev[3]=(int)next;else D_00326124=next;func_00116FB0(*(int*)((char*)owner+0x28));type=*(unsigned char*)((char*)owner+0x22);fn=*(int*)((char*)D_0032531C+type*0x1c);if(fn)((void(*)(int))fn)((int)owner);func_00116FB0((int)owner);}else prev=p;p=next;}while(p);
+ if(D_00326124)return true;}
+ return false;
 }
 
 void func_0010F930(int param_1)
