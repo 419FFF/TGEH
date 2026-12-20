@@ -22,6 +22,8 @@ extern int D_00314B24;
 extern int D_00308158;
 extern int D_003251A8;
 
+#define SLOT(sym, i) (*(int *)((char *)&(sym) + (i) * 0x1f0))
+
 #pragma optimize("y", on)
 void func_000BBB90(void) {}
 
