@@ -372,7 +372,7 @@ void func_000C47A0(void)
 {
     extern unsigned char D_00315C90;
     extern float D_00316020, D_00314FA8, D_00316024, D_00314FAC, D_001E461C, D_001D2808, D_001D27B0, D_001D2D4C;
-    extern volatile float D_001D9CD4;
+    
     extern int D_00313B34, D_00313AD0;
     extern char* D_00307D08;
     if (D_00315C90) {
@@ -380,8 +380,8 @@ void func_000C47A0(void)
         D_00316024 = D_00314FAC;
         D_00314FA8 += D_001E461C * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313B34 * 0x18) * D_001D2808;
         D_00314FAC += D_001E461C * *(float*)(*(char**)(D_00307D08 + 0x10) + D_00313AD0 * 0x18) * D_001D2808;
-        D_00314FA8 *= D_001D9CD4;
-        D_00314FAC *= D_001D9CD4;
+        D_00314FA8 *= 0.965f;
+        D_00314FAC *= 0.965f;
         if (D_00314FA8 > D_001D27B0)
             D_00314FA8 = 1.0f;
         else if (D_00314FA8 < D_001D2D4C)
