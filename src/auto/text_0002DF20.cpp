@@ -188,7 +188,7 @@ void func_0002E990(int param_1, char param_2)
 
 typedef unsigned int u32;
 extern int func_00110060(...),func_0012F7A0(...),func_0012F4C0(...),func_00112250(...);
-bool func_0002EB20(int a,int b,int *p) { extern int func_00110060(...),func_0012F7A0(...),func_0012F4C0(...),func_00112250(...); struct T { int h[2]; float m[12]; float pos[3]; }; char out[0x34]; T t; __declspec(align(16)) float v[4]; func_00110060(p[11],&t); v[0]=((float*)p)[16]; v[1]=((float*)p)[17]; v[2]=((float*)p)[18]; func_0012F7A0(v,t.m); t.pos[0]=v[0]; t.pos[1]=v[1]; t.pos[2]=v[2]; func_0012F4C0(out,a,t.m); return (bool)(char)func_00112250(p+12,out,b); }
+bool func_0002EB20(int a,int b,int *p) { extern int func_00110060(...),func_0012F7A0(...),func_0012F4C0(...),func_00112250(...); __declspec(align(16)) float v[4]; __declspec(align(16)) float m[16]; __declspec(align(16)) char out[0x40]; func_00110060(p[11],m); v[0]=((float*)p)[16]; v[1]=((float*)p)[17]; v[2]=((float*)p)[18]; func_0012F7A0(v,m); m[12]=v[0]; m[13]=v[1]; m[14]=v[2]; func_0012F4C0(out,a,m); return (bool)(char)func_00112250(p+12,out,b); }
 
 bool func_0002EBB0(int a, int b, int *p)
 {
