@@ -21,36 +21,37 @@ void func_000DA370(void)
   float func_000DA320(float, float);
   S_000DA370 *p = (S_000DA370 *)(D_0031E514 + 0x910);
   float *tbl = *(float **)(D_00307D08 + 0x10);
-  float u1 = tbl[D_00313B34 * 6];
-  float u2 = tbl[D_00313AD0 * 6];
-  float r = 0.0f;
-  float s = 0.0f;
+  struct { float a, r, s, u1, u2; } values;
+  values.u1 = tbl[D_00313B34 * 6];
+  values.u2 = tbl[D_00313AD0 * 6];
+  values.r = 0.0f;
+  values.s = 0.0f;
   float *q;
   int i;
-  float a = func_00131610(p->x10, p->x14);
-  float b = func_00131610(u1, u2);
-  float c = func_000DA320(b, a);
+  values.a = func_00131610(p->x10, p->x14);
+  float c = func_000DA320(values.a, func_00131610(values.u1, values.u2));
   float dt = D_00307DB4 - p->t18;
   if (dt > D_001D27B8) {
-    r = c / dt;
+    values.r = c / dt;
   }
-  p->samples[p->idx] = r;
+  p->samples[p->idx] = values.r;
   p->idx = (char)((p->idx + 1) % 16);
   q = p->samples;
   i = 16;
   do {
-    s = s + *q;
+    values.s = values.s + *q;
     q++;
     i--;
   } while (i != 0);
-  s = s * D_001D6744;
-  p->x10 = u1;
-  p->x14 = u2;
-  p->f4 = s;
-  p->t18 = D_00307DB4;
-  s = s * D_001D2BB4;
-  p->f8 = s;
-  p->fc = s * D_001D28C0;
+  values.s = values.s * D_001D6744;
+  p->x10 = values.u1;
+  p->x14 = values.u2;
+  int now = *(int *)&D_00307DB4;
+  p->f4 = values.s;
+  float scaled = values.s * D_001D2BB4;
+  *(int *)&p->t18 = now;
+  p->f8 = scaled;
+  p->fc = scaled * 0.3f;
 }
 
 void func_000DA480(void)
@@ -138,7 +139,7 @@ void func_000DA6A0(void)
   float f, g;
   float v[3];
   int m9c[3];
-  __declspec(align(16)) int m90[12];
+  int m90[12];
   int m60[4];
   __declspec(align(16)) int m50[19];
 
