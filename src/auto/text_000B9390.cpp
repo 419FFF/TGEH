@@ -22,7 +22,79 @@ extern void func_00107C40(int,int,int);
 extern void func_000B6BE0(void);
 extern char func_000400D0(void);
 extern void func_000B6C80(void);
-extern int D_001D904C; extern int D_003142A0; extern int D_001D9040; extern int D_00313F30; extern int D_001D9034; extern int D_00314130; extern int D_001D9014; extern int D_00313F90; extern int D_001D9004; extern int D_00314180; extern int D_001D9024; extern int func_0009CBE0(int); extern int func_001105E0(int,int,int); extern int func_0009D280(int); extern int func_0001B3F0(int); extern int func_0013E469(int*,int,int); void func_000B9690(void){ volatile char buffer[0x234]; for(int i=0;i<0x234;i++)buffer[i]=0; int x=func_0009CBE0(D_001D904C); func_001105E0(*(int*)((char*)x+0x2c),D_003142A0,0); x=func_0009CBE0(D_001D9040); func_001105E0(*(int*)((char*)x+0x2c),D_00313F30,0); x=func_0009CBE0(D_001D9034); func_001105E0(*(int*)((char*)x+0x2c),D_00314130,0); int*a=(int*)buffer; for(int i=0;i<3;i++){ func_0013E469(a,D_001D9024,1); x=func_0009CBE0((int)&a[2]); func_001105E0(*(int*)((char*)x+0x2c),D_003142A0,0); func_0009D280(x); func_0001B3F0(x); func_0013E469(a,D_001D9014,1); x=func_0009CBE0((int)&a[2]); func_001105E0(*(int*)((char*)x+0x2c),D_00313F90,0); func_0009D280(x); func_0001B3F0(x); func_0013E469(a,D_001D9004,1); x=func_0009CBE0((int)&a[2]); func_001105E0(*(int*)((char*)x+0x2c),D_00314180,0); func_0009D280(x); func_0001B3F0(x);} if(i==10) buffer[0]=10; }
+extern char D_001D904C[],
+            D_001D9040[],
+            D_001D9034[],
+            D_001D9024[],
+            D_001D9014[],
+            D_001D9004[],
+            D_001D915C[],
+            D_001D9144[],
+            D_001D5814[],
+            D_001D8F94[],
+            D_001D8F88[],
+            D_001D9138[],
+            D_001D9120[],
+            D_001D910C[],
+            D_001D9100[],
+            D_001D90F0[],
+            D_001D90E0[],
+            D_001D90D4[],
+            D_001D2B20[],
+            D_001D90CC[],
+            D_001D90C0[],
+            D_001D8F64[],
+            D_001D8F58[],
+            D_001D8FB8[],
+            D_001D8FD4[],
+            D_001D90B0[],
+            D_001D90A4[],
+            D_001D9098[],
+            D_001D908C[],
+            D_001D9080[],
+            D_001D8F20[],
+            D_001D8FF4[],
+            D_001D9078[];
+extern float D_003142A0[], D_00313F30[], D_00314130[];
+extern float D_00314060[][16], D_00313F90[][16], D_00314180[][16];
+extern int D_003142F0, D_003142F8, D_0031428C, D_00314290, D_00314294;
+extern char D_003142E8;
+extern float D_00313F70[3], D_00313F80, D_00313F28, D_00307DB4;
+extern int D_003142E0, D_00314050, D_00313F24, D_0031429C, D_00313F20, D_00314174;
+extern int D_00307DF8;
+extern float D_00314054, D_00314170, D_00314058, D_00314298, D_002EEE40;
+
+extern int func_0009CBE0(...);
+extern int func_001105E0(...);
+extern int func_0009D280(int);
+extern int func_0001B3F0(int);
+extern int func_0013E469(...);
+extern char *func_00116A90(int, int, int);
+extern void func_000D52C0(int *, char *, int *);
+extern int *func_0009C7A0(int, char *, int);
+extern void func_001100A0(int, int *);
+extern void func_0012F7A0(float *, int);
+extern int func_00110060(...);
+extern void func_0012FE20(float *, float, float, float);
+extern void func_00110000(int);
+extern int func_0009C590(...);
+extern void func_000F9C00(int, char *);
+extern void func_00110330(int, int);
+extern void func_00102E80(int);
+extern char func_000B8850();
+extern int func_00103210(...);
+extern int func_00103990(...);
+extern void func_001031A0(int, int);
+extern void func_00044C90(int, float *);
+extern void func_0005CCC0(int);
+extern void func_000B7190();
+extern void func_001007B0(int);
+extern void func_000B5520(int);
+extern void func_000B54A0(int);
+extern void func_000B54B0(int);
+extern void func_000687C0(char *);
+
+void func_000B9690(void){ volatile char buffer[0x234]; for(int i=0;i<0x234;i++)buffer[i]=0; int x=func_0009CBE0(D_001D904C); func_001105E0(*(int*)((char*)x+0x2c),D_003142A0,0); x=func_0009CBE0(D_001D9040); func_001105E0(*(int*)((char*)x+0x2c),D_00313F30,0); x=func_0009CBE0(D_001D9034); func_001105E0(*(int*)((char*)x+0x2c),D_00314130,0); int*a=(int*)buffer; for(int i=0;i<3;i++){ func_0013E469(a,D_001D9024,1); x=func_0009CBE0((int)&a[2]); func_001105E0(*(int*)((char*)x+0x2c),D_003142A0,0); func_0009D280(x); func_0001B3F0(x); func_0013E469(a,D_001D9014,1); x=func_0009CBE0((int)&a[2]); func_001105E0(*(int*)((char*)x+0x2c),D_00313F90,0); func_0009D280(x); func_0001B3F0(x); func_0013E469(a,D_001D9004,1); x=func_0009CBE0((int)&a[2]); func_001105E0(*(int*)((char*)x+0x2c),D_00314180,0); func_0009D280(x); func_0001B3F0(x);} if(i==10) buffer[0]=10; }
 
 void func_000B9E10(void) {
  int *p=(int*)D_00314240;
