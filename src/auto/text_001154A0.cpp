@@ -24,7 +24,7 @@ int func_00115510(int param_1)
   return result;
 }
 
-void func_00115570(int param_1) { int func_0013AF50(...);int func_0013AF70(...);int func_0011C3E0(...);int func_0011BAE0(...);int func_0011B990(...);extern int _D_0032615C;func_0013AF50(_D_0032615C);int edi=param_1;int eax=*(int*)(edi+0x34);if(eax){int esi;do{esi=*(int*)(eax+8);int x=*(int*)(esi+0x28);if(x){func_0011C3E0((char*)esi+0x1c);*(int*)(esi+0x28)=0;}eax=*(int*)(edi+0x34);}while(eax);func_0013AF70(_D_0032615C);}if(*(unsigned char*)(edi+0x14)&1)func_0011BAE0(*(int*)(edi+0x30));else func_0011B990(*(int*)(edi+0x30));}
+void func_00115570(int param_1) { int func_0013AF50(...);int func_0013AF70(...);int func_0011C3E0(...);int func_0011BAE0(...);int func_0011B990(...);extern int _D_0032615C;func_0013AF50(_D_0032615C);int edi=param_1;while(*(int*)(edi+0x34)){int esi=*(int*)(*(int*)(edi+0x34)+8);if(*(int*)(esi+0x28)){func_0011C3E0((char*)esi+0x1c);*(int*)(esi+0x28)=0;}}func_0013AF70(_D_0032615C);char f=*(char*)(edi+0x14);if(f&1)func_0011BAE0(*(int*)(edi+0x30));else func_0011B990(*(int*)(edi+0x30));}
 
 void func_001155F0(int param_1, int param_2, undefined4 param_3)
 {
