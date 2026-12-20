@@ -190,26 +190,31 @@ void func_000D7DE0(void)
  }
 }
 
-#pragma optimize("y", off)
+#pragma optimize("y", on)
 void func_000D7E40(void)
 {
     extern int D_0031E508;
-    extern float D_001D313C;
     int func_000688D0(...);
     int func_000D7540(...);
     int object = D_0031E508;
-    float coords[4];
+    __declspec(align(8)) float coords[4];
     int i;
+    int n;
+    float x;
+    coords[2] = *(float *)(object + 0xefe4) * 40.0f;
     coords[0] = 40;
     coords[1] = 56;
-    coords[2] = *(float *)(object + 0xefe4) * D_001D313C;
-    coords[3] = *(float *)(object + 0xefe8) * D_001D313C;
+    coords[3] = *(float *)(object + 0xefe8) * 40.0f;
     func_000688D0();
     i = 0;
-    while (i < *(int *)(object + 0xdaa0)) {
-        func_000D7540(object + 0xd80c, coords + 2, coords, 4, 5, 0);
-        coords[0] = coords[0] + D_001D313C;
-        i = i + 1;
+    if (*(int *)(object + 0xdaa0) > 0) {
+        do {
+            func_000D7540(object + 0xd80c, coords, coords + 2, 4, 5, 0);
+            x = coords[0] + 40.0f;
+            n = *(int *)(object + 0xdaa0);
+            i++;
+            coords[0] = x;
+        } while (i < n);
     }
 }
 #pragma optimize("", on)
