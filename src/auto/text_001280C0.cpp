@@ -93,7 +93,6 @@ void func_001280C0(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
 
 int _func_00128450(char *param_1)
 {
-    extern char D_001DF6F4[5];
     char func_00131A10(...);
     int func_00126120(...);
     int func_001356B0(...);
@@ -105,27 +104,10 @@ int _func_00128450(char *param_1)
     int func_00135280(...);
     void func_00116FB0(...);
     char buf[256];
-    char *p, *d;
-    char c;
-    int len, iVar7, uVar5, uVar6;
-    p = param_1;
-    do {
-        c = *p;
-        p[buf - param_1] = c;
-        p++;
-    } while (c != 0);
-    p = buf;
-    do {
-        c = *p++;
-    } while (c != 0);
-    len = p - (buf + 1);
-    buf[len - 3] = 0;
-    d = buf - 1;
-    do {
-        c = *++d;
-    } while (c != 0);
-    *(int *)d = *(int *)D_001DF6F4;
-    d[4] = D_001DF6F4[4];
+    int iVar7, uVar5, uVar6;
+    strcpy(buf, param_1);
+    buf[strlen(buf) - 3] = 0;
+    strcat(buf, "btga");
     if (func_00131A10(buf)) {
         uVar5 = func_00126120(buf);
         uVar6 = func_001356B0(uVar5);
