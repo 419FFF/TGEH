@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include <string.h>
 struct Blk64 { int d[16]; };
+struct Vec4 { float x, y, z, w; };
 extern int D_002F82F8;
 extern float D_001D28E4;
 
@@ -35,38 +36,43 @@ char _func_00069AC0(int a, int *b, int c, float *out){
  return found;
 }
 
-char _func_00069C00(int a, int *b, int c, float *out){
- int func_00110060(...); int func_0012F810(...); char func_0011B020(...); int func_0012F7A0(...);
- char mtx[0x4c]; int r[4]; char m1[16]; char m2[16]; int cur[4];
- char found=0;
- int i=0;
- cur[0]=b[0]; cur[1]=b[1]; cur[2]=b[2]; cur[3]=b[3];
- if(*(int*)(c+0x96c)!=0){
-  int *p=(int*)(c+4);
-  do{
-   if(p[1]!=0&&p[0]!=0&&*(char*)(p[1]+0x13)==0x24){
-    func_00110060(p[0],mtx);
-    func_0012F810(m1,a,mtx);
-    func_0012F810(m2,cur,mtx);
-    if(func_0011B020(p[0],m1,m2,r,0,0)){
-     func_0012F7A0(r,mtx);
-     cur[0]=r[0]; cur[1]=r[1]; cur[2]=r[2];
-     found=1;
+#pragma optimize("y", on)
+#pragma intrinsic(memcpy)
+char _func_00069C00(int a, int *b, int c, float *out)
+{
+ int func_00110060(...), func_0012F810(...), func_0012F7A0(...);
+ char func_0011B020(...);
+ __declspec(align(16)) float v[4];
+ float t[4], m1[4], m2[4], m3[16];
+ int *p;
+ char found = 0;
+ int i = 0;
+ memcpy(v, b, sizeof(v));
+ if (*(int *)(c + 0x96c)) {
+  p = (int *)(c + 4);
+  do {
+   if (p[1] && p[0] && *(char *)(p[1] + 0x13) == 0x24) {
+    func_00110060(p[0], m3);
+    func_0012F810(m1, a, m3);
+    func_0012F810(m2, v, m3);
+    if (func_0011B020(p[0], m1, m2, t, 0, 0)) {
+     func_0012F7A0(t, m3);
+     v[0] = t[0]; v[1] = t[1]; v[2] = t[2];
+     found = 1;
     }
    }
-   i++; p+=3;
-  }while(i!=*(int*)(c+0x96c));
-  if(found){
-   out[0]=*(float*)&cur[0]; ((int*)out)[1]=cur[1]; ((int*)out)[2]=cur[2];
-  }
+   i++; p += 3;
+  } while (i != *(int *)(c + 0x96c));
+  if (found) { out[0] = v[0]; out[1] = v[1]; out[2] = v[2]; }
  }
  return found;
 }
-
+#pragma optimize("", on)
 char _func_00069D30(int a, int *b, int c, float *out){
  int func_00110060(...); int func_0012F810(...); char func_0011B020(...); int func_0012F7A0(...);
- int cur[4]; int r[4]; char m1[16]; char m2[16]; char mtx[0x4c];
- char found=0;
+ __declspec(align(16)) int cur[4]; int r[4]; char m2[16]; char m1[16]; char mtx[0x40];
+ char hit=0;
+ volatile char found=hit;
  int i=0;
  cur[0]=b[0]; cur[1]=b[1]; cur[2]=b[2]; cur[3]=b[3];
  if(*(int*)(c+0x96c)!=0){
@@ -84,14 +90,15 @@ char _func_00069D30(int a, int *b, int c, float *out){
    }
    i++; p+=3;
   }while(i!=*(int*)(c+0x96c));
-  if(found){
+  char result=found;
+  if(result){
    out[0]=*(float*)&cur[0]; ((int*)out)[1]=cur[1]; ((int*)out)[2]=cur[2];
   }
+  hit = result;
  }
- return found;
+ return hit;
 }
-
-#pragma optimize("y", on)
+#pragma optimize("", on)
 char _func_00069E60(int a, int *b, int c, int *out, char flag){
  int func_00110060(...); int func_0012F810(...); char func_0011B020(...); int func_0012F7A0(...); char func_00112BF0(...); long double func_0012E870(...);
  __m128 dummy = _mm_setzero_ps();
