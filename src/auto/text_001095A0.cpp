@@ -199,11 +199,14 @@ int __stdcall func_00109B4A(int a, int b, int c, int d, int e)
 #pragma optimize("sy", on)
 unsigned int _func_00109B91(void)
 {
-  unsigned int type;
-  volatile unsigned int value;
-  if (_ExQueryNonVolatileSetting(7, &type, (void *)&value, 4, 0) >= 0 && value > 9)
-    return 1;
-  return 0;
+    unsigned int type, value;
+    if (_ExQueryNonVolatileSetting(7, &type, &value, 4, 0) >= 0)
+    {
+        if (value <= 9)
+            return value;
+        return 1;
+    }
+    return 0;
 }
 #pragma optimize("y", off)
 int __stdcall func_00109BBE(int a, int b, int c, int d)
