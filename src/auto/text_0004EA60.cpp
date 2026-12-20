@@ -175,24 +175,46 @@ void func_0004EF90(int param_1)
 
 void _func_0004F060(int p,int q){ int t; int m[3]; int v[4]; _func_001100A0(*(int*)(p+0x2c),&t); v[0]=*(int*)(p+0xe8);v[1]=*(int*)(p+0xec);v[2]=*(int*)(p+0xf0); _func_0012F7A0(v,t); _func_0012E6D0(m,q,v); m[1]=0; ((float(*)(int*))_func_0012EA60)(m); _func_00047510(m[0],m[2]); }
 
+void func_0004F0F0(int a, int b, int c)
+{
+  int func_00110060(...); int func_0012E6D0(...); float func_0012E9D0(...);
+  extern float D_001D280C; int func_00047F00(...); int func_00048240(...);
+  __declspec(align(16)) float m[16];
+  float v[3];
+  int t;
+  if (*(char *)(c + 0x173) != 0) return;
+  func_00110060(*(int *)(a + 0x2c), m);
+  func_0012E6D0(v, b + 0x30, &m[12]);
+  if (!(func_0012E9D0(v) > 2.0f)) return;
+  if (*(unsigned char *)(a + 0x10) & 0x20) {
+    if (*(int *)(c + 0x68) == 0) return;
+    t = *(int *)(*(int *)(c + 0x68) + 8);
+    if (t == 0) return;
+    func_00048240(a, b, c + 0x138, t, *(int *)(c + 0x84));
+    return;
+  }
+  if (*(char *)(c + 0x94))
+    func_00047F00(a, b, c + 0x138, *(int *)(c + 0x84), c + 0x144, 0, *(int *)(c + 0x8c));
+  else
+    func_00047F00(a, b, c + 0x138, *(int *)(c + 0x84), 0, 0, 0);
+}
+
 unsigned char func_0004F1D0(int p) {
  extern unsigned char D_00311512,D_002EEB9C,D_002EEB9D;
  extern int D_002EEB8C[3],D_002EEB98;
  int *s; int i;
  if (D_00311512 & 8) { *(char *)(p+0x174)=1; *(int *)(p+0x178)=1; *(int *)(p+0x168)=0x437f0000; return 0; }
- for(s=D_002EEB8C;s<D_002EEB8C+3;s++) { if(*s==p) return 1; }
- if(*(char *)(p+0x15)==0x3e) { if(D_002EEB9C) return 0; }
- else if(*(char *)(p+0x15)==0x3d && D_002EEB9D) return 0;
+ for(s=D_002EEB8C;(int)s<(int)(D_002EEB8C+3);s++) { if(*s==p) return 1; }
+ if(*(char *)(p+0x15)==0x3e && D_002EEB9C) return 0;
+ if(*(char *)(p+0x15)==0x3d && D_002EEB9D) return 0;
  if(D_002EEB98>=3) return 0;
  for(i=0;i<3;i++) {
-  if(D_002EEB8C[i]==0) {
-   D_002EEB8C[i]=p;
-   D_002EEB98++;
-   if(*(char *)(p+0x15)==0x3e) D_002EEB9C=1;
-   else if(*(char *)(p+0x15)==0x3d) D_002EEB9D=1;
-   return 1;
-  }
+  if(D_002EEB8C[i]==0) break;
  }
+ if(i<3) D_002EEB8C[i]=p;
+ D_002EEB98=D_002EEB98+1;
+ if(*(char *)(p+0x15)==0x3e) D_002EEB9C=1;
+ else if(*(char *)(p+0x15)==0x3d) D_002EEB9D=1;
  return 1;
 }
 
