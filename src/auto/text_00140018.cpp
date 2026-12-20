@@ -99,8 +99,44 @@ int _func_001403F4(int *p, int width, int prec, int mode)
     return width;
 }
 
-char* __fastcall _func_00140452(int* spec,char* out,int digits,char mode) { extern char D_002E8EE4; int _func_00140328(...); int n=spec[1]; if(mode && n-1==digits){int off=(spec[0]==45)+n-1;out[off]='0';out[off+1]=0;} if(*spec==45)*out='-'; if(n<1){_func_00140328(out,0);*out='0';} if(digits>0){out[n]=D_002E8EE4;} return out; }
-
+extern "C" void *memset(void *, int, unsigned int);
+#pragma optimize("y", off)
+char *func_00140452(int *pflt, char *buf, int ndec, char g_fmt)
+{
+  extern char D_002E8EE4;
+  int func_00140328(...);
+  char *p;
+  int decpt = pflt[1] - 1;
+  if (g_fmt && decpt == ndec) {
+    p = buf + (pflt[0] == '-') + decpt;
+    p[0] = '0';
+    p[1] = 0;
+  }
+  p = buf;
+  if (pflt[0] == '-') {
+    *p = '-';
+    p++;
+  }
+  if (pflt[1] <= 0) {
+    func_00140328(p, 1);
+    *p++ = '0';
+  } else {
+    p += pflt[1];
+  }
+  if (ndec > 0) {
+    func_00140328(p, 1);
+    *p++ = D_002E8EE4;
+    if (pflt[1] < 0) {
+      int n = -pflt[1];
+      if (g_fmt || ndec >= n)
+        ndec = n;
+      func_00140328(p, ndec);
+      memset(p, '0', ndec);
+    }
+  }
+  return buf;
+}
+#pragma optimize("", on)
 extern int func_00144EDD(int, int, int *, char *);
 extern int func_00144DA4(int, int, int *);
 extern int func_00140452(int, int, int);
@@ -233,4 +269,3 @@ void __fastcall func_001407AB(const char *buf, int *written, int n, void *f)
 }
 
 int func_001407E2(void* a,const char* b,void* c){ volatile char buffer[0x250]; int i=0; while(b[i] && i<601){buffer[i]=b[i];i++;} return i;}
-struct STRFLT_0014054B { int sign; int decpt; int flag; char *mantissa; };
