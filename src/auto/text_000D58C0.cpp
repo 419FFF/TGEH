@@ -349,23 +349,19 @@ void func_000D6490(int a,int b,int c) {
 }
 
 void func_000D64F0(void) {
+ int func_0012F120(...); int func_00011CB0(...); int func_0012E760(...); int func_0012F7A0(...); int func_00011E30(...); int func_001105E0(...);
  extern int D_0031BAB0,D_0031B9D4,D_00313B60;
- extern float D_001D35FC;
- int func_0012F120(...),func_00011CB0(...),func_0012E760(...),func_0012F7A0(...),func_00011E30(...),func_001105E0(...);
- __declspec(align(16)) unsigned char frame[0xa0];
- func_0012F120(frame+0x60);
- func_00011CB0(frame+0x24,&D_0031BAB0);
- func_0012E760(frame+0x10);
- *(int *)(frame+0x20)=0xc1200000;
- func_0012F7A0(frame+0x30,frame+0x18);
- *(int *)(frame+0x68)=*(int *)(frame+0x1c);
- *(int *)(frame+0x6c)=*(int *)(frame+0x20);
- *(int *)(frame+0x70)=*(int *)(frame+0x24);
- *(float *)(frame+0x34)=*(float *)(D_0031B9D4+0x18)+D_001D35FC;
- *(int *)(frame+0x3c)=0x3fa78d36;
- *(int *)(frame+0x40)=0x3fc90fdb;
- func_00011E30(frame+0x2c,frame+0x7c,frame+0x40);
- func_001105E0(D_00313B60,frame+0x88,1);
+ __declspec(align(16)) float m[16]; __declspec(align(16)) float q[16]; float r[3]; float v[4];
+ func_0012F120(m);
+ func_00011CB0(q,&D_0031BAB0);
+ func_0012E760(v);
+ v[1]=-10.0f;
+ func_0012F7A0(v,q);
+ q[12]=v[0]; q[13]=v[1]; q[14]=v[2];
+ r[0]=*(float *)(D_0031B9D4+0x18)+200.0f;
+ *(int *)&r[1]=0x3fa78d36; r[2]=1.5707964f;
+ func_00011E30(q,m,r);
+ func_001105E0(D_00313B60,m,1);
 }
 
 void func_000D65B0(void) {
