@@ -3,6 +3,8 @@
 #include "ghidra.h"
 #include <string.h>
 
+struct Quad_00107720 { int v[4]; };
+
 void func_00107720(void)
 {
   extern unsigned int D_003104B4, D_003251CC, D_00325160, D_0032519C;
@@ -141,49 +143,41 @@ void func_00107C40(unsigned int param_1, int param_2, int param_3)
   extern int D_00325218;
   int func_001100A0(...);
   int func_0012E6D0(...);
-  double func_0012E9D0(...);
-  double func_00131210(...);
+  float func_0012E9D0(...);
+  float func_00131210(float);
   void func_00107BF0(short *, int);
-  int *puVar1;
-  int iVar2;
-  float fVar3;
-  unsigned int uVar4;
-  short *psVar6;
-  int local_10;
-  int local_c;
-  int local_8;
-  int local_4;
+  unsigned int i;
+  short *e;
+  short **pp;
+  int mtx;
+  float d[3];
+  float r;
+  int type;
 
-  for (uVar4 = 0; uVar4 < D_00325160; uVar4++) {
-      psVar6 = *(short **)(D_00325218 + uVar4 * 4);
-      if ((((*psVar6 != 0) && (*(int *)(psVar6 + 2) == param_2)) && ((unsigned short)psVar6[1] == param_1))
-         && ((*(int *)(psVar6 + 4) == 0 || (*(int *)(psVar6 + 4) == param_3)))) {
-        if ((param_1 == D_00325150) || (param_1 == D_003251C4)) {
-          func_001100A0(*(int *)(param_2 + 0x2c), &local_10);
-          func_0012E6D0(&local_c, local_10 + 0x30,
-                         *(int *)(*(int *)(D_00325218 + uVar4 * 4) + 0x14) + 0x48);
-          iVar2 = *(int *)(*(int *)(*(int *)(D_00325218 + uVar4 * 4) + 0x14) + 0x44);
-          if (iVar2 == 2) {
-            fVar3 = *(float *)(*(int *)(*(int *)(D_00325218 + uVar4 * 4) + 0x14) + 0x54);
-            puVar1 = (int *)(D_00325218 + uVar4 * 4);
-            if (func_0012E9D0(&local_c) < fVar3 * fVar3) {
-              psVar6 = (short *)*puVar1;
-              goto LAB;
-            }
-          }
-          else if (iVar2 == 3) {
-            if (func_00131210(local_c) < *(float *)(*(int *)(*(int *)(D_00325218 + uVar4 * 4) + 0x14) + 0x54)
-                && func_00131210(local_8) < *(float *)(*(int *)(*(int *)(D_00325218 + uVar4 * 4) + 0x14) + 0x58)) {
-                psVar6 = *(short **)(D_00325218 + uVar4 * 4);
-                if (func_00131210(local_4) < *(float *)(*(int *)(psVar6 + 10) + 0x5c)) goto LAB;
-            }
-          }
-        }
-        else {
-LAB:
-          func_00107BF0(psVar6, param_3);
-        }
-      }
+  for (i = 0; i < D_00325160; i++) {
+    e = ((short **)D_00325218)[i];
+    if (*e == 0 || *(int *)(e + 2) != param_2 || (unsigned short)e[1] != param_1)
+      continue;
+    if (*(int *)(e + 4) != 0 && *(int *)(e + 4) != param_3)
+      continue;
+    if (param_1 != D_00325150 && param_1 != D_003251C4) {
+      func_00107BF0(e, param_3);
+      continue;
+    }
+    func_001100A0(*(int *)(param_2 + 0x2c), &mtx);
+    func_0012E6D0(d, mtx + 0x30, *(int *)(((short **)D_00325218)[i] + 10) + 0x48);
+    type = *(int *)(*(int *)(((short **)D_00325218)[i] + 10) + 0x44);
+    if (type == 2) {
+      pp = &((short **)D_00325218)[i];
+      *(int *)&r = *(int *)(*(int *)(*pp + 10) + 0x54);
+      if (func_0012E9D0(d) < r * r)
+        func_00107BF0(*pp, param_3);
+    } else if (type == 3) {
+      if (func_00131210(d[0]) < *(float *)(*(int *)(((short **)D_00325218)[i] + 10) + 0x54) &&
+          func_00131210(d[1]) < *(float *)(*(int *)(((short **)D_00325218)[i] + 10) + 0x58) &&
+          func_00131210(d[2]) < *(float *)(*(int *)(((short **)D_00325218)[i] + 10) + 0x5c))
+        func_00107BF0(((short **)D_00325218)[i], param_3);
+    }
   }
 }
 
