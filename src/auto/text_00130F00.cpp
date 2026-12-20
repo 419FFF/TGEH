@@ -227,7 +227,36 @@ float func_001314B0(float a, float b) {
     float r = (float)fmod(a, b);
     return r;
 }
-void func_001314C0(void) { }
+void func_001314C0(void)
+{
+    void* func_00116A90(int, int, int);
+    extern float* D_00331B2C;
+    extern float D_001DF758;
+    extern unsigned int D_00331B34[];
+    extern unsigned int D_00331B60[];
+    extern int D_00331B30;
+    extern int D_00331B28;
+    int i;
+    unsigned int s;
+    unsigned int* p;
+    float* t = (float*)func_00116A90(0x4004, 1, 1);
+    D_00331B2C = t;
+    for (i = 0; i < 0x1001; i++) {
+        t[i] = (float)atan((float)i * D_001DF758);
+    }
+    s = 0xffffffff;
+    p = D_00331B34;
+    do {
+        s ^= s << 13;
+        s ^= s >> 17;
+        s ^= s << 5;
+        *p = s;
+        p++;
+    } while ((int)p < (int)D_00331B60);
+    D_00331B30 = 0;
+    D_00331B28 = 7;
+    *(char*)D_00331B60 = 1;
+}
 
 float func_00131550(float x) { return 0.0f; }
 
@@ -293,7 +322,7 @@ void _func_001317D0(char *name) {
     func_00148540(*(int *)(obj + 0x8c));
     func_00116FB0(obj);
 }
-int *_func_00131850(void *name){extern int *D_00331B64;extern int _func_0013F294(...),_func_001486F0(...);extern void _func_0011C3E0(int),_func_0011C3B0(...);int *node=D_00331B64;int result=0;while(node){char *s=(char*)node+0xc;char *end=s+1;while(*end)end++;int len=(int)end-(int)node-0xd;if(len>=0&&_func_0013F294(name,s,len)==0&&_func_001486F0(node[0x23],name)){_func_0011C3E0((int)node);_func_0011C3B0(&D_00331B64,node,node);result=(int)node;break;}node=(int*)*node;}return (int*)result;}
+int *_func_00131850(void *name0){extern int *D_00331B64;extern int _func_0013F294(...),_func_001486F0(...);extern void _func_0011C3E0(int),_func_0011C3B0(...);void *name=name0;int *node=D_00331B64;int *result=0;while(node){char *s=(char*)node+0xc;char *e=s;char *base=e+1;while(*e++);int len=e-base;if(len>-1&&_func_0013F294(name,s,len)==0&&(char)_func_001486F0(node[0x23],name)){_func_0011C3E0((int)node);_func_0011C3B0(&D_00331B64,node,node);result=node;break;}node=(int*)*node;}return result;}
 
 void _func_001318D0(unsigned int a,char*p){int func_0013B1E0(unsigned int);int func_0013E469(void*,int,int);extern int _D_001DED74;int x=func_0013B1E0(a);func_0013E469(p,(int)&_D_001DED74,x);while(*p){char c=*p;if(c=='\\')*p='/';else if(c>='A'&&c<='Z')*p=c+32;p++;}}
 
@@ -442,7 +471,7 @@ void *_func_00131B80(unsigned int a) {
     return p;
 }
 
-void _func_00131C80(unsigned int a){extern int _D_00331B70,_D_003291C8;void _func_00131920(unsigned int,char*);int __stdcall _func_0010BF49(int,int,int,int,int,int,int);void __stdcall _func_0010B7F8(int);void *_func_00131B80(unsigned int);void *_func_00131B00(unsigned int);volatile char b[128];if(_D_00331B70)return;if(_D_003291C8&2){_func_00131920(a,(char*)b);int x=_func_0010BF49((int)b,0,0,0,3,0x28000000,0);if(x!=-1){_func_0010B7F8(x);_func_00131B80(a);return;}}if(!_func_00131B00(a))_func_00131B80(a);}
+void _func_00131C80(unsigned int a){extern int _D_00331B70,_D_003291C8;void _func_00131920(unsigned int,char*);int __stdcall _func_0010BF49(int,int,int,int,int,int,int);void __stdcall _func_0010B7F8(int);void *_func_00131B80(unsigned int);void *_func_00131B00(unsigned int);char b[128];b[0]=0;if(_D_00331B70==0){if(_D_003291C8&2){_func_00131920(a,b);int x=_func_0010BF49((int)b,0,0,0,3,0x28000000,0);if(x!=-1){_func_0010B7F8(x);_func_00131B80(a);return;}}if(!_func_00131B00(a))_func_00131B80(a);}}
 
 void _func_00131D10(char*p){int func_00148B10(int);int func_00116FB0(void*);void __stdcall func_0010B7F8(int);if(*p==0){int x=*(int*)(p+8);if(x){func_00148B10(x);func_00116FB0(p);return;}x=*(int*)(p+4);if(x!=-1)func_0010B7F8(x);func_00116FB0(*(void**)(p+0x28));func_00116FB0(p);}}
 
