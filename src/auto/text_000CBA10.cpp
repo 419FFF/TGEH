@@ -138,7 +138,9 @@ void func_000CC130(void)
 #pragma optimize("y", on)
 void _func_000CC190(void)
 {
-    extern S11 D_001DAA5C;
+    extern unsigned int D_001DAA5C, D_001DAA60;
+    extern unsigned short D_001DAA64;
+    extern char D_001DAA66;
     extern int D_00318D10, D_00318D20[], D_00318D40[], D_00318DE0;
     extern char D_00318D1C;
     extern int func_00110300(int, char *, int);
@@ -154,7 +156,14 @@ void _func_000CC190(void)
         char out[0x10];
     } local;
     for (int i = 0; i != 8; i++) {
-        local.name = D_001DAA5C;
+        unsigned int nameStart = D_001DAA5C;
+        unsigned int nameMiddle = D_001DAA60;
+        unsigned short nameEnd = D_001DAA64;
+        *(unsigned int *)(local.name.c + 0) = nameStart;
+        char nameLast = D_001DAA66;
+        *(unsigned int *)(local.name.c + 4) = nameMiddle;
+        *(unsigned short *)(local.name.c + 8) = nameEnd;
+        local.name.c[10] = nameLast;
         union { char c[2]; unsigned short w; } suf;
         suf.w = 0x31;
         suf.c[0] = (char)(i + 0x31);
