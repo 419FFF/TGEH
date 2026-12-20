@@ -46,6 +46,8 @@ struct Obj21C0 {
 };
 struct Obj21C0Copy { int d[0x44]; };
 struct Bit0Byte { unsigned char b0:1; unsigned char rest:7; };
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(strlen)
 __declspec(noinline) void func_00101A10(int a, int b, int c) {}
 
 extern float D_00324D08;
@@ -277,6 +279,38 @@ void func_00102480(int a, int b) {
         *(unsigned char *)(b + 0xb6) |= 0x20;
     else
         *(unsigned char *)(b + 0xb6) &= 0xdf;
+}
+
+void func_00128C00(int);
+void func_00128800(int, int);
+void func_001025A0(Obj21C0 *p)
+{
+    if (D_001E5EC9 && p->fb4 && !((FlagBits *)&p->fb6)->b4) {
+        if (p->fb8) {
+            int *n;
+            int i;
+            int *q;
+            func_00128C00(p->fb8);
+            for (n = *(int **)(p->f78 + 8); n; n = (int *)*n) {
+                Obj21C0 *o = (Obj21C0 *)n[1];
+                if (!((FlagBits *)&o->fb6)->b4 && o->fb8 == 0) {
+                    func_00102480((int)o, (int)p);
+                    p->fb6 = p->fb6 & 0xffdf | 0x10;
+                    return;
+                }
+            }
+            func_00128800(p->fb8, 0);
+            i = 0;
+            q = p->fbc;
+            do {
+                if (*(unsigned char *)(p->f78 + 0x30) > (unsigned char)(i + 1))
+                    func_00128800(*q, 0);
+                i++;
+                q++;
+            } while (i < 4);
+        }
+        p->fb6 = p->fb6 & 0xffdf | 0x10;
+    }
 }
 
 void func_001026A0(int param_1)
