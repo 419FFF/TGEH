@@ -65,11 +65,10 @@ unsigned int *func_0010F750(char *param_1,unsigned char param_2,int param_3)
  }else p=(unsigned int*)func_00116A90(param_3,1,1);
  *((unsigned char*)p+0x22)=param_2;
  func_0012F120((char*)p+0x40);func_0012F120((char*)p+0x80);
- p[4]=0;p[5]=0;p[6]=0;p[7]=0x3f800000;
- p[3]=p[7];p[0]=0;p[1]=0;p[2]=0;return p;
+ p[6]=p[5]=p[4]=0;p[3]=p[7]=0x3f800000;p[2]=p[1]=p[0]=0;return p;
 }
 extern int *D_00326128;int func_0011C3E0(...);int func_00116FB0(...);
-static int *Unlink_0010F7F0(int obj,int *node)
+static __forceinline int *Unlink_0010F7F0(int obj,int *node)
 {
  int *entry=node;int owner=obj;int count=2;int *prev,*cur;
  do{
