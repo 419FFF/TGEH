@@ -38,56 +38,84 @@ char func_0005FAD0(float *p, float *q, float *r) {
     }
     return 0;
 }
-#pragma optimize("y", off)
-#pragma optimize("p", off)
+#pragma optimize("sy", on)
 unsigned int func_0005FBC0(float *a, unsigned int n)
 {
     unsigned int i;
     for (i = n; i != 0; i--) {
         unsigned int j = 1;
         float *p;
-        if ((int)(n - 1) >= 4) {
+        if ((int)n > 4) {
             unsigned int k = ((n - 5) >> 2) + 1;
             j = k * 4 + 1;
             p = a;
             do {
-                if (p[0] > p[2]) { float t = p[2]; p[2] = p[0]; p[0] = t; t = p[3]; p[3] = p[1]; p[1] = t; }
-                if (p[2] > p[4]) { float t = p[4]; p[4] = p[2]; p[2] = t; t = p[5]; p[5] = p[3]; p[3] = t; }
-                if (p[4] > p[6]) { float t = p[6]; p[6] = p[4]; p[4] = t; t = p[7]; p[7] = p[5]; p[5] = t; }
-                if (p[6] > p[8]) { float t = p[8]; p[8] = p[6]; p[6] = t; t = p[9]; p[9] = p[7]; p[7] = t; }
+                if (p[0] > p[2]) { int t = *(int *)(p+2); p[2] = p[0]; *(int *)(p+0) = t; t = *(int *)(p+3); p[3] = p[1]; *(int *)(p+1) = t; }
+                if (p[2] > p[4]) { int t = *(int *)(p+4); p[4] = p[2]; *(int *)(p+2) = t; t = *(int *)(p+5); p[5] = p[3]; *(int *)(p+3) = t; }
+                if (p[4] > p[6]) { int t = *(int *)(p+6); p[6] = p[4]; *(int *)(p+4) = t; t = *(int *)(p+7); p[7] = p[5]; *(int *)(p+5) = t; }
+                if (p[6] > p[8]) { int t = *(int *)(p+8); p[8] = p[6]; *(int *)(p+6) = t; t = *(int *)(p+9); p[9] = p[7]; *(int *)(p+7) = t; }
                 p += 8;
             } while (--k != 0);
         }
         if (j < n) {
             unsigned int m = n - j;
-            p = a + j * 2 - 2;
+            p = a + (j - 1) * 2;
             do {
-                if (p[0] > p[2]) { float t = p[2]; p[2] = p[0]; p[0] = t; t = p[3]; p[3] = p[1]; p[1] = t; }
+                if (p[0] > p[2]) { int t = *(int *)(p+2); p[2] = p[0]; *(int *)(p+0) = t; t = *(int *)(p+3); p[3] = p[1]; *(int *)(p+1) = t; }
                 p += 2;
             } while (--m != 0);
         }
     }
     return n;
 }
-
+#pragma optimize("", on)
 int _func_0005FCE0(float *a, unsigned int count)
 {
   unsigned int i = 1;
   int n = 0;
-  if ((int)(count - 1) >= 4) {
-    int blocks = ((count - 5) >> 2) + 1;
+  unsigned int remaining = count - 1;
+  if ((int)remaining >= 4) {
+    int blocks = ((remaining - 4) >> 2) + 1;
     i = blocks * 4 + 1;
     float *cur = a + 1;
     float *nx = a + 3;
     do {
-      if (nx[-1] > cur[0]) { n++; cur += 2; a[n * 2] = nx[-1]; cur[0] = nx[0]; }
-      else if (nx[0] > cur[0]) { cur[0] = nx[0]; }
-      if (nx[1] > cur[0]) { n++; cur += 2; a[n * 2] = nx[1]; cur[0] = nx[2]; }
-      else if (nx[2] > cur[0]) { cur[0] = nx[2]; }
-      if (nx[3] > cur[0]) { n++; cur += 2; a[n * 2] = nx[3]; cur[0] = nx[4]; }
-      else if (nx[4] > cur[0]) { cur[0] = nx[4]; }
-      if (nx[5] > cur[0]) { n++; cur += 2; a[n * 2] = nx[5]; cur[0] = nx[6]; }
-      else if (nx[6] > cur[0]) { cur[0] = nx[6]; }
+      if (!(cur[0] >= nx[-1])) {
+        n++;
+        cur += 2;
+        ((int *)a)[n * 2] = ((int *)nx)[-1];
+      } else if (!(cur[0] < nx[0])) {
+        goto skip0;
+      }
+      *(int *)cur = ((int *)nx)[0];
+    skip0:;
+      if (!(cur[0] >= nx[1])) {
+        n++;
+        cur += 2;
+        ((int *)a)[n * 2] = ((int *)nx)[1];
+      } else if (!(cur[0] < nx[2])) {
+        goto skip1;
+      }
+      *(int *)cur = ((int *)nx)[2];
+    skip1:;
+      if (!(cur[0] >= nx[3])) {
+        n++;
+        cur += 2;
+        ((int *)a)[n * 2] = ((int *)nx)[3];
+      } else if (!(cur[0] < nx[4])) {
+        goto skip2;
+      }
+      *(int *)cur = ((int *)nx)[4];
+    skip2:;
+      if (!(cur[0] >= nx[5])) {
+        n++;
+        cur += 2;
+        ((int *)a)[n * 2] = ((int *)nx)[5];
+      } else if (!(cur[0] < nx[6])) {
+        goto skip3;
+      }
+      *(int *)cur = ((int *)nx)[6];
+    skip3:;
       nx += 8;
       blocks--;
     } while (blocks != 0);
@@ -97,8 +125,15 @@ int _func_0005FCE0(float *a, unsigned int count)
     float *cur = a + 1 + n * 2;
     float *nx = a + 1 + i * 2;
     do {
-      if (nx[-1] > cur[0]) { n++; cur[1] = nx[-1]; cur += 2; cur[0] = nx[0]; }
-      else if (nx[0] > cur[0]) { cur[0] = nx[0]; }
+      if (!(cur[0] >= nx[-1])) {
+        n++;
+        cur += 2;
+        ((int *)cur)[-1] = ((int *)nx)[-1];
+      } else if (!(cur[0] < nx[0])) {
+        goto skip4;
+      }
+      *(int *)cur = ((int *)nx)[0];
+    skip4:;
       nx += 2;
       rem--;
     } while (rem != 0);
@@ -288,34 +323,3 @@ char func_000604D0(int p1, int p2)
 }
 
 #pragma optimize("y", on)
-void func_000606C0(float *out)
-{
-    __declspec(align(16)) float m[16];
-    double x, y;
-    func_00110060(*(unsigned int *)(D_002EED64 + 0x2c), m);
-    x = m[12];
-    y = m[13];
-    out[0] = x;
-    out[1] = y + D_001D5420;
-    ((int *)out)[2] = ((int *)m)[14];
-}
-unsigned char func_00060700(void)
-{
-    __declspec(align(16)) float m[16];
-    float v[4];
-    double y;
-    func_00110060(*(unsigned int *)(D_002EED64 + 0x2c), m);
-    y = m[13];
-    ((int *)v)[0] = ((int *)m)[12];
-    v[1] = y + D_001D5420;
-    ((int *)v)[2] = ((int *)m)[14];
-    if (!func_000604D0(&D_002EEF08, v)) {
-        if (!D_002EEEA4) {
-            D_002EEEA4=1;
-            func_0005F310(0);
-            D_002EEEA4=0;
-        }
-        return 0;
-    }
-    return 1;
-}
