@@ -153,6 +153,36 @@ void func_000C40A0(void) {
  func_00103990(D_00315CAC,0);D_00314F00=11;D_00314F04=0;D_00315C90=0;
 }
 
+void func_000C4160(void)
+{
+  extern float D_003151A8, D_00315468;
+  extern float D_001E461C, D_00314F68, D_001D27F8;
+  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), func_001105E0(...), func_00110330(...);
+  __declspec(align(16)) float m[16];
+  float *v = &D_003151A8;
+  do {
+    S_000C4240 *p = (S_000C4240 *)(v - 6);
+    if (p->on) {
+      p->x = D_001E461C * p->vx + p->x;
+      p->y = D_001E461C * p->vy + p->y;
+      p->z = D_001E461C * p->vz + p->z;
+      if (p->z < D_00314F68 - D_001D27F8) {
+        p->on = 0;
+        func_00110330(*(int *)(p->obj + 0x2c), 0);
+      } else {
+        func_0012F120(m);
+        func_0012FE20(m, 0, 0, 0);
+        m[12] = p->x;
+        m[13] = p->y;
+        m[14] = p->z;
+        func_0012F910(m, 0x3f000000);
+        func_001105E0(*(int *)(p->obj + 0x2c), m, 0);
+      }
+    }
+    v += 11;
+  } while ((int)v < (int)&D_00315468);
+}
+
 void func_000C4240(void)
 {
   extern S_000C4240 D_00315450[16];
