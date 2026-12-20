@@ -248,7 +248,7 @@ void func_000E35C0(char *base, E35C0Node *target)
         found = true;
     }
   }
-  int val = *(int *)(base + 0xb80);
+  volatile int val = *(int *)(base + 0xb80);
   float sum = 0.0f;
   _func_000E34A0((int)base, (float *)&arr[0x12]);
   func_00110000(arr[0x12].obj[0xb]);
