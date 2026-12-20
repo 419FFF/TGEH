@@ -99,7 +99,8 @@ void func_000E8630(void)
   int func_0005CCC0(...); int func_000E83C0(...); int func_00110330(...);
   int func_001105E0(...); int func_00086AA0(...); int func_0009C7A0(...); int func_000A22B0(...);
   extern int D_00323B6C[], D_00323E3C[];
-  extern unsigned char D_00323B00[], D_003234E8[], D_00323AA8[], D_00323AF0[], D_00323E44[];
+  extern float D_003234E8, D_00323AA8, D_00323AF0, D_00323E44;
+  extern float D_00323B00;
   extern int D_00323B04, D_00323504[], D_00323AA4, D_00323AF4;
   extern int D_003234E4, D_003234E0;
   extern char D_00323E48, D_001D2C4C;
@@ -116,31 +117,31 @@ void func_000E8630(void)
     func_00110330(*(int *)(*p + 0x2c), 0);
     p += 6;
   } while (p != D_00323E3C);
-  *(int *)D_00323B00 = 0;
-  m = D_00323B10;
-  m.a[14] = m.a[13];
+  D_00323B00 = 0.0f;
+  m = *(struct Mat16 *)((char *)&D_00323B00 + 0x10);
+  *(volatile int *)&m.a[13] = m.a[13];
   func_001105E0(*(int *)(D_00323B04 + 0x2c), &m, 0);
-  func_00086AA0(*(int *)D_00323B00);
+  func_00086AA0(*(int *)&D_00323B00);
   p = D_00323504;
   do {
     if (*p != 1) {
       *p = 8;
       p[1] = 0;
       func_00110330(*(int *)(p[-1] + 0x2c), 0);
-      *(int *)D_003234E8 = 0;
+      D_003234E8 = 0.0f;
     }
     p += 0x18;
   } while ((int)p < (int)&D_00323AA4);
   D_00323AA4 = 4;
-  *(int *)D_00323AA8 = 0;
-  *(int *)D_00323AF0 = 0;
+  D_00323AA8 = 0.0f;
+  D_00323AF0 = 0.0f;
   D_00323AF4 = 0xc3480000;
   q = (int *)func_0009C7A0(D_003234E4, &D_001D2C4C, 0);
   func_000A22B0(D_003234E4 + 100, 2, q[0], q[1], q[2], 0x3e4ccccd);
   D_00323E48 = 0;
   D_003234E0 = 1;
-  *(int *)D_003234E8 = 0;
-  *(int *)D_00323E44 = 0;
+  D_003234E8 = 0.0f;
+  D_00323E44 = 0.0f;
 }
 
 void func_000E8780(void)
