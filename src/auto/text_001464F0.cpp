@@ -724,8 +724,9 @@ void __stdcall func_0014731A(unsigned short* text, char* out, int unused)
  for(int i=11;i>=0;--i) out[i]=(char)func_00147306((int)(v>>((11-i)*4))&15);
  out[12]=0;
 }
+#pragma optimize("s", on)
+int __stdcall func_001473AC(int a,int b){extern int __stdcall func_0010BCE7(int,int,int,int);extern int __stdcall func_0010BAA0(int,short*,int,int*,int);int local;short* ch=(short*)((char*)&b+2);if(b)func_0010BCE7(a,0,0,0);return (func_0010BAA0(a,ch,2,&local,0)&&local==2)||*ch==(short)0xfeff;}
 #pragma optimize("", on)
-int __stdcall func_001473AC(int a,int b){extern int __stdcall func_0010BCE7(int,int,int,int);extern int __stdcall func_0010BAA0(int,short*,int,int*,int);int local=0;short* ch=(short*)((char*)&b+2);int ok=0;if(b)func_0010BCE7(a,0,0,0);ok=func_0010BAA0(a,ch,2,&local,0);if(ok&&local==2&&*ch!=(short)0xfeff)return 1;return 0;}
 extern int __stdcall func_0013EEB0(int a, int b, int c, int d);
 extern long long __stdcall func_00148B50(int a, long b, int c, int d);
 extern int __cdecl func_00148B30(int a, long b, int c);
