@@ -18,52 +18,40 @@ extern char D_002FA364;
 void func_00070FD0(void)
 {
     extern int D_00312D74, D_002FA320;
-    extern char D_002FA338;
-    extern float D_001D31C8;
-    int func_0011BDD0(...);
-    int func_00133F30(...);
-    int func_0011E4A0(...);
-    int cfg[23];
+    extern float D_002FA328[];
+    int func_0011BDD0(int, int);
+    void func_00133F30(int *);
+    void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
+    float uv[4];
     float col[4];
-    float v1[2], v2[2];
+    int cfg[21];
     int i;
-    float *p;
-    int *q;
 
-    q = cfg;
-    for (i = 0x15; i != 0; i--) *q++ = 0;
+    for (i = 0; i < 21; i++) cfg[i] = 0;
     cfg[0] = 1;
     cfg[1] = 1;
-    i = 0;
     col[0] = 1.0f; col[1] = 1.0f; col[2] = 1.0f; col[3] = 1.0f;
     cfg[2] = func_0011BDD0(D_00312D74, 0);
-    cfg[9] = 3;
-    cfg[13] = 4;
-    cfg[14] = 5;
-    cfg[15] = 0;
-    cfg[22] = 6;
-    cfg[20] = 0;
-    cfg[23 - 0 - 0 > 22 ? 22 : 22] = 6;
+    cfg[6] = 3;
+    cfg[10] = 4;
+    cfg[11] = 5;
+    cfg[12] = 0;
+    cfg[18] = 6;
+    cfg[17] = 0;
+    cfg[19] = 2;
     func_00133F30(cfg);
-    if (D_002FA320 > 0) {
-        p = (float *)&D_002FA338;
-        do {
-            switch (*(char *)(p - 4)) {
-            case 0x41: case 0x61:
-                v1[0] = 0; v2[0] = 0.5f;
-                v1[1] = 0.25f; v2[1] = 0.5f;
-                break;
-            case 0x42: case 0x62:
-                v1[0] = 0.5f; v2[0] = 1.0f;
-                v1[1] = 0.25f; v2[1] = 0.5f;
-                break;
-            default:
-                break;
-            }
-            func_0011E4A0(p[-3], p[-2], p[-1], *p + D_001D31C8, v1, v2, col, 1.0f);
-            i++;
-            p += 5;
-        } while (i < D_002FA320);
+    for (i = 0; i < D_002FA320; i++) {
+        switch (*(char *)&D_002FA328[i * 5]) {
+        case 'A': case 'a':
+            uv[0] = 0.0f; uv[2] = 0.5f;
+            uv[1] = 0.25f; uv[3] = 0.5f;
+            break;
+        case 'B': case 'b':
+            uv[0] = 0.5f; uv[2] = 1.0f;
+            uv[1] = 0.25f; uv[3] = 0.5f;
+            break;
+        }
+        func_0011E4A0(D_002FA328[i * 5 + 1], D_002FA328[i * 5 + 2], D_002FA328[i * 5 + 3], D_002FA328[i * 5 + 4] + 10.0f, uv, uv + 2, col, 1.0f);
     }
     *(short *)(D_00312D74 + 0x2a) -= 1;
 }
