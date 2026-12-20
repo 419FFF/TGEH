@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 
+struct VarFlags_000F80F0 { char pad[0x20]; unsigned char on : 1; };
+
 static inline void clear10_000F7FB0(int *p)
 {
   for (int i = 0; i < 10; i++) p[i] = 0;
