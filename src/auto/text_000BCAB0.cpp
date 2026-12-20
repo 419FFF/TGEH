@@ -44,6 +44,14 @@ extern int D_00314C54, D_00314C58, D_00314C5C, D_00314C60, D_00314C64, D_00314C6
 extern float D_00314C88, D_00314C8C, D_00314C90, D_00314C94, D_00314C98, D_00314C9C;
 extern float D_00314CA4, D_00314CA8, D_00314CAC, D_00314CB0, D_00314CB4, D_00314CBC, D_00314CC0;
 
+static inline void copy_node_matrix(int *obj, char *name)
+{
+    __declspec(align(16)) float t[16];
+    int r = func_0009C590(name);
+    func_00110060(*(int *)(r + 0x2c), t);
+    func_001105E0(obj[0x2c / 4], t, 1);
+}
+
 static inline bool float_equal(float a, float b) { return a == b; }
 
 struct S_BD6E0 {
@@ -158,6 +166,133 @@ void func_000BCBB0(void)
     v[1] = ((D_00314CB8[to] - D_00314CB8[from]) * s * f + D_00314CB8[from]) * D_001D2BC0;
     func_00011E30(m, D_002EEC10, v);
 }
+
+#pragma optimize("y", on)
+void func_000BCDB0(void)
+{
+    int n;
+    int *o;
+    int r;
+    int *g;
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float t[16];
+    __declspec(align(16)) float u[16];
+
+    g = (int *)D_00314BB8;
+    func_0005CCC0(0x10);
+    **(int **)(D_00307DF8 + 0x110) = 2;
+    func_00102E80(func_001031C0(D_00307DF8, D_001D44F8));
+    func_00110060(*(int *)(func_0009C590(D_001D95D0) + 0x2c), u);
+    func_000BC9D0(0);
+    g[0] = func_0009C590(D_001D95C4);
+    g[1] = func_0009CBF0(D_00308158, D_001D95BC);
+    g[2] = 0;
+    g[3] = 0;
+    g[5] = D_001E47F0;
+    g[4] = 0;
+    g[12] = func_0009C590(D_001D95B0);
+    g[13] = func_0009CBF0(D_00308158, D_001D95A8);
+    g[14] = 0;
+    g[15] = 0;
+    g[17] = D_001E47F4;
+    g[16] = 0;
+    g[24] = func_0009C590(D_001D959C);
+    g[25] = func_0009CBF0(D_00308158, D_001D9594);
+    g[26] = 0;
+    g[27] = 0;
+    g[29] = D_001E47F8;
+    g[28] = 0;
+    g[36] = func_0009C590(D_001D958C);
+    g[37] = 0;
+    g[38] = 0;
+    D_00314C78 = 0;
+    n = (int)*func_0009C7A0(D_00308158, D_001D9578, 0);
+    if (n < 1) {
+        o = (int *)g[0];
+        r = func_0009C590(D_001D9568);
+        func_00110060(*(int *)(r + 0x2c), t);
+        func_001105E0(o[0x2c / 4], t, 1);
+    }
+    if (n < 2) {
+        o = (int *)g[12];
+        r = func_0009C590(D_001D9558);
+        func_00110060(*(int *)(r + 0x2c), t);
+        func_001105E0(o[0x2c / 4], t, 1);
+    }
+    if (n < 3) {
+        o = (int *)g[24];
+        r = func_0009C590(D_001D9548);
+        func_00110060(*(int *)(r + 0x2c), t);
+        func_001105E0(o[0x2c / 4], t, 1);
+    }
+    func_00131990(D_001D9534);
+    g[11] = func_000A1BB0((int *)g[0], D_001D9464);
+    g[8] = func_000A1BB0((int *)g[0], D_001D9480);
+    g[7] = func_000A1BB0((int *)g[0], D_001D952C);
+    g[9] = func_000A1BB0((int *)g[0], D_001D9528);
+    g[6] = func_000A1BB0((int *)g[0], D_001D4F0C);
+    g[10] = func_000A1BB0((int *)g[0], D_001D951C);
+    func_00131990(D_001D29C7);
+    func_00131990(D_001D9508);
+    g[23] = func_000A1BB0((int *)g[12], D_001D9464);
+    g[20] = func_000A1BB0((int *)g[12], D_001D9480);
+    g[19] = func_000A1BB0((int *)g[12], D_001D952C);
+    g[21] = func_000A1BB0((int *)g[12], D_001D9528);
+    g[18] = func_000A1BB0((int *)g[12], D_001D4F0C);
+    g[22] = func_000A1BB0((int *)g[12], D_001D951C);
+    func_00131990(D_001D29C7);
+    func_00131990(D_001D94F4);
+    g[35] = func_000A1BB0((int *)g[24], D_001D9464);
+    g[32] = func_000A1BB0((int *)g[24], D_001D9480);
+    g[31] = func_000A1BB0((int *)g[24], D_001D952C);
+    g[33] = func_000A1BB0((int *)g[24], D_001D9528);
+    g[30] = func_000A1BB0((int *)g[24], D_001D4F0C);
+    g[34] = func_000A1BB0((int *)g[24], D_001D951C);
+    func_00131990(D_001D29C7);
+    func_00131990(D_001D94E4);
+    g[39] = func_000A1BB0((int *)g[36], D_001D9444);
+    g[40] = func_000A1BB0((int *)g[36], D_001D943C);
+    g[41] = func_000A1BB0((int *)g[36], D_001D9428);
+    g[42] = func_000A1BB0((int *)g[36], D_001D9480);
+    g[43] = func_000A1BB0((int *)g[36], D_001D9420);
+    g[44] = func_000A1BB0((int *)g[36], D_001D9414);
+    g[45] = func_000A1BB0((int *)g[36], D_001D94D4);
+    g[46] = func_000A1BB0((int *)g[36], D_001D4F0C);
+    func_00131990(D_001D29C7);
+    D_00314BB4 = 0;
+    func_001007B0(*(int *)(D_00307DF8 + 0x2c));
+    if (n == 3) {
+        func_000B6600(0xb);
+        return;
+    }
+    *(float *)&D_00314BB0 = 0.0f;
+    D_00314C74 = n;
+    func_00110060(*(int *)(func_0009C590(D_001D94BC) + 0x2c), m);
+    D_00314C7C[0][0] = m[12];
+    D_00314C80[0][0] = m[13];
+    D_00314C84[0][0] = m[14];
+    func_00110060(*(int *)(func_0009C590(D_001D95D0) + 0x2c), m);
+    D_00314C88 = m[12];
+    D_00314C8C = m[13];
+    D_00314C90 = m[14];
+    func_00110060(*(int *)(func_0009C590(D_001D94A4) + 0x2c), m);
+    D_00314C94 = m[12];
+    D_00314C98 = m[13];
+    D_00314C9C = m[14];
+    D_00314CA0[0] = 1100.0f;
+    D_00314CA4 = 2000.0f;
+    D_00314CA8 = 2000.0f;
+    D_00314CB8[0] = 70.0f;
+    D_00314CBC = 1.0f;
+    D_00314CC0 = 60.0f;
+    D_00314CAC = 280.0f;
+    D_00314CB0 = 280.0f;
+    D_00314CB4 = 280.0f;
+    func_000B54A0(1);
+    func_000B54B0(0);
+}
+#pragma optimize("", on)
+
 #pragma optimize("", on)
 
 extern void func_0011F270(int, int, float *, float *);
