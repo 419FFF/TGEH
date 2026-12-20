@@ -224,34 +224,39 @@ void func_00039D30(int a,int *p) {
  }
  stop:p[0x27]=0;p[0]=2;for(int k=0;k<3;++k)p[0x47+k]=p[0x20+k];
 }
-#pragma optimize("", on)
+#pragma optimize("y", on)
 void func_00039F90(int a, int *p)
 {
-    int same;
-    int h;
-    double f;
-    Mtx39F90 m;
-    if (func_000A21A0(p[0x9d])) {
-        func_000A1D10(p[0x9d], 1, 0, (int)&D_0000FFFF, 0x42480000, 0);
-        p[0] = 0x2c;
-        p[0x27] = 0;
-        *((char *)p + 0x310) = 0;
-    }
-    *((char *)p + 0x311) = 0;
-    p[0xc7] = 0;
-    p[0xc8] = 0x3f000000;
-    ((float *)p)[0xc6] = (float)-((f = *func_0009C7A0(a, &D_001D3314, 0), ((float *)p)[0xc5] = (float)f, f) / ((float *)p)[0xc8]);
-    func_00110060(*(int *)(a + 0x2c), &m);
-    p[0xc9] = *(int *)&m.m[12];
-    p[0xca] = *(int *)&m.m[13];
-    p[0xcb] = *(int *)&m.m[14];
-    func_00090A90(a, &m.m[8]);
-    same = D_00307DF8 == D_003080B0;
-    h = func_001031C0(D_00307DF8, &D_001D44F8);
-    if (h != 0) func_00103990(h, same);
+  union { unsigned char c; int i; } same;
+  int h;
+  float f;
+  Mtx39F90 m;
+  if (func_000A21A0(p[0x9d]))
+  {
+    func_000A1D10(p[0x9d], 1, 0, (int) (&D_0000FFFF), 0x42480000, 0);
+    p[0] = 0x2c;
+    p[0x27] = 0;
+    *(((char *) p) + 0x310) = 0;
+  }
+  *(((char *) p) + 0x311) = 0;
+  p[0xc7] = 0;
+  p[0xc8] = 0x3f000000;
+  f = *func_0009C7A0(a, &D_001D3314, 0);
+  ((float *) p)[0xc5] = f;
+  ((float *) p)[0xc6] = -(f / ((float *) p)[0xc8]);
+  func_00110060(*((int *) (a + 0x2c)), &m);
+  p[0xc9] = *((int *) (&m.m[12]));
+  p[0xca] = *((int *) (&m.m[13]));
+  p[0xcb] = *((int *) (&m.m[14]));
+  func_00090A90(a, &m.m[8]);
+  same.c = D_00307DF8 == D_003080B0;
+  h = func_001031C0(D_00307DF8, &D_001D44F8);
+  if (h != 0)
+  {
+    func_00103990(h, same.i);
+  }
 }
-
-#pragma optimize("y", on)
+#pragma optimize("", on)
 void func_0003A090(int a, int *p, int *s)
 {
     extern float D_001D39B4, D_001D3B18;
@@ -362,6 +367,33 @@ void func_0003A090(int a, int *p, int *s)
     }
 }
 
+#pragma optimize("p", on)
+void func_0003A470(int a, int *p)
+{
+  extern int func_000A1F50(int);
+  extern void func_0003A090(int, int *, int *);
+  extern float func_0012EA60(void *);
+  __declspec(align(16)) int s[0x58];
+  if (*((char *)p + 0x310) == 0 && func_000A1F50(p[0x9d]) == 0 && func_000A21A0(p[0x9e])) {
+    func_000A1D10(p[0x9e], 2, 0, (int)&D_0000FFFF, 0x41c00000, 0);
+    *((char *)p + 0x310) = 1;
+  }
+  if (((float *)p)[199] < ((float *)p)[200]) {
+    ((float *)p)[199] += D_001E461C;
+    func_0003A090(a, p, s);
+    if ((((unsigned char *)s)[0x40] & 0x40) != 0 && (long double)D_001D27B8 != (long double)((float *)s)[0x28]) {
+      func_0012EA60(&s[0x27]);
+      if (((float *)s)[0x28] < D_001D37AC) {
+        p[0] = 0x2d;
+        p[0x27] = 0;
+      }
+    }
+    return;
+  }
+  p[0] = 0x2d;
+  p[0x27] = 0;
+}
+#pragma optimize("", on)
 void func_0003A570(int a, int *p)
 {
   int func_000A1F50(int);
@@ -384,6 +416,34 @@ void func_0003A570(int a, int *p)
     }
   }
   func_0003A090(a, p, s);
+}
+
+void func_0003A630(int p, int q)
+{
+  extern float *func_0009C7A0(int, void *, int);
+  extern unsigned char D_001D450C;
+  extern float D_002EE848, D_002EE84C, D_002EE850;
+  int *r = (int *) func_0009C7A0(p, &D_001D450C, 0);
+  func_000A22B0(p + 0x64, 2, r[0], r[1], r[2], 0x3e4ccccd);
+  *(int *)(q + 0x314) = 0;
+  float x = D_002EE848;
+  float x2 = D_002EE848;
+  float y = D_002EE84C;
+  volatile V3_397C0 t;
+  t.x = D_002EE848;
+  t.y = D_002EE84C;
+  t.z = D_002EE850;
+  *(int *)(q + 0x1e0) = 0;
+  *(unsigned int *)(q + 0x1e4) = 0x3f000000;
+  ((V3_397C0 *)(q + 0x134))->x = x;
+  ((V3_397C0 *)(q + 0x134))->y = y;
+  ((V3_397C0 *)(q + 0x134))->z = x2;
+  ((V3_397C0 *)(q + 0x140))->x = t.x;
+  ((V3_397C0 *)(q + 0x140))->y = t.y;
+  ((V3_397C0 *)(q + 0x140))->z = t.z;
+  *(char *)(q + 0x1ae) = 0;
+  *(unsigned int *)(q + 0x31c) = 0x41900000;
+  *(int *)(q + 0x1b8) = -1;
 }
 
 #pragma optimize("", on)
