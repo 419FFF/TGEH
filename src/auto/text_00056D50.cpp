@@ -76,20 +76,17 @@ void func_00056F80(int param_1)
   return;
 }
 
-void func_00056FA0(char *p)
-{
-  int func_00116A90(...);
-  int func_0004FA80(...);
-  int func_0009C7A0(...);
-  extern undefined D_001D387C;
-  int func_00056D50(...);
-  int *o;
-  
-  if ((o = (int *)func_00116A90(0x254,1,1), *(int **)(p + 0x110) = o) != 0) {}
-  *o = 1;
-  func_0004FA80(p,o);
-  o[10] = func_0009C7A0(p,&D_001D387C,0);
-  func_00056D50(p,o);
+void func_00056FA0(int p) {
+ int func_0004FA80(...);
+ int func_0009C7A0(...);
+ extern undefined D_001D387C;
+ void _func_00056D50(int, int *);
+ int **s=(int **)(p+0x110);
+ int *o=(int *)func_00116A90(0x254,1,1); *s=o; *o=1;
+ p=(int)(s-0x44);
+ func_0004FA80(p,o);
+ o[10]=func_0009C7A0(p,&D_001D387C,0);
+ _func_00056D50(p,o);
 }
 
 void func_00056FF0(int p){ int func_00116A90(...); int func_0004FA80(...); int func_00056D50(...); int **s=(int**)(p+0x110); int *q=(int*)func_00116A90(0x254,1,1); *s=q; p=(int)(s-0x44); q[0x18]=*(int*)(p+0x130); func_0004FA80(p,q); *q=4; func_00056D50(p,q); }
