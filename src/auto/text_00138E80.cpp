@@ -196,11 +196,11 @@ extern "C" double pow(double, double);
 #pragma intrinsic(pow)
 void func_00139460(int p, float v)
 {
-    extern float D_001D27B8, D_001D27B0, D_001D333C, D_001D3340, D_001D27EC, D_001DF7DC, D_001DF7D8;
+    extern float D_001D27B8, D_001D27B0, D_001D333C, D_001D3340, D_001DF7D8;
     extern double D_001DF7E0;
     float func_0013ADC0(int);
     int func_001313C0(float);
-    void func_001AFA11(int, int);
+    void __stdcall func_001AFA11(int, int);
     if (v < D_001D27B8) {
         v = 0.0f;
     } else if (v > D_001D27B0) {
@@ -216,7 +216,8 @@ void func_00139460(int p, float v)
     } else if (v > D_001D3340) {
         v = 0.0f;
     } else {
-        v = -pow(D_001DF7E0, D_001DF7DC - v * D_001D27EC * D_001DF7DC);
+        float t = v * 0.5f;
+        v = -pow(D_001DF7E0, 3.80618f - t * 3.80618f);
         if (v > D_001D27B8) {
             v = 0.0f;
         } else if (v < D_001DF7D8) {
@@ -416,15 +417,40 @@ unsigned char func_00139A70(void) { extern int D_00332AF0,D_00332AE0,D_00332AE4,
 
 void func_00139B10(int p){extern int D_00332AD8,D_00332ACC;extern int func_0013AF50(...),func_00139370(...),func_00139630(...),func_0013AF70(...);extern void __stdcall func_00109C1F(int);if(!p)return;func_0013AF50(D_00332AD8);func_00139370(p);if(!*(int*)(p+0x90)){func_00139630(p);func_0013AF70(D_00332AD8);return;}*(int*)(p+0x90)=6;func_00109C1F(D_00332ACC);func_0013AF70(D_00332AD8);}
 
+void func_00139B80(char *p){extern int D_00332AD8,D_00332ACC;extern char D_00332AE0;extern void func_0013AF50(int),func_0013AF70(int),func_0011C3E0(void*),func_0011C3B0(void*,void*,void*),func_00139690(void);extern int func_00131C80(char*,int);extern void __stdcall func_00109C1F(int);
+if(p){
+func_0013AF50(D_00332AD8);
+switch(*(int*)(p+0x90)){
+case 0:*(unsigned char*)(p+0xb8)|=4;*(int*)(p+0x90)=1;*(int*)(p+0x94)=func_00131C80(p+0x10,0);func_0011C3E0(p);func_0011C3B0(&D_00332AE0,p,p);func_00109C1F(D_00332ACC);func_0013AF70(D_00332AD8);return;
+case 1:*(unsigned char*)(p+0xb8)|=4;break;
+case 2:func_00139690();break;
+case 5:*(int*)(p+0x90)=4;func_00109C1F(D_00332ACC);break;
+}
+func_0013AF70(D_00332AD8);}}
+
 void func_00139C70(int v) { extern unsigned D_00334CA0; extern int D_00332B88[64],D_00332B84[64]; extern int __stdcall func_001AF9D9(int,int*); unsigned i; int st; unsigned n=D_00334CA0; for(i=0;i<n;i++)if(D_00332B88[i]==v)break; if(i!=n){ D_00332B88[i]=D_00332B84[n]; n--; D_00334CA0=n; D_00332B88[n]=v; } do func_001AF9D9(v,&st); while(st==1); }
 
+#pragma pack(push, 1)
 void _func_00139CD0(char enabled) {
-extern int _D_00332B84; extern int _D_00332B88[64]; int __stdcall _func_001B12C7(int,int*,void*,int);
-int zero=0; int a[11]; for(int j=0;j<11;j++)a[j]=0;
-unsigned short *u=(unsigned short*)a; u[0]=1;u[1]=1;u[7]=0x10; a[6]=0x18;a[1]=0x2b2a;u[6]=2;a[2]=0x5654;a[8]=0;a[9]=0;a[10]=0;
-void* ref=a; ((void**)a)[8]=ref;
-if(enabled){int *it=_D_00332B88;int n=64;do{_func_001B12C7(_D_00332B84,it, a,0);it++;n--;}while(n);}
+extern int _D_00332B84; extern int _D_00332B88[64]; int __stdcall _func_001B12C7(int,void*,int*,int);
+struct WFX { unsigned short wFormatTag, nChannels; unsigned long nSamplesPerSec, nAvgBytesPerSec; unsigned short nBlockAlign, wBitsPerSample, cbSize; };
+struct DSBD { unsigned long dwSize, dwFlags, dwBufferBytes; WFX *lpwfxFormat; void *lpMixBins; unsigned long dwInputMixBin; };
+DSBD d = {0};
+WFX w = {0};
+w.wFormatTag = 1;
+w.nChannels = 1;
+w.wBitsPerSample = 0x10;
+d.dwFlags = 0x10;
+d.dwSize = 0x18;
+w.cbSize = 0;
+w.nSamplesPerSec = 0x2b2a;
+w.nBlockAlign = 2;
+w.nAvgBytesPerSec = 0x5654;
+d.dwBufferBytes = 0;
+d.lpwfxFormat = &w;
+if(enabled){int *it=_D_00332B88;int n=64;do{_func_001B12C7(_D_00332B84,&d,it,0);it++;n--;}while(n);}
 }
+#pragma pack(pop)
 // Struct definitions
 struct S_D_00139370_arg0 {
     int field_90; // +0x90 s32 (5 functions)
