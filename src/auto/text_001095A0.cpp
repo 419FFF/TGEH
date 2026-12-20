@@ -513,32 +513,33 @@ int __stdcall _func_0010BCE7(int, unsigned int, int, int);
 void __stdcall _func_0010AAA3(int);
 int _func_0010AA7B(...);
 int __stdcall _func_0010B7F8(int);
+#pragma optimize("s", on)
 unsigned int __stdcall func_0010A326(int path, void *dst)
 {
+    unsigned int result;
     unsigned char buf[0x184];
-    unsigned int result = 0;
-    int h = _func_0010BF49(path, 0x80000000, 0, 0, 3, 0x8000080, 0);
-    if (h != -1) {
-        if (_func_0010BAA0(h, buf, 0x178, (unsigned int *)&path, 0)) {
-            if (path == 0x178 && *(unsigned int *)(buf + 0x118) >= *(unsigned int *)(buf + 0x104)) {
-                path = *(unsigned int *)(buf + 0x118) - *(unsigned int *)(buf + 0x104);
-                if (!_func_0010BCE7(h, path, 0, 0)) goto fail;
-                if (!_func_0010BAA0(h, dst, 0x1d0, (unsigned int *)&path, 0)) goto fail;
-                if (path == 0x1d0) goto done;
-            }
-            _func_0010AAA3(0xd);
-        }
+    int h;
+    result = 0;
+    h = _func_0010BF49(path, 0x80000000, 0, 0, 3, 0x8000080, 0);
+    if (h == -1) goto fail;
+    if (!_func_0010BAA0(h, buf, 0x178, (unsigned int *)&path, 0)) goto fail;
+    if (path == 0x178 && *(unsigned int *)(buf + 0x118) >= *(unsigned int *)(buf + 0x104)) {
+        path = *(unsigned int *)(buf + 0x118) - *(unsigned int *)(buf + 0x104);
+        if (!_func_0010BCE7(h, path, 0, 0)) goto fail;
+        if (!_func_0010BAA0(h, dst, 0x1d0, (unsigned int *)&path, 0)) goto fail;
+        if (path == 0x1d0) goto done;
     }
+    _func_0010AAA3(0xd);
 fail:
-    if (_func_0010AA7B() > 0)
-        result = (_func_0010AA7B() & 0xffff) | 0x80070000;
-    else
+    if (_func_0010AA7B() <= 0)
         result = _func_0010AA7B();
+    else
+        result = (_func_0010AA7B() & 0xffff) | 0x80070000;
 done:
     if (h != -1) _func_0010B7F8(h);
     return result;
 }
-
+#pragma optimize("", on)
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
 #pragma optimize("y", off)
@@ -572,10 +573,10 @@ int __stdcall func_0010A3F2(int *result, int *status, int *buffer)
 #pragma optimize("s", on)
 int __stdcall func_0010A456(char *out,unsigned int capacity) {
  extern int __stdcall func_0010AA16(char*,char*,unsigned int);extern int D_001E62C8,D_001DED54;
- struct US{unsigned short len,max;char*buf;} us; struct OA{int root;void*name;int attrs;} oa; char data[0x208]; int result; char *dst=out;
+ char *dst=out; struct US{unsigned short len,max;char*buf;} us; struct OA{int root;void*name;int attrs;} oa; char data[0x208]; int result; unsigned int n;
  oa.root=0;dst[0]=0;oa.attrs=0x40;oa.name=&D_001E62C8;
  result=NtOpenSymbolicLinkObject(&out,&oa);
- if(result>=0){us.len=0;us.buf=data;us.max=0x208;result=NtQuerySymbolicLinkObject((int)out,&us,0);NtClose((int)out);if(result>=0){if(capacity<us.len+1u)return func_0010AA16(dst,data,capacity);}}
+ if(result>=0){us.len=0;us.buf=data;us.max=0x208;result=NtQuerySymbolicLinkObject((int)out,&us,0);NtClose((int)out);if(result>=0){n=us.len+1;if(capacity<n)n=capacity;return func_0010AA16(dst,data,n);}}
  return func_0010AA16(dst,(char*)&D_001DED54,capacity);
 }
 #pragma optimize("", on)
