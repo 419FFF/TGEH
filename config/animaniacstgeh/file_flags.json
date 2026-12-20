@@ -382,6 +382,9 @@
   "src/auto/text_001360A0.cpp": [
     "/Op"
   ],
+  "src/auto/text_00138E80.cpp": [
+    "/GS"
+  ],
   "src/auto/text_0013CB60.cpp": [
     "/Ob1"
   ],
