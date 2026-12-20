@@ -1,6 +1,9 @@
 /* 6 functions from 0x0003EA60 to 0x0003F98C, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <string.h>
+#pragma intrinsic(memset)
+struct Vec3_3EC00 { float x, y, z; };
 
 void _func_0003EA60(int unused, int object) { extern int func_000A1F50(int); extern void func_00110330(int, int); extern void func_000A1D10(int, int, int, int, int, int); switch (*(int*)(object + 0x310)) { case 0: if (func_000A1F50(*(int*)(object + 0x25c)) == 0) { func_00110330(*(int*)(object + 0x210), 1); int* p = *(int**)(object + 0x300); func_000A1D10(*(int*)(object + 0x25c), 1, p[0], p[1], p[2], 0); *(int*)(object + 0x310) = 1; } break; case 1: if (func_000A1F50(*(int*)(object + 0x25c)) == 0) { *(int*)object = 2; *(unsigned char*)(object + 0x1ac) = 1; } break; } }
 
