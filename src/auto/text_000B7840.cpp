@@ -274,6 +274,27 @@ void func_000B8010(int a){ int p=D_00314240; *(char*)(p+0x1a80)=1; *(char*)(p+0x
 #pragma optimize("", on)
 #pragma optimize("y", on)
 void func_000B8080(void){ float *p=(float*)(D_00314240+0x1570); int outer=3; do { int i=3; do { switch(((int*)p)[-3]){ case 2: { __declspec(align(16)) float m[16]; *p=(float)((long double)*p+D_001D29F4); func_00110060(*(int*)(((int*)p)[-4]+0x2c),m); m[13]=(float)((long double)m[13]-*p); if((long double)m[13]<=p[-1]){m[13]=p[-1];((int*)p)[-3]=0;func_000400C0(0);} func_001105E0(*(int*)(((int*)p)[-4]+0x2c),m,0); } } p+=5; }while(--i); }while(--outer); }
-void func_000B8120(int a){ int base=D_00314240; for(int b=0;b<9;b+=3)for(int s=0;s<3;s++){int i=b+s; if(*(int*)(base+0x1560+i*0x14)==a&&s==0){int *p=(int*)(base+0x1578+b*0x14);p[-5]=1;p[0]=2;p[5]=2;func_000400C0(1);D_00314058+=D_001D27B0;if(D_00314058<D_001D2808)D_00314170=0x3f800000;}}}
+void func_000B8120(int a)
+{
+  int base = D_00314240;
+  for (int r = 0; r < 3; r++)
+  {
+    for (int s = 0; s < 3; s++)
+    {
+      if (((int (*)[3][5])(base + 0x1560))[r][s][0] == a && s == 0)
+      {
+        ((int (*)[3][5])(base + 0x1560))[r][0][1] = 1;
+        ((int (*)[3][5])(base + 0x1560))[r][1][1] = 2;
+        ((int (*)[3][5])(base + 0x1560))[r][2][1] = 2;
+        func_000400C0(1);
+        D_00314058 += D_001D27B0;
+        if (D_00314058 < D_001D2808)
+        {
+          D_00314170 = 0x3f800000;
+        }
+      }
+    }
+  }
+}
 
 #pragma optimize("", on)
