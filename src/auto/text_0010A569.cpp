@@ -217,12 +217,20 @@ int __stdcall func_0010A9D1(const char *a, const char *b)
   return r - 2;
 }
 
-int __stdcall func_0010AA16(char *dst,char *src,unsigned int n){char *s;char *d;__try{s=src;d=dst;if(n!=0){while(n!=0&&*s!=0){*d=*s;d++;s++;n--;}if(n==0){d--;}*d=0;}}__except(1){return 0;}return (int)dst;}
+#pragma optimize("s", on)
+int __stdcall func_0010AA16(char *dst,char *src,unsigned int n){char *d;char *s;__try{s=src;d=dst;if(n!=0){while(n!=0&&*s!=0){*d++=*s++;n--;}if(n==0)d--;*d=0;}}__except(1){return 0;}return (int)(char *volatile)dst;}
+#pragma optimize("", on)
+extern int D_003252D4;
+int _func_0010AA7B(void) {
+    int index = D_003252D4;
+    int *slots = *(int **)4;
+    return *(int *)(slots[index] + 8);
+}
 
-int _func_0010AA7B(void){extern int D_003252D4;int fs;int *tls=*(int**)((char*)&fs+4);return *(int*)(tls[D_003252D4]+8);}
-
-__declspec(noinline) void __stdcall func_0010AAA3(int value) { extern int D_003252D4; int fs; int *tls=*(int**)((char*)&fs+4); *(int*)(tls[D_003252D4]+8)=value; }
-
+extern "C" unsigned long __readfsdword(unsigned long);
+extern "C" unsigned char __readfsbyte(unsigned long);
+#pragma intrinsic(__readfsdword, __readfsbyte)
+void __stdcall func_0010AAA3(int value) { extern int D_003252D4; unsigned int irql = __readfsbyte(0x24); if (irql >= 2) __debugbreak(); unsigned long t = __readfsdword(0x28); int *tls = (int*)__readfsdword(4); *(int*)(tls[D_003252D4]+8)=value; }
 extern "C" __declspec(dllimport) int __stdcall RtlNtStatusToDosError(int);
 extern "C" __declspec(dllimport) void __stdcall RtlInitAnsiString(void*, const char*);
 int __stdcall func_00109CF3(int, int);
@@ -241,7 +249,7 @@ int __stdcall func_0010AAD1(int s) { int e=RtlNtStatusToDosError(s); func_0010AA
 #pragma optimize("", on)
 
 #pragma optimize("s", on)
-int __stdcall func_0010AAE8(int a0, int *a1, int *out, int a3) { int e; if(a1[0]==0x103){ if(a3!=0){ e=a1[4]; if(e==0)e=a0; e=func_00109CF3(e,-1); } else e=0x102; if(e==0x102){func_0010AAA3(0x3e4);return 0;} if(e!=0)return 0; } *out=a1[1]; e=a1[0]; if(e>=0) return 1; func_0010AAD1(e); return 0; }
+int __stdcall func_0010AAE8(int a0, int *a1, int *out, int a3) { int e; if(a1[0]==0x103){ if(a3!=0){ e=a1[4]; if(e==0)e=*(volatile int*)&a0; e=func_00109CF3(e,-1); } else e=0x102; if(e==0x102){func_0010AAA3(0x3e4);return 0;} if(e!=0)return 0; } *out=a1[1]; e=a1[0]; if(e>=0) return 1; func_0010AAD1(e); return 0; }
 #pragma optimize("", on)
 void __stdcall func_0010AB4D(void *a0, void *a1, const char *a2)
 {
