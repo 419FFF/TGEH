@@ -173,29 +173,44 @@ int func_000BF580(int param_1, float param_2)
 }
 #pragma optimize("", on)
 
-void _func_000BF730(int *p){
- extern int D_00314D90; extern int D_00307DF8; extern float D_00314E50; extern float D_001D27B0; extern float D_001D322C; extern int D_00314E5C;
- int func_00110060(...);
- float m1[14]; float m2[14];
- if(p[0x3f]<6){
-  func_00110060(*(int*)(D_00314D90+0x2c),m1);
-  func_00110060(*(int*)(D_00307DF8+0x2c),m2);
-  int s=*p;
-  if(s!=0xc&&s!=0xb&&s!=0x17&&s!=0&&s!=1&&s!=0xe&&s!=0x13&&s!=0xd&&s!=0x11&&(s!=0x12||D_00314E50>=D_001D27B0)){
-   float dx=m2[10]-m1[12]; float dz=m2[12]-m1[14];
-   if(dx*dx+dz*dz<D_001D322C){
-    *p=0x16;
-    char *q=(char*)D_00307DF8+0x150;
-    char c=q[0x25];
-    D_00314E5C=0;
-    if(c==0){
-     *(int*)(q+0x10)=D_00314D90; q[0x24]=1; *(int*)(q+0x28)=0; *(int*)(q+0x1c)=0x3f800000;
+#pragma optimize("y", on)
+void _func_000BF730(int *p)
+{
+  extern int D_00314D90;
+  extern int D_00307DF8;
+  extern float D_00314E50;
+  extern float D_001D322C;
+  extern float D_00314E5C;
+  int func_00110060(...);
+  __declspec(align(16)) float a[16];
+  __declspec(align(16)) float b[16];
+  int s;
+  if (p[0x3f] < 6) {
+    func_00110060(*(int *)(D_00314D90 + 0x2c), a);
+    func_00110060(*(int *)(D_00307DF8 + 0x2c), b);
+    s = *p;
+    if (s != 0xc && s != 0xb && s != 0x17 && s != 0 && s != 1 && s != 0xe && s != 0x13 &&
+        s != 0xd && s != 0x11 && (s != 0x12 || !(D_00314E50 < 1.0f))) {
+      float dx = b[12] - a[12];
+      float dz = b[14] - a[14];
+      if (dx * dx + dz * dz < D_001D322C) {
+        char *q;
+        char c;
+        *p = 0x16;
+        q = (char *)D_00307DF8 + 0x150;
+        c = q[0x25];
+        D_00314E5C = 0.0f;
+        if (c == 0) {
+          *(int *)(q + 0x10) = D_00314D90;
+          q[0x24] = 1;
+          *(float *)(q + 0x28) = 0.0f;
+          *(float *)(q + 0x1c) = 1.0f;
+        }
+      }
     }
-   }
   }
- }
 }
-
+#pragma optimize("", on)
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 void _func_000BF860(int *param_1)
