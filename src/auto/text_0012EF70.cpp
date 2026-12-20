@@ -212,6 +212,23 @@ void _func_0012FB60(float *p,float a,float b,float c,float d){extern float _D_00
 float _func_00131300(float);
 void _func_0012FBD0(float *p,float a,float b,float c,float d){long double y=1.0f/_func_00131300(a*0.5f);p[1]=0;p[2]=0;p[3]=0;p[4]=0;p[6]=0;p[7]=0;p[8]=0;p[9]=0;p[12]=0;p[13]=0;p[15]=0;p[11]=1;p[0]=(float)(y/b);p[5]=(float)y;p[10]=d/(c-d);p[14]=c*d/(c-d);}
 
+void _func_00131270(float a, float *s, float *c);
+void _func_0012FCF0(float *m, float a)
+{
+  float s, c;
+  float t;
+  _func_00131270(a, &s, &c);
+  t = m[0];
+  m[0] = c * t - s * m[8];
+  m[8] = t * s + c * m[8];
+  t = m[1];
+  m[1] = c * t - s * m[9];
+  m[9] = t * s + c * m[9];
+  t = m[2];
+  m[2] = c * t - s * m[10];
+  m[10] = c * m[10] + t * s;
+}
+
 #pragma optimize("", on)
 
 #pragma optimize("", on)
