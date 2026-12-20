@@ -3,9 +3,26 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 
-void func_001154A0(int param_1,int param_2,int param_3) { int func_00115E10(...); int func_0011BF40(...); int func_0011B820(...); int s=func_00115E10(param_1,0x40); switch(param_3){case 3:*(int*)(s+0x30)=func_0011B820(param_2);*(int*)(s+0x14)|=1;break;case 2:*(int*)(s+0x30)=func_0011BF40(param_2,1);break;case 1:*(int*)(s+0x30)=func_0011BF40(param_2,0);break;} }
+int func_001154A0(int p,int q,int mode){int func_00115E10(...);int func_0011B820(...);int func_0011BF40(...);int obj=func_00115E10(p,0x40);switch(mode){case 1:*(int*)(obj+0x30)=func_0011BF40(q,0);break;case 2:*(int*)(obj+0x30)=func_0011BF40(q,1);break;case 3:*(int*)(obj+0x30)=func_0011B820(q);*(unsigned int*)(obj+0x14)|=1;break;}return obj;}
 
-int func_00115510(int param_1) { int func_0011BDD0(...); extern int D_0000FFFF; int ebx=param_1; int edi=func_0011BDD0(*(int*)(ebx+0x30),0); int result=(int)&D_0000FFFF; if(edi){unsigned short n=*(unsigned short*)(edi+2);if(n){int *p=*(int**)(edi+0xc);unsigned int i=0;if(n){do{if(*p)break;i++;p++;}while(i<n);}if(i==n){short *s=(short*)(*(int*)(ebx+0x30)+0x2a);--*s;return result;}result=*(unsigned short*)(edi+6)-1;}short *s=(short*)(*(int*)(ebx+0x30)+0x2a);--*s;}return result;}
+int func_00115510(int param_1)
+{
+  int func_0011BDD0(...); extern int D_0000FFFF;
+  int result;
+  int f = func_0011BDD0(*(int *)(param_1 + 0x30), 0);
+  result = (int)&D_0000FFFF;
+  if (f != 0) {
+    unsigned int i;
+    for (i = 0; i < *(unsigned short *)(f + 2); i++) {
+      if ((*(int **)(f + 0xc))[i] != 0) {
+        result = *(unsigned short *)(f + 6) - 1;
+        break;
+      }
+    }
+  }
+  (*(short *)(*(int *)(param_1 + 0x30) + 0x2a))--;
+  return result;
+}
 
 void func_00115570(int param_1) { int func_0013AF50(...);int func_0013AF70(...);int func_0011C3E0(...);int func_0011BAE0(...);int func_0011B990(...);extern int _D_0032615C;func_0013AF50(_D_0032615C);int edi=param_1;int eax=*(int*)(edi+0x34);if(eax){int esi;do{esi=*(int*)(eax+8);int x=*(int*)(esi+0x28);if(x){func_0011C3E0((char*)esi+0x1c);*(int*)(esi+0x28)=0;}eax=*(int*)(edi+0x34);}while(eax);func_0013AF70(_D_0032615C);}if(*(unsigned char*)(edi+0x14)&1)func_0011BAE0(*(int*)(edi+0x30));else func_0011B990(*(int*)(edi+0x30));}
 
@@ -417,7 +434,7 @@ void func_00116150(void) {
     D_00326788 = 0;
 }
 
-void _func_00116160(unsigned short* p) { extern void* D_0032619C[]; unsigned char* b=(unsigned char*)p; while(*(unsigned char**)(b+4)!=b+0x10){void* x=*(void**)(*(unsigned char**)(b+4)+8); unsigned int i=**(unsigned short**)((char*)x+0xc); void (*f)(void*)=(void(*)(void*))_D_00326198[i*6]; if(f) f(x); func_0011C3E0(x);func_00116FB0(x);} void (*g)(void*)=(void(*)(void*))D_0032619C[*p*6]; if(g) g(p); func_00116FB0(p); }
+void _func_00116160(unsigned short* p) { unsigned char* b=(unsigned char*)p; unsigned char* it=*(unsigned char**)(b+4); while(it!=b+0x10){void* x=*(void**)(it+8); unsigned short id=**(unsigned short**)((char*)x+0xc); void(*f)(void*)=(void(*)(void*))_D_00326198[id*6]; if(f)f(x); func_0011C3E0(x);func_00116FB0(x);it=*(unsigned char**)(b+4);} void(*g)(void*)=(void(*)(void*))_D_0032619C[p[0]*6];if(g)g(p);func_00116FB0(p); }
 
 float _func_001161D0(int p,int delta) {
  extern float D_001D27B8,D_0032923C,D_001D290C,D_001D27B0;
