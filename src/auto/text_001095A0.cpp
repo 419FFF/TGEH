@@ -88,6 +88,18 @@ void func_001096B0(undefined4 param_1, undefined4 param_2)
 
 unsigned int _func_001096F0(void) { extern float D_003252C4,D_001D27B8,D_001D27B0; if((long double)D_001D27B8==(long double)D_003252C4)return 0; if((long double)D_001D27B0==(long double)D_003252C4)return 2; return 1; }
 
+void _func_00109730(void) {
+ extern char *D_003252C0; void func_00136510(float,float,float,float); int func_0011BDD0(void*,int); void func_00133F30(int*); void func_0011E4A0(float,float,float,float,float*,float*,float*,float);
+ float a[2]; float b[2]; float c[4]; int s[21];
+ b[0]=0.0f;b[1]=0.0f;a[0]=1.0f;a[1]=1.0f;c[0]=1.0f;c[1]=1.0f;c[2]=1.0f;c[3]=1.0f;
+ func_00136510(-1.0f,1.0f,-1.0f,1.0f);
+ s[0]=1;s[1]=0;s[2]=func_0011BDD0(D_003252C0,0);
+ s[6]=3;s[10]=1;s[11]=0;s[12]=0;s[18]=6;s[17]=0;s[19]=2;
+ func_00133F30(s);
+ func_0011E4A0(64.0f,-16.0f,576.0f,496.0f,b,a,c,1.0f);
+ (*(short*)(D_003252C0+0x2a))--;
+}
+
 #pragma optimize("y", on)
 void _func_00109830(void)
 {
@@ -132,6 +144,41 @@ void _func_001099A0(void) { extern int D_00313A70; extern volatile int D_0033273
 
 #pragma optimize("sy", on)
 void __stdcall func_00109A27(unsigned int a,unsigned int b) { extern unsigned int D_001E3604,D_001E3608; int __stdcall _func_0010A6EB(unsigned int,unsigned int,int,int); unsigned int* p=&D_001E3604; while(p<&D_001E3608) { if(*p) { ((void (__stdcall *)(unsigned int,unsigned int,int,int))*p)(a,b,1,0); return; } p++; } _func_0010A6EB(a,b,0,0); }
+
+#pragma optimize("s", on)
+int __stdcall func_00109A69(const char *title, const char *dir, int flag, int type, int x, void *data)
+{
+    extern char D_001DEBC4[];
+    void __stdcall _func_0010AA16(char *, const char *, int);
+    char *path;
+    int n;
+    if (*(volatile int *)&LaunchDataPage == 0)
+        *(void **)&LaunchDataPage = MmAllocateContiguousMemory(0x1000);
+    if (*(void **)&LaunchDataPage == 0)
+        return 0xc0000017;
+    MmPersistContiguousMemory(LaunchDataPage, 0x1000, 1);
+    if (!dir)
+        dir = D_001DEBC4;
+    path = (char *)LaunchDataPage + 8;
+    memset(LaunchDataPage, 0, 0x1000);
+    LaunchDataPage[0] = type;
+    LaunchDataPage[1] = x;
+    if (type != -1)
+        memcpy((char *)LaunchDataPage + 0x400, data, 0xc00);
+    if (title) {
+        n = 0;
+        if (dir && flag) {
+            _func_0010AA16(path, dir, 0x207);
+            n = strlen(path);
+            path[n] = ';';
+            n++;
+        }
+        _func_0010AA16(path + n, title, 0x208 - n);
+    }
+    return 0;
+}
+#pragma optimize("", on)
+
 #pragma optimize("", on)
 extern "C" __declspec(dllimport) int __stdcall HalReturnToFirmware(int);
 extern "C" __declspec(dllimport) int __stdcall RtlNtStatusToDosError(int);
