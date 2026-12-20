@@ -6,7 +6,7 @@ struct S_D5E00 { float x; float rest[0x23]; };
 struct S0x40 { int v[16]; };
 #define CP(off) (*(S0x40 *)(c + (off)) = *(S0x40 *)(c + (off) - 0x40))
 
-void _func_000D58C0(unsigned char *p,register char count,register char enable){extern unsigned char D_0031BCA0,D_0031BCB0[];extern unsigned int func_0009A880(void),func_00131310(void);register int i;register unsigned int v;if(p==&D_0031BCA0&&enable){count--;if(count<0)return;i=count;do{v=func_0009A880();p[i]=(unsigned char)(v%10u);while(p[i]==D_0031BCB0[i]){v=func_00131310();p[i]=(unsigned char)(v%10u);}--i;--count;}while(count);return;}count--;if(count<0)return;i=count;do{v=func_00131310();p[i]=(unsigned char)(v%10u);--i;--count;}while(count);}
+void _func_000D58C0(unsigned char *p,char count,char enable){extern unsigned char D_0031BCA0,D_0031BCB0[];extern unsigned int func_0009A880(void),func_00131310(void);char i;if(p==&D_0031BCA0&&enable){unsigned char *q=D_0031BCB0;for(i=count-1;i>=0;i--){p[i]=(unsigned char)(func_0009A880()%10u);while(p[i]==q[i])p[i]=(unsigned char)(func_00131310()%10u);}return;}for(i=count-1;i>=0;i--)p[i]=(unsigned char)(func_00131310()%10u);}
 
 undefined1 func_000D5A30(void)
 {
@@ -100,11 +100,13 @@ void func_000D5AD0(char *param_1)
 }
 
 int func_000D5C00(char a) {
- extern float D_001D27B8,D_0031E4C4,D_0031E4C8,D_0031E4CC,D_0031E4C0,D_00307DB4,D_0031E4E8,D_001D27F8;
- float v=a?D_0031E4C4:D_001D27B8;
- D_0031E4C8=v+D_0031E4C8;
- D_0031E4CC=((D_0031E4C0-((D_00307DB4-D_0031E4E8)+D_0031E4C8))/D_0031E4C0)*D_001D27F8;
- if(D_0031E4CC<=D_001D27B8) D_0031E4CC=D_001D27B8;
+ extern float D_001D27B8,D_0031E4C4,D_0031E4C8,D_0031E4C0,D_00307DB4,D_0031E4E8,D_001D27F8;
+ extern volatile float D_0031E4CC;
+ float t;
+ D_0031E4C8+=a?D_0031E4C4:D_001D27B8;
+ t=((D_0031E4C0-((D_00307DB4-D_0031E4E8)+D_0031E4C8))/D_0031E4C0)*D_001D27F8;
+ if(!(t>D_001D27B8)) t=D_001D27B8;
+ D_0031E4CC=t;
  return D_0031E4CC==D_001D27B8;
 }
 
