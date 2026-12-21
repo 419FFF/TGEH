@@ -2,12 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 struct Mat16 { float f[16]; };
-struct MatrixFlags {
-  unsigned char dirty : 1;
-  unsigned char other : 7;
-};
 
-#pragma optimize("w", on)
+#pragma optimize("f", on)
 #pragma optimize("y", on)
 bool func_00125560(char *a, char *b)
 {
@@ -19,7 +15,7 @@ bool func_00125560(char *a, char *b)
   extern volatile float D_001D27B8;
   int func_00110330(...);
   int func_0012F120(...);
-  int func_0012F250(...);
+  void func_0012F250(char *, char *, char *);
   extern int D_00329238;
   __declspec(align(16)) float acc[16];
   __declspec(align(16)) volatile float m[16];
@@ -133,7 +129,7 @@ identity:
     }
   else
     func_0012F250(b + (i1 + 1) * 0x40, s + 0x20 + i0 * 0x40, *(char **)s + (i2 + 1) * 0x40);
-  *(unsigned char *)(s + 6) &= 0xfe;
-  return 1;
+  s[6] &= ~1;
+  return true;
 }
 #pragma optimize("", on)
