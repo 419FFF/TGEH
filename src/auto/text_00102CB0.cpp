@@ -51,15 +51,8 @@ void _func_00102E40(void *arg)
   {
     char *obj = ((char **) it)[1];
     char *v = *(char **) (obj + 0x78);
-    if (v)
-    {
-      unsigned short flags = *(unsigned short *) (v + 0x32);
-      bool hidden = (unsigned char) (flags >> 5) & 1;
-      if (hidden)
-        goto next;
-    }
-    _func_00102DB0(obj, arg);
-next:
+    if (!v || !is_flag5_set(v))
+      _func_00102DB0(obj, arg);
     it = *((void **) it);
   }
 }
