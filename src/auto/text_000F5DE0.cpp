@@ -104,7 +104,7 @@ void func_000F6170(void)
 void func_000F61B0(int object)
 {
     int *node;
-    *(unsigned int *)(object + 0xd0) |= 1;
+    *(unsigned short *)(object + 0xd0) |= 1;
     for (node = *(int **)(object + 0x28); node; node = (int *)node[3])
         func_000F61B0(*node);
 }
