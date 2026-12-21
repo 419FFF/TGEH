@@ -272,15 +272,10 @@ char func_000FC320(int unused, int **args)
 }
 
 #pragma optimize("a", on)
-unsigned char func_000FC400(void *a, volatile int p)
+unsigned char func_000FC400(void *unused, float **args)
 {
-  int func_00099E10(...);
-  int func_00099E30(...);
-  int q = p;
-  p = (((((((((((*(*((int **) (q + 0xc)))) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
-  func_00099E10(*(*((int **) (q + 4))));
-  func_00099E30(p);
-  return 1;
+    set_float_pair(*args[1], *args[3]);
+    return 1;
 }
 #pragma optimize("", on)
 char func_000FC430(void) {
