@@ -6,6 +6,18 @@ extern "C" void *memset(void *, int, unsigned int);
 extern "C" char *strcpy(char *, const char *);
 #pragma intrinsic(strcpy)
 
+static inline void setBlankLine(char *text)
+{
+    strcpy(text, " ");
+}
+
+static inline void setLine(char *text, const char *src)
+{
+    if (!text)
+        return;
+    strcpy(text, src);
+}
+
 void func_000727F0(void)
 {
     extern char D_002FA364;
@@ -87,7 +99,7 @@ void func_000727F0(void)
         func_000716D0(text, left, 0, 0);
         break;
     case 0x1d:
-        strcpy(text, " ");
+        *(short *)text = ' ';
         left = func_000AFD10(D_001D53CC);
         right = func_000AFD10(D_001D53D4);
         func_000716D0(text, left, right, 0);
@@ -133,23 +145,23 @@ void func_000727F0(void)
         func_000716D0(text, left, 0, 0);
         break;
     case 0x28:
-        strcpy(text, " ");
+        *(short *)text = ' ';
         func_000716D0(text, 0, 0, 0);
         break;
     case 0x29:
-        strcpy(text, " ");
+        *(short *)text = ' ';
         left = func_000AFD10(D_001D53CC);
         right = func_000AFD10(D_001D53D4);
         func_000716D0(text, left, right, 0);
         break;
     case 0x2a:
-        strcpy(text, " ");
+        *(short *)text = ' ';
         left = func_000AFD10(D_001D53CC);
         right = func_000AFD10(D_001D53D4);
         func_000716D0(text, left, right, 0);
         break;
     case 0x2c:
-        strcpy(text, " ");
+        *(short *)text = ' ';
         func_000716D0(text, func_000AFD10(D_001D5400), func_000AFD10(D_001D5404), 0);
         break;
     case 0x2f:
