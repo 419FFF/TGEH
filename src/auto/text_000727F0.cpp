@@ -6,18 +6,6 @@ extern "C" void *memset(void *, int, unsigned int);
 extern "C" char *strcpy(char *, const char *);
 #pragma intrinsic(strcpy)
 
-static inline void setBlankLine(char *text)
-{
-    strcpy(text, " ");
-}
-
-static inline void setLine(char *text, const char *src)
-{
-    if (!text)
-        return;
-    strcpy(text, src);
-}
-
 void func_000727F0(void)
 {
     extern char D_002FA364;
