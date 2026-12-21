@@ -2,6 +2,125 @@
 #include "common.h"
 #include <string.h>
 
+/* The tracked music player's records (extended module format). */
+struct XmNote
+{
+  unsigned char row, note, instrument, volume, effect, param;
+};
+
+struct XmRowList
+{
+  unsigned int count;
+  XmNote *notes;
+};
+
+struct XmPattern
+{
+  int rows;
+  XmRowList *channels;
+};
+
+struct XmPoint
+{
+  unsigned short pos, value;
+};
+
+struct XmSample
+{
+  char unk0[0x20];
+  unsigned int loopStart;
+  unsigned int loopLength;
+  int pan;
+  unsigned char volume;
+  signed char finetune;
+  char unk2e[3];
+  unsigned char relativeNote;
+  char unk32[6];
+};
+
+struct XmInstrument
+{
+  char unk0[0x18];
+  int sampleCount;
+  XmSample *samples;
+  unsigned char keymap[0x60];
+  XmPoint volPoints[20];
+  XmPoint panPoints[20];
+  unsigned char volCount, panCount;
+  unsigned char volSustain, volLoopStart, volLoopEnd;
+  unsigned char panSustain, panLoopStart, panLoopEnd;
+  unsigned char volType, panType;
+  char unk12a[4];
+  unsigned short fadeout;
+};
+
+struct XmEnvelope
+{
+  int tick, pos, frac, value, delta;
+  unsigned char stopped;
+  char pad[3];
+};
+
+struct XmChannel
+{
+  unsigned char note;
+  char unk1;
+  unsigned char flags;
+  char unk3;
+  XmSample *sample;
+  int period, volume, pan, volumeDelta, periodDelta;
+  char unk1c[8];
+  XmEnvelope volEnv, panEnv;
+  int fade;
+  char unk58[9];
+  unsigned char keyoff, instrument, realNote;
+  int basePeriod;
+  unsigned char lastEffect;
+  char unk69[3];
+  int sampleOffset;
+  char unk70[4];
+  unsigned char portaDown, portaUp, xfinePortaDown, xfinePortaUp;
+  unsigned char volumeSlide, panSlide, retrigVolume, retrigTicks;
+  int portaTarget;
+  unsigned char portaSpeed, unk81, vibratoSpeed, vibratoDepth;
+  char unk84[2];
+  unsigned char tremoloSpeed, tremoloDepth;
+  char unk88[7];
+  unsigned char tremorOn, tremorOff;
+  char unk91[3];
+  int loopRow, loopCount;
+  char unk9c[2];
+  unsigned char waveControl;
+  char unk9f[4];
+  unsigned char fineVolume, finePortaUp, finePortaDown;
+  char unka6[12];
+  short defaultPan;
+  int startOffset;
+  char unkb8[4];
+  int playing;
+  char unkc0[8];
+};
+
+struct XmModule
+{
+  XmPattern *patterns;
+  XmInstrument *instruments;
+  XmChannel *channels;
+  char unkc[8];
+  short orderCount, unk16, channelCount;
+  char unk1a[10];
+  short instrumentCount;
+  unsigned char flags;
+  char unk27[5];
+  unsigned char orders[0x104];
+  int globalVolume;
+  unsigned char globalSlide;
+  char unk135[7];
+  int speed;
+  int unk140;
+  int row, order, patternDelay, nextRow, nextOrder;
+};
+
 extern "C" int __cdecl abs(int);
 #pragma intrinsic(abs)
 #pragma optimize("y", on)
@@ -102,10 +221,11 @@ void func_0012BF00(char *p)
   void func_0012BCF0(char *);
   void func_0012B800(char *, char *);
   void func_0012BD40(char *, int, char *);
-  unsigned char empty[6] = {0};
+  unsigned char empty[6];
   char jumped;
   char *pat;
   int i;
+  memset(empty, 0, sizeof(empty));
   *(int *)(p + 0x154) = -1;
   *(int *)(p + 0x150) = -1;
   jumped = 0;
@@ -132,9 +252,9 @@ void func_0012BF00(char *p)
         }
       }
     }
-    ch = *(char **)(p + 8) + i * 0xc8;
     hi = note[5] >> 4;
     lo = note[5] & 0xf;
+    ch = *(char **)(p + 8) + i * 0xc8;
     porta = (note[4] == 3 || note[4] == 5) ? 1 : 0;
     if ((*(int *)(ch + 0xbc) == 0 || ch[0x61] != 0) && porta)
       porta = 0;
