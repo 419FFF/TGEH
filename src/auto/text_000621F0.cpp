@@ -17,8 +17,8 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     extern float D_001D2888, D_001D28E4, D_001D27B0, D_001D2B64, D_001D27EC, D_001D2A14;
     extern float D_002EF4B0[3], D_002EF4D0, D_002EF4D4, D_002EF4A8, D_002EF4C4, D_00307DB4;
     extern int D_002EF464;
-    void func_000696A0(float *, float, char *, int);
-    char func_00069E60(float *, float *, char *, int *, int);
+    void func_000696A0(float *, float, int *, int);
+    char func_00069E60(float *, float *, int *, int *, int);
     char func_000B5650(int);
     void func_000E0AD0(int);
     void func_000C9340(int);
@@ -45,7 +45,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     void func_000ECB20(int, float, float);
     void func_0004F290(int);
     char func_00011D20(char *);
-    void func_000459C0(int *, int *);
+    void __fastcall func_000459C0(int *, int *);
     void func_00085FA0(int, float *, int *);
     void func_000860B0(void);
     float func_00131760(void);
@@ -54,11 +54,10 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     char func_00110CD0(float *, float *, char *, float, float *);
     char func_00104600(void);
     void func_00101270(char *, char *, char *);
-    char buf[0x970];
+    int buf[0x25c];
     int hit[22];
     __declspec(align(16)) float m[16];
-    float v60[3], v50[3], v40[3], v30[3];
-    int p2c, p28;
+    float v60[4], v50[4], v40[4], v30[4];
     float v[3];
     char result;
     char found;
@@ -66,8 +65,8 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     int *st;
     int i;
 
-    found = 0;
     result = 0;
+    found = 0;
     D_002EF4C8 = 0;
     D_002EF4AC = 0;
     if (mode == 1) {
@@ -82,17 +81,15 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
             }
             D_002EF4AC = 1;
             func_000E8310(0);
-            if (hit[0] && *(char **)(hit[0] + 0xc)) {
-                if (func_0013F2E9(*(char **)(hit[0] + 0xc), D_001D5468) == 0) {
-                    D_002EF4C8 = 1;
-                    func_000E8310(doit);
-                    if (doit) {
-                        m[12] = ((float *)hit)[18];
-                        m[13] = ((float *)hit)[19];
-                        m[14] = ((float *)hit)[20];
-                        func_00091F00(m);
-                        func_00091510(D_001D5458, hit[0], m, 0, 0);
-                    }
+            if (hit[0] && *(char **)(hit[0] + 0xc) && func_0013F2E9(*(char **)(hit[0] + 0xc), D_001D5468) == 0) {
+                D_002EF4C8 = 1;
+                func_000E8310(doit);
+                if (doit) {
+                    m[12] = ((float *)hit)[18];
+                    m[13] = ((float *)hit)[19];
+                    m[14] = ((float *)hit)[20];
+                    func_00091F00(m);
+                    func_00091510(D_001D5458, hit[0], m, 0, 0);
                 }
             } else if (hit[0]) {
                 obj = (char *)hit[0];
@@ -109,6 +106,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                 } else if (obj[0x13] == 0x56) {
                     D_002EF4C8 = 1;
                     if (doit) {
+                        int p2c, p28;
                         int o;
                         int *n;
                         obj += 0x150;
@@ -210,13 +208,14 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                     }
                 }
             }
+            result = 1;
             D_002EF4B0[0] = ((float *)hit)[18];
             D_002EF4B0[1] = ((float *)hit)[19];
             D_002EF4B0[2] = ((float *)hit)[20];
-            result = 1;
             if (doit) {
-                func_000459C0(&hit[2], &D_002EF464);
-                func_00085FA0(D_00307DF8, D_002EF4B0, &D_002EF464);
+                int *out = &D_002EF464;
+                func_000459C0(&hit[2], out);
+                func_00085FA0(D_00307DF8, D_002EF4B0, out);
             } else {
                 func_000860B0();
             }
@@ -232,8 +231,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     }
     for (i = 0; i != D_00325160; i++) {
         if (*(unsigned short *)(D_00325218[i] + 2) == D_00325174 && mode == 1) {
-            int k = *(int *)(*(int *)(D_00325218[i] + 0x14) + 0x44);
-            if (k == 3) {
+            if (*(int *)(*(int *)(D_00325218[i] + 0x14) + 0x44) == 3) {
                 float *src;
                 func_0012F120(m);
                 src = (float *)(*(int *)(D_00325218[i] + 0x14) + 0x48);
@@ -248,8 +246,8 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                         func_00107BF0((void *)D_00325218[i], 0);
                     }
                 }
-            } else if (k == 2 || k == 4) {
-                char *f = *(char **)(D_00325218[i] + 0x14);
+            } else if (*(int *)(*(int *)(D_00325218[i] + 0x14) + 0x44) == 2 || *(int *)(*(int *)(D_00325218[i] + 0x14) + 0x44) == 4) {
+                char *f = *(char **)(((volatile int *)D_00325218)[i] + 0x14);
                 if (func_00110CD0(origin, dir, f + 0x48, *(float *)(f + 0x54), v30)) {
                     D_002EF4C8 = 1;
                     if (doit) {
@@ -482,22 +480,4 @@ void func_00063000(void)
   return;
 }
 
-#pragma optimize("p", off)
-void func_00063090(float *out)
-{
-  extern unsigned int D_002EF494;
-  extern float D_002EF4D0, D_002EF4D4;
-  int func_001100A0(...);
-  float *transform;
-  func_001100A0(D_002EF494, &transform);
-  double a = D_002EF4D0;
-  double x = transform[12];
-  out[0] = a + x;
-  a = D_002EF4D4;
-  x = transform[13];
-  out[1] = a + x;
-}
 #pragma optimize("", on)
-struct C_00063090 {
-  void func_00063090(float *param_1);
-};
