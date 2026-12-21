@@ -30,6 +30,10 @@ extern void func_00137A60(unsigned int);
 extern void func_00137A90(float, float);
 extern void func_00137AB0(void);
 extern float func_00131760(void);
+#define COPY_POINT(n) \
+    points[i + n].x = D_00314E54->rings[0][i + n].x; \
+    points[i + n].y = D_00314E54->rings[0][i + n].y; \
+    points[i + n].z = D_00314E54->rings[0][i + n].z
 static __forceinline void beamVertex(float x, float y, float z) {
     func_00137A20();
     D_00332738 = x;
@@ -42,11 +46,11 @@ void func_000BE260(void) {
     BeamVec points[20];
     float us[20];
     BeamVec right;
+    BeamState state;
     func_0011FED0(D_00313B60, camera);
     right.x = camera[0];
     right.z = camera[2];
     if (D_00314DB8 != 0) {
-        BeamState state;
         memset(&state, 0, sizeof(state));
         state.unk_28 = 1;
         state.unk_2C = 1;
@@ -61,25 +65,25 @@ void func_000BE260(void) {
         state.unk_18 = 0;
         func_00133F30(&state);
         func_001378E0(4, 7);
-        Beam *beam = D_00314E58;
-        for (int i = 0; i < D_00314DB8; i++, beam++) {
-            float c = 1.0f - (D_00329234 * beam->bright + (1.0f - D_00329234) * beam->prevBright);
+        for (int i = 0; i < D_00314DB8; i++) {
+            float c = 1.0f - (D_00329234 * D_00314E58[i].bright + (1.0f - D_00329234) * D_00314E58[i].prevBright);
             unsigned int color = func_00137870(c, c, c, 1.0f);
             BeamVec side;
             BeamVec pos;
             BeamVec taper;
+            Beam *beam = &D_00314E58[i];
             side.x = right.x * beam->width;
-            pos = beam->start;
+            pos.x = beam->start.x;
+            pos.y = beam->start.y;
+            pos.z = beam->start.z;
             side.z = right.z * beam->width;
-            float x = pos.x + side.x;
-            float z = pos.z + side.z;
-            beamVertex(x, pos.y, z);
+            beamVertex(pos.x + side.x, pos.y, pos.z + side.z);
             func_00137A60(color);
             func_00137A90(0.0f, 0.0f);
-            beamVertex(x, pos.y, z);
+            beamVertex(pos.x + side.x, pos.y, pos.z + side.z);
             func_00137A60(color);
             func_00137A90(0.0f, 1.0f);
-            beamVertex(x, pos.y, z);
+            beamVertex(pos.x + side.x, pos.y, pos.z + side.z);
             func_00137A60(color);
             func_00137A90(0.0f, 0.0f);
             beamVertex(pos.x - side.x, pos.y, pos.z - side.z);
@@ -103,12 +107,10 @@ void func_000BE260(void) {
                 func_00137A90(u, 1.0f);
                 u = next;
             }
-            float ex = pos.x - taper.x;
-            float ez = pos.z - taper.z;
-            beamVertex(ex, pos.y, ez);
+            beamVertex(pos.x - taper.x, pos.y, pos.z - taper.z);
             func_00137A60(color);
             func_00137A90(1.0f, 1.0f);
-            beamVertex(ex, pos.y, ez);
+            beamVertex(pos.x - taper.x, pos.y, pos.z - taper.z);
             func_00137A60(color);
             func_00137A90(1.0f, 1.0f);
         }
@@ -116,7 +118,6 @@ void func_000BE260(void) {
         --*(short *)(D_00314DBC + 0x2a);
     }
     if (D_00314E54->alpha > 0.001f) {
-        BeamState state;
         memset(&state, 0, sizeof(state));
         state.unk_28 = 1;
         state.unk_2C = 1;
@@ -131,13 +132,16 @@ void func_000BE260(void) {
         state.unk_18 = 0;
         func_00133F30(&state);
         int i, j;
-        for (i = 0; i < 20; i++)
-            points[i] = D_00314E54->rings[0][i];
+#define COPY_POINT(n) points[i + n].x = D_00314E54->rings[0][i + n].x; points[i + n].y = D_00314E54->rings[0][i + n].y; points[i + n].z = D_00314E54->rings[0][i + n].z
+        for (i = 0; i < 20; i += 10) {
+            COPY_POINT(0); COPY_POINT(1); COPY_POINT(2); COPY_POINT(3); COPY_POINT(4);
+            COPY_POINT(5); COPY_POINT(6); COPY_POINT(7); COPY_POINT(8); COPY_POINT(9);
+        }
         func_001364D0(D_00314E54->matrix);
         func_001378E0(4, 7);
         float alpha = D_00329234 * D_00314E54->alpha + (1.0f - D_00329234) * D_00314E54->prevAlpha;
-        float c = ((D_00329234 * D_00314E54->bright[0] + (1.0f - D_00329234) * D_00314E54->prevBright[0]) * 0.9f + 0.1f) * alpha;
-        unsigned int color = func_00137870(c, c, c, 1.0f);
+        float b = ((1.0f - D_00329234) * D_00314E54->prevBright[0] + D_00329234 * D_00314E54->bright[0]) * 0.9f + 0.1f;
+        unsigned int color = func_00137870(alpha * b, alpha * b, alpha * b, 1.0f);
         for (i = 0; i < 20; i++) {
             float u = i * 0.05f;
             us[i] = u;
@@ -150,26 +154,29 @@ void func_000BE260(void) {
             func_00137A60(color);
             func_00137A90(u, 0.7f);
         }
-        float depth = 0.0714286f;
+        float depth = 1.0f / 14.0f;
         for (j = 1; j < 14; j++) {
-            depth += 0.0714286f;
-            float b = D_00329234 * D_00314E54->bright[j] + (1.0f - D_00329234) * D_00314E54->prevBright[j];
+            depth += 1.0f / 14.0f;
+            b = D_00329234 * D_00314E54->bright[j] + (1.0f - D_00329234) * D_00314E54->prevBright[j];
             BeamVec *ring = D_00314E54->rings[j];
-            c = (1.0f - depth) * alpha * b;
-            color = func_00137870(c, c, c, 1.0f);
-            for (i = 0; i < 20; i++) {
+            float fade = (1.0f - depth) * alpha;
+            color = func_00137870(fade * b, fade * b, fade * b, 1.0f);
+            for (i = 0; i < 20; i++, ring++) {
                 beamVertex((func_00131760() - 0.5f) * 40.0f + points[i].x,
                            (func_00131760() - 0.5f) * 40.0f + points[i].y,
                            (func_00131760() - 0.5f) * 40.0f + points[i].z);
                 func_00137A60(color);
                 func_00137A90(us[i], 0.3f);
-                beamVertex((func_00131760() - 0.5f) * 40.0f + ring[i].x,
-                           (func_00131760() - 0.5f) * 40.0f + ring[i].y,
-                           (func_00131760() - 0.5f) * 40.0f + ring[i].z);
+                beamVertex((func_00131760() - 0.5f) * 40.0f + ring->x,
+                           (func_00131760() - 0.5f) * 40.0f + ring->y,
+                           (func_00131760() - 0.5f) * 40.0f + ring->z);
                 func_00137A60(color);
                 func_00137A90(us[i], 0.7f);
-                if (j + 1 < 14)
-                    points[i] = ring[i];
+                if (j + 1 < 14) {
+                    points[i].x = ring->x;
+                    points[i].y = ring->y;
+                    points[i].z = ring->z;
+                }
             }
         }
         func_00137AB0();
