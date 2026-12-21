@@ -4,8 +4,9 @@
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
 
-void _func_000B0E80(int a,int b){extern int D_00313DAC,D_00313DB8[],D_00313BA8,D_00313D88;int state=D_00313DAC;if(state!=11&&state!=28)return;D_00313BA8=a;D_00313D88=(state==11)*2+28;int kind=D_00313DB8[a];if(kind==12){switch(a){case 0:D_00313DAC=400;return;case 1:D_00313DAC=401;return;case 2:D_00313DAC=402;return;default:return;}}D_00313DAC=b?0xffffff02+0x12e:0x12d;}
+void _func_000B0E80(int a,int b){extern int D_00313DAC,D_00313DB8[],D_00313BA8,D_00313D88;int state=D_00313DAC;if(state!=11&&state!=28)return;int flag=(state==11);int kind=D_00313DB8[a];D_00313BA8=a;D_00313D88=flag*2+28;if(kind==12){switch(a){case 0:D_00313DAC=400;return;case 1:D_00313DAC=401;return;case 2:D_00313DAC=402;return;default:return;}}D_00313DAC=0x12d+(b?0xffffff02:0);}
 
+struct Pair_000B0F10 { int a, b; };
 struct Handle_000B0F10 { int unk0; };
 struct Obj_000B0F10 : Handle_000B0F10 { int func_000B0F10(); };
 
@@ -17,339 +18,227 @@ void func_000B0F00(int a0) {
 }
 
 
-int __fastcall _func_000B0F10(int self, int unused)
+int __fastcall _func_000B0F10(void *drive)
 {
     extern int D_00313D74, D_00313D78;
-    int _func_00138DC0(...);
-    volatile int pair[2];
-    int r = _func_00138DC0(self, 0, 0, pair);
-    if (r == 0) {
-        D_00313D74 = pair[0];
-        return D_00313D78 = pair[1];
-    }
-    return r;
+    int _func_00138DC0(void *, int, int, unsigned int *);
+    unsigned int blocks[2];
+    int r = _func_00138DC0(drive, 0, 0, blocks);
+    if (r != 0)
+        return r;
+    D_00313D74 = blocks[0];
+    D_00313D78 = blocks[1];
+    return D_00313D78;
 }
 
-extern char D_00313B7C; int __fastcall _func_000B0F40(int input, int *out){int _func_001387D0(...);char *text;unsigned int count;*out=0;int status;do{status=_func_001387D0(input,&text,&count);}while(status==2);if(status)return status;if(count>0){int offset=(int)&D_00313B7C-(int)text;unsigned int left=count;char *p=text;do{if(*p!=p[offset])*out=1;++p;--left;}while(left);}return 0;}
+extern char D_00313B7C; int __fastcall _func_000B0F40(int input,int *out){int _func_001387D0(...);char *text;int count;*out=0;int status;do { status=_func_001387D0(input,&text,&count); } while(status==2);if(status!=0)return status;if((unsigned)count>0){int offset=(int)&D_00313B7C-(int)text;char *p=text;int left=count;do{if(*p!=p[offset])*out=1;p++;left--;}while(left!=0);}return 0;}
 
 extern int D_00313DAC, D_00313D88, D_00313B90, D_00313B54, D_00313B88, D_00313BA8;
 int _func_00077180(...);
 extern int D_00313DAC, D_00313BA8, D_00313B90, D_00313D88, D_00313B54, D_00313B88;
-void _func_000B0FA0(int param_1)
+extern "C" int D_00313DAC;
+extern "C" int D_00313D88;
+extern "C" int D_00313B90;
+extern "C" int D_00313B54;
+extern "C" int D_00313B88;
+extern "C" int D_00313BA8;
+extern "C" void func_00077180(void);
+extern "C" void _func_000B0FA0(int param_1)
 {
-  int func_00077180(...);
-  bool bVar1;
-  
-  if (300 < D_00313DAC) {
-    if (D_00313DAC < 0x193) {
-      if (D_00313DAC == 0x192) {
-        if (param_1 == 1) {
-          D_00313DAC = 0x1e;
-          return;
-        }
-        if (param_1 != 5) {
-          return;
-        }
-        D_00313DAC = 0x21;
-        D_00313BA8 = 2;
-        return;
-      }
-      switch(D_00313DAC) {
-      case 0x12d:
-        if (param_1 == 1) {
-          D_00313DAC = 0x26;
-          return;
-        }
-        if (param_1 == 3) {
-          D_00313DAC = 0x32;
-          return;
-        }
-        break;
-      default:
-        return;
-      case 0x12f:
-        goto _L000B10BA;
-      case 400:
-        if (param_1 == 1) {
-          D_00313DAC = 0x1e;
-          return;
-        }
-        if (param_1 != 5) {
-          return;
-        }
-        D_00313BA8 = 0;
-        D_00313DAC = 0x21;
-        return;
-      case 0x191:
-        if (param_1 == 1) {
-          D_00313DAC = 0x1e;
-          return;
-        }
-        if (param_1 != 5) {
-          return;
-        }
-        D_00313BA8 = 1;
-        D_00313DAC = 0x21;
-        return;
-      }
-      goto LAB_000024b5;
+  switch ((unsigned int)D_00313DAC) {
+  case 3: case 29: case 40: case 41:
+    switch (param_1) {
+    case 0: D_00313DAC = 0x1e; break;
+    case 1: D_00313DAC = 0x1c; break;
     }
-    switch(D_00313DAC) {
-    case 500:
-      goto joined_r0x0000251a;
-    case 0x1f5:
-      if (param_1 == 0) {
-        D_00313DAC = 0x25;
-        return;
-      }
-      break;
-    case 0x1f6:
-      if (param_1 == 0) {
-        D_00313DAC = 0x21;
-        return;
-      }
-      break;
-    default:
-      goto _L000B13E2;
-    case 0x259:
-      if (param_1 == 3) {
-        func_00077180();
-        D_00313DAC = 0x2f;
-      }
-      goto _L000B13E2;
-    }
-    goto LAB_0000252f;
-  }
-  if (D_00313DAC == 300) {
-    if (param_1 == 1) {
-      D_00313DAC = 0x1c;
-      return;
-    }
-    if (param_1 != 3) {
-      return;
-    }
-    D_00313DAC = 0x1f;
-    return;
-  }
-  switch(D_00313DAC) {
-  case 3:
-  case 0x1d:
-  case 0x28:
-  case 0x29:
-    if (param_1 == 0) {
-_L000B0FDD:
-      D_00313DAC = 0x1e;
-      return;
-    }
-    goto LAB_0000252f;
+    break;
   case 5:
-    switch(param_1) {
-    case 0:
-      goto _L000B0FDD;
-    case 1:
-    case 3:
-      goto _L000B13C1;
-    case 2:
-      D_00313DAC = 0x2c;
-      return;
-    default:
-      break;
-    }
-  case 6:
-  case 0x1b:
-    if (param_1 == 3) {
-      D_00313DAC = 0x1e;
-      D_00313B90 = 0;
-      return;
+    switch (param_1) {
+    case 0: D_00313DAC = 0x1e; break;
+    case 1: D_00313DAC = 0x1c; break;
+    case 2: D_00313DAC = 0x2c; break;
+    case 3: D_00313DAC = 0x1c; break;
     }
     break;
   case 9:
-    if (param_1 == 3) {
-      D_00313DAC = 0x1c;
-      return;
-    }
-    param_1 = param_1 + -7;
-joined_r0x0000251a:
-    if (param_1 == 0) {
-      D_00313DAC = 0x20;
-      return;
-    }
-    goto LAB_0000252f;
-  case 0xb:
-    D_00313DAC = 0x12f;
-    return;
-  case 0xc:
-    switch(param_1) {
-    case 1:
-_L000B108E:
-      D_00313DAC = 0x26;
-      return;
-    case 4:
-      D_00313DAC = 0xd;
-      return;
-    case 5:
-      D_00313DAC = 0x2d;
-      return;
-    case 6:
-      D_00313DAC = D_00313D88;
-      return;
+    switch (param_1) {
+    case 3: D_00313DAC = 0x1c; break;
+    case 7: D_00313DAC = 0x20; break;
+    case 8: D_00313DAC = 0x1c; break;
     }
     break;
-  case 0xd:
-    if (param_1 == 1) {
-      D_00313DAC = 0x26;
-      return;
-    }
-    if (param_1 == 3) {
-      D_00313DAC = 0x22;
-      return;
-    }
-LAB_000024b5:
-    if (param_1 == 6) {
-      D_00313DAC = D_00313D88;
-      return;
+  case 12:
+    switch (param_1) {
+    case 1: D_00313DAC = 0x26; break;
+    case 4: D_00313DAC = 0xd; break;
+    case 5: D_00313DAC = 0x2d; break;
+    case 6: D_00313DAC = D_00313D88; break;
     }
     break;
-  case 0x10:
-  case 0x2b:
-    if (param_1 == 1) {
-      D_00313DAC = 0x26;
-      return;
-    }
-    if (param_1 == 3) {
-      D_00313DAC = 0x23;
-      return;
-    }
-    if (param_1 == 6) {
-      D_00313DAC = 0xc;
-      return;
+  case 13:
+    switch (param_1) {
+    case 1: D_00313DAC = 0x26; break;
+    case 3: D_00313DAC = 0x22; break;
+    case 6: D_00313DAC = D_00313D88; break;
     }
     break;
-  case 0x12:
+  case 47:
+    switch (param_1) {
+    case 3: D_00313DAC = 0x32; break;
+    case 1: D_00313DAC = 0x26; break;
+    case 6: D_00313DAC = D_00313D88; break;
+    case 9: D_00313DAC = 0x259; break;
+    }
+    break;
+  case 49:
+    if (param_1 == 3) D_00313DAC = 0xb;
+    break;
+  case 16: case 43:
+    switch (param_1) {
+    case 1: D_00313DAC = 0x26; break;
+    case 3: D_00313DAC = 0x23; break;
+    case 6: D_00313DAC = 0xc; break;
+    }
+    break;
+  case 18:
     if (param_1 == 3) {
       D_00313DAC = 0x26;
       D_00313B90 = 0;
-      return;
     }
     break;
-  case 0x13:
-    if (D_00313B54 != 1) {
-      if (param_1 != 0) {
-        if (param_1 == 1) {
-          D_00313DAC = 0x1c;
-          return;
-        }
-        if (param_1 != 3) {
-          return;
-        }
+  case 21:
+    switch (param_1) {
+    case 1: D_00313DAC = 0x26; break;
+    case 3: D_00313DAC = 0x24; break;
+    case 6: D_00313DAC = D_00313D88; break;
+    }
+    break;
+  case 19:
+    if (D_00313B54 == 1) {
+      if (param_1 == 7) D_00313DAC = 0x1c;
+    } else {
+      switch (param_1) {
+      case 0: D_00313DAC = D_00313B88; break;
+      case 1: D_00313DAC = 0x1c; break;
+      case 3: D_00313DAC = D_00313B88; break;
       }
-      D_00313DAC = D_00313B88;
-      return;
     }
-    bVar1 = param_1 == 7;
-    goto LAB_00002530;
-  case 0x14:
-    if (D_00313B54 != 1) goto joined_r0x000023c1;
-    bVar1 = param_1 == 7;
-    goto LAB_00002530;
-  case 0x15:
-    if (param_1 == 1) {
-      D_00313DAC = 0x26;
-      return;
+    break;
+  case 20:
+    if (D_00313B54 == 1) {
+      if (param_1 == 7) D_00313DAC = 0x1c;
+    } else {
+      switch (param_1) {
+      case 0: D_00313DAC = D_00313B88; break;
+      case 1: D_00313DAC = 0x1c; break;
+      }
     }
+    break;
+  case 24:
+    switch (param_1) {
+    case 0: D_00313DAC = D_00313B88; break;
+    case 1: D_00313DAC = 0x1c; break;
+    case 3: D_00313DAC = 0x1c; break;
+    case 5: D_00313DAC = 0x19; break;
+    }
+    break;
+  case 25:
+    switch (param_1) {
+    case 1: D_00313DAC = 0x1c; break;
+    case 3: D_00313DAC = 0x21; break;
+    }
+    break;
+  case 6: case 27:
     if (param_1 == 3) {
-      D_00313DAC = 0x24;
-      return;
-    }
-    if (param_1 == 6) {
-      D_00313DAC = D_00313D88;
-      return;
+      D_00313DAC = 0x1e;
+      D_00313B90 = 0;
     }
     break;
-  case 0x18:
-    switch(param_1) {
-    case 0:
-      D_00313DAC = D_00313B88;
-      return;
-    case 1:
-    case 3:
-      goto _L000B13C1;
-    case 5:
-      D_00313DAC = 0x19;
-      return;
+  case 46:
+    if (param_1 == 3) D_00313DAC = D_00313B54 == 2 ? 0x1c : 0x32;
+    break;
+  case 39:
+    switch (param_1) {
+    case 0: D_00313DAC = 7; break;
+    case 1: D_00313DAC = 0x1c; break;
     }
     break;
-  case 0x19:
-    if (param_1 == 1) {
-      D_00313DAC = 0x1c;
-      return;
+  case 42:
+    switch (param_1) {
+    case 0: D_00313DAC = D_00313B88; break;
+    case 1: D_00313DAC = 0x1c; break;
     }
+    break;
+  case 44:
+    switch (param_1) {
+    case 1: D_00313DAC = 2; break;
+    case 3: D_00313DAC = 0x25; break;
+    }
+    break;
+  case 11:
+    D_00313DAC = 0x12f;
+    break;
+  case 15: case 23:
+    break;
+  case 300:
+    switch (param_1) {
+    case 1: D_00313DAC = 0x1c; break;
+    case 3: D_00313DAC = 0x1f; break;
+    }
+    break;
+  case 400:
+    switch (param_1) {
+    case 1: D_00313DAC = 0x1e; break;
+    case 5: D_00313BA8 = 0; D_00313DAC = 0x21; break;
+    }
+    break;
+  case 401:
+    switch (param_1) {
+    case 1: D_00313DAC = 0x1e; break;
+    case 5: D_00313BA8 = 1; D_00313DAC = 0x21; break;
+    }
+    break;
+  case 301:
+    switch (param_1) {
+    case 1: D_00313DAC = 0x26; break;
+    case 3: D_00313DAC = 0x32; break;
+    case 6: D_00313DAC = D_00313D88; break;
+    }
+    break;
+  case 303:
+    D_00313DAC = 0xb;
+    break;
+  case 402:
+    switch (param_1) {
+    case 1: D_00313DAC = 0x1e; break;
+    case 5: D_00313BA8 = 2; D_00313DAC = 0x21; break;
+    }
+    break;
+  case 502:
+    switch (param_1) {
+    case 0: D_00313DAC = 0x21; break;
+    case 1: D_00313DAC = 0x1c; break;
+    }
+    break;
+  case 500:
+    switch (param_1) {
+    case 0: D_00313DAC = 0x20; break;
+    case 1: D_00313DAC = 0x1c; break;
+    }
+    break;
+  case 501:
+    switch (param_1) {
+    case 0: D_00313DAC = 0x25; break;
+    case 1: D_00313DAC = 0x1c; break;
+    }
+    break;
+  case 601:
     if (param_1 == 3) {
-      D_00313DAC = 0x21;
-      return;
+      func_00077180();
+      D_00313DAC = 0x2f;
     }
     break;
-  case 0x27:
-    if (param_1 == 0) {
-      D_00313DAC = 7;
-      return;
-    }
-    goto LAB_0000252f;
-  case 0x2a:
-joined_r0x000023c1:
-    if (param_1 == 0) {
-      D_00313DAC = D_00313B88;
-      return;
-    }
-LAB_0000252f:
-    bVar1 = param_1 == 1;
-LAB_00002530:
-    if (bVar1) {
-_L000B13C1:
-      D_00313DAC = 0x1c;
-      return;
-    }
-    break;
-  case 0x2c:
-    if (param_1 == 1) {
-      D_00313DAC = 2;
-      return;
-    }
-    if (param_1 == 3) {
-      D_00313DAC = 0x25;
-      return;
-    }
-    break;
-  case 0x2e:
-    if (param_1 == 3) {
-      D_00313DAC = ((D_00313B54 == 2) - 1 & 0x16) + 0x1c;
-      return;
-    }
-    break;
-  case 0x2f:
-    switch(param_1) {
-    case 1:
-      goto _L000B108E;
-    case 3:
-      D_00313DAC = 0x32;
-      return;
-    case 6:
-      D_00313DAC = D_00313D88;
-      return;
-    case 9:
-      D_00313DAC = 0x259;
-      return;
-    }
-    break;
-  case 0x31:
-    if (param_1 == 3) {
-_L000B10BA:
-      D_00313DAC = 0xb;
-      return;
-    }
   }
-_L000B13E2:
-  return;
 }
 
 void func_000B15D0(void)
