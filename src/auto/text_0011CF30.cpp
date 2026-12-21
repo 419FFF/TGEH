@@ -262,6 +262,7 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
   int i;
   int j;
   float s;
+  double t;
   if (count != 0) {
     float ax = 0.0f, ay = 0.0f, az = 0.0f;
     unsigned int points = 0;
@@ -339,9 +340,12 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
                   func_0012EA60(&v.x);
                 else
                   ScaleToLargest(&v);
-                p->vel.x += s * v.x;
-                p->vel.y += s * v.y;
-                p->vel.z += s * v.z;
+                t = v.x;
+                p->vel.x += t * s;
+                t = v.y;
+                p->vel.y += t * s;
+                t = v.z;
+                p->vel.z += t * s;
               }
             }
           } else {
@@ -358,17 +362,24 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
                 ScaleToLargest(&v);
               else
                 func_0012EA60(&v.x);
-              p->vel.x += v.x * s;
-              p->vel.y += v.y * s;
-              p->vel.z += v.z * s;
+              t = s;
+              p->vel.x += t * v.x;
+              t = s;
+              p->vel.y += t * v.y;
+              double z = v.z;
+              t = s;
+              p->vel.z += t * z;
             }
           }
         }
       }
       if (desc->hasFloor && floorY + desc->floorOffset > p->pos.y && p->vel.y < 0.0f) {
-        p->vel.x *= desc->bounce;
-        p->vel.y = -(p->vel.y * desc->bounce);
-        p->vel.z *= desc->bounce;
+        t = p->vel.x;
+        p->vel.x = t * desc->bounce;
+        t = p->vel.y;
+        p->vel.y = -(t * desc->bounce);
+        t = p->vel.z;
+        p->vel.z = t * desc->bounce;
       }
       p->pos.x += dt * p->vel.x;
       p->pos.y += dt * p->vel.y;
