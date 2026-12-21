@@ -97,7 +97,36 @@ int __stdcall func_001473F4(int h, unsigned short *name, unsigned short *out, in
   }
 }
 #pragma optimize("", on)
-int __stdcall func_00147577(int a,int b) { int r = 0; int h; char buf[256]; h = func_0010BF49(a, 0x80100000, r, r, 4, 4, r); if (h != -1) { if (!func_001473AC(h, 1) || !func_001473F4(h, (unsigned short*)&_D_001E27B4, (unsigned short*)buf, 0x80) || ((int (__cdecl*)(void*,int))func_0013F44A)(buf, b)) r = 0x491; func_0010B7F8(h); } else r = func_0010AA7B(); return r; }
+int __stdcall func_00147577(int a, int b)
+{
+  char *new_var4;
+  char buf[256];
+  int new_var5;
+  int new_var;
+  int new_var2;
+  int r = 0;
+  int h = func_0010BF49(a, 0x80100000, r, r, 4, 4, r);
+  int (*new_var3)(void *, int);
+  if (h != (-1))
+  {
+    new_var2 = 1;
+    new_var = (!func_001473AC(h, new_var2)) || (!func_001473F4(h, (unsigned short *) (&_D_001E27B4), (unsigned short *) buf, 0x80));
+    new_var3 = (int (*)(void *, int)) func_0013F44A;
+    new_var4 = buf;
+    if ((new_var || new_var3(new_var4, b)) != 0)
+    {
+      r = 0x491;
+    }
+ goto dummy_label_405105; dummy_label_405105: ;
+    func_0010B7F8(h);
+  }
+  else
+  {
+    r = func_0010AA7B() & 0xFF;
+  }
+  new_var5 = r;
+  return new_var5;
+}
 
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
@@ -204,6 +233,39 @@ unsigned int __stdcall func_00147653(char *name, int arg2, int mode, unsigned in
   }
   return 0;
 }
+
+int __stdcall func_001478B6(char *name, int arg2)
+{
+  extern char D_001E2854[], D_001E274C[];
+  int __stdcall func_0014731A(int, char *, int);
+  int __stdcall func_0010F188(const char *, unsigned int);
+  char buf[0x144];
+  char *s, *d, *e;
+  char c;
+  unsigned int len;
+  int r;
+
+  memcpy(buf, D_001E2854, 5);
+  len = strlen(buf);
+  s = name;
+  e = buf + len;
+  do { c = *s; s[e - name] = c; s++; } while (c);
+  len = strlen(buf);
+  func_0014731A(arg2, buf + len, 0x137 - len);
+  len = strlen(buf);
+  d = buf + len;
+  s = D_001E274C;
+  do { c = *s; s[d - D_001E274C] = c; s++; } while (c);
+  r = func_00147577((int)e, arg2);
+  buf[len] = 0;
+  if (r == 0) {
+    buf[len] = 0x5c;
+    buf[len + 1] = 0;
+    r = __imp__RtlNtStatusToDosError(func_0010F188(buf, 0));
+  }
+  return r;
+}
+
 #pragma optimize("", on)
 
 #pragma optimize("s", on)
@@ -333,19 +395,67 @@ int __stdcall func_00147986(unsigned char *src, int len, int used, int max)
   }
   return count;
 }
+#pragma optimize("s", on)
+int __stdcall func_00147ADC(unsigned int cp, int flags, char *src, int len, unsigned short *dst, int dlen)
+{
+    struct S { unsigned short Length; unsigned short MaximumLength; void *Buffer; };
+    extern int (__stdcall * __imp__RtlAnsiStringToUnicodeString)(S*, S*, int);
+    extern int (__stdcall * __imp__RtlNtStatusToDosError)(int);
+    extern void __stdcall _func_0010AAA3(int);
+    extern int __stdcall _func_00147986(char*, int, unsigned short*, int);
+    S u, a;
+    int status;
+    unsigned short m;
+    if (cp == 65000) {
+        _func_0010AAA3(0x57);
+        return 0;
+    }
+    if (cp == 65001)
+        return _func_00147986(src, len, dst, dlen);
+    m = (unsigned short)(len == -1 ? strlen(src) + 1 : len);
+    if (dlen == 0)
+        return m;
+    if (dlen < m) {
+        _func_0010AAA3(0x7a);
+        return 0;
+    }
+    a.Length = m - 1;
+    a.MaximumLength = m;
+    a.Buffer = src;
+    u.Length = (m - 1) * 2;
+    u.MaximumLength = (unsigned short)(dlen * 2);
+    u.Buffer = dst;
+    status = __imp__RtlAnsiStringToUnicodeString(&u, &a, 0);
+    if (status >= 0)
+        return m;
+    _func_0010AAA3(__imp__RtlNtStatusToDosError(status));
+    return 0;
+}
 #pragma optimize("", on)
-int __stdcall func_00147ADC(void* a,int b,char* c,int d,int e,int f) { return e == -1 ? 0 : e; }
-
 int __stdcall func_00147B97(int* a, unsigned short* b) { extern void (__stdcall *__imp__RtlTimeToTimeFields)(void*,void*); unsigned short tf[8]; int t[2]; t[0]=a[0]; t[1]=a[1]; __imp__RtlTimeToTimeFields(t,tf); b[0]=tf[0]; b[1]=tf[1]; b[3]=tf[2]; b[2]=tf[7]; b[4]=tf[3]; b[5]=tf[4]; b[6]=tf[5]; b[7]=tf[6]; return 1; }
 
-int _func_00147C02(char *p) { int len=0; char *start=p; while(*p++) ; return p-start; }
+void _func_00147C02(char *message)
+{
+    volatile struct {
+        unsigned short length;
+        unsigned short capacity;
+        char *buffer;
+    } text;
+    text.buffer = message;
+    char *end = message;
+    while (*end++)
+        ;
+    text.length = (unsigned short)(end - message - 1);
+    text.capacity = text.length + 1;
+    __debugbreak();
+}
 
 #pragma optimize("y", off)
 void __stdcall _func_00147C30(int arg) { (void)arg; }
 #pragma optimize("s", on)
 int __stdcall func_00147C34(void *p, unsigned int n) { char *a=(char*)p; char *z; if(n!=0) { if(a==0) return 1; z=a+n-1; if(z<a) return 1; __try { *(volatile char*)a; a=(char*)((unsigned int)a&0xfffff000); z=(char*)((unsigned int)z&0xfffff000); while(a!=z){ a+=0x1000; *(volatile char*)a; } } __except(1) { return 1; } } return 0; }
 #pragma optimize("", on)
-int __stdcall func_00147C99(void *p, unsigned int n) { unsigned int pg,end; char *z; if(n==0) return 0; if(p==0) return 1; z=(char*)p+n-1; if(z<(char*)p) return 1; __try { *(volatile char*)p=*(volatile char*)p; pg=(unsigned int)p&0xfffff000; end=(unsigned int)z&0xfffff000; while(pg!=end){pg+=0x1000; *(volatile char*)pg=*(volatile char*)pg;} } __except(1) { return 1; } return 0; }
+int __stdcall func_00147C99(void *p, unsigned int n) { char *a=(char*)p; char *z; unsigned int pg,end; if(n==0) return 0; if(a==0) return 1; z=a+n-1; if((unsigned int)z<(unsigned int)a) return 1; __try { *(volatile char*)a=*(volatile char*)a; pg=(unsigned int)a&0xfffff000; end=(unsigned int)z&0xfffff000; while(pg!=end){pg+=0x1000; *(volatile char*)pg=*(volatile char*)pg;} } __except(1) { return 1; } return 0; }
 
 #pragma optimize("", on)
 #pragma optimize("sy", on)
