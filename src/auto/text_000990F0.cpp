@@ -74,7 +74,7 @@ void _func_000990F0(void){
  }
 }
 
-void func_00099410(void) { extern int D_00307CB0,D_00307CAC; int func_0011B990(...),func_0013C020(...),func_00116FB0(...); register int *p=(int *)D_00307CB0; if(p!=0) { register int a=*(int *)((char *)p+0x1414); --*(short *)(a+0x2a); func_0011B990(*(int *)((char *)p+0x1414)); p=(int *)D_00307CB0; func_0013C020(*(int *)((char *)p+0x141c)); p=(int *)D_00307CB0; func_00116FB0((int)p); } D_00307CAC=0; D_00307CB0=0; }
+void func_00099410(void){extern char *D_00307CB0;extern int D_00307CAC;int func_0011B990(char*),func_0013C020(int),func_00116FB0(char*);char *x=D_00307CB0;if(x!=0){short *c=(short*)*(char**)(x+0x1414);c[0x15]--;func_0011B990(*(char**)(x+0x1414));func_0013C020(*(int*)(D_00307CB0+0x141c));func_00116FB0(D_00307CB0);}D_00307CAC=0;D_00307CB0=0;}
 
 #pragma float_control(precise, on)
 int _func_00099470(void){
@@ -92,11 +92,11 @@ int _func_00099470(void){
  return changed;
 }
 void _func_000995E0(void){
- extern int D_00307CB0; extern float D_001D27B8; int p=D_00307CB0;
+ extern int D_00307CB0; int p=D_00307CB0;
  float *a=(float *)(p+0x94),*b=(float *)(p+0x9c);
- if(*a!=*b){double delta=(double)*b-(double)*a;if(delta<=D_001D27B8){if(*a<*b)*a=*b;}else if(*b<*a)*a=*b;}
+ if(!((double)*a==(double)*b)){ if(*b-*a>0.0f){ if(*a>*b)*a=*b; } else if(*a<*b)*a=*b; }
  float *c=(float *)(p+0x98),*d=(float *)(p+0xa0);
- if(*c!=*d){double delta=(double)*d-(double)*c;if(delta<=D_001D27B8){if(*c<*d)*c=*d;}else if(*d<*c)*c=*d;}
+ if(!((double)*c==(double)*d)){ if(*d-*c>0.0f){ if(*c>*d)*c=*d; } else if(*c<*d)*c=*d; }
 }
 void __cdecl _func_000996B0(void) { volatile int local; local = 0; }
 
@@ -120,7 +120,7 @@ void func_00099DD0(int a,int b,int c,int d)
 
 void func_00099E10(undefined4 param_1)
 {
-  extern undefined4 D_00307CB0;
+  extern int D_00307CB0;
   if (D_00307CB0 != 0) {
     *(undefined4 *)(D_00307CB0 + 0x9c) = param_1;
   }
