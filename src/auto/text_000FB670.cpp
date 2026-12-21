@@ -7,6 +7,14 @@ extern "C" char* strcat(char*, const char*);
 extern int _D_0032511C;
 extern float _D_001D27B0;
 
+static inline void set_float_pair(float first, float second)
+{
+    void func_00099E10(float);
+    void func_00099E30(float);
+    func_00099E10(first);
+    func_00099E30(second);
+}
+
 #pragma optimize("y", on)
 unsigned char func_000FB670(unsigned int a,int **p){extern int *D_00307DF8;extern int D_00307DB4,D_001E3A48;int func_0009DAC0(...),func_000F8F40(...),func_00110060(...),func_001105E0(...),func_00110000(...),func_00110420(...),func_00110480(...),func_000F8FA0(...);__declspec(align(16)) char local[64];int r;int child=p[2][11];int *obj=p[0];int node=obj[11];if(obj==D_00307DF8){D_001E3A48=D_00307DB4;}r=func_000F8F40(func_0009DAC0(p[2]));func_00110060(child,local);func_001105E0(node,local,0);func_00110000(node);if(*(int**)(node+0x2c))func_00110420(node,**(int**)(node+0x2c));if(r)func_00110480(*(int*)(r+0xe0),node,8);func_000F8FA0(*p);return 1;}
 unsigned char func_000FB720(unsigned int param_1, int p) { int func_000F91D0(...); int i=func_000F91D0(**(int**)(p+4)); if(*(char*)(i+0x284)) **(unsigned int**)(p+12)=0x3f800000; else **(unsigned int**)(p+12)=0; return 1; }
@@ -56,7 +64,7 @@ unsigned char func_000FB7C0(int param_1, int *param_2)
   return 1;
 }
 
-unsigned char func_000FB8F0(unsigned int a,int *p){extern float D_001D27B8;int func_0008F840(...);int obj=*p;if(*(int*)(obj+0x60)){double x=*(float*)p[3];func_0008F840(*(int*)(obj+0x2c),!((double)D_001D27B8==x));}return 1;}
+unsigned char func_000FB8F0(unsigned int a,int *p){extern float D_001D27B8;int func_0008F840(...);int obj=*p;if(*(int*)(obj+0x60)){double x=*(float*)p[3];func_0008F840(*(int*)(obj+0x2c),(double)D_001D27B8!=x?1:0);}return 1;}
 
 unsigned char func_000FB940(unsigned int param_1, int *p)
 {
@@ -263,8 +271,18 @@ char func_000FC320(int unused, int **args)
     return 1;
 }
 
-unsigned char func_000FC400(void *a, volatile int p){int func_00099E10(...);int func_00099E30(...);int q=p;int x=**(int **)(q+0xc);func_00099E10((p=x, **(int **)(q+4)));func_00099E30(p);return 1;}
-
+#pragma optimize("a", on)
+unsigned char func_000FC400(void *a, volatile int p)
+{
+  int func_00099E10(...);
+  int func_00099E30(...);
+  int q = p;
+  p = (((((((((((*(*((int **) (q + 0xc)))) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
+  func_00099E10(*(*((int **) (q + 4))));
+  func_00099E30(p);
+  return 1;
+}
+#pragma optimize("", on)
 char func_000FC430(void) {
     int func_00099E50(...);
     func_00099E50();
@@ -276,7 +294,7 @@ unsigned char func_000FC440(void *a,int *p){int func_00105F80(...);int func_0010
 
 extern int _D_0032511C;
 extern float _D_001D27B0;
-unsigned char func_000FC460(void *a,int *p){int func_00012D60(...);int *out=(int*)(*p+0x130);out[0]=p[3]+4;out[1]=*(int*)p[5];*(unsigned char*)(out+2)=(unsigned char)(int)((double)_D_001D27B0==(double)*(float*)p[7]);func_00012D60(*p,0x16);return 1;}
+unsigned char func_000FC460(void *a,int *p){int func_00012D60(...);int *out=(int*)(*p+0x130);out[0]=p[3]+4;out[1]=*(int*)p[5];*(bool*)(out+2)=(_D_001D27B0==*(float*)p[7]);func_00012D60(*p,0x16);return 1;}
 
 unsigned char func_000FC4C0(unsigned int a,int *p){int obj=*p;if(*(int*)(obj+0x11c)!=2){*(unsigned short*)(obj+0x10)|=0x80;return 0;}*(unsigned short*)(obj+0x10)&=~0x80;return 1;}
 
@@ -293,7 +311,15 @@ unsigned char func_000FC530(unsigned int a,int *p)
     return 1;
 }
 
-unsigned char func_000FC560(unsigned int a,int *p){int func_000F8F40(...);**(unsigned int**)((char*)p+4)=0x40400000;int *q=*(int**)((char*)p+0xc);func_000F8F40(q[0xb]);*(unsigned char*)((char*)q+0x308)=1;return 1;}
+unsigned char func_000FC560(int a,int *p)
+{
+    int func_000F8F40(...);
+    **(unsigned int**)((char*)p+4)=0x40400000;
+    int *q=*(int**)(a+0xc);
+    int obj=func_000F8F40(q[0xb]);
+    *(unsigned char*)(obj+0x308)=1;
+    return 1;
+}
 
 unsigned char func_000FC590(int *p){extern unsigned int _D_00324840;int func_0009A0D0(...);_D_00324840=*(unsigned int*)((char*)p+0xc);func_0009A0D0(3);return 1;}
 
