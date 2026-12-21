@@ -56,10 +56,6 @@ struct Emitter {
   int ownsNoParticles;
   float unk_0x168;
 };
-static __forceinline void SetParticleSize(Particle *particles, unsigned int i, float size)
-{
-  particles[i].size[0] = size;
-}
 /* Clamps a particle's color on the side each channel moves to (one flag bit per
    channel: set = increasing). A particle whose alpha runs out dies. */
 #define COLOR_MIN(c) if (p->c < 0.0f) p->c = 0.0f
