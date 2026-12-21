@@ -3,6 +3,8 @@
 extern "C" void (__stdcall * __imp__RtlEnterCriticalSection)(void*);
 extern "C" void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
 #include "ghidra.h"
+extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void*);
+extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void*);
 
 #pragma pack(push, 2)
 struct PadState { int a, b, c, d, e; short f; };
@@ -128,23 +130,23 @@ void func_0013C020(int param_1)
   return;
 }
 
-#pragma optimize("y", off)
+#pragma optimize("y", on)
 void _func_0013C050(void)
 {
     extern int _D_003326AC, _D_001E82E0;
-    extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);
+    extern void (__stdcall * _imp__RtlEnterCriticalSection)(void*);
     extern void _func_0012F120(void*);
     extern void __stdcall _func_0014ADB0(int,int);
-    extern void __stdcall _func_00138440(int);
-    extern void __stdcall _func_00138490(int);
+    extern void _func_00138440(int);
+    extern void _func_00138490(int);
     extern void __stdcall _func_0014D160(int);
-    int x[16];
-    char pad;
-    __imp__RtlEnterCriticalSection(&_D_003326AC);
+    __declspec(align(16)) int x[16];
+    _imp__RtlEnterCriticalSection(&_D_003326AC);
     _func_0012F120(x);
     _func_0014ADB0(6,(int)x);
     _func_0014ADB0(0,(int)x);
-    _func_00138440(0); _func_00138490(0);
+    _func_00138440(0);
+    _func_00138490(0);
     if (_D_001E82E0 != 0x142) { _D_001E82E0=0x142; _func_0014D160(0x142); }
 }
 #pragma optimize("", on)
@@ -160,7 +162,139 @@ void _func_0013C0C0(void)
     __imp__RtlLeaveCriticalSection(&_D_003326AC);
 }
 
-void func_0013C0F0(void* self,int a,int b) {(void)self;(void)a;(void)b;}
+void func_0013C0F0(int *self, char *verts, int flags, int stride)
+{
+    extern unsigned char _D_00334F50;
+    extern int _D_003326AC, D_00329240, D_00329244;
+    extern float D_003323A0[16], D_003326D0[16], D_001D2888;
+    extern float D_001E89A8[][2];
+    int func_0012F250(...);
+    int func_00116A90(...);
+    int func_00124BF0(...);
+    extern void _func_0013C050(void);
+    extern void _func_0013BB90(unsigned int, char **);
+    extern void __stdcall _func_0014DD40(int);
+    extern void __stdcall _func_0014DCF0(int, int);
+    extern void __stdcall _func_0014DC50(int, float, float);
+    extern void __stdcall _func_0014DC90(int, float, float, float, float);
+    extern void _func_0014DD80(void);
+    __declspec(align(16)) float m[16];
+    float m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32;
+    float x, y, z, hw, hh;
+    int n, i, cnt, sorted, nolock, idx, t;
+    int *node;
+    char *p, *cur;
+
+    n = self[0];
+    if (n == 0) return;
+    if (!_D_00334F50) _func_0013BB90(0, 0);
+    if (flags & 8) {
+        m00 = D_003323A0[0]; m01 = D_003323A0[1]; m02 = D_003323A0[2];
+        m10 = D_003323A0[4]; m11 = D_003323A0[5]; m12 = D_003323A0[6];
+        m20 = D_003323A0[8]; m21 = D_003323A0[9]; m22 = D_003323A0[10];
+        m30 = D_003323A0[12]; m31 = D_003323A0[13]; m32 = D_003323A0[14];
+    } else {
+        func_0012F250(m, D_003326D0, D_003323A0);
+        m00 = m[0]; m01 = m[1]; m02 = m[2];
+        m10 = m[4]; m11 = m[5]; m12 = m[6];
+        m20 = m[8]; m21 = m[9]; m22 = m[10];
+        m30 = m[12]; m31 = m[13]; m32 = m[14];
+    }
+    sorted = flags & 1;
+    if (sorted) {
+        if (self[1] == 0) self[1] = func_00116A90(self[0] * 12, 1, 0);
+        cnt = 0;
+        i = self[0] - 1;
+#define VISIT(k) \
+        p = verts + (k) * stride; \
+        if (*(float *)(p + 0x20) > 0.0f) { \
+            z = m12 * *(float *)(p + 4) + m02 * *(float *)p + m22 * *(float *)(p + 8) + m32; \
+            if (z >= 0.0f && z <= D_001D2888) { \
+                *(float *)(self[1] + cnt * 12) = z; \
+                *(int *)(self[1] + cnt * 12 + 4) = self[1] + cnt * 12 + 12; \
+                *(int *)(self[1] + cnt * 12 + 8) = (k); \
+                cnt++; \
+            } \
+        }
+        for (; i >= 3; i -= 4) {
+            VISIT(i)
+            VISIT(i - 1)
+            VISIT(i - 2)
+            VISIT(i - 3)
+        }
+        for (; i >= 0; i--) {
+            VISIT(i)
+        }
+#undef VISIT
+        if (cnt == 0) return;
+        *(int *)(self[1] + cnt * 12 - 8) = 0;
+        node = (int *)func_00124BF0(self[1]);
+        n = cnt;
+    }
+    nolock = flags & 4;
+    if (!nolock) _func_0013C050();
+    __imp__RtlEnterCriticalSection(&_D_003326AC);
+    _func_0014DD40(8);
+    for (i = n - 1, cur = verts + i * stride; i >= 0; i--, cur -= stride) {
+        if (sorted) {
+            idx = node[2];
+            p = verts + idx * stride;
+            node = (int *)node[1];
+        } else {
+            p = cur;
+        }
+        if (*(float *)(p + 0x20) > 0.0f) {
+            z = m22 * *(float *)(p + 8) + m12 * *(float *)(p + 4) + m02 * *(float *)p + m32;
+            if (z > 0.0f) {
+                x = m20 * *(float *)(p + 8) + m10 * *(float *)(p + 4) + m00 * *(float *)p + m30;
+                y = m21 * *(float *)(p + 8) + m11 * *(float *)(p + 4) + m01 * *(float *)p + m31;
+                t = *(int *)(p + 0x28);
+                if (flags & 2) {
+                    if (sorted) t = idx; else t = *(int *)(p + 0x2c);
+                    t &= 0x1f;
+                }
+                D_00329240 += 2;
+                D_00329244 += 4;
+                if (t != 0) {
+                    hw = D_001E89A8[t][0] * *(float *)(p + 0x20);
+                    hh = D_001E89A8[t][1] * *(float *)(p + 0x24);
+                    _func_0014DCF0(3, *(int *)(p + 0xc));
+                    _func_0014DC50(9, *(float *)(p + 0x18), *(float *)(p + 0x14));
+                    _func_0014DC90(-1, hw + x - hh, (y - hw) - hh, z, 1.0f);
+                    _func_0014DCF0(3, *(int *)(p + 0xc));
+                    _func_0014DC50(9, *(float *)(p + 0x18), *(float *)(p + 0x1c));
+                    _func_0014DC90(-1, (x - hw) - hh, (y - hw) + hh, z, 1.0f);
+                    _func_0014DCF0(3, *(int *)(p + 0xc));
+                    _func_0014DC50(9, *(float *)(p + 0x10), *(float *)(p + 0x1c));
+                    _func_0014DC90(-1, (x - hw) + hh, (hh + hw) + y, z, 1.0f);
+                    _func_0014DCF0(3, *(int *)(p + 0xc));
+                    _func_0014DC50(9, *(float *)(p + 0x10), *(float *)(p + 0x14));
+                    _func_0014DC90(-1, (hh + hw) + x, hw + y - hh, z, 1.0f);
+                } else {
+                    _func_0014DCF0(3, *(int *)(p + 0xc));
+                    _func_0014DC50(9, *(float *)(p + 0x18), *(float *)(p + 0x14));
+                    _func_0014DC90(-1, x - *(float *)(p + 0x20), y - *(float *)(p + 0x24), z, 1.0f);
+                    _func_0014DCF0(3, *(int *)(p + 0xc));
+                    _func_0014DC50(9, *(float *)(p + 0x18), *(float *)(p + 0x1c));
+                    _func_0014DC90(-1, x - *(float *)(p + 0x20), y + *(float *)(p + 0x24), z, 1.0f);
+                    _func_0014DCF0(3, *(int *)(p + 0xc));
+                    _func_0014DC50(9, *(float *)(p + 0x10), *(float *)(p + 0x1c));
+                    _func_0014DC90(-1, x + *(float *)(p + 0x20), y + *(float *)(p + 0x24), z, 1.0f);
+                    _func_0014DCF0(3, *(int *)(p + 0xc));
+                    _func_0014DC50(9, *(float *)(p + 0x10), *(float *)(p + 0x14));
+                    _func_0014DC90(-1, x + *(float *)(p + 0x20), y - *(float *)(p + 0x24), z, 1.0f);
+                }
+            }
+        }
+    }
+    _func_0014DD80();
+    if (!nolock) {
+        _func_0014ADB0(6, D_003326D0);
+        _func_0014ADB0(0, D_003323A0);
+        __imp__RtlLeaveCriticalSection(&_D_003326AC);
+    }
+    __imp__RtlLeaveCriticalSection(&_D_003326AC);
+}
 
 void func_0013C980(int a0, int a1, int a2) {
     int func_0013C0F0(...);
@@ -169,28 +303,33 @@ void func_0013C980(int a0, int a1, int a2) {
 
 int _func_0013C9A0(void)
 {
-    extern int _D_00335028;
-    extern short _D_00334F58;
+    extern int D_00335028;
+    extern PadState D_00334F58;
     extern int __stdcall _func_001CD409(int);
     extern int __stdcall _func_001CD102(int,int,int,int);
     extern int __stdcall _func_001CD164(int,int);
-    unsigned int mask=_func_001CD409(0x1cc34c);
-    int i=0;
-    for(;i<4;i++) {
-        int *dst=&_D_00335028+i*0x22;
-        short *state=(short*)((char*)&_D_00334F58+i*0x16);
-        int j;
-        for(j=0;j<0x22;j++) dst[j-0x1e]=0;
-        state[0]=state[1]=state[2]=state[3]=state[4]=state[5]=0;
-        if(mask&(1u<<i)) {
-            int v=_func_001CD102(0x1cc34c,i,0,0);
-            *dst=v;
-            _func_001CD164((int)(dst-7),v);
+    int *p = &D_00335028;
+    PadState *s = &D_00334F58;
+    int i = 0, n = 4, j;
+    unsigned int mask = _func_001CD409(0x1cc34c);
+    do {
+        s->a = 0; s->b = 0; s->c = 0; s->d = 0; s->e = 0; s->f = 0;
+        for (j = 0; j < 0x22; j++) p[j - 0x1e] = 0;
+        if (mask & (1 << i)) {
+            int h = _func_001CD102(0x1cc34c, i, 0, 0);
+            *p = h;
+            _func_001CD164(h, (int)(p - 7));
         }
-    }
+        i++;
+        s = (PadState *)((char *)s + 0x16);
+        p += 0x22;
+    } while (--n);
     return 0;
 }
 
+#pragma intrinsic(memcpy)
+#pragma optimize("s", on)
+#pragma optimize("y", on)
 void _func_0013CA40(void)
 {
     extern unsigned char _D_003351D0;
@@ -222,22 +361,18 @@ void _func_0013CA40(void)
             }
             *(int*)(p + 4) = (bit & inserted) != 0;
             if (*(int*)(p + 4)) {
-                *(int*)p = _func_001CD102(0x1cc34c, i, 0, 0);
-                if (*(int*)p) _func_001CD164(*(int*)p, p - 0x1c);
+                int h = _func_001CD102(0x1cc34c, i, 0, 0);
+                *(int*)p = h;
+                if (h) _func_001CD164(h, p - 0x1c);
             }
             if (*(int*)p) {
-                unsigned int j = 0;
+                unsigned int j;
                 char *d = p - 0x78;
                 _func_001CD33C(*(int*)p, q - 4);
-                *(int*)d = *(int*)q;
-                *(int*)(d + 4) = *(int*)(q + 4);
-                *(int*)(d + 8) = *(int*)(q + 8);
-                *(int*)(d + 12) = *(int*)(q + 12);
-                *(short*)(d + 16) = *(short*)(q + 16);
-                while (j < 8) {
+                memcpy(d, q, 18);
+                for (j = 0; j < 8; j++) {
                     unsigned char c = (unsigned char)p[j - 0x76];
                     if ((int)c > -0x20 && c < 0x20) p[j - 0x76] = 0;
-                    j++;
                 }
             }
             i++;
@@ -246,4 +381,4 @@ void _func_0013CA40(void)
         } while (--n);
     }
 }
-
+#pragma optimize("", on)
