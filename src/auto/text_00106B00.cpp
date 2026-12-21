@@ -1,6 +1,10 @@
 /* 9 functions from 0x00106B00 to 0x00107718, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <string.h>
+
+/* little-endian load of a 32-bit value in place */
+#define SW32(x) ((x) = (((((((unsigned char *)&(x))[3] << 8) | ((unsigned char *)&(x))[2]) << 8) | ((unsigned char *)&(x))[1]) << 8) | ((unsigned char *)&(x))[0])
 
 void _func_00106B00(const char* s){volatile char local[0x384]; int i=0; do { local[i]=s[i]; } while(s[i++]); local[10]=0;}
 
