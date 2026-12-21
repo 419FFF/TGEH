@@ -18,17 +18,19 @@ void func_000B0F00(int a0) {
 }
 
 
-int __fastcall _func_000B0F10(void *drive)
+Pair_000B0F10 __fastcall _func_000B0F10(int self)
 {
     extern int D_00313D74, D_00313D78;
-    int _func_00138DC0(void *, int, int, unsigned int *);
-    unsigned int blocks[2];
-    int r = _func_00138DC0(drive, 0, 0, blocks);
-    if (r != 0)
-        return r;
-    D_00313D74 = blocks[0];
-    D_00313D78 = blocks[1];
-    return D_00313D78;
+    int _func_00138DC0(...);
+    Pair_000B0F10 pair;
+    if (_func_00138DC0(self, 0, 0, &pair) == 0) {
+        D_00313D74 = pair.a;
+        D_00313D78 = pair.b;
+        Pair_000B0F10 res;
+        res.a = pair.b;
+        res.b = pair.a;
+        return res;
+    }
 }
 
 extern char D_00313B7C; int __fastcall _func_000B0F40(int input,int *out){int _func_001387D0(...);char *text;int count;*out=0;int status;do { status=_func_001387D0(input,&text,&count); } while(status==2);if(status!=0)return status;if((unsigned)count>0){int offset=(int)&D_00313B7C-(int)text;char *p=text;int left=count;do{if(*p!=p[offset])*out=1;p++;left--;}while(left!=0);}return 0;}
