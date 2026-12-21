@@ -432,6 +432,15 @@ char *_func_0011DD60(int a, unsigned int count, int cbArg, char *buf)
 }
 
 #pragma optimize("", on)
+void func_00116FB0(int);
+/* Frees the shared data of an emitter type once its last emitter is gone. */
+static __forceinline void FreeEmitterData(int type)
+{
+  int data = *(int *)(type + 0x2c);
+  if (data)
+    func_00116FB0(data);
+}
+
 void func_0011DE70(int obj)
 {
   int func_00116FB0(...);
