@@ -32,17 +32,8 @@ extern "C" const float D_001D2800, D_001D28C0;
 
 #define RECT_ARGS(r) (float)((double)((r).x1 - 0x140) + D_001D2800), (float)(double)(r).y1, \
                      (float)((double)((r).x2 - 0x140) + D_001D2800), (float)(double)(r).y2
-extern "C" int D_001E59A4;
-static __declspec(noinline) void drawIcon(int icon, float x1, float y1, float x2, float y2, char dim)
-{
-    if (D_001E59A4 == icon)
-        x1 -= 1.0f;
-    func_00120E70(x1, y1, x2, y2);
-    if (dim)
-        func_00120E70(x1, y1, x2, D_00324640);
-    D_001E59A4 = icon;
-}
-#define DRAW_ICON(icon, r, dim) drawIcon(icon, RECT_ARGS(r), dim)
+/* The original passes icon to func_000EDBC0 in edi (link-time code generation). */
+#define DRAW_ICON(icon, r, dim) func_000EDBC0(RECT_ARGS(r), dim)
 
 void func_000F03A0(unsigned char slot, char *name)
 {
