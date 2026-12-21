@@ -46,9 +46,9 @@ float func_00131290(volatile float x, volatile float lo, volatile float hi) {
     return x;
 }
 
-float func_001312C0(volatile float param_1, volatile float param_2)
+float func_001312C0(float param_1, float param_2)
 {
-  if (param_1 < (param_2 + 1))
+  if (param_1 <= param_2)
   {
     return param_1;
   }
