@@ -55,7 +55,7 @@ struct MoveQuery {
   char pad130[0x140 - 0x130];
   int unk140;
   char pad144[0x148 - 0x144];
-  void *callback;
+  void (*callback)();
   void *callbackArg;
   char pad150[0x160 - 0x150];
 };
