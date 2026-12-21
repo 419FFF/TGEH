@@ -61,7 +61,6 @@ struct MoveQuery {
   char pad150[0x160 - 0x150];
 };
 
-#pragma optimize("p", on)
 void _func_0003DA60(char *a, char *b)
 {
     extern float _D_001E461C; extern unsigned char _D_002EDCD0, _D_00307CF8, _D_002EDC00;
