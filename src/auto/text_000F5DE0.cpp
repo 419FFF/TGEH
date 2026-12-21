@@ -101,9 +101,21 @@ void func_000F6170(void)
   return;
 }
 
-void func_000F61B0(int param_1) { unsigned char *flag=(unsigned char*)(param_1+0xd0); *flag |= 1; int *node=*(int**)(param_1+0x28); if(node==0) return; do { int child=*node; func_000F61B0(child); node=(int*)node[3]; } while(node!=0); }
+void func_000F61B0(int object)
+{
+    int *node;
+    *(unsigned int *)(object + 0xd0) |= 1;
+    for (node = *(int **)(object + 0x28); node; node = (int *)node[3])
+        func_000F61B0(*node);
+}
 
-void __cdecl _func_000F61E0(int p) { extern void _func_000F6170(int); *(volatile unsigned char *)(p+0xd0) &= 0xfe; int *node=*(int **)(p+0x28); for(;node;node=(int *)node[3]) _func_000F6170(*node); }
+void func_000F61E0(int object)
+{
+    int *node;
+    *(unsigned int *)(object + 0xd0) &= ~1;
+    for (node = *(int **)(object + 0x28); node; node = (int *)node[3])
+        func_000F61E0(*node);
+}
 
 void func_000F6210(int p1)
 {
