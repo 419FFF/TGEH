@@ -6,6 +6,8 @@ struct S3_ { char c[3]; };
 struct S11_ { char c[11]; };
 struct S12_ { int a, b, c; };
 
+char func_000F9D50(int, void *, void *);
+
 void func_000F96A0(int param_1)
 {
   int func_000F9610(...);
@@ -190,12 +192,33 @@ unsigned int func_000F9CA0(int a,int value){extern int D_00324B84,D_00324B80;int
 
 unsigned short func_000F9D00(int a){extern int D_00324B84,D_00324B80;int func_0011B4F0(...);unsigned int i=0;for(;i<(unsigned int)D_00324B84;i++){if(!func_0011B4F0(D_00324B80+i*0x48,a))return (unsigned short)i;}return 0xffff;}
 
-void func_000F9E50(int *a,void *b,int *out){char func_000F9D50(int *, void *, char *);int func_0009C510(...),func_0009C6A0(...),func_0009C590(...),func_0009C7A0(...);char x[128],y[128],z[128];int v;if(func_000F9D50(a,b,z)){func_0009C510(b,x,y);v=func_0009C6A0(a[3],x);out[0]=v;out[1]=func_0009C7A0(v,b,0);}else{func_0009C510(z,x,y);v=func_0009C590(x);out[0]=v;out[1]=func_0009C7A0(v,y,0);}}
+char func_000F9D50(int a, void *name, void *out)
+{
+    int _func_0011B530(...);
+    extern char D_001DD160;
+    char *s = (char *)name;
+    if (_func_0011B530(s, &D_001DD160, 3) == 0) {
+        int i = s[3] - '1';
+        if (i >= 0 && i <= 7 && *(int *)(*(int *)(a + 0x10) + i * 4 + 8) == 8) {
+            strcpy((char *)out, *(char **)(*(int *)(a + 0x1c + i * 8) + 0xc));
+            strcat((char *)out, s + 4);
+            return 0;
+        }
+    }
+    strcpy((char *)out, *(char **)(*(int *)(a + 0xc) + 0xc));
+    if (*s) {
+        if (*(char *)out) strcat((char *)out, ".");
+        strcat((char *)out, s);
+        return 1;
+    }
+    return 0;
+}
+
+void func_000F9E50(int *a,void *b,int *out){int func_0009C510(...),func_0009C6A0(...),func_0009C590(...),func_0009C7A0(...);char x[128],y[128],z[128];int v;if(func_000F9D50((int)a,(void *)b,z)){func_0009C510(b,x,y);v=func_0009C6A0(a[3],x);out[0]=v;out[1]=func_0009C7A0(v,b,0);}else{func_0009C510(z,x,y);v=func_0009C590(x);out[0]=v;out[1]=func_0009C7A0(v,y,0);}}
 
 void func_000F9F10(int *param_1, void *param_2, int *param_3)
 {
-  extern char func_000F9D50(...);
-  extern int func_0009C510(...);
+    extern int func_0009C510(...);
   extern int func_0009C6A0(...);
   extern int func_0009C590(...);
   extern int func_0009CBF0(...);
@@ -207,7 +230,7 @@ void func_000F9F10(int *param_1, void *param_2, int *param_3)
   char local_180[0x80];
   int value;
   if (func_0011B4F0(param_2, &D_001D29C7) && func_0011B4F0(param_2, &D_001D574C)) {
-    if (func_000F9D50(param_1, param_2, local_80)) {
+    if (func_000F9D50((int)param_1,(void *)param_2,local_80)) {
       func_0009C510(param_2, local_180, local_100);
       value = func_0009C6A0(param_1[3], local_180);
       param_3[0] = value;
@@ -223,8 +246,7 @@ void func_000F9F10(int *param_1, void *param_2, int *param_3)
 
 void func_000FA000(int *param_1, void *param_2, int *param_3)
 {
-  extern char func_000F9D50(...);
-  extern int func_0009C510(...);
+    extern int func_0009C510(...);
   extern int func_0009C6A0(...);
   extern int func_0009C590(...);
   extern int func_0009CB40(...);
@@ -232,7 +254,7 @@ void func_000FA000(int *param_1, void *param_2, int *param_3)
   char local_100[0x80];
   char local_180[0x80];
   int value;
-  if (func_000F9D50(param_1, param_2, local_80)) {
+  if (func_000F9D50((int)param_1,(void *)param_2,local_80)) {
     func_0009C510(param_2, local_180, local_100);
     value = func_0009C6A0(param_1[3], local_180);
     param_3[0] = value;
@@ -247,8 +269,7 @@ void func_000FA000(int *param_1, void *param_2, int *param_3)
 
 void func_000FA0C0(int *param_1, void *param_2, int *param_3)
 {
-  extern char func_000F9D50(...);
-  extern int func_0009C510(...);
+    extern int func_0009C510(...);
   extern int func_0009C6A0(...);
   extern int func_0009C590(...);
   extern int func_0009CAA0(...);
@@ -256,7 +277,7 @@ void func_000FA0C0(int *param_1, void *param_2, int *param_3)
   char local_100[0x80];
   char local_180[0x80];
   int value;
-  if (func_000F9D50(param_1, param_2, local_80)) {
+  if (func_000F9D50((int)param_1,(void *)param_2,local_80)) {
     func_0009C510(param_2, local_180, local_100);
     value = func_0009C6A0(param_1[3], local_180);
     param_3[0] = value;
@@ -271,8 +292,7 @@ void func_000FA0C0(int *param_1, void *param_2, int *param_3)
 
 void func_000FA180(int *param_1, void *param_2, int *param_3)
 {
-  extern char func_000F9D50(...);
-  extern int func_0009C510(...);
+    extern int func_0009C510(...);
   extern int func_0009C6A0(...);
   extern int func_0009C590(...);
   extern int func_0009CC90(...);
@@ -284,7 +304,7 @@ void func_000FA180(int *param_1, void *param_2, int *param_3)
   char local_180[0x80];
   int value;
   if (func_0011B4F0(param_2, &D_001D29C7) && func_0011B4F0(param_2, &D_001D574C)) {
-    if (func_000F9D50(param_1, param_2, local_80)) {
+    if (func_000F9D50((int)param_1,(void *)param_2,local_80)) {
       func_0009C510(param_2, local_180, local_100);
       value = func_0009C6A0(param_1[3], local_180);
       param_3[0] = value;
@@ -300,15 +320,14 @@ void func_000FA180(int *param_1, void *param_2, int *param_3)
 
 void func_000FA270(int param_1, undefined4 param_2, undefined4 *param_3)
 {
-  int func_000F9D50(...);
-  extern undefined4 D_00308158;
+    extern undefined4 D_00308158;
   int func_0009C6A0(...);
   int func_0009C590(...);
   char cVar1;
   undefined4 uVar2;
   undefined1 local_80 [128];
   
-  cVar1 = func_000F9D50(param_1,param_2,local_80);
+  cVar1 = func_000F9D50((int)param_1,(void *)param_2,local_80);
   if ((cVar1 != '\0') && (*(int *)(param_1 + 0xc) != D_00308158)) {
     uVar2 = func_0009C6A0(*(int *)(param_1 + 0xc),param_2);
     *param_3 = uVar2;
@@ -321,15 +340,14 @@ void func_000FA270(int param_1, undefined4 param_2, undefined4 *param_3)
 
 void func_000FA2E0(int param_1, undefined4 param_2, undefined4 *param_3)
 {
-  int func_000F9D50(...);
-  extern undefined4 D_00308158;
+    extern undefined4 D_00308158;
   int func_001031C0(...);
   int func_00103210(...);
   char cVar1;
   undefined4 uVar2;
   undefined1 local_80 [128];
   
-  cVar1 = func_000F9D50(param_1,param_2,local_80);
+  cVar1 = func_000F9D50((int)param_1,(void *)param_2,local_80);
   if ((cVar1 != '\0') && (*(int *)(param_1 + 0xc) != D_00308158)) {
     uVar2 = func_001031C0(*(int *)(param_1 + 0xc),param_2);
     *param_3 = uVar2;
@@ -400,17 +418,14 @@ void func_000FA5B0(int param_1,int param_2,int param_3) { extern int D_00324B68;
 
 void func_000FA600(void)
 {
- extern int D_00324B68;
+ extern void *D_00324B68;
  extern int D_00324B74;
  void func_0011C3E0(...);
  void func_0011C3B0(...);
- int value = D_00324B68;
- if (!value) return;
- for (;;) {
+ char *value;
+ for (value = (char *)D_00324B68; value != 0; value = (char *)D_00324B68) {
   func_0011C3E0(value);
   func_0011C3B0(&D_00324B74, value, value);
-  value = D_00324B68;
-  if (!value) break;
  }
 }
 
