@@ -234,16 +234,17 @@ static __forceinline void ClampParticleColor(Particle *p, unsigned int rising)
 /* Scales a vector so that its largest component is 1. */
 static __forceinline void ScaleToLargest(ParticleVec *v)
 {
-  float ax = v->x > 0.0f ? v->x : -v->x;
-  float ay = v->y > 0.0f ? v->y : -v->y;
-  float az = v->z > 0.0f ? v->z : -v->z;
+  ParticleVec a;
   float s;
-  if (ax > ay && ax > az)
-    s = 1.0f / ax;
-  else if (ay > ax && ay > az)
-    s = 1.0f / ay;
+  a.x = v->x > 0.0f ? v->x : -v->x;
+  a.y = v->y > 0.0f ? v->y : -v->y;
+  a.z = v->z > 0.0f ? v->z : -v->z;
+  if (a.x > a.y && a.x > a.z)
+    s = 1.0f / a.x;
+  else if (a.y > a.x && a.y > a.z)
+    s = 1.0f / a.y;
   else
-    s = 1.0f / az;
+    s = 1.0f / a.z;
   v->x *= s;
   v->y *= s;
   v->z *= s;
@@ -258,7 +259,8 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
   float func_0012EA60(float *);
   __declspec(align(16)) float m[16];
   float floorY;
-  int i, j;
+  int i;
+  int j;
   float s;
   if (count != 0) {
     float ax = 0.0f, ay = 0.0f, az = 0.0f;
@@ -288,9 +290,9 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
       floorY = m[13];
     }
     for (i = count - 1; i >= 0; i--, p++) {
-      if (p->size[0] == 0.0f)
+      if (D_001D27B8 == (double)p->size[0])
         continue;
-      if (p->life != 0.0f) {
+      if (D_001D27B8 != (double)p->life) {
         p->age += dt;
         if (p->age > p->life) {
           p->size[0] = 0.0f;
@@ -308,104 +310,7 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
         p->g += dt * desc->dg;
         p->b += dt * desc->db;
         p->a += dt * desc->da;
-        switch (desc->flags & 0xf) {
-        case 0:
-          if (p->r < 0.0f) p->r = 0.0f;
-          if (p->g < 0.0f) p->g = 0.0f;
-          if (p->b < 0.0f) p->b = 0.0f;
-          if (p->a < 0.0f) p->size[0] = 0.0f;
-          break;
-        case 1:
-          if (p->r > 1.0f) p->r = 1.0f;
-          if (p->g < 0.0f) p->g = 0.0f;
-          if (p->b < 0.0f) p->b = 0.0f;
-          if (p->a < 0.0f) p->size[0] = 0.0f;
-          break;
-        case 2:
-          if (p->r < 0.0f) p->r = 0.0f;
-          if (p->g > 1.0f) p->g = 1.0f;
-          if (p->b < 0.0f) p->b = 0.0f;
-          if (p->a < 0.0f) p->size[0] = 0.0f;
-          break;
-        case 3:
-          if (p->r > 1.0f) p->r = 1.0f;
-          if (p->g > 1.0f) p->g = 1.0f;
-          if (p->b < 0.0f) p->b = 0.0f;
-          if (p->a < 0.0f) p->size[0] = 0.0f;
-          break;
-        case 4:
-          if (p->r < 0.0f) p->r = 0.0f;
-          if (p->g < 0.0f) p->g = 0.0f;
-          if (p->b > 1.0f) p->b = 1.0f;
-          if (p->a < 0.0f) p->size[0] = 0.0f;
-          break;
-        case 5:
-          if (p->r > 1.0f) p->r = 1.0f;
-          if (p->g < 0.0f) p->g = 0.0f;
-          if (p->b > 1.0f) p->b = 1.0f;
-          if (p->a < 0.0f) p->size[0] = 0.0f;
-          break;
-        case 6:
-          if (p->r < 0.0f) p->r = 0.0f;
-          if (p->g > 1.0f) p->g = 1.0f;
-          if (p->b > 1.0f) p->b = 1.0f;
-          if (p->a < 0.0f) p->size[0] = 0.0f;
-          break;
-        case 7:
-          if (p->r > 1.0f) p->r = 1.0f;
-          if (p->g > 1.0f) p->g = 1.0f;
-          if (p->b > 1.0f) p->b = 1.0f;
-          if (p->a < 0.0f) p->size[0] = 0.0f;
-          break;
-        case 8:
-          if (p->r < 0.0f) p->r = 0.0f;
-          if (p->g < 0.0f) p->g = 0.0f;
-          if (p->b < 0.0f) p->b = 0.0f;
-          if (p->a > 1.0f) p->a = 1.0f;
-          break;
-        case 9:
-          if (p->r > 1.0f) p->r = 1.0f;
-          if (p->g < 0.0f) p->g = 0.0f;
-          if (p->b < 0.0f) p->b = 0.0f;
-          if (p->a > 1.0f) p->a = 1.0f;
-          break;
-        case 10:
-          if (p->r < 0.0f) p->r = 0.0f;
-          if (p->g > 1.0f) p->g = 1.0f;
-          if (p->b < 0.0f) p->b = 0.0f;
-          if (p->a > 1.0f) p->a = 1.0f;
-          break;
-        case 11:
-          if (p->r > 1.0f) p->r = 1.0f;
-          if (p->g > 1.0f) p->g = 1.0f;
-          if (p->b < 0.0f) p->b = 0.0f;
-          if (p->a > 1.0f) p->a = 1.0f;
-          break;
-        case 12:
-          if (p->r < 0.0f) p->r = 0.0f;
-          if (p->g < 0.0f) p->g = 0.0f;
-          if (p->b > 1.0f) p->b = 1.0f;
-          if (p->a > 1.0f) p->a = 1.0f;
-          break;
-        case 13:
-          if (p->r > 1.0f) p->r = 1.0f;
-          if (p->g < 0.0f) p->g = 0.0f;
-          if (p->b > 1.0f) p->b = 1.0f;
-          if (p->a > 1.0f) p->a = 1.0f;
-          break;
-        case 14:
-          if (p->r < 0.0f) p->r = 0.0f;
-          if (p->g > 1.0f) p->g = 1.0f;
-          if (p->b > 1.0f) p->b = 1.0f;
-          if (p->a > 1.0f) p->a = 1.0f;
-          break;
-        case 15:
-          if (p->r > 1.0f) p->r = 1.0f;
-          if (p->g > 1.0f) p->g = 1.0f;
-          if (p->b > 1.0f) p->b = 1.0f;
-          if (p->a > 1.0f) p->a = 1.0f;
-          break;
-        }
+        ClampParticleColor(p, desc->flags & 0xf);
       }
       p->vel.x += ax;
       p->vel.y += ay;
@@ -427,15 +332,16 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
               v.y = f->worldPos.y - p->pos.y;
               v.z = f->worldPos.z - p->pos.z;
               distSq = v.z * v.z + v.y * v.y + v.x * v.x;
-              if (distSq != 0.0f) {
-                s = f->strength * desc->mass * dt / distSq;
+              if (D_001D27B8 != (double)distSq) {
+                s = f->strength * desc->mass * dt;
+                s /= distSq;
                 if (f->type != 5 && f->type != 7)
                   func_0012EA60(&v.x);
                 else
                   ScaleToLargest(&v);
-                p->vel.x += v.x * s;
-                p->vel.y += v.y * s;
-                p->vel.z += v.z * s;
+                p->vel.x += s * v.x;
+                p->vel.y += s * v.y;
+                p->vel.z += s * v.z;
               }
             }
           } else {
@@ -445,15 +351,16 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
             v.y = f->localPos.y - p->pos.y;
             v.z = f->localPos.z - p->pos.z;
             distSq = v.z * v.z + v.y * v.y + v.x * v.x;
-            if (distSq != 0.0f) {
-              s = f->strength * desc->mass * dt / distSq;
+            if (D_001D27B8 != (double)distSq) {
+              s = f->strength * desc->mass * dt;
+              s /= distSq;
               if (f->type == 3)
                 ScaleToLargest(&v);
               else
                 func_0012EA60(&v.x);
-              p->vel.x += s * v.x;
-              p->vel.y += s * v.y;
-              p->vel.z += s * v.z;
+              p->vel.x += v.x * s;
+              p->vel.y += v.y * s;
+              p->vel.z += v.z * s;
             }
           }
         }
