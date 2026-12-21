@@ -13,7 +13,7 @@ struct Vector4 {
 struct QuadVertex { Vector4 pos; float u, v; };
 struct QuadVertex2 { Vector4 pos; float u0, v0, u1, v1; };
 
-inline int F2DW(float f) { return *(int *)&f; }
+inline int F2DW(float f) { return *(volatile int *)&f; }
 
 inline void MatrixIdentity(float *m) {
   m[1] = m[2] = m[3] = m[4] =
@@ -57,7 +57,7 @@ inline void MatrixMultiply(float *out, float *a, float *b) { func_0010F29B(out, 
 
 #pragma optimize("y", on)
 void _func_00097900(void) {
-  extern int D_00307C74, D_00332458, D_00159EE8, D_00159EF0, D_0033245C, D_00159EF4, D_00332490, D_00159F28, D_00332494, D_00159F2C, D_00332488, D_00159F20, D_003324A0, D_00159F38, D_003324A4, D_00159F3C, D_00332498, D_00159F30, D_00332508, D_00159FA0, D_00332518, D_00159FB0, D_003324C8, D_003324AC, D_00159F44, D_00307C7C, D_003326AC, D_00332468, D_00159F00, D_00332464, D_00159EFC, D_0033246C, D_00159F04, D_00159EE4;
+  extern int D_00307C74, D_00332458, D_00159EF0, D_0033245C, D_00159EF4, D_00332490, D_00159F28, D_00332494, D_00159F2C, D_00332488, D_00159F20, D_003324A0, D_00159F38, D_003324A4, D_00159F3C, D_00332498, D_00159F30, D_00332508, D_00159FA0, D_00332518, D_00159FB0, D_003324C8, D_003324AC, D_00159F44, D_00307C7C, D_003326AC, D_00332468, D_00159F00, D_00332464, D_00159EFC, D_0033246C, D_00159F04, D_00159EE4;
   void _func_001383B0();
   void _func_0012F120(void *);
   void _func_001364D0(void *);
@@ -72,7 +72,6 @@ void _func_00097900(void) {
   void __stdcall func_0014AED0(int,float *);
   void __stdcall func_0010F399(float *,int *,float *);
   void __stdcall func_0014ADB0(int,float *);
-  void __stdcall func_00149F20(int,int);
   void __stdcall func_0014B1D0(int,int);
   void __stdcall func_0014E4A0(int,int,int,int,int,int);
   void __stdcall func_0014B4E0(int *);
@@ -100,7 +99,6 @@ void _func_00097900(void) {
   int func_0011B4F0(int,char *);
   void func_00097260(int *,int,int);
   void func_00133AD0(int,int);
-  void __stdcall func_0014A030(int,int,int);
   void __stdcall func_0014D520(int,void *,int);
   extern int D_003325C8;
   extern float D_00307C9C,*D_00313B60,D_001D27EC,D_001D288C,D_001D3320;
@@ -139,14 +137,14 @@ void _func_00097900(void) {
   MatrixIdentity(transform.m);
   func_0014AED0(0,view);
   func_0010F399(temp.m,&determinant,view);
-  transform *= temp;
+  MatrixMultiply(transform.m,transform.m,temp.m);
   memset(&temp,0,sizeof(temp));
   temp.m[12] = D_00307C98;
   temp.m[14] = D_00307C98;
   temp.m[0] = 0.00083333335f;
   temp.m[9] = -0.00083333335f;
   temp.m[13] = temp.m[15] = 1.0f;
-  transform *= temp;
+  MatrixMultiply(transform.m,transform.m,temp.m);
   func_0014ADB0(2,transform.m);
   SET_TSS(D_003324C8, 0, 0x20000)
   SET_RS(D_003324AC, D_00159F44, 1024, 259)
@@ -338,28 +336,28 @@ void _func_00097900(void) {
   MatrixIdentity(oldProjection.m);
   func_0014AED0(0,oldModel);
   func_0010F399(scratch.m,&determinant,oldModel);
-  oldProjection *= scratch;
+  MatrixMultiply(oldProjection.m,oldProjection.m,scratch.m);
   memset(&scratch,0,sizeof(scratch));
   scratch.m[12] = D_00307C9C;
   scratch.m[14] = D_00307C9C;
   scratch.m[0] = 1.0f/1200;
   scratch.m[9] = -scratch.m[0];
   scratch.m[13] = scratch.m[15] = 1.0f;
-  oldProjection *= scratch;
+  MatrixMultiply(oldProjection.m,oldProjection.m,scratch.m);
   func_0014ADB0(3,oldProjection.m);
   SET_TSS(D_00332548, 1, 0x20000)
   func_001339F0(1,21);
   MatrixIdentity(oldProjection.m);
   func_0014AED0(0,oldModel);
   func_0010F399(scratch.m,&determinant,oldModel);
-  oldProjection *= scratch;
+  MatrixMultiply(oldProjection.m,oldProjection.m,scratch.m);
   memset(&scratch,0,sizeof(scratch));
   scratch.m[12] = D_00307C9C;
   scratch.m[14] = D_00307C9C;
   scratch.m[0] = 1.0f/600;
   scratch.m[9] = -scratch.m[0];
   scratch.m[13] = scratch.m[15] = 1.0f;
-  oldProjection *= scratch;
+  MatrixMultiply(oldProjection.m,oldProjection.m,scratch.m);
   func_0014ADB0(4,oldProjection.m);
   SET_TSS(D_003325C8, 2, 0x20000)
   func_001339F0(2,21);
