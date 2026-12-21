@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <xmmintrin.h>
+#include <string.h>
 
 #pragma optimize("y", off)
 void _func_000621F0(int a,int b,int c,int d){volatile char x[0xa74];x[9]=(char)b;}
