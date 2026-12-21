@@ -4,7 +4,78 @@
 #include <string.h>
 
 /* little-endian load of a 32-bit value in place */
-static inline void CopyName(char *dst, const char *src) { strcpy(dst, src); }
+__declspec(align(16)) struct TexRec {
+  int name[0x40];
+  int m[16];
+  int height;
+  int width;
+  int scale;
+  int unk_14c;
+  int unk_150;
+  int numLinks;
+  int pad[2];
+};
+
+struct TexHdr {
+  int name[0x40];
+  unsigned int count;
+};
+
+struct Tex {
+  char name[0x68];
+  int width;
+  int height;
+  int unk_70;
+  float scale;
+  int unk_78[2];
+  int m[16];
+  unsigned short *data16;
+  unsigned char *data8;
+  int unk_c8[5];
+  float unk_dc;
+  float unk_e0;
+  float unk_e4;
+  float unk_e8;
+  float unk_ec;
+  float unk_f0;
+  int numLinks;
+  int *links;
+  int unk_fc;
+};
+
+static inline void TexSetup(Tex *p, TexRec *r)
+{
+  float w, h, inv;
+  p->height = r->height;
+  p->width = r->width;
+  *(int *)&p->scale = r->scale;
+  p->m[0] = r->m[0];
+  p->m[1] = r->m[1];
+  p->m[2] = r->m[2];
+  p->m[3] = r->m[3];
+  p->m[4] = r->m[4];
+  p->m[5] = r->m[5];
+  p->m[6] = r->m[6];
+  p->m[7] = r->m[7];
+  p->m[8] = r->m[8];
+  p->m[9] = r->m[9];
+  p->m[10] = r->m[10];
+  p->m[11] = r->m[11];
+  p->m[12] = r->m[12];
+  p->m[13] = r->m[13];
+  p->m[14] = r->m[14];
+  p->m[15] = r->m[15];
+  p->unk_dc = p->scale;
+  w = (float)p->width;
+  p->unk_e0 = (w + 1.0f) * p->unk_dc * 0.5f + *(float *)&p->m[12];
+  h = (float)p->height;
+  p->unk_e4 = (h + 1.0f) * p->unk_dc * 0.5f + *(float *)&p->m[14];
+  inv = 1.0f / p->scale;
+  p->unk_e8 = inv;
+  p->unk_ec = (w - 0.5f) * 0.5f - inv * *(float *)&p->m[12];
+  p->unk_f0 = (h - 0.5f) * 0.5f - inv * *(float *)&p->m[14];
+  strcpy(p->name, (char *)r->name);
+}
 
 #define SW32(x) ((x) = (((((((unsigned char *)&(x))[3] << 8) | ((unsigned char *)&(x))[2]) << 8) | ((unsigned char *)&(x))[1]) << 8) | ((unsigned char *)&(x))[0])
 
