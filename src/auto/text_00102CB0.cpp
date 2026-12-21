@@ -43,15 +43,19 @@ void _func_00102E40(void *arg)
   void *it = _D_00324BCC;
   while (it)
   {
-    void *obj = ((void **) it)[1];
-    void *v = *((void **) (((char *) obj) + 0x78));
-    if ((!v) || ((unsigned short) ((((*((unsigned char *) (((char *) v) + 0x32))) >> 5) & 1) == 0)))
+    char *obj = ((char **) it)[1];
+    char *v = *(char **) (obj + 0x78);
+    if (v)
     {
-      _func_00102DB0(*((void **) (((char *) it) + 4)), arg);
+      unsigned short flags = *(unsigned short *) (v + 0x32);
+      bool hidden = (unsigned char) (flags >> 5) & 1;
+      if (hidden)
+        goto next;
     }
+    _func_00102DB0(obj, arg);
+next:
     it = *((void **) it);
   }
-
 }
 
 void func_00102E80(int param_1)
