@@ -168,12 +168,13 @@ void func_000BE260(void) {
         }
         t += 1.0f / 14.0f;
         for (j = 1; j < 14; j++) {
+            BeamVec *ring = (BeamVec *)D_00314E54;
             t += 1.0f / 14.0f;
-            BeamVec *ring = D_00314E54->rings[j];
-            float b = (1.0f - D_00329234) * D_00314E54->prevBright[j] + D_00329234 * D_00314E54->bright[j];
-            float c = (1.0f - t) * alpha * b;
-            unsigned int color = func_00137870(c, c, c, 1.0f);
+            float b = (1.0f - D_00329234) * ((BeamTunnel *)ring)->prevBright[j] + D_00329234 * ((BeamTunnel *)ring)->bright[j];
+            ring = ((BeamTunnel *)ring)->rings[j];
             BeamVec *point = points;
+            float fade = (1.0f - t) * alpha;
+            unsigned int color = func_00137870(fade * b, fade * b, fade * b, 1.0f);
             for (i = 0; i < 20; i++) {
                 beamVertex((func_00131760() - 0.5f) * 40.0f + point->x,
                            (func_00131760() - 0.5f) * 40.0f + point->y,
