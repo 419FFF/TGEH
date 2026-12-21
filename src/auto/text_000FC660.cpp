@@ -5,17 +5,8 @@
 #include "string.h"
 
 union MsgArg { float **p; unsigned char c; };
-void func_000F33B0(int);
-void func_000F3250(int);
-void func_0009A0D0(int);
-static __declspec(noinline) void func_000FC890(int n)
-{
-  func_000F33B0(n);
-  func_000F3250(n);
-  func_0009A0D0(2);
-}
+#define FC890_HERE
 
-// _func_000FC880 - simple function returning 1 after calling another
 unsigned char func_000FC660(int context, float **args)
 {
     extern void func_00101690(unsigned int);
