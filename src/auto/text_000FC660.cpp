@@ -5,8 +5,6 @@
 #include "string.h"
 
 union MsgArg { float **p; unsigned char c; };
-#define FC890_HERE
-
 unsigned char func_000FC660(int context, float **args)
 {
     extern void func_00101690(unsigned int);
