@@ -93,7 +93,14 @@ char _func_000FC880(void) {
 void func_000F33B0(int);
 void func_000F3250(int);
 void func_0009A0D0(int);
-static __declspec(noinline) void func_000FC890(int n);
+#ifdef FC890_HERE
+static __declspec(noinline) void func_000FC890(int n)
+{
+  func_000F33B0(n);
+  func_000F3250(n);
+  func_0009A0D0(2);
+}
+#endif
 
 unsigned char _func_000FC8B0(int unused, int *msg)
 {
