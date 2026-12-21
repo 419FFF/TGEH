@@ -25,7 +25,7 @@ inline void MatrixIdentity(float *m) {
 void __stdcall func_0010F29B(float *, float *, float *);
 inline void MatrixMultiplyAssign(float *m, float *other) { func_0010F29B(m, m, other); }
 
-struct Matrix {
+struct __declspec(align(16)) Matrix {
   float m[16];
   Matrix &operator*=(Matrix &other) { func_0010F29B(m, m, other.m); return *this; }
 };
