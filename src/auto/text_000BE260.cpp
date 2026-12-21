@@ -6,8 +6,10 @@ extern int D_00313B60, D_00314DB8, D_00314DBC;
 extern void func_0011FED0(int, void*);
 extern int func_0011BDD0(int, int);
 extern void func_00133F30(void*);
-struct BeamVec { float x, y, z; };
-struct BeamCopy { int x, y, z; };
+struct BeamVec {
+    float x, y, z;
+    BeamVec &operator=(const BeamVec &v) { x = v.x; y = v.y; z = v.z; return *this; }
+};
 struct Beam { BeamVec start; BeamVec end; float bright; float prevBright; float width; };
 struct BeamTunnel {
     float alpha, prevAlpha;
@@ -47,6 +49,7 @@ void func_000BE260(void) {
     float us[20];
     BeamVec right;
     BeamState state;
+    int i, j;
     func_0011FED0(D_00313B60, camera);
     right.x = camera[0];
     right.z = camera[2];
@@ -65,18 +68,18 @@ void func_000BE260(void) {
         state.unk_18 = 0;
         func_00133F30(&state);
         func_001378E0(4, 7);
-        for (int i = 0; i < D_00314DB8; i++) {
-            float c = 1.0f - (D_00329234 * D_00314E58[i].bright + (1.0f - D_00329234) * D_00314E58[i].prevBright);
+        Beam *beams = D_00314E58;
+        for (i = 0; i < D_00314DB8; i++) {
+            float c = 1.0f - (D_00329234 * beams[i].bright + (1.0f - D_00329234) * beams[i].prevBright);
             unsigned int color = func_00137870(c, c, c, 1.0f);
             BeamVec side;
             BeamVec pos;
             BeamVec taper;
-            Beam *beam = &D_00314E58[i];
-            side.x = right.x * beam->width;
-            pos.x = beam->start.x;
-            pos.y = beam->start.y;
-            pos.z = beam->start.z;
-            side.z = right.z * beam->width;
+            side.x = right.x * beams[i].width;
+            side.z = right.z * beams[i].width;
+            pos.x = beams[i].start.x;
+            pos.y = beams[i].start.y;
+            pos.z = beams[i].start.z;
             beamVertex(pos.x + side.x, pos.y, pos.z + side.z);
             func_00137A60(color);
             func_00137A90(0.0f, 0.0f);
@@ -89,13 +92,13 @@ void func_000BE260(void) {
             beamVertex(pos.x - side.x, pos.y, pos.z - side.z);
             func_00137A60(color);
             func_00137A90(0.0f, 1.0f);
-            float step = (beam->start.y - beam->end.y) * c * 0.0625f;
+            float step = (beams[i].start.y - beams[i].end.y) * c * 0.0625f;
             float u = 0.0f;
-            pos.y = beam->start.y;
-            for (int n = 16; n != 0; n--) {
-                pos.x = (func_00131760() - 0.5f) * 60.0f + beam->start.x;
+            pos.y = beams[i].start.y;
+            for (j = 0; j < 16; j++) {
+                pos.x = (func_00131760() - 0.5f) * 60.0f + beams[i].start.x;
                 pos.y -= step;
-                pos.z = (func_00131760() - 0.5f) * 60.0f + beam->start.z;
+                pos.z = (func_00131760() - 0.5f) * 60.0f + beams[i].start.z;
                 float next = u + 0.0625f;
                 taper.x = side.x - next * side.x;
                 taper.z = side.z - next * side.z;
@@ -131,7 +134,6 @@ void func_000BE260(void) {
         state.texture = func_0011BDD0(D_00314DBC, 0);
         state.unk_18 = 0;
         func_00133F30(&state);
-        int i, j;
         for (i = 0; i < 20; i += 10) {
             COPY_POINT(0); COPY_POINT(1); COPY_POINT(2); COPY_POINT(3); COPY_POINT(4);
             COPY_POINT(5); COPY_POINT(6); COPY_POINT(7); COPY_POINT(8); COPY_POINT(9);
@@ -156,11 +158,11 @@ void func_000BE260(void) {
         float depth = 1.0f / 14.0f;
         for (j = 1; j < 14; j++) {
             depth += 1.0f / 14.0f;
-            b = D_00329234 * D_00314E54->bright[j] + (1.0f - D_00329234) * D_00314E54->prevBright[j];
-            BeamVec *ring = D_00314E54->rings[j];
+            float b = D_00329234 * D_00314E54->bright[j] + (1.0f - D_00329234) * D_00314E54->prevBright[j];
             float fade = (1.0f - depth) * alpha;
-            color = func_00137870(fade * b, fade * b, fade * b, 1.0f);
-            for (i = 0; i < 20; i++, ring++) {
+            BeamVec *ring = D_00314E54->rings[j];
+            unsigned int color = func_00137870(fade * b, fade * b, fade * b, 1.0f);
+            for (i = 0; i < 20; i++) {
                 beamVertex((func_00131760() - 0.5f) * 40.0f + points[i].x,
                            (func_00131760() - 0.5f) * 40.0f + points[i].y,
                            (func_00131760() - 0.5f) * 40.0f + points[i].z);
@@ -176,6 +178,7 @@ void func_000BE260(void) {
                     points[i].y = ring->y;
                     points[i].z = ring->z;
                 }
+                ring++;
             }
         }
         func_00137AB0();
