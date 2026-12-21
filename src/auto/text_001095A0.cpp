@@ -23,7 +23,20 @@ extern "C" __declspec(dllimport) void __stdcall MmPersistContiguousMemory(void *
 
 void _func_001095A0(void) { int func_001160B0(...); int func_0011D0E0(...); int func_00110760(...); extern unsigned int D_003252A8; extern unsigned int D_00325228[]; extern unsigned int D_00325268[]; unsigned int i=0; if(D_003252A8>0) do { func_001160B0(D_00325228[i]); func_0011D0E0(*(unsigned int*)((char*)D_00325268[i]+0x38)); func_00110760(D_00325268[i]); i++; } while(i<D_003252A8); D_003252A8=0; }
 
-void _func_00109600(void) { extern unsigned int D_003252C4,D_003252B8,D_003252B4,D_003252C8,D_003252C0; extern int D_001DEBA4; int func_000688D0(...); int func_0011BF40(...); D_003252C4=0; D_003252B8=0x3f800000; D_003252B4=0x3f800000; D_003252C8=0; func_000688D0(); D_003252C0=func_0011BF40(&D_001DEBA4,0); func_000688D0(); }
+void _func_00109600(void)
+{
+  extern unsigned int D_003252C4, D_003252B8, D_003252B4, D_003252C8, D_003252C0;
+  extern int D_001DEBA4;
+  int func_000688D0(...);
+  int func_0011BF40(...);
+  *(float *)&D_003252C4 = 0.0f;
+  *(float *)&D_003252B8 = 1.0f;
+  *(float *)&D_003252B4 = 1.0f;
+  *(float *)&D_003252C8 = 0.0f;
+  func_000688D0();
+  D_003252C0 = func_0011BF40(&D_001DEBA4, 0);
+  func_000688D0();
+}
 
 void func_00109650(void)
 {
