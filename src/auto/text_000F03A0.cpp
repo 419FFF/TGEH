@@ -32,7 +32,17 @@ extern "C" const float D_001D2800, D_001D28C0;
 
 #define RECT_ARGS(r) (float)((double)((r).x1 - 0x140) + D_001D2800), (float)(double)(r).y1, \
                      (float)((double)((r).x2 - 0x140) + D_001D2800), (float)(double)(r).y2
-#define DRAW_ICON(icon, r, dim) func_000EDBC0(RECT_ARGS(r), dim)
+extern "C" int D_001E59A4;
+static __declspec(noinline) void drawIcon(int icon, float x1, float y1, float x2, float y2, char dim)
+{
+    if (D_001E59A4 == icon)
+        x1 -= 1.0f;
+    func_00120E70(x1, y1, x2, y2);
+    if (dim)
+        func_00120E70(x1, y1, x2, D_00324640);
+    D_001E59A4 = icon;
+}
+#define DRAW_ICON(icon, r, dim) drawIcon(icon, RECT_ARGS(r), dim)
 
 void func_000F03A0(unsigned char slot, char *name)
 {
@@ -51,41 +61,41 @@ void func_000F03A0(unsigned char slot, char *name)
     for (i = 0; i < 7; i++) {
         int bit = 1 << i;
         if (D_00310774[slot].unk_0x2 & bit)
-            func_000EDBC0(RECT_ARGS(D_001E5BC8[i]), 0);
+            DRAW_ICON(4, D_001E5BC8[i], 0);
         else
-            func_000EDBC0(RECT_ARGS(D_001E5BC8[i]), 1);
+            DRAW_ICON(4, D_001E5BC8[i], 1);
         if (i > 1) {
             name[0xb] = (char)i + '1';
             if (D_00310774[slot].unk_0x0 & bit)
                 func_00120E70(D_00324608, D_00324644, D_00324618, D_00324640);
             else
-                func_00120E70(D_00324608, D_00324644, D_00324618, D_00324640 * 0.25f);
+                func_00120E70(D_00324608, D_00324644, D_00324618, (float)((double)D_00324640 * D_001D28C0));
             func_000EDAE0(RECT_ARGS(D_001E5BF8[i]), 0.7f, func_000AFD10(name));
         }
     }
 
     if (D_00310774[slot].unk_0x4 & 2)
-        func_000EDBC0(RECT_ARGS(D_001E5C40), 0);
+        DRAW_ICON(0x19, D_001E5C40, 0);
     else
-        func_000EDBC0(RECT_ARGS(D_001E5C40), 1);
+        DRAW_ICON(0x19, D_001E5C40, 1);
     if (D_00310774[slot].unk_0x4 & 1)
-        func_000EDBC0(RECT_ARGS(D_001E5C48), 0);
+        DRAW_ICON(0, D_001E5C48, 0);
     else
-        func_000EDBC0(RECT_ARGS(D_001E5C48), 1);
+        DRAW_ICON(0, D_001E5C48, 1);
     if (D_00310774[slot].unk_0x8 & 8)
-        func_000EDBC0(RECT_ARGS(D_001E5C50), 0);
+        DRAW_ICON(1, D_001E5C50, 0);
     else
-        func_000EDBC0(RECT_ARGS(D_001E5C50), 1);
+        DRAW_ICON(1, D_001E5C50, 1);
     if (D_00310774[slot].unk_0x8 & 4)
-        func_000EDBC0(RECT_ARGS(D_001E5C58), 0);
+        DRAW_ICON(2, D_001E5C58, 0);
     else
-        func_000EDBC0(RECT_ARGS(D_001E5C58), 1);
+        DRAW_ICON(2, D_001E5C58, 1);
     if (D_00310774[slot].unk_0x8 & 2)
-        func_000EDBC0(RECT_ARGS(D_001E5C60), 0);
+        DRAW_ICON(3, D_001E5C60, 0);
     else
-        func_000EDBC0(RECT_ARGS(D_001E5C60), 1);
+        DRAW_ICON(3, D_001E5C60, 1);
     if (D_00310774[slot].unk_0x2 & 0x80)
-        func_000EDBC0(RECT_ARGS(D_001E5C68), 0);
+        DRAW_ICON(0xf, D_001E5C68, 0);
     else
-        func_000EDBC0(RECT_ARGS(D_001E5C68), 1);
+        DRAW_ICON(0xf, D_001E5C68, 1);
 }
