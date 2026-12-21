@@ -5,6 +5,18 @@ extern "C" void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
 #include "ghidra.h"
 extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void*);
+/* func_0013C0F0: append one vertex to the depth-sort list when it is visible */
+#define SORT_VISIT(k, s) \
+        p = verts + (k) * stride; \
+        if (!(*(float *)(p + 0x20) <= 0.0f)) { \
+            z = m12 * *(float *)(p + 4) + m02 * *(float *)p + m22 * *(float *)(p + 8) + m32; \
+            if (!(z < 0.0f) && !(z > D_001D2888)) { \
+                *(float *)(self[1] + cnt * 12) = z; \
+                *(int *)(self[1] + cnt * 12 + 4) = self[1] + cnt * 12 + 12; \
+                *(int *)(self[1] + cnt * 12 + 8) = (s); \
+                cnt++; \
+            } \
+        }
 
 #pragma pack(push, 2)
 struct PadState { int a, b, c, d, e; short f; };
@@ -181,9 +193,9 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
     __declspec(align(16)) float m[16];
     float m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32;
     float x, y, z, hw, hh;
-    int n, i, cnt, sorted, nolock, idx, t;
+    int n, i, j, cnt, sorted, nolock, idx, t;
     int *node;
-    char *p, *cur;
+    char *p;
 
     n = self[0];
     if (n == 0) return;
@@ -205,25 +217,25 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
         if (self[1] == 0) self[1] = func_00116A90(self[0] * 12, 1, 0);
         cnt = 0;
         i = self[0] - 1;
-#define VISIT(k) \
+#define VISIT(k, s) \
         p = verts + (k) * stride; \
-        if (*(float *)(p + 0x20) > 0.0f) { \
+        if (!(*(float *)(p + 0x20) <= 0.0f)) { \
             z = m12 * *(float *)(p + 4) + m02 * *(float *)p + m22 * *(float *)(p + 8) + m32; \
-            if (z >= 0.0f && z <= D_001D2888) { \
+            if (!(z < 0.0f) && !(z > D_001D2888)) { \
                 *(float *)(self[1] + cnt * 12) = z; \
                 *(int *)(self[1] + cnt * 12 + 4) = self[1] + cnt * 12 + 12; \
-                *(int *)(self[1] + cnt * 12 + 8) = (k); \
+                *(int *)(self[1] + cnt * 12 + 8) = (s); \
                 cnt++; \
             } \
         }
-        for (; i >= 3; i -= 4) {
-            VISIT(i)
-            VISIT(i - 1)
-            VISIT(i - 2)
-            VISIT(i - 3)
+        for (j = i - 2; i + 1 >= 4; i -= 4, j -= 4) {
+            VISIT(i, i)
+            VISIT(i - 1, j + 1)
+            VISIT(i - 2, j)
+            VISIT(i - 3, j - 1)
         }
         for (; i >= 0; i--) {
-            VISIT(i)
+            VISIT(i, i)
         }
 #undef VISIT
         if (cnt == 0) return;
@@ -233,24 +245,26 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
     }
     nolock = flags & 4;
     if (!nolock) _func_0013C050();
-    __imp__RtlEnterCriticalSection(&_D_003326AC);
+    RtlEnterCriticalSection(&_D_003326AC);
     _func_0014DD40(8);
-    for (i = n - 1, cur = verts + i * stride; i >= 0; i--, cur -= stride) {
+    for (i = n - 1; i >= 0; i--) {
         if (sorted) {
             idx = node[2];
             p = verts + idx * stride;
             node = (int *)node[1];
         } else {
-            p = cur;
+            p = verts + i * stride;
         }
-        if (*(float *)(p + 0x20) > 0.0f) {
+        if (!(*(float *)(p + 0x20) <= 0.0f)) {
             z = m22 * *(float *)(p + 8) + m12 * *(float *)(p + 4) + m02 * *(float *)p + m32;
-            if (z > 0.0f) {
+            if (!(z <= 0.0f)) {
+                unsigned char f = (unsigned char)flags;
                 x = m20 * *(float *)(p + 8) + m10 * *(float *)(p + 4) + m00 * *(float *)p + m30;
                 y = m21 * *(float *)(p + 8) + m11 * *(float *)(p + 4) + m01 * *(float *)p + m31;
                 t = *(int *)(p + 0x28);
-                if (flags & 2) {
-                    if (sorted) t = idx; else t = *(int *)(p + 0x2c);
+                if (f & 2) {
+                    t = idx;
+                    if (!sorted) t = *(int *)(p + 0x2c);
                     t &= 0x1f;
                 }
                 D_00329240 += 2;
@@ -291,9 +305,9 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
     if (!nolock) {
         _func_0014ADB0(6, D_003326D0);
         _func_0014ADB0(0, D_003323A0);
-        __imp__RtlLeaveCriticalSection(&_D_003326AC);
+        RtlLeaveCriticalSection(&_D_003326AC);
     }
-    __imp__RtlLeaveCriticalSection(&_D_003326AC);
+    RtlLeaveCriticalSection(&_D_003326AC);
 }
 
 void func_0013C980(int a0, int a1, int a2) {
