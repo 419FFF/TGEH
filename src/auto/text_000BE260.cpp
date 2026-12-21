@@ -1,5 +1,6 @@
 /* 7 functions from 0x000BE260 to 0x000BF1F7, found by Ghidra. */
 #include "common.h"
+#include <string.h>
 
 extern int D_00313B60, D_00314DB8, D_00314DBC;
 extern void func_0011FED0(int, void*);
