@@ -8,6 +8,12 @@ struct G_00102F50 { unsigned char a:4, b:1, c:1; };
 
 float func_00131230(float);
 
+/* Bit 5 of an object's flags at +0x32. */
+static inline bool is_flag5_set(char *p)
+{
+    return (unsigned char)(*(unsigned short *)(p + 0x32) >> 5) & 1;
+}
+
 void func_00102CB0(char *p)
 {
     extern int D_00324D2C;
