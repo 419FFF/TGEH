@@ -132,7 +132,6 @@ void func_000BE260(void) {
         state.unk_18 = 0;
         func_00133F30(&state);
         int i, j;
-#define COPY_POINT(n) points[i + n].x = D_00314E54->rings[0][i + n].x; points[i + n].y = D_00314E54->rings[0][i + n].y; points[i + n].z = D_00314E54->rings[0][i + n].z
         for (i = 0; i < 20; i += 10) {
             COPY_POINT(0); COPY_POINT(1); COPY_POINT(2); COPY_POINT(3); COPY_POINT(4);
             COPY_POINT(5); COPY_POINT(6); COPY_POINT(7); COPY_POINT(8); COPY_POINT(9);
