@@ -206,7 +206,7 @@ struct ParticleDesc {
   float bounce;
 };
 /* Scales a vector so that its largest component is 1. */
-static inline void ScaleToLargest(ParticleVec *v)
+static __forceinline void ScaleToLargest(ParticleVec *v)
 {
   float ax = v->x > 0.0f ? v->x : -v->x;
   float ay = v->y > 0.0f ? v->y : -v->y;
@@ -236,18 +236,15 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
   int j;
   float s;
   if (count != 0) {
-    ParticleVec accel;
+    float ax = 0.0f, ay = 0.0f, az = 0.0f;
     unsigned int points = 0;
     unsigned int placed = 0;
-    accel.x = 0.0f;
-    accel.y = 0.0f;
-    accel.z = 0.0f;
     for (j = 0; j < 4; j++) {
       switch (desc->forces[j].type) {
       case 1:
-        accel.x += dt * desc->forces[j].accel.x;
-        accel.y += dt * desc->forces[j].accel.y;
-        accel.z += dt * desc->forces[j].accel.z;
+        ax += dt * desc->forces[j].accel.x;
+        ay += dt * desc->forces[j].accel.y;
+        az += dt * desc->forces[j].accel.z;
         break;
       case 2:
       case 3:
@@ -385,9 +382,9 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
           break;
         }
       }
-      p->vel.x += accel.x;
-      p->vel.y += accel.y;
-      p->vel.z += accel.z;
+      p->vel.x += ax;
+      p->vel.y += ay;
+      p->vel.z += az;
       if (points > 0 || placed > 0) {
         for (j = 0; j < 4; j++) {
           ParticleForce *f = &desc->forces[j];
