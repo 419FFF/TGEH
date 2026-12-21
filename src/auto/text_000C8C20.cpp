@@ -103,16 +103,16 @@ void _func_000C8DD0(void)
     int b[4];
     __declspec(align(16)) M mat;
 
+    p[0] = D_00316224;
     *(float *)&p[1] = (float)((double)*(float *)&D_00316228 + (double)D_001DA86C);
     p[2] = D_0031622C;
-    p[0] = D_00316224;
     b[0] = *(int *)&D_00316234;
-    *(float *)&b[1] = (float)((double)*(float *)&D_00316238 + (double)D_001DA86C);
     b[2] = D_0031623C;
-    up[0] = 0;
+    *(float *)&b[1] = (float)((double)*(float *)&D_00316238 + (double)D_001DA86C);
+    *(float *)&up[0] = 0.0f;
     up[1] = 0x3f800000;
-    up[2] = 0;
-    up[3] = 0;
+    *(float *)&up[2] = 0.0f;
+    *(float *)&up[3] = 0.0f;
 
     func_0012F120((unsigned *)mat.m);
     func_0012E6D0((unsigned *)&mat.m[8], (float *)b, (float *)p);
@@ -458,15 +458,3 @@ void _func_000C9770(void)
 }
 
 #pragma optimize("y", on)
-void func_000C9A80(float *m, float s)
-{
-  void func_00130AC0(float *, void *, float *, float);
-  extern int D_00316D08;
-  __declspec(align(16)) float t[16];
-  struct M16 { float f[16]; };
-  *(M16 *)t = *(M16 *)m;
-  func_00130AC0(m, &D_00316D08, &t[12], s * 0.8f);
-  m[15] = 1.0f;
-  m[13] += s * 20.0f;
-}
-#pragma optimize("", on)
