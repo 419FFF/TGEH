@@ -82,21 +82,23 @@ void __cdecl _func_0008C180(void)
     }
 }
 #pragma optimize("", on)
+static int D_002FE0C0;
 void func_0008C290(void) {
- extern int D_002FE070,D_002FE0C0;
+ extern int D_002FE070;
+ extern int *D_002FE0C4;
  int func_0011B990(...),func_00116FB0(...),func_0008C120(...);
  int i;
- extern int *D_002FE0C4;
  for(i=0;i<D_002FE070;i++) {
-  unsigned b=D_002FE0C0;
-  --*(short *)(*(int *)(b+i*0x60+0x5c)+0x2a);
+  struct O { char p[0x2a]; short c; };
+  int b=D_002FE0C0;
+  --(*(O **)(b+i*0x60+0x5c))->c;
   func_0011B990(*(int *)(b+i*0x60+0x5c));
  }
  func_00116FB0(D_002FE0C0);
  int *node=D_002FE0C4;
  while(node) {
   func_0008C120(*node);
-  register int *cur=node;
+  int *cur=node;
   node=(int *)node[1];
   func_00116FB0(cur);
  }
@@ -222,15 +224,13 @@ int __fastcall func_0008C600(int a, int d)
   S *s = (S *)d;
   E *e = &s->e[a];
   N *n;
-  int q;
   if (e->idx >= s->count) {
     e->idx = 0;
   }
   n = &e->arr[e->idx];
   if (n->flag == 1) {
-    q = n->f24;
-    if (q != 0) {
-      ((N *)q)->f20 = 0;
+    if (n->f24 != 0) {
+      ((N *)n->f24)->f20 = 0;
       e->f20 = n->f24;
     }
   } else {
@@ -239,7 +239,7 @@ int __fastcall func_0008C600(int a, int d)
     n->f20 = 0;
     n->f24 = 0;
   }
-  e->idx = e->idx + 1;
+  e->idx++;
   return (int)n;
 }
 #pragma auto_inline(on)
@@ -251,7 +251,7 @@ char func_0008C660(int param_1, int *param_2, int param_3, int param_4, int para
   int iVar2;
   int iVar3;
 
-  iVar1 = *(int *)(param_1 + 0x1c) + param_4 * 0x28;
+  iVar1 = (int)((char (*)[0x28])*(int *)(param_1 + 0x1c) + param_4);
   iVar3 = func_0008C600(param_4, param_1);
   iVar2 = *(int *)(iVar1 + 0x1c);
   if (iVar2 == 0 || iVar2 == iVar3) {
