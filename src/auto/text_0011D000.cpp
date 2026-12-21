@@ -107,7 +107,7 @@ void func_0011D2F0(void *a,int b) { int func_0011D1E0(...); int p=func_0011D1E0(
 
 /* Tables a new particle's starting values are picked from, each with its size. */
 struct EmitterVec { float x, y, z; };
-struct EmitterColor { float r, g, b, a; };
+struct EmitterColor { int r, g, b, a; };
 struct EmitterPair { float a, b; };
 struct EmitterRect { float c, d, a, b; };
 struct EmitterTables {
@@ -122,13 +122,12 @@ struct EmitterTables {
   unsigned int rectCount;
   EmitterRect *rect;
 };
-void func_0011D310(int *o, EmitterTables *e, int p)
+void func_0011D310(float *o, EmitterTables *e, float *p)
 {
   unsigned int func_00131310(...);
   float func_00131760(...);
-  unsigned int idx, color, size, rect;
+  unsigned int idx;
   float s;
-  float *f = (float *)o;
   idx = func_00131310() % e->posCount;
   o[0] = e->pos[idx].x;
   o[1] = e->pos[idx].y;
@@ -139,27 +138,26 @@ void func_0011D310(int *o, EmitterTables *e, int p)
   o[0xc] = e->vel[idx].x;
   o[0xd] = e->vel[idx].y;
   o[0xe] = e->vel[idx].z;
-  s = func_00131760() * *(float *)(p + 0x10) + *(float *)(p + 0xc);
-  f[0xc] = s * f[0xc];
-  f[0xd] = s * f[0xd];
-  f[0xe] = s * f[0xe];
-  color = func_00131310() % e->colorCount;
-  o[0xf] = e->color[color].r;
-  o[0x10] = e->color[color].g;
-  o[0x11] = e->color[color].b;
-  o[0x12] = e->color[color].a;
-  size = func_00131310() % e->sizeCount;
-  o[8] = e->size[size].a;
-  o[9] = e->size[size].b;
-  rect = func_00131310();
-  rect %= e->rectCount;
-  o[6] = e->rect[rect].c;
-  o[7] = e->rect[rect].d;
-  o[4] = e->rect[rect].a;
-  o[5] = e->rect[rect].b;
-  o[0x13] = 0;
-  o[0x14] = *(int *)(p + 8);
-  o[0x15] = func_00131310();
+  s = func_00131760() * p[4] + p[3];
+  o[0xc] = s * o[0xc];
+  o[0xd] = s * o[0xd];
+  o[0xe] = s * o[0xe];
+  idx = func_00131310() % e->colorCount;
+  o[0xf] = e->color[idx].r;
+  o[0x10] = e->color[idx].g;
+  o[0x11] = e->color[idx].b;
+  o[0x12] = e->color[idx].a;
+  idx = func_00131310() % e->sizeCount;
+  o[8] = e->size[idx].a;
+  o[9] = e->size[idx].b;
+  idx = func_00131310() % e->rectCount;
+  o[6] = e->rect[idx].c;
+  o[7] = e->rect[idx].d;
+  o[4] = e->rect[idx].a;
+  o[5] = e->rect[idx].b;
+  o[0x13] = 0.0f;
+  o[0x14] = p[2];
+  *(unsigned int *)&o[0x15] = func_00131310();
 }
 
 struct ParticleVec { float x, y, z; };
