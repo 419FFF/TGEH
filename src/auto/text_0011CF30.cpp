@@ -247,8 +247,7 @@ static __forceinline void ScaleToLargest(ParticleVec *v)
     s = 1.0f / a.z;
   v->x *= s;
   v->y *= s;
-  double z = v->z;
-  v->z = z * s;
+  v->z *= s;
 }
 
 #pragma optimize("y", on)
