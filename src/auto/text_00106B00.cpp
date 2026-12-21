@@ -43,39 +43,6 @@ struct Tex {
   int unk_fc;
 };
 
-static __forceinline void TexSetup(Tex *p, TexRec *r)
-{
-  float w, h, inv;
-  p->height = r->height;
-  p->width = r->width;
-  *(int *)&p->scale = r->scale;
-  p->m[0] = r->m[0];
-  p->m[1] = r->m[1];
-  p->m[2] = r->m[2];
-  p->m[3] = r->m[3];
-  p->m[4] = r->m[4];
-  p->m[5] = r->m[5];
-  p->m[6] = r->m[6];
-  p->m[7] = r->m[7];
-  p->m[8] = r->m[8];
-  p->m[9] = r->m[9];
-  p->m[10] = r->m[10];
-  p->m[11] = r->m[11];
-  p->m[12] = r->m[12];
-  p->m[13] = r->m[13];
-  p->m[14] = r->m[14];
-  p->m[15] = r->m[15];
-  p->unk_dc = p->scale;
-  w = (float)p->width;
-  p->unk_e0 = (w + 1.0f) * p->unk_dc * 0.5f + *(float *)&p->m[12];
-  h = (float)p->height;
-  p->unk_e4 = (h + 1.0f) * p->unk_dc * 0.5f + *(float *)&p->m[14];
-  inv = 1.0f / p->scale;
-  p->unk_e8 = inv;
-  p->unk_ec = (w - 0.5f) * 0.5f - inv * *(float *)&p->m[12];
-  p->unk_f0 = (h - 0.5f) * 0.5f - inv * *(float *)&p->m[14];
-  strcpy(p->name, (char *)r->name);
-}
 
 #define SW32(x) ((x) = (((((((unsigned char *)&(x))[3] << 8) | ((unsigned char *)&(x))[2]) << 8) | ((unsigned char *)&(x))[1]) << 8) | ((unsigned char *)&(x))[0])
 
