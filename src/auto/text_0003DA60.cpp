@@ -287,6 +287,8 @@ void _func_0003DA60(char *a, char *b)
     }
 }
 
+#pragma optimize("", on)
+
 void func_0003E500(undefined4 param_1, int param_2)
 {
   int func_000A1D10(...);
