@@ -413,7 +413,8 @@
     "/Oy-"
   ],
   "src/auto/text_0013EDF8.cpp": [
-    "/Od"
+    "/Od",
+    "/Os"
   ],
   "src/auto/text_0013EE4D.cpp": [
     "/O1"
