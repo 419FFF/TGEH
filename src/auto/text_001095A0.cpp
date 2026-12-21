@@ -102,16 +102,31 @@ void func_001096B0(undefined4 param_1, undefined4 param_2)
 #pragma optimize("p", off)
 unsigned int _func_001096F0(void) { extern float D_003252C4,D_001D27B8,D_001D27B0; if((long double)D_003252C4==(long double)D_001D27B8)return 0; if((long double)D_003252C4==(long double)D_001D27B0)return 2; return 1; }
 #pragma optimize("", on)
-void _func_00109730(void) {
- extern char *D_003252C0; void func_00136510(float,float,float,float); int func_0011BDD0(void*,int); void func_00133F30(int*); void func_0011E4A0(float,float,float,float,void*,void*,void*,float);
- struct V2{float x,y;}; struct V4{float r,g,b,a;};
- V2 a={1.0f,1.0f}; V2 b={0.0f,0.0f}; V4 c={1.0f,1.0f,1.0f,1.0f}; int s[21];
- func_00136510(-1.0f,1.0f,-1.0f,1.0f);
- s[0]=1;s[1]=0;s[2]=func_0011BDD0(D_003252C0,0);
- s[6]=3;s[10]=1;s[11]=0;s[12]=0;s[18]=6;s[17]=0;s[19]=2;
- func_00133F30(s);
- func_0011E4A0(64.0f,-16.0f,576.0f,496.0f,&b,&a,&c,1.0f);
- (*(short*)(D_003252C0+0x2a))--;
+void _func_00109730(void)
+{
+  extern char *D_003252C0;
+  void func_00136510(float, float, float, float);
+  float b[2] = {0.0f, 0.0f};
+  int func_0011BDD0(void *, int);
+  void func_00133F30(int *);
+  void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
+  float a[2] = {1.0f, 1.0f};
+  float c[4] = {1.0f, 1.0f, 1.0f, 1.0f};
+  int s[21];
+  func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+  s[0] = 1;
+  s[1] = 0;
+  s[2] = func_0011BDD0(D_003252C0, 0);
+  s[6] = 3;
+  s[10] = 1;
+  s[11] = 0;
+  s[12] = 0;
+  s[18] = 6;
+  s[17] = 0;
+  s[19] = 2;
+  func_00133F30(s);
+  func_0011E4A0(64.0f, -16.0f, 576.0f, 496.0f, b, a, c, 1.0f);
+  (*((short *) (D_003252C0 + 0x2a)))--;
 }
 
 #pragma optimize("y", on)
