@@ -10,7 +10,7 @@ void func_0011CF30(int p, float x, float y)
   *(unsigned int *)(p + 0x14) &= ~0x20;
   *(float *)(p + 0x28) = x;
   *(float *)(p + 0x2c) = y;
-  if (0.0f != x || 0.0f != y) {
+  if (!(0.0f == x && 0.0f == y)) {
     *(unsigned int *)(p + 0x14) |= 0x20;
   }
 }
@@ -174,6 +174,55 @@ void func_0011D310(unsigned int *o, unsigned int *e, int p)
   o[0x15] = func_00131310();
 }
 
+struct ParticleVec { float x, y, z; };
+struct Particle {
+  ParticleVec pos;
+  int unk_0xc[5];
+  float size[2];
+  int unk_0x28[2];
+  ParticleVec vel;
+  float r, g, b, a;
+  float age, life;
+  int unk_0x54;
+};
+struct ParticleForce {
+  unsigned int type;
+  ParticleVec accel;
+  float strength;
+  ParticleVec localPos;
+  char placed;
+  ParticleVec worldPos;
+};
+struct ParticleDesc {
+  int unk_0x0[5];
+  unsigned int flags;
+  float dr, dg, db, da;
+  float dsize[2];
+  float mass;
+  ParticleForce forces[4];
+  float rate, invRate;
+  char hasFloor;
+  float floorOffset;
+  float bounce;
+};
+/* Scales a vector so that its largest component is 1. */
+static inline void ScaleToLargest(ParticleVec *v)
+{
+  float ax = v->x > 0.0f ? v->x : -v->x;
+  float ay = v->y > 0.0f ? v->y : -v->y;
+  float az = v->z > 0.0f ? v->z : -v->z;
+  float s;
+  if (ax > ay && ax > az)
+    s = 1.0f / ax;
+  else if (ay > ax && ay > az)
+    s = 1.0f / ay;
+  else
+    s = 1.0f / az;
+  v->x *= s;
+  v->y *= s;
+  v->z *= s;
+}
+
 #pragma optimize("y", off)
 undefined4 func_0011D450(float *p, int count, float dt, int *desc, undefined4 arg5)
 {
@@ -229,12 +278,10 @@ char *_func_0011DD60(int a, unsigned int count, int cbArg, char *buf)
         *(int*)(obj + 0x164) = 1;
     }
     *(char**)(obj + 0x160) = buf;
-    if (count > off) {
-        for (; count != 0; count--) {
-            _func_0011D310(*(char**)(obj + 0x160) + off, *(int*)(*(int*)(obj + 0x50) + 0x2c), obj + 0x54);
-            *(int*)(*(char**)(obj + 0x160) + off + 0x20) = 0;
-            off += 0x58;
-        }
+    for (; count > 0; count--) {
+        _func_0011D310(*(char**)(obj + 0x160) + off, *(int*)(*(int*)(obj + 0x50) + 0x2c), obj + 0x54);
+        *(int*)(*(char**)(obj + 0x160) + off + 0x20) = 0;
+        off += 0x58;
     }
     cb = *(void (**)(char*, int))(*(int*)(obj + 0x50) + 0x138);
     if (cb) cb(obj, cbArg);
@@ -244,17 +291,27 @@ char *_func_0011DD60(int a, unsigned int count, int cbArg, char *buf)
 #pragma optimize("", on)
 void func_0011DE70(int obj)
 {
-  void func_00116FB0(int);
-  void (*cb)(int);
-  if (obj) {
-    cb = *(void (**)(int))(*(int *)(obj + 0x50) + 0x13c);
+  int func_00116FB0(...);
+  if (obj)
+  {
+    void (*cb)(int) = *((void (**)(int)) ((*((int *) (obj + 0x50))) + 0x13c));
     if (cb)
+    {
       cb(obj);
-    if (*(int *)(obj + 0x160) && !*(int *)(obj + 0x164))
-      func_00116FB0(*(int *)(obj + 0x160));
-    *(int *)(*(int *)(obj + 0x50) + 0x28) -= 1;
-    if (*(int *)(*(int *)(obj + 0x50) + 0x28) == 0 && *(int *)(*(int *)(obj + 0x50) + 0x2c))
-      func_00116FB0(*(int *)(*(int *)(obj + 0x50) + 0x2c));
+    }
+    if ((*((int *) (obj + 0x160))) && (!(*((int *) (obj + 0x164)))))
+    {
+      func_00116FB0(*((int *) (obj + 0x160)));
+    }
+    (*((int *) ((*((int *) (obj + 0x50))) + 0x28)))--;
+    if ((*((int *) ((*((int *) (obj + 0x50))) + 0x28))) == 0)
+    {
+      int t = *((int *) (obj + 0x50));
+      if (*((int *) ((t & 0xFFu) + 0x2c)))
+      {
+        func_00116FB0(*((int *) (t + 0x2c)));
+      }
+    }
   }
 }
 void func_0011DED0(int param_1)
@@ -280,21 +337,26 @@ void func_0011D0E0(char *s)
   int sum = 0;
   char *p;
   unsigned int i;
+  unsigned int n;
   for (p = s; *p; p++)
     sum += *p;
   for (i = 0; i < D_003281E0; i++) {
     char **tbl = D_003281D8;
     if (tbl[i] && sum == *(int *)(tbl[i] + 0x20) && strcmp(tbl[i], s) == 0) {
-      func_00116FB0((int)D_003281D8[i]);
+      func_00116FB0((int)tbl[i]);
+      n = D_003281E0;
       D_003281D8[i] = 0;
-      break;
+      goto check;
     }
   }
-  if (D_003281E0 != 0) {
-    for (i = 0; i < D_003281E0; i++)
-      if (D_003281D8[i] != 0) break;
-    if (i == D_003281E0) {
-      func_00116FB0((int)D_003281D8);
+  n = D_003281E0;
+check:
+  if (n != 0) {
+    char **tbl = D_003281D8;
+    for (i = 0; i < n; i++)
+      if (tbl[i] != 0) break;
+    if (i == n) {
+      func_00116FB0((int)tbl);
       D_003281D8 = 0;
       D_003281E0 = 0;
     }
