@@ -5,6 +5,36 @@ extern int D_00313B60, D_00314DB8, D_00314DBC;
 extern void func_0011FED0(int, void*);
 extern int func_0011BDD0(int, int);
 extern void func_00133F30(void*);
+struct BeamVec { float x, y, z; };
+struct BeamCopy { int x, y, z; };
+struct Beam { BeamVec start; BeamVec end; float bright; float prevBright; float width; };
+struct BeamTunnel {
+    float alpha, prevAlpha;
+    float bright[14];
+    float prevBright[14];
+    BeamVec rings[14][20];
+    int unk_D98[2];
+    int matrix[16];
+};
+struct BeamState { int mode[2]; int texture; int unk_0C[3]; int unk_18; int unk_1C[3]; int unk_28, unk_2C, unk_30; int unk_34[4]; int unk_44, unk_48, unk_4C; float unk_50; };
+extern Beam *D_00314E58;
+extern BeamTunnel *D_00314E54;
+extern float D_00329234;
+extern float D_00332738, D_0033273C, D_00332740;
+extern void func_001364D0(void*);
+extern void func_001378E0(int, int);
+extern unsigned int func_00137870(float, float, float, float);
+extern void func_00137A20(void);
+extern void func_00137A60(unsigned int);
+extern void func_00137A90(float, float);
+extern void func_00137AB0(void);
+extern float func_00131760(void);
+static __forceinline void beamVertex(float x, float y, float z) {
+    func_00137A20();
+    D_00332738 = x;
+    D_0033273C = y;
+    D_00332740 = z;
+}
 #pragma optimize("y", off)
 void func_000BE260(void) {
     unsigned char buffer[0x234];
@@ -36,7 +66,7 @@ void func_000BEB80(int param_1)
 #pragma optimize("y", off)
 
 #pragma optimize("y", on)
-void __cdecl _func_000BEC50(void) { extern char *_D_00314D98[]; extern float _D_00314DC0[]; extern float _D_001D5414; extern float _D_001D27B8; extern void __cdecl _func_00088A50(char *,float,int); int i; for (i = 0; i < 8; i++) { char *p = _D_00314D98[i]; if (p) { double d = _D_00314DC0[i] - (double)_D_001D5414; _D_00314DC0[i] = (float)d; if (!(d <= _D_001D27B8)) { _func_00088A50(p, (float)d, 1); } else { _func_00088A50(p, 1.0f, 1); *(unsigned short *)(_D_00314D98[i] + 0x20) |= 1; _D_00314D98[i] = 0; } } } }
+void __cdecl _func_000BEC50(void) { extern char *_D_00314D98[]; extern float _D_00314DC0[]; extern float _D_001D5414; extern float _D_001D27B8; extern void __cdecl _func_00088A50(char *,float,int); int i; for (i = 0; i < 8; i++) { char *p = _D_00314D98[i]; if (p) { double d = _D_00314DC0[i] - (double)_D_001D5414; _D_00314DC0[i] = (float)d; if (d > _D_001D27B8) { _func_00088A50(p, (float)d, 1); } else { _func_00088A50(p, 1.0f, 1); *(unsigned short *)(_D_00314D98[i] + 0x20) |= 1; _D_00314D98[i] = 0; } } } }
 
 extern float D_00307DB4, D_00314DE4, D_001D28E0, D_001D28C0;
 extern int D_00307DF8, D_00314D90;
