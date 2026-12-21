@@ -25,6 +25,17 @@ inline void MatrixIdentity(float *m) {
 void __stdcall func_0010F29B(float *, float *, float *);
 inline void MatrixMultiplyAssign(float *m, float *other) { func_0010F29B(m, m, other); }
 
+struct Matrix {
+  float m[16];
+  Matrix &operator*=(Matrix &other) { func_0010F29B(m, m, other.m); return *this; }
+};
+
+extern int D_00332380;
+void __stdcall func_0014BB30(int, int);
+inline void SetTexture0(int texture) {
+  if (D_00332380 != texture) { func_0014BB30(0, texture); D_00332380 = texture; }
+}
+
 /* cached render state: mark dirty bit, store the pending value and the cache */
 #define SET_RS(cache, pending, bit, value) \
   if (cache != (value)) { D_00159EE8 |= (bit); pending = (value); cache = (value); }
@@ -51,7 +62,6 @@ void _func_00097900(void) {
   void __stdcall func_0014BB30(int,int);
   void __stdcall func_0014AED0(int,float *);
   void __stdcall func_0010F399(float *,int *,float *);
-  void __stdcall func_0010F29B(float *,float *,float *);
   void __stdcall func_0014ADB0(int,float *);
   void __stdcall func_00149F20(int,int);
   void __stdcall func_0014B1D0(int,int);
@@ -76,7 +86,7 @@ void _func_00097900(void) {
   void func_00136510(float,float,float,float);
   extern int D_00307C8C,D_00307C84,D_00313B54,D_00307C90;
   extern char D_001D723C[],D_001D7248[];
-  extern float D_00307CA4;
+  extern float D_00307CA4, D_001D27B8;
   extern int D_00332530,D_00332534,D_00332538,D_0033253C;
   int func_0011B4F0(int,char *);
   void func_00097260(int *,int,int);
@@ -127,14 +137,14 @@ void _func_00097900(void) {
   MatrixIdentity(transform);
   func_0014AED0(0,view);
   func_0010F399(temp,&determinant,view);
-  func_0010F29B(transform,transform,temp);
+  MatrixMultiplyAssign(transform,temp);
   memset(temp,0,sizeof(temp));
   temp[12] = D_00307C98;
   temp[14] = D_00307C98;
   temp[0] = 0.00083333335f;
   temp[9] = -0.00083333335f;
   temp[13] = temp[15] = 1.0f;
-  func_0010F29B(transform,transform,temp);
+  MatrixMultiplyAssign(transform,temp);
   func_0014ADB0(2,transform);
   SET_TSS(D_003324C8, 0, 0x20000)
   SET_RS(D_003324AC, D_00159F44, 1024, 259)
@@ -174,18 +184,18 @@ void _func_00097900(void) {
   func_0014E230(sample,desc);
   float width = (float)desc[5], height = (float)desc[6];
   QuadVertex quad[4];
-  quad[0].pos = Vector4(0.0f,0.0f,1.0f,1.0f);
   quad[0].u = 0.0f;
   quad[0].v = 16.0f;
-  quad[1].pos = Vector4(256.0f,0.0f,1.0f,1.0f);
+  quad[0].pos = Vector4(0.0f,0.0f,1.0f,1.0f);
   quad[1].u = width;
   quad[1].v = 16.0f;
-  quad[2].pos = Vector4(0.0f,256.0f,1.0f,1.0f);
+  quad[1].pos = Vector4(256.0f,0.0f,1.0f,1.0f);
   quad[2].u = 0.0f;
   quad[2].v = height-D_001D54E4;
-  quad[3].pos = Vector4(256.0f,256.0f,1.0f,1.0f);
+  quad[2].pos = Vector4(0.0f,256.0f,1.0f,1.0f);
   quad[3].u = width;
   quad[3].v = height-D_001D54E4;
+  quad[3].pos = Vector4(256.0f,256.0f,1.0f,1.0f);
   {
     int current = *(volatile int *)&D_00332380;
     int next = *(volatile int *)&D_00307C80;
@@ -277,7 +287,7 @@ void _func_00097900(void) {
   func_001339F0(0,0);
   func_001339F0(0,1);
   func_00133AD0(1,0);
-  if (D_0033252C) { D_00159EE8 |= 1024; D_00159FC4 = D_0033252C = 0; }
+  SET_RS(D_0033252C, D_00159FC4, 1024, 0)
   SET_TSS(D_00332548, 1, 1)
   func_001339F0(1,0);
   func_001339F0(1,1);
@@ -330,37 +340,38 @@ void _func_00097900(void) {
   memset(oldProjection,0,sizeof(oldProjection));
   oldProjection[0] = D_00313B60[57]*0.5f;
   oldProjection[5] = D_00313B60[58]*-0.5f;
+  oldProjection[10] = 1.0f;
+  oldProjection[15] = 1.0f;
   oldProjection[8] = 0.5f;
-  oldProjection[9] = bias+D_001D27EC;
-  oldProjection[10]=oldProjection[15]=1;
+  oldProjection[9] = bias+0.5f;
   func_0014ADB0(2,oldProjection);
   SET_TSS(D_003324C8, 0, 0x20000)
   SET_RS(D_003324AC, D_00159F44, 1024, 259)
   MatrixIdentity(oldProjection);
   func_0014AED0(0,oldModel);
   func_0010F399(scratch,&determinant,oldModel);
-  func_0010F29B(oldProjection,oldProjection,scratch);
+  MatrixMultiplyAssign(oldProjection,scratch);
   memset(scratch,0,sizeof(scratch));
   scratch[12] = D_00307C9C;
   scratch[14] = D_00307C9C;
   scratch[0] = 1.0f/1200;
   scratch[9] = -scratch[0];
   scratch[13] = scratch[15] = 1.0f;
-  func_0010F29B(oldProjection,oldProjection,scratch);
+  MatrixMultiplyAssign(oldProjection,scratch);
   func_0014ADB0(3,oldProjection);
   SET_TSS(D_00332548, 1, 0x20000)
   func_001339F0(1,21);
   MatrixIdentity(oldProjection);
   func_0014AED0(0,oldModel);
   func_0010F399(scratch,&determinant,oldModel);
-  func_0010F29B(oldProjection,oldProjection,scratch);
+  MatrixMultiplyAssign(oldProjection,scratch);
   memset(scratch,0,sizeof(scratch));
   scratch[12] = D_00307C9C;
   scratch[14] = D_00307C9C;
   scratch[0] = 1.0f/600;
   scratch[9] = -scratch[0];
   scratch[13] = scratch[15] = 1.0f;
-  func_0010F29B(oldProjection,oldProjection,scratch);
+  MatrixMultiplyAssign(oldProjection,scratch);
   func_0014ADB0(4,oldProjection);
   SET_TSS(D_003325C8, 2, 0x20000)
   func_001339F0(2,21);
@@ -374,7 +385,7 @@ void _func_00097900(void) {
       values[67] += D_00307CA4 * values[69];
       if (values[67] < values[68]) values[67] = values[68];
     }
-    if (values[67] != 0.0f) {
+    if ((double)D_001D27B8 != (double)values[67]) {
       func_0014AED0(6,oldWorld);
       memcpy(scratch,oldWorld,sizeof(scratch));
       scratch[13] += values[67];
@@ -442,7 +453,7 @@ void _func_00097900(void) {
     func_0014D320(D_00307C84);
     func_0014D520(0,colors,3);
     func_00097260(D_00307C18[j],0,0);
-    if (values[67] != 0.0f) func_0014ADB0(6,oldWorld);
+    if (D_001D27B8 != values[67]) func_0014ADB0(6,oldWorld);
   }
   func_0014D320(0);
   SET_RS(D_00332508, D_00159FA0, 2048, 1)
