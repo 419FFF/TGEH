@@ -43,7 +43,7 @@ struct Tex {
   int unk_fc;
 };
 
-static inline void TexSetup(Tex *p, TexRec *r)
+static __forceinline void TexSetup(Tex *p, TexRec *r)
 {
   float w, h, inv;
   p->height = r->height;
