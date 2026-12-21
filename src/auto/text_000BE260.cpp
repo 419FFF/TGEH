@@ -36,16 +36,144 @@ static __forceinline void beamVertex(float x, float y, float z) {
     D_0033273C = y;
     D_00332740 = z;
 }
-#pragma optimize("y", off)
+#pragma optimize("y", on)
 void func_000BE260(void) {
-    unsigned char buffer[0x234];
-    int result[2];
-    func_0011FED0(D_00313B60, result);
-    if (D_00314DB8 == 0) return;
-    int local[21] = {0};
-    local[0]=1; local[1]=1; local[2]=func_0011BDD0(D_00314DBC,0);
-    local[2]=2; local[3]=2; local[8]=2; local[9]=2; local[10]=0; local[11]=0; local[12]=0; local[13]=0; local[14]=0;
-    func_00133F30(local);
+    __declspec(align(16)) float camera[16];
+    BeamVec points[20];
+    float us[20];
+    BeamVec right;
+    func_0011FED0(D_00313B60, camera);
+    right.x = camera[0];
+    right.z = camera[2];
+    if (D_00314DB8 != 0) {
+        BeamState state;
+        memset(&state, 0, sizeof(state));
+        state.unk_28 = 1;
+        state.unk_2C = 1;
+        state.mode[0] = 2;
+        state.mode[1] = 2;
+        state.unk_30 = 0;
+        state.unk_48 = 0;
+        state.unk_44 = 0;
+        state.unk_4C = 2;
+        state.unk_50 = 0.0f;
+        state.texture = func_0011BDD0(D_00314DBC, 0);
+        state.unk_18 = 0;
+        func_00133F30(&state);
+        func_001378E0(4, 7);
+        Beam *beam = D_00314E58;
+        for (int i = 0; i < D_00314DB8; i++, beam++) {
+            float c = 1.0f - (D_00329234 * beam->bright + (1.0f - D_00329234) * beam->prevBright);
+            unsigned int color = func_00137870(c, c, c, 1.0f);
+            BeamVec side;
+            BeamVec pos;
+            BeamVec taper;
+            side.x = right.x * beam->width;
+            pos = beam->start;
+            side.z = right.z * beam->width;
+            float x = pos.x + side.x;
+            float z = pos.z + side.z;
+            beamVertex(x, pos.y, z);
+            func_00137A60(color);
+            func_00137A90(0.0f, 0.0f);
+            beamVertex(x, pos.y, z);
+            func_00137A60(color);
+            func_00137A90(0.0f, 1.0f);
+            beamVertex(x, pos.y, z);
+            func_00137A60(color);
+            func_00137A90(0.0f, 0.0f);
+            beamVertex(pos.x - side.x, pos.y, pos.z - side.z);
+            func_00137A60(color);
+            func_00137A90(0.0f, 1.0f);
+            float step = (beam->start.y - beam->end.y) * c * 0.0625f;
+            float u = 0.0f;
+            pos.y = beam->start.y;
+            for (int n = 16; n != 0; n--) {
+                pos.x = (func_00131760() - 0.5f) * 60.0f + beam->start.x;
+                pos.y -= step;
+                pos.z = (func_00131760() - 0.5f) * 60.0f + beam->start.z;
+                float next = u + 0.0625f;
+                taper.x = side.x - next * side.x;
+                taper.z = side.z - next * side.z;
+                beamVertex(pos.x + taper.x, pos.y, pos.z + taper.z);
+                func_00137A60(color);
+                func_00137A90(u, 0.0f);
+                beamVertex(pos.x - taper.x, pos.y, pos.z - taper.z);
+                func_00137A60(color);
+                func_00137A90(u, 1.0f);
+                u = next;
+            }
+            float ex = pos.x - taper.x;
+            float ez = pos.z - taper.z;
+            beamVertex(ex, pos.y, ez);
+            func_00137A60(color);
+            func_00137A90(1.0f, 1.0f);
+            beamVertex(ex, pos.y, ez);
+            func_00137A60(color);
+            func_00137A90(1.0f, 1.0f);
+        }
+        func_00137AB0();
+        --*(short *)(D_00314DBC + 0x2a);
+    }
+    if (D_00314E54->alpha > 0.001f) {
+        BeamState state;
+        memset(&state, 0, sizeof(state));
+        state.unk_28 = 1;
+        state.unk_2C = 1;
+        state.mode[0] = 2;
+        state.mode[1] = 2;
+        state.unk_30 = 0;
+        state.unk_48 = 0;
+        state.unk_44 = 0;
+        state.unk_4C = 2;
+        state.unk_50 = 0.0f;
+        state.texture = func_0011BDD0(D_00314DBC, 0);
+        state.unk_18 = 0;
+        func_00133F30(&state);
+        int i, j;
+        for (i = 0; i < 20; i++)
+            points[i] = D_00314E54->rings[0][i];
+        func_001364D0(D_00314E54->matrix);
+        func_001378E0(4, 7);
+        float alpha = D_00329234 * D_00314E54->alpha + (1.0f - D_00329234) * D_00314E54->prevAlpha;
+        float c = ((D_00329234 * D_00314E54->bright[0] + (1.0f - D_00329234) * D_00314E54->prevBright[0]) * 0.9f + 0.1f) * alpha;
+        unsigned int color = func_00137870(c, c, c, 1.0f);
+        for (i = 0; i < 20; i++) {
+            float u = i * 0.05f;
+            us[i] = u;
+            beamVertex(0.0f, 0.0f, 0.0f);
+            func_00137A60(color);
+            func_00137A90(u, 0.3f);
+            beamVertex((func_00131760() - 0.5f) * 40.0f + points[i].x,
+                       (func_00131760() - 0.5f) * 40.0f + points[i].y,
+                       (func_00131760() - 0.5f) * 40.0f + points[i].z);
+            func_00137A60(color);
+            func_00137A90(u, 0.7f);
+        }
+        float depth = 0.0714286f;
+        for (j = 1; j < 14; j++) {
+            depth += 0.0714286f;
+            float b = D_00329234 * D_00314E54->bright[j] + (1.0f - D_00329234) * D_00314E54->prevBright[j];
+            BeamVec *ring = D_00314E54->rings[j];
+            c = (1.0f - depth) * alpha * b;
+            color = func_00137870(c, c, c, 1.0f);
+            for (i = 0; i < 20; i++) {
+                beamVertex((func_00131760() - 0.5f) * 40.0f + points[i].x,
+                           (func_00131760() - 0.5f) * 40.0f + points[i].y,
+                           (func_00131760() - 0.5f) * 40.0f + points[i].z);
+                func_00137A60(color);
+                func_00137A90(us[i], 0.3f);
+                beamVertex((func_00131760() - 0.5f) * 40.0f + ring[i].x,
+                           (func_00131760() - 0.5f) * 40.0f + ring[i].y,
+                           (func_00131760() - 0.5f) * 40.0f + ring[i].z);
+                func_00137A60(color);
+                func_00137A90(us[i], 0.7f);
+                if (j + 1 < 14)
+                    points[i] = ring[i];
+            }
+        }
+        func_00137AB0();
+    }
 }
 
 void __cdecl _func_000BEB30(void) { extern char _D_001D9794[]; extern int _D_003080AC; extern int _D_00314D90; extern float _D_001D32C4; extern void __cdecl _func_0009C590(void*); extern void __cdecl _func_000A2780(int,int,float); _func_0009C590(_D_001D9794); if (_D_003080AC != 2) { char *q = *(char **)(_D_00314D90 + 0x110); double v = *(int *)(q + 0xfc) * (double)_D_001D32C4; _func_000A2780(0x33, 1, 1.0f - (float)v); } }
