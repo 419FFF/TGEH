@@ -117,9 +117,23 @@ void func_0012F250(int a0, int a1, int a2) {
     func_0010F29B(a0, a1, a2);
 }
 
-#pragma optimize("y", off)
-void _func_0012F270(int *param_1,int param_2){int _func_0012F160(int *,int *,int);int local[19];int *p=local;_func_0012F160(p+2,param_1,param_2);param_1[0]=p[2];param_1[1]=p[3];param_1[2]=p[4];param_1[4]=p[6];param_1[5]=p[7];param_1[6]=p[8];param_1[8]=p[10];param_1[9]=p[11];param_1[10]=p[12];}
 #pragma optimize("y", on)
+void func_0012F270(unsigned int *matrix, unsigned int transform)
+{
+    int func_0012F160(...);
+    __declspec(align(16)) unsigned int result[16];
+    func_0012F160(result, matrix, transform);
+    matrix[0] = result[0];
+    matrix[1] = result[1];
+    matrix[2] = result[2];
+    matrix[4] = result[4];
+    matrix[5] = result[5];
+    matrix[6] = result[6];
+    matrix[8] = result[8];
+    matrix[9] = result[9];
+    matrix[10] = result[10];
+}
+#pragma optimize("", on)
 void func_0012F2E0(undefined4 *matrix, undefined4 *rhs)
 {
   int __stdcall func_0010F29B(int, int, int);
@@ -161,8 +175,8 @@ void func_0012F420(float *matrix)
   func_00011CB0((undefined4 *)matrix, (undefined4 *)inverse);
 }
 #pragma optimize("y", on)
-void _func_0012F450(int param_1,int param_2,int *p3){int _func_0012F160(int,int,int *);__declspec(align(16)) float local[16];float *s=(float*)p3;local[0]=s[0];local[1]=s[4];local[2]=s[8];local[4]=s[1];local[5]=s[5];local[6]=s[9];local[8]=s[2];local[9]=s[6];local[10]=s[10];_func_0012F160(param_1,param_2,(int*)local);}
-#pragma optimize("y", on)
+void _func_0012F450(int param_1,int param_2,int *p3){int _func_0012F160(int,int,int *);__declspec(align(16)) int local[16];int *d=local;d[0]=p3[0];d[1]=p3[4];d[2]=p3[8];d[4]=p3[1];d[5]=p3[5];d[6]=p3[9];d[8]=p3[2];d[9]=p3[6];d[10]=p3[10];_func_0012F160(param_1,param_2,d);}
+#pragma optimize("y", off)
 void _func_0012F4C0(void *a,void *b,void *c){__declspec(align(16)) double x[8];void _func_0012F310(void *,void *);void __stdcall _func_0010F29B(void *,void *,void *);_func_0012F310(x,c);_func_0010F29B(a,b,x);}
 #pragma optimize("", on)
 void func_0012F4F0(unsigned int *matrix, unsigned int transform)
@@ -200,7 +214,7 @@ void _func_0012F7A0(float *o,float *m){double x=m[8]*o[2]+m[4]*o[1]+o[0]*m[0]+m[
 
 void _func_0012F810(float *o,float *v,float *m){o[0]=(v[2]-m[14])*m[2]+(v[1]-m[13])*m[1]+(v[0]-m[12])*m[0];o[1]=(v[0]-m[12])*m[4]+(v[2]-m[14])*m[6]+(v[1]-m[13])*m[5];o[2]=(v[0]-m[12])*m[8]+(v[2]-m[14])*m[10]+(v[1]-m[13])*m[9];o[3]=1.0f;}
 
-void _func_0012F890(float *v,float *m){float z=v[2]-m[14];float y=v[1]-m[13];float x=v[0]-m[12];v[0]=y*m[1]+z*m[2]+x*m[0];v[1]=x*m[4]+y*m[5]+z*m[6];v[2]=x*m[8]+y*m[9]+z*m[10];v[3]=1.0f;}
+void _func_0012F890(float *v,float *m){float z=v[2]-m[14];float y=v[1]-m[13];float x=v[0]-m[12];float a=y*m[1]+z*m[2]+x*m[0];float b=x*m[4]+y*m[5]+z*m[6];x=x*m[8]+y*m[9]+z*m[10];v[3]=1.0f;v[0]=a;v[2]=x;v[1]=b;}
 
 void _func_0012F910(float *m,float s){m[0]=s*m[0];m[1]=s*m[1];m[2]=s*m[2];m[4]=s*m[4];m[5]=s*m[5];m[6]=s*m[6];m[8]=s*m[8];m[9]=s*m[9];m[10]=s*m[10];}
 
@@ -287,18 +301,18 @@ void _func_0012FCF0(float *m, float a)
 
 void _func_0012FD80(float *m, float a)
 {
-  float s, c;
+  float c, s;
   float t;
-  _func_00131270(a, &c, &s);
+  _func_00131270(a, &s, &c);
   t = m[0];
-  m[0] = t * s + c * m[4];
-  m[4] = s * m[4] - t * c;
+  m[0] = t * c + s * m[4];
+  m[4] = c * m[4] - t * s;
   t = m[1];
-  m[1] = t * s + c * m[5];
-  m[5] = s * m[5] - t * c;
+  m[1] = t * c + s * m[5];
+  m[5] = c * m[5] - t * s;
   t = m[2];
-  m[2] = c * m[6] + s * t;
-  m[6] = s * m[6] - t * c;
+  m[2] = s * m[6] + c * t;
+  m[6] = c * m[6] - t * s;
 }
 
 extern "C" void func_00131270(float, float *, float *);
