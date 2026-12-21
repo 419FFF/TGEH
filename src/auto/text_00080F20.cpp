@@ -432,7 +432,8 @@ void func_00081900(void)
   }
 }
 
-void func_00081A40(void) { extern int D_002FBB00; int func_0013C020(...); int func_0011B990(...); int func_00116FB0(...); int *p; if(D_002FBB00){func_0013C020(*(int*)(D_002FBB00+0x660)); p=(int*)D_002FBB00; --*(short*)(p[0x658/4]+0x2a); func_0011B990(p[0x658/4]); func_00116FB0(D_002FBB00); D_002FBB00=0;} }
+static int D_002FBB00;
+void func_00081A40(void) { int func_0013C020(...); int func_0011B990(...); int func_00116FB0(...); int *p; if(D_002FBB00){func_0013C020(*(int*)(D_002FBB00+0x660)); p=(int*)D_002FBB00; --*(short*)(p[0x658/4]+0x2a); func_0011B990(p[0x658/4]); func_00116FB0(D_002FBB00); D_002FBB00=0;} }
 
 void func_00081A90(int obj, int key, int ent, float *pos)
 {
