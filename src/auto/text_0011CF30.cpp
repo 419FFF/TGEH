@@ -223,6 +223,7 @@ static __forceinline void ScaleToLargest(ParticleVec *v)
   v->z *= s;
 }
 
+#pragma optimize("p", on)
 #pragma optimize("y", on)
 undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, undefined4 arg5)
 {
