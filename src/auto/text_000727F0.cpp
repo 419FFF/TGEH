@@ -6,7 +6,203 @@ extern "C" void *memset(void *, int, unsigned int);
 extern "C" char *strcpy(char *, const char *);
 #pragma intrinsic(strcpy)
 
-void func_000727F0(void){volatile char local[0x200]; local[0]=0;}
+void func_000727F0(void)
+{
+    extern char D_002FA364;
+    extern int D_00313AB8, D_00313B6C;
+    extern char D_001D53D4[], D_001D56EC[], D_001D53CC[], D_001D53C8[], D_001D53B4[], D_001D5400[], D_001D5404[], D_001D53E4[], D_001D5350[], D_001D53DC[],
+        D_001D533C[], D_001D5328[], D_001D5310[], D_001D5378[], D_001D5364[], D_001D5FBC[], D_001D5270[], D_001D52FC[], D_001D52E8[], D_001D52D4[], D_001D52C8[],
+        D_001D5FAC[], D_001D5F98[], D_001D5F80[];
+    unsigned int func_000B0E60(void);
+    void func_00072430(void);
+    void func_000688D0(void);
+    void func_00120E20(float, float, float, float);
+    void func_00120E00(int);
+    void func_00120EA0(int, int, int, int);
+    void func_00120ED0(int, int);
+    void func_00120F60(float);
+    void func_00120F70(float);
+    void func_00120F80(float, float);
+    void func_00120E70(float, float, float, float);
+    char *func_000AFD10(char *);
+    char *func_000AFDF0(char *);
+    void func_000716D0(char *, char *, char *, char *);
+    void func_00071D50(char *, char *, char *, char *, float, float);
+    void func_0013E469(char *, char *, ...);
+    char func_00073250(void);
+    int line[0x80];
+    char *text = (char *)line;
+    char *left, *right;
+
+    if (!D_002FA364) {
+        switch (func_000B0E60()) {
+        case 0: case 1: case 2: case 4: case 8: case 11: case 28: case 30: case 31: case 38: case 45:
+        case 100: case 101: case 108: case 200: case 302:
+            return;
+        }
+    }
+    switch (func_000B0E60()) {
+    case 0: case 1: case 11: case 28:
+        break;
+    default:
+        func_00072430();
+        break;
+    }
+    func_000688D0();
+    func_00120E20(130.0f, 110.0f, 380.0f, 260.0f);
+    func_00120E00(D_00313AB8);
+    func_00120EA0(0, 1, 1, 0);
+    func_00120ED0(4, 5);
+    func_00120F60(0.75f);
+    func_00120F70(0.75f);
+    func_00120F80(1.5f, 1.5f);
+    func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
+    switch (func_000B0E60()) {
+    case 3:
+        text[0] = 0;
+        func_000716D0(text, func_000AFD10(D_001D53CC), func_000AFD10(D_001D56EC), func_000AFD10(D_001D53D4));
+        break;
+    case 5:
+        text[0] = 0;
+        func_000716D0(text, 0, 0, 0);
+        break;
+    case 6:
+        text[0] = 0;
+        func_000716D0(text, func_000AFD10(D_001D53C8), 0, 0);
+        break;
+    case 9:
+        strcpy(text, func_000AFD10(D_001D53B4));
+        left = func_000AFD10(D_001D5400);
+        right = func_000AFD10(D_001D5404);
+        func_000716D0(text, left, right, 0);
+        break;
+    case 0x31:
+        strcpy(text, func_000AFD10(D_001D53E4));
+        left = func_000AFD10(D_001D53DC);
+        func_000716D0(text, left, 0, 0);
+        break;
+    case 0x2e:
+        strcpy(text, func_000AFD10(D_001D5350));
+        left = func_000AFD10(D_001D53DC);
+        func_000716D0(text, left, 0, 0);
+        break;
+    case 0x1d:
+        strcpy(text, " ");
+        left = func_000AFD10(D_001D53CC);
+        right = func_000AFD10(D_001D53D4);
+        func_000716D0(text, left, right, 0);
+        break;
+    case 0x13:
+        strcpy(text, func_000AFD10(D_001D533C));
+        left = func_000AFD10(D_001D53CC);
+        right = func_000AFD10(D_001D53D4);
+        func_000716D0(text, left, right, 0);
+        break;
+    case 0x14:
+        strcpy(text, func_000AFDF0(D_001D5328));
+        switch (D_00313B6C) {
+        case 0:
+            func_000716D0(text, 0, 0, 0);
+            break;
+        case 2:
+            func_00071D50(text, 0, 0, 0, 40.0f, 330.0f);
+            break;
+        case 1:
+            func_00071D50(text, 0, 0, 0, 30.0f, 250.0f);
+            break;
+        case 4:
+            func_00071D50(text, 0, 0, 0, 20.0f, 250.0f);
+            break;
+        case 3:
+            func_00071D50(text, 0, 0, 0, 35.0f, 250.0f);
+            break;
+        }
+        break;
+    case 0x18:
+        strcpy(text, func_000AFD10(D_001D5310));
+        func_000716D0(text, 0, 0, 0);
+        break;
+    case 0x19:
+        strcpy(text, func_000AFD10(D_001D5378));
+        left = func_000AFD10(D_001D5404);
+        func_000716D0(text, left, func_000AFD10(D_001D5400), 0);
+        break;
+    case 0x1b:
+        strcpy(text, func_000AFD10(D_001D5364));
+        left = func_000AFD10(D_001D53DC);
+        func_000716D0(text, left, 0, 0);
+        break;
+    case 0x28:
+        strcpy(text, " ");
+        func_000716D0(text, 0, 0, 0);
+        break;
+    case 0x29:
+        strcpy(text, " ");
+        left = func_000AFD10(D_001D53CC);
+        right = func_000AFD10(D_001D53D4);
+        func_000716D0(text, left, right, 0);
+        break;
+    case 0x2a:
+        strcpy(text, " ");
+        left = func_000AFD10(D_001D53CC);
+        right = func_000AFD10(D_001D53D4);
+        func_000716D0(text, left, right, 0);
+        break;
+    case 0x2c:
+        strcpy(text, " ");
+        func_000716D0(text, func_000AFD10(D_001D5400), func_000AFD10(D_001D5404), 0);
+        break;
+    case 0x2f:
+        strcpy(text, func_000AFD10(D_001D5FBC));
+        func_000716D0(text, func_000AFD10(D_001D5400), func_000AFD10(D_001D5404), 0);
+    case 0x27:
+        func_0013E469(text, D_001D5270);
+        func_000716D0(text, func_000AFD10(D_001D53CC), func_000AFD10(D_001D53D4), 0);
+        break;
+    case 2: case 4: case 0x1e: case 0x1f: case 0x2d: case 0x64: case 0x65:
+        strcpy(text, func_000AFD10(D_001D52FC));
+        func_000716D0(text, 0, 0, 0);
+        break;
+    case 10: case 0x20: case 0x66:
+        strcpy(text, func_000AFD10(D_001D52E8));
+        func_000716D0(text, 0, 0, 0);
+        break;
+    case 7: case 0x25: case 0x6b:
+        strcpy(text, " ");
+        func_000716D0(text, 0, 0, 0);
+        break;
+    case 0x1a: case 0x21: case 0x67: case 0xcc:
+        strcpy(text, func_000AFD10(D_001D52D4));
+        func_000716D0(text, 0, 0, 0);
+        break;
+    case 0x30: case 0x32: case 0x6d: case 0xcb:
+        strcpy(text, func_000AFD10(D_001D52C8));
+        func_000716D0(text, 0, 0, 0);
+        break;
+    case 8: case 0xe: case 0x22: case 0x26: case 0x68: case 0x6c: case 0xc8: case 0xca:
+        if (func_00073250())
+            strcpy(text, func_000AFD10(D_001D5FAC));
+        else
+            strcpy(text, func_000AFD10(D_001D52FC));
+        func_000716D0(text, 0, 0, 0);
+        break;
+    case 0x12c:
+        func_000716D0(text, 0, 0, 0);
+        break;
+    case 0x259:
+        strcpy(text, func_000AFD10(D_001D5F98));
+        left = func_000AFD10(D_001D53DC);
+        func_000716D0(text, left, 0, 0);
+        break;
+    case 0x12f:
+        strcpy(text, func_000AFD10(D_001D5F80));
+        left = func_000AFD10(D_001D53DC);
+        func_000716D0(text, left, 0, 0);
+        break;
+    }
+    func_000688D0();
+    func_00120E20(0.0f, 0.0f, 640.0f, 480.0f);
+}
 
 bool func_000730B0(void)
 {
