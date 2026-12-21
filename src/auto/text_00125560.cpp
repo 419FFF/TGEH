@@ -3,6 +3,19 @@
 #include "ghidra.h"
 struct Mat16 { float f[16]; };
 
+#pragma optimize("s", on)
+static __forceinline void ClearMatrixFlag(char *state)
+{
+    state[6] &= ~1;
+}
+#pragma optimize("", on)
+
+static __forceinline bool IsZeroWeight(float weight)
+{
+    extern volatile float D_001D27B8;
+    return (double)D_001D27B8 == weight;
+}
+
 #pragma optimize("f", on)
 #pragma optimize("y", on)
 bool func_00125560(char *a, char *b)
@@ -48,7 +61,7 @@ bool func_00125560(char *a, char *b)
         rem -= weight;
       } else {
         float f;
-        if ((double)D_001D27B8 == *(volatile float *)(o + 0x2c) || (char *)*node == a + 0x10 ||
+        if ((long double)D_001D27B8 == (long double)*(volatile float *)(o + 0x2c) || (char *)*node == a + 0x10 ||
             (f = (D_0032923C - *(float *)(o + 0x28)) / *(volatile float *)(o + 0x2c)) > 1.0f)
           f = 1.0f;
         w = rem * f;
@@ -78,7 +91,7 @@ bool func_00125560(char *a, char *b)
     }
     node = (int **)*node;
   }
-  if ((double)D_001D27B8 == total) {
+  if ((long double)D_001D27B8 == (long double)total) {
 identity:
     func_0012F120(acc);
   } else {
@@ -129,7 +142,7 @@ identity:
     }
   else
     func_0012F250(b + (i1 + 1) * 0x40, s + 0x20 + i0 * 0x40, *(char **)s + (i2 + 1) * 0x40);
-  s[6] &= ~1;
+  s[6] = (unsigned char)(s[6] & 0xfeu);
   return true;
 }
 #pragma optimize("", on)
