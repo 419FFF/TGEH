@@ -213,18 +213,16 @@ void func_00103440(int param_1, char param_2)
   return;
 }
 
-#pragma optimize("s", on)
 void func_00103480(unsigned char *object, char enable)
 {
     if (object) {
         if (enable) {
-            object[0xb6] |= 8;
+            *(unsigned short *)(object + 0xb6) |= 8;
             return;
         }
-        object[0xb6] &= 0xf7;
+        *(unsigned short *)(object + 0xb6) &= ~8;
     }
 }
-#pragma optimize("", on)
 undefined4 func_001034A0(int param_1)
 {
   extern undefined4 D_00324BD8;
