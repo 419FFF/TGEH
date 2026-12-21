@@ -135,6 +135,23 @@ void func_0011D2D0(void *a,int b) { int func_0011D1E0(...); int p=func_0011D1E0(
 
 void func_0011D2F0(void *a,int b) { int func_0011D1E0(...); int p=func_0011D1E0(a); *(int*)(p+0x148)=b; }
 
+/* Tables a new particle's starting values are picked from, each with its size. */
+struct EmitterVec { int x, y, z; };
+struct EmitterColor { int r, g, b, a; };
+struct EmitterPair { int a, b; };
+struct EmitterRect { int c, d, a, b; };
+struct EmitterTables {
+  unsigned int posCount;
+  EmitterVec *pos;
+  unsigned int velCount;
+  EmitterVec *vel;
+  unsigned int colorCount;
+  EmitterColor *color;
+  unsigned int sizeCount;
+  EmitterPair *size;
+  unsigned int rectCount;
+  EmitterRect *rect;
+};
 void func_0011D310(unsigned int *o, unsigned int *e, int p)
 {
   unsigned int func_00131310(...);
