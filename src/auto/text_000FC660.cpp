@@ -23,10 +23,10 @@ unsigned char func_000FC660(int context, float **args)
     return 1;
 }
 
-unsigned char func_000FC680(unsigned char *obj, const volatile float **msg)
+unsigned char func_000FC680(unsigned char *obj, float **msg)
 {
   extern float D_001D27B8;
-  if ((long double)D_001D27B8 != (long double)*msg[1])
+  if (!((double)D_001D27B8 == (double)*msg[1]))
     obj[0x15] |= 1;
   else
     obj[0x15] &= 0xfe;
@@ -89,6 +89,11 @@ char _func_000FC880(void) {
     func_000493C0();
     return 1;
 }
+
+void func_000F33B0(int);
+void func_000F3250(int);
+void func_0009A0D0(int);
+static __declspec(noinline) void func_000FC890(int n);
 
 unsigned char _func_000FC8B0(int unused, int *msg)
 {
@@ -461,39 +466,9 @@ unsigned char func_000FD3E0(int unused, float **msg)
   return 1;
 }
 
-unsigned char func_000FD450(int unused, float **msg)
-{
-  extern unsigned char D_00311512;
-  extern int D_00313B54;
-  extern int D_00308158;
-  extern char D_001D3758;
-  extern unsigned int D_0031077C[];
-  float *func_0009C7A0(int, char *, int);
-  float sum;
-  unsigned int *p;
-  int i;
-  int n;
-  if (D_00311512 & 0x10) {
-    *msg[1] = 36.0f;
-    return 1;
-  }
-  sum = 0.0f;
-  i = 3;
-  p = D_0031077C;
-  n = 6;
-  do {
-    if (D_00313B54 == i)
-      sum += *func_0009C7A0(D_00308158, &D_001D3758, 0);
-    else
-      sum += (float)(int)((*p >> 4) & 0xf);
-    i++;
-    p += 0xad;
-  } while (--n);
-  *msg[1] = sum;
-  return 1;
-}
+unsigned char _func_000FD450(unsigned int a,int *p){int o=*p;if(*(unsigned char*)(o+0x11)&0x20){int *q=(int*)p[3];*(int*)(*(int*)(o+0x60)+0x30)=*q;}return 1;}
 
-unsigned char func_000FD46F(int a, int b, int c, float **msg)
+unsigned char func_000FD46F(int a, float **msg)
 {
   extern int D_00313B54;
   extern int D_00308158;
@@ -546,38 +521,57 @@ unsigned char func_000FD500(void)
 unsigned char func_000FD510(int unused, int *msg)
 {
   extern int D_002EEA60[10];
-  int func_000F91D0(int);
+  int *func_000F91D0(char *);
   char buffer[512];
+  int new_var2;
   char name[64];
-  const char *src = **(char ***)(msg + 1);
+  int *new_var;
+  const char *src = *(*((char ***) (msg + 1)));
   char *dst = buffer;
-  while ((*dst++ = *src++) != 0) {}
+  while ((*(dst++) = *(src++)) != 0)
+  {
+  }
 
-  memset(&D_002EEA60[0], 0, 5 * sizeof(int));
+  memset(&D_002EEA60[0], 0, 5 * (sizeof(int)));
   D_002EEA60[5] = 0;
-  memset(&D_002EEA60[6], 0, 4 * sizeof(int));
-
   char *p = buffer;
-  int *out = D_002EEA60;
-  for (;;) {
-    unsigned char c = *p;
-    if (c) {
+  new_var = &D_002EEA60[6];
+  int *out;
+  memset(new_var, 0, 4 * (sizeof(int)));
+  new_var2 = '-';
+  out = D_002EEA60;
+  for (;;)
+  {
+    char c = *p;
+    if (c)
+    {
       dst = name;
-      do {
-        if (c == '-') break;
+      do
+      {
+        if (c == new_var2)
+        {
+          break;
+        }
         ++p;
-        *dst++ = c;
+        *(dst++) = c;
         c = *p;
         *dst = 0;
-      } while (c);
+      }
+      while (c);
     }
-    int *entry = (int *)func_000F91D0((int)name);
+    int *entry = func_000F91D0(name);
     if (entry)
-      *out++ = entry[0x38];
-    if (!*p)
+    {
+      *(out++) = entry[0x38];
+    }
+    if (!(*p))
+    {
+      D_002EEA60[5] = 0;
       break;
+    }
     ++p;
   }
+
   return 1;
 }
 
