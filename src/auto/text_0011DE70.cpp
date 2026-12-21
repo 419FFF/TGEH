@@ -110,27 +110,16 @@ extern float D_001D27B0;
 
 void func_0011DE70(int obj)
 {
-  int func_00116FB0(...);
   if (obj)
   {
-    void (*cb)(int) = *((void (**)(int)) ((*((int *) (obj + 0x50))) + 0x13c));
+    void (*cb)(int) = *(void (**)(int))(*(int *)(obj + 0x50) + 0x13c);
     if (cb)
-    {
       cb(obj);
-    }
-    if ((*((int *) (obj + 0x160))) && (!(*((int *) (obj + 0x164)))))
-    {
-      func_00116FB0(*((int *) (obj + 0x160)));
-    }
-    (*((int *) ((*((int *) (obj + 0x50))) + 0x28)))--;
-    if ((*((int *) ((*((int *) (obj + 0x50))) + 0x28))) == 0)
-    {
-      int t = *((int *) (obj + 0x50));
-      if (*((int *) ((t & 0xFFu) + 0x2c)))
-      {
-        func_00116FB0(*((int *) (t + 0x2c)));
-      }
-    }
+    if (*(int *)(obj + 0x160) && !*(int *)(obj + 0x164))
+      func_00116FB0(*(int *)(obj + 0x160));
+    (*(int *)(*(int *)(obj + 0x50) + 0x28))--;
+    if (*(int *)(*(int *)(obj + 0x50) + 0x28) == 0)
+      FreeEmitterData(*(int *)(obj + 0x50));
   }
 }
 
