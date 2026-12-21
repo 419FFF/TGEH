@@ -74,7 +74,20 @@ void _func_000990F0(void){
  }
 }
 
-void func_00099410(void){extern char *D_00307CB0;extern int D_00307CAC;int func_0011B990(char*),func_0013C020(int),func_00116FB0(char*);char *x=D_00307CB0;if(x!=0){short *c=(short*)*(char**)(x+0x1414);c[0x15]--;func_0011B990(*(char**)(x+0x1414));func_0013C020(*(int*)(D_00307CB0+0x141c));func_00116FB0(D_00307CB0);}D_00307CAC=0;D_00307CB0=0;}
+static int _D_00307CB0;
+void func_00099410(void)
+{
+    extern int D_00307CAC;
+    int func_0011B990(int), func_0013C020(int), func_00116FB0(int);
+    if (_D_00307CB0) {
+        --*(short *)(*(int *)(_D_00307CB0 + 0x1414) + 0x2a);
+        func_0011B990(*(int *)(_D_00307CB0 + 0x1414));
+        func_0013C020(*(int *)(_D_00307CB0 + 0x141c));
+        func_00116FB0(_D_00307CB0);
+    }
+    D_00307CAC = 0;
+    _D_00307CB0 = 0;
+}
 
 #pragma float_control(precise, on)
 int _func_00099470(void){
