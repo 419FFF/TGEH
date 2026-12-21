@@ -216,11 +216,10 @@ void func_00103440(int param_1, char param_2)
 void func_00103480(unsigned char *object, char enable)
 {
     if (object) {
-        if (enable) {
+        if (enable)
             *(unsigned short *)(object + 0xb6) |= 8;
-            return;
-        }
-        *(unsigned short *)(object + 0xb6) &= ~8;
+        else
+            *(unsigned short *)(object + 0xb6) &= ~8;
     }
 }
 undefined4 func_001034A0(int param_1)
