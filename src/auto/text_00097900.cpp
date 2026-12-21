@@ -13,7 +13,7 @@ struct Vector4 {
 struct QuadVertex { Vector4 pos; float u, v; };
 struct QuadVertex2 { Vector4 pos; float u0, v0, u1, v1; };
 
-inline int F2DW(float f) { return *(volatile int *)&f; }
+inline int F2DW(float f) { return *(int *)&f; }
 
 inline void MatrixIdentity(float *m) {
   m[1] = m[2] = m[3] = m[4] =
