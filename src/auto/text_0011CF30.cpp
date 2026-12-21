@@ -223,25 +223,228 @@ static inline void ScaleToLargest(ParticleVec *v)
   v->z *= s;
 }
 
-#pragma optimize("y", off)
-undefined4 func_0011D450(float *p, int count, float dt, int *desc, undefined4 arg5)
+#pragma optimize("y", on)
+undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, undefined4 arg5)
 {
-  int i;
-  float x = 0.0f, y = 0.0f, z = 0.0f;
-  int n1 = 0, n2 = 0;
-  float work[37];
   int func_00110060(...);
-  if (count != 0 && desc != 0) {
-    for (i = 0; i < 4; ++i) {
-      int *d = (int *)((char *)desc + 0x38 + i * 0x30);
-      switch (d[-1]) {
-      case 1: x += dt * *(float *)d; y += dt * ((float *)d)[1]; z += dt * ((float *)d)[2]; break;
-      case 2: case 3: ++n1; break;
-      case 4: case 5: case 6: case 7: ++n2; break;
+  int func_0012F5B0(...);
+  int func_0012E590(...);
+  float func_0012EA60(float *);
+  __declspec(align(16)) float m[16];
+  float floorY;
+  int i;
+  int j;
+  float s;
+  if (count != 0) {
+    ParticleVec accel;
+    unsigned int points = 0;
+    unsigned int placed = 0;
+    accel.x = 0.0f;
+    accel.y = 0.0f;
+    accel.z = 0.0f;
+    for (j = 0; j < 4; j++) {
+      switch (desc->forces[j].type) {
+      case 1:
+        accel.x += dt * desc->forces[j].accel.x;
+        accel.y += dt * desc->forces[j].accel.y;
+        accel.z += dt * desc->forces[j].accel.z;
+        break;
+      case 2:
+      case 3:
+        points++;
+        break;
+      case 4:
+      case 5:
+      case 6:
+      case 7:
+        placed++;
+        break;
       }
     }
-    if (*((char *)desc + 0xfc)) func_00110060(arg5, work);
-    while (count-- > 0) p += 42;
+    if (desc->hasFloor) {
+      func_00110060(arg5, m);
+      floorY = m[13];
+    }
+    for (i = count - 1; i >= 0; i--, p++) {
+      if (p->size[0] == 0.0f)
+        continue;
+      if (p->life != 0.0f) {
+        p->age += dt;
+        if (p->age > p->life) {
+          p->size[0] = 0.0f;
+          continue;
+        }
+      }
+      if (desc->flags & 0x20) {
+        p->size[0] += dt * desc->dsize[0];
+        p->size[1] += dt * desc->dsize[1];
+        if (p->size[0] < 0.0f) p->size[0] = 0.0f;
+        if (p->size[1] < 0.0f) p->size[0] = 0.0f;
+      }
+      if (desc->flags & 0x10) {
+        p->r += dt * desc->dr;
+        p->g += dt * desc->dg;
+        p->b += dt * desc->db;
+        p->a += dt * desc->da;
+        switch (desc->flags & 0xf) {
+        case 0:
+          if (p->r < 0.0f) p->r = 0.0f;
+          if (p->g < 0.0f) p->g = 0.0f;
+          if (p->b < 0.0f) p->b = 0.0f;
+          if (p->a < 0.0f) p->size[0] = 0.0f;
+          break;
+        case 1:
+          if (p->r > 1.0f) p->r = 1.0f;
+          if (p->g < 0.0f) p->g = 0.0f;
+          if (p->b < 0.0f) p->b = 0.0f;
+          if (p->a < 0.0f) p->size[0] = 0.0f;
+          break;
+        case 2:
+          if (p->r < 0.0f) p->r = 0.0f;
+          if (p->g > 1.0f) p->g = 1.0f;
+          if (p->b < 0.0f) p->b = 0.0f;
+          if (p->a < 0.0f) p->size[0] = 0.0f;
+          break;
+        case 3:
+          if (p->r > 1.0f) p->r = 1.0f;
+          if (p->g > 1.0f) p->g = 1.0f;
+          if (p->b < 0.0f) p->b = 0.0f;
+          if (p->a < 0.0f) p->size[0] = 0.0f;
+          break;
+        case 4:
+          if (p->r < 0.0f) p->r = 0.0f;
+          if (p->g < 0.0f) p->g = 0.0f;
+          if (p->b > 1.0f) p->b = 1.0f;
+          if (p->a < 0.0f) p->size[0] = 0.0f;
+          break;
+        case 5:
+          if (p->r > 1.0f) p->r = 1.0f;
+          if (p->g < 0.0f) p->g = 0.0f;
+          if (p->b > 1.0f) p->b = 1.0f;
+          if (p->a < 0.0f) p->size[0] = 0.0f;
+          break;
+        case 6:
+          if (p->r < 0.0f) p->r = 0.0f;
+          if (p->g > 1.0f) p->g = 1.0f;
+          if (p->b > 1.0f) p->b = 1.0f;
+          if (p->a < 0.0f) p->size[0] = 0.0f;
+          break;
+        case 7:
+          if (p->r > 1.0f) p->r = 1.0f;
+          if (p->g > 1.0f) p->g = 1.0f;
+          if (p->b > 1.0f) p->b = 1.0f;
+          if (p->a < 0.0f) p->size[0] = 0.0f;
+          break;
+        case 8:
+          if (p->r < 0.0f) p->r = 0.0f;
+          if (p->g < 0.0f) p->g = 0.0f;
+          if (p->b < 0.0f) p->b = 0.0f;
+          if (p->a > 1.0f) p->a = 1.0f;
+          break;
+        case 9:
+          if (p->r > 1.0f) p->r = 1.0f;
+          if (p->g < 0.0f) p->g = 0.0f;
+          if (p->b < 0.0f) p->b = 0.0f;
+          if (p->a > 1.0f) p->a = 1.0f;
+          break;
+        case 10:
+          if (p->r < 0.0f) p->r = 0.0f;
+          if (p->g > 1.0f) p->g = 1.0f;
+          if (p->b < 0.0f) p->b = 0.0f;
+          if (p->a > 1.0f) p->a = 1.0f;
+          break;
+        case 11:
+          if (p->r > 1.0f) p->r = 1.0f;
+          if (p->g > 1.0f) p->g = 1.0f;
+          if (p->b < 0.0f) p->b = 0.0f;
+          if (p->a > 1.0f) p->a = 1.0f;
+          break;
+        case 12:
+          if (p->r < 0.0f) p->r = 0.0f;
+          if (p->g < 0.0f) p->g = 0.0f;
+          if (p->b > 1.0f) p->b = 1.0f;
+          if (p->a > 1.0f) p->a = 1.0f;
+          break;
+        case 13:
+          if (p->r > 1.0f) p->r = 1.0f;
+          if (p->g < 0.0f) p->g = 0.0f;
+          if (p->b > 1.0f) p->b = 1.0f;
+          if (p->a > 1.0f) p->a = 1.0f;
+          break;
+        case 14:
+          if (p->r < 0.0f) p->r = 0.0f;
+          if (p->g > 1.0f) p->g = 1.0f;
+          if (p->b > 1.0f) p->b = 1.0f;
+          if (p->a > 1.0f) p->a = 1.0f;
+          break;
+        case 15:
+          if (p->r > 1.0f) p->r = 1.0f;
+          if (p->g > 1.0f) p->g = 1.0f;
+          if (p->b > 1.0f) p->b = 1.0f;
+          if (p->a > 1.0f) p->a = 1.0f;
+          break;
+        }
+      }
+      p->vel.x += accel.x;
+      p->vel.y += accel.y;
+      p->vel.z += accel.z;
+      if (points > 0 || placed > 0) {
+        for (j = 0; j < 4; j++) {
+          ParticleForce *f = &desc->forces[j];
+          if (f->type != 2 && f->type != 3) {
+            if (f->type == 4 || f->type == 5 || f->type == 6 || f->type == 7) {
+              ParticleVec v;
+              float distSq;
+              if (f->type == 6 || f->type == 7 || !f->placed) {
+                func_00110060(arg5, m);
+                func_0012F5B0(&f->worldPos, &f->localPos, m);
+                func_0012E590(&f->worldPos, &m[12]);
+                f->placed = 1;
+              }
+              v.x = f->worldPos.x - p->pos.x;
+              v.y = f->worldPos.y - p->pos.y;
+              v.z = f->worldPos.z - p->pos.z;
+              distSq = v.z * v.z + v.y * v.y + v.x * v.x;
+              if (distSq != 0.0f) {
+                s = f->strength * desc->mass * dt / distSq;
+                if (f->type != 5 && f->type != 7)
+                  func_0012EA60(&v.x);
+                else
+                  ScaleToLargest(&v);
+                p->vel.x += v.x * s;
+                p->vel.y += v.y * s;
+                p->vel.z += v.z * s;
+              }
+            }
+          } else {
+            ParticleVec v;
+            float distSq;
+            v.x = f->localPos.x - p->pos.x;
+            v.y = f->localPos.y - p->pos.y;
+            v.z = f->localPos.z - p->pos.z;
+            distSq = v.z * v.z + v.y * v.y + v.x * v.x;
+            if (distSq != 0.0f) {
+              s = f->strength * desc->mass * dt / distSq;
+              if (f->type == 3)
+                ScaleToLargest(&v);
+              else
+                func_0012EA60(&v.x);
+              p->vel.x += s * v.x;
+              p->vel.y += s * v.y;
+              p->vel.z += s * v.z;
+            }
+          }
+        }
+      }
+      if (desc->hasFloor && floorY + desc->floorOffset > p->pos.y && p->vel.y < 0.0f) {
+        p->vel.x *= desc->bounce;
+        p->vel.y = -(p->vel.y * desc->bounce);
+        p->vel.z *= desc->bounce;
+      }
+      p->pos.x += dt * p->vel.x;
+      p->pos.y += dt * p->vel.y;
+      p->pos.z += dt * p->vel.z;
+    }
   }
   return 0;
 }
