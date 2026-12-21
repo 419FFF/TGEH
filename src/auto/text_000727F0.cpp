@@ -169,9 +169,12 @@ void func_000727F0(void)
         break;
     case 7: case 0x25: case 0x6b:
         strcpy(text, " ");
+    show:
         func_000716D0(text, 0, 0, 0);
         break;
     case 0x1a: case 0x21: case 0x67: case 0xcc:
+        if (!text)
+            goto show;
         strcpy(text, func_000AFD10(D_001D52D4));
         func_000716D0(text, 0, 0, 0);
         break;
@@ -184,6 +187,7 @@ void func_000727F0(void)
             strcpy(text, func_000AFD10(D_001D5FAC));
         else
             strcpy(text, func_000AFD10(D_001D52FC));
+    showText:
         func_000716D0(text, 0, 0, 0);
         break;
     case 0x12c:
