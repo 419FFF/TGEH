@@ -96,19 +96,16 @@ other:
 #pragma optimize("g", on)
 void func_00100D10(float value)
 {
-    extern unsigned char D_001E5EC8;
-    extern volatile float D_001D27B8, D_001D27B0, D_00324D20;
-    if (!D_001E5EC8)
-        return;
-    if (value < D_001D27B8) {
-        D_00324D20 = D_001D27B8;
-        return;
-    }
-    if (D_001D27B0 < value) {
-        D_00324D20 = D_001D27B0;
-        return;
-    }
-    D_00324D20 = value;
+  extern unsigned char D_001E5EC8;
+  extern volatile float D_001D27B8, D_001D27B0, D_00324D20;
+  if (D_001E5EC8)
+  {
+    if (value < *(float *)&D_001D27B8)
+      value = *(float *)&D_001D27B8;
+    else if (value > *(float *)&D_001D27B0)
+      value = *(float *)&D_001D27B0;
+    *(float *)&D_00324D20 = value;
+  }
 }
 #pragma optimize("", on)
 float _func_00100D60(void) {
