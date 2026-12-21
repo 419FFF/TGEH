@@ -89,10 +89,8 @@ void func_0008C290(void) {
  int func_0011B990(...),func_00116FB0(...),func_0008C120(...);
  int i;
  for(i=0;i<D_002FE070;i++) {
-  struct O { char p[0x2a]; short c; };
-  int b=D_002FE0C0;
-  --(*(O **)(b+i*0x60+0x5c))->c;
-  func_0011B990(*(int *)(b+i*0x60+0x5c));
+  --*(short *)(*(int *)(D_002FE0C0+i*0x60+0x5c)+0x2a);
+  func_0011B990(*(int *)(D_002FE0C0+i*0x60+0x5c));
  }
  func_00116FB0(D_002FE0C0);
  int *node=D_002FE0C4;
