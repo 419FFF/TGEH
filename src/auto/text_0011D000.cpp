@@ -106,10 +106,10 @@ void func_0011D2D0(void *a,int b) { int func_0011D1E0(...); int p=func_0011D1E0(
 void func_0011D2F0(void *a,int b) { int func_0011D1E0(...); int p=func_0011D1E0(a); *(int*)(p+0x148)=b; }
 
 /* Tables a new particle's starting values are picked from, each with its size. */
-struct EmitterVec { int x, y, z; };
-struct EmitterColor { int r, g, b, a; };
-struct EmitterPair { int a, b; };
-struct EmitterRect { int c, d, a, b; };
+struct EmitterVec { float x, y, z; };
+struct EmitterColor { float r, g, b, a; };
+struct EmitterPair { float a, b; };
+struct EmitterRect { float c, d, a, b; };
 struct EmitterTables {
   unsigned int posCount;
   EmitterVec *pos;
@@ -126,8 +126,7 @@ void func_0011D310(int *o, EmitterTables *e, int p)
 {
   unsigned int func_00131310(...);
   float func_00131760(...);
-  unsigned int idx;
-  unsigned int rect;
+  unsigned int idx, color, size, rect;
   float s;
   float *f = (float *)o;
   idx = func_00131310() % e->posCount;
@@ -144,15 +143,16 @@ void func_0011D310(int *o, EmitterTables *e, int p)
   f[0xc] = s * f[0xc];
   f[0xd] = s * f[0xd];
   f[0xe] = s * f[0xe];
-  idx = func_00131310() % e->colorCount;
-  o[0xf] = e->color[idx].r;
-  o[0x10] = e->color[idx].g;
-  o[0x11] = e->color[idx].b;
-  o[0x12] = e->color[idx].a;
-  idx = func_00131310() % e->sizeCount;
-  o[8] = e->size[idx].a;
-  o[9] = e->size[idx].b;
-  rect = func_00131310() % e->rectCount;
+  color = func_00131310() % e->colorCount;
+  o[0xf] = e->color[color].r;
+  o[0x10] = e->color[color].g;
+  o[0x11] = e->color[color].b;
+  o[0x12] = e->color[color].a;
+  size = func_00131310() % e->sizeCount;
+  o[8] = e->size[size].a;
+  o[9] = e->size[size].b;
+  rect = func_00131310();
+  rect %= e->rectCount;
   o[6] = e->rect[rect].c;
   o[7] = e->rect[rect].d;
   o[4] = e->rect[rect].a;
