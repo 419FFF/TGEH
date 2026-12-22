@@ -279,6 +279,7 @@ void func_000638D0(void)
   int func_000679D0(...);
   int func_0005CCC0(...);
   int func_00063690(...);
+  extern int D_002EF508[][0x7e];
   extern undefined4 D_002F7310;
   char cVar1;
   int iVar2;
