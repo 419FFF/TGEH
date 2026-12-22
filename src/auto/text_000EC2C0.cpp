@@ -171,14 +171,14 @@ void func_0012ECD0(char *buf, float f);
 float func_0012EA60(int p);
 void func_000EC7F0(int param)
 {
-  extern float D_001D27B0, D_001D290C;
+  extern float D_001D27B0;
   extern char D_001DC7F4[];
   extern int D_00324588;
   int func_0012E760(...);
   int func_0012E5C0(...);
   int vec3_sub(...);
   int func_0012EE00(...);
-  char buf[20];
+  char buf[16];
   char *func_0013E600(char *, const char *);
   int func_001053E0(...);
   char buf2[16];
@@ -186,28 +186,13 @@ void func_000EC7F0(int param)
   char *part3 = all;
   char *part2 = all + 64;
   char *part1 = all + 128;
-  unsigned off;
   unsigned int i;
   char *p;
-  long double f;
-  float r;
 
   func_0012E760(buf);
-  i = 0;
-  if (*(unsigned int *)(param + 0x64) > 0) {
-    off = 0;
-    do {
-      func_0012E5C0(buf, *(int *)(param + 0x78) + off);
-      i = i + 1;
-      off = off + 0x10;
-    } while (i < *(unsigned int *)(param + 0x64));
-  }
-  f = (long double)*(int *)(param + 0x64);
-  if (*(volatile int *)(param + 0x64) < 0) {
-    f = f + D_001D290C;
-  }
-  r = (float)((long double)D_001D27B0 / f);
-  func_0012ECD0(buf, r);
+  for (i = 0; i < *(unsigned int *)(param + 0x64); i++)
+    func_0012E5C0(buf, *(int *)(param + 0x78) + i * 0x10);
+  func_0012ECD0(buf, D_001D27B0 / (float)*(unsigned int *)(param + 0x64));
   vec3_sub(buf, *(int *)(param + 0x78), *(int *)(param + 0x78) + 0x20);
   vec3_sub(buf2, *(int *)(param + 0x78) + 0x10, *(int *)(param + 0x78) + 0x20);
   func_0012EE00(param + 0x68, buf, buf2);
