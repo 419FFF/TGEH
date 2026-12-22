@@ -114,7 +114,7 @@ static __declspec(noinline) void _func_000635B0(int *p, float *v, int *out)
       func_0005D410((float)d / *(float *)&r[2], v, out);
     }
   }
-  _func_00063490(v, (float *)p);
+  _func_00063490((float *)p, v);
   out[0] = p[1];
   out[1] = p[2];
   out[2] = p[3];
