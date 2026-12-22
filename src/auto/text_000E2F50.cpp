@@ -16,7 +16,7 @@ void func_000E2F50(void)
   int func_0005CCC0(...);
   int func_000B56D0(...);
   int func_00103210(...);
-  int func_00103990(...);
+  int sound_play(...);
   int func_00110330(...);
   int func_000E2E10(...);
   int func_00107C40(...);
@@ -31,17 +31,17 @@ void func_000E2F50(void)
   }
   if (s[0x1f11] != 0 && s[0x1f12] == 0) {
     s[0x1f12] = 1;
-    func_00103990(func_00103210(&D_001DBD74), 0);
+    sound_play(func_00103210(&D_001DBD74), 0);
     func_00110330(*(int *)(s + 0x1f14), 1);
   }
   if (s[0x1f59] != 0 && s[0x1f5a] == 0) {
     s[0x1f5a] = 1;
-    func_00103990(func_00103210(&D_001DBD74), 0);
+    sound_play(func_00103210(&D_001DBD74), 0);
     func_00110330(*(int *)(s + 0x1f5c), 1);
   }
   if (s[0x1fa1] != 0 && s[0x1fa2] == 0) {
     s[0x1fa2] = 1;
-    func_00103990(func_00103210(&D_001DBD74), 0);
+    sound_play(func_00103210(&D_001DBD74), 0);
     func_00110330(*(int *)(s + 0x1fa4), 1);
   }
   func_000E2E10();

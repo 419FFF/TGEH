@@ -17,7 +17,7 @@ extern float *object_get_property(int, void *, int);
 extern void func_00110060(int, void *);
 extern void func_00090A90(int, void *);
 extern int sound_find(int, void *);
-extern void func_00103990(int, int);
+extern void sound_play(int, int);
 extern char D_001D3314;
 extern char D_001D44F8;
 extern int g_player;
@@ -37,7 +37,7 @@ void __cdecl _func_000397C0(int a, int *p)
     extern void __cdecl _func_0002D030(int);
     extern void __cdecl _func_0008BDC0(int, int);
     int *q;
-    func_00103990(_D_00313B54 == 5 ? sound_find(g_player, &_D_001D44C4)
+    sound_play(_D_00313B54 == 5 ? sound_find(g_player, &_D_001D44C4)
                   : *((char *)p + 0x410) != 0 ? sound_find(g_player, &_D_001D44B4)
                   : sound_find(g_player, &_D_001D44A4), 0);
     if (_func_000B5650(0xc)) {
@@ -121,7 +121,7 @@ void func_000399F0(int param_1, int param_2)
   }
   *(int *)(param_2 + 0x310) = 0;
   *(float *)(param_2 + 0x31c) = D_00307DB4 + D_001D31C8;
-  func_00103990(func_00103210(&D_001D44D4), 0);
+  sound_play(func_00103210(&D_001D44D4), 0);
 }
 
 void _func_00039AA0(int a, int *p)
@@ -253,7 +253,7 @@ void func_00039F90(int a, int *p)
   h = sound_find(g_player, &D_001D44F8);
   if (h != 0)
   {
-    func_00103990(h, same.i);
+    sound_play(h, same.i);
   }
 }
 #pragma optimize("", on)

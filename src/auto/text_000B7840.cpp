@@ -152,7 +152,7 @@ void func_000B7C50(int arg)
   void func_000F9C00(int, char *);
   int func_0009C590(...);
   void func_00110330(...);
-  void func_00103990(...);
+  void sound_play(...);
   void func_00110060(...);
   void func_001105E0(...);
   void func_00110000(int);
@@ -204,7 +204,7 @@ void func_000B7C50(int arg)
       p = D_00314240;
       *(char *)(p + 0x1a81) = 1;
       func_00110330(*(int *)(p + 0x19f4), 1);
-      func_00103990(D_003142E0, 1);
+      sound_play(D_003142E0, 1);
       D_0031405C = 0;
     }
   }
@@ -262,7 +262,7 @@ extern void func_0011F8D0(...);
 extern void func_0009D280(...);
 extern void func_000B7C50(int);
 extern void func_00110330(...);
-extern void func_00103990(...);
+extern void sound_play(...);
 extern void func_00110060(...);
 extern void func_000400C0(...);
 extern void func_001105E0(...);
@@ -270,7 +270,7 @@ extern int D_00314240;
 extern int D_003142E0;
 extern int D_0031405C;
 #pragma optimize("y", on)
-void func_000B8010(int a){ int p=D_00314240; *(char*)(p+0x1a80)=1; *(char*)(p+0x1a81)=1; func_0009D280(*(int*)(p+0x19f0)); func_000B7C50(a); int q=*(int*)(p+0x19f4); *(unsigned char*)(q+0x20)=*(unsigned char*)(q+0x20)&0xfb; p=D_00314240; *(char*)(p+0x1a81)=1; func_00110330(*(int*)(p+0x19f4),1); func_00103990(D_003142E0,1); D_0031405C=0; }
+void func_000B8010(int a){ int p=D_00314240; *(char*)(p+0x1a80)=1; *(char*)(p+0x1a81)=1; func_0009D280(*(int*)(p+0x19f0)); func_000B7C50(a); int q=*(int*)(p+0x19f4); *(unsigned char*)(q+0x20)=*(unsigned char*)(q+0x20)&0xfb; p=D_00314240; *(char*)(p+0x1a81)=1; func_00110330(*(int*)(p+0x19f4),1); sound_play(D_003142E0,1); D_0031405C=0; }
 #pragma optimize("", on)
 #pragma optimize("y", on)
 void func_000B8080(void){ float *p=(float*)(D_00314240+0x1570); int outer=3; do { int i=3; do { switch(((int*)p)[-3]){ case 2: { __declspec(align(16)) float m[16]; *p=(float)((long double)*p+D_001D29F4); func_00110060(*(int*)(((int*)p)[-4]+0x2c),m); m[13]=(float)((long double)m[13]-*p); if((long double)m[13]<=p[-1]){m[13]=p[-1];((int*)p)[-3]=0;func_000400C0(0);} func_001105E0(*(int*)(((int*)p)[-4]+0x2c),m,0); } } p+=5; }while(--i); }while(--outer); }

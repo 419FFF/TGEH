@@ -77,7 +77,7 @@ int func_00011190(float dt)
     extern float _D_001D2804, _D_001D2800, _D_001D27FC, _D_001D27F8, _D_001D27F4, _D_001D27F0, _D_001D27EC;
     extern float _D_001D27E8, _D_001D27E4, _D_001D27E0, _D_001D27DC, _D_001D27D8, _D_001D27D4, _D_001D27D0, _D_001D27B8;
     float _func_00131250(float); float _func_00131230(float);
-    int _func_00103210(void*); void _func_00103990(int, int);
+    int _func_00103210(void*); void sound_play(int, int);
     void _func_000843B0(float*, float*, float, float, float, float, float, float, float);
     int done = 0;
     float k; float u; float s;
@@ -195,7 +195,7 @@ int func_00011190(float dt)
         if (_D_002EAEA8 == _D_001D27B0) {
             done = 1;
             *(int*)&_D_002EAF74[0x18] = 0;
-            _func_00103990(_func_00103210(_D_001D27BC), 0);
+            sound_play(_func_00103210(_D_001D27BC), 0);
         }
         break;
     }

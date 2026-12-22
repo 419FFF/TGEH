@@ -33,7 +33,7 @@ void func_0006F820(void);
 void func_00092300(void);
 void func_00088A50(int, float, int);
 int sound_find(int, void *);
-void func_00103990(int, int);
+void sound_play(int, int);
 float func_00011D80(int);
 float func_00011D40(int);
 void func_000A4010(int);
@@ -224,7 +224,7 @@ void _func_00042590(int a)
         if (b[10] != 10) {
             s[0x81] = 0;
             if (b[4] != 0 && (((float *)b)[7] != D_001D27B8 || ((float *)b)[6] != D_001D27B8))
-                func_00103990(sound_find(g_player, &D_001D4D0C), 0);
+                sound_play(sound_find(g_player, &D_001D4D0C), 0);
         }
         o = b[4];
         switch (o ? *(unsigned char *)(o + 0x13) : 0) {

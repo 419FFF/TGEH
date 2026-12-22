@@ -238,7 +238,7 @@ float func_000A05C0(void) {
 
 extern int sound_find(int, const void *);
 extern int _func_00103480(int, int);
-extern int _func_00103990(int, int);
+extern int sound_play(int, int);
 extern int _func_001031A0(int, int);
 extern int _func_00102E80(int);
 extern int g_player;
@@ -255,15 +255,15 @@ void _func_000A05D0(char param_1)
     if (!D_003115D8) {
         if (!param_1)
             goto done;
-        _func_00103990(a, 0);
-        _func_00103990(b, 1);
+        sound_play(a, 0);
+        sound_play(b, 1);
         _func_001031A0(b, 0x3f800000);
         if (!D_003115D8)
             goto done;
     }
     if (!param_1) {
         _func_00102E80(b);
-        _func_00103990(c, 0);
+        sound_play(c, 0);
         _func_001031A0(c, 0x3f800000);
     }
 done:

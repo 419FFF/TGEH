@@ -25,7 +25,7 @@ void func_000C6D70(void)
   void func_000C65F0(void);
   void func_0007F4C0(float, float *);
   void func_00110330(int, int);
-  void func_00103990(int, int);
+  void sound_play(int, int);
   void func_000C5040(void);
   void func_000C67C0(float *, int, float);
   float func_00131230(float);
@@ -154,7 +154,7 @@ void func_000C6D70(void)
   case 6:
     if (*(short *)(*(int *)(D_00307D08 + 0x10) + D_00313AA8 * 24 + 0x10) != 0)
     {
-      func_00103990(D_00315CD4, 0);
+      sound_play(D_00315CD4, 0);
       D_00314F00 = 7;
       D_00314F0C = 0;
       D_00314F04 = 0.0f;
@@ -222,17 +222,17 @@ void func_000C6D70(void)
       if (D_00315FA0 == 0)
       {
         func_001031A0(D_00315CB0, h);
-        func_00103990(D_00315CB0, 0);
+        sound_play(D_00315CB0, 0);
       }
       if (D_00315FA0 == 1)
       {
         func_001031A0(D_00315CB4, h);
-        func_00103990(D_00315CB4, 0);
+        sound_play(D_00315CB4, 0);
       }
       if (D_00315FA0 == 2)
       {
         func_001031A0(D_00315CB8, h);
-        func_00103990(D_00315CB8, 0);
+        sound_play(D_00315CB8, 0);
       }
     }
     if (D_00314FD0 < D_001D65B4)
@@ -260,24 +260,24 @@ void func_000C6D70(void)
       if (D_00315FA0 == 0)
       {
         func_001031A0(D_00315CB0, h);
-        func_00103990(D_00315CB0, 0);
+        sound_play(D_00315CB0, 0);
       }
       if (D_00315FA0 == 1)
       {
         func_001031A0(D_00315CB4, h);
-        func_00103990(D_00315CB4, 0);
+        sound_play(D_00315CB4, 0);
       }
       if (D_00315FA0 == 2)
       {
         func_001031A0(D_00315CB8, h);
-        func_00103990(D_00315CB8, 0);
+        sound_play(D_00315CB8, 0);
       }
     }
     if (D_00314F04 > D_001D2A14)
     {
       D_00314F00 = 13;
       D_00314F04 = 0.0f;
-      func_00103990(D_00315CEC, 0);
+      sound_play(D_00315CEC, 0);
       func_00102E80(D_00314FE8);
     }
     break;

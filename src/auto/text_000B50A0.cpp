@@ -171,7 +171,7 @@ void func_000B5520(undefined1 param_1)
   return;
 }
 
-void func_000B55C0(float param_1) { extern float D_00313EFC, D_00313F00, D_00313F04, D_001D27B0; int func_00103210(...); int func_00103990(...); extern char D_001D8D10, D_001D8D00; D_00313EFC=param_1; if (param_1 < D_00313F00) { D_00313F00 = D_00313F00 - D_001D27B0; func_00103990(func_00103210(&D_001D8D10), 0); } if (D_00313EFC < D_00313F04) { D_00313F04 = D_00313F04 - D_001D27B0; func_00103990(func_00103210(&D_001D8D00), 0); } }
+void func_000B55C0(float param_1) { extern float D_00313EFC, D_00313F00, D_00313F04, D_001D27B0; int func_00103210(...); int sound_play(...); extern char D_001D8D10, D_001D8D00; D_00313EFC=param_1; if (param_1 < D_00313F00) { D_00313F00 = D_00313F00 - D_001D27B0; sound_play(func_00103210(&D_001D8D10), 0); } if (D_00313EFC < D_00313F04) { D_00313F04 = D_00313F04 - D_001D27B0; sound_play(func_00103210(&D_001D8D00), 0); } }
 
 unsigned char func_000B5650(int param_1) { extern unsigned char D_00313F15,D_00313F17,D_00313F16,D_00313F18; extern int D_00313ED8; if(param_1==0x13)return D_00313F15; if(param_1==0x14)return D_00313F17; if(param_1==0x15)return D_00313F16; if(param_1==0x12)return D_00313F18; int value = D_00313ED8; return value==param_1 ? 1 : 0; }
 

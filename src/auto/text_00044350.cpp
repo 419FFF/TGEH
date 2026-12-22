@@ -445,7 +445,7 @@ void __cdecl _func_00044FA0(char *p)
     int func_001100A0(int, int *);
     float func_0012E870(int, int);
     int sound_find(char *, char *);
-    void func_00103990(int, int);
+    void sound_play(int, int);
     int a, b;
     switch (*(int *)(p + 0x110)) {
     case 0:
@@ -459,7 +459,7 @@ void __cdecl _func_00044FA0(char *p)
                 *(int *)(p + 0x118) = 0x3fc00000;
                 D_002EEAF0 = p;
                 *(int *)&D_002EEB70 = 0x3f800000;
-                func_00103990(sound_find(p, D_001D4D20), 0);
+                sound_play(sound_find(p, D_001D4D20), 0);
             }
         }
         break;

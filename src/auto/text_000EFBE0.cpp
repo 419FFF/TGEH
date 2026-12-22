@@ -44,7 +44,7 @@ extern void func_00100BE0(float);
 extern void func_00100C10(float);
 extern int func_001031A0(int);
 extern int func_00103210(const char *, int);
-extern void func_00103990(int);
+extern void sound_play(int);
 extern void func_0013E469(int, int);
 
 extern volatile int _D_00324700;
@@ -55,45 +55,72 @@ void func_000EFBE0(char a, int b, int c) { if (a) { _D_00324818 = _D_00313A78; _
 extern char D_0031125C, D_00310FA8, D_00310CF4;
 void func_000F0240(int *a, int *b, int c)
 {
-    switch (c) {
+  switch (c)
+  {
     case 2:
-        *a = 3;
-        if (D_0031125C) { *b = 8; return; }
-        if (D_00310FA8) { *b = 7; return; }
-        *b = (*(unsigned char*)&D_00310CF4 != 0) + 5;
-        return;
+      *a = 3;
+      if (D_0031125C)
+    {
+      *b = 8;
+      return;
+    }
+      if (D_00310FA8)
+    {
+      *b = 7;
+      *a = 3;
+      return;
+    }
+      *b = (D_00310CF4 != 0) + 5;
+      return;
+
     case 3:
-        *a = 4;
-        if (D_0031125C) goto l8;
-        if (D_00310FA8) goto l7;
+      *a = 4;
+      if (!D_0031125C)
+    {
+      if (!D_00310FA8)
+      {
         *b = (D_00310CF4 != 0) + 5;
         return;
-    case 4:
-        *a = 5;
-        *b = 3;
-        return;
-    case 5:
-        *a = (D_00310CF4 ? 6 : 3);
-        *b = 4;
-        return;
-    case 6:
-        *a = (D_00310FA8 != 0) * 4 + 3;
-        *b = 5;
-        return;
-    case 7:
-        *a = (D_0031125C ? 8 : 3);
-        *b = 6;
-        return;
-    case 8:
-        *a = 3;
-    l7:
-        *b = 7;
-        return;
-    case 9:
-        *a = 2;
-    l8:
-        *b = 8;
-        return;
+      }
+      goto l7;
     }
+      goto l8;
+
+    case 4:
+      *a = 5;
+      *b = 3;
+      return;
+
+    case 5:
+      *a = (D_00310CF4) ? (6) : (3);
+      *b = 4;
+      return;
+
+    case 6:
+      *a = ((D_00310FA8 != 0) * 4) + 3;
+      *b = 5;
+      return;
+
+    case 7:
+      *a = (D_0031125C) ? (8) : (3);
+      *b = 6;
+      return;
+
+    case 8:
+      *a = 3;
+      l7:
+    *b = 7;
+
+      return;
+
+    case 9:
+      *a = 2;
+      l8:
+    *b = 8;
+
+      return;
+
+  }
+
 }
 

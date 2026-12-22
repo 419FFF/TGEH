@@ -231,7 +231,7 @@ void func_000D7C70(void){extern void func_000688D0(...); extern void func_000D75
 
 void func_000D7CF0(void) {
     extern E_001E5488 D_001E5488[]; extern char D_001DB1F4;
-    int sound_find(...); int func_000688D0(...); int func_00103130(...); int func_00103990(...); int func_00102E80(...);
+    int sound_find(...); int func_000688D0(...); int func_00103130(...); int sound_play(...); int func_00102E80(...);
     void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int param_5, char param_6);
     char *g = (char *)D_0031E508;
     bool done = false;
@@ -247,7 +247,7 @@ void func_000D7CF0(void) {
                 pos[0] = (float)x;
                 pos[1] = (float)y;
                 func_000D7540((int)(g + 0xe8a0), pos, sz, 4, 5, e->z);
-                if ((char)func_00103130(h)) func_00103990(h, 1);
+                if ((char)func_00103130(h)) sound_play(h, 1);
                 done = true;
             }
         } while ((++e)->a != 0xff);
@@ -342,13 +342,13 @@ void func_000D8020(char *p)
   extern char D_001DB200[];
   int func_000D7390(...);
   int sound_find(...);
-  int func_00103990(...);
+  int sound_play(...);
   int r = func_000D7390(p);
   if (r != 0) {
     *(int *)(D_0031E508 + 4 + ((((p[0] * 6 + p[1]) * 16 + p[2]) * 12 + p[3]) * 12)) = 0;
     *(int *)(r + 8) = 0;
   }
-  func_00103990(sound_find(*(int *)(D_0031E508 + 0xefec), D_001DB200), 0);
+  sound_play(sound_find(*(int *)(D_0031E508 + 0xefec), D_001DB200), 0);
 }
 
 extern char D_001DB228, D_001DB20C, D_001DB1E8;

@@ -146,7 +146,7 @@ void func_000DA6A0(void)
   extern char *D_0031E514;
   extern float D_00307DB4, D_001D27FC, D_001D27B8, D_001D4DFC;
   extern char D_001DB3D0, D_0031E530;
-  int func_000A27E0(float); int func_000B55C0(float); int sound_find(...); int func_00103990(...);
+  int func_000A27E0(float); int func_000B55C0(float); int sound_find(...); int sound_play(...);
   int func_0012F120(...); int func_0012FE20(void *, int, int, float); int func_0012F5B0(...);
   int func_00011CB0(...); int func_0012E650(...); int vec3_add_to(...); int func_000D5170(...);
   char *p = D_0031E514;
@@ -164,7 +164,7 @@ void func_000DA6A0(void)
     if (f < D_001D27B8) {
       p[1] = 1;
       f = 0.0f;
-      func_00103990(sound_find(*(int *)(D_0031E514 + 0x10), &D_001DB3D0), 0);
+      sound_play(sound_find(*(int *)(D_0031E514 + 0x10), &D_001DB3D0), 0);
     }
     g = (f / *(float *)(p + 0xc)) * D_001D4DFC;
     func_0012F120(m50);

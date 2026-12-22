@@ -268,12 +268,12 @@ void func_000A8A90(void)
 {
   extern undefined D_00313040;
   extern undefined4 D_00313044;
-  int func_00103990(...);
+  int sound_play(...);
   extern undefined4 D_00312DE0;
   int func_001031A0(...);
   D_00313040 = 1;
   D_00313044 = 0;
-  func_00103990(D_00312DE0,1);
+  sound_play(D_00312DE0,1);
   func_001031A0(D_00312DE0,0);
   return;
 }
@@ -282,7 +282,7 @@ void func_000A8AC0(){
  extern int D_003080AC,D_00312E18,D_00312DE4,D_00312DE0,D_00308158,D_00313B60;
  extern unsigned char D_00313040;extern float D_00313044,D_001E461C,D_001D27F4,D_001D27B8,D_001D27B0,D_001D4508;extern unsigned int *D_00313048;
  extern char D_001D7B64;
- int func_00110330(...),func_00103990(...),func_00048430(...),func_0012F120(...),func_0012ECA0(...),func_0012EE00(...),func_00110000(...),func_00110060(...),func_001105E0(...),func_00102E80(...),func_0009CB40(...),func_001100A0(...);
+ int func_00110330(...),sound_play(...),func_00048430(...),func_0012F120(...),func_0012ECA0(...),func_0012EE00(...),func_00110000(...),func_00110060(...),func_001105E0(...),func_00102E80(...),func_0009CB40(...),func_001100A0(...);
  float func_0012EA60(...);int func_001031A0(int,float);
  A8AC0Work work;
  __declspec(align(16)) float matrix[16];
@@ -293,7 +293,7 @@ void func_000A8AC0(){
   D_00313044=D_001E461C+D_00313044;
   if(D_00313044>D_001D27F4){
    D_00313044=0;D_00313040=2;
-   func_00110330(*(int*)(D_00312E18+0x2c),1);func_00103990(D_00312DE4,0);
+   func_00110330(*(int*)(D_00312E18+0x2c),1);sound_play(D_00312DE4,0);
    work.basis.time=0;func_00048430(D_00313048,&work.basis.time,work.basis.position,work.basis.tangent,0,1);func_0012F120(matrix);
    *(int*)&matrix[8]=*(int*)&work.basis.tangent[0];*(int*)&matrix[9]=*(int*)&work.basis.tangent[1];*(int*)&matrix[10]=*(int*)&work.basis.tangent[2];
    func_0012ECA0(&matrix[8],0xbf800000);

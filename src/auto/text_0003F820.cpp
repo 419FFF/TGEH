@@ -19,7 +19,7 @@ extern char _D_001D4858;
 extern int __cdecl sound_find(int,const void*);
 extern int __cdecl func_00103130(int);
 extern int __cdecl func_00102E80(int);
-extern int __cdecl func_00103990(int,int);
+extern int __cdecl sound_play(int,int);
 #pragma optimize("y", off)
 extern int D_00307D08;
 extern int D_00313ACC;

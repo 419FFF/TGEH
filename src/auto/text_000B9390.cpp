@@ -83,7 +83,7 @@ extern void func_00110330(int, int);
 extern void func_00102E80(int);
 extern char func_000B8850();
 extern int func_00103210(...);
-extern int func_00103990(...);
+extern int sound_play(...);
 extern void func_001031A0(int, int);
 extern void func_00044C90(int, float *);
 extern void func_0005CCC0(int);
@@ -123,7 +123,7 @@ void func_000B9EE0(int param_1)
   int func_0012F810(...);
   double func_00131210(int);
   int func_00103210(...);
-  int func_00103990(...);
+  int sound_play(...);
   int iVar1, iVar3, iVar4, uVar2;
   float local_cc;
   int local_c0[3];
@@ -158,7 +158,7 @@ void func_000B9EE0(int param_1)
           iVar1++;
           if (param_1 == 0) {
             uVar2 = func_00103210(&D_001D9168, 0);
-            func_00103990(uVar2);
+            sound_play(uVar2);
           }
         }
       } else if (iVar4 - iVar3 == -1 || (iVar4 == 9 && iVar3 == 0)) {

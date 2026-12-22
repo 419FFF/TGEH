@@ -35,7 +35,7 @@ void func_000E7E40(Obj_E7E40 *o)
   void func_00110060(int, void *);
   int func_0012F730(...);
   int func_00102E80(...);
-  int func_00103990(...);
+  int sound_play(...);
   int func_00091F00(...);
   int func_00091510(...);
   int func_00103210(...);
@@ -76,7 +76,7 @@ void func_000E7E40(Obj_E7E40 *o)
       o->height = o->maxHeight;
       o->state = 3;
       func_00102E80(sound_find(o->ent, &D_001DC518));
-      func_00103990(sound_find(o->ent, &D_001DC50C), 0);
+      sound_play(sound_find(o->ent, &D_001DC50C), 0);
       m = o->mat;
       m.m[13] = m.m[13] - o->height;
       m.m[13] = m.m[13] - D_001D504C;
@@ -93,14 +93,14 @@ void func_000E7E40(Obj_E7E40 *o)
     o->height = D_001E461C * o->vel + o->height;
     o->vel = D_001E461C * D_001D27F8 + o->vel;
     if (o->height > D_001D9B6C && D_003234E0 == 8) {
-      func_00103990(func_00103210(&D_001DC4F4), 0);
+      sound_play(func_00103210(&D_001DC4F4), 0);
       D_003234E0 = 9;
       int *p = object_get_property(D_003234E4, &D_001D5010, 0);
       anim_play(D_003234E4 + 100, 1, p[0], p[1], p[2], 0x3e4ccccd);
       D_003234E8 = 0.0f;
-      func_00103990(func_00103210(&D_001DC4D8), 1);
+      sound_play(func_00103210(&D_001DC4D8), 1);
       func_00102E80(sound_find(o->ent, &D_001DC518));
-      func_00103990(sound_find(o->ent, &D_001DC50C), 0);
+      sound_play(sound_find(o->ent, &D_001DC50C), 0);
     }
     if (o->height > o->maxHeight) {
       h = o->maxHeight;

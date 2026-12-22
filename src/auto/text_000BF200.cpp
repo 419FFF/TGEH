@@ -219,7 +219,7 @@ void _func_000BF860(int *param_1)
     double func_0012EA60(...);
     double func_00131760(...);
     int func_00103210(...);
-    int func_00103990(...);
+    int sound_play(...);
     int func_000BE0C0(...);
     int func_0009C590(...);
     int func_0012FE20(...);
@@ -252,13 +252,13 @@ void _func_000BF860(int *param_1)
             D_00314E38 = (float)(func_00131760() * (double)D_001D35FC - (double)D_001D27FC + (double)local_a4[2] * (double)D_001D35FC + (double)D_00314E38);
         }
         if ((double)D_00314E68 > (double)D_001D3330 && D_00314E65 == 0) {
-            func_00103990(func_00103210(&D_001D98E4, 0));
+            sound_play(func_00103210(&D_001D98E4, 0));
             D_00314E65 = 1;
             D_00314E6C = 1;
         }
         if ((double)D_00314E68 <= (double)D_001D8FB0) goto L_end;
         if (D_00314E65 != 0) {
-            func_00103990(func_00103210(&D_001D98C8, 0));
+            sound_play(func_00103210(&D_001D98C8, 0));
             func_00110060(*(int *)(g_player + 0x2c), local_50);
             iVar2 = g_player;
             if (fabs((double)local_50[14] - (double)D_00314E30) < (double)D_001D35F8 &&

@@ -164,7 +164,7 @@ void func_00013470(int p)
 {
     int func_00011CB0(...);
     float func_00131210(float);
-    int func_00103990(...);
+    int sound_play(...);
     int func_0012F7A0(...);
     int func_00068DA0(...);
     int func_001105E0(...);
@@ -179,10 +179,10 @@ void func_00013470(int p)
         float value = (float)((double)angle[1] + angle[0]);
         *angle = value;
         if (func_00131210(value) > 6.28318548f) {
-            func_00103990(*(int *)(state + 0x4c), 0);
+            sound_play(*(int *)(state + 0x4c), 0);
             *(char *)(state + 0x54) = 0;
         } else if (func_00131210(*angle) > 3.14159274f && !*(char *)(state + 0x54)) {
-            func_00103990(*(int *)(state + 0x50), 0);
+            sound_play(*(int *)(state + 0x50), 0);
             *(char *)(state + 0x54) = 1;
         }
         func_000131E0(angle);

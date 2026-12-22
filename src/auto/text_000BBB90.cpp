@@ -294,7 +294,7 @@ void func_000BC4A0(void)
   extern float D_00314338;
   extern unsigned char D_00314B60;
   int sound_find(...);
-  int func_00103990(...);
+  int sound_play(...);
   int func_001031A0(...);
   int func_0012E750(...);
   int func_00110060(...);
@@ -354,7 +354,7 @@ void func_000BC4A0(void)
   func_000BC360();
   puVar4 = &D_0031437C;
   do {
-    func_00103990(sound_find(puVar4[0x26], &D_001D9210), 1);
+    sound_play(sound_find(puVar4[0x26], &D_001D9210), 1);
     func_001031A0(sound_find(puVar4[0x26], &D_001D9210), 0);
     puVar4[-3] = 0;
     puVar4[-4] = 0;

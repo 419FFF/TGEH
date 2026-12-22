@@ -88,7 +88,7 @@ void func_000B8570(void)
   void func_000F9C00(int, char *);
   void func_0001B520(int, int, int);
   void func_000B7160(void);
-  void func_00103990(int, int);
+  void sound_play(int, int);
   char *ent;
   int *p;
   int obj;
@@ -149,7 +149,7 @@ void func_000B8570(void)
           D_003142E8 = 0;
           func_0001B520(p[-1], 0xff, 1);
           func_000B7160();
-          func_00103990(D_0031429C, 0);
+          sound_play(D_0031429C, 0);
           base[0x1b22] = 0;
           base[0x1b21] = 0;
           *(int *)(base + 0x1b24) = 0;

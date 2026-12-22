@@ -9,7 +9,7 @@ extern char _D_00307CF8,_D_001D2940;
 char _func_0007D5B0(...),_func_000471B0(...),_func_0004F7D0(...);
 unsigned int _func_00131310(...);
 float _func_0012E840(...);
-int _func_00103990(...),_func_000120B0(...),anim_play(...),_func_00056D50(...),_func_00056C00(...),anim_is_playing(...),_func_0009CC90(...),_func_00047DA0(...),_func_0012F120(...),_func_000475E0(...),_func_0004F0F0(...),_func_001105E0(...);
+int sound_play(...),_func_000120B0(...),anim_play(...),_func_00056D50(...),_func_00056C00(...),anim_is_playing(...),_func_0009CC90(...),_func_00047DA0(...),_func_0012F120(...),_func_000475E0(...),_func_0004F0F0(...),_func_001105E0(...);
 
 
 struct V4_1FF10 { unsigned int a, b, c, d; };
@@ -416,7 +416,7 @@ void func_000200C0(int param_1)
   *(char *)(iVar1 + 0x321) = cVar6;
   if (bVar3) {
     uVar7 = _func_00131310();
-    _func_00103990(*(undefined4 *)(iVar1 + 0x324 + (uVar7 % 3) * 4),0);
+    sound_play(*(undefined4 *)(iVar1 + 0x324 + (uVar7 % 3) * 4),0);
   }
   int* damage=(int*)(param_1+0x150);
   if ((*(char *)(param_1 + 0x174) != '\0') &&

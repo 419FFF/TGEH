@@ -14,7 +14,7 @@ char _func_000AD0E0(void)
   extern float D_0031391C, D_001E461C;
   extern char D_001D52B0, D_001D5280, D_001D5298;
   int func_00103210(...);
-  int func_00103990(...);
+  int sound_play(...);
   int func_0009A160(...);
   int func_000B57F0(...);
   int func_000AD000(...);
@@ -43,11 +43,11 @@ char _func_000AD0E0(void)
     break;
   case 1:
     if (bVar1 && D_00313914 > 0) {
-      func_00103990(func_00103210(&D_001D52B0), 0);
+      sound_play(func_00103210(&D_001D52B0), 0);
       D_00313914 = D_00313914 - 1;
     }
     if (bVar2 && D_00313914 < 1) {
-      func_00103990(func_00103210(&D_001D52B0), 0);
+      sound_play(func_00103210(&D_001D52B0), 0);
       D_00313914 = D_00313914 + 1;
     }
     iVar4 = *(int *)(D_00307D08 + 0x10);
@@ -56,11 +56,11 @@ char _func_000AD0E0(void)
       if (*(short *)(iVar4 + 0x10 + D_00313B58 * 0x18) == 0)
         return 0;
     } else if (!D_00313914) {
-      func_00103990(func_00103210(&D_001D5280), 0);
+      sound_play(func_00103210(&D_001D5280), 0);
       D_00313910 = 2;
       return 0;
     }
-    func_00103990(func_00103210(&D_001D5298), 0);
+    sound_play(func_00103210(&D_001D5298), 0);
     func_0009A160();
     return 0;
   case 2:

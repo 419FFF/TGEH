@@ -5,14 +5,14 @@
 void func_00078F40(void)
 {
  extern float _D_002FA680,_D_001D4F8C,_D_002FA684; extern char _D_001D64F8;
- int func_00103210(...),func_00103990(...);
+ int func_00103210(...),sound_play(...);
  int r;
  _D_002FA680 += _D_001D4F8C;
  if (_D_002FA680 > _D_002FA684) {
   _D_002FA680 -= _D_002FA684;
   if (_D_002FA680 > _D_002FA684) _D_002FA680 = _D_002FA684;
   r = func_00103210(&_D_001D64F8);
-  func_00103990(r,0);
+  sound_play(r,0);
  }
 }
 
@@ -381,7 +381,7 @@ extern undefined4 D_001D4F8C;
 extern undefined4 D_002FA684;
 extern undefined D_001D64F8;
 int func_00103210(int);
-int func_00103990(undefined);
+int sound_play(undefined);
 extern undefined4 D_00079D10_arg0;
 void func_00079D10(void *a)
 {

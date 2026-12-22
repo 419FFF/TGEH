@@ -339,13 +339,13 @@ extern int func_000A1F50(int);
 extern float func_000A2310(int);
 extern void func_000BC990(int *, char *);
 extern int sound_find(int, char *, int);
-extern void func_00103990(int);
+extern void sound_play(int);
 extern void func_001007B0(int);
 extern char D_0000FFFF;
 extern void func_000A1D10(int, int, int, void *, float, int);
 extern void func_000BC990(int, char *);
 extern int sound_find(int, char *);
-extern void func_00103990(int, int);
+extern void sound_play(int, int);
 void func_000BD440(int *p)
 {
   int **new_var;
@@ -389,7 +389,7 @@ void func_000BD440(int *p)
       if (((d > D_001D605C) && (d < D_001D95F0)) != 0)
     {
       p[1] = 4;
-      func_00103990(sound_find(p[0], D_001D95E4), 0);
+      sound_play(sound_find(p[0], D_001D95E4), 0);
       func_000A1D10(p[5], 1, 0, &D_0000FFFF, 24.0f, 0);
     }
       return;

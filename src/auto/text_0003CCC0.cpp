@@ -29,7 +29,7 @@ void _func_0003D4F0(char *obj, char *s)
   extern float D_001D27B0, D_00307DB4, D_001D2808;
   extern int D_002EE848, D_002EE84C, D_002EE850;
   int sound_find(...), func_00103210(...);
-  void func_00103160(...), func_001031A0(...), func_00103990(...);
+  void func_00103160(...), func_001031A0(...), sound_play(...);
   int *p = (int*)object_get_property(obj,&D_001D3FF0,0);
   anim_play(obj+0x64,2,p[0],p[1],p[2],0x3e4ccccd);
   int *q=(int*)(s+0x310);
@@ -56,9 +56,9 @@ void _func_0003D4F0(char *obj, char *s)
   func_001031A0(*(int*)(s+0x324),0x3f800000+0);
   func_001031A0(*(int*)(s+0x328),0x3f000000);
   func_001031A0(*(int*)(s+0x32c),0x3e800000);
-  func_00103990(*(int*)(s+0x324),0);
-  func_00103990(*(int*)(s+0x328),0);
-  func_00103990(*(int*)(s+0x32c),0);
+  sound_play(*(int*)(s+0x324),0);
+  sound_play(*(int*)(s+0x328),0);
+  sound_play(*(int*)(s+0x32c),0);
 }
 
 void func_0003D6C0(int param_1, char *s)
@@ -74,7 +74,7 @@ void func_0003D6C0(int param_1, char *s)
   int func_00103210(...);
   int object_get_property(...);
   void anim_play(...);
-  void func_00103990(...);
+  void sound_play(...);
   unsigned int buf[0x58];
   int *p;
   long double v;
@@ -116,7 +116,7 @@ void func_0003D6C0(int param_1, char *s)
       func_00102E80(*(int *)(s + 0x324));
       func_00102E80(*(int *)(s + 0x328));
       func_00102E80(*(int *)(s + 0x32c));
-      func_00103990(func_00103210(&D_001D47FC), 0);
+      sound_play(func_00103210(&D_001D47FC), 0);
       *(float *)(s + 0x334) = (float)((long double)D_00307DB4 + D_001D27B0);
     }
   }

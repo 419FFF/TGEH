@@ -41,7 +41,7 @@ void _func_00030F10(int param_1, int *p)
   void func_0006D7A0(int, int *, int *);
   void func_0013E469(char *, char *, int);
   int func_00103210(char *);
-  void func_00103990(int, int);
+  void sound_play(int, int);
   void func_001031A0(int, float);
   void __fastcall func_000459C0(float *, int *);
   char func_0002D0F0(int *, int *, int *, int);
@@ -297,7 +297,7 @@ void _func_00030F10(int param_1, int *p)
     func_0013E469(path, D_001D3F94, *(int *)(g_player + 0xc));
     h = func_00103210(path);
     if (h != 0) {
-      func_00103990(h, 0);
+      sound_play(h, 0);
       g = pf[0x7b] / *(float *)(param_1 + 0xf8);
       if (g > D_001D27B0)
         g = 1.0f;

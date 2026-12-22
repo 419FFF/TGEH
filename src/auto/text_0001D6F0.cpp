@@ -46,7 +46,7 @@ void func_0001DFA0(int param_1)
   extern int g_player;
   float func_00011D40(...);
   int func_00028B40(...);
-  int func_00103990(...);
+  int sound_play(...);
   int func_000120B0(char *, float, int, int);
   int anim_play(int, int, int, int, int, float);
   int anim_is_playing(...);
@@ -96,7 +96,7 @@ void func_0001DFA0(int param_1)
         if (**(float **)(s + 0x25c) < D_001D314C) {
           func_00028B40(param_1);
           *(int *)(s + 0x98) = 0x81;
-          func_00103990(*(int *)(s + 0x274), 0);
+          sound_play(*(int *)(s + 0x274), 0);
           func_000120B0(ctl, -1.0f, 0, 0);
           **(int **)(s + 0x25c) = 0;
         }
@@ -141,7 +141,7 @@ void func_0001DFA0(int param_1)
       ctl[0x25] = 0;
       func_000A1D10(*(int *)(s + 0x254), 2, 0, &D_0000FFFF, 18.0f, 0.2f);
       *(float *)(s + 0x264) = 0.4f;
-      func_00103990(*(int *)(s + 0x270), 1);
+      sound_play(*(int *)(s + 0x270), 1);
     }
   } else if (st != 0x81 && st != 0x82 && st != 0x83 && D_00307D6C == 0 && D_002EDCD0 == 0) {
     func_001100A0(*(int *)(g_player + 0x2c), &m1);

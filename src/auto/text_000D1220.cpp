@@ -16,7 +16,7 @@ void _func_000D1220(void)
   int func_000CAA90(void *);
   char func_000CC5F0(void *);
   int sound_find(int, void *, int);
-  int func_00103990(int);
+  int sound_play(int);
   float func_000CD020(int, int, int);
   float func_0012E7B0(void *, void *);
   __declspec(align(16)) float m[16];
@@ -39,7 +39,7 @@ void _func_000D1220(void)
     } else if (D_0031A9DC == 1) {
       if (func_000CC5F0(v) == 0) {
         D_0031AC84 = 1;
-        func_00103990(sound_find(D_00318D14, &D_001DAB1C, 0));
+        sound_play(sound_find(D_00318D14, &D_001DAB1C, 0));
         w[0] = D_0031AA70;
         w[1] = D_0031AA74;
         D_0031A9D8 = 0.0f;
@@ -81,7 +81,7 @@ void _func_000D13B0(void)
   int func_000CAFA0(int, int, int);
   int func_000CC4F0(int);
   int sound_find(int, char *);
-  int func_00103990(int, int);
+  int sound_play(int, int);
   int func_00110060(int, void *);
   int func_0012F250(void *, void *, void *);
   int func_001105E0(int, void *, int);
@@ -173,7 +173,7 @@ void _func_000D13B0(void)
       } else {
         s = sound_find(D_00318D14, D_001DAB28);
       }
-      func_00103990(s, 0);
+      sound_play(s, 0);
     }
     if (D_0031A9F8 != 0) break;
     e = (Ent_D13B0 *)*(int *)(D_00307D08 + 0x10);
@@ -209,7 +209,7 @@ void _func_000D13B0(void)
         *q = m2;
         func_000CAD00(idx, 0, 1, 0, 0);
         D_0031A9AC = 1;
-        func_00103990(sound_find(D_00318D14, D_001D9DAC), 0);
+        sound_play(sound_find(D_00318D14, D_001D9DAC), 0);
       }
     }
     break;
@@ -289,7 +289,7 @@ void func_000D1AF0(void)
   void func_00110330(int, int);
   void func_000CBA10(int);
   int sound_find(int, void *);
-  void func_00103990(int, int);
+  void sound_play(int, int);
   int func_00110060(int, void *);
   int func_0012F7A0(void *, void *);
   void func_0012F5B0(void *, void *, void *);
@@ -328,7 +328,7 @@ void func_000D1AF0(void)
     p = &D_00318E40;
     do {
       if (*(short *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18 + 0x10) != 0 && func_000CC4F0(*p)) {
-        func_00103990(sound_find(D_00318D14, &D_001DAA3C), 0);
+        sound_play(sound_find(D_00318D14, &D_001DAA3C), 0);
         if (i != -1) func_000CBA10(i);
         break;
       }
@@ -353,7 +353,7 @@ void func_000D1AF0(void)
           b = (struct Pair *)&D_00318E40 + D_0031A948;
           *(int *)&D_0031A94C = 0x3e800000;
           if (a->type == b->type) {
-            func_00103990(sound_find(D_00318D14, &D_001DAB78), 0);
+            sound_play(sound_find(D_00318D14, &D_001DAB78), 0);
             a->flag = 1;
             b->flag = 1;
             done = 1;
@@ -367,7 +367,7 @@ void func_000D1AF0(void)
             D_0031A948 = -1;
             *(int *)&D_0031A94C = 0;
           } else {
-            func_00103990(sound_find(D_00318D14, &D_001DAB68), 0);
+            sound_play(sound_find(D_00318D14, &D_001DAB68), 0);
             (&D_00318EF8)[D_0031A944[0] * 0xc0] = 2;
             (&D_00318EF8)[D_0031A948 * 0xc0] = 2;
           }

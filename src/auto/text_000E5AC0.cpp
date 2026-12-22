@@ -13,7 +13,7 @@ void func_000E5AC0(void)
     void func_00107C40(int, int, int);
     void func_000B6BE0(void);
     int func_00103210(char *);
-    void func_00103990(int, int);
+    void sound_play(int, int);
     void func_00110060(int, void *);
     void func_0007E330(void *);
     void func_000120B0(char *, float, int, int);
@@ -77,7 +77,7 @@ void func_000E5AC0(void)
         *(unsigned short *)(*(int *)(iVar4 + 0xb90) + 0x20) |= 1;
         *(unsigned short *)(*(int *)(iVar4 + 0xb94) + 0x20) -= 1;
         *(int *)(iVar4 + 0xb8c) = 0;
-        func_00103990(h, 0);
+        sound_play(h, 0);
         *(unsigned short *)(*(int *)(iVar4 + 0xb90) + 0x20) |= 1;
         *(unsigned short *)(*(int *)(iVar4 + 0xb94) + 0x20) |= 1;
         *(unsigned short *)(*(int *)(iVar4 + 0xb98) + 0x20) |= 1;
@@ -99,7 +99,7 @@ void func_000E5AC0(void)
         *(int *)(iVar4 + 0x40) = 2;
         break;
     }
-    func_00103990(h, 0);
+    sound_play(h, 0);
 L_sw:
     func_00110060(*(int *)(iVar4 + 0xb90), local_50);
     func_0007E330(local_20);

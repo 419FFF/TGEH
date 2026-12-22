@@ -9,7 +9,7 @@ void func_000E5460(int param_1)
   extern char D_001DC130[];
   char func_00103130(int);
   int func_001100A0(int, void *);
-  int func_00103990(int, int);
+  int sound_play(int, int);
   float func_00131760(void);
   unsigned int func_00131310(void);
   void func_00103160(int, float);
@@ -24,7 +24,7 @@ void func_000E5460(int param_1)
   if (*(int *)(param_1 + 0xe28) != 0) {
     if (func_00103130(*(int *)(param_1 + 0xe20)) != 0) {
       func_001100A0(D_00313B60, &param_1);
-      func_00103990(*(int *)(param_1 + 0xe20), 0);
+      sound_play(*(int *)(param_1 + 0xe20), 0);
       *(int *)(param_1 + 0xe28) = *(int *)(param_1 + 0xe28) - 1;
     }
   }

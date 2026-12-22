@@ -13,7 +13,7 @@ float func_00131210(float);
 float func_00047510(float, float);
 void func_001100A0(...);
 void func_0012F810(...);
-void func_00103990(...);
+void sound_play(...);
 void func_00110480(...);
 void func_00110060(...);
 void func_001105E0(...);
@@ -168,7 +168,7 @@ void func_0002AE60(int obj)
                 break;
             s[2] = 3;
             if (s[0x28] != 0)
-                func_00103990(s[0x28], 0);
+                sound_play(s[0x28], 0);
         case 3:
             ((float *)s)[0x20] = ((float *)s)[0x20] - D_001E461C * ((float *)s)[0x23];
             dir[1] = dir[1] - D_001E461C * ((float *)s)[0x23];
@@ -216,7 +216,7 @@ void func_0002AE60(int obj)
             dir[1] = D_001E461C * ((float *)s)[0x25] + dir[1];
             if (s[0x29] != 0 && func_00103130(s[0x29]) &&
                 -(((float *)s)[0x20] / ((float *)s)[0x25]) < D_001D27B0)
-                func_00103990(s[0x29], 0);
+                sound_play(s[0x29], 0);
             if (((float *)s)[0x20] < D_001D27B8)
                 break;
             s[2] = 6;

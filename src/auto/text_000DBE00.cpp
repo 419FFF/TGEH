@@ -20,7 +20,7 @@ void squisher_grinder_update(void)
   float vec3_length(...);
   int vec3_add_to(...);
   int sound_find(...);
-  int func_00103990(...);
+  int sound_play(...);
   int func_000D5170(...);
   float func_0009A8A0(...);
   char func_000DA2A0(...);
@@ -68,7 +68,7 @@ void squisher_grinder_update(void)
     if (vec3_length(V) > D_001D31C8) {
       vec3_add_to(g + 0x440, V);
     } else {
-      func_00103990(sound_find(*(int *)(D_0031E514 + 0x10), &D_001DB5D0), 0);
+      sound_play(sound_find(*(int *)(D_0031E514 + 0x10), &D_001DB5D0), 0);
       *(int *)(g + 0x49c) = 5;
     }
     break;
@@ -96,7 +96,7 @@ void squisher_grinder_update(void)
   switch (*(int *)(e + 0x134)) {
   case 1:
     if (*(short *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18 + 0x10) != 0) {
-      func_00103990(sound_find(*(int *)(D_0031E514 + 0x10), &D_001DB5C4), 0);
+      sound_play(sound_find(*(int *)(D_0031E514 + 0x10), &D_001DB5C4), 0);
       if (*(int *)(g + 0x49c) == 2) {
         V[0] = 0.0f;
         V[1] = 100.0f;
@@ -196,7 +196,7 @@ void _func_000DC4E0(void)
   extern char D_001DB5E0;
   int func_000DA370(...); int func_000DA480(...); int squisher_grinder_update(...); int func_000DB0D0(...);
   int func_000DBCB0(...); int func_000DA100(...); int func_000DA6A0(...); int func_000D9FB0(...);
-  int func_000DAFF0(...); int sound_find(...); int func_00103990(...);
+  int func_000DAFF0(...); int sound_find(...); int sound_play(...);
   char func_000D5120(...); int func_000B6BE0(...); int func_000B6C80(...);
   char *s = D_0031E514;
   if (D_0031E6B2 == 0 && D_00313EF4 == 4) {
@@ -219,7 +219,7 @@ void _func_000DC4E0(void)
   func_000DAFF0();
   if (*(float *)(s + 0xbf4) >= *(float *)(s + 8)) {
     if ((long double)D_001D27B8 == (long double)D_0031E510) {
-      func_00103990(sound_find(*(int *)(D_0031E514 + 0x10), &D_001DB5E0), 0);
+      sound_play(sound_find(*(int *)(D_0031E514 + 0x10), &D_001DB5E0), 0);
     }
     D_0031E510 = D_0031E510 + D_001E461C;
     if (D_0031E510 > D_001D28E0) *s = 1;
@@ -373,13 +373,13 @@ void func_000DCAE0(void)
   extern char D_001DB5F4;
   void func_000ECB60(void);
   int func_00103210(char *);
-  void func_00103990(int, int);
+  void sound_play(int, int);
   void func_00110330(int, unsigned char);
   if(D_0031EA8C){
     D_0031EA90=0;
     D_0031EA94=D_00307DB4;
     func_000ECB60();
-    func_00103990(func_00103210(&D_001DB5F4), 0);
+    sound_play(func_00103210(&D_001DB5F4), 0);
   }
   func_00110330(D_0031E9D0,D_0031EA90);
 }

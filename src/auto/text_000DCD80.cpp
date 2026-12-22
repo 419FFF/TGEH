@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
-void func_000DCD80(void) { extern int D_0031EA74,D_0031FC1C,D_0031EA90,D_0031FB50,D_0031EA8C,D_0031FC64,D_0031FC68; extern float D_0031EA78,D_001D5D00; extern char D_0031EC00,D_001DB610; int func_0012E780(...),func_00103210(...),func_00103990(...); int idx=(signed char)D_0031FC1C; char *p=&D_0031EC00+idx*0x310; int a=*(int*)(p+0x254); float b=*(float*)(p+0x258); int local0=D_0031EA74; float local1=D_0031EA78; int args[2]={a,*(int*)&b}; float result=(float)func_0012E780(&args[0],&local0); if(result<D_001D5D00 && b<D_0031EA78 && D_0031EA90){D_0031FC64=D_0031EA74;D_0031FC68=0;D_0031FB50=(int)p;D_0031EA8C=(int)p;func_00103990(func_00103210(&D_001DB610,0));} }
+void func_000DCD80(void) { extern int D_0031EA74,D_0031FC1C,D_0031EA90,D_0031FB50,D_0031EA8C,D_0031FC64,D_0031FC68; extern float D_0031EA78,D_001D5D00; extern char D_0031EC00,D_001DB610; int func_0012E780(...),func_00103210(...),sound_play(...); int idx=(signed char)D_0031FC1C; char *p=&D_0031EC00+idx*0x310; int a=*(int*)(p+0x254); float b=*(float*)(p+0x258); int local0=D_0031EA74; float local1=D_0031EA78; int args[2]={a,*(int*)&b}; float result=(float)func_0012E780(&args[0],&local0); if(result<D_001D5D00 && b<D_0031EA78 && D_0031EA90){D_0031FC64=D_0031EA74;D_0031FC68=0;D_0031FB50=(int)p;D_0031EA8C=(int)p;sound_play(func_00103210(&D_001DB610,0));} }
 
 void func_000DCE40(void)
 {
@@ -10,7 +10,7 @@ void func_000DCE40(void)
   extern int D_0031FC84, D_0031FC88, D_0031FC8C, D_0031FC78, D_0031FC7C, D_0031FC80;
   extern int D_0031FC10, D_0031FC14, D_0031FC18; extern float D_001D35F8, D_00307DB4, D_0031E6C4;
   extern char D_001DB5F4;
-  float func_0012E7B0(...); int func_000DCA80(...), vec3_sub(...), vec3_add(...), func_000D5170(...), func_00103210(...), func_00103990(...);
+  float func_0012E7B0(...); int func_000DCA80(...), vec3_sub(...), vec3_add(...), func_000D5170(...), func_00103210(...), sound_play(...);
   char *p = D_0031FB50;
   int a[3], b[3], c[3], d[3];
   if (p != 0 && D_0031EA90 == 0) {
@@ -39,7 +39,7 @@ void func_000DCE40(void)
       D_0031FC1C++;
       D_0031FB50 = 0;
       D_0031EA8C = 0;
-      func_00103990(func_00103210(&D_001DB5F4, 0));
+      sound_play(func_00103210(&D_001DB5F4, 0));
       if (D_0031FC1C == 5) D_0031E6C4 = D_00307DB4;
     }
   }

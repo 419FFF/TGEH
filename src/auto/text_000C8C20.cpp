@@ -39,7 +39,7 @@ void _func_000C8C20(void)
     extern char D_001DA85C;
     float func_00131760(...);
     int sound_find(...);
-    int func_00103990(...);
+    int sound_play(...);
     void func_0012F7A0(...);
     void func_0012F120(...);
     void func_0012FCF0(...);
@@ -59,7 +59,7 @@ void _func_000C8C20(void)
             *(int *)&D_00316920 = 0x3a83126f;
             D_00316924 = 1;
             int x = sound_find(D_0031691C, &D_001DA85C, 0);
-            func_00103990(x);
+            sound_play(x);
         }
     } else {
         D_00316920 = (float)((double)D_001E461C + (double)D_00316920);
@@ -273,7 +273,7 @@ void func_000C9340(int param_1)
   extern float D_00316920;
   int sound_find(int, char *);
   extern char D_001DA8C0;
-  int func_00103990(...);
+  int sound_play(...);
   extern int D_003163F0[];
   struct E { int id; char on; char pad[0x1b]; int v; int pad2[2]; };
   E *p;
@@ -285,7 +285,7 @@ void func_000C9340(int param_1)
       func_0009D3E0(D_0031691C);
       *(int *)&D_00316920 = 0;
       x = sound_find(D_0031691C, &D_001DA8C0);
-      func_00103990(x, 0);
+      sound_play(x, 0);
       return;
     }
     p = (E *)D_003163F0;
@@ -295,7 +295,7 @@ void func_000C9340(int param_1)
         func_0009D3E0(p->id);
         p->on = 0;
         x = sound_find(p->id, &D_001DA8C0);
-        func_00103990(x, 0);
+        sound_play(x, 0);
       }
       p++;
     } while ((int)p < (int)D_0031683C);
@@ -406,7 +406,7 @@ void func_000C93F0(int param_1)
 void _func_000C9770(void)
 {
     float func_00131760(...); int func_00131310(...);
-    void func_00110060(...); int sound_find(...); int func_00103990(...);
+    void func_00110060(...); int sound_find(...); int sound_play(...);
     void func_0012EE00(unsigned *, unsigned *, unsigned *); float func_0012EA60(unsigned *);
     unsigned up[3];
     float r = func_00131760();
@@ -454,7 +454,7 @@ void _func_000C9770(void)
     func_0012EE00(&D_00316D30,up,(unsigned *)&D_00316D18);
     func_0012EA60(&D_00316D30);
     D_00316D3C=(float)(((double)D_00316D40-D_00316D44)*((double)D_00316D4C/D_00316D48)+D_00316D44);
-    func_00103990(sound_find(D_00316948[D_00316B94],&D_001DA990,1));
+    sound_play(sound_find(D_00316948[D_00316B94],&D_001DA990,1));
 }
 
 #pragma optimize("y", on)

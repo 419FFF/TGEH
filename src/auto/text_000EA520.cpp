@@ -59,7 +59,7 @@ void func_000EAE90(void)
   void func_0012ECA0(void *, float);
   void func_00011CB0(void *, void *);
   int sound_find(int, void *);
-  void func_00103990(int, int);
+  void sound_play(int, int);
   int s;
   int v[4];
   int m1[16];
@@ -132,7 +132,7 @@ void func_000EAE90(void)
       D_003241D4 = w[1];
       D_003241D8 = w[2];
       D_003244C0 = 1;
-      func_00103990(sound_find(s, &D_001DC758), 0);
+      sound_play(sound_find(s, &D_001DC758), 0);
     }
     if (anim_is_playing(s + 0x64) == 0) {
       q = object_get_property(s, &D_001D2968, 0);

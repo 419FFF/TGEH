@@ -13,7 +13,7 @@ void func_000A9E10(void)
   int func_001100A0(...); int func_00107C40(...); int func_0009D3E0(...); int func_0005CCC0(...);
   int func_00110420(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...);
   int func_00110480(...); int func_0005F7D0(...); int func_000F8FA0(...); int func_0002D7B0(...);
-  int func_00103210(...); int func_00103990(...); int func_0009D280(...); int func_0002DF20(...);
+  int func_00103210(...); int sound_play(...); int func_0009D280(...); int func_0002DF20(...);
   int func_0012F120(...); int func_0012FD80(void *, float); int func_0012E650(...); int func_0012F2E0(...);
   int func_001105E0(...);
   float fVar1;
@@ -88,8 +88,8 @@ void func_000A9E10(void)
     if (D_00313094 == D_003130F4) fVar1 = D_001D27B0 - fVar1;
     D_003130AC = (fVar1 - D_001D27EC) * D_001D7F9C;
     if (D_00307DB4 > D_003130B0) {
-      func_00103990(func_00103210(&D_001D7F8C), 0);
-      func_00103990(func_00103210(&D_001D7F7C), 0);
+      sound_play(func_00103210(&D_001D7F8C), 0);
+      sound_play(func_00103210(&D_001D7F7C), 0);
       D_0031315C = 4;
     }
     break;

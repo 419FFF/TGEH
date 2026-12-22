@@ -118,7 +118,7 @@ void func_000AC9C0()
     extern int D_00313908, D_003138B8, D_003138D0, D_00313804, D_003138EC, D_003138E4, D_00313884;
     extern int D_00307DF4, D_003138E0, g_player, D_00308158;
     int func_00110330(...);
-    int func_00103990(...);
+    int sound_play(...);
     int func_0012F120(...);
     int func_0012E650(...);
     void func_0012FE20(void*, int, int, float);
@@ -152,7 +152,7 @@ void func_000AC9C0()
             (&D_003138EC)[i] = 0x3f800000;
             D_00307DF4 = 0x3c23d70a;
             if (sound)
-                func_00103990(sound, 0);
+                sound_play(sound, 0);
         } else if (!reinterpret_cast<char*>(&D_003138E4)[i] && progress > D_001D27EC) {
             func_00110330(*(int*)(&D_003138B8)[i], 0);
             func_00110330(*(int*)(&D_003138D0)[i], 1);

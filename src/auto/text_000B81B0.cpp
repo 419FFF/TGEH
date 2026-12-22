@@ -18,7 +18,7 @@ static __inline void Tick_B81B0(float *p, float d)
 }
 extern int func_0009C590(char *);
 extern void func_00110330(int, int);
-extern void func_00103990(int, int);
+extern void sound_play(int, int);
 extern void func_000400C0(int);
 extern void func_001105E0(int, float *, int);
 #pragma optimize("y", on)
@@ -107,7 +107,7 @@ void func_000B81B0(void)
             D_00314058 = D_00314058 + D_001D27B0;
             if (D_00314058 < D_001D2808)
               D_00314170 = 0x3f800000;
-            func_00103990(D_0031429C, 0);
+            sound_play(D_0031429C, 0);
             char *state = (char *)D_00314240;
             state[0x1a81] = 0;
             func_00110330(*(int *)(state + 0x19f4), 0);

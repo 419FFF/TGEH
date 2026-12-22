@@ -19,7 +19,7 @@ extern char _D_001D4858;
 extern int __cdecl sound_find(int,const void*);
 extern int __cdecl func_00103130(int);
 extern int __cdecl func_00102E80(int);
-extern int __cdecl func_00103990(int,int);
+extern int __cdecl sound_play(int,int);
 #pragma optimize("y", off)
 extern int D_00307D08;
 extern int D_00313ACC;
@@ -91,7 +91,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
                 func_00102E80(q);
                 q = sound_find(g_player, &_D_001D4858);
                 if (q)
-                    func_00103990(q, 0);
+                    sound_play(q, 0);
             }
             break;
         }
@@ -261,7 +261,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
                 func_00102E80(q);
                 q = sound_find(g_player, &_D_001D4858);
                 if (q)
-                    func_00103990(q, 0);
+                    sound_play(q, 0);
             }
             *(int *)(p + 0x410) = object_get_property(a, &D_001D3FC4, 0);
             *(int *)p = 0x1e;
@@ -283,7 +283,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             func_00102E80(q);
             q = sound_find(g_player, &_D_001D4858);
             if (q)
-                func_00103990(q, 0);
+                sound_play(q, 0);
         }
         p[0x410] = (unsigned char)((flags >> 10) & 1);
         *(int *)(p + 0x414) = s[0x25];

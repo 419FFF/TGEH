@@ -42,7 +42,7 @@ void func_000C65F0(void)
   int func_0012FE20(void *, int, int, int);
   int func_00110330(int, int);
   int func_00088A50(int, float, int);
-  int func_00103990(int, int);
+  int sound_play(int, int);
   int func_001105E0(int, void *, int);
   int func_00110000(int);
   __declspec(align(16)) struct {
@@ -85,7 +85,7 @@ found:
   func_00110330(*(int *)(*(int *)((char *)&D_00315738 + i) + 0x2c), 0);
   func_00110330(*(int *)((char *)&D_00315740 + i), 1);
   func_00110330(*(int *)((char *)&D_00315744 + i), 1);
-  func_00103990(D_00315CD0, 0);
+  sound_play(D_00315CD0, 0);
   func_001105E0(*(int *)(*(int *)((char *)&D_00315710 + i) + 0x2c), &buf, 0);
   func_00110000(*(int *)(*(int *)((char *)&D_00315710 + i) + 0x2c));
   func_00110000(*(int *)(*(int *)((char *)&D_00315738 + i) + 0x2c));

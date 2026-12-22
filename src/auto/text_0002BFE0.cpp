@@ -81,7 +81,7 @@ void func_0002C170(int object)
   extern int g_player;
   extern int D_00307DB8;
   int sound_find(int, char *);
-  void func_00103990(int, int);
+  void sound_play(int, int);
   void func_001100A0(int, int **);
   void func_00102E80(int);
   void vec3_scale(int *, int *, float);
@@ -127,7 +127,7 @@ void func_0002C170(int object)
       if (elapsed > time[0x17])
     {
       state[0] = 1;
-      func_00103990(sound_find(object, &D_001D3AA8), 1);
+      sound_play(sound_find(object, &D_001D3AA8), 1);
       state[0x1c] = 0;
     }
       return;
@@ -143,7 +143,7 @@ void func_0002C170(int object)
       {
         fraction = 1.0f;
         state[0] = 2;
-        func_00103990(sound_find(object, &D_001D3A9C), 0);
+        sound_play(sound_find(object, &D_001D3A9C), 0);
         func_00102E80(sound_find(object, &D_001D3AA8));
         state[0x1c] = 0;
       }
@@ -219,7 +219,7 @@ void func_0002C170(int object)
     {
       state[0x1c] = 0;
       state[0] = 3;
-      func_00103990(sound_find(object, &D_001D3AA8), 1);
+      sound_play(sound_find(object, &D_001D3AA8), 1);
     }
       return;
 
@@ -230,7 +230,7 @@ void func_0002C170(int object)
       fraction = 0.0f;
       state[0x1c] = 0;
       state[0] = 0;
-      func_00103990(sound_find(object, &D_001D3A90), 0);
+      sound_play(sound_find(object, &D_001D3A90), 0);
       func_00102E80(sound_find(object, &D_001D3AA8));
     }
       vec3_scale(returnMovement, state + 0x14, fraction * time[0x1b]);
@@ -296,7 +296,7 @@ void func_0002C770(int param_1)
   extern undefined4 D_003128A4;
   int sound_find(...);
   extern undefined D_001D3AA8;
-  int func_00103990(...);
+  int sound_play(...);
   int func_001100A0(...);
   extern float D_001D27B0;
   int func_00047C90(...);
@@ -383,7 +383,7 @@ void func_0002C770(int param_1)
     if ((float)piVar1[0x14] < (float)piVar1[0x1c]) {
       *piVar1 = 1;
       uVar5 = sound_find(param_1,((undefined *)&D_001D3AA8),1);
-      func_00103990(uVar5);
+      sound_play(uVar5);
       piVar1[0x1c] = 0;
       return;
     }
@@ -437,12 +437,12 @@ void func_0002C770(int param_1)
         if ((float)piVar1[0x18] == D_001D27B8) {
           *piVar1 = 5;
           uVar5 = sound_find(param_1,((undefined *)&D_001D3AA8),1);
-          func_00103990(uVar5);
+          sound_play(uVar5);
         }
         else {
           *piVar1 = 4;
           uVar5 = sound_find(param_1,((undefined *)&D_001D3A9C),0);
-          func_00103990(uVar5);
+          sound_play(uVar5);
           uVar5 = sound_find(param_1,((undefined *)&D_001D3AA8));
           func_00102E80(uVar5);
         }
@@ -552,7 +552,7 @@ void func_0002C770(int param_1)
       piVar1[0x1c] = 0;
       *piVar1 = 5;
       uVar5 = sound_find(param_1,((undefined *)&D_001D3AA8),1);
-      func_00103990(uVar5);
+      sound_play(uVar5);
       return;
     }
     break;
@@ -564,12 +564,12 @@ void func_0002C770(int param_1)
       if ((float)piVar1[0x14] == fVar2) {
         *piVar1 = 1;
         uVar5 = sound_find(param_1,((undefined *)&D_001D3AA8),1);
-        func_00103990(uVar5);
+        sound_play(uVar5);
       }
       else {
         *piVar1 = 0;
         uVar5 = sound_find(param_1,((undefined *)&D_001D3A90),0);
-        func_00103990(uVar5);
+        sound_play(uVar5);
         uVar5 = sound_find(param_1,((undefined *)&D_001D3AA8));
         func_00102E80(uVar5);
       }

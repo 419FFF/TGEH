@@ -161,7 +161,7 @@ void func_00045790(int param_1)
   int func_001105E0(...);
   int func_00110000(...);
   int func_00131310(...);
-  int func_00103990(...);
+  int sound_play(...);
   int vec3_sub(...);
   int func_0012ECA0(...);
   int vec3_add_to(...);
@@ -199,7 +199,7 @@ void func_00045790(int param_1)
         u = (u - 1) & 1;
         h = s[u + 10];
       }
-      func_00103990(s[u + 10], 0);
+      sound_play(s[u + 10], 0);
       return;
     }
     break;
@@ -231,7 +231,7 @@ void func_00045790(int param_1)
         u = (u - 1) & 1;
         h = s[u + 12];
       }
-      func_00103990(s[u + 12], 0);
+      sound_play(s[u + 12], 0);
       return;
     }
     break;

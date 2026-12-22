@@ -16,7 +16,7 @@ void _func_000CC9B0(void)
   extern void func_001033A0(int);
   extern void func_00100C30(int);
   extern int func_00103210(void*, int);
-  extern void func_00103990(int);
+  extern void sound_play(int);
   D_0031AC58 = 0;
   float* p = object_get_property(D_00308158, &D_001DAA94, 0);
   if (p) {
@@ -43,7 +43,7 @@ void _func_000CC9B0(void)
   func_00110330(*(int*)(g_player + 0x2c), 1);
   func_001033A0(0);
   func_00100C30(0x3f800000);
-  func_00103990(func_00103210(&D_001DAA80, 1));
+  sound_play(func_00103210(&D_001DAA80, 1));
 }
 
 char _func_000CCB10(int param) { extern int D_001DAAA0; extern int func_0013F2E9(int, int*); int p; if (param != 0 && (p=*(int*)(param+0x7c)) != 0 && func_0013F2E9(*(int*)(p+0xc),&D_001DAAA0) == 0) return 0; return 1; }
@@ -53,23 +53,23 @@ void func_000CCB40(void)
   extern unsigned char D_00318D1D, D_00318D1C, D_00318E31, D_00318E30, D_0031A9E1, D_0031A9E0, D_0031A9B5, D_0031A9B4;
   extern int D_00318D14, D_00318D10;
   extern char D_001DAAE4, D_001DAAD8, D_001DAACC, D_001DAAC0, D_001DAAB4;
-  int sound_find(...); int func_00103990(...); int func_00110300(...); int func_00110330(int, unsigned char);
+  int sound_find(...); int sound_play(...); int func_00110300(...); int func_00110330(int, unsigned char);
 
   if ((D_00318D1D == 0 & D_00318D1C) != 0) {
     D_00318D1D = 1;
-    func_00103990(sound_find(D_00318D14, &D_001DAAE4), 0);
+    sound_play(sound_find(D_00318D14, &D_001DAAE4), 0);
   }
   if ((D_00318E31 == 0 & D_00318E30) != 0) {
     D_00318E31 = 1;
-    func_00103990(sound_find(D_00318D14, &D_001DAAE4), 0);
+    sound_play(sound_find(D_00318D14, &D_001DAAE4), 0);
   }
   if ((D_0031A9E1 == 0 & D_0031A9E0) != 0) {
     D_0031A9E1 = 1;
-    func_00103990(sound_find(D_00318D14, &D_001DAAE4), 0);
+    sound_play(sound_find(D_00318D14, &D_001DAAE4), 0);
   }
   if ((D_0031A9B5 == 0 & D_0031A9B4) != 0) {
     D_0031A9B5 = 1;
-    func_00103990(sound_find(D_00318D14, &D_001DAAE4), 0);
+    sound_play(sound_find(D_00318D14, &D_001DAAE4), 0);
   }
   func_00110330(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAAD8, 0), D_00318D1C);
   func_00110330(func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DAACC, 0), D_00318E30);

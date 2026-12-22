@@ -84,7 +84,7 @@ void func_001307B0(float *, float *, float *, float);
 void func_001308D0(float *, float *);
 void func_001105E0(int, float *, int);
 int sound_find(void *, const char *);
-void func_00103990(int, int);
+void sound_play(int, int);
 void func_00110140(int, float *);
 void func_0010FF70(int, float *);
 char func_000F8580(int);
@@ -231,7 +231,7 @@ void _func_000F63F0(void)
             D_0032492C = 0.0f;
             D_003248E0 = 2;
             k = sound_find(D_003248E8[0], D_001DCE98);
-            func_00103990(k, 0);
+            sound_play(k, 0);
         }
         break;
     case 2:
@@ -266,7 +266,7 @@ void _func_000F63F0(void)
             D_0032492C = 0.0f;
             D_003248E0 = 3;
             k = sound_find(D_003248E8[0], D_001DCE88);
-            func_00103990(k, 0);
+            sound_play(k, 0);
             func_0009D500(D_00324948);
             q = object_get_property(D_00324948, D_001D2968, 0);
             anim_play(D_00324948->sub64, 2, q[0], q[1], q[2], 0);
@@ -301,7 +301,7 @@ void _func_000F63F0(void)
             if (D_003248E8[k] && D_0032494C[k] && 0.0f != *D_0032494C[k]) {
                 D_00324914--;
                 k = sound_find(D_003248E8[0], D_001D28E8);
-                func_00103990(k, 0);
+                sound_play(k, 0);
             }
         }
         if (D_00307D08->btns[D_00313B38].state != 0 || D_00307D08->btns[D_00313B10].state == -1) {
@@ -309,7 +309,7 @@ void _func_000F63F0(void)
             if (D_003248E8[k] && D_0032494C[k] && 0.0f != *D_0032494C[k]) {
                 D_00324914++;
                 k = sound_find(D_003248E8[0], D_001D28E8);
-                func_00103990(k, 0);
+                sound_play(k, 0);
             }
         }
         if (D_00307D08->btns[D_00313ABC].state != 0 && D_003248E8[sel] && D_0032494C[sel]) {
@@ -350,7 +350,7 @@ void _func_000F63F0(void)
         func_0002D030(g_player);
         func_000F8FA0(g_player);
         D_00324964 = func_00103210(D_001D47D8);
-        func_00103990(D_00324964, 0);
+        sound_play(D_00324964, 0);
         D_003248E0 = 7;
         break;
     case 7:

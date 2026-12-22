@@ -67,14 +67,14 @@ void func_000C3BE0(void) {
 
 void func_000C3E40(void) {
     extern unsigned char D_00315718; extern float D_00314F60, D_00314F64, D_00314F68, D_0031601C; extern int D_00315CC8, D_00315998, D_00315F88;
-    int func_00103990(...), func_00110330(...);
+    int sound_play(...), func_00110330(...);
     char *p = (char *)&D_00315718;
     do {
         if (p[-4] && !p[-3] && (float)fabs(*(float *)p - D_00314F60) < 300.0f &&
             (float)fabs(*(float *)(p + 4) - D_00314F64) < 300.0f &&
             (float)fabs(*(float *)(p + 8) - D_00314F68) < 400.0f) {
             float n, d;
-            func_00103990(D_00315CC8, 0);
+            sound_play(D_00315CC8, 0);
             p[-4] = 0;
             ++D_00315998;
             n = (float)D_00315998;
@@ -92,7 +92,7 @@ void func_000C3F00(void)
   extern S_000C3F00_A D_00315714[10];
   extern S_000C3F00_B D_003159B4[5];
   extern char D_001D7108;
-  int func_00103990(...), func_0007F4C0(...), func_00110330(...), func_00091510(...);
+  int sound_play(...), func_0007F4C0(...), func_00110330(...), func_00091510(...);
   int i;
   if (D_003159A4 != -1) {
     D_003159A4++;
@@ -104,7 +104,7 @@ void func_000C3F00(void)
       for (i = 0; i < 10; i++) {
         S_000C3F00_A *p = &D_00315714[i];
         if (p->a != 0 && p->b != 0 && p->c != 0) {
-          func_00103990(D_00315CC0, 0);
+          sound_play(D_00315CC0, 0);
           func_0007F4C0(0x43fa0000, p->pos);
           p->b = 0;
           func_00110330(p->obj2, 0);
@@ -116,7 +116,7 @@ void func_000C3F00(void)
       for (i = 0; i < 5; i++) {
         S_000C3F00_B *q = &D_003159B4[i];
         if (q->count != 0 && q->f1 != 0) {
-          func_00103990(D_00315CA0, 0);
+          sound_play(D_00315CA0, 0);
           q->count--;
           q->state = 3;
           if (q->count == 0) {
@@ -124,7 +124,7 @@ void func_000C3F00(void)
             q->v[0] = q->pos[0];
             q->v[1] = q->pos[1];
             q->v[2] = q->pos[2];
-            func_00103990(D_00315C98, 0);
+            sound_play(D_00315C98, 0);
             func_0007F4C0(0x447a0000, q->pos);
             func_00091510(&D_001D7108, D_00314F14, q->arg, 1, 0);
           }
@@ -135,22 +135,22 @@ void func_000C3F00(void)
 }
 
 void func_000C4020(void) {
- extern int D_00315F9C,D_003159A4,D_00313A88,D_00307D08,D_00315CA4;extern unsigned char D_00315C90;int func_00103990(...);
+ extern int D_00315F9C,D_003159A4,D_00313A88,D_00307D08,D_00315CA4;extern unsigned char D_00315C90;extern float D_001D27B8;int sound_play(...);
  register int count=D_00315F9C;if(count){--count;D_00315F9C=count;}if(!D_00315C90)return;
  int state=D_003159A4;if(state!=-1&&state!=4)return;
  int *table=*(int **)(D_00307D08+0x10);int i=D_00313A88;float *entry=(float *)((char *)table+i*24);
  if(*(short *)((char *)entry+0x10)!=0)return;
- if(0.0f!=*entry&&count==0){
- func_00103990(D_00315CA4,0);D_003159A4=0;D_00315F9C=10;}
+ if(D_001D27B8==*entry||count!=0)return;
+ sound_play(D_00315CA4,(int)0);D_003159A4=0;D_00315F9C=10;
 }
 
 void func_000C40A0(void) {
  extern int D_003159A0,D_00315CA8,D_00314F60,D_00314FB4,D_00314FB8,D_00314FC4,D_00314FC8,D_00315CAC,D_00314F00,D_00314F04;extern unsigned char D_0031151C,D_00315C90;extern float D_001E4908[8],D_00315FA4;
- int func_00103990(...),func_0007F4C0(...),func_00131310(...),func_000A4010(...);
- if(D_003159A0||!D_0031151C)return;func_00103990(D_00315CA8,0);func_0007F4C0(0x43fa0000,&D_00314F60);D_00315C90=0;
+ int sound_play(...),func_0007F4C0(...),func_00131310(...),func_000A4010(...);
+ if(D_003159A0||!D_0031151C)return;sound_play(D_00315CA8,0);func_0007F4C0(0x43fa0000,&D_00314F60);D_00315C90=0;
  unsigned int v=func_00131310();D_00315FA4=D_001E4908[v&7];func_000A4010(D_0031151C-1);
  if((unsigned char)D_0031151C>0){D_003159A0=0x4b;D_00314FC4=D_00314FB4;D_00314FC8=D_00314FB8;return;}
- func_00103990(D_00315CAC,0);D_00314F00=11;D_00314F04=0;D_00315C90=0;
+ sound_play(D_00315CAC,0);D_00314F00=11;D_00314F04=0;D_00315C90=0;
 }
 
 void func_000C4160(void)
@@ -189,7 +189,7 @@ void func_000C4240(void)
   extern char D_00315720;
   extern float D_001E461C, D_00314F68, D_00314F60, D_00314F64, D_001D4EB0;
   extern int D_00315CBC;
-  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), func_001105E0(...), func_00103990(...), func_0007F4C0(...), func_00110330(...);
+  int func_0012F120(...), func_0012FE20(...), func_0012F910(...), func_001105E0(...), sound_play(...), func_0007F4C0(...), func_00110330(...);
   __declspec(align(16)) float m[16];
   char *position = &D_00315460;
   do {
@@ -206,7 +206,7 @@ void func_000C4240(void)
       m[14] = p->z;
       func_001105E0(*(int *)(p->obj + 0x2c), m, 0);
       if (p->z < D_00314F68 + p->lim) {
-        func_00103990(D_00315CBC, 0);
+        sound_play(D_00315CBC, 0);
         func_0007F4C0(0x447a0000, &p->x);
         p->on = 0;
         func_00110330(*(int *)(p->obj + 0x2c), 0);
@@ -218,6 +218,7 @@ void func_000C4240(void)
   } while ((int)position < (int)&D_00315720);
 }
 
+#pragma optimize("p", off)
 void func_000C4370(float param_1, float param_2, float param_3)
 {
   extern char D_00315194, D_00315190, D_00315454;
@@ -229,23 +230,22 @@ void func_000C4370(float param_1, float param_2, float param_3)
   int func_001105E0(...);
   int func_00110330(...);
   int func_00110000(...);
-  int func_00103990(...);
-  char *pc = &D_00315194;
+  int sound_play(...);
   int i = 0;
+  char *pc = &D_00315194;
   float fv;
   __declspec(align(16)) float m[15];
   do {
     if (*pc == 0) {
-      i = i * 0x2c;
       param_3 = 1.0f / param_3;
-      *(float *)(&D_00315198 + i) = D_00314F80;
-      *(float *)(&D_0031519C + i) = D_00314F84;
-      *(float *)(&D_003151A0 + i) = D_00314F88;
-      *(float *)(&D_003151A4 + i) = (param_1 * 1600.0f - D_00314F80) * param_3;
-      *(float *)(&D_003151A8 + i) = ((param_2 * 1200.0f + 5000.0f) - D_00314F84) * param_3;
+      i = i * 0x2c;
+      *(volatile float *)(&D_00315198 + i) = *(volatile float *)&D_00314F80;
+      *(volatile float *)(&D_0031519C + i) = *(volatile float *)&D_00314F84;
+      *(volatile float *)(&D_003151A0 + i) = *(volatile float *)&D_00314F88;
+      *(volatile float *)(&D_003151A4 + i) = (param_1 * 1600.0f - D_00314F80) * param_3;
+      *(volatile float *)(&D_003151A8 + i) = ((param_2 * 1200.0f + 5000.0f) - D_00314F84) * param_3;
       fv = 50000.0f - D_00314F88;
-      (&D_00315194)[i] = 1;
-      *(float *)(&D_003151AC + i) = fv * param_3;
+      *(volatile float *)(&D_003151AC + i) = fv * ((&D_00315194)[i] = 1, param_3);
       func_0012F120(m);
       func_0012FE20(m, 0, 0, 0);
       m[12] = *(float *)(&D_00315198 + i);
@@ -254,20 +254,20 @@ void func_000C4370(float param_1, float param_2, float param_3)
       func_001105E0(*(int *)(*(int *)(&D_00315190 + i) + 0x2c), m, 0);
       func_00110330(*(int *)(*(int *)(&D_00315190 + i) + 0x2c), 1);
       func_00110000(*(int *)(*(int *)(&D_00315190 + i) + 0x2c));
-      func_00103990(D_00315C9C, 0);
+      sound_play(D_00315C9C, 0);
       return;
     }
     pc += 0x2c;
     i++;
   } while ((int)pc < (int)&D_00315454);
 }
-
+#pragma optimize("", on)
 void func_000C44A0(float a, float b, int n)
 {
   extern char D_00315194, D_00315454;
   extern float D_001D35FC, D_001D41D4, D_00314F64, D_00314F68, D_00314F60, D_001D27B0, D_001D9CC8, D_001D9CCC;
   extern int D_00315CC4, D_00315190, D_00315198, D_0031519C, D_003151A0, D_003151A4, D_003151A8, D_003151AC, D_003151B0, D_00315718, D_0031571C, D_00315720;
-  int func_0012F120(void *), func_0012FE20(void *, int, int, int), func_001105E0(int, void *, int), func_00110330(int, int), func_00110000(int), func_00103990(int, int);
+  int func_0012F120(void *), func_0012FE20(void *, int, int, int), func_001105E0(int, void *, int), func_00110330(int, int), func_00110000(int), sound_play(int, int);
   __declspec(align(16)) struct { char pad[0x30]; int x, y, z; } buf;
   int i = 0;
   char *p = &D_00315194;
@@ -302,7 +302,7 @@ found:
   func_001105E0(*(int *)(*(int *)((char *)&D_00315190 + i) + 0x2c), &buf, 0);
   func_00110330(*(int *)(*(int *)((char *)&D_00315190 + i) + 0x2c), 1);
   func_00110000(*(int *)(*(int *)((char *)&D_00315190 + i) + 0x2c));
-  func_00103990(D_00315CC4, 0);
+  sound_play(D_00315CC4, 0);
 }
 
 void func_000C4600(void)
@@ -321,7 +321,7 @@ void func_000C4600(void)
   int func_001105E0(int, void *, int);
   int func_00110330(int, int);
   int func_00110000(int);
-  int func_00103990(int, int);
+  int sound_play(int, int);
   __declspec(align(16)) struct {
     char pad[0x30];
     int x;
@@ -360,7 +360,7 @@ void func_000C4600(void)
         func_001105E0(*(int *)(*(int *)((char *)&D_00315450 + i) + 0x2c), &buf, 0);
         func_00110330(*(int *)(*(int *)((char *)&D_00315450 + i) + 0x2c), 1);
         func_00110000(*(int *)(*(int *)((char *)&D_00315450 + i) + 0x2c));
-        func_00103990(D_00315CCC, 0);
+        sound_play(D_00315CCC, 0);
         break;
       }
       p += 0x2c;

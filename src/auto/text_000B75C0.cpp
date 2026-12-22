@@ -100,10 +100,10 @@ void func_000B7680(void)
 #pragma optimize("", on)
 void func_000B7810(void)
 {
-  int func_00103990(...);
+  int sound_play(...);
   extern undefined4 D_0031429C;
   extern undefined4 D_00314240;
-  func_00103990(D_0031429C,0);
+  sound_play(D_0031429C,0);
   *(undefined4 *)(D_00314240 + 0x19e4) = 0x40a00000;
   return;
 }

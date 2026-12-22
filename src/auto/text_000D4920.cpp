@@ -325,7 +325,7 @@ void func_000D5810(void)
   extern char D_001DAE54;
   extern char D_0031BCA0[];
   int sound_find(...);
-  int func_00103990(...);
+  int sound_play(...);
   short d;
   int base;
   char i;
@@ -336,9 +336,9 @@ void func_000D5810(void)
   if (d == 0)
     d = *(short *)(base + 0x100) - *(short *)(base + 0x118);
   if (d > 0)
-    func_00103990(sound_find(D_0031B9D0, &D_001DAE60), 0);
+    sound_play(sound_find(D_0031B9D0, &D_001DAE60), 0);
   if (d < 0)
-    func_00103990(sound_find(D_0031B9D0, &D_001DAE54), 0);
+    sound_play(sound_find(D_0031B9D0, &D_001DAE54), 0);
   i = D_0031E4E0;
   d = (D_0031BCA0[i] + d + 10) % 10;
   D_0031BCA0[i] = (char)d;
@@ -378,7 +378,7 @@ extern float D_001DAE60;
 extern float D_001DAE54;
 extern int D_0031BCA0;
 extern void sound_find(int, float, int);
-extern void func_00103990(int);
+extern void sound_play(int);
 
 struct Object_000D5450 {
     int base;

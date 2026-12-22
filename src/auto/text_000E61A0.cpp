@@ -22,7 +22,7 @@ void _func_000E61A0(void)
   int func_00110060(int, int *);
   int func_0009D3E0(int);
   int func_00103210(...);
-  int func_00103990(...);
+  int sound_play(...);
   __m128 dummy = _mm_setzero_ps();
   int v[4] = {0, 0, 0, 0};
   int e0;
@@ -101,7 +101,7 @@ void _func_000E61A0(void)
   func_0009D3E0(D_003227E4);
 skip:
   if (bl & (D_003234AC == 0)) {
-    func_00103990(func_00103210(D_001DC1D0, 0));
+    sound_play(func_00103210(D_001DC1D0, 0));
   }
   D_003234AC = bl;
 }
@@ -185,7 +185,7 @@ void func_000E69A0(int param_1)
   int func_00110060(int,void*);
   int func_001105E0(int,void*,int);
   int func_00110000(int);
-  int func_00103990(int,int);
+  int sound_play(int,int);
   float func_00131760(void);
   __declspec(align(16)) char local[0x40];
   float f;
@@ -193,7 +193,7 @@ void func_000E69A0(int param_1)
   func_00110060(g_player[0x2c/4],local);
   func_001105E0(*(int *)(*(int *)(param_1 + 0xe1c) + 0x2c),local,0);
   func_00110000(*(int *)(*(int *)(param_1 + 0xe1c) + 0x2c));
-  func_00103990(*(int *)(param_1 + 0xe1c),1);
+  sound_play(*(int *)(param_1 + 0xe1c),1);
   f = func_00131760() * D_001D31C8;
   *(int *)(param_1 + 0xe28) = 1;
   *(float *)(param_1 + 0xe24) = f;
@@ -229,7 +229,7 @@ void func_000E6A20(void)
   int func_000A29C0(...);
   int func_000A2810(...);
   int func_00103210(...);
-  int func_00103990(...);
+  int sound_play(...);
   int func_001031A0(...);
   int func_000687C0(...);
   int func_000B5520(...);
@@ -294,7 +294,7 @@ void func_000E6A20(void)
   D_003227C0 = t;
   func_000A29C0(1);
   func_000A2810();
-  func_00103990(func_00103210(&D_001DC130), 1);
+  sound_play(func_00103210(&D_001DC130), 1);
   func_001031A0(func_00103210(&D_001DC130), 0);
   func_000687C0(&D_001DC3C0);
   func_000B5520(1);
@@ -349,7 +349,7 @@ float func_000E6D80(float param_1)
   extern int D_001E57DC[], D_001DBF38[];
   extern float D_001E5740[], D_001E5790[];
   extern int func_000E5960(int, int);
-  extern int func_00103990(int, int);
+  extern int sound_play(int, int);
   float fVar1, fVar2;
   int iVar3, iVar5;
   int *piVar4;
@@ -400,7 +400,7 @@ float func_000E6D80(float param_1)
         *(int *)(D_003227F0 + 0xb7c) = 0x44898000;
       if (D_003234B8 == 3)
         *(int *)(D_003227F0 + 0xb7c) = 0x44960000;
-      func_00103990(*(int *)(D_003227F0 + 0xe20), 0);
+      sound_play(*(int *)(D_003227F0 + 0xe20), 0);
     }
   }
   fVar1 = (float)(*(float *)(D_003234B4 * 0x74 + 0x2fc + D_003227F0) + (long double)D_001E5740[D_003234B4]);

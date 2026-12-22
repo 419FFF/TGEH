@@ -54,7 +54,7 @@ void func_00064F40(void)
   int func_001105E0(...);
   int func_00110000(...);
   int func_00103210(...);
-  int func_00103990(...);
+  int sound_play(...);
   float local_a4[3];
   float fv;
   float *pf1, *pf2;
@@ -141,7 +141,7 @@ void func_00064F40(void)
     case 0:
       D_002F770C = 1;
       D_002F76FC = 0.0f;
-      func_00103990(func_00103210(D_001D5598), 0);
+      sound_play(func_00103210(D_001D5598), 0);
       break;
     case 1:
       D_002F770C = 2;

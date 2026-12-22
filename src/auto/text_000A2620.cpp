@@ -84,7 +84,7 @@ void func_000A27E0(float x)
     func_001031A0(D_00311678, scaled);
 }
 
-void func_000A2810(void) { extern int D_00311678; extern int D_00311674; extern void func_001031A0(int, int); extern void func_00103990(int, int); D_00311674=0; func_001031A0(D_00311678,0); func_00103990(D_00311678,1); }
+void func_000A2810(void) { extern int D_00311678; extern int D_00311674; extern void func_001031A0(int, int); extern void sound_play(int, int); D_00311674=0; func_001031A0(D_00311678,0); sound_play(D_00311678,1); }
 
 void func_000A2840(void) {
     extern int D_00311678;

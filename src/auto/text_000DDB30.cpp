@@ -66,7 +66,7 @@ void _func_000DDB30(void) {
     int func_001100A0(int, int *);
     int func_0012F7A0(float *, int);
     int func_00103210(char *);
-    int func_00103990(int, int);
+    int sound_play(int, int);
     int func_001031A0(int, float);
     int func_000B54C0(int);
     int func_000B5520(int);
@@ -253,9 +253,9 @@ void _func_000DDB30(void) {
     D_0031FC74 = v[0] + *(float *)(q + 0x54);
     D_0031FC90 = (float)((double)v[1] - (double)*(float *)(q + 0x58));
     D_0031FC94 = v[1] + *(float *)(q + 0x58);
-    func_00103990(func_00103210(D_001DB628), 1);
+    sound_play(func_00103210(D_001DB628), 1);
     func_001031A0(func_00103210(D_001DB628), 0.5f);
-    func_00103990(func_00103210(D_001DB640), 1);
+    sound_play(func_00103210(D_001DB640), 1);
     func_001031A0(func_00103210(D_001DB640), 0.0f);
     D_0031EA60 = 0x40000000;
     *(float *)&D_0031EA64 = 5.0f;
@@ -287,7 +287,7 @@ void func_000DE4F0(int *param_1)
   float func_00131610(float, float);
   float func_00131210(float);
   int func_00103210(char *);
-  void func_00103990(int, int);
+  void sound_play(int, int);
   void func_001031A0(int, float);
   void func_00110060(int, void *);
   void func_000DCA80(void *, int *);
@@ -329,7 +329,7 @@ void func_000DE4F0(int *param_1)
     else if (v < D_001DADD0)
       *(float *)&param_1[0xbd] = -15.0f;
     if (func_00131210(old) < D_001D2B64 && func_00131210(*(float *)&param_1[0xbd]) >= D_001D2B64)
-      func_00103990(func_00103210(&D_001DB864), 0);
+      sound_play(func_00103210(&D_001DB864), 0);
   }
   func_00110060(param_1[1], mat);
   func_000DCA80(mat, param_1);
@@ -394,7 +394,7 @@ void func_000DE4F0(int *param_1)
       k = (v - D_001D31C8) * D_001D2BF4;
       if (k > D_001D27B0) k = 1.0f;
       func_001031A0(func_00103210(&D_001DB840), k);
-      func_00103990(func_00103210(&D_001DB840), 0);
+      sound_play(func_00103210(&D_001DB840), 0);
       D_0031FCB4 = 0;
       goto done;
     }
