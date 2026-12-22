@@ -514,57 +514,48 @@ void func_000D9230(void){extern int D_0031E508;extern float D_00307DB4;int func_
 void func_000D92E0(void)
 {
     extern int D_0031E508;
-    char *func_000D72B0(char *, char *, char, char);
+    int *func_000D72B0(int *, int *, int, int);
     char func_000D74D0(int *);
-    int dir[4];
-    char scratch[4];
-    char *base;
-    int i;
-    int z;
+    int dir[4] = { 2, 3, 1, 0 };
+    int scratch;
     int *hit;
     int *nxt;
+    struct Walker { int pos; int next; int active; int dir; char u10; char turned; int count; int u18; };
+    struct World { char pad[0xe954]; Walker walkers[50]; };
+    World *g = (World *)D_0031E508;
 
-    dir[0] = 2;
-    dir[1] = 3;
-    dir[2] = 1;
-    dir[3] = 0;
-    base = (char *)D_0031E508;
-    z = 0;
-    i = 0;
-    do {
-        char *p = base + 0xe95c + i * 0x1c;
-        int count = *(int *)(p + 0xc) + 1;
-        *(int *)(p + 0xc) = count;
-        if (*(int *)p != z && count >= 3) {
-            *(int *)(p + 0xc) = z;
-            switch (*(int *)(p + 4)) {
+    for (int i = 0; i < 50; i++) {
+        Walker *w = &g->walkers[i];
+        w->count++;
+        if (w->active != 0 && w->count >= 3) {
+            w->count = 0;
+            switch (w->dir) {
             case 1:
-                hit = (int *)func_000D72B0(p - 8, scratch, 1, 0);
-                nxt = (int *)func_000D72B0(p - 8, p - 4, z, -1);
+                hit = func_000D72B0(&w->pos, &scratch, 1, 0);
+                nxt = func_000D72B0(&w->pos, &w->next, 0, -1);
                 break;
             case 0:
-                hit = (int *)func_000D72B0(p - 8, scratch, -1, 0);
-                nxt = (int *)func_000D72B0(p - 8, p - 4, z, 1);
+                hit = func_000D72B0(&w->pos, &scratch, -1, 0);
+                nxt = func_000D72B0(&w->pos, &w->next, 0, 1);
                 break;
             case 2:
-                hit = (int *)func_000D72B0(p - 8, scratch, 0, -1);
-                nxt = (int *)func_000D72B0(p - 8, p - 4, -1, z);
+                hit = func_000D72B0(&w->pos, &scratch, 0, -1);
+                nxt = func_000D72B0(&w->pos, &w->next, -1, 0);
                 break;
             case 3:
-                hit = (int *)func_000D72B0(p - 8, scratch, 0, 1);
-                nxt = (int *)func_000D72B0(p - 8, p - 4, 1, z);
+                hit = func_000D72B0(&w->pos, &scratch, 0, 1);
+                nxt = func_000D72B0(&w->pos, &w->next, 1, 0);
                 break;
             }
             if (hit[1] == 0x14 || *hit == 2 || *hit == 1 || func_000D74D0(hit)) {
-                func_000D8E30((undefined4 *)(p - 8), (undefined4)nxt);
-                p[9] = 1;
-            } else if (p[9] == 1) {
-                *(int *)(p + 4) = dir[*(int *)(p + 4)];
-                p[9] = (char)z;
+                func_000D8E30((undefined4 *)w, (undefined4)nxt);
+                w->turned = 1;
+            } else if (w->turned == 1) {
+                w->dir = dir[w->dir];
+                w->turned = 0;
             } else {
-                func_000D8E30((undefined4 *)(p - 8), (undefined4)nxt);
+                func_000D8E30((undefined4 *)w, (undefined4)nxt);
             }
         }
-        i += 1;
-    } while (i < 0x32);
+    }
 }
