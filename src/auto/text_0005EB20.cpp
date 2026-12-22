@@ -9,7 +9,7 @@ void camera_update(char param_1)
   extern int g_player;
   int func_0012F120(...);
   int func_00130620(...);
-  extern float D_002EEF08, D_002EEF0C, D_002EEF10;
+  extern float g_cameraPosition, D_002EEF0C, D_002EEF10;
   extern float D_002EEE94, D_002EEE98, D_002EEE9C;
   int func_001100A0(...);
   extern int D_002EED64;
@@ -75,8 +75,8 @@ void camera_update(char param_1)
   state = *(int **)(g_player + 0x110);
   func_0012F120(m1);
   func_0012F120(m2);
-  func_00130620(m2, &D_002EEF08, &D_002EEE94, 0);
-  m2[12] = D_002EEF08;
+  func_00130620(m2, &g_cameraPosition, &D_002EEE94, 0);
+  m2[12] = g_cameraPosition;
   m2[13] = D_002EEF0C;
   m2[14] = D_002EEF10;
   func_001100A0(*(int *)(g_player + 0x2c), &obj);
@@ -105,7 +105,7 @@ void camera_update(char param_1)
     r = object_get_property(g_player, D_001D3D68, 0);
     if (state[0xd5] == 1) {
       unsigned int n = r[1] - r[0];
-      func_0005D410((float)n / ((float *)r)[2], out, &D_002EEF08);
+      func_0005D410((float)n / ((float *)r)[2], out, &g_cameraPosition);
     }
     break;
   case 0x1c:
@@ -123,15 +123,15 @@ void camera_update(char param_1)
       out[1] = out[1] - (out[1] - (*(float *)(obj + 0x34) + 50.0f)) * D_002EEEB8;
     } else {
       D_002EEEB8 = 0.0f;
-      func_0012E6D0(a, &D_002EEE94, &D_002EEF08);
+      func_0012E6D0(a, &D_002EEE94, &g_cameraPosition);
       b[0] = 0.0f; b[1] = 1.0f; b[2] = 0.0f;
       func_0012EDC0(a, b);
       func_0012EA60(a);
       func_0012E750(b);
-      func_0012E650(out, &D_002EEF08);
+      func_0012E650(out, &g_cameraPosition);
       func_00130AC0(m2, a, b, 0);
       func_0012F610(out, m2);
-      func_0012E590(out, &D_002EEF08);
+      func_0012E590(out, &g_cameraPosition);
     }
     break;
   }
@@ -155,15 +155,15 @@ void camera_update(char param_1)
     D_002EEE74 = out[1];
     D_002EEE78 = out[2];
   }
-  d[0] = D_002EEF08 - D_002EEE70;
+  d[0] = g_cameraPosition - D_002EEE70;
   d[1] = D_002EEF10 - D_002EEE78;
   if (func_0012E9B0(d) < (D_002EEF0C - D_002EEE74) * D_001D333C) {
     func_00011CB0(m1, D_002EEF30);
-    m1[12] = D_002EEF08;
+    m1[12] = g_cameraPosition;
     m1[13] = D_002EEF0C;
     m1[14] = D_002EEF10;
   } else {
-    func_0005D480(m1, &D_002EEE70, &D_002EEF08);
+    func_0005D480(m1, &D_002EEE70, &g_cameraPosition);
     func_00011CB0(D_002EEF30, m1);
   }
   func_001105E0(D_00313B60, m1, 1);
@@ -217,7 +217,7 @@ void _func_0005F110(void)
   int func_001105E0(...);
   int func_00110000(...);
   int func_0012ED50(...);
-  extern undefined4 D_002EEF08;
+  extern undefined4 g_cameraPosition;
   extern float D_002EEF00;
   int func_0012E5C0(...);
   extern float D_002EEF0C;
@@ -252,14 +252,14 @@ void _func_0005F110(void)
     func_001105E0(D_00313B60,local_90,0);
     func_00110000(D_00313B60);
   } else {
-    func_0012ED50(((undefined *)&D_002EEF08),local_30,-D_002EEF00);
-    func_0012E5C0(((undefined *)&D_002EEF08),&local_20);
+    func_0012ED50(((undefined *)&g_cameraPosition),local_30,-D_002EEF00);
+    func_0012E5C0(((undefined *)&g_cameraPosition),&local_20);
     D_002EEF0C = (float)((double)D_002EEF0C + (double)D_001D2B98);
-    func_00130620(local_90,((undefined *)&D_002EEF08),&local_20,0);
-    local_5c = D_002EEF0C; local_58 = D_002EEF10; local_60 = D_002EEF08; local_54 = D_002EEF14;
+    func_00130620(local_90,((undefined *)&g_cameraPosition),&local_20,0);
+    local_5c = D_002EEF0C; local_58 = D_002EEF10; local_60 = g_cameraPosition; local_54 = D_002EEF14;
     func_001105E0(D_00313B60,local_90,0);
   }
-  local_5c = D_002EEF0C; local_58 = D_002EEF10; local_60 = D_002EEF08; local_54 = D_002EEF14;
+  local_5c = D_002EEF0C; local_58 = D_002EEF10; local_60 = g_cameraPosition; local_54 = D_002EEF14;
   func_001105E0(D_00313B60,local_90,1);
   func_00110000(D_00313B60);
   D_002EEE68 = 0x41f00000;
@@ -298,7 +298,7 @@ void func_0005F310(char param_1)
   extern float D_002EEF00;
   extern float D_002EEEF0;
   extern float D_001D2D4C;
-  extern float D_002EEF08;
+  extern float g_cameraPosition;
   extern float D_002EEF10;
   extern undefined4 D_002EEF14;
   int func_0012F610(...);
@@ -372,7 +372,7 @@ void func_0005F310(char param_1)
     if (param_1 == '\0') {
       local_a8 = local_a8 * D_001D2D4C;
     }
-    D_002EEF08 = 0.0f;
+    g_cameraPosition = 0.0f;
     *(int *)&D_002EEF0C = *(volatile int *)&trial[1];
     D_002EEF10 = 0.0f;
     if (uVar12 == 0 || uVar12 == 4) {
@@ -385,17 +385,17 @@ store_z:
 store_n:
       D_002EEF10 = lVar13;
     } else if (uVar12 == 2) {
-      D_002EEF08 = local_a8;
+      g_cameraPosition = local_a8;
     } else if (uVar12 == 3) {
-      D_002EEF08 = -local_a8;
+      g_cameraPosition = -local_a8;
     }
     D_002EEF14 = 0x3f800000;
-    func_0012F610(&D_002EEF08,local_50);
-    func_0012E590(&D_002EEF08,&D_002EEE94);
-    func_00130620(local_90,&D_002EEF08,((undefined *)&D_002EEE70),0);
+    func_0012F610(&g_cameraPosition,local_50);
+    func_0012E590(&g_cameraPosition,&D_002EEE94);
+    func_00130620(local_90,&g_cameraPosition,((undefined *)&D_002EEE70),0);
     ((int *)local_90)[13] = *(int *)&D_002EEF0C;
     ((int *)local_90)[14] = *(int *)&D_002EEF10;
-    ((int *)local_90)[12] = *(int *)&D_002EEF08;
+    ((int *)local_90)[12] = *(int *)&g_cameraPosition;
     ((int *)local_90)[15] = D_002EEF14;
     func_001105E0(D_00313B60,local_90,0);
     if (**(int **)(D_00313B60 + 0x2c) != 0) {
@@ -413,12 +413,12 @@ store_n:
       if (!bVar2) break;
       bVar2 = false;
       if (func_0005DE30()) bVar2 = true;
-      cVar9 = func_00060B60(&D_002EEE94,&D_002EEF08,&D_002EEF08);
+      cVar9 = func_00060B60(&D_002EEE94,&g_cameraPosition,&g_cameraPosition);
       if (cVar9 != '\0') {
-        func_0012E6D0(distance,&D_002EEE94,&D_002EEF08);
+        func_0012E6D0(distance,&D_002EEE94,&g_cameraPosition);
         func_0012EA60(distance);
         func_0012ECA0(distance,30.0f);
-        func_0012E590(&D_002EEF08,distance);
+        func_0012E590(&g_cameraPosition,distance);
         bVar2 = true;
       }
       uVar10 = uVar10 + 1;
@@ -431,9 +431,9 @@ store_n:
       camera_update(1);
       iVar11 = iVar11 + -1;
     } while (iVar11 != 0);
-    cVar8 = func_00060B60(&D_002EEE94,&D_002EEF08,&D_002EEF08);
+    cVar8 = func_00060B60(&D_002EEE94,&g_cameraPosition,&g_cameraPosition);
     if (!cVar8 && D_002EEF0C > D_002EEE98 - D_001D35F8 &&
-        func_0012E7B0(&D_002EEF08, &D_002EEE94) > D_001D27FC)
+        func_0012E7B0(&g_cameraPosition, &D_002EEE94) > D_001D27FC)
       break;
   } while (++uVar12 < 5);
   *(int *)&D_002EEEDC = 0x3f800000;
@@ -444,14 +444,14 @@ store_n:
   unsigned int count = D_00307C04;
   D_002EEF74 = D_00307C08;
   ((int *)camera)[2] = *(int *)&D_002EEF10;
-  ((int *)camera)[0] = *(int *)&D_002EEF08;
-  ((int *)target)[0] = *(int *)&D_002EEF08;
+  ((int *)camera)[0] = *(int *)&g_cameraPosition;
+  ((int *)target)[0] = *(int *)&g_cameraPosition;
   ((int *)target)[1] = *(int *)&D_002EEF0C;
   D_002EEF78 = count;
   ((int *)target)[2] = *(int *)&D_002EEF10;
   const int mode = **(int **)(g_player + 0x110);
   if (mode == 0x13 || (mode == 0x43 && D_002ED780 == 0x13)) {
-    ((int *)camera)[0] = *(int *)&D_002EEF08;
+    ((int *)camera)[0] = *(int *)&g_cameraPosition;
     ((int *)camera)[1] = *(int *)&D_002EEF0C;
     ((int *)camera)[2] = *(int *)&D_002EEF10;
     D_002EEEB0 = 1;
@@ -497,7 +497,7 @@ void _func_0005F7D0(int param_1)
 {
   extern int _D_00313B60;
   int _func_00110420(...); int _func_001100A0(...); int _func_0012E5F0(...); int _func_0012E6D0(...); int _func_0012E590(...); int _func_00110480(...);
-  extern char _D_002EEF08, _D_002EEE94, _D_002EEE70;
+  extern char g_cameraPosition, _D_002EEE94, _D_002EEE70;
   int local_34;
   char local_30[16];
   char local_20[16];
@@ -511,7 +511,7 @@ void _func_0005F7D0(int param_1)
   _func_0012E6D0(local_30,local_10,local_20);
   _func_0012E590(_D_00313B60 + 0x70,local_30);
   _func_0012E590(_D_00313B60 + 0xb0,local_30);
-  _func_0012E590(&_D_002EEF08,local_30);
+  _func_0012E590(&g_cameraPosition,local_30);
   _func_0012E590(&_D_002EEE94,local_30);
   _func_0012E590(&_D_002EEE70,local_30);
   _func_00110480(param_1,_D_00313B60,8);

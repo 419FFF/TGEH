@@ -15,7 +15,7 @@ struct CameraScratch5E650 {
     int unused3;
 };
 __declspec(align(16)) struct M5DE { int f[16]; };
-extern V3 D_002EEE58, D_002EEE94, D_002EEF08;
+extern V3 D_002EEE58, D_002EEE94, g_cameraPosition;
 extern float D_002EEECC, D_002EEEDC, D_001D27B8, D_001D2E24, D_001D29E0;
 void func_0012E760(V3*);
 char func_00060700();
@@ -54,7 +54,7 @@ char func_0005DE30(void)
   char m50[0x40];
   char v144[12], v138[12], v12c[12], v154[12];
   func_0012F120(&m120);
-  m120.f[12] = *(int *)&D_002EEF08;
+  m120.f[12] = *(int *)&g_cameraPosition;
   m120.f[14] = D_002EEF10;
   m120.f[13] = D_002EEF0C;
   m120.f[15] = D_002EEF14;
@@ -77,7 +77,7 @@ char func_0005DE30(void)
     D_0032F740 = 0.0f;
     for (i = 0; i < D_002EEF78; i++) {
       if ((*(unsigned char *)(D_002EEF74[i] + 0xd0) & 2) == 0) {
-        m120.f[12] = *(int *)&D_002EEF08;
+        m120.f[12] = *(int *)&g_cameraPosition;
         m120.f[13] = D_002EEF0C;
         m120.f[14] = D_002EEF10;
         m120.f[15] = D_002EEF14;
@@ -95,19 +95,19 @@ char func_0005DE30(void)
         func_0012E6D0(v138, p + 0x20, p);
         func_0012EE00(v144, v12c, v138);
         func_0012EA60(v144);
-        func_0012E6D0(v154, &D_002EEF08, p);
+        func_0012E6D0(v154, &g_cameraPosition, p);
         d = func_0012E8C0(v154, v144);
         if (d < D_002EEE68 && D_001D27B8 < d) {
           func_0012ECA0((V3 *)v144, (D_002EEE68 + D_001D314C) - d);
           d8[0] = p;
-          func_0012E650((V3 *)p, &D_002EEF08);
-          func_0012E650((V3 *)(d8[0] + 0x10), &D_002EEF08);
-          func_0012E650((V3 *)(d8[0] + 0x20), &D_002EEF08);
+          func_0012E650((V3 *)p, &g_cameraPosition);
+          func_0012E650((V3 *)(d8[0] + 0x10), &g_cameraPosition);
+          func_0012E650((V3 *)(d8[0] + 0x20), &g_cameraPosition);
           func_0005D780(d8, v154);
-          func_0012E590((V3 *)&D_002EEF08, (V3 *)v154);
+          func_0012E590((V3 *)&g_cameraPosition, (V3 *)v154);
           func_0012EA60(v154);
           func_0012ECA0((V3 *)v154, D_002EEE68 + D_001D314C);
-          func_0012E650(&D_002EEF08, (V3 *)v154);
+          func_0012E650(&g_cameraPosition, (V3 *)v154);
           changed = 1;
           moved = 1;
         }
@@ -187,7 +187,7 @@ add:
         th = D_001D27EC;
     if (t > th) {
         func_001100A0(*(int*)(D_002EED64 + 0x2c), &a);
-        func_0012E6D0(v, &D_002EEF08, &D_002EEE94);
+        func_0012E6D0(v, &g_cameraPosition, &D_002EEE94);
         func_0012F6D0(v, a);
         a = func_00131610(v->x, -v->z) * D_001D3FA8;
         if (a < D_001D3324)
@@ -198,7 +198,7 @@ add:
     if (D_002EEF28) {
         D_002EEF28 = 0;
     } else if ((long double)D_001D27B8 != (long double)a) {
-        func_0012E6D0(v, &D_002EEF08, &D_002EEE94);
+        func_0012E6D0(v, &g_cameraPosition, &D_002EEE94);
         func_0012F120(m);
         func_0012FE20(m, 0.0f, D_001D4298 * a, 0.0f);
         func_0012F5B0(q, v, m);
@@ -228,15 +228,15 @@ bool func_0005E4B0()
         return false;
     if (func_0012E9D0(&D_002EEECC) == D_001D27B8 && func_0012E9D0(&D_002EEE58) == D_001D27B8)
         return true;
-    func_0012E5F0(p, &D_002EEF08, &D_002EEE58);
-    if (func_00060C20(&D_002EEF08, p, 0)) {
+    func_0012E5F0(p, &g_cameraPosition, &D_002EEE58);
+    if (func_00060C20(&g_cameraPosition, p, 0)) {
         if (func_00060C20(&D_002EEE94, p, p)) {
             func_0012E650(p, &D_002EEE94);
             float l = func_0012E940(p);
             func_0012ECA0(p, (l - D_001D2E24) / l);
             func_0012E5F0(p, &D_002EEE94, p);
-            if (!func_00060C20(&D_002EEF08, p, 0))
-                D_002EEF08 = v;
+            if (!func_00060C20(&g_cameraPosition, p, 0))
+                g_cameraPosition = v;
         }
         D_002EEEDC = D_002EEEDC - D_001D29E0;
         if (D_002EEEDC < D_001D27B8) {
@@ -245,7 +245,7 @@ bool func_0005E4B0()
             return true;
         }
     } else {
-        D_002EEF08 = v;
+        g_cameraPosition = v;
     }
     func_0012E760(&D_002EEE58);
     return true;
@@ -298,7 +298,7 @@ void func_0005E650()
     func_0005DA90(&work.temp);
     D_002EEEAC = *(int*)&work.temp.z;
     D_002EEEA8 = *(int*)&work.temp.y;
-    D_002EEF18 = D_002EEF08;
+    D_002EEF18 = g_cameraPosition;
     D_002EEF24 = D_002EEF14;
     func_0012ECA0(correction, 0.7f);
     func_0012E750(&D_002EEE58);
@@ -310,15 +310,15 @@ void func_0005E650()
         work.probe.z = -400.0f;
         func_0012F610(&work.probe, work.transform);
         func_0012E590(&work.probe, &D_002EEE94);
-        if (!func_00060B60(&D_002EEF08, &work.probe, 0)) {
-            func_0012E650(&work.probe, &D_002EEF08);
+        if (!func_00060B60(&g_cameraPosition, &work.probe, 0)) {
+            func_0012E650(&work.probe, &g_cameraPosition);
             func_0012ECA0(&work.probe, 0.04f);
             func_0012E590(&D_002EEE58, &work.probe);
         }
     }
     if (*mode == 0x47) {
-        D_002EEF08.x = (D_002EEF08.x * D_001D2B64 + D_002EEE94.x) * D_001D32C4;
-        D_002EEF08.z = (D_002EEF08.z * D_001D2B64 + D_002EEE94.z) * D_001D32C4;
+        g_cameraPosition.x = (g_cameraPosition.x * D_001D2B64 + D_002EEE94.x) * D_001D32C4;
+        g_cameraPosition.z = (g_cameraPosition.z * D_001D2B64 + D_002EEE94.z) * D_001D32C4;
         return;
     }
 
@@ -331,7 +331,7 @@ void func_0005E650()
             func_0005DD10();
             unsigned long state = *mode;
             if (state == 0x12 || state == 0x13)
-                D_002EEED0 += (D_002EEE94.y - D_002EEF08.y) * D_001D4F8C;
+                D_002EEED0 += (D_002EEE94.y - g_cameraPosition.y) * D_001D4F8C;
             else
                 func_0005DDA0();
         }
@@ -347,8 +347,8 @@ void func_0005E650()
         func_0012ECA0(&work.temp, func_0012E8C0(&work.temp, correction));
         func_0012E650(correction, &work.temp);
     }
-    func_0012E590(&D_002EEF08, correction);
-    func_0012E590(&D_002EEF08, &D_002EEE58);
+    func_0012E590(&g_cameraPosition, correction);
+    func_0012E590(&g_cameraPosition, &D_002EEE58);
 
     unsigned int pass = 0;
     bool changed = true;
@@ -361,11 +361,11 @@ void func_0005E650()
             D_002EEE90 = 0.0f;
             changed = true;
         }
-        if (func_00060B60(&D_002EEF18, &D_002EEF08, &D_002EEF08)) {
-            func_0012E6D0(&work.temp, &D_002EEF18, &D_002EEF08);
+        if (func_00060B60(&D_002EEF18, &g_cameraPosition, &g_cameraPosition)) {
+            func_0012E6D0(&work.temp, &D_002EEF18, &g_cameraPosition);
             func_0012EA60(&work.temp);
             func_0012ECA0(&work.temp, 30.0f);
-            func_0012E590(&D_002EEF08, &work.temp);
+            func_0012E590(&g_cameraPosition, &work.temp);
             D_002EEE8C = -1.0f;
             D_002EEE90 = 0.0f;
             changed = true;
@@ -377,14 +377,14 @@ void func_0005E650()
     int* savedList = D_002EEF74;
     D_002EEF74 = D_00307C08;
     D_002EEF78 = D_00307C04;
-    if (func_00060B60(&D_002EEF18, &D_002EEF08, 0))
+    if (func_00060B60(&D_002EEF18, &g_cameraPosition, 0))
         D_002EEEB0 = !D_002EEEB0;
 
-    int x = *(int*)&D_002EEF08.x;
-    float lifted = D_002EEF08.y + 10000.0f;
-    int z = *(int*)&D_002EEF08.z;
+    int x = *(int*)&g_cameraPosition.x;
+    float lifted = g_cameraPosition.y + 10000.0f;
+    int z = *(int*)&g_cameraPosition.z;
     *(int*)&work.raised.x = x;
-    s32 y = *(int*)&D_002EEF08.y;
+    s32 y = *(int*)&g_cameraPosition.y;
     work.raised.y = lifted;
     *(int*)&work.raised.z = z;
     *(int*)&work.clipped.y = y;
@@ -393,8 +393,8 @@ void func_0005E650()
     if (D_002EEEB0) {
         if (!func_00060B60(&work.raised, &work.clipped, &work.clipped))
             goto restore;
-        if (work.clipped.y > D_002EEF08.y) {
-            D_002EEE88 = work.clipped.y - D_002EEF08.y;
+        if (work.clipped.y > g_cameraPosition.y) {
+            D_002EEE88 = work.clipped.y - g_cameraPosition.y;
             goto restore;
         }
         D_002EEEB0 = 0;

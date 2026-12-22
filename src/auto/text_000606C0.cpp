@@ -8,7 +8,7 @@ struct Item60980 { char pad[0x28e]; char flag; char pad2[5]; struct Node60980 *l
 struct World60980 { char pad[0xe4]; unsigned int count; struct { struct Item60980 *item; unsigned int type; } e[1]; };
 extern int D_002EED64;
 extern float D_001D5420;
-extern int D_002EEF08;
+extern int g_cameraPosition;
 extern unsigned char D_002EEEA4;
 int func_00110060(int,void *);
 unsigned char func_000604D0(void *,void *);
@@ -43,7 +43,7 @@ unsigned char func_00060700(void)
     ((int *)v)[0] = ((int *)m)[12];
     v[1] = y + D_001D5420;
     ((int *)v)[2] = ((int *)m)[14];
-    if (!func_000604D0(&D_002EEF08, v)) {
+    if (!func_000604D0(&g_cameraPosition, v)) {
         if (!D_002EEEA4) {
             D_002EEEA4=1;
             func_0005F310(0);
