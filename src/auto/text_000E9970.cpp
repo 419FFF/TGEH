@@ -2,6 +2,27 @@
 #include "common.h"
 #include <xmmintrin.h>
 
+/* D_00323E88 and D_00323EAC: the two animated objects this file moves. */
+struct Mover { int obj; int state; float timer; float vx; float vy; int anim; };
+
+/* The inlined body of func_000BC990: put obj where the named object is. */
+static __forceinline void copy_transform(int obj, char *name)
+{
+  int func_0009C590(char *);
+  void func_00110060(int, float *);
+  void func_001105E0(int, float *, int);
+  __declspec(align(16)) float m[16];
+  func_00110060(*(int *)(func_0009C590(name) + 0x2c), m);
+  func_001105E0(*(int *)(obj + 0x2c), m, 1);
+}
+
+/* A random number from lo to lo + range. */
+static __forceinline float random_from(float lo, float range)
+{
+  float func_00131760(void);
+  return func_00131760() * range + lo;
+}
+
 #pragma optimize("y", on)
 void func_000E9970(int *s)
 {
@@ -16,7 +37,7 @@ void func_000E9970(int *s)
   }
 }
 
-void func_000E9AE0(int *p)
+static __declspec(noinline) void func_000E9AE0(int *p)
 {
  extern float D_001E461C, D_001D4EB0, D_001D2B98, D_00323ED4, D_00323E68, D_001D27B0, D_001D27F8, D_00323ECC, D_00323ED0, D_00323E6C, D_00323E74, D_00323ED8, D_00323EDC;
  extern int D_00323EAC;
@@ -25,8 +46,7 @@ void func_000E9AE0(int *p)
  __declspec(align(16)) float m[16];
  float n[16];
  f[2] = D_001E461C + f[2];
- unsigned short s = p[1];
- switch(s) {
+ switch(p[1]) {
  case 1:
  p[1]=2; p[2]=0;p[3]=0;p[4]=0;*(int*)&D_00323ED8=0; return;
  case 2:
