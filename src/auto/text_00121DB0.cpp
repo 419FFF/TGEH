@@ -180,7 +180,7 @@ static __declspec(noinline) void _func_00122470(char *dst, char *src)
 }
 
 unsigned char func_001224D0(int p0,int p1,int p2,int p3) {
- void __fastcall func_00068D10(int,void *); void __fastcall func_00122470(int,void *);
+ void __fastcall func_00068D10(int,void *);
  void func_0012F4C0(void *,void *,void *); char func_00121B50(...); void func_00121F20(int,int*);
  void func_0012B1F0(void *,void *); char func_001118C0(...); void __fastcall func_00121AD0(int,int,int,int,unsigned short);
  extern unsigned int D_0032F750;extern int D_0032B710[];extern char D_0032F730;
