@@ -8,7 +8,7 @@ struct M4 { __m128 b[3]; };
 
 void func_000E2F50(void)
 {
-  extern float D_00322484, D_001E461C, D_001D2A14, D_001D2808, D_001E5594;
+  extern float D_00322484, D_001E461C, D_001E5594;
   extern char *D_00322478;
   extern char D_002EED20, D_001DBD3C, D_001DBD4C, D_001DBD74;
   extern int D_003251BC, D_00308158;
@@ -22,8 +22,8 @@ void func_000E2F50(void)
   int func_00107C40(...);
   char *s;
 
-  D_00322484 = D_001E461C + D_00322484;
-  D_001E5594 = func_00131230(D_00322484 * D_001D2A14) * D_001D2808 + D_001D2A14;
+  D_00322484 += D_001E461C;
+  D_001E5594 = func_00131230(D_00322484 * 8.0f) * 3.0f + 8.0f;
   s = D_00322478;
   if (s[1] == 0) {
     func_0005CCC0(0x13);
