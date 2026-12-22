@@ -94,10 +94,10 @@ bool func_0006EA30(Bitmap6EA30 *bm, unsigned int n, unsigned int *out)
         p = bm->data;
         do {
             if (*p != 0xffffffff) {
-                unsigned long long cur = *(unsigned long long *)p;
-                j = 0;
-                do {
-                    if (((((unsigned long long)(0xffffffffu >> (0x20 - n))) << j) & cur) == 0) {
+                                  unsigned __int64 cur = *(unsigned __int64 *)p;
+                  j = 0;
+                  do {
+                      if (((((unsigned __int64)(0xffffffffu >> (0x20 - n))) << j) & cur) == 0) {
                         *out = i * 0x20 + j;
                         return true;
                     }
