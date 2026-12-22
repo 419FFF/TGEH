@@ -23,7 +23,7 @@ void _func_00123E40(int a, int b, float *c, float *d)
 {
   int *p = *(int**)(a + 0x54);
   float m;
-  float v[3];
+  float v[4];
   func_001100A0(*p, &m);
   unsigned i = 0;
   d[0] = 0; d[1] = 0; d[2] = 0;
@@ -39,9 +39,9 @@ void _func_00123E40(int a, int b, float *c, float *d)
     i++;
   } while (i < 8);
   float *q = (float*)p;
-  float t = -((q[3] + q[6]) / *(float*)(b + 0x24));
+  float t = -(q[3] + q[6]) / *(float*)(b + 0x24);
   d[2] = t;
-  t = t - -(q[6] / *(float*)(b + 0x24));
+  t = t - (-(q[6] / *(float*)(b + 0x24)));
   c[0] = t * *(float*)(b + 0x20) + *(float*)(a + 0x58);
   c[1] = t * *(float*)(b + 0x24) + *(float*)(a + 0x5c);
   c[2] = t * *(float*)(b + 0x28) + *(float*)(a + 0x60);
