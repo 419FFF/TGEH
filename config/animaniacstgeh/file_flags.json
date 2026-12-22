@@ -280,6 +280,9 @@
   "src/auto/text_000C65F0.cpp": [
     "/Oy-"
   ],
+  "src/auto/text_000C6D70.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_000C8C20.cpp": [
     "/Oy-"
   ],
