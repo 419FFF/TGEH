@@ -15,7 +15,7 @@ void func_000E8AB0(void)
  int func_00091F00(...); int func_00091510(...); int func_00063F60(int,float,float); int func_001031C0(...);
  int func_001031A0(int,float); float func_00131760(void); int func_00110330(...); int *func_0009C7A0(...);
  int anim_play(int,int,int,int,int,float); float func_000A2310(int); int func_00102E80(...); int func_000E7E00(int,int,float);
- int func_000A2370(...); int func_0005CCC0(...); int func_00103F20(...); int func_000A05D0(...);
+ int anim_is_playing(...); int func_0005CCC0(...); int func_00103F20(...); int func_000A05D0(...);
  int func_0001B520(...); int func_00110000(...); int func_000A0690(...); int func_00107C40(...);
  int func_000B6600(...); int func_000E72A0(...); int func_0009C590(...); int func_000E8A70(...);
  int func_000E7E40(...); int func_000E7460(...);
@@ -162,7 +162,7 @@ void func_000E8AB0(void)
    D_00323E54 = *(int *)&c[14];
    D_00323E58 = *(int *)&c[15];
   }
-  if (func_000A2370(D_003234E4 + 100) == 0) {
+  if (anim_is_playing(D_003234E4 + 100) == 0) {
    D_00323E34++;
    D_003234E8 = 0.0f;
    if (D_00323E34 < D_001E592C[D_00323B50]) {

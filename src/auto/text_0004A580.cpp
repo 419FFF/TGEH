@@ -37,7 +37,7 @@ char func_0004F1D0(int);
 void func_0004F290(int);
 void anim_play(int, int, int, int, int, float);
 float func_000A2310(int);
-int func_000A2370(int);
+int anim_is_playing(int);
 void func_000124E0(int, void *, int, float);
 float func_00011D40(int);
 void func_00028B40(int);
@@ -353,7 +353,7 @@ void _func_0004A580(int a)
                 FL(s, 0x94) -= D_001D29E0;
             else
                 FL(s, 0x94) = f;
-            if (func_000A2370(a + 0x64) == 0) {
+            if (anim_is_playing(a + 0x64) == 0) {
                 if (func_00047960(a, s + 0x17, s[0x1f], 0, 1, 0) & 4) {
                     *s = 13;
                 } else {
@@ -370,7 +370,7 @@ void _func_0004A580(int a)
         }
         break;
     case 15:
-        if (func_000A2370(a + 0x64) == 0) {
+        if (anim_is_playing(a + 0x64) == 0) {
             q[0x25] = 0;
             func_00099EB0(q + 0x20);
             *s = 5;

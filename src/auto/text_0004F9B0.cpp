@@ -111,7 +111,7 @@ void func_0004FFB0(int param_1, int param_2)
   int func_00091110(...);
   float func_00131760(...);
   int anim_play(...);
-  int func_000A2370(...);
+  int anim_is_playing(...);
   extern float D_001E461C;
   char func_0004F9B0(...);
   int func_0004F310(...);
@@ -132,7 +132,7 @@ void func_0004FFB0(int param_1, int param_2)
   }
   switch (*(int *)(param_2 + 0x98)) {
   case 2:
-    iVar4 = func_000A2370(param_1 + 100);
+    iVar4 = anim_is_playing(param_1 + 100);
     if (iVar4 == 0) {
       *(int *)(param_2 + 0x98) = 0;
     }
@@ -198,7 +198,7 @@ void func_000500D0(int param_1, int param_2)
       extern float D_001E461C;
       int func_00131310(...);
       int func_0004F9B0(...);
-      int func_000A2370(...);
+      int anim_is_playing(...);
       int func_00045C20(...);
       int func_00046730(...);
       int func_00046F90(...);
@@ -278,7 +278,7 @@ void func_000500D0(int param_1, int param_2)
         }
         break;
       case 0x7b:
-        iVar6 = func_000A2370(param_1 + 100);
+        iVar6 = anim_is_playing(param_1 + 100);
         if (iVar6 == 0) {
           uVar4 = func_00131310();
           if ((uVar4 % 3 == 0) && (*(int *)(param_2 + 4) != 0)) {
@@ -320,7 +320,7 @@ void func_000500D0(int param_1, int param_2)
           return;
         }
         if (((*(byte *)(param_1 + 0x10) & 0x20) == 0) || (*(int *)(param_2 + 4) == 0)) {
-          iVar6 = func_000A2370(param_1 + 100);
+          iVar6 = anim_is_playing(param_1 + 100);
           if (iVar6 == 0) {
             puVar1 = *(undefined4 **)(param_2 + 0x48);
             anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
@@ -357,7 +357,7 @@ void func_000500D0(int param_1, int param_2)
         }
         break;
       case 0x7e:
-        iVar6 = func_000A2370(param_1 + 100);
+        iVar6 = anim_is_playing(param_1 + 100);
         if (iVar6 == 0) {
           *(undefined4 *)(*(int *)(param_2 + 0x68) + 0x600) = 0;
           iVar6 = param_2 + 0x138;
@@ -395,7 +395,7 @@ void func_000500D0(int param_1, int param_2)
         }
         break;
       case 0x7f:
-        iVar6 = func_000A2370(param_1 + 100);
+        iVar6 = anim_is_playing(param_1 + 100);
         if (iVar6 == 0) {
           puVar1 = *(undefined4 **)(param_2 + 0x48);
           anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3dcccccd);

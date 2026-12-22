@@ -58,7 +58,7 @@ void func_00039100(int param_1, int param_2)
   return;
 }
 
-void func_00039140(int p, undefined4 *out) { int func_000A2370(...); char func_000B5650(...); int func_000451C0(...); int x=func_000A2370(p+100); if(x==0) { if(func_000B5650(5)==0 && func_000B5650(14)==0) func_000451C0(); else { *out=0x20; *(char*)((char*)out+0x1a0)=0; } } }
+void func_00039140(int p, undefined4 *out) { int anim_is_playing(...); char func_000B5650(...); int func_000451C0(...); int x=anim_is_playing(p+100); if(x==0) { if(func_000B5650(5)==0 && func_000B5650(14)==0) func_000451C0(); else { *out=0x20; *(char*)((char*)out+0x1a0)=0; } } }
 
 int func_000ACFB0(int,int);
 int func_00039190(int a,int b) { return func_000ACFB0(2,0); }
@@ -67,10 +67,10 @@ void func_000391B0(int p) { int func_0009C7A0(...); int anim_play(...); void fun
 
 void func_00039220(int param_1, undefined4 *param_2)
 {
-  int func_000A2370(...);
+  int anim_is_playing(...);
   int iVar1;
   
-  iVar1 = func_000A2370(param_1 + 100);
+  iVar1 = anim_is_playing(param_1 + 100);
   if (iVar1 == 0) {
     *param_2 = 2;
     param_2[0x27] = 0;
@@ -119,14 +119,14 @@ void func_00039260(int param_1, int param_2)
 
 void func_00039330(int param_1, undefined4 *param_2)
 {
-  int func_000A2370(...);
+  int anim_is_playing(...);
   extern undefined4 D_00324B08;
   extern undefined4 D_00324B30;
   int func_00044E50(...);
   void func_00039140(int p, undefined4 *out);
   int iVar1;
   
-  iVar1 = func_000A2370(param_1 + 100);
+  iVar1 = anim_is_playing(param_1 + 100);
   if (iVar1 == 0) {
     if ((D_00324B08 != 0) || (D_00324B30 != 0)) {
       func_00044E50();

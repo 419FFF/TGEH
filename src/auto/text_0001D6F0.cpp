@@ -49,7 +49,7 @@ void func_0001DFA0(int param_1)
   int func_00103990(...);
   int func_000120B0(char *, float, int, int);
   int anim_play(int, int, int, int, int, float);
-  int func_000A2370(...);
+  int anim_is_playing(...);
   int func_00056C00(...);
   int func_0007A4D0(...);
   int func_00110330(...);
@@ -114,7 +114,7 @@ void func_0001DFA0(int param_1)
     }
     break;
   case 0x10:
-    if (func_000A2370(param_1 + 100) == 0) {
+    if (anim_is_playing(param_1 + 100) == 0) {
       v = *(int **)(s + 0x48);
       *(int *)(s + 0x98) = 0xd;
       anim_play(param_1 + 100, 2, v[0], v[1], v[2], 0.1f);

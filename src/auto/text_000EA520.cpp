@@ -54,7 +54,7 @@ void func_000EAE90(void)
   void anim_play(int, int, int, int, int, float);
   void func_000EA3E0(int);
   float func_000A2310(int);
-  int func_000A2370(int);
+  int anim_is_playing(int);
   void func_0012E5F0(void *, void *, void *);
   void func_0012ECA0(void *, float);
   void func_00011CB0(void *, void *);
@@ -134,7 +134,7 @@ void func_000EAE90(void)
       D_003244C0 = 1;
       func_00103990(func_001031C0(s, &D_001DC758), 0);
     }
-    if (func_000A2370(s + 0x64) == 0) {
+    if (anim_is_playing(s + 0x64) == 0) {
       q = func_0009C7A0(s, &D_001D2968, 0);
       anim_play(s + 0x64, 2, q[0], q[1], q[2], 0.2f);
       D_00323F20 = 2;

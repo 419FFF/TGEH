@@ -14,7 +14,7 @@ void func_000156D0(char* object)
     void func_000120B0(void*, float, int, int);
     int* func_0009C7A0(...);
     void anim_play(...);
-    int func_000A2370(...);
+    int anim_is_playing(...);
     void func_00115170(...);
     void func_0012E6D0(...);
     void func_00110060(...);
@@ -66,7 +66,7 @@ void func_000156D0(char* object)
         state[0] = 4;
     }
     case 4:
-        if (!func_000A2370(object + 0x64)) {
+        if (!anim_is_playing(object + 0x64)) {
             int first[16], last[16], matrix[16], direction[3];
             int* position = matrix + 12;
             int* clip = func_0009C7A0(object, &D_001D2A74, 0);
@@ -147,7 +147,7 @@ void func_000156D0(char* object)
         break;
     }
     case 6:
-        if (!func_000A2370(object + 0x64))
+        if (!anim_is_playing(object + 0x64))
             state[0] = 7;
         break;
     }

@@ -123,7 +123,7 @@ void chase_enemy_update(int p)
   int anim_play(...);
   char chase_enemy_can_reach_player(...);
   int func_00046F90(...);
-  int func_000A2370(...);
+  int anim_is_playing(...);
   char func_000471B0(...);
   int func_000492F0(...);
   float func_000A2310(...);
@@ -176,7 +176,7 @@ void chase_enemy_update(int p)
     }
     break;
   case 2:
-    if (func_000A2370(p + 100) == 0) {
+    if (anim_is_playing(p + 100) == 0) {
       *s = 0;
     }
     break;
@@ -224,7 +224,7 @@ void chase_enemy_update(int p)
     }
     break;
   case 8:
-    if (func_000A2370(p + 100) == 0) {
+    if (anim_is_playing(p + 100) == 0) {
       *(undefined4 *)(s[0xf] + 0x604) = 2;
       *s = 4;
       func_00099EB0(p + 0x170);
@@ -270,7 +270,7 @@ void chase_enemy_update(int p)
       func_001100A0(*(int *)(p + 0x2c), vec);
       func_000124E0(p, vec[0], *(int *)s[9], 0x41700000);
     }
-    if (func_000A2370(p + 100) == 0) {
+    if (anim_is_playing(p + 100) == 0) {
       *s = 4;
       *(undefined4 *)(s[0xf] + 0x604) = 2;
     }

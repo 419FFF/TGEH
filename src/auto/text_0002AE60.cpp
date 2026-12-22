@@ -21,7 +21,7 @@ void func_00110000(...);
 void func_00110330(...);
 char func_00103130(...);
 float func_00131250(float);
-int func_000A2370(...);
+int anim_is_playing(...);
 float func_000A2310(...);
 void func_00029CB0(...);
 void func_00088A50(...);
@@ -238,7 +238,7 @@ void func_0002AE60(int obj)
     }
     switch (s[5]) {
     case 1:
-        if (func_000A2370(s[0x34] * 0x40 + s[0x32] + 0x34) == 0) {
+        if (anim_is_playing(s[0x34] * 0x40 + s[0x32] + 0x34) == 0) {
             if (*(char *)(s + 0x37)) {
                 func_00029CB0(obj);
             } else {

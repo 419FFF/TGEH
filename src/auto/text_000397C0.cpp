@@ -70,7 +70,7 @@ void __cdecl _func_000397C0(int a, int *p)
 }
 
 extern "C" char func_000B5650(int);
-extern "C" int func_000A2370(int);
+extern "C" int anim_is_playing(int);
 extern "C" void func_0008BFB0(int);
 extern "C" void func_00044E50();
 extern "C" void func_000E8780();
@@ -81,7 +81,7 @@ extern "C" char D_0031151C;
 extern "C" void func_00039960(int param_1, int *param_2)
 {
   if (func_000B5650(0xc)) {
-    if (func_000A2370(param_1 + 100) != 0) return;
+    if (anim_is_playing(param_1 + 100) != 0) return;
     if (D_0031151C) {
       *param_2 = 2;
       func_000E8780();
@@ -89,7 +89,7 @@ extern "C" void func_00039960(int param_1, int *param_2)
     }
   }
   else {
-    if (func_000A2370(param_1 + 100) != 0) return;
+    if (anim_is_playing(param_1 + 100) != 0) return;
     func_0008BFB0(0);
     if (D_00324B08 != 0 || D_00324B30 != 0) {
       func_00044E50();
@@ -196,7 +196,7 @@ void func_00039D30(int a,int *p) {
  extern int *D_00307D08; extern int D_00313AF8,D_00313A68,D_00313B34,D_00313AD0;
  extern float D_001D39B4,D_001D3B18;
  extern char D_002EDDE8; extern int D_00307DD8,D_003080FC,D_003080B8[16];
- void func_0012ED20(void*,void*,float); int func_000A2370(int);
+ void func_0012ED20(void*,void*,float); int anim_is_playing(int);
  int func_0006D7A0(int,int*,int*);
  int vi[3]; float *v=(float*)vi; __declspec(align(16)) int s[0x58];
  if(*(short*)(D_00307D08[4]+D_00313AF8*24+16)!=0) {
@@ -210,7 +210,7 @@ void func_00039D30(int a,int *p) {
  if(((float*)p)[0xc6]<((float*)p)[0xc7]){
  func_0012ED20(v,p+12,(float)((((float*)p)[0xc6]*((float*)p)[0xc5]+((float*)p)[0xc4])*D_001E461C));
  } else if(*(float*)(D_00307D08[4]+D_00313B34*24)!=D_001D27B8 || *(float*)(D_00307D08[4]+D_00313AD0*24)!=D_001D27B8)goto stop;
- if(func_000A2370(a+100)){
+ if(anim_is_playing(a+100)){
  float y=D_001E461C*((float*)p)[0x27]+v[1];
  for(int i=0;i<0x58;++i)s[i]=0;
  ((float*)s)[2]=y;s[1]=((int*)v)[0];s[0]=25;s[3]=((int*)v)[2];s[4]=0x41f00000;s[83]=(int)&D_002EDDE8;

@@ -17,7 +17,7 @@ void func_00042150(int param_1, int *param_2)
   float func_000A2310(int);
   void anim_play(int, int, int, int, int, int);
   void func_000A2350(int, float);
-  int func_000A2370(int);
+  int anim_is_playing(int);
   void func_000A1D10(int, int, int, void *, float, int);
   int func_000A1F50(int);
   void func_00036970(int, int *);
@@ -51,7 +51,7 @@ void func_00042150(int param_1, int *param_2)
     }
     break;
   case 1:
-    if (func_000A2370(param_1 + 0x64) == 0) {
+    if (anim_is_playing(param_1 + 0x64) == 0) {
       q = (int *)param_2[0xc6];
       if (q != 0)
         func_000A1D10(param_2[0xc4], 1, q[0], (void *)q[1], *(float *)&q[2], 0);

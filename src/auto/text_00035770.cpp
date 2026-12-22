@@ -26,7 +26,7 @@ void func_0012E6D0(float *, float *, float *);
 void func_0012E650(float *, float *);
 void func_0012ED20(float *, float *, float);
 void func_0012E5F0(float *, float *, float *);
-int func_000A2370(char *);
+int anim_is_playing(char *);
 void func_001105E0(int, float *, int);
 void func_00110000(int);
 float func_00131550(float);
@@ -148,7 +148,7 @@ void func_00035770(char *a, char *p)
         d = (float)(q[1] - q[0]);
         func_0012ED20(T, (float *)(p + 0x364), D_001D27B0 - ((float)q[1] - t) / d);
         func_0012E5F0((float *)(p + 0x40), (float *)(p + 0x370), T);
-        if (func_000A2370(a + 0x64))
+        if (anim_is_playing(a + 0x64))
             return;
         *(float *)(p + 0x40) = *(float *)(p + 0x37c);
         *(float *)(p + 0x44) = *(float *)(p + 0x380);
@@ -280,7 +280,7 @@ void func_00035770(char *a, char *p)
         func_00068DA0(R, X, 0);
         func_001105E0(*(int *)(a + 0x2c), R, 1);
         func_00011CB0((float *)(p + 0x10), R);
-        if (!func_000A2370(a + 0x64))
+        if (!anim_is_playing(a + 0x64))
             *(int *)p = 0x21;
         break;
     }

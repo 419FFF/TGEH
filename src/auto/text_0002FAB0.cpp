@@ -340,7 +340,7 @@ void func_000307D0(int param_1, undefined4 *param_2)
   extern undefined4 D_00313AD0;
   extern float D_001E461C;
   extern float D_001D2C00;
-  int func_000A2370(...);
+  int anim_is_playing(...);
   extern float D_001D27B8;
   int func_0002D450(...);
   extern undefined D_001D3E28;
@@ -379,7 +379,7 @@ void func_000307D0(int param_1, undefined4 *param_2)
   fVar3 = D_001E461C + (float)*(float*)((char*)param_2+0x310);
   *(float*)((char*)param_2+0x310) = fVar3;
   if (!(fVar3 <= D_001D2C00)) {
-    iVar4 = func_000A2370(param_1 + 100);
+    iVar4 = anim_is_playing(param_1 + 100);
     if (((iVar4 == 0) || (fVar1 != D_001D27B8)) || (fVar2 != D_001D27B8)) {
       *param_2 = 2;
       param_2[0x27] = 0;

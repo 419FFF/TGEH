@@ -19,7 +19,7 @@ void func_0001A000(int p)
   void func_00045C20(int, int, int);
   int func_000463C0(int, void *, int);
   void func_000476A0(int *, int *, int *);
-  int func_000A2370(int);
+  int anim_is_playing(int);
   void func_00046F90(int, int, float, int, int, int);
   int func_000492F0(int, int *, int *);
   char func_000471B0(int, int *, int);
@@ -91,7 +91,7 @@ void func_0001A000(int p)
     target = ((float *)s)[0x27];
     break;
   case 2:
-    if (func_000A2370(p + 100) == 0)
+    if (anim_is_playing(p + 100) == 0)
     {
       func_00046F90(s[3], *(int *)s[6], D_001E461C, s[0x28], 0x3f800000, 0);
       v = (int *)s[4];
@@ -164,7 +164,7 @@ void func_0001A000(int p)
     *s = 7;
     anim_play(p + 100, 1, v[0], v[1], v[2], 0x3e4ccccd);
   case 7:
-    if (func_000A2370(p + 100) == 0)
+    if (anim_is_playing(p + 100) == 0)
     {
       if (flags & 4)
       {
@@ -187,7 +187,7 @@ void func_0001A000(int p)
       ((float *)s)[0x2c] = t;
     break;
   case 8:
-    if (func_000A2370(p + 100) == 0)
+    if (anim_is_playing(p + 100) == 0)
     {
       func_00045CC0(s[3], s + 0x29);
       func_00045D00(s[3], s + 0x29);

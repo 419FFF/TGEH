@@ -9,7 +9,7 @@ extern char _D_00307CF8,_D_001D2940;
 char _func_0007D5B0(...),_func_000471B0(...),_func_0004F7D0(...);
 unsigned int _func_00131310(...);
 float _func_0012E840(...);
-int _func_00103990(...),_func_000120B0(...),anim_play(...),_func_00056D50(...),_func_00056C00(...),_func_000A2370(...),_func_0009CC90(...),_func_00047DA0(...),_func_0012F120(...),_func_000475E0(...),_func_0004F0F0(...),_func_001105E0(...);
+int _func_00103990(...),_func_000120B0(...),anim_play(...),_func_00056D50(...),_func_00056C00(...),anim_is_playing(...),_func_0009CC90(...),_func_00047DA0(...),_func_0012F120(...),_func_000475E0(...),_func_0004F0F0(...),_func_001105E0(...);
 
 
 struct V4_1FF10 { unsigned int a, b, c, d; };
@@ -85,7 +85,7 @@ int func_00046EB0(...);
 extern undefined4 D_001E461C;
 int func_0004F290(...);
 int func_00047960(...);
-int func_000A2370(...);
+int anim_is_playing(...);
 int func_000471B0(...);
 int func_0004F910(...);
 int func_0004ECC0(...);
@@ -173,7 +173,7 @@ if (D_00307D6C == '\0') {
 uVar5 = func_00047960(param_1,iVar1 + 0x6c,*(undefined4 *)(iVar1 + 0x90),
 *(undefined4 *)(iVar1 + 0x84),1,0);
 local_74 = 1;
-iVar6 = func_000A2370(param_1 + 100);
+iVar6 = anim_is_playing(param_1 + 100);
 if (iVar6 == 0) {
 puVar2 = *(undefined4 **)(iVar1 + 0x50);
 anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
@@ -443,7 +443,7 @@ void func_000200C0(int param_1)
   *((char*)damage+0x24) = 0;
   switch(*(undefined4 *)(iVar1 + 4)) {
   case 2:
-    iVar8 = _func_000A2370(param_1 + 100);
+    iVar8 = anim_is_playing(param_1 + 100);
     if (iVar8 == 0) {
       iVar8 = _func_0009CC90(param_1,((undefined *)&_D_001D2940))+0x54;
       *(undefined4 *)(iVar1 + 0x74) = *(undefined4 *)(iVar8);

@@ -65,7 +65,7 @@ void _func_00033000(void *a, char *s)
   int func_0005CCF0(...);
   void anim_play(int, int, int, int, int, float);
   int func_0012F610(...);
-  int func_000A2370(int);
+  int anim_is_playing(int);
   float func_000A2310(int);
   int func_0012F010(...);
   void func_0012F970(void *, float);
@@ -265,7 +265,7 @@ void _func_00033000(void *a, char *s)
     }
     break;
   case 4:
-    if (func_000A2370((int)a + 0x64) == 0)
+    if (anim_is_playing((int)a + 0x64) == 0)
     {
       if (BLD(s, 0x3a0) == 'l')
       {
@@ -359,7 +359,7 @@ void _func_00033000(void *a, char *s)
     func_0012ECA0(pos, t);
     func_0012F610(pos, s + 0x360);
     func_0012E650(s + 0x40, pos);
-    if (func_000A2370(pa) == 0)
+    if (anim_is_playing(pa) == 0)
     {
       func_00011CB0(s + 0x310, s + 0x360);
       func_00011CB0(s + 0x10, s + 0x310);
@@ -405,7 +405,7 @@ void _func_00033000(void *a, char *s)
     }
     break;
   case 7:
-    if (func_000A2370((int)a + 0x64) == 0)
+    if (anim_is_playing((int)a + 0x64) == 0)
     {
       anim = func_0009C7A0(a, &D_001D3DE0, 0);
       anim_play((int)a + 0x64, 2, anim[0], anim[1], anim[2], 0);
@@ -420,7 +420,7 @@ void _func_00033000(void *a, char *s)
     break;
   case 9:
     pa = (int)a + 0x64;
-    if (func_000A2370(pa) == 0 &&
+    if (anim_is_playing(pa) == 0 &&
         *(float *)((char *)ILD(D_00307D08, 0x10) + D_00313AAC * 0x18) == 0.0f)
     {
       anim = func_0009C7A0(a, &D_001D4058, 0);
@@ -430,7 +430,7 @@ void _func_00033000(void *a, char *s)
     }
     break;
   case 10:
-    if (func_000A2370((int)a + 0x64) == 0)
+    if (anim_is_playing((int)a + 0x64) == 0)
     {
       anim = func_0009C7A0(a, &D_001D4024, 0);
       anim_play((int)a + 0x64, 1, anim[0], anim[1], anim[2], 0.2f);
@@ -471,14 +471,14 @@ void func_00033E10(int *p2, int *p1)
   extern unsigned char D_0031151C;
   int _func_000824C0(...);
   extern int D_001D4120;
-  int _func_000A2370(...);
+  int anim_is_playing(...);
   int _func_00044E50(...);
   int _func_0009C7A0(...);
   int anim_play(...);
   char ok;
   D_003080FC = *((int *) (((char *) p1) + 0x320));
   ok = 0;
-  if (_func_000A2370(((int) p2) + 0x64) == 0)
+  if (anim_is_playing(((int) p2) + 0x64) == 0)
     ok = 1;
   switch (*((unsigned char *) (((char *) p1) + 0x330)))
   {

@@ -204,7 +204,7 @@ void func_0001B3F0(int param_1)
 
 void _func_0001B400(int param_1)
 {
-  int _func_000A2370(...);
+  int anim_is_playing(...);
   extern float _D_00307DB4;
   extern float _D_001D27B0;
   extern int _D_0030C630[];
@@ -228,7 +228,7 @@ void _func_0001B400(int param_1)
     _func_00088A50(*(int *)(param_1 + 0x2c), *(float *)(param_1 + 0x11c) - _D_00307DB4);
     return;
   case 1:
-    iVar2 = _func_000A2370(*(int *)(param_1 + 0x118) * 0x40 + 0x34 + *(int *)(param_1 + 0x114));
+    iVar2 = anim_is_playing(*(int *)(param_1 + 0x118) * 0x40 + 0x34 + *(int *)(param_1 + 0x114));
     if (iVar2 == 0) {
       *(short *)(param_1 + 0x110) = 2;
       *(float *)(param_1 + 0x11c) = _D_00307DB4 + _D_001D27B0;

@@ -22,7 +22,7 @@ int func_000463C0(int, void *, int);
 void func_0004F290(int);
 char func_0004F9B0(int, char *, int);
 void func_0004F6A0(int, char *, void *);
-int func_000A2370(int);
+int anim_is_playing(int);
 void func_00046EB0(int, float, float, int, float, void *);
 float func_00012070(float, float);
 void func_00047040(int);
@@ -123,7 +123,7 @@ void _func_00053430(int a, char *s)
         SI(0x180) = SI(0x140);
         break;
     case 0x2e:
-        if (func_000A2370(a + 0x64) == 0) {
+        if (anim_is_playing(a + 0x64) == 0) {
             SI(0x150) = 0;
             SF(0x154) = func_00131760() * SF(0x78) + SF(0x7c);
             p = SP(0x48);
@@ -146,7 +146,7 @@ void _func_00053430(int a, char *s)
         func_0004F290(a);
         break;
     case 0x30:
-        if (func_000A2370(a + 0x64) != 0)
+        if (anim_is_playing(a + 0x64) != 0)
             break;
     to31:
         SI(0x98) = 0x31;
@@ -195,7 +195,7 @@ void _func_00053430(int a, char *s)
         }
         flags2 = func_00047960(a, s + 0x6c, SI(0x90), SI(0x84), 1, 0);
         sent = 1;
-        if (func_000A2370(a + 0x64) == 0) {
+        if (anim_is_playing(a + 0x64) == 0) {
             p = SP(0x50);
             anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
         }
@@ -286,7 +286,7 @@ void _func_00053430(int a, char *s)
         }
         break;
     case 0x34:
-        if (func_000A2370(a + 0x64) == 0) {
+        if (anim_is_playing(a + 0x64) == 0) {
             p = SP(0x48);
             anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.1f);
         }
@@ -358,7 +358,7 @@ void _func_00053430(int a, char *s)
             else
                 SF(0x158) = target;
         }
-        if (func_000A2370(a + 0x64) == 0) {
+        if (anim_is_playing(a + 0x64) == 0) {
             if (flags & 4) {
                 SI(0x98) = 0x35;
                 break;
@@ -398,7 +398,7 @@ void _func_00053430(int a, char *s)
             SF(0x13c) = W[1];
             SF(0x140) = W[2];
         }
-        if (func_000A2370(a + 0x64) != 0)
+        if (anim_is_playing(a + 0x64) != 0)
             break;
         if ((flags & 8) && SI(0x30) != 0) {
             if (*(float *)(S68 + 0x600) < D_001D29D8)
@@ -411,7 +411,7 @@ void _func_00053430(int a, char *s)
         SI(0x98) = 0x32;
         break;
     case 0x39:
-        if (func_000A2370(a + 0x64) != 0)
+        if (anim_is_playing(a + 0x64) != 0)
             break;
         *(char *)(a + 0x175) = 0;
         func_00045D00(S68, s + 0x138);
@@ -438,7 +438,7 @@ void _func_00053430(int a, char *s)
         func_0004FF10(a, s);
         break;
     case 0x3e:
-        if (func_000A2370(a + 0x64) == 0) {
+        if (anim_is_playing(a + 0x64) == 0) {
             p = SP(0x48);
             anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
         }

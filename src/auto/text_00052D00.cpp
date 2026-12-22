@@ -19,7 +19,7 @@ void npc_patrol_update(int param_1, int param_2)
   int func_00046F90(...);
   extern undefined4 D_001E461C;
   char func_0004F9B0(...);
-  int func_000A2370(...);
+  int anim_is_playing(...);
   int func_0004F910(...);
   int func_00046300(...);
   int func_00045AF0(...);
@@ -69,7 +69,7 @@ void npc_patrol_update(int param_1, int param_2)
     }
     break;
   case 0x25:
-    iVar5 = func_000A2370(param_1 + 100);
+    iVar5 = anim_is_playing(param_1 + 100);
     if (iVar5 == 0) {
       *(undefined4 *)(param_2 + 0x98) = 0x23;
     }
@@ -141,7 +141,7 @@ void npc_patrol_update(int param_1, int param_2)
     }
     break;
   case 0x2a:
-    iVar5 = func_000A2370(param_1 + 100);
+    iVar5 = anim_is_playing(param_1 + 100);
     if (iVar5 != 0) goto _L000531C9;
     *(undefined1 *)(param_1 + 0x175) = 0;
     func_00110060(*(undefined4 *)(g_player + 0x2c),t.m);
@@ -160,7 +160,7 @@ LAB_000024bd:
     break;
   case 0x2b:
 _L000531C9:
-    iVar5 = func_000A2370(param_1 + 100);
+    iVar5 = anim_is_playing(param_1 + 100);
     if (iVar5 == 0) {
       *(undefined1 *)(param_1 + 0x175) = 0;
       puVar1 = *(undefined4 **)(param_2 + 4);

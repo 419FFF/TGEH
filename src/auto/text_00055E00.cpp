@@ -37,7 +37,7 @@ void _func_00055E30(int value, char *object)
 void func_000567A0(char* actor)
 {
     extern float D_001E461C, D_001D5164, D_001D5160, D_001D515C, D_001D4F88, D_001D27EC;
-    int func_000A2370(void*);
+    int anim_is_playing(void*);
     void anim_play(void*, int, unsigned, unsigned, unsigned, float);
     float func_000A2310(void*);
     char func_0004F9B0(char*, char*, int);
@@ -59,7 +59,7 @@ void func_000567A0(char* actor)
     char* transform;
     switch (*(int*)(state + 0x98)) {
     case 14:
-        if (func_000A2370(actor + 0x64) == 0) {
+        if (anim_is_playing(actor + 0x64) == 0) {
             unsigned* anim = *(unsigned**)(state + 0x48);
             anim_play(actor + 0x64, 2, anim[0], anim[1], anim[2], 0.1f);
             *(int*)(state + 0x98) = 13;

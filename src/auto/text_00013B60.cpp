@@ -6,7 +6,7 @@ struct Vec13B60 { float x, y, z; };
 #pragma optimize("t", on)
 void func_00013B60(int p)
 {
- int func_0007E470(...), anim_play(...), func_00047960(...), func_001100A0(...), func_0012F7A0(...), func_0012ECA0(...), func_000A2370(...), func_00110060(...), func_0009C7A0(...), func_0003F820(...);
+ int func_0007E470(...), anim_play(...), func_00047960(...), func_001100A0(...), func_0012F7A0(...), func_0012ECA0(...), anim_is_playing(...), func_00110060(...), func_0009C7A0(...), func_0003F820(...);
  float func_0012EA60(...); char func_00012120(...);
  extern float D_001D27B8, D_001E461C;
  extern int g_player;
@@ -44,7 +44,7 @@ void func_00013B60(int p)
  case 3: break;
  default: goto done;
  }
- if (!func_000A2370(p+100)) { *s=0; s[10]=s[11]; *(char*)(p+0x174)=0; return; }
+ if (!anim_is_playing(p+100)) { *s=0; s[10]=s[11]; *(char*)(p+0x174)=0; return; }
  func_00110060(*(int*)(p+0x2c),m);
  v=(int*)func_0009C7A0(p,&D_001D2878,0);
  if(v) flag=(unsigned char)(int)*(float*)v; else flag=1;
@@ -125,7 +125,7 @@ void func_00013FB0(int param_1)
   float func_00012070(int, float);
   extern float D_001D29E0;
   extern float D_001D29DC;
-  int func_000A2370(...);
+  int anim_is_playing(...);
   extern float D_001D29D8;
   int func_00047040(...);
   int func_0012ED20(void *, int, float);
@@ -275,7 +275,7 @@ LAB_00002600:
       *(float *)(piVar1 + 0x57) = *(float *)(piVar1 + 0x57) - D_001D29E0;
     else
       *(float *)(piVar1 + 0x57) = local_7c;
-    iVar5 = func_000A2370(param_1 + 100);
+    iVar5 = anim_is_playing(param_1 + 100);
     if (iVar5 != 0) break;
     func_0004F290(param_1);
     *piVar1 = 6;
@@ -301,7 +301,7 @@ LAB_00002600:
       piVar1[0x50] = local_70;
       piVar1[0x51] = local_6c;
     }
-    iVar5 = func_000A2370(param_1 + 100);
+    iVar5 = anim_is_playing(param_1 + 100);
     if (iVar5 != 0) break;
     iVar5 = piVar1[0x9d];
     piVar1[0x9d] = iVar5 + 1;
@@ -338,7 +338,7 @@ _L00014609:
     fVar3 = D_001E461C + *(float *)(piVar1 + 0x55);
     *(float *)(piVar1 + 0x55) = fVar3;
     if (fVar3 < *(float *)(piVar1 + 0x56)) {
-      iVar5 = func_000A2370(param_1 + 100);
+      iVar5 = anim_is_playing(param_1 + 100);
       if (iVar5 == 0) {
         puVar2 = (undefined4 *)piVar1[0x15];
         anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
@@ -397,11 +397,11 @@ LAB_00002c3a:
     func_0001E500();
     *piVar1 = 10;
 _L00014522:
-    iVar5 = func_000A2370(param_1 + 100);
+    iVar5 = anim_is_playing(param_1 + 100);
     if (iVar5 != 0) break;
     *piVar1 = 6;
 _L0001453C:
-    iVar5 = func_000A2370(param_1 + 100);
+    iVar5 = anim_is_playing(param_1 + 100);
     if (iVar5 != 0) break;
     *(undefined1 *)(param_1 + 0x175) = 0;
     func_00045AF0(param_1,piVar1[0x15],1);

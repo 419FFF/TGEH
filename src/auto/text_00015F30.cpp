@@ -39,7 +39,7 @@ void func_00015F30(char *a)
   float func_0012EA60(float *);
   float func_00047510(float, float);
   unsigned int func_00047960(char *, char *, int, int, int, int);
-  int func_000A2370(char *);
+  int anim_is_playing(char *);
   void func_0012F5B0(float *, float *, float *);
   void func_0012E590(float *, float *);
   void func_001105E0(int, float *, int);
@@ -131,7 +131,7 @@ void func_00015F30(char *a)
     s->state = 3;
     break;
   case 3:
-    if (func_000A2370(a + 0x64))
+    if (anim_is_playing(a + 0x64))
       break;
     func_00110060(*(int *)(a + 0x2c), m);
     func_0012F5B0(v, s->dir, m);
@@ -236,7 +236,7 @@ void func_00015F30(char *a)
       s->state = 4;
     break;
   case 9:
-    if (func_000A2370(a + 0x64))
+    if (anim_is_playing(a + 0x64))
       break;
     func_00045D00(s->path, s->pos);
     func_00045C20(s->path, 1, 0);

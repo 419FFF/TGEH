@@ -27,7 +27,7 @@ void func_00021500(int o)
  extern char D_001D32A0; extern int g_player;
  int func_00110330(...); int *func_0009C7A0(...); float func_00131760(...);
  int func_0012ED20(void *,void *,float); int func_0012E590(...),func_0012F120(...),func_0012FE20(...),func_001105E0(...);
- char func_00012360(...); int func_00021410(...),func_00020D20(...),func_00110000(...),func_000A2370(...); int func_00088A50(int,float,int);
+ char func_00012360(...); int func_00021410(...),func_00020D20(...),func_00110000(...),anim_is_playing(...); int func_00088A50(int,float,int);
  float func_000A2310(...);
  int *s=*(int **)(o+0x110); float *f=(float *)s; State21500 *state=(State21500*)s;
  float z,y,t; float timer; int v[3],w[3]; __declspec(align(16)) int m[16]; int *p;
@@ -76,7 +76,7 @@ void func_00021500(int o)
  if(timer<=(double)D_001D27B8) func_00020D20(o);
  return;
  case 1:
- if(!func_000A2370(s[48]+s[49]*64+0x34)) {
+ if(!anim_is_playing(s[48]+s[49]*64+0x34)) {
  s[1]=2;func_00021430(o,1);
  if(s[0]==1) {
  func_00020D20(o);s[1]=0;

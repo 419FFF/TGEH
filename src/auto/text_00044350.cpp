@@ -23,7 +23,7 @@ uint func_00044350(int param_1)
   int func_00047510(...);
   int func_000471B0(...);
   int func_00047040(...);
-  int func_000A2370(...);
+  int anim_is_playing(...);
   int func_0012ED20(...);
   int func_0012E5F0(...);
   int func_00047260(...);
@@ -181,7 +181,7 @@ uint func_00044350(int param_1)
     goto LAB_00002754;
   case 5:
 LAB_00002748:
-    iVar7 = func_000A2370(param_1 + 100);
+    iVar7 = anim_is_playing(param_1 + 100);
     if (iVar7 != 0) break;
 LAB_00002754:
     *puVar1 = 0;

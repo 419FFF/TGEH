@@ -8,7 +8,7 @@ extern unsigned int _D_001E4618;
 extern float _D_001D27B8,_D_001E461C,_D_001D39B4,_D_001D3B18,_D_002EE848,_D_001D3E00,_D_001D2B64,_D_002EE850,_D_001D3F90,_D_001D290C,_D_001D3B2C;
 extern char _D_002EDDE8,_D_001D3FC4;
 float _func_000A2310(...);
-int _func_0012E6D0(...),_func_0012ECA0(int*,float),_func_0012E590(...),_func_000A2370(...),anim_play(...),_func_0002E300(...),_func_0006D7A0(...);
+int _func_0012E6D0(...),_func_0012ECA0(int*,float),_func_0012E590(...),anim_is_playing(...),anim_play(...),_func_0002E300(...),_func_0006D7A0(...);
 char _func_00011D20(...);
 
 
@@ -280,7 +280,7 @@ void __cdecl _func_00036B40(int a, int *p)
   int func_000A21A0(...);
   float func_000A2310(int);
   int func_000A2350(int, float);
-  int func_000A2370(...);
+  int anim_is_playing(...);
   int func_000A1D10(...);
   int func_000A1F50(...);
   int func_000A1C00(...);
@@ -298,7 +298,7 @@ void __cdecl _func_00036B40(int a, int *p)
     }
     break;
   case 1:
-    if (func_000A2370(a + 100) == 0) {
+    if (anim_is_playing(a + 100) == 0) {
       int *q = (int *)p[0xc6];
       func_000A1D10(p[0xc4], 1, q[0], q[1], q[2], 0);
       p[0xc5] = 2;
@@ -381,7 +381,7 @@ ratio=(frame-(long double)*(float*)(p+0xd0))/((long double)p[0xc6]-(long double)
 _func_0012E6D0(v,p+199,p+0xca);_func_0012ECA0(v,ratio);_func_0012E590(v,p+0xca);
 *(int*)(a+0xf4)=v[0];*(int*)(a+0xf8)=v[1];*(int*)(a+0xfc)=v[2];
 *(float*)(a+0xec)=-((long double)*(float*)(p+0xcb)-(long double)*(float*)(p+200))*ratio+*(float*)(p+0xd2);
-if(!_func_000A2370(a+100) && (long double)*(float*)(*(int*)(_D_00307D08+0x10)+_D_00313A68*24)==_D_001D27B8){
+if(!anim_is_playing(a+100) && (long double)*(float*)(*(int*)(_D_00307D08+0x10)+_D_00313A68*24)==_D_001D27B8){
 p[0xc4]=1;int* v=(int*)p[0xc5];anim_play(a+100,1,p[0xc6],v[1],v[2],0);
 }
 long double speed=-(long double)_D_001E461C*_D_001D39B4+*(float*)(p+39);

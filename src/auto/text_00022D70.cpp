@@ -11,7 +11,7 @@ extern float _D_001E461C,_D_001D27B8,_D_001D27B0;
 extern int _D_001D2950,_D_001D34FC,_D_001D34E0,_D_001D3448,_D_0000FFFF,_D_0030809C;
 int _func_00099EB0(...),_func_00022BD0(...),_func_000A1D10(...),_func_00110420(...),_func_000F8F40(...),_func_00110480(...),_func_000A1F50(...),anim_play(...),_func_00115100(...),_func_00115170(...),_func_00110060(...),_func_0012F2E0(...),_func_00130590(...),_func_001105E0(...),_func_00110330(...),_func_00110000(...),_func_000F8FA0(...),_func_00014DB0(...);
 float _func_000A1EE0(...);
-int _func_000120B0(...),_func_0004F290(...),_func_00014D90(...),_func_00047960(...),_func_0004F1D0(...),_func_000A2370(...),_func_000473B0(...),_func_0012F120(...),_func_00068DA0(...),_func_0013E469(...),_func_00103210(...),_func_00103990(...),_func_0012F5B0(...),_func_0012E590(...),_func_00069540(...),_func_0012F7A0(...),_func_00069E60(...),_func_0012E6D0(...),_func_0012F610(...),_func_0012E650(...);
+int _func_000120B0(...),_func_0004F290(...),_func_00014D90(...),_func_00047960(...),_func_0004F1D0(...),anim_is_playing(...),_func_000473B0(...),_func_0012F120(...),_func_00068DA0(...),_func_0013E469(...),_func_00103210(...),_func_00103990(...),_func_0012F5B0(...),_func_0012E590(...),_func_00069540(...),_func_0012F7A0(...),_func_00069E60(...),_func_0012E6D0(...),_func_0012F610(...),_func_0012E650(...);
 float _func_00011D40(...),_func_00022C10(...),_func_000A2310(...),_func_00012070(...),_func_00131210(...);
 extern int D_001D34CC,D_001D34B4,D_001D3498,D_001D347C,D_001D3468,D_001D3454,D_001D3430,D_001D3408,D_001D3420,D_001D2B50,D_001D2C4C;
 struct S70 { int d[0x1c]; };
@@ -71,7 +71,7 @@ void func_00022D70(int a, int *p)
         p[0] = 3;
     case 3:
         _func_00022C10(a, p);
-        if (_func_000A2370(a + 0x64))
+        if (anim_is_playing(a + 0x64))
             return;
         v = (int *)_func_0009C7A0(a, &D_001D347C, 1);
         anim_play(a + 0x64, 2, v[0], v[1], v[2], 0x3e4ccccd);
@@ -79,7 +79,7 @@ void func_00022D70(int a, int *p)
         p[0xb3] = 0;
         return;
     case 4:
-        if (!_func_000A2370(a + 0x64)) {
+        if (!anim_is_playing(a + 0x64)) {
             v = (int *)_func_0009C7A0(a, &D_001D347C, 1);
             anim_play(a + 0x64, 2, v[0], v[1], v[2], 0x3e4ccccd);
         }
@@ -156,7 +156,7 @@ void func_00022D70(int a, int *p)
         *(float *)&p[0xb8] = d / ((float)(unsigned int)(v[1] - v[0]) / *(float *)&v[2]);
         p[0] = 6;
     case 6:
-        if (!_func_000A2370(a + 0x64)) {
+        if (!anim_is_playing(a + 0x64)) {
             p[0] = 0;
             p[0xb7] = p[0xb6];
         } else {

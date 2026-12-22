@@ -60,9 +60,9 @@ int func_0012E750(...);
 int func_00056D50(...);
 int func_0009CC90(...);
 float func_0012E7B0(...);
-int func_000A2370(...);
+int anim_is_playing(...);
 int func_00056C00(...);
-void _func_00057F50(int p){extern char D_001D2C3C;int s=*(int*)(p+0x110);switch(*(int*)(s+0x254)){case 0:*(int*)s=2;func_0012E750(s+0x6c);func_00056D50(p,s);*(int*)(s+0x254)=1;case 1:if(*(char*)(p+0x174)){*(int*)(s+0x254)=2;*(char*)(p+0x174)=0;}break;case 2:{*(int*)(s+0x254)=3;int a=func_0009CC90(p,&D_001D2C3C)+0x54;*(int*)(s+0x6c)=*(int*)a;*(int*)(s+0x70)=*(int*)(a+4);*(int*)(s+0x74)=*(int*)(a+8);}case 3:(void)func_0012E7B0(s+0x138,s+0x290);break;case 4:{int a=func_000A2370(p+0x64);if(!a)*(int*)*(int*)(s+0x2a0)=0;}}if(*(int*)(s+0x254)!=4)func_00056C00(p,s);}
+void _func_00057F50(int p){extern char D_001D2C3C;int s=*(int*)(p+0x110);switch(*(int*)(s+0x254)){case 0:*(int*)s=2;func_0012E750(s+0x6c);func_00056D50(p,s);*(int*)(s+0x254)=1;case 1:if(*(char*)(p+0x174)){*(int*)(s+0x254)=2;*(char*)(p+0x174)=0;}break;case 2:{*(int*)(s+0x254)=3;int a=func_0009CC90(p,&D_001D2C3C)+0x54;*(int*)(s+0x6c)=*(int*)a;*(int*)(s+0x70)=*(int*)(a+4);*(int*)(s+0x74)=*(int*)(a+8);}case 3:(void)func_0012E7B0(s+0x138,s+0x290);break;case 4:{int a=anim_is_playing(p+0x64);if(!a)*(int*)*(int*)(s+0x2a0)=0;}}if(*(int*)(s+0x254)!=4)func_00056C00(p,s);}
 
 void func_00058040(int p) {
  extern int D_00307D10; int func_000487A0(...); int func_00116FB0(...);
@@ -117,7 +117,7 @@ void _func_00058200(int param_1)
     int anim_play(...);
     int func_00110060(...);
     int func_000124E0(...);
-    int func_000A2370(...);
+    int anim_is_playing(...);
     float func_00011D40(...);
     int func_000120B0(...);
     extern float D_001E461C, D_001D27B8, D_001D280C;
@@ -191,7 +191,7 @@ L_next:
     case 10:
         func_00110060(*(int *)(param_1 + 0x2c), matrix);
         func_000124E0(param_1, matrix, *(int *)piVar1[6], 0x41700000);
-        iVar6 = func_000A2370(param_1 + 100);
+        iVar6 = anim_is_playing(param_1 + 100);
         if (iVar6 == 0) {
             bVar4 = (unsigned char)func_00047960(param_1, piVar1 + 8, 0, 0, 1, 0);
             *piVar1 = (-(unsigned int)((bVar4 & 2) != 0) & 5) + 4;

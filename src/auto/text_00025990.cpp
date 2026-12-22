@@ -130,7 +130,7 @@ void func_00025C00(int param_1)
   int func_00045F80(...);
   int func_00046F90(...);
   int func_0004F1D0(...);
-  int func_000A2370(...);
+  int anim_is_playing(...);
   int anim_play(...);
   int func_0004F910(...);
   int func_0004ECC0(...);
@@ -327,7 +327,7 @@ _L000260EE:
       piVar1[0x27] = 0x31;
       goto LAB_00002784;
     }
-    iVar4 = func_000A2370(param_1 + 100);
+    iVar4 = anim_is_playing(param_1 + 100);
     if (iVar4 == 0) {
       puVar6 = (undefined4 *)piVar1[0x15];
       anim_play(param_1 + 100,2,*puVar6,puVar6[1],puVar6[2],0x3e4ccccd);

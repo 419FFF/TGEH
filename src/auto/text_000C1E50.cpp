@@ -76,7 +76,7 @@ void func_000C1E50(void)
     void func_00047DA0(int *, int, float, int, float, void *);
     char func_00047840(int *, void *);
     void func_000480E0(int, int);
-    int func_000A2370(int);
+    int anim_is_playing(int);
     int func_000C1E00(int *);
     void anim_play(int, int, float, float, float, float);
     void func_000A1D10(int, int, float, float, float, float);
@@ -223,7 +223,7 @@ void func_000C1E50(void)
         s[0] = 7;
         return;
     case 7:
-        if (func_000A2370(obj + 0x64) == 0) {
+        if (anim_is_playing(obj + 0x64) == 0) {
             s[0] = 8;
             SI(0x2e4) = 0;
         }
@@ -296,7 +296,7 @@ void func_000C1E50(void)
         } else
             D_00314EDC = 0;
         done = 0;
-        if (func_000A2370(obj + 0x64) == 0)
+        if (anim_is_playing(obj + 0x64) == 0)
             done = 1;
         if (!(SF(0x2c8) < D_00307DB4) && !SB(0x2dc))
             return;

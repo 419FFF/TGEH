@@ -71,7 +71,7 @@ void func_0003BD10(int param_1, int param_2)
 
 void func_0003BED0(int p1, int p2)
 {
-  int func_000A2370(...);
+  int anim_is_playing(...);
   int *func_0009C7A0(...);
   extern char D_001D3D3C, D_001D466C;
   int anim_play(...);
@@ -112,7 +112,7 @@ void func_0003BED0(int p1, int p2)
 
   switch (s[200]) {
   case 2:
-    if (func_000A2370(p1 + 0x64) != 0) return;
+    if (anim_is_playing(p1 + 0x64) != 0) return;
     s[0x27] = 0;
     loc[0] = 0; loc[1] = 0; loc[2] = 0;
     s[0] = 2;
@@ -127,7 +127,7 @@ void func_0003BED0(int p1, int p2)
     func_00110480(s[0xdf], *(int *)s[0xc9], 0);
     return;
   case 0:
-    if (func_000A2370(p1 + 0x64) != 0) return;
+    if (anim_is_playing(p1 + 0x64) != 0) return;
     s[200] = 1;
     pv = func_0009C7A0(p1, &D_001D3D3C, 0);
     anim_play(p1 + 0x64, 2, pv[0], pv[1], pv[2], 0);

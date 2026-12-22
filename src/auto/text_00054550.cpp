@@ -48,7 +48,7 @@ void func_000546E0(char *a, char *s)
   int func_0004F660(...);
   extern float D_001E461C;
   char func_0004F9B0(...);
-  int func_000A2370(...);
+  int anim_is_playing(...);
   int func_00046F90(...);
   int func_0004F910(...);
   int func_0004ECC0(...);
@@ -111,7 +111,7 @@ void func_000546E0(char *a, char *s)
     }
     break;
   case 0x59:
-    if (func_000A2370(a + 100) == 0) {
+    if (anim_is_playing(a + 100) == 0) {
       *(int *)(s + 0x98) = 0x57;
     }
     if (flags & 3) {
@@ -181,7 +181,7 @@ void func_000546E0(char *a, char *s)
     }
     break;
   case 0x5c:
-    if (func_000A2370(a + 100) != 0) break;
+    if (anim_is_playing(a + 100) != 0) break;
     v = *(int **)(s + 0x20);
     if (v != 0) {
       anim_play(a + 100, 1, v[0], v[1], v[2], 0x3e4ccccd);
@@ -190,7 +190,7 @@ void func_000546E0(char *a, char *s)
     }
     goto def;
   case 0x5d:
-    if (func_000A2370(a + 100) != 0) break;
+    if (anim_is_playing(a + 100) != 0) break;
   def:
     v = *(int **)(s + 4);
     anim_play(a + 100, 1, v[0], v[1], v[2], 0x3e4ccccd);

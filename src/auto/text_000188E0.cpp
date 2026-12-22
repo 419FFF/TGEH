@@ -165,7 +165,7 @@ void func_00018EB0(int param_1)
   extern int g_player, D_00307D04;
   int anim_play(...);
   float func_000A2310(...);
-  int func_000A2370(...);
+  int anim_is_playing(...);
   int func_000A22D0(...);
   int func_00045D00(...);
   int func_00045C20(...);
@@ -244,7 +244,7 @@ void func_00018EB0(int param_1)
       } else {
         bVar3 = false;
       }
-      if (func_000A2370(param_1 + 100) != 0) goto done;
+      if (anim_is_playing(param_1 + 100) != 0) goto done;
       puVar5 = (int *)puVar1[0x21];
       *puVar1 = 3;
       anim_play(param_1 + 100, 2, puVar5[0], puVar5[1], puVar5[2], 0x3e4ccccd);

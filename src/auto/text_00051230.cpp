@@ -27,7 +27,7 @@ float func_0012E940(Vec3 *);
 float func_0012EA60(Vec3 *);
 void func_0012ECA0(Vec3 *, float);
 void anim_play(char *, int, float, float, float, float);
-int func_000A2370(char *);
+int anim_is_playing(char *);
 char func_0004F1D0(char *);
 char func_0004F9B0(char *, char *, int);
 void func_0004F290(char *);
@@ -115,7 +115,7 @@ void func_00051230(int p1, int p2)
             I32(b, 0x98) = 8;
             break;
         }
-        if (!func_000A2370(a + 0x64))
+        if (!anim_is_playing(a + 0x64))
             I32(b, 0x98) = 3;
         break;
     case 6: {
@@ -130,7 +130,7 @@ void func_00051230(int p1, int p2)
             I32(b, 0x98) = 8;
             break;
         }
-        if (!func_000A2370(a + 0x64)) {
+        if (!anim_is_playing(a + 0x64)) {
             I32(b, 0x98) = 3;
             func_0004F290(a);
         }
@@ -142,7 +142,7 @@ void func_00051230(int p1, int p2)
         break;
     }
     case 10: {
-        int r = func_000A2370(a + 0x64);
+        int r = anim_is_playing(a + 0x64);
         if (!r) {
             U8(a, 0x174) = (char)r;
             I32(a, 0x160) = r;
@@ -211,7 +211,7 @@ void func_00051230(int p1, int p2)
             func_001155F0(I32(a, 0x98), mesh, rot);
             func_00116820();
             func_000124E0(a, matC + 8, **(int **)(b + 0x2c), 15.0f);
-            if (!func_000A2370(a + 0x64)) {
+            if (!anim_is_playing(a + 0x64)) {
                 I32(b, 0x98) = 3;
                 func_0004F290(a);
             }
