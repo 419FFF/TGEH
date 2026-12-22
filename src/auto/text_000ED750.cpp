@@ -199,8 +199,8 @@ void _func_000EDD30(float x0, float y0, float x1, float y1, int icon)
     _func_000EDBC0(cx - sw, cy - sh, sw + cx, cy + sh, 0, icon);
 }
 #pragma optimize("", on)
-int __fastcall func_000EDE10(int a) {
-  int r = 0;
+static __declspec(noinline) int func_000EDE10(int a)
+{
   switch (a) {
   case 2: return 6;
   case 4: return 1;
@@ -209,8 +209,8 @@ int __fastcall func_000EDE10(int a) {
   case 7: return 4;
   case 8: return 5;
   case 9: return 7;
+  default: return 0;
   }
-  return r;
 }
 
 /* Part of func_000EE120, a caller of func_000EDE10: both were in one original file, where func_000EDE10
