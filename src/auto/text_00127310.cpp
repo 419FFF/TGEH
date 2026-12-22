@@ -261,9 +261,12 @@ char func_00127930(int param_1)
 int _func_00127A10(unsigned int n,void *src){int b=_func_00116070(_D_00331AD0,0x54);*(unsigned int*)(b+0x4c)=n;void *d=(void*)_func_00116A90(n,1,1);*(void**)(b+0x50)=d;memcpy(d,src,n);return b;}
 
 int func_00116FB0(int);
-int func_00127A60(int p)
+int _func_00127A60(volatile long long p)
 {
-  return func_00116FB0(*(int *)(p + 0x50));
+  volatile int new_var2;
+  int *new_var;
+  new_var = (int *) (p + 0x50);
+  return _func_00116FB0(new_var2 = *new_var);
 }
 
 unsigned char func_00127A80(int param1, int param2)
@@ -292,17 +295,17 @@ void func_00127AC0(void)
   ++D_00331AD4;
 }
 
-unsigned int func_00127B10(unsigned char flags, unsigned int a2, int a3, unsigned int a4, int a5, unsigned int a6, int a7, unsigned int a8)
+unsigned int func_00127B10(PixelFormat127D60 format)
 {
-  unsigned int value;
-  unsigned int result;
-  if (flags & 0x20) { result = 8; goto done; }
-  if (flags & 0x40) { result = 4; goto done; }
-  value = a8 | a2 | a6 | a4;
-  if (value & 0xffff0000) { result = 0x20; goto done; }
-  result = (value & 0xff00) ? 16 : 8;
-done:
-  return result >> 3;
+  unsigned int bits;
+  if (format.flags & 0x20) bits = 8;
+  else if (format.flags & 0x40) bits = 4;
+  else {
+    unsigned int value = format.a | format.r | format.g | format.b;
+    if (value & 0xffff0000) bits = 32;
+    else bits = (value & 0xff00) ? 16 : 8;
+  }
+  return bits >> 3;
 }
 
 unsigned int *func_00127B70(unsigned int a1, unsigned int a2, unsigned char flags, unsigned int a4, int a5, unsigned int a6, int a7, unsigned int a8, int a9, unsigned int a10)
@@ -415,6 +418,7 @@ void func_00127D60(unsigned *p,PixelFormat127D60 format) {
  }
  memcpy(p,&format,36);func_00116FB0(oldData);
 }
+extern unsigned short D_0000FFFF;
 void _func_00127FF0(unsigned short *p)
 {
  int i;
