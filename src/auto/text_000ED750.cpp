@@ -160,7 +160,7 @@ static __declspec(noinline) void _func_000EDBC0(float x1, float y1, float x2, fl
   color[2] = 1.0f;
   color[3] = D_00324640;
   if (dim)
-    color[3] = D_00324640 * D_001D27EC;
+    color[3] = D_00324640 * 0.5f;
   if (D_001E59A4 == icon || (D_003246F8 > -1 && (&D_00324670)[D_003246F8 * 5] == icon)) {
     float grow = D_003246E0 * D_001D31C8;
     x1 -= grow;
