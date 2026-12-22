@@ -207,24 +207,17 @@ tail:
   }
   param_3[0] = 0;
 }
-int func_0006DEA0(void)
+static __declspec(noinline) int func_0006DEA0(const char *key)
 {
   extern int D_002F9C04;
   int func_0013F2E9(...);
   int *p = (int *) D_002F9C04;
   while (p)
   {
-    int *obj;
-    if (1)
-    {
-    }
-    if (func_0013F2E9(((int *) p[2])[3], 0) == 0)
-    {
+    if (func_0013F2E9(key, ((const char **) p[2])[3]) == 0)
       return *p;
-    }
     p = (int *) p[4];
   }
-
   return 0;
 }
 
