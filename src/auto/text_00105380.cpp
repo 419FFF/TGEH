@@ -94,12 +94,104 @@ static float D_003250A8[1];
   *(unsigned int *)((char *)&D_003250AC + offset) = param_4;
 }
 
-void _func_00105510(undefined4 param_1) {
-    extern int D_003250E4;
-    extern float *D_003250F8;
-    extern byte D_0032509C[1];
-    
-    D_003250E4 = D_003250E4 - 1;
+void func_00105510(char c, int *a, int *b, int color, int *e, int *g)
+{
+  extern int D_003250E4, D_003250F8;
+  extern char D_00325090, D_00325098;
+  extern int D_0032509C, D_003250A0, D_003250A4, D_003250A8, D_003250AC;
+  extern int D_00325100, D_00325104, D_00325108, D_0032510C;
+  extern int D_00332738, D_0033273C, D_00332740;
+  void func_00137A20(void);
+  void func_00137A60(int);
+  void func_00137A90(int, int);
+  int offset;
+  int x, y;
+
+  D_003250E4--;
+  if (c == '>') {
+    offset = D_003250F8 * 24;
+    *(int *)((char *)&D_0032509C + offset) = a[0];
+    *(int *)((char *)&D_003250A0 + offset) = a[1];
+    *(int *)((char *)&D_003250A4 + offset) = b[0];
+    *(int *)((char *)&D_003250A8 + offset) = b[1];
+    *((char *)&D_00325098 + offset) = 0;
+    *(int *)((char *)&D_003250AC + offset) = color;
+    D_00325100 = e[0];
+    D_00325104 = e[1];
+    D_00325108 = g[0];
+    D_0032510C = g[1];
+    D_00325090 = 1;
+    return;
+  }
+  if (D_00325090) {
+    if (c == '<') {
+      D_00325090 = 0;
+      if (D_003250E4 > 0)
+        return;
+      offset = D_003250F8 * 24;
+      *(int *)((char *)&D_0032509C + offset) = a[0];
+      *(int *)((char *)&D_003250A0 + offset) = a[1];
+      D_003250F8++;
+      return;
+    }
+    offset = D_003250F8 * 24;
+    if (*((char *)&D_00325098 + offset) == 0)
+      *((char *)&D_00325098 + offset) = c;
+    switch (c) {
+    case ' ': case 'B': case 'D': case 'K': case 'N': case 'T': case 'W':
+    case 'b': case 'd': case 'k': case 'n': case 't': case 'w':
+      return;
+    }
+    D_00325090 = 0;
+    offset = D_003250F8 * 24;
+    func_00105480(*(int *)((char *)&D_0032509C + offset), *(int *)((char *)&D_003250A0 + offset), 0);
+    func_00137A60(color);
+    func_00137A90(D_00325100, D_00325108);
+    offset = D_003250F8 * 24;
+    func_00105480(*(int *)((char *)&D_003250A4 + offset), *(int *)((char *)&D_003250A0 + offset), 0);
+    func_00137A60(color);
+    func_00137A90(D_00325104, D_00325108);
+    offset = D_003250F8 * 24;
+    func_00105480(*(int *)((char *)&D_003250A4 + offset), *(int *)((char *)&D_003250A8 + offset), 0);
+    func_00137A60(color);
+    func_00137A90(D_00325104, D_0032510C);
+    offset = D_003250F8 * 24;
+    func_00105480(*(int *)((char *)&D_003250A4 + offset), *(int *)((char *)&D_003250A8 + offset), 0);
+    func_00137A60(color);
+    func_00137A90(D_00325104, D_0032510C);
+    offset = D_003250F8 * 24;
+    func_00105480(*(int *)((char *)&D_0032509C + offset), *(int *)((char *)&D_003250A8 + offset), 0);
+    func_00137A60(color);
+    func_00137A90(D_00325100, D_0032510C);
+    offset = D_003250F8 * 24;
+    func_00105480(*(int *)((char *)&D_0032509C + offset), *(int *)((char *)&D_003250A0 + offset), 0);
+    func_00137A60(color);
+    func_00137A90(D_00325100, D_00325108);
+  }
+  x = a[0]; y = a[1];
+  func_00137A20(); D_00332738 = x; D_0033273C = y; D_00332740 = 0;
+  func_00137A60(color);
+  func_00137A90(e[0], g[0]);
+  x = b[0]; y = a[1];
+  func_00137A20(); D_00332738 = x; D_0033273C = y; D_00332740 = 0;
+  func_00137A60(color);
+  func_00137A90(e[1], g[0]);
+  x = b[0]; y = b[1];
+  func_00137A20(); D_00332738 = x; D_0033273C = y; D_00332740 = 0;
+  func_00137A60(color);
+  func_00137A90(e[1], g[1]);
+  x = b[0]; y = b[1];
+  func_00137A20(); D_00332738 = x; D_0033273C = y; D_00332740 = 0;
+  func_00137A60(color);
+  func_00137A90(e[1], g[1]);
+  x = a[0]; y = b[1];
+  func_00137A20(); D_00332738 = x; D_0033273C = y; D_00332740 = 0;
+  func_00137A60(color);
+  func_00137A90(e[0], g[1]);
+  x = a[0]; y = a[1];
+  func_00137A20(); D_00332738 = x; D_0033273C = y; D_00332740 = 0;
+  func_00137A60(color);
+  func_00137A90(e[0], g[0]);
 }
 
 void func_00105990(void)
@@ -298,9 +390,9 @@ void _func_00105D40(float param_1, char param_2)
 void func_00105F20(int param_1, int param_2, float *param_3)
 {
   extern float D_001D288C;
+  float half[2];
   int x = param_2 % *(int *)(param_1 + 0x68);
   int y = param_2 / *(int *)(param_1 + 0x68);
-  float half[2];
   half[0] = (float)(*(int *)(param_1 + 0x68) - 1) * D_001D288C;
   half[1] = (float)(*(int *)(param_1 + 0x6c) - 1) * D_001D288C;
   param_3[0] = ((float)x + half[0]) * *(float *)(param_1 + 0x74);
