@@ -99,7 +99,6 @@ static __declspec(noinline) void _func_000635B0(int *p, float *v, int *out)
   float func_00131210(float);
   int *object_get_property(int, void *, int);
   int func_0005D410(...);
-  void __fastcall _func_00063490(float *, float *);
   int tmp;
   int *st = *(int **)(g_player + 0x110);
   func_001100A0(*(int *)(g_player + 0x2c), &tmp);
