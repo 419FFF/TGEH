@@ -15,7 +15,7 @@ unsigned char func_000FC660(int context, float **args)
 unsigned char func_000FC680(unsigned char *obj, float **msg)
 {
   extern float D_001D27B8;
-  if (!((double)D_001D27B8 == (double)*msg[1]))
+  if ((double)D_001D27B8 != (double)*msg[1])
     obj[0x15] |= 1;
   else
     obj[0x15] &= 0xfe;
