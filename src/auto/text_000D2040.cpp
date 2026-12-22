@@ -265,7 +265,6 @@ char func_000D2AF0(void* o) { extern float _D_001DABA0,_D_001DAB9C; extern char 
  done=1;
 out:
  *(float*)((char*)o+0xdc)=f; return done; }
-#pragma optimize("", on)
 void func_000D2BC0(void)
 {
   extern char D_0031B12C, D_001D2A60;
