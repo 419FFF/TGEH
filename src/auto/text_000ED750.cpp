@@ -107,31 +107,29 @@ void func_000EDA30(void)
 #pragma optimize("p", off)
 void func_000EDAE0(float x1, float y1, float x2, float y2, float scale, const char *fmt, ...)
 {
- extern float _D_001D27EC;
- extern int _D_00313A74, _D_00313AB8;
- int func_0013EE4D(...);
- int func_00120E00(...);
- int func_00120E50(float, float);
- int func_00120EA0(...);
- int func_00120ED0(...);
- int func_00120F60(float);
- int func_00120F70(float);
- int func_00120F80(...);
- int func_00121990(...);
- char buf[128];
- func_0013EE4D(buf, fmt, (char *)&fmt + sizeof(fmt));
- if (!((double)scale <= (double)0.99f))
-   func_00120E00(_D_00313A74);
- else
-   func_00120E00(_D_00313AB8);
- func_00120E50(((double)x2 - (double)x1) * (double)_D_001D27EC + (double)x1,
-               ((double)y2 - (double)y1) * (double)_D_001D27EC + (double)y1);
- func_00120EA0(1, 1, 0, 0);
- func_00120ED0(4, 5);
- func_00120F60(scale);
- func_00120F70(scale);
- func_00120F80(0x3f800000, 0x3f800000);
- func_00121990(buf);
+  extern int _D_00313A74, _D_00313AB8;
+  int func_0013EE4D(...);
+  int func_00120E00(...);
+  int func_00120E50(float, float);
+  int func_00120EA0(...);
+  int func_00120ED0(...);
+  int func_00120F60(float);
+  int func_00120F70(float);
+  int func_00120F80(...);
+  int func_00121990(...);
+  char buf[128];
+  func_0013EE4D(buf, fmt, (char *)&fmt + sizeof(fmt));
+  if (scale > 0.99f)
+    func_00120E00(_D_00313A74);
+  else
+    func_00120E00(_D_00313AB8);
+  func_00120E50((x2 - x1) * 0.5f + x1, (y2 - y1) * 0.5f + y1);
+  func_00120EA0(1, 1, 0, 0);
+  func_00120ED0(4, 5);
+  func_00120F60(scale);
+  func_00120F70(scale);
+  func_00120F80(0x3f800000, 0x3f800000);
+  func_00121990(buf);
 }
 #pragma optimize("", on)
 static __declspec(noinline) void _func_000EDBC0(float x1, float y1, float x2, float y2, int dimmed, int icon)
