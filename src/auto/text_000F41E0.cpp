@@ -81,9 +81,14 @@ void func_000F41E0(void)
 
 int func_000F42D0(void)
 {
- extern int D_00324830; extern int D_00324828; extern float D_001D27B8;
- int i; float *p;
- i=0;if(0<D_00324830){p=(float *)(D_00324828+0x20);do{if(D_001D27B8==*p)return i*0x30+D_00324828;i++;p+=0xc;}while(i<D_00324830);}return 0;
+  extern int D_00324830;
+  extern int D_00324828;
+  int i;
+  for (i = 0; i < D_00324830; i++) {
+    if (*(float *)(D_00324828 + i * 0x30 + 0x20) == 0.0f)
+      return i * 0x30 + D_00324828;
+  }
+  return 0;
 }
 
 void func_000F4320(void)
