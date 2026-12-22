@@ -3,6 +3,7 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 #include <string.h>
+#include "movement_tilt.h"
 extern int _D_00313A68,_D_00307D08,_D_001E3A90,_D_003080FC,_D_00313B54;
 extern unsigned int _D_001E4618;
 extern float _D_001D27B8,_D_001E461C,_D_001D39B4,_D_001D3B18,_D_002EE848,_D_001D3E00,_D_001D2B64,_D_002EE850,_D_001D3F90,_D_001D290C,_D_001D3B2C;
@@ -332,18 +333,18 @@ void func_00036CA0(int param_1, int param_2)
   extern char D_001D3CC4;
   extern float D_001D432C;
   int new_var2;
-  int object_get_property(...);
+  int func_0009C7A0(...);
   int func_0009CC90(...);
-  int anim_play(...);
+  int func_000A22B0(...);
   unsigned int *piVar3;
   int new_var;
   int *v;
   int iVar4;
   int uVar2;
-  *((int *) (param_2 + 0x318)) = (int) ((long double) (*((float *) object_get_property(param_1, &D_001D4344, 0))));
-  piVar3 = (unsigned int *) object_get_property(param_1, &D_001D4330, 0);
+  *((int *) (param_2 + 0x318)) = (int) ((long double) (*((float *) func_0009C7A0(param_1, &D_001D4344, 0))));
+  piVar3 = (unsigned int *) func_0009C7A0(param_1, &D_001D4330, 0);
   *((unsigned int **) (param_2 + 0x314)) = piVar3;
-  anim_play(param_1 + 100, 1, *piVar3, *((int *) (param_2 + 0x318)), piVar3[2], 0x3e4ccccd);
+  func_000A22B0(param_1 + 100, 1, *piVar3, *((int *) (param_2 + 0x318)), piVar3[2], 0x3e4ccccd);
   *((int *) (param_2 + 0x310)) = 0;
   *((int *) (param_2 + 0x334)) = *((int *) (param_1 + 0xf4));
   *((int *) (param_2 + 0x338)) = *((int *) (param_1 + 0xf8));
