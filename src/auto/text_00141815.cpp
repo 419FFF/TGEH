@@ -5,26 +5,23 @@ int __cdecl func_00141815(char *buffer,const unsigned short *format,unsigned int
 
 void _func_00141FD9(void *arg) { extern void _func_00145DBA(void); extern void _func_00145D8E(void *); extern void *_D_002E8F00; _func_00145DBA(); _func_00145D8E(arg); ((void (__cdecl *)(int))_D_002E8F00)(255); }
 
-int _func_00141FF5(void *a, void *b, unsigned int *c) {
-  unsigned char *x=(unsigned char *)*(void **)((char *)a+4);
-  unsigned char *y=(unsigned char *)*(void **)((char *)b+4);
-  if (x && x[8]) {
-    if (*(void **)((char *)a+4) != *(void **)((char *)b+4)) {
-      x+=8; y+=8;
-      while (*x == *y && *x) {
-        if (x[1] != y[1]) return 0;
-        x+=2; y+=2;
-      }
-      if (*x != *y) return 0;
-    }
-    if ((*(unsigned char *)b & 2) && !(*(unsigned char *)a & 8)) return 0;
-    if ((*c & 1) && !(*(unsigned char *)a & 1)) return 0;
-    if ((*c & 2) && !(*(unsigned char *)a & 2)) return 0;
-  }
+extern "C" int __cdecl strcmp(const char *, const char *);
+#pragma intrinsic(strcmp)
+int __fastcall func_00141FF5(unsigned int *pCatch, unsigned int *pType, unsigned int *pAttr)
+{
+  char *td = (char *)pCatch[1];
+  if (td == 0 || td[8] == 0)
+    return 1;
+  if (td != (char *)pType[1] && strcmp(td + 8, (char *)pType[1] + 8) != 0)
+    return 0;
+  if ((*pType & 2) && !(*pCatch & 8))
+    return 0;
+  if ((*pAttr & 1) && !(*pCatch & 1))
+    return 0;
+  if ((*pAttr & 2) && !(*pCatch & 2))
+    return 0;
   return 1;
 }
-
-#pragma optimize("s", on)
 int func_00142067(unsigned int **p)
 {
   int *func_00142880(...);
@@ -33,9 +30,39 @@ int func_00142067(unsigned int **p)
   func_00142880()[0x20] = 0;
   return func_00142A90();
 }
+#pragma optimize("s", on)
+void _func_00142085(int *rn, int dc, int *fi, int target)
+{
+    extern int _func_00142880(void);
+    extern void _func_00142ACC(void);
+    extern void __stdcall _func_00142B00(int, int *, int);
+    extern int _func_00142067(void);
+    extern void _func_00142138(void);
+    int cur = rn[2];
+    int next;
+    ++*(int *)(_func_00142880() + 0x80);
+    __try {
+        while (cur != target) {
+            if (cur <= -1 || cur >= fi[1])
+                _func_00142ACC();
+            next = ((int *)fi[2])[cur * 2];
+            __try {
+                if (((int *)fi[2])[cur * 2 + 1]) {
+                    rn[2] = next;
+                    _func_00142B00(((int *)fi[2])[cur * 2 + 1], rn, 0x103);
+                }
+            } __except (_func_00142067()) {
+            }
+            cur = next;
+        }
+    } __finally {
+        _func_00142138();
+    }
+    if (cur != target)
+        _func_00142ACC();
+    rn[2] = cur;
+}
 #pragma optimize("", on)
-void _func_00142085(void *a, int b, int c, void *d) { extern int _D_001E20E0; extern void _func_0013EEE4(int,int); _func_0013EEE4((int)&_D_001E20E0,16); }
-
 void func_00142138(void)
 {
   int *func_00142880(...);
@@ -61,13 +88,36 @@ void func_00142153(void *a, char b)
   }
 }
 
-int __fastcall _func_00142198(int *p, int a) { int x=a+*p; if(p[1]>=0) x += p[1]+*(int *)(*(int *)(p[1]+a)+p[2]); return x; }
+int __fastcall _func_00142198(volatile int *p, int base)
+{
+    int b = base;
+    int result = p[0] + b;
+    if (p[1] >= 0) {
+        int offset = p[1];
+        int field = p[2];
+        int table = *(int *)(offset + b);
+        result += *(int *)(table + field) + offset;
+    }
+    return result;
+}
 
 int _func_001421B7(int a, int b)
 {
     int _func_0013F924(...);
     return _func_0013F924(b, a);
 }
+
+#pragma optimize("s", on)
+static __declspec(noinline) int AdjustPointer(int obj, const int *pmd)
+{
+    int result = obj + pmd[0];
+    if (pmd[1] >= 0) {
+        int offset = pmd[1];
+        result += *(int *)(*(int *)(offset + obj) + pmd[2]) + offset;
+    }
+    return result;
+}
+#pragma optimize("", on)
 
 int func_00145DDC(...);
 int func_00145DF7(...);
@@ -76,43 +126,77 @@ int func_00142198(...);
 int func_0013EB10(...);
 int func_0013F5D2(...);
 void func_00142ACC(void);
+void func_00142A90(void);
+#pragma optimize("s", on)
 void __fastcall func_0014235E(unsigned char *self, int off, int *obj, int *hdr)
 {
-  unsigned int *h = (unsigned int *)hdr;
   int *dst;
-  if (h[1] && *(char *)(h[1] + 8) && (h[2] || (h[0] & 0x80000000))) {
-    unsigned int fl = h[0];
-    dst = (int *)(h[2] + off + 12);
-    try {
-      if (fl & 8) {
-        if (func_00145DDC(*(int *)((char *)obj + 0x18), 1) && func_00145DF7(dst, 1)) {
-          *dst = *(int *)((char *)obj + 0x18);
-          *dst = func_00142198();
-        } else func_00142ACC();
-      } else if (self[0] & 1) {
-        if (func_00145DDC(*(int *)((char *)obj + 0x18), 1) && func_00145DF7(dst, 1)) {
-          func_0013EB10(dst, *(int *)((char *)obj + 0x18), *(int *)(self + 0x14));
-          if (*(int *)(self + 0x14) == 4 && *dst) *dst = func_00142198();
-        } else func_00142ACC();
-      } else if (*(int *)(self + 0x18) == 0) {
-        if (func_00145DDC(*(int *)((char *)obj + 0x18), 1) && func_00145DF7(dst, 1))
-          func_0013EB10(dst, func_00142198(), *(int *)(self + 0x14));
-        else func_00142ACC();
-      } else {
-        func_00145DDC(*(int *)((char *)obj + 0x18), 1);
-        func_00145DF7(dst, 1);
-        func_00145E12(*(int *)(self + 0x18));
-        func_00142198();
-        func_0013F5D2(dst, *(int *)(self + 0x18));
-      }
-    } catch (...) {}
+  if (hdr[1] == 0 || *(char *)(hdr[1] + 8) == 0) return;
+  if (hdr[2] == 0 && !(hdr[0] & 0x80000000)) return;
+  dst = (int *)off;
+  if (hdr[0] >= 0)
+    dst = (int *)(hdr[2] + off + 12);
+  __try {
+    if (hdr[0] & 8) {
+      if (func_00145DDC(obj[6], 1) && func_00145DF7(dst, 1)) {
+        *dst = obj[6];
+        *dst = func_00142198(self + 8, *dst);
+      } else func_00142ACC();
+    } else if (self[0] & 1) {
+      if (func_00145DDC(obj[6], 1) && func_00145DF7(dst, 1)) {
+        func_0013EB10(dst, obj[6], *(int *)(self + 0x14));
+        if (*(int *)(self + 0x14) == 4 && *dst) *dst = func_00142198(self + 8, *dst);
+      } else func_00142ACC();
+    } else if (*(int *)(self + 0x18) == 0) {
+      if (func_00145DDC(obj[6], 1) && func_00145DF7(dst, 1))
+        func_0013EB10(dst, func_00142198(self + 8, obj[6]), *(int *)(self + 0x14));
+      else func_00142ACC();
+    } else {
+      if (func_00145DDC(obj[6], 1) && func_00145DF7(dst, 1) && func_00145E12(*(int *)(self + 0x18))) {
+        if (self[0] & 4)
+          func_0013F5D2(dst, *(int *)(self + 0x18), func_00142198(self + 8, obj[6]), 1);
+        else
+          func_0013F5D2(dst, *(int *)(self + 0x18), func_00142198(self + 8, obj[6]));
+      } else func_00142ACC();
+    }
+  } __except (1) {
+    func_00142A90();
   }
 }
-
-#pragma optimize("s", on)
+#pragma optimize("", on)
 int _func_001424CE(void) { return 1; }
 #pragma optimize("", on)
 void _func_001424DA(int a,int b,int c,int d,int e,int f) { extern void _func_0014235E(int); extern void __stdcall _func_0013F5D9(int,int); extern void __stdcall _func_0013F5A2(int,int); extern void _func_00142085(int,int,int,int); extern int _func_001421B7(int,int,int,int,int,int); int s; _func_0014235E(a); _func_0013F5D9(f?f:s,a); _func_00142085(s,c,d,0); if(int r=_func_001421B7(a,s,b,d,e,0x100)) _func_0013F5A2(r,s); }
+
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+void func_00142541(int *pExcept, int pRN, int pContext, int pDC, int pFuncInfo, int curState, int depth, int pMarker)
+{
+  int func_00142880(...);
+  int func_0013F69C(...);
+  int *func_0013F815(...);
+  int func_001424DA(...);
+  unsigned int cur;
+  unsigned int end;
+  int *entry;
+  int h;
+
+  if (*pExcept == (int)0x80000003)
+    return;
+  if (*(int *)(func_00142880() + 0x70) != 0 &&
+      func_0013F69C(pExcept, pRN, pContext, pDC, pFuncInfo, depth, pMarker) != 0)
+    return;
+  entry = func_0013F815(pFuncInfo, depth, curState, &cur, &end);
+  for (; cur < end; cur++, entry += 5) {
+    if (curState >= entry[0] && curState <= entry[1]) {
+      h = entry[3] * 16 + entry[4];
+      int t = *(int *)(h - 0xc);
+      if (t == 0 || *(char *)(t + 8) == 0)
+        func_001424DA(pExcept, pContext, pDC, pFuncInfo, depth, pMarker);
+    }
+  }
+}
+#pragma optimize("", on)
 
 #pragma optimize("sy", off)
 #pragma optimize("s", on)
