@@ -87,7 +87,7 @@ int func_000CBEB0(void) {
  extern char D_001DAA4C,D_001E4A40;
  extern float D_00317654,D_00317648,D_0031764C,D_00317650,D_00317260,D_00317274,D_00318570,D_00318574,D_00318578,D_0031857C;
  void func_00110060(int,void *); float func_00131210(float); int func_001031C0(...);void func_00103990(int,int);
- void func_0012F610(float *,void *);int func_000CBE10(...);void func_0012F670(void *,void *,void *);
+ void vec3_rotate(float *,void *);int func_000CBE10(...);void func_0012F670(void *,void *,void *);
  float input;float axis[3],v[3],copy[3];MtxCC5F0 m,base;
  func_00110060(*(int *)(D_00318D10+0x2c),&base);
  input=*(float *)(*(int *)(D_00307D08+0x10)+D_00313A90*24);
@@ -103,7 +103,7 @@ int func_000CBEB0(void) {
  v[0]=0;v[1]=input;v[2]=0;
  if((double)D_001D27B0==(double)input){axis[0]=-1;axis[1]=0;axis[2]=0;}
  if((double)D_001D2D4C==(double)input){axis[0]=1;axis[1]=0;axis[2]=0;}
- func_00110060(D_00313B60,&m);func_0012F610(v,&m);
+ func_00110060(D_00313B60,&m);vec3_rotate(v,&m);
  ((unsigned*)copy)[0]=((unsigned*)v)[0];((unsigned*)copy)[1]=((unsigned*)v)[1];((unsigned*)copy)[2]=((unsigned*)v)[2];
  func_000CBE10(copy,&D_001E4A40,6);
  D_00317654=D_0031AC6C;D_00317648=0;D_0031764C=1.0f;D_00317650=0;D_00317260=1.57079649f;D_00317274=input;D_00318D18=2;
@@ -146,7 +146,7 @@ void _func_000CC190(void)
     extern int func_00110300(int, char *, int);
     extern void func_00110060(int, void *);
     extern void func_0012ECA0(float *, float);
-    extern void func_0012F610(float *, void *);
+    extern void vec3_rotate(float *, void *);
     extern void vec3_add_to(void *, float *);
     __declspec(align(16)) struct Locals {
         float v[3];
@@ -178,7 +178,7 @@ void _func_000CC190(void)
             local.v[1] = 0.0f;
             local.v[2] = 0.0f;
             func_0012ECA0(local.v, radius + radius);
-            func_0012F610(local.v, local.mat);
+            vec3_rotate(local.v, local.mat);
             vec3_add_to(local.out, local.v);
             D_00318DE0 = 0;
         }

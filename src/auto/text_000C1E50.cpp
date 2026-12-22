@@ -82,7 +82,7 @@ void func_000C1E50(void)
     void func_000A1D10(int, int, float, float, float, float);
     void func_00115170(int, int, void *);
     void vec3_sub(void *, void *, void *);
-    void func_0012F610(void *, void *);
+    void vec3_rotate(void *, void *);
     void func_0012E650(void *, void *);
     void func_000B6600(int);
     void func_00107C40(int, int, int);
@@ -316,7 +316,7 @@ void func_000C1E50(void)
             func_00115170(OI(0x98), 0, m4);
             vec3_sub(v58, m4 + 12, m3 + 12);
             func_00110060(OI(0x2c), m2);
-            func_0012F610(v58, m2);
+            vec3_rotate(v58, m2);
             func_0012E650(m2 + 12, v58);
             func_001105E0(OI(0x2c), m2, 0);
             func_00110000(OI(0x2c));

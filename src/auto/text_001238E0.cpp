@@ -7,7 +7,7 @@ void func_00129C90(int);
 void func_00110760(int);
 void func_00133BB0(int);
 void func_001100A0(int, float*);
-void func_0012F610(float*, float);
+void vec3_rotate(float*, float);
 void func_0012F6D0(float*, int);
 float func_00131210(float);
 extern float D_001E7D68;
@@ -32,7 +32,7 @@ void _func_00123E40(int a, int b, float *c, float *d)
     if (i & 1) v[0] = q[5]; else v[0] = -q[5];
     if (i & 2) v[1] = q[6]; else v[1] = -q[6];
     if (i & 4) v[2] = q[7]; else v[2] = -q[7];
-    func_0012F610(v, m);
+    vec3_rotate(v, m);
     func_0012F6D0(v, b);
     if (func_00131210(v[0]) > d[0]) d[0] = func_00131210(v[0]);
     if (func_00131210(v[1]) > d[1]) d[1] = func_00131210(v[1]);

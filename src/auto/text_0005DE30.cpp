@@ -270,7 +270,7 @@ void func_0005E650()
     void func_0005DA90(V3*);
     void func_0012E750(V3*);
     int func_001100A0(...);
-    void func_0012F610(V3*, int);
+    void vec3_rotate(V3*, int);
     void vec3_add_to(V3*, V3*);
     char func_00060B60(V3*, V3*, V3*);
     void func_000A2DF0(int);
@@ -308,7 +308,7 @@ void func_0005E650()
         work.probe.x = 0.0f;
         work.probe.y = 0.0f;
         work.probe.z = -400.0f;
-        func_0012F610(&work.probe, work.transform);
+        vec3_rotate(&work.probe, work.transform);
         vec3_add_to(&work.probe, &D_002EEE94);
         if (!func_00060B60(&g_cameraPosition, &work.probe, 0)) {
             func_0012E650(&work.probe, &g_cameraPosition);

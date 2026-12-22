@@ -215,7 +215,7 @@ void func_00021140(int o)
  extern int D_00307D04; extern char D_001D32BC, D_001D32B4, D_001D32A0, D_001D3294, D_001D3288, D_001D327C, D_001D3270, D_001D3264, D_001D3258, D_001D3248, D_001D323C, D_001D2E3C;
  extern float D_001D27F8, D_001D27B8;
  int func_00116800(...); int func_00116A90(...); int func_00116820(...); int func_0009D110(...); int func_001105E0(...); int func_00110000(...);
- int *object_get_property(...); int func_0012F610(...); float func_00131220(...); void func_0012ECA0(int, float); int vec3_sub(...); float func_00131760(...); int func_00020F20(...);
+ int *object_get_property(...); int vec3_rotate(...); float func_00131220(...); void func_0012ECA0(int, float); int vec3_sub(...); float func_00131760(...); int func_00020F20(...);
  int *s; float *f; float r; int *q; float *g; int *e; int i;
  func_00116800(D_00307D04);
  *(int *)(o + 0x110) = func_00116A90(0xd0, 1, 1);
@@ -236,7 +236,7 @@ void func_00021140(int o)
   f[0x14] = 0; f[0x15] = 1.0f; f[0x16] = 0;
  } else {
   f[0x14] = 0; f[0x15] = 0; f[0x16] = 1.0f;
-  func_0012F610(s + 0x14, s + 4);
+  vec3_rotate(s + 0x14, s + 4);
  }
  func_0012ECA0((int)(s + 0x14), func_00131220(r * f[0x2d] + r * f[0x2d]) / f[0x15]);
  q = object_get_property(o, &D_001D3294, 0);

@@ -17,7 +17,7 @@ void func_000E5040(int a, int obj)
     void func_0012F120(void *);
     void func_001100A0(int, int *);
     void func_0012F7A0(void *, int);
-    void func_0012F610(void *, int);
+    void vec3_rotate(void *, int);
     void func_001105E0(int, void *, int);
     void func_00110000(int);
     void func_00110330(int, int);
@@ -80,13 +80,13 @@ void func_000E5040(int a, int obj)
             func_00048430(e->arg, &e->f, &s.m[12], &u, e->speed, 3);
             func_001100A0(*(int *)(*(int *)(obj + 0xba4) + 0x2c), &mp2);
             func_0012F7A0(&s.m[12], mp2);
-            func_0012F610(&u, mp2);
+            vec3_rotate(&u, mp2);
             func_001105E0(*(int *)(e->obj + 0x2c), &s, 0);
             if (e->f > D_001D4D34) {
                 func_00048430(e->arg, &e->f, &s.m[12], &w, 0.0f, 3);
                 func_001100A0(*(int *)(*(int *)(obj + 0xba4) + 0x2c), &mp3);
                 func_0012F7A0(&s.m[12], mp3);
-                func_0012F610(&w, mp3);
+                vec3_rotate(&w, mp3);
                 w.y = 0.0f;
                 func_0012EB70(&e->v, &w);
                 e->state = 3;

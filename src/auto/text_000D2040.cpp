@@ -408,14 +408,14 @@ void func_000D2ED0(void* obj,void* out) {
 #pragma optimize("y", on)
 void func_000D2F90(void* param_1) {
  int func_00110060(...); extern int D_0031ACB0;
- int func_0012F610(...); extern char D_0031B870;
+ int vec3_rotate(...); extern char D_0031B870;
  int vec3_add(...); extern char D_0031AE30;
  __m128 dummy = _mm_setzero_ps();
  unsigned int v[3];
  int a[16];
  func_00110060(D_0031ACB0,a);
  v[0]=0; v[1]=0xc38c0000; v[2]=0xc2f00000;
- func_0012F610(v,&D_0031B870);
+ vec3_rotate(v,&D_0031B870);
  vec3_add(param_1,&D_0031AE30,v);
 }
 #pragma optimize("y", off)

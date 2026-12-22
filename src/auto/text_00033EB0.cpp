@@ -19,7 +19,7 @@ int func_00033EB0(char *entity, char *state)
     int func_0002F380(char *, char *, int, float);
     float *object_get_property(char *, const char *, int);
     void func_00110060(int, float *);
-    void func_0012F610(float *, const float *);
+    void vec3_rotate(float *, const float *);
     void func_0012F670(float *, const float *, const float *);
     float func_0012EA60(float *);
     void func_0012F120(float *);
@@ -84,7 +84,7 @@ int func_00033EB0(char *entity, char *state)
         func_0012FCF0(matrix, (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6] * 0.5f);
         func_001105E0(*(int *)(entity + 0x2c), matrix, 0);
         func_00011CB0(state + 0x10, matrix);
-        func_0012F610(movement, matrix);
+        vec3_rotate(movement, matrix);
         *(float *)(state + 0xb8) = movement[2];
         *(float *)(state + 0xb0) = movement[0];
         movement[0] = matrix[4];
@@ -101,7 +101,7 @@ int func_00033EB0(char *entity, char *state)
     direction[0] = raw[0];
     direction[1] = 0.0f;
     direction[2] = raw[1];
-    func_0012F610(direction, camera);
+    vec3_rotate(direction, camera);
     func_0012F670(projected, direction, matrix);
     direction[1] = 0.0f;
     projected[1] = 0.0f;
@@ -299,7 +299,7 @@ void func_00034730(int a,int b){
 #pragma optimize("y", on)
 void func_00034A60(int p, int ei, int es)
 {
-  int func_00110060(...); int func_0012F610(...); float func_0012EA60(...); int func_0012FCF0(...);
+  int func_00110060(...); int vec3_rotate(...); float func_0012EA60(...); int func_0012FCF0(...);
   int func_001105E0(...); int func_00011CB0(...);
   double func_00131240(float);
   extern float D_001D27B8;
@@ -309,7 +309,7 @@ void func_00034A60(int p, int ei, int es)
   float v[8];
   func_00110060(*(int*)(ei + 0x2c), m);
   v[0] = 0.0f; v[1] = 0.0f; v[2] = 1.0f; v[3] = 1.0f;
-  func_0012F610(v, m);
+  vec3_rotate(v, m);
   v[5] = *(float*)(es + 0xa0); v[4] = *(float*)(es + 0x9c);
   v[6] = *(float*)(es + 0xa4); v[7] = *(float*)(es + 0xa8);
   func_0012EA60(v);
@@ -329,7 +329,7 @@ void __fastcall func_00034B80(char *query, char *state, int object)
     extern float D_001D27B8, D_001D421C, D_001D4218, D_001D4214, D_001D420C, D_001D4208, D_001D4204;
     float func_0012EA60(float *);
     void func_00110060(int, float *);
-    void func_0012F610(float *, const float *);
+    void vec3_rotate(float *, const float *);
     void func_0012EE00(float *, const float *, const float *);
     float func_0012E8C0(const float *, const float *);
     float vec3_length(const float *);
@@ -361,7 +361,7 @@ void __fastcall func_00034B80(char *query, char *state, int object)
     a[0] = 0.0f;
     a[1] = 0.0f;
     a[2] = 1.0f;
-    func_0012F610(a, m);
+    vec3_rotate(a, m);
     func_0012EA60(a);
     b[0] = 0.0f;
     b[1] = 1.0f;

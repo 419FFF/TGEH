@@ -37,7 +37,7 @@ void func_0012F160(...);
 void func_00130590(...);
 float func_0012EA60(...);
 void func_0012EE00(...);
-void func_0012F610(...);
+void vec3_rotate(...);
 void func_00068DA0(...);
 void func_0012F250(...);
 float func_00131220(float);
@@ -308,7 +308,7 @@ void func_0002AE60(int obj)
         if (D_00313B54 != 5) {
             func_0012F120(mtxF);
             func_0012FCF0(mtxF, s[0xb]);
-            func_0012F610(v2, mtxF);
+            vec3_rotate(v2, mtxF);
         }
         v3[2] = ((float *)s)[0x19];
         func_00068DA0(mtxE, v2, obj + 0x40);

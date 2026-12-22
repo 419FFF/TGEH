@@ -38,7 +38,7 @@ void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned
     int func_0011CFC0(...);
     int func_0012F0F0(...);
     int func_0012FC50(...);
-    int func_0012F610(...);
+    int vec3_rotate(...);
     int func_0012FD80(...);
     int func_0012F120(...);
     int func_00110420(...);
@@ -135,10 +135,10 @@ void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned
         vec[2] = 1.0f;
         func_0012F0F0(mat);
         func_0012FC50(mat, *(int *)&ang);
-        func_0012F610(vec, mat);
+        vec3_rotate(vec, mat);
         func_0012F0F0(mat);
         func_0012FD80(mat, *(int *)&rot);
-        func_0012F610(vec, mat);
+        vec3_rotate(vec, mat);
         *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0xc) + i) = vec[0];
         *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0xc) + i + 4) = vec[1];
         *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0xc) + i + 8) = vec[2];

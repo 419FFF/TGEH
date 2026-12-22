@@ -151,7 +151,7 @@ void func_0008FC60(void)
   int func_00133F30(...);
   int func_001378E0(...);
   int func_00137870(float, float, float, float);
-  int func_0012F610(...);
+  int vec3_rotate(...);
   int func_00137A20(...);
   int func_00137A60(...);
   int func_00137A90(float, float);
@@ -196,10 +196,10 @@ void func_0008FC60(void)
         v1.x = v1.y = v2.y = v3.x = b;
         v0.z = v1.z = v2.z = v3.z = 0.0f;
         v0.w = v1.w = v2.w = v3.w = 0.0f;
-        func_0012F610(&v0, p - 0x40);
-        func_0012F610(&v1, p - 0x40);
-        func_0012F610(&v2, p - 0x40);
-        func_0012F610(&v3, p - 0x40);
+        vec3_rotate(&v0, p - 0x40);
+        vec3_rotate(&v1, p - 0x40);
+        vec3_rotate(&v2, p - 0x40);
+        vec3_rotate(&v3, p - 0x40);
         ox = *(float *)(p - 0x10);
         oy = *(float *)(p - 0xc);
         off.z = *(float *)(p - 0x8);

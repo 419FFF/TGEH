@@ -16,7 +16,7 @@ void func_0003AEB0(int a, char *p)
   float *object_get_property(int, void *, int);
   float *func_0009CC90(int, void *);
   void func_0003AC60(int);
-  void func_0012F610(void *, void *);
+  void vec3_rotate(void *, void *);
   void vec3_add_to(void *, void *);
   void func_0012E650(void *, void *);
   void func_001105E0(int, void *, int);
@@ -70,7 +70,7 @@ void func_0003AEB0(int a, char *p)
     tbl = *(char **)(D_00307D08 + 0x10);
     speed = *(float *)(tbl + D_00313AD0 * 24);
     if (*(short *)(tbl + D_00313AE4 * 24 + 0x10) != 0) {
-      func_0012F610(p + 0x360, p + 0x10);
+      vec3_rotate(p + 0x360, p + 0x10);
       vec3_add_to(p + 0x40, p + 0x360);
       func_001105E0(*(int *)(a + 0x2c), p + 0x10, 1);
       func_00110000(*(int *)(a + 0x2c));
@@ -115,7 +115,7 @@ void func_0003AEB0(int a, char *p)
       up[0] = 0.0f;
       up[1] = 0.0f;
       up[2] = 50.0f;
-      func_0012F610(up, p + 0x10);
+      vec3_rotate(up, p + 0x10);
       vec3_add_to(up, end);
       delta[2] = 0.0f;
       if (!(func_00069E60(end, up, D_002EDDE8, &hit, 0) && hit.unk48 == 0x10)) {
@@ -124,7 +124,7 @@ void func_0003AEB0(int a, char *p)
       }
       p[0x36c] = dir;
       mtx = p + 0x10;
-      func_0012F610(p + 0x360, mtx);
+      vec3_rotate(p + 0x360, mtx);
       vec3_add_to(p + 0x40, p + 0x360);
       func_001105E0(*(int *)(a + 0x2c), mtx, 1);
       func_00110000(*(int *)(a + 0x2c));
@@ -137,7 +137,7 @@ void func_0003AEB0(int a, char *p)
         *(int *)(p + 0x310) = 3;
         return;
       }
-      func_0012F610(p + 0x360, p + 0x10);
+      vec3_rotate(p + 0x360, p + 0x10);
       vec3_add_to(p + 0x40, p + 0x360);
       func_001105E0(*(int *)(a + 0x2c), p + 0x10, 1);
       func_00110000(*(int *)(a + 0x2c));
@@ -235,7 +235,7 @@ void func_0003AEB0(int a, char *p)
     anim_play(obj, 1, (unsigned int)anim2[0], *(unsigned int *)&anim[1], anim[2], 0.2f);
     func_00115170(*(int *)(a + 0x98), 0, m2);
     vec3_sub(diff, &m2[12], &m1[12]);
-    func_0012F610(diff, p + 0x10);
+    vec3_rotate(diff, p + 0x10);
     func_0012E650(p + 0x40, diff);
     func_001105E0(*(int *)(a + 0x2c), p + 0x10, 1);
     func_00110000(*(int *)(a + 0x2c));

@@ -34,7 +34,7 @@ void func_000B81B0(void)
   void func_00102E80(...);
   int func_001313C0(float);
   void vec3_sub(float *, char *, char *);
-  void func_0012F610(float *, char *);
+  void vec3_rotate(float *, char *);
   void vec3_add_to(float *, char *);
   float func_00131230(float);
   float func_00131250(float);
@@ -81,7 +81,7 @@ void func_000B81B0(void)
             *p = 1.0f;
           obj = func_0009C590(&D_001D8F64);
           vec3_sub(vec, ent + 0xd0, ent + 0x80);
-          func_0012F610(vec, ent + 0x10);
+          vec3_rotate(vec, ent + 0x10);
           vec3_add_to(vec, ent + 0x40);
           pos[0] = vec[0];
           pos[1] = vec[1];

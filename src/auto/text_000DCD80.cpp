@@ -48,15 +48,15 @@ void func_000DCE40(void)
 void func_000DCFC0(int param_1, int param_2)
 {
   int vec3_sub(...);
-  int func_0012F610(...);
+  int vec3_rotate(...);
   int vec3_add(...);
   undefined1 local_c [12];
   
   vec3_sub(local_c,param_1 + 0x170,param_1 + 0x80);
-  func_0012F610(local_c,param_1 + 0x10);
+  vec3_rotate(local_c,param_1 + 0x10);
   vec3_add(param_1 + 0x254,param_2 + 0x30,local_c);
   vec3_sub(local_c,param_1 + 0x200,param_1 + 0x80);
-  func_0012F610(local_c,param_1 + 0x10);
+  vec3_rotate(local_c,param_1 + 0x10);
   vec3_add(param_1 + 0x260,param_2 + 0x30,local_c);
   return;
 }

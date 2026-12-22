@@ -34,7 +34,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     void func_00028AE0(char *);
     void func_0001B7F0(char *, int, int);
     void func_00110060(int, float *);
-    void func_0012F610(float *, float *);
+    void vec3_rotate(float *, float *);
     void vec3_add_to(float *, float *);
     void vec3_sub(float *, float *, float *);
     float func_0012EA60(float *);
@@ -141,7 +141,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                             v[0] = src[0];
                             v[1] = src[1];
                             v[2] = src[2];
-                            func_0012F610(v, m);
+                            vec3_rotate(v, m);
                             vec3_add_to(v, &m[12]);
                             vec3_sub(v30, origin, v);
                             func_0012EA60(v30);
@@ -166,7 +166,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                             v[0] = src[0];
                             v[1] = src[1];
                             v[2] = src[2];
-                            func_0012F610(v, m);
+                            vec3_rotate(v, m);
                             vec3_add_to(v, &m[12]);
                             vec3_sub(v30, origin, v);
                             func_0012EA60(v30);

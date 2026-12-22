@@ -11,7 +11,7 @@ void func_00011E30(int param_1, int *param_2, int *param_3)
   int vec3_scale(...);
   int func_0012F730(...);
   float func_0012EA60(...);
-  int func_0012F610(...);
+  int vec3_rotate(...);
   float v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
   float e[3], c[3], d[3], a[3], b[3];
   char local_10[16];
@@ -41,7 +41,7 @@ void func_00011E30(int param_1, int *param_2, int *param_3)
   ((int *)c)[2] = *(int *)&v8;
   func_0012EA60(c);
   vec3_scale(d, a, 0xbf800000);
-  func_0012F610(d, param_1);
+  vec3_rotate(d, param_1);
   func_0012EA60(d);
   v1 = func_00131230(param_3[1]);
   v2 = func_00131250(param_3[2]);
@@ -52,8 +52,8 @@ void func_00011E30(int param_1, int *param_2, int *param_3)
   ((int *)e)[1] = 0;
   ((int *)e)[2] = *(int *)&v12;
   func_0012EA60(e);
-  func_0012F610(e, param_1);
-  func_0012F610(c, param_1);
+  vec3_rotate(e, param_1);
+  vec3_rotate(c, param_1);
   param_2[0] = ((int *)e)[0];
   param_2[1] = ((int *)e)[1];
   param_2[2] = ((int *)e)[2];

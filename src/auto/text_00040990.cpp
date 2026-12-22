@@ -119,7 +119,7 @@ void _func_00040990(int param_1, int *param_2)
   int func_0002D4F0(...);
   int func_00110060(...);
   extern undefined4 D_00313B60;
-  int func_0012F610(...);
+  int vec3_rotate(...);
   int func_0012F6D0(...);
   int func_0012EA60(...);
   int func_0002CEB0(...);
@@ -770,7 +770,7 @@ LAB_000032cb:
   local_390[1] = 0.0;
   if ((local_390[0] != D_001D27B8) || (local_390[2] != D_001D27B8)) {
     func_00110060(D_00313B60,((undefined1 *)(motion + 364)));
-    func_0012F610(local_390,((undefined1 *)(motion + 364)));
+    vec3_rotate(local_390,((undefined1 *)(motion + 364)));
     func_0012F6D0(local_390,param_2 + 4);
     local_390[1] = 0.0;
     func_0012EA60(local_390);

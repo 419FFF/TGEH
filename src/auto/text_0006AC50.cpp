@@ -54,7 +54,7 @@ bool func_0006AC50(Motion6AC50 *p)
     bool func_001127A0(float *, float *, float *);
     float vec3_length(float *);
     void vec3_scale(float *, float *, float);
-    void func_0012F610(float *, float *);
+    void vec3_rotate(float *, float *);
     void func_0012E650(float *, float *);
     float func_00131210(float);
     float func_00131220(float);
@@ -124,7 +124,7 @@ bool func_0006AC50(Motion6AC50 *p)
                     func_0012F7A0(contact, model);
                     func_0012F7A0(contact + 4, model);
                     func_0012F7A0(contact + 8, model);
-                    func_0012F610(contact + 12, p->matrix);
+                    vec3_rotate(contact + 12, p->matrix);
                     func_0012E650(p->matrix + 12, contact + 12);
                     memcpy(p->contact, contact, 64);
                     hit = 1;
@@ -172,7 +172,7 @@ bool func_0006AC50(Motion6AC50 *p)
                                 float limited[3];
                                 vec3_scale(limited, response, D_001D579C / length);
                             }
-                            func_0012F610(response, p->matrix);
+                            vec3_rotate(response, p->matrix);
                             func_0012E650(p->matrix + 12, response);
                             if (p->notify) {
                                 ContactEvent6AC50 event;

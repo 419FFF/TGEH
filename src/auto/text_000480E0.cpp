@@ -11,7 +11,7 @@ void func_000480E0(int param_1, float param_2)
   int func_000F8F40(...);
   int func_00069540(...);
   int func_00069E60(...);
-  int func_0012F610(...);
+  int vec3_rotate(...);
   int func_0012E650(...);
   int func_001105E0(...);
   char cVar1;
@@ -56,7 +56,7 @@ void func_000480E0(int param_1, float param_2)
     local_a54 = local_98c;
     local_a34 = *(undefined4 *)(param_1 + 0xf0);
     local_a38 = 0;
-    func_0012F610(&local_a58,local_a20);
+    vec3_rotate(&local_a58,local_a20);
     func_0012E650(&local_a58,&local_a3c);
     *(float *)(local_a20 + 0x34) = local_a54 + param_2;
     func_001105E0(*(undefined4 *)(param_1 + 0x2c),local_a20,1);

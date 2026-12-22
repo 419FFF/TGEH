@@ -12,7 +12,7 @@ extern float D_001D314C, D_001D27B0, D_001D2A28, D_001D3334, D_001D29E0, D_001D4
 extern int D_00307D08, D_00313B34, D_00313AD0, D_00313B2C, D_00313B3C;
 void func_0012F7A0(float *, float *);
 char func_00069E60(float *, float *, void *, float *, int);
-void func_0012F610(float *, float *);
+void vec3_rotate(float *, float *);
 float func_000A2310(char *);
 unsigned int *object_get_property(char *, void *, int);
 void anim_play(char *, int, unsigned int, unsigned int, unsigned int, float);
@@ -73,7 +73,7 @@ void func_00035770(char *a, char *p)
         func_0012F7A0(B, (float *)(p + 0x10));
         if (func_00069E60(A, B, &D_002EDDE8, hit, 0))
             C[2] -= *(float *)(p + 0x118);
-        func_0012F610(C, (float *)(p + 0x10));
+        vec3_rotate(C, (float *)(p + 0x10));
         t = func_000A2310(a + 0x64);
         q = object_get_property(a, &D_001D42A4, 0);
         anim_play(a + 0x64, 1, q[0], q[1], q[2], 0.0f);
@@ -198,7 +198,7 @@ void func_00035770(char *a, char *p)
         Y[3] = *(float *)(p + 0x35c);
         X[3] = *(float *)(p + 0x358);
         func_00068DA0(M, Y, 0);
-        func_0012F610(X, M);
+        vec3_rotate(X, M);
         func_00068DA0(M, X, 0);
         tbl = *(char **)(D_00307D08 + 0x10);
         if (*(float *)(tbl + D_00313B2C * 24) == D_001D27B8 && *(float *)(tbl + D_00313B3C * 24) == D_001D27B8)
@@ -276,7 +276,7 @@ void func_00035770(char *a, char *p)
         Y[3] = *(float *)(p + 0x35c);
         X[3] = *(float *)(p + 0x358);
         func_00068DA0(R, Y, 0);
-        func_0012F610(X, R);
+        vec3_rotate(X, R);
         func_00068DA0(R, X, 0);
         func_001105E0(*(int *)(a + 0x2c), R, 1);
         func_00011CB0((float *)(p + 0x10), R);

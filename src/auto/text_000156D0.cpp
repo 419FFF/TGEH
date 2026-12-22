@@ -18,7 +18,7 @@ void func_000156D0(char* object)
     void func_00115170(...);
     void vec3_sub(...);
     void func_00110060(...);
-    void func_0012F610(...);
+    void vec3_rotate(...);
     void vec3_add_to(...);
     void func_001105E0(...);
     void func_00110000(...);
@@ -77,7 +77,7 @@ void func_000156D0(char* object)
             func_00115170(*(int*)(object + 0x98), 0, last);
             vec3_sub(direction, last + 12, first + 12);
             func_00110060(*(int*)(object + 0x2c), matrix);
-            func_0012F610(direction, matrix);
+            vec3_rotate(direction, matrix);
             vec3_add_to(position, direction);
             func_001105E0(*(int*)(object + 0x2c), matrix, 0);
             func_00110000(*(int*)(object + 0x2c));

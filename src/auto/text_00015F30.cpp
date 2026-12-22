@@ -320,7 +320,7 @@ void _func_000169D0(int param_1)
   int _func_000F8F40(int, void *, int);
   int _func_0005C500(int *, int);
   int *object_get_property(int, char *, int);
-  int _func_0012F610(int *, void *);
+  int vec3_rotate(int *, void *);
   int _func_001031C0(int, char *);
   int _func_00103990(int, int);
   int _func_001031A0(int, int);
@@ -347,7 +347,7 @@ void _func_000169D0(int param_1)
     D_002EB03C = *object_get_property(g_player, &D_001D2B40, 0);
     D_002EB040 = *object_get_property(g_player, &D_001D2B30, 0);
     _func_00110060(*(int *)(g_player + 0x2c), m2);
-    _func_0012F610(&D_002EB038, m2);
+    vec3_rotate(&D_002EB038, m2);
   } else {
     D_002EB03C = 0x41a00000;
     D_002EB040 = 0;

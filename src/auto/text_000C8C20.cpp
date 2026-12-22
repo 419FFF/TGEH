@@ -133,7 +133,7 @@ void _func_000C8EF0(void)
   void func_0011F270(int, float, void *, void *);
   void func_0012F7A0(...);
   int *new_var;
-  void func_0012F610(...);
+  void vec3_rotate(...);
   void func_0009D280(...);
   void func_00110060(...);
   void func_001105E0(...);
@@ -146,7 +146,7 @@ void _func_000C8EF0(void)
   func_0011F270(D_00316210 + 4, D_00316220, &D_00316224, &D_00316244);
   func_0011F270(D_00316210 + 4, f, &D_00316234, 0);
   func_0012F7A0(new_var, &D_003161D0);
-  func_0012F610(&D_00316244, &D_003161D0);
+  vec3_rotate(&D_00316244, &D_003161D0);
   func_0012F7A0(&D_00316234, &D_003161D0);
   func_0009D280(g_player);
   func_00110060(*((int *) (g_player + 0x2c)), m);

@@ -15,7 +15,7 @@ extern int D_0031E514,D_0031E518,D_0031E51C,D_0031E520;
 extern float D_001DB5B4, D_001D2B64, D_001D28E4, D_001D2A28, D_001D7FA0, D_001D3AE4, D_001D27F8, D_001D27B8, D_001D4270, D_001D288C, D_001D2B60;
 extern char D_001DB5A8[], D_001DB59C[], D_001DB58C[], D_001DB580[], D_001DB570[];
 void func_0012E5C0(float *, float *);
-void func_0012F610(float *, void *);
+void vec3_rotate(float *, void *);
 void vec3_add(float *, float *, float *);
 void vec3_add_to(float *, float *);
 void func_000696A0(float *, float, int *, int);
@@ -98,7 +98,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
         a[1] = 0.0f;
         a[2] = 0.0f;
         s->a8 = a[0] = (s->a8 + 0.25f) - *(float *)(g + 0x91c) * 5.0f;
-        func_0012F610(a, g + 0x20);
+        vec3_rotate(a, g + 0x20);
         vec3_add(v2, s->pos, a);
         v2[1] -= *(float *)(s->node + 0x14);
         v1[0] = 0.0f;

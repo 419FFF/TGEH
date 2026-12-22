@@ -338,7 +338,7 @@ void func_0003CB30(int param_1, int *param_2)
   float func_000A1EE0(...);
   float *object_get_property(int, const char *, int);
   void func_00110060(int, void *);
-  void func_0012F610(void *, void *);
+  void vec3_rotate(void *, void *);
   void func_0002E300(void);
   __declspec(align(16)) int d[0x58];
   __declspec(align(16)) char buf[64];
@@ -364,7 +364,7 @@ void func_0003CB30(int param_1, int *param_2)
     scale = D_002EE8C0;
     D_002EB040 = (float)(scale * (long double)*(float *)v);
     func_00110060(*(int *)(g_player + 0x2c), buf);
-    func_0012F610(&D_002EB038, buf);
+    vec3_rotate(&D_002EB038, buf);
     *param_2 = 0x3e;
   }
 }

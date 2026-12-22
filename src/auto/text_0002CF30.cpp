@@ -92,7 +92,7 @@ unsigned char func_0002D0F0(int a, int b, int c, float radius)
 char func_0002D170(int param_1, int param_2)
 {
   int func_0012F7A0(...);
-  int func_0012F610(...);
+  int vec3_rotate(...);
   int vec3_add_to(...);
   char func_00069E60(...);
   extern undefined D_002EDDE8;
@@ -129,7 +129,7 @@ char func_0002D170(int param_1, int param_2)
   b[2] = (float)((double)*(float *)(param_1 + 0xfc) + (double)*(float *)(param_1 + 0xfc));
   b[0] = 0;
   b[1] = 0;
-  func_0012F610(b, iVar3);
+  vec3_rotate(b, iVar3);
   vec3_add_to(b, a);
   if (func_00069E60(a, b, &D_002EDDE8, &hit, 0)) {
     local_ec[0] = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313B34 * 0x18);
@@ -139,7 +139,7 @@ char func_0002D170(int param_1, int param_2)
       return 0;
     }
     func_00110060(D_00313B60, local_50);
-    func_0012F610(local_ec, local_50);
+    vec3_rotate(local_ec, local_50);
     func_0012F6D0(local_ec, iVar3);
     local_ec[1] = 0.0f;
     func_0012EA60(local_ec);

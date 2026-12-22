@@ -288,7 +288,7 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
   void _func_0012EE00(float *, float *, float *);
   void _func_0012F7A0(float *, float *);
   void _func_0012F890(float *, int);
-  void _func_0012F610(float *, int);
+  void vec3_rotate(float *, int);
   void _func_0012F6D0(float *, float *);
   unsigned char _func_00110940(float, float, float, float);
   int tri[18];
@@ -343,7 +343,7 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
       return 0;
   }
   vec3_scale((float *)(obj + 0x40), (float *)&D_00326144, (D_00326150 + D_001D29F4) * D_001D2D4C);
-  _func_0012F610((float *)(obj + 0x40), obj);
+  vec3_rotate((float *)(obj + 0x40), obj);
   _func_0012F6D0((float *)(obj + 0x40), mat);
   return 1;
 }

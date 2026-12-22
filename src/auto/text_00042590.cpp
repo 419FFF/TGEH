@@ -44,7 +44,7 @@ char func_000B5650(int);
 void func_0012F7A0(float *, int);
 int func_000E3BB0(int *, int);
 void func_001100A0(int, int *);
-void func_0012F610(float *, int);
+void vec3_rotate(float *, int);
 void vec3_add_to(void *, float *);
 float func_000E6D80(float);
 void func_0012F730(float *, int, int);
@@ -437,7 +437,7 @@ void _func_00042590(int a)
             d[1] = 0.0f;
             d[2] = 0.0f;
             func_001100A0(*(int *)(*(int *)(r + 0x10) + 0x2c), &h);
-            func_0012F610(d, h);
+            vec3_rotate(d, h);
             vec3_add_to(s + 0x10, d);
         } else {
             ((float *)s)[0x10] = ((float *)s)[0x10] - f;

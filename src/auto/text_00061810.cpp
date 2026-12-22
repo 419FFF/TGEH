@@ -9,7 +9,7 @@ void _func_00061810(void)
   extern int D_00307D08, D_00313AC4, D_00313A90, D_00313B34, D_00313AD0, D_00313B60, D_00313A6C, g_player;
   extern float D_001D4F80, D_001D386C, D_001D27B8, D_001D2BF4, D_001D2B60;
   extern float D_002EF408, D_002EF40C, D_002EF410, D_002EF414, D_002EF418;
-  int func_00110060(...); int func_0012F120(...); int func_0012FE20(...); int func_0012F610(...); int func_00130DD0(...);
+  int func_00110060(...); int func_0012F120(...); int func_0012FE20(...); int vec3_rotate(...); int func_00130DD0(...);
   int func_001105E0(...); int func_0012F0F0(...); int func_00110420(...); int func_00110480(...); int func_00110000(...); int func_000F8FA0(...);
   float fVar1, fVar2, local_6c, local_68;
   int iVar3;
@@ -39,7 +39,7 @@ void _func_00061810(void)
   func_0012F120(&L.m[0]);
   func_0012FE20(&L.m[0], 0, D_002EF40C, 0);
   local_5c.v[0] = 0xbf800000; local_5c.v[1] = 0; local_5c.v[2] = 0;
-  func_0012F610(&local_5c, &L.m[0]);
+  vec3_rotate(&local_5c, &L.m[0]);
   func_00130DD0(&L.m[0], &L.m[0], &local_5c, D_002EF408);
   func_00130DD0(&L.m[0], &L.m[0], &local_5c, D_002EF408);
   func_00130DD0(&L.m[0], &L.m[0], &local_5c, D_002EF408);

@@ -88,7 +88,7 @@ void func_000D44A0(void)
   unsigned int func_0009A880(void);
   float func_0009A8A0(void);
   float func_00131210(float);
-  void func_0012F610(Vec3_000D44A0 *, char *);
+  void vec3_rotate(Vec3_000D44A0 *, char *);
   void func_000D2ED0(Piece_000D44A0 *, float *);
   void func_001105E0(int, float *, int);
   void func_00110000(int);
@@ -185,7 +185,7 @@ void func_000D44A0(void)
           p->vel.x = -D_0031ADA0;
           *(int *)&p->vel.y = 0;
           *(int *)&p->vel.z = 0xc2c80000;
-          func_0012F610(&p->vel, D_0031AD10);
+          vec3_rotate(&p->vel, D_0031AD10);
           p->state = 7;
         }
       }

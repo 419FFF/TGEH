@@ -267,7 +267,7 @@ void __cdecl _func_000BECD0(void)
 
 extern float D_001D27D4, D_001D97B8, D_001D2BC0, D_001D2E24, D_001D27B8, D_001D35F8, D_001D97B4;
 extern char D_001D97A4[];
-extern void __cdecl _func_0012F610(void *, void *);
+extern void __cdecl vec3_rotate(void *, void *);
 extern void __cdecl _func_0012E650(void *, void *);
 extern void __cdecl vec3_sub(void *, void *, void *);
 extern float __cdecl _func_00131610(float, float, int);
@@ -316,7 +316,7 @@ found:
       b[2] = o2[2];
     }
     r[0] = a[0]; r[1] = a[1]; r[2] = a[2];
-    _func_0012F610(b, m1);
+    vec3_rotate(b, m1);
     _func_0012E650(r, b);
     _func_00110060(*(int *)(g_player + 0x2c), m2);
     *(float *)&r[1] = (float)((long double)*(float *)&r[1] - (long double)D_001D2E24);
@@ -332,7 +332,7 @@ found:
       vec3_length(f);
     _func_0012F0F0(m4);
     _func_0012FE20(m4, 0, ang, 0);
-    _func_0012F610(f, m4);
+    vec3_rotate(f, m4);
     _func_0012EA60(f);
     vec3_scale(s + 9, f, *(int *)(*pp + 0x470 + *(char *)(*pp + 0x480) * 4));
     s[7] = r[1];

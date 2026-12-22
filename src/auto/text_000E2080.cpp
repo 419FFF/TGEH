@@ -371,7 +371,7 @@ extern int D_00307D08, D_00313AA8, g_player, D_00308158;
 extern float D_001D27FC;
 extern char D_001DBC18;
 int func_00110060(...);
-int func_0012F610(...);
+int vec3_rotate(...);
 char func_000E1EA0(int);
 int vec3_sub(...);
 float func_0012EA60(...);
@@ -392,7 +392,7 @@ void func_000E2E10(void)
     int i;
     func_00110060(*(int *)(g_player + 0x2c), mat);
     v[0] = 0; v[1] = 0; v[2] = 1.0f;
-    func_0012F610(v, mat);
+    vec3_rotate(v, mat);
     best = (char *)bi;
     for (i = 0, p += 0x10; i < 0x1a; i++, p += 0x130) {
       if (func_000E1EA0(i)) {

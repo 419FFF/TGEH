@@ -148,7 +148,7 @@ int func_0002F450(int param_1, int param_2)
   int func_0002F380(int, int, int, float);
   int *object_get_property(int, char *, int);
   void func_0012FCF0(float *, float);
-  void func_0012F610(float *, void *);
+  void vec3_rotate(float *, void *);
   void func_00110060(int, void *);
   void func_0012F670(float *, float *, float *);
   float func_0012EA60(float *);
@@ -218,7 +218,7 @@ int func_0002F450(int param_1, int param_2)
     if (*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AD0 * 0x18) < D_001D27B8)
       w[2] = -w[2];
     func_0012FCF0((float *)(param_2 + 0x10), *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313B34 * 0x18) * D_001D29E0);
-    func_0012F610(w, (float *)(param_2 + 0x10));
+    vec3_rotate(w, (float *)(param_2 + 0x10));
     *(float *)(param_2 + 0xb8) = w[2];
     *(float *)(param_2 + 0xb0) = w[0];
     return r;
@@ -229,7 +229,7 @@ int func_0002F450(int param_1, int param_2)
   d[0] = x;
   d[1] = 0;
   d[2] = z;
-  func_0012F610(d, cam);
+  vec3_rotate(d, cam);
   func_0012F670(v, d, (float *)(param_2 + 0x10));
   d[1] = 0;
   v[1] = 0;

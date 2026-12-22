@@ -81,7 +81,7 @@ void func_000B7AE0(char *param)
   extern float D_001D35FC, D_001D541C;
   extern char D_001D8F4C;
   void vec3_sub(float *, char *, char *);
-  void func_0012F610(float *, char *);
+  void vec3_rotate(float *, char *);
   void vec3_add_to(float *, char *);
   void func_000D5170(int, int);
   int func_0009C590(char *);
@@ -101,7 +101,7 @@ void func_000B7AE0(char *param)
   g = D_00314240;
   vec3_sub(vec, param + 0xd0, param + 0x80);
   src = param + 0x10;
-  func_0012F610(vec, src);
+  vec3_rotate(vec, src);
   vec3_add_to(vec, param + 0x40);
   d = (int *)(g + 0x1960);
   d[0] = *(int *)src;
@@ -139,7 +139,7 @@ void func_000B7C50(int arg)
   extern float D_001D313C, D_001D342C, D_001E461C, D_001D35F8, D_001D2BF8, D_001D35FC, D_001D27B8;
   extern char D_001D8F64, D_001D8F58;
   void vec3_sub(float *, char *, char *);
-  void func_0012F610(float *, char *);
+  void vec3_rotate(float *, char *);
   void vec3_add_to(float *, void *);
   void func_000D5170(int, int);
   void func_0012FE20(void *, float, float, float);
@@ -175,7 +175,7 @@ void func_000B7C50(int arg)
   g = D_00314240;
   vec3_sub(vec, param + 0xd0, param + 0x80);
   src = param + 0x10;
-  func_0012F610(vec, src);
+  vec3_rotate(vec, src);
   vec3_add_to(vec, param + 0x40);
   t = vec[1];
   vec[1] = (float)(t + D_001D313C);

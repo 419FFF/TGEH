@@ -93,7 +93,7 @@ void anim_play(void *, int, float, float, float, int);
 void func_0002D030(void *);
 void func_000F61B0(int);
 void func_00110480(int, int, int);
-void func_0012F610(float *, float *);
+void vec3_rotate(float *, float *);
 void vec3_add_to(float *, float *);
 void func_00110000(int);
 int func_000F8F40(int);
@@ -326,7 +326,7 @@ void _func_000F63F0(void)
             t[0] = 0.0f;
             t[1] = 0.0f;
             t[2] = 100.0f;
-            func_0012F610(t, m2);
+            vec3_rotate(t, m2);
             vec3_add_to(&m2[12], t);
             func_001105E0(g_player->node, m2, 0);
             func_00110000(g_player->node);
@@ -343,7 +343,7 @@ void _func_000F63F0(void)
         t[0] = 0.0f;
         t[1] = 0.0f;
         t[2] = 100.0f;
-        func_0012F610(t, m2);
+        vec3_rotate(t, m2);
         vec3_add_to(&m2[12], t);
         func_001105E0(g_player->node, m2, 0);
         func_00110000(g_player->node);

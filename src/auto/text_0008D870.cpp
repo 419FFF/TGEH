@@ -179,7 +179,7 @@ char _func_0008DD60(int o, int q, float r)
 
 void func_0008DEC0(char *self, float *out, int a)
 {
-  int func_0012E700(...); int func_0012F810(...); int func_00131460(...); int func_0012F610(...);
+  int func_0012E700(...); int func_0012F810(...); int func_00131460(...); int vec3_rotate(...);
   extern float D_001D3ADC, D_001D35FC, D_001D27B8;
   float l[2]; float l2; float v[4];
   func_0012E700(v, a, self + 0x48);
@@ -190,9 +190,9 @@ void func_0008DEC0(char *self, float *out, int a)
     out[0] = 0; out[1] = 0; out[2] = 0; out[4] = 0; out[5] = 0; out[6] = 0; out[8] = 0; out[9] = 0; out[10] = 0;
   }
   if (out) {
-    func_0012F610(out, self);
-    func_0012F610(out + 4, self);
-    func_0012F610(out + 8, self);
+    vec3_rotate(out, self);
+    vec3_rotate(out + 4, self);
+    vec3_rotate(out + 8, self);
     out[0] += *(float *)(self + 0x48);
     out[2] += *(float *)(self + 0x50);
   }

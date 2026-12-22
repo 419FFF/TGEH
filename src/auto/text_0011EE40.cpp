@@ -12,7 +12,7 @@ int _func_0011EE40(int param_1, int param_2, int param_3)
     double _func_00131760(void);
     void _func_0012EA60(float *);
     void _func_0012ECA0(float *, float);
-    void _func_0012F610(float *, int);
+    void vec3_rotate(float *, int);
     extern float _D_001D27B8, _D_0032923C, _D_001D66D8, _D_001D27EC, _D_001D27B0;
     float t, local_1c, rate;
     float u;
@@ -84,7 +84,7 @@ int _func_0011EE40(int param_1, int param_2, int param_3)
                     pfVar17[2] = (float)((_func_00131760() - _D_001D27EC) * *(float *)(param_1 + 0x8c) + *(float *)(param_1 + 0x80));
                     _func_0012EA60(pfVar17);
                     _func_0012ECA0(pfVar17, (float)((_func_00131760() - _D_001D27EC) * *(float *)(param_1 + 0x94) + *(float *)(param_1 + 0x90)));
-                    _func_0012F610(pfVar17, param_3);
+                    vec3_rotate(pfVar17, param_3);
                     pfVar18[0] = *(float *)(param_3 + 0x30);
                     pfVar18[1] = *(float *)(param_3 + 0x34);
                     pfVar18[2] = *(float *)(param_3 + 0x38);

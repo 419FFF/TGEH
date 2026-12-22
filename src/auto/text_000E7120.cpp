@@ -158,7 +158,7 @@ void func_000E7460(char* actor, char track)
     void func_0012F6D0(void*, void*);
     float func_00131550(float);
     void func_00068DA0(void*, void*, int);
-    void func_0012F610(void*, void*);
+    void vec3_rotate(void*, void*);
     void func_001156D0(int);
     __m128 alignment = _mm_setzero_ps();
     JointTrackingFrame frame;
@@ -241,7 +241,7 @@ check3C:
     ((int*)frame.axis)[1] = 0;
     ((int*)frame.axis)[2] = 0;
     ((int*)frame.axis)[3] = *(int*)&D_00323E3C;
-    func_0012F610(frame.axis, frame.rotation);
+    vec3_rotate(frame.axis, frame.rotation);
     func_00068DA0(frame.rotation, frame.axis, 0);
     func_00116800(D_00307D04);
     func_001155F0(*(int*)(actor + 0x98), joint, frame.rotation);
@@ -261,7 +261,7 @@ void func_000E78A0(int param_1, int param_2, int param_3)
   float func_00131760(...);
   int func_00115170(...);
   int func_0012F2E0(...);
-  int func_0012F610(...);
+  int vec3_rotate(...);
   int func_00068DA0(...);
   int func_0009C590(...);
   int func_00110060(...);
@@ -292,10 +292,10 @@ void func_000E78A0(int param_1, int param_2, int param_3)
     a[3] = (func_00131760() - D_001D27EC) * D_001DC4D4;
     func_00115170(*(int *)(param_1 + 0x98), h, m);
     func_0012F2E0(m, param_2);
-    func_0012F610(a, m);
+    vec3_rotate(a, m);
     func_00068DA0(m, a, 0);
     ((int *)a)[0] = 0; ((int *)a)[1] = 0x3f800000; ((int *)a)[2] = 0;
-    func_0012F610(a, m);
+    vec3_rotate(a, m);
     a[3] = (func_00131760() - D_001D27EC) * D_001DC4D4;
     func_00068DA0(m, a, 0);
     if (D_003234E0 == 6) {

@@ -43,7 +43,7 @@ bool func_0011DF50(char* emitter, char* render, float* pose)
     void func_0011D450(void*, unsigned, float, float*, void*);
     int func_001313C0(float);
     void func_0011D310(float*, int, float*);
-    void func_0012F610(void*, const void*);
+    void vec3_rotate(void*, const void*);
     void vec3_scale(float*, const float*, float);
     int func_00131460(float);
     typedef void (*UpdateCallback)(char*, char*, float*);
@@ -95,8 +95,8 @@ bool func_0011DF50(char* emitter, char* render, float* pose)
                 float* particle = (float*)(*(char**)(emitter + 0x160) + offset);
                 if (!D_003281E8 && (double)remaining > D_001D27B8 && (double)particle[8] == D_001D27B8) {
                     func_0011D310(particle, *(int*)(*(char**)(emitter + 0x50) + 0x2c), ((float*)(emitter + 0x54)));
-                    func_0012F610(particle + 12, pose);
-                    func_0012F610(particle, pose);
+                    vec3_rotate(particle + 12, pose);
+                    vec3_rotate(particle, pose);
                     float from[3], to[3];
                     float blend = (double)remaining / delta;
                     vec3_scale(from, ((float*)(emitter + 0x16c)), blend);

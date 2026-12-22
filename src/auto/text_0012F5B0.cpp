@@ -26,7 +26,7 @@
 void _func_0012F5B0(float *o,float *v,float *m){double x=m[8]*v[2]+m[4]*v[1]+m[0]*v[0];o[0]=(float)x;double y=m[9]*v[2]+m[5]*v[1]+m[1]*v[0];o[1]=(float)y;double z=m[10]*v[2]+m[6]*v[1]+m[2]*v[0];o[2]=(float)z;}
 
 #pragma optimize("", on)
-void _func_0012F610(float *o,float *m){double x=m[8]*o[2]+m[4]*o[1]+m[0]*o[0];double y=m[9]*o[2]+m[5]*o[1]+m[1]*o[0];double z=m[10]*o[2]+m[6]*o[1]+m[2]*o[0];o[2]=(float)z;o[0]=(float)x;o[1]=(float)y;}
+void vec3_rotate(float *o,float *m){double x=m[8]*o[2]+m[4]*o[1]+m[0]*o[0];double y=m[9]*o[2]+m[5]*o[1]+m[1]*o[0];double z=m[10]*o[2]+m[6]*o[1]+m[2]*o[0];o[2]=(float)z;o[0]=(float)x;o[1]=(float)y;}
 
 void _func_0012F670(float *o,float *v,float *m){o[0]=(float)((long double)m[1]*(long double)v[1]+(long double)m[2]*(long double)v[2]+(long double)m[0]*(long double)v[0]);o[1]=(float)((long double)m[5]*(long double)v[1]+(long double)m[4]*(long double)v[0]+(long double)m[6]*(long double)v[2]);o[2]=(float)((long double)m[9]*(long double)v[1]+(long double)m[8]*(long double)v[0]+(long double)m[10]*(long double)v[2]);}
 

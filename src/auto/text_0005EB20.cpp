@@ -31,7 +31,7 @@ void camera_update(char smooth)
   int func_0012E750(...);
   int func_0012E650(...);
   int func_00130AC0(...);
-  int func_0012F610(...);
+  int vec3_rotate(...);
   int func_0012E590(...);
   extern float D_001D2BF4;
   extern float D_001D35F8;
@@ -131,7 +131,7 @@ void camera_update(char smooth)
       func_0012E750(b);
       func_0012E650(target, &g_cameraPosition);
       func_00130AC0(viewMatrix, a, b, 0);
-      func_0012F610(target, viewMatrix);
+      vec3_rotate(target, viewMatrix);
       func_0012E590(target, &g_cameraPosition);
     }
     break;
@@ -304,7 +304,7 @@ void func_0005F310(char param_1)
   extern float g_cameraPosition;
   extern float D_002EEF10;
   extern undefined4 D_002EEF14;
-  int func_0012F610(...);
+  int vec3_rotate(...);
   int vec3_add_to(...);
   int func_00130620(...);
   extern undefined g_cameraLookAt;
@@ -393,7 +393,7 @@ store_n:
       g_cameraPosition = -local_a8;
     }
     D_002EEF14 = 0x3f800000;
-    func_0012F610(&g_cameraPosition,local_50);
+    vec3_rotate(&g_cameraPosition,local_50);
     vec3_add_to(&g_cameraPosition,&D_002EEE94);
     func_00130620(local_90,&g_cameraPosition,((undefined *)&g_cameraLookAt),0);
     ((int *)local_90)[13] = *(int *)&D_002EEF0C;

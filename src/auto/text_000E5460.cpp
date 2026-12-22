@@ -72,7 +72,7 @@ void func_000E5610(int param_1)
   void vec3_add_to(float *, int);
   void func_0012F2E0(float *, float *);
   void func_001105E0(int, float *, int);
-  void func_0012F610(float *, float *);
+  void vec3_rotate(float *, float *);
   double func_00131610(float, float);
   int local_c0[3];
   float local_b0[3];
@@ -104,9 +104,9 @@ void func_000E5610(int param_1)
   *(int *)&local_b0[0] = 0; *(int *)&local_b0[1] = 0x4160f5c3; *(int *)&local_b0[2] = 0;
   func_0012F120(local_a0);
   func_0012FE20(local_a0, -(double)*(float *)(param_1 + 0xbbc), 0, 0);
-  func_0012F610(local_b0, local_a0);
+  vec3_rotate(local_b0, local_a0);
   local_b0[1] = local_b0[1] + (double)D_001DC150;
-  func_0012F610(local_b0, local_50);
+  vec3_rotate(local_b0, local_50);
   func_00110060(*(int *)(*(int *)(param_1 + 0xba4) + 0x2c), local_a0);
   vec3_add_to((float *)local_70, (int)local_b0);
   func_001105E0(*(int *)(param_1 + 0xbb4), local_a0, 0);

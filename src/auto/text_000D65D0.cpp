@@ -59,7 +59,7 @@ void func_000D65D0(void)
   int func_00131310(...);
   int func_000D54E0(...);
   extern undefined4 D_0031BAF4;
-  int func_0012F610(...);
+  int vec3_rotate(...);
   int vec3_add(...);
   extern undefined D_0031BB30;
   int func_000D5FF0(...);
@@ -205,7 +205,7 @@ void func_000D65D0(void)
   local_160[1] = 0;
   local_160[2] = -50.0f;
   func_00110060(D_0031BAF4,local_150);
-  func_0012F610(&local_160,local_150);
+  vec3_rotate(&local_160,local_150);
   vec3_add(((undefined *)&D_0031B8A0),((undefined *)&D_0031BB30),&local_160);
   func_000D51E0(((undefined *)&D_0031B870),D_0031B864);
   func_000D5FF0();
