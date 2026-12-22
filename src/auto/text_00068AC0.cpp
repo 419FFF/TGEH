@@ -228,7 +228,7 @@ char func_00069250(int param_1, float *param_2, unsigned int param_3, float *par
     unsigned int i;
     float *p;
 
-    func_00068D10(param_2, 0, local);
+    func_00068D10(param_2, local);
     i = 0;
     if (param_3 != 0) {
         p = param_4 + 4;
