@@ -283,7 +283,6 @@ void func_00075C60(int param_1)
 
 void func_00075D70(int param_1)
 {
-  void func_00075A70(void);
   void func_00073B40(int);
   void func_00100BE0(float);
   extern int D_002FA614, D_002FA610;
@@ -319,7 +318,7 @@ void func_00075D70(int param_1)
       func_00100BE0(D_002FA610 * 0.1f);
     }
   } else {
-    func_00075A70();
+    func_00075A70(D_002FA610);
   }
 }
 
