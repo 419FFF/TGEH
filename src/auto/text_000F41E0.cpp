@@ -154,23 +154,6 @@ void func_000F4400(int param_1)
   extern int D_00324838;
   extern int D_00324834;
   int i;
-#ifdef F41E0_STATICS
-  for (i = 0; i < D_00324838; i++)
-  {
-    if (((R *)D_00324834)[i].key == param_1)
-    {
-      int o = ((R *)D_00324834)[i].obj;
-      D_00324838--;
-      if (o)
-      {
-        *((int *) (o + 0x20)) = 0;
-      }
-      ((R *)D_00324834)[i] = ((R *)D_00324834)[D_00324838];
-      return;
-    }
-  }
-  return;
-#endif
   int n = D_00324838;
   R *base = (R *) D_00324834;
   R *p = base;
