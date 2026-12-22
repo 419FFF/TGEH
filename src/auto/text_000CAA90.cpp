@@ -91,72 +91,46 @@ void func_000CAC40(void)
   D_0031A9AC = D_0031AC49 ? 0 : 2;
 }
 
+extern "C" void *memset(void *, int, unsigned int);
+extern "C" void *memcpy(void *, const void *, unsigned int);
+#pragma intrinsic(memset, memcpy)
 #pragma optimize("y", on)
-unsigned int func_000CAD00(int param_1, int param_2, int param_3, int param_4, char param_5)
+unsigned char func_000CAD00(int id, int dx, int dz, int dy, unsigned char check)
 {
   extern char D_00317278;
   extern char D_001E4B50;
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int *puVar6;
-  int *puVar7;
-  int local_4;
+  int (*dst)[11][11] = (int (*)[11][11])&D_00317278;
+  int (*src)[11][11] = (int (*)[11][11])&D_001E4B50;
+  int z, y, x, v, zz, yy, xx;
 
-  param_3 = param_3 * 0xb;
-  puVar6 = (int *)&D_00317278;
-  for (iVar3 = 0xf2; iVar3 != 0; iVar3 = iVar3 + -1) {
-    *puVar6 = 0;
-    puVar6 = puVar6 + 1;
-  }
-  local_4 = 0;
-  do {
-    iVar4 = 0;
-    iVar3 = local_4;
-    do {
-      uVar2 = 0;
-      iVar5 = iVar3;
-      do {
-        iVar1 = *(int *)(&D_001E4B50 + iVar5);
-        if (iVar1 != 0) {
-          if (iVar1 == param_1 + 1) {
-            if ((param_5 != '\0') &&
-                ((((param_3 < 0 || (param_3 >= 0x16)) || (iVar4 + param_4 < 0)) ||
-                  (((iVar4 + param_4 >= 11 || ((int)(uVar2 + param_2) < 0)) ||
-                    (((int)(uVar2 + param_2) >= 11 ||
-                      (*(int *)(&D_00317278 + ((param_3 + iVar4 + param_4) * 0xb + uVar2 + param_2) * 4) != 0)))))))) {
-              return uVar2 & 0xffffff00;
+  memset(&D_00317278, 0, 0xf2 * 4);
+  for (z = 0; z < 2; z++) {
+    for (y = 0; y < 11; y++) {
+      for (x = 0; x < 11; x++) {
+        v = src[z][y][x];
+        if (v != 0) {
+          if (v == id + 1) {
+            if (check) {
+              zz = (dz + z) * 11;
+              yy = y + dy;
+              xx = x + dx;
+              if (zz < 0 || zz >= 0x16 || yy < 0 || yy >= 11 || xx < 0 || xx >= 11 ||
+                  ((int *)&D_00317278)[(zz + yy) * 11 + xx] != 0)
+                return 0;
             }
-            *(int *)(&D_00317278 + ((param_3 + iVar4 + param_4) * 0xb + uVar2 + param_2) * 4) = param_1 + 1;
+            ((int *)&D_00317278)[((dz + z) * 11 + y + dy) * 11 + x + dx] = v;
           } else {
-            *(int *)(&D_00317278 + iVar5) = iVar1;
+            dst[z][y][x] = v;
           }
         }
-        uVar2 = uVar2 + 1;
-        iVar5 = iVar5 + 4;
-      } while ((int)uVar2 < 0xb);
-      iVar4 = iVar4 + 1;
-      iVar3 = iVar3 + 0x2c;
-    } while (iVar4 < 0xb);
-    local_4 = local_4 + 0x1e4;
-    param_3 = param_3 + 0xb;
-    if (0x3c7 < local_4) {
-      if (param_5 == '\0') {
-        puVar6 = (int *)&D_00317278;
-        puVar7 = (int *)&D_001E4B50;
-        for (iVar3 = 0xf2; iVar3 != 0; iVar3 = iVar3 + -1) {
-          *puVar7 = *puVar6;
-          puVar6 = puVar6 + 1;
-          puVar7 = puVar7 + 1;
-        }
       }
-      return (uVar2 & 0xffffff00) | 1;
     }
-  } while (1);
+  }
+  if (!check)
+    memcpy(&D_001E4B50, &D_00317278, 0xf2 * 4);
+  return 1;
 }
-
+#pragma optimize("", on)
 unsigned char func_000CAE20(int p, char flag)
 {
   extern int D_00317278[], D_001E4B50[];
@@ -324,24 +298,24 @@ void func_000CB3E0(int a, int b)
     extern char D_00318E4C[];
     int func_00110060(...);
     int func_0012F7A0(...);
-    int func_0012E6D0(...);
+    int vec3_sub(...);
     int func_0012E590(...);
     int func_0012E650(...);
     int func_001105E0(...);
     int func_00110000(...);
-    int v1[4];
-    int v2[4];
-    int diff[4];
+    int *pa;
+    int *pb;
+    int tmp;
     __declspec(align(16)) char m1[64];
     __declspec(align(16)) char m2[64];
-    int ia = a * 0xc0;
-    int fa = *(int *)(D_00318E4C + ia);
-    int *pa = *(int **)(D_00318E40 + ia);
-    int ib = b * 0xc0;
-    int fb = *(int *)(D_00318E4C + ib);
-    int *pb = *(int **)(D_00318E40 + ib);
-    *(int *)(D_00318E4C + ia) = fb;
-    *(int *)(D_00318E4C + ib) = fa;
+    int v1[4];
+    int v2[4];
+    int diff[3];
+    tmp = *(int *)(D_00318E4C + a * 0xc0);
+    pa = *(int **)(D_00318E40 + a * 0xc0);
+    pb = *(int **)(D_00318E40 + b * 0xc0);
+    *(int *)(D_00318E4C + a * 0xc0) = *(int *)(D_00318E4C + b * 0xc0);
+    *(int *)(D_00318E4C + b * 0xc0) = tmp;
     func_00110060(pa, m1);
     func_00110060(pb, m2);
     v1[0] = pa[0];
@@ -352,7 +326,7 @@ void func_000CB3E0(int a, int b)
     v2[1] = pb[1];
     v2[2] = pb[2];
     func_0012F7A0(v2, m2);
-    func_0012E6D0(diff, v2, v1);
+    vec3_sub(diff, v1, v2);
     func_0012E590(m2 + 0x30, diff);
     func_0012E650(m1 + 0x30, diff);
     func_001105E0(pa, m1, 0);

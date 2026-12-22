@@ -6,7 +6,7 @@ extern int g_player;
 extern char D_00307D6C;
 extern "C" float _func_0012E910(float *v);
 extern "C" void _func_001100A0(int a, void *out);
-extern "C" void _func_0012E6D0(float *out, float *a, float *b);
+extern "C" void vec3_sub(float *out, float *a, float *b);
 extern "C" float _func_0012E8C0(float *a, float *b);
 extern "C" float _func_000A1EE0(int a);
 extern "C" void _func_000A1F10(int a, float b);

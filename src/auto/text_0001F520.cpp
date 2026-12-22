@@ -44,7 +44,7 @@ void func_0001F520(int p)
 
 void func_0001F630(int param_1)
 {
-  int func_00110060(...), func_0012F7A0(...), func_0012E6D0(...), func_0012E8C0(...);
+  int func_00110060(...), func_0012F7A0(...), vec3_sub(...), func_0012E8C0(...);
   float func_0012EA60(...);
   extern int g_player;
   float v[3];
@@ -64,7 +64,7 @@ void func_0001F630(int param_1)
   b[3] = 0;
   func_0012F7A0(a, m1);
   func_0012F7A0(b, m2);
-  func_0012E6D0(v, b, a);
+  vec3_sub(v, b, a);
   func_0012EA60(v);
   func_0012E8C0(v, m1);
 }

@@ -3,7 +3,7 @@
 #include "ghidra.h"
 
 extern float _D_001D27B8;
-void func_0012E6D0(void *out, int a, int b);
+void vec3_sub(void *out, int a, int b);
 float func_0012E8C0(void *a, void *b);
 
 extern void func_0012ED20(void *, void *, float);
@@ -48,7 +48,7 @@ void _func_0005DB00(void)
     D_002EEE6C = *(float *)(D_00324AFC + 0x324);
 }
 
-void _func_0005DBE0(float *p) { void _func_0005DA90(float *); void func_0012E6D0(float *, void *, void *); extern float g_cameraPosition[3]; extern float D_002EEE94[3]; float func_00131220(float); void func_0012E750(float *); float v[3]; float s; _func_0005DA90(v); func_0012E6D0(p, g_cameraPosition, D_002EEE94); s = func_00131220((v[0] * v[0] - v[2] * v[2]) / (p[0] * p[0] + p[2] * p[2])); p[1] = v[1]; p[0] = s * p[0]; p[2] = s * p[2]; func_0012E750(p); }
+void _func_0005DBE0(float *p) { void _func_0005DA90(float *); void vec3_sub(float *, void *, void *); extern float g_cameraPosition[3]; extern float D_002EEE94[3]; float func_00131220(float); void func_0012E750(float *); float v[3]; float s; _func_0005DA90(v); vec3_sub(p, g_cameraPosition, D_002EEE94); s = func_00131220((v[0] * v[0] - v[2] * v[2]) / (p[0] * p[0] + p[2] * p[2])); p[1] = v[1]; p[0] = s * p[0]; p[2] = s * p[2]; func_0012E750(p); }
 
 void func_0005DC60(void)
 {
@@ -86,11 +86,11 @@ void func_0005DC60(void)
 }
 
 void func_0005DD10(void) {
- int func_0012E6D0(...); extern int g_cameraPosition,D_002EEE94;
+ int vec3_sub(...); extern int g_cameraPosition,D_002EEE94;
  float func_0012E940(...); extern float D_002EEEAC,D_001D27B8;
  float func_0012EA60(int); void func_0012ECA0(void *, float); int func_0012E590(...); extern int D_002EEECC;
  float v; char local[16];
- func_0012E6D0(local,&D_002EEE94,&g_cameraPosition);
+ vec3_sub(local,&D_002EEE94,&g_cameraPosition);
  v=func_0012E940(local)-D_002EEEAC;
  func_0012EA60((int)local);
  if (v<D_001D27B8) func_0012ECA0(local,v*0.32f);

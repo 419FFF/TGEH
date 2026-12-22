@@ -121,7 +121,9 @@ static __forceinline int *Unlink_0010F7F0(int obj,int *node)
 void func_0010F7F0(int obj,int *node)
 {
  int *other=Unlink_0010F7F0(obj,node);
- func_00116FB0(node<other?node:other);
+ int *p=other;
+ if(node<p) p=node;
+ func_00116FB0((int)p);
 }
 
 bool func_0010F8A0(void)
@@ -224,13 +226,11 @@ void func_0010FC10(void)
   int obj=it[2];
   int *child=*(int **)(obj+0x28);
   *(unsigned short *)(obj+0x20)|=2;
-  while(child) {
-   int c=*child;
-   if ((*(unsigned char *)(c+0x20)&2)==0) {
-    *(unsigned short *)(c+0x20)|=2;
+  for(;child;child=(int *)child[3]) {
+   if ((*(unsigned char *)(*child+0x20)&2)==0) {
+    *(unsigned short *)(*child+0x20)|=2;
     func_0010F930(*child);
    }
-   child=(int *)child[3];
   }
  }
 }
@@ -329,22 +329,29 @@ int _func_0010FDA0(int param_1, int param_2, int param_3)
 
 void func_0010FF70(int p, unsigned int *data)
 {
- extern int D_00329238;
- int func_0010F930(...);
- int obj=*(int *)(p+0x2c);
- if(obj) {
-  if(*(int *)(obj+0x14)!=D_00329238) *(unsigned int *)(obj+0x18)^=1;
-  *(int *)(obj+0x14)=D_00329238;
-  *(struct CopyBlock *)(obj+0x20+(*(int *)(obj+0x18)*64))=*(struct CopyBlock *)data;
-  *(unsigned char *)(obj+6)&=0xfe;
-  *(unsigned char *)(p+0x20)|=2;
+  extern int D_00329238;
+  int func_0010F930(...);
+  int obj = *((int *) (p + 0x2c));
+  if (obj)
+  {
+    if ((*((int *) (obj + 0x14))) != D_00329238)
+    {
+      *((unsigned int *) (obj + 0x18)) ^= 1;
+    }
+    *((int *) (obj + 0x14)) = D_00329238;
+    *((struct CopyBlock *) ((obj + 0x20) + ((*((int *) (obj + 0x18))) * 64))) = *((struct CopyBlock *) data);
+    *((unsigned char *) (obj + 6)) &= 0xfe;
+    *((unsigned char *) (p + 0x20)) |= 2;
+    func_0010F930(p & 0xFFu);
+    return;
+  }
+  if ((*((int *) (p + 0xd4))) != D_00329238)
+  {
+    *((unsigned char *) (p + 0x23)) ^= 1;
+  }
+  *((int *) (p + 0xd4)) = D_00329238;
+  *((struct CopyBlock *) (p + (((*((unsigned char *) (p + 0x23))) + 1) * 64))) = *((struct CopyBlock *) data);
   func_0010F930(p);
-  return;
- }
- if(*(int *)(p+0xd4)!=D_00329238) *(unsigned char *)(p+0x23)^=1;
- *(int *)(p+0xd4)=D_00329238;
- *(struct CopyBlock *)(p+((*(unsigned char *)(p+0x23)+1)*64))=*(struct CopyBlock *)data;
- func_0010F930(p);
 }
 
 void func_00110000(int p)
@@ -354,7 +361,7 @@ void func_00110000(int p)
  if(p) {
    int d=*(int *)(p+0x2c);
    int s;
-   if(d) { int n=*(int *)(d+0x18)*64; s=d+n+32; d=d+96-n; }
+   if(d) { s=d+*(int *)(d+0x18)*64+32; d=d+96-*(int *)(d+0x18)*64; }
    else { int n=*(unsigned char *)(p+0x23); s=p+(n+1)*64; d=p+(2-n)*64; }
    *(struct M *)d=*(struct M *)s;
    *(unsigned short *)(p+0x20)|=2; func_0010F930(p);
@@ -402,52 +409,53 @@ void func_00110140(int param_1, undefined4 *param_2)
   return;
 }
 
+#pragma optimize("p", off)
 void func_00110170(int param_1)
 {
   extern char D_00325320[];
   int func_0012E750(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   int func_0012ECA0(...);
   int func_0012E5F0(...);
   float func_0012E940(...);
   int iVar1;
   int *puVar2;
-  unsigned int local_20[4];
-  unsigned int local_10[4];
+  float local_20[4];
+  float local_10[4];
 
   if ((param_1 != 0) && ((*(unsigned char *)(param_1 + 0x21) & 4) == 0)) {
     puVar2 = *(int **)(param_1 + 0x28);
-    local_10[0] = 0xff7fffff;
-    local_10[1] = 0xff7fffff;
-    local_10[2] = 0xff7fffff;
-    local_20[0] = 0x7f7fffff;
-    local_20[1] = 0x7f7fffff;
-    local_20[2] = 0x7f7fffff;
+    local_10[0] = -3.4028235e+38f;
+    local_10[1] = -3.4028235e+38f;
+    local_10[2] = -3.4028235e+38f;
+    local_20[0] = 3.4028235e+38f;
+    local_20[1] = 3.4028235e+38f;
+    local_20[2] = 3.4028235e+38f;
     for (; puVar2 != 0; puVar2 = (int *)puVar2[3]) {
       if ((*(unsigned char *)((int)puVar2 + 6) & 0x10) == 0) {
         func_00110170(*puVar2);
       }
     }
-    typedef char (*Fn)(int, void *, void *);
+    typedef char (*Fn)(int, float *, float *);
     Fn fn = *(Fn *)(D_00325320 + *(unsigned char *)(param_1 + 0x22) * 0x1c);
     if (fn != 0 && fn(param_1, local_20, local_10)) {
       *(unsigned char *)(param_1 + 0x21) |= 4;
     }
     *(int *)(param_1 + 0xd8) = 0;
-    if ((double)*(float *)&local_10[0] < (double)*(float *)&local_20[0]) {
+    if ((double)local_10[0] < (double)local_20[0]) {
       func_0012E750(param_1 + 0x10);
       func_0012E750(param_1);
       return;
     }
     iVar1 = param_1 + 0x10;
-    func_0012E6D0(iVar1, local_10, local_20);
+    vec3_sub(iVar1, local_10, local_20);
     func_0012ECA0(iVar1, 0x3f000000);
     func_0012E5F0(param_1, local_10, local_20);
     func_0012ECA0(param_1, 0x3f000000);
     *(float *)(param_1 + 0xd8) = func_0012E940(iVar1);
   }
 }
-
+#pragma optimize("", on)
 int func_00110290(int param_1, undefined4 param_2, uint param_3)
 {
   extern undefined4 D_003291C0;

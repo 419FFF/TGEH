@@ -82,7 +82,7 @@ void func_0009A460(void)
   extern int D_00307DD0, D_00313B60, D_00324AFC, D_00307F08;
   extern float D_001D27EC, D_001D729C, D_001D5728, D_001D2B64, D_001D2CEC, D_001D7298;
   int func_001100A0(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   int func_0012EB70(...);
   float func_0012E8C0(...);
   float func_0012E940(...);
@@ -114,7 +114,7 @@ void func_0009A460(void)
           if (((*(unsigned char *)(*(int *)(iVar2 + 0x2c) + 0x20) & 1) == 0) &&
               ((*(unsigned short *)(iVar2 + 0x10) & 0x1080) == 0)) {
             func_001100A0(*(int *)(iVar2 + 0x2c), &local_20);
-            func_0012E6D0(local_18, local_20 + 0x30, local_28 + 0x30);
+            vec3_sub(local_18, local_20 + 0x30, local_28 + 0x30);
             func_0012EB70(local_c, local_18);
             if (func_0012E8C0(local_18, local_28 + 0x20) <= D_001D27EC) {
               f = func_0012E9D0(local_18);

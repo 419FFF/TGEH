@@ -269,7 +269,7 @@ extern float D_001D27D4, D_001D97B8, D_001D2BC0, D_001D2E24, D_001D27B8, D_001D3
 extern char D_001D97A4[];
 extern void __cdecl _func_0012F610(void *, void *);
 extern void __cdecl _func_0012E650(void *, void *);
-extern void __cdecl _func_0012E6D0(void *, void *, void *);
+extern void __cdecl vec3_sub(void *, void *, void *);
 extern float __cdecl _func_00131610(float, float, int);
 extern void __cdecl _func_0012FE20(void *, int, float, int);
 extern float __cdecl _func_0012E940(void *);
@@ -321,7 +321,7 @@ found:
     _func_00110060(*(int *)(g_player + 0x2c), m2);
     *(float *)&r[1] = (float)((long double)*(float *)&r[1] - (long double)D_001D2E24);
     q[1] = r[1];
-    _func_0012E6D0(f, q, r);
+    vec3_sub(f, q, r);
     if ((long double)D_001D27B8 != (long double)*(float *)&f[1])
       _func_0012FE20(m1, 0, (float)((long double)_func_00131610(*(float *)&f[0], *(float *)&f[2], 0) + (long double)ang), 0);
     else

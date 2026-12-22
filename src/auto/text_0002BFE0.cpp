@@ -88,7 +88,7 @@ void func_0002C170(int object)
   void func_00011CB0(int *, const int *);
   void func_0012E590(int *, const int *);
   void func_001105E0(int, const int *, int);
-  void func_0012E6D0(int *, const int *, const int *);
+  void vec3_sub(int *, const int *, const int *);
   void func_0012F7A0(int *, const int *);
   void func_00110060(int, int *);
   void func_0012F420(int *);
@@ -154,7 +154,7 @@ void func_0002C170(int object)
       newPosition[0] = pose[12];
       newPosition[1] = pose[13];
       newPosition[2] = pose[14];
-      func_0012E6D0(movement, newPosition, oldPosition);
+      vec3_sub(movement, newPosition, oldPosition);
       const int *point = (const int *) state[1];
       modelPoint[0] = point[0];
       modelPoint[1] = point[1];
@@ -316,7 +316,7 @@ void func_0002C770(int param_1)
   int func_00011CB0(...);
   int func_0012E590(...);
   int func_001105E0(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   int func_0012F7A0(...);
   extern undefined4 g_player;
   int func_00110060(...);
@@ -475,7 +475,7 @@ void func_0002C770(int param_1)
     local_158 = local_f0;
     local_154 = local_ec;
     local_150 = local_e8;
-    func_0012E6D0(local_dc,&local_158,&local_12c);
+    vec3_sub(local_dc,&local_158,&local_12c);
     puVar8 = *(undefined4 **)(param_1 + 0x2c);
     local_148 = *puVar8;
     local_144 = puVar8[1];

@@ -85,7 +85,7 @@ void func_00028F60(int param_1)
     int func_0011FED0(...);
     int func_00027620(...);
     int func_00027950(...);
-    int func_0012E6D0(...);
+    int vec3_sub(...);
     double func_0012E8C0(...);
     int func_001364D0(...);
     int func_0007E420(...);
@@ -134,7 +134,7 @@ void func_00028F60(int param_1)
             case 5:
                 func_00027950(iVar3, local_50);
             }
-            func_0012E6D0(local_5c, local_20, 0x3fe0);
+            vec3_sub(local_5c, local_20, 0x3fe0);
             if (func_0012E8C0(local_5c, 0x3ff0) > D_001D27EC) {
                 func_001364D0(local_50);
                 if (*(int *)(iVar3 + 0x114) == 2 || *(int *)(iVar3 + 0x114) == 3) {

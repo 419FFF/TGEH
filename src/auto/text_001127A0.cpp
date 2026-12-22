@@ -129,7 +129,7 @@ bool func_001127A0(float* inverse, float* extents, float* pose)
 
 undefined2 func_00112BF0(float *param_1, float *param_2, float *param_3, float *param_4)
 {
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   extern undefined4 D_001D27B0;
   float fVar1;
   int iVar2;
@@ -166,7 +166,7 @@ undefined2 func_00112BF0(float *param_1, float *param_2, float *param_3, float *
          ((*param_1 <= *param_3 || (*param_2 <= *param_3)))) &&
         ((param_1[1] <= param_3[1] || (param_2[1] <= param_3[1])))) &&
        ((param_1[2] <= param_3[2] || (param_2[2] <= param_3[2])))) {
-      func_0012E6D0(afStack_18 + 3,param_2,param_1);
+      vec3_sub(afStack_18 + 3,param_2,param_1);
       fVar1 = 1.0;
       iVar2 = -(int)param_1;
       iVar7 = (int)afStack_18 + (0xc - (int)param_1);
@@ -264,7 +264,17 @@ undefined2 func_00112BF0(float *param_1, float *param_2, float *param_3, float *
   return 0;
 }
 
-void _func_00112FA0(unsigned int *p, float x) { extern float _D_001D27B8; extern unsigned int _D_0032F734,_D_0032F738,_D_0032F73C,_D_0032F72C; extern float _D_0032F740; float _func_00131250(float); if ((double)_D_001D27B8 != (double)x) { _D_0032F734=p[0]; _D_0032F738=p[1]; _D_0032F73C=p[2]; _D_0032F740=_func_00131250(x); _D_0032F72C|=2; } else _D_0032F72C &= 0xfffffffd; }
+void _func_00112FA0(unsigned int *p, float x)
+{
+ extern float _D_001D27B8;
+ extern unsigned int _D_0032F734,_D_0032F738,_D_0032F73C,_D_0032F72C;
+ extern float _D_0032F740;
+ float _func_00131250(float);
+ if ((double)_D_001D27B8 != (double)x) {
+  _D_0032F734=p[0]; _D_0032F738=p[1]; _D_0032F73C=p[2];
+  _D_0032F740=_func_00131250(x); _D_0032F72C |= 2;
+ } else _D_0032F72C &= 0xfffffffd;
+}
 
 unsigned char _func_00113000(float *mat, float *p2, int obj)
 {
@@ -273,7 +283,7 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
   void __fastcall _func_00068D10(float *out, float *in);
   float _func_0012EA60(float *);
   float _func_0012E8C0(float *, float *);
-  void _func_0012E6D0(float *, float *, float *);
+  void vec3_sub(float *, float *, float *);
   void _func_0012ED20(float *, float *, float);
   void _func_0012EE00(float *, float *, float *);
   void _func_0012F7A0(float *, float *);
@@ -304,15 +314,15 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
   for (i = 0; i < 6; i++) {
     float *p0 = v[tri[i * 3 + 1]];
     float *p1 = v[tri[i * 3]];
-    _func_0012E6D0(a, p1, p0);
-    _func_0012E6D0(b, v[tri[i * 3 + 2]], p1);
+    vec3_sub(a, p1, p0);
+    vec3_sub(b, v[tri[i * 3 + 2]], p1);
     _func_0012EA60(a);
     _func_0012EA60(b);
     _func_0012EE00(&e[i * 3][0], a, b);
     _func_0012ED20(t, a, _func_0012E8C0(p0, a));
-    _func_0012E6D0(&e[i * 3 + 1][0], p0, t);
+    vec3_sub(&e[i * 3 + 1][0], p0, t);
     _func_0012ED20(u, b, _func_0012E8C0(p1, b));
-    _func_0012E6D0(&e[i * 3 + 2][0], p1, u);
+    vec3_sub(&e[i * 3 + 2][0], p1, u);
     _func_0012EA60(&e[i * 3][0]);
     _func_0012EA60(&e[i * 3 + 1][0]);
     _func_0012EA60(&e[i * 3 + 2][0]);
@@ -338,7 +348,7 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
   return 1;
 }
 
-typedef struct { unsigned int a,b,c; } U3; void _func_00113380(U3 *p, unsigned int x, U3 *q, unsigned int y) { void _func_0012F120(...); void _func_00011CB0(...); void _func_00113000(...); unsigned char a[0x48]; unsigned char b[0x48]; U3 l=*p; U3 r=*q; _func_0012F120(a); _func_00011CB0(b,a); _func_00113000(a,y,b); }
+typedef struct { unsigned int a,b,c; } U3; void _func_00113380(U3 *p, unsigned int x, U3 *q, unsigned int y) { void _func_0012F120(...); void _func_00011CB0(...); void _func_00113000(...); __declspec(align(16)) unsigned char a[0x48]; unsigned char b[0x48]; U3 l=*p; U3 r=*q; _func_0012F120(a); _func_00011CB0(b,a); _func_00113000(a,y,b); }
 
 int func_00113400(undefined4 param_1)
 {

@@ -8,7 +8,7 @@ void _func_000452F0(void)
 {
     extern int g_player; extern float D_00307DB4, D_001D27B0;
     int func_00102E80(...); int func_00044E50(...); int func_001100A0(...); float func_0012E870(...);
-    int func_0012E6D0(...); char func_00112BF0(...); int func_001096F0(...); int func_00044C90(...);
+    int vec3_sub(...); char func_00112BF0(...); int func_001096F0(...); int func_00044C90(...);
     int func_000400C0(...); int func_00109670(...);
     extern char D_002EEB74, D_002EEAFC; extern int D_002EEAF0; extern void (*D_002EEB58)();
     extern int D_001D4D38; extern unsigned int D_002EEAF8; extern int D_002EEB08[];
@@ -46,8 +46,8 @@ void _func_000452F0(void)
                     do {
                         int e = D_002EEB08[i];
                         int q = e + 0x48;
-                        func_0012E6D0(L.v, &D_002EEB5C, q);
-                        func_0012E6D0(L.loc + 1, L.loc[0] + 0x30, q);
+                        vec3_sub(L.v, &D_002EEB5C, q);
+                        vec3_sub(L.loc + 1, L.loc[0] + 0x30, q);
                         if (func_00112BF0(L.v, L.loc + 1, e + 0x54, L.z)) {
                             *s = 0x46;
                             D_002EEAFC = 1;
@@ -88,7 +88,7 @@ void func_00045550(undefined4 param_1, undefined4 *param_2)
 void _func_000455A0(int param_1)
 {
   int func_00116A90(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   float func_0012EA60(...);
   int func_0012F120(...);
   int func_0012EE00(...);
@@ -114,7 +114,7 @@ void _func_000455A0(int param_1)
   *piVar2 = *(int *)(param_1 + 0x130);
   piVar2[1] = *(int *)(param_1 + 0x134);
   piVar2[2] = *(int *)(param_1 + 0x138);
-  func_0012E6D0(local_a8,*(int *)(*piVar2 + 4) + 0x10,*(int *)(*piVar2 + 4));
+  vec3_sub(local_a8,*(int *)(*piVar2 + 4) + 0x10,*(int *)(*piVar2 + 4));
   func_0012EA60(local_a8);
   local_9c[0] = 0.0f;
   local_9c[1] = 1.0f;
@@ -162,7 +162,7 @@ void func_00045790(int param_1)
   int func_00110000(...);
   int func_00131310(...);
   int func_00103990(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   int func_0012ECA0(...);
   int func_0012E590(...);
   extern float D_001E461C, D_001D27B0;
@@ -212,7 +212,7 @@ void func_00045790(int param_1)
       *(int *)&t = 0x3f800000;
       s[3] = 2;
     }
-    func_0012E6D0(v, *(int *)(*s + 4) + 0x10, *(int *)(*s + 4));
+    vec3_sub(v, *(int *)(*s + 4) + 0x10, *(int *)(*s + 4));
     func_0012ECA0(v, *(int *)&t);
     func_0012E590(v, *(int *)(*s + 4));
     *(int *)&m[12] = v[0];
@@ -252,7 +252,7 @@ void func_000459A0(int param_1, undefined1 param_2)
   return;
 }
 
-void __cdecl _func_000459C0(int *q, int *p) { int _func_0012E6D0(...), _func_0012EE00(...); float _func_0012EA60(...); char x[12], y[12]; _func_0012E6D0(x,p+4,p); _func_0012E6D0(y,p+8,p); _func_0012EE00(q,x,y); _func_0012EA60(q); }
+void __cdecl _func_000459C0(int *q, int *p) { int vec3_sub(...), _func_0012EE00(...); float _func_0012EA60(...); char x[12], y[12]; vec3_sub(x,p+4,p); vec3_sub(y,p+8,p); _func_0012EE00(q,x,y); _func_0012EA60(q); }
 
 unsigned char _func_00045A10(int s,int* b){int _func_00106070(...);int a=b[0];if(a&&a!=*(int*)(s+0x68)-1){int c=b[1];if(c&&c!=*(int*)(s+0x6c)-1){int x=_func_00106070(*(int*)(s+0x68),b);struct F{unsigned char a:2,f:1;};return ((struct F*)(x+*(int*)(s+0xc4)))->f;}}return 1;}
 
@@ -354,7 +354,7 @@ undefined4 func_00045E00(int param_1, undefined4 param_2, int param_3, undefined
   int func_00106AC0(...);
   int func_0012E840(...);
   int func_00106210(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   int func_0012EA60(...);
   int func_00045D40(...);
   int iVar1;
@@ -418,7 +418,7 @@ undefined4 func_00045E00(int param_1, undefined4 param_2, int param_3, undefined
       local_1c = *(undefined4 *)(param_3 + 4);
       local_20 = local_28;
       local_18 = local_24;
-      func_0012E6D0(local_14,&local_20,param_3);
+      vec3_sub(local_14,&local_20,param_3);
       func_0012EA60(local_14);
       func_00045D40(param_2,param_3,&local_20,param_5,param_6,param_7,local_14,param_8);
       return 1;

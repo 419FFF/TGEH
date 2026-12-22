@@ -4,7 +4,7 @@
 int func_000492F0(int param_1, unsigned int *param_2, unsigned int *param_3) {
     int func_00048BF0(...);
     char func_00047260(...);
-    int func_0012E6D0(...);
+    int vec3_sub(...);
     float func_0012EA60(...);
     float func_0012E8C0(...);
     extern float D_001D2A28;
@@ -18,7 +18,7 @@ int func_000492F0(int param_1, unsigned int *param_2, unsigned int *param_3) {
     saved3 = *param_3;
     result = func_00048BF0(param_1, param_2, param_3);
     if (func_00047260(*(int *)(param_1 + 4), *(int *)(param_1 + 8), param_2, param_1 + 0x608)) {
-        func_0012E6D0(temp, param_2, saved);
+        vec3_sub(temp, param_2, saved);
         func_0012EA60(temp);
         if (func_0012E8C0(param_1 + 0x608, temp) < D_001D2A28) {
             param_2[0] = saved[0];
@@ -70,7 +70,7 @@ void func_00049660(int param_1, int param_2)
   int func_001100A0(...);
   int func_0012F7A0(...);
   int func_00110060(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   float func_0012EA60(...);
   int func_0012EE00(...);
   float func_00131760(...);
@@ -101,7 +101,7 @@ void func_00049660(int param_1, int param_2)
   ((int *)b)[1] = p[1];
   ((int *)b)[2] = p[2];
   func_0012F7A0(b, m);
-  func_0012E6D0(c, b, a);
+  vec3_sub(c, b, a);
   c[1] += 100.0f;
   func_0012EA60(c);
   up[0] = 0.0f;

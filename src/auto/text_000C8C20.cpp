@@ -94,7 +94,7 @@ void _func_000C8C20(void)
 void _func_000C8DD0(void)
 {
     void func_0012F120(unsigned *);
-    void func_0012E6D0(unsigned *, float *, float *);
+    void vec3_sub(unsigned *, float *, float *);
     float func_0012EA60(unsigned *);
     void func_0012EE00(unsigned *, unsigned *, unsigned *);
     struct M { int m[16]; };
@@ -115,7 +115,7 @@ void _func_000C8DD0(void)
     *(float *)&up[3] = 0.0f;
 
     func_0012F120((unsigned *)mat.m);
-    func_0012E6D0((unsigned *)&mat.m[8], (float *)b, (float *)p);
+    vec3_sub((unsigned *)&mat.m[8], (float *)b, (float *)p);
     func_0012EA60((unsigned *)&mat.m[8]);
     func_0012EE00((unsigned *)&mat.m[0], (unsigned *)up, (unsigned *)&mat.m[8]);
     func_0012EA60((unsigned *)&mat.m[0]);

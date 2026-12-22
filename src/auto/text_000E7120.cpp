@@ -153,7 +153,7 @@ void func_000E7460(char* actor, char track)
     void func_00116820();
     void func_00115170(int, int, void*);
     void func_0012F7A0(void*, void*);
-    void func_0012E6D0(void*, void*, void*);
+    void vec3_sub(void*, void*, void*);
     float func_0012EA60(void*);
     void func_0012F6D0(void*, void*);
     float func_00131550(float);
@@ -181,7 +181,7 @@ void func_000E7460(char* actor, char track)
     frame.jointPos[1] = ((int*)frame.jointMatrix)[13];
     frame.jointPos[2] = ((int*)frame.jointMatrix)[14];
     func_0012F7A0(frame.jointPos, frame.actorMatrix);
-    func_0012E6D0(frame.direction, frame.playerPos, frame.jointPos);
+    vec3_sub(frame.direction, frame.playerPos, frame.jointPos);
     func_0012EA60(frame.direction);
     func_0012F6D0(frame.direction, frame.actorMatrix);
     ((int*)frame.direction)[1] = 0;
@@ -213,7 +213,7 @@ check38:
     func_00116800(D_00307D04);
     func_001155F0(*(int*)(actor + 0x98), joint, frame.rotation);
     func_00116820();
-    func_0012E6D0(frame.direction, frame.playerPos, frame.jointPos);
+    vec3_sub(frame.direction, frame.playerPos, frame.jointPos);
     func_0012EA60(frame.direction);
     func_0012F6D0(frame.direction, frame.actorMatrix);
     ((int*)frame.direction)[0] = 0;
@@ -266,7 +266,7 @@ void func_000E78A0(int param_1, int param_2, int param_3)
   int func_0009C590(...);
   int func_00110060(...);
   int func_0012F120(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   float func_0012EA60(...);
   int func_0012EE00(...);
   int func_001105E0(...);
@@ -308,7 +308,7 @@ void func_000E78A0(int param_1, int param_2, int param_3)
       v0[2] = (m3[14] - m2[14]) * s->f + m2[14];
     }
     func_0012F120(m4);
-    func_0012E6D0(mA, v0, v1);
+    vec3_sub(mA, v0, v1);
     func_0012EA60(mA);
     func_0012EE00(m4, q, mA);
     func_0012EA60(m4);

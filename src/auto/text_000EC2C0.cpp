@@ -176,7 +176,7 @@ void func_000EC7F0(int param)
   extern int D_00324588;
   int func_0012E760(...);
   int func_0012E5C0(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   int func_0012EE00(...);
   char buf[20];
   char *func_0013E600(char *, const char *);
@@ -208,8 +208,8 @@ void func_000EC7F0(int param)
   }
   r = (float)((long double)D_001D27B0 / f);
   func_0012ECD0(buf, r);
-  func_0012E6D0(buf, *(int *)(param + 0x78), *(int *)(param + 0x78) + 0x20);
-  func_0012E6D0(buf2, *(int *)(param + 0x78) + 0x10, *(int *)(param + 0x78) + 0x20);
+  vec3_sub(buf, *(int *)(param + 0x78), *(int *)(param + 0x78) + 0x20);
+  vec3_sub(buf2, *(int *)(param + 0x78) + 0x10, *(int *)(param + 0x78) + 0x20);
   func_0012EE00(param + 0x68, buf, buf2);
   func_0012EA60(param + 0x68);
   strcpy(part1, *(char **)param);

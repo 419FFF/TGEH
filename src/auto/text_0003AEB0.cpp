@@ -23,7 +23,7 @@ void func_0003AEB0(int a, char *p)
   void func_00110000(int);
   void func_00115170(int, int, float *);
   int func_00115100(int, void *);
-  void func_0012E6D0(float *, float *, float *);
+  void vec3_sub(float *, float *, float *);
   void func_0012F7A0(float *, void *);
   void func_0012F5B0(float *, float *, void *);
   char func_00069E60(float *, float *, void *, void *, int);
@@ -86,7 +86,7 @@ void func_0003AEB0(int a, char *p)
       func_00115170(*(int *)(a + 0x98), 0, m1);
       anim_play(obj, 1, *(unsigned int *)&anim[1], *(unsigned int *)&anim[1], 0, 0);
       func_00115170(*(int *)(a + 0x98), 0, m2);
-      func_0012E6D0(delta, &m2[12], &m1[12]);
+      vec3_sub(delta, &m2[12], &m1[12]);
       dir = 'u';
     }
     if (speed < D_001D288C) {
@@ -95,7 +95,7 @@ void func_0003AEB0(int a, char *p)
       func_00115170(*(int *)(a + 0x98), 0, m1);
       anim_play(obj, 1, *(unsigned int *)&anim[1], *(unsigned int *)&anim[1], 0, 0);
       func_00115170(*(int *)(a + 0x98), 0, m2);
-      func_0012E6D0(delta, &m1[12], &m2[12]);
+      vec3_sub(delta, &m1[12], &m2[12]);
       flip = 1;
       dir = 'd';
     }
@@ -190,7 +190,7 @@ void func_0003AEB0(int a, char *p)
       HitInfo hit;
       char *mtx;
       func_00115170(*(int *)(a + 0x98), 0, bone);
-      func_0012E6D0(diff, &bone[12], (float *)(p + 0x370));
+      vec3_sub(diff, &bone[12], (float *)(p + 0x370));
       pos[0] = *(float *)(a + 0xe8);
       pos[1] = *(float *)(a + 0xec);
       pos[2] = *(float *)(a + 0xf0);
@@ -234,7 +234,7 @@ void func_0003AEB0(int a, char *p)
     anim2 = object_get_property(a, D_001D3F40, 0);
     anim_play(obj, 1, (unsigned int)anim2[0], *(unsigned int *)&anim[1], anim[2], 0.2f);
     func_00115170(*(int *)(a + 0x98), 0, m2);
-    func_0012E6D0(diff, &m2[12], &m1[12]);
+    vec3_sub(diff, &m2[12], &m1[12]);
     func_0012F610(diff, p + 0x10);
     func_0012E650(p + 0x40, diff);
     func_001105E0(*(int *)(a + 0x2c), p + 0x10, 1);

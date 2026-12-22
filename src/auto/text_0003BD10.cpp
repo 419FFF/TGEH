@@ -9,7 +9,7 @@ struct __declspec(align(16)) M3BD10 { char b[64]; };
 void func_0003BD10(int param_1, int param_2)
 {
   int func_0012F120(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   float func_0012E940(...);
   float func_0012EA60(...);
   int func_001100D0(...);
@@ -38,13 +38,13 @@ void func_0003BD10(int param_1, int param_2)
   iVar1 = *(int *)(param_2 + 0x410);
   *(int *)(param_2 + 0x310) = iVar1;
   *(int *)(param_2 + 0x324) = *(int *)(param_2 + 0x414);
-  func_0012E6D0(local_a8, *(int *)(iVar1 + 4) + 0x10, *(int *)(iVar1 + 4));
+  vec3_sub(local_a8, *(int *)(iVar1 + 4) + 0x10, *(int *)(iVar1 + 4));
   *(float *)(param_2 + 0x318) = func_0012E940(local_a8);
   local_a8[3] = 0;
   func_0012EA60(local_a8);
   func_001100D0(**(int **)(param_2 + 0x324), param_2 + 0x330);
   func_00110060(**(int **)(param_2 + 0x324), local_90);
-  func_0012E6D0(param_2 + 0x370, local_60, *(int *)(iVar1 + 4));
+  vec3_sub(param_2 + 0x370, local_60, *(int *)(iVar1 + 4));
   iVar1 = param_2 + 0x10;
   func_0006B640(iVar1, local_a8);
   *(int *)(param_2 + 0x314) = 0;
@@ -77,7 +77,7 @@ void func_0003BED0(int p1, int p2)
   int anim_play(...);
   int func_001031A0(...);
   int func_00103960(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   int func_00100270(...);
   int func_00011CB0(...);
   int func_0012E750(...);
@@ -117,10 +117,10 @@ void func_0003BED0(int p1, int p2)
     loc[0] = 0; loc[1] = 0; loc[2] = 0;
     s[0] = 2;
     base = *(int *)(s[0xc4] + 4);
-    func_0012E6D0(loc, base, base + 0x10);
+    vec3_sub(loc, base, base + 0x10);
     r = (int *)func_00100270(*(int *)s[0xc9], s[0xc9], loc, 0x41200000, 0);
     base = *(int *)(s[0xc4] + 4);
-    func_0012E6D0((int)r + 0x50, base + 0x10, base);
+    vec3_sub((int)r + 0x50, base + 0x10, base);
     func_00011CB0((int)r + 0x10, s + 0xcc);
     func_0012E750((int)r + 0x5c);
     func_00110420(*(int *)s[0xc9], **(int **)(*(int *)s[0xc9] + 0x2c));
@@ -148,7 +148,7 @@ void func_0003BED0(int p1, int p2)
   sf[0xc5] = f;
   f2 = f * sf[199] * f;
   base = *(int *)(s[0xc4] + 4);
-  func_0012E6D0(loc, base + 0x10, base);
+  vec3_sub(loc, base + 0x10, base);
   func_0012EA60(loc);
   func_0012ECA0(loc, f2);
   func_0012E590(loc, *(int *)(s[0xc4] + 4));

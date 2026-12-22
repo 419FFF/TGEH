@@ -120,7 +120,7 @@ void func_00107C40(unsigned int param_1, int param_2, int param_3)
   extern unsigned int D_00325160, D_00325150, D_003251C4;
   extern int D_00325218;
   int func_001100A0(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   float func_0012E9D0(...);
   float func_00131210(float);
   void func_00107BF0(short *, int);
@@ -143,7 +143,7 @@ void func_00107C40(unsigned int param_1, int param_2, int param_3)
       continue;
     }
     func_001100A0(*(int *)(param_2 + 0x2c), &mtx);
-    func_0012E6D0(d, mtx + 0x30, *(int *)(((short **)D_00325218)[i] + 10) + 0x48);
+    vec3_sub(d, mtx + 0x30, *(int *)(((short **)D_00325218)[i] + 10) + 0x48);
     type = *(int *)(*(int *)(((short **)D_00325218)[i] + 10) + 0x44);
     if (type == 2) {
       pp = &((short **)D_00325218)[i];

@@ -74,7 +74,7 @@ void func_001177F0(uint *param_1)
 {
   int func_0012E5F0(...);
   int func_0012ECA0(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   float func_0012E7B0(...);
   uint *puVar1;
   int iVar2;
@@ -130,7 +130,7 @@ void func_001177F0(uint *param_1)
   }
   func_0012E5F0(puVar1 + 9,&lo[0],&hi[0]);
   func_0012ECA0(puVar1 + 9,0x3f000000);
-  func_0012E6D0(puVar1 + 6,&hi[0],&lo[0]);
+  vec3_sub(puVar1 + 6,&hi[0],&lo[0]);
   func_0012ECA0(puVar1 + 6,0x3f000000);
   iVar2 = 0;
   puVar1[0xc] = 0;
@@ -162,7 +162,7 @@ void func_001177F0(uint *param_1)
 #pragma optimize("p", on)
 void func_00117A10(unsigned int count, int vertices, unsigned short *indices, int uv, int output)
 {
- int func_0012F120(...),func_0012E6D0(...),func_0012EE00(...),func_0012FF40(...),func_0012F250(...);
+ int func_0012F120(...),vec3_sub(...),func_0012EE00(...),func_0012FF40(...),func_0012F250(...);
  __declspec(align(16)) int tex[12], pos[12], tm[16], pm[16], result[16], inv[16];
  int *out;
  unsigned int left;
@@ -192,8 +192,8 @@ void func_00117A10(unsigned int count, int vertices, unsigned short *indices, in
  offset+=16;
  }while(--n);
  func_0012F120(pm+0);
- func_0012E6D0(pm+0,pos+4,pos+0);
- func_0012E6D0(pm+4,pos+8,pos+0);
+ vec3_sub(pm+0,pos+4,pos+0);
+ vec3_sub(pm+4,pos+8,pos+0);
  func_0012EE00(pm+8,pm+0,pm+4);
  pm[12]=pos[0]; pm[13]=pos[1]; pm[14]=pos[2]; pm[15]=pos[3];
  func_0012FF40(inv+0,pm+0);
@@ -229,7 +229,6 @@ unsigned int func_00117C70(unsigned int *param_1)
   short *psVar7;
   unsigned short *puVar8;
   unsigned int uVar9;
-  unsigned char *pbVar10;
   unsigned int *puVar11;
   int iVar12;
   int *pfVar13;
@@ -245,35 +244,22 @@ unsigned int func_00117C70(unsigned int *param_1)
   unsigned int local_10;
   short *local_c;
   unsigned int local_8;
-#define FV(p) (*(float *)(p))
 
   puVar3 = param_1;
-  uVar4 = 0;
   local_14 = 0;
   local_1c = 0;
   local_24 = 0;
-  if (*param_1 != 0) {
-    pbVar10 = (unsigned char *)(param_1[4] + 0xb6);
-    do {
-      if ((*pbVar10 & 1) == 0) break;
-      uVar4 = uVar4 + 1;
-      pbVar10 = pbVar10 + 0xb8;
-    } while (uVar4 < *param_1);
+  for (uVar4 = 0; uVar4 < *param_1; uVar4++) {
+    if ((*(unsigned char *)(param_1[4] + 0xb6 + uVar4 * 0xb8) & 1) == 0) break;
   }
-  if (*param_1 <= uVar4) {
+  if (uVar4 >= *param_1) {
     param_1[5] = param_1[5] | 1;
   }
-  uVar4 = 0;
-  if (*param_1 != 0) {
-    pbVar10 = (unsigned char *)(param_1[4] + 0xb6);
-    do {
-      if ((*pbVar10 & 2) != 0) {
-        param_1[5] = param_1[5] | 2;
-        break;
-      }
-      uVar4 = uVar4 + 1;
-      pbVar10 = pbVar10 + 0xb8;
-    } while (uVar4 < *param_1);
+  for (uVar4 = 0; uVar4 < *param_1; uVar4++) {
+    if ((*(unsigned char *)(param_1[4] + 0xb6 + uVar4 * 0xb8) & 2) != 0) {
+      param_1[5] = param_1[5] | 2;
+      break;
+    }
   }
   if (*param_1 != 0) {
     puVar1 = param_1 + 5;
@@ -388,8 +374,8 @@ unsigned int func_00117C70(unsigned int *param_1)
               pfVar6 = pfVar14;
               for (uVar18 = local_10; uVar18 < uVar4; uVar18 = uVar18 + 1) {
                 pfVar13 = pfVar6 + 4;
-                if ((((*pfVar13 != 0x7f7fffff) && (FV(pfVar14) == FV(pfVar13))) &&
-                    (FV(pfVar14 + 1) == FV(pfVar6 + 5))) && (FV(pfVar14 + 2) == FV(pfVar6 + 6))) {
+                if ((((*pfVar13 != 0x7f7fffff) && (*(float *)pfVar14 == *(float *)pfVar13)) &&
+                    (*(float *)(pfVar14 + 1) == *(float *)(pfVar6 + 5))) && (*(float *)(pfVar14 + 2) == *(float *)(pfVar6 + 6))) {
                   *pfVar13 = 0x7f7fffff;
                   psVar7[uVar18] = sVar16;
                 }

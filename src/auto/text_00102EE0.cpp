@@ -17,14 +17,14 @@ else{*f-=25.0f;if(*f<0.0f)*f=0.0f;}
 
 void func_00102F50(int p)
 {
-    int func_001100A0(...); int func_0012E6D0(...); float func_0012E940(...); int func_00102A80(...); int func_0011C3E0(...); int func_00128C00(...);
+    int func_001100A0(...); int vec3_sub(...); float func_0012E940(...); int func_00102A80(...); int func_0011C3E0(...); int func_00128C00(...);
     extern int D_00324BD4; extern char D_001E5EC9;
     int loc; char v[16];
     int best = 0;
     int *n;
     int self = p;
     func_001100A0(D_00324BD4, &loc);
-    func_0012E6D0(v, self + 0xe4, loc + 0x30);
+    vec3_sub(v, self + 0xe4, loc + 0x30);
     *(float*)&p = func_0012E940(v);
     for (n = *(int**)(*(int*)(self + 0x78) + 8); n; n = (int*)*n) {
         int o = n[1];
@@ -34,7 +34,7 @@ void func_00102F50(int p)
             fl = (unsigned char)*(volatile unsigned short*)(o + 0xb6);
             if (!((fl >> 5) & 1) && !((fl >> 4) & 1)) {
                 func_001100A0(D_00324BD4, &loc);
-                func_0012E6D0(v, o + 0xe4, loc + 0x30);
+                vec3_sub(v, o + 0xe4, loc + 0x30);
                 float d = func_0012E940(v);
                 if (d > *(float*)&p) { *(float*)&p = d; best = o; }
             }

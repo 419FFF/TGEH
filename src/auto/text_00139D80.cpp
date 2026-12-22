@@ -296,7 +296,7 @@ void _func_0013A470(int param_1){extern int _D_00334C98,_D_001E8878,_D_00334CA4;
 
 void _func_0013A4F0(S960 *obj)
 {
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   float func_0012E9D0(...);
   int func_0012F810(...);
   int func_0012F670(...);
@@ -317,7 +317,7 @@ void _func_0013A4F0(S960 *obj)
   unsigned int freq;
   float range;
 
-  func_0012E6D0(diff, param_1 + 0x28, D_00332B60);
+  vec3_sub(diff, param_1 + 0x28, D_00332B60);
   double len = func_0012E9D0(diff);
   range = *(float *)(param_1 + 0x5c);
   if (len >= range * range) {
@@ -343,7 +343,7 @@ void _func_0013A4F0(S960 *obj)
     if (func_0013FA6B(pos[0]) && func_0013FA6B(pos[1]) && func_0013FA6B(pos[2])) {
       func_001B03C6(*(int *)(param_1 + 0x88), pos[0], pos[1], pos[2], 1);
     }
-    func_0012E6D0(tmp, D_00332B70, param_1 + 0x48);
+    vec3_sub(tmp, D_00332B70, param_1 + 0x48);
     func_0012F670(vel, tmp, D_00332B30);
     if (func_0013FA6B(vel[0]) && func_0013FA6B(vel[1]) && func_0013FA6B(vel[2])) {
       func_001B03FB(*(int *)(param_1 + 0x88), vel[0] * *(float *)(param_1 + 0x74), vel[1] * *(float *)(param_1 + 0x74), vel[2] * *(float *)(param_1 + 0x74), 1);
@@ -358,7 +358,7 @@ void _func_0013A4F0(S960 *obj)
 
 void func_0013A700(int param_1)
 {
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   extern char D_00332B60[], D_00332B50[], D_00332B30[], D_00332B70[];
   double func_0012E940(...);
   void func_0013A1B0(int, int);
@@ -374,7 +374,7 @@ void func_0013A700(int param_1)
   double lVar4, lVar5;
   char local_18[12], local_c[12];
 
-  func_0012E6D0(local_18, param_1 + 0x28, D_00332B60);
+  vec3_sub(local_18, param_1 + 0x28, D_00332B60);
   lVar4 = func_0012E940(local_18);
   fVar1 = (float)lVar4;
   if (lVar4 < (double)*(float *)(param_1 + 0x5c)) {
@@ -405,7 +405,7 @@ void func_0013A700(int param_1)
     if (*(float *)(param_1 + 0x74) == D_001D27B8) {
       lVar4 = (double)D_001D27B0;
     } else {
-      func_0012E6D0(local_c, D_00332B70, param_1 + 0x48);
+      vec3_sub(local_c, D_00332B70, param_1 + 0x48);
       lVar4 = func_0012E8C0(local_c, local_18);
       lVar4 = ((double)D_001D8FAC - lVar4 * (double)*(float *)(param_1 + 0x74) * (double)D_00332B18) * (double)D_001DFA18;
     }

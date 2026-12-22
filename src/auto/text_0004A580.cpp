@@ -14,7 +14,7 @@ extern char D_00307D6C;
 extern void (*D_002EAF80)(void *);
 void func_001100A0(int, void *);
 void func_00110060(int, void *);
-void func_0012E6D0(float *, void *, void *);
+void vec3_sub(float *, void *, void *);
 float func_0012E8C0(float *, void *);
 float func_0012E9D0(float *);
 float func_000A1EE0(int);
@@ -74,7 +74,7 @@ void _func_0004A580(int a)
             float v[3];
             func_001100A0(IN(a, 0x2c), &m1);
             func_001100A0(IN(g_player, 0x2c), &m2);
-            func_0012E6D0(v, m2 + 0x30, m1 + 0x30);
+            vec3_sub(v, m2 + 0x30, m1 + 0x30);
             v[2] = 0.0f;
             if (func_0012E8C0(v, m1 + 0x20) > D_001D27B8) {
                 int ns;
@@ -422,7 +422,7 @@ void _func_0004A580(int a)
         func_000475E0(m, v, s + 0x1a, FL(s, 0x94), 0);
         if (*s != 4) {
             func_00110060(IN(a, 0x2c), m2);
-            func_0012E6D0(d, m + 12, m2 + 12);
+            vec3_sub(d, m + 12, m2 + 12);
             if (func_0012E9D0(d) > D_001D280C && !(CH(a, 0x10) & 0x20))
                 func_00047F00(a, m, s + 0x1a, 0, 0, 0, 0);
         }

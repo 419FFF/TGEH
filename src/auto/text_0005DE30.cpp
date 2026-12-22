@@ -40,7 +40,7 @@ char func_0005DE30(void)
   extern float D_0032F740;
   extern float D_002EEE68, D_001D314C;
   int func_0012F120(...); int func_00110060(...); int func_0012F4C0(...); int func_0011AF80(...);
-  int func_0012E6D0(...); int func_0012EE00(...); float func_0012EA60(...); float func_0012E8C0(...);
+  int vec3_sub(...); int func_0012EE00(...); float func_0012EA60(...); float func_0012E8C0(...);
   int func_0005D780(...); int func_0012E590(...);
   char moved;
   unsigned int pass;
@@ -91,11 +91,11 @@ char func_0005DE30(void)
       n = D_0032F714;
       p = D_0032F710;
       do {
-        func_0012E6D0(v12c, p + 0x10, p);
-        func_0012E6D0(v138, p + 0x20, p);
+        vec3_sub(v12c, p + 0x10, p);
+        vec3_sub(v138, p + 0x20, p);
         func_0012EE00(v144, v12c, v138);
         func_0012EA60(v144);
-        func_0012E6D0(v154, &g_cameraPosition, p);
+        vec3_sub(v154, &g_cameraPosition, p);
         d = func_0012E8C0(v154, v144);
         if (d < D_002EEE68 && D_001D27B8 < d) {
           func_0012ECA0((V3 *)v144, (D_002EEE68 + D_001D314C) - d);
@@ -143,7 +143,7 @@ char func_0005E1C0()
     float func_00131210(float);
     float func_00131610(float, float);
     void func_001100A0(int, float*);
-    void func_0012E6D0(V3*, V3*, V3*);
+    void vec3_sub(V3*, V3*, V3*);
     void func_0012F6D0(V3*, float);
     void func_0012F120(float*);
     void func_0012FE20(float*, float, float, float);
@@ -187,7 +187,7 @@ add:
         th = D_001D27EC;
     if (t > th) {
         func_001100A0(*(int*)(D_002EED64 + 0x2c), &a);
-        func_0012E6D0(v, &g_cameraPosition, &D_002EEE94);
+        vec3_sub(v, &g_cameraPosition, &D_002EEE94);
         func_0012F6D0(v, a);
         a = func_00131610(v->x, -v->z) * D_001D3FA8;
         if (a < D_001D3324)
@@ -198,7 +198,7 @@ add:
     if (D_002EEF28) {
         D_002EEF28 = 0;
     } else if ((long double)D_001D27B8 != (long double)a) {
-        func_0012E6D0(v, &g_cameraPosition, &D_002EEE94);
+        vec3_sub(v, &g_cameraPosition, &D_002EEE94);
         func_0012F120(m);
         func_0012FE20(m, 0.0f, D_001D4298 * a, 0.0f);
         func_0012F5B0(q, v, m);
@@ -278,7 +278,7 @@ void func_0005E650()
     void func_0005DDA0();
     float func_0012EB70(V3*, V3*);
     float func_0012E8C0(V3*, V3*);
-    void func_0012E6D0(V3*, V3*, V3*);
+    void vec3_sub(V3*, V3*, V3*);
     float func_0012EA60(V3*);
     void func_0005DC60();
     void func_00060AA0();
@@ -362,7 +362,7 @@ void func_0005E650()
             changed = true;
         }
         if (func_00060B60(&D_002EEF18, &g_cameraPosition, &g_cameraPosition)) {
-            func_0012E6D0(&work.temp, &D_002EEF18, &g_cameraPosition);
+            vec3_sub(&work.temp, &D_002EEF18, &g_cameraPosition);
             func_0012EA60(&work.temp);
             func_0012ECA0(&work.temp, 30.0f);
             func_0012E590(&g_cameraPosition, &work.temp);

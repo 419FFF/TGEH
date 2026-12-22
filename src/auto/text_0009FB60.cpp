@@ -12,7 +12,7 @@ extern float D_001D27B0, D_001D7508, D_001D7504, D_001D7500, D_001D74FC, D_001D7
 extern float D_001D2A1C, D_001D2BB4, D_001D27EC, D_001D313C, D_001D386C, D_001D2808, D_001D2B64, D_001D74F0;
 extern Vec3 D_00332738;
 extern int D_0033273C, D_00332740;
-void func_0012E6D0(Vec3 *, Vec3 *, Vec3 *);
+void vec3_sub(Vec3 *, Vec3 *, Vec3 *);
 float func_0012E940(Vec3 *);
 void func_0012ECA0(Vec3 *, float);
 void func_0012EE00(Vec3 *, Vec3 *, Vec3 *);
@@ -46,7 +46,7 @@ void func_0009FB60(void)
     boost = func_000B5650(0xc);
     boost |= func_000B5650(8);
     if (D_00311548 != 0) {
-        func_0012E6D0(&dir, &D_003115A0, &D_003115B4);
+        vec3_sub(&dir, &D_003115A0, &D_003115B4);
         D_00311558 = func_0012E940(&dir);
         func_0012ECA0(&dir, D_001D27B0 / D_00311558);
         up.x = 0.0f;

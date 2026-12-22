@@ -16,7 +16,7 @@ void func_000156D0(char* object)
     void anim_play(...);
     int anim_is_playing(...);
     void func_00115170(...);
-    void func_0012E6D0(...);
+    void vec3_sub(...);
     void func_00110060(...);
     void func_0012F610(...);
     void func_0012E590(...);
@@ -75,7 +75,7 @@ void func_000156D0(char* object)
             func_00115170(*(int*)(object + 0x98), 0, first);
             anim_play(object + 0x64, 1, clip[1], clip[1], clip[2], 0);
             func_00115170(*(int*)(object + 0x98), 0, last);
-            func_0012E6D0(direction, last + 12, first + 12);
+            vec3_sub(direction, last + 12, first + 12);
             func_00110060(*(int*)(object + 0x2c), matrix);
             func_0012F610(direction, matrix);
             func_0012E590(position, direction);
@@ -171,7 +171,7 @@ void func_00015BC0(int param_1)
   extern undefined D_001D2A8C;
   int anim_play(...);
   int func_00115170(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   undefined4 *puVar1;
   undefined4 uVar2;
   undefined4 uVar3;
@@ -217,7 +217,7 @@ void func_00015BC0(int param_1)
   func_00115170(*(undefined4 *)(param_1 + 0x98),0,local_90);
   anim_play(param_1 + 100,1,puVar5[1],puVar5[1],puVar5[2],0);
   func_00115170(*(undefined4 *)(param_1 + 0x98),0,local_50);
-  func_0012E6D0(puVar1 + 0xc,local_20,local_60);
+  vec3_sub(puVar1 + 0xc,local_20,local_60);
   puVar1[0x2a] = 0x437a0000;
   *(undefined4 *)(param_1 + 0x17c) = 0;
   *(undefined4 *)(param_1 + 0x180) = 0x3f800000;

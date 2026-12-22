@@ -278,7 +278,7 @@ char func_000604D0(int p1, int p2)
     extern char D_002EEF70, D_002EEF28, D_002EEF29;
     extern float D_001D27B8, D_001D4C9C;
     extern char D_002EEE58;
-    void func_0012E6D0(...);
+    void vec3_sub(...);
     void func_0012EDC0(...);
     float func_0012EA60(...);
     void func_0012ECA0(...);
@@ -288,7 +288,7 @@ char func_000604D0(int p1, int p2)
     float a[3], b[3], c[3];
     float r1, r2;
     if (D_002EEC00 == 1 || D_002EECA0 == 1) {
-        func_0012E6D0(a, p2, p1);
+        vec3_sub(a, p2, p1);
         b[0] = 0; b[1] = 1.0f; b[2] = 0;
         func_0012EDC0(a, b);
         func_0012EA60(a);

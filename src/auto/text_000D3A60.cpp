@@ -66,7 +66,7 @@ void func_000D4130(int index) {
  *(int*)(s+0xa0)=0;s[0x104]=0;*(float*)(s+0xd0)=(long double)func_0009A8A0()*D_001D2B64+D_001D55B4;s[0x105]=func_0009A880()%15;s[0xd4]=1;
 }
 
-#pragma optimize("y", off)
+#pragma optimize("y", on)
 void func_000D44A0(void)
 {
   extern int D_0031ACB0, D_0031ACB4, D_00307DC8, D_0031B7C4, D_0031ADB4;
@@ -79,7 +79,7 @@ void func_000D44A0(void)
   void func_0012E5F0(Vec3_000D44A0 *, float *, Vec3_000D44A0 *);
   void func_0012FE20(float *, float, float, float);
   void func_0012E590(Vec3_000D44A0 *, Vec3_000D44A0 *);
-  void func_0012E6D0(Vec3_000D44A0 *, Vec3_000D44A0 *, Vec3_000D44A0 *);
+  void vec3_sub(Vec3_000D44A0 *, Vec3_000D44A0 *, Vec3_000D44A0 *);
   float func_0012EB70(Vec3_000D44A0 *, Vec3_000D44A0 *);
   float func_0012E940(Vec3_000D44A0 *);
   void func_0012ECA0(Vec3_000D44A0 *, float);
@@ -92,8 +92,9 @@ void func_000D44A0(void)
   void func_000D2ED0(Piece_000D44A0 *, float *);
   void func_001105E0(int, float *, int);
   void func_00110000(int);
-  __declspec(align(16)) float camera[16];
-  __declspec(align(16)) float world[16];
+  __m128 aligned = _mm_setzero_ps();
+  float camera[16];
+  float world[16];
   Vec3_000D44A0 local, last, diff, dir, push;
   float limit, len, t;
   float *r;
@@ -101,11 +102,11 @@ void func_000D44A0(void)
   char *q;
   Piece_000D44A0 *p;
 
-  moved = 0;
   D_0031B7C8 = 0;
+  moved = 0;
   func_00110060(D_0031ACB0, camera);
   limit = camera[13] - D_001D35FC;
-  for (q = D_0031B3DC; q < D_0031B7DC; q += sizeof(Piece_000D44A0)) {
+  for (q = D_0031B3DC; q < D_0031B3DC + 0x400; q += sizeof(Piece_000D44A0)) {
     p = (Piece_000D44A0 *)(q - 0x1c);
     func_00110060(p->handle, world);
     func_0012E5F0(&local, &D_0031AD40, &p->pos);
@@ -121,11 +122,11 @@ void func_000D44A0(void)
       push.y = 0.0f;
       push.z = D_0031B7CC;
       func_0012E590(&p->vel, &push);
-      func_0012E6D0(&diff, &local, &last);
+      vec3_sub(&diff, &local, &last);
       func_0012EB70(&dir, &diff);
       func_0012ECA0(&dir, func_0012E940(&p->vel));
       func_0012E590(&last, &dir);
-      func_0012E6D0(&dir, &local, &last);
+      vec3_sub(&dir, &local, &last);
       len = func_0012E940(&dir);
       if (func_0012E940(&diff) < len) {
         D_0031ADB8++;

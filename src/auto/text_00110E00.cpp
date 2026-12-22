@@ -4,7 +4,7 @@
 #pragma optimize("g", on)
 bool func_00110E00(int unused, float *param_1, float param_2, float *param_3, float *param_4, float *param_5)
 {
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   int func_0012EE00(...);
   float func_0012EA60(...);
   float func_0012E8C0(...);
@@ -16,22 +16,35 @@ bool func_00110E00(int unused, float *param_1, float param_2, float *param_3, fl
   float fVar1;
   float fVar2;
   float local_d8;
+  unsigned int new_var;
   float local_d4;
-  char local_d0[16], local_c0[16], local_b0[16], local_a0[16], local_90[16], local_80[16];
-  char local_70[16], local_60[16], local_50[16], local_40[16], local_30[16], local_20[16], local_10[16];
-
-  func_0012E6D0(local_d0, param_3, param_1);
-  func_0012E6D0(local_b0, param_4, param_1);
-  func_0012E6D0(local_c0, param_5, param_1);
-  func_0012E6D0(local_70, local_b0, local_d0);
-  func_0012E6D0(local_90, local_c0, local_b0);
+  char local_d0[16];
+  char local_c0[16];
+  char local_b0[16];
+  char local_a0[16];
+  char local_90[16];
+  char local_80[16];
+  char local_70[16];
+  char local_60[16];
+  char local_50[16];
+  char local_40[16];
+  char local_30[16];
+  char local_20[16];
+  char local_10[16];
+  vec3_sub(local_d0, param_3, param_1);
+  vec3_sub(local_b0, param_4, param_1);
+  vec3_sub(local_c0, param_5, param_1);
+  vec3_sub(local_70, local_b0, local_d0);
+  vec3_sub(local_90, local_c0, local_b0);
   func_0012EE00(local_10, local_70, local_90);
   func_0012EA60(local_10);
   fVar1 = func_0012E8C0(local_10, local_d0);
   fVar2 = -param_2;
   local_d4 = fVar2;
   if (!func_00110A20(fVar1, fVar1, fVar2, param_2, &local_d4))
+  {
     return false;
+  }
   func_0012EA60(local_70);
   func_0012ECA0(local_70, -func_0012E8C0(local_70, local_d0));
   func_0012E5F0(local_a0, local_d0, local_70);
@@ -41,14 +54,15 @@ bool func_00110E00(int unused, float *param_1, float param_2, float *param_3, fl
   func_0012E8C0(local_b0, local_a0);
   func_0012E8C0(local_d0, local_a0);
   func_001107C0();
-  return func_00110A20(fVar1, local_d8, fVar2, param_2, &local_d4) != 0;
+  new_var = func_00110A20(fVar1, local_d8, fVar2, param_2, &local_d4) != 0;
+  return new_var;
 }
 
 bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
 {
   extern float D_00326150;
   int func_0012F890(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   int func_0012EE00(...);
   float func_0012EA60(...);
   extern unsigned char D_001E7CB0;
@@ -67,7 +81,7 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   undefined4 *puVar5;
   int iVar6;
   undefined4 *puVar7;
-  double lVar8;
+  float lVar8;
   float local_ac;
   float local_a8;
   float local_a4;
@@ -76,7 +90,7 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   undefined4 axis[3];
   int local_8c;
   int local_88;
-  undefined4 normal[3];
+  undefined4 normal[4];
   undefined4 c[4];
   undefined4 a[4];
   undefined4 b[4];
@@ -93,9 +107,9 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   c[0] = param_3[8];
   c[1] = param_3[9];
   c[2] = param_3[10];
-  a[3] = 0x3f800000;
-  b[3] = 0x3f800000;
-  c[3] = 0x3f800000;
+  *(float *)&a[3] = 1.0f;
+  *(float *)&b[3] = 1.0f;
+  *(float *)&c[3] = 1.0f;
   func_0012F890(&a[0],param_1);
   func_0012F890(&b[0],param_1);
   func_0012F890(&c[0],param_1);
@@ -108,35 +122,35 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   vertices[6] = c[0];
   vertices[7] = c[1];
   vertices[8] = c[2];
-  func_0012E6D0(edges[0],&b[0],&a[0]);
-  func_0012E6D0(edges[1],&c[0],&b[0]);
-  func_0012E6D0(edges[2],&a[0],&c[0]);
+  vec3_sub(edges[0],&b[0],&a[0]);
+  vec3_sub(edges[1],&c[0],&b[0]);
+  vec3_sub(edges[2],&a[0],&c[0]);
   func_0012EE00(&normal[0],edges[1],edges[0]);
   func_0012EA60(&normal[0]);
   puVar5 = (undefined4 *)((unsigned char *)&D_001E7CB0);
   iVar4 = 0;
   do {
-    lVar8 = (double)func_0012E8C0(param_2,puVar5);
-    local_a8 = (float)lVar8;
-    local_ac = (float)lVar8;
+    lVar8 = func_0012E8C0(param_2,puVar5);
+    local_a8 = lVar8;
+    local_ac = lVar8;
+    iVar6 = param_2 + 0xc;
     iVar2 = 7;
-    iVar6 = param_2;
     do {
+      lVar8 = func_0012E8C0(iVar6,puVar5);
+      if (lVar8 > local_ac) local_ac = lVar8;
+      else if (lVar8 < local_a8) local_a8 = lVar8;
       iVar6 = iVar6 + 0xc;
-      lVar8 = (double)func_0012E8C0(iVar6,puVar5);
-      if (lVar8 > local_ac) local_ac = (float)lVar8;
-      else if (lVar8 < local_a8) local_a8 = (float)lVar8;
       iVar2 = iVar2 + -1;
     } while (iVar2 != 0);
-    lVar8 = (double)func_0012E8C0(&vertices[0],puVar5);
-    local_a4 = (float)lVar8;
-    local_a0 = (float)lVar8;
+    lVar8 = func_0012E8C0(&vertices[0],puVar5);
+    local_a4 = lVar8;
+    local_a0 = lVar8;
     puVar7 = &vertices[3];
     iVar6 = 2;
     do {
-      lVar8 = (double)func_0012E8C0(puVar7,puVar5);
-      if (lVar8 > local_a0) local_a0 = (float)lVar8;
-      else if (lVar8 < local_a4) local_a4 = (float)lVar8;
+      lVar8 = func_0012E8C0(puVar7,puVar5);
+      if (lVar8 > local_a0) local_a0 = lVar8;
+      else if (lVar8 < local_a4) local_a4 = lVar8;
       puVar7 = puVar7 + 3;
       iVar6 = iVar6 + -1;
     } while (iVar6 != 0);
@@ -150,27 +164,27 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
     iVar4 = iVar4 + 0xc;
     puVar5 = puVar5 + 3;
   } while (iVar4 != 0x24);
-  lVar8 = (double)func_0012E8C0(param_2,&normal[0]);
-  local_a0 = (float)lVar8;
-  local_a4 = (float)lVar8;
+  lVar8 = func_0012E8C0(param_2,&normal[0]);
+  local_a0 = lVar8;
+  local_a4 = lVar8;
   iVar6 = 7;
   iVar4 = param_2;
   do {
     iVar4 = iVar4 + 0xc;
-    lVar8 = (double)func_0012E8C0(iVar4,&normal[0]);
-    if (lVar8 > local_a4) local_a4 = (float)lVar8;
-      else if (lVar8 < local_a0) local_a0 = (float)lVar8;
+    lVar8 = func_0012E8C0(iVar4,&normal[0]);
+    if (lVar8 > local_a4) local_a4 = lVar8;
+      else if (lVar8 < local_a0) local_a0 = lVar8;
     iVar6 = iVar6 + -1;
   } while (iVar6 != 0);
-  lVar8 = (double)func_0012E8C0(&vertices[0],&normal[0]);
-  local_ac = (float)lVar8;
-  local_a8 = (float)lVar8;
+  lVar8 = func_0012E8C0(&vertices[0],&normal[0]);
+  local_ac = lVar8;
+  local_a8 = lVar8;
   puVar5 = &vertices[3];
   iVar4 = 2;
   do {
-    lVar8 = (double)func_0012E8C0(puVar5,&normal[0]);
-    if (lVar8 > local_a8) local_a8 = (float)lVar8;
-      else if (lVar8 < local_ac) local_ac = (float)lVar8;
+    lVar8 = func_0012E8C0(puVar5,&normal[0]);
+    if (lVar8 > local_a8) local_a8 = lVar8;
+      else if (lVar8 < local_ac) local_ac = lVar8;
     puVar5 = puVar5 + 3;
     iVar4 = iVar4 + -1;
   } while (iVar4 != 0);
@@ -189,27 +203,27 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
     do {
       func_0012EE00(&axis[0],local_9c,puVar3);
       func_0012EA60(&axis[0]);
-      lVar8 = (double)func_0012E8C0(param_2,&axis[0]);
-      local_a0 = (float)lVar8;
-      local_a4 = (float)lVar8;
+      lVar8 = func_0012E8C0(param_2,&axis[0]);
+      local_a0 = lVar8;
+      local_a4 = lVar8;
       iVar6 = 7;
       iVar4 = param_2;
       do {
         iVar4 = iVar4 + 0xc;
-        lVar8 = (double)func_0012E8C0(iVar4,&axis[0]);
-        if (lVar8 > local_a4) local_a4 = (float)lVar8;
-      else if (lVar8 < local_a0) local_a0 = (float)lVar8;
+        lVar8 = func_0012E8C0(iVar4,&axis[0]);
+        if (lVar8 > local_a4) local_a4 = lVar8;
+      else if (lVar8 < local_a0) local_a0 = lVar8;
         iVar6 = iVar6 + -1;
       } while (iVar6 != 0);
-      lVar8 = (double)func_0012E8C0(&vertices[0],&axis[0]);
-      local_ac = (float)lVar8;
-      local_a8 = (float)lVar8;
+      lVar8 = func_0012E8C0(&vertices[0],&axis[0]);
+      local_ac = lVar8;
+      local_a8 = lVar8;
       puVar5 = &vertices[3];
       iVar4 = 2;
       do {
-        lVar8 = (double)func_0012E8C0(puVar5,&axis[0]);
-        if (lVar8 > local_a8) local_a8 = (float)lVar8;
-      else if (lVar8 < local_ac) local_ac = (float)lVar8;
+        lVar8 = func_0012E8C0(puVar5,&axis[0]);
+        if (lVar8 > local_a8) local_a8 = lVar8;
+      else if (lVar8 < local_ac) local_ac = lVar8;
         puVar5 = puVar5 + 3;
         iVar4 = iVar4 + -1;
       } while (iVar4 != 0);

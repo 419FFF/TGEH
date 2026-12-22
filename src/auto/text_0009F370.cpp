@@ -146,7 +146,7 @@ void __cdecl _func_0009F890(float x,float y,float *out)
 
 void __cdecl _func_0009F8F0(unsigned char flag, unsigned int *src, unsigned int *dst)
 {
-  extern void __cdecl _func_0012E6D0(void *);
+  extern void __cdecl vec3_sub(void *);
   extern float __cdecl _func_0012EA60(void *);
   extern void __cdecl _func_0012ECA0(void *, float);
   extern void __cdecl _func_0012E5F0(void *, void *, unsigned int *);
@@ -155,7 +155,7 @@ void __cdecl _func_0009F8F0(unsigned char flag, unsigned int *src, unsigned int 
   extern unsigned int _D_00311548, _D_003115A0, _D_003115A4, _D_003115A8;
   unsigned char local[12];
   if (flag) {
-    _func_0012E6D0(local);
+    vec3_sub(local);
     (void)_func_0012EA60(local);
     _func_0012ECA0(local, 100.0f);
     _func_0012E5F0(&_D_003115B4, src, dst);

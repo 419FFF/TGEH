@@ -190,7 +190,7 @@ void func_000B56D0(int param_1, int param_2, int param_3, int param_4)
     int func_0009C590(int);
     void func_00110060(int, int);
     void func_0012F120(int);
-    void func_0012E6D0(int, int, int);
+    void vec3_sub(int, int, int);
     float func_0012EA60(int);
     void func_0012EE00(int, int, int);
     int r;
@@ -217,7 +217,7 @@ void func_000B56D0(int param_1, int param_2, int param_3, int param_4)
     c[2] = 0.0f;
     c[3] = 0.0f;
     func_0012F120(param_1);
-    func_0012E6D0(param_1 + 0x20, (int)b, (int)a);
+    vec3_sub(param_1 + 0x20, (int)b, (int)a);
     func_0012EA60(param_1 + 0x20);
     func_0012EE00(param_1, (int)c, param_1 + 0x20);
     func_0012EA60(param_1);

@@ -37,7 +37,7 @@ void _func_0005D480(int param_1, int *param_2, int *param_3)
     extern char D_002EED04, D_002EEDB0;
     extern void func_0012ED80(int *, char *, int *, float);
     extern void func_0012F120(int);
-    extern void func_0012E6D0(int, int *, int *);
+    extern void vec3_sub(int, int *, int *);
     extern float func_0012EA60(int);
     extern void func_0012EE00(int, int *, int);
     int a[3];
@@ -65,7 +65,7 @@ void _func_0005D480(int param_1, int *param_2, int *param_3)
     up[3] = 0;
     func_0012F120(param_1);
     m = param_1 + 0x20;
-    func_0012E6D0(m, b, a);
+    vec3_sub(m, b, a);
     func_0012EA60(m);
     func_0012EE00(param_1, up, m);
     func_0012EA60(param_1);
@@ -78,7 +78,7 @@ void _func_0005D480(int param_1, int *param_2, int *param_3)
 
 void func_0005D5D0(int *param_1)
 {
-  void func_0012E6D0(void *out, int a, int b);
+  void vec3_sub(void *out, int a, int b);
   extern void func_0012EE00(int, int *, int);
   extern float func_0012EA60(int);
   int *piVar1;
@@ -89,21 +89,21 @@ void func_0005D5D0(int *param_1)
   
   iVar2 = *param_1;
   piVar1 = param_1 + 1;
-  func_0012E6D0((void *)(local_c), (int)(iVar2 + 0x10), (int)(iVar2));
-  func_0012E6D0((void *)(local_18), (int)(iVar2 + 0x20), (int)(iVar2));
+  vec3_sub((void *)(local_c), (int)(iVar2 + 0x10), (int)(iVar2));
+  vec3_sub((void *)(local_18), (int)(iVar2 + 0x20), (int)(iVar2));
   func_0012EE00((int)(piVar1), (int *)(local_c), (int)(local_18));
   func_0012EA60((int)(piVar1));
-  func_0012E6D0((void *)(local_24), (int)(*param_1), (int)(*param_1 + 0x10));
+  vec3_sub((void *)(local_24), (int)(*param_1), (int)(*param_1 + 0x10));
   func_0012EE00((int)(param_1 + 5), (int *)(local_24), (int)(piVar1));
-  func_0012E6D0((void *)(local_24), (int)(*param_1 + 0x10), (int)(*param_1 + 0x20));
+  vec3_sub((void *)(local_24), (int)(*param_1 + 0x10), (int)(*param_1 + 0x20));
   func_0012EE00((int)(param_1 + 9), (int *)(local_24), (int)(piVar1));
-  func_0012E6D0((void *)(local_24), (int)(*param_1 + 0x20), (int)(*param_1));
+  vec3_sub((void *)(local_24), (int)(*param_1 + 0x20), (int)(*param_1));
   func_0012EE00((int)(param_1 + 0xd), (int *)(local_24), (int)(piVar1));
   return;
 }
 
 extern float _D_001D27B8;
-void func_0012E6D0(void *out, int a, int b);
+void vec3_sub(void *out, int a, int b);
 float func_0012E8C0(void *a, void *b);
 bool _func_0005D690(int *p, int q)
 {
@@ -111,11 +111,11 @@ bool _func_0005D690(int *p, int q)
     float b;
     char tmp[12];
     float a;
-    func_0012E6D0(tmp, q, *p);
+    vec3_sub(tmp, q, *p);
     a = func_0012E8C0(tmp, p + 5);
-    func_0012E6D0(tmp, q, *p + 0x10);
+    vec3_sub(tmp, q, *p + 0x10);
     b = func_0012E8C0(tmp, p + 9);
-    func_0012E6D0(tmp, q, *p + 0x20);
+    vec3_sub(tmp, q, *p + 0x20);
     c = func_0012E8C0(tmp, p + 13);
     if ((a <= _D_001D27B8 && b <= _D_001D27B8 && c <= _D_001D27B8)
         || (a >= _D_001D27B8 && b >= _D_001D27B8 && c >= _D_001D27B8))
@@ -142,14 +142,14 @@ void _func_0005D780(int *p, int *out)
     func_0012ED20(out, p + 1, s);
     if (!_func_0005D690(p, (int)out)) {
         hit = false;
-        func_0012E6D0(t, *p, *p + 0x10);
+        vec3_sub(t, *p, *p + 0x10);
         d = func_0012E8C0(t, (void *)(*p + 0x10));
         if (!((s = -(d / func_0012E8C0(t, t))) < _D_001D27B8) && !(s > _D_001D27B0)) {
             func_0012ED20(out, t, s);
             func_0012E590(out, (void *)(*p + 0x10));
             hit = true;
         }
-        func_0012E6D0(t, *p + 0x10, *p + 0x20);
+        vec3_sub(t, *p + 0x10, *p + 0x20);
         d = func_0012E8C0(t, (void *)(*p + 0x20));
         if (!((s = -(d / func_0012E8C0(t, t))) < _D_001D27B8) && !(s > _D_001D27B0)) {
             if (hit) {
@@ -164,7 +164,7 @@ void _func_0005D780(int *p, int *out)
                 hit = true;
             }
         }
-        func_0012E6D0(t, *p + 0x20, *p);
+        vec3_sub(t, *p + 0x20, *p);
         d = func_0012E8C0(t, (void *)*p);
         if (!((s = -(d / func_0012E8C0(t, t))) < _D_001D27B8) && !(s > _D_001D27B0)) {
             if (hit) {

@@ -37,7 +37,7 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
   int func_0012ECA0(void *, float);
   float func_0012EB70(...);
   float func_0012E9D0(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   extern float D_001D314C;
   extern float D_001D27B0;
   extern float D_001D27EC;
@@ -201,7 +201,7 @@ tail:
     *pos = saved[12]; param_2[13] = saved[13]; param_2[14] = saved[14]; param_2[15] = saved[15];
     param_3[0x10] -= 0x40;
   } else {
-    func_0012E6D0(param_3 + 0x27, pos, target);
+    vec3_sub(param_3 + 0x27, pos, target);
     if (!(func_0012E9D0(param_3 + 0x27) > D_001D314C))
       param_3[0x10] -= 0x40;
   }

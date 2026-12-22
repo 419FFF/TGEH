@@ -45,7 +45,7 @@ void __cdecl _func_0002E070(int param_1, int param_2)
 {
     extern float D_001D2D4C, D_001E461C;
     extern char D_002EDDE8;
-    int func_0012E6D0(...);
+    int vec3_sub(...);
     int func_0012ECA0(V3_2E070 *, float);
     int func_0012E5F0(...);
     double func_00131220(float);
@@ -72,7 +72,7 @@ void __cdecl _func_0002E070(int param_1, int param_2)
         } else {
             ratio = f / *(float *)(param_2 + 0x1e4);
         }
-        func_0012E6D0(&mid, param_2 + 0x140, param_2 + 0x134);
+        vec3_sub(&mid, param_2 + 0x140, param_2 + 0x134);
         func_0012ECA0(&mid, ratio);
         func_0012E5F0(&newp, &mid, param_2 + 0x134);
         pos[0] = newp.x;

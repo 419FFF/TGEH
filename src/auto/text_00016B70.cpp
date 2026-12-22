@@ -4,13 +4,13 @@
 
 extern int D_00313B60;
 extern void func_00110060(void*,void*);
-extern int func_0012E6D0(void*,void*,void*);
+extern int vec3_sub(void*,void*,void*);
 __declspec(noinline) void func_00016B70(void *p) {
     volatile char frame[0x124];
     void *obj=*(void**)p;
     func_00110060((char*)obj+0x2c, (char*)frame+0x70);
     func_00110060((void*)D_00313B60, (char*)frame+0xf8);
-    func_0012E6D0((char*)frame+0x48,(char*)frame+0x134,(char*)frame+0xb0);
+    vec3_sub((char*)frame+0x48,(char*)frame+0x134,(char*)frame+0xb0);
 }
 
 #pragma optimize("y", on)

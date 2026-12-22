@@ -215,7 +215,7 @@ void func_00021140(int o)
  extern int D_00307D04; extern char D_001D32BC, D_001D32B4, D_001D32A0, D_001D3294, D_001D3288, D_001D327C, D_001D3270, D_001D3264, D_001D3258, D_001D3248, D_001D323C, D_001D2E3C;
  extern float D_001D27F8, D_001D27B8;
  int func_00116800(...); int func_00116A90(...); int func_00116820(...); int func_0009D110(...); int func_001105E0(...); int func_00110000(...);
- int *object_get_property(...); int func_0012F610(...); float func_00131220(...); void func_0012ECA0(int, float); int func_0012E6D0(...); float func_00131760(...); int func_00020F20(...);
+ int *object_get_property(...); int func_0012F610(...); float func_00131220(...); void func_0012ECA0(int, float); int vec3_sub(...); float func_00131760(...); int func_00020F20(...);
  int *s; float *f; float r; int *q; float *g; int *e; int i;
  func_00116800(D_00307D04);
  *(int *)(o + 0x110) = func_00116A90(0xd0, 1, 1);
@@ -246,7 +246,7 @@ void func_00021140(int o)
  q = object_get_property(o, &D_001D327C, 0);
  if (q) { s[0x20] = q[0]; s[0x21] = q[1]; s[0x22] = q[2]; }
  q = object_get_property(o, &D_001D3270, 0);
- if (q) func_0012E6D0(s + 0x23, q, s + 0x20);
+ if (q) vec3_sub(s + 0x23, q, s + 0x20);
  g = (float *)object_get_property(o, &D_001D3264, 0);
  if (g) f[0x2c] = f[0x11] + *g; else s[0x2c] = s[0x11];
  g = (float *)object_get_property(o, &D_001D3258, 0);

@@ -36,9 +36,253 @@ struct Obstacle6AC50 {
     float height;
 };
 
-#pragma optimize("y", off)
-extern int _D_00313B1C, _D_0032F724, _D_0032F72C, _D_0032F710, _D_0032F718, _D_0032F71C, _D_0032F714, _D_0032F73C, _D_0032F738, _D_0032F734, _D_0032F740; extern unsigned char _D_0032F720, _D_0032F728, _D_0032F730; extern float _D_001D27B8; void func_00112FA0(void*, float); void func_00110060(void*, void*); void func_000660C0(void*, void*, void*, void*, int); void func_0012F7A0(void*, void*); int func_001127A0(void*, void*, void*, void*); void func_0006AC50(void* self) { volatile float local[0x9d]; volatile float* q=local+32; unsigned char* p=(unsigned char*)self; q[0]=0; q[1]=1; q[2]=0; if (*(int*)(p+0x24)) { _D_0032F720=1; _D_0032F724=0; _D_0032F728=1; _D_0032F72C=0; _D_0032F730=0; _D_0032F710=_D_00313B1C; _D_0032F718=1000; _D_0032F71C=64; _D_0032F714=0; _D_0032F73C=0; _D_0032F738=0; _D_0032F734=0; _D_0032F740=0; if (_D_001D27B8 != *(float*)(p+0x28)) func_00112FA0((void*)(local+35), *(float*)(p+0x28)); volatile int scratch=0; void* list=*(void**)(p+0x14); int count=*(int*)((char*)list+0x96c); int i=0; while(i<count) { int* rec=(int*)((char*)list+i*12); if(rec[1]) { void* ptr=(void*)rec[2]; if(ptr && *((unsigned char*)ptr+0x13)!=0x0c && *((unsigned char*)ptr+0x13)!=0x42 && *((unsigned char*)ptr+0x14)!=3) { func_00110060((void*)rec[1],(void*)(local+0x54)); func_000660C0(*(void**)(p+4),(void*)rec[1],p+8,(void*)(local+0x57),0x100); void* event=(void*)_D_0032F714; if(event) { void* item=*(void**)((char*)event+8); if(item && *((unsigned char*)item+0x14)==2 && *(int*)((char*)item+0xe4)==3) { func_00110060((char*)item+0x2c,(void*)(local+0x28)); func_0012F7A0((void*)(local+0x2a),(void*)((char*)item+0xe8)); func_001127A0(*(void**)(p+4),p+8,(void*)(local+0xf0),(void*)(local+0x130)); } } } } i++; } } }
+#pragma optimize("", on)
+#pragma optimize("y", on)
+#pragma optimize("p", off)
+bool func_0006AC50(Motion6AC50 *p)
+{
+    extern int D_00313B1C, D_0032F724, D_0032F72C, D_0032F710, D_0032F718, D_0032F71C, D_0032F714;
+    extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
+    extern unsigned char D_0032F720, D_0032F728, D_0032F730;
+    extern float D_001D27B8, D_001D579C, D_001D3FA8, D_001D27EC, D_001D57A0;
+    extern Obstacle6AC50 *D_00307DC0;
+    extern unsigned D_00307DC4;
+    void func_00112FA0(float *, float);
+    void func_00110060(float *, float *);
+    void func_000660C0(float *, float *, float *, float *, int);
+    void func_0012F7A0(float *, float *);
+    bool func_001127A0(float *, float *, float *);
+    float func_0012E940(float *);
+    void func_0012ED20(float *, float *, float);
+    void func_0012F610(float *, float *);
+    void func_0012E650(float *, float *);
+    float func_00131210(float);
+    float func_00131220(float);
+    float func_0012E910(float *);
+    float func_0012EA00(float *);
+    void func_0012EC80(float *, float);
+    void func_0012F4C0(float *, float *, float *);
+    void __fastcall func_00068D10(float *, float *);
+    void func_0012F890(float *, float *);
+    void func_00111380(float *, float *, float *);
+    void vec3_sub(float *, float *, float *);
+    void func_0012ECA0(float *, float);
+    void func_0012E590(float *, float *);
 
+    float up[3];
+    __declspec(align(16)) float start[3];
+    up[0] = 0.0f;
+    up[1] = 1.0f;
+    up[2] = 0.0f;
+    start[0] = p->matrix[12];
+    start[1] = p->matrix[13];
+    start[2] = p->matrix[14];
+
+    unsigned char hit = 0;
+    for (unsigned pass = 0; pass != p->iterations; ++pass) {
+        D_0032F720 = 1;
+        D_0032F724 = 0;
+        D_0032F728 = 1;
+        D_0032F72C = 0;
+        D_0032F730 = 0;
+        D_0032F710 = D_00313B1C;
+        D_0032F718 = 1000;
+        D_0032F71C = 64;
+        D_0032F714 = 0;
+        D_0032F73C = 0.0f;
+        D_0032F738 = 0.0f;
+        D_0032F734 = 0.0f;
+        D_0032F740 = 0.0f;
+        hit = 0;
+        if ((double)D_001D27B8 != (double)p->angle)
+            func_00112FA0(up, p->angle);
+
+        for (unsigned i = 0; i != p->list->count; ++i) {
+            ContactEntry6AC50 *entry = &p->list->entries[i];
+            if (p->list->entries[i].model) {
+                unsigned char *item = entry->item;
+                if (item && (item[0x13] == 12 || item[0x13] == 66 || item[0x14] == 3))
+                    continue;
+                __declspec(align(16)) float model[16];
+                func_00110060(*(float *volatile *)&entry->model, model);
+                func_000660C0(p->list->entries[i].model, p->matrix, p->extent, model, 256);
+                if (D_0032F714) {
+                    float *contact = (float *)D_0032F710;
+                    if (p->notify) {
+                        ContactEvent6AC50 event;
+                        event.entry = &p->list->entries[i];
+                        event.owner = p->owner;
+                        p->notify(&event);
+                    }
+                    __declspec(align(16)) float relative[16], corners[8][3];
+                    func_0012F4C0(relative, p->matrix, model);
+                    func_00068D10(p->extent, corners[0]);
+                    func_0012F890(contact, model);
+                    func_0012F890(contact + 4, model);
+                    func_0012F890(contact + 8, model);
+                    func_00111380(relative, corners[0], contact);
+                    func_0012F7A0(contact, model);
+                    func_0012F7A0(contact + 4, model);
+                    func_0012F7A0(contact + 8, model);
+                    func_0012F610(contact + 12, p->matrix);
+                    func_0012E650(p->matrix + 12, contact + 12);
+                    memcpy(p->contact, contact, 64);
+                    hit = 1;
+                    break;
+                }
+            } else if (entry->item) {
+                switch (entry->item[0x14]) {
+                case 2:
+                    if (*(int *)(entry->item + 0xe4) == 3) {
+                        __declspec(align(16)) float matrix[16], pose[24];
+                        float center[3];
+                        func_00110060(*(float **)(*(unsigned char *volatile *)&entry->item + 0x2c), matrix);
+                        float *offset = (float *)(p->list->entries[i].item + 0xe8);
+                        center[0] = offset[0];
+                        center[1] = offset[1];
+                        center[2] = offset[2];
+                        func_0012F7A0(center, matrix);
+                        matrix[12] = center[0];
+                        matrix[13] = center[1];
+                        matrix[14] = center[2];
+                        pose[0] = matrix[0];
+                        pose[1] = matrix[1];
+                        pose[2] = matrix[2];
+                        pose[3] = matrix[3];
+                        pose[4] = matrix[4];
+                        pose[5] = matrix[5];
+                        pose[6] = matrix[6];
+                        pose[7] = matrix[7];
+                        pose[8] = matrix[8];
+                        pose[9] = matrix[9];
+                        pose[10] = matrix[10];
+                        pose[11] = matrix[11];
+                        pose[12] = matrix[12];
+                        pose[13] = matrix[13];
+                        pose[14] = matrix[14];
+                        pose[15] = matrix[15];
+                        float *extent = (float *)(p->list->entries[i].item + 0xf4);
+                        pose[16] = extent[0];
+                        pose[17] = extent[1];
+                        pose[18] = extent[2];
+                        if (func_001127A0(p->matrix, p->extent, pose)) {
+                            float *response = pose + 20;
+                            float length = func_0012E940(response);
+                            if (length > D_001D579C) {
+                                float limited[3];
+                                func_0012ED20(limited, response, D_001D579C / length);
+                            }
+                            func_0012F610(response, p->matrix);
+                            func_0012E650(p->matrix + 12, response);
+                            if (p->notify) {
+                                ContactEvent6AC50 event;
+                                event.entry = &p->list->entries[i];
+                                event.owner = p->owner;
+                                p->notify(&event);
+                            }
+                            hit = 1;
+                            p->item = p->list->entries[i].item;
+                        }
+                    }
+                    if (*(int *)(p->list->entries[i].item + 0xe4) == 4) {
+                        float position[3], center[3];
+                        __declspec(align(8)) float dir[2];
+                        __declspec(align(16)) float matrix[16];
+                        float *translation = p->matrix + 12;
+                        position[0] = translation[0];
+                        position[1] = translation[1];
+                        position[2] = translation[2];
+                        float *offset = (float *)(p->list->entries[i].item + 0xe8);
+                        center[0] = offset[0];
+                        center[1] = offset[1];
+                        center[2] = offset[2];
+                        func_00110060(*(float **)(p->list->entries[i].item + 0x2c), matrix);
+                        func_0012F7A0(center, matrix);
+                        dir[0] = center[0] - position[0];
+                        dir[1] = center[2] - position[2];
+                        float dy = center[1] - position[1];
+                        float vertical = func_00131210(center[1] - position[1]);
+                        float square = p->extent[0] * p->extent[0] + p->extent[2] * p->extent[2];
+                        float radius = func_00131220(square);
+                        float other = *(float *)(p->list->entries[i].item + 0xf4);
+                        float horizontal = func_0012E910(dir) - radius - other;
+                        vertical = vertical - p->extent[1] - *(float *)(p->list->entries[i].item + 0xf8);
+                        if (vertical < D_001D27B8 && horizontal < D_001D27B8) {
+                            if (p->notify) {
+                                ContactEvent6AC50 event;
+                                event.entry = &p->list->entries[i];
+                                event.owner = p->owner;
+                                p->notify(&event);
+                            }
+                            hit = 1;
+                            p->item = p->list->entries[i].item;
+                        }
+                        if (vertical > D_001D27B8) vertical = 0.0f;
+                        if (!(horizontal > D_001D27B8) && (double)D_001D27B8 != (double)horizontal && (double)D_001D27B8 != (double)vertical) {
+                            if (vertical > horizontal) {
+                                if (dy < D_001D27B8) vertical = -vertical;
+                                p->matrix[13] += vertical;
+                            } else {
+                                if (horizontal < D_001D3FA8) horizontal = -10.0f;
+                                func_0012EA00(dir);
+                                func_0012EC80(dir, horizontal - D_001D27EC);
+                                p->matrix[12] += dir[0];
+                                p->matrix[14] += dir[1];
+                            }
+                        }
+                    }
+                    break;
+                }
+            }
+            if (hit) break;
+        }
+
+        D_0032F720 = 0;
+        D_0032F724 = 0;
+        D_0032F728 = 0;
+        D_0032F72C = 0;
+        D_0032F730 = 0;
+        D_0032F710 = 0;
+        D_0032F718 = 0;
+        D_0032F71C = 0;
+        D_0032F714 = 0;
+        D_0032F73C = 0.0f;
+        D_0032F738 = 0.0f;
+        D_0032F734 = 0.0f;
+        D_0032F740 = 0.0f;
+        float square = p->extent[0] * p->extent[0] + p->extent[2] * p->extent[2];
+        float radius = func_00131220(square);
+        for (unsigned j = 0; j != D_00307DC4; ++j) {
+            if (D_00307DC0[j].height > D_001D57A0) {
+                unsigned char *obj = D_00307DC0[j].object;
+                int type = *(int *)(obj + 0x44);
+                if (type == 3 || type == 4) {
+                    float delta[3], shift[3];
+                    float size = *(float *)(obj + 0x54);
+                    vec3_sub(delta, p->matrix + 12, (float *)(obj + 0x48));
+                    float distance = func_0012E940(delta);
+                    if (size + radius > distance) {
+                        func_0012ECA0(delta, 1.0f / distance);
+                        func_0012ED20(shift, delta, size + radius - distance);
+                        func_0012E590(p->matrix + 12, shift);
+                        hit = 1;
+                    }
+                }
+            }
+            if (hit) break;
+        }
+        if (!hit) break;
+    }
+    if (hit) {
+        p->delta[0] = p->delta[1] = (double)p->delta[2];
+        return false;
+    }
+    p->delta[0] = p->matrix[12] - start[0];
+    p->delta[1] = p->matrix[13] - start[1];
+    p->delta[2] = p->matrix[14] - start[2];
+    return true;
+}
+#pragma optimize("", on)
 int func_0009CD40(int, int);
 #pragma optimize("y", on)
 void func_0006B5A0(int p, int b)

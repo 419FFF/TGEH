@@ -3,7 +3,7 @@
 
 float __cdecl _func_0004DB80(int a, int b)
 {
-  int _func_001100A0(...), _func_0012F7A0(...), _func_0012E6D0(...);
+  int _func_001100A0(...), _func_0012F7A0(...), vec3_sub(...);
   float _func_0012EA60(...);
   float _func_00047510(int, int);
   float _func_00012070(int, int);
@@ -23,7 +23,7 @@ float __cdecl _func_0004DB80(int a, int b)
   q[2] = *(int *)(a + 0xf0);
   _func_0012F7A0(p, m);
   _func_0012F7A0(q, b + 0x270);
-  _func_0012E6D0(v, p, q);
+  vec3_sub(v, p, q);
   v[1] = 0;
   _func_0012EA60(v);
   ang = _func_00047510(v[0], v[2]);

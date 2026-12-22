@@ -80,7 +80,7 @@ void func_0002FD50(int param_1)
   extern char D_001D3408;
   int func_00115170(...);
   extern char D_001D3DB8;
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   extern char D_001D3D9C;
   extern char D_001D3D90;
   extern char D_001D3D84;
@@ -134,13 +134,13 @@ void func_0002FD50(int param_1)
   func_00115170(*(int *)(param_1 + 0x98), 0, m190);
   anim_play(iVar1, 1, puVar4[1], puVar4[1], puVar4[2], 0);
   func_00115170(*(int *)(param_1 + 0x98), 0, m150);
-  func_0012E6D0(iVar2 + 0xec, &m150[12], &m190[12]);
+  vec3_sub(iVar2 + 0xec, &m150[12], &m190[12]);
   puVar4 = (int *)object_get_property(param_1, &D_001D3D9C, 0);
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);
   func_00115170(*(int *)(param_1 + 0x98), 0, m190);
   anim_play(iVar1, 1, puVar4[1], puVar4[1], puVar4[2], 0);
   func_00115170(*(int *)(param_1 + 0x98), 0, m150);
-  func_0012E6D0(iVar2 + 0xf8, &m150[12], &m190[12]);
+  vec3_sub(iVar2 + 0xf8, &m150[12], &m190[12]);
   *(int *)(iVar2 + 0x1c8) = func_00115100(*(int *)(param_1 + 0x98), &D_001D3D90);
   *(int *)(iVar2 + 0x1cc) = func_00115100(*(int *)(param_1 + 0x98), &D_001D3D84);
   if (func_000A21A0(*(int *)(iVar2 + 0x238))) {
@@ -173,7 +173,7 @@ void func_0002FD50(int param_1)
   func_00115170(*(int *)(param_1 + 0x98), 0, m190);
   anim_play(iVar1, 1, puVar4[1], puVar4[1], puVar4[2], 0);
   func_00115170(*(int *)(param_1 + 0x98), 0, m150);
-  func_0012E6D0(iVar2 + 0x110, &m150[12], &m190[12]);
+  vec3_sub(iVar2 + 0x110, &m150[12], &m190[12]);
   iVar8 = object_get_property(param_1, &D_001D3D0C, 0);
   if (iVar8 != 0) {
     anim_play(iVar1, 1, *(int *)(iVar8 + 4), *(int *)(iVar8 + 4), *(int *)(iVar8 + 8), 0);
@@ -189,7 +189,7 @@ void func_0002FD50(int param_1)
   puVar4 = (int *)object_get_property(param_1, &D_001D3CD4, 0);
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);
   func_00115170(*(int *)(param_1 + 0x98), 0, m150);
-  func_0012E6D0(iVar2 + 0x164, &m150[12], &m190[12]);
+  vec3_sub(iVar2 + 0x164, &m150[12], &m190[12]);
 }
 
 bool func_000302F0(char *a, char *b)

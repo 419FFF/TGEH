@@ -33,7 +33,7 @@ void func_000B81B0(void)
   extern int D_0031429C, D_00314174;
   void func_00102E80(...);
   int func_001313C0(float);
-  void func_0012E6D0(float *, char *, char *);
+  void vec3_sub(float *, char *, char *);
   void func_0012F610(float *, char *);
   void func_0012E590(float *, char *);
   float func_00131230(float);
@@ -80,7 +80,7 @@ void func_000B81B0(void)
           if (*p > D_001D27B0)
             *p = 1.0f;
           obj = func_0009C590(&D_001D8F64);
-          func_0012E6D0(vec, ent + 0xd0, ent + 0x80);
+          vec3_sub(vec, ent + 0xd0, ent + 0x80);
           func_0012F610(vec, ent + 0x10);
           func_0012E590(vec, ent + 0x40);
           pos[0] = vec[0];

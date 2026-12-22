@@ -22,7 +22,7 @@ void func_0012E590(float *, float *);
 void func_0006D7A0(char *, float *, int *);
 void func_000A2350(char *, float);
 void func_0009D3E0(int);
-void func_0012E6D0(float *, float *, float *);
+void vec3_sub(float *, float *, float *);
 void func_0012E650(float *, float *);
 void func_0012ED20(float *, float *, float);
 void func_0012E5F0(float *, float *, float *);
@@ -123,7 +123,7 @@ void func_00035770(char *a, char *p)
         D_002EE9E0 = *(float *)(a + 0xf4);
         D_002EE9E4 = *(float *)(a + 0xf8);
         D_002EE9E8 = *(float *)(a + 0xfc);
-        func_0012E6D0((float *)(p + 0x364), &M2[12], &M[12]);
+        vec3_sub((float *)(p + 0x364), &M2[12], &M[12]);
         func_0012E650(D, C);
         if (*(float *)(p + 0x368) > D_001D314C) {
             func_0012ED20((float *)(p + 0x364), D, -1.0f);

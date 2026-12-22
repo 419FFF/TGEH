@@ -54,7 +54,7 @@ void func_000454B0(int);
 void func_0012ED20(void *, void *, float);
 void func_0012ECA0(void *, float);
 float func_0012EA60(float *);
-void func_0012E6D0(void *, void *, void *);
+void vec3_sub(void *, void *, void *);
 void func_001105E0(int, void *, int);
 void func_0002E070(int, int *);
 char func_000C2BF0(void);
@@ -444,7 +444,7 @@ void _func_00042590(int a)
         }
         ((float *)s)[0x12] = func_000E6D80(((float *)s)[0x12]);
     }
-    func_0012E6D0(s + 0x29, s + 0x10, s + 0x20);
+    vec3_sub(s + 0x29, s + 0x10, s + 0x20);
     func_0012ECA0(s + 0x29, (float)D_001E4618);
     func_001105E0(*(int *)(a + 0x2c), s + 4, 1);
     s[0x4a] = 0;

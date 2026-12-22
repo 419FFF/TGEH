@@ -19,7 +19,7 @@ int func_0013F2E9(void*, void*);
 int func_00110060(int, void*);
 float func_0012E870(void*, void*);
 float func_00047510(int, int);
-int func_0012E6D0(void*, void*, void*);
+int vec3_sub(void*, void*, void*);
 float func_00012070(int, int);
 float func_00131210(int);
 
@@ -136,7 +136,7 @@ void func_00037220(int a, int* s)
                 g.x = *(int*)(a + 0xe8); g.y = *(int*)(a + 0xec); g.z = *(int*)(a + 0xf0);
                 func_0012F7A0(&g, s + 4);
                 V3 r;
-                func_0012E6D0(&r, &c, &g);
+                vec3_sub(&r, &c, &g);
                 r.y = 0;
                 float w1 = func_00047510(r.x, r.z);
                 float w2 = func_00012070(*(int*)&w1, s[199]);

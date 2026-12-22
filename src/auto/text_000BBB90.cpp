@@ -47,7 +47,7 @@ void func_000BBB90(void)
   int func_001100D0(int, void *);
   int func_00110300(...);
   int func_00110330(int, int);
-  int func_0012E6D0(void *, void *, void *);
+  int vec3_sub(void *, void *, void *);
   float func_00131220(float);
   int func_00131990(...);
   int func_000A1BB0(int, void *);
@@ -100,7 +100,7 @@ void func_000BBB90(void)
     SLOT(D_00314464, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9304);
     func_00110060(*(int *)(SLOT(D_00314424, i) + 0x2c), m2);
     func_00110060(*(int *)(SLOT(D_0031441C, i) + 0x2c), m3);
-    func_0012E6D0(v, &m3[12], &m2[12]);
+    vec3_sub(v, &m3[12], &m2[12]);
     *(float *)((char *)&D_00314504 + i * 0x1f0) = 0.0f;
     SLOT(D_00314508, i) = *(int *)&v[1];
     *(float *)((char *)&D_0031450C + i * 0x1f0) = -func_00131220(v[0] * v[0] + v[2] * v[2]);

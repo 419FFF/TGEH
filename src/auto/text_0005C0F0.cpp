@@ -23,7 +23,7 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, unsigned int rang
 {
     void func_0012F120(void *), func_00112FA0(CameraBits *, int), func_00110060(void *, void *);
     void func_0011AF80(void *, void *, unsigned int, void *);
-    void func_0012E6D0(CameraPoint *, const void *, const void *);
+    void vec3_sub(CameraPoint *, const void *, const void *);
     void func_0012EE00(CameraPoint *, CameraPoint *, CameraPoint *);
     void func_0012ED20(CameraPoint *, CameraPoint *, float), func_0012E590(CameraBits *, CameraPoint *);
     void func_0012ECA0(CameraPoint *, float), func_0012E650(CameraPoint *, CameraPoint *);
@@ -78,11 +78,11 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, unsigned int rang
             CameraTriangle *triangle = triangles;
             for (unsigned int i = 0; i < count; ++i, ++triangle) {
                 CameraVec *last = &triangle->vertices[2];
-                func_0012E6D0(&edgeA, last - 1, triangle);
-                func_0012E6D0(&edgeB, last, triangle);
+                vec3_sub(&edgeA, last - 1, triangle);
+                vec3_sub(&edgeB, last, triangle);
                 func_0012EE00(&normal, &edgeA, &edgeB);
                 func_0012EA60(&normal);
-                func_0012E6D0(&delta, position, triangle);
+                vec3_sub(&delta, position, triangle);
                 longdouble distance = func_0012E8C0(&delta, &normal);
                 if (distance < nearest && distance > D_001D27B8) {
                     nearest = distance;
@@ -93,11 +93,11 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, unsigned int rang
             if (hit == -1)
                 break;
             triangle = triangles + hit;
-            func_0012E6D0(&bestEdgeA, &triangle->vertices[1], triangle);
-            func_0012E6D0(&bestEdgeB, &triangle->vertices[2], triangle);
+            vec3_sub(&bestEdgeA, &triangle->vertices[1], triangle);
+            vec3_sub(&bestEdgeB, &triangle->vertices[2], triangle);
             func_0012EE00(&normal, &bestEdgeA, &bestEdgeB);
             func_0012EA60(&normal);
-            func_0012E6D0(&delta, position, triangle);
+            vec3_sub(&delta, position, triangle);
             float distance = func_0012E8C0(&delta, &normal);
             if (distance < range && distance > D_001D27B8) {
                 func_0012ED20(&correction, &normal, (double)range + D_001D314C - (float)distance);

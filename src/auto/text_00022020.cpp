@@ -11,7 +11,7 @@ extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D3
 extern int _D_001D3364,_D_001D3368;
 extern short _D_001D336C;
 extern float _D_001D27B0,_D_001D31C8;
-int _func_00116A90(...),_func_0004FA80(...),_func_00048720(...),object_get_property(...),_func_0011B530(...),_func_00116E50(...),_func_00110060(...),anim_play(...),_func_00115170(...),_func_0012E6D0(...),_func_0009CC90(...),_func_001031C0(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
+int _func_00116A90(...),_func_0004FA80(...),_func_00048720(...),object_get_property(...),_func_0011B530(...),_func_00116E50(...),_func_00110060(...),anim_play(...),_func_00115170(...),vec3_sub(...),_func_0009CC90(...),_func_001031C0(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
 float _func_00047510(...),_func_0009A8A0(...);
 
 
@@ -42,7 +42,7 @@ extern "C" void func_0008A270(int, int);
 extern "C" void func_0012F120(void *);
 extern "C" void func_001105E0(int, void *, int);
 extern "C" void func_000475E0(void *, void *, void *, int, void *);
-extern "C" void func_0012E6D0(void *, void *, void *);
+extern "C" void vec3_sub(void *, void *, void *);
 extern "C" float func_0012E9D0(void *);
 extern "C" void func_00047F00(int, void *, void *, int, void *, int, int);
 extern "C" void func_00048240(int, void *, void *, int, int);
@@ -213,7 +213,7 @@ void func_00022020(int param_1)
     v[2] = *(int *)(param_1 + 0xf0);
     func_000475E0(mat, v, s + 9, s[0x10], s + 0xc);
     func_00110060(*(int *)(param_1 + 0x2c), buf);
-    func_0012E6D0(out, mat + 12, tmp);
+    vec3_sub(out, mat + 12, tmp);
     if (func_0012E9D0(out) > D_001D280C) {
       if (*(unsigned char *)(param_1 + 0x10) & 0x20) {
         func_00048240(param_1, mat, s + 9, *(int *)(s[3] + 8), s[0x13]);

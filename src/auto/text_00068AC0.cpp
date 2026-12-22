@@ -61,13 +61,13 @@ float func_00068CF0(int *p) { if ((unsigned)p[1] < 2) return D_001D27B8; return 
 
 void __fastcall func_00068D10(float *src, int unused, float *dst) {
  float x=src[0], y=src[1], z=src[2];
- float nx=-x;
- dst[0]=nx; dst[1]=-y; dst[2]=-z;
- dst[3]=x; dst[4]=-y; dst[5]=-z;
- dst[6]=x; dst[7]=y; dst[8]=-z;
- dst[9]=nx; dst[10]=y; dst[11]=-z;
- dst[12]=nx; dst[13]=-y; dst[14]=z;
- dst[15]=x; dst[16]=-y; dst[17]=z;
+ float nx, ny, nz;
+ dst[0]=nx=-x; dst[1]=ny=-y; dst[2]=nz=-z;
+ dst[3]=x; dst[4]=ny; dst[5]=nz;
+ dst[6]=x; dst[7]=y; dst[8]=nz;
+ dst[9]=nx; dst[10]=y; dst[11]=nz;
+ dst[12]=nx; dst[13]=ny; dst[14]=z;
+ dst[15]=x; dst[16]=ny; dst[17]=z;
  dst[18]=x; dst[19]=y; dst[20]=z;
  dst[21]=nx; dst[22]=y; dst[23]=z;
 }
@@ -80,7 +80,7 @@ void func_00068D90(int a0) {
 void func_00068DA0(int *dst, int *src, int *p)
 {
     void func_00130DD0(...);
-    void func_0012E6D0(...);
+    void vec3_sub(...);
     void func_0012E5F0(...);
     void func_00130590(...);
     int L[17];
@@ -98,7 +98,7 @@ void func_00068DA0(int *dst, int *src, int *p)
         int *e;
         q[0] = p[0]; q[1] = p[1]; q[2] = p[2];
         e = dst + 12;
-        func_0012E6D0(t, e, q);
+        vec3_sub(t, e, q);
         func_00130DD0(u, t, a, src[3]);
         w[3] = 0x3f800000;
         func_0012E5F0(w, u, q);
@@ -110,15 +110,15 @@ void func_00068DA0(int *dst, int *src, int *p)
 float func_00068EA0(float a, float b, int p)
 {
   extern float D_001D27B0, D_001D2D4C, D_001D27B8;
-  void func_0012E6D0(float *, int, int);
+  void vec3_sub(float *, int, int);
   void func_0012EE00(float *, float *, float *);
   float func_0012EA60(float *);
   float func_00131260(float);
   float t;
   float v[3], u[3], w[3];
   volatile float f;
-  func_0012E6D0(v, p + 0x10, p);
-  func_0012E6D0(u, p + 0x20, p);
+  vec3_sub(v, p + 0x10, p);
+  vec3_sub(u, p + 0x20, p);
   func_0012EE00(w, v, u);
   func_0012EA60(w);
   if (w[1] > D_001D27B0) w[1] = 1.0f;
@@ -134,7 +134,7 @@ struct V3_00068F90 { float x, y, z; };
 void func_00068F90(float *p, float *v, char *hit)
 {
   extern float D_001D27B8;
-  void func_0012E6D0(float *, float *, float *);
+  void vec3_sub(float *, float *, float *);
   void func_0012EE00(float *, float *, float *);
   double func_0012EA60(float *);
   void func_0012ECA0(float *, float);
@@ -154,8 +154,8 @@ void func_00068F90(float *p, float *v, char *hit)
   dir[0] = 0.0f; dir[1] = 0.0f; dir[2] = 0.0f;
   if (!(*(int *)(p + 0xf) & 0x100)) {
   r1 = p + 4; r2 = p + 8;
-  func_0012E6D0(a, r1, p);
-  func_0012E6D0(b, r2, p);
+  vec3_sub(a, r1, p);
+  vec3_sub(b, r2, p);
   func_0012EE00(c, a, b);
   func_0012EA60(c);
   func_0012EE00(t, up, c);
@@ -234,14 +234,14 @@ char func_00069250(int param_1, float *param_2, unsigned int param_3, float *par
 int _func_000692C0(int a,int b,int *out,int max,int *data,unsigned int count)
 {
  int __fastcall _func_00068D10(int, char *); char _func_001118C0(...);
- char buffer[96]; unsigned int i; int result;
+ int result; char buffer[96]; unsigned int i;
  result=0;
  _func_00068D10(b, buffer);
  for(i=0;i!=count;i++) {
-  int *p=&data[i*16];
+  int *p=data+i*16;
   if(_func_001118C0(a,b,buffer,p,p+4,p+8)) {
-   out[result++]=i;
-   if(result==max) break;
+   out[result]=i;
+   if(++result==max) break;
   }
  }
  return result;
@@ -312,8 +312,9 @@ int _func_00069540(int a, int b, int c, int ctx)
  int i;
  for(i=0;i!=*(int *)(ctx+0xe4);i++) {
   unsigned int *entry=(unsigned int *)(ctx+0xe8)+i*2;
-  if(entry[1]<=1)
-   _func_000693E0(entry[0],a,b,c,&result);
+  if(entry[1]>1)
+   continue;
+  _func_000693E0(entry[0],a,b,c,&result);
  }
  return result;
 }

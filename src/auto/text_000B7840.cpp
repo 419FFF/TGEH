@@ -36,7 +36,7 @@ unsigned char func_000B7950(char *param)
   extern char *g_player;
   extern char *D_00314240;
   int func_00110060(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   float func_00131610(float, float);
   float func_00131210(float);
   float func_000B7840(float, float);
@@ -52,7 +52,7 @@ unsigned char func_000B7950(char *param)
   result = 0;
   func_00110060(*(int *)(param + 4), mat1);
   func_00110060(*(int *)(g_player + 0x2c), mat2);
-  func_0012E6D0(diff, mat2 + 0x30, mat1 + 0x30);
+  vec3_sub(diff, mat2 + 0x30, mat1 + 0x30);
   t = (float)func_000B7840(*pa, func_00131610(diff[0], diff[2]));
   if (t > (double)D_001D27B8) {
     if (t < step) *pa = (float)(t + (double)*pa);
@@ -80,7 +80,7 @@ void func_000B7AE0(char *param)
   extern int D_00314240;
   extern float D_001D35FC, D_001D541C;
   extern char D_001D8F4C;
-  void func_0012E6D0(float *, char *, char *);
+  void vec3_sub(float *, char *, char *);
   void func_0012F610(float *, char *);
   void func_0012E590(float *, char *);
   void func_000D5170(int, int);
@@ -99,7 +99,7 @@ void func_000B7AE0(char *param)
   __declspec(align(16)) struct Block16 mat;
 
   g = D_00314240;
-  func_0012E6D0(vec, param + 0xd0, param + 0x80);
+  vec3_sub(vec, param + 0xd0, param + 0x80);
   src = param + 0x10;
   func_0012F610(vec, src);
   func_0012E590(vec, param + 0x40);
@@ -138,7 +138,7 @@ void func_000B7C50(int arg)
   extern int g_player, D_003142F0, D_00314240, D_003142E0, D_0031405C;
   extern float D_001D313C, D_001D342C, D_001E461C, D_001D35F8, D_001D2BF8, D_001D35FC, D_001D27B8;
   extern char D_001D8F64, D_001D8F58;
-  void func_0012E6D0(float *, char *, char *);
+  void vec3_sub(float *, char *, char *);
   void func_0012F610(float *, char *);
   void func_0012E590(float *, void *);
   void func_000D5170(int, int);
@@ -173,7 +173,7 @@ void func_000B7C50(int arg)
   __declspec(align(16)) float ma[16];
 
   g = D_00314240;
-  func_0012E6D0(vec, param + 0xd0, param + 0x80);
+  vec3_sub(vec, param + 0xd0, param + 0x80);
   src = param + 0x10;
   func_0012F610(vec, src);
   func_0012E590(vec, param + 0x40);

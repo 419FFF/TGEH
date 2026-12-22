@@ -121,7 +121,7 @@ void _func_00018A40(int a, int b, int idx)
 
 float func_00018D90(int param_1)
 {
-  int func_00110060(...), func_0012F7A0(...), func_0012E6D0(...), func_0012F6D0(...);
+  int func_00110060(...), func_0012F7A0(...), vec3_sub(...), func_0012F6D0(...);
   float func_0012EA60(...);
   float func_00131550(float);
   extern int g_player;
@@ -142,7 +142,7 @@ float func_00018D90(int param_1)
   b[2] = *(int *)(g_player + 0xf0);
   func_0012F7A0(a, m1);
   func_0012F7A0(b, m2);
-  func_0012E6D0(v, b, a);
+  vec3_sub(v, b, a);
   v[1] = 0.0f;
   func_0012EA60(v);
   func_0012F6D0(v, m1);

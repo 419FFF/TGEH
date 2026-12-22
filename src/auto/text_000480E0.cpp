@@ -67,10 +67,10 @@ void func_000480E0(int param_1, float param_2)
 void func_00048240(undefined4 a, int b, int c, int d, float e) { int func_00106410(...); int func_00106340(...); int xy[2]; double z; char q; float local[3]; func_00106410(d,c,xy); if(xy[0]>=0&&xy[0]<*(int*)(d+0x68)&&xy[1]>=0&&xy[1]<*(int*)(d+0x6c)){q=func_00106340(d,xy,local);if(q){z=(double)local[1]+(double)e;*(float*)(b+0x34)=(float)z;*(float*)(c+4)=(float)z;}} }
 
 int func_000482B0(unsigned int *p, void *ctx) {
-  void func_0012E6D0(...); float func_0012E9D0(...);
+  void vec3_sub(...); float func_0012E9D0(...);
   unsigned char local[12]; unsigned int best=0, i; float v, min;
-  func_0012E6D0(local,ctx,p[1]); min=func_0012E9D0(local);
-  for (i=1;i<p[0];++i) { func_0012E6D0(local,ctx,p[1]+i*16); v=func_0012E9D0(local); if(v<min){min=v;best=i;} }
+  vec3_sub(local,ctx,p[1]); min=func_0012E9D0(local);
+  for (i=1;i<p[0];++i) { vec3_sub(local,ctx,p[1]+i*16); v=func_0012E9D0(local); if(v<min){min=v;best=i;} }
   return best;
 }
 
@@ -109,7 +109,7 @@ void func_00048350(int *param_1, float *param_2, float *param_3, int param_4, fl
   }
 }
 
-void _func_00048350(...); void _func_00048430(unsigned int a,unsigned int b,unsigned int c,unsigned int d,float e,int n) { extern float D_001D27B8; volatile long double v=e; if (v <= D_001D27B8) n=1; for(; n; --n) _func_00048350(a,b,c,d,(float)(v/n)); }
+void _func_00048430(unsigned int a,unsigned int b,unsigned int c,unsigned int d,float e,int n) { extern float D_001D27B8; void _func_00048350(unsigned int,unsigned int,unsigned int,unsigned int,float); float f; int cnt; cnt = (e > D_001D27B8) ? n : 1; f = e / cnt; while (cnt) { _func_00048350(a,b,c,d,f); --cnt; } }
 
 void func_000484A0(undefined4 a, undefined4 b, undefined4 c, undefined4 d, float e, int n) {
   extern float D_001D27B8;

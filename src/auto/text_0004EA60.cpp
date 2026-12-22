@@ -12,7 +12,7 @@ int _func_000A2310(...);
 int _func_000A23B0(...);
 int _func_001100A0(...);
 int _func_0012F7A0(...);
-int _func_0012E6D0(...);
+int vec3_sub(...);
 int _func_0012EA60(...);
 int _func_00047510(...);
 extern int _D_00307D10;
@@ -154,7 +154,7 @@ void func_0004ED30(int actor,int state,char active) {
 #pragma optimize("", on)
 void angle_to_player(int param_1)
 {
-  int func_001100A0(...); extern int g_player; int func_0012F7A0(...); int func_0012E6D0(...);
+  int func_001100A0(...); extern int g_player; int func_0012F7A0(...); int vec3_sub(...);
   float func_0012EA60(...); int func_00047510(...);
   int s1, s2, r[3], v2[4], v1[4];
   func_001100A0(*(int*)(g_player + 0x2c), &s1);
@@ -167,24 +167,24 @@ void angle_to_player(int param_1)
   v2[2] = *(int*)(param_1 + 0xf0);
   func_0012F7A0(v1, s1);
   func_0012F7A0(v2, s2);
-  func_0012E6D0(r, v1, v2);
+  vec3_sub(r, v1, v2);
   r[1] = 0;
   func_0012EA60(r);
   func_00047510(r[0], r[2]);
 }
 
-void _func_0004F060(int p,int q){ int t; int m[3]; int v[4]; _func_001100A0(*(int*)(p+0x2c),&t); v[0]=*(int*)(p+0xe8);v[1]=*(int*)(p+0xec);v[2]=*(int*)(p+0xf0); _func_0012F7A0(v,t); _func_0012E6D0(m,q,v); m[1]=0; ((float(*)(int*))_func_0012EA60)(m); _func_00047510(m[0],m[2]); }
+void _func_0004F060(int p,int q){ int t; int m[3]; int v[4]; _func_001100A0(*(int*)(p+0x2c),&t); v[0]=*(int*)(p+0xe8);v[1]=*(int*)(p+0xec);v[2]=*(int*)(p+0xf0); _func_0012F7A0(v,t); vec3_sub(m,q,v); m[1]=0; ((float(*)(int*))_func_0012EA60)(m); _func_00047510(m[0],m[2]); }
 
 void func_0004F0F0(int a, int b, int c)
 {
-  int func_00110060(...); int func_0012E6D0(...); float func_0012E9D0(...);
+  int func_00110060(...); int vec3_sub(...); float func_0012E9D0(...);
   extern float D_001D280C; int func_00047F00(...); int func_00048240(...);
   __declspec(align(16)) float m[16];
   float v[3];
   int t;
   if (*(char *)(c + 0x173) != 0) return;
   func_00110060(*(int *)(a + 0x2c), m);
-  func_0012E6D0(v, b + 0x30, &m[12]);
+  vec3_sub(v, b + 0x30, &m[12]);
   if (!(func_0012E9D0(v) > 2.0f)) return;
   if (*(unsigned char *)(a + 0x10) & 0x20) {
     if (*(int *)(c + 0x68) == 0) return;

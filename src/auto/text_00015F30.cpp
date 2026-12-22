@@ -52,7 +52,7 @@ void func_00015F30(char *a)
   void func_00046F90(char *, float, float, float, float, int);
   char func_000471B0(char *, float *, int);
   char func_00011D20(char *);
-  void func_0012E6D0(float *, float *, float *);
+  void vec3_sub(float *, float *, float *);
   float func_0012E9D0(float *);
   float func_0012E940(float *);
   void func_0012ECA0(float *, float);
@@ -188,7 +188,7 @@ void func_00015F30(char *a)
     if (!func_00011D20(g_player)) {
       func_00110060(*(int *)(a + 0x2c), m2);
       func_00110060(*(int *)(g_player + 0x2c), m);
-      func_0012E6D0(v, &m2[12], &m[12]);
+      vec3_sub(v, &m2[12], &m[12]);
       if (s->radius * s->radius <= func_0012E9D0(v))
         break;
     }
@@ -198,7 +198,7 @@ void func_00015F30(char *a)
     best = -1;
     bestDot = -2.0f;
     for (i = 0, off = 0; i < s->list[0]; i++, off += 16) {
-      func_0012E6D0(v, (float *)(s->list[1] + off), &m[12]);
+      vec3_sub(v, (float *)(s->list[1] + off), &m[12]);
       d = func_0012E940(v);
       if (d < (float)*(int *)(s->path + 0xc) * *(float *)(s->unk24 + 0x74) * 0.5f) {
         float dot;

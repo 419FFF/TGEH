@@ -81,7 +81,7 @@ void func_000C1E50(void)
     void anim_play(int, int, float, float, float, float);
     void func_000A1D10(int, int, float, float, float, float);
     void func_00115170(int, int, void *);
-    void func_0012E6D0(void *, void *, void *);
+    void vec3_sub(void *, void *, void *);
     void func_0012F610(void *, void *);
     void func_0012E650(void *, void *);
     void func_000B6600(int);
@@ -314,7 +314,7 @@ void func_000C1E50(void)
             anim_play(obj + 0x64, 1, g[0], g[0], 0, 0);
             func_000A1D10(s[0xb1], 1, g[0], g[0], 0, 0);
             func_00115170(OI(0x98), 0, m4);
-            func_0012E6D0(v58, m4 + 12, m3 + 12);
+            vec3_sub(v58, m4 + 12, m3 + 12);
             func_00110060(OI(0x2c), m2);
             func_0012F610(v58, m2);
             func_0012E650(m2 + 12, v58);

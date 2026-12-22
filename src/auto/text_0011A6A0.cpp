@@ -102,7 +102,7 @@ bool func_0011A930(char *obj, float *pos, unsigned int n, unsigned int *counts, 
 }
 
 int func_0011BDD0(int, int);
-void func_0012E6D0(float *, int, int);
+void vec3_sub(float *, int, int);
 void func_0012E5F0(float *, int, int);
 bool func_0011AE50(int p, float *mn, float *mx)
 {
@@ -110,7 +110,7 @@ bool func_0011AE50(int p, float *mn, float *mx)
     float b[4];
     int s = func_0011BDD0(*(int *)(p + 0xe0), 0);
     if (s != 0) {
-        func_0012E6D0(b, s + 0x10, s + 0x24);
+        vec3_sub(b, s + 0x10, s + 0x24);
         func_0012E5F0(a, s + 0x10, s + 0x24);
         if (mx[0] < a[0]) mx[0] = a[0];
         if (mx[1] < a[1]) mx[1] = a[1];

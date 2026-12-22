@@ -185,7 +185,7 @@ void func_001039C0(void)
   int func_00102870(int);
   int func_001100A0(int, int *);
   extern int D_00324BD4;
-  void func_0012E6D0(...);
+  void vec3_sub(...);
   float func_0012E940(...);
   int func_00102F50(int);
   extern int D_00308158;
@@ -243,7 +243,7 @@ void func_001039C0(void)
     func_00102870(o);
     f->b0 = 1;
     func_001100A0(D_00324BD4, &mp);
-    func_0012E6D0(diff, o + 0xe4, mp + 0x30);
+    vec3_sub(diff, o + 0xe4, mp + 0x30);
     if (func_0012E940(diff) >= *(float *)(*(int *)(o + 0x78) + 0x38))
       f->b0 = 0;
     unsigned char v;

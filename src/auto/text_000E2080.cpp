@@ -373,7 +373,7 @@ extern char D_001DBC18;
 int func_00110060(...);
 int func_0012F610(...);
 char func_000E1EA0(int);
-int func_0012E6D0(...);
+int vec3_sub(...);
 float func_0012EA60(...);
 int func_000E1F20(...);
 int func_0013E469(...);
@@ -397,7 +397,7 @@ void func_000E2E10(void)
     for (i = 0, p += 0x10; i < 0x1a; i++, p += 0x130) {
       if (func_000E1EA0(i)) {
         float d;
-        func_0012E6D0(tmp, p + 0x40, mat + 12);
+        vec3_sub(tmp, p + 0x40, mat + 12);
         tmp[1] = 0;
         d = func_0012EA60(tmp);
         if (d < bd) { bd = d; best = p; bi = i; }

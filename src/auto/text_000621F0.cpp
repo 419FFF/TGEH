@@ -36,7 +36,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     void func_00110060(int, float *);
     void func_0012F610(float *, float *);
     void func_0012E590(float *, float *);
-    void func_0012E6D0(float *, float *, float *);
+    void vec3_sub(float *, float *, float *);
     float func_0012EA60(float *);
     float func_0012E8C0(float *, float *);
     void func_0012ED20(float *, float *, float);
@@ -143,11 +143,11 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                             v[2] = src[2];
                             func_0012F610(v, m);
                             func_0012E590(v, &m[12]);
-                            func_0012E6D0(v30, origin, v);
+                            vec3_sub(v30, origin, v);
                             func_0012EA60(v30);
                             if (func_0012E8C0(v30, &m[8]) > D_001D28E4) {
-                                func_0012E6D0(v40, origin, v);
-                                func_0012E6D0(v50, dir, v);
+                                vec3_sub(v40, origin, v);
+                                vec3_sub(v50, dir, v);
                                 func_0012ED20(v60, (float *)(st[0x9d] + 0x10), 2.0f);
                                 if (func_00112BF0(v40, v50, v60, 0) && !(*(char *)(st[0x9d] + 0x20) & 1)) {
                                     D_002EF4C8 = 1;
@@ -168,11 +168,11 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                             v[2] = src[2];
                             func_0012F610(v, m);
                             func_0012E590(v, &m[12]);
-                            func_0012E6D0(v30, origin, v);
+                            vec3_sub(v30, origin, v);
                             func_0012EA60(v30);
                             if (func_0012E8C0(v30, &m[8]) > D_001D28E4) {
-                                func_0012E6D0(v60, origin, v);
-                                func_0012E6D0(v50, dir, v);
+                                vec3_sub(v60, origin, v);
+                                vec3_sub(v50, dir, v);
                                 func_0012ED20(v40, (float *)(st[0x9c] + 0x10), 2.0f);
                                 if (func_00112BF0(v60, v50, v40, 0) && !(*(char *)(st[0x9c] + 0x20) & 1)) {
                                     D_002EF4C8 = 1;

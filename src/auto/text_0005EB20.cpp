@@ -24,7 +24,7 @@ void camera_update(char param_1)
   extern float D_002EEEE4;
   extern float D_002EEEB8;
   extern float D_001D27B8;
-  void func_0012E6D0(float *, float *, float *);
+  void vec3_sub(float *, float *, float *);
   int func_0012EDC0(...);
   float func_0012EA60(float *);
   int func_0012E750(...);
@@ -123,7 +123,7 @@ void camera_update(char param_1)
       out[1] = out[1] - (out[1] - (*(float *)(obj + 0x34) + 50.0f)) * D_002EEEB8;
     } else {
       D_002EEEB8 = 0.0f;
-      func_0012E6D0(a, &D_002EEE94, &g_cameraPosition);
+      vec3_sub(a, &D_002EEE94, &g_cameraPosition);
       b[0] = 0.0f; b[1] = 1.0f; b[2] = 0.0f;
       func_0012EDC0(a, b);
       func_0012EA60(a);
@@ -315,7 +315,7 @@ void func_0005F310(char param_1)
   int func_00060980(...);
   char func_0005DE30(void);
   char func_00060B60(float *, float *, float *);
-  void func_0012E6D0(float *, float *, float *);
+  void vec3_sub(float *, float *, float *);
   float func_0012EA60(float *);
   void func_0012ECA0(float *, float);
   int func_00060AA0(...);
@@ -415,7 +415,7 @@ store_n:
       if (func_0005DE30()) bVar2 = true;
       cVar9 = func_00060B60(&D_002EEE94,&g_cameraPosition,&g_cameraPosition);
       if (cVar9 != '\0') {
-        func_0012E6D0(distance,&D_002EEE94,&g_cameraPosition);
+        vec3_sub(distance,&D_002EEE94,&g_cameraPosition);
         func_0012EA60(distance);
         func_0012ECA0(distance,30.0f);
         func_0012E590(&g_cameraPosition,distance);
@@ -496,7 +496,7 @@ LAB_00002c2c:
 void _func_0005F7D0(int param_1)
 {
   extern int _D_00313B60;
-  int _func_00110420(...); int _func_001100A0(...); int _func_0012E5F0(...); int _func_0012E6D0(...); int _func_0012E590(...); int _func_00110480(...);
+  int _func_00110420(...); int _func_001100A0(...); int _func_0012E5F0(...); int vec3_sub(...); int _func_0012E590(...); int _func_00110480(...);
   extern char g_cameraPosition, _D_002EEE94, _D_002EEE70;
   int local_34;
   char local_30[16];
@@ -508,7 +508,7 @@ void _func_0005F7D0(int param_1)
   _func_0012E5F0(local_10,param_1,local_34 + 0x30);
   _func_001100A0(uVar1,&local_34);
   _func_0012E5F0(local_20,uVar1,local_34 + 0x30);
-  _func_0012E6D0(local_30,local_10,local_20);
+  vec3_sub(local_30,local_10,local_20);
   _func_0012E590(_D_00313B60 + 0x70,local_30);
   _func_0012E590(_D_00313B60 + 0xb0,local_30);
   _func_0012E590(&g_cameraPosition,local_30);

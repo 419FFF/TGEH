@@ -21,7 +21,7 @@ extern int D_00307D04;
 extern void (*D_002EAF80)(CamEvent *);
 extern char D_001D28FC[];
 void func_0012F7A0(Vec3 *, void *);
-void func_0012E6D0(Vec3 *, Vec3 *, Vec3 *);
+void vec3_sub(Vec3 *, Vec3 *, Vec3 *);
 void func_0012F6D0(Vec3 *, void *);
 float func_0012E940(Vec3 *);
 float func_0012EA60(Vec3 *);
@@ -78,7 +78,7 @@ void func_00051230(int p1, int p2)
     *(int *)&vp.z = I32(g_player, 0xf0);
     func_0012F7A0(&va, ma);
     func_0012F7A0(&vp, mp);
-    func_0012E6D0(&d, &va, &vp);
+    vec3_sub(&d, &va, &vp);
     func_0012F6D0(&d, ma);
     d.y = 0.0f;
     len = func_0012E940(&d);
@@ -167,7 +167,7 @@ void func_00051230(int p1, int p2)
             *(int *)&va.y = I32(a, 0xec);
             *(int *)&va.z = I32(a, 0xf0);
             func_0012F7A0(&va, matC + 8);
-            func_0012E6D0(&d, &vp, &va);
+            vec3_sub(&d, &vp, &va);
             d.y = 0.0f;
             func_0012EA60(&d);
             func_0012F6D0(&d, matC);

@@ -56,7 +56,7 @@ void func_0001DFA0(int param_1)
   int func_00099EB0(...);
   int func_000A1D10(int, int, int, void *, float, float);
   int func_001100A0(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   float func_0012E9D0(...);
   int *object_get_property(...);
   float func_0012EA00(...);
@@ -146,7 +146,7 @@ void func_0001DFA0(int param_1)
   } else if (st != 0x81 && st != 0x82 && st != 0x83 && D_00307D6C == 0 && D_002EDCD0 == 0) {
     func_001100A0(*(int *)(g_player + 0x2c), &m1);
     func_001100A0(*(int *)(param_1 + 0x2c), &m2);
-    func_0012E6D0(d, m1 + 0x30, m2 + 0x30);
+    vec3_sub(d, m1 + 0x30, m2 + 0x30);
     r = *(float *)(s + 0x74);
     if (func_0012E9D0(d) < r * r) {
       pl = *(int **)(g_player + 0x110);

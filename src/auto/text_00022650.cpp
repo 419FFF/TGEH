@@ -11,7 +11,7 @@ extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D3
 extern int _D_001D3364,_D_001D3368;
 extern short _D_001D336C;
 extern float _D_001D27B0,_D_001D31C8;
-int _func_00116A90(...),_func_0004FA80(...),_func_00048720(...),object_get_property(...),_func_0011B530(...),_func_00116E50(...),_func_00110060(...),anim_play(...),_func_00115170(...),_func_0012E6D0(...),_func_0009CC90(...),_func_001031C0(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
+int _func_00116A90(...),_func_0004FA80(...),_func_00048720(...),object_get_property(...),_func_0011B530(...),_func_00116E50(...),_func_00110060(...),anim_play(...),_func_00115170(...),vec3_sub(...),_func_0009CC90(...),_func_001031C0(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
 float _func_00047510(...),_func_0009A8A0(...);
 
 void func_00022650(int param_1)
@@ -75,7 +75,7 @@ void _func_00022680(unsigned int *out, unsigned int *src, int param3, unsigned i
   while (j != 12);
 }
 
-void func_00022780(int a,int b,int c,int d){int func_00022680(...);int func_0012EE00(...);float func_0012EA60(...);int func_0012E6D0(...);int func_0012E5F0(...);char tmp[12];func_00022680(a,a,c,d);func_00022680(a+16,a+16,c,d);func_0012EE00(a+32,a,a+16);(void)func_0012EA60(a+32);func_0012E6D0(tmp,a+48,b);func_00022680(tmp,tmp,c,d);func_0012E5F0(a+48,tmp,b);}
+void func_00022780(int a,int b,int c,int d){int func_00022680(...);int func_0012EE00(...);float func_0012EA60(...);int vec3_sub(...);int func_0012E5F0(...);char tmp[12];func_00022680(a,a,c,d);func_00022680(a+16,a+16,c,d);func_0012EE00(a+32,a,a+16);(void)func_0012EA60(a+32);vec3_sub(tmp,a+48,b);func_00022680(tmp,tmp,c,d);func_0012E5F0(a+48,tmp,b);}
 
 #pragma optimize("y", on)
 void func_00022800(int a){
@@ -104,7 +104,7 @@ _func_00115170(*(int*)(a+0x98),0,m1);
 v=(int*)object_get_property(a,&_D_001D33BC,1);
 anim_play(a+100,1,v[0],v[1],v[2],0);
 _func_00115170(*(int*)(a+0x98),0,m2);
-_func_0012E6D0(p+0xa8,m2+48,m1+48);
+vec3_sub(p+0xa8,m2+48,m1+48);
 v=(int*)_func_0009CC90(a,&_D_001D33A4)+21;p[28]=v[0];p[29]=v[1];p[30]=v[2];
 v=(int*)object_get_property(a,&_D_001D338C,0);if(v){p[28]=v[0];p[29]=v[1];p[30]=v[2];}
 memcpy((void*)(a+0xa0),(void*)_func_0009CC90(a,&_D_001D337C),0x70);

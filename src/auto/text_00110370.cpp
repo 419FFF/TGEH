@@ -256,10 +256,10 @@ unsigned char _func_00110A20(float a, float b, float c, float d, float *out)
 #pragma optimize("p", off)
 unsigned char func_00110A80(float *p,float *q,float *a,float *b,float *c,float *out,float *normal)
 {
- void func_0012E6D0(float *,float *,float *); void func_0012EE00(float *,float *,float *);
+ void vec3_sub(float *,float *,float *); void func_0012EE00(float *,float *,float *);
  float x,y; float t[3],hit[3],n[3],d[3],e1[3],e2[3],v[3],e3[3];
- func_0012E6D0(e1,a,b); func_0012E6D0(e2,b,c); func_0012E6D0(e3,c,a);
- func_0012EE00(n,e1,e2); func_0012E6D0(d,q,p); func_0012E6D0(v,a,p);
+ vec3_sub(e1,a,b); vec3_sub(e2,b,c); vec3_sub(e3,c,a);
+ func_0012EE00(n,e1,e2); vec3_sub(d,q,p); vec3_sub(v,a,p);
  x=func_0012E8C0(n,v); y=func_0012E8C0(n,d);
  if(D_001D27B8==(double)y)return 0;
  if(x<D_001D27B8 && x<y)return 0;
@@ -278,14 +278,14 @@ char _func_00110CD0(int param_1, int param_2, int param_3, float param_4, int pa
   float func_0012E7B0(...);
   float func_0012E8C0(float *, float *);
   float func_00131220(float);
-  int func_0012E6D0(...), func_0012ED20(int, float *, float), func_0012E590(...);
+  int vec3_sub(...), func_0012ED20(int, float *, float), func_0012E590(...);
   extern float D_001D2A2C, D_001D27B8, D_001D2D4C, D_001D27B0;
   float d[3], m[3];
   float a, b, b2, c, disc, t;
 
   if (!(func_0012E7B0(param_1, param_3) <= param_4)) {
-    func_0012E6D0(d, param_2, param_1);
-    func_0012E6D0(m, param_1, param_3);
+    vec3_sub(d, param_2, param_1);
+    vec3_sub(m, param_1, param_3);
     a = func_0012E8C0(d, d);
     b = func_0012E8C0(d, m);
     b2 = b + b;

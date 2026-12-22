@@ -28,7 +28,7 @@ bool _func_00047260(int self, int world, int *pos, int out)
 {
     extern void func_001100A0(int, int *);
     extern float func_0012E870(int *, int *);
-    extern void func_0012E6D0(int, int *, int *);
+    extern void vec3_sub(int, int *, int *);
     extern float func_0012EA60(int);
     int a[3];
     int b[3];
@@ -61,7 +61,7 @@ bool _func_00047260(int self, int world, int *pos, int out)
                 if (r2 < *(float *)(o + 0xfc))
                     r2 = *(float *)(o + 0xfc);
                 if (d < (r2 + (double)r) * (r2 + (double)r)) {
-                    func_0012E6D0(out, a, b);
+                    vec3_sub(out, a, b);
                     func_0012EA60(out);
                     return true;
                 }
@@ -83,7 +83,7 @@ void __cdecl _func_000473B0(float *p)
 void _func_00047420(int *dst, int *src, int *p)
 {
     void func_00130DD0(...);
-    void func_0012E6D0(...);
+    void vec3_sub(...);
     void func_0012E5F0(...);
     int L[17];
     int *a = L, *t = L + 3, *u = L + 6, *w = L + 9, *q = L + 13;
@@ -100,7 +100,7 @@ void _func_00047420(int *dst, int *src, int *p)
         int *e;
         q[0] = p[0]; q[1] = p[1]; q[2] = p[2];
         e = dst + 12;
-        func_0012E6D0(t, e, q);
+        vec3_sub(t, e, q);
         func_00130DD0(u, t, a, src[3]);
         w[3] = 0x3f800000;
         func_0012E5F0(w, u, q);
@@ -131,10 +131,10 @@ float __cdecl _func_00047510(float x, float y)
 
 void __cdecl _func_000475E0(int a, int b, int c, float d, int *e)
 {
-    int _func_0012F120(...), _func_0012E6D0(...), _func_0012E5F0(...), _func_00047420(...), _func_0012EE00(...), _func_00130590(...);
+    int _func_0012F120(...), vec3_sub(...), _func_0012E5F0(...), _func_00047420(...), _func_0012EE00(...), _func_00130590(...);
     float _func_0012EA60(...);
     int aa[4]; float bb[4];
-    _func_0012F120(a);_func_0012E6D0(a+0x30,c,b);_func_0012E5F0(aa,c,b);
+    _func_0012F120(a);vec3_sub(a+0x30,c,b);_func_0012E5F0(aa,c,b);
     bb[0]=0.0f;bb[1]=1.0f;bb[2]=0.0f;bb[3]=d;
     _func_00047420(a,bb,aa);
     if(e){int *p=(int *)(a+0x10),*q=(int *)(a+0x20);
@@ -255,7 +255,7 @@ unsigned enemy_sense_player(int p1, float *p2, float p3, float p4, unsigned char
  extern char D_00307D6C, D_002EDCD0, D_00307CF8;
  extern float D_001D27B8, D_001D27B0, D_001D4DFC, D_001D3200, D_001D27D4, D_001D4DF8;
  extern int g_player;
- int func_00110060(...), func_0012F7A0(...), func_0012E6D0(...);
+ int func_00110060(...), func_0012F7A0(...), vec3_sub(...);
  int func_0012ECA0(char *, float);
  float func_00131210(float), func_0012E940(...), func_0012E8C0(...), func_00131610(float, float);
  char func_00011D20(...);
@@ -277,7 +277,7 @@ unsigned enemy_sense_player(int p1, float *p2, float p3, float p4, unsigned char
  func_0012F7A0(vb, m50);
  ang = vb[1] - p4;
  y2 = func_00131210(ang - va[1]);
- func_0012E6D0(d, vb, va);
+ vec3_sub(d, vb, va);
  dist = func_0012E940(d);
  func_0012ECA0(d, D_001D27B0 / dist);
  dot = func_0012E8C0(m70, d);
@@ -285,7 +285,7 @@ unsigned enemy_sense_player(int p1, float *p2, float p3, float p4, unsigned char
  if ((flags & 2) && va[1] < ang) y2 = 0;
  if ((flags & 4) && ang < va[1]) y2 = 0;
  va[1] = 0; vb[1] = 0;
- func_0012E6D0(d, vb, va);
+ vec3_sub(d, vb, va);
  if (*(float *)(p1 + 0xf8) <= y2) {
   float len = func_0012E940(d);
   float q = func_00131610(y2, len);
@@ -308,7 +308,7 @@ unsigned enemy_sense_player(int p1, float *p2, float p3, float p4, unsigned char
 }
 float __cdecl _func_00047C90(int a, float f, int *out)
 {
-    int _func_00110060(...), _func_0012F7A0(...), _func_0012E6D0(...);
+    int _func_00110060(...), _func_0012F7A0(...), vec3_sub(...);
     void _func_0012ED20(int *, float *, float);
     float _func_0012E940(...);
     extern int g_player;
@@ -327,7 +327,7 @@ float __cdecl _func_00047C90(int a, float f, int *out)
     _func_0012F7A0(p, m1);
     _func_0012F7A0(q, m2);
     q[1] = q[1] - f;
-    _func_0012E6D0(v, q, p);
+    vec3_sub(v, q, p);
     len = _func_0012E940(v);
     if (out) _func_0012ED20(out, v, _D_001D27B0 / len);
     return len;

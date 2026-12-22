@@ -37,7 +37,7 @@ done:func_000A23B0(*(int *)((char *)&D_00314414+off)+100,*(float *)((char *)&D_0
 void func_000BB480(int param_1)
 {
   extern undefined D_0031444C;
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   extern undefined D_00314450;
   extern float D_001D333C;
   extern float D_001D7FA4;
@@ -64,7 +64,7 @@ void func_000BB480(int param_1)
   
   param_1 = param_1 * 0x1f0;
   func_00110060(*(undefined4 *)(*(int *)(((undefined *)&D_0031444C) + param_1) + 0x2c),local_a0);
-  func_0012E6D0(local_60,local_a0+12,((undefined *)&D_00314450) + param_1);
+  vec3_sub(local_60,local_a0+12,((undefined *)&D_00314450) + param_1);
   out=(int *)((char *)&D_00314450+param_1);
   a=((int *)local_a0)[13]; c=((int *)local_a0)[12]; d=((int *)local_a0)[14];
   out[1]=a;out[0]=c;out[2]=d;
@@ -88,7 +88,7 @@ void func_000BB480(int param_1)
   local_a0[14] = (double)local_a0[14] + pos[2];
   func_0010FF70(*(undefined4 *)(((undefined *)&D_00314448) + param_1),local_a0);
   func_00110060(*(undefined4 *)(*(int *)(((undefined *)&D_00314464) + param_1) + 0x2c),local_a0);
-  func_0012E6D0(local_60,&local_a0[12],((undefined *)&D_00314468) + param_1);
+  vec3_sub(local_60,&local_a0[12],((undefined *)&D_00314468) + param_1);
   out=(int *)((char *)&D_00314468+param_1);
   a=((int *)local_a0)[13]; c=((int *)local_a0)[12]; d=((int *)local_a0)[14];
   out[1]=a;out[0]=c;out[2]=d;

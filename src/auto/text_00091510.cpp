@@ -167,7 +167,7 @@ void _func_00091B50(int p)
 {
     extern float D_001E4618, D_001D290C, D_001D27B0, D_001D65B0, D_001D27B8, D_001E461C;
     extern int D_001E40B4[];
-    int func_0012E6D0(...);
+    int vec3_sub(...);
     int func_0012E590(...);
     int func_001105E0(...);
     int func_00110000(...);
@@ -184,7 +184,7 @@ void _func_00091B50(int p)
         *(int *)(p + 0x74) = *(int *)(*(int *)(p + 0x68) + 0x30);
         *(int *)(p + 0x78) = *(int *)(*(int *)(p + 0x68) + 0x34);
         *(int *)(p + 0x7c) = *(int *)(*(int *)(p + 0x68) + 0x38);
-        func_0012E6D0(local, (void *)(p + 0x74), (void *)(p + 0x80));
+        vec3_sub(local, (void *)(p + 0x74), (void *)(p + 0x80));
     }
     i = 0;
     sum = 0.0f;

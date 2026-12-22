@@ -50,7 +50,7 @@ void func_0008D870()
     float heading = func_00131610(view[5], view[9]);
     func_00131270(heading, &yaw, rotation);
     float halfWidth = func_00131210(yaw) + D_001D29F4;
-    float halfHeight = func_00131210((double)yaw * D_001D2CE0) + D_001D29F4;
+    float halfHeight = func_00131210(yaw * 14.0f) + D_001D29F4;
     if (!D_00334F50)
         func_0013BB90(0, 0);
     func_0013C050();
@@ -88,9 +88,9 @@ void func_0008D870()
                 double height = ((double)scaleIndex * *(float *)((char *)&D_002FE130 + offset) + *(float *)((char *)&D_002FE12C + offset)) * scaleValue * D_001D6138;
                 if (count > 0) {
                     float *position = (float *)((char *)&D_002FE144 + offset);
-                    float dz = height * hz;
-                    float dx = height * hx;
-                    float dy = hy * height;
+                    float dz = hz * height;
+                    float dx = hx * height;
+                    float dy = height * hy;
                     unsigned int index = 0;
                     do {
                         double x = (double)gridX + position[-1];
@@ -212,7 +212,7 @@ void func_0008E140(int param_1, char param_2)
 extern float D_001D3ADC,D_001D27EC,D_001D27B8;
 extern void __cdecl func_00011CB0(void*,int);
 extern void __cdecl func_0008D760(int,void*);
-extern void __cdecl func_0012E6D0(void*,float*,float*);
+extern void __cdecl vec3_sub(void*,float*,float*);
 extern float __cdecl func_0012E940(void*);
 extern int __cdecl func_00131460(float);
 extern float __cdecl func_0012EA60(void*);
@@ -244,7 +244,7 @@ void _func_0008E590(float *param_1,float *param_2,float *param_3,char param_4)
     local_6c = (float)((double)*(float *)(iVar1 + 0x58) + (double)*(float *)(iVar1 + 0x4c));
     local_68 = *(float *)(iVar1 + 0x50);
     func_0008D760(unaff_EDI[5],local_a0);
-    func_0012E6D0(local_b0,param_3,param_2);
+    vec3_sub(local_b0,param_3,param_2);
     lVar2 = (long double)func_0012E940(local_b0);
     iVar1 = func_00131460((float)(lVar2 * (long double)D_001D3ADC + (long double)D_001D27EC));
     func_0012EA60(local_b0);

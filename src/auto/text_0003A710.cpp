@@ -33,7 +33,7 @@ void _func_0003AD10(int param_1, int param_2)
   extern char D_001D3D50, D_001D4578;
   int func_00115170(...);
   int anim_play(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   void _func_0003ABB0(int);
   int *puVar2;
   __declspec(align(16)) struct { char A[64]; char B[48]; char C[16]; } L;
@@ -65,7 +65,7 @@ void _func_0003AD10(int param_1, int param_2)
     func_00115170(*(int *)(param_1 + 0x98), 0, L.A);
     anim_play(param_1 + 100, 1, puVar2[1], puVar2[1], 0, 0);
     func_00115170(*(int *)(param_1 + 0x98), 0, L.B);
-    func_0012E6D0(param_2 + 0x360, L.C, L.A + 0x30);
+    vec3_sub(param_2 + 0x360, L.C, L.A + 0x30);
     anim_play(param_1 + 100, 1, puVar2[0], puVar2[1], puVar2[2], 0);
   }
   *(int *)(param_2 + 0x360) = 0;

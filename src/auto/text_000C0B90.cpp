@@ -13,7 +13,7 @@ int func_00068DA0(...);
 int func_0012ECA0(...);
 int func_000120B0(...);
 int func_0012F7A0(...);
-int func_0012E6D0(...);
+int vec3_sub(...);
 int func_0012E940(...);
 int func_00131760(...);
 int func_0012EB70(...);
@@ -47,7 +47,7 @@ void func_000C0B90(int p) {
         func_00068DA0(frame+0x60,frame+0x50,0);
         func_00110060(*(int *)(g_player+0x2c),frame+0xa40);
         func_0012F7A0(frame+0x200,frame+0xa40);
-        func_0012E6D0(frame+0x30,frame+0x200,frame+0x80);
+        vec3_sub(frame+0x30,frame+0x200,frame+0x80);
         func_0012EA60(frame+0x30);
         func_0012ED20(frame+0x50,frame+0x30,0x41a00000);
         func_0012E590(frame+0x80,frame+0x50);
@@ -61,7 +61,7 @@ void func_000C0B90(int p) {
         func_00068DA0(frame+0x60,frame+0x50,0);
         func_00110060(*(int *)(D_00314D90+0x2c),frame+0xa40);
         func_0012F7A0(frame+0x200,frame+0xa40);
-        func_0012E6D0(frame+0x30,frame+0x200,frame+0x80);
+        vec3_sub(frame+0x30,frame+0x200,frame+0x80);
         func_0012EA60(frame+0x30);
         func_0012ED20(frame+0x50,frame+0x30,0x41f00000);
         func_0012E590(frame+0x80,frame+0x50);

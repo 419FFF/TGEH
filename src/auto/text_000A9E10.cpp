@@ -11,7 +11,7 @@ void func_000A9E10(void)
   extern char D_00313160, D_001D7F8C, D_001D7F7C, D_003130D8, D_00313430;
   extern float D_003130B0, D_00307DB4, D_001D27F4, D_001D29F4, D_001D27EC, D_001D27B0, D_003130AC, D_001D7F9C;
   int func_001100A0(...); int func_00107C40(...); int func_0009D3E0(...); int func_0005CCC0(...);
-  int func_00110420(...); int func_0012E5F0(...); int func_0012E6D0(...); int func_0012E590(...);
+  int func_00110420(...); int func_0012E5F0(...); int vec3_sub(...); int func_0012E590(...);
   int func_00110480(...); int func_0005F7D0(...); int func_000F8FA0(...); int func_0002D7B0(...);
   int func_00103210(...); int func_00103990(...); int func_0009D280(...); int func_0002DF20(...);
   int func_0012F120(...); int func_0012FD80(void *, float); int func_0012E650(...); int func_0012F2E0(...);
@@ -73,7 +73,7 @@ void func_000A9E10(void)
       func_0012E5F0(local_60, *(int *)(D_0031342C + 0xe0), (int)c4 + 0x30);
       func_001100A0(*(int *)(D_00313090 + 0xe0), &c4);
       func_0012E5F0(local_70, *(int *)(D_00313090 + 0xe0), (int)c4 + 0x30);
-      func_0012E6D0(local_c0, local_60, local_70);
+      vec3_sub(local_c0, local_60, local_70);
       func_0012E590(*(int *)(g_player + 0x2c) + 0x70, local_c0);
       func_0012E590(*(int *)(g_player + 0x2c) + 0xb0, local_c0);
       func_00110480(*(int *)(D_0031342C + 0xe0), *(int *)(g_player + 0x2c), 8);

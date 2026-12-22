@@ -15,7 +15,7 @@ void squisher_grinder_update(void)
   extern char D_001DB5D0, D_001DB5C4;
   int func_0012F610(...);
   int func_0012E5F0(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   int func_0012ED20(...);
   float func_0012E940(...);
   int func_0012E590(...);
@@ -41,7 +41,7 @@ void squisher_grinder_update(void)
     *(int *)(g + 0x49c) = 1;
     break;
   case 1:
-    func_0012E6D0(T, g + 0x490, g + 0x440);
+    vec3_sub(T, g + 0x490, g + 0x440);
     func_0012ED20(V, T, 0x3f000000);
     if (func_0012E940(V) > D_001D31C8) {
       func_0012E590(g + 0x440, V);
@@ -63,7 +63,7 @@ void squisher_grinder_update(void)
     *(int *)(g + 0x49c) = 4;
     break;
   case 4:
-    func_0012E6D0(T, g + 0x490, g + 0x440);
+    vec3_sub(T, g + 0x490, g + 0x440);
     func_0012ED20(V, T, 0x3f000000);
     if (func_0012E940(V) > D_001D31C8) {
       func_0012E590(g + 0x440, V);
@@ -120,7 +120,7 @@ void squisher_grinder_update(void)
     }
     break;
   case 2:
-    func_0012E6D0(T, e + 0x120, e + 0x40);
+    vec3_sub(T, e + 0x120, e + 0x40);
     func_0012ED20(V, T, 0x3f000000);
     if (func_0012E940(V) > D_001D2B64) {
       func_0012E590(e + 0x40, V);
@@ -170,7 +170,7 @@ void squisher_grinder_update(void)
     }
     break;
   case 7:
-    func_0012E6D0(T, e + 0x120, e + 0x40);
+    vec3_sub(T, e + 0x120, e + 0x40);
     func_0012ED20(V, T, 0x3f000000);
     if (func_0012E940(V) > D_001D2B64) {
       func_0012E590(e + 0x40, V);
@@ -280,7 +280,7 @@ char func_000DC740(int param_1, int param_2, float *param_3, int param_4, float 
     extern char D_0031EC00[];
     extern float D_001D2A28, D_001D27B8;
     extern int D_0031FCAC;
-    int func_001100A0(...), func_0012E6D0(...);
+    int func_001100A0(...), vec3_sub(...);
     int local_a4;
     float local_a8, local_ac;
     int local_b0;
@@ -312,7 +312,7 @@ char func_000DC740(int param_1, int param_2, float *param_3, int param_4, float 
             f20 = *(float *)(iVar4 + 0xf8) * D_001D2A28;
             local_ac = m.a[26] * D_001D2A28;
             local_a8 = *(float *)(iVar4 + 0xf4) * D_001D2A28;
-            func_0012E6D0(&local_bc, &a0, &a90);
+            vec3_sub(&local_bc, &a0, &a90);
             f1c = f20 + f1c;
             local_b4 = 0;
             if (fabs(local_b8) < f1c) {

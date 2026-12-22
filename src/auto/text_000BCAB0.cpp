@@ -68,7 +68,7 @@ struct S_BD6E0 {
 };
 
 extern void func_0012F120(unsigned*);
-extern void func_0012E6D0(unsigned*, float*, float*);
+extern void vec3_sub(unsigned*, float*, float*);
 extern float func_0012EA60(unsigned*);
 extern void func_0012EE00(unsigned*, unsigned*, unsigned*);
 #pragma optimize("y", on)
@@ -88,7 +88,7 @@ void _func_000BCAB0(float *out, float *a, float *b, float t)
     p[2] = (a[2] - b[2]) * t + b[2];
 
     func_0012F120((unsigned *)m.m);
-    func_0012E6D0((unsigned *)&m.m[8], b, p);
+    vec3_sub((unsigned *)&m.m[8], b, p);
     func_0012EA60((unsigned *)&m.m[8]);
     func_0012EE00((unsigned *)&m.m[0], (unsigned *)up, (unsigned *)&m.m[8]);
     func_0012EA60((unsigned *)&m.m[0]);

@@ -10,7 +10,7 @@ void func_000DCE40(void)
   extern int D_0031FC84, D_0031FC88, D_0031FC8C, D_0031FC78, D_0031FC7C, D_0031FC80;
   extern int D_0031FC10, D_0031FC14, D_0031FC18; extern float D_001D35F8, D_00307DB4, D_0031E6C4;
   extern char D_001DB5F4;
-  float func_0012E7B0(...); int func_000DCA80(...), func_0012E6D0(...), func_0012E5F0(...), func_000D5170(...), func_00103210(...), func_00103990(...);
+  float func_0012E7B0(...); int func_000DCA80(...), vec3_sub(...), func_0012E5F0(...), func_000D5170(...), func_00103210(...), func_00103990(...);
   char *p = D_0031FB50;
   int a[3], b[3], c[3], d[3];
   if (p != 0 && D_0031EA90 == 0) {
@@ -23,7 +23,7 @@ void func_000DCE40(void)
     if (func_0012E7B0(p + 0x260, &D_0031FC10) <= D_001D35F8) {
       *(int*)(p + 0x2f4) = 0;
       func_000DCA80(p + 0x10, p);
-      func_0012E6D0(c, p + 0x40, p + 0x260);
+      vec3_sub(c, p + 0x40, p + 0x260);
       func_0012E5F0(a, &D_0031FC10, c);
       *(int*)(p + 0x40) = a[0];
       *(int*)(p + 0x44) = a[1];
@@ -47,15 +47,15 @@ void func_000DCE40(void)
 
 void func_000DCFC0(int param_1, int param_2)
 {
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   int func_0012F610(...);
   int func_0012E5F0(...);
   undefined1 local_c [12];
   
-  func_0012E6D0(local_c,param_1 + 0x170,param_1 + 0x80);
+  vec3_sub(local_c,param_1 + 0x170,param_1 + 0x80);
   func_0012F610(local_c,param_1 + 0x10);
   func_0012E5F0(param_1 + 0x254,param_2 + 0x30,local_c);
-  func_0012E6D0(local_c,param_1 + 0x200,param_1 + 0x80);
+  vec3_sub(local_c,param_1 + 0x200,param_1 + 0x80);
   func_0012F610(local_c,param_1 + 0x10);
   func_0012E5F0(param_1 + 0x260,param_2 + 0x30,local_c);
   return;
@@ -316,7 +316,7 @@ void func_000DD560(int *self)
 }
 
 #pragma optimize("y", on)
-void func_000DD770(int p,int q){int func_0012E6D0(...);int func_0012E5F0(...);int func_000D5170(...);int func_000DCB30(...);float v[9];v[1]=(float)(-((double)*(float*)(p+0x214)-(double)*(float*)(p+0x44)-(double)*(float*)(*(int*)(p+0x1d4)+0x14)));*(int*)&v[0]=0;v[2]=0.0f;func_0012E6D0(&v[3],q+0x254,q+0x40);func_0012E5F0(&v[6],q+0x40,&v[3]);func_0012E5F0(p+0x40,&v[6],v);func_000D5170(p+0x10,*(int*)(p+4));func_000DCB30();}
+void func_000DD770(int p,int q){int vec3_sub(...);int func_0012E5F0(...);int func_000D5170(...);int func_000DCB30(...);float v[9];v[1]=(float)(-((double)*(float*)(p+0x214)-(double)*(float*)(p+0x44)-(double)*(float*)(*(int*)(p+0x1d4)+0x14)));*(int*)&v[0]=0;v[2]=0.0f;vec3_sub(&v[3],q+0x254,q+0x40);func_0012E5F0(&v[6],q+0x40,&v[3]);func_0012E5F0(p+0x40,&v[6],v);func_000D5170(p+0x10,*(int*)(p+4));func_000DCB30();}
 
 void func_000DD800(void)
 {

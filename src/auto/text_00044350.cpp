@@ -9,7 +9,7 @@ uint func_00044350(int param_1)
   extern undefined4 D_001D27EC;
   int anim_play(...);
   int func_00131760(...);
-  int func_0012E6D0(...);
+  int vec3_sub(...);
   int func_0012E9D0(...);
   int func_00131310(...);
   int func_0004F9B0(...);
@@ -86,7 +86,7 @@ uint func_00044350(int param_1)
                                 (longdouble)(float)puVar1[0x20]);
     break;
   case 1:
-    func_0012E6D0(&local_cc,local_c0,puVar1 + 0x4f);
+    vec3_sub(&local_cc,local_c0,puVar1 + 0x4f);
     lVar11 = (longdouble)func_0012E9D0(&local_cc);
     lVar10 = (longdouble)(float)puVar1[0x1c] * (longdouble)(float)puVar1[0x1c];
     if ((lVar11 < lVar10 == (lVar11 == lVar10)) ||
@@ -106,7 +106,7 @@ uint func_00044350(int param_1)
     }
     break;
   case 2:
-    func_0012E6D0(&local_cc,local_c0,puVar1 + 0x4f);
+    vec3_sub(&local_cc,local_c0,puVar1 + 0x4f);
     lVar11 = (longdouble)func_0012E9D0(&local_cc);
     lVar10 = (longdouble)(float)puVar1[0x1c] * (longdouble)(float)puVar1[0x1c];
     if ((lVar11 < lVar10 != (lVar11 == lVar10)) &&
@@ -169,7 +169,7 @@ uint func_00044350(int param_1)
     }
     cVar5 = func_000471B0(puVar1[0x1b],puVar12,0);
     if (cVar5 == '\0') break;
-    func_0012E6D0(local_a8,local_c0,puVar12);
+    vec3_sub(local_a8,local_c0,puVar12);
     lVar11 = (longdouble)func_0012E9D0(local_a8);
     if ((longdouble)(float)puVar1[0x1c] * (longdouble)(float)puVar1[0x1c] < lVar11) {
       func_00047040(puVar1[0x1b]);

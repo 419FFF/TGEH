@@ -175,6 +175,7 @@ int func_0012E460(void *f)
             if (tag[0] == 'd' && tag[1] == 'a' && tag[2] == 't' && tag[3] == tag[1]) {
                 obj[7] = func_00131FB0(f);
                 obj[8] = size.v;
+                size.v = *(volatile unsigned int *)&obj[8];
             }
 skip:
             func_00131EB0(f, size.v, 1);
@@ -202,7 +203,7 @@ void func_0012E6B0(float *param_1, float *param_2, float *param_3)
   return;
 }
 
-void func_0012E6D0(float *out, float *a, float *b) { out[0]=a[0]-b[0]; out[1]=a[1]-b[1]; out[2]=a[2]-b[2]; }
+void vec3_sub(float *out, float *a, float *b) { out[0]=a[0]-b[0]; out[1]=a[1]-b[1]; out[2]=a[2]-b[2]; }
 
 void func_0012E700(float *out, float *a, float *b) { out[0]=a[0]-b[0]; out[1]=a[1]-b[1]; out[2]=a[2]-b[2]; out[3]=a[3]-b[3]; }
 
@@ -281,21 +282,40 @@ longdouble func_0012E9B0(float *param_1)
 
 longdouble _func_0012E9D0(float *p){return (longdouble)p[2]*p[2]+(longdouble)p[1]*p[1]+(longdouble)p[0]*p[0];}
 
-void func_0012EA00(float *p) { extern float D_001D27B8; extern float D_001D27B0; float n; float func_00131220(float); n=func_00131220(p[1]*p[1]+p[0]*p[0]); float z=D_001D27B8; if(z==n){p[0]=0.0f;p[1]=1.0f;}else{float one=D_001D27B0; n=one/n;p[0]*=n;p[1]*=n;} }
+void func_0012EA00(float *p)
+{
+  float n;
+  float func_00131220(float);
+  ;
+  float z = 0.0f;
+  if (z == func_00131220((p[1] * p[1]) + (p[0] * p[0])))
+  {
+    p[0] = 0.0f;
+    p[1] = 1.0f;
+  }
+  else
+  {
+    float one = 1.0f;
+    n = one / n;
+    p[0] *= n;
+    p[1] *= n;
+  }
+}
 
-float func_0012EA60(float *p) { extern float D_001D27B8; extern float D_001D27B0; float n; float r; float func_00131220(float); n=func_00131220(p[2]*p[2]+p[1]*p[1]+p[0]*p[0]); if(D_001D27B8==(long double)n){p[0]=0.0f;p[1]=0.0f;p[2]=1.0f;}else{r=D_001D27B0/n;p[0]*=r;p[1]*=r;p[2]*=r;} return n; }
+float func_0012EA60(float *p) { extern float D_001D27B8; extern float D_001D27B0; float n; float r; float func_00131220(float); n=func_00131220(p[2]*p[2]+p[1]*p[1]+p[0]*p[0]); if(D_001D27B8==(double)n){p[0]=0.0f;p[1]=0.0f;p[2]=1.0f;}else{r=D_001D27B0/n;p[0]*=r;p[1]*=r;p[2]*=r;} return n; }
 
-void func_0012EAE0(float *p) { extern float D_001D27B8; extern float D_001D27B0; float n; float func_00131220(float); n=func_00131220(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]+p[3]*p[3]); if(n==D_001D27B8){p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;p[3]=1.0f;return;} n=D_001D27B0/n; p[0]=p[0]*n;p[1]=p[1]*n;p[2]=p[2]*n;p[3]=p[3]*n; }
+float func_0012EAE0(float *p) { extern float D_001D27B8; extern float D_001D27B0; float n; float func_00131220(float); n=func_00131220(p[3]*p[3]+p[2]*p[2]+p[1]*p[1]+p[0]*p[0]); float z=D_001D27B8; if(z==n && 1){p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;p[3]=1.0f;return n;} float o=D_001D27B0/n;p[0]*=o;p[1]*=o;p[2]*=o;p[3]*=o; return n; }
 
-float func_0012EB70(float *out,float *v) { extern float D_001D27B8; extern float D_001D27B0; float n; float r; float func_00131220(float); n=func_00131220(v[2]*v[2]+v[1]*v[1]+v[0]*v[0]); if((long double)D_001D27B8==(long double)n){out[0]=0.0f;out[1]=0.0f;out[2]=1.0f;}else{r=D_001D27B0/n;out[0]=r*v[0];out[1]=r*v[1];out[2]=r*v[2];} return n; }
+float func_0012EB70(float *out,float *v) { extern float D_001D27B8; extern float D_001D27B0; float n; float r; float func_00131220(float); n=func_00131220(v[2]*v[2]+v[1]*v[1]+v[0]*v[0]); if((double)D_001D27B8==(double)n){out[0]=0.0f;out[1]=0.0f;out[2]=1.0f;}else{r=D_001D27B0/n;out[0]=r*v[0];out[1]=r*v[1];out[2]=r*v[2];} return n; }
 
-void func_0012EBF0(float *out,float *v) {
-    extern float __stdcall func_00131220(float);
+float func_0012EBF0(float *out,float *v) {
+    extern float func_00131220(float);
     extern float D_001D27B8, D_001D27B0;
     float len=func_00131220(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]+v[3]*v[3]);
-    if((double)len==(double)D_001D27B8) { out[0]=0; out[1]=0; out[2]=0; out[3]=1; return; }
+    if((long double)D_001D27B8==(long double)len) { out[0]=0; out[1]=0; out[2]=0; out[3]=1; return len; }
     float scale=D_001D27B0/len;
     out[0]=scale*v[0]; out[1]=scale*v[1]; out[2]=scale*v[2]; out[3]=scale*v[3];
+    return len;
 }
 
 void _func_0012EC80(float *p, float x) { p[0] *= x; p[1] *= x; }
@@ -338,26 +358,27 @@ void _func_0012EE00(float *out, float *a, float *b)
   out[2] = (new_var[1] * a[0]) - (new_var[0] * a[1]);
 }
 
-float func_0012EE40(const V3 *a, const V3 *d, const V3 *c)
+float func_0012EE40(const volatile V3 *a, const V3 *d, const volatile V3 *c)
 {
   extern float D_001D27B8;
   float dx = c->x - a->x;
-  float dot = (c->z - a->z) * d->z + (c->y - a->y) * d->y + dx * d->x;
+  float dy = c->y - a->y;
+  float dz = c->z - a->z;
+  float dot = dz * d->z + dy * d->y + dx * d->x;
   float len2;
   float t;
-  float dy, dz;
   if (dot <= D_001D27B8) {
     dz = c->z - a->z;
     dy = c->y - a->y;
-    return dz * dz + dy * dy + dx * dx;
+    return dx * dx + dy * dy + dz * dz;
   }
-  len2 = d->z * d->z + d->y * d->y + d->x * d->x;
+  len2 = d->x * d->x + d->y * d->y + d->z * d->z;
   if (len2 <= dot) {
     float px = a->x + d->x, py = d->y + a->y, pz = d->z + a->z;
     dz = c->z - pz;
     dy = c->y - py;
     dx = c->x - px;
-    return dz * dz + dy * dy + dx * dx;
+    return dx * dx + dy * dy + dz * dz;
   }
   t = dot / len2;
   {
@@ -365,7 +386,7 @@ float func_0012EE40(const V3 *a, const V3 *d, const V3 *c)
     dz = c->z - pz;
     dy = c->y - py;
     dx = c->x - px;
-    return dx * dx + dz * dz + dy * dy;
+    return dy * dy + dz * dz + dx * dx;
   }
 }
 /* */
