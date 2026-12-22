@@ -112,8 +112,7 @@ void func_00087570(void) {
 
 void func_000875E0(void) {
  extern int D_001E3F98,D_002FDE60,D_002FDEC8,D_002FDE64;
- extern int func_0008C380(...);
- extern void func_00087570(void);
+ extern int func_0008C380(...),func_00087570(...);
  extern float func_00131230(float), func_00131250(float);
  extern float D_002FDDE0[],D_002FDDDC[];
  int cfg[10]; int i; float v;
@@ -127,7 +126,7 @@ void func_000875E0(void) {
   D_002FDDDC[(i+1)*2]=func_00131250(v)*15.0f;
  }
  func_00087570();
- cfg[0]=0;
+ return;
 }
 
 void func_000876D0(const float *origin, const float *target)
