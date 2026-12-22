@@ -143,16 +143,17 @@ void func_000AC9C0()
         if ((double)D_001D27B8 == *phase || reinterpret_cast<int*>(&D_003138EC)[i] == 0x3f800000)
             continue;
 
-        float progress = *phase = (double)*phase + D_001D4F8C;
+        volatile float progress;
+        *phase = progress = (double)*phase + D_001D4F8C;
         D_00313814 = (double)D_001E461C + D_00313814;
-        if ((double)progress > D_001D27B0) {
+        if (progress > D_001D27B0) {
             int sound = D_00313908;
             D_00307DB0 = (double)D_00307DB4 + D_001D27B0;
             (&D_003138EC)[i] = 0x3f800000;
             D_00307DF4 = 0x3c23d70a;
             if (sound)
                 func_00103990(sound, 0);
-        } else if (!reinterpret_cast<char*>(&D_003138E4)[i] && (double)progress > D_001D27EC) {
+        } else if (!reinterpret_cast<char*>(&D_003138E4)[i] && progress > D_001D27EC) {
             func_00110330(*(int*)(&D_003138B8)[i], 0);
             func_00110330(*(int*)(&D_003138D0)[i], 1);
             reinterpret_cast<char*>(&D_003138E4)[i] = 1;
@@ -167,7 +168,7 @@ void func_000AC9C0()
         func_001105E0(*(int*)(&D_00313804)[i], work.matrix, 0);
         func_0012F730((&D_00313804)[i] + 8, *(int*)(&D_00313804)[i], work.matrix);
 
-        if (D_001D28E4 >= (double)D_00313814)
+        if (!(D_00313814 > D_001D28E4))
             continue;
 
         func_00011CB0(work.worldMatrix, work.matrix);
@@ -249,45 +250,51 @@ void func_000AC9C0()
 #pragma optimize("", on)
 
 void func_000ACE50(void *arg) {
+    struct V3 { float x, y, z; };
     extern float D_001D27B8, D_001D85C0;
     extern float D_003138EC[4];
-    extern unsigned int D_00313804[4];
-    extern int D_00313904, D_00307DF8, D_003138E0, D_00313814;
+    extern unsigned int *D_00313804[4];
+    extern int D_00313904, D_00307DF8;
+    extern float D_003138E0, D_00313814;
     extern float __cdecl func_0012E870(void*,void*);
     extern void __cdecl func_00103960(int,int,int);
     unsigned int i;
-    unsigned int local[3];
+    V3 v;
+    float pad;
     for(i=0;i<4;i++) {
-        if((long double)D_001D27B8==(long double)D_003138EC[i]) {
-            unsigned int *p=(unsigned int*)D_00313804[i];
-            local[0]=p[2];
-            ((float*)local)[1]=*(float*)(p+3)-*(float*)(*(unsigned int**)p+5);
-            local[2]=p[4];
-            if(func_0012E870(arg,local)<D_001D85C0) {
+        if((double)D_001D27B8==D_003138EC[i]) {
+            unsigned int *p=D_00313804[i];
+            v.x=((float*)p)[2];
+            v.y=((float*)p)[3];
+            v.z=((float*)p)[4];
+            v.y-=*(float*)(*(char**)p+0x14);
+            pad=func_0012E870(arg,&v);
+            if(pad<D_001D85C0) {
                 if(D_00313904) {
                     func_00103960(D_00313904,D_00307DF8,0);
-                    D_003138E0=0; D_00313814=0;
+                    D_003138E0=0.0f; D_00313814=0.0f;
                 }
-                *(unsigned char*)(*(unsigned int**)D_00313804[i]+0xd0)|=4;
-                D_003138EC[i]=0x3a83126f;
+                *(*(unsigned char**)D_00313804[i]+0xd0)|=4;
+                D_003138EC[i]=0.001f;
             }
         }
     }
 }
 
+#pragma optimize("a", on)
 void func_000ACF20(void) {
  int func_001006C0(...); void func_000AC9C0(void); int func_00110330(...);
  extern int D_003138FC,D_00313880,D_00313818,D_00313800,D_003138B4,D_003138E8,D_00324AFC;
- extern unsigned char *D_00313900;
+ extern struct { char pad[0x20]; unsigned short flags; } *D_00313900;
  func_001006C0(D_003138FC); func_000AC9C0();
  if (--D_00313880 == 0) { D_00313818 = (D_00313818 == 0); D_00313880=0x78;
-   if (D_00313818) { func_00110330(D_00313800,1); func_00110330(D_003138B4,0); }
-   else { func_00110330(D_00313800,D_00313818); func_00110330(D_003138B4,1); }
+   if (!D_00313818) { func_00110330(D_00313800,D_00313818); func_00110330(D_003138B4,1); }
+   else { func_00110330(D_00313800,1); func_00110330(D_003138B4,0); }
  }
- if (D_00324AFC == D_003138E8) { D_00313900[0x20] |= 1; return; }
- D_00313900[0x20] &= 0xfe;
+ if (D_00324AFC == D_003138E8) { D_00313900->flags |= 1; return; }
+ D_00313900->flags &= 0xfffe;
 }
-
+#pragma optimize("", on)
 void func_000ACFB0(int param_1, int param_2)
 {
   extern undefined4 D_00313918;
