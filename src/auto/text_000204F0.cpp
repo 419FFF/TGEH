@@ -20,7 +20,7 @@ static __declspec(noinline) void func_0001E500(int p)
   q[9] = 0;
 }
 
-void __fastcall func_000204F0(int param_1)
+static __declspec(noinline) void func_000204F0(int param_1)
 {
  *(undefined4 *)(param_1+0x17c)=0;
  *(undefined4 *)(param_1+0x180)=0x3f800000;*(undefined4 *)(param_1+0x184)=0x3f800000;
@@ -59,7 +59,210 @@ void func_00020540(int p)
     x[0x98] = 0xffffffff;
 }
 
-void func_00020650(void) { volatile int marker = 27; (void)marker; }
+void func_00020650(int p)
+{
+  struct Vec { float x, y, z; };
+  extern char D_001D2CA0[];
+  extern float D_001E461C;
+  extern int D_00307DF8;
+  extern char D_0000FFFF;
+  int func_00115100(int, void *);
+  void func_000A22B0(int, int, int, int, int, float);
+  void func_001100A0(int, int *);
+  void func_000124E0(int, int, int, float);
+  float func_0004EF90(int);
+  float func_00012070(float, float);
+  int func_000A2370(int);
+  void func_0004F290(int);
+  void func_000A1D10(int, int, int, int, float, float);
+  void func_00047040(int);
+  void func_0012ED20(Vec *, int, float);
+  void func_0012E5F0(Vec *, Vec *, Vec *);
+  char func_00047260(int, int, Vec *, Vec *);
+  char func_000471B0(int, Vec *, int);
+  int func_000A1F50(int);
+  void func_0007C3F0(float, int, int, int);
+  void func_00045CC0(int, int *);
+  void func_00045D00(int, int *);
+  void func_00045C20(int, int, int);
+  void func_00110060(int, float *);
+  int func_00045F80(int, float *);
+  void func_00046F90(int, int, float, int, float, int);
+  void func_0004ECA0(int, int *);
+  char func_0004F1D0(int);
+  void func_00056C00(int, int *);
+  int func_0004F910(int, int *, int);
+  float func_00047510(int, int);
+  void func_0004ECC0(int, int *);
+  void func_0012F120(float *);
+  void func_000475E0(float *, Vec *, int *, int, int *);
+  void func_0004F0F0(int, float *, int *);
+  void func_001105E0(int, float *, int);
+  void func_0004F310(int, int *);
+  void func_0007C4C0(int);
+  int *s;
+  int *v;
+  __declspec(align(16)) float m[16];
+
+  s = *(int **)(p + 0x110);
+  if (s[0x98] == -1)
+    s[0x98] = func_00115100(*(int *)(p + 0x98), D_001D2CA0);
+  if (s[0] == 0) {
+    switch (s[0x27]) {
+    case 0x67:
+      s[0] = 1;
+      break;
+    case 0x69:
+      s[0] = 3;
+      break;
+    }
+  }
+  switch (s[0]) {
+  case 1:
+    v = (int *)s[7];
+    func_000A22B0(p + 0x64, 1, v[0], v[1], v[2], 0.2f);
+    s[0] = 2;
+  case 2: {
+    int node;
+    float angle;
+    float diff;
+    func_001100A0(*(int *)(p + 0x2c), &node);
+    func_000124E0(p, node, *(int *)s[0xc], 15.0f);
+    angle = func_0004EF90(p);
+    diff = func_00012070(*(float *)&s[0x57], angle);
+    if (diff > 0.1f)
+      *(float *)&s[0x57] += 0.1f;
+    else if (diff < -0.1f)
+      *(float *)&s[0x57] -= 0.1f;
+    else
+      *(float *)&s[0x57] = angle;
+    if (func_000A2370(p + 0x64) == 0) {
+      func_0004F290(p);
+      s[0] = 5;
+    }
+    break;
+  }
+  case 3:
+    func_000A1D10(s[0x9b], 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+    s[0] = 4;
+    s[0x97] = 0;
+    *(float *)&s[0x58] = *(float *)s[0x16] * *(float *)(s[0x1b] + 0x600) * 0.8f;
+    *(int *)(s[0x1b] + 0x600) = 0;
+    s[0x27] = 0x6a;
+    func_00047040(s[0x1b]);
+  case 4: {
+    int node;
+    int target;
+    Vec step;
+    Vec pos;
+    Vec hit;
+    func_001100A0(*(int *)(p + 0x2c), &node);
+    func_000124E0(p, node, *(int *)s[0xc], 15.0f);
+    func_001100A0(*(int *)(p + 0x2c), &target);
+    func_0012ED20(&step, target + 0x20, D_001E461C * *(float *)&s[0x58]);
+    func_0012E5F0(&pos, (Vec *)&s[0x4f], &step);
+    if (!func_00047260(p, *(int *)(s[0x1b] + 8), &pos, &hit) && func_000471B0(s[0x1b], &pos, 0))
+      *(Vec *)&s[0x4f] = pos;
+    if (func_000A1F50(s[0x9b]) == 0) {
+      if (++s[0x97] == 3) {
+        func_0004F290(p);
+        s[0] = 7;
+      } else {
+        func_000A1D10(s[0x9b], 1, 0, (int)&D_0000FFFF, 24.0f, 0.0f);
+      }
+    }
+    break;
+  }
+  case 7:
+    func_000A1D10(s[0x9a], 2, 0, (int)&D_0000FFFF, 24.0f, 0.2f);
+    func_000204F0(p);
+    *(float *)&s[0x99] = 2.0f;
+    func_0007C3F0(2.0f, 0xff00ff00, p, s[0x98]);
+    s[0] = 8;
+  case 8:
+    *(float *)&s[0x99] -= D_001E461C;
+    if (*(float *)&s[0x99] <= 0.0f) {
+      func_0001E500(p);
+      s[0] = 5;
+    }
+    break;
+  case 5:
+    *(int *)(s[0x1b] + 0x600) = 0;
+    *(float *)&s[0x55] = 0.0f;
+    *(float *)&s[0x56] = 3.0f;
+    func_00045CC0(s[0x1b], &s[0x4f]);
+    func_00045D00(s[0x1b], &s[0x4f]);
+    func_00045C20(s[0x1b], 1, 0);
+    func_00110060(*(int *)(D_00307DF8 + 0x2c), m);
+    if (func_00045F80(s[0x1b], &m[12]) == 0) {
+      v = (int *)s[0x15];
+      func_000A22B0(p + 0x64, 2, v[0], v[1], v[2], 0.2f);
+      func_00046F90(s[0x1b], *(int *)s[0x16], D_001E461C, s[0x23], 10.0f, 0);
+      s[0] = 6;
+    } else {
+      func_0004ECA0(p, s + 1);
+      s[0x27] = 0x63;
+      s[0] = 0;
+      func_00056C00(p, s + 1);
+      break;
+    }
+  case 6:
+    *(float *)&s[0x55] += D_001E461C;
+    if (*(float *)&s[0x55] >= *(float *)&s[0x56]) {
+      func_0004ECA0(p, s + 1);
+      s[0x27] = func_0004F1D0(p) ? 0x65 : 0x63;
+      s[0] = 0;
+      func_00056C00(p, s + 1);
+      break;
+    }
+    switch (func_0004F910(p, s + 1, s[0x1b])) {
+    case 3:
+      s[0x27] = 0x80;
+      s[0] = 0;
+      *(float *)&s[0x4d] = func_00047510(*(int *)(s[0x1b] + 0x608), *(int *)(s[0x1b] + 0x610));
+      *((char *)s + 0x131) = 1;
+      break;
+    case 2: {
+      int *goal = &s[0x4f];
+      func_00045CC0(s[0x1b], goal);
+      func_00045D00(s[0x1b], goal);
+      func_00045C20(s[0x1b], 1, 0);
+      func_00110060(*(int *)(D_00307DF8 + 0x2c), m);
+      if (func_00045F80(s[0x1b], &m[12]) == 0) {
+        func_00046F90(s[0x1b], *(int *)s[0x16], D_001E461C, s[0x23], 10.0f, 0);
+        break;
+      }
+      func_0004F290(p);
+      func_0004ECA0(p, s + 1);
+      s[0x27] = 0x63;
+      s[0] = 0;
+    }
+    default:
+      break;
+    }
+    func_0004ECC0(p, s + 1);
+    break;
+  case 0:
+    func_00056C00(p, s + 1);
+    break;
+  }
+  if (s[0] != 0) {
+    Vec pos;
+    func_0012F120(m);
+    pos.x = *(float *)(p + 0xe8);
+    pos.z = *(float *)(p + 0xf0);
+    pos.y = 0.0f;
+    func_000475E0(m, &pos, &s[0x4f], s[0x57], *((char *)s + 0x98) ? &s[0x52] : 0);
+    func_0004F0F0(p, m, s + 1);
+    func_001105E0(*(int *)(p + 0x2c), m, 1);
+    if (*(char *)(p + 0x174)) {
+      func_0004F310(p, s + 1);
+      func_0001E500(p);
+      func_0007C4C0(p);
+      s[0] = 0;
+    }
+  }
+}
 
 void func_00020CE0(int param_1)
 {
