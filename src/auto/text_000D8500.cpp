@@ -303,78 +303,78 @@ void _func_000D8C60(void)
     extern char D_001DB248;
     int *func_000D72B0(...);
     char func_000D7FE0(...);
-    int func_000D74D0(...);
+    char func_000D74D0(int *);
     void func_000D7870(...);
     void func_000D8020(...);
     void func_000D83C0(...);
     void func_000D87B0(...);
     void func_000D88D0(...);
     void func_000D79D0(...);
-    int iVar2;
-    int *piVar8;
-    int *puVar9;
-    int uVar4, uVar5, uVar6, uVar7;
-    int local_8;
+    struct Faller { int pos; int next; int state; int uC; int count; };
+    struct World { char pad[0xdce8]; Faller fallers[150]; };
+    World *g = (World *)D_0031E508;
 
-    puVar9 = (int *)(D_0031E508 + 0xdcec);
-    local_8 = 0x96;
-    do {
-        iVar2 = puVar9[3] + 1;
-        puVar9[3] = iVar2;
-        if (iVar2 >= 2) {
-            puVar9[3] = 0;
-            switch (puVar9[1]) {
-            case 2:
-                piVar8 = func_000D72B0(puVar9 - 1, puVar9, 0, 1);
-                if (func_000D7FE0(piVar8) != 0) {
-                    puVar9[1] = 3;
-                } else if (*piVar8 == 1) {
-                    uVar4 = (int)func_000D72B0(puVar9 - 1, puVar9, -1, 0);
-                    uVar5 = (int)func_000D72B0(puVar9 - 1, puVar9, -1, 1);
-                    uVar6 = (int)func_000D72B0(puVar9 - 1, puVar9, 1, 0);
-                    uVar7 = (int)func_000D72B0(puVar9 - 1, puVar9, 1, 1);
-                    if (func_000D7FE0(uVar4) != 0 && func_000D7FE0(uVar5) != 0) {
-                        puVar9[1] = 4;
-                    } else if (func_000D7FE0(uVar6) != 0 && func_000D7FE0(uVar7) != 0) {
-                        puVar9[1] = 5;
-                    }
+    for (int i = 0; i < 150; i++) {
+        Faller *f = &g->fallers[i];
+        if (++f->count >= 2) {
+            f->count = 0;
+            switch (f->state) {
+            case 2: {
+                int *below = func_000D72B0(&f->pos, &f->next, 0, 1);
+                if (func_000D7FE0(below)) {
+                    f->state = 3;
+                } else if (*below == 1) {
+                    int *left = func_000D72B0(&f->pos, &f->next, -1, 0);
+                    int *leftBelow = func_000D72B0(&f->pos, &f->next, -1, 1);
+                    int *right = func_000D72B0(&f->pos, &f->next, 1, 0);
+                    int *rightBelow = func_000D72B0(&f->pos, &f->next, 1, 1);
+                    if (func_000D7FE0(left) && func_000D7FE0(leftBelow))
+                        f->state = 4;
+                    else if (func_000D7FE0(right) && func_000D7FE0(rightBelow))
+                        f->state = 5;
                 }
                 break;
-            case 3:
-                piVar8 = func_000D72B0(puVar9 - 1, puVar9, 0, 1);
-                if (piVar8[1] == 0x14 || func_000D74D0(piVar8) != 0) {
-                    func_000D87B0(puVar9 - 1);
-                    func_000D7870(puVar9 - 1);
+            }
+            case 3: {
+                int *below = func_000D72B0(&f->pos, &f->next, 0, 1);
+                bool landed = false;
+                if (below[1] == 0x14 || func_000D74D0(below)) {
+                    func_000D87B0(&f->pos);
+                    func_000D7870(f);
+                    landed = true;
                 } else {
-                    switch (*piVar8) {
+                    switch (*below) {
                     case 1:
-                        func_000D87B0(puVar9 - 1);
-                        func_000D7870(puVar9 - 1);
+                        func_000D87B0(&f->pos);
+                        func_000D7870(f);
+                        landed = true;
                         break;
                     case 2:
-                        func_000D8020(puVar9);
-                        func_000D87B0(puVar9);
-                        func_000D7870(puVar9 - 1);
+                        func_000D8020(&f->next);
+                        func_000D87B0(&f->next);
+                        func_000D7870(f);
+                        landed = true;
                         break;
                     case 3:
                         func_000D88D0(&D_001DB248);
-                        func_000D7870(puVar9 - 1);
-                        break;
-                    default:
-                        func_000D79D0(puVar9 - 1, puVar9, 1);
-                        *(puVar9 - 1) = *puVar9;
+                        func_000D7870(f);
+                        landed = true;
                         break;
                     }
                 }
+                if (!landed) {
+                    func_000D79D0(&f->pos, &f->next, 1);
+                    f->pos = f->next;
+                }
                 break;
+            }
             case 4:
             case 5:
-                func_000D83C0(puVar9 - 1);
+                func_000D83C0(f);
+                break;
             }
         }
-        puVar9 += 5;
-        local_8--;
-    } while (local_8 != 0);
+    }
 }
 
 void func_000D8E30(undefined4 *param_1, undefined4 param_2)
