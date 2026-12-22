@@ -166,10 +166,9 @@ void func_000758F0(int param_1)
     }
 }
 
-void _ReadWriteBarrier(void);
-void _ReadBarrier(void);
-#pragma intrinsic(_ReadBarrier)
-void func_00075A70(void)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+static __declspec(noinline) void func_00075A70(int limit = 0)
 {
   void func_00070190(void);
   void func_00070200(float *, float *);
@@ -179,7 +178,6 @@ void func_00075A70(void)
   extern float D_001D386C;
   extern float D_002FA404;
   extern float D_002FA508;
-  extern volatile int D_002FA608;
   float s;
   int y;
   int i;
@@ -197,7 +195,7 @@ void func_00075A70(void)
   func_00070190();
   for (i = 0, y = 0; y < 250; i++, y += 25)
   {
-    if ((D_002FA608 < 10) && (i >= D_002FA608))
+    if ((limit < 10) && (i >= limit))
     {
       c[3] = 0.8f;
       s = 0.5f;
