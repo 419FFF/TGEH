@@ -527,7 +527,7 @@ int _func_00117000(char param_1)
 void func_001170B0(void)
 {
   int func_0013AF50(...);
-  extern undefined4 D_00326814;
+  extern int D_00326814;
   extern undefined D_00326790;
   int func_0013AF70(...);
   int *piVar1;
