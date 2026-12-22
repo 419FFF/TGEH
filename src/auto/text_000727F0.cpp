@@ -163,15 +163,29 @@ void func_000727F0(void)
         strcpy(text, func_000AFD10(D_001D52FC));
         func_000716D0(text, 0, 0, 0);
         break;
+    case 0x259:
+        strcpy(text, func_000AFD10(D_001D5F98));
+        left = func_000AFD10(D_001D53DC);
+        func_000716D0(text, left, 0, 0);
+        break;
+    case 0x12f:
+        strcpy(text, func_000AFD10(D_001D5F80));
+        left = func_000AFD10(D_001D53DC);
+        func_000716D0(text, left, 0, 0);
+        break;
+    case 0x1a: case 0x21: case 0x67: case 0xcc:
+        strcpy(text, func_000AFD10(D_001D52D4));
+        func_000716D0(text, 0, 0, 0);
+        break;
     case 10: case 0x20: case 0x66:
         strcpy(text, func_000AFD10(D_001D52E8));
         func_000716D0(text, 0, 0, 0);
         break;
     case 7: case 0x25: case 0x6b:
         strcpy(text, " ");
-        goto showText;
-    case 0x1a: case 0x21: case 0x67: case 0xcc:
-        strcpy(text, func_000AFD10(D_001D52D4));
+        func_000716D0(text, 0, 0, 0);
+        break;
+    case 0x12c:
         func_000716D0(text, 0, 0, 0);
         break;
     case 0x30: case 0x32: case 0x6d: case 0xcb:
@@ -183,21 +197,7 @@ void func_000727F0(void)
             strcpy(text, func_000AFD10(D_001D5FAC));
         else
             strcpy(text, func_000AFD10(D_001D52FC));
-    showText:
         func_000716D0(text, 0, 0, 0);
-        break;
-    case 0x12c:
-        func_000716D0(text, 0, 0, 0);
-        break;
-    case 0x259:
-        strcpy(text, func_000AFD10(D_001D5F98));
-        left = func_000AFD10(D_001D53DC);
-        func_000716D0(text, left, 0, 0);
-        break;
-    case 0x12f:
-        strcpy(text, func_000AFD10(D_001D5F80));
-        left = func_000AFD10(D_001D53DC);
-        func_000716D0(text, left, 0, 0);
         break;
     }
     func_000688D0();
