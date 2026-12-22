@@ -230,20 +230,23 @@ char func_00069250(int param_1, float *param_2, unsigned int param_3, float *par
     return 0;
 }
 
-int _func_000692C0(int a,int b,int *out,int max,int *data,unsigned int count)
+int func_000692C0(int a, float *b, int *out, int max, float *data, unsigned int count)
 {
- char _func_001118C0(...);
- int result; char buffer[96]; unsigned int i;
- result=0;
- func_00068D10((float *)b, (float *)buffer);
- for(i=0;i!=count;i++) {
-  int *p=data+i*16;
-  if(_func_001118C0(a,b,buffer,p,p+4,p+8)) {
-   out[result]=i;
-   if(++result==max) break;
+  float buffer[24];
+  unsigned int i;
+  int result;
+
+  result = 0;
+  func_00068D10(b, buffer);
+  for (i = 0; i != count; i++) {
+    float *p = data + i * 16;
+    if (func_001118C0(a, b, buffer, p, p + 4, p + 8)) {
+      out[result] = i;
+      if (++result == max)
+        return max;
+    }
   }
- }
- return result;
+  return result;
 }
 
 void _func_00069340(int p1,int p2,int *obj,int *param4,int *param5)
