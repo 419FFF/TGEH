@@ -150,7 +150,7 @@ int func_000D5C00(char a) {
  t=((D_0031E4C0-((D_00307DB4-D_0031E4E8)+D_0031E4C8))/D_0031E4C0)*D_001D27F8;
  if(!(t>D_001D27B8)) t=D_001D27B8;
  D_0031E4CC=t;
- return !(*(volatile float*)&D_001D27B8!=(double)*(volatile float*)&D_0031E4CC);
+ return *(volatile float*)&D_001D27B8==(double)*(volatile float*)&D_0031E4CC;
 }
 
 char _func_000D5C80(void)
