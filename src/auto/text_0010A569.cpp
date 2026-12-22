@@ -93,12 +93,6 @@ done:
   return result;
 }
 #pragma optimize("", on)
-static __inline void reboot_0010A6EB(void)
-{
-  int *hook = *(int **)(__readfsdword(0x20) + 0x250);
-  if (hook != 0) ((void (__stdcall *)(int, int))hook[5])(2, 0);
-  HalReturnToFirmware(2);
-}
 int __stdcall func_0010A6EB(char *path, int a1, int flags, int a3)
 {
   extern char *D_00010118;
