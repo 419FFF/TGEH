@@ -542,14 +542,10 @@ void func_0007BB70(int param_1, int param_2)
 
 void func_0007BC40(void)
 {
-  struct Vec3 { float x, y, z; };
-  struct Ring { Vec3 verts[4]; };
-  extern int D_002FA71C;
+  extern RingBuffer D_002FA718;
   extern int D_002FA900;
-  extern int D_002FA718;
   int func_0011BF40(...);
   extern char D_001D663C;
-  extern int D_002FA720;
   int func_0011BDD0(...);
   extern int D_002FA8D0, D_002FA8D4, D_002FA8A8, D_002FA8AC, D_002FA8D8, D_002FA8F0, D_002FA8EC, D_002FA8F4, D_002FA8C0;
   extern float D_002FA8F8;
@@ -562,17 +558,16 @@ void func_0007BC40(void)
   int *slot;
   float radius;
   float angle;
-  Ring *ring = (Ring *)(&D_002FA718 + 4);
 
-  D_002FA71C = 0;
+  D_002FA718.count = 0;
   slot = &D_002FA900;
   for (i = 0xe0; i != 0; i--) {
     *slot = 0;
     slot++;
   }
   far_out = 0;
-  D_002FA718 = func_0011BF40(&D_001D663C, 0);
-  D_002FA720 = func_0011BDD0(D_002FA718, 0);
+  D_002FA718.texture = func_0011BF40(&D_001D663C, 0);
+  D_002FA718.image = func_0011BDD0(D_002FA718.texture, 0);
   D_002FA8D0 = 1;
   D_002FA8D4 = 1;
   D_002FA8A8 = 2;
@@ -582,31 +577,29 @@ void func_0007BC40(void)
   D_002FA8EC = 0;
   D_002FA8F4 = 2;
   D_002FA8F8 = 0.0f;
-  D_002FA8B0 = D_002FA720;
+  D_002FA8B0 = D_002FA718.image;
   D_002FA8C0 = 3;
   angle = 0.0f;
-  i = 0;
-  do {
+  for (i = 0; i < 32; i += 4) {
     radius = 50.0f;
     if (far_out == 0) {
       radius = 40.0f;
     }
     far_out ^= 1;
-    ring->verts[i].x = func_00131230(angle) * radius;
-    ring->verts[i].y = 20.0f;
-    ring->verts[i].z = func_00131250(angle) * radius;
-    ring->verts[i + 2].x = func_00131230(angle) * radius;
-    ring->verts[i + 2].y = 0.0f;
-    ring->verts[i + 2].z = func_00131250(angle) * radius;
+    D_002FA718.verts[i].x = func_00131230(angle) * radius;
+    D_002FA718.verts[i].y = 20.0f;
+    D_002FA718.verts[i].z = func_00131250(angle) * radius;
+    D_002FA718.verts[i + 2].x = func_00131230(angle) * radius;
+    D_002FA718.verts[i + 2].y = 0.0f;
+    D_002FA718.verts[i + 2].z = func_00131250(angle) * radius;
     next = angle + 0.76968962f;
-    ring->verts[i + 1].x = func_00131230(next) * radius;
-    ring->verts[i + 1].y = 20.0f;
-    ring->verts[i + 1].z = func_00131250(next) * radius;
-    ring->verts[i + 3].x = func_00131230(next) * radius;
-    ring->verts[i + 3].y = 0.0f;
-    ring->verts[i + 3].z = func_00131250(next) * radius;
+    D_002FA718.verts[i + 1].x = func_00131230(next) * radius;
+    D_002FA718.verts[i + 1].y = 20.0f;
+    D_002FA718.verts[i + 1].z = func_00131250(next) * radius;
+    D_002FA718.verts[i + 3].x = func_00131230(next) * radius;
+    D_002FA718.verts[i + 3].y = 0.0f;
+    D_002FA718.verts[i + 3].z = func_00131250(next) * radius;
     angle += 0.7853975f;
-    ring++;
-  } while ((int)ring < (int)&D_002FA8A8);
+  }
 }
 
