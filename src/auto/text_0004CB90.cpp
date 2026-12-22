@@ -151,7 +151,8 @@ enum ChaseEnemyField {
   CHASE_VELOCITY = 20
 };
 
-void chase_enemy_update(int p)
+// Per-frame AI of an enemy that stands, chases the player when it senses them, attacks, and can be hurt and killed.
+void chase_enemy_update(int object)
 {
   int enemy_sense_player(...);
   float func_00131760(...);
@@ -180,173 +181,173 @@ void chase_enemy_update(int p)
   extern float D_001D27B0, D_001D4270, D_001D27B8, D_001D29E0, D_001D29DC;
   extern void (*D_002EAF80)(int *);
   extern int D_001D2AF8, D_001D5010, D_001D2910;
-  int *s;
-  uint r;
-  uint *pv;
-  uint u;
-  int *q;
+  int *enemy;
+  uint senses;
+  uint *frames;
+  uint frame;
+  int *hitbox;
   undefined4 vec[4];
-  __declspec(align(16)) undefined1 mat [64];
+  __declspec(align(16)) undefined1 matrix [64];
 
-  s = *(int **)(p + 0x110);
-  r = enemy_sense_player(p, (int)s + 0x30, 0, 0, 0, 0);
-  switch (*s) {
-  case 0:
-    pv = (uint *)s[8];
-    anim_play(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
-    *(float *)&s[10] = 0.0f;
-    *(float *)&s[11] = (func_00131760() + D_001D27B0) * 20.0f;
-    *s = 1;
-  case 1:
-    if ((r & 3) != 0 && chase_enemy_can_reach_player(p, s) != 0) {
-      *(undefined4 *)(s[0xf] + 0x600) = 0;
-      pv = (uint *)s[6];
-      anim_play(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
-      *s = 3;
+  enemy = *(int **)(object + 0x110);
+  senses = enemy_sense_player(object, (int)enemy + CHASE_SENSE_RANGES * 4, 0, 0, 0, 0);
+  switch (*enemy) {
+  case CHASE_STAND_START:
+    frames = (uint *)enemy[CHASE_STAND_FRAMES];
+    anim_play(object + 100, 2, frames[0], frames[1], frames[2], 0x3e4ccccd);
+    *(float *)&enemy[CHASE_TIMER] = 0.0f;
+    *(float *)&enemy[CHASE_IDLE_DELAY] = (func_00131760() + D_001D27B0) * 20.0f;
+    *enemy = CHASE_STANDING;
+  case CHASE_STANDING:
+    if ((senses & 3) != 0 && chase_enemy_can_reach_player(object, enemy) != 0) {
+      *(undefined4 *)(enemy[CHASE_MOVER] + 0x600) = 0;
+      frames = (uint *)enemy[CHASE_WARNING_FRAMES];
+      anim_play(object + 100, 1, frames[0], frames[1], frames[2], 0x3e4ccccd);
+      *enemy = CHASE_START_RUN;
     }
-    if ((*(float *)&s[10] = *(float *)&D_001E461C + *(float *)&s[10]) >= *(float *)&s[11]) {
-      pv = (uint *)s[5];
-      anim_play(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
-      *s = 2;
-    }
-    break;
-  case 2:
-    if (anim_is_playing(p + 100) == 0) {
-      *s = 0;
+    if ((*(float *)&enemy[CHASE_TIMER] = *(float *)&D_001E461C + *(float *)&enemy[CHASE_TIMER]) >= *(float *)&enemy[CHASE_IDLE_DELAY]) {
+      frames = (uint *)enemy[CHASE_IDLE_FRAMES];
+      anim_play(object + 100, 1, frames[0], frames[1], frames[2], 0x3e4ccccd);
+      *enemy = CHASE_FIDGET;
     }
     break;
-  case 3:
-    pv = (uint *)s[1];
-    anim_play(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
-    func_00046F90(s[0xf], *(int *)s[3], D_001E461C, 0x44480000, 0x7f7fffff, 0);
-    *s = 4;
-    break;
-  case 4:
-    if ((enemy_sense_player(p, (int)s + 0x30, 0, 0, 1, 0) & 4) != 0 &&
-        func_000471B0(s[0xf], s + 0x10, 1) != 0) {
-      *s = 0xc;
+  case CHASE_FIDGET:
+    if (anim_is_playing(object + 100) == 0) {
+      *enemy = CHASE_STAND_START;
     }
-    if (func_000492F0(s[0xf], s + 0x10, s + 0x13) == 0) break;
-    if (chase_enemy_can_reach_player(p, s) != 0) {
-      func_00046F90(s[0xf], *(int *)s[3], D_001E461C, 0x44480000, 0x3f000000, 0);
-      u = (uint)func_000A2310(p + 100);
-      pv = (uint *)s[1];
-      if (u < pv[0] || u > pv[1]) {
-        anim_play(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
+    break;
+  case CHASE_START_RUN:
+    frames = (uint *)enemy[CHASE_RUN_FRAMES];
+    anim_play(object + 100, 2, frames[0], frames[1], frames[2], 0x3e4ccccd);
+    func_00046F90(enemy[CHASE_MOVER], *(int *)enemy[CHASE_RUN_SPEED], D_001E461C, 0x44480000, 0x7f7fffff, 0);
+    *enemy = CHASE_RUNNING;
+    break;
+  case CHASE_RUNNING:
+    if ((enemy_sense_player(object, (int)enemy + CHASE_SENSE_RANGES * 4, 0, 0, 1, 0) & 4) != 0 &&
+        func_000471B0(enemy[CHASE_MOVER], enemy + CHASE_POSITION, 1) != 0) {
+      *enemy = CHASE_START_ATTACK;
+    }
+    if (func_000492F0(enemy[CHASE_MOVER], enemy + CHASE_POSITION, enemy + CHASE_HEADING) == 0) break;
+    if (chase_enemy_can_reach_player(object, enemy) != 0) {
+      func_00046F90(enemy[CHASE_MOVER], *(int *)enemy[CHASE_RUN_SPEED], D_001E461C, 0x44480000, 0x3f000000, 0);
+      frame = (uint)func_000A2310(object + 100);
+      frames = (uint *)enemy[CHASE_RUN_FRAMES];
+      if (frame < frames[0] || frame > frames[1]) {
+        anim_play(object + 100, 2, frames[0], frames[1], frames[2], 0x3e4ccccd);
       }
     } else {
-      u = (uint)func_000A2310(p + 100);
-      pv = (uint *)s[8];
-      if (u < pv[0] || u > pv[1]) {
-        anim_play(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
+      frame = (uint)func_000A2310(object + 100);
+      frames = (uint *)enemy[CHASE_STAND_FRAMES];
+      if (frame < frames[0] || frame > frames[1]) {
+        anim_play(object + 100, 2, frames[0], frames[1], frames[2], 0x3e4ccccd);
       }
     }
     break;
-  case 5:
-    func_00046F90(s[0xf], *(int *)s[3], D_001E461C, 0x44480000, 0x7f7fffff, 0);
-    u = (uint)func_000A2310(p + 100);
-    pv = (uint *)s[1];
-    if (u < pv[0] || u > pv[1]) {
-      anim_play(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
+  case CHASE_START_WAIT:
+    func_00046F90(enemy[CHASE_MOVER], *(int *)enemy[CHASE_RUN_SPEED], D_001E461C, 0x44480000, 0x7f7fffff, 0);
+    frame = (uint)func_000A2310(object + 100);
+    frames = (uint *)enemy[CHASE_RUN_FRAMES];
+    if (frame < frames[0] || frame > frames[1]) {
+      anim_play(object + 100, 2, frames[0], frames[1], frames[2], 0x3e4ccccd);
     }
-    *s = 6;
-  case 6:
-    if ((r & 4) != 0 && func_000471B0(s[0xf], s + 0x10, 1) != 0) {
-      *s = 0xc;
+    *enemy = CHASE_WAITING;
+  case CHASE_WAITING:
+    if ((senses & 4) != 0 && func_000471B0(enemy[CHASE_MOVER], enemy + CHASE_POSITION, 1) != 0) {
+      *enemy = CHASE_START_ATTACK;
     }
-    if (func_000492F0(s[0xf], s + 0x10, s + 0x13) != 0) {
-      *s = 4;
-    }
-    break;
-  case 8:
-    if (anim_is_playing(p + 100) == 0) {
-      *(undefined4 *)(s[0xf] + 0x604) = 2;
-      *s = 4;
-      func_00099EB0(p + 0x170);
-      *(char *)(p + 0x175) = 0;
+    if (func_000492F0(enemy[CHASE_MOVER], enemy + CHASE_POSITION, enemy + CHASE_HEADING) != 0) {
+      *enemy = CHASE_RUNNING;
     }
     break;
-  case 10:
-    if (*(char *)(p + 0x175) == 0) {
-      *s = 0xb;
-      func_0007A4D0(p, p);
-      func_00110330(*(int *)(p + 0x2c), 0);
-      *(float *)&s[10] = 2.0f;
+  case CHASE_HURT:
+    if (anim_is_playing(object + 100) == 0) {
+      *(undefined4 *)(enemy[CHASE_MOVER] + 0x604) = 2;
+      *enemy = CHASE_RUNNING;
+      func_00099EB0(object + 0x170);
+      *(char *)(object + 0x175) = 0;
     }
     break;
-  case 11:
-    if (*(float *)&s[10] > D_001D27B8) {
-      if ((*(float *)&s[10] = *(float *)&s[10] - *(float *)&D_001E461C) <= D_001D27B8) {
-        func_0007A5C0(*(int *)(p + 0x2c), p);
-        *(float *)&s[10] = -1.0f;
-        func_0009D3E0(p);
+  case CHASE_DYING:
+    if (*(char *)(object + 0x175) == 0) {
+      *enemy = CHASE_VANISHING;
+      func_0007A4D0(object, object);
+      func_00110330(*(int *)(object + 0x2c), 0);
+      *(float *)&enemy[CHASE_TIMER] = 2.0f;
+    }
+    break;
+  case CHASE_VANISHING:
+    if (*(float *)&enemy[CHASE_TIMER] > D_001D27B8) {
+      if ((*(float *)&enemy[CHASE_TIMER] = *(float *)&enemy[CHASE_TIMER] - *(float *)&D_001E461C) <= D_001D27B8) {
+        func_0007A5C0(*(int *)(object + 0x2c), object);
+        *(float *)&enemy[CHASE_TIMER] = -1.0f;
+        func_0009D3E0(object);
       }
     }
     break;
-  case 12:
-    pv = (uint *)s[7];
-    *s = 0xd;
-    anim_play(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
-  case 13:
+  case CHASE_START_ATTACK:
+    frames = (uint *)enemy[CHASE_ATTACK_FRAMES];
+    *enemy = CHASE_ATTACKING;
+    anim_play(object + 100, 1, frames[0], frames[1], frames[2], 0x3e4ccccd);
+  case CHASE_ATTACKING:
     {
-      float f;
-      float v;
-      f = angle_to_player(p);
-      v = func_00012070(s[0x13], *(undefined4 *)&f);
-      if (v > D_001D29E0) {
-        *(float *)&s[0x13] = *(float *)&s[0x13] + 0.1f;
-      } else if (v < D_001D29DC) {
-        *(float *)&s[0x13] = *(float *)&s[0x13] - 0.1f;
+      float target;
+      float turn;
+      target = angle_to_player(object);
+      turn = func_00012070(enemy[CHASE_HEADING], *(undefined4 *)&target);
+      if (turn > D_001D29E0) {
+        *(float *)&enemy[CHASE_HEADING] = *(float *)&enemy[CHASE_HEADING] + 0.1f;
+      } else if (turn < D_001D29DC) {
+        *(float *)&enemy[CHASE_HEADING] = *(float *)&enemy[CHASE_HEADING] - 0.1f;
       } else {
-        *(float *)&s[0x13] = f;
+        *(float *)&enemy[CHASE_HEADING] = target;
       }
     }
     {
-      func_001100A0(*(int *)(p + 0x2c), vec);
-      func_000124E0(p, vec[0], *(int *)s[9], 0x41700000);
+      func_001100A0(*(int *)(object + 0x2c), vec);
+      func_000124E0(object, vec[0], *(int *)enemy[CHASE_ATTACK_ITEM], 0x41700000);
     }
-    if (anim_is_playing(p + 100) == 0) {
-      *s = 4;
-      *(undefined4 *)(s[0xf] + 0x604) = 2;
+    if (anim_is_playing(object + 100) == 0) {
+      *enemy = CHASE_RUNNING;
+      *(undefined4 *)(enemy[CHASE_MOVER] + 0x604) = 2;
     }
     break;
   }
-  vec[1] = *(undefined4 *)(p + 0xe8);
-  vec[3] = *(undefined4 *)(p + 0xf0);
+  vec[1] = *(undefined4 *)(object + 0xe8);
+  vec[3] = *(undefined4 *)(object + 0xf0);
   vec[2] = 0;
-  func_000475E0(mat, &vec[1], s + 0x10, s[0x13], 0);
-  func_00047F00(p, mat, s + 0x10, 0, s + 0x14, 0, 0x3ba3d70a);
-  func_001105E0(*(int *)(p + 0x2c), mat, 1);
-  q = (int *)(p + 0x150);
-  if (*(char *)(q + 9) != 0) {
-    if (func_000471B0(s[0xf], s + 0x10, 1) != 0) {
-      float *x;
+  func_000475E0(matrix, &vec[1], enemy + CHASE_POSITION, enemy[CHASE_HEADING], 0);
+  func_00047F00(object, matrix, enemy + CHASE_POSITION, 0, enemy + CHASE_VELOCITY, 0, 0x3ba3d70a);
+  func_001105E0(*(int *)(object + 0x2c), matrix, 1);
+  hitbox = (int *)(object + 0x150);
+  if (*(char *)(hitbox + 9) != 0) {
+    if (func_000471B0(enemy[CHASE_MOVER], enemy + CHASE_POSITION, 1) != 0) {
+      float *health;
       if (D_002EAF80 != 0) {
-        int cb[8];
-        cb[2] = q[0];
-        cb[3] = q[1];
-        cb[4] = q[2];
-        *(float *)&cb[7] = 0.0f;
-        *(float *)&cb[6] = 0.0f;
-        *(float *)&cb[5] = 0.0f;
-        cb[0] = *(int *)(p + 0x160);
-        cb[1] = p;
-        D_002EAF80(cb);
+        int event[8];
+        event[2] = hitbox[0];
+        event[3] = hitbox[1];
+        event[4] = hitbox[2];
+        *(float *)&event[7] = 0.0f;
+        *(float *)&event[6] = 0.0f;
+        *(float *)&event[5] = 0.0f;
+        event[0] = *(int *)(object + 0x160);
+        event[1] = object;
+        D_002EAF80(event);
       }
-      x = object_get_property(p, &D_001D2AF8, 2);
-      if ((int)(*x -= D_001D27B0) != 0) {
-        *s = 8;
-        pv = (uint *)object_get_property(p, &D_001D5010, 0);
-        anim_play(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
-        func_000120B0(q, 0xbf800000, 1, 1);
+      health = object_get_property(object, &D_001D2AF8, 2);
+      if ((int)(*health -= D_001D27B0) != 0) {
+        *enemy = CHASE_HURT;
+        frames = (uint *)object_get_property(object, &D_001D5010, 0);
+        anim_play(object + 100, 1, frames[0], frames[1], frames[2], 0x3e4ccccd);
+        func_000120B0(hitbox, 0xbf800000, 1, 1);
       } else {
-        pv = (uint *)object_get_property(p, &D_001D2910, 0);
-        anim_play(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
-        *s = 10;
-        func_000120B0(q, 0xbf800000, 0, 0);
+        frames = (uint *)object_get_property(object, &D_001D2910, 0);
+        anim_play(object + 100, 1, frames[0], frames[1], frames[2], 0x3e4ccccd);
+        *enemy = CHASE_DYING;
+        func_000120B0(hitbox, 0xbf800000, 0, 0);
       }
     }
-    *(char *)(q + 9) = 0;
+    *(char *)(hitbox + 9) = 0;
   }
 }
 
