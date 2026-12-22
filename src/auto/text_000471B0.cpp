@@ -391,6 +391,12 @@ __forceinline bool float_ne(float a, float b)
     return a != b;
 }
 
+static __forceinline float *tri_normal(float *out, float (*tri)[4])
+{
+    func_000459C0(out, tri);
+    return out;
+}
+
 static __forceinline float approach(float cur, float target, float step)
 {
     float diff = target - cur;
@@ -403,7 +409,6 @@ static __forceinline float approach(float cur, float target, float step)
 
 void _func_00047F00(int self, int obj, float *pos, float dy, float *up, float lim, float turn)
 {
-    extern float _D_001D27FC, _D_001D4E00, _D_001D27B8;
     int vec3_add_to(...), _func_000F8F40(...);
     bool _func_00069E60(...);
     int _func_00069540(float *, float, void *, int);
@@ -413,20 +418,19 @@ void _func_00047F00(int self, int obj, float *pos, float dy, float *up, float li
         float c[3];
         float b[4];
         float d[3];
-        char e[0x14];
+        char e[8];
         float tri[3][4];
-        char e2[8];
+        char e2[0x14];
         float g[2];
         char f[2412];
         int hit;
     } s;
-    float diff;
 
-    ((int *)s.a)[0] = ((int *)pos)[0];
-    s.a[1] = pos[1] + _D_001D27FC;
-    ((int *)s.a)[2] = ((int *)pos)[2];
+    s.a[0] = pos[0];
+    s.a[1] = pos[1] + 100.0f;
+    s.a[2] = pos[2];
     s.b[0] = 0.0f;
-    s.b[1] = _D_001D4E00 - dy;
+    s.b[1] = -500.0f - dy;
     s.b[2] = 0.0f;
     vec3_add_to(s.b, s.a);
     s.hit = _func_00069540(s.a, 500.0f, s.f, _func_000F8F40(**(int **)(*(int *)(self + 0x2c) + 0x2c)));
@@ -443,21 +447,11 @@ void _func_00047F00(int self, int obj, float *pos, float dy, float *up, float li
             s.c[2] = 0.0f;
             _func_00047E40(s.c, up, turn);
         }
-        if (lim != _D_001D27B8) {
-            s.cur = pos[1];
-            diff = *(float *)(obj + 0x34) - s.cur;
-            if (diff > lim) {
-                pos[1] = s.cur + lim;
-                *(float *)(obj + 0x34) = pos[1];
-                return;
-            }
-            if (diff < -lim) {
-                pos[1] = s.cur - lim;
-                *(float *)(obj + 0x34) = pos[1];
-                return;
-            }
+        if (float_ne(lim, 0.0f)) {
+            *(float *)(obj + 0x34) = pos[1] = approach(pos[1], *(float *)(obj + 0x34), lim);
+        } else {
+            pos[1] = *(float *)(obj + 0x34);
         }
-        pos[1] = *(float *)(obj + 0x34);
     }
 }
 
