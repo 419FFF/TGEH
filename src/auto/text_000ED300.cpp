@@ -3,36 +3,30 @@
 #include "ghidra.h"
 #include <string.h>
 
-#pragma optimize("p", on)
-
-void __fastcall func_000ED300(int self, int unused, float x, float y, float w, float h)
+static __declspec(noinline) void func_000ED300(int texture, float x, float y, float w, float h)
 {
   void func_00133F30(int *);
   void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
   void func_000688D0(void);
   float a[2], b[2], c[4];
   int d[21];
-  d[0] = 2; d[1] = 2; d[2] = self; d[6] = 3; d[10] = 1; d[11] = 1; d[12] = 0; d[17] = 0; d[18] = 6; d[19] = 2;
-  c[0] = c[1] = c[2] = c[3] = 1.0f;
+  c[0] = 1.0f; c[1] = 1.0f; c[2] = 1.0f; c[3] = 1.0f;
   a[0] = 0.0f; a[1] = 0.0f;
   b[0] = 1.0f; b[1] = 1.0f;
+  d[0] = 2; d[1] = 2; d[2] = texture; d[6] = 3; d[10] = 1; d[11] = 1; d[12] = 0; d[18] = 6; d[17] = 0; d[19] = 2;
   func_00133F30(d);
   func_0011E4A0(x, y, x + w, y + h, a, b, c, 1.0f);
   func_000688D0();
 }
-#pragma optimize("", on)
-void func_000ED3F0(float x, float y, float w, float h, int *objs)
+
+static __declspec(noinline) void func_000ED3F0(float x, float y, float w, float h, int *textures)
 {
-  extern float D_001D27EC;
-  void __fastcall func_000ED300(int self, int unused, float x, float y, float w, float h);
-  w = (float)((double)w * 0.5f);
-  h = (float)((double)h * 0.5f);
-  func_000ED300(objs[0], 0, x, y, w, h);
-  float right = (float)((double)w + x);
-  func_000ED300(objs[1], 0, right, y, w, h);
-  float bottom = (float)((double)h + y);
-  func_000ED300(objs[2], 0, x, bottom, w, h);
-  func_000ED300(objs[3], 0, right, bottom, w, h);
+  w = w * 0.5f;
+  h = h * 0.5f;
+  func_000ED300(textures[0], x, y, w, h);
+  func_000ED300(textures[1], x + w, y, w, h);
+  func_000ED300(textures[2], x, y + h, w, h);
+  func_000ED300(textures[3], x + w, y + h, w, h);
 }
 
 void func_000ED480(void)
