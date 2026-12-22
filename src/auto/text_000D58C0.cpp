@@ -177,7 +177,7 @@ char _func_000D5C80(void)
   _func_0012E650(b2, b1);
   vec3_add(&D_0031BC50, &D_0031BC90, b2);
   part_update_transform(&D_0031BC20, D_0031BC14);
-  n = (unsigned int)(D_0031E4CC * D_001D2BB4 + D_001D4F88);
+  n = (unsigned int)(D_0031E4CC * 0.02f + 0.99f);
   if (n > 0) {
     i = n;
     do {
