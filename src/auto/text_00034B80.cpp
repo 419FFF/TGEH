@@ -13,7 +13,7 @@ struct Obj34360 { char p[0x2c]; int h2c; char q[4]; float f34; char r[0x2c]; cha
 #pragma optimize("p", off)
 #pragma optimize("y", on)
 
-void __fastcall func_00034B80(char *query, char *state, int object)
+static __declspec(noinline) void func_00034B80(char *query, char *state, int object)
 {
     extern float D_001D27B8, D_001D421C, D_001D4218, D_001D4214, D_001D420C, D_001D4208, D_001D4204;
     float func_0012EA60(float *);
@@ -32,7 +32,7 @@ void __fastcall func_00034B80(char *query, char *state, int object)
     void func_001105E0(int, const float *, int);
     void func_00011CB0(char *, const float *);
 
-    char *obj = (char *)object;
+    int &obj = object;
     float v[4];
     __declspec(align(16)) float a[4];
     __declspec(align(16)) float b[4];
