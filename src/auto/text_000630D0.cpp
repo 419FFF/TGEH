@@ -274,6 +274,7 @@ void func_000638D0(void)
   extern int D_002F7308, D_002F7310;
   extern int D_002EF508[][0x7e];
   extern int D_002EF5FC[];
+  void _func_00063270(int *);
   char func_000679D0(...);
   int func_0005CCC0(...);
   int position[4];
