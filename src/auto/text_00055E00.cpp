@@ -165,7 +165,7 @@ void func_0004FFB0(char*, char*);
 void func_00050130(char*, char*);
 void func_00051230(char*, char*);
 void func_00051E50(char*, char*);
-void func_00052D00(char*, char*);
+void npc_patrol_update(char*, char*);
 void func_00050860(char*, char*);
 void func_00053430(char*, char*);
 void func_000546E0(char*, char*);
@@ -191,7 +191,7 @@ char func_00056C00(char* a, char* b)
     case 0: func_0004FFB0(a, b); break;
     case 1: func_00051230(a, b); break;
     case 2: func_00051E50(a, b); break;
-    case 3: func_00052D00(a, b); break;
+    case 3: npc_patrol_update(a, b); break;
     case 4: func_00050860(a, b); break;
     case 5: func_00053430(a, b); break;
     case 8: func_000546E0(a, b); break;

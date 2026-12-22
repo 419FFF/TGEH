@@ -562447,6 +562447,7 @@
   ]
  },
  "names": {
+  "func_00052D00": "npc_patrol_update",
   "func_0010C50A": "MmFreeContiguousMemory",
   "func_0010F726": "ExQueryNonVolatileSetting",
   "func_0010F72C": "XcSHAFinal",

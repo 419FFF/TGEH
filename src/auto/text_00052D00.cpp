@@ -6,7 +6,7 @@ struct C_00053350 { void func_00053350(int, float); };
 
 #pragma optimize("y", on)
 #pragma optimize("p", off)
-void func_00052D00(int param_1, int param_2)
+void npc_patrol_update(int param_1, int param_2)
 {
   int func_00047960(...);
   float func_00131760(...);
