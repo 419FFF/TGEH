@@ -101,43 +101,41 @@ void func_00020DC0(int p)
 {
   int func_00020D20(...); int func_00110060(...); int func_00110330(...);
   float func_000A2310(...);
-  int func_001105E0(...); int func_00110000(...); int func_00110480(...); int anim_play(...);
+  int func_001105E0(...); int func_00110000(...); int func_00110480(...);
+  int func_000A22B0(int *, int, int, int, float, int);
+  struct Slot { int model; int anim[14]; int owner; };
+  struct SlotSet { char pad[0x30]; Slot slots[8]; };
   int ctx = *(int *)(p + 0x110);
-  int slots, saved;
-  int e;
-  unsigned int best;
-  float bv;
-  unsigned int i;
-  __declspec(align(16)) char buf[76];
+  __declspec(align(16)) float mtx[16];
   if (*(int *)(ctx + 0xc4) != 0xff) func_00020D20(p);
-  saved = **(int **)(*(int *)(p + 0x2c) + 0x2c);
-  slots = *(int *)(ctx + 0xc0);
-  func_00110060(*(int *)(p + 0x2c), buf);
+  int parent = **(int **)(*(int *)(p + 0x2c) + 0x2c);
+  SlotSet *set = *(SlotSet **)(ctx + 0xc0);
+  func_00110060(*(int *)(p + 0x2c), mtx);
   func_00110330(*(int *)(p + 0x2c), 0);
-  e = slots + 0x34;
-  best = 0xff;
-  *(int *)&bv = 0xbf800000;
-  i = 0;
-  while (i < 8) {
-    if (*(int *)(e + 0x38) == 0) break;
-    if (!(func_000A2310(e) <= bv)) { *(int *)&bv = 0; best = i; }
-    i++;
-    e += 0x40;
+  unsigned int best = 0xff;
+  float bestTime = -1.0f;
+  unsigned int i;
+  for (i = 0; i < 8; i++) {
+    if (set->slots[i].owner == 0) break;
+    float time = func_000A2310(set->slots[i].anim);
+    if (time > bestTime) {
+      bestTime = time;
+      best = i;
+    }
   }
   if (i >= 8) {
-    func_00020D20(*(int *)(best * 0x40 + 0x6c + slots));
+    func_00020D20(set->slots[best].owner);
     i = best;
   }
-  slots += i * 0x40;
-  *(int *)(slots + 0x6c) = p;
+  set->slots[i].owner = p;
   *(unsigned int *)(ctx + 0xc4) = i;
-  func_00110330(*(int *)(slots + 0x30), 1);
-  func_001105E0(*(int *)(slots + 0x30), buf, 0);
-  func_00110000(*(int *)(slots + 0x30));
-  func_00110480(saved, *(int *)(slots + 0x30), 8);
-  anim_play(slots + 0x34, 1, 1, 0x18, 0x41c00000, 0);
+  func_00110330(set->slots[i].model, 1);
+  func_001105E0(set->slots[i].model, mtx, 0);
+  func_00110000(set->slots[i].model);
+  func_00110480(parent, set->slots[i].model, 8);
+  func_000A22B0(set->slots[i].anim, 1, 1, 0x18, 24.0f, 0);
   *(int *)(ctx + 0xc8) = *(int *)(p + 0x2c);
-  *(int *)(p + 0x2c) = *(int *)(slots + 0x30);
+  *(int *)(p + 0x2c) = set->slots[i].model;
   if (*(int *)(p + 0x60) != 0) *(unsigned char *)(*(int *)(p + 0x60) + 0x38) |= 1;
 }
 
