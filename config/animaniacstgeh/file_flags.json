@@ -270,6 +270,9 @@
   "src/auto/text_0008D870.cpp": [
     "/Oy-"
   ],
+  "src/auto/text_000905C0.cpp": [
+    "/Op"
+  ],
   "src/auto/text_000951D0.cpp": [
     "-/arch:SSE"
   ],
@@ -452,6 +455,9 @@
     "/Oy-"
   ],
   "src/auto/text_000F3230.cpp": [
+    "-/arch:SSE"
+  ],
+  "src/auto/text_000F41E0.cpp": [
     "-/arch:SSE"
   ],
   "src/auto/text_000F4C90.cpp": [
