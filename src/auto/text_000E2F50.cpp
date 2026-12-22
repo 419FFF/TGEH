@@ -397,6 +397,40 @@ void func_000E3880(int param_1, char *owner, int **item, int mode)
         item[3] = (int *)0x3000;
 }
 
+void func_000E39C0(void)
+{
+  extern char D_001D7BE0, D_001E5848[];
+  extern int D_00307DF8, D_001E5840;
+  int func_0009CBE0(...);
+  int func_00110060(...);
+  int func_0012E590(...);
+  int func_0012E6D0(...);
+  float func_00131210(float);
+  __declspec(align(16)) float m[16];
+  __declspec(align(16)) float m2[16];
+  float v[3];
+  int obj = func_0009CBE0(&D_001D7BE0);
+  char *owner = *(char **)(obj + 0x110);
+  func_00110060(*(int *)(D_00307DF8 + 0x2c), m);
+  float limit = *(float *)(D_00307DF8 + 0xf8);
+  limit += limit;
+  for (int i = 0; i < D_001E5840; i++) {
+    int **item = ((int ***)(owner + 0x2c4))[i];
+    int mask = (int)item[3];
+    int bit = 1;
+    for (int k = 0; k < 14; k++) {
+      if (mask & bit) {
+        func_00110060(*(int *)((char *)*((int ***)(owner + 0x2c4))[i] + 0x2c), m2);
+        func_0012E590(&m2[12], &D_001E5848[k * 12]);
+        func_0012E6D0(v, &m2[12], &m[12]);
+        if (func_00131210(v[2]) < 100.0f && v[1] > 0.0f && v[1] < limit)
+          ((void (*)(int, float))func_000E30F0)(obj, 0.5f);
+      }
+      bit += bit;
+    }
+  }
+}
+
 void func_000E3B00(int a, char *b)
 {
   extern char D_003227C8;
