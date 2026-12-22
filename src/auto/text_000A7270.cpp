@@ -104,7 +104,6 @@ void _func_000A7270(void)
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-#pragma optimize("p", on)
 void func_000A75D0(void)
 {
   extern void *D_00312B08;
