@@ -162,7 +162,7 @@ void __fastcall _func_00063490(float *self, float *a)
   extern unsigned int D_001E4618;
   extern float D_001D27B0;
   extern void vec3_sub(float *, float *, float *);
-  extern float _func_0012E940(float *);
+  extern float vec3_length(float *);
   extern float _func_0012EB70(float *, float *);
   extern float _func_0012E8C0(float *, float *);
   extern void _func_000633C0(float);
@@ -175,7 +175,7 @@ void __fastcall _func_00063490(float *self, float *a)
   v[0] = ((int *)self)[5];
   v[1] = ((int *)self)[6];
   v[2] = ((int *)self)[7];
-  t = (_func_0012E940(d) - self[0xb]) * self[0xc];
+  t = (vec3_length(d) - self[0xb]) * self[0xc];
   _func_0012EB70(w, d);
   r = _func_0012E8C0(w, (float *)v) * t;
   _func_000633C0(D_001D27B0 / (float)D_001E4618 * r);

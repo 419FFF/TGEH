@@ -316,7 +316,7 @@ void func_00104D10()
     void func_00128A80(int, int, float);
     void func_001100A0(int, int*);
     void vec3_sub(float*, int, int);
-    float func_0012E940(float*);
+    float vec3_length(float*);
 
     int mixer = D_00324BE8;
     if (mixer == 0)
@@ -368,7 +368,7 @@ void func_00104D10()
         func_001100A0(*(int*)(object + 0x2c), &objMatrix);
         func_001100A0(D_00324BD4, &listenerMatrix);
         vec3_sub(delta, objMatrix + 0x30, listenerMatrix + 0x30);
-        float distance = func_0012E940(delta);
+        float distance = vec3_length(delta);
         if (distance >= *(float*)(object + 0x144))
             *(int*)(object + 0x124) = 0;
         else if (distance <= *(float*)(object + 0x140))

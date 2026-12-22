@@ -58,7 +58,7 @@ void _func_00040990(int param_1, int *param_2)
   extern undefined4 D_002EEA94;
   extern undefined4 D_001E3A90;
   int func_0012E750(...);
-  float func_0012E940(...);
+  float vec3_length(...);
   void func_0012ECA0(void *, float);
   extern float D_001D3AE4;
   int func_0012E910(...);
@@ -336,12 +336,12 @@ LAB_00002406:
   (*((undefined4 *)(motion + 332))) = D_001E3A90;
   if (param_2[0x6f] != 0) {
     func_0012E750(param_2 + 0x2c);
-    lVar16 = (float)func_0012E940(param_2 + 0x2c);
+    lVar16 = (float)vec3_length(param_2 + 0x2c);
     ((float *)param_2)[0x7a] = (float)lVar16;
   }
   if (param_2[0x70] != 0) {
     func_0012ECA0(param_2 + 0x2c,0.35f);
-    lVar16 = (float)func_0012E940(param_2 + 0x2c);
+    lVar16 = (float)vec3_length(param_2 + 0x2c);
     ((float *)param_2)[0x7a] = (float)lVar16;
   }
   local_3c0 = D_001E461C * D_001D3AE4;
@@ -863,7 +863,7 @@ LAB_000035e1:
   if (((byte)(*((uint *)(motion + 76))) & 0x40) != 0) {
     func_0012F670(&local_3a0,((undefined1 *)(motion + 168)),param_2 + 4);
     local_39c = 0.0;
-    lVar16 = (float)func_0012E940(&local_3a0);
+    lVar16 = (float)vec3_length(&local_3a0);
     if (((float)D_001D2BF4 < lVar16) &&
        (func_0012ECA0(&local_3a0,(float)((float)D_001D27B0 / lVar16)),
        local_398 < D_001D4814)) {

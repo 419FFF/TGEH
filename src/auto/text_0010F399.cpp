@@ -417,7 +417,7 @@ void func_00110170(int param_1)
   int vec3_sub(...);
   int func_0012ECA0(...);
   int func_0012E5F0(...);
-  float func_0012E940(...);
+  float vec3_length(...);
   int iVar1;
   int *puVar2;
   float local_20[4];
@@ -452,7 +452,7 @@ void func_00110170(int param_1)
     func_0012ECA0(iVar1, 0x3f000000);
     func_0012E5F0(param_1, local_10, local_20);
     func_0012ECA0(param_1, 0x3f000000);
-    *(float *)(param_1 + 0xd8) = func_0012E940(iVar1);
+    *(float *)(param_1 + 0xd8) = vec3_length(iVar1);
   }
 }
 #pragma optimize("", on)

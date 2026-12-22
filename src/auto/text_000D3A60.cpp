@@ -81,7 +81,7 @@ void func_000D44A0(void)
   void func_0012E590(Vec3_000D44A0 *, Vec3_000D44A0 *);
   void vec3_sub(Vec3_000D44A0 *, Vec3_000D44A0 *, Vec3_000D44A0 *);
   float func_0012EB70(Vec3_000D44A0 *, Vec3_000D44A0 *);
-  float func_0012E940(Vec3_000D44A0 *);
+  float vec3_length(Vec3_000D44A0 *);
   void func_0012ECA0(Vec3_000D44A0 *, float);
   int func_001031C0(int, char *);
   void func_00103990(int, int);
@@ -124,11 +124,11 @@ void func_000D44A0(void)
       func_0012E590(&p->vel, &push);
       vec3_sub(&diff, &local, &last);
       func_0012EB70(&dir, &diff);
-      func_0012ECA0(&dir, func_0012E940(&p->vel));
+      func_0012ECA0(&dir, vec3_length(&p->vel));
       func_0012E590(&last, &dir);
       vec3_sub(&dir, &local, &last);
-      len = func_0012E940(&dir);
-      if (func_0012E940(&diff) < len) {
+      len = vec3_length(&dir);
+      if (vec3_length(&diff) < len) {
         D_0031ADB8++;
         p->state = 2;
         func_00103990(func_001031C0(D_0031ACB4, D_001DADD4), 0);

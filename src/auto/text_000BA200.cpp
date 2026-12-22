@@ -77,7 +77,7 @@ void func_000BA3A0(int index)
     float func_00131230(float);
     float func_00131250(float);
     float func_0012E8C0(const float*, const float*);
-    float func_0012E940(const float*);
+    float vec3_length(const float*);
     __m128 alignment = _mm_setzero_ps();
     int offset = index * 0x1f0;
     float damp;
@@ -153,7 +153,7 @@ void func_000BA3A0(int index)
     ((int*)normalized)[0] = ((int*)velocity)[0];
     ((int*)normalized)[2] = *(int*)((char*)&D_003143B8 + offset);
     normalized[1] = 0.0f;
-    double len = func_0012E940(normalized);
+    double len = vec3_length(normalized);
     if (len != D_001D27B8) {
         double inverse = D_001D27B0 / len;
         normalized[0] = (float)(normalized[0] * inverse);

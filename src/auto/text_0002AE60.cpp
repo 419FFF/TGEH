@@ -6,7 +6,7 @@ int func_000F8F40(...);
 void vec3_scale(...);
 void func_00048640(...);
 void func_0012E590(...);
-float func_0012E940(...);
+float vec3_length(...);
 void func_000473B0(...);
 float func_00131760(...);
 float func_00131210(float);
@@ -100,7 +100,7 @@ void func_0002AE60(int obj)
                 s[0] = 0;
         }
         if (*(unsigned char *)(s + 7) & 0x40) {
-            float d = func_0012E940(dir) / *(float *)(obj + 0x38);
+            float d = vec3_length(dir) / *(float *)(obj + 0x38);
             float *a = (float *)(s + 0x19);
             if (D_00313B54 == 5)
                 *a = d + *a;

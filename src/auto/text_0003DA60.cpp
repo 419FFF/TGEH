@@ -74,7 +74,7 @@ void _func_0003DA60(char *a, char *b)
     float *object_get_property(void*, void*, int); void _func_0012F670(float*, float*, void*); float _func_0012EA60(float*);
     float _func_00131610(float, float); float _func_00131210(float); void _func_0012F120(float*);
     void _func_0012FE20(float*, int, float, int); void _func_00011CB0(void*, void*); void _func_000A1D10(int, int, int, void*, float, int);
-    void _func_0012ECA0(float*, float); float _func_0012E940(float*); float _func_0012E910(float*); void _func_0012EC80(float*, float);
+    void _func_0012ECA0(float*, float); float vec3_length(float*); float _func_0012E910(float*); void _func_0012EC80(float*, float);
     void _func_00068F90(void*, float*, void*); void vec3_scale(float*, float*, float); void _func_0002E300();
     void _func_0006D7A0(void*, void*, MoveQuery*); char *_func_0009CC90(void*, void*);
     void _func_0002E000(void*, Vec3f*, Vec3f*, float, int); void _func_0002D3E0(void*, int);
@@ -143,7 +143,7 @@ void _func_0003DA60(char *a, char *b)
     st.unk140 = _D_001E3A90;
     if (*(int*)(b + 0x1bc) || *(int*)(b + 0x1c0)) {
         _func_0012ECA0((float*)(b + 0xb0), 0.35f);
-        *(float*)(b + 0x1e8) = _func_0012E940((float*)(b + 0xb0));
+        *(float*)(b + 0x1e8) = vec3_length((float*)(b + 0xb0));
     }
     float y;
     {
@@ -281,7 +281,7 @@ void _func_0003DA60(char *a, char *b)
     if (st.hit & 0x40) {
         _func_0012F670(r, st.normal, b + 0x10);
         r[1] = 0.0f;
-        float len = _func_0012E940(r);
+        float len = vec3_length(r);
         if (len > 0.05f) {
             _func_0012ECA0(r, 1.0f / len);
             if (r[2] < -0.9f) *(char*)(b + 0x1a9) = 1;

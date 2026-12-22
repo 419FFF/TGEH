@@ -10,7 +10,7 @@ void func_0003BD10(int param_1, int param_2)
 {
   int func_0012F120(...);
   int vec3_sub(...);
-  float func_0012E940(...);
+  float vec3_length(...);
   float func_0012EA60(...);
   int func_001100D0(...);
   int func_00110060(...);
@@ -39,7 +39,7 @@ void func_0003BD10(int param_1, int param_2)
   *(int *)(param_2 + 0x310) = iVar1;
   *(int *)(param_2 + 0x324) = *(int *)(param_2 + 0x414);
   vec3_sub(local_a8, *(int *)(iVar1 + 4) + 0x10, *(int *)(iVar1 + 4));
-  *(float *)(param_2 + 0x318) = func_0012E940(local_a8);
+  *(float *)(param_2 + 0x318) = vec3_length(local_a8);
   local_a8[3] = 0;
   func_0012EA60(local_a8);
   func_001100D0(**(int **)(param_2 + 0x324), param_2 + 0x330);

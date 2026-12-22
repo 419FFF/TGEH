@@ -360,7 +360,7 @@ void func_0013A700(int param_1)
 {
   int vec3_sub(...);
   extern char D_00332B60[], D_00332B50[], D_00332B30[], D_00332B70[];
-  double func_0012E940(...);
+  double vec3_length(...);
   void func_0013A1B0(int, int);
   int func_0012EA60(...);
   double func_0012E8C0(...);
@@ -375,7 +375,7 @@ void func_0013A700(int param_1)
   char local_18[12], local_c[12];
 
   vec3_sub(local_18, param_1 + 0x28, D_00332B60);
-  lVar4 = func_0012E940(local_18);
+  lVar4 = vec3_length(local_18);
   fVar1 = (float)lVar4;
   if (lVar4 < (double)*(float *)(param_1 + 0x5c)) {
     if (*(char *)(param_1 + 0x1d) == '\0') {

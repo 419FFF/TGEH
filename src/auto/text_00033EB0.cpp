@@ -27,7 +27,7 @@ int func_00033EB0(char *entity, char *state)
     void func_001105E0(int, const float *, int);
     void func_00011CB0(char *, const float *);
     void func_0012FCF0(float *, float);
-    float func_0012E940(const float *);
+    float vec3_length(const float *);
     void vec3_scale(float *, const float *, float);
 
     __m128 alignment = _mm_setzero_ps();
@@ -91,7 +91,7 @@ int func_00033EB0(char *entity, char *state)
         movement[1] = 0.0f;
         movement[2] = matrix[6];
         func_0012EA60(movement);
-        float length = func_0012E940((float *)(state + 0xb0));
+        float length = vec3_length((float *)(state + 0xb0));
         vec3_scale((float *)(state + 0xb0), movement, length);
         return mode;
     }
@@ -332,7 +332,7 @@ void __fastcall func_00034B80(char *query, char *state, int object)
     void func_0012F610(float *, const float *);
     void func_0012EE00(float *, const float *, const float *);
     float func_0012E8C0(const float *, const float *);
-    float func_0012E940(const float *);
+    float vec3_length(const float *);
     float func_00131610(float, float);
     float func_00131210(float);
     float func_00131240(float);
@@ -367,7 +367,7 @@ void __fastcall func_00034B80(char *query, char *state, int object)
     b[1] = 1.0f;
     b[2] = 0.0f;
     func_0012EE00(cr, v, b);
-    float angle = func_00131610(func_0012E940(cr), func_0012E8C0(v, b));
+    float angle = func_00131610(vec3_length(cr), func_0012E8C0(v, b));
     if (func_00131210(angle) > D_001D421C && func_00131210(angle) < D_001D4218) {
         float side = func_00131240(v[2] * a[0] - a[2] * v[0]);
         if ((double)D_001D27B8 != (double)side) {

@@ -90,7 +90,7 @@ void func_0009BF40(int o)
  int func_00110170(...); int func_00110060(...); int func_0009BDB0(...); int func_0012F7A0(...);
  int func_0012E5F0(...); int vec3_sub(...); int func_0006B5A0(...);
  void func_0012ECA0(int, float);
- float func_0012E940(...);
+ float vec3_length(...);
  extern char D_001D3CC4;
  char m[0x4c];
  float mn[3], mx[3], p[3], one;
@@ -134,7 +134,7 @@ void func_0009BF40(int o)
  vec3_sub(o + 0x30, mx, mn);
  func_0012ECA0(o + 0x30, 0.5f);
  if (*(char *)(o + 0x14) != 0) func_0006B5A0(o, &D_001D3CC4);
- *(float *)(o + 0x50) = func_0012E940(o + 0x30);
+ *(float *)(o + 0x50) = vec3_length(o + 0x30);
 }
 
 void func_0009C1F0(int param_1, undefined4 param_2)

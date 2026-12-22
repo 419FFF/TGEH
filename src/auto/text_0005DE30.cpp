@@ -24,7 +24,7 @@ double func_0012E9D0(void*);
 void func_0012E5F0(V3*, V3*, V3*);
 char func_00060C20(V3*, V3*, V3*);
 void func_0012E650(V3*, V3*);
-float func_0012E940(V3*);
+float vec3_length(V3*);
 void func_0012ECA0(V3*, float);
 
 #pragma optimize("y", on)
@@ -232,7 +232,7 @@ bool func_0005E4B0()
     if (func_00060C20(&g_cameraPosition, p, 0)) {
         if (func_00060C20(&D_002EEE94, p, p)) {
             func_0012E650(p, &D_002EEE94);
-            float l = func_0012E940(p);
+            float l = vec3_length(p);
             func_0012ECA0(p, (l - D_001D2E24) / l);
             func_0012E5F0(p, &D_002EEE94, p);
             if (!func_00060C20(&g_cameraPosition, p, 0))

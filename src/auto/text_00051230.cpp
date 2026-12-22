@@ -23,7 +23,7 @@ extern char D_001D28FC[];
 void func_0012F7A0(Vec3 *, void *);
 void vec3_sub(Vec3 *, Vec3 *, Vec3 *);
 void func_0012F6D0(Vec3 *, void *);
-float func_0012E940(Vec3 *);
+float vec3_length(Vec3 *);
 float func_0012EA60(Vec3 *);
 void func_0012ECA0(Vec3 *, float);
 void anim_play(char *, int, float, float, float, float);
@@ -81,7 +81,7 @@ void func_00051230(int p1, int p2)
     vec3_sub(&d, &va, &vp);
     func_0012F6D0(&d, ma);
     d.y = 0.0f;
-    len = func_0012E940(&d);
+    len = vec3_length(&d);
     if (len < F32(b, 0x74)) {
         func_0012ECA0(&d, D_001D27B0 / len);
         if (d.z >= F32(b, 0x17c))

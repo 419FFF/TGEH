@@ -85,7 +85,7 @@ void func_0009A460(void)
   int vec3_sub(...);
   int func_0012EB70(...);
   float func_0012E8C0(...);
-  float func_0012E940(...);
+  float vec3_length(...);
   float func_0012E9D0(...);
   int func_00110330(...);
   int *puVar1;
@@ -123,7 +123,7 @@ void func_0009A460(void)
               }
               if (f >= D_001D7298) goto L;
             } else {
-              local_1c = *(float *)(iVar2 + 0x34) / func_0012E940(local_18);
+              local_1c = *(float *)(iVar2 + 0x34) / vec3_length(local_18);
               f = func_0012E9D0(local_18);
               if (f >= D_001D729C) {
                 *(unsigned char *)(iVar2 + 0x10) |= 0x20;

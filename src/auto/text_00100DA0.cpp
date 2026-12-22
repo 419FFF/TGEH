@@ -254,13 +254,13 @@ void func_001019D0(int param_1)
   int func_001100A0(...);
   extern undefined4 D_00324BD4;
   int vec3_sub(...);
-  int func_0012E940(...);
+  int vec3_length(...);
   int local_14;
   undefined1 local_10 [16];
   
   func_001100A0(D_00324BD4,&local_14);
   vec3_sub(local_10,param_1 + 0xe4,local_14 + 0x30);
-  func_0012E940(local_10);
+  vec3_length(local_10);
   return;
 }
 

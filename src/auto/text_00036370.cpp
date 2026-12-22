@@ -74,7 +74,7 @@ void func_00036370(int object, int* state)
     void func_001105E0(...);
     void func_00110000(...);
     void func_0006E280();
-    float func_0012E940(void*);
+    float vec3_length(void*);
     void __fastcall func_00034B80(MovementQuery36370*, int*, int);
     extern char D_001D29E4, D_001D3CB8, D_001D42B8, D_001D4234;
     extern float D_002EE84C, D_001D35F8, D_001D27EC, D_001D29D8;
@@ -175,9 +175,9 @@ void func_00036370(int object, int* state)
         state[0xe5] = 0;
         *(char*)(state + 0x6a) = 1;
     }
-    if (func_0012E940(work.query.normal) > _D_001D2B64)
+    if (vec3_length(work.query.normal) > _D_001D2B64)
         *(float*)(state + 0xc5) *= D_001D29D8;
-    if ((work.query.flags & 0x40) && func_0012E940(work.query.normal) > _D_001D27B8)
+    if ((work.query.flags & 0x40) && vec3_length(work.query.normal) > _D_001D27B8)
         func_00034B80(&work.query, state, object);
     return;
     }

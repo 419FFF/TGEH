@@ -77,7 +77,7 @@ int func_000482B0(unsigned int *p, void *ctx) {
 void func_00048350(int *param_1, float *param_2, float *param_3, int param_4, float param_5)
 {
   int func_0011F270(...);
-  float func_0012E940(...);
+  float vec3_length(...);
   extern float D_001D27B0;
   extern float D_001D27B8;
   extern float D_001D2D4C;
@@ -90,7 +90,7 @@ void func_00048350(int *param_1, float *param_2, float *param_3, int param_4, fl
   float m[4];
 
   func_0011F270(param_1, *(int *)param_2, v, m);
-  len = func_0012E940(m);
+  len = vec3_length(m);
   if (param_4 != 0) {
     if (param_5 < D_001D27B8)
       vec3_scale(param_4, m, D_001D2D4C / len);
@@ -124,14 +124,14 @@ void func_00048510(int *p, float *q, float *out, int n, float v)
 {
   extern float D_001D27B0, D_001E461C, D_001D27B8, D_001D290C;
   int func_0011F270(...);
-  float func_0012E940(...);
+  float vec3_length(...);
   int vec3_scale(int, float*, float);
   float dir[4];
   float len;
   float tmp[4];
   if (((char*)p)[5]) v = (float)-(longdouble)v;
   func_0011F270(*p, *(int*)q, tmp, dir);
-  len = (float)(longdouble)func_0012E940(dir);
+  len = (float)(longdouble)vec3_length(dir);
   if (n) vec3_scale(n, dir, (float)((longdouble)D_001D27B0 / len));
   out[0] = (float)(longdouble)tmp[0]; ((int*)out)[1] = ((int*)tmp)[1]; ((int*)out)[2] = ((int*)tmp)[2];
   v = (float)((longdouble)D_001E461C / len * v + *q);

@@ -11,7 +11,13 @@ void func_0012F610(float*, float);
 void func_0012F6D0(float*, int);
 float func_00131210(float);
 extern float D_001E7D68;
-void _func_001238E0(float *a, int n, void *b, char c) { }
+void func_001238E0(float *a, unsigned int n, float *b, char c)
+{
+  void func_00137AB0(void);
+  void func_0013BF80(void);
+  func_00137AB0();
+  func_0013BF80();
+}
 
 void _func_00123E40(int a, int b, float *c, float *d)
 {
@@ -267,7 +273,7 @@ void func_00124570(int *param_1, int param_2)
   int func_0012F810(...);
   extern char D_003292F0, D_00329280;
   double func_0012E8E0(...);
-  double func_0012E940(...);
+  double vec3_length(...);
   extern unsigned D_00331508;
   extern int* D_003311D8[];
   int* func_00116A90(...);
@@ -296,7 +302,7 @@ void func_00124570(int *param_1, int param_2)
     else break;
   } while (i < 6);
   if (i >= 6) return;
-  f = (float)func_0012E940(local_10);
+  f = (float)vec3_length(local_10);
   if ((((char*)p)[0x13] & 0x10) || (double)f <= (double)*(float*)&p[2]) {
     e = *p;
     s = 0;

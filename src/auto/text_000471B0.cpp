@@ -257,7 +257,7 @@ unsigned enemy_sense_player(int p1, float *p2, float p3, float p4, unsigned char
  extern int g_player;
  int func_00110060(...), func_0012F7A0(...), vec3_sub(...);
  int func_0012ECA0(char *, float);
- float func_00131210(float), func_0012E940(...), func_0012E8C0(...), func_00131610(float, float);
+ float func_00131210(float), vec3_length(...), func_0012E8C0(...), func_00131610(float, float);
  char func_00011D20(...);
  float ex, ey, dist, dot, ang, z3, lim, y2;
  float va[3]; float vb[3]; char d[12]; char m90[32]; char m70[32]; char m50[76];
@@ -278,7 +278,7 @@ unsigned enemy_sense_player(int p1, float *p2, float p3, float p4, unsigned char
  ang = vb[1] - p4;
  y2 = func_00131210(ang - va[1]);
  vec3_sub(d, vb, va);
- dist = func_0012E940(d);
+ dist = vec3_length(d);
  func_0012ECA0(d, D_001D27B0 / dist);
  dot = func_0012E8C0(m70, d);
  if (**(int **)(g_player + 0x110) == 5 && (flags & 1)) y2 = 0;
@@ -287,7 +287,7 @@ unsigned enemy_sense_player(int p1, float *p2, float p3, float p4, unsigned char
  va[1] = 0; vb[1] = 0;
  vec3_sub(d, vb, va);
  if (*(float *)(p1 + 0xf8) <= y2) {
-  float len = func_0012E940(d);
+  float len = vec3_length(d);
   float q = func_00131610(y2, len);
   if (q < D_001D4DFC) r = 0x20;
  } else r = 0x20;
@@ -310,7 +310,7 @@ float __cdecl _func_00047C90(int a, float f, int *out)
 {
     int _func_00110060(...), _func_0012F7A0(...), vec3_sub(...);
     void vec3_scale(int *, float *, float);
-    float _func_0012E940(...);
+    float vec3_length(...);
     extern int g_player;
     extern float _D_001D27B0;
     float len;
@@ -328,7 +328,7 @@ float __cdecl _func_00047C90(int a, float f, int *out)
     _func_0012F7A0(q, m2);
     q[1] = q[1] - f;
     vec3_sub(v, q, p);
-    len = _func_0012E940(v);
+    len = vec3_length(v);
     if (out) vec3_scale(out, v, _D_001D27B0 / len);
     return len;
 }

@@ -452,7 +452,7 @@ void func_000CC8A0(void)
 {
   extern int D_00307D08, D_00313AD0, D_00313B34;
   extern float D_0031AA0C, D_0031AA10;
-  float func_0012E940(V3f *);
+  float vec3_length(V3f *);
   int func_0012ECA0(V3f *, float);
   int func_0012E590(float *, V3f *);
   V3f v;
@@ -463,7 +463,7 @@ void func_000CC8A0(void)
   v.z = 0.0f;
   v.x = x;
   v.y = y;
-  len = func_0012E940(&v);
+  len = vec3_length(&v);
   if (len < 0.0001f)
     return;
   func_0012ECA0(&v, len * len * 10.0f);

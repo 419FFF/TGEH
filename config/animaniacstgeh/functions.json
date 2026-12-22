@@ -562474,6 +562474,7 @@
   "func_0010F73E": "XcHMAC",
   "func_0010F744": "DbgPrint",
   "func_0012E6D0": "vec3_sub",
+  "func_0012E940": "vec3_length",
   "func_0012ED20": "vec3_scale",
   "func_0013E3F4": "__ftol2",
   "func_001480BA": "RtlUnwind"

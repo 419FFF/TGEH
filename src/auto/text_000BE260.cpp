@@ -272,7 +272,7 @@ extern void __cdecl _func_0012E650(void *, void *);
 extern void __cdecl vec3_sub(void *, void *, void *);
 extern float __cdecl _func_00131610(float, float, int);
 extern void __cdecl _func_0012FE20(void *, int, float, int);
-extern float __cdecl _func_0012E940(void *);
+extern float __cdecl vec3_length(void *);
 extern void __cdecl _func_0012F0F0(void *);
 extern void __cdecl _func_0012EA60(void *);
 extern void __cdecl vec3_scale(void *, void *, int);
@@ -328,8 +328,8 @@ found:
       _func_0012FE20(m1, 0, ang, 0);
     _func_001105E0(*(int *)(list[i + 1] + 0x2c), m1, 0);
     _func_00110000(*(int *)(list[i + 1] + 0x2c));
-    if ((long double)_func_0012E940(f) > (long double)D_001D35F8)
-      _func_0012E940(f);
+    if ((long double)vec3_length(f) > (long double)D_001D35F8)
+      vec3_length(f);
     _func_0012F0F0(m4);
     _func_0012FE20(m4, 0, ang, 0);
     _func_0012F610(f, m4);

@@ -213,7 +213,7 @@ extern float D_001D3ADC,D_001D27EC,D_001D27B8;
 extern void __cdecl func_00011CB0(void*,int);
 extern void __cdecl func_0008D760(int,void*);
 extern void __cdecl vec3_sub(void*,float*,float*);
-extern float __cdecl func_0012E940(void*);
+extern float __cdecl vec3_length(void*);
 extern int __cdecl func_00131460(float);
 extern float __cdecl func_0012EA60(void*);
 extern void __cdecl func_0012ECA0(void*,int);
@@ -245,7 +245,7 @@ void _func_0008E590(float *param_1,float *param_2,float *param_3,char param_4)
     local_68 = *(float *)(iVar1 + 0x50);
     func_0008D760(unaff_EDI[5],local_a0);
     vec3_sub(local_b0,param_3,param_2);
-    lVar2 = (long double)func_0012E940(local_b0);
+    lVar2 = (long double)vec3_length(local_b0);
     iVar1 = func_00131460((float)(lVar2 * (long double)D_001D3ADC + (long double)D_001D27EC));
     func_0012EA60(local_b0);
     local_ac = 0;

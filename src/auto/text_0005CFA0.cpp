@@ -126,7 +126,7 @@ bool _func_0005D690(int *p, int q)
 extern void vec3_scale(void *, void *, float);
 extern void func_0012E590(void *, void *);
 extern void func_0012ECA0(void *, float);
-extern float func_0012E940(void *);
+extern float vec3_length(void *);
 extern void func_0005D5D0(int *);
 extern bool _func_0005D690(int *p, int q);
 extern float _D_001D27B0;
@@ -155,7 +155,7 @@ void _func_0005D780(int *p, int *out)
             if (hit) {
                 func_0012ECA0(t, s);
                 func_0012E590(t, (void *)(*p + 0x20));
-                if (func_0012E940(t) < func_0012E940(out)) {
+                if (vec3_length(t) < vec3_length(out)) {
                     out[0] = t[0]; out[1] = t[1]; out[2] = t[2];
                 }
             } else {
@@ -170,7 +170,7 @@ void _func_0005D780(int *p, int *out)
             if (hit) {
                 func_0012ECA0(t, s);
                 func_0012E590(t, (void *)*p);
-                if (func_0012E940(t) < func_0012E940(out)) {
+                if (vec3_length(t) < vec3_length(out)) {
                     out[0] = t[0]; out[1] = t[1]; out[2] = t[2];
                 }
             } else {
@@ -180,9 +180,9 @@ void _func_0005D780(int *p, int *out)
             }
         }
         if (!hit) {
-            la = func_0012E940((void *)*p);
-            lb = func_0012E940((void *)(*p + 0x10));
-            lc = func_0012E940((void *)(*p + 0x10));
+            la = vec3_length((void *)*p);
+            lb = vec3_length((void *)(*p + 0x10));
+            lc = vec3_length((void *)(*p + 0x10));
             if (lb > la && lc > la) src = (int *)*p;
             else if (lc > lb) src = (int *)(*p + 0x10);
             else src = (int *)(*p + 0x20);

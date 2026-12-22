@@ -277,7 +277,7 @@ unsigned char _func_00044020(int param_1, int param_2, float *param_3)
 {
   int func_000471B0(...); int func_00106070(...); int func_00106410(...); int vec3_sub(...); float func_00131210(int);
   extern float D_001D27B8, D_001D27B0, D_001D2D4C;
-  int func_0012ECA0(...); int func_0012E590(...); int func_00106080(...); int func_00106340(...); float func_0012E940(...);
+  int func_0012ECA0(...); int func_0012E590(...); int func_00106080(...); int func_00106340(...); float vec3_length(...);
   char func_00106150(...); int func_00043A00(...); int func_00047040(...);
   float fVar1, local_c, local_10, local_18[2], f1;
   bool bVar2;
@@ -349,7 +349,7 @@ unsigned char _func_00044020(int param_1, int param_2, float *param_3)
               iVar5 = param_2 + 0x71c;
               vec3_sub(iVar5, param_3, param_2 + 0x13c);
               *(int *)(param_2 + 0x720) = 0;
-              len = func_0012E940(iVar5);
+              len = vec3_length(iVar5);
               *(float *)(param_2 + 0x728) = len;
               *(int *)(param_2 + 0x72c) = 0;
               func_0012ECA0(iVar5, D_001D27B0 / len);

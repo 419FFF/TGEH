@@ -9,7 +9,7 @@ float func_0012E8C0(void *a, void *b);
 extern void vec3_scale(void *, void *, float);
 extern void func_0012E590(void *, void *);
 extern void func_0012ECA0(void *, float);
-extern float func_0012E940(void *);
+extern float vec3_length(void *);
 extern void func_0005D5D0(int *);
 extern bool _func_0005D690(int *p, int q);
 extern float _D_001D27B0;
@@ -56,7 +56,7 @@ void func_0005DC60(void)
   extern float D_001D27B0;
   extern float D_001D27FC;
   extern float D_001D2BB4;
-  float func_0012E940(void *);
+  float vec3_length(void *);
   void func_0012ECA0(void *, float);
   extern int D_002EEF0C;
   extern int g_cameraPosition;
@@ -72,7 +72,7 @@ void func_0005DC60(void)
     x.b = D_002EEF0C;
     x.c = D_002EEF10;
     x.d = D_002EEF14;
-    v = func_0012E940(&x);
+    v = vec3_length(&x);
     func_0012ECA0(&x, (D_001D27FC + v) / v);
     if (!func_00060B60(&D_002EEE94, &x, 0))
     {
@@ -87,11 +87,11 @@ void func_0005DC60(void)
 
 void func_0005DD10(void) {
  int vec3_sub(...); extern int g_cameraPosition,D_002EEE94;
- float func_0012E940(...); extern float D_002EEEAC,D_001D27B8;
+ float vec3_length(...); extern float D_002EEEAC,D_001D27B8;
  float func_0012EA60(int); void func_0012ECA0(void *, float); int func_0012E590(...); extern int D_002EEECC;
  float v; char local[16];
  vec3_sub(local,&D_002EEE94,&g_cameraPosition);
- v=func_0012E940(local)-D_002EEEAC;
+ v=vec3_length(local)-D_002EEEAC;
  func_0012EA60((int)local);
  if (v<D_001D27B8) func_0012ECA0(local,v*0.32f);
  else func_0012ECA0(local,v*0.08f);

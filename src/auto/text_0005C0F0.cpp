@@ -154,7 +154,7 @@ void func_0005C500(int *p)
 
 #pragma optimize("y", on)
 #pragma optimize("p", off)
-void _func_0005C520(int p1,float* p2,int p3,char p4,int p5,int p6){extern float D_001D27B0,D_001D2A28;float _func_0012E940(int);int _func_001313C0(float);void _func_0005BFE0(int,int,int,int);void vec3_scale(char*,int,float);void _func_0012E590(int,char*);void _func_0005C0F0(int,int,float);if(*(char*)(p1+0x18))return;*(float*)(p1+4)=(double)*p2+(double)*(float*)(p1+4);float length=_func_0012E940(p1);unsigned n=_func_001313C0((double)length/(double)p2[1]*D_001D2A28)+1;if(p4){*(int*)(p1+0x10)=0;_func_0005BFE0(p1,p5,p3,p6);}if(n>0){float step=D_001D27B0/(float)n;for(;n>0;n--){char tmp[12];vec3_scale(tmp,p1,step);_func_0012E590(p3,tmp);_func_0005C0F0(p1,p3,p2[1]);}}}
+void _func_0005C520(int p1,float* p2,int p3,char p4,int p5,int p6){extern float D_001D27B0,D_001D2A28;float vec3_length(int);int _func_001313C0(float);void _func_0005BFE0(int,int,int,int);void vec3_scale(char*,int,float);void _func_0012E590(int,char*);void _func_0005C0F0(int,int,float);if(*(char*)(p1+0x18))return;*(float*)(p1+4)=(double)*p2+(double)*(float*)(p1+4);float length=vec3_length(p1);unsigned n=_func_001313C0((double)length/(double)p2[1]*D_001D2A28)+1;if(p4){*(int*)(p1+0x10)=0;_func_0005BFE0(p1,p5,p3,p6);}if(n>0){float step=D_001D27B0/(float)n;for(;n>0;n--){char tmp[12];vec3_scale(tmp,p1,step);_func_0012E590(p3,tmp);_func_0005C0F0(p1,p3,p2[1]);}}}
 #pragma optimize("", on)
 void func_0005C5E0(int param_1)
 {

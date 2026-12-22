@@ -246,7 +246,7 @@ int func_00046900(char *param_1, int *param_2, int *param_3, float param_4)
   float func_0012E780(...);
   void func_00105F20(...);
   void vec3_sub(...);
-  float func_0012E940(...);
+  float vec3_length(...);
   int func_00026F50(...);
   int func_00026EA0(...);
   int iVar1;
@@ -324,7 +324,7 @@ int func_00046900(char *param_1, int *param_2, int *param_3, float param_4)
         local_10 = 0.0f;
         vec3_sub(&local_28, param_3, &local_14);
         local_24 = 0;
-        func_0012E940(&local_28);
+        vec3_length(&local_28);
         *(float *)(param_1 + 0x5d4) = local_14;
         *(float *)(param_1 + 0x5d8) = local_10;
         *(float *)(param_1 + 0x5dc) = local_c;

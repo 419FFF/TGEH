@@ -50,7 +50,7 @@ void _func_00027E00(void* arg)
     void _func_00110060(void*, void*); void _func_0005C500(void*, int, void*, float); void _func_0012ECA0(void*, float); float _func_00131760(void);
     float _func_0012EA60(void*); float _func_0012E8C0(void*, void*); void vec3_scale(void*, void*, float); void _func_001105E0(void*, void*, int);
     void _func_0005C520(void*, void*, void*, int, int, int); float _func_0012E7B0(void*, void*); void _func_0005C5E0(void*); void _func_0012F7A0(void*, void*);
-    float _func_0012E940(void*); void _func_0011C3E0(void*); char *_func_000F8F40(void*); void _func_0011C3B0(void*, void*, void*);
+    float vec3_length(void*); void _func_0011C3E0(void*); char *_func_000F8F40(void*); void _func_0011C3B0(void*, void*, void*);
     char *p = (char*)arg;
     char *obj; char *a; char *b; float r; float f;
     float v[3]; float w[3]; __declspec(align(16)) float m[16]; float o[3]; float pos[3]; float d;
@@ -271,7 +271,7 @@ done8:
         _func_001100A0(obj, &b);
         _func_0012F7A0(w, b);
         d = _func_0012E7B0(v, w);
-        if (_func_0012E940(g_player + 0xf4) + *(float*)(*(char**)(p + 0x2c) + 0xd8) <= d) {
+        if (vec3_length(g_player + 0xf4) + *(float*)(*(char**)(p + 0x2c) + 0xd8) <= d) {
             _func_0011C3E0(p);
             _func_0011C3B0(_func_000F8F40(*(void**)(p + 0x2c)) + 0x2b8, p, p);
             for (i = 0; i < *(unsigned int*)(*(char**)(p + 0x1c) + 0x14); i++)
