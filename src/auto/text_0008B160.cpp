@@ -1,5 +1,7 @@
 /* 19 functions from 0x0008B160 to 0x0008C11F, found by Ghidra. */
 #include "common.h"
+struct MeshPart_8BFB0 { char pad0[0x20]; int f20; char pad24[0x34]; };
+struct Mesh_8BFB0 { char pad0[0x50]; int *f50; int f54[0x42]; unsigned int count; MeshPart_8BFB0 *parts; };
 #include "ghidra.h"
 static unsigned int D_002FE018,D_002FE024;
 
