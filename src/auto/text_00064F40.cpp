@@ -36,6 +36,8 @@ struct Grid_658A0 {
 /* this file's own state: static, so stores to it never alias pointer reads */
 static int D_002F770C;
 static float D_002F7710;
+static float D_002F76FC;
+static int D_002F7714;
 
 void func_00064F40(void)
 {
