@@ -206,7 +206,7 @@ void func_00040390(int param_1)
   int func_0009C590(...);
   int func_0009D3E0(...);
   int func_0002D030(...);
-  extern int D_00307D0C, D_002EEEE4, D_002EEEB8;
+  extern int D_00307D0C, D_002EEEE4, g_cameraLedgeBlend;
   int object_get_property(...);
   int anim_play(...);
   extern char D_00307D6C, D_002EDCD0, D_002EE758;
@@ -287,7 +287,7 @@ void func_00040390(int param_1)
   o[0x71] = -1;
   *((char *)o + 0x1aa) = 1;
   D_002EEEE4 = 0;
-  D_002EEEB8 = 0;
+  g_cameraLedgeBlend = 0;
   r = (int *)object_get_property(param_1, &D_001D2968, 0);
   anim_play(param_1 + 100, 1, r[0], r[1], r[2], 0);
   D_00307D6C = 0;

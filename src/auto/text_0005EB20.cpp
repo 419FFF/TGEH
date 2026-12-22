@@ -22,7 +22,7 @@ void camera_update(char param_1)
   extern float D_001D290C;
   int func_0005D410(float, float *, float *);
   extern float D_002EEEE4;
-  extern float D_002EEEB8;
+  extern float g_cameraLedgeBlend;
   extern float D_001D27B8;
   void vec3_sub(float *, float *, float *);
   int func_0012EDC0(...);
@@ -111,18 +111,18 @@ void camera_update(char param_1)
   case 0x1c:
     D_002EEEE4 = out[1];
   case 0x1d:
-    if (D_002EEEB8 < D_001D27B0)
-      D_002EEEB8 = D_002EEEB8 + D_001D2BF4;
+    if (g_cameraLedgeBlend < D_001D27B0)
+      g_cameraLedgeBlend = g_cameraLedgeBlend + D_001D2BF4;
     else
-      D_002EEEB8 = 1.0f;
-    out[1] = D_002EEEE4 - (D_002EEEE4 - (*(float *)(obj + 0x34) + 50.0f)) * D_002EEEB8;
+      g_cameraLedgeBlend = 1.0f;
+    out[1] = D_002EEEE4 - (D_002EEEE4 - (*(float *)(obj + 0x34) + 50.0f)) * g_cameraLedgeBlend;
     break;
   default:
-    if (D_002EEEB8 > D_001D27B8) {
-      D_002EEEB8 = D_002EEEB8 - D_001D2BF4;
-      out[1] = out[1] - (out[1] - (*(float *)(obj + 0x34) + 50.0f)) * D_002EEEB8;
+    if (g_cameraLedgeBlend > D_001D27B8) {
+      g_cameraLedgeBlend = g_cameraLedgeBlend - D_001D2BF4;
+      out[1] = out[1] - (out[1] - (*(float *)(obj + 0x34) + 50.0f)) * g_cameraLedgeBlend;
     } else {
-      D_002EEEB8 = 0.0f;
+      g_cameraLedgeBlend = 0.0f;
       vec3_sub(a, &D_002EEE94, &g_cameraPosition);
       b[0] = 0.0f; b[1] = 1.0f; b[2] = 0.0f;
       func_0012EDC0(a, b);
