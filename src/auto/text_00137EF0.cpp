@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <string.h>
+#include "render_state.h"
 
 extern "C" void (__stdcall * __imp__RtlEnterCriticalSection)(void*);
 extern "C" void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
