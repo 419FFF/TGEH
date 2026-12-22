@@ -119,58 +119,91 @@ void func_000F61E0(int object)
 
 void func_000F6210(int p1)
 {
- extern int D_00324924; extern int D_003248C4; extern unsigned int D_003268B0; extern char D_001D2E7C[], D_001DCEA0[];
- int func_0011B4F0(...); int func_0011BDD0(...); int func_00110330(...);
- int stk[100];
- unsigned int n, i;
- int *node;
- D_00324924 = *(int*)(p1+0x2c);
- n = 0;
- for (node = *(int**)(D_00324924+0x28); node != 0; node = (int*)node[3]) {
-  int *c = *(int**)(*(int*)node+0x28);
-  while (c != 0) {
-   int v = *c;
-   c = (int*)c[3];
-   stk[n] = v;
-   n++;
-  }
-  if (func_0011B4F0(*(int*)(*node+0x38), D_001D2E7C) == 0) {
-   stk[n] = *node;
-   n++;
-  }
- }
- i = 0;
- D_003248C4 = 0;
- D_00324924 = 0;
- if (n > 0) {
-  do {
-   int o = stk[i];
-   if (*(unsigned char*)(o+0x22) == D_003268B0) {
-    if (func_0011B4F0(*(int*)(o+0x38), D_001DCEA0) == 0) D_003248C4 = o;
-    if (func_0011B4F0(*(int*)(o+0x38), D_001D2E7C) == 0) D_00324924 = o;
-   }
-   i++;
-  } while (i < n);
-  if (D_00324924 != 0 && D_003248C4 != 0) {
-   int *pp = (int*)(D_003248C4 + 0xe0);
-   int r = func_0011BDD0(*(int*)(D_003248C4+0xe0), 0);
-   if (r != 0) {
-    unsigned int k = 0;
-    int off = 0;
-    *(unsigned short*)(r+6) = *(unsigned short*)(r+4);
-    if (*(unsigned short*)(r+4) > 0) {
-     do {
-      int t = *(int*)(off + 0x28 + *(int*)(r+8));
-      if (t != 0) *(int*)(t+0x54) = 0;
-      k++;
-      off += 0x30;
-     } while (k < *(unsigned short*)(r+4));
+  extern int D_00324924;
+  extern int D_003248C4;
+  extern unsigned int D_003268B0;
+  extern char D_001D2E7C[];
+  extern char D_001DCEA0[];
+  int func_0011B4F0(...);
+  int func_0011BDD0(...);
+  int func_00110330(...);
+  struct Node
+  {
+    int obj;
+    int pad[2];
+    Node *next;
+  };
+  struct Part
+  {
+    char pad[0x28];
+    int tex;
+    int pad2;
+  };
+  struct Model
+  {
+    int pad;
+    unsigned short count;
+    unsigned short active;
+    Part *parts;
+  };
+  int stk[100];
+  unsigned int n;
+  unsigned int i;
+  Node *node;
+  Node *c;
+  n = 0;
+  D_00324924 = *((int *) (p1 + 0x2c));
+  for (node = *((Node **) (D_00324924 + 0x28)); node != 0; node = node->next)
+  {
+    for (c = *((Node **) (node->obj + 0x28)); ((((((((((c != 0) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF; c = c->next)
+    {
+      stk[n++] = c->obj;
     }
-   }
-   *(short*)(*pp + 0x2a) = *(short*)(*pp + 0x2a) - 1;
-   func_00110330(D_00324924, 0);
+
+    if (func_0011B4F0(*((int *) (node->obj + 0x38)), D_001D2E7C) == 0)
+    {
+      stk[n++] = node->obj;
+    }
   }
- }
+
+  D_003248C4 = 0;
+  D_00324924 = 0;
+  for (i = 0; i < n; i++)
+  {
+    int o = stk[i];
+    if ((*((unsigned char *) (o + 0x22))) == D_003268B0)
+    {
+      if (func_0011B4F0(*((int *) (o + 0x38)), D_001DCEA0) == 0)
+      {
+        D_003248C4 = o;
+      }
+      if (func_0011B4F0(*((int *) (o + 0x38)), D_001D2E7C) == 0)
+      {
+        D_00324924 = o;
+      }
+    }
+  }
+
+  if ((D_00324924 != 0) && (D_003248C4 != 0))
+  {
+    int *pp = (int *) (D_003248C4 + 0xe0);
+    Model *r = (Model *) func_0011BDD0(*pp, 0);
+    if (r != ((unsigned int) 0))
+    {
+      unsigned int k;
+      r->active = r->count;
+      for (k = 0; k < r->count; k++)
+      {
+        if (r->parts[k].tex != 0)
+        {
+          *((int *) (r->parts[k].tex + 0x54)) = 0;
+        }
+      }
+
+    }
+    --(*((unsigned short *) ((*pp) + 0x2a)));
+    func_00110330(D_00324924, 0);
+  }
 }
 
 void __cdecl _func_000F6360(void) { extern int _D_00324924,_D_003248C4; extern int __cdecl _func_0011BDD0(int,int); extern void __cdecl _func_00110330(int,int); int *p; int r; unsigned int i; int j; if(!_D_00324924||!_D_003248C4)goto done; p=(int *)(_D_003248C4+0xe0); r=_func_0011BDD0(*p,0); if(r){ *(unsigned short *)(r+6)=0; for(i=0;i<*(unsigned short *)(r+4);i++){ j=*(int *)(*(int *)(r+8)+0x28+i*0x30); if(j)*(int *)(j+0x54)=1; } } *(short *)(*p+0x2a)-=1; _func_00110330(_D_00324924,1); done:_D_00324924=0;_D_003248C4=0; }
