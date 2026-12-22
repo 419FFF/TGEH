@@ -160,47 +160,46 @@ void func_000638D0(void)
 {
   extern int g_player;
   extern int D_002F7308, D_002F7310;
-  extern int D_002EF508[][0x7e];
-  extern int D_002EF5FC[];
+  extern char D_002EF5FC[], D_002EF508[];
   void _func_00063270(int *);
   char func_000679D0(...);
   int func_0005CCC0(...);
-  int position[4];
+  int *state;
   int i, j;
-  int *record;
-  int *object;
-  int *state = *(int **)(g_player + 0x110);
+  int *record, *object;
+  int position[4];
 
-  if (*state == 0x1c || *state == 0x1d)
-    return;
-  _func_00063270(position);
-  i = 0;
-  if (i < D_002F7308) {
-    record = D_002EF5FC;
-    do {
-      j = 0;
-      if (j < *record) {
-        object = record - 0x3c;
-        do {
-          *(char *)(record + 1) = 0;
-          if (func_000679D0(*object, position)) {
-            *(char *)(record + 1) = 1;
-            goto found;
-          }
-          if (*(char *)(record + 1))
-            goto found;
-          j++;
-          object++;
-        } while (j < *record);
-      }
-      i++;
-      record += 0x7e;
-    } while (i < D_002F7308);
+  state = *(int **)(g_player + 0x110);
+  if (*state != 0x1c && *state != 0x1d) {
+    _func_00063270(position);
+    i = 0;
+    if (0 < D_002F7308) {
+      record = (int *)D_002EF5FC;
+      do {
+        j = 0;
+        if (0 < *record) {
+          object = record - 0x3c;
+          do {
+            *(char *)(record + 1) = 0;
+            if (func_000679D0(*object, position) != 0) {
+              *(char *)(record + 1) = 1;
+              goto found;
+            }
+            if (*(char *)(record + 1) != 0)
+              goto found;
+            j++;
+            object++;
+          } while (j < *record);
+        }
+        i++;
+        record += 0x7e;
+      } while (i < D_002F7308);
+    }
   }
   return;
 found:
   func_0005CCC0(0x17);
-  _func_00063690((int *)D_002EF508[i][0]);
+  _func_00063690(*(int **)(D_002EF508 + i * 0x1f8));
   D_002F7310 = i;
 }
 
