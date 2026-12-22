@@ -62,8 +62,6 @@ void _func_000F3460(void)
     int old;
     int base;
     short sv;
-    const char *s;
-    const char *p;
 
     old = D_003246F8;
     func_000EEFD0();
@@ -93,28 +91,16 @@ void _func_000F3460(void)
             D_003246F8 = D_0032466C[D_003246F8 * 5];
         }
         if (old != D_003246F8) {
-            extern int D_003246EC;
             switch (D_003246F8) {
-            case 0: func_000ED750(4); return;
-            case 1: s = D_001DCA00; break;
-            case 2: s = D_001DCA24; break;
-            case 3: func_000ED750(2); return;
-            case 4: s = D_001DC9F0; break;
-            case 5: func_000ED750(8); return;
-            case 6: s = D_001DCA10; break;
-            case 7: func_000ED750(1); return;
-            default: return;
+            case 0: func_000ED750(4); break;
+            case 1: func_000ED750(0x100); break;
+            case 2: func_000ED750(0x40); break;
+            case 3: func_000ED750(2); break;
+            case 4: func_000ED750(0x80); break;
+            case 5: func_000ED750(8); break;
+            case 6: func_000ED750(0x200); break;
+            case 7: func_000ED750(1); break;
             }
-            D_00324650 = get_localized_string(s);
-            p = D_00324650;
-            while (*p++) {}
-            D_00324648 = p - (D_00324650 + 1);
-            D_0032464C = 0;
-            *(int *)&D_0032465C = 0x43250000;
-            *(int *)&D_00324654 = 0x43f28000;
-            *(int *)&D_00324658 = 0x43f28000;
-            *(int *)&D_00324660 = 0x43f28000;
-            D_00324664 = 0;
         }
     }
 }
