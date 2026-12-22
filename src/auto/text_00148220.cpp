@@ -155,11 +155,9 @@ void func_001489A0(int *obj, int amount, int mode)
     unsigned cap;
     unsigned delta;
     unsigned pos;
-    volatile unsigned chunk;
-    int size;
+    unsigned size;
     void *buf;
     int sum;
-    int hdr;
 
     old = obj[3];
     switch (mode) {
@@ -177,32 +175,29 @@ void func_001489A0(int *obj, int amount, int mode)
         obj[3] = (int)((*(unsigned int *)(*obj + 0xc) & 0x7fffffff) - (unsigned int)amount);
         break;
     }
-    hdr = *(int *)(*obj + 0xc);
-    if (hdr < 0) {
+    if (*(unsigned int *)(*obj + 0xc) & 0x80000000) {
         delta = (unsigned int)obj[3] - (unsigned int)old;
         obj[3] = old;
-        if (delta != 0) {
-            do {
-                pos = (unsigned int)obj[3];
-                if ((pos & 0x1ffff) == 0) {
-                    _func_0013AF50(*(unsigned int *)(obj[1] + 0x82c));
-                    _func_00131EB0(*(int *)obj[1], obj[4], 0);
-                    func_00131D60(*(int *)obj[1], &size, 4);
-                    func_00117100();
-                    buf = _func_00116A90(size, 1, 1);
-                    func_00117130();
-                    func_00131D60(*(int *)obj[1], buf, size);
-                    obj[4] = obj[4] + size + 4;
-                    _func_0013AF70(*(unsigned int *)(obj[1] + 0x82c));
-                    func_001480C0(buf, obj[2]);
-                    _func_00116FB0(buf);
-                }
-                chunk = 0x20000u - (pos & 0x1ffffu);
-                if (chunk > delta)
-                    chunk = delta;
-                delta -= chunk;
-                obj[3] += (int)chunk;
-            } while (delta > 0);
+        while (delta > 0) {
+            pos = (unsigned int)obj[3] & 0x1ffff;
+            if (pos == 0) {
+                _func_0013AF50(*(unsigned int *)(obj[1] + 0x82c));
+                _func_00131EB0(*(int *)obj[1], obj[4], 0);
+                func_00131D60(*(int *)obj[1], &size, 4);
+                func_00117100();
+                buf = _func_00116A90(size, 1, 1);
+                func_00117130();
+                func_00131D60(*(int *)obj[1], buf, size);
+                obj[4] += size + 4;
+                _func_0013AF70(*(unsigned int *)(obj[1] + 0x82c));
+                func_001480C0(buf, obj[2]);
+                _func_00116FB0(buf);
+            }
+            size = 0x20000 - pos;
+            if (size > delta)
+                size = delta;
+            delta -= size;
+            obj[3] += size;
         }
     }
 }
@@ -216,7 +211,12 @@ unsigned char _func_00148AF0(unsigned int* p) { return p[3] >= (*(unsigned int*)
 
 void func_00148B10(int param_1) { int func_00116FB0(...); func_00116FB0(*(undefined4 *)(param_1+8)); func_00116FB0(param_1); }
 
-unsigned long long _func_00148B30(unsigned int a,unsigned int b,unsigned char c) { if(c>=64)return 0; if(c>=32)return (unsigned long long)(b>>(c&31)); return ((unsigned long long)(b>>(c&31))<<32) | ((a>>(c&31)) | (b<<(32-(c&31)))); }
+unsigned __int64 __fastcall _func_00148B30(unsigned char count, unsigned __int64 value)
+{
+    if (count < 64)
+        return value >> count;
+    return 0;
+}
 
 unsigned long long __stdcall func_00148B50(unsigned int a,unsigned int b,unsigned int c,unsigned int d)
 {
@@ -237,9 +237,44 @@ unsigned short *func_00148BC5(const unsigned short *wcs1,const unsigned short *w
  }
  return 0;
 }
-#pragma optimize("", on)
-int _func_00148C23(void) {
-    // Logic to be filled in after analyzing the assembly/brief.
-    return 0;
+#pragma optimize("s", on)
+double _func_00148C23(double x)
+{
+  extern char _D_0000FFFF;
+  extern unsigned int _D_002EADF0;
+  extern unsigned int _func_001434F3(unsigned int, unsigned int);
+  extern int _func_00142D56(double);
+  extern double _func_001433E9(int, double, unsigned int);
+  extern double _func_0014343C(int, int, double, double, unsigned int);
+  extern double _func_00146337(double);
+  unsigned int mask = (unsigned int)&_D_0000FFFF;
+  unsigned int cw = _func_001434F3(_D_002EADF0, mask);
+  double r;
+  if ((*((unsigned short *)&x + 3) & 0x7ff0) == 0x7ff0)
+  {
+    switch (_func_00142D56(x))
+    {
+      case 1:
+      case 2:
+        _func_001434F3(cw, mask);
+        return x;
+      case 3:
+        return _func_001433E9(0xb, x, cw);
+      default:
+        return _func_0014343C(8, 0xb, x, x + 1.0, cw);
+    }
+  }
+  r = _func_00146337(x);
+  if (!(r != x))
+  {
+    _func_001434F3(cw, mask);
+    return r;
+  }
+  if (cw & 0x20)
+  {
+    _func_001434F3(cw, mask);
+    return r;
+  }
+  return _func_0014343C(0x10, 0xb, x, r, cw);
 }
-
+#pragma optimize("", on)
