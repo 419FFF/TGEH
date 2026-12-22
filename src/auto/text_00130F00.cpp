@@ -10,36 +10,33 @@ extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 void func_00130F00(float *out, float *m)
 {
-  extern float D_001D27B8, D_001D27B0, D_001D27EC;
   float func_00131220(float);
-  int n[3];
-  int i = 0, j, k;
-  double tr;
-  double s;
-  float *q = (float*)n;
-  n[0] = 1;
-  n[1] = 2;
-  n[2] = i;
-  tr = (double)m[5] + m[0] + m[10];
-  if (tr > D_001D27B8) {
-    s = func_00131220((float)(tr + D_001D27B0));
-    out[3] = (float)(D_001D27EC * s);
-    s = D_001D27EC / s;
-    out[0] = (float)((m[9] - m[6]) * s);
-    out[1] = (float)((m[2] - m[8]) * s);
-    out[2] = (float)((m[4] - m[1]) * s);
+  int n[3] = {1, 2, 0};
+  float q[3];
+  int i, j, k;
+  float s;
+
+  s = m[5] + m[0] + m[10];
+  if (s > 0.0f) {
+    s = func_00131220(s + 1.0f);
+    out[3] = s * 0.5f;
+    s = 0.5f / s;
+    out[0] = (m[9] - m[6]) * s;
+    out[1] = (m[2] - m[8]) * s;
+    out[2] = (m[4] - m[1]) * s;
     return;
   }
-  if ((double)m[5] > m[0]) i = 1;
-  if ((double)m[10] > m[i * 5]) i = 2;
+  i = 0;
+  if (m[5] > m[0]) i = 1;
+  if (m[10] > m[i * 5]) i = 2;
   j = n[i];
   k = n[j];
-  s = func_00131220((float)(m[i * 5] - (m[k * 5] + (double)m[j * 5]) + D_001D27B0));
-  q[i] = (float)(D_001D27EC * s);
-  if (s != D_001D27B8) s = D_001D27EC / s;
-  out[3] = (float)((m[j + k * 4] - (double)m[k + j * 4]) * s);
-  q[j] = (float)((m[i + j * 4] + (double)m[j + i * 4]) * s);
-  q[k] = (float)((m[i + k * 4] + (double)m[k + i * 4]) * s);
+  s = func_00131220(m[i * 5] - (m[k * 5] + m[j * 5]) + 1.0f);
+  q[i] = s * 0.5f;
+  if (s != 0.0f) s = 0.5f / s;
+  out[3] = (m[j + k * 4] - m[k + j * 4]) * s;
+  q[j] = (m[i + j * 4] + m[j + i * 4]) * s;
+  q[k] = (m[i + k * 4] + m[k + i * 4]) * s;
   out[0] = q[0];
   out[1] = q[1];
   out[2] = q[2];
