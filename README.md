@@ -3,14 +3,14 @@
 Started from scratch with [decompdecomp](https://github.com/n-delic/decompdecomp): the game's functions, found by Ghidra, are cut out of your
 copy of its program and compared with what `src/` compiles to, function by function, with objdiff.
 
-## Progress (20 December 2026)
+## Progress (21 December 2026)
 
 | | Functions | Bytes of code |
 |---|---|---|
-| Matched | 2,645 of 4,281 (61.8%) | 310,615 of 1,251,533 (24.82%) |
-| Still open | 1,636 | 940,918 |
+| Matched | 2,778 of 4,254 (65.3%) | 345,186 of 1,249,989 (27.62%) |
+| Still open | 1,476 | 904,803 |
 
-The totals are the game's own code. 1,767 more functions (541,045 bytes), nearly all from Microsoft's XDK libraries, are set
+The totals are the game's own code. 1,794 more functions (542,744 bytes), nearly all from Microsoft's XDK libraries, are set
 aside. More functions than bytes are done because the small ones tend to match first.
 
 ![Decompilation progress map](progress/decompdecomp-progress.svg)
