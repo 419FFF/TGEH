@@ -58,7 +58,6 @@ unsigned char func_00061610(void)
 void _func_00061650(int a, int b, int c, int d)
 {
     extern int D_002EEC00, D_002EECA0, D_002EEFE8, g_player;
-    extern unsigned int D_002EEF80;
     extern float D_002EF004, D_002EF000, D_00307DB4;
     extern char D_002EEF90, D_001D2968;
     extern Entry61 D_002EEFF8[];
@@ -74,8 +73,8 @@ void _func_00061650(int a, int b, int c, int d)
     if ((D_002EEC00 != 6 && D_002EECA0 != 6) ||
         ((n = D_002EEF80, D_002EEF80 <= 1) && !(D_002EF000 + D_002EF004 >= D_00307DB4))) {
         int *p;
-        D_002EEFE8 = **(int **)(g_player + 0x110);
         D_002EEF80 = 0;
+        D_002EEFE8 = **(int **)(g_player + 0x110);
         func_0002D7B0(g_player, 0);
         func_00110060(*(int *)(g_player + 0x2c), &D_002EEF90);
         p = object_get_property(g_player, &D_001D2968, 0);
