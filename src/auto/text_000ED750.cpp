@@ -134,7 +134,6 @@ void func_000EDAE0(float x1, float y1, float x2, float y2, float scale, const ch
  func_00121990(buf);
 }
 #pragma optimize("", on)
-void _func_000EDBC0(float, float, float, float, char);
 void _func_000EDBC0(float x1, float y1, float x2, float y2, char dim, int icon)
 {
   extern float D_00324640, D_001D27B0, D_001D27EC, D_003246E0, D_001D31C8;
