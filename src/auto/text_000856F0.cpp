@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 static undefined4 D_002FDDA0;
+static int D_002FDDBC;
 static int D_002FDDB0,D_002FDDB4,D_002FDD9C,D_002FDD98;
 extern int D_002FDDAC,D_0030809C;
 extern unsigned int D_001E4618;
@@ -332,7 +333,7 @@ void func_00086180(void)
   return;
 }
 
-void func_000861A0(void) { struct M { char pad[0xc]; unsigned int n; char p2[4]; float *v; }; struct G { char pad[0xf8]; M *m; char p2[0x10]; float *out; }; extern int D_002FDDBC; int func_00116A90(...); float **out=&((G*)D_002FDDBC)->out; *out=(float*)func_00116A90(((G*)D_002FDDBC)->m->n<<3,1,0); G *g=(G*)D_002FDDBC; for(unsigned int i=0;i<g->m->n;i++){ (*out)[i*2]=g->m->v[i*3]*0.001f; (*out)[i*2+1]=g->m->v[i*3+2]*0.001f; } }
+void func_000861A0(void) { extern int D_002FDDBC; int func_00116A90(...); int g=D_002FDDBC; float **out=(float**)(g+0x10c); *out=(float*)func_00116A90(*(unsigned int*)(*(int*)(g+0xf8)+0xc)<<3,1,0); g=D_002FDDBC; for(unsigned int i=0;i<*(unsigned int*)(*(int*)(g+0xf8)+0xc);i++){ (*out)[i*2]=((float*)*(int*)(*(int*)(g+0xf8)+0x14))[i*3]*0.001f; (*out)[i*2+1]=((float*)*(int*)(*(int*)(g+0xf8)+0x14))[i*3+2]*0.001f; } }
 
 void func_00086230(int a,int p) { extern int D_002FDDB8; int func_0010F750(...); int r=func_0010F750(*(int*)(p+0xc),D_002FDDB8,0x120); *(int*)(r+0xf4)=p; *(int*)(r+0xe0)=1; *(int*)(r+0xe4)=0; *(int*)(r+0xe8)=1; *(int*)(r+0xec)=0; *(int*)(r+0xf0)=0; }
 
