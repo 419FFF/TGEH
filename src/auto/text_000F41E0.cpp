@@ -26,7 +26,7 @@ struct F4St { int state; float t; float limit; float phase; F4Out *out; int pad[
 void func_000F41E0(void)
 {
   extern int D_00324828;
-  extern int D_00324834;
+  extern S_F4390 *D_00324834;
   extern int D_00324824;
   extern int D_0032483C;
   void func_000688D0(void);
@@ -58,7 +58,7 @@ void func_000F41E0(void)
   D_00324830 = 10;
   D_00324838 = 0;
   D_00324828 = func_00116A90((int)(0x1e0), (int)(1), (int)(1));
-  D_00324834 = func_00116A90((int)(D_00324824 * 0x24), (int)(1), (int)(1));
+  D_00324834 = (S_F4390 *)func_00116A90((int)(D_00324824 * 0x24), (int)(1), (int)(1));
   D_0032483C = func_0013C000((int)(D_00324830));
   if (0 < D_00324830) {
     puVar1 = (undefined1 *)(D_00324828 + 0xd);
