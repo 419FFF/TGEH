@@ -88,7 +88,7 @@ void func_00024550(void *p)
 #pragma optimize("y", off)
 
 #pragma optimize("y", on)
-void func_00024580(int *p)
+static __declspec(noinline) void func_00024580(int *p)
 {
     int *q = p + 0x17c / 4;
     q[0] = 0;
