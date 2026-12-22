@@ -113,12 +113,13 @@ void func_000451C0(void)
 
 void _func_000451F0(void)
 {
-    extern int D_00308158, D_002EEB58, D_002EEAF8, D_002EEB08[], D_00313B54, D_002EEAF0, g_player;
+    extern int D_00308158, D_002EEB58, D_002EEAF8, D_002EEB08[], D_00313B54, g_player;
     extern int D_002EEB5C, D_002EEB60, D_002EEB64, D_002EEB68;
+    extern char *D_002EEAF0;
     extern char D_001D4D58, D_001D4D40, D_002EEAF4, D_002EEAFC;
     int func_0011B530(int, void *, int);
     int *object_get_property(int, void *, int);
-    int func_0009C590(int);
+    char *func_0009C590(int);
     int func_001100A0(int, int *);
     int *local;
     unsigned int i = 0;
