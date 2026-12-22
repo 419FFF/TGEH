@@ -172,7 +172,7 @@ void func_000AD2F0(const char *title, const char *leftArg, const char *middleArg
     func_00120F70(0.9f);
 }
 
-void func_000AD760(void)
+void exit_prompt_draw(void)
 {
   extern int D_00313910, D_00313918, D_00313AB8;
   extern int D_00332738, D_0033273C, D_00332740;
