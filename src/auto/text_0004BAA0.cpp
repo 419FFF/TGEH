@@ -11,7 +11,7 @@ extern "C" float _func_0012E8C0(float *a, float *b);
 extern "C" float _func_000A1EE0(int a);
 extern "C" void _func_000A1F10(int a, float b);
 extern "C" void anim_play(void *a, int b, int c, int d, int e, float f);
-extern "C" unsigned int _func_00047960(char *o, float *a, int b, int c, int d, int e);
+extern "C" unsigned int enemy_sense_player(char *o, float *a, int b, int c, int d, int e);
 extern "C" float _func_00047C90(char *o, int a, float *b);
 extern "C" void _func_000A1D10(int a, int b, int c, int d, float e, float f);
 extern "C" char _func_0004F1D0(char *o);
@@ -52,7 +52,7 @@ void _func_0004BAA0(char *o)
     *(int *)s = 6;
   }
   case 6:
-    r = _func_00047960(o, (float *)(s + 0x4c), *(int *)(s + 0x88), 0, 0, 0);
+    r = enemy_sense_player(o, (float *)(s + 0x4c), *(int *)(s + 0x88), 0, 0, 0);
     if (r & 3) {
       if (_func_00047C90(o, 0, v) < *(float *)(s + 0x88) * D_001D2A28) {
         _func_000A1D10(*(int *)(s + 0x38), 1, 0, 6, 24.0f, 0.1f);

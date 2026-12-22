@@ -17,7 +17,7 @@ float _func_00047510(...),_func_0009A8A0(...);
 
 extern "C" float func_0012E910(void *);
 extern "C" void func_0007E470(int);
-extern "C" unsigned int func_00047960(int, void *, int, int, int, int);
+extern "C" unsigned int enemy_sense_player(int, void *, int, int, int, int);
 extern "C" void func_00021E40(int, int);
 extern "C" void func_00110060(int, void *);
 extern "C" void func_00045D00(int, void *);
@@ -93,7 +93,7 @@ void func_00022020(int param_1)
     func_00021E40(param_1, g_player);
     break;
   case 1:
-    if (func_00047960(param_1, s + 0x15, s[0x14], 0, 0x18, 0) & 3) {
+    if (enemy_sense_player(param_1, s + 0x15, s[0x14], 0, 0x18, 0) & 3) {
       *s = 2;
     }
     func_00021E40(param_1, g_player);
@@ -135,7 +135,7 @@ void func_00022020(int param_1)
     func_00021E40(param_1, g_player);
     break;
   case 5:
-    if (func_00047960(param_1, s + 0x15, s[0x14], 0, 0x18, 0) & 3) {
+    if (enemy_sense_player(param_1, s + 0x15, s[0x14], 0, 0x18, 0) & 3) {
       *s = 2;
     }
     if (func_000492F0(s[3], s + 9, s + 0x10) == 2) {

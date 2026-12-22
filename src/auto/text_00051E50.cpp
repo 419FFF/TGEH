@@ -17,7 +17,7 @@ extern float D_001D37D0;
 #define Q68 (*(int *)(q + 0x68))
 #pragma optimize("y", on)
 
-extern int func_00047960(int, int, int, int, int, int);
+extern int enemy_sense_player(int, int, int, int, int, int);
 extern void func_001100A0(int, int *);
 extern void func_00110060(int, void *);
 extern void func_0012F7A0(void *, int);
@@ -77,7 +77,7 @@ void _func_00051E50(int object, int q) {
     __declspec(align(16)) float M[16];
     int D;
 
-    flags = func_00047960(object, q + 0x6c, QI(0x90), QI(0x84), 0, 0);
+    flags = enemy_sense_player(object, q + 0x6c, QI(0x90), QI(0x84), 0, 0);
     D = g_player;
     v.x = *(float *)(D + 0xe8);
     v.y = *(float *)(D + 0xec);
@@ -141,7 +141,7 @@ void _func_00051E50(int object, int q) {
         func_00046EB0(Q68, **(float **)(q + 0x54), D_001E461C, QI(0x88), 0.5f, &v);
         QI(0x98) = 0x17;
     case 0x17:
-        flags = func_00047960(object, q + 0x6c, QI(0x90), QI(0x84), 1, 0);
+        flags = enemy_sense_player(object, q + 0x6c, QI(0x90), QI(0x84), 1, 0);
         flag2 = 1;
         if (anim_is_playing(object + 0x64) == 0) {
             p = *(float **)(q + 0x50);

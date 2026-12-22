@@ -38,7 +38,7 @@ void func_000546E0(char *a, char *s)
 {
   int func_00110060(...);
   extern char *g_player;
-  unsigned int func_00047960(...);
+  unsigned int enemy_sense_player(...);
   int anim_play(...);
   float func_00131760(...);
   char func_00047260(...);
@@ -77,7 +77,7 @@ void func_000546E0(char *a, char *s)
   float f;
 
   func_00110060(*(int *)(g_player + 0x2c), buf);
-  flags = func_00047960(a, s + 0x6c, *(int *)(s + 0x90), *(int *)(s + 0x84), 0, 0);
+  flags = enemy_sense_player(a, s + 0x6c, *(int *)(s + 0x90), *(int *)(s + 0x84), 0, 0);
   switch (*(int *)(s + 0x98)) {
   case 0x57:
     v = *(int **)(s + 4);

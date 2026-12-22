@@ -38,7 +38,7 @@ void func_00015F30(char *a)
   void anim_play(char *, int, float, float, float, float);
   float func_0012EA60(float *);
   float func_00047510(float, float);
-  unsigned int func_00047960(char *, char *, int, int, int, int);
+  unsigned int enemy_sense_player(char *, char *, int, int, int, int);
   int anim_is_playing(char *);
   void func_0012F5B0(float *, float *, float *);
   void func_0012E590(float *, float *);
@@ -118,7 +118,7 @@ void func_00015F30(char *a)
     s->dist = func_00047510(w[0], w[2]);
     target = s->pos[1];
   case 1:
-    if (func_00047960(a, s->unk14, 0, 0, 0, 0) & 2)
+    if (enemy_sense_player(a, s->unk14, 0, 0, 0, 0) & 2)
       s->state = 2;
     if (a[0x174]) {
       s->state = 2;
@@ -152,7 +152,7 @@ void func_00015F30(char *a)
     s->state = 5;
     func_00047DA0(s->unk40, s->list, s->speed * 0.5f, -2, *s->speedB, s->pos);
   case 5:
-    if (func_00047960(a, s->unk14, 0, 0, 2, 0) & 3) {
+    if (enemy_sense_player(a, s->unk14, 0, 0, 2, 0) & 3) {
       float *pos = s->pos;
       func_00045CC0(s->path, pos);
       func_00045D00(s->path, pos);

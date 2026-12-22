@@ -2,11 +2,11 @@
 #include "common.h"
 #include "ghidra.h"
 
-int func_00047960(...);
+int enemy_sense_player(...);
 int func_001100A0(...);
 int func_0012F7A0(...);
 extern int g_player;
-int func_00047960(int,int,int,int,int,int);
+int enemy_sense_player(int,int,int,int,int,int);
 void func_001100A0(int,void*);
 
 #define I32(p, o) (*(int *)((char *)(p) + (o)))
@@ -67,7 +67,7 @@ void func_00051230(int p1, int p2)
     AxisAngle aa;
     Vec3 pos;
 
-    flags = func_00047960(p1, (int)(b + 0x6c), I32(b, 0x90), I32(b, 0x84), 0, 0) & ~4;
+    flags = enemy_sense_player(p1, (int)(b + 0x6c), I32(b, 0x90), I32(b, 0x84), 0, 0) & ~4;
     func_001100A0(I32(a, 0x2c), &ma);
     func_001100A0(I32(g_player, 0x2c), &mp);
     *(int *)&va.x = I32(a, 0xe8);

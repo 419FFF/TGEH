@@ -23,7 +23,7 @@ void func_000A1F80(int, float);
 int func_000A1F50(int);
 char func_000A21A0(int);
 void func_000A1D10(int, int, int, int, float, float);
-int func_00047960(int, void *, int, int, int, int);
+int enemy_sense_player(int, void *, int, int, int, int);
 char func_0004A2A0(int);
 void func_00049ED0(void *, void *, void *, int);
 void func_00049F30(void *, void *, void *, float);
@@ -130,14 +130,14 @@ void _func_0004A580(int a)
         }
         break;
     case 1:
-        if ((func_00047960(a, s + 0x17, 0, 0, 8, 0) & 1) && !func_0004A2A0(a)) {
+        if ((enemy_sense_player(a, s + 0x17, 0, 0, 8, 0) & 1) && !func_0004A2A0(a)) {
             func_000A1D10(s[0x12], 1, 0, 6, 24.0f, 0.1f);
             *s = 10;
         }
         break;
     case 2:
         if (func_000A1F50(s[0x14]) == 0) {
-            if (!(func_00047960(a, s + 0x17, 0, 0, 9, 0) & 1)) {
+            if (!(enemy_sense_player(a, s + 0x17, 0, 0, 9, 0) & 1)) {
                 *s = 0;
                 break;
             }
@@ -153,7 +153,7 @@ void _func_0004A580(int a)
         break;
     case 3:
         if (func_000A1F50(s[0x15]) == 0) {
-            if (!(func_00047960(a, s + 0x17, 0, 0, 9, 0) & 1)) {
+            if (!(enemy_sense_player(a, s + 0x17, 0, 0, 9, 0) & 1)) {
                 *s = 0;
                 break;
             }
@@ -306,7 +306,7 @@ void _func_0004A580(int a)
         }
         if (func_0004A2A0(a))
             break;
-        r = func_00047960(a, s + 0x17, 0, 0, 9, 0);
+        r = enemy_sense_player(a, s + 0x17, 0, 0, 9, 0);
         f = func_000A1EE0(s[0x12]);
         if (f > D_001D4F20 && !(r & 1)) {
             func_000A1D10(s[0x12], 1, 9, 0xFFFF, 24.0f, 0.0f);
@@ -354,7 +354,7 @@ void _func_0004A580(int a)
             else
                 FL(s, 0x94) = f;
             if (anim_is_playing(a + 0x64) == 0) {
-                if (func_00047960(a, s + 0x17, s[0x1f], 0, 1, 0) & 4) {
+                if (enemy_sense_player(a, s + 0x17, s[0x1f], 0, 1, 0) & 4) {
                     *s = 13;
                 } else {
                     func_0004F290(a);

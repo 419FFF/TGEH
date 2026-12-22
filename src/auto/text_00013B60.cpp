@@ -6,7 +6,7 @@ struct Vec13B60 { float x, y, z; };
 #pragma optimize("t", on)
 void func_00013B60(int p)
 {
- int func_0007E470(...), anim_play(...), func_00047960(...), func_001100A0(...), func_0012F7A0(...), func_0012ECA0(...), anim_is_playing(...), func_00110060(...), func_0009C7A0(...), func_0003F820(...);
+ int func_0007E470(...), anim_play(...), enemy_sense_player(...), func_001100A0(...), func_0012F7A0(...), func_0012ECA0(...), anim_is_playing(...), func_00110060(...), func_0009C7A0(...), func_0003F820(...);
  float func_0012EA60(...); char func_00012120(...);
  extern float D_001D27B8, D_001E461C;
  extern int g_player;
@@ -21,7 +21,7 @@ void func_00013B60(int p)
  v=(int*)s[2]; anim_play(p+100,2,v[0],v[1],v[2],0x3e4ccccd); *s=1;
  case 1:
  if (*(float*)(s+10)<=D_001D27B8) {
- if (func_00047960(p,s+4,0,0,25,0)&1) *s=2;
+ if (enemy_sense_player(p,s+4,0,0,25,0)&1) *s=2;
  else *((char*)s+0x30)=1;
  } else *(float*)(s+10)-=D_001E461C;
  *(char*)(p+0x174)=0; return;
@@ -109,7 +109,7 @@ void func_00013FB0(int param_1)
 {
   int func_00115100(...);
   extern undefined D_001D29E4;
-  int func_00047960(...);
+  int enemy_sense_player(...);
   int func_00131310(...);
   int func_000A1D10(...);
   extern undefined D_0000FFFF;
@@ -188,7 +188,7 @@ _L00014079:
       break;
     case 0x32:
       if (((char)piVar1[0x9f] == '\0') &&
-         (uVar6 = func_00047960(param_1,piVar1 + 0x1c,piVar1[0x25],piVar1[0x22],1,0),
+         (uVar6 = enemy_sense_player(param_1,piVar1 + 0x1c,piVar1[0x25],piVar1[0x22],1,0),
          (uVar6 & 0x10) != 0)) {
         if (func_00131310() % 2 == 0) {
           func_000A1D10(piVar1[0x99],1,0,((undefined *)&D_0000FFFF),0x41c00000,0x3e4ccccd);

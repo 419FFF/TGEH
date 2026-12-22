@@ -112,7 +112,7 @@ void _func_00058080(ActorBase *o)
 void _func_00058200(int param_1)
 {
     int func_000A1D10(...);
-    int func_00047960(...);
+    int enemy_sense_player(...);
     int func_000A1F50(...);
     int anim_play(...);
     int func_00110060(...);
@@ -152,7 +152,7 @@ void _func_00058200(int param_1)
         *piVar1 = 5;
         break;
     case 5:
-        if ((func_00047960(param_1, piVar1 + 8, 0, 0, 1, 0) & 2) == 0) break;
+        if ((enemy_sense_player(param_1, piVar1 + 8, 0, 0, 1, 0) & 2) == 0) break;
         goto L_next;
     case 6:
         iVar6 = func_000A1F50(piVar1[4]);
@@ -193,7 +193,7 @@ L_next:
         func_000124E0(param_1, matrix, *(int *)piVar1[6], 0x41700000);
         iVar6 = anim_is_playing(param_1 + 100);
         if (iVar6 == 0) {
-            bVar4 = (unsigned char)func_00047960(param_1, piVar1 + 8, 0, 0, 1, 0);
+            bVar4 = (unsigned char)enemy_sense_player(param_1, piVar1 + 8, 0, 0, 1, 0);
             *piVar1 = (-(unsigned int)((bVar4 & 2) != 0) & 5) + 4;
         }
     }

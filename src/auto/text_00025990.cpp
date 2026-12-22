@@ -99,7 +99,7 @@ void func_00025C00(int param_1)
   int func_00115100(...);
   extern undefined D_001D3600;
   extern undefined4 D_001D2BF8;
-  int func_00047960(...);
+  int enemy_sense_player(...);
   int func_0011DEF0(...);
   int func_000A1D10(...);
   extern undefined D_0000FFFF;
@@ -178,7 +178,7 @@ void func_00025C00(int param_1)
       if (piVar1[0x9b] != 0) {
         local_94 = piVar1[0x1e];
         piVar1[0x1e] = (int)((float)piVar1[0x1e] * D_001D2BF8);
-        uVar5 = func_00047960(param_1,piVar1 + 0x1c,0,piVar1[0x22],0x21,0);
+        uVar5 = enemy_sense_player(param_1,piVar1 + 0x1c,0,piVar1[0x22],0x21,0);
         piVar1[0x1e] = local_94;
         if ((uVar5 & 4) != 0) {
           *piVar1 = 1;

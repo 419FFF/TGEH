@@ -8,7 +8,7 @@
 #define SP(o) (*(float **)(s + (o)))
 #define S68 (*(int *)(s + 0x68))
 
-int func_00047960(int, void *, int, int, int, int);
+int enemy_sense_player(int, void *, int, int, int, int);
 void func_001100A0(int, int *);
 void func_0012F7A0(float *, int);
 void anim_play(int, int, float, float, float, float);
@@ -81,7 +81,7 @@ void _func_00053430(int a, char *s)
     __declspec(align(16)) float mtx[16];
     __declspec(align(16)) float mtx2[16];
 
-    flags = func_00047960(a, s + 0x6c, SI(0x90), SI(0x84), 0, 0);
+    flags = enemy_sense_player(a, s + 0x6c, SI(0x90), SI(0x84), 0, 0);
     func_001100A0(*(int *)(g_player + 0x2c), &h);
     v[0] = *(float *)(g_player + 0xe8);
     v[1] = *(float *)(g_player + 0xec);
@@ -193,7 +193,7 @@ void _func_00053430(int a, char *s)
             func_0004F290(a);
             goto to33;
         }
-        flags2 = func_00047960(a, s + 0x6c, SI(0x90), SI(0x84), 1, 0);
+        flags2 = enemy_sense_player(a, s + 0x6c, SI(0x90), SI(0x84), 1, 0);
         sent = 1;
         if (anim_is_playing(a + 0x64) == 0) {
             p = SP(0x50);

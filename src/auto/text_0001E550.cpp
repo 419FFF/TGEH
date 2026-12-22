@@ -51,7 +51,7 @@ void _func_0004F290(int); float _func_000A1EE0(int); int _func_0013E3F4(void); v
 void _func_000204F0(int); void _func_0007C3F0(float, int, int, int); void _func_0001E500(int); int _func_000A1F50(int); void _func_00110330(int, int);
 char _func_0004F1D0(int); void anim_play(int, int, int, int, int, float); int anim_is_playing(int); void _func_00056C00(int, int *);
 float _func_0004EF90(int); float _func_00012070(float, float); void _func_00110000(int); void _func_000F8FA0(int); void _func_00014DB0(int);
-unsigned int _func_00047960(int, int *, int, int, int, int); int _func_000F8F40(int); void _func_00110420(int, int); void _func_00110480(int, int, int);
+unsigned int enemy_sense_player(int, int *, int, int, int, int); int _func_000F8F40(int); void _func_00110420(int, int); void _func_00110480(int, int, int);
 void _func_0012F120(float *); void _func_000475E0(float *, int *, int *, int, int *); void _func_0004F0F0(int, float *, int *); void _func_001105E0(int, void *, int); void _func_0007C4C0(int);
 void func_0001E930(int *param_1);
 extern char D_001D2CA0[]; extern int g_player; extern int D_0030809C; extern float D_001E461C;
@@ -279,7 +279,7 @@ void func_0001EAC0(int p)
                         s[0] = 1;
                         goto draw;
                     }
-                    if (_func_00047960(p, s + 0x1d, s[0x26], s[0x23], 1, 0) & 0x40) {
+                    if (enemy_sense_player(p, s + 0x1d, s[0x26], s[0x23], 1, 0) & 0x40) {
                         s[0x28] = 0x37;
                         break;
                     }

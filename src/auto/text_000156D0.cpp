@@ -10,7 +10,7 @@ void func_000156D0(char* object)
     void func_0004FA80(...);
     void func_00056D50(...);
     void func_00056C00(...);
-    void func_00047960(...);
+    void enemy_sense_player(...);
     void func_000120B0(void*, float, int, int);
     int* func_0009C7A0(...);
     void anim_play(...);
@@ -41,7 +41,7 @@ void func_000156D0(char* object)
         func_00056D50(object, state + 2);
     case 1:
         func_00056C00(object, state + 2);
-        func_00047960(object, state + 0x1d, state[0x26], 0, 0, 0);
+        enemy_sense_player(object, state + 0x1d, state[0x26], 0, 0, 0);
         if (object[0x174]) {
             char* trigger = object + 0x150;
             state[0] = 3;

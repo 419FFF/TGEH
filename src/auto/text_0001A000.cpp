@@ -9,7 +9,7 @@ void func_0001A000(int p)
   extern float D_001D27EC, D_001E461C, D_001D29E0, D_001D29DC, D_001D27B8, D_001D27F4, D_001D27B0;
   extern int g_player;
   extern char D_001D2AF8, D_001D2910, D_001D2AE0;
-  int func_00047960(int, int *, int, int, int, int);
+  int enemy_sense_player(int, int *, int, int, int, int);
   void func_001100A0(int, void *);
   void func_0012F7A0(void *, int);
   void func_00047DA0(int *, int, int, int, int, int *);
@@ -54,7 +54,7 @@ void func_0001A000(int p)
   s = *(int **)(p + 0x110);
   target = ((float *)s)[0x2a];
   rate = *(float *)s[5] * 0.5f;
-  flags = func_00047960(p, s + 10, 0, 0, 1, 0);
+  flags = enemy_sense_player(p, s + 10, 0, 0, 1, 0);
   func_001100A0(*(int *)(g_player + 0x2c), &xf);
   pos[0] = *(float *)(g_player + 0xe8);
   pos[1] = *(float *)(g_player + 0xec);

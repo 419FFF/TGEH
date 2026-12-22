@@ -250,7 +250,7 @@ bool func_00047840(int *param_1, int *param_2)
 }
 
 #pragma float_control(precise, on)
-unsigned _func_00047960(int p1, float *p2, float p3, float p4, unsigned char flags, float *out)
+unsigned enemy_sense_player(int p1, float *p2, float p3, float p4, unsigned char flags, float *out)
 {
  extern char D_00307D6C, D_002EDCD0, D_00307CF8;
  extern float D_001D27B8, D_001D27B0, D_001D4DFC, D_001D3200, D_001D27D4, D_001D4DF8;

@@ -118,7 +118,7 @@ unsigned char chase_enemy_can_reach_player(int unused, int obj) {
 
 void chase_enemy_update(int p)
 {
-  int func_00047960(...);
+  int enemy_sense_player(...);
   float func_00131760(...);
   int anim_play(...);
   char chase_enemy_can_reach_player(...);
@@ -154,7 +154,7 @@ void chase_enemy_update(int p)
   __declspec(align(16)) undefined1 mat [64];
 
   s = *(int **)(p + 0x110);
-  r = func_00047960(p, (int)s + 0x30, 0, 0, 0, 0);
+  r = enemy_sense_player(p, (int)s + 0x30, 0, 0, 0, 0);
   switch (*s) {
   case 0:
     pv = (uint *)s[8];
@@ -187,7 +187,7 @@ void chase_enemy_update(int p)
     *s = 4;
     break;
   case 4:
-    if ((func_00047960(p, (int)s + 0x30, 0, 0, 1, 0) & 4) != 0 &&
+    if ((enemy_sense_player(p, (int)s + 0x30, 0, 0, 1, 0) & 4) != 0 &&
         func_000471B0(s[0xf], s + 0x10, 1) != 0) {
       *s = 0xc;
     }

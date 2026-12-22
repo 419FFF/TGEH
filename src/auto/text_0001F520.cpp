@@ -84,7 +84,7 @@ int anim_play(...);
 int func_00046EB0(...);
 extern undefined4 D_001E461C;
 int func_0004F290(...);
-int func_00047960(...);
+int enemy_sense_player(...);
 int anim_is_playing(...);
 int func_000471B0(...);
 int func_0004F910(...);
@@ -170,7 +170,7 @@ goto LAB_00002802;
 break;
 case 0x66:
 if (D_00307D6C == '\0') {
-uVar5 = func_00047960(param_1,iVar1 + 0x6c,*(undefined4 *)(iVar1 + 0x90),
+uVar5 = enemy_sense_player(param_1,iVar1 + 0x6c,*(undefined4 *)(iVar1 + 0x90),
 *(undefined4 *)(iVar1 + 0x84),1,0);
 local_74 = 1;
 iVar6 = anim_is_playing(param_1 + 100);
@@ -244,7 +244,7 @@ else {
 }
 iVar6 = func_000A1F50(*(undefined4 *)(iVar1 + 600));
 if (iVar6 == 0) {
-uVar5 = func_00047960(param_1,iVar1 + 0x6c,*(undefined4 *)(iVar1 + 0x90),
+uVar5 = enemy_sense_player(param_1,iVar1 + 0x6c,*(undefined4 *)(iVar1 + 0x90),
 *(undefined4 *)(iVar1 + 0x84),1,0);
 if (((uVar5 & 4) == 0) || (bVar3)) {
 puVar2 = *(undefined4 **)(iVar1 + 0x50);

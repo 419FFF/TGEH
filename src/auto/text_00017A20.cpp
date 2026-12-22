@@ -7,7 +7,7 @@ void func_00017A20(int param_1)
 {
   int func_00115100(...);
   extern char D_001D29E4[];
-  int func_00047960(...);
+  int enemy_sense_player(...);
   extern float D_001D2BF8, D_001D27D4, D_001D2C04, D_001D2C00, D_001D2BFC, D_001E461C, D_001D29F4, D_001D2868;
   int func_000A1D10(int, int, unsigned int, ...);
   int func_00056C00(...);
@@ -106,7 +106,7 @@ void func_00017A20(int param_1)
       func_00017960(*(int *)&local_ac);
     }
     if (anim_is_playing(param_1 + 100) == 0) {
-      if (func_00047960(param_1, piVar1 + 0x1c, piVar1[0x25], 0, 1, 0) & 4) {
+      if (enemy_sense_player(param_1, piVar1 + 0x1c, piVar1[0x25], 0, 1, 0) & 4) {
         *piVar1 = 4;
       } else {
         func_0004F290(param_1);
@@ -146,7 +146,7 @@ void func_00017A20(int param_1)
         piVar1[0x98] = 0;
         *piVar1 = 4;
       } else {
-        uVar6 = func_00047960(param_1, piVar1 + 0x1c, 0, 0, 9, &local_b0);
+        uVar6 = enemy_sense_player(param_1, piVar1 + 0x1c, 0, 0, 9, &local_b0);
         if ((uVar6 & 3) != 0 && local_b0 < *(float *)&piVar1[0x1e] * 2.5f) {
           func_000A1D10(piVar1[0x97], 1, 0, 7, 0x41c00000, 0x3dcccccd);
           piVar1[0x98] = 0;
@@ -292,7 +292,7 @@ void func_00018200(int param_1)
   extern undefined D_001D2C78;
   extern undefined D_001D2C70;
   int func_0007E470(...);
-  int func_00047960(...);
+  int enemy_sense_player(...);
   extern undefined4 D_001D27B8;
   int func_00131210(...);
   extern undefined4 D_001D27B0;
@@ -378,7 +378,7 @@ void func_00018200(int param_1)
   }
   switch(*piVar1) {
   case 1:
-    uVar5 = func_00047960(param_1,piVar1 + 6,0,0,0x10,0);
+    uVar5 = enemy_sense_player(param_1,piVar1 + 6,0,0,0x10,0);
     if ((uVar5 & 1) != 0) {
       if ((float)piVar1[10] != D_001D27B8) {
         lVar9 = (longdouble)func_00131210(piVar1[10]);

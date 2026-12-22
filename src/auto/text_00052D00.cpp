@@ -23,7 +23,7 @@ enum PatrolState {
 #pragma optimize("p", off)
 void npc_patrol_update(int param_1, int param_2)
 {
-  int func_00047960(...);
+  int enemy_sense_player(...);
   float func_00131760(...);
   int anim_play(...);
   int func_00110060(...);
@@ -53,7 +53,7 @@ void npc_patrol_update(int param_1, int param_2)
   struct { undefined1 m[48]; undefined1 p[16]; } t;
   __declspec(align(16)) undefined1 local_50 [64];
   
-  uVar4 = func_00047960(param_1,param_2 + 0x6c,*(undefined4 *)(param_2 + 0x90),
+  uVar4 = enemy_sense_player(param_1,param_2 + 0x6c,*(undefined4 *)(param_2 + 0x90),
                          *(undefined4 *)(param_2 + 0x84),0,0);
   switch(*(undefined4 *)(param_2 + 0x98)) {
   case 0x23:
