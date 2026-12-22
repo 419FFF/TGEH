@@ -37,73 +37,66 @@ int func_000174F0(int *p)
 
 #pragma optimize("y", on)
 void func_00017500(int param_1) { int func_0005C5E0(...); int func_0012F120(...); int object_get_property(...); int func_0012FE20(float*,float,float,float); int func_001105E0(...); int func_00110000(...); extern int _D_002EB078; extern int _D_001D2BD8; extern int _D_001D2BC4; extern int _D_00314240; __declspec(align(16)) float local[16]; func_0005C5E0(&_D_002EB078); func_0012F120(local); int *p=(int*)object_get_property(param_1,&_D_001D2BD8,0); ((int*)local)[12]=p[0]; ((int*)local)[13]=p[1]; ((int*)local)[14]=p[2]; float *q=(float*)object_get_property(param_1,&_D_001D2BC4,0); func_0012FE20(local,q[0]*0.0174532942f,q[1]*0.0174532942f,q[2]*0.0174532942f); func_001105E0(*(int*)(param_1+0x2c),local,0); func_00110000(*(int*)(param_1+0x2c)); *(char*)(_D_00314240+0x19e0)=0; }
-#pragma optimize("", on)
+#pragma optimize("y", on)
 void func_000175B0(int param_1)
 {
   int func_0006B5A0(...);
   extern char D_001D2B50, D_001D2B28;
   extern int D_00314240;
-  extern char D_002EB0B0, D_002EB0B8, D_002EB0BC, D_002EB0C0, D_002EB0B4, D_002EB0E8, D_002EB0D4, D_002EB0ED;
+  extern char D_002EB0B0[], D_002EB0B8[], D_002EB0BC[], D_002EB0C0[], D_002EB0B4[], D_002EB0E8[], D_002EB0D4[], D_002EB0ED[];
   int func_00110060(...);
   int func_0012F7A0(...);
   int func_000F8F40(...);
   int func_0005C500(...);
-  double func_00131760(void);
-  extern float D_00307DB4, D_001D2808;
+  float func_00131760(void);
+  extern float D_00307DB4;
   int sound_find(...);
   int sound_play(...);
   int func_001031A0(...);
   int func_00016970(...);
-  int iVar1;
-  int uVar2;
-  int *piVar3;
-  int *piVar4;
-  long double lVar5;
-  int local_60;
-  int local_5c;
-  int local_58;
-  char local_50[76];
+  __declspec(align(16)) float m[16];
+  int v[4];
+  int i;
+  int *e;
+  int *entry;
 
   func_0006B5A0(param_1, &D_001D2B50);
-  iVar1 = 0;
-  piVar4 = (int *)(D_00314240 + 0x1b30);
-  piVar3 = piVar4;
+  i = 0;
+  e = (int *)(D_00314240 + 0x1b30);
   do {
-    if (*piVar3 == param_1) break;
-    iVar1 = iVar1 + 1;
-    piVar3 = piVar3 + 0x28;
-  } while (iVar1 < 0x14);
-  iVar1 = 0;
+    if (*e == param_1) break;
+    i++;
+    e += 0x28;
+  } while (i < 20);
+  i = 0;
+  e = (int *)(D_00314240 + 0x1b30);
   do {
-    if (*piVar4 == param_1) goto found;
-    iVar1 = iVar1 + 1;
-    piVar4 = piVar4 + 0x28;
-  } while (iVar1 < 0x14);
-  iVar1 = -1;
+    if (*e == param_1) goto found;
+    i++;
+    e += 0x28;
+  } while (i < 20);
+  i = -1;
 found:
-  iVar1 = iVar1 * 0x40;
-  *(int *)(&D_002EB0B0 + iVar1) = param_1;
-  func_00110060(*(int *)(param_1 + 0x2c), local_50);
-  local_60 = *(int *)(param_1 + 0xe8);
-  local_5c = *(int *)(param_1 + 0xec);
-  local_58 = *(int *)(param_1 + 0xf0);
-  func_0012F7A0(&local_60, local_50);
-  uVar2 = func_000F8F40(*(int *)(param_1 + 0x2c), &local_60, 0x461c4000);
-  func_0005C500(&D_002EB0B8 + iVar1, uVar2);
-  *(int *)(&D_002EB0B8 + iVar1) = 0;
-  *(int *)(&D_002EB0BC + iVar1) = 0;
-  *(int *)(&D_002EB0C0 + iVar1) = 0;
-  lVar5 = func_00131760();
-  *(float *)(&D_002EB0B4 + iVar1) = (float)(lVar5 + lVar5 + (long double)D_00307DB4 + (long double)D_001D2808);
-  uVar2 = sound_find(param_1, &D_001D2B28);
-  *(int *)(&D_002EB0E8 + iVar1) = uVar2;
-  sound_play(uVar2, 1);
-  func_001031A0(*(int *)(&D_002EB0E8 + iVar1), 0);
-  (&D_002EB0D4)[iVar1] = 0;
-  (&D_002EB0ED)[iVar1] = 0;
-  func_00016970(&D_002EB0B0 + iVar1);
+  i = i * 0x40;
+  entry = (int *)(D_002EB0B0 + i);
+  *entry = param_1;
+  func_00110060(*(int *)(param_1 + 0x2c), m);
+  v[0] = *(int *)(param_1 + 0xe8);
+  v[1] = *(int *)(param_1 + 0xec);
+  v[2] = *(int *)(param_1 + 0xf0);
+  func_0012F7A0(v, m);
+  func_0005C500(D_002EB0B8 + i, func_000F8F40(*(int *)(param_1 + 0x2c)), v, 0x461c4000);
+  *(int *)(D_002EB0B8 + i) = 0;
+  *(int *)(D_002EB0BC + i) = 0;
+  *(int *)(D_002EB0C0 + i) = 0;
+  *(float *)(D_002EB0B4 + i) = func_00131760() * 2.0f + D_00307DB4 + 5.0f;
+  *(int *)(D_002EB0E8 + i) = sound_find(param_1, &D_001D2B28);
+  sound_play(*(int *)(D_002EB0E8 + i), 1);
+  func_001031A0(*(int *)(D_002EB0E8 + i), 0);
+  D_002EB0D4[i] = 0;
+  D_002EB0ED[i] = 0;
+  func_00016970(entry);
 }
-
 int func_00016B70(...);
 #pragma optimize("y", on)
 void func_000176F0(int param_1)
