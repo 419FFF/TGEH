@@ -20,13 +20,19 @@ static __declspec(noinline) void func_0001E500(int p)
   q[9] = 0;
 }
 
-static __declspec(noinline) void func_000204F0(int param_1)
+static __declspec(noinline) void func_000204F0(int p)
 {
- *(undefined4 *)(param_1+0x17c)=0;
- *(undefined4 *)(param_1+0x180)=0x3f800000;*(undefined4 *)(param_1+0x184)=0x3f800000;
- *(undefined4 *)(param_1+0x188)=0x3f800000;*(undefined4 *)(param_1+0x18c)=0x3f800000;
- *(undefined4 *)(param_1+0x190)=0x3f800000;*(undefined4 *)(param_1+0x194)=0x3f800000;
- *(undefined4 *)(param_1+0x198)=0x3f800000;*(undefined4 *)(param_1+0x19c)=0x3f800000;*(undefined4 *)(param_1+0x1a0)=0;
+  int *q = (int *)(p + 0x17c);
+  q[0] = 0;
+  q[1] = 0x3f800000;
+  q[2] = 0x3f800000;
+  q[3] = 0x3f800000;
+  q[4] = 0x3f800000;
+  q[5] = 0x3f800000;
+  q[6] = 0x3f800000;
+  q[7] = 0x3f800000;
+  q[8] = 0x3f800000;
+  q[9] = 0;
 }
 
 void func_00020540(int p)
