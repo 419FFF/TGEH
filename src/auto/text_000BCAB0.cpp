@@ -492,9 +492,10 @@ void func_000BD6E0(S_BD6E0 *p)
       D_00314CC4 = D_00314CC4 + D_001D27B0;
       a = D_001D2B64;
       b = D_00314CC4;
-      if (a != b) goto skip;
+      if (a == b)
+    {
       func_000BC9D0(1.0f);
-    skip:
+    }
       p->f10 = (D_001E461C * p->f14) + p->f10;
       if (p->f10 > D_001D31C8)
     {
