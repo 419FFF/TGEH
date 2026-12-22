@@ -1,6 +1,7 @@
 /* 19 functions from 0x001360A0 to 0x00137090, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "render_state.h"
 
 extern int D_00332738, D_0033273C, D_00332740;
 extern int D_003326AC, D_003323A0, D_0033244C, D_00332340, D_003326D0;
@@ -78,23 +79,20 @@ void func_001360A0(float *color,int *surface) {
 }
 
 #pragma optimize("t", off)
-#pragma optimize("y", on)
 void func_00136320(void)
 {
-    volatile int *a = &D_00332738;
     int i;
     func_001378E0(8, 1);
     i = 0xb4;
     do {
         func_00137A20();
         i--;
-        *(volatile int *)&D_00332738 = 0;
-        *(volatile int *)&D_0033273C = 0;
-        *(volatile int *)&D_00332740 = 0;
-    } while (i);
+        ((volatile int *)&D_00332738)[0] = 0;
+        ((volatile int *)&D_00332738)[1] = 0;
+        ((volatile int *)&D_00332738)[2] = 0;
+    } while (i != 0);
     func_00137AB0();
 }
-
 #pragma optimize("", on)
 void func_00136360(void) {
  extern int D_003326A8,D_00332240,D_00332334,D_00332714,D_001E832C;
@@ -148,8 +146,6 @@ void func_001364D0(int a) {
 
 void _func_00136510(float p1, float p2, float p3, float p4)
 {
-  int iVar7 = D_0033228C;
-  int iVar12 = D_0033232C;
   int local_60, local_58, local_54, local_50;
   float local_40[16];
   float fVar1, fVar2;
@@ -157,24 +153,26 @@ void _func_00136510(float p1, float p2, float p3, float p4)
     float x = (float)(int)D_00332320 * D_001DF788;
     p1 = p1 + x;
     float y = (float)(int)D_00332318 * D_001DF784;
-    p3 = D_001DF780 * p3 + y;
+    p3 = p3 * D_001DF780 + y;
     p2 = p2 + x;
-    p4 = D_001DF780 * p4 + y;
+    p4 = p4 * D_001DF780 + y;
   }
-  local_58 = D_0033232C;
-  local_60 = D_0033228C;
+  int iVar7 = D_0033228C;
+  int iVar12 = D_0033232C;
+  local_58 = iVar12;
+  local_60 = iVar7;
   if (D_0033244C != 0) {
     char *q = (char *)D_0033244C;
     if (*(int *)(q + 0xf4) > 0 && *(int *)(q + 0xf8) > 0) {
       local_60 = *(int *)(q + 0xf8);
       local_58 = *(int *)(q + 0xf4);
     }
-    float f44 = D_001D27B0 + p1;
+    float f44 = p1 + D_001D27B0;
     fVar1 = (float)local_58;
     int a = func_001313C0(fVar1 * f44 * D_001D27EC);
     fVar2 = (float)local_60;
     int b = func_001313C0((D_001D27B0 - p4) * fVar2 * D_001D27EC);
-    local_54 = func_001313C0((D_001D27B0 + p2) * fVar1 * D_001D27EC) + 1;
+    local_54 = func_001313C0((p2 + D_001D27B0) * fVar1 * D_001D27EC) + 1;
     local_50 = func_001313C0((D_001D27B0 - p3) * fVar2 * D_001D27EC) + 1;
     if (local_54 <= a) local_54 = a + 1;
     if (local_50 <= b) local_50 = b + 1;
@@ -226,28 +224,28 @@ void _func_00136510(float p1, float p2, float p3, float p4)
     D_00332438 = b;
     if (D_00332440 == 0) D_00332440 = 1;
   } else {
-    int a = func_001313C0((D_001D27B0 + p1) * (float)D_0033232C * D_001D27EC);
+    int a = func_001313C0((p1 + D_001D27B0) * (float)D_0033232C * D_001D27EC);
     int b = func_001313C0((D_001D27B0 - p4) * (float)iVar7 * D_001D27EC);
-    int r = func_001313C0((D_001D27B0 + p2) * (float)iVar12 * D_001D27EC) + 1;
-    D_00332440 = func_001313C0((D_001D27B0 - p3) * (float)iVar7 * D_001D27EC) + 1;
+    int r = func_001313C0((p2 + D_001D27B0) * (float)iVar12 * D_001D27EC) + 1;
+    int t = func_001313C0((D_001D27B0 - p3) * (float)iVar7 * D_001D27EC) + 1;
     if (r <= a) r = a + 1;
-    if (D_00332440 <= b) D_00332440 = b + 1;
+    if (t <= b) t = b + 1;
     if (a < 0) a = 0;
     if (b < 0) b = 0;
     if (a >= iVar12) a = iVar12 - 1;
     if (b >= iVar7) b = iVar7 - 1;
     if (r > iVar12) r = iVar12;
-    if (D_00332440 > iVar7) D_00332440 = iVar7;
+    if (t > iVar7) t = iVar7;
     if (r < 1) r = 1;
-    if (D_00332440 < 1) D_00332440 = 1;
+    if (t < 1) t = 1;
+    D_00332434 = a;
+    D_00332438 = b;
     D_0033243C = r - a;
-    D_00332440 = D_00332440 - b;
+    D_00332440 = t - b;
     D_00332444 = 0;
     D_00332448 = 0x3f800000;
     if (D_0033243C == 0) D_0033243C = 1;
     if (D_00332440 == 0) D_00332440 = 1;
-    D_00332434 = a;
-    D_00332438 = b;
     func_0012F120(local_40);
   }
   RtlEnterCriticalSection(&D_003326AC);
@@ -363,16 +361,15 @@ void func_00136F90(short x, short y) {
 
 void func_00136FF0(unsigned int n) {
   RtlEnterCriticalSection(&D_003326AC);
-  int __cdecl func_00088F10(int, unsigned int);
-  func_00088F10(0x95, n / 100);
+  int __fastcall func_00088F10(unsigned int, int);
+  func_00088F10(n / 100, 0x95);
   RtlLeaveCriticalSection(&D_003326AC);
 }
 
-void func_00137030(void) {
+void func_00137030(void)
+{
   RtlEnterCriticalSection(&D_003326AC);
-  int __cdecl func_00088F10(int);
-  volatile int edi = 0;
-  func_00088F10(0x95);
+  func_00088F10(0x95, 0);
   RtlLeaveCriticalSection(&D_003326AC);
 }
 
