@@ -243,7 +243,18 @@ void __cdecl _func_000DD390(void)
 
 #pragma optimize("y", on)
 int func_000DD4A0(int a,int b,int c,int *out){extern int D_0031FC34,D_003268B0,D_001DB670,D_001DB660;int func_0011B4F0(...);int n=0;int node=*(int*)(*(int*)(D_0031FC34+0x2c)+0x28);while(node){if(((*(unsigned char*)(node+6)&0x18)==0)&&*(unsigned char*)(*(int*)node+0x22)==D_003268B0&&func_0011B4F0(&D_001DB670,*(int*)(*(int*)node+0x38))&&func_0011B4F0(&D_001DB660,*(int*)(*(int*)node+0x38)))out[n++]=*(int*)node;node=*(int*)(node+0xc);}return n;}
-void func_000DD510(void) { extern int D_003080AC; extern float D_0031E9C0,D_001D27B8,D_0031E9C4; void func_000A2780(int,int,float); if(D_003080AC!=2){ func_000A2780(0x39,1,(D_0031E9C0 > D_001D27B8 ? D_0031E9C0 : D_001D27B8)/D_0031E9C4); } }
+void func_000DD510(void)
+{
+  extern int D_003080AC;
+  extern float D_0031E9C0;
+  extern float D_001D27B8;
+  extern float D_0031E9C4;
+  void func_000A2780(int, int, float);
+  if (D_003080AC != 2)
+  {
+    func_000A2780(0x39, 1, ((D_001D27B8 < D_0031E9C0) ? (D_0031E9C0) : (D_001D27B8)) / D_0031E9C4);
+  }
+}
 
 void func_000DD560(int *self)
 {
