@@ -84,6 +84,14 @@ extern "C" __declspec(dllimport) int __stdcall RtlNtStatusToDosError(int);
 int __stdcall func_00109A69(int, int, int, int, int, int);
 extern "C" unsigned long __readfsdword(unsigned long);
 #pragma intrinsic(__readfsdword)
+static __forceinline char *KeGetCurrentThread(void)
+{
+  return (char *)__readfsdword(0x28);
+}
+static __forceinline int *GetTlsArray(void)
+{
+  return (int *)__readfsdword(4);
+}
 #pragma optimize("s", on)
 int __stdcall func_00109B4A(int a, int b, int c, int d, int e)
 {
