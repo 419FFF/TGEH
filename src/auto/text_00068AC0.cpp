@@ -271,6 +271,34 @@ void _func_00069340(int p1,int p2,int *obj,int *param4,int *param5)
  }
 }
 
+struct Obj_693E0
+{
+  char pad0[0x10];
+  float half[3];
+  char pad1c[4];
+  unsigned char flags20;
+  char pad21[0xaf];
+  unsigned char flagsD0;
+};
+struct Entry_693E0
+{
+  Obj_693E0 *obj;
+  float radiusSq;
+  float center[3];
+  int unk14;
+};
+struct World_693E0
+{
+  char pad0[0x27c];
+  unsigned int count;
+  Entry_693E0 *entries;
+};
+struct Hit_693E0
+{
+  int type;
+  Obj_693E0 *obj;
+  int unk8;
+};
 void func_000693E0(int self, float *pos, float r, int out, int *cnt)
 {
   float func_00131210(float);
