@@ -139,7 +139,29 @@ unsigned char func_000FA910(int a, int *p)
   return 1;
 }
 
-unsigned char _func_000FAA50(int p) { extern unsigned short D_00324BA0,D_00324B88; unsigned int i=*(unsigned int*)(p+24); unsigned int n; unsigned int depth=0; unsigned short *tokens; unsigned char *ctx=*(unsigned char**)(p+16); i++; n=*(unsigned short*)(ctx+6); if(i>=n){*(unsigned int*)(p+24)=i;return 1;} tokens=(unsigned short*)(*(unsigned int*)(ctx+40)+i*8); while(i<n){ unsigned int c=tokens[0]; if(c==D_00324BA0)depth++; else if(c==D_00324B88){if(!depth)break;depth--;} i++;tokens+=4; n=*(unsigned short*)(ctx+6); } *(unsigned int*)(p+24)=i;return 1;}
+bool _func_000FAA50(int p)
+{
+    struct Token { unsigned short id; short pad; int value; };
+    struct Tokens { char pad0[6]; unsigned short count; char pad8[0x20]; Token *tokens; };
+    struct Parser { char pad0[0x10]; Tokens *list; int pad14; unsigned int pos; };
+    extern int D_00324BA0, D_00324B88;
+    Parser *parser = (Parser *)p;
+    int depth = 0;
+    unsigned int i;
+
+    for (i = parser->pos + 1; i < parser->list->count; i++) {
+        int id = parser->list->tokens[i].id;
+        if (id == D_00324BA0) {
+            depth++;
+        } else if (id == D_00324B88) {
+            if (depth == 0)
+                break;
+            depth--;
+        }
+    }
+    parser->pos = i;
+    return true;
+}
 
 unsigned char _func_000FAAC0(undefined4 a, Slot_000FA750 **args)
 {
