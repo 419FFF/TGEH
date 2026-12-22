@@ -9,7 +9,7 @@ struct Table18 { int pad0; unsigned short count; short pad6; Item18 *items; };
 
 char _func_000AD0E0(void)
 {
-  extern int D_00307D08, D_00313B38, D_00313B10, D_00313AC0, D_00313910, D_00313ABC, D_00313A94, D_00313B58, D_00313918, D_00313A70;
+  extern int D_00307D08, D_00313B38, D_00313B10, D_00313AC0, D_00313910, D_00313ABC, D_00313A94, D_00313B58, g_exitPromptKind, D_00313A70;
   extern unsigned int D_00313914;
   extern float D_0031391C, D_001E461C;
   extern char D_001D52B0, D_001D5280, D_001D5298;
@@ -64,7 +64,7 @@ char _func_000AD0E0(void)
     func_0009A160();
     return 0;
   case 2:
-    if (D_00313918 == 10) {
+    if (g_exitPromptKind == 10) {
       func_000AD000(func_000B57F0());
       return 0;
     }
@@ -80,7 +80,7 @@ char _func_000AD0E0(void)
     D_0031391C = (float)((double)D_001E461C + (double)D_0031391C);
     func_00064F40();
     if (func_00064F30() != 0) {
-      D_00313A70 = D_00313918;
+      D_00313A70 = g_exitPromptKind;
       return 1;
     }
   }
@@ -174,7 +174,7 @@ void prompt_draw_text(const char *title, const char *leftArg, const char *middle
 
 void exit_prompt_draw(void)
 {
-  extern int D_00313910, D_00313918, D_00313AB8;
+  extern int D_00313910, g_exitPromptKind, D_00313AB8;
   extern int D_00332738, D_0033273C, D_00332740;
   extern char D_001D871C, D_001D5400, D_001D870C, D_001D8700, D_001D86F4, D_001D86E8, D_001D86DC, D_001D86D0, D_001D86C4, D_001D86B8;
   int func_000688D0(...); int func_001383B0(...); int func_0012F120(...); int func_001364D0(...);
@@ -221,7 +221,7 @@ void exit_prompt_draw(void)
     func_00120ED0(4, 5);
     func_00120E20(0x43020000, 0, 0x43be0000, 0x43f00000);
     func_00120E70(0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000);
-    switch (D_00313918) {
+    switch (g_exitPromptKind) {
     case 2: SHOW(D_001D870C); break;
     case 3: SHOW(D_001D8700); break;
     case 4: SHOW(D_001D86F4); break;

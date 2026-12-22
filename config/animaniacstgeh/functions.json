@@ -562452,6 +562452,7 @@
   "D_002EEF08": "g_cameraPosition",
   "D_002EEF30": "g_cameraMatrix",
   "D_00307DF8": "g_player",
+  "D_00313918": "g_exitPromptKind",
   "D_0031FCB8": "g_waterPipes",
   "D_0031FCEC": "g_waterMeshVisible",
   "D_0031FD68": "g_waterMeshes",

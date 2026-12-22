@@ -297,13 +297,13 @@ void func_000ACF20(void) {
 #pragma optimize("", on)
 void func_000ACFB0(int param_1, int param_2)
 {
-  extern undefined4 D_00313918;
+  extern undefined4 g_exitPromptKind;
   extern undefined4 D_00313910;
   int func_00070D50(...);
   int func_0009A0D0(...);
-  D_00313918 = 2;
+  g_exitPromptKind = 2;
   if (param_1 != 0xb) {
-    D_00313918 = param_1;
+    g_exitPromptKind = param_1;
   }
   D_00313910 = (param_2 != 0) - 1 & 2;
   if (param_1 == 0xb) {
