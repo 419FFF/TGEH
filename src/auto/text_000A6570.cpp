@@ -382,25 +382,23 @@ void func_000A6DC0(void)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
-void func_000A6F80(void)
+static __declspec(noinline) void func_000A6F80(unsigned int state)
 {
   extern int D_00312C40;
   extern int *D_00313B00;
-  extern volatile unsigned short D_00313A70;
-  extern volatile int D_00312C4C;
-  extern u64 func_0013B380(int *);
+  extern int D_00313A70;
+  extern unsigned D_00312C4C;
+  extern int func_0013B380(int *);
   extern void func_000B0E30(void);
   extern void func_00064440(int);
   extern void func_00064450(int);
   extern void func_000716C0(void);
   extern void func_0006E860(void);
-  extern volatile int D_00312C44;
   if (D_00312C40 == 10)
     func_000B0E30();
-  int timer = (int) func_0013B380(D_00313B00);
-  unsigned int state = D_00312C44;
-  D_00312C4C = timer;
-  switch (D_00312C40 = state)
+  D_00312C4C = func_0013B380(D_00313B00);
+  D_00312C40 = state;
+  switch (state)
   {
     case 8: D_00313A70 = 3; return;
     case 9: D_00313A70 = 2; return;
@@ -416,7 +414,6 @@ void func_000A7030(void)
   extern int D_00312C40, D_00312C44, D_00312B08;
   extern char D_001D76B0[], D_001D76A8[], D_001D76A4[], D_001D7698[], D_001D7688[], D_001D7678[], D_001D7668[], D_001D7660[], D_001D572C[];
   extern float D_001D2BF8, D_001D7600;
-  void __fastcall func_000A6F80(unsigned int);
   void func_000ECF20(char *);
   void func_00120B80(unsigned int *, int);
   void func_000A6DC0(void);
