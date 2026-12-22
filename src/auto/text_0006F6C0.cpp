@@ -27,46 +27,48 @@ void func_0006F7F0(int p,int q){ extern volatile int D_002FA080; extern int D_00
 void func_0006F820(void)
 {
   extern int D_001E3CD8, D_002FA068, D_002FA078;
-  extern float D_001D27B0, D_002FA080, D_001D2B64, D_001D587C, D_001D2D4C, D_002FA060, D_001D2BF4;
+  extern float D_002FA080, D_002FA060;
   extern char D_002FA05C;
   int func_00110060(...), func_001105E0(...);
-  __declspec(align(16)) struct { char pad[0x30]; float x, y, z; } buf;
-  int pb = (int)&buf;
+  __declspec(align(16)) float m[16];
+  float t;
 
   switch (D_001E3CD8) {
   case 2:
-    func_00110060(D_002FA068, pb);
-    buf.x = D_001D2B64 * ((D_001D27B0 - D_002FA080) * (D_001D27B0 - D_002FA080));
-    buf.y = D_001D587C * ((D_001D27B0 - D_002FA080) * (D_001D27B0 - D_002FA080));
-    buf.z = ((D_001D27B0 - D_002FA080) * (D_001D27B0 - D_002FA080)) * D_001D2D4C;
+    func_00110060(D_002FA068, m);
+    t = (1.0f - D_002FA080) * (1.0f - D_002FA080);
+    m[12] = 5.0f * t;
+    m[13] = -40.0f * t;
+    m[14] = t * -1.0f;
     D_002FA080 = D_002FA080 - D_002FA060;
-    if (D_002FA080 < D_001D2BF4) {
-      buf.x = 5.0f;
-      buf.y = -40.0f;
-      buf.z = -1.0f;
+    if (D_002FA080 < 0.05f) {
+      m[12] = 5.0f;
+      m[13] = -40.0f;
+      m[14] = -1.0f;
       D_002FA05C = 0;
       D_001E3CD8 = 3;
     }
+    func_001105E0(D_002FA068, m, 0);
+    func_001105E0(D_002FA078, m, 0);
     break;
   case 1:
-    func_00110060(D_002FA068, pb);
-    buf.x = D_001D2B64 * ((D_001D27B0 - D_002FA080) * (D_001D27B0 - D_002FA080));
-    buf.y = D_001D587C * ((D_001D27B0 - D_002FA080) * (D_001D27B0 - D_002FA080));
-    buf.z = ((D_001D27B0 - D_002FA080) * (D_001D27B0 - D_002FA080)) * D_001D2D4C;
+    func_00110060(D_002FA068, m);
+    t = (1.0f - D_002FA080) * (1.0f - D_002FA080);
+    m[12] = 5.0f * t;
+    m[13] = -40.0f * t;
+    m[14] = t * -1.0f;
     D_002FA080 = D_002FA060 + D_002FA080;
-    if (D_002FA080 * D_002FA080 > D_001D27B0) {
-      buf.x = 0.0f;
-      buf.y = 0.0f;
-      buf.z = 0.0f;
+    if (D_002FA080 * D_002FA080 > 1.0f) {
+      m[12] = 0.0f;
+      m[13] = 0.0f;
+      m[14] = 0.0f;
       D_002FA05C = 1;
       D_001E3CD8 = 3;
     }
+    func_001105E0(D_002FA068, m, 0);
+    func_001105E0(D_002FA078, m, 0);
     break;
-  default:
-    return;
   }
-  func_001105E0(D_002FA068, pb, 0);
-  func_001105E0(D_002FA078, pb, 0);
 }
 
 void func_0006F990(void)
