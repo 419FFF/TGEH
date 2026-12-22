@@ -453,7 +453,7 @@ void _func_0013A960(S960 *p)
     if (p->flags & 0x40) {
         float v = p->e;
         if (p->f) v = v * *(float *)(p->f + 0x18);
-        _func_0013A120(v);
+        _func_0013A120(p, v);
     }
     if (p->flags & 0x20) {
         unsigned int n = p->d;
