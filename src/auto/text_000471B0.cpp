@@ -309,10 +309,10 @@ unsigned enemy_sense_player(int p1, float *p2, float p3, float p4, unsigned char
 }
 float __cdecl _func_00047C90(int a, float f, int *out)
 {
-    int _func_00110060(...), _func_0012F7A0(...), vec3_sub(...);
-    void vec3_scale(int *, float *, float);
-    float vec3_length(...);
-    extern int g_player;
+    int _func_00110060(...), _func_0012F7A0(...), _func_0012E6D0(...);
+    void _func_0012ED20(int *, float *, float);
+    float _func_0012E940(...);
+    extern int _D_00307DF8;
     extern float _D_001D27B0;
     float len;
     __declspec(align(16)) float p[4];
@@ -321,46 +321,49 @@ float __cdecl _func_00047C90(int a, float f, int *out)
     __declspec(align(16)) float m1[16];
     __declspec(align(16)) float m2[16];
     _func_00110060(*(int *)(a+0x2c), m1);
-    _func_00110060(*(int *)(g_player+0x2c), m2);
+    _func_00110060(*(int *)(_D_00307DF8+0x2c), m2);
     p[0]=*(float *)(a+0xe8);p[1]=*(float *)(a+0xec);p[2]=*(float *)(a+0xf0);
-    q[0]=*(float *)(g_player+0xe8);q[1]=*(float *)(g_player+0xec);q[2]=*(float *)(g_player+0xf0);
+    q[0]=*(float *)(_D_00307DF8+0xe8);q[1]=*(float *)(_D_00307DF8+0xec);q[2]=*(float *)(_D_00307DF8+0xf0);
     p[3]=0.0f;q[3]=0.0f;
     _func_0012F7A0(p, m1);
     _func_0012F7A0(q, m2);
     q[1] = q[1] - f;
-    vec3_sub(v, q, p);
-    len = vec3_length(v);
-    if (out) vec3_scale(out, v, _D_001D27B0 / len);
+    _func_0012E6D0(v, q, p);
+    len = _func_0012E940(v);
+    if (out) _func_0012ED20(out, v, _D_001D27B0 / len);
     return len;
 }
 
 void __cdecl _func_00047DA0(int *out, int *list, int a2, int a3, int a4, int d)
 {
-    float _func_0012E870(...);extern float _D_001D27B8;
-    int best, i;
-    float min;
-    out[0x16] = a2;
-    out[0] = (int)list;
-    out[0x17] = 0xbf800000;
-    out[0x18] = a4;
-    out[0x15] = a3;
-    best = 0;
-    i = 0;
-    min = 3.402823466e+38f;
-    if (list[0] != 0) {
-        do {
-            float x = _func_0012E870(list[1] + i * 16, d);
-            if (x < min) {
-                double z = _D_001D27B8;
-                if (z != x) {
-                    min = x;
-                    best = i;
-                }
-            }
-            i++;
-        } while (i != list[0]);
+  float _func_0012E870(...);
+  extern float _D_001D27B8;
+  int best;
+  int i;
+  float min;
+  out[0] = (int) list;
+  out[0x16] = a2;
+  out[0x17] = 0xbf800000;
+  out[0x18] = a4;
+  out[0x15] = a3;
+  best = 0;
+  i = 0;
+  min = 3.402823466e+38f;
+  if (list[0] != 0)
+  {
+    do
+    {
+      float x = _func_0012E870(list[1] + (i * 16), d);
+      if ((x < min) && (((double) _D_001D27B8) != ((double) x)))
+      {
+        min = x;
+        best = i;
+      }
+      i++;
     }
-    out[0x14] = best;
+    while (i != list[0]);
+  }
+  out[0x14] = best;
 }
 
 void __cdecl _func_00047E40(float *src, float *dst, float limit)
