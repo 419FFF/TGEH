@@ -134,22 +134,20 @@ unsigned char func_000CAD00(int id, int dx, int dz, int dy, unsigned char check)
 unsigned char func_000CAE20(int p, char flag)
 {
   extern int D_00317278[], D_001E4B50[];
-  extern float D_001D2B64, D_001E4AC0[], D_001E4ADC[];
-  int __ftol2(float);
+  extern float D_001E4AC0[], D_001E4ADC[];
   int i, j, k;
-  for (i = 0; i < 242; i++) D_00317278[i] = 0;
-  for (i = 0; i < 11; i++) {
+  memset(D_00317278, 0, 242 * 4);
+  for (i = 0; i < 2; i++) {
     for (j = 0; j < 11; j++) {
       for (k = 0; k < 11; k++) {
         int v = D_001E4B50[i * 121 + j * 11 + k];
         if (v) {
           if (v == p + 1) {
-            float a = D_001D2B64 - D_001E4AC0[p];
-            float b = D_001E4ADC[p] + D_001D2B64;
-            int r = __ftol2((float)j - b);
-            int c;
-            r = __ftol2(-((float)j - b) + a);
-            c = __ftol2((float)k - a + b);
+            long double a = 5.0f - D_001E4AC0[p];
+            long double b = D_001E4ADC[p] + 5.0f;
+            long double t = -((long double)j - b);
+            int r = (int)(t + a);
+            int c = (int)((long double)k - a + b);
             if (flag && (c < 0 || c >= 11 || r < 0 || r >= 11 || D_00317278[(i * 11 + c) * 11 + r]))
               return 0;
             D_00317278[(i * 11 + c) * 11 + r] = p + 1;
@@ -160,7 +158,7 @@ unsigned char func_000CAE20(int p, char flag)
       }
     }
   }
-  if (!flag) for (i = 0; i < 242; i++) D_001E4B50[i] = D_00317278[i];
+  if (!flag) memcpy(D_001E4B50, D_00317278, 242 * 4);
   return 1;
 }
 
