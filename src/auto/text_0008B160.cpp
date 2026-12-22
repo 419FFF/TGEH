@@ -2,6 +2,16 @@
 #include "common.h"
 struct MeshPart_8BFB0 { char pad0[0x20]; int f20; char pad24[0x34]; };
 struct Mesh_8BFB0 { char pad0[0x50]; int *f50; int f54[0x42]; unsigned int count; MeshPart_8BFB0 *parts; };
+extern "C++" int func_0011D310(...);
+static inline void spawn_parts(MeshPart_8BFB0 *&parts, unsigned int &count, int *&source, int *dest)
+{
+  for (unsigned int i = 0; i < count; i++) {
+    func_0011D310(&parts[i], source[11], dest);
+    parts[i].f20 = 0;
+  }
+}
+static inline void clear_part(MeshPart_8BFB0 *part) { part->f20 = 0; }
+static inline MeshPart_8BFB0 *get_part(MeshPart_8BFB0 **parts, unsigned int i) { return &(*parts)[i]; }
 #include "ghidra.h"
 static unsigned int D_002FE018,D_002FE024;
 
@@ -390,14 +400,13 @@ void func_0008BFB0(int param_1)
   int func_0011DEF0(...);
   int func_0011D310(...);
   extern unsigned int D_002FE018, D_002FE024;
-extern int D_002FE01C, D_002FE028;
+  extern int D_002FE01C, D_002FE028;
   extern char D_002FE020, D_002FE02C;
-  unsigned int *puVar3;
-  int *piVar1;
-  int iVar2;
-  char **piVar4;
-  unsigned int uVar5;
-  int iVar6;
+  unsigned int *count;
+  int **source;
+  int *dest;
+  MeshPart_8BFB0 **parts;
+  unsigned int i;
 
   if (param_1 >= 0) {
     if (param_1 > 1) {
@@ -405,19 +414,17 @@ extern int D_002FE01C, D_002FE028;
         func_00110420(*(int *)(g_player + 0x2c),D_002FE024);
         func_00110480(D_0030809C,D_002FE024,8);
         func_0011DEF0(D_002FE028);
-        puVar3 = (unsigned int *)(D_002FE028 + 0x15c);
-        uVar5 = 0;
-        if (uVar5 < *puVar3) {
-          iVar2 = D_002FE028 + 0x54;
-          piVar1 = (int *)(D_002FE028 + 0x50);
-          piVar4 = (char **)(D_002FE028 + 0x160);
-          iVar6 = 0;
+        count = &((Mesh_8BFB0 *)D_002FE028)->count;
+        i = 0;
+        if (i < *count) {
+          dest = ((Mesh_8BFB0 *)D_002FE028)->f54;
+          source = &((Mesh_8BFB0 *)D_002FE028)->f50;
+          parts = &((Mesh_8BFB0 *)D_002FE028)->parts;
           do {
-            func_0011D310(*piVar4 + iVar6,*(int *)(*piVar1 + 0x2c),iVar2);
-            *(int *)(iVar6 + 0x20 + *piVar4) = 0;
-            uVar5 = uVar5 + 1;
-            iVar6 = iVar6 + 0x58;
-          } while (uVar5 < *puVar3);
+            func_0011D310(&(*parts)[i],(*source)[11],dest);
+            (*parts)[i].f20 = 0;
+            i++;
+          } while (i < *count);
         }
         D_002FE02C = 0;
       }
@@ -425,19 +432,17 @@ extern int D_002FE01C, D_002FE028;
       func_00110420(*(int *)(g_player + 0x2c),D_002FE018);
       func_00110480(D_0030809C,D_002FE018,8);
       func_0011DEF0(D_002FE01C);
-      puVar3 = (unsigned int *)(D_002FE01C + 0x15c);
-      uVar5 = 0;
-      if (uVar5 < *puVar3) {
-        iVar2 = D_002FE01C + 0x54;
-        piVar1 = (int *)(D_002FE01C + 0x50);
-        piVar4 = (char **)(D_002FE01C + 0x160);
-        iVar6 = 0;
+      count = &((Mesh_8BFB0 *)D_002FE01C)->count;
+      i = 0;
+      if (i < *count) {
+        dest = ((Mesh_8BFB0 *)D_002FE01C)->f54;
+        source = &((Mesh_8BFB0 *)D_002FE01C)->f50;
+        parts = &((Mesh_8BFB0 *)D_002FE01C)->parts;
         do {
-          func_0011D310(*piVar4 + iVar6,*(int *)(*piVar1 + 0x2c),iVar2);
-          *(int *)(iVar6 + 0x20 + *piVar4) = 0;
-          uVar5 = uVar5 + 1;
-          iVar6 = iVar6 + 0x58;
-        } while (uVar5 < *puVar3);
+          func_0011D310(&(*parts)[i],(*source)[11],dest);
+          (*parts)[i].f20 = 0;
+          i++;
+        } while (i < *count);
       }
       D_002FE020 = 0;
     }
