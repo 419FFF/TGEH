@@ -12,6 +12,18 @@ extern "C" unsigned int strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
 
+struct Entry_000AE080 {
+  int name;
+  short state;
+  short pad6;
+  int unk8[4];
+};
+struct Table_000AE080 {
+  int unk0;
+  unsigned short count;
+  unsigned short pad6;
+  Entry_000AE080 *entries;
+};
 void func_000AE080(int param_1, int *param_2)
 {
   int func_0011B4F0(...);
