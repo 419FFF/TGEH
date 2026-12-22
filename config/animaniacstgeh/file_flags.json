@@ -220,6 +220,9 @@
   "src/auto/text_00070FD0.cpp": [
     "/GS"
   ],
+  "src/auto/text_00071D50.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_000727F0.cpp": [
     "/GS"
   ],
