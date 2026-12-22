@@ -33,7 +33,27 @@ Pair_000B0F10 __fastcall _func_000B0F10(int self)
     }
 }
 
-extern char D_00313B7C; int __fastcall _func_000B0F40(int input,int *out){int _func_001387D0(...);char *text;int count;*out=0;int status;do { status=_func_001387D0(input,&text,&count); } while(status==2);if(status!=0)return status;if((unsigned)count>0){int offset=(int)&D_00313B7C-(int)text;char *p=text;int left=count;do{if(*p!=p[offset])*out=1;p++;left--;}while(left!=0);}return 0;}
+extern char D_00313B7C;
+static __declspec(noinline) int _func_000B0F40(int input, int *out)
+{
+    int _func_001387D0(...);
+    char *text;
+    int count;
+    int status;
+
+    *out = 0;
+    do {
+        status = _func_001387D0(input, &text, &count);
+    } while (status == 2);
+    if (status != 0)
+        return status;
+    char *q = &D_00313B7C;
+    for (unsigned int n = count, i = 0; n > 0; n--, i++) {
+        if (text[i] != q[i])
+            *out = 1;
+    }
+    return 0;
+}
 
 extern int D_00313DAC, D_00313D88, D_00313B90, D_00313B54, D_00313B88, D_00313BA8;
 int _func_00077180(...);
