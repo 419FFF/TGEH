@@ -275,7 +275,7 @@ unsigned char _func_000FDE20(void *u, float **args)
 
 unsigned char _func_000FDE40(void){extern char D_001DD1B8;int _func_0009C590(...);int _func_00044C90(...);int _func_000B6510(...);int local[3]={0,0,0x42c80000};int v=_func_0009C590(&D_001DD1B8);_func_00044C90(v,local);_func_000B6510(8,0);return 1;}
 
-unsigned char _func_000FDE80(void){extern char D_001DD1B8;int _func_0009C590(...);int _func_00044C90(...);int _func_000B6510(...);int local[3];int v;local[0]=0;local[1]=0;local[2]=0x42c80000;v=_func_0009C590(&D_001DD1B8);_func_00044C90(v,local);_func_000B6510(8,true);return 1;}
+unsigned char _func_000FDE80(void){extern char D_001DD1B8;int _func_0009C590(...);int _func_00044C90(...);int _func_000B6510(...);int local[3];int v;*(float*)&local[0]=0.0f;*(float*)&local[1]=0.0f;*(float*)&local[2]=100.0f;v=_func_0009C590(&D_001DD1B8);_func_00044C90(v,local);_func_000B6510(8,true);return 1;}
 
 char func_000FDEC0(void) {
     int func_000B6510(...);
