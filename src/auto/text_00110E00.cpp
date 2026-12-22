@@ -1,5 +1,6 @@
 /* 2 functions from 0x00110E00 to 0x001118B7, found by Ghidra. */
 #include "common.h"
+#include "sphere_triangle.h"
 
 #pragma optimize("g", on)
 bool func_00110E00(int unused, float *param_1, float param_2, float *param_3, float *param_4, float *param_5)
