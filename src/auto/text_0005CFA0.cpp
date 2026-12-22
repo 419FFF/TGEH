@@ -2,7 +2,9 @@
 #include "common.h"
 #include "ghidra.h"
 
-void _func_0005CFA0(void) { }
+static float D_002EEE44;
+
+void func_0005CFA0(void) { }
 
 void func_0005D3F0(void) {
     int func_00063780(...);
@@ -16,9 +18,10 @@ void func_0005D400(void) {
 
 void _func_0005D410(int a, int *b, int *c)
 {
-  extern int D_002EEE48, D_002EEDB0, D_002EEDB4, D_002EEDB8, D_002EEDBC, D_002EED04, D_002EED08, D_002EED0C, D_002EEE44, D_002EED10;
+  extern int D_002EEDB0, D_002EEDB4, D_002EEDB8, D_002EEDBC, D_002EED04, D_002EED08, D_002EED0C, D_002EED10;
+  extern float D_002EEE48, D_002EEE44;
   int t;
-  D_002EEE48 = a;
+  *(int *)&D_002EEE48 = a;
   D_002EEDB0 = b[0];
   D_002EEDB4 = b[1];
   D_002EEDB8 = b[2];
@@ -27,7 +30,7 @@ void _func_0005D410(int a, int *b, int *c)
   D_002EED08 = c[1];
   D_002EED0C = c[2];
   t = c[3];
-  D_002EEE44 = 0;
+  *(int *)&D_002EEE44 = 0;
   D_002EED10 = t;
 }
 
