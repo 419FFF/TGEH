@@ -167,28 +167,30 @@ int* func_001356B0(int a)
     void __stdcall func_0014E060(int*, int);
     void func_00133CF0(int, int, int, int, int*, int);
     void func_00136440(void);
+    int* q;
+    int y;
+    int x;
     int* p;
-    int x, y;
-    int b = a;
     x = D_00331DB4;
     x++;
-    p = func_00126240(b, 0x80);
+    p = func_00126240(a, 0x80);
     D_00331DB4 = x;
     if (p[3] == 11) {
-        x = (int)func_00126240(b, 0x80);
-        y = (int)func_00126240(b, 0x80);
+        x = (int)func_00126240(a, 0x80);
+        y = (int)func_00126240(a, 0x80);
         RtlEnterCriticalSection(&D_003326AC);
+        q = p + 18;
         if (x == 0) {
             x = func_0010C49A(0x400, -1, 0x1000, 0x404);
-            func_00164A0A(0, p + 18, 0);
-            func_0014E060(p + 18, x);
+            func_00164A0A(0, q, 0);
+            func_0014E060(q, x);
         }
         func_00133CF0(p[0], p[1], p[2], p[3], p, y);
         func_00136440();
         RtlLeaveCriticalSection(&D_003326AC);
         return p;
     }
-    x = (int)func_00126240(b, 0x80);
+    x = (int)func_00126240(a, 0x80);
     RtlEnterCriticalSection(&D_003326AC);
     func_00133CF0(p[0], p[1], p[2], p[3], p, x);
     func_00136440();
@@ -214,7 +216,7 @@ void func_001357C0(int a,int b,int *v,int d,int e)
  local[18]=0; local[19]=0;
  func_00133F30(local);
 }
-int *func_00135860(int param_1, int param_2, int param_3, char param_4)
+int *func_00135860(int param_1, int param_2, int param_3, int param_4)
 {
   int *func_00116A90(...);
   int func_00133CF0(...);
@@ -222,19 +224,15 @@ int *func_00135860(int param_1, int param_2, int param_3, char param_4)
   int __stdcall func_0010C49A(int, int, int, int);
   int __stdcall func_001649C8(int, int, int, int, int, int, int, int, int);
   int __stdcall func_0014E060(int, int);
+  int format = param_3;
   int iVar1;
-  int iVar5;
-  int uVar3;
+  int ownsBuffer;
   int *piVar2;
 
-  iVar1 = (param_3 == 0x10 ? 2 : 4) * param_1 * param_2;
-  if (param_4 != 0) {
-    iVar5 = iVar1 * 2 + 0x80;
-  } else {
-    iVar5 = iVar1 + 0x80;
-  }
-  piVar2 = func_00116A90(iVar5, 0x80, 1);
-  switch (param_3) {
+  piVar2 = func_00116A90(
+      (param_3 = (format == 0x10 ? 2 : 4) * param_1 * param_2,
+       (char)param_4 ? param_3 * 2 + 0x80 : param_3 + 0x80), 0x80, 1);
+  switch (format) {
   case 0x10:
     func_00133CF0(param_1, param_2, 1, 5, piVar2, piVar2 + 0x20);
     break;
@@ -242,16 +240,19 @@ int *func_00135860(int param_1, int param_2, int param_3, char param_4)
     func_00133CF0(param_1, param_2, 1, 6, piVar2, piVar2 + 0x20);
     break;
   }
-  if (param_4 != 0) {
-    iVar1 = (int)piVar2 + iVar1 + 0x80;
-    switch (param_3) {
+  if ((char)param_4 != 0) {
+    iVar1 = (int)piVar2 + param_3 + 0x80;
+    switch (format) {
     case 0x10:
-      uVar3 = 1;
+      param_4 = iVar1;
+      ownsBuffer = 1;
       if (iVar1 == 0) {
-        uVar3 = func_0010C49A(func_00165197(0x30) * param_1 * param_2, -1, 0x1000, 0x404);
+        int size = func_00165197(0x30) * param_1 * param_2;
+        ownsBuffer = 0;
+        param_4 = func_0010C49A(size, -1, 0x1000, 0x404);
       }
-      func_001649C8(param_1, param_2, uVar3, 0, 0x30, 0, (int)(piVar2 + 0xd), 0, 0);
-      func_0014E060((int)(piVar2 + 0xd), uVar3);
+      func_001649C8(param_1, param_2, ownsBuffer, 0, 0x30, 0, (int)(piVar2 + 0xd), 0, 0);
+      func_0014E060((int)(piVar2 + 0xd), param_4);
       piVar2[4] = 1;
       break;
     case 0x20:
@@ -274,6 +275,17 @@ void func_00135990(void)
    int f=*(int *)((char *)D_00332658+i);
    if(f) ((void (*)(void))f)();
  }
+}
+
+void func_001359A0(void)
+{
+    extern int D_00332658[10];
+    for (unsigned int i = 0; i < 10; i++) {
+        void (*callback)(void) = (void (*)(void))D_00332658[i];
+        if (callback != 0) {
+            callback();
+        }
+    }
 }
 
 void func_001359C0(undefined4 param_1)
@@ -383,27 +395,99 @@ void _func_00135A10(P_00135A10 *param_1)
   D_003323E0 = 0x1e0;
 }
 
-void _func_00135BA0(void) {
-    // Fill arrays with -1 (rep stosd pattern from _func_0014CEF0@4)
-    unsigned int val = 0xFFFFFFFF;
-    
-    // Store results to globals
-    unsigned int result = val;
-    extern unsigned int _D_00332380, _D_00332384, _D_00332388, _D_0033238C, _D_00332390, _D_00332394, _D_00332398, _D_0033239C;
-    extern unsigned int _D_00332464, _D_00332458, _D_00332468, _D_0033246C, _D_003324C8, _D_00332490, _D_00332494, _D_00332488, _D_003324A0, _D_003324A4, _D_00332498;
-    extern unsigned int _D_00332548, _D_003324D8, _D_003324DC, _D_00332508, _D_00332564, _D_00332568, _D_0033256C, _D_003325C8, _D_00332558, _D_0033255C, _D_00332588, _D_003325E4, _D_003325E8, _D_003325EC, _D_00332648, _D_003325D8, _D_00332608;
-    extern unsigned int _D_00159EE8;
-    
-    // Store initial result to globals
-    _D_00332380 = result;
-    _D_00332384 = result;
-    _D_00332388 = result;
-    _D_0033238C = result;
-    _D_00332390 = result;
-    _D_00332394 = result;
-    _D_00332398 = result;
-    _D_0033239C = result;
-    
-    // Conditional logic based on comparisons
+void func_00135BA0(void)
+{
+    extern unsigned int D_00331DC0[0x100], D_00332458;
+    extern unsigned int D_00332380, D_00332384, D_00332388, D_0033238C, D_00332390, D_00332394, D_00332398, D_0033239C;
+    extern unsigned int D_00332464, D_00332468, D_0033246C, D_003324C8, D_0033245C, D_00332490, D_00332494, D_00332488, D_003324A0, D_003324A4, D_00332498;
+    extern unsigned int D_003324E4, D_003324E8, D_003324EC, D_00332548, D_003324D8, D_003324DC, D_00332508;
+    extern unsigned int D_00332564, D_00332568, D_0033256C, D_003325C8, D_00332558, D_0033255C, D_00332588;
+    extern unsigned int D_003325E4, D_003325E8, D_003325EC, D_00332648, D_003325D8, D_003325DC, D_00332608;
+    extern unsigned int D_00159EE8;
+    extern unsigned int D_00159EFC, D_00159F00, D_00159F04, D_00159EF0, D_00159EF4, D_00159F28, D_00159F2C, D_00159F20, D_00159F38, D_00159F3C, D_00159F30;
+    extern unsigned int D_00159F7C, D_00159F80, D_00159F84, D_00159F70, D_00159F74, D_00159FA0;
+    extern unsigned int D_00159FFC, D_0015A000, D_0015A004, D_00159FF0, D_00159FF4, D_0015A020;
+    extern unsigned int D_0015A07C, D_0015A080, D_0015A084, D_0015A070, D_0015A074, D_0015A0A0;
+    void __stdcall func_0014CEF0(int);
+    void func_00088F10(int, int);
+    void __stdcall func_00149F20(int, int);
+    void __stdcall func_0014B9D0(int, int);
+
+    func_0014CEF0(0);
+    memset(D_00331DC0, 0xff, 0x400);
+    memset(&D_00332458, 0xff, 0x200);
+    D_00332380 = 0xffffffff;
+    D_00332384 = 0xffffffff;
+    D_00332388 = 0xffffffff;
+    D_0033238C = 0xffffffff;
+    D_00332390 = 0xffffffff;
+    D_00332394 = 0xffffffff;
+    D_00332398 = 0xffffffff;
+    D_0033239C = 0xffffffff;
+    func_00088F10(0x8e, 1);
+    func_00088F10(0x8f, 1);
+    func_00088F10(0x8b, 0x1b02);
+    func_00088F10(0x40, 1);
+    func_00088F10(0x3c, 0);
+    func_00088F10(0x3e, 1);
+    func_00088F10(0x3f, 0);
+    func_00088F10(0x93, 0x901);
+    func_00088F10(0x39, 0x203);
+    func_00088F10(0x3d, 0x80);
+    func_00088F10(0x3a, 0x206);
+    func_00088F10(0x41, 1);
+    func_00088F10(0x5c, 0);
+    func_00088F10(0x8a, 0);
+    func_00088F10(0x5d, 0);
+    func_00088F10(0x97, 0);
+    func_00088F10(0x3b, 0);
+    func_00088F10(0x95, 0);
+    func_00088F10(0x61, 0);
+    func_00088F10(0x67, 0);
+    func_00088F10(0x70, 0);
+    func_00088F10(0x6f, 0);
+    func_00088F10(0x71, 1);
+    func_00088F10(0x43, 0x1010101);
+    if (D_00332464 != 2) { D_00159EE8 |= 1; D_00159EFC = 2; D_00332464 = 2; }
+    if (D_00332468 != 2) { D_00159EE8 |= 1; D_00159F00 = 2; D_00332468 = 2; }
+    if (D_0033246C != 2) { D_00159EE8 |= 1; D_00159F04 = 2; D_0033246C = 2; }
+    if (D_003324C8 != 0) { func_00149F20(0, 0); D_003324C8 = 0; }
+    if (D_00332458 != 1) { D_00159EE8 |= 1; D_00159EF0 = 1; D_00332458 = 1; }
+    if (D_0033245C != 1) { D_00159EE8 |= 1; D_00159EF4 = 1; D_0033245C = 1; }
+    if (D_00332490 != 0) { D_00159EE8 |= 0x800; D_00159F28 = 0; D_00332490 = 0; }
+    if (D_00332494 != 0) { D_00159EE8 |= 0x800; D_00159F2C = 0; D_00332494 = 0; }
+    if (D_00332488 != 2) { D_00159EE8 |= 0x800; D_00159F20 = 2; D_00332488 = 2; }
+    if (D_003324A0 != 0) { D_00159EE8 |= 0x800; D_00159F38 = 0; D_003324A0 = 0; }
+    if (D_003324A4 != 0) { D_00159EE8 |= 0x800; D_00159F3C = 0; D_003324A4 = 0; }
+    if (D_00332498 != 2) { D_00159EE8 |= 0x800; D_00159F30 = 2; D_00332498 = 2; }
+    if (D_003324E4 != 2) { D_00159EE8 |= 2; D_00159F7C = 2; D_003324E4 = 2; }
+    if (D_003324E8 != 2) { D_00159EE8 |= 2; D_00159F80 = 2; D_003324E8 = 2; }
+    if (D_003324EC != 2) { D_00159EE8 |= 2; D_00159F84 = 2; D_003324EC = 2; }
+    if (D_00332548 != 1) { func_00149F20(1, 1); D_00332548 = 1; }
+    if (D_003324D8 != 1) { D_00159EE8 |= 2; D_00159F70 = 1; D_003324D8 = 1; }
+    if (D_003324DC != 1) { D_00159EE8 |= 2; D_00159F74 = 1; D_003324DC = 1; }
+    if (D_00332508 != 1) { D_00159EE8 |= 0x800; D_00159FA0 = 1; D_00332508 = 1; }
+    if (D_00332564 != 2) { D_00159EE8 |= 4; D_00159FFC = 2; D_00332564 = 2; }
+    if (D_00332568 != 2) { D_00159EE8 |= 4; D_0015A000 = 2; D_00332568 = 2; }
+    if (D_0033256C != 2) { D_00159EE8 |= 4; D_0015A004 = 2; D_0033256C = 2; }
+    if (D_003325C8 != 2) { func_00149F20(2, 2); D_003325C8 = 2; }
+    if (D_00332558 != 3) { D_00159EE8 |= 4; D_00159FF0 = 3; D_00332558 = 3; }
+    if (D_0033255C != 3) { D_00159EE8 |= 4; D_00159FF4 = 3; D_0033255C = 3; }
+    if (D_00332588 != 1) { D_00159EE8 |= 0x800; D_0015A020 = 1; D_00332588 = 1; }
+    if (D_003325E4 != 2) { D_00159EE8 |= 8; D_0015A07C = 2; D_003325E4 = 2; }
+    if (D_003325E8 != 2) { D_00159EE8 |= 8; D_0015A080 = 2; D_003325E8 = 2; }
+    if (D_003325EC != 2) { D_00159EE8 |= 8; D_0015A084 = 2; D_003325EC = 2; }
+    if (D_00332648 != 3) { func_00149F20(3, 3); D_00332648 = 3; }
+    if (D_003325D8 != 1) { D_00159EE8 |= 8; D_0015A070 = 1; D_003325D8 = 1; }
+    if (D_003325DC != 1) { D_00159EE8 |= 8; D_0015A074 = 1; D_003325DC = 1; }
+    if (D_00332608 != 1) { D_00159EE8 |= 0x800; D_0015A0A0 = 1; D_00332608 = 1; }
+    func_0014B9D0(0, 0);
+    func_0014B9D0(1, 0);
+    func_0014B9D0(2, 0);
+    func_0014B9D0(3, 0);
+    func_0014B9D0(4, 0);
+    func_0014B9D0(5, 0);
+    func_0014B9D0(6, 0);
+    func_0014B9D0(7, 0);
 }
 extern unsigned int _D_00331DC0, _D_00332458;
