@@ -395,7 +395,7 @@ found:
     D_002EF4FC = local_50[14];
     D_002EF500 = local_50[15];
     fRes = func_00068CF0(*puVar2, D_002EF4F4, 10);
-    func_00063530(*(int *)&fRes);
+    _func_00063530(puVar2, fRes);
     D_002F7310 = local_68;
     return;
   }
