@@ -61,6 +61,22 @@ void func_0004FDE0(int *param_1)
   func_0012F7A0(dst, param_1);
 }
 
+void func_0004FE30(int p, int q)
+{
+  int func_000A22B0(...);
+  int func_000120B0(int, float, int, int);
+  unsigned int *v = *(unsigned int **)(q + 0x24);
+  if (v) {
+    func_000A22B0(p + 100, 1, v[0], v[1], v[2], 0x3e4ccccd);
+    v = *(unsigned int **)(q + 0x24);
+    func_000120B0(p + 0x150, (float)(v[1] - v[0]) / *(float *)&v[2], 0, 0);
+  } else {
+    func_000120B0(p + 0x150, 1.0f, 0, 0);
+  }
+  *(unsigned short *)(p + 0x10) |= 0x80;
+  *(int *)(q + 0x98) = 0x82;
+}
+
 void func_0004FEC0(int param_1, int param_2)
 {
   int func_0007A4D0(...);
