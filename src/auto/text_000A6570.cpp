@@ -347,12 +347,6 @@ void func_000A6DC0(void)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
-extern int D_00312B08;
-void func_00064460(int font, float y);
-static __forceinline void set_font_y(int font, float y) { func_00064460(font, y); }
-static __forceinline void set_text_y(float y) { func_00064460(D_00312B08, y); }
-static __forceinline int text_font(void) { return D_00312B08; }
-
 static __declspec(noinline) void func_000A6F80(unsigned int state)
 {
   extern int D_00312C40;
