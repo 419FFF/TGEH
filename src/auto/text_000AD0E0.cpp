@@ -172,49 +172,52 @@ void prompt_draw_text(const char *title, const char *leftArg, const char *middle
     func_00120F70(0.9f);
 }
 
+// Draws the "leave level / quit" confirmation: a translucent bevelled panel, then the question with its YES and No choices.
 void exit_prompt_draw(void)
 {
   extern int D_00313910, g_exitPromptKind, D_00313AB8;
-  extern int D_00332738, D_0033273C, D_00332740;
+  extern int D_00332738, D_0033273C, D_00332740; // current immediate-mode vertex
   extern char D_001D871C, D_001D5400, D_001D870C, D_001D8700, D_001D86F4, D_001D86E8, D_001D86DC, D_001D86D0, D_001D86C4, D_001D86B8;
   int func_000688D0(...); int func_001383B0(...); int func_0012F120(...); int func_001364D0(...);
   int func_00133F30(...); int func_001378E0(...); int func_00137A20(...); int func_00137A70(...);
   int func_00137AB0(...); int func_00120E00(...); int func_00120EA0(...); int func_00120ED0(...);
   int func_00120E20(...); int func_00120E70(...); int get_localized_string(...); int prompt_draw_text(...);
-  M760 mat;
-  int cfg[22];
-  float F[8];
-#define SET(x, y) func_00137A20(); *(float *)&D_00332738 = x; *(float *)&D_0033273C = y; *(float *)&D_00332740 = 0.5f
-#define SHOW(s) prompt_draw_text(get_localized_string(&s), get_localized_string(&D_001D5400), get_localized_string(&D_001D871C), 0)
+  M760 identity;
+  int renderState[22];
+  float colors[8];
+#define VERTEX(x, y) func_00137A20(); *(float *)&D_00332738 = x; *(float *)&D_0033273C = y; *(float *)&D_00332740 = 0.5f
+// "YES" is D_001D5400, "No" is D_001D871C
+#define SHOW_PROMPT(question) prompt_draw_text(get_localized_string(&question), get_localized_string(&D_001D5400), get_localized_string(&D_001D871C), 0)
   func_000688D0();
   switch (D_00313910) {
   case 1:
     func_001383B0();
-    func_0012F120(&mat);
-    func_001364D0(&mat);
-    cfg[0] = 0; cfg[1] = 0; cfg[2] = 0; cfg[6] = 0;
-    cfg[10] = 4; cfg[11] = 5; cfg[12] = 0; cfg[18] = 6; cfg[17] = 0; cfg[19] = 2;
-    func_00133F30(cfg);
-    F[0] = 0; F[1] = 0; F[2] = 0; F[3] = 0.6f; F[4] = 0.1f; F[5] = 0.5f; F[6] = 0.8f; F[7] = 0.6f;
+    func_0012F120(&identity);
+    func_001364D0(&identity);
+    renderState[0] = 0; renderState[1] = 0; renderState[2] = 0; renderState[6] = 0;
+    renderState[10] = 4; renderState[11] = 5; renderState[12] = 0; renderState[18] = 6; renderState[17] = 0; renderState[19] = 2;
+    func_00133F30(renderState);
+    // two RGBA colours: translucent black for the edge, translucent blue for the other side
+    colors[0] = 0; colors[1] = 0; colors[2] = 0; colors[3] = 0.6f; colors[4] = 0.1f; colors[5] = 0.5f; colors[6] = 0.8f; colors[7] = 0.6f;
     func_001378E0(8, 3);
-    SET(110.0f, 110.0f); func_00137A70(&F[0]);
-    SET(110.0f, 370.0f); func_00137A70(&F[4]);
-    SET(130.0f, 90.0f); func_00137A70(&F[0]);
-    SET(110.0f, 370.0f); func_00137A70(&F[4]);
-    SET(130.0f, 390.0f); func_00137A70(&F[4]);
-    SET(130.0f, 90.0f); func_00137A70(&F[0]);
-    SET(130.0f, 90.0f); func_00137A70(&F[0]);
-    SET(130.0f, 390.0f); func_00137A70(&F[4]);
-    SET(510.0f, 90.0f); func_00137A70(&F[0]);
-    SET(130.0f, 390.0f); func_00137A70(&F[4]);
-    SET(510.0f, 390.0f); func_00137A70(&F[4]);
-    SET(510.0f, 90.0f); func_00137A70(&F[0]);
-    SET(510.0f, 90.0f); func_00137A70(&F[0]);
-    SET(510.0f, 390.0f); func_00137A70(&F[4]);
-    SET(530.0f, 110.0f); func_00137A70(&F[0]);
-    SET(510.0f, 390.0f); func_00137A70(&F[4]);
-    SET(530.0f, 370.0f); func_00137A70(&F[4]);
-    SET(530.0f, 110.0f); func_00137A70(&F[0]);
+    VERTEX(110.0f, 110.0f); func_00137A70(&colors[0]);
+    VERTEX(110.0f, 370.0f); func_00137A70(&colors[4]);
+    VERTEX(130.0f, 90.0f); func_00137A70(&colors[0]);
+    VERTEX(110.0f, 370.0f); func_00137A70(&colors[4]);
+    VERTEX(130.0f, 390.0f); func_00137A70(&colors[4]);
+    VERTEX(130.0f, 90.0f); func_00137A70(&colors[0]);
+    VERTEX(130.0f, 90.0f); func_00137A70(&colors[0]);
+    VERTEX(130.0f, 390.0f); func_00137A70(&colors[4]);
+    VERTEX(510.0f, 90.0f); func_00137A70(&colors[0]);
+    VERTEX(130.0f, 390.0f); func_00137A70(&colors[4]);
+    VERTEX(510.0f, 390.0f); func_00137A70(&colors[4]);
+    VERTEX(510.0f, 90.0f); func_00137A70(&colors[0]);
+    VERTEX(510.0f, 90.0f); func_00137A70(&colors[0]);
+    VERTEX(510.0f, 390.0f); func_00137A70(&colors[4]);
+    VERTEX(530.0f, 110.0f); func_00137A70(&colors[0]);
+    VERTEX(510.0f, 390.0f); func_00137A70(&colors[4]);
+    VERTEX(530.0f, 370.0f); func_00137A70(&colors[4]);
+    VERTEX(530.0f, 110.0f); func_00137A70(&colors[0]);
     func_00137AB0();
     func_00120E00(D_00313AB8);
     func_00120EA0(1, 1, 1, 0);
@@ -222,18 +225,18 @@ void exit_prompt_draw(void)
     func_00120E20(0x43020000, 0, 0x43be0000, 0x43f00000);
     func_00120E70(0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000);
     switch (g_exitPromptKind) {
-    case 2: SHOW(D_001D870C); break;
-    case 3: SHOW(D_001D8700); break;
-    case 4: SHOW(D_001D86F4); break;
-    case 5: SHOW(D_001D86E8); break;
-    case 6: SHOW(D_001D86DC); break;
-    case 7: SHOW(D_001D86D0); break;
-    case 8: SHOW(D_001D86C4); break;
-    case 10: SHOW(D_001D86B8); break;
+    case 2: SHOW_PROMPT(D_001D870C); break; // "LEVELEXIT_FRONT"
+    case 3: SHOW_PROMPT(D_001D8700); break; // "LEVELEXIT_0" to "LEVELEXIT_5"
+    case 4: SHOW_PROMPT(D_001D86F4); break;
+    case 5: SHOW_PROMPT(D_001D86E8); break;
+    case 6: SHOW_PROMPT(D_001D86DC); break;
+    case 7: SHOW_PROMPT(D_001D86D0); break;
+    case 8: SHOW_PROMPT(D_001D86C4); break;
+    case 10: SHOW_PROMPT(D_001D86B8); break; // "PAUSE_EXIT"
     }
   }
-#undef SET
-#undef SHOW
+#undef VERTEX
+#undef SHOW_PROMPT
 }
 
 void func_000ADD30(undefined4 *param_1)
