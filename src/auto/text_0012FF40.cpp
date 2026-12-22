@@ -13,40 +13,45 @@ static inline void Cross_00130590(float *out, const float *a, const float *b)
 extern float D_001D27B0;
 extern double D_001DF1B0;
 void func_00011CB0(float *dst, void *src);
+#pragma intrinsic(fabs)
 bool _func_0012FF40(float *out, void *src)
 {
-  float m[16];
-  float inv[16] = {1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1};
-  unsigned int i, j, k, p;
-  func_00011CB0(m, src);
+  __declspec(align(16)) float m[4][4];
+  __declspec(align(16)) float inv[4][4];
+  Row4 t;
+  int i, j, k, p;
+  func_00011CB0((float *)m, src);
+  inv[0][0] = 1.0f; inv[0][1] = 0.0f; inv[0][2] = 0.0f; inv[0][3] = 0.0f;
+  inv[1][0] = 0.0f; inv[1][1] = 1.0f; inv[1][2] = 0.0f; inv[1][3] = 0.0f;
+  inv[2][0] = 0.0f; inv[2][1] = 0.0f; inv[2][2] = 1.0f; inv[2][3] = 0.0f;
+  inv[3][0] = 0.0f; inv[3][1] = 0.0f; inv[3][2] = 0.0f; inv[3][3] = 1.0f;
   for (i = 0; i < 4; i++) {
     p = i;
     for (j = i + 1; j < 4; j++) {
-      if (fabs(m[p * 4 + i]) < fabs(m[j * 4 + i])) p = j;
+      if (fabs(m[p][i]) < fabs(m[j][i])) p = j;
     }
-    for (k = 0; k < 4; k++) {
-      float t = m[p * 4 + k]; m[p * 4 + k] = m[i * 4 + k]; m[i * 4 + k] = t;
-    }
-    for (k = 0; k < 4; k++) {
-      float t = inv[p * 4 + k]; inv[p * 4 + k] = inv[i * 4 + k]; inv[i * 4 + k] = t;
-    }
-    if (m[i * 5] == D_001DF1B0) return false;
-    float s = D_001D27B0 / m[i * 5];
-    for (k = 0; k < 4; k++) { inv[i * 4 + k] *= s; m[i * 4 + k] *= s; }
+    t = *(Row4 *)m[p]; *(Row4 *)m[p] = *(Row4 *)m[i]; *(Row4 *)m[i] = t;
+    t = *(Row4 *)inv[p]; *(Row4 *)inv[p] = *(Row4 *)inv[i]; *(Row4 *)inv[i] = t;
+    if (m[i][i] == D_001DF1B0) return false;
+    float s = D_001D27B0 / m[i][i];
+    for (k = 0; k < 4; k++) { inv[i][k] *= s; m[i][k] *= s; }
     for (j = 0; j < 4; j++) {
       if (j != i) {
-        float f = m[j * 4 + i];
+        float a[4], b[4];
         for (k = 0; k < 4; k++) {
-          m[j * 4 + k] -= m[i * 4 + k] * f;
-          inv[j * 4 + k] -= inv[i * 4 + k] * f;
+          a[k] = m[i][k] * m[j][i];
+          b[k] = inv[i][k] * m[j][i];
+        }
+        for (k = 0; k < 4; k++) {
+          m[j][k] -= a[k];
+          inv[j][k] -= b[k];
         }
       }
     }
   }
-  for (i = 0; i < 16; i++) out[i] = inv[i];
+  for (i = 0; i < 16; i++) out[i] = ((float *)inv)[i];
   return true;
 }
-
 void func_001304A0(float *a, float *m)
 {
   float inv = D_001D27B0 /
@@ -65,21 +70,55 @@ void func_001304A0(float *a, float *m)
 
 void func_00130590(float *p)
 {
+  int new_var3[2];
   float func_0012EA60(float *);
   float *u = p + 8;
   float *v;
-  ((int *)p)[3] = 0;
-  ((int *)p)[7] = 0;
-  ((int *)p)[11] = 0;
+  float new_var;
+  float t;
+  ((int *) p)[3] = 0;
+  ((int *) p)[7] = 0;
+  ((int *) p)[11] = 0;
+  new_var3[1] = 0;
   func_0012EA60(u);
+  new_var3[0] = 0 ^ 0;
   v = p + 4;
-  v[0] = p[2] * u[1] - p[1] * u[2];
-  v[1] = p[0] * u[2] - p[2] * u[0];
-  v[2] = p[1] * u[0] - p[0] * u[1];
+  v[0] = (p[2] * u[1]) - (p[1] * u[2]);
+  new_var = p[new_var3[1]];
+  v[1] = (new_var * u[2]) - (u[new_var3[0]] * p[2]);
+  v[2] = (u[new_var3[0]] * p[1]) - (p[0] * u[1]);
   func_0012EA60(v);
-  p[0] = u[2] * v[1] - u[1] * v[2];
-  p[1] = u[0] * v[2] - u[2] * v[0];
-  p[2] = u[1] * v[0] - u[0] * v[1];
+  t = u[new_var3[1] + 1];
+  p[new_var3[0]] = (u[new_var3[0] + 2] * v[1]) - (t * v[2]);
+  p[1] = (u[new_var3[0]] * v[2]) - (v[new_var3[0]] * u[2]);
+  p[2] = (v[new_var3[0]] * u[1]) - (u[new_var3[0]] * v[1]);
+}
+
+void func_00130620(float *m, float *a, float *b, int p)
+{
+    float func_0012EA60(float *);
+    int func_0012FD80(float *, int);
+    float *dir = m + 8;
+    float *up = m + 4;
+    float x = b[0] - a[0];
+    float y = b[1] - a[1];
+    float z = b[2] - a[2];
+    up[0] = 0.0f;
+    up[1] = 1.0f;
+    up[2] = 0.0f;
+    dir[2] = z;
+    dir[0] = x;
+    dir[1] = y;
+    m[0] = up[1] * dir[2] - up[2] * dir[1];
+    m[1] = up[2] * dir[0] - dir[2] * up[0];
+    m[2] = dir[1] * up[0] - up[1] * dir[0];
+    up[0] = m[2] * dir[1] - m[1] * dir[2];
+    up[1] = m[0] * dir[2] - dir[0] * m[2];
+    up[2] = m[1] * dir[0] - dir[1] * m[0];
+    func_0012EA60(m);
+    func_0012EA60(up);
+    func_0012EA60(dir);
+    func_0012FD80(m, p);
 }
 
 void func_00130700(float *out, float *m) { extern float _func_00131220(float); extern float _func_00131610(float, float); extern float D_001DF750; float len = _func_00131220(m[4] * m[4] + m[0] * m[0]); if (len > D_001DF750) { out[0] = _func_00131610(-m[9], m[10]); out[1] = _func_00131610(m[8], len); out[2] = _func_00131610(-m[4], m[0]); } else { out[0] = _func_00131610(m[6], m[5]); out[1] = _func_00131610(m[8], len); out[2] = 0.0f; } }
@@ -113,66 +152,59 @@ void func_001307B0(float *out, float *a, float *b, float t)
   out[3] = s0 * a[3] + s1 * b[3];
 }
 
-void _func_001308D0(float *param_1, float *param_2)
+void func_001308D0(float *q, float *m)
 {
-  extern float D_001D27B0; // Declared globally previously
-
-  // Structure definitions based on guess_struct output (assuming they are available in the header):
-  // struct S_D_001308D0_arg0 { float f0; float f4; float f8; float fc; };
-  // struct S_D_001308D0_arg1 { float f0; float f4; float f8; float f10; float f14; float f18; float f20; float f24; ... };
-
-  // Variables derived from the best attempt:
-  float fVar8, fVar10, fVar11;
-  float fVar9, fVar1, fVar2, fVar3, fVar4, fVar5, fVar6, fVar7;
-
-  // Calculate intermediate variables based on the structure/best attempt logic:
-  fVar8 = *param_1 + *param_1; // temp_st0
-  fVar10 = param_1[1] + param_1[1]; // temp_st1 (using array indexing for simplicity)
-  fVar11 = param_1[2] + param_1[2]; // temp_st2
-
-  // Variables needed for subsequent calculations:
-  fVar9 = fVar8 * param_1[3]; 
-  fVar1 = *param_1; 
-  fVar2 = *param_1; 
-  fVar3 = param_1[1]; 
-  fVar4 = param_1[1]; 
-  fVar5 = param_1[2]; 
-  fVar6 = param_1[3]; 
-  fVar7 = param_1[3]; // Reusing the value from param_1[3]
-
-  // Store results into param_2:
-  *param_2 = D_001D27B0 - (fVar11 * fVar5 + fVar10 * fVar3);
-  param_2[1] = fVar10 * fVar1 - fVar11 * fVar7;
-  param_2[2] = fVar10 * fVar6 + fVar11 * fVar2;
-  param_2[4] = fVar11 * fVar7 + fVar10 * fVar1;
-  param_2[5] = D_001D27B0 - (fVar11 * fVar5 + fVar9);
-  param_2[6] = fVar11 * fVar4 - fVar8;
-  param_2[8] = fVar11 * fVar2 - fVar10 * fVar6;
-  param_2[9] = fVar8 + fVar11 * fVar4;
-  param_2[10] = D_001D27B0 - (fVar10 * fVar3 + fVar9);
+  extern float D_001D27B0;
+  float t[15];
+  float x2, y2, wy, wz;
+  x2 = q[0] + q[0];
+  y2 = q[1] + q[1];
+  t[8] = q[2] + q[2];
+  *t = x2 * q[0];
+  t[1] = y2 * q[0];
+  t[2] = t[8] * q[0];
+  t[4] = y2 * q[1];
+  t[5] = t[8] * q[1];
+  t[11] = t[8] * q[2];
+  t[12] = x2 * q[3];
+  wy = y2 * q[3];
+  wz = t[8] * q[3];
+  m[0] = D_001D27B0 - (t[11] + t[4]);
+  m[1] = t[1] - wz;
+  m[2] = wy + t[2];
+  m[4] = wz + t[1];
+  m[5] = D_001D27B0 - (t[11] + *t);
+  m[6] = t[5] - t[12];
+  m[8] = t[2] - wy;
+  m[9] = t[12] + t[5];
+  m[10] = D_001D27B0 - (t[4] + *t);
 }
 
 extern float D_001D27B0, D_001D3324;
 void _func_001309B0(float *m, float *a, float *b)
 {
   float t;
+  float d;
   t = a[0] * a[0];
-  m[0] = D_001D27B0 - (t + t);
-  m[4] = D_001D3324 * a[0] * a[1];
-  m[8] = D_001D3324 * a[0] * a[2];
-  t = (b[2] * a[2] + b[0] * a[0] + b[1] * a[1]) * a[0];
+  m[0] = 1.0f - (t + t);
+  m[4] = a[1] * a[0] * -2.0f;
+  m[8] = a[2] * a[0] * -2.0f;
+  d = a[1] * b[1] + a[0] * b[0] + a[2] * b[2];
+  t = d * a[0];
   m[12] = t + t;
-  m[1] = D_001D3324 * a[0] * a[1];
+  m[1] = a[1] * a[0] * -2.0f;
   t = a[1] * a[1];
-  m[5] = D_001D27B0 - (t + t);
-  m[9] = D_001D3324 * a[2] * a[1];
-  t = (b[2] * a[2] + b[0] * a[0] + b[1] * a[1]) * a[1];
+  m[5] = 1.0f - (t + t);
+  m[9] = a[1] * a[2] * -2.0f;
+  d = a[1] * b[1] + a[0] * b[0] + a[2] * b[2];
+  t = d * a[1];
   m[13] = t + t;
-  m[2] = D_001D3324 * a[0] * a[2];
-  m[6] = D_001D3324 * a[2] * a[1];
+  m[2] = a[2] * a[0] * -2.0f;
+  m[6] = a[1] * a[2] * -2.0f;
   t = a[2] * a[2];
-  m[10] = D_001D27B0 - (t + t);
-  t = (b[2] * a[2] + b[0] * a[0] + b[1] * a[1]) * a[2];
+  m[10] = 1.0f - (t + t);
+  d = a[1] * b[1] + a[0] * b[0] + a[2] * b[2];
+  t = d * a[2];
   m[3] = 0.0f;
   m[7] = 0.0f;
   m[11] = 0.0f;
@@ -211,44 +243,4 @@ void func_00130AC0(float *m, float *axis, float *pivot, float angle)
   func_0010F29B(t, m, r);
   func_00011CB0(m, u);
   m[12] += pivot[0]; m[13] += pivot[1]; m[14] = pivot[2] + m[14];
-}
-
-void func_00130DD0(float *out, float *pa, float *b, float t)
-{
-  extern double D_001DF1B0;
-  float func_0012EA60(float *);
-  void func_00131270(float, float *, float *);
-  float s;
-  float l[9];
-  float *pb;
-  float a0, a1, a2, b0, b1, b2;
-  float d;
-  int i;
-  pb = b;
-  func_0012EA60(b);
-  func_00131270(t, (float *)&b, &s);
-  a0 = *pa; b0 = *pb; a1 = pa[1]; b1 = pb[1]; b2 = pb[2]; a2 = pa[2];
-  d = b2 * a2 + a1 * b1 + a0 * b0;
-  i = 0;
-  do {
-    float *p = (float *)((char *)l + i + 0x18);
-    float v = d * *(float *)((char *)p + ((char *)pb - (char *)(l + 6)));
-    *p = v;
-    *(float *)((char *)l + i) = *(float *)((char *)p + ((char *)pa - (char *)(l + 6))) - v;
-    i += 4;
-  } while (i != 0xc);
-  l[3] = l[1] * pb[2] - l[2] * pb[1];
-  l[4] = l[2] * pb[0] - l[0] * pb[2];
-  l[5] = l[0] * pb[1] - l[1] * pb[0];
-  if (D_001DF1B0 == l[3] && D_001DF1B0 == l[4] && D_001DF1B0 == l[5]) {
-    out[0] = pa[0];
-    out[1] = pa[1];
-    out[2] = pa[2];
-    return;
-  }
-  i = 0;
-  do {
-    *(float *)((char *)out + i) = s * *(float *)((char *)l + i) + *(float *)&b * *(float *)((char *)l + i + 0xc) + *(float *)((char *)l + i + 0x18);
-    i += 4;
-  } while (i != 0xc);
 }
