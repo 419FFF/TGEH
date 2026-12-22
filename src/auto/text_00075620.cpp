@@ -236,7 +236,6 @@ void func_00075A70(void)
 }
 void func_00075C60(int param_1)
 {
-  void func_00075A70(void);
   void func_00073B40(int);
   void func_00100BC0(float);
   void func_00104050(float);
