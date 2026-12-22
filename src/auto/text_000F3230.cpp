@@ -205,7 +205,6 @@ void _func_000F3890(void)
   void func_000EFA70(void);
   void func_000EE570(void);
   void func_000EE890(void);
-  int func_000EDE10(int);
   void func_000EE290(int);
   void func_000EE7B0(void);
   void func_000EEC80(void);
