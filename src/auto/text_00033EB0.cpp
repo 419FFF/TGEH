@@ -343,6 +343,7 @@ void __fastcall func_00034B80(char *query, char *state, int object)
     void func_001105E0(int, const float *, int);
     void func_00011CB0(char *, const float *);
 
+    char *obj = (char *)object;
     float v[4];
     __declspec(align(16)) float a[4];
     __declspec(align(16)) float b[4];
@@ -357,7 +358,7 @@ void __fastcall func_00034B80(char *query, char *state, int object)
     ((int *)v)[2] = *(int *)(query + 0xa4);
     ((int *)v)[3] = *(int *)(query + 0xa8);
     func_0012EA60(v);
-    func_00110060(*(int *)(object + 0x2c), m);
+    func_00110060(*(int *)(obj + 0x2c), m);
     a[0] = 0.0f;
     a[1] = 0.0f;
     a[2] = 1.0f;
@@ -369,7 +370,11 @@ void __fastcall func_00034B80(char *query, char *state, int object)
     func_0012EE00(cr, v, b);
     float angle = func_00131610(vec3_length(cr), func_0012E8C0(v, b));
     if (func_00131210(angle) > D_001D421C && func_00131210(angle) < D_001D4218) {
-        float side = func_00131240(v[2] * a[0] - a[2] * v[0]);
+        double turn = v[2];
+        turn *= a[0];
+        double back = a[2];
+        back *= v[0];
+        float side = func_00131240(turn - back);
         if ((double)D_001D27B8 != (double)side) {
             if (side < D_001D27B8)
                 *(float *)(state + 0x35c) = *(float *)(state + 0x35c) - 0.05f;
@@ -390,7 +395,17 @@ void __fastcall func_00034B80(char *query, char *state, int object)
     func_0012FCF0(m2, -*(float *)(state + 0x35c));
     func_0012FC50(m, -*(float *)(state + 0x358));
     func_0012F270(m, m2);
-    func_001105E0(*(int *)(object + 0x2c), m, 0);
+    func_001105E0(*(int *)(obj + 0x2c), m, 0);
     func_00011CB0(state + 0x10, m);
 }
 #pragma optimize("", on)
+
+/* The end of func_00036370, the only caller of func_00034B80: both were in one original file, where
+   func_00034B80 is static and so takes its arguments in registers. */
+void func_00036370_tilt(char *query, char *state, int object)
+{
+    extern float D_001D27B8;
+    float vec3_length(const float *);
+    if ((*(int *)(query + 0x40) & 0x40) && vec3_length((float *)(query + 0x9c)) > D_001D27B8)
+        func_00034B80(query, state, object);
+}
