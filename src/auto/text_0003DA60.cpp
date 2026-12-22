@@ -75,7 +75,7 @@ void _func_0003DA60(char *a, char *b)
     float _func_00131610(float, float); float _func_00131210(float); void _func_0012F120(float*);
     void _func_0012FE20(float*, int, float, int); void _func_00011CB0(void*, void*); void _func_000A1D10(int, int, int, void*, float, int);
     void _func_0012ECA0(float*, float); float _func_0012E940(float*); float _func_0012E910(float*); void _func_0012EC80(float*, float);
-    void _func_00068F90(void*, float*, void*); void _func_0012ED20(float*, float*, float); void _func_0002E300();
+    void _func_00068F90(void*, float*, void*); void vec3_scale(float*, float*, float); void _func_0002E300();
     void _func_0006D7A0(void*, void*, MoveQuery*); char *_func_0009CC90(void*, void*);
     void _func_0002E000(void*, Vec3f*, Vec3f*, float, int); void _func_0002D3E0(void*, int);
     int _func_00103210(void*); void _func_00103960(int, void*, int); void _func_000700B0(void*);
@@ -169,7 +169,7 @@ void _func_0003DA60(char *a, char *b)
         }
         v3[1] = 0.0f;
         _func_00068F90(b + 0x314, v3, b + 0x354);
-        _func_0012ED20(st.move, v3, _D_001E461C);
+        vec3_scale(st.move, v3, _D_001E461C);
     }
     st.unk18 = *(float*)(b + 0x94);
     st.height = 30.0f;

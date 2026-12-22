@@ -275,7 +275,7 @@ extern void __cdecl _func_0012FE20(void *, int, float, int);
 extern float __cdecl _func_0012E940(void *);
 extern void __cdecl _func_0012F0F0(void *);
 extern void __cdecl _func_0012EA60(void *);
-extern void __cdecl _func_0012ED20(void *, void *, int);
+extern void __cdecl vec3_scale(void *, void *, int);
 extern int * __cdecl object_get_property(int, void *, int);
 #pragma optimize("y", on)
 void __cdecl _func_000BEE40(char param_1, float param_2)
@@ -334,7 +334,7 @@ found:
     _func_0012FE20(m4, 0, ang, 0);
     _func_0012F610(f, m4);
     _func_0012EA60(f);
-    _func_0012ED20(s + 9, f, *(int *)(*pp + 0x470 + *(char *)(*pp + 0x480) * 4));
+    vec3_scale(s + 9, f, *(int *)(*pp + 0x470 + *(char *)(*pp + 0x480) * 4));
     s[7] = r[1];
     *s = 0xd;
     *(float *)(s + 8) = (float)((long double)c * (long double)D_001D97B4);

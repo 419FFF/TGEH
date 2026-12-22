@@ -17,7 +17,7 @@ void func_000328C0(int object, int *state)
     extern float D_002EE848, D_002EE84C, D_002EE850;
     extern char D_002EDDE8, D_001D3F60, D_001D4008;
     extern int D_00307D08, D_00313AA8, D_00313B54;
-    void func_0012ED20(float *, float *, float);
+    void vec3_scale(float *, float *, float);
     int func_0002E300(...);
     void func_0006D7A0(int, int *, int *);
     int func_00103210(char *);
@@ -53,7 +53,7 @@ void func_000328C0(int object, int *state)
         state[0x27] = 0xc53b8000;
 
     float *velocity = values + 0x26;
-    func_0012ED20(data + 1, velocity, D_001E461C);
+    vec3_scale(data + 1, velocity, D_001E461C);
     data[5] = (double)D_002EE848 * D_001D3E00 + D_001D2B64;
     query[83] = (int)&D_002EDDE8;
     query[82] = (int)&func_0002E300;

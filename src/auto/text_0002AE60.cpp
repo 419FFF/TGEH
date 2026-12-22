@@ -3,7 +3,7 @@
 #include <math.h>
 
 int func_000F8F40(...);
-void func_0012ED20(...);
+void vec3_scale(...);
 void func_00048640(...);
 void func_0012E590(...);
 float func_0012E940(...);
@@ -91,7 +91,7 @@ void func_0002AE60(int obj)
     dir[2] = 0.0f;
     if (s[0] == 1) {
         float *path = (float *)(s + 0x14);
-        func_0012ED20(dir, s + 8, -1.0f);
+        vec3_scale(dir, s + 8, -1.0f);
         func_00048640(s + 0x15, path, s + 8, pos, s[0x17], 0x14);
         func_0012E590(v1, s + 8);
         if (*(char *)(s + 0x16) == 0 && *(char *)(s[0x15] + 8) == 0) {
@@ -380,7 +380,7 @@ void func_0002AE60(int obj)
                         v1[1] = 0.0f;
                         v1[2] = v4[2] - v3[2];
                         func_0012EA60(v1);
-                        func_0012ED20(q + 0x53, v1, 500.0f);
+                        vec3_scale(q + 0x53, v1, 500.0f);
                         if (*q == 5) {
                             if (q[0xc4] < 5)
                                 *((char *)q + 0x347) = 1;

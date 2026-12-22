@@ -53,7 +53,7 @@ bool func_0006AC50(Motion6AC50 *p)
     void func_0012F7A0(float *, float *);
     bool func_001127A0(float *, float *, float *);
     float func_0012E940(float *);
-    void func_0012ED20(float *, float *, float);
+    void vec3_scale(float *, float *, float);
     void func_0012F610(float *, float *);
     void func_0012E650(float *, float *);
     float func_00131210(float);
@@ -170,7 +170,7 @@ bool func_0006AC50(Motion6AC50 *p)
                             float length = func_0012E940(response);
                             if (length > D_001D579C) {
                                 float limited[3];
-                                func_0012ED20(limited, response, D_001D579C / length);
+                                vec3_scale(limited, response, D_001D579C / length);
                             }
                             func_0012F610(response, p->matrix);
                             func_0012E650(p->matrix + 12, response);
@@ -263,7 +263,7 @@ bool func_0006AC50(Motion6AC50 *p)
                     float distance = func_0012E940(delta);
                     if (size + radius > distance) {
                         func_0012ECA0(delta, 1.0f / distance);
-                        func_0012ED20(shift, delta, size + radius - distance);
+                        vec3_scale(shift, delta, size + radius - distance);
                         func_0012E590(p->matrix + 12, shift);
                         hit = 1;
                     }

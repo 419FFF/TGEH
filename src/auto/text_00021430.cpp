@@ -26,7 +26,7 @@ void func_00021500(int o)
  extern float D_001D27B8,D_001E461C,D_001D32C8,D_001D32C4,D_001D27B0;
  extern char D_001D32A0; extern int g_player;
  int func_00110330(...); int *object_get_property(...); float func_00131760(...);
- int func_0012ED20(void *,void *,float); int func_0012E590(...),func_0012F120(...),func_0012FE20(...),func_001105E0(...);
+ int vec3_scale(void *,void *,float); int func_0012E590(...),func_0012F120(...),func_0012FE20(...),func_001105E0(...);
  char func_00012360(...); int func_00021410(...),func_00020D20(...),func_00110000(...),anim_is_playing(...); int func_00088A50(int,float,int);
  float func_000A2310(...);
  int *s=*(int **)(o+0x110); float *f=(float *)s; State21500 *state=(State21500*)s;
@@ -48,7 +48,7 @@ void func_00021500(int o)
  f[29]=(double)func_00131760()*(double)f[35]+(double)f[32]; f[30]=y;f[31]=z;
  s[0]=2;
  case 2:
- func_0012ED20(v,s+23,D_001E461C);
+ vec3_scale(v,s+23,D_001E461C);
  func_0012E590(s+38,v);
  f[24]=(float)((double)f[24]-(double)D_001E461C*(double)f[45]);
  func_0012F120(m);
@@ -56,7 +56,7 @@ void func_00021500(int o)
  func_0012FE20(m,s[26],s[27],s[28]);
  *(Vector21500*)(m+12)=state->position;
  func_001105E0(*(int*)(o+0x2c),m,1);
- func_0012ED20(w,(void*)(o+0x30),1.05f);
+ vec3_scale(w,(void*)(o+0x30),1.05f);
  if(func_00012360(o,o+0xe8,*(int*)(o+0xf4),m,(int)(long double)**(float**)(s+46))) {
  *(int*)(g_player+0x178)=1;
  if(s[48]) func_00021410(o);

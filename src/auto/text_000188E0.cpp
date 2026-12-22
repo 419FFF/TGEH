@@ -55,7 +55,7 @@ void func_000188E0(int *param_1)
 void _func_00018A40(int a, int b, int idx)
 {
  int func_00110330(...), func_00110060(...), func_00115100(...), func_00115170(...), func_0012F2E0(...), func_001105E0(...), func_00110000(...);
- int func_0012ED20(char *, char *, float); int func_0012E590(...), func_0012F7A0(...), func_0012F420(...), func_0012F250(...);
+ int vec3_scale(char *, char *, float); int func_0012E590(...), func_0012F7A0(...), func_0012F420(...), func_0012F250(...);
  char func_00112250(...), func_00011D20(...);
  extern float D_001E461C, D_001D2B64, D_001D29D8, D_001D2CE0; extern char D_001D2CA0; extern int g_player;
  int *p = (int *)(b + 0x2e0 + idx * 0x14);
@@ -86,7 +86,7 @@ void _func_00018A40(int a, int b, int idx)
   func_00110060(*(int *)(p[0] + 0x2c), m90);
   f[2] = f[2] * D_001D29D8;
   f[3] = D_001E461C * D_001D2CE0 + f[3];
-  func_0012ED20(mdc, m70, f[2] * D_001E461C);
+  vec3_scale(mdc, m70, f[2] * D_001E461C);
   ((float *)mdc)[1] = D_001E461C * f[3] + ((float *)mdc)[1];
   func_0012E590(m60, mdc);
   func_001105E0(*(int *)(p[0] + 0x2c), m90, 0);

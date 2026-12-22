@@ -3,7 +3,7 @@
 
 extern int func_000A1F50(int);
 extern int func_000120B0(int *, unsigned int, int, int);
-extern int func_0012ED20(int *, int *, float);
+extern int vec3_scale(int *, int *, float);
 
 float func_00131220(float);
 void _func_00030A80(int p1,char *p2,float p3)
@@ -59,7 +59,7 @@ char func_00030C70(int param_1, int *param_2, int *param_3, int param_4)
   extern int D_00307DF0;
   int func_000A1F50(...);
   int func_000120B0(...);
-  int func_0012ED20(...);
+  int vec3_scale(...);
   char cVar1;
   int iVar2;
   int iVar3;
@@ -85,7 +85,7 @@ char func_00030C70(int param_1, int *param_2, int *param_3, int param_4)
         *(char *)((int)param_2 + 0x1a5) = 1;
         param_2[0x104] = 0x3f800000;
         *(char *)((int)param_2 + 0x346) = 0;
-        func_0012ED20(param_2 + 0x53, param_2 + 0xc, 0x43fa0000);
+        vec3_scale(param_2 + 0x53, param_2 + 0xc, 0x43fa0000);
         param_2[0x26] = 0;
         param_2[0x27] = 0;
         param_2[0x28] = 0;
@@ -97,7 +97,7 @@ char func_00030C70(int param_1, int *param_2, int *param_3, int param_4)
       *param_2 = 4;
       param_2[0x104] = 0x3f800000;
       *(char *)((int)param_2 + 0x346) = 0;
-      func_0012ED20(param_2 + 0x53, param_2 + 0xc, 0x43fa0000);
+      vec3_scale(param_2 + 0x53, param_2 + 0xc, 0x43fa0000);
       param_2[0x26] = 0;
       param_2[0x27] = 0;
       param_2[0x28] = 0;

@@ -55,7 +55,7 @@ void func_000CBAB0(void) {
 int func_000CBE10(int obj, char *arr, int count)
 {
   float func_0012E8C0(int, char *);
-  void func_0012ED20(int, char *, float);
+  void vec3_scale(int, char *, float);
   extern float D_001D27B8;
   int best;
   float bestv;
@@ -73,7 +73,7 @@ int func_000CBE10(int obj, char *arr, int count)
       bestv = v;
     }
   }
-  func_0012ED20(obj, arr + best * 12, bestv > D_001D27B8 ? 1.0f : -1.0f);
+  vec3_scale(obj, arr + best * 12, bestv > D_001D27B8 ? 1.0f : -1.0f);
   return best;
 }
 #pragma optimize("", on)

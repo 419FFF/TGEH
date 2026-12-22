@@ -304,7 +304,7 @@ void func_000DE4F0(int *param_1)
   float func_0012EA60(void *);
   void func_0012ECA0(void *, float);
   void func_000DC610(int *, void *);
-  void func_0012ED20(void *, void *, float);
+  void vec3_scale(void *, void *, float);
   void func_000DC9E0(void);
   __declspec(align(16)) float mat[16];
   float hit[3];
@@ -368,7 +368,7 @@ void func_000DE4F0(int *param_1)
       D_0031FC9C = *(float *)&param_1[0x11];
       D_0031FCA0 = *(float *)&param_1[0x12];
       D_0031FC9C = D_0031FC9C - *(float *)(*param_1 + 0xf8);
-      func_0012ED20(pos, vel, -1.0f);
+      vec3_scale(pos, vel, -1.0f);
       obj = *param_1;
       k = 0.0f;
       if (obj == D_0031EC00) k = 300.0f;
@@ -405,14 +405,14 @@ done:
   func_000D5250(param_1[1], param_1 + 4);
   len = func_0012E940(vel);
   if (len > D_001D35F8) {
-    func_0012ED20(tmp, vel, D_001D35F8 / len);
+    vec3_scale(tmp, vel, D_001D35F8 / len);
     vel[0] = tmp[0];
     vel[1] = tmp[1];
     vel[2] = tmp[2];
   }
   len = func_0012E940(D_0031EA68);
   if (len > D_001D35F8) {
-    func_0012ED20(tmp, D_0031EA68, D_001D35F8 / len);
+    vec3_scale(tmp, D_0031EA68, D_001D35F8 / len);
     D_0031EA68[0] = tmp[0];
     D_0031EA68[1] = tmp[1];
     D_0031EA68[2] = tmp[2];

@@ -316,7 +316,7 @@ void func_000BAD30(int index)
     extern volatile int D_00314520, D_00314524, D_00314528, D_0031452C, D_00314530, D_00314534, D_00314538;
     extern int D_00314378;
     void func_000BAC30(int);
-    void func_0012ED20(float *, const float *, float);
+    void vec3_scale(float *, const float *, float);
     void func_000475E0(void *, void *, void *, float, void *);
     void func_0006D7A0(int, void *, void *);
     void vec3_sub(void *, const void *, const void *);
@@ -371,7 +371,7 @@ void func_000BAD30(int index)
     query.kind = 0x39;
     query.callback = func_000BAC30;
     query.scale = 1.3962636f;
-    func_0012ED20((float *)query.matrix, (float *)((char *)&D_003143B0 + offset), D_001E461C);
+    vec3_scale((float *)query.matrix, (float *)((char *)&D_003143B0 + offset), D_001E461C);
     Vector *direction = (Vector *)(&D_00314398 + offset);
     func_000475E0(matrix, &origin, position, -angle, direction);
     translated = end;

@@ -272,7 +272,7 @@ void func_000E78A0(int param_1, int param_2, int param_3)
   int func_001105E0(...);
   int func_00110000(...);
   int func_00110330(...);
-  int func_0012ED20(...);
+  int vec3_scale(...);
   int func_0012E590(...);
   int func_0012F420(...);
   int func_0012F250(...);
@@ -345,7 +345,7 @@ void func_000E78A0(int param_1, int param_2, int param_3)
   }
   s->t = D_001E461C + s->t;
   func_00110060(*(int *)(s->obj + 0x2c), m2);
-  func_0012ED20(f4, m4, D_001E461C * D_001D42A0);
+  vec3_scale(f4, m4, D_001E461C * D_001D42A0);
   func_0012E590(m, f4);
   func_001105E0(*(int *)(s->obj + 0x2c), m2, 0);
   if (s->a == 0) {

@@ -27,7 +27,7 @@ void func_0012F120(void *);
 int func_001313C0(float);
 void func_00110330(int, int);
 void func_00011CB0(float *, float *);
-void func_0012ED20(float *, int, float);
+void vec3_scale(float *, int, float);
 void func_0012F7A0(float *, float *);
 void func_001105E0(int, float *, int);
 void func_00110000(int);
@@ -43,11 +43,12 @@ void func_000DB0D0(Obj_DB0D0 *s)
     float v3[3];
     float a[3];
     float b[3];
-    float tv[4];
+    float tv[3];
     float hit[0x14];
-    float mtx[16];
-    int buf[0x25f];
+    __declspec(align(16)) float mtx[16];
+    int buf[0x25b];
     int iv, k;
+    float *vp;
 
     switch (s->state) {
     case 0:
@@ -82,9 +83,9 @@ void func_000DB0D0(Obj_DB0D0 *s)
         if (s->pos[1] < lim) {
             v3[2] = *(float *)&D_0031E520;
             s->pos[0] = v3[0] = *(float *)&D_0031E518;
-            s->pos[1] = v3[1] = lim + D_001D27B0;
+            s->pos[1] = v3[1] = lim + 1.0f;
             s->pos[2] = v3[2];
-            s->vel[1] *= D_001DB5B4;
+            s->vel[1] *= -0.35f;
             if (!s->b4)
                 func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB5A8), 0);
             else
@@ -96,7 +97,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
     case 3:
         a[1] = 0.0f;
         a[2] = 0.0f;
-        s->a8 = a[0] = (s->a8 + D_001D28E4) - *(float *)(g + 0x91c) * D_001D2B64;
+        s->a8 = a[0] = (s->a8 + 0.25f) - *(float *)(g + 0x91c) * 5.0f;
         func_0012F610(a, g + 0x20);
         func_0012E5F0(v2, s->pos, a);
         v2[1] -= *(float *)(s->node + 0x14);
@@ -132,8 +133,42 @@ void func_000DB0D0(Obj_DB0D0 *s)
             s->state = 0xc;
         }
         break;
+    case 0xc:
+        s->vel[1] -= D_001D27D4;
+        v1[0] = s->pos[0];
+        v1[1] = s->pos[1];
+        v1[2] = s->pos[2];
+        v1[3] = s->pos[3];
+        v1[1] -= *(float *)(s->node + 0x14);
+        v2[0] = 0.0f;
+        v2[1] = s->vel[1];
+        v2[2] = 0.0f;
+        v2[3] = 1.0f;
+        func_0012E5C0(v2, v1);
+        func_000696A0(s->pos, 5000.0f, buf, s->obj);
+        if (s->vel[1] < D_001D27B8 && func_00069E60(v1, v2, buf, hit, 0)) {
+            s->pos[0] = v3[0] = hit[18];
+            s->pos[1] = v3[1] = hit[19] + 1.0f;
+            s->pos[2] = v3[2] = hit[20];
+            s->pos[1] += *(float *)(s->node + 0x14);
+            s->vel[1] *= -0.5f;
+            func_0012E590(s->pos, s->vel);
+            if (!s->b4)
+                func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB5A8), 0);
+            else
+                func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB59C), 0);
+        } else {
+            func_0012E590(s->pos, s->vel);
+            if (s->pos[1] < *(float *)(g + 0xba4)) {
+                if (!s->b4)
+                    func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB58C), 0);
+                func_000DA570();
+            }
+        }
+        break;
     case 5:
-        s->vel[0] *= D_001D7B70;
+        vp = s->vel;
+        vp[0] *= 0.98f;
         s->vel[1] -= D_001D27D4;
         v1[0] = s->pos[0];
         v1[1] = s->pos[1];
@@ -153,11 +188,11 @@ void func_000DB0D0(Obj_DB0D0 *s)
                 k = *(int *)(g + 0x49c);
                 if (k == 2 || !(*(float *)&D_0031E51C - D_001D7FA0 < s->pos[1])) {
                     s->pos[0] = v3[0] = hit[18];
-                    s->pos[1] = v3[1] = hit[19] + D_001D27B0;
+                    s->pos[1] = v3[1] = hit[19] + 1.0f;
                     s->pos[2] = v3[2] = hit[20];
                     s->pos[1] += *(float *)(s->node + 0x14);
-                    s->vel[1] *= D_001DB5B4;
-                    s->vel[0] *= D_001D2A28;
+                    s->vel[1] *= -0.35f;
+                    vp[0] *= 0.95f;
                     if (func_0012E7B0(v1, v3) < D_001D2B64) {
                         s->state = 6;
                         func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB5A8), 0);
@@ -165,21 +200,21 @@ void func_000DB0D0(Obj_DB0D0 *s)
                 } else if (k == 3 || k == 4) {
                     s->state = 8;
                     func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB580), 0);
-                    *(int *)&s->vel[0] = 0xc1f00000;
-                    *(int *)&s->vel[1] = 0xc1f00000;
-                    *(int *)&s->vel[2] = 0;
+                    *(int *)&vp[0] = 0xc1f00000;
+                    *(int *)&vp[1] = 0xc1f00000;
+                    *(int *)&vp[2] = 0;
                 } else {
                     s->state = 8;
                     func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB580), 0);
-                    *(int *)&s->vel[0] = 0xc1f00000;
-                    *(int *)&s->vel[1] = 0x42480000;
-                    *(int *)&s->vel[2] = 0;
+                    *(int *)&vp[0] = 0xc1f00000;
+                    *(int *)&vp[1] = 0x42480000;
+                    *(int *)&vp[2] = 0;
                 }
             } else if (!s->b4) {
                 func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB580), 0);
-                *(int *)&s->vel[0] = 0xc1f00000;
-                *(int *)&s->vel[1] = 0x42480000;
-                *(int *)&s->vel[2] = 0;
+                *(int *)&vp[0] = 0xc1f00000;
+                *(int *)&vp[1] = 0x42480000;
+                *(int *)&vp[2] = 0;
                 s->state = 8;
             } else {
                 func_000D9BF0(s->node);
@@ -190,14 +225,30 @@ void func_000DB0D0(Obj_DB0D0 *s)
                 func_000DA570();
             }
         } else {
-            func_0012E590(s->pos, s->vel);
+            func_0012E590(s->pos, vp);
         }
         break;
     case 6:
         s->state = 7;
         break;
+    case 9:
+        func_0012E750(g + 0x820);
+        *(int *)(g + 0x830) = 1;
+        func_0012F120(g + 0x7a0);
+        *(int *)(g + 0x7d0) = *(int *)&s->pos[0];
+        *(int *)(g + 0x7d4) = *(int *)&s->pos[1];
+        *(int *)(g + 0x7d8) = *(int *)&s->pos[2];
+        *(float *)(g + 0x7d4) -= D_001D4270;
+        func_000D5170((int)(g + 0x7a0), (void *)*(int *)(g + 0x794));
+        func_00110000(*(int *)(g + 0x794));
+        s->state = 0xb;
+        *(int *)&s->pos[0] = D_0031E518;
+        *(int *)&s->pos[1] = D_0031E51C;
+        *(int *)&s->pos[2] = D_0031E520;
+        s->c0 = 1;
+        break;
     case 8:
-        s->vel[0] *= D_001D7B70;
+        s->vel[0] *= 0.98f;
         s->vel[1] -= D_001D27D4;
         func_0012E590(s->pos, s->vel);
         if (!s->b4) {
@@ -221,22 +272,6 @@ void func_000DB0D0(Obj_DB0D0 *s)
             func_000DA570();
         }
         break;
-    case 9:
-        func_0012E750(g + 0x820);
-        *(int *)(g + 0x830) = 1;
-        func_0012F120(g + 0x7a0);
-        *(float *)(g + 0x7d0) = s->pos[0];
-        *(float *)(g + 0x7d4) = s->pos[1];
-        *(float *)(g + 0x7d8) = s->pos[2];
-        *(float *)(g + 0x7d4) -= D_001D4270;
-        func_000D5170((int)(g + 0x7a0), (void *)*(int *)(g + 0x794));
-        func_00110000(*(int *)(g + 0x794));
-        s->state = 0xb;
-        *(int *)&s->pos[0] = D_0031E518;
-        *(int *)&s->pos[1] = D_0031E51C;
-        *(int *)&s->pos[2] = D_0031E520;
-        s->c0 = 1;
-        break;
     case 10:
         func_000D9BF0(s->node);
         func_000DA0A0();
@@ -245,39 +280,6 @@ void func_000DB0D0(Obj_DB0D0 *s)
         *(int *)&s->pos[2] = D_0031E520;
         s->c0 = 1;
         func_000DA570();
-        break;
-    case 0xc:
-        s->vel[1] -= D_001D27D4;
-        v1[0] = s->pos[0];
-        v1[1] = s->pos[1];
-        v1[2] = s->pos[2];
-        v1[3] = s->pos[3];
-        v1[1] -= *(float *)(s->node + 0x14);
-        v2[0] = 0.0f;
-        v2[1] = s->vel[1];
-        v2[2] = 0.0f;
-        v2[3] = 1.0f;
-        func_0012E5C0(v2, v1);
-        func_000696A0(s->pos, 5000.0f, buf, s->obj);
-        if (s->vel[1] < D_001D27B8 && func_00069E60(v1, v2, buf, hit, 0)) {
-            s->pos[0] = v3[0] = hit[18];
-            s->pos[1] = v3[1] = hit[19] + D_001D27B0;
-            s->pos[2] = v3[2] = hit[20];
-            s->pos[1] += *(float *)(s->node + 0x14);
-            s->vel[1] *= D_001D288C;
-            func_0012E590(s->pos, s->vel);
-            if (!s->b4)
-                func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB5A8), 0);
-            else
-                func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB59C), 0);
-        } else {
-            func_0012E590(s->pos, s->vel);
-            if (s->pos[1] < *(float *)(g + 0xba4)) {
-                if (!s->b4)
-                    func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB58C), 0);
-                func_000DA570();
-            }
-        }
         break;
     }
 
@@ -313,7 +315,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
         }
     }
     func_00011CB0(mtx, s->m10);
-    func_0012ED20(tv, s->node, -1.0f);
+    vec3_scale(tv, s->node, -1.0f);
     func_0012F7A0(tv, s->m10);
     mtx[12] = tv[0];
     mtx[13] = tv[1];

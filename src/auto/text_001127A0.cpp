@@ -17,7 +17,7 @@ bool func_001127A0(float* inverse, float* extents, float* pose)
     float func_0012E8C0(const void*, const void*);
     bool func_00110940(float, float, float, float);
     void func_0012EE00(void*, const void*, const void*);
-    void func_0012ED20(void*, const void*, float);
+    void vec3_scale(void*, const void*, float);
     int tmp[4];
     float axes[3][3], swept[8][3], fixed[8][3];
     *(int*)&D_00326150 = 0x49742400;
@@ -123,7 +123,7 @@ bool func_001127A0(float* inverse, float* extents, float* pose)
             if (func_00110940(fixedMin, fixedMax, sweptMin, sweptMax)) return false;
         }
     }
-    func_0012ED20(pose + 20, &D_00326144, D_00326150 + D_001D29F4);
+    vec3_scale(pose + 20, &D_00326144, D_00326150 + D_001D29F4);
     return true;
 }
 
@@ -284,7 +284,7 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
   float _func_0012EA60(float *);
   float _func_0012E8C0(float *, float *);
   void vec3_sub(float *, float *, float *);
-  void _func_0012ED20(float *, float *, float);
+  void vec3_scale(float *, float *, float);
   void _func_0012EE00(float *, float *, float *);
   void _func_0012F7A0(float *, float *);
   void _func_0012F890(float *, int);
@@ -319,9 +319,9 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
     _func_0012EA60(a);
     _func_0012EA60(b);
     _func_0012EE00(&e[i * 3][0], a, b);
-    _func_0012ED20(t, a, _func_0012E8C0(p0, a));
+    vec3_scale(t, a, _func_0012E8C0(p0, a));
     vec3_sub(&e[i * 3 + 1][0], p0, t);
-    _func_0012ED20(u, b, _func_0012E8C0(p1, b));
+    vec3_scale(u, b, _func_0012E8C0(p1, b));
     vec3_sub(&e[i * 3 + 2][0], p1, u);
     _func_0012EA60(&e[i * 3][0]);
     _func_0012EA60(&e[i * 3 + 1][0]);
@@ -342,7 +342,7 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
     if (_func_00110940(-zf, zf, mn, mx))
       return 0;
   }
-  _func_0012ED20((float *)(obj + 0x40), (float *)&D_00326144, (D_00326150 + D_001D29F4) * D_001D2D4C);
+  vec3_scale((float *)(obj + 0x40), (float *)&D_00326144, (D_00326150 + D_001D29F4) * D_001D2D4C);
   _func_0012F610((float *)(obj + 0x40), obj);
   _func_0012F6D0((float *)(obj + 0x40), mat);
   return 1;

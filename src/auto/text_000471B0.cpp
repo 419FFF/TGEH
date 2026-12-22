@@ -309,7 +309,7 @@ unsigned enemy_sense_player(int p1, float *p2, float p3, float p4, unsigned char
 float __cdecl _func_00047C90(int a, float f, int *out)
 {
     int _func_00110060(...), _func_0012F7A0(...), vec3_sub(...);
-    void _func_0012ED20(int *, float *, float);
+    void vec3_scale(int *, float *, float);
     float _func_0012E940(...);
     extern int g_player;
     extern float _D_001D27B0;
@@ -329,7 +329,7 @@ float __cdecl _func_00047C90(int a, float f, int *out)
     q[1] = q[1] - f;
     vec3_sub(v, q, p);
     len = _func_0012E940(v);
-    if (out) _func_0012ED20(out, v, _D_001D27B0 / len);
+    if (out) vec3_scale(out, v, _D_001D27B0 / len);
     return len;
 }
 

@@ -71,7 +71,7 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   extern undefined4 D_0032613C;
   extern undefined4 D_00326140;
   char func_00110940(float,float,float,float);
-  void func_0012ED20(void*,void*,float);
+  void vec3_scale(void*,void*,float);
   extern unsigned char D_00326144;
   extern float D_001D27EC;
   char cVar1;
@@ -241,7 +241,7 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
     local_8c = local_8c + 1;
     local_9c = local_9c + 0xc;
     if (local_8c == 3) {
-      func_0012ED20(param_3 + 0xc,((unsigned char *)&D_00326144),D_00326150 + D_001D27EC);
+      vec3_scale(param_3 + 0xc,((unsigned char *)&D_00326144),D_00326150 + D_001D27EC);
       return 1;
     }
   } while( true );

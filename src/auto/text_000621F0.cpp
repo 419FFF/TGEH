@@ -39,7 +39,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     void vec3_sub(float *, float *, float *);
     float func_0012EA60(float *);
     float func_0012E8C0(float *, float *);
-    void func_0012ED20(float *, float *, float);
+    void vec3_scale(float *, float *, float);
     char func_00112BF0(float *, float *, float *, float *);
     void func_00110330(int, int);
     void func_000ECB20(int, float, float);
@@ -148,7 +148,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                             if (func_0012E8C0(v30, &m[8]) > D_001D28E4) {
                                 vec3_sub(v40, origin, v);
                                 vec3_sub(v50, dir, v);
-                                func_0012ED20(v60, (float *)(st[0x9d] + 0x10), 2.0f);
+                                vec3_scale(v60, (float *)(st[0x9d] + 0x10), 2.0f);
                                 if (func_00112BF0(v40, v50, v60, 0) && !(*(char *)(st[0x9d] + 0x20) & 1)) {
                                     D_002EF4C8 = 1;
                                     if (doit) {
@@ -173,7 +173,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                             if (func_0012E8C0(v30, &m[8]) > D_001D28E4) {
                                 vec3_sub(v60, origin, v);
                                 vec3_sub(v50, dir, v);
-                                func_0012ED20(v40, (float *)(st[0x9c] + 0x10), 2.0f);
+                                vec3_scale(v40, (float *)(st[0x9c] + 0x10), 2.0f);
                                 if (func_00112BF0(v60, v50, v40, 0) && !(*(char *)(st[0x9c] + 0x20) & 1)) {
                                     D_002EF4C8 = 1;
                                     if (doit) {

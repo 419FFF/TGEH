@@ -24,7 +24,7 @@ uint func_00044350(int param_1)
   int func_000471B0(...);
   int func_00047040(...);
   int anim_is_playing(...);
-  int func_0012ED20(...);
+  int vec3_scale(...);
   int func_0012E5F0(...);
   int func_00047260(...);
   int func_00106150(...);
@@ -193,7 +193,7 @@ LAB_00002754:
     func_00045C20(puVar1[0x1b],1,0);
     cVar5 = func_000471B0(puVar1[0x1b],puVar12,0);
     if (cVar5 == '\0') {
-      func_0012ED20(local_a8,puVar1 + 0x1c7,D_001E461C * *(float *)puVar1[0x14]);
+      vec3_scale(local_a8,puVar1 + 0x1c7,D_001E461C * *(float *)puVar1[0x14]);
       func_0012E5F0(&local_cc,puVar12,local_a8);
       cVar5 = func_00047260(param_1,*(undefined4 *)(puVar1[0x1b] + 8),&local_cc,local_9c);
       if (cVar5 == '\0') {

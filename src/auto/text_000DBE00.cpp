@@ -16,7 +16,7 @@ void squisher_grinder_update(void)
   int func_0012F610(...);
   int func_0012E5F0(...);
   int vec3_sub(...);
-  int func_0012ED20(...);
+  int vec3_scale(...);
   float func_0012E940(...);
   int func_0012E590(...);
   int func_001031C0(...);
@@ -42,7 +42,7 @@ void squisher_grinder_update(void)
     break;
   case 1:
     vec3_sub(T, g + 0x490, g + 0x440);
-    func_0012ED20(V, T, 0x3f000000);
+    vec3_scale(V, T, 0x3f000000);
     if (func_0012E940(V) > D_001D31C8) {
       func_0012E590(g + 0x440, V);
     } else {
@@ -64,7 +64,7 @@ void squisher_grinder_update(void)
     break;
   case 4:
     vec3_sub(T, g + 0x490, g + 0x440);
-    func_0012ED20(V, T, 0x3f000000);
+    vec3_scale(V, T, 0x3f000000);
     if (func_0012E940(V) > D_001D31C8) {
       func_0012E590(g + 0x440, V);
     } else {
@@ -121,7 +121,7 @@ void squisher_grinder_update(void)
     break;
   case 2:
     vec3_sub(T, e + 0x120, e + 0x40);
-    func_0012ED20(V, T, 0x3f000000);
+    vec3_scale(V, T, 0x3f000000);
     if (func_0012E940(V) > D_001D2B64) {
       func_0012E590(e + 0x40, V);
       func_0012E590(e + 0xd0, V);
@@ -171,7 +171,7 @@ void squisher_grinder_update(void)
     break;
   case 7:
     vec3_sub(T, e + 0x120, e + 0x40);
-    func_0012ED20(V, T, 0x3f000000);
+    vec3_scale(V, T, 0x3f000000);
     if (func_0012E940(V) > D_001D2B64) {
       func_0012E590(e + 0x40, V);
       func_0012E590(e + 0xd0, V);

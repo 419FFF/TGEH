@@ -6,7 +6,7 @@ extern float _D_001D27B8;
 void vec3_sub(void *out, int a, int b);
 float func_0012E8C0(void *a, void *b);
 
-extern void func_0012ED20(void *, void *, float);
+extern void vec3_scale(void *, void *, float);
 extern void func_0012E590(void *, void *);
 extern void func_0012ECA0(void *, float);
 extern float func_0012E940(void *);

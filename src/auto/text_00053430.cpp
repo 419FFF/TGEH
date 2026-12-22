@@ -43,7 +43,7 @@ float angle_to_player(int);
 void func_00110060(int, void *);
 void func_000124E0(int, void *, float, float);
 int func_00131310(void);
-void func_0012ED20(void *, int, float);
+void vec3_scale(void *, int, float);
 void func_0012E5F0(void *, void *, void *);
 void func_00045AF0(int, float *, int);
 void func_0004FE30(int, char *);
@@ -391,7 +391,7 @@ void _func_00053430(int a, char *s)
             goto to33;
         }
         func_001100A0(*(int *)(a + 0x2c), &h);
-        func_0012ED20(A, h + 0x20, D_001E461C * SF(0x15c));
+        vec3_scale(A, h + 0x20, D_001E461C * SF(0x15c));
         func_0012E5F0(W, s + 0x138, A);
         if (!func_00047260(a, *(int *)(S68 + 8), W, X) && func_000471B0(S68, W, 0)) {
             SF(0x138) = W[0];

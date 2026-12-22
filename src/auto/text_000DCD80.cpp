@@ -255,7 +255,7 @@ void func_000DD560(int *self)
     void func_0012E590(void *, void *);
     void func_000DCB30(void);
     char func_000DC740(int, void *, void *, int, void *);
-    void func_0012ED20(void *, void *, float);
+    void vec3_scale(void *, void *, float);
     void func_00091F00(void *);
     float func_0012E940(void *);
     void func_00091510(void *, int, void *, int, int);
@@ -281,7 +281,7 @@ void func_000DD560(int *self)
     if (self[0xcb] != 0)
         sub = *(int *)self[0xcb];
     if (func_000DC740(*self, matA, v, sub, hit)) {
-        func_0012ED20(hit, pf, -1.0f);
+        vec3_scale(hit, pf, -1.0f);
         func_00110060(self[0x75], matB);
         matB[13] = (float)((long double)matB[13] - (long double)D_001D9B68);
         func_00091F00(matB);
@@ -308,7 +308,7 @@ void func_000DD560(int *self)
     func_000D5250(self[1], self + 4);
     len = (long double)func_0012E940(pf);
     if (len > (long double)D_001D35F8) {
-        func_0012ED20(tmp, pf, (float)((long double)D_001D35F8 / len));
+        vec3_scale(tmp, pf, (float)((long double)D_001D35F8 / len));
         *(int *)&pf[0] = *(int *)&tmp[0];
         *(int *)&pf[1] = *(int *)&tmp[1];
         *(int *)&pf[2] = *(int *)&tmp[2];

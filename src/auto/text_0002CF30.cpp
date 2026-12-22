@@ -108,7 +108,7 @@ char func_0002D170(int param_1, int param_2)
   unsigned func_0009F820(...);
   int func_0012F120(...);
   int func_000459C0(...);
-  int func_0012ED20(...);
+  int vec3_scale(...);
   int func_0012EE00(...);
   int func_0012F5B0(...);
   int iVar3;
@@ -154,7 +154,7 @@ char func_0002D170(int param_1, int param_2)
         func_000459C0();
         local_c0[2] = 0;
         func_0012EA60(local_c0);
-        func_0012ED20(param_2 + 0x430, local_c0, 0xbf800000);
+        vec3_scale(param_2 + 0x430, local_c0, 0xbf800000);
         func_0012EE00(iVar3, param_2 + 0x420, param_2 + 0x430);
         func_0012EA60(iVar3);
         *(int *)(param_2 + 0x444) = local_5c;

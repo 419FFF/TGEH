@@ -28,7 +28,7 @@ int func_00033EB0(char *entity, char *state)
     void func_00011CB0(char *, const float *);
     void func_0012FCF0(float *, float);
     float func_0012E940(const float *);
-    void func_0012ED20(float *, const float *, float);
+    void vec3_scale(float *, const float *, float);
 
     __m128 alignment = _mm_setzero_ps();
     float amount;
@@ -92,7 +92,7 @@ int func_00033EB0(char *entity, char *state)
         movement[2] = matrix[6];
         func_0012EA60(movement);
         float length = func_0012E940((float *)(state + 0xb0));
-        func_0012ED20((float *)(state + 0xb0), movement, length);
+        vec3_scale((float *)(state + 0xb0), movement, length);
         return mode;
     }
 
@@ -326,7 +326,7 @@ void func_00034A60(int p, int ei, int es)
 #pragma optimize("y", on)
 void __fastcall func_00034B80(char *query, char *state, int object)
 {
-    extern float D_001D27B8, D_001D421C, D_001D4218, D_001D4214, D_001D4210, D_001D420C, D_001D4208, D_001D4204, D_001D2BF4;
+    extern float D_001D27B8, D_001D421C, D_001D4218, D_001D4214, D_001D420C, D_001D4208, D_001D4204;
     float func_0012EA60(float *);
     void func_00110060(int, float *);
     void func_0012F610(float *, const float *);
@@ -343,15 +343,14 @@ void __fastcall func_00034B80(char *query, char *state, int object)
     void func_001105E0(int, const float *, int);
     void func_00011CB0(char *, const float *);
 
-    __m128 alignment = _mm_setzero_ps();
     float v[4];
-    float a[3];
-    float b[3];
-    float cr[4];
-    float m[16];
-    float m2[16];
-    if (D_001D27B8 == *(float *)(state + 0x98) && D_001D27B8 == *(float *)(state + 0x9c) &&
-        D_001D27B8 == *(float *)(state + 0xa0))
+    __declspec(align(16)) float a[4];
+    __declspec(align(16)) float b[4];
+    __declspec(align(16)) float cr[4];
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float m2[16];
+    if ((double)D_001D27B8 == (double)*(float *)(state + 0x98) && (double)D_001D27B8 == (double)*(float *)(state + 0x9c) &&
+        (double)D_001D27B8 == (double)*(float *)(state + 0xa0))
         return;
     ((int *)v)[0] = *(int *)(query + 0x9c);
     ((int *)v)[1] = *(int *)(query + 0xa0);
@@ -368,33 +367,30 @@ void __fastcall func_00034B80(char *query, char *state, int object)
     b[1] = 1.0f;
     b[2] = 0.0f;
     func_0012EE00(cr, v, b);
-    float dot = func_0012E8C0(v, b);
-    float angle = func_00131610(func_0012E940(cr), dot);
-    char *obj = (char *)object;
-    float *pitch = (float *)(state + 0x358);
+    float angle = func_00131610(func_0012E940(cr), func_0012E8C0(v, b));
     if (func_00131210(angle) > D_001D421C && func_00131210(angle) < D_001D4218) {
         float side = func_00131240(v[2] * a[0] - a[2] * v[0]);
-        if (side != D_001D27B8) {
+        if ((double)D_001D27B8 != (double)side) {
             if (side < D_001D27B8)
-                *(float *)(state + 0x35c) -= D_001D2BF4;
+                *(float *)(state + 0x35c) = *(float *)(state + 0x35c) - 0.05f;
             else
-                *(float *)(state + 0x35c) += D_001D2BF4;
+                *(float *)(state + 0x35c) = *(float *)(state + 0x35c) + 0.05f;
         }
     } else if (func_00131210(angle) < D_001D4214) {
-        *pitch += D_001D4210;
+        *(float *)(state + 0x358) += 0.025f;
     } else if (func_00131210(angle) > D_001D420C) {
-        *pitch -= D_001D4210;
+        *(float *)(state + 0x358) -= 0.025f;
     }
-    if (*pitch < D_001D4208)
-        *(int *)pitch = 0xbfc6d3f3;
-    else if (*pitch > D_001D4204)
-        *(int *)pitch = 0x3fc6d3f3;
+    if (*(float *)(state + 0x358) < D_001D4208)
+        *(int *)(state + 0x358) = 0xbfc6d3f3;
+    else if (*(float *)(state + 0x358) > D_001D4204)
+        *(int *)(state + 0x358) = 0x3fc6d3f3;
     func_0012F0F0(m);
     func_0012F0F0(m2);
     func_0012FCF0(m2, -*(float *)(state + 0x35c));
-    func_0012FC50(m, -*pitch);
+    func_0012FC50(m, -*(float *)(state + 0x358));
     func_0012F270(m, m2);
-    func_001105E0(*(int *)(obj + 0x2c), m, 0);
+    func_001105E0(*(int *)(object + 0x2c), m, 0);
     func_00011CB0(state + 0x10, m);
 }
 #pragma optimize("", on)

@@ -196,7 +196,7 @@ void func_00039D30(int a,int *p) {
  extern int *D_00307D08; extern int D_00313AF8,D_00313A68,D_00313B34,D_00313AD0;
  extern float D_001D39B4,D_001D3B18;
  extern char D_002EDDE8; extern int D_00307DD8,D_003080FC,D_003080B8[16];
- void func_0012ED20(void*,void*,float); int anim_is_playing(int);
+ void vec3_scale(void*,void*,float); int anim_is_playing(int);
  int func_0006D7A0(int,int*,int*);
  int vi[3]; float *v=(float*)vi; __declspec(align(16)) int s[0x58];
  if(*(short*)(D_00307D08[4]+D_00313AF8*24+16)!=0) {
@@ -208,7 +208,7 @@ void func_00039D30(int a,int *p) {
  v[0]=0.0f;v[1]=0.0f;vi[2]=0;
  ((float*)p)[0xc6]+=D_001E461C;
  if(((float*)p)[0xc6]<((float*)p)[0xc7]){
- func_0012ED20(v,p+12,(float)((((float*)p)[0xc6]*((float*)p)[0xc5]+((float*)p)[0xc4])*D_001E461C));
+ vec3_scale(v,p+12,(float)((((float*)p)[0xc6]*((float*)p)[0xc5]+((float*)p)[0xc4])*D_001E461C));
  } else if(*(float*)(D_00307D08[4]+D_00313B34*24)!=D_001D27B8 || *(float*)(D_00307D08[4]+D_00313AD0*24)!=D_001D27B8)goto stop;
  if(anim_is_playing(a+100)){
  float y=D_001E461C*((float*)p)[0x27]+v[1];
@@ -264,7 +264,7 @@ void func_0003A090(int a, int *p, int *s)
     extern char D_002EDDE8, D_001D3F60, D_001D3BCC;
     extern unsigned char D_002EDC00;
     extern int D_00307DD8, D_003080FC, D_003080B8[16];
-    void func_0012ED20(void *, void *, float);
+    void vec3_scale(void *, void *, float);
     void func_0012F7A0(void *, void *);
     void func_0012E590(void *, void *);
     float func_00131220(int);
@@ -290,7 +290,7 @@ void func_0003A090(int a, int *p, int *s)
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 0.0f;
-    func_0012ED20(v, p + 12, (((float *)p)[0xc5] + ((float *)p)[0xc5] + ((float *)p)[0xc7] * ((float *)p)[0xc6]) * D_001E461C);
+    vec3_scale(v, p + 12, (((float *)p)[0xc5] + ((float *)p)[0xc5] + ((float *)p)[0xc7] * ((float *)p)[0xc6]) * D_001E461C);
     if (*((char *)p + 0x310)) {
         float z, x;
         w[0] = *(int *)(a + 0xe8);

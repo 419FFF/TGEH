@@ -30,7 +30,7 @@ void func_0003AEB0(int a, char *p)
   void func_00011CB0(void *, void *);
   void func_000696A0(void *, float, void *, int);
   char func_0006B690(float *, float *, void *, void *, void *, void *, float *, float, int *, int *);
-  void func_0012ED20(float *, void *, float);
+  void vec3_scale(float *, void *, float);
   void func_00030B20(int, char *);
   void func_0002E000(char *, float *, float *, float, int);
   extern int D_00313B60, D_00313A68, D_00313AD0, D_00313AE4, D_00307D0C, D_003080F8;
@@ -222,7 +222,7 @@ void func_0003AEB0(int a, char *p)
     float m1[16], m2[16];
     float diff[3];
     float *anim2;
-    func_0012ED20(vel, p + 0x30, D_001E461C * D_001D4594);
+    vec3_scale(vel, p + 0x30, D_001E461C * D_001D4594);
     *(float *)(p + 0x98) = vel[0];
     *(float *)(p + 0x9c) = vel[1];
     *(float *)(p + 0xa0) = vel[2];
@@ -255,7 +255,7 @@ void func_0003AEB0(int a, char *p)
     float vel[3];
     float size[3], pos[3];
     float *r;
-    func_0012ED20(vel, p + 0x30, D_001E461C * D_001D4590);
+    vec3_scale(vel, p + 0x30, D_001E461C * D_001D4590);
     func_0012E590(p + 0x40, vel);
     if (anim_is_playing(obj) != 0)
       return;

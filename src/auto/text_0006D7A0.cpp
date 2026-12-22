@@ -27,7 +27,7 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
   int func_0012E5F0(...);
   float func_0012E940(...);
   int func_0006C850(...);
-  int func_0012ED20(void *, void *, float);
+  int vec3_scale(void *, void *, float);
   int func_00110060(...);
   int func_0012F7A0(...);
   float func_00131210(float);
@@ -83,7 +83,7 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
   if (!(len <= D_001D314C)) {
     int n;
     int j;
-    func_0012ED20(dir, v, (double)D_001D27B0 / len);
+    vec3_scale(dir, v, (double)D_001D27B0 / len);
     if (param_3[0] & 0x200) {
       __declspec(align(16)) int inv[16];
       __declspec(align(16)) int omtx[16];

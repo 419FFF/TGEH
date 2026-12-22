@@ -253,7 +253,7 @@ B9E *func_0009DD90(B9E *src)
   extern int D_001D745C, D_001D7450, D_001D7444, D_001D7438, D_001D742C, D_001D7424, D_001D68E4, D_001D7418;
   int func_00116A90(...);
   int *object_get_property(void *, void *, void *);
-  int func_0012ED20(...);
+  int vec3_scale(...);
   int func_0011F890(...);
   int func_0011FD30(...);
   B9E *obj;
@@ -281,7 +281,7 @@ B9E *func_0009DD90(B9E *src)
   p = object_get_property(obj, &D_001D742C, 0);
   if (p) s[8] = *p;
   p = object_get_property(obj, &D_001D7424, 0);
-  if (p) func_0012ED20(&s[1], p, 0x3b808081);
+  if (p) vec3_scale(&s[1], p, 0x3b808081);
   obj->v[11] = func_0011F890(&D_001D68E4, s);
   p = object_get_property(obj, &D_001D7418, 0);
   if (p) func_0011FD30(obj->v[11], (int)*(float *)p);

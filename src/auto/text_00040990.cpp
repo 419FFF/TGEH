@@ -65,7 +65,7 @@ void _func_00040990(int param_1, int *param_2)
   extern float D_001D333C;
   void func_0012EC80(void *, float);
   int func_00068F90(...);
-  void func_0012ED20(void *,void *,float);
+  void vec3_scale(void *,void *,float);
   extern float D_001D39B4;
   extern float D_001D4C9C;
   extern float D_001D3B18;
@@ -374,7 +374,7 @@ LAB_00002406:
   }
   ((float *)(motion + 0))[1] = 0.0;
   func_00068F90(param_2 + 199,((float *)(motion + 0)),param_2 + 0xd7);
-  func_0012ED20(((undefined1 *)(motion + 16)),((float *)(motion + 0)),D_001E461C);
+  vec3_scale(((undefined1 *)(motion + 16)),((float *)(motion + 0)),D_001E461C);
   fVar1 = ((float *)param_2)[0x11];
   (*((int *)(motion + 32))) = param_2[0x24];
   (*((int *)(motion + 36))) = param_2[0x25];
@@ -451,7 +451,7 @@ LAB_00002406:
         uVar8 = 0x43960000;
 LAB_0000294e:
         *(undefined1 *)((int)param_2 + 0x1a5) = 1;
-        func_0012ED20(param_2 + 0x53,param_2 + 0xc,*(float *)&uVar8);
+        vec3_scale(param_2 + 0x53,param_2 + 0xc,*(float *)&uVar8);
         *param_2 = 4;
         param_2[0x104] = 0x3f800000;
         *(undefined1 *)((int)param_2 + 0x346) = 0;

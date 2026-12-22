@@ -8,7 +8,7 @@ void func_00011E30(int param_1, int *param_2, int *param_3)
   int func_0012F120(...);
   float func_00131230(int);
   float func_00131250(int);
-  int func_0012ED20(...);
+  int vec3_scale(...);
   int func_0012F730(...);
   float func_0012EA60(...);
   int func_0012F610(...);
@@ -25,7 +25,7 @@ void func_00011E30(int param_1, int *param_2, int *param_3)
   v4 = func_00131230(param_3[1]);
   v5 = func_00131230(param_3[2]);
   a[2] = (float)((long double)v5 * v4);
-  func_0012ED20(local_10, a, *param_3);
+  vec3_scale(local_10, a, *param_3);
   func_0012F730(b, local_10, param_1);
   param_2[0xc] = ((int *)b)[0];
   param_2[0xd] = ((int *)b)[1];
@@ -40,7 +40,7 @@ void func_00011E30(int param_1, int *param_2, int *param_3)
   ((int *)c)[1] = *(int *)&v9;
   ((int *)c)[2] = *(int *)&v8;
   func_0012EA60(c);
-  func_0012ED20(d, a, 0xbf800000);
+  vec3_scale(d, a, 0xbf800000);
   func_0012F610(d, param_1);
   func_0012EA60(d);
   v1 = func_00131230(param_3[1]);

@@ -24,7 +24,7 @@ void _func_000498E0(int param_1)
   extern char D_001D2DB4[], D_001D4C84[], D_001D4EB4[];
   int anim_play(int, int, int, int, int, int);
   extern float D_001E461C, D_001D4EC0;
-  int func_0012ED20(int *, int *, float);
+  int vec3_scale(int *, int *, float);
   int func_0012E590(...);
   int func_000480E0(...);
   int func_00106410(...);
@@ -124,7 +124,7 @@ void _func_000498E0(int param_1)
       *edi = 3;
     }
     func_00110060(*(int *)(param_1 + 0x2c), m1);
-    func_0012ED20(local_12c, m1 + 8, D_001E461C * *(float *)&edi[0x98]);
+    vec3_scale(local_12c, m1 + 8, D_001E461C * *(float *)&edi[0x98]);
     func_0012E590(m1 + 12, local_12c);
     func_001105E0(*(int *)(param_1 + 0x2c), m1, 0);
     func_000480E0(param_1, 0);
@@ -171,9 +171,9 @@ longdouble func_00049E40(int a,undefined4 b){int vec3_sub(...);float func_001312
 
 void func_00049ED0(int a,float *b,int c,float d)
 {
-  int func_0012ED20(int,int,float); int func_0012E590(int,int);
+  int vec3_scale(int,int,float); int func_0012E590(int,int);
   extern float D_001E461C; extern float D_001D27B0;
-  func_0012ED20(c,a+0xc,*b**(float *)(a+0x20));
+  vec3_scale(c,a+0xc,*b**(float *)(a+0x20));
   func_0012E590(c,a);
   *b=(D_001E461C/ *(float *)(a+0x20))*d+*b;
   if(*b>D_001D27B0) *b=1.0f;
@@ -181,9 +181,9 @@ void func_00049ED0(int a,float *b,int c,float d)
 
 void func_00049F30(int a,float *b,int c,float d)
 {
-  int func_0012ED20(int,int,float); int func_0012E590(int,int);
+  int vec3_scale(int,int,float); int func_0012E590(int,int);
   extern float D_001E461C; extern float D_001D27B8;
-  func_0012ED20(c,a+0xc,*b**(float *)(a+0x20));
+  vec3_scale(c,a+0xc,*b**(float *)(a+0x20));
   func_0012E590(c,a);
   *b=*b-(D_001E461C/ *(float *)(a+0x20))*d;
   if(*b<D_001D27B8) *b=0.0f;
@@ -198,7 +198,7 @@ void func_00049F90(int *p)
   int *object_get_property(int *, char *, int);
   int *func_0009CD40(int *, char *);
   void func_00049DD0(int *, int, int);
-  void func_0012ED20(int *, int *, float);
+  void vec3_scale(int *, int *, float);
   void func_0012E590(int *, int *);
   float func_00047510(int, int);
   void func_000473B0(float *);
@@ -243,7 +243,7 @@ void func_00049F90(int *p)
   r = (int *)(*(int *)(p[0x130 / 4] + 4));
   func_00049DD0(q + 1, (int)r, (int)r + 0x10);
   q[0x21] = 0x3f000000;
-  func_0012ED20(q + 0x1a, q + 4, *(float *)&q[9] * D_001D27EC);
+  vec3_scale(q + 0x1a, q + 4, *(float *)&q[9] * D_001D27EC);
   func_0012E590(q + 0x1a, q + 1);
   f = (float *)(q + 0x25);
   *f = func_00047510(q[4], q[6]) - D_001D342C;

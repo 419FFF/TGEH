@@ -66,7 +66,7 @@ void func_0003D6C0(int param_1, char *s)
   extern float D_001D27B8, D_001E461C, D_001D2A1C, D_001D39B4, D_001D3B18, D_001D3E00, D_001D2B64;
   extern float D_002EE848, D_002EE850, D_00307DB4, D_001D27B0;
   extern char D_002EDDE8, D_001D4008, D_001D47FC;
-  int func_0012ED20(...);
+  int vec3_scale(...);
   int func_0006D7A0(...);
   extern char func_0002E300;
   int func_00110000(...);
@@ -95,7 +95,7 @@ void func_0003D6C0(int param_1, char *s)
     if (v < D_001D3B18) {
       *(int *)(s + 0x9c) = 0xc53b8000;
     }
-    func_0012ED20(&buf[1], s + 0x98, *(int *)&D_001E461C);
+    vec3_scale(&buf[1], s + 0x98, *(int *)&D_001E461C);
     ((float *)buf)[5] = (float)((long double)D_002EE848 * D_001D3E00 + D_001D2B64);
     buf[83] = (unsigned int)&D_002EDDE8;
     buf[82] = (unsigned int)&func_0002E300;

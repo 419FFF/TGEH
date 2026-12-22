@@ -34,7 +34,7 @@ void _func_00030F10(int param_1, int *p)
   void func_00030AD0(int, int *, int);
   void func_000A1F10(int, int);
   char func_000B5650(int);
-  void func_0012ED20(int *, int *, float);
+  void vec3_scale(int *, int *, float);
   void func_0012ECA0(int *, float);
   void func_0012E590(int *, int *);
   void func_0002E300(void);
@@ -263,7 +263,7 @@ void _func_00030F10(int param_1, int *p)
     p[0x28] = 0;
   }
   vel = p + 0x26;
-  func_0012ED20(&c[1], vel, D_001E461C);
+  vec3_scale(&c[1], vel, D_001E461C);
   func_0012ECA0(p + 0x2c, D_001E461C);
   func_0012E590(&c[1], p + 0x2c);
   func_0012E590(&c[1], p + 0x4a);

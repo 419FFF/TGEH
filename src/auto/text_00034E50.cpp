@@ -5,7 +5,7 @@
 void func_00034E50(int param_1, int *p)
 {
   extern float D_001E461C, D_001D27F8;
-  int func_0012ED20(...);
+  int vec3_scale(...);
   int func_00011CB0(...);
   int func_001105E0(...);
   int func_00110000(...);
@@ -17,7 +17,7 @@ void func_00034E50(int param_1, int *p)
     double f = (double)D_001E461C * D_001D27F8 + *(float *)((char *)p + 0x350);
     *(float *)((char *)p + 0x350) = (float)f;
     if (D_001D27F8 < f) *(float *)((char *)p + 0x350) = 1000.0f;
-    func_0012ED20((char *)p + 0x354, (char *)p + 0x344, D_001E461C * *(float *)((char *)p + 0x350));
+    vec3_scale((char *)p + 0x354, (char *)p + 0x344, D_001E461C * *(float *)((char *)p + 0x350));
     f = D_001E461C + *(float *)((char *)p + 0x3a0);
     *(float *)((char *)p + 0x3a0) = (float)f;
     if (*(float *)((char *)p + 0x3a4) < f) {

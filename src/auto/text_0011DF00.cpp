@@ -44,7 +44,7 @@ bool func_0011DF50(char* emitter, char* render, float* pose)
     int func_001313C0(float);
     void func_0011D310(float*, int, float*);
     void func_0012F610(void*, const void*);
-    void func_0012ED20(float*, const float*, float);
+    void vec3_scale(float*, const float*, float);
     int func_00131460(float);
     typedef void (*UpdateCallback)(char*, char*, float*);
 
@@ -99,8 +99,8 @@ bool func_0011DF50(char* emitter, char* render, float* pose)
                     func_0012F610(particle, pose);
                     float from[3], to[3];
                     float blend = (double)remaining / delta;
-                    func_0012ED20(from, ((float*)(emitter + 0x16c)), blend);
-                    func_0012ED20(to, pose + 12, (float)((double)D_001D27B0 - blend));
+                    vec3_scale(from, ((float*)(emitter + 0x16c)), blend);
+                    vec3_scale(to, pose + 12, (float)((double)D_001D27B0 - blend));
                     particle[0] = (float)((double)to[0] + particle[0] + from[0]);
                     particle[1] = (float)((double)to[1] + from[1] + particle[1]);
                     particle[2] = (float)((double)to[2] + particle[2] + from[2]);

@@ -63,7 +63,7 @@ void func_00036370(int object, int* state)
     void func_00011CB0(...);
     void func_0012F7A0(...);
     float func_0012EA60(void*);
-    void func_0012ED20(void*, void*, float);
+    void vec3_scale(void*, void*, float);
     int func_00115100(...);
     void func_00115170(...);
     void func_0012F730(...);
@@ -103,7 +103,7 @@ void func_00036370(int object, int* state)
     memset(&work.query, 0, sizeof(work.query));
     work.query.extra = 0;
     work.query.type = 0x3a;
-    func_0012ED20(work.query.displacement, state + 0x26, _D_001E461C);
+    vec3_scale(work.query.displacement, state + 0x26, _D_001E461C);
     _func_0012E590(work.query.displacement, state + 0xe3);
     work.query.callback = _func_0002E300;
     _func_0006D7A0(object, work.current, &work.query);
@@ -168,7 +168,7 @@ void func_00036370(int object, int* state)
         state[0xd6] = pitch;
         *(float*)(state + 0xc5) *= D_001D27EC;
         *(char*)((short)state + 0x6a) = 0;
-        func_0012ED20(state + 0xe3, state + 0xc, -10.0f);
+        vec3_scale(state + 0xe3, state + 0xc, -10.0f);
     } else {
         state[0xe3] = 0;
         state[0xe4] = 0;

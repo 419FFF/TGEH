@@ -23,7 +23,7 @@ void func_000E5040(int a, int obj)
     void func_00110330(int, int);
     void func_00110060(int, void *);
     float func_0012EB70(void *, void *);
-    void func_0012ED20(void *, void *, float);
+    void vec3_scale(void *, void *, float);
     void func_0012E590(void *, void *);
     EntE5 *e;
     int i;
@@ -106,7 +106,7 @@ void func_000E5040(int a, int obj)
                 func_00110330(*(int *)(e->obj + 0x2c), 0);
             }
             func_00110060(*(int *)(e->obj + 0x2c), &m);
-            func_0012ED20(&tmp, &e->v, D_001E461C * e->speed);
+            vec3_scale(&tmp, &e->v, D_001E461C * e->speed);
             tmp.y += D_001DBF48;
             func_0012E590(&m.m[12], &tmp);
             func_001105E0(*(int *)(e->obj + 0x2c), &m, 0);

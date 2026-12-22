@@ -141,7 +141,7 @@ void func_00068F90(float *p, float *v, char *hit)
   double func_00068EA0(float, float, float *);
   double func_0012EB70(float *, float *);
   double func_0012E8C0(float *, float *);
-  void func_0012ED20(float *, float *, float);
+  void vec3_scale(float *, float *, float);
   void func_0012E650(float *, float *);
   float up[3], dir[3];
   float a[3], b[3], c[3], t[3], tmp[3];
@@ -182,7 +182,7 @@ skip:
     v[0] = tmp[0]; v[2] = tmp[2];
   } else if (!outside) {
     r = func_0012E8C0(v, dir);
-    func_0012ED20(a, dir, r);
+    vec3_scale(a, dir, r);
     func_0012E650(v, a);
   }
   }

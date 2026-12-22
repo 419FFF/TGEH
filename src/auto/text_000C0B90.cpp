@@ -8,7 +8,7 @@ extern float D_00307DB4, D_001D27B0, D_001D27B8, D_001D27F8, D_001D35F8, D_001E4
 int func_00110060(...);
 int func_0012E590(...);
 int func_0012EA60(...);
-int func_0012ED20(...);
+int vec3_scale(...);
 int func_00068DA0(...);
 int func_0012ECA0(...);
 int func_000120B0(...);
@@ -35,8 +35,8 @@ void func_000C0B90(int p) {
         for(int i=0;i<11;i++) ((int *)(p+0x150))[i]=0;
         break;
     case 2:
-        func_0012ED20(frame+0x30,p+0x118,(*(float *)(p+0x114)-D_00307DB4)*D_001D27F8+D_001D35F8);
-        func_0012ED20(frame+0x40,frame+0x30,D_001E461C);
+        vec3_scale(frame+0x30,p+0x118,(*(float *)(p+0x114)-D_00307DB4)*D_001D27F8+D_001D35F8);
+        vec3_scale(frame+0x40,frame+0x30,D_001E461C);
         func_0012E590(frame+0x80,frame+0x40);
         if (*(float *)(p+0x114)<D_00307DB4) *(int *)(p+0x110)=3;
         func_00068DA0(frame+0x60,frame+0x50,0);
@@ -49,10 +49,10 @@ void func_000C0B90(int p) {
         func_0012F7A0(frame+0x200,frame+0xa40);
         vec3_sub(frame+0x30,frame+0x200,frame+0x80);
         func_0012EA60(frame+0x30);
-        func_0012ED20(frame+0x50,frame+0x30,0x41a00000);
+        vec3_scale(frame+0x50,frame+0x30,0x41a00000);
         func_0012E590(frame+0x80,frame+0x50);
         if(func_0012E940(p+0x118)>D_001D35FC) func_0012ECA0(p+0x118,D_001D35FC/func_0012E940(p+0x118));
-        func_0012ED20(frame+0x40,p+0x118,D_001E461C);
+        vec3_scale(frame+0x40,p+0x118,D_001E461C);
         func_0012E590(frame+0x80,frame+0x40);
         if(*(float *)(p+0x114)<D_00307DB4)*(int *)(p+0x110)=7;
         break;
@@ -63,15 +63,15 @@ void func_000C0B90(int p) {
         func_0012F7A0(frame+0x200,frame+0xa40);
         vec3_sub(frame+0x30,frame+0x200,frame+0x80);
         func_0012EA60(frame+0x30);
-        func_0012ED20(frame+0x50,frame+0x30,0x41f00000);
+        vec3_scale(frame+0x50,frame+0x30,0x41f00000);
         func_0012E590(frame+0x80,frame+0x50);
         if(func_0012E940(p+0x118)>D_001D4EB0)func_0012ECA0(p+0x118,D_001D4EB0/func_0012E940(p+0x118));
-        func_0012ED20(frame+0x40,p+0x118,D_001E461C);
+        vec3_scale(frame+0x40,p+0x118,D_001E461C);
         func_0012E590(frame+0x80,frame+0x40);
         if(*(float *)(p+0x114)<D_00307DB4)*(int *)(p+0x110)=7;
         break;
     case 7: *(int *)(p+0x110)=8; *(float *)(p+0x114)=D_00307DB4+D_001D2B64; *(float *)(p+0x124)=func_0012E940(p+0x118); func_0012EA60(p+0x118); break;
-    case 8: func_0012ED20(frame+0x40,p+0x118,(*(float *)(p+0x114)-D_00307DB4)**(float *)(p+0x124)*D_001D2C00*D_001E461C); func_0012E590(frame+0x80,frame+0x40); if(*(float *)(p+0x114)<D_00307DB4)*(int *)(p+0x110)=10; break;
+    case 8: vec3_scale(frame+0x40,p+0x118,(*(float *)(p+0x114)-D_00307DB4)**(float *)(p+0x124)*D_001D2C00*D_001E461C); func_0012E590(frame+0x80,frame+0x40); if(*(float *)(p+0x114)<D_00307DB4)*(int *)(p+0x110)=10; break;
     case 9: *(int *)(p+0x110)=10; break;
     case 10: func_0009D3E0(p); *(int *)(p+0x110)=0; break;
     case 11: func_00131760();func_00131760();*(float *)(p+0x118)=func_00131760()-D_001D27EC;*(int *)(p+0x11c)=0x3f800000;*(int *)(p+0x110)=12;*(float *)(p+0x114)=D_00307DB4+D_001D27B0;break;

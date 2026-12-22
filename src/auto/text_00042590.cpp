@@ -51,7 +51,7 @@ void func_0012F730(float *, int, int);
 void func_00099EB0(int);
 float *object_get_property(int, void *, int);
 void func_000454B0(int);
-void func_0012ED20(void *, void *, float);
+void vec3_scale(void *, void *, float);
 void func_0012ECA0(void *, float);
 float func_0012EA60(float *);
 void vec3_sub(void *, void *, void *);
@@ -356,7 +356,7 @@ void _func_00042590(int a)
                     o = *(int *)(a + 0x160);
                     if (o != 0 && *(char *)(o + 0x15) == 0x41 && *(float *)(a + 0x168) != D_001D27B8)
                         break;
-                    func_0012ED20(s + 0x53, s + 0xc, -300.0f);
+                    vec3_scale(s + 0x53, s + 0xc, -300.0f);
                     o = *(int *)(a + 0x160);
                     if (o != 0) {
                         if (*(char *)(o + 0x15) == 0x25) {
@@ -382,7 +382,7 @@ void _func_00042590(int a)
                             d[1] = 0.0f;
                             d[2] = v[2] - w[2];
                             func_0012EA60(d);
-                            func_0012ED20(s + 0x53, d, 500.0f);
+                            vec3_scale(s + 0x53, d, 500.0f);
                         }
                     }
                     if (s[0] != 5) {

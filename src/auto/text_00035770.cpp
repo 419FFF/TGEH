@@ -24,7 +24,7 @@ void func_000A2350(char *, float);
 void func_0009D3E0(int);
 void vec3_sub(float *, float *, float *);
 void func_0012E650(float *, float *);
-void func_0012ED20(float *, float *, float);
+void vec3_scale(float *, float *, float);
 void func_0012E5F0(float *, float *, float *);
 int anim_is_playing(char *);
 void func_001105E0(int, float *, int);
@@ -126,7 +126,7 @@ void func_00035770(char *a, char *p)
         vec3_sub((float *)(p + 0x364), &M2[12], &M[12]);
         func_0012E650(D, C);
         if (*(float *)(p + 0x368) > D_001D314C) {
-            func_0012ED20((float *)(p + 0x364), D, -1.0f);
+            vec3_scale((float *)(p + 0x364), D, -1.0f);
             *(float *)(p + 0x370) = M[12];
             *(float *)(p + 0x374) = M[13];
             *(float *)(p + 0x378) = M[14];
@@ -146,7 +146,7 @@ void func_00035770(char *a, char *p)
         t = func_000A2310(a + 0x64);
         q = object_get_property(a, &D_001D42A4, 0);
         d = (float)(q[1] - q[0]);
-        func_0012ED20(T, (float *)(p + 0x364), D_001D27B0 - ((float)q[1] - t) / d);
+        vec3_scale(T, (float *)(p + 0x364), D_001D27B0 - ((float)q[1] - t) / d);
         func_0012E5F0((float *)(p + 0x40), (float *)(p + 0x370), T);
         if (anim_is_playing(a + 0x64))
             return;
@@ -244,7 +244,7 @@ void func_00035770(char *a, char *p)
         if (*(float *)(p + 0x314) < D_001D27B8)
             *(int *)(p + 0x314) = 0;
         func_000A23B0(a, *(float *)(p + 0x314) * D_001D429C + *(float *)(*(int *)(p + 0x350) + 8));
-        func_0012ED20((float *)(p + 0x98), &M[8], *(float *)(p + 0x314));
+        vec3_scale((float *)(p + 0x98), &M[8], *(float *)(p + 0x314));
         return;
     case 3:
         func_00110060(*(int *)(a + 0x2c), R);

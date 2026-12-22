@@ -130,11 +130,11 @@ void func_000D5130(undefined4 param_1, undefined4 *param_2)
 void __fastcall func_000D4130(int);
 void func_000D5170(int param1, int param2)
 {
-  int func_00011CB0(...), func_0012ED20(...), func_0012F7A0(...), func_001105E0(...);
+  int func_00011CB0(...), vec3_scale(...), func_0012F7A0(...), func_001105E0(...);
   __declspec(align(16)) char local[0x40];
   __declspec(align(16)) int v[4];
   func_00011CB0(local, param1);
-  func_0012ED20(v, param2, 0xbf800000);
+  vec3_scale(v, param2, 0xbf800000);
   func_0012F7A0(v, param1);
   *(int *)(local + 0x30) = v[0]; *(int *)(local + 0x34) = v[1]; *(int *)(local + 0x38) = v[2];
   func_001105E0(param2, local, 0);
@@ -142,11 +142,11 @@ void func_000D5170(int param1, int param2)
 
 void func_000D51E0(int param1, int param2)
 {
-  int func_00011CB0(...), func_0012ED20(...), func_0012F7A0(...), func_001105E0(...);
+  int func_00011CB0(...), vec3_scale(...), func_0012F7A0(...), func_001105E0(...);
   __declspec(align(16)) char local[0x40];
   __declspec(align(16)) int v[4];
   func_00011CB0(local, param1);
-  func_0012ED20(v, param2 + 0x40, 0xbf800000);
+  vec3_scale(v, param2 + 0x40, 0xbf800000);
   func_0012F7A0(v, param1);
   *(int *)(local + 0x30) = v[0]; *(int *)(local + 0x34) = v[1]; *(int *)(local + 0x38) = v[2];
   func_001105E0(*(int *)(param2 + 0x2c), local, 0);

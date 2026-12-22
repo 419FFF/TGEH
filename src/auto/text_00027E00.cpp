@@ -48,7 +48,7 @@ void _func_00027E00(void* arg)
     void _func_00027CE0(void*); void _func_00099E70(void*, int, int); int _func_001313C0(float); void _func_000A40E0(int); int _func_000A27D0(void);
     void _func_0006E160(int, int); void _func_000A4120(int); void _func_000A4010(int); void _func_0008A230(void*, void*); void _func_0008A270(void*, void*);
     void _func_00110060(void*, void*); void _func_0005C500(void*, int, void*, float); void _func_0012ECA0(void*, float); float _func_00131760(void);
-    float _func_0012EA60(void*); float _func_0012E8C0(void*, void*); void _func_0012ED20(void*, void*, float); void _func_001105E0(void*, void*, int);
+    float _func_0012EA60(void*); float _func_0012E8C0(void*, void*); void vec3_scale(void*, void*, float); void _func_001105E0(void*, void*, int);
     void _func_0005C520(void*, void*, void*, int, int, int); float _func_0012E7B0(void*, void*); void _func_0005C5E0(void*); void _func_0012F7A0(void*, void*);
     float _func_0012E940(void*); void _func_0011C3E0(void*); char *_func_000F8F40(void*); void _func_0011C3B0(void*, void*, void*);
     char *p = (char*)arg;
@@ -236,7 +236,7 @@ void _func_00027E00(void* arg)
             *(float*)(p + 0x148) = _func_00131760() - _D_001D27EC;
             _func_0012EA60(p + 0x140);
             _func_0012ECA0(p + 0x140, _func_0012E8C0(p + 0x140, _D_002ED3E0) > _D_001D37D0 ? -7.0f : 7.0f);
-            _func_0012ED20(_D_002ED3E0, p + 0x140, 0.14285715f);
+            vec3_scale(_D_002ED3E0, p + 0x140, 0.14285715f);
             *(float*)(p + 0x144) = 40.0f;
             _func_001105E0(*(void**)(p + 0x2c), m, 0);
         }
