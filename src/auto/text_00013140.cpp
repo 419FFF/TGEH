@@ -159,52 +159,48 @@ void func_00013350(int arg)
   *((char *) (s + 0x54)) = 0;
 }
 
-void func_00013470(int param_1)
+#pragma optimize("y", on)
+void func_00013470(int p)
 {
-  extern float D_001D27B8, D_001D2868, D_001D286C;
-  int func_00011CB0(...);
-  long double func_00131210(float);
-  int func_00103990(...);
-  int func_0012F7A0(...);
-  int func_00068DA0(...);
-  int func_001105E0(...);
-  int iVar2 = *(int *)(param_1 + 0x110);
-  float *pfVar1;
-  float fVar4;
-  int *puVar3;
-  int local_70, local_6c, local_68;
-  int local_60, local_5c, local_58;
-  float local_54;
-  char local_50[76];
-  if ((*(int *)(iVar2 + 0x40) != 0) && ((long double)*(float *)(iVar2 + 0x48) != (long double)D_001D27B8)) {
-    func_00011CB0(local_50, iVar2);
-    fVar4 = (float)((long double)*(float *)(iVar2 + 0x48) + (long double)*(float *)(iVar2 + 0x44));
-    pfVar1 = (float *)(iVar2 + 0x44);
-    *pfVar1 = fVar4;
-    if (func_00131210(fVar4) <= (long double)D_001D2868) {
-      if ((long double)D_001D286C < func_00131210(*pfVar1) && *(char *)(iVar2 + 0x54) == 0) {
-        func_00103990(*(int *)(iVar2 + 0x50), 0);
-        *(char *)(iVar2 + 0x54) = 1;
-      }
-    } else {
-      func_00103990(*(int *)(iVar2 + 0x4c), 0);
-      *(char *)(iVar2 + 0x54) = 0;
+    int func_00011CB0(...);
+    float func_00131210(float);
+    int func_00103990(...);
+    int func_0012F7A0(...);
+    int func_00068DA0(...);
+    int func_001105E0(...);
+    __declspec(align(16)) int position[3];
+    __declspec(align(16)) float direction[4];
+    __declspec(align(16)) char matrix[64];
+    extern float D_001D27B8;
+    int state = *(int *)(p + 0x110);
+    if (*(int *)(state + 0x40) && (double)D_001D27B8 != *(volatile float *)(state + 0x48)) {
+        func_00011CB0(matrix, state);
+        float *angle = (float *)(state + 0x44);
+        float value = (float)((double)angle[1] + angle[0]);
+        *angle = value;
+        if (func_00131210(value) > 6.28318548f) {
+            func_00103990(*(int *)(state + 0x4c), 0);
+            *(char *)(state + 0x54) = 0;
+        } else if (func_00131210(*angle) > 3.14159274f && !*(char *)(state + 0x54)) {
+            func_00103990(*(int *)(state + 0x50), 0);
+            *(char *)(state + 0x54) = 1;
+        }
+        func_000131E0(angle);
+        double rotation = *angle;
+        int *src = *(int **)(p + 0x2c);
+        direction[3] = (float)rotation;
+        direction[0] = 0.0f;
+        direction[1] = 1.0f;
+        direction[2] = 0.0f;
+        position[0] = src[0];
+        position[1] = src[1];
+        position[2] = src[2];
+        func_0012F7A0(position, matrix);
+        func_00068DA0(matrix, direction, position);
+        func_001105E0(*(int *)(state + 0x40), matrix, 0);
     }
-    func_000131E0(pfVar1);
-    local_54 = *pfVar1;
-    puVar3 = *(int **)(param_1 + 0x2c);
-    local_60 = 0;
-    local_5c = 0x3f800000;
-    local_58 = 0;
-    local_70 = puVar3[0];
-    local_6c = puVar3[1];
-    local_68 = puVar3[2];
-    func_0012F7A0(&local_70, local_50);
-    func_00068DA0(local_50, &local_60, &local_70);
-    func_001105E0(*(int *)(iVar2 + 0x40), local_50, 0);
-  }
 }
-
+#pragma optimize("", on)
 void func_000135A0(char *a)
 {
   int func_0009C7A0(...);
@@ -212,16 +208,17 @@ void func_000135A0(char *a)
   int func_00099E70(...);
   extern char D_001D2910;
   extern char D_001D28FC;
+  unsigned int *new_var;
   unsigned int *p = (unsigned int *) func_0009C7A0(a, &D_001D2910, 0);
-  func_000A22B0(a + 100, 1, p[0], p[1], p[2], 0x3e4ccccd);
+  func_000A22B0(a + 100, 1, *(new_var = &p[0]), p[1], p[2], 0x3e4ccccd);
   a[0x110] = 0;
   float *f = (float *) (a + 0x114);
-  *f = (float)(p[1] - p[0]) / *(float *)&p[2];
-  *((int *) (a + 0x118)) = 0;
-  *((float *) (a + 0x164)) = *(volatile float *)f;
+  *f = ((float) (p[1] - (*new_var))) / (*((float *) (&p[2])));
+  f[1] = 0.0f;
+  *((float *) (a + 0x164)) = (float) ((double) (*f));
   a[0x175] = 1;
   func_00099E70(a + 0x170, 0, 0);
-  *(unsigned int *)(a + 0x10) |= 0x80;
+  *((unsigned short *) (a + 0x10)) |= 0x80;
   *((int *) func_0009C7A0(a, &D_001D28FC, 3)) = 0;
 }
 
