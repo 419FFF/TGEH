@@ -3,9 +3,6 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 struct C2FVec { float x, y, z, w; };
-extern float D_00329234;
-static inline float lerp_frame(float prev, float cur) { return (float)(((double)1.0f - D_00329234) * prev + (double)D_00329234 * cur); }
-static inline double lerp_frame_d(float prev, float cur) { return ((double)1.0f - D_00329234) * prev + (double)D_00329234 * cur; }
 
 #pragma optimize("y", on)
 
