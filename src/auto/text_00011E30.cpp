@@ -166,10 +166,10 @@ unsigned char _func_00012360(int obj, int *pos, int a, int b, unsigned char c)
     extern void _func_00110060(int, void *);
     extern unsigned char _func_00113380(int *, int, int *, int);
     extern void _func_00107C40(int, int, int);
-    int v[9];
+    int v[8];
     __declspec(align(16)) char buf[0x40];
-    int *p = v + 1;
-    int *q = v + 5;
+    int *p = v;
+    int *q = v + 4;
     p[0] = pos[0]; p[1] = pos[1]; p[2] = pos[2];
     _func_0012F7A0(p, b);
     _func_00110060(*(int *)(g_player + 0x2c), buf);
@@ -178,8 +178,10 @@ unsigned char _func_00012360(int obj, int *pos, int a, int b, unsigned char c)
     q[2] = *(int *)(g_player + 0xf0);
     _func_0012F7A0(q, (int)buf);
     if (_func_00113380(p, a, q, g_player + 0xf4)) {
-        int *d = (int *)(g_player + 0x150);
-        if (*(char *)(g_player + 0x175) == 0 && *(char *)((int)d + 0x24) == 0) {
+        int *d = (int *)g_player;
+        char flag = *((char *)d + 0x175);
+        d += 0x150 / 4;
+        if (flag == 0 && *(char *)((int)d + 0x24) == 0) {
             for (int i = 0; i < 11; i++)
                 d[i] = 0;
             *(char *)(g_player + 0x174) = 1;
