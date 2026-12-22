@@ -316,7 +316,8 @@
     "-/arch:SSE"
   ],
   "src/auto/text_000C4AC0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "-/arch:SSE"
   ],
   "src/auto/text_000C65F0.cpp": [
     "/Oy-"
