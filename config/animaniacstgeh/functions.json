@@ -562457,6 +562457,7 @@
   "func_0004D320": "chase_enemy_update",
   "func_0004EF90": "angle_to_player",
   "func_00052D00": "npc_patrol_update",
+  "func_0005EB20": "camera_update",
   "func_0009C7A0": "object_get_property",
   "func_000A22B0": "anim_play",
   "func_000A2370": "anim_is_playing",

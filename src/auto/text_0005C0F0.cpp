@@ -187,7 +187,7 @@ void func_0005C800()
     void func_0005F110(), func_00061E60(), func_00062040(), func_00062110(), func_00060F60();
     void func_000C17C0(), func_000C1B00(), func_000AA380(), func_0002DF20(int), func_00063320();
     void func_0005C780(), func_000617A0(), func_00061810();
-    void func_000E61A0(), func_0005EB20(int), func_00063C70(), func_00061E90(), func_000620E0();
+    void func_000E61A0(), camera_update(int), func_00063C70(), func_00061E90(), func_000620E0();
     void func_00061EF0(), func_00062100(), func_00062B10(), func_00061130(), func_000BBAD0();
     void func_000CA9E0(), func_000C1BD0(), func_000C1570(), func_00063810();
 
@@ -310,7 +310,7 @@ void func_0005C800()
             func_000E61A0();
             break;
         case 1:
-            func_0005EB20(1);
+            camera_update(1);
             func_00063C70();
             break;
         case 2:

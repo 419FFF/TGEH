@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 
 #pragma optimize("y", on)
-void func_0005EB20(char param_1)
+void camera_update(char param_1)
 {
   extern int g_player;
   int func_0012F120(...);
@@ -424,11 +424,11 @@ store_n:
       uVar10 = uVar10 + 1;
     } while (uVar10 < 10);
     func_00060AA0();
-    func_0005EB20(0);
+    camera_update(0);
     iVar11 = 0x14;
     do {
       func_0005E650();
-      func_0005EB20(1);
+      camera_update(1);
       iVar11 = iVar11 + -1;
     } while (iVar11 != 0);
     cVar8 = func_00060B60(&D_002EEE94,&D_002EEF08,&D_002EEF08);
