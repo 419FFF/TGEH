@@ -135,28 +135,41 @@ void func_000A2070(int param_1, char param_2)
   int func_000A1D10(...);
   int func_00115FC0(int, float);
   extern S8_2070 _D_001D2E34;
+  int new_var;
   extern char _D_001D29C7;
   char buf[0x80];
   unsigned int i;
-  *(S8_2070 *)buf = _D_001D2E34;
-  strcat(buf, *(char **)(*(int *)(param_1 + 0x18) + 0xc));
+  *((S8_2070 *) buf) = _D_001D2E34;
+  strcat(buf, *((char **) ((*((int *) (param_1 + 0x18))) + 0xc)));
   strcat(buf, "/");
   func_00131990(buf);
-  for (i = 0; i < *(unsigned short *)(param_1 + 0xc); i++) {
-    int *item = (int *)(*(int *)(param_1 + 0x10) + i * 8);
+  for (i = 0; i < (*((unsigned short *) (param_1 + 0xc))); i++)
+  {
+    int *item = (int *) ((*((int *) (param_1 + 0x10))) + (i * 8));
     if (param_2)
+    {
       func_000A16A0(param_1, item, 2);
-    else
-      func_000A16A0(param_1, item, 1);
-  }
-  if (param_1 == *(int *)(*(int *)(param_1 + 0x18) + 0x20)) {
-    int o = *(int *)(param_1 + 0x18);
-    float f = (float)*(unsigned short *)(o + 0x28);
-    func_000A1D10(param_1, *(unsigned short *)(o + 0x2a), *(unsigned short *)(o + 0x24), *(unsigned short *)(o + 0x26), *(int *)(o + 0x2c), 0);
-    for (i = 0; i < *(unsigned short *)(param_1 + 0xc); i++) {
-      int *item = (int *)(*(int *)(param_1 + 0x10) + i * 8);
-      if (*item) func_00115FC0(*item, f);
     }
+    else
+    {
+      func_000A16A0(param_1, item, 1);
+    }
+  }
+
+  if (param_1 == (*((int *) ((*((int *) (param_1 + (new_var = 0x18)))) + 0x20))))
+  {
+    int o = *((int *) (param_1 + 0x18));
+    float f = (float) (*((unsigned short *) (o + 0x28)));
+    func_000A1D10(param_1, *((unsigned short *) (o + 0x2a)), *((unsigned short *) (o + 0x24)), *((unsigned short *) (o + 0x26)), *((int *) (o + 0x2c)), 0);
+    for (i = 0; i < (*((unsigned short *) (param_1 + 0xc))); i++)
+    {
+      int *item = (int *) ((*((int *) (param_1 + 0x10))) + (i * 8));
+      if (*item)
+      {
+        func_00115FC0(*item, f);
+      }
+    }
+
   }
   func_00131990(&_D_001D29C7);
 }
