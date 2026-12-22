@@ -101,36 +101,42 @@ void func_000E31C0(int param_1)
   int func_0012F420(...);
   int func_0012F250(...);
   char func_00112250(...);
-  int iVar1;
-  int iVar2;
-  int a[3], b[3], c[3], d[3];
-  char m1[0x30], m2[0x30], m3[0x4c];
+  __declspec(align(16)) float out[16];
+  __declspec(align(16)) float m1[16];
+  __declspec(align(16)) float m2[16];
+  __declspec(align(16)) float c[3];
+  __declspec(align(16)) float a[3];
 
-  iVar1 = *(int *)(param_1 + 0x110);
-  iVar2 = *(int *)(*(int *)(iVar1 + 0xba8) + 0x2c);
-  if ((*(unsigned char *)(iVar2 + 0x20) & 1) == 0) {
-    func_00110060(iVar2, m1);
-    func_00110060(*(int *)(g_player + 0x2c), m2);
-    iVar2 = *(int *)(iVar1 + 0xba8);
-    a[0] = *(int *)(iVar2 + 0xe8);
-    a[1] = *(int *)(iVar2 + 0xec);
-    a[2] = *(int *)(iVar2 + 0xf0);
+  struct Handle { int node; };
+  int obj = *(int *)(param_1 + 0x110);
+  if ((*(unsigned char *)((*(Handle *)(*(int *)(obj + 0xba8) + 0x2c)).node + 0x20) & 1) == 0) {
+    func_00110060(*(Handle *)(*(int *)(obj + 0xba8) + 0x2c), m1);
+    func_00110060(*(Handle *)(g_player + 0x2c), m2);
+    float *pos = (float *)(*(int *)(obj + 0xba8) + 0xe8);
+    a[0] = pos[0];
+    a[1] = pos[1];
+    a[2] = pos[2];
     func_0012F7A0(a, m1);
-    b[0] = a[0]; b[1] = a[1]; b[2] = a[2];
-    c[0] = *(int *)(g_player + 0xe8);
-    c[1] = *(int *)(g_player + 0xec);
-    c[2] = *(int *)(g_player + 0xf0);
+    m1[12] = a[0];
+    m1[13] = a[1];
+    m1[14] = a[2];
+    c[0] = *(float *)(g_player + 0xe8);
+    c[1] = *(float *)(g_player + 0xec);
+    c[2] = *(float *)(g_player + 0xf0);
     func_0012F7A0(c, m2);
-    d[0] = c[0]; d[1] = c[1]; d[2] = c[2];
+    m2[12] = c[0];
+    m2[13] = c[1];
+    m2[14] = c[2];
     func_0012F420(m2);
-    func_0012F250(m3, m1, m2);
-    if (func_00112250(*(int *)(iVar1 + 0xba8) + 0xf4, m3, g_player + 0xf4) != 0
-        && *(char *)(g_player + 0x175) == 0) {
-      iVar2 = g_player;
-      *(int *)(iVar2 + 0x160) = *(int *)(iVar1 + 0xba8);
-      *(char *)(iVar2 + 0x174) = 1;
-      *(int *)(iVar2 + 0x178) = 0;
-      *(int *)(iVar2 + 0x16c) = 0x3f800000;
+    func_0012F250(out, m1, m2);
+    if (func_00112250(*(int *)(obj + 0xba8) + 0xf4, out, g_player + 0xf4) != 0) {
+      char *s = (char *)g_player + 0x150;
+      if (s[0x25] == 0) {
+        *(int *)(s + 0x10) = *(int *)(obj + 0xba8);
+        s[0x24] = 1;
+        *(int *)(s + 0x28) = 0;
+        *(float *)(s + 0x1c) = 1.0f;
+      }
     }
   }
 }
