@@ -304,7 +304,7 @@ void func_000638D0(void)
               *(undefined1 *)(piVar4 + 1) = 1;
 LAB_00002825:
               func_0005CCC0(0x17);
-              func_00063690();
+              _func_00063690((int *)D_002EF508[iVar2][0]);
               D_002F7310 = iVar2;
               return;
             }
