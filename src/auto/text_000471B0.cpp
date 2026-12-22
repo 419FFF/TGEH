@@ -28,47 +28,46 @@ unsigned char __cdecl _func_000471B0(int a, int *b, char c)
 bool _func_00047260(int self, int world, int *pos, int out)
 {
     extern void func_001100A0(int, int *);
-    extern float func_0012E870(int *, int *);
-    extern void vec3_sub(int, int *, int *);
+    extern float func_0012E870(float *, float *);
+    extern void func_0012E6D0(int, float *, float *);
     extern float func_0012EA60(int);
-    int a[3];
-    int b[3];
-    float r;
+    struct Ent {
+        static bool active(int o) { return *(bool *)(o + 0x15); }
+        static int data(int *e) { return e[1]; }
+    };
+    float a[4];
+    float b[4];
     int mat;
     int i;
 
-    a[0] = pos[0];
-    a[2] = pos[2];
+    a[0] = ((float *)pos)[0];
+    a[2] = ((float *)pos)[2];
     a[1] = 0;
-    r = *(float *)(self + 0xf4);
-    if (r < *(float *)(self + 0xfc))
+    float r = *(float *)(self + 0xf4);
+    if (*(float *)(self + 0xfc) > r)
         r = *(float *)(self + 0xfc);
-    i = 0;
-    if (*(int *)(world + 0xd4) != 0) {
-        do {
-            int *ent = (int *)(*(int *)(world + 0xd8) + i * 8);
-            int o = ent[0];
-            if (o != 0 && (*(unsigned char *)(*(int *)(o + 0x2c) + 0x20) & 1) == 0 && o != self &&
-                *(char *)(o + 0x15) != 0 && ent[1] != 0) {
-                double d;
-                double r2;
+    for (i = 0; i != *(int *)(world + 0xd4); i++) {
+        int *ent = (int *)(*(int *)(world + 0xd8) + i * 8);
+        int o = ent[0];
+        if (o != 0 && (*(unsigned char *)(*(int *)(o + 0x2c) + 0x20) & 1) == 0 && o != self) {
+            if (Ent::active(o) && Ent::data(ent)) {
                 func_001100A0(*(int *)(o + 0x2c), &mat);
-                b[0] = *(int *)(mat + 0x30);
-                b[1] = *(int *)(mat + 0x34);
-                b[2] = *(int *)(mat + 0x38);
+                b[0] = *(float *)(mat + 0x30);
+                b[1] = *(float *)(mat + 0x34);
+                b[2] = *(float *)(mat + 0x38);
                 b[1] = 0;
-                d = func_0012E870(a, b);
-                r2 = *(float *)(o + 0xf4);
-                if (r2 < *(float *)(o + 0xfc))
-                    r2 = *(float *)(o + 0xfc);
-                if (d < (r2 + (double)r) * (r2 + (double)r)) {
-                    vec3_sub(out, a, b);
+                float d = func_0012E870(a, b);
+                float s = *(float *)(o + 0xf4);
+                if (s < *(float *)(o + 0xfc))
+                    s = *(float *)(o + 0xfc);
+                s += r;
+                if (d < s * s) {
+                    func_0012E6D0(out, a, b);
                     func_0012EA60(out);
                     return true;
                 }
             }
-            i++;
-        } while (i != *(int *)(world + 0xd4));
+        }
     }
     return false;
 }
@@ -151,8 +150,8 @@ unsigned char func_000476A0(PathWalker_000476A0 *p, int *pos, float *ang)
   int func_00058890(...);
   int func_00058B80(...);
   float func_00047510(...);
-  int fwd[3], up[3];
-  int out[3];
+  int up[3], fwd[3];
+  int out[2];
   int rec[8];
   int ix;
   float a, b;
@@ -167,11 +166,11 @@ unsigned char func_000476A0(PathWalker_000476A0 *p, int *pos, float *ang)
     func_00130DD0(out, up, fwd, *(int *)ang);
     rec[0] = pos[0];
     rec[1] = pos[2];
-    *(float *)&rec[2] = (float)(double)p->tbl->pts[p->idx][0];
-    *(float *)&rec[3] = (float)(double)p->tbl->pts[p->idx][2];
+    *(float *)&rec[2] = p->tbl->pts[p->idx][0];
+    *(float *)&rec[3] = p->tbl->pts[p->idx][2];
     rec[4] = p->x58;
     rec[5] = out[0];
-    rec[6] = out[2];
+    rec[6] = out[1];
     func_00058890(p->sub, rec);
     *(int *)&p->t = 0;
     p->idx = p->idx + 1;
@@ -193,35 +192,39 @@ unsigned char func_000476A0(PathWalker_000476A0 *p, int *pos, float *ang)
 
 bool func_00047840(int *param_1, int *param_2)
 {
+  int new_var;
   int func_00058890(...);
   int func_00058B80(int *, float, int *);
-  extern float D_001E461C, D_001D27B0;
+  extern float D_001E461C;
+  extern float D_001D27B0;
   int *piVar3;
   int iVar2;
-  float *f = (float *)param_1;
+  float *f = (float *) param_1;
   int l[9];
   float fVar1;
   double d;
-
-  if (param_1[0x17] == -0x40800000) {
+  if (param_1[0x17] == (-0x40800000))
+  {
     iVar2 = param_1[0x14];
-    if (iVar2 == param_1[0x15] + 1) {
+    if (iVar2 == (param_1[0x15] + 1))
+    {
       param_1[0x14] = -1;
       return true;
     }
-    piVar3 = (int *)*param_1;
-    if (iVar2 == *piVar3) {
+    piVar3 = (int *) (*param_1);
+    if (iVar2 == (*piVar3))
+    {
       param_1[0x14] = 0;
     }
     int endZ = param_2[0xe];
     int endX = param_2[0xc];
     l[1] = endZ;
     l[0] = endX;
-    d = *(float *)(param_1[0x14] * 0x10 + piVar3[1]);
-    *(float *)&l[2] = (float)d;
+    d = *((float *) ((param_1[0x14] * 0x10) + piVar3[1]));
+    *((float *) (&l[2])) = (float) d;
     int startX = param_2[8];
-    d = *(float *)(param_1[0x14] * 0x10 + 8 + piVar3[1]);
-    *(float *)&l[3] = (float)d;
+    d = *((float *) (((param_1[0x14] * 0x10) + 8) + piVar3[1]));
+    *((float *) (&l[3])) = (float) d;
     l[5] = startX;
     l[6] = param_2[10];
     l[4] = param_1[0x16];
@@ -229,11 +232,13 @@ bool func_00047840(int *param_1, int *param_2)
     param_1[0x17] = 0;
     param_1[0x14] = param_1[0x14] + 1;
   }
-  fVar1 = (float)((double)f[0x18] / (double)f[8] * D_001E461C + (double)f[0x17]);
+  fVar1 = (float) (((((double) f[0x18]) / ((double) f[8])) * D_001E461C) + ((double) f[0x17]));
   f[0x17] = fVar1;
   func_00058B80(param_1 + 1, fVar1, l);
-  int endX = l[6], endZ = l[7];
-  param_2[0xc] = endX;
+  int endX = l[6];
+  int endZ = l[7];
+  new_var = 0xc;
+  param_2[new_var] = endX;
   param_2[0xe] = endZ;
   param_2[8] = l[3];
   param_2[2] = l[1];
@@ -244,21 +249,22 @@ bool func_00047840(int *param_1, int *param_2)
   param_2[6] = 0;
   param_2[1] = 0;
   param_2[9] = 0;
-  if (f[0x17] > 1.0f) {
+  if (f[0x17] > 1.0f)
+  {
     param_1[0x17] = -0x40800000;
   }
   return false;
 }
 
 #pragma float_control(precise, on)
-unsigned enemy_sense_player(int p1, float *p2, float p3, float p4, unsigned char flags, float *out)
+unsigned _func_00047960(int p1, float *p2, float p3, float p4, unsigned char flags, float *out)
 {
  extern char D_00307D6C, D_002EDCD0, D_00307CF8;
  extern float D_001D27B8, D_001D27B0, D_001D4DFC, D_001D3200, D_001D27D4, D_001D4DF8;
- extern int g_player;
- int func_00110060(...), func_0012F7A0(...), vec3_sub(...);
+ extern int D_00307DF8;
+ int func_00110060(...), func_0012F7A0(...), func_0012E6D0(...);
  int func_0012ECA0(char *, float);
- float func_00131210(float), vec3_length(...), func_0012E8C0(...), func_00131610(float, float);
+ float func_00131210(float), func_0012E940(...), func_0012E8C0(...), func_00131610(float, float);
  char func_00011D20(...);
  float ex, ey, dist, dot, ang, z3, lim, y2;
  float va[3]; float vb[3]; char d[12]; char m90[32]; char m70[32]; char m50[76];
@@ -269,30 +275,30 @@ unsigned enemy_sense_player(int p1, float *p2, float p3, float p4, unsigned char
  if (p3 == D_001D27B8) lim = z3 + z3;
  r = 0;
  func_00110060(*(int *)(p1 + 0x2c), m90);
- func_00110060(*(int *)(g_player + 0x2c), m50);
+ func_00110060(*(int *)(D_00307DF8 + 0x2c), m50);
  ((int *)va)[0] = *(int *)(p1 + 0xe8); ((int *)va)[2] = *(int *)(p1 + 0xf0);
- ((int *)vb)[0] = *(int *)(g_player + 0xe8); ((int *)vb)[1] = *(int *)(g_player + 0xec); ((int *)vb)[2] = *(int *)(g_player + 0xf0);
+ ((int *)vb)[0] = *(int *)(D_00307DF8 + 0xe8); ((int *)vb)[1] = *(int *)(D_00307DF8 + 0xec); ((int *)vb)[2] = *(int *)(D_00307DF8 + 0xf0);
  ((int *)va)[1] = *(int *)(p1 + 0xec);
  va[1] = 0; 
  func_0012F7A0(va, m90);
  func_0012F7A0(vb, m50);
  ang = vb[1] - p4;
  y2 = func_00131210(ang - va[1]);
- vec3_sub(d, vb, va);
- dist = vec3_length(d);
+ func_0012E6D0(d, vb, va);
+ dist = func_0012E940(d);
  func_0012ECA0(d, D_001D27B0 / dist);
  dot = func_0012E8C0(m70, d);
- if (**(int **)(g_player + 0x110) == 5 && (flags & 1)) y2 = 0;
+ if (**(int **)(D_00307DF8 + 0x110) == 5 && (flags & 1)) y2 = 0;
  if ((flags & 2) && va[1] < ang) y2 = 0;
  if ((flags & 4) && ang < va[1]) y2 = 0;
  va[1] = 0; vb[1] = 0;
- vec3_sub(d, vb, va);
+ func_0012E6D0(d, vb, va);
  if (*(float *)(p1 + 0xf8) <= y2) {
-  float len = vec3_length(d);
+  float len = func_0012E940(d);
   float q = func_00131610(y2, len);
   if (q < D_001D4DFC) r = 0x20;
  } else r = 0x20;
- if ((flags & 8) || !func_00011D20(g_player)) {
+ if ((flags & 8) || !func_00011D20(D_00307DF8)) {
   if (r) {
    if ((flags & 0x20) || D_001D3200 < dot) {
     if (dist < z3) r |= 4;
@@ -371,8 +377,7 @@ void __cdecl _func_00047E40(float *src, float *dst, float limit)
     int _func_00131060(...); int _func_00130DD0(float *, float *, float *, float);extern float _D_001D27B8;
     float out[3], local[4];
     _func_00131060(src,dst,local);
-    float a = _D_001D27B8, b = local[3];
-    if(a != b) {
+    if(_D_001D27B8 != local[3]) {
         if(local[3] > _D_001D27B8) {
             if(!(local[3] > limit)) goto copy;
             local[3]=limit;
