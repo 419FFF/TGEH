@@ -165,8 +165,26 @@ void func_0012F310(float *d, float *s)
   d[14] = ((-((s[12] * s[8]) * 1.0f)) - (s[13] * s[9])) - (s[14] * s[10]);
   d[15] = 1.0f;
 }
-#pragma optimize("y", off)
-void _func_0012F3C0(float *p){__declspec(align(16)) volatile int t[16];int *q=(int*)p;t[4]=q[1];t[6]=q[9];t[8]=q[2];t[9]=q[6];double a=p[4];double b=p[8];p[1]=(float)a;p[2]=(float)b;q[4]=t[4];q[6]=t[9];q[8]=t[8];q[9]=t[6];}
+#pragma optimize("y", on)
+void _func_0012F3C0(float *p)
+{
+  struct __declspec(align(16)) Matrix { float m[4][4]; };
+  Matrix *m = (Matrix *)p;
+  Matrix t;
+
+  t.m[0][1] = m->m[1][0];
+  t.m[0][2] = m->m[2][0];
+  t.m[1][0] = m->m[0][1];
+  t.m[1][2] = m->m[2][1];
+  t.m[2][0] = m->m[0][2];
+  t.m[2][1] = m->m[1][2];
+  m->m[0][1] = t.m[0][1];
+  m->m[0][2] = t.m[0][2];
+  m->m[1][0] = t.m[1][0];
+  m->m[1][2] = t.m[1][2];
+  m->m[2][0] = t.m[2][0];
+  m->m[2][1] = t.m[2][1];
+}
 #pragma optimize("", on)
 void func_0012F420(float *matrix)
 {
