@@ -5,7 +5,7 @@
 #include <string.h>
 
 /* copy of the callee in text_000452F0, so VC7 gives the call its custom register convention */
-static __declspec(noinline) void func_000459C0(float *normal, float (*tri)[4])
+static __declspec(noinline) void func_000459C0(float (*tri)[4], float *normal)
 {
     void vec3_sub(float *, const float *, const float *);
     void func_0012EE00(float *, const float *, const float *);
