@@ -6,13 +6,12 @@ extern int func_000120B0(int *, unsigned int, int, int);
 extern int vec3_scale(int *, int *, float);
 
 float func_00131220(float);
-void _func_00030A80(int p1,char *p2,float p3)
+void _func_00030A80(int a, char *b, float c)
 {
- char *o=p2;
- float t=func_00131220((float)(p3*8000.0));
- float d=*(float *)(o+0x33c)-(float)**(unsigned int **)(o+0x31c);
- *(float *)(o+0x334)=d/(t*0.00025f);
- *(float *)(o+0x9c)=t;
+  char *anim = b + 0x310;
+  float t = func_00131220(c * 8000.0f);
+  *(float *)(anim + 0x24) = (*(float *)(anim + 0x2c) - (float)**(unsigned int **)(anim + 0xc)) / (t * 0.00025f);
+  *(float *)(b + 0x9c) = t;
 }
 
 void _func_00030AD0(int a, char *b, float c)
