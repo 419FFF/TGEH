@@ -29,7 +29,7 @@ static inline HNode *HAlloc(HHeap *h)
     h->freeCount--;
     return p;
 }
-static inline HNode *HFind(HHeap *h, unsigned int size, unsigned int align)
+static __forceinline HNode *HFind(HHeap *h, unsigned int size, unsigned int align)
 {
     unsigned int best = h->base + 1;
     HNode *found = 0;
