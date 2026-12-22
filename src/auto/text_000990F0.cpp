@@ -107,9 +107,9 @@ int _func_00099470(void){
 void _func_000995E0(void){
  extern int D_00307CB0; int p=D_00307CB0;
  float *a=(float *)(p+0x94),*b=(float *)(p+0x9c);
- if(!((double)*a==(double)*b)){ if(*b-*a>0.0f){ if(*a>*b)*a=*b; } else if(*a<*b)*a=*b; }
+ if((double)*a!=(double)*b){ if(*b-*a>0.0f){ if(*a>*b)*a=*b; } else if(*a<*b)*a=*b; }
  float *c=(float *)(p+0x98),*d=(float *)(p+0xa0);
- if(!((double)*c==(double)*d)){ if(*d-*c>0.0f){ if(*c>*d)*c=*d; } else if(*c<*d)*c=*d; }
+ if((double)*c!=(double)*d){ if(*d-*c>0.0f){ if(*c>*d)*c=*d; } else if(*c<*d)*c=*d; }
 }
 void __cdecl _func_000996B0(void) { volatile int local; local = 0; }
 
