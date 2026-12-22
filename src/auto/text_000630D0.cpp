@@ -231,7 +231,7 @@ void __fastcall _func_000635B0(float *v, int *out, int *p)
 
 void _func_00063530(float value);
 
-void __fastcall _func_00063690(int, int *self)
+static __declspec(noinline) void _func_00063690(int *self)
 {
   extern int D_00313B60;
   extern int D_002EF4F4;
