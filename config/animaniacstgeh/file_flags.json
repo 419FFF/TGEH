@@ -2,6 +2,9 @@
   "src/auto/text_00011000.cpp": [
     "/Ob1"
   ],
+  "src/auto/text_00013140.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_00014A30.cpp": [
     "/Oy-"
   ],
