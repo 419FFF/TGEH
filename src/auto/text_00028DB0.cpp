@@ -211,19 +211,18 @@ float __cdecl _func_000293B0(int p, int q)
   float angle_to_player(int); float func_00012070(float, float);
   int func_0012F120(...); int func_00115170(...); int func_0012F2E0(...);
   int func_00068DA0(...); int func_001105E0(...);
-  extern float D_001D27B8, D_001D386C;
   float f = angle_to_player(p);
   float d = func_00012070(f, *(float*)(q + 0x7c));
   float r;
   int b[4]; int t[16];
   __declspec(align(16)) int m[16];
-  if (d > D_001D27B8) {
-    d = d - D_001D386C;
-    if (d > D_001D27B8) { *(float*)(q + 0x7c) = *(float*)(q + 0x7c) - D_001D386C; r = d; }
+  if (d > 0.0f) {
+    d = d - 0.15f;
+    if (d > 0.0f) { *(float*)(q + 0x7c) = *(float*)(q + 0x7c) - 0.15f; r = d; }
     else { *(float*)(q + 0x7c) = f; r = 0.0f; }
   } else {
-    d = d + D_001D386C;
-    if (d < D_001D27B8) { *(float*)(q + 0x7c) = (float)((double)*(float*)(q + 0x7c) + (double)D_001D386C); r = d; }
+    d = d + 0.15f;
+    if (d < 0.0f) { *(float*)(q + 0x7c) = *(float*)(q + 0x7c) + 0.15f; r = d; }
     else { *(float*)(q + 0x7c) = f; r = 0.0f; }
   }
   func_0012F120(m);
