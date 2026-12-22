@@ -456,7 +456,6 @@ found:
 
 int _func_00116E50(int p, unsigned int size, int a, int b)
 {
-    static int D_00326814;
     extern int D_00326810;
     extern int D_00326790[];
     extern unsigned char D_00326818[], D_0032687C;
