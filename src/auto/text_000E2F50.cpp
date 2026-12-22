@@ -266,7 +266,7 @@ void func_000E35C0(char *base, E35C0Node *target)
 #pragma optimize("p", off)
 void func_000E3690(int param_1, int param_2, float param_3)
 {
-  extern int g_player, D_003080FC;
+  extern int D_00307DF8, D_003080FC;
   extern char D_001DC034;
   extern float D_001D27B8;
   int func_000E35C0(...);
@@ -289,33 +289,67 @@ void func_000E3690(int param_1, int param_2, float param_3)
   func_0012F120(ma);
   iVar2 = func_0009C6A0(*(int *)(param_2 + 0x10), &D_001DC034);
   func_00110060(*(int *)(iVar2 + 0x2c), mb);
-  in[0] = *(int *)(g_player + 0xe8);
-  in[1] = *(int *)(g_player + 0xec);
-  in[2] = *(int *)(g_player + 0xf0);
+  in[0] = *(int *)(D_00307DF8 + 0xe8);
+  in[1] = *(int *)(D_00307DF8 + 0xec);
+  in[2] = *(int *)(D_00307DF8 + 0xf0);
   in[1] = 0;
   func_0012E650(mb + 12, in);
   ma[12] = mb[12 + 0];
   ma[13] = mb[12 + 1];
   ma[14] = mb[12 + 2];
-  func_001105E0(*(int *)(g_player + 0x2c), ma, 0);
-  func_00110000(*(int *)(g_player + 0x2c));
-  double zero = D_001D27B8;
-  **(int **)(g_player + 0x110) = 2;
+  func_001105E0(*(int *)(D_00307DF8 + 0x2c), ma, 0);
+  func_00110000(*(int *)(D_00307DF8 + 0x2c));
+  float zero = D_001D27B8;
+  **(int **)(D_00307DF8 + 0x110) = 2;
   D_003080FC = *(int *)(param_2 + 0x10);
   *(int *)(param_1 + 0xb88) = param_2;
   if (param_3 != zero) {
-    func_000120B0(g_player + 0x150, param_3, 1, 1);
+    func_000120B0(D_00307DF8 + 0x150, param_3, 1, 1);
   }
 }
 #pragma optimize("", on)
 int func_000E37C0(unsigned int param_1)
 {
- int func_0009C6A0(...); int func_0009D3E0(...); int func_00110330(...); float func_00131760(void); int func_0009D280(...);
- extern char D_001DC054,D_001DC04C,D_001DC044,D_001DC03C; extern int D_003234B8; extern float D_001D2C00;
- int a[4]; a[0]=func_0009C6A0(param_1,&D_001DC054); a[1]=func_0009C6A0(param_1,&D_001DC04C); a[2]=func_0009C6A0(param_1,&D_001DC044); a[3]=func_0009C6A0(param_1,&D_001DC03C);
- int result=0, bit=1; int i=0;
- do { int p=a[i]; if(p) { func_0009D3E0(p); func_00110330(*(int *)(p+0x2c),0); if(func_00131760() > (long double)(D_003234B8*D_001D2C00)) { result+=bit; func_00110330(*(int *)(p+0x2c),1); func_0009D280(p); } } bit+=bit; ++i; } while(i!=4);
- return result;
+  int func_0009C6A0(...);
+  int func_0009D3E0(...);
+  int func_00110330(...);
+  float func_00131760(void);
+  int func_0009D280(...);
+  extern char D_001DC054;
+  extern char D_001DC04C;
+  extern char D_001DC044;
+  char *new_var;
+  extern char D_001DC03C;
+  extern int D_003234B8;
+  extern float D_001D2C00;
+  int a[4];
+  a[0] = func_0009C6A0(param_1, &D_001DC054);
+  a[1] = func_0009C6A0(param_1, &D_001DC04C);
+  new_var = &D_001DC044;
+  a[2] = func_0009C6A0(param_1, new_var);
+  a[3] = func_0009C6A0(param_1, &D_001DC03C);
+  int result = 0;
+  int bit = 1;
+  int i = 0;
+  do
+  {
+    int p = a[i];
+    if (p)
+    {
+      func_0009D3E0(p);
+      func_00110330(*((int *) (p + 0x2c)), 0);
+      if (func_00131760() >= ((D_003234B8 * D_001D2C00) + 1))
+      {
+        result += bit;
+        func_00110330(*((int *) (p + 0x2c)), 1);
+        func_0009D280(p);
+      }
+    }
+    bit += bit;
+    ++i;
+  }
+  while (i != 4);
+  return result;
 }
 
 void func_000E3B00(int a, char *b)
