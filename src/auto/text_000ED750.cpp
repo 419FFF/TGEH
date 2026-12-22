@@ -213,6 +213,19 @@ static __declspec(noinline) int func_000EDE10(int a)
   }
 }
 
+/* Part of func_000F3250, a caller of func_000ED750, for the same reason as func_000EE120_slot below. Not a
+   function of the game. */
+void func_000F3250_text(int a0)
+{
+  void __fastcall _func_000ED750(int a);
+  switch (a0) {
+  case 17: _func_000ED750(1); return;
+  case 18: _func_000ED750(8); return;
+  case 21: _func_000ED750(4); return;
+  case 22: _func_000ED750(2); return;
+  }
+}
+
 /* Part of func_000EE120, a caller of func_000EDE10: both were in one original file, where func_000EDE10
    is static and so takes its argument in a register. Not a function of the game. */
 int func_000EE120_slot(void)
