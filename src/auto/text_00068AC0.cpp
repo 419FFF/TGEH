@@ -244,10 +244,10 @@ char func_00069250(int param_1, float *param_2, unsigned int param_3, float *par
 
 int _func_000692C0(int a,int b,int *out,int max,int *data,unsigned int count)
 {
- int __fastcall _func_00068D10(int, char *); char _func_001118C0(...);
+ char _func_001118C0(...);
  int result; char buffer[96]; unsigned int i;
  result=0;
- _func_00068D10(b, buffer);
+ func_00068D10((float *)b, (float *)buffer);
  for(i=0;i!=count;i++) {
   int *p=data+i*16;
   if(_func_001118C0(a,b,buffer,p,p+4,p+8)) {
