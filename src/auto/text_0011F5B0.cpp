@@ -11,6 +11,7 @@ float _func_0011F5B0(unsigned int *t, unsigned int n, unsigned int a, unsigned i
 {
     extern void _func_0011F270(unsigned int*, float, V3f*, int);
     extern float _func_0012E7B0(V3f*, V3f*);
+    float nf, uf;
     V3f prev, cur;
     float total;
     unsigned int u, i;
@@ -22,8 +23,10 @@ float _func_0011F5B0(unsigned int *t, unsigned int n, unsigned int a, unsigned i
         if (u >= *t) u -= *t;
         i = 0;
         if (n != 0) {
+            nf = (float)(double)n;
+            uf = (float)(double)u;
             do {
-                _func_0011F270(t, (float)((double)(float)i / (double)(float)(double)n + (double)(float)(double)u), &cur, 0);
+                _func_0011F270(t, (float)((double)(float)(double)i / (double)nf + (double)uf), &cur, 0);
                 total = (float)((double)_func_0012E7B0(&prev, &cur) + (double)total);
                 prev = cur;
                 i++;
@@ -55,6 +58,32 @@ float func_0011F6C0(int *spline, unsigned int steps)
         }
     }
     return len;
+}
+
+float func_0011F7C0(int *p, void *target, unsigned int steps)
+{
+  extern void func_0011F270(int *, float, float *, int);
+  extern float func_0012E870(float *, void *);
+  extern float D_001D290C, D_001D2D4C;
+  unsigned int n, i;
+  float best, bestT, t, fs;
+  float pt[3];
+  n = *p;
+  if (!*(char *)(p + 2))
+    n--;
+  n *= steps;
+  best = -1.0f;
+  bestT = 0.0f;
+  for (i = 1; i <= n; i++) {
+    t = (float)i / (float)steps;
+    func_0011F270(p, t, pt, 0);
+    t = func_0012E870(pt, target);
+    if (best == D_001D2D4C || t < best) {
+      best = t;
+      bestT = (float)i / (float)steps;
+    }
+  }
+  return bestT;
 }
 
 #pragma intrinsic(memcpy)
