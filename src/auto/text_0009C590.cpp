@@ -6,7 +6,7 @@ struct S_9D1A0_flags { unsigned char b0 : 1, b1 : 1, b2 : 1; };
 extern char D_0030C178[];
 int _func_0009C590(char *name)
 {
-  extern int D_00307DF8;
+  extern int g_player;
   extern unsigned int D_003104B4;
   extern int D_00308160[];
   extern char D_001D73F0[], D_001D73E8[];
@@ -16,9 +16,9 @@ int _func_0009C590(char *name)
   int n;
   unsigned int idx;
   int r;
-  if (func_0011B4F0(name, D_001D73F0) == 0) return D_00307DF8;
+  if (func_0011B4F0(name, D_001D73F0) == 0) return g_player;
   if (func_0011B530(name, D_001D73E8, 7) == 0) {
-    strcpy(buf, *(char **)(D_00307DF8 + 0xc));
+    strcpy(buf, *(char **)(g_player + 0xc));
     strcat(buf, name + 6);
     key = buf;
   }
@@ -205,27 +205,22 @@ void func_0009CDE0(int self)
 
 int func_0009CE20(char *str, int obj)
 {
-  // Function body based on previous best attempt structure
-  int func_0011B530(...), func_0013E600(...); 
-  extern char D_001D73E4; // Assuming this is correctly declared globally
+  int func_0011B530(...), func_0013E600(...);
+  extern char D_001D73E4;
   char *p = str;
   char *start = p + 1;
-  char c = '\0';
-  int n = 0;
-
-  // Calculate string length 'n'
+  char c;
+  int n;
   do {
     c = *p;
     ++p;
   } while (c != '\0');
   n = (int)p - (int)start;
-
-  if (obj != 0) { // Check for non-zero object pointer, matching the assembly test edi, edi
-    // Call func_0011B530
-    if (!func_0011B530(*(int *)(obj + 0xc), str, n)) {
-      // Return result of func_0013E600 if the first call failed
-      return (func_0013E600(*(int *)(obj + 0xc) + n, &D_001D73E4) == 0);
-    }
+  if (obj == 0) {
+    return 0;
+  }
+  if (!func_0011B530(*(int *)(obj + 0xc), str, n)) {
+    return func_0013E600(*(int *)(obj + 0xc) + n, &D_001D73E4) == 0;
   }
   return 0;
 }

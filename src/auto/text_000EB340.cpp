@@ -57,7 +57,7 @@ struct Set_000EB6A0 {
 void func_000EB340(void)
 {
     extern char D_001DC750, D_001D31B8, D_001D3448, D_001D2AF8, D_003244D0;
-    extern int D_003244CC, D_003244C8, D_00323F20, D_00324514, D_00324194, D_00307DF8, D_00324190, D_00324564, D_00324504;
+    extern int D_003244CC, D_003244C8, D_00323F20, D_00324514, D_00324194, g_player, D_00324190, D_00324564, D_00324504;
     extern List_000EB340 *D_0032417C;
     extern float D_001D27FC, D_001D5050;
     int func_0009C590(...);
@@ -111,7 +111,7 @@ void func_000EB340(void)
     func_00012040(obj, D_00324514);
     func_00012040(D_00324194, D_00324514);
     func_0009D3E0(D_00324194);
-    func_0009D280(D_00307DF8);
+    func_0009D280(g_player);
     D_00324190 = 0;
     q = func_0009C7A0(obj, &D_001D2AF8, 0);
     *q = 0x3f800000;

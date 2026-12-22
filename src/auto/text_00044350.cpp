@@ -366,7 +366,7 @@ void __cdecl func_00044C90(int p, float *v) { extern int __cdecl _func_000F8F40(
 void func_00044E50(void)
 {
   int func_001100A0(...);
-  extern undefined4 D_00307DF8;
+  extern undefined4 g_player;
   extern undefined D_00324B08;
   int func_0012E870(...);
   int func_00044C90(...);
@@ -380,40 +380,51 @@ void func_00044E50(void)
   float local_1c;
   int local_18;
   int local_14;
-  int local_10 [4];
-  
-  func_001100A0(*(undefined4 *)(D_00307DF8 + 0x2c),local_10);
+  int local_10[4];
+  func_001100A0(*((undefined4 *) (g_player + 0x2c)), local_10);
   local_18 = -1;
   local_20 = 0;
-  piVar3 = (int *)((undefined *)&D_00324B08);
+  piVar3 = (int *) ((undefined *) (&D_00324B08));
   uVar2 = 0;
-  do {
+  do
+  {
     local_1c = 3.4028235e+38;
     iVar4 = 0;
     piVar5 = piVar3;
-    do {
+    do
+    {
       iVar1 = *piVar5;
-      if (iVar1 == 0) break;
-      if ((*(byte *)(iVar1 + 0x10) & 2) == 0) {
-        func_001100A0(*(undefined4 *)(iVar1 + 0x2c),&local_14);
-        lVar6 = (longdouble)func_0012E870(local_10[0] + 0x30,local_14 + 0x30);
-        if (lVar6 < (longdouble)local_1c) {
-          local_1c = (float)lVar6;
+      if (iVar1 == 0)
+      {
+        break;
+      }
+      if (((*((byte *) (iVar1 + 0x10))) & 2) == 0)
+      {
+        func_001100A0(*((undefined4 *) (iVar1 + 0x2c)), &local_14);
+        lVar6 = (longdouble) func_0012E870(local_10[0] + 0x30, local_14 + 0x30);
+        if (lVar6 < ((longdouble) local_1c))
+        {
+          local_1c = (float) lVar6;
           local_18 = iVar4;
         }
       }
       iVar4 = iVar4 + 1;
       piVar5 = piVar5 + 1;
-    } while (iVar4 < 10);
-    if (-1 < local_18) break;
+    }
+    while (iVar4 < 10);
+    if ((-1) < local_18)
+    {
+      break;
+    }
     local_20 = local_20 + 1;
     uVar2 = uVar2 + 0x28;
     piVar3 = piVar3 + 10;
-  } while (uVar2 < 0x50);
+  }
+  while (uVar2 < 0x50);
   local_10[1] = 0;
   local_10[2] = 0;
   local_10[3] = 0;
-  func_00044C90(*(undefined4 *)(((undefined *)&D_00324B08) + (local_18 + local_20 * 10) * 4),local_10 + 1);
+  func_00044C90((*((undefined4 *) (((undefined *) (&D_00324B08)) + ((local_18 + (local_20 * 10)) * 4)))) & 0xFFFFFFFFFFFFFFFFu, local_10 + 1);
   return;
 }
 
@@ -429,7 +440,7 @@ void __cdecl _func_00044FA0(char *p)
     extern float D_001E461C, D_001D27B8, D_001D4D30, D_001D2808, D_002EEB70, D_001D2CEC;
     extern int D_00324AFC;
     extern char *D_002EEAF0;
-    extern int *D_00307DF8;
+    extern int *g_player;
     extern char D_001D4D20[];
     int func_001100A0(int, int *);
     float func_0012E870(int, int);
@@ -441,7 +452,7 @@ void __cdecl _func_00044FA0(char *p)
         if (*(int *)(p + 0x114) == D_00324AFC && D_002EEAF0 != p) {
             double d;
             func_001100A0(*(int *)(p + 0x2c), &a);
-            func_001100A0(D_00307DF8[0x2c / 4], &b);
+            func_001100A0(g_player[0x2c / 4], &b);
             d = func_0012E870(a + 0x30, b + 0x30);
             if (d < (double)D_001D2CEC != (d == (double)D_001D2CEC)) {
                 *(int *)(p + 0x110) = 1;
@@ -502,7 +513,7 @@ void func_000451C0(void)
 
 void _func_000451F0(void)
 {
-    extern int D_00308158, D_002EEB58, D_002EEAF8, D_002EEB08[], D_00313B54, D_002EEAF0, D_00307DF8;
+    extern int D_00308158, D_002EEB58, D_002EEAF8, D_002EEB08[], D_00313B54, D_002EEAF0, g_player;
     extern int D_002EEB5C, D_002EEB60, D_002EEB64, D_002EEB68;
     extern char D_001D4D58, D_001D4D40, D_002EEAF4, D_002EEAFC;
     int func_0011B530(int, void *, int);
@@ -531,7 +542,7 @@ void _func_000451F0(void)
     int *r = func_0009C7A0(D_00308158, &D_001D4D40, 0);
     if (D_00313B54 != 9)
         D_002EEAF0 = func_0009C590(*r);
-    func_001100A0(*(int *)(D_00307DF8 + 0x2c), (int *)&local);
+    func_001100A0(*(int *)(g_player + 0x2c), (int *)&local);
     int *p = local;
     D_002EEB5C = p[0x30 / 4];
     D_002EEB60 = p[0x34 / 4];

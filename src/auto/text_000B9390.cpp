@@ -61,7 +61,7 @@ extern int D_003142F0, D_003142F8, D_0031428C, D_00314290, D_00314294;
 extern char D_003142E8;
 extern float D_00313F70[3], D_00313F80, D_00313F28, D_00307DB4;
 extern int D_003142E0, D_00314050, D_00313F24, D_0031429C, D_00313F20, D_00314174;
-extern int D_00307DF8;
+extern int g_player;
 extern float D_00314054, D_00314170, D_00314058, D_00314298, D_002EEE40;
 
 extern int func_0009CBE0(...);
@@ -179,10 +179,12 @@ void func_000B9EE0(int param_1)
 int func_000BA0F0(void)
 {
     extern int D_00314348[];
+    extern int D_00314358;
     extern float D_001D2D4C, D_001D5D00;
     extern float D_00314338[4];
+    extern float D_0031433C, D_00314340, D_00314344;
     int func_000B9EE0(...);
-    char used[8];
+    bool used[8];
     int i, best, k;
     float v;
     int *out;
@@ -192,14 +194,14 @@ int func_000BA0F0(void)
     out = D_00314348;
     do {
         best = -1;
-        v = D_001D2D4C;
-        if (!used[0] && D_00314338[0] > v) { best = 0; v = D_00314338[0]; }
-        if (!used[1] && D_00314338[1] > v) { best = 1; v = D_00314338[1]; }
-        if (!used[2] && D_00314338[2] > v) { best = 2; v = D_00314338[2]; }
-        if (!used[3] && D_00314338[3] > v) { best = 3; }
+        v = -1.0f;
+        if (!used[0] && D_00314338[0] > D_001D2D4C) { best = 0; v = D_00314338[0]; }
+        if (!used[1] && D_0031433C > v) { best = 1; v = D_0031433C; }
+        if (!used[2] && D_00314340 > v) { best = 2; v = D_00314340; }
+        if (!used[3] && D_00314344 > v) { best = 3; }
         *out++ = best;
-        used[best] = 1;
-    } while ((int)out < 0x314358);
+        used[best] = true;
+    } while ((int)out < (int)&D_00314358);
     for (k = 0; k < 4; k++) {
         if (D_00314338[k] >= D_001D5D00) return k;
     }

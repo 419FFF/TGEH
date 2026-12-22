@@ -84,7 +84,7 @@ void func_0003BED0(int p1, int p2)
   int func_00110420(...);
   int func_00110480(...);
   extern float D_001D27B0, D_001D2BB4, D_001E461C, D_001D2E24, D_001D4270;
-  extern int D_00307DF8;
+  extern int g_player;
   float func_0012EA60(...);
   int func_0012ECA0(...);
   int func_0012E590(...);
@@ -156,7 +156,7 @@ void func_0003BED0(int p1, int p2)
   func_0012E5F0(m20, loc, s + 0xdc);
   func_001105E0(*(int *)s[0xc9], m50, 0);
   func_00110420(*(int *)s[0xc9], **(int **)(*(int *)s[0xc9] + 0x2c));
-  func_00110480(**(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c), *(int *)s[0xc9], 0);
+  func_00110480(**(int **)(*(int *)(g_player + 0x2c) + 0x2c), *(int *)s[0xc9], 0);
   pv = *(int **)s[0xc9];
   v60[0] = *(float *)&pv[0];
   v60[1] = *(float *)&pv[1] - D_001D2E24;
@@ -184,7 +184,7 @@ bool func_0003C260(int param_1, int param_2, int param_3)
   extern int D_002EE7C0, D_002EE7C4, D_002EE7C8;
   extern int D_002EE754;
   extern int D_002EDDEC[];
-  extern int D_00307DF8;
+  extern int g_player;
   int v[4];
   int s[3];
   __declspec(align(16)) int m[16];
@@ -207,7 +207,7 @@ bool func_0003C260(int param_1, int param_2, int param_3)
   if (D_002EE754 != 0) {
     e = D_002EDDEC;
     do {
-      if (e[0] != 0 && e[1] != D_00307DF8 && e[1] != param_3) {
+      if (e[0] != 0 && e[1] != g_player && e[1] != param_3) {
         func_00110060(e[0], m2);
         if (func_0011AFD0(e[0], m, s, m2))
           return false;
@@ -300,7 +300,7 @@ void func_0003C840(int param_1, int *param_2)
 void func_0003C960(int a, int *p) { extern int D_002EDDE8; extern float D_001D2B64; extern char D_002EB06C; extern char D_001D46D8; int func_0006D7A0(...),func_0009C590(...),func_00012D60(...),func_000A1F50(...); float func_000A1EE0(...); void func_0002E300(void); __declspec(align(16)) int v[88]; int s; memset(v,0,sizeof(v)); v[0]=0x11; v[83]=(int)&D_002EDDE8; v[82]=(int)func_0002E300; ((float*)v)[4]=30.0f; func_0006D7A0(a,p+4,v); if(p[0xc4]!=1){ if(D_001D2B64<=func_000A1EE0(p[0xa9])){ D_002EB06C=0; s=func_0009C590(&D_001D46D8); func_00012D60(s,0x1d); p[0xc4]=1; } } if(!func_000A1F50(p[0xa9])) p[0]=2; }
 
 extern "C" void *memset(void *, int, unsigned int);
-#pragma optimize("y", on)
+#pragma optimize("p", on)
 void func_0003CA30(int param_1, int *param_2)
 {
   extern float D_002EE8C0, D_001D2BF4, D_001D27B8, D_001D27F4;
@@ -317,31 +317,32 @@ void func_0003CA30(int param_1, int *param_2)
   d[4] = 0x41f00000;
   func_0006D7A0(param_1, param_2 + 4, d);
   if (func_000A1F50(param_2[0xaa]) == 0) {
-    D_002EE8C0 = (float)((long double)D_002EE8C0 + (long double)D_001D2BF4);
-    if ((long double)*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF4 * 0x18) == (long double)D_001D27B8)
+    D_002EE8C0 += D_001D2BF4;
+    if ((long double)D_001D27B8 != (long double)*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF4 * 0x18)) {
+    } else
       *((char *)param_2 + 0x315) = 0;
-    if (*((char *)param_2 + 0x315) == 0 || (long double)D_002EE8C0 > (long double)D_001D27F4) {
+    if (*((char *)param_2 + 0x315) == 0 || D_002EE8C0 > D_001D27F4) {
       v = func_0009C7A0(param_1, &D_001D46E4, 0);
       func_000A1D10(param_2[0xab], 1, v[0], v[1], v[2], 0x3e4ccccd);
       *param_2 = 0x3d;
     }
   }
 }
-
-#pragma float_control(precise, on, push)
+#pragma optimize("p", off)
 void func_0003CB30(int param_1, int *param_2)
 {
-  extern int D_002EDDE8, D_00307DF8, D_002EB038;
+  extern int D_002EDDE8, g_player, D_002EB038;
   extern float D_001D2808, D_002EE8C0, D_002EB03C, D_002EB040;
   extern char D_002EB06C, D_001D46D8, D_001D2B40, D_001D2B30;
   int func_0006D7A0(...), func_0009C590(...), func_00012D60(...);
   float func_000A1EE0(...);
-  int *func_0009C7A0(...);
-  int func_00110060(...), func_0012F610(...);
+  float *func_0009C7A0(int, const char *, int);
+  void func_00110060(int, void *);
+  void func_0012F610(void *, void *);
   void func_0002E300(void);
   __declspec(align(16)) int d[0x58];
   __declspec(align(16)) char buf[64];
-  int *v;
+  float *v;
   int i;
   int tmp;
   long double scale;
@@ -351,18 +352,18 @@ void func_0003CB30(int param_1, int *param_2)
   d[0x52] = (int)func_0002E300;
   d[4] = 0x41f00000;
   func_0006D7A0(param_1, param_2 + 4, d);
-  if ((long double)func_000A1EE0(param_2[0xab]) >= (long double)D_001D2808) {
+  if (func_000A1EE0(param_2[0xab]) >= D_001D2808) {
     D_002EB06C = 1;
     tmp = func_0009C590(&D_001D46D8);
     func_00012D60(tmp, 0x1d);
     D_002EB038 = 0;
-    v = func_0009C7A0(D_00307DF8, &D_001D2B40, 0);
+    v = func_0009C7A0(g_player, &D_001D2B40, 0);
     scale = D_002EE8C0;
-    D_002EB03C = (float)(scale * (long double)*(float *)v);
-    v = func_0009C7A0(D_00307DF8, &D_001D2B30, 0);
+    D_002EB03C = (float)(scale * (long double)*v);
+    v = func_0009C7A0(g_player, &D_001D2B30, 0);
     scale = D_002EE8C0;
     D_002EB040 = (float)(scale * (long double)*(float *)v);
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), buf);
+    func_00110060(*(int *)(g_player + 0x2c), buf);
     func_0012F610(&D_002EB038, buf);
     *param_2 = 0x3e;
   }

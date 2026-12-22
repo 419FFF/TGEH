@@ -352,7 +352,7 @@ void func_000D8020(char *p)
 }
 
 extern char D_001DB228, D_001DB20C, D_001DB1E8;
-extern int D_00307DF8, D_002EECA0, D_00308158, D_003251A4;
+extern int g_player, D_002EECA0, D_00308158, D_003251A4;
 void _func_000D8090(void)
 {
     int func_00103210(...);
@@ -458,7 +458,7 @@ void _func_000D8090(void)
     } while (--i);
     func_0009D3E0(*(int *)(base + 0xefec));
     func_0009D640(*(int *)(base + 0xefec));
-    func_0002DF20(D_00307DF8);
+    func_0002DF20(g_player);
     D_002EECA0 = 1;
     if (*base) func_00107C40(D_003251A4, D_00308158, D_00308158);
     func_00116FB0(base);

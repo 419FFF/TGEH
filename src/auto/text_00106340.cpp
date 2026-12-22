@@ -122,7 +122,7 @@ void func_00106880(void) {
 void func_001068B0(int param_1, int *param_2, int param_3, int param_4, char param_5)
 {
   int func_00110060(...);
-  extern int D_00307DF8;
+  extern int g_player;
   extern float D_001D3330, D_001D29E0, D_001D54E4;
   int func_00106410(...);
   float func_00131220(float);
@@ -137,7 +137,7 @@ void func_001068B0(int param_1, int *param_2, int param_3, int param_4, char par
   int local_58, local_54;
 
   if (param_5 != 0) {
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), local_50);
+    func_00110060(*(int *)(g_player + 0x2c), local_50);
     func_00106410(*(int *)(param_1 + 4), local_20, &local_58);
   }
   *(int *)(param_1 + 0xc) = *param_2;

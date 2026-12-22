@@ -10,7 +10,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     extern char D_002EF4C8, D_002EF4DD, D_002EF4DC;
     extern undefined D_002EF4AC;
     extern undefined4 D_00308158;
-    extern int D_00307DF8, D_001E461C, D_00325160, D_00325174;
+    extern int g_player, D_001E461C, D_00325160, D_00325174;
     extern int *D_00325218;
     extern char D_001D5468[], D_001D5458[], D_001D2B9C[];
     extern char D_001E3AB8[], D_001E3ACC[], D_001E3AE0[];
@@ -70,7 +70,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     D_002EF4C8 = 0;
     D_002EF4AC = 0;
     if (mode == 1) {
-        func_000696A0(origin, 5000.0f, buf, D_00307DF8);
+        func_000696A0(origin, 5000.0f, buf, g_player);
         if (func_00069E60(origin, dir, buf, hit, 1)) {
             func_000B5650(0xc);
             if (doit) {
@@ -195,7 +195,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
                                 char *q = (char *)hit[0] + 0x150;
                                 memset(q, 0, 0x2c);
                                 q[0x24] = 1;
-                                *(int *)(q + 0x10) = D_00307DF8;
+                                *(int *)(q + 0x10) = g_player;
                                 *(int *)q = hit[18];
                                 *(int *)(q + 4) = hit[19];
                                 *(int *)(q + 8) = hit[20];
@@ -213,9 +213,8 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
             D_002EF4B0[1] = ((float *)hit)[19];
             D_002EF4B0[2] = ((float *)hit)[20];
             if (doit) {
-                int *out = &D_002EF464;
-                func_000459C0(&hit[2], out);
-                func_00085FA0(D_00307DF8, D_002EF4B0, out);
+                func_000459C0(&hit[2], &D_002EF464);
+                func_00085FA0(g_player, D_002EF4B0, &D_002EF464);
             } else {
                 func_000860B0();
             }
@@ -315,7 +314,7 @@ void func_00062B10()
     extern char D_001E3AF4, D_001E3B08, D_001E3B1C, D_00316180;
     extern int D_00313B60, D_00307D08, D_00313B34, D_00313AD0, D_00313B30;
     extern unsigned int D_002EF494;
-    extern int D_00307DF8, D_002EF478, D_00311548;
+    extern int g_player, D_002EF478, D_00311548;
     int func_00104600(...);
     int func_00101270(...);
     int func_00110060(...);
@@ -411,7 +410,7 @@ void func_00062B10()
         func_001105E0(D_00313B60, &D_00316180, 0);
     }
 
-    switch (**(int**)(D_00307DF8 + 0x110)) {
+    switch (**(int**)(g_player + 0x110)) {
     case 2: case 3: case 16: case 17: case 18: case 19:
     {
         bool active = true;

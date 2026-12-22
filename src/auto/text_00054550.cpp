@@ -37,7 +37,7 @@ void _func_00054620(int param_1,int param_2)
 void func_000546E0(char *a, char *s)
 {
   int func_00110060(...);
-  extern char *D_00307DF8;
+  extern char *g_player;
   unsigned int func_00047960(...);
   int func_000A22B0(...);
   float func_00131760(...);
@@ -76,7 +76,7 @@ void func_000546E0(char *a, char *s)
   char *p;
   float f;
 
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), buf);
+  func_00110060(*(int *)(g_player + 0x2c), buf);
   flags = func_00047960(a, s + 0x6c, *(int *)(s + 0x90), *(int *)(s + 0x84), 0, 0);
   switch (*(int *)(s + 0x98)) {
   case 0x57:

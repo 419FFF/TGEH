@@ -73,28 +73,28 @@ unsigned char _func_000FD950(int *p, int *q) { extern int D_003248E8, D_003248EC
 
 char func_000FD990(int param_1, int param_2)
 {
-  extern int D_00307DF8, D_00308158;
+  extern int g_player, D_00308158;
   char func_00011D20(...); int func_00110060(...); int func_0012F730(...);
   int v[4];
   __declspec(align(16)) char m[0x40];
-  if (func_00011D20(D_00307DF8) == 0) {
-    int *p = (int*)(D_00307DF8 + 0x150);
+  if (func_00011D20(g_player) == 0) {
+    int *p = (int*)(g_player + 0x150);
     memset(p, 0, 0x2c);
     *(char*)((int)p + 0x24) = 1;
     int q = *(int*)(param_1 + 0xc);
     if (q == 0 || q == D_00308158) p[4] = 0; else p[4] = q;
     if (*(int*)(param_1 + 0xc) == 0 || *(char*)(*(int*)(param_1 + 0xc) + 0x13) != 0x19) p[10] = 1; else p[10] = 0;
-    v[0] = *(int*)(D_00307DF8 + 0xe8);
-    v[1] = *(int*)(D_00307DF8 + 0xec);
-    v[2] = *(int*)(D_00307DF8 + 0xf0);
-    func_00110060(*(int*)(D_00307DF8 + 0x2c), m);
+    v[0] = *(int*)(g_player + 0xe8);
+    v[1] = *(int*)(g_player + 0xec);
+    v[2] = *(int*)(g_player + 0xf0);
+    func_00110060(*(int*)(g_player + 0x2c), m);
     func_0012F730(p, v, m);
     p[7] = **(int**)(param_2 + 4);
   }
   return 1;
 }
 
-unsigned char _func_000FDA60(int *p, int *q) { extern int D_00307DF8, D_00308158; int *x=*(int **)(D_00307DF8+0x110); if (*x != 0x25 && *x != 0x26) { *x=0x25; x[0x104]=**(int **)(q+1); x[0x105]=(((p[3] == D_00308158)-1) & p[3]); } return 1; }
+unsigned char _func_000FDA60(int *p, int *q) { extern int g_player, D_00308158; int *x=*(int **)(g_player+0x110); if (*x != 0x25 && *x != 0x26) { *x=0x25; x[0x104]=**(int **)(q+1); x[0x105]=(((p[3] == D_00308158)-1) & p[3]); } return 1; }
 
 #pragma optimize("p", off)
 unsigned char func_000FDAB0(void *self, float **args)
@@ -388,9 +388,9 @@ unsigned char _func_000FE230(unsigned int a,unsigned int* p){extern int func_000
 
 unsigned char func_000FE250(int *p){int _func_00012D60(...);_func_00012D60(*(int*)((char*)p+0xc),0x46);return 1;}
 
-unsigned char func_000FE270(void) { extern int * volatile D_00307DF8; int func_00110060(int,void*); int func_0012ECA0(void*,int); int func_001105E0(int,void*,int); int func_00110000(int); __declspec(align(16)) char local[0x40]; func_00110060(D_00307DF8[0x2c/4],local); func_0012ECA0(local,0xbf800000); func_0012ECA0(local+0x20,0xbf800000); func_001105E0(D_00307DF8[0x2c/4],local,0); func_00110000(D_00307DF8[0x2c/4]); return 1; }
+unsigned char func_000FE270(void) { extern int * volatile g_player; int func_00110060(int,void*); int func_0012ECA0(void*,int); int func_001105E0(int,void*,int); int func_00110000(int); __declspec(align(16)) char local[0x40]; func_00110060(g_player[0x2c/4],local); func_0012ECA0(local,0xbf800000); func_0012ECA0(local+0x20,0xbf800000); func_001105E0(g_player[0x2c/4],local,0); func_00110000(g_player[0x2c/4]); return 1; }
 
-unsigned char _func_000FE2E0(int p,int q){int func_0002D9B0(...);extern int D_00307DF8;func_0002D9B0(D_00307DF8,*(int*)(q+4)+4);return 1;}
+unsigned char _func_000FE2E0(int p,int q){int func_0002D9B0(...);extern int g_player;func_0002D9B0(g_player,*(int*)(q+4)+4);return 1;}
 
 unsigned char func_000FE300(int param_1)
 {

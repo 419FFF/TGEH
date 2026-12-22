@@ -322,13 +322,13 @@ unsigned char func_000FD100(int unused, float **msg)
   return 1;
 }
 
-// _func_000FD140 - calls func_0002D030(D_00307DF8) then func_0007CED0(), returns 1
+// _func_000FD140 - calls func_0002D030(g_player) then func_0007CED0(), returns 1
 unsigned char func_000FD140(void)
 {
   int func_0002D030(...);
-  extern undefined4 D_00307DF8;
+  extern undefined4 g_player;
   int func_0007CED0(...);
-  func_0002D030(D_00307DF8);
+  func_0002D030(g_player);
   func_0007CED0();
   return 1;
 }
@@ -402,11 +402,11 @@ unsigned char func_000FD2B0(int param_1)
 
 unsigned char func_000FD2D0(int unused, int *args)
 {
-  extern int D_00307DF8, D_003080B0, D_00307D00, D_00307CFC;
+  extern int g_player, D_003080B0, D_00307D00, D_00307CFC;
   **(int **)(args + 1) = 0xbf800000;
-  if (D_00307DF8 == D_003080B0) **(int **)(args + 1) = 0;
-  if (D_00307DF8 == D_00307D00) **(int **)(args + 1) = 0x3f800000;
-  if (D_00307DF8 == D_00307CFC) **(int **)(args + 1) = 0x40000000;
+  if (g_player == D_003080B0) **(int **)(args + 1) = 0;
+  if (g_player == D_00307D00) **(int **)(args + 1) = 0x3f800000;
+  if (g_player == D_00307CFC) **(int **)(args + 1) = 0x40000000;
   return 1;
 }
 

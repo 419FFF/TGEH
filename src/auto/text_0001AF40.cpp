@@ -202,55 +202,50 @@ void func_0001B3F0(int param_1)
   return;
 }
 
-void func_0001B400(int param_1)
+void _func_0001B400(int param_1)
 {
-  int func_000A2370(...);
-  extern undefined4 D_00307DB4;
-  extern undefined4 D_001D27B0;
-  int func_00088A50(...);
-  int func_0001AED0(...);
-  int func_0009D3E0(...);
-  short sVar1;
-  int iVar2;
-  uint uVar3;
+  int _func_000A2370(...);
+  extern float _D_00307DB4;
+  extern float _D_001D27B0;
+  extern int _D_0030C630[];
+  void _func_00088A50(int, float, ...);
+  int _func_0001AED0(...);
+  int _func_0009D3E0(...);
+  unsigned int uVar3;
   short *psVar4;
-  
-  sVar1 = *(short *)(param_1 + 0x110);
-  if (sVar1 == 1) {
-    iVar2 = func_000A2370(*(int *)(param_1 + 0x118) * 0x40 + 0x34 + *(int *)(param_1 + 0x114));
+  int iVar2;
+
+  switch (*(unsigned short *)(param_1 + 0x110)) {
+  case 3:
+    _func_0009D3E0(param_1);
+    return;
+  case 2:
+    if (*(float *)(param_1 + 0x11c) < _D_00307DB4) {
+      _func_00088A50(*(int *)(param_1 + 0x2c), 1.0f, 1);
+      _func_0001AED0(param_1);
+      return;
+    }
+    _func_00088A50(*(int *)(param_1 + 0x2c), *(float *)(param_1 + 0x11c) - _D_00307DB4);
+    return;
+  case 1:
+    iVar2 = _func_000A2370(*(int *)(param_1 + 0x118) * 0x40 + 0x34 + *(int *)(param_1 + 0x114));
     if (iVar2 == 0) {
-      *(undefined2 *)(param_1 + 0x110) = 2;
-      *(float *)(param_1 + 0x11c) = D_00307DB4 + D_001D27B0;
-      if (*(int *)(param_1 + 0x140) != 0) {
+      *(short *)(param_1 + 0x110) = 2;
+      *(float *)(param_1 + 0x11c) = _D_00307DB4 + _D_001D27B0;
+      if (*(unsigned int *)(param_1 + 0x140) != 0) {
         psVar4 = (short *)(param_1 + 0x144);
         uVar3 = 0;
         do {
-          if ((*psVar4 != -1) &&
-             (iVar2 = *(int *)(*psVar4 * 4 + 0x4000), *(char *)(iVar2 + 0x175) == '\0')) {
-            *(undefined1 *)(iVar2 + 0x14) = 2;
+          if (*psVar4 != -1) {
+            iVar2 = _D_0030C630[*psVar4];
+            if (*(char *)(iVar2 + 0x175) == 0) *(char *)(iVar2 + 0x14) = 2;
           }
-          uVar3 = uVar3 + 1;
-          psVar4 = psVar4 + 1;
-        } while (uVar3 < *(uint *)(param_1 + 0x140));
+          uVar3++;
+          psVar4++;
+        } while (uVar3 < *(unsigned int *)(param_1 + 0x140));
       }
     }
   }
-  else {
-    if (sVar1 == 2) {
-      if (*(float *)(param_1 + 0x11c) < D_00307DB4) {
-        func_00088A50(*(undefined4 *)(param_1 + 0x2c),0x3f800000,1);
-        func_0001AED0(param_1);
-        return;
-      }
-      func_00088A50(*(undefined4 *)(param_1 + 0x2c),*(float *)(param_1 + 0x11c) - D_00307DB4,1);
-      return;
-    }
-    if (sVar1 == 3) {
-      func_0009D3E0(param_1);
-      return;
-    }
-  }
-  return;
 }
 
 void func_0001B4F0(int p, int flag)
@@ -267,7 +262,7 @@ void _func_0001B520(int param_1, int param_2, int param_3)
   extern undefined D_001D2E68;
   extern float D_001D27B0;
   extern int D_0030C630[];
-  extern int D_00307DF8;
+  extern int g_player;
   int func_0009C7A0(...);
   int func_000ECB20(...);
   int func_00028AE0(...);
@@ -326,25 +321,25 @@ void _func_0001B520(int param_1, int param_2, int param_3)
           func_000120B0(iVar4 + 0x150, 0x3f000000, 0, 0);
           *(char *)(iVar4 + 0x14) = 0;
           func_001100A0(*(int *)(iVar4 + 0x2c), &local_78);
-          func_001100A0(*(int *)(D_00307DF8 + 0x2c), &local_74);
+          func_001100A0(*(int *)(g_player + 0x2c), &local_74);
           local_60[0] = *(int *)(iVar4 + 0xe8);
           local_60[1] = *(int *)(iVar4 + 0xec);
           local_60[2] = *(int *)(iVar4 + 0xf0);
           func_0012F7A0(local_60, local_78);
-          local_70[0] = *(int *)(D_00307DF8 + 0xe8);
-          local_70[1] = *(int *)(D_00307DF8 + 0xec);
-          local_70[2] = *(int *)(D_00307DF8 + 0xf0);
+          local_70[0] = *(int *)(g_player + 0xe8);
+          local_70[1] = *(int *)(g_player + 0xec);
+          local_70[2] = *(int *)(g_player + 0xf0);
           func_0012F7A0(local_70, local_74);
-          local_84 = (float)((long double)*(float *)(D_00307DF8 + 0x50) + *(float *)(iVar4 + 0x50));
+          local_84 = (float)((long double)*(float *)(g_player + 0x50) + *(float *)(iVar4 + 0x50));
           if (*(char *)(iVar4 + 0x15) == 'G' &&
               *(char *)(*(int *)(iVar4 + 0x110) + 0x1a) == '\0') {
-            local_84 = (float)((long double)*(float *)(D_00307DF8 + 0x50) + (long double)*(float *)(*(int *)(iVar4 + 0x110) + 0x14) * *(float *)(iVar4 + 0x50));
+            local_84 = (float)((long double)*(float *)(g_player + 0x50) + (long double)*(float *)(*(int *)(iVar4 + 0x110) + 0x14) * *(float *)(iVar4 + 0x50));
           }
           if (!((long double)local_84 * local_84 < func_0012E870(local_60, local_70))) {
-            memset((void *)(D_00307DF8 + 0x150), 0, 44);
-            *(char *)(D_00307DF8 + 0x174) = 1;
-            *(int *)(D_00307DF8 + 0x160) = param_1;
-            *(int *)(D_00307DF8 + 0x178) = 1;
+            memset((void *)(g_player + 0x150), 0, 44);
+            *(char *)(g_player + 0x174) = 1;
+            *(int *)(g_player + 0x160) = param_1;
+            *(int *)(g_player + 0x178) = 1;
           }
         }
         local_7c = local_7c + 1;

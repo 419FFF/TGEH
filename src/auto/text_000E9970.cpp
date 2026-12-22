@@ -22,13 +22,15 @@ void func_000E9AE0(int *p)
  extern int D_00323EAC;
  void func_00110060(...); void func_001105E0(...);
  float *f = (float *)p;
- __declspec(align(16)) float m[16], n[16];
+ __declspec(align(16)) float m[16];
+ float n[16];
  f[2] = D_001E461C + f[2];
- switch(p[1]) {
+ unsigned short s = p[1];
+ switch(s) {
  case 1:
  p[1]=2; p[2]=0;p[3]=0;p[4]=0;*(int*)&D_00323ED8=0; return;
  case 2:
- f[3]+=D_001D4EB0*D_001E461C;
+ f[3]+=D_001E461C*D_001D4EB0;
  f[4]-=D_001E461C*D_001D2B98;
  func_00110060(*(int*)(p[0]+0x2c),m);
  func_00110060(*(int*)(D_00323EAC+0x2c),n);
@@ -100,7 +102,7 @@ void func_000EA0D0(int param_1)
 
 void func_000EA1C0(int param_1)
 {
-  extern int D_00307DF8, D_00324194, D_00324198, D_00324190, D_003241F8;
+  extern int g_player, D_00324194, D_00324198, D_00324190, D_003241F8;
   extern char D_001DC6F4, D_001DC6E8, D_003241E8;
   int func_0003F820(...), func_0009D3E0(...), func_0009D280(...), func_00110300(...), func_00110330(...);
   int func_00110060(...), func_0012F7A0(...), func_001105E0(...), func_00110000(...), func_001031C0(...), func_00103990(...);
@@ -109,21 +111,21 @@ void func_000EA1C0(int param_1)
   __declspec(align(16)) char local_50[64];
   int v[3];
 
-  puVar1 = *(int **)(D_00307DF8 + 0x110);
-  func_0003F820(D_00307DF8, puVar1);
+  puVar1 = *(int **)(g_player + 0x110);
+  func_0003F820(g_player, puVar1);
   *puVar1 = 1;
-  func_0009D3E0(D_00307DF8);
+  func_0009D3E0(g_player);
   func_0009D280(D_00324194);
   uVar2 = func_00110300(*(int *)(D_00324194 + 0x2c), &D_001DC6F4, 0x18, 0);
   func_00110330(uVar2);
-  func_00110330(*(int *)(D_00307DF8 + 0x2c), 0);
+  func_00110330(*(int *)(g_player + 0x2c), 0);
   func_00110330(*(int *)(D_00324194 + 0x2c), 1);
   func_00110330(*(int *)(D_00324198 + 0x2c), 0);
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), local_50);
-  v[0] = *(int *)(D_00307DF8 + 0xe8);
-  v[1] = *(int *)(D_00307DF8 + 0xec);
-  v[2] = *(int *)(D_00307DF8 + 0xf0);
-  *(float *)&v[1] = (long double)*(float *)&v[1] - *(float *)(D_00307DF8 + 0xf8);
+  func_00110060(*(int *)(g_player + 0x2c), local_50);
+  v[0] = *(int *)(g_player + 0xe8);
+  v[1] = *(int *)(g_player + 0xec);
+  v[2] = *(int *)(g_player + 0xf0);
+  *(float *)&v[1] = (long double)*(float *)&v[1] - *(float *)(g_player + 0xf8);
   func_0012F7A0(v, local_50);
   *(int *)(local_50 + 0x30) = v[0];
   *(int *)(local_50 + 0x34) = v[1];
@@ -139,12 +141,12 @@ void func_000EA1C0(int param_1)
 
 void func_000EA330(int param_1)
 {
-  extern int D_00307DF8,D_00324194,D_00324514,D_00323F20,D_00324190;
+  extern int g_player,D_00324194,D_00324514,D_00323F20,D_00324190;
   extern char D_001D2AF8,D_003244D0;
   int func_00110330(...),func_0009D3E0(...),func_0009D280(...),func_00012040(...),func_0009C7A0(...),func_00110060(...);
-  **(int **)(D_00307DF8+0x110)=2;
-  func_00110330(*(int*)(D_00324194+0x2c),0); func_00110330(*(int*)(D_00307DF8+0x2c),1);
-  func_0009D3E0(D_00324194); func_0009D280(D_00307DF8);
+  **(int **)(g_player+0x110)=2;
+  func_00110330(*(int*)(D_00324194+0x2c),0); func_00110330(*(int*)(g_player+0x2c),1);
+  func_0009D3E0(D_00324194); func_0009D280(g_player);
   D_00323F20=1; func_00012040(param_1,D_00324514); func_00012040(D_00324194,D_00324514);
   D_00324190=0; int *p=(int*)func_0009C7A0(param_1,&D_001D2AF8,0); *p=0x3f800000;
   func_00110060(*(int*)(param_1+0x2c),&D_003244D0);

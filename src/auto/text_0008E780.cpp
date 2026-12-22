@@ -6,7 +6,7 @@ void func_0008E780(void)
 {
   extern unsigned char D_001E3FB8;
   extern int D_00313B60;
-  extern int D_00307DF8;
+  extern int g_player;
   extern int D_003028D8;
   extern int D_003028DC;
   extern unsigned char D_003028E0;
@@ -101,7 +101,7 @@ void func_0008E780(void)
       func_0008DEC0(vecF0);
       func_0008E590(vecF0, vecE0, vecD0, 0);
       func_0008E590(vecF0, vecD0, vecC0, 1);
-      func_0011FED0(*(int *)(D_00307DF8 + 0x2c), vec90);
+      func_0011FED0(*(int *)(g_player + 0x2c), vec90);
       if (func_0008DD60(*c, vec60, 0x42c80000))
         func_0008F1F0(1);
       func_0012E700(dv, vecF0, *c + 0x48);
@@ -227,8 +227,7 @@ void func_0008ECF0(void)
  if(p) { func_00116FB0(p); _D_00302A08=0; }
  _D_00302A0C=0;
  _D_00302A14=0;
- *(char *)&_D_003029A8=0;
- *(int *)&_D_003029A8=0;
+ *(volatile int *)&_D_003029A8=0;
 }
 
 void func_0008ED40(void)
@@ -326,6 +325,37 @@ void _func_0008F120(unsigned int *param) {
 
 #pragma optimize("", on)
 void func_0008F1F0(char a0) { extern char D_00302A14; D_00302A14 = a0; }
+
+void func_0008F200(int obj, int arg)
+{
+ extern unsigned char _D_00302A14;
+ extern float _D_001D27AC, _D_001D2B98, _D_001D42A0;
+ int func_00110060(...);
+ float func_00131760(void);
+ float func_00131230(float);
+ float func_00131250(float);
+ char func_00069E60(...);
+ int func_0008F120(...);
+ __declspec(align(16)) float m[16];
+ char hit[72];
+ float from[3];
+ float to[3];
+ float ang, s, c;
+ if(_D_00302A14) {
+   func_00110060(*(int *)(obj+0x2c), m);
+   ang = func_00131760() * _D_001D27AC;
+   s = func_00131230(ang);
+   from[0] = (float)((double)func_00131760() * (double)_D_001D2B98 * (double)s + (double)m[12]);
+   from[1] = (float)((double)m[13] + (double)_D_001D2B98);
+   c = func_00131250(ang);
+   from[2] = (float)((double)func_00131760() * (double)_D_001D2B98 * (double)c + (double)m[14]);
+   to[0] = from[0];
+   to[1] = (float)((double)from[1] - (double)_D_001D42A0);
+   to[2] = from[2];
+   if(func_00069E60(from, to, arg, hit, 0))
+     func_0008F120(hit + 0x48);
+ }
+}
 
 char func_0008F2E0(void) {
     extern char D_00302A14;
@@ -463,7 +493,7 @@ void func_0008F610(void) {
 
 void func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9)
 {
-    extern int D_00307DF8;
+    extern int g_player;
     extern int D_00324AFC;
     int func_00123830(...);
     int base;
@@ -472,7 +502,9 @@ void func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, 
     int obj;
     unsigned char c;
     int cur;
-    if (param_1 == *(int *)(D_00307DF8 + 0x60) && (cur = p5, 1)) {
+    cur = p5;
+    if (*(int *)(g_player + 0x60) != param_1) return;
+    {
         base = D_00324AFC;
         param_1 = 0;
         if (*(unsigned int *)(base + 0xe4) > 0) {
@@ -488,7 +520,7 @@ void func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, 
                                 c = *(unsigned char *)(obj + 0x13);
                                 if ((c == 0x39 || c == 5 || c == 0xd || c == 0x2d || c == 0x30 ||
                                      c == 0x35 || c == 0x36 || c == 0x38 || c == 0x3e || c == 0x44 ||
-                                     c == 0x48) && obj != D_00307DF8)
+                                     c == 0x48) && obj != g_player)
                                     cur = func_00123830(*(int *)(obj + 0x2c), p4, cur, p7, p9);
                             }
                             node = (int *)*node;

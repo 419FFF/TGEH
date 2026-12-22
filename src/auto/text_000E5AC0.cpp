@@ -5,7 +5,7 @@
 void func_000E5AC0(void)
 {
     extern float D_001E461C, D_001D27FC, D_001D27B8, D_001D5420, D_001D27B0, D_001DC16C, D_003227CC;
-    extern int D_0032515C, D_00308158, D_00307DF8;
+    extern int D_0032515C, D_00308158, g_player;
     extern char D_001D7BE0[], D_001DC170[];
     int func_0009CBE0(char *);
     void func_000E59B0(void);
@@ -115,7 +115,7 @@ L_end:
     if (*(int *)(iVar4 + 0x40) == 1 || *(int *)(iVar4 + 0x40) == 3) {
         func_000E3C00(iVar7, iVar4);
         func_001100A0(*(int *)(**(int **)(iVar4 + 0x2c4) + 0x2c), &local_58);
-        func_001100A0(*(int *)(D_00307DF8 + 0x2c), local_54);
+        func_001100A0(*(int *)(g_player + 0x2c), local_54);
         if (D_001DC16C < D_003227CC - *(float *)(local_58 + 0x38))
             func_000E3B00(iVar7, iVar4);
         func_000E5040(iVar7, iVar4);

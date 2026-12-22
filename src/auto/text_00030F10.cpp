@@ -8,7 +8,7 @@
 void _func_00030F10(int param_1, int *p)
 {
   extern char D_002EEAA1, D_001E3A88, D_002EDC00;
-  extern int D_00307D08, D_00313AF8, D_00313A68, D_00313B34, D_00313AD0, D_00307DF8, D_00307CFC;
+  extern int D_00307D08, D_00313AF8, D_00313A68, D_00313B34, D_00313AD0, g_player, D_00307CFC;
   extern int D_001E3A48, D_00307DB4, D_001E3A94, D_003080FC, D_00307DD8, D_00313B54, D_00313AA8, D_00313B60, D_00313A88;
   extern int *D_002EAF84, *D_002EAF88;
   extern int D_00308158, D_00307D0C, D_003080F8;
@@ -43,7 +43,7 @@ void _func_00030F10(int param_1, int *p)
   int func_00103210(char *);
   void func_00103990(int, int);
   void func_001031A0(int, float);
-  void func_000459C0(float *, int *);
+  void __fastcall func_000459C0(float *, int *);
   char func_0002D0F0(int *, int *, int *, int);
   float func_0012E7B0(int *, int *);
   void func_00103960(int, int, int);
@@ -64,10 +64,10 @@ void _func_00030F10(int param_1, int *p)
   float *sf = (float *)s;
   int *vel;
   int *v;
-  int obj, h, k;
-  float dt, d, t, f, f0, f1, g;
-  float a[3];
+  unsigned obj, h, k;
+  float t, dt, d, f, f0, f1, g;
   float b[3];
+  float a[3];
   int c[0x58];
   float *cf = (float *)c;
   char path[256];
@@ -152,7 +152,7 @@ void _func_00030F10(int param_1, int *p)
     func_000700B0(p + 0x29);
     a[0] = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313B34 * 0x18);
     a[2] = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AD0 * 0x18);
-    if (a[0] == D_001D27B8 && a[2] == D_001D27B8 && *((char *)p + 0x1a5) == 0 && func_000302F0(param_1, p)) {
+    if (D_001D27B8 == a[0] && D_001D27B8 == a[2] && *((char *)p + 0x1a5) == 0 && func_000302F0(param_1, p)) {
       p[0] = 8;
       p[0x26] = 0;
       p[0x27] = 0;
@@ -169,9 +169,9 @@ void _func_00030F10(int param_1, int *p)
       *((char *)p + 0x346) = 0;
       return;
     }
-    if (a[0] == D_001D27B8 && a[2] == D_001D27B8) {
+    if (D_001D27B8 == a[0] && D_001D27B8 == a[2]) {
       s = p + 0xc4;
-      if (s[1] == 8 && D_00307DF8 == D_00307CFC) {
+      if (s[1] == 8 && g_player == D_00307CFC) {
         if (!func_000A21A0(p[0xa5])) goto keep;
         v = (int *)s[6];
         func_000A1D10(p[0xa5], 1, v[0], v[1], v[2], 0);
@@ -198,14 +198,14 @@ void _func_00030F10(int param_1, int *p)
       p[0] = 0x18;
       return;
     }
-    if (a[0] != D_001D27B8 || a[1] != D_001D27B8) {
+    if (D_001D27B8 != a[0] || D_001D27B8 != a[1]) {
       p[0] = 2;
       p[0x26] = 0;
       p[0x27] = 0;
       p[0x28] = 0;
       goto done;
     }
-    if (s[1] == 8 && D_00307DF8 == D_00307CFC) {
+    if (s[1] == 8 && g_player == D_00307CFC) {
       if (func_000A1F50(p[0xa5]) == 0) {
         p[0x6e] = -1;
         p[0] = 2;
@@ -280,11 +280,11 @@ void _func_00030F10(int param_1, int *p)
       cf[2] = -10.0f;
   }
   f0 = pf[0x11];
-  cf[5] = D_002EE848 * D_001D3E00 + D_001D2B64;
+  cf[5] = D_002EE848 * 0.4f + D_001D2B64;
   c[4] = 0x41f00000;
   pf[0x24] = cf[5];
   c[83] = (int)D_002EDDE8;
-  cf[6] = D_002EE850 * D_001D3E00 + D_001D2B64;
+  cf[6] = D_002EE850 * 0.4f + D_001D2B64;
   pf[0x25] = cf[6];
   func_0006D7A0(param_1, p + 4, c);
   f1 = pf[0x11];
@@ -294,7 +294,7 @@ void _func_00030F10(int param_1, int *p)
     memcpy(D_003080B8, &c[42], 64);
   if (cf[36] < D_001D314C && *((char *)p + 0x346)) {
     *((char *)p + 0x346) = 0;
-    func_0013E469(path, D_001D3F94, *(int *)(D_00307DF8 + 0xc));
+    func_0013E469(path, D_001D3F94, *(int *)(g_player + 0xc));
     h = func_00103210(path);
     if (h != 0) {
       func_00103990(h, 0);
@@ -315,9 +315,9 @@ void _func_00030F10(int param_1, int *p)
       p[0x4f] = *(int *)(param_1 + 0xfc);
       p[0x4d] = *(int *)(param_1 + 0xf4);
       p[0x4e] = *(int *)(param_1 + 0xf8);
-      pf[0x50] = *(float *)(obj + 0x54) * D_001D3E00;
+      pf[0x50] = *(float *)(obj + 0x54) * 0.4f;
       p[0x51] = *(int *)(obj + 0x58);
-      pf[0x52] = *(float *)(obj + 0x5c) * D_001D3E00;
+      pf[0x52] = *(float *)(obj + 0x5c) * 0.4f;
       *((char *)p + 0x1ae) = 0;
       vel[0] = 0;
       vel[1] = 0;
@@ -486,9 +486,9 @@ clamp:
       p[0x71] = 0;
       p[0x27] = 0;
       p[0x78] = 0;
-      pf[0x4d] = *(float *)(obj + 0x54) * D_001D3E00;
+      pf[0x4d] = *(float *)(obj + 0x54) * 0.4f;
       p[0x4e] = *(int *)(obj + 0x58);
-      pf[0x4f] = *(float *)(obj + 0x5c) * D_001D3E00;
+      pf[0x4f] = *(float *)(obj + 0x5c) * 0.4f;
       p[0x52] = *(int *)(obj + 0x5c);
       p[0x50] = *(int *)(obj + 0x54);
       p[0x51] = *(int *)(obj + 0x58);
@@ -518,8 +518,8 @@ clamp:
         a[1] = *(float *)(obj + 0x58);
         a[0] = *(float *)(obj + 0x54);
         a[2] = *(float *)(obj + 0x5c);
-        b[0] = a[0] * D_001D3E00;
-        b[2] = a[2] * D_001D3E00;
+        b[0] = a[0] * 0.4f;
+        b[2] = a[2] * 0.4f;
         p[0x71] = 0;
         p[0x27] = 0;
         b[1] = a[1];

@@ -36,7 +36,7 @@ void __cdecl _func_000EAD80(void)
 void func_000EAE90(void)
 {
   extern char D_001DC750, D_00323EE0, D_00324520, D_00323F28, D_001D2968, D_001DC76C, D_001DC760, D_001DC758, D_003241A0;
-  extern int *D_00307DF8;
+  extern int *g_player;
   extern int D_003244CC, D_003244C8, D_00323F20, D_00324190;
   extern float D_00324540, D_00324548, D_0032456C, D_00323F10, D_00323F18, D_00324570;
   extern float D_00324550, D_00324558, D_00324574, D_00324568, D_00324180, D_003244C4;
@@ -68,7 +68,7 @@ void func_000EAE90(void)
   __m128 dummy = _mm_setzero_ps();
 
   s = func_0009C590(&D_001DC750);
-  func_00110060(D_00307DF8[0xb], &D_00323EE0);
+  func_00110060(g_player[0xb], &D_00323EE0);
   func_00110060(*(int *)(s + 0x2c), &D_00324520);
   func_00115170(*(int *)(s + 0x98), D_003244CC, m1);
   v[0] = m1[12];

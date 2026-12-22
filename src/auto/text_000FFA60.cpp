@@ -36,7 +36,7 @@ int func_00069540(...);
 int func_0011AFD0(...);
 int func_001105E0(...);
 extern int* D_00324BA4;
-extern int* D_00307DF8;
+extern int* g_player;
 extern float D_001D27B8;
 extern int* D_00324BB0;
 extern int* D_00307DD8;
@@ -54,7 +54,7 @@ void func_000FFAE0(void)
         node = (int*)node[0];
         float out1[15], out2[4];
         func_001100A0(obj, out1);
-        func_001100A0((int*)D_00307DF8[11], out2);
+        func_001100A0((int*)g_player[11], out2);
         func_0012F4C0(a, out2, out1);
         int done = 1;
         float* v=(float*)state;
@@ -325,7 +325,7 @@ void func_001007D0(unsigned char param_1) {
     }
 }
 
-void func_001007F0(void){extern unsigned char D_001E5EC8;extern int D_00324D2C;extern unsigned char D_00324D46;extern int D_00324D30,D_00324D14,D_00324D18,D_00324D1C,D_00324D20;extern int D_00326110,D_00324BD4,D_00324D00;extern int D_001D5814;int func_001051F0(...);int func_001032A0(...);int func_0010F750(...);if(D_001E5EC8){D_00324D2C=0;D_00324D46=0;*(volatile int *)&D_00324D30=0x3f800000;*(volatile int *)&D_00324D14=0x3f800000;*(volatile int *)&D_00324D18=0x3f800000;*(volatile int *)&D_00324D1C=0x3f800000;*(volatile int *)&D_00324D20=0x3f800000;func_001051F0();func_001032A0();D_00324BD4=func_0010F750(&D_001D5814,D_00326110,0xe0);D_00324D00=func_0010F750(&D_001D5814,D_00326110,0xe0);}}
+void func_001007F0(void){extern unsigned char D_001E5EC8;extern int D_00324D2C;extern unsigned char D_00324D46;extern int D_00324D30,D_00324D14,D_00324D18,D_00324D1C,D_00324D20,D_00326110,D_00324BD4,D_00324D00;extern int D_001D5814;int func_001051F0(...);int func_001032A0(...);int func_0010F750(...);if(D_001E5EC8){D_00324D2C=0;D_00324D46=0;D_00324D30=0x3f800000;D_00324D14=0x3f800000;D_00324D18=0x3f800000;D_00324D1C=0x3f800000;D_00324D20=0x3f800000;func_001051F0();func_001032A0();D_00324BD4=func_0010F750(&D_001D5814,D_00326110,0xe0);D_00324D00=func_0010F750(&D_001D5814,D_00326110,0xe0);}}
 
 void func_00100880(void){extern unsigned char D_001E5EC8,D_00324D46;extern unsigned int D_00324D00,D_00324BD4;void func_001032D0(void),func_00110760(unsigned int),func_00105270(void);if(D_001E5EC8){func_001032D0();func_00110760(D_00324D00);func_00110760(D_00324BD4);D_00324D46=0;func_00105270();}}
 
@@ -376,7 +376,7 @@ void func_001009B0(int a0) {
     D_00324D28 = a0;
 }
 
-void func_001009C0(char p) { extern char D_001E5EC8; extern float D_00324D30,D_001D4F8C,D_001D27B8,D_001D27B0; if(D_001E5EC8){ if(p){D_00324D30-=D_001D4F8C;if(D_00324D30<D_001D27B8)D_00324D30=0.0f;}else{D_00324D30+=D_001D4F8C;if(D_00324D30>D_001D27B0)D_00324D30=1.0f;}}}
+void func_001009C0(char p) { extern char D_001E5EC8; extern float D_00324D30,D_001D4F8C,D_001D27B8,D_001D27B0; if(D_001E5EC8){ float v = D_00324D30; if(p){v-=D_001D4F8C;D_00324D30=v;if(v<D_001D27B8)D_00324D30=0.0f;}else{v+=D_001D4F8C;D_00324D30=v;if(v>D_001D27B0)D_00324D30=1.0f;}}}
 
 void func_00100A20(undefined4 param_1)
 {

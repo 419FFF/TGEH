@@ -32,7 +32,7 @@ void func_00061540(int a0, int a1) {
 
 void func_00061570(float a, float b,float c){extern float D_00307DB4,D_002EF01C,D_002EF018,D_002EF020,D_002EF024;extern unsigned D_002EEF80;extern float D_002EF050;D_002EF018=a;D_002EF01C=b;D_002EF020=D_00307DB4;D_002EF024=c;for(unsigned i=1;i<D_002EEF80;i++){(&D_002EF050)[i*13-14]=b;(&D_002EF050)[i*13-13]=b;}}
 
-void func_000615C0(void) { extern int D_00307DF8,D_002EEF80,D_002EEC50,D_002EECA8; extern unsigned char D_002EEFEC,D_002EEFD0; void func_0002DF20(...); void func_000A7BE0(...); func_0002DF20(D_00307DF8); D_002EEF80=0; D_002EEC50=0x4019999a; D_002EECA8=0x404ccccd; D_002EEFEC=0; D_002EEFD0=0; func_000A7BE0(); }
+void func_000615C0(void) { extern int g_player,D_002EEF80,D_002EEC50,D_002EECA8; extern unsigned char D_002EEFEC,D_002EEFD0; void func_0002DF20(...); void func_000A7BE0(...); func_0002DF20(g_player); D_002EEF80=0; D_002EEC50=0x4019999a; D_002EECA8=0x404ccccd; D_002EEFEC=0; D_002EEFD0=0; func_000A7BE0(); }
 
 void func_00061600(void) {
     extern int D_002EEF80;
@@ -55,7 +55,7 @@ unsigned char func_00061610(void)
 
 void _func_00061650(int a, int b, int c, int d)
 {
-    extern int D_002EEC00, D_002EECA0, D_002EEFE8, D_00307DF8;
+    extern int D_002EEC00, D_002EECA0, D_002EEFE8, g_player;
     extern unsigned int D_002EEF80;
     extern float D_002EF004, D_002EF000, D_00307DB4;
     extern char D_002EEF90, D_001D2968;
@@ -73,11 +73,11 @@ void _func_00061650(int a, int b, int c, int d)
         ((n = D_002EEF80, D_002EEF80 <= 1) && !(D_002EF000 + D_002EF004 >= D_00307DB4))) {
         int *p;
         D_002EEF80 = 0;
-        D_002EEFE8 = **(int **)(D_00307DF8 + 0x110);
-        func_0002D7B0(D_00307DF8, 0);
-        func_00110060(*(int *)(D_00307DF8 + 0x2c), &D_002EEF90);
-        p = func_0009C7A0(D_00307DF8, &D_001D2968, 0);
-        func_000A22B0(D_00307DF8 + 100, 2, p[0], p[1], p[2], 0);
+        D_002EEFE8 = **(int **)(g_player + 0x110);
+        func_0002D7B0(g_player, 0);
+        func_00110060(*(int *)(g_player + 0x2c), &D_002EEF90);
+        p = func_0009C7A0(g_player, &D_001D2968, 0);
+        func_000A22B0(g_player + 100, 2, p[0], p[1], p[2], 0);
         n = D_002EEF80;
     }
     e = &D_002EEFF8[n];

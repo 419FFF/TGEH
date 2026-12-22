@@ -78,11 +78,11 @@ void func_00092810(int param_1, undefined4 param_2)
 
 #pragma optimize("p", on)
 void func_00092830(int p, unsigned int q, int r) {
- extern int D_00307DF8; extern float D_001D715C,D_001D541C,D_001D35F8,D_001D27B8,D_001D4210; extern char D_00306E50;
+ extern int g_player; extern float D_001D715C,D_001D541C,D_001D35F8,D_001D27B8,D_001D4210; extern char D_00306E50;
  float func_000957F0(...),func_0012EA60(...); int func_00096940(...),func_0008F380(...),func_0011CFC0(...),func_00110330(...);
  int state=*(int*)(p+0x17c); int hit; float v[3],pos[3]; float *loc=(float*)(r+0x30);
  float height=func_000957F0(loc,&hit,0);
- int active; int *type=*(int**)(D_00307DF8+0x110);
+ int active; int *type=*(int**)(g_player+0x110);
  if(!type) active=0;
  else { int t=*type; if(t==0x10||t==0x11||t==0x12||t==0x13||t==0x17||t==0x16) active=1; else active=0; }
  if(!hit) active=*(int*)(state+4);
@@ -187,7 +187,7 @@ void _func_00092E20(int p){int _func_0011CFC0(...),_func_0011DED0(...),_func_001
 void func_00092E60(int param_1, undefined4 param_2, int param_3)
 {
   float func_000957F0(...);
-  extern undefined4 D_00307DF8;
+  extern undefined4 g_player;
   int func_00096940(...);
   extern float D_001D27B8;
   extern float D_001D4210;
@@ -208,11 +208,11 @@ void func_00092E60(int param_1, undefined4 param_2, int param_3)
   iVar4 = param_1;
   iVar1 = *(int *)(param_1 + 0x17c);
   func_000957F0(param_3 + 0x30,&param_1,0);
-  if (*(int **)(D_00307DF8 + 0x110) == (int *)0x0) {
+  if (*(int **)(g_player + 0x110) == (int *)0x0) {
     iVar9 = 0;
   }
   else {
-    iVar9 = **(int **)(D_00307DF8 + 0x110);
+    iVar9 = **(int **)(g_player + 0x110);
     if (((((iVar9 == 0x10) || (iVar9 == 0x11)) || (iVar9 == 0x12)) ||
         ((iVar9 == 0x13 || (iVar9 == 0x17)))) || (iVar9 == 0x16)) {
       iVar9 = 1;

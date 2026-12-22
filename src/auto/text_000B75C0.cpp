@@ -38,7 +38,7 @@ void func_000B7680(void)
   extern int D_00308158;
   extern char D_001D8F34;
   void func_00110060(...);
-  extern int D_00307DF8;
+  extern int g_player;
   extern float D_001D27FC;
   int func_0012E700(...);
   int func_0012F810(...);
@@ -62,7 +62,7 @@ void func_000B7680(void)
 
   if (D_003142F8 == 0) {
     obj = func_0009CC90(D_00308158, &D_001D8F34);
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), m);
+    func_00110060(*(int *)(g_player + 0x2c), m);
     m[13] = m[13] - D_001D27FC;
     func_0012E700(a, &m[12], obj + 0x48);
     func_0012F810(v, a, obj);
@@ -92,7 +92,7 @@ void func_000B7680(void)
         D_002EEE40 = 0x42700000;
       }
       if (D_0031151C <= 0) {
-        *(char *)(*(int *)(D_00307DF8 + 0x110) + 0x1a0) = 1;
+        *(char *)(*(int *)(g_player + 0x110) + 0x1a0) = 1;
       }
     }
   }

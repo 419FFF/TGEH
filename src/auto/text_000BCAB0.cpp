@@ -1,7 +1,7 @@
 /* 6 functions from 0x000BCAB0 to 0x000BD9CC, found by Ghidra. */
 #include "common.h"
 
-extern int D_00307DF8;
+extern int g_player;
 extern char D_001D44F8[];
 extern void func_0005CCC0(int);
 extern void func_00102E80(int);
@@ -180,8 +180,8 @@ void func_000BCDB0(void)
 
     g = (int *)D_00314BB8;
     func_0005CCC0(0x10);
-    **(int **)(D_00307DF8 + 0x110) = 2;
-    func_00102E80(func_001031C0(D_00307DF8, D_001D44F8));
+    **(int **)(g_player + 0x110) = 2;
+    func_00102E80(func_001031C0(g_player, D_001D44F8));
     func_00110060(*(int *)(func_0009C590(D_001D95D0) + 0x2c), u);
     func_000BC9D0(0);
     g[0] = func_0009C590(D_001D95C4);
@@ -260,7 +260,7 @@ void func_000BCDB0(void)
     g[46] = func_000A1BB0((int *)g[36], D_001D4F0C);
     func_00131990(D_001D29C7);
     D_00314BB4 = 0;
-    func_001007B0(*(int *)(D_00307DF8 + 0x2c));
+    func_001007B0(*(int *)(g_player + 0x2c));
     if (n == 3) {
         func_000B6600(0xb);
         return;
@@ -329,7 +329,7 @@ extern int D_00314C20;
 extern int D_00314BB4;
 extern int D_00314BB0;
 extern char D_00314C78;
-extern int D_00307DF8;
+extern int g_player;
 extern const float D_001D605C;
 extern const float D_001D95F0;
 extern char D_001D95F4[];
@@ -384,7 +384,7 @@ void func_000BD440(int *p)
       func_000A1D10(D_00314BE4[D_00314C74 * 12], 1, 9, &D_0000FFFF, 24.0f, 0);
       return;
     }
-      new_var2 = D_00307DF8 + 100;
+      new_var2 = g_player + 100;
       d = func_000A2310(new_var2);
       if (((d > D_001D605C) && (d < D_001D95F0)) != 0)
     {

@@ -116,7 +116,7 @@ void func_000AC9C0()
     extern float D_001D27B8, D_001D4F8C, D_00313814, D_001E461C, D_001D27B0, D_001D27EC;
     extern float D_00307DB0, D_00307DB4, D_001D342C, D_001D28E4, D_001D85BC;
     extern int D_00313908, D_003138B8, D_003138D0, D_00313804, D_003138EC, D_003138E4, D_00313884;
-    extern int D_00307DF4, D_003138E0, D_00307DF8, D_00308158;
+    extern int D_00307DF4, D_003138E0, g_player, D_00308158;
     int func_00110330(...);
     int func_00103990(...);
     int func_0012F120(...);
@@ -205,7 +205,7 @@ void func_000AC9C0()
                         ++processed;
                     } while (processed != count);
                 }
-                if (unseen && (*(char*)(entity + 0x13) == 0x19 || entity == D_00307DF8)) {
+                if (unseen && (*(char*)(entity + 0x13) == 0x19 || entity == g_player)) {
                     func_00110060(*(int*)(entity + 0x2c), work.targetMatrix);
                     int* position = work.position;
                     position[0] = *(int*)(entity + 0xe8);
@@ -254,7 +254,7 @@ void func_000ACE50(void *arg) {
     extern float D_001D27B8, D_001D85C0;
     extern float D_003138EC[4];
     extern unsigned int *D_00313804[4];
-    extern int D_00313904, D_00307DF8;
+    extern int D_00313904, g_player;
     extern float D_003138E0, D_00313814;
     extern float __cdecl func_0012E870(void*,void*);
     extern void __cdecl func_00103960(int,int,int);
@@ -271,7 +271,7 @@ void func_000ACE50(void *arg) {
             pad=func_0012E870(arg,&v);
             if(pad<D_001D85C0) {
                 if(D_00313904) {
-                    func_00103960(D_00313904,D_00307DF8,0);
+                    func_00103960(D_00313904,g_player,0);
                     D_003138E0=0.0f; D_00313814=0.0f;
                 }
                 *(*(unsigned char**)D_00313804[i]+0xd0)|=4;

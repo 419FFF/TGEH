@@ -143,7 +143,7 @@ void func_000E7460(char* actor, char track)
 {
     extern char D_00323E40, D_001DC4A8;
     extern int D_00307D04;
-    extern char* D_00307DF8;
+    extern char* g_player;
     extern float D_00323E38, D_00323E3C, D_001D27B8, D_001E461C, D_001D27EC, D_001DC4A4, D_001DC4A0;
     void func_00110060(int, void*);
     void func_0012F120(void*);
@@ -171,8 +171,8 @@ void func_000E7460(char* actor, char track)
     func_001155F0(*(int*)(actor + 0x98), joint, frame.rotation);
     func_00116820();
     func_00115170(*(int*)(actor + 0x98), joint, frame.jointMatrix);
-    func_00110060(*(int*)(D_00307DF8 + 0x2c), frame.playerMatrix);
-    char* player = D_00307DF8;
+    func_00110060(*(int*)(g_player + 0x2c), frame.playerMatrix);
+    char* player = g_player;
     frame.playerPos[0] = *(int*)(player + 0xe8);
     frame.playerPos[1] = *(int*)(player + 0xec);
     frame.playerPos[2] = *(int*)(player + 0xf0);
@@ -253,7 +253,7 @@ void func_000E78A0(int param_1, int param_2, int param_3)
 {
   extern Slot D_00323B64[];
   extern Slot D_00323500[];
-  extern int D_00307DF8, D_003234E0;
+  extern int g_player, D_003234E0;
   extern float D_001E461C, D_001D42A0, D_001D27EC, D_001DC4D4, D_001D27FC, D_001D2B64;
   extern float D_00323E4C, D_00323E50, D_00323E54, D_00323E58;
   extern char D_001D29E4[], D_001DC4C8[], D_001DC4BC[], D_001DC4B0[];
@@ -324,7 +324,7 @@ void func_000E78A0(int param_1, int param_2, int param_3)
   case 2:
     break;
   case 3: {
-    char *e = (char *)D_00307DF8;
+    char *e = (char *)g_player;
     func_00110060(*(int *)(s->obj + 0x2c), m3);
     if (func_00011D20(e) == 0) {
       e[0x174] = 1;
@@ -350,10 +350,10 @@ void func_000E78A0(int param_1, int param_2, int param_3)
   func_001105E0(*(int *)(s->obj + 0x2c), m2, 0);
   if (s->a == 0) {
     v0[0] = v0[1] = v0[2] = 15.0f;
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), m3);
+    func_00110060(*(int *)(g_player + 0x2c), m3);
     func_0012F420(m3);
     func_0012F250(m4, m2, m3);
-    if (func_00112250(v0, m4, D_00307DF8 + 0xf4)) s->state = 3;
+    if (func_00112250(v0, m4, g_player + 0xf4)) s->state = 3;
     for (Slot *r = D_00323500; (int)r < 0x323AA0; r++) {
       func_00110060(*(int *)(r->obj + 0x2c), m);
       if (fabs(m[12] - m3[12]) < D_001D27FC && fabs(m[14] - m3[14]) < D_001D27FC && r->state == 3) {

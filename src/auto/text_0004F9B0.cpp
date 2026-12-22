@@ -48,16 +48,16 @@ have:
 
 void func_0004FDE0(int *param_1)
 {
-  extern int D_00307DF8;
+  extern int g_player;
   int func_001100A0(...);
   int func_0012F7A0(...);
   int *dst = param_1;
-  int *src = (int *)(D_00307DF8 + 0xe8);
+  int *src = (int *)(g_player + 0xe8);
   dst[0] = src[0];
   dst[1] = src[1];
   dst[2] = src[2];
   dst[1] = 0;
-  func_001100A0(*(int *)(D_00307DF8 + 0x2c), &param_1);
+  func_001100A0(*(int *)(g_player + 0x2c), &param_1);
   func_0012F7A0(dst, param_1);
 }
 

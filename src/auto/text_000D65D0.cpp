@@ -13,7 +13,7 @@ void func_000D65D0(void)
 {
   __m128 aligned = _mm_setzero_ps();
   extern char D_0031E500, D_001D80F8, D_0031B870, D_0031E4E0, D_0031B9C0;
-  extern int D_0031B9D0,D_0031BA60,D_0031B8A0,D_0031B864,D_00307DB4,D_00307DF8,D_002EECA0;
+  extern int D_0031B9D0,D_0031BA60,D_0031B8A0,D_0031B864,D_00307DB4,g_player,D_002EECA0;
   int func_00136450(...),func_0010F8A0(...),func_0011BE30(...),func_0009C590(...),func_0009D280(...);
   void func_00110060(int,void*); char func_000D5A30();
   int func_000D51E0(...),func_000A2E30(...);
@@ -214,13 +214,13 @@ void func_000D65D0(void)
   puVar5 = (undefined4 *)func_0009C7A0(D_0031BA60,((undefined *)&D_001DAE8C),0);
   D_0031E4C4 = *puVar5;
   D_0031E4E4 = D_00307DB4;
-  D_0031E4C8 = 0;
-  func_0002D7B0(D_00307DF8,1);
+  *(float *)&D_0031E4C8 = 0.0f;
+  func_0002D7B0(g_player,1);
   D_002EECA0 = 0x12;
   func_00110420(D_00313B60,**(undefined4 **)(D_00313B60 + 0x2c));
   func_00110480(*(undefined4 *)(D_0031B9D0 + 0x2c),D_00313B60,8);
   D_0031151E = D_0031151E | 0x80;
-  D_0031E4F4 = 0;
+  *(float *)&D_0031E4F4 = 0.0f;
   D_0031E4E0 = 0;
   D_0031B9C0 = 0;
   func_000B5520(1);
@@ -247,7 +247,7 @@ void func_000D6AB0(void)
   int func_000F8B60(...);
   int func_000F9700(...);
   int func_0002DF20(...);
-  extern undefined4 D_00307DF8;
+  extern undefined4 g_player;
   extern undefined4 D_002EECA0;
   extern undefined D_0031B9C0;
   int func_00107C40(...);
@@ -274,7 +274,7 @@ void func_000D6AB0(void)
   func_0011BE30();
   func_000F8B60(1,0);
   func_000F9700();
-  func_0002DF20(D_00307DF8);
+  func_0002DF20(g_player);
   D_002EECA0 = 1;
   if (D_0031B9C0 != '\0') {
     func_00107C40(D_00325148,D_00308158,D_00308158);
@@ -286,17 +286,15 @@ void func_000D6AB0(void)
 
 void func_000D6B70(void)
 {
- extern int D_00307D08,D_00313B34,D_0031B9D0; extern char D_0031E4E0; extern char D_001DAF88;
  int func_001031C0(...); int func_00103990(...); void func_000D5750(char);
- char *p=*(char **)(D_00307D08+0x10);
- short v=*(short *)(p+0x10+D_00313B34*0x18);
- char c;
- char n;
- if(v==0) v=(short)(*(short *)(p+0x148)-*(short *)(p+0x130));
+ extern int D_00307D08,D_00313B34,D_0031B9D0; extern char D_0031E4E0; extern char D_001DAF88;
+ s32 p=((int *)D_00307D08)[4];
+ register short v=*(short *)(p+0x10+D_00313B34*0x18);
+ register char n;
+ if(v==0) v=*(short *)((short)p+0x148)-*(short *)(p+(unsigned)0x130);
  if(v!=0) func_00103990(func_001031C0(D_0031B9D0,&D_001DAF88),0);
- c=D_0031E4E0;
- n=(char)((c+v+4)%4);
- if(n!=c) func_000D5750(n);
+ n=(char)((D_0031E4E0+v+4)%4);
+ if(n!=D_0031E4E0) func_000D5750(n);
 }
 
 void func_000D6C00(void)
@@ -559,7 +557,7 @@ char *func_000D7340(char *param)
  return 0;
 }
 
-char *func_000D7390(char *p){extern int D_0031E508;unsigned int i;char *c=(char*)(D_0031E508+0xe955);char *d;for(i=0;i<0x32;i++,c+=0x1c){d=c-1;if(*(int*)(c+7)==1&&d[0]==p[0]&&c[0]==p[1]&&c[1]==p[2]&&c[2]==p[3])return d;}return 0;}
+char *func_000D7390(char *p){extern int D_0031E508;unsigned int i;char *c;char *d;c=(char*)D_0031E508+0xe955;for(i=0;i<0x32;i++,c+=0x1c){d=c-1;if(*(int*)(c+7)==1&&d[0]==p[0]&&c[0]==p[1]&&c[1]==p[2]&&c[2]==p[3])return d;}return 0;}
 
 void func_000D73E0(undefined1 param_1, undefined1 param_2, undefined1 param_3, undefined1 param_4)
 {

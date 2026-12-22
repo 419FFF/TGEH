@@ -10,11 +10,11 @@ void func_000E8AB0(void)
 {
  typedef Ent_00323500 Ent;
  typedef Mat_00323AB0 Mat;
- int func_000A1D10(...); int func_001105E0(...); int func_0009D280(...); int func_0001B3F0(...);
+ int func_000A1D10(int,int,int,void*,float,int); int func_001105E0(...); int func_0009D280(...); int func_0001B3F0(...);
  float func_000A1EE0(int); int func_00103210(...); int func_00103990(...); int func_00110060(...);
- int func_00091F00(...); int func_00091510(...); int func_00063F60(...); int func_001031C0(...);
- int func_001031A0(...); float func_00131760(void); int func_00110330(...); int *func_0009C7A0(...);
- int func_000A22B0(...); float func_000A2310(int); int func_00102E80(...); int func_000E7E00(...);
+ int func_00091F00(...); int func_00091510(...); int func_00063F60(int,float,float); int func_001031C0(...);
+ int func_001031A0(int,float); float func_00131760(void); int func_00110330(...); int *func_0009C7A0(...);
+ int func_000A22B0(int,int,int,int,int,float); float func_000A2310(int); int func_00102E80(...); int func_000E7E00(int,int,float);
  int func_000A2370(...); int func_0005CCC0(...); int func_00103F20(...); int func_000A05D0(...);
  int func_0001B520(...); int func_00110000(...); int func_000A0690(...); int func_00107C40(...);
  int func_000B6600(...); int func_000E72A0(...); int func_0009C590(...); int func_000E8A70(...);
@@ -23,7 +23,7 @@ void func_000E8AB0(void)
  extern float D_00323B00, D_001D2808, D_00323B54, D_00323B58, D_001D27B8, D_001D75D0, D_001D504C;
  extern float D_00323E44, D_001D2A14, D_00323AF0, D_00323AF4, D_001DC5C4;
  extern int D_003234F0, D_003234E0, D_003234EC, D_003234E4, D_00323B50, D_00323B60, D_00323E34;
- extern int D_00307DF8, D_00323E4C, D_00323E50, D_00323E54, D_00323E58, D_00323AA4, D_00323AA8;
+ extern int g_player, D_00323E4C, D_00323E50, D_00323E54, D_00323E58, D_00323AA4, D_00323AA8;
  extern int D_00325168, D_00308158, D_001E5938[], D_001E5944[], D_001E592C[];
  extern char D_00323E40, D_00323B5C, D_00323E41, D_00323E60, D_00323E48, D_00323E49;
  extern char D_0000FFFF, D_001DC644, D_001D70B4, D_001DC518, D_001DC62C, D_001DC620, D_001DC55C;
@@ -141,7 +141,7 @@ void func_000E8AB0(void)
    D_00323B54 = (float)(unsigned int)v[0];
    D_00323B58 = (float)(unsigned int)v[1];
   }
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), c);
+  func_00110060(*(int *)(g_player + 0x2c), c);
   D_00323E4C = *(int *)&c[12];
   D_00323E50 = *(int *)&c[13];
   D_00323E54 = *(int *)&c[14];
@@ -156,7 +156,7 @@ void func_000E8AB0(void)
     func_000E7E00(D_003234E4, 0, 0);
   }
   if (!D_00323E41) {
-   func_00110060(*(int *)(D_00307DF8 + 0x2c), c);
+   func_00110060(*(int *)(g_player + 0x2c), c);
    D_00323E4C = *(int *)&c[12];
    D_00323E50 = *(int *)&c[13];
    D_00323E54 = *(int *)&c[14];
@@ -304,7 +304,7 @@ void func_000E9740(void)
  int func_0005CCC0(...); int func_0009C590(...); int func_00110060(...); int func_001105E0(...); int func_00131990(...); int func_000A1BB0(...); int func_0009D3E0(...);
  float func_00131250(float); float func_00131230(float);
  extern char D_001DC6D4,D_001D95B0,D_001D958C,D_001DC6C8,D_001DC6BC,D_001D9508,D_001D9480,D_001D29C7,D_001D94E4,D_001DC6B0;
- extern int D_00323E6C,D_00323E70,D_00323E74,D_00323E88,D_00323EAC,D_00323E9C,D_00323EA0,D_00323EA4,D_00323EA8,D_00323EB8,D_00323EBC,D_00323EC0,D_00323EC4,D_00307DF8;
+ extern int D_00323E6C,D_00323E70,D_00323E74,D_00323E88,D_00323EAC,D_00323E9C,D_00323EA0,D_00323EA4,D_00323EA8,D_00323EB8,D_00323EBC,D_00323EC0,D_00323EC4,g_player;
  extern float D_00323E8C,D_00323EB0,D_00323EB4,D_00323E84,D_00323E80,D_00323ECC,D_00323ED0,D_00323ED4,D_00323E68;
  __declspec(align(16)) int a[16],b[16];
  int p,q;
@@ -329,6 +329,6 @@ void func_000E9740(void)
  D_00323E84=0;D_00323E80=0;
  D_00323ECC=func_00131250(1.22173047f);D_00323ED0=func_00131230(1.22173047f);
  D_00323ED4=func_00131250(0.52359879f);D_00323E68=func_00131230(0.52359879f);
- func_0009D3E0(D_00307DF8);
+ func_0009D3E0(g_player);
 }
 #pragma optimize("", on)

@@ -17,34 +17,35 @@ void func_00089220(void)
   int __stdcall func_0015CBDC(int);
   int __stdcall func_0014D2D0(int, int *);
   int __stdcall func_0016072D(int);
-  struct { int h; float s[9]; } l;
+  int h;
+  float s[9];
   int r;
 
   func_000688D0();
   D_002FDF58 = func_0011BF40(D_001D6DE0, 0);
   D_002FDF50 = func_0011BF40(D_001D6DCC, 0);
   D_002FDF54 = func_0011BF40(D_001D6DB4, 0);
-  func_00164770(D_001D6D44, D_001D6D58, strlen(D_001D6D58), 0, 0, &l.h, 0, 0, 0, 0, 0);
-  r = func_0015CBDC(l.h);
+  func_00164770(D_001D6D44, D_001D6D58, strlen(D_001D6D58), 0, 0, &h, 0, 0, 0, 0, 0);
+  r = func_0015CBDC(h);
   func_0014D2D0(r, &D_002FDF60);
-  func_0016072D(l.h);
+  func_0016072D(h);
   func_000688D0();
-  l.s[0] = 0.0f;
-  l.s[1] = 1.0f;
-  l.s[2] = 1.0f;
-  l.s[3] = 1.0f;
-  l.s[4] = 0.0f;
-  l.s[6] = 0.4f;
-  D_002FDF68 = func_0011F890(D_001D6D30, l.s);
+  s[0] = 0.0f;
+  s[1] = 1.0f;
+  s[2] = 1.0f;
+  s[3] = 1.0f;
+  s[4] = 0.0f;
+  s[6] = 0.4f;
+  D_002FDF68 = func_0011F890(D_001D6D30, s);
   D_002FDF64 = 0;
   D_002FDF5C = D_00307DB4 - D_001D28C0;
 }
 
 void func_00089320(char a, char b) {
-    extern int D_002FDF68, D_00307DF8, D_00313B00, D_001E46B4; extern char D_002FDF64; extern float D_002FDF5C, D_001D290C;
+    extern int D_002FDF68, g_player, D_00313B00, D_001E46B4; extern char D_002FDF64; extern float D_002FDF5C, D_001D290C;
     int func_000F8F40(...); int func_0010FB70(...); int func_00110420(...); int func_0009D3E0(...); int func_0013B380(...);
     if (D_002FDF64 != a) {
-        int v = *(int *)(func_000F8F40(*(int *)(D_00307DF8 + 0x2c)) + 0xe0);
+        int v = *(int *)(func_000F8F40(*(int *)(g_player + 0x2c)) + 0xe0);
         int *p = *(int **)(v + 0x2c);
         if (a != 0) {
             if (p) func_0010FB70(*p, D_002FDF68, 3);
@@ -52,7 +53,7 @@ void func_00089320(char a, char b) {
         } else {
             if (p) func_00110420(*p, D_002FDF68);
             else func_00110420(v, D_002FDF68);
-            if (b) func_0009D3E0(*(int *)(*(int *)(D_00307DF8 + 0x110) + 0x1b4));
+            if (b) func_0009D3E0(*(int *)(*(int *)(g_player + 0x110) + 0x1b4));
         }
         D_002FDF64 = a;
         D_002FDF5C = (float)(unsigned int)func_0013B380(D_00313B00) / (float)(unsigned int)D_001E46B4;

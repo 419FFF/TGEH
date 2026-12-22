@@ -5,7 +5,7 @@
 
 void func_00089A60(void)
 {
-  extern int D_002FDF68, D_002FDF58, D_002FDF50, D_002FDF54, D_00307DF8, D_00313B00;
+  extern int D_002FDF68, D_002FDF58, D_002FDF50, D_002FDF54, g_player, D_00313B00;
   extern float D_002FDF5C;
   extern char D_002FDF64;
   int func_00110760(...);
@@ -22,13 +22,13 @@ void func_00089A60(void)
   func_0011B990(D_002FDF50);
   func_0011B990(D_002FDF54);
   if (D_002FDF64) {
-    iVar1 = *(int *)(func_000F8F40(*(int *)(D_00307DF8 + 0x2c)) + 0xe0);
+    iVar1 = *(int *)(func_000F8F40(*(int *)(g_player + 0x2c)) + 0xe0);
     if (*(int *)(iVar1 + 0x2c)) {
       func_00110420(**(int **)(iVar1 + 0x2c), D_002FDF68);
     } else {
       func_00110420(iVar1, D_002FDF68);
     }
-    func_0009D3E0(*(int *)(*(int *)(D_00307DF8 + 0x110) + 0x1b4));
+    func_0009D3E0(*(int *)(*(int *)(g_player + 0x110) + 0x1b4));
     D_002FDF64 = 0;
     func_0013B380(D_00313B00);
   }

@@ -8,7 +8,7 @@ void _func_0002ED30(int o, int *arr, int a2, int a3, int a4, int a5){
  int func_001100A0(...); int func_0012F7A0(...); char func_00011D20(...); char func_0002EC40(...);
  int func_0002D4A0(...); int func_000C7F80(...); int func_0001B7F0(...); int func_0013F2E9(...);
  int func_000F9C00(...); int func_00107C40(...); int func_000ECB20(...);
- extern int D_00307DF8; extern int D_003251B8; extern char D_001D3C18; extern char D_001D3C0C;
+ extern int g_player; extern int D_003251B8; extern char D_001D3C18; extern char D_001D3C0C;
  int m; int v[3]; int tmp[3]; int i; int *z; int k; int obj;
  if(*(int*)(o+8)==0) return;
  func_001100A0(*(int*)(*(int*)(o+8)+0x2c),&m);
@@ -31,13 +31,13 @@ void _func_0002ED30(int o, int *arr, int a2, int a3, int a4, int a5){
    obj=*(int*)(o+8)+0x150;
    z=(int*)obj; for(k=0;k<11;k++) z[k]=0;
    *(char*)(obj+0x24)=1;
-   *(int*)(obj+0x10)=D_00307DF8;
+   *(int*)(obj+0x10)=g_player;
    *(int*)(obj+0x28)=a5;
    *(int*)obj=tmp[0]; *(int*)(obj+4)=tmp[1]; *(int*)(obj+8)=tmp[2];
    *(int*)(obj+0x18)=0x3f800000;
    arr[i]=*(int*)(o+8);
    func_0002D4A0();
-   func_00107C40(D_003251B8,*(int*)(o+8),D_00307DF8);
+   func_00107C40(D_003251B8,*(int*)(o+8),g_player);
    func_000ECB20(0,0x42700000,0x3e4ccccd);
    return;
   }
@@ -50,7 +50,7 @@ void _func_0002ED30(int o, int *arr, int a2, int a3, int a4, int a5){
    } else if(a5==4||a5==5){
     func_000F9C00(*(int*)(o+8),&D_001D3C0C);
    }
-   func_00107C40(D_003251B8,*(int*)(o+8),D_00307DF8);
+   func_00107C40(D_003251B8,*(int*)(o+8),g_player);
    func_000ECB20(0,0x42700000,0x3e4ccccd);
    return;
   }
@@ -131,6 +131,153 @@ int func_0002F380(int a, int b, int n, float f)
   }
   _D_002EEA98 = f;
   return i;
+}
+
+int func_0002F450(int param_1, int param_2)
+{
+  char func_000B5650(int);
+  extern int D_00307D08, D_00313AD0, D_00313B34, D_00313B60;
+  extern float D_001D27B8, D_001D29E0, D_001D2C00, D_001D3330, D_001D27EC;
+  extern char D_001D2968, D_001D3C70, D_001D2A30, D_001D3314;
+  float func_00131210(float);
+  float func_00131220(float);
+  float func_00131250(float);
+  float func_00131230(float);
+  float func_00131610(float, float);
+  float func_0012E910(float *);
+  int func_0002F380(int, int, int, float);
+  int *func_0009C7A0(int, char *, int);
+  void func_0012FCF0(float *, float);
+  void func_0012F610(float *, void *);
+  void func_00110060(int, void *);
+  void func_0012F670(float *, float *, float *);
+  float func_0012EA60(float *);
+  void func_0012F120(void *);
+  void func_0012FE20(void *, int, float);
+  void func_00011CB0(float *, void *);
+  float x, z, len, ang, sgn;
+  int r;
+  float d[3];
+  float v[3];
+  float w[3];
+  __declspec(align(16)) unsigned char cam[64];
+  __declspec(align(16)) unsigned char mat[64];
+  int *p;
+
+  if (func_000B5650(4))
+    return 0;
+  if (*(int *)(D_00307D08 + 4) == 3) {
+    len = func_00131210(*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AD0 * 0x18));
+  } else {
+    x = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313B34 * 0x18) + 0.0f;
+    z = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AD0 * 0x18) + 0.0f;
+    if (func_000B5650(5)) {
+      if ((float)fabs(z) <= (float)fabs(x + x)) {
+        float m = func_00131220(x * x + z * z);
+        if (x < D_001D27B8) {
+          x = -(func_00131250(0.34906587f) * m);
+          z = -(func_00131230(0.34906587f) * m);
+        } else {
+          x = func_00131250(0.34906587f) * m;
+          z = func_00131230(0.34906587f) * m;
+        }
+      } else {
+        x = 0;
+        z = 0;
+      }
+    }
+    func_00131610(x, z);
+    len = func_0012E910(&x);
+  }
+  r = func_0002F380(param_1, param_2, *(int *)(param_2 + 0x174), len);
+  if (*(char *)(param_2 + 0x1a9) != 0 && (*(char *)(param_2 + 0x1a9) = 0, r != 0))
+    r = 2;
+  switch (r) {
+  case 0:
+    func_0009C7A0(param_1, &D_001D2968, 0);
+  default:
+    *(int *)(param_2 + 0x178) = 0;
+    break;
+  case 1:
+    p = func_0009C7A0(param_1, &D_001D3C70, 0);
+    *(int *)(param_2 + 0x178) = *p;
+    break;
+  case 2:
+    p = func_0009C7A0(param_1, &D_001D2A30, 0);
+    *(int *)(param_2 + 0x178) = *p;
+    break;
+  case 3:
+    p = func_0009C7A0(param_1, &D_001D3314, 0);
+    *(int *)(param_2 + 0x178) = *p;
+    break;
+  }
+  w[0] = 0;
+  w[1] = 0;
+  w[2] = *(float *)(param_2 + 0x178);
+  if (*(int *)(D_00307D08 + 4) == 3) {
+    if (*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AD0 * 0x18) < D_001D27B8)
+      w[2] = -w[2];
+    func_0012FCF0((float *)(param_2 + 0x10), *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313B34 * 0x18) * D_001D29E0);
+    func_0012F610(w, (float *)(param_2 + 0x10));
+    *(float *)(param_2 + 0xb8) = w[2];
+    *(float *)(param_2 + 0xb0) = w[0];
+    return r;
+  }
+  if (*(float *)(param_2 + 0x178) == D_001D27B8)
+    return r;
+  func_00110060(D_00313B60, cam);
+  d[0] = x;
+  d[1] = 0;
+  d[2] = z;
+  func_0012F610(d, cam);
+  func_0012F670(v, d, (float *)(param_2 + 0x10));
+  d[1] = 0;
+  v[1] = 0;
+  func_0012EA60(d);
+  func_0012EA60(v);
+  ang = func_00131610(v[0], v[2]);
+  sgn = -1.0f;
+  if (ang >= D_001D27B8)
+    sgn = 1.0f;
+  ang = func_00131210(ang);
+  switch (r) {
+  case 0:
+    if (ang > D_001D29E0) {
+      *(int *)(param_2 + 0x178) = 0;
+      ang = 0.1f;
+    }
+    break;
+  case 1:
+    if (ang > D_001D2C00) {
+      *(int *)(param_2 + 0x178) = 0;
+      ang = 0.2f;
+    }
+    break;
+  case 2:
+    if (ang > D_001D3330) {
+      *(int *)(param_2 + 0x178) = 0;
+      ang = 0.6f;
+    }
+    break;
+  case 3:
+    if (ang > D_001D3330) {
+      *(float *)(param_2 + 0x178) = *(float *)(param_2 + 0x178) * D_001D27EC;
+      ang = 0.6f;
+    }
+    break;
+  }
+  if (*(int *)(param_2 + 0x1bc) != 0 || *(int *)(param_2 + 0x1c0) != 0)
+    ang = ang * D_001D27EC;
+  func_0012F120(mat);
+  func_0012FE20(mat, 0, sgn * ang + func_00131610(*(float *)(param_2 + 0x30), *(float *)(param_2 + 0x38)));
+  *(float *)(param_2 + 0xb0) = d[0] * *(float *)(param_2 + 0x178);
+  *(int *)(mat + 0x30) = *(int *)(param_2 + 0x40);
+  *(int *)(mat + 0x34) = *(int *)(param_2 + 0x44);
+  *(int *)(mat + 0x38) = *(int *)(param_2 + 0x48);
+  *(float *)(param_2 + 0xb8) = d[2] * *(float *)(param_2 + 0x178);
+  if (len != D_001D27B8)
+    func_00011CB0((float *)(param_2 + 0x10), mat);
+  return r;
 }
 
 void func_0002F950(int p1)

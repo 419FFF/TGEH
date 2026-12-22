@@ -136,10 +136,10 @@ void func_0007CEC0(void) {
     D_002FAC90 = 0;
 }
 
-void func_0007CED0(void) { extern int D_00307DF8,D_001D44F8,D_001D3BC4; extern float D_001D2888; extern int D_002FAC8C,D_002FAC90,D_002FAC80,D_002FAC88; extern int func_001031C0(...),func_00102E80(...),func_00110060(...),func_001105E0(...),func_00110000(...),func_00110300(...); char buf[48]; int eax=D_00307DF8; int esi=*(int*)(eax+0x2c); int *edi=(int*)(eax+0x2c); func_00102E80(func_001031C0(eax,&D_001D44F8)); func_00110060(esi,buf); *(float*)&buf[32] += D_001D2888; func_001105E0(esi,buf+12,0); func_00110000(esi); int edx=*edi; D_002FAC8C=1; D_002FAC90=0; D_002FAC80=0; D_002FAC88=0xbf800000; int r=func_00110300(edx,&D_001D3BC4,0); *(unsigned short*)(r+0x20)|=1; }
+void func_0007CED0(void) { extern int g_player,D_001D44F8,D_001D3BC4; extern int D_002FAC8C,D_002FAC90,D_002FAC80,D_002FAC88; extern int func_001031C0(...),func_00102E80(...),func_00110300(...); int func_00110060(int,void*); int func_001105E0(int,void*,int); int func_00110000(int); __m128 dummy = _mm_setzero_ps(); float a[16]; int *pp=(int*)(g_player+44); int esi=*pp; func_00102E80(func_001031C0(g_player,&D_001D44F8)); func_00110060(esi,a); a[13] += 10000.0f; func_001105E0(esi,a,0); func_00110000(esi); esi=*pp; D_002FAC8C=1; D_002FAC90=0; D_002FAC80=0; D_002FAC88=0xbf800000; int r=func_00110300(esi,&D_001D3BC4,0); *(unsigned short*)(r+32)|=1; }
 
 #pragma optimize("y", on)
-void func_0007CF70(void) { extern int D_00307DF8; extern float D_001D2888; extern unsigned char D_00308151; extern int D_002FAC8C,D_002FAC90; int func_00110060(int,void*); int func_001105E0(int,void*,int); int func_00110000(int); void func_0005A750(void); __m128 dummy = _mm_setzero_ps(); float a[16]; int esi=*(int*)(D_00307DF8+44); func_00110060(esi,a); a[13] -= D_001D2888; func_001105E0(esi,a,0); func_00110000(esi); D_002FAC8C=0; D_002FAC90=0; if(!D_00308151)func_0005A750(); }
+void func_0007CF70(void) { extern int g_player; extern float D_001D2888; extern unsigned char D_00308151; extern int D_002FAC8C,D_002FAC90; int func_00110060(int,void*); int func_001105E0(int,void*,int); int func_00110000(int); void func_0005A750(void); __m128 dummy = _mm_setzero_ps(); float a[16]; int esi=*(int*)(g_player+44); func_00110060(esi,a); a[13] -= D_001D2888; func_001105E0(esi,a,0); func_00110000(esi); D_002FAC8C=0; D_002FAC90=0; if(!D_00308151)func_0005A750(); }
 #pragma optimize("", on)
 void __fastcall func_0007CFE0(int *obj, int flag, float scale, int color)
 {
@@ -197,7 +197,7 @@ void __fastcall func_0007CFE0(int *obj, int flag, float scale, int color)
 
 void _func_0007D1F0(void)
 {
-  extern int D_002FAC8C, D_002FAC90, D_0032923C, D_00307DF8;
+  extern int D_002FAC8C, D_002FAC90, D_0032923C, g_player;
   extern float D_002FAC88, D_002FAC80, D_002FAC84, D_001D27B8, D_001D27B0, D_001D2BF4, D_001D2BF8, D_001E3F60, D_001E3F64, D_001E3F5C, D_001D2804, D_001D35F8;
   int func_00110060(...); int func_00133F30(...); int func_001364D0(...); int func_001383B0(...); int func_001378E0(...); int func_0007CFE0(...); int func_00137AB0(...);
   struct { float b0[8]; float v90[4]; unsigned int z[16]; } L;
@@ -214,9 +214,9 @@ void _func_0007D1F0(void)
       D_002FAC90 = 1;
       D_002FAC84 = 0.0f;
     }
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), L.b0);
+    func_00110060(*(int *)(g_player + 0x2c), L.b0);
     L.z[0] = 0; L.z[1] = 0; L.z[2] = 0; L.z[4] = 0; L.z[8] = 4; L.z[9] = 5; L.z[10] = 0; L.z[14] = 0; L.z[13] = 1; L.z[15] = 1;
-    L.v90[0] = L.v90[0] * D_001E3F60 + *(float *)(D_00307DF8 + 0x40);
+    L.v90[0] = L.v90[0] * D_001E3F60 + *(float *)(g_player + 0x40);
     func_00133F30(L.z);
     func_001364D0(L.b0);
     func_001383B0();

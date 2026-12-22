@@ -218,7 +218,7 @@ void func_000BEB80(int param_1)
 void __cdecl _func_000BEC50(void) { extern char *_D_00314D98[]; extern float _D_00314DC0[]; extern float _D_001D5414; extern float _D_001D27B8; extern void __cdecl _func_00088A50(char *,float,int); int i; for (i = 0; i < 8; i++) { char *p = _D_00314D98[i]; if (p) { double d = _D_00314DC0[i] - (double)_D_001D5414; _D_00314DC0[i] = (float)d; if (d > _D_001D27B8) { _func_00088A50(p, (float)d, 1); } else { _func_00088A50(p, 1.0f, 1); *(unsigned short *)(_D_00314D98[i] + 0x20) |= 1; _D_00314D98[i] = 0; } } } }
 
 extern float D_00307DB4, D_00314DE4, D_001D28E0, D_001D28C0;
-extern int D_00307DF8, D_00314D90;
+extern int g_player, D_00314D90;
 extern char D_001D29E4[];
 extern void __cdecl _func_0009D280(int);
 extern int __cdecl _func_00115100(int, void *);
@@ -245,13 +245,13 @@ void __cdecl _func_000BECD0(void)
         int r;
         _func_0009D280(list[i + 1]);
         v[0] = 0;
-        *(float *)&v[1] = (float)((long double)*(float *)(D_00307DF8 + 0x34) * (long double)D_001D28E0 + (long double)*(float *)(D_00307DF8 + 0x44));
+        *(float *)&v[1] = (float)((long double)*(float *)(g_player + 0x34) * (long double)D_001D28E0 + (long double)*(float *)(g_player + 0x44));
         v[2] = 0;
         v[3] = 0x3f800000;
-        r = _func_00115100(*(int *)(D_00307DF8 + 0x98), D_001D29E4);
-        _func_001151F0(*(int *)(D_00307DF8 + 0x98), r, m);
+        r = _func_00115100(*(int *)(g_player + 0x98), D_001D29E4);
+        _func_001151F0(*(int *)(g_player + 0x98), r, m);
         _func_0012F7A0(v, m);
-        _func_00110060(*(int *)(D_00307DF8 + 0x2c), m);
+        _func_00110060(*(int *)(g_player + 0x2c), m);
         _func_0012F7A0(v, m);
         m[12] = v[0]; m[13] = v[1]; m[14] = v[2];
         _func_0012F910(m, 0.4f);
@@ -318,7 +318,7 @@ found:
     r[0] = a[0]; r[1] = a[1]; r[2] = a[2];
     _func_0012F610(b, m1);
     _func_0012E650(r, b);
-    _func_00110060(*(int *)(D_00307DF8 + 0x2c), m2);
+    _func_00110060(*(int *)(g_player + 0x2c), m2);
     *(float *)&r[1] = (float)((long double)*(float *)&r[1] - (long double)D_001D2E24);
     q[1] = r[1];
     _func_0012E6D0(f, q, r);

@@ -12,7 +12,7 @@ void func_000B7160(void)
 
 void func_000B7190(void)
 {
-  extern int D_00307DF8;
+  extern int g_player;
   extern char D_001D8EB8;
   extern float D_001E4750;
   extern float D_001E4754;
@@ -33,7 +33,7 @@ void func_000B7190(void)
   long double c, s;
   int iVar1;
 
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), m1);
+  func_00110060(*(int *)(g_player + 0x2c), m1);
   iVar1 = func_0009C590(&D_001D8EB8);
   func_00110060(*(int *)(iVar1 + 0x2c), m2);
   f0[1] = (float)((long double)D_001E4750 + (long double)m2[13]);

@@ -16,7 +16,7 @@ static inline void set_float_pair(float first, float second)
 }
 
 #pragma optimize("y", on)
-unsigned char func_000FB670(unsigned int a,int **p){extern int *D_00307DF8;extern int D_00307DB4,D_001E3A48;int func_0009DAC0(...),func_000F8F40(...),func_00110060(...),func_001105E0(...),func_00110000(...),func_00110420(...),func_00110480(...),func_000F8FA0(...);__declspec(align(16)) char local[64];int r;int child=p[2][11];int *obj=p[0];int node=obj[11];if(obj==D_00307DF8){D_001E3A48=D_00307DB4;}r=func_000F8F40(func_0009DAC0(p[2]));func_00110060(child,local);func_001105E0(node,local,0);func_00110000(node);if(*(int**)(node+0x2c))func_00110420(node,**(int**)(node+0x2c));if(r)func_00110480(*(int*)(r+0xe0),node,8);func_000F8FA0(*p);return 1;}
+unsigned char func_000FB670(unsigned int a,int **p){extern int *g_player;extern int D_00307DB4,D_001E3A48;int func_0009DAC0(...),func_000F8F40(...),func_00110060(...),func_001105E0(...),func_00110000(...),func_00110420(...),func_00110480(...),func_000F8FA0(...);__declspec(align(16)) char local[64];int r;int child=p[2][11];int *obj=p[0];int node=obj[11];if(obj==g_player){D_001E3A48=D_00307DB4;}r=func_000F8F40(func_0009DAC0(p[2]));func_00110060(child,local);func_001105E0(node,local,0);func_00110000(node);if(*(int**)(node+0x2c))func_00110420(node,**(int**)(node+0x2c));if(r)func_00110480(*(int*)(r+0xe0),node,8);func_000F8FA0(*p);return 1;}
 unsigned char func_000FB720(unsigned int param_1, int p) { int func_000F91D0(...); int i=func_000F91D0(**(int**)(p+4)); if(*(char*)(i+0x284)) **(unsigned int**)(p+12)=0x3f800000; else **(unsigned int**)(p+12)=0; return 1; }
 
 unsigned char func_000FB760(unsigned int param_1,int *p) { int func_00124BE0(...); int a=*p,b=*(int*)(a+0x60); if(b)func_00124BE0(b,*(int*)p[3]); return 1; }

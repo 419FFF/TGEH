@@ -67,7 +67,7 @@ void func_000E30B0(int param_1, unsigned int param_2)
 
 void func_000E30F0(void)
 {
-  extern int D_00307DF8;
+  extern int g_player;
   extern int D_0032280C;
   int func_0009D280(...);
   int func_00110060(...);
@@ -76,11 +76,11 @@ void func_000E30F0(void)
   __declspec(align(16)) float b[16];
   __declspec(align(16)) float a[16];
 
-  char *s = (char *)D_00307DF8 + 0x150;
+  char *s = (char *)g_player + 0x150;
   if (s[0x25] == 0) {
     s[0x24] = 1;
     func_0009D280(D_0032280C);
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), a);
+    func_00110060(*(int *)(g_player + 0x2c), a);
     func_00110060(*(int *)(D_0032280C + 0x2c), b);
     b[12] = a[12];
     b[13] = a[13];
@@ -96,7 +96,7 @@ void func_000E30F0(void)
 void func_000E31C0(int param_1)
 {
   int func_00110060(...);
-  extern int D_00307DF8;
+  extern int g_player;
   int func_0012F7A0(...);
   int func_0012F420(...);
   int func_0012F250(...);
@@ -110,23 +110,23 @@ void func_000E31C0(int param_1)
   iVar2 = *(int *)(*(int *)(iVar1 + 0xba8) + 0x2c);
   if ((*(unsigned char *)(iVar2 + 0x20) & 1) == 0) {
     func_00110060(iVar2, m1);
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), m2);
+    func_00110060(*(int *)(g_player + 0x2c), m2);
     iVar2 = *(int *)(iVar1 + 0xba8);
     a[0] = *(int *)(iVar2 + 0xe8);
     a[1] = *(int *)(iVar2 + 0xec);
     a[2] = *(int *)(iVar2 + 0xf0);
     func_0012F7A0(a, m1);
     b[0] = a[0]; b[1] = a[1]; b[2] = a[2];
-    c[0] = *(int *)(D_00307DF8 + 0xe8);
-    c[1] = *(int *)(D_00307DF8 + 0xec);
-    c[2] = *(int *)(D_00307DF8 + 0xf0);
+    c[0] = *(int *)(g_player + 0xe8);
+    c[1] = *(int *)(g_player + 0xec);
+    c[2] = *(int *)(g_player + 0xf0);
     func_0012F7A0(c, m2);
     d[0] = c[0]; d[1] = c[1]; d[2] = c[2];
     func_0012F420(m2);
     func_0012F250(m3, m1, m2);
-    if (func_00112250(*(int *)(iVar1 + 0xba8) + 0xf4, m3, D_00307DF8 + 0xf4) != 0
-        && *(char *)(D_00307DF8 + 0x175) == 0) {
-      iVar2 = D_00307DF8;
+    if (func_00112250(*(int *)(iVar1 + 0xba8) + 0xf4, m3, g_player + 0xf4) != 0
+        && *(char *)(g_player + 0x175) == 0) {
+      iVar2 = g_player;
       *(int *)(iVar2 + 0x160) = *(int *)(iVar1 + 0xba8);
       *(char *)(iVar2 + 0x174) = 1;
       *(int *)(iVar2 + 0x178) = 0;
@@ -139,7 +139,7 @@ extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 void func_000E3340(void)
 {
-    extern int D_00322820, D_00307DF8, D_0032280C;
+    extern int D_00322820, g_player, D_0032280C;
     extern float D_001D35F8;
     int func_00110060(...);
     int func_0009D3E0(...);
@@ -151,10 +151,10 @@ void func_000E3340(void)
             __declspec(align(16)) float a[16];
             __declspec(align(16)) float b[16];
             func_00110060(*(int *)(*(int *)(p + 0xbc0) + 0x2c), a);
-            func_00110060(*(int *)(D_00307DF8 + 0x2c), b);
+            func_00110060(*(int *)(g_player + 0x2c), b);
             if (*(char *)(p + 0xee4) != 0 && (float)fabs(a[13] - b[13]) < D_001D35F8 &&
                 (float)fabs(a[14] - b[14]) < D_001D35F8) {
-                int s = D_00307DF8 + 0x150;
+                int s = g_player + 0x150;
                 *(char *)(s + 0x24) = 1;
                 *(int *)(s + 0x10) = *(int *)(p + 0xbc0);
                 *(int *)(s + 0x28) = 0;
@@ -263,9 +263,10 @@ void func_000E35C0(char *base, E35C0Node *target)
     }
   }
 }
+#pragma optimize("p", off)
 void func_000E3690(int param_1, int param_2, float param_3)
 {
-  extern int D_00307DF8, D_003080FC;
+  extern int g_player, D_003080FC;
   extern char D_001DC034;
   extern float D_001D27B8;
   int func_000E35C0(...);
@@ -275,10 +276,9 @@ void func_000E3690(int param_1, int param_2, float param_3)
   int func_0012E650(...);
   int func_001105E0(...);
   int func_00110000(...);
-  int func_000120B0(...);
+  int func_000120B0(int, float, int, int);
   int iVar2;
   int in[3];
-  int out[3];
   __declspec(align(16)) int mb[16];
   __declspec(align(16)) int ma[16];
 
@@ -289,24 +289,25 @@ void func_000E3690(int param_1, int param_2, float param_3)
   func_0012F120(ma);
   iVar2 = func_0009C6A0(*(int *)(param_2 + 0x10), &D_001DC034);
   func_00110060(*(int *)(iVar2 + 0x2c), mb);
-  in[0] = *(int *)(D_00307DF8 + 0xe8);
-  in[1] = *(int *)(D_00307DF8 + 0xec);
-  in[2] = *(int *)(D_00307DF8 + 0xf0);
+  in[0] = *(int *)(g_player + 0xe8);
+  in[1] = *(int *)(g_player + 0xec);
+  in[2] = *(int *)(g_player + 0xf0);
   in[1] = 0;
-  func_0012E650(out, in);
-  ma[12] = out[0];
-  ma[13] = out[1];
-  ma[14] = out[2];
-  func_001105E0(*(int *)(D_00307DF8 + 0x2c), ma, 0);
-  func_00110000(*(int *)(D_00307DF8 + 0x2c));
-  **(int **)(D_00307DF8 + 0x110) = 2;
+  func_0012E650(mb + 12, in);
+  ma[12] = mb[12 + 0];
+  ma[13] = mb[12 + 1];
+  ma[14] = mb[12 + 2];
+  func_001105E0(*(int *)(g_player + 0x2c), ma, 0);
+  func_00110000(*(int *)(g_player + 0x2c));
+  double zero = D_001D27B8;
+  **(int **)(g_player + 0x110) = 2;
   D_003080FC = *(int *)(param_2 + 0x10);
   *(int *)(param_1 + 0xb88) = param_2;
-  if (param_3 != D_001D27B8) {
-    func_000120B0(D_00307DF8 + 0x150, param_3, 1, 1);
+  if (param_3 != zero) {
+    func_000120B0(g_player + 0x150, param_3, 1, 1);
   }
 }
-
+#pragma optimize("", on)
 int func_000E37C0(unsigned int param_1)
 {
  int func_0009C6A0(...); int func_0009D3E0(...); int func_00110330(...); float func_00131760(void); int func_0009D280(...);
@@ -385,7 +386,7 @@ void _func_000E3C00(int arg, char *p)
   int func_000E3340(...);
   extern int D_003080FC;
   extern int D_003227F8;
-  extern char *D_00307DF8;
+  extern char *g_player;
   extern float D_001E461C;
   extern float D_001D31D0;
   extern float D_001DBF48;
@@ -416,7 +417,7 @@ void _func_000E3C00(int arg, char *p)
   D_003227F8 = (int)obj;
   if (obj != 0) {
     func_001100A0(*(int *)(cur + 0x2c), &sum);
-    func_001100A0(*(int *)(D_00307DF8 + 0x2c), &u.m);
+    func_001100A0(*(int *)(g_player + 0x2c), &u.m);
     vec.x = u.m[0xc];
     vec.y = u.m[0xd];
     vec.z = u.m[0xe];
@@ -472,11 +473,11 @@ void _func_000E3C00(int arg, char *p)
   if (cur != 0) {
     func_001100A0(*(int *)(cur + 0x2c), &u.m);
     func_0012F7A0(&vec, u.m);
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), mat);
+    func_00110060(*(int *)(g_player + 0x2c), mat);
     mat[12] = vec.x;
     mat[13] = vec.y;
     mat[14] = vec.z;
-    func_001105E0(*(int *)(D_00307DF8 + 0x2c), mat, 0);
+    func_001105E0(*(int *)(g_player + 0x2c), mat, 0);
   }
   func_000E3430();
   func_000E31C0(arg);
@@ -497,6 +498,6 @@ struct S_D_000E34A0_arg0 {
 int func_000E34A0(int param_1, undefined4 *param_2);
 int func_00110000(undefined4 *param_1);
 extern unsigned int D_00322820;
-extern unsigned int D_00307DF8;
+extern unsigned int g_player;
 extern float D_001D35F8; // Used in comparison (ABS(float - float) < float)
 extern unsigned int D_0032280C;

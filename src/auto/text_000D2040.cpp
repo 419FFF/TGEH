@@ -126,7 +126,7 @@ void _func_000D2040(void)
 
 void func_000D2750(void)
 {
-    extern unsigned D_00308158, D_00307DF8;
+    extern unsigned D_00308158, g_player;
     int func_00103210(...); int func_00102E80(...); int func_00110420(...); int func_00110480(...);
     int func_00110330(...); int func_00110060(...); int func_001105E0(...); int func_00110000(...);
     int func_000CC130(...); int func_000CD0A0(...); int func_0009C7A0(...); int func_000CC7C0(...);
@@ -167,10 +167,10 @@ void func_000D2750(void)
     func_000CC7C0();
     D_0031A954=1;D_0031A955=1;D_0031A9E4=0;
     func_0005CCC0(8);
-    func_0002D7B0(D_00307DF8,1);
+    func_0002D7B0(g_player,1);
     D_0031151E|=8;
-    func_0009D3E0(D_00307DF8);
-    func_00110330(*(unsigned *)(D_00307DF8+0x2c),0);
+    func_0009D3E0(g_player);
+    func_00110330(*(unsigned *)(g_player+0x2c),0);
     func_001033A0(&func_000CCB10);
     func_00100C30(0x3f000000);
 }
@@ -179,7 +179,7 @@ void func_000D2A00(void)
 {
   int func_00136450(...);
   int func_0002DF20(...);
-  extern undefined4 D_00307DF8;
+  extern undefined4 g_player;
   int func_0005CCC0(...);
   int func_000A29C0(...);
   int func_000A2840(...);
@@ -211,7 +211,7 @@ void func_000D2A00(void)
   undefined4 uVar1;
   
   func_00136450();
-  func_0002DF20(D_00307DF8);
+  func_0002DF20(g_player);
   func_0005CCC0(1);
   func_000A29C0(0);
   func_000A2840();
@@ -353,7 +353,7 @@ char _func_000D2DF0(int *pos, int *dst)
     extern S_0031B3C0 D_0031B7C0[];
     void _func_00110060(unsigned, float *);
     float _func_0009A8A0(void);
-    void _func_0012FE20(float *, float, float, float);
+    void _func_0012FE20(float *, int, int, int);
     void _func_001105E0(unsigned, float *, int);
     void _func_00110000(unsigned);
     __declspec(align(16)) float m[16];
@@ -374,13 +374,12 @@ char _func_000D2DF0(int *pos, int *dst)
             f[8] = 1.5707964f;
             f[9] = 0.0f;
             f[10] = t - 3.1415927f;
-            _func_0012FE20(m, f[8], f[9], f[10]);
+            _func_0012FE20(m, *(int *)&f[8], *(int *)&f[9], *(int *)&f[10]);
             _func_001105E0(e->key, m, 0);
             _func_00110000(e->key);
             ((int *)f)[2] = dst[0]; ((int *)f)[3] = dst[1]; ((int *)f)[4] = dst[2];
             f[5] = 0.0f; f[6] = 0.0f; f[7] = 0.0f;
-            e->val = 1;
-            return 1;
+            return e->val = 1;
         }
         e++;
     } while ((int)e < (int)D_0031B7C0);

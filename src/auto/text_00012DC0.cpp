@@ -7,7 +7,7 @@ struct V4_13790 { int a, b, c, d; };
 #pragma code_seg(".text$reset")
 void func_00012DC0(void) {
  int func_000688D0(...);
- extern int D_003104B4,D_002EB028,D_00307DF8;
+ extern int D_003104B4,D_002EB028,g_player;
  extern char D_002EB02C,D_002EAF8C,D_001D28A0;
  extern int D_0030C630[];
  extern void (*D_001E3628[][3])(int);
@@ -21,7 +21,7 @@ void func_00012DC0(void) {
  switch((int)*func_0009C7A0(D_0030C630[i],&D_001D28A0,0)){
  case 34:
  p=D_0030C630[i];
- if(p!=D_00307DF8){
+ if(p!=g_player){
  callback=D_001E3628[*(unsigned char*)(p+0x15)][0];
  if(callback)callback(p);
  *(char*)(p+0x15)=8;
@@ -29,7 +29,7 @@ void func_00012DC0(void) {
  } break;
 case 35:
  p=D_0030C630[i];
- if(p!=D_00307DF8){
+ if(p!=g_player){
  callback=D_001E3628[*(unsigned char*)(p+0x15)][0];
  if(callback)callback(p);
  *(char*)(p+0x15)=9;
@@ -37,7 +37,7 @@ case 35:
  } break;
 case 39:
  p=D_0030C630[i];
- if(p!=D_00307DF8){
+ if(p!=g_player){
  callback=D_001E3628[*(unsigned char*)(p+0x15)][0];
  if(callback)callback(p);
  *(char*)(p+0x15)=73;
@@ -45,7 +45,7 @@ case 39:
  } break;
 case 26:
  p=D_0030C630[i];
- if(p!=D_00307DF8){
+ if(p!=g_player){
  callback=D_001E3628[*(unsigned char*)(p+0x15)][0];
  if(callback)callback(p);
  *(char*)(p+0x15)=23;
@@ -53,7 +53,7 @@ case 26:
  } break;
 case 57:
  p=D_0030C630[i];
- if(p!=D_00307DF8){
+ if(p!=g_player){
  callback=D_001E3628[*(unsigned char*)(p+0x15)][0];
  if(callback)callback(p);
  *(char*)(p+0x15)=32;
@@ -61,7 +61,7 @@ case 57:
  } break;
 case 63:
  p=D_0030C630[i];
- if(p!=D_00307DF8){
+ if(p!=g_player){
  callback=D_001E3628[*(unsigned char*)(p+0x15)][0];
  if(callback)callback(p);
  *(char*)(p+0x15)=38;
@@ -69,7 +69,7 @@ case 63:
  } break;
 case 32:
  p=D_0030C630[i];
- if(p!=D_00307DF8){
+ if(p!=g_player){
  callback=D_001E3628[*(unsigned char*)(p+0x15)][0];
  if(callback)callback(p);
  *(char*)(p+0x15)=42;
@@ -77,7 +77,7 @@ case 32:
  } break;
 case 73:
  p=D_0030C630[i];
- if(p!=D_00307DF8){
+ if(p!=g_player){
  callback=D_001E3628[*(unsigned char*)(p+0x15)][0];
  if(callback)callback(p);
  *(char*)(p+0x15)=4;
@@ -85,7 +85,7 @@ case 73:
  } break;
 case 84:
  p=D_0030C630[i];
- if(p!=D_00307DF8){
+ if(p!=g_player){
  callback=D_001E3628[*(unsigned char*)(p+0x15)][0];
  if(callback)callback(p);
  *(char*)(p+0x15)=45;
@@ -93,7 +93,7 @@ case 84:
  } break;
 case 92:
  p=D_0030C630[i];
- if(p!=D_00307DF8){
+ if(p!=g_player){
  callback=D_001E3628[*(unsigned char*)(p+0x15)][0];
  if(callback)callback(p);
  *(char*)(p+0x15)=49;
@@ -101,7 +101,7 @@ case 92:
  } break;
 case 76:
  p=D_0030C630[i];
- if(p!=D_00307DF8){
+ if(p!=g_player){
  callback=D_001E3628[*(unsigned char*)(p+0x15)][0];
  if(callback)callback(p);
  *(char*)(p+0x15)=52;

@@ -228,8 +228,9 @@ void func_00083550(int param_1)
 }
 
 extern float D_001D27B8;
+#pragma optimize("p", on)
 void func_00083590(int param_1){ int func_0011CFC0(int, float); int p=*(int*)(param_1+0x17c); if(D_001D27B8==*(float*)(p+4)) func_0011CFC0(param_1+0x54,0.0f); else {func_0011CFC0(param_1+0x54,100000.0f);*(int*)(p+4)=0;} }
-
+#pragma optimize("", on)
 void func_000835E0(void) {
     extern int D_001D6840;
     extern void func_000832F0(void);
@@ -342,7 +343,7 @@ void *_func_00083820(int a,int *b){int _func_00110420(...);int _func_0012F120(..
 void func_00083930(float param_1)
 {
   int func_00083820(...);
-  extern undefined4 D_00307DF8;
+  extern undefined4 g_player;
   int func_0009C7A0(...);
   extern undefined D_001D68C4;
   extern undefined D_001D68B0;
@@ -368,7 +369,7 @@ void func_00083930(float param_1)
   float local_4;
   
   iVar3 = (int)param_1;
-  iVar7 = func_00083820(**(undefined4 **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c),(int)param_1 + 8);
+  iVar7 = func_00083820(**(undefined4 **)(*(int *)(g_player + 0x2c) + 0x2c),(int)param_1 + 8);
   puVar1 = (undefined4 *)((int)param_1 + 4);
   param_1 = 255.0;
   local_14 = 255.0;

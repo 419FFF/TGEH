@@ -132,7 +132,7 @@ void func_0002E990(int param_1, char param_2)
   extern char D_002EEABC;
   extern int D_002EEAB8;
   extern char D_001D3C00;
-  extern int D_00307DF8;
+  extern int g_player;
   extern unsigned int D_003268B0;
   int func_0011F890(...), func_0011FD30(...), func_00088840(...), func_0010FB70(...);
   int func_0009C1F0(...), func_00088900(...), func_00110420(...);
@@ -154,7 +154,7 @@ void func_0002E990(int param_1, char param_2)
       func_0011FD30(D_002EEAB8, 8);
     }
     if (param_2 != 0) {
-      for (piVar1 = *(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x28); piVar1 != 0; piVar1 = (int *)piVar1[3]) {
+      for (piVar1 = *(int **)(*(int *)(g_player + 0x2c) + 0x28); piVar1 != 0; piVar1 = (int *)piVar1[3]) {
         iVar2 = *piVar1;
         if (*(unsigned char *)(iVar2 + 0x22) == D_003268B0) {
           func_00088840(iVar2);
@@ -171,16 +171,16 @@ void func_0002E990(int param_1, char param_2)
           }
         }
       }
-      func_0010FB70(*(int *)(D_00307DF8 + 0x2c), D_002EEAB8, 3);
-      func_0009C1F0(*(int *)(D_00307DF8 + 0x2c), -9);
+      func_0010FB70(*(int *)(g_player + 0x2c), D_002EEAB8, 3);
+      func_0009C1F0(*(int *)(g_player + 0x2c), -9);
     } else {
-      for (piVar1 = *(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x28); piVar1 != 0; piVar1 = (int *)piVar1[3]) {
+      for (piVar1 = *(int **)(*(int *)(g_player + 0x2c) + 0x28); piVar1 != 0; piVar1 = (int *)piVar1[3]) {
         if (*(unsigned char *)(*piVar1 + 0x22) == D_003268B0) {
           func_00088900(*piVar1);
         }
       }
-      func_00110420(*(int *)(D_00307DF8 + 0x2c), D_002EEAB8);
-      func_0009C1F0(*(int *)(D_00307DF8 + 0x2c), 0);
+      func_00110420(*(int *)(g_player + 0x2c), D_002EEAB8);
+      func_0009C1F0(*(int *)(g_player + 0x2c), 0);
     }
     D_002EEABC = param_2;
   }

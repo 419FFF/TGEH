@@ -73,7 +73,7 @@ void func_000790F0(int param_1, int param_2, int param_3)
 {
   float func_000957F0(...);
   int func_0011DF40(float);
-  extern int *D_00307DF8;
+  extern int *g_player;
   int func_00110330(...);
   int func_00096940(...);
   int func_0011DEF0(...);
@@ -92,10 +92,10 @@ void func_000790F0(int param_1, int param_2, int param_3)
   fVar6 = func_000957F0(param_3 + 0x30, &local_4, 0);
   bVar2 = fVar6 > D_001D2B64;
   cVar4 = (unsigned char)func_0011DF40(fVar6);
-  if (*(int **)((char *)D_00307DF8 + 0x110) == 0) {
+  if (*(int **)((char *)g_player + 0x110) == 0) {
     bVar2 = 0;
   } else {
-    iVar5 = **(int **)((char *)D_00307DF8 + 0x110);
+    iVar5 = **(int **)((char *)g_player + 0x110);
     bVar3 = (iVar5 == 0x11 || iVar5 == 0x13);
     bVar2 = bVar2 & bVar3;
     if (iVar5 != 0x11 && iVar5 != 0x13 && iVar5 != 0x12) {

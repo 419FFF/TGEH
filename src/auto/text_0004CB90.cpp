@@ -82,7 +82,7 @@ void func_0004D050(int p){int func_00116A90(...),func_00048720(...),func_0009C7A
 extern int _func_00045CC0(int, int);
 extern int _func_00045D00(int, int);
 extern int _func_00045C20(int, int, int);
-extern int D_00307DF8;
+extern int g_player;
 extern void _func_001100A0(int, void *);
 extern void _func_0012F7A0(void *, int);
 extern int _func_00046900(int, int, void *, int);
@@ -93,19 +93,19 @@ unsigned char chase_enemy_can_reach_player(int unused, int obj) {
     _func_00045D00(*(int *)(obj + 0x3c), (int)at40);
     _func_00045C20(*(int *)(obj + 0x3c), 1, 0);
     int matrix;
-    _func_001100A0(*(int *)(D_00307DF8 + 0x2c), &matrix);
+    _func_001100A0(*(int *)(g_player + 0x2c), &matrix);
     int vec1[4];
-    vec1[0] = *(int *)(D_00307DF8 + 0xe8);
-    vec1[1] = *(int *)(D_00307DF8 + 0xec);
-    vec1[2] = *(int *)(D_00307DF8 + 0xf0);
+    vec1[0] = *(int *)(g_player + 0xe8);
+    vec1[1] = *(int *)(g_player + 0xec);
+    vec1[2] = *(int *)(g_player + 0xf0);
     _func_0012F7A0(vec1, matrix);
     if (_func_00046900(*(int *)(obj + 0x3c), (int)at40, vec1, 0x43fa0000) == 0) {
         int matrix2;
-        _func_001100A0(*(int *)(D_00307DF8 + 0x2c), &matrix2);
+        _func_001100A0(*(int *)(g_player + 0x2c), &matrix2);
         int vec2[4];
-        vec2[0] = *(int *)(D_00307DF8 + 0xe8);
-        vec2[1] = *(int *)(D_00307DF8 + 0xec);
-        vec2[2] = *(int *)(D_00307DF8 + 0xf0);
+        vec2[0] = *(int *)(g_player + 0xe8);
+        vec2[1] = *(int *)(g_player + 0xec);
+        vec2[2] = *(int *)(g_player + 0xf0);
         _func_0012F7A0(vec2, matrix2);
         if (*(int *)(*(int *)(obj + 0x3c) + 0x5c8) <= 2) {
             *(int *)obj = 5;

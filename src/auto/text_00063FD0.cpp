@@ -25,7 +25,7 @@ void func_00063FD0(void)
   D_002EECA4 = func_00131250(D_002F7328) * D_002F7324 * D_001D54E0 + D_001D27B0;
   D_002EECAC = func_00131230(D_002F7328) * D_002F7324 * D_001D54DC + D_001D27B0;
 }
-extern int D_00307DF8;
+extern int g_player;
 extern float D_002EF4E0;
 extern float D_001D41D4;
 extern float D_001E3B34;

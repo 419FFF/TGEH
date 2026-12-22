@@ -8,7 +8,7 @@ extern "C" void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 void func_0009F370()
 {
-    extern int D_00308158, D_00313B54, D_00307DF8, D_003080B0, D_00307D00;
+    extern int D_00308158, D_00313B54, g_player, D_003080B0, D_00307D00;
     extern unsigned int D_003104B4;
     extern int D_0030C630[];
     extern unsigned char D_003104D8[], D_00311513;
@@ -52,8 +52,8 @@ void func_0009F370()
             ++bit;
         }
     } while (++i < D_003104B4);
-    if (D_00307DF8 && D_00307DF8 != D_003080B0)
-        D_00311513 = (D_00307DF8 != D_00307D00) + 1;
+    if (g_player && g_player != D_003080B0)
+        D_00311513 = (g_player != D_00307D00) + 1;
     else
         D_00311513 = 0;
 
@@ -83,18 +83,17 @@ void func_0009F370()
     unsigned char* packed = record + 0x2a8;
     memset(packed, 0, 9);
     int level = D_00313B54;
+    int pair = ((level - 3) * 9) << 3;
     int base = level * 9;
-    int firstOffset = (base - 27) * 8;
-    int offset = base * 8;
-    packed[0] = D_002F9C18[firstOffset] | D_002F9C1C[firstOffset] << 2;
-    packed[1] = D_002F9B48[offset] | D_002F9B4C[offset] << 2;
-    packed[2] = D_002F9B50[offset] | D_002F9B54[offset] << 2;
-    packed[3] = D_002F9B58[offset] | D_002F9B5C[offset] << 2;
-    packed[4] = D_002F9B60[offset] | D_002F9B64[offset] << 2;
-    packed[5] = D_002F9B68[offset] | D_002F9B6C[offset] << 2;
-    packed[6] = D_002F9B70[offset] | D_002F9B74[offset] << 2;
-    packed[7] = D_002F9B78[offset] | D_002F9B7C[offset] << 2;
-    packed[8] = D_002F9B80[offset] | D_002F9B84[offset] << 2;
+    packed[0] = D_002F9C18[pair] | D_002F9C1C[pair] << 2;
+    record[0x2a9] = D_002F9B48[base * 8] | D_002F9B4C[base * 8] << 2;
+    record[0x2aa] = D_002F9B50[base * 8] | D_002F9B54[base * 8] << 2;
+    record[0x2ab] = D_002F9B58[base * 8] | D_002F9B5C[base * 8] << 2;
+    record[0x2ac] = D_002F9B60[base * 8] | D_002F9B64[base * 8] << 2;
+    record[0x2ad] = D_002F9B68[base * 8] | D_002F9B6C[base * 8] << 2;
+    record[0x2ae] = D_002F9B70[base * 8] | D_002F9B74[base * 8] << 2;
+    record[0x2af] = D_002F9B78[base * 8] | D_002F9B7C[base * 8] << 2;
+    record[0x2b0] = D_002F9B80[base * 8] | D_002F9B84[base * 8] << 2;
 }
 unsigned int __cdecl _func_0009F820(void)
 {
@@ -139,11 +138,10 @@ void __cdecl _func_0009F890(float x,float y,float *out)
  __declspec(align(16)) unsigned char local[64];
  double a,b;
  _func_00110060(_D_00313B60,local);
- a=((double)x*_D_001D68EC-_D_001D27B0)/(*(float *)(_D_00313B60+0xe4));
- b=(_D_001D27B0-(double)y*_D_001D6014)/(*(float *)(_D_00313B60+0xe8));
- *(unsigned int *)((char *)out+8)=0x3f800000;
- out[0]=(float)a;
- out[1]=(float)b;
+ a=(x*0.00312500005f-_D_001D27B0)/(*(float *)(_D_00313B60+0xe4));
+ b=(_D_001D27B0-y*0.00416666688f)/(*(float *)(_D_00313B60+0xe8));
+ *(unsigned int *)(out+2)=0x3f800000;
+ out[0]=(float)a; out[1]=(float)b;
 }
 
 void __cdecl _func_0009F8F0(unsigned char flag, unsigned int *src, unsigned int *dst)
@@ -153,7 +151,7 @@ void __cdecl _func_0009F8F0(unsigned char flag, unsigned int *src, unsigned int 
   extern void __cdecl _func_0012ECA0(void *, float);
   extern void __cdecl _func_0012E5F0(void *, void *, unsigned int *);
   extern unsigned int _D_003115B4, _D_003115B8, _D_003115BC;
-  extern float _D_00307DB4, _D_001D29E0;
+  extern float _D_00307DB4, _D_001D29E0, _D_0031154C;
   extern unsigned int _D_00311548, _D_003115A0, _D_003115A4, _D_003115A8;
   unsigned char local[12];
   if (flag) {
@@ -165,7 +163,7 @@ void __cdecl _func_0009F8F0(unsigned char flag, unsigned int *src, unsigned int 
     _D_003115B4 = src[0]; _D_003115B8 = src[1]; _D_003115BC = src[2];
   }
   _D_00311548 = 1;
-  _D_003115B4 = _D_00307DB4 + _D_001D29E0;
+  _D_0031154C = _D_001D29E0 + _D_00307DB4;
   _D_003115A0 = dst[0]; _D_003115A4 = dst[1]; _D_003115A8 = dst[2];
 }
 

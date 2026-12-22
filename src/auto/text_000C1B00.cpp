@@ -41,7 +41,7 @@ void func_000C1B00(void)
 
 void func_000C1BD0(void)
 {
-  extern int D_00314ED4, D_00308158, D_00307DF8, D_00313B60, D_00314E74;
+  extern int D_00314ED4, D_00308158, g_player, D_00313B60, D_00314E74;
   extern float D_001D27FC, D_001D541C, D_001D35FC, D_001D7FA0, D_00314EC8;
   extern Vec3_C1BD0 D_00314EE0;
   extern char D_001D9AD4, D_001D9AAC, D_00314EC4;
@@ -67,7 +67,7 @@ void func_000C1BD0(void)
 
   if (D_00314ED4 != 0) {
     iVar2 = func_0009CBF0(D_00308158, &D_001D9AD4);
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), local_50);
+    func_00110060(*(int *)(g_player + 0x2c), local_50);
     local_20[1] = (double)local_20[1] + D_001D27FC;
     func_0012F120(local_90);
     local_60 = **(Vec3_C1BD0 **)(iVar2 + 8);

@@ -25,7 +25,7 @@ char* func_000AFD10(char*);
 
 extern float D_0031621C, D_00316220, D_001D3418;
 extern int D_00316224, D_00316228, D_0031622C;
-extern int D_00316210, D_00307DF8;
+extern int D_00316210, g_player;
 extern char D_00316244, D_00316234, D_003161D0;
 extern float D_001DA86C;
 extern int D_00316238;

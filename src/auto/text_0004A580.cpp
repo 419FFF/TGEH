@@ -7,7 +7,7 @@
 
 #pragma optimize("gty", on)
 
-extern int D_00307DF8;
+extern int g_player;
 extern float D_001D27B8, D_001D4788, D_001D4F2C, D_001E461C, D_001D27EC, D_001D2F24, D_001D2C00, D_001D29D8, D_001D39B4, D_001D290C, D_001D31C8, D_001D27F4, D_001D313C, D_001D2CE0, D_001D3F8C, D_001D2B64, D_001D29E0, D_001D37AC, D_001D4F28, D_001D4F24, D_001D4F20, D_001D29DC, D_001D288C, D_001D280C, D_001D314C;
 extern unsigned int D_001E4618;
 extern char D_00307D6C;
@@ -64,7 +64,7 @@ void _func_0004A580(int a)
 
     q = (char *)(a + 0x150);
     s = *(int **)(a + 0x110);
-    if (CH(a, 0x174)) {
+    if (*(char *)(a + 0x174)) {
         if (IN(q, 0x28) == 4) {
             q[0x24] = 0;
             *s = 7;
@@ -73,7 +73,7 @@ void _func_0004A580(int a)
             char *m2;
             float v[3];
             func_001100A0(IN(a, 0x2c), &m1);
-            func_001100A0(IN(D_00307DF8, 0x2c), &m2);
+            func_001100A0(IN(g_player, 0x2c), &m2);
             func_0012E6D0(v, m2 + 0x30, m1 + 0x30);
             v[2] = 0.0f;
             if (func_0012E8C0(v, m1 + 0x20) > D_001D27B8) {
@@ -178,7 +178,7 @@ void _func_0004A580(int a)
         if (CH(s, 0xa8))
             break;
         {
-            int *t = *(int **)(D_00307DF8 + 0x110);
+            int *t = *(int **)(g_player + 0x110);
             if (*t == 5 && t[0xc4] < 5 && t[0xc4] - 2 > s[0x29]) {
                 s[0x29]++;
                 FL(s, 0x90) = D_001E461C * D_001D39B4 + FL(t, 0x9c);
@@ -274,7 +274,7 @@ void _func_0004A580(int a)
         int r;
         prod = func_00047C90(a, 0, 0) * prod;
         d = FL(a, 0x30) * FL(a, 0x30) + FL(a, 0x38) * FL(a, 0x38);
-        e = FL(D_00307DF8, 0x30) * FL(D_00307DF8, 0x30) + FL(D_00307DF8, 0x38) * FL(D_00307DF8, 0x38) + d;
+        e = FL(g_player, 0x30) * FL(g_player, 0x30) + FL(g_player, 0x38) * FL(g_player, 0x38) + d;
         if (prod <= e) {
             if (d < prod) {
                 if (FL(s, 0x84) < D_001D29E0) {
@@ -407,8 +407,8 @@ void _func_0004A580(int a)
     }
     {
         int r = func_000F91D0(IN(IN(a, 0x20), 8));
-        float m[16];
-        float m2[16];
+        __declspec(align(16)) float m[16];
+        __declspec(align(16)) float m2[16];
         float v[3];
         float d[3];
         func_00110420(IN(a, 0x2c), *(int *)IN(IN(a, 0x2c), 0x2c));

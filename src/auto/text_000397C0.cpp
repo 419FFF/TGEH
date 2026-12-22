@@ -20,7 +20,7 @@ extern int func_001031C0(int, void *);
 extern void func_00103990(int, int);
 extern char D_001D3314;
 extern char D_001D44F8;
-extern int D_00307DF8;
+extern int g_player;
 extern int D_003080B0;
 #pragma optimize("y", on)
 void __cdecl _func_000397C0(int a, int *p)
@@ -37,9 +37,9 @@ void __cdecl _func_000397C0(int a, int *p)
     extern void __cdecl _func_0002D030(int);
     extern void __cdecl _func_0008BDC0(int, int);
     int *q;
-    func_00103990(_D_00313B54 == 5 ? func_001031C0(D_00307DF8, &_D_001D44C4)
-                  : *((char *)p + 0x410) != 0 ? func_001031C0(D_00307DF8, &_D_001D44B4)
-                  : func_001031C0(D_00307DF8, &_D_001D44A4), 0);
+    func_00103990(_D_00313B54 == 5 ? func_001031C0(g_player, &_D_001D44C4)
+                  : *((char *)p + 0x410) != 0 ? func_001031C0(g_player, &_D_001D44B4)
+                  : func_001031C0(g_player, &_D_001D44A4), 0);
     if (_func_000B5650(0xc)) {
         q = (int *)func_0009C7A0(a, &_D_001D4490, 0);
         _func_000A22B0(a + 100, 1, q[0], q[1], q[2], 0x3e4ccccd);
@@ -110,7 +110,7 @@ extern float D_00307DB4;
 extern float D_001D31C8;
 void func_000399F0(int param_1, int param_2)
 {
-  if (D_00307DF8 == D_00307CFC) {
+  if (g_player == D_00307CFC) {
     if (func_000A21A0(*(int *)(param_2 + 0x29c))) {
       func_000A1D10(*(int *)(param_2 + 0x29c), 1, 0, (int)&D_0000FFFF, 0x41c00000, 0);
     }
@@ -249,8 +249,8 @@ void func_00039F90(int a, int *p)
   p[0xca] = *((int *) (&m.m[13]));
   p[0xcb] = *((int *) (&m.m[14]));
   func_00090A90(a, &m.m[8]);
-  same.c = D_00307DF8 == D_003080B0;
-  h = func_001031C0(D_00307DF8, &D_001D44F8);
+  same.c = g_player == D_003080B0;
+  h = func_001031C0(g_player, &D_001D44F8);
   if (h != 0)
   {
     func_00103990(h, same.i);
@@ -361,7 +361,7 @@ void func_0003A090(int a, int *p, int *s)
         *((char *)p + 0x410) = ((unsigned)s[0x10] >> 10) & 1;
         p[0x105] = s[0x25];
         p[0] = 0x4c;
-        func_0013E469(buf, &D_001D3BCC, *(int *)(D_00307DF8 + 0xc), &D_001D44F8);
+        func_0013E469(buf, &D_001D3BCC, *(int *)(g_player + 0xc), &D_001D44F8);
         h = func_00103210(buf);
         if (h) func_00102E80(h);
     }

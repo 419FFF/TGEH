@@ -67,7 +67,7 @@ void func_000D9430(void)
   extern char D_001DB2F0, D_001DB2E8, D_001DB2E0, D_001DB1D0, D_001DB2CC, D_001DB2BC, D_001DB2AC, D_001DB29C, D_001DB284;
   extern char D_001DB1E8, D_001DB228, D_001DB20C;
   extern char *D_0031E508;
-  extern int D_00307DF8, D_002EECA0;
+  extern int g_player, D_002EECA0;
   extern unsigned char D_0031151E;
   char *g;
   D9430_Ent *e;
@@ -158,7 +158,7 @@ void func_000D9430(void)
   g[0xd80b] = 3;
   *(int *)(g + 0xdaa0) = 3;
   func_000D9230();
-  func_0002D7B0(D_00307DF8, 1);
+  func_0002D7B0(g_player, 1);
   D_002EECA0 = 0;
   *g = 0;
   D_0031151E |= 0x40;
@@ -170,7 +170,7 @@ void func_000D9430(void)
   func_000B5520(1);
 }
 
-void __cdecl _func_000D9B60(void) { extern int _D_0031E508; extern float _D_00307DB4,_D_001D2808; extern void __cdecl _func_000D8EC0(void); extern void __cdecl _func_000D8C60(void); extern void __cdecl _func_000D92E0(void); extern void __cdecl _func_000D76B0(void); extern void __cdecl _func_000D9230(void); extern char __cdecl _func_000D5120(void); extern void __cdecl _func_000B6C80(void); extern void __cdecl _func_000B6BE0(void); char *p=(char *)_D_0031E508; _func_000D8EC0(); _func_000D8C60(); _func_000D92E0(); _func_000D76B0(); if(!p[0xda98] && _D_00307DB4-*(float *)(p+0xda9c)>_D_001D2808){ --*(int *)(p+0xdaa0); _func_000D9230(); } if(_func_000D5120() || *p) { *p=1; if(*(char *)_D_0031E508) _func_000B6BE0(); } else if(*(int *)(p+0xdaa0)<0) { if(!*(char *)_D_0031E508) _func_000B6C80(); } }
+void __cdecl _func_000D9B60(void) { extern int _D_0031E508; extern float _D_00307DB4,_D_001D2808; extern void __cdecl _func_000D8EC0(void); extern void __cdecl _func_000D8C60(void); extern void __cdecl _func_000D92E0(void); extern void __cdecl _func_000D76B0(void); extern void __cdecl _func_000D9230(void); extern char __cdecl _func_000D5120(void); extern void __cdecl _func_000B6C80(void); extern void __cdecl _func_000B6BE0(void); char *p=(char *)_D_0031E508; _func_000D8EC0(); _func_000D8C60(); _func_000D92E0(); _func_000D76B0(); if(!p[0xda98] && _D_00307DB4-*(float *)(p+0xda9c)>_D_001D2808){ --*(int *)(p+0xdaa0); _func_000D9230(); } if(!_func_000D5120() && !*p) { if(*(int *)(p+0xdaa0)<0 && !*(char *)_D_0031E508) _func_000B6C80(); return; } *p=1; if(*(char *)_D_0031E508) _func_000B6BE0(); }
 
 void __cdecl _func_000D9BF0(int p) { extern int _D_0031E514; extern char _D_001DB33C; extern int __cdecl _func_001031C0(int,void*); extern void __cdecl _func_00103990(int,int); extern void __cdecl _func_00110060(int,void*); extern void __cdecl _func_0007F4C0(int,void*); extern void __cdecl _func_00063F60(int,int,int); __declspec(align(16)) float m[16]; _func_00103990(_func_001031C0(*(int *)(_D_0031E514+0x10),&_D_001DB33C),0); _func_00110060(p,m); _func_0007F4C0(0x43960000,&m[12]); _func_00063F60(0,0x40a00000,0x3f800000); }
 

@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 
 struct __declspec(align(16)) Mat16 { int a[16]; };
-extern int D_00307DF8;
+extern int g_player;
 extern unsigned char D_001D5450,D_001D5448,D_001DC53C;
 extern float D_001D2888,D_001D28C0,D_001DC538,D_001D2B98,D_001D74E8;
 extern Mat16 D_002EED70;
@@ -58,18 +58,18 @@ void func_000E7E40(Obj_E7E40 *o)
     if (o->maxHeight - D_001D27FC < o->height) {
       m = o->mat;
       m.m[13] = m.m[13] - o->height;
-      func_00110060(*(int *)(D_00307DF8 + 0x2c), cam);
+      func_00110060(*(int *)(g_player + 0x2c), cam);
       if ((float)fabs(m.m[12] - cam[12]) < D_001D27FC && (float)fabs(m.m[14] - cam[14]) < D_001D27FC) {
-        memset((void *)(D_00307DF8 + 0x150), 0, 0xb * 4);
-        *(char *)(D_00307DF8 + 0x174) = 1;
-        *(int *)(D_00307DF8 + 0x160) = o->ent;
-        *(float *)(D_00307DF8 + 0x178) = 0.0f;
-        pos[0] = *(float *)(D_00307DF8 + 0xe8);
-        pos[1] = *(float *)(D_00307DF8 + 0xec);
-        pos[2] = *(float *)(D_00307DF8 + 0xf0);
-        func_00110060(*(int *)(D_00307DF8 + 0x2c), tgt);
-        func_0012F730(D_00307DF8 + 0x150, pos, tgt);
-        *(float *)(D_00307DF8 + 0x16c) = 1.0f;
+        memset((void *)(g_player + 0x150), 0, 0xb * 4);
+        *(char *)(g_player + 0x174) = 1;
+        *(int *)(g_player + 0x160) = o->ent;
+        *(float *)(g_player + 0x178) = 0.0f;
+        pos[0] = *(float *)(g_player + 0xe8);
+        pos[1] = *(float *)(g_player + 0xec);
+        pos[2] = *(float *)(g_player + 0xf0);
+        func_00110060(*(int *)(g_player + 0x2c), tgt);
+        func_0012F730(g_player + 0x150, pos, tgt);
+        *(float *)(g_player + 0x16c) = 1.0f;
       }
     }
     if (o->height > o->maxHeight) {
@@ -180,9 +180,9 @@ void func_000E83C0(void) {
  float dx,dz,angle,dist,sine;
  float eye[4],at[4];
  Mat16 out, first, joint, second, bone;
- func_00110060(*(int *)(D_00307DF8+0x2c),&out);
- int id=func_00115100(*(int *)(D_00307DF8+0x98),&D_001D5450);
- func_00115170(*(int *)(D_00307DF8+0x98),id,&bone);
+ func_00110060(*(int *)(g_player+0x2c),&out);
+ int id=func_00115100(*(int *)(g_player+0x98),&D_001D5450);
+ func_00115170(*(int *)(g_player+0x98),id,&bone);
  func_0012F250(&joint,&bone,&out);
  int h=func_0009C590(&D_001D5448);
  func_00110060(*(int *)(h+0x2c),&first);

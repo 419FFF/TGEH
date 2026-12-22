@@ -54,7 +54,7 @@ void _func_00064190(void) { extern int D_00308158; extern char D_001D54FC,D_001D
 void func_00064210(int param_1)
 {
     extern char D_001D5510, D_002F734C;
-    extern int D_00307DF8;
+    extern int g_player;
     extern float D_001D35FC, D_001D29E0, D_001D3E00;
     extern char D_002F76A0;
     int func_0013F294(...);
@@ -69,7 +69,7 @@ void func_00064210(int param_1)
 
     if (func_0013F294(param_1, &D_001D5510, 0x14) != 0)
         return;
-    func_00110060(*(void **)(D_00307DF8 + 0x2c), m);
+    func_00110060(*(void **)(g_player + 0x2c), m);
     *(int *)&cur[0] = *(int *)&m[12];
     *(int *)&cur[1] = *(int *)&m[13];
     *(int *)&cur[2] = *(int *)&m[14];
@@ -385,28 +385,30 @@ void func_00064EA0(void) {
     func_00110760(D_002F7718);
 }
 
-void _func_00064EB0(void *p) {
- extern int D_002F7720,D_002F7720_unused,D_002F7730,D_002F7718;
- extern char D_001D5590,D_002F76B0;
- extern int _func_00110300(int,const char*,int);
- extern int _func_00110060(int,const char*);
- extern int _func_00110420(int,int);
- extern int _func_00110480(int,int,int);
- extern int _func_00110330(int,int);
- if (p) {
-   int a=*(int*)((char*)p+0x2c);
-   D_002F7720=(int)p;
-   D_002F7730=_func_00110300(a,&D_001D5590,0x18);
-   register int b=*(int*)((char*)p+0x2c);
-   _func_00110060(b,&D_002F76B0);
-   int c=*(int*)(D_002F7720+0x2c);
-   int d=*(int*)(c+0x2c);
-   _func_00110420(c,*(int*)d);
-   int e=*(int*)(D_002F7720+0x2c);
-   _func_00110480(D_002F7718,e,8);
-   int f=*(int*)(D_002F7720+0x2c);
-   _func_00110330(f,0);
- }
+void func_00064EB0(int param_1)
+{
+  extern int D_002F7720;
+  extern int D_002F7730;
+  int func_00110300(...);
+  extern char D_001D5590;
+  void func_00110060(...);
+  extern char D_002F76B0;
+  int func_00110420(...);
+  int func_00110480(...);
+  extern int D_002F7718;
+  int func_00110330(...);
+  if (param_1 != 0) {
+    int a = *(int *)(param_1 + 0x2c);
+    D_002F7720 = param_1;
+    int r = func_00110300(a,&D_001D5590,0x18);
+    int b = *(int *)(param_1 + 0x2c);
+    D_002F7730 = r;
+    func_00110060(b, &D_002F76B0);
+    int *c = *(int **)(D_002F7720 + 0x2c);
+    func_00110420(*(int *)c[11], c);
+    func_00110480(D_002F7718,*(int *)(D_002F7720 + 0x2c),8);
+    func_00110330(*(int *)(D_002F7720 + 0x2c),0);
+  }
 }
 
 bool func_00064F30(void)

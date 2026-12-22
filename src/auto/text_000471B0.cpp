@@ -110,16 +110,23 @@ void _func_00047420(int *dst, int *src, int *p)
 
 float __cdecl _func_00047510(float x, float y)
 {
-    float _func_00131550(...);
-    void _func_0012EA60(...), _func_00130DD0(...);
-    float _func_0012E8C0(...);
-    extern float _D_001D2870, _D_001D3334;
+    float _func_00131550(float);
+    float _func_0012EA60(float *);
+    void _func_00130DD0(float *, float *, float *, float);
+    float _func_0012E8C0(float *, float *);
+    extern float _D_001D2870;
     void _func_000473B0(float *);
-    float angle=_func_00131550(-(x/y));
-    float m[3]={x,0,y}, z[3]={0,0,1}, one[3]={0,1,0};
-    _func_0012EA60(m);_func_00130DD0(z,one,m,angle);
-    if(_func_0012E8C0(z,m)<_D_001D2870) angle+=_D_001D3334;
-    _func_000473B0(&angle);return angle;
+    float v[12];
+    float angle;
+    angle = _func_00131550(-x/y);
+    v[6]=0; v[7]=0; v[8]=1;
+    v[3]=0; v[4]=1; v[5]=0;
+    v[0]=x; v[1]=0; v[2]=y;
+    _func_0012EA60(v);
+    _func_00130DD0(v+9,v+6,v+3,angle);
+    if(_func_0012E8C0(v+9,v) < _D_001D2870) angle += 3.14159298f;
+    _func_000473B0(&angle);
+    return angle;
 }
 
 void __cdecl _func_000475E0(int a, int b, int c, float d, int *e)
@@ -205,13 +212,16 @@ bool func_00047840(int *param_1, int *param_2)
     if (iVar2 == *piVar3) {
       param_1[0x14] = 0;
     }
-    l[1] = param_2[0xe];
-    l[0] = param_2[0xc];
+    int endZ = param_2[0xe];
+    int endX = param_2[0xc];
+    l[1] = endZ;
+    l[0] = endX;
     d = *(float *)(param_1[0x14] * 0x10 + piVar3[1]);
     *(float *)&l[2] = (float)d;
-    l[5] = param_2[8];
+    int startX = param_2[8];
     d = *(float *)(param_1[0x14] * 0x10 + 8 + piVar3[1]);
     *(float *)&l[3] = (float)d;
+    l[5] = startX;
     l[6] = param_2[10];
     l[4] = param_1[0x16];
     func_00058890(param_1 + 1, l);
@@ -221,9 +231,10 @@ bool func_00047840(int *param_1, int *param_2)
   fVar1 = (float)((double)f[0x18] / (double)f[8] * D_001E461C + (double)f[0x17]);
   f[0x17] = fVar1;
   func_00058B80(param_1 + 1, fVar1, l);
+  int endX = l[6], endZ = l[7];
+  param_2[0xc] = endX;
+  param_2[0xe] = endZ;
   param_2[8] = l[3];
-  param_2[0xc] = l[5];
-  param_2[0xe] = l[6];
   param_2[2] = l[1];
   param_2[10] = l[4];
   *param_2 = l[0];
@@ -232,12 +243,10 @@ bool func_00047840(int *param_1, int *param_2)
   param_2[6] = 0;
   param_2[1] = 0;
   param_2[9] = 0;
-  d = f[0x17];
-  if (!(d <= (double)D_001D27B0)) {
+  if (f[0x17] > 1.0f) {
     param_1[0x17] = -0x40800000;
-    return false;
   }
-  return true;
+  return false;
 }
 
 #pragma float_control(precise, on)
@@ -245,7 +254,7 @@ unsigned _func_00047960(int p1, float *p2, float p3, float p4, unsigned char fla
 {
  extern char D_00307D6C, D_002EDCD0, D_00307CF8;
  extern float D_001D27B8, D_001D27B0, D_001D4DFC, D_001D3200, D_001D27D4, D_001D4DF8;
- extern int D_00307DF8;
+ extern int g_player;
  int func_00110060(...), func_0012F7A0(...), func_0012E6D0(...);
  int func_0012ECA0(char *, float);
  float func_00131210(float), func_0012E940(...), func_0012E8C0(...), func_00131610(float, float);
@@ -259,9 +268,9 @@ unsigned _func_00047960(int p1, float *p2, float p3, float p4, unsigned char fla
  if (p3 == D_001D27B8) lim = z3 + z3;
  r = 0;
  func_00110060(*(int *)(p1 + 0x2c), m90);
- func_00110060(*(int *)(D_00307DF8 + 0x2c), m50);
+ func_00110060(*(int *)(g_player + 0x2c), m50);
  ((int *)va)[0] = *(int *)(p1 + 0xe8); ((int *)va)[2] = *(int *)(p1 + 0xf0);
- ((int *)vb)[0] = *(int *)(D_00307DF8 + 0xe8); ((int *)vb)[1] = *(int *)(D_00307DF8 + 0xec); ((int *)vb)[2] = *(int *)(D_00307DF8 + 0xf0);
+ ((int *)vb)[0] = *(int *)(g_player + 0xe8); ((int *)vb)[1] = *(int *)(g_player + 0xec); ((int *)vb)[2] = *(int *)(g_player + 0xf0);
  ((int *)va)[1] = *(int *)(p1 + 0xec);
  va[1] = 0; 
  func_0012F7A0(va, m90);
@@ -272,7 +281,7 @@ unsigned _func_00047960(int p1, float *p2, float p3, float p4, unsigned char fla
  dist = func_0012E940(d);
  func_0012ECA0(d, D_001D27B0 / dist);
  dot = func_0012E8C0(m70, d);
- if (**(int **)(D_00307DF8 + 0x110) == 5 && (flags & 1)) y2 = 0;
+ if (**(int **)(g_player + 0x110) == 5 && (flags & 1)) y2 = 0;
  if ((flags & 2) && va[1] < ang) y2 = 0;
  if ((flags & 4) && ang < va[1]) y2 = 0;
  va[1] = 0; vb[1] = 0;
@@ -282,7 +291,7 @@ unsigned _func_00047960(int p1, float *p2, float p3, float p4, unsigned char fla
   float q = func_00131610(y2, len);
   if (q < D_001D4DFC) r = 0x20;
  } else r = 0x20;
- if ((flags & 8) || !func_00011D20(D_00307DF8)) {
+ if ((flags & 8) || !func_00011D20(g_player)) {
   if (r) {
    if ((flags & 0x20) || D_001D3200 < dot) {
     if (dist < z3) r |= 4;
@@ -299,20 +308,25 @@ unsigned _func_00047960(int p1, float *p2, float p3, float p4, unsigned char fla
 }
 float __cdecl _func_00047C90(int a, float f, int *out)
 {
-    int _func_00110060(...), _func_0012F7A0(...), _func_0012E6D0(...), _func_0012ED20(...);
+    int _func_00110060(...), _func_0012F7A0(...), _func_0012E6D0(...);
+    void _func_0012ED20(int *, float *, float);
     float _func_0012E940(...);
-    extern int _D_00307DF8;
+    extern int g_player;
     extern float _D_001D27B0;
-    int m1[16], m2[16], v[3];
-    int p[4], q[4];
     float len;
+    __declspec(align(16)) float p[4];
+    __declspec(align(16)) float q[4];
+    __declspec(align(16)) float v[4];
+    __declspec(align(16)) float m1[16];
+    __declspec(align(16)) float m2[16];
     _func_00110060(*(int *)(a+0x2c), m1);
-    _func_00110060(*(int *)(_D_00307DF8+0x2c), m2);
-    p[0]=*(int *)(a+0xe8);p[1]=*(int *)(a+0xec);p[2]=*(int *)(a+0xf0);p[3]=0;
-    q[0]=*(int *)(_D_00307DF8+0xe8);q[1]=*(int *)(_D_00307DF8+0xec);q[2]=*(int *)(_D_00307DF8+0xf0);q[3]=0;
+    _func_00110060(*(int *)(g_player+0x2c), m2);
+    p[0]=*(float *)(a+0xe8);p[1]=*(float *)(a+0xec);p[2]=*(float *)(a+0xf0);
+    q[0]=*(float *)(g_player+0xe8);q[1]=*(float *)(g_player+0xec);q[2]=*(float *)(g_player+0xf0);
+    p[3]=0.0f;q[3]=0.0f;
     _func_0012F7A0(p, m1);
     _func_0012F7A0(q, m2);
-    ((float *)q)[1] = ((float *)q)[1] - f;
+    q[1] = q[1] - f;
     _func_0012E6D0(v, q, p);
     len = _func_0012E940(v);
     if (out) _func_0012ED20(out, v, _D_001D27B0 / len);
@@ -350,18 +364,24 @@ void __cdecl _func_00047DA0(int *out, int *list, int a2, int a3, int a4, int d)
 
 void __cdecl _func_00047E40(float *src, float *dst, float limit)
 {
-    int _func_00131060(...), _func_00130DD0(...);extern float _D_001D27B8;
+    int _func_00131060(...); int _func_00130DD0(float *, float *, float *, float);extern float _D_001D27B8;
     float out[3], local[4];
-    _func_00131060(dst,src,local);
-    if(local[3] != _D_001D27B8) {
-        if(local[3] <= _D_001D27B8) {
-            if(local[3] < -limit) local[3]=-limit;
-            else {dst[0]=src[0];dst[1]=src[1];dst[2]=src[2];return;}
-        } else if(limit < local[3]) local[3]=limit;
-        else {dst[0]=src[0];dst[1]=src[1];dst[2]=src[2];return;}
-        _func_00130DD0(out,dst,src,local[3]);
+    _func_00131060(src,dst,local);
+    float a = _D_001D27B8, b = local[3];
+    if(a != b) {
+        if(local[3] > _D_001D27B8) {
+            if(!(local[3] > limit)) goto copy;
+            local[3]=limit;
+        } else {
+            if(!(local[3] < -limit)) goto copy;
+            local[3]=-limit;
+        }
+        _func_00130DD0(out,dst,local,local[3]);
         dst[0]=out[0];dst[1]=out[1];dst[2]=out[2];
+        return;
     }
+copy:
+    dst[0]=src[0];dst[1]=src[1];dst[2]=src[2];
 }
 
 void _func_00047F00(int self, int obj, float *pos, float dy, int p5, float lim, int p7)

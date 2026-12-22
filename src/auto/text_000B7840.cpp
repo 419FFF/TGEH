@@ -33,7 +33,7 @@ float _func_000B7840(float a, float b)
 unsigned char func_000B7950(char *param)
 {
   extern float D_001D6744, D_001D27B8;
-  extern char *D_00307DF8;
+  extern char *g_player;
   extern char *D_00314240;
   int func_00110060(...);
   int func_0012E6D0(...);
@@ -51,7 +51,7 @@ unsigned char func_000B7950(char *param)
   step = (float)((double)*(float *)(param + 0x120) * (double)D_001D6744);
   result = 0;
   func_00110060(*(int *)(param + 4), mat1);
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), mat2);
+  func_00110060(*(int *)(g_player + 0x2c), mat2);
   func_0012E6D0(diff, mat2 + 0x30, mat1 + 0x30);
   t = (float)func_000B7840(*pa, func_00131610(diff[0], diff[2]));
   if (t > (double)D_001D27B8) {
@@ -135,7 +135,7 @@ void func_000B7AE0(char *param)
 
 void func_000B7C50(int arg)
 {
-  extern int D_00307DF8, D_003142F0, D_00314240, D_003142E0, D_0031405C;
+  extern int g_player, D_003142F0, D_00314240, D_003142E0, D_0031405C;
   extern float D_001D313C, D_001D342C, D_001E461C, D_001D35F8, D_001D2BF8, D_001D35FC, D_001D27B8;
   extern char D_001D8F64, D_001D8F58;
   void func_0012E6D0(float *, char *, char *);
@@ -208,7 +208,7 @@ void func_000B7C50(int arg)
       D_0031405C = 0;
     }
   }
-  func_00110060(*(int *)(D_00307DF8 + 0x2c), mat1);
+  func_00110060(*(int *)(g_player + 0x2c), mat1);
   *(int *)&oldy = *(int *)&mat1[13];
   *(int *)&mat1[13] = *(int *)&vec[1];
   d = func_0012E7B0(&mat1[12], vec);
@@ -223,7 +223,7 @@ void func_000B7C50(int arg)
   if (func_000400F0() == 0 && (double)oldy < vec[1] && (double)d < D_001D35F8 && *(char *)(g + 0x1a81) != 0) {
     D_003142F0 = D_003142F0 + 1;
     if (D_003142F0 > 5) {
-      int *e = (int *)(D_00307DF8 + 0x150);
+      int *e = (int *)(g_player + 0x150);
       *(char *)(e + 9) = 1;
       e[6] = 0x3f800000;
       e[4] = *(int *)(g + 0x170);

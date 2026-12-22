@@ -43,7 +43,7 @@ void func_0001DFA0(int param_1)
 {
   extern float D_001D27B8, D_001E461C, D_001D27EC, D_001D288C, D_001D280C, D_001D314C, D_001D27FC, D_001D313C;
   extern char D_00307D6C, D_002EDCD0, D_0000FFFF, D_001D3140;
-  extern int D_00307DF8;
+  extern int g_player;
   float func_00011D40(...);
   int func_00028B40(...);
   int func_00103990(...);
@@ -144,12 +144,12 @@ void func_0001DFA0(int param_1)
       func_00103990(*(int *)(s + 0x270), 1);
     }
   } else if (st != 0x81 && st != 0x82 && st != 0x83 && D_00307D6C == 0 && D_002EDCD0 == 0) {
-    func_001100A0(*(int *)(D_00307DF8 + 0x2c), &m1);
+    func_001100A0(*(int *)(g_player + 0x2c), &m1);
     func_001100A0(*(int *)(param_1 + 0x2c), &m2);
     func_0012E6D0(d, m1 + 0x30, m2 + 0x30);
     r = *(float *)(s + 0x74);
     if (func_0012E9D0(d) < r * r) {
-      pl = *(int **)(D_00307DF8 + 0x110);
+      pl = *(int **)(g_player + 0x110);
       if (*pl != 0x4a && *pl != 0x4b && *pl != 0x33) {
         *pl = 0x4a;
         pl[0xdc] = *func_0009C7A0(param_1, &D_001D3140, 0);
@@ -208,16 +208,16 @@ void func_0001E4C0(int param_1)
 
 void __fastcall func_0001E500(void *p)
 {
- unsigned int *q = (unsigned int *)((char *)p + 0x17c);
- q[0] = 0;
- q[1] = 0x3f800000;
- q[2] = 0;
- q[3] = 0;
- q[4] = 0;
- q[5] = 0;
- q[6] = 0;
- q[7] = 0;
- q[8] = 0x3f800000;
- q[9] = 0;
+ float *q = (float *)((char *)p + 0x17c);
+ *(int*)&q[0] = 0;
+ *(int*)&q[1] = 0x3f800000;
+ *(int*)&q[2] = 0;
+ *(int*)&q[3] = 0;
+ *(int*)&q[4] = 0;
+ *(int*)&q[5] = 0;
+ *(int*)&q[6] = 0;
+ *(int*)&q[7] = 0;
+ *(int*)&q[8] = 0x3f800000;
+ *(int*)&q[9] = 0;
 }
 

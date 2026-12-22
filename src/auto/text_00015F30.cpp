@@ -26,6 +26,280 @@ struct Mover {
 };
 
 #pragma optimize("y", on)
+#pragma optimize("y", on)
+void func_00015F30(char *a)
+{
+  extern char *g_player;
+  extern float D_001E461C;
+  extern char D_001D2968[], D_001D2A8C[];
+  void func_00110060(int, float *);
+  void func_0012F7A0(float *, float *);
+  float *func_0009C7A0(char *, char *, int);
+  void func_000A22B0(char *, int, float, float, float, float);
+  float func_0012EA60(float *);
+  float func_00047510(float, float);
+  unsigned int func_00047960(char *, char *, int, int, int, int);
+  int func_000A2370(char *);
+  void func_0012F5B0(float *, float *, float *);
+  void func_0012E590(float *, float *);
+  void func_001105E0(int, float *, int);
+  void func_00110000(int);
+  void func_00047DA0(char *, unsigned int *, float, int, float, float *);
+  int func_000492F0(char *, float *, float *);
+  void func_00045D00(char *, float *);
+  void func_00045C20(char *, int, int);
+  int func_000463C0(char *, float *, float);
+  void func_00046F90(char *, float, float, float, float, int);
+  char func_000471B0(char *, float *, int);
+  char func_00011D20(char *);
+  void func_0012E6D0(float *, float *, float *);
+  float func_0012E9D0(float *);
+  float func_0012E940(float *);
+  void func_0012ECA0(float *, float);
+  float func_0012E8C0(float *, float *);
+  void func_00045CC0(char *, float *);
+  int func_000461D0(char *, char *);
+  void func_001100A0(int, int *);
+  char func_00045E00(char *, char *, float *, int, float, int, float, int);
+  void func_0007A4D0(char *, char *);
+  void func_00110330(int, int);
+  void func_0007A5C0(int, char *);
+  void func_0009D3E0(char *);
+  char func_00048AE0(char *, float *, float *);
+  void func_000475E0(float *, float *, float *, float, int);
+  void func_00047F00(char *, float *, float *, int, int, float, int);
+  void func_00015DA0(char *, Mover *);
+  void func_000476A0(char *, float *, float *);
+  __declspec(align(16)) float camMtx[16];
+  __declspec(align(16)) float m[16];
+  __declspec(align(16)) float out[16];
+  float m2[16];
+  float cam[3];
+  float v[4];
+  float w[4];
+  Mover *s;
+  float *anim;
+  float step;
+  float target;
+  char manual;
+  unsigned int i;
+  int best;
+  int off;
+  float bestDot;
+  float d;
+  int node;
+
+  func_00110060(*(int *)(g_player + 0x2c), camMtx);
+  cam[0] = *(float *)(g_player + 0xe8);
+  cam[1] = *(float *)(g_player + 0xec);
+  cam[2] = *(float *)(g_player + 0xf0);
+  func_0012F7A0(cam, camMtx);
+  s = *(Mover **)(a + 0x110);
+  target = s->pos[1];
+  step = *s->speedB * 0.5f;
+  manual = 0;
+  switch (s->state) {
+  case 0:
+    anim = func_0009C7A0(a, D_001D2968, 0);
+    func_000A22B0(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
+    s->state = 1;
+    func_00110060(*(int *)(a + 0x2c), m);
+    v[0] = *(float *)(a + 0xe8);
+    v[2] = *(float *)(a + 0xf0);
+    v[1] = 0.0f;
+    func_0012F7A0(v, m);
+    s->pos[2] = v[2];
+    s->pos[0] = v[0];
+    s->pos[1] = v[1];
+    w[0] = m[8];
+    w[2] = m[10];
+    w[1] = 0.0f;
+    func_0012EA60(w);
+    s->dist = func_00047510(w[0], w[2]);
+    target = s->pos[1];
+  case 1:
+    if (func_00047960(a, s->unk14, 0, 0, 0, 0) & 2)
+      s->state = 2;
+    if (a[0x174]) {
+      s->state = 2;
+      a[0x174] = 0;
+    }
+    break;
+  case 2:
+    anim = func_0009C7A0(a, D_001D2A8C, 0);
+    func_000A22B0(a + 0x64, 1, anim[0], anim[1], anim[2], 0.2f);
+    s->state = 3;
+    break;
+  case 3:
+    if (func_000A2370(a + 0x64))
+      break;
+    func_00110060(*(int *)(a + 0x2c), m);
+    func_0012F5B0(v, s->dir, m);
+    func_0012E590(&m[12], v);
+    anim = s->anim0;
+    func_000A22B0(a + 0x64, 2, anim[0], anim[1], anim[2], 0);
+    func_001105E0(*(int *)(a + 0x2c), m, 0);
+    func_00110000(*(int *)(a + 0x2c));
+    s->state = 4;
+    v[0] = *(float *)(a + 0xe8);
+    v[2] = *(float *)(a + 0xf0);
+    v[1] = 0.0f;
+    func_0012F7A0(v, m);
+    s->pos[0] = v[0];
+    s->pos[1] = v[1];
+    s->pos[2] = v[2];
+  case 4:
+    s->state = 5;
+    func_00047DA0(s->unk40, s->list, s->speed * 0.5f, -2, *s->speedB, s->pos);
+  case 5:
+    if (func_00047960(a, s->unk14, 0, 0, 2, 0) & 3) {
+      float *pos = s->pos;
+      func_00045CC0(s->path, pos);
+      func_00045D00(s->path, pos);
+      func_00045C20(s->path, 1, 0);
+      if (*s->path) {
+        s->saved[0] = pos[0];
+        s->saved[1] = pos[1];
+        s->saved[2] = pos[2];
+        if (func_000463C0(s->path, cam, s->radius) == 0) {
+          func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
+          anim = s->anim1;
+          func_000A22B0(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
+          s->state = 6;
+        }
+      }
+    }
+    func_000476A0(s->unk40, s->pos, &s->dist);
+    target = s->unkA4;
+    break;
+  case 6:
+    step = *s->speedA * 0.5f;
+    manual = 1;
+    if (func_000492F0(s->path, s->pos, &s->dist)) {
+      func_00045D00(s->path, s->pos);
+      func_00045C20(s->path, 1, 0);
+      if (func_000463C0(s->path, cam, s->radius) == 0)
+        func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
+      else
+        s->state = 7;
+    }
+    if (!func_000471B0(s->path, s->pos, 0))
+      break;
+    if (!func_00011D20(g_player)) {
+      func_00110060(*(int *)(a + 0x2c), m2);
+      func_00110060(*(int *)(g_player + 0x2c), m);
+      func_0012E6D0(v, &m2[12], &m[12]);
+      if (s->radius * s->radius <= func_0012E9D0(v))
+        break;
+    }
+    goto lost;
+  case 7:
+    func_00110060(*(int *)(a + 0x2c), m);
+    best = -1;
+    bestDot = -2.0f;
+    for (i = 0, off = 0; i < s->list[0]; i++, off += 16) {
+      func_0012E6D0(v, (float *)(s->list[1] + off), &m[12]);
+      d = func_0012E940(v);
+      if (d < (float)*(int *)(s->path + 0xc) * *(float *)(s->unk24 + 0x74) * 0.5f) {
+        float dot;
+        func_0012ECA0(v, 1.0f / d);
+        dot = func_0012E8C0(v, &m[8]);
+        if (dot > bestDot) {
+          bestDot = dot;
+          best = i;
+        }
+      }
+    }
+    if (best != -1)
+      func_00045CC0(s->path, (float *)(s->list[1] + best * 16));
+    func_00045D00(s->path, s->pos);
+    func_00045C20(s->path, 1, 0);
+    if (func_000461D0(s->path, s->path + 0xf0) == 0) {
+      s->state = 8;
+      func_00046F90(s->path, *s->speedB, D_001E461C, s->speed, 3.4028235e38f, 0);
+      anim = s->anim0;
+      func_000A22B0(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
+      func_000492F0(s->path, s->pos, &s->dist);
+    } else {
+      func_00045D00(s->path, s->pos);
+      func_00045CC0(s->path, s->saved);
+      func_00045C20(s->path, 0, 0);
+      func_001100A0(*(int *)(a + 0x2c), &node);
+      anim = s->anim0;
+      func_000A22B0(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
+      s->state = func_00045E00(s->path, s->unkC8, s->pos, node + 0x20, *s->speedB, 0, s->speed, 0) ? 12 : 4;
+    }
+    break;
+  case 8:
+    target = *(float *)(s->path + 0xf4);
+    if (func_000492F0(s->path, s->pos, &s->dist) == 2)
+      s->state = 4;
+    break;
+  case 9:
+    if (func_000A2370(a + 0x64))
+      break;
+    func_00045D00(s->path, s->pos);
+    func_00045C20(s->path, 1, 0);
+    if (func_000463C0(s->path, cam, s->radius) == 0) {
+      anim = s->anim1;
+      func_000A22B0(a + 0x64, 2, anim[0], anim[1], anim[2], 0.1f);
+      func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
+      s->state = 6;
+      break;
+    }
+    goto lost;
+  case 10:
+    manual = 1;
+    if (!a[0x175]) {
+      s->state = 11;
+      func_0007A4D0(a, a);
+      func_00110330(*(int *)(a + 0x2c), 0);
+      s->timer = 2.0f;
+    }
+    break;
+  case 11:
+    manual = 1;
+    if (s->timer > 0.0f) {
+      s->timer -= D_001E461C;
+      if (s->timer <= 0.0f) {
+        func_0007A5C0(*(int *)(a + 0x2c), a);
+        s->timer = -1.0f;
+        func_0009D3E0(a);
+        *(unsigned short *)(a + 0x10) = (*(unsigned short *)(a + 0x10) & 0xff7f) | 0x100;
+      }
+    }
+    break;
+  case 12:
+    if (!func_00048AE0(s->unkC8, s->pos, &s->dist))
+      break;
+  lost:
+    s->state = 7;
+    break;
+  }
+  v[0] = *(float *)(a + 0xe8);
+  v[2] = *(float *)(a + 0xf0);
+  v[1] = 0.0f;
+  func_000475E0(out, v, s->pos, s->dist, 0);
+  step = D_001E461C * step;
+  if (manual) {
+    func_00047F00(a, out, s->pos, *s->unk10, 0, step, 0);
+  } else {
+    float y = s->pos[1] - step;
+    if (y > target) {
+      s->pos[1] = y;
+    } else {
+      y = step + s->pos[1];
+      if (y < target)
+        s->pos[1] = y;
+      else
+        s->pos[1] = target;
+    }
+  }
+  func_001105E0(*(int *)(a + 0x2c), out, 1);
+  if (a[0x174])
+    func_00015DA0(a, s);
+}
+
 void _func_00016940(int param_1) { extern int D_00307D10; int _func_000487A0(int,int); int _func_00116FB0(int); int object=*(int *)(param_1+0x110); _func_000487A0(D_00307D10,*(int *)(object+0x3c)); _func_00116FB0(object); }
 
 #pragma optimize("y", on)
@@ -34,7 +308,7 @@ void _func_00016970(int *param_1) { extern char D_001D2B20,D_001D2B18,D_001D2B10
 void _func_000169D0(int param_1)
 {
   extern char D_001D2B50, D_001D2B40, D_001D2B30, D_001D2B28;
-  extern int D_002EB030, D_002EB038, D_002EB03C, D_002EB040, D_002EB068, D_00324AFC, D_00307DF8;
+  extern int D_002EB030, D_002EB038, D_002EB03C, D_002EB040, D_002EB068, D_00324AFC, g_player;
   extern char D_002EB054, D_002EB06C, D_002EB06D;
   extern float D_002EB034, D_00307DB4, D_001D2808;
   int _func_0006B5A0(int, char *);
@@ -70,9 +344,9 @@ void _func_000169D0(int param_1)
   D_002EB038 = 0;
   D_002EB054 = 1;
   if (D_002EB06C) {
-    D_002EB03C = *_func_0009C7A0(D_00307DF8, &D_001D2B40, 0);
-    D_002EB040 = *_func_0009C7A0(D_00307DF8, &D_001D2B30, 0);
-    _func_00110060(*(int *)(D_00307DF8 + 0x2c), m2);
+    D_002EB03C = *_func_0009C7A0(g_player, &D_001D2B40, 0);
+    D_002EB040 = *_func_0009C7A0(g_player, &D_001D2B30, 0);
+    _func_00110060(*(int *)(g_player + 0x2c), m2);
     _func_0012F610(&D_002EB038, m2);
   } else {
     D_002EB03C = 0x41a00000;

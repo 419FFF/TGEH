@@ -225,7 +225,7 @@ void func_000135A0(char *a)
 void _func_00013650(int param_1)
 {
   extern float D_001E461C;
-  extern int D_00307DF8;
+  extern int g_player;
   extern char D_001E3628;
   extern void (*D_001E3698)(int);
   int func_000A2370(...);
@@ -257,7 +257,7 @@ void _func_00013650(int param_1)
       if (v > (long double)*(float *)(param_1 + 0x114)) {
         func_0007A5C0(*(int *)(param_1 + 0x2c), param_1);
         *(int *)(param_1 + 0x114) = 0xbf800000;
-        if (param_1 != D_00307DF8) {
+        if (param_1 != g_player) {
           fn = *(void (**)(int))(&D_001E3628 + *(unsigned char *)(param_1 + 0x15) * 12);
           if (fn)
             fn(param_1);
@@ -286,7 +286,7 @@ void func_00013790(int param_1)
   int func_00088A50(...);
   int func_0009D280(...);
   int func_000F8FA0(...);
-  extern int D_00307DF8, D_00308158, D_003251D4;
+  extern int g_player, D_00308158, D_003251D4;
   extern char D_001E3628, D_001E3620;
   unsigned int uVar7, local_54;
   int iVar3, iVar5, iVar6;
@@ -344,7 +344,7 @@ void func_00013790(int param_1)
   func_0009D280(param_1);
   bVar9 = *(unsigned char *)(param_1 + 0x15);
   uVar7 = bVar9;
-  if (param_1 != D_00307DF8 || uVar7 == 0x15 || uVar7 == 0) {
+  if (param_1 != g_player || uVar7 == 0x15 || uVar7 == 0) {
     int f = *(int *)(&D_001E3628 + *(unsigned char *)(param_1 + 0x15) * 0xc);
     if (f != 0)
       ((void (*)(int))f)(param_1);

@@ -64,7 +64,7 @@ extern char D_001D2B50, D_002EDDE8, D_001D4D0C, D_001D4D00, D_002EDC70;
 extern float D_002EE848, D_002EE84C, D_002EEA88, D_002EEA8C, D_002EEA90;
 extern int D_002EE850;
 extern int D_003080B8[16];
-extern int D_00307DF8, D_003227D0, D_003080FC;
+extern int g_player, D_003227D0, D_003080FC;
 extern float D_001E461C, D_001D27EC, D_001D27B8, D_001D27B0, D_001D2B64, D_00307DB4, D_002EEA9C, D_001D3B18, D_001E3A48, D_001D2808, D_001D29F4, D_001D290C;
 extern char D_002EE758, D_00307CF8, D_002EEAAC, D_002EDDA0;
 extern unsigned char D_0031151C, D_00311512;
@@ -102,7 +102,7 @@ void _func_00042590(int a)
     memset(D_003080B8, 0, sizeof(D_003080B8));
     D_002EEA8C = y;
     D_002EEA90 = y;
-    s = *(int **)(D_00307DF8 + 0x110);
+    s = *(int **)(g_player + 0x110);
     s[0x2c] = 0;
     s[0x2d] = 0;
     s[0x2e] = 0;
@@ -115,7 +115,7 @@ void _func_00042590(int a)
     }
     func_000696A0(s + 0x10, 500.0f, &D_002EDDE8, a);
     if (func_0008F2E0())
-        func_0008F200(D_00307DF8, &D_002EDDE8);
+        func_0008F200(g_player, &D_002EDDE8);
     old = s[0];
     switch (old) {
     case 2: func_000303F0(a, s);
@@ -223,8 +223,8 @@ void _func_00042590(int a)
             goto clear_timer;
         if (b[10] != 10) {
             s[0x81] = 0;
-            if (b[4] != 0 && (((float *)b)[7] != 0.0f || ((float *)b)[6] != 0.0f))
-                func_00103990(func_001031C0(D_00307DF8, &D_001D4D0C), 0);
+            if (b[4] != 0 && (((float *)b)[7] != D_001D27B8 || ((float *)b)[6] != D_001D27B8))
+                func_00103990(func_001031C0(g_player, &D_001D4D0C), 0);
         }
         o = b[4];
         switch (o ? *(unsigned char *)(o + 0x13) : 0) {
@@ -232,7 +232,7 @@ void _func_00042590(int a)
             *((char *)s + 0x1a1) = 1;
             break;
         case 0x21:
-            if (((float *)b)[7] != 0.0f) {
+            if (((float *)b)[7] != D_001D27B8) {
                 if (!(D_00311512 & 2))
                     func_000A4010(D_0031151C - (unsigned char)(unsigned int)((float *)b)[7]);
                 func_000ECB20(0, 60.0f, 0.2f);
@@ -354,7 +354,7 @@ void _func_00042590(int a)
                     if (*((char *)s + 0x1a0))
                         break;
                     o = *(int *)(a + 0x160);
-                    if (o != 0 && *(char *)(o + 0x15) == 0x41 && *(float *)(a + 0x168) != 0.0f)
+                    if (o != 0 && *(char *)(o + 0x15) == 0x41 && *(float *)(a + 0x168) != D_001D27B8)
                         break;
                     func_0012ED20(s + 0x53, s + 0xc, -300.0f);
                     o = *(int *)(a + 0x160);

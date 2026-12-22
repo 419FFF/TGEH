@@ -24,7 +24,7 @@ void func_00021430(int param_1, char param_2)
 void func_00021500(int o)
 {
  extern float D_001D27B8,D_001E461C,D_001D32C8,D_001D32C4,D_001D27B0;
- extern char D_001D32A0; extern int D_00307DF8;
+ extern char D_001D32A0; extern int g_player;
  int func_00110330(...); int *func_0009C7A0(...); float func_00131760(...);
  int func_0012ED20(void *,void *,float); int func_0012E590(...),func_0012F120(...),func_0012FE20(...),func_001105E0(...);
  char func_00012360(...); int func_00021410(...),func_00020D20(...),func_00110000(...),func_000A2370(...); int func_00088A50(int,float,int);
@@ -58,7 +58,7 @@ void func_00021500(int o)
  func_001105E0(*(int*)(o+0x2c),m,1);
  func_0012ED20(w,(void*)(o+0x30),1.05f);
  if(func_00012360(o,o+0xe8,*(int*)(o+0xf4),m,(int)(long double)**(float**)(s+46))) {
- *(int*)(D_00307DF8+0x178)=1;
+ *(int*)(g_player+0x178)=1;
  if(s[48]) func_00021410(o);
  }
  if((double)f[39]<=(double)f[44]) func_00021430(o,0);
@@ -315,26 +315,23 @@ void func_00021F20(int param_1)
   int func_00110060(...);
   int func_001105E0(...);
   extern int D_00313B60;
-  int iVar1;
-  float *local_6c;
-  float local_68;
-  float local_64;
-  float local_60;
-  float local_54;
-  char local_50[48];
-  float local_20;
-  float local_1c;
-  float local_18;
-  iVar1 = *(int *)(param_1 + 0x110);
-  func_001100A0(D_00313B60, &local_6c);
-  local_54 = local_6c[2] * *(float *)(iVar1 + 0x7c) + local_6c[6] * *(float *)(iVar1 + 0x80) + local_6c[10] * *(float *)(iVar1 + 0x84) + local_6c[14];
-  local_68 = local_6c[0] * *(float *)(iVar1 + 0x7c) + local_6c[4] * *(float *)(iVar1 + 0x80) + local_6c[8] * *(float *)(iVar1 + 0x84) + local_6c[12] - *(float *)(iVar1 + 0x70);
-  local_64 = local_6c[1] * *(float *)(iVar1 + 0x7c) + local_6c[5] * *(float *)(iVar1 + 0x80) + local_6c[9] * *(float *)(iVar1 + 0x84) + local_6c[13] - *(float *)(iVar1 + 0x74);
-  local_60 = local_54 - *(float *)(iVar1 + 0x78);
-  func_00110060(*(int *)(param_1 + 0x2c), local_50);
-  local_20 = local_68 * *(float *)(iVar1 + 0x6c) + *(float *)(iVar1 + 0x70);
-  local_1c = local_64 * *(float *)(iVar1 + 0x6c) + *(float *)(iVar1 + 0x74);
-  local_18 = local_60 * *(float *)(iVar1 + 0x6c) + *(float *)(iVar1 + 0x78);
-  func_001105E0(*(int *)(param_1 + 0x2c), local_50, 0);
+  float *m;
+  float d[3];
+  float p[3];
+  __declspec(align(16)) float out[16];
+  float *s = *(float **)(param_1 + 0x110);
+  func_001100A0(D_00313B60, &m);
+  float *v = s + 0x1f;
+  p[0] = m[8] * v[2] + m[4] * v[1] + m[0] * v[0] + m[12];
+  p[1] = m[9] * v[2] + m[5] * v[1] + m[1] * v[0] + m[13];
+  p[2] = m[10] * v[2] + m[6] * v[1] + m[2] * v[0] + m[14];
+  d[0] = p[0] - s[0x1c];
+  d[1] = p[1] - s[0x1d];
+  d[2] = p[2] - s[0x1e];
+  func_00110060(*(int *)(param_1 + 0x2c), out);
+  out[12] = d[0] * s[0x1b] + s[0x1c];
+  out[13] = d[1] * s[0x1b] + s[0x1d];
+  out[14] = d[2] * s[0x1b] + s[0x1e];
+  func_001105E0(*(int *)(param_1 + 0x2c), out, 0);
 }
 

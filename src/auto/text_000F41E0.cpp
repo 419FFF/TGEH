@@ -82,8 +82,8 @@ void func_000F41E0(void)
 int func_000F42D0(void)
 {
  extern int D_00324830; extern int D_00324828; extern float D_001D27B8;
- int i;
- for(i=0;i<D_00324830;i++){if(D_001D27B8==*(float*)(D_00324828+i*0x30+0x20))return D_00324828+i*0x30;}return 0;
+ int i; float *p;
+ i=0;if(0<D_00324830){p=(float *)(D_00324828+0x20);do{if(D_001D27B8==*p)return i*0x30+D_00324828;i++;p+=0xc;}while(i<D_00324830);}return 0;
 }
 
 void func_000F4320(void)
@@ -125,12 +125,16 @@ void func_000F4390(undefined4 param_1, undefined4 *param_2, undefined4 param_3, 
  if (D_00324824 != D_00324838) {
   float f = D_001D27B0 / param_4;
   S_F4390 *p = &D_00324834[D_00324838];
-  p->a = param_1; p->v[0] = param_2[0]; p->v[1] = param_2[1]; p->v[2] = param_2[2];
+  p->a = param_1;
+  p->v[0] = param_2[0];
+  p->v[1] = param_2[1];
+  p->v[2] = param_2[2];
   p->x18 = f * D_001D2B64;
   p = &D_00324834[D_00324838];
   p->x14 = func_00131760() * p->x18;
-  p->x10 = 0; p->x20 = 0;
-  D_00324838++;
+  p->x10 = 0;
+  p->x20 = 0;
+  D_00324838 = D_00324838 + 1;
  }
 }
 
@@ -368,23 +372,23 @@ void func_000F49A0(void)
 
 void func_000F49D0(int name, char activate)
 {
- extern int D_00307DF8,D_003080B0,D_00307D00,D_00307CFC,D_002EED64;
+ extern int g_player,D_003080B0,D_00307D00,D_00307CFC,D_002EED64;
  extern unsigned int D_00325160,D_003251C8,D_00325214,D_00325220,D_00325200,D_003251C4,D_00325150,D_003251AC;
  extern int D_00325218;
  extern char D_001D46D8,D_001D734C,D_001D42F0,D_001DCE44;
  int func_0009C590(...),func_00012D60(...),func_000F8FA0(...),func_0009D640(...),func_00110060(...),func_0009D3E0(...),func_00110420(...),func_0011B4F0(...),func_0009D280(...),func_0009D780(...),func_001105E0(...),func_00110000(...),func_00110480(...),func_0011BED0(...),func_0009BF40(...),func_0002FD50(...),func_000F9C00(...),func_000FA750(...);
  __declspec(align(16)) char matrix[64];
  int root;
- if(D_00307DF8){
-  if(D_00307DF8==D_003080B0){
+ if(g_player){
+  if(g_player==D_003080B0){
    int o=func_0009C590(&D_001D46D8);
    if(*(char*)(o+0x15)==0x1d)func_00012D60(o,0);
   }
-  func_00012D60(D_00307DF8,0);
-  func_000F8FA0(D_00307DF8);
-  func_0009D640(D_00307DF8);
-  func_00110060(*(int*)(D_00307DF8+0x2c),matrix);
-  root=**(int**)(*(int*)(D_00307DF8+0x2c)+0x2c);
+  func_00012D60(g_player,0);
+  func_000F8FA0(g_player);
+  func_0009D640(g_player);
+  func_00110060(*(int*)(g_player+0x2c),matrix);
+  root=**(int**)(*(int*)(g_player+0x2c)+0x2c);
  }else{
   int f=*(int*)(D_003080B0+0x2c);
   root=**(int**)(f+0x2c);
@@ -400,25 +404,25 @@ void func_000F49D0(int name, char activate)
  if(!func_0011B4F0(name,&D_001D734C))chosen=D_003080B0;
  else if(!func_0011B4F0(name,&D_001D42F0))chosen=D_00307D00;
  else chosen=D_00307CFC;
- D_00307DF8=chosen;
+ g_player=chosen;
  if(activate)func_0009D280(chosen);
- func_0009D780(D_00307DF8);
- func_001105E0(*(int*)(D_00307DF8+0x2c),matrix,0);
- func_00110000(*(int*)(D_00307DF8+0x2c));
- func_00110480(root,*(int*)(D_00307DF8+0x2c),8);
+ func_0009D780(g_player);
+ func_001105E0(*(int*)(g_player+0x2c),matrix,0);
+ func_00110000(*(int*)(g_player+0x2c));
+ func_00110480(root,*(int*)(g_player+0x2c),8);
  if(activate){
-  func_0011BED0();func_0009BF40(D_00307DF8);func_00012D60(D_00307DF8,0x15);func_0011BED0();func_0002FD50(D_00307DF8);
- }else func_00012D60(D_00307DF8,0x15);
- func_000F8FA0(D_00307DF8);
- func_000FA750(func_000F9C00(D_00307DF8,&D_001DCE44));
- D_002EED64=D_00307DF8;
+  func_0011BED0();func_0009BF40(g_player);func_00012D60(g_player,0x15);func_0011BED0();func_0002FD50(g_player);
+ }else func_00012D60(g_player,0x15);
+ func_000F8FA0(g_player);
+ func_000FA750(func_000F9C00(g_player,&D_001DCE44));
+ D_002EED64=g_player;
  unsigned int i=0;
  if(i<D_00325160)do{
   int e=*(int*)(D_00325218+i*4);
   unsigned int type=*(unsigned short*)(e+2);
   if(type==D_003251C8 || type==D_00325214 || type==D_00325220 || type==D_00325200 || type==D_003251C4 || type==D_00325150 || type==D_003251AC){
    int o=*(int*)(e+4);
-   if(o==D_003080B0 || o==D_00307D00 || o==D_00307CFC)*(int*)(e+4)=D_00307DF8;
+   if(o==D_003080B0 || o==D_00307D00 || o==D_00307CFC)*(int*)(e+4)=g_player;
   }
   i++;
  }while(i<D_00325160);

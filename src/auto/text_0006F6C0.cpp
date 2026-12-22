@@ -71,7 +71,7 @@ void func_0006F820(void)
 
 void func_0006F990(void)
 {
-    extern int D_00307DF8, D_001E3CD8, D_002FA080, D_002FA060, D_002FA058, D_002FA068, D_002FA078, D_002FA064;
+    extern int g_player, D_001E3CD8, D_002FA080, D_002FA060, D_002FA058, D_002FA068, D_002FA078, D_002FA064;
     extern int D_002FA06C, D_002FA070, D_002FA074, D_002FA07C, D_00313B60, D_00324AFC;
     extern char D_002FA05C, D_0000FFFF;
     int func_000688D0(...), func_0012F120(...), func_0012FE20(int, int, int, int);
@@ -85,7 +85,7 @@ void func_0006F990(void)
     unsigned int uVar7;
     unsigned short uVar3;
 
-    iVar5 = *(int *)(*(int *)(D_00307DF8 + 0x110) + 0x210);
+    iVar5 = *(int *)(*(int *)(g_player + 0x110) + 0x210);
     if (iVar5 != 0) {
         if (D_002FA05C == 0) {
             uVar3 = *(unsigned short *)(iVar5 + 0x20) & 1;
@@ -188,11 +188,11 @@ void func_0006FD40(void) {
 
 void func_0006FD50(int p) { extern int D_00308158; extern int D_002FA2CC; extern int D_002FA088[256]; extern int _func_0009CC90(int,int); int x=_func_0009CC90(D_00308158,p); D_002FA088[D_002FA2CC]=x; ++D_002FA2CC; }
 
-bool func_0006FD80(void) { extern int D_00307DF8; extern int D_002FA2CC; extern int D_002FA088[]; extern void _func_00110060(int, float *); extern void _func_0012E700(float *, float *, int); extern void _func_0012F810(float *, float *, int); extern float _func_00131210(float); __declspec(align(16)) float m[16]; __declspec(align(16)) float v[4]; __declspec(align(16)) float d[4]; int i; _func_00110060(*(int *)(D_00307DF8 + 0x2c), m); for (i = 0; i < D_002FA2CC; i++) { _func_0012E700(v, &m[12], D_002FA088[i] + 0x48); _func_0012F810(d, v, D_002FA088[i]); if (_func_00131210(d[0]) < *(float *)(D_002FA088[i] + 0x54) && _func_00131210(d[1]) < *(float *)(D_002FA088[i] + 0x58) && _func_00131210(d[2]) < *(float *)(D_002FA088[i] + 0x5c)) return true; } return false; }
+bool func_0006FD80(void) { extern int g_player; extern int D_002FA2CC; extern int D_002FA088[]; extern void _func_00110060(int, float *); extern void _func_0012E700(float *, float *, int); extern void _func_0012F810(float *, float *, int); extern float _func_00131210(float); __declspec(align(16)) float m[16]; __declspec(align(16)) float v[4]; __declspec(align(16)) float d[4]; int i; _func_00110060(*(int *)(g_player + 0x2c), m); for (i = 0; i < D_002FA2CC; i++) { _func_0012E700(v, &m[12], D_002FA088[i] + 0x48); _func_0012F810(d, v, D_002FA088[i]); if (_func_00131210(d[0]) < *(float *)(D_002FA088[i] + 0x54) && _func_00131210(d[1]) < *(float *)(D_002FA088[i] + 0x58) && _func_00131210(d[2]) < *(float *)(D_002FA088[i] + 0x5c)) return true; } return false; }
 
 void func_0006FE60(void)
 {
-    extern int D_00307DF8, D_003080F4, D_002FA2C4, D_002FA2C8, D_00307D04;
+    extern int g_player, D_003080F4, D_002FA2C4, D_002FA2C8, D_00307D04;
     extern int D_002FA0A8[], D_002FA0AC[];
     char func_00100D90(...);
     char func_00081290(...);
@@ -214,7 +214,7 @@ void func_0006FE60(void)
     int zero[4];
     if (!func_00100D90())
         return;
-    iVar1 = *(int *)(D_00307DF8 + 0x110);
+    iVar1 = *(int *)(g_player + 0x110);
     if (!func_00081290()) {
         if (D_003080F4 == 10 || (D_003080F4 >= 12 && D_003080F4 <= 14) || D_003080F4 == 0x200) {
             iVar1 = *(int *)(iVar1 + 0x234);
@@ -238,13 +238,13 @@ void func_0006FE60(void)
     D_002FA2C4 = func_0013A0A0(uVar3, 0x3f800000);
     func_00116820();
     (*(short *)(D_002FA0AC[uVar4 * 5 + D_002FA2C8] + 0x2a))--;
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), local_50);
+    func_00110060(*(int *)(g_player + 0x2c), local_50);
     zero[0] = zero[1] = zero[2] = zero[3] = 0;
-    if (*(int *)(D_00307DF8 + 0x114) == 1)
+    if (*(int *)(g_player + 0x114) == 1)
         *(int *)&scale = 0x3ecccccd;
     else {
         *(int *)&scale = 0x3f400000;
-        if (*(int *)(D_00307DF8 + 0x114) != 2)
+        if (*(int *)(g_player + 0x114) != 2)
             *(int *)&scale = 0x3f800000;
     }
     func_0013ABA0(D_002FA2C4, local_50);

@@ -40,7 +40,7 @@ extern int _D_001E4618;
 #pragma optimize("y", on)
 void _func_00027E00(void* arg)
 {
-    extern char *_D_00307DF8; extern float _D_001D37FC, _D_001D332C, _D_001D27B0, _D_001D290C, _D_001D2BF8, _D_001D3330, _D_001D27FC, _D_001D27EC, _D_001D37D0, _D_001D2B64, _D_001E461C, _D_001D2808, _D_00307DB4;
+    extern char *g_player; extern float _D_001D37FC, _D_001D332C, _D_001D27B0, _D_001D290C, _D_001D2BF8, _D_001D3330, _D_001D27FC, _D_001D27EC, _D_001D37D0, _D_001D2B64, _D_001E461C, _D_001D2808, _D_00307DB4;
     extern float *_D_002ED388; extern int _D_001D37EC; extern char _D_002ED358[]; extern char _D_002ED35C[]; extern char _D_002ED37F[];
     extern float *_D_002ED37C[]; extern char *_D_00324AFC; extern int _D_00325164; extern int _D_00313B54; extern float _D_002ED3E0[];
     void _func_001100A0(void*, void*); float _func_0012E870(void*, void*); float _func_0012EE40(void*, void*, void*);
@@ -53,7 +53,7 @@ void _func_00027E00(void* arg)
     float _func_0012E940(void*); void _func_0011C3E0(void*); char *_func_000F8F40(void*); void _func_0011C3B0(void*, void*, void*);
     char *p = (char*)arg;
     char *obj; char *a; char *b; float r; float f;
-    float v[3]; float w[3]; float m[16]; float o[3]; float pos[3]; float d;
+    float v[3]; float w[3]; __declspec(align(16)) float m[16]; float o[3]; float pos[3]; float d;
     unsigned int i; unsigned int x; int keep;
     if (*(int*)(p + 0x114) == (int)&_D_0000FFFF) _func_00027A70(p);
     obj = *(char**)(p + 0x2c);
@@ -74,8 +74,8 @@ void _func_00027E00(void* arg)
         if (*(int*)(p + 0x118) == 21) return;
         if (_D_0031151C) {
             _func_001100A0(*(char**)(p + 0x2c), &a);
-            _func_001100A0(*(char**)(_D_00307DF8 + 0x2c), &b);
-            r = *(float*)(_D_00307DF8 + 0x34);
+            _func_001100A0(*(char**)(g_player + 0x2c), &b);
+            r = *(float*)(g_player + 0x34);
             f = _func_0012E870(a + 0x30, b + 0x30);
         } else {
             f = _D_001D37FC;
@@ -83,16 +83,16 @@ void _func_00027E00(void* arg)
         }
         if (f <= r * r + _D_001D332C) {
             v[0] = *(float*)(b + 0x30);
-            v[1] = *(float*)(_D_00307DF8 + 0x44) + *(float*)(b + 0x34) - r;
+            v[1] = *(float*)(g_player + 0x44) + *(float*)(b + 0x34) - r;
             v[2] = *(float*)(b + 0x38);
             w[0] = 0.0f; w[1] = r + r; w[2] = 0.0f;
             if (_func_0012EE40(v, w, a + 0x30) <= _D_001D332C) {
                 x = *(int*)(p + 0x118);
                 if (x == 3) {
                     *_D_002ED388 += _D_001D27B0;
-                    x = **(int**)(_D_00307DF8 + 0x110);
+                    x = **(int**)(g_player + 0x110);
                     if (x != 0x11 && x != 0x13) _func_00027CE0(p);
-                    char *e = _func_000F9C00(_D_00307DF8, &_D_001D37EC);
+                    char *e = _func_000F9C00(g_player, &_D_001D37EC);
                     *(char**)(e + 0x20) = e + 0x5c;
                     *(char**)(e + 0x1c) = p;
                     _func_000FA660(e, 1);
@@ -261,17 +261,17 @@ done8:
         _func_001105E0(*(void**)(p + 0x2c), m, 0);
         return;
     case 9:
-        v[0] = *(float*)(_D_00307DF8 + 0xe8);
-        v[1] = *(float*)(_D_00307DF8 + 0xec);
-        v[2] = *(float*)(_D_00307DF8 + 0xf0);
-        _func_001100A0(*(void**)(_D_00307DF8 + 0x2c), &a);
+        v[0] = *(float*)(g_player + 0xe8);
+        v[1] = *(float*)(g_player + 0xec);
+        v[2] = *(float*)(g_player + 0xf0);
+        _func_001100A0(*(void**)(g_player + 0x2c), &a);
         _func_0012F7A0(v, a);
         obj = *(char**)(p + 0x2c);
         w[0] = *(float*)(obj + 0); w[1] = *(float*)(obj + 4); w[2] = *(float*)(obj + 8);
         _func_001100A0(obj, &b);
         _func_0012F7A0(w, b);
         d = _func_0012E7B0(v, w);
-        if (_func_0012E940(_D_00307DF8 + 0xf4) + *(float*)(*(char**)(p + 0x2c) + 0xd8) <= d) {
+        if (_func_0012E940(g_player + 0xf4) + *(float*)(*(char**)(p + 0x2c) + 0xd8) <= d) {
             _func_0011C3E0(p);
             _func_0011C3B0(_func_000F8F40(*(void**)(p + 0x2c)) + 0x2b8, p, p);
             for (i = 0; i < *(unsigned int*)(*(char**)(p + 0x1c) + 0x14); i++)
@@ -320,7 +320,36 @@ void func_00028960(void)
 }
 
 #pragma optimize("y", on)
-void _func_00028AE0(int param_1) { extern void func_0009D280(int); unsigned int count; if (*(int*)(param_1 + 0x114) != 6) return; func_0009D280(param_1); if (*(unsigned char*)(param_1 + 0x12) != 0x15) { *(int*)(param_1 + 0x114) = 7; return; } *(int*)(param_1 + 0x114) = 7; count = *(unsigned int*)(*(int*)(param_1 + 0x1c) + 0x14); if (count > 0U) { unsigned int i = 0; int offset = 0; do { *(unsigned short*)(*(int*)(param_1 + 0x28) + offset) = 0; ++i; offset += 0x40; count = *(unsigned int*)(*(int*)(param_1 + 0x1c) + 0x14); } while (i < count); } }
+void _func_00028AE0(int param_1)
+{
+  extern void func_0009D280(int);
+  unsigned int count;
+  if ((*((int *) (param_1 + 0x114))) != 6)
+  {
+    return;
+  }
+  func_0009D280(param_1);
+  if ((*((unsigned char *) (param_1 + 0x12))) != 0x15)
+  {
+    *((int *) (param_1 + 0x114)) = 7;
+    return;
+  }
+  *((int *) (param_1 + 0x114)) = 7;
+  count = *((unsigned int *) ((*((int *) (param_1 + 0x1c))) + 0x14));
+  if (count > 0U)
+  {
+    int offset = 0;
+    unsigned int i = 0;
+    do
+    {
+      *((unsigned short *) ((*((int *) (param_1 + 0x28))) + offset)) = 0;
+      ++i;
+      offset += 0x40;
+      count = *((unsigned int *) ((*((int *) (param_1 + 0x1c))) + 0x14));
+    }
+    while (i < count);
+  }
+}
 
 void func_00028B40(int param_1)
 {

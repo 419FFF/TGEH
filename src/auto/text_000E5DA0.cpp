@@ -53,7 +53,7 @@ void func_000E60A0(undefined4 param_1, int param_2)
   int func_000F91D0(...);
   extern undefined D_001DC1C4;
   int func_00012040(...);
-  extern undefined4 D_00307DF8;
+  extern undefined4 g_player;
   int func_00110060(...);
   int func_000E3690(...);
   int func_001100A0(...);
@@ -68,13 +68,13 @@ void func_000E60A0(undefined4 param_1, int param_2)
   undefined4 local_14;
   undefined4 local_10[4];
   iVar1 = func_000F91D0(((undefined *)&D_001DC1C4));
-  func_00012040(D_00307DF8,*(undefined4 *)(iVar1 + 0xe0));
-  func_00110060(*(undefined4 *)(D_00307DF8 + 0x2c),param_2 + 0xd10);
+  func_00012040(g_player,*(undefined4 *)(iVar1 + 0xe0));
+  func_00110060(*(undefined4 *)(g_player + 0x2c),param_2 + 0xd10);
   func_000E3690(param_2,param_2 + 0x2e0,0);
-  func_001100A0(*(undefined4 *)(D_00307DF8 + 0x2c),&local_14);
-  local_10[0] = *(undefined4 *)(D_00307DF8 + 0xe8);
-  local_10[1] = *(undefined4 *)(D_00307DF8 + 0xec);
-  local_10[2] = *(undefined4 *)(D_00307DF8 + 0xf0);
+  func_001100A0(*(undefined4 *)(g_player + 0x2c),&local_14);
+  local_10[0] = *(undefined4 *)(g_player + 0xe8);
+  local_10[1] = *(undefined4 *)(g_player + 0xec);
+  local_10[2] = *(undefined4 *)(g_player + 0xf0);
   func_0012F7A0(local_10,local_14);
   D_003227FC = local_10[0];
   D_00322800 = local_10[1];
@@ -82,6 +82,6 @@ void func_000E60A0(undefined4 param_1, int param_2)
   *(undefined4 *)(param_2 + 0xe30) = 0xc591a000;
   *(undefined4 *)(param_2 + 0xe38) = 0xc1db3333;
   func_00110420(D_00313B60,**(undefined4 **)(D_00313B60 + 0x2c));
-  func_00110480(**(undefined4 **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c),D_00313B60,8);
+  func_00110480(**(undefined4 **)(*(int *)(g_player + 0x2c) + 0x2c),D_00313B60,8);
 }
 

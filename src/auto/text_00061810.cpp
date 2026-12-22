@@ -6,7 +6,7 @@
 void _func_00061810(void)
 {
   int func_00060980(...); int func_00060AA0(...);
-  extern int D_00307D08, D_00313AC4, D_00313A90, D_00313B34, D_00313AD0, D_00313B60, D_00313A6C, D_00307DF8;
+  extern int D_00307D08, D_00313AC4, D_00313A90, D_00313B34, D_00313AD0, D_00313B60, D_00313A6C, g_player;
   extern float D_001D4F80, D_001D386C, D_001D27B8, D_001D2BF4, D_001D2B60;
   extern float D_002EF408, D_002EF40C, D_002EF410, D_002EF414, D_002EF418;
   int func_00110060(...); int func_0012F120(...); int func_0012FE20(...); int func_0012F610(...); int func_00130DD0(...);
@@ -47,12 +47,12 @@ void _func_00061810(void)
   func_001105E0(D_00313B60, &L.m[0], 1);
   if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313A6C * 0x18) != 0) {
     func_0012F0F0(&L.m[0]);
-    iVar3 = *(int *)(D_00307DF8 + 0x2c);
+    iVar3 = *(int *)(g_player + 0x2c);
     if (*(int *)(iVar3 + 0x2c) != 0) func_00110420(iVar3, **(int **)(iVar3 + 0x2c));
-    func_00110480(**(int **)(D_00313B60 + 0x2c), *(int *)(D_00307DF8 + 0x2c), 8);
-    func_001105E0(*(int *)(D_00307DF8 + 0x2c), &L.m[0], 1);
-    func_00110000(*(int *)(D_00307DF8 + 0x2c));
-    func_000F8FA0(D_00307DF8);
+    func_00110480(**(int **)(D_00313B60 + 0x2c), *(int *)(g_player + 0x2c), 8);
+    func_001105E0(*(int *)(g_player + 0x2c), &L.m[0], 1);
+    func_00110000(*(int *)(g_player + 0x2c));
+    func_000F8FA0(g_player);
   }
 }
 
@@ -158,12 +158,12 @@ void func_00061E60(void) {
     func_00061CA0((int)&D_002EF434, (int)&D_002EF424, (int)&D_002EF498, (int)&D_002EF484, (int)&D_002EF444, (int)&D_002EF454);
 }
 
-void _func_00061E90(void){extern int D_00307DF8;unsigned char _func_00061B20(...);int _func_0005CCC0(...);switch(**(int**)(D_00307DF8+0x110)){case 2:case 3:case 16:case 17:case 18:case 19:if(_func_00061B20())_func_0005CCC0(4);return;default:_func_0005CCC0(4);return;}}
+void _func_00061E90(void){extern int g_player;unsigned char _func_00061B20(...);int _func_0005CCC0(...);switch(**(int**)(g_player+0x110)){case 2:case 3:case 16:case 17:case 18:case 19:if(_func_00061B20())_func_0005CCC0(4);return;default:_func_0005CCC0(4);return;}}
 
 #pragma optimize("y", on)
 void _func_00061EF0(void)
 {
-  extern int D_00307DF8, D_00313B60;
+  extern int g_player, D_00313B60;
   extern char D_001D5450, D_001D5448;
   int _func_00110060(...), _func_00115100(...), _func_00115170(...), _func_0012F250(...), _func_0009C590(...);
   int _func_00130620(...), _func_001105E0(...), _func_0005CCC0(...);
@@ -173,9 +173,9 @@ void _func_00061EF0(void)
   int m2[16];
   int m1[16];
   int m3[16];
-  _func_00110060(*(int *)(D_00307DF8 + 0x2c), m0);
-  uVar1 = _func_00115100(*(int *)(D_00307DF8 + 0x98), &D_001D5450);
-  _func_00115170(*(int *)(D_00307DF8 + 0x98), uVar1, m3);
+  _func_00110060(*(int *)(g_player + 0x2c), m0);
+  uVar1 = _func_00115100(*(int *)(g_player + 0x98), &D_001D5450);
+  _func_00115170(*(int *)(g_player + 0x98), uVar1, m3);
   _func_0012F250(m1, m3, m0);
   iVar2 = _func_0009C590(&D_001D5448);
   _func_00110060(*(int *)(iVar2 + 0x2c), m2);
@@ -187,9 +187,40 @@ void _func_00061EF0(void)
   _func_001105E0(D_00313B60, m0, 0);
   _func_0005CCC0(4);
 }
-#pragma optimize("", on)
-void _func_00062040(void){extern float D_002EF498,D_002EF49C;extern int D_002EF4A0,D_002EF4A4,D_002EF454,D_002EF458,D_002EF45C,D_002EF460;extern int D_002EF424,D_002EF434,D_002EF444,D_002EF484;void _func_00061CA0(...);_func_00061CA0(&D_002EF484,&D_002EF444,0,&D_002EF434,&D_002EF424,0);D_002EF454=D_002EF498;D_002EF458=D_002EF49C;D_002EF498=D_002EF454;D_002EF49C=D_002EF458;D_002EF4A0=D_002EF45C;D_002EF4A4=D_002EF460;D_002EF45C=D_002EF4A0;D_002EF460=D_002EF4A4;}
-
+#pragma optimize("y", on)
+void _func_00062040(void)
+{
+  extern float D_002EF454;
+  extern float D_002EF458;
+  extern float D_002EF498;
+  extern float D_002EF49C;
+  unsigned short new_var;
+  extern int D_002EF45C;
+  extern int D_002EF460;
+  extern int D_002EF4A0;
+  extern int D_002EF4A4;
+  extern int D_002EF424;
+  extern int D_002EF434;
+  extern int D_002EF444;
+  extern int D_002EF484;
+  void _func_00061CA0(...);
+  volatile int t[4];
+  _func_00061CA0(&D_002EF484, &D_002EF444, 0, &D_002EF434, &D_002EF424, 0);
+  new_var = D_002EF460;
+  float bx = D_002EF498;
+  float by = D_002EF49C;
+  t[2] = D_002EF4A0;
+  t[3] = D_002EF4A4;
+  *((int *) (&D_002EF498)) = *((int *) (&D_002EF454));
+  *((int *) (&D_002EF49C)) = *((int *) (&D_002EF458));
+  D_002EF454 = bx;
+  D_002EF458 = by;
+  D_002EF4A0 = D_002EF45C;
+  D_002EF4A4 = new_var;
+  D_002EF45C = t[2];
+  D_002EF460 = t[3];
+}
+#pragma optimize("y", off)
 void _func_000620E0(void)
 {
     char _func_00061B20(...);
@@ -202,8 +233,9 @@ void func_00062100(void) {
     func_0005CCC0(20);
 }
 
-void _func_00062110(void){extern int D_002EED64,D_002EF494,D_00313B60,D_002EF474,D_002EF478,D_002EF4CC;extern float D_002EF4BC,D_00307DB4,D_001D2A14,D_002EF4C4;extern unsigned char D_002EF4C0;int _func_00110330(...),_func_0012F120(...),_func_001105E0(...),_func_00110060(...),_func_00110000(...),_func_00131610(...),_func_000B5650(...);char bytes[64];_func_00110330(*(int*)(D_002EED64+0x2c),1);_func_0012F120(bytes);_func_001105E0(D_002EF494,bytes,0);_func_00110060(D_00313B60,bytes);_func_00110000(D_00313B60);D_002EF4BC=(float)_func_00131610(*(int*)(bytes+32),*(int*)(bytes+40));_func_00110330(*(int*)(D_002EED64+0x2c),0);int done=_func_000B5650(0);D_002EF4C0=0;D_002EF4C4=D_00307DB4+D_001D2A14;D_002EF4CC=0xbf800000;D_002EF478=done==0;}
-
+#pragma optimize("y", on)
+void _func_00062110(void){extern int D_002EED64,D_002EF494,D_00313B60,D_002EF474,D_002EF478,D_002EF4CC;extern float D_002EF4BC,D_00307DB4,D_001D2A14,D_002EF4C4;extern unsigned char D_002EF4C0;int _func_00110330(...),_func_0012F120(...),_func_001105E0(...),_func_00110060(...),_func_00110000(...);float _func_00131610(float,float);char _func_000B5650(...);__declspec(align(16)) float m[16];int o;_func_00110330(*(int*)(D_002EED64+0x2c),1);_func_0012F120(m);_func_001105E0(D_002EF494,m,0);_func_00110060(D_00313B60,m);_func_00110000(D_00313B60);D_002EF4BC=_func_00131610(m[8],m[10]);o=*(int*)(D_002EED64+0x2c);D_002EF474=0;_func_00110330(o,0);D_002EF478=_func_000B5650(0)==0;D_002EF4C0=0;D_002EF4C4=D_001D2A14+D_00307DB4;D_002EF4CC=0xbf800000;}
+#pragma optimize("", on)
 void func_000621D0(void)
 {
   int func_00110330(...);

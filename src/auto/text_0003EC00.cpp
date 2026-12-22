@@ -13,7 +13,7 @@ extern int __cdecl func_000A1F50(int);
 extern void __cdecl func_00110330(int,int);
 extern void __cdecl func_000860B0(void);
 #pragma optimize("y", off)
-extern int _D_00307DF8;
+extern int g_player;
 extern char _D_001D486C;
 extern char _D_001D4858;
 extern int __cdecl func_001031C0(int,const void*);
@@ -86,10 +86,10 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             func_000860B0();
             func_00110330(*(int *)(p + 0x214), 0);
             func_00110330(*(int *)(p + 0x218), 0);
-            q = func_001031C0(_D_00307DF8, &_D_001D486C);
+            q = func_001031C0(g_player, &_D_001D486C);
             if (!func_00103130(q)) {
                 func_00102E80(q);
-                q = func_001031C0(_D_00307DF8, &_D_001D4858);
+                q = func_001031C0(g_player, &_D_001D4858);
                 if (q)
                     func_00103990(q, 0);
             }
@@ -256,10 +256,10 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             func_000860B0();
             func_00110330(*(int *)(p + 0x214), 0);
             func_00110330(*(int *)(p + 0x218), 0);
-            q = func_001031C0(_D_00307DF8, &_D_001D486C);
+            q = func_001031C0(g_player, &_D_001D486C);
             if (!func_00103130(q)) {
                 func_00102E80(q);
-                q = func_001031C0(_D_00307DF8, &_D_001D4858);
+                q = func_001031C0(g_player, &_D_001D4858);
                 if (q)
                     func_00103990(q, 0);
             }
@@ -278,10 +278,10 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
         func_000860B0();
         func_00110330(*(int *)(p + 0x214), 0);
         func_00110330(*(int *)(p + 0x218), 0);
-        q = func_001031C0(_D_00307DF8, &_D_001D486C);
+        q = func_001031C0(g_player, &_D_001D486C);
         if (!func_00103130(q)) {
             func_00102E80(q);
-            q = func_001031C0(_D_00307DF8, &_D_001D4858);
+            q = func_001031C0(g_player, &_D_001D4858);
             if (q)
                 func_00103990(q, 0);
         }

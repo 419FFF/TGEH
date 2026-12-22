@@ -51,14 +51,14 @@ int func_00033EB0(char *entity, char *state)
         func_00131610(raw[0], raw[1]);
         angle = func_0012E910(raw);
     }
-    if (*(int *)(state + 0x324) == 0 && func_0009F820() >= 0)
-        *(int *)&angle = 0;
+    if (*(int *)(state + 0x324) == 0 && !(func_0009F820() & 0x80))
+        angle = 0.0f;
     int mode = func_0002F380(entity, state, *(int *)(state + 0x310), angle);
     float &speed = *(float *)(state + 0x314);
     switch (mode) {
     case 0:
         func_0009C7A0(entity, &D_001D3CD4, 0);
-        *(int *)&speed = 0;
+        speed = 0.0f;
         break;
     case 1:
         speed = *func_0009C7A0(entity, &D_001D4150, 0);
@@ -73,22 +73,22 @@ int func_00033EB0(char *entity, char *state)
         break;
     }
 
-    *(int *)&movement[0] = 0;
-    *(int *)&movement[1] = 0;
+    movement[0] = 0.0f;
+    movement[1] = 0.0f;
     movement[2] = speed;
     input = D_00307D08;
     if (*(int *)(input + 4) == 3) {
         if ((*(float **)(input + 0x10))[D_00313AD0 * 6] < D_001D27B8)
             movement[2] = -movement[2];
         func_00110060(*(int *)(entity + 0x2c), matrix);
-        func_0012FCF0(matrix, (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6] * D_001D29E0);
+        func_0012FCF0(matrix, (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6] * 0.5f);
         func_001105E0(*(int *)(entity + 0x2c), matrix, 0);
         func_00011CB0(state + 0x10, matrix);
         func_0012F610(movement, matrix);
         *(float *)(state + 0xb8) = movement[2];
         *(float *)(state + 0xb0) = movement[0];
         movement[0] = matrix[4];
-        *(int *)&movement[1] = 0;
+        movement[1] = 0.0f;
         movement[2] = matrix[6];
         func_0012EA60(movement);
         float length = func_0012E940((float *)(state + 0xb0));
@@ -99,36 +99,36 @@ int func_00033EB0(char *entity, char *state)
     func_00110060(*(int *)(entity + 0x2c), matrix);
     func_00110060(D_00313B60, camera);
     direction[0] = raw[0];
-    *(int *)&direction[1] = 0;
+    direction[1] = 0.0f;
     direction[2] = raw[1];
     func_0012F610(direction, camera);
     func_0012F670(projected, direction, matrix);
-    *(int *)&direction[1] = 0;
-    *(int *)&projected[1] = 0;
+    direction[1] = 0.0f;
+    projected[1] = 0.0f;
     func_0012EA60(direction);
     func_0012EA60(projected);
     float turn = func_00131610(projected[0], projected[2]);
     sign = -1.0f;
-    if (turn >= D_001D27B8)
+    if (!(turn < D_001D27B8))
         sign = 1.0f;
     amount = func_00131210(turn);
     switch (mode) {
     case 0:
         if (amount > D_001D29E0) {
-            *(int *)&speed = 0;
+            speed = 0.0f;
             amount = 0.1f;
         }
         break;
     case 1:
         if (amount > D_001D2C00) {
-            *(int *)&speed = 0;
+            speed = 0.0f;
             amount = 0.2f;
         }
         break;
     case 2:
         if (amount > D_001D28C0) {
             amount = 0.3f;
-            *(int *)&speed = 0;
+            speed = 0.0f;
         }
         break;
     case 3:
@@ -253,7 +253,7 @@ done:
 }
 
 void func_00034730(int a,int b){
- extern int D_00307D60,D_00307DF8,D_00307DB4,D_002EEA88,D_002EEA8C,D_002EEA90;
+ extern int D_00307D60,g_player,D_00307DB4,D_002EEA88,D_002EEA8C,D_002EEA90;
  extern char D_001D41EC,D_001D41D8,D_001D3BBC,D_001D3BE4,D_001D3BCC,D_001D41B8,D_001D41A0;
  extern const float D_001D41D4,D_001D3418,D_001D41D0,D_001D2C00,D_001D3AE4,D_001D41B4,D_001D27EC;
  int func_0013F2E9(...),func_0009CBE0(...),func_00110060(...),func_00110300(...),func_00089320(...),func_0013E469(...),func_00103210(...),func_00102E80(...),func_00103960(...),func_00110330(...);
@@ -266,7 +266,7 @@ void func_00034730(int a,int b){
  }else *(char*)(b+0x340)=0;
  int object=func_00110300(*(int*)(a+0x2c),&D_001D3BBC,0x18);if(object)*(unsigned char*)(object+0x20)|=1;
  func_00089320(0,1);
- func_0013E469(buffer,&D_001D3BCC,*(int*)(D_00307DF8+12),&D_001D3BE4);
+ func_0013E469(buffer,&D_001D3BCC,*(int*)(g_player+12),&D_001D3BE4);
  object=func_00103210(buffer);if(object)func_00102E80(object);
  *(int*)(b+0x324)=0;*(int*)(b+0x3b0)=0;*(int*)(b+0x310)=-1;*(int*)(b+0x31c)=D_00307DB4;*(int*)(b+0x328)=0;*(int*)(b+0x32c)=0x3f000000;
  if(func_0009F820()<0){
@@ -282,12 +282,12 @@ void func_00034730(int a,int b){
   if((long double)v<D_001D3418)*(int*)&v=0x3e4ccccd;
   else if((long double)v>D_001D41D4)*(int*)&v=0x3f4ccccd;
   else v=((long double)v-D_001D3418)*D_001D41D0+D_001D2C00;
-  owner=D_00307DF8;object=func_00103210(&D_001D41B8);
+  owner=g_player;object=func_00103210(&D_001D41B8);
  }else{
   if((long double)v<D_001D41D4)*(int*)&v=0x3f000000;
   else if((long double)v>D_001D3AE4)*(int*)&v=0x3f800000;
   else v=((long double)v-D_001D41D4)*D_001D41B4+D_001D27EC;
-  owner=D_00307DF8;object=func_00103210(&D_001D41A0);
+  owner=g_player;object=func_00103210(&D_001D41A0);
  }
  if(object){func_001031A0(object,v);func_00103960(object,owner,0);}
  if(*(int*)(b+0x220))func_00110330(*(int*)(*(int*)(b+0x220)+0x2c),1);
@@ -296,15 +296,17 @@ void func_00034730(int a,int b){
  if(*(int*)(b+0x22c))func_00110330(*(int*)(*(int*)(b+0x22c)+0x2c),1);
  if(*(int*)(b+0x230))func_00110330(*(int*)(*(int*)(b+0x230)+0x2c),1);
 }
-#pragma optimize("", on)
-void func_00034A60(int p)
+#pragma optimize("y", on)
+void func_00034A60(int p, int ei, int es)
 {
-  int func_00110060(...); int func_0012F610(...); int func_0012EA60(...); int func_0012FCF0(...);
+  int func_00110060(...); int func_0012F610(...); float func_0012EA60(...); int func_0012FCF0(...);
   int func_001105E0(...); int func_00011CB0(...);
-  long double func_00131240(float);
+  double func_00131240(float);
   extern float D_001D27B8;
-  int ei = 0, es = 0;
-  __declspec(align(16)) char m[76]; float v[8];
+  struct Matrix { int data[16]; };
+  __declspec(align(16)) Matrix mat;
+  Matrix *m = &mat;
+  float v[8];
   func_00110060(*(int*)(ei + 0x2c), m);
   v[0] = 0.0f; v[1] = 0.0f; v[2] = 1.0f; v[3] = 1.0f;
   func_0012F610(v, m);
@@ -312,36 +314,87 @@ void func_00034A60(int p)
   v[6] = *(float*)(es + 0xa4); v[7] = *(float*)(es + 0xa8);
   func_0012EA60(v);
   func_0012EA60(v + 4);
-  long double r = func_00131240(v[6] * v[0] - v[2] * v[4]);
-  if (r != (long double)D_001D27B8) {
-    if (r <= (long double)D_001D27B8) func_0012FCF0(m, 0x3d4ccccd);
+  double r = func_00131240((double)v[6] * v[0] - (double)v[2] * v[4]);
+  if (r != (double)D_001D27B8) {
+    if (r <= 0.0f) func_0012FCF0(m, 0x3d4ccccd);
     else func_0012FCF0(m, 0xbd4ccccd);
   }
   func_001105E0(*(int*)(ei + 0x2c), m, 0);
   func_00011CB0(p + 0x10, m);
 }
-
-void __fastcall func_00034B80(int param_3, int param_2, int param_1, int param_4)
+#pragma optimize("p", off)
+#pragma optimize("y", on)
+void __fastcall func_00034B80(char *query, char *state, int object)
 {
     extern float D_001D27B8, D_001D421C, D_001D4218, D_001D4214, D_001D4210, D_001D420C, D_001D4208, D_001D4204, D_001D2BF4;
-    int func_0012EA60(...);
-    int func_00110060(...);
-    int func_0012F610(...);
-    int func_0012EE00(...);
-    int func_0012E8C0(...);
-    int func_0012E940(...);
-    float func_00131610(float);
-    double func_00131210(float);
-    double func_00131240(float);
-    int func_0012F0F0(...);
-    int func_0012FCF0(...);
-    int func_0012FC50(...);
-    int func_0012F270(...);
-    int func_00011CB0(...);
-    float v[4], w[4], cr[4], a[3], b[3];
-    char m1[64], m2[76];
-    float s;
-    if (*(float *)(param_1 + 0x98) != D_001D27B8 || *(float *)(param_1 + 0x9c) != D_001D27B8 || *(float *)(param_1 + 0xa0) != D_001D27B8) {
-    }
-}
+    float func_0012EA60(float *);
+    void func_00110060(int, float *);
+    void func_0012F610(float *, const float *);
+    void func_0012EE00(float *, const float *, const float *);
+    float func_0012E8C0(const float *, const float *);
+    float func_0012E940(const float *);
+    float func_00131610(float, float);
+    float func_00131210(float);
+    float func_00131240(float);
+    void func_0012F0F0(float *);
+    void func_0012FCF0(float *, float);
+    void func_0012FC50(float *, float);
+    void func_0012F270(float *, const float *);
+    void func_001105E0(int, const float *, int);
+    void func_00011CB0(char *, const float *);
 
+    __m128 alignment = _mm_setzero_ps();
+    float v[4];
+    float a[3];
+    float b[3];
+    float cr[4];
+    float m[16];
+    float m2[16];
+    if (D_001D27B8 == *(float *)(state + 0x98) && D_001D27B8 == *(float *)(state + 0x9c) &&
+        D_001D27B8 == *(float *)(state + 0xa0))
+        return;
+    ((int *)v)[0] = *(int *)(query + 0x9c);
+    ((int *)v)[1] = *(int *)(query + 0xa0);
+    ((int *)v)[2] = *(int *)(query + 0xa4);
+    ((int *)v)[3] = *(int *)(query + 0xa8);
+    func_0012EA60(v);
+    func_00110060(*(int *)(object + 0x2c), m);
+    a[0] = 0.0f;
+    a[1] = 0.0f;
+    a[2] = 1.0f;
+    func_0012F610(a, m);
+    func_0012EA60(a);
+    b[0] = 0.0f;
+    b[1] = 1.0f;
+    b[2] = 0.0f;
+    func_0012EE00(cr, v, b);
+    float dot = func_0012E8C0(v, b);
+    float angle = func_00131610(func_0012E940(cr), dot);
+    char *obj = (char *)object;
+    float *pitch = (float *)(state + 0x358);
+    if (func_00131210(angle) > D_001D421C && func_00131210(angle) < D_001D4218) {
+        float side = func_00131240(v[2] * a[0] - a[2] * v[0]);
+        if (side != D_001D27B8) {
+            if (side < D_001D27B8)
+                *(float *)(state + 0x35c) -= D_001D2BF4;
+            else
+                *(float *)(state + 0x35c) += D_001D2BF4;
+        }
+    } else if (func_00131210(angle) < D_001D4214) {
+        *pitch += D_001D4210;
+    } else if (func_00131210(angle) > D_001D420C) {
+        *pitch -= D_001D4210;
+    }
+    if (*pitch < D_001D4208)
+        *(int *)pitch = 0xbfc6d3f3;
+    else if (*pitch > D_001D4204)
+        *(int *)pitch = 0x3fc6d3f3;
+    func_0012F0F0(m);
+    func_0012F0F0(m2);
+    func_0012FCF0(m2, -*(float *)(state + 0x35c));
+    func_0012FC50(m, -*pitch);
+    func_0012F270(m, m2);
+    func_001105E0(*(int *)(obj + 0x2c), m, 0);
+    func_00011CB0(state + 0x10, m);
+}
+#pragma optimize("", on)

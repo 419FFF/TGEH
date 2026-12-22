@@ -56,13 +56,14 @@ void func_0004F0F0(int, void *, char *);
 void func_001105E0(int, void *, int);
 void func_0004ED30(int, char *, char);
 void func_0004F310(int, char *);
-extern int D_00307DF8;
+extern int g_player;
 extern char D_00307D6C;
 extern float D_001D27B8, D_001E461C, D_001D27EC, D_001D35A0, D_001D359C, D_001D29D8, D_001D290C, D_001D29E0, D_001D29DC;
 
 void _func_00053430(int a, char *s)
 {
     int flags;
+
     int flags2;
     char busy;
     char sent;
@@ -81,12 +82,12 @@ void _func_00053430(int a, char *s)
     __declspec(align(16)) float mtx2[16];
 
     flags = func_00047960(a, s + 0x6c, SI(0x90), SI(0x84), 0, 0);
-    func_001100A0(*(int *)(D_00307DF8 + 0x2c), &h);
-    v[0] = *(float *)(D_00307DF8 + 0xe8);
-    v[1] = *(float *)(D_00307DF8 + 0xec);
-    v[2] = *(float *)(D_00307DF8 + 0xf0);
+    func_001100A0(*(int *)(g_player + 0x2c), &h);
+    v[0] = *(float *)(g_player + 0xe8);
+    v[1] = *(float *)(g_player + 0xec);
+    v[2] = *(float *)(g_player + 0xf0);
     func_0012F7A0(v, h);
-    busy = *(char *)(D_00307DF8 + 0x175);
+    busy = *(char *)(g_player + 0x175);
     sent = 0;
     if (SF(0x164) > D_001D27B8)
         SF(0x164) = SF(0x164) - D_001E461C;

@@ -2,7 +2,7 @@
 #include "common.h"
 
 struct Vec3_51E50 { float x, y, z; };
-extern int D_00307DF8;
+extern int g_player;
 extern float D_001D27B8;
 extern float D_001E461C;
 extern float D_001D505C;
@@ -64,7 +64,7 @@ void _func_00051E50(int object, int q) {
     int flags;
     int mat;
     int mp;
-    int flag2;
+    char flag2;
     Vec3_51E50 w;
     Vec3_51E50 v;
     Vec3_51E50 u;
@@ -78,14 +78,14 @@ void _func_00051E50(int object, int q) {
     int D;
 
     flags = func_00047960(object, q + 0x6c, QI(0x90), QI(0x84), 0, 0);
-    D = D_00307DF8;
+    D = g_player;
     v.x = *(float *)(D + 0xe8);
     v.y = *(float *)(D + 0xec);
     v.z = *(float *)(D + 0xf0);
     v.y = 0.0f;
-    func_001100A0(*(int *)(D + 0x2c), &mp);
-    func_0012F7A0(&v, mp);
-    saved = *(char *)(D_00307DF8 + 0x175);
+    func_001100A0(*(int *)(D + 0x2c), &mat);
+    func_0012F7A0(&v, mat);
+    saved = *(char *)(g_player + 0x175);
     if (QF(0x164) > D_001D27B8)
         QF(0x164) = QF(0x164) - D_001E461C;
     flag2 = 0;
@@ -108,9 +108,9 @@ void _func_00051E50(int object, int q) {
             }
             func_0004F290(object);
         }
-        d = D_001E461C + QF(0x150);
-        QF(0x150) = d;
-        if (d > QF(0x154) && func_0004F9B0(object, q, flags))
+        p = (float *)(q + 0x150);
+        *p = D_001E461C + *p;
+        if (*p > p[1] && func_0004F9B0(object, q, flags))
             QI(0x98) = 0x13;
         break;
     case 0x13:
@@ -190,7 +190,7 @@ void _func_00051E50(int object, int q) {
         if (!*(char *)(q + 0x12d))
             d = d * D_001D27EC;
         if (d > D_001D35A0)
-            QF(0x158) = QF(0x158) + *&D_001D35A0;
+            QF(0x158) = QF(0x158) + 0.16f;
         else if (d < D_001D359C)
             QF(0x158) = QF(0x158) - D_001D35A0;
         else {
@@ -262,7 +262,7 @@ void _func_00051E50(int object, int q) {
         t = func_0004EF90(object);
         d = func_00012070(QF(0x158), t);
         if (d > D_001D29E0)
-            QF(0x158) += D_001D29E0;
+            QF(0x158) = QF(0x158) + 0.1f;
         else if (d < D_001D29DC)
             QF(0x158) = QF(0x158) - D_001D29E0;
         else
@@ -294,7 +294,8 @@ void _func_00051E50(int object, int q) {
         *(int *)(Q68 + 0x600) = 0;
     case 0x1f:
         func_001100A0(*(int *)(object + 0x2c), &mat);
-        func_0012ED20(&a, mat + 0x20, D_001E461C * QF(0x15c));
+        p = (float *)(q + 0x15c);
+        func_0012ED20(&a, mat + 0x20, D_001E461C * *p);
         func_0012E5F0(&w, &a, (void *)(q + 0x138));
         if (!func_00047260(*(int *)(Q68 + 4), *(int *)(Q68 + 8), &w, &b) && func_000471B0(Q68, &w, 0))
             *(Vec3_51E50 *)(q + 0x138) = w;

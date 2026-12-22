@@ -5,7 +5,7 @@
 void _func_00083B30(int *self)
 {
     extern float _D_001D4274, _D_001D27F4, _D_001D29E0, _D_001D290C, _D_001D2808, _D_001D2A14, _D_001D27B8, _D_001D6740, _D_001D6008;
-    extern int _D_00307DF8;
+    extern int g_player;
     float _func_00131220(...);
     int _func_001100A0(...), _func_00083820(...);
     struct Tbl { int p0, p1, p2, p3; unsigned int n10; float *v14; unsigned int n18; float *v1c; };
@@ -24,7 +24,7 @@ void _func_00083B30(int *self)
         k = 1.5f;
     }
     _func_001100A0(*(int *)(self[1] + 0x2c), mat);
-    obj = *(int *)(_func_00083820(**(int **)(*(int *)(_D_00307DF8 + 0x2c) + 0x2c), mat[0] + 0x30) + 4);
+    obj = *(int *)(_func_00083820(**(int **)(*(int *)(g_player + 0x2c) + 0x2c), mat[0] + 0x30) + 4);
 #define T (*(Tbl **)(*(int *)(obj + 0x50) + 0x2c))
     for (i = 0; i < T->n18; i++) {
         f = ((float)i + _D_001D27F4) * _D_001D2808 * k * _D_001D2A14;
@@ -430,12 +430,12 @@ void _func_00084660(void)
   extern void _func_000841F0(int, char *);
   extern void _func_00084390(void);
   unsigned int i;
-  int *p = _D_002FC16C;
-  for (i = 0; i < _D_002FDD60; i++, p += 0x1c) {
-    int r = _func_00084080(p[4]);
-    if (p[0x15] != 0 && r != 0) {
-      _func_00084110(p[1], p[3], p[2], p[-3], p[-2], p[-1], p[0]);
-      _func_000841F0(p[4], (char *)(p + 5));
+  unsigned char *p = (unsigned char *)_D_002FC16C;
+  for (i = 0; i < _D_002FDD60; i++, p += 0x70) {
+    int r = _func_00084080(*(int *)(p + 0x10));
+    if (*(int *)(p + 0x54) != 0 && r != 0) {
+      _func_00084110(*(int *)(p + 0), *(int *)(p + 8), *(int *)(p + 0xc), *(int *)(p - 0xc), *(int *)(p - 8), *(int *)(p - 4), *(int *)(p + 4));
+      _func_000841F0(*(int *)(p + 0x10), (char *)(p + 0x14));
       _func_00084390();
     }
   }
@@ -444,17 +444,17 @@ void _func_00084660(void)
 void _func_000846D0(void)
 {
   extern unsigned int _D_002FDD60;
-  extern char _D_002FC168[];
+  extern int _D_002FC168[];
   extern int _func_00084080(int);
   extern void _func_00084110(...);
   extern void _func_000842B0(...);
   extern void _func_00084390(void);
   unsigned int i;
-  char *p = _D_002FC168;
+  char *p = (char *)_D_002FC168;
   for (i = 0; i < _D_002FDD60; i++, p += 0x70) {
     if (_func_00084080(*(int *)(p + 0x14)) != 0) {
       _func_00084110(*(int *)(p + 8), *(int *)(p + 0x10), *(int *)(p + 0xc), *(int *)(p - 8), *(int *)(p - 4), *(int *)p, *(int *)(p + 4));
-      _func_000842B0(*(int *)(p + 0x14), p + 0x18);
+      _func_000842B0(*(int *)(p + 0x14), (int)(p + 0x18));
       _func_00084390();
     }
   }

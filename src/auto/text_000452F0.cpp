@@ -6,14 +6,14 @@ struct V3 { int x, y, z; };
 
 void _func_000452F0(void)
 {
-    extern int D_00307DF8; extern float D_00307DB4, D_001D27B0;
+    extern int g_player; extern float D_00307DB4, D_001D27B0;
     int func_00102E80(...); int func_00044E50(...); int func_001100A0(...); float func_0012E870(...);
     int func_0012E6D0(...); char func_00112BF0(...); int func_001096F0(...); int func_00044C90(...);
     int func_000400C0(...); int func_00109670(...);
     extern char D_002EEB74, D_002EEAFC; extern int D_002EEAF0; extern void (*D_002EEB58)();
     extern int D_001D4D38; extern unsigned int D_002EEAF8; extern int D_002EEB08[];
     extern int D_002EEB5C, D_002EEB60, D_002EEB64, D_002EEB68;
-    int *s = *(int**)(D_00307DF8 + 0x110);
+    int *s = *(int**)(g_player + 0x110);
     unsigned int i;
     struct { int loc[4]; int v[3]; int z[3]; } L;
     if (*s == 0x47) {
@@ -38,7 +38,7 @@ void _func_000452F0(void)
                 return;
             }
         } else {
-            func_001100A0(*(int*)(D_00307DF8 + 0x2c), L.loc);
+            func_001100A0(*(int*)(g_player + 0x2c), L.loc);
             if (D_002EEAFC != 0) {
                 D_002EEAFC = 0;
             } else {
@@ -67,7 +67,7 @@ void _func_000452F0(void)
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-void _func_000454B0(int p){extern int _D_00307DF8,_D_0000FFFF,_D_002EDDE8;extern float _D_001E461C,_D_001D2BE8;int _func_000A1D10(...),_func_0006D7A0(...);int s=*(int*)(_D_00307DF8+0x110);_func_000A1D10(*(int*)(s+0x2b0),1,0,(int)&_D_0000FFFF,0x41c00000,0x3dcccccd);*(int*)s=0x56;__declspec(align(16)) int a[0x58];memset(a,0,sizeof(a));*(float*)(a+2)=(float)((double)_D_001E461C*_D_001D2BE8);a[0]=9;a[4]=0x41f00000;a[0x53]=(int)&_D_002EDDE8;_func_0006D7A0(p,s+0x10,a);}
+void _func_000454B0(int p){extern int g_player,_D_0000FFFF,_D_002EDDE8;extern float _D_001E461C,_D_001D2BE8;int _func_000A1D10(...),_func_0006D7A0(...);int s=*(int*)(g_player+0x110);_func_000A1D10(*(int*)(s+0x2b0),1,0,(int)&_D_0000FFFF,0x41c00000,0x3dcccccd);*(int*)s=0x56;__declspec(align(16)) int a[0x58];memset(a,0,sizeof(a));*(float*)(a+2)=(float)((double)_D_001E461C*_D_001D2BE8);a[0]=9;a[4]=0x41f00000;a[0x53]=(int)&_D_002EDDE8;_func_0006D7A0(p,s+0x10,a);}
 void func_00045550(undefined4 param_1, undefined4 *param_2)
 {
   int func_000A1F50(...);
@@ -252,19 +252,7 @@ void func_000459A0(int param_1, undefined1 param_2)
   return;
 }
 
-void __cdecl _func_000459C0(float *q, const float *p)
-{
-    void _func_0012E6D0(float *, const float *, const float *);
-    void _func_0012EE00(float *, const float *, const float *);
-    float _func_0012EA60(float *);
-    float x[3];
-    float y[3];
-
-    _func_0012E6D0(x, p + 4, p);
-    _func_0012E6D0(y, p + 8, p);
-    _func_0012EE00(q, x, y);
-    _func_0012EA60(q);
-}
+void __cdecl _func_000459C0(int *q, int *p) { int _func_0012E6D0(...), _func_0012EE00(...); float _func_0012EA60(...); char x[12], y[12]; _func_0012E6D0(x,p+4,p); _func_0012E6D0(y,p+8,p); _func_0012EE00(q,x,y); _func_0012EA60(q); }
 
 unsigned char _func_00045A10(int s,int* b){int _func_00106070(...);int a=b[0];if(a&&a!=*(int*)(s+0x68)-1){int c=b[1];if(c&&c!=*(int*)(s+0x6c)-1){int x=_func_00106070(*(int*)(s+0x68),b);struct F{unsigned char a:2,f:1;};return ((struct F*)(x+*(int*)(s+0xc4)))->f;}}return 1;}
 
@@ -287,6 +275,24 @@ void func_00045A60(void *p) {
  strcat(s, "/");
  func_00131990(s);
 }
+
+void func_00045AF0(int p, unsigned int *c, char mode)
+{
+  int func_000A2310(int);
+  int func_000A22B0(int,int,int,int,int,int);
+  int func_000A2350(int,float);
+  extern float D_001D27B8;
+  int q = p + 0x64;
+  float t = ((float (__cdecl *)(int))func_000A2310)(q);
+  int z = **(int **)(*(int *)(p + 0x84) + 0x10);
+  int lo = *(unsigned short *)(z + 0x18);
+  int hi = *(unsigned short *)(z + 0x1a);
+  float f = ((double)lo == (double)hi) ? D_001D27B8 : (float)(((double)t - (double)lo) / ((double)hi - (double)lo));
+  float r = (float)(((double)c[1] - (double)c[0]) * (double)f + (double)c[0]);
+  func_000A22B0(q, mode ? 2 : 1, c[0], c[1], c[2], 0x3e4ccccd);
+  func_000A2350(q, r);
+}
+
 int func_000A2310(int);
 int func_000A22B0(int,int,int,int,int,int);
 int func_000A2350(int,float);
@@ -341,7 +347,7 @@ void func_00045D00(int param_1, float *param_2)
   func_00106410(*(int *)(param_1 + 8), param_2, param_1 + 0x108);
 }
 
-void _func_00045D40(int a, int b, int *c, int *d, float f0, float f1, int v, float *state, int flag){extern float _D_001D27B8;int _func_0012EA60(...),_func_00058890(...);int x[7];if(!flag){x[0]=c[0];x[1]=c[2];x[2]=d[0];x[3]=d[2];if(state[1]!=_D_001D27B8){state[1]=0;_func_0012EA60(state);}x[5]=*(int*)state;x[6]=((int*)state)[2];x[4]=v;_func_00058890(a,x);*(char*)(a+0x78)=1;}*(int*)(a+0x7c)=0;*(int*)(a+0x84)=*(int*)&f0;*(int*)(a+0x80)=v;*(float*)(a+0x88)=f1/f0;}
+void _func_00045D40(int a, int *c, int *d, float f0, float f1, float v, float *state, int flag){extern float _D_001D27B8;float _func_0012EA60(...);int _func_00058890(...);int x[7];if(!flag){x[0]=c[0];x[1]=c[2];x[2]=d[0];x[3]=d[2];if(!((double)_D_001D27B8==(double)state[1])){((int*)state)[1]=0;_func_0012EA60(state);}x[5]=*(int*)state;x[6]=((int*)state)[2];x[4]=*(int*)&v;_func_00058890(a,x);*(char*)(a+0x78)=1;}*(int*)(a+0x7c)=0;*(int*)(a+0x84)=*(int*)&f0;*(int*)(a+0x80)=*(int*)&v;*(float*)(a+0x88)=(float)((double)f1/f0);}
 
 undefined4 func_00045E00(int param_1, undefined4 param_2, int param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7, undefined4 param_8)
 {

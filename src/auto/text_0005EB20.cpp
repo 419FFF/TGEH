@@ -6,7 +6,7 @@
 #pragma optimize("y", on)
 void func_0005EB20(char param_1)
 {
-  extern int D_00307DF8;
+  extern int g_player;
   int func_0012F120(...);
   int func_00130620(...);
   extern float D_002EEF08, D_002EEF0C, D_002EEF10;
@@ -72,14 +72,14 @@ void func_0005EB20(char param_1)
   __declspec(align(16)) float m2[16];
   __declspec(align(16)) float m1[16];
 
-  state = *(int **)(D_00307DF8 + 0x110);
+  state = *(int **)(g_player + 0x110);
   func_0012F120(m1);
   func_0012F120(m2);
   func_00130620(m2, &D_002EEF08, &D_002EEE94, 0);
   m2[12] = D_002EEF08;
   m2[13] = D_002EEF0C;
   m2[14] = D_002EEF10;
-  func_001100A0(*(int *)(D_00307DF8 + 0x2c), &obj);
+  func_001100A0(*(int *)(g_player + 0x2c), &obj);
   a[0] = D_002EEE94;
   a[1] = D_002EEE98;
   a[2] = D_002EEE9C;
@@ -102,7 +102,7 @@ void func_0005EB20(char param_1)
   func_0012F120(m2);
   switch (*state) {
   case 0xf:
-    r = func_0009C7A0(D_00307DF8, D_001D3D68, 0);
+    r = func_0009C7A0(g_player, D_001D3D68, 0);
     if (state[0xd5] == 1) {
       unsigned int n = r[1] - r[0];
       func_0005D410((float)n / ((float *)r)[2], out, &D_002EEF08);
@@ -185,19 +185,19 @@ void func_0005EB20(char param_1)
   switch (*state) {
   case 3:
   case 0x15:
-    r = func_0009C7A0(D_00307DF8, D_001D2C4C, 0);
-    func_000A22B0(D_00307DF8 + 100, 2, r[0], r[1], r[2], 0x3e4ccccd);
+    r = func_0009C7A0(g_player, D_001D2C4C, 0);
+    func_000A22B0(g_player + 100, 2, r[0], r[1], r[2], 0x3e4ccccd);
     func_0005CCC0(2);
     break;
   case 0x11:
     if (state[0xc9] != 1)
       break;
-    r = func_0009C7A0(D_00307DF8, D_001D42B8, 0);
-    func_000A22B0(D_00307DF8 + 100, 2, r[0], r[1], r[2], 0x3e4ccccd);
+    r = func_0009C7A0(g_player, D_001D42B8, 0);
+    func_000A22B0(g_player + 100, 2, r[0], r[1], r[2], 0x3e4ccccd);
     func_0005CCC0(2);
     break;
   }
-  state = *(int **)(D_00307DF8 + 0x110);
+  state = *(int **)(g_player + 0x110);
   func_00089320(0, 1);
   func_0002D450(D_001D3BE4);
   func_00110330(state[0x210 / 4], 0);
@@ -331,7 +331,7 @@ void func_0005F310(char param_1)
   extern float D_001D2888;
   extern undefined4 D_00307C08;
   extern undefined4 D_00307C04;
-  extern undefined4 D_00307DF8;
+  extern undefined4 g_player;
   extern undefined4 D_002ED780;
   extern float D_002EEE88;
   extern float D_002EEE9C;
@@ -353,7 +353,7 @@ void func_0005F310(char param_1)
   float local_50[16];
   
   float distance[3];
-  float camera[3];
+  float camera[4];
   float target[3];
   *(int *)&D_002EEEE0 = 0x40000000;
   *(int *)&D_002EEEDC = 0x3f800000;
@@ -367,7 +367,8 @@ void func_0005F310(char param_1)
     volatile float (&trial)[3] = distance;
     trial[0] = (D_002EEEF8 - D_002EEEE8) * fVar6 + D_002EEEE8;
     trial[1] = (D_002EEEFC - D_002EEEEC) * fVar6 + D_002EEEEC;
-    double local_a8 = (D_002EEF00 - D_002EEEF0) * fVar6 + D_002EEEF0;
+    float &local_a8 = distance[2];
+    local_a8 = (D_002EEF00 - D_002EEEF0) * fVar6 + D_002EEEF0;
     if (param_1 == '\0') {
       local_a8 = local_a8 * D_001D2D4C;
     }
@@ -375,9 +376,14 @@ void func_0005F310(char param_1)
     *(int *)&D_002EEF0C = *(volatile int *)&trial[1];
     D_002EEF10 = 0.0f;
     if (uVar12 == 0 || uVar12 == 4) {
-      D_002EEF10 = local_a8;
+      goto store_z;
     } else if (uVar12 == 1) {
-      D_002EEF10 = -local_a8;
+      lVar13 = -local_a8;
+      goto store_n;
+store_z:
+      lVar13 = local_a8;
+store_n:
+      D_002EEF10 = lVar13;
     } else if (uVar12 == 2) {
       D_002EEF08 = local_a8;
     } else if (uVar12 == 3) {
@@ -426,7 +432,7 @@ void func_0005F310(char param_1)
       iVar11 = iVar11 + -1;
     } while (iVar11 != 0);
     cVar8 = func_00060B60(&D_002EEE94,&D_002EEF08,&D_002EEF08);
-    if (!cVar8 && (double)D_002EEE98 - D_001D35F8 < D_002EEF0C &&
+    if (!cVar8 && D_002EEF0C > D_002EEE98 - D_001D35F8 &&
         func_0012E7B0(&D_002EEF08, &D_002EEE94) > D_001D27FC)
       break;
   } while (++uVar12 < 5);
@@ -443,7 +449,7 @@ void func_0005F310(char param_1)
   ((int *)target)[1] = *(int *)&D_002EEF0C;
   D_002EEF78 = count;
   ((int *)target)[2] = *(int *)&D_002EEF10;
-  const int mode = **(int **)(D_00307DF8 + 0x110);
+  const int mode = **(int **)(g_player + 0x110);
   if (mode == 0x13 || (mode == 0x43 && D_002ED780 == 0x13)) {
     ((int *)camera)[0] = *(int *)&D_002EEF08;
     ((int *)camera)[1] = *(int *)&D_002EEF0C;
@@ -469,15 +475,16 @@ LAB_00002c2c:
     uVar12 = 0;
     D_002EEEB0 = 0;
     *(int *)&D_002EEE88 = 0;
-    if (count != 0) {
-      do {
+    for (uVar12 = 0; uVar12 < count; ) {
+      {
         iVar11 = *(int *)(D_002EEF74 + uVar12 * 4);
         piVar1 = *(int **)(iVar11 + 0x2c);
         if (((piVar1 == (int *)0x0) || ((*(byte *)(*piVar1 + 0x20) & 1) == 0)) &&
            (iVar11 = func_000F8F40(iVar11),
            *(int *)(iVar11 + 0xe0) == **(int **)(D_00313B60 + 0x2c))) goto LAB_00002c2c;
         uVar12 = uVar12 + 1;
-      } while (uVar12 < D_002EEF78);
+      }
+      count = D_002EEF78;
     }
   }
   D_002EEF74 = uVar4;

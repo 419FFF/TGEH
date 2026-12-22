@@ -4,7 +4,7 @@
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-extern undefined4 D_00307DF8;
+extern undefined4 g_player;
 extern undefined4 D_00307CFC;
 extern undefined D_001E3A74;
 extern undefined1 D_002EDCD0;
@@ -19,7 +19,7 @@ int func_000A2990(...);
 char func_001074C0(...);
 int func_00107BF0(...);
 int func_00101360(...);
-void func_0003CCC0(undefined4 param_1, undefined4 *param_2) { if(D_00307DF8==D_00307CFC) { param_2[199]=0x3e800000; func_000A2BE0(0x3e800000); *param_2=0x3f; param_2[0xc5]=0; if(!func_00104600()) func_00101270(0,0,&D_001E3A74); func_000A2990(1); D_002EDCD0=1; D_002EE840=1; for(unsigned u=0; u<D_00325160; ++u) { int x=*(int*)(D_00325218+u*4); if(*(unsigned short*)(x+2)==D_00325184) { if(*(int*)(x+0x14)) { if(func_001074C0(param_1,x)) func_00107BF0(*(int*)(D_00325218+u*4),0); } else func_00107BF0(x,0); } } } func_00101360(); }
+void func_0003CCC0(undefined4 param_1, undefined4 *param_2) { if(g_player==D_00307CFC) { param_2[199]=0x3e800000; func_000A2BE0(0x3e800000); *param_2=0x3f; param_2[0xc5]=0; if(!func_00104600()) func_00101270(0,0,&D_001E3A74); func_000A2990(1); D_002EDCD0=1; D_002EE840=1; for(unsigned u=0; u<D_00325160; ++u) { int x=*(int*)(D_00325218+u*4); if(*(unsigned short*)(x+2)==D_00325184) { if(*(int*)(x+0x14)) { if(func_001074C0(param_1,x)) func_00107BF0(*(int*)(D_00325218+u*4),0); } else func_00107BF0(x,0); } } } func_00101360(); }
 
 void _func_0003D4F0(char *obj, char *s)
 {
@@ -45,7 +45,7 @@ void _func_0003D4F0(char *obj, char *s)
   *(int*)(s+0x144)=D_002EE84C;
   *(int*)(s+0x148)=D_002EE850;
   s[0x1ae]=0;
-  *(int*)(s+0x320)=func_001031C0(D_00307DF8,&D_001D47F0);
+  *(int*)(s+0x320)=func_001031C0(g_player,&D_001D47F0);
   *(float*)(s+0x334)=(float)((long double)D_00307DB4+(long double)D_001D2808);
   *(int*)(s+0x324)=func_00103210(&D_001D47D8);
   *(int*)(s+0x328)=func_00103210(&D_001D47C0);

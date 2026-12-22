@@ -14,7 +14,7 @@ char _func_00011D20(...);
 
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
-extern int D_00307DF8, D_003080B0, D_00307D00;
+extern int g_player, D_003080B0, D_00307D00;
 extern char D_001D29C7;
 struct MovementQuery36370 {
     int type;
@@ -79,7 +79,7 @@ void func_00036370(int object, int* state)
     extern char D_001D29E4, D_001D3CB8, D_001D42B8, D_001D4234;
     extern float D_002EE84C, D_001D35F8, D_001D27EC, D_001D29D8;
 
-    __m128 aligned = _mm_setzero_ps();
+    register __m128 aligned = _mm_setzero_ps();
     MovementScratch36370 work;
 
     int pitch = state[0xd6];
@@ -87,9 +87,9 @@ void func_00036370(int object, int* state)
     state[0xd3] = 0;
     int yaw = state[0xd7];
     func_00035770(object, state);
-    int mode = state[199];
+    u32 mode = state[199];
     {
-    if (mode == 1 || *(char*)(state + 0xe2))
+    if ((unsigned short)mode == 1 || *(char*)(state + 0xe2))
         goto clearFlag;
 
     func_00110060(*(int*)(object + 0x2c), work.current);
@@ -118,8 +118,8 @@ void func_00036370(int object, int* state)
                 if (*(float*)&work.bonePoint[1] > *(float*)&height) {
                     func_0012F120(work.previous);
                     work.previous[8 + 0] = work.current[8];
-                    *(float*)&work.previous[8 + 1] = 0.0f;
                     work.previous[8 + 2] = work.current[10];
+                    *(float*)&work.previous[8 + 1] = 0.0f;
                     func_0012EA60(work.previous + 8);
                     *(float*)&work.previous[4 + 0] = 0.0f;
                     work.previous[4 + 1] = 0x3f800000;
@@ -139,7 +139,7 @@ void func_00036370(int object, int* state)
                     *(int*)(object + 0xf4) = *(int*)&_D_002EE848;
                     *(int*)(object + 0xf8) = *(int*)&D_002EE84C;
                     *(int*)(object + 0xfc) = *(int*)&_D_002EE850;
-                    int* clip = (int*)_func_0009C7A0(object, &D_001D42B8, 0);
+                    register int* clip = (int*)_func_0009C7A0(object, &D_001D42B8, 0);
                     _func_000A22B0(object + 0x64, 2, clip[0], clip[1], clip[2], 0);
                     func_001105E0(*(int*)(object + 0x2c), state + 4, 1);
                     func_00110000(*(int*)(object + 0x2c));
@@ -162,10 +162,12 @@ void func_00036370(int object, int* state)
             *(float*)&work.previous[13] += _D_001E461C * D_001D35F8;
         func_00011CB0(state + 4, work.previous);
         state[0xd7] = yaw;
-        state[0x26] = state[0x27] = state[0x28] = 0;
+        state[0x28] = 0;
+        state[0x27] = 0;
+        state[0x26] = 0;
         state[0xd6] = pitch;
         *(float*)(state + 0xc5) *= D_001D27EC;
-        *(char*)(state + 0x6a) = 0;
+        *(char*)((short)state + 0x6a) = 0;
         func_0012ED20(state + 0xe3, state + 0xc, -10.0f);
     } else {
         state[0xe3] = 0;
@@ -191,13 +193,13 @@ void __cdecl _func_00036820(int a, volatile int b)
   char buf[0x80];
   int *p = (int *) b;
   int n;
-  if ((D_00307DF8 == D_003080B0) != 0)
+  if ((g_player == D_003080B0) != 0)
   {
     strcpy(name, "testyakko");
     p[0xc5] = 0;
   }
   else
-    if (D_00307DF8 == D_00307D00)
+    if (g_player == D_00307D00)
   {
     strcpy(name, "wakko");
     p[0xc5] = 0;
@@ -237,7 +239,7 @@ void __cdecl _func_000369B0(int a, int *p)
 {
   char name[0x40];
   char buf[0x80];
-  int x = D_00307DF8;
+  int x = g_player;
   int y = D_003080B0;
   int *q = p + 0xc4;
   if (x == y) *(S10 *)name = D_001D42F8;
@@ -313,7 +315,7 @@ void __cdecl _func_00036B40(int a, int *p)
   int *t = (int *)D_00307D08;
   unsigned i;
   for (i = 0; i < (unsigned)t[3]; i++) {
-    if (((float *)t[4])[i * 6] != D_001D27B8) {
+    if ((long double)D_001D27B8 != (long double)((float *)t[4])[i * 6]) {
       func_000A1C00(p[0xc4]);
       v = (int *)_func_0009C7A0(a, &D_001D3CD4, 0);
       func_000A22B0(a + 100, 1, v[0], v[1], v[2], 0);
@@ -325,37 +327,42 @@ void __cdecl _func_00036B40(int a, int *p)
 
 void func_00036CA0(int param_1, int param_2)
 {
-  extern char D_001D4344, D_001D4330, D_001D3CC4;
+  extern char D_001D4344;
+  extern char D_001D4330;
+  extern char D_001D3CC4;
   extern float D_001D432C;
+  int new_var2;
   int func_0009C7A0(...);
   int func_0009CC90(...);
   int func_000A22B0(...);
   unsigned int *piVar3;
+  int new_var;
   int *v;
   int iVar4;
   int uVar2;
-
-  *(int *)(param_2 + 0x318) = (int)(*(float *)func_0009C7A0(param_1, &D_001D4344, 0) * 1.0L);
-  piVar3 = (unsigned int *)func_0009C7A0(param_1, &D_001D4330, 0);
-  *(unsigned int **)(param_2 + 0x314) = piVar3;
-  func_000A22B0(param_1 + 100, 1, *piVar3, *(int *)(param_2 + 0x318), piVar3[2], 0x3e4ccccd);
-  *(int *)(param_2 + 0x310) = 0;
-  *(int *)(param_2 + 0x334) = *(int *)(param_1 + 0xf4);
-  *(int *)(param_2 + 0x338) = *(int *)(param_1 + 0xf8);
-  *(int *)(param_2 + 0x33c) = *(int *)(param_1 + 0xfc);
+  *((int *) (param_2 + 0x318)) = (int) ((long double) (*((float *) func_0009C7A0(param_1, &D_001D4344, 0))));
+  piVar3 = (unsigned int *) func_0009C7A0(param_1, &D_001D4330, 0);
+  *((unsigned int **) (param_2 + 0x314)) = piVar3;
+  func_000A22B0(param_1 + 100, 1, *piVar3, *((int *) (param_2 + 0x318)), piVar3[2], 0x3e4ccccd);
+  *((int *) (param_2 + 0x310)) = 0;
+  *((int *) (param_2 + 0x334)) = *((int *) (param_1 + 0xf4));
+  *((int *) (param_2 + 0x338)) = *((int *) (param_1 + 0xf8));
+  *((int *) (param_2 + 0x33c)) = *((int *) (param_1 + 0xfc));
   iVar4 = func_0009CC90(param_1, &D_001D3CC4);
-  v = (int *)(iVar4 + 0x54);
-  uVar2 = iVar4 = *(int *)(iVar4 + 0x54);
-  *(int *)(param_2 + 0x31c) = uVar2;
-  *(int *)(param_2 + 800) = v[1];
-  *(int *)(param_2 + 0x324) = v[2];
-  *(int *)(param_2 + 0x328) = uVar2;
-  *(int *)(param_2 + 0x32c) = *(int *)(param_2 + 800);
-  *(int *)(param_2 + 0x330) = *(int *)(param_2 + 0x324);
-  *(float *)(param_2 + 800) = (long double)*(float *)(param_2 + 800) * D_001D432C;
-  *(float *)(param_2 + 0x340) = (long double)piVar3[0];
-  *(float *)(param_2 + 0x344) = (long double)piVar3[1];
-  *(int *)(param_2 + 0x348) = *(int *)(param_1 + 0xec);
+  v = (int *) (iVar4 + 0x54);
+  uVar2 = (iVar4 = *((int *) (iVar4 + 0x54)));
+  new_var = 800;
+  *((int *) (param_2 + 0x31c)) = uVar2;
+  *((int *) (param_2 + new_var)) = v[1];
+  new_var2 = param_2 + 0x324;
+  *((int *) new_var2) = v[2];
+  *((int *) (param_2 + 0x328)) = uVar2;
+  *((int *) (param_2 + 0x32c)) = *((int *) (param_2 + new_var));
+  *((int *) (param_2 + 0x330)) = (((*((int *) new_var2)) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF;
+  *((float *) (param_2 + new_var)) = ((long double) (*((float *) (param_2 + new_var)))) * D_001D432C;
+  *((float *) (param_2 + 0x340)) = (long double) piVar3[0];
+  *((float *) (param_2 + 0x344)) = (long double) piVar3[1];
+  *((int *) (param_2 + 0x348)) = *((int *) (param_1 + 0xec));
 }
 
 #pragma optimize("y", on)

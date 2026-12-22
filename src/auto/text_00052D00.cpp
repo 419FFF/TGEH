@@ -12,7 +12,7 @@ void npc_patrol_update(int param_1, int param_2)
   float func_00131760(...);
   int func_000A22B0(...);
   int func_00110060(...);
-  extern undefined4 D_00307DF8;
+  extern undefined4 g_player;
   int func_00045D00(...);
   int func_00045C20(...);
   int func_0004F660(...);
@@ -51,7 +51,7 @@ void npc_patrol_update(int param_1, int param_2)
     break;
   case 0x24:
     if ((uVar4 & 3) != 0) {
-      func_00110060(*(undefined4 *)(D_00307DF8 + 0x2c),t.m);
+      func_00110060(*(undefined4 *)(g_player + 0x2c),t.m);
       func_00045D00(*(undefined4 *)(param_2 + 0x68),param_2 + 0x138);
       func_00045C20(*(undefined4 *)(param_2 + 0x68),1,0);
       iVar5 = func_0004F660(param_1,param_2,param_2 + 0x138,t.p);
@@ -74,7 +74,7 @@ void npc_patrol_update(int param_1, int param_2)
       *(undefined4 *)(param_2 + 0x98) = 0x23;
     }
     if ((uVar4 & 3) != 0) {
-      func_00110060(*(undefined4 *)(D_00307DF8 + 0x2c),t.m);
+      func_00110060(*(undefined4 *)(g_player + 0x2c),t.m);
       func_00045D00(*(undefined4 *)(param_2 + 0x68),param_2 + 0x138);
       func_00045C20(*(undefined4 *)(param_2 + 0x68),1,0);
       iVar5 = func_0004F660(param_1,param_2,param_2 + 0x138,t.p);
@@ -88,7 +88,7 @@ void npc_patrol_update(int param_1, int param_2)
     }
     break;
   case 0x26:
-    func_00110060(*(undefined4 *)(D_00307DF8 + 0x2c),t.m);
+    func_00110060(*(undefined4 *)(g_player + 0x2c),t.m);
     func_00045D00(*(undefined4 *)(param_2 + 0x68),param_2 + 0x138);
     func_00045C20(*(undefined4 *)(param_2 + 0x68),1,0);
     iVar5 = func_0004F660(param_1,param_2,param_2 + 0x138,t.p);
@@ -106,7 +106,7 @@ void npc_patrol_update(int param_1, int param_2)
   case 0x27:
     iVar5 = func_0004F910(param_1,param_2,*(undefined4 *)(param_2 + 0x68));
     if (iVar5 == 0) break;
-    func_00110060(*(undefined4 *)(D_00307DF8 + 0x2c),t.m);
+    func_00110060(*(undefined4 *)(g_player + 0x2c),t.m);
     func_00045D00(*(undefined4 *)(param_2 + 0x68),param_2 + 0x138);
     func_00045C20(*(undefined4 *)(param_2 + 0x68),1,0);
     iVar5 = func_0004F660(param_1,param_2,param_2 + 0x138,t.p);
@@ -144,7 +144,7 @@ void npc_patrol_update(int param_1, int param_2)
     iVar5 = func_000A2370(param_1 + 100);
     if (iVar5 != 0) goto _L000531C9;
     *(undefined1 *)(param_1 + 0x175) = 0;
-    func_00110060(*(undefined4 *)(D_00307DF8 + 0x2c),t.m);
+    func_00110060(*(undefined4 *)(g_player + 0x2c),t.m);
     func_00045D00(*(undefined4 *)(param_2 + 0x68),param_2 + 0x138);
     func_00045C20(*(undefined4 *)(param_2 + 0x68),1,0);
     iVar5 = func_0004F660(param_1,param_2,param_2 + 0x138,t.p);

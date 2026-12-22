@@ -16,7 +16,7 @@ void _func_0007F4C0(float scale, float *pos)
 {
   extern float D_001D27B8, D_001D4210, D_001D515C, D_001D28C0, D_001D6744, D_001D27AC, D_001D27F0, D_001D2BF8, D_001D27B0, D_001D6018, D_001D31C8, D_001D27F4;
   extern unsigned D_001E4618;
-  extern char *D_00307DF8;
+  extern char *g_player;
   unsigned _func_00131310();
   float _func_00131250(float);
   float _func_00131230(float);
@@ -66,7 +66,7 @@ void _func_0007F4C0(float scale, float *pos)
       }
     }
     if (e->a->p2c) _func_00110420(e->a, *e->a->p2c);
-    int *r = **(int ***)(*(int *)(D_00307DF8 + 0x2c) + 0x2c);
+    int *r = **(int ***)(*(int *)(g_player + 0x2c) + 0x2c);
     _func_00110480(r, e->a, 8);
     if (e->b->p2c) _func_00110420(e->b, *e->b->p2c);
     _func_00110480(r, e->b, 8);
@@ -161,7 +161,7 @@ void func_0007FC90(undefined4 param_1, int param_2)
   return;
 }
 
-void _func_0007FCC0(int p){extern float D_001D27B8;int b=*(int*)(*(int*)(p+0x17c)+0x2c);if(*(float*)(p+0x148)!=D_001D27B8){if(*(unsigned char*)(b+0x20)&1)*(int*)(p+0x148)=0;}else if((*(unsigned char*)(b+0x20)&1)==0)*(int*)(p+0x148)=*(int*)(*(int*)(p+0x50)+0x124);}
+void _func_0007FCC0(int p){extern float D_001D27B8;int b=*(int*)(*(int*)(p+0x17c)+0x2c);if(D_001D27B8!=*(float*)(p+0x148)){if(*(unsigned char*)(b+0x20)&1)*(int*)(p+0x148)=0;}else if((*(unsigned char*)(b+0x20)&1)==0)*(int*)(p+0x148)=*(int*)(*(int*)(p+0x50)+0x124);}
 
 void _func_0007FD10(void)
 {

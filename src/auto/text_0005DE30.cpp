@@ -134,7 +134,7 @@ char func_0005DE30(void)
 char func_0005E1C0()
 {
     extern char D_002EEE84, D_002EEF29, D_002EEF28;
-    extern int D_00307D08, D_00313A90, D_00313AC4, D_00307DF8, D_002EED64;
+    extern int D_00307D08, D_00313A90, D_00313AC4, g_player, D_002EED64;
     extern V3 D_002EEEBC;
     extern float D_001D27B0, D_002EEE8C, D_001D2D4C, D_001E461C, D_001D31C8, D_001D27EC;
     extern float D_001D3FA8, D_001D3324, D_001D29F4, D_001D4298, D_002EEEE0, D_001D2BF4;
@@ -183,7 +183,7 @@ add:
         D_002EEE8C = t;
     }
     float th = D_001D31C8;
-    if (**(int**)(D_00307DF8 + 0x110) == 0x58)
+    if (**(int**)(g_player + 0x110) == 0x58)
         th = D_001D27EC;
     if (t > th) {
         func_001100A0(*(int*)(D_002EED64 + 0x2c), &a);
@@ -253,7 +253,7 @@ bool func_0005E4B0()
 
 void func_0005E650()
 {
-    extern int D_00307DF8, D_00307D08, D_00313A98, D_00313AFC;
+    extern int g_player, D_00307D08, D_00313A98, D_00313AFC;
     extern V3 D_002EEEBC, D_002EEF18;
     extern int D_002EEEA0, D_002EEEC8, D_002EEF14, D_002EEF24;
     extern int D_002EEEAC, D_002EEEA8;
@@ -286,7 +286,7 @@ void func_0005E650()
 
     CameraScratch5E650 work;
     V3* correction = (V3*)&D_002EEECC;
-    register int* mode = *(int**)(D_00307DF8 + 0x110);
+    register int* mode = *(int**)(g_player + 0x110);
     D_002EEEBC = D_002EEE94;
     D_002EEEC8 = D_002EEEA0;
     func_0005CCF0(&D_002EEE94);
@@ -304,7 +304,7 @@ void func_0005E650()
     func_0012E750(&D_002EEE58);
 
     if (*mode == 0x13) {
-        func_001100A0(*(int*)(D_00307DF8 + 0x2c), &work.transform);
+        func_001100A0(*(int*)(g_player + 0x2c), &work.transform);
         work.probe.x = 0.0f;
         work.probe.y = 0.0f;
         work.probe.z = -400.0f;
@@ -381,7 +381,7 @@ void func_0005E650()
         D_002EEEB0 = !D_002EEEB0;
 
     int x = *(int*)&D_002EEF08.x;
-    float lifted = D_001D2888 + D_002EEF08.y;
+    float lifted = D_002EEF08.y + 10000.0f;
     int z = *(int*)&D_002EEF08.z;
     *(int*)&work.raised.x = x;
     s32 y = *(int*)&D_002EEF08.y;

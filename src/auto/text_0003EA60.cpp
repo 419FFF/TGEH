@@ -42,7 +42,7 @@ extern int __cdecl func_000A1F50(int);
 extern void __cdecl func_00110330(int,int);
 extern void __cdecl func_000860B0(void);
 #pragma optimize("y", off)
-extern int _D_00307DF8;
+extern int g_player;
 extern char _D_001D486C;
 extern char _D_001D4858;
 extern int __cdecl func_001031C0(int,const void*);
