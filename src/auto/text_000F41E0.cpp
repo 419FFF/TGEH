@@ -7,18 +7,6 @@ struct S_F4390 { undefined4 a; undefined4 v[3]; undefined4 x10; float x14; float
 static int D_00324824;
 static S_F4390 *D_00324834;
 static int D_00324838;
-struct F49Frame {
- char pad[0x2c]; int *volatile parent;
- __forceinline void detach() {
-  int func_00110420(...);
-  if(parent)func_00110420(*parent,this);
- }
-};
-static __forceinline void DetachF49Frame(int frame) { ((F49Frame*)frame)->detach(); }
-struct F4760Params {
- int kind; float color[3]; int flags[2]; float scale; int tail[2];
- F4760Params() { volatile F4760Params *p=this; p->kind=0; p->color[0]=0; p->color[1]=0; p->color[2]=0; p->flags[0]=0; p->flags[1]=0; p->scale=0; p->tail[0]=0; p->tail[1]=0; }
-};
 
 struct F4Frame { char pad[0x2c]; int *parent; };
 struct F4Object { char pad0[0x15]; char state; char pad1[0x16]; F4Frame *frame; };
