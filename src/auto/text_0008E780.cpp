@@ -215,7 +215,7 @@ void func_0008ECF0(void)
 {
  extern int _D_00302A10,_D_00302A08,_D_00302A0C;
  extern unsigned char _D_00302A14;
- extern int _D_003029A8;
+ extern float _D_003029A8;
  int func_0011B990(...),func_00116FB0(...);
  int p=_D_00302A10;
  if(p) {
@@ -227,7 +227,7 @@ void func_0008ECF0(void)
  if(p) { func_00116FB0(p); _D_00302A08=0; }
  _D_00302A0C=0;
  _D_00302A14=0;
- *(volatile int *)&_D_003029A8=0;
+ _D_003029A8=0.0f;
 }
 
 void func_0008ED40(void)
