@@ -21,12 +21,12 @@ static __declspec(noinline) void func_000ED300(int texture, float x, float y, fl
 
 static __declspec(noinline) void func_000ED3F0(float x, float y, float w, float h, int *textures)
 {
-  w = w * 0.5f;
-  h = h * 0.5f;
-  func_000ED300(textures[0], x, y, w, h);
-  func_000ED300(textures[1], x + w, y, w, h);
-  func_000ED300(textures[2], x, y + h, w, h);
-  func_000ED300(textures[3], x + w, y + h, w, h);
+  float hw = w * 0.5f;
+  float hh = h * 0.5f;
+  func_000ED300(textures[0], x, y, hw, hh);
+  func_000ED300(textures[1], hw + x, y, hw, hh);
+  func_000ED300(textures[2], x, hh + y, hw, hh);
+  func_000ED300(textures[3], hw + x, hh + y, hw, hh);
 }
 
 void func_000ED480(void)
