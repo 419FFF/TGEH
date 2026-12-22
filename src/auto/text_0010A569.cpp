@@ -30,6 +30,7 @@ extern "C" int (__stdcall *__imp__NtQueryInformationFile)(void *, void *, void *
 extern "C" int (__stdcall *__imp__NtWriteFile)(void *, void *, void *, void *, void *, void *, unsigned int, void *);
 extern "C" void (__stdcall *__imp__RtlInitAnsiString)(void *, const char *);
 struct XOBA_0010ADBC { void *root; void *name; unsigned int attr; };
+extern "C" unsigned int __cdecl strlen(const char *);
 #pragma optimize("sy", on)
 int __stdcall func_0010A569(char *name, int tid, int id, int unused)
 {
@@ -218,7 +219,7 @@ int __stdcall func_0010A9D1(const char *a, const char *b)
 }
 
 #pragma optimize("s", on)
-int __stdcall func_0010AA16(char *dst,char *src,unsigned int n){char *d;char *s;__try{s=src;d=dst;if(n!=0){while(n!=0&&*s!=0){*d++=*s++;n--;}if(n==0)d--;*d=0;}}__except(1){return 0;}return (int)(char *volatile)dst;}
+int __stdcall func_0010AA16(char *dst,char *src,unsigned int n){__try{char *s=src;char *d=dst;if(n!=0){while(n!=0){if(*s==0)break;*d=*s;d++;s++;n--;}if(n==0)d--;*d=0;}return (int)dst;}__except(1){return 0;}}
 #pragma optimize("", on)
 extern int D_003252D4;
 int _func_0010AA7B(void) {
