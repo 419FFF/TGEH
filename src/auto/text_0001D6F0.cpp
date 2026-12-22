@@ -206,18 +206,23 @@ void func_0001E4C0(int param_1)
   return;
 }
 
-void __fastcall func_0001E500(void *p)
+static __declspec(noinline) void func_0001E500(int p)
 {
- float *q = (float *)((char *)p + 0x17c);
- *(int*)&q[0] = 0;
- *(int*)&q[1] = 0x3f800000;
- *(int*)&q[2] = 0;
- *(int*)&q[3] = 0;
- *(int*)&q[4] = 0;
- *(int*)&q[5] = 0;
- *(int*)&q[6] = 0;
- *(int*)&q[7] = 0;
- *(int*)&q[8] = 0x3f800000;
- *(int*)&q[9] = 0;
+  int *q = (int *)(p + 0x17c);
+  q[0] = 0;
+  q[1] = 0x3f800000;
+  q[2] = 0;
+  q[3] = 0;
+  q[4] = 0;
+  q[5] = 0;
+  q[6] = 0;
+  q[7] = 0;
+  q[8] = 0x3f800000;
+  q[9] = 0;
 }
-
+/* Not in the original here: its callers (_func_0001EAC0, _func_00058610) are in other text_ files. A call the
+   compiler can see gives the static func_0001E500 its register convention (p in eax). */
+void func_0001E500_caller(int p)
+{
+  func_0001E500(p);
+}
