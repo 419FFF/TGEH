@@ -43,7 +43,7 @@ void func_000DF450(void)
   extern int D_0031FD00[6];
   extern float D_0031FE1C[6];
   extern int D_0031FD4C[6];
-  extern int D_0031FCB8[13];
+  extern int g_waterPipes[13];
   extern int D_0031FDE8[13];
   extern float D_0031FD18[13];
   extern int D_0031FDB4[13];
@@ -80,7 +80,7 @@ void func_000DF450(void)
   float rot[16];
   float m[16];
 
-  int *objects = D_0031FCB8;
+  int *objects = g_waterPipes;
   for (i = 13; i; --i, ++objects) {
     obj = *objects;
     node = func_0011BDD0(*(int *)(obj + 0xe0), 0);
@@ -91,7 +91,7 @@ void func_000DF450(void)
     }
   }
 
-  i = 0; do {
+  for (i = 0; i < 6; i++) {
     if (D_0031FD00[i] == 2) {
       D_0031FE1C[i] -= D_001DBAB0;
       if (D_0031FE1C[i] < D_001DB888) {
@@ -116,11 +116,11 @@ void func_000DF450(void)
     func_0012F2E0(m, rot);
     func_0012E590(&m[12], D_0031FD4C[i]);
     func_001105E0(D_0031FD4C[i], m, 0);
-  } while (++i < 6);
+  }
 
   func_0012F120(m);
   for (i = 0; i < 13; i++) {
-    obj = D_0031FCB8[i];
+    obj = g_waterPipes[i];
     node = func_0011BDD0(*(int *)(obj + 0xe0), 0);
     if (node == 0) continue;
     switch (D_0031FDE8[i]) {
