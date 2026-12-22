@@ -4,6 +4,20 @@
 #include <xmmintrin.h>
 #include <string.h>
 
+/* copy of the callee in text_000452F0, so VC7 gives the call its custom register convention */
+static __declspec(noinline) void func_000459C0(float *normal, float (*tri)[4])
+{
+    void vec3_sub(float *, const float *, const float *);
+    void func_0012EE00(float *, const float *, const float *);
+    float func_0012EA60(float *);
+    float a[3], b[3];
+
+    vec3_sub(a, tri[1], tri[0]);
+    vec3_sub(b, tri[2], tri[0]);
+    func_0012EE00(normal, a, b);
+    func_0012EA60(normal);
+}
+
 #pragma optimize("y", on)
 char func_000621F0(char doit, int mode, float *origin, float *dir)
 {
