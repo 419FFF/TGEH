@@ -4,6 +4,21 @@
 
 struct C_00053350 { void func_00053350(int, float); };
 
+enum PatrolState {
+  PATROL_START_IDLE = 0x23,
+  PATROL_IDLE = 0x24,
+  PATROL_WAIT_CHATTER = 0x25,
+  PATROL_CHECK_PLAYER = 0x26,
+  PATROL_APPROACH = 0x27,
+  PATROL_START_RETURN = 0x28,
+  PATROL_RETURN = 0x29,
+  PATROL_FINISH_REACTION = 0x2a,
+  PATROL_FINISH_ALERT = 0x2b,
+  PATROL_EXTRA_81 = 0x81,
+  PATROL_EXTRA_82 = 0x82,
+  PATROL_EXTRA_83 = 0x83
+};
+
 #pragma optimize("y", on)
 #pragma optimize("p", off)
 void npc_patrol_update(int param_1, int param_2)
