@@ -94,7 +94,7 @@ void __cdecl _func_000EE040(void)
   _func_001105E0(*(int *)(_D_00324620[_D_003246CC] + 0x2c), s.a, 0);
 }
 
-int __fastcall func_000EDE10(int a);
+#include "menu_slot.h"
 extern void __cdecl _func_00110000(int);
 void __cdecl _func_000EE120(void)
 {
