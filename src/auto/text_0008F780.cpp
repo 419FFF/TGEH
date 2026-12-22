@@ -71,53 +71,26 @@ extern "C" void *memcpy(void *, const void *, unsigned int);
 void func_0008F9E0(void)
 {
   extern int D_00304140;
-  extern char D_00303C80, D_00303EDC, D_00303ED8, D_00303DB0;
-  extern float D_001D2B64;
+  extern Burst D_00303C80[2];
   int func_0008C660(...);
-  int idx, i;
-  volatile int saved;
-  char *cur, *pf, *ex;
-  int *ctr;
-  float *bp, *ep;
+  int i, j, h;
 
-  idx = 0;
-  if (D_00304140 > 0) {
-    cur = &D_00303C80;
-    pf = &D_00303EDC;
-    ctr = (int *)&D_00303ED8;
-    ex = &D_00303DB0;
-    do {
-      if (--*ctr == 0) {
-        saved = *(int *)pf;
-        --D_00304140;
-        memcpy(cur, &D_00303C80 + D_00304140 * 0x260, 0x260);
-        *(int *)(&D_00303EDC + D_00304140 * 0x260) = saved;
-        idx = idx - 1;
-        ctr = (int *)((char *)ctr - 0x260);
-        pf -= 0x260;
-        cur -= 0x260;
-        ex -= 0x260;
-      } else {
-        i = 0;
-        bp = (float *)cur;
-        ep = (float *)ex;
-        do {
-          *bp = (float)((long double)ep[-1] + (long double)*bp);
-          ep[-0x4b] = (float)((long double)*ep + (long double)ep[-0x4b]);
-          ep[-0x4a] = (float)((long double)ep[1] + (long double)ep[-0x4a]);
-          *ep = (float)((long double)*ep - (long double)D_001D2B64);
-          func_0008C660(*(int *)pf, (int *)bp, 0x3f800000, i, 0x3e4ccccd, 0x3f800000);
-          i = i + 1;
-          bp += 3;
-          ep += 3;
-        } while (i < 25);
+  for (i = 0; i < D_00304140; i++) {
+    if (--D_00303C80[i].life == 0) {
+      h = D_00303C80[i].handle;
+      D_00304140--;
+      D_00303C80[i] = D_00303C80[D_00304140];
+      D_00303C80[D_00304140].handle = h;
+      i--;
+    } else {
+      for (j = 0; j < 25; j++) {
+        D_00303C80[i].pos[j].x += D_00303C80[i].vel[j].x;
+        D_00303C80[i].pos[j].y += D_00303C80[i].vel[j].y;
+        D_00303C80[i].pos[j].z += D_00303C80[i].vel[j].z;
+        D_00303C80[i].vel[j].y -= 5.0f;
+        func_0008C660(D_00303C80[i].handle, &D_00303C80[i].pos[j], 0x3f800000, j, 0x3e4ccccd, 0x3f800000);
       }
-      idx = idx + 1;
-      ctr = (int *)((char *)ctr + 0x260);
-      pf += 0x260;
-      cur += 0x260;
-      ex += 0x260;
-    } while (idx < D_00304140);
+    }
   }
 }
 
