@@ -116,6 +116,41 @@ unsigned char chase_enemy_can_reach_player(int unused, int obj) {
     return r;
 }
 
+/* chase_enemy_update's state, the first word of the block at object+0x110 */
+enum ChaseEnemyState {
+  CHASE_STAND_START = 0,
+  CHASE_STANDING = 1,
+  CHASE_FIDGET = 2,
+  CHASE_START_RUN = 3,
+  CHASE_RUNNING = 4,
+  CHASE_START_WAIT = 5,
+  CHASE_WAITING = 6,
+  CHASE_HURT = 8,
+  CHASE_DYING = 10,
+  CHASE_VANISHING = 11,
+  CHASE_START_ATTACK = 12,
+  CHASE_ATTACKING = 13
+};
+
+/* word indices into that block */
+enum ChaseEnemyField {
+  CHASE_STATE = 0,
+  CHASE_RUN_FRAMES = 1,
+  CHASE_RUN_SPEED = 3,
+  CHASE_IDLE_FRAMES = 5,
+  CHASE_WARNING_FRAMES = 6,
+  CHASE_ATTACK_FRAMES = 7,
+  CHASE_STAND_FRAMES = 8,
+  CHASE_ATTACK_ITEM = 9,
+  CHASE_TIMER = 10,
+  CHASE_IDLE_DELAY = 11,
+  CHASE_SENSE_RANGES = 12,
+  CHASE_MOVER = 15,
+  CHASE_POSITION = 16,
+  CHASE_HEADING = 19,
+  CHASE_VELOCITY = 20
+};
+
 void chase_enemy_update(int p)
 {
   int enemy_sense_player(...);
