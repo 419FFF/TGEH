@@ -153,9 +153,10 @@ void func_0008B450(undefined4 param_1)
   return;
 }
 
+#pragma optimize("y", on)
 void func_0008B470(int param_1, int param_2)
 {
-  extern float D_002FE010, D_00307DB4, D_001D6E94, D_001D4270, D_001D2A14, D_001D411C, D_001D31C8;
+  extern float D_002FE010, D_00307DB4;
   extern int g_player;
   int func_0011DED0(...);
   int func_00115100(...);
@@ -163,38 +164,37 @@ void func_0008B470(int param_1, int param_2)
   int func_0002F450(...);
   int func_0011CFC0(...);
   int func_0010FF70(...);
-  float local[12];
+  __declspec(align(16)) float mat[16];
 
-  if (D_002FE010 + D_001D6E94 <= D_00307DB4) {
+  if (D_002FE010 + 3.5f <= D_00307DB4) {
     func_0011DED0(param_1);
     D_002FE010 = D_00307DB4;
   }
-  int r = func_00115100(*(int *)(g_player + 0x98), D_001D29E4, local);
-  func_00115170(*(int *)(g_player + 0x98), r);
+  func_00115170(*(int *)(g_player + 0x98), func_00115100(*(int *)(g_player + 0x98), D_001D29E4), mat);
   switch (**(int **)(g_player + 0x110)) {
   case 3:
   case 0x15:
   case 0x58:
     if (func_0002F450(g_player, *(int *)(g_player + 0x110)) == 0) {
       func_0011CFC0(param_1 + 0x54, 0x41800000);
-      local[11] = local[11] + D_001D4270;
-      goto done;
+      mat[14] += 20.0f;
+    } else {
+      func_0011CFC0(param_1 + 0x54, 0);
     }
-    break;
-  default:
     break;
   case 0xf:
     func_0011CFC0(param_1 + 0x54, 0x41800000);
-    local[9] = local[9] - D_001D2A14;
-    local[10] = local[10] + D_001D411C;
-    local[11] = local[11] - D_001D31C8;
-    goto done;
+    mat[12] -= 8.0f;
+    mat[13] += 15.0f;
+    mat[14] -= 10.0f;
+    break;
+  default:
+    func_0011CFC0(param_1 + 0x54, 0);
+    break;
   }
-  func_0011CFC0(param_1 + 0x54, 0);
-done:
-  func_0010FF70(param_2, local);
+  func_0010FF70(param_2, mat);
 }
-
+#pragma optimize("", on)
 void _func_0008B5F0(void)
 {
   extern int D_001D3C7C;
