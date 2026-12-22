@@ -1,5 +1,6 @@
 /* 13 functions from 0x000471B0 to 0x000480D3, found by Ghidra. */
 #include "common.h"
+#include "tri_normal.h"
 struct PathTbl_000476A0 { int n; float (*pts)[4]; };
 struct PathWalker_000476A0 { PathTbl_000476A0 *tbl; int sub[7]; float f20; int u24[11]; int idx; int cnt; int x58; float t; float rate; float out; };
 
@@ -384,18 +385,32 @@ copy:
     dst[0]=src[0];dst[1]=src[1];dst[2]=src[2];
 }
 
-void _func_00047F00(int self, int obj, float *pos, float dy, int p5, float lim, int p7)
+/* Move cur towards target by at most step. */
+static inline float approach(float cur, float target, float step)
+{
+    float diff = target - cur;
+    if (diff > step)
+        return cur + step;
+    if (diff < -step)
+        return cur - step;
+    return target;
+}
+
+void _func_00047F00(int self, int obj, float *pos, float dy, float *up, float lim, float turn)
 {
     extern float _D_001D27FC, _D_001D4E00, _D_001D27B8;
-    int vec3_add_to(...), _func_000F8F40(...), _func_00069E60(...), _func_00047E40(...), _func_000459C0(...);
+    int vec3_add_to(...), _func_000F8F40(...);
+    bool _func_00069E60(...);
     int _func_00069540(float *, float, void *, int);
     struct {
         float cur;
         float a[4];
-        int c[3];
+        float c[3];
         float b[4];
-        char d[12];
-        char e[0x4c];
+        float d[3];
+        char e[0x14];
+        float tri[3][4];
+        char e2[8];
         float g[2];
         char f[2412];
         int hit;
@@ -403,40 +418,41 @@ void _func_00047F00(int self, int obj, float *pos, float dy, int p5, float lim, 
     float diff;
 
     ((int *)s.a)[0] = ((int *)pos)[0];
-    s.a[1] = (float)((double)pos[1] + (double)_D_001D27FC);
+    s.a[1] = pos[1] + _D_001D27FC;
     ((int *)s.a)[2] = ((int *)pos)[2];
-    ((int *)s.b)[0] = 0;
-    s.b[1] = (float)((double)_D_001D4E00 - (double)dy);
-    ((int *)s.b)[2] = 0;
+    s.b[0] = 0.0f;
+    s.b[1] = _D_001D4E00 - dy;
+    s.b[2] = 0.0f;
     vec3_add_to(s.b, s.a);
     s.hit = _func_00069540(s.a, 500.0f, s.f, _func_000F8F40(**(int **)(*(int *)(self + 0x2c) + 0x2c)));
     if (s.hit) {
         if (_func_00069E60(s.a, s.b, s.f, s.e, 0)) {
-            *(float *)(obj + 0x34) = (float)((double)s.g[0] + (double)dy);
-            if (p5) {
-                _func_000459C0();
-                _func_00047E40(s.d, p5, p7);
+            *(float *)(obj + 0x34) = s.g[0] + dy;
+            if (up) {
+                func_000459C0(s.d, s.tri);
+                _func_00047E40(s.d, up, turn);
             }
-        } else if (p5) {
-            s.c[0] = 0;
-            s.c[1] = 0x3f800000;
-            s.c[2] = 0;
-            _func_00047E40(s.c, p5, p7);
+        } else if (up) {
+            s.c[0] = 0.0f;
+            s.c[1] = 1.0f;
+            s.c[2] = 0.0f;
+            _func_00047E40(s.c, up, turn);
         }
-        if ((double)lim != (double)_D_001D27B8) {
+        if (lim != _D_001D27B8) {
             s.cur = pos[1];
             diff = *(float *)(obj + 0x34) - s.cur;
             if (diff > lim) {
                 pos[1] = s.cur + lim;
-                *(float *)(obj + 0x34) = s.cur + lim;
+                *(float *)(obj + 0x34) = pos[1];
                 return;
             }
-            if (diff < -lim) s.cur = s.cur - lim; else s.cur = *(float *)(obj + 0x34);
-            pos[1] = s.cur;
-            *(float *)(obj + 0x34) = s.cur;
-            return;
+            if (diff < -lim) {
+                pos[1] = s.cur - lim;
+                *(float *)(obj + 0x34) = pos[1];
+                return;
+            }
         }
-        ((int *)pos)[1] = *(int *)(obj + 0x34);
+        pos[1] = *(float *)(obj + 0x34);
     }
 }
 
