@@ -2,7 +2,7 @@
 #define MOVEMENT_TILT_H
 
 /* Same body as in src/auto/text_00034B80.cpp: callers in other files need to see it for its register convention. */
-static __declspec(noinline) void func_00034B80(char *query, char *state, int object)
+static __declspec(noinline) void func_00034B80(char *state, char *query, int object)
 {
     extern float D_001D27B8, D_001D421C, D_001D4218, D_001D4214, D_001D420C, D_001D4208, D_001D4204;
     float func_0012EA60(float *);
