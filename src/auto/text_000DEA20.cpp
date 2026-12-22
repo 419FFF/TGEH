@@ -179,7 +179,7 @@ void water_puzzle_init(void)
   extern char D_001DB9AC, D_001DB9A0, D_001DB994, D_001DB988, D_001DB97C, D_001DB970, D_001DB964, D_001DB958;
   extern char D_001DB94C, D_001DB940, D_001DB930, D_001DB920, D_001DB910, D_001DB900, D_001DB8F0, D_001DB8E0;
   extern char D_001DB8D4, D_001DB8C8, D_001DB8BC, D_001DB8B0, D_001DB8A4, D_001DB898, D_001DB88C, D_001DB87C;
-  extern char D_0031FDE8[], D_0031FD18[], D_0031FDB4[], g_waterMeshVisible[];
+  extern char D_0031FDE8[], D_0031FD18[], g_waterPipeSounds[], g_waterMeshVisible[];
   extern int D_0031FD00, D_0031FD04, D_0031FD08, D_0031FD0C, D_0031FD10, D_0031FD14;
   extern char D_0031FCF5, D_0031FCF6, D_0031FCF7, D_0031FCF8, D_0031FCF9, D_0031FCFA, D_0031FCFB;
   extern int D_0031FDF4, D_0031FDF8, D_0031FDFC, D_0031FE18;
@@ -234,10 +234,10 @@ void water_puzzle_init(void)
     *(int *)(D_0031FDE8 + i) = 0;
     *(int *)(D_0031FD18 + i) = 0;
     o = func_00100400(0, 1, 0);
-    *(int *)(D_0031FDB4 + i) = o;
+    *(int *)(g_waterPipeSounds + i) = o;
     func_001160E0(o, 1, 0, 100, 0x42700000);
-    func_00116110(*(int *)(D_0031FDB4 + i), 1);
-    func_0011AF60(*(int *)((char *)&g_waterPipes + i), *(int *)(D_0031FDB4 + i));
+    func_00116110(*(int *)(g_waterPipeSounds + i), 1);
+    func_0011AF60(*(int *)((char *)&g_waterPipes + i), *(int *)(g_waterPipeSounds + i));
     i += 4;
   } while (i < 0x34);
   i = 0;
@@ -296,7 +296,7 @@ void water_puzzle_init(void)
   D_0031FD64 = func_0009C590(&D_001DB87C);
 }
 
-void func_000DF3D0(void){int func_001160B0(...);extern undefined D_0031FDB4;extern undefined D_0031FDE8;undefined4*p=(undefined4*)&D_0031FDB4;do{func_001160B0(*p);p++;}while((int)p<(int)&D_0031FDE8);}
+void func_000DF3D0(void){int func_001160B0(...);extern undefined g_waterPipeSounds;extern undefined D_0031FDE8;undefined4*p=(undefined4*)&g_waterPipeSounds;do{func_001160B0(*p);p++;}while((int)p<(int)&D_0031FDE8);}
 
 void func_000DF3F0(void)
 {

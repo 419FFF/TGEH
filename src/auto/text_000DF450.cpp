@@ -46,7 +46,7 @@ void func_000DF450(void)
   extern int g_waterPipes[13];
   extern int D_0031FDE8[13];
   extern float D_0031FD18[13];
-  extern int D_0031FDB4[13];
+  extern int g_waterPipeSounds[13];
   extern int D_0031FD10, D_0031FD14;
   extern int D_0031FE04, D_0031FE08, D_0031FE10, D_0031FE14;
   extern float D_0031FD34, D_0031FD38, D_0031FD40, D_0031FD44;
@@ -239,7 +239,7 @@ void func_000DF450(void)
     }
     m[8] = 0.0f;
     m[9] = 0.0f;
-    func_00116130(D_0031FDB4[i], (D_001D27B0 - D_0031FD18[i]) * D_001D27FC);
+    func_00116130(g_waterPipeSounds[i], (D_001D27B0 - D_0031FD18[i]) * D_001D27FC);
     (*(short *)(*(int *)(obj + 0xe0) + 0x2a))--;
   }
   func_000DF3F0();
