@@ -89,7 +89,7 @@ found:
   *(int *)(D_002EB0B8 + i) = 0;
   *(int *)(D_002EB0BC + i) = 0;
   *(int *)(D_002EB0C0 + i) = 0;
-  *(float *)(D_002EB0B4 + i) = func_00131760() * 2.0f + D_00307DB4 + 5.0f;
+  *(float *)(D_002EB0B4 + i) = func_00131760() * 2.0f + D_00307DB4 + 3.0f;
   *(int *)(D_002EB0E8 + i) = sound_find(param_1, &D_001D2B28);
   sound_play(*(int *)(D_002EB0E8 + i), 1);
   func_001031A0(*(int *)(D_002EB0E8 + i), 0);
