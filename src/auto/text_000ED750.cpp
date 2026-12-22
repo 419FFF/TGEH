@@ -134,17 +134,18 @@ void func_000EDAE0(float x1, float y1, float x2, float y2, float scale, const ch
  func_00121990(buf);
 }
 #pragma optimize("", on)
-void _func_000EDBC0(float x1, float y1, float x2, float y2, char dim, int icon)
+static __declspec(noinline) void _func_000EDBC0(float x1, float y1, float x2, float y2, int dimmed, int icon)
 {
-  extern float D_00324640, D_001D27B0, D_001D27EC, D_003246E0, D_001D31C8;
+  extern float D_00324640, D_003246E0, D_001D27B0, D_001D27EC, D_001D31C8;
   extern char D_001E59B8, D_001E59B0, D_001E59A8, D_00324670;
   extern int D_001E59A4, D_003246F8;
   int _func_0011BDD0(...), _func_00133F30(...), _func_0011E4A0(...);
-  int color[4];
+  float color[4];
   int state[21];
   int mode;
+  char dim = (char)dimmed;
 
-  mode = ((double)D_00324640 < D_001D27B0 || dim) ? 2 : 1;
+  mode = (D_00324640 < 1.0f || dim) ? 2 : 1;
   state[0] = mode;
   state[1] = mode;
   state[2] = _func_0011BDD0(**(int **)(&D_001E59B8 + icon * 0x14), 0);
@@ -156,22 +157,18 @@ void _func_000EDBC0(float x1, float y1, float x2, float y2, char dim, int icon)
   state[17] = 0;
   state[19] = 2;
   _func_00133F30(state);
-  *(float *)&color[0] = 1.0f;
-  *(float *)&color[1] = 1.0f;
-  color[2] = 0x3f800000;
-  color[3] = *(int *)&D_00324640;
-  if (dim) {
-    double alpha = D_00324640;
-    *(float *)&color[3] = (float)(alpha * D_001D27EC);
-  }
+  color[0] = 1.0f;
+  color[1] = 1.0f;
+  color[2] = 1.0f;
+  color[3] = D_00324640;
+  if (dim)
+    color[3] = D_00324640 * D_001D27EC;
   if (D_001E59A4 == icon || (D_003246F8 > -1 && (&D_00324670)[D_003246F8 * 5] == icon)) {
-    double grow = D_003246E0;
-    grow = grow * D_001D31C8;
-    x1 = (float)(x1 - grow);
-    x2 = (float)(x2 + grow);
-    y1 = (float)(y1 - grow);
-    grow += y2;
-    y2 = (float)grow;
+    float grow = D_003246E0 * D_001D31C8;
+    x1 -= grow;
+    x2 += grow;
+    y1 -= grow;
+    y2 += grow;
   }
   _func_0011E4A0(*(int *)&x1, *(int *)&y1, *(int *)&x2, *(int *)&y2, &D_001E59A8 + icon * 0x14, &D_001E59B0 + icon * 0x14, color, 0x3f800000);
   *(short *)(**(int **)(&D_001E59B8 + icon * 0x14) + 0x2a) -= 1;
