@@ -21,57 +21,28 @@ extern int _D_0030809C;
 
 void _func_0007A8D0(int param_1, int param_2)
 {
+    struct Vec3 { float x, y, z; };
+    struct Matrix { float rot[12]; Vec3 pos; float w; };
+    struct Points { int count; Vec3 *pos; };
     int func_0011BDD0(int, int);
     int func_001152B0(int, void *);
-    int *obj;
-    int *res;
+    __declspec(align(16)) Matrix bones[64];
+    int obj;
     int count;
     int i;
-    int n4;
-    int *src;
-    int *dst;
-    __declspec(align(16)) char buf[0x1000];
 
-    obj = *(int **)(param_2 + 0x98);
-    res = (int *)func_0011BDD0(obj[0x1c / 4], 1);
-    count = res[1];
-    (*(short *)(obj[0x1c / 4] + 0x2a))--;
-    func_001152B0(*(int *)(param_2 + 0x98), buf);
-    i = 0;
-    if (count > 3) {
-        n4 = ((count - 4) >> 2) + 1;
-        src = (int *)(buf + 8);
-        do {
-            dst = *(int **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 4);
-            dst[i * 12 / 4] = src[-2];
-            dst[i * 12 / 4 + 1] = src[-1];
-            dst[i * 12 / 4 + 2] = src[0];
-            dst = *(int **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 4);
-            dst[i * 12 / 4 + 3] = src[0xe];
-            dst[i * 12 / 4 + 4] = src[0xf];
-            dst[i * 12 / 4 + 5] = src[0x10];
-            dst = *(int **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 4);
-            dst[i * 12 / 4 + 6] = src[0x1e];
-            dst[i * 12 / 4 + 7] = src[0x1f];
-            dst[i * 12 / 4 + 8] = src[0x20];
-            dst = *(int **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 4);
-            dst[i * 12 / 4 + 9] = src[0x2e];
-            dst[i * 12 / 4 + 10] = src[0x2f];
-            dst[i * 12 / 4 + 11] = src[0x30];
-            i += 4;
-            src += 0x40;
-            n4--;
-        } while (n4 != 0);
+    obj = *(int *)(param_2 + 0x98);
+    count = *(int *)(func_0011BDD0(*(int *)(obj + 0x1c), 1) + 4);
+    (*(short *)(*(int *)(obj + 0x1c) + 0x2a))--;
+    func_001152B0(*(int *)(param_2 + 0x98), bones);
+    for (i = 0; i < count; i++) {
+        Vec3 *s = &bones[i].pos;
+        Vec3 *d = &(*(Points **)(*(int *)(param_1 + 0x50) + 0x2c))->pos[i];
+        d->x = s->x;
+        d->y = s->y;
+        d->z = s->z;
     }
-    while (i < count) {
-        dst = *(int **)(*(int *)(*(int *)(param_1 + 0x50) + 0x2c) + 4);
-        src = (int *)(buf + 8 + i * 0x40);
-        dst[i * 3] = src[-2];
-        dst[i * 3 + 1] = src[-1];
-        dst[i * 3 + 2] = src[0];
-        i++;
-    }
-    **(int **)(*(int *)(param_1 + 0x50) + 0x2c) = count;
+    (*(Points **)(*(int *)(param_1 + 0x50) + 0x2c))->count = count;
 }
 
 void func_0007AA40(void)
