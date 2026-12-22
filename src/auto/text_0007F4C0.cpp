@@ -161,7 +161,17 @@ void func_0007FC90(undefined4 param_1, int param_2)
   return;
 }
 
-void _func_0007FCC0(int p){extern float D_001D27B8;int b=*(int*)(*(int*)(p+0x17c)+0x2c);if(D_001D27B8!=*(float*)(p+0x148)){if(*(unsigned char*)(b+0x20)&1)*(int*)(p+0x148)=0;}else if((*(unsigned char*)(b+0x20)&1)==0)*(int*)(p+0x148)=*(int*)(*(int*)(p+0x50)+0x124);}
+void _func_0007FCC0(int p)
+{
+    int q = *(int *)(*(int *)(p + 0x17c) + 0x2c);
+    if (*(unsigned char *)(q + 0x20) & 1) {
+        if (*(float *)(p + 0x148) != 0.0f)
+            *(int *)(p + 0x148) = 0;
+    } else {
+        if (*(float *)(p + 0x148) == 0.0f)
+            *(int *)(p + 0x148) = *(int *)(*(int *)(p + 0x50) + 0x124);
+    }
+}
 
 void _func_0007FD10(void)
 {
