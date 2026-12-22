@@ -146,7 +146,7 @@ void func_000E9D90(void)
   __declspec(align(16)) float world[16];
   float t;
 
-  D_00323E80 = D_00323E80 + D_001E461C;
+  D_00323E80 = D_001E461C + D_00323E80;
   switch (D_00323E84) {
   case 0:
     if (*(short *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18 + 0x10) > 0) {
