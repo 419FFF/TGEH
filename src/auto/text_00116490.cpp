@@ -2,6 +2,9 @@
 #include "common.h"
 #include "ghidra.h"
 
+/* the heap's lock handle: static, so stores through pointers can't alias it */
+static int D_00326814;
+
 struct HNode { HNode *next; HNode *prev; unsigned int addr; unsigned int size; int unk10; };
 struct HHeap {
     unsigned int base;
