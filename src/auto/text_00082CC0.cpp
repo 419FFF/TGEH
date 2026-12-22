@@ -229,7 +229,17 @@ void func_00083550(int param_1)
 
 extern float D_001D27B8;
 #pragma optimize("p", on)
-void func_00083590(int param_1){ int func_0011CFC0(int, float); int p=*(int*)(param_1+0x17c); if(D_001D27B8==*(float*)(p+4)) func_0011CFC0(param_1+0x54,0.0f); else {func_0011CFC0(param_1+0x54,100000.0f);*(int*)(p+4)=0;} }
+void func_00083590(int param_1)
+{
+    int func_0011CFC0(int, float);
+    int p = *(int *)(param_1 + 0x17c);
+    if (*(float *)(p + 4) == 0.0f) {
+        func_0011CFC0(param_1 + 0x54, 0.0f);
+    } else {
+        func_0011CFC0(param_1 + 0x54, 100000.0f);
+        *(int *)(p + 4) = 0;
+    }
+}
 #pragma optimize("", on)
 void func_000835E0(void) {
     extern int D_001D6840;
