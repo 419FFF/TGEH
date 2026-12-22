@@ -357,6 +357,9 @@
   "src/auto/text_00100DA0.cpp": [
     "/Ob1"
   ],
+  "src/auto/text_00105380.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_00106B00.cpp": [
     "/GS"
   ],
