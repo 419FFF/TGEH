@@ -24,6 +24,37 @@ struct Chan12BB70 {
 void _func_0012AE40(int, int, void *);
 void _func_0012FA20(int, void *, int, void *, int);
 #pragma optimize("y", on)
+int func_0012ADA0(undefined4 param_1, unsigned int param_2)
+{
+  int func_00126180(...);
+  int base;
+  int *p;
+  unsigned int i;
+
+  base = func_00126180(param_1);
+  p = (int *)(base + 0x18);
+  for (i = 0; i < param_2; i++) {
+    if (*(short *)((char *)p - 0x16) != 0) {
+      *((volatile unsigned char *)p - 0x18);
+      p[0] = func_00126180(param_1);
+      p[1] = func_00126180(param_1);
+      p[2] = func_00126180(param_1);
+      if (*((unsigned char *)p - 0x17) & 1) {
+        p[-3] = func_00126180(param_1);
+      } else {
+        p[-3] = func_00126180(param_1);
+        *((volatile unsigned char *)p - 0x17);
+        p[-2] = func_00126180(param_1);
+      }
+      *((volatile unsigned char *)p - 0x17);
+      p[-1] = func_00126180(param_1);
+      p[-4] = func_00126180(param_1);
+    }
+    p += 9;
+  }
+  return base;
+}
+
 void func_0012AE40(char *param_1, int param_2, float *param_3)
 {
   void func_0012FE20(float *,float,float,float);
@@ -373,44 +404,39 @@ void _func_0012B700(int p)
     }
 }
 
-void func_0012B750(uint param_1)
+void _func_0012B750(char *o)
 {
-  int func_00131230(...);
-  extern undefined4 D_001DF724;
-  int func_00131210(...);
-  extern undefined4 D_001D557C;
-  int __ftol2(...);
-  char cVar1;
-  byte bVar2;
-  uint uVar3;
-  longdouble lVar4;
-  
-  cVar1 = *(char *)(param_1 + 0x81);
-  uVar3 = param_1;
-  switch(*(byte *)(param_1 + 0x9e) & 3) {
-  case 0:
-    lVar4 = (longdouble)func_00131230((float)(int)cVar1 * D_001DF724);
-    func_00131210((float)(lVar4 * (longdouble)D_001D557C));
-    uVar3 = __ftol2();
-    break;
-  case 1:
-    bVar2 = cVar1 * '\b';
-    if (cVar1 < '\0') {
-      bVar2 = cVar1 * -8 - 1;
-    }
-    uVar3 = (uint)bVar2;
-    break;
-  case 2:
-  case 3:
-    uVar3 = 0xff;
+  extern float _D_001DF724;
+  extern float _D_001D557C;
+  extern float _func_00131230(float);
+  extern float _func_00131210(float);
+  int v;
+  double x;
+  signed char pos = *((signed char *) (o + 0x81));
+  unsigned char ph = pos & 0x1f;
+  unsigned char r;
+  switch ((*((unsigned char *) (o + 0x9e))) & 3)
+  {
+    case 0:
+      x = pos;
+      v = (int) ((double) _func_00131210((float) (((double) _func_00131230((float) (x * _D_001DF724))) * _D_001D557C)));
+      break;
+    case 1:
+      r = ph << 3;
+      if (pos < 0)
+      {
+        r = 0xff - r;
+      }
+      v = r;
+      break;
+    case 2:
+    case 3:
+      v = 0xff;
+      break;
   }
-  uVar3 = (int)(*(byte *)(param_1 + 0x83) * uVar3) >> 5 & 0xfffffffc;
-  if (-1 < *(char *)(param_1 + 0x81)) {
-    uVar3 = -uVar3;
-  }
-  *(uint *)(param_1 + 0x18) = uVar3;
-  *(byte *)(param_1 + 2) = *(byte *)(param_1 + 2) | 1;
-  return;
+  v = ((*((unsigned char *) (o + 0x83))) * v >> 5) & ~3;
+  *((int *) (o + 0x18)) = ((*((signed char *) (o + 0x81))) >= 0) ? -v : v;
+  *((unsigned char *) (o + 2)) |= 1;
 }
 
 void func_0012B800(int param_1, int param_2)
@@ -423,7 +449,7 @@ void func_0012B800(int param_1, int param_2)
     v = (int)((double)func_00131230((float)((double)*(int *)(param_1 + 0x58) * D_001DF728)) * D_001D54D4);
     break;
   case 1:
-    v = (((*(int *)(param_1 + 0x58) >= 0x80) - 1) & 0x80) - 0x40;
+    v = *(int *)(param_1 + 0x58) < 0x80 ? 0x40 : -0x40;
     break;
   case 2:
     v = (0x80 - (*(int *)(param_1 + 0x58) + 0x80) % 256) >> 1;
@@ -431,23 +457,17 @@ void func_0012B800(int param_1, int param_2)
   case 3:
     v = (0x80 - (0x180 - *(int *)(param_1 + 0x58)) % 256) >> 1;
     break;
-  default:
-    v = param_2;
-    break;
   }
-  v = *(unsigned char *)(param_2 + 0x12c) * v;
+  v *= *(unsigned char *)(param_2 + 0x12c);
   if (*(unsigned char *)(param_2 + 0x12b) != 0)
-    v = (*(int *)(param_1 + 0x5c) * v) / *(unsigned char *)(param_2 + 0x12b);
-  int n = *(int *)(param_1 + 0x5c) + 1;
+    v = (v * *(int *)(param_1 + 0x5c)) / *(unsigned char *)(param_2 + 0x12b);
   *(int *)(param_1 + 0x18) += v >> 6;
-  *(int *)(param_1 + 0x5c) = n;
-  if (n > *(unsigned char *)(param_2 + 0x12b))
+  (*(int *)(param_1 + 0x5c))++;
+  if (*(int *)(param_1 + 0x5c) > *(unsigned char *)(param_2 + 0x12b))
     *(int *)(param_1 + 0x5c) = *(unsigned char *)(param_2 + 0x12b);
-  int b = *(int *)(param_1 + 0x58);
-  b += *(unsigned char *)(param_2 + 0x12d);
-  *(int *)(param_1 + 0x58) = b;
-  if (b > 0xff)
-    *(int *)(param_1 + 0x58) = b - 0x100;
+  *(int *)(param_1 + 0x58) += *(unsigned char *)(param_2 + 0x12d);
+  if (*(int *)(param_1 + 0x58) > 0xff)
+    *(int *)(param_1 + 0x58) -= 0x100;
   *(unsigned char *)(param_1 + 2) |= 1;
 }
 
