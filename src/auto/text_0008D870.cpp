@@ -152,16 +152,14 @@ void func_0012E700(float*, int, int);
 void func_0012F810(float*, float*, int);
 float func_0012E910(float*);
 float func_00131210(float);
+#pragma optimize("y", on)
 char _func_0008DD60(int o, int q, float r)
 {
-  float v[3];
+  float v[4];
   float m[4];
   func_0012E700(m, q, o + 0x48);
   func_0012F810(v, m, o);
   switch (*(int*)(o + 0x44)) {
-  case 1:
-    if (func_00131210(v[0]) - r < *(float*)(o + 0x54) && func_00131210(v[2]) - r < *(float*)(o + 0x58)) return 1;
-    break;
   case 2: {
     float rad = *(float*)(o + 0x54);
     if (func_0012E910(v) - r < rad * rad) return 1;
@@ -171,12 +169,15 @@ char _func_0008DD60(int o, int q, float r)
     break;
   case 4: {
     float rad = *(float*)(o + 0x54);
-    if ((v[2]*v[2] + v[0]*v[0]) - rad < rad * rad && func_00131210(v[1]) - rad < *(float*)(o + 0x58)) return 1;
+    if (v[0]*v[0] + v[2]*v[2] - rad < rad * rad && func_00131210(v[1]) - rad < *(float*)(o + 0x58)) return 1;
     break; }
+  case 1:
+    if (func_00131210(v[0]) - r < *(float*)(o + 0x54) && func_00131210(v[2]) - r < *(float*)(o + 0x58)) return 1;
+    break;
   }
   return 0;
 }
-
+#pragma optimize("", on)
 void func_0008DEC0(char *self, float *out, int a)
 {
   int func_0012E700(...); int func_0012F810(...); int func_00131460(...); int vec3_rotate(...);
