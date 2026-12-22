@@ -5,16 +5,11 @@
 int sound_find(char *, char *);
 void sound_play(int, int);
 
-static inline void play_named_sound(char *obj, char *name)
-{
-    int sound = sound_find(obj, name);
-    sound_play(sound, 0);
-}
+static char *D_002EEAF0;
+static float D_002EEB70;
 
 void __cdecl _func_00044FA0(char *p)
 {
-    static float D_002EEB70;
-    static char *D_002EEAF0;
     extern float D_001E461C;
     extern int D_00324AFC;
     extern char *g_player;
