@@ -128,56 +128,21 @@ int _func_0013A0A0(int param_1,int param_2){extern int _func_00116A90(int,int,in
 extern "C" double __cdecl pow(double, double);
 static __declspec(noinline) void _func_0013A120(S960 *s, float p)
 {
-  extern float _D_001D333C;
-  extern float _D_001DF7DC;
-  extern float _D_001DF7D8;
-  extern float _D_001D27B8;
-  int new_var;
-  extern int _func_001313C0(float);
-  extern void __stdcall _func_001AF961(int, int);
+  int _func_001313C0(float);
+  void __stdcall _func_001AF961(int, int);
   float v;
-  new_var = *((int *) (s + 0x88));
-  _D_001DF7DC = -10000.0f;
-  if (new_var)
-  {
-    if (p < _D_001D333C)
-    {
-      v = _D_001DF7DC;
-      if (((!v) && (!v)) && (!v))
-      {
-      }
-    }
-    else
-    {
-      v = -((float) pow(10.0, _D_001DF7DC - (_D_001DF7DC * p)));
-      if (v > _D_001D27B8)
-      {
+
+  if (s->g) {
+    if (p < 0.001f) {
+      v = -10000.0f;
+    } else {
+      v = -(float)pow(10.0, 3.80618f - p * 3.80618f);
+      if (v > 0.0f)
         v = 0.0f;
-      }
-      else
-        if (v < _D_001DF7D8)
-      {
-        v = _D_001DF7DC;
-      }
-      if (1)
-      {
-      }
-      if (1)
-      {
-      }
-      if (1)
-      {
-      }
-      if (1)
-      {
-      }
-      if (1)
-      {
-      }
-      {
-      }
+      else if (v < -10000.0f)
+        v = -10000.0f;
     }
-    _func_001AF961(new_var, _func_001313C0(v));
+    _func_001AF961(s->g, _func_001313C0(v));
   }
 }
 
@@ -294,7 +259,7 @@ void func_0013A1B0(SndObj *obj, int mode)
 
 void _func_0013A470(int param_1){extern int _D_00334C98,_D_001E8878,_D_00334CA4;extern void _func_0013AF50(int);extern void __stdcall _func_001AF9A1(int);extern void __stdcall _func_001AEB37(int);extern void _func_00139C70(int);extern void _func_0013AF70(int);char*p=(char*)param_1;if(*(p+0x1d)==0||*(int*)(p+0x14)==0)return;_func_0013AF50(_D_00334C98);_func_001AF9A1(*(int*)(p+0x88));if(*(p+0x1c)!=0&&_D_001E8878==8){_func_00139C70(*(int*)(p+0x88));}else{_func_001AEB37(*(int*)(p+0x88));--_D_00334CA4;}int global=_D_00334C98;*(int*)(p+0x88)=0;*(int*)(p+0x14)=0;*(p+0x1d)=0;_func_0013AF70(global);}
 
-void _func_0013A4F0(S960 *obj)
+static __declspec(noinline) void _func_0013A4F0(S960 *obj)
 {
   int vec3_sub(...);
   float func_0012E9D0(...);
@@ -303,13 +268,12 @@ void _func_0013A4F0(S960 *obj)
   int func_0013FA6B(double);
   extern char D_00332B60[], D_00332B30[], D_00332B70[];
   void func_0013A1B0(int, int);
-  void func_0013A120(float);
   int __stdcall func_001B0346(int, int);
   int __stdcall func_001AF961(int, int);
   int __stdcall func_001B03C6(int, float, float, float, int);
   int __stdcall func_001B03FB(int, float, float, float, int);
   void func_0013A470(int);
-  register int param_1 = (int)obj;
+  int param_1 = (int)obj;
   float pos[4];
   float vel[3];
   float tmp[3];
@@ -349,9 +313,9 @@ void _func_0013A4F0(S960 *obj)
       func_001B03FB(*(int *)(param_1 + 0x88), vel[0] * *(float *)(param_1 + 0x74), vel[1] * *(float *)(param_1 + 0x74), vel[2] * *(float *)(param_1 + 0x74), 1);
     }
     if (*(int *)(param_1 + 0x78) != 0) {
-      func_0013A120(*(float *)(*(int *)(param_1 + 0x78) + 0x18) * *(float *)(param_1 + 0x6c));
+      _func_0013A120(obj, *(float *)(*(int *)(param_1 + 0x78) + 0x18) * *(float *)(param_1 + 0x6c));
     } else {
-      func_0013A120(*(float *)(param_1 + 0x6c));
+      _func_0013A120(obj, *(float *)(param_1 + 0x6c));
     }
   }
 }
