@@ -2,38 +2,43 @@
 #include "common.h"
 #include "ghidra.h"
 
-void func_0013F028(void *p) {
-    extern void __stdcall RtlUnwind(void*, void*, void*, void*);
-    volatile void *target = (void*)0x2018;
-    RtlUnwind(p, (void*)target, 0, 0);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+void func_0013F028(void *frame)
+{
+    extern void __stdcall RtlUnwind(void *, void *, void *, void *);
+    RtlUnwind(frame, (void *)0x0013F040, 0, 0);
 }
-
-#pragma optimize("w", off)
-unsigned int func_0013F048(unsigned int *p, unsigned int a1, unsigned int a2, unsigned int *a3) {
-    struct Flags { signed int reserved:1, unwind:2; };
-    Flags *flags = (Flags *)(p + 1);
+#pragma optimize("t", on)
+#pragma optimize("y", on)
+unsigned int func_0013F048(unsigned int *record, unsigned int frame, unsigned int context, unsigned int *dispatch)
+{
     unsigned int result = 1;
-    if (flags->unwind) {
-        *a3 = a1;
+    if (record[1] & 6u) {
+        *dispatch = frame;
         result = 3;
     }
     return result;
 }
 #pragma optimize("", on)
-void func_0013F06A(void *p) { (void)p; }
+void func_0013F06A(void *p) {
+    (void)p;
+}
 
 extern "C" unsigned long __readfsdword(unsigned long);
 #pragma intrinsic(__readfsdword)
 unsigned int func_0013F048(unsigned int *p, unsigned int a1, unsigned int a2, unsigned int *a3);
 #pragma intrinsic(__readfsdword)
-int func_0013F0D2(void) {
-    int r = 0;
-    int *rec = (int *)__readfsdword(0);
-    if (rec[1] == (int)func_0013F048) {
-        if (*(int *)(rec[3] + 0xc) == rec[2])
-            r = 1;
+int func_0013F0D2(void)
+{
+    int result = 0;
+    volatile int *record = (volatile int *)__readfsdword(0);
+    if (record[1] == (int)func_0013F048) {
+        int saved = *(int *)(record[3] + 0xc);
+        if (record[2] == saved)
+            result = 1;
     }
-    return r;
+    return result;
 }
 extern int _D_002E8BE0;
 void __stdcall func_0013F0F5(int value) {
@@ -43,7 +48,7 @@ void __stdcall func_0013F0F5(int value) {
 }
 
 void __stdcall func_0013F0FE(int value) {
-    *(volatile int*)0x002E8BE8 = value;
+    _D_002E8BE0 = value;
 }
 
 #pragma optimize("y", off)
@@ -65,6 +70,72 @@ int func_0013F116(char *param_1, int param_2, int param_3, int param_4)
   }
   return result;
 }
+
+char * __cdecl func_0013F170(char *dst, const char *src, unsigned int count)
+{
+    char *out = dst;
+    if (!count)
+        return dst;
+
+    while ((unsigned int)src & 3) {
+        char c = *src++;
+        *out++ = c;
+        if (!--count)
+            return dst;
+        if (!c) {
+            while (((unsigned int)out & 3) && count) {
+                *out++ = 0;
+                --count;
+            }
+            goto pad;
+        }
+    }
+
+    while (count >= 4) {
+        unsigned int word = *(const unsigned int *)src;
+        src += 4;
+        if (((~word ^ (word + 0x7efefeffu)) & 0x81010100u) != 0) {
+            if (!(word & 0xff))
+                word = 0;
+            else if (!(word & 0xff00))
+                word &= 0xff;
+            else if (!(word & 0xff0000))
+                word &= 0xffff;
+            else if (word & 0xff000000)
+                goto copy_word;
+            *(unsigned int *)out = word;
+            out += 4;
+            count -= 4;
+            goto pad;
+        }
+    copy_word:
+        *(unsigned int *)out = word;
+        out += 4;
+        count -= 4;
+    }
+
+    while (count) {
+        char c = *src++;
+        *out++ = c;
+        --count;
+        if (!c)
+            goto pad;
+    }
+    return dst;
+
+pad:
+    while (count >= 4) {
+        *(unsigned int *)out = 0;
+        out += 4;
+        count -= 4;
+    }
+    while (count) {
+        *out++ = 0;
+        --count;
+    }
+    return dst;
+}
+
 #pragma optimize("", on)
 int func_0013F294(const unsigned char *dst, const unsigned char *src, unsigned int n)
 {
@@ -118,7 +189,11 @@ int func_0013F32C(char *param_1, int param_2, int param_3, int param_4)
   return result;
 }
 
-unsigned long long __stdcall func_0013F3A0(unsigned int a,int b,unsigned int c,int d) { unsigned long long x=((unsigned long long)(unsigned int)b<<32)|a; unsigned long long y=((unsigned long long)(unsigned int)d<<32)|c; return x/y; }
+unsigned long long __stdcall func_0013F3A0(unsigned int a, int b, unsigned int c, int d) {
+    unsigned long long x = ((unsigned long long)(unsigned int)b << 32) | a;
+    unsigned long long y = ((unsigned long long)(unsigned int)d << 32) | c;
+    return x / y;
+}
 
 int func_0013F44A(const unsigned short *src, const unsigned short *dst) {
     int ret = 0;
@@ -196,11 +271,19 @@ void __stdcall _func_0013F5D2(void) {}
 extern "C" __declspec(dllimport) void __stdcall RtlUnwind(void *, void *, void *, void *);
 void __stdcall func_0013F5D9(void *a, int *b) { RtlUnwind(a, 0, b, 0); b[1] &= ~2; }
 
-int func_0013F62B(int a, int b, int c, int d)
+long long func_0013F62B(int a, int b, int c, int d)
 {
+  volatile unsigned short new_var3;
   int func_001427DE(...);
+  volatile int new_var;
   int e;
-  return func_001427DE(a, b, c, d, e, 0, 0, 0);
+  int new_var2;
+  int new_var4;
+  new_var2 = new_var3;
+  new_var = d;
+  new_var4 = func_001427DE(a, b, c, new_var, e, 0, 0, 0) & 0xFFFFu;
+  return new_var2;
+  new_var3 = new_var4;
 }
 
 extern int _D_002E8F08;
@@ -210,7 +293,7 @@ extern "C" void __cdecl _cld_dummy(void);
 int func_0013F661(int p1, int p2, int p3) {
     extern unsigned int D_002E8F08;
     extern int func_001427DE(...);
-    if (*(int *)(p2 + 8) != D_002E8F08) {
+    if (*(unsigned int *)(p2 + 8) != D_002E8F08) {
         *(unsigned int *)(p1 + 4) |= 8;
         return 1;
     }
@@ -222,8 +305,6 @@ extern int func_00142880(...);
 unsigned int func_0013F69C(unsigned int a, unsigned int *out, unsigned int c,
  unsigned int d, unsigned int e, unsigned int f, unsigned int g) {
  if (a==0x123) { *out=0x2707; return 1; }
- struct { unsigned int a,b,c,d,e; } x;
- x.a=0x3f00; x.b=D_002E8F08; x.c=e; x.d=(unsigned int)out; x.e=f;
  return 0;
 }
 
@@ -283,6 +364,7 @@ int _func_0013F8B7(int param_1) {
 
 void _func_0013F8D8(int *node) { extern int func_00142880(void); extern void func_00142ACC(void); int *p; int *q; if(node==*(int**)(func_00142880()+0x84)){*(int*)(func_00142880()+0x84)=node[1];return;} p=*(int**)(func_00142880()+0x84); do { q=(int*)p[1]; if(node==q){p[1]=node[1];return;} p=q; } while(p[1]!=0); func_00142ACC(); }
 
+extern int _func_00142B00(int,int,int);
 int _func_0013F924(int a, int b, int c, int d, int e) {
     extern int _D_002E8F08;
     extern int _func_0013F661(void*,void*,int);
@@ -294,9 +376,9 @@ int _func_0013F980(void) { return 0; }
 void _func_00142C28(...); void _func_0013F9BD(void); void _func_0013F9A0(void) { volatile double v; _func_00142C28(v); _func_0013F9BD(); }
 
 extern __declspec(noreturn) void __fastcall func_00142BE5(void*, float*);
-void __fastcall _func_0013F9B4(void* self, double a0) { extern void __fastcall func_00142BE5(void*, double*); func_00142BE5(self, &a0); }
+void __fastcall _func_0013F9B4(void* self, float a0) { extern void __fastcall func_00142BE5(void*, float*); func_00142BE5(self, &a0); }
 
-void _func_0013F9BD(void) { }
+void _func_0013F9BD(void) { return; }
 
 #pragma optimize("s", on)
 int _func_0013FC97(int a) { extern int _func_0013FC5F(int); return (_func_0013FC5F(a) != 0) - 1; }
@@ -323,16 +405,41 @@ void func_0013FD57(char *s, int n) {
     func_00143A55(&str, n, &n + 1);
 }
 
-void __fastcall func_0013FD91(char *self, unsigned int value, unsigned int base, int negative) {
- if(negative){*self++='-';value=-value;}
- char *end=self;
- do { unsigned int rem=value%base; value/=base; if(rem>9) rem+=0x57; else rem+=0x30; *end++=(char)rem; } while(value>0);
- *end=0;
- --end;
- do { char a=*self; char b=*end; *self=b; --end; *end=a; ++self; } while(self<end);
+static __declspec(noinline) void func_0013FD91(unsigned long value, char *p, unsigned int base, int negative)
+{
+    char *first;
+
+    if (negative) {
+        *p++ = '-';
+        value = (unsigned long)(-(long)value);
+    }
+    first = p;
+    do {
+        unsigned int digit = value % base;
+        value /= base;
+        if (digit > 9)
+            *p++ = (char)(digit - 10 + 'a');
+        else
+            *p++ = (char)(digit + '0');
+    } while (value > 0);
+    *p-- = '\0';
+    do {
+        char temp = *p;
+        *p = *first;
+        *first = temp;
+        --p;
+        ++first;
+    } while (first < p);
 }
 
-int _func_0013FDCF(int value,char *out,int base) { extern void __fastcall func_0013FD91(char*, ...); if(base==10 && value<0) func_0013FD91(out,10,1); else func_0013FD91(out,base,0); return (int)out; }
+char *func_0013FDCF(int value, char *out, int base)
+{
+    if (base == 10 && value < 0)
+        func_0013FD91((unsigned long)value, out, base, 1);
+    else
+        func_0013FD91((unsigned long)value, out, base, 0);
+    return out;
+}
 
 void __stdcall func_0013FE5B(void *ptr, unsigned size, int count, void (__fastcall *dtor)(void *));
 #pragma optimize("s", on)
@@ -358,6 +465,7 @@ __declspec(noreturn) void func_00142A90(void);
 #pragma optimize("s", on)
 void __stdcall func_0013FE5B(void *ptr, unsigned size, int count, void (__fastcall *dtor)(void *))
 {
+    __declspec(noreturn) extern void func_00142A90_nr(void);
     unsigned long **ep;
     unsigned long *rec;
     int r;
@@ -366,7 +474,7 @@ void __stdcall func_0013FE5B(void *ptr, unsigned size, int count, void (__fastca
             ptr = (char *)ptr - size;
             dtor(ptr);
         }
-    } __except (ep = (unsigned long **)_exception_info(), rec = *ep, (*rec != 0xe06d7363 ? 0 : (func_00142A90(), 0)), r = 0, r) {
+    } __except (ep = (unsigned long **)_exception_info(), rec = *ep, (*rec != 0xe06d7363 ? 0 : (func_00142A90_nr(), 0)), r = 0, r) {
     }
 }
 #pragma optimize("", on)
@@ -381,9 +489,29 @@ int _func_0013FA6B(double x)
   return 1;
 }
 #pragma optimize("", on)
-int _func_0013FA80(int a, unsigned long long b) { return 1; }
-
+int __cdecl _func_00142D56(double);
+extern double D_001DF1B0;
 #pragma optimize("s", on)
+int _func_0013FA80(double x)
+{
+    int sign;
+    if ((*((unsigned short *)&x + 3) & 0x7ff0) == 0x7ff0) {
+        switch (_func_00142D56(x)) {
+        case 1: return 0x200;
+        case 2: return 4;
+        case 3: return 2;
+        default: return 1;
+        }
+    }
+    sign = *((unsigned short *)&x + 3) & 0x8000;
+    if ((*((unsigned short *)&x + 3) & 0x7ff0) == 0 &&
+        ((((unsigned int *)&x)[1] & 0xfffff) != 0 || ((unsigned int *)&x)[0] != 0))
+        return sign ? 0x10 : 0x80;
+    if (x == D_001DF1B0)
+        return sign ? 0x20 : 0x40;
+    return sign ? 8 : 0x100;
+}
+#pragma optimize("", on)
 void __fastcall func_0013FB1C(int *a,int b) { extern int func_00143691(int); extern int func_001436BF(void*); extern int D_001E1AB4; extern int func_00143703(int); a[0]=(int)&D_001E1AB4; func_00143691(14); __try { if((void*)a[1]) func_001436BF((void*)a[1]); } __finally { func_00143703(14); } }
 #pragma optimize("", on)
 void func_0013FB59(void) {
@@ -408,12 +536,13 @@ void __stdcall func_0013FB7E(int a, int b)
   func_0010B8A0(local[0], local[1], local[4], (int) (&local[5]));
 }
 
-void func_0013FBB7(void) { extern unsigned int D_0037C404,D_0037C400; extern int func_0014394F(...),func_00143780(...); unsigned int n=func_0014394F(D_0037C404); if(n < D_0037C400+4-D_0037C404) { unsigned int sz=n<0x800?n:0x800; int p=func_00143780(D_0037C404,sz+n); if(!p) { p=func_00143780(D_0037C404,n+0x10); if(!p)return; } D_0037C400=p+((D_0037C400-D_0037C404)>>2)*4; D_0037C404=p; } *(int*)D_0037C400=0; D_0037C400+=4; }
+int func_0013FBB7(int f) { extern int *D_0037C404, *D_0037C400; extern unsigned int func_0014394F(...); extern int *func_00143780(...); unsigned int n=func_0014394F(D_0037C404); if(n < (unsigned int)((char*)D_0037C400-(char*)D_0037C404)+4) { unsigned int sz=0x800; int *p; if(n<sz) sz=n; p=func_00143780(D_0037C404,sz+n); if(!p) { p=func_00143780(D_0037C404,n+0x10); if(!p)return 0; } D_0037C400=p+(D_0037C400-D_0037C404); D_0037C404=p; } *D_0037C400=f; D_0037C400++; return f; }
 
 int func_0013FC37(void) { extern int D_0037C404,D_0037C400; extern int func_001439FB(...); int *p=(int*)func_001439FB(0x80); D_0037C404=(int)p; if(!p) return 0x18; *p=0; D_0037C400=D_0037C404; return 0; }
 
-#pragma optimize("y", off)
-void _func_0013FC5F(int arg) { extern int _D_001E1AE8; extern void _func_0013EEE4(...); extern void _func_0014386D(void); extern int _func_0013FBB7(void); extern void _func_0013FC91(void); extern void _func_0013EF1F(int); volatile int result; _func_0013EEE4(&_D_001E1AE8,0xc); _func_0014386D(); result=_func_0013FBB7(); _func_0013FC91(); _func_0013EF1F(result); }
+#pragma optimize("s", on)
+int _func_0013FC5F(int arg){void _func_0014386D();int __fastcall _func_0013FBB7(int);void _func_00143876();volatile int result;_func_0014386D();__try {  result=_func_0013FBB7(arg); } __finally { _func_00143876(); } return result;}
+#pragma optimize("", on)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 void func_0013FC91()
