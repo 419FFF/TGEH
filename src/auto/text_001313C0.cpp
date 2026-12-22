@@ -35,6 +35,16 @@ extern void sincos(double, double *, double *);
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(tan)
 
+/* Truncates a float to an int from its bits, without touching the FPU control word. */
+static __forceinline int TruncToInt(float x) {
+    unsigned int u = *(unsigned int *)&x;
+    unsigned int sh = 0x9d - ((u >> 23) & 0xff);
+    if (sh > 0x1f) sh = 0x1f;
+    int m = (int)((u & 0x7fffff) + 0x800000) << 7;
+    if (x < 0.0f) m = -m;
+    return m >> sh;
+}
+
 #pragma optimize("p", on)
 
 int func_001313C0(float x) {
