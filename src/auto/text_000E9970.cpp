@@ -12,7 +12,8 @@ static __forceinline void copy_transform(int obj, char *name)
   void func_00110060(int, float *);
   void func_001105E0(int, float *, int);
   __declspec(align(16)) float m[16];
-  func_00110060(*(int *)(func_0009C590(name) + 0x2c), m);
+  int source = *(int *)(func_0009C590(name) + 0x2c);
+  func_00110060(source, m);
   func_001105E0(*(int *)(obj + 0x2c), m, 1);
 }
 
@@ -24,16 +25,40 @@ static __forceinline float random_from(float lo, float range)
 }
 
 #pragma optimize("y", on)
-void func_000E9970(int *s)
+static __declspec(noinline) void func_000E9970(Mover *s)
 {
-  extern float D_001E461C, D_001D27B0, D_001D29E0;
-  extern int D_00323E8C;
-  float f = D_001E461C + *(float *)(s + 2);
-  *(float *)(s + 2) = f;
-  if (s[1] == 1) {
-    if (D_001D29E0 < f) s[1] = 2;
-  } else if (s[1] == 4) {
-    if (D_001D27B0 < f) s[1] = 5;
+  extern float D_001E461C, D_00323E94, D_00323E98;
+  extern int D_00323E8C, D_00323E88, D_00323EAC;
+  void func_00110060(int, float *);
+  float func_00131250(float);
+  float func_00131230(float);
+  __declspec(align(16)) float m[16];
+  float n[16];
+  float d, speed;
+  s->timer = D_001E461C + s->timer;
+  switch (s->state) {
+  case 1:
+    if (s->timer > 0.1f) s->state = 2;
+    return;
+  case 3:
+    if (s->timer > 0.1f && D_00323E8C != 4) {
+      func_00110060(*(int *)(D_00323E88 + 0x2c), m);
+      func_00110060(*(int *)(D_00323EAC + 0x2c), n);
+      d = m[13] - n[13] - 50.0f;
+      if (d > 0.0f && d < 100.0f) {
+        D_00323E8C = 4;
+        d = d * 0.01f * 1.3089969f;
+        speed = random_from(5000.0f, 2500.0f);
+        D_00323E94 = func_00131250(d) * speed;
+        speed = random_from(2000.0f, 1000.0f);
+        D_00323E98 = func_00131230(d) * speed;
+        s->state = 4;
+      }
+    }
+    return;
+  case 4:
+    if (s->timer > 1.0f) s->state = 5;
+    return;
   }
 }
 
@@ -81,6 +106,86 @@ static __declspec(noinline) void func_000E9AE0(int *p)
  if(m[13]<n[13]) {m[13]=n[13];p[1]=5;f[2]=0.0f;}
  func_001105E0(*(int*)(p[0]+0x2c),m,1);return;
  }
+}
+
+void func_000E9D90(void)
+{
+  extern float D_00323E80, D_001E461C, D_00323E90, D_00323EB4, D_00323EC8, D_00323E6C, D_00323E70, D_00323E74;
+  extern int D_00323E84, D_00323E88, D_00323E8C, D_00323E9C, D_00323EAC, D_00323EB0, D_00323EBC, D_00323EC0;
+  extern int D_00313AF8, D_00307D08;
+  extern char D_0000FFFF, D_001DC6BC, D_001DC6C8, D_001DC6D4, D_002EEE00;
+  int func_0009C590(char *);
+  void func_00110060(int, float *);
+  void func_000A1D10(int, int, int, int, float, int);
+  float func_000A1EE0(int);
+  void func_000A1F10(int, float);
+  void func_000BC990(int, char *);
+  void func_0012F120(float *);
+  void func_00011E30(float *, char *, float *);
+  __declspec(align(16)) float world[16];
+  float t;
+
+  D_00323E80 = D_00323E80 + D_001E461C;
+  switch (D_00323E84) {
+  case 0:
+    if (*(short *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18 + 0x10) > 0) {
+      D_00323E84 = 1;
+      D_00323E80 = 0.0f;
+      D_00323EC8 = 0.0f;
+      func_000A1D10(D_00323EBC, 1, 0, 8, 24.0f, 0);
+      D_00323EB0 = 1;
+      func_000A1D10(D_00323E9C, 2, 0, (int)&D_0000FFFF, 24.0f, 0);
+      D_00323E8C = 1;
+      D_00323E90 = 0.0f;
+    }
+    break;
+  case 1:
+    if (*(short *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18 + 0x10) > 0 && D_00323EB0 == 2) {
+      func_000A1D10(D_00323EC0, 1, 8, (int)&D_0000FFFF, 24.0f, 0);
+      D_00323EB0 = 3;
+      D_00323EB4 = 0.0f;
+    }
+    t = func_000A1EE0(D_00323EC0);
+    if (t >= 18.0f && t < 30.0f)
+      func_000A1F10(D_00323EC0, 34.0f);
+    if (D_00323EB0 == 5 && D_00323E8C == 5 && *(short *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18 + 0x10) > 0) {
+      __declspec(align(16)) float m[16];
+      D_00323E84 = 0;
+      D_00323E8C = 0;
+      D_00323EB0 = 0;
+      func_000BC990(D_00323E88, &D_001DC6C8);
+      func_000BC990(D_00323EAC, &D_001DC6BC);
+      func_00110060(*(int *)(func_0009C590(&D_001DC6D4) + 0x2c), m);
+      D_00323E6C = m[12];
+      D_00323E70 = m[13];
+      D_00323E74 = m[14];
+    }
+    break;
+  case 2: {
+    __declspec(align(16)) float m[16];
+    D_00323E84 = 0;
+    D_00323E8C = 0;
+    D_00323EB0 = 0;
+    copy_transform(D_00323E88, &D_001DC6C8);
+    copy_transform(D_00323EAC, &D_001DC6BC);
+    func_00110060(*(int *)(func_0009C590(&D_001DC6D4) + 0x2c), m);
+    D_00323E6C = m[12];
+    D_00323E70 = m[13];
+    D_00323E74 = m[14];
+    break;
+  }
+  }
+  func_000E9AE0(&D_00323E88);
+  func_000E9970((Mover *)&D_00323EAC);
+  func_0012F120(world);
+  world[12] = D_00323E6C;
+  world[13] = D_00323E70;
+  world[14] = D_00323E74;
+  float size[3];
+  size[0] = 1600.0f;
+  size[1] = 1.3962634f;
+  size[2] = 2.7925268f;
+  func_00011E30(world, &D_002EEE00, size);
 }
 
 void func_000EA0D0(int param_1)
