@@ -3,6 +3,13 @@
 #include "ghidra.h"
 #include "replace_string.h"
 
+struct MenuItem
+{
+  char *text;
+  int action;
+  int unk_0x8;
+};
+
 extern unsigned char *D_00313BAC;
 extern float D_001D5704;
 extern float D_001D27FC;
