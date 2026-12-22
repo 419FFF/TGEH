@@ -267,71 +267,64 @@ out:
  *(float*)((char*)o+0xdc)=f; return done; }
 void func_000D2BC0(void)
 {
-  extern char D_0031B12C, D_001D2A60;
-  extern float D_001D27EC, D_001DABA4;
+  extern char D_001D2A60;
   int func_000A29C0(...);
-  int func_0012ED50(int, int, int);
-  int func_0012E5C0(...);
-  double func_0012E780(...);
-  char func_000D4FB0(int, char *, int, int, int, int);
-  int func_0012E700(...);
-  double func_0012E970(...);
+  void func_0012ED50(float *, V3_D2DF0 *, float);
+  void func_0012E5C0(float *, float *);
+  float func_0012E780(float *, V3_D2DF0 *);
+  char func_000D4FB0(Mover_D2BC0 *, char *, float, float, int, float);
+  void func_0012E700(float *, float *, V3_D2DF0 *);
+  float func_0012E970(float *);
   int func_00110060(...);
   int func_001105E0(...);
-  int *puVar1;
-  double lVar2;
-  char local_69;
-  float local_68;
-  char local_60[16];
-  char local_50[48];
-  int local_20;
-  int local_1c;
-  int local_18;
+  char hit = 0;
+  float speed;
+  float dist;
+  __declspec(align(16)) float step[3];
+  __declspec(align(16)) float mat[16];
 
-  local_69 = '\0';
   func_000A29C0(1);
-  puVar1 = (int *)&D_0031B12C;
-  do {
-    if (*(char *)(puVar1 + 0xe) != '\0') {
-      switch (*(char *)(puVar1 + 0x1a)) {
+  for (int i = 0; i < 3; i++) {
+    Mover_D2BC0 *m = &D_0031B090[i];
+    if (m->active) {
+      switch (m->state) {
       case 0:
-        if (*(unsigned char *)((int)puVar1 + 0x69) == 0) {
-          *(char *)(puVar1 + 0x1a) = 1;
-        }
-        else {
-          *(char *)((int)puVar1 + 0x69) = *(char *)((int)puVar1 + 0x69) - 1;
-        }
+        if (m->timer > 0)
+          m->timer--;
+        else
+          m->state = 1;
         break;
       case 1:
-        if (*(char *)(puVar1 + 0x11) == '\0') {
-          local_68 = *(float *)&puVar1[0xd];
+        if (m->half_speed)
+          speed = m->speed * 0.5f;
+        else
+          speed = m->speed;
+        func_00110060(m->obj, mat);
+        func_0012ED50(step, &m->dir, speed);
+        func_0012E5C0(&mat[12], step);
+        func_001105E0(m->obj, mat, 0);
+        dist = func_0012E780(&mat[12], &m->pos);
+        switch (m->kind) {
+        case 0:
+          hit = func_000D4FB0(m, &D_001D2A60, dist, 25.0f, 1, 0.2f);
+          break;
+        case 1:
+          hit = func_000D4FB0(m, &D_001D2A60, dist, 25.0f, 1, 0.2f);
+          break;
         }
-        else {
-          local_68 = *(float *)&puVar1[0xd] * D_001D27EC;
+        if (hit) {
+          V3_D2DF0 *pos = &m->pos;
+          pos->x = mat[12];
+          pos->y = mat[13];
+          pos->z = mat[14];
         }
-        func_00110060(puVar1[-0x27], local_50);
-        func_0012ED50((int)local_60, (int)(puVar1 + 9), *(int *)&local_68);
-        func_0012E5C0(&local_20, local_60);
-        func_001105E0(puVar1[-0x27], local_50, 0);
-        lVar2 = func_0012E780(&local_20, puVar1 - 2);
-        if ((puVar1[1] == 0) || (puVar1[1] == 1)) {
-          float f = (float)lVar2;
-          local_69 = func_000D4FB0((int)(puVar1 - 0x27), &D_001D2A60, *(int *)&f, 0x41c80000, 1, 0x3e4ccccd);
-        }
-        if (local_69 != '\0') {
-          puVar1[-2] = local_20;
-          puVar1[-1] = local_1c;
-          *puVar1 = local_18;
-        }
-        func_0012E700(local_60, &local_20, puVar1 + 5);
-        lVar2 = func_0012E970(local_60);
-        if (D_001DABA4 < lVar2) {
-          *(char *)(puVar1 + 0xe) = 0;
-        }
+        func_0012E700(step, &mat[12], &m->target);
+        if (func_0012E970(step) > 2400.0f)
+          m->active = 0;
+        break;
       }
     }
-    puVar1 = puVar1 + 0x44;
-  } while ((int)puVar1 < 0x43f8);
+  }
 }
 
 #pragma optimize("y", on)
