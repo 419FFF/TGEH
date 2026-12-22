@@ -1,4 +1,4 @@
-/* _func_00095670: the closest attempt so far, 92.6% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000951D0.cpp */
+/* _func_00095670: the closest attempt so far, 99.8% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_000951D0.cpp */
 
 float* _func_00095670(void)
 {
@@ -21,9 +21,10 @@ float* _func_00095670(void)
   if (D_00307BF0 == 1) {
     local_4 = 1.0f;
     if (D_00307BF8 < D_001D4270) {
-      local_4 = D_00307BF8 * D_001D2BF4;
+      local_4 = D_00307BF8;
+      local_4 *= 0.05f;
     }
-    D_00307BFC = (D_001D27B0 + D_001D29E0 * (func_00131230(D_00307BEC * D_001D2868) * local_4));
+    D_00307BFC = (D_001D27B0 + D_001D29E0 * (func_00131230(D_00307BEC * 6.28318548f) * local_4));
     D_00307C00 = (D_001D27B0 + D_001D29E0 * (func_00131250(D_00307BEC * D_001D2868) * local_4));
     return &D_00307BFC;
   }

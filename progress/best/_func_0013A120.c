@@ -1,3 +1,21 @@
-/* _func_0013A120: the closest attempt so far, 68.3% match, by codex-gpt-6-luna-medium-4; it belongs in src/auto/text_00139D80.cpp */
+/* _func_0013A120: the closest attempt so far, 99.3% match, by claude-opus-5-6-low-1; it belongs in src/auto/text_00139D80.cpp */
 
-void _func_0013A120(float param_1){extern float _D_001D333C,_D_001DF7DC,_D_001DF7D8;extern double _D_001DF7E0,_D_001D27B8;extern double __cdecl _D_0014001C(float);extern int _func_001313C0(float);extern void __stdcall _func_001AF961(int,int);extern int _func_0013A120_obj;float v=-10000.0f;if(param_1>=_D_001D333C){double x=_D_001DF7E0; x=param_1; x=x*_D_001DF7DC; x=_D_001DF7DC-x; float a=(float)_D_0014001C((float)x);v=-a;if(v>_D_001D27B8)v=0.0f;if(v>=_D_001DF7D8)v=0.0f;}int h=_func_001313C0(v);_func_001AF961(_func_0013A120_obj,h);}
+static __declspec(noinline) void _func_0013A120(S960 *s, float p)
+{
+  int _func_001313C0(float);
+  void __stdcall _func_001AF961(int, int);
+  float v;
+
+  if (s->g) {
+    if (p < 0.001f) {
+      v = -10000.0f;
+    } else {
+      v = -(float)pow(10.0, 3.80618f - p * 3.80618f);
+      if (v > 0.0f)
+        v = 0.0f;
+      else if (v < -10000.0f)
+        v = -10000.0f;
+    }
+    _func_001AF961(s->g, _func_001313C0(v));
+  }
+}

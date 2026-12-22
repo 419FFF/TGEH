@@ -1,4 +1,4 @@
-/* _func_00040150: the closest attempt so far, 90.5% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_0003F990.cpp */
+/* _func_00040150: the closest attempt so far, 89.5% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_0003F990.cpp */
 
 int __fastcall func_00040150(int param_1, int param_2, int *self, int target)
 {

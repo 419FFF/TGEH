@@ -1,33 +1,124 @@
-/* _func_000A42E0: the closest attempt so far, 45.8% match, by codex-gpt-6.3-astra-low-1; it belongs in src/auto/text_000A42E0.cpp */
+/* _func_000A42E0: the closest attempt so far, 98.3% match, by codex-gpt-6.3-astra-high-1; it belongs in src/auto/text_000A42E0.cpp */
 
-void _func_000A42E0(int param_1) { volatile float dt; __m128 aligned = _mm_setzero_ps(); int frame[89]; _func_00120E20(0,0,640.0f,480.0f); _func_00028960(); dt = _D_0032923C - _D_00312570; _D_00312570 = _D_0032923C; if (_D_00312480==0 && _D_00311A30==0 && _D_00311D10==0 && _D_00312694==0 && _D_00311EE4==0 && _D_00311DB4==0 && _D_00311664==0 && _D_00311F74==0 && _D_00312734==0 && _D_00311D20==0) _func_000A6690(); _func_00138440(0); _func_00138490(0); _func_000688D0(); if (_D_00311680!=0 && _D_003080AC!=3) { int* opts = frame; opts[0]=0; opts[1]=0; opts[2]=0; opts[6]=0; opts[10]=10; opts[11]=11; opts[12]=0; opts[20]=0x3e23d70a; opts[18]=6; opts[17]=0; opts[19]=2; _func_00133F30(opts); float f[4]={0.8f,0.8f,0.4f,1.0f}; _func_0011E4A0(0,0,640.0f,480.0f,0,0,f,1.0f); _func_0014E4A0_24(0,0,3,0,1.0f,0); }
-    if(1==param_1 && _D_00312480==0 && _D_00311A30==0 && _D_00311D10==0 && _D_00312694==0 && _D_00311EE4==0 && _D_00311DB4==0 && _D_00311664==0 && _D_00311F74==0 && _D_00312734==0 && _D_00311D20==0 && !_func_000A6690()) { _func_000688D0(); return; } if (_D_003080AC==3) { _func_000688D0(); return; } switch (_D_00312480) { case 1: if (_D_00311680==0 && _D_00311D20==0) { _D_00312488 -= (float)dt; if (_D_00312488 < _D_001D27B8) _D_00312480=3; } break; case 2: _D_00312484 -= (float)dt*_D_001D2B64; _D_0031248C = _D_001D75FC*_D_00312484; if (_D_00312484 < _D_001D27B8) { _D_00312484=0; _D_00312480=1; _D_0031248C=0; _D_00312488=10; } break; case 3: _D_00312484 += (float)dt*_D_001D2B64; _D_0031248C = _D_001D75FC*_D_00312484; if (_D_001D27B0 <= _D_00312484) { _D_00312484=1; _D_00312480=0; _D_0031248C=-400; }  break; } if (_D_00312480) {
-        extern int D_00312470[];
+void _func_000A42E0(int param_1) {
+    float dt;
+    HudMatrix matrix;
+    float first[16], second[16];
+    int frame[21];
+    _func_00120E20(0,0,640.0f,480.0f);
+    _func_00028960();
+    dt = _D_0032923C - _D_00312570;
+    _D_00312570 = _D_0032923C;
+    if (_D_00312480==0 && _D_00311A30==0 && _D_00311D10==0 && _D_00312694==0 && _D_00311EE4==0 && _D_00311DB4==0 && _D_00311664==0 && _D_00311F74==0 && _D_00312734==0 && _D_00311D20==0) _func_000A6690();
+    _func_00138440(0);
+    _func_00138490(0);
+    _func_000688D0();
+    if (_D_00311680!=0 && _D_003080AC!=3) {
+        int* opts = frame;
+        opts[0]=0;
+        opts[1]=0;
+        opts[2]=0;
+        opts[6]=0;
+        opts[10]=10;
+        opts[11]=11;
+        opts[20]=0x3e23d70a;
+        opts[12]=0;
+        opts[18]=6;
+        opts[17]=0;
+        opts[19]=2;
+        _func_00133F30(opts);
+        float f[4] = {0.8f, 0.8f, 0.4f, 1.0f};
+        _func_0011E4A0(0,0,640.0f,480.0f,0,0,f,1.0f);
+        void __stdcall func_0014E4A0(int,int,int,int,float,int);
+        func_0014E4A0(0,0,3,0,1.0f,0);
+    }
+    if ((param_1 == 1 && _D_00312480==0 && _D_00311A30==0 && _D_00311D10==0 && _D_00312694==0 && _D_00311EE4==0 && _D_00311DB4==0 && _D_00311664==0 && _D_00311F74==0 && _D_00312734==0 && _D_00311D20==0 && !_func_000A6690()) || _D_003080AC == 3) {
+        _func_000688D0();
+        return;
+    }
+    switch (_D_00312480) {
+    case 1:
+        if (_D_00311680==0 && _D_00311D20==0) {
+            _D_00312488 -= dt;
+            if (_D_00312488 <= _D_001D27B8) _D_00312480 = 3;
+        }
+        break;
+    case 2:
+        _D_00312484 -= dt * 5.0f;
+        _D_0031248C = _D_001D75FC*_D_00312484;
+        if (_D_00312484 <= _D_001D27B8) {
+            _D_00312484 = 0;
+            _D_00312480 = 1;
+            _D_0031248C = 0;
+            _D_00312488 = 10;
+        }
+        break;
+    case 3:
+        _D_00312484 += dt * 5.0f;
+        _D_0031248C = _D_001D75FC*_D_00312484;
+        if (_D_00312484 >= _D_001D27B0) {
+            _D_00312484 = 1;
+            _D_00312480 = 0;
+            _D_0031248C = -400;
+        }
+        break;
+    }
+    if (_D_00312480) {
+        extern volatile int D_00312470[];
         extern float D_00312080[], D_001D27B4;
         void func_000A2620(float *);
         void func_000845F0(float,float,float,float,float,float,float,int,void *,int);
         unsigned remaining = _D_0031151C;
-        for (int i = 0; i < 9; ++i) {
-            float *entry = D_00312080 + 28*i;
+        int i = 0;
+        for (unsigned offset = 0; offset < 9 * sizeof(HudItem); offset += sizeof(HudItem), ++i) {
+            float *entry = (float *)((char *)D_00312080 + offset);
             volatile int &icon = *(int *)(entry + 4);
             if (remaining >= 3) {
                 icon = D_00312470[3];
                 remaining -= 3;
-            } else if (remaining) {
+            } else if (remaining > 0) {
                 icon = D_00312470[remaining];
                 remaining = 0;
             } else {
-                icon = i < _D_0031151D / 3 ? D_00312470[0] : -1;
+                if (i < _D_0031151D / 3) icon = D_00312470[0];
+                else icon = -1;
             }
             if (icon != -1) {
-                if (icon != D_00312470[0]) entry[24] += dt * D_001D27B4;
+                if (icon != D_00312470[0]) entry[24] += dt * (1.0f / 3.0f);
                 if (entry[24] > _D_001D27B0) entry[24] -= _D_001D27B0;
                 func_000A2620(entry);
-                func_000845F0(entry[0]-_D_0031248C,entry[1],entry[2],entry[3],0.5235984f,1000.0f,1.33333337f,icon,entry+8,1);
+                func_000845F0(entry[0]-_D_0031248C,entry[1],entry[2],entry[3],0.5235984f,1000.0f,HUD_ASPECT,icon,entry+8,1);
             }
         }
     }
-    switch (_D_00311A30) { case 1: if (_D_00311680==0) { _D_00311A38 -= (float)dt; if (_D_00311A38 < _D_001D27B8) _D_00311A30=3; } break; case 2: _D_00311A34 -= (float)dt*_D_001D2B64; _D_00311A3C = _D_001D75FC*_D_00311A34; if (_D_00311A34 < _D_001D27B8) { _D_00311A34=0; _D_00311A30=1; _D_00311A3C=0; _D_00311A38=10; } break; case 3: _D_00311A34 += (float)dt*_D_001D2B64; _D_00311A3C = _D_001D75FC*_D_00311A34; if (_D_00311A34 >= _D_001D27B0) { _D_00311A34=1; _D_00311A30=0; _D_00311A3C=-400; }  break; } if (_D_00311A30) {
+    switch (_D_00311A30) {
+    case 1:
+        if (_D_00311680==0) {
+            _D_00311A38 -= dt;
+            if (_D_00311A38 <= _D_001D27B8) _D_00311A30 = 3;
+        }
+        break;
+    case 2:
+        _D_00311A34 -= dt * 5.0f;
+        _D_00311A3C = _D_001D75FC*_D_00311A34;
+        if (_D_00311A34 <= _D_001D27B8) {
+            _D_00311A34 = 0;
+            _D_00311A30 = 1;
+            _D_00311A3C = 0;
+            _D_00311A38 = 10;
+        }
+        break;
+    case 3:
+        _D_00311A34 += dt * 5.0f;
+        _D_00311A3C = _D_001D75FC*_D_00311A34;
+        if (_D_00311A34 >= _D_001D27B0) {
+            _D_00311A34 = 1;
+            _D_00311A30 = 0;
+            _D_00311A3C = -400;
+        }
+        break;
+    }
+    if (_D_00311A30) {
         extern unsigned D_003116A0, D_003119DC[];
         extern int D_003119C0[], D_003119F8[], D_00311A14[];
         extern float D_00311710[], D_001D27B4, D_001D27AC, D_001D3F8C, D_001D75F8, D_001D54E4, D_001D2A14, D_001D32C8, D_001D3F88;
@@ -39,23 +130,26 @@ void _func_000A42E0(int param_1) { volatile float dt; __m128 aligned = _mm_setze
         void func_000A2560(float);
         void func_00120E50(float,float);
         void func_00121990(char *,...);
-        for (unsigned i=0; i<D_003116A0; ++i) {
+        for (unsigned i = 0; i<D_003116A0; ++i) {
             if (D_003119F8[i]) continue;
             float *entry = D_00311710 + 28*i - 24;
             int &icon = *(int *)(entry+4);
             icon = D_003119C0[i];
             unsigned count = D_003119DC[i];
             int total = D_00311A14[i];
-            entry[24] += dt*D_001D27B4;
+            entry[24] += dt*(1.0f / 3.0f);
             if (entry[24] > _D_001D27B0) entry[24] -= _D_001D27B0;
-            float fov = 0.5235984f;
-            if (D_003119C0[0] == 34) {
+            float fov;
+            if (D_003119C0[0] != 34) {
+                func_000A2620(entry);
+                fov = HUD_FOV;
+            } else {
                 entry[24] = D_00311710[0];
-                func_0012FE20(entry+8,0,entry[24]*D_001D27AC,0);
-                fov = 0.36651886f;
-            } else func_000A2620(entry);
-            if (D_003119C0[0] == 34 && !D_003119DC[i]) continue;
-            func_000845F0(entry[0]-_D_00311A3C,entry[1],entry[2],entry[3],fov,1000,1.33333337f,icon,entry+8,1);
+                func_0012FE20(entry+8,0,entry[24]*6.28318023681640625f,0);
+                fov = HUD_FOV_SMALL;
+            }
+            if (D_003119C0[0] == 34 && D_003119DC[i] <= 0) continue;
+            func_000845F0(entry[0]-_D_00311A3C,entry[1],entry[2],entry[3],fov,1000,HUD_ASPECT,icon,entry+8,1);
             if (D_003119C0[0] == 34) continue;
             func_000A25C0(1);
             func_00120E50(entry[0]-D_001D75F8-_D_00311A3C,entry[1]-D_001D3F8C);
@@ -69,7 +163,12 @@ void _func_000A42E0(int param_1) { volatile float dt; __m128 aligned = _mm_setze
     }
     extern unsigned D_00311B30[];
     extern int D_00311D00[];
-    switch (_D_00311D10) { case 1: if (_D_00311680==0) { _D_00311D18 -= (float)dt; if (_D_00311D18 < _D_001D27B8) _D_00311D10=3; }
+    switch (_D_00311D10) {
+    case 1:
+        if (_D_00311680==0) {
+            _D_00311D18 -= dt;
+            if (_D_00311D18 <= _D_001D27B8) _D_00311D10 = 3;
+        }
         if (D_00311B30[0]==2 && D_00311B30[1]==2 && D_00311B30[2]==2 && D_00311B30[3]==2) {
             extern float D_00312080[], D_00311B40[], D_00311BB0[], D_00311C20[], D_00311C90[];
             void func_00011130(float*,float*,float*,float*,float*);
@@ -79,31 +178,79 @@ void _func_000A42E0(int param_1) { volatile float dt; __m128 aligned = _mm_setze
             *(int*)(D_00311BB0+4)=D_00311D00[1];
             *(int*)(D_00311C20+4)=D_00311D00[2];
             *(int*)(D_00311C90+4)=D_00311D00[3];
-            if (_D_00312480!=1) _D_00312480=2;
-            else _D_00312488=10;
+            if (_D_00312480!=1) _D_00312480 = 2;
+            else _D_00312488 = 10;
             func_00011130(D_00311B40,D_00311BB0,D_00311C20,D_00311C90,D_00312080+28*index);
             D_00311B30[0]=D_00311B30[1]=D_00311B30[2]=D_00311B30[3]=0;
-            _D_00311D20=1;
+            _D_00311D20 = 1;
         }
-        break; case 2: _D_00311D14 -= (float)dt*_D_001D2B64; _D_00311D1C = _D_001D4EB0*_D_00311D14; if (_D_00311D14 < _D_001D27B8) { _D_00311D14=0; _D_00311D10=1; _D_00311D1C=0; _D_00311D18=10; } break; case 3: _D_00311D14 += (float)dt*_D_001D2B64; _D_00311D1C = _D_001D4EB0*_D_00311D14; if (_D_00311D14 >= _D_001D27B0) { _D_00311D14=1; _D_00311D10=0; _D_00311D1C=400; }  break; } if (_D_00311D10) {
+        break;
+    case 2:
+        _D_00311D14 -= dt * 5.0f;
+        _D_00311D1C = _D_001D4EB0*_D_00311D14;
+        if (_D_00311D14 <= _D_001D27B8) {
+            _D_00311D14 = 0;
+            _D_00311D10 = 1;
+            _D_00311D1C = 0;
+            _D_00311D18 = 10;
+        }
+        break;
+    case 3:
+        _D_00311D14 += dt * 5.0f;
+        _D_00311D1C = _D_001D4EB0*_D_00311D14;
+        if (_D_00311D14 >= _D_001D27B0) {
+            _D_00311D14 = 1;
+            _D_00311D10 = 0;
+            _D_00311D1C = 400;
+        }
+        break;
+    }
+    if (_D_00311D10) {
         extern float D_00311B40[], D_001D27B4, D_001D27AC;
         void func_0012FE20(float *,float,float,float);
         void func_000845F0(float,float,float,float,float,float,float,int,void *,int);
-        float step = dt * D_001D27B4;
-        for (unsigned i=0; i<4; ++i) {
-            float *entry=D_00311B40+28*i;
+        const float step = dt * (1.0f / 3.0f);
+        float *entry = D_00311B40;
+        for (unsigned i = 0; i<4; ++i, entry+=28) {
             *(int*)(entry+4)=D_00311D00[i];
             entry[24]+=step;
             if (entry[24]>_D_001D27B0) entry[24]-=_D_001D27B0;
-            if (D_00311B30[i]) {
-                func_0012FE20(entry+8,0,entry[24]*D_001D27AC,0);
-                func_000845F0(entry[0]-_D_00311D1C,entry[1],entry[2],entry[3],0.52359837f,1000,1.33333337f,*(int*)(entry+4),entry+8,1);
+            if (D_00311B30[i] > 0) {
+                func_0012FE20(entry+8,0,entry[24]*6.28318023681640625f,0);
+                func_000845F0(entry[0]-_D_00311D1C,entry[1],entry[2],entry[3],HUD_FOV,1000,HUD_ASPECT,*(int*)(entry+4),entry+8,1);
             }
         }
     }
     extern char D_002EB02E, D_003128A0;
     extern int D_002EEC00;
-    switch (_D_00312694) { case 1: if (!_D_00311680 && !D_002EB02E) { _D_0031269C -= (float)dt; if (_D_0031269C < _D_001D27B8) _D_00312694=3; } break; case 2: _D_00312698 -= (float)dt*_D_001D2B64; _D_003126A0 = _D_001D4EB0*_D_00312698; if (_D_00312698 < _D_001D27B8) { _D_00312698=0; _D_00312694=1; _D_003126A0=0; _D_0031269C=5; } break; case 3: _D_00312698 += (float)dt*_D_001D2B64; _D_003126A0 = _D_001D4EB0*_D_00312698; if (_D_00312698 >= _D_001D27B0) { _D_00312698=1; _D_00312694=0; _D_003126A0=400; }  break; } if (!D_003128A0 && (D_002EEC00!=6 || _D_003080AC==2) && _D_00312694) {
+    switch (_D_00312694) {
+    case 1:
+        if (!_D_00311680 && !D_002EB02E) {
+            _D_0031269C -= dt;
+            if (_D_0031269C <= _D_001D27B8) _D_00312694 = 3;
+        }
+        break;
+    case 2:
+        _D_00312698 -= dt * 5.0f;
+        _D_003126A0 = _D_001D4EB0*_D_00312698;
+        if (_D_00312698 <= _D_001D27B8) {
+            _D_00312698 = 0;
+            _D_00312694 = 1;
+            _D_003126A0 = 0;
+            _D_0031269C = 5;
+        }
+        break;
+    case 3:
+        _D_00312698 += dt * 5.0f;
+        _D_003126A0 = _D_001D4EB0*_D_00312698;
+        if (_D_00312698 >= _D_001D27B0) {
+            _D_00312698 = 1;
+            _D_00312694 = 0;
+            _D_003126A0 = 400;
+        }
+        break;
+    }
+    if (!D_003128A0 && (D_002EEC00!=6 || _D_003080AC==2) && _D_00312694) {
         extern float D_00312620[], D_00312624, D_00312628, D_0031262C, D_00312680, D_00312640[], D_00312654, D_00312668;
         extern float D_001D27B4,D_001D27AC,D_001D2C00,D_001D37AC,D_001D313C,D_001D2E24,D_001D31C8;
         extern int D_00312690,D_00312630,D_00313AB8,D_00312610;
@@ -120,16 +267,16 @@ void _func_000A42E0(int param_1) { volatile float dt; __m128 aligned = _mm_setze
         void func_00120EA0(int,int,int,int);
         void func_00120E50(float,float);
         void func_00121990(char *,...);
-        D_00312630=D_00312690;
-        D_00312680+=dt*D_001D27B4;
+        D_00312630 = D_00312690;
+        D_00312680+=dt*(1.0f / 3.0f);
         if (D_00312680>_D_001D27B0) D_00312680-=_D_001D27B0;
-        float wave=func_00095C80(D_00312680*D_001D27AC);
+        float wave = func_00095C80(D_00312680*6.28318023681640625f);
         func_0012F120(D_00312640);
-        float scale=wave*D_001D2C00;
+        float scale = wave*0.2f;
         D_00312640[0]=D_001D37AC+scale;
-        D_00312654=D_001D37AC-scale;
-        D_00312668=D_00312640[0];
-        func_000845F0(D_00312620[0]-_D_003126A0,D_00312624,D_00312628,D_0031262C,0.52359837f,1000,1.33333337f,D_00312630,D_00312640,1);
+        D_00312654 = D_001D37AC-scale;
+        D_00312668 = D_00312640[0];
+        func_000845F0(D_00312620[0]-_D_003126A0,D_00312624,D_00312628,D_0031262C,HUD_FOV,1000,HUD_ASPECT,D_00312630,D_00312640,1);
         func_00120E00(D_00313AB8);
         func_00120F60(1);
         func_00120F70(1);
@@ -140,4 +287,480 @@ void _func_000A42E0(int param_1) { volatile float dt; __m128 aligned = _mm_setze
         func_00120E50(D_00312620[0]+D_001D2E24-_D_003126A0-D_001D31C8,D_00312624+D_001D313C);
         func_00121990(D_001D75F4,D_00312610);
     }
-    switch (_D_00311EE4) { case 1: if (_D_00311680==0) { _D_00311EEC -= (float)dt; if (_D_00311EEC < _D_001D27B8) _D_00311EE4=3; } break; case 2: _D_00311EE8 -= (float)dt*_D_001D2B64; _D_00311EF0 = _D_001D75FC*_D_00311EE8; if (_D_00311EE8 < _D_001D27B8) { _D_00311EE8=0; _D_00311EE4=1; _D_00311EF0=0; _D_00311EEC=10; } break; case 3: _D_00311EE8 += (float)dt*_D_001D2B64; _D_00311EF0 = _D_001D75FC*_D_00311EE8; if (_D_00311EE8 >= _D_001D27B0) { _D_00311EE8=1; _D_00311EE4=0; _D_00311EF0=400; }  break; } switch (_D_00311DB4) { case 1: if (_D_00311680==0) { _D_00311DBC -= (float)dt; if (_D_00311DBC < _D_001D27B8) _D_00311DB4=3; } break; case 2: _D_00311DB8 -= (float)dt*_D_001D2B64; _D_00311DC0 = _D_001D4EB0*_D_00311DB8; if (_D_00311DB8 < _D_001D27B8) { _D_00311DB8=0; _D_00311DB4=1; _D_00311DC0=0; _D_00311DBC=10; } break; case 3: _D_00311DB8 += (float)dt*_D_001D2B64; _D_00311DC0 = _D_001D4EB0*_D_00311DB8; if (_D_00311DB8 >= _D_001D27B0) { _D_00311DB8=1; _D_00311DB4=0; _D_00311DC0=400; }  break; } if (_D_00311F74==2) { _D_00311F78 -= (float)dt*_D_001D2B64; _D_00311F7C = _D_001D5728*_D_00311F78; if (_D_00311F78 < _D_001D27B8) { _D_00311F78=0; _D_00311F74=1; _D_00311F7C=0; } } else if (_D_00311F74==3) { _D_00311F78 += (float)dt*_D_001D2B64; _D_00311F7C = _D_001D5728*_D_00311F78; if (_D_00311F78 >= _D_001D27B0) { _D_00311F78=1; _D_00311F74=0; _D_00311F7C=480; } } if (_D_00311F74==2) { _D_00311F78 -= (float)dt*_D_001D2B64; _D_00311F7C = _D_001D5728*_D_00311F78; if (_D_00311F78 < _D_001D27B8) { _D_00311F78=0; _D_00311F74=1; _D_00311F7C=0; } } else if (_D_00311F74==3) { _D_00311F78 += (float)dt*_D_001D2B64; _D_00311F7C = _D_001D5728*_D_00311F78; if (_D_00311F78 >= _D_001D27B0) { _D_00311F78=1; _D_00311F74=0; _D_00311F7C=480; } } if (_D_00311664==2) { _D_00311668 -= (float)dt*_D_001D2B64; _D_00311670 = _D_001D4EB0*_D_00311668; if (_D_00311668 < _D_001D27B8) { _D_00311668=0; _D_00311664=1; _D_00311670=0; _D_0031166C=10; } } else if (_D_00311664==3) { _D_00311668 += (float)dt*_D_001D2B64; _D_00311670 = _D_001D4EB0*_D_00311668; if (_D_00311668 >= _D_001D27B0) { _D_00311668=1; _D_00311664=0; _D_00311670=400; } } if (_D_00312734==2) { _func_0009D280(_D_00312744); _D_00312738 -= (float)dt*_D_001D2B64; _D_0031273C = _D_001D5444*_D_00312738; if (_D_00312738 < _D_001D27B8) { _D_00312738=0; _D_00312734=1; _D_0031273C=0; } } else if (_D_00312734==3) { _D_00312738 += (float)dt*_D_001D2B64; _D_0031273C = _D_001D5444*_D_00312738; if (_D_00312738 >= _D_001D27B0) { _D_00312738=1; _D_00312734=0; _func_0009D3E0(_D_00312744); _D_0031273C=480; } } if (_D_00311D20 && _func_00011190((float)dt, 0.523514f)) { _D_0031151D += 3; _D_00311D20=0; if (_D_0031151D > 27) _D_0031151D=27; unsigned char b = _D_0031151D < 27 ? _D_0031151D : 27; if (_D_0031151C != b) { _D_0031151C=b; if (b != 0xff) { if (_D_00312480==1) _D_00312488=10; else _D_00312480=2; } } } if (_D_003080AC!=2) _func_000A66A0(); _func_000688D0(); _func_00084660(); _func_000688D0(); _func_000846D0(); _func_00084740(); if (_D_00311664!=0) { _func_00084110(0.523514f,1.333333f,1000.0f,_D_003115F0-_D_00311670,_D_003115F4,_D_003115F8,_D_003115FC); _func_001383B0(); _func_001364D0(&_D_00311610); _func_001378E0(3,3); } }
+    extern float D_001D27B4, D_001D27AC, D_001D28E4, D_001D2E24, D_001D313C, D_001D31C8;
+    extern int D_00313AB8;
+    extern char D_001D75F4[];
+    unsigned char func_000B5650(int);
+    void func_000A2620(float *);
+    void func_0012FE20(float *,float,float,float);
+    void func_000845F0(float,float,float,float,float,float,float,int,void *,int);
+    float func_00095C80(float);
+    void func_00120E00(int);
+    void func_00120F60(float);
+    void func_00120F70(float);
+    void func_00120F80(float,float);
+    void func_00120E70(float,float,float,float);
+    void func_00120ED0(int,int);
+    void func_00120EA0(int,int,int,int);
+    void func_00120E50(float,float);
+    void func_00121990(char *,...);
+    switch (_D_00311DB4) {
+    case 1:
+        if (_D_00311680==0) {
+            _D_00311DBC -= dt;
+            if (_D_00311DBC <= _D_001D27B8) _D_00311DB4 = 3;
+        }
+        break;
+    case 2:
+        _D_00311DB8 -= dt * 5.0f;
+        _D_00311DC0 = _D_001D4EB0*_D_00311DB8;
+        if (_D_00311DB8 <= _D_001D27B8) {
+            _D_00311DB8 = 0;
+            _D_00311DB4 = 1;
+            _D_00311DC0 = 0;
+            _D_00311DBC = 10;
+        }
+        break;
+    case 3:
+        _D_00311DB8 += dt * 5.0f;
+        _D_00311DC0 = _D_001D4EB0*_D_00311DB8;
+        if (_D_00311DB8 >= _D_001D27B0) {
+            _D_00311DB8 = 1;
+            _D_00311DB4 = 0;
+            _D_00311DC0 = 400;
+        }
+        break;
+    }
+    if (_D_00311DB4) {
+        extern float D_00311D40[], D_00311D44, D_00311D48, D_00311D4C, D_00311D60[], D_00311DA0;
+        extern int D_00311D50, D_00311DB0, D_00311D30;
+        D_00311D50 = D_00311DB0;
+        D_00311DA0 += dt * (1.0f / 3.0f);
+        if (D_00311DA0 > _D_001D27B0)
+        D_00311DA0 -= _D_001D27B0;
+        func_000A2620(D_00311D40);
+        func_000845F0(D_00311D40[0] - _D_00311DC0, D_00311D44, D_00311D48, D_00311D4C, HUD_FOV, 1000, HUD_ASPECT, D_00311D50, D_00311D60, 1);
+        func_00120E00(D_00313AB8);
+        func_00120F60(1);
+        func_00120F70(1);
+        func_00120F80(1, 1);
+        func_00120E70(1, 1, 1, 1);
+        func_00120ED0(4, 5);
+        func_00120EA0(0, 1, 1, 0);
+        func_00120E50(D_00311D40[0] + D_001D2E24 - _D_00311DC0 - D_001D31C8, D_00311D44 + D_001D2E24);
+        func_00121990(D_001D75F4, D_00311D30);
+    }
+    switch (_D_00311EE4) {
+    case 1:
+        if (_D_00311680==0) {
+            _D_00311EEC -= dt;
+            if (_D_00311EEC <= _D_001D27B8) _D_00311EE4 = 3;
+        }
+        break;
+    case 2:
+        _D_00311EE8 -= dt * 5.0f;
+        _D_00311EF0 = _D_001D4EB0*_D_00311EE8;
+        if (_D_00311EE8 <= _D_001D27B8) {
+            _D_00311EE8 = 0;
+            _D_00311EE4 = 1;
+            _D_00311EF0 = 0;
+            _D_00311EEC = 10;
+        }
+        break;
+    case 3:
+        _D_00311EE8 += dt * 5.0f;
+        _D_00311EF0 = _D_001D4EB0*_D_00311EE8;
+        if (_D_00311EE8 >= _D_001D27B0) {
+            _D_00311EE8 = 1;
+            _D_00311EE4 = 0;
+            _D_00311EF0 = 400;
+        }
+        break;
+    }
+    if (_D_00311EE4) {
+        extern float D_00311E70[], D_00311E74, D_00311E78, D_00311E7C, D_00311E90[], D_00311ED0;
+        extern int D_00311E80, D_00311EE0, D_00311E60;
+        D_00311E80 = D_00311EE0;
+        D_00311ED0 += dt * (1.0f / 3.0f);
+        if (D_00311ED0 > _D_001D27B0)
+        D_00311ED0 -= _D_001D27B0;
+        func_000A2620(D_00311E70);
+        func_000845F0(D_00311E70[0] - _D_00311EF0, D_00311E74, D_00311E78, D_00311E7C, HUD_FOV, 1000, HUD_ASPECT, D_00311E80, D_00311E90, 1);
+        func_00120E00(D_00313AB8);
+        func_00120F60(1);
+        func_00120F70(1);
+        func_00120F80(1, 1);
+        func_00120E70(1, 1, 1, 1);
+        func_00120ED0(4, 5);
+        func_00120EA0(0, 1, 1, 0);
+        func_00120E50(D_00311E70[0] + D_001D2E24 - _D_00311EF0 - D_001D31C8, D_00311E74 + D_001D313C);
+        func_00121990(D_001D75F4, D_00311E60);
+    }
+    switch (_D_00311F74) {
+    case 2:
+        _D_00311F78 -= dt * 5.0f;
+        _D_00311F7C = _D_001D5728*_D_00311F78;
+        if (_D_00311F78 <= _D_001D27B8) {
+            _D_00311F78 = 0;
+            _D_00311F74 = 1;
+            _D_00311F7C = 0;
+        }
+        break;
+    case 3:
+        _D_00311F78 += dt * 5.0f;
+        _D_00311F7C = _D_001D5728*_D_00311F78;
+        if (_D_00311F78 >= _D_001D27B0) {
+            _D_00311F78 = 1;
+            _D_00311F74 = 0;
+            _D_00311F7C = 480;
+        }
+        break;
+    }
+    if (_D_00311F74 && !func_000B5650(2)) {
+        extern float D_00311F00[], D_00311F04, D_00311F08, D_00311F0C, D_00311F20[], D_00311F60;
+        extern int D_00311F10, D_00311F70;
+        D_00311F10 = D_00311F70;
+        D_00311F60 += dt * (1.0f / 3.0f);
+        if (D_00311F60 > _D_001D27B0)
+        D_00311F60 -= _D_001D27B0;
+        float angle = func_00095C80(D_00311F60 * 6.28318023681640625f) * D_001D28E4;
+        func_0012FE20(D_00311F20, angle, HUD_TILT, angle);
+        func_000845F0(D_00311F00[0] - _D_00311F7C, D_00311F04, D_00311F08, D_00311F0C, HUD_FOV, 1000, HUD_ASPECT, D_00311F10, D_00311F20, 1);
+    }
+    switch (_D_00312734) {
+    case 2:
+        _func_0009D280(_D_00312744);
+        _D_00312738 -= dt * 5.0f;
+        _D_0031273C = _D_001D5444*_D_00312738;
+        if (_D_00312738 <= _D_001D27B8) {
+            _D_00312738 = 0;
+            _D_00312734 = 1;
+            _D_0031273C = 0;
+        }
+        break;
+    case 3:
+        _D_00312738 += dt * 5.0f;
+        _D_0031273C = _D_001D5444*_D_00312738;
+        if (_D_00312738 >= _D_001D27B0) {
+            _D_00312738 = 1;
+            _D_00312734 = 0;
+            _func_0009D3E0(_D_00312744);
+            _D_0031273C = 480;
+        }
+        break;
+    }
+    if (_D_00312734) {
+        extern int D_00312730, D_003126D0;
+        extern float D_00312720, D_00312740, D_001D27FC, D_001D27EC;
+        extern char *D_00307CFC, *D_00313B60, D_001D75E4[];
+        void func_0012F120(float *);
+        void func_00130620(float *, float *, float *, int);
+        void func_001105E0(int, float *, int);
+        void func_00110000(int);
+        int func_00110300(int, char *, int);
+        void func_0012F5B0(float *, float *, float *);
+        void func_00095A30(int);
+        D_003126D0 = D_00312730;
+        D_00312720 += dt * (1.0f / 3.0f);
+        if (D_00312720 > _D_001D27B0) D_00312720 -= _D_001D27B0;
+        char *model = *(char **)(D_00307CFC + 0x2c);
+        float *src = ((HudMatrix *)model)[1 + (unsigned char)model[0x23]].m;
+        first[0] = src[0];
+        first[1] = src[1];
+        first[2] = src[2];
+        first[3] = src[3];
+        first[4] = src[4];
+        first[5] = src[5];
+        first[6] = src[6];
+        first[7] = src[7];
+        first[8] = src[8];
+        first[9] = src[9];
+        first[10] = src[10];
+        first[11] = src[11];
+        first[12] = src[12];
+        first[13] = src[13];
+        first[14] = src[14];
+        first[15] = src[15];
+        src = ((HudMatrix *)D_00313B60)[1 + (unsigned char)D_00313B60[0x23]].m;
+        second[0] = src[0];
+        second[1] = src[1];
+        second[2] = src[2];
+        second[3] = src[3];
+        second[4] = src[4];
+        second[5] = src[5];
+        second[6] = src[6];
+        second[7] = src[7];
+        second[8] = src[8];
+        second[9] = src[9];
+        second[10] = src[10];
+        second[11] = src[11];
+        second[12] = src[12];
+        second[13] = src[13];
+        second[14] = src[14];
+        second[15] = src[15];
+        func_0012F120(matrix.m);
+        func_00130620(matrix.m, first + 12, second + 12, 0);
+        matrix.m[12] = first[12];
+        matrix.m[13] = first[13] + D_001D27FC;
+        matrix.m[14] = first[14];
+        matrix.m[15] = first[15];
+        int obj = *(int *)(_D_00312744 + 0x2c);
+        func_001105E0(obj, matrix.m, 0);
+        func_00110000(obj);
+        float local[4], offset[4];
+        local[0] = (D_00312740 - D_001D27EC) * D_001D27FC;
+        local[1] = 0;
+        local[2] = 0;
+        local[3] = 1;
+        int part = func_00110300(obj, D_001D75E4, 24);
+        func_0012F5B0(offset, local, matrix.m);
+        matrix.m[12] += offset[0];
+        matrix.m[13] += offset[1];
+        matrix.m[14] += offset[2];
+        func_001105E0(part, matrix.m, 0);
+        func_00095A30(obj);
+    }
+    switch (_D_00311664) {
+    case 1:
+        if (_D_00311680) break;
+        break;
+    case 2:
+        _D_00311668 -= dt * 5.0f;
+        _D_00311670 = _D_001D4EB0*_D_00311668;
+        if (_D_00311668 <= _D_001D27B8) {
+            _D_00311668 = 0;
+            _D_00311664 = 1;
+            _D_00311670 = 0;
+            _D_0031166C = 10;
+        }
+        break;
+    case 3:
+        _D_00311668 += dt * 5.0f;
+        _D_00311670 = _D_001D4EB0*_D_00311668;
+        if (_D_00311668 >= _D_001D27B0) {
+            _D_00311668 = 1;
+            _D_00311664 = 0;
+            _D_00311670 = 400;
+        }
+        break;
+    }
+    if (_D_00311664) {
+        extern int D_00311660, D_00311600;
+        extern float D_00311650;
+        void func_000A26C0(float *);
+        D_00311600 = D_00311660;
+        D_00311650 += dt * (1.0f / 3.0f);
+        if (D_00311650 > _D_001D27B0) D_00311650 -= _D_001D27B0;
+        func_000A26C0(&_D_003115F0);
+        func_000845F0(_D_003115F0 - _D_00311670, _D_003115F4, _D_003115F8, _D_003115FC, HUD_FOV, 1000, HUD_ASPECT, D_00311600, &_D_00311610, 1);
+    }
+    if (_D_003080AC != 2) {
+        extern char D_003127A4, D_00311DD8, D_00312824, D_00312584;
+        extern float D_001D2A14, D_001D27D4, D_001D3F88, D_001D4270, D_001D2A2C;
+        extern char D_001D2E30[];
+        if (D_003127A4) {
+            extern float D_003127B0[], D_003127B4, D_003127B8, D_003127BC, D_003127D0[], D_00312810;
+            extern int D_003127C0;
+            extern int D_003127A8;
+            extern char D_00312750[];
+            void func_000A30A0(char *, int);
+            func_000A30A0(D_00312750, D_003127A8);
+            D_00312810 += dt * (1.0f / 3.0f);
+            if (D_00312810 > _D_001D27B0)
+            D_00312810 -= _D_001D27B0;
+            func_000A2620(D_003127B0);
+            func_000845F0(D_003127B0[0], D_003127B4, D_003127B8, D_003127BC, HUD_FOV, 1000, HUD_ASPECT, D_003127C0, D_003127D0, 1);
+        }
+        if (D_00311DD8) {
+            extern float D_00311DE0[], D_00311DE4, D_00311DE8, D_00311DEC, D_00311E00[], D_00311E40;
+            extern int D_00311DF0, D_00311DD0;
+            D_00311E40 += dt * (1.0f / 3.0f);
+            if (D_00311E40 > _D_001D27B0)
+            D_00311E40 -= _D_001D27B0;
+            func_000A2620(D_00311DE0);
+            func_000845F0(D_00311DE0[0], D_00311DE4, D_00311DE8, D_00311DEC, HUD_FOV, 1000, HUD_ASPECT, D_00311DF0, D_00311E00, 1);
+            func_00120E00(D_00313AB8);
+            func_00120F60(1);
+            func_00120F70(1);
+            func_00120F80(1, 1);
+            func_00120E70(1, 1, 1, 1);
+            func_00120ED0(4, 5);
+            func_00120EA0(0, 1, 1, 0);
+            extern int D_00311DD4;
+            extern float D_00311E50, D_00311E54;
+            extern char D_001D75DC[];
+            func_00120E50(D_00311E50 + D_00311DE0[0], D_00311E54 + D_00311DE4);
+            func_00121990(D_001D75DC, D_00311DD0, D_00311DD4);
+        }
+        if (D_00312824) {
+            extern float D_00312830[], D_00312834, D_00312838, D_0031283C, D_00312850[], D_00312890;
+            extern int D_00312840, D_00312820;
+            D_00312890 += dt * (1.0f / 3.0f);
+            if (D_00312890 > _D_001D27B0)
+            D_00312890 -= _D_001D27B0;
+            func_000A2620(D_00312830);
+            func_000845F0(D_00312830[0], D_00312834, D_00312838, D_0031283C, HUD_FOV, 1000, HUD_ASPECT, D_00312840, D_00312850, 1);
+            func_00120E00(D_00313AB8);
+            func_00120F60(1);
+            func_00120F70(1);
+            func_00120F80(1, 1);
+            func_00120E70(1, 1, 1, 1);
+            func_00120ED0(4, 5);
+            func_00120EA0(2, 1, 1, 0);
+            func_00120E50(D_00312830[0] - D_001D313C - D_001D2A14 + D_001D2A14, D_00312834 - D_001D4270);
+            func_00121990(D_001D75F4, D_00312820);
+            func_00120E00(D_00313AB8);
+            func_00120F60(1);
+            func_00120F70(1);
+            func_00120F80(1, 1);
+            func_00120E70(1, 1, 1, 1);
+            func_00120ED0(4, 5);
+            func_00120EA0(0, 1, 1, 0);
+            func_00120E50(D_00312830[0] - D_001D313C - D_001D2A14 + D_001D27D4, D_00312834 - D_001D2A14);
+            func_00121990(D_001D2E30);
+            func_00120E50(D_00312830[0] - D_001D313C - D_001D2A14 + D_001D3F88, D_00312834 + D_001D2A2C);
+            func_00121990(D_001D75F4, 1);
+        }
+        if (D_00312584) {
+            extern float D_00312590[], D_00312594, D_00312598, D_0031259C, D_003125B0[], D_003125F0;
+            extern int D_003125A0, D_00312580;
+            D_003125F0 += dt * (1.0f / 3.0f);
+            if (D_003125F0 > _D_001D27B0)
+            D_003125F0 -= _D_001D27B0;
+            func_000A2620(D_00312590);
+            func_000845F0(D_00312590[0], D_00312594, D_00312598, D_0031259C, HUD_FOV, 1000, HUD_ASPECT, D_003125A0, D_003125B0, 1);
+            func_00120E00(D_00313AB8);
+            func_00120F60(1);
+            func_00120F70(1);
+            func_00120F80(1, 1);
+            func_00120E70(1, 1, 1, 1);
+            func_00120ED0(4, 5);
+            func_00120EA0(2, 1, 1, 0);
+            func_00120E50(D_00312590[0] - _D_001D5444 - D_001D2A14 + D_001D2A14, D_00312594 - D_001D4270);
+            func_00121990(D_001D75F4, D_00312580);
+            func_00120E00(D_00313AB8);
+            func_00120F60(1);
+            func_00120F70(1);
+            func_00120F80(1, 1);
+            func_00120E70(1, 1, 1, 1);
+            func_00120ED0(4, 5);
+            func_00120EA0(0, 1, 1, 0);
+            func_00120E50(D_00312590[0] - _D_001D5444 - D_001D2A14 + D_001D27D4, D_00312594 - D_001D2A14);
+            func_00121990(D_001D2E30);
+            func_00120E50(D_00312590[0] - _D_001D5444 - D_001D2A14 + D_001D3F88, D_00312594 + D_001D2A2C);
+            func_00121990(D_001D75F4, 3);
+        }
+    }
+    void func_000A31E0();
+    void func_0012F120(float *);
+    func_000A31E0();
+    if (func_000B5650(16)) {
+        extern float D_00311AA0, D_00311A40[], D_00311A60[];
+        extern float D_003126B0, D_003126B4, D_003126B8, D_003126BC;
+        extern float D_001D6018, D_001D57F0, D_001D29D8;
+        extern int D_00311684, D_00311688, D_0031168C, D_00311690;
+        func_0012F120(matrix.m);
+        D_00311AA0 += dt;
+        if (D_00311AA0 > _D_001D27B0) D_00311AA0 -= _D_001D27B0;
+        float saved;
+        D_003126B0 += dt * 1.6f;
+        D_003126B4 += dt * 1.3f;
+        D_003126B8 += dt;
+        D_003126BC += dt * 0.8f;
+        saved = D_00311AA0;
+        D_00311AA0 = D_003126B0;
+        func_000A2620(D_00311A40);
+        func_000845F0(588, 230, 800, 800, HUD_FOV, 1000, HUD_ASPECT, D_00311684 + 53, D_00311A60, 1);
+        D_00311AA0 = D_003126B4;
+        func_000A2620(D_00311A40);
+        func_000845F0(588, 290, 800, 800, HUD_FOV, 1000, HUD_ASPECT, D_00311688 + 53, D_00311A60, 1);
+        D_00311AA0 = D_003126B8;
+        func_000A2620(D_00311A40);
+        func_000845F0(588, 350, 800, 800, HUD_FOV, 1000, HUD_ASPECT, D_0031168C + 53, D_00311A60, 1);
+        D_00311AA0 = D_003126BC;
+        func_000A2620(D_00311A40);
+        func_000845F0(588, 410, 800, 800, HUD_FOV, 1000, HUD_ASPECT, D_00311690 + 53, D_00311A60, 1);
+        D_00311AA0 = saved;
+    }
+    if (_D_00311D20 && _func_00011190(dt, HUD_FOV)) {
+        _D_0031151D += 3;
+        _D_00311D20 = 0;
+        if (_D_0031151D > 27) _D_0031151D = 27;
+        unsigned b = 27;
+        if ((unsigned)_D_0031151D < b) b = _D_0031151D;
+        if (_D_0031151C != b) {
+            _D_0031151C = b;
+            if ((unsigned char)b != 0xff) {
+                if (_D_00312480!=1) _D_00312480 = 2;
+                else _D_00312488 = 10;
+            }
+        }
+    }
+    if (_D_003080AC!=2) _func_000A66A0();
+    _func_000688D0();
+    _func_00084660();
+    _func_000688D0();
+    _func_000846D0();
+    if (_D_00311664) {
+        void func_00137A20();
+        void func_00137A70(float *);
+        void func_00137AB0();
+        void func_00084390();
+        float func_00131230(float);
+        float func_00131250(float);
+        extern float D_001D6738, D_00311674, D_001E4654, D_001D27D4, D_001D2A10, D_001D4270;
+        extern float D_00332738, D_0033273C, D_00332740;
+        _func_00084110(HUD_FOV, HUD_ASPECT, 1000, _D_003115F0 - _D_00311670, _D_003115F4, _D_003115F8, _D_003115FC);
+        int opts[21];
+        for (int j = 0; j < 21; ++j) opts[j] = 0;
+        opts[0] = 0;
+        opts[1] = 0;
+        opts[2] = 0;
+        opts[6] = 0;
+        opts[10] = 4;
+        opts[11] = 5;
+        opts[12] = 0;
+        opts[18] = 0;
+        opts[17] = 0;
+        opts[19] = 2;
+        _func_00133F30(opts);
+        _func_001383B0();
+        _func_001364D0(&_D_00311610);
+        _func_001378E0(3,3);
+        for (unsigned i = 0; i < 60; ++i) {
+            float color[4];
+            float step = (float)i;
+            color[2] = 1;
+            color[1] = 0;
+            color[0] = 0;
+            color[3] = 0;
+            if (!(step * (5.0f / 3.0f) >= D_00311674)) color[3] = 0.5f;
+            float z = D_001E4654;
+            func_00137A20();
+            D_00332738 = D_0033273C = 0;
+            D_00332740 = z;
+            func_00137A70(color);
+            float angle = step * D_001D27D4 * FBITS(0x3c8efa35u);
+            float x = func_00131230(angle);
+            float y = func_00131250(angle);
+            z = D_001E4654;
+            func_00137A20();
+            D_00332738 = x * 20.0f;
+            D_0033273C = y * 20.0f;
+            D_00332740 = z;
+            func_00137A70(color);
+            angle = (float)(i+1) * D_001D27D4 * FBITS(0x3c8efa35u);
+            x = func_00131230(angle);
+            y = func_00131250(angle);
+            z = D_001E4654;
+            func_00137A20();
+            D_00332738 = x * 20.0f;
+            D_0033273C = y * 20.0f;
+            D_00332740 = z;
+            func_00137A70(color);
+        }
+        func_00137AB0();
+        func_00084390();
+    }
+    _func_00084740();
+}

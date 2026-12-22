@@ -1,4 +1,4 @@
-/* _func_000AC9C0: the closest attempt so far, 89.9% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_000AC230.cpp */
+/* _func_000AC9C0: the closest attempt so far, 90.8% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_000AC230.cpp */
 
 void func_000AC9C0()
 {
@@ -32,16 +32,17 @@ void func_000AC9C0()
         if ((double)D_001D27B8 == *phase || reinterpret_cast<int*>(&D_003138EC)[i] == 0x3f800000)
             continue;
 
-        float progress = *phase = (double)*phase + D_001D4F8C;
+        volatile float progress;
+        *phase = progress = (double)*phase + D_001D4F8C;
         D_00313814 = (double)D_001E461C + D_00313814;
-        if ((double)progress > D_001D27B0) {
+        if (progress > D_001D27B0) {
             int sound = D_00313908;
             D_00307DB0 = (double)D_00307DB4 + D_001D27B0;
             (&D_003138EC)[i] = 0x3f800000;
             D_00307DF4 = 0x3c23d70a;
             if (sound)
                 func_00103990(sound, 0);
-        } else if (!reinterpret_cast<char*>(&D_003138E4)[i] && (double)progress > D_001D27EC) {
+        } else if (!reinterpret_cast<char*>(&D_003138E4)[i] && progress > D_001D27EC) {
             func_00110330(*(int*)(&D_003138B8)[i], 0);
             func_00110330(*(int*)(&D_003138D0)[i], 1);
             reinterpret_cast<char*>(&D_003138E4)[i] = 1;
@@ -56,7 +57,7 @@ void func_000AC9C0()
         func_001105E0(*(int*)(&D_00313804)[i], work.matrix, 0);
         func_0012F730((&D_00313804)[i] + 8, *(int*)(&D_00313804)[i], work.matrix);
 
-        if (!((double)D_00313814 > D_001D28E4))
+        if (!(D_00313814 > D_001D28E4))
             continue;
 
         func_00011CB0(work.worldMatrix, work.matrix);

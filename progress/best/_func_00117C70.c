@@ -1,4 +1,4 @@
-/* _func_00117C70: the closest attempt so far, 68.5% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_00117460.cpp */
+/* _func_00117C70: the closest attempt so far, 71.2% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_00117460.cpp */
 
 unsigned int func_00117C70(unsigned int *param_1)
 {
@@ -17,7 +17,6 @@ unsigned int func_00117C70(unsigned int *param_1)
   short *psVar7;
   unsigned short *puVar8;
   unsigned int uVar9;
-  unsigned char *pbVar10;
   unsigned int *puVar11;
   int iVar12;
   int *pfVar13;
@@ -33,35 +32,22 @@ unsigned int func_00117C70(unsigned int *param_1)
   unsigned int local_10;
   short *local_c;
   unsigned int local_8;
-#define FV(p) (*(float *)(p))
 
   puVar3 = param_1;
-  uVar4 = 0;
   local_14 = 0;
   local_1c = 0;
   local_24 = 0;
-  if (*param_1 != 0) {
-    pbVar10 = (unsigned char *)(param_1[4] + 0xb6);
-    do {
-      if ((*pbVar10 & 1) == 0) break;
-      uVar4 = uVar4 + 1;
-      pbVar10 = pbVar10 + 0xb8;
-    } while (uVar4 < *param_1);
+  for (uVar4 = 0; uVar4 < *param_1; uVar4++) {
+    if ((*(unsigned char *)(param_1[4] + 0xb6 + uVar4 * 0xb8) & 1) == 0) break;
   }
-  if (*param_1 <= uVar4) {
+  if (uVar4 >= *param_1) {
     param_1[5] = param_1[5] | 1;
   }
-  uVar4 = 0;
-  if (*param_1 != 0) {
-    pbVar10 = (unsigned char *)(param_1[4] + 0xb6);
-    do {
-      if ((*pbVar10 & 2) != 0) {
-        param_1[5] = param_1[5] | 2;
-        break;
-      }
-      uVar4 = uVar4 + 1;
-      pbVar10 = pbVar10 + 0xb8;
-    } while (uVar4 < *param_1);
+  for (uVar4 = 0; uVar4 < *param_1; uVar4++) {
+    if ((*(unsigned char *)(param_1[4] + 0xb6 + uVar4 * 0xb8) & 2) != 0) {
+      param_1[5] = param_1[5] | 2;
+      break;
+    }
   }
   if (*param_1 != 0) {
     puVar1 = param_1 + 5;
@@ -176,8 +162,8 @@ unsigned int func_00117C70(unsigned int *param_1)
               pfVar6 = pfVar14;
               for (uVar18 = local_10; uVar18 < uVar4; uVar18 = uVar18 + 1) {
                 pfVar13 = pfVar6 + 4;
-                if ((((*pfVar13 != 0x7f7fffff) && (FV(pfVar14) == FV(pfVar13))) &&
-                    (FV(pfVar14 + 1) == FV(pfVar6 + 5))) && (FV(pfVar14 + 2) == FV(pfVar6 + 6))) {
+                if ((((*pfVar13 != 0x7f7fffff) && (*(float *)pfVar14 == *(float *)pfVar13)) &&
+                    (*(float *)(pfVar14 + 1) == *(float *)(pfVar6 + 5))) && (*(float *)(pfVar14 + 2) == *(float *)(pfVar6 + 6))) {
                   *pfVar13 = 0x7f7fffff;
                   psVar7[uVar18] = sVar16;
                 }

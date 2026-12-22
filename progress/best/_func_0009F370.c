@@ -1,4 +1,4 @@
-/* _func_0009F370: the closest attempt so far, 87.8% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_0009F370.cpp */
+/* _func_0009F370: the closest attempt so far, 99.1% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_0009F370.cpp */
 
 void func_0009F370()
 {
@@ -36,7 +36,8 @@ void func_0009F370()
         } while (index < *(unsigned short*)(table + 4));
     }
     unsigned int bit = 0;
-    for (unsigned int i = 0; i < D_003104B4; ++i) {
+    unsigned int i = 0;
+    if (i < D_003104B4) do {
         int entry = D_0030C630[i];
         if (entry && *(int*)func_0009C7A0(entry, &D_001D74D4, 0) == 0x40800000) {
             int status = *(int*)(D_0030C630[i] + 0x114);
@@ -44,7 +45,7 @@ void func_0009F370()
                 record[0x25c + (bit >> 3)] |= (unsigned char)(1 << (bit & 7));
             ++bit;
         }
-    }
+    } while (++i < D_003104B4);
     if (D_00307DF8 && D_00307DF8 != D_003080B0)
         D_00311513 = (D_00307DF8 != D_00307D00) + 1;
     else
@@ -76,16 +77,15 @@ void func_0009F370()
     unsigned char* packed = record + 0x2a8;
     memset(packed, 0, 9);
     int level = D_00313B54;
+    int pair = ((level - 3) * 9) << 3;
     int base = level * 9;
-    int firstOffset = (base - 27) * 8;
-    int offset = base * 8;
-    packed[0] = D_002F9C18[firstOffset] | D_002F9C1C[firstOffset] << 2;
-    packed[1] = D_002F9B48[offset] | D_002F9B4C[offset] << 2;
-    packed[2] = D_002F9B50[offset] | D_002F9B54[offset] << 2;
-    packed[3] = D_002F9B58[offset] | D_002F9B5C[offset] << 2;
-    packed[4] = D_002F9B60[offset] | D_002F9B64[offset] << 2;
-    packed[5] = D_002F9B68[offset] | D_002F9B6C[offset] << 2;
-    packed[6] = D_002F9B70[offset] | D_002F9B74[offset] << 2;
-    packed[7] = D_002F9B78[offset] | D_002F9B7C[offset] << 2;
-    packed[8] = D_002F9B80[offset] | D_002F9B84[offset] << 2;
+    packed[0] = D_002F9C18[pair] | D_002F9C1C[pair] << 2;
+    record[0x2a9] = D_002F9B48[base * 8] | D_002F9B4C[base * 8] << 2;
+    record[0x2aa] = D_002F9B50[base * 8] | D_002F9B54[base * 8] << 2;
+    record[0x2ab] = D_002F9B58[base * 8] | D_002F9B5C[base * 8] << 2;
+    record[0x2ac] = D_002F9B60[base * 8] | D_002F9B64[base * 8] << 2;
+    record[0x2ad] = D_002F9B68[base * 8] | D_002F9B6C[base * 8] << 2;
+    record[0x2ae] = D_002F9B70[base * 8] | D_002F9B74[base * 8] << 2;
+    record[0x2af] = D_002F9B78[base * 8] | D_002F9B7C[base * 8] << 2;
+    record[0x2b0] = D_002F9B80[base * 8] | D_002F9B84[base * 8] << 2;
 }

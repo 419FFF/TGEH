@@ -1,4 +1,4 @@
-/* _func_0005FE10: the closest attempt so far, 33.2% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_0005FAD0.cpp */
+/* _func_0005FE10: the closest attempt so far, 42.9% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_0005FAD0.cpp */
 
 float func_0005FE10(float *p,int n)
 {

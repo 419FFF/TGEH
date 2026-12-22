@@ -1,4 +1,4 @@
-/* _func_000C8DD0: the closest attempt so far, 84.7% match, by opencode-grok-4.7-7; it belongs in src/auto/text_000C8C20.cpp */
+/* _func_000C8DD0: the closest attempt so far, 93.1% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_000C8C20.cpp */
 
 void _func_000C8DD0(void)
 {
@@ -13,15 +13,15 @@ void _func_000C8DD0(void)
     __declspec(align(16)) M mat;
 
     *(float *)&p[1] = (float)((double)*(float *)&D_00316228 + (double)D_001DA86C);
-    p[2] = D_0031622C;
     p[0] = D_00316224;
+    p[2] = D_0031622C;
     b[0] = *(int *)&D_00316234;
     *(float *)&b[1] = (float)((double)*(float *)&D_00316238 + (double)D_001DA86C);
     b[2] = D_0031623C;
-    up[0] = 0;
+    *(float *)&up[0] = 0.0f;
     up[1] = 0x3f800000;
-    up[2] = 0;
-    up[3] = 0;
+    *(float *)&up[2] = 0.0f;
+    *(float *)&up[3] = 0.0f;
 
     func_0012F120((unsigned *)mat.m);
     func_0012E6D0((unsigned *)&mat.m[8], (float *)b, (float *)p);

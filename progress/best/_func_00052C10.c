@@ -1,4 +1,4 @@
-/* _func_00052C10: the closest attempt so far, 87.9% match, by codex-gpt-6-luna-medium-12; it belongs in src/auto/text_00051E50.cpp */
+/* _func_00052C10: the closest attempt so far, 92.9% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00051E50.cpp */
 
 void func_00052C10(int p,int q) {
     extern void func_00110060(int,void*);
@@ -6,17 +6,19 @@ void func_00052C10(int p,int q) {
     extern void func_00048820(int,void*);
     extern void func_00045CC0(int,void*);
     extern float func_0012EA60(void*);
-    unsigned int v[23];
+    __declspec(align(16)) unsigned int a[3];
+    unsigned int b[3];
+    unsigned int m[16];
     unsigned int *src=(unsigned int*)(p+0xe8);
     *(unsigned int*)(q+0x98)=0x23;
-    v[4]=src[0]; v[6]=src[2]; v[5]=0;
-    func_00110060(*(int*)(p+0x2c),&v[8]);
-    func_0012F7A0(&v[4],&v[8]);
-    func_00048820(*(int*)(*(int*)(q+0x68)+8),&v[4]);
-    *(unsigned int*)(q+0x138)=v[4]; *(unsigned int*)(q+0x13c)=v[5]; *(unsigned int*)(q+0x140)=v[6];
-    *(unsigned int*)(q+0x174)=v[4]; *(unsigned int*)(q+0x178)=v[5]; *(unsigned int*)(q+0x17c)=v[6];
-    func_00045CC0(*(int*)(q+0x68),&v[6]);
-    v[7]=v[2]; v[8]=0; v[9]=v[4];
-    (void)func_0012EA60(&v[7]);
-    *(unsigned int*)(q+0x180)=v[7]; *(unsigned int*)(q+0x184)=v[9];
+    b[0]=src[0]; b[2]=src[2]; b[1]=0;
+    func_00110060(*(int*)(p+0x2c),m);
+    func_0012F7A0(b,m);
+    func_00048820(*(int*)(*(int*)(q+0x68)+8),b);
+    *(unsigned int*)(q+0x138)=b[0]; *(unsigned int*)(q+0x13c)=b[1]; *(unsigned int*)(q+0x140)=b[2];
+    *(unsigned int*)(q+0x174)=b[0]; *(unsigned int*)(q+0x178)=b[1]; *(unsigned int*)(q+0x17c)=b[2];
+    func_00045CC0(*(int*)(q+0x68),b);
+    a[0]=m[8]; a[1]=0; a[2]=m[10];
+    (void)func_0012EA60(a);
+    *(unsigned int*)(q+0x180)=a[0]; *(unsigned int*)(q+0x184)=a[2];
 }

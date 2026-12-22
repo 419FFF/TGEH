@@ -1,21 +1,16 @@
-/* _func_00131310: the closest attempt so far, 49.3% match, by api-qwen3.5-4b-xhigh-2; it belongs in src/auto/text_00130F00.cpp */
+/* _func_00131310: the closest attempt so far, 82.6% match, by claude-opus-5-5-low-3; it belongs in src/auto/text_00131310.cpp */
 
 void _func_00131310(void) {
-    extern u16 D_00331B34;
-    extern u16 D_00331B30;
-    extern u16 D_00331B28;
-    
-    int val = *(int*)(D_00331B34 + D_00331B30 * 4);
-    int other = *(int*)(D_00331B34 + D_00331B28 * 4);
-    val += other;
-    
+    extern unsigned int D_00331B34[];
+    extern unsigned int D_00331B30;
+    extern unsigned int D_00331B28;
+    D_00331B34[D_00331B30] = _rotl(D_00331B34[D_00331B28] + D_00331B34[D_00331B30], 3);
     D_00331B30--;
-    if (D_00331B30 > 9) {
-        D_00331B30 = 10;
+    if (D_00331B30 > 10) {
+        *(float *)&D_00331B30 = 1.40129846e-44f;
     }
-    
     D_00331B28--;
-    if (D_00331B28 > 9) {
-        D_00331B28 = 10;
+    if (D_00331B28 > 10) {
+        *(float *)&D_00331B28 = 1.40129846e-44f;
     }
 }

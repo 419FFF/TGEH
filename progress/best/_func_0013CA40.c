@@ -1,4 +1,4 @@
-/* _func_0013CA40: the closest attempt so far, 41.5% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0013BB90.cpp */
+/* _func_0013CA40: the closest attempt so far, 61.7% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_0013BB90.cpp */
 
 void _func_0013CA40(void)
 {
@@ -39,11 +39,7 @@ void _func_0013CA40(void)
                 unsigned int j;
                 char *d = p - 0x78;
                 _func_001CD33C(*(int*)p, q - 4);
-                *(int*)d = *(int*)q;
-                *(int*)(d + 4) = *(int*)(q + 4);
-                *(int*)(d + 8) = *(int*)(q + 8);
-                *(int*)(d + 12) = *(int*)(q + 12);
-                *(short*)(d + 16) = *(short*)(q + 16);
+                memcpy(d, q, 18);
                 for (j = 0; j < 8; j++) {
                     unsigned char c = (unsigned char)p[j - 0x76];
                     if ((int)c > -0x20 && c < 0x20) p[j - 0x76] = 0;

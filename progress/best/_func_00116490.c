@@ -1,50 +1,38 @@
-/* _func_00116490: the closest attempt so far, 8.9% match, by autopilot; it belongs in src/auto/text_00116490.cpp */
+/* _func_00116490: the closest attempt so far, 70.4% match, by deep-permuter; it belongs in src/auto/text_00116490.cpp */
 
-void func_00116490(int param_1, uint param_2, uint *param_3)
+void func_00116490(int obj, unsigned int n, unsigned int *out)
 {
-  int func_001161D0(...);
-  extern undefined4 D_001D2D4C;
-  int func_001313C0(...);
-  extern undefined4 D_001D290C;
-  extern undefined4 D_001D27B0;
-  float fVar1;
-  int iVar2;
-  float fVar3;
-  uint uVar4;
-  longdouble lVar5;
-  
-  *param_3 = 0;
-  param_3[1] = 0;
-  param_3[2] = 0;
-  param_3[3] = 0;
-  lVar5 = (longdouble)func_001161D0(param_1,0);
-  fVar1 = (float)lVar5;
-  if (fVar1 == D_001D2D4C) {
-    *param_3 = 0xffffffff;
-    param_3[1] = 0xffffffff;
+  float a;
+  float b;
+  float f;
+  out[0] = 0;
+  out[1] = f * 0;
+  out[2] = 0;
+  out[3] = 0;
+  a = func_001161D0(obj, 0);
+  if (a == D_001D2D4C)
+  {
+    out[0] = 0xffffffff;
+    out[1] = 0xffffffff;
     return;
   }
-  lVar5 = (longdouble)func_001161D0(param_1,1);
-  uVar4 = func_001313C0(fVar1);
-  *param_3 = uVar4;
-  uVar4 = func_001313C0((float)lVar5);
-  fVar3 = (float)(int)*param_3;
-  param_3[1] = uVar4;
-  if ((int)*param_3 < 0) {
-    fVar3 = fVar3 + D_001D290C;
+  b = func_001161D0(obj, 1);
+  out[0] = func_001313C0(a);
+  out[1] = func_001313C0(b);
+  f = D_001D27B0 - (a - ((float) out[0]));
+  *((float *) (&out[2])) = f;
+  if ((((*((int *) (obj + 0x10))) == 4) || ((*((int *) (obj + 0x10))) == 5)) || (((*((int *) (obj + 0x10))) == 3) && (a > b)))
+  {
+    *((float *) (&out[2])) = f;
+    *((float *) (&out[2])) = D_001D27B0 - (*((float *) (&out[2])));
   }
-  fVar3 = D_001D27B0 - (fVar1 - fVar3);
-  param_3[2] = (uint)fVar3;
-  iVar2 = *(int *)(param_1 + 0x10);
-  if (((iVar2 == 4) || (iVar2 == 5)) || ((iVar2 == 3 && ((float)lVar5 < fVar1)))) {
-    param_3[2] = (uint)(D_001D27B0 - fVar3);
+  *((float *) (&out[3])) = D_001D27B0 - (*((float *) (&out[2])));
+  if (out[0] >= n)
+  {
+    out[0] = n - 1;
   }
-  param_3[3] = (uint)(D_001D27B0 - (float)param_3[2]);
-  if (param_2 <= *param_3) {
-    *param_3 = param_2 - 1;
+  if (out[1] >= n)
+  {
+    out[1] = n - 1;
   }
-  if (param_2 <= uVar4) {
-    param_3[1] = param_2 - 1;
-  }
-  return;
 }

@@ -1,4 +1,4 @@
-/* _func_00138E80: the closest attempt so far, 72.5% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00138E80.cpp */
+/* _func_00138E80: the closest attempt so far, 68.9% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00138E80.cpp */
 
 int func_00138E80(int a0, char *name, int size, int *out, int a4, int **a5)
 {

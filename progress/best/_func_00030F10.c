@@ -1,4 +1,4 @@
-/* _func_00030F10: the closest attempt so far, 77.0% match, by codex-gpt-6.3-astra-low-1; it belongs in src/auto/text_00030F10.cpp */
+/* _func_00030F10: the closest attempt so far, 77.3% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_00030F10.cpp */
 
 void _func_00030F10(int param_1, int *p)
 {
@@ -59,8 +59,8 @@ void _func_00030F10(int param_1, int *p)
   float *sf = (float *)s;
   int *vel;
   int *v;
-  int obj, h, k;
-  float dt, d, t, f, f0, f1, g;
+  unsigned obj, h, k;
+  float t, dt, d, f, f0, f1, g;
   float a[3];
   float b[3];
   int c[0x58];
@@ -275,11 +275,11 @@ void _func_00030F10(int param_1, int *p)
       cf[2] = -10.0f;
   }
   f0 = pf[0x11];
-  cf[5] = D_002EE848 * D_001D3E00 + D_001D2B64;
+  cf[5] = D_002EE848 * 0.4f + D_001D2B64;
   c[4] = 0x41f00000;
   pf[0x24] = cf[5];
   c[83] = (int)D_002EDDE8;
-  cf[6] = D_002EE850 * D_001D3E00 + D_001D2B64;
+  cf[6] = D_002EE850 * 0.4f + D_001D2B64;
   pf[0x25] = cf[6];
   func_0006D7A0(param_1, p + 4, c);
   f1 = pf[0x11];
@@ -310,9 +310,9 @@ void _func_00030F10(int param_1, int *p)
       p[0x4f] = *(int *)(param_1 + 0xfc);
       p[0x4d] = *(int *)(param_1 + 0xf4);
       p[0x4e] = *(int *)(param_1 + 0xf8);
-      pf[0x50] = *(float *)(obj + 0x54) * D_001D3E00;
+      pf[0x50] = *(float *)(obj + 0x54) * 0.4f;
       p[0x51] = *(int *)(obj + 0x58);
-      pf[0x52] = *(float *)(obj + 0x5c) * D_001D3E00;
+      pf[0x52] = *(float *)(obj + 0x5c) * 0.4f;
       *((char *)p + 0x1ae) = 0;
       vel[0] = 0;
       vel[1] = 0;
@@ -481,9 +481,9 @@ clamp:
       p[0x71] = 0;
       p[0x27] = 0;
       p[0x78] = 0;
-      pf[0x4d] = *(float *)(obj + 0x54) * D_001D3E00;
+      pf[0x4d] = *(float *)(obj + 0x54) * 0.4f;
       p[0x4e] = *(int *)(obj + 0x58);
-      pf[0x4f] = *(float *)(obj + 0x5c) * D_001D3E00;
+      pf[0x4f] = *(float *)(obj + 0x5c) * 0.4f;
       p[0x52] = *(int *)(obj + 0x5c);
       p[0x50] = *(int *)(obj + 0x54);
       p[0x51] = *(int *)(obj + 0x58);
@@ -513,8 +513,8 @@ clamp:
         a[1] = *(float *)(obj + 0x58);
         a[0] = *(float *)(obj + 0x54);
         a[2] = *(float *)(obj + 0x5c);
-        b[0] = a[0] * D_001D3E00;
-        b[2] = a[2] * D_001D3E00;
+        b[0] = a[0] * 0.4f;
+        b[2] = a[2] * 0.4f;
         p[0x71] = 0;
         p[0x27] = 0;
         b[1] = a[1];

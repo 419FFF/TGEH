@@ -1,4 +1,4 @@
-/* _func_0008EDF0: the closest attempt so far, 86.7% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_0008E780.cpp */
+/* _func_0008EDF0: the closest attempt so far, 89.3% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_0008E780.cpp */
 
 void __fastcall func_0008EDF0(float *p) {
  extern float D_001D27B0,D_00329234,D_00302A04,D_003029A0,D_00332738,D_0033273C,D_00332740;

@@ -1,4 +1,4 @@
-/* _func_0003C840: the closest attempt so far, 97.4% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_0003BD10.cpp */
+/* _func_0003C840: the closest attempt so far, 99.3% match, by deep-permuter; it belongs in src/auto/text_0003BD10.cpp */
 
 void func_0003C840(int param_1, int *param_2)
 {

@@ -1,3 +1,3 @@
-/* _func_0014714E: the closest attempt so far, 36.4% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_001464F0.cpp */
+/* _func_0014714E: the closest attempt so far, 86.6% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_001464F0.cpp */
 
-void func_0014714E(unsigned int value){int _func_0013EEE4(...);int _func_001467F1(...);int _func_001470CD(...);int _func_001460D6(...);int _func_001471C5(...);extern int _D_001E2740;_func_0013EEE4(&_D_001E2740,12);if(value>=_D_0037C2E0)return;unsigned int off=(value&31)*40;unsigned char *base=(unsigned char*)_D_0037C300[value>>5];if((base[off+4]&1)==0)return;_func_001467F1(value);*(int*)_func_001460D6()=9;if(base[off+4]&1){_func_001470CD(value);}else *(int*)_func_001460D6()=9;_func_001471C5();}
+int func_0014714E(int fh){int _func_001467F1(...);int _func_001470CD(...);int _func_001460D6(...);int _func_001471C5(...);int r;if((unsigned int)fh<_D_0037C2E0&&(OSFILE_00146E4B(fh)&1)){_func_001467F1(fh);__try{if(OSFILE_00146E4B(fh)&1){r=_func_001470CD(fh);}else{*(int*)_func_001460D6()=9;r=-1;}}__finally{_func_001471C5();}return r;}return 0;}

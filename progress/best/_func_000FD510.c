@@ -1,4 +1,4 @@
-/* _func_000FD510: the closest attempt so far, 77.2% match, by deep-permuter; it belongs in src/auto/text_000FC660.cpp */
+/* _func_000FD510: the closest attempt so far, 77.2% match, by deep-permuter; it belongs in src/auto/text_000FC6C0.cpp */
 
 unsigned char func_000FD510(int unused, int *msg)
 {

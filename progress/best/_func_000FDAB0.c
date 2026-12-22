@@ -1,3 +1,11 @@
-/* _func_000FDAB0: the closest attempt so far, 41.6% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_000FD600.cpp */
+/* _func_000FDAB0: the closest attempt so far, 70.0% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_000FD760.cpp */
 
-unsigned char _func_000FDAB0(void *a) { extern float _D_001D27B8; int _func_0013E3F4(float); int _func_000A3130(int,int); int b = **(float **)((char *)a + 4) != _D_001D27B8; int v = _func_0013E3F4(**(float **)((char *)a + 12)); _func_000A3130(b,v); return 1; }
+unsigned char func_000FDAB0(void *self, float **args)
+{
+    extern float D_001D27B8;
+    int func_000A3130(int, unsigned int);
+    bool b = true;
+    if ((double)D_001D27B8 == (double)*args[1]) b = false;
+    func_000A3130(b, (unsigned int)*args[3]);
+    return 1;
+}

@@ -1,4 +1,4 @@
-/* _func_0007E330: the closest attempt so far, 42.0% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_0007D780.cpp */
+/* _func_0007E330: the closest attempt so far, 89.3% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_0007DCE0.cpp */
 
 void _func_0007E330(int *param)
 {
@@ -17,11 +17,11 @@ void _func_0007E330(int *param)
       *(float*)(*(int*)(*(int*)(*(int*)(r + 0x50) + 0x2c) + 0x14) + 8 + off) = f;
       float *q = (float*)(*(int*)(*(int*)(*(int*)(r + 0x50) + 0x2c) + 0x14) + off);
       i++;
-      *q = (float)((double)*q * D_001D6008);
+      *q = (float)((double)*q * 0.00392156886f);
       q = (float*)(*(int*)(*(int*)(*(int*)(r + 0x50) + 0x2c) + 0x14) + 4 + off);
-      *q = (float)((double)*q * D_001D6008);
+      *q = (float)((double)*q * 0.00392156886f);
       q = (float*)(*(int*)(*(int*)(*(int*)(r + 0x50) + 0x2c) + 0x14) + 8 + off);
-      *q = (float)((double)*q * D_001D6008);
+      *q = (float)((double)*q * 0.00392156886f);
       off += 0x10;
     } while (i < *(unsigned int*)(*(int*)(*(int*)(r + 0x50) + 0x2c) + 0x10));
   }

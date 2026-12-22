@@ -1,4 +1,4 @@
-/* _func_00068920: the closest attempt so far, 94.8% match, by opencode-grok-4.7-1; it belongs in src/auto/text_00067B40.cpp */
+/* _func_00068920: the closest attempt so far, 96.8% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_00067B40.cpp */
 
 void func_00068920(int param)
 {
@@ -38,8 +38,9 @@ void func_00068920(int param)
         if (size - 1 > 0) {
             do {
                 *(float *)(node[1] + i * 4) = func_0011F5B0(node[0] + 4, 100, i, i + 1);
-                *(float *)&node[2] = (float)((double)*(float *)(node[1] + i * 4) + (double)*(float *)&node[2]);
-                i++;
+                float sum = (float)((double)*(float *)(node[1] + i * 4) + (double)*(float *)&node[2]);
+                ++i;
+                *(float *)&node[2] = sum;
             } while (i < size - 1);
         }
         if (*(char *)(node[0] + 0xc) != 0) {

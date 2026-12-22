@@ -1,891 +1,840 @@
-/* _func_000B58C0: the closest attempt so far, 41.1% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_000B58C0.cpp */
+/* _func_000B58C0: the closest attempt so far, 92.4% match, by deep-permuter; it belongs in src/auto/text_000B58C0.cpp */
 
 void func_000B58C0(int param_1, int param_2)
 {
-  extern undefined D_00313F15;
-  extern undefined D_00313F17;
-  extern undefined D_00313F16;
-  extern undefined D_00313F18;
-  extern undefined4 D_00313ED8;
-  int func_000DD510(...);
-  int func_000688D0(...);
-  int func_000DD240(...);
-  int func_000DEB50(...);
-  int func_000DDB30(...);
-  extern undefined4 D_00313EF0;
-  extern undefined D_001D8DAC;
-  int func_000C7D70(...);
-  int func_000C7D90(...);
-  int func_000C76D0(...);
-  int func_000C39F0(...);
-  int func_000C6D70(...);
-  int func_000C5630(...);
-  int func_000C7D20(...);
-  extern undefined D_001D8DF0;
-  int func_000D3A20(...);
-  int func_000D2A00(...);
-  int func_000D4DC0(...);
-  int func_000D3A60(...);
-  extern undefined D_001D8DCC;
-  int func_000C2F00(...);
-  int func_000C2DA0(...);
-  int func_000C19D0(...);
-  int func_000C1E50(...);
-  int func_000C1870(...);
-  int func_000C1A70(...);
-  extern undefined D_001D8D58;
-  int func_000E7050(...);
-  int func_000E5DA0(...);
-  int func_000E70D0(...);
-  int func_000E6C30(...);
-  int func_000E6FC0(...);
-  int func_000E6A20(...);
-  int func_000E3EC0(...);
-  extern undefined D_001D8D80;
-  int func_000D83B0(...);
-  int func_000D8090(...);
-  int func_000D9B60(...);
-  int func_000D9430(...);
-  extern undefined D_001D8DB8;
-  int func_000CD000(...);
-  int func_000D19D0(...);
-  int func_000CC9B0(...);
-  int func_000D2360(...);
-  int func_000D2750(...);
-  int func_000CCDB0(...);
-  extern undefined D_001D8DD8;
-  int func_000C9270(...);
-  int func_000C91C0(...);
-  int func_000C9000(...);
-  int func_000C8180(...);
-  extern undefined4 D_00313EE0;
-  extern undefined D_001D8D40;
-  int func_000C0A50(...);
-  int func_000C1730(...);
-  int func_000C1720(...);
-  int func_000C14F0(...);
-  int func_000BFCD0(...);
-  int func_000C1390(...);
-  int func_000BF2B0(...);
-  extern undefined D_001D8D70;
-  int func_000DB0C0(...);
-  int func_000DC430(...);
-  int func_000DC4E0(...);
-  int func_000DA800(...);
-  int func_000DB0B0(...);
-  int func_000BDCF0(...);
-  int func_000BDCA0(...);
-  int func_000BD9D0(...);
-  int func_000BCDB0(...);
-  int func_000BDD90(...);
-  extern undefined D_001D8D34;
-  int func_000E8350(...);
-  int func_000E8320(...);
-  int func_000E8AB0(...);
-  int func_000E87E0(...);
-  int func_000E7120(...);
-  extern undefined D_001D8D60;
-  int func_000D65B0(...);
-  int func_000D6AB0(...);
-  int func_000D6E80(...);
-  int func_000D65D0(...);
-  extern undefined D_001D8DC0;
-  int func_000B8C50(...);
-  int func_000B8CC0(...);
-  int func_000B9E10(...);
-  int func_000B9690(...);
-  int func_000B8B30(...);
-  extern undefined D_001D8DFC;
-  int func_000CA970(...);
-  int func_000C9AE0(...);
-  int func_000C93F0(...);
-  extern undefined D_001D8D4C;
-  int func_000BC190(...);
-  int func_000BC800(...);
-  int func_000BBA00(...);
-  int func_000BC4A0(...);
-  int func_000BBB90(...);
-  extern undefined D_001D8D78;
-  int func_000E2D70(...);
-  int func_000E2D30(...);
-  int func_000E2C40(...);
-  int func_000E2F50(...);
-  int func_000E2BD0(...);
-  int func_000E2C60(...);
-  extern undefined D_001D8D88;
-  int func_000EB340(...);
-  int func_000EB330(...);
-  int func_000EB2C0(...);
-  int func_000EAD80(...);
-  extern undefined D_001D8D68;
-  int func_000C80F0(...);
-  extern undefined D_001D8D98;
-  int func_000DF3D0(...);
-  int func_000E08C0(...);
-  int func_000DF450(...);
-  int func_000DED90(...);
-  extern undefined D_001D8D20;
-  int func_000E1330(...);
-  int func_000E1120(...);
-  extern undefined D_001D8DE4;
-  int func_000E9D90(...);
-  int func_000E9740(...);
-  extern undefined D_001D8D2C;
-  char cVar1;
-  bool bVar2;
-  bool bVar3;
-  bool bVar4;
-  bool bVar5;
-  bool bVar6;
-  bool bVar7;
-  bool bVar8;
-  bool bVar9;
-  bool bVar10;
-  
-  bVar2 = param_2 != 0;
-  bVar3 = param_2 == 1;
-  bVar4 = param_2 != 2;
-  bVar5 = param_2 == 3;
-  bVar6 = param_2 == 4;
-  bVar7 = param_2 == 5;
-  bVar8 = param_2 == 6;
-  bVar9 = param_2 != 7;
-  bVar10 = param_2 != 0xb;
-  if (bVar3) {
-    cVar1 = D_00313F15;
-    if ((((param_1 != 0x13) && (cVar1 = D_00313F17, param_1 != 0x14)) &&
-        (cVar1 = D_00313F16, param_1 != 0x15)) && (cVar1 = D_00313F18, param_1 != 0x12)) {
-      cVar1 = D_00313ED8 == param_1;
-    }
-    if (cVar1 != '\0') {
-      bVar3 = false;
-    }
+  bool b0 = param_2 == 0;
+  undefined *new_var2;
+  bool b1 = param_2 == 1;
+  bool b2 = param_2 == 2;
+  bool b3 = param_2 == 3;
+  bool b4 = param_2 == 4;
+  bool b5 = param_2 == 5;
+  bool b6 = param_2 == 6;
+  bool b7 = param_2 == 7;
+  bool new_var;
+  bool b9 = param_2 == 9;
+  bool b10 = param_2 == 10;
+  bool b11 = param_2 == 11;
+  bool b12 = param_2 == 12;
+  if (b1 && IsStateActive(param_1))
+  {
+    b1 = false;
   }
-  if (bVar7) {
-    cVar1 = D_00313F15;
-    if (((param_1 != 0x13) && (cVar1 = D_00313F17, param_1 != 0x14)) &&
-       ((cVar1 = D_00313F16, param_1 != 0x15 && (cVar1 = D_00313F18, param_1 != 0x12)))) {
-      cVar1 = D_00313ED8 == param_1;
-    }
-    if (cVar1 == '\0') {
-      bVar7 = false;
-    }
+  if (b5 && (!IsStateActive(param_1)))
+  {
+    b5 = false;
   }
-  switch(param_1) {
-  case 1:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (bVar5) {
-              func_000DD510();
-            }
-            else {
-              if (!bVar7) {
-                if (!bVar8) {
-                  return;
-                }
-                func_000688D0();
-                return;
-              }
-              func_000DD240();
-            }
-          }
-          else {
-            func_000DEB50();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000DDB30();
-      }
-      else {
-        func_000688D0();
-      }
+  switch (param_1)
+  {
+    case 14:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8DFC);
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8DAC;
+    else
+      if (b0)
+    {
+      func_000B8B30();
     }
-    break;
-  case 2:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (!bVar7) {
-              if (bVar8) {
-                func_000C7D70();
-                return;
-              }
-              if (bVar6) {
-                func_000C7D90();
-                return;
-              }
-              if (bVar5) {
-                func_000C76D0();
-                return;
-              }
-              if (bVar10) {
-                return;
-              }
-              func_000688D0();
-              return;
-            }
-            func_000C39F0();
-          }
-          else {
-            func_000C6D70();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000C5630();
-      }
-      else {
-        func_000C7D20();
-      }
+    else
+      if (b1)
+    {
+      func_000B9690();
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8DF0;
+    else
+      if (b2)
+    {
+      func_000B9E10();
     }
-    break;
-  case 3:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (!bVar7) {
-              if (bVar8) {
-                func_000688D0();
-                return;
-              }
-              if ((param_2 != 9) && (param_2 != 10)) {
-                return;
-              }
-              func_000D3A20();
-              return;
-            }
-            func_000D2A00();
-          }
-          else {
-            func_000D4DC0();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000D3A60();
-      }
-      else {
-        func_000688D0();
-      }
+    else
+      if (b5)
+    {
+      func_000B8CC0();
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8DCC;
+    else
+      if (b3)
+    {
+      func_000688D0();
     }
-    break;
-  case 4:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (!bVar7) {
-              if (bVar8) {
-                func_000C2F00();
-                return;
-              }
-              if (!bVar5) {
-                return;
-              }
-              func_000C2DA0();
-              return;
-            }
-            func_000C19D0();
-          }
-          else {
-            func_000C1E50();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000C1870();
-      }
-      else {
-        func_000C1A70();
-      }
+    else
+      if (b11)
+    {
+      func_000B8C50();
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8D58;
+      break;
+
+    case 2:
+      if (b7)
+    {
+      new_var2 = &D_001D8DF0;
+      D_00313EF0 = (undefined4) new_var2;
     }
-    break;
-  case 5:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (bVar5) {
-              func_000E7050();
-            }
-            else {
-              if (!bVar7) {
-                if (bVar8) {
-                  func_000E5DA0();
-                  return;
-                }
-                if (bVar10) {
-                  return;
-                }
-                func_000E70D0();
-                return;
-              }
-              func_000E6C30();
-            }
-          }
-          else {
-            func_000E6FC0();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000E6A20();
-      }
-      else {
-        func_000E3EC0();
-      }
+    else
+      if (b0)
+    {
+      func_000C7D20();
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8D80;
+    else
+      if (b1)
+    {
+      func_000C5630();
     }
-    break;
-  case 6:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (bVar5) {
-              func_000D83B0();
-            }
-            else {
-              if (!bVar7) {
-                if (!bVar8) {
-                  return;
-                }
-                func_000688D0();
-                return;
-              }
-              func_000D8090();
-            }
-          }
-          else {
-            func_000D9B60();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000D9430();
-      }
-      else {
-        func_000688D0();
-      }
+    else
+      if (b2)
+    {
+      func_000C6D70();
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8DB8;
+    else
+      if (b5)
+    {
+      func_000C39F0();
     }
-    break;
-  case 7:
-    if (bVar9) {
-      if (bVar2) {
-        if (bVar8) {
-          func_000CD000();
-        }
-        else {
-          if (!bVar3) {
-            if (bVar4) {
-              if (!bVar7) {
-                if (!bVar5) {
-                  return;
-                }
-                func_000D19D0();
-                return;
-              }
-              func_000CC9B0();
-            }
-            else {
-              func_000D2360();
-            }
-            goto LAB_00002bd8;
-          }
-          func_000D2750();
-        }
-      }
-      else {
-        func_000CCDB0();
-      }
+    else
+      if (b6)
+    {
+      func_000C7D70();
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8DD8;
+    else
+      if (b4)
+    {
+      func_000C7D90();
     }
-    break;
-  case 8:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (!bVar7) {
-              if (bVar8) {
-                func_000688D0();
-                return;
-              }
-              if (!bVar5) {
-                return;
-              }
-              func_000C9270();
-              return;
-            }
-            func_000C91C0();
-          }
-          else {
-            func_000C9000();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000C8180(D_00313EE0);
-      }
-      else {
-        func_000688D0();
-      }
+    else
+      if (b3)
+    {
+      func_000C76D0();
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8D40;
+    else
+      if (b11)
+    {
+      func_000688D0();
     }
-    break;
-  case 9:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (!bVar7) {
-              if (bVar8) {
-                func_000C0A50();
-                return;
-              }
-              if (!bVar6) {
-                if (!bVar5) {
-                  return;
-                }
-                func_000C1730();
-                return;
-              }
-              func_000C1720();
-              return;
-            }
-            func_000C14F0();
-          }
-          else {
-            func_000BFCD0();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000C1390();
-      }
-      else {
-        func_000BF2B0();
-      }
+      break;
+
+    case 21:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8DE4);
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8D70;
+    else
+      if (b0)
+    {
+      func_000E1120();
     }
-    break;
-  case 10:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (bVar5) {
-              func_000DB0C0();
-            }
-            else {
-              if (!bVar7) {
-                if (!bVar8) {
-                  return;
-                }
-                func_000688D0();
-                return;
-              }
-              func_000DC430();
-            }
-          }
-          else {
-            func_000DC4E0();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000DA800();
-      }
-      else {
-        func_000DB0B0();
-      }
+    else
+      if (b2)
+    {
+      func_000E1330();
     }
-    else {
+    else
+      if (b6)
+    {
+      func_000688D0();
+    }
+    else
+      if (b3)
+    {
+      func_000688D0();
+    }
+      break;
+
+    case 7:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8DD8);
+    }
+    else
+      if (b0)
+    {
+      func_000CCDB0();
+    }
+    else
+      if (b6)
+    {
+      func_000CD000();
+    }
+    else
+      if (b1)
+    {
+      func_000D2750();
+    }
+    else
+      if (b2)
+    {
+      func_000D2360();
+    }
+    else
+      if (b5)
+    {
+      func_000CC9B0();
+    }
+    else
+      if (b3)
+    {
+      func_000D19D0();
+    }
+      break;
+
+    case 3:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8DCC);
+    }
+    else
+      if (b0)
+    {
+      func_000688D0();
+    }
+    else
+      if (b1)
+    {
+      func_000D3A60();
+    }
+    else
+      if (b2)
+    {
+      func_000D4DC0();
+    }
+    else
+      if (b5)
+    {
+      func_000D2A00();
+    }
+    else
+      if (b6)
+    {
+      func_000688D0();
+    }
+    else
+      if (b9 || b10)
+    {
+      func_000D3A20();
+    }
+      break;
+
+    case 13:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8DC0);
+    }
+    else
+      if (b0)
+    {
+      func_000688D0();
+    }
+    else
+      if (b1)
+    {
+      func_000D65D0();
+    }
+    else
+      if (b2)
+    {
+      func_000D6E80();
+    }
+    else
+      if (b5)
+    {
+      func_000D6AB0();
+    }
+    else
+      if (b6)
+    {
+      func_000688D0();
+    }
+    else
+      if (b3)
+    {
+      func_000688D0();
+    }
+    else
+      if (b11)
+    {
+      func_000D65B0();
+    }
+      break;
+
+    case 6:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8DB8);
+    }
+    else
+      if (b0)
+    {
+      func_000688D0();
+    }
+    else
+      if (b1)
+    {
+      func_000D9430();
+    }
+    else
+      if (b2)
+    {
+      func_000D9B60();
+    }
+    else
+      if (b3)
+    {
+      func_000D83B0();
+    }
+    else
+      if (b5)
+    {
+      func_000D8090();
+    }
+    else
+      if (b6)
+    {
+      func_000688D0();
+    }
+      break;
+
+    case 1:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8DAC);
+    }
+    else
+      if (b0)
+    {
+      func_000688D0();
+    }
+    else
+      if (b1)
+    {
+      func_000DDB30();
+    }
+    else
+      if (b2)
+    {
+      func_000DEB50();
+    }
+    else
+      if (b3)
+    {
+      func_000DD510();
+    }
+    else
+      if (b5)
+    {
+      func_000DD240();
+    }
+    else
+      if (b6)
+    {
+      func_000688D0();
+    }
+      break;
+
+    case 10:
+      if (b7)
+    {
       D_00313EF0 = 0x3f00;
     }
-    break;
-  case 0xb:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (!bVar7) {
-              if (bVar8) {
-                func_000688D0();
-                return;
-              }
-              if (!bVar5) {
-                return;
-              }
-              func_000BDCF0();
-              return;
-            }
-            func_000BDCA0();
-          }
-          else {
-            func_000BD9D0();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000BCDB0();
+    else
+    {
+      new_var = b3;
+      if (b0)
+      {
+        func_000DB0B0();
       }
-      else {
-        func_000BDD90();
+      else
+        if (b1)
+      {
+        func_000DA800();
       }
-    }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8D34;
-    }
-    break;
-  case 0xc:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (!bVar7) {
-              if (!bVar5) {
-                return;
-              }
-              func_000E8350();
-              return;
-            }
-            func_000E8320();
-          }
-          else {
-            func_000E8AB0();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000E87E0();
+      else
+        if (b2)
+      {
+        func_000DC4E0();
       }
-      else {
-        func_000E7120();
+      else
+        if (new_var)
+      {
+        func_000DB0C0();
       }
-    }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8D60;
-    }
-    break;
-  case 0xd:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (!bVar7) {
-              if (bVar8) {
-                func_000688D0();
-                return;
-              }
-              if (!bVar5) {
-                if (bVar10) {
-                  return;
-                }
-                func_000D65B0();
-                return;
-              }
-              func_000688D0();
-              return;
-            }
-            func_000D6AB0();
-          }
-          else {
-            func_000D6E80();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000D65D0();
+      else
+        if (b5)
+      {
+        func_000DC430();
       }
-      else {
+      else
+        if (b6)
+      {
         func_000688D0();
       }
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8DC0;
+      break;
+
+    case 19:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8D98);
     }
-    break;
-  case 0xe:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (!bVar7) {
-              if (bVar5) {
-                func_000688D0();
-                return;
-              }
-              if (bVar10) {
-                return;
-              }
-              func_000B8C50();
-              return;
-            }
-            func_000B8CC0();
-          }
-          else {
-            func_000B9E10();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000B9690();
-      }
-      else {
-        func_000B8B30();
-      }
+    else
+      if (b0)
+    {
+      func_000C80F0();
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8DFC;
+    else
+      if (b2)
+    {
+      func_000688D0();
     }
-    break;
-  case 0xf:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (!bVar7) {
-              if (bVar8) {
-                func_000688D0();
-                return;
-              }
-              if (!bVar5) {
-                return;
-              }
-              func_000688D0();
-              return;
-            }
-            func_000CA970();
-          }
-          else {
-            func_000C9AE0();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000C93F0(D_00313EE0);
-      }
-      else {
+    else
+    {
+      b10 = b6;
+      if (b10)
+      {
         func_000688D0();
       }
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8D4C;
+      break;
+
+    case 17:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8D88);
     }
-    break;
-  case 0x10:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (!bVar7) {
-              if (bVar8) {
-                func_000688D0();
-                return;
-              }
-              if (!bVar5) {
-                return;
-              }
-              func_000BC190();
-              return;
-            }
-            func_000BC800();
-          }
-          else {
-            func_000BBA00();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000BC4A0();
-      }
-      else {
-        func_000BBB90();
-      }
+    else
+      if (b0)
+    {
+      func_000E2C60();
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8D78;
+    else
+      if (b1)
+    {
+      func_000E2BD0();
     }
-    break;
-  case 0x11:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (bVar6) {
-              func_000E2D70();
-            }
-            else {
-              if (!bVar7) {
-                if (!bVar8) {
-                  return;
-                }
-                func_000E2D30();
-                return;
-              }
-              func_000E2C40();
-            }
-          }
-          else {
-            func_000E2F50();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000E2BD0();
-      }
-      else {
-        func_000E2C60();
-      }
+    else
+      if (b2)
+    {
+      func_000E2F50();
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8D88;
+    else
+      if (b4)
+    {
+      func_000E2D70();
     }
-    break;
-  case 0x12:
-    if (bVar9) {
-      if (bVar2) {
-        if (param_2 == 0xc) {
-          func_000EB340();
-        }
-        else if (bVar4) {
-          if (bVar8) {
-            func_000EB330();
-          }
-          else if (bVar5) {
-            func_000688D0();
-          }
-        }
-        else {
-          func_000EB2C0();
-        }
-      }
-      else {
-        func_000EAD80();
-      }
+    else
+      if (b5)
+    {
+      func_000E2C40();
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8D68;
+    else
+      if (b10)
+    {
+      func_000E2D30();
     }
-    break;
-  case 0x13:
-    if (bVar9) {
-      if (bVar2) {
-        if (bVar4) {
-          if (bVar8) {
-            func_000688D0();
-          }
-        }
-        else {
-          func_000688D0();
-        }
-      }
-      else {
-        func_000C80F0();
-      }
+      break;
+
+    case 5:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8D80);
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8D98;
+    else
+      if (b0)
+    {
+      func_000E3EC0();
     }
-    break;
-  case 0x14:
-    if (bVar9) {
-      if (bVar2) {
-        if (bVar4) {
-          if (bVar8) {
-            func_000DF3D0();
-          }
-          else if (bVar5) {
-            func_000E08C0();
-          }
-        }
-        else {
-          func_000DF450();
-        }
-      }
-      else {
-        func_000DED90();
-      }
+    else
+      if (b1)
+    {
+      func_000E6A20();
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8D20;
+    else
+      if (b2)
+    {
+      func_000E6FC0();
     }
-    break;
-  case 0x15:
-    if (bVar9) {
-      if (bVar2) {
-        if (bVar4) {
-          if (bVar8) {
-            func_000688D0();
-          }
-          else if (bVar5) {
-            func_000688D0();
-          }
-        }
-        else {
-          func_000E1330();
-        }
-      }
-      else {
-        func_000E1120();
-      }
+    else
+      if (b3)
+    {
+      func_000E7050();
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8DE4;
+    else
+      if (b5)
+    {
+      func_000E6C30();
     }
-    break;
-  case 0x16:
-    if (bVar9) {
-      if (bVar2) {
-        if (!bVar3) {
-          if (bVar4) {
-            if (!bVar7) {
-              if (bVar5) {
-                func_000688D0();
-                return;
-              }
-              if (!bVar8) {
-                return;
-              }
-              func_000688D0();
-              return;
-            }
-            func_000E2C40();
-          }
-          else {
-            func_000E9D90();
-          }
-          goto LAB_00002bd8;
-        }
-        func_000E9740();
-      }
-      else {
-        func_000688D0();
-      }
+    else
+      if (b10)
+    {
+      func_000E5DA0();
     }
-    else {
-      D_00313EF0 = (undefined4)&D_001D8D2C;
+    else
+      if (b11)
+    {
+      func_000E70D0();
     }
+      break;
+
+    case 16:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8D78);
+    }
+    else
+      if (b0)
+    {
+      func_000BBB90();
+    }
+    else
+      if (b1)
+    {
+      func_000BC4A0();
+    }
+    else
+      if (b2)
+    {
+      func_000BBA00();
+    }
+    else
+      if (b5)
+    {
+      func_000BC800();
+    }
+    else
+      if (b6)
+    {
+      func_000688D0();
+    }
+    else
+      if (b3)
+    {
+      func_000BC190();
+    }
+      break;
+
+    case 9:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8D70);
+    }
+    else
+      if (b0)
+    {
+      func_000BF2B0();
+    }
+    else
+      if (b1)
+    {
+      func_000C1390();
+    }
+    else
+      if (b2)
+    {
+      func_000BFCD0();
+    }
+    else
+      if (b5)
+    {
+      func_000C14F0();
+    }
+    else
+      if (b10)
+    {
+      func_000C0A50();
+    }
+    else
+      if (b4)
+    {
+      func_000C1720();
+    }
+    else
+      if (new_var)
+    {
+      func_000C1730();
+    }
+      break;
+
+    case 18:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8D68);
+    }
+    else
+      if (b0)
+    {
+      func_000EAD80();
+    }
+    else
+      if (b12)
+    {
+      func_000EB340();
+    }
+    else
+      if (b2)
+    {
+      func_000EB2C0();
+    }
+    else
+      if (b10)
+    {
+      func_000EB330();
+    }
+    else
+      if (new_var)
+    {
+      func_000688D0();
+    }
+      break;
+
+    case 12:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8D60);
+    }
+    else
+      if (b0)
+    {
+      func_000E7120();
+    }
+    else
+      if (b1)
+    {
+      func_000E87E0();
+    }
+    else
+      if (b2)
+    {
+      func_000E8AB0();
+    }
+    else
+      if (b5)
+    {
+      func_000E8320();
+    }
+    else
+      if (new_var)
+    {
+      func_000E8350();
+    }
+      break;
+
+    case 4:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8D58);
+    }
+    else
+      if (b0)
+    {
+      func_000C1A70();
+    }
+    else
+      if (b1)
+    {
+      func_000C1870();
+    }
+    else
+      if (b2)
+    {
+      func_000C1E50();
+    }
+    else
+      if (b5)
+    {
+      func_000C19D0();
+    }
+    else
+      if (b10)
+    {
+      func_000C2F00();
+    }
+    else
+      if (new_var)
+    {
+      func_000C2DA0();
+    }
+      break;
+
+    case 15:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8D4C);
+    }
+    else
+      if (b0)
+    {
+      func_000688D0();
+    }
+    else
+      if (b1)
+    {
+      func_000C93F0(D_00313EE0);
+    }
+    else
+      if (b2)
+    {
+      func_000C9AE0();
+    }
+    else
+      if (b5)
+    {
+      func_000CA970();
+    }
+    else
+      if (b6)
+    {
+      func_000688D0();
+    }
+    else
+      if (b3)
+    {
+      func_000688D0();
+    }
+      break;
+
+    case 8:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8D40);
+    }
+    else
+      if (b0)
+    {
+      func_000688D0();
+    }
+    else
+      if (b1)
+    {
+      func_000C8180(D_00313EE0);
+    }
+    else
+      if (b2)
+    {
+      func_000C9000();
+    }
+    else
+      if (b5)
+    {
+      func_000C91C0();
+    }
+    else
+      if (b10)
+    {
+      func_000688D0();
+    }
+    else
+      if (b3)
+    {
+      func_000C9270();
+    }
+      break;
+
+    case 11:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8D34);
+    }
+    else
+      if (b0)
+    {
+      func_000BDD90();
+    }
+    else
+      if (b1)
+    {
+      func_000BCDB0();
+    }
+    else
+      if (b2)
+    {
+      func_000BD9D0();
+    }
+    else
+      if (b5)
+    {
+      func_000BDCA0();
+    }
+    else
+      if (b6)
+    {
+      func_000688D0();
+    }
+    else
+      if (b3)
+    {
+      func_000BDCF0();
+    }
+      break;
+
+    case 22:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8D2C);
+    }
+    else
+      if (b0)
+    {
+      func_000688D0();
+    }
+    else
+      if (b1)
+    {
+      func_000E9740();
+    }
+    else
+      if (b2)
+    {
+      func_000E9D90();
+    }
+    else
+      if (b5)
+    {
+      func_000E2C40();
+    }
+    else
+      if (b3)
+    {
+      func_000688D0();
+    }
+    else
+      if (b10)
+    {
+      func_000688D0();
+    }
+      break;
+
+    case 20:
+      if (b7)
+    {
+      D_00313EF0 = (undefined4) (&D_001D8D20);
+    }
+    else
+      if (b0)
+    {
+      func_000DED90();
+    }
+    else
+      if (b2)
+    {
+      func_000DF450();
+    }
+    else
+      if (b10)
+    {
+      func_000DF3D0();
+    }
+    else
+      if (new_var)
+    {
+      func_000E08C0();
+    }
+      break;
+
   }
-  if (bVar3) {
+
+  if (b1)
+  {
     D_00313ED8 = param_1;
   }
-LAB_00002bd8:
-  if (bVar7) {
+  if (b5)
+  {
     D_00313ED8 = 0;
   }
-  return;
 }

@@ -1,4 +1,4 @@
-/* _func_0010E21A@12: the closest attempt so far, 9.1% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0010D67B.cpp */
+/* _func_0010E21A@12: the closest attempt so far, 9.9% match, by deep-permuter; it belongs in src/auto/text_0010D67B.cpp */
 
 unsigned char __stdcall func_0010E21A(int heap, unsigned int flags, int mem)
 {
@@ -14,8 +14,8 @@ unsigned char __stdcall func_0010E21A(int heap, unsigned int flags, int mem)
     unsigned char *blk = (unsigned char *)(mem - 16);
     if ((flags | *(unsigned int *)(heap + 0x18)) & 1) {
     } else {
-      RtlEnterCriticalSection((void *)*(int *)(heap + 0x580));
       locked = 1;
+      RtlEnterCriticalSection((void *)*(int *)(heap + 0x580));
     }
     if (blk[5] & 8) {
       int *lnk = (int *)(mem - 0x30);

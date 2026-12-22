@@ -1,4 +1,4 @@
-/* _func_00018200: the closest attempt so far, 47.9% match, by autopilot; it belongs in src/auto/text_00017A20.cpp */
+/* _func_00018200: the closest attempt so far, 49.9% match, by deep-permuter; it belongs in src/auto/text_00017A20.cpp */
 
 void func_00018200(int param_1)
 {

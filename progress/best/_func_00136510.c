@@ -1,9 +1,7 @@
-/* _func_00136510: the closest attempt so far, 59.0% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_001360A0.cpp */
+/* _func_00136510: the closest attempt so far, 7.2% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_001360A0.cpp */
 
 void _func_00136510(float p1, float p2, float p3, float p4)
 {
-  int iVar7 = D_0033228C;
-  int iVar12 = D_0033232C;
   int local_60, local_58, local_54, local_50;
   float local_40[16];
   float fVar1, fVar2;
@@ -15,8 +13,10 @@ void _func_00136510(float p1, float p2, float p3, float p4)
     p2 = p2 + x;
     p4 = p4 * D_001DF780 + y;
   }
-  local_58 = D_0033232C;
-  local_60 = D_0033228C;
+  int iVar7 = D_0033228C;
+  int iVar12 = D_0033232C;
+  local_58 = iVar12;
+  local_60 = iVar7;
   if (D_0033244C != 0) {
     char *q = (char *)D_0033244C;
     if (*(int *)(q + 0xf4) > 0 && *(int *)(q + 0xf8) > 0) {
@@ -83,25 +83,25 @@ void _func_00136510(float p1, float p2, float p3, float p4)
     int a = func_001313C0((p1 + D_001D27B0) * (float)D_0033232C * D_001D27EC);
     int b = func_001313C0((D_001D27B0 - p4) * (float)iVar7 * D_001D27EC);
     int r = func_001313C0((p2 + D_001D27B0) * (float)iVar12 * D_001D27EC) + 1;
-    D_00332440 = func_001313C0((D_001D27B0 - p3) * (float)iVar7 * D_001D27EC) + 1;
+    int t = func_001313C0((D_001D27B0 - p3) * (float)iVar7 * D_001D27EC) + 1;
     if (r <= a) r = a + 1;
-    if (D_00332440 <= b) D_00332440 = b + 1;
+    if (t <= b) t = b + 1;
     if (a < 0) a = 0;
     if (b < 0) b = 0;
     if (a >= iVar12) a = iVar12 - 1;
     if (b >= iVar7) b = iVar7 - 1;
     if (r > iVar12) r = iVar12;
-    if (D_00332440 > iVar7) D_00332440 = iVar7;
+    if (t > iVar7) t = iVar7;
     if (r < 1) r = 1;
-    if (D_00332440 < 1) D_00332440 = 1;
+    if (t < 1) t = 1;
+    D_00332434 = a;
+    D_00332438 = b;
     D_0033243C = r - a;
-    D_00332440 = D_00332440 - b;
+    D_00332440 = t - b;
     D_00332444 = 0;
     D_00332448 = 0x3f800000;
     if (D_0033243C == 0) D_0033243C = 1;
     if (D_00332440 == 0) D_00332440 = 1;
-    D_00332434 = a;
-    D_00332438 = b;
     func_0012F120(local_40);
   }
   RtlEnterCriticalSection(&D_003326AC);

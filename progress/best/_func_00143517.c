@@ -1,3 +1,11 @@
-/* _func_00143517: the closest attempt so far, 29.5% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_001427DE.cpp */
+/* _func_00143517: the closest attempt so far, 37.5% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_001427DE.cpp */
 
-void func_00143517(void){volatile unsigned char flags=0;volatile long double val=0.0L;if(flags&1)val=2.0L;if(flags&8)val=1.0L;if(flags&16)val=0.0L;if(flags&4)val=1.0L/val;if(flags&32)val=3.1415926535897932384626433832795029L;(void)val;}
+void func_00143517(unsigned char flags) {
+    extern long double D_002E9020, D_002E902C;
+    volatile double r;
+    if (flags & 1) { *(volatile int *)&flags = (int)D_002E9020; }
+    if (flags & 8) { _statusfp(); r = D_002E9020; }
+    if (flags & 0x10) r = D_002E902C;
+    if (flags & 4) { volatile double z = 0.0; (void)(1.0 / z); }
+    if (flags & 0x20) r = 3.14159265358979323846;
+}

@@ -1,4 +1,4 @@
-/* _func_00104D10: the closest attempt so far, 97.3% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_00104380.cpp */
+/* _func_00104D10: the closest attempt so far, 97.3% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_00104380.cpp */
 
 void func_00104D10()
 {
@@ -15,7 +15,7 @@ void func_00104D10()
     float func_0012E940(float*);
 
     int mixer = D_00324BE8;
-    if (!mixer)
+    if (mixer == 0)
         return;
     *(float*)(mixer + 0x15c) = D_00324D20 * D_00324D10;
     if (D_00324D45)
@@ -71,7 +71,7 @@ void func_00104D10()
             *(float*)(object + 0x124) = 1.0f;
         else
             *(float*)(object + 0x124) = D_001D27B0 - (distance - *(float*)(object + 0x140)) / (*(float*)(object + 0x144) - *(float*)(object + 0x140));
-        float mix = (*(float*)(object + 0x128) * *(volatile float*)(object + 0x124)) * *(float*)(object + 0x11c);
+        float mix = (*(volatile float*)(object + 0x128) * *(float*)(object + 0x124)) * *(float*)(object + 0x11c);
         *(int*)(object + 0x12c) = *(int*)&mix;
 
         if (*(signed char*)(object + 0x130) > 0 &&
@@ -88,7 +88,7 @@ void func_00104D10()
         }
         if (*(signed char*)(object + 0x132) > 0 &&
             (short)*(signed char*)(object + 0x132) <= *(short*)(D_00324BE8 + 0x18)) {
-            int offset = *(volatile signed char*)(object + 0x132) * 0xc8;
+            register int offset = *(volatile signed char*)(object + 0x132) * 0xc8;
             float& gain = *(float*)(*(int*)(D_00324BE8 + 8) + offset - 4);
             gain += *(float*)(object + 0x12c);
         }

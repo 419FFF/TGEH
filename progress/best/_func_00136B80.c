@@ -1,4 +1,4 @@
-/* _func_00136B80: the closest attempt so far, 87.8% match, by claude-opus-medium-1; it belongs in src/auto/text_001360A0.cpp */
+/* _func_00136B80: the closest attempt so far, 0.6% match, by claude-opus-medium-1; it belongs in src/auto/text_001360A0.cpp */
 
 void func_00136B80(float *out, float **mats, unsigned int count, float *weights, unsigned int nw)
 {

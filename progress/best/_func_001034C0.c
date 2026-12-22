@@ -1,4 +1,4 @@
-/* _func_001034C0: the closest attempt so far, 95.4% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_001034C0.cpp */
+/* _func_001034C0: the closest attempt so far, 95.5% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_001034C0.cpp */
 
 void _func_001034C0(int* source, int queued)
 {
@@ -26,13 +26,16 @@ void _func_001034C0(int* source, int queued)
     void _func_00102070(int*, int, float);
     void _func_00128A80(int, int, int);
 
-    if (!D_001E5EC9)
+    if (D_001E5EC9 == 0)
         return;
     int mode = D_00324D28;
     char* info = (char*)source[0x1e];
     int zero = 0;
-    if (info && (info[0x32] >> 6 & 1) && (mode == 1 || mode == 2))
-        return;
+    if (info) {
+        bool global = ((SoundBits*)(info + 0x32))->b6;
+        if (global && (mode == 1 || mode == 2))
+            return;
+    }
     if (D_00324EA8 && D_00324EA8(source))
         return;
     int one = 0x3f800000;
@@ -47,10 +50,10 @@ void _func_001034C0(int* source, int queued)
         source[0x2a] = zero;
         source[0x38] = D_00324D2C;
         _func_0011C3B0(&D_00324BF4, source + 0x22, source);
-        ++D_00324EA4;
+        D_00324EA4 += 1;
         return;
     }
-    int parent = source[0x1f];
+    register int parent = source[0x1f];
     *(unsigned short*)flags &= ~4;
     if (parent)
         _func_00101990(source, 4, ~*(unsigned char*)(*(int*)(parent + 0x2c) + 0x20) & 1);
@@ -66,11 +69,9 @@ void _func_001034C0(int* source, int queued)
     if (!_func_00102810(source))
         return;
     info = (char*)source[0x1e];
-    bool firstFlag = info[0x32] >> 1 & 1;
-    bool secondFlag = info[0x32] & 1;
-    if (!firstFlag && (double)D_001D27B8 == D_00324D30)
+    if (!((SoundBits*)(info + 0x32))->b1 && !((double)D_001D27B8 != D_00324D30))
         return;
-    if (!secondFlag && (double)D_001D27B0 == D_00324D30)
+    if (!((SoundBits*)(info + 0x32))->b0 && !((double)D_001D27B0 != D_00324D30))
         return;
     _func_00102870(source);
     if (_func_001019D0(source) >= *(float*)(source[0x1e] + 0x38))
@@ -130,7 +131,7 @@ void _func_001034C0(int* source, int queued)
     if (busy | paused)
         return;
     _func_00102A20(source);
-    int controller = source[0x21];
+    unsigned controller = source[0x21];
     if (controller) {
         if ((double)D_001D27B8 != *(float*)(controller + 0x320) &&
             (*(unsigned char*)(source[0x1e] + 0x32) >> 2 & 1))
@@ -139,7 +140,7 @@ void _func_001034C0(int* source, int queued)
             _func_00128920(source[0x2e], 0);
     }
     _func_00128960(source[0x2e], 0);
-    if ((double)D_001D27B8 == *(float*)(source + 0x33))
+    if (!((double)D_001D27B8 != *(float*)(source + 0x33)))
         return;
     if (*(unsigned char*)(source[0x1e] + 0x30) > 1) {
         int key = _func_00131310() & 0xfff;

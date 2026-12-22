@@ -1,21 +1,17 @@
-/* _func_0012FD80: the closest attempt so far, 50.3% match, by autopilot; it belongs in src/auto/text_0012EF70.cpp */
+/* _func_0012FD80: the closest attempt so far, 99.8% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_0012FD80.cpp */
 
-void func_0012FD80(float *param_1, undefined4 param_2)
+void _func_0012FD80(float *m, float a)
 {
-  int func_00131270(...);
-  float fVar1;
-  float local_8;
-  float local_4;
-  
-  func_00131270(param_2,&local_4,&local_8);
-  fVar1 = *param_1;
-  *param_1 = fVar1 * local_8 + local_4 * param_1[4];
-  param_1[4] = local_8 * param_1[4] - fVar1 * local_4;
-  fVar1 = param_1[1];
-  param_1[1] = fVar1 * local_8 + local_4 * param_1[5];
-  param_1[5] = local_8 * param_1[5] - fVar1 * local_4;
-  fVar1 = param_1[2];
-  param_1[2] = local_4 * param_1[6] + local_8 * fVar1;
-  param_1[6] = local_8 * param_1[6] - fVar1 * local_4;
-  return;
+  float c, s;
+  float t;
+  _func_00131270(a, &s, &c);
+  t = m[0];
+  m[0] = t * c + s * m[4];
+  m[4] = c * m[4] - t * s;
+  t = m[1];
+  m[1] = t * c + s * m[5];
+  m[5] = c * m[5] - t * s;
+  t = m[2];
+  m[2] = s * m[6] + c * t;
+  m[6] = c * m[6] - t * s;
 }

@@ -1,23 +1,25 @@
-/* _func_00130590: the closest attempt so far, 87.9% match, by autopilot; it belongs in src/auto/text_0012FF40.cpp */
+/* _func_00130590: the closest attempt so far, 99.7% match, by claude-opus-5-5-low-3; it belongs in src/auto/text_0012FF40.cpp */
 
-void func_00130590(float *param_1)
+void func_00130590(float *p)
 {
+  int new_var3[2];
   float func_0012EA60(float *);
-  float *pfVar1;
-  float *pfVar2;
-  
-  pfVar1 = param_1 + 8;
-  param_1[3] = 0.0;
-  param_1[7] = 0.0;
-  param_1[0xb] = 0.0;
-  func_0012EA60((float *)(pfVar1));
-  pfVar2 = param_1 + 4;
-  *pfVar2 = param_1[2] * param_1[9] - param_1[1] * param_1[10];
-  param_1[5] = *param_1 * param_1[10] - *pfVar1 * param_1[2];
-  param_1[6] = *pfVar1 * param_1[1] - *param_1 * param_1[9];
-  func_0012EA60((float *)(pfVar2));
-  *param_1 = param_1[10] * param_1[5] - param_1[9] * param_1[6];
-  param_1[1] = *pfVar1 * param_1[6] - *pfVar2 * param_1[10];
-  param_1[2] = *pfVar2 * param_1[9] - *pfVar1 * param_1[5];
-  return;
+  float *u = p + 8;
+  float *v;
+  float new_var;
+  ((int *) p)[3] = 0;
+  ((int *) p)[7] = 0;
+  ((int *) p)[11] = 0;
+  new_var3[1] = 0;
+  func_0012EA60(u);
+  new_var3[0] = 0 ^ 0;
+  v = p + 4;
+  v[0] = (p[2] * u[1]) - (p[1] * u[2]);
+  new_var = p[new_var3[1]];
+  v[1] = (new_var * u[2]) - (u[new_var3[0]] * p[2]);
+  v[2] = (u[new_var3[0]] * p[1]) - (p[0] * u[1]);
+  func_0012EA60(v);
+  p[new_var3[0]] = (u[new_var3[0] + 2] * v[1]) - (u[new_var3[0] + 1] * v[2]);
+  p[1] = (u[new_var3[0]] * v[2]) - (v[new_var3[0]] * u[2]);
+  p[2] = (v[new_var3[0]] * u[1]) - (u[new_var3[0]] * v[1]);
 }

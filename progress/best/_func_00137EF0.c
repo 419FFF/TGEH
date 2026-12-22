@@ -1,4 +1,4 @@
-/* _func_00137EF0: the closest attempt so far, 45.8% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_00137EF0.cpp */
+/* _func_00137EF0: the closest attempt so far, 64.4% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_00137EF0.cpp */
 
 void func_00137EF0(float *p, int ctx, char flag)
 {
@@ -18,16 +18,16 @@ void func_00137EF0(float *p, int ctx, char flag)
   void __stdcall func_0014B710(int, void *);
   int *ip = (int *)p;
   float v[26];
-  int i, k, rgb;
-  float f, g;
+  int i, rgb;
+  double f;
 
   if (flag == 0) {
     if (ip[0] == 0) {
-      f = p[6] * D_001D66D8;
-      D_00332AAC = D_00332AAC - f * p[1];
-      D_00332AB0 = D_00332AB0 - f * p[2];
-      D_00332AB4 = D_00332AB4 - f * p[3];
-      D_00332AB8 = D_00332AB8 - f * p[4];
+      f = (double)p[6] * D_001D66D8;
+      D_00332AAC = (float)(D_00332AAC - f * p[1]);
+      D_00332AB0 = (float)(D_00332AB0 - f * p[2]);
+      D_00332AB4 = (float)(D_00332AB4 - f * p[3]);
+      D_00332AB8 = (float)(D_00332AB8 - f * p[4]);
       func_00137E30();
       return;
     }
@@ -41,9 +41,9 @@ void func_00137EF0(float *p, int ctx, char flag)
   }
   if (ip[0] == 4) {
     __imp__RtlEnterCriticalSection(&D_003326AC);
-    rgb = func_00131460(p[1] * D_001D66D8) | 0xffffff00;
-    rgb = (rgb << 8) | (func_00131460(p[2] * D_001D66D8) & 0xff);
-    rgb = (rgb << 8) | (func_00131460(p[3] * D_001D66D8) & 0xff);
+    rgb = func_00131460((float)((double)p[1] * D_001D66D8)) | 0xffffff00;
+    rgb = (rgb << 8) | (func_00131460((float)((double)p[2] * D_001D66D8)) & 0xff);
+    rgb = (rgb << 8) | (func_00131460((float)((double)p[3] * D_001D66D8)) & 0xff);
     func_00088F10(0x8a);
     switch (ip[5]) {
     case 1:
@@ -75,11 +75,11 @@ void func_00137EF0(float *p, int ctx, char flag)
   D_00332AA8 = 0;
   switch (ip[0]) {
   case 0:
-    f = p[6] * D_001D66D8;
-    D_00332AAC = f * p[1] + D_00332AAC;
-    D_00332AB0 = f * p[2] + D_00332AB0;
-    D_00332AB4 = f * p[3] + D_00332AB4;
-    D_00332AB8 = f * p[4] + D_00332AB8;
+    f = (double)p[6] * D_001D66D8;
+    D_00332AAC = (float)(f * p[1] + D_00332AAC);
+    D_00332AB0 = (float)(f * p[2] + D_00332AB0);
+    D_00332AB4 = (float)(f * p[3] + D_00332AB4);
+    D_00332AB8 = (float)(f * p[4] + D_00332AB8);
     __imp__RtlEnterCriticalSection(&D_003326AC);
     func_00137E30();
     func_00088F10(0x66);
@@ -88,17 +88,20 @@ void func_00137EF0(float *p, int ctx, char flag)
   case 1:
     if (ip[9] != -1) return;
     ((int *)v)[0x12] = *(int *)(ctx + 0x20); ((int *)v)[0x13] = *(int *)(ctx + 0x24); ((int *)v)[0x14] = *(int *)(ctx + 0x28);
-    v[1] = v[1] * p[6]; v[0] = 0; ((int *)v)[0] = 3;
-    v[2] = v[2] * p[6]; v[3] = v[3] * p[6]; v[4] = v[4] * p[6];
+    ((int *)v)[0] = 3;
+    v[1] = (float)((double)v[1] * p[6]);
+    v[2] = (float)((double)v[2] * p[6]);
+    v[3] = (float)((double)v[3] * p[6]);
+    v[4] = (float)((double)v[4] * p[6]);
     break;
   case 2:
     if (ip[9] != -1) return;
     ((int *)v)[0xf] = *(int *)(ctx + 0x30); ((int *)v)[0x10] = *(int *)(ctx + 0x34); ((int *)v)[0x11] = *(int *)(ctx + 0x38);
     ((int *)v)[0] = 1;
     switch (ip[5]) {
-    case 0: v[0x19] = D_001D27B0 / p[6]; g = 3.4028235e+38f; v[0x15] = func_00131220(g); break;
-    case 1: v[0x19] = D_001D27B0 / p[6]; v[0x15] = p[6] * D_001D557C; break;
-    case 2: v[0x18] = D_001D27B0 / p[6]; v[0x15] = func_00131220(p[6] * D_001D557C); break;
+    case 0: v[0x19] = (float)((double)D_001D27B0 / p[6]); v[0x15] = func_00131220(3.4028235e+38f); break;
+    case 1: v[0x19] = (float)((double)D_001D27B0 / p[6]); v[0x15] = (float)((double)p[6] * D_001D557C); break;
+    case 2: v[0x18] = (float)((double)D_001D27B0 / p[6]); v[0x15] = func_00131220((float)((double)p[6] * D_001D557C)); break;
     default: break;
     }
     break;

@@ -1,15 +1,17 @@
-/* _func_0013E531: the closest attempt so far, 35.7% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_0013E4C4.cpp */
+/* _func_0013E531: the closest attempt so far, 74.8% match, by claude-opus-5-5-low-3; it belongs in src/auto/text_0013E4C4.cpp */
 
-void _func_0013E531(void)
+int __cdecl _func_0013E531(const char *fmt, ...)
 {
- extern int D_001E1AA8, D_002E8C78;
- int func_0013EEE4(...),func_001414A2(...),func_00141517(...),func_001407E2(...),func_0014159F(...),func_0013E58C(...),func_0013EF1F(...);
- int a,b;
- func_0013EEE4(&D_001E1AA8,0x10);
- func_001414A2(1,&D_002E8C78);
- a=func_00141517(&D_002E8C78);
- b=func_001407E2(&D_002E8C78, *(int *)((char *)&b+0x2c), (char *)&b+0x30);
- func_0014159F(a,&D_002E8C78);
- func_0013E58C();
- func_0013EF1F(b);
+  extern int D_002E8C78;
+  int func_001414A2(int, void *), func_00141517(void *), func_001407E2(void *, const char *, void *), func_0014159F(int, void *), func_001415F1(int, void *);
+  int buffing, ret;
+  func_001414A2(1, &D_002E8C78);
+  __try {
+    buffing = func_00141517(&D_002E8C78);
+    ret = func_001407E2(&D_002E8C78, fmt, (char *)&fmt + sizeof(fmt));
+    func_0014159F(buffing, &D_002E8C78);
+  } __finally {
+    func_001415F1(1, &D_002E8C78);
+  }
+  return ret;
 }

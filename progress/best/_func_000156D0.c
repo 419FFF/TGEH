@@ -1,4 +1,4 @@
-/* _func_000156D0: the closest attempt so far, 92.9% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_000156D0.cpp */
+/* _func_000156D0: the closest attempt so far, 98.8% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_000156D0.cpp */
 
 void func_000156D0(char* object)
 {
@@ -38,18 +38,18 @@ void func_000156D0(char* object)
         func_00056C00(object, state + 2);
         func_00047960(object, state + 0x1d, state[0x26], 0, 0, 0);
         if (object[0x174]) {
+            char* trigger = object + 0x150;
             state[0] = 3;
-            int* trigger = (int*)(object + 0x150);
             func_000120B0(trigger, 2.0f, 1, 1);
-            object[0x174] = 0;
+            trigger[0x24] = 0;
             if (D_002EAF80) {
                 int event[8];
-                event[2] = trigger[0];
-                event[3] = trigger[1];
-                event[4] = trigger[2];
-                event[0] = trigger[4];
+                event[2] = ((int*)trigger)[0];
+                event[3] = ((int*)trigger)[1];
+                event[4] = ((int*)trigger)[2];
+                ((float*)event)[5] = ((float*)event)[6] = ((float*)event)[7] = 0.0f;
+                event[0] = *(int*)(object + 0x160);
                 event[1] = (int)object;
-                event[7] = event[6] = event[5] = 0;
                 D_002EAF80(event);
             }
         }
@@ -94,22 +94,24 @@ void func_000156D0(char* object)
         up[0] = 0;
         up[1] = 1.0f;
         up[2] = 0;
-        origin[0] = origin[1] = origin[2] = 0;
+        origin[0] = 0;
+        origin[1] = 0;
+        origin[2] = 0;
         func_000475E0(matrix, origin, state + 0xb4, state[0xb3], up);
         int index = state[0xab];
         if (index == *(int*)state[1])
             index = 0;
         float target = *(float*)(*(int*)(state[0x97] + 4) + index * 16 + 4);
         float* y = (float*)(state + 0xb5);
-        double step = (double)D_001E461C * *(float*)(state + 0xb2) * D_001D28E4;
-        if ((double)*y > target) {
-            double height = *y - step;
+        float step = 0.04f * *(float*)(state + 0xb2) * D_001D28E4;
+        if (*y > target) {
+            float height = *y - step;
             if (height > target)
                 *y = height;
             else
                 *(int*)y = *(int*)&target;
         } else {
-            double height = *y + step;
+            float height = *y + step;
             if (height < target)
                 *y = height;
             else
@@ -122,7 +124,7 @@ void func_000156D0(char* object)
                 int* clip = func_0009C7A0(object, &D_001D2A3C, 0);
                 func_000A22B0(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
                 unsigned int frames = clip[1] - clip[0];
-                double duration = frames;
+                float duration = (float)frames;
                 func_000120B0(object + 0x150, duration / *(float*)(clip + 2), 0, 0);
                 state[0] = 6;
             }
@@ -131,9 +133,9 @@ void func_000156D0(char* object)
                 event[2] = *(int*)(object + 0x150);
                 event[3] = *(int*)(object + 0x154);
                 event[4] = *(int*)(object + 0x158);
+                ((float*)event)[5] = ((float*)event)[6] = ((float*)event)[7] = 0.0f;
                 event[0] = *(int*)(object + 0x160);
                 event[1] = (int)object;
-                event[7] = event[6] = event[5] = 0;
                 D_002EAF80(event);
             }
         }

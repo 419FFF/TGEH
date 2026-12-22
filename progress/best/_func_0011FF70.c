@@ -1,3 +1,38 @@
-/* _func_0011FF70: the closest attempt so far, 87.8% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_0011FE30.cpp */
+/* _func_0011FF70: the closest attempt so far, 97.9% match, by permuter; it belongs in src/auto/text_0011FE30.cpp */
 
-void func_0011FF70(int a, int b) { extern int D_003292E0,D_00329338,D_003292F0,D_00329330; int func_00011CB0(int,int),func_0012F730(unsigned*,int,int),func_0012F890(unsigned*,int); unsigned v[4]; *(int*)(D_003292E0*0x60+8+D_00329338)=a; func_00011CB0(D_003292E0*0x60+0x10+D_00329338,b); func_0012F730(v,a,b); func_0012F890(v,(int)&D_003292F0); *(int*)(D_003292E0*0x60+0x50+D_00329338)=D_00329330; int p=D_00329338+D_003292E0*0x60; if(v[2]&0x80000000)v[2]=~v[2]; else v[2]=v[2]^0x80000000; *(unsigned*)p=v[2]; int q=D_00329338+D_003292E0*0x60; *(int*)(q+4)=q+0x60; D_003292E0=D_003292E0+1; }
+void func_0011FF70(int a, int b)
+{
+  extern int D_003292E0;
+  extern int D_00329330;
+  extern int D_003292F0;
+  extern Ent *D_00329338;
+  void func_00011CB0(void *, int);
+  void func_0012F730(volatile unsigned *, int, int);
+  void func_0012F890(volatile unsigned *, int);
+  char *new_var;
+  volatile unsigned v[4];
+  unsigned t;
+  Ent *e;
+  D_00329338[D_003292E0].obj = a;
+  func_00011CB0(D_00329338[D_003292E0].m, b);
+  func_0012F730(v, a, b);
+  func_0012F890(v, (int) (&D_003292F0));
+  D_00329338[D_003292E0].unk50 = D_00329330;
+  e = &D_00329338[D_003292E0];
+  t = v[2] ^ 0;
+  v[2] = t;
+  new_var = (char *) D_00329338;
+  if (t & 0x80000000)
+  {
+    t = ~t;
+  }
+  else
+  {
+    t ^= 0x80000000;
+ do { } while (0);
+  }
+  e->key = t;
+  e = (Ent *) (new_var + (D_003292E0 * 0x60));
+  e->next = (Ent *) (((char *) e) + 0x60);
+  D_003292E0++;
+}

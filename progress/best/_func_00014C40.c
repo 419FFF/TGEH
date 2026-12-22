@@ -1,4 +1,4 @@
-/* _func_00014C40: the closest attempt so far, 99.8% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_00014A30.cpp */
+/* _func_00014C40: the closest attempt so far, 99.8% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_00014A30.cpp */
 
 float func_00014C40(int p, int q, int r)
 {
@@ -7,13 +7,13 @@ float func_00014C40(int p, int q, int r)
   extern float D_001D27B0; extern float D_001D27B8;
   V3 *ps = (V3*)(p + 0xf4); V3 *pd = (V3*)(p + 0xe8);
   struct { int cnt; int list[602]; int n; } buf;
-  __declspec(align(16)) char m[64];
-  union { V3 c; char raw[64]; } w;
+  __declspec(align(16)) float m[4][4];
+  __declspec(align(16)) struct { int pad[12]; V3 c; int w; } w;
   V3 a; V3 b;
   int i;
   if (func_00012120(p, pd, ps, q, r)) return D_001D27B0;
   a = *ps;
-  func_00011CB0(&m, q);
+  func_00011CB0(m, q);
   b = *pd;
   func_0012F7A0(&b, q);
   w.c = b;

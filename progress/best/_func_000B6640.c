@@ -1,4 +1,4 @@
-/* _func_000B6640: the closest attempt so far, 15.2% match, by autopilot; it belongs in src/auto/text_000B6640.cpp */
+/* _func_000B6640: the closest attempt so far, 19.6% match, by autopilot; it belongs in src/auto/text_000B6640.cpp */
 
 void func_000B6640(void)
 {
@@ -6,7 +6,7 @@ void func_000B6640(void)
   extern unsigned char D_001E4740;
   int func_000B5430(...);
   extern undefined4 D_00313EF8;
-  extern float D_001E461C;
+  extern undefined4 D_001E461C;
   extern int D_00313EF4;
   int func_000B58C0(int, int);
   extern int D_00313ED8;
@@ -17,16 +17,19 @@ void func_000B6640(void)
   int func_00103210(...);
   extern undefined D_001D8E84;
   int func_00100A80(...);
+  extern undefined D_001D8E74;
   int func_00103990(...);
   extern undefined4 D_00313F08;
   extern undefined4 D_001D6E94;
   extern undefined4 D_001D2BF8;
+  extern undefined D_001D8E08;
   extern undefined D_001D8E18;
   extern undefined D_001D8E3C;
+  extern undefined D_001D8E2C;
   extern undefined D_001D8E50;
   extern undefined D_001D8E60;
-  extern float D_001D27B0;
-  extern float D_001D2808;
+  extern undefined4 D_001D27B0;
+  extern undefined4 D_001D2808;
   extern undefined D_00308150;
   int func_000B6600(...);
   int func_000E70F0(...);
@@ -39,7 +42,7 @@ void func_000B6640(void)
   extern undefined D_00313F0C;
   extern undefined D_001D52B0;
   extern undefined4 D_001D288C;
-  extern float D_001D27B8;
+  extern undefined4 D_001D27B8;
   extern undefined4 D_00313AF8;
   extern undefined D_001D5280;
   int func_000B6510(...);
@@ -79,7 +82,7 @@ void func_000B6640(void)
         uVar2 = func_00103210(((undefined *)&D_001D8E84));
       }
       else {
-        uVar2 = func_00100A80(0x3f80,0);
+        uVar2 = func_00100A80(((undefined *)&D_001D8E74),0);
         uVar2 = func_00103210(uVar2);
       }
       func_00103990(uVar2);
@@ -93,7 +96,7 @@ void func_000B6640(void)
         D_00313F08 = 3.0;
         iVar1 = func_00100A70();
         if (iVar1 != 1) {
-          puVar3 = (undefined *)0x3ff0;
+          puVar3 = ((undefined *)&D_001D8E08);
           goto LAB_0000214d;
         }
         uVar2 = func_00103210(((undefined *)&D_001D8E18),0);
@@ -105,7 +108,7 @@ void func_000B6640(void)
           uVar2 = func_00103210(((undefined *)&D_001D8E3C),0);
         }
         else {
-          puVar3 = (undefined *)0x3fe0;
+          puVar3 = ((undefined *)&D_001D8E2C);
 LAB_0000214d:
           uVar2 = func_00100A80(puVar3,0);
           uVar2 = func_00103210(uVar2);

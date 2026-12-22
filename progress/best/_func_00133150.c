@@ -1,4 +1,4 @@
-/* _func_00133150: the closest attempt so far, 99.8% match, by claude-opus-medium-2; it belongs in src/auto/text_00132E10.cpp */
+/* _func_00133150: the closest attempt so far, 99.7% match, by claude-opus-medium-2; it belongs in src/auto/text_00132E10.cpp */
 
 void __fastcall func_00133150(int *data)
 {

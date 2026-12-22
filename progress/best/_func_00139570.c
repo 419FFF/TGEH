@@ -1,17 +1,16 @@
-/* _func_00139570: the closest attempt so far, 47.2% match, by autopilot; it belongs in src/auto/text_00138E80.cpp */
+/* _func_00139570: the closest attempt so far, 90.2% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_00138E80.cpp */
 
-undefined4 func_00139570(int param_1)
+int func_00139570(int param_1)
 {
+  int r = 0;
   if (param_1 != 0) {
-    switch(*(undefined4 *)(param_1 + 0x90)) {
-    case 1:
-      return 4;
-    case 2:
-      return 3;
+    switch (*(int *)(param_1 + 0x90)) {
     case 3:
-    case 4:
-      return 0;
+    case 4: r = 0; break;
+    case 1: r = 4; break;
+    case 2: r = 3; break;
+    case 0: r = 1; break;
     }
   }
-  return 1;
+  return r;
 }

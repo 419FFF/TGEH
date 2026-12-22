@@ -1,54 +1,46 @@
-/* _func_00093CA0: the closest attempt so far, 77.8% match, by autopilot; it belongs in src/auto/text_000934F0.cpp */
+/* _func_00093CA0: the closest attempt so far, 89.2% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_000934F0.cpp */
 
-void func_00093CA0(int param_1)
+void func_00093CA0(int p)
 {
-  extern undefined4 D_00306E68;
-  int func_00096230(undefined4);
-  extern undefined4 D_001D27B0;
-  int func_00096E40(void*);
-  int func_00093BC0();
-  int func_0009C7A0(void*, undefined*, int);
-  extern undefined D_001D6BFC;
-  int func_000688D0(...);
-  int func_00131990(int);
-  int func_0011BF40(int, int);
-  int func_0011BDD0(int, int);
-  float *pfVar1;
-  float *pfVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  undefined4 uVar6;
-  uint uVar7;
-  
-  D_00306E68 = *(int *)(param_1 + 0x2c);
-  iVar5 = func_00096230((undefined4)(D_00306E68));
-  iVar4 = D_00306E68;
-  *(int *)(D_00306E68 + 0xf8) = iVar5;
-  uVar7 = 0;
-  if (*(int *)(iVar5 + 0xc) != 0) {
-    iVar5 = 0;
-    do {
-      iVar3 = *(int *)(*(int *)(iVar4 + 0xf8) + 0x14);
-      pfVar1 = (float *)(iVar3 + 4 + iVar5);
-      pfVar2 = (float *)(iVar3 + 4 + iVar5);
-      uVar7 = uVar7 + 1;
-      iVar5 = iVar5 + 0xc;
-      *pfVar2 = *pfVar1 - D_001D27B0;
-    } while (uVar7 < *(uint *)(*(int *)(iVar4 + 0xf8) + 0xc));
-  }
-  func_00096E40((void*)(param_1));
-  func_00093BC0();
-  func_0009C7A0((void*)(param_1), (undefined*)(((undefined *)&D_001D6BFC)), (int)(0));
-  func_000688D0();
-  func_00131990((int)(0x3fe0));
-  if (*(int *)(D_00306E68 + 0x508) == 0) {
-    uVar6 = func_0011BF40((int)(0x3ff0), (int)(0));
-    *(undefined4 *)(D_00306E68 + 0x508) = uVar6;
-    uVar6 = func_0011BDD0((int)(uVar6), (int)(0));
-    *(undefined4 *)(D_00306E68 + 0x50c) = uVar6;
-  }
-  func_00131990((int)(0x3fe0));
-  func_000688D0();
-  return;
+    extern S_00306E68 *D_00306E68;
+    extern float D_001D27B0;
+    extern char D_001D6BFC[];
+    extern char D_001D29C7[];
+    extern char D_001D7184[];
+    S_00306E68_in *func_00096230(S_00306E68 *);
+    int func_00096E40(...);
+    int func_00093BC0(...);
+    int func_0009C7A0(...);
+    int func_000688D0(...);
+    int func_00131990(...);
+    int func_0011BF40(...);
+    int func_0011BDD0(...);
+    S_00306E68 *g;
+    S_00306E68_in *in;
+    unsigned int i;
+    int r;
+    D_00306E68 = *(S_00306E68 **)(p + 0x2c);
+    in = func_00096230(D_00306E68);
+    g = D_00306E68;
+    g->in = in;
+    i = 0;
+    if (i < in->count) {
+        do {
+            float *f = (float *)&g->in->rows[i].b;
+            *f = (float)(*f - (double)D_001D27B0);
+            i++;
+        } while (i < g->in->count);
+    }
+    func_00096E40(p);
+    func_00093BC0();
+    func_0009C7A0(p, D_001D6BFC, 0);
+    func_000688D0();
+    func_00131990(D_001D29C7);
+    if (*(int *)((char *)D_00306E68 + 0x508) == 0) {
+        r = func_0011BF40(D_001D7184, 0);
+        *(int *)((char *)D_00306E68 + 0x508) = r;
+        *(int *)((char *)D_00306E68 + 0x50c) = func_0011BDD0(r, 0);
+    }
+    func_00131990(D_001D29C7);
+    func_000688D0();
 }

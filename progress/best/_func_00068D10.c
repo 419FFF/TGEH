@@ -1,6 +1,6 @@
-/* _func_00068D10: the closest attempt so far, 90.6% match, by codex-gpt-6-luna-medium-13; it belongs in src/auto/text_00068AC0.cpp */
+/* _func_00068D10: the closest attempt so far, 99.8% match, by claude-opus-5-6-low-1; it belongs in src/auto/text_00068AC0.cpp */
 
-void __fastcall func_00068D10(float *src, int unused, float *dst) {
+static __declspec(noinline) void func_00068D10(float *src, float *dst) {
  float x=src[0], y=src[1], z=src[2];
  dst[0]=-x; dst[1]=-y; dst[2]=-z;
  dst[3]=x; dst[4]=-y; dst[5]=-z;

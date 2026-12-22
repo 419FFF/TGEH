@@ -1,8 +1,7 @@
-/* _func_001470A9: the closest attempt so far, 9.9% match, by autopilot; it belongs in src/auto/text_001464F0.cpp */
+/* _func_001470A9: the closest attempt so far, 99.0% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_001464F0.cpp */
 
-void func_001470A9(void)
+void __fastcall func_001470A9(int lock)
 {
-  int func_00146891(...);
-  func_00146891();
-  return;
+    void _func_00146891(int);
+    _func_00146891(lock);
 }

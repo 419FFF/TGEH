@@ -1,4 +1,4 @@
-/* _func_0003CB30: the closest attempt so far, 91.0% match, by opencode-grok-4.7-1; it belongs in src/auto/text_0003BD10.cpp */
+/* _func_0003CB30: the closest attempt so far, 94.2% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_0003BD10.cpp */
 
 void func_0003CB30(int param_1, int *param_2)
 {
@@ -22,7 +22,7 @@ void func_0003CB30(int param_1, int *param_2)
   d[0x52] = (int)func_0002E300;
   d[4] = 0x41f00000;
   func_0006D7A0(param_1, param_2 + 4, d);
-  if ((long double)func_000A1EE0(param_2[0xab]) >= (long double)D_001D2808) {
+  if (func_000A1EE0(param_2[0xab]) >= D_001D2808) {
     D_002EB06C = 1;
     tmp = func_0009C590(&D_001D46D8);
     func_00012D60(tmp, 0x1d);

@@ -1,4 +1,4 @@
-/* _func_0011D310: the closest attempt so far, 99.6% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0011CF30.cpp */
+/* _func_0011D310: the closest attempt so far, 99.6% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0011D000.cpp */
 
 void func_0011D310(unsigned int *o, unsigned int *e, int p)
 {

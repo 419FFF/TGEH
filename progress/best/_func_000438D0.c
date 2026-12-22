@@ -1,4 +1,4 @@
-/* _func_000438D0: the closest attempt so far, 96.5% match, by permuter; it belongs in src/auto/text_00043710.cpp */
+/* _func_000438D0: the closest attempt so far, 98.6% match, by deep-permuter; it belongs in src/auto/text_00043710.cpp */
 
 void _func_000438D0(char *param)
 {
@@ -8,6 +8,7 @@ void _func_000438D0(char *param)
   extern int _func_00116A90(int, int, int);
   extern void _func_0004FA80(char *, void *);
   extern int _func_00048720(int, int, int, char *);
+  float new_var4;
   extern void _func_001100A0(int, char **);
   extern void _func_00048820(int, void *);
   int new_var3;
@@ -30,7 +31,8 @@ void _func_000438D0(char *param)
 
   _func_0004FA80(obj, s + 1);
   ptr = *((int *) (obj + 0x134));
-  new_var3 = _func_00048720(_D_00307D10, (int) (((*((float *) (obj + 0x138))) * 2) / (*((float *) (ptr + 0x74)))), ptr, obj);
+  new_var4 = *((float *) (obj + 0x138));
+  new_var3 = _func_00048720(_D_00307D10, (int) ((new_var4 * 2) / (*((float *) (ptr + 0x74)))), ptr, obj);
   s[0x1b] = new_var3;
   _func_001100A0(*((int *) (obj + 0x2c)), &param);
   src = (V3 *) (param + 0x30);

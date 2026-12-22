@@ -1,4 +1,4 @@
-/* _func_0008D3A0: the closest attempt so far, 93.0% match, by claude-opus-5-5-medium-1; it belongs in src/auto/text_0008C970.cpp */
+/* _func_0008D3A0: the closest attempt so far, 96.3% match, by claude-opus-5-5-xhigh-1; it belongs in src/auto/text_0008C970.cpp */
 
 void func_0008D3A0(void)
 {
@@ -11,7 +11,7 @@ void func_0008D3A0(void)
     void func_0011FED0(int, float *);
     void func_001304A0(float *, float *);
     void func_00138440(int);
-    void func_0008D130(int *);
+    void __fastcall func_0008D130(int *);
     int **node = D_002FE0C4;
 
     if (node != 0) {

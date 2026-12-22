@@ -1,25 +1,76 @@
-/* _func_00034B80: the closest attempt so far, 11.6% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00033EB0.cpp */
+/* _func_00034B80: the closest attempt so far, 97.4% match, by claude-opus-5-6-low-1; it belongs in src/auto/text_00033EB0.cpp */
 
-void __fastcall func_00034B80(int param_3, int param_2, int param_1, int param_4)
+void __fastcall func_00034B80(char *query, char *state, int object)
 {
-    extern float D_001D27B8, D_001D421C, D_001D4218, D_001D4214, D_001D4210, D_001D420C, D_001D4208, D_001D4204, D_001D2BF4;
-    int func_0012EA60(...);
-    int func_00110060(...);
-    int func_0012F610(...);
-    int func_0012EE00(...);
-    int func_0012E8C0(...);
-    int func_0012E940(...);
-    float func_00131610(float);
-    double func_00131210(float);
-    double func_00131240(float);
-    int func_0012F0F0(...);
-    int func_0012FCF0(...);
-    int func_0012FC50(...);
-    int func_0012F270(...);
-    int func_00011CB0(...);
-    float v[4], w[4], cr[4], a[3], b[3];
-    char m1[64], m2[76];
-    float s;
-    if (*(float *)(param_1 + 0x98) != D_001D27B8 || *(float *)(param_1 + 0x9c) != D_001D27B8 || *(float *)(param_1 + 0xa0) != D_001D27B8) {
+    extern float D_001D27B8, D_001D421C, D_001D4218, D_001D4214, D_001D420C, D_001D4208, D_001D4204;
+    float func_0012EA60(float *);
+    void func_00110060(int, float *);
+    void vec3_rotate(float *, const float *);
+    void func_0012EE00(float *, const float *, const float *);
+    float func_0012E8C0(const float *, const float *);
+    float vec3_length(const float *);
+    float func_00131610(float, float);
+    float func_00131210(float);
+    float func_00131240(float);
+    void func_0012F0F0(float *);
+    void func_0012FCF0(float *, float);
+    void func_0012FC50(float *, float);
+    void func_0012F270(float *, const float *);
+    void func_001105E0(int, const float *, int);
+    void func_00011CB0(char *, const float *);
+
+    char *obj = (char *)object;
+    float v[4];
+    __declspec(align(16)) float a[4];
+    __declspec(align(16)) float b[4];
+    __declspec(align(16)) float cr[4];
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float m2[16];
+    if ((double)D_001D27B8 == (double)*(float *)(state + 0x98) && (double)D_001D27B8 == (double)*(float *)(state + 0x9c) &&
+        (double)D_001D27B8 == (double)*(float *)(state + 0xa0))
+        return;
+    ((int *)v)[0] = *(int *)(query + 0x9c);
+    ((int *)v)[1] = *(int *)(query + 0xa0);
+    ((int *)v)[2] = *(int *)(query + 0xa4);
+    ((int *)v)[3] = *(int *)(query + 0xa8);
+    func_0012EA60(v);
+    func_00110060(*(int *)(obj + 0x2c), m);
+    a[0] = 0.0f;
+    a[1] = 0.0f;
+    a[2] = 1.0f;
+    vec3_rotate(a, m);
+    func_0012EA60(a);
+    b[0] = 0.0f;
+    b[1] = 1.0f;
+    b[2] = 0.0f;
+    func_0012EE00(cr, v, b);
+    float angle = func_00131610(vec3_length(cr), func_0012E8C0(v, b));
+    if (func_00131210(angle) > D_001D421C && func_00131210(angle) < D_001D4218) {
+        double turn = v[2];
+        turn *= a[0];
+        double back = a[2];
+        back *= v[0];
+        float side = func_00131240(turn - back);
+        if ((double)D_001D27B8 != (double)side) {
+            if (side < D_001D27B8)
+                *(float *)(state + 0x35c) = *(float *)(state + 0x35c) - 0.05f;
+            else
+                *(float *)(state + 0x35c) = *(float *)(state + 0x35c) + 0.05f;
+        }
+    } else if (func_00131210(angle) < D_001D4214) {
+        *(float *)(state + 0x358) += 0.025f;
+    } else if (func_00131210(angle) > D_001D420C) {
+        *(float *)(state + 0x358) -= 0.025f;
     }
+    if (*(float *)(state + 0x358) < D_001D4208)
+        *(int *)(state + 0x358) = 0xbfc6d3f3;
+    else if (*(float *)(state + 0x358) > D_001D4204)
+        *(int *)(state + 0x358) = 0x3fc6d3f3;
+    func_0012F0F0(m);
+    func_0012F0F0(m2);
+    func_0012FCF0(m2, -*(float *)(state + 0x35c));
+    func_0012FC50(m, -*(float *)(state + 0x358));
+    func_0012F270(m, m2);
+    func_001105E0(*(int *)(obj + 0x2c), m, 0);
+    func_00011CB0(state + 0x10, m);
 }

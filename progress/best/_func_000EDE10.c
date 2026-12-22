@@ -1,4 +1,4 @@
-/* _func_000EDE10: the closest attempt so far, 97.8% match, by codex-gpt-6-luna-medium-8; it belongs in src/auto/text_000ECF20.cpp */
+/* _func_000EDE10: the closest attempt so far, 97.8% match, by codex-gpt-6-luna-medium-8; it belongs in src/auto/text_000ED750.cpp */
 
 int __fastcall func_000EDE10(int a) {
   switch (a) {

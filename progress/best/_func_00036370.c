@@ -1,4 +1,4 @@
-/* _func_00036370: the closest attempt so far, 93.4% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_00036370.cpp */
+/* _func_00036370: the closest attempt so far, 94.7% match, by deep-permuter; it belongs in src/auto/text_00036370.cpp */
 
 void func_00036370(int object, int* state)
 {
@@ -23,7 +23,7 @@ void func_00036370(int object, int* state)
     extern char D_001D29E4, D_001D3CB8, D_001D42B8, D_001D4234;
     extern float D_002EE84C, D_001D35F8, D_001D27EC, D_001D29D8;
 
-    __m128 aligned = _mm_setzero_ps();
+    register __m128 aligned = _mm_setzero_ps();
     MovementScratch36370 work;
 
     int pitch = state[0xd6];
@@ -31,9 +31,9 @@ void func_00036370(int object, int* state)
     state[0xd3] = 0;
     int yaw = state[0xd7];
     func_00035770(object, state);
-    int mode = state[199];
+    u32 mode = state[199];
     {
-    if (mode == 1 || *(char*)(state + 0xe2))
+    if ((unsigned short)mode == 1 || *(char*)(state + 0xe2))
         goto clearFlag;
 
     func_00110060(*(int*)(object + 0x2c), work.current);
@@ -62,8 +62,8 @@ void func_00036370(int object, int* state)
                 if (*(float*)&work.bonePoint[1] > *(float*)&height) {
                     func_0012F120(work.previous);
                     work.previous[8 + 0] = work.current[8];
-                    *(float*)&work.previous[8 + 1] = 0.0f;
                     work.previous[8 + 2] = work.current[10];
+                    *(float*)&work.previous[8 + 1] = 0.0f;
                     func_0012EA60(work.previous + 8);
                     *(float*)&work.previous[4 + 0] = 0.0f;
                     work.previous[4 + 1] = 0x3f800000;
@@ -83,7 +83,7 @@ void func_00036370(int object, int* state)
                     *(int*)(object + 0xf4) = *(int*)&_D_002EE848;
                     *(int*)(object + 0xf8) = *(int*)&D_002EE84C;
                     *(int*)(object + 0xfc) = *(int*)&_D_002EE850;
-                    int* clip = (int*)_func_0009C7A0(object, &D_001D42B8, 0);
+                    register int* clip = (int*)_func_0009C7A0(object, &D_001D42B8, 0);
                     _func_000A22B0(object + 0x64, 2, clip[0], clip[1], clip[2], 0);
                     func_001105E0(*(int*)(object + 0x2c), state + 4, 1);
                     func_00110000(*(int*)(object + 0x2c));
@@ -111,7 +111,7 @@ void func_00036370(int object, int* state)
         state[0x26] = 0;
         state[0xd6] = pitch;
         *(float*)(state + 0xc5) *= D_001D27EC;
-        *(char*)(state + 0x6a) = 0;
+        *(char*)((short)state + 0x6a) = 0;
         func_0012ED20(state + 0xe3, state + 0xc, -10.0f);
     } else {
         state[0xe3] = 0;

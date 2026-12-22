@@ -1,41 +1,45 @@
-/* _func_0012B750: the closest attempt so far, 53.2% match, by autopilot; it belongs in src/auto/text_0012ADA0.cpp */
+/* _func_0012B750: the closest attempt so far, 94.0% match, by deep-permuter; it belongs in src/auto/text_0012ADA0.cpp */
 
-void func_0012B750(uint param_1)
+void _func_0012B750(char *o)
 {
-  int func_00131230(...);
-  extern undefined4 D_001DF724;
-  int func_00131210(...);
-  extern undefined4 D_001D557C;
-  int func_0013E3F4(...);
-  char cVar1;
-  byte bVar2;
-  uint uVar3;
-  longdouble lVar4;
-  
-  cVar1 = *(char *)(param_1 + 0x81);
-  uVar3 = param_1;
-  switch(*(byte *)(param_1 + 0x9e) & 3) {
-  case 0:
-    lVar4 = (longdouble)func_00131230((float)(int)cVar1 * D_001DF724);
-    func_00131210((float)(lVar4 * (longdouble)D_001D557C));
-    uVar3 = func_0013E3F4();
-    break;
-  case 1:
-    bVar2 = cVar1 * '\b';
-    if (cVar1 < '\0') {
-      bVar2 = cVar1 * -8 - 1;
+  extern float _D_001DF724;
+  extern float _D_001D557C;
+  extern float _func_00131230(float);
+  extern float _func_00131210(float);
+  int v;
+  double x;
+  signed char pos;
+  unsigned char ph = (*((signed char *) (o + 0x81))) & 0x1f;
+  unsigned char r;
+  switch ((*((unsigned char *) (o + 0x9e))) & 3)
+  {
+    case 0:
+      x = pos;
+      v = (int) ((double) _func_00131210((float) (((double) _func_00131230((float) (x * _D_001DF724))) * _D_001D557C)));
+      break;
+
+    case 1:
+      r = ph << 3;
+      if ((*((signed char *) (o + 0x81))) < 0)
+    {
+      r = 0xff - r;
     }
-    uVar3 = (uint)bVar2;
-    break;
-  case 2:
-  case 3:
-    uVar3 = 0xff;
+      v = r;
+      break;
+
+    case 2:
+
+    case 3:
+      v = 0xff;
+      break;
+
   }
-  uVar3 = (int)(*(byte *)(param_1 + 0x83) * uVar3) >> 5 & 0xfffffffc;
-  if (-1 < *(char *)(param_1 + 0x81)) {
-    uVar3 = -uVar3;
+
+  v = (((*((unsigned char *) (o + 0x83))) * v) >> 5) & (~3);
+  if ((*((signed char *) (o + 0x81))) >= 0)
+  {
+    v = -v;
   }
-  *(uint *)(param_1 + 0x18) = uVar3;
-  *(byte *)(param_1 + 2) = *(byte *)(param_1 + 2) | 1;
-  return;
+  *((int *) (o + 0x18)) = v;
+  *((unsigned char *) (o + 2)) |= 1;
 }

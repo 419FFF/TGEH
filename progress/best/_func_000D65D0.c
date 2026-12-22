@@ -1,4 +1,4 @@
-/* _func_000D65D0: the closest attempt so far, 94.3% match, by codex-gpt-6.2-astra-medium-1; it belongs in src/auto/text_000D65D0.cpp */
+/* _func_000D65D0: the closest attempt so far, 95.0% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_000D65D0.cpp */
 
 void func_000D65D0(void)
 {
@@ -76,7 +76,7 @@ void func_000D65D0(void)
   int iVar4;
   volatile undefined4 *puVar5;
   int iVar6;
-  undefined *puVar7;
+  char *puVar7;
   int local_164;
   float local_160[4];
   undefined4 local_15c;
@@ -137,7 +137,7 @@ void func_000D65D0(void)
     local_164 = local_164 + 0x7e0;
   } while (local_164 < (int)&D_0031D460);
   iVar6 = 1;
-  puVar7 = ((undefined *)&D_0031D610);
+  puVar7 = ((char *)&D_0031D610);
   do {
     func_0013E469(local_110,((undefined *)&D_001DAF04),iVar6);
     func_000D52C0(&D_0031BA60,local_110,puVar7 + -0x1b0);
@@ -183,7 +183,7 @@ void func_000D65D0(void)
   D_0031BB84 = func_00110300(*(undefined4 *)(D_0031BA60 + 0x2c),((undefined *)&D_001DAEB0),0x18);
   func_000D5250(D_0031BB84,((undefined *)&D_0031BB90));
   iVar6 = 3;
-  puVar7 = ((undefined *)&D_0031BCB2);
+  puVar7 = ((char *)&D_0031BCB2);
   do {
     uVar3 = func_00131310();
     iVar6 = iVar6 + -1;
@@ -205,13 +205,13 @@ void func_000D65D0(void)
   puVar5 = (undefined4 *)func_0009C7A0(D_0031BA60,((undefined *)&D_001DAE8C),0);
   D_0031E4C4 = *puVar5;
   D_0031E4E4 = D_00307DB4;
-  D_0031E4C8 = 0;
+  *(float *)&D_0031E4C8 = 0.0f;
   func_0002D7B0(D_00307DF8,1);
   D_002EECA0 = 0x12;
   func_00110420(D_00313B60,**(undefined4 **)(D_00313B60 + 0x2c));
   func_00110480(*(undefined4 *)(D_0031B9D0 + 0x2c),D_00313B60,8);
   D_0031151E = D_0031151E | 0x80;
-  D_0031E4F4 = 0;
+  *(float *)&D_0031E4F4 = 0.0f;
   D_0031E4E0 = 0;
   D_0031B9C0 = 0;
   func_000B5520(1);

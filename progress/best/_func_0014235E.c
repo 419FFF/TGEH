@@ -1,4 +1,4 @@
-/* _func_0014235E: the closest attempt so far, 28.6% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_00141815.cpp */
+/* _func_0014235E: the closest attempt so far, 0.0% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_00141815.cpp */
 
 void __fastcall func_0014235E(unsigned char *self, int off, int *obj, int *hdr)
 {

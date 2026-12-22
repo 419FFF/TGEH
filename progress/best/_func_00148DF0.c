@@ -1,8 +1,6 @@
-/* _func_00148DF0: the closest attempt so far, 1.1% match, by autopilot; it belongs in src/auto/text_00148D74.cpp */
+/* _func_00148DF0: the closest attempt so far, 5.7% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_00148D74.cpp */
 
-void func_00148DF0(void)
+int __fastcall func_00148DF0(int a)
 {
-  int func_0014117D(...);
-  func_0014117D();
-  return;
+  return func_0014117D(a, D_002EADFE);
 }

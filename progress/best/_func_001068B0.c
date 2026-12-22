@@ -1,4 +1,4 @@
-/* _func_001068B0: the closest attempt so far, 95.6% match, by permuter; it belongs in src/auto/text_00106340.cpp */
+/* _func_001068B0: the closest attempt so far, 96.3% match, by deep-permuter; it belongs in src/auto/text_00106340.cpp */
 
 void func_001068B0(int param_1, int *param_2, int param_3, int param_4, char param_5)
 {

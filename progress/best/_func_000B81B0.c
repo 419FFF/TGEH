@@ -1,4 +1,4 @@
-/* _func_000B81B0: the closest attempt so far, 98.6% match, by claude-opus-medium-2; it belongs in src/auto/text_000B81B0.cpp */
+/* _func_000B81B0: the closest attempt so far, 99.5% match, by claude-fable-low-1; it belongs in src/auto/text_000B81B0.cpp */
 
 void func_000B81B0(void)
 {
@@ -29,73 +29,78 @@ void func_000B81B0(void)
   unsigned char reset;
   float vec[3];
   float pos[3];
-  __m128 aligned = _mm_setzero_ps();
-  float mat[16];
-  float ang;
+  __declspec(align(16)) float mat[16];
 
   base = (char *)D_00314240;
   ent = base + *(int *)(base + 0x27b0) * 0x160 + 0x10;
   t = *(float *)(ent + 0x134) * 0.159154937f;
   saved = base;
-  t = (float)(t + 0.1f);
-  t = (float)(t - func_001313C0(t));
+  t = t + D_001D29E0;
+  t = t - func_001313C0(t);
   reset = 1;
   if (*(int *)(base + 0x27b0) == 1) {
-    Tick_B81B0((float *)(base + 0x157c), D_001D2BB4);
-    Tick_B81B0((float *)(base + 0x15b8), D_001D2BB4);
-    Tick_B81B0((float *)(base + 0x15f4), D_001D2BB4);
+    p = (float *)(base + 0x157c);
+    *p = *p - D_001D2BB4;
+    if (*p < D_001D27B8) *p = 0.0f;
+    p = (float *)(base + 0x15b8);
+    *p = *p - D_001D2BB4;
+    if (*p < D_001D27B8) *p = 0.0f;
+    p = (float *)(base + 0x15f4);
+    *p = *p - D_001D2BB4;
+    if (*p < D_001D27B8) *p = 0.0f;
     if (*(char *)(base + 0x1a81)) {
       p = (float *)(base + 0x157c);
       for (k = 0; k < 3; k++, p += 15) {
         if (t > D_001E4758[k] && t < D_001E4764[k] && *(int *)(p - 1) != 1) {
-          if ((*p = (float)((D_001D8FB0 - *p) * D_001D4F8C + *p)) > D_001D27B0)
-            *(int *)p = 0x3f800000;
+          *p = (D_001D8FB0 - *p) * D_001D4F8C + *p;
+          if (*p > D_001D27B0)
+            *p = 1.0f;
           obj = func_0009C590(&D_001D8F64);
           func_0012E6D0(vec, ent + 0xd0, ent + 0x80);
           func_0012F610(vec, ent + 0x10);
           func_0012E590(vec, ent + 0x40);
-          *(int *)&pos[0] = *(int *)&vec[0];
-          *(int *)&pos[1] = *(int *)&vec[1];
-          *(int *)&pos[2] = *(int *)&vec[2];
-          pos[0] = (float)(func_00131230(*(float *)(ent + 0x134)) * D_001D8FAC + pos[0]);
-          pos[2] = (float)(func_00131250(*(float *)(ent + 0x134)) * D_001D8FAC + pos[2]);
+          pos[0] = vec[0];
+          pos[1] = vec[1];
+          pos[2] = vec[2];
+          pos[0] += func_00131230(*(float *)(ent + 0x134)) * D_001D8FAC;
+          pos[2] += func_00131250(*(float *)(ent + 0x134)) * D_001D8FAC;
           func_0012F120(mat);
-          ang = *(float *)(ent + 0x134);
-          ang = (float)(ang + 3.14159274f);
-          func_0012FCF0(mat, ang);
-          *(int *)&mat[12] = *(int *)&pos[0];
-          *(int *)&mat[13] = *(int *)&pos[1];
-          *(int *)&mat[14] = *(int *)&pos[2];
+          func_0012FCF0(mat, *(float *)(ent + 0x134) + 3.14159274f);
+          mat[12] = pos[0];
+          mat[13] = pos[1];
+          mat[14] = pos[2];
           func_001105E0(*(int *)(obj + 0x2c), mat, 0);
-          if ((double)*(float *)&D_0031405C == (double)D_001D27B8)
+          if ((double)D_001D27B8 == (double)D_0031405C)
             func_000F9C00(obj, &D_001D8FA4);
           reset = 0;
-          if ((*(float *)&D_0031405C = (float)(D_001E461C + *(float *)&D_0031405C)) > D_001D2808) {
+          D_0031405C = D_001E461C + D_0031405C;
+          if (D_0031405C > D_001D2808) {
             *(int *)(p - 6) = 1;
             *(int *)(p - 1) = 1;
             *(int *)(p + 4) = 2;
             func_000400C0(1);
             func_0001B520(*(int *)(p - 2), 0xff, 1);
-            if ((D_00314058 = (float)(D_00314058 + D_001D27B0)) < D_001D2808)
+            D_00314058 = D_00314058 + D_001D27B0;
+            if (D_00314058 < D_001D2808)
               D_00314170 = 0x3f800000;
             func_00103990(D_0031429C, 0);
             char *state = (char *)D_00314240;
             state[0x1a81] = 0;
             func_00110330(*(int *)(state + 0x19f4), 0);
             func_00102E80(D_003142E0);
-            D_0031405C = 0;
+            D_0031405C = 0.0f;
             obj = func_0009C590(&D_001D8F64);
             func_000F9C00(obj, &D_001D8F58);
-            *(int *)(saved + 0x1a84) = 0x40400000;
+            *(float *)(saved + 0x1a84) = 3.0f;
           }
         }
       }
     }
   }
-  if (reset && (double)*(float *)&D_0031405C != (double)D_001D27B8) {
+  if (reset && (double)D_001D27B8 != (double)D_0031405C) {
     obj = func_0009C590(&D_001D8F64);
     func_000F9C00(obj, &D_001D8F58);
-    D_0031405C = 0;
+    D_0031405C = 0.0f;
   }
-  func_001031A0(D_00314174, (float)(*(float *)&D_0031405C * D_001D27EC));
+  func_001031A0(D_00314174, D_0031405C * D_001D27EC);
 }

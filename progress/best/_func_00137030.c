@@ -1,4 +1,4 @@
-/* _func_00137030: the closest attempt so far, 88.2% match, by codex-gpt-6-luna-low-2; it belongs in src/auto/text_001360A0.cpp */
+/* _func_00137030: the closest attempt so far, 93.6% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_001360A0.cpp */
 
 void func_00137030(void) {
   RtlEnterCriticalSection(&D_003326AC);

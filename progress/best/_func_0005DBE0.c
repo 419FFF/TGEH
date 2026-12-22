@@ -1,25 +1,3 @@
-/* _func_0005DBE0: the closest attempt so far, 78.5% match, by autopilot; it belongs in src/auto/text_0005CFA0.cpp */
+/* _func_0005DBE0: the closest attempt so far, 99.8% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_0005DB00.cpp */
 
-void func_0005DBE0(float *param_1)
-{
-  int func_0005DA90(...);
-  void func_0012E6D0(void *out, int a, int b);
-  extern int D_002EEF08;
-  int func_00131220(...);
-  int func_0012E750(...);
-  longdouble lVar1;
-  float local_c;
-  float local_8;
-  float local_4;
-  
-  func_0005DA90(&local_c);
-  func_0012E6D0((void *)(param_1), (int)(((undefined *)&D_002EEF08)), (int)(0x4000));
-  lVar1 = (longdouble)
-          func_00131220((local_c * local_c - local_4 * local_4) /
-                         (param_1[2] * param_1[2] + *param_1 * *param_1));
-  param_1[1] = local_8;
-  *param_1 = (float)(lVar1 * (longdouble)*param_1);
-  param_1[2] = (float)(lVar1 * (longdouble)param_1[2]);
-  func_0012E750(param_1);
-  return;
-}
+void _func_0005DBE0(float *p) { void _func_0005DA90(float *); void func_0012E6D0(float *, void *, void *); extern float D_002EEF08[3]; extern float D_002EEE94[3]; float func_00131220(float); void func_0012E750(float *); float v[3]; float s; _func_0005DA90(v); func_0012E6D0(p, D_002EEF08, D_002EEE94); s = func_00131220((v[0] * v[0] - v[2] * v[2]) / (p[0] * p[0] + p[2] * p[2])); p[1] = v[1]; p[0] = s * p[0]; p[2] = s * p[2]; func_0012E750(p); }

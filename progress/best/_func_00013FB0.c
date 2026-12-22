@@ -1,4 +1,4 @@
-/* _func_00013FB0: the closest attempt so far, 43.9% match, by autopilot; it belongs in src/auto/text_00013B60.cpp */
+/* _func_00013FB0: the closest attempt so far, 64.2% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_00013B60.cpp */
 
 void func_00013FB0(int param_1)
 {
@@ -8,22 +8,22 @@ void func_00013FB0(int param_1)
   int func_00131310(...);
   int func_000A1D10(...);
   extern undefined D_0000FFFF;
-  int func_00011D40(...);
-  extern undefined4 D_001D280C;
+  float func_00011D40(int);
+  extern float D_001D280C;
   int func_000A22B0(...);
   int func_0004F290(...);
   int func_00056C00(...);
   int func_000A1F50(...);
   int func_001100A0(...);
   int func_000124E0(...);
-  int func_0004EF90(...);
-  int func_00012070(...);
-  extern undefined4 D_001D29E0;
-  extern undefined4 D_001D29DC;
+  float func_0004EF90(...);
+  float func_00012070(int, float);
+  extern float D_001D29E0;
+  extern float D_001D29DC;
   int func_000A2370(...);
-  extern undefined4 D_001D29D8;
+  extern float D_001D29D8;
   int func_00047040(...);
-  int func_0012ED20(...);
+  int func_0012ED20(void *, int, float);
   extern float D_001E461C;
   int func_0012E5F0(...);
   int func_00047260(...);
@@ -32,13 +32,13 @@ void func_00013FB0(int param_1)
   int func_00045D00(...);
   int func_00045C20(...);
   int func_00110060(...);
-  extern int D_00307DF8;
+  extern undefined4 D_00307DF8;
   int func_00045F80(...);
   int func_00046F90(...);
   int func_0004ECA0(...);
   int func_0004F910(...);
   int func_0004ECC0(...);
-  int func_00047510(...);
+  float func_00047510(...);
   int func_0004F1D0(...);
   int func_000204F0(...);
   int func_0007C3F0(...);
@@ -67,7 +67,7 @@ void func_00013FB0(int param_1)
   int local_6c;
   undefined1 local_68 [12];
   undefined1 local_5c [12];
-  undefined1 local_50 [48];
+  __declspec(align(16)) float local_50 [16];
   undefined1 local_20 [28];
   
   piVar1 = *(int **)(param_1 + 0x110);
@@ -85,64 +85,64 @@ _L00014079:
       if (((char)piVar1[0x9f] == '\0') &&
          (uVar6 = func_00047960(param_1,piVar1 + 0x1c,piVar1[0x25],piVar1[0x22],1,0),
          (uVar6 & 0x10) != 0)) {
-        uVar6 = func_00131310();
-        uVar6 = uVar6 & 0x80000001;
-        bVar8 = uVar6 == 0;
-        if ((int)uVar6 < 0) {
-          bVar8 = (uVar6 - 1 | 0xfffffffe) == 0xffffffff;
-        }
-        if (bVar8) {
+        if (func_00131310() % 2 == 0) {
           func_000A1D10(piVar1[0x99],1,0,((undefined *)&D_0000FFFF),0x41c00000,0x3e4ccccd);
           *piVar1 = 1;
         }
         goto _L00014079;
       }
       break;
+    case 0x3c:
+      *piVar1 = 4;
+      break;
     case 0x35:
       *piVar1 = 2;
       break;
     case 0x39:
       *piVar1 = 0xb;
-      break;
-    case 0x3c:
-      *piVar1 = 4;
     }
   }
-  if (*(char *)(param_1 + 0x174) == '\0') goto LAB_00002600;
-  iVar5 = *piVar1;
-  if ((iVar5 == 5) || (iVar5 == 4)) {
-LAB_000025f9:
+  if (*(char *)(param_1 + 0x174) != '\0') {
+    iVar5 = *piVar1;
+    if ((iVar5 != 5) && (iVar5 != 4)) {
+      if (*(int *)(param_1 + 0x178) == 5) {
+        if ((iVar5 == 6) || (iVar5 == 7) || (iVar5 == 2) || (iVar5 == 3) ||
+            (iVar5 == 0 && piVar1[0x27] != 0x2f && piVar1[0x27] != 0x30)) {
+          puVar2 = (undefined4 *)piVar1[6];
+          func_000A22B0(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+          *piVar1 = 0xc;
+        }
+        else if (iVar5 == 0 || iVar5 == 8 || iVar5 == 9)
+          goto LAB_00002600;
+        else {
+          func_0004F290(param_1);
+          *piVar1 = 8;
+          piVar1[0x9b] = 0x3fc00000;
+        }
+      }
+      else {
+        if (!(func_00011D40(param_1) < D_001D280C)) goto LAB_00002600;
+        func_000A1D10(piVar1[0x9a],1,0,((undefined *)&D_0000FFFF),0x41c00000,0x3d4ccccd);
+        *piVar1 = 0xd;
+      }
+    }
     *(undefined1 *)(param_1 + 0x174) = 0;
-  }
-  else {
-    if (*(int *)(param_1 + 0x178) != 5) {
-      lVar9 = (longdouble)func_00011D40(param_1);
-      if ((longdouble)D_001D280C <= lVar9) goto LAB_00002600;
-      func_000A1D10(piVar1[0x9a],1,0,((undefined *)&D_0000FFFF),0x41c00000,0x3d4ccccd);
-      *piVar1 = 0xd;
-      goto LAB_000025f9;
-    }
-    if ((((iVar5 == 6) || (iVar5 == 7)) || (iVar5 == 2)) || (iVar5 == 3)) {
-LAB_00002574:
-      puVar2 = (undefined4 *)piVar1[6];
-      func_000A22B0(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
-      *piVar1 = 0xc;
-      goto LAB_000025f9;
-    }
-    if (iVar5 == 0) {
-      if ((piVar1[0x27] != 0x2f) && (piVar1[0x27] != 0x30)) goto LAB_00002574;
-    }
-    else if ((iVar5 != 8) && (iVar5 != 9)) {
-      func_0004F290(param_1);
-      *piVar1 = 8;
-      piVar1[0x9b] = 0x3fc00000;
-      goto LAB_000025f9;
-    }
   }
 LAB_00002600:
   switch(*piVar1) {
-  case 0:
-    func_00056C00(param_1,piVar1 + 1);
+  case 0xc:
+  case 0xd:
+    iVar5 = func_000A1F50(*(undefined4 *)(param_1 + 0x84));
+    if (iVar5 == 0) {
+      cVar4 = func_0004F1D0(param_1);
+      *piVar1 = 0;
+      if (cVar4 != '\0') {
+        piVar1[0x27] = 0x31;
+        return;
+      }
+      piVar1[0x27] = 0x33;
+      return;
+    }
     break;
   case 1:
     iVar5 = func_000A1F50(piVar1[0x99]);
@@ -160,20 +160,14 @@ LAB_00002600:
   case 3:
     func_001100A0(*(undefined4 *)(param_1 + 0x2c),&local_78);
     func_000124E0(param_1,local_78,*(undefined4 *)piVar1[0xc],0x41700000);
-    lVar9 = (longdouble)func_0004EF90(param_1);
-    local_7c = (float)lVar9;
-    lVar9 = (longdouble)func_00012070(piVar1[0x57],local_7c);
-    if (lVar9 <= (longdouble)D_001D29E0) {
-      if ((longdouble)D_001D29DC <= lVar9) {
-        piVar1[0x57] = (int)local_7c;
-      }
-      else {
-        piVar1[0x57] = (int)((float)piVar1[0x57] - D_001D29E0);
-      }
-    }
-    else {
-      piVar1[0x57] = (int)((float)piVar1[0x57] + D_001D29E0);
-    }
+    local_7c = func_0004EF90(param_1);
+    fVar3 = func_00012070(piVar1[0x57],local_7c);
+    if (fVar3 > D_001D29E0)
+      *(float *)(piVar1 + 0x57) = *(float *)(piVar1 + 0x57) + D_001D29E0;
+    else if (fVar3 < D_001D29DC)
+      *(float *)(piVar1 + 0x57) = *(float *)(piVar1 + 0x57) - D_001D29E0;
+    else
+      *(float *)(piVar1 + 0x57) = local_7c;
     iVar5 = func_000A2370(param_1 + 100);
     if (iVar5 != 0) break;
     func_0004F290(param_1);
@@ -184,7 +178,7 @@ LAB_00002600:
     func_000A22B0(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0);
     *piVar1 = 5;
     piVar1[0x9d] = 0;
-    piVar1[0x58] = (int)(*(float *)piVar1[0x16] * *(float *)(piVar1[0x1b] + 0x600) * D_001D29D8);
+    *(float *)(piVar1 + 0x58) = *(float *)piVar1[0x16] * *(float *)(piVar1[0x1b] + 0x600) * D_001D29D8;
     *(undefined4 *)(piVar1[0x1b] + 0x600) = 0;
     piVar1[0x27] = 0x3d;
     func_00047040(piVar1[0x1b]);
@@ -192,7 +186,7 @@ LAB_00002600:
     func_001100A0(*(undefined4 *)(param_1 + 0x2c),&local_78);
     func_000124E0(param_1,local_78,*(undefined4 *)piVar1[0xc],0x41700000);
     func_001100A0(*(undefined4 *)(param_1 + 0x2c),&local_7c);
-    func_0012ED20(local_68,(int)local_7c + 0x20,D_001E461C * (float)piVar1[0x58]);
+    func_0012ED20(local_68,(int)local_7c + 0x20,D_001E461C * *(float *)(piVar1 + 0x58));
     func_0012E5F0(&local_74,piVar1 + 0x4f,local_68);
     cVar4 = func_00047260(param_1,*(undefined4 *)(piVar1[0x1b] + 8),&local_74,local_5c);
     if ((cVar4 == '\0') && (cVar4 = func_000471B0(piVar1[0x1b],&local_74,0), cVar4 != '\0')) {
@@ -234,9 +228,9 @@ LAB_00002600:
     break;
   case 7:
 _L00014609:
-    fVar3 = D_001E461C + (float)piVar1[0x55];
-    piVar1[0x55] = (int)fVar3;
-    if (fVar3 < (float)piVar1[0x56]) {
+    fVar3 = D_001E461C + *(float *)(piVar1 + 0x55);
+    *(float *)(piVar1 + 0x55) = fVar3;
+    if (fVar3 < *(float *)(piVar1 + 0x56)) {
       iVar5 = func_000A2370(param_1 + 100);
       if (iVar5 == 0) {
         puVar2 = (undefined4 *)piVar1[0x15];
@@ -263,10 +257,7 @@ _L00014609:
       else if (iVar5 == 3) {
         piVar1[0x27] = 0x80;
         *piVar1 = 0;
-        lVar9 = (longdouble)
-                func_00047510(*(undefined4 *)(piVar1[0x1b] + 0x608),
-                               *(undefined4 *)(piVar1[0x1b] + 0x610));
-        piVar1[0x4d] = (int)(float)lVar9;
+        *(float *)(piVar1 + 0x4d) = func_00047510(*(undefined4 *)(piVar1[0x1b] + 0x608),*(undefined4 *)(piVar1[0x1b] + 0x610));
         *(undefined1 *)((int)piVar1 + 0x131) = 1;
         func_0004ECC0(param_1,piVar1 + 1);
       }
@@ -291,9 +282,9 @@ LAB_00002c3a:
     func_0007C3F0(0x3fc00000,0xff00ff00,param_1,piVar1[0x9e]);
     *piVar1 = 9;
   case 9:
-    fVar3 = (float)piVar1[0x9b] - D_001E461C;
-    piVar1[0x9b] = (int)fVar3;
-    if (fVar3 < D_001D27B8 == (fVar3 == D_001D27B8)) break;
+    fVar3 = *(float *)(piVar1 + 0x9b) - D_001E461C;
+    *(float *)(piVar1 + 0x9b) = fVar3;
+    if (fVar3 > D_001D27B8) break;
     puVar2 = (undefined4 *)piVar1[0x98];
     func_000A22B0(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
     func_0001E500();
@@ -313,19 +304,9 @@ _L0001453C:
     goto _L00014522;
   case 0xb:
     goto _L0001453C;
-  case 0xc:
-  case 0xd:
-    iVar5 = func_000A1F50(*(undefined4 *)(param_1 + 0x84));
-    if (iVar5 == 0) {
-      cVar4 = func_0004F1D0(param_1);
-      *piVar1 = 0;
-      if (cVar4 != '\0') {
-        piVar1[0x27] = 0x31;
-        return;
-      }
-      piVar1[0x27] = 0x33;
-      return;
-    }
+  case 0:
+    func_00056C00(param_1,piVar1 + 1);
+    break;
   }
   if (*piVar1 != 0) {
 LAB_00002c5c:

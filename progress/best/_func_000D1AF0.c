@@ -1,4 +1,4 @@
-/* _func_000D1AF0: the closest attempt so far, 91.3% match, by claude-opus-medium-2; it belongs in src/auto/text_000D1220.cpp */
+/* _func_000D1AF0: the closest attempt so far, 93.1% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_000D1220.cpp */
 
 void func_000D1AF0(void)
 {
@@ -15,8 +15,8 @@ void func_000D1AF0(void)
   char func_000CC4F0(int);
   void func_00110330(int, int);
   void func_000CBA10(int);
-  int func_001031C0(int, void *, int);
-  int func_00103990(int);
+  int func_001031C0(int, void *);
+  void func_00103990(int, int);
   int func_00110060(int, void *);
   int func_0012F7A0(void *, void *);
   void func_0012F5B0(void *, void *, void *);
@@ -55,7 +55,7 @@ void func_000D1AF0(void)
     p = &D_00318E40;
     do {
       if (*(short *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18 + 0x10) != 0 && func_000CC4F0(*p)) {
-        func_00103990(func_001031C0(D_00318D14, &D_001DAA3C, 0));
+        func_00103990(func_001031C0(D_00318D14, &D_001DAA3C), 0);
         if (i != -1) func_000CBA10(i);
         break;
       }
@@ -69,7 +69,7 @@ void func_000D1AF0(void)
       switch (e->state) {
       case 0:
         e->f = (long double)e->f + D_001D4C68;
-        if (e->f >= (long double)D_001D3334) {
+        if (!(e->f < (long double)D_001D3334)) {
           *(int *)&e->f = 0x40490fdc;
           e->state = 1;
         }
@@ -80,18 +80,21 @@ void func_000D1AF0(void)
           b = (struct Pair *)&D_00318E40 + D_0031A948;
           *(int *)&D_0031A94C = 0x3e800000;
           if (a->type == b->type) {
-            func_00103990(func_001031C0(D_00318D14, &D_001DAB78, 0));
+            func_00103990(func_001031C0(D_00318D14, &D_001DAB78), 0);
             a->flag = 1;
             b->flag = 1;
             done = 1;
-            for (q = &D_00318E44; q != (char *)D_0031A944; q += 0x180)
+            q = &D_00318E44;
+            do {
               if (*q == 0) done = 0;
+              q += 0x180;
+            } while (q != (char *)D_0031A944);
             D_00318E30 = done;
             D_0031A944[0] = -1;
             D_0031A948 = -1;
             *(int *)&D_0031A94C = 0;
           } else {
-            func_00103990(func_001031C0(D_00318D14, &D_001DAB68, 0));
+            func_00103990(func_001031C0(D_00318D14, &D_001DAB68), 0);
             (&D_00318EF8)[D_0031A944[0] * 0xc0] = 2;
             (&D_00318EF8)[D_0031A948 * 0xc0] = 2;
           }
@@ -100,7 +103,7 @@ void func_000D1AF0(void)
       case 2:
         if (k == 1) {
           D_0031A94C = (long double)D_0031A94C - D_001E461C;
-          if (D_0031A94C <= (long double)D_001D27B8) {
+          if (!(D_0031A94C > (long double)D_001D27B8)) {
             (&D_00318EF8)[D_0031A944[0] * 0xc0] = 3;
             (&D_00318EF8)[D_0031A948 * 0xc0] = 3;
           }
@@ -108,7 +111,7 @@ void func_000D1AF0(void)
         break;
       case 3:
         e->f = (long double)e->f - D_001D4C68;
-        if (e->f <= (long double)D_001D27B8) {
+        if (!(e->f > (long double)D_001D27B8)) {
           *(int *)&e->f = 0;
           e->state = 4;
         }

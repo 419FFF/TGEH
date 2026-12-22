@@ -1,9 +1,9 @@
-/* _func_0010C0F3@16: the closest attempt so far, 88.6% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_0010BA25.cpp */
+/* _func_0010C0F3@16: the closest attempt so far, 94.4% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_0010BA25.cpp */
 
 int __stdcall func_0010C0F3(int hFile, int p2, unsigned int *p3, int p4) {
     void __stdcall func_0010C0D4(int, void*);
     void __stdcall func_0010EC79(void*, int, void*);
-    void func_0010ECDB(void*, void*, unsigned int);
+    void __stdcall func_0010ECDB(void*, void*, unsigned int);
     void __stdcall func_0010ECE0(void*, void*, int, int);
     void __stdcall func_0010AAD1(int);
     extern int (__stdcall *_imp__NtReadFile)(int,int,int,int,void*,void*,unsigned int,int);

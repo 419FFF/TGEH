@@ -1,8 +1,8 @@
-/* _func_000C0B90: the closest attempt so far, 67.2% match, by autopilot; it belongs in src/auto/text_000C0B90.cpp */
+/* _func_000C0B90: the closest attempt so far, 70.1% match, by autopilot; it belongs in src/auto/text_000C0B90.cpp */
 
 void func_000C0B90(int param_1)
 {
-  extern int D_00307DF8;
+  extern undefined4 D_00307DF8;
   int func_00110060(...);
   extern int D_00314D90;
   int func_0009D280(...);

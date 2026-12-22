@@ -1,4 +1,4 @@
-/* _func_000A86D0: the closest attempt so far, 91.4% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_000A81E0.cpp */
+/* _func_000A86D0: the closest attempt so far, 93.5% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000A81E0.cpp */
 
 void _func_000A86D0(void)
 {
@@ -25,7 +25,7 @@ void _func_000A86D0(void)
   D_00312DA8 = -1;
   D_00312DAC = func_0009C7A0(D_00308158, &D_001D7AC8, 0);
   pfVar1 = (float *)func_0009C7A0(D_00308158, &D_001D7AB8, 0);
-  if (*pfVar1 != D_001D27B8) {
+  if ((double)D_001D27B8 != (double)*pfVar1) {
     func_0009D3E0(func_0009C590(&D_001D7AAC));
   }
   D_00312D8C = func_00100540(&D_001D7AA4);

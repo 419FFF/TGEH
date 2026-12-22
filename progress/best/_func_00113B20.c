@@ -1,40 +1,26 @@
-/* _func_00113B20: the closest attempt so far, 85.9% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00113780.cpp */
+/* _func_00113B20: the closest attempt so far, 93.5% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_00113780.cpp */
 
 void func_00113B20(int *p)
 {
+    unsigned int i;
+    unsigned int k;
     if (*(char *)((int)p + 0xd) != 0) {
-        *p = *p + 1;
+        (*p)++;
         return;
     }
     if (*(char *)(p + 3) == 0) {
-        unsigned int i = 0;
-        if (p[1] != 0) {
-            int off = 0;
-            do {
-                if (func_00131210(func_0012E8C0((char *)(p[4] + off), (char *)(p[4] + off + 0x10))) > D_001D314C) break;
-                if (func_00131210(func_0012E8C0((char *)(off + p[4] + 0x10), (char *)(off + p[4] + 0x20))) > D_001D314C) break;
-                if (func_00131210(func_0012E8C0((char *)(off + p[4] + 0x20), (char *)(off + p[4]))) > D_001D314C) break;
-                i++;
-                off += 0x40;
-            } while (i < (unsigned int)p[1]);
+        for (i = 0; i < (unsigned int)p[1]; i++) {
+            if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40, (char *)p[4] + i * 0x40 + 0x10)) > D_001D314C) break;
+            if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x10, (char *)p[4] + i * 0x40 + 0x20)) > D_001D314C) break;
+            if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x20, (char *)p[4] + i * 0x40)) > D_001D314C) break;
         }
-        if ((unsigned int)p[1] <= i) *(char *)(p + 3) = 1;
+        if (i >= (unsigned int)p[1]) *(char *)(p + 3) = 1;
     }
-    int k = 0;
-    int idx = 0;
-    if (p[2] != 0) {
-        int off = 0;
-        unsigned int lim = 0x100;
-        do {
-            unsigned int n = lim;
-            if ((unsigned int)p[1] < lim) n = p[1];
-            int v = func_00129CA0((n - lim) + 0x100, p[4] + off, (char)p[3]);
-            *(int *)(p[5] + (*p + idx) * 4) = v;
-            k++;
-            lim += 0x100;
-            off += 0x4000;
-            idx += 0x40;
-        } while ((unsigned int)k < (unsigned int)p[2]);
+    for (k = 0; k < (unsigned int)p[2]; k++) {
+        unsigned int n = (k + 1) * 0x100;
+        if (n > (unsigned int)p[1]) n = p[1];
+        *(int *)(p[5] + (*p + k * 0x40) * 4) =
+            func_00129CA0(n - k * 0x100, p[4] + k * 0x4000, *(unsigned char *)(p + 3));
     }
-    *p = *p + 1;
+    (*p)++;
 }

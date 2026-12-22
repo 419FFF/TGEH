@@ -1,39 +1,29 @@
-/* _func_001308D0: the closest attempt so far, 40.9% match, by autopilot; it belongs in src/auto/text_0012FF40.cpp */
+/* _func_001308D0: the closest attempt so far, 99.7% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_0012FF40.cpp */
 
-void func_001308D0(float *param_1, float *param_2)
+void func_001308D0(float *q, float *m)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  
-  fVar8 = *param_1 + *param_1;
-  fVar10 = param_1[1] + param_1[1];
-  fVar11 = param_1[2] + param_1[2];
-  fVar9 = fVar8 * *param_1;
-  fVar1 = *param_1;
-  fVar2 = *param_1;
-  fVar3 = param_1[1];
-  fVar4 = param_1[1];
-  fVar5 = param_1[2];
-  fVar8 = fVar8 * param_1[3];
-  fVar6 = param_1[3];
-  fVar7 = param_1[3];
-  *param_2 = D_001D27B0 - (fVar11 * fVar5 + fVar10 * fVar3);
-  param_2[1] = fVar10 * fVar1 - fVar11 * fVar7;
-  param_2[2] = fVar10 * fVar6 + fVar11 * fVar2;
-  param_2[4] = fVar11 * fVar7 + fVar10 * fVar1;
-  param_2[5] = D_001D27B0 - (fVar11 * fVar5 + fVar9);
-  param_2[6] = fVar11 * fVar4 - fVar8;
-  param_2[8] = fVar11 * fVar2 - fVar10 * fVar6;
-  param_2[9] = fVar8 + fVar11 * fVar4;
-  param_2[10] = D_001D27B0 - (fVar10 * fVar3 + fVar9);
-  return;
+  extern float D_001D27B0;
+  float t[15];
+  float x2, y2, wy, wz;
+  x2 = q[0] + q[0];
+  y2 = q[1] + q[1];
+  t[8] = q[2] + q[2];
+  t[0] = x2 * q[0];
+  t[1] = y2 * q[0];
+  t[2] = t[8] * q[0];
+  t[4] = y2 * q[1];
+  t[5] = t[8] * q[1];
+  t[11] = t[8] * q[2];
+  t[12] = x2 * q[3];
+  wy = y2 * q[3];
+  wz = t[8] * q[3];
+  m[0] = D_001D27B0 - (t[11] + t[4]);
+  m[1] = t[1] - wz;
+  m[2] = wy + t[2];
+  m[4] = wz + t[1];
+  m[5] = D_001D27B0 - (t[11] + t[0]);
+  m[6] = t[5] - t[12];
+  m[8] = t[2] - wy;
+  m[9] = t[12] + t[5];
+  m[10] = D_001D27B0 - (t[4] + t[0]);
 }

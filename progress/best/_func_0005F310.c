@@ -1,4 +1,4 @@
-/* _func_0005F310: the closest attempt so far, 92.8% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_0005EB20.cpp */
+/* _func_0005F310: the closest attempt so far, 96.1% match, by permuter; it belongs in src/auto/text_0005EB20.cpp */
 
 void func_0005F310(char param_1)
 {
@@ -60,13 +60,13 @@ void func_0005F310(char param_1)
   extern float D_002EEE88;
   extern float D_002EEE9C;
   int func_00063F10(...);
-  int *piVar1;
+  char cVar8;
   bool bVar2;
   undefined1 uVar3;
   undefined4 uVar4;
   undefined4 uVar5;
   double fVar6;
-  char cVar8;
+  int *piVar1;
   char cVar9;
   uint uVar10;
   int iVar11;
@@ -77,7 +77,7 @@ void func_0005F310(char param_1)
   float local_50[16];
   
   float distance[3];
-  float camera[3];
+  float camera[4];
   float target[3];
   *(int *)&D_002EEEE0 = 0x40000000;
   *(int *)&D_002EEEDC = 0x3f800000;
@@ -91,7 +91,8 @@ void func_0005F310(char param_1)
     volatile float (&trial)[3] = distance;
     trial[0] = (D_002EEEF8 - D_002EEEE8) * fVar6 + D_002EEEE8;
     trial[1] = (D_002EEEFC - D_002EEEEC) * fVar6 + D_002EEEEC;
-    double local_a8 = (D_002EEF00 - D_002EEEF0) * fVar6 + D_002EEEF0;
+    float &local_a8 = distance[2];
+    local_a8 = (D_002EEF00 - D_002EEEF0) * fVar6 + D_002EEEF0;
     if (param_1 == '\0') {
       local_a8 = local_a8 * D_001D2D4C;
     }
@@ -99,9 +100,14 @@ void func_0005F310(char param_1)
     *(int *)&D_002EEF0C = *(volatile int *)&trial[1];
     D_002EEF10 = 0.0f;
     if (uVar12 == 0 || uVar12 == 4) {
-      D_002EEF10 = local_a8;
+      goto store_z;
     } else if (uVar12 == 1) {
-      D_002EEF10 = -local_a8;
+      lVar13 = -local_a8;
+      goto store_n;
+store_z:
+      lVar13 = local_a8;
+store_n:
+      D_002EEF10 = lVar13;
     } else if (uVar12 == 2) {
       D_002EEF08 = local_a8;
     } else if (uVar12 == 3) {
@@ -150,7 +156,7 @@ void func_0005F310(char param_1)
       iVar11 = iVar11 + -1;
     } while (iVar11 != 0);
     cVar8 = func_00060B60(&D_002EEE94,&D_002EEF08,&D_002EEF08);
-    if (!cVar8 && (double)D_002EEE98 - D_001D35F8 < D_002EEF0C &&
+    if (!cVar8 && D_002EEF0C > D_002EEE98 - D_001D35F8 &&
         func_0012E7B0(&D_002EEF08, &D_002EEE94) > D_001D27FC)
       break;
   } while (++uVar12 < 5);
@@ -167,8 +173,8 @@ void func_0005F310(char param_1)
   ((int *)target)[1] = *(int *)&D_002EEF0C;
   D_002EEF78 = count;
   ((int *)target)[2] = *(int *)&D_002EEF10;
-  int mode = **(int **)(D_00307DF8 + 0x110);
-  if (mode == 0x13 || (mode == 0x43 && D_002ED780 == 0x13)) {
+  const int mode = **(int **)(D_00307DF8 + 0x110);
+  if ((short)mode == 0x13 || (mode == 0x43 && D_002ED780 == 0x13)) {
     ((int *)camera)[0] = *(int *)&D_002EEF08;
     ((int *)camera)[1] = *(int *)&D_002EEF0C;
     ((int *)camera)[2] = *(int *)&D_002EEF10;
@@ -193,15 +199,16 @@ LAB_00002c2c:
     uVar12 = 0;
     D_002EEEB0 = 0;
     *(int *)&D_002EEE88 = 0;
-    if (count != 0) {
-      do {
+    for (uVar12 = 0; uVar12 < count; ) {
+      {
         iVar11 = *(int *)(D_002EEF74 + uVar12 * 4);
         piVar1 = *(int **)(iVar11 + 0x2c);
         if (((piVar1 == (int *)0x0) || ((*(byte *)(*piVar1 + 0x20) & 1) == 0)) &&
            (iVar11 = func_000F8F40(iVar11),
            *(int *)(iVar11 + 0xe0) == **(int **)(D_00313B60 + 0x2c))) goto LAB_00002c2c;
         uVar12 = uVar12 + 1;
-      } while (uVar12 < D_002EEF78);
+      }
+      count = D_002EEF78;
     }
   }
   D_002EEF74 = uVar4;

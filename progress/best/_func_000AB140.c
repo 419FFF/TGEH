@@ -1,4 +1,4 @@
-/* _func_000AB140: the closest attempt so far, 79.6% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_000AA9D0.cpp */
+/* _func_000AB140: the closest attempt so far, 83.4% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_000AA9D0.cpp */
 
 void func_000AB140(void)
 {
@@ -24,20 +24,23 @@ void func_000AB140(void)
   int func_00137A70(...);
   int func_00137AB0(...);
   int func_0011FED0(...);
-  __m128 dummy = _mm_setzero_ps();
+  struct V { float x, y, z; };
   int iVar1, iVar2;
-  float p[3], n[3], cfg[22], col[4];
-  float x0, y0, x1, y1, z, a[3], b[3], c[3], d[3], e[3], f[3];
-  char mat[76];
+  struct V p, n;
+  int cfg[24];
+  float col[4];
+  float s1[4], s2[4], s3[4], s4[4];
+  struct V qa, qb, qc, qd;
+  float A, B;
+  __declspec(align(16)) float mat[16];
 
   if (D_00324AFC == D_0031344C || D_00324AFC == D_00313448) {
     if (D_002EEC00 == 4) func_00110330(*(int *)(D_00307DF8 + 0x2c), 1);
-    n[0] = 0; n[1] = 0; n[2] = 1.0f;
-    p[0] = D_00313450[0];
-    p[1] = D_00313450[1];
-    p[2] = D_00313450[2] + D_00313450[6] + D_001D27B0;
+    n.x = 0; n.y = 0; *(int *)&n.z = 0x3f800000;
+    p = *(struct V *)D_00313450;
+    p.z = p.z + D_00313450[6] + 1.0f;
     D_00329330 = 1;
-    func_001309B0(D_00329340, n, p);
+    func_001309B0(D_00329340, &n, &p);
     iVar1 = *(int *)(D_0031344C + 0xe0);
     iVar2 = **(int **)(D_00313B60 + 0x2c);
     if (iVar2 != iVar1) {
@@ -52,30 +55,32 @@ void func_000AB140(void)
       func_00110480(iVar2, D_00313B60, 8);
     }
     func_000688D0();
-    {
-      int i;
-      int *q = (int *)cfg;
-      for (i = 0; i < 22; i++) q[i] = 0;
-      q[0] = 1; q[1] = 0; q[5] = 0; q[11] = 1; q[12] = 0; q[13] = 0; q[14] = 6;
-    }
+    cfg[0] = 0; cfg[1] = 0; cfg[2] = 0; cfg[6] = 0;
+    cfg[10] = 0; cfg[11] = 1; cfg[12] = 0; cfg[18] = 6; cfg[17] = 1; cfg[19] = 2;
     func_00133F30(cfg);
     func_0012F120(mat);
     func_00136480(D_00313B60, mat);
     func_001364D0(mat);
-    x1 = D_001D7134 / *(float *)(D_00313B60 + 0xe4);
-    x0 = -x1;
-    y0 = (D_001D2D4C / *(float *)(D_00313B60 + 0xe8)) * D_001D7134;
-    a[0] = (D_001D2D4C / *(float *)(D_00313B60 + 0xe4)) * D_001D7134;
-    a[1] = D_001D7134 / *(float *)(D_00313B60 + 0xe8);
-    ((int *)col)[0] = 0x3f000000; ((int *)col)[1] = 0x3f000000;
-    ((int *)col)[2] = 0x3f800000; ((int *)col)[3] = 0x3f800000;
+    A = D_001D7134 / *(float *)(D_00313B60 + 0xe4);
+    s1[0] = -A;
+    B = D_001D2D4C / *(float *)(D_00313B60 + 0xe8) * D_001D7134;
+    s1[1] = B;
+    s2[0] = A;
+    s2[1] = B;
+    s3[0] = D_001D2D4C / *(float *)(D_00313B60 + 0xe4) * D_001D7134;
+    B = D_001D7134 / *(float *)(D_00313B60 + 0xe8);
+    *(int *)&col[0] = 0x3f000000; *(int *)&col[1] = 0x3f000000;
+    *(int *)&col[2] = 0x3f800000; *(int *)&col[3] = 0x3f800000;
+    s3[1] = B;
+    s4[0] = A;
+    s4[1] = B;
     func_001378E0(3, 3);
-    func_00137A20(); D_00332738 = x1; D_0033273C = y0; D_00332740 = 100000.0f; func_00137A70(col);
-    func_00137A20(); D_00332738 = x0; D_0033273C = y0; D_00332740 = 100000.0f; func_00137A70(col);
-    func_00137A20(); D_00332738 = x1; D_0033273C = a[1]; D_00332740 = 100000.0f; func_00137A70(col);
-    func_00137A20(); D_00332738 = x0; D_0033273C = y0; D_00332740 = 100000.0f; func_00137A70(col);
-    func_00137A20(); D_00332738 = a[0]; D_0033273C = a[1]; D_00332740 = 100000.0f; func_00137A70(col);
-    func_00137A20(); D_00332738 = x1; D_0033273C = a[1]; D_00332740 = 100000.0f; func_00137A70(col);
+    func_00137A20(); D_00332738 = s2[0]; D_0033273C = s2[1]; D_00332740 = 100000.0f; func_00137A70(col);
+    func_00137A20(); D_00332738 = s1[0]; D_0033273C = s1[1]; D_00332740 = 100000.0f; func_00137A70(col);
+    func_00137A20(); D_00332738 = s4[0]; D_0033273C = s4[1]; D_00332740 = 100000.0f; func_00137A70(col);
+    func_00137A20(); D_00332738 = s1[0]; D_0033273C = s1[1]; D_00332740 = 100000.0f; func_00137A70(col);
+    func_00137A20(); D_00332738 = s3[0]; D_0033273C = s3[1]; D_00332740 = 100000.0f; func_00137A70(col);
+    func_00137A20(); D_00332738 = s4[0]; D_0033273C = s4[1]; D_00332740 = 100000.0f; func_00137A70(col);
     func_00137AB0();
     func_000688D0();
     D_00329330 = 0;
@@ -83,18 +88,25 @@ void func_000AB140(void)
     func_00136480(D_00313B60, mat);
     func_0012F120(mat);
     func_001364D0(mat);
-    x0 = p[0] - D_001D27FC;
-    y0 = p[1] - D_001D27FC;
-    x1 = p[0] + D_001D27FC;
-    y1 = p[1] + D_001D27FC;
-    z = p[2];
+    qb.x = p.x - D_001D27FC;
+    qb.y = p.y - D_001D27FC;
+    qb.z = p.z;
+    qa.x = qb.x;
+    qa.y = p.y + D_001D27FC;
+    qa.z = p.z;
+    qc.x = p.x + D_001D27FC;
+    qc.y = qa.y;
+    qc.z = p.z;
+    qd.x = qc.x;
+    qd.y = qb.y;
+    qd.z = p.z;
     func_001378E0(3, 3);
-    func_00137A20(); D_00332738 = x0; D_0033273C = y1; D_00332740 = z; func_00137A70(col);
-    func_00137A20(); D_00332738 = x0; D_0033273C = y0; D_00332740 = z; func_00137A70(col);
-    func_00137A20(); D_00332738 = x1; D_0033273C = y1; D_00332740 = z; func_00137A70(col);
-    func_00137A20(); D_00332738 = x0; D_0033273C = y0; D_00332740 = z; func_00137A70(col);
-    func_00137A20(); D_00332738 = x1; D_0033273C = y0; D_00332740 = z; func_00137A70(col);
-    func_00137A20(); D_00332738 = x1; D_0033273C = y1; D_00332740 = z; func_00137A70(col);
+    func_00137A20(); *(struct V *)&D_00332738 = qa; func_00137A70(col);
+    func_00137A20(); *(struct V *)&D_00332738 = qb; func_00137A70(col);
+    func_00137A20(); *(struct V *)&D_00332738 = qc; func_00137A70(col);
+    func_00137A20(); *(struct V *)&D_00332738 = qb; func_00137A70(col);
+    func_00137A20(); *(struct V *)&D_00332738 = qd; func_00137A70(col);
+    func_00137A20(); *(struct V *)&D_00332738 = qc; func_00137A70(col);
     func_00137AB0();
     func_000688D0();
     if (D_002EEC00 == 4) func_00110330(*(int *)(D_00307DF8 + 0x2c), 0);

@@ -1,4 +1,4 @@
-/* _func_0010A569@16: the closest attempt so far, 99.6% match, by permuter; it belongs in src/auto/text_0010A569.cpp */
+/* _func_0010A569@16: the closest attempt so far, 87.1% match, by permuter; it belongs in src/auto/text_0010A569.cpp */
 
 int __stdcall func_0010A569(char *name, int tid, int id, int unused)
 {

@@ -1,4 +1,4 @@
-/* _func_0008D870: the closest attempt so far, 86.9% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_0008D870.cpp */
+/* _func_0008D870: the closest attempt so far, 87.3% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_0008D870.cpp */
 
 void func_0008D870()
 {
@@ -46,7 +46,7 @@ void func_0008D870()
     float heading = func_00131610(view[5], view[9]);
     func_00131270(heading, &yaw, rotation);
     float halfWidth = func_00131210(yaw) + D_001D29F4;
-    float halfHeight = func_00131210((double)yaw * D_001D2CE0) + D_001D29F4;
+    float halfHeight = func_00131210(yaw * 14.0f) + D_001D29F4;
     if (!D_00334F50)
         func_0013BB90(0, 0);
     func_0013C050();
@@ -84,9 +84,9 @@ void func_0008D870()
                 double height = ((double)scaleIndex * *(float *)((char *)&D_002FE130 + offset) + *(float *)((char *)&D_002FE12C + offset)) * scaleValue * D_001D6138;
                 if (count > 0) {
                     float *position = (float *)((char *)&D_002FE144 + offset);
-                    float dz = hz * height;
-                    float dx = hx * height;
-                    float dy = height * hy;
+                    float dz = height * hz;
+                    float dx = height * hx;
+                    float dy = hy * height;
                     unsigned int index = 0;
                     do {
                         double x = (double)gridX + position[-1];

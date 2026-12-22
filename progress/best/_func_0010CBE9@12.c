@@ -1,4 +1,4 @@
-/* _func_0010CBE9@12: the closest attempt so far, 92.7% match, by claude-opus-5-5-medium-1; it belongs in src/auto/text_0010C944.cpp */
+/* _func_0010CBE9@12: the closest attempt so far, 99.8% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_0010C944.cpp */
 
 void __stdcall func_0010CBE9(Heap *heap, HeapFreeEntry *block, unsigned long freeSize)
 {
@@ -14,10 +14,10 @@ void __stdcall func_0010CBE9(Heap *heap, HeapFreeEntry *block, unsigned long fre
     flags = block->Flags;
     heap->TotalFreeSize += freeSize;
     while (freeSize != 0) {
-        if (freeSize > (unsigned long)&D_0000FF00) {
-            size = (unsigned long)&D_0000FF00;
-            if (freeSize == (unsigned long)&D_0000FF01)
-                size -= 16;
+        if (freeSize > 0xFF00) {
+            size = 0xFF00;
+            if (freeSize == 0xFF01)
+                size = 0xFF00 - 16;
             block->Flags = 0;
         } else {
             size = freeSize;

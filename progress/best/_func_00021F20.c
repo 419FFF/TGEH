@@ -1,38 +1,26 @@
-/* _func_00021F20: the closest attempt so far, 27.2% match, by autopilot; it belongs in src/auto/text_00021430.cpp */
+/* _func_00021F20: the closest attempt so far, 98.4% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_00021430.cpp */
 
 void func_00021F20(int param_1)
 {
   int func_001100A0(...);
-  extern undefined4 D_00313B60;
   int func_00110060(...);
   int func_001105E0(...);
-  int iVar1;
-  float *local_6c;
-  float local_68;
-  float local_64;
-  float local_60;
-  float local_54;
-  undefined1 local_50 [48];
-  float local_20;
-  float local_1c;
-  float local_18;
-  
-  iVar1 = *(int *)(param_1 + 0x110);
-  func_001100A0(D_00313B60,&local_6c);
-  local_54 = local_6c[2] * *(float *)(iVar1 + 0x7c) +
-             local_6c[6] * *(float *)(iVar1 + 0x80) + local_6c[10] * *(float *)(iVar1 + 0x84) +
-             local_6c[0xe];
-  local_68 = (*local_6c * *(float *)(iVar1 + 0x7c) +
-              local_6c[4] * *(float *)(iVar1 + 0x80) + local_6c[8] * *(float *)(iVar1 + 0x84) +
-             local_6c[0xc]) - *(float *)(iVar1 + 0x70);
-  local_64 = (local_6c[1] * *(float *)(iVar1 + 0x7c) +
-              local_6c[5] * *(float *)(iVar1 + 0x80) + local_6c[9] * *(float *)(iVar1 + 0x84) +
-             local_6c[0xd]) - *(float *)(iVar1 + 0x74);
-  local_60 = local_54 - *(float *)(iVar1 + 0x78);
-  func_00110060(*(undefined4 *)(param_1 + 0x2c),local_50);
-  local_20 = local_68 * *(float *)(iVar1 + 0x6c) + *(float *)(iVar1 + 0x70);
-  local_1c = local_64 * *(float *)(iVar1 + 0x6c) + *(float *)(iVar1 + 0x74);
-  local_18 = local_60 * *(float *)(iVar1 + 0x6c) + *(float *)(iVar1 + 0x78);
-  func_001105E0(*(undefined4 *)(param_1 + 0x2c),local_50,0);
-  return;
+  extern int D_00313B60;
+  float *m;
+  float d[3];
+  float p[3];
+  __declspec(align(16)) float out[16];
+  float *s = *(float **)(param_1 + 0x110);
+  func_001100A0(D_00313B60, &m);
+  p[0] = m[8] * s[0x21] + m[4] * s[0x20] + m[0] * s[0x1f] + m[12];
+  p[1] = m[9] * s[0x21] + m[5] * s[0x20] + m[1] * s[0x1f] + m[13];
+  p[2] = m[10] * s[0x21] + m[6] * s[0x20] + m[2] * s[0x1f] + m[14];
+  d[0] = p[0] - s[0x1c];
+  d[1] = p[1] - s[0x1d];
+  d[2] = p[2] - s[0x1e];
+  func_00110060(*(int *)(param_1 + 0x2c), out);
+  out[12] = d[0] * s[0x1b] + s[0x1c];
+  out[13] = d[1] * s[0x1b] + s[0x1d];
+  out[14] = d[2] * s[0x1b] + s[0x1e];
+  func_001105E0(*(int *)(param_1 + 0x2c), out, 0);
 }

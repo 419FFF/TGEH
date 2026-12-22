@@ -1,3 +1,26 @@
-/* _func_0001D6F0: the closest attempt so far, 0.8% match, by codex-gpt-6-luna-medium-1; it belongs in src/auto/text_0001D6F0.cpp */
+/* _func_0001D6F0: the closest attempt so far, 3.6% match, by deep-permuter; it belongs in src/auto/text_0001D6F0.cpp */
 
-void func_0001D6F0(void) { volatile int x = 0; (void)x; }
+void func_0001D6F0(void)
+{
+  volatile int x = 0;
+  volatile char new_var;
+  do
+  {
+    if (new_var)
+    {
+      (void) x;
+    }
+    else
+    {
+      (void) x;
+    }
+  }
+  while (0);
+  new_var = !x;
+  if ((new_var && (!x)) && (!x))
+  {
+    if (!x)
+    {
+    }
+  }
+}

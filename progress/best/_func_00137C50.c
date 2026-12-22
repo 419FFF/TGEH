@@ -1,38 +1,31 @@
-/* _func_00137C50: the closest attempt so far, 49.5% match, by autopilot; it belongs in src/auto/text_00137090.cpp */
+/* _func_00137C50: the closest attempt so far, 98.0% match, by permuter; it belongs in src/auto/text_00137090.cpp */
 
 void func_00137C50(void)
 {
-  int __stdcall func_0014AF00(int);
-  extern void func_00088F10(int);
-  undefined4 *puVar1;
-  int iVar2;
-  undefined4 local_44 [12];
-  undefined4 local_14;
-  undefined4 local_10;
-  undefined4 local_c;
-  undefined4 local_4;
-  
-  puVar1 = local_44;
-  for (iVar2 = 0x11; iVar2 != 0; iVar2 = iVar2 + -1) {
-    *puVar1 = 0;
-    puVar1 = puVar1 + 1;
+  void __stdcall func_0014AF00(float *);
+  void func_00088F10(int);
+  float a[17];
+  for (int i = 0; i < 17; i++)
+  {
+    a[i] = 0;
   }
-  local_14 = 0;
-  local_10 = 0;
-  local_c = 0;
-  local_44[4] = 0x3f800000;
-  local_44[5] = 0x3f800000;
-  local_44[6] = 0x3f800000;
-  local_44[7] = 0x3f800000;
-  local_44[0] = 0x3f800000;
-  local_44[1] = 0x3f800000;
-  local_44[2] = 0x3f800000;
-  local_44[3] = 0x3f800000;
-  local_44[8] = 0x3f000000;
-  local_44[9] = 0x3f000000;
-  local_44[10] = 0x3f000000;
-  local_4 = 0x41a00000;
-  func_0014AF00((int)(local_44));
-  func_00088F10((int)(0x66));
-  return;
+
+  a[12] = 0;
+  a[13] = 0;
+  a[14] = 0;
+  a[4] = 1.0f;
+  a[5] = 1.0f;
+  a[6] = 1.0f;
+  a[7] = 1.0f;
+  a[0] = 1.0f;
+  a[1] = 1.0f;
+  a[2] = 1.0f;
+  a[3] = 1.0f;
+  a[8] = 0.5f;
+  a[9] = 0.5f;
+  a[10] = 0.5f;
+  a[16] = 20.0f;
+  func_0014AF00(a);
+  a[1] = 1.0f;
+  func_00088F10(0x66);
 }

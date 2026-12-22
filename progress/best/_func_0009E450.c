@@ -1,4 +1,4 @@
-/* _func_0009E450: the closest attempt so far, 91.9% match, by codex-gpt-6.2-astra-high-2; it belongs in src/auto/text_0009E450.cpp */
+/* _func_0009E450: the closest attempt so far, 93.2% match, by claude-opus-5-5-low-3; it belongs in src/auto/text_0009E450.cpp */
 
 unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, unsigned int e)
 {
@@ -12,7 +12,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   char* func_0009E050(ObjDesc*, unsigned int); char* func_0009E3B0(ObjDesc*); char* func_0001B2F0(ObjDesc*); char* func_001010A0(ObjDesc*, unsigned int);
   void func_0009DFB0(ObjDesc*, unsigned int); char* func_00019480(ObjDesc*); void func_000F7AC0(int, ObjDesc*);
   extern char D_001D2BD8[], D_001D2BC4[], D_001D74A4[]; void func_00110060(int, float*); void func_001105E0(int, float*, int); void func_00110000(int);
-  void func_0012FE20(float*, float, float, float); extern float D_001D2BC0;
+  void func_0012FE20(float*, float, float, float);
   void func_0011C3E0(char*); void func_0011C3B0(unsigned, char*, char*); void func_00110550(int, int, int); extern int D_00328200;
   void func_0010FB70(int, int, int); void func_00088520(char*); void func_0012E750(char*); void func_0009BF40(char*);
   __m128 dummy = _mm_setzero_ps();
@@ -31,7 +31,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   char special = 0;
   if (desc.type == 4 || desc.type == 8 || desc.type == 6 || desc.type == 0x29 || desc.type == 0x2a || desc.type == 0x13)
     special = 1;
-  volatile unsigned int count = 0;
+  unsigned int count = 0;
   i = 0;
   if (i < f->n) {
   
@@ -197,7 +197,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   p = (float*)func_0009C7A0(obj, D_001D2BC4, 0);
   if (p) {
     func_00110060(*(int*)(obj + 0x2c), m);
-    func_0012FE20(m, p[0] * D_001D2BC0, p[1] * D_001D2BC0, p[2] * D_001D2BC0);
+    func_0012FE20(m, p[0] * 0.0174532938f, p[1] * 0.0174532938f, p[2] * 0.0174532938f);
     func_001105E0(*(int*)(obj + 0x2c), m, 0);
     func_00110000(*(int*)(obj + 0x2c));
   }

@@ -1,4 +1,4 @@
-/* _func_000ECB90: the closest attempt so far, 75.9% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_000EC2C0.cpp */
+/* _func_000ECB90: the closest attempt so far, 83.7% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_000EC2C0.cpp */
 
 bool func_000ECB90(void)
 {

@@ -1,4 +1,4 @@
-/* _func_0006ED30: the closest attempt so far, 82.4% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0006E760.cpp */
+/* _func_0006ED30: the closest attempt so far, 87.5% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0006E760.cpp */
 
 void func_0006ED30(unsigned int param_1, float *param_2, float *param_3, int param_4, int *param_5, int *param_6)
 {

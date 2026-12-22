@@ -1,3 +1,21 @@
-/* _func_0002F380: the closest attempt so far, 34.9% match, by codex-gpt-6-luna-medium-8; it belongs in src/auto/text_0002ED30.cpp */
+/* _func_0002F380: the closest attempt so far, 81.4% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_0002ED30.cpp */
 
-extern float _D_001D27B8; extern float _D_002EEA98; int func_0002F380(int a,int b,int n,float f) { volatile unsigned int x[4],y[4]; int i=0; x[0]= n<0 ? *(unsigned int*)&_D_001D27B8 : 0; x[1]=0x3c23d70a; x[2]=0x3f400000; x[3]=0x3f733333; y[0]=0; y[1]=0x3c23d70a; y[2]=0x3f400000; y[3]=0x3f733333; if(n<3) y[3]=0x3f733333; while(i<3) { float lo=*(volatile float*)&x[i]; float hi=*(volatile float*)&y[i+1]; if(f>=lo && f<hi) break; ++i; } _D_002EEA98=f; return i; }
+int func_0002F380(int a, int b, int n, float f)
+{
+  volatile int lo[4] = {0x3c23d70a, 0x3f400000, 0x3f733333, 0};
+  volatile int hi[5] = {0, 0x3c23d70a, 0x3f400000, 0x3f733333, 0};
+  int thr[4];
+  int i;
+  float z = 0.0f;
+  thr[0] = (n >= 0) ? hi[0] : *(int*)&z;
+  thr[1] = (n >= 1) ? hi[1] : lo[0];
+  thr[2] = (n >= 2) ? hi[2] : lo[1];
+  thr[3] = (n >= 3) ? hi[3] : lo[2];
+  for (i = 0; i < 3; i++)
+  {
+    if (f >= *(float*)&thr[i] && f < *(float*)&thr[i + 1])
+      break;
+  }
+  _D_002EEA98 = f;
+  return i;
+}

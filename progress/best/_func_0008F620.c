@@ -1,4 +1,4 @@
-/* _func_0008F620: the closest attempt so far, 94.4% match, by opencode-grok-4.7-1; it belongs in src/auto/text_0008E780.cpp */
+/* _func_0008F620: the closest attempt so far, 97.8% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_0008E780.cpp */
 
 void func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9)
 {
@@ -11,8 +11,8 @@ void func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, 
     int obj;
     unsigned char c;
     int cur;
-    if (param_1 == *(int *)(D_00307DF8 + 0x60)) {
-        cur = p5;
+    cur = p5;
+    if (*(int *)(D_00307DF8 + 0x60) == param_1) {
         base = D_00324AFC;
         param_1 = 0;
         if (*(unsigned int *)(base + 0xe4) > 0) {

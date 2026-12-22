@@ -1,4 +1,4 @@
-/* _func_000129B0: the closest attempt so far, 83.2% match, by deep-permuter; it belongs in src/auto/text_00011E30.cpp */
+/* _func_000129B0: the closest attempt so far, 85.8% match, by deep-permuter; it belongs in src/auto/text_00011E30.cpp */
 
 void _func_000129B0(void)
 {
@@ -42,7 +42,7 @@ void _func_000129B0(void)
   {
     func_001100A0(*((int *) (_D_00307DF8 + 0x2c)), &local_334);
     func_0012F5B0(local_32c, _D_00307DF8 + 0xe8, local_334);
-    local_32c[2] = local_32c[2] - (*((float *) (_D_00307DF8 + 0xf8)));
+    local_32c[2] -= *((float *) (_D_00307DF8 + 0xf8));
     func_0012E5F0(&_D_00307CE8, local_32c, local_334 + 0x30);
     _D_00307DB8 = 0;
     _D_002EB02D = 0;
@@ -52,6 +52,11 @@ void _func_000129B0(void)
       func_000127A0();
     }
     _D_002EB020 = _D_001E461C + _D_002EB020;
+    goto dummy_label_672150;
+    dummy_label_672150:
+    ;
+
+    ;
     func_001060F0();
     for (iVar6 = 0; iVar6 != _D_00307DC4; iVar6++)
     {
@@ -79,6 +84,9 @@ void _func_000129B0(void)
     if ((*((unsigned int *) (_D_00324AFC + 0xe4))) != 0)
     {
       new_var2 = (char *) _D_001E3624;
+      if (local_330)
+      {
+      }
       do
       {
         if (1 < (*((unsigned int *) ((iVar7 + 0xec) + (local_338 * 8)))))
@@ -91,6 +99,7 @@ void _func_000129B0(void)
         if ((cVar5 != 0) && ((*((char *) (iVar6 + 0x28c))) != 0))
         {
           uVar8 = 0;
+          _D_002EB02E = 1;
           for (puVar1 = *((unsigned int **) (iVar6 + 0x294)); puVar1 != 0; puVar1 = (unsigned int *) (*puVar1))
           {
             if (((*((unsigned char *) (puVar1[2] + 0x11))) & 0x10) == 0)
@@ -118,7 +127,8 @@ void _func_000129B0(void)
           while (puVar1 != 0)
           {
             puVar2 = (unsigned int *) (*puVar1);
-            iVar3 = puVar1[2];
+            uVar8 = puVar1[2];
+            iVar3 = uVar8;
             if ((((iVar6 == iVar7) && ((*((char *) (iVar3 + 0x13))) == 4)) && ((*((int *) (iVar3 + 0x118))) == 1)) && (((*((int *) (iVar3 + 0x114))) == 0) || ((*((int *) (iVar3 + 0x114))) == 6)))
             {
               _D_002EB02E = 1;

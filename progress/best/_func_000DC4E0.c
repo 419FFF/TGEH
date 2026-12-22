@@ -1,4 +1,4 @@
-/* _func_000DC4E0: the closest attempt so far, 98.0% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_000DBE00.cpp */
+/* _func_000DC4E0: the closest attempt so far, 99.2% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_000DBE00.cpp */
 
 void _func_000DC4E0(void)
 {
@@ -32,8 +32,7 @@ void _func_000DC4E0(void)
   func_000DAFF0();
   if (*(float *)(s + 0xbf4) >= *(float *)(s + 8)) {
     if ((double)D_001D27B8 == (double)D_0031E510) {
-      int *p = (int *)func_001031C0(*(int *)(D_0031E514 + 0x10), &D_001DB5E0, 0);
-      func_00103990(p);
+      func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), &D_001DB5E0), 0);
     }
     D_0031E510 = D_0031E510 + D_001E461C;
     if (D_0031E510 > D_001D28E0) *s = 1;

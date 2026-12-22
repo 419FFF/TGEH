@@ -1,4 +1,4 @@
-/* _func_0014581B: the closest attempt so far, 8.1% match, by api-xref-9b-medium-1; it belongs in src/auto/text_0014562E.cpp */
+/* _func_0014581B: the closest attempt so far, 6.8% match, by api-xref-9b-medium-1; it belongs in src/auto/text_0014562E.cpp */
 
 int _func_0014581B(undefined2 *param_1, int param_2, byte *param_3, uint param_4, int param_5, int param_6, int param_7)
 {

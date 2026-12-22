@@ -1,3 +1,8 @@
-/* _func_001470B1: the closest attempt so far, 71.4% match, by codex-gpt-6-sol-medium-1; it belongs in src/auto/text_001464F0.cpp */
+/* _func_001470B1: the closest attempt so far, 85.7% match, by claude-opus-5-6-low-1; it belongs in src/auto/text_001464F0.cpp */
 
-int _func_001470B1(void) { *(int*)_func_001460D6()=9; *(volatile int*)_func_001460DF() &= 0; int result=-1; _func_0013EF1F(); return result; }
+int _func_001470B1(void)
+{
+  *(int *)_func_001460D6() = 9;
+  *(int *)_func_001460DF() = 0;
+  return -1;
+}

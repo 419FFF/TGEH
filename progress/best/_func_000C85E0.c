@@ -1,4 +1,4 @@
-/* _func_000C85E0: the closest attempt so far, 91.6% match, by claude-opus-medium-2; it belongs in src/auto/text_000C7D70.cpp */
+/* _func_000C85E0: the closest attempt so far, 93.2% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_000C7D70.cpp */
 
 void func_000C85E0(void)
 {
@@ -31,10 +31,8 @@ void func_000C85E0(void)
   int idx;
 
   for (e = D_003163F0; e < &D_003163F0[25]; e++) {
-    float t = e->f8 - D_001E461C * e->fC;
-    e->f8 = t;
-    float s = D_001E461C * e->f18 + e->f10;
-    e->f10 = s;
+    float t = e->f8 -= D_001E461C * e->fC;
+    float s = e->f10 += D_001E461C * e->f18;
     e->f14 = D_001E461C * e->f1C + e->f14;
     if (e->f14 < D_001D541C) { e->f14 = 150.0f; e->f1C = (float)fabs(e->f1C); }
     if (e->f14 > D_001D2B98) { e->f14 = 300.0f; e->f1C = -(float)fabs(e->f1C); }

@@ -1,4 +1,4 @@
-/* _func_0013F69C: the closest attempt so far, 8.2% match, by codex-gpt-6-luna-medium-3; it belongs in src/auto/text_0013F028.cpp */
+/* _func_0013F69C: the closest attempt so far, 6.7% match, by codex-gpt-6-luna-medium-3; it belongs in src/auto/text_0013F028.cpp */
 
 unsigned int func_0013F69C(unsigned int a, unsigned int *out, unsigned int c,
  unsigned int d, unsigned int e, unsigned int f, unsigned int g) {

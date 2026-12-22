@@ -1,4 +1,4 @@
-/* _func_00102810: the closest attempt so far, 92.5% match, by codex-gpt-6-luna-medium-5; it belongs in src/auto/text_00101A10.cpp */
+/* _func_00102810: the closest attempt so far, 84.1% match, by claude-haiku-low-3; it belongs in src/auto/text_00101A10.cpp */
 
 unsigned char func_00102810(int param_1)
 {
@@ -15,7 +15,7 @@ unsigned char func_00102810(int param_1)
     unsigned int index = 0;
     while (index < count) {
         int entry = table + 0xe8 + index * 8;
-        if (*(unsigned int *)(entry + 4) < *(unsigned char *)(obj + 0x31))
+        if (*(unsigned char *)(obj + 0x31) > *(unsigned int *)(entry + 4))
             return 0;
         if (id == *(int *)entry)
             return 1;

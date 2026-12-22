@@ -1,4 +1,4 @@
-/* _func_00036B40: the closest attempt so far, 98.6% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00036370.cpp */
+/* _func_00036B40: the closest attempt so far, 99.5% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_00036370.cpp */
 
 void __cdecl _func_00036B40(int a, int *p)
 {
@@ -43,7 +43,7 @@ void __cdecl _func_00036B40(int a, int *p)
   int *t = (int *)D_00307D08;
   unsigned i;
   for (i = 0; i < (unsigned)t[3]; i++) {
-    if (((float *)t[4])[i * 6] != D_001D27B8) {
+    if ((long double)D_001D27B8 != (long double)((float *)t[4])[i * 6]) {
       func_000A1C00(p[0xc4]);
       v = (int *)_func_0009C7A0(a, &D_001D3CD4, 0);
       func_000A22B0(a + 100, 1, v[0], v[1], v[2], 0);

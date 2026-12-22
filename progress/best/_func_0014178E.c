@@ -1,3 +1,12 @@
-/* _func_0014178E: the closest attempt so far, 51.5% match, by codex-gpt-6-luna-medium-9; it belongs in src/auto/text_00140F6C.cpp */
+/* _func_0014178E: the closest attempt so far, 78.6% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_00140F6C.cpp */
 
-void __cdecl _func_0014178E(int eax, int esi) { if ((*(unsigned char *)(eax+12)&64) && *(int *)(eax+8)==0) { int *p=(int *)esi; ++*p; return; } extern short __cdecl _func_00145C92(int,int); short v=_func_00145C92(*(int *)((char *)&eax+4),eax); if(v==-1) *(int *)esi=-1; else ++*(int *)esi; }
+void __cdecl _func_0014178E(int ch, char *stream, int *written)
+{
+    extern short __cdecl _func_00145C92(int, int);
+    if ((!(stream[0xc] & 0x40) || *(int *)(stream + 8) != 0) &&
+        _func_00145C92(ch, (int)stream) == -1) {
+        *written = -1;
+    } else {
+        ++*written;
+    }
+}

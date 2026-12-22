@@ -1,52 +1,27 @@
-/* _func_0006DF80: the closest attempt so far, 70.8% match, by autopilot; it belongs in src/auto/text_0006D7A0.cpp */
+/* _func_0006DF80: the closest attempt so far, 93.9% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_0006DEA0.cpp */
 
 void func_0006DF80(void)
 {
-  extern int D_002F9C04;
-  extern undefined D_00310781;
-  extern undefined D_002F9C18;
-  extern undefined4 D_002F9C00;
-  extern int D_002F9C08;
-  byte bVar1;
-  byte bVar2;
-  uint *puVar3;
-  byte *pbVar4;
-  
-  D_002F9C04 = 0;
-  pbVar4 = ((undefined *)&D_00310781);
-  puVar3 = (uint *)((undefined *)&D_002F9C18);
-  do {
-    bVar1 = pbVar4[-1];
-    *puVar3 = bVar1 & 3;
-    bVar2 = *pbVar4;
-    puVar3[1] = (uint)(bVar1 >> 2);
-    puVar3[2] = bVar2 & 3;
-    bVar1 = pbVar4[1];
-    puVar3[3] = (uint)(bVar2 >> 2);
-    puVar3[4] = bVar1 & 3;
-    bVar2 = pbVar4[2];
-    puVar3[5] = (uint)(bVar1 >> 2);
-    puVar3[6] = bVar2 & 3;
-    bVar1 = pbVar4[3];
-    puVar3[7] = (uint)(bVar2 >> 2);
-    puVar3[8] = bVar1 & 3;
-    bVar2 = pbVar4[4];
-    puVar3[9] = (uint)(bVar1 >> 2);
-    puVar3[10] = bVar2 & 3;
-    bVar1 = pbVar4[5];
-    puVar3[0xb] = (uint)(bVar2 >> 2);
-    puVar3[0xc] = bVar1 & 3;
-    bVar2 = pbVar4[6];
-    puVar3[0xd] = (uint)(bVar1 >> 2);
-    puVar3[0xe] = bVar2 & 3;
-    bVar1 = pbVar4[7];
-    puVar3[0xf] = (uint)(bVar2 >> 2);
-    puVar3[0x11] = (uint)(bVar1 >> 2);
-    puVar3[0x10] = bVar1 & 3;
-    puVar3 = puVar3 + 0x12;
-    pbVar4 = pbVar4 + 0x2b4;
-  } while ((int)puVar3 < 0x4018);
-  D_002F9C00 = 0;
-  D_002F9C08 = 0xffffffff;
-  return;
+    extern int D_002F9C04, D_002F9C18, D_002F9E10, D_002F9C00, D_002F9C08;
+    extern char D_00310781;
+    unsigned int *d;
+    unsigned char *s;
+    D_002F9C04 = 0;
+    s = (unsigned char *)&D_00310781;
+    d = (unsigned int *)&D_002F9C18;
+    do {
+        d[1] = s[-1] >> 2; d[0] = s[-1] & 3;
+        d[3] = s[0] >> 2; d[2] = s[0] & 3;
+        d[5] = s[1] >> 2; d[4] = s[1] & 3;
+        d[7] = s[2] >> 2; d[6] = s[2] & 3;
+        d[9] = s[3] >> 2; d[8] = s[3] & 3;
+        d[11] = s[4] >> 2; d[10] = s[4] & 3;
+        d[13] = s[5] >> 2; d[12] = s[5] & 3;
+        d[15] = s[6] >> 2; d[14] = s[6] & 3;
+        d[16] = s[7] & 3; d[17] = s[7] >> 2;
+        s += 0x2b4;
+        d += 18;
+    } while ((int)d < (int)&D_002F9E10);
+    D_002F9C00 = 0;
+    D_002F9C08 = -1;
 }

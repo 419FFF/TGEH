@@ -1,58 +1,76 @@
-/* _func_0011D000: the closest attempt so far, 81.5% match, by autopilot; it belongs in src/auto/text_0011CF30.cpp */
+/* _func_0011D000: the closest attempt so far, 97.5% match, by deep-permuter; it belongs in src/auto/text_0011D000.cpp */
 
-void func_0011D000(char *param_1, undefined4 param_2)
+void func_0011D000(char *name, int arg)
 {
-  extern undefined4 D_003281E0;
-  extern undefined4 D_003281D8;
-  int func_00116A90(...);
-  int func_00116E50(...);
-  char *pcVar1;
-  char cVar2;
-  int iVar3;
-  char *pcVar4;
-  uint uVar5;
-  int iVar6;
-  
-  do {
-    uVar5 = 0;
-    if (D_003281E0 != 0) {
-      do {
-        if (*(int *)(D_003281D8 + uVar5 * 4) == 0) {
-          if (uVar5 != 0xffffffff) {
-            pcVar4 = (char *)func_00116A90(0x14c,1,1);
-            iVar3 = D_003281D8;
-            *(char **)(D_003281D8 + uVar5 * 4) = pcVar4;
-            do {
-              cVar2 = *param_1;
-              param_1 = param_1 + 1;
-              *pcVar4 = cVar2;
-              pcVar4 = pcVar4 + 1;
-            } while (cVar2 != '\0');
-            pcVar4 = *(char **)(iVar3 + uVar5 * 4);
-            iVar6 = 0;
-            cVar2 = *pcVar4;
-            while (cVar2 != '\0') {
-              iVar6 = iVar6 + cVar2;
-              pcVar1 = pcVar4 + 1;
-              pcVar4 = pcVar4 + 1;
-              cVar2 = *pcVar1;
-            }
-            *(int *)(*(int *)(iVar3 + uVar5 * 4) + 0x20) = iVar6;
-            *(undefined4 *)(*(int *)(iVar3 + uVar5 * 4) + 0x24) = param_2;
-            *(undefined4 *)(*(int *)(iVar3 + uVar5 * 4) + 0x138) = 0;
-            *(undefined4 *)(*(int *)(iVar3 + uVar5 * 4) + 0x13c) = 0;
-            *(undefined4 *)(*(int *)(iVar3 + uVar5 * 4) + 0x140) = 0;
-            *(undefined4 *)(*(int *)(iVar3 + uVar5 * 4) + 0x144) = 0;
-            *(undefined4 *)(*(int *)(iVar3 + uVar5 * 4) + 0x148) = 0;
-            *(undefined4 *)(*(int *)(iVar3 + uVar5 * 4) + 0x28) = 0;
-            return;
-          }
-          break;
-        }
-        uVar5 = uVar5 + 1;
-      } while (uVar5 < D_003281E0);
+  extern unsigned int D_003281E0;
+  extern char **D_003281D8;
+  char *func_00116A90(int, int, int);
+  char **new_var;
+  char **func_00116E50(char **, int, int, int);
+  unsigned long new_var2;
+  unsigned int i;
+  unsigned int slot;
+  char **tbl;
+  char *p;
+  char *d;
+  char c;
+  char **new_var3;
+  for (;;)
+  {
+    new_var3 = D_003281D8;
+    slot = (unsigned int) (-1);
+    for (i = 0; i < D_003281E0; i++)
+    {
+      if (new_var3[i] == 0)
+      {
+        slot = i;
+        break;
+      }
     }
-    D_003281D8 = func_00116E50(D_003281D8,D_003281E0 * 4 + 0x28,1,1);
+
+    if (slot != ((unsigned int) (-1)))
+    {
+      break;
+    }
+    D_003281D8 = func_00116E50(D_003281D8, (2 * (D_003281E0 * 2)) + 0x28, 1, 1);
     D_003281E0 = D_003281E0 + 10;
-  } while( true );
+  }
+
+  p = func_00116A90(0x14c, 1, 1);
+  tbl = D_003281D8;
+  tbl[slot] = p;
+  d = p;
+  do
+  {
+    c = *name;
+    name++;
+    *d = c;
+    d++;
+  }
+  while (c != 0);
+  {
+    int sum = 0;
+    char *q;
+    d = tbl[slot];
+    c = *d;
+    while (c != 0)
+    {
+      sum += c;
+      q = d + 1;
+      new_var2 = *q;
+      d++;
+      c = new_var2;
+    }
+
+ if (1) { } if (1) { } if (1) { }
+    new_var = &tbl[slot];
+    *((int *) ((*new_var) + 0x20)) = sum;
+  }
+  *((int *) (tbl[slot] + 0x24)) = arg;
+  *((int *) (tbl[slot] + 0x138)) = 0;
+  *((int *) (tbl[slot] + 0x13c)) = 0;
+  *((int *) (tbl[slot] + 0x140)) = 0;
+  *((int *) (tbl[slot] + 0x144)) = 0;
+  *((int *) (tbl[slot] + 0x148)) = 0;
+  *((int *) (tbl[slot] + 0x28)) = 0;
 }

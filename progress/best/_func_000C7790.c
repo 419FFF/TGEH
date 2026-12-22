@@ -1,22 +1,22 @@
-/* _func_000C7790: the closest attempt so far, 36.4% match, by autopilot; it belongs in src/auto/text_000C6D70.cpp */
+/* _func_000C7790: the closest attempt so far, 51.4% match, by autopilot; it belongs in src/auto/text_000C6D70.cpp */
 
 void func_000C7790(float *param_1, float *param_2, float param_3, float param_4, int param_5, float param_6, float param_7, undefined4 param_8)
 {
   int func_0012E7B0(...);
-  extern undefined4 D_001D27B8;
-  extern undefined4 D_001D27B0;
+  extern float D_001D27B8;
+  extern float D_001D27B0;
   int func_0012EE00(...);
   int func_0012EA60(...);
   int func_001378E0(...);
   extern undefined4 D_001D6784;
-  int func_00131230(...);
-  int func_00131250(...);
+  float func_00131230(float);
+  float func_00131250(float);
   int func_00137A20(...);
   extern undefined4 D_00332738;
   extern undefined4 D_0033273C;
   extern undefined4 D_00332740;
   int func_00137A70(...);
-  extern undefined4 D_001D2C00;
+  extern float D_001D2C00;
   int func_00137A90(...);
   extern undefined4 D_003160A0;
   extern undefined4 D_003160A4;

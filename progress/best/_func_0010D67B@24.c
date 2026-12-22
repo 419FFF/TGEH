@@ -1,4 +1,4 @@
-/* _func_0010D67B@24: the closest attempt so far, 7.2% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_0010D67B.cpp */
+/* _func_0010D67B@24: the closest attempt so far, 5.3% match, by claude-sonnet-5-5-low-1; it belongs in src/auto/text_0010D67B.cpp */
 
 int __stdcall func_0010D67B(unsigned flags, int base, unsigned reserve, unsigned commit, int lock, void *params)
 {

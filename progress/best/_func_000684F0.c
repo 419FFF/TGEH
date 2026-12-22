@@ -1,4 +1,4 @@
-/* _func_000684F0: the closest attempt so far, 74.6% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_00067B40.cpp */
+/* _func_000684F0: the closest attempt so far, 73.0% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_00067B40.cpp */
 
 void func_000684F0(void) {
  extern unsigned char D_002F7F00,D_002F7F02,D_002F7F03,D_002F7EF8;

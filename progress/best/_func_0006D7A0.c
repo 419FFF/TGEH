@@ -1,4 +1,4 @@
-/* _func_0006D7A0: the closest attempt so far, 79.7% match, by codex-gpt-6.2-astra-medium-1; it belongs in src/auto/text_0006D7A0.cpp */
+/* _func_0006D7A0: the closest attempt so far, 91.8% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_0006D7A0.cpp */
 
 void func_0006D7A0(int param_1, int *param_2, uint *param_3)
 {
@@ -29,17 +29,16 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
     int *mtx; float d[3]; int base; int size[3]; int pos[3];
     List *list; uint flags; int speed; char hit; int owner;
   };
-  __m128 dummy = _mm_setzero_ps();
   struct { int rem[3]; float pt[4]; } work;
   List local;
   int target[3];
-  int saved[16];
+  __declspec(align(16)) int saved[16];
   int dir[3];
   int *pos;
   float v[3];
-  int speed;
-  float step;
+  struct { float box[3]; int speed; } move;
   float len;
+  float step;
   List *list;
 
   param_3[0x10] = 0;
@@ -59,33 +58,32 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
   }
   pos = param_2 + 0xc;
   func_0012E5F0(target, v, pos);
-  speed = param_3[0x54];
-  if (speed == 0) speed = 5;
+  move.speed = param_3[0x54];
+  if (move.speed == 0) move.speed = 5;
   len = func_0012E940(v);
-  if (len > D_001D314C) {
+  if (!(len <= D_001D314C)) {
     int n;
     int j;
-    func_0012ED20(dir, v, D_001D27B0 / len);
+    func_0012ED20(dir, v, (double)D_001D27B0 / len);
     if (param_3[0] & 0x200) {
-      int inv[16];
-      int omtx[16];
+      __declspec(align(16)) int inv[16];
+      __declspec(align(16)) int omtx[16];
       int opos[3];
-      int opt[3];
-      int mtx[16];
-      float box[3];
+      int opt[4];
+      __declspec(align(16)) int mtx[16];
       int i;
       *(int *)&step = *(int *)(param_1 + 0xf8);
       func_00110060(*(int *)(param_1 + 0x2c), mtx);
       *(int *)&work.pt[0] = *(int *)(param_1 + 0xe8);
       work.pt[1] = *(float *)(param_1 + 0xec);
       *(int *)&work.pt[2] = *(int *)(param_1 + 0xf0);
-      work.pt[1] += v[1] * 0.5f;
+      work.pt[1] += (double)v[1] * 0.5f;
       func_0012F7A0(work.pt, mtx);
       mtx[12] = *(int *)&work.pt[0]; mtx[13] = *(int *)&work.pt[1]; mtx[14] = *(int *)&work.pt[2];
-      ((int *)box)[0] = *(int *)(param_1 + 0xf4);
-      ((int *)box)[1] = *(int *)(param_1 + 0xf8);
-      ((int *)box)[2] = *(int *)(param_1 + 0xfc);
-      box[1] += func_00131210(v[1] * 0.5f);
+      ((int *)move.box)[0] = *(int *)(param_1 + 0xf4);
+      ((int *)move.box)[1] = *(int *)(param_1 + 0xf8);
+      ((int *)move.box)[2] = *(int *)(param_1 + 0xfc);
+      move.box[1] += func_00131210((double)v[1] * 0.5f);
       func_0012F310(inv, mtx);
       for (i = 0; i < list->count; i++) {
         Entry *e = &list->e[i];
@@ -105,7 +103,7 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
           omtx[13] = opt[1];
           omtx[14] = opt[2];
           func_0012F250(mtx, omtx, inv);
-          if (!func_00112250(box, mtx, opos)) {
+          if (!func_00112250(move.box, mtx, opos)) {
             *e = list->e[list->count - 1];
             list->count--;
             i--;
@@ -114,7 +112,7 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
       }
     } else {
       float *s = (float *)(param_1 + 0xf4);
-      float m = s[0];
+      double m = s[0];
       int i = 1;
       do {
         if (m > s[i])
@@ -124,19 +122,19 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
       step = m;
     }
     func_0012ECA0(dir, step);
-    n = (int)(len / step);
+    n = (int)((double)len / step);
     func_0012EB70(work.rem, v);
-    func_0012ECA0(work.rem, len - n * step);
+    func_0012ECA0(work.rem, len - n * (double)step);
     for (j = 0; j != n + 1; j++) {
-      float d[3];
+      int *d = (int *)move.box;
       Params p;
       if (j < n) {
-        d[0] = ((float *)dir)[0]; d[1] = ((float *)dir)[1]; d[2] = ((float *)dir)[2];
+        d[0] = dir[0]; d[1] = dir[1]; d[2] = dir[2];
       } else {
-        d[0] = ((float *)work.rem)[0]; d[1] = ((float *)work.rem)[1]; d[2] = ((float *)work.rem)[2];
+        d[0] = work.rem[0]; d[1] = work.rem[1]; d[2] = work.rem[2];
         if (func_0012E9D0(work.rem) == D_001D27B8) continue;
       }
-      p.d[0] = d[0];
+      ((int *)p.d)[0] = d[0];
       p.size[0] = *(int *)(param_1 + 0xf4);
       p.size[1] = *(int *)(param_1 + 0xf8);
       p.size[2] = *(int *)(param_1 + 0xfc);
@@ -144,13 +142,13 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
       p.pos[1] = *(int *)(param_1 + 0xec);
       p.pos[2] = *(int *)(param_1 + 0xf0);
       p.mtx = param_2;
-      p.d[1] = d[1];
-      p.d[2] = d[2];
+      ((int *)p.d)[1] = d[1];
+      ((int *)p.d)[2] = d[2];
       p.flags = param_3[4];
       p.owner = param_1;
       p.list = list;
       p.base = param_1 + 0xa0;
-      p.speed = speed;
+      p.speed = move.speed;
       p.hit = 0;
       func_0006C850(param_3, &p);
       if (p.hit) param_3[0x10] |= 0x20;
@@ -165,12 +163,12 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
     p.pos[0] = *(int *)(param_1 + 0xe8);
     p.pos[1] = *(int *)(param_1 + 0xec);
     p.pos[2] = *(int *)(param_1 + 0xf0);
-    p.flags = param_3[4];
-    p.owner = param_1;
     p.mtx = param_2;
+    p.owner = param_1;
+    p.flags = param_3[4];
     p.list = list;
     p.base = param_1 + 0xa0;
-    p.speed = speed;
+    p.speed = move.speed;
     p.hit = 0;
     func_0006C850(param_3, &p);
     if (p.hit) param_3[0x10] |= 0x20;

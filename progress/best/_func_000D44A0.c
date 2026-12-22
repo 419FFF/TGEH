@@ -1,221 +1,141 @@
-/* _func_000D44A0: the closest attempt so far, 0.0% match, by autopilot; it belongs in src/auto/text_000D3A60.cpp */
+/* _func_000D44A0: the closest attempt so far, 85.5% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_000D3A60.cpp */
 
 void func_000D44A0(void)
 {
-  extern undefined D_0031B7C8;
-  int func_00110060(...);
-  extern undefined4 D_0031ACB0;
-  extern undefined4 D_001D35FC;
-  extern undefined D_0031B3DC;
-  int func_0012E5F0(...);
-  extern undefined4 D_001D2C00;
-  int func_0012FE20(...);
-  extern undefined4 D_0031B7CC;
-  int func_0012E590(...);
-  int func_0012E6D0(...);
-  int func_0012EB70(...);
-  int func_0012E940(...);
-  int func_0012ECA0(...);
-  extern undefined D_0031ADB8;
-  int func_001031C0(...);
-  extern undefined4 D_0031ACB4;
-  extern undefined D_001DADD4;
-  int func_00103990(...);
-  extern undefined D_0031ADAC;
-  int func_0009A880(...);
-  int func_0009A8A0(...);
-  extern undefined4 D_001DADD0;
-  extern undefined4 D_001D31C8;
-  extern undefined4 D_001D411C;
-  extern undefined4 D_0031ADB4;
-  extern undefined D_0031AD9C;
-  extern undefined4 D_00307DC8;
-  extern undefined4 D_0031B7C4;
-  int func_00131210(...);
-  extern undefined4 D_0031AD40;
-  extern undefined4 D_001DADB0;
-  extern undefined4 D_001D35F8;
-  extern undefined4 D_0031ADA0;
-  int func_0012F610(...);
-  extern undefined D_0031AD10;
-  extern undefined4 D_001DADAC;
-  extern undefined4 D_001D27B8;
-  extern undefined4 D_001D2BB4;
-  int func_000D2ED0(...);
-  extern undefined D_001DADC0;
-  extern undefined D_001DADB4;
-  int func_001105E0(...);
-  int func_00110000(...);
-  undefined4 *puVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  bool bVar5;
-  uint uVar6;
-  undefined4 uVar7;
-  undefined4 *puVar8;
-  undefined4 *puVar9;
-  float *pfVar10;
-  longdouble lVar11;
-  longdouble lVar12;
-  undefined4 local_d0;
-  float local_cc;
-  undefined4 local_c8;
-  undefined4 local_c4;
-  undefined4 local_c0;
-  undefined4 local_bc;
-  undefined1 local_b8 [12];
-  undefined4 local_ac;
-  undefined4 local_a8;
-  undefined4 local_a4;
-  undefined1 local_a0 [48];
-  undefined4 local_70;
-  float local_6c;
-  undefined4 local_68;
-  undefined1 local_5c [12];
-  undefined1 local_50 [48];
-  float local_20;
-  float local_1c;
-  
-  bVar5 = false;
-  D_0031B7C8 = '\0';
-  func_00110060(D_0031ACB0,local_50);
-  fVar3 = local_1c - D_001D35FC;
-  puVar9 = (undefined4 *)((undefined *)&D_0031B3DC);
-  do {
-    puVar1 = puVar9 + -7;
-    func_00110060(puVar9[-7],local_a0);
-    func_0012E5F0(&local_d0,0x3f80,puVar9 + -5);
-    switch(*(undefined1 *)(puVar9 + -6)) {
+  extern int D_0031ACB0, D_0031ACB4, D_00307DC8, D_0031B7C4, D_0031ADB4;
+  extern char D_0031B7C8, D_0031ADB8, D_0031AD9C;
+  extern char D_0031B3DC[], D_0031B7DC[];
+  extern float D_001D35FC, D_0031AD40, D_001D2C00, D_0031B7CC, D_0031ADAC[], D_001DADD0, D_001D31C8, D_001D411C;
+  extern float D_001DADB0, D_001D35F8, D_0031ADA0, D_001DADAC, D_001D27B8, D_001D2BB4;
+  extern char D_0031AD10[], D_001DADD4[], D_001DADC0[], D_001DADB4[];
+  int func_00110060(int, float *);
+  void func_0012E5F0(Vec3_000D44A0 *, float *, Vec3_000D44A0 *);
+  void func_0012FE20(float *, float, float, float);
+  void func_0012E590(Vec3_000D44A0 *, Vec3_000D44A0 *);
+  void func_0012E6D0(Vec3_000D44A0 *, Vec3_000D44A0 *, Vec3_000D44A0 *);
+  float func_0012EB70(Vec3_000D44A0 *, Vec3_000D44A0 *);
+  float func_0012E940(Vec3_000D44A0 *);
+  void func_0012ECA0(Vec3_000D44A0 *, float);
+  int func_001031C0(int, char *);
+  void func_00103990(int, int);
+  unsigned int func_0009A880(void);
+  float func_0009A8A0(void);
+  float func_00131210(float);
+  void func_0012F610(Vec3_000D44A0 *, char *);
+  void func_000D2ED0(Piece_000D44A0 *, float *);
+  void func_001105E0(int, float *, int);
+  void func_00110000(int);
+  __m128 aligned = _mm_setzero_ps();
+  float camera[16];
+  float world[16];
+  Vec3_000D44A0 local, last, diff, dir, push;
+  float limit, len, t;
+  float *r;
+  char moved;
+  char *q;
+  Piece_000D44A0 *p;
+
+  D_0031B7C8 = 0;
+  moved = 0;
+  func_00110060(D_0031ACB0, camera);
+  limit = camera[13] - D_001D35FC;
+  for (q = D_0031B3DC; q < D_0031B3DC + 0x400; q += sizeof(Piece_000D44A0)) {
+    p = (Piece_000D44A0 *)(q - 0x1c);
+    func_00110060(p->handle, world);
+    func_0012E5F0(&local, &D_0031AD40, &p->pos);
+    switch (p->state) {
     case 0:
-      puVar9[-2] = 0;
-      puVar9[-1] = 0;
-      *puVar9 = 0;
+      p->vel.x = p->vel.y = p->vel.z = 0.0f;
       break;
     case 1:
-      fVar4 = ((float)puVar9[4] - (float)puVar9[1]) * D_001D2C00 + (float)puVar9[1];
-      puVar9[1] = fVar4;
-      func_0012FE20(local_a0,fVar4,puVar9[2],puVar9[3]);
-      local_c4 = 0;
-      local_c0 = 0;
-      local_bc = D_0031B7CC;
-      func_0012E590(puVar9 + -2,&local_c4);
-      func_0012E6D0(local_5c,&local_d0,&local_70);
-      func_0012EB70(local_b8,local_5c);
-      lVar12 = (longdouble)func_0012E940(puVar9 + -2);
-      func_0012ECA0(local_b8,(float)lVar12);
-      func_0012E590(&local_70,local_b8);
-      func_0012E6D0(local_b8,&local_d0,&local_70);
-      lVar12 = (longdouble)func_0012E940(local_b8);
-      lVar11 = (longdouble)func_0012E940(local_5c);
-      if (lVar11 < (longdouble)(float)lVar12) {
-        D_0031ADB8 = D_0031ADB8 + '\x01';
-        *(undefined1 *)(puVar9 + -6) = 2;
-        uVar7 = func_001031C0(D_0031ACB4,((undefined *)&D_001DADD4),0);
-        func_00103990(uVar7);
-        pfVar10 = (float *)((undefined *)&D_0031ADAC);
-        do {
-          uVar6 = func_0009A880();
-          if ((uVar6 & 1) == 0) {
-            lVar12 = (longdouble)func_0009A8A0();
-            lVar12 = lVar12 * (longdouble)D_001DADD0 - (longdouble)D_001D31C8;
-          }
-          else {
-            lVar12 = (longdouble)func_0009A8A0();
-            lVar12 = lVar12 * (longdouble)D_001D411C + (longdouble)D_001D31C8;
-          }
-          *pfVar10 = (float)lVar12;
-          pfVar10 = pfVar10 + 1;
-        } while ((int)pfVar10 < 0x43e0);
+      t = (p->targetAngle - p->angle) * D_001D2C00 + p->angle;
+      p->angle = t;
+      func_0012FE20(world, t, p->axisY, p->axisZ);
+      push.x = 0.0f;
+      push.y = 0.0f;
+      push.z = D_0031B7CC;
+      func_0012E590(&p->vel, &push);
+      func_0012E6D0(&diff, &local, &last);
+      func_0012EB70(&dir, &diff);
+      func_0012ECA0(&dir, func_0012E940(&p->vel));
+      func_0012E590(&last, &dir);
+      func_0012E6D0(&dir, &local, &last);
+      len = func_0012E940(&dir);
+      if (func_0012E940(&diff) < len) {
+        D_0031ADB8++;
+        p->state = 2;
+        func_00103990(func_001031C0(D_0031ACB4, D_001DADD4), 0);
+        for (r = D_0031ADAC; r < (float *)&D_0031ADB4; r++) {
+          if (func_0009A880() & 1)
+            *r = func_0009A8A0() * D_001D411C + D_001D31C8;
+          else
+            *r = func_0009A8A0() * D_001DADD0 - D_001D31C8;
+        }
         D_0031ADB4 = 0;
-        local_70 = local_d0;
-        local_6c = local_cc;
-        local_68 = local_c8;
-        bVar5 = true;
+        last = local;
+        moved = 1;
       }
       break;
     case 2:
-      *(undefined1 *)(puVar9 + -6) = 3;
+      p->state = 3;
+      break;
+    case 6:
+      if (last.y < limit) {
+        func_000D2ED0(p, world);
+        moved = 1;
+        func_00103990(func_001031C0(D_0031ACB4, D_001DADC0), 0);
+        break;
+      }
+      push.x = 0.0f;
+      push.y = -4.0f;
+      push.z = 0.0f;
+      func_0012E590(&p->vel, &push);
+      func_0012E590(&last, &p->vel);
+      break;
+    case 7:
+      if (last.y < limit) {
+        p->state = 0;
+        func_00103990(func_001031C0(D_0031ACB4, D_001DADB4), 0);
+        break;
+      }
+      dir.x = 0.0f;
+      dir.y = -12.0f;
+      dir.z = 0.0f;
+      func_0012E590(&p->vel, &dir);
+      func_0012E590(&last, &p->vel);
       break;
     case 3:
-      if (D_0031AD9C == '\0') {
-        if (D_00307DC8 != D_0031B7C4) {
-          D_0031ADB8 = D_0031ADB8 + -1;
-          D_0031B7C4 = D_00307DC8;
-          lVar12 = (longdouble)func_00131210(D_0031AD40 - (local_20 - D_001DADB0));
-          if ((longdouble)D_001D35F8 <= lVar12) {
-            puVar9[-2] = -D_0031ADA0;
-            puVar9[-1] = 0;
-            *puVar9 = 0xc2c80000;
-            func_0012F610(puVar9 + -2,((undefined *)&D_0031AD10));
-            *(undefined1 *)(puVar9 + -6) = 7;
-          }
-          else {
-            puVar9[-2] = 0;
-            puVar9[-1] = 0;
-            *puVar9 = 0;
-            *(undefined1 *)(puVar9 + -6) = 6;
-          }
+      if (D_0031AD9C) {
+        last = local;
+      } else if (D_00307DC8 != D_0031B7C4) {
+        t = camera[12] - D_001DADB0;
+        D_0031ADB8--;
+        D_0031B7C4 = D_00307DC8;
+        if (func_00131210(D_0031AD40 - t) < D_001D35F8) {
+          p->vel.x = p->vel.y = p->vel.z = 0.0f;
+          p->state = 6;
+        } else {
+          p->vel.x = -D_0031ADA0;
+          *(int *)&p->vel.y = 0;
+          *(int *)&p->vel.z = 0xc2c80000;
+          func_0012F610(&p->vel, D_0031AD10);
+          p->state = 7;
         }
-      }
-      else {
-        local_70 = local_d0;
-        local_6c = local_cc;
-        local_68 = local_c8;
       }
       break;
     case 4:
       break;
     case 5:
-      fVar4 = D_001DADAC;
-      if ((float)puVar9[7] < D_001D27B8) {
-        fVar4 = D_001D2BB4;
-      }
-      fVar2 = (float)puVar9[8];
-      puVar9[8] = fVar4 + fVar2;
-      fVar4 = fVar4 + fVar2 + (float)puVar9[7];
-      puVar9[7] = fVar4;
-      func_0012FE20(local_a0,0,0,fVar4);
-      D_0031B7C8 = D_0031B7C8 + '\x01';
-      break;
-    case 6:
-      if (fVar3 <= local_6c) {
-        local_c4 = 0;
-        local_c0 = 0xc0800000;
-        local_bc = 0;
-        puVar8 = &local_c4;
-LAB_00002d27:
-        func_0012E590(puVar9 + -2,puVar8);
-        func_0012E590(&local_70,puVar9 + -2);
-      }
-      else {
-        func_000D2ED0(puVar1,local_a0);
-        bVar5 = true;
-        uVar7 = func_001031C0(D_0031ACB4,((undefined *)&D_001DADC0),0);
-        func_00103990(uVar7);
-      }
-      break;
-    case 7:
-      if (fVar3 <= local_6c) {
-        local_ac = 0;
-        local_a8 = 0xc1400000;
-        local_a4 = 0;
-        puVar8 = &local_ac;
-        goto LAB_00002d27;
-      }
-      *(undefined1 *)(puVar9 + -6) = 0;
-      uVar7 = func_001031C0(D_0031ACB4,((undefined *)&D_001DADB4),0);
-      func_00103990(uVar7);
+      p->spinSpeed = (p->spin < D_001D27B8 ? D_001D2BB4 : D_001DADAC) + p->spinSpeed;
+      p->spin = p->spinSpeed + p->spin;
+      func_0012FE20(world, 0.0f, 0.0f, p->spin);
+      D_0031B7C8++;
       break;
     default:
-      goto switchD_00002ac0_default;
+      return;
     }
-    func_001105E0(*puVar1,local_a0,0);
-    if (bVar5) {
-      func_00110000(*puVar1);
-    }
-    puVar9 = puVar9 + 0x10;
-  } while ((int)puVar9 < 0x41c8);
-switchD_00002ac0_default:
-  return;
+    func_001105E0(p->handle, world, 0);
+    if (moved)
+      func_00110000(p->handle);
+  }
 }

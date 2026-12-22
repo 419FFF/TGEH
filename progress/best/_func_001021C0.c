@@ -1,4 +1,4 @@
-/* _func_001021C0: the closest attempt so far, 86.2% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00101A10.cpp */
+/* _func_001021C0: the closest attempt so far, 91.7% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00101A10.cpp */
 
 Obj21C0 *__cdecl _func_001021C0(char *param_1, Obj21C0 *param_2, unsigned int param_3)
 {

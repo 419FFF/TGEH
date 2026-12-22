@@ -1,12 +1,13 @@
-/* _func_0005DDA0: the closest attempt so far, 79.1% match, by codex-gpt-6-luna-medium-3; it belongs in src/auto/text_0005CFA0.cpp */
+/* _func_0005DDA0: the closest attempt so far, 97.7% match, by claude-opus-5-5-low-3; it belongs in src/auto/text_0005DB00.cpp */
 
 void func_0005DDA0(void) {
- extern int D_002EEF08,D_002EEF10,D_002EEF14; extern float D_002EEE98,D_002EEEA8,D_001D31C8,D_002EEF0C,D_001D314C,D_002EEED0;
- int func_00060B60(...); int a[8]; double q;
- q=(double)D_002EEEA8+D_002EEE98+D_001D31C8;
- a[0]=D_002EEF08; a[2]=D_002EEF10; a[3]=D_002EEF14; a[4]=D_002EEF08; a[5]=D_002EEF10; a[6]=D_002EEF14;
- *(float *)&a[1]=(float)q;
- func_00060B60(&a[4],&a[0],&a[0]);
- q=((double)D_002EEEA8+D_002EEE98-D_002EEF0C)*D_001D314C+D_002EEED0;
- D_002EEED0=(float)q;
+ struct V4 { float x, y, z, w; };
+ extern float D_002EEF08,D_002EEF10,D_002EEF14; extern float D_002EEE98,D_002EEEA8,D_002EEF0C,D_002EEED0;
+ int func_00060B60(...); V4 a, b;
+ b.x=D_002EEF08; b.z=D_002EEF10; b.w=D_002EEF14;
+ a.x=D_002EEF08; a.z=D_002EEF10; a.w=D_002EEF14;
+ b.y=D_002EEEA8+D_002EEE98+10.0f; a.y=D_002EEE98;
+ V4 *p=&a;
+ func_00060B60(&b,p,p);
+ D_002EEED0+=(D_002EEEA8+p->y-D_002EEF0C)*0.01f;
 }

@@ -1,7 +1,6 @@
-/* _func_0013CB60: the closest attempt so far, 93.5% match, by claude-opus-5-5-xhigh-4; it belongs in src/auto/text_0013CB60.cpp */
+/* _func_0013CB60: the closest attempt so far, 99.9% match, by claude-opus-5-6-low-1; it belongs in src/auto/text_0013CB60.cpp */
 
-void func_0013CB60(float left, float right) {
-    int *pad;
+static __declspec(noinline) void func_0013CB60(float left, float right, int *pad = 0) {
     struct { unsigned long dwStatus; void *hEvent; unsigned char Reserved[58]; unsigned short wLeft; unsigned short wRight; } feedback;
     if (pad && pad[0x1e]) {
         if (left < D_001D27B8) left = 0.0f; else if (left > D_001D27B0) left = 1.0f;

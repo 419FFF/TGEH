@@ -1,4 +1,4 @@
-/* _func_001026A0: the closest attempt so far, 78.2% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_00101A10.cpp */
+/* _func_001026A0: the closest attempt so far, 81.4% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_00101A10.cpp */
 
 void func_001026A0(int param_1)
 {
@@ -21,10 +21,8 @@ void func_001026A0(int param_1)
         }
       }
     }
-    if (*(int *)(param_1 + 0xb8) == 0) {
-      ((Fl *)(param_1 + 0xb6))->b5 = 0;
-    } else {
-      func_001287D0(*(int *)(param_1 + 0xb8), 0, D_00324D44);
+    if (int handle = *(int *)(param_1 + 0xb8)) {
+      func_001287D0(handle, 0, D_00324D44);
       iVar2 = 0;
       puVar3 = (int *)(param_1 + 0xbc);
       do {
@@ -35,6 +33,8 @@ void func_001026A0(int param_1)
         puVar3++;
       } while (iVar2 < 4);
       ((Fl *)(param_1 + 0xb6))->b5 = 1;
+    } else {
+      ((Fl *)(param_1 + 0xb6))->b5 = 0;
     }
     ((Fl *)(param_1 + 0xb6))->b4 = 0;
     if (D_00324D24 != 0) {

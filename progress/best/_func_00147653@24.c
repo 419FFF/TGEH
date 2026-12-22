@@ -1,4 +1,4 @@
-/* _func_00147653@24: the closest attempt so far, 88.7% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_001473F4.cpp */
+/* _func_00147653@24: the closest attempt so far, 91.6% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_001473F4.cpp */
 
 unsigned int __stdcall func_00147653(char *name, int arg2, int mode, unsigned int flags, char *outbuf, unsigned int outlen)
 {

@@ -1,28 +1,41 @@
-/* _func_0012EE40: the closest attempt so far, 61.2% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_0012DFD0.cpp */
+/* _func_0012EE40: the closest attempt so far, 85.1% match, by deep-permuter; it belongs in src/auto/text_0012DFD0.cpp */
 
-float func_0012EE40(float *a, float *d, float *c)
+float func_0012EE40(const volatile V3 *a, const V3 *d, const volatile V3 *c)
 {
   extern float D_001D27B8;
-  float dx = c[0] - a[0];
-  float dot = (c[2] - a[2]) * d[2] + (c[1] - a[1]) * d[1] + dx * d[0];
+  float dx = c->x - a->x;
+  float dy = c->y - a->y;
+  float dz = c->z - a->z;
+  float dot = ((dz * d->z) + (dy * d->y)) + (dx * d->x);
   float len2;
   float t;
-  float dy, dz;
-  if (dot <= D_001D27B8) {
-    dz = c[2] - a[2];
-    dy = c[1] - a[1];
-    return dz * dz + dy * dy + dx * dx;
+  if (dot <= D_001D27B8)
+  {
+    dz = c->z - a->z;
+    dy = c->y - a->y;
+    return ((dx * dx) + (dy * dy)) + (dz * dz);
   }
-  len2 = d[2] * d[2] + d[1] * d[1] + d[0] * d[0];
-  if (len2 <= dot) {
-    dz = c[2] - (a[2] + d[2]);
-    dy = c[1] - (a[1] + d[1]);
-    dx = c[0] - (a[0] + d[0]);
-    return dz * dz + dy * dy + dx * dx;
+  len2 = ((d->x * d->x) + (d->y * d->y)) + ((d->z * 1.0f) * d->z);
+  if (len2 <= dot)
+  {
+    float px = a->x + d->x;
+    float py = d->y + a->y;
+    float pz = d->z + a->z;
+    dz = c->z - pz;
+    t = dot / len2;
+    dy = c->y - py;
+    dx = c->x - px;
+    D_001D27B8 = dz * dz;
+    return (D_001D27B8 + (dy * dy)) + (dx * dx);
   }
   t = dot / len2;
-  dz = c[2] - (t * d[2] + a[2]);
-  dy = c[1] - (t * d[1] + a[1]);
-  dx = c[0] - (t * d[0] + a[0]);
-  return dx * dx + dz * dz + dy * dy;
+  {
+    float px = (t * d->x) + a->x;
+    float py = (t * d->y) + a->y;
+    float pz = (t * d->z) + a->z;
+    dz = c->z - pz;
+    dy = c->y - py;
+    dx = c->x - px;
+    return ((dy * dy) + (dz * dz)) + (dx * dx);
+  }
 }
