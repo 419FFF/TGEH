@@ -9,9 +9,8 @@ short __ftol2(...);
 int __stdcall func_001CD3AF(int,void*);
 int __stdcall func_00109CF3(int,int);
 
-void func_0013CB60(float left, float right) {
-    int *pad;
-    struct { unsigned long dwStatus; void *hEvent; unsigned char Reserved[58]; unsigned short wLeft; unsigned short wRight; } feedback;
+static __declspec(noinline) void func_0013CB60(float left, float right, int *pad = 0) {
+    struct XINPUT_FEEDBACK_ { unsigned long dwStatus; void *hEvent; unsigned char Reserved[58]; unsigned short wLeft; unsigned short wRight; } feedback;
     if (pad && pad[0x1e]) {
         if (left < D_001D27B8) left = 0.0f; else if (left > D_001D27B0) left = 1.0f;
         if (right < D_001D27B8) right = 0.0f; else if (right > D_001D27B0) right = 1.0f;
@@ -113,7 +112,10 @@ if(*(int*)(b+0x78)) *p|=1; else *p&=~1u;
 
 void func_0013D030(int *p, int mode, float value) { extern float D_001D6138; int *q = (int*)p[10]; double d = (double)value * D_001D6138; if (mode == 1) { func_0013CB60(0, (float)d); return; } func_0013CB60((float)d, (float)d); }
 
-void func_0013D070(int p) { int func_0013CB60(...); volatile int *q=(int*)((char*)p+0x28); int keep=*q; func_0013CB60(0,0); if(keep==-1) return; }
+void func_0013D070(int *param_1)
+{
+  func_0013CB60(0.0f, 0.0f, (int *)param_1[10]);
+}
 
 int func_0013D090(void) {
     return 12;
@@ -241,54 +243,68 @@ if(rows>0) do {
 } while(row<rows);
 }
 #pragma optimize("", on)
-int _func_0013D400(uint param_1, int param_2, uint *param_3, int param_4, uint param_5)
+int __fastcall func_0013D400(char (*verts)[4], int idx, void *sp, unsigned short *tris, unsigned int limit)
 {
-  char local_buffer[68];
-  uint uVar6 = 0;
-  uint *puVar7 = (uint *)param_3;
-  int iVar3;
-
-  // Copy data from puVar7 to local_buffer
-  for (iVar3 = 0x10; iVar3 != 0; iVar3--) {
-    *(uint *)(local_buffer + (iVar3 * 4)) = *puVar7;
-    puVar7++;
+  struct S { char b[64]; short w; };
+  S tmp = *(S *)sp;
+  unsigned int n = 0;
+  char *p = (char *)sp;
+  int i;
+  for (i = 16; i != 0; i--) {
+    if (p[0]) n++;
+    if (p[1]) n++;
+    if (p[2]) n++;
+    if (p[3]) n++;
+    p += 4;
   }
-
-  // Calculate uVar6 (seems to be a character count or similar metric)
-  for (iVar3 = 0x10; iVar3 != 0; iVar3--) {
-    char *pcVar1 = local_buffer + (iVar3 * 4);
-    if (pcVar1[-1] != '\0') uVar6++;
-    if (*pcVar1 != '\0') uVar6++;
-    if (pcVar1[1] != '\0') uVar6++;
-    if (pcVar1[2] != '\0') uVar6++;
-  }
-
-  // Second loop: process data from param_4 and populate local_buffer
-  for (int iVar3_loop = 3; iVar3_loop >= 0; iVar3_loop--) {
-    uint *puVar5 = (uint *)(param_4 + (iVar3_loop * 6));
-    uint uVar2 = *puVar5;
-
-    for (int j = 0; j < 4; j++) {
-      // Mimicking the complex indexing structure observed in the assembly diff.
-      // This is a highly speculative attempt to match the pattern: [ebx+eax*0x4+j]
-      uint uVar4 = *(char *)(param_4 + (iVar3_loop * 6) + j);
-      if (uVar4 < 0x40 && local_buffer[uVar4] == '\0') {
-        local_buffer[uVar4] = '\x01';
-        uVar6++;
-      }
+  if (n <= limit) {
+    unsigned short *t = tris + idx * 3;
+    for (i = 3; i != 0; i--) {
+      unsigned short v = *t;
+      unsigned int k;
+      k = verts[v][0]; if (k < 64 && !tmp.b[k]) { n++; tmp.b[k] = 1; }
+      k = verts[v][1]; if (k < 64 && !tmp.b[k]) { n++; tmp.b[k] = 1; }
+      k = verts[v][2]; if (k < 64 && !tmp.b[k]) { n++; tmp.b[k] = 1; }
+      k = verts[v][3]; if (k < 64 && !tmp.b[k]) { n++; tmp.b[k] = 1; }
+      t++;
+    }
+    if (n <= limit) {
+      *(S *)sp = tmp;
+      return 1;
     }
   }
-
-  // Final copy back to param_3 (simple memory copy)
-  for (iVar3 = 0x10; iVar3 != 0; iVar3--) {
-    *(uint *)(param_3 + iVar3) = *(uint *)(local_buffer + iVar3 * 4);
-  }
-
-  return 1;
+  return 0;
 }
 
-void func_0013D500(short *p,unsigned int n) { int func_00116A90(...); int func_00116FB0(...); unsigned int bytes=n*6,i; short *tmp=(short*)func_00116A90(bytes,1,0); extern int D_0032519C[]; for(i=0;i<n;i++){unsigned int k=D_0032519C[i]*3; tmp[i*3]=p[k];tmp[i*3+1]=p[k+1];tmp[i*3+2]=p[k+2];} for(i=0;i<bytes;i++) ((unsigned char*)p)[i]=((unsigned char*)tmp)[i]; func_00116FB0(); }
+extern "C" void *memcpy(void *, const void *, unsigned int);
+#pragma intrinsic(memcpy)
+void func_0013D500(short *p, unsigned int n)
+{
+  int func_00116A90(...);
+  int func_00116FB0(...);
+  extern int D_0032519C[];
+  int new_var2;
+  char new_var3;
+  int *idx = D_0032519C;
+  unsigned int bytes = n * 6;
+  unsigned int i;
+  int new_var;
+  short *tmp = (short *) func_00116A90(bytes, 1, 0);
+  short *d = tmp;
+  for (i = 0; i < n; i++, d += 3)
+  {
+    d[new_var2] = p[idx[i] * 3];
+    d[1] = p[(idx[i] * 3) + 1];
+    new_var2 = 0;
+    new_var3 = 3;
+    new_var2 = idx[i];
+    new_var = (new_var2 * new_var3) + 2;
+    d[2] = p[new_var];
+  }
 
+  memcpy(p, tmp, bytes);
+  func_00116FB0(tmp);
+}
 void func_0013D590(int self, unsigned char *buf)
 {
     unsigned char mA[48], mB[64];
@@ -340,7 +356,7 @@ void func_0013D590(int self, unsigned char *buf)
         buf[i] = mB[(signed char)buf[i]];
 }
 
-void func_0013D750(int p,int *buf){unsigned short n=*(unsigned short*)(p+0x48);int *obj=*(int**)(p+0x24);unsigned char table[0x44];int i;for(i=0;i<0x40;i++)((int*)table)[i]=-1;*(unsigned short*)(table+0x40)=0xffff;unsigned int count=*(unsigned int*)((char*)obj+4);for(i=0;i<(int)count;i++)table[*((unsigned char*)obj+8+i)]=(unsigned char)i;for(i=0;i<(n<<2);i++)((unsigned char*)buf)[i]=table[((signed char*)buf)[i]];}
+void func_0013D750(int p,char *buf){unsigned int n=*(unsigned short*)(p+0x48)<<2;unsigned char *obj=*(unsigned char**)(p+0x24);unsigned char table[0x42];unsigned int i;memset(table,0xff,0x42);unsigned int count=*(unsigned int*)(obj+4);unsigned char *s=obj+8;for(i=0;i<count;i++){table[*s]=(unsigned char)i;s++;}for(i=0;i<n;i++)buf[i]=table[buf[i]];}
 
 void func_0013D7B0(int param_1, int param_2)
 {
