@@ -209,6 +209,18 @@ void func_000691E0(int param_1, int param_2, int param_3)
     }
 }
 
+static __declspec(noinline) void func_00068D10(float *src, float *dst) {
+ float x=src[0], y=src[1], z=src[2];
+ dst[0]=-x; dst[1]=-y; dst[2]=-z;
+ dst[3]=x; dst[4]=-y; dst[5]=-z;
+ dst[6]=x; dst[7]=y; dst[8]=-z;
+ dst[9]=-x; dst[10]=y; dst[11]=-z;
+ dst[12]=-x; dst[13]=-y; dst[14]=z;
+ dst[15]=x; dst[16]=-y; dst[17]=z;
+ dst[18]=x; dst[19]=y; dst[20]=z;
+ dst[21]=-x; dst[22]=y; dst[23]=z;
+}
+
 char func_001118C0(int, float *, float *, float *, float *, float *);
 char func_00069250(int param_1, float *param_2, unsigned int param_3, float *param_4)
 {
