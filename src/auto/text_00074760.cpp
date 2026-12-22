@@ -1,6 +1,7 @@
 /* 4 functions from 0x00074760 to 0x00075617, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "replace_string.h"
 
 extern unsigned char *D_00313BAC;
 extern float D_001D5704;
