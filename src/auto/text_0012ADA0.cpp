@@ -541,56 +541,49 @@ void _func_0012B930(char *o)
   *((unsigned char *) (o + 2)) |= 2;
 }
 
-void _func_0012BA40(int param_1, int *param_2, int *param_3, unsigned char param_4, int param_5, int param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned int *param_10, int *param_11, unsigned char *param_12, int *param_13, unsigned char param_14)
+void _func_0012BA40(int param_1, int *param_2, int *param_3, unsigned char param_4, int param_5, int param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, int *param_10, int *param_11, unsigned char *param_12, int *param_13, unsigned char param_14)
 {
-  int iVar2;
-  unsigned short *t = (unsigned short *)param_6;
+  struct Point { unsigned short tick; unsigned short value; };
+  Point *points = (Point *)param_6;
 
   if (*param_2 < param_5) {
-    if ((unsigned int)*param_3 == t[*param_2 * 2]) {
-      if (((param_4 & 4) != 0) && (*param_2 == param_7)) {
-        *param_2 = (unsigned int)param_8;
-        *param_3 = t[param_8 * 2];
+    if (*param_3 == points[*param_2].tick) {
+      if ((param_4 & 4) && *param_2 == param_7) {
+        *param_2 = param_8;
+        *param_3 = points[*param_2].tick;
       }
-      {
-        unsigned int a0 = t[*param_2 * 2];
-        unsigned int a2 = t[*param_2 * 2 + 1];
-        unsigned int a4 = t[*param_2 * 2 + 2];
-        unsigned int a6 = t[*param_2 * 2 + 3];
-        int lo = a2 << 16;
-        int hi = a6 << 16;
-        if (*param_2 == param_5 - 1) {
-          *param_10 = a2;
-          *param_12 = 1;
-          *(unsigned char *)(param_1 + 2) |= param_14;
-          return;
-        }
-        if ((((param_4 & 2) != 0) && (*param_2 == param_9)) && (*(char *)(param_1 + 0x61) == '\0')) {
-          *param_10 = a2;
-          *(unsigned char *)(param_1 + 2) |= param_14;
-          return;
-        }
-        iVar2 = a4 - a0;
-        if (iVar2 == 0) {
-          *param_13 = 0;
-          *param_11 = lo;
-          (*param_2)++;
-        }
-        else {
-          *param_13 = (hi - lo) / iVar2;
-          *param_11 = lo;
-          (*param_2)++;
-        }
+      int tick = points[*param_2].tick;
+      int value = points[*param_2].value;
+      int nextTick = points[*param_2 + 1].tick;
+      int nextValue = points[*param_2 + 1].value;
+      int start = value << 16;
+      int end = nextValue << 16;
+      if (*param_2 == param_5 - 1) {
+        *param_10 = value;
+        *param_12 = 1;
+        *(unsigned char *)(param_1 + 2) |= param_14;
+        return;
       }
+      if ((param_4 & 2) && *param_2 == param_9 && *(unsigned char *)(param_1 + 0x61) == 0) {
+        *param_10 = value;
+        *(unsigned char *)(param_1 + 2) |= param_14;
+        return;
+      }
+      int span = nextTick - tick;
+      if (span != 0)
+        *param_13 = (end - start) / span;
+      else
+        *param_13 = 0;
+      *param_11 = start;
+      (*param_2)++;
     }
     else {
-      *param_11 = *param_11 + *param_13;
+      *param_11 += *param_13;
     }
   }
-  *param_10 = (int)*(short *)((int)param_11 + 2);
+  *param_10 = *(short *)((int)param_11 + 2);
   (*param_3)++;
   *(unsigned char *)(param_1 + 2) |= param_14;
-  return;
 }
 
 void _func_0012BB70(Chan12BB70 *c, unsigned char cmd)
