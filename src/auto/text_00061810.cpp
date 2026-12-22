@@ -97,7 +97,7 @@ char _func_00061B20(void)
 
 void func_00061CA0(float *p1, float *p2, float *p3, float *p4, float *p5, float *p6)
 {
-  extern float g_cameraPosition, D_002EEE70, D_002EEE94, D_001D2B64, D_001D5444, D_001D27B8;
+  extern float g_cameraPosition, g_cameraLookAt, D_002EEE94, D_001D2B64, D_001D5444, D_001D27B8;
   extern int D_002EEF0C, D_002EEF10, D_002EEF14, D_002EEE74, D_002EEE78, D_002EEE7C;
   extern int D_002EEE98, D_002EEE9C, D_002EEEA0, D_00313B60, D_002EED64;
   extern float D_00307DB4, D_002EF4D8;
@@ -108,7 +108,7 @@ void func_00061CA0(float *p1, float *p2, float *p3, float *p4, float *p5, float 
   ((int *)p1)[1] = D_002EEF0C;
   ((int *)p1)[2] = D_002EEF10;
   ((int *)p1)[3] = D_002EEF14;
-  p2[0] = D_002EEE70;
+  p2[0] = g_cameraLookAt;
   ((int *)p2)[1] = D_002EEE74;
   ((int *)p2)[2] = D_002EEE78;
   ((int *)p2)[3] = D_002EEE7C;

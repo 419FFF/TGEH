@@ -86,9 +86,9 @@ void func_000632D0(void)
 void func_00063320(void) {
     extern int D_001E3B30;
     extern int g_cameraPosition;
-    extern int D_002EEE70;
+    extern int g_cameraLookAt;
     int func_0005D410(...);
-    func_0005D410(D_001E3B30, (int)&D_002EEE70, (int)&g_cameraPosition);
+    func_0005D410(D_001E3B30, (int)&g_cameraLookAt, (int)&g_cameraPosition);
 }
 
 void func_00063340(void) {

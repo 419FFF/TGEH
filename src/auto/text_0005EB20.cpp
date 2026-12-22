@@ -35,7 +35,7 @@ void camera_update(char param_1)
   extern float D_001D2BF4;
   extern float D_001D35F8;
   extern float D_001D27B0;
-  extern float D_002EEE70, D_002EEE74, D_002EEE78;
+  extern float g_cameraLookAt, D_002EEE74, D_002EEE78;
   void func_0012ECA0(float *, float);
   float func_0012E9B0(...);
   extern float D_001D333C;
@@ -147,15 +147,15 @@ void camera_update(char param_1)
     break;
   }
   if (param_1) {
-    func_0012ECA0(&D_002EEE70, scale);
-    func_0012E590(&D_002EEE70, out);
-    func_0012ECA0(&D_002EEE70, 1.0f / (scale + 1.0f));
+    func_0012ECA0(&g_cameraLookAt, scale);
+    func_0012E590(&g_cameraLookAt, out);
+    func_0012ECA0(&g_cameraLookAt, 1.0f / (scale + 1.0f));
   } else {
-    D_002EEE70 = out[0];
+    g_cameraLookAt = out[0];
     D_002EEE74 = out[1];
     D_002EEE78 = out[2];
   }
-  d[0] = g_cameraPosition - D_002EEE70;
+  d[0] = g_cameraPosition - g_cameraLookAt;
   d[1] = D_002EEF10 - D_002EEE78;
   if (func_0012E9B0(d) < (D_002EEF0C - D_002EEE74) * D_001D333C) {
     func_00011CB0(m1, D_002EEF30);
@@ -163,7 +163,7 @@ void camera_update(char param_1)
     m1[13] = D_002EEF0C;
     m1[14] = D_002EEF10;
   } else {
-    func_0005D480(m1, &D_002EEE70, &g_cameraPosition);
+    func_0005D480(m1, &g_cameraLookAt, &g_cameraPosition);
     func_00011CB0(D_002EEF30, m1);
   }
   func_001105E0(D_00313B60, m1, 1);
@@ -304,7 +304,7 @@ void func_0005F310(char param_1)
   int func_0012F610(...);
   int func_0012E590(...);
   int func_00130620(...);
-  extern undefined D_002EEE70;
+  extern undefined g_cameraLookAt;
   int func_001105E0(...);
   int func_00110420(...);
   int func_00110480(...);
@@ -392,7 +392,7 @@ store_n:
     D_002EEF14 = 0x3f800000;
     func_0012F610(&g_cameraPosition,local_50);
     func_0012E590(&g_cameraPosition,&D_002EEE94);
-    func_00130620(local_90,&g_cameraPosition,((undefined *)&D_002EEE70),0);
+    func_00130620(local_90,&g_cameraPosition,((undefined *)&g_cameraLookAt),0);
     ((int *)local_90)[13] = *(int *)&D_002EEF0C;
     ((int *)local_90)[14] = *(int *)&D_002EEF10;
     ((int *)local_90)[12] = *(int *)&g_cameraPosition;
@@ -497,7 +497,7 @@ void _func_0005F7D0(int param_1)
 {
   extern int _D_00313B60;
   int _func_00110420(...); int _func_001100A0(...); int _func_0012E5F0(...); int vec3_sub(...); int _func_0012E590(...); int _func_00110480(...);
-  extern char g_cameraPosition, _D_002EEE94, _D_002EEE70;
+  extern char g_cameraPosition, _D_002EEE94, g_cameraLookAt;
   int local_34;
   char local_30[16];
   char local_20[16];
@@ -513,7 +513,7 @@ void _func_0005F7D0(int param_1)
   _func_0012E590(_D_00313B60 + 0xb0,local_30);
   _func_0012E590(&g_cameraPosition,local_30);
   _func_0012E590(&_D_002EEE94,local_30);
-  _func_0012E590(&_D_002EEE70,local_30);
+  _func_0012E590(&g_cameraLookAt,local_30);
   _func_00110480(param_1,_D_00313B60,8);
 }
 
