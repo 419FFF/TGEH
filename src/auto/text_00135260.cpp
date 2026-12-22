@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <string.h>
+#include "render_state.h"
 
 struct TextureFormatHeader {
     unsigned flags;
