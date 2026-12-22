@@ -217,7 +217,6 @@ static __declspec(noinline) int func_000EDE10(int a)
    function of the game. */
 void func_000F3250_text(int a0)
 {
-  void __fastcall _func_000ED750(int a);
   switch (a0) {
   case 17: _func_000ED750(1); return;
   case 18: _func_000ED750(8); return;
