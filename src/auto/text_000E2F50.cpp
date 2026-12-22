@@ -15,33 +15,33 @@ void func_000E2F50(void)
   float func_00131230(float);
   int func_0005CCC0(...);
   int func_000B56D0(...);
+  int func_00103990(...);
   int func_00103210(...);
-  int sound_play(...);
   int func_00110330(...);
   int func_000E2E10(...);
   int func_00107C40(...);
   char *s;
 
   D_00322484 = D_001E461C + D_00322484;
-  s = D_00322478;
   D_001E5594 = func_00131230(D_00322484 * D_001D2A14) * D_001D2808 + D_001D2A14;
+  s = D_00322478;
   if (s[1] == 0) {
     func_0005CCC0(0x13);
     func_000B56D0(&D_002EED20, &D_001DBD3C, &D_001DBD4C, 0x42aa0000);
   }
   if (s[0x1f11] != 0 && s[0x1f12] == 0) {
     s[0x1f12] = 1;
-    sound_play(func_00103210(&D_001DBD74), 0);
+    func_00103990(func_00103210(&D_001DBD74), 0);
     func_00110330(*(int *)(s + 0x1f14), 1);
   }
   if (s[0x1f59] != 0 && s[0x1f5a] == 0) {
     s[0x1f5a] = 1;
-    sound_play(func_00103210(&D_001DBD74), 0);
+    func_00103990(func_00103210(&D_001DBD74), 0);
     func_00110330(*(int *)(s + 0x1f5c), 1);
   }
   if (s[0x1fa1] != 0 && s[0x1fa2] == 0) {
     s[0x1fa2] = 1;
-    sound_play(func_00103210(&D_001DBD74), 0);
+    func_00103990(func_00103210(&D_001DBD74), 0);
     func_00110330(*(int *)(s + 0x1fa4), 1);
   }
   func_000E2E10();
@@ -197,15 +197,15 @@ void _func_000E34A0(int param_1, float *param_2)
   float mat[16];
   float v2[4];
   float v1[4];
-  volatile int pos[2];
+  volatile float pos[3];
   float rot[4];
   float *obj;
   float t;
 
   func_0012F120(mat);
-  pos[0] = *(int *)&param_2[5];
-  pos[1] = *(int *)&param_2[6];
-  pos[2] = *(int *)&param_2[7];
+  pos[0] = param_2[5];
+  pos[1] = param_2[6];
+  pos[2] = param_2[7];
   func_0012ECD0(v1, 0xbf800000);
   func_0012ECD0(v2, 0xbf800000);
   *param_2 = D_001E461C + *param_2;
@@ -352,6 +352,51 @@ int func_000E37C0(unsigned int param_1)
   return result;
 }
 
+void func_000E3880(int param_1, char *owner, int **item, int mode)
+{
+    extern int D_001E5840;
+    int func_00110330(int, int);
+    int func_00110060(int, void *);
+    int func_001105E0(int, void *, int);
+    int func_00110000(int);
+    int func_000E37C0(int *);
+    __declspec(align(16)) float m[16];
+    int **list = (int **)(owner + 0x2c4);
+    int **old = (int **)list[0];
+    int i;
+    int v;
+
+    for (i = 0; i != D_001E5840 - 1; i++) {
+        ((int ***)(owner + 0x2c4))[i] = ((int ***)(owner + 0x2c4))[i + 1];
+    }
+    func_00110330(*(int *)(*old + 0x2c / 4), 0);
+    *(char *)(old + 2) = 0;
+    *(int ***)(owner + 0x2c0 + D_001E5840 * 4) = item;
+    func_00110330((*item)[0x2c / 4], 1);
+    *(char *)(item + 2) = 1;
+    *(int **)(owner + 0xb84) = item[1];
+    func_00110060((*(int ***)(owner + 0x2bc + D_001E5840 * 4))[0][0x2c / 4], m);
+    m[14] = (float)((double)((float *)*item)[0x38 / 4] * 2.0 + m[14]);
+    func_001105E0((*item)[0x2c / 4], m, 0);
+    func_00110000((*item)[0x2c / 4]);
+    v = func_000E37C0(*item);
+    if (mode == 1)
+        goto zero;
+    else if (mode == 2)
+        item[3] = (int *)3;
+    else if (mode == 3)
+        item[3] = (int *)0xc;
+    else if (mode == 4)
+    zero:
+        item[3] = 0;
+    else if (mode == 5)
+        item[3] = (int *)(v << 4);
+    else if (mode == 6)
+        item[3] = (int *)(v << 8);
+    else if (mode == 7)
+        item[3] = (int *)0x3000;
+}
+
 void func_000E3B00(int a, char *b)
 {
   extern char D_003227C8;
@@ -420,7 +465,7 @@ void _func_000E3C00(int arg, char *p)
   int func_000E3340(...);
   extern int D_003080FC;
   extern int D_003227F8;
-  extern char *g_player;
+  extern char *D_00307DF8;
   extern float D_001E461C;
   extern float D_001D31D0;
   extern float D_001DBF48;
@@ -451,7 +496,7 @@ void _func_000E3C00(int arg, char *p)
   D_003227F8 = (int)obj;
   if (obj != 0) {
     func_001100A0(*(int *)(cur + 0x2c), &sum);
-    func_001100A0(*(int *)(g_player + 0x2c), &u.m);
+    func_001100A0(*(int *)(D_00307DF8 + 0x2c), &u.m);
     vec.x = u.m[0xc];
     vec.y = u.m[0xd];
     vec.z = u.m[0xe];
@@ -507,11 +552,11 @@ void _func_000E3C00(int arg, char *p)
   if (cur != 0) {
     func_001100A0(*(int *)(cur + 0x2c), &u.m);
     func_0012F7A0(&vec, u.m);
-    func_00110060(*(int *)(g_player + 0x2c), mat);
+    func_00110060(*(int *)(D_00307DF8 + 0x2c), mat);
     mat[12] = vec.x;
     mat[13] = vec.y;
     mat[14] = vec.z;
-    func_001105E0(*(int *)(g_player + 0x2c), mat, 0);
+    func_001105E0(*(int *)(D_00307DF8 + 0x2c), mat, 0);
   }
   func_000E3430();
   func_000E31C0(arg);
