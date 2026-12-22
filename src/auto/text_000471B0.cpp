@@ -387,7 +387,7 @@ copy:
 void _func_00047F00(int self, int obj, float *pos, float dy, int p5, float lim, int p7)
 {
     extern float _D_001D27FC, _D_001D4E00, _D_001D27B8;
-    int _func_0012E590(...), _func_000F8F40(...), _func_00069E60(...), _func_00047E40(...), _func_000459C0(...);
+    int vec3_add_to(...), _func_000F8F40(...), _func_00069E60(...), _func_00047E40(...), _func_000459C0(...);
     int _func_00069540(float *, float, void *, int);
     struct {
         float cur;
@@ -408,7 +408,7 @@ void _func_00047F00(int self, int obj, float *pos, float dy, int p5, float lim, 
     ((int *)s.b)[0] = 0;
     s.b[1] = (float)((double)_D_001D4E00 - (double)dy);
     ((int *)s.b)[2] = 0;
-    _func_0012E590(s.b, s.a);
+    vec3_add_to(s.b, s.a);
     s.hit = _func_00069540(s.a, 500.0f, s.f, _func_000F8F40(**(int **)(*(int *)(self + 0x2c) + 0x2c)));
     if (s.hit) {
         if (_func_00069E60(s.a, s.b, s.f, s.e, 0)) {

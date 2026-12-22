@@ -23,7 +23,7 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
 {
   int func_00011CB0(...);
   int func_000696A0(int *, float, void *, int);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   int func_0012E5F0(...);
   float vec3_length(...);
   int func_0006C850(...);
@@ -73,7 +73,7 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
   }
   v[0] = 0.0f; v[1] = 0.0f; v[2] = 0.0f;
   if (param_3[0] & 8) {
-    func_0012E590(v, param_3 + 1);
+    vec3_add_to(v, param_3 + 1);
   }
   pos = param_2 + 0xc;
   func_0012E5F0(target, v, pos);

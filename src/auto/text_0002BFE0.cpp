@@ -86,7 +86,7 @@ void func_0002C170(int object)
   void func_00102E80(int);
   void vec3_scale(int *, int *, float);
   void func_00011CB0(int *, const int *);
-  void func_0012E590(int *, const int *);
+  void vec3_add_to(int *, const int *);
   void func_001105E0(int, const int *, int);
   void vec3_sub(int *, const int *, const int *);
   void func_0012F7A0(int *, const int *);
@@ -149,7 +149,7 @@ void func_0002C170(int object)
       }
       vec3_scale(offset, state + 0x14, fraction * time[0x1b]);
       func_00011CB0(pose, state + 4);
-      func_0012E590(pose + 12, offset);
+      vec3_add_to(pose + 12, offset);
       func_001105E0(state[1], pose, 0);
       newPosition[0] = pose[12];
       newPosition[1] = pose[13];
@@ -178,7 +178,7 @@ void func_0002C170(int object)
         return;
       }
       func_00110060(*((int *) (g_player + 0x2c)), playerPose);
-      func_0012E590(playerPose + 12, movement);
+      vec3_add_to(playerPose + 12, movement);
       func_001105E0(*((int *) (g_player + 0x2c)), playerPose, 0);
       if ((*((char *) (state + 0x1e))) || (D_0031151C <= 0))
       {
@@ -235,7 +235,7 @@ void func_0002C170(int object)
     }
       vec3_scale(returnMovement, state + 0x14, fraction * time[0x1b]);
       func_00011CB0(playerPose, state + 4);
-      func_0012E590(playerPose + 12, returnMovement);
+      vec3_add_to(playerPose + 12, returnMovement);
       func_001105E0(state[1], playerPose, 0);
       return;
 
@@ -314,7 +314,7 @@ void func_0002C770(int param_1)
   extern float D_001D314C;
   int vec3_scale(...);
   int func_00011CB0(...);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   int func_001105E0(...);
   int vec3_sub(...);
   int func_0012F7A0(...);
@@ -470,7 +470,7 @@ void func_0002C770(int param_1)
     }
     vec3_scale(local_138,piVar11,local_170);
     func_00011CB0(local_120,piVar1 + 4);
-    func_0012E590(&local_f0,local_138);
+    vec3_add_to(&local_f0,local_138);
     func_001105E0(*(undefined4 *)(param_1 + 0x2c),local_120,0);
     local_158 = local_f0;
     local_154 = local_ec;
@@ -497,7 +497,7 @@ void func_0002C770(int param_1)
     cVar3 = func_00112250(g_player + 0xf4,local_50,*(int *)(param_1 + 0x2c) + 0x10);
     if (cVar3 != '\0') {
       func_00110060(*(undefined4 *)(g_player + 0x2c),local_90);
-      func_0012E590(local_60,local_dc);
+      vec3_add_to(local_60,local_dc);
       func_001105E0(*(undefined4 *)(g_player + 0x2c),local_90,0);
       iVar4 = g_player;
       if (D_0031151C != '\0') {
@@ -582,7 +582,7 @@ void func_0002C770(int param_1)
     }
     vec3_scale(&local_158,piVar11,((float)piVar1[0x1b] + (float)piVar1[0x1a]) * local_170);
     func_00011CB0(local_90,piVar1 + 4);
-    func_0012E590(local_60,&local_158);
+    vec3_add_to(local_60,&local_158);
     func_001105E0(*(undefined4 *)(param_1 + 0x2c),local_90,0);
   }
   return;

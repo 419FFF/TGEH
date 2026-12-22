@@ -55,7 +55,7 @@ void func_000188E0(int *param_1)
 void _func_00018A40(int a, int b, int idx)
 {
  int func_00110330(...), func_00110060(...), func_00115100(...), func_00115170(...), func_0012F2E0(...), func_001105E0(...), func_00110000(...);
- int vec3_scale(char *, char *, float); int func_0012E590(...), func_0012F7A0(...), func_0012F420(...), func_0012F250(...);
+ int vec3_scale(char *, char *, float); int vec3_add_to(...), func_0012F7A0(...), func_0012F420(...), func_0012F250(...);
  char func_00112250(...), func_00011D20(...);
  extern float D_001E461C, D_001D2B64, D_001D29D8, D_001D2CE0; extern char D_001D2CA0; extern int g_player;
  int *p = (int *)(b + 0x2e0 + idx * 0x14);
@@ -88,7 +88,7 @@ void _func_00018A40(int a, int b, int idx)
   f[3] = D_001E461C * D_001D2CE0 + f[3];
   vec3_scale(mdc, m70, f[2] * D_001E461C);
   ((float *)mdc)[1] = D_001E461C * f[3] + ((float *)mdc)[1];
-  func_0012E590(m60, mdc);
+  vec3_add_to(m60, mdc);
   func_001105E0(*(int *)(p[0] + 0x2c), m90, 0);
   e[0] = *(float *)(g_player + 0xe8); e[1] = *(float *)(g_player + 0xec);
   e[2] = *(float *)(g_player + 0xf0) + *(float *)(g_player + 0xfc) + *(float *)(g_player + 0xfc);
@@ -113,7 +113,7 @@ void _func_00018A40(int a, int b, int idx)
   func_00110060(*(int *)(p[0] + 0x2c), md0);
   f[3] = D_001E461C * D_001D2CE0 + f[3];
   w[0] = 0; w[2] = 0; w[1] = f[3] * D_001E461C;
-  func_0012E590(m60, w);
+  vec3_add_to(m60, w);
   func_001105E0(*(int *)(p[0] + 0x2c), md0, 0);
   return;
  }

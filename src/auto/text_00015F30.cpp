@@ -41,7 +41,7 @@ void func_00015F30(char *a)
   unsigned int enemy_sense_player(char *, char *, int, int, int, int);
   int anim_is_playing(char *);
   void func_0012F5B0(float *, float *, float *);
-  void func_0012E590(float *, float *);
+  void vec3_add_to(float *, float *);
   void func_001105E0(int, float *, int);
   void func_00110000(int);
   void func_00047DA0(char *, unsigned int *, float, int, float, float *);
@@ -135,7 +135,7 @@ void func_00015F30(char *a)
       break;
     func_00110060(*(int *)(a + 0x2c), m);
     func_0012F5B0(v, s->dir, m);
-    func_0012E590(&m[12], v);
+    vec3_add_to(&m[12], v);
     anim = s->anim0;
     anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0);
     func_001105E0(*(int *)(a + 0x2c), m, 0);

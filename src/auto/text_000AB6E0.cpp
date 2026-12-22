@@ -67,7 +67,7 @@ void _func_000ABAD0(void)
   extern int _D_00313B60, _D_003137F4;
   extern float _D_001D286C;
   int _func_001100A0(...); float _func_00131610(...); void _func_0012F120(...); void _func_0012FE20(...);
-  void _func_0012E650(...); void _func_0012F2E0(...); void _func_0012E590(...); void _func_001105E0(...);
+  void _func_0012E650(...); void _func_0012F2E0(...); void vec3_add_to(...); void _func_001105E0(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
   int p;
@@ -79,7 +79,7 @@ void _func_000ABAD0(void)
   _func_0012F120(s.a);
   _func_0012E650(s.b, _D_003137F4);
   _func_0012F2E0(s.a, c);
-  _func_0012E590(s.b, _D_003137F4);
+  vec3_add_to(s.b, _D_003137F4);
   _func_001105E0(_D_003137F4, s.a, 0);
 }
 #pragma optimize("", on)
@@ -88,7 +88,7 @@ void func_000ABB80(void)
   extern int D_00313B60, D_00313460[];
   extern float D_001D286C;
   int func_001100A0(...); float func_00131610(...); void func_0012F120(...); void func_0012FE20(...);
-  void func_0012E650(...); void func_0012F2E0(...); void func_0012E590(...); void func_001105E0(...);
+  void func_0012E650(...); void func_0012F2E0(...); void vec3_add_to(...); void func_001105E0(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
   int p;
@@ -101,13 +101,13 @@ void func_000ABB80(void)
     func_0012F120(s.a);
     func_0012E650(s.b, *(int*)((char*)D_00313460 + i));
     func_0012F2E0(s.a, c);
-    func_0012E590(s.b, *(int*)((char*)D_00313460 + i));
+    vec3_add_to(s.b, *(int*)((char*)D_00313460 + i));
     func_001105E0(*(int*)((char*)D_00313460 + i), s.a, 0);
   }
 }
 
 void *memcpy(void *,const void *,unsigned int);
-void func_000ABC40(void){int func_0012F120(...),func_0012FC50(...),func_0012FCF0(...),func_0012FD80(...),func_0012E750(...),func_0012F270(...),func_00130590(...),func_0012F610(...),func_0012F730(...),func_0012E650(...),func_0012E590(...),func_001105E0(...);extern float D_00313498,D_00307DB4,D_001D27B0,D_001D342C;extern char D_003137D0,D_003137F8,D_003137C4[];extern int D_003135A0[],D_003135C0[];char local[76];double f;int i,j,k;int a[16];if((unsigned char)D_003137D0!=0xff){func_0012F120(local);f=(double)D_001D27B0-(double)(D_00313498-D_00307DB4);if((double)D_001D27B0<f)f=D_001D27B0;if(D_003137F8)f=D_001D27B0;f=f*(double)D_001D342C;switch(D_003137D0){case 0:func_0012FC50(local,(float)f);break;case 1:func_0012FCF0(local,(float)f);break;case 2:func_0012FD80(local,(float)f);break;}for(i=0;i<4;i++){j=(unsigned char)D_003137C4[i];k=D_003135A0[j];memcpy(a,(char*)D_003135C0+j*64,64);func_0012E750(&a[12]);func_0012E650(&a[12],k+0xc0);func_0012F270(a,local);func_00130590(a);func_0012F610(&a[12],a);func_0012E590(&a[12],k+0xc0);func_001105E0(k,a,0);func_0012F730(D_003135A0[j]+8,k,a);}if(D_00313498<D_00307DB4)D_003137D0=-1;}}
+void func_000ABC40(void){int func_0012F120(...),func_0012FC50(...),func_0012FCF0(...),func_0012FD80(...),func_0012E750(...),func_0012F270(...),func_00130590(...),func_0012F610(...),func_0012F730(...),func_0012E650(...),vec3_add_to(...),func_001105E0(...);extern float D_00313498,D_00307DB4,D_001D27B0,D_001D342C;extern char D_003137D0,D_003137F8,D_003137C4[];extern int D_003135A0[],D_003135C0[];char local[76];double f;int i,j,k;int a[16];if((unsigned char)D_003137D0!=0xff){func_0012F120(local);f=(double)D_001D27B0-(double)(D_00313498-D_00307DB4);if((double)D_001D27B0<f)f=D_001D27B0;if(D_003137F8)f=D_001D27B0;f=f*(double)D_001D342C;switch(D_003137D0){case 0:func_0012FC50(local,(float)f);break;case 1:func_0012FCF0(local,(float)f);break;case 2:func_0012FD80(local,(float)f);break;}for(i=0;i<4;i++){j=(unsigned char)D_003137C4[i];k=D_003135A0[j];memcpy(a,(char*)D_003135C0+j*64,64);func_0012E750(&a[12]);func_0012E650(&a[12],k+0xc0);func_0012F270(a,local);func_00130590(a);func_0012F610(&a[12],a);vec3_add_to(&a[12],k+0xc0);func_001105E0(k,a,0);func_0012F730(D_003135A0[j]+8,k,a);}if(D_00313498<D_00307DB4)D_003137D0=-1;}}
 
 char __cdecl _func_000ABE30(int param_1)
 {

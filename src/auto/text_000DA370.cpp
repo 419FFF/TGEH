@@ -148,7 +148,7 @@ void func_000DA6A0(void)
   extern char D_001DB3D0, D_0031E530;
   int func_000A27E0(float); int func_000B55C0(float); int func_001031C0(...); int func_00103990(...);
   int func_0012F120(...); int func_0012FE20(void *, int, int, float); int func_0012F5B0(...);
-  int func_00011CB0(...); int func_0012E650(...); int func_0012E590(...); int func_000D5170(...);
+  int func_00011CB0(...); int func_0012E650(...); int vec3_add_to(...); int func_000D5170(...);
   char *p = D_0031E514;
   float f, g;
   float v[3];
@@ -175,7 +175,7 @@ void func_000DA6A0(void)
     func_0012F5B0(m9c, v, m50);
     func_00011CB0(m90, &D_0031E530);
     func_0012E650(m60, v);
-    func_0012E590(m60, m9c);
+    vec3_add_to(m60, m9c);
     func_00011CB0(p + 0x850, m90);
     func_000D5170(p + 0x850, *(int *)(p + 0x844));
   }

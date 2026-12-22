@@ -93,7 +93,7 @@ char func_0002D170(int param_1, int param_2)
 {
   int func_0012F7A0(...);
   int func_0012F610(...);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   char func_00069E60(...);
   extern undefined D_002EDDE8;
   extern int D_00307D08;
@@ -130,7 +130,7 @@ char func_0002D170(int param_1, int param_2)
   b[0] = 0;
   b[1] = 0;
   func_0012F610(b, iVar3);
-  func_0012E590(b, a);
+  vec3_add_to(b, a);
   if (func_00069E60(a, b, &D_002EDDE8, &hit, 0)) {
     local_ec[0] = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313B34 * 0x18);
     local_ec[2] = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AD0 * 0x18);

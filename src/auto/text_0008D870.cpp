@@ -220,7 +220,7 @@ extern void __cdecl func_0012ECA0(void*,int);
 extern void __cdecl func_0012F120(void*);
 extern void __cdecl func_0012FCF0(void*,int);
 extern void __cdecl func_0012F730(void*,void*,void*);
-extern void __cdecl func_0012E590(float*,void*);
+extern void __cdecl vec3_add_to(float*,void*);
 extern void __cdecl func_0008D820(int,float,float);
 extern void __cdecl func_0012E650(void*,void*);
 extern float __cdecl func_00131220(float);
@@ -253,7 +253,7 @@ void _func_0008E590(float *param_1,float *param_2,float *param_3,char param_4)
     func_0012F120(local_50);
     func_0012FCF0(local_50,0x3fc90fdb);
     func_0012F730(local_60,local_b0,local_50);
-    if (param_4 != 0) { --iVar1; func_0012E590(param_2,local_b0); }
+    if (param_4 != 0) { --iVar1; vec3_add_to(param_2,local_b0); }
     local_bc = *(int *)(*unaff_EDI + 0x4c);
     if (0 < iVar1) {
       do {
@@ -264,7 +264,7 @@ void _func_0008E590(float *param_1,float *param_2,float *param_3,char param_4)
           func_0012E650(&local_c0,local_60);
           func_0008D820(unaff_EDI[5],local_c0-local_70,local_b8-local_68);
         }
-        func_0012E590(param_2,local_b0);
+        vec3_add_to(param_2,local_b0);
         --iVar1;
       } while(iVar1 != 0);
     }

@@ -147,7 +147,7 @@ void _func_000CC190(void)
     extern void func_00110060(int, void *);
     extern void func_0012ECA0(float *, float);
     extern void func_0012F610(float *, void *);
-    extern void func_0012E590(void *, float *);
+    extern void vec3_add_to(void *, float *);
     __declspec(align(16)) struct Locals {
         float v[3];
         S11 name;
@@ -179,7 +179,7 @@ void _func_000CC190(void)
             local.v[2] = 0.0f;
             func_0012ECA0(local.v, radius + radius);
             func_0012F610(local.v, local.mat);
-            func_0012E590(local.out, local.v);
+            vec3_add_to(local.out, local.v);
             D_00318DE0 = 0;
         }
     }
@@ -230,7 +230,7 @@ void func_000CC300(int param_1)
   extern undefined4 D_00318E10;
   int func_0012F5B0(...);
   extern undefined D_00318D48;
-  int func_0012E590(...);
+  int vec3_add_to(...);
   extern undefined4 D_00318E18;
   extern undefined4 D_00318E14;
   extern undefined4 D_00318E1C;
@@ -264,7 +264,7 @@ void func_000CC300(int param_1)
   D_00318E0C = local_9c;
   D_00318E10 = local_98;
   func_0012F5B0(local_dc,((undefined *)&D_00318D48) + iVar3,local_d0);
-  func_0012E590(&local_a0,local_dc);
+  vec3_add_to(&local_a0,local_dc);
   D_00318E18 = local_9c;
   D_00318E14 = local_a0;
   D_00318E1C = local_98;
@@ -454,7 +454,7 @@ void func_000CC8A0(void)
   extern float D_0031AA0C, D_0031AA10;
   float vec3_length(V3f *);
   int func_0012ECA0(V3f *, float);
-  int func_0012E590(float *, V3f *);
+  int vec3_add_to(float *, V3f *);
   V3f v;
   float len;
   int base = *(int *)(D_00307D08 + 0x10);
@@ -467,7 +467,7 @@ void func_000CC8A0(void)
   if (len < 0.0001f)
     return;
   func_0012ECA0(&v, len * len * 10.0f);
-  func_0012E590(&D_0031AA0C, &v);
+  vec3_add_to(&D_0031AA0C, &v);
   if (D_0031AA0C < 32.0f)
     D_0031AA0C = 32.0f;
   else if (D_0031AA0C > 608.0f)

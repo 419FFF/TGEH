@@ -10,7 +10,7 @@ static __forceinline void PlaceAtEntity_B8570(int obj, char *ent)
   extern float D_001D8FAC;
   void vec3_sub(float *, char *, char *);
   void func_0012F610(float *, char *);
-  void func_0012E590(float *, char *);
+  void vec3_add_to(float *, char *);
   float func_00131230(float);
   float func_00131250(float);
   void func_0012F120(float *);
@@ -23,7 +23,7 @@ static __forceinline void PlaceAtEntity_B8570(int obj, char *ent)
   float ang;
   vec3_sub(vec, ent + 0xd0, ent + 0x80);
   func_0012F610(vec, ent + 0x10);
-  func_0012E590(vec, ent + 0x40);
+  vec3_add_to(vec, ent + 0x40);
   *(int *)&pos[0] = *(int *)&vec[0];
   *(int *)&pos[1] = *(int *)&vec[1];
   *(int *)&pos[2] = *(int *)&vec[2];
@@ -79,7 +79,7 @@ void func_000B8570(void)
   int func_0009C590(char *);
   void vec3_sub(float *, char *, char *);
   void func_0012F610(float *, char *);
-  void func_0012E590(float *, char *);
+  void vec3_add_to(float *, char *);
   float func_00131230(float);
   float func_00131250(float);
   void func_0012F120(float *);
@@ -121,7 +121,7 @@ void func_000B8570(void)
           obj = func_0009C590(&D_001D8FD4);
           vec3_sub(vec, ent + 0xd0, ent + 0x80);
           func_0012F610(vec, ent + 0x10);
-          func_0012E590(vec, ent + 0x40);
+          vec3_add_to(vec, ent + 0x40);
           pos[0] = vec[0];
           pos[1] = vec[1];
           pos[2] = vec[2];

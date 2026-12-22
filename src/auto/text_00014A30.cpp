@@ -6,7 +6,7 @@ struct V3 { int x, y, z; };
 float func_00014A30(int origin,int basis,float* direction,float angle,float* output,float gravity)
 {
  float func_00131210(float);float func_00131220(float);float func_00131610(float,float);float func_00131300(float);
- void vec3_scale(float*,float*,float); int func_0012E590(...),vec3_sub(...);
+ void vec3_scale(float*,float*,float); int vec3_add_to(...),vec3_sub(...);
  extern float D_001D280C,D_001D27B8,D_001D29FC,D_001D29F8,D_001D29E0,D_001D29F4,D_001D27B0;
  float ratio,h,t=0.0f,tangent,y;
  float delta[3],scaled[3];
@@ -15,7 +15,7 @@ float func_00014A30(int origin,int basis,float* direction,float angle,float* out
  double speed;
  for(i=0;i<5;++i) {
   vec3_scale(scaled,direction,t);
-  func_0012E590(scaled,basis);
+  vec3_add_to(scaled,basis);
   vec3_sub(delta,scaled,origin);
   h=func_00131220(delta[0]*delta[0]+delta[2]*delta[2]);
   if(D_001D27B8==h){

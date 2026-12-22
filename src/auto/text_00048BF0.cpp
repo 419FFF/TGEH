@@ -120,7 +120,7 @@ void func_000497B0(int param_1)
   int func_00110060(...);
   int vec3_scale(void *, void *, float);
   extern float D_001E461C, D_001D341C, D_001D27F4, D_001D27B0;
-  int func_0012E590(...);
+  int vec3_add_to(...);
   int func_0012F7A0(...);
   int func_00068DA0(...);
   int func_001105E0(...);
@@ -135,7 +135,7 @@ void func_000497B0(int param_1)
   func_00110060(*(int *)(param_1 + 4), m);
   vec3_scale(a, (void *)(param_1 + 0xc), D_001E461C);
   *(float *)(param_1 + 0x10) -= D_001D341C * D_001E461C;
-  func_0012E590(&m[12], a);
+  vec3_add_to(&m[12], a);
   p = *(int **)(param_1 + 4);
   v[0] = p[0];
   v[1] = p[1];

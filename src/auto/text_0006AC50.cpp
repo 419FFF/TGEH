@@ -67,7 +67,7 @@ bool func_0006AC50(Motion6AC50 *p)
     void func_00111380(float *, float *, float *);
     void vec3_sub(float *, float *, float *);
     void func_0012ECA0(float *, float);
-    void func_0012E590(float *, float *);
+    void vec3_add_to(float *, float *);
 
     float up[3];
     __declspec(align(16)) float start[3];
@@ -264,7 +264,7 @@ bool func_0006AC50(Motion6AC50 *p)
                     if (size + radius > distance) {
                         func_0012ECA0(delta, 1.0f / distance);
                         vec3_scale(shift, delta, size + radius - distance);
-                        func_0012E590(p->matrix + 12, shift);
+                        vec3_add_to(p->matrix + 12, shift);
                         hit = 1;
                     }
                 }

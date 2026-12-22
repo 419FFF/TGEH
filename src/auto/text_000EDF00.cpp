@@ -65,12 +65,12 @@ extern int D_00324620[];
 extern void __cdecl _func_0012F120(float *);
 extern void __cdecl _func_0012FE20(float *, float, int, int);
 extern void __cdecl _func_0012F250(float *, float *, float *);
-extern void __cdecl _func_0012E590(float *, float *);
+extern void __cdecl vec3_add_to(float *, float *);
 extern void __cdecl _func_001105E0(int, float *, int);
 extern void __cdecl _func_0012F120(void *);
 extern void __cdecl _func_0012FE20(void *, int, int, int);
 extern void __cdecl _func_0012F250(void *, void *, void *);
-extern void __cdecl _func_0012E590(void *, void *);
+extern void __cdecl vec3_add_to(void *, void *);
 extern void __cdecl _func_001105E0(int, void *, int);
 extern void __cdecl _func_0012E650(void *, void *);
 #pragma optimize("y", on)
@@ -90,7 +90,7 @@ void __cdecl _func_000EE040(void)
   _func_0012F120(md0);
   _func_0012FE20(md0, 0xbfc90fd0, 0, 0);
   _func_0012F250(s.a, m90, md0);
-  _func_0012E590(s.b, v);
+  vec3_add_to(s.b, v);
   _func_001105E0(*(int *)(_D_00324620[_D_003246CC] + 0x2c), s.a, 0);
 }
 
@@ -143,7 +143,7 @@ void __fastcall func_000EE290(register char param_1)
   int func_00110420(...);
   int func_0012E650(...);
   int func_0012F250(...);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   __declspec(align(16)) unsigned char frame[208];
   unsigned *v=(unsigned*)(frame+4);
   void *local_d0=frame+16, *local_90=frame+80, *local_50=frame+144, *local_20=frame+192;
@@ -185,7 +185,7 @@ void __fastcall func_000EE290(register char param_1)
     local_60[1] = (float)-(double)local_60[1];
   }
   func_0012F250(local_50,local_90,local_d0);
-  func_0012E590(local_20,&v[0]);
+  vec3_add_to(local_20,&v[0]);
   func_001105E0(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246CC * 4) + 0x2c),local_50,0);
   func_0012FE20(local_d0,0,0x40060a8b,0);
   func_001105E0(*(undefined4 *)(*(int *)(((undefined *)&D_00324620) + D_003246F4 * 4) + 0x2c),local_d0,0);
@@ -320,7 +320,7 @@ void __cdecl _func_000EE890(void)
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
         _func_0012F250(mc, ma, mb);
-        _func_0012E590(md, v);
+        vec3_add_to(md, v);
         _func_001105E0(*(int *)(_D_00324620[D_003246CC] + 0x2c), mc, 0);
         _func_001105E0(*(int *)(D_00324638 + 0x2c), mc, 0);
         return;
@@ -332,14 +332,14 @@ void __cdecl _func_000EE890(void)
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
         _func_0012F250(mc, ma, mb);
-        _func_0012E590(md, v);
+        vec3_add_to(md, v);
         _func_001105E0(*(int *)(_D_00324620[D_003246CC] + 0x2c), mc, 0);
         f = D_003246D4 * D_001DCA84;
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
         ma[13] = (float)-(double)ma[13];
         _func_0012F250(mc, ma, mb);
-        _func_0012E590(md, v);
+        vec3_add_to(md, v);
         _func_001105E0(*(int *)(D_0032463C + 0x2c), mc, 0);
         return;
     }
@@ -350,7 +350,7 @@ void __cdecl _func_000EE890(void)
         _func_0012F120(mb);
         _func_0012FE20(mb, f, 0, 0);
         _func_0012F250(mc, ma, mb);
-        _func_0012E590(md, v);
+        vec3_add_to(md, v);
         _func_001105E0(*(int *)(_D_00324620[r] + 0x2c), mc, 0);
         _func_001105E0(*(int *)(_D_00324620[D_003246CC] + 0x2c), mc, 0);
         return;
@@ -361,14 +361,14 @@ void __cdecl _func_000EE890(void)
     _func_0012F120(mb);
     _func_0012FE20(mb, f, 0, 0);
     _func_0012F250(mc, ma, mb);
-    _func_0012E590(md, v);
+    vec3_add_to(md, v);
     _func_001105E0(*(int *)(_D_00324620[r] + 0x2c), mc, 0);
     f = D_003246D4 * D_001DCA84;
     _func_0012F120(mb);
     _func_0012FE20(mb, f, 0, 0);
     ma[13] = (float)-(double)ma[13];
     _func_0012F250(mc, ma, mb);
-    _func_0012E590(md, v);
+    vec3_add_to(md, v);
     _func_001105E0(*(int *)(_D_00324620[D_003246CC] + 0x2c), mc, 0);
 }
 
@@ -397,14 +397,14 @@ void __cdecl _func_000EEC80(void)
   _func_0012F120(s.a);
   _func_0012E650(s.b, v);
   _func_0012F2E0(s.a, m90);
-  _func_0012E590(s.b, v);
+  vec3_add_to(s.b, v);
   v[1] = D_001E5BBC;
   v[2] = 0;
   _func_0012F120(m50);
   _func_0012FE20(m50, 0x3fc90fd0, 0, 0);
   _func_0012E650(s.b, v);
   _func_0012F250(m90, s.a, m50);
-  _func_0012E590(&m90[12], v);
+  vec3_add_to(&m90[12], v);
   _func_001105E0(*(int *)(D_00324638 + 0x2c), m90, 0);
 }
 

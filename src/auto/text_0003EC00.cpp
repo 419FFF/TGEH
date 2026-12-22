@@ -45,7 +45,7 @@ extern void __cdecl func_00115170(int, int, float *);
 extern void __cdecl func_0012F7A0(float *, float *);
 extern void __cdecl func_0012FE20(float *, float, float, int);
 extern void __cdecl func_0012F610(float *, float *);
-extern void __cdecl func_0012E590(float *, float *);
+extern void __cdecl vec3_add_to(float *, float *);
 extern void __cdecl func_0012E730(float *);
 extern void __cdecl func_0012F120(float *);
 extern void __cdecl func_0012FCF0(float *, float);
@@ -135,7 +135,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             v2[2] = 5000.0f;
             func_0012FE20(m2, *(float *)(p + 0x318) - D_001D4844, *(float *)(p + 0x314), 0);
             func_0012F610(v2, m2);
-            func_0012E590(v2, v1);
+            vec3_add_to(v2, v1);
             v2[3] = 1.0f;
             func_0012F7A0(v1, (float *)(p + 0x10));
             func_0012F7A0(v2, (float *)(p + 0x10));

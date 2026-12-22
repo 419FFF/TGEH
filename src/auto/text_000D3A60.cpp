@@ -31,7 +31,7 @@ extern int func_0009C590(int); extern void func_0009D280(int); extern void func_
 void func_000D4130(int index) {
  extern char D_0031B090[];extern int D_0031ACB0;extern int D_001D7BD4,D_001D7CDC;
  extern float D_001D27EC,D_001D27F8,D_0031B7E0,D_0031B7E4,D_001D2B64,D_001D55B4;
- int func_00110060(...),func_0012F7A0(...),func_0012E590(...),func_0009C590(...),func_00110300(...),func_001100A0(...),func_0012F890(...),func_0012E700(...),func_00130590(...),func_001105E0(...),func_00110000(...);
+ int func_00110060(...),func_0012F7A0(...),vec3_add_to(...),func_0009C590(...),func_00110300(...),func_001100A0(...),func_0012F890(...),func_0012E700(...),func_00130590(...),func_001105E0(...),func_00110000(...);
  char func_000D2AF0(...),func_0011B020(...);
  float func_0009A8A0(...),func_0012EBF0(...),func_00131610(float,float); int func_0012FE20(float*,float,float,float);unsigned int func_0009A880(...);
  float value;int matrixPtr;
@@ -50,7 +50,7 @@ void func_000D4130(int index) {
  func_0012F7A0(pos,world);
  *(int*)&start[0]=*(int*)&pos[0];start[1]=(long double)pos[1]+D_001D27F8;*(int*)&start[2]=*(int*)&pos[2];
  *(int*)&dir[0]=0;*(int*)&dir[1]=0xc5bb8000;*(int*)&dir[2]=0;
- func_0012E590(dir,start);
+ vec3_add_to(dir,start);
  int obj=func_0009C590(&D_001D7BD4,&D_001D7CDC,0x18);
  int handle=func_00110300(*(int*)(obj+0x2c));
  func_001100A0(handle,&matrixPtr);
@@ -78,7 +78,7 @@ void func_000D44A0(void)
   int func_00110060(int, float *);
   void func_0012E5F0(Vec3_000D44A0 *, float *, Vec3_000D44A0 *);
   void func_0012FE20(float *, float, float, float);
-  void func_0012E590(Vec3_000D44A0 *, Vec3_000D44A0 *);
+  void vec3_add_to(Vec3_000D44A0 *, Vec3_000D44A0 *);
   void vec3_sub(Vec3_000D44A0 *, Vec3_000D44A0 *, Vec3_000D44A0 *);
   float func_0012EB70(Vec3_000D44A0 *, Vec3_000D44A0 *);
   float vec3_length(Vec3_000D44A0 *);
@@ -121,11 +121,11 @@ void func_000D44A0(void)
       push.x = 0.0f;
       push.y = 0.0f;
       push.z = D_0031B7CC;
-      func_0012E590(&p->vel, &push);
+      vec3_add_to(&p->vel, &push);
       vec3_sub(&diff, &local, &last);
       func_0012EB70(&dir, &diff);
       func_0012ECA0(&dir, vec3_length(&p->vel));
-      func_0012E590(&last, &dir);
+      vec3_add_to(&last, &dir);
       vec3_sub(&dir, &local, &last);
       len = vec3_length(&dir);
       if (vec3_length(&diff) < len) {
@@ -156,8 +156,8 @@ void func_000D44A0(void)
       push.x = 0.0f;
       push.y = -4.0f;
       push.z = 0.0f;
-      func_0012E590(&p->vel, &push);
-      func_0012E590(&last, &p->vel);
+      vec3_add_to(&p->vel, &push);
+      vec3_add_to(&last, &p->vel);
       break;
     case 7:
       if (last.y < limit) {
@@ -168,8 +168,8 @@ void func_000D44A0(void)
       dir.x = 0.0f;
       dir.y = -12.0f;
       dir.z = 0.0f;
-      func_0012E590(&p->vel, &dir);
-      func_0012E590(&last, &p->vel);
+      vec3_add_to(&p->vel, &dir);
+      vec3_add_to(&last, &p->vel);
       break;
     case 3:
       if (D_0031AD9C) {

@@ -7,7 +7,7 @@ void func_000480E0(int param_1, float param_2)
   int func_00110060(...);
   extern undefined4 D_001D27FC;
   int func_0012F7A0(...);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   int func_000F8F40(...);
   int func_00069540(...);
   int func_00069E60(...);
@@ -44,7 +44,7 @@ void func_000480E0(int param_1, float param_2)
   local_a2c = 0xc3fa0000;
   local_a28 = 0;
   func_0012F7A0(&local_a4c,local_a20);
-  func_0012E590(&local_a30,&local_a4c);
+  vec3_add_to(&local_a30,&local_a4c);
   local_14 = 0;
   uVar2 = func_000F8F40(**(undefined4 **)(*(int *)(param_1 + 0x2c) + 0x2c));
   local_14 = func_00069540(&local_a4c,0x43fa0000,local_980,uVar2);

@@ -266,7 +266,7 @@ void func_0003A090(int a, int *p, int *s)
     extern int D_00307DD8, D_003080FC, D_003080B8[16];
     void vec3_scale(void *, void *, float);
     void func_0012F7A0(void *, void *);
-    void func_0012E590(void *, void *);
+    void vec3_add_to(void *, void *);
     float func_00131220(int);
     void func_0002ED30(void *, void *, void *, float, int, int);
     int func_0006D7A0(int, int *, int *);
@@ -297,7 +297,7 @@ void func_0003A090(int a, int *p, int *s)
         w[1] = *(int *)(a + 0xec);
         w[2] = *(int *)(a + 0xf0);
         func_0012F7A0(w, p + 4);
-        func_0012E590(w, v);
+        vec3_add_to(w, v);
         z = *(float *)(a + 0x38);
         x = *(float *)(a + 0x30);
         len = x * x + z * z;

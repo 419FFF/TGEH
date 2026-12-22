@@ -24,7 +24,7 @@ int func_0011C3B0(...);
 int func_0012E650(...);
 int func_0012FE20(...);
 int func_0012F2E0(...);
-int func_0012E590(...);
+int vec3_add_to(...);
 int func_0010FF70(...);
 int func_00110060(...);
 int func_0012F730(...);
@@ -101,8 +101,8 @@ void func_000FFAE0(void)
         func_0012E650(mat2, obj+0xc0);
         func_0012FE20(matrix,v[29],v[30],v[31]);
         func_0012F2E0(b,matrix);
-        func_0012E590(mat2,obj+0xc0);
-        func_0012E590(mat2,v+20);
+        vec3_add_to(mat2,obj+0xc0);
+        vec3_add_to(mat2,v+20);
         func_0010FF70(obj,mat2);
         if (*(int*)(state+37)) {
             func_00110060(obj,a);

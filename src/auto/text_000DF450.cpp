@@ -64,7 +64,7 @@ void func_000DF450(void)
   void func_0012FE20(void *, float, float, float);
   void func_0012E650(void *, int);
   void func_0012F2E0(void *, void *);
-  void func_0012E590(void *, int);
+  void vec3_add_to(void *, int);
   void func_001105E0(int, void *, int);
   void func_00110330(int, int);
   void func_000DEC50(int, int, int, int);
@@ -114,7 +114,7 @@ void func_000DF450(void)
     func_0012F120(m);
     func_0012E650(&m[12], D_0031FD4C[i]);
     func_0012F2E0(m, rot);
-    func_0012E590(&m[12], D_0031FD4C[i]);
+    vec3_add_to(&m[12], D_0031FD4C[i]);
     func_001105E0(D_0031FD4C[i], m, 0);
   }
 

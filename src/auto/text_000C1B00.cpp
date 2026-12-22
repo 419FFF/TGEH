@@ -21,7 +21,7 @@ void func_000C1B00(void)
   int func_0012F2E0(...);
   int vec3_scale(...);
   int *new_var;
-  int func_0012E590(...);
+  int vec3_add_to(...);
   __declspec(align(16)) float a[16];
   __declspec(align(16)) float b[16];
   D_00314E74 = func_0009C590(&D_001D9AAC);
@@ -34,7 +34,7 @@ void func_000C1B00(void)
   D_00314ECC = *((int *) (&b[14]));
   D_00314ED0 = *((int *) (&b[15]));
   vec3_scale(D_00314EE0, &a[8], 0xc4480000);
-  func_0012E590(D_00314EE0, &b[12]);
+  vec3_add_to(D_00314EE0, &b[12]);
   D_00314ED4 = 0;
   D_00314EE0[1] = ((double) D_00314EE0[1]) + D_001D7FA0;
 }
@@ -55,7 +55,7 @@ void func_000C1BD0(void)
   int func_00115170(...);
   int func_0012F2E0(...);
   int func_0012ECA0(...);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   int vec3_scale(...);
   int iVar2;
   __declspec(align(16)) float local_20[4];
@@ -86,14 +86,14 @@ void func_000C1BD0(void)
   func_00115170(*(int *)(D_00314E74 + 0x98), 0, local_50);
   func_0012F2E0(local_50, local_90);
   func_0012ECA0(&D_00314EC4, 0x40800000);
-  func_0012E590(&D_00314EC4, local_20);
+  vec3_add_to(&D_00314EC4, local_20);
   D_00314EC8 = (double)D_00314EC8 + D_001D35FC;
   func_0012ECA0(&D_00314EC4, 0x3e4ccccd);
   vec3_scale(&local_9c, local_70, 0xc4480000);
-  func_0012E590(&local_9c, local_20);
+  vec3_add_to(&local_9c, local_20);
   local_9c.y = (double)local_9c.y + D_001D7FA0;
   func_0012ECA0(&D_00314EE0, 0x40800000);
-  func_0012E590(&D_00314EE0, &local_9c);
+  vec3_add_to(&D_00314EE0, &local_9c);
   func_0012ECA0(&D_00314EE0, 0x3e4ccccd);
   func_0012F120(local_90);
   func_00130620(local_90, &D_00314EE0, &D_00314EC4, 0);

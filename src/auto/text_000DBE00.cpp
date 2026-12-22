@@ -18,7 +18,7 @@ void squisher_grinder_update(void)
   int vec3_sub(...);
   int vec3_scale(...);
   float vec3_length(...);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   int func_001031C0(...);
   int func_00103990(...);
   int func_000D5170(...);
@@ -44,7 +44,7 @@ void squisher_grinder_update(void)
     vec3_sub(T, g + 0x490, g + 0x440);
     vec3_scale(V, T, 0x3f000000);
     if (vec3_length(V) > D_001D31C8) {
-      func_0012E590(g + 0x440, V);
+      vec3_add_to(g + 0x440, V);
     } else {
       *(int *)(g + 0x49c) = 2;
     }
@@ -66,7 +66,7 @@ void squisher_grinder_update(void)
     vec3_sub(T, g + 0x490, g + 0x440);
     vec3_scale(V, T, 0x3f000000);
     if (vec3_length(V) > D_001D31C8) {
-      func_0012E590(g + 0x440, V);
+      vec3_add_to(g + 0x440, V);
     } else {
       func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), &D_001DB5D0), 0);
       *(int *)(g + 0x49c) = 5;
@@ -123,8 +123,8 @@ void squisher_grinder_update(void)
     vec3_sub(T, e + 0x120, e + 0x40);
     vec3_scale(V, T, 0x3f000000);
     if (vec3_length(V) > D_001D2B64) {
-      func_0012E590(e + 0x40, V);
-      func_0012E590(e + 0xd0, V);
+      vec3_add_to(e + 0x40, V);
+      vec3_add_to(e + 0xd0, V);
       *(float *)(g + 0x820) = V[0];
       *(float *)(g + 0x824) = V[1];
       *(float *)(g + 0x828) = V[2];
@@ -173,8 +173,8 @@ void squisher_grinder_update(void)
     vec3_sub(T, e + 0x120, e + 0x40);
     vec3_scale(V, T, 0x3f000000);
     if (vec3_length(V) > D_001D2B64) {
-      func_0012E590(e + 0x40, V);
-      func_0012E590(e + 0xd0, V);
+      vec3_add_to(e + 0x40, V);
+      vec3_add_to(e + 0xd0, V);
     } else {
       *(int *)(e + 0x134) = 1;
     }

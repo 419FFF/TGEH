@@ -295,7 +295,7 @@ void func_000DE4F0(int *param_1)
   void func_000D5250(int, void *);
   void func_000DD770(void *, int *);
   void func_000DCB30(void);
-  void func_0012E590(void *, void *);
+  void vec3_add_to(void *, void *);
   char func_000DC740(int, void *, float *, int, float *);
   void func_000DCAE0(void);
   void func_00091F00(void *);
@@ -341,7 +341,7 @@ void func_000DE4F0(int *param_1)
     func_00110060(param_1[1], mat);
   }
   vel = (float *)(param_1 + 0x9b);
-  func_0012E590(&mat[12], vel);
+  vec3_add_to(&mat[12], vel);
   if (func_000DC740(*param_1, mat, hit, 0, pos)) {
     func_000DCAE0();
     buf[12] = pos[0];
@@ -359,7 +359,7 @@ void func_000DE4F0(int *param_1)
     vel[0] = vel[0] * 0.5f;
     ((float *)param_1)[0x9c] = ((float *)param_1)[0x9c] * 0.0f;
     ((float *)param_1)[0x9d] = ((float *)param_1)[0x9d] * 0.5f;
-    func_0012E590(vel, hit);
+    vec3_add_to(vel, hit);
   }
   func_000DC610(param_1, mat);
   if (D_0031FCA8 != 0) {

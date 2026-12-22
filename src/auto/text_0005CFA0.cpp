@@ -124,7 +124,7 @@ bool _func_0005D690(int *p, int q)
 }
 
 extern void vec3_scale(void *, void *, float);
-extern void func_0012E590(void *, void *);
+extern void vec3_add_to(void *, void *);
 extern void func_0012ECA0(void *, float);
 extern float vec3_length(void *);
 extern void func_0005D5D0(int *);
@@ -146,7 +146,7 @@ void _func_0005D780(int *p, int *out)
         d = func_0012E8C0(t, (void *)(*p + 0x10));
         if (!((s = -(d / func_0012E8C0(t, t))) < _D_001D27B8) && !(s > _D_001D27B0)) {
             vec3_scale(out, t, s);
-            func_0012E590(out, (void *)(*p + 0x10));
+            vec3_add_to(out, (void *)(*p + 0x10));
             hit = true;
         }
         vec3_sub(t, *p + 0x10, *p + 0x20);
@@ -154,13 +154,13 @@ void _func_0005D780(int *p, int *out)
         if (!((s = -(d / func_0012E8C0(t, t))) < _D_001D27B8) && !(s > _D_001D27B0)) {
             if (hit) {
                 func_0012ECA0(t, s);
-                func_0012E590(t, (void *)(*p + 0x20));
+                vec3_add_to(t, (void *)(*p + 0x20));
                 if (vec3_length(t) < vec3_length(out)) {
                     out[0] = t[0]; out[1] = t[1]; out[2] = t[2];
                 }
             } else {
                 vec3_scale(out, t, s);
-                func_0012E590(out, (void *)(*p + 0x20));
+                vec3_add_to(out, (void *)(*p + 0x20));
                 hit = true;
             }
         }
@@ -169,13 +169,13 @@ void _func_0005D780(int *p, int *out)
         if (!((s = -(d / func_0012E8C0(t, t))) < _D_001D27B8) && !(s > _D_001D27B0)) {
             if (hit) {
                 func_0012ECA0(t, s);
-                func_0012E590(t, (void *)*p);
+                vec3_add_to(t, (void *)*p);
                 if (vec3_length(t) < vec3_length(out)) {
                     out[0] = t[0]; out[1] = t[1]; out[2] = t[2];
                 }
             } else {
                 vec3_scale(out, t, s);
-                func_0012E590(out, (void *)*p);
+                vec3_add_to(out, (void *)*p);
                 return;
             }
         }

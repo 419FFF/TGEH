@@ -5,7 +5,7 @@
 int func_000F8F40(...);
 void vec3_scale(...);
 void func_00048640(...);
-void func_0012E590(...);
+void vec3_add_to(...);
 float vec3_length(...);
 void func_000473B0(...);
 float func_00131760(...);
@@ -93,7 +93,7 @@ void func_0002AE60(int obj)
         float *path = (float *)(s + 0x14);
         vec3_scale(dir, s + 8, -1.0f);
         func_00048640(s + 0x15, path, s + 8, pos, s[0x17], 0x14);
-        func_0012E590(v1, s + 8);
+        vec3_add_to(v1, s + 8);
         if (*(char *)(s + 0x16) == 0 && *(char *)(s[0x15] + 8) == 0) {
             unsigned int last = *(int *)s[0x15] - 1;
             if ((float)last <= *path)
@@ -452,9 +452,9 @@ void func_0002AE60(int obj)
             v3[2] = 0.0f;
             func_00130DD0(v4, v1, v3, k);
             func_0012E650(v4, v1);
-            func_0012E590(mtxF + 12, v4);
+            vec3_add_to(mtxF + 12, v4);
         }
-        func_0012E590(mtxF + 12, dir);
+        vec3_add_to(mtxF + 12, dir);
         if (s[1] == 1) {
             v4[0] = 0.0f;
             v4[1] = 1.0f;

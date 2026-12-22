@@ -69,7 +69,7 @@ void func_000E5610(int param_1)
   void func_0012E760(float *);
   void func_0012E680(float *, int);
   void func_0012F7A0(float *, float *);
-  void func_0012E590(float *, int);
+  void vec3_add_to(float *, int);
   void func_0012F2E0(float *, float *);
   void func_001105E0(int, float *, int);
   void func_0012F610(float *, float *);
@@ -89,7 +89,7 @@ void func_000E5610(int param_1)
   func_0012E680((float *)local_c0, *(int *)(param_1 + 0xbac) + 0xc0);
   func_0012F7A0((float *)local_c0, local_a0);
   local_70[0] = local_c0[0]; local_70[1] = local_c0[1]; local_70[2] = local_c0[2];
-  func_0012E590((float *)local_70, *(int *)(param_1 + 0xbac) + 0xc0);
+  vec3_add_to((float *)local_70, *(int *)(param_1 + 0xbac) + 0xc0);
   func_0012F2E0(local_a0, local_50);
   func_001105E0(*(int *)(param_1 + 0xbac), local_a0, 0);
   func_0012F120(local_a0);
@@ -98,7 +98,7 @@ void func_000E5610(int param_1)
   func_0012E680((float *)local_c0, *(int *)(param_1 + 0xbb0) + 0xc0);
   func_0012F7A0((float *)local_c0, local_a0);
   local_70[0] = local_c0[0]; local_70[1] = local_c0[1]; local_70[2] = local_c0[2];
-  func_0012E590((float *)local_70, *(int *)(param_1 + 0xbb0) + 0xc0);
+  vec3_add_to((float *)local_70, *(int *)(param_1 + 0xbb0) + 0xc0);
   func_0012F2E0(local_a0, local_50);
   func_001105E0(*(int *)(param_1 + 0xbb0), local_a0, 0);
   *(int *)&local_b0[0] = 0; *(int *)&local_b0[1] = 0x4160f5c3; *(int *)&local_b0[2] = 0;
@@ -108,7 +108,7 @@ void func_000E5610(int param_1)
   local_b0[1] = local_b0[1] + (double)D_001DC150;
   func_0012F610(local_b0, local_50);
   func_00110060(*(int *)(*(int *)(param_1 + 0xba4) + 0x2c), local_a0);
-  func_0012E590((float *)local_70, (int)local_b0);
+  vec3_add_to((float *)local_70, (int)local_b0);
   func_001105E0(*(int *)(param_1 + 0xbb4), local_a0, 0);
   func_0012F120(local_a0);
   local_54 = func_00131610(-(double)local_b0[1], 80.0f);
@@ -117,9 +117,9 @@ void func_000E5610(int param_1)
   func_0012E680((float *)local_c0, *(int *)(param_1 + 0xbb8) + 0xc0);
   func_0012F7A0((float *)local_c0, local_a0);
   local_70[0] = local_c0[0]; local_70[1] = local_c0[1]; local_70[2] = local_c0[2];
-  func_0012E590((float *)local_70, *(int *)(param_1 + 0xbb8) + 0xc0);
+  vec3_add_to((float *)local_70, *(int *)(param_1 + 0xbb8) + 0xc0);
   func_0012F2E0(local_a0, local_50);
-  func_0012E590((float *)local_70, (int)local_b0);
+  vec3_add_to((float *)local_70, (int)local_b0);
   func_001105E0(*(int *)(param_1 + 0xbb8), local_a0, 0);
 }
 

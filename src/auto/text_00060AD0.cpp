@@ -146,7 +146,7 @@ void func_00061130(void) {
  extern unsigned int D_002EEF80;
  extern int D_002EEFFC,D_002EF008,D_002EF00C,D_002EF028,D_00313B60,D_002EEFF0,D_002EEFD8,D_002EEFDC,D_002EEFE0,D_002EEFE4;
  extern Entry61 D_002EEFF8[];
- int func_00060ED0(...),func_001100A0(...),func_0012F7A0(...),func_0012E590(...),func_00110060(...),func_00130620(...),func_001105E0(...),func_00110000(...);
+ int func_00060ED0(...),func_001100A0(...),func_0012F7A0(...),vec3_add_to(...),func_00110060(...),func_00130620(...),func_001105E0(...),func_00110000(...);
  int func_0012ECA0(void*,float); int func_0011F270(int,float,void*,int);
  float func_00131230(float); char func_000B56A0(void);
  int p; float t; Vec60 a,b,c; __declspec(align(16)) float m[16];
@@ -173,7 +173,7 @@ void func_00061130(void) {
   t=1.0f-s*s;
   func_0012ECA0(&a,1.0f-t);
   func_0012ECA0(&b,t);
-  func_0012E590(&a,&b);
+  vec3_add_to(&a,&b);
  }
  if(func_000B56A0()) D_002EF000=D_00307DB4-D_002EF004-0.04f;
  if(FEq61(D_002EF004,0.0f)) t=0.0f;

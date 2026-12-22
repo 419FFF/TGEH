@@ -41,7 +41,7 @@ char func_0005DE30(void)
   extern float D_002EEE68, D_001D314C;
   int func_0012F120(...); int func_00110060(...); int func_0012F4C0(...); int func_0011AF80(...);
   int vec3_sub(...); int func_0012EE00(...); float func_0012EA60(...); float func_0012E8C0(...);
-  int func_0005D780(...); int func_0012E590(...);
+  int func_0005D780(...); int vec3_add_to(...);
   char moved;
   unsigned int pass;
   char changed;
@@ -104,7 +104,7 @@ char func_0005DE30(void)
           func_0012E650((V3 *)(d8[0] + 0x10), &g_cameraPosition);
           func_0012E650((V3 *)(d8[0] + 0x20), &g_cameraPosition);
           func_0005D780(d8, v154);
-          func_0012E590((V3 *)&g_cameraPosition, (V3 *)v154);
+          vec3_add_to((V3 *)&g_cameraPosition, (V3 *)v154);
           func_0012EA60(v154);
           func_0012ECA0((V3 *)v154, D_002EEE68 + D_001D314C);
           func_0012E650(&g_cameraPosition, (V3 *)v154);
@@ -148,7 +148,7 @@ char func_0005E1C0()
     void func_0012F120(float*);
     void func_0012FE20(float*, float, float, float);
     void func_0012F5B0(V3*, V3*, float*);
-    void func_0012E590(V3*, V3*);
+    void vec3_add_to(V3*, V3*);
     void func_0005DBE0(V3*);
     struct V4 { float x, y, z, w; };
     float a, b;
@@ -203,7 +203,7 @@ add:
         func_0012FE20(m, 0.0f, D_001D4298 * a, 0.0f);
         func_0012F5B0(q, v, m);
         func_0012E650(v, q);
-        func_0012E590(&D_002EEE58, q);
+        vec3_add_to(&D_002EEE58, q);
     }
     if ((long double)D_001D27B8 != (long double)b) {
         func_0005DBE0(v);
@@ -214,7 +214,7 @@ add:
         else if (D_002EEEE0 > D_001D29F4)
             D_002EEEE0 = 2.0f;
         func_0005DBE0(v);
-        func_0012E590(&D_002EEE58, v);
+        vec3_add_to(&D_002EEE58, v);
     }
     return 1;
 }
@@ -271,7 +271,7 @@ void func_0005E650()
     void func_0012E750(V3*);
     int func_001100A0(...);
     void func_0012F610(V3*, int);
-    void func_0012E590(V3*, V3*);
+    void vec3_add_to(V3*, V3*);
     char func_00060B60(V3*, V3*, V3*);
     void func_000A2DF0(int);
     void func_0005DD10();
@@ -309,11 +309,11 @@ void func_0005E650()
         work.probe.y = 0.0f;
         work.probe.z = -400.0f;
         func_0012F610(&work.probe, work.transform);
-        func_0012E590(&work.probe, &D_002EEE94);
+        vec3_add_to(&work.probe, &D_002EEE94);
         if (!func_00060B60(&g_cameraPosition, &work.probe, 0)) {
             func_0012E650(&work.probe, &g_cameraPosition);
             func_0012ECA0(&work.probe, 0.04f);
-            func_0012E590(&D_002EEE58, &work.probe);
+            vec3_add_to(&D_002EEE58, &work.probe);
         }
     }
     if (*mode == 0x47) {
@@ -337,7 +337,7 @@ void func_0005E650()
         }
         D_002EEF29 = 0;
     } else {
-        func_0012E590(&D_002EEE58, &D_002EEE94);
+        vec3_add_to(&D_002EEE58, &D_002EEE94);
         func_0012E650(&D_002EEE58, &D_002EEEBC);
         func_0012E750(correction);
     }
@@ -347,8 +347,8 @@ void func_0005E650()
         func_0012ECA0(&work.temp, func_0012E8C0(&work.temp, correction));
         func_0012E650(correction, &work.temp);
     }
-    func_0012E590(&g_cameraPosition, correction);
-    func_0012E590(&g_cameraPosition, &D_002EEE58);
+    vec3_add_to(&g_cameraPosition, correction);
+    vec3_add_to(&g_cameraPosition, &D_002EEE58);
 
     unsigned int pass = 0;
     bool changed = true;
@@ -365,7 +365,7 @@ void func_0005E650()
             vec3_sub(&work.temp, &D_002EEF18, &g_cameraPosition);
             func_0012EA60(&work.temp);
             func_0012ECA0(&work.temp, 30.0f);
-            func_0012E590(&g_cameraPosition, &work.temp);
+            vec3_add_to(&g_cameraPosition, &work.temp);
             D_002EEE8C = -1.0f;
             D_002EEE90 = 0.0f;
             changed = true;

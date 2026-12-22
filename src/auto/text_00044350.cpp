@@ -35,7 +35,7 @@ uint func_00044350(int param_1)
   int func_0012FCF0(...);
   int func_0012F610(...);
   int func_0012ECA0(...);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   int func_0012E650(...);
   int func_0012F120(...);
   int func_000475E0(...);
@@ -263,7 +263,7 @@ LAB_000023b1:
           func_0012FCF0(local_50,puVar1[0x57]);
           func_0012F610(local_d8,local_50);
           func_0012ECA0(local_d8,D_001E461C * *(float *)puVar1[0x14]);
-          func_0012E590(puVar12,local_d8);
+          vec3_add_to(puVar12,local_d8);
           cVar5 = func_000471B0(puVar1[0x1b],puVar12,0);
           if (cVar5 == '\0') {
             func_0012E650(puVar12,local_d8);

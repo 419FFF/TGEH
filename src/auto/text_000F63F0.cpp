@@ -94,7 +94,7 @@ void func_0002D030(void *);
 void func_000F61B0(int);
 void func_00110480(int, int, int);
 void func_0012F610(float *, float *);
-void func_0012E590(float *, float *);
+void vec3_add_to(float *, float *);
 void func_00110000(int);
 int func_000F8F40(int);
 void func_00110420(int, int);
@@ -327,7 +327,7 @@ void _func_000F63F0(void)
             t[1] = 0.0f;
             t[2] = 100.0f;
             func_0012F610(t, m2);
-            func_0012E590(&m2[12], t);
+            vec3_add_to(&m2[12], t);
             func_001105E0(g_player->node, m2, 0);
             func_00110000(g_player->node);
         }
@@ -344,7 +344,7 @@ void _func_000F63F0(void)
         t[1] = 0.0f;
         t[2] = 100.0f;
         func_0012F610(t, m2);
-        func_0012E590(&m2[12], t);
+        vec3_add_to(&m2[12], t);
         func_001105E0(g_player->node, m2, 0);
         func_00110000(g_player->node);
         func_0002D030(g_player);

@@ -25,7 +25,7 @@ void _func_000498E0(int param_1)
   int anim_play(int, int, int, int, int, int);
   extern float D_001E461C, D_001D4EC0;
   int vec3_scale(int *, int *, float);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   int func_000480E0(...);
   int func_00106410(...);
   int func_0013F2E9(...);
@@ -125,7 +125,7 @@ void _func_000498E0(int param_1)
     }
     func_00110060(*(int *)(param_1 + 0x2c), m1);
     vec3_scale(local_12c, m1 + 8, D_001E461C * *(float *)&edi[0x98]);
-    func_0012E590(m1 + 12, local_12c);
+    vec3_add_to(m1 + 12, local_12c);
     func_001105E0(*(int *)(param_1 + 0x2c), m1, 0);
     func_000480E0(param_1, 0);
     return;
@@ -171,20 +171,20 @@ longdouble func_00049E40(int a,undefined4 b){int vec3_sub(...);float func_001312
 
 void func_00049ED0(int a,float *b,int c,float d)
 {
-  int vec3_scale(int,int,float); int func_0012E590(int,int);
+  int vec3_scale(int,int,float); int vec3_add_to(int,int);
   extern float D_001E461C; extern float D_001D27B0;
   vec3_scale(c,a+0xc,*b**(float *)(a+0x20));
-  func_0012E590(c,a);
+  vec3_add_to(c,a);
   *b=(D_001E461C/ *(float *)(a+0x20))*d+*b;
   if(*b>D_001D27B0) *b=1.0f;
 }
 
 void func_00049F30(int a,float *b,int c,float d)
 {
-  int vec3_scale(int,int,float); int func_0012E590(int,int);
+  int vec3_scale(int,int,float); int vec3_add_to(int,int);
   extern float D_001E461C; extern float D_001D27B8;
   vec3_scale(c,a+0xc,*b**(float *)(a+0x20));
-  func_0012E590(c,a);
+  vec3_add_to(c,a);
   *b=*b-(D_001E461C/ *(float *)(a+0x20))*d;
   if(*b<D_001D27B8) *b=0.0f;
 }
@@ -199,7 +199,7 @@ void func_00049F90(int *p)
   int *func_0009CD40(int *, char *);
   void func_00049DD0(int *, int, int);
   void vec3_scale(int *, int *, float);
-  void func_0012E590(int *, int *);
+  void vec3_add_to(int *, int *);
   float func_00047510(int, int);
   void func_000473B0(float *);
   void func_0012F120(char *);
@@ -244,7 +244,7 @@ void func_00049F90(int *p)
   func_00049DD0(q + 1, (int)r, (int)r + 0x10);
   q[0x21] = 0x3f000000;
   vec3_scale(q + 0x1a, q + 4, *(float *)&q[9] * D_001D27EC);
-  func_0012E590(q + 0x1a, q + 1);
+  vec3_add_to(q + 0x1a, q + 1);
   f = (float *)(q + 0x25);
   *f = func_00047510(q[4], q[6]) - D_001D342C;
   func_000473B0(f);

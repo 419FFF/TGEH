@@ -283,7 +283,7 @@ char func_000604D0(int p1, int p2)
     float func_0012EA60(...);
     void func_0012ECA0(...);
     void func_0012E5F0(...);
-    void func_0012E590(...);
+    void vec3_add_to(...);
     float func_0005FFD0(...);
     float a[3], b[3], c[3];
     float r1, r2;
@@ -299,7 +299,7 @@ char func_000604D0(int p1, int p2)
         if (D_002EEF70) D_002EEF28 = 1;
         if (r1 != D_001D27B8 && r1 != D_001D4C9C) {
             func_0012ECA0(a, r1);
-            func_0012E590(&D_002EEE58, a);
+            vec3_add_to(&D_002EEE58, a);
         }
         a[0] = 0; a[1] = 0; a[2] = 0;
         func_0012E5F0(b, p1, a);
@@ -308,7 +308,7 @@ char func_000604D0(int p1, int p2)
         r2 = func_0005FFD0(p2, b, c, 1);
         if (r2 != D_001D27B8 && r2 != D_001D4C9C) {
             func_0012ECA0(a, -r2);
-            func_0012E590(&D_002EEE58, a);
+            vec3_add_to(&D_002EEE58, a);
             D_002EEF29 = 1;
         }
         if (r1 == D_001D4C9C && r2 == D_001D4C9C)

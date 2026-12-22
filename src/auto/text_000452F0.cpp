@@ -164,7 +164,7 @@ void func_00045790(int param_1)
   int func_00103990(...);
   int vec3_sub(...);
   int func_0012ECA0(...);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   extern float D_001E461C, D_001D27B0;
   int *s;
   int *p;
@@ -214,7 +214,7 @@ void func_00045790(int param_1)
     }
     vec3_sub(v, *(int *)(*s + 4) + 0x10, *(int *)(*s + 4));
     func_0012ECA0(v, *(int *)&t);
-    func_0012E590(v, *(int *)(*s + 4));
+    vec3_add_to(v, *(int *)(*s + 4));
     *(int *)&m[12] = v[0];
     *(int *)&m[13] = v[1];
     *(int *)&m[14] = v[2];

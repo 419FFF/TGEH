@@ -19,7 +19,7 @@ void func_000156D0(char* object)
     void vec3_sub(...);
     void func_00110060(...);
     void func_0012F610(...);
-    void func_0012E590(...);
+    void vec3_add_to(...);
     void func_001105E0(...);
     void func_00110000(...);
     float func_00047510(...);
@@ -78,7 +78,7 @@ void func_000156D0(char* object)
             vec3_sub(direction, last + 12, first + 12);
             func_00110060(*(int*)(object + 0x2c), matrix);
             func_0012F610(direction, matrix);
-            func_0012E590(position, direction);
+            vec3_add_to(position, direction);
             func_001105E0(*(int*)(object + 0x2c), matrix, 0);
             func_00110000(*(int*)(object + 0x2c));
             clip = object_get_property(object, &D_001D2A60, 0);

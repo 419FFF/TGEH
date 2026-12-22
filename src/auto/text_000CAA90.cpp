@@ -299,7 +299,7 @@ void func_000CB3E0(int a, int b)
     int func_00110060(...);
     int func_0012F7A0(...);
     int vec3_sub(...);
-    int func_0012E590(...);
+    int vec3_add_to(...);
     int func_0012E650(...);
     int func_001105E0(...);
     int func_00110000(...);
@@ -327,7 +327,7 @@ void func_000CB3E0(int a, int b)
     v2[2] = pb[2];
     func_0012F7A0(v2, m2);
     vec3_sub(diff, v1, v2);
-    func_0012E590(m2 + 0x30, diff);
+    vec3_add_to(m2 + 0x30, diff);
     func_0012E650(m1 + 0x30, diff);
     func_001105E0(pa, m1, 0);
     func_001105E0(pb, m2, 0);

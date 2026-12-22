@@ -17,7 +17,7 @@ void func_0003AEB0(int a, char *p)
   float *func_0009CC90(int, void *);
   void func_0003AC60(int);
   void func_0012F610(void *, void *);
-  void func_0012E590(void *, void *);
+  void vec3_add_to(void *, void *);
   void func_0012E650(void *, void *);
   void func_001105E0(int, void *, int);
   void func_00110000(int);
@@ -71,7 +71,7 @@ void func_0003AEB0(int a, char *p)
     speed = *(float *)(tbl + D_00313AD0 * 24);
     if (*(short *)(tbl + D_00313AE4 * 24 + 0x10) != 0) {
       func_0012F610(p + 0x360, p + 0x10);
-      func_0012E590(p + 0x40, p + 0x360);
+      vec3_add_to(p + 0x40, p + 0x360);
       func_001105E0(*(int *)(a + 0x2c), p + 0x10, 1);
       func_00110000(*(int *)(a + 0x2c));
       anim = object_get_property(a, D_001D45C8, 0);
@@ -111,12 +111,12 @@ void func_0003AEB0(int a, char *p)
       end[1] = pos[1];
       end[2] = pos[2];
       func_0012F5B0(fwd, delta, p + 0x10);
-      func_0012E590(end, fwd);
+      vec3_add_to(end, fwd);
       up[0] = 0.0f;
       up[1] = 0.0f;
       up[2] = 50.0f;
       func_0012F610(up, p + 0x10);
-      func_0012E590(up, end);
+      vec3_add_to(up, end);
       delta[2] = 0.0f;
       if (!(func_00069E60(end, up, D_002EDDE8, &hit, 0) && hit.unk48 == 0x10)) {
         if (!((dir == 'u' && p[0x36c] == 'd') || (dir == 'd' && p[0x36c] == 'u')))
@@ -125,7 +125,7 @@ void func_0003AEB0(int a, char *p)
       p[0x36c] = dir;
       mtx = p + 0x10;
       func_0012F610(p + 0x360, mtx);
-      func_0012E590(p + 0x40, p + 0x360);
+      vec3_add_to(p + 0x40, p + 0x360);
       func_001105E0(*(int *)(a + 0x2c), mtx, 1);
       func_00110000(*(int *)(a + 0x2c));
       D_002EDDA8 = hit.mtx;
@@ -138,7 +138,7 @@ void func_0003AEB0(int a, char *p)
         return;
       }
       func_0012F610(p + 0x360, p + 0x10);
-      func_0012E590(p + 0x40, p + 0x360);
+      vec3_add_to(p + 0x40, p + 0x360);
       func_001105E0(*(int *)(a + 0x2c), p + 0x10, 1);
       func_00110000(*(int *)(a + 0x2c));
       ((float *)(p + 0x360))[0] = 0;
@@ -194,7 +194,7 @@ void func_0003AEB0(int a, char *p)
       pos[0] = *(float *)(a + 0xe8);
       pos[1] = *(float *)(a + 0xec);
       pos[2] = *(float *)(a + 0xf0);
-      func_0012E590(pos, diff);
+      vec3_add_to(pos, diff);
       mtx = p + 0x10;
       func_0012F7A0(pos, mtx);
       end[0] = pos[0];
@@ -226,7 +226,7 @@ void func_0003AEB0(int a, char *p)
     *(float *)(p + 0x98) = vel[0];
     *(float *)(p + 0x9c) = vel[1];
     *(float *)(p + 0xa0) = vel[2];
-    func_0012E590(p + 0x40, vel);
+    vec3_add_to(p + 0x40, vel);
     if (anim_is_playing(obj) != 0)
       return;
     func_00115170(*(int *)(a + 0x98), 0, m1);
@@ -256,7 +256,7 @@ void func_0003AEB0(int a, char *p)
     float size[3], pos[3];
     float *r;
     vec3_scale(vel, p + 0x30, D_001E461C * D_001D4590);
-    func_0012E590(p + 0x40, vel);
+    vec3_add_to(p + 0x40, vel);
     if (anim_is_playing(obj) != 0)
       return;
     r = func_0009CC90(a, D_001D2B50);

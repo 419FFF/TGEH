@@ -3,7 +3,7 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 extern float D_001D3340; extern float D_001D27B0;
-void func_0012AE40(...); void func_0012FA20(...); void func_0012F160(...); void func_0012F730(...); void func_0012F270(...); void func_0012E590(...); void func_0012F250(...);
+void func_0012AE40(...); void func_0012FA20(...); void func_0012F160(...); void func_0012F730(...); void func_0012F270(...); void vec3_add_to(...); void func_0012F250(...);
 
 void func_00113780(int *out,int *in) { int func_0013E9DB(...),func_00117100(...),func_00116A90(...),func_00117130(...); int x=func_0013E9DB(*in); func_00117100(); out[1]=func_00116A90(x*0x110,1,1); func_00117130(); out[0]=0; }
 
@@ -135,41 +135,27 @@ float func_00131210(float x);
 int func_00129CA0(unsigned int n, int p, unsigned char f);
 void func_00113B20(int *p)
 {
-    if (*(char *)((int)p + 0xd) != 0) {
-        *p = *p + 1;
-        return;
-    }
-    if (*(char *)(p + 3) == 0) {
-        unsigned int i = 0;
-        if (p[1] != 0) {
-            int off = 0;
-            do {
-                if (func_00131210(func_0012E8C0((char *)(p[4] + off), (char *)(p[4] + off + 0x10))) > D_001D314C) break;
-                if (func_00131210(func_0012E8C0((char *)(off + p[4] + 0x10), (char *)(off + p[4] + 0x20))) > D_001D314C) break;
-                if (func_00131210(func_0012E8C0((char *)(off + p[4] + 0x20), (char *)(off + p[4]))) > D_001D314C) break;
-                i++;
-                off += 0x40;
-            } while (i < (unsigned int)p[1]);
+    unsigned int i;
+    unsigned int k;
+    if (*(char *)((int)p + 0xd) == 0) {
+        if (*(char *)(p + 3) == 0) {
+            for (i = 0; i < (unsigned int)p[1]; i++) {
+                if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40, (char *)p[4] + i * 0x40 + 0x10)) > D_001D314C) break;
+                if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x10, (char *)p[4] + i * 0x40 + 0x20)) > D_001D314C) break;
+                if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x20, (char *)p[4] + i * 0x40)) > D_001D314C) break;
+            }
+            if (i >= (unsigned int)p[1]) *(char *)(p + 3) = 1;
         }
-        if ((unsigned int)p[1] <= i) *(char *)(p + 3) = 1;
+        for (k = 0; k < (unsigned int)p[2]; k++) {
+            unsigned int n = (k + 1) * 0x100;
+            if (n > (unsigned int)p[1]) n = p[1];
+            *(int *)(p[5] + (*p + k * 0x40) * 4) =
+                func_00129CA0(n - k * 0x100, p[4] + k * 0x4000, *(unsigned char *)(p + 3));
+        }
+        *p = *p + 1;
+    } else {
+        (*p)++;
     }
-    int k = 0;
-    int idx = 0;
-    if (p[2] != 0) {
-        int off = 0;
-        unsigned int lim = 0x100;
-        do {
-            unsigned int n = lim;
-            if ((unsigned int)p[1] < lim) n = p[1];
-            int v = func_00129CA0((n - lim) + 0x100, p[4] + off, (char)p[3]);
-            *(int *)(p[5] + (*p + idx) * 4) = v;
-            k++;
-            lim += 0x100;
-            off += 0x4000;
-            idx += 0x40;
-        } while ((unsigned int)k < (unsigned int)p[2]);
-    }
-    *p = *p + 1;
 }
 
 int func_0013E9DB(int);
@@ -199,7 +185,7 @@ void func_00113CC0(int out, int *in)
 {
     int rows;
     int i=1;
-    int row=func_0013E9DB(in[0])*64;
+    int row=func_0013E9DB(in[0])<<6;
     for(rows=4;rows!=0;rows--) {
         int base=row;
         int cols=4;
@@ -291,44 +277,93 @@ unsigned char *func_00113D30(char *param_1)
 }
 
 #pragma optimize("y", on)
-void _func_00113F50(unsigned int *p1, unsigned int p2, unsigned int p3, int *p4, char *p5, unsigned int p6, char *p7, unsigned int p8, char *p9, unsigned int p10, unsigned int p11, unsigned int p12, unsigned int p13, unsigned int p14, unsigned int p15)
+void _func_00113F50(unsigned int *p1, int *p2, unsigned int p3, int **p4, int *p5, float p6, char *p7, char *p8, float *p9)
 {
-  __m128 dummy = _mm_setzero_ps();
-  char buf[0x1294];
+  void func_0012FA20(float *, float *, float, float *, float);
+  __declspec(align(16)) float res[16];
+  __declspec(align(16)) float mats[64][16];
   unsigned int i;
+  unsigned int hi = (p3 >> 8) * p1[1];
+  p3 &= 0xff;
   for (i = 0; i < p1[1]; i++) {
     unsigned int idx = *((unsigned char *)p1 + 0xc + i);
-    int iVar5 = *(int *)(idx * 0xf0 + 0x2c + p1[2]);
+    char *e = (char *)p1[2] + idx * 0xf0;
+    int parent = *(int *)(e + 0x2c);
     unsigned char m = 0;
-    if (p4[0] != 0 && *(int *)(p4[0] + idx * 4) != 0) m = 1;
-    if (p4[1] != 0 && *(int *)(p4[1] + idx * 4) != 0) m |= 2;
+    if (p4[0] != 0 && *(int *)((char *)p4[0] + idx * 4) != 0) m = 1;
+    if (p4[1] != 0 && *(int *)((char *)p4[1] + idx * 4) != 0) m |= 2;
     switch (m) {
     case 0:
-      func_0012AE40(buf);
+      func_0012AE40(p2[idx + hi], p3, res);
       break;
     case 1:
     case 2: {
-      char *q = p5 + (unsigned char)(m - 1) * 0x10;
-      func_0012AE40(buf); func_0012AE40(buf);
-      if (*(float *)(q + 0xc) + *(float *)(q + 8) <= D_001D3340) { func_0012FA20(buf); func_0012AE40(buf); }
-      func_0012FA20(buf);
-      break; }
-    case 3:
-      func_0012AE40(buf); func_0012AE40(buf);
-      if (*(float *)(p5 + 0xc) + *(float *)(p5 + 8) <= D_001D3340) { func_0012FA20(buf); func_0012AE40(buf); }
-      func_0012FA20(buf);
-      func_0012AE40(buf); func_0012AE40(buf);
-      if (*(float *)(p5 + 0x1c) + *(float *)(p5 + 0x18) <= D_001D3340) { func_0012FA20(buf); func_0012AE40(buf); }
-      func_0012FA20(buf);
-      func_0012FA20(buf);
+      __declspec(align(16)) float A[16];
+      __declspec(align(16)) float B[16];
+      __declspec(align(16)) float tmp[16];
+      int k = (unsigned char)(m - 1);
+      int *q = p5 + k * 4;
+      func_0012AE40(((int **)p4)[k][idx], q[0], A);
+      func_0012AE40(((int **)p4)[k][idx], q[1], B);
+      if (((float *)q)[2] + ((float *)q)[3] > D_001D3340) {
+        func_0012FA20(res, A, ((float *)q)[2], B, ((float *)q)[3]);
+      } else {
+        func_0012FA20(tmp, A, ((float *)q)[2], B, ((float *)q)[3]);
+        func_0012AE40(p2[idx + hi], p3, A);
+        func_0012FA20(res, tmp, 1.0f, A, D_001D27B0 - (((float *)q)[3] + ((float *)q)[2]));
+      }
       break;
     }
-    if (iVar5 == -1) {
-      func_0012F160(buf);
-    } else {
-      func_0012F160(buf); func_0012F160(buf); func_0012F730(buf);
+    case 3: {
+      __declspec(align(16)) float A[16];
+      __declspec(align(16)) float B[16];
+      __declspec(align(16)) float base[16];
+      __declspec(align(16)) float R1[16];
+      __declspec(align(16)) float R2[16];
+      func_0012AE40(((int **)p4)[0][idx], p5[0], A);
+      func_0012AE40(((int **)p4)[0][idx], p5[1], B);
+      if (((float *)p5)[2] + ((float *)p5)[3] > D_001D3340) {
+        func_0012FA20(R1, A, ((float *)p5)[2], B, ((float *)p5)[3]);
+      } else {
+        func_0012FA20(R1, A, ((float *)p5)[2], B, ((float *)p5)[3]);
+        func_0012AE40(p2[idx + hi], p3, base);
+        func_0012FA20(R1, R1, 1.0f, base, D_001D27B0 - (((float *)p5)[3] + ((float *)p5)[2]));
+      }
+      func_0012AE40(((int **)p4)[1][idx], p5[4], A);
+      func_0012AE40(((int **)p4)[1][idx], p5[5], B);
+      if (((float *)p5)[6] + ((float *)p5)[7] > D_001D3340) {
+        func_0012FA20(R2, A, ((float *)p5)[6], B, ((float *)p5)[7]);
+      } else {
+        func_0012FA20(R2, A, ((float *)p5)[6], B, ((float *)p5)[7]);
+        func_0012AE40(p2[idx + hi], p3, base);
+        func_0012FA20(R2, R2, 1.0f, base, D_001D27B0 - (((float *)p5)[7] + ((float *)p5)[6]));
+      }
+      func_0012FA20(res, R1, p6, R2, D_001D27B0 - p6);
+      break;
     }
-    if (p7 != 0 && p7[idx] != 0) { func_0012F270(buf); func_0012E590(buf); }
+    }
+    if (parent == -1) {
+      func_0012F160(mats[idx], res, e + 0xb0);
+      ((int *)mats[idx])[12] = ((int *)res)[12];
+      ((int *)mats[idx])[13] = ((int *)res)[13];
+      ((int *)mats[idx])[14] = ((int *)res)[14];
+    } else {
+      __declspec(align(16)) float pm[16];
+      func_0012F160(pm, res, e + 0xb0);
+      func_0012F160(mats[idx], pm, mats[parent]);
+      func_0012F730(&mats[idx][12], &res[12], mats[parent]);
+    }
+    if (p7 != 0 && p7[idx] != 0) {
+      func_0012F270(mats[idx], p8 + idx * 0x40);
+      vec3_add_to(&mats[idx][12], p8 + idx * 0x40 + 0x30);
+    }
+  }
+  for (i = 0; i < p1[1]; i++) {
+    float *o = p9 + i * 12;
+    func_0012F250(res, (char *)p1[2] + i * 0xf0 + 0x70, mats[i]);
+    o[0] = res[0]; o[1] = res[1]; o[2] = res[2]; o[3] = res[12];
+    o[4] = res[4]; o[5] = res[5]; o[6] = res[6]; o[7] = res[13];
+    o[8] = res[8]; o[9] = res[9]; o[10] = res[10]; o[11] = res[14];
   }
 }
 #pragma optimize("y", off)

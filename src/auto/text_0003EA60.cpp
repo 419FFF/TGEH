@@ -74,7 +74,7 @@ extern void __cdecl func_00115170(int, int, float *);
 extern void __cdecl func_0012F7A0(float *, float *);
 extern void __cdecl func_0012FE20(float *, float, float, int);
 extern void __cdecl func_0012F610(float *, float *);
-extern void __cdecl func_0012E590(float *, float *);
+extern void __cdecl vec3_add_to(float *, float *);
 extern void __cdecl func_0012E730(float *);
 extern void __cdecl func_0012F120(float *);
 extern void __cdecl func_0012FCF0(float *, float);

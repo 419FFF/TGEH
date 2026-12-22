@@ -277,7 +277,7 @@ unsigned char _func_00044020(int param_1, int param_2, float *param_3)
 {
   int func_000471B0(...); int func_00106070(...); int func_00106410(...); int vec3_sub(...); float func_00131210(int);
   extern float D_001D27B8, D_001D27B0, D_001D2D4C;
-  int func_0012ECA0(...); int func_0012E590(...); int func_00106080(...); int func_00106340(...); float vec3_length(...);
+  int func_0012ECA0(...); int vec3_add_to(...); int func_00106080(...); int func_00106340(...); float vec3_length(...);
   char func_00106150(...); int func_00043A00(...); int func_00047040(...);
   float fVar1, local_c, local_10, local_18[2], f1;
   bool bVar2;
@@ -334,7 +334,7 @@ unsigned char _func_00044020(int param_1, int param_2, float *param_3)
             *param_3 = local_c;
             param_3[2] = fVar1;
             func_0012ECA0(param_3, *(int *)(*(int *)(*(int *)(param_2 + 0x6c) + 8) + 0x74));
-            func_0012E590(param_3, param_2 + 0x13c);
+            vec3_add_to(param_3, param_2 + 0x13c);
             func_00106410(iVar7, param_3, &local_20);
             iVar6 = func_00106070(*(int *)(iVar7 + 0x68), &local_20);
             if (((iVar6 < 0) || (iVar6 >= *(int *)(iVar7 + 0x6c) * *(int *)(iVar7 + 0x68))) ||

@@ -18,7 +18,7 @@ unsigned int *object_get_property(char *, void *, int);
 void anim_play(char *, int, unsigned int, unsigned int, unsigned int, float);
 void func_00011CB0(void *, float *);
 void func_0012F5B0(float *, float *, float *);
-void func_0012E590(float *, float *);
+void vec3_add_to(float *, float *);
 void func_0006D7A0(char *, float *, int *);
 void func_000A2350(char *, float);
 void func_0009D3E0(int);
@@ -80,7 +80,7 @@ void func_00035770(char *a, char *p)
         *(int *)(p + 0x31c) = 1;
         func_00011CB0(M2, (float *)(p + 0x10));
         func_0012F5B0(D, (float *)(p + 0x110), (float *)(p + 0x10));
-        func_0012E590(D, C);
+        vec3_add_to(D, C);
         func_00011CB0(M, M2);
         memset(S, 0, sizeof(S));
         S[0x50] = 0;

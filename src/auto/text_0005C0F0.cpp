@@ -25,7 +25,7 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, unsigned int rang
     void func_0011AF80(void *, void *, unsigned int, void *);
     void vec3_sub(CameraPoint *, const void *, const void *);
     void func_0012EE00(CameraPoint *, CameraPoint *, CameraPoint *);
-    void vec3_scale(CameraPoint *, CameraPoint *, float), func_0012E590(CameraBits *, CameraPoint *);
+    void vec3_scale(CameraPoint *, CameraPoint *, float), vec3_add_to(CameraBits *, CameraPoint *);
     void func_0012ECA0(CameraPoint *, float), func_0012E650(CameraPoint *, CameraPoint *);
     longdouble func_0012EA60(CameraPoint *), func_0012E8C0(CameraPoint *, CameraPoint *);
     float func_00131210(float);
@@ -101,7 +101,7 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, unsigned int rang
             float distance = func_0012E8C0(&delta, &normal);
             if (distance < range && distance > D_001D27B8) {
                 vec3_scale(&correction, &normal, (double)range + D_001D314C - (float)distance);
-                func_0012E590(position, &correction);
+                vec3_add_to(position, &correction);
                 CameraPoint &velocity = motion->velocity;
                 float y = func_00131210(normal.y);
                 if (y > func_00131210(normal.x)) {
@@ -154,7 +154,7 @@ void func_0005C500(int *p)
 
 #pragma optimize("y", on)
 #pragma optimize("p", off)
-void _func_0005C520(int p1,float* p2,int p3,char p4,int p5,int p6){extern float D_001D27B0,D_001D2A28;float vec3_length(int);int _func_001313C0(float);void _func_0005BFE0(int,int,int,int);void vec3_scale(char*,int,float);void _func_0012E590(int,char*);void _func_0005C0F0(int,int,float);if(*(char*)(p1+0x18))return;*(float*)(p1+4)=(double)*p2+(double)*(float*)(p1+4);float length=vec3_length(p1);unsigned n=_func_001313C0((double)length/(double)p2[1]*D_001D2A28)+1;if(p4){*(int*)(p1+0x10)=0;_func_0005BFE0(p1,p5,p3,p6);}if(n>0){float step=D_001D27B0/(float)n;for(;n>0;n--){char tmp[12];vec3_scale(tmp,p1,step);_func_0012E590(p3,tmp);_func_0005C0F0(p1,p3,p2[1]);}}}
+void _func_0005C520(int p1,float* p2,int p3,char p4,int p5,int p6){extern float D_001D27B0,D_001D2A28;float vec3_length(int);int _func_001313C0(float);void _func_0005BFE0(int,int,int,int);void vec3_scale(char*,int,float);void vec3_add_to(int,char*);void _func_0005C0F0(int,int,float);if(*(char*)(p1+0x18))return;*(float*)(p1+4)=(double)*p2+(double)*(float*)(p1+4);float length=vec3_length(p1);unsigned n=_func_001313C0((double)length/(double)p2[1]*D_001D2A28)+1;if(p4){*(int*)(p1+0x10)=0;_func_0005BFE0(p1,p5,p3,p6);}if(n>0){float step=D_001D27B0/(float)n;for(;n>0;n--){char tmp[12];vec3_scale(tmp,p1,step);vec3_add_to(p3,tmp);_func_0005C0F0(p1,p3,p2[1]);}}}
 #pragma optimize("", on)
 void func_0005C5E0(int param_1)
 {
@@ -374,7 +374,7 @@ void func_0005CCE0(char a0) {
 #pragma optimize("p", on)
 void func_0005CCF0(unsigned int *p)
 {
- int func_00110060(...),func_00115170(...),func_0012F2E0(...),func_0012F5B0(...),func_000A1F50(...),func_0012E590(...);
+ int func_00110060(...),func_00115170(...),func_0012F2E0(...),func_0012F5B0(...),func_000A1F50(...),vec3_add_to(...);
  extern int D_002EED64,g_player,D_002EEC00,D_002EECA0;
  extern float D_001D4270;
  CameraBits old;
@@ -400,10 +400,10 @@ void func_0005CCF0(unsigned int *p)
   func_0012F5B0(v,obj+0x38,obj+4);
   switch(obj[0xd5]) { case 1: {
    p[0]=obj[0x10];((float*)p)[1]=(double)*(float*)(D_002EED64+0x34)*2+((float*)obj)[0x11];p[2]=obj[0x12];
-   if(func_000A1F50(obj[0x8e]))func_0012E590(p,v);
+   if(func_000A1F50(obj[0x8e]))vec3_add_to(p,v);
   break; } case 2: {
    p[0]=obj[0x10];((float*)p)[1]=(double)*(float*)(D_002EED64+0x34)*2+((float*)obj)[0x11];p[2]=obj[0x12];
-   if(func_000A1F50(obj[0x8e]))func_0012E590(p,v);
+   if(func_000A1F50(obj[0x8e]))vec3_add_to(p,v);
   break; }}break;
  case 0x12:case 0x13:
   p[0]=a[12];((float*)p)[1]=(double)((float*)a)[13]+*(float*)(D_002EED64+0x34);p[2]=a[14];break;

@@ -31,7 +31,7 @@ void camera_update(char param_1)
   int func_0012E650(...);
   int func_00130AC0(...);
   int func_0012F610(...);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   extern float D_001D2BF4;
   extern float D_001D35F8;
   extern float D_001D27B0;
@@ -131,7 +131,7 @@ void camera_update(char param_1)
       func_0012E650(out, &g_cameraPosition);
       func_00130AC0(m2, a, b, 0);
       func_0012F610(out, m2);
-      func_0012E590(out, &g_cameraPosition);
+      vec3_add_to(out, &g_cameraPosition);
     }
     break;
   }
@@ -148,7 +148,7 @@ void camera_update(char param_1)
   }
   if (param_1) {
     func_0012ECA0(&g_cameraLookAt, scale);
-    func_0012E590(&g_cameraLookAt, out);
+    vec3_add_to(&g_cameraLookAt, out);
     func_0012ECA0(&g_cameraLookAt, 1.0f / (scale + 1.0f));
   } else {
     g_cameraLookAt = out[0];
@@ -302,7 +302,7 @@ void func_0005F310(char param_1)
   extern float D_002EEF10;
   extern undefined4 D_002EEF14;
   int func_0012F610(...);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   int func_00130620(...);
   extern undefined g_cameraLookAt;
   int func_001105E0(...);
@@ -391,7 +391,7 @@ store_n:
     }
     D_002EEF14 = 0x3f800000;
     func_0012F610(&g_cameraPosition,local_50);
-    func_0012E590(&g_cameraPosition,&D_002EEE94);
+    vec3_add_to(&g_cameraPosition,&D_002EEE94);
     func_00130620(local_90,&g_cameraPosition,((undefined *)&g_cameraLookAt),0);
     ((int *)local_90)[13] = *(int *)&D_002EEF0C;
     ((int *)local_90)[14] = *(int *)&D_002EEF10;
@@ -418,7 +418,7 @@ store_n:
         vec3_sub(distance,&D_002EEE94,&g_cameraPosition);
         func_0012EA60(distance);
         func_0012ECA0(distance,30.0f);
-        func_0012E590(&g_cameraPosition,distance);
+        vec3_add_to(&g_cameraPosition,distance);
         bVar2 = true;
       }
       uVar10 = uVar10 + 1;
@@ -496,7 +496,7 @@ LAB_00002c2c:
 void _func_0005F7D0(int param_1)
 {
   extern int _D_00313B60;
-  int _func_00110420(...); int _func_001100A0(...); int _func_0012E5F0(...); int vec3_sub(...); int _func_0012E590(...); int _func_00110480(...);
+  int _func_00110420(...); int _func_001100A0(...); int _func_0012E5F0(...); int vec3_sub(...); int vec3_add_to(...); int _func_00110480(...);
   extern char g_cameraPosition, _D_002EEE94, g_cameraLookAt;
   int local_34;
   char local_30[16];
@@ -509,11 +509,11 @@ void _func_0005F7D0(int param_1)
   _func_001100A0(uVar1,&local_34);
   _func_0012E5F0(local_20,uVar1,local_34 + 0x30);
   vec3_sub(local_30,local_10,local_20);
-  _func_0012E590(_D_00313B60 + 0x70,local_30);
-  _func_0012E590(_D_00313B60 + 0xb0,local_30);
-  _func_0012E590(&g_cameraPosition,local_30);
-  _func_0012E590(&_D_002EEE94,local_30);
-  _func_0012E590(&g_cameraLookAt,local_30);
+  vec3_add_to(_D_00313B60 + 0x70,local_30);
+  vec3_add_to(_D_00313B60 + 0xb0,local_30);
+  vec3_add_to(&g_cameraPosition,local_30);
+  vec3_add_to(&_D_002EEE94,local_30);
+  vec3_add_to(&g_cameraLookAt,local_30);
   _func_00110480(param_1,_D_00313B60,8);
 }
 

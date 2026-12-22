@@ -168,7 +168,7 @@ void _func_00091B50(int p)
     extern float D_001E4618, D_001D290C, D_001D27B0, D_001D65B0, D_001D27B8, D_001E461C;
     extern int D_001E40B4[];
     int vec3_sub(...);
-    int func_0012E590(...);
+    int vec3_add_to(...);
     int func_001105E0(...);
     int func_00110000(...);
     int func_0011CFC0(...);
@@ -197,7 +197,7 @@ void _func_00091B50(int p)
             v = (float *)((char *)base + j + 0x34);
             *v -= (D_001D27B0 / t) * *(float *)((char *)D_001E40B4 + *(int *)(p + 0x64) * 0x54) * D_001D65B0;
             if (flag)
-                func_0012E590((char *)*(int **)(*(int *)(p + 4) + 0x160) + j, local);
+                vec3_add_to((char *)*(int **)(*(int *)(p + 4) + 0x160) + j, local);
             sum += *(float *)((char *)*(int **)(*(int *)(p + 4) + 0x160) + j + 0x20);
             ++i;
             j += 0x58;

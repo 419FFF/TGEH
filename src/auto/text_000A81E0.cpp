@@ -169,7 +169,7 @@ void func_000A87A0(void)
   void func_0012E760(void *);
   void func_0012E680(void *, int);
   void func_0012F7A0(void *, void *);
-  void func_0012E590(void *, int);
+  void vec3_add_to(void *, int);
   void func_0012F2E0(void *, void *);
   void func_001105E0(int, void *, int);
   __declspec(align(16)) char other[0x40];
@@ -210,7 +210,7 @@ void func_000A87A0(void)
     *(int *)(matrix + 0x30) = vec[0];
     *(int *)(matrix + 0x34) = vec[1];
     *(int *)(matrix + 0x38) = vec[2];
-    func_0012E590(matrix + 0x30, *(int *)p + 0xc0);
+    vec3_add_to(matrix + 0x30, *(int *)p + 0xc0);
     func_0012F2E0(matrix, other);
     func_001105E0(*(int *)p, matrix, 0);
     p = p + 4;
@@ -244,7 +244,7 @@ void func_000A89C0(void)
   extern int D_00313B60, D_00312DB4[];
   extern float D_001D286C;
   int func_001100A0(...); float func_00131610(...); void func_0012F120(...); void func_0012FE20(...);
-  void func_0012E650(...); void func_0012F2E0(...); void func_0012E590(...); void func_001105E0(...);
+  void func_0012E650(...); void func_0012F2E0(...); void vec3_add_to(...); void func_001105E0(...);
   struct { char a[0x30]; char b[16]; } s;
   __declspec(align(16)) char c[0x40];
   int p;
@@ -258,7 +258,7 @@ void func_000A89C0(void)
       func_0012F120(s.a);
       func_0012E650(s.b, *(int*)((char*)D_00312DB4 + i));
       func_0012F2E0(s.a, c);
-      func_0012E590(s.b, *(int*)((char*)D_00312DB4 + i));
+      vec3_add_to(s.b, *(int*)((char*)D_00312DB4 + i));
       func_001105E0(*(int*)((char*)D_00312DB4 + i), s.a, 0);
     }
   }
@@ -349,7 +349,7 @@ void _func_000A8E40(void)
   int func_0012FE20(...);
   int func_0012E650(...);
   int func_0012F2E0(...);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   int func_001105E0(...);
   float fVar1;
   int iVar2;
@@ -403,7 +403,7 @@ void _func_000A8E40(void)
     m[15] = *(int *)(puVar4 + 52);
     func_0012E650(&m[4], *(int *)(D_00312DE8 + iVar3));
     func_0012F2E0(m, local_50);
-    func_0012E590(&m[4], *(int *)(D_00312DE8 + iVar3));
+    vec3_add_to(&m[4], *(int *)(D_00312DE8 + iVar3));
     func_001105E0(*(int *)(D_00312DE8 + iVar3), m, 0);
     puVar4 += 0x40;
     iVar3 += 4;

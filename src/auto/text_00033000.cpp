@@ -60,7 +60,7 @@ void _func_00033000(void *a, char *s)
   int func_000A1D10(...);
   int func_000A1F50(int);
   int func_0012F5B0(...);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   int func_00110000(...);
   int func_0005CCF0(...);
   void anim_play(int, int, int, int, int, float);
@@ -200,7 +200,7 @@ void _func_00033000(void *a, char *s)
     if (func_000A1F50(ILD(s, 0x238)) == 0)
     {
       func_0012F5B0(pos, s + 0xe0, s + 0x10);
-      func_0012E590(s + 0x40, pos);
+      vec3_add_to(s + 0x40, pos);
       func_001105E0(ILD(a, 0x2c), s + 0x10, 1);
       func_00110000(ILD(a, 0x2c));
       func_0005CCF0(&D_002EEE94);
@@ -235,7 +235,7 @@ void _func_00033000(void *a, char *s)
       ILD(s, 0x3b4) = D_002EEAC8;
       func_0012F610(&D_002EEAC0, s + 0x10);
       func_00011CB0(m, s + 0x10);
-      func_0012E590(&m[12], &D_002EEAC0);
+      vec3_add_to(&m[12], &D_002EEAC0);
       *(float *)&D_002EEAC8 = 0.0f;
       D_002EEAC0 = 0.0f;
       *(float *)&D_002EEAC4 = 0.1f;
@@ -303,7 +303,7 @@ void _func_00033000(void *a, char *s)
     ILD(s, 0x3b4) = D_002EEAC8;
     func_0012F610(&D_002EEAC0, s + 0x10);
     func_00011CB0(m, s + 0x10);
-    func_0012E590(&m[12], &D_002EEAC0);
+    vec3_add_to(&m[12], &D_002EEAC0);
     *(float *)&D_002EEAC8 = 0.0f;
     D_002EEAC0 = 0.0f;
     *(float *)&D_002EEAC4 = 0.1f;

@@ -17,7 +17,7 @@ extern char D_001DB5A8[], D_001DB59C[], D_001DB58C[], D_001DB580[], D_001DB570[]
 void func_0012E5C0(float *, float *);
 void func_0012F610(float *, void *);
 void func_0012E5F0(float *, float *, float *);
-void func_0012E590(float *, float *);
+void vec3_add_to(float *, float *);
 void func_000696A0(float *, float, int *, int);
 char func_00069E60(float *, float *, int *, float *, int);
 float func_0012E7B0(float *, float *);
@@ -104,11 +104,11 @@ void func_000DB0D0(Obj_DB0D0 *s)
         v1[0] = 0.0f;
         v1[1] = 100.0f;
         v1[2] = 0.0f;
-        func_0012E590(v1, v2);
+        vec3_add_to(v1, v2);
         b[0] = 0.0f;
         b[1] = -100.0f;
         b[2] = 0.0f;
-        func_0012E590(b, v2);
+        vec3_add_to(b, v2);
         func_000696A0(v1, 5000.0f, buf, s->obj);
         if (func_00069E60(v1, b, buf, hit, 0)) {
             s->pos[0] = hit[18];
@@ -152,13 +152,13 @@ void func_000DB0D0(Obj_DB0D0 *s)
             s->pos[2] = v3[2] = hit[20];
             s->pos[1] += *(float *)(s->node + 0x14);
             s->vel[1] *= -0.5f;
-            func_0012E590(s->pos, s->vel);
+            vec3_add_to(s->pos, s->vel);
             if (!s->b4)
                 func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB5A8), 0);
             else
                 func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB59C), 0);
         } else {
-            func_0012E590(s->pos, s->vel);
+            vec3_add_to(s->pos, s->vel);
             if (s->pos[1] < *(float *)(g + 0xba4)) {
                 if (!s->b4)
                     func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB58C), 0);
@@ -225,7 +225,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
                 func_000DA570();
             }
         } else {
-            func_0012E590(s->pos, vp);
+            vec3_add_to(s->pos, vp);
         }
         break;
     case 6:
@@ -250,7 +250,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
     case 8:
         s->vel[0] *= 0.98f;
         s->vel[1] -= D_001D27D4;
-        func_0012E590(s->pos, s->vel);
+        vec3_add_to(s->pos, s->vel);
         if (!s->b4) {
             if (*(float *)&D_0031E51C - D_001D3AE4 > s->pos[1]) {
                 func_00103990(func_001031C0(*(int *)(D_0031E514 + 0x10), D_001DB58C), 0);
@@ -330,7 +330,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
 #pragma optimize("", on)
 extern float D_001D7B70, D_001D27D4, D_001D27B0;
 extern char D_001DB5B8[];
-int func_0012E590(...);
+int vec3_add_to(...);
 int func_0012FE20(...);
 int func_0012FD80(...);
 int func_001031C0(...);
@@ -352,12 +352,12 @@ void func_000DBCB0(void)
       b = 1;
       break;
     case 1:
-      func_0012E590(s + 0x7d0, s + 0x820);
+      vec3_add_to(s + 0x7d0, s + 0x820);
       break;
     case 3:
       *((float *) (s + 0x820)) *= 0.98f;
       *((float *) (s + 0x824)) -= D_001D27D4;
-      func_0012E590(s + 0x7d0, s + 0x820);
+      vec3_add_to(s + 0x7d0, s + 0x820);
       func_0012FD80(s + 0x7a0, *((int *) (s + 0x82c)));
       if (*((float *) (s + 0x7d4)) < *((float *) (s + 0xb14)))
       {

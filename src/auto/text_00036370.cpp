@@ -8,7 +8,7 @@ extern unsigned int _D_001E4618;
 extern float _D_001D27B8,_D_001E461C,_D_001D39B4,_D_001D3B18,_D_002EE848,_D_001D3E00,_D_001D2B64,_D_002EE850,_D_001D3F90,_D_001D290C,_D_001D3B2C;
 extern char _D_002EDDE8,_D_001D3FC4;
 float _func_000A2310(...);
-int vec3_sub(...),_func_0012ECA0(int*,float),_func_0012E590(...),anim_is_playing(...),anim_play(...),_func_0002E300(...),_func_0006D7A0(...);
+int vec3_sub(...),_func_0012ECA0(int*,float),vec3_add_to(...),anim_is_playing(...),anim_play(...),_func_0002E300(...),_func_0006D7A0(...);
 char _func_00011D20(...);
 
 
@@ -104,7 +104,7 @@ void func_00036370(int object, int* state)
     work.query.extra = 0;
     work.query.type = 0x3a;
     vec3_scale(work.query.displacement, state + 0x26, _D_001E461C);
-    _func_0012E590(work.query.displacement, state + 0xe3);
+    vec3_add_to(work.query.displacement, state + 0xe3);
     work.query.callback = _func_0002E300;
     _func_0006D7A0(object, work.current, &work.query);
 
@@ -378,7 +378,7 @@ case 0:break;
 default:return;
 }
 ratio=(frame-(long double)*(float*)(p+0xd0))/((long double)p[0xc6]-(long double)*(float*)(p+0xd0));
-vec3_sub(v,p+199,p+0xca);_func_0012ECA0(v,ratio);_func_0012E590(v,p+0xca);
+vec3_sub(v,p+199,p+0xca);_func_0012ECA0(v,ratio);vec3_add_to(v,p+0xca);
 *(int*)(a+0xf4)=v[0];*(int*)(a+0xf8)=v[1];*(int*)(a+0xfc)=v[2];
 *(float*)(a+0xec)=-((long double)*(float*)(p+0xcb)-(long double)*(float*)(p+200))*ratio+*(float*)(p+0xd2);
 if(!anim_is_playing(a+100) && (long double)*(float*)(*(int*)(_D_00307D08+0x10)+_D_00313A68*24)==_D_001D27B8){

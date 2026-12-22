@@ -123,7 +123,7 @@ void func_000AC9C0()
     int func_0012E650(...);
     void func_0012FE20(void*, int, int, float);
     int func_0012F2E0(...);
-    int func_0012E590(...);
+    int vec3_add_to(...);
     int func_001105E0(...);
     int func_0012F730(...);
     int func_00011CB0(...);
@@ -164,7 +164,7 @@ void func_000AC9C0()
         func_0012F120(work.rotation);
         func_0012FE20(work.rotation, 0, 0, (double)*phase * D_001D342C);
         func_0012F2E0(work.matrix, work.rotation);
-        func_0012E590(work.matrix + 12, *(int*)(&D_00313804)[i] + 0xc0);
+        vec3_add_to(work.matrix + 12, *(int*)(&D_00313804)[i] + 0xc0);
         func_001105E0(*(int*)(&D_00313804)[i], work.matrix, 0);
         func_0012F730((&D_00313804)[i] + 8, *(int*)(&D_00313804)[i], work.matrix);
 

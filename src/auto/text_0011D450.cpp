@@ -130,7 +130,7 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
 {
   int func_00110060(...);
   int func_0012F5B0(...);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   float func_0012EA60(float *);
   __declspec(align(16)) float m[16];
   float floorY;
@@ -201,7 +201,7 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
               if (f->type == 6 || f->type == 7 || !f->placed) {
                 func_00110060(arg5, m);
                 func_0012F5B0(&f->worldPos, &f->localPos, m);
-                func_0012E590(&f->worldPos, &m[12]);
+                vec3_add_to(&f->worldPos, &m[12]);
                 f->placed = 1;
               }
               v.x = f->worldPos.x - p->pos.x;

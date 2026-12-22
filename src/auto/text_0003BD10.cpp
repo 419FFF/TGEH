@@ -87,7 +87,7 @@ void func_0003BED0(int p1, int p2)
   extern int g_player;
   float func_0012EA60(...);
   int func_0012ECA0(...);
-  int func_0012E590(...);
+  int vec3_add_to(...);
   int func_00110060(...);
   int func_0012E5F0(...);
   int func_001105E0(...);
@@ -151,7 +151,7 @@ void func_0003BED0(int p1, int p2)
   vec3_sub(loc, base + 0x10, base);
   func_0012EA60(loc);
   func_0012ECA0(loc, f2);
-  func_0012E590(loc, *(int *)(s[0xc4] + 4));
+  vec3_add_to(loc, *(int *)(s[0xc4] + 4));
   func_00110060(*(int *)s[0xc9], m50);
   func_0012E5F0(m20, loc, s + 0xdc);
   func_001105E0(*(int *)s[0xc9], m50, 0);

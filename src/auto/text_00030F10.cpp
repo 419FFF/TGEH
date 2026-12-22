@@ -36,7 +36,7 @@ void _func_00030F10(int param_1, int *p)
   char func_000B5650(int);
   void vec3_scale(int *, int *, float);
   void func_0012ECA0(int *, float);
-  void func_0012E590(int *, int *);
+  void vec3_add_to(int *, int *);
   void func_0002E300(void);
   void func_0006D7A0(int, int *, int *);
   void func_0013E469(char *, char *, int);
@@ -265,8 +265,8 @@ void _func_00030F10(int param_1, int *p)
   vel = p + 0x26;
   vec3_scale(&c[1], vel, D_001E461C);
   func_0012ECA0(p + 0x2c, D_001E461C);
-  func_0012E590(&c[1], p + 0x2c);
-  func_0012E590(&c[1], p + 0x4a);
+  vec3_add_to(&c[1], p + 0x2c);
+  vec3_add_to(&c[1], p + 0x4a);
   c[9] = p[0x31];
   c[7] = p[0x2f];
   c[8] = p[0x30];
