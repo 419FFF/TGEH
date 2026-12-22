@@ -23,16 +23,16 @@ void func_00137EF0(float *p, int ctx, char flag)
   void __stdcall func_0014B710(int, void *);
   int *ip = (int *)p;
   float v[26];
-  int i, k, rgb;
-  float f, g;
+  int i, rgb;
+  double f;
 
   if (flag == 0) {
     if (ip[0] == 0) {
-      f = p[6] * D_001D66D8;
-      D_00332AAC = D_00332AAC - f * p[1];
-      D_00332AB0 = D_00332AB0 - f * p[2];
-      D_00332AB4 = D_00332AB4 - f * p[3];
-      D_00332AB8 = D_00332AB8 - f * p[4];
+      f = (double)p[6] * D_001D66D8;
+      D_00332AAC = (float)(D_00332AAC - f * p[1]);
+      D_00332AB0 = (float)(D_00332AB0 - f * p[2]);
+      D_00332AB4 = (float)(D_00332AB4 - f * p[3]);
+      D_00332AB8 = (float)(D_00332AB8 - f * p[4]);
       func_00137E30();
       return;
     }
@@ -46,9 +46,9 @@ void func_00137EF0(float *p, int ctx, char flag)
   }
   if (ip[0] == 4) {
     __imp__RtlEnterCriticalSection(&D_003326AC);
-    rgb = func_00131460(p[1] * D_001D66D8) | 0xffffff00;
-    rgb = (rgb << 8) | (func_00131460(p[2] * D_001D66D8) & 0xff);
-    rgb = (rgb << 8) | (func_00131460(p[3] * D_001D66D8) & 0xff);
+    rgb = func_00131460((float)((double)p[1] * D_001D66D8)) | 0xffffff00;
+    rgb = (rgb << 8) | (func_00131460((float)((double)p[2] * D_001D66D8)) & 0xff);
+    rgb = (rgb << 8) | (func_00131460((float)((double)p[3] * D_001D66D8)) & 0xff);
     func_00088F10(0x8a);
     switch (ip[5]) {
     case 1:
@@ -80,11 +80,11 @@ void func_00137EF0(float *p, int ctx, char flag)
   D_00332AA8 = 0;
   switch (ip[0]) {
   case 0:
-    f = p[6] * D_001D66D8;
-    D_00332AAC = f * p[1] + D_00332AAC;
-    D_00332AB0 = f * p[2] + D_00332AB0;
-    D_00332AB4 = f * p[3] + D_00332AB4;
-    D_00332AB8 = f * p[4] + D_00332AB8;
+    f = (double)p[6] * D_001D66D8;
+    D_00332AAC = (float)(f * p[1] + D_00332AAC);
+    D_00332AB0 = (float)(f * p[2] + D_00332AB0);
+    D_00332AB4 = (float)(f * p[3] + D_00332AB4);
+    D_00332AB8 = (float)(f * p[4] + D_00332AB8);
     __imp__RtlEnterCriticalSection(&D_003326AC);
     func_00137E30();
     func_00088F10(0x66);
@@ -93,17 +93,20 @@ void func_00137EF0(float *p, int ctx, char flag)
   case 1:
     if (ip[9] != -1) return;
     ((int *)v)[0x12] = *(int *)(ctx + 0x20); ((int *)v)[0x13] = *(int *)(ctx + 0x24); ((int *)v)[0x14] = *(int *)(ctx + 0x28);
-    v[1] = v[1] * p[6]; v[0] = 0; ((int *)v)[0] = 3;
-    v[2] = v[2] * p[6]; v[3] = v[3] * p[6]; v[4] = v[4] * p[6];
+    ((int *)v)[0] = 3;
+    v[1] = (float)((double)v[1] * p[6]);
+    v[2] = (float)((double)v[2] * p[6]);
+    v[3] = (float)((double)v[3] * p[6]);
+    v[4] = (float)((double)v[4] * p[6]);
     break;
   case 2:
     if (ip[9] != -1) return;
     ((int *)v)[0xf] = *(int *)(ctx + 0x30); ((int *)v)[0x10] = *(int *)(ctx + 0x34); ((int *)v)[0x11] = *(int *)(ctx + 0x38);
     ((int *)v)[0] = 1;
     switch (ip[5]) {
-    case 0: v[0x19] = D_001D27B0 / p[6]; g = 3.4028235e+38f; v[0x15] = func_00131220(g); break;
-    case 1: v[0x19] = D_001D27B0 / p[6]; v[0x15] = p[6] * D_001D557C; break;
-    case 2: v[0x18] = D_001D27B0 / p[6]; v[0x15] = func_00131220(p[6] * D_001D557C); break;
+    case 0: v[0x19] = (float)((double)D_001D27B0 / p[6]); v[0x15] = func_00131220(3.4028235e+38f); break;
+    case 1: v[0x19] = (float)((double)D_001D27B0 / p[6]); v[0x15] = (float)((double)p[6] * D_001D557C); break;
+    case 2: v[0x18] = (float)((double)D_001D27B0 / p[6]); v[0x15] = func_00131220((float)((double)p[6] * D_001D557C)); break;
     default: break;
     }
     break;
@@ -128,7 +131,45 @@ void func_00137EF0(float *p, int ctx, char flag)
   }
 }
 
-void _func_001383B0(void){extern unsigned char _D_00332AA8;extern int _D_00332A88,_D_003326AC,_D_00332AAC,_D_00332AB0,_D_00332AB4,_D_00332AB8;extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);int _func_00137EF0(...),_func_00088F10(...);int *p=&_D_00332A88;_D_00332AA8=1;do{int x=*p;if(x)_func_00137EF0(x,0,0);p++;}while((int)p<(int)&_D_00332AA8);_D_00332AAC=0;_D_00332AB0=0;_D_00332AB4=0;_D_00332AB8=0;__imp__RtlEnterCriticalSection(&_D_003326AC);_func_00088F10(0x73);_func_00088F10(0x66);_func_00088F10(0x5c);__imp__RtlLeaveCriticalSection(&_D_003326AC);}
+void _func_001383B0(void)
+{
+  extern unsigned short _D_00332AA8;
+  extern int _D_00332A88;
+  extern int _D_003326AC;
+  extern int _D_00332AAC;
+  int new_var;
+  extern int _D_00332AB0;
+  extern int _D_00332AB4;
+  extern int _D_00332AB8;
+  extern void (__stdcall *__imp__RtlEnterCriticalSection)(void *);
+  extern void (__stdcall *__imp__RtlLeaveCriticalSection)(void *);
+  int _func_00137EF0(...);
+  int _func_00088F10(...);
+  int *p = &_D_00332A88;
+  _D_00332AA8 = 1;
+  _D_003326AC = (unsigned long) 0;
+  new_var = _D_003326AC;
+ goto dummy_label_74346; dummy_label_74346: ;
+  do
+  {
+    int x = *p;
+    if (x)
+    {
+      _func_00137EF0(x, _D_003326AC, new_var);
+    }
+    p++;
+  }
+  while (((int) p) < ((int) (&_D_00332AA8)));
+  _D_00332AAC = _D_003326AC;
+  _D_00332AB0 = 0;
+  _D_00332AB4 = 0;
+  _D_00332AB8 = 0;
+  __imp__RtlEnterCriticalSection(&_D_003326AC);
+  _func_00088F10(0x73);
+  _func_00088F10(0x66);
+  _func_00088F10(0x5c);
+  __imp__RtlLeaveCriticalSection(&_D_003326AC);
+}
 
 void _func_00138440(unsigned char a){extern unsigned char _D_00332AA9;extern int _D_003326AC;extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);int _func_00088F10(...);_D_00332AA9=a;__imp__RtlEnterCriticalSection(&_D_003326AC);if(a)_func_00088F10(0x66);__imp__RtlLeaveCriticalSection(&_D_003326AC);}
 
@@ -144,7 +185,7 @@ void func_001384D0(int p){extern int D_003326AC;extern void __stdcall RtlEnterCr
 
 int func_00138510(int a,int b,int c){int __stdcall func_0010EF64(int);int __stdcall func_0010EF78(int,int,int);int __stdcall func_0010EFC6(int,int);register int result=1;int s=func_0010EF64(0);if(s==-1)return 0;if(func_0010EF78(s,a,b))result=0;if(func_0010EFC6(s,c))result=0;return result;}
 
-int func_00138560(char *s)
+int __fastcall func_00138560(char *s)
 {
   int __stdcall func_0010BF49(char *, int, int, int, int, int, int);
   int __stdcall func_0010B7F8(int);
@@ -221,7 +262,7 @@ int func_001387F0(int unused, char *s)
   int __stdcall func_00147653(int *, char *, int, int, char *, int);
   int __stdcall func_0010BF49(char *, int, int, int, int, int, int);
   int __stdcall func_0010B7F8(int);
-  int func_00138560(void);
+  #define func_00138560() func_00138560(out)
   char wide[0x20c];
   char out[0x200];
   char path[0x200];
@@ -292,6 +333,34 @@ int func_00138950(int unused, char *s, int *out)
     *(unsigned short *)(obj + 0x1f8) = st[6];
     *out = (int)obj;
     return 0;
+}
+
+int __stdcall func_0010BF0E(int, int);
+int __stdcall func_0010BCE7(int, int, int, int);
+int __stdcall func_0010BAA0(int, void *, unsigned int, unsigned int *, int);
+int func_00138510(void *, unsigned int, unsigned int *);
+int func_00138AD0(int p, void *buf, unsigned int got)
+{
+  unsigned int digest[5];
+  unsigned int hdr[6];
+  unsigned int size = got;
+  int ok;
+
+  if (size + 0x18 != func_0010BF0E(*(int *)(p + 0x1f4), 0))
+    return 0xc;
+  if (func_0010BCE7(*(int *)(p + 0x1f4), 0, 0, 0) != -1) {
+    ok = func_0010BAA0(*(int *)(p + 0x1f4), hdr, 0x18, &got, 0);
+    if (got != 0x18 || !ok || size + 0x18 != hdr[0])
+      return 0xc;
+    if (func_0010BCE7(*(int *)(p + 0x1f4), 0x18, 0, 0) != -1) {
+      ok = func_0010BAA0(*(int *)(p + 0x1f4), buf, size, &got, 0);
+      if (got != size || !ok)
+        return 0xc;
+      if (func_00138510(buf, size, digest))
+        return memcmp(digest, &hdr[1], 0x14) == 0 ? 0 : 0xc;
+    }
+  }
+  return 1;
 }
 
 int _func_00138BD0(int a1, int a2, int a3)
