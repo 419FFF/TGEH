@@ -103,12 +103,11 @@ void func_001105E0(S_1105E0 *obj, unsigned int *param_2, char param_3)
 {
     extern int D_003291C0, D_00329238;
     int func_0010FC60(...); int func_0010FDA0(...); int func_00110420(...); int func_00110480(...);
-    int func_0010FBA0(...); int func_0012F4C0(...); int func_0010F930(...);
+    int func_0010FBA0(...); int func_0012F4C0(...);
     int iVar2;
     int iVar5;
     int *p;
     int *q;
-    unsigned int *d;
     if (obj != 0) {
         if (param_3 != 0) {
             func_0010FC60(obj);
@@ -141,19 +140,17 @@ void func_001105E0(S_1105E0 *obj, unsigned int *param_2, char param_3)
             if (q[5] != D_00329238) q[6] ^= 1;
             q[5] = D_00329238;
             func_0012F4C0(q + q[6] * 16 + 8, param_2, *q + (*(unsigned char *)(*q + 0x23) + 1) * 64);
-            *((unsigned char *)q + 6) &= 0xfe;
+            *(unsigned short *)((char *)q + 6) &= ~1;
         }
         if (obj->fd4 != D_00329238) obj->f23 ^= 1;
         obj->fd4 = D_00329238;
-        d = (unsigned int *)((char *)obj + (obj->f23 + 1) * 64);
-        for (int i = 0; i < 16; i++) d[i] = param_2[i];
-        q = obj->f28;
-        while (q != 0) {
-            if ((*(unsigned char *)(*q + 0x20) & 2) == 0) {
-                *(unsigned short *)(*q + 0x20) |= 2;
-                func_0010F930(*q);
+        struct M { unsigned int w[16]; };
+        ((M *)obj)[obj->f23 + 1] = *(M *)param_2;
+        for (Link_0010F930 *it = (Link_0010F930 *)obj->f28; it != 0; it = it->next) {
+            if ((it->node->flags & 2) == 0) {
+                it->node->flags |= 2;
+                func_0010F930(it->node);
             }
-            q = (int *)q[3];
         }
     }
 }
