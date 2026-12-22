@@ -3,7 +3,33 @@
 #include "ghidra.h"
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
-#pragma intrinsic(strcpy, strcat)
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(strcpy, strcat, strlen)
+
+/* A file inside a pack: its directory and name point into the pack's string tables. */
+struct PackEntry {
+    char *name;
+    char *dir;
+    int offset;
+    unsigned int size;
+};
+
+struct Pack {
+    int file;
+    char *names;
+    char *dirs;
+    int magic;
+    int unk_10;
+    int count;
+    int unk_18;
+    int unk_1C;
+    int unk_20;
+    unsigned int bucketCount[256];
+    PackEntry *buckets[256];
+    PackEntry *entries;
+    int last;
+    int lock;
+};
 
 void _func_0013AF30(void *);
 void _func_00131D10(void *);
