@@ -53,5 +53,23 @@ if(next!=*(int*)(p+0x12c)) {
 }
 }
 
-void __fastcall func_0001BE10(unsigned int *p){p[0x17c/4]=0;p[0x180/4]=0x3f800000;p[0x184/4]=0x3f800000;p[0x188/4]=0x3f800000;p[0x18c/4]=0x3f800000;p[0x190/4]=0x3f800000;p[0x194/4]=0x3f800000;p[0x198/4]=0x3f800000;p[0x19c/4]=0;p[0x1a0/4]=0;}
-
+static __declspec(noinline) void func_0001BE10(int p)
+{
+  int *q = (int *)(p + 0x17c);
+  q[0] = 0;
+  q[1] = 0x3f800000;
+  q[2] = 0x3f800000;
+  q[3] = 0x3f800000;
+  q[4] = 0x3f800000;
+  q[5] = 0x3f800000;
+  q[6] = 0x3f800000;
+  q[7] = 0x3f800000;
+  q[8] = 0;
+  q[9] = 0;
+}
+/* Not in the original here: the real caller is in text_0001BE60.cpp. A call the compiler can see gives the
+   static func_0001BE10 its register convention (p in eax). */
+void func_0001BE10_caller(int p)
+{
+  func_0001BE10(p);
+}
