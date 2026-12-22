@@ -54,7 +54,33 @@ void func_000450D0(void)
   return;
 }
 
-void func_000450F0(void) { extern float _D_002EEB70,_D_001D29E0,_D_001D4D34; extern int _D_00313AB8,_D_002EEB04; extern void __cdecl func_00120E00(int); extern void __cdecl func_00120EA0(int,int,int,int); extern void __cdecl func_00120ED0(int,int); extern void __cdecl func_00120E70(float,float,float,float); extern void __cdecl func_00120F60(float); extern void __cdecl func_00120F70(float); extern void __cdecl func_00120F80(float,float); extern void __cdecl func_00120E50(float,float); extern void __cdecl func_00121990(int); volatile float *a=&_D_002EEB70,*c=&_D_001D4D34; double v; v=(double)*a; if(v > _D_001D29E0) { func_00120E00(_D_00313AB8);func_00120EA0(1,1,0,0);func_00120ED0(4,5);func_00120E70(1.f,1.f,1.f,1.f);v=(double)*a*(double)*c;func_00120F60((float)v);v=(double)*a*(double)*c;func_00120F70((float)v);v=(double)*a*(double)*c;func_00120F80((float)v,(float)v);func_00120E50(320.f,240.f);func_00121990(_D_002EEB04);} }
+void func_000450F0(void)
+{
+    extern float D_002EEB70;
+    extern int D_00313AB8, D_002EEB04;
+    void func_00120E00(int);
+    void func_00120EA0(int, int, int, int);
+    void func_00120ED0(int, int);
+    void func_00120E70(float, float, float, float);
+    void func_00120F60(float);
+    void func_00120F70(float);
+    void func_00120F80(float, float);
+    void func_00120E50(float, float);
+    void func_00121990(int);
+    float s;
+    if (D_002EEB70 > 0.1f) {
+        func_00120E00(D_00313AB8);
+        func_00120EA0(1, 1, 0, 0);
+        func_00120ED0(4, 5);
+        func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
+        func_00120F60(D_002EEB70 * 3.0f);
+        func_00120F70(D_002EEB70 * 3.0f);
+        s = D_002EEB70 * 3.0f;
+        func_00120F80(s, s);
+        func_00120E50(320.0f, 240.0f);
+        func_00121990(D_002EEB04);
+    }
+}
 
 void func_000451B0(int a0) {
     extern int D_002EEB58;
