@@ -591,8 +591,6 @@ static __declspec(noinline) void func_00088F10(unsigned char idx, int value)
         func_0014ABD0(value);
     else if (n == 0xa5)
         func_0014ABF0(value);
-    else
-        return;
     D_00331DC0[n] = value;
 }
 #pragma optimize("", on)
