@@ -187,7 +187,7 @@ unsigned char func_001224D0(int p0,int p1,int p2,int p3) {
  unsigned char hit=0;unsigned int i,j,count;unsigned short s0,s1,s2,flag;unsigned short *indices;int base,a,b,c;
  struct {__declspec(align(16)) char m[48];char pad[28];char plane[52];char b[64];char shape[96];char a[64];unsigned short decode[128];} L;
  func_00068D10(p1,L.shape);
- func_00122470(p3,L.b);func_00122470(p0,L.a);
+ _func_00122470(L.b,(char *)p3);_func_00122470(L.a,(char *)p0);
  func_0012F4C0(L.m,L.a,L.b);
  D_0032F750=0;
  if(func_00121B50(L.plane,L.shape,L.m,*(int *)(p2+16)))func_00121F20((int)L.plane,*(int **)(p2+4));
