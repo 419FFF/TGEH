@@ -215,7 +215,29 @@ void func_00065420(void)
   }
 }
 
-void func_00065550(void){extern int D_002F7714,D_002F770C;extern float D_002F7710;extern int *D_002F7720;extern int D_002F7730;void func_00064F40(void);void func_00110000(int);D_002F7714=1;D_002F770C=3;D_002F7710=1.0f;func_00064F40();D_002F770C=3;D_002F7710=1.0f;func_00064F40();D_002F770C=3;D_002F7710=1.0f;func_00064F40();int v=D_002F7720[11];D_002F770C=3;D_002F7710=1.0f;func_00110000(v);func_00110000(D_002F7730);}
+void func_00065550(void)
+{
+    extern int D_002F7714;
+    extern int *D_002F7720;
+    extern int D_002F7730;
+    void func_00064F40(void);
+    void func_00110000(int);
+
+    D_002F7714 = 1;
+    D_002F770C = 3;
+    D_002F7710 = 1.0f;
+    func_00064F40();
+    D_002F770C = 3;
+    D_002F7710 = 1.0f;
+    func_00064F40();
+    D_002F770C = 3;
+    D_002F7710 = 1.0f;
+    func_00064F40();
+    D_002F770C = 3;
+    D_002F7710 = 1.0f;
+    func_00110000(D_002F7720[11]);
+    func_00110000(D_002F7730);
+}
 
 float *_func_000655D0(unsigned int w, unsigned int h, float sx, float sy)
 {
