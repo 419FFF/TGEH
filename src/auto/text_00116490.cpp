@@ -50,6 +50,31 @@ static __forceinline HNode *HFind(HHeap *h, unsigned int size, unsigned int alig
     }
     return found;
 }
+static __forceinline HNode *HFindLow(HHeap *h, unsigned int size, unsigned int align)
+{
+    unsigned int best = h->base + 1;
+    HNode *found = 0;
+    HNode *blk;
+    for (blk = h->head; blk; blk = blk->next) {
+        unsigned int rem;
+        if (blk->addr >= h->mark)
+            break;
+        rem = blk->size - ((blk->addr + align - 1) & ~(align - 1)) + blk->addr;
+        if (rem >= size && rem < best) {
+            if (blk->next && blk->next->addr < h->mark) {
+                found = blk;
+                best = rem;
+                if (rem == size)
+                    break;
+            }
+            if (!found) {
+                found = blk;
+                best = rem;
+            }
+        }
+    }
+    return found;
+}
 static inline void HFree(HHeap *h, HNode *n)
 {
     n->next = h->freeList;
@@ -175,62 +200,50 @@ void func_00116820(void)
   return;
 }
 
-int * func_00116830(int *param_1, unsigned int param_2, int param_3, unsigned int *param_4)
+HNode *func_00116830(HHeap *h, unsigned int size, unsigned int align, HNode *out)
 {
-  int func_001166D0(...);
-  int *piVar3;
-  unsigned int uVar4;
-  int *piVar2;
-  unsigned int uVar1;
-
-  piVar2 = (int *)param_1[0x2e];
-  uVar4 = *param_1 + 1;
-  piVar3 = (int *)0;
-  if (piVar2 != (int *)0) {
-    do {
-      uVar1 = piVar2[2];
-      if (uVar1 >= (unsigned int)param_1[0x36]) break;
-      uVar1 = (piVar2[3] - ((uVar1 - 1 + param_3) & ~(param_3 - 1U))) + uVar1;
-      if ((uVar1 >= param_2) && (uVar1 < uVar4)) {
-        if ((*piVar2 != 0) &&
-            ((*(unsigned int *)(*piVar2 + 8) < (unsigned int)param_1[0x36] &&
-              (piVar3 = piVar2, uVar4 = uVar1, uVar1 == param_2)))) break;
-        if (piVar3 == (int *)0) {
-          piVar3 = piVar2;
-          uVar4 = uVar1;
+    HNode *found;
+    unsigned int best;
+    HNode *blk;
+    best = h->base + 1;
+    found = 0;
+    for (blk = h->head; blk; blk = blk->next) {
+        unsigned int rem;
+        if (blk->addr >= h->mark)
+            break;
+        rem = blk->size - ((blk->addr + align - 1) & ~(align - 1)) + blk->addr;
+        if (rem < size || rem >= best)
+            continue;
+        if (blk->next && blk->next->addr < h->mark) {
+            found = blk;
+            best = rem;
+            if (rem == size)
+                break;
         }
-      }
-      piVar2 = (int *)*piVar2;
-    } while (piVar2 != (int *)0);
-  }
-  if (piVar3 == (int *)0)
-    return (int *)0;
-  uVar4 = (piVar3[2] - 1 + param_3) & ~(param_3 - 1U);
-  param_4[2] = uVar4;
-  if (uVar4 != (unsigned int)piVar3[2]) {
-    piVar2 = (int *)param_1[0x2d];
-    param_1[0x2d] = *piVar2;
-    *piVar2 = 0;
-    piVar2[1] = 0;
-    piVar2[2] = 0;
-    piVar2[3] = 0;
-    piVar2[4] = 0;
-    param_1[0x37] = param_1[0x37] - 1;
-    func_001166D0(param_1, piVar2, piVar3);
-    piVar2[2] = piVar3[2];
-    piVar2[3] = param_4[2] - piVar3[2];
-  }
-  param_4[1] = param_1[0x31];
-  *param_4 = 0;
-  if ((unsigned int *)param_1[0x31] == (unsigned int *)0) {
-    param_1[0x30] = (int)param_4;
-  } else {
-    *(unsigned int *)param_1[0x31] = (unsigned int)param_4;
-  }
-  param_1[0x31] = (int)param_4;
-  piVar3[3] = piVar3[3] + ((piVar3[2] - param_4[3]) - param_4[2]);
-  piVar3[2] = param_4[3] + param_4[2];
-  return piVar3;
+        if (!found) {
+            found = blk;
+            best = rem;
+        }
+    }
+    if (!found)
+        return 0;
+    out->addr = (found->addr + align - 1) & ~(align - 1);
+    if (out->addr != found->addr) {
+        HNode *n = HAlloc(h);
+        _func_001166D0((int *)h, (int *)n, (int)found);
+        n->addr = found->addr;
+        n->size = out->addr - found->addr;
+    }
+    out->prev = h->tail2;
+    out->next = 0;
+    if (h->tail2)
+        h->tail2->next = out;
+    else
+        h->head2 = out;
+    h->tail2 = out;
+    found->size += found->addr - out->size - out->addr;
+    found->addr = out->size + out->addr;
+    return found;
 }
 
 HNode *_func_00116960(HHeap *h, unsigned int size, unsigned int align, HNode *out)
@@ -239,12 +252,10 @@ HNode *_func_00116960(HHeap *h, unsigned int size, unsigned int align, HNode *ou
     HNode *found = 0;
     HNode *blk;
     for (blk = h->tail; blk; blk = blk->prev) {
-        unsigned int start;
         unsigned int rem;
         if (blk->addr + blk->size < h->mark)
             break;
-        start = (blk->addr + align - 1) & ~(align - 1);
-        rem = blk->addr - start + blk->size;
+        rem = blk->addr + blk->size - ((blk->addr + align - 1) & ~(align - 1));
         if (rem >= size && rem < best) {
             found = blk;
             best = rem;
