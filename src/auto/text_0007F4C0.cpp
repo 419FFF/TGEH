@@ -238,8 +238,18 @@ void func_0007FD60(int *p,unsigned int q){
  func_0011CDF0(q);func_0011CE10(q,0);func_0011CE20(q,0);func_0011CE30(q,0x43750000,0x43750000);func_0011CE50(q,0xbeb33333,0xbeb33333,0xbeb33333,0);func_0011CF30(q,0xc3160000,0xc3160000);func_0011CFC0(q,0x42480000);
 }
 
-void _func_000800E0(int p,int q){extern float D_001D27B8;int bit=*(unsigned char*)(q+0x20)&1;float v=*(float*)(p+0x148);if(bit==0){if(v!=D_001D27B8)*(float*)(p+0x148)=*(float*)(*(int*)(p+0x50)+0x124);}else if(v==D_001D27B8)*(float*)(p+0x148)=0;}
-
+#pragma optimize("p", off)
+void _func_000800E0(int p, int q)
+{
+    if (*(unsigned char *)(q + 0x20) & 1) {
+        if (*(float *)(p + 0x148) != 0.0f)
+            *(int *)(p + 0x148) = 0;
+    } else {
+        if (*(float *)(p + 0x148) == 0.0f)
+            *(int *)(p + 0x148) = *(int *)(*(int *)(p + 0x50) + 0x124);
+    }
+}
+#pragma optimize("", on)
 void _func_00080130(void)
 {
   extern int D_001D675C;
