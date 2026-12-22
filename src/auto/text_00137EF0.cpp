@@ -185,7 +185,7 @@ void func_001384D0(int p){extern int D_003326AC;extern void __stdcall RtlEnterCr
 
 int func_00138510(int a,int b,int c){int __stdcall func_0010EF64(int);int __stdcall func_0010EF78(int,int,int);int __stdcall func_0010EFC6(int,int);register int result=1;int s=func_0010EF64(0);if(s==-1)return 0;if(func_0010EF78(s,a,b))result=0;if(func_0010EFC6(s,c))result=0;return result;}
 
-int __fastcall func_00138560(char *s)
+static __declspec(noinline) int func_00138560(char *s)
 {
   int __stdcall func_0010BF49(char *, int, int, int, int, int, int);
   int __stdcall func_0010B7F8(int);
