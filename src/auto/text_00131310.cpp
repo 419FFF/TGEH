@@ -277,21 +277,12 @@ void func_00131990(char *param_1)
 void _func_001319B0(char *out, unsigned int size) {
     extern char *_func_0013B1E0(void);
     char *src = _func_0013B1E0();
-    char *e = src;
-    char *base = e + 1;
-    while (*e++) ;
-    if ((unsigned int)(e - base) >= size) {
+    if (strlen(src) >= size) {
         memcpy(out, src, size - 1);
         out[size - 1] = 0;
         return;
     }
-    int off = out - src;
-    char c;
-    do {
-        c = *src;
-        src[off] = c;
-        src++;
-    } while (c);
+    strcpy(out, src);
 }
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
