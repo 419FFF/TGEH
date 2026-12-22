@@ -262,7 +262,6 @@ int func_001387F0(int unused, char *s)
   int __stdcall func_00147653(int *, char *, int, int, char *, int);
   int __stdcall func_0010BF49(char *, int, int, int, int, int, int);
   int __stdcall func_0010B7F8(int);
-  #define func_00138560() func_00138560(out)
   char wide[0x20c];
   char out[0x200];
   char path[0x200];
@@ -280,7 +279,7 @@ int func_001387F0(int unused, char *s)
   strcat(path, s);
   h = func_0010BF49(path, 0x80000000, 0, 0, 3, 0x80, 0);
   if (h == -1)
-    return (func_00138560() != 0 ? 3 : 0) + 9;
+    return (func_00138560(out) != 0 ? 3 : 0) + 9;
   func_0010B7F8(h);
   return 0;
 }
