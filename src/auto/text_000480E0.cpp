@@ -93,7 +93,7 @@ void func_00048350(int *param_1, float *param_2, float *param_3, int param_4, fl
   }
 }
 
-void _func_00048430(unsigned int a,unsigned int b,unsigned int c,unsigned int d,float e,int n) { extern float D_001D27B8; void _func_00048350(unsigned int,unsigned int,unsigned int,unsigned int,float); float f; int cnt; cnt = (e > D_001D27B8) ? n : 1; f = e / cnt; while (cnt) { _func_00048350(a,b,c,d,f); --cnt; } }
+void _func_00048430(unsigned int a,unsigned int b,unsigned int c,unsigned int d,float e,int n) { extern float D_001D27B8; void _func_00048350(unsigned int,unsigned int,unsigned int,unsigned int,float); int cnt = (e > D_001D27B8) ? n : 1; float f = e / (float)cnt; while (cnt) { _func_00048350(a,b,c,d,f); --cnt; } }
 
 void func_000484A0(undefined4 a, undefined4 b, undefined4 c, undefined4 d, float e, int n) {
   extern float D_001D27B8;
