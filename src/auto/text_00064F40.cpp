@@ -33,6 +33,10 @@ struct Grid_658A0 {
   Spring_658A0 *springs;
 };
 
+/* this file's own state: static, so stores to it never alias pointer reads */
+static int D_002F770C;
+static float D_002F7710;
+
 void func_00064F40(void)
 {
   extern float D_001D29E0, D_002F76FC, D_001D55C0, D_001D2A2C, D_001D290C, D_002F7700, D_002F7704, D_002F7708;
