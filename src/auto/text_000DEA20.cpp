@@ -135,7 +135,7 @@ void func_000DEBE0(int param_1, char param_2)
   }
 }
 
-void func_000DEC50(int a,int b,int c,int d) { extern undefined4 D_0031FD00; extern undefined D_0031FCEC; extern undefined D_0031FDE8; extern undefined D_0031FD18; extern undefined4 D_0031FD48; int state=*(int *)(((undefined *)&D_0031FD00)+a*4); if(state==0){func_000DEBE0(b,((undefined *)&D_0031FCEC)[d]);if(*(int *)(((undefined *)&D_0031FDE8)+d*4)==2){*(int *)(((undefined *)&D_0031FDE8)+d*4)=3;if(d==12)D_0031FD48=0x3f6b851f;else *(undefined4 *)(((undefined *)&D_0031FD18)+d*4)=0x3f000000;}}if(state==1){if(*(int *)(((undefined *)&D_0031FDE8)+c*4)==2){*(int *)(((undefined *)&D_0031FDE8)+c*4)=3;if(c==12)D_0031FD48=0x3f6b851f;else *(undefined4 *)(((undefined *)&D_0031FD18)+c*4)=0x3f000000;}func_000DEBE0(d,((undefined *)&D_0031FCEC)[b]);}}
+void func_000DEC50(int a,int b,int c,int d) { extern undefined4 D_0031FD00; extern undefined g_waterMeshVisible; extern undefined D_0031FDE8; extern undefined D_0031FD18; extern undefined4 D_0031FD48; int state=*(int *)(((undefined *)&D_0031FD00)+a*4); if(state==0){func_000DEBE0(b,((undefined *)&g_waterMeshVisible)[d]);if(*(int *)(((undefined *)&D_0031FDE8)+d*4)==2){*(int *)(((undefined *)&D_0031FDE8)+d*4)=3;if(d==12)D_0031FD48=0x3f6b851f;else *(undefined4 *)(((undefined *)&D_0031FD18)+d*4)=0x3f000000;}}if(state==1){if(*(int *)(((undefined *)&D_0031FDE8)+c*4)==2){*(int *)(((undefined *)&D_0031FDE8)+c*4)=3;if(c==12)D_0031FD48=0x3f6b851f;else *(undefined4 *)(((undefined *)&D_0031FD18)+c*4)=0x3f000000;}func_000DEBE0(d,((undefined *)&g_waterMeshVisible)[b]);}}
 
 void func_000DED00(undefined4 param_1)
 {
@@ -179,7 +179,7 @@ void water_puzzle_init(void)
   extern char D_001DB9AC, D_001DB9A0, D_001DB994, D_001DB988, D_001DB97C, D_001DB970, D_001DB964, D_001DB958;
   extern char D_001DB94C, D_001DB940, D_001DB930, D_001DB920, D_001DB910, D_001DB900, D_001DB8F0, D_001DB8E0;
   extern char D_001DB8D4, D_001DB8C8, D_001DB8BC, D_001DB8B0, D_001DB8A4, D_001DB898, D_001DB88C, D_001DB87C;
-  extern char D_0031FDE8[], D_0031FD18[], D_0031FDB4[], D_0031FCEC[];
+  extern char D_0031FDE8[], D_0031FD18[], D_0031FDB4[], g_waterMeshVisible[];
   extern int D_0031FD00, D_0031FD04, D_0031FD08, D_0031FD0C, D_0031FD10, D_0031FD14;
   extern char D_0031FCF5, D_0031FCF6, D_0031FCF7, D_0031FCF8, D_0031FCF9, D_0031FCFA, D_0031FCFB;
   extern int D_0031FDF4, D_0031FDF8, D_0031FDFC, D_0031FE18;
@@ -243,7 +243,7 @@ void water_puzzle_init(void)
   i = 0;
   do {
     func_00110330((&g_waterMeshes)[i], 0);
-    D_0031FCEC[i] = 0;
+    g_waterMeshVisible[i] = 0;
     i++;
   } while (i < 0x13);
   i = (int)*(float *)object_get_property(D_00308158, &D_001DB88C, 0);

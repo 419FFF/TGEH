@@ -5,7 +5,7 @@ void func_000E08C0(void)
 {
     extern int D_00313AB8, D_0031FDE8[], D_0031FD00[];
     extern float D_0031FD18[];
-    extern unsigned char D_0031FCEC[];
+    extern unsigned char g_waterMeshVisible[];
     extern char D_001DBAD0, D_001DBACC, D_001DBAC4, D_001DBABC, D_001DBAB4;
     void func_00120E00(int);
     void func_00120EA0(int, int, int, int);
@@ -66,7 +66,7 @@ void func_000E08C0(void)
     x = 0x7d;
     do {
         func_00120E50((float)x, 460.0f);
-        func_00121990(&D_001DBACC, D_0031FCEC[i]);
+        func_00121990(&D_001DBACC, g_waterMeshVisible[i]);
         i++;
         x += 0x14;
     } while (x < 0x1f9);

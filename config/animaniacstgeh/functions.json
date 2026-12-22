@@ -562449,6 +562449,7 @@
  "names": {
   "D_00307DF8": "g_player",
   "D_0031FCB8": "g_waterPipes",
+  "D_0031FCEC": "g_waterMeshVisible",
   "D_0031FD68": "g_waterMeshes",
   "func_00047960": "enemy_sense_player",
   "func_0004D210": "chase_enemy_can_reach_player",
