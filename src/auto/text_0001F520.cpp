@@ -9,7 +9,7 @@ extern char _D_00307CF8,_D_001D2940;
 char _func_0007D5B0(...),_func_000471B0(...),_func_0004F7D0(...);
 unsigned int _func_00131310(...);
 float _func_0012E840(...);
-int _func_00103990(...),_func_000120B0(...),_func_000A22B0(...),_func_00056D50(...),_func_00056C00(...),_func_000A2370(...),_func_0009CC90(...),_func_00047DA0(...),_func_0012F120(...),_func_000475E0(...),_func_0004F0F0(...),_func_001105E0(...);
+int _func_00103990(...),_func_000120B0(...),anim_play(...),_func_00056D50(...),_func_00056C00(...),_func_000A2370(...),_func_0009CC90(...),_func_00047DA0(...),_func_0012F120(...),_func_000475E0(...),_func_0004F0F0(...),_func_001105E0(...);
 
 
 struct V4_1FF10 { unsigned int a, b, c, d; };
@@ -80,7 +80,7 @@ extern undefined D_00307D6C;
 int func_00045D00(...);
 int func_00045C20(...);
 int func_000463C0(...);
-int func_000A22B0(...);
+int anim_play(...);
 int func_00046EB0(...);
 extern undefined4 D_001E461C;
 int func_0004F290(...);
@@ -154,7 +154,7 @@ func_00045C20(*(undefined4 *)(iVar1 + 0x68),1,bVar3);
 iVar6 = func_000463C0(*(undefined4 *)(iVar1 + 0x68),&local_60,*(undefined4 *)(iVar1 + 0x74));
 if (iVar6 == 0) {
 puVar2 = *(undefined4 **)(iVar1 + 0x50);
-func_000A22B0(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
 func_00046EB0(*(undefined4 *)(iVar1 + 0x68),**(undefined4 **)(iVar1 + 0x54),D_001E461C,
 *(undefined4 *)(iVar1 + 0x88),0x3f000000,&local_60);
 *(undefined4 *)(iVar1 + 0x98) = 0x66;
@@ -162,7 +162,7 @@ func_00046EB0(*(undefined4 *)(iVar1 + 0x68),**(undefined4 **)(iVar1 + 0x54),D_00
 else {
 func_0004F290(param_1);
 puVar2 = *(undefined4 **)(iVar1 + 0x48);
-func_000A22B0(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
 *(undefined4 *)(iVar1 + 0x98) = 100;
 }
 goto LAB_00002802;
@@ -176,7 +176,7 @@ local_74 = 1;
 iVar6 = func_000A2370(param_1 + 100);
 if (iVar6 == 0) {
 puVar2 = *(undefined4 **)(iVar1 + 0x50);
-func_000A22B0(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
 }
 cVar4 = func_000471B0(*(undefined4 *)(iVar1 + 0x68),iVar1 + 0x138,0);
 if (cVar4 != '\0') {
@@ -248,7 +248,7 @@ uVar5 = func_00047960(param_1,iVar1 + 0x6c,*(undefined4 *)(iVar1 + 0x90),
 *(undefined4 *)(iVar1 + 0x84),1,0);
 if (((uVar5 & 4) == 0) || (bVar3)) {
 puVar2 = *(undefined4 **)(iVar1 + 0x50);
-func_000A22B0(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
 func_00047040(*(undefined4 *)(iVar1 + 0x68));
 *(undefined4 *)(iVar1 + 0x98) = 0x66;
 }
@@ -279,7 +279,7 @@ iVar6 = func_000463C0(*(undefined4 *)(iVar1 + 0x68),&local_60,*(undefined4 *)(iV
 );
 if (iVar6 == 0) {
 puVar2 = *(undefined4 **)(iVar1 + 0x50);
-func_000A22B0(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
 func_00046F90(*(undefined4 *)(iVar1 + 0x68),**(undefined4 **)(iVar1 + 0x54),D_001E461C,
 *(undefined4 *)(iVar1 + 0x88),0,0);
 *(undefined4 *)(iVar1 + 0x98) = 0x66;
@@ -288,7 +288,7 @@ goto LAB_00002802;
 func_0004F290(param_1);
 }
 puVar2 = *(undefined4 **)(iVar1 + 0x48);
-func_000A22B0(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
 *(undefined4 *)(iVar1 + 0x98) = 99;
 }
 goto LAB_00002802;
@@ -437,7 +437,7 @@ void func_000200C0(int param_1)
     puVar2 = *(undefined4 **)(iVar1 + 0x24);
     if (puVar2 != (undefined4 *)0x0) {
       *(undefined4 *)(iVar1 + 4) = 2;
-      _func_000A22B0(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+      anim_play(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
     }
   }
   *((char*)damage+0x24) = 0;
@@ -500,7 +500,7 @@ void func_000200C0(int param_1)
     *(undefined4 *)(iVar1 + 4) = 4;
     _func_00047DA0(iVar1 + 0x2b4,*(int **)(iVar1 + 0x25c),0x42480000,**(int **)(iVar1 + 0x25c) + -1,
                    **(undefined4 **)(iVar1 + 0x54),iVar1 + 0x140);
-    _func_000A22B0(param_1 + 100,2,*(undefined4 *)(iVar1 + 0x294),*(undefined4 *)(iVar1 + 0x298),
+    anim_play(param_1 + 100,2,*(undefined4 *)(iVar1 + 0x294),*(undefined4 *)(iVar1 + 0x298),
                    *(undefined4 *)(iVar1 + 0x29c),0x3e4ccccd);
   case 4:
     puVar2 = (undefined4 *)(iVar1 + 8);

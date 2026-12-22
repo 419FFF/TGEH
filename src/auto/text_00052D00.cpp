@@ -10,7 +10,7 @@ void npc_patrol_update(int param_1, int param_2)
 {
   int func_00047960(...);
   float func_00131760(...);
-  int func_000A22B0(...);
+  int anim_play(...);
   int func_00110060(...);
   extern undefined4 g_player;
   int func_00045D00(...);
@@ -46,7 +46,7 @@ void npc_patrol_update(int param_1, int param_2)
     *(float *)(param_2 + 0x154) = func_00131760() * *(float *)(param_2 + 0x78) + *(float *)(param_2 + 0x7c);
     *(undefined4 *)(param_2 + 0x98) = 0x24;
     puVar1 = *(undefined4 **)(param_2 + 4);
-    func_000A22B0(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
+    anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
     *(undefined4 *)(*(int *)(param_2 + 0x68) + 0x600) = 0;
     break;
   case 0x24:
@@ -57,7 +57,7 @@ void npc_patrol_update(int param_1, int param_2)
       iVar5 = func_0004F660(param_1,param_2,param_2 + 0x138,t.p);
       if (iVar5 == 0) {
         puVar1 = *(undefined4 **)(param_2 + 0x50);
-        func_000A22B0(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
+        anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
         func_00046F90(*(undefined4 *)(param_2 + 0x68),**(undefined4 **)(param_2 + 0x54),
                        D_001E461C,*(undefined4 *)(param_2 + 0x88),0,0);
         *(undefined4 *)(param_2 + 0x98) = 0x27;
@@ -80,7 +80,7 @@ void npc_patrol_update(int param_1, int param_2)
       iVar5 = func_0004F660(param_1,param_2,param_2 + 0x138,t.p);
       if (iVar5 == 0) {
         puVar1 = *(undefined4 **)(param_2 + 0x50);
-        func_000A22B0(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
+        anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
         func_00046F90(*(undefined4 *)(param_2 + 0x68),**(undefined4 **)(param_2 + 0x54),
                        D_001E461C,*(undefined4 *)(param_2 + 0x88),0,0);
         *(undefined4 *)(param_2 + 0x98) = 0x27;
@@ -94,7 +94,7 @@ void npc_patrol_update(int param_1, int param_2)
     iVar5 = func_0004F660(param_1,param_2,param_2 + 0x138,t.p);
     if (iVar5 == 0) {
       puVar1 = *(undefined4 **)(param_2 + 0x50);
-      func_000A22B0(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
+      anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
       func_00046F90(*(undefined4 *)(param_2 + 0x68),**(undefined4 **)(param_2 + 0x54),
                      D_001E461C,*(undefined4 *)(param_2 + 0x88),0,0);
       *(undefined4 *)(param_2 + 0x98) = 0x27;
@@ -165,7 +165,7 @@ _L000531C9:
       *(undefined1 *)(param_1 + 0x175) = 0;
       puVar1 = *(undefined4 **)(param_2 + 4);
       *(undefined4 *)(param_2 + 0x98) = 0x26;
-      func_000A22B0(param_1 + 100,1,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
+      anim_play(param_1 + 100,1,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
     }
     break;
   case 0x81:

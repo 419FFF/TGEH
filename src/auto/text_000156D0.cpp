@@ -13,7 +13,7 @@ void func_000156D0(char* object)
     void func_00047960(...);
     void func_000120B0(void*, float, int, int);
     int* func_0009C7A0(...);
-    void func_000A22B0(...);
+    void anim_play(...);
     int func_000A2370(...);
     void func_00115170(...);
     void func_0012E6D0(...);
@@ -43,18 +43,18 @@ void func_000156D0(char* object)
         func_00056C00(object, state + 2);
         func_00047960(object, state + 0x1d, state[0x26], 0, 0, 0);
         if (object[0x174]) {
+            char* trigger = object + 0x150;
             state[0] = 3;
-            int* trigger = (int*)(object + 0x150);
             func_000120B0(trigger, 2.0f, 1, 1);
-            object[0x174] = 0;
+            trigger[0x24] = 0;
             if (D_002EAF80) {
                 int event[8];
-                event[2] = trigger[0];
-                event[3] = trigger[1];
-                event[4] = trigger[2];
-                event[0] = trigger[4];
+                event[2] = ((int*)trigger)[0];
+                event[3] = ((int*)trigger)[1];
+                event[4] = ((int*)trigger)[2];
+                ((float*)event)[5] = ((float*)event)[6] = ((float*)event)[7] = 0.0f;
+                event[0] = *(int*)(object + 0x160);
                 event[1] = (int)object;
-                event[7] = event[6] = event[5] = 0;
                 D_002EAF80(event);
             }
         }
@@ -62,7 +62,7 @@ void func_000156D0(char* object)
     case 3:
     {
         int* clip = func_0009C7A0(object, &D_001D2A74, 0);
-        func_000A22B0(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
+        anim_play(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
         state[0] = 4;
     }
     case 4:
@@ -71,9 +71,9 @@ void func_000156D0(char* object)
             int* position = matrix + 12;
             int* clip = func_0009C7A0(object, &D_001D2A74, 0);
             state[0] = 5;
-            func_000A22B0(object + 0x64, 1, clip[0], clip[0], clip[2], 0);
+            anim_play(object + 0x64, 1, clip[0], clip[0], clip[2], 0);
             func_00115170(*(int*)(object + 0x98), 0, first);
-            func_000A22B0(object + 0x64, 1, clip[1], clip[1], clip[2], 0);
+            anim_play(object + 0x64, 1, clip[1], clip[1], clip[2], 0);
             func_00115170(*(int*)(object + 0x98), 0, last);
             func_0012E6D0(direction, last + 12, first + 12);
             func_00110060(*(int*)(object + 0x2c), matrix);
@@ -82,7 +82,7 @@ void func_000156D0(char* object)
             func_001105E0(*(int*)(object + 0x2c), matrix, 0);
             func_00110000(*(int*)(object + 0x2c));
             clip = func_0009C7A0(object, &D_001D2A60, 0);
-            func_000A22B0(object + 0x64, 2, clip[0], clip[1], clip[2], 0);
+            anim_play(object + 0x64, 2, clip[0], clip[1], clip[2], 0);
             *(float*)(state + 0xb3) = func_00047510(matrix[8], matrix[10]);
             clip = func_0009C7A0(object, &D_001D2A54, 0);
             func_00047DA0(state + 0x97, state[1], (double)*(float*)(state + 0x24) * D_001D27F4, -2, clip[0], position);
@@ -99,22 +99,24 @@ void func_000156D0(char* object)
         up[0] = 0;
         up[1] = 1.0f;
         up[2] = 0;
-        origin[0] = origin[1] = origin[2] = 0;
+        origin[0] = 0;
+        origin[1] = 0;
+        origin[2] = 0;
         func_000475E0(matrix, origin, state + 0xb4, state[0xb3], up);
         int index = state[0xab];
         if (index == *(int*)state[1])
             index = 0;
         float target = *(float*)(*(int*)(state[0x97] + 4) + index * 16 + 4);
         float* y = (float*)(state + 0xb5);
-        double step = (double)D_001E461C * *(float*)(state + 0xb2) * D_001D28E4;
-        if ((double)*y > target) {
-            double height = *y - step;
+        float step = 0.04f * *(float*)(state + 0xb2) * D_001D28E4;
+        if (*y > target) {
+            float height = *y - step;
             if (height > target)
                 *y = height;
             else
                 *(int*)y = *(int*)&target;
         } else {
-            double height = *y + step;
+            float height = *y + step;
             if (height < target)
                 *y = height;
             else
@@ -123,11 +125,11 @@ void func_000156D0(char* object)
         matrix[13] = state[0xb5];
         func_001105E0(*(int*)(object + 0x2c), matrix, 0);
         if (object[0x174]) {
-            if (func_00011D40(object) != D_001D27B8) {
+            if (func_00011D40(object) != (float)(double)D_001D27B8) {
                 int* clip = func_0009C7A0(object, &D_001D2A3C, 0);
-                func_000A22B0(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
+                anim_play(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
                 unsigned int frames = clip[1] - clip[0];
-                double duration = frames;
+                float duration = (float)frames;
                 func_000120B0(object + 0x150, duration / *(float*)(clip + 2), 0, 0);
                 state[0] = 6;
             }
@@ -136,9 +138,9 @@ void func_000156D0(char* object)
                 event[2] = *(int*)(object + 0x150);
                 event[3] = *(int*)(object + 0x154);
                 event[4] = *(int*)(object + 0x158);
+                ((float*)event)[5] = ((float*)event)[6] = ((float*)event)[7] = 0.0f;
                 event[0] = *(int*)(object + 0x160);
                 event[1] = (int)object;
-                event[7] = event[6] = event[5] = 0;
                 D_002EAF80(event);
             }
         }
@@ -167,7 +169,7 @@ void func_00015BC0(int param_1)
   extern undefined D_001D2AB4;
   extern undefined D_001D2AA4;
   extern undefined D_001D2A8C;
-  int func_000A22B0(...);
+  int anim_play(...);
   int func_00115170(...);
   int func_0012E6D0(...);
   undefined4 *puVar1;
@@ -211,9 +213,9 @@ void func_00015BC0(int param_1)
   uVar3 = func_0009C7A0(param_1,((undefined *)&D_001D2AA4),0);
   puVar1[4] = uVar3;
   puVar5 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001D2A8C),0);
-  func_000A22B0(param_1 + 100,1,*puVar5,*puVar5,puVar5[2],0);
+  anim_play(param_1 + 100,1,*puVar5,*puVar5,puVar5[2],0);
   func_00115170(*(undefined4 *)(param_1 + 0x98),0,local_90);
-  func_000A22B0(param_1 + 100,1,puVar5[1],puVar5[1],puVar5[2],0);
+  anim_play(param_1 + 100,1,puVar5[1],puVar5[1],puVar5[2],0);
   func_00115170(*(undefined4 *)(param_1 + 0x98),0,local_50);
   func_0012E6D0(puVar1 + 0xc,local_20,local_60);
   puVar1[0x2a] = 0x437a0000;
@@ -234,7 +236,7 @@ void func_00015BC0(int param_1)
 void _func_00015DA0(int param_1, int param_2)
 {
   int func_000120B0(...);
-  int func_000A22B0(...);
+  int anim_play(...);
   int func_0009C7A0(...);
   extern void (*D_002EAF80)(void *);
   extern undefined D_001D2AF8, D_001D2AE0, D_001D2910;
@@ -260,7 +262,7 @@ void _func_00015DA0(int param_1, int param_2)
     if (D_001D2AF4 < *pfVar3) {
       *pfVar3 = *pfVar3 - D_001D27B0;
       piVar4 = (int *)func_0009C7A0(param_1, &D_001D2AE0, 0);
-      func_000A22B0(param_1 + 100, 1, *piVar4, piVar4[1], piVar4[2], 0x3dcccccd);
+      anim_play(param_1 + 100, 1, *piVar4, piVar4[1], piVar4[2], 0x3dcccccd);
       fVar2 = (float)(piVar4[1] - *piVar4);
       if (piVar4[1] - *piVar4 < 0) fVar2 = fVar2 + D_001D290C;
       func_000120B0(puVar1, fVar2 / (float)piVar4[2], 1, 1);
@@ -269,7 +271,7 @@ void _func_00015DA0(int param_1, int param_2)
       return;
     }
     piVar4 = (int *)func_0009C7A0(param_1, &D_001D2910, 0);
-    func_000A22B0(param_1 + 100, 1, *piVar4, piVar4[1], piVar4[2], 0x3dcccccd);
+    anim_play(param_1 + 100, 1, *piVar4, piVar4[1], piVar4[2], 0x3dcccccd);
     fVar2 = (float)(piVar4[1] - *piVar4);
     if (piVar4[1] - *piVar4 < 0) fVar2 = fVar2 + D_001D290C;
     func_000120B0(puVar1, fVar2 / (float)piVar4[2], 0, 0);

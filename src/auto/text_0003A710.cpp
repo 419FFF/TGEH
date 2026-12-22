@@ -32,7 +32,7 @@ void _func_0003AD10(int param_1, int param_2)
   int *func_0009C7A0(...);
   extern char D_001D3D50, D_001D4578;
   int func_00115170(...);
-  int func_000A22B0(...);
+  int anim_play(...);
   int func_0012E6D0(...);
   void _func_0003ABB0(int);
   int *puVar2;
@@ -49,7 +49,7 @@ void _func_0003AD10(int param_1, int param_2)
     int *p;
     *(int *)(param_2 + 0x310) = 1;
     p = func_0009C7A0(param_1, &D_001D4578, 0);
-    func_000A22B0(param_1 + 100, 1, p[1], p[1], 0x3f800000, 0x3e4ccccd);
+    anim_play(param_1 + 100, 1, p[1], p[1], 0x3f800000, 0x3e4ccccd);
   } else {
     int t4, t8, t0;
     *(int *)(param_2 + 0x310) = 0;
@@ -61,12 +61,12 @@ void _func_0003AD10(int param_1, int param_2)
     *(int *)(param_2 + 0x378) = t8;
     *(int *)(param_2 + 0x370) = t0;
     *(int *)(param_2 + 0x374) = t4;
-    func_000A22B0(param_1 + 100, 1, *puVar2, *puVar2, 0, 0);
+    anim_play(param_1 + 100, 1, *puVar2, *puVar2, 0, 0);
     func_00115170(*(int *)(param_1 + 0x98), 0, L.A);
-    func_000A22B0(param_1 + 100, 1, puVar2[1], puVar2[1], 0, 0);
+    anim_play(param_1 + 100, 1, puVar2[1], puVar2[1], 0, 0);
     func_00115170(*(int *)(param_1 + 0x98), 0, L.B);
     func_0012E6D0(param_2 + 0x360, L.C, L.A + 0x30);
-    func_000A22B0(param_1 + 100, 1, puVar2[0], puVar2[1], puVar2[2], 0);
+    anim_play(param_1 + 100, 1, puVar2[0], puVar2[1], puVar2[2], 0);
   }
   *(int *)(param_2 + 0x360) = 0;
   *(int *)(param_2 + 0x364) = 0;

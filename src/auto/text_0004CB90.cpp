@@ -120,7 +120,7 @@ void chase_enemy_update(int p)
 {
   int func_00047960(...);
   float func_00131760(...);
-  int func_000A22B0(...);
+  int anim_play(...);
   char chase_enemy_can_reach_player(...);
   int func_00046F90(...);
   int func_000A2370(...);
@@ -158,7 +158,7 @@ void chase_enemy_update(int p)
   switch (*s) {
   case 0:
     pv = (uint *)s[8];
-    func_000A22B0(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
+    anim_play(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
     *(float *)&s[10] = 0.0f;
     *(float *)&s[11] = (func_00131760() + D_001D27B0) * 20.0f;
     *s = 1;
@@ -166,12 +166,12 @@ void chase_enemy_update(int p)
     if ((r & 3) != 0 && chase_enemy_can_reach_player(p, s) != 0) {
       *(undefined4 *)(s[0xf] + 0x600) = 0;
       pv = (uint *)s[6];
-      func_000A22B0(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
+      anim_play(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
       *s = 3;
     }
     if ((*(float *)&s[10] = *(float *)&D_001E461C + *(float *)&s[10]) >= *(float *)&s[11]) {
       pv = (uint *)s[5];
-      func_000A22B0(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
+      anim_play(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
       *s = 2;
     }
     break;
@@ -182,7 +182,7 @@ void chase_enemy_update(int p)
     break;
   case 3:
     pv = (uint *)s[1];
-    func_000A22B0(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
+    anim_play(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
     func_00046F90(s[0xf], *(int *)s[3], D_001E461C, 0x44480000, 0x7f7fffff, 0);
     *s = 4;
     break;
@@ -197,13 +197,13 @@ void chase_enemy_update(int p)
       u = (uint)func_000A2310(p + 100);
       pv = (uint *)s[1];
       if (u < pv[0] || u > pv[1]) {
-        func_000A22B0(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
+        anim_play(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
       }
     } else {
       u = (uint)func_000A2310(p + 100);
       pv = (uint *)s[8];
       if (u < pv[0] || u > pv[1]) {
-        func_000A22B0(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
+        anim_play(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
       }
     }
     break;
@@ -212,7 +212,7 @@ void chase_enemy_update(int p)
     u = (uint)func_000A2310(p + 100);
     pv = (uint *)s[1];
     if (u < pv[0] || u > pv[1]) {
-      func_000A22B0(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
+      anim_play(p + 100, 2, pv[0], pv[1], pv[2], 0x3e4ccccd);
     }
     *s = 6;
   case 6:
@@ -251,7 +251,7 @@ void chase_enemy_update(int p)
   case 12:
     pv = (uint *)s[7];
     *s = 0xd;
-    func_000A22B0(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
+    anim_play(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
   case 13:
     {
       float f;
@@ -302,11 +302,11 @@ void chase_enemy_update(int p)
       if ((int)(*x -= D_001D27B0) != 0) {
         *s = 8;
         pv = (uint *)func_0009C7A0(p, &D_001D5010, 0);
-        func_000A22B0(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
+        anim_play(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
         func_000120B0(q, 0xbf800000, 1, 1);
       } else {
         pv = (uint *)func_0009C7A0(p, &D_001D2910, 0);
-        func_000A22B0(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
+        anim_play(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
         *s = 10;
         func_000120B0(q, 0xbf800000, 0, 0);
       }

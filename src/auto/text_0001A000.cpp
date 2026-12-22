@@ -13,7 +13,7 @@ void func_0001A000(int p)
   void func_001100A0(int, void *);
   void func_0012F7A0(void *, int);
   void func_00047DA0(int *, int, int, int, int, int *);
-  void func_000A22B0(int, int, int, int, int, int);
+  void anim_play(int, int, int, int, int, int);
   void func_00045CC0(int, int *);
   void func_00045D00(int, int *);
   void func_00045C20(int, int, int);
@@ -66,7 +66,7 @@ void func_0001A000(int p)
   case 0:
     func_00047DA0(s + 0xe, s[0xd], s[0x28], -2, *(int *)s[5], s + 0x29);
     v = (int *)s[4];
-    func_000A22B0(p + 100, 2, v[0], v[1], v[2], 0x3e4ccccd);
+    anim_play(p + 100, 2, v[0], v[1], v[2], 0x3e4ccccd);
     *s = 1;
   case 1:
     if (flags & 3)
@@ -83,7 +83,7 @@ void func_0001A000(int p)
       if (func_000463C0(s[3], pos, s[0xc]) == 0)
       {
         v = (int *)s[7];
-        func_000A22B0(p + 100, 1, v[0], v[1], v[2], 0x3e4ccccd);
+        anim_play(p + 100, 1, v[0], v[1], v[2], 0x3e4ccccd);
         *s = 2;
       }
     }
@@ -95,7 +95,7 @@ void func_0001A000(int p)
     {
       func_00046F90(s[3], *(int *)s[6], D_001E461C, s[0x28], 0x3f800000, 0);
       v = (int *)s[4];
-      func_000A22B0(p + 100, 2, v[0], v[1], v[2], 0x3e4ccccd);
+      anim_play(p + 100, 2, v[0], v[1], v[2], 0x3e4ccccd);
       *s = 3;
       *(int *)(s[3] + 0x600) = 0;
     }
@@ -137,7 +137,7 @@ void func_0001A000(int p)
       if (func_00045E00(s[3], s + 0x2d, s + 0x29, xf + 0x20, *(int *)s[5], 0, s[0x28], 0))
       {
         v = (int *)s[4];
-        func_000A22B0(p + 100, 2, v[0], v[1], v[2], 0x3e4ccccd);
+        anim_play(p + 100, 2, v[0], v[1], v[2], 0x3e4ccccd);
         *s = 0xb;
       }
       else
@@ -162,7 +162,7 @@ void func_0001A000(int p)
   case 6:
     v = (int *)s[8];
     *s = 7;
-    func_000A22B0(p + 100, 1, v[0], v[1], v[2], 0x3e4ccccd);
+    anim_play(p + 100, 1, v[0], v[1], v[2], 0x3e4ccccd);
   case 7:
     if (func_000A2370(p + 100) == 0)
     {
@@ -196,7 +196,7 @@ void func_0001A000(int p)
       {
         func_00046F90(s[3], *(int *)s[6], D_001E461C, s[0x28], 0x3f800000, 0);
         v = (int *)s[4];
-        func_000A22B0(p + 100, 2, v[0], v[1], v[2], 0x3e4ccccd);
+        anim_play(p + 100, 2, v[0], v[1], v[2], 0x3e4ccccd);
         *(int *)(s[3] + 0x600) = 0;
         *s = 3;
       }
@@ -236,7 +236,7 @@ void func_0001A000(int p)
     if (cur < D_001D27EC)
       cur = D_001D27EC;
     v = (int *)s[4];
-    ((void (*)(int, int, int, int, float, int))func_000A22B0)(p + 100, 2, v[0], v[1], cur * scale, 0);
+    ((void (*)(int, int, int, int, float, int))anim_play)(p + 100, 2, v[0], v[1], cur * scale, 0);
     func_000A2350(p + 100, t);
     break;
   }
@@ -265,14 +265,14 @@ void func_0001A000(int p)
     {
       ip = (int *)func_0009C7A0(p, &D_001D2910, 0);
       func_000120B0(p + 0x150, (float)U2F(ip[1] - ip[0]) / *(float *)&ip[2], 0, 0);
-      func_000A22B0(p + 100, 1, ip[0], ip[1], ip[2], 0x3dcccccd);
+      anim_play(p + 100, 1, ip[0], ip[1], ip[2], 0x3dcccccd);
       *s = 9;
       return;
     }
     *fp = *fp - D_001D27B0;
     *s = 8;
     ip = (int *)func_0009C7A0(p, &D_001D2AE0, 0);
-    func_000A22B0(p + 100, 1, ip[0], ip[1], ip[2], 0x3dcccccd);
+    anim_play(p + 100, 1, ip[0], ip[1], ip[2], 0x3dcccccd);
     func_000120B0(p + 0x150, (float)U2F(ip[1] - ip[0]) / *(float *)&ip[2], 1, 1);
   }
 }

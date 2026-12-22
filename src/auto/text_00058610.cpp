@@ -19,7 +19,7 @@ void func_00058610(int edi)
   void func_0007C3F0(float, int, int, int);
   int func_000A1F50(int);
   void __fastcall func_0001E500(int);
-  void func_000A22B0(int, int, int, int, int, int);
+  void anim_play(int, int, int, int, int, int);
   void func_00056C00(int, int);
   void func_0004F310(int, int);
   void func_0007C4C0(int);
@@ -45,7 +45,7 @@ void func_00058610(int edi)
       *esi = 0;
       func_0006B5A0(edi, (int)&D_001D3CC4);
       p = (int *)esi[0x15];
-      func_000A22B0(edi + 0x64, 2, p[0], p[1], p[2], 0);
+      anim_play(edi + 0x64, 2, p[0], p[1], p[2], 0);
     } else {
       if (*(char *)(edi + 0x174) != 0) {
         func_0004F310(edi, (int)(esi + 1));
@@ -204,225 +204,174 @@ void func_00058B80(float *p, float t, float *o)
   o[1] = -o[3];
 }
 
-undefined4 _func_00058C80(int param_1, float *param_2)
+int _func_00058C80(int param_1, float *p)
 {
-  int func_0012EA00(...);
-  extern undefined4 D_001D27B8;
-  int func_000587D0(...);
-  extern undefined4 D_001D286C;
-  extern undefined4 D_001D5234;
-  int func_0012E780(...);
-  extern undefined4 D_001D27EC;
-  int func_00131210(...);
-  int func_00131260(...);
-  int func_00131250(...);
-  int func_00131230(...);
-  extern undefined4 D_001D27B0;
-  float *pfVar1;
-  float *pfVar2;
-  float fVar3;
-  float fVar4;
-  byte bVar5;
-  longdouble lVar6;
-  longdouble lVar7;
-  longdouble lVar8;
-  double local_20;
-  double local_1c;
-  double local_18;
-  double local_14;
-  double local_10;
-  double local_c;
-  
-  pfVar1 = (float *)(param_1 + 4);
-  *pfVar1 = *(float *)(param_1 + 0x1c) - *(float *)(param_1 + 0x14);
-  *(float *)(param_1 + 8) = *(float *)(param_1 + 0x20) - *(float *)(param_1 + 0x18);
-  func_0012EA00(pfVar1);
-  *(undefined4 *)(param_1 + 0xc) = *(undefined4 *)(param_1 + 8);
-  pfVar2 = (float *)(param_1 + 0xc);
-  *(float *)(param_1 + 0x10) = -*pfVar1;
-  local_20 = *param_2 - *(float *)(param_1 + 0x14);
-  local_1c = param_2[1] - *(float *)(param_1 + 0x18);
-  func_0012EA00(&local_20);
-  bVar5 = D_001D27B8 < local_1c * param_2[4] - local_20 * param_2[5];
-  local_10 = param_2[2] - *(float *)(param_1 + 0x1c);
-  local_c = param_2[3] - *(float *)(param_1 + 0x20);
-  func_0012EA00(&local_10);
-  if (D_001D27B8 < local_c * param_2[6] - local_10 * param_2[7]) {
-    bVar5 = bVar5 | 2;
-  }
-  switch(bVar5) {
+  struct S {
+    int pad0;
+    CurveVec2 d;
+    CurveVec2 n;
+    float x0, y0, x1, y1;
+    float r;
+    float f28, f2c, f30, f34;
+    float f38, f3c;
+    float f40, f44, f48;
+    char flag;
+    char pad4d[3];
+    CurveVec2 p50, p58, p60, p68;
+    float f70, f74;
+  };
+  float func_0012EA00(float *);
+  float func_000587D0(float *, float *);
+  float func_0012E780(float *, float *);
+  float func_00131210(float);
+  float func_00131260(float);
+  float func_00131250(float);
+  float func_00131230(float);
+  extern float D_001D27B8, D_001D286C, D_001D5234, D_001D27EC, D_001D27B0;
+  S *s = (S *)param_1;
+  int flags;
+  CurveVec2 v1;
+  CurveVec2 v3;
+  CurveVec2 v2;
+  float *d;
+  float *n;
+  float f, f2, h, a, c, sn, t, t2, k, len, inv;
+
+  d = &s->d.x;
+  d[0] = s->x1 - s->x0;
+  s->d.y = s->y1 - s->y0;
+  func_0012EA00(d);
+  s->n.x = d[1];
+  n = &s->n.x;
+  n[1] = -d[0];
+  v1.x = p[0] - s->x0;
+  flags = 0;
+  v1.y = p[1] - s->y0;
+  func_0012EA00(&v1.x);
+  if (v1.y * p[4] - v1.x * p[5] > D_001D27B8)
+    flags = 1;
+  v2.x = p[2] - s->x1;
+  v2.y = p[3] - s->y1;
+  func_0012EA00(&v2.x);
+  if (v2.y * p[6] - v2.x * p[7] > D_001D27B8)
+    flags |= 2;
+  switch (flags) {
   case 0:
-    lVar6 = (longdouble)func_000587D0(pfVar2,&local_20);
-    if ((lVar6 < (longdouble)D_001D286C == (lVar6 == (longdouble)D_001D286C)) &&
-       (((longdouble)D_001D5234 <= lVar6 || (*(char *)(param_1 + 0x4c) == '\0')))) {
+    f = func_000587D0(n, &v1.x);
+    if (!(f <= D_001D286C) && (!(f < D_001D5234) || !s->flag))
       return 1;
-    }
-    *(float *)(param_1 + 0x50) = local_20;
-    *(float *)(param_1 + 0x54) = local_1c;
-    *(float *)(param_1 + 0x58) = -*(float *)(param_1 + 0x54);
-    *(undefined4 *)(param_1 + 0x5c) = *(undefined4 *)(param_1 + 0x50);
-    *(float *)(param_1 + 0x70) = (float)lVar6;
-    fVar3 = *(float *)(param_1 + 0x24) * *pfVar2;
-    *(float *)(param_1 + 0x28) = fVar3 + *(float *)(param_1 + 0x14);
-    fVar4 = *(float *)(param_1 + 0x10) * *(float *)(param_1 + 0x24);
-    *(float *)(param_1 + 0x2c) = fVar4 + *(float *)(param_1 + 0x18);
-    *(float *)(param_1 + 0x30) = fVar3 + *(float *)(param_1 + 0x1c);
-    *(float *)(param_1 + 0x34) = fVar4 + *(float *)(param_1 + 0x20);
-    lVar6 = (longdouble)func_000587D0(&local_10,pfVar2);
-    if (((longdouble)D_001D286C <= lVar6) && (*(char *)(param_1 + 0x4c) == '\0')) {
+    s->p50 = v1;
+    s->p58.x = -s->p50.y;
+    s->p58.y = s->p50.x;
+    s->f70 = f;
+    t = s->r * n[0];
+    s->f28 = t + s->x0;
+    t2 = s->n.y * s->r;
+    s->f2c = t2 + s->y0;
+    s->f30 = t + s->x1;
+    s->f34 = t2 + s->y1;
+    f2 = func_000587D0(&v2.x, n);
+    if (!(f2 < D_001D286C) && !s->flag)
       return 1;
-    }
-    *(float *)(param_1 + 0x60) = *pfVar2;
-    *(undefined4 *)(param_1 + 100) = *(undefined4 *)(param_1 + 0x10);
-    *(undefined4 *)(param_1 + 0x68) = *(undefined4 *)(param_1 + 4);
-    *(undefined4 *)(param_1 + 0x6c) = *(undefined4 *)(param_1 + 8);
-    break;
-  case 1:
-    lVar7 = (longdouble)func_0012E780(param_1 + 0x14,param_1 + 0x1c);
-    lVar6 = (longdouble)D_001D27EC;
-    lVar8 = (longdouble)func_00131210((float)(lVar7 * lVar6));
-    if (lVar8 < (longdouble)*(float *)(param_1 + 0x24)) {
-      return 2;
-    }
-    lVar6 = (longdouble)func_00131260(*(float *)(param_1 + 0x24) / (float)(lVar7 * lVar6));
-    lVar7 = (longdouble)func_00131250((float)lVar6);
-    lVar6 = (longdouble)func_00131230((float)lVar6);
-    local_18 = (float)((longdouble)(float)lVar7 * (longdouble)*(float *)(param_1 + 4) -
-                      lVar6 * (longdouble)*pfVar2);
-    local_14 = (float)((longdouble)(float)lVar7 * (longdouble)*(float *)(param_1 + 8) -
-                      lVar6 * (longdouble)*(float *)(param_1 + 0x10));
-    lVar6 = (longdouble)func_000587D0(&local_20,&local_18);
-    if (lVar6 < (longdouble)D_001D286C == (lVar6 == (longdouble)D_001D286C)) {
-      if ((longdouble)D_001D5234 <= lVar6) {
-        return 1;
-      }
-      if (*(char *)(param_1 + 0x4c) == '\0') {
-        return 1;
-      }
-    }
-    *(float *)(param_1 + 0x50) = local_20;
-    *(float *)(param_1 + 0x54) = local_1c;
-    *(float *)(param_1 + 0x58) = local_1c;
-    *(float *)(param_1 + 0x5c) = -*(float *)(param_1 + 0x50);
-    *(float *)(param_1 + 0x70) = (float)lVar6;
-    fVar3 = local_18 * *(float *)(param_1 + 0x24);
-    *(float *)(param_1 + 0x28) = fVar3 + *(float *)(param_1 + 0x14);
-    fVar4 = local_14 * *(float *)(param_1 + 0x24);
-    *(float *)(param_1 + 0x2c) = fVar4 + *(float *)(param_1 + 0x18);
-    *(float *)(param_1 + 0x30) = *(float *)(param_1 + 0x1c) - fVar3;
-    *(float *)(param_1 + 0x34) = *(float *)(param_1 + 0x20) - fVar4;
-    local_14 = -local_14;
-    local_18 = -local_18;
-    lVar6 = (longdouble)func_000587D0(&local_10,&local_18);
-    if ((lVar6 < (longdouble)D_001D286C == (lVar6 == (longdouble)D_001D286C)) &&
-       (*(char *)(param_1 + 0x4c) == '\0')) {
-      return 1;
-    }
-    *(float *)(param_1 + 0x60) = local_18;
-    *(float *)(param_1 + 100) = local_14;
-    *(float *)(param_1 + 0x68) = -*(float *)(param_1 + 100);
-    *(undefined4 *)(param_1 + 0x6c) = *(undefined4 *)(param_1 + 0x60);
-    break;
-  case 2:
-    lVar7 = (longdouble)func_0012E780(param_1 + 0x14,param_1 + 0x1c);
-    lVar6 = (longdouble)D_001D27EC;
-    lVar8 = (longdouble)func_00131210((float)(lVar7 * lVar6));
-    if (lVar8 < (longdouble)*(float *)(param_1 + 0x24)) {
-      return 2;
-    }
-    lVar6 = (longdouble)func_00131260(*(float *)(param_1 + 0x24) / (float)(lVar7 * lVar6));
-    lVar7 = (longdouble)func_00131250((float)lVar6);
-    lVar6 = (longdouble)func_00131230((float)lVar6);
-    local_18 = (float)(lVar6 * (longdouble)*pfVar2 +
-                      (longdouble)(float)lVar7 * (longdouble)*(float *)(param_1 + 4));
-    local_14 = (float)((longdouble)(float)lVar7 * (longdouble)*(float *)(param_1 + 8) +
-                      lVar6 * (longdouble)*(float *)(param_1 + 0x10));
-    lVar6 = (longdouble)func_000587D0(&local_18,&local_20);
-    if (lVar6 < (longdouble)D_001D286C == (lVar6 == (longdouble)D_001D286C)) {
-      if ((longdouble)D_001D286C <= lVar6) {
-        return 1;
-      }
-      if (*(char *)(param_1 + 0x4c) == '\0') {
-        return 1;
-      }
-    }
-    *(float *)(param_1 + 0x50) = local_20;
-    *(float *)(param_1 + 0x54) = local_1c;
-    *(float *)(param_1 + 0x58) = -*(float *)(param_1 + 0x54);
-    *(undefined4 *)(param_1 + 0x5c) = *(undefined4 *)(param_1 + 0x50);
-    *(float *)(param_1 + 0x70) = (float)lVar6;
-    fVar3 = local_18 * *(float *)(param_1 + 0x24);
-    *(float *)(param_1 + 0x28) = fVar3 + *(float *)(param_1 + 0x14);
-    fVar4 = local_14 * *(float *)(param_1 + 0x24);
-    *(float *)(param_1 + 0x2c) = fVar4 + *(float *)(param_1 + 0x18);
-    *(float *)(param_1 + 0x30) = *(float *)(param_1 + 0x1c) - fVar3;
-    *(float *)(param_1 + 0x34) = *(float *)(param_1 + 0x20) - fVar4;
-    local_18 = -local_18;
-    local_14 = -local_14;
-    lVar6 = (longdouble)func_000587D0(&local_18,&local_10);
-    if ((lVar6 < (longdouble)D_001D286C == (lVar6 == (longdouble)D_001D286C)) &&
-       (*(char *)(param_1 + 0x4c) == '\0')) {
-      return 1;
-    }
-    *(float *)(param_1 + 0x60) = local_18;
-    *(float *)(param_1 + 100) = local_14;
-    *(float *)(param_1 + 0x68) = local_14;
-    *(float *)(param_1 + 0x6c) = -*(float *)(param_1 + 0x60);
+    s->p60 = *(CurveVec2 *)n;
+    s->p68 = s->d;
     break;
   case 3:
-    local_18 = -*pfVar2;
-    local_14 = -*(float *)(param_1 + 0x10);
-    lVar6 = (longdouble)func_000587D0(&local_20,&local_18);
-    if (lVar6 < (longdouble)D_001D286C == (lVar6 == (longdouble)D_001D286C)) {
-      if ((longdouble)D_001D5234 <= lVar6) {
-        return 1;
-      }
-      if (*(char *)(param_1 + 0x4c) == '\0') {
-        return 1;
-      }
-    }
-    *(float *)(param_1 + 0x50) = local_20;
-    *(float *)(param_1 + 0x54) = local_1c;
-    *(float *)(param_1 + 0x58) = local_1c;
-    *(float *)(param_1 + 0x5c) = -*(float *)(param_1 + 0x50);
-    *(float *)(param_1 + 0x70) = (float)lVar6;
-    fVar3 = *(float *)(param_1 + 0x24) * *pfVar2;
-    *(float *)(param_1 + 0x28) = *(float *)(param_1 + 0x14) - fVar3;
-    fVar4 = *(float *)(param_1 + 0x10) * *(float *)(param_1 + 0x24);
-    *(float *)(param_1 + 0x2c) = *(float *)(param_1 + 0x18) - fVar4;
-    *(float *)(param_1 + 0x30) = *(float *)(param_1 + 0x1c) - fVar3;
-    *(float *)(param_1 + 0x34) = *(float *)(param_1 + 0x20) - fVar4;
-    lVar6 = (longdouble)func_000587D0(&local_18,&local_10);
-    if ((lVar6 < (longdouble)D_001D286C == (lVar6 == (longdouble)D_001D286C)) &&
-       (*(char *)(param_1 + 0x4c) == '\0')) {
+    v3.x = -n[0];
+    v3.y = -s->n.y;
+    f = func_000587D0(&v1.x, &v3.x);
+    if (!(f <= D_001D286C) && (!(f < D_001D5234) || !s->flag))
       return 1;
-    }
-    *(float *)(param_1 + 0x60) = -*pfVar2;
-    *(undefined4 *)(param_1 + 0x68) = *(undefined4 *)(param_1 + 4);
-    *(undefined4 *)(param_1 + 0x6c) = *(undefined4 *)(param_1 + 8);
-    *(float *)(param_1 + 100) = -*(float *)(param_1 + 0x10);
+    s->p50 = v1;
+    s->p58.x = s->p50.y;
+    s->p58.y = -s->p50.x;
+    s->f70 = f;
+    t = s->r * n[0];
+    s->f28 = s->x0 - t;
+    t2 = s->n.y * s->r;
+    s->f2c = s->y0 - t2;
+    s->f30 = s->x1 - t;
+    s->f34 = s->y1 - t2;
+    f2 = func_000587D0(&v3.x, &v2.x);
+    if (!(f2 <= D_001D286C) && !s->flag)
+      return 1;
+    s->p60.x = -n[0];
+    s->p68 = s->d;
+    s->p60.y = -s->n.y;
     break;
-  default:
-    goto switchD_00002720_default;
+  case 1:
+    h = func_0012E780(&s->x0, &s->x1) * D_001D27EC;
+    if (func_00131210(h) < s->r)
+      return 2;
+    a = func_00131260(s->r / h);
+    c = func_00131250(a);
+    sn = func_00131230(a);
+    v3.x = c * s->d.x - sn * n[0];
+    v3.y = c * s->d.y - sn * s->n.y;
+    f = func_000587D0(&v1.x, &v3.x);
+    if (!(f <= D_001D286C) && (!(f < D_001D5234) || !s->flag))
+      return 1;
+    s->p50 = v1;
+    s->p58.x = s->p50.y;
+    s->p58.y = -s->p50.x;
+    s->f70 = f;
+    t = v3.x * s->r;
+    s->f28 = t + s->x0;
+    t2 = v3.y * s->r;
+    s->f2c = t2 + s->y0;
+    s->f30 = s->x1 - t;
+    s->f34 = s->y1 - t2;
+    v3.y = -v3.y;
+    v3.x = -v3.x;
+    f2 = func_000587D0(&v2.x, &v3.x);
+    if (!(f2 <= D_001D286C) && !s->flag)
+      return 1;
+    s->p60 = v3;
+    s->p68.x = -s->p60.y;
+    s->p68.y = s->p60.x;
+    break;
+  case 2:
+    h = func_0012E780(&s->x0, &s->x1) * D_001D27EC;
+    if (func_00131210(h) < s->r)
+      return 2;
+    a = func_00131260(s->r / h);
+    c = func_00131250(a);
+    sn = func_00131230(a);
+    v3.x = c * s->d.x + sn * n[0];
+    v3.y = sn * s->n.y + c * s->d.y;
+    f = func_000587D0(&v3.x, &v1.x);
+    if (!(f <= D_001D286C) && (!(f < D_001D286C) || !s->flag))
+      return 1;
+    s->p50 = v1;
+    s->p58.x = -s->p50.y;
+    s->p58.y = s->p50.x;
+    s->f70 = f;
+    t = v3.x * s->r;
+    s->f28 = t + s->x0;
+    t2 = v3.y * s->r;
+    s->f2c = t2 + s->y0;
+    s->f30 = s->x1 - t;
+    s->f34 = s->y1 - t2;
+    v3.x = -v3.x;
+    v3.y = -v3.y;
+    f2 = func_000587D0(&v3.x, &v2.x);
+    if (!(f2 <= D_001D286C) && !s->flag)
+      return 1;
+    s->p60 = v3;
+    s->p68.x = s->p60.y;
+    s->p68.y = -s->p60.x;
+    break;
   }
-  *(float *)(param_1 + 0x74) = (float)lVar6;
-switchD_00002720_default:
-  fVar3 = *(float *)(param_1 + 0x70) * *(float *)(param_1 + 0x24);
-  lVar6 = (longdouble)func_0012E780((float *)(param_1 + 0x28),(float *)(param_1 + 0x30));
-  lVar7 = (longdouble)D_001D27B0;
-  *(float *)(param_1 + 0x38) =
-       (float)(((longdouble)*(float *)(param_1 + 0x30) - (longdouble)*(float *)(param_1 + 0x28)) *
-              (lVar7 / lVar6));
-  *(float *)(param_1 + 0x3c) =
-       (float)(((longdouble)*(float *)(param_1 + 0x34) - (longdouble)*(float *)(param_1 + 0x2c)) *
-              (lVar7 / lVar6));
-  lVar7 = (longdouble)*(float *)(param_1 + 0x74) * (longdouble)*(float *)(param_1 + 0x24) + lVar6 +
-          (longdouble)fVar3;
-  *(float *)(param_1 + 0x40) = (float)lVar7;
-  lVar7 = (longdouble)D_001D27B0 / lVar7;
-  lVar8 = (longdouble)fVar3 * lVar7;
-  *(float *)(param_1 + 0x44) = (float)lVar8;
-  *(float *)(param_1 + 0x48) = (float)(lVar6 * lVar7 + lVar8);
+  s->f74 = f2;
+  k = s->f70 * s->r;
+  len = func_0012E780(&s->f28, &s->f30);
+  inv = D_001D27B0 / len;
+  s->f38 = (s->f30 - s->f28) * inv;
+  s->f3c = (s->f34 - s->f2c) * inv;
+  s->f40 = s->f74 * s->r + len + k;
+  inv = D_001D27B0 / s->f40;
+  s->f44 = k * inv;
+  s->f48 = len * inv + k * inv;
   return 0;
 }
 
@@ -456,8 +405,9 @@ void func_00059260(char *a, int *b)
   *(int *)(a + 0x3c) = b[5];
 }
 
-void func_00059320(int a,float t,int c){extern float D_001D27B0;void func_000139C0(void*, int);struct P2{int x,y;};struct Q{int pad[3];P2 v;int pad2;float f6,f7;};float*p=(float*)a;Q*q=(Q*)c;int lt=(double)t<D_001D27B0;if(!lt)*(int*)&t=0x3f800000;q->f6=((double)p[12]-p[10])*t+p[10];q->f7=((double)p[13]-p[11])*t+p[11];t=p[28]+(double)t*(double)p[17];q->v=*(P2*)(p+1);func_000139C0(&q->v,*(int*)&t);}
-
+#pragma optimize("t", on)
+void func_00059320(int a,float t,int c){extern float D_001D27B0;void func_000139C0(void*, int);struct P2{int x,y;};float*p=(float*)a;int*q=(int*)c;if(t<D_001D27B0){}else t=1.0f;float*f=(float*)q;f[6]=((double)p[12]-p[10])*t+p[10];f[7]=((double)p[13]-p[11])*t+p[11];P2*r=(P2*)(q+3);t=p[28]+(double)t*(double)p[17];*r=*(P2*)(p+1);func_000139C0(r,*(int*)&t);}
+#pragma optimize("", on)
 void func_00059390(char *param_1, float *param_2)
 {
   extern double func_0012E780(float *, float *);

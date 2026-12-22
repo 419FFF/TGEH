@@ -21,7 +21,7 @@ void func_00017A20(int param_1)
   char func_0004F1D0(...);
   int func_000A1F50(...);
   extern char D_00307D6C;
-  int func_000A22B0(...);
+  int anim_play(...);
   int func_0004F290(...);
   float func_0004EF90(...);
   float func_00012070(...);
@@ -82,7 +82,7 @@ void func_00017A20(int param_1)
       *piVar1 = 2;
     } else {
       puVar2 = (int *)piVar1[7];
-      func_000A22B0(param_1 + 100, 1, puVar2[0], puVar2[1], puVar2[2], 0x3e4ccccd);
+      anim_play(param_1 + 100, 1, puVar2[0], puVar2[1], puVar2[2], 0x3e4ccccd);
       *piVar1 = 5;
     }
     break;
@@ -284,7 +284,7 @@ undefined4 func_000181C0(void)
 
 void func_00018200(int param_1)
 {
-  int func_000A22B0(...);
+  int anim_play(...);
   int func_00115100(...);
   extern undefined D_001D2C90;
   extern undefined D_001D2C88;
@@ -357,7 +357,7 @@ void func_00018200(int param_1)
   if (*(char *)((int)piVar1 + 0x4a) == '\0') {
     puVar2 = (undefined4 *)piVar1[1];
     *(undefined1 *)((int)piVar1 + 0x4a) = 1;
-    func_000A22B0(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0);
+    anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0);
     *piVar1 = 1;
     iVar4 = func_00115100(*(undefined4 *)(*(int *)(piVar1[2] + 0x18) + 0x34),((undefined *)&D_001D2C90));
     piVar1[0xc] = iVar4;
@@ -507,7 +507,7 @@ void func_00018200(int param_1)
     iVar4 = func_000A1F50(piVar1[2]);
     if (iVar4 == 0) {
       puVar2 = (undefined4 *)piVar1[1];
-      func_000A22B0(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0);
+      anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0);
       *piVar1 = 1;
     }
     break;

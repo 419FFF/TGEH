@@ -20,7 +20,7 @@ void func_00029D50(int param_1)
   int func_001105E0(...);
   int func_00110000(...);
   int func_00110480(...);
-  int func_000A22B0(...);
+  int anim_play(...);
   int iVar2;
   int iVar5;
   int uVar6;
@@ -79,7 +79,7 @@ void func_00029D50(int param_1)
   func_001105E0(*(int *)(iVar7 + 0x30), &local_50, 0);
   func_00110000(*(int *)(iVar7 + 0x30));
   func_00110480(uVar3, *(int *)(iVar7 + 0x30), 8);
-  func_000A22B0(iVar7 + 0x34, 1, 1, 0x18, 0x41c00000, 0);
+  anim_play(iVar7 + 0x34, 1, 1, 0x18, 0x41c00000, 0);
   *(int *)(iVar2 + 0xd4) = *(int *)(param_1 + 0x2c);
   *(int *)(param_1 + 0x2c) = *(int *)(iVar7 + 0x30);
   if (*(int *)(param_1 + 0x60) != 0) {

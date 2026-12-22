@@ -266,7 +266,7 @@ void func_000C1870(void)
   extern undefined D_00314ED8;
   int func_0009C7A0(...);
   extern undefined D_001D2968;
-  int func_000A22B0(...);
+  int anim_play(...);
   int func_000A1D10(...);
   int func_0002D7B0(...);
   int func_000A6680(...);
@@ -309,7 +309,7 @@ void func_000C1870(void)
   } while (--n);
   puVar1[0xbd] = 0;
   puVar4 = (undefined4 *)func_0009C7A0(iVar2, ((undefined *)&D_001D2968), 0);
-  func_000A22B0(iVar2 + 100, 2, *puVar4, puVar4[1], puVar4[2], 0);
+  anim_play(iVar2 + 100, 2, *puVar4, puVar4[1], puVar4[2], 0);
   func_000A1D10(puVar1[0xb1], 2, *puVar4, puVar4[1], puVar4[2], 0);
   func_0002D7B0(D_00307D00, 0);
   func_0005CCC0(10);

@@ -11,7 +11,7 @@ extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D3
 extern int _D_001D3364,_D_001D3368;
 extern short _D_001D336C;
 extern float _D_001D27B0,_D_001D31C8;
-int _func_00116A90(...),_func_0004FA80(...),_func_00048720(...),_func_0009C7A0(...),_func_0011B530(...),_func_00116E50(...),_func_00110060(...),_func_000A22B0(...),_func_00115170(...),_func_0012E6D0(...),_func_0009CC90(...),_func_001031C0(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
+int _func_00116A90(...),_func_0004FA80(...),_func_00048720(...),_func_0009C7A0(...),_func_0011B530(...),_func_00116E50(...),_func_00110060(...),anim_play(...),_func_00115170(...),_func_0012E6D0(...),_func_0009CC90(...),_func_001031C0(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
 float _func_00047510(...),_func_0009A8A0(...);
 
 void func_00022650(int param_1)
@@ -99,10 +99,10 @@ q[_D_002EB5DC]=_D_0030C630[n];_D_002EB5D8=(int)q;++_D_002EB5DC;
 _func_00110060(*(int*)(a+0x2c),p+0x98);
 double f=_func_00047510(p[0xa0],p[0xa2]);*(float*)(p+0xb6)=f;*(float*)(p+0xb7)=f;
 int* v=(int*)_func_0009C7A0(a,&_D_001D33D0,1);
-_func_000A22B0(a+100,1,v[1],v[1],v[2],0);
+anim_play(a+100,1,v[1],v[1],v[2],0);
 _func_00115170(*(int*)(a+0x98),0,m1);
 v=(int*)_func_0009C7A0(a,&_D_001D33BC,1);
-_func_000A22B0(a+100,1,v[0],v[1],v[2],0);
+anim_play(a+100,1,v[0],v[1],v[2],0);
 _func_00115170(*(int*)(a+0x98),0,m2);
 _func_0012E6D0(p+0xa8,m2+48,m1+48);
 v=(int*)_func_0009CC90(a,&_D_001D33A4)+21;p[28]=v[0];p[29]=v[1];p[30]=v[2];

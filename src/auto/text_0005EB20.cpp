@@ -52,7 +52,7 @@ void func_0005EB20(char param_1)
   extern char D_002ED710;
   extern char D_001D2C4C[];
   extern char D_001D42B8[];
-  int func_000A22B0(...);
+  int anim_play(...);
   int func_0005CCC0(...);
   int func_00089320(...);
   int func_0002D450(...);
@@ -186,14 +186,14 @@ void func_0005EB20(char param_1)
   case 3:
   case 0x15:
     r = func_0009C7A0(g_player, D_001D2C4C, 0);
-    func_000A22B0(g_player + 100, 2, r[0], r[1], r[2], 0x3e4ccccd);
+    anim_play(g_player + 100, 2, r[0], r[1], r[2], 0x3e4ccccd);
     func_0005CCC0(2);
     break;
   case 0x11:
     if (state[0xc9] != 1)
       break;
     r = func_0009C7A0(g_player, D_001D42B8, 0);
-    func_000A22B0(g_player + 100, 2, r[0], r[1], r[2], 0x3e4ccccd);
+    anim_play(g_player + 100, 2, r[0], r[1], r[2], 0x3e4ccccd);
     func_0005CCC0(2);
     break;
   }

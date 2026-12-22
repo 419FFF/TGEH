@@ -11,7 +11,7 @@
 int func_00047960(int, void *, int, int, int, int);
 void func_001100A0(int, int *);
 void func_0012F7A0(float *, int);
-void func_000A22B0(int, int, float, float, float, float);
+void anim_play(int, int, float, float, float, float);
 float func_00131760(void);
 char func_0004F1D0(int);
 char func_00047260(int, int, void *, void *);
@@ -94,7 +94,7 @@ void _func_00053430(int a, char *s)
     switch (SI(0x98)) {
     case 0x2c:
         p = SP(0x48);
-        func_000A22B0(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
+        anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
         SI(0x98) = 0x2d;
         SI(0x150) = 0;
         SF(0x154) = func_00131760() * SF(0x78) + SF(0x7c);
@@ -107,7 +107,7 @@ void _func_00053430(int a, char *s)
                 p = SP(0x14);
                 if (p == 0)
                     goto to31;
-                func_000A22B0(a + 0x64, 1, p[0], p[1], p[2], 0.2f);
+                anim_play(a + 0x64, 1, p[0], p[1], p[2], 0.2f);
                 SI(0x98) = 0x30;
                 break;
             }
@@ -127,7 +127,7 @@ void _func_00053430(int a, char *s)
             SI(0x150) = 0;
             SF(0x154) = func_00131760() * SF(0x78) + SF(0x7c);
             p = SP(0x48);
-            func_000A22B0(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
+            anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
             SI(0x98) = 0x2d;
         }
         if (!(flags & 3) || !func_0004F1D0(a))
@@ -139,7 +139,7 @@ void _func_00053430(int a, char *s)
             p = SP(0x14);
             if (p == 0)
                 goto to31;
-            func_000A22B0(a + 0x64, 1, p[0], p[1], p[2], 0.2f);
+            anim_play(a + 0x64, 1, p[0], p[1], p[2], 0.2f);
             SI(0x98) = 0x30;
             break;
         }
@@ -161,14 +161,14 @@ void _func_00053430(int a, char *s)
         SI(0x174) = SI(0x158);
         if (func_000463C0(S68, X, SI(0x74)) == 0) {
             p = SP(0x50);
-            func_000A22B0(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
+            anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
             func_00046EB0(S68, *SP(0x54), D_001E461C, SI(0x88), 0.5f, X);
             SI(0x98) = 0x32;
             break;
         }
         func_0004F290(a);
         p = SP(0x48);
-        func_000A22B0(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
+        anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
         SI(0x98) = 0x2d;
         break;
     case 0x7f:
@@ -197,7 +197,7 @@ void _func_00053430(int a, char *s)
         sent = 1;
         if (func_000A2370(a + 0x64) == 0) {
             p = SP(0x50);
-            func_000A22B0(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
+            anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
         }
         if (func_000471B0(S68, s + 0x138, 0)) {
             if (SC(0x95) && !(SF(0x164) > D_001D27B8) && (flags2 & 0x40)) {
@@ -288,7 +288,7 @@ void _func_00053430(int a, char *s)
     case 0x34:
         if (func_000A2370(a + 0x64) == 0) {
             p = SP(0x48);
-            func_000A22B0(a + 0x64, 2, p[0], p[1], p[2], 0.1f);
+            anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.1f);
         }
         if ((flags & 3) && func_0004F1D0(a)) {
             if (!func_00047260(a, *(int *)(S68 + 8), s + 0x138, X) && func_000471B0(S68, s + 0x138, 0)) {
@@ -299,11 +299,11 @@ void _func_00053430(int a, char *s)
                     if (SI(0x58) != 0) {
                         t = func_000A2310(a + 0x64);
                         p = SP(0x48);
-                        func_000A22B0(a + 0x64, 1, p[0], p[1], p[2], 0.0f);
+                        anim_play(a + 0x64, 1, p[0], p[1], p[2], 0.0f);
                         func_000A2350(a + 0x64, t);
                     } else {
                         p = SP(0x50);
-                        func_000A22B0(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
+                        anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
                     }
                     func_00046F90(S68, *SP(0x54), D_001E461C, SI(0x88), 0.0f, 0);
                     SI(0x98) = 0x32;
@@ -320,7 +320,7 @@ void _func_00053430(int a, char *s)
             SI(0x98) = 0x2d;
             t = func_000A2310(a + 0x64);
             p = SP(0x48);
-            func_000A22B0(a + 0x64, 2, p[0], p[1], p[2], 0.0f);
+            anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.0f);
             func_000A2350(a + 0x64, t);
             break;
         case 3:
@@ -340,7 +340,7 @@ void _func_00053430(int a, char *s)
             goto to33;
         }
         p = SP(0x18);
-        func_000A22B0(a + 0x64, 1, p[0], p[1], p[2], 0.2f);
+        anim_play(a + 0x64, 1, p[0], p[1], p[2], 0.2f);
         SI(0x98) = 0x36;
         break;
     case 0x36:
@@ -364,7 +364,7 @@ void _func_00053430(int a, char *s)
                 break;
             }
             p = SP(0x50);
-            func_000A22B0(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
+            anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
             func_00047040(S68);
             SI(0x98) = 0x32;
             break;
@@ -380,7 +380,7 @@ void _func_00053430(int a, char *s)
         p = SP(0x30);
         if (SI(0x34) != 0 && (func_00131310() & 1))
             p = SP(0x34);
-        func_000A22B0(a + 0x64, 1, p[0], p[1], p[2] * *(float *)(S68 + 0x600), 0.1f);
+        anim_play(a + 0x64, 1, p[0], p[1], p[2] * *(float *)(S68 + 0x600), 0.1f);
         SF(0x15c) = *SP(0x54) * *(float *)(S68 + 0x600);
         *(int *)(S68 + 0x600) = 0;
         SI(0x98) = 0x3d;
@@ -407,7 +407,7 @@ void _func_00053430(int a, char *s)
             break;
         }
         p = SP(0x50);
-        func_000A22B0(a + 0x64, 2, p[0], p[1], p[2], 0.1f);
+        anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.1f);
         SI(0x98) = 0x32;
         break;
     case 0x39:
@@ -440,7 +440,7 @@ void _func_00053430(int a, char *s)
     case 0x3e:
         if (func_000A2370(a + 0x64) == 0) {
             p = SP(0x48);
-            func_000A22B0(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
+            anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
         }
         if (!func_0004F750(a, s))
             break;

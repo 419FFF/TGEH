@@ -76,7 +76,7 @@ void _func_0001BFD0(char *o)
   void func_00045C20(int, int, int);
   char func_0004F1D0(char *);
   int func_000463C0(int, int *, float);
-  void func_000A22B0(char *, int, float, float, float, float);
+  void anim_play(char *, int, float, float, float, float);
   void func_00046F90(int, int, float, int, int, int);
   void func_00046EB0(int, int, float, int, float, int *);
   void func_0007A4D0(char *, char *);
@@ -181,7 +181,7 @@ void _func_0001BFD0(char *o)
         if (func_000463C0(*(int *)(s + 0x6c), &info[1], *(float *)(s + 0x78)) == 0)
         {
           p = *(float **)(s + 0x54);
-          func_000A22B0(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
+          anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
           func_00046F90(*(int *)(s + 0x6c), **(int **)(s + 0x58), D_001E461C, *(int *)(s + 0x8c), 0, 0);
         }
         *(int *)(s + 0x9c) = 0x32;
@@ -190,7 +190,7 @@ void _func_0001BFD0(char *o)
       {
         func_0004F290(o);
         p = *(float **)(s + 0x4c);
-        func_000A22B0(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
+        anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
         *(int *)(s + 0x9c) = 0x33;
       }
     }

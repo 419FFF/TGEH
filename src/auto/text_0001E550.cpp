@@ -49,7 +49,7 @@ void __cdecl _func_0001E890(int p)
 int _func_00115100(int, void *); void _func_001100A0(int, int *); void _func_0012E6D0(float *, int, int); float _func_0012E9D0(float *);
 void _func_0004F290(int); float _func_000A1EE0(int); int _func_0013E3F4(void); void _func_000A1D10(int, int, int, int, float, float); void _func_000A1F10(int, float);
 void _func_000204F0(int); void _func_0007C3F0(float, int, int, int); void _func_0001E500(int); int _func_000A1F50(int); void _func_00110330(int, int);
-char _func_0004F1D0(int); void _func_000A22B0(int, int, int, int, int, float); int _func_000A2370(int); void _func_00056C00(int, int *);
+char _func_0004F1D0(int); void anim_play(int, int, int, int, int, float); int _func_000A2370(int); void _func_00056C00(int, int *);
 float _func_0004EF90(int); float _func_00012070(float, float); void _func_00110000(int); void _func_000F8FA0(int); void _func_00014DB0(int);
 unsigned int _func_00047960(int, int *, int, int, int, int); int _func_000F8F40(int); void _func_00110420(int, int); void _func_00110480(int, int, int);
 void _func_0012F120(float *); void _func_000475E0(float *, int *, int *, int, int *); void _func_0004F0F0(int, float *, int *); void _func_001105E0(int, void *, int); void _func_0007C4C0(int);
@@ -144,7 +144,7 @@ void func_0001EAC0(int p)
             if (_func_0004F1D0(p)) {
                 v = (int *)s[0x16];
                 s[0x28] = 0x32;
-                _func_000A22B0(p + 0x64, 2, v[0], v[1], v[2], 0.2f);
+                anim_play(p + 0x64, 2, v[0], v[1], v[2], 0.2f);
             } else {
                 s[0x28] = 0x33;
             }
@@ -285,7 +285,7 @@ void func_0001EAC0(int p)
                     }
                     v = (int *)s[0x16];
                     s[0x28] = 0x32;
-                    _func_000A22B0(p + 0x64, 2, v[0], v[1], v[2], 0.2f);
+                    anim_play(p + 0x64, 2, v[0], v[1], v[2], 0.2f);
                 }
             }
             break;

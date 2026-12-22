@@ -26,7 +26,7 @@ void func_0012F6D0(Vec3 *, void *);
 float func_0012E940(Vec3 *);
 float func_0012EA60(Vec3 *);
 void func_0012ECA0(Vec3 *, float);
-void func_000A22B0(char *, int, float, float, float, float);
+void anim_play(char *, int, float, float, float, float);
 int func_000A2370(char *);
 char func_0004F1D0(char *);
 char func_0004F9B0(char *, char *, int);
@@ -94,7 +94,7 @@ void func_00051230(int p1, int p2)
         float *p = *(float **)(b + 4);
         F32(b, 0x150) = 0.0f;
         F32(b, 0x154) = func_00131760() * F32(b, 0x78) + F32(b, 0x7c);
-        func_000A22B0(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
+        anim_play(a + 0x64, 2, p[0], p[1], p[2], 0.2f);
         I32(b, 0x98) = 4;
     }
     case 4:
@@ -120,7 +120,7 @@ void func_00051230(int p1, int p2)
         break;
     case 6: {
         float *p = *(float **)(b + 0x14);
-        func_000A22B0(a + 0x64, 1, p[0], p[1], p[2], 0.2f);
+        anim_play(a + 0x64, 1, p[0], p[1], p[2], 0.2f);
         I32(b, 0x98) = 7;
         U8(b, 0x174) = 1;
         break;
@@ -137,7 +137,7 @@ void func_00051230(int p1, int p2)
         break;
     case 8: {
         float *p = *(float **)(b + 0x18);
-        func_000A22B0(a + 0x64, 1, p[0], p[1], p[2], 0.2f);
+        anim_play(a + 0x64, 1, p[0], p[1], p[2], 0.2f);
         I32(b, 0x98) = 9;
         break;
     }
@@ -290,7 +290,7 @@ void func_00051230(int p1, int p2)
         if (I32(b, 0x98) != 0x81) {
             float *p = *(float **)(b + 0x1c);
             if (p) {
-                func_000A22B0(a + 0x64, 1, p[0], p[1], p[2], 0.2f);
+                anim_play(a + 0x64, 1, p[0], p[1], p[2], 0.2f);
                 I32(b, 0x98) = 10;
                 func_000120B0(a + 0x150, -1.0f, 0, 0);
                 return;

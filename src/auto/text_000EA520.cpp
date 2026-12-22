@@ -51,7 +51,7 @@ void func_000EAE90(void)
   float func_00131220(float);
   void func_00056C00(int, void *);
   int *func_0009C7A0(int, void *, int);
-  void func_000A22B0(int, int, int, int, int, float);
+  void anim_play(int, int, int, int, int, float);
   void func_000EA3E0(int);
   float func_000A2310(int);
   int func_000A2370(int);
@@ -88,7 +88,7 @@ void func_000EAE90(void)
   case 1:
     D_00323F20 = 2;
     q = func_0009C7A0(s, &D_001D2968, 0);
-    func_000A22B0(s + 0x64, 2, q[0], q[1], q[2], 0.2f);
+    anim_play(s + 0x64, 2, q[0], q[1], q[2], 0.2f);
     D_00324568 = 0.0f;
     D_00324180 = 0.0f;
     return;
@@ -106,7 +106,7 @@ void func_000EAE90(void)
     return;
   case 3:
     q = func_0009C7A0(s, &D_001DC76C, 0);
-    func_000A22B0(s + 0x64, 1, q[0], q[1], q[2], 0.2f);
+    anim_play(s + 0x64, 1, q[0], q[1], q[2], 0.2f);
     q = func_0009C7A0(s, &D_001DC760, 0);
     *(int *)&D_003244C4 = *q;
     D_003244C0 = 0;
@@ -136,7 +136,7 @@ void func_000EAE90(void)
     }
     if (func_000A2370(s + 0x64) == 0) {
       q = func_0009C7A0(s, &D_001D2968, 0);
-      func_000A22B0(s + 0x64, 2, q[0], q[1], q[2], 0.2f);
+      anim_play(s + 0x64, 2, q[0], q[1], q[2], 0.2f);
       D_00323F20 = 2;
       D_00324180 = 0.0f;
     }

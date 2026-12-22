@@ -38,7 +38,7 @@ void func_000567A0(char* actor)
 {
     extern float D_001E461C, D_001D5164, D_001D5160, D_001D515C, D_001D4F88, D_001D27EC;
     int func_000A2370(void*);
-    void func_000A22B0(void*, int, unsigned, unsigned, unsigned, float);
+    void anim_play(void*, int, unsigned, unsigned, unsigned, float);
     float func_000A2310(void*);
     char func_0004F9B0(char*, char*, int);
     float func_00131760();
@@ -61,7 +61,7 @@ void func_000567A0(char* actor)
     case 14:
         if (func_000A2370(actor + 0x64) == 0) {
             unsigned* anim = *(unsigned**)(state + 0x48);
-            func_000A22B0(actor + 0x64, 2, anim[0], anim[1], anim[2], 0.1f);
+            anim_play(actor + 0x64, 2, anim[0], anim[1], anim[2], 0.1f);
             *(int*)(state + 0x98) = 13;
             *(int*)(state + 0x150) = 0;
             *(float*)(state + 0x154) = func_00131760() * *(float*)(state + 0x78) + *(float*)(state + 0x7c);
@@ -143,7 +143,7 @@ void func_000567A0(char* actor)
         *(float*)(state + 0x154) = func_00131760() * *(float*)(state + 0x78) + *(float*)(state + 0x7c);
         unsigned* anim = *(unsigned**)(state + 0x48);
         unsigned end = anim[2], repeat = anim[1], start = anim[0];
-        func_000A22B0(actor + 0x64, 2, start, repeat, end, 0.1f);
+        anim_play(actor + 0x64, 2, start, repeat, end, 0.1f);
         break;
     }
     }

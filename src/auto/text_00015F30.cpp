@@ -35,7 +35,7 @@ void func_00015F30(char *a)
   void func_00110060(int, float *);
   void func_0012F7A0(float *, float *);
   float *func_0009C7A0(char *, char *, int);
-  void func_000A22B0(char *, int, float, float, float, float);
+  void anim_play(char *, int, float, float, float, float);
   float func_0012EA60(float *);
   float func_00047510(float, float);
   unsigned int func_00047960(char *, char *, int, int, int, int);
@@ -101,7 +101,7 @@ void func_00015F30(char *a)
   switch (s->state) {
   case 0:
     anim = func_0009C7A0(a, D_001D2968, 0);
-    func_000A22B0(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
+    anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
     s->state = 1;
     func_00110060(*(int *)(a + 0x2c), m);
     v[0] = *(float *)(a + 0xe8);
@@ -127,7 +127,7 @@ void func_00015F30(char *a)
     break;
   case 2:
     anim = func_0009C7A0(a, D_001D2A8C, 0);
-    func_000A22B0(a + 0x64, 1, anim[0], anim[1], anim[2], 0.2f);
+    anim_play(a + 0x64, 1, anim[0], anim[1], anim[2], 0.2f);
     s->state = 3;
     break;
   case 3:
@@ -137,7 +137,7 @@ void func_00015F30(char *a)
     func_0012F5B0(v, s->dir, m);
     func_0012E590(&m[12], v);
     anim = s->anim0;
-    func_000A22B0(a + 0x64, 2, anim[0], anim[1], anim[2], 0);
+    anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0);
     func_001105E0(*(int *)(a + 0x2c), m, 0);
     func_00110000(*(int *)(a + 0x2c));
     s->state = 4;
@@ -164,7 +164,7 @@ void func_00015F30(char *a)
         if (func_000463C0(s->path, cam, s->radius) == 0) {
           func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
           anim = s->anim1;
-          func_000A22B0(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
+          anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
           s->state = 6;
         }
       }
@@ -218,7 +218,7 @@ void func_00015F30(char *a)
       s->state = 8;
       func_00046F90(s->path, *s->speedB, D_001E461C, s->speed, 3.4028235e38f, 0);
       anim = s->anim0;
-      func_000A22B0(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
+      anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
       func_000492F0(s->path, s->pos, &s->dist);
     } else {
       func_00045D00(s->path, s->pos);
@@ -226,7 +226,7 @@ void func_00015F30(char *a)
       func_00045C20(s->path, 0, 0);
       func_001100A0(*(int *)(a + 0x2c), &node);
       anim = s->anim0;
-      func_000A22B0(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
+      anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
       s->state = func_00045E00(s->path, s->unkC8, s->pos, node + 0x20, *s->speedB, 0, s->speed, 0) ? 12 : 4;
     }
     break;
@@ -242,7 +242,7 @@ void func_00015F30(char *a)
     func_00045C20(s->path, 1, 0);
     if (func_000463C0(s->path, cam, s->radius) == 0) {
       anim = s->anim1;
-      func_000A22B0(a + 0x64, 2, anim[0], anim[1], anim[2], 0.1f);
+      anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.1f);
       func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
       s->state = 6;
       break;

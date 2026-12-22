@@ -7,7 +7,7 @@ uint func_00044350(int param_1)
   int func_00043A40(...);
   extern undefined4 D_001E461C;
   extern undefined4 D_001D27EC;
-  int func_000A22B0(...);
+  int anim_play(...);
   int func_00131760(...);
   int func_0012E6D0(...);
   int func_0012E9D0(...);
@@ -79,7 +79,7 @@ uint func_00044350(int param_1)
     *(undefined4 *)(puVar1[0x1b] + 0x600) = 0;
     puVar2 = (undefined4 *)puVar1[2];
     *puVar1 = 1;
-    func_000A22B0(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+    anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
     puVar1[0x55] = 0;
     lVar11 = (longdouble)func_00131760();
     puVar1[0x56] = (uint)(float)(lVar11 * (longdouble)(float)puVar1[0x1f] +
@@ -122,7 +122,7 @@ uint func_00044350(int param_1)
     cVar5 = func_00044020(param_1,puVar1,local_c0);
     if (cVar5 != '\0') {
       puVar2 = (undefined4 *)puVar1[0x13];
-      func_000A22B0(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+      anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
       *puVar1 = 7;
       break;
     }
@@ -132,7 +132,7 @@ uint func_00044350(int param_1)
       func_00046F90(puVar1[0x1b],*(undefined4 *)puVar1[0x14],D_001E461C,puVar1[0x23],0x3f000000,0
                     );
       puVar2 = (undefined4 *)puVar1[0x13];
-      func_000A22B0(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+      anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
       break;
     }
     goto LAB_00002754;

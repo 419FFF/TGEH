@@ -562451,6 +562451,7 @@
   "func_0004D210": "chase_enemy_can_reach_player",
   "func_0004D320": "chase_enemy_update",
   "func_00052D00": "npc_patrol_update",
+  "func_000A22B0": "anim_play",
   "func_0010C50A": "MmFreeContiguousMemory",
   "func_0010F726": "ExQueryNonVolatileSetting",
   "func_0010F72C": "XcSHAFinal",

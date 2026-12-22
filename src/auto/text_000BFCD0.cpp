@@ -15,7 +15,7 @@ void _func_000BFCD0(void)
   int func_0009C590(...);
   int func_00088A50(...);
   int func_0009C7A0(...);
-  int func_000A22B0(...);
+  int anim_play(...);
   int func_000BF580(...);
   int func_000BF130(...);
   int func_00056C00(...);
@@ -112,7 +112,7 @@ void _func_000BFCD0(void)
       *((int *) (((char *) state) + 0xf8)) = D_00307DB4;
     {
       int *a = (int *) func_0009C7A0(object, (void *) 0x001D9A04, 0);
-      func_000A22B0(new_var, 1, a[0], a[1], a[2], 0x3e4ccccd);
+      anim_play(new_var, 1, a[0], a[1], a[2], 0x3e4ccccd);
     }
       *((int *) (((char *) state) + 0xf8)) = 0;
       func_000BF130();

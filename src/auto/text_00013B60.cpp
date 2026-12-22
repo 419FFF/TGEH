@@ -6,7 +6,7 @@ struct Vec13B60 { float x, y, z; };
 #pragma optimize("t", on)
 void func_00013B60(int p)
 {
- int func_0007E470(...), func_000A22B0(...), func_00047960(...), func_001100A0(...), func_0012F7A0(...), func_0012ECA0(...), func_000A2370(...), func_00110060(...), func_0009C7A0(...), func_0003F820(...);
+ int func_0007E470(...), anim_play(...), func_00047960(...), func_001100A0(...), func_0012F7A0(...), func_0012ECA0(...), func_000A2370(...), func_00110060(...), func_0009C7A0(...), func_0003F820(...);
  float func_0012EA60(...); char func_00012120(...);
  extern float D_001D27B8, D_001E461C;
  extern int g_player;
@@ -18,7 +18,7 @@ void func_00013B60(int p)
  if (!*(int*)(p+0x60)) func_0007E470(p);
  switch (*s) {
  case 0:
- v=(int*)s[2]; func_000A22B0(p+100,2,v[0],v[1],v[2],0x3e4ccccd); *s=1;
+ v=(int*)s[2]; anim_play(p+100,2,v[0],v[1],v[2],0x3e4ccccd); *s=1;
  case 1:
  if (*(float*)(s+10)<=D_001D27B8) {
  if (func_00047960(p,s+4,0,0,25,0)&1) *s=2;
@@ -39,7 +39,7 @@ void func_00013B60(int p)
  q=s+7; *(float*)q=x[0]-y[0]; s[8]=0; *(float*)(s+9)=x[2]-y[2];
  func_0012EA60(q); func_0012ECA0(q,0x43fa0000);
  }
- v=(int*)s[1]; func_000A22B0(p+100,1,v[0],v[1],v[2],0x3e4ccccd); *s=3;
+ v=(int*)s[1]; anim_play(p+100,1,v[0],v[1],v[2],0x3e4ccccd); *s=3;
  *(char*)(p+0x174)=0; return;
  case 3: break;
  default: goto done;
@@ -115,7 +115,7 @@ void func_00013FB0(int param_1)
   extern undefined D_0000FFFF;
   float func_00011D40(int);
   extern float D_001D280C;
-  int func_000A22B0(int, int, undefined4, undefined4, undefined4, int);
+  int anim_play(int, int, undefined4, undefined4, undefined4, int);
   int func_0004F290(...);
   int func_00056C00(...);
   int func_000A1F50(...);
@@ -214,7 +214,7 @@ _L00014079:
         if ((iVar5 == 6) || (iVar5 == 7) || (iVar5 == 2) || (iVar5 == 3) ||
             (iVar5 == 0 && piVar1[0x27] != 0x2f && piVar1[0x27] != 0x30)) {
           puVar2 = (undefined4 *)piVar1[6];
-          func_000A22B0(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+          anim_play(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
           *piVar1 = 0xc;
         }
         else if (iVar5 == 0 || iVar5 == 8 || iVar5 == 9)
@@ -255,14 +255,14 @@ LAB_00002600:
     iVar5 = func_000A1F50(piVar1[0x99]);
     if (iVar5 == 0) {
       puVar2 = (undefined4 *)piVar1[0x15];
-      func_000A22B0(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+      anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
       *piVar1 = 0;
       func_00056C00(param_1,piVar1 + 1);
     }
     break;
   case 2:
     puVar2 = (undefined4 *)piVar1[7];
-    func_000A22B0(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+    anim_play(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
     *piVar1 = 3;
   case 3:
     func_001100A0(*(undefined4 *)(param_1 + 0x2c),&local_78);
@@ -282,7 +282,7 @@ LAB_00002600:
     goto LAB_00002c5c;
   case 4:
     puVar2 = (undefined4 *)piVar1[0x96];
-    func_000A22B0(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0);
+    anim_play(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0);
     *piVar1 = 5;
     piVar1[0x9d] = 0;
     *(float *)(piVar1 + 0x58) = *(float *)piVar1[0x16] * *(float *)(piVar1[0x1b] + 0x600) * D_001D29D8;
@@ -307,7 +307,7 @@ LAB_00002600:
     piVar1[0x9d] = iVar5 + 1;
     if (iVar5 + 1 != 4) {
       puVar2 = (undefined4 *)piVar1[0x96];
-      func_000A22B0(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0);
+      anim_play(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0);
       break;
     }
     func_0004F290(param_1);
@@ -341,7 +341,7 @@ _L00014609:
       iVar5 = func_000A2370(param_1 + 100);
       if (iVar5 == 0) {
         puVar2 = (undefined4 *)piVar1[0x15];
-        func_000A22B0(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+        anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
       }
       iVar5 = func_0004F910(param_1,piVar1 + 1,piVar1[0x1b]);
       if (iVar5 == 2) {
@@ -383,7 +383,7 @@ LAB_00002c3a:
     break;
   case 8:
     puVar2 = (undefined4 *)piVar1[0x97];
-    func_000A22B0(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+    anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
     func_000204F0();
     piVar1[0x9b] = 0x3fc00000;
     func_0007C3F0(0x3fc00000,0xff00ff00,param_1,piVar1[0x9e]);
@@ -393,7 +393,7 @@ LAB_00002c3a:
     *(float *)(piVar1 + 0x9b) = fVar3;
     if (fVar3 > D_001D27B8) break;
     puVar2 = (undefined4 *)piVar1[0x98];
-    func_000A22B0(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+    anim_play(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
     func_0001E500();
     *piVar1 = 10;
 _L00014522:

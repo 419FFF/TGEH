@@ -89,7 +89,7 @@ void func_00110140(int, float *);
 void func_0010FF70(int, float *);
 char func_000F8580(int);
 void func_0009D500(void *);
-void func_000A22B0(void *, int, float, float, float, int);
+void anim_play(void *, int, float, float, float, int);
 void func_0002D030(void *);
 void func_000F61B0(int);
 void func_00110480(int, int, int);
@@ -269,7 +269,7 @@ void _func_000F63F0(void)
             func_00103990(k, 0);
             func_0009D500(D_00324948);
             q = func_0009C7A0(D_00324948, D_001D2968, 0);
-            func_000A22B0(D_00324948->sub64, 2, q[0], q[1], q[2], 0);
+            anim_play(D_00324948->sub64, 2, q[0], q[1], q[2], 0);
             func_0002D030(D_00324948);
             func_000F61B0(D_003248E8[0]->node);
             func_000F61B0(D_003248EC->node);

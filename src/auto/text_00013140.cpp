@@ -204,13 +204,13 @@ void func_00013470(int p)
 void func_000135A0(char *a)
 {
   int func_0009C7A0(...);
-  int func_000A22B0(...);
+  int anim_play(...);
   int func_00099E70(...);
   extern char D_001D2910;
   extern char D_001D28FC;
   unsigned int *new_var;
   unsigned int *p = (unsigned int *) func_0009C7A0(a, &D_001D2910, 0);
-  func_000A22B0(a + 100, 1, *(new_var = &p[0]), p[1], p[2], 0x3e4ccccd);
+  anim_play(a + 100, 1, *(new_var = &p[0]), p[1], p[2], 0x3e4ccccd);
   a[0x110] = 0;
   float *f = (float *) (a + 0x114);
   *f = ((float) (p[1] - (*new_var))) / (*((float *) (&p[2])));

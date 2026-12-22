@@ -368,7 +368,7 @@ void func_0002DA10(int a, char *s)
   float func_00047510(float, float);
   float func_0012E7B0(char *, char *);
   float func_0012E840(float *, float *);
-  void func_000A22B0(int, int, float, float, float, float);
+  void anim_play(int, int, float, float, float, float);
   void func_00059610(char *, float *);
   void func_00059630(char *, float, float *);
   void func_0011F270(int, float, float *, float *);
@@ -441,7 +441,7 @@ void func_0002DA10(int a, char *s)
       *(float *)(s + 0x33c) = v2[1];
       *(float *)(s + 0x340) = v2[2];
       if (a + 100)
-        func_000A22B0(a + 100, 2, **(float **)(s + 0x320), (*(float **)(s + 0x320))[1], (*(float **)(s + 0x320))[2], 0.1f);
+        anim_play(a + 100, 2, **(float **)(s + 0x320), (*(float **)(s + 0x320))[1], (*(float **)(s + 0x320))[2], 0.1f);
       break;
     }
     }
@@ -459,7 +459,7 @@ void func_0002DA10(int a, char *s)
     *(int *)(s + 0x330) = 0;
     *(int *)(s + 0x318) = 2;
     if (a + 100)
-      func_000A22B0(a + 100, 2, **(float **)(s + 0x320), (*(float **)(s + 0x320))[1], (*(float **)(s + 0x320))[2], 0.1f);
+      anim_play(a + 100, 2, **(float **)(s + 0x320), (*(float **)(s + 0x320))[1], (*(float **)(s + 0x320))[2], 0.1f);
     }
   case 2:
     {

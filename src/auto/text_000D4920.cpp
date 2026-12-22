@@ -68,16 +68,16 @@ void func_000D4DC0(void) {
 unsigned char func_000D4FB0(int param_1, int param_2, float param_3, float param_4, int param_5, int param_6) {
     extern float D_001D27B8;
     int func_0009C7A0(int, int, int);
-    void func_000A22B0(int, int, int, int, int, int);
+    void anim_play(int, int, unsigned int, unsigned int, int, int);
     double func_000A2310(int);
-    int __ftol2(...);
+    int func_0013E3F4(...);
     unsigned int *p = (unsigned int *)func_0009C7A0(*(int *)(param_1 + 4), param_2, 0);
-    if (p != *(unsigned int **)(param_1 + 0x90) && (double)param_3 > (double)D_001D27B8) {
+    if (p != *(unsigned int **)(param_1 + 0x90) && param_3 > D_001D27B8) {
         *(unsigned int **)(param_1 + 0x90) = p;
-        func_000A22B0(*(int *)(param_1 + 4) + 0x64, 1, p[0], p[0], p[2], param_6);
+        anim_play(*(int *)(param_1 + 4) + 0x64, 1, p[0], p[0], p[2], param_6);
         return 1;
     }
-    if ((double)param_3 >= (double)param_4) {
+    if (param_3 >= param_4) {
         double v = func_000A2310(*(int *)(param_1 + 4) + 0x64) + (char)param_6;
         unsigned int *c;
         if ((char)param_6 > 0) {
@@ -89,8 +89,8 @@ unsigned char func_000D4FB0(int param_1, int param_2, float param_3, float param
             if (v < (double)c[0])
                 v = (double)c[1];
         }
-        int r = (int)v;
-        func_000A22B0(*(int *)(param_1 + 4) + 0x64, 1, r, r, p[2], param_6);
+        unsigned int r = (unsigned int)v;
+        anim_play(*(int *)(param_1 + 4) + 0x64, 1, r, r, p[2], param_6);
         return 1;
     }
     return 0;
@@ -98,13 +98,13 @@ unsigned char func_000D4FB0(int param_1, int param_2, float param_3, float param
 
 void func_000D50D0(int self, int arg1, int arg2)
 {
-  int func_0009C7A0(...), func_000A22B0(...);
+  int func_0009C7A0(...), anim_play(...);
   int *p;
   int base = *(int *)(self + 4);
   p = (int *)func_0009C7A0(base, arg1, 0);
   if (p != *(int **)(self + 0x90)) {
     *(int **)(self + 0x90) = p;
-    func_000A22B0(base + 0x64, arg2, p[0], p[1], p[2], 0x3e4ccccd);
+    anim_play(base + 0x64, arg2, p[0], p[1], p[2], 0x3e4ccccd);
   }
 }
 
@@ -224,25 +224,30 @@ bool func_000D53E0(int *param_1,unsigned int param_2,char *out)
 void func_000D5450(int param_1, float *param_2)
 {
   extern int D_00313B60;
-  extern void func_00110060(int, char*);
-  extern void func_0012F310(char*, char*);
-  extern void func_0012F730(float*, int, char*);
+  float new_var2;
+  extern void func_00110060(int, char *);
+  extern void func_0012F310(char *, char *);
+  extern void func_0012F730(float *, int, char *);
   extern float D_001D27B0;
-  float s[2];
+  float sx;
+  float sy;
   float v[3];
   int obj;
+  float k;
   __declspec(align(16)) char m1[64];
+  float new_var;
   __declspec(align(16)) char m2[64];
-
   obj = D_00313B60;
   func_00110060(obj, m1);
   func_0012F310(m2, m1);
-  s[0] = *(float *)(obj + 0xe4);
-  s[1] = *(float *)(obj + 0xe8);
+  new_var = v[1];
+  new_var2 = sx;
+  sx = *((float *) (obj + 0xe4));
+  sy = *((float *) (obj + 0xe8));
   func_0012F730(v, param_1, m2);
-  v[2] = D_001D27B0 / v[2];
-  param_2[0] = v[0] * v[2] * s[0] * 640.0f;
-  param_2[1] = v[1] * v[2] * s[1] * 480.0f;
+  k = D_001D27B0 / v[2];
+  param_2[0] = ((v[0] * k) * new_var2) * 640.0f;
+  param_2[1] = ((k * new_var) * sy) * 480.0f;
 }
 
 void func_000D54E0(int p, int a, int b) {
@@ -270,7 +275,7 @@ void func_000D54E0(int p, int a, int b) {
 
 void func_000D56C0(int a, int b)
 {
-  int func_0009C7A0(...), func_000A22B0(...);
+  int func_0009C7A0(...), anim_play(...);
   float func_000A2310(int);
   extern int D_0031B914;
   extern int D_0031B9A0;
@@ -280,11 +285,63 @@ void func_000D56C0(int a, int b)
   float f;
   if (p != (int *)D_0031B9A0) {
     D_0031B9A0 = (int)p;
-    func_000A22B0(base + 0x64, 1, p[0], p[1], p[2], 0x3e4ccccd);
+    anim_play(base + 0x64, 1, p[0], p[1], p[2], 0x3e4ccccd);
   }
   f = func_000A2310(D_0031B914 + 0x64);
   if (f >= (float)(unsigned int)((int *)D_0031B9A0)[1])
     D_0031B9B0 = b;
+}
+
+extern "C" void func_000D5750(char c)
+{
+  extern char D_0031E4E0;
+  extern char D_0031D530[];
+  extern char D_0031BD00[][14][0x90];
+  extern char *D_001E5380[];
+  extern char D_0031BBC0[];
+  extern char D_0031BB90[];
+  extern int D_0031BB84;
+  void func_0012E700(char *, char *, char *);
+  void func_0012E620(char *, char *, char *);
+  void func_000D5170(char *, int);
+  void func_00110000(int);
+  char buf[16];
+  if (D_0031E4E0 == 3) func_0012E700(buf, D_0031BBC0, D_0031D530);
+  else func_0012E700(buf, D_0031BBC0, D_0031BD00[0][D_001E5380[D_0031E4E0][6] + D_0031E4E0 * 14]);
+  if (c == 3) func_0012E620(D_0031BBC0, buf, D_0031D530);
+  else func_0012E620(D_0031BBC0, buf, D_0031BD00[c][D_001E5380[c][6]]);
+  func_000D5170(D_0031BB90, D_0031BB84);
+  func_00110000(D_0031BB84);
+  D_0031E4E0 = c;
+}
+
+void func_000D5810(void)
+{
+  extern char D_0031E4E0;
+  extern int D_00307D08;
+  extern int D_00313AD0;
+  extern int D_0031B9D0;
+  extern char D_001DAE60;
+  extern char D_001DAE54;
+  extern char D_0031BCA0[];
+  int func_001031C0(...);
+  int func_00103990(...);
+  short d;
+  int base;
+  char i;
+
+  if (D_0031E4E0 >= 3) return;
+  base = *(int *)(D_00307D08 + 0x10);
+  d = *(short *)(base + D_00313AD0 * 0x18 + 0x10);
+  if (d == 0)
+    d = *(short *)(base + 0x100) - *(short *)(base + 0x118);
+  if (d > 0)
+    func_00103990(func_001031C0(D_0031B9D0, &D_001DAE60), 0);
+  if (d < 0)
+    func_00103990(func_001031C0(D_0031B9D0, &D_001DAE54), 0);
+  i = D_0031E4E0;
+  d = (D_0031BCA0[i] + d + 10) % 10;
+  D_0031BCA0[i] = (char)d;
 }
 
 extern int D_0031B914;
@@ -293,7 +350,7 @@ extern int D_0031B9B0;
 extern float D_001D290C;
 
 extern int func_0009C7A0(int, int, int);
-extern void func_000A22B0(int, int, int, int, int, int);
+extern void anim_play(int, int, int, int, int, int);
 extern float func_000A2310(int);
 
 extern int D_00313B60;

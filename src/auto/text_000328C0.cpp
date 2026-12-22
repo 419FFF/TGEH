@@ -29,7 +29,7 @@ void func_000328C0(int object, int *state)
     void func_0002E000(int *, float *, float *, float, int);
     void func_00110000(int);
     int func_0009C7A0(int, void *, int);
-    void func_000A22B0(int, int, int, int, int, unsigned int);
+    void anim_play(int, int, int, int, int, unsigned int);
     void func_000ECB20(int, float, float);
 
     __m128 alignment = _mm_setzero_ps();
@@ -45,9 +45,8 @@ void func_000328C0(int object, int *state)
         values[0x26] = (double)values[0xc4] * values[0xc6];
         values[0x28] = (double)values[0xc5] * values[0xc6];
     }
-    double vertical = (double)D_001E461C * D_001D39B4;
     memset(query, 0, sizeof(query));
-    vertical = values[0x27] - vertical;
+    double vertical = values[0x27] - (double)D_001E461C * D_001D39B4;
     values[0x27] = vertical;
     query[0] = 0x15b;
     if (vertical < D_001D3B18)
@@ -150,7 +149,7 @@ void func_000328C0(int object, int *state)
     if (*(char *)(state + 199)) {
         func_00110000(*(int *)(object + 0x2c));
         int *animation = (int *)func_0009C7A0(object, &D_001D4008, 0);
-        func_000A22B0(object + 0x64, 1, animation[0], animation[1], animation[2], 0);
+        anim_play(object + 0x64, 1, animation[0], animation[1], animation[2], 0);
         state[0] = 0xc;
         func_000ECB20(0, 60.0f, 0.2f);
         return;

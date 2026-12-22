@@ -262,7 +262,7 @@ void func_0004F310(int obj, int *st)
   float func_00011D40(...);
   int func_00028B40(...);
   int func_000120B0(...);
-  int func_000A22B0(...);
+  int anim_play(...);
   int func_000A22D0(...);
   int lo, hi;
   int loc[8];
@@ -335,7 +335,7 @@ void func_0004F310(int obj, int *st)
       x = 0x3e4ccccd;
       if (!*(char *)((int)st + 0x96))
         x = 0;
-      func_000A22B0(obj + 0x64, 1, q[0], q[1], q[2], x);
+      anim_play(obj + 0x64, 1, q[0], q[1], q[2], x);
       st[0x26] = hi;
       diff = q[1] - q[0];
       f = (float)diff;

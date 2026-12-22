@@ -29,7 +29,7 @@ void __cdecl _func_000397C0(int a, int *p)
     extern char _D_001D44C4, _D_001D44B4, _D_001D44A4, _D_001D4490;
     extern unsigned char _D_0031151C, _D_00311512;
     extern char __cdecl _func_000B5650(int);
-    extern void __cdecl _func_000A22B0(int, int, int, int, int, int);
+    extern void __cdecl anim_play(int, int, int, int, int, int);
     extern void __cdecl _func_000A4010(int);
     extern char __cdecl _func_00011D20(int);
     extern void __cdecl _func_000ECB20(int, int, int);
@@ -42,7 +42,7 @@ void __cdecl _func_000397C0(int a, int *p)
                   : func_001031C0(g_player, &_D_001D44A4), 0);
     if (_func_000B5650(0xc)) {
         q = (int *)func_0009C7A0(a, &_D_001D4490, 0);
-        _func_000A22B0(a + 100, 1, q[0], q[1], q[2], 0x3e4ccccd);
+        anim_play(a + 100, 1, q[0], q[1], q[2], 0x3e4ccccd);
         _func_000A4010(_D_0031151C - 1);
         p[0] = 0x4d;
         return;
@@ -59,7 +59,7 @@ void __cdecl _func_000397C0(int a, int *p)
         return;
     }
     q = (int *)func_0009C7A0(a, &_D_001D4490, 0);
-    _func_000A22B0(a + 100, 1, q[0], q[1], q[2], 0x3e4ccccd);
+    anim_play(a + 100, 1, q[0], q[1], q[2], 0x3e4ccccd);
     if (_D_00313B54 == 5 || *((char *)p + 0x410) != 0)
         _func_0008BDC0(1, p[0x105]);
     else
@@ -101,7 +101,7 @@ extern "C" void func_00039960(int param_1, int *param_2)
   func_00039140(param_1, param_2);
 }
 
-extern "C" void func_000A22B0(int, int, int, int, int, int);
+extern "C" void anim_play(int, int, int, int, int, int);
 extern "C" int func_00103210(void *);
 extern int D_00307CFC;
 extern char D_001D44E0;
@@ -117,7 +117,7 @@ void func_000399F0(int param_1, int param_2)
   }
   else {
     int *p = (int *)func_0009C7A0(param_1, &D_001D44E0, 0);
-    func_000A22B0(param_1 + 100, 2, p[0], p[1], p[2], 0x3e4ccccd);
+    anim_play(param_1 + 100, 2, p[0], p[1], p[2], 0x3e4ccccd);
   }
   *(int *)(param_2 + 0x310) = 0;
   *(float *)(param_2 + 0x31c) = D_00307DB4 + D_001D31C8;
@@ -179,7 +179,7 @@ void func_00039C70(int p, int q)
   int *r;
   float v;
   r = (int *) func_0009C7A0(p, &D_001D3550, 0);
-  func_000A22B0(p + 100, 1, r[0], r[1], r[2], 0x3e4ccccd);
+  anim_play(p + 100, 1, r[0], r[1], r[2], 0x3e4ccccd);
   *((int *) (q + 0x318)) = 0;
   *((int *) (q + 0x31c)) = 0x3e99999a;
   v = *func_0009C7A0(p, &D_001D3314, 0);
@@ -424,7 +424,7 @@ void func_0003A630(int p, int q)
   extern unsigned char D_001D450C;
   extern float D_002EE848, D_002EE84C, D_002EE850;
   int *r = (int *) func_0009C7A0(p, &D_001D450C, 0);
-  func_000A22B0(p + 0x64, 2, r[0], r[1], r[2], 0x3e4ccccd);
+  anim_play(p + 0x64, 2, r[0], r[1], r[2], 0x3e4ccccd);
   *(int *)(q + 0x314) = 0;
   float x = D_002EE848;
   float x2 = D_002EE848;

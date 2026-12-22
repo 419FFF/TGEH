@@ -78,7 +78,7 @@ void func_000C1E50(void)
     void func_000480E0(int, int);
     int func_000A2370(int);
     int func_000C1E00(int *);
-    void func_000A22B0(int, int, float, float, float, float);
+    void anim_play(int, int, float, float, float, float);
     void func_000A1D10(int, int, float, float, float, float);
     void func_00115170(int, int, void *);
     void func_0012E6D0(void *, void *, void *);
@@ -171,7 +171,7 @@ void func_000C1E50(void)
         else
             SF(0x2c8) = func_00131760() + D_00307DB4 + D_001D29F4;
         g = (float *)func_0009C7A0(obj, D_001D2ACC, 0);
-        func_000A22B0(obj + 0x64, 2, g[0], g[1], k * g[2], 0.2f);
+        anim_play(obj + 0x64, 2, g[0], g[1], k * g[2], 0.2f);
         func_000A1D10(s[0xb1], 2, g[0], g[1], k * g[2], 0.2f);
         *(int *)s[0xb3] = 1;
         i = 0;
@@ -218,7 +218,7 @@ void func_000C1E50(void)
         return;
     case 6:
         g = (float *)func_0009C7A0(obj, D_001D4DDC, 0);
-        func_000A22B0(obj + 0x64, 1, g[0], g[1], g[2], 0.2f);
+        anim_play(obj + 0x64, 1, g[0], g[1], g[2], 0.2f);
         func_000A1D10(s[0xb1], 1, g[0], g[1], g[2], 0.2f);
         s[0] = 7;
         return;
@@ -260,7 +260,7 @@ void func_000C1E50(void)
         }
         D_00314EF0 = SI(0x2c8);
         D_001E48B4 = ((float)s[1] + D_001D31D0) * D_001D9788 * (D_001E48B0 - D_001E48AC) + D_001E48AC;
-        func_000A22B0(obj + 0x64, 1, g[0], g[1], D_001E48B4 * g[2], 0.2f);
+        anim_play(obj + 0x64, 1, g[0], g[1], D_001E48B4 * g[2], 0.2f);
         func_000A1D10(s[0xb1], 1, g[0], g[1], D_001E48B4 * g[2], 0.2f);
         return;
     case 9:
@@ -311,7 +311,7 @@ void func_000C1E50(void)
         if (SB(0x2d4)) {
             func_00115170(OI(0x98), 0, m3);
             g = (float *)func_0009C7A0(obj, D_001D2968, 0);
-            func_000A22B0(obj + 0x64, 1, g[0], g[0], 0, 0);
+            anim_play(obj + 0x64, 1, g[0], g[0], 0, 0);
             func_000A1D10(s[0xb1], 1, g[0], g[0], 0, 0);
             func_00115170(OI(0x98), 0, m4);
             func_0012E6D0(v58, m4 + 12, m3 + 12);
@@ -349,7 +349,7 @@ void func_000C1E50(void)
         return;
     case 0xa:
         g = (float *)func_0009C7A0(obj, D_001D2968, 0);
-        func_000A22B0(obj + 0x64, 2, g[0], g[1], g[2], 0.2f);
+        anim_play(obj + 0x64, 2, g[0], g[1], g[2], 0.2f);
         func_000A1D10(s[0xb1], 1, g[0], g[1], g[2], 0.2f);
         SI(0x2c8) = 0;
         s[0] = 0xb;
@@ -371,7 +371,7 @@ void func_000C1E50(void)
     case 0xc:
         func_00056D50(obj, s + 2);
         g = (float *)func_0009C7A0(obj, D_001D9B18, 0);
-        func_000A22B0(obj + 0x64, 1, g[0], g[1], g[2], 0.2f);
+        anim_play(obj + 0x64, 1, g[0], g[1], g[2], 0.2f);
         func_000A1D10(s[0xb1], 1, g[0], g[1], g[2], 0.2f);
         SF(0x2c8) = D_00307DB4;
         s[0] = 0xd;

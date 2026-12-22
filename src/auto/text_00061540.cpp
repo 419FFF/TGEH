@@ -63,7 +63,7 @@ void _func_00061650(int a, int b, int c, int d)
     extern void func_0002D7B0(int, int);
     extern void func_00110060(int, void *);
     extern int *func_0009C7A0(int, void *, int);
-    extern void func_000A22B0(int, int, int, int, int, int);
+    extern void anim_play(int, int, int, int, int, int);
     extern void func_0005CCC0(int);
     extern void func_00060ED0(void);
     unsigned int n;
@@ -77,7 +77,7 @@ void _func_00061650(int a, int b, int c, int d)
         func_0002D7B0(g_player, 0);
         func_00110060(*(int *)(g_player + 0x2c), &D_002EEF90);
         p = func_0009C7A0(g_player, &D_001D2968, 0);
-        func_000A22B0(g_player + 100, 2, p[0], p[1], p[2], 0);
+        anim_play(g_player + 100, 2, p[0], p[1], p[2], 0);
         n = D_002EEF80;
     }
     e = &D_002EEFF8[n];

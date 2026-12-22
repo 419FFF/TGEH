@@ -208,7 +208,7 @@ void func_00040390(int param_1)
   int func_0002D030(...);
   extern int D_00307D0C, D_002EEEE4, D_002EEEB8;
   int func_0009C7A0(...);
-  int func_000A22B0(...);
+  int anim_play(...);
   extern char D_00307D6C, D_002EDCD0, D_002EE758;
   int func_0009C6A0(...);
   int func_00089320(...);
@@ -289,7 +289,7 @@ void func_00040390(int param_1)
   D_002EEEE4 = 0;
   D_002EEEB8 = 0;
   r = (int *)func_0009C7A0(param_1, &D_001D2968, 0);
-  func_000A22B0(param_1 + 100, 1, r[0], r[1], r[2], 0);
+  anim_play(param_1 + 100, 1, r[0], r[1], r[2], 0);
   D_00307D6C = 0;
   D_002EDCD0 = 0;
   r = (int *)func_0009C7A0(param_1, &D_001D4C58, 0);

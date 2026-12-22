@@ -235,7 +235,7 @@ void func_000A2070(int param_1, char param_2)
   func_00131990(&_D_001D29C7);
 }
 
-bool _func_000A21A0(int p){bool _func_00124F50(int);unsigned int i;bool seen=false;for(i=0;i<*(unsigned short*)(p+0xc);i++){int *a=*(int**)(p+0x10)+i*2;int x=*a;if(x){bool ok;seen=true;switch(*(int*)(a[1]+0x14)){case 1:ok=_func_00124F50(x);break;case 2:ok=_func_00124F50(x);break;case 3:ok=_func_00124F50(x);break;case 5:ok=_func_00124F50(x);break;default:continue;}if(!ok)return false;}}return seen;}
+bool _func_000A21A0(int p){bool _func_00124F50(int);unsigned int i;bool seen=false;bool ok;for(i=0;i<*(unsigned short*)(p+0xc);i++){int *a=*(int**)(p+0x10)+i*2;int x=*a;if(x){seen=true;switch(*(int*)(a[1]+0x14)){case 1:ok=_func_00124F50(x);goto chk;case 2:ok=_func_00124F50(x);goto chk;case 3:ok=_func_00124F50(x);goto chk;case 5:ok=_func_00124F50(x);chk:if(!ok)return false;break;}}}return seen;}
 
 int func_000A2230(undefined4 *param_1, undefined4 param_2)
 {
@@ -272,7 +272,7 @@ int _func_000A2270(undefined4 *param_1, undefined4 param_2)
   return 0;
 }
 
-void _func_000A22B0(int *p, int a, int b, int c, int d, int e) { int _func_000A1D10(int, int, int, int, int, int); int x=p[6]; if(!x)return; p[6]=p[7]; p[7]=x; _func_000A1D10(p[6], a, b, c, d, e); }
+void anim_play(int *p, int a, int b, int c, int d, int e) { int _func_000A1D10(int, int, int, int, int, int); int x=p[6]; if(!x)return; p[6]=p[7]; p[7]=x; _func_000A1D10(p[6], a, b, c, d, e); }
 
 void _func_000A22D0(int param_1)
 {

@@ -23,7 +23,7 @@ extern void func_00110060(int, void *);
 extern void func_0012F7A0(void *, int);
 extern float func_00131760(void);
 extern int func_00131310(void);
-extern void func_000A22B0(int, int, float, float, float, float);
+extern void anim_play(int, int, float, float, float, float);
 extern int func_000A2370(int);
 extern char func_0004F1D0(int);
 extern void func_0004F290(int);
@@ -95,7 +95,7 @@ void _func_00051E50(int object, int q) {
         QF(0x154) = func_00131760() * QF(0x78) + QF(0x7c);
         QI(0x98) = 0x12;
         p = *(float **)(q + 0x4);
-        func_000A22B0(object + 0x64, 2, p[0], p[1], p[2], 0.2f);
+        anim_play(object + 0x64, 2, p[0], p[1], p[2], 0.2f);
         *(int *)(Q68 + 0x600) = 0;
     case 0x12:
         if ((flags & 3) && func_0004F1D0(object)) {
@@ -129,7 +129,7 @@ void _func_00051E50(int object, int q) {
         break;
     case 0x14:
         p = *(float **)(q + 0x14);
-        func_000A22B0(object + 0x64, 1, p[0], p[1], p[2], 0.2f);
+        anim_play(object + 0x64, 1, p[0], p[1], p[2], 0.2f);
         QI(0x98) = 0x15;
     case 0x15:
         if (func_000A2370(object + 0x64) == 0)
@@ -137,7 +137,7 @@ void _func_00051E50(int object, int q) {
         break;
     case 0x16:
         p = *(float **)(q + 0x50);
-        func_000A22B0(object + 0x64, 2, p[0], p[1], p[2], 0.2f);
+        anim_play(object + 0x64, 2, p[0], p[1], p[2], 0.2f);
         func_00046EB0(Q68, **(float **)(q + 0x54), D_001E461C, QI(0x88), 0.5f, &v);
         QI(0x98) = 0x17;
     case 0x17:
@@ -145,7 +145,7 @@ void _func_00051E50(int object, int q) {
         flag2 = 1;
         if (func_000A2370(object + 0x64) == 0) {
             p = *(float **)(q + 0x50);
-            func_000A22B0(object + 0x64, 2, p[0], p[1], p[2], 0.0f);
+            anim_play(object + 0x64, 2, p[0], p[1], p[2], 0.0f);
         }
         if (func_000471B0(Q68, (void *)(q + 0x138), 0)) {
             if (*(char *)(q + 0x95) && QF(0x164) <= D_001D27B8 && (flags & 0x40)) {
@@ -248,13 +248,13 @@ void _func_00051E50(int object, int q) {
         *(int *)(Q68 + 0x5fc) = 0;
         if (func_000A2370(object + 0x64) == 0) {
             p = *(float **)(q + 0x48);
-            func_000A22B0(object + 0x64, 2, p[0], p[1], p[2], 0.2f);
+            anim_play(object + 0x64, 2, p[0], p[1], p[2], 0.2f);
         }
         func_0004ECC0(object, q);
         break;
     case 0x18:
         p = *(float **)(q + 0x18);
-        func_000A22B0(object + 0x64, 1, p[0], p[1], p[2], 0.2f);
+        anim_play(object + 0x64, 1, p[0], p[1], p[2], 0.2f);
         QI(0x98) = 0x19;
         *(int *)(Q68 + 0x600) = 0;
         break;
@@ -274,7 +274,7 @@ void _func_00051E50(int object, int q) {
                 break;
             }
             p = *(float **)(q + 0x50);
-            func_000A22B0(object + 0x64, 2, p[0], p[1], p[2], 0.2f);
+            anim_play(object + 0x64, 2, p[0], p[1], p[2], 0.2f);
             QI(0x98) = 0x17;
             break;
         }
@@ -285,7 +285,7 @@ void _func_00051E50(int object, int q) {
         p = *(float **)(q + 0x30);
         if (QI(0x34) && (func_00131310() & 1))
             p = *(float **)(q + 0x34);
-        func_000A22B0(object + 0x64, 1, p[0], p[1], *(float *)(Q68 + 0x600) * p[2], 0.1f);
+        anim_play(object + 0x64, 1, p[0], p[1], *(float *)(Q68 + 0x600) * p[2], 0.1f);
         QI(0x98) = 0x1f;
         if (*(float *)(Q68 + 0x600) < D_001D37D0)
             *(float *)(Q68 + 0x600) = 0.85f;
@@ -301,7 +301,7 @@ void _func_00051E50(int object, int q) {
             *(Vec3_51E50 *)(q + 0x138) = w;
         if (func_000A2370(object + 0x64) == 0) {
             p = *(float **)(q + 0x50);
-            func_000A22B0(object + 0x64, 2, p[0], p[1], p[2], 0.1f);
+            anim_play(object + 0x64, 2, p[0], p[1], p[2], 0.1f);
             QI(0x98) = 0x17;
         }
         break;
@@ -327,7 +327,7 @@ void _func_00051E50(int object, int q) {
             *(char *)(object + 0x175) = 0;
             QI(0x98) = 0x16;
             p = *(float **)(q + 0x4);
-            func_000A22B0(object + 0x64, 1, p[0], p[1], p[2], 0.2f);
+            anim_play(object + 0x64, 1, p[0], p[1], p[2], 0.2f);
         }
         break;
     case 0x81:
@@ -342,7 +342,7 @@ void _func_00051E50(int object, int q) {
     case 0x22:
         if (func_000A2370(object + 0x64) == 0) {
             p = *(float **)(q + 0x48);
-            func_000A22B0(object + 0x64, 2, p[0], p[1], p[2], 0.1f);
+            anim_play(object + 0x64, 2, p[0], p[1], p[2], 0.1f);
         }
         if (func_0004F750(object, q))
             QI(0x98) = 0x1a;

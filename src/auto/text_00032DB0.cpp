@@ -22,7 +22,7 @@ void func_0002D030(...);
    extern void __cdecl func_000A1D10(int,int,int,int,int,int);
    extern void __cdecl func_00115170(int,int,void*);
    extern void __cdecl func_000A1F10(int,float);
-   extern void __cdecl func_000A22B0(int,int,int,int,int,int);
+   extern void __cdecl anim_play(int,int,int,int,int,int);
    extern void __cdecl func_00011CB0(void*,void*);
    extern void __cdecl func_00110060(int,void*);
    int *p;
@@ -39,7 +39,7 @@ void func_0002D030(...);
      func_000A1F10(*(int *)(param_1+0x84),(float)*(unsigned short *)(param_1+0x8c));
    }
    p=(int*)func_0009C7A0(param_1,&D_001D3DE0,0);
-   func_000A22B0(param_1+100,2,p[0],p[1],p[2],0x3f000000);
+   anim_play(param_1+100,2,p[0],p[1],p[2],0x3f000000);
    func_00011CB0((void*)(param_2+0x310),(void*)(param_2+0x410));
    func_00011CB0((void*)(param_2+0x10),(void*)(param_2+0x410));
    *(int *)(param_2+0x350)=0;

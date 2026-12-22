@@ -22,7 +22,7 @@ void _func_000498E0(int param_1)
   int func_000475E0(int, int *, int *, float, int);
   int *func_0009C7A0(...);
   extern char D_001D2DB4[], D_001D4C84[], D_001D4EB4[];
-  int func_000A22B0(int, int, int, int, int, int);
+  int anim_play(int, int, int, int, int, int);
   extern float D_001E461C, D_001D4EC0;
   int func_0012ED20(int *, int *, float);
   int func_0012E590(...);
@@ -116,7 +116,7 @@ void _func_000498E0(int param_1)
     puVar4 = func_0009C7A0(param_1, D_001D2DB4, 0);
     edi[0x98] = *puVar4;
     puVar4 = func_0009C7A0(param_1, D_001D4C84, 0);
-    func_000A22B0(param_1 + 100, 2, puVar4[0], puVar4[1], puVar4[2], 0x3e4ccccd);
+    anim_play(param_1 + 100, 2, puVar4[0], puVar4[1], puVar4[2], 0x3e4ccccd);
   case 2:
     ft = D_001E461C * *(float *)&edi[0x98] + *(float *)&edi[0x97];
     *(float *)&edi[0x97] = ft;

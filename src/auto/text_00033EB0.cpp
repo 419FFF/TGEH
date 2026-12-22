@@ -165,7 +165,7 @@ void _func_00034360(Obj34360 *o, Ctl34360 *c)
   unsigned *_func_0009C7A0(...);
   void _func_000A1D10(...);
   long double _func_000A2310(...);
-  void _func_000A22B0(...);
+  void anim_play(...);
   void _func_000A2350(...);
   void _func_00110060(...);
   unsigned _func_00131310();
@@ -213,10 +213,10 @@ void _func_00034360(Obj34360 *o, Ctl34360 *c)
   }
   t = (float)((float)(p[1] - p[0]) * t + (float)p[0]);
   if ((int)o == D_00307D00 && (c->c310 == 0 || st == 0)) {
-    if (c->c310 == 0) _func_000A22B0(o->sub, 2, p[0], p[1], p[2], 0);
-    else _func_000A22B0(o->sub, 2, p[0], p[1], p[2], 0x3dcccccd);
+    if (c->c310 == 0) anim_play(o->sub, 2, p[0], p[1], p[2], 0);
+    else anim_play(o->sub, 2, p[0], p[1], p[2], 0x3dcccccd);
   } else {
-    _func_000A22B0(o->sub, 2, p[0], p[1], p[2], 0x3e4ccccd);
+    anim_play(o->sub, 2, p[0], p[1], p[2], 0x3e4ccccd);
     _func_000A2350(o->sub, t);
   }
   c->c310 = st;

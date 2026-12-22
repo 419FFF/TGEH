@@ -35,7 +35,7 @@ float func_0004EF90(int);
 float func_00012070(float, float);
 char func_0004F1D0(int);
 void func_0004F290(int);
-void func_000A22B0(int, int, int, int, int, float);
+void anim_play(int, int, int, int, int, float);
 float func_000A2310(int);
 int func_000A2370(int);
 void func_000124E0(int, void *, int, float);
@@ -327,7 +327,7 @@ void _func_0004A580(int a)
             *s = 11;
         } else {
             int *v = (int *)s[0xc];
-            func_000A22B0(a + 0x64, 1, v[0], v[1], v[2], 0.2f);
+            anim_play(a + 0x64, 1, v[0], v[1], v[2], 0.2f);
             *s = 14;
         }
         break;
@@ -469,7 +469,7 @@ void _func_0004A580(int a)
         func_000A1D10(s[0x11], 2, 0, 0xFFFF, 24.0f, 0.2f);
     } else {
         int *v = (int *)s[0xa];
-        func_000A22B0(a + 0x64, 1, v[0], v[1], v[2], 0.2f);
+        anim_play(a + 0x64, 1, v[0], v[1], v[2], 0.2f);
         *s = 15;
         func_000120B0(q, -1.0f, 1, 1);
         s[0x20] = *(int *)s[0xe];

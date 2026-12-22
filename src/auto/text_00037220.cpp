@@ -11,7 +11,7 @@ extern float D_001D35A4;
 int func_00110300(int, void*, int);
 int func_00110330(int, int);
 V3* func_0009C7A0(int, void*, int);
-int func_000A22B0(void*, int, int, int, int, int);
+int anim_play(void*, int, int, int, int, int);
 int func_00092240(int);
 int func_0012F7A0(void*, void*);
 char func_00037190(void*);
@@ -34,8 +34,9 @@ void func_00037220(int a, int* s)
     int* p;
     int n;
     int v;
-    s[0xcb] = 0; s[0xcc] = 0; s[0xcd] = 0; s[0xce] = 0; s[0xcf] = 0;
-    s[0xd0] = 0; s[0xd1] = 0; s[0xd2] = 0; s[0xd3] = 0; s[0xd4] = 0;
+    float *z = (float *)(s + 0xcb);
+    z[0] = 0.0f; z[1] = 0.0f; z[2] = 0.0f; z[3] = 0.0f; z[4] = 0.0f;
+    z[5] = 0.0f; z[6] = 0.0f; z[7] = 0.0f; z[8] = 0.0f; z[9] = 0.0f;
     s[200] = s[0x104];
     v = func_00110300(*(int*)(a + 0x2c), &D_001D3BC4, 0);
     s[0xca] = v;
@@ -47,7 +48,7 @@ void func_00037220(int a, int* s)
         V3* t = func_0009C7A0(a, &D_001D439C, 0);
         s[0xe7] = t->x; s[0xe8] = t->y; s[0xe9] = t->z;
         t = func_0009C7A0(a, &D_001D4380, 0);
-        func_000A22B0((char*)a + 100, 2, t->x, t->y, t->z, 0);
+        anim_play((char*)a + 100, 2, t->x, t->y, t->z, 0);
         s[200] = 6;
         *(char*)(s + 0xe6) = 0;
         *((char*)s + 0x399) = 0;
@@ -65,12 +66,12 @@ void func_00037220(int a, int* s)
     case 1: {
         V3* t = func_0009C7A0(a, &D_001D4364, 0);
         s[0xc9] = 0;
-        func_000A22B0((char*)a + 100, 1, t->x, t->y, t->z, 0x3e4ccccd);
+        anim_play((char*)a + 100, 1, t->x, t->y, t->z, 0x3e4ccccd);
         s[200] = 2;
         pos.x = *(int*)(a + 0xe8); pos.y = *(int*)(a + 0xec); pos.z = *(int*)(a + 0xf0);
         b.obj = 0; b.vec = 0; b.dist = 62500.0f;
         func_0012F7A0(&pos, s + 4);
-        n = 0;
+        *(float *)&n = 0.0f;
         if (D_002EE754 != 0) {
             p = D_002EDDF0;
             do {
@@ -83,7 +84,7 @@ void func_00037220(int a, int* s)
                         dd = func_0012E870(&pos, &d);
                         if (dd < b.dist) {
                             b.dist = dd;
-                            b.vec = 0;
+                            *(float *)&b.vec = 0.0f;
                             b.obj = o;
                         }
                     }
@@ -95,7 +96,7 @@ void func_00037220(int a, int* s)
                         dd = func_0012E870(&pos, &e);
                         if (dd < b.dist) {
                             b.dist = dd;
-                            b.vec = 0;
+                            *(float *)&b.vec = 0.0f;
                             b.obj = o;
                         }
                     }

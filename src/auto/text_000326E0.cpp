@@ -53,7 +53,7 @@ void _func_000326E0(int a, int b)
 void func_000327D0(int p, int q)
 {
   extern int __cdecl func_0009C7A0(int, void *, int);
-  extern void __cdecl func_000A22B0(int, int, int, int, int, unsigned int);
+  extern void __cdecl anim_play(int, int, int, int, int, unsigned int);
   extern float __cdecl func_0012E910(void *);
   extern void __cdecl func_0012EC80(void *, float);
   extern unsigned char D_001D3FF0;
@@ -67,7 +67,7 @@ void func_000327D0(int p, int q)
   unsigned int *new_var;
   register int zero = 0;
   unsigned int *r = (unsigned int *) func_0009C7A0(p, &D_001D3FF0, zero);
-  func_000A22B0(0x64 + p, 2, r[0], r[1], r[2], 0x3e4ccccd);
+  anim_play(0x64 + p, 2, r[0], r[1], r[2], 0x3e4ccccd);
   unsigned int a = *((unsigned int *) (q + 0x98));
   unsigned int b = *((unsigned int *) (q + 0xa0));
   *((unsigned int *) (q + 0x310)) = a;

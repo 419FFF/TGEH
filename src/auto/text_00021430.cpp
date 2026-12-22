@@ -105,7 +105,7 @@ void func_00021900(int o)
 {
  extern char D_001D2940, D_001D3314, D_001D2A30, D_001D2AA4, D_001D3304, D_001D32F4, D_001D32E4, D_001D32D8, D_001D32CC; extern int D_00307D10;
  int *func_00116A90(...); int func_00110060(...); float func_00047510(...); int func_0012F7A0(...); int *func_0009CD40(...); int *func_0009C7A0(...);
- int func_00048720(...); int func_00048820(...); int func_00045CC0(...); float func_0012EA60(...); int func_000A22B0(...); int func_001313C0(...); int func_00110300(...);
+ int func_00048720(...); int func_00048820(...); int func_00045CC0(...); float func_0012EA60(...); int anim_play(...); int func_001313C0(...); int func_00110300(...);
  int *s; float *f; __declspec(align(16)) int m[19]; int v[3]; int w[3]; int x[3]; int *q; int *p; int k; int r;
  s = func_00116A90(0x8c, 1, 1);
  *(int **)(o + 0x110) = s;
@@ -148,7 +148,7 @@ void func_00021900(int o)
  s[4] = x[0]; s[5] = x[2];
  q = func_0009C7A0(o, &D_001D32E4, 0);
  if (q) k = *q; else k = 0x41c00000;
- func_000A22B0(o + 0x64, 2, 0, 0xFFFF, k, 0);
+ anim_play(o + 0x64, 2, 0, 0xFFFF, k, 0);
  q = func_0009C7A0(o, &D_001D32D8, 0);
  s[0x1a] = func_001313C0(*q);
  r = func_00110300(*(int *)(o + 0x2c), &D_001D32CC, 0);
@@ -294,7 +294,7 @@ void func_00021BD0(int param_1)
 }
 
 void func_00021E40(int p, int other) {
- int func_001100A0(...); float func_0012E870(...); void func_00021BD0(...); int func_000A22B0(...); int func_000A22D0(...); int func_0008A190(...); int func_0011DED0(...); int func_00107C40(...);
+ int func_001100A0(...); float func_0012E870(...); void func_00021BD0(...); int anim_play(...); int func_000A22D0(...); int func_0008A190(...); int func_0011DED0(...); int func_00107C40(...);
  extern float D_001D332C; extern int D_00308158; extern int D_003251F0;
  int *state=*(int**)(p+0x110); volatile int a,b;
  func_001100A0(*(int*)(p+0x2c),&a); func_001100A0(*(int*)(other+0x2c),&b);
@@ -302,7 +302,7 @@ void func_00021E40(int p, int other) {
  float r=*(float*)&radius;
  if(func_0012E870((float*)(a+0x30),(float*)(b+0x30)) < r*r + D_001D332C) {
   *state=7; state[0x1b]=0; func_00021BD0(p);
-  func_000A22B0(p+0x64,2,0,0,0,0); func_000A22D0(p+0x64);
+  anim_play(p+0x64,2,0,0,0,0); func_000A22D0(p+0x64);
   int result=func_0008A190(*(int*)(p+0x2c),p);
   if(result) func_0011DED0(*(int*)(result+4));
   func_00107C40(D_003251F0,D_00308158,p); func_00107C40(D_003251F0,p,p);

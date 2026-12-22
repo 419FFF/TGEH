@@ -249,21 +249,21 @@ unsigned char _func_000FAD90(undefined4 param_1) { unsigned char func_00063C20(.
 
 unsigned char func_000FADC0(int param_1, int *param_2)
 {
-  int func_000A22B0(...);
+  int anim_play(...);
   int *puVar1;
   
   puVar1 = (int *)param_2[3];
-  func_000A22B0(*param_2 + 100,1,*puVar1,puVar1[1],puVar1[2],*(int *)param_2[5]);
+  anim_play(*param_2 + 100,1,*puVar1,puVar1[1],puVar1[2],*(int *)param_2[5]);
   return 1;
 }
 
 unsigned char func_000FADF0(int param_1, int *param_2)
 {
-  int func_000A22B0(...);
+  int anim_play(...);
   int *puVar1;
   
   puVar1 = (int *)param_2[3];
-  func_000A22B0(*param_2 + 100,2,*puVar1,puVar1[1],puVar1[2],*(int *)param_2[5]);
+  anim_play(*param_2 + 100,2,*puVar1,puVar1[1],puVar1[2],*(int *)param_2[5]);
   return 1;
 }
 
@@ -635,7 +635,7 @@ extern float D_00307DB4;
 extern float D_001D27B0;
 extern float D_00307DBC;
 extern u16 D_0000FFFF;
-extern int func_000A22B0(int, int, int*, int, int, int);
+extern int anim_play(int, int, int*, int, int, int);
 extern int func_000A2230(int, int*);
 extern int _func_0009C7A0(int, u16, int);
 extern void _func_00131990(void*);

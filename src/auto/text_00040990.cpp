@@ -51,7 +51,7 @@ void _func_00040990(int param_1, int *param_2)
   extern float D_001D290C;
   extern float D_001D27B8;
   int func_00110330(...);
-  int func_000A22B0(...);
+  int anim_play(...);
   extern undefined D_001D4CA0;
   void func_000A2350(int, float);
   int func_000A1D10(...);
@@ -280,7 +280,7 @@ LAB_000022b8:
   local_3bc = fVar2 + fVar1 * local_3bc;
   if (((char)param_2[0x6b] == '\0') || (1 < local_3a4)) {
     func_00110330(param_2[0x84],0);
-    func_000A22B0(param_1 + 100,2,*piVar5,piVar5[1],piVar5[2],0x3e4ccccd);
+    anim_play(param_1 + 100,2,*piVar5,piVar5[1],piVar5[2],0x3e4ccccd);
     if (param_2[0x5d] == 0) {
       piVar5 = (int *)func_0009C7A0(param_1,((undefined *)&D_001D4CA0),0);
       if (local_3a4 == 1) {

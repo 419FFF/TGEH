@@ -261,7 +261,7 @@ extern unsigned short _D_001D2E30;
 extern float _D_001D27B8, _D_001D290C;
 void _func_00131990(char *);
 void _func_000A2310(void *);
-void _func_000A22B0(void *, int, int, int, int, int, int);
+void anim_play(void *, int, int, int, int, int, int);
 void _func_000A2350(void *, float);
 void _func_000A22D0(void *);
 extern unsigned int _D_001D2E34;
@@ -279,7 +279,7 @@ void func_00045A60(void *p) {
 void func_00045AF0(int p, unsigned int *c, char mode)
 {
   int func_000A2310(int);
-  int func_000A22B0(int,int,int,int,int,int);
+  int anim_play(int,int,int,int,int,int);
   int func_000A2350(int,float);
   extern float D_001D27B8;
   int q = p + 0x64;
@@ -289,15 +289,15 @@ void func_00045AF0(int p, unsigned int *c, char mode)
   int hi = *(unsigned short *)(z + 0x1a);
   float f = ((double)lo == (double)hi) ? D_001D27B8 : (float)(((double)t - (double)lo) / ((double)hi - (double)lo));
   float r = (float)(((double)c[1] - (double)c[0]) * (double)f + (double)c[0]);
-  func_000A22B0(q, mode ? 2 : 1, c[0], c[1], c[2], 0x3e4ccccd);
+  anim_play(q, mode ? 2 : 1, c[0], c[1], c[2], 0x3e4ccccd);
   func_000A2350(q, r);
 }
 
 int func_000A2310(int);
-int func_000A22B0(int,int,int,int,int,int);
+int anim_play(int,int,int,int,int,int);
 int func_000A2350(int,float);
 int func_000A22D0(int);
-void func_00045BC0(int p,char mode) { if(mode) { int q=p+0x64; float t=((float (__cdecl *)(int))func_000A2310)(q); int z=**(int **)(*(int *)(p+0x84)+0x10); func_000A22B0(q,1,*(unsigned short *)(z+0x18),*(unsigned short *)(z+0x1a),*(int *)(z+0x1c),0); func_000A2350(q,t); } else func_000A22D0(p+0x64); }
+void func_00045BC0(int p,char mode) { if(mode) { int q=p+0x64; float t=((float (__cdecl *)(int))func_000A2310)(q); int z=**(int **)(*(int *)(p+0x84)+0x10); anim_play(q,1,*(unsigned short *)(z+0x18),*(unsigned short *)(z+0x1a),*(int *)(z+0x1c),0); func_000A2350(q,t); } else func_000A22D0(p+0x64); }
 
 int _func_001068B0(int,int,int,int,int);
 int _func_00106AC0(int,int,int *);
@@ -331,7 +331,7 @@ void func_00045CC0(int param_1, float *param_2)
 
 int _func_00106410(int,int,int);
 int _func_000A2310(int);
-int _func_000A22B0(int,int,int,int,int,int);
+int anim_play(int,int,int,int,int,int);
 int _func_000A2350(int,float);
 int _func_000A22D0(int);
 extern unsigned int D_001D2E34, D_001D2E38;

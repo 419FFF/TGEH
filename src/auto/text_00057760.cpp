@@ -114,7 +114,7 @@ void _func_00058200(int param_1)
     int func_000A1D10(...);
     int func_00047960(...);
     int func_000A1F50(...);
-    int func_000A22B0(...);
+    int anim_play(...);
     int func_00110060(...);
     int func_000124E0(...);
     int func_000A2370(...);
@@ -185,7 +185,7 @@ L_next:
         break;
     case 9:
         puVar2 = (int *)piVar1[1];
-        func_000A22B0(param_1 + 100, 1, puVar2[0], puVar2[1], puVar2[2], 0x3e4ccccd);
+        anim_play(param_1 + 100, 1, puVar2[0], puVar2[1], puVar2[2], 0x3e4ccccd);
         *piVar1 = 10;
         break;
     case 10:

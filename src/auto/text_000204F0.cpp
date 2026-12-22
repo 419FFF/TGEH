@@ -3,7 +3,14 @@
 #include "ghidra.h"
 #include "string.h"
 
-void __fastcall func_000204F0(int param_1) { unsigned int *p=(unsigned int *)param_1; unsigned int zero=0; unsigned int one=0x3f800000; p[0x17c/4]=zero; p[0x180/4]=one; p[0x184/4]=one; p[0x188/4]=one; p[0x18c/4]=one; p[0x190/4]=one; p[0x194/4]=one; p[0x198/4]=one; p[0x19c/4]=one; p[0x1a0/4]=zero; }
+void __fastcall func_000204F0(int param_1)
+{
+ *(undefined4 *)(param_1+0x17c)=0;
+ *(undefined4 *)(param_1+0x180)=0x3f800000;*(undefined4 *)(param_1+0x184)=0x3f800000;
+ *(undefined4 *)(param_1+0x188)=0x3f800000;*(undefined4 *)(param_1+0x18c)=0x3f800000;
+ *(undefined4 *)(param_1+0x190)=0x3f800000;*(undefined4 *)(param_1+0x194)=0x3f800000;
+ *(undefined4 *)(param_1+0x198)=0x3f800000;*(undefined4 *)(param_1+0x19c)=0x3f800000;*(undefined4 *)(param_1+0x1a0)=0;
+}
 
 void func_00020540(int p)
 {
@@ -55,29 +62,46 @@ void func_00020CE0(int param_1)
 
 void func_00020D20(int param_1)
 {
- int func_00110420(...);int func_00110330(...);int func_00088A50(...);
- byte *pbVar1;int iVar2;int iVar3;undefined4 *puVar4;
- iVar3=*(int *)(param_1+0x110);
- if(*(int *)(iVar3+0xc4)!=0xff){
-  iVar2=*(int *)(iVar3+0xc4)*16;
-  puVar4=((undefined4 *)*(int *)(iVar3+0xc0))+iVar2;
-  if(*(int *)(*(int *)(puVar4+0x30/4)+0x2c))
-   func_00110420(*(int *)(puVar4+0x30/4),**(undefined4 **)(*(int *)(puVar4+0x30/4)+0x2c));
-  func_00110330(*(undefined4 *)(puVar4+0x30/4),0);
-  func_00088A50(*(undefined4 *)(puVar4+0x30/4),0x3f800000,1);
-  *(undefined4 *)((char *)puVar4+0x6c)=0;
-  iVar2=*(int *)(iVar3+0xc8);*(int *)(iVar3+0xc4)=0xff;
-  if(iVar2){*(int *)(param_1+0x2c)=iVar2;*(int *)(iVar3+0xc8)=0;}
-  *(int *)(iVar3+4)=3;
-  if(*(int *)(param_1+0x60)){pbVar1=(byte *)(*(int *)(param_1+0x60)+0x38);*pbVar1&=0xfe;}
- }
+  int func_00110420(...);
+  int func_00110330(...);
+  int func_00088A50(...);
+  byte *pbVar1;
+  unsigned char iVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  iVar3 = *((int *) (param_1 + 0x110));
+  if ((*((int *) (iVar3 + 0xc4))) != 0xff)
+  {
+    iVar2 = ((*((int *) (iVar3 + 0xc4))) * 0x40) + (*((int *) (iVar3 + 0xc0)));
+    puVar4 = *((undefined4 **) ((*((int *) (iVar2 + 0x30))) + 0x2c));
+    if (puVar4 != ((undefined4 *) 0x0))
+    {
+      func_00110420(*((int *) (iVar2 + 0x30)), *puVar4);
+    }
+    func_00110330(*((undefined4 *) (iVar2 + 0x30)), 0);
+    func_00088A50(*((undefined4 *) (iVar2 + 0x30)), 0x3f800000, 1);
+    *((undefined4 *) (iVar2 + 0x6c)) = 0;
+    *((undefined4 *) (iVar3 + 0xc4)) = 0xff;
+    if ((*((int *) (iVar3 + 200))) != 0)
+    {
+      *((int *) (param_1 + 0x2c)) = *((int *) (iVar3 + 200));
+      *((undefined4 *) (iVar3 + 200)) = 0;
+    }
+    *((undefined4 *) (iVar3 + 4)) = 3;
+    if ((*((int *) (param_1 + 0x60))) != 0)
+    {
+      pbVar1 = (byte *) ((*((int *) (param_1 + 0x60))) + 0x38);
+      *pbVar1 = (*pbVar1) & 0xfe;
+    }
+  }
+  return;
 }
 
 void func_00020DC0(int p)
 {
   int func_00020D20(...); int func_00110060(...); int func_00110330(...);
   float func_000A2310(...);
-  int func_001105E0(...); int func_00110000(...); int func_00110480(...); int func_000A22B0(...);
+  int func_001105E0(...); int func_00110000(...); int func_00110480(...); int anim_play(...);
   int ctx = *(int *)(p + 0x110);
   int slots, saved;
   int e;
@@ -111,7 +135,7 @@ void func_00020DC0(int p)
   func_001105E0(*(int *)(slots + 0x30), buf, 0);
   func_00110000(*(int *)(slots + 0x30));
   func_00110480(saved, *(int *)(slots + 0x30), 8);
-  func_000A22B0(slots + 0x34, 1, 1, 0x18, 0x41c00000, 0);
+  anim_play(slots + 0x34, 1, 1, 0x18, 0x41c00000, 0);
   *(int *)(ctx + 0xc8) = *(int *)(p + 0x2c);
   *(int *)(p + 0x2c) = *(int *)(slots + 0x30);
   if (*(int *)(p + 0x60) != 0) *(unsigned char *)(*(int *)(p + 0x60) + 0x38) |= 1;
