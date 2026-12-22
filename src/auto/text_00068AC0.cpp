@@ -3,7 +3,7 @@
 
 struct Ent_000693E0 { int *o; float r2; float p[3]; int pad; };
 
-void func_00068AC0(int p,float t,int *out,int *out2){ extern float D_001D27B8; int func_000688E0(int); void func_0011F270(int,float,int*,int*); unsigned type=*(unsigned*)(p+4); if(type==0){if(out){out[0]=0;out[1]=0;out[2]=0;} up: if(out2){out2[0]=0;out2[1]=0x3f800000;out2[2]=0;} return;} if(type==1){if(out){out[0]=(*(int**)(p+8))[0];out[1]=(*(int**)(p+8))[1];out[2]=(*(int**)(p+8))[2];} goto up;} int x=func_000688E0(p); if(t<D_001D27B8)t=0; if(t>(float)*(int*)(x+0xc))t=(float)*(int*)(x+0xc); func_0011F270(*(int*)x+4,t,out,out2); }
+void func_00068AC0(int p,float t,int *out,int *out2){ extern float D_001D27B8; int func_000688E0(int); void func_0011F270(int,float,int*,int*); unsigned type=*(unsigned*)(p+4); if(type==0){if(out){out[0]=0;out[1]=0;out[2]=0;}}else if(type==1){if(out){out[0]=(*(int**)(p+8))[0];out[1]=(*(int**)(p+8))[1];out[2]=(*(int**)(p+8))[2];}}else{ int x=func_000688E0(p); if(t<D_001D27B8)t=0; if(t>(float)*(int*)(x+0xc))t=(float)*(int*)(x+0xc); func_0011F270(*(int*)x+4,t,out,out2); return;} if(out2){out2[0]=0;out2[1]=0x3f800000;out2[2]=0;} }
 
 float func_00068B80(int p) { extern float D_001D27B8; int func_000688E0(int); if ((unsigned)*(int*)(p+4)<2) return D_001D27B8; int x=func_000688E0(p); return *(float*)(x+8); }
 
@@ -121,18 +121,17 @@ struct V3_00068F90 { float x, y, z; };
 void func_00068F90(float *p, float *v, char *hit)
 {
   extern float D_001D27B8;
-  void vec3_sub(float *, float *, float *);
+  void func_0012E6D0(float *, float *, float *);
   void func_0012EE00(float *, float *, float *);
   double func_0012EA60(float *);
   void func_0012ECA0(float *, float);
   double func_00068EA0(float, float, float *);
   double func_0012EB70(float *, float *);
   double func_0012E8C0(float *, float *);
-  void vec3_scale(float *, float *, float);
+  void func_0012ED20(float *, float *, float);
   void func_0012E650(float *, float *);
   float up[3], dir[3];
-  float a[3], b[3], c[3], t[3], tmp[3];
-  V3_00068F90 m[3];
+  float a[3], b[3], c[3], t[3], m[9], tmp[3];
   float r;
   int outside;
   float *r1, *r2;
@@ -141,18 +140,18 @@ void func_00068F90(float *p, float *v, char *hit)
   dir[0] = 0.0f; dir[1] = 0.0f; dir[2] = 0.0f;
   if (!(*(int *)(p + 0xf) & 0x100)) {
   r1 = p + 4; r2 = p + 8;
-  vec3_sub(a, r1, p);
-  vec3_sub(b, r2, p);
+  func_0012E6D0(a, r1, p);
+  func_0012E6D0(b, r2, p);
   func_0012EE00(c, a, b);
   func_0012EA60(c);
   func_0012EE00(t, up, c);
   func_0012EE00(dir, t, c);
   func_0012EA60(dir);
   if (dir[1] > D_001D27B8) func_0012ECA0(dir, -1.0f);
-  m[0] = *(V3_00068F90 *)p;
-  m[1] = *(V3_00068F90 *)r1;
-  m[2] = *(V3_00068F90 *)r2;
-  r = func_00068EA0(0.52359885f, 0.78539824f, &m[0].x);
+  m[0] = p[0]; m[1] = p[1]; m[2] = p[2];
+  m[3] = r1[0]; m[4] = r1[1]; m[5] = r1[2];
+  m[6] = r2[0]; m[7] = r2[1]; m[8] = r2[2];
+  r = func_00068EA0(0.52359885f, 0.78539824f, m);
   *hit = 0;
   if ((double)D_001D27B8 == (double)r) *hit = 1;
   outside = 0;
@@ -169,7 +168,7 @@ skip:
     v[0] = tmp[0]; v[2] = tmp[2];
   } else if (!outside) {
     r = func_0012E8C0(v, dir);
-    vec3_scale(a, dir, r);
+    func_0012ED20(a, dir, r);
     func_0012E650(v, a);
   }
   }
@@ -331,7 +330,7 @@ int _func_00069540(int a, int b, int c, int ctx)
  for(i=0;i!=*(int *)(ctx+0xe4);i++) {
   unsigned int *entry=(unsigned int *)(ctx+0xe8)+i*2;
   if(entry[1]>1)
-   continue;
+   break;
   _func_000693E0(entry[0],a,b,c,&result);
  }
  return result;
