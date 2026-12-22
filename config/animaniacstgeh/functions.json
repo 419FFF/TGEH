@@ -562455,6 +562455,7 @@
   "func_0009C7A0": "object_get_property",
   "func_000A22B0": "anim_play",
   "func_000A2370": "anim_is_playing",
+  "func_000DED90": "water_puzzle_init",
   "func_0010C50A": "MmFreeContiguousMemory",
   "func_0010F726": "ExQueryNonVolatileSetting",
   "func_0010F72C": "XcSHAFinal",

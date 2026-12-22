@@ -158,7 +158,7 @@ void func_000DED00(undefined4 param_1)
   }
 }
 
-void func_000DED90(void)
+void water_puzzle_init(void)
 {
   int func_00110300(...);
   int func_00100400(...);
