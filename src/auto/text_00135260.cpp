@@ -399,7 +399,7 @@ void _func_00135A10(P_00135A10 *param_1)
 void func_00135BA0(void)
 {
     extern unsigned int D_00331DC0[0x100], D_00332458;
-    extern unsigned int D_00332380, D_00332384, D_00332388, D_0033238C, D_00332390, D_00332394, D_00332398, D_0033239C;
+    extern unsigned int D_00332380[8];
     extern unsigned int D_00332464, D_00332468, D_0033246C, D_003324C8, D_0033245C, D_00332490, D_00332494, D_00332488, D_003324A0, D_003324A4, D_00332498;
     extern unsigned int D_003324E4, D_003324E8, D_003324EC, D_00332548, D_003324D8, D_003324DC, D_00332508;
     extern unsigned int D_00332564, D_00332568, D_0033256C, D_003325C8, D_00332558, D_0033255C, D_00332588;
@@ -410,21 +410,13 @@ void func_00135BA0(void)
     extern unsigned int D_00159FFC, D_0015A000, D_0015A004, D_00159FF0, D_00159FF4, D_0015A020;
     extern unsigned int D_0015A07C, D_0015A080, D_0015A084, D_0015A070, D_0015A074, D_0015A0A0;
     void __stdcall func_0014CEF0(int);
-    void func_00088F10(int, int);
     void __stdcall func_00149F20(int, int);
     void __stdcall func_0014B9D0(int, int);
 
     func_0014CEF0(0);
     memset(D_00331DC0, 0xff, 0x400);
     memset(&D_00332458, 0xff, 0x200);
-    D_00332380 = 0xffffffff;
-    D_00332384 = 0xffffffff;
-    D_00332388 = 0xffffffff;
-    D_0033238C = 0xffffffff;
-    D_00332390 = 0xffffffff;
-    D_00332394 = 0xffffffff;
-    D_00332398 = 0xffffffff;
-    D_0033239C = 0xffffffff;
+    memset(D_00332380, 0xff, sizeof(D_00332380));
     func_00088F10(0x8e, 1);
     func_00088F10(0x8f, 1);
     func_00088F10(0x8b, 0x1b02);
