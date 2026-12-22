@@ -206,7 +206,21 @@ void func_0007E570(int param_1)
 }
 
 #pragma optimize("p", on)
-void func_0007E5C0(undefined4 *p,int value,undefined4 *a) { extern int D_002FB30C; extern float D_001D27B8; extern int D_002FAE58; int n=D_002FB30C; if(n!=300 && !(*(unsigned char*)((char*)p+0x38)&1) && *(float*)((char*)p+0x28)>D_001D27B8 && *(float*)((char*)p+0x2c)>D_001D27B8) { *(int*)((char*)p+0x34)=value;p[0]=a[0];p[1]=a[1];p[2]=a[2];((int*)&D_002FAE58)[n]=(int)p;D_002FB30C=n+1; } }
+void func_0007E5C0(undefined4 *p, int value, undefined4 *a)
+{
+    extern int D_002FB30C;
+    extern int D_002FAE58;
+    int n = D_002FB30C;
+    if (n == 300 || (*(unsigned char *)((char *)p + 0x38) & 1)
+        || *(float *)((char *)p + 0x28) <= 0.0f || *(float *)((char *)p + 0x2c) <= 0.0f)
+        return;
+    p[13] = value;
+    p[0] = a[0];
+    p[1] = a[1];
+    p[2] = a[2];
+    ((int *)&D_002FAE58)[n] = (int)p;
+    D_002FB30C = n + 1;
+}
 
 void _func_0007E630(int param_1, int param_2, int param_3, float param_4)
 {
