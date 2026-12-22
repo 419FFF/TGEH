@@ -95,7 +95,7 @@ void func_000F4320(void)
 {
   extern undefined4 D_00324828;
   int func_00116FB0(...);
-  extern int D_00324834;
+  extern S_F4390 *D_00324834;
   extern undefined4 D_0032483C;
   int func_0013C020(...);
   int func_000688D0(...);
