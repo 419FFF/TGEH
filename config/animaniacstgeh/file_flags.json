@@ -421,7 +421,8 @@
     "/O1"
   ],
   "src/auto/text_0013F028.cpp": [
-    "/O1"
+    "/O1",
+    "-/arch:SSE"
   ],
   "src/auto/text_0013FEB9.cpp": [
     "/O1"
