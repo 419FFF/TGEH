@@ -300,7 +300,8 @@
     "/Oy-"
   ],
   "src/auto/text_000CBA10.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "-/arch:SSE"
   ],
   "src/auto/text_000D2040.cpp": [
     "/Oy-"
