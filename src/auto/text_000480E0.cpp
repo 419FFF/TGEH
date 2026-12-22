@@ -5,63 +5,47 @@
 void func_000480E0(int param_1, float param_2)
 {
   int func_00110060(...);
-  extern undefined4 D_001D27FC;
   int func_0012F7A0(...);
-  int vec3_add_to(...);
+  int func_0012E590(...);
   int func_000F8F40(...);
   int func_00069540(...);
-  int func_00069E60(...);
-  int vec3_rotate(...);
+  char func_00069E60(...);
+  int func_0012F610(...);
   int func_0012E650(...);
   int func_001105E0(...);
-  char cVar1;
-  undefined4 uVar2;
-  undefined4 local_a58;
-  float local_a54;
-  undefined4 local_a50;
-  undefined4 local_a4c;
-  float local_a48;
-  undefined4 local_a44;
-  undefined4 local_a3c;
-  undefined4 local_a38;
-  undefined4 local_a34;
-  undefined4 local_a30;
-  undefined4 local_a2c;
-  undefined4 local_a28;
-  __declspec(align(16)) undefined1 local_a20 [64];
-  undefined1 local_9d8 [72];
-  undefined4 local_990;
-  float local_98c;
-  undefined4 local_988;
-  undefined1 local_980 [2460];
-  undefined4 local_14;
-  
-  func_00110060(*(undefined4 *)(param_1 + 0x2c),local_a20);
-  local_a4c = *(undefined4 *)(param_1 + 0xe8);
-  local_a48 = *(float *)(param_1 + 0xec) + *(float *)&D_001D27FC;
-  local_a44 = *(undefined4 *)(param_1 + 0xf0);
-  local_a30 = 0;
-  local_a2c = 0xc3fa0000;
-  local_a28 = 0;
-  func_0012F7A0(&local_a4c,local_a20);
-  vec3_add_to(&local_a30,&local_a4c);
-  local_14 = 0;
-  uVar2 = func_000F8F40(**(undefined4 **)(*(int *)(param_1 + 0x2c) + 0x2c));
-  local_14 = func_00069540(&local_a4c,0x43fa0000,local_980,uVar2);
-  cVar1 = func_00069E60(&local_a4c,&local_a30,local_980,local_9d8,0);
-  if (cVar1 != '\0') {
-    local_a58 = local_990;
-    local_a3c = *(undefined4 *)(param_1 + 0xe8);
-    local_a50 = local_988;
-    local_a54 = local_98c;
-    local_a34 = *(undefined4 *)(param_1 + 0xf0);
-    local_a38 = 0;
-    vec3_rotate(&local_a58,local_a20);
-    func_0012E650(&local_a58,&local_a3c);
-    *(float *)(local_a20 + 0x34) = local_a54 + param_2;
-    func_001105E0(*(undefined4 *)(param_1 + 0x2c),local_a20,1);
+  struct Vec { float x, y, z; };
+  struct Vec4 { float x, y, z, w; };
+  struct Hit { char pad[0x48]; Vec point; int unk54; };
+  struct Tris { char data[0x96c]; int count; };
+  Vec4 pos;
+  Vec4 dir;
+  __declspec(align(16)) float mtx[16];
+  Hit hit;
+  Tris tris;
+
+  func_00110060(*(int *)(param_1 + 0x2c), mtx);
+  pos.x = *(float *)(param_1 + 0xe8);
+  pos.y = *(float *)(param_1 + 0xec) + 100.0f;
+  pos.z = *(float *)(param_1 + 0xf0);
+  dir.x = 0.0f;
+  dir.y = -500.0f;
+  dir.z = 0.0f;
+  func_0012F7A0(&pos, mtx);
+  func_0012E590(&dir, &pos);
+  tris.count = 0;
+  tris.count = func_00069540(&pos, 0x43fa0000, &tris, func_000F8F40(**(int **)(*(int *)(param_1 + 0x2c) + 0x2c)));
+  if (func_00069E60(&pos, &dir, &tris, &hit, 0)) {
+    Vec p;
+    Vec base;
+    p = hit.point;
+    base.x = *(float *)(param_1 + 0xe8);
+    base.z = *(float *)(param_1 + 0xf0);
+    base.y = 0.0f;
+    func_0012F610(&p, mtx);
+    func_0012E650(&p, &base);
+    mtx[13] = p.y + param_2;
+    func_001105E0(*(int *)(param_1 + 0x2c), mtx, 1);
   }
-  return;
 }
 
 void func_00048240(undefined4 a, int b, int c, int d, float e) { int func_00106410(...); int func_00106340(...); int xy[2]; double z; char q; float local[3]; func_00106410(d,c,xy); if(xy[0]>=0&&xy[0]<*(int*)(d+0x68)&&xy[1]>=0&&xy[1]<*(int*)(d+0x6c)){q=func_00106340(d,xy,local);if(q){z=(double)local[1]+(double)e;*(float*)(b+0x34)=(float)z;*(float*)(c+4)=(float)z;}} }
