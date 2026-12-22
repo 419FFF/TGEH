@@ -41,7 +41,7 @@ void _func_00138490(unsigned char a)
 
 void func_001384D0(int p){extern int D_003326AC;extern void __stdcall RtlEnterCriticalSection(void*);extern void __stdcall RtlLeaveCriticalSection(void*);void func_00137EF0(...);int func_00116FB0(...);extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);__imp__RtlEnterCriticalSection(&D_003326AC);func_00137EF0(p,0,0);__imp__RtlLeaveCriticalSection(&D_003326AC);func_00116FB0(p);}
 
-int func_00138510(int a,int b,int c){int __stdcall func_0010EF64(int);int __stdcall func_0010EF78(int,int,int);int __stdcall func_0010EFC6(int,int);register int result=1;int s=func_0010EF64(0);if(s==-1)return 0;if(func_0010EF78(s,a,b))result=0;if(func_0010EFC6(s,c))result=0;return result;}
+int func_00138510(int a,int b,int c){int __stdcall func_0010EF64(int);int __stdcall func_0010EF78(int,int,int);int __stdcall func_0010EFC6(int,int);register int result=1;int s=func_0010EF64(0);if(s==-1)return 0;if(func_0010EF78(s,a,b))result=0;int r=result;if(func_0010EFC6(s,c))r=0;return r;}
 
 static __declspec(noinline) int func_00138560(char *s)
 {
