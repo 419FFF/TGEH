@@ -320,8 +320,9 @@ static __declspec(noinline) void _func_0013A4F0(S960 *obj)
   }
 }
 
-void func_0013A700(int param_1)
+static __declspec(noinline) void _func_0013A700(S960 *obj)
 {
+  int param_1 = (int)obj;
   int vec3_sub(...);
   extern char D_00332B60[], D_00332B50[], D_00332B30[], D_00332B70[];
   double vec3_length(...);
