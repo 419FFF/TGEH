@@ -3,6 +3,23 @@
 #include "ghidra.h"
 #include "string.h"
 
+/* The same code as the func_0001E500 of text_0001D6F0.cpp: this file has its own static copy (the pointer
+   arrives in eax), which the linker folded with that one. */
+static __declspec(noinline) void func_0001E500(int p)
+{
+  int *q = (int *)(p + 0x17c);
+  q[0] = 0;
+  q[1] = 0x3f800000;
+  q[2] = 0;
+  q[3] = 0;
+  q[4] = 0;
+  q[5] = 0;
+  q[6] = 0;
+  q[7] = 0;
+  q[8] = 0x3f800000;
+  q[9] = 0;
+}
+
 void __fastcall func_000204F0(int param_1)
 {
  *(undefined4 *)(param_1+0x17c)=0;
