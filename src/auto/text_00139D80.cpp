@@ -38,25 +38,25 @@ void func_00139D80(void)
   void __stdcall func_001B12EB(int, int, int);
   void __stdcall func_001B130F(int, int, int);
   if (D_00334C9C == 0) {
-    int h;
     unsigned int i;
     D_00334C98 = func_0013AF00();
     func_001B14F9(D_00332B80, (int)&D_00332B84, 0);
     func_001AEB4D();
     if (D_001E8878 == 8) {
-      int v[3];
-      int w[2];
-      h = func_00132140(&D_001DF9FC, &v[0]);
-      w[0] = 2;
-      w[1] = 3;
-      func_001AF922(D_00332B84, h, v[0], &w[0], &v[1]);
+      int size;
+      int desc;
+      int loc[2];
+      int h = func_00132140(&D_001DF9FC, &size);
+      loc[0] = 2;
+      loc[1] = 3;
+      func_001AF922(D_00332B84, h, size, loc, &desc);
       func_001B1333(D_00332B84, &D_001E8334, 0);
       func_00116FB0(h);
       func_001B12EB(D_00332B84, 0x3c23d70a, 0);
       func_001B130F(D_00332B84, 0x3f800000, 0);
       func_00139CD0(1);
     }
-    for (i = 0; i < 0x801; ) {
+    for (i = 0; i <= 0x800;) {
       float d = (float)i * D_001DF9F8 - D_001D27B0;
       d = D_001D27B0 - (float)acos(d) * D_001D2C6C;
       if (d > D_001D27B0) d = D_001D27B0;
