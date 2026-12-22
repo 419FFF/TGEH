@@ -6,6 +6,16 @@ extern "C" unsigned int __cdecl _rotl(unsigned int, int);
 #include <string.h>
 #pragma intrinsic(memcpy)
 struct V3_00131060 { float x, y, z; };
+static __forceinline void cross_00131060(float *out, const float *a, const float *b)
+{
+  out[0] = a[1] * b[2] - a[2] * b[1];
+  out[1] = a[2] * b[0] - a[0] * b[2];
+  out[2] = a[0] * b[1] - a[1] * b[0];
+}
+static __forceinline float dot_00131060(const float *a, const float *b)
+{
+  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 void func_00130F00(float *out, float *m)
@@ -45,32 +55,30 @@ void func_00130F00(float *out, float *m)
 #pragma optimize("t", on)
 void func_00131060(float *p1, float *p2, float *out)
 {
-    float func_0012EA60(...); float func_00131210(...); float func_00131260(...); int func_00130DD0(...);
-    extern float D_001D27B8, D_001D27B0, D_001D5230;
-    float d[3], c[3];
-    V3_00131060 b, a;
+    float func_0012EA60(float *); float func_00131210(float); float func_00131260(float); int func_00130DD0(float *, float *, float *, float);
+    float a[3], b[3], c[3], d[3];
     float ang, dot;
-    b = *(V3_00131060*)p2;
-    a = *(V3_00131060*)p1;
-    func_0012EA60(&b);
-    func_0012EA60(&a);
-    c[0] = (float)((double)a.y * b.z - (double)a.z * b.y);
-    c[1] = (float)((double)a.z * b.x - (double)b.z * a.x);
-    c[2] = (float)((double)b.y * a.x - (double)a.y * b.x);
-    if (D_001D27B8 == (double)c[0] && D_001D27B8 == (double)c[1] && D_001D27B8 == (double)c[2]) {
-        out[0] = 0; out[1] = 0; out[3] = 0; out[2] = 0;
+    b[0] = p2[0]; b[1] = p2[1]; b[2] = p2[2];
+    a[0] = p1[0]; a[1] = p1[1]; a[2] = p1[2];
+    func_0012EA60(b);
+    func_0012EA60(a);
+    c[0] = a[1] * b[2] - a[2] * b[1];
+    c[1] = a[2] * b[0] - a[0] * b[2];
+    c[2] = a[0] * b[1] - a[1] * b[0];
+    if (c[0] == 0.0f && c[1] == 0.0f && c[2] == 0.0f) {
+        out[0] = 0; out[1] = 0; out[2] = 0; out[3] = 0;
         return;
     }
     func_0012EA60(c);
-    dot = (float)((double)a.x * b.x + (double)a.y * b.y + (double)a.z * b.z);
-    if ((double)func_00131210(dot) > D_001D27B0) {
-        out[0] = 0; out[1] = 0; out[3] = 0; out[2] = 0;
+    dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    if (func_00131210(dot) > 1.0f) {
+        out[0] = 0; out[1] = 0; out[2] = 0; out[3] = 0;
         return;
     }
     ang = func_00131260(dot);
-    func_00130DD0(d, &b, c, ang);
-    if ((double)a.x * d[0] + (double)d[1] * a.y + (double)d[2] * a.z < D_001D5230)
+    func_00130DD0(d, b, c, ang);
+    if (a[0] * d[0] + a[1] * d[1] + a[2] * d[2] < 0.9995f)
         ang = -ang;
-    out[0] = c[0]; out[3] = ang; out[1] = c[1]; out[2] = c[2];
+    out[0] = c[0]; out[1] = c[1]; out[2] = c[2]; out[3] = ang;
 }
 #pragma optimize("", on)
