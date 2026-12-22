@@ -1,6 +1,7 @@
 /* 21 functions from 0x000905C0 to 0x0009150A, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <string.h>
 static int D_0030414C;
 
 void func_000905C0(int param_1, int param_2)
@@ -289,7 +290,6 @@ void func_00090F20(void)
   a[3] = D_001D7004;
   *(char *)&a[4] = D_001D7008;
   a[59] = 0x58;
-  r = 0;
   q = D_00304158;
   do {
     r = func_0011E840(&D_001D6FEC, a);
@@ -419,7 +419,7 @@ void func_00091310(int a0) {
     func_0010F750(a0, D_003041EC, 224);
 }
 
-void func_00091330(void){extern int D_003041F0,D_003041EC;int func_000FC730(...),func_000688D0(...),func_00110370(...);int local[7];if(!D_003041F0){func_000688D0();local[4]=0;local[3]=(int)func_000FC730;local[2]=(int)func_000688D0;local[1]=0;D_003041EC=func_00110370(local);}D_003041F0++;}
+void _func_00091330(void){extern int D_003041F0,D_003041EC;int func_000688D0(...);int func_0011E950(...);int func_0011E690(...);int func_00110370(...);int local[7];if(!D_003041F0){func_000688D0();local[4]=0;local[3]=(int)func_0011E950;local[1]=(int)func_0011E690;local[2]=0;D_003041EC=func_00110370(local);}D_003041F0++;}
 
 void func_00091380(undefined4 *param_1)
 {
