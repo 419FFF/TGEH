@@ -227,7 +227,7 @@ void func_001334F0(S33860 *p) {
  if(b==65)idx[1]=a;if(c==65)idx[2]=idx[1];if(d==65)idx[3]=idx[2];
 }
 
-void __fastcall func_001336F0(int *s)
+static __declspec(noinline) void func_001336F0(int *s)
 {
   extern float *D_00331C84;
   extern signed char D_001E82AC[];
@@ -272,7 +272,6 @@ void func_00133860(S33860 *p)
   void func_00138440(int);
   void func_00133220(S33860 *);
   void __stdcall func_0014CEF0(int);
-  void func_001336F0(char *);
   void __stdcall func_0014D9F0(int, int, char *);
   void func_0013BF80(void);
   unsigned int k = 0;
@@ -312,7 +311,7 @@ void func_00133860(S33860 *p)
       func_0014CEF0(1);
     }
     for (k = 0; k < p->f20; k++) {
-      func_001336F0(p->f24 + k * 0x38);
+      func_001336F0((int *)(p->f24 + k * 0x38));
       func_0014D9F0(5, *(int *)(p->f24 + k * 0x38) * 3, p->f14 + n * 6);
       n += *(int *)(p->f24 + k * 0x38);
     }
@@ -334,7 +333,7 @@ done:
 
 void __fastcall _func_001339F0(int port, int idx, int v) { extern int _D_00332458[]; extern int _D_00159EE8; extern int _D_00159EF0[]; extern int _D_001D5D08[]; extern void __stdcall _func_00149F20(int,int); extern void __stdcall _func_0014A0A0(int,int); extern void __stdcall _func_0014A0E0(int,int); extern void __stdcall _func_0014A030(int,int,int); int i = port * 32 + idx; if (_D_00332458[i] == v) return; if (idx < 12) { _D_00159EF0[i] = v; _D_00332458[i] = v; _D_00159EE8 |= 1 << port; return; } if (idx < 22) { _D_00159EF0[i] = v; _D_00332458[i] = v; _D_00159EE8 |= _D_001D5D08[idx]; return; } if (idx == 28) _func_00149F20(port, v); else if (idx == 29) _func_0014A0A0(port, v); else if (idx == 30) _func_0014A0E0(port, v); else if (idx <= 27) _func_0014A030(port, idx, v); else return; _D_00332458[i] = v; }
 
-void _func_00133AB0(unsigned char i) { extern int _D_00332380[]; extern void __stdcall _func_0014BB30(int,int); int *p = &_D_00332380[i]; if (*p) { _func_0014BB30(i,0); *p=0; } }
+void _func_00133AB0(unsigned char i) { extern int _D_00332380[]; extern void __stdcall _func_0014BB30(int,int); if (_D_00332380[i] != 0) { _func_0014BB30(i,0); _D_00332380[i]=0; } }
 
 extern "C" void __stdcall func_0014BB30(int, int);
 void func_00133AD0(unsigned char idx, unsigned char flags, int v)
