@@ -301,43 +301,42 @@ float func_00057610(int a, int p)
 {
   float angle_to_player(...);
   float func_00012070(float, float);
-  extern float D_001D27B8, D_001D386C;
   int func_0012F120(...), func_00115170(...), func_0012F2E0(...), func_00068DA0(...), func_001105E0(...);
-  float t, d, ret;
-  __declspec(align(16)) float m[12];
-  float pos[3], dir[3];
-  float q[19];
+  float t, d;
+  __declspec(align(16)) float dir[4];
+  __declspec(align(16)) float m[16];
+  __declspec(align(16)) float rot[16];
   t = angle_to_player(a);
   d = func_00012070(t, *(float *)(p + 0x8c));
-  if (d > D_001D27B8) {
-    d -= D_001D386C;
-    if (d > D_001D27B8) {
-      *(float *)(p + 0x8c) = *(float *)(p + 0x8c) - D_001D386C;
-      ret = d;
+  if (d > 0.0f) {
+    d -= 0.15f;
+    if (d > 0.0f) {
+      *(float *)(p + 0x8c) = *(float *)(p + 0x8c) - 0.15f;
+      t = d;
     } else {
       *(float *)(p + 0x8c) = t;
-      ret = 0;
+      t = 0;
     }
   } else {
-    d += D_001D386C;
-    if (d < D_001D27B8) {
-      *(float *)(p + 0x8c) = *(float *)(p + 0x8c) + D_001D386C;
-      ret = d;
+    d += 0.15f;
+    if (d < 0.0f) {
+      *(float *)(p + 0x8c) = *(float *)(p + 0x8c) + 0.15f;
+      t = d;
     } else {
       *(float *)(p + 0x8c) = t;
-      ret = 0;
+      t = 0;
     }
   }
   func_0012F120(m);
-  q[0] = *(float *)(p + 0x60);
-  q[1] = *(float *)(p + 0x64);
-  q[2] = *(float *)(p + 0x68);
-  m[3] = *(float *)(p + 0x8c);
+  m[12] = *(float *)(p + 0x60);
+  m[13] = *(float *)(p + 0x64);
+  m[14] = *(float *)(p + 0x68);
+  dir[3] = *(float *)(p + 0x8c);
   dir[0] = 0; dir[1] = 1.0f; dir[2] = 0;
-  func_00115170(*(int *)(a + 0x98), *(int *)(p + 0x90), q + 3);
-  func_0012F2E0(q + 3, m);
+  func_00115170(*(int *)(a + 0x98), *(int *)(p + 0x90), rot);
+  func_0012F2E0(rot, m);
   func_00068DA0(m, dir, 0);
   func_001105E0(*(int *)(a + 0x2c), m, 0);
-  return ret;
+  return t;
 }
 
