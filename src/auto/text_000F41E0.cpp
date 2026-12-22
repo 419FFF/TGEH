@@ -357,60 +357,88 @@ void func_000F49A0(void)
 
 void func_000F49D0(int name, char activate)
 {
- extern int g_player,D_003080B0,D_00307D00,D_00307CFC,D_002EED64;
- extern unsigned int D_00325160,D_003251C8,D_00325214,D_00325220,D_00325200,D_003251C4,D_00325150,D_003251AC;
- extern int D_00325218;
- extern char D_001D46D8,D_001D734C,D_001D42F0,D_001DCE44;
- int func_0009C590(...),func_00012D60(...),func_000F8FA0(...),func_0009D640(...),func_00110060(...),func_0009D3E0(...),func_00110420(...),func_0011B4F0(...),func_0009D280(...),func_0009D780(...),func_001105E0(...),func_00110000(...),func_00110480(...),func_0011BED0(...),func_0009BF40(...),func_0002FD50(...),func_000F9C00(...),func_000FA750(...);
- __declspec(align(16)) char matrix[64];
- int root;
- if(g_player){
-  if(g_player==D_003080B0){
-   int o=func_0009C590(&D_001D46D8);
-   if(*(char*)(o+0x15)==0x1d)func_00012D60(o,0);
+  extern F4Object *g_player, *D_003080B0, *D_00307D00, *D_00307CFC, *D_002EED64;
+  extern unsigned int D_00325160, D_003251C8, D_00325214, D_00325220, D_00325200, D_003251C4, D_00325150, D_003251AC;
+  extern F4Event **D_00325218;
+  extern char D_001D46D8, D_001D734C, D_001D42F0, D_001DCE44;
+  F4Object *func_0009C590(char *);
+  void func_00012D60(F4Object *, int);
+  void func_000F8FA0(F4Object *);
+  void func_0009D640(F4Object *);
+  void func_00110060(F4Frame *, float *);
+  void func_0009D3E0(F4Object *);
+  void func_00110420(int, F4Frame *);
+  int func_0011B4F0(int, char *);
+  void func_0009D280(F4Object *);
+  void func_0009D780(F4Object *);
+  void func_001105E0(F4Frame *, float *, int);
+  void func_00110000(F4Frame *);
+  void func_00110480(int, F4Frame *, int);
+  void func_0011BED0(void);
+  void func_0009BF40(F4Object *);
+  void func_0002FD50(F4Object *);
+  int func_000F9C00(F4Object *, char *);
+  void func_000FA750(int);
+  __declspec(align(16)) float matrix[16];
+  int root;
+
+  if (g_player) {
+    if (g_player == D_003080B0) {
+      F4Object *o = func_0009C590(&D_001D46D8);
+      if (o->state == 0x1d)
+        func_00012D60(o, 0);
+    }
+    func_00012D60(g_player, 0);
+    func_000F8FA0(g_player);
+    func_0009D640(g_player);
+    func_00110060(g_player->frame, matrix);
+    root = *g_player->frame->parent;
+  } else {
+    root = *D_003080B0->frame->parent;
+    func_00110060(D_003080B0->frame, matrix);
   }
-  func_00012D60(g_player,0);
+  func_0009D3E0(D_003080B0);
+  func_0009D3E0(D_00307D00);
+  func_0009D3E0(D_00307CFC);
+  if (D_003080B0->frame->parent)
+    func_00110420(*D_003080B0->frame->parent, D_003080B0->frame);
+  if (D_00307D00->frame->parent)
+    func_00110420(*D_00307D00->frame->parent, D_00307D00->frame);
+  if (D_00307CFC->frame->parent)
+    func_00110420(*D_00307CFC->frame->parent, D_00307CFC->frame);
+  if (!func_0011B4F0(name, &D_001D734C))
+    g_player = D_003080B0;
+  else if (!func_0011B4F0(name, &D_001D42F0))
+    g_player = D_00307D00;
+  else
+    g_player = D_00307CFC;
+  if (activate)
+    func_0009D280(g_player);
+  func_0009D780(g_player);
+  func_001105E0(g_player->frame, matrix, 0);
+  func_00110000(g_player->frame);
+  func_00110480(root, g_player->frame, 8);
+  if (activate) {
+    func_0011BED0();
+    func_0009BF40(g_player);
+    func_00012D60(g_player, 0x15);
+    func_0011BED0();
+    func_0002FD50(g_player);
+  } else {
+    func_00012D60(g_player, 0x15);
+  }
   func_000F8FA0(g_player);
-  func_0009D640(g_player);
-  func_00110060(*(int*)(g_player+0x2c),matrix);
-  root=**(int**)(*(int*)(g_player+0x2c)+0x2c);
- }else{
-  int f=*(int*)(D_003080B0+0x2c);
-  root=**(int**)(f+0x2c);
-  func_00110060(f,matrix);
- }
- func_0009D3E0(D_003080B0);
- func_0009D3E0(D_00307D00);
- func_0009D3E0(D_00307CFC);
- DetachF49Frame(*(int*)(D_003080B0+0x2c));
- DetachF49Frame(*(int*)(D_00307D00+0x2c));
- DetachF49Frame(*(int*)(D_00307CFC+0x2c));
- int chosen;
- if(!func_0011B4F0(name,&D_001D734C))chosen=D_003080B0;
- else if(!func_0011B4F0(name,&D_001D42F0))chosen=D_00307D00;
- else chosen=D_00307CFC;
- g_player=chosen;
- if(activate)func_0009D280(chosen);
- func_0009D780(g_player);
- func_001105E0(*(int*)(g_player+0x2c),matrix,0);
- func_00110000(*(int*)(g_player+0x2c));
- func_00110480(root,*(int*)(g_player+0x2c),8);
- if(activate){
-  func_0011BED0();func_0009BF40(g_player);func_00012D60(g_player,0x15);func_0011BED0();func_0002FD50(g_player);
- }else func_00012D60(g_player,0x15);
- func_000F8FA0(g_player);
- func_000FA750(func_000F9C00(g_player,&D_001DCE44));
- D_002EED64=g_player;
- unsigned int i=0;
- if(i<D_00325160)do{
-  int e=*(int*)(D_00325218+i*4);
-  unsigned int type=*(unsigned short*)(e+2);
-  if(type==D_003251C8 || type==D_00325214 || type==D_00325220 || type==D_00325200 || type==D_003251C4 || type==D_00325150 || type==D_003251AC){
-   int o=*(int*)(e+4);
-   if(o==D_003080B0 || o==D_00307D00 || o==D_00307CFC)*(int*)(e+4)=g_player;
+  func_000FA750(func_000F9C00(g_player, &D_001DCE44));
+  D_002EED64 = g_player;
+  for (unsigned int i = 0; i < D_00325160; i++) {
+    F4Event *e = D_00325218[i];
+    unsigned int type = e->type;
+    if (type == D_003251C8 || type == D_00325214 || type == D_00325220 || type == D_00325200 ||
+        type == D_003251C4 || type == D_00325150 || type == D_003251AC) {
+      if (e->object == D_003080B0 || e->object == D_00307D00 || e->object == D_00307CFC)
+        e->object = g_player;
+    }
   }
-  i++;
- }while(i<D_00325160);
 }
 
 // Global data definitions (inferred from usage)
