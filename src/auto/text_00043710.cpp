@@ -140,7 +140,7 @@ int func_00043AB0(int param_1, int param_2, float *param_3, float *param_4)
   int func_00106AC0(...);
   int func_000463C0(int, float *, float);
   int func_0012ECA0(...);
-  int func_0012E5F0(...);
+  int vec3_add(...);
   unsigned int i, j, best;
   int prev, cur, o, q, ret;
   float bestd, d, r;
@@ -264,7 +264,7 @@ int func_00043AB0(int param_1, int param_2, float *param_3, float *param_4)
     r = *param_4;
     if (func_0012E9D0(diff) <= r * r) return ret;
     func_0012ECA0(diff, 0x3f400000);
-    func_0012E5F0(param_3, p + 0x13c, diff);
+    vec3_add(param_3, p + 0x13c, diff);
     ret = func_000463C0(param_2, param_3, *param_4);
   }
   func_00106AC0(param_2 + 4, p + 0x13c, pt);

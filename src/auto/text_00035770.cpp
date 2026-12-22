@@ -25,7 +25,7 @@ void func_0009D3E0(int);
 void vec3_sub(float *, float *, float *);
 void func_0012E650(float *, float *);
 void vec3_scale(float *, float *, float);
-void func_0012E5F0(float *, float *, float *);
+void vec3_add(float *, float *, float *);
 int anim_is_playing(char *);
 void func_001105E0(int, float *, int);
 void func_00110000(int);
@@ -147,7 +147,7 @@ void func_00035770(char *a, char *p)
         q = object_get_property(a, &D_001D42A4, 0);
         d = (float)(q[1] - q[0]);
         vec3_scale(T, (float *)(p + 0x364), D_001D27B0 - ((float)q[1] - t) / d);
-        func_0012E5F0((float *)(p + 0x40), (float *)(p + 0x370), T);
+        vec3_add((float *)(p + 0x40), (float *)(p + 0x370), T);
         if (anim_is_playing(a + 0x64))
             return;
         *(float *)(p + 0x40) = *(float *)(p + 0x37c);

@@ -89,7 +89,7 @@ void func_0002FD50(int param_1)
   int func_000A1D10(...);
   extern float D_001D27EC;
   extern char D_001D3D50;
-  int func_0012E5F0(...);
+  int vec3_add(...);
   int func_0012ECA0(...);
   extern float D_001D31C8;
   extern char D_001D3D3C;
@@ -156,7 +156,7 @@ void func_0002FD50(int param_1)
   anim_play(iVar1, 1, *(int *)(iVar8 + 4), *(int *)(iVar8 + 4), *(int *)(iVar8 + 8), 0);
   func_00115170(*(int *)(param_1 + 0x98), uVar5, m190);
   func_00115170(*(int *)(param_1 + 0x98), uVar6, m150);
-  func_0012E5F0(local_19c, &m190[12], &m150[12]);
+  vec3_add(local_19c, &m190[12], &m150[12]);
   func_0012ECA0(local_19c, 0x3f000000);
   *(int *)(iVar2 + 0xd4) = local_19c[0];
   *(int *)(iVar2 + 0xd8) = local_19c[1];
@@ -166,7 +166,7 @@ void func_0002FD50(int param_1)
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);
   func_00115170(*(int *)(param_1 + 0x98), uVar5, md0);
   func_00115170(*(int *)(param_1 + 0x98), uVar6, m90);
-  func_0012E5F0(iVar2 + 0x104, &md0[12], &m90[12]);
+  vec3_add(iVar2 + 0x104, &md0[12], &m90[12]);
   func_0012ECA0(iVar2 + 0x104, 0x3f000000);
   puVar4 = (int *)object_get_property(param_1, &D_001D3D28, 0);
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);

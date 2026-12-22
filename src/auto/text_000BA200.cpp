@@ -320,7 +320,7 @@ void func_000BAD30(int index)
     void func_000475E0(void *, void *, void *, float, void *);
     void func_0006D7A0(int, void *, void *);
     void vec3_sub(void *, const void *, const void *);
-    void func_0012E5F0(void *, const void *, const void *);
+    void vec3_add(void *, const void *, const void *);
     unsigned char func_00069E60(const void *, const void *, void *, void *, int);
     void func_0012EE00(void *, const void *, const void *);
     float func_0012EA60(void *);
@@ -378,7 +378,7 @@ void func_000BAD30(int index)
     func_0006D7A0(*(int *)(&D_00314414 + offset), matrix, &query);
     vec3_sub(&delta, &end, &translated);
     delta.y = 0.0f;
-    func_0012E5F0(position, &initial, &delta);
+    vec3_add(position, &initial, &delta);
     float up = position->y;
     int x = ((int *)position)[0];
     int z = ((int *)position)[2];

@@ -72,7 +72,7 @@ void _func_00117710(int a, unsigned int *o) {
 #pragma optimize("", on)
 void func_001177F0(uint *param_1)
 {
-  int func_0012E5F0(...);
+  int vec3_add(...);
   int func_0012ECA0(...);
   int vec3_sub(...);
   float func_0012E7B0(...);
@@ -128,7 +128,7 @@ void func_001177F0(uint *param_1)
       local_24 = local_24 - 1;
     } while (local_24 != 0);
   }
-  func_0012E5F0(puVar1 + 9,&lo[0],&hi[0]);
+  vec3_add(puVar1 + 9,&lo[0],&hi[0]);
   func_0012ECA0(puVar1 + 9,0x3f000000);
   vec3_sub(puVar1 + 6,&hi[0],&lo[0]);
   func_0012ECA0(puVar1 + 6,0x3f000000);

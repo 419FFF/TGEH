@@ -52,7 +52,7 @@ void _func_00033000(void *a, char *s)
   void func_0002E300(void);
   int func_0006D7A0(...);
   int func_00110060(...);
-  int func_0012E5F0(...);
+  int vec3_add(...);
   int func_0012F7A0(...);
   char func_0011AFD0(...);
   char func_000A21A0(int);
@@ -157,7 +157,7 @@ void _func_00033000(void *a, char *s)
     pos[1] = ILD(a, 0xf8);
     pos[2] = ILD(a, 0xfc);
     func_00110060(ILD(a, 0x2c), m);
-    func_0012E5F0(v, (char *)a + 0xe8, s + 0xe0);
+    vec3_add(v, (char *)a + 0xe8, s + 0xe0);
     v[1] = v[1] + 15.0f;
     func_0012F7A0(v, m);
     m[12] = v[0];

@@ -21,7 +21,7 @@ void func_0012E760(V3*);
 char func_00060700();
 char func_0005E1C0();
 double func_0012E9D0(void*);
-void func_0012E5F0(V3*, V3*, V3*);
+void vec3_add(V3*, V3*, V3*);
 char func_00060C20(V3*, V3*, V3*);
 void func_0012E650(V3*, V3*);
 float vec3_length(V3*);
@@ -228,13 +228,13 @@ bool func_0005E4B0()
         return false;
     if (func_0012E9D0(&D_002EEECC) == D_001D27B8 && func_0012E9D0(&D_002EEE58) == D_001D27B8)
         return true;
-    func_0012E5F0(p, &g_cameraPosition, &D_002EEE58);
+    vec3_add(p, &g_cameraPosition, &D_002EEE58);
     if (func_00060C20(&g_cameraPosition, p, 0)) {
         if (func_00060C20(&D_002EEE94, p, p)) {
             func_0012E650(p, &D_002EEE94);
             float l = vec3_length(p);
             func_0012ECA0(p, (l - D_001D2E24) / l);
-            func_0012E5F0(p, &D_002EEE94, p);
+            vec3_add(p, &D_002EEE94, p);
             if (!func_00060C20(&g_cameraPosition, p, 0))
                 g_cameraPosition = v;
         }

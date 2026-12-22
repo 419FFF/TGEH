@@ -499,7 +499,7 @@ LAB_00002c2c:
 void _func_0005F7D0(int param_1)
 {
   extern int _D_00313B60;
-  int _func_00110420(...); int _func_001100A0(...); int _func_0012E5F0(...); int vec3_sub(...); int vec3_add_to(...); int _func_00110480(...);
+  int _func_00110420(...); int _func_001100A0(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...); int _func_00110480(...);
   extern char g_cameraPosition, _D_002EEE94, g_cameraLookAt;
   int local_34;
   char local_30[16];
@@ -508,9 +508,9 @@ void _func_0005F7D0(int param_1)
   int uVar1 = **(int **)(_D_00313B60 + 0x2c);
   _func_00110420(_D_00313B60,uVar1);
   _func_001100A0(param_1,&local_34);
-  _func_0012E5F0(local_10,param_1,local_34 + 0x30);
+  vec3_add(local_10,param_1,local_34 + 0x30);
   _func_001100A0(uVar1,&local_34);
-  _func_0012E5F0(local_20,uVar1,local_34 + 0x30);
+  vec3_add(local_20,uVar1,local_34 + 0x30);
   vec3_sub(local_30,local_10,local_20);
   vec3_add_to(_D_00313B60 + 0x70,local_30);
   vec3_add_to(_D_00313B60 + 0xb0,local_30);

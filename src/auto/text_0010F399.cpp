@@ -416,7 +416,7 @@ void func_00110170(int param_1)
   int func_0012E750(...);
   int vec3_sub(...);
   int func_0012ECA0(...);
-  int func_0012E5F0(...);
+  int vec3_add(...);
   float vec3_length(...);
   int iVar1;
   int *puVar2;
@@ -450,7 +450,7 @@ void func_00110170(int param_1)
     iVar1 = param_1 + 0x10;
     vec3_sub(iVar1, local_10, local_20);
     func_0012ECA0(iVar1, 0x3f000000);
-    func_0012E5F0(param_1, local_10, local_20);
+    vec3_add(param_1, local_10, local_20);
     func_0012ECA0(param_1, 0x3f000000);
     *(float *)(param_1 + 0xd8) = vec3_length(iVar1);
   }

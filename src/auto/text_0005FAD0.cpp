@@ -182,7 +182,7 @@ float func_0005FFD0(float *p1, float *p2, float *p3, int p4)
     float func_0012E7B0(float *, float *);
     void func_0012F120(void *);
     void func_00130620(void *, float *, float *, int);
-    void func_0012E5F0(float *, float *, float *);
+    void vec3_add(float *, float *, float *);
     void func_0012ECA0(float *, float);
     void func_001100A0(unsigned int, unsigned int *);
     void func_0011AFD0(unsigned int, void *, float *, unsigned int);
@@ -212,7 +212,7 @@ float func_0005FFD0(float *p1, float *p2, float *p3, int p4)
     f3 = f2 * f1 / (f1 - D_001D2E24);
     func_0012F120(mat);
     func_00130620(mat, p2, p1, 0);
-    func_0012E5F0(vec, p1, p2);
+    vec3_add(vec, p1, p2);
     func_0012ECA0(vec, 0.5f);
     U(pl[0]) = 0; U(pl[1]) = 0;
     pl[p4] = f1;
@@ -282,7 +282,7 @@ char func_000604D0(int p1, int p2)
     void func_0012EDC0(...);
     float func_0012EA60(...);
     void func_0012ECA0(...);
-    void func_0012E5F0(...);
+    void vec3_add(...);
     void vec3_add_to(...);
     float func_0005FFD0(...);
     float a[3], b[3], c[3];
@@ -293,7 +293,7 @@ char func_000604D0(int p1, int p2)
         func_0012EDC0(a, b);
         func_0012EA60(a);
         func_0012ECA0(a, 100.0f);
-        func_0012E5F0(c, a, p1);
+        vec3_add(c, a, p1);
         D_002EEF70 = 0;
         r1 = func_0005FFD0(p2, p1, c, 0);
         if (D_002EEF70) D_002EEF28 = 1;
@@ -302,9 +302,9 @@ char func_000604D0(int p1, int p2)
             vec3_add_to(&D_002EEE58, a);
         }
         a[0] = 0; a[1] = 0; a[2] = 0;
-        func_0012E5F0(b, p1, a);
+        vec3_add(b, p1, a);
         a[0] = 0; a[1] = 75.0f; a[2] = 0;
-        func_0012E5F0(c, b, a);
+        vec3_add(c, b, a);
         r2 = func_0005FFD0(p2, b, c, 1);
         if (r2 != D_001D27B8 && r2 != D_001D4C9C) {
             func_0012ECA0(a, -r2);

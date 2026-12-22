@@ -88,7 +88,7 @@ void func_0009BDB0(int param_1, volatile float *param_2, volatile float *param_3
 void func_0009BF40(int o)
 {
  int func_00110170(...); int func_00110060(...); int func_0009BDB0(...); int func_0012F7A0(...);
- int func_0012E5F0(...); int vec3_sub(...); int func_0006B5A0(...);
+ int vec3_add(...); int vec3_sub(...); int func_0006B5A0(...);
  void func_0012ECA0(int, float);
  float vec3_length(...);
  extern char D_001D3CC4;
@@ -129,7 +129,7 @@ void func_0009BF40(int o)
  if (mx[0] < mn[0]) { mn[0] = 0; mx[0] = 0; }
  if (mx[1] < mn[1]) { mn[1] = 0; mx[1] = 0; }
  if (mx[2] < mn[2]) { mn[2] = 0; mx[2] = 0; }
- func_0012E5F0(o + 0x40, mn, mx);
+ vec3_add(o + 0x40, mn, mx);
  func_0012ECA0(o + 0x40, 0.5f);
  vec3_sub(o + 0x30, mx, mn);
  func_0012ECA0(o + 0x30, 0.5f);

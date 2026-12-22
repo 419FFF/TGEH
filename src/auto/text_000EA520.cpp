@@ -55,7 +55,7 @@ void func_000EAE90(void)
   void func_000EA3E0(int);
   float func_000A2310(int);
   int anim_is_playing(int);
-  void func_0012E5F0(void *, void *, void *);
+  void vec3_add(void *, void *, void *);
   void func_0012ECA0(void *, float);
   void func_00011CB0(void *, void *);
   int func_001031C0(int, void *);
@@ -123,7 +123,7 @@ void func_000EAE90(void)
       D_003241E0 = 0;
       func_00115170(*(int *)(s + 0x98), D_003244C8, mA);
       func_00115170(*(int *)(s + 0x98), D_003244CC, mB);
-      func_0012E5F0(w, &mB[12], &mB[12]);
+      vec3_add(w, &mB[12], &mB[12]);
       func_0012ECA0(w, 0.5f);
       func_00110060(*(int *)(s + 0x2c), m3);
       func_00011CB0(&D_003241A0, m3);

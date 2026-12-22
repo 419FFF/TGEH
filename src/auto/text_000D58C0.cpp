@@ -13,35 +13,43 @@ char func_000D5950(int *out)
     extern unsigned char D_0031BCA0, D_0031BCB0[];
     extern undefined D_0031BCA4;
     extern int D_0031BCB4[];
-    unsigned char *a = &D_0031BCA0;
-    int *s = (int *)&D_0031BCA4;
     char count = 0;
-    int i;
+    int *p;
+    unsigned char *c;
+    int n;
     char j, k;
-    for (i = 0; i < 3; i++) {
-        if (a[i] == D_0031BCB0[i]) {
-            D_0031BCB4[i] = 3;
-            s[i] = 3;
-            out[i] = 3;
+    p = (int *)&D_0031BCA4;
+    c = &D_0031BCA0;
+    n = 3;
+    do {
+        if (*c == c[0x10]) {
+            p[4] = 3;
+            *p = 3;
+            *(int *)((char *)p + ((char *)out - (char *)&D_0031BCA4)) = 3;
             count++;
         }
-    }
+        c++;
+        p++;
+    } while (--n);
     for (j = 0; j < 3; j++) {
         for (k = 0; k < 3; k++) {
-            if (j != k && a[k] == D_0031BCB0[j] && s[k] == 0 && D_0031BCB4[j] == 0) {
+            if (j != k && (&D_0031BCA0)[k] == D_0031BCB0[j] && ((int *)&D_0031BCA4)[k] == 0 && D_0031BCB4[j] == 0) {
                 D_0031BCB4[j] = 2;
-                s[k] = 2;
-                out[k] = 2;
+                ((int *)&D_0031BCA4)[(int)k] = 2;
+                out[(int)k] = 2;
                 break;
             }
         }
     }
-    for (i = 0; i < 3; i++) {
-        if (s[i] == 0) {
-            s[i] = 1;
-            out[i] = 1;
+    p = (int *)&D_0031BCA4;
+    n = 3;
+    do {
+        if (*p == 0) {
+            *p = 1;
+            *(int *)((char *)p + ((char *)out - (char *)&D_0031BCA4)) = 1;
         }
-    }
+        p++;
+    } while (--n);
     return count;
 }
 
@@ -139,13 +147,13 @@ void func_000D5AD0(char *param_1)
 
 int func_000D5C00(char a) {
  extern float D_001D27B8,D_0031E4C4,D_0031E4C8,D_0031E4C0,D_00307DB4,D_0031E4E8,D_001D27F8;
- extern volatile float D_0031E4CC;
+ extern float D_0031E4CC;
  float t;
  D_0031E4C8+=a?D_0031E4C4:D_001D27B8;
  t=((D_0031E4C0-((D_00307DB4-D_0031E4E8)+D_0031E4C8))/D_0031E4C0)*D_001D27F8;
  if(!(t>D_001D27B8)) t=D_001D27B8;
  D_0031E4CC=t;
- return D_0031E4CC==D_001D27B8;
+ return !(*(volatile float*)&D_001D27B8!=(double)*(volatile float*)&D_0031E4CC);
 }
 
 int _func_000D5C80(void)
@@ -155,7 +163,7 @@ int _func_000D5C80(void)
   extern char D_0031BC90, D_0031BC50, D_0031BC20, D_0031D980;
   void _func_0011F270(int *, float, void *, int);
   void _func_0012E650(void *, void *);
-  void _func_0012E5F0(void *, void *, void *);
+  void vec3_add(void *, void *, void *);
   void _func_000D5170(void *, int);
   void _func_00110330(int, int);
   char b1[16], b2[16];
@@ -170,7 +178,7 @@ int _func_000D5C80(void)
   _func_0011F270((int *)(D_0031E4D0 + 4), 0.0f, b1, 0);
   _func_0011F270((int *)(D_0031E4D0 + 4), f2, b2, 0);
   _func_0012E650(b2, b1);
-  _func_0012E5F0(&D_0031BC50, &D_0031BC90, b2);
+  vec3_add(&D_0031BC50, &D_0031BC90, b2);
   _func_000D5170(&D_0031BC20, D_0031BC14);
   n = (unsigned int)(D_0031E4CC * D_001D2BB4 + D_001D4F88);
   if (n > 0) {
@@ -437,12 +445,12 @@ void func_000D6390(void)
 
 void func_000D6490(int a,int b,int c) {
  extern int D_0031B9D4,D_0031B870,D_0031BB30;
- int func_00110060(...),func_0012FE20(...),func_0012F5B0(...),func_0012E5F0(...);
+ int func_00110060(...),func_0012FE20(...),func_0012F5B0(...),vec3_add(...);
  __declspec(align(16)) char local[0x40]; char small[12];
  func_00110060(D_0031B9D4,local);
  func_0012FE20(&D_0031B870,0,c,0);
  func_0012F5B0(small,b,&D_0031B870);
- func_0012E5F0(a,&D_0031BB30,small);
+ vec3_add(a,&D_0031BB30,small);
 }
 
 void func_000D64F0(void) {

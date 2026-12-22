@@ -84,7 +84,7 @@ void _func_00047420(int *dst, int *src, int *p)
 {
     void func_00130DD0(...);
     void vec3_sub(...);
-    void func_0012E5F0(...);
+    void vec3_add(...);
     int L[17];
     int *a = L, *t = L + 3, *u = L + 6, *w = L + 9, *q = L + 13;
     int i;
@@ -103,7 +103,7 @@ void _func_00047420(int *dst, int *src, int *p)
         vec3_sub(t, e, q);
         func_00130DD0(u, t, a, src[3]);
         w[3] = 0x3f800000;
-        func_0012E5F0(w, u, q);
+        vec3_add(w, u, q);
         e[0] = w[0]; e[1] = w[1]; e[2] = w[2]; e[3] = w[3];
     }
 }
@@ -131,10 +131,10 @@ float __cdecl _func_00047510(float x, float y)
 
 void __cdecl _func_000475E0(int a, int b, int c, float d, int *e)
 {
-    int _func_0012F120(...), vec3_sub(...), _func_0012E5F0(...), _func_00047420(...), _func_0012EE00(...), _func_00130590(...);
+    int _func_0012F120(...), vec3_sub(...), vec3_add(...), _func_00047420(...), _func_0012EE00(...), _func_00130590(...);
     float _func_0012EA60(...);
     int aa[4]; float bb[4];
-    _func_0012F120(a);vec3_sub(a+0x30,c,b);_func_0012E5F0(aa,c,b);
+    _func_0012F120(a);vec3_sub(a+0x30,c,b);vec3_add(aa,c,b);
     bb[0]=0.0f;bb[1]=1.0f;bb[2]=0.0f;bb[3]=d;
     _func_00047420(a,bb,aa);
     if(e){int *p=(int *)(a+0x10),*q=(int *)(a+0x20);

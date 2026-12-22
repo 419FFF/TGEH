@@ -24,7 +24,7 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
   int func_00011CB0(...);
   int func_000696A0(int *, float, void *, int);
   int vec3_add_to(...);
-  int func_0012E5F0(...);
+  int vec3_add(...);
   float vec3_length(...);
   int func_0006C850(...);
   int vec3_scale(void *, void *, float);
@@ -76,7 +76,7 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
     vec3_add_to(v, param_3 + 1);
   }
   pos = param_2 + 0xc;
-  func_0012E5F0(target, v, pos);
+  vec3_add(target, v, pos);
   move.speed = param_3[0x54];
   if (move.speed == 0) move.speed = 5;
   len = vec3_length(v);

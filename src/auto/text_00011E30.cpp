@@ -367,7 +367,7 @@ void _func_000129B0(void)
   extern void *_D_001E3624[];
   int func_001100A0(int, int *);
   int func_0012F5B0(void *, int, int);
-  int func_0012E5F0(void *, void *, int);
+  int vec3_add(void *, void *, int);
   int func_001060F0(void);
   int func_000F8F40(int);
   char func_000F8580(int);
@@ -384,7 +384,7 @@ void _func_000129B0(void)
     func_001100A0(*(int *)(g_player + 0x2c), &local_334);
     func_0012F5B0(local_32c, g_player + 0xe8, local_334);
     local_32c[2] = local_32c[2] - *(float *)(g_player + 0xf8);
-    func_0012E5F0(&_D_00307CE8, local_32c, local_334 + 0x30);
+    vec3_add(&_D_00307CE8, local_32c, local_334 + 0x30);
     _D_00307DB8 = 0;
     _D_002EB02D = 0;
     if (_D_002EAF8C != 0) {

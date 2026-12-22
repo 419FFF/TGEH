@@ -60,7 +60,7 @@ void func_000D65D0(void)
   int func_000D54E0(...);
   extern undefined4 D_0031BAF4;
   int func_0012F610(...);
-  int func_0012E5F0(...);
+  int vec3_add(...);
   extern undefined D_0031BB30;
   int func_000D5FF0(...);
   int object_get_property(...);
@@ -206,7 +206,7 @@ void func_000D65D0(void)
   local_160[2] = -50.0f;
   func_00110060(D_0031BAF4,local_150);
   func_0012F610(&local_160,local_150);
-  func_0012E5F0(((undefined *)&D_0031B8A0),((undefined *)&D_0031BB30),&local_160);
+  vec3_add(((undefined *)&D_0031B8A0),((undefined *)&D_0031BB30),&local_160);
   func_000D51E0(((undefined *)&D_0031B870),D_0031B864);
   func_000D5FF0();
   puVar5 = (undefined4 *)object_get_property(D_0031BA60,((undefined *)&D_001DAEA0),0);

@@ -14,7 +14,7 @@ void squisher_grinder_update(void)
   extern float D_001D31C8, D_001D28E0, D_001D2B64, D_001D4270, D_001D2BC0;
   extern char D_001DB5D0, D_001DB5C4;
   int func_0012F610(...);
-  int func_0012E5F0(...);
+  int vec3_add(...);
   int vec3_sub(...);
   int vec3_scale(...);
   float vec3_length(...);
@@ -37,7 +37,7 @@ void squisher_grinder_update(void)
     V[1] = 400.0f;
     V[2] = 0.0f;
     func_0012F610(V, g + 0x410);
-    func_0012E5F0(g + 0x490, g + 0x440, V);
+    vec3_add(g + 0x490, g + 0x440, V);
     *(int *)(g + 0x49c) = 1;
     break;
   case 1:
@@ -59,7 +59,7 @@ void squisher_grinder_update(void)
     V[1] = -400.0f;
     V[2] = 0.0f;
     func_0012F610(V, g + 0x410);
-    func_0012E5F0(g + 0x490, g + 0x440, V);
+    vec3_add(g + 0x490, g + 0x440, V);
     *(int *)(g + 0x49c) = 4;
     break;
   case 4:
@@ -102,7 +102,7 @@ void squisher_grinder_update(void)
         V[1] = 100.0f;
         V[2] = 0.0f;
         func_0012F610(V, e + 0x10);
-        func_0012E5F0(e + 0x120, e + 0x40, V);
+        vec3_add(e + 0x120, e + 0x40, V);
         *(int *)(e + 0x134) = 2;
         if (*(int *)(g + 0x770) == 7) {
           *(int *)(g + 0x770) = 8;
@@ -165,7 +165,7 @@ void squisher_grinder_update(void)
       V[1] = -100.0f;
       V[2] = 0.0f;
       func_0012F610(V, e + 0x10);
-      func_0012E5F0(e + 0x120, e + 0x40, V);
+      vec3_add(e + 0x120, e + 0x40, V);
       *(int *)(e + 0x134) = 7;
     }
     break;
@@ -392,7 +392,7 @@ void func_0012E700(void*, void*, void*);
 void func_0012F730(void*, void*, void*);
 void func_000D5170(void*, int);
 void func_0012FE20(void*, int, int, int);
-void func_0012E5F0(void*, void*, void*);
+void vec3_add(void*, void*, void*);
 void func_000DCB30(void)
 {
     char local[16];
@@ -411,7 +411,7 @@ void func_000DCB30(void)
     v.x = 0;
     v.y = t;
     v.z = 0;
-    func_0012E5F0(D_0031EA74, D_0031E7A0, &v);
+    vec3_add(D_0031EA74, D_0031E7A0, &v);
 }
 
 void _func_000DCC40(void)

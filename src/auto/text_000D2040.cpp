@@ -31,7 +31,7 @@ void _func_000D2040(void)
   void _func_0012F250(float *, float *, float *);
   void vec3_sub(float *, float *, float *);
   void _func_0012ECA0(float *, float);
-  void _func_0012E5F0(float *, float *, float *);
+  void vec3_add(float *, float *, float *);
   void _func_0012F2E0(float *, float *);
   void _func_001105E0(unsigned, float *, int);
   unsigned obj;
@@ -117,7 +117,7 @@ void _func_000D2040(void)
     }
     vec3_sub(vec, D_00318E14, D_00318E08);
     _func_0012ECA0(vec, D_00318E04);
-    _func_0012E5F0(me0, D_00318E08, vec);
+    vec3_add(me0, D_00318E08, vec);
     _func_0012F2E0(m110, md0);
     _func_001105E0(obj, m110, 1);
     return;
@@ -409,14 +409,14 @@ void func_000D2ED0(void* obj,void* out) {
 void func_000D2F90(void* param_1) {
  int func_00110060(...); extern int D_0031ACB0;
  int func_0012F610(...); extern char D_0031B870;
- int func_0012E5F0(...); extern char D_0031AE30;
+ int vec3_add(...); extern char D_0031AE30;
  __m128 dummy = _mm_setzero_ps();
  unsigned int v[3];
  int a[16];
  func_00110060(D_0031ACB0,a);
  v[0]=0; v[1]=0xc38c0000; v[2]=0xc2f00000;
  func_0012F610(v,&D_0031B870);
- func_0012E5F0(param_1,&D_0031AE30,v);
+ vec3_add(param_1,&D_0031AE30,v);
 }
 #pragma optimize("y", off)
 

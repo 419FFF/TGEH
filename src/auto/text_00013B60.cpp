@@ -130,7 +130,7 @@ void func_00013FB0(int param_1)
   int func_00047040(...);
   int vec3_scale(void *, int, float);
   extern float D_001E461C;
-  int func_0012E5F0(...);
+  int vec3_add(...);
   int func_00047260(...);
   int func_000471B0(...);
   int func_00045CC0(...);
@@ -294,7 +294,7 @@ LAB_00002600:
     func_000124E0(param_1,local_78,*(undefined4 *)piVar1[0xc],0x41700000);
     func_001100A0(*(undefined4 *)(param_1 + 0x2c),&local_7c);
     vec3_scale(local_68,(int)local_7c + 0x20,D_001E461C * *(float *)(piVar1 + 0x58));
-    func_0012E5F0(&local_74,piVar1 + 0x4f,local_68);
+    vec3_add(&local_74,piVar1 + 0x4f,local_68);
     cVar4 = func_00047260(param_1,*(undefined4 *)(piVar1[0x1b] + 8),&local_74,local_5c);
     if ((cVar4 == '\0') && (cVar4 = func_000471B0(piVar1[0x1b],&local_74,0), cVar4 != '\0')) {
       piVar1[0x4f] = local_74;

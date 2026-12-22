@@ -10,7 +10,7 @@ void func_000DCE40(void)
   extern int D_0031FC84, D_0031FC88, D_0031FC8C, D_0031FC78, D_0031FC7C, D_0031FC80;
   extern int D_0031FC10, D_0031FC14, D_0031FC18; extern float D_001D35F8, D_00307DB4, D_0031E6C4;
   extern char D_001DB5F4;
-  float func_0012E7B0(...); int func_000DCA80(...), vec3_sub(...), func_0012E5F0(...), func_000D5170(...), func_00103210(...), func_00103990(...);
+  float func_0012E7B0(...); int func_000DCA80(...), vec3_sub(...), vec3_add(...), func_000D5170(...), func_00103210(...), func_00103990(...);
   char *p = D_0031FB50;
   int a[3], b[3], c[3], d[3];
   if (p != 0 && D_0031EA90 == 0) {
@@ -24,7 +24,7 @@ void func_000DCE40(void)
       *(int*)(p + 0x2f4) = 0;
       func_000DCA80(p + 0x10, p);
       vec3_sub(c, p + 0x40, p + 0x260);
-      func_0012E5F0(a, &D_0031FC10, c);
+      vec3_add(a, &D_0031FC10, c);
       *(int*)(p + 0x40) = a[0];
       *(int*)(p + 0x44) = a[1];
       *(int*)(p + 0x48) = a[2];
@@ -32,7 +32,7 @@ void func_000DCE40(void)
       b[0] = 0;
       *(float*)&b[1] = *(float*)(*(char**)p + 0xf8);
       b[2] = 0;
-      func_0012E5F0(d, p + 0x40, b);
+      vec3_add(d, p + 0x40, b);
       D_0031FC10 = d[0];
       D_0031FC18 = d[2];
       D_0031FC14 = d[1];
@@ -49,15 +49,15 @@ void func_000DCFC0(int param_1, int param_2)
 {
   int vec3_sub(...);
   int func_0012F610(...);
-  int func_0012E5F0(...);
+  int vec3_add(...);
   undefined1 local_c [12];
   
   vec3_sub(local_c,param_1 + 0x170,param_1 + 0x80);
   func_0012F610(local_c,param_1 + 0x10);
-  func_0012E5F0(param_1 + 0x254,param_2 + 0x30,local_c);
+  vec3_add(param_1 + 0x254,param_2 + 0x30,local_c);
   vec3_sub(local_c,param_1 + 0x200,param_1 + 0x80);
   func_0012F610(local_c,param_1 + 0x10);
-  func_0012E5F0(param_1 + 0x260,param_2 + 0x30,local_c);
+  vec3_add(param_1 + 0x260,param_2 + 0x30,local_c);
   return;
 }
 
@@ -316,7 +316,7 @@ void func_000DD560(int *self)
 }
 
 #pragma optimize("y", on)
-void func_000DD770(int p,int q){int vec3_sub(...);int func_0012E5F0(...);int func_000D5170(...);int func_000DCB30(...);float v[9];v[1]=(float)(-((double)*(float*)(p+0x214)-(double)*(float*)(p+0x44)-(double)*(float*)(*(int*)(p+0x1d4)+0x14)));*(int*)&v[0]=0;v[2]=0.0f;vec3_sub(&v[3],q+0x254,q+0x40);func_0012E5F0(&v[6],q+0x40,&v[3]);func_0012E5F0(p+0x40,&v[6],v);func_000D5170(p+0x10,*(int*)(p+4));func_000DCB30();}
+void func_000DD770(int p,int q){int vec3_sub(...);int vec3_add(...);int func_000D5170(...);int func_000DCB30(...);float v[9];v[1]=(float)(-((double)*(float*)(p+0x214)-(double)*(float*)(p+0x44)-(double)*(float*)(*(int*)(p+0x1d4)+0x14)));*(int*)&v[0]=0;v[2]=0.0f;vec3_sub(&v[3],q+0x254,q+0x40);vec3_add(&v[6],q+0x40,&v[3]);vec3_add(p+0x40,&v[6],v);func_000D5170(p+0x10,*(int*)(p+4));func_000DCB30();}
 
 void func_000DD800(void)
 {

@@ -179,7 +179,7 @@ void func_000C1570(void)
 {
   int func_001100A0(...);
   extern int g_player, D_00314D90, D_00313B60;
-  int func_0012E5F0(...);
+  int vec3_add(...);
   int func_0012ECA0(...);
   extern float D_001D9A58, D_00314DE8, D_001D9A54;
   int func_00130620(...);
@@ -191,7 +191,7 @@ void func_000C1570(void)
   __declspec(align(16)) float m[16];
   func_001100A0(*(int *)(g_player + 0x2c), &pa);
   func_001100A0(*(int *)(D_00314D90 + 0x2c), &pb);
-  func_0012E5F0(v, pa + 12, pb + 12);
+  vec3_add(v, pa + 12, pb + 12);
   func_0012ECA0(v, 0x3f000000);
   v[1] = v[1] + 200.0f;
   t[0] = (pa[12] < pb[12] ? pa[12] : pb[12]) - D_001D9A58;

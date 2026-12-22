@@ -91,7 +91,7 @@ void func_00060880(char *p, int pos, float r)
 #pragma optimize("y", on)
 void _func_00060980(void) {
     float func_0012E7B0(float *, float *);
-    void func_0012E5F0(float *, float *, float *);
+    void vec3_add(float *, float *, float *);
     void func_0012ECA0(float *, float);
     void func_00060880(void *, float *, float);
     void func_00060780(void *, float *, float);
@@ -104,7 +104,7 @@ void _func_00060980(void) {
     unsigned int i;
 
     dist = func_0012E7B0((float *)&D_002EEE94, (float *)&g_cameraPosition);
-    func_0012E5F0(vec, (float *)&D_002EEE94, (float *)&g_cameraPosition);
+    vec3_add(vec, (float *)&D_002EEE94, (float *)&g_cameraPosition);
     func_0012ECA0(vec, 0.5f);
     for (i = 0; i < D_002EED18->count; i++) {
         unsigned int type = D_002EED18->e[i].type;

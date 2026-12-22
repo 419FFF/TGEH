@@ -48,7 +48,7 @@ extern void func_000124E0(int, void *, float, float);
 extern void func_00045AF0(int, int, int);
 extern char func_00045E00(int, int, int, int, float, int, int, int);
 extern void vec3_scale(void *, int, float);
-extern void func_0012E5F0(void *, void *, void *);
+extern void vec3_add(void *, void *, void *);
 extern void func_0004FE30(int, int);
 extern void func_0004FEC0(int, int);
 extern void func_0004FF10(int, int);
@@ -296,7 +296,7 @@ void _func_00051E50(int object, int q) {
         func_001100A0(*(int *)(object + 0x2c), &mat);
         p = (float *)(q + 0x15c);
         vec3_scale(&a, mat + 0x20, D_001E461C * *p);
-        func_0012E5F0(&w, &a, (void *)(q + 0x138));
+        vec3_add(&w, &a, (void *)(q + 0x138));
         if (!func_00047260(*(int *)(Q68 + 4), *(int *)(Q68 + 8), &w, &b) && func_000471B0(Q68, &w, 0))
             *(Vec3_51E50 *)(q + 0x138) = w;
         if (anim_is_playing(object + 0x64) == 0) {

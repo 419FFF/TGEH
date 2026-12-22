@@ -75,7 +75,7 @@ void _func_00022680(unsigned int *out, unsigned int *src, int param3, unsigned i
   while (j != 12);
 }
 
-void func_00022780(int a,int b,int c,int d){int func_00022680(...);int func_0012EE00(...);float func_0012EA60(...);int vec3_sub(...);int func_0012E5F0(...);char tmp[12];func_00022680(a,a,c,d);func_00022680(a+16,a+16,c,d);func_0012EE00(a+32,a,a+16);(void)func_0012EA60(a+32);vec3_sub(tmp,a+48,b);func_00022680(tmp,tmp,c,d);func_0012E5F0(a+48,tmp,b);}
+void func_00022780(int a,int b,int c,int d){int func_00022680(...);int func_0012EE00(...);float func_0012EA60(...);int vec3_sub(...);int vec3_add(...);char tmp[12];func_00022680(a,a,c,d);func_00022680(a+16,a+16,c,d);func_0012EE00(a+32,a,a+16);(void)func_0012EA60(a+32);vec3_sub(tmp,a+48,b);func_00022680(tmp,tmp,c,d);vec3_add(a+48,tmp,b);}
 
 #pragma optimize("y", on)
 void func_00022800(int a){

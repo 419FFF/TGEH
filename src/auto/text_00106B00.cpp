@@ -205,7 +205,7 @@ void _func_00107410(int p,int *q){int _func_0011B4F0(...);int _func_0013E9DB(...
 unsigned char _func_001074C0(int a, unsigned int b)
 {
   int _func_001100A0(int, void *);
-  void _func_0012E5F0(void *, unsigned int, int);
+  void vec3_add(void *, unsigned int, int);
   void _func_0012E700(void *, unsigned int, void *);
   void _func_0012F810(void *, void *, int);
   double _func_0012E9D0(void *);
@@ -217,7 +217,7 @@ unsigned char _func_001074C0(int a, unsigned int b)
   int s = *(int *)(b + 0x14);
   if (*(char *)(s + 0x60) == 0) return 0;
   _func_001100A0(*(int *)(*(int *)(b + 0xc) + 0x2c), &b);
-  _func_0012E5F0(w, b + 0x30, s + 0x48);
+  vec3_add(w, b + 0x30, s + 0x48);
   w[3] = 1.0f;
   _func_001100A0(*(int *)(a + 0x2c), &b);
   _func_0012E700(x, b + 0x30, w);

@@ -114,7 +114,7 @@ void func_000C6810(void)
   int func_00110060(...);
   void func_001031A0(int, float);
   float func_0012E7B0(...);
-  int func_0012E5F0(...);
+  int vec3_add(...);
   int func_001100D0(...);
   int func_00022780(...);
   int func_0010FF70(...);
@@ -140,7 +140,7 @@ void func_000C6810(void)
       g = D_00315C94 * f;
       func_001031A0(piVar3[0x32f], g * D_001D515C);
       if (p->e1 == 0) {
-        func_0012E5F0(p->b, p->d, D_00314F80);
+        vec3_add(p->b, p->d, D_00314F80);
         func_001100D0(*piVar3, &buf);
         func_00022780(&buf, *piVar3 + 0xc0, vec, p->a);
         func_0010FF70(*piVar3, &buf);

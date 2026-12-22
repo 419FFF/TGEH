@@ -10,7 +10,7 @@ bool func_00110E00(int unused, float *param_1, float param_2, float *param_3, fl
   float func_0012E8C0(...);
   char func_00110A20(...);
   int func_0012ECA0(...);
-  int func_0012E5F0(...);
+  int vec3_add(...);
   int func_001107C0(...);
   int func_0012EB70(...);
   float fVar1;
@@ -47,7 +47,7 @@ bool func_00110E00(int unused, float *param_1, float param_2, float *param_3, fl
   }
   func_0012EA60(local_70);
   func_0012ECA0(local_70, -func_0012E8C0(local_70, local_d0));
-  func_0012E5F0(local_a0, local_d0, local_70);
+  vec3_add(local_a0, local_d0, local_70);
   func_0012EA60(local_a0);
   func_0012ECA0(local_a0, -1.0f);
   func_0012E8C0(local_c0, local_a0);

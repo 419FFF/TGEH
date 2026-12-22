@@ -76,7 +76,7 @@ void func_000D44A0(void)
   extern float D_001DADB0, D_001D35F8, D_0031ADA0, D_001DADAC, D_001D27B8, D_001D2BB4;
   extern char D_0031AD10[], D_001DADD4[], D_001DADC0[], D_001DADB4[];
   int func_00110060(int, float *);
-  void func_0012E5F0(Vec3_000D44A0 *, float *, Vec3_000D44A0 *);
+  void vec3_add(Vec3_000D44A0 *, float *, Vec3_000D44A0 *);
   void func_0012FE20(float *, float, float, float);
   void vec3_add_to(Vec3_000D44A0 *, Vec3_000D44A0 *);
   void vec3_sub(Vec3_000D44A0 *, Vec3_000D44A0 *, Vec3_000D44A0 *);
@@ -109,7 +109,7 @@ void func_000D44A0(void)
   for (q = D_0031B3DC; q < D_0031B3DC + 0x400; q += sizeof(Piece_000D44A0)) {
     p = (Piece_000D44A0 *)(q - 0x1c);
     func_00110060(p->handle, world);
-    func_0012E5F0(&local, &D_0031AD40, &p->pos);
+    vec3_add(&local, &D_0031AD40, &p->pos);
     switch (p->state) {
     case 0:
       p->vel.x = p->vel.y = p->vel.z = 0.0f;
