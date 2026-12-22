@@ -111,7 +111,7 @@ void _func_000A86D0(void)
   extern int D_00312DA8, D_00312DAC, D_00308158, D_00312D8C;
   extern float D_001D27B8;
   int func_0009C590(char *, ...);
-  int func_0009C7A0(int, char *, int);
+  int object_get_property(int, char *, int);
   void func_0009D3E0(int);
   int func_00100540(char *);
   void func_000A7D80(void);
@@ -128,8 +128,8 @@ void _func_000A86D0(void)
 
   func_0009C590(&D_001D7918);
   D_00312DA8 = -1;
-  D_00312DAC = func_0009C7A0(D_00308158, &D_001D7AC8, 0);
-  pfVar1 = (float *)func_0009C7A0(D_00308158, &D_001D7AB8, 0);
+  D_00312DAC = object_get_property(D_00308158, &D_001D7AC8, 0);
+  pfVar1 = (float *)object_get_property(D_00308158, &D_001D7AB8, 0);
   if ((double)D_001D27B8 != (double)*pfVar1) {
     func_0009D3E0(func_0009C590(&D_001D7AAC));
   }

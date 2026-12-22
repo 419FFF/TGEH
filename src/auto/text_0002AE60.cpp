@@ -26,7 +26,7 @@ float func_000A2310(...);
 void func_00029CB0(...);
 void func_00088A50(...);
 void func_0009D3E0(...);
-float *func_0009C7A0(...);
+float *object_get_property(...);
 void func_000ECB20(...);
 void func_00029D50(...);
 void func_0012F120(...);
@@ -266,7 +266,7 @@ void func_0002AE60(int obj)
     }
     if (*(char *)(obj + 0x174) && s[0x31] != 0 && s[5] == 0) {
         if (*(int *)(obj + 0x168) == 0x3f800000) {
-            float *r = func_0009C7A0(obj, &D_001D2E68, 0);
+            float *r = object_get_property(obj, &D_001D2E68, 0);
             if (r != 0 && *r > *(float *)(obj + 0x168))
                 return;
         }

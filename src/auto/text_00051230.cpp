@@ -48,7 +48,7 @@ void func_001155F0(int, int, void *);
 void func_00116820(void);
 void func_001156D0(int);
 void func_000124E0(char *, void *, int, float);
-float *func_0009C7A0(char *, char *, int);
+float *object_get_property(char *, char *, int);
 void func_00028B40(char *);
 void func_000120B0(char *, float, int, int);
 void func_00051230(int p1, int p2)
@@ -274,7 +274,7 @@ void func_00051230(int p1, int p2)
             ev.obj = a;
             D_002EAF80(&ev);
         }
-        t = func_0009C7A0(a, D_001D28FC, 2);
+        t = object_get_property(a, D_001D28FC, 2);
         if (t) {
             float dt = func_00011D40(a);
             if (*t > D_001D288C && dt > D_001D280C) {

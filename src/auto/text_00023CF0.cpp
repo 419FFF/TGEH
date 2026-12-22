@@ -21,7 +21,7 @@ void func_00023CF0(int param_1)
   int func_0006B640(...);
   int func_001105E0(...);
   int func_00110000(...);
-  int *func_0009C7A0(...);
+  int *object_get_property(...);
   int func_00045A60(...);
   int func_000A1BB0(...);
   int func_00131990(...);
@@ -68,7 +68,7 @@ void func_00023CF0(int param_1)
   func_001105E0(*(int *)(param_1 + 0x2c), mat, 1);
   func_00110000(*(int *)(param_1 + 0x2c));
   *(char *)(obj + 0x14) = 0;
-  obj[0xb] = *func_0009C7A0(param_1, "SpeedRun", 0);
+  obj[0xb] = *object_get_property(param_1, "SpeedRun", 0);
   obj[0xc] = 0;
   func_00045A60(param_1);
   obj[7] = func_000A1BB0(param_1, "turn180");
@@ -88,7 +88,7 @@ void func_00024550(void *p)
 #pragma optimize("y", off)
 
 #pragma optimize("y", on)
-static __declspec(noinline) void func_00024580(unsigned int *p)
+void func_00024580(unsigned int *p)
 {
     p[0x17c/4]=0;
     p[0x180/4]=0x3f800000;
@@ -102,5 +102,5 @@ static __declspec(noinline) void func_00024580(unsigned int *p)
     p[0x1a0/4]=0;
 }
 #pragma optimize("y", off)
- void __fastcall func_000245D0(unsigned int *p){p[0x17c/4]=0;p[0x180/4]=0x3f800000;p[0x184/4]=0x3f800000;p[0x188/4]=0x3f800000;p[0x18c/4]=0x3f800000;p[0x190/4]=0;p[0x194/4]=0x3f800000;p[0x198/4]=0x3f800000;p[0x19c/4]=0;p[0x1a0/4]=0;}
+void __fastcall func_000245D0(unsigned int *p){p[0x17c/4]=0;p[0x180/4]=0x3f800000;p[0x184/4]=0x3f800000;p[0x188/4]=0x3f800000;p[0x18c/4]=0x3f800000;p[0x190/4]=0;p[0x194/4]=0x3f800000;p[0x198/4]=0x3f800000;p[0x19c/4]=0;p[0x1a0/4]=0;}
 

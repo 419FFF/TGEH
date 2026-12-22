@@ -8,7 +8,7 @@ extern void func_00102E80(int);
 extern int func_001031C0(int, char *);
 extern int func_0009C590(char *);
 extern int func_0009CBF0(int, char *);
-extern float *func_0009C7A0(int, char *, int);
+extern float *object_get_property(int, char *, int);
 extern void func_00131990(char *);
 extern int func_000A1BB0(int *, char *);
 extern void func_000B6600(int);
@@ -206,7 +206,7 @@ void func_000BCDB0(void)
     g[37] = 0;
     g[38] = 0;
     D_00314C78 = 0;
-    n = (int)*func_0009C7A0(D_00308158, D_001D9578, 0);
+    n = (int)*object_get_property(D_00308158, D_001D9578, 0);
     if (n < 1) {
         o = (int *)g[0];
         r = func_0009C590(D_001D9568);

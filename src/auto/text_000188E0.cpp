@@ -11,7 +11,7 @@ extern void func_0009DAF0(void *);
 extern void func_00012D60(void *, int);
 void func_000188E0(int *param_1)
 {
-  int func_00116A90(...), func_0004FA80(...), func_00048720(...), func_0009C7A0(...);
+  int func_00116A90(...), func_0004FA80(...), func_00048720(...), object_get_property(...);
   int func_0013E469(...), func_0009C6A0(...), func_00110330(...), func_00110420(...);
   int func_00110480(...), func_00115100(...);
   extern int D_00307D10;
@@ -28,9 +28,9 @@ void func_000188E0(int *param_1)
   puVar1[0xb5] = param_1[0x4c];
   func_0004FA80(param_1, puVar1 + 0x20);
   puVar1[0x3a] = func_00048720(D_00307D10, 0x11, puVar1[0xb5], param_1);
-  puVar1[0x26] = func_0009C7A0(param_1, &D_001D2CC4, 0);
+  puVar1[0x26] = object_get_property(param_1, &D_001D2CC4, 0);
   *puVar1 = 0;
-  puVar1[0xb6] = *(int *)func_0009C7A0(param_1, &D_001D2CB0, 0);
+  puVar1[0xb6] = *(int *)object_get_property(param_1, &D_001D2CB0, 0);
   uVar2 = **(int **)(param_1[0xb] + 0x2c);
   iVar4 = 0;
   puVar3 = puVar1 + 0xb9;
@@ -182,7 +182,7 @@ void func_00018EB0(int param_1)
   float func_0012EA60(...);
   int func_0012F6D0(...);
   int func_00110060(...);
-  int *func_0009C7A0(...);
+  int *object_get_property(...);
   char func_00011D20(...);
   float func_00018D90(...);
   int *puVar1, *puVar5, *piVar6;
@@ -220,7 +220,7 @@ void func_00018EB0(int param_1)
     func_001100A0(*(int *)(param_1 + 0x2c), &local_74);
     func_0012F6D0(local_6c, *(int *)&local_74);
     if (!(local_6c[2] > D_001D27EC)) goto done;
-    puVar5 = func_0009C7A0(param_1, D_001D2CC4, 0);
+    puVar5 = object_get_property(param_1, D_001D2CC4, 0);
     uVar11 = puVar5[2]; uVar10 = puVar5[1]; uVar9 = *puVar5;
     goto L28c1;
   case 2:
@@ -260,7 +260,7 @@ void func_00018EB0(int param_1)
       func_001100A0(*(int *)(param_1 + 0x2c), &local_74);
       func_0012F6D0(local_6c, *(int *)&local_74);
       if (!(local_6c[2] > D_001D27EC)) goto done;
-      puVar5 = func_0009C7A0(param_1, D_001D2CC4, 0);
+      puVar5 = object_get_property(param_1, D_001D2CC4, 0);
       uVar11 = puVar5[2]; uVar10 = puVar5[1]; uVar9 = *puVar5;
   L28c1:
       anim_play(param_1 + 100, 1, uVar9, uVar10, uVar11, 0x3e4ccccd);
@@ -348,7 +348,7 @@ void *func_00019480(void *arg)
 void func_000194C0(char *p)
 {
   int func_00110300(int, void *, int);
-  float *func_0009C7A0(void *, void *, int);
+  float *object_get_property(void *, void *, int);
   extern char D_001D2D40, D_001D2D34, D_001D2D28, D_001D2D20, D_001D2D14, D_001D2D08, D_001D2CFC, D_001D2CF0;
 
   *(int *)(p + 0x120) = 0;
@@ -356,11 +356,11 @@ void func_000194C0(char *p)
   *(int *)(p + 0x114) = func_00110300(*(int *)(p + 0x2c), &D_001D2D34, 0x18);
   *(int *)(p + 0x118) = func_00110300(*(int *)(p + 0x2c), &D_001D2D28, 0x18);
   *(int *)(p + 0x11c) = func_00110300(*(int *)(p + 0x2c), &D_001D2D20, 0x18);
-  *(int *)(p + 0x12c) = *(int *)func_0009C7A0(p, &D_001D2D14, 0);
-  *(float *)(p + 0x130) = *func_0009C7A0(p, &D_001D2D08, 0) * 0.25f;
-  *(int *)(p + 0x134) = *(int *)func_0009C7A0(p, &D_001D2CFC, 0);
+  *(int *)(p + 0x12c) = *(int *)object_get_property(p, &D_001D2D14, 0);
+  *(float *)(p + 0x130) = *object_get_property(p, &D_001D2D08, 0) * 0.25f;
+  *(int *)(p + 0x134) = *(int *)object_get_property(p, &D_001D2CFC, 0);
   {
-    float v = *func_0009C7A0(p, &D_001D2CF0, 0) * 0.25f;
+    float v = *object_get_property(p, &D_001D2CF0, 0) * 0.25f;
     *(int *)(p + 0x120) = 0;
     *(char *)(p + 0x150) = 1;
     *(float *)(p + 0x138) = v;

@@ -148,7 +148,7 @@ void _func_0009D3E0(S_000F4C90_Obj *);
 void _func_0002D030(S_000F4C90_Obj *);
 void _func_00110480(int, S_000F4C90_Frame *, int);
 void _func_00110420(int, S_000F4C90_Frame *);
-int *_func_0009C7A0(S_000F4C90_Obj *, char *, int);
+int *object_get_property(S_000F4C90_Obj *, char *, int);
 void anim_play(int *, int, int, int, int, int);
 int _func_0011B4F0(char *, char *);
 S_000F4C90_Geom *_func_0011BDD0(S_000F4C90_Anim *, int);
@@ -243,11 +243,11 @@ void _func_000F4C90(void)
         _func_00110480(_D_00324844, _D_00324884->unk_0x2C, 8);
         _func_00110480(_D_00324844, _D_0032485C->unk_0x2C, 8);
         _func_00110480(_D_00324844, _D_00324888->unk_0x2C, 8);
-        vec = _func_0009C7A0(_D_00324884, _D_001DCEA8, 0);
+        vec = object_get_property(_D_00324884, _D_001DCEA8, 0);
         anim_play(&_D_00324884->unk_0x64, 2, vec[0], vec[1], vec[2], 0);
-        vec = _func_0009C7A0(_D_0032485C, _D_001DCEA8, 0);
+        vec = object_get_property(_D_0032485C, _D_001DCEA8, 0);
         anim_play(&_D_0032485C->unk_0x64, 2, vec[0], vec[1], vec[2], 0);
-        vec = _func_0009C7A0(_D_00324888, _D_001DCEA8, 0);
+        vec = object_get_property(_D_00324888, _D_001DCEA8, 0);
         anim_play(&_D_00324888->unk_0x64, 2, vec[0], vec[1], vec[2], 0);
 
         _D_003248A0 = _D_00324840->unk_0x2C;

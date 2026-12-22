@@ -340,7 +340,7 @@ func_0009C1F0(*(int*)(param_1+0x2c),0);D_002EDBF5=func_00089430();func_00089320(
 
 void func_0002D9B0(int param_1, int param_2)
 {
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern undefined D_001D2A60;
   extern undefined D_001D2A30;
   int *piVar1;
@@ -351,9 +351,9 @@ void func_0002D9B0(int param_1, int param_2)
   if (*piVar1 == 0x43) {
     piVar1[0xc6] = 1;
     piVar1[199] = param_2;
-    iVar2 = func_0009C7A0(param_1,((undefined *)&D_001D2A60),1);
+    iVar2 = object_get_property(param_1,((undefined *)&D_001D2A60),1);
     piVar1[200] = iVar2;
-    piVar3 = (int *)func_0009C7A0(param_1,((undefined *)&D_001D2A30),1);
+    piVar3 = (int *)object_get_property(param_1,((undefined *)&D_001D2A30),1);
     piVar1[0xcd] = *piVar3;
   }
   return;

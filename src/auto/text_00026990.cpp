@@ -224,16 +224,16 @@ void func_00027110(int param_1)
 {
   int func_0009CC90(...);
   extern undefined D_001D3634;
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern undefined D_001D362C;
   extern undefined D_001D3620;
   undefined4 uVar1;
   
   uVar1 = func_0009CC90(param_1,((undefined *)&D_001D3634));
   *(undefined4 *)(param_1 + 0x110) = uVar1;
-  uVar1 = func_0009C7A0(param_1,((undefined *)&D_001D362C),0);
+  uVar1 = object_get_property(param_1,((undefined *)&D_001D362C),0);
   *(undefined4 *)(param_1 + 0x114) = uVar1;
-  uVar1 = func_0009C7A0(param_1,((undefined *)&D_001D3620),0);
+  uVar1 = object_get_property(param_1,((undefined *)&D_001D3620),0);
   *(undefined4 *)(param_1 + 0x118) = uVar1;
   return;
 }
@@ -375,7 +375,7 @@ void func_00027560(int param_1)
   return;
 }
 
-extern float D_001D37A0; extern int D_002ED3DC; extern int func_00116A90(...); extern void func_0009DAF0(...); extern void func_00012D60(...); extern int func_0009C7A0(...); extern int func_000F91D0(...); struct B275 { unsigned int v[68]; }; B275 *func_00027580(B275 *p, int a) { B275 *b=(B275*)func_00116A90(0x1a0,1,1); *b=*p; *((char*)b+0x12)=5; func_0009DAF0(b); func_00012D60(b,2); if(*(int*)func_0009C7A0(p,&D_001D37A0,0)==0x3f800000)D_002ED3DC++; *((char*)b+0x124)=1; *(unsigned int*)((char*)b+0x110)=func_000F91D0(a); return b; }
+extern float D_001D37A0; extern int D_002ED3DC; extern int func_00116A90(...); extern void func_0009DAF0(...); extern void func_00012D60(...); extern int object_get_property(...); extern int func_000F91D0(...); struct B275 { unsigned int v[68]; }; B275 *func_00027580(B275 *p, int a) { B275 *b=(B275*)func_00116A90(0x1a0,1,1); *b=*p; *((char*)b+0x12)=5; func_0009DAF0(b); func_00012D60(b,2); if(*(int*)object_get_property(p,&D_001D37A0,0)==0x3f800000)D_002ED3DC++; *((char*)b+0x124)=1; *(unsigned int*)((char*)b+0x110)=func_000F91D0(a); return b; }
 
 void func_00027600(int a0)
 {

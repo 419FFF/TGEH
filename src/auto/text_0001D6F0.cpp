@@ -8,7 +8,7 @@ void func_0001DDF0(int p) { int func_000487A0(...),func_000A1C00(...),func_00116
 
 void func_0001DE40(int p)
 {
-  int func_00116A90(...); int func_0004FA80(...); int func_0009C7A0(...); int func_00056D50(...);
+  int func_00116A90(...); int func_0004FA80(...); int object_get_property(...); int func_00056D50(...);
   int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...); int func_0009C6A0(...);
   int func_00081B80(...); int func_001031C0(...);
   extern char D_001D3124, D_001D310C, D_001D28FC, D_001D3104, D_001D29C7, D_001D30FC, D_001D30F4, D_001D30E0, D_001D30D0;
@@ -23,11 +23,11 @@ void func_0001DE40(int p)
   *((char*)x + 0x95) = 0;
   *((char*)x + 0x173) = 1;
   x[0] = 4;
-  x[0x12] = func_0009C7A0(p, &D_001D3124, 1);
-  x[0x96] = func_0009C7A0(p, &D_001D310C, 1);
+  x[0x12] = object_get_property(p, &D_001D3124, 1);
+  x[0x96] = object_get_property(p, &D_001D310C, 1);
   x[0x18] = *(unsigned int*)(p + 0x130);
   func_00056D50(p, x);
-  y = (unsigned int*)func_0009C7A0(p, &D_001D28FC, 3);
+  y = (unsigned int*)object_get_property(p, &D_001D28FC, 3);
   x[0x97] = (unsigned int)y;
   x[0x98] = *y;
   func_00045A60(p);
@@ -58,7 +58,7 @@ void func_0001DFA0(int param_1)
   int func_001100A0(...);
   int func_0012E6D0(...);
   float func_0012E9D0(...);
-  int *func_0009C7A0(...);
+  int *object_get_property(...);
   float func_0012EA00(...);
   int func_00088A50(int, float, int);
   char func_00103130(...);
@@ -152,7 +152,7 @@ void func_0001DFA0(int param_1)
       pl = *(int **)(g_player + 0x110);
       if (*pl != 0x4a && *pl != 0x4b && *pl != 0x33) {
         *pl = 0x4a;
-        pl[0xdc] = *func_0009C7A0(param_1, &D_001D3140, 0);
+        pl[0xdc] = *object_get_property(param_1, &D_001D3140, 0);
         pl[0xda] = *(int *)&d[0];
         pl[0xdb] = *(int *)&d[2];
         func_0012EA00(pl + 0xda);

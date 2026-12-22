@@ -56,7 +56,7 @@ void _func_00033000(void *a, char *s)
   int func_0012F7A0(...);
   char func_0011AFD0(...);
   char func_000A21A0(int);
-  int *func_0009C7A0(void *, char *, int);
+  int *object_get_property(void *, char *, int);
   int func_000A1D10(...);
   int func_000A1F50(int);
   int func_0012F5B0(...);
@@ -191,7 +191,7 @@ void _func_00033000(void *a, char *s)
   case 1:
     if (func_000A21A0(ILD(s, 0x238)))
     {
-      anim = func_0009C7A0(a, &D_001D3D68, 0);
+      anim = object_get_property(a, &D_001D3D68, 0);
       func_000A1D10(ILD(s, 0x238), 1, anim[0], anim[1], anim[2], 0);
       ILD(s, 0x354) = 2;
     }
@@ -204,7 +204,7 @@ void _func_00033000(void *a, char *s)
       func_001105E0(ILD(a, 0x2c), s + 0x10, 1);
       func_00110000(ILD(a, 0x2c));
       func_0005CCF0(&D_002EEE94);
-      anim = func_0009C7A0(a, &D_001D2968, 0);
+      anim = object_get_property(a, &D_001D2968, 0);
       anim_play((int)a + 0x64, 2, anim[0], anim[1], anim[2], 0);
       ILD(s, 0) = 2;
       D_00307D0C = 0;
@@ -213,9 +213,9 @@ void _func_00033000(void *a, char *s)
     break;
   case 3:
     if (BLD(s, 0x3a0) == 'l')
-      anim = func_0009C7A0(a, &D_001D40FC, 0);
+      anim = object_get_property(a, &D_001D40FC, 0);
     else
-      anim = func_0009C7A0(a, &D_001D40DC, 0);
+      anim = object_get_property(a, &D_001D40DC, 0);
     if (anim)
     {
       if (BLD(s, 0x3a0) == 'l')
@@ -269,14 +269,14 @@ void _func_00033000(void *a, char *s)
     {
       if (BLD(s, 0x3a0) == 'l')
       {
-        anim = func_0009C7A0(a, &D_001D3DB8, 0);
+        anim = object_get_property(a, &D_001D3DB8, 0);
         *(int *)&D_002EEAC0 = ILD(s, 0xec);
         D_002EEAC4 = ILD(s, 0xf0);
         D_002EEAC8 = ILD(s, 0xf4);
       }
       else
       {
-        anim = func_0009C7A0(a, &D_001D3D9C, 0);
+        anim = object_get_property(a, &D_001D3D9C, 0);
         *(int *)&D_002EEAC0 = ILD(s, 0xf8);
         D_002EEAC4 = ILD(s, 0xfc);
         D_002EEAC8 = ILD(s, 0x100);
@@ -326,15 +326,15 @@ void _func_00033000(void *a, char *s)
       func_00011CB0(s + 0x360, &q2[20]);
       ILD(s, 0x354) = 6;
       if (BLD(s, 0x3a0) == 'l')
-        anim = func_0009C7A0(a, &D_001D40C8, 0);
+        anim = object_get_property(a, &D_001D40C8, 0);
       else
-        anim = func_0009C7A0(a, &D_001D40B4, 0);
+        anim = object_get_property(a, &D_001D40B4, 0);
       FLD(s, 0x3a4) = (float)(unsigned int)anim[0];
       FLD(s, 0x3a8) = (float)(unsigned int)anim[1];
     }
     else
     {
-      anim = func_0009C7A0(a, &D_001D3DE0, 0);
+      anim = object_get_property(a, &D_001D3DE0, 0);
       anim_play((int)a + 0x64, 2, anim[0], anim[1], anim[2], 0);
       ILD(s, 0x354) = 0;
     }
@@ -370,14 +370,14 @@ void _func_00033000(void *a, char *s)
       {
         if (BLD(s, 0x3a0) == 'l')
         {
-          anim = func_0009C7A0(a, &D_001D4098, 0);
+          anim = object_get_property(a, &D_001D4098, 0);
           if (anim)
             anim_play(pa, 1, anim[0], anim[1], anim[2], 0);
           ILD(s, 0x354) = 7;
         }
         else
         {
-          anim = func_0009C7A0(a, &D_001D4078, 0);
+          anim = object_get_property(a, &D_001D4078, 0);
           if (anim)
             anim_play(pa, 1, anim[0], anim[1], anim[2], 0);
           ILD(s, 0x354) = 7;
@@ -387,14 +387,14 @@ void _func_00033000(void *a, char *s)
       {
         if (BLD(s, 0x3a0) == 'l')
         {
-          anim = func_0009C7A0(a, &D_001D3DB8, 0);
+          anim = object_get_property(a, &D_001D3DB8, 0);
           *(int *)&D_002EEAC0 = ILD(s, 0xec);
           D_002EEAC4 = ILD(s, 0xf0);
           D_002EEAC8 = ILD(s, 0xf4);
         }
         else
         {
-          anim = func_0009C7A0(a, &D_001D3D9C, 0);
+          anim = object_get_property(a, &D_001D3D9C, 0);
           *(int *)&D_002EEAC0 = ILD(s, 0xf8);
           D_002EEAC4 = ILD(s, 0xfc);
           D_002EEAC8 = ILD(s, 0x100);
@@ -407,14 +407,14 @@ void _func_00033000(void *a, char *s)
   case 7:
     if (anim_is_playing((int)a + 0x64) == 0)
     {
-      anim = func_0009C7A0(a, &D_001D3DE0, 0);
+      anim = object_get_property(a, &D_001D3DE0, 0);
       anim_play((int)a + 0x64, 2, anim[0], anim[1], anim[2], 0);
       ILD(s, 0x354) = 0;
     }
     break;
   case 8:
-    anim = func_0009C7A0(a, &D_001D4058, 0);
-    anim2 = func_0009C7A0(a, &D_001D4040, 0);
+    anim = object_get_property(a, &D_001D4058, 0);
+    anim2 = object_get_property(a, &D_001D4040, 0);
     anim_play((int)a + 0x64, 1, anim[0], (unsigned int)*(float *)anim2, anim[2], 0.2f);
     ILD(s, 0x354) = 9;
     break;
@@ -423,8 +423,8 @@ void _func_00033000(void *a, char *s)
     if (anim_is_playing(pa) == 0 &&
         *(float *)((char *)ILD(D_00307D08, 0x10) + D_00313AAC * 0x18) == 0.0f)
     {
-      anim = func_0009C7A0(a, &D_001D4058, 0);
-      anim2 = func_0009C7A0(a, &D_001D4040, 0);
+      anim = object_get_property(a, &D_001D4058, 0);
+      anim2 = object_get_property(a, &D_001D4040, 0);
       anim_play(pa, 1, (unsigned int)*(float *)anim2, anim[1], anim[2], 0);
       ILD(s, 0x354) = 10;
     }
@@ -432,7 +432,7 @@ void _func_00033000(void *a, char *s)
   case 10:
     if (anim_is_playing((int)a + 0x64) == 0)
     {
-      anim = func_0009C7A0(a, &D_001D4024, 0);
+      anim = object_get_property(a, &D_001D4024, 0);
       anim_play((int)a + 0x64, 1, anim[0], anim[1], anim[2], 0.2f);
       ILD(s, 0x354) = 0;
     }
@@ -473,7 +473,7 @@ void func_00033E10(int *p2, int *p1)
   extern int D_001D4120;
   int anim_is_playing(...);
   int _func_00044E50(...);
-  int _func_0009C7A0(...);
+  int object_get_property(...);
   int anim_play(...);
   char ok;
   D_003080FC = *((int *) (((char *) p1) + 0x320));
@@ -488,7 +488,7 @@ void func_00033E10(int *p2, int *p1)
       {
         if (D_0031151C == 0)
           _func_00044E50();
-        int *v = (int *) _func_0009C7A0((int) p2, &D_001D4120, 0);
+        int *v = (int *) object_get_property((int) p2, &D_001D4120, 0);
         anim_play(((int) p2) + 0x64, 1, v[0], v[1], v[2], 0);
         *((unsigned char *) (((char *) p1) + 0x330)) = 1;
       }

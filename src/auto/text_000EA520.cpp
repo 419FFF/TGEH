@@ -8,7 +8,7 @@ void __cdecl _func_000EAD80(void)
 {
   extern int _D_00323F20[], _D_00323F24, _D_00323F28, _D_0032417C, _D_00324194, _D_00324198, _D_00324190, _D_00324560, _D_00324510, _D_003241FC, _D_00324200, _D_00324514, _D_00308158;
   extern char _D_001DC750[], _D_001DC73C[], _D_001DC72C[], _D_001DC720[], _D_001DC718[], _D_001DC70C[], _D_003244D0[], _D_001D2A30[], _D_001D5108[];
-  int _func_0009C590(...), _func_001060A0(...), _func_0009CBF0(...), _func_0004FA80(...), _func_00056D50(...), _func_0009CBE0(...), _func_0009D3E0(...), _func_00110060(...), _func_0009C7A0(...);
+  int _func_0009C590(...), _func_001060A0(...), _func_0009CBF0(...), _func_0004FA80(...), _func_00056D50(...), _func_0009CBE0(...), _func_0009D3E0(...), _func_00110060(...), object_get_property(...);
   int s, i;
   s = _func_0009C590(_D_001DC750);
   for (i = 0; i < 0x180; i++) _D_00323F20[i] = 0;
@@ -27,8 +27,8 @@ void __cdecl _func_000EAD80(void)
   _func_0009D3E0(_D_00324198);
   _func_00110060(*(int *)(s + 0x2c), _D_003244D0);
   _D_00324510 = 0;
-  _D_003241FC = *(int *)_func_0009C7A0(_D_00324194, _D_001D2A30, 0);
-  _D_00324200 = _func_0009C7A0(_D_00324194, _D_001D5108, 0);
+  _D_003241FC = *(int *)object_get_property(_D_00324194, _D_001D2A30, 0);
+  _D_00324200 = object_get_property(_D_00324194, _D_001D5108, 0);
   _D_00324514 = **(int **)(*(int *)(s + 0x2c) + 0x2c);
 }
 
@@ -50,7 +50,7 @@ void func_000EAE90(void)
   float func_00131610(float, float);
   float func_00131220(float);
   void func_00056C00(int, void *);
-  int *func_0009C7A0(int, void *, int);
+  int *object_get_property(int, void *, int);
   void anim_play(int, int, int, int, int, float);
   void func_000EA3E0(int);
   float func_000A2310(int);
@@ -87,7 +87,7 @@ void func_000EAE90(void)
     return;
   case 1:
     D_00323F20 = 2;
-    q = func_0009C7A0(s, &D_001D2968, 0);
+    q = object_get_property(s, &D_001D2968, 0);
     anim_play(s + 0x64, 2, q[0], q[1], q[2], 0.2f);
     D_00324568 = 0.0f;
     D_00324180 = 0.0f;
@@ -105,9 +105,9 @@ void func_000EAE90(void)
     }
     return;
   case 3:
-    q = func_0009C7A0(s, &D_001DC76C, 0);
+    q = object_get_property(s, &D_001DC76C, 0);
     anim_play(s + 0x64, 1, q[0], q[1], q[2], 0.2f);
-    q = func_0009C7A0(s, &D_001DC760, 0);
+    q = object_get_property(s, &D_001DC760, 0);
     *(int *)&D_003244C4 = *q;
     D_003244C0 = 0;
     D_00323F20 = 4;
@@ -135,7 +135,7 @@ void func_000EAE90(void)
       func_00103990(func_001031C0(s, &D_001DC758), 0);
     }
     if (anim_is_playing(s + 0x64) == 0) {
-      q = func_0009C7A0(s, &D_001D2968, 0);
+      q = object_get_property(s, &D_001D2968, 0);
       anim_play(s + 0x64, 2, q[0], q[1], q[2], 0.2f);
       D_00323F20 = 2;
       D_00324180 = 0.0f;

@@ -48,7 +48,144 @@ struct Obj21C0Copy { int d[0x44]; };
 struct Bit0Byte { unsigned char b0:1; unsigned char rest:7; };
 extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strlen)
-__declspec(noinline) void func_00101A10(int a, int b, int c) {}
+void func_00101A10(int a, int b, int c)
+{
+  extern char *D_00324BEC;
+  extern int D_00324E9C;
+  extern float D_001D27B8;
+  extern char D_001DE704[], D_001DE6EC[], D_001DCFEC[], D_001DE6E8[], D_001DE6D4[], D_001DE6C8[], D_001DE6C0[], D_001DE6B0[], D_001DE6A4[], D_001DE69C[], D_001DE694[];
+  extern char D_001DE688[], D_001DE678[], D_001DE668[], D_001DE658[], D_001DE648[], D_001DE63C[], D_001DE62C[], D_001DE620[], D_001DCB60[], D_001DE610[], D_001DE600[], D_001DE5F0[], D_001DE5E0[], D_001DE5C8[], D_001DE5BC[], D_001D2BD8[];
+  extern char D_001DE6F8[];
+  Obj21C0 *func_00116A90(...);
+  void func_0011C410(...);
+  float *object_get_property(...);
+  int func_0013F2E9(...);
+  char *name;
+  char *ext;
+  char *node;
+  char *e;
+  char **pe;
+  int i;
+  int k;
+  int off;
+  int *pv;
+  int len;
+  char buf[12];
+
+  name = *(char **)(a + 0xc);
+  ext = 0;
+  for (i = strlen(name) - 1; i > 0; i--) {
+    if (name[i] == '.') {
+      ext = name + i + 1;
+      break;
+    }
+  }
+  if (ext == 0)
+    ext = name;
+  for (node = D_00324BEC; node; node = *(char **)node) {
+    e = *(char **)(node + 4);
+    if (func_0013F2E9(*(char **)(e + 0x10), **(char ***)(c + 0x1c)) == 0 &&
+        func_0013F2E9(*(char **)(e + 0x14), ext) == 0) {
+      *(char **)(b + 0x78) = e;
+      (*(short *)(e + 0x18))++;
+      func_0011C410(e + 8, b + 0x70, b);
+      return;
+    }
+  }
+  node = (char *)func_00116A90(0x8c, 1, 1);
+  func_0011C410(&D_00324BEC, node, node);
+  D_00324E9C++;
+  pe = (char **)(b + 0x78);
+  *pe = node;
+  *(char **)(node + 0x10) = **(char ***)(c + 0x1c);
+  *(char **)(*pe + 0x14) = ext;
+  *(short *)(*pe + 0x18) = 1;
+  (*pe)[0x1a] = 0;
+  *(int *)(*pe + 8) = 0;
+  func_0011C410(*pe + 8, b + 0x70, b);
+  (*pe)[0x1b] = (char)(int)*object_get_property(a, D_001DE704, 0);
+  (*pe)[0x32] &= ~4;
+  (*pe)[0x32] &= ~8;
+  (*pe)[0x32] &= ~0x10;
+  (*pe)[0x32] &= ~0x20;
+  (*pe)[0x32] &= ~0x40;
+  (*pe)[0x32] &= ~0x80;
+  (*pe)[0x32] &= ~1;
+  (*pe)[0x32] &= ~2;
+  (*pe)[0x33] &= ~1;
+  (*pe)[0x33] &= ~2;
+  *(int *)buf = *(int *)D_001DE6F8;
+  *(int *)(buf + 4) = *(int *)(D_001DE6F8 + 4);
+  buf[8] = D_001DE6F8[8];
+  *(float *)(*pe + 0x28) = *object_get_property(a, buf, 0);
+  for (i = 0, off = 0x40; off < 0x50; off += 4, i++) {
+    buf[7] = i + '2';
+    *(float *)(*pe + off) = *object_get_property(a, buf, 0);
+  }
+  (*pe)[0x30] = 5;
+  for (k = 4, off = 0x4c; off > 0x3c; off -= 4, k--) {
+    e = *pe;
+    if ((len = strlen(*(char **)(e + off))) == 0)
+      e[0x30] = k;
+  }
+  if (*object_get_property(a, D_001DE6EC, 0) == (double)D_001D27B8) {
+    (*pe)[0x32] |= 1;
+    (*pe)[0x32] &= ~2;
+  }
+  if (*(int *)object_get_property(a, D_001DE6EC, 0) == 0x3f800000) {
+    (*pe)[0x32] |= 1;
+    *(unsigned short *)(*pe + 0x32) |= 2;
+  }
+  if (*(int *)object_get_property(a, D_001DE6EC, 0) == 0x40000000) {
+    (*pe)[0x32] &= ~1;
+    *(unsigned short *)(*pe + 0x32) |= 2;
+  }
+  if (*object_get_property(a, D_001DCFEC, 0) != (double)D_001D27B8)
+    (*pe)[0x32] |= 4;
+  if (object_get_property(a, D_001DE6E8, 0) && *object_get_property(a, D_001DE6E8, 0) != (double)D_001D27B8)
+    (*pe)[0x32] |= 8;
+  if (object_get_property(a, D_001DE6D4, 0) && *object_get_property(a, D_001DE6D4, 0) != (double)D_001D27B8)
+    (*pe)[0x32] |= 0x10;
+  if (object_get_property(a, D_001DE6C8, 0) && *object_get_property(a, D_001DE6C8, 0) != (double)D_001D27B8)
+    (*pe)[0x32] |= 0x20;
+  if (object_get_property(a, D_001DE6C0, 0) && *object_get_property(a, D_001DE6C0, 0) != (double)D_001D27B8)
+    (*pe)[0x33] |= 1;
+  if (object_get_property(a, D_001DE6B0, 0) && *object_get_property(a, D_001DE6B0, 0) != (double)D_001D27B8)
+    (*pe)[0x33] |= 2;
+  if (object_get_property(a, D_001DE6A4, 0) && *object_get_property(a, D_001DE6A4, 0) != (double)D_001D27B8)
+    (*pe)[0x32] |= 0x40;
+  if (object_get_property(a, D_001DE69C, 0) && *object_get_property(a, D_001DE694, 0) != (double)D_001D27B8)
+    (*pe)[0x32] |= 0x80;
+  *(float *)(*pe + 0x6c) = *object_get_property(a, D_001DE688, 0);
+  *(float *)(*pe + 0x70) = *object_get_property(a, D_001DE678, 0);
+  *(float *)(*pe + 0x74) = *object_get_property(a, D_001DE668, 0);
+  *(float *)(*pe + 0x78) = *object_get_property(a, D_001DE658, 0);
+  *(float *)(*pe + 0x7c) = *object_get_property(a, D_001DE648, 0);
+  *(float *)(*pe + 0x80) = *object_get_property(a, D_001DE63C, 0);
+  *(float *)(*pe + 0x84) = *object_get_property(a, D_001DE62C, 0);
+  *(float *)(*pe + 0x88) = *object_get_property(a, D_001DE620, 0);
+  *(float *)(*pe + 0x3c) = *object_get_property(a, D_001DCB60, 0);
+  *(float *)(*pe + 0x60) = *object_get_property(a, D_001DE610, 0);
+  *(float *)(*pe + 0x38) = *object_get_property(a, D_001DE600, 0);
+  *(float *)(*pe + 0x34) = *object_get_property(a, D_001DE5F0, 0);
+  *(float *)(*pe + 0x64) = *object_get_property(a, D_001DE5E0, 0);
+  *(float *)(*pe + 0x68) = *object_get_property(a, D_001DE5C8, 0);
+  *(int *)(*pe + 0x2c) = 0;
+  for (off = 0x50; off < 0x60; off += 4)
+    *(int *)(*pe + off) = 0;
+  *(int *)(b + 0xcc) = 0;
+  *(int *)(b + 0xd0) = 0;
+  *(int *)(b + 0xd4) = 0;
+  *(int *)(b + 0xd8) = 0;
+  *(int *)(b + 0xdc) = 0;
+  (*pe)[0x31] = (char)(int)*object_get_property(a, D_001DE5BC, 0);
+  pv = (int *)object_get_property(a, D_001D2BD8, 0);
+  if (pv) {
+    *(int *)(*pe + 0x1c) = pv[0];
+    *(int *)(*pe + 0x20) = pv[1];
+    *(int *)(*pe + 0x24) = pv[2];
+  }
+}
 
 extern float D_00324D08;
 extern float D_00324D0C;
@@ -137,7 +274,7 @@ Obj21C0 *__cdecl _func_001021C0(char *param_1, Obj21C0 *param_2, unsigned int pa
   Obj21C0 *func_00116A90(...);
   void func_0011C410(...);
   int func_0010F750(...);
-  float *func_0009C7A0(...);
+  float *object_get_property(...);
   void func_001020A0(...);
   int local_4;
   Obj21C0 *p;
@@ -173,7 +310,7 @@ Obj21C0 *__cdecl _func_001021C0(char *param_1, Obj21C0 *param_2, unsigned int pa
     return p;
   }
   if (D_001E6230 != -1) {
-    pf = func_0009C7A0(p, D_001DE724, 0);
+    pf = object_get_property(p, D_001DE724, 0);
     if (pf != 0) {
       p->fb4 = (unsigned char)(int)*pf;
     } else {
@@ -183,7 +320,7 @@ Obj21C0 *__cdecl _func_001021C0(char *param_1, Obj21C0 *param_2, unsigned int pa
   } else {
     p->fb4 = 1;
   }
-  pf = func_0009C7A0(p, D_001DE71C, 0);
+  pf = object_get_property(p, D_001DE71C, 0);
   if (D_001D27B8 != *pf && (float)D_001E5ED0 != *pf) {
     p->fb4 = 0;
   }
@@ -327,27 +464,29 @@ void func_001026A0(int param_1)
       ((Fl *)(param_1 + 0xb6))->b5 == 0 &&
       ((Fl *)(param_1 + 0xb6))->b4 != 0) {
     if (*(int *)(param_1 + 0xb8) == 0) {
-      for (puVar3 = *(int **)(*(int *)(param_1 + 0x78) + 8); puVar3 != 0; puVar3 = (int *)*puVar3) {
+      puVar3 = *(int **)(*(int *)(param_1 + 0x78) + 8);
+      if (puVar3) do {
         iVar2 = puVar3[1];
         if (((Fl *)(iVar2 + 0xb6))->b4 != 0 && (*(int *)(iVar2 + 0xb8) != 0)) {
           func_00102480(param_1, iVar2);
         }
-      }
+        puVar3 = (int *)*puVar3;
+      } while (puVar3);
     }
-    if (*(int *)(param_1 + 0xb8) == 0) {
-      ((Fl *)(param_1 + 0xb6))->b5 = 0;
-    } else {
-      func_001287D0(*(int *)(param_1 + 0xb8), 0, D_00324D44);
-      iVar2 = 0;
+    if (int handle = *(int *)(param_1 + 0xb8)) {
+      func_001287D0(handle, 0, D_00324D44);
+      int index = 0;
       puVar3 = (int *)(param_1 + 0xbc);
       do {
-        if (*(unsigned char *)(*(int *)(param_1 + 0x78) + 0x30) > (unsigned char)(iVar2 + 1)) {
+        if (*(unsigned char *)(*(int *)(param_1 + 0x78) + 0x30) > (unsigned char)(index + 1)) {
           func_001287D0(*puVar3, 0, D_00324D44);
         }
-        iVar2++;
+        index++;
         puVar3++;
-      } while (iVar2 < 4);
+      } while (index < 4);
       ((Fl *)(param_1 + 0xb6))->b5 = 1;
+    } else {
+      ((Fl *)(param_1 + 0xb6))->b5 = 0;
     }
     ((Fl *)(param_1 + 0xb6))->b4 = 0;
     if (D_00324D24 != 0) {
@@ -379,7 +518,8 @@ void func_001027B0(int param_1)
 unsigned char func_00102810(int param_1)
 {
     int obj = *(int *)(param_1 + 0x78);
-    if (((*(unsigned char *)(obj + 0x32) >> 3) & 1) != 0)
+    unsigned char flags = *(unsigned char *)(obj + 0x32);
+    if (((flags >> 3) & 1) != 0)
         return 1;
     int id = *(int *)(param_1 + 0x84);
     if (!id)
@@ -391,7 +531,7 @@ unsigned char func_00102810(int param_1)
     unsigned int index = 0;
     while (index < count) {
         int entry = table + 0xe8 + index * 8;
-        if (*(unsigned int *)(entry + 4) < *(unsigned char *)(obj + 0x31))
+        if (*(unsigned char *)(obj + 0x31) > *(unsigned int *)(entry + 4))
             return 0;
         if (id == *(int *)entry)
             return 1;

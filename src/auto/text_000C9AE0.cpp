@@ -76,7 +76,7 @@ void func_000C9AE0(void)
   int func_00107C40(...);
   extern int D_003251EC;
   extern int D_00308158;
-  float *func_0009C7A0(int, char *, int);
+  float *object_get_property(int, char *, int);
   extern char D_001DA980;
   extern int D_00325158;
   extern char D_001DA970;
@@ -314,32 +314,32 @@ void func_000C9AE0(void)
       if (D_00316D58 == 1)
       {
         func_00107C40(D_003251EC, D_00308158, D_00308158);
-        *(int *)func_0009C7A0(D_00308158, &D_001DA980, 0) = 0x3f800000;
+        *(int *)object_get_property(D_00308158, &D_001DA980, 0) = 0x3f800000;
       }
       if (D_00316D58 == 2)
       {
         func_00107C40(D_00325158, D_00308158, D_00308158);
-        *(int *)func_0009C7A0(D_00308158, &D_001DA970, 0) = 0x3f800000;
+        *(int *)object_get_property(D_00308158, &D_001DA970, 0) = 0x3f800000;
       }
       if (D_00316D58 == 3)
       {
         func_00107C40(D_00325208, D_00308158, D_00308158);
-        *(int *)func_0009C7A0(D_00308158, &D_001DA960, 0) = 0x3f800000;
+        *(int *)object_get_property(D_00308158, &D_001DA960, 0) = 0x3f800000;
       }
       f = 0.0f;
-      if (*func_0009C7A0(D_00308158, &D_001DA980, 0) == f)
+      if (*object_get_property(D_00308158, &D_001DA980, 0) == f)
       {
-        p = func_0009C7A0(D_00308158, &D_001DA9C4, 0);
+        p = object_get_property(D_00308158, &D_001DA9C4, 0);
         *p += 1.0f;
       }
-      if (*func_0009C7A0(D_00308158, &D_001DA970, 0) == f)
+      if (*object_get_property(D_00308158, &D_001DA970, 0) == f)
       {
-        p = func_0009C7A0(D_00308158, &D_001DA9B0, 0);
+        p = object_get_property(D_00308158, &D_001DA9B0, 0);
         *p += 1.0f;
       }
-      if (*func_0009C7A0(D_00308158, &D_001DA960, 0) == f)
+      if (*object_get_property(D_00308158, &D_001DA960, 0) == f)
       {
-        p = func_0009C7A0(D_00308158, &D_001DA99C, 0);
+        p = object_get_property(D_00308158, &D_001DA99C, 0);
         *p += 1.0f;
       }
       func_0009D280(g_player);
@@ -363,7 +363,7 @@ void func_000CA850(void)
   int func_0009C590(char *);
   int func_00110330(int, int);
   int func_00110300(int, char *, int);
-  float *func_0009C7A0(int, char *, int);
+  float *object_get_property(int, char *, int);
   extern char D_001DA93C;
   extern char D_001DA92C;
   extern char D_001DA920;
@@ -387,7 +387,7 @@ void func_000CA850(void)
       func_00110330(func_00110300(*((int *) (p + 0x2c)), &D_001DA920, 0), 0);
     }
     func_0013E469(buf, &D_001DA9D8, i);
-    int k = (int)*func_0009C7A0(D_00308158, buf, 0);
+    int k = (int)*object_get_property(D_00308158, buf, 0);
     int e = D_001E4A00[k] + D_001E4A10[k];
     int s;
     for (s = D_001E4A10[k]; s < e; s++)

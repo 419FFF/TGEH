@@ -169,7 +169,7 @@ short func_0001B280(int p)
 unsigned int *func_0001B2F0(unsigned int *p)
 {
     struct S { unsigned int v[68]; };
-    void *func_00116A90(int,int,int); int func_0009DAF0(void*); int *func_0009C7A0(void*,void*,int);
+    void *func_00116A90(int,int,int); int func_0009DAF0(void*); int *object_get_property(void*,void*,int);
     int func_0001B0D0(int,int); int func_00012D60(void*,int);
     extern char D_001D2E58, D_001D2E4C, D_001D2E3C;
     unsigned int *b = (unsigned int*)func_00116A90(0x150,1,1);
@@ -179,11 +179,11 @@ unsigned int *func_0001B2F0(unsigned int *p)
     *(unsigned short*)((char*)b + 0x112) = 0;
     func_0009DAF0(b);
     mode = 3;
-    r = func_0009C7A0(b, &D_001D2E58, 0);
+    r = object_get_property(b, &D_001D2E58, 0);
     if (r && *r == 0x3f800000) { *(unsigned char*)((char*)b + 0x112) |= 1; mode = 1; }
-    r = func_0009C7A0(b, &D_001D2E4C, 0);
+    r = object_get_property(b, &D_001D2E4C, 0);
     if (r && *r == 0x40000000) mode = 1;
-    r = func_0009C7A0(b, &D_001D2E3C, 0);
+    r = object_get_property(b, &D_001D2E3C, 0);
     b[0x45] = func_0001B0D0(*r, mode);
     b[0x46] = 0xff;
     b[0x4f] = b[0x4e] = b[0x4d] = b[0x4c] = b[0x4b] = -1;
@@ -263,7 +263,7 @@ void _func_0001B520(int param_1, int param_2, int param_3)
   extern float D_001D27B0;
   extern int D_0030C630[];
   extern int g_player;
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int func_000ECB20(...);
   int func_00028AE0(...);
   int func_0009D280(...);
@@ -293,7 +293,7 @@ void _func_0001B520(int param_1, int param_2, int param_3)
   if (((*(unsigned char *)(param_1 + 0x112) & 1) == 0 || param_3 == 4 || param_3 == 5) &&
       *(short *)(param_1 + 0x110) == 0) {
     if (param_2 == 1 &&
-        (pfVar3 = (float *)func_0009C7A0(param_1, &D_001D2E68, 0)) != 0 &&
+        (pfVar3 = (float *)object_get_property(param_1, &D_001D2E68, 0)) != 0 &&
         D_001D27B0 < (long double)*pfVar3) {
       return;
     }
@@ -390,7 +390,7 @@ void *func_0001B820(void *p)
 
 void _func_0001B870(int param_1)
 {
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern undefined D_001D2EB8, D_001D2EB0, D_001D2EA8, D_001D2E98, D_001D2E8C, D_001D2E84, D_001D2E7C;
   extern int D_00308158;
   int func_00110300(...);
@@ -407,12 +407,12 @@ void _func_0001B870(int param_1)
   char local_80[128];
 
   *(int *)(param_1 + 300) = 0;
-  puVar2 = (int *)func_0009C7A0(param_1, &D_001D2EB8, 0);
+  puVar2 = (int *)object_get_property(param_1, &D_001D2EB8, 0);
   *(int *)(param_1 + 0x110) = *puVar2;
-  puVar2 = (int *)func_0009C7A0(param_1, &D_001D2EB0, 0);
+  puVar2 = (int *)object_get_property(param_1, &D_001D2EB0, 0);
   uVar3 = func_00110300(*(int *)(D_00308158 + 0x2c), *puVar2, 0x18);
   *(int *)(param_1 + 0x11c) = uVar3;
-  puVar2 = (int *)func_0009C7A0(param_1, &D_001D2EA8, 0);
+  puVar2 = (int *)object_get_property(param_1, &D_001D2EA8, 0);
   iVar4 = func_00110300(*(int *)(D_00308158 + 0x2c), *puVar2, 0x18);
   *(int *)(param_1 + 0x120) = iVar4;
   if ((*(int *)(param_1 + 0x11c) == 0) || (iVar4 == 0)) {
@@ -430,7 +430,7 @@ void _func_0001B870(int param_1)
       *(unsigned short *)(*(int *)(param_1 + 0x128) + 0x20) |= one;
     }
   }
-  puVar2 = (int *)func_0009C7A0(param_1, &D_001D2E84, 0);
+  puVar2 = (int *)object_get_property(param_1, &D_001D2E84, 0);
   if (*(char *)*puVar2 != '\0') {
     uVar3 = func_00110300(*(int *)(D_00308158 + 0x2c), (char *)*puVar2, 0x18);
     *(int *)(param_1 + 0x114) = uVar3;
@@ -445,7 +445,7 @@ void _func_0001B870(int param_1)
   } else {
     *(int *)(param_1 + 0x114) = 0;
   }
-  puVar2 = (int *)func_0009C7A0(param_1, &D_001D2E7C, 0);
+  puVar2 = (int *)object_get_property(param_1, &D_001D2E7C, 0);
   if (*(char *)*puVar2 != '\0') {
     uVar3 = func_00110300(*(int *)(D_00308158 + 0x2c), (char *)*puVar2, 0x18);
     *(int *)(param_1 + 0x118) = uVar3;

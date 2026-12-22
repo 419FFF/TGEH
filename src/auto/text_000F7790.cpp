@@ -105,22 +105,22 @@ void func_000F79A0(int param_1)
 
 int func_000F7AC0(int p, int q)
 {
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int func_0013F2E9(...);
   extern char D_001DD018, D_001DD004, D_001D29C7, D_001DCFFC, D_001D884C, D_001DCFF4, D_001DCFEC, D_001DCFE0;
   int b;
-  *(int *)(p + 0x310) = *(int *)func_0009C7A0(q, &D_001DD018, 0);
-  *(int *)(p + 0x314) = *(int *)func_0009C7A0(q, &D_001DD004, 0);
+  *(int *)(p + 0x310) = *(int *)object_get_property(q, &D_001DD018, 0);
+  *(int *)(p + 0x314) = *(int *)object_get_property(q, &D_001DD004, 0);
   if (!func_0013F2E9(*(int *)(p + 0x310), &D_001D29C7) || !func_0013F2E9(*(int *)(p + 0x310), &D_001DCFFC))
     *(int *)(p + 0x310) = 0;
   if (!func_0013F2E9(*(int *)(p + 0x314), &D_001D29C7) || !func_0013F2E9(*(int *)(p + 0x314), &D_001DCFFC))
     *(int *)(p + 0x314) = 0;
   func_000F79A0(p);
-  if (*(float *)func_0009C7A0(q, &D_001D884C, 0) == 1.0f) b = 1; else b = 0;
+  if (*(float *)object_get_property(q, &D_001D884C, 0) == 1.0f) b = 1; else b = 0;
   *(char *)(p + 0x31c) = b;
-  *(int *)(p + 0x318) = *(int *)func_0009C7A0(q, &D_001DCFF4, 0);
-  *(int *)(p + 0x320) = *(int *)func_0009C7A0(q, &D_001DCFEC, 0);
-  *(int *)(p + 0x324) = *(int *)func_0009C7A0(q, &D_001DCFE0, 0);
+  *(int *)(p + 0x318) = *(int *)object_get_property(q, &D_001DCFF4, 0);
+  *(int *)(p + 0x320) = *(int *)object_get_property(q, &D_001DCFEC, 0);
+  *(int *)(p + 0x324) = *(int *)object_get_property(q, &D_001DCFE0, 0);
   return 0;
 }
 
@@ -229,20 +229,20 @@ void func_000F7DE0(int p)
 
 void _func_000F7E60(int a, int p, int mode)
 {
+ extern unsigned int _D_00324AF8, _D_00324968[];
  int _func_000F7D70(int, int, int), _func_0011CCD0(int);
- unsigned int i = find_000F7E60(p);
+ unsigned int i;
+ int *node;
+ for(i=0;i<_D_00324AF8;i++) if (*(int *)(_D_00324968[i]+0xe0)==p) goto found;
+ return;
+found:
  if(i>=_D_00324AF8) return;
- {
-  int b = a;
-  int m = mode;
-  int *node;
-  _func_000F7D70(b,_D_00324968[i],m);
-  if(m==2) return;
-  for (node=*(int **)(p+0x30); node; node=(int *)node[3]) {
+ _func_000F7D70(a,_D_00324968[i],mode);
+ if(mode==2) return;
+ for(node=*(int **)(p+0x30); node; node=(int *)node[3]) {
    int obj=*node;
-   if (!(*(unsigned char *)(obj+0x20)&0x10))
-    _func_000F7E60(b,_func_0011CCD0(obj),m+1);
-  }
+   if ((*(unsigned char *)(obj+0x20)&0x10)==0)
+    _func_000F7E60(a,_func_0011CCD0(obj),mode+1);
  }
 }
 
@@ -320,46 +320,44 @@ int func_000F7FB0(int param_1)
 
 void func_000F80F0(char param_1)
 {
-  extern int D_00313B54, D_00308158;
+  extern int D_00313B54;
   extern char D_001DD0C0[], D_001DD0B0[], D_001DD0A0[], D_001DD090[], D_001DD07C[], D_001DD06C[], D_001DD05C[], D_001DD04C[], D_001DD03C[], D_001DD028[];
-  extern unsigned char D_00324B61, D_00324B60, D_00324B5F, D_00324B5E, D_00324B5D, D_00324B5C, D_00324B5B, D_00324B5A, D_00324B59, D_00324B58;
-  VarFlags_000F80F0 *func_00110300(...);
-  int func_00110330(...);
+  extern bool D_00324B61, D_00324B60, D_00324B5F, D_00324B5E, D_00324B5D, D_00324B5C, D_00324B5B, D_00324B5A, D_00324B59, D_00324B58;
 
   if (D_00313B54 == 7) {
     if (param_1 != 0) {
-      D_00324B61 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0C0, 0)->on;
-      D_00324B60 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0B0, 0)->on;
-      D_00324B5F = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0A0, 0)->on;
-      D_00324B5E = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD090, 0)->on;
-      D_00324B5D = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD07C, 0)->on;
-      D_00324B5C = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD06C, 0)->on;
-      D_00324B5B = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD05C, 0)->on;
-      D_00324B5A = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD04C, 0)->on;
-      D_00324B59 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD03C, 0)->on;
-      D_00324B58 = func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD028, 0)->on;
-      func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0C0, 0), 1);
-      func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0B0, 0), 1);
-      func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0A0, 0), 1);
-      func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD090, 0), 1);
-      func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD07C, 0), 1);
-      func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD06C, 0), 1);
-      func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD05C, 0), 1);
-      func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD04C, 0), 1);
-      func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD03C, 0), 1);
-      func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD028, 0), 1);
+      D_00324B61 = getVar_000F80F0(D_001DD0C0);
+      D_00324B60 = getVar_000F80F0(D_001DD0B0);
+      D_00324B5F = getVar_000F80F0(D_001DD0A0);
+      D_00324B5E = getVar_000F80F0(D_001DD090);
+      D_00324B5D = getVar_000F80F0(D_001DD07C);
+      D_00324B5C = getVar_000F80F0(D_001DD06C);
+      D_00324B5B = getVar_000F80F0(D_001DD05C);
+      D_00324B5A = getVar_000F80F0(D_001DD04C);
+      D_00324B59 = getVar_000F80F0(D_001DD03C);
+      D_00324B58 = getVar_000F80F0(D_001DD028);
+      setVar_000F80F0(D_001DD0C0, true);
+      setVar_000F80F0(D_001DD0B0, true);
+      setVar_000F80F0(D_001DD0A0, true);
+      setVar_000F80F0(D_001DD090, true);
+      setVar_000F80F0(D_001DD07C, true);
+      setVar_000F80F0(D_001DD06C, true);
+      setVar_000F80F0(D_001DD05C, true);
+      setVar_000F80F0(D_001DD04C, true);
+      setVar_000F80F0(D_001DD03C, true);
+      setVar_000F80F0(D_001DD028, true);
       return;
     }
-    if (D_00324B61 != 0) func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0C0, 0), 0);
-    if (D_00324B60 != 0) func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0B0, 0), 0);
-    if (D_00324B5F != 0) func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD0A0, 0), 0);
-    if (D_00324B5E != 0) func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD090, 0), 0);
-    if (D_00324B5D != 0) func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD07C, 0), 0);
-    if (D_00324B5C != 0) func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD06C, 0), 0);
-    if (D_00324B5B != 0) func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD05C, 0), 0);
-    if (D_00324B5A != 0) func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD04C, 0), 0);
-    if (D_00324B59 != 0) func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD03C, 0), 0);
-    if (D_00324B58 != 0) func_00110330(func_00110300(*(int *)(D_00308158 + 0x2c), D_001DD028, 0), 0);
+    if (D_00324B61) setVar_000F80F0(D_001DD0C0, false);
+    if (D_00324B60) setVar_000F80F0(D_001DD0B0, false);
+    if (D_00324B5F) setVar_000F80F0(D_001DD0A0, false);
+    if (D_00324B5E) setVar_000F80F0(D_001DD090, false);
+    if (D_00324B5D) setVar_000F80F0(D_001DD07C, false);
+    if (D_00324B5C) setVar_000F80F0(D_001DD06C, false);
+    if (D_00324B5B) setVar_000F80F0(D_001DD05C, false);
+    if (D_00324B5A) setVar_000F80F0(D_001DD04C, false);
+    if (D_00324B59) setVar_000F80F0(D_001DD03C, false);
+    if (D_00324B58) setVar_000F80F0(D_001DD028, false);
   }
 }
 

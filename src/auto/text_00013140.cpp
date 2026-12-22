@@ -116,7 +116,7 @@ void func_00013350(int arg)
   extern float D_001D2868;
   extern float D_001E461C;
   int func_00116A90(int, int, int);
-  char **func_0009C7A0(int, char *, int);
+  char **object_get_property(int, char *, int);
   int func_00110300(int, char *, int);
   float func_00131760(void);
   float new_var2;
@@ -133,7 +133,7 @@ void func_00013350(int arg)
   new_var3 = arg + 0xc;
   s = func_00116A90(0x60, 1, 1);
   *((int *) (arg + 0x110)) = s;
-  strcpy(buf, *func_0009C7A0(arg, &D_001D28F0, 0));
+  strcpy(buf, *object_get_property(arg, &D_001D28F0, 0));
   strcat(buf, "spin");
   *((int *) (s + 0x40)) = func_00110300(*((int *) (arg + 0x2c)), buf, 0x18);
   new_var = (int *) new_var3;
@@ -203,13 +203,13 @@ void func_00013470(int p)
 #pragma optimize("", on)
 void func_000135A0(char *a)
 {
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int anim_play(...);
   int func_00099E70(...);
   extern char D_001D2910;
   extern char D_001D28FC;
   unsigned int *new_var;
-  unsigned int *p = (unsigned int *) func_0009C7A0(a, &D_001D2910, 0);
+  unsigned int *p = (unsigned int *) object_get_property(a, &D_001D2910, 0);
   anim_play(a + 100, 1, *(new_var = &p[0]), p[1], p[2], 0x3e4ccccd);
   a[0x110] = 0;
   float *f = (float *) (a + 0x114);
@@ -219,7 +219,7 @@ void func_000135A0(char *a)
   a[0x175] = 1;
   func_00099E70(a + 0x170, 0, 0);
   *((unsigned short *) (a + 0x10)) |= 0x80;
-  *((int *) func_0009C7A0(a, &D_001D28FC, 3)) = 0;
+  *((int *) object_get_property(a, &D_001D28FC, 3)) = 0;
 }
 
 void _func_00013650(int param_1)
@@ -377,7 +377,7 @@ void func_000139C0(float*p,undefined4 q){float func_00131220(float);int func_001
 void _func_00013A70(int param_1)
 {
   int func_00116A90(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern char D_001D2968, D_001D2950, D_001D2940, D_001D2934, D_001D2928;
   int func_0009CD40(...);
   int func_0009CC90(...);
@@ -391,9 +391,9 @@ void _func_00013A70(int param_1)
   *s = puVar1;
   param_1 = (int)s - 0x110;
   memset(puVar1, 0, 0x34);
-  uVar2 = func_0009C7A0(param_1, &D_001D2968, 0);
+  uVar2 = object_get_property(param_1, &D_001D2968, 0);
   puVar1[2] = uVar2;
-  uVar2 = func_0009C7A0(param_1, &D_001D2950, 0);
+  uVar2 = object_get_property(param_1, &D_001D2950, 0);
   puVar1[1] = uVar2;
   iVar4 = func_0009CD40(param_1, &D_001D2940);
   if (iVar4 != 0) {
@@ -405,7 +405,7 @@ void _func_00013A70(int param_1)
     puVar1[5] = 0x44160000;
     puVar1[6] = 0x43480000;
   }
-  puVar3 = (int *)func_0009C7A0(param_1, &D_001D2940, 0);
+  puVar3 = (int *)object_get_property(param_1, &D_001D2940, 0);
   if (puVar3 != 0) {
     puVar1[4] = *puVar3;
     puVar1[5] = puVar3[1];
@@ -413,7 +413,7 @@ void _func_00013A70(int param_1)
   }
   uVar2 = func_0009CC90(param_1, &D_001D2934);
   puVar1[3] = uVar2;
-  iVar4 = func_0009C7A0(param_1, &D_001D2928, 0);
+  iVar4 = object_get_property(param_1, &D_001D2928, 0);
   if (iVar4 == 0) {
     puVar1[0xb] = 0x3f800000;
   }

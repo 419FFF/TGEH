@@ -13,7 +13,7 @@ struct Vec39D30 { int x,y,z; };
 
 extern char func_000A21A0(int);
 extern void func_000A1D10(int, int, int, int, int, int);
-extern float *func_0009C7A0(int, void *, int);
+extern float *object_get_property(int, void *, int);
 extern void func_00110060(int, void *);
 extern void func_00090A90(int, void *);
 extern int func_001031C0(int, void *);
@@ -41,7 +41,7 @@ void __cdecl _func_000397C0(int a, int *p)
                   : *((char *)p + 0x410) != 0 ? func_001031C0(g_player, &_D_001D44B4)
                   : func_001031C0(g_player, &_D_001D44A4), 0);
     if (_func_000B5650(0xc)) {
-        q = (int *)func_0009C7A0(a, &_D_001D4490, 0);
+        q = (int *)object_get_property(a, &_D_001D4490, 0);
         anim_play(a + 100, 1, q[0], q[1], q[2], 0x3e4ccccd);
         _func_000A4010(_D_0031151C - 1);
         p[0] = 0x4d;
@@ -58,7 +58,7 @@ void __cdecl _func_000397C0(int a, int *p)
         _func_0002D030(a);
         return;
     }
-    q = (int *)func_0009C7A0(a, &_D_001D4490, 0);
+    q = (int *)object_get_property(a, &_D_001D4490, 0);
     anim_play(a + 100, 1, q[0], q[1], q[2], 0x3e4ccccd);
     if (_D_00313B54 == 5 || *((char *)p + 0x410) != 0)
         _func_0008BDC0(1, p[0x105]);
@@ -116,7 +116,7 @@ void func_000399F0(int param_1, int param_2)
     }
   }
   else {
-    int *p = (int *)func_0009C7A0(param_1, &D_001D44E0, 0);
+    int *p = (int *)object_get_property(param_1, &D_001D44E0, 0);
     anim_play(param_1 + 100, 2, p[0], p[1], p[2], 0x3e4ccccd);
   }
   *(int *)(param_2 + 0x310) = 0;
@@ -178,11 +178,11 @@ void func_00039C70(int p, int q)
   __declspec(align(16)) int m[16];
   int *r;
   float v;
-  r = (int *) func_0009C7A0(p, &D_001D3550, 0);
+  r = (int *) object_get_property(p, &D_001D3550, 0);
   anim_play(p + 100, 1, r[0], r[1], r[2], 0x3e4ccccd);
   *((int *) (q + 0x318)) = 0;
   *((int *) (q + 0x31c)) = 0x3e99999a;
-  v = *func_0009C7A0(p, &D_001D3314, 0);
+  v = *object_get_property(p, &D_001D3314, 0);
   *((float *) (q + 0x310)) = v;
   *((float *) (q + 0x314)) = -(v / (*((float *) (q + 0x31c))));
   func_00110060(*((int *) (p + 0x2c)), m);
@@ -241,7 +241,7 @@ void func_00039F90(int a, int *p)
   *(((char *) p) + 0x311) = 0;
   p[0xc7] = 0;
   p[0xc8] = 0x3f000000;
-  f = *func_0009C7A0(a, &D_001D3314, 0);
+  f = *object_get_property(a, &D_001D3314, 0);
   ((float *) p)[0xc5] = f;
   ((float *) p)[0xc6] = -(f / ((float *) p)[0xc8]);
   func_00110060(*((int *) (a + 0x2c)), &m);
@@ -420,10 +420,10 @@ void func_0003A570(int a, int *p)
 
 void func_0003A630(int p, int q)
 {
-  extern float *func_0009C7A0(int, void *, int);
+  extern float *object_get_property(int, void *, int);
   extern unsigned char D_001D450C;
   extern float D_002EE848, D_002EE84C, D_002EE850;
-  int *r = (int *) func_0009C7A0(p, &D_001D450C, 0);
+  int *r = (int *) object_get_property(p, &D_001D450C, 0);
   anim_play(p + 0x64, 2, r[0], r[1], r[2], 0x3e4ccccd);
   *(int *)(q + 0x314) = 0;
   float x = D_002EE848;

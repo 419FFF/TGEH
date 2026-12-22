@@ -49,7 +49,7 @@ void func_0012E590(void *, float *);
 float func_000E6D80(float);
 void func_0012F730(float *, int, int);
 void func_00099EB0(int);
-float *func_0009C7A0(int, void *, int);
+float *object_get_property(int, void *, int);
 void func_000454B0(int);
 void func_0012ED20(void *, void *, float);
 void func_0012ECA0(void *, float);
@@ -344,7 +344,7 @@ void _func_00042590(int a)
                         old = s[0];
                         if (old == 3 || old == 0x2a || old == 0x29 || old == 0x15 || old == 0x19 ||
                             old == 0x3a || old == 0x58 || old == 0x3f) {
-                            float *r = func_0009C7A0(o, &D_001D4D00, 0);
+                            float *r = object_get_property(o, &D_001D4D00, 0);
                             if (r != 0 && *(int *)r == 0x3f800000) {
                                 func_000454B0(*(int *)(a + 0x160));
                                 break;

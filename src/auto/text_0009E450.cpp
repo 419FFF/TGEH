@@ -16,7 +16,7 @@ struct ObjDesc { int f0, f4, f8; int name; unsigned char flags; char p11, p12; c
 extern unsigned D_003104B4, D_00308158, D_0030C498;
 extern SortEnt* D_0030C630[];
 extern int D_00313B54; extern int D_001D74D4; extern float D_001D27B8;
-int* func_0009C7A0(...); void func_00110330(int, int);
+int* object_get_property(...); void func_00110330(int, int);
 #pragma optimize("t", on)
 unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, unsigned int e)
 {
@@ -30,7 +30,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   char* func_0009E050(ObjDesc*, unsigned int); char* func_0009E3B0(ObjDesc*); char* func_0001B2F0(ObjDesc*); char* func_001010A0(ObjDesc*, unsigned int);
   void func_0009DFB0(ObjDesc*, unsigned int); char* func_00019480(ObjDesc*); void func_000F7AC0(int, ObjDesc*);
   extern char D_001D2BD8[], D_001D2BC4[], D_001D74A4[]; void func_00110060(int, float*); void func_001105E0(int, float*, int); void func_00110000(int);
-  void func_0012FE20(float*, float, float, float); extern float D_001D2BC0;
+  void func_0012FE20(float*, float, float, float);
   void func_0011C3E0(char*); void func_0011C3B0(unsigned, char*, char*); void func_00110550(int, int, int); extern int D_00328200;
   void func_0010FB70(int, int, int); void func_00088520(char*); void func_0012E750(char*); void func_0009BF40(char*);
   __m128 dummy = _mm_setzero_ps();
@@ -45,11 +45,11 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   desc.name = func_001053E0(D_00307D18, path);
   unsigned int i;
   desc.f15 = 0;
-  desc.type = (char)(int)*(float*)func_0009C7A0(&desc, &D_001D74D4, 0);
-  bool special = false;
+  desc.type = (char)(int)*(float*)object_get_property(&desc, &D_001D74D4, 0);
+  char special = 0;
   if (desc.type == 4 || desc.type == 8 || desc.type == 6 || desc.type == 0x29 || desc.type == 0x2a || desc.type == 0x13)
-    special = true;
-  volatile unsigned int count = 0;
+    special = 1;
+  unsigned int count = 0;
   i = 0;
   if (i < f->n) {
   
@@ -118,11 +118,11 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
       func_0009C8B0(&desc, en->name, en->val);
     }
   }
-  float* p = (float*)func_0009C7A0(&desc, D_001D74C4, 0);
+  float* p = (float*)object_get_property(&desc, D_001D74C4, 0);
   if (p) desc.f14 = (char)(int)*p;
   else desc.f14 = 0;
   int mode;
-  p = (float*)func_0009C7A0(&desc, D_001D74B4, 0);
+  p = (float*)object_get_property(&desc, D_001D74B4, 0);
   if (p) mode = (int)*p;
   else {
     mode = 0;
@@ -203,7 +203,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   D_0030C630[D_003104B4] = (SortEnt*)obj;
   D_003104B4++;
   if (D_003104B4 == 1) D_00308158 = (unsigned)obj;
-  int* v = (int*)func_0009C7A0(obj, D_001D2BD8, 0);
+  int* v = (int*)object_get_property(obj, D_001D2BD8, 0);
   if (v) {
     func_00110060(*(int*)(obj + 0x2c), m);
     ((int*)m)[12] = v[0];
@@ -212,14 +212,14 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
     func_001105E0(*(int*)(obj + 0x2c), m, 0);
     func_00110000(*(int*)(obj + 0x2c));
   }
-  p = (float*)func_0009C7A0(obj, D_001D2BC4, 0);
+  p = (float*)object_get_property(obj, D_001D2BC4, 0);
   if (p) {
     func_00110060(*(int*)(obj + 0x2c), m);
-    func_0012FE20(m, p[0] * D_001D2BC0, p[1] * D_001D2BC0, p[2] * D_001D2BC0);
+    func_0012FE20(m, p[0] * 0.0174532938f, p[1] * 0.0174532938f, p[2] * 0.0174532938f);
     func_001105E0(*(int*)(obj + 0x2c), m, 0);
     func_00110000(*(int*)(obj + 0x2c));
   }
-  p = (float*)func_0009C7A0(obj, D_001D74A4, 0);
+  p = (float*)object_get_property(obj, D_001D74A4, 0);
   if (p && (double)D_001D27B8 == (double)*p) func_00110330(*(int*)(obj + 0x2c), 0);
   for (i = 0; i < f->nchild; i++) {
     strcpy(buf, path);
@@ -278,7 +278,7 @@ void func_00110330(int, int);
 void func_0009C300(void);
 void func_001053A0(void*);
 extern int D_00313B54; extern char D_003104D8[]; extern int D_001D74D4, D_001D32D8, D_001E39B0[]; extern float D_001D27B8;
-void func_000A4260(int); void func_000A4120(int); int* func_0009C7A0(...); void func_00027C80(void*); void func_000A40A0(int, int); void func_000A40E0(int); void func_000A2D70(void);
+void func_000A4260(int); void func_000A4120(int); int* object_get_property(...); void func_00027C80(void*); void func_000A40A0(int, int); void func_000A40E0(int); void func_000A2D70(void);
 void _func_0009EEA0(int a)
 {
   char buf[128];
@@ -407,8 +407,8 @@ void func_0009F1C0(void)
   unsigned n = 0, j;
   for (j = 0; j < D_003104B4; j++) {
     if (D_0030C630[j] != 0) {
-      if (*func_0009C7A0(D_0030C630[j], &D_001D74D4, 0) == 0x40800000) {
-        if (*func_0009C7A0(D_0030C630[j], &D_001D32D8, 0) != 0x41600000 && (p[(n >> 3) + 0x25c] & (1 << (n & 7))))
+      if (*object_get_property(D_0030C630[j], &D_001D74D4, 0) == 0x40800000) {
+        if (*object_get_property(D_0030C630[j], &D_001D32D8, 0) != 0x41600000 && (p[(n >> 3) + 0x25c] & (1 << (n & 7))))
           func_00027C80(D_0030C630[j]);
         n++;
       }
@@ -418,7 +418,7 @@ void func_0009F1C0(void)
   int* nm = D_001E39B0;
   int c = 0x16;
   do {
-    float* f = (float*)func_0009C7A0(D_00308158, *nm, 0);
+    float* f = (float*)object_get_property(D_00308158, *nm, 0);
     if (f) {
       if (m != 1) {
         if (m > 3 && m <= 7 && *f > D_001D27B8) func_000A40A0(m - 4, 2);

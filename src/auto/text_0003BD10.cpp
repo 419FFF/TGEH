@@ -15,7 +15,7 @@ void func_0003BD10(int param_1, int param_2)
   int func_001100D0(...);
   int func_00110060(...);
   int func_0006B640(...);
-  int *func_0009C7A0(...);
+  int *object_get_property(...);
   extern char D_001D4650, D_001D4644;
   extern float D_001D2E24;
   int anim_play(...);
@@ -50,7 +50,7 @@ void func_0003BD10(int param_1, int param_2)
   *(int *)(param_2 + 0x314) = 0;
   *(int *)(param_2 + 0x31c) = 0x43a343eb;
   *(int *)(param_2 + 0x37c) = **(int **)(**(int **)(param_2 + 0x324) + 0x2c);
-  puVar2 = func_0009C7A0(param_1, &D_001D4650, 0);
+  puVar2 = object_get_property(param_1, &D_001D4650, 0);
   anim_play(param_1 + 100, 1, puVar2[0], puVar2[1], puVar2[2], 0x3e4ccccd);
   *(int *)(param_2 + 800) = 0;
   puVar2 = (int *)**(int **)(param_2 + 0x324);
@@ -72,7 +72,7 @@ void func_0003BD10(int param_1, int param_2)
 void func_0003BED0(int p1, int p2)
 {
   int anim_is_playing(...);
-  int *func_0009C7A0(...);
+  int *object_get_property(...);
   extern char D_001D3D3C, D_001D466C;
   int anim_play(...);
   int func_001031A0(...);
@@ -129,7 +129,7 @@ void func_0003BED0(int p1, int p2)
   case 0:
     if (anim_is_playing(p1 + 0x64) != 0) return;
     s[200] = 1;
-    pv = func_0009C7A0(p1, &D_001D3D3C, 0);
+    pv = object_get_property(p1, &D_001D3D3C, 0);
     anim_play(p1 + 0x64, 2, pv[0], pv[1], pv[2], 0);
     func_001031A0(s[0xe0], 0);
     func_00103960(s[0xe0], p1, 1);
@@ -170,7 +170,7 @@ void func_0003BED0(int p1, int p2)
   if (sf[0xc6] - D_001D4270 < f2) {
     s[200] = 2;
     func_00102E80(s[0xe0]);
-    pv = func_0009C7A0(p1, &D_001D466C, 0);
+    pv = object_get_property(p1, &D_001D466C, 0);
     anim_play(p1 + 0x64, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
   }
   func_001100A0(*(int *)(p1 + 0x2c), &ret);
@@ -221,7 +221,7 @@ bool func_0003C260(int param_1, int param_2, int param_3)
 
 void func_0003C710(int param_1, int *param_2)
 {
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern char D_001D4684, D_001E3A4C, D_001D2B20, D_001D2B18, D_001D2B10, D_001D2B08;
   int func_000A1D10(...);
   char func_00104600(...);
@@ -233,7 +233,7 @@ void func_0003C710(int param_1, int *param_2)
   int *puVar2;
   int iVar3;
 
-  puVar2 = (int *)func_0009C7A0(param_1, &D_001D4684, 0);
+  puVar2 = (int *)object_get_property(param_1, &D_001D4684, 0);
   func_000A1D10(param_2[0xa8], 1, puVar2[0], puVar2[1], puVar2[2], 0x3e4ccccd);
   param_2[0xc4] = 0;
   *param_2 = 0x3a;
@@ -270,7 +270,7 @@ void func_0003C840(int param_1, int *param_2)
   extern int D_00307D08, D_00313AF4, D_002EE8C0;
   extern char D_001D46B8, D_001D46A0, D_002EDDE8;
   int func_0006D7A0(...), func_000A1F50(...), func_000A1D10(...), func_0002E300(...);
-  int *func_0009C7A0(...);
+  int *object_get_property(...);
   __declspec(align(16)) int d[0x58];
   int *v;
   int i;
@@ -286,13 +286,13 @@ void func_0003C840(int param_1, int *param_2)
     *((char *)param_2 + 0x315) = 0;
   if (func_000A1F50(param_2[0xa8]) == 0) {
     if (*((char *)param_2 + 0x315) != 0) {
-      v = func_0009C7A0(param_1, &D_001D46B8, 0);
+      v = object_get_property(param_1, &D_001D46B8, 0);
       func_000A1D10(param_2[0xaa], 1, v[0], v[1], v[2], 0x3e4ccccd);
       *param_2 = 0x3c;
       D_002EE8C0 = 0x3f000000;
       return;
     }
-    v = func_0009C7A0(param_1, &D_001D46A0, 0);
+    v = object_get_property(param_1, &D_001D46A0, 0);
     func_000A1D10(param_2[0xa9], 1, v[0], v[1], v[2], 0);
     *param_2 = 0x3b;
   }
@@ -307,7 +307,7 @@ void func_0003CA30(int param_1, int *param_2)
   extern int D_00307D08, D_00313AF4;
   extern char D_001D46E4, D_002EDDE8;
   int func_0006D7A0(...), func_000A1F50(...), func_000A1D10(...), func_0002E300(...);
-  int *func_0009C7A0(...);
+  int *object_get_property(...);
   __declspec(align(16)) int d[0x58];
   int *v;
   memset(d, 0, sizeof(d));
@@ -322,7 +322,7 @@ void func_0003CA30(int param_1, int *param_2)
     } else
       *((char *)param_2 + 0x315) = 0;
     if (*((char *)param_2 + 0x315) == 0 || D_002EE8C0 > D_001D27F4) {
-      v = func_0009C7A0(param_1, &D_001D46E4, 0);
+      v = object_get_property(param_1, &D_001D46E4, 0);
       func_000A1D10(param_2[0xab], 1, v[0], v[1], v[2], 0x3e4ccccd);
       *param_2 = 0x3d;
     }
@@ -336,7 +336,7 @@ void func_0003CB30(int param_1, int *param_2)
   extern char D_002EB06C, D_001D46D8, D_001D2B40, D_001D2B30;
   int func_0006D7A0(...), func_0009C590(...), func_00012D60(...);
   float func_000A1EE0(...);
-  float *func_0009C7A0(int, const char *, int);
+  float *object_get_property(int, const char *, int);
   void func_00110060(int, void *);
   void func_0012F610(void *, void *);
   void func_0002E300(void);
@@ -357,10 +357,10 @@ void func_0003CB30(int param_1, int *param_2)
     tmp = func_0009C590(&D_001D46D8);
     func_00012D60(tmp, 0x1d);
     D_002EB038 = 0;
-    v = func_0009C7A0(g_player, &D_001D2B40, 0);
+    v = object_get_property(g_player, &D_001D2B40, 0);
     scale = D_002EE8C0;
     D_002EB03C = (float)(scale * (long double)*v);
-    v = func_0009C7A0(g_player, &D_001D2B30, 0);
+    v = object_get_property(g_player, &D_001D2B30, 0);
     scale = D_002EE8C0;
     D_002EB040 = (float)(scale * (long double)*(float *)v);
     func_00110060(*(int *)(g_player + 0x2c), buf);

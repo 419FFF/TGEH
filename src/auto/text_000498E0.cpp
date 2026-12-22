@@ -20,7 +20,7 @@ void _func_000498E0(int param_1)
   float func_0012EA60(...);
   float func_00047510(int, int);
   int func_000475E0(int, int *, int *, float, int);
-  int *func_0009C7A0(...);
+  int *object_get_property(...);
   extern char D_001D2DB4[], D_001D4C84[], D_001D4EB4[];
   int anim_play(int, int, int, int, int, int);
   extern float D_001E461C, D_001D4EC0;
@@ -113,9 +113,9 @@ void _func_000498E0(int param_1)
     func_000475E0((int)m1, local_12c, local_11c, fv, 0);
     func_001105E0(*(int *)(param_1 + 0x2c), m1, 0);
     *(float *)&edi[0x97] = 0.0f;
-    puVar4 = func_0009C7A0(param_1, D_001D2DB4, 0);
+    puVar4 = object_get_property(param_1, D_001D2DB4, 0);
     edi[0x98] = *puVar4;
-    puVar4 = func_0009C7A0(param_1, D_001D4C84, 0);
+    puVar4 = object_get_property(param_1, D_001D4C84, 0);
     anim_play(param_1 + 100, 2, puVar4[0], puVar4[1], puVar4[2], 0x3e4ccccd);
   case 2:
     ft = D_001E461C * *(float *)&edi[0x98] + *(float *)&edi[0x97];
@@ -195,7 +195,7 @@ void func_00049F90(int *p)
   extern float D_001D27EC, D_001D342C;
   extern char D_001D4F14[], D_001D4F0C[], D_001D4F00[], D_001D4EF0[], D_001D4EE4[], D_001D4ED4[], D_001D4EC4[], D_001D4904[], D_001D29C7[];
   int *func_00116A90(int, int, int);
-  int *func_0009C7A0(int *, char *, int);
+  int *object_get_property(int *, char *, int);
   int *func_0009CD40(int *, char *);
   void func_00049DD0(int *, int, int);
   void func_0012ED20(int *, int *, float);
@@ -218,10 +218,10 @@ void func_00049F90(int *p)
   q = func_00116A90(0xac, 1, 1);
   p[0x110 / 4] = (int)q;
   { int i; for (i = 0; i < 0x2b; i++) q[i] = 0; }
-  q[10] = (int)func_0009C7A0(p, D_001D381C, 0);
-  q[11] = (int)func_0009C7A0(p, D_001D3830, 1);
-  q[12] = (int)func_0009C7A0(p, D_001D2950, 1);
-  q[13] = (int)func_0009C7A0(p, D_001D2A30, 1);
+  q[10] = (int)object_get_property(p, D_001D381C, 0);
+  q[11] = (int)object_get_property(p, D_001D3830, 1);
+  q[12] = (int)object_get_property(p, D_001D2950, 1);
+  q[13] = (int)object_get_property(p, D_001D2A30, 1);
   r = func_0009CD40(p, D_001D2940);
   if (r) {
     q[0x17] = r[0x54 / 4];
@@ -232,13 +232,13 @@ void func_00049F90(int *p)
     q[0x18] = 0x44160000;
     q[0x19] = 0x43480000;
   }
-  t = func_0009C7A0(p, D_001D2940, 0);
+  t = object_get_property(p, D_001D2940, 0);
   if (t) {
     q[0x17] = t[0];
     q[0x18] = t[1];
     q[0x19] = t[2];
   }
-  q[14] = (int)func_0009C7A0(p, D_001D28FC, 3);
+  q[14] = (int)object_get_property(p, D_001D28FC, 3);
   r = *(int **)(p[0x130 / 4] + 4);
   r = (int *)(*(int *)(p[0x130 / 4] + 4));
   func_00049DD0(q + 1, (int)r, (int)r + 0x10);

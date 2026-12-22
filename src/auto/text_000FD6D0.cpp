@@ -3,7 +3,7 @@
 #include "ghidra.h"
 #include <string.h>
 
-extern "C" float *func_0009C7A0(int, void *, int);
+extern "C" float *object_get_property(int, void *, int);
 extern int D_00308158;
 extern char D_001D3770;
 extern unsigned int D_003114FC, D_00311248, D_00310F94, D_00310CE0, D_00310A2C;

@@ -7,7 +7,7 @@ int func_00088220(int param_1)
 {
   extern undefined D_001D28A0;
   undefined4 func_000886A0(undefined4);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int func_001313C0(...);
   int func_0011B4F0(...);
   extern undefined D_001D6CC0;
@@ -39,7 +39,7 @@ int func_00088220(int param_1)
   
   iVar1 = func_000886A0(param_1);
   if (iVar1 == 0) {
-    puVar2 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001D28A0),0);
+    puVar2 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D28A0),0);
     uVar3 = func_001313C0(*puVar2);
     switch(uVar3) {
     case 0x42:
@@ -47,12 +47,12 @@ int func_00088220(int param_1)
       *(undefined1 *)(param_1 + 0x14) = 1;
       break;
     case 0x24:
-      func_0009C7A0(param_1,((undefined *)&D_001D6CC0),0);
+      object_get_property(param_1,((undefined *)&D_001D6CC0),0);
       iVar1 = func_00086280(((undefined *)&D_001D6CB8),param_1,1);
       *(undefined1 *)(param_1 + 0x14) = 1;
       break;
     case 0x21:
-      func_0009C7A0(param_1,((undefined *)&D_001D6CC0),0);
+      object_get_property(param_1,((undefined *)&D_001D6CC0),0);
       iVar1 = func_00086230(((undefined *)&D_001D6CB0),param_1,1);
       *(undefined1 *)(param_1 + 0x14) = 1;
       break;
@@ -61,9 +61,9 @@ int func_00088220(int param_1)
       if (func_0011B4F0(((undefined *)&D_001D6CA8),*(undefined4 *)(param_1 + 0xc)) == 0) {
         flag = 1;
       }
-      iVar1 = func_0009C7A0(param_1,((undefined *)&D_001D6CC0),0);
+      iVar1 = object_get_property(param_1,((undefined *)&D_001D6CC0),0);
       local_4 = 0;
-      puVar2 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001D6C9C),0);
+      puVar2 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D6C9C),0);
       if (puVar2 != (undefined4 *)0x0) {
         local_4 = *puVar2;
       }
@@ -82,7 +82,7 @@ int func_00088220(int param_1)
       break;
     case 0x33:
       iVar1 = func_0007D750(*(undefined4 *)(param_1 + 0xc));
-      puVar2 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001D6C6C),0);
+      puVar2 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D6C6C),0);
       if (puVar2 != (undefined4 *)0x0) {
         v = *puVar2;
         local_4 = v;
@@ -105,7 +105,7 @@ void _func_00088430(void)
   int func_00080180(...);
   int func_000959D0(...);
   int func_00110550(...);
-  void func_0006F540(void);
+  void __stdcall func_0006F540(void);
   char cVar1;
   int iVar2;
   char *pcVar3;
@@ -205,7 +205,7 @@ void func_00088680(void)
 
 undefined4 func_000886A0(undefined4 param_1)
 {
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern undefined D_001D6CFC;
   extern undefined D_001D6CEC;
   extern undefined D_001D6CDC;
@@ -214,10 +214,10 @@ undefined4 func_000886A0(undefined4 param_1)
   undefined4 *puVar2;
   undefined4 *puVar3;
   
-  iVar1 = func_0009C7A0(param_1,((undefined *)&D_001D6CFC),0);
+  iVar1 = object_get_property(param_1,((undefined *)&D_001D6CFC),0);
   if (iVar1 != 0) {
-    puVar2 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001D6CEC),0);
-    puVar3 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001D6CDC),0);
+    puVar2 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D6CEC),0);
+    puVar3 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D6CDC),0);
     func_0007D540(param_1,*puVar2,*puVar3);
   }
   return 0;
@@ -486,55 +486,219 @@ void func_00088F00(void) {
     func_0011D0E0((int)&D_001D6D24);
 }
 
-void func_00088F10(unsigned char idx, int val)
+#pragma optimize("p", off)
+void func_00088F10(unsigned char idx, const int &value)
 {
-  extern int D_00331DC0[], D_0015A0F0[], D_001D5BF0[], D_00159EE8, D_001D5E10[];
+  extern int D_00331DC0[];
+  extern int D_0015A0F0[];
+  extern int D_001D5BF0[];
+  extern int D_00159EE8;
+  extern int D_001D5E10[];
   void __fastcall func_001496B0(int, int);
-  void __stdcall func_00149680(int); void __stdcall func_00149ED0(int); void __stdcall func_00149A30(int);
-  void __stdcall func_00149DA0(int); void __stdcall func_00149DF0(int); void __stdcall func_00149E50(int);
-  void __stdcall func_00149B30(int); void __stdcall func_0014A900(int); void __stdcall func_0014A990(int);
-  void __stdcall func_0014AA30(int); void __stdcall func_00149A80(int); void __stdcall func_00149AF0(int);
-  void __stdcall func_00149B70(int); void __stdcall func_00149CC0(int); void __stdcall func_00149D40(int);
-  void __stdcall func_001499B0(int); void __stdcall func_0014AC70(int); void __stdcall func_0014ACF0(int);
-  void __stdcall func_0014AC10(int); void __stdcall func_0014AC40(int); void __stdcall func_001499F0(int);
-  void __stdcall func_00149BD0(int); void __stdcall func_0014AD40(int); void __stdcall func_00149C40(int);
-  void __stdcall func_0014AAA0(int); void __stdcall func_0014AAD0(int); void __stdcall func_0014AB40(int);
-  void __stdcall func_0014ABB0(int); void __stdcall func_0014ABD0(int); void __stdcall func_0014ABF0(int);
+  void __stdcall func_00149680(int);
+  void __stdcall func_00149ED0(int);
+  void __stdcall func_00149A30(int);
+  void __stdcall func_00149DA0(int);
+  void __stdcall func_00149DF0(int);
+  void __stdcall func_00149E50(int);
+  void __stdcall func_00149B30(int);
+  void __stdcall func_0014A900(int);
+  void __stdcall func_0014A990(int);
+  void __stdcall func_0014AA30(int);
+  void __stdcall func_00149A80(int);
+  void __stdcall func_00149AF0(int);
+  void __stdcall func_00149B70(int);
+  void __stdcall func_00149CC0(int);
+  void __stdcall func_00149D40(int);
+  void __stdcall func_001499B0(int);
+  void __stdcall func_0014AC70(int);
+  void __stdcall func_0014ACF0(int);
+  void __stdcall func_0014AC10(int);
+  void __stdcall func_0014AC40(int);
+  void __stdcall func_001499F0(int);
+  void __stdcall func_00149BD0(int);
+  void __stdcall func_0014AD40(int);
+  void __stdcall func_00149C40(int);
+  void __stdcall func_0014AAA0(int);
+  void __stdcall func_0014AAD0(int);
+  void __stdcall func_0014AB40(int);
+  void __stdcall func_0014ABB0(int);
+  void __stdcall func_0014ABD0(int);
+  void __stdcall func_0014ABF0(int);
   int n = idx;
-  if (D_00331DC0[n] == val) return;
-  if (n < 0x5c) { func_001496B0(D_001D5E10[n], val); D_0015A0F0[n] = val; D_00331DC0[n] = val; return; }
-  if (n < 0x88) { D_00159EE8 |= D_001D5BF0[n]; D_0015A0F0[n] = val; D_00331DC0[n] = val; return; }
-  if (n == 0x88) func_00149680(val);
-  else if (n == 0x89) func_00149ED0(val);
-  else if (n == 0x8a) func_00149A30(val);
-  else if (n == 0x8b) func_00149DA0(val);
-  else if (n == 0x8c) func_00149DF0(val);
-  else if (n == 0x8d) func_00149E50(val);
-  else if (n == 0x8e) func_00149B30(val);
-  else if (n == 0x8f) func_0014A900(val);
-  else if (n == 0x90) func_0014A990(val);
-  else if (n == 0x91) func_0014AA30(val);
-  else if (n == 0x93) func_00149A80(val);
-  else if (n == 0x92) func_00149AF0(val);
-  else if (n == 0x94) func_00149B70(val);
-  else if (n == 0x95) func_00149CC0(val);
-  else if (n == 0x96) func_00149D40(val);
-  else if (n == 0x97) func_001499B0(val);
-  else if (n == 0x98) func_0014AC70(val);
-  else if (n == 0x99) func_0014ACF0(val);
-  else if (n == 0x9a) func_0014AC10(val);
-  else if (n == 0x9b) func_0014AC40(val);
-  else if (n == 0x9c) func_001499F0(val);
-  else if (n == 0x9d) func_00149BD0(val);
-  else if (n == 0x9e) func_0014AD40(val);
-  else if (n == 0x9f) func_00149C40(val);
-  else if (n == 0xa0) func_0014AAA0(val);
-  else if (n == 0xa1) func_0014AAD0(val);
-  else if (n == 0xa2) func_0014AB40(val);
-  else if (n == 0xa3) func_0014ABB0(val);
-  else if (n == 0xa4) func_0014ABD0(val);
-  else if (n == 0xa5) func_0014ABF0(val);
-  else return;
-  D_00331DC0[n] = val;
+  int flags;
+  if (D_00331DC0[n] == idx)
+  {
+    return;
+  }
+  if (n < 0x5c)
+  {
+    func_001496B0(D_001D5E10[n], idx);
+    D_0015A0F0[n] = idx;
+    D_00331DC0[n] = idx;
+    return;
+  }
+  if (n < 0x88)
+  {
+    flags = D_00159EE8 | D_001D5BF0[n];
+    D_0015A0F0[n] = idx;
+    D_00331DC0[n] = idx;
+    D_00159EE8 = flags;
+    return;
+  }
+  if (n == 0x88)
+  {
+    func_00149680(idx);
+  }
+  else
+    if (n == 0x89)
+  {
+    func_00149ED0(idx);
+  }
+  else
+    if (n == 0x8a)
+  {
+    func_00149A30(idx);
+  }
+  else
+    if (n == 0x8b)
+  {
+    func_00149DA0(idx);
+  }
+  else
+    if (n == 0x8c)
+  {
+    func_00149DF0(idx);
+  }
+  else
+    if (n == 0x8d)
+  {
+    func_00149E50(idx);
+  }
+  else
+    if (n == 0x8e)
+  {
+    func_00149B30(idx);
+  }
+  else
+    if (n == 0x8f)
+  {
+    func_0014A900(idx);
+  }
+  else
+    if (n == 0x90)
+  {
+    func_0014A990(idx);
+  }
+  else
+    if (n == 0x91)
+  {
+    func_0014AA30(idx);
+  }
+  else
+    if (n == 0x93)
+  {
+    func_00149A80(idx);
+  }
+  else
+    if (n == 0x92)
+  {
+    func_00149AF0(idx);
+  }
+  else
+    if (n == 0x94)
+  {
+    func_00149B70(idx);
+  }
+  else
+    if (n == 0x95)
+  {
+    func_00149CC0(idx);
+  }
+  else
+    if (n == 0x96)
+  {
+    func_00149D40(idx);
+  }
+  else
+    if (n == 0x97)
+  {
+    func_001499B0(idx);
+  }
+  else
+    if (n == 0x98)
+  {
+    func_0014AC70(idx);
+  }
+  else
+    if (n == 0x99)
+  {
+    func_0014ACF0(idx);
+  }
+  else
+    if (n == 0x9a)
+  {
+    func_0014AC10(idx);
+  }
+  else
+    if (n == 0x9b)
+  {
+    func_0014AC40(idx);
+  }
+  else
+    if (n == 0x9c)
+  {
+    func_001499F0(idx);
+  }
+  else
+    if (n == 0x9d)
+  {
+    func_00149BD0(idx);
+  }
+  else
+    if (n == 0x9e)
+  {
+    func_0014AD40(idx);
+  }
+  else
+    if (n == 0x9f)
+  {
+    func_00149C40(idx);
+  }
+  else
+    if (n == 0xa0)
+  {
+    func_0014AAA0(idx);
+  }
+  else
+    if (n == 0xa1)
+  {
+    func_0014AAD0(idx);
+  }
+  else
+    if (n == 0xa2)
+  {
+    func_0014AB40(idx);
+  }
+  else
+    if (n == 0xa3)
+  {
+    func_0014ABB0(idx);
+  }
+  else
+    if (n == 0xa4)
+  {
+    func_0014ABD0(idx);
+  }
+  else
+    if (n == 0xa5)
+  {
+    func_0014ABF0(idx);
+  }
+  else
+  {
+    return;
+  }
+  D_00331DC0[n] = idx;
 }
-
+#pragma optimize("", on)

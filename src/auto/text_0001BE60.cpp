@@ -68,7 +68,7 @@ void _func_0001BFD0(char *o)
   void func_001105E0(int, float *, int);
   void func_0007C4C0(char *);
   float func_00011D40(char *);
-  float *func_0009C7A0(char *, void *, int);
+  float *object_get_property(char *, void *, int);
   void func_000120B0(char *, float, int, int);
   void func_001100A0(int, int *);
   void func_0012F7A0(float *, int);
@@ -154,7 +154,7 @@ void _func_0001BFD0(char *o)
         b[0x24] = 0;
         func_0007C4C0(o);
         float f = func_00011D40(o);
-        p = func_0009C7A0(o, &D_001D28FC, 2);
+        p = object_get_property(o, &D_001D28FC, 2);
         *p = *p - f;
         if (*p <= D_001D29E0)
           *(int *)s = 5;
@@ -273,7 +273,7 @@ void _func_0001BFD0(char *o)
       {
         if (!(*(o + 0x10) & 8))
         {
-          p = func_0009C7A0(o, &D_001D2F04, 0);
+          p = object_get_property(o, &D_001D2F04, 0);
           r = func_00115100(*(int *)(o + 0x98), *(void **)p);
           if (r > -1)
           {
@@ -332,7 +332,7 @@ void _func_0001BFD0(char *o)
         if (*cs != 0x25 && *cs != 0x26)
         {
           *cs = 0x25;
-          p = func_0009C7A0(o, &D_001D2878, 0);
+          p = object_get_property(o, &D_001D2878, 0);
           if (p)
             cs[0x104] = *(int *)p;
           cs[0x105] = (int)o;

@@ -28,7 +28,7 @@ void func_000328C0(int object, int *state)
     float func_0012EA60(float *);
     void func_0002E000(int *, float *, float *, float, int);
     void func_00110000(int);
-    int func_0009C7A0(int, void *, int);
+    int object_get_property(int, void *, int);
     void anim_play(int, int, int, int, int, unsigned int);
     void func_000ECB20(int, float, float);
 
@@ -148,7 +148,7 @@ void func_000328C0(int object, int *state)
 
     if (*(char *)(state + 199)) {
         func_00110000(*(int *)(object + 0x2c));
-        int *animation = (int *)func_0009C7A0(object, &D_001D4008, 0);
+        int *animation = (int *)object_get_property(object, &D_001D4008, 0);
         anim_play(object + 0x64, 1, animation[0], animation[1], animation[2], 0);
         state[0] = 0xc;
         func_000ECB20(0, 60.0f, 0.2f);

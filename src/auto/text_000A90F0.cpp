@@ -73,7 +73,7 @@ void _func_000A92B0(void)
   int func_0009CBE0(...);
   int func_0009C590(...);
   int func_0009D3E0(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int func_000A8930(...);
   int func_001100A0(...);
   int func_0011A600(...);
@@ -136,7 +136,7 @@ void _func_000A92B0(void)
   iVar2 = func_0009CBE0(D_001D7BD4);
   if (iVar2 != 0) {
     func_0009D3E0(iVar2);
-    pfVar3 = (float *)func_0009C7A0(D_00308158, D_001D7AB8, 0);
+    pfVar3 = (float *)object_get_property(D_00308158, D_001D7AB8, 0);
     if ((double)*pfVar3 == D_001D27B8) {
       puVar4 = D_001D697C;
     } else {

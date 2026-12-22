@@ -356,7 +356,7 @@ void func_0001FEC0(int param_1)
 void func_0001FF10(int p)
 {
     int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_0012E750(...);
-    int func_0009C7A0(...); int func_00103210(...); int func_0013E469(...);
+    int object_get_property(...); int func_00103210(...); int func_0013E469(...);
     extern int D_00307D10;
     extern char D_001D321C, D_001D3214, D_001D320C, D_001D3204;
     char buf[256];
@@ -380,7 +380,7 @@ void func_0001FF10(int p)
     func_0012E750(x + 0x1d);
     *((char *)x + 0x17a) = 1;
     *(char *)(q + 0x13) = 0x4b;
-    f = (float *)func_0009C7A0(q, &D_001D321C, 0);
+    f = (float *)object_get_property(q, &D_001D321C, 0);
     if (f) x[199] = (int)*f; else x[199] = 0;
     *(char *)(x + 200) = 0;
     func_0013E469(buf, &D_001D3214, *(int *)(q + 0xc));

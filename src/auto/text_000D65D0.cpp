@@ -63,7 +63,7 @@ void func_000D65D0(void)
   int func_0012E5F0(...);
   extern undefined D_0031BB30;
   int func_000D5FF0(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern undefined D_001DAEA0;
   extern undefined4 D_0031E4C0;
   extern undefined D_001DAE8C;
@@ -209,9 +209,9 @@ void func_000D65D0(void)
   func_0012E5F0(((undefined *)&D_0031B8A0),((undefined *)&D_0031BB30),&local_160);
   func_000D51E0(((undefined *)&D_0031B870),D_0031B864);
   func_000D5FF0();
-  puVar5 = (undefined4 *)func_0009C7A0(D_0031BA60,((undefined *)&D_001DAEA0),0);
+  puVar5 = (undefined4 *)object_get_property(D_0031BA60,((undefined *)&D_001DAEA0),0);
   D_0031E4C0 = *puVar5;
-  puVar5 = (undefined4 *)func_0009C7A0(D_0031BA60,((undefined *)&D_001DAE8C),0);
+  puVar5 = (undefined4 *)object_get_property(D_0031BA60,((undefined *)&D_001DAE8C),0);
   D_0031E4C4 = *puVar5;
   D_0031E4E4 = D_00307DB4;
   *(float *)&D_0031E4C8 = 0.0f;

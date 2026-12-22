@@ -124,7 +124,7 @@ void func_000AA380(void)
 {
   int func_0002D7B0(...);
   extern int g_player;
-  int *func_0009C7A0(...);
+  int *object_get_property(...);
   extern char D_001D2968;
   int anim_play(...);
   int func_00110060(...);
@@ -138,7 +138,7 @@ void func_000AA380(void)
   __declspec(align(16)) float m[16];
 
   func_0002D7B0(g_player,0);
-  p = func_0009C7A0(g_player,&D_001D2968,0);
+  p = object_get_property(g_player,&D_001D2968,0);
   anim_play(g_player + 100,2,p[0],p[1],p[2],0x3e4ccccd);
   func_00110060(*(int *)(D_00313094 + 0x2c),m);
   v[0] = m[12];

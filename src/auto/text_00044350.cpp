@@ -517,7 +517,7 @@ void _func_000451F0(void)
     extern int D_002EEB5C, D_002EEB60, D_002EEB64, D_002EEB68;
     extern char D_001D4D58, D_001D4D40, D_002EEAF4, D_002EEAFC;
     int func_0011B530(int, void *, int);
-    int *func_0009C7A0(int, void *, int);
+    int *object_get_property(int, void *, int);
     int func_0009C590(int);
     int func_001100A0(int, int *);
     int *local;
@@ -539,7 +539,7 @@ void _func_000451F0(void)
         } while (i < *(unsigned int *)(iVar + 0x24));
     }
     D_002EEAF4 = 0;
-    int *r = func_0009C7A0(D_00308158, &D_001D4D40, 0);
+    int *r = object_get_property(D_00308158, &D_001D4D40, 0);
     if (D_00313B54 != 9)
         D_002EEAF0 = func_0009C590(*r);
     func_001100A0(*(int *)(g_player + 0x2c), (int *)&local);

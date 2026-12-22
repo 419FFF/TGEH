@@ -133,7 +133,7 @@ int __fastcall func_00040150(int param_1, int param_2, int *self, int target)
   unsigned int func_0009F820(void);
   int func_001100A0(...);
   int func_0012E870(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int func_0009C590(...);
   int func_00110060(...);
   int func_00110300(...);
@@ -153,7 +153,7 @@ int __fastcall func_00040150(int param_1, int param_2, int *self, int target)
           func_001100A0(*(int *)(iVar6 + 0x2c), local_14);
           if (func_0012E870(local_14[0] + 0x30, local_18 + 0x30) < D_001D4A8C) {
             self[0x114] = iVar6;
-            puVar3 = (int *)func_0009C7A0(iVar6, &D_001D37C0, 0);
+            puVar3 = (int *)object_get_property(iVar6, &D_001D37C0, 0);
             iVar4 = func_0009C590(*puVar3);
             func_00110060(*(int *)(iVar4 + 0x2c), self + 0x104);
             self[0x115] = **(int **)(*(int *)(target + 0x2c) + 0x2c);
@@ -207,7 +207,7 @@ void func_00040390(int param_1)
   int func_0009D3E0(...);
   int func_0002D030(...);
   extern int D_00307D0C, D_002EEEE4, D_002EEEB8;
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int anim_play(...);
   extern char D_00307D6C, D_002EDCD0, D_002EE758;
   int func_0009C6A0(...);
@@ -288,23 +288,23 @@ void func_00040390(int param_1)
   *((char *)o + 0x1aa) = 1;
   D_002EEEE4 = 0;
   D_002EEEB8 = 0;
-  r = (int *)func_0009C7A0(param_1, &D_001D2968, 0);
+  r = (int *)object_get_property(param_1, &D_001D2968, 0);
   anim_play(param_1 + 100, 1, r[0], r[1], r[2], 0);
   D_00307D6C = 0;
   D_002EDCD0 = 0;
-  r = (int *)func_0009C7A0(param_1, &D_001D4C58, 0);
+  r = (int *)object_get_property(param_1, &D_001D4C58, 0);
   if (r != 0)
     o[0x7c] = *r;
   else
     o[0x7c] = 0x40000000;
   o[0x6d] = func_0009C6A0(param_1, &D_001D3B8C);
   func_00089320(0, 1);
-  o[0xb9] = func_0009C7A0(param_1, &D_001D4C38, 0);
-  o[0xba] = func_0009C7A0(param_1, &D_001D4C18, 0);
-  o[0xbb] = func_0009C7A0(param_1, &D_001D4BFC, 0);
-  o[0xbc] = func_0009C7A0(param_1, &D_001D4BDC, 0);
-  o[0xbd] = func_0009C7A0(param_1, &D_001D4BBC, 0);
-  o[0xbe] = func_0009C7A0(param_1, &D_001D4B9C, 0);
+  o[0xb9] = object_get_property(param_1, &D_001D4C38, 0);
+  o[0xba] = object_get_property(param_1, &D_001D4C18, 0);
+  o[0xbb] = object_get_property(param_1, &D_001D4BFC, 0);
+  o[0xbc] = object_get_property(param_1, &D_001D4BDC, 0);
+  o[0xbd] = object_get_property(param_1, &D_001D4BBC, 0);
+  o[0xbe] = object_get_property(param_1, &D_001D4B9C, 0);
   o[0x74] = *(unsigned char *)(o[0x6d] + 0x56);
   (*(unsigned char *)(o[0x6d] + 0x56))++;
   *(int *)(o[0x6d] + 0x58) = func_00116E50(*(int *)(o[0x6d] + 0x58), *(unsigned char *)(o[0x6d] + 0x56) << 2, 1, 1);
@@ -322,10 +322,10 @@ void func_00040390(int param_1)
   *((char *)o + 0x1ac) = 0;
   if (t != 0)
     func_00110330(t, 0);
-  o[0xbf] = func_0009C7A0(param_1, &D_001D4B7C, 0);
-  o[0xc0] = func_0009C7A0(param_1, &D_001D4B5C, 0);
-  o[0xc1] = func_0009C7A0(param_1, &D_001D4B3C, 0);
-  o[0xc2] = func_0009C7A0(param_1, &D_001D4B1C, 0);
+  o[0xbf] = object_get_property(param_1, &D_001D4B7C, 0);
+  o[0xc0] = object_get_property(param_1, &D_001D4B5C, 0);
+  o[0xc1] = object_get_property(param_1, &D_001D4B3C, 0);
+  o[0xc2] = object_get_property(param_1, &D_001D4B1C, 0);
   if (D_00313B54 == 5 || D_00313B54 == 9)
     func_0002F950(param_1);
   t = func_00110300(*(int *)(param_1 + 0x2c), &D_001D3BA4, 0x18);

@@ -155,7 +155,7 @@ void func_00093BA0(void)
   return;
 }
 
-void _func_00093BC0(void){extern int _D_00306E68;extern float _D_001D333C;int _func_00116A90(...);int _func_00093990(...);struct V3{float x,y,z;};float **out=(float**)(_D_00306E68+0x104);float *r=(float*)_func_00116A90(*(int*)(*(int*)(_D_00306E68+0xf8)+0xc)<<3,1,0);int g=_D_00306E68;*out=r;for(unsigned int i=0;i<*(unsigned int*)(*(int*)(g+0xf8)+0xc);i++){V3 *s=&(*(V3**)(*(int*)(g+0xf8)+0x14))[i];(*out)[i*2]=(float)((double)s->x*_D_001D333C);s=&(*(V3**)(*(int*)(g+0xf8)+0x14))[i];(*out)[i*2+1]=(float)((double)s->z*_D_001D333C);}_func_00093990();}
+void _func_00093BC0(void){extern int _D_00306E68;extern float _D_001D333C;int _func_00116A90(...);int _func_00093990(...);struct V3{float x,y,z;};struct V2{float x,y;};V2 **out=(V2**)(_D_00306E68+0x104);V2 *r=(V2*)_func_00116A90(*(int*)(*(int*)(_D_00306E68+0xf8)+0xc)<<3,1,0);int g=_D_00306E68;*out=r;for(unsigned int i=0;i<*(unsigned int*)(*(int*)(g+0xf8)+0xc);i++){(*out)[i].x=(float)((double)(*(V3**)(*(int*)(g+0xf8)+0x14))[i].x*_D_001D333C);(*out)[i].y=(float)((double)(*(V3**)(*(int*)(g+0xf8)+0x14))[i].z*_D_001D333C);}_func_00093990();}
 
 void func_00093C50(undefined4 param_1, int param_2)
 {
@@ -170,6 +170,49 @@ void func_00093C50(undefined4 param_1, int param_2)
   *(undefined4 *)(iVar1 + 0xe8) = 0;
   *(undefined4 *)(iVar1 + 0xec) = 0;
   return;
+}
+
+void func_00093CA0(int p)
+{
+    extern S_00306E68 *D_00306E68;
+    extern float D_001D27B0;
+    extern char D_001D6BFC[];
+    extern char D_001D29C7[];
+    extern char D_001D7184[];
+    S_00306E68_in *func_00096230(S_00306E68 *);
+    int func_00096E40(...);
+    int func_00093BC0(...);
+    int object_get_property(...);
+    int func_000688D0(...);
+    int func_00131990(...);
+    int func_0011BF40(...);
+    int func_0011BDD0(...);
+    S_00306E68 *g;
+    S_00306E68_in *in;
+    unsigned int i;
+    int r;
+    D_00306E68 = *(S_00306E68 **)(p + 0x2c);
+    in = func_00096230(D_00306E68);
+    g = D_00306E68;
+    g->in = in;
+    for (i = 0; i < in->count; ) {
+        float *f = (float *)&g->in->rows[i].b;
+        *f = (float)(*f - (double)D_001D27B0);
+        i++;
+        in = g->in;
+    }
+    func_00096E40(p);
+    func_00093BC0();
+    object_get_property(p, D_001D6BFC, 0);
+    func_000688D0();
+    func_00131990(D_001D29C7);
+    if (*(int *)((char *)D_00306E68 + 0x508) == 0) {
+        r = func_0011BF40(D_001D7184, 0);
+        *(int *)((char *)D_00306E68 + 0x508) = r;
+        *(int *)((char *)D_00306E68 + 0x50c) = func_0011BDD0(r, 0);
+    }
+    func_00131990(D_001D29C7);
+    func_000688D0();
 }
 
 void _func_00093D80(void){extern volatile float _D_001E45FC,_D_001D27B8,_D_0032923C,_D_001D27D4,_D_00306E74,_D_001D557C;extern int _D_00306E78;int _func_001313C0(...);if(_D_001E45FC>=_D_001D27B8){float x=_D_0032923C-_D_001E45FC;_D_001E45FC=_D_0032923C;_D_00306E74=x*_D_001D27D4+_D_00306E74;if(_D_00306E74>=_D_001D557C)_D_00306E74-=_D_001D557C;}else _D_001E45FC=_D_0032923C;_D_00306E78=_func_001313C0(_D_00306E74);}
@@ -225,7 +268,7 @@ void func_00093E00(int param_1)
   ushort *xs=*(ushort **)(D_00306E68+0x514);
   float *uv=*(float **)(D_00306E68+0x104);
   ushort *ys=*(ushort **)(D_00306E68+0x518);
-  S_00306E68_row *points=(S_00306E68_row *)*(int **)(*(int *)(D_00306E68+0xf8)+0x14);
+  int *points=*(int **)(*(int *)(D_00306E68+0xf8)+0x14);
   for (unsigned group=0;group<*(unsigned *)(*(int *)(D_00306E68+0xf8)+8);++group){
     int index=func_00136F80(frame+0x30,group)+group*12;
     int *mesh=**(int ***)(D_00306E68+0xf8);
@@ -261,21 +304,21 @@ void func_00093E00(int param_1)
 
       uc=(double)uc-originU; vc=(double)vc-originV;
       {
-        S_00306E68_row *p=points+a;
+        int *p=points+a*3;
         func_00137A20();
-        D_00332738=p->a; D_0033273C=p->b; D_00332740=p->c;
+        D_00332738=p[0]; D_0033273C=p[1]; D_00332740=p[2];
         func_00137A90(ua-(double)originU,va-(double)originV);
       }
       {
-        S_00306E68_row *p=points+b;
+        int *p=points+b*3;
         func_00137A20();
-        D_00332738=p->a; D_0033273C=p->b; D_00332740=p->c;
+        D_00332738=p[0]; D_0033273C=p[1]; D_00332740=p[2];
         func_00137A90(ub-(double)originU,vb-(double)originV);
       }
       {
-        S_00306E68_row *p=points+c;
+        int *p=points+c*3;
         func_00137A20();
-        D_00332738=p->a; D_0033273C=p->b; D_00332740=p->c;
+        D_00332738=p[0]; D_0033273C=p[1]; D_00332740=p[2];
         func_00137A90(uc,vc);
       }
     }
@@ -329,7 +372,7 @@ extern undefined D_001D7184;
 int func_00096230(undefined4);
 int func_00096E40(void*);
 int func_00093BC0();
-int func_0009C7A0(void*, undefined*, int);
+int object_get_property(void*, undefined*, int);
 int func_00131990(int);
 int func_0011BF40(int, int);
 int func_0011BDD0(int, int);

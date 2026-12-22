@@ -203,7 +203,7 @@ unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3,
   int func_00110300(...);
   int func_00115100(...);
   int func_00110060(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern undefined D_001D2878;
   int func_0013E3F4(...);
   unsigned char func_00012120(int, int *, int *, int, unsigned char);
@@ -269,7 +269,7 @@ unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3,
           *(undefined4 *)(g_player + 0x178) = 0;
           puVar5 = (undefined4 *)(g_player + 0x150);
           puVar5[0] = p[0]; puVar5[1] = p[1]; puVar5[2] = p[2];
-          puVar5 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001D2878),0);
+          puVar5 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D2878),0);
           if (puVar5 != (undefined4 *)0x0) {
             *(undefined4 *)(g_player + 0x168) = *puVar5;
           }
@@ -279,7 +279,7 @@ unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3,
         } else {
       if (iVar3 != 0) {
         func_00110060(iVar3,t);
-        iVar4 = func_0009C7A0(param_1,((undefined *)&D_001D2878),0);
+        iVar4 = object_get_property(param_1,((undefined *)&D_001D2878),0);
         if (iVar4 != 0) {
           uVar2 = (unsigned char)(int)*(float *)iVar4;
         }
@@ -479,7 +479,7 @@ void _func_000129B0(void)
   }
 }
 
-unsigned char func_00012CF0(int self){extern float D_001D289C,D_001D2890;int func_0013F2E9(...),func_0009C7A0(...);unsigned char c=*(unsigned char*)(self+0x15);if(c==0x3d||c==0x3e){int *q=(int*)*(int*)(*(int*)(self+0x2c)+0x2c);int d=*q;int v=*(int*)(d+0x38);if(!func_0013F2E9(v,&D_001D289C))return 0;}else if(c==0x43)return 0;int *r=(int*)func_0009C7A0(self,&D_001D2890,0);if(r&&*r==0x3f800000)return 0;return (*(unsigned short*)(self+0x10)&0x100)>>8;}
+unsigned char func_00012CF0(int self){extern float D_001D289C,D_001D2890;int func_0013F2E9(...),object_get_property(...);unsigned char c=*(unsigned char*)(self+0x15);if(c==0x3d||c==0x3e){int *q=(int*)*(int*)(*(int*)(self+0x2c)+0x2c);int d=*q;int v=*(int*)(d+0x38);if(!func_0013F2E9(v,&D_001D289C))return 0;}else if(c==0x43)return 0;int *r=(int*)object_get_property(self,&D_001D2890,0);if(r&&*r==0x3f800000)return 0;return (*(unsigned short*)(self+0x10)&0x100)>>8;}
 
 void func_00012D60(int p,unsigned int next){extern int g_player;extern void* D_001E3628[];extern void* D_001E3620[];void func_000F8FA0(int);if(p==g_player&&next!=0x15&&next!=0)return;{unsigned char old=*(unsigned char*)(p+0x15);void(*f)(int)=(void(*)(int))D_001E3628[old*3];if(f)f(p);}unsigned char n=(unsigned char)next;*(unsigned char*)(p+0x15)=n;void(*g)(int)=(void(*)(int))D_001E3620[n*3];if(g)g(p);func_000F8FA0(p);}
 

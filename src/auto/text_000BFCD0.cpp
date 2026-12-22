@@ -14,7 +14,7 @@ void _func_000BFCD0(void)
   extern int D_00307DB4;
   int func_0009C590(...);
   int func_00088A50(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int anim_play(...);
   int func_000BF580(...);
   int func_000BF130(...);
@@ -111,7 +111,7 @@ void _func_000BFCD0(void)
       new_var = object + 0x64;
       *((int *) (((char *) state) + 0xf8)) = D_00307DB4;
     {
-      int *a = (int *) func_0009C7A0(object, (void *) 0x001D9A04, 0);
+      int *a = (int *) object_get_property(object, (void *) 0x001D9A04, 0);
       anim_play(new_var, 1, a[0], a[1], a[2], 0x3e4ccccd);
     }
       *((int *) (((char *) state) + 0xf8)) = 0;

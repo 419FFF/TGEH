@@ -129,7 +129,7 @@ void func_000D2750(void)
     extern unsigned D_00308158, g_player;
     int func_00103210(...); int func_00102E80(...); int func_00110420(...); int func_00110480(...);
     int func_00110330(...); int func_00110060(...); int func_001105E0(...); int func_00110000(...);
-    int func_000CC130(...); int func_000CD0A0(...); int func_0009C7A0(...); int func_000CC7C0(...);
+    int func_000CC130(...); int func_000CD0A0(...); int object_get_property(...); int func_000CC7C0(...);
     int func_0005CCC0(...); int func_0002D7B0(...); int func_0009D3E0(...); int func_001033A0(...);
     int func_000CCB10(...); int func_00100C30(...);
     float c[16], b[16];
@@ -153,7 +153,7 @@ void func_000D2750(void)
     D_0031A9AC=((D_0031AC49!=0)-1)&2;
     func_000CD0A0();
     D_0031A9E8=0x3fa00000;
-    float *p=(float *)func_0009C7A0(D_00308158,&D_001DAA94,0);
+    float *p=(float *)object_get_property(D_00308158,&D_001DAA94,0);
     if(p){
         unsigned f=(int)*p;
         D_00318D1C=f&1;D_00318E30=(f>>1)&1;D_0031A9B4=(f>>2)&1;D_0031A9E0=(f>>3)&1;

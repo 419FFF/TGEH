@@ -63,7 +63,7 @@ int func_0009C6A0(int p, char *name)
     return 0;
 }
 
-char *_func_0009C7A0(int p, int q)
+char *object_get_property(int p, int q)
 {
   int func_0009C510(...), func_0009C590(...), func_0011B4F0(...);
   char x[512];
@@ -269,7 +269,7 @@ void func_0009CE80(int p)
 
 void func_0009D080(void){extern int D_00308158,D_003104B4,D_0030BFE0,D_0030C498;extern int D_0030C630[],D_0030BFE8[];extern int func_0009CE80(...),func_0011B990(...),func_00116FB0(...);int i;int base=D_00308158;int obj=*(int*)(base+0x18);i=D_003104B4;--i;if(i<0)goto done1;do{int x=D_0030C630[i];if(x)func_0009CE80(x);}while(--i>=0);done1:func_0011B990(obj);if(D_0030BFE0){func_00116FB0(D_0030BFE0);D_0030BFE0=0;}unsigned i2=0;if((unsigned)D_0030C498>0)do{func_00116FB0(D_0030BFE8[i2]);}while(++i2<(unsigned)D_0030C498);D_0030C498=0;D_003104B4=0;}
 
-unsigned char func_0009D110(int a,int p){extern int func_0012F120(...),func_0009C7A0(...);extern void func_0012FE20(int,float,float,float);extern float D_001D2BC0;extern char D_001D2BC4,D_001D2BD8;func_0012F120(p);float*v=(float*)func_0009C7A0(a,&D_001D2BC4,0);if(!v)return 0;float z=(float)((long double)v[2]*(long double)D_001D2BC0);float y=(float)((long double)v[1]*(long double)D_001D2BC0);float x=(float)((long double)v[0]*(long double)D_001D2BC0);func_0012FE20(p,x,y,z);int*w=(int*)func_0009C7A0(a,&D_001D2BD8,0);if(!w)return 0;*(int*)(p+0x30)=w[0];*(int*)(p+0x34)=w[1];*(int*)(p+0x38)=w[2];return 1;}
+unsigned char func_0009D110(int a,int p){extern int func_0012F120(...),object_get_property(...);extern void func_0012FE20(int,float,float,float);extern float D_001D2BC0;extern char D_001D2BC4,D_001D2BD8;func_0012F120(p);float*v=(float*)object_get_property(a,&D_001D2BC4,0);if(!v)return 0;float z=(float)((long double)v[2]*(long double)D_001D2BC0);float y=(float)((long double)v[1]*(long double)D_001D2BC0);float x=(float)((long double)v[0]*(long double)D_001D2BC0);func_0012FE20(p,x,y,z);int*w=(int*)object_get_property(a,&D_001D2BD8,0);if(!w)return 0;*(int*)(p+0x30)=w[0];*(int*)(p+0x34)=w[1];*(int*)(p+0x38)=w[2];return 1;}
 
 extern int _D_003104B4;
 extern int _D_0030C630[];

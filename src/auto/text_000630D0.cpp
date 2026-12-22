@@ -204,7 +204,7 @@ void __fastcall _func_000635B0(float *v, int *out, int *p)
   int func_001100A0(...);
   void _func_00063270(float *);
   float func_00131210(float);
-  int *func_0009C7A0(int, void *, int);
+  int *object_get_property(int, void *, int);
   int func_0005D410(...);
   void __fastcall _func_00063490(float *, float *);
   int tmp;
@@ -216,7 +216,7 @@ void __fastcall _func_000635B0(float *v, int *out, int *p)
   else
     v[1] = D_002EF4E0 = v[1];
   if (st[0] == 0xf) {
-    int *r = func_0009C7A0(g_player, &D_001D3D68, 0);
+    int *r = object_get_property(g_player, &D_001D3D68, 0);
     if (st[0xd5] == 1) {
       unsigned int d = r[1] - r[0];
       func_0005D410((float)d / *(float *)&r[2], v, out);

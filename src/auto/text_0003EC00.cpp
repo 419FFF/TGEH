@@ -54,7 +54,7 @@ extern char __cdecl func_00062AB0(int, int, float *, float *);
 extern void __cdecl func_000876D0(float *, float *);
 extern void __cdecl func_0006D7A0(unsigned char *, float *, int *);
 extern void __cdecl func_0002E300(void);
-extern int __cdecl func_0009C7A0(unsigned char *, const void *, int);
+extern int __cdecl object_get_property(unsigned char *, const void *, int);
 extern char __cdecl func_00011D20(unsigned char *);
 
 void func_0003EC00(unsigned char *a, unsigned char *p)
@@ -263,7 +263,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
                 if (q)
                     func_00103990(q, 0);
             }
-            *(int *)(p + 0x410) = func_0009C7A0(a, &D_001D3FC4, 0);
+            *(int *)(p + 0x410) = object_get_property(a, &D_001D3FC4, 0);
             *(int *)p = 0x1e;
             return;
         }

@@ -344,7 +344,7 @@ void func_00083930(float param_1)
 {
   int func_00083820(...);
   extern undefined4 g_player;
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern undefined D_001D68C4;
   extern undefined D_001D68B0;
   extern undefined D_001D689C;
@@ -377,27 +377,27 @@ void func_00083930(float param_1)
   local_c = 255.0;
   local_8 = 255.0;
   local_4 = 255.0;
-  pfVar8 = (float *)func_0009C7A0(*puVar1,((undefined *)&D_001D68C4),0);
+  pfVar8 = (float *)object_get_property(*puVar1,((undefined *)&D_001D68C4),0);
   if (pfVar8 != (float *)0x0) {
     param_1 = *pfVar8;
   }
-  pfVar8 = (float *)func_0009C7A0(*(undefined4 *)(iVar3 + 4),((undefined *)&D_001D68B0),0);
+  pfVar8 = (float *)object_get_property(*(undefined4 *)(iVar3 + 4),((undefined *)&D_001D68B0),0);
   if (pfVar8 != (float *)0x0) {
     local_14 = *pfVar8;
   }
-  pfVar8 = (float *)func_0009C7A0(*(undefined4 *)(iVar3 + 4),((undefined *)&D_001D689C),0);
+  pfVar8 = (float *)object_get_property(*(undefined4 *)(iVar3 + 4),((undefined *)&D_001D689C),0);
   if (pfVar8 != (float *)0x0) {
     local_10 = *pfVar8;
   }
-  pfVar8 = (float *)func_0009C7A0(*(undefined4 *)(iVar3 + 4),((undefined *)&D_001D6888),0);
+  pfVar8 = (float *)object_get_property(*(undefined4 *)(iVar3 + 4),((undefined *)&D_001D6888),0);
   if (pfVar8 != (float *)0x0) {
     local_c = *pfVar8;
   }
-  pfVar8 = (float *)func_0009C7A0(*(undefined4 *)(iVar3 + 4),((undefined *)&D_001D6874),0);
+  pfVar8 = (float *)object_get_property(*(undefined4 *)(iVar3 + 4),((undefined *)&D_001D6874),0);
   if (pfVar8 != (float *)0x0) {
     local_8 = *pfVar8;
   }
-  pfVar8 = (float *)func_0009C7A0(*(undefined4 *)(iVar3 + 4),((undefined *)&D_001D6860),0);
+  pfVar8 = (float *)object_get_property(*(undefined4 *)(iVar3 + 4),((undefined *)&D_001D6860),0);
   if (pfVar8 != (float *)0x0) {
     local_4 = *pfVar8;
   }

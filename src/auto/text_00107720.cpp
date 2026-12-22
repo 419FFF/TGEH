@@ -17,7 +17,7 @@ void func_00107720(void)
   int func_0009C590(...);
   int func_0009CAA0(...);
   int func_0009CC90(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int func_001074C0(...);
   unsigned int i, j;
   int n;
@@ -73,7 +73,7 @@ void func_00107720(void)
           *(int *)(*(int *)(D_00325218 + D_00325160 * 4) + 0x14) = 0;
         }
       } else if (type == D_003251D4) {
-        *(int *)(*(int *)(D_00325218 + D_00325160 * 4) + 0x14) = func_0009C7A0(*(int *)(*(int *)(D_00325218 + D_00325160 * 4) + 4), D_001D28FC, 0);
+        *(int *)(*(int *)(D_00325218 + D_00325160 * 4) + 0x14) = object_get_property(*(int *)(*(int *)(D_00325218 + D_00325160 * 4) + 4), D_001D28FC, 0);
       }
       type = *(unsigned short *)(*(int *)(D_00325218 + D_00325160 * 4) + 2);
       if (type == D_00325200 || type == D_00325150) {

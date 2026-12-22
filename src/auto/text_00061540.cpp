@@ -62,7 +62,7 @@ void _func_00061650(int a, int b, int c, int d)
     extern Entry61 D_002EEFF8[];
     extern void func_0002D7B0(int, int);
     extern void func_00110060(int, void *);
-    extern int *func_0009C7A0(int, void *, int);
+    extern int *object_get_property(int, void *, int);
     extern void anim_play(int, int, int, int, int, int);
     extern void func_0005CCC0(int);
     extern void func_00060ED0(void);
@@ -76,7 +76,7 @@ void _func_00061650(int a, int b, int c, int d)
         D_002EEFE8 = **(int **)(g_player + 0x110);
         func_0002D7B0(g_player, 0);
         func_00110060(*(int *)(g_player + 0x2c), &D_002EEF90);
-        p = func_0009C7A0(g_player, &D_001D2968, 0);
+        p = object_get_property(g_player, &D_001D2968, 0);
         anim_play(g_player + 100, 2, p[0], p[1], p[2], 0);
         n = D_002EEF80;
     }

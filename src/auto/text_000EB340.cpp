@@ -70,7 +70,7 @@ void func_000EB340(void)
     void func_00012040(int, int);
     void func_0009D3E0(int);
     void func_0009D280(int);
-    int *func_0009C7A0(int, void *, int);
+    int *object_get_property(int, void *, int);
     int obj, i;
     __declspec(align(16)) int matA[16];
     __declspec(align(16)) int matB[16];
@@ -113,7 +113,7 @@ void func_000EB340(void)
     func_0009D3E0(D_00324194);
     func_0009D280(g_player);
     D_00324190 = 0;
-    q = func_0009C7A0(obj, &D_001D2AF8, 0);
+    q = object_get_property(obj, &D_001D2AF8, 0);
     *q = 0x3f800000;
     func_00110060(*(int *)(obj + 0x2c), &D_003244D0);
     D_00324564 = D_00324504;

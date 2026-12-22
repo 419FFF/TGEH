@@ -210,7 +210,7 @@ void func_000E2080(void *pv, int flag)
 
 void func_000E25A0(void) {
  extern char *D_00322478; extern int D_00308158; extern char D_001DBC18;
- int func_0013E469(...);int func_00110060(...);float* func_0009C7A0(...);int func_000E1F20(...);
+ int func_0013E469(...);int func_00110060(...);float* object_get_property(...);int func_000E1F20(...);
  extern char D_001DBC84,D_001D5814,D_001DBC78,D_001DBC50,D_001DBC30,D_001DBBF4,D_001DBBF0;
  extern int D_001E5600[];
  extern float D_001D27B8;
@@ -241,7 +241,7 @@ void func_000E25A0(void) {
  signed char slot=0;volatile int index=0;
  do {
  func_0013E469(buf,&D_001DBC78,index+1);
- float *value=func_0009C7A0(*(int*)record,buf,0);
+ float *value=object_get_property(*(int*)record,buf,0);
  if(slot<3){
  volatile float v=(float)D_001E5600[table+index];*value=v;
  if(v>=D_001D27B8){
@@ -262,7 +262,7 @@ void func_000E25A0(void) {
  ++slot;++index;
  }while(slot<5);
  func_0013E469(buf,&D_001DBC18,row);
- int times=(int)*func_0009C7A0(D_00308158,buf,0);
+ int times=(int)*object_get_property(D_00308158,buf,0);
  if(times>0){int repeat=times;do{func_000E1F20(record);}while(--repeat);}
  record[0x126]=(char)times;
  func_0013E469(buf,&D_001DBBF4,row+1,(int)(signed char)entry[2]);
@@ -323,14 +323,14 @@ void func_000E2C40(void)
 }
 
 void _func_000E2C60(void){
- int func_0013E469(...); int func_0009C7A0(...); extern int D_00308158;
+ int func_0013E469(...); int object_get_property(...); extern int D_00308158;
  int func_00131310(...); int func_00116A90(...); int func_000E2870(...); int func_000688D0(...); int func_0011BF40(...);
  extern undefined D_001DBC18; extern undefined D_001DBD60;
  extern unsigned char D_00322488; extern void *D_00322478; extern int D_0031FEF0,D_0032247C,D_00322480;
  float *pf; int v; unsigned char *p; int i; unsigned char local[0x100];
  i=0; do {
   func_0013E469(local,&D_001DBC18,i);
-  pf=(float *)func_0009C7A0(D_00308158,local,0);
+  pf=(float *)object_get_property(D_00308158,local,0);
   if(*pf==-1.0f){v=(func_00131310()&0x7fff);*pf=(float)(v%3);}
   i++;
  }while(i<0x1a);
@@ -377,7 +377,7 @@ int func_0012E6D0(...);
 float func_0012EA60(...);
 int func_000E1F20(...);
 int func_0013E469(...);
-float *func_0009C7A0(...);
+float *object_get_property(...);
 void func_000E2E10(void)
 {
   char *p = D_00322478;
@@ -406,7 +406,7 @@ void func_000E2E10(void)
     if (bd <= D_001D27FC) {
       float *pf;
       func_0013E469(name, &D_001DBC18, bi);
-      pf = func_0009C7A0(D_00308158, name, 0);
+      pf = object_get_property(D_00308158, name, 0);
       func_000E1F20(best);
       *pf = (float)*(signed char *)(best + 0x126);
     }

@@ -146,7 +146,7 @@ int func_0002F450(int param_1, int param_2)
   float func_00131610(float, float);
   float func_0012E910(float *);
   int func_0002F380(int, int, int, float);
-  int *func_0009C7A0(int, char *, int);
+  int *object_get_property(int, char *, int);
   void func_0012FCF0(float *, float);
   void func_0012F610(float *, void *);
   void func_00110060(int, void *);
@@ -194,20 +194,20 @@ int func_0002F450(int param_1, int param_2)
     r = 2;
   switch (r) {
   case 0:
-    func_0009C7A0(param_1, &D_001D2968, 0);
+    object_get_property(param_1, &D_001D2968, 0);
   default:
     *(int *)(param_2 + 0x178) = 0;
     break;
   case 1:
-    p = func_0009C7A0(param_1, &D_001D3C70, 0);
+    p = object_get_property(param_1, &D_001D3C70, 0);
     *(int *)(param_2 + 0x178) = *p;
     break;
   case 2:
-    p = func_0009C7A0(param_1, &D_001D2A30, 0);
+    p = object_get_property(param_1, &D_001D2A30, 0);
     *(int *)(param_2 + 0x178) = *p;
     break;
   case 3:
-    p = func_0009C7A0(param_1, &D_001D3314, 0);
+    p = object_get_property(param_1, &D_001D3314, 0);
     *(int *)(param_2 + 0x178) = *p;
     break;
   }

@@ -12,13 +12,13 @@ void func_00012DC0(void) {
  extern int D_0030C630[];
  extern void (*D_001E3628[][3])(int);
  extern void (*D_001E3680)(int), (*D_001E368C)(int), (*D_001E398C)(int), (*D_001E3734)(int), (*D_001E37A0)(int), (*D_001E37E8)(int), (*D_001E3818)(int), (*D_001E3650)(int), (*D_001E383C)(int), (*D_001E386C)(int), (*D_001E3890)(int);
- float *func_0009C7A0(int,char*,int);
+ float *object_get_property(int,char*,int);
  void func_000F8FA0(int),func_00011DA0(void),func_0004F2E0(void);
  int i=0,p; void (*callback)(int);
  D_002EB02C=0;D_002EAF8C=1;D_002EB028=(int)func_000688D0;
  if(D_003104B4) do{
  if(D_0030C630[i]){
- switch((int)*func_0009C7A0(D_0030C630[i],&D_001D28A0,0)){
+ switch((int)*object_get_property(D_0030C630[i],&D_001D28A0,0)){
  case 34:
  p=D_0030C630[i];
  if(p!=g_player){

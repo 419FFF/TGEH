@@ -24,7 +24,7 @@ void func_00042150(int param_1, int *param_2)
   char func_00040150(int);
   char func_0002D4F0(void);
   void func_000A1C00(int);
-  int *func_0009C7A0(int, void *, int);
+  int *object_get_property(int, void *, int);
   void func_0002D670(int);
   void func_0002E300(void);
   void func_0006D7A0(int, int *, int *);
@@ -91,16 +91,16 @@ void func_00042150(int param_1, int *param_2)
     flag = 1;
   if (func_0002D4F0() || flag) {
     func_000A1C00(param_2[0xc4]);
-    q = func_0009C7A0(param_1, &D_001D2968, 0);
+    q = object_get_property(param_1, &D_001D2968, 0);
     anim_play(param_1 + 0x64, 1, q[0], q[1], q[2], 0);
     return;
   }
   func_0002D670(param_1);
   for (i = 0; i < (unsigned int)D_00307D08[3]; i++) {
     if ((double)D_001D27B8 != (double)*(float *)(D_00307D08[4] + i * 0x18)) {
-      func_0009C7A0(param_1, &D_001D2968, 0);
+      object_get_property(param_1, &D_001D2968, 0);
       func_000A1C00(param_2[0xc4]);
-      q = func_0009C7A0(param_1, &D_001D2968, 0);
+      q = object_get_property(param_1, &D_001D2968, 0);
       anim_play(param_1 + 0x64, 1, q[0], q[1], q[2], 0);
       param_2[0] = 2;
       param_2[0x27] = 0;

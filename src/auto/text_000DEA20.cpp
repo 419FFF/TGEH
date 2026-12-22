@@ -69,7 +69,7 @@ void func_000DEB50(void)
   int func_000DCE40(...);
   int func_000DD390(...);
   char func_000D5120(...);
-  extern volatile char D_0031E6C0;
+  extern char D_0031E6C0;
   char func_000DD0D0(...);
   int func_000B6C80(...);
   int func_000B6BE0(...);
@@ -81,21 +81,21 @@ void func_000DEB50(void)
   func_000DCC40();
   func_000DD050();
   p = D_0031EC00;
-  for (i = 5; i != 0; i--) {
+  i = 5;
+  do {
     func_000DCFC0(p, p + 0x10);
     p += 0x310;
-  }
+  } while (--i);
   func_000DCE40();
   func_000DD390();
-  if (func_000D5120() != 0 || D_0031E6C0 != 0) {
+  if (!func_000D5120() && !D_0031E6C0) {
+    if (func_000DD0D0()) {
+      D_0031E6C0 = 0;
+      func_000B6C80();
+    }
+  } else {
     D_0031E6C0 = 1;
     func_000B6BE0();
-    return;
-  }
-  if (func_000DD0D0() != 0) {
-    D_0031E6C0 = 0;
-    func_000B6C80();
-    return;
   }
 }
 
@@ -166,7 +166,7 @@ void func_000DED90(void)
   int func_00116110(...);
   int func_0011AF60(...);
   int func_00110330(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int func_0009C590(...);
   extern int D_00308158;
   extern int D_0031FCB8, D_0031FCBC, D_0031FCC0, D_0031FCC4, D_0031FCC8, D_0031FCCC, D_0031FCD0, D_0031FCD4;
@@ -246,7 +246,7 @@ void func_000DED90(void)
     D_0031FCEC[i] = 0;
     i++;
   } while (i < 0x13);
-  i = (int)*(float *)func_0009C7A0(D_00308158, &D_001DB88C, 0);
+  i = (int)*(float *)object_get_property(D_00308158, &D_001DB88C, 0);
   D_0031FD00 = 1;
   D_0031FD04 = 1;
   D_0031FD08 = 0;

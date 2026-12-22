@@ -13,7 +13,7 @@ void func_000E8AB0(void)
  int func_000A1D10(int,int,int,void*,float,int); int func_001105E0(...); int func_0009D280(...); int func_0001B3F0(...);
  float func_000A1EE0(int); int func_00103210(...); int func_00103990(...); int func_00110060(...);
  int func_00091F00(...); int func_00091510(...); int func_00063F60(int,float,float); int func_001031C0(...);
- int func_001031A0(int,float); float func_00131760(void); int func_00110330(...); int *func_0009C7A0(...);
+ int func_001031A0(int,float); float func_00131760(void); int func_00110330(...); int *object_get_property(...);
  int anim_play(int,int,int,int,int,float); float func_000A2310(int); int func_00102E80(...); int func_000E7E00(int,int,float);
  int anim_is_playing(...); int func_0005CCC0(...); int func_00103F20(...); int func_000A05D0(...);
  int func_0001B520(...); int func_00110000(...); int func_000A0690(...); int func_00107C40(...);
@@ -94,9 +94,9 @@ void func_000E8AB0(void)
  case 3:
   if (D_003234E8 > D_001D2808) {
    D_003234E0 = 4;
-   v = func_0009C7A0(D_003234E4, &D_001DC62C, 0);
+   v = object_get_property(D_003234E4, &D_001DC62C, 0);
    anim_play(D_003234E4 + 100, 1, v[0], v[1], v[2], 0.2f);
-   v = func_0009C7A0(D_003234E4, &D_001DC620, 0);
+   v = object_get_property(D_003234E4, &D_001DC620, 0);
    D_00323B54 = (float)(unsigned int)v[0];
    D_00323B58 = (float)(unsigned int)v[1];
    D_00323B5C = 0;
@@ -135,9 +135,9 @@ void func_000E8AB0(void)
  case 5:
   if (D_00323E40) {
    D_003234E0 = 6;
-   v = func_0009C7A0(D_003234E4, &D_001DC604, 0);
+   v = object_get_property(D_003234E4, &D_001DC604, 0);
    anim_play(D_003234E4 + 100, 1, v[0], v[1], v[2], 0.2f);
-   v = func_0009C7A0(D_003234E4, &D_001DC5F8, 0);
+   v = object_get_property(D_003234E4, &D_001DC5F8, 0);
    D_00323B54 = (float)(unsigned int)v[0];
    D_00323B58 = (float)(unsigned int)v[1];
   }
@@ -171,7 +171,7 @@ void func_000E8AB0(void)
    } else {
     D_003234E0 = 7;
     D_00323E60 = 0;
-    v = func_0009C7A0(D_003234E4, &D_001DC5E4, 0);
+    v = object_get_property(D_003234E4, &D_001DC5E4, 0);
     anim_play(D_003234E4 + 100, 2, v[0], v[1], v[2], 0.2f);
    }
   }
@@ -187,7 +187,7 @@ void func_000E8AB0(void)
  case 8:
   if (D_003234E8 > D_001D2A14 && D_00323AA4 != 6) {
    func_0005CCC0(0x16);
-   v = func_0009C7A0(D_003234E4, &D_001D2C4C, 0);
+   v = object_get_property(D_003234E4, &D_001D2C4C, 0);
    anim_play(D_003234E4 + 100, 2, v[0], v[1], v[2], 0.2f);
    D_003234E0 = 0xb;
    D_003234E8 = 0.0f;

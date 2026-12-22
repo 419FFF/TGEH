@@ -76,5 +76,5 @@ void func_00014D90(int p) { int *x=*(int**)(p+0x110); if(*x==1)*x=0; }
 #pragma optimize("y", on)
 void func_00014DB0(int p) { int *x=*(int**)(p+0x110); int v=*(int*)((char*)x+0x50); int t=(v!=0)?4:2; *x=t;}
 
-void func_00015680(int p) { int func_00116A90(...); int func_0004FA80(...); int func_0009C7A0(...); extern char D_001D2A30; int **s = (int **)(p + 0x110); int *x = (int *)func_00116A90(0x2dc, 1, 1); *s = x; p = (int)(s - 0x44); x[1] = *(int *)(p + 0x130); x[0] = 0; func_0004FA80(p, x + 2); x[0xb2] = *(int *)func_0009C7A0(p, &D_001D2A30, 0); }
+void func_00015680(int p) { int func_00116A90(...); int func_0004FA80(...); int object_get_property(...); extern char D_001D2A30; int **s = (int **)(p + 0x110); int *x = (int *)func_00116A90(0x2dc, 1, 1); *s = x; p = (int)(s - 0x44); x[1] = *(int *)(p + 0x130); x[0] = 0; func_0004FA80(p, x + 2); x[0xb2] = *(int *)object_get_property(p, &D_001D2A30, 0); }
 #pragma optimize("s", on)

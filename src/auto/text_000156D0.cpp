@@ -12,7 +12,7 @@ void func_000156D0(char* object)
     void func_00056C00(...);
     void enemy_sense_player(...);
     void func_000120B0(void*, float, int, int);
-    int* func_0009C7A0(...);
+    int* object_get_property(...);
     void anim_play(...);
     int anim_is_playing(...);
     void func_00115170(...);
@@ -61,7 +61,7 @@ void func_000156D0(char* object)
         break;
     case 3:
     {
-        int* clip = func_0009C7A0(object, &D_001D2A74, 0);
+        int* clip = object_get_property(object, &D_001D2A74, 0);
         anim_play(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
         state[0] = 4;
     }
@@ -69,7 +69,7 @@ void func_000156D0(char* object)
         if (!anim_is_playing(object + 0x64)) {
             int first[16], last[16], matrix[16], direction[3];
             int* position = matrix + 12;
-            int* clip = func_0009C7A0(object, &D_001D2A74, 0);
+            int* clip = object_get_property(object, &D_001D2A74, 0);
             state[0] = 5;
             anim_play(object + 0x64, 1, clip[0], clip[0], clip[2], 0);
             func_00115170(*(int*)(object + 0x98), 0, first);
@@ -81,10 +81,10 @@ void func_000156D0(char* object)
             func_0012E590(position, direction);
             func_001105E0(*(int*)(object + 0x2c), matrix, 0);
             func_00110000(*(int*)(object + 0x2c));
-            clip = func_0009C7A0(object, &D_001D2A60, 0);
+            clip = object_get_property(object, &D_001D2A60, 0);
             anim_play(object + 0x64, 2, clip[0], clip[1], clip[2], 0);
             *(float*)(state + 0xb3) = func_00047510(matrix[8], matrix[10]);
-            clip = func_0009C7A0(object, &D_001D2A54, 0);
+            clip = object_get_property(object, &D_001D2A54, 0);
             func_00047DA0(state + 0x97, state[1], (double)*(float*)(state + 0x24) * D_001D27F4, -2, clip[0], position);
             state[0xb4] = position[0];
             state[0xb5] = position[1];
@@ -126,7 +126,7 @@ void func_000156D0(char* object)
         func_001105E0(*(int*)(object + 0x2c), matrix, 0);
         if (object[0x174]) {
             if (func_00011D40(object) != (float)(double)D_001D27B8) {
-                int* clip = func_0009C7A0(object, &D_001D2A3C, 0);
+                int* clip = object_get_property(object, &D_001D2A3C, 0);
                 anim_play(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
                 unsigned int frames = clip[1] - clip[0];
                 float duration = (float)frames;
@@ -162,7 +162,7 @@ void func_00015BC0(int param_1)
   extern undefined4 D_00307D10;
   int func_0009CC90(...);
   extern undefined D_001D2940;
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern undefined D_001D2A60;
   extern undefined D_001D2ACC;
   extern undefined D_001D2AC0;
@@ -196,23 +196,23 @@ void func_00015BC0(int param_1)
   puVar1[5] = *(undefined4 *)(iVar4 + 0x54);
   puVar1[6] = *(undefined4 *)(iVar4 + 0x58);
   puVar1[7] = *(undefined4 *)(iVar4 + 0x5c);
-  puVar5 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001D2940),0);
+  puVar5 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D2940),0);
   if (puVar5 != (undefined4 *)0x0) {
     puVar1[5] = *puVar5;
     puVar1[6] = puVar5[1];
     puVar1[7] = puVar5[2];
   }
-  uVar3 = func_0009C7A0(param_1,((undefined *)&D_001D2A60),0);
+  uVar3 = object_get_property(param_1,((undefined *)&D_001D2A60),0);
   *puVar1 = uVar3;
-  uVar3 = func_0009C7A0(param_1,((undefined *)&D_001D2ACC),0);
+  uVar3 = object_get_property(param_1,((undefined *)&D_001D2ACC),0);
   puVar1[1] = uVar3;
-  uVar3 = func_0009C7A0(param_1,((undefined *)&D_001D2AC0),0);
+  uVar3 = object_get_property(param_1,((undefined *)&D_001D2AC0),0);
   puVar1[2] = uVar3;
-  uVar3 = func_0009C7A0(param_1,((undefined *)&D_001D2AB4),0);
+  uVar3 = object_get_property(param_1,((undefined *)&D_001D2AB4),0);
   puVar1[3] = uVar3;
-  uVar3 = func_0009C7A0(param_1,((undefined *)&D_001D2AA4),0);
+  uVar3 = object_get_property(param_1,((undefined *)&D_001D2AA4),0);
   puVar1[4] = uVar3;
-  puVar5 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001D2A8C),0);
+  puVar5 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D2A8C),0);
   anim_play(param_1 + 100,1,*puVar5,*puVar5,puVar5[2],0);
   func_00115170(*(undefined4 *)(param_1 + 0x98),0,local_90);
   anim_play(param_1 + 100,1,puVar5[1],puVar5[1],puVar5[2],0);
@@ -237,7 +237,7 @@ void _func_00015DA0(int param_1, int param_2)
 {
   int func_000120B0(...);
   int anim_play(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern void (*D_002EAF80)(void *);
   extern undefined D_001D2AF8, D_001D2AE0, D_001D2910;
   extern float D_001D2AF4, D_001D27B0, D_001D290C;
@@ -258,10 +258,10 @@ void _func_00015DA0(int param_1, int param_2)
       local_20[1] = param_1;
       D_002EAF80(local_20);
     }
-    pfVar3 = (float *)func_0009C7A0(param_1, &D_001D2AF8, 2);
+    pfVar3 = (float *)object_get_property(param_1, &D_001D2AF8, 2);
     if (D_001D2AF4 < *pfVar3) {
       *pfVar3 = *pfVar3 - D_001D27B0;
-      piVar4 = (int *)func_0009C7A0(param_1, &D_001D2AE0, 0);
+      piVar4 = (int *)object_get_property(param_1, &D_001D2AE0, 0);
       anim_play(param_1 + 100, 1, *piVar4, piVar4[1], piVar4[2], 0x3dcccccd);
       fVar2 = (float)(piVar4[1] - *piVar4);
       if (piVar4[1] - *piVar4 < 0) fVar2 = fVar2 + D_001D290C;
@@ -270,7 +270,7 @@ void _func_00015DA0(int param_1, int param_2)
       *(char *)(param_1 + 0x174) = 0;
       return;
     }
-    piVar4 = (int *)func_0009C7A0(param_1, &D_001D2910, 0);
+    piVar4 = (int *)object_get_property(param_1, &D_001D2910, 0);
     anim_play(param_1 + 100, 1, *piVar4, piVar4[1], piVar4[2], 0x3dcccccd);
     fVar2 = (float)(piVar4[1] - *piVar4);
     if (piVar4[1] - *piVar4 < 0) fVar2 = fVar2 + D_001D290C;

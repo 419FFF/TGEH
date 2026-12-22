@@ -71,7 +71,7 @@ void _func_0003DA60(char *a, char *b)
     extern const float _D_001D27B8;
     extern float _D_002EE850, _D_002EE848;
     void _func_0002E990(void*, int); void _func_00131270(float, float*, float*); int _func_000A1F50(int);
-    float *_func_0009C7A0(void*, void*, int); void _func_0012F670(float*, float*, void*); float _func_0012EA60(float*);
+    float *object_get_property(void*, void*, int); void _func_0012F670(float*, float*, void*); float _func_0012EA60(float*);
     float _func_00131610(float, float); float _func_00131210(float); void _func_0012F120(float*);
     void _func_0012FE20(float*, int, float, int); void _func_00011CB0(void*, void*); void _func_000A1D10(int, int, int, void*, float, int);
     void _func_0012ECA0(float*, float); float _func_0012E940(float*); float _func_0012E910(float*); void _func_0012EC80(float*, float);
@@ -105,7 +105,7 @@ void _func_0003DA60(char *a, char *b)
     if (_func_000A1F50(*(int*)(b + 0x26c)))
         *(float*)(b + 0x178) = 0.0f;
     else
-        *(float*)(b + 0x178) = *_func_0009C7A0(a, _D_001D3314, 0);
+        *(float*)(b + 0x178) = *object_get_property(a, _D_001D3314, 0);
     if ((double)_D_001D27B8 != (double)*(float*)(b + 0x178)) {
         float sign, ang;
         v[0] = *(float*)(b + 0x368); v[1] = 0.0f; v[2] = *(float*)(b + 0x36c);

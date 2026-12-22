@@ -37,8 +37,7 @@ void _func_001034C0(int* source, int queued)
     char* info = (char*)source[0x1e];
     int zero = 0;
     if (info) {
-        bool global = (unsigned char)info[0x32] >> 6 & 1;
-        if (global && (mode == 1 || mode == 2))
+        if (((SoundBits*)(info + 0x32))->b6 && (mode == 1 || mode == 2))
             return;
     }
     if (D_00324EA8 && D_00324EA8(source))
@@ -74,11 +73,9 @@ void _func_001034C0(int* source, int queued)
     if (!_func_00102810(source))
         return;
     info = (char*)source[0x1e];
-    bool firstFlag = info[0x32] >> 1 & 1;
-    bool secondFlag = info[0x32] & 1;
-    if (!firstFlag && !((double)D_001D27B8 != D_00324D30))
+    if (!((SoundBits*)(info + 0x32))->b1 && !((double)D_001D27B8 != D_00324D30))
         return;
-    if (!secondFlag && !((double)D_001D27B0 != D_00324D30))
+    if (!((SoundBits*)(info + 0x32))->b0 && !((double)D_001D27B0 != D_00324D30))
         return;
     _func_00102870(source);
     if (_func_001019D0(source) >= *(float*)(source[0x1e] + 0x38))
@@ -141,7 +138,7 @@ void _func_001034C0(int* source, int queued)
     unsigned controller = source[0x21];
     if (controller) {
         if ((double)D_001D27B8 != *(float*)(controller + 0x320) &&
-            (*(unsigned char*)(source[0x1e] + 0x32) >> 2 & 1))
+            ((SoundBits*)(source[0x1e] + 0x32))->b2)
             _func_00128920(source[0x2e], 1);
         else
             _func_00128920(source[0x2e], 0);
@@ -439,7 +436,7 @@ void func_00104200(int param_1)
 {
   extern int D_00324F00[], D_00324F10[], D_00324F20[];
   extern char D_001D28F0, D_00324F30[];
-  int func_0009C7A0(...);
+  int object_get_property(...);
   char func_00131A10(...);
   int func_00124F20(...);
   void func_001040E0(int, int);
@@ -448,7 +445,7 @@ void func_00104200(int param_1)
   for (i = 0; i < 3; i++) {
     if (D_00324F00[i] == 0) {
       D_00324F00[i] = param_1;
-      char **r = (char **)func_0009C7A0(param_1, &D_001D28F0, 0);
+      char **r = (char **)object_get_property(param_1, &D_001D28F0, 0);
       if (r != 0) {
         char *name = *r;
         strcpy(buf, "models/");

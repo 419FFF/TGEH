@@ -54,7 +54,7 @@ int _func_00131990(...);
 int _func_00131310(...);
 int _func_0013E469(...);
 int _func_000A1BB0(...);
-int _func_0009C7A0(...);
+int object_get_property(...);
 #pragma optimize("y", on)
 void func_00036370(int object, int* state)
 {
@@ -139,7 +139,7 @@ void func_00036370(int object, int* state)
                     *(int*)(object + 0xf4) = *(int*)&_D_002EE848;
                     *(int*)(object + 0xf8) = *(int*)&D_002EE84C;
                     *(int*)(object + 0xfc) = *(int*)&_D_002EE850;
-                    register int* clip = (int*)_func_0009C7A0(object, &D_001D42B8, 0);
+                    register int* clip = (int*)object_get_property(object, &D_001D42B8, 0);
                     anim_play(object + 0x64, 2, clip[0], clip[1], clip[2], 0);
                     func_001105E0(*(int*)(object + 0x2c), state + 4, 1);
                     func_00110000(*(int*)(object + 0x2c));
@@ -150,7 +150,7 @@ void func_00036370(int object, int* state)
     }
     if (*(char*)(state + 0x68)) {
         state[0] = 0x1e;
-        state[0x104] = _func_0009C7A0(object, &D_001D4234, 0);
+        state[0x104] = object_get_property(object, &D_001D4234, 0);
         return;
     }
 
@@ -217,20 +217,20 @@ void __cdecl _func_00036820(int a, volatile int b)
   _func_0013E469(buf, "idle%d", n);
   p[0xc4] = _func_000A1BB0(a, buf);
   _func_0013E469(buf, "AnimationFramesIdle%d", n);
-  p[0xc6] = _func_0009C7A0(a, buf, 0);
+  p[0xc6] = object_get_property(a, buf, 0);
   _func_00131990(&D_001D29C7);
 }
 
 void func_00036970(int param_1, int param_2)
 {
   int func_000A1C00(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern undefined D_001D2968;
   int anim_play(...);
   undefined4 *puVar1;
   
   func_000A1C00(*(undefined4 *)(param_2 + 0x310));
-  puVar1 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001D2968),0);
+  puVar1 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D2968),0);
   anim_play(param_1 + 100,1,*puVar1,puVar1[1],puVar1[2],0);
   return;
 }
@@ -254,20 +254,20 @@ void __cdecl _func_000369B0(int a, int *p)
   _func_0013E469(buf, "idle%d", (n & 3) + 1);
   q[0] = _func_000A1BB0(a, buf);
   _func_0013E469(buf, "AnimationFramesIdle%d", (n & 3) + 1);
-  q[2] = _func_0009C7A0(a, buf, 0);
+  q[2] = object_get_property(a, buf, 0);
   _func_00131990(&D_001D29C7);
 }
 
 void func_00036B00(int param_1, int param_2)
 {
   int func_000A1C00(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern undefined D_001D3CD4;
   int anim_play(...);
   undefined4 *puVar1;
   
   func_000A1C00(*(undefined4 *)(param_2 + 0x310));
-  puVar1 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001D3CD4),0);
+  puVar1 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D3CD4),0);
   anim_play(param_1 + 100,1,*puVar1,puVar1[1],puVar1[2],0);
   return;
 }
@@ -317,7 +317,7 @@ void __cdecl _func_00036B40(int a, int *p)
   for (i = 0; i < (unsigned)t[3]; i++) {
     if ((long double)D_001D27B8 != (long double)((float *)t[4])[i * 6]) {
       func_000A1C00(p[0xc4]);
-      v = (int *)_func_0009C7A0(a, &D_001D3CD4, 0);
+      v = (int *)object_get_property(a, &D_001D3CD4, 0);
       anim_play(a + 100, 1, v[0], v[1], v[2], 0);
       *p = 0x10;
       return;
@@ -332,7 +332,7 @@ void func_00036CA0(int param_1, int param_2)
   extern char D_001D3CC4;
   extern float D_001D432C;
   int new_var2;
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int func_0009CC90(...);
   int anim_play(...);
   unsigned int *piVar3;
@@ -340,8 +340,8 @@ void func_00036CA0(int param_1, int param_2)
   int *v;
   int iVar4;
   int uVar2;
-  *((int *) (param_2 + 0x318)) = (int) ((long double) (*((float *) func_0009C7A0(param_1, &D_001D4344, 0))));
-  piVar3 = (unsigned int *) func_0009C7A0(param_1, &D_001D4330, 0);
+  *((int *) (param_2 + 0x318)) = (int) ((long double) (*((float *) object_get_property(param_1, &D_001D4344, 0))));
+  piVar3 = (unsigned int *) object_get_property(param_1, &D_001D4330, 0);
   *((unsigned int **) (param_2 + 0x314)) = piVar3;
   anim_play(param_1 + 100, 1, *piVar3, *((int *) (param_2 + 0x318)), piVar3[2], 0x3e4ccccd);
   *((int *) (param_2 + 0x310)) = 0;
@@ -403,7 +403,7 @@ if((flags&0x480) && (_D_00313B54!=5 || !_func_00011D20(a))){
 if(flags&2){
 p[39]=0;if(*((char*)p+0x1a0)){
 *(int*)(a+0xf4)=p[0xcd];*(int*)(a+0xf8)=p[0xce];*(int*)(a+0xfc)=p[0xcf];*(int*)(a+0xec)=p[0xd2];
-p[0x104]=_func_0009C7A0(a,&_D_001D3FC4,0);*p=0x1e;}return;
+p[0x104]=object_get_property(a,&_D_001D3FC4,0);*p=0x1e;}return;
 }
 long double delta=(long double)*(float*)(p+17)-old;
 if((long double)*(float*)(p+39)<(long double)_D_001E461C*_D_001D3F90 && (long double)_D_001E461C* *(float*)(p+39)<delta)

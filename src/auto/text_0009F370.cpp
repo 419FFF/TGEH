@@ -19,7 +19,7 @@ void func_0009F370()
     extern unsigned char D_002F9B50[], D_002F9B54[], D_002F9B58[], D_002F9B5C[];
     extern unsigned char D_002F9B60[], D_002F9B64[], D_002F9B68[], D_002F9B6C[];
     extern unsigned char D_002F9B70[], D_002F9B74[], D_002F9B78[], D_002F9B7C[], D_002F9B80[], D_002F9B84[];
-    float* func_0009C7A0(int, const void*, int);
+    float* object_get_property(int, const void*, int);
     int object = D_00308158;
     unsigned char* record = D_003104D8 + (D_00313B54 - 3) * 0x2b4;
     *record = 1;
@@ -45,7 +45,7 @@ void func_0009F370()
     unsigned int i = 0;
     if (i < D_003104B4) do {
         int entry = D_0030C630[i];
-        if (entry && *(int*)func_0009C7A0(entry, &D_001D74D4, 0) == 0x40800000) {
+        if (entry && *(int*)object_get_property(entry, &D_001D74D4, 0) == 0x40800000) {
             int status = *(int*)(D_0030C630[i] + 0x114);
             if (status == 4 || status == 3)
                 record[0x25c + (bit >> 3)] |= (unsigned char)(1 << (bit & 7));
@@ -61,24 +61,24 @@ void func_0009F370()
     unsigned int& second = *(unsigned int*)(record + 0x2a4);
     first = 0;
     second = 0;
-    first |= (unsigned int)(int)*func_0009C7A0(D_00308158, &D_001D36F0, 0) << 27;
-    first |= (unsigned int)(int)*func_0009C7A0(D_00308158, &D_001D36D8, 0) << 22;
-    first |= (unsigned int)(int)*func_0009C7A0(D_00308158, &D_001D36C0, 0) << 17;
-    first |= (unsigned int)(int)*func_0009C7A0(D_00308158, &D_001D36A8, 0) << 12;
-    first |= (unsigned int)(int)*func_0009C7A0(D_00308158, &D_001D3690, 0) << 7;
-    int optional = func_0009C7A0(D_00308158, &D_001D3678, 0)
-                 ? (int)*func_0009C7A0(D_00308158, &D_001D3678, 0) : 0;
+    first |= (unsigned int)(int)*object_get_property(D_00308158, &D_001D36F0, 0) << 27;
+    first |= (unsigned int)(int)*object_get_property(D_00308158, &D_001D36D8, 0) << 22;
+    first |= (unsigned int)(int)*object_get_property(D_00308158, &D_001D36C0, 0) << 17;
+    first |= (unsigned int)(int)*object_get_property(D_00308158, &D_001D36A8, 0) << 12;
+    first |= (unsigned int)(int)*object_get_property(D_00308158, &D_001D3690, 0) << 7;
+    int optional = object_get_property(D_00308158, &D_001D3678, 0)
+                 ? (int)*object_get_property(D_00308158, &D_001D3678, 0) : 0;
     first |= (unsigned int)optional << 2;
-    first |= (unsigned int)(int)*func_0009C7A0(D_00308158, &D_001D3770, 0) << 1;
-    first |= (unsigned int)(int)*func_0009C7A0(D_00308158, &D_001D3744, 0);
-    optional = func_0009C7A0(D_00308158, &D_001D3648, 0)
-             ? (int)*func_0009C7A0(D_00308158, &D_001D3648, 0) : 0;
+    first |= (unsigned int)(int)*object_get_property(D_00308158, &D_001D3770, 0) << 1;
+    first |= (unsigned int)(int)*object_get_property(D_00308158, &D_001D3744, 0);
+    optional = object_get_property(D_00308158, &D_001D3648, 0)
+             ? (int)*object_get_property(D_00308158, &D_001D3648, 0) : 0;
     second |= (unsigned int)optional << 17;
-    second |= (unsigned int)(int)*func_0009C7A0(D_00308158, &D_001D3788, 0) << 8;
-    second |= (unsigned int)(int)*func_0009C7A0(D_00308158, &D_001D3758, 0) << 4;
-    second |= (unsigned int)(int)*func_0009C7A0(D_00308158, &D_001D3730, 0) << 3;
-    second |= (unsigned int)(int)*func_0009C7A0(D_00308158, &D_001D371C, 0) << 2;
-    second |= (unsigned int)(int)*func_0009C7A0(D_00308158, &D_001D3708, 0) << 1;
+    second |= (unsigned int)(int)*object_get_property(D_00308158, &D_001D3788, 0) << 8;
+    second |= (unsigned int)(int)*object_get_property(D_00308158, &D_001D3758, 0) << 4;
+    second |= (unsigned int)(int)*object_get_property(D_00308158, &D_001D3730, 0) << 3;
+    second |= (unsigned int)(int)*object_get_property(D_00308158, &D_001D371C, 0) << 2;
+    second |= (unsigned int)(int)*object_get_property(D_00308158, &D_001D3708, 0) << 1;
 
     unsigned char* packed = record + 0x2a8;
     memset(packed, 0, 9);

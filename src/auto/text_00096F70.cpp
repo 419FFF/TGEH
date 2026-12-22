@@ -15,7 +15,7 @@ void _func_00096F70(int param_1)
   int __stdcall func_0014E3D0(int);
   int *__stdcall func_0014E420(int, int);
   int *__stdcall func_0014E390(int);
-  int **func_0009C7A0(int, void *, int);
+  int **object_get_property(int, void *, int);
   void func_00131990(void *);
   int func_0011BF40(int, int);
   int func_0011BDD0(int, int);
@@ -53,7 +53,7 @@ void _func_00096F70(int param_1)
     }
     s->total += s->mesh->entries[j].count;
   }
-  q = func_0009C7A0(param_1, &D_001D6BFC, 0);
+  q = object_get_property(param_1, &D_001D6BFC, 0);
   if (q == 0)
     for (;;) ;
   func_00131990(&D_001D29C7);
@@ -68,6 +68,24 @@ void _func_00096F70(int param_1)
 float func_00097180(void) {
     extern float D_001D27B8;
     return D_001D27B8;
+}
+
+void _func_00097190(void)
+{
+  extern float D_00307C98, D_001D7230, D_001D27B0, D_00307C9C, D_001D333C, D_001D27B8, D_00307CA0, D_00307CA4, D_0032923C;
+  if ((D_00307C98 = (double)D_00307C98 + D_001D7230) > D_001D27B0) {
+    D_00307C98 = (double)D_00307C98 - D_001D27B0;
+  }
+  if ((D_00307C9C = (double)D_00307C9C + D_001D333C) > D_001D27B0) {
+    D_00307C9C = (double)D_00307C9C - D_001D27B0;
+  }
+  if (D_00307CA0 >= D_001D27B8) {
+    D_00307CA4 = (double)D_0032923C - D_00307CA0;
+    *(int *)&D_00307CA0 = *(int *)&D_0032923C;
+    return;
+  }
+  *(int *)&D_00307CA4 = 0;
+  *(int *)&D_00307CA0 = *(int *)&D_0032923C;
 }
 
 void func_00097240(undefined4 param_1)
@@ -164,20 +182,22 @@ void func_00097740(void)
     void func_00096EB0(void);
     int func_00110370(void *);
     void func_00096E30(int);
-    void __fastcall func_000972F0(int);
+    void __fastcall func_000972F0(int, int);
     void func_00097600(void);
     int __stdcall func_0014E270(int, int, int, int, int, int, int);
     int __stdcall func_001649C8(int, int, int, int, int, int, void *, int, int);
     struct { int a; void *c; int d; void *e; int f; int g; int h; } s;
     if (D_00307C94 == 0) {
+        int n;
         s.f = 0;
         s.e = (void *)func_00096EB0;
         s.c = (void *)func_00097240;
         s.d = 0;
         D_00307C58 = func_00110370(&s);
         func_00096E30(0);
+        n = 0x100;
         D_00307C78 = 0;
-        func_000972F0(0x100);
+        func_000972F0(n, n);
         func_00097600();
         func_00097690();
         D_00307C7C = (int *)func_0014E270(0x100, 0x100, 1, 1, 1, 6, 3);

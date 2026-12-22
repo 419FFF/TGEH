@@ -66,7 +66,7 @@ extern "C" int atoi(const char *);
 extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strlen)
 int func_0013E9DB(const char *);
-float *func_0009C7A0(void *, const char *, int);
+float *object_get_property(void *, const char *, int);
 void func_0009D280(void *);
 int func_0011B4F0(const char *, const char *);
 void func_000F6210(void *);
@@ -153,17 +153,17 @@ void _func_000F63F0(void)
             D_00324958[i] = ((Obj_000F63F0 **)&D_0032492C)[n]->node;
             switch (n-1) {
             case 0:
-                p = func_0009C7A0(D_00308158, D_001DCF0C, 0);
+                p = object_get_property(D_00308158, D_001DCF0C, 0);
                 if (p) {
                     *p = 1.0f;
                     func_0009D280(D_003248E8[i]);
                 }
                 break;
             case 1:
-                p = func_0009C7A0(D_00308158, D_001DCF20, 0);
+                p = object_get_property(D_00308158, D_001DCF20, 0);
                 break;
             case 2:
-                p = func_0009C7A0(D_00308158, D_001DCF34, 0);
+                p = object_get_property(D_00308158, D_001DCF34, 0);
                 break;
             default:
                 p = 0;
@@ -268,7 +268,7 @@ void _func_000F63F0(void)
             k = func_001031C0(D_003248E8[0], D_001DCE88);
             func_00103990(k, 0);
             func_0009D500(D_00324948);
-            q = func_0009C7A0(D_00324948, D_001D2968, 0);
+            q = object_get_property(D_00324948, D_001D2968, 0);
             anim_play(D_00324948->sub64, 2, q[0], q[1], q[2], 0);
             func_0002D030(D_00324948);
             func_000F61B0(D_003248E8[0]->node);

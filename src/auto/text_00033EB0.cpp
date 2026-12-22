@@ -17,7 +17,7 @@ int func_00033EB0(char *entity, char *state)
     float func_0012E910(const float *);
     signed char func_0009F820(void);
     int func_0002F380(char *, char *, int, float);
-    float *func_0009C7A0(char *, const char *, int);
+    float *object_get_property(char *, const char *, int);
     void func_00110060(int, float *);
     void func_0012F610(float *, const float *);
     void func_0012F670(float *, const float *, const float *);
@@ -57,17 +57,17 @@ int func_00033EB0(char *entity, char *state)
     float &speed = *(float *)(state + 0x314);
     switch (mode) {
     case 0:
-        func_0009C7A0(entity, &D_001D3CD4, 0);
+        object_get_property(entity, &D_001D3CD4, 0);
         speed = 0.0f;
         break;
     case 1:
-        speed = *func_0009C7A0(entity, &D_001D4150, 0);
+        speed = *object_get_property(entity, &D_001D4150, 0);
         break;
     case 2:
-        speed = *func_0009C7A0(entity, &D_001D4144, 0);
+        speed = *object_get_property(entity, &D_001D4144, 0);
         goto mark;
     case 3:
-        speed = *func_0009C7A0(entity, &D_001D4138, 0);
+        speed = *object_get_property(entity, &D_001D4138, 0);
     mark:
         D_00307CF8 = 1;
         break;
@@ -162,7 +162,7 @@ void _func_00034360(Obj34360 *o, Ctl34360 *c)
   extern unsigned char D_00307CF8, D_002EDC00;
   extern float D_001D27B8, D_001D27B0, D_001D2B64, D_00307DB4;
   int _func_00033EB0(...);
-  unsigned *_func_0009C7A0(...);
+  unsigned *object_get_property(...);
   void _func_000A1D10(...);
   long double _func_000A2310(...);
   void anim_play(...);
@@ -185,7 +185,7 @@ void _func_00034360(Obj34360 *o, Ctl34360 *c)
     case 3: s = &D_001D4188; break;
     default: s = &D_001D3CD4; break;
     }
-    p = _func_0009C7A0(o, s, 0);
+    p = object_get_property(o, s, 0);
   }
   if ((int)o == D_00307D00 && c->c318 == 0) {
     if (c->c310 == 0) _func_000A1D10(c->h2e0, 1, 0, &D_0000FFFF, 0x41c80000, 0);
@@ -201,10 +201,10 @@ void _func_00034360(Obj34360 *o, Ctl34360 *c)
     else if ((long double)t > D_001D27B0) *(int *)&t = 0x3f800000;
   }
   switch (st) {
-  case 0: p = _func_0009C7A0(o, &D_001D3CD4, 0); nx = 4; D_00307CF8 = 0; break;
-  case 1: p = _func_0009C7A0(o, &D_001D415C, 0); nx = 5; D_00307CF8 = 1; break;
-  case 2: p = _func_0009C7A0(o, &D_001D4174, 0); nx = 6; D_00307CF8 = 1; break;
-  case 3: p = _func_0009C7A0(o, &D_001D4188, 0); nx = 7; D_00307CF8 = 0; break;
+  case 0: p = object_get_property(o, &D_001D3CD4, 0); nx = 4; D_00307CF8 = 0; break;
+  case 1: p = object_get_property(o, &D_001D415C, 0); nx = 5; D_00307CF8 = 1; break;
+  case 2: p = object_get_property(o, &D_001D4174, 0); nx = 6; D_00307CF8 = 1; break;
+  case 3: p = object_get_property(o, &D_001D4188, 0); nx = 7; D_00307CF8 = 0; break;
   default: nx = st; break;
   }
   if ((unsigned)c->c318 < 2) {

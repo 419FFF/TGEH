@@ -124,7 +124,7 @@ void func_000E6690(int a, char *p)
   int func_00110300(int, char *, int);
   int func_00110330(int, int);
   unsigned int func_00131310(void);
-  int func_0009C7A0(int, char *, int);
+  int object_get_property(int, char *, int);
   int *q;
   int *r;
   int n, k;
@@ -165,12 +165,12 @@ void func_000E6690(int a, char *p)
       r += 5;
       k--;
     } while (k != 0);
-    q[0xc] = func_0009C7A0(*q, D_001DC28C, 0);
-    q[0xd] = func_0009C7A0(*q, D_001DC270, 0);
-    q[0x11] = func_0009C7A0(*q, D_001DC254, 0);
-    q[0x12] = func_0009C7A0(*q, D_001DC238, 0);
-    q[0x16] = func_0009C7A0(*q, D_001DC21C, 0);
-    q[0x17] = func_0009C7A0(*q, D_001DC200, 0);
+    q[0xc] = object_get_property(*q, D_001DC28C, 0);
+    q[0xd] = object_get_property(*q, D_001DC270, 0);
+    q[0x11] = object_get_property(*q, D_001DC254, 0);
+    q[0x12] = object_get_property(*q, D_001DC238, 0);
+    q[0x16] = object_get_property(*q, D_001DC21C, 0);
+    q[0x17] = object_get_property(*q, D_001DC200, 0);
     q += 0x1d;
     n--;
   } while (n != 0);
@@ -214,7 +214,7 @@ void func_000E6A20(void)
   int func_0009D8D0(...);
   int func_0009D9E0(...);
   int func_0012F120(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int func_000E5DD0(...);
   int func_000E5E60(...);
   int func_000E6540(...);
@@ -256,7 +256,7 @@ void func_000E6A20(void)
   *(int *)(iVar1 + 0x30) = 0;
   *(int *)(iVar1 + 0x34) = 0xc59c4000;
   *(int *)(iVar1 + 0x38) = 0;
-  func_0009C7A0(iVar3, &D_001D3A20, 0);
+  object_get_property(iVar3, &D_001D3A20, 0);
   *(int *)(iVar1 + 0xb80) = 0x43480000;
   *(int *)(iVar1 + 0xb7c) = 0x44480000;
   *(int *)(iVar1 + 0xb84) = 1;

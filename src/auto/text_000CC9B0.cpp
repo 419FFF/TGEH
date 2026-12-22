@@ -6,7 +6,7 @@ void _func_000CC9B0(void)
 {
   extern int D_0031AC58, D_00308158, D_00318D14, D_00318D10, D_0031AC78, D_002EB020, D_0031A9CC, D_0031A9D0, D_0031A9D8, D_0031A9C8, g_player;
   extern char D_001DAA94, D_00318D1C, D_00318E30, D_0031A9B4, D_0031A9E0, D_0031AA18, D_0031AA40, D_001DAA80;
-  extern float* func_0009C7A0(int, void*, int);
+  extern float* object_get_property(int, void*, int);
   extern void func_00110330(int, int);
   extern void func_00116FB0(int);
   extern void func_0005CCC0(int);
@@ -18,7 +18,7 @@ void _func_000CC9B0(void)
   extern int func_00103210(void*, int);
   extern void func_00103990(int);
   D_0031AC58 = 0;
-  float* p = func_0009C7A0(D_00308158, &D_001DAA94, 0);
+  float* p = object_get_property(D_00308158, &D_001DAA94, 0);
   if (p) {
     unsigned f = (unsigned)*p;
     if (D_00318D1C) f |= 1;
@@ -93,7 +93,7 @@ void func_000CCDA0(void) {
 void func_000CCDB0()
 {
  int func_0009C590(...),func_0012F120(...),func_001105E0(...),func_00110000(...),func_000CB7B0(...),func_000CC190(...),func_000CAC40(...),func_000CAB50(...),func_000CB540(...);
- float* func_0009C7A0(int,void*,int);
+ float* object_get_property(int,void*,int);
  void func_00116130(int,float);
  extern char D_001DAB0C,D_001DAAF8;extern unsigned char D_001DAA94;
  extern int D_00318D10,D_00318D14,D_001E4A3C,D_0031A950,D_0031765C,D_00317644,D_0031A9BC,D_0031AC54,D_0031AC4C,D_00308158,D_0031A9EC;
@@ -123,7 +123,7 @@ D_001E4AD4=D_001E4A9C;
  memcpy(&D_001E4B50,&D_001E4F18,0x3c8);
  D_0031A9BC=-1;D_0031AC54=0;D_0031AC4C=0;D_0031AC48=0;D_0031AC49=0;D_0031AC4A=0;D_0031AC4B=0;
  func_000CB7B0();func_000CC190();func_000CAC40();func_000CAB50();
- float* p=func_0009C7A0(D_00308158,&D_001DAA94,0);
+ float* p=object_get_property(D_00308158,&D_001DAA94,0);
  if(p){
   unsigned int flags=(unsigned int)*p;
   unsigned char third=(flags>>3)&1;

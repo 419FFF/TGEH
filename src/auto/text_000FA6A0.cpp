@@ -318,13 +318,13 @@ undefined1 func_000FAE80(undefined4 param_1, int *param_2)
 unsigned char _func_000FAEE0(undefined4 param_1, int *param_2)
 {
   extern char D_001D28F0, D_001D29C7;
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int func_000A2230(...);
   int func_00131990(...);
   int func_000A1BB0(...);
   char buf[0x40];
   short *r;
-  char *name = *(char **)func_0009C7A0(*param_2, &D_001D28F0, 0);
+  char *name = *(char **)object_get_property(*param_2, &D_001D28F0, 0);
   strcpy(buf, "1234567");
   strcat(buf, name);
   strcat(buf, "x");
@@ -637,7 +637,7 @@ extern float D_00307DBC;
 extern u16 D_0000FFFF;
 extern int anim_play(int, int, int*, int, int, int);
 extern int func_000A2230(int, int*);
-extern int _func_0009C7A0(int, u16, int);
+extern int object_get_property(int, u16, int);
 extern void _func_00131990(void*);
 extern int _func_000A1BB0(int*, u16);
 extern u16 _D_0000FFFF;
@@ -658,7 +658,7 @@ extern u16 _D_001D2E38;
 extern u16 _D_001D2E30;
 extern u16 _D_001D29C7;
 
-extern u32 _func_0009C7A0(u32, u32, u32);
+extern u32 object_get_property(u32, u32, u32);
 extern u32 _func_000A2230(u32, u32);
 extern void _func_00131990(u32*);
 extern u32 _func_000A1BB0(u32, u32);
@@ -670,7 +670,7 @@ extern u16 _D_001D29C7;
 extern u16 _D_002EEC00;
 extern u16 _D_002EECA0;
 
-extern int _func_0009C7A0(u16, u16, int);
+extern int object_get_property(u16, u16, int);
 extern int _func_000A2230(u16, u16);
 extern int _func_00131990(u16);
 extern int _func_000A1BB0(u16, u16);

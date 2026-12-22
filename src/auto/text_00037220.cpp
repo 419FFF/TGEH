@@ -10,7 +10,7 @@ extern int D_002EDDF0[];
 extern float D_001D35A4;
 int func_00110300(int, void*, int);
 int func_00110330(int, int);
-V3* func_0009C7A0(int, void*, int);
+V3* object_get_property(int, void*, int);
 int anim_play(void*, int, int, int, int, int);
 int func_00092240(int);
 int func_0012F7A0(void*, void*);
@@ -45,9 +45,9 @@ void func_00037220(int a, int* s)
     *(char*)(s + 0xc4) = 0;
     switch (s[200]) {
     case 5: {
-        V3* t = func_0009C7A0(a, &D_001D439C, 0);
+        V3* t = object_get_property(a, &D_001D439C, 0);
         s[0xe7] = t->x; s[0xe8] = t->y; s[0xe9] = t->z;
-        t = func_0009C7A0(a, &D_001D4380, 0);
+        t = object_get_property(a, &D_001D4380, 0);
         anim_play((char*)a + 100, 2, t->x, t->y, t->z, 0);
         s[200] = 6;
         *(char*)(s + 0xe6) = 0;
@@ -64,7 +64,7 @@ void func_00037220(int a, int* s)
         break;
     }
     case 1: {
-        V3* t = func_0009C7A0(a, &D_001D4364, 0);
+        V3* t = object_get_property(a, &D_001D4364, 0);
         s[0xc9] = 0;
         anim_play((char*)a + 100, 1, t->x, t->y, t->z, 0x3e4ccccd);
         s[200] = 2;

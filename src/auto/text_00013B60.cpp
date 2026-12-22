@@ -6,7 +6,7 @@ struct Vec13B60 { float x, y, z; };
 #pragma optimize("t", on)
 void func_00013B60(int p)
 {
- int func_0007E470(...), anim_play(...), enemy_sense_player(...), func_001100A0(...), func_0012F7A0(...), func_0012ECA0(...), anim_is_playing(...), func_00110060(...), func_0009C7A0(...), func_0003F820(...);
+ int func_0007E470(...), anim_play(...), enemy_sense_player(...), func_001100A0(...), func_0012F7A0(...), func_0012ECA0(...), anim_is_playing(...), func_00110060(...), object_get_property(...), func_0003F820(...);
  float func_0012EA60(...); char func_00012120(...);
  extern float D_001D27B8, D_001E461C;
  extern int g_player;
@@ -46,7 +46,7 @@ void func_00013B60(int p)
  }
  if (!anim_is_playing(p+100)) { *s=0; s[10]=s[11]; *(char*)(p+0x174)=0; return; }
  func_00110060(*(int*)(p+0x2c),m);
- v=(int*)func_0009C7A0(p,&D_001D2878,0);
+ v=(int*)object_get_property(p,&D_001D2878,0);
  if(v) flag=(unsigned char)(int)*(float*)v; else flag=1;
  if (func_00012120(p,s[3]+0x48,s[3]+0x54,m,flag)) {
  q=*(int**)(g_player+0x110);
@@ -70,7 +70,7 @@ int _func_00013E30(void *arg)
 void func_00013E50(int p)
 {
   int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_00056D50(...);
-  int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...); int func_0009C7A0(...);
+  int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...); int object_get_property(...);
   extern int D_00307D10;
   extern char D_001D29D0, D_001D29C8, D_001D29C7, D_001D29B0, D_001D2998, D_001D2980;
   int *w = (int*)(p + 0x17c);
@@ -97,9 +97,9 @@ void func_00013E50(int p)
   x[0x99] = func_000A1BB0(p, &D_001D29D0);
   x[0x9a] = func_000A1BB0(p, &D_001D29C8);
   func_00131990(&D_001D29C7);
-  x[0x96] = func_0009C7A0(p, &D_001D29B0, 0);
-  x[0x97] = func_0009C7A0(p, &D_001D2998, 0);
-  y = (unsigned int*)func_0009C7A0(p, &D_001D2980, 0);
+  x[0x96] = object_get_property(p, &D_001D29B0, 0);
+  x[0x97] = object_get_property(p, &D_001D2998, 0);
+  y = (unsigned int*)object_get_property(p, &D_001D2980, 0);
   *((char*)x + 0x27c) = 0;
   x[0x98] = (unsigned int)y;
   x[0x9e] = 0xffffffff;

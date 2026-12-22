@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <xmmintrin.h>
-int _func_0009C7A0(int,void*,int);
+int object_get_property(int,void*,int);
 int _func_0009CC90(int,void*);
 int _func_00056D50(int,int*);
 int _func_00056C00(int,int*);
@@ -54,8 +54,8 @@ void func_00022D70(int a, int *p)
     }
     switch (p[0]) {
     case 0:
-        p[2] = _func_0009C7A0(a, &D_001D34CC, 1);
-        p[3] = _func_0009C7A0(a, &D_001D34B4, 1);
+        p[2] = object_get_property(a, &D_001D34CC, 1);
+        p[3] = object_get_property(a, &D_001D34B4, 1);
         p[1] = 0;
         *(int *)p[0xac] = 0x40400000;
         _func_00056D50(a, &p[1]);
@@ -66,21 +66,21 @@ void func_00022D70(int a, int *p)
             p[0] = 2;
         return;
     case 2:
-        v = (int *)_func_0009C7A0(a, &D_001D3498, 1);
+        v = (int *)object_get_property(a, &D_001D3498, 1);
         anim_play(a + 0x64, 1, v[0], v[1], v[2], 0x3e4ccccd);
         p[0] = 3;
     case 3:
         _func_00022C10(a, p);
         if (anim_is_playing(a + 0x64))
             return;
-        v = (int *)_func_0009C7A0(a, &D_001D347C, 1);
+        v = (int *)object_get_property(a, &D_001D347C, 1);
         anim_play(a + 0x64, 2, v[0], v[1], v[2], 0x3e4ccccd);
         p[0] = 4;
         p[0xb3] = 0;
         return;
     case 4:
         if (!anim_is_playing(a + 0x64)) {
-            v = (int *)_func_0009C7A0(a, &D_001D347C, 1);
+            v = (int *)object_get_property(a, &D_001D347C, 1);
             anim_play(a + 0x64, 2, v[0], v[1], v[2], 0x3e4ccccd);
         }
         _func_00022C10(a, p);
@@ -108,7 +108,7 @@ void func_00022D70(int a, int *p)
         if (!p[0xaf]) {
             p[0xaf] = _func_00022BD0();
             if (!p[0xaf]) {
-                v = (int *)_func_0009C7A0(a, &D_001D347C, 1);
+                v = (int *)object_get_property(a, &D_001D347C, 1);
                 anim_play(a + 0x64, 2, v[0], v[1], v[2], 0x3e4ccccd);
                 p[0] = 4;
                 return;
@@ -123,8 +123,8 @@ void func_00022D70(int a, int *p)
         p[0] = 8;
     case 8:
         t = _func_000A2310(a + 0x64);
-        k1 = *(float *)_func_0009C7A0(a, &D_001D3468, 1);
-        k2 = *(float *)_func_0009C7A0(a, &D_001D3454, 1);
+        k1 = *(float *)object_get_property(a, &D_001D3468, 1);
+        k2 = *(float *)object_get_property(a, &D_001D3454, 1);
         _func_00022C10(a, p);
         s = _func_00115100(*(int *)(a + 0x98), &_D_001D3448);
         _func_00115170(*(int *)(a + 0x98), s, m1);
@@ -145,7 +145,7 @@ void func_00022D70(int a, int *p)
         }
         return;
     case 5:
-        v = (int *)_func_0009C7A0(a, &D_001D3430, 1);
+        v = (int *)object_get_property(a, &D_001D3430, 1);
         anim_play(a + 0x64, 1, v[0], v[1], v[2], 0x3dcccccd);
         d = _func_00012070(p[0xb7], p[0xb6]);
         if (_func_00131210(*(int *)&d) > D_001D342C) {
@@ -215,7 +215,7 @@ void func_00022D70(int a, int *p)
             return;
         *(char *)(a + 0x174) = 0;
         p[0] = 13;
-        p[2] = _func_0009C7A0(a, &D_001D2C4C, 1);
+        p[2] = object_get_property(a, &D_001D2C4C, 1);
         p[3] = 0;
         _func_00110060(*(int *)(a + 0x2c), m1);
         _func_00115170(*(int *)(a + 0x98), 0, m2);
@@ -237,15 +237,15 @@ float time,limit1,limit2; volatile int y,x; char matrix[64],vec[64];
 switch(*p) {
 case 13: {
 *p=14;
-p[19]=_func_0009C7A0(a,&_D_001D2ACC,1);
-p[13]=_func_0009C7A0(a,&_D_001D2950,1);
-p[15]=_func_0009C7A0(a,&_D_001D3518,0);
-int v=_func_0009C7A0(a,&_D_001D3314,1);
+p[19]=object_get_property(a,&_D_001D2ACC,1);
+p[13]=object_get_property(a,&_D_001D2950,1);
+p[15]=object_get_property(a,&_D_001D3518,0);
+int v=object_get_property(a,&_D_001D3314,1);
 p[5]=0;p[4]=0;p[3]=0;p[20]=v;
 *((char*)p+0x99)=1;p[1]=10;*(int*)p[0xac]=0x40000000;
 int* q=(int*)_func_0009CC90(a,&_D_001D2C3C)+21;
 p[28]=q[0];p[29]=q[1];p[30]=q[2];
-q=(int*)_func_0009C7A0(a,&_D_001D2940,0);
+q=(int*)object_get_property(a,&_D_001D2940,0);
 if(q){p[28]=q[0];p[29]=q[1];p[30]=q[2];}
 _func_00056D50(a,p+1);
 *((char*)p+0x2f4)=0;*(char*)(a+0x175)=0;*(char*)(a+0x174)=0;
@@ -265,8 +265,8 @@ case 108: {
 int animation=p[0xad];
 if(p[0xaf]) {
 time=_func_000A1EE0(animation);
-int* first=(int*)_func_0009C7A0(a,&_D_001D34FC,1);limit1=*(float*)first;
-int* second=(int*)_func_0009C7A0(a,&_D_001D34E0,1);limit2=*(float*)second;
+int* first=(int*)object_get_property(a,&_D_001D34FC,1);limit1=*(float*)first;
+int* second=(int*)object_get_property(a,&_D_001D34E0,1);limit2=*(float*)second;
 int v=_func_00115100(*(int*)(a+0x98),&_D_001D3448);
 _func_00115170(*(int*)(a+0x98),v,matrix);
 _func_00110060(*(int*)(a+0x2c),vec);
@@ -293,7 +293,7 @@ if(*((char*)p+0x2f4) && *(float*)p[0xac]<=_D_001D27B0)*p=15;
 }
 #pragma optimize("", on)
 
-int _func_0009C7A0(int,void*,int); int _func_0009CC90(int,void*); int _func_00056D50(int,int*); int _func_00056C00(int,int*); extern int _D_001D2ACC,_D_001D3518,_D_001D3314,_D_001D2C3C,_D_001D2940; void _func_00023B00(int a,int* p){switch(*p){case 15:{p[0]=16;p[19]=_func_0009C7A0(a,&_D_001D2ACC,1);p[15]=_func_0009C7A0(a,&_D_001D3518,1);p[20]=_func_0009C7A0(a,&_D_001D3314,1);p[5]=0;p[4]=0;p[3]=0;*((char*)p+0x99)=0;p[2]=0;p[1]=11;*(int*)p[0xac]=0x3f800000;int* v=(int*)_func_0009CC90(a,&_D_001D2C3C)+21;p[28]=v[0];p[29]=v[1];p[30]=v[2];int* q=(int*)_func_0009C7A0(a,&_D_001D2940,0);if(q){p[28]=q[0];p[29]=q[1];p[30]=q[2];}_func_00056D50(a,p+1);break;}case 16:_func_00056C00(a,p+1);break;}}
+int object_get_property(int,void*,int); int _func_0009CC90(int,void*); int _func_00056D50(int,int*); int _func_00056C00(int,int*); extern int _D_001D2ACC,_D_001D3518,_D_001D3314,_D_001D2C3C,_D_001D2940; void _func_00023B00(int a,int* p){switch(*p){case 15:{p[0]=16;p[19]=object_get_property(a,&_D_001D2ACC,1);p[15]=object_get_property(a,&_D_001D3518,1);p[20]=object_get_property(a,&_D_001D3314,1);p[5]=0;p[4]=0;p[3]=0;*((char*)p+0x99)=0;p[2]=0;p[1]=11;*(int*)p[0xac]=0x3f800000;int* v=(int*)_func_0009CC90(a,&_D_001D2C3C)+21;p[28]=v[0];p[29]=v[1];p[30]=v[2];int* q=(int*)object_get_property(a,&_D_001D2940,0);if(q){p[28]=q[0];p[29]=q[1];p[30]=q[2];}_func_00056D50(a,p+1);break;}case 16:_func_00056C00(a,p+1);break;}}
 
 extern float _D_001E461C,_D_001D27B8,_D_001D27B0,_D_001D31C8; extern void _func_00022D70(void*,void*); extern void _func_00023720(void*,void*); extern void _func_00023B00(void*,void*); extern unsigned int _func_0009A880(void); extern void _func_00103990(int,int); extern float _func_0009A8A0(void); void func_00023BE0(int arg) { int *p=*(int**)(arg+0x110); int state=*p; if(state<13) _func_00022D70((void*)arg,p); else if(state<15) _func_00023720((void*)arg,p); else _func_00023B00((void*)arg,p); if(*p!=8 && *p!=7) { float *t=(float*)((char*)p+0x2f0); *t-=_D_001E461C; if(*t<=_D_001D27B8) { unsigned int r=_func_0009A880(); int v=p[(r%3)+0xb0]; if(v) _func_00103990(v,0); *t=(_func_0009A8A0()+_D_001D27B0)*_D_001D31C8; } } }
 

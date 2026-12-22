@@ -59,9 +59,9 @@ void func_0001E930(int *param_1)
 {
   register char *self;
   extern int D_001D28FC;
-  int func_0009C7A0(...);
+  int object_get_property(...);
   *(char*)(0x174) = 0;
-  func_0009C7A0();
+  object_get_property();
 }
 
 extern float D_001D27D4;

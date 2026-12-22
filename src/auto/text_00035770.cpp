@@ -14,7 +14,7 @@ void func_0012F7A0(float *, float *);
 char func_00069E60(float *, float *, void *, float *, int);
 void func_0012F610(float *, float *);
 float func_000A2310(char *);
-unsigned int *func_0009C7A0(char *, void *, int);
+unsigned int *object_get_property(char *, void *, int);
 void anim_play(char *, int, unsigned int, unsigned int, unsigned int, float);
 void func_00011CB0(void *, float *);
 void func_0012F5B0(float *, float *, float *);
@@ -75,7 +75,7 @@ void func_00035770(char *a, char *p)
             C[2] -= *(float *)(p + 0x118);
         func_0012F610(C, (float *)(p + 0x10));
         t = func_000A2310(a + 0x64);
-        q = func_0009C7A0(a, &D_001D42A4, 0);
+        q = object_get_property(a, &D_001D42A4, 0);
         anim_play(a + 0x64, 1, q[0], q[1], q[2], 0.0f);
         *(int *)(p + 0x31c) = 1;
         func_00011CB0(M2, (float *)(p + 0x10));
@@ -91,7 +91,7 @@ void func_00035770(char *a, char *p)
         S[0x53] = (int)&D_002EDDE8;
         func_0006D7A0(a, M2, S);
         if (*(unsigned char *)&S[0x10] & 0x20) {
-            q = func_0009C7A0(a, &D_001D3CD4, 0);
+            q = object_get_property(a, &D_001D3CD4, 0);
             anim_play(a + 0x64, 2, q[0], q[1], q[2], 0.0f);
             func_000A2350(a + 0x64, t);
             *(int *)p = 0x10;
@@ -144,7 +144,7 @@ void func_00035770(char *a, char *p)
         }
     case 1:
         t = func_000A2310(a + 0x64);
-        q = func_0009C7A0(a, &D_001D42A4, 0);
+        q = object_get_property(a, &D_001D42A4, 0);
         d = (float)(q[1] - q[0]);
         func_0012ED20(T, (float *)(p + 0x364), D_001D27B0 - ((float)q[1] - t) / d);
         func_0012E5F0((float *)(p + 0x40), (float *)(p + 0x370), T);

@@ -276,7 +276,7 @@ extern float __cdecl _func_0012E940(void *);
 extern void __cdecl _func_0012F0F0(void *);
 extern void __cdecl _func_0012EA60(void *);
 extern void __cdecl _func_0012ED20(void *, void *, int);
-extern int * __cdecl _func_0009C7A0(int, void *, int);
+extern int * __cdecl object_get_property(int, void *, int);
 #pragma optimize("y", on)
 void __cdecl _func_000BEE40(char param_1, float param_2)
 {
@@ -339,7 +339,7 @@ found:
     *s = 0xd;
     *(float *)(s + 8) = (float)((long double)c * (long double)D_001D97B4);
     {
-      int *rr = _func_0009C7A0(list[i + 1], D_001D97A4, 0);
+      int *rr = object_get_property(list[i + 1], D_001D97A4, 0);
       if (list[0x3f] >= 3) {
         *rr = 0x3f800000;
         *(char *)(s + 12) = param_1;

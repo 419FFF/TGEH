@@ -17,7 +17,7 @@ void func_0005EB20(char param_1)
   extern float D_002EECA8;
   extern float D_001D515C;
   extern float D_001D37D0;
-  int *func_0009C7A0(...);
+  int *object_get_property(...);
   extern char D_001D3D68[];
   extern float D_001D290C;
   int func_0005D410(float, float *, float *);
@@ -102,7 +102,7 @@ void func_0005EB20(char param_1)
   func_0012F120(m2);
   switch (*state) {
   case 0xf:
-    r = func_0009C7A0(g_player, D_001D3D68, 0);
+    r = object_get_property(g_player, D_001D3D68, 0);
     if (state[0xd5] == 1) {
       unsigned int n = r[1] - r[0];
       func_0005D410((float)n / ((float *)r)[2], out, &D_002EEF08);
@@ -185,14 +185,14 @@ void func_0005EB20(char param_1)
   switch (*state) {
   case 3:
   case 0x15:
-    r = func_0009C7A0(g_player, D_001D2C4C, 0);
+    r = object_get_property(g_player, D_001D2C4C, 0);
     anim_play(g_player + 100, 2, r[0], r[1], r[2], 0x3e4ccccd);
     func_0005CCC0(2);
     break;
   case 0x11:
     if (state[0xc9] != 1)
       break;
-    r = func_0009C7A0(g_player, D_001D42B8, 0);
+    r = object_get_property(g_player, D_001D42B8, 0);
     anim_play(g_player + 100, 2, r[0], r[1], r[2], 0x3e4ccccd);
     func_0005CCC0(2);
     break;

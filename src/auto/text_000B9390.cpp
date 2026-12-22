@@ -71,7 +71,7 @@ extern int func_0001B3F0(int);
 extern int func_0013E469(...);
 extern char *func_00116A90(int, int, int);
 extern void func_000D52C0(int *, char *, int *);
-extern int *func_0009C7A0(int, char *, int);
+extern int *object_get_property(int, char *, int);
 extern void func_001100A0(int, int *);
 extern void func_0012F7A0(float *, int);
 extern int func_00110060(...);

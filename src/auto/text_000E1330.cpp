@@ -8,7 +8,7 @@ extern "C" double __cdecl fabs(double);
 #pragma optimize("y", on)
 void func_000E1330(void)
 {
-  float *func_0009C7A0(int, char *, int);
+  float *object_get_property(int, char *, int);
   int func_00110060(int, float *);
   int func_0009C590(char *);
   void func_000E1280(int, float, float);
@@ -45,7 +45,7 @@ void func_000E1330(void)
   __declspec(align(16)) float mB[16];
 
   found = 0;
-  if (!(*func_0009C7A0(D_00308158, D_001DBBE0, 0) == (double)D_001D27B8))
+  if (!(*object_get_property(D_00308158, D_001DBBE0, 0) == (double)D_001D27B8))
     return;
   D_0031FEBC = D_001E461C + D_0031FEBC;
   func_00110060(*(int *)(g_player + 0x2c), mA);

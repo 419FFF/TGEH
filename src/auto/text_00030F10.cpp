@@ -23,7 +23,7 @@ void _func_00030F10(int param_1, int *p)
   void func_000A1D10(int, int, int, int, int, int);
   float func_000A1EE0(int);
   void func_000854E0(int, int);
-  int *func_0009C7A0(int, char *, int);
+  int *object_get_property(int, char *, int);
   void func_00030A80(int, int *, int);
   void func_0002F450(int, int *);
   int func_0009CC90(int, char *);
@@ -101,7 +101,7 @@ void _func_00030F10(int param_1, int *p)
             func_000A1D10(p[0xa1], 1, v[0], v[1], v[2], 0);
             func_000854E0(param_1, 0);
           }
-          func_00030A80(param_1, p, *func_0009C7A0(param_1, D_001D3FE4, 0));
+          func_00030A80(param_1, p, *object_get_property(param_1, D_001D3FE4, 0));
           s[0] = 3;
           *((char *)p + 0x378) = 0;
         }
@@ -120,7 +120,7 @@ void _func_00030F10(int param_1, int *p)
         func_000A1D10(p[0xa2], 1, v[0], v[1], v[2], 0);
         func_000854E0(param_1, 0);
       }
-      func_00030A80(param_1, p, *func_0009C7A0(param_1, D_001D3FD8, 0));
+      func_00030A80(param_1, p, *object_get_property(param_1, D_001D3FD8, 0));
       s[0] = 4;
       *((char *)p + 0x378) = 0;
     }
@@ -137,7 +137,7 @@ void _func_00030F10(int param_1, int *p)
     D_002EEAA1 = 0;
     *((char *)p + 0x1aa) = 1;
     if (*(char *)(p + 0x68)) {
-      p[0x104] = (int)func_0009C7A0(param_1, D_001D3FC4, 0);
+      p[0x104] = (int)object_get_property(param_1, D_001D3FC4, 0);
       p[0] = 0x1e;
       return;
     }
@@ -232,7 +232,7 @@ void _func_00030F10(int param_1, int *p)
     if (t >= sf[12] && func_000A21A0(p[0xa4])) {
       v = (int *)s[7];
       func_000A1D10(p[0xa4], 1, v[0], v[1], v[2], 0);
-      v = func_0009C7A0(param_1, D_001D3FAC, 0);
+      v = object_get_property(param_1, D_001D3FAC, 0);
       func_00030AD0(param_1, p, v ? *v : 0x43480000);
       s[0] = 8;
       D_001E3A48 = D_00307DB4;
@@ -501,7 +501,7 @@ clamp:
       if (cf[40] <= D_001D2A28) {
         if (cf[40] < D_001D3F50) {
           g = func_000A2310(param_1 + 100);
-          f = (float)(int)*(float *)func_0009C7A0(param_1, D_001D3F40, 0);
+          f = (float)(int)*(float *)object_get_property(param_1, D_001D3F40, 0);
           if (g < f) {
             func_000A2350(param_1 + 100, f);
             p[0x27] = 0xc3480000;

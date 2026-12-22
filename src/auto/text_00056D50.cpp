@@ -78,14 +78,14 @@ void func_00056F80(int param_1)
 
 void func_00056FA0(int p) {
  int func_0004FA80(...);
- int func_0009C7A0(...);
+ int object_get_property(...);
  extern undefined D_001D387C;
  void _func_00056D50(int, int *);
  int **s=(int **)(p+0x110);
  int *o=(int *)func_00116A90(0x254,1,1); *s=o; *o=1;
  p=(int)(s-0x44);
  func_0004FA80(p,o);
- o[10]=func_0009C7A0(p,&D_001D387C,0);
+ o[10]=object_get_property(p,&D_001D387C,0);
  _func_00056D50(p,o);
 }
 
@@ -221,7 +221,7 @@ void func_00057430(int param_1)
 void func_00057480(int param_1)
 {
   int func_00116A90(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern undefined D_001D2A3C;
   extern undefined D_001D381C;
   extern undefined D_001D3854;
@@ -246,17 +246,17 @@ void func_00057480(int param_1)
   puVar1 = (undefined4 *)func_00116A90(0xa0,1,1);
   *(undefined4 **)(param_1 + 0x110) = puVar1;
   memset(puVar1, 0, 0xa0);
-  uVar2 = func_0009C7A0(param_1,((undefined *)&D_001D2A3C),1);
+  uVar2 = object_get_property(param_1,((undefined *)&D_001D2A3C),1);
   puVar1[4] = uVar2;
-  uVar2 = func_0009C7A0(param_1,((undefined *)&D_001D381C),1);
+  uVar2 = object_get_property(param_1,((undefined *)&D_001D381C),1);
   puVar1[3] = uVar2;
-  uVar2 = func_0009C7A0(param_1,((undefined *)&D_001D3854),1);
+  uVar2 = object_get_property(param_1,((undefined *)&D_001D3854),1);
   puVar1[1] = uVar2;
-  uVar2 = func_0009C7A0(param_1,((undefined *)&D_001D383C),1);
+  uVar2 = object_get_property(param_1,((undefined *)&D_001D383C),1);
   puVar1[2] = uVar2;
-  uVar2 = func_0009C7A0(param_1,((undefined *)&D_001D3830),1);
+  uVar2 = object_get_property(param_1,((undefined *)&D_001D3830),1);
   puVar1[7] = uVar2;
-  uVar2 = func_0009C7A0(param_1,((undefined *)&D_001D51AC),1);
+  uVar2 = object_get_property(param_1,((undefined *)&D_001D51AC),1);
   puVar1[8] = uVar2;
   func_00045A60(param_1);
   uVar2 = func_000A1BB0(param_1,((undefined *)&D_001D519C));
@@ -274,7 +274,7 @@ void func_00057480(int param_1)
     puVar1[0x1d] = 0x44160000;
     puVar1[0x1e] = 0x43480000;
   }
-  puVar3 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001D2940),0);
+  puVar3 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D2940),0);
   if (puVar3 != (undefined4 *)0x0) {
     puVar1[0x1c] = *puVar3;
     puVar1[0x1d] = puVar3[1];

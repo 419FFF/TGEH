@@ -33,7 +33,7 @@ void _func_000BF2B0(void)
   int _func_001060A0(...);
   int _func_00048720(...);
   int _func_00110300(...);
-  int *_func_0009C7A0(...);
+  int *object_get_property(...);
   int _func_00131990(...);
   int _func_000A1BB0(...);
   int _func_0011BF40(...);
@@ -96,11 +96,11 @@ void _func_000BF2B0(void)
   *(unsigned short *)(iVar5 + 0x20) |= 1;
   iVar3 = _func_00110300(*(int *)(iVar3 + 0x2c), &D_001D69C8, 0);
   *(unsigned short *)(iVar3 + 0x20) |= 1;
-  puVar2 = _func_0009C7A0(iVar1, &D_001D9830, 0);
+  puVar2 = object_get_property(iVar1, &D_001D9830, 0);
   *(int *)(*(int *)(iVar1 + 0x110) + 0x470) = *puVar2;
-  puVar2 = _func_0009C7A0(iVar1, &D_001D9814, 0);
+  puVar2 = object_get_property(iVar1, &D_001D9814, 0);
   *(int *)(*(int *)(iVar1 + 0x110) + 0x474) = *puVar2;
-  puVar2 = _func_0009C7A0(iVar1, &D_001D97F8, 0);
+  puVar2 = object_get_property(iVar1, &D_001D97F8, 0);
   *(int *)(*(int *)(iVar1 + 0x110) + 0x478) = *puVar2;
   D_00314D94 = 0;
   *(char *)(*(int *)(iVar1 + 0x110) + 0x480) = 0;

@@ -249,7 +249,7 @@ void func_0002A280(int p){int *q=*(int**)(p+0x110);if(*(unsigned char*)(p+0x10)&
 
 void func_0002A2C0(int obj)
 {
-    int func_0009C7A0(...);
+    int object_get_property(...);
     extern char D_001D2BD8, D_001D2BC4;
     void func_0012F0F0(float *);
     void func_0012FE20(float *, float, float, float);
@@ -275,13 +275,13 @@ void func_0002A2C0(int obj)
     float mat[13];
     __declspec(align(16)) float mat2[15];
 
-    p = (int *)func_0009C7A0(obj, &D_001D2BD8, 0);
+    p = (int *)object_get_property(obj, &D_001D2BD8, 0);
     if (p != 0) {
         s[8] = p[0];
         s[9] = p[1];
         s[10] = p[2];
     }
-    q = (int *)func_0009C7A0(obj, &D_001D2BC4, 0);
+    q = (int *)object_get_property(obj, &D_001D2BC4, 0);
     if (q != 0) {
         float *qf = (float *)q;
         func_0012FE20(mat, qf[0] * 0.0174532942f, qf[1] * 0.0174532942f, qf[2] * 0.0174532942f);

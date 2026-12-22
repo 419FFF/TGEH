@@ -39,7 +39,7 @@ void func_000E7E40(Obj_E7E40 *o)
   int func_00091F00(...);
   int func_00091510(...);
   int func_00103210(...);
-  int *func_0009C7A0(...);
+  int *object_get_property(...);
   int anim_play(...);
   int func_0001B520(...);
   float func_00131760(void);
@@ -95,7 +95,7 @@ void func_000E7E40(Obj_E7E40 *o)
     if (o->height > D_001D9B6C && D_003234E0 == 8) {
       func_00103990(func_00103210(&D_001DC4F4), 0);
       D_003234E0 = 9;
-      int *p = func_0009C7A0(D_003234E4, &D_001D5010, 0);
+      int *p = object_get_property(D_003234E4, &D_001D5010, 0);
       anim_play(D_003234E4 + 100, 1, p[0], p[1], p[2], 0x3e4ccccd);
       D_003234E8 = 0.0f;
       func_00103990(func_00103210(&D_001DC4D8), 1);
@@ -213,7 +213,7 @@ void func_000E83C0(void) {
 void func_000E8630(void)
 {
   int func_0005CCC0(...); int func_000E83C0(...); int func_00110330(...);
-  int func_001105E0(...); int func_00086AA0(...); int func_0009C7A0(...); int anim_play(...);
+  int func_001105E0(...); int func_00086AA0(...); int object_get_property(...); int anim_play(...);
   extern int D_00323B6C[], D_00323E3C[];
   extern float D_003234E8, D_00323AA8, D_00323AF0, D_00323E44;
   extern float D_00323B00;
@@ -252,7 +252,7 @@ void func_000E8630(void)
   D_00323AA8 = 0.0f;
   D_00323AF0 = 0.0f;
   D_00323AF4 = 0xc3480000;
-  q = (int *)func_0009C7A0(D_003234E4, &D_001D2C4C, 0);
+  q = (int *)object_get_property(D_003234E4, &D_001D2C4C, 0);
   anim_play(D_003234E4 + 100, 2, q[0], q[1], q[2], 0x3e4ccccd);
   D_00323E48 = 0;
   D_003234E0 = 1;

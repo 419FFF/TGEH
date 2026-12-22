@@ -307,7 +307,7 @@ void func_000C93F0(int param_1)
 {
   extern int D_00316D58, D_00316D54, D_001E4A20, D_00308158, D_00316B98;
   extern char D_001DA980, D_001DA970, D_001DA960, D_001DA948, D_001DA93C, D_001DA92C, D_001DA920, D_001DA914;
-  float *func_0009C7A0(int, char *, int);
+  float *object_get_property(int, char *, int);
   extern float D_00316D08, D_00316D0C, D_00316D10;
   extern int D_00316D14;
   extern float D_001E49C4[], D_001E49DC[], D_001E49E8[], D_001E49F0[];
@@ -336,9 +336,9 @@ void func_000C93F0(int param_1)
   __m128 dummy = _mm_setzero_ps();
 
   D_00316D58 = param_1;
-  a = (int)*func_0009C7A0(D_00308158, &D_001DA980, 0);
-  b = (int)*func_0009C7A0(D_00308158, &D_001DA970, 0);
-  c = (int)*func_0009C7A0(D_00308158, &D_001DA960, 0);
+  a = (int)*object_get_property(D_00308158, &D_001DA980, 0);
+  b = (int)*object_get_property(D_00308158, &D_001DA970, 0);
+  c = (int)*object_get_property(D_00308158, &D_001DA960, 0);
   D_00316D54 = c + b + a;
   if (D_001E4A20 != -1) {
     D_00316D54 = D_001E4A20;

@@ -67,11 +67,11 @@ void func_000D4DC0(void) {
 
 unsigned char func_000D4FB0(int param_1, int param_2, float param_3, float param_4, int param_5, int param_6) {
     extern float D_001D27B8;
-    int func_0009C7A0(int, int, int);
+    int object_get_property(int, int, int);
     void anim_play(int, int, unsigned int, unsigned int, int, int);
     double func_000A2310(int);
     int func_0013E3F4(...);
-    unsigned int *p = (unsigned int *)func_0009C7A0(*(int *)(param_1 + 4), param_2, 0);
+    unsigned int *p = (unsigned int *)object_get_property(*(int *)(param_1 + 4), param_2, 0);
     if (p != *(unsigned int **)(param_1 + 0x90) && param_3 > D_001D27B8) {
         *(unsigned int **)(param_1 + 0x90) = p;
         anim_play(*(int *)(param_1 + 4) + 0x64, 1, p[0], p[0], p[2], param_6);
@@ -98,10 +98,10 @@ unsigned char func_000D4FB0(int param_1, int param_2, float param_3, float param
 
 void func_000D50D0(int self, int arg1, int arg2)
 {
-  int func_0009C7A0(...), anim_play(...);
+  int object_get_property(...), anim_play(...);
   int *p;
   int base = *(int *)(self + 4);
-  p = (int *)func_0009C7A0(base, arg1, 0);
+  p = (int *)object_get_property(base, arg1, 0);
   if (p != *(int **)(self + 0x90)) {
     *(int **)(self + 0x90) = p;
     anim_play(base + 0x64, arg2, p[0], p[1], p[2], 0x3e4ccccd);
@@ -114,15 +114,15 @@ char func_000D5120(void) {
 
 void func_000D5130(undefined4 param_1, undefined4 *param_2)
 {
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern undefined D_001DAE10;
   extern undefined D_001DAE04;
   undefined4 *puVar1;
   
   *param_2 = 0;
-  puVar1 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001DAE10),0);
+  puVar1 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001DAE10),0);
   param_2[1] = *puVar1;
-  puVar1 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001DAE04),0);
+  puVar1 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001DAE04),0);
   param_2[2] = *puVar1;
   return;
 }
@@ -275,13 +275,13 @@ void func_000D54E0(int p, int a, int b) {
 
 void func_000D56C0(int a, int b)
 {
-  int func_0009C7A0(...), anim_play(...);
+  int object_get_property(...), anim_play(...);
   float func_000A2310(int);
   extern int D_0031B914;
   extern int D_0031B9A0;
   extern int D_0031B9B0;
   int base = D_0031B914;
-  int *p = (int *)func_0009C7A0(base, a, 0);
+  int *p = (int *)object_get_property(base, a, 0);
   float f;
   if (p != (int *)D_0031B9A0) {
     D_0031B9A0 = (int)p;
@@ -349,7 +349,7 @@ extern int D_0031B9A0;
 extern int D_0031B9B0;
 extern float D_001D290C;
 
-extern int func_0009C7A0(int, int, int);
+extern int object_get_property(int, int, int);
 extern void anim_play(int, int, int, int, int, int);
 extern float func_000A2310(int);
 

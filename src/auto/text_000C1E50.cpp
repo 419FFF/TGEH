@@ -67,7 +67,7 @@ void func_000C1E50(void)
     void func_000A68F0(float);
     void func_001105E0(int, void *, int);
     void func_00110000(int);
-    int func_0009C7A0(int, void *, int);
+    int object_get_property(int, void *, int);
     void func_00056D50(int, int *);
     void func_00056C00(int, int *);
     float func_00131760(void);
@@ -128,8 +128,8 @@ void func_000C1E50(void)
         func_001105E0(OI(0x2c), D_00314E80, 0);
         func_00110000(OI(0x2c));
         memset(s + 2, 0, 0x95 * 4);
-        s[3] = func_0009C7A0(obj, D_001D2968, 0);
-        s[4] = func_0009C7A0(obj, D_001D4DDC, 0);
+        s[3] = object_get_property(obj, D_001D2968, 0);
+        s[4] = object_get_property(obj, D_001D4DDC, 0);
         s[2] = 0;
         func_00056D50(obj, s + 2);
         s[0] = 1;
@@ -170,7 +170,7 @@ void func_000C1E50(void)
             SF(0x2c8) = func_00131760() + D_00307DB4 + D_001D27B0;
         else
             SF(0x2c8) = func_00131760() + D_00307DB4 + D_001D29F4;
-        g = (float *)func_0009C7A0(obj, D_001D2ACC, 0);
+        g = (float *)object_get_property(obj, D_001D2ACC, 0);
         anim_play(obj + 0x64, 2, g[0], g[1], k * g[2], 0.2f);
         func_000A1D10(s[0xb1], 2, g[0], g[1], k * g[2], 0.2f);
         *(int *)s[0xb3] = 1;
@@ -187,7 +187,7 @@ void func_000C1E50(void)
                 break;
             i++;
         } while (i < 100);
-        g = (float *)func_0009C7A0(obj, D_001D3314, 0);
+        g = (float *)object_get_property(obj, D_001D3314, 0);
         func_00047DA0(s + 0x97, s[0xb3], 300.0f, 0, k * g[0], v50);
         return;
     case 5:
@@ -205,7 +205,7 @@ void func_000C1E50(void)
                 dst[0] = ((int *)src)[0];
                 dst[1] = ((int *)src)[1];
                 dst[2] = ((int *)src)[2];
-                g = (float *)func_0009C7A0(obj, D_001D3314, 0);
+                g = (float *)object_get_property(obj, D_001D3314, 0);
                 func_00047DA0(s + 0x97, s[0xb3], 300.0f, 0, k * g[0], v50);
                 s[0] = 5;
                 func_00047840(s + 0x97, m);
@@ -217,7 +217,7 @@ void func_000C1E50(void)
         func_001105E0(*(int *)(g_player + 0x2c), m, 0);
         return;
     case 6:
-        g = (float *)func_0009C7A0(obj, D_001D4DDC, 0);
+        g = (float *)object_get_property(obj, D_001D4DDC, 0);
         anim_play(obj + 0x64, 1, g[0], g[1], g[2], 0.2f);
         func_000A1D10(s[0xb1], 1, g[0], g[1], g[2], 0.2f);
         s[0] = 7;
@@ -240,21 +240,21 @@ void func_000C1E50(void)
         SF(0x2c8) = D_00307DB4 + D_001E48C0[D_00314ED8];
         switch (x) {
         case 0:
-            g = (float *)func_0009C7A0(obj, D_001D9B50, 0);
+            g = (float *)object_get_property(obj, D_001D9B50, 0);
             SB(0x2d4) = 1;
             D_00314EDC = 2;
             break;
         case 1:
-            g = (float *)func_0009C7A0(obj, D_001D9B34, 0);
+            g = (float *)object_get_property(obj, D_001D9B34, 0);
             SB(0x2d4) = 1;
             D_00314EDC = 1;
             break;
         case 2:
-            g = (float *)func_0009C7A0(obj, D_001D9B18, 0);
+            g = (float *)object_get_property(obj, D_001D9B18, 0);
             D_00314EDC = 3;
             break;
         case 3:
-            g = (float *)func_0009C7A0(obj, D_001D9B00, 0);
+            g = (float *)object_get_property(obj, D_001D9B00, 0);
             D_00314EDC = 4;
             break;
         }
@@ -310,7 +310,7 @@ void func_000C1E50(void)
         func_00110060(OI(0x2c), m2);
         if (SB(0x2d4)) {
             func_00115170(OI(0x98), 0, m3);
-            g = (float *)func_0009C7A0(obj, D_001D2968, 0);
+            g = (float *)object_get_property(obj, D_001D2968, 0);
             anim_play(obj + 0x64, 1, g[0], g[0], 0, 0);
             func_000A1D10(s[0xb1], 1, g[0], g[0], 0, 0);
             func_00115170(OI(0x98), 0, m4);
@@ -348,7 +348,7 @@ void func_000C1E50(void)
         s[0] = 4;
         return;
     case 0xa:
-        g = (float *)func_0009C7A0(obj, D_001D2968, 0);
+        g = (float *)object_get_property(obj, D_001D2968, 0);
         anim_play(obj + 0x64, 2, g[0], g[1], g[2], 0.2f);
         func_000A1D10(s[0xb1], 1, g[0], g[1], g[2], 0.2f);
         SI(0x2c8) = 0;
@@ -370,13 +370,13 @@ void func_000C1E50(void)
         return;
     case 0xc:
         func_00056D50(obj, s + 2);
-        g = (float *)func_0009C7A0(obj, D_001D9B18, 0);
+        g = (float *)object_get_property(obj, D_001D9B18, 0);
         anim_play(obj + 0x64, 1, g[0], g[1], g[2], 0.2f);
         func_000A1D10(s[0xb1], 1, g[0], g[1], g[2], 0.2f);
         SF(0x2c8) = D_00307DB4;
         s[0] = 0xd;
     case 0xd:
-        g = (float *)func_0009C7A0(obj, D_001D9B18, 0);
+        g = (float *)object_get_property(obj, D_001D9B18, 0);
         if (func_000A2310(obj + 0x64) > (float)(*(unsigned int *)g + 3)) {
             func_000A1E60(s[0xb1]);
             func_00110060(*(int *)(g_player + 0x2c), m);

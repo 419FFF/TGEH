@@ -115,7 +115,7 @@ void func_00025C00(int param_1)
   extern undefined4 D_001D35FC;
   extern undefined4 D_001D35F8;
   int func_0012F730(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern undefined D_001D2878;
   int func_0004F290(...);
   int func_0004ECA0(...);
@@ -244,7 +244,7 @@ void func_00025C00(int param_1)
           local_9c = *(undefined4 *)(g_player + 0xf0);
           func_00110060(*(undefined4 *)(g_player + 0x2c),local_50);
           func_0012F730(g_player + 0x150,&local_a4,local_50);
-          puVar6 = (undefined4 *)func_0009C7A0(param_1,((undefined *)&D_001D2878),0);
+          puVar6 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D2878),0);
           if (puVar6 != (undefined4 *)0x0) {
             *(undefined4 *)(g_player + 0x16c) = *puVar6;
           }
@@ -425,7 +425,7 @@ void _func_00026510(int param_1)
   int func_000F8F40(...);
   int func_00110480(...);
   int func_0011DF00(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int func_00110060(...);
   float func_00131760(void);
   int func_0012F560(...);
@@ -454,8 +454,8 @@ void _func_00026510(int param_1)
   iVar2 = *(int *)(*(int *)(*piVar1 + 0x2c) + 0x158);
   piVar1[1] = iVar2;
   func_0011DF00(iVar2);
-  pfVar3 = (float *)func_0009C7A0(param_1, D_001D3614, 0);
-  pfVar4 = (float *)func_0009C7A0(param_1, D_001D3608, 0);
+  pfVar3 = (float *)object_get_property(param_1, D_001D3614, 0);
+  pfVar4 = (float *)object_get_property(param_1, D_001D3608, 0);
   if ((pfVar3 == 0) || (pfVar4 == 0)) {
     *(char *)((int)piVar1 + 0x1a) = 1;
   } else {
@@ -469,7 +469,7 @@ void _func_00026510(int param_1)
     func_00110000(*(int *)(*piVar1 + 0x2c));
     *(char *)((int)piVar1 + 0x1a) = 0;
   }
-  iVar2 = func_0009C7A0(param_1, D_001D2968, 0);
+  iVar2 = object_get_property(param_1, D_001D2968, 0);
   piVar1[2] = iVar2;
   func_00045A60(param_1);
   iVar2 = func_000A1BB0(param_1, D_001D35E4);
@@ -500,7 +500,7 @@ void func_000266A0(int param_1)
   extern float D_001D35FC;
   extern float D_001D35F8;
   int func_0012F730(...);
-  int *func_0009C7A0(...);
+  int *object_get_property(...);
   extern undefined D_001D2878;
   int *piVar1;
   int *puVar4;
@@ -557,7 +557,7 @@ void func_000266A0(int param_1)
         local_a0[2] = *(int *)(g_player + 0xf0);
         func_00110060(*(int *)(g_player + 0x2c),local_50);
         func_0012F730(g_player + 0x150,local_a0,local_50);
-        puVar4 = func_0009C7A0(param_1,((undefined *)&D_001D2878),0);
+        puVar4 = object_get_property(param_1,((undefined *)&D_001D2878),0);
         if (puVar4 != 0) {
           *(int *)(g_player + 0x16c) = *puVar4;
         }

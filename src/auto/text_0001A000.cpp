@@ -37,7 +37,7 @@ void func_0001A000(int p)
   void func_000A2350(int, float);
   void func_000475E0(void *, void *, int *, float, int);
   void func_001105E0(int, void *, int);
-  void *func_0009C7A0(int, char *, int);
+  void *object_get_property(int, char *, int);
   void func_000120B0(int, float, int, int);
   int *s;
   int *v;
@@ -260,10 +260,10 @@ void func_0001A000(int p)
   if (*(char *)(p + 0x174))
   {
     *(char *)(p + 0x174) = 0;
-    fp = (float *)func_0009C7A0(p, &D_001D2AF8, 2);
+    fp = (float *)object_get_property(p, &D_001D2AF8, 2);
     if (*fp < D_001D27F4)
     {
-      ip = (int *)func_0009C7A0(p, &D_001D2910, 0);
+      ip = (int *)object_get_property(p, &D_001D2910, 0);
       func_000120B0(p + 0x150, (float)U2F(ip[1] - ip[0]) / *(float *)&ip[2], 0, 0);
       anim_play(p + 100, 1, ip[0], ip[1], ip[2], 0x3dcccccd);
       *s = 9;
@@ -271,23 +271,23 @@ void func_0001A000(int p)
     }
     *fp = *fp - D_001D27B0;
     *s = 8;
-    ip = (int *)func_0009C7A0(p, &D_001D2AE0, 0);
+    ip = (int *)object_get_property(p, &D_001D2AE0, 0);
     anim_play(p + 100, 1, ip[0], ip[1], ip[2], 0x3dcccccd);
     func_000120B0(p + 0x150, (float)U2F(ip[1] - ip[0]) / *(float *)&ip[2], 1, 1);
   }
 }
 
 unsigned int* func_0001A980(unsigned int *source){
- int func_00116A90(...),func_0009C7A0(...),func_00065C60(...),func_00065D10(...),func_00065D30(...),func_00065D50(...),func_00065D70(...),func_00065D90(...),func_00065CC0(...),func_000688D0(...),func_0011BF40(...),func_0011BDD0(...),func_00065E10(...),func_00065DB0(...),func_00065EC0(...),func_00012D60(...);
+ int func_00116A90(...),object_get_property(...),func_00065C60(...),func_00065D10(...),func_00065D30(...),func_00065D50(...),func_00065D70(...),func_00065D90(...),func_00065CC0(...),func_000688D0(...),func_0011BF40(...),func_0011BDD0(...),func_00065E10(...),func_00065DB0(...),func_00065EC0(...),func_00012D60(...);
  int func_000655D0(unsigned int,unsigned int,float,float);
  extern char D_001D2E10,D_001D2E04,D_001D2DFC,D_001D2DF4,D_001D2DE8,D_001D2DDC,D_001D2DD4;extern float D_001D27EC;
  unsigned int *p=(unsigned int*)func_00116A90(0x120,1,1);
  memcpy(p,source,0x110);*((char*)p+0x12)=2;
- unsigned int width=(unsigned int)(long double)*(float*)func_0009C7A0(p,&D_001D2E10,0);
- unsigned int height=(unsigned int)(long double)*(float*)func_0009C7A0(p,&D_001D2E04,0);
- unsigned int config=*(unsigned int*)func_0009C7A0(p,&D_001D2DFC,0);
- float depth;*(int*)&depth=*(int*)func_0009C7A0(p,&D_001D2DF4,0);
- float span;*(int*)&span=*(int*)func_0009C7A0(p,&D_001D2DE8,0);
+ unsigned int width=(unsigned int)(long double)*(float*)object_get_property(p,&D_001D2E10,0);
+ unsigned int height=(unsigned int)(long double)*(float*)object_get_property(p,&D_001D2E04,0);
+ unsigned int config=*(unsigned int*)object_get_property(p,&D_001D2DFC,0);
+ float depth;*(int*)&depth=*(int*)object_get_property(p,&D_001D2DF4,0);
+ float span;*(int*)&span=*(int*)object_get_property(p,&D_001D2DE8,0);
  int mesh=func_000655D0(width,height,*(float*)&config,depth);
  func_00065C60(mesh,0x3f800000);func_00065D10(mesh,0x447a0000,0x3f800000);func_00065D30(mesh,0x447a0000,0x3f800000);func_00065D50(mesh,0x42c80000,0x3f800000);func_00065D70(mesh,0x29);func_00065D90(mesh,0,0xc4750000,0);
  unsigned int y=0;
@@ -309,7 +309,7 @@ unsigned int* func_0001A980(unsigned int *source){
   ++y;
  }
  p[0x44]=mesh;func_000688D0();
- p[0x45]=func_0011BF40(*(int*)func_0009C7A0(p,&D_001D2DDC,0),0);
+ p[0x45]=func_0011BF40(*(int*)object_get_property(p,&D_001D2DDC,0),0);
  func_000688D0();
  unsigned int settings[21];memset(settings,0,sizeof(settings));
  settings[0]=1;settings[1]=1;settings[2]=func_0011BDD0(p[0x45],0);

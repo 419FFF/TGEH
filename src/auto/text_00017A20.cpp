@@ -177,7 +177,7 @@ void func_00017FB0(int param_1) { int func_000487A0(...),func_000A1C00(...),func
 void func_00017FF0(int param_1)
 {
   int func_00116A90(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   extern char D_001D2C4C;
   int func_0009CD40(...);
   extern char D_001D2C3C;
@@ -211,7 +211,7 @@ void func_00017FF0(int param_1)
   iVar2 = func_00116A90(0x4c,1,1);
   i = 0;
   *(int *)(param_1 + 0x110) = iVar2;
-  *(int *)(iVar2 + 4) = func_0009C7A0(param_1,&D_001D2C4C,i);
+  *(int *)(iVar2 + 4) = object_get_property(param_1,&D_001D2C4C,i);
   iVar4 = func_0009CD40(param_1,&D_001D2C3C);
   if (iVar4 != i) {
     *(int *)(iVar2 + 0x18) = *(int *)(iVar4 + 0x54);
@@ -223,13 +223,13 @@ void func_00017FF0(int param_1)
     *(int *)(iVar2 + 0x1c) = 0x44160000;
     *(int *)(iVar2 + 0x20) = 0x43480000;
   }
-  puVar5 = (int *)func_0009C7A0(param_1,&D_001D2940,i);
+  puVar5 = (int *)object_get_property(param_1,&D_001D2940,i);
   if ((unsigned int)puVar5 != i) {
     *(int *)(iVar2 + 0x18) = *puVar5;
     *(int *)(iVar2 + 0x1c) = puVar5[1];
     *(int *)(iVar2 + 0x20) = puVar5[2];
   }
-  pf = (int *)func_0009C7A0(param_1,&D_001D2878,i);
+  pf = (int *)object_get_property(param_1,&D_001D2878,i);
   if ((unsigned int)pf != i) {
     *(char *)(iVar2 + 0x48) = (char)(int)(long double)*(float *)pf;
   }
@@ -258,7 +258,7 @@ void func_00017FF0(int param_1)
     } while (i < D_003104B4);
   }
   D_002EB5B8 = D_002EB5B8 + 1;
-  *(int *)(iVar2 + 0x14) = func_0009C7A0(param_1,&D_001D28FC,2);
+  *(int *)(iVar2 + 0x14) = object_get_property(param_1,&D_001D28FC,2);
 }
 
 undefined4 func_000181C0(void)

@@ -355,7 +355,7 @@ void func_0009A9C0(void)
   int func_000ECF20(...);
   int func_000679B0(...);
   bool func_00061610(...);
-  float *func_0009C7A0(...);
+  float *object_get_property(...);
   int func_000F9C00(...);
   int func_000FA660(...);
   int func_000679C0(...);
@@ -393,7 +393,7 @@ void func_0009A9C0(void)
     D_001E4624 = D_001E4625;
     D_001E4625 = 1;
     if (D_00308150) {
-      pf = func_0009C7A0(D_00308158, &D_001D3758, 0);
+      pf = object_get_property(D_00308158, &D_001D3758, 0);
       *pf = *pf + (double)D_001D27B0;
       iVar4 = func_000F9C00(g_player, &D_001D37EC);
       *(int *)(iVar4 + 0x20) = iVar4 + 0x5c;

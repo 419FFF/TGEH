@@ -40,7 +40,7 @@ void func_00057E80(int param_1)
 
 void func_00057EB0(int p) {
  extern int D_00307D04,D_00307D10; extern char D_001D51C4,D_001D51BC,D_001D2AF8;
- int func_00116800(...),func_00116A90(...),func_001060A0(...),func_0013E531(...),func_0004FA80(...),func_00048720(...),func_00110060(...),func_0009C7A0(...),func_00116820(...);
+ int func_00116800(...),func_00116A90(...),func_001060A0(...),func_0013E531(...),func_0004FA80(...),func_00048720(...),func_00110060(...),object_get_property(...),func_00116820(...);
  int *f=(int*)(p+0x110);
  func_00116800(D_00307D04);
  int s=func_00116A90(0x2b0,1,1);
@@ -52,7 +52,7 @@ void func_00057EB0(int p) {
  int h=func_00048720(D_00307D10,0x32,b,p);
  *(int*)(s+0x68)=h; *(int*)(s+0x254)=0;
  func_00110060(*(int*)(p+0x2c),s+0x260);
- int x=func_0009C7A0(p,&D_001D2AF8,0);
+ int x=object_get_property(p,&D_001D2AF8,0);
  *(int*)(s+0x2a0)=x; func_00116820();
 }
 
@@ -75,7 +75,7 @@ void _func_00058080(ActorBase *o)
 {
   extern char D_001D2950, D_001D3830, D_001D5208, D_001D5200, D_001D51F8, D_001D51EC, D_001D29C7, D_001D2940, D_001D51DC, D_001D51D0;
   int func_00116A90(...);
-  int func_0009C7A0(...);
+  int object_get_property(...);
   int func_00045A60(...);
   int func_000A1BB0(...);
   int func_00131990(...);
@@ -84,8 +84,8 @@ void _func_00058080(ActorBase *o)
   int *p = (int *)func_00116A90(0x30, 1, 1);
   o->ext = p;
   memset(p, 0, 0x30);
-  p[1] = func_0009C7A0(o, &D_001D2950, 1);
-  p[6] = func_0009C7A0(o, &D_001D3830, 1);
+  p[1] = object_get_property(o, &D_001D2950, 1);
+  p[6] = object_get_property(o, &D_001D3830, 1);
   func_00045A60(o);
   p[5] = func_000A1BB0(o, &D_001D5208);
   p[4] = func_000A1BB0(o, &D_001D5200);
@@ -98,13 +98,13 @@ void _func_00058080(ActorBase *o)
   } else {
     p[8] = 0x44480000; p[9] = 0x44160000; p[10] = 0x43480000;
   }
-  q = (int *)func_0009C7A0(o, &D_001D2940, 0);
+  q = (int *)object_get_property(o, &D_001D2940, 0);
   if (q != 0) {
     p[8] = q[0]; p[9] = q[1]; p[10] = q[2];
   }
-  q = (int *)func_0009C7A0(o, &D_001D51DC, 0);
+  q = (int *)object_get_property(o, &D_001D51DC, 0);
   if (q != 0 && *q == 0x3f800000) p[0] = 0; else p[0] = 4;
-  p[7] = func_0009C7A0(o, &D_001D51D0, 1);
+  p[7] = object_get_property(o, &D_001D51D0, 1);
   for (int i = 0; i < 8; i++) t[i] = 0;
   t[8] = 0x3f800000; t[9] = 0x3f800000;
 }

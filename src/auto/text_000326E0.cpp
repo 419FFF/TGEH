@@ -52,7 +52,7 @@ void _func_000326E0(int a, int b)
 #pragma optimize("y", on)
 void func_000327D0(int p, int q)
 {
-  extern int __cdecl func_0009C7A0(int, void *, int);
+  extern int __cdecl object_get_property(int, void *, int);
   extern void __cdecl anim_play(int, int, int, int, int, unsigned int);
   extern float __cdecl func_0012E910(void *);
   extern void __cdecl func_0012EC80(void *, float);
@@ -66,7 +66,7 @@ void func_000327D0(int p, int q)
   int new_var2;
   unsigned int *new_var;
   register int zero = 0;
-  unsigned int *r = (unsigned int *) func_0009C7A0(p, &D_001D3FF0, zero);
+  unsigned int *r = (unsigned int *) object_get_property(p, &D_001D3FF0, zero);
   anim_play(0x64 + p, 2, r[0], r[1], r[2], 0x3e4ccccd);
   unsigned int a = *((unsigned int *) (q + 0x98));
   unsigned int b = *((unsigned int *) (q + 0xa0));

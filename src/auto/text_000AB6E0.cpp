@@ -7,11 +7,11 @@ void func_000AB6E0() {
  extern int D_003135A0[],D_003137D4[]; extern char D_003134A0[],D_003137D0;
  extern float D_001D27B8;
  int func_00100540(...),func_00110300(...),func_0009C590(...),func_0009D3E0(...),func_000F9280(...),func_00110060(...),func_000F93A0(...),func_000AC150(...);
- unsigned char func_0009F820(...); float *func_0009C7A0(...);
+ unsigned char func_0009F820(...); float *object_get_property(...);
  float *value; char *p; int i,j; char *m;
  D_003137C8=func_00100540(&D_001D82D0);
  D_003137F4=func_00110300(*(int*)(D_00308158+44),&D_001D82C8,0);
- value=func_0009C7A0(D_00308158,&D_001D7AB8,0);
+ value=object_get_property(D_00308158,&D_001D7AB8,0);
  if((double)*value==(double)D_001D27B8) func_0009D3E0(func_0009C590(&D_001D2B20)); else func_0009D3E0(func_0009C590(&D_001D7AAC));
  if(func_0009F820()&1) func_0009D3E0(func_0009C590(&D_001D2B20));
 D_003135A0[0]=func_000F9280(&D_001D82C0);
@@ -109,32 +109,37 @@ void func_000ABB80(void)
 void *memcpy(void *,const void *,unsigned int);
 void func_000ABC40(void){int func_0012F120(...),func_0012FC50(...),func_0012FCF0(...),func_0012FD80(...),func_0012E750(...),func_0012F270(...),func_00130590(...),func_0012F610(...),func_0012F730(...),func_0012E650(...),func_0012E590(...),func_001105E0(...);extern float D_00313498,D_00307DB4,D_001D27B0,D_001D342C;extern char D_003137D0,D_003137F8,D_003137C4[];extern int D_003135A0[],D_003135C0[];char local[76];double f;int i,j,k;int a[16];if((unsigned char)D_003137D0!=0xff){func_0012F120(local);f=(double)D_001D27B0-(double)(D_00313498-D_00307DB4);if((double)D_001D27B0<f)f=D_001D27B0;if(D_003137F8)f=D_001D27B0;f=f*(double)D_001D342C;switch(D_003137D0){case 0:func_0012FC50(local,(float)f);break;case 1:func_0012FCF0(local,(float)f);break;case 2:func_0012FD80(local,(float)f);break;}for(i=0;i<4;i++){j=(unsigned char)D_003137C4[i];k=D_003135A0[j];memcpy(a,(char*)D_003135C0+j*64,64);func_0012E750(&a[12]);func_0012E650(&a[12],k+0xc0);func_0012F270(a,local);func_00130590(a);func_0012F610(&a[12],a);func_0012E590(&a[12],k+0xc0);func_001105E0(k,a,0);func_0012F730(D_003135A0[j]+8,k,a);}if(D_00313498<D_00307DB4)D_003137D0=-1;}}
 
-int __cdecl _func_000ABE30(int param_1)
+char __cdecl _func_000ABE30(int param_1)
 {
-  extern unsigned char _D_003137D0;
+  extern signed char _D_003137D0;
   extern float _D_00307DB4, _D_001D27B0, _D_00313498;
-  extern int _D_003137C4, _D_003135C0, _D_003135A0;
-  extern void __cdecl _func_00110060(int, void *);
-  extern int __cdecl _func_0012F730(void *, int, void *);
+  extern unsigned char _D_003137C4[];
+  extern char _D_003135C0[];
+  extern int **_D_003135A0[];
+  extern void __cdecl _func_00110060(int *, void *);
+  extern int __cdecl _func_0012F730(void *, int *, void *);
   float values[4];
   unsigned int i;
-  int *obj;
+  unsigned char *out;
   char *buffer;
-  int result;
-  if (_D_003137D0 != 0xff) return 0;
+  if (_D_003137D0 != -1) return 0;
   _D_00313498 = _D_00307DB4 + _D_001D27B0;
-  _D_003137D0 = (unsigned char)param_1;
-  for (i = 0; i < 8; i++) {
-    obj = *(int **)((char *)&_D_003135A0 + i * 4);
-    buffer = (char *)&_D_003135C0 + i * 0x40;
-    _func_00110060(*obj, buffer);
-    result = _func_0012F730(values, *obj, buffer);
-    if (values[_D_003137D0] > *(float *)((char *)*obj + 0xc0 + _D_003137D0 * 4)) {
-      if (param_1 == 2) *((unsigned char *)&_D_003137C4 + i) = (unsigned char)i;
+  _D_003137D0 = (signed char)param_1;
+  out = _D_003137C4;
+  buffer = _D_003135C0;
+  i = 0;
+  do {
+    _func_00110060(*_D_003135A0[i], buffer);
+    _func_0012F730(values, *_D_003135A0[i], buffer);
+    if (values[_D_003137D0] > ((float *)((char *)*_D_003135A0[i] + 0xc0))[_D_003137D0]) {
+      if (param_1 != 2) *out = (unsigned char)i;
     } else if (param_1 != 0 && param_1 != 1) {
-      *((unsigned char *)&_D_003137C4 + i) = (unsigned char)i;
+      *out = (unsigned char)i;
     }
-  }
+    i++;
+    out++;
+    buffer += 0x40;
+  } while (out < _D_003137C4 + 8);
   return 1;
 }
 
@@ -157,22 +162,22 @@ void __cdecl _func_000AC0D0(unsigned char a, unsigned char b, unsigned char c, u
 
 void func_000AC150(void)
 {
-  int *func_0009C7A0(int, void *, int);
+  int *object_get_property(int, void *, int);
   void func_000AC0D0(int, int, int, int, int);
   extern int D_00308158;
   extern char D_001D82E0;
   extern float D_001D27B8, D_001D27B0, D_001D29F4;
   extern unsigned char D_003137D0;
 
-  if (*(float *)func_0009C7A0(D_00308158, &D_001D82E0, 0) > D_001D27B8) {
+  if (*(float *)object_get_property(D_00308158, &D_001D82E0, 0) > D_001D27B8) {
     func_000AC0D0(0, 1, 2, 5, 6);
     func_000AC0D0(0, 1, 2, 5, 6);
   }
-  if (*(float *)func_0009C7A0(D_00308158, &D_001D82E0, 0) > D_001D27B0) {
+  if (*(float *)object_get_property(D_00308158, &D_001D82E0, 0) > D_001D27B0) {
     func_000AC0D0(2, 1, 3, 5, 7);
     func_000AC0D0(2, 1, 3, 5, 7);
   }
-  if (*(float *)func_0009C7A0(D_00308158, &D_001D82E0, 0) > D_001D29F4) {
+  if (*(float *)object_get_property(D_00308158, &D_001D82E0, 0) > D_001D29F4) {
     func_000AC0D0(0, 2, 3, 6, 7);
     func_000AC0D0(0, 2, 3, 6, 7);
   }

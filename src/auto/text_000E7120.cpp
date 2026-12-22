@@ -278,7 +278,7 @@ void func_000E78A0(int param_1, int param_2, int param_3)
   int func_0012F250(...);
   char func_00112250(...);
   char func_00011D20(...);
-  int *func_0009C7A0(...);
+  int *object_get_property(...);
   int func_0001B520(...);
   __m128 dummy = _mm_setzero_ps();
   Slot *s = &D_00323B64[param_3];
@@ -329,7 +329,7 @@ void func_000E78A0(int param_1, int param_2, int param_3)
     if (func_00011D20(e) == 0) {
       e[0x174] = 1;
       *(int *)(e + 0x160) = param_1;
-      *(int *)(e + 0x168) = *func_0009C7A0(param_1, D_001DC4B0, 0);
+      *(int *)(e + 0x168) = *object_get_property(param_1, D_001DC4B0, 0);
       *(int *)(e + 0x178) = 1;
       *(float *)(e + 0x150) = m3[12];
       *(float *)(e + 0x154) = m3[13];

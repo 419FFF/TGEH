@@ -12,7 +12,7 @@ extern int D_001D967C;
 extern float D_001D27B8;
 struct Part { float f[9]; };
 struct Slot_BD9D0 { int a, b; int state; int f0c; int pad10[4]; int f20; int pad24[3]; };
-int func_0009C7A0(...);
+int object_get_property(...);
 int func_0005F310(...);
 int func_0005CCC0(...);
 int func_000B54A0(...);
@@ -103,7 +103,7 @@ void func_000BD9D0(void)
             if (D_00314C74 == 2) func_000F9C00(D_00308158, D_001D960C);
         }
     }
-    n = (int)*(float *)func_0009C7A0(D_00308158, &D_001D9578, 0);
+    n = (int)*(float *)object_get_property(D_00308158, &D_001D9578, 0);
     if (n < 3) {
         p = (int)&D_00314BB8[n];
         do {
@@ -117,7 +117,7 @@ void func_000BD9D0(void)
 
 void func_000BDCA0(void) {
  float f=(float)D_00314C74;
- int *p=(int *)func_0009C7A0(D_00308158,&D_001D9578,0);
+ int *p=(int *)object_get_property(D_00308158,&D_001D9578,0);
  *p=*(int *)&f;
  func_0005F310(0); func_0005CCC0(1); func_000B54A0(0); func_000B54B0(0);
 }
@@ -137,13 +137,13 @@ void func_000BDCF0(void) {
 void func_000BDD90(void) {
   unsigned int func_0013E3F4(...);
   func_000A3150(0,0);
-  float *p=(float *)func_0009C7A0(D_00308158,&D_001D967C,0);
+  float *p=(float *)object_get_property(D_00308158,&D_001D967C,0);
   float d = *(volatile float *)&D_001D27B8;
   float a = *p;
   if (d == a) return;
-  int *q=(int *)func_0009C7A0(D_00308158,&D_001D9578,0);
+  int *q=(int *)object_get_property(D_00308158,&D_001D9578,0);
   if (*q == 0x40400000) return;
-  float *v=(float *)func_0009C7A0(D_00308158,&D_001D9578,0);
+  float *v=(float *)object_get_property(D_00308158,&D_001D9578,0);
   unsigned int x=func_0013E3F4();
   if (x) func_000A3150(1,x);
 }
