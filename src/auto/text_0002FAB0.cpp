@@ -12,7 +12,7 @@ struct Vec3_2FAB0 {
  float x,y,z;
  Vec3_2FAB0() {}
  Vec3_2FAB0(const Vec3_2FAB0 &o) { x=o.x;y=o.y;z=o.z; }
- Vec3_2FAB0 &operator=(const Vec3_2FAB0 &o) { x=o.x;y=o.y;z=o.z;return *this; }
+ void operator=(const Vec3_2FAB0 &o) { x=o.x;y=o.y;z=o.z; }
 };
 static inline void set_path_2FAB0(char *s, Vec3_2FAB0 from, Vec3_2FAB0 to, float rate) {
  *(float *)(s+0x1e0)=0.0f;
@@ -256,11 +256,11 @@ void __cdecl _func_000303F0(int param_1, int *param_2)
   set_path_2FAB0((char *)param_2, *(Vec3_2FAB0 *)(param_1 + 0xf4), *(Vec3_2FAB0 *)(t + 0x54), 0.1f);
   param_2[0xc6] = 0;
   *((char *)param_2 + 0x314) = 1;
+  param_2[0x65] = D_00307DB4;
   param_2[0x5e] = 0;
   param_2[0x5c] = 0;
   param_2[0x5d] = -1;
   param_2[0x6e] = -1;
-  param_2[0x65] = D_00307DB4;
   *((char *)param_2 + 0x35c) = 1;
   param_2[0xd8] = 0;
   param_2[0x28] = 0;
