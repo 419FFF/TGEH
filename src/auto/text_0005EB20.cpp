@@ -41,7 +41,7 @@ void camera_update(char param_1)
   extern float D_001D333C;
   int func_0005D480(...);
   int func_00011CB0(...);
-  extern char D_002EEF30[];
+  extern char g_cameraMatrix[];
   int func_001105E0(...);
   extern int D_00313B60;
   extern int D_00307D08;
@@ -158,13 +158,13 @@ void camera_update(char param_1)
   d[0] = g_cameraPosition - g_cameraLookAt;
   d[1] = D_002EEF10 - D_002EEE78;
   if (func_0012E9B0(d) < (D_002EEF0C - D_002EEE74) * D_001D333C) {
-    func_00011CB0(m1, D_002EEF30);
+    func_00011CB0(m1, g_cameraMatrix);
     m1[12] = g_cameraPosition;
     m1[13] = D_002EEF0C;
     m1[14] = D_002EEF10;
   } else {
     func_0005D480(m1, &g_cameraLookAt, &g_cameraPosition);
-    func_00011CB0(D_002EEF30, m1);
+    func_00011CB0(g_cameraMatrix, m1);
   }
   func_001105E0(D_00313B60, m1, 1);
   if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313B64 * 0x18) == 0)
