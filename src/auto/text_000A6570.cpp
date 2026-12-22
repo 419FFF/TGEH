@@ -347,6 +347,12 @@ void func_000A6DC0(void)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
+extern int D_00312B08;
+void func_00064460(int font, float y);
+static __forceinline void set_font_y(int font, float y) { func_00064460(font, y); }
+static __forceinline void set_text_y(float y) { func_00064460(D_00312B08, y); }
+static __forceinline int text_font(void) { return D_00312B08; }
+
 static __declspec(noinline) void func_000A6F80(unsigned int state)
 {
   extern int D_00312C40;
@@ -380,11 +386,8 @@ void func_000A7030(void)
   extern char D_001D76B0[], D_001D76A8[], D_001D76A4[], D_001D7698[], D_001D7688[], D_001D7678[], D_001D7668[], D_001D7660[], D_001D572C[];
   extern float D_001D2BF8, D_001D7600;
   void func_000ECF20(char *);
-  void func_00120B80(unsigned int *, int);
-  void func_000A6DC0(void);
+  void func_00120B80(float *, int);
   int get_localized_string(char *);
-  void func_000A6CE0(int, float, float, float);
-  void func_000A6C20(char *);
   void func_000727F0(void);
   int func_0013E469(char *, const char *, ...);
   float func_00121A30(char *);
@@ -393,8 +396,7 @@ void func_000A7030(void)
   void func_0006E960(void);
   void func_00120BA0(void);
   extern int D_00312C80[], D_00312CB0[];
-  void func_000A6B90(int *, float, float, float, float);
-  unsigned int color[4];
+  float color[4];
   char text[128];
 
   switch (D_00312C40) {
@@ -418,34 +420,35 @@ void func_000A7030(void)
     func_000A6F80(D_00312C44);
     return;
   }
-  color[0] = 0;
-  color[1] = 0;
-  color[2] = 0;
-  color[3] = 0x3f800000;
+  color[0] = 0.0f;
+  color[1] = 0.0f;
+  color[2] = 0.0f;
+  color[3] = 1.0f;
   func_00120B80(color, 0);
   switch (D_00312C40) {
   case 3:
-    func_000A6B90(D_00312C80, 0.0f, 0.0f, 640.0f, 480.0f);
+    func_000A6B90(0.0f, 0.0f, 640.0f, 480.0f, D_00312C80);
     break;
   case 4:
     func_000A6DC0();
     break;
   case 6:
-    func_000A6B90(D_00312CB0, 0.0f, 0.0f, 640.0f, 480.0f);
+    func_000A6B90(0.0f, 0.0f, 640.0f, 480.0f, D_00312CB0);
     func_000A6CE0(get_localized_string(D_001D7698), 40.0f, 340.0f, 1.0f);
     break;
   case 7:
-    func_000A6C20(D_001D7688);
+    func_000A6C20((int)D_001D7688);
     break;
-  case 12: case 13: case 14: case 16: case 17: {
+  case 12: case 13: case 14: case 16: case 17:
     func_0013E469(text, D_001D7660, get_localized_string(D_001D7668), get_localized_string(D_001D7678));
-    func_000A6C20(text);
-    float width = func_00121A30(D_001D572C);
-    int font = D_00312B08;
-    _ReadWriteBarrier();
-    func_00064460(font, D_001D7600 + D_001D2BF8 * (long double)width);
+    func_000A6C20((int)text);
+    {
+      float width = func_00121A30(D_001D572C);
+      int font = D_00312B08;
+      _ReadWriteBarrier();
+      func_00064460(font, width * 2.5f + 200.0f);
+    }
     break;
-  }
   case 10:
     func_000727F0();
     // fall through
