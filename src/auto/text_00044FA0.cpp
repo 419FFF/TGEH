@@ -56,9 +56,9 @@ void __cdecl _func_00044FA0(char *p)
 
 void func_000450D0(void)
 {
-  extern undefined4 D_002EEAF0;
+  extern char *D_002EEAF0;
   int func_00044FA0(...);
-  if (*(char *)(D_002EEAF0 + 0x15) == 'F') {
+  if (D_002EEAF0[0x15] == 'F') {
     func_00044FA0(D_002EEAF0);
   }
   return;
