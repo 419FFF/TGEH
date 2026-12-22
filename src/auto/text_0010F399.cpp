@@ -281,7 +281,7 @@ void func_0010FC60(int param_1)
       }
     }
   }
-  *(char *)(param_1 + 0x20) &= 0xfd;
+  *(unsigned short *)(param_1 + 0x20) &= ~2;
 }
 
 int _func_0010FDA0(int param_1, int param_2, int param_3)
