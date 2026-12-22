@@ -87,7 +87,7 @@ extern void _func_001100A0(int, void *);
 extern void _func_0012F7A0(void *, int);
 extern int _func_00046900(int, int, void *, int);
 extern int _func_00045F80(int, void *);
-unsigned char _func_0004D210(int unused, int obj) {
+unsigned char chase_enemy_can_reach_player(int unused, int obj) {
     int *at40 = (int *)(obj + 0x40);
     _func_00045CC0(*(int *)(obj + 0x3c), (int)at40);
     _func_00045D00(*(int *)(obj + 0x3c), (int)at40);
@@ -121,7 +121,7 @@ void chase_enemy_update(int p)
   int func_00047960(...);
   float func_00131760(...);
   int func_000A22B0(...);
-  char func_0004D210(...);
+  char chase_enemy_can_reach_player(...);
   int func_00046F90(...);
   int func_000A2370(...);
   char func_000471B0(...);
@@ -163,7 +163,7 @@ void chase_enemy_update(int p)
     *(float *)&s[11] = (func_00131760() + D_001D27B0) * 20.0f;
     *s = 1;
   case 1:
-    if ((r & 3) != 0 && func_0004D210(p, s) != 0) {
+    if ((r & 3) != 0 && chase_enemy_can_reach_player(p, s) != 0) {
       *(undefined4 *)(s[0xf] + 0x600) = 0;
       pv = (uint *)s[6];
       func_000A22B0(p + 100, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
@@ -192,7 +192,7 @@ void chase_enemy_update(int p)
       *s = 0xc;
     }
     if (func_000492F0(s[0xf], s + 0x10, s + 0x13) == 0) break;
-    if (func_0004D210(p, s) != 0) {
+    if (chase_enemy_can_reach_player(p, s) != 0) {
       func_00046F90(s[0xf], *(int *)s[3], D_001E461C, 0x44480000, 0x3f000000, 0);
       u = (uint)func_000A2310(p + 100);
       pv = (uint *)s[1];
