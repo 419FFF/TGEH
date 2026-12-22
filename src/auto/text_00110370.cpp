@@ -84,6 +84,21 @@ extern "C" void func_00110550(int a, char *p, int c)
   func_0010F930(p);
 }
 #pragma optimize("", on)
+
+/* Same original file as func_0010F930 (text_0010F399.cpp): the caller below relies on the
+   registers it leaves alone, so its body has to be visible here. */
+struct Link_0010F930 { struct Node_0010F930 *node; int f4; int f8; Link_0010F930 *next; };
+struct Node_0010F930 { unsigned char pad0[0x20]; unsigned short flags; unsigned char pad22[6]; Link_0010F930 *children; };
+static void func_0010F930(Node_0010F930 *node)
+{
+    for (Link_0010F930 *it = node->children; it != 0; it = it->next) {
+        if ((it->node->flags & 2) == 0) {
+            it->node->flags |= 2;
+            func_0010F930(it->node);
+        }
+    }
+}
+
 void func_001105E0(S_1105E0 *obj, unsigned int *param_2, char param_3)
 {
     extern int D_003291C0, D_00329238;
