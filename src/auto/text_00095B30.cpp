@@ -13,6 +13,7 @@
 
 #pragma optimize("y", on)
 
+#pragma optimize("y", on)
 void _func_00095B30(int p) {
  struct Object { int pad0[4]; int state; int pad14[16]; int next; };
  struct Entry { int pad0[10]; Object *object; int pad2c; };
@@ -27,7 +28,7 @@ void _func_00095B30(int p) {
   if(group) {
    int k=0;
    for(unsigned int j=0;j<group->count;j++) {
-    if(*(Object*volatile*)&group->entries[j].object) {
+    if(group->entries[j].object) {
      sa[k]=group->entries[j].object->next;
      sb[k]=group->entries[j].object->state;
      group->entries[j].object->next=0;
@@ -42,7 +43,7 @@ void _func_00095B30(int p) {
   if(group) {
    int k=0;
    for(unsigned int j=0;j<group->count;j++) {
-    if(*(Object*volatile*)&group->entries[j].object) {
+    if(group->entries[j].object) {
      group->entries[j].object->next=sa[k];
      group->entries[j].object->state=sb[k];
      k++;
