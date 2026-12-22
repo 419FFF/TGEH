@@ -1,8 +1,8 @@
-/* _func_0001E550: the closest attempt so far, 83.6% match, by autopilot; it belongs in src/auto/text_0001E550.cpp */
+/* _func_0001E550: the closest attempt so far, 90.1% match, by autopilot; it belongs in src/auto/text_0001E550.cpp */
 
 void func_0001E550(int param_1)
 {
-  int func_00116A90(...);
+  char *func_00116A90(int, int, int);
   int func_0004FA80(...);
   int func_0013E3F4(...);
   int func_00048720(...);
@@ -32,7 +32,7 @@ void func_0001E550(int param_1)
   byte bVar8;
   
   bVar8 = 0;
-  puVar3 = (undefined4 *)func_00116A90(0x28c,1,1);
+  puVar3 = (undefined4 *)func_00116A90((int)(0x28c), (int)(1), (int)(1));
   *(undefined4 **)(param_1 + 0x110) = puVar3;
   puVar7 = puVar3;
   for (iVar6 = 0xa3; iVar6 != 0; iVar6 = iVar6 + -1) {

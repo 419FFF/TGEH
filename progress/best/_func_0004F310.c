@@ -1,4 +1,4 @@
-/* _func_0004F310: the closest attempt so far, 65.7% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0004EA60.cpp */
+/* _func_0004F310: the closest attempt so far, 66.7% match, by x87-sweep; it belongs in src/auto/text_0004EA60.cpp */
 
 void func_0004F310(int obj, int *st)
 {

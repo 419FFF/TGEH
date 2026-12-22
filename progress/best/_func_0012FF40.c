@@ -1,4 +1,4 @@
-/* _func_0012FF40: the closest attempt so far, 61.3% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_0012FF40.cpp */
+/* _func_0012FF40: the closest attempt so far, 62.4% match, by x87-sweep; it belongs in src/auto/text_0012FF40.cpp */
 
 bool _func_0012FF40(float *out, void *src)
 {

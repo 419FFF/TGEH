@@ -1,4 +1,4 @@
-/* _func_001224D0: the closest attempt so far, 93.8% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_00121DB0.cpp */
+/* _func_001224D0: the closest attempt so far, 94.9% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_00121DB0.cpp */
 
 unsigned char func_001224D0(int p0,int p1,int p2,int p3) {
  void __fastcall func_00068D10(int,void *); void __fastcall func_00122470(void *,int);

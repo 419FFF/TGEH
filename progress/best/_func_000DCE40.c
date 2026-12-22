@@ -1,4 +1,4 @@
-/* _func_000DCE40: the closest attempt so far, 20.0% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_000DCD80.cpp */
+/* _func_000DCE40: the closest attempt so far, 62.6% match, by x87-sweep; it belongs in src/auto/text_000DCD80.cpp */
 
 void func_000DCE40(void)
 {

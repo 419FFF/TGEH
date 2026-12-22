@@ -1,4 +1,4 @@
-/* _func_0012EA00: the closest attempt so far, 90.5% match, by deep-permuter; it belongs in src/auto/text_0012DFD0.cpp */
+/* _func_0012EA00: the closest attempt so far, 95.2% match, by x87-sweep; it belongs in src/auto/text_0012DFD0.cpp */
 
 void func_0012EA00(float *p)
 {

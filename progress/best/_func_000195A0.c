@@ -1,4 +1,4 @@
-/* _func_000195A0: the closest attempt so far, 36.1% match, by autopilot; it belongs in src/auto/text_000195A0.cpp */
+/* _func_000195A0: the closest attempt so far, 39.7% match, by autopilot; it belongs in src/auto/text_000195A0.cpp */
 
 void func_000195A0(int param_1)
 {
@@ -11,7 +11,7 @@ void func_000195A0(int param_1)
   int func_00103210(...);
   extern undefined4 D_00307DB4;
   extern undefined4 D_001D27B0;
-  extern undefined4 D_001D27B8;
+  extern float D_001D27B8;
   extern undefined4 D_001D2D4C;
   extern undefined4 D_001E461C;
   extern undefined4 D_001D27EC;
@@ -23,20 +23,20 @@ void func_000195A0(int param_1)
   int func_0012F120(...);
   int func_0012FD80(...);
   extern undefined4 D_00307DD8;
-  int func_00110060(...);
+  void func_00110060(int, float *);
   int func_0012F890(...);
   int func_0010FF70(...);
   int func_0012ECA0(...);
-  int func_0012FC50(...);
+  void func_0012FC50(float *, float);
   int func_0012E650(...);
   int func_0012F2E0(...);
   int func_0012E590(...);
-  int func_0012FCF0(...);
+  void func_0012FCF0(float *, float);
   int func_0012F7A0(...);
-  int func_001105E0(...);
+  void func_001105E0(int, const float *, int);
   int func_0012F250(...);
-  float func_0012EA60(...);
-  int func_0012EE00(...);
+  float func_0012EA60(float *);
+  void func_0012EE00(float *, const float *, const float *);
   float fVar1;
   float fVar2;
   int iVar3;
@@ -202,7 +202,7 @@ LAB_00002520:
   fVar2 = local_25c;
   func_0012FD80(local_1d0,local_25c);
   if (D_00307DD8 == *(int *)(param_1 + 0x114)) {
-    func_00110060(*(undefined4 *)(D_00307DF8 + 0x2c),local_190);
+    func_00110060((int)(*(undefined4 *)(D_00307DF8 + 0x2c)), (float *)(local_190));
     func_001100A0(*(undefined4 *)(param_1 + 0x114),&local_25c);
     func_0012F890(local_160,local_25c);
   }
@@ -219,7 +219,7 @@ LAB_00002520:
   func_0010FF70(iVar3,local_250);
   func_0012F120(local_1d0);
   if (local_254 != D_001D27B8) {
-    func_0012FC50(local_1d0,-(local_254 / *(float *)(param_1 + 300)));
+    func_0012FC50((float *)(local_1d0), -(local_254 / *(float *)(param_1 + 300)));
   }
   func_0012F120(local_250);
   func_0012E650(local_220,*(int *)(param_1 + 0x118) + 0xc0);
@@ -227,7 +227,7 @@ LAB_00002520:
   func_0012E590(local_220,*(int *)(param_1 + 0x118) + 0xc0);
   func_0010FF70(*(undefined4 *)(param_1 + 0x118),local_250);
   func_0012F120(local_1d0);
-  func_0012FCF0(local_1d0,fVar2);
+  func_0012FCF0((float *)(local_1d0), fVar2);
   func_0012F120(local_250);
   func_0012E650(local_220,*(int *)(param_1 + 0x11c) + 0xc0);
   func_0012F2E0(local_250,local_1d0);
@@ -236,7 +236,7 @@ LAB_00002520:
   if (D_00307DD8 == *(int *)(param_1 + 0x114)) {
     func_001100A0(*(int *)(param_1 + 0x114),&local_25c);
     func_0012F7A0(local_160,local_25c);
-    func_001105E0(*(undefined4 *)(D_00307DF8 + 0x2c),local_190,1);
+    func_001105E0((int)(*(undefined4 *)(D_00307DF8 + 0x2c)), (const float *)(local_190), (int)(1));
   }
   if (D_003080FC == param_1) {
     func_001100A0(*(undefined4 *)(param_1 + 0x11c),&local_25c);
@@ -245,10 +245,10 @@ LAB_00002520:
     local_1fc = 0x3f800000;
     local_1f8 = 0;
     local_1ec = 0;
-    func_0012EA60(local_1f0);
-    func_0012EE00(local_210,&local_200,local_1f0);
-    func_0012EA60(local_210);
-    func_001105E0(*(undefined4 *)(D_00307DF8 + 0x2c),local_210,0);
+    func_0012EA60((float *)(local_1f0));
+    func_0012EE00((float *)(local_210), (const float *)(&local_200), (const float *)(local_1f0));
+    func_0012EA60((float *)(local_210));
+    func_001105E0((int)(*(undefined4 *)(D_00307DF8 + 0x2c)), (const float *)(local_210), (int)(0));
   }
   return;
 }

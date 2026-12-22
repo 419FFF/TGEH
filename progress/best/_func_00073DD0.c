@@ -1,4 +1,4 @@
-/* _func_00073DD0: the closest attempt so far, 92.8% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000737F0.cpp */
+/* _func_00073DD0: the closest attempt so far, 92.8% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000727F0.cpp */
 
 void func_00073DD0(void) {
  extern int D_002FA574,D_002FA544,D_002FA380[]; extern unsigned char D_002FA3D8[];

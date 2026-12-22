@@ -1,4 +1,4 @@
-/* _func_0011F980: the closest attempt so far, 82.2% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0011F5B0.cpp */
+/* _func_0011F980: the closest attempt so far, 83.3% match, by x87-sweep; it belongs in src/auto/text_0011F5B0.cpp */
 
 unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
 {

@@ -1,4 +1,4 @@
-/* _func_000D13B0: the closest attempt so far, 66.9% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_000D1220.cpp */
+/* _func_000D13B0: the closest attempt so far, 83.6% match, by x87-sweep; it belongs in src/auto/text_000D1220.cpp */
 
 void _func_000D13B0(void)
 {

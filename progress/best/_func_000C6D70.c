@@ -1,4 +1,4 @@
-/* _func_000C6D70: the closest attempt so far, 92.3% match, by deep-permuter; it belongs in src/auto/text_000C6D70.cpp */
+/* _func_000C6D70: the closest attempt so far, 92.4% match, by x87-sweep; it belongs in src/auto/text_000C6D70.cpp */
 
 void func_000C6D70(void)
 {

@@ -1,4 +1,4 @@
-/* _func_00018200: the closest attempt so far, 49.9% match, by deep-permuter; it belongs in src/auto/text_00017A20.cpp */
+/* _func_00018200: the closest attempt so far, 51.6% match, by autopilot; it belongs in src/auto/text_00017A20.cpp */
 
 void func_00018200(int param_1)
 {
@@ -11,18 +11,18 @@ void func_00018200(int param_1)
   extern undefined D_001D2C70;
   int func_0007E470(...);
   int func_00047960(...);
-  extern undefined4 D_001D27B8;
-  int func_00131210(...);
+  extern float D_001D27B8;
+  float func_00131210(float);
   extern undefined4 D_001D27B0;
   extern undefined4 D_001D2C6C;
   extern float D_001D2C00;
   extern undefined4 D_001D2BF4;
   int func_0012F120(...);
-  int func_0012FCF0(...);
+  void func_0012FCF0(float *, float);
   extern float D_001D2BFC;
   int func_001155F0(...);
-  int func_000A1D10(...);
-  int func_00110060(...);
+  int func_000A1D10(int, int, unsigned int, ...);
+  void func_00110060(int, float *);
   float func_000A1EE0(...);
   extern undefined4 D_001D2C68;
   int func_00115170(...);
@@ -33,7 +33,7 @@ void func_00018200(int param_1)
   extern undefined4 D_0030809C;
   int func_000F8F40(...);
   int func_00110480(...);
-  int func_001105E0(...);
+  void func_001105E0(int, const float *, int);
   int func_00110000(...);
   int func_00110330(...);
   int func_000F8FA0(...);
@@ -114,7 +114,7 @@ void func_00018200(int param_1)
           piVar1[10] = (int)(float)((longdouble)(float)piVar1[10] - lVar9);
         }
         func_0012F120(local_110);
-        func_0012FCF0(local_110,(float)piVar1[10] * D_001D2BFC);
+        func_0012FCF0((float *)(local_110), (float)piVar1[10] * D_001D2BFC);
         piVar8 = piVar1 + 0xd;
         local_134 = 7.00649e-45;
         do {
@@ -131,7 +131,7 @@ void func_00018200(int param_1)
     }
     break;
   case 2:
-    func_00110060(*(undefined4 *)(param_1 + 0x2c),local_90);
+    func_00110060((int)(*(undefined4 *)(param_1 + 0x2c)), (float *)(local_90));
     if (*(char *)((int)piVar1 + 0x49) == '\0') {
       lVar9 = (longdouble)func_000A1EE0(*(undefined4 *)(param_1 + 0x84));
       if ((longdouble)D_001D2C68 <= lVar9) {
@@ -155,8 +155,8 @@ void func_00018200(int param_1)
           func_00110420(*(undefined4 *)(iVar6 + 0x2c),D_0030809C);
           iVar7 = func_000F8F40(*(undefined4 *)(param_1 + 0x2c));
           func_00110480(*(undefined4 *)(iVar7 + 0xe0),*(undefined4 *)(iVar6 + 0x2c),8);
-          func_00110060(*(undefined4 *)(param_1 + 0x2c),local_50);
-          func_001105E0(*(undefined4 *)(iVar6 + 0x2c),local_110,0);
+          func_00110060((int)(*(undefined4 *)(param_1 + 0x2c)), (float *)(local_50));
+          func_001105E0((int)(*(undefined4 *)(iVar6 + 0x2c)), (const float *)(local_110), (int)(0));
           func_00110000(*(undefined4 *)(iVar6 + 0x2c));
           func_00110330(*(undefined4 *)(iVar6 + 0x2c),1);
           func_000F8FA0(iVar6);
@@ -203,7 +203,7 @@ void func_00018200(int param_1)
     }
     piVar1[10] = (int)(float)lVar9;
     func_0012F120(local_d0);
-    func_0012FCF0(local_d0,(float)piVar1[10] * D_001D2BFC);
+    func_0012FCF0((float *)(local_d0), (float)piVar1[10] * D_001D2BFC);
     piVar8 = piVar1 + 0xd;
     local_134 = 7.00649e-45;
     do {

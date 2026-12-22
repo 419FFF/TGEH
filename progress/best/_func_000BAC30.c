@@ -1,4 +1,4 @@
-/* _func_000BAC30: the closest attempt so far, 84.8% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_000BA200.cpp */
+/* _func_000BAC30: the closest attempt so far, 86.2% match, by x87-sweep; it belongs in src/auto/text_000BA200.cpp */
 
 void func_000BAC30(int param_1)
 {

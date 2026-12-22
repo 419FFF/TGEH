@@ -1,4 +1,4 @@
-/* _func_000F3890: the closest attempt so far, 67.9% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_000F3230.cpp */
+/* _func_000F3890: the closest attempt so far, 79.1% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_000F3230.cpp */
 
 void _func_000F3890(void)
 {

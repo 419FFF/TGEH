@@ -1,4 +1,4 @@
-/* _func_00068F90: the closest attempt so far, 71.3% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_00068AC0.cpp */
+/* _func_00068F90: the closest attempt so far, 72.3% match, by x87-sweep; it belongs in src/auto/text_00068AC0.cpp */
 
 void func_00068F90(float *p, float *v, char *hit)
 {

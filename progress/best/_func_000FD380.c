@@ -1,4 +1,4 @@
-/* _func_000FD380: the closest attempt so far, 82.2% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000FC6C0.cpp */
+/* _func_000FD380: the closest attempt so far, 84.0% match, by x87-sweep; it belongs in src/auto/text_000FC6C0.cpp */
 
 unsigned char func_000FD380(int unused, float **msg)
 {

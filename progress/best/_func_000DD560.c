@@ -1,4 +1,4 @@
-/* _func_000DD560: the closest attempt so far, 84.0% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000DCD80.cpp */
+/* _func_000DD560: the closest attempt so far, 89.4% match, by x87-sweep; it belongs in src/auto/text_000DCD80.cpp */
 
 void func_000DD560(int *self)
 {

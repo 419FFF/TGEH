@@ -1,4 +1,4 @@
-/* _func_00147986@16: the closest attempt so far, 95.6% match, by permuter; it belongs in src/auto/text_001473F4.cpp */
+/* _func_00147986@16: the closest attempt so far, 96.9% match, by claude-sonnet-5-6-low-12; it belongs in src/auto/text_001473F4.cpp */
 
 int __stdcall func_00147986(unsigned char *src, int len, int used, int max)
 {
@@ -34,8 +34,7 @@ int __stdcall func_00147986(unsigned char *src, int len, int used, int max)
     used = 0;
     do
     {
-      unsigned int c = *p;
-      int extra = (unsigned short) ((short) D_002E99D0[c]);
+      int extra = (unsigned short) ((short) D_002E99D0[*p]);
       unsigned int v = 0;
       if (((p + extra) - src) > len)
       {
@@ -44,9 +43,9 @@ int __stdcall func_00147986(unsigned char *src, int len, int used, int max)
       switch (extra)
       {
         case 5:
+          v += *p;
           p++;
           used++;
-          v = ((((((((((c & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF;
           v <<= 6;
 
         case 4:

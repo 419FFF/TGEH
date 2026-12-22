@@ -1,3 +1,0 @@
-/* _func_000E6CD0: the closest attempt so far, 99.9% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_000E61A0.cpp */
-
-void func_000E6CD0(void) { extern int * volatile D_00307DF8; extern int D_00313B34, D_00307D08; extern float D_001D27B8; int func_00110060(int,void*); int func_0012FE20(void*,int,int,int); int func_001105E0(int,void*,int); __declspec(align(16)) char buf[64]; func_00110060(D_00307DF8[0x2c/4],buf); if(*(float*)(*(int*)(D_00307D08+0x10)+D_00313B34*0x18)>D_001D27B8)func_0012FE20(buf,0,0,0); if(*(float*)(*(int*)(D_00307D08+0x10)+D_00313B34*0x18)<D_001D27B8)func_0012FE20(buf,0,0x40490fdb,0); func_001105E0(D_00307DF8[0x2c/4],buf,0); }

@@ -1,4 +1,4 @@
-/* _func_00145125: the closest attempt so far, 90.0% match, by deep-permuter; it belongs in src/auto/text_00144678.cpp */
+/* _func_00145125: the closest attempt so far, 92.5% match, by deep-permuter; it belongs in src/auto/text_00144678.cpp */
 
 int _func_00145125(int index, int arg1, int arg2)
 {

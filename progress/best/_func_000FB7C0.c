@@ -1,4 +1,4 @@
-/* _func_000FB7C0: the closest attempt so far, 83.5% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_000FB670.cpp */
+/* _func_000FB7C0: the closest attempt so far, 88.4% match, by x87-sweep; it belongs in src/auto/text_000FB670.cpp */
 
 unsigned char func_000FB7C0(int param_1, int *param_2)
 {

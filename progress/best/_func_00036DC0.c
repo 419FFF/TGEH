@@ -1,4 +1,4 @@
-/* _func_00036DC0: the closest attempt so far, 89.2% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_00036370.cpp */
+/* _func_00036DC0: the closest attempt so far, 89.4% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_00036370.cpp */
 
 void func_00036DC0(int a,int* p){
 __m128 dummy=_mm_setzero_ps(); float ratio; int v[3]; int work[88]; float old;
