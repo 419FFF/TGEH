@@ -144,6 +144,7 @@ int __stdcall func_0010A6EB(char *path, int a1, int flags, int a3)
   HalReturnToFirmware(2);
   return 0;
 }
+#pragma intrinsic(strlen)
 int func_0010A86C(void)
 {
   extern char *D_00010118;
@@ -175,34 +176,28 @@ int func_0010A86C(void)
     } else {
       nm = name;
     }
-    {
-      char *q = nm;
-      while (*q++) ;
-      len = q - (nm + 1);
-    }
+    len = strlen(nm);
     if (__imp__XeImageFileName->Length > (unsigned)len) {
       if (func_0013F294(__imp__XeImageFileName->Buffer, nm, len) == 0) {
         len++;
         func_0013F170(bufD, __imp__XeImageFileName->Buffer + len, __imp__XeImageFileName->Length - len);
         bufD[__imp__XeImageFileName->Length - len] = 0;
-        if (func_0013F116(bufC, 0x168, D_001DED74, D_001DED7C, bufD) < 0) return 0;
+        if (func_0013F116(bufC, 0x168, D_001DED74, D_001DED7C, bufD) < 0) goto done;
         if (func_0010A569(bufD, tid, *(int *)(D_00010118 + 0xac), 0) >= 0) {
           func_0010A6EB(bufC, n != -1 ? bufA : 0, 0, n);
         }
       }
     }
     if (r != 0) {
-      char *q = nm;
-      while (*q++) ;
-      as.len = as.max = (unsigned short)(q - (nm + 1));
+      as.max = as.len = (unsigned short)strlen(nm);
       as.buf = nm;
       __imp__IoDeleteSymbolicLink(D_001E62C8);
       __imp__IoCreateSymbolicLink(D_001E62C8, &as);
     }
+  done:;
   }
   return 0;
 }
-
 int __stdcall func_0010A9D1(const char *a, const char *b)
 {
   int __stdcall func_0010C2B9(int, const char *, int, const char *, int);
