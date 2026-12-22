@@ -400,7 +400,7 @@ void func_0013A700(int param_1)
     if (*(int *)(param_1 + 0x78) != 0) {
       lVar4 = lVar4 * (double)*(float *)(*(int *)(param_1 + 0x78) + 0x18);
     }
-    func_0013A120((float)(lVar4 * (double)*(float *)(param_1 + 0x6c)));
+    _func_0013A120((S960 *)param_1, (float)(lVar4 * (double)*(float *)(param_1 + 0x6c)));
     func_0012E8C0(D_00332B30, local_18);
     if (*(float *)(param_1 + 0x74) == D_001D27B8) {
       lVar4 = (double)D_001D27B0;
