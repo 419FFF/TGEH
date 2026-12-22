@@ -39,7 +39,7 @@ static __declspec(noinline) void func_000E9970(Mover *s)
   switch (s->state) {
   case 1:
     if (s->timer > 0.1f) s->state = 2;
-    return;
+    break;
   case 3:
     if (s->timer > 0.1f && D_00323E8C != 4) {
       func_00110060(*(int *)(D_00323E88 + 0x2c), m);
@@ -47,65 +47,86 @@ static __declspec(noinline) void func_000E9970(Mover *s)
       d = m[13] - n[13] - 50.0f;
       if (d > 0.0f && d < 100.0f) {
         D_00323E8C = 4;
-        d = d * 0.01f * 1.3089969f;
+        d *= 0.01f;
+        d *= 1.3089969f;
         speed = random_from(5000.0f, 2500.0f);
         D_00323E94 = func_00131250(d) * speed;
         speed = random_from(2000.0f, 1000.0f);
         D_00323E98 = func_00131230(d) * speed;
         s->state = 4;
       }
+      return;
     }
-    return;
+    break;
   case 4:
     if (s->timer > 1.0f) s->state = 5;
-    return;
+    break;
   }
 }
 
-static __declspec(noinline) void func_000E9AE0(int *p)
+static __declspec(noinline) void func_000E9AE0(int *mover)
 {
- extern float D_001E461C, D_001D4EB0, D_001D2B98, D_00323ED4, D_00323E68, D_001D27B0, D_001D27F8, D_00323ECC, D_00323ED0, D_00323E6C, D_00323E74, D_00323ED8, D_00323EDC;
- extern int D_00323EAC;
- void func_00110060(...); void func_001105E0(...);
- float *f = (float *)p;
- __declspec(align(16)) float m[16];
- float n[16];
- f[2] = D_001E461C + f[2];
- switch(p[1]) {
- case 1:
- p[1]=2; p[2]=0;p[3]=0;p[4]=0;*(int*)&D_00323ED8=0; return;
- case 2:
- f[3]+=D_001E461C*D_001D4EB0;
- f[4]-=D_001E461C*D_001D2B98;
- func_00110060(*(int*)(p[0]+0x2c),m);
- func_00110060(*(int*)(D_00323EAC+0x2c),n);
- m[12]+=D_00323ED4*f[3]*D_001E461C;
- m[13]+=D_001E461C*f[4];
- m[14]+=D_00323E68*f[3]*D_001E461C;
- func_001105E0(*(int*)(p[0]+0x2c),m,1);
- if(f[2]>D_001D27B0) {p[1]=3; f[2]=0.0f;}
- return;
- case 3:
- f[4]-=D_001E461C*D_001D4EB0;
- func_00110060(*(int*)(p[0]+0x2c),m);
- func_00110060(*(int*)(D_00323EAC+0x2c),n);
- m[13]+=D_001E461C*f[4];
- if(m[13]<n[13]) {m[13]=n[13];p[1]=5;f[2]=0.0f;}
- func_001105E0(*(int*)(p[0]+0x2c),m,1); return;
- case 4:
- f[4]-=D_001E461C*D_001D27F8;
- func_00110060(*(int*)(p[0]+0x2c),m);
- func_00110060(*(int*)(D_00323EAC+0x2c),n);
- m[12]+=D_00323ECC*f[3]*D_001E461C;
- m[13]+=D_001E461C*f[4];
- m[14]+=D_00323ED0*f[3]*D_001E461C;
- D_00323E6C+=D_00323ECC*f[3]*D_001E461C;
- D_00323E74+=D_00323ED0*f[3]*D_001E461C;
- D_00323ED8+=D_001E461C*f[3];
- if(D_00323ED8>D_00323EDC) D_00323EDC=D_00323ED8;
- if(m[13]<n[13]) {m[13]=n[13];p[1]=5;f[2]=0.0f;}
- func_001105E0(*(int*)(p[0]+0x2c),m,1);return;
- }
+  extern float D_001E461C, D_00323ED4, D_00323E68, D_00323ECC, D_00323ED0, D_00323E6C, D_00323E74, D_00323ED8, D_00323EDC;
+  extern int D_00323EAC;
+  void func_00110060(int, float *);
+  void func_001105E0(int, float *, int);
+  Mover *p = (Mover *)mover;
+  __declspec(align(16)) float m[16];
+  __declspec(align(16)) float n[16];
+  p->timer = D_001E461C + p->timer;
+  switch (p->state) {
+  case 1:
+    p->state = 2;
+    p->timer = 0.0f;
+    p->vx = 0.0f;
+    p->vy = 0.0f;
+    D_00323ED8 = 0.0f;
+    return;
+  case 2:
+    p->vx += D_001E461C * 400.0f;
+    p->vy -= D_001E461C * 300.0f;
+    func_00110060(*(int *)(p->obj + 0x2c), m);
+    func_00110060(*(int *)(D_00323EAC + 0x2c), n);
+    m[12] += D_00323ED4 * p->vx * D_001E461C;
+    m[13] += D_001E461C * p->vy;
+    m[14] += D_00323E68 * p->vx * D_001E461C;
+    func_001105E0(*(int *)(p->obj + 0x2c), m, 1);
+    if (p->timer > 1.0f) {
+      p->state = 3;
+      p->timer = 0.0f;
+    }
+    return;
+  case 3:
+    p->vy -= D_001E461C * 400.0f;
+    func_00110060(*(int *)(p->obj + 0x2c), m);
+    func_00110060(*(int *)(D_00323EAC + 0x2c), n);
+    m[13] += D_001E461C * p->vy;
+    if (m[13] < n[13]) {
+      m[13] = n[13];
+      p->state = 5;
+      p->timer = 0.0f;
+    }
+    func_001105E0(*(int *)(p->obj + 0x2c), m, 1);
+    return;
+  case 4:
+    p->vy -= D_001E461C * 1000.0f;
+    func_00110060(*(int *)(p->obj + 0x2c), m);
+    func_00110060(*(int *)(D_00323EAC + 0x2c), n);
+    m[12] += D_00323ECC * p->vx * D_001E461C;
+    m[13] += D_001E461C * p->vy;
+    m[14] += D_00323ED0 * p->vx * D_001E461C;
+    D_00323E6C += D_00323ECC * p->vx * D_001E461C;
+    D_00323E74 += D_00323ED0 * p->vx * D_001E461C;
+    D_00323ED8 += D_001E461C * p->vx;
+    if (D_00323ED8 > D_00323EDC) D_00323EDC = D_00323ED8;
+    if (m[13] < n[13]) {
+      m[13] = n[13];
+      p->state = 5;
+      p->timer = 0.0f;
+    }
+    func_001105E0(*(int *)(p->obj + 0x2c), m, 1);
+    return;
+  }
 }
 
 void func_000E9D90(void)
@@ -183,8 +204,8 @@ void func_000E9D90(void)
   world[14] = D_00323E74;
   float size[3];
   size[0] = 1600.0f;
-  size[1] = 1.3962634f;
-  size[2] = 2.7925268f;
+  size[1] = 1.3962635f;
+  size[2] = 2.792527f;
   func_00011E30(world, &D_002EEE00, size);
 }
 
