@@ -431,6 +431,7 @@ void func_00091380(undefined4 *param_1)
   return;
 }
 
+#pragma optimize("y", on)
 void _func_000913A0(int *p1, int *p2)
 {
   extern char D_001D5814, D_001D712C;
@@ -439,43 +440,26 @@ void _func_000913A0(int *p1, int *p2)
   int func_0011E830(...); int func_0011DEF0(...); int func_00110480(...); int func_0012F120(...);
   int func_001105E0(...); int func_00110000(...);
   int a[61];
-  char buf[268];
-  char mat[64];
-  int *p = a;
-  int r;
-  char *src;
-  int d;
-  int v;
+  char buf[256];
+  __declspec(align(16)) char mat[64];
   p1[0x1c] = (int)p2;
-  v = p2[8];
-  for (r = 0x3d; r != 0; r--)
-    *p++ = 0;
+  memset(a, 0, sizeof(a));
   a[46] = p2[6];
   a[47] = p2[7];
-  a[37] = p2[9];
-  a[57] = p2[2];
-  src = (char *)p2[10];
   a[42] = 3;
   a[54] = 0;
   a[55] = 0;
+  a[36] = p2[8];
+  a[37] = p2[9];
   a[60] = 10;
   a[59] = 0x58;
-  d = -(int)src;
-  a[36] = v;
-  do {
-    char c = *src;
-    src[(int)a + d] = c;
-    src++;
-    if (!c) break;
-  } while (1);
+  a[57] = p2[2];
+  strcpy((char *)a, (char *)p2[10]);
   p1[3] = func_0010F750(&D_001D5814, D_00326110, 0xe0);
-  p1[0] = p2[0];
-  func_0013E469(buf, &D_001D712C, p2[0]);
+  func_0013E469(buf, &D_001D712C, p1[0] = p2[0]);
   p1[2] = func_0011E840(buf, a);
-  r = func_0011DD60(p1[0], p2[2], p1[2], *(int *)(p1[2] + 0x14c));
-  p1[4] = r;
-  p1[1] = r;
-  func_0011E830(p1[2], r);
+  p1[1] = p1[4] = func_0011DD60(p1[0], p2[2], p1[2], *(int *)(p1[2] + 0x14c));
+  func_0011E830(p1[2], p1[1]);
   func_0011DEF0(p1[4]);
   func_00110480(D_0030809C, p1[3], 8);
   func_00110480(p1[3], p1[2], 8);
@@ -485,4 +469,4 @@ void _func_000913A0(int *p1, int *p2)
   p1[6] = 0;
   *(char *)(p1 + 0x1b) = 0;
 }
-
+#pragma optimize("", on)
