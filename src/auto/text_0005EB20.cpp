@@ -4,13 +4,14 @@
 #include <xmmintrin.h>
 
 #pragma optimize("y", on)
-void camera_update(char param_1)
+// Per-frame camera: picks the point to look at from the player's state, smooths it, sets the camera matrix and resets idle states.
+void camera_update(char smooth)
 {
   extern int g_player;
   int func_0012F120(...);
   int func_00130620(...);
   extern float g_cameraPosition, D_002EEF0C, D_002EEF10;
-  extern float D_002EEE94, D_002EEE98, D_002EEE9C;
+  extern float D_002EEE94, D_002EEE98, D_002EEE9C; // point the camera follows
   int func_001100A0(...);
   extern int D_002EED64;
   extern void __cdecl func_0012F810(float *, float *, float *);
@@ -24,14 +25,14 @@ void camera_update(char param_1)
   extern float D_002EEEE4;
   extern float g_cameraLedgeBlend;
   extern float D_001D27B8;
-  void vec3_sub(float *, float *, float *);
+  void func_0012E6D0(float *, float *, float *);
   int func_0012EDC0(...);
   float func_0012EA60(float *);
   int func_0012E750(...);
   int func_0012E650(...);
   int func_00130AC0(...);
   int func_0012F610(...);
-  int vec3_add_to(...);
+  int func_0012E590(...);
   extern float D_001D2BF4;
   extern float D_001D35F8;
   extern float D_001D27B0;
@@ -58,150 +59,152 @@ void camera_update(char param_1)
   int func_0002D450(...);
   extern char D_001D3BE4[];
   int func_00110330(...);
-  int *state;
-  int *r;
-  int obj;
-  char c;
+  int *playerState;
+  int *property;
+  int playerMatrix;
+  char mode;
   char *name;
-  float scale;
-  float out[4];
+  float smoothing;
+  float target[4];
   float a[4];
   float b[4];
-  float d[2];
+  float horizontal[2];
   float t;
-  __declspec(align(16)) float m2[16];
-  __declspec(align(16)) float m1[16];
+  __declspec(align(16)) float viewMatrix[16];
+  __declspec(align(16)) float cameraMatrix[16];
 
-  state = *(int **)(g_player + 0x110);
-  func_0012F120(m1);
-  func_0012F120(m2);
-  func_00130620(m2, &g_cameraPosition, &D_002EEE94, 0);
-  m2[12] = g_cameraPosition;
-  m2[13] = D_002EEF0C;
-  m2[14] = D_002EEF10;
-  func_001100A0(*(int *)(g_player + 0x2c), &obj);
+  playerState = *(int **)(g_player + 0x110);
+  func_0012F120(cameraMatrix);
+  func_0012F120(viewMatrix);
+  func_00130620(viewMatrix, &g_cameraPosition, &D_002EEE94, 0);
+  viewMatrix[12] = g_cameraPosition;
+  viewMatrix[13] = D_002EEF0C;
+  viewMatrix[14] = D_002EEF10;
+  func_001100A0(*(int *)(g_player + 0x2c), &playerMatrix);
   a[0] = D_002EEE94;
   a[1] = D_002EEE98;
   a[2] = D_002EEE9C;
   a[1] = a[1] - (*(float *)(D_002EED64 + 0x34) + *(float *)(D_002EED64 + 0x34));
   a[3] = 1.0f;
-  func_0012F810(out, a, m2);
-  a[1] = (out[2] / D_002EECA8) * D_001D515C + a[1];
-  b[0] = *(float *)(obj + 0x30);
-  b[1] = *(float *)(obj + 0x34);
-  b[2] = *(float *)(obj + 0x38);
+  func_0012F810(target, a, viewMatrix);
+  a[1] = (target[2] / D_002EECA8) * D_001D515C + a[1];
+  b[0] = *(float *)(playerMatrix + 0x30);
+  b[1] = *(float *)(playerMatrix + 0x34);
+  b[2] = *(float *)(playerMatrix + 0x38);
   b[1] = (*(float *)(D_002EED64 + 0x34) + *(float *)(D_002EED64 + 0x34)) + b[1];
   b[3] = 1.0f;
-  func_0012F810(out, b, m2);
-  b[1] = b[1] - (out[2] / D_002EECA8) * D_001D37D0;
+  func_0012F810(target, b, viewMatrix);
+  b[1] = b[1] - (target[2] / D_002EECA8) * D_001D37D0;
   if (b[1] > a[1]) {
-    out[0] = b[0]; out[1] = b[1]; out[2] = b[2]; out[3] = b[3];
+    target[0] = b[0]; target[1] = b[1]; target[2] = b[2]; target[3] = b[3];
   } else {
-    out[0] = a[0]; out[1] = a[1]; out[2] = a[2]; out[3] = a[3];
+    target[0] = a[0]; target[1] = a[1]; target[2] = a[2]; target[3] = a[3];
   }
-  func_0012F120(m2);
-  switch (*state) {
-  case 0xf:
-    r = object_get_property(g_player, D_001D3D68, 0);
-    if (state[0xd5] == 1) {
-      unsigned int n = r[1] - r[0];
-      func_0005D410((float)n / ((float *)r)[2], out, &g_cameraPosition);
+  func_0012F120(viewMatrix);
+  switch (*playerState) {
+  case 0xf: // clambering up a ledge
+    property = object_get_property(g_player, D_001D3D68, 0); // "AnimationFramesClamberUp"
+    if (playerState[0xd5] == 1) {
+      unsigned int frames = property[1] - property[0];
+      func_0005D410((float)frames / ((float *)property)[2], target, &g_cameraPosition);
     }
     break;
   case 0x1c:
-    D_002EEEE4 = out[1];
+    D_002EEEE4 = target[1];
   case 0x1d:
     if (g_cameraLedgeBlend < D_001D27B0)
       g_cameraLedgeBlend = g_cameraLedgeBlend + D_001D2BF4;
     else
       g_cameraLedgeBlend = 1.0f;
-    out[1] = D_002EEEE4 - (D_002EEEE4 - (*(float *)(obj + 0x34) + 50.0f)) * g_cameraLedgeBlend;
+    target[1] = D_002EEEE4 - (D_002EEEE4 - (*(float *)(playerMatrix + 0x34) + 50.0f)) * g_cameraLedgeBlend;
     break;
   default:
     if (g_cameraLedgeBlend > D_001D27B8) {
       g_cameraLedgeBlend = g_cameraLedgeBlend - D_001D2BF4;
-      out[1] = out[1] - (out[1] - (*(float *)(obj + 0x34) + 50.0f)) * g_cameraLedgeBlend;
+      target[1] = target[1] - (target[1] - (*(float *)(playerMatrix + 0x34) + 50.0f)) * g_cameraLedgeBlend;
     } else {
       g_cameraLedgeBlend = 0.0f;
-      vec3_sub(a, &D_002EEE94, &g_cameraPosition);
+      func_0012E6D0(a, &D_002EEE94, &g_cameraPosition);
       b[0] = 0.0f; b[1] = 1.0f; b[2] = 0.0f;
       func_0012EDC0(a, b);
       func_0012EA60(a);
       func_0012E750(b);
-      func_0012E650(out, &g_cameraPosition);
-      func_00130AC0(m2, a, b, 0);
-      func_0012F610(out, m2);
-      vec3_add_to(out, &g_cameraPosition);
+      func_0012E650(target, &g_cameraPosition);
+      func_00130AC0(viewMatrix, a, b, 0);
+      func_0012F610(target, viewMatrix);
+      func_0012E590(target, &g_cameraPosition);
     }
     break;
   }
-  scale = 1.0f;
-  switch (*state) {
+  smoothing = 1.0f;
+  switch (*playerState) {
   case 10:
   case 11:
-    scale = 0.0f;
+    smoothing = 0.0f;
     break;
   case 14:
   case 15:
-    scale = 4.0f;
+    smoothing = 4.0f;
     break;
   }
-  if (param_1) {
-    func_0012ECA0(&g_cameraLookAt, scale);
-    vec3_add_to(&g_cameraLookAt, out);
-    func_0012ECA0(&g_cameraLookAt, 1.0f / (scale + 1.0f));
+  if (smooth) {
+    // weighted average of the old look-at point and the new target
+    func_0012ECA0(&g_cameraLookAt, smoothing);
+    func_0012E590(&g_cameraLookAt, target);
+    func_0012ECA0(&g_cameraLookAt, 1.0f / (smoothing + 1.0f));
   } else {
-    g_cameraLookAt = out[0];
-    D_002EEE74 = out[1];
-    D_002EEE78 = out[2];
+    g_cameraLookAt = target[0];
+    D_002EEE74 = target[1];
+    D_002EEE78 = target[2];
   }
-  d[0] = g_cameraPosition - g_cameraLookAt;
-  d[1] = D_002EEF10 - D_002EEE78;
-  if (func_0012E9B0(d) < (D_002EEF0C - D_002EEE74) * D_001D333C) {
-    func_00011CB0(m1, g_cameraMatrix);
-    m1[12] = g_cameraPosition;
-    m1[13] = D_002EEF0C;
-    m1[14] = D_002EEF10;
+  horizontal[0] = g_cameraPosition - g_cameraLookAt;
+  horizontal[1] = D_002EEF10 - D_002EEE78;
+  if (func_0012E9B0(horizontal) < (D_002EEF0C - D_002EEE74) * D_001D333C) {
+    // looking almost straight down: keep the previous orientation
+    func_00011CB0(cameraMatrix, g_cameraMatrix);
+    cameraMatrix[12] = g_cameraPosition;
+    cameraMatrix[13] = D_002EEF0C;
+    cameraMatrix[14] = D_002EEF10;
   } else {
-    func_0005D480(m1, &g_cameraLookAt, &g_cameraPosition);
-    func_00011CB0(g_cameraMatrix, m1);
+    func_0005D480(cameraMatrix, &g_cameraLookAt, &g_cameraPosition);
+    func_00011CB0(g_cameraMatrix, cameraMatrix);
   }
-  func_001105E0(D_00313B60, m1, 1);
+  func_001105E0(D_00313B60, cameraMatrix, 1);
   if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313B64 * 0x18) == 0)
     return;
   if (!func_000B5850())
     return;
   if (D_003080FC != 0) {
-    c = *(char *)(D_003080FC + 0x13);
-    if (c != '0' && c != '5') {
-      if (c != 5 || *(char *)(D_003080FC + 0x15) != 3)
+    mode = *(char *)(D_003080FC + 0x13);
+    if (mode != '0' && mode != '5') {
+      if (mode != 5 || *(char *)(D_003080FC + 0x15) != 3)
         return;
     }
   }
-  D_002EE7D0 = *(int *)(obj + 0x30);
-  D_002EE7D4 = *(int *)(obj + 0x34);
-  D_002EE7D8 = *(int *)(obj + 0x38);
+  D_002EE7D0 = *(int *)(playerMatrix + 0x30);
+  D_002EE7D4 = *(int *)(playerMatrix + 0x34);
+  D_002EE7D8 = *(int *)(playerMatrix + 0x38);
   D_002ED710 = 0;
-  switch (*state) {
+  switch (*playerState) {
   case 3:
   case 0x15:
-    r = object_get_property(g_player, D_001D2C4C, 0);
-    anim_play(g_player + 100, 2, r[0], r[1], r[2], 0x3e4ccccd);
+    property = object_get_property(g_player, D_001D2C4C, 0); // "animationframesstand"
+    anim_play(g_player + 100, 2, property[0], property[1], property[2], 0x3e4ccccd);
     func_0005CCC0(2);
     break;
   case 0x11:
-    if (state[0xc9] != 1)
+    if (playerState[0xc9] != 1)
       break;
-    r = object_get_property(g_player, D_001D42B8, 0);
-    anim_play(g_player + 100, 2, r[0], r[1], r[2], 0x3e4ccccd);
+    property = object_get_property(g_player, D_001D42B8, 0); // "animationframestread"
+    anim_play(g_player + 100, 2, property[0], property[1], property[2], 0x3e4ccccd);
     func_0005CCC0(2);
     break;
   }
-  state = *(int **)(g_player + 0x110);
+  playerState = *(int **)(g_player + 0x110);
   func_00089320(0, 1);
-  func_0002D450(D_001D3BE4);
-  func_00110330(state[0x210 / 4], 0);
-  *(char *)((char *)state + 0x1ac) = 0;
+  func_0002D450(D_001D3BE4); // "nightvisionloop"
+  func_00110330(playerState[0x210 / 4], 0);
+  *(char *)((char *)playerState + 0x1ac) = 0;
 }
 #pragma optimize("", on)
 void _func_0005F110(void)
