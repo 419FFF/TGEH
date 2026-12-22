@@ -283,7 +283,7 @@ void func_00025C00(int param_1)
     *piVar1 = 5;
     goto LAB_00002a09;
   case 5:
-    func_000259D0();
+    func_000259D0(param_1);
     *piVar1 = 6;
     goto LAB_00002a09;
   case 6:
