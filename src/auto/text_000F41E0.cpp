@@ -168,7 +168,7 @@ void func_000F4400(int param_1)
 void func_000F4460(void)
 {
   extern int D_00324838;
-  extern int D_00324834;
+  extern S_F4390 *D_00324834;
   extern int D_003268B0;
   extern float D_001D314C, D_001D2BB4, D_001D27B0, D_00329310, D_001D31C8, D_00329314, D_00329318;
   extern float D_001D6164, D_001D28E0, D_001D28E4, D_001D66D8, D_001D2B60;
