@@ -45,7 +45,7 @@ done:
   func_0012EAE0(self + 5);
 }
 
-void __fastcall _func_00063490(float *self, float *a)
+static __declspec(noinline) void _func_00063490(float *self, float *a)
 {
   extern unsigned int D_001E4618;
   extern float D_001D27B0;
@@ -53,7 +53,6 @@ void __fastcall _func_00063490(float *self, float *a)
   extern float vec3_length(float *);
   extern float _func_0012EB70(float *, float *);
   extern float _func_0012E8C0(float *, float *);
-  extern void _func_000633C0(float);
   float t;
   int v[4];
   float d[4];
@@ -66,7 +65,7 @@ void __fastcall _func_00063490(float *self, float *a)
   t = (vec3_length(d) - self[0xb]) * self[0xc];
   _func_0012EB70(w, d);
   r = _func_0012E8C0(w, (float *)v) * t;
-  _func_000633C0(D_001D27B0 / (float)D_001E4618 * r);
+  _func_000633C0(D_001D27B0 / (float)D_001E4618 * r, (int *)self);
 }
 
 #pragma optimize("p", on)
