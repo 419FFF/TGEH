@@ -237,7 +237,32 @@ void *_func_00131B80(unsigned int a) {
     return p;
 }
 
-void _func_00131C80(unsigned int a){extern int _D_00331B70,_D_003291C8;void _func_00131920(unsigned int,char*);int __stdcall _func_0010BF49(int,int,int,int,int,int,int);void __stdcall _func_0010B7F8(int);void *_func_00131B80(unsigned int);void *_func_00131B00(unsigned int);char b[128];b[0]=0;if(_D_00331B70==0){if(_D_003291C8&2){_func_00131920(a,b);int x=_func_0010BF49((int)b,0,0,0,3,0x28000000,0);if(x!=-1){_func_0010B7F8(x);_func_00131B80(a);return;}}if(!_func_00131B00(a))_func_00131B80(a);}}
+void *_func_00131C80(unsigned int a)
+{
+  extern volatile int _D_00331B70;
+  extern int _D_003291C8;
+  void _func_00131920(unsigned int, char *);
+  int __stdcall _func_0010BF49(int, int, int, int, int, int, int);
+  void __stdcall _func_0010B7F8(int);
+  void *_func_00131B80(unsigned int);
+  void *_func_00131B00(unsigned int);
+  char path[128];
+
+  while (_D_00331B70 != 0)
+    ;
+  if (_D_003291C8 & 2) {
+    _func_00131920(a, path);
+    int file = _func_0010BF49((int)path, 0, 0, 0, 3, 0x28000000, 0);
+    if (file != -1) {
+      _func_0010B7F8(file);
+      return _func_00131B80(a);
+    }
+  }
+  void *found = _func_00131B00(a);
+  if (found == 0)
+    found = _func_00131B80(a);
+  return found;
+}
 
 void _func_00131D10(char*p){int func_00148B10(int);int func_00116FB0(void*);void __stdcall func_0010B7F8(int);if(*p==0){int x=*(int*)(p+8);if(x){func_00148B10(x);func_00116FB0(p);return;}x=*(int*)(p+4);if(x!=-1)func_0010B7F8(x);func_00116FB0(*(void**)(p+0x28));func_00116FB0(p);}}
 
@@ -271,14 +296,13 @@ int _func_00131D60(char *p, char *dst, int n)
       }
       base = (*(int *)(p + 0x1c) << 16) + got;
       D_00331B70 = 0;
-      *(int *)(p + 0x20) = got;
       *(int *)(p + 0x18) = base;
+      *(int *)(p + 0x20) = got;
     }
     {
       int pos = *(int *)(p + 0x14) & 0xffff;
-      int lim = *(int *)(p + 0x20) - pos;
-      int avail;
-      if (lim > n) avail = n; else avail = lim;
+      int avail = *(int *)(p + 0x20) - pos;
+      if (avail > n) avail = n;
       if (avail <= 0) return total;
       memcpy(d, (char *)*(int *)(p + 0x28) + pos, avail);
       n -= avail;
