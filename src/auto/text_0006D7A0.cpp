@@ -370,7 +370,7 @@ void func_0006E180(int idx, int name)
     }
 }
 
-void func_0006E240(int a) { int func_0006DEA0(...); extern int D_00313B54; extern int D_002F9C18; extern unsigned short D_00310776; int i=func_0006DEA0(a);int row=D_00313B54-3;*(int*)((char*)&D_002F9C18+(i+row*9)*8)=2;*(unsigned short*)((char*)&D_00310776+row*0x2b4)|=(unsigned short)(1<<i);}
+void func_0006E240(const char *a) { int func_0006DEA0(const char *key); extern int D_00313B54; extern int D_002F9C18; extern unsigned short D_00310776; int i=func_0006DEA0(a);int row=D_00313B54-3;*(int*)((char*)&D_002F9C18+(i+row*9)*8)=2;*(unsigned short*)((char*)&D_00310776+row*0x2b4)|=(unsigned short)(1<<i);}
 
 void func_0006E280(void){extern int D_002F9C08,D_002F9C0C;int func_0006E180(...);int value=D_002F9C08;if(value!=-1){func_0006E180(value,D_002F9C0C);D_002F9C08=-1;}}
 
