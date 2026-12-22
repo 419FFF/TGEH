@@ -451,7 +451,7 @@ unsigned char func_000FD46F(int a, float **msg)
   extern int D_00308158;
   extern char D_001D3758;
   extern unsigned int D_0031077C[];
-  float *object_get_property(int, char *, int);
+  float *func_0009C7A0(int, char *, int);
   float sum;
   unsigned int *p;
   int i;
@@ -466,7 +466,7 @@ unsigned char func_000FD46F(int a, float **msg)
     if (D_00313B54 == i)
     {
       new_var = D_00308158;
-      sum += *object_get_property(new_var, &D_001D3758, 0);
+      sum += *func_0009C7A0(new_var, &D_001D3758, 0);
     }
     else
     {
