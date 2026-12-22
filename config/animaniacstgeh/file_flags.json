@@ -150,7 +150,8 @@
     "/GS"
   ],
   "src/auto/text_00063090.cpp": [
-    "/GS"
+    "/GS",
+    "-/arch:SSE"
   ],
   "src/auto/text_00066C20.cpp": [
     "/GS",
