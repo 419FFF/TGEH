@@ -111,7 +111,7 @@ void func_000D31E0(int a, float t)
   }
 }
 
-bool func_000D32B0(void) { extern int D_0031B900,D_0031B864,D_0031B8F0; float func_000A2310(...); if(D_0031B900==7) { if(!(func_000A2310(D_0031B864+100) > (float)*(unsigned int *)(D_0031B8F0+4))) return true; } return false; }
+bool func_000D32B0(void) { extern int D_0031B900,D_0031B864,D_0031B8F0; float func_000A2310(...); if(D_0031B900==7) { float r=func_000A2310(D_0031B864+100); float u=(float)*(unsigned int *)(D_0031B8F0+4); if(r<u) return true; } return false; }
 
 #pragma optimize("l", off)
 void func_000D3300(void) {
@@ -137,11 +137,11 @@ void func_000D3300(void) {
  offset=0;
  do { D3300Entry *entry=((D3300Entry*)(&D_0031B094-4))+offset;
  int *p=&entry->object;
- entry->complete=0;
- if(entry->active && D_0031AD9C && !done && D_0031ADB8<4){
+ ((char*)p)[0xdc]=0;
+ if(((char*)p)[0xd0] && D_0031AD9C && !done && D_0031ADB8<4){
  D3300Entry *obj=entry;
  func_00110060(obj->model,m);
- int e=entry->object;
+ int e=*p;
  a[3]=1;
  ((int*)a)[0]=*(int*)(e+0x40);((int*)a)[1]=*(int*)(e+0x44);((int*)a)[2]=*(int*)(e+0x48);
  a[1]-=*(float*)(e+0x34);a[2]+=D_001D2E24;
@@ -150,7 +150,7 @@ void func_000D3300(void) {
  if(func_000D2D70(obj,0,1))done=func_000D2DF0(t,v+(func_0009A880()&1)*5);
  if(func_000D2D70(obj,2,3))done|=func_000D2DF0(t,v+(func_0009A880()&1)*5);
  }
- if(*(volatile char*)&entry->complete==1)return;
+ if(((char*)p)[0xdc]==1)return;
  }
  ++offset;
  }while(offset<3);
@@ -185,7 +185,7 @@ void func_000D35B0(float *a, float *b)
 void func_000D36B0(void) {
  extern int *D_0031ACB0; extern int D_00313B60;
  int func_0012F120(...),func_00110060(...),func_0012F7A0(...),func_00011E30(...),func_001105E0(...);
- __declspec(align(16)) char a[64]; __declspec(align(16)) char b[64]; float t[3]; __declspec(align(8)) unsigned int v[4];
+ __declspec(align(16)) char a[64]; __declspec(align(16)) char b[64]; __declspec(align(16)) unsigned int v[4]; float t[3];
  func_0012F120(a); func_00110060(D_0031ACB0,b);
  v[0]=D_0031ACB0[0];v[1]=D_0031ACB0[1];v[2]=D_0031ACB0[2];v[1]=0x43af0000;
  func_0012F7A0(v,b);
