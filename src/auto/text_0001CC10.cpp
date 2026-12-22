@@ -50,64 +50,51 @@ char *func_0001CE80(char *input,int param) {
  memset(&zero,0,132);zero.x[0]=state[25];
  int inst=func_0011E9E0(&zero);*(int*)(obj+0x110)=inst;func_0011E830(*(int*)(obj+0x2c),inst);func_0001CC10(obj);func_0001C990(obj);return obj;
 }
-#pragma optimize("", on)
+#pragma optimize("y", on)
 Obj1D160 *func_0001D160(Obj1D160 *param_1)
 {
   int func_00116A90(...);
-  int object_get_property(...);
+  int func_0009C7A0(...);
   extern char D_001D302C, D_001D301C, D_001D3008, D_001D3014;
   int func_001313C0(...);
   int func_000934A0(...);
   int func_0011E9E0(...);
   int func_000688D0(...);
   int func_0001CC10(...);
-  extern unsigned int D_00306E54;
+  extern int D_00306E54;
   int func_0011DD60(...);
   int func_0001D2D0(...);
   Obj1D160 *obj;
-  int *puVar2;
-  int *piVar3;
-  int uVar4;
-  int uVar7;
-  int uVar8;
-  int iVar5;
+  int *prop;
+  int name;
+  int model;
   Args1D160 a;
+  Zero1D160b z;
 
   obj = (Obj1D160 *)func_00116A90(0x120, 1, 1);
   *(Base1D160 *)obj = *(Base1D160 *)param_1;
   obj->b12 = 4;
-  a.a = 0;
-  a.b = 0;
-  a.c = 0;
-  a.d = 0;
-  puVar2 = (int *)object_get_property(obj, &D_001D302C, 0);
-  a.a = func_001313C0(*puVar2);
+  memset(&a, 0, sizeof(a));
+  a.a = func_001313C0(*(int *)func_0009C7A0(obj, &D_001D302C, 0));
   a.d = 10;
-  piVar3 = (int *)object_get_property(obj, &D_001D301C, 0);
-  if ((piVar3 != 0) && (*piVar3 == 0x40000000)) {
-    puVar2 = (int *)object_get_property(obj, &D_001D3008, 0);
-    uVar4 = *puVar2;
+  prop = (int *)func_0009C7A0(obj, &D_001D301C, 0);
+  if (prop != 0 && *prop == 0x40000000) {
+    name = *(int *)func_0009C7A0(obj, &D_001D3008, 0);
     a.c = 0x58;
-    iVar5 = func_000934A0(&D_001D3014, &a);
-    obj->f2c = iVar5;
-    if (*(unsigned char *)(iVar5 + 0x22) == D_00306E54) {
-      uVar8 = *(int *)(iVar5 + 0x14c);
-      uVar7 = a.a;
-    } else {
-      uVar8 = 0;
-      uVar7 = 0;
-    }
-    uVar4 = func_0011DD60(uVar4, uVar7, iVar5, uVar8);
-    obj->f110 = uVar4;
-    func_000688D0(obj->f2c, uVar4);
+    model = func_000934A0(&D_001D3014, &a);
+    obj->f2c = model;
+    if (*(unsigned char *)(model + 0x22) == D_00306E54)
+      obj->f110 = func_0011DD60(name, a.a, model, *(int *)(model + 0x14c));
+    else
+      obj->f110 = func_0011DD60(name, 0, model, 0);
+    func_000688D0(obj->f2c, obj->f110);
     if (obj->f110 != 0) {
       func_0001D2D0(obj);
     }
   } else {
-    Zero1D160 z;
     a.c = 0x30;
     obj->f2c = func_000934A0(&D_001D3014, &a);
-    for (iVar5 = 0; iVar5 < 0x21; iVar5++) z.x[iVar5] = 0;
+    memset(&z, 0, 0x84);
     z.x[0] = a.a;
     obj->f110 = func_0011E9E0(&z);
     func_000688D0(obj->f2c, obj->f110);
@@ -116,8 +103,6 @@ Obj1D160 *func_0001D160(Obj1D160 *param_1)
   func_000688D0(obj->f2c);
   return obj;
 }
-
-#pragma optimize("y", on)
 void func_0001D2D0(unsigned param){
  int object_get_property(...),func_0013E469(...);
  void func_0011CE20(void*,float);void func_0011CE10(void*,float);void func_0011CE30(void*,float,float);void func_0011CE50(void*,float,float,float,float);void func_0011CF30(void*,float,float);void func_0011CF80(void*,float);void func_0011CF90(void*,unsigned,float,float,float);void func_0011CFC0(void*,float);
