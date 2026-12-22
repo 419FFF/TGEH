@@ -13,26 +13,25 @@ static inline void play_named_sound(char *obj, char *name)
 
 void __cdecl _func_00044FA0(char *p)
 {
-    extern float D_001E461C, D_002EEB70;
+    static float D_002EEB70;
+    static char *D_002EEAF0;
+    extern float D_001E461C;
     extern int D_00324AFC;
-    extern char *D_002EEAF0;
     extern char *g_player;
     extern char D_001D4D20[];
     int func_001100A0(int, int *);
     float func_0012E870(int, int);
-    int sound_find(char *, char *);
-    void sound_play(int, int);
     int a, b;
+    int sound;
     switch (*(int *)(p + 0x110)) {
     case 0:
         if (*(int *)(p + 0x114) == D_00324AFC && D_002EEAF0 != p) {
             func_001100A0(*(int *)(p + 0x2c), &a);
             func_001100A0(*(int *)(g_player + 0x2c), &b);
             if (func_0012E870(a + 0x30, b + 0x30) <= 250000.0f) {
-                int sound;
-                D_002EEAF0 = p;
                 *(int *)(p + 0x110) = 1;
                 *(float *)(p + 0x118) = 1.5f;
+                D_002EEAF0 = p;
                 D_002EEB70 = 1.0f;
                 sound = sound_find(p, D_001D4D20);
                 sound_play(sound, 0);
