@@ -146,8 +146,6 @@ void func_000F4390(undefined4 param_1, undefined4 *param_2, undefined4 param_3, 
 
 void func_000F4400(int param_1)
 {
-  static int D_00324838;
-  static S_F4390 *D_00324834;
   int i;
   S_F4390 *p = D_00324834;
   for (i = 0; i < D_00324838; i++, p++)
