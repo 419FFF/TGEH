@@ -3,6 +3,10 @@
 #include "ghidra.h"
 #include <string.h>
 struct S_F4390 { undefined4 a; undefined4 v[3]; undefined4 x10; float x14; float x18; undefined4 x1c; undefined4 x20; };
+/* Only this file uses the record list, and the code never reloads these after a store: file statics. */
+static int D_00324824;
+static S_F4390 *D_00324834;
+static int D_00324838;
 struct F49Frame {
  char pad[0x2c]; int *volatile parent;
  __forceinline void detach() {
