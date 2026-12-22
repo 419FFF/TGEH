@@ -32,34 +32,30 @@ float _func_000B7840(float a, float b)
 
 unsigned char func_000B7950(char *param)
 {
-  extern float D_001D6744, D_001D27B8;
-  extern char *g_player;
+  extern char *D_00307DF8;
   extern char *D_00314240;
   int func_00110060(...);
-  int vec3_sub(...);
+  int func_0012E6D0(...);
   float func_00131610(float, float);
   float func_00131210(float);
   float func_000B7840(float, float);
-  double step;
-  double t;
-  unsigned char result;
-  __declspec(align(16)) char mat1[64];
-  __declspec(align(16)) char mat2[64];
+  float t;
+  float step;
   float diff[3];
-  float *pa = (float *)(param + 0x134);
+  __declspec(align(16)) float mat1[16];
+  __declspec(align(16)) float mat2[16];
+  unsigned char result = 0;
 
-  step = (float)((double)*(float *)(param + 0x120) * (double)D_001D6744);
-  result = 0;
+  step = *(float *)(param + 0x120) * 0.0625f;
   func_00110060(*(int *)(param + 4), mat1);
-  func_00110060(*(int *)(g_player + 0x2c), mat2);
-  vec3_sub(diff, mat2 + 0x30, mat1 + 0x30);
-  t = (float)func_000B7840(*pa, func_00131610(diff[0], diff[2]));
-  if (t > (double)D_001D27B8) {
-    if (t < step) *pa = (float)(t + (double)*pa);
-    else *pa = (float)(step + (double)*pa);
-  } else if (t < (double)D_001D27B8) {
-    if ((double)func_00131210((float)t) < step) *pa = (float)(t + (double)*pa);
-    else *pa = (float)((double)*pa - step);
+  func_00110060(*(int *)(D_00307DF8 + 0x2c), mat2);
+  func_0012E6D0(diff, &mat2[12], &mat1[12]);
+  t = func_000B7840(*(float *)(param + 0x134), func_00131610(diff[0], diff[2]));
+  if (t > 0.0f) {
+    if (t < step) *(float *)(param + 0x134) = t + *(float *)(param + 0x134);
+    else *(float *)(param + 0x134) += step;
+  } else if (t < 0.0f) {
+    *(float *)(param + 0x134) = func_00131210(t) < step ? *(float *)(param + 0x134) + t : *(float *)(param + 0x134) - step;
   } else {
     result = 1;
   }
