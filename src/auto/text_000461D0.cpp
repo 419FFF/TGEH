@@ -33,12 +33,13 @@ int func_000461D0(char *param_1, int *param_2)
   if (a[0] >= 0) {
     iVar2 = *(int *)(param_1 + 0xc) - 1;
     if (a[0] <= iVar2 && a[1] >= 0 && a[1] <= iVar2) {
-      iVar2 = func_00026F50(*(int *)(param_1 + 0x28),
-                             *(int *)(param_1 + 0xc) * a[1] + a[0],param_1 + 0x118,300);
+      int idx = *(int *)(param_1 + 0xc) * a[1] + a[0];
+      char *buf = param_1 + 0x118;
+      iVar2 = func_00026F50(*(int *)(param_1 + 0x28),idx,buf,300);
       if (iVar2 == 0) {
         return 2;
       }
-      *(int *)(param_1 + 0x5c8) = func_00026EA0(*(int *)(param_1 + 0x28),param_1 + 0x118,iVar2);
+      *(int *)(param_1 + 0x5c8) = func_00026EA0(*(int *)(param_1 + 0x28),buf,iVar2);
       b[0] = a[0] + *(int *)(p + 0x14);
       b[1] = a[1] + *(int *)(p + 0x18);
       if (func_00045A10(*(int *)(param_1 + 8),b) == 0) {
