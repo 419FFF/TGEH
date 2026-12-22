@@ -406,9 +406,13 @@ int __stdcall _func_001B0346(int, unsigned int);
 void _func_0013A960(S960 *p)
 {
     if (p->a) {
-        int m = _D_001E8878;
-        if (m == 8) { _func_0013A4F0(p); return; }
-        _func_0013A700(p);
+        if (_D_001E8878 == 8) {
+            _func_0013A4F0(p);
+        } else if (_D_001E8878 == 1) {
+            _func_0013A700(p);
+        } else {
+            _func_0013A700(p);
+        }
         return;
     }
     if (!p->b) _func_0013A1B0(p, p->c);
