@@ -10,7 +10,7 @@ int __stdcall func_001CD3AF(int,void*);
 int __stdcall func_00109CF3(int,int);
 
 static __declspec(noinline) void func_0013CB60(float left, float right, int *pad = 0) {
-    struct XINPUT_FEEDBACK_ { unsigned long dwStatus; void *hEvent; unsigned char Reserved[58]; unsigned short wLeft; unsigned short wRight; } feedback;
+    struct { unsigned long dwStatus; void *hEvent; unsigned char Reserved[58]; unsigned short wLeft; unsigned short wRight; } feedback;
     if (pad && pad[0x1e]) {
         if (left < D_001D27B8) left = 0.0f; else if (left > D_001D27B0) left = 1.0f;
         if (right < D_001D27B8) right = 0.0f; else if (right > D_001D27B0) right = 1.0f;
