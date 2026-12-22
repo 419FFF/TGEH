@@ -78,7 +78,7 @@ void func_001360A0(float *color,int *surface) {
  D_00332711=1;D_00332714=func_0010BA93();
 }
 
-#pragma optimize("", on)
+#pragma optimize("p", off)
 void func_00136320(void)
 {
     int i;
@@ -87,13 +87,12 @@ void func_00136320(void)
     do {
         func_00137A20();
         i--;
-        ((volatile int *)&D_00332738)[0] = 0;
-        ((volatile int *)&D_00332738)[1] = 0;
-        ((volatile int *)&D_00332738)[2] = 0;
+        *(float *)&D_00332738 = 0.0f;
+        *(float *)&D_0033273C = 0.0f;
+        *(float *)&D_00332740 = 0.0f;
     } while (i != 0);
     func_00137AB0();
 }
-#pragma optimize("", on)
 void func_00136360(void) {
  extern int D_003326A8,D_00332240,D_00332334,D_00332714,D_001E832C;
  extern char D_00332711,D_00332720;
