@@ -95,13 +95,16 @@ void func_00048350(int *param_1, float *param_2, float *param_3, int param_4, fl
 
 void _func_00048430(unsigned int a,unsigned int b,unsigned int c,unsigned int d,float e,int n) { extern float D_001D27B8; void _func_00048350(unsigned int,unsigned int,unsigned int,unsigned int,float); int cnt = (e > D_001D27B8) ? n : 1; float f = e / (float)cnt; while (cnt) { _func_00048350(a,b,c,d,f); --cnt; } }
 
-void func_000484A0(undefined4 a, undefined4 b, undefined4 c, undefined4 d, float e, int n) {
+void func_000484A0(undefined4 a, undefined4 b, undefined4 c, undefined4 d, float e, int n)
+{
   extern float D_001D27B8;
   void func_00048350(undefined4, undefined4, undefined4, undefined4, float);
-  float step;
-  if (!(e > D_001D27B8)) n = 1;
-  step = -(e / (float)n);
-  for (; n != 0; --n) func_00048350(a,b,c,d,step);
+  int count = (e > D_001D27B8) ? n : 1;
+  float step = -(e / (float)count);
+  while (count) {
+    func_00048350(a, b, c, d, step);
+    --count;
+  }
 }
 
 void func_00048510(int *p, float *q, float *out, int n, float v)
@@ -291,10 +294,7 @@ unsigned char func_00048AE0(char* a, float* b, float* c)
             if (t < D_001D28E4)
                 *(float*)(a + 0x88) = *(float*)(a + 8) / *(float*)(a + 0x84) * D_001D2868;
         }
-        t = *(float*)(a + 0x84) / *(float*)(a + 0x1c);
-        t *= *(float*)(a + 0x88);
-        t *= D_001E461C;
-        t += *(float*)(a + 0x7c);
+        t = *(float*)(a + 0x84) / *(float*)(a + 0x1c) * *(float*)(a + 0x88) * 0.04f + *(float*)(a + 0x7c);
         *(float*)(a + 0x7c) = t;
         if (t >= D_001D27B0) {
             t = t - D_001D27B0;
