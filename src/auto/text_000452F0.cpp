@@ -252,7 +252,18 @@ void func_000459A0(int param_1, undefined1 param_2)
   return;
 }
 
-void __cdecl _func_000459C0(int *q, int *p) { int vec3_sub(...), _func_0012EE00(...); float _func_0012EA60(...); char x[12], y[12]; vec3_sub(x,p+4,p); vec3_sub(y,p+8,p); _func_0012EE00(q,x,y); _func_0012EA60(q); }
+static __declspec(noinline) void func_000459C0(float *normal, float (*tri)[4])
+{
+    void vec3_sub(float *, const float *, const float *);
+    void func_0012EE00(float *, const float *, const float *);
+    float func_0012EA60(float *);
+    float a[3], b[3];
+
+    vec3_sub(a, tri[1], tri[0]);
+    vec3_sub(b, tri[2], tri[0]);
+    func_0012EE00(normal, a, b);
+    func_0012EA60(normal);
+}
 
 unsigned char _func_00045A10(int s,int* b){int _func_00106070(...);int a=b[0];if(a&&a!=*(int*)(s+0x68)-1){int c=b[1];if(c&&c!=*(int*)(s+0x6c)-1){int x=_func_00106070(*(int*)(s+0x68),b);struct F{unsigned char a:2,f:1;};return ((struct F*)(x+*(int*)(s+0xc4)))->f;}}return 1;}
 
@@ -512,4 +523,10 @@ int func_00045F80(char *param_1, int param_2)
   }
   return 1;
 }
-
+/* The call to func_000459C0 in func_000621F0: func_000459C0 takes its arguments in registers, which this
+   compiler only does for a static function with a caller in the same file. Not a function of the game. */
+void func_000621F0_normal(float *normal)
+{
+    extern float D_002EF464[3][4];
+    func_000459C0(normal, D_002EF464);
+}
