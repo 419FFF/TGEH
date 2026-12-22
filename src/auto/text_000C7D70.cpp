@@ -190,7 +190,7 @@ void _func_000C8180(float param_1)
   int func_00088990(...);
   int func_000A29C0(...);
   int func_000A2810(...);
-  int func_001031C0(...);
+  int sound_find(...);
   int func_00103990(...);
   int func_000B5520(...);
   int iVar1;
@@ -288,7 +288,7 @@ void _func_000C8180(float param_1)
   D_003161C4 = 0;
   func_000A29C0(1);
   func_000A2810();
-  func_00103990(func_001031C0(D_00316928, D_001DA768, 1));
+  func_00103990(sound_find(D_00316928, D_001DA768, 1));
   func_000B5520(0);
 }
 
@@ -321,7 +321,7 @@ void func_000C85E0(void)
   int func_0012F250(...);
   int func_0012F7A0(...);
   int func_001105E0(...);
-  int func_001031C0(...);
+  int sound_find(...);
   int func_00103990(...);
   Ent_C85E0 *e;
   int idx;
@@ -393,7 +393,7 @@ void func_000C85E0(void)
       if (func_00131760() < D_001D27EC) D_003163F0[idx].f1C *= D_001D2D4C;
       D_003163F0[idx].active = 1;
       D_003163EC = 0.0f;
-      func_00103990(func_001031C0(D_003163F0[idx].obj, D_001D9444), 0);
+      func_00103990(sound_find(D_003163F0[idx].obj, D_001D9444), 0);
       func_00088A50(*(int *)(D_003163F0[idx].obj + 0x2c), 0.01f, 1);
     }
   }

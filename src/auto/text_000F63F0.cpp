@@ -83,7 +83,7 @@ float func_00131250(float);
 void func_001307B0(float *, float *, float *, float);
 void func_001308D0(float *, float *);
 void func_001105E0(int, float *, int);
-int func_001031C0(void *, const char *);
+int sound_find(void *, const char *);
 void func_00103990(int, int);
 void func_00110140(int, float *);
 void func_0010FF70(int, float *);
@@ -230,7 +230,7 @@ void _func_000F63F0(void)
             D_00324918 = 0.0f;
             D_0032492C = 0.0f;
             D_003248E0 = 2;
-            k = func_001031C0(D_003248E8[0], D_001DCE98);
+            k = sound_find(D_003248E8[0], D_001DCE98);
             func_00103990(k, 0);
         }
         break;
@@ -265,7 +265,7 @@ void _func_000F63F0(void)
             D_00324918 = 0.0f;
             D_0032492C = 0.0f;
             D_003248E0 = 3;
-            k = func_001031C0(D_003248E8[0], D_001DCE88);
+            k = sound_find(D_003248E8[0], D_001DCE88);
             func_00103990(k, 0);
             func_0009D500(D_00324948);
             q = object_get_property(D_00324948, D_001D2968, 0);
@@ -300,7 +300,7 @@ void _func_000F63F0(void)
             k = WRAP3(D_00324914 - 1);
             if (D_003248E8[k] && D_0032494C[k] && 0.0f != *D_0032494C[k]) {
                 D_00324914--;
-                k = func_001031C0(D_003248E8[0], D_001D28E8);
+                k = sound_find(D_003248E8[0], D_001D28E8);
                 func_00103990(k, 0);
             }
         }
@@ -308,7 +308,7 @@ void _func_000F63F0(void)
             k = WRAP3(D_00324914 + 1);
             if (D_003248E8[k] && D_0032494C[k] && 0.0f != *D_0032494C[k]) {
                 D_00324914++;
-                k = func_001031C0(D_003248E8[0], D_001D28E8);
+                k = sound_find(D_003248E8[0], D_001D28E8);
                 func_00103990(k, 0);
             }
         }

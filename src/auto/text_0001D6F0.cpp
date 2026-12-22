@@ -10,7 +10,7 @@ void func_0001DE40(int p)
 {
   int func_00116A90(...); int func_0004FA80(...); int object_get_property(...); int func_00056D50(...);
   int func_00045A60(...); int func_000A1BB0(...); int func_00131990(...); int func_0009C6A0(...);
-  int func_00081B80(...); int func_001031C0(...);
+  int func_00081B80(...); int sound_find(...);
   extern char D_001D3124, D_001D310C, D_001D28FC, D_001D3104, D_001D29C7, D_001D30FC, D_001D30F4, D_001D30E0, D_001D30D0;
   unsigned int *y;
   int *w = (int*)(p + 0x17c);
@@ -35,8 +35,8 @@ void func_0001DE40(int p)
   func_00131990(&D_001D29C7);
   x[0x9a] = func_00081B80(*(int*)(func_0009C6A0(p, &D_001D30FC) + 0x2c));
   x[0x9b] = func_00081B80(*(int*)(func_0009C6A0(p, &D_001D30F4) + 0x2c));
-  x[0x9c] = func_001031C0(p, &D_001D30E0);
-  x[0x9d] = func_001031C0(p, &D_001D30D0);
+  x[0x9c] = sound_find(p, &D_001D30E0);
+  x[0x9d] = sound_find(p, &D_001D30D0);
 }
 
 void func_0001DFA0(int param_1)

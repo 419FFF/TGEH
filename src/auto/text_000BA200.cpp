@@ -174,7 +174,7 @@ void func_000BA7E0(int param_1)
   extern float D_001D27EC, D_001D35FC;
   extern int D_00314B48, D_00314B54;
   float func_0012E7B0(...);
-  int func_001031C0(...);
+  int sound_find(...);
   extern char D_001D91C4, D_001D91B8, D_001D7040, D_001D7054;
   int func_00103990(...);
   int func_00091F00(...);
@@ -231,7 +231,7 @@ void func_000BA7E0(int param_1)
   (&D_0031453D)[param_1] = 0;
   (&D_00314540)[param_1] = 0;
   if ((&D_0031453C)[param_1] != 0 && cVar1 == 0) {
-    func_00103990(func_001031C0(*(int *)(&D_00314414 + param_1), &D_001D91C4, 0));
+    func_00103990(sound_find(*(int *)(&D_00314414 + param_1), &D_001D91C4, 0));
     (&D_0031453D)[param_1] = 1;
     func_00091F00(local_150);
     func_00091F00(local_110);
@@ -239,7 +239,7 @@ void func_000BA7E0(int param_1)
     func_00091510(&D_001D7040, *(int *)(&D_00314418 + param_1), local_110, 0, 0);
   }
   if ((&D_0031453E)[param_1] != 0 && cVar2 == 0) {
-    func_00103990(func_001031C0(*(int *)(&D_00314414 + param_1), &D_001D91B8, 0));
+    func_00103990(sound_find(*(int *)(&D_00314414 + param_1), &D_001D91B8, 0));
     (&D_00314540)[param_1] = 1;
     func_00091F00(local_150);
     func_00091F00(local_110);
@@ -249,7 +249,7 @@ void func_000BA7E0(int param_1)
 }
 
 #pragma optimize("p", on)
-void func_000BAAF0(int p,unsigned char flag){extern unsigned char D_00314500; extern float D_003143B0,D_003143B8; extern int D_00314B54,D_00314414,D_001D91D4; int func_001031C0(...); int func_00103990(...); if(!*(float*)((char*)&D_00314500+p*0x1f0)){*(float*)((char*)&D_003143B0+p*0x1f0)*=0.9f; *(u32*)((char*)&D_00314500+p*0x1f0)=0x3f800000; *(float*)((char*)&D_003143B8+p*0x1f0)*=0.9f; if(flag)func_00103990(func_001031C0(*(int*)((char*)&D_00314414+D_00314B54*0x1f0),&D_001D91D4),0);}}
+void func_000BAAF0(int p,unsigned char flag){extern unsigned char D_00314500; extern float D_003143B0,D_003143B8; extern int D_00314B54,D_00314414,D_001D91D4; int sound_find(...); int func_00103990(...); if(!*(float*)((char*)&D_00314500+p*0x1f0)){*(float*)((char*)&D_003143B0+p*0x1f0)*=0.9f; *(u32*)((char*)&D_00314500+p*0x1f0)=0x3f800000; *(float*)((char*)&D_003143B8+p*0x1f0)*=0.9f; if(flag)func_00103990(sound_find(*(int*)((char*)&D_00314414+D_00314B54*0x1f0),&D_001D91D4),0);}}
 #pragma optimize("", on)
 void func_000BAB70(int a, int b)
 {
@@ -277,7 +277,7 @@ void func_000BAC30(int param_1)
   extern volatile BA200_Ent D_003143B0[], D_00314B70[];
   extern volatile float D_001D27B8;
   extern int D_001D91D4;
-  int func_000BAAF0(...), func_000BAB70(...), func_001031C0(...), func_00103990(...);
+  int func_000BAAF0(...), func_000BAB70(...), sound_find(...), func_00103990(...);
   int idx, i;
   volatile int *p;
   volatile BA200_Ent *e;
@@ -301,7 +301,7 @@ void func_000BAC30(int param_1)
       e->f150 = 1.0f;
       e->x = e->x * 0.9f;
       e->z = e->z * 0.9f;
-      func_00103990(func_001031C0(D_00314414[D_00314B54 * 0x7c], &D_001D91D4), 0);
+      func_00103990(sound_find(D_00314414[D_00314B54 * 0x7c], &D_001D91D4), 0);
     }
     e++;
   } while ((int)e < (int)D_00314B70);

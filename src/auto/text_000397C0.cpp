@@ -16,7 +16,7 @@ extern void func_000A1D10(int, int, int, int, int, int);
 extern float *object_get_property(int, void *, int);
 extern void func_00110060(int, void *);
 extern void func_00090A90(int, void *);
-extern int func_001031C0(int, void *);
+extern int sound_find(int, void *);
 extern void func_00103990(int, int);
 extern char D_001D3314;
 extern char D_001D44F8;
@@ -37,9 +37,9 @@ void __cdecl _func_000397C0(int a, int *p)
     extern void __cdecl _func_0002D030(int);
     extern void __cdecl _func_0008BDC0(int, int);
     int *q;
-    func_00103990(_D_00313B54 == 5 ? func_001031C0(g_player, &_D_001D44C4)
-                  : *((char *)p + 0x410) != 0 ? func_001031C0(g_player, &_D_001D44B4)
-                  : func_001031C0(g_player, &_D_001D44A4), 0);
+    func_00103990(_D_00313B54 == 5 ? sound_find(g_player, &_D_001D44C4)
+                  : *((char *)p + 0x410) != 0 ? sound_find(g_player, &_D_001D44B4)
+                  : sound_find(g_player, &_D_001D44A4), 0);
     if (_func_000B5650(0xc)) {
         q = (int *)object_get_property(a, &_D_001D4490, 0);
         anim_play(a + 100, 1, q[0], q[1], q[2], 0x3e4ccccd);
@@ -250,7 +250,7 @@ void func_00039F90(int a, int *p)
   p[0xcb] = *((int *) (&m.m[14]));
   func_00090A90(a, &m.m[8]);
   same.c = g_player == D_003080B0;
-  h = func_001031C0(g_player, &D_001D44F8);
+  h = sound_find(g_player, &D_001D44F8);
   if (h != 0)
   {
     func_00103990(h, same.i);

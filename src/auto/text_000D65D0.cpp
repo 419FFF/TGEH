@@ -286,13 +286,13 @@ void func_000D6AB0(void)
 
 void func_000D6B70(void)
 {
- int func_001031C0(...); int func_00103990(...); void func_000D5750(char);
+ int sound_find(...); int func_00103990(...); void func_000D5750(char);
  extern int D_00307D08,D_00313B34,D_0031B9D0; extern char D_0031E4E0; extern char D_001DAF88;
  s32 p=((int *)D_00307D08)[4];
  register short v=*(short *)(p+0x10+D_00313B34*0x18);
  register char n;
  if(v==0) v=*(short *)((short)p+0x148)-*(short *)(p+(unsigned)0x130);
- if(v!=0) func_00103990(func_001031C0(D_0031B9D0,&D_001DAF88),0);
+ if(v!=0) func_00103990(sound_find(D_0031B9D0,&D_001DAF88),0);
  n=(char)((D_0031E4E0+v+4)%4);
  if(n!=D_0031E4E0) func_000D5750(n);
 }
@@ -410,7 +410,7 @@ void func_000D6E80()
     void func_000D64F0(), func_000D6B70(), func_000D5810(), func_000D6C00();
     void func_000B6BE0(), func_000B6C80();
     char func_000D5A30(), func_000D5120(), func_000D5C80(), func_000D5C00(int);
-    int func_001031C0(int, char *);
+    int sound_find(int, char *);
     void func_00103990(int, int);
     void func_000ECB20(int, float, float), func_00110060(int, void *), func_00091F00(void *);
     void func_0001B520(int, int, int), func_00091510(char *, int, void *, int, int);
@@ -435,7 +435,7 @@ void func_000D6E80()
         func_000D58C0(&D_0031BCA0, display, 1);
         func_000D5A30();
         if (!(++D_0031E504 & 1))
-            func_00103990(func_001031C0(D_0031B9D0, &D_001DAF88), 0);
+            func_00103990(sound_find(D_0031B9D0, &D_001DAF88), 0);
         break;
     }
     case 0x13:
@@ -444,7 +444,7 @@ void func_000D6E80()
     case 0x14:
         D_0031E4E8 = D_00307DB4;
         D_0031B9B0 = 0x15;
-        func_00103990(func_001031C0(D_0031B9D0, &D_001DB01C), 1);
+        func_00103990(sound_find(D_0031B9D0, &D_001DB01C), 1);
         break;
     case 0x15: {
         func_000D50D0(&D_0031B910, &D_001DABE8, 2);
@@ -458,21 +458,21 @@ void func_000D6E80()
             digit = 1;
             char selection = func_000D5A30();
             if (selection == 0) {
-                func_00103990(func_001031C0(D_0031B9D0, &D_001DB00C), 0);
+                func_00103990(sound_find(D_0031B9D0, &D_001DB00C), 0);
             } else if (selection == 3) {
-                func_00103990(func_001031C0(D_0031B9D0, &D_001DAFFC), 0);
+                func_00103990(sound_find(D_0031B9D0, &D_001DAFFC), 0);
                 D_0031B9B0 = 0x16;
                 D_0031B900 = 0x1c;
                 D_0031E4EC = D_00307DB4;
             } else {
-                func_00103990(func_001031C0(D_0031B9D0, &D_001DAFE0), 0);
+                func_00103990(sound_find(D_0031B9D0, &D_001DAFE0), 0);
             }
         }
         if (func_000D5C00(display)) {
             D_0031B9B0 = 0x18;
             D_0031E4F0 = D_00307DB4;
             func_000ECB20(0, 50.0f, 5.0f);
-            func_00103990(func_001031C0(D_0031B9D0, &D_001DAFEC), 0);
+            func_00103990(sound_find(D_0031B9D0, &D_001DAFEC), 0);
         }
         if (cancel)
             goto noBackdrop;
@@ -481,7 +481,7 @@ void func_000D6E80()
     case 0x16:
         func_000D6C00();
         if (D_00307DB4 - D_0031E4EC >= D_001D27EC) {
-            func_00103990(func_001031C0(D_0031B9D0, &D_001DAFD0), 0);
+            func_00103990(sound_find(D_0031B9D0, &D_001DAFD0), 0);
             D_0031E4EC = D_00307DB4;
         }
         break;

@@ -171,7 +171,7 @@ char func_0002D170(int param_1, int param_2)
   return 0;
 }
 
-void func_0002D3E0(int param_1) { extern int g_player; int func_001031C0(...); int func_00103990(...); int r=func_001031C0(g_player,param_1); if(r) func_00103990(r); }
+void func_0002D3E0(int param_1) { extern int g_player; int sound_find(...); int func_00103990(...); int r=sound_find(g_player,param_1); if(r) func_00103990(r); }
 
 void func_0002D410(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4)
 {
@@ -196,7 +196,7 @@ void func_0002D4A0(void)
   int func_0009A8D0(...);
   int func_0013E469(...);
   extern undefined D_001D3BD4;
-  int func_001031C0(...);
+  int sound_find(...);
   extern undefined4 g_player;
   int func_00103990(...);
   undefined4 uVar1;
@@ -204,7 +204,7 @@ void func_0002D4A0(void)
   
   D_002EEAA8 = func_0009A8D0(6,D_002EEAA8);
   func_0013E469(local_100,((undefined *)&D_001D3BD4),D_002EEAA8 + 1);
-  uVar1 = func_001031C0(g_player,local_100);
+  uVar1 = sound_find(g_player,local_100);
   func_00103990(uVar1,0);
   return;
 }

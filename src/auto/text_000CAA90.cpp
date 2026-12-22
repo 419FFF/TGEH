@@ -167,7 +167,7 @@ unsigned char func_000CAE20(int p, char flag)
 void func_000CAFA0(int a, int b, int c)
 {
   char func_000CAD00(int, int, int, int, int);
-  int func_001031C0(int, void *);
+  int sound_find(int, void *);
   void func_00103990(int, int);
   extern int D_00318D14, D_0031A9F8, D_0031AA04;
   extern char D_001DAA10[];
@@ -182,7 +182,7 @@ void func_000CAFA0(int a, int b, int c)
     m.f[0] = D_0031A9FC;
     D_0031AC70 = -m.f[0];
     D_0031AC74 = -D_0031AA00;
-    func_00103990(func_001031C0(D_00318D14, D_001DAA10), 0);
+    func_00103990(sound_find(D_00318D14, D_001DAA10), 0);
     D_001E4AC0[a] += b;
     D_001E4ADC[a] += c;
     func_000CAD00(a, -b, 0, c, 0);
@@ -226,7 +226,7 @@ char func_000CB150(int a, int b)
 
 void func_000CB1F0(int a)
 {
-  int func_001031C0(int, void *);
+  int sound_find(int, void *);
   void func_00103990(int, int);
   void func_00022780(Mat64 *, float *, float *, int);
   extern int D_00318D14;
@@ -248,7 +248,7 @@ void func_000CB1F0(int a)
     func_00022780(&m, pos, up, 0x3fc90fdb);
     D_0031AA80[a] = m;
     func_000CAE20(a, 0);
-    func_00103990(func_001031C0(D_00318D14, D_001DAA1C), 0);
+    func_00103990(sound_find(D_00318D14, D_001DAA1C), 0);
   }
 }
 

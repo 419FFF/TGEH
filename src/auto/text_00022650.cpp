@@ -11,7 +11,7 @@ extern char _D_001D33EC,_D_001D33E4,_D_001D33D0,_D_001D33BC,_D_001D33A4,_D_001D3
 extern int _D_001D3364,_D_001D3368;
 extern short _D_001D336C;
 extern float _D_001D27B0,_D_001D31C8;
-int _func_00116A90(...),_func_0004FA80(...),_func_00048720(...),object_get_property(...),_func_0011B530(...),_func_00116E50(...),_func_00110060(...),anim_play(...),_func_00115170(...),vec3_sub(...),_func_0009CC90(...),_func_001031C0(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
+int _func_00116A90(...),_func_0004FA80(...),_func_00048720(...),object_get_property(...),_func_0011B530(...),_func_00116E50(...),_func_00110060(...),anim_play(...),_func_00115170(...),vec3_sub(...),_func_0009CC90(...),sound_find(...),_func_00045A60(...),_func_000A1BB0(...),_func_00131990(...);
 float _func_00047510(...),_func_0009A8A0(...);
 
 void func_00022650(int param_1)
@@ -113,7 +113,7 @@ if(q)*((char*)p+0x2f5)=(char)(unsigned int)(double)*q;else *((char*)p+0x2f5)=1;
 q=(float*)object_get_property(a,&_D_001D3370,0);
 if(q){switch((unsigned int)(double)*q){case 2:*p=13;break;case 3:*p=15;break;default:*p=0;}}
 *(int*)name=_D_001D3364;*(int*)(name+4)=_D_001D3368;*(short*)(name+8)=_D_001D336C;
-for(i=0;i<3;++i){name[8]=(char)i+'1';p[0xb0+i]=_func_001031C0(a,name);}
+for(i=0;i<3;++i){name[8]=(char)i+'1';p[0xb0+i]=sound_find(a,name);}
 *(float*)(p+0xbc)=(double)(_func_0009A8A0()+(double)_D_001D27B0)*_D_001D31C8;
 v=(int*)object_get_property(a,&_D_001D28FC,3);p[0xac]=(int)v;*v=0x40400000;
 _func_00045A60(a);

@@ -47,7 +47,7 @@ void func_000C9AE0(void)
   extern int D_00316C70;
   extern Mat16 D_00316CC0;
   extern int D_00316C74;
-  int func_001031C0(...);
+  int sound_find(...);
   extern char D_001DA990;
   int func_00102E80(...);
   int func_00110000(...);
@@ -177,7 +177,7 @@ void func_000C9AE0(void)
     }
     if (D_00316944 > D_00316D3C)
     {
-      func_00102E80(func_001031C0(D_00316948[D_00316B94], &D_001DA990));
+      func_00102E80(sound_find(D_00316948[D_00316B94], &D_001DA990));
       D_00316940 = 6;
       D_00316944 = 0.0f;
       func_001105E0(*(int *)(D_00316948[D_00316BE0] + 0x2c), &D_00316BF0, 0);

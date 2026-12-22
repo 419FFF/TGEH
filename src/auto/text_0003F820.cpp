@@ -16,7 +16,7 @@ extern void __cdecl func_000860B0(void);
 extern int g_player;
 extern char _D_001D486C;
 extern char _D_001D4858;
-extern int __cdecl func_001031C0(int,const void*);
+extern int __cdecl sound_find(int,const void*);
 extern int __cdecl func_00103130(int);
 extern int __cdecl func_00102E80(int);
 extern int __cdecl func_00103990(int,int);

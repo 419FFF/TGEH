@@ -64,7 +64,7 @@ void func_000D76B0(void)
   extern float D_001D27B0;
   extern char D_001DB1E8[];
   int *func_000D72B0(char *, float *, int, int);
-  int func_001031C0(int, char *, float);
+  int sound_find(int, char *, float);
   void func_001031A0(int);
   char *g = (char *)D_0031E508;
   float sum = D_001D27B8;
@@ -82,7 +82,7 @@ void func_000D76B0(void)
   tmp = sum;
   if (sum > D_001D27B0)
     tmp = 1.0f;
-  func_001031A0(func_001031C0(*(int *)(g + 0xefec), D_001DB1E8, tmp));
+  func_001031A0(sound_find(*(int *)(g + 0xefec), D_001DB1E8, tmp));
 }
 
 void func_000D7790(void)
@@ -231,11 +231,11 @@ void func_000D7C70(void){extern void func_000688D0(...); extern void func_000D75
 
 void func_000D7CF0(void) {
     extern E_001E5488 D_001E5488[]; extern char D_001DB1F4;
-    int func_001031C0(...); int func_000688D0(...); int func_00103130(...); int func_00103990(...); int func_00102E80(...);
+    int sound_find(...); int func_000688D0(...); int func_00103130(...); int func_00103990(...); int func_00102E80(...);
     void func_000D7540(int param_1, float *param_2, float *param_3, int param_4, int param_5, char param_6);
     char *g = (char *)D_0031E508;
     bool done = false;
-    int h = func_001031C0(*(int *)(g + 0xefec), &D_001DB1F4);
+    int h = sound_find(*(int *)(g + 0xefec), &D_001DB1F4);
     float sz[2]; float pos[2]; int x, y;
     func_000688D0();
     if (D_001E5488[0].a != 0xff) {
@@ -341,14 +341,14 @@ void func_000D8020(char *p)
   extern int D_0031E508;
   extern char D_001DB200[];
   int func_000D7390(...);
-  int func_001031C0(...);
+  int sound_find(...);
   int func_00103990(...);
   int r = func_000D7390(p);
   if (r != 0) {
     *(int *)(D_0031E508 + 4 + ((((p[0] * 6 + p[1]) * 16 + p[2]) * 12 + p[3]) * 12)) = 0;
     *(int *)(r + 8) = 0;
   }
-  func_00103990(func_001031C0(*(int *)(D_0031E508 + 0xefec), D_001DB200), 0);
+  func_00103990(sound_find(*(int *)(D_0031E508 + 0xefec), D_001DB200), 0);
 }
 
 extern char D_001DB228, D_001DB20C, D_001DB1E8;
@@ -358,7 +358,7 @@ void _func_000D8090(void)
     int func_00103210(...);
     int func_001031A0(...);
     int func_001033A0(...);
-    int func_001031C0(...);
+    int sound_find(...);
     int func_00102E80(...);
     int func_00136450(...);
     int func_000688D0(...);
@@ -379,7 +379,7 @@ void _func_000D8090(void)
     func_001031A0(func_00103210(&D_001DB228), 0x3f19999a);
     func_001031A0(func_00103210(&D_001DB20C), 0x3ecccccd);
     func_001033A0(0);
-    func_00102E80(func_001031C0(*(int *)(base + 0xefec), &D_001DB1E8));
+    func_00102E80(sound_find(*(int *)(base + 0xefec), &D_001DB1E8));
     func_00136450();
     p = (int *)(base + 0xdaa4);
     i = 5;

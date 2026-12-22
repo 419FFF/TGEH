@@ -86,7 +86,7 @@ void func_000D87B0(char *param_1)
   char *func_000D72B0(char *a, char *b, char c, char d);
   int func_000D85F0(char *a, int b);
   int func_000D88D0(void *a);
-  int func_001031C0(int a, void *b);
+  int sound_find(int a, void *b);
   int func_00103990(int a, int b);
   char *puVar1;
   int iVar2;
@@ -125,7 +125,7 @@ void func_000D87B0(char *param_1)
           } while (cVar6 < 2);
           cVar5 = cVar5 + 1;
         } while (cVar5 < 2);
-        func_00103990(func_001031C0(*(int *)(iVar2 + 0xefec),&D_001DB23C), 0);
+        func_00103990(sound_find(*(int *)(iVar2 + 0xefec),&D_001DB23C), 0);
       }
       return;
     }
@@ -139,7 +139,7 @@ void func_000D88D0(int param_1)
   extern int D_0031E508;
   extern int D_00307DB4;
   int func_000D87B0(...);
-  int func_001031C0(...);
+  int sound_find(...);
   int func_00103990(...);
   int base = D_0031E508;
   char *p;
@@ -148,7 +148,7 @@ void func_000D88D0(int param_1)
   p = (char *)(base + 0xd804);
   *(int *)(D_0031E508 + 4 + ((((p[0] * 6 + p[1]) * 16 + p[2]) * 12 + p[3]) * 12)) = 0;
   func_000D87B0(p);
-  func_00103990(func_001031C0(*(int *)(D_0031E508 + 0xefec), param_1), 0);
+  func_00103990(sound_find(*(int *)(D_0031E508 + 0xefec), param_1), 0);
 }
 
 void _func_000D8960(void)
@@ -415,7 +415,7 @@ void func_000D8EC0(void)
   extern int D_0031E508, D_00313B34, D_00313AD0, D_00307D08, D_00307DB4;
   extern float D_001D27B8, D_001D288C, D_001D27EC;
   extern char D_001DB278[];
-  int func_001031C0(...); int func_00103990(...); int func_000D74D0(...);
+  int sound_find(...); int func_00103990(...); int func_000D74D0(...);
   int func_000D8410(...); int func_000D79D0(...); int func_000D85F0(...);
   int i = D_0031E508;
   char dir = -1;
@@ -489,7 +489,7 @@ end:
     int idx = p[3] + ((p[1] + p[0] * 6) * 16 + p[2]) * 12;
     int *q = (int *)(i + 4 + idx * 12);
     if (q[1] == 0x14)
-      func_00103990(func_001031C0(*(int *)(i + 0xefec), D_001DB278, 0));
+      func_00103990(sound_find(*(int *)(i + 0xefec), D_001DB278, 0));
     if ((char)func_000D74D0(q) == 0) {
       switch (*q) {
       case 0:

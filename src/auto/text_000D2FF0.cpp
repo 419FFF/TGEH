@@ -111,7 +111,7 @@ void func_000D31E0(int a, float t)
   }
 }
 
-bool func_000D32B0(void) { extern int D_0031B900,D_0031B864,D_0031B8F0; float func_000A2310(...); if(D_0031B900==7) { if(func_000A2310(D_0031B864+100) >= (float)*(unsigned int *)(D_0031B8F0+4)) return false; return true; } return false; }
+bool func_000D32B0(void) { extern int D_0031B900,D_0031B864,D_0031B8F0; float func_000A2310(...); if(D_0031B900==7) { if(!(func_000A2310(D_0031B864+100) > (float)*(unsigned int *)(D_0031B8F0+4))) return true; } return false; }
 
 #pragma optimize("l", off)
 void func_000D3300(void) {
@@ -219,16 +219,16 @@ int func_000D39E0(int a,int b,int c,int *out) { extern int D_0031ACB0; extern in
 
 void func_000D3A20(void)
 {
-  int func_001031C0(...);
+  int sound_find(...);
   extern undefined4 D_0031ACB4;
   extern undefined D_001DAC4C;
   int func_00102E80(...);
   extern undefined D_001DAC3C;
   undefined4 uVar1;
   
-  uVar1 = func_001031C0(D_0031ACB4,((undefined *)&D_001DAC4C));
+  uVar1 = sound_find(D_0031ACB4,((undefined *)&D_001DAC4C));
   func_00102E80(uVar1);
-  uVar1 = func_001031C0(D_0031ACB4,((undefined *)&D_001DAC3C));
+  uVar1 = sound_find(D_0031ACB4,((undefined *)&D_001DAC3C));
   func_00102E80(uVar1);
   return;
 }

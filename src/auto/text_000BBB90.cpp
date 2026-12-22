@@ -192,7 +192,7 @@ void func_000BC190(void)
   }
 }
 
-int _func_001031C0(int a, int b);
+int sound_find(int a, int b);
 int func_00102E80(int);
 int func_0009C590(int);
 void func_000687F0();
@@ -293,7 +293,7 @@ void func_000BC4A0(void)
   extern int D_0031437C, D_00314B5C, D_0031436C, D_00314360, D_00314B34, D_00314358;
   extern float D_00314338;
   extern unsigned char D_00314B60;
-  int func_001031C0(...);
+  int sound_find(...);
   int func_00103990(...);
   int func_001031A0(...);
   int func_0012E750(...);
@@ -354,8 +354,8 @@ void func_000BC4A0(void)
   func_000BC360();
   puVar4 = &D_0031437C;
   do {
-    func_00103990(func_001031C0(puVar4[0x26], &D_001D9210), 1);
-    func_001031A0(func_001031C0(puVar4[0x26], &D_001D9210), 0);
+    func_00103990(sound_find(puVar4[0x26], &D_001D9210), 1);
+    func_001031A0(sound_find(puVar4[0x26], &D_001D9210), 0);
     puVar4[-3] = 0;
     puVar4[-4] = 0;
     func_0012E750(puVar4 + 0xd);
@@ -405,7 +405,7 @@ void func_000BC4A0(void)
 void func_000BC800(void)
 {
   extern int D_00324884, D_0032485C, D_00324888;
-  int func_001031C0(...);
+  int sound_find(...);
   int func_00012040(...);
   int *p;
   int obj;
@@ -413,7 +413,7 @@ void func_000BC800(void)
 
   p = (int *)&D_00314414;
   do {
-    func_00102E80(func_001031C0(*p, &D_001D9210));
+    func_00102E80(sound_find(*p, &D_001D9210));
     p += 0x7c;
   } while ((int)p < (int)&D_00314BD4);
   obj = func_0009C590((int)&D_001D918C);

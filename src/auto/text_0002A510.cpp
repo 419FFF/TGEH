@@ -29,7 +29,7 @@ void _func_0002A510(char *o)
   void func_00048640(char *, char *, char *, float *, int, int);
   float func_00047510(float, float);
   float func_00131220(float);
-  int func_001031C0(char *, void *);
+  int sound_find(char *, void *);
   void func_00131990(char *);
   void func_000EBB10(char *, int *);
   void func_00110170(int);
@@ -191,8 +191,8 @@ void _func_0002A510(char *o)
     if (*(float *)(s + 0x98) == D_001D27B8)
       *(float *)(s + 0x98) = *(float *)(o + 0xf8) + *(float *)(o + 0xf8);
     *(int *)(s + 0x80) = 0;
-    *(int *)(s + 0xa0) = func_001031C0(o, &D_001D395C);
-    *(int *)(s + 0xa4) = func_001031C0(o, &D_001D394C);
+    *(int *)(s + 0xa0) = sound_find(o, &D_001D395C);
+    *(int *)(s + 0xa4) = sound_find(o, &D_001D394C);
     *(int *)(s + 0x1c) |= 4;
     name = (char **)object_get_property(o, &D_001D393C, 0);
     if (name && *name && **name)

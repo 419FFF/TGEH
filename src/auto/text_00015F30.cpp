@@ -321,7 +321,7 @@ void _func_000169D0(int param_1)
   int _func_0005C500(int *, int);
   int *object_get_property(int, char *, int);
   int vec3_rotate(int *, void *);
-  int _func_001031C0(int, char *);
+  int sound_find(int, char *);
   int _func_00103990(int, int);
   int _func_001031A0(int, int);
   void _func_00016970(int *);
@@ -353,7 +353,7 @@ void _func_000169D0(int param_1)
     D_002EB040 = 0;
   }
   D_002EB034 = D_00307DB4 + D_001D2808;
-  D_002EB068 = _func_001031C0(param_1, &D_001D2B28);
+  D_002EB068 = sound_find(param_1, &D_001D2B28);
   _func_00103990(D_002EB068, 1);
   _func_001031A0(D_002EB068, 0);
   D_002EB06D = 0;

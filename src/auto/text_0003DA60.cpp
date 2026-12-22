@@ -306,7 +306,7 @@ void _func_0003E540(int param_1, int *param_2)
     int func_000A1D10(...);
     int func_0009D280(...);
     int func_00089320(...);
-    int func_001031C0(...);
+    int sound_find(...);
     int func_00103990(...);
     int func_00110060(...);
     int func_001100A0(...);
@@ -348,9 +348,9 @@ void _func_0003E540(int param_1, int *param_2)
             p = (int *)param_2[0xbb];
             func_000A1D10(param_2[0x8f], 1, p[0], p[1], p[2], 0);
             func_00089320(1, 1);
-            r = func_001031C0(g_player, &D_001D4818);
+            r = sound_find(g_player, &D_001D4818);
             if (r != 0) func_00103990(r, 0);
-            r = func_001031C0(g_player, &D_001D3BE4);
+            r = sound_find(g_player, &D_001D3BE4);
             if (r != 0) func_00103990(r, 1);
             func_00110060(*(int *)(param_2[0x6d] + 0x2c), local_90);
             func_001100A0(*(int *)(param_1 + 0x2c), &local_94);
@@ -396,7 +396,7 @@ void func_0003E880(int param_1, int *param_2)
   int func_00089320(...);
   int func_0002D450(...);
   extern char D_001D3BE4;
-  int func_001031C0(...);
+  int sound_find(...);
   extern int g_player;
   extern char D_001D4828;
   int func_00103990(...);
@@ -423,7 +423,7 @@ void func_0003E880(int param_1, int *param_2)
       func_00110000(*(int *)(puVar2[0x6d] + 0x2c));
       func_00089320(0,0);
       func_0002D450(&D_001D3BE4);
-      iVar3 = func_001031C0(g_player,&D_001D4828);
+      iVar3 = sound_find(g_player,&D_001D4828);
       if (iVar3 != 0) {
         func_00103990(iVar3,0);
       }

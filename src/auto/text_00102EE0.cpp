@@ -85,8 +85,8 @@ extern "C" int D_00308158;
 extern "C" int func_00128C50(int);
 extern "C" int func_0013F2E9(int, int);
 extern "C" int func_0009C590(const char *);
-extern "C" int func_001031C0(int, int);
-int func_001031C0(int key, int value)
+extern "C" int sound_find(int, int);
+int sound_find(int key, int value)
 {
     int node = D_00324BCC;
     while (node) {
@@ -116,10 +116,10 @@ int func_00103210(char *path)
             found = func_0009C590(local);
             if (!found)
                 return 0;
-            return func_001031C0(found, (int)(path + i + 1));
+            return sound_find(found, (int)(path + i + 1));
         }
     }
-    return func_001031C0(D_00308158, (int)path);
+    return sound_find(D_00308158, (int)path);
 }
 void _func_001032A0(void) { extern int D_00324EA8,D_00324EA0,D_00324E9C,D_00324E98,D_00324BEC,D_00324BCC,D_00324BF4,D_00324BDC; D_00324EA8=0; D_00324EA0=0; D_00324E9C=0; D_00324E98=0; D_00324BEC=0; D_00324BCC=0; D_00324BF4=0; D_00324BDC=0; }
 

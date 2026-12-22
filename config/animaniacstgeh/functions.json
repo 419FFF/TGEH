@@ -562469,6 +562469,7 @@
   "func_000AD760": "exit_prompt_draw",
   "func_000DBE00": "squisher_grinder_update",
   "func_000DED90": "water_puzzle_init",
+  "func_001031C0": "sound_find",
   "func_0010C50A": "MmFreeContiguousMemory",
   "func_0010F726": "ExQueryNonVolatileSetting",
   "func_0010F72C": "XcSHAFinal",

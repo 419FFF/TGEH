@@ -58,7 +58,7 @@ void _func_0001BFD0(char *o)
   int func_000A1F50(int);
   void func_0011DEF0(int);
   void func_0011DED0(int);
-  int func_001031C0(char *, void *);
+  int sound_find(char *, void *);
   void func_00102E80(int);
   void func_00103990(int, int);
   void func_0001BE10(char *);
@@ -117,7 +117,7 @@ void _func_0001BFD0(char *o)
     if (*(char *)(s + 0x264))
     {
       func_0011DEF0(*(int *)(s + 0x260));
-      func_00102E80(func_001031C0(o, &D_001D2F14));
+      func_00102E80(sound_find(o, &D_001D2F14));
       *(char *)(s + 0x264) = 0;
     }
     break;
@@ -288,7 +288,7 @@ void _func_0001BFD0(char *o)
       if (*(char *)(s + 0x265))
       {
         func_0011DED0(*(int *)(s + 0x260));
-        func_00103990(func_001031C0(o, &D_001D2F14), 1);
+        func_00103990(sound_find(o, &D_001D2F14), 1);
         *(char *)(s + 0x264) = 1;
       }
       func_00056C00(o, s + 4);
@@ -297,7 +297,7 @@ void _func_0001BFD0(char *o)
       if (*(char *)(s + 0x264))
       {
         func_0011DEF0(*(int *)(s + 0x260));
-        func_00102E80(func_001031C0(o, &D_001D2F14));
+        func_00102E80(sound_find(o, &D_001D2F14));
         *(char *)(s + 0x264) = 0;
       }
       func_00056C00(o, s + 4);

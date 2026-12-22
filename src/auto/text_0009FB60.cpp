@@ -236,7 +236,7 @@ float func_000A05C0(void) {
     return D_00311558;
 }
 
-extern int _func_001031C0(int, const void *);
+extern int sound_find(int, const void *);
 extern int _func_00103480(int, int);
 extern int _func_00103990(int, int);
 extern int _func_001031A0(int, int);
@@ -246,9 +246,9 @@ extern unsigned char D_003115D8;
 extern char D_001D750C, D_001D486C, D_001D4858;
 void _func_000A05D0(char param_1)
 {
-    int a = _func_001031C0(g_player, &D_001D750C);
-    int b = _func_001031C0(g_player, &D_001D486C);
-    int c = _func_001031C0(g_player, &D_001D4858);
+    int a = sound_find(g_player, &D_001D750C);
+    int b = sound_find(g_player, &D_001D486C);
+    int c = sound_find(g_player, &D_001D4858);
     _func_00103480(c, 1);
     _func_00103480(b, 1);
     _func_00103480(a, 1);

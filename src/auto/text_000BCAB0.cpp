@@ -5,7 +5,7 @@ extern int g_player;
 extern char D_001D44F8[];
 extern void func_0005CCC0(int);
 extern void func_00102E80(int);
-extern int func_001031C0(int, char *);
+extern int sound_find(int, char *);
 extern int func_0009C590(char *);
 extern int func_0009CBF0(int, char *);
 extern float *object_get_property(int, char *, int);
@@ -181,7 +181,7 @@ void func_000BCDB0(void)
     g = (int *)D_00314BB8;
     func_0005CCC0(0x10);
     **(int **)(g_player + 0x110) = 2;
-    func_00102E80(func_001031C0(g_player, D_001D44F8));
+    func_00102E80(sound_find(g_player, D_001D44F8));
     func_00110060(*(int *)(func_0009C590(D_001D95D0) + 0x2c), u);
     func_000BC9D0(0);
     g[0] = func_0009C590(D_001D95C4);
@@ -338,13 +338,13 @@ extern void func_000A1D10(int, int, int, int, float, int);
 extern int func_000A1F50(int);
 extern float func_000A2310(int);
 extern void func_000BC990(int *, char *);
-extern int func_001031C0(int, char *, int);
+extern int sound_find(int, char *, int);
 extern void func_00103990(int);
 extern void func_001007B0(int);
 extern char D_0000FFFF;
 extern void func_000A1D10(int, int, int, void *, float, int);
 extern void func_000BC990(int, char *);
-extern int func_001031C0(int, char *);
+extern int sound_find(int, char *);
 extern void func_00103990(int, int);
 void func_000BD440(int *p)
 {
@@ -389,7 +389,7 @@ void func_000BD440(int *p)
       if (((d > D_001D605C) && (d < D_001D95F0)) != 0)
     {
       p[1] = 4;
-      func_00103990(func_001031C0(p[0], D_001D95E4), 0);
+      func_00103990(sound_find(p[0], D_001D95E4), 0);
       func_000A1D10(p[5], 1, 0, &D_0000FFFF, 24.0f, 0);
     }
       return;

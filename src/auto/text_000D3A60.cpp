@@ -83,7 +83,7 @@ void func_000D44A0(void)
   float func_0012EB70(Vec3_000D44A0 *, Vec3_000D44A0 *);
   float vec3_length(Vec3_000D44A0 *);
   void func_0012ECA0(Vec3_000D44A0 *, float);
-  int func_001031C0(int, char *);
+  int sound_find(int, char *);
   void func_00103990(int, int);
   unsigned int func_0009A880(void);
   float func_0009A8A0(void);
@@ -131,7 +131,7 @@ void func_000D44A0(void)
       if (vec3_length(&diff) < len) {
         D_0031ADB8++;
         p->state = 2;
-        func_00103990(func_001031C0(D_0031ACB4, D_001DADD4), 0);
+        func_00103990(sound_find(D_0031ACB4, D_001DADD4), 0);
         for (r = D_0031ADAC; r < (float *)&D_0031ADB4; r++) {
           if (func_0009A880() & 1)
             *r = func_0009A8A0() * D_001D411C + D_001D31C8;
@@ -150,7 +150,7 @@ void func_000D44A0(void)
       if (last.y < limit) {
         func_000D2ED0(p, world);
         moved = 1;
-        func_00103990(func_001031C0(D_0031ACB4, D_001DADC0), 0);
+        func_00103990(sound_find(D_0031ACB4, D_001DADC0), 0);
         break;
       }
       push.x = 0.0f;
@@ -162,7 +162,7 @@ void func_000D44A0(void)
     case 7:
       if (last.y < limit) {
         p->state = 0;
-        func_00103990(func_001031C0(D_0031ACB4, D_001DADB4), 0);
+        func_00103990(sound_find(D_0031ACB4, D_001DADB4), 0);
         break;
       }
       dir.x = 0.0f;

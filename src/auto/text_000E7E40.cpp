@@ -30,7 +30,7 @@ void func_000E7E40(Obj_E7E40 *o)
   extern float D_001D2B64, D_001D27B8, D_001D9B6C, D_001D27EC, D_00323E44, D_001D31C8;
   extern int D_003234E4, D_003234E0;
   extern float D_003234E8;
-  int func_001031C0(...);
+  int sound_find(...);
   int func_00103160(int, float);
   void func_00110060(int, void *);
   int func_0012F730(...);
@@ -52,7 +52,7 @@ void func_000E7E40(Obj_E7E40 *o)
 
   switch (o->state) {
   case 2:
-    func_00103160(func_001031C0(o->ent, &D_001DC518), D_001D27B0 / (o->height * 0.0005f + D_001D27B0));
+    func_00103160(sound_find(o->ent, &D_001DC518), D_001D27B0 / (o->height * 0.0005f + D_001D27B0));
     o->height = D_001E461C * o->vel + o->height;
     o->vel = D_001E461C * D_001D27F8 + o->vel;
     if (o->maxHeight - D_001D27FC < o->height) {
@@ -75,8 +75,8 @@ void func_000E7E40(Obj_E7E40 *o)
     if (o->height > o->maxHeight) {
       o->height = o->maxHeight;
       o->state = 3;
-      func_00102E80(func_001031C0(o->ent, &D_001DC518));
-      func_00103990(func_001031C0(o->ent, &D_001DC50C), 0);
+      func_00102E80(sound_find(o->ent, &D_001DC518));
+      func_00103990(sound_find(o->ent, &D_001DC50C), 0);
       m = o->mat;
       m.m[13] = m.m[13] - o->height;
       m.m[13] = m.m[13] - D_001D504C;
@@ -89,7 +89,7 @@ void func_000E7E40(Obj_E7E40 *o)
       o->height = 0.0f;
     break;
   case 6:
-    func_00103160(func_001031C0(o->ent, &D_001DC518), D_001D27B0 / (o->height * 0.0005f + D_001D27B0));
+    func_00103160(sound_find(o->ent, &D_001DC518), D_001D27B0 / (o->height * 0.0005f + D_001D27B0));
     o->height = D_001E461C * o->vel + o->height;
     o->vel = D_001E461C * D_001D27F8 + o->vel;
     if (o->height > D_001D9B6C && D_003234E0 == 8) {
@@ -99,8 +99,8 @@ void func_000E7E40(Obj_E7E40 *o)
       anim_play(D_003234E4 + 100, 1, p[0], p[1], p[2], 0x3e4ccccd);
       D_003234E8 = 0.0f;
       func_00103990(func_00103210(&D_001DC4D8), 1);
-      func_00102E80(func_001031C0(o->ent, &D_001DC518));
-      func_00103990(func_001031C0(o->ent, &D_001DC50C), 0);
+      func_00102E80(sound_find(o->ent, &D_001DC518));
+      func_00103990(sound_find(o->ent, &D_001DC50C), 0);
     }
     if (o->height > o->maxHeight) {
       h = o->maxHeight;

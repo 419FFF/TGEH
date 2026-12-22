@@ -28,7 +28,7 @@ void _func_0003D4F0(char *obj, char *s)
   extern char D_001D3FF0, D_001D47F0, D_001D47D8, D_001D47C0, D_001D47A8;
   extern float D_001D27B0, D_00307DB4, D_001D2808;
   extern int D_002EE848, D_002EE84C, D_002EE850;
-  int func_001031C0(...), func_00103210(...);
+  int sound_find(...), func_00103210(...);
   void func_00103160(...), func_001031A0(...), func_00103990(...);
   int *p = (int*)object_get_property(obj,&D_001D3FF0,0);
   anim_play(obj+0x64,2,p[0],p[1],p[2],0x3e4ccccd);
@@ -45,7 +45,7 @@ void _func_0003D4F0(char *obj, char *s)
   *(int*)(s+0x144)=D_002EE84C;
   *(int*)(s+0x148)=D_002EE850;
   s[0x1ae]=0;
-  *(int*)(s+0x320)=func_001031C0(g_player,&D_001D47F0);
+  *(int*)(s+0x320)=sound_find(g_player,&D_001D47F0);
   *(float*)(s+0x334)=(float)((long double)D_00307DB4+(long double)D_001D2808);
   *(int*)(s+0x324)=func_00103210(&D_001D47D8);
   *(int*)(s+0x328)=func_00103210(&D_001D47C0);
