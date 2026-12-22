@@ -20,6 +20,10 @@ struct F4760Params {
  F4760Params() { volatile F4760Params *p=this; p->kind=0; p->color[0]=0; p->color[1]=0; p->color[2]=0; p->flags[0]=0; p->flags[1]=0; p->scale=0; p->tail[0]=0; p->tail[1]=0; }
 };
 
+struct F4Frame { char pad[0x2c]; int *parent; };
+struct F4Object { char pad0[0x15]; char state; char pad1[0x16]; F4Frame *frame; };
+struct F4Event { short unk0; unsigned short type; F4Object *object; };
+
 struct F4Owner { char pad0[0x22]; unsigned char id; char pad1[0x101]; unsigned char flags; };
 struct F4Link { char pad[0x28e]; char active; };
 struct F4Obj { char pad0[0x10]; unsigned char flags; char pad1[2]; char type; char pad2[0x18]; F4Owner *owner; char pad3[0xe0]; F4Link *link; int busy; };
