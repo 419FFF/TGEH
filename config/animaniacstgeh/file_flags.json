@@ -400,6 +400,9 @@
   "src/auto/text_0012FC50.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_0012FD80.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_0012FF40.cpp": [
     "/Oi-"
   ],
