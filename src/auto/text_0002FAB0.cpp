@@ -8,6 +8,19 @@ struct Vec30540 {
  Vec30540(const float *v) { x=v[0];y=v[1];z=v[2]; }
  Vec30540 &operator=(const Vec30540 &v) { x=v.x;y=v.y;z=v.z;return *this; }
 };
+struct Vec3_2FAB0 {
+ float x,y,z;
+ Vec3_2FAB0() {}
+ Vec3_2FAB0(const Vec3_2FAB0 &o) { x=o.x;y=o.y;z=o.z; }
+ Vec3_2FAB0 &operator=(const Vec3_2FAB0 &o) { x=o.x;y=o.y;z=o.z;return *this; }
+};
+static inline void set_path_2FAB0(char *s, Vec3_2FAB0 from, Vec3_2FAB0 to, float rate) {
+ *(float *)(s+0x1e0)=0.0f;
+ *(float *)(s+0x1e4)=rate;
+ *(Vec3_2FAB0 *)(s+0x134)=from;
+ *(Vec3_2FAB0 *)(s+0x140)=to;
+ s[0x1ae]=0;
+}
 extern float D_002EE848,D_002EE850,D_001D3E00,D_001D2B64,D_001D27B8,D_001D27B0,D_001D290C;
 extern int D_00307DB4;
 extern unsigned int D_002EEA94;
