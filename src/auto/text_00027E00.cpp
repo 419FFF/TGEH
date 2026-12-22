@@ -323,31 +323,14 @@ void func_00028960(void)
 void _func_00028AE0(int param_1)
 {
   extern void func_0009D280(int);
-  unsigned int count;
-  if ((*((int *) (param_1 + 0x114))) != 6)
-  {
-    return;
-  }
-  func_0009D280(param_1);
-  if ((*((unsigned char *) (param_1 + 0x12))) != 0x15)
-  {
-    *((int *) (param_1 + 0x114)) = 7;
-    return;
-  }
-  *((int *) (param_1 + 0x114)) = 7;
-  count = *((unsigned int *) ((*((int *) (param_1 + 0x1c))) + 0x14));
-  if (count > 0U)
-  {
-    int offset = 0;
-    unsigned int i = 0;
-    do
-    {
-      *((unsigned short *) ((*((int *) (param_1 + 0x28))) + offset)) = 0;
-      ++i;
-      offset += 0x40;
-      count = *((unsigned int *) ((*((int *) (param_1 + 0x1c))) + 0x14));
+  if (*(int *)(param_1 + 0x114) == 6) {
+    func_0009D280(param_1);
+    char type = *(char *)(param_1 + 0x12);
+    *(int *)(param_1 + 0x114) = 7;
+    if (type == 0x15) {
+      for (unsigned int i = 0; i < *(unsigned int *)(*(int *)(param_1 + 0x1c) + 0x14); i++)
+        *(unsigned short *)(*(int *)(param_1 + 0x28) + i * 0x40) = 0;
     }
-    while (i < count);
   }
 }
 
