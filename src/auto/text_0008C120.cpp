@@ -214,7 +214,7 @@ char *func_0008C380(char *s)
 }
 
 #pragma auto_inline(off)
-int __fastcall func_0008C600(int a, int d)
+static __declspec(noinline) int func_0008C600(int d, int a)
 {
   struct N { char flag; char pad[0x1f]; int f20; int f24; };
   struct E { short idx; short cnt; char pad[0x14]; N *arr; char pad2[4]; int f20; char pad3[4]; };
@@ -250,7 +250,7 @@ char func_0008C660(int param_1, int *param_2, int param_3, int param_4, int para
   int iVar3;
 
   iVar1 = (int)((char (*)[0x28])*(int *)(param_1 + 0x1c) + param_4);
-  iVar3 = func_0008C600(param_4, param_1);
+  iVar3 = func_0008C600(param_1, param_4);
   iVar2 = *(int *)(iVar1 + 0x1c);
   if (iVar2 == 0 || iVar2 == iVar3) {
     *(int *)(iVar1 + 0x1c) = iVar3;
