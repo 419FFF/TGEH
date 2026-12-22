@@ -250,8 +250,8 @@ void __cdecl _func_000303F0(int param_1, int *param_2)
 {
   int _func_0009CC90(...), _func_0002D030(...);
   float *f = (float *)param_2;
-  f[0x24] = D_002EE848 * 0.4f + 0.3f;
-  f[0x25] = D_002EE850 * 0.4f + 0.3f;
+  f[0x24] = D_002EE848 * 0.4f + 5.0f;
+  f[0x25] = D_002EE850 * 0.4f + 5.0f;
   char *t = (char *)_func_0009CC90(param_1, &D_001D3CC4);
   set_path_2FAB0((char *)param_2, *(Vec3_2FAB0 *)(param_1 + 0xf4), *(Vec3_2FAB0 *)(t + 0x54), 0.1f);
   param_2[0xc6] = 0;
