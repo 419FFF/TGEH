@@ -5,7 +5,7 @@
 
 /* func_000ED750 (text_000ED750.cpp) for its callers in other files: static, in one original file with
    them, so it takes its argument in eax. */
-static __declspec(noinline) void func_000ED750(int a)
+static void func_000ED750(int a)
 {
     extern char D_001DCA6C[], D_001DCA60[], D_001DCA50[], D_001DCA3C[], D_001DCA24[], D_001DCA10[], D_001DCA00[], D_001DC9F0[];
     extern int D_00324648, D_0032464C, D_00324664;
