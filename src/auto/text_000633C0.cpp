@@ -175,7 +175,7 @@ void _func_00063810(void)
   }
   camera = (int *)D_002EF508[D_002F730C][0];
   if (camera[13] == 0)
-    _func_000635B0(camera, 0, 0);
+    _func_000635B0(camera, &D_002EF4F4, &D_002EF4E4);
   func_0005D480(matrix, &D_002EF4E4, &D_002EF4F4);
   func_001105E0(D_00313B60, matrix, 1);
   func_00066290(**(int **)D_002EF508[D_002F730C][0]);
