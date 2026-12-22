@@ -110,14 +110,11 @@ void func_000D5AD0(char *param_1)
       param_1++;
       cVar3 = 0;
       do {
+        int uVar0 = *(int *)(local_8 + *pcVar7 * 0x90 + 4);
         int uVar1 = *(int *)(local_8 + *pcVar7 * 0x90 + 0x3f4);
-        if (*pcVar5 != -1 && cVar3 == *pcVar5) {
-          cVar2 = 1;
-          pcVar5++;
-        } else {
-          cVar2 = 0;
-        }
-        func_00110330(*(int *)(local_8 + *pcVar7 * 0x90 + 4), cVar2);
+        cVar2 = *pcVar5 != -1 && cVar3 == *pcVar5;
+        if (cVar2) pcVar5++;
+        func_00110330(uVar0, cVar2);
         func_00110330(uVar1, cVar2 == 0);
         cVar3++;
         pcVar7++;
