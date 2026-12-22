@@ -294,7 +294,50 @@ void _func_000C8180(float param_1)
 
 void func_000C84C0(void) { extern float D_001E461C,D_001D27B8; extern int D_00316258; extern char D_00316850,D_00316930; float *p=(float*)&D_00316850; do { if(*(char*)(p+1)) { float f=*p-D_001E461C; *p=f; p[-5]=D_001E461C*p[-3]+p[-5]; p[-4]=D_001E461C*p[-2]+p[-4]; if(f<D_001D27B8) { *(char*)(p+1)=0; *(volatile int*)&D_00316258+=((int*)p)[-1]; if(D_00316258<0) D_00316258=0; } } p+=7; } while((int)p<(int)&D_00316930); }
 
-void func_000C8530(unsigned int x,unsigned int y) { extern float D_001D2800,D_001D2BF8,D_001D5D00; extern char D_0031683C[],D_00316840[],D_00316844[],D_00316848[],D_0031684C[],D_00316850[],D_00316854[],D_00316934[]; int func_00063090(...); float v[2]; float a; int i; int p; func_00063090(v); a=v[0]+320.0f; v[0]=v[1]+240.0f; i=0; p=(int)D_00316854; do { if(!*(char*)p){ int o=i*0x1c; *(float*)(D_0031683C+o)=a; *(float*)(D_00316850+o)=0.4f; *(float*)(D_00316840+o)=v[0]; *(unsigned int*)(D_0031684C+o)=y; D_00316854[o]=1; *(float*)(D_00316844+o)=(D_001D2800-a)*D_001D2BF8; *(float*)(D_00316848+o)=(D_001D5D00-v[0])*D_001D2BF8; return; } p+=0x1c; i++; } while(p<(int)D_00316934); }
+void func_000C8530(unsigned int x, unsigned int y)
+{
+  extern float D_001D2800;
+  extern float D_001D2BF8;
+  extern float D_001D5D00;
+  unsigned int new_var;
+  extern char D_0031683C[];
+  extern char D_00316840[];
+  extern char D_00316844[];
+  extern char D_00316848[];
+  extern char D_0031684C[];
+  extern char D_00316850[];
+  extern char D_00316854[];
+  extern char D_00316934[];
+  int func_00063090(...);
+  float v[2];
+  float a;
+  float b;
+  int i;
+  int p;
+  func_00063090(v);
+  a = v[0] + 320.0f;
+  b = v[1] + 240.0f;
+  i = 0;
+  p = (new_var = (int) D_00316854);
+  do
+  {
+    if (!(*((char *) p)))
+    {
+      int o = i * 0x1c;
+      *((float *) (D_0031683C + o)) = a;
+      *((float *) (D_00316850 + o)) = 0.4f;
+      *((float *) (D_00316840 + o)) = b;
+      *((unsigned int *) (D_0031684C + o)) = y;
+      D_00316854[o] = 1;
+      *((float *) (D_00316844 + (i * 0x1c))) = (D_001D2800 - a) * D_001D2BF8;
+      *((float *) (D_00316848 + (i * 0x1c))) = (D_001D5D00 - b) * D_001D2BF8;
+      return;
+    }
+    p += 0x1c;
+    i++;
+  }
+  while (p < ((int) D_00316934));
+}
 
 void func_000C85E0(void)
 {
