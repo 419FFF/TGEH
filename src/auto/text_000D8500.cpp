@@ -518,8 +518,10 @@ void func_000D92E0(void)
     char func_000D74D0(int *);
     int dir[4] = { 2, 3, 1, 0 };
     int scratch;
-    int *hit;
-    int *nxt;
+    struct Probe { int pos; int *cell; };
+    Probe probe[2];
+    int *&hit = probe[1].cell;
+    int *&nxt = probe[0].cell;
     struct Walker { int pos; int next; int active; int dir; char u10; char turned; int count; int u18; };
     struct World { char pad[0xe954]; Walker walkers[50]; };
     World *g = (World *)D_0031E508;
