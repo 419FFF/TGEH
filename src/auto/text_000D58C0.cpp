@@ -153,7 +153,7 @@ int func_000D5C00(char a) {
  return !(*(volatile float*)&D_001D27B8!=(double)*(volatile float*)&D_0031E4CC);
 }
 
-int _func_000D5C80(void)
+char _func_000D5C80(void)
 {
   extern float D_00307DB4, D_0031E4E8, D_0031E4C8, D_0031E4C0, D_0031E4CC, D_001D290C, D_001D27EC, D_001D27B8, D_001D2BB4, D_001D4F88, D_001D411C, D_001D2C00;
   extern int D_0031E4D0, D_0031BC14;
@@ -194,11 +194,9 @@ int _func_000D5C80(void)
   }
   f1 = D_0031E4C0 - f1;
   if (f1 < D_001D411C) {
-    if (f1 - (float)(int)f1 < D_001D2C00)
-      return 1;
-    return 0;
+    return f1 - (float)(int)f1 < D_001D2C00 ? 1 : 0;
   }
-  return f1 < D_001D411C;
+  return 0;
 }
 
 int func_000D5E00(void)
