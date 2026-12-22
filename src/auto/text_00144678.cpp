@@ -478,6 +478,34 @@ int _func_00145125(int index, int arg1, int arg2)
  }
  return result;
 }
+
+int _func_001451D0(void)
+{
+    int _func_001439FB(...);
+    extern unsigned int _D_0037C2E0;
+    extern char *_D_0037C300[];
+    ioinfo *pio = (ioinfo *)_func_001439FB(32 * sizeof(ioinfo));
+    int fh;
+
+    if (pio == 0) {
+        return -1;
+    }
+    _D_0037C300[0] = (char *)pio;
+    _D_0037C2E0 = 32;
+    for (; pio < (ioinfo *)_D_0037C300[0] + 32; pio++) {
+        pio->osfhnd = -1;
+        pio->lockinitflag = 0;
+        *(volatile char *)&pio->osfile = 0;
+        pio->pipech = 10;
+    }
+    for (fh = 0; fh < 3; fh++) {
+        pio = (ioinfo *)_D_0037C300[0] + fh;
+        pio->osfile = (char)0x81;
+        pio->osfile |= 0x40;
+    }
+    return 0;
+}
+
 #pragma optimize("", on)
 int _func_0013FA80(double);
 
