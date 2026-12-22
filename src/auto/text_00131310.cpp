@@ -35,19 +35,20 @@ extern void sincos(double, double *, double *);
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(tan)
 
-void _func_00131310(void) {
+unsigned int _func_00131310(void) {
     extern unsigned int D_00331B34[];
     extern unsigned int D_00331B30;
     extern unsigned int D_00331B28;
-    D_00331B34[D_00331B30] = _rotl(D_00331B34[D_00331B28] + D_00331B34[D_00331B30], 3);
+    unsigned int value = D_00331B34[D_00331B30] = _rotl(D_00331B34[D_00331B28] + D_00331B34[D_00331B30], 3);
     D_00331B30--;
     if (D_00331B30 > 10) {
-        *(float *)&D_00331B30 = 1.40129846e-44f;
+        D_00331B30 = 10;
     }
     D_00331B28--;
     if (D_00331B28 > 10) {
-        *(float *)&D_00331B28 = 1.40129846e-44f;
+        D_00331B28 = 10;
     }
+    return value;
 }
 
 void func_00131370(unsigned int seed)
