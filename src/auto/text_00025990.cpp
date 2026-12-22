@@ -123,7 +123,7 @@ void func_00025C00(int param_1)
   void func_00025A20(int);
   int func_0007C3F0(...);
   extern undefined4 D_001D27B8;
-  int func_000259D0(...);
+  void func_000259D0(int);
   int func_00045CC0(...);
   int func_00045D00(...);
   int func_00045C20(...);
