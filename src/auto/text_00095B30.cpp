@@ -60,16 +60,16 @@ void func_00095C80(void) {
 }
 
 extern "C" double __cdecl fabs(double);
-int _func_00095C90(float *p) {
- extern struct { float *items; int pad; int count; } *D_00307C0C; extern float D_001D333C;
- int i; float *q=D_00307C0C->items;
- for(i=0;i<D_00307C0C->count;i++,q+=12) {
-  if(fabs(q[0]-p[0]) >= D_001D333C) continue;
-  if(fabs(q[1]-p[1]) >= D_001D333C) continue;
-  if(fabs(q[2]-p[2]) >= D_001D333C) continue;
-  return i;
- }
- return -1;
+static __declspec(noinline) int _func_00095C90(float *p)
+{
+    extern int *D_00307C0C;
+    int count = D_00307C0C[2];
+    for (int i = 0; i < count; i++) {
+        float *q = (float *)D_00307C0C[0] + i * 12;
+        if ((float)fabs(q[0] - p[0]) < 0.001f && (float)fabs(q[1] - p[1]) < 0.001f && (float)fabs(q[2] - p[2]) < 0.001f)
+            return i;
+    }
+    return -1;
 }
 
 extern "C" double fmod(double, double);
