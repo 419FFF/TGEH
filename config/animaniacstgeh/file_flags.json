@@ -422,7 +422,8 @@
     "/GS"
   ],
   "src/auto/text_0013CB60.cpp": [
-    "/Ob1"
+    "/Ob1",
+    "-/arch:SSE"
   ],
   "src/auto/text_0013E3F4.cpp": [
     "/Oy-",
