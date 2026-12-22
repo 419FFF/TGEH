@@ -52,7 +52,7 @@ void func_000DF450(void)
   extern float D_0031FD34, D_0031FD38, D_0031FD40, D_0031FD44;
   extern char D_0031FCEC, D_0031FCED, D_0031FCEE, D_0031FCEF, D_0031FCF0, D_0031FCF1, D_0031FCF2, D_0031FCF3, D_0031FCF4, D_0031FCF5;
   extern char D_0031FCF6, D_0031FCF7, D_0031FCF8, D_0031FCF9, D_0031FCFA, D_0031FCFB, D_0031FCFC, D_0031FCFD, D_0031FCFE;
-  extern int D_0031FD68, D_0031FD6C, D_0031FD70, D_0031FD74, D_0031FD78, D_0031FD7C, D_0031FD80, D_0031FD84, D_0031FD88, D_0031FD8C;
+  extern int g_waterMeshes, D_0031FD6C, D_0031FD70, D_0031FD74, D_0031FD78, D_0031FD7C, D_0031FD80, D_0031FD84, D_0031FD88, D_0031FD8C;
   extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA4, D_0031FDA8, D_0031FDAC, D_0031FDB0;
   extern int D_00308158;
   extern char D_001DBA9C[];
@@ -135,7 +135,7 @@ void func_000DF450(void)
         D_0031FD18[i] = 0.5f;
         D_0031FDE8[i] = 2;
         if (i == 0) {
-          LIGHT(D_0031FCEC, D_0031FD68, 1);
+          LIGHT(D_0031FCEC, g_waterMeshes, 1);
           func_000DEC50(3, 6, 9, 0);
           FADE_DOOR4();
           FADE_DOOR5();
@@ -213,7 +213,7 @@ void func_000DF450(void)
         D_0031FD18[i] = 0.0f;
         D_0031FDE8[i] = 0;
         if (i == 0) {
-          LIGHT(D_0031FCEC, D_0031FD68, 0);
+          LIGHT(D_0031FCEC, g_waterMeshes, 0);
           func_000DEC50(3, 6, 9, 0);
           FADE_DOOR4();
           FADE_DOOR5();
