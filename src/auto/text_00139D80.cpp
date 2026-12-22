@@ -401,8 +401,6 @@ static __declspec(noinline) void _func_0013A700(S960 *obj)
   }
 }
 
-void _func_0013A4F0(S960 *);
-void _func_0013A700(S960 *);
 void _func_0013A1B0(S960 *, int);
 int __stdcall _func_001B0346(int, unsigned int);
 void _func_0013A960(S960 *p)
