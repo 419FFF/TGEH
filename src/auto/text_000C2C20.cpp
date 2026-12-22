@@ -4,11 +4,11 @@
 void func_000C2C20(void)
 {
     extern int D_00314EDC, D_00314EC0;
-    extern float D_00314EF0, D_00307DB4, D_001D54D8, D_001D54D4, D_001D9B70, D_001D2800;
+    extern float D_00314EF0, D_00307DB4, D_001D54D8, D_001D54D4, D_001D2800;
     int func_001383B0(...);
     int func_00133F30(...);
-    int func_0011E4A0(...);
-    float f[4];
+    int func_0011E4A0(float, float, float, float, float *, float *, int, float);
+    float B[2], A[2];
     int cfg[21];
     float a, b;
 
@@ -16,19 +16,19 @@ void func_000C2C20(void)
     if (D_00314EF0 < D_00307DB4) return;
     switch (D_00314EDC) {
     case 1:
-        f[2] = 0.0f; f[0] = 0.5f; f[1] = 0.5f;
-        f[3] = 0.0f;
+        B[0] = 0.0f; A[0] = 0.5f; A[1] = 0.5f;
+        B[1] = 0.0f;
         break;
     case 2:
-        f[2] = 0.0f; f[3] = 0.5f; f[0] = 0.5f; f[1] = 1.0f;
+        B[0] = 0.0f; B[1] = 0.5f; A[0] = 0.5f; A[1] = 1.0f;
         break;
     case 3:
-        f[2] = 0.5f; f[0] = 0.75f;
-        f[1] = 1.0f; f[3] = 0.0f;
+        B[0] = 0.5f; A[0] = 0.75f;
+        A[1] = 1.0f; B[1] = 0.0f;
         break;
     case 4:
-        f[2] = 0.75f; f[0] = 1.0f;
-        f[1] = 1.0f; f[3] = 0.0f;
+        B[0] = 0.75f; A[0] = 1.0f;
+        A[1] = 1.0f; B[1] = 0.0f;
         break;
     }
     cfg[0] = 1;
@@ -43,8 +43,8 @@ void func_000C2C20(void)
     cfg[11] = 5;
     func_001383B0();
     func_00133F30(cfg);
-    a = (f[1] - f[3]) * D_001D54D8;
-    b = (f[0] - f[2]) * D_001D54D4;
-    func_0011E4A0(D_001D2800 - b, D_001D9B70 - a, D_001D2800 + b, a + D_001D9B70, &f[2], &f[0], 0, 1.0f);
+    a = (A[1] - B[1]) * D_001D54D8;
+    b = (A[0] - B[0]) * D_001D54D4;
+    func_0011E4A0(D_001D2800 - b, 90.0f - a, D_001D2800 + b, a + 90.0f, B, A, 0, 1.0f);
 }
 
