@@ -29,6 +29,27 @@ static inline HNode *HAlloc(HHeap *h)
     h->freeCount--;
     return p;
 }
+static inline HNode *HFind(HHeap *h, unsigned int size, unsigned int align)
+{
+    unsigned int best = h->base + 1;
+    HNode *found = 0;
+    HNode *blk;
+    for (blk = h->tail; blk; blk = blk->prev) {
+        unsigned int start;
+        unsigned int rem;
+        if (blk->addr + blk->size < h->mark)
+            break;
+        start = (blk->addr + align - 1) & ~(align - 1);
+        rem = blk->addr - start + blk->size;
+        if (rem >= size && rem < best) {
+            found = blk;
+            best = rem;
+            if (rem == size)
+                break;
+        }
+    }
+    return found;
+}
 static inline void HFree(HHeap *h, HNode *n)
 {
     n->next = h->freeList;
@@ -39,6 +60,35 @@ static inline void HFree(HHeap *h, HNode *n)
 }
 extern float _func_001161D0(void *, int);
 extern void _func_00115FC0(void *, float);
+float func_001161D0(int obj, int which);
+unsigned int func_001313C0(float v);
+extern float D_001D2D4C;
+extern float D_001D27B0;
+void func_00116490(int obj, unsigned int n, unsigned int *out)
+{
+    float a, b, f;
+    out[0] = 0;
+    out[1] = 0;
+    out[2] = 0;
+    out[3] = 0;
+    a = func_001161D0(obj, 0);
+    if (a == D_001D2D4C) {
+        out[0] = 0xffffffff;
+        out[1] = 0xffffffff;
+        return;
+    }
+    b = func_001161D0(obj, 1);
+    out[0] = func_001313C0(a);
+    out[1] = func_001313C0(b);
+    f = D_001D27B0 - (a - (float)out[0]);
+    *(float *)&out[2] = f;
+    if (*(int *)(obj + 0x10) == 4 || *(int *)(obj + 0x10) == 5 || (*(int *)(obj + 0x10) == 3 && a > b))
+        *(float *)&out[2] = D_001D27B0 - f;
+    *(float *)&out[3] = D_001D27B0 - *(float *)&out[2];
+    if (out[0] >= n) out[0] = n - 1;
+    if (out[1] >= n) out[1] = n - 1;
+}
+
 void _func_00116590(void *p, unsigned int value)
 {
     float f = _func_001161D0(p, 0);
@@ -70,7 +120,7 @@ void _func_00116610(void *p)
     }
 }
 
-void _func_00116640(int x){extern int _func_00116A90(int,int,int); int* s=(int*)x; unsigned int v=s[2]; int n=5000; if(v<(unsigned)n)n=v; int old=s[0xdc/4];old+=n;s[0xdc/4]=old;int* p=(int*)_func_00116A90(n*20,1,1);int i=n-1, b=0; if(i>0){int* q=p;b=i;do{--i; q[0]=(int)(q+5);q+=5;}while(i);}p[b*5]=0;int* node=(int*)s[0xb4/4];while(*node)node=(int*)*node;*node=(int)p;int k=s[3];s[5+k]=n;s[25+k]=(int)p;s[3]=k+1;}
+void _func_00116640(int x){extern int _func_00116A90(int,int,int); int* s=(int*)x; unsigned int c=s[2]; unsigned int n=5000; if(c<n){n=*(volatile unsigned int*)&c;} s[0xdc/4]+=n;int* p=(int*)_func_00116A90(n*20,1,1);unsigned int b;for(b=0;b<n-1;b++)p[b*5]=(int)&p[(b+1)*5];p[b*5]=0;int* node=(int*)s[0xb4/4];while(*node)node=(int*)*node;*node=(int)p;s[5+s[3]]=n;s[25+s[3]]=(int)p;s[3]++;}
 
 void _func_001166D0(int* param_1, int* param_2, int param_3) {
   if (param_3 == 0) {
@@ -183,50 +233,44 @@ int * func_00116830(int *param_1, unsigned int param_2, int param_3, unsigned in
   return piVar3;
 }
 
-int *_func_00116960(int *pool, unsigned int size, unsigned int align, int *out)
+HNode *_func_00116960(HHeap *h, unsigned int size, unsigned int align, HNode *out)
 {
-    extern void _func_001166D0(int *, int *, int);
-    unsigned int best = pool[0] + 1;
-    int *found = 0;
-    int *blk = (int *)pool[0xbc / 4];
-    while (blk) {
-        unsigned int len = blk[3];
+    unsigned int best = h->base + 1;
+    HNode *found = 0;
+    HNode *blk;
+    for (blk = h->tail; blk; blk = blk->prev) {
         unsigned int start;
         unsigned int rem;
-        if ((unsigned int)blk[2] + len < (unsigned int)pool[0xd8 / 4])
+        if (blk->addr + blk->size < h->mark)
             break;
-        start = (blk[2] + align - 1) & ~(align - 1);
-        rem = blk[2] - start + len;
+        start = (blk->addr + align - 1) & ~(align - 1);
+        rem = blk->addr - start + blk->size;
         if (rem >= size && rem < best) {
             found = blk;
             best = rem;
             if (rem == size)
                 break;
         }
-        blk = (int *)blk[1];
     }
     if (!found)
         return 0;
-    out[2] = (found[3] - size + found[2]) & ~(align - 1);
-    if ((unsigned int)out[2] < (unsigned int)pool[0xd8 / 4])
-        pool[0xd8 / 4] = out[2];
-    out[1] = pool[0xc4 / 4];
-    out[0] = 0;
-    if (pool[0xc4 / 4])
-        *(int *)pool[0xc4 / 4] = (int)out;
+    out->addr = (found->size - size + found->addr) & ~(align - 1);
+    if (out->addr < h->mark)
+        h->mark = out->addr;
+    out->prev = h->tail2;
+    out->next = 0;
+    if (h->tail2)
+        h->tail2->next = out;
     else
-        pool[0xc0 / 4] = (int)out;
-    pool[0xc4 / 4] = (int)out;
-    if ((unsigned int)(out[2] + size) < (unsigned int)(found[2] + found[3])) {
-        int *n = (int *)pool[0xb4 / 4];
-        pool[0xb4 / 4] = *n;
-        n[0] = n[1] = n[2] = n[3] = n[4] = 0;
-        pool[0xdc / 4]--;
-        _func_001166D0(pool, n, found[0]);
-        n[2] = out[2] + out[3];
-        n[3] = found[3] - n[2] + found[2];
+        h->head2 = out;
+    h->tail2 = out;
+    if (out->addr + size < found->addr + found->size) {
+        HNode *n = HAlloc(h);
+        _func_001166D0((int *)h, (int *)n, (int)found->next);
+        n->addr = out->addr + out->size;
+        n->size = found->size - n->addr + found->addr;
     }
-    found[3] = out[2] - found[2];
+    found->size = out->addr - found->addr;
     return found;
 }
 
