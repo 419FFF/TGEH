@@ -264,83 +264,79 @@ void func_000F46A0(void)
 
 void func_000F4760(void)
 {
-  int func_001229B0(...);
-  extern undefined D_001D5580;
-  int func_00063F30(...);
-  int func_0011F890(...);
-  extern undefined D_001D68E4;
-  int func_0012FE20(...);
-  int func_001105E0(...);
-  int func_0010FB70(...);
-  extern undefined4 D_00324884;
-  int func_0009C590(...);
-  extern undefined D_001DCE38;
-  extern undefined4 D_0032485C;
-  extern undefined D_001DCE2C;
-  extern undefined4 D_00324888;
-  extern undefined D_001DCE24;
-  int func_00110300(...);
-  extern undefined D_001DCE18;
+  struct Params { int kind; float color[3]; int flags[2]; float scale; int tail[2]; };
+  struct Frame {
+    char pad[0x2c];
+    int *parent;
+    static __forceinline void Detach(Frame *frame) {
+      void func_00110420(int, Frame *);
+      if (frame->parent) func_00110420(*frame->parent, frame);
+    }
+  };
+  struct Object { char pad[0x2c]; Frame *frame; };
+  extern char D_001D5580, D_001D68E4, D_001D29C7, D_001DCE38, D_001DCE2C, D_001DCE24, D_001DCE18;
+  static int D_00324844, D_0032487C, D_00324880;
+  static Object *D_00324884, *D_0032485C, *D_00324888;
+  static int D_00324848, D_00324850, D_003248A0;
+  int func_001229B0(char *);
+  void func_00063F30(int, float, float);
+  int func_0011F890(char *, Params *);
+  void func_0012F120(float *);
+  void func_0012FE20(float *, float, float, float);
+  void func_001105E0(int, float *, int);
+  void func_0010FB70(int, int, int);
+  void func_00131990(char *);
+  Object *func_0009C590(char *);
+  int func_00110300(Frame *, char *, int);
+  void func_00110420(int, Frame *);
   void func_00110330(int, int);
-  int func_00110420(...);
-  extern undefined4 D_00324848;
-  extern undefined4 D_00324850;
-  extern undefined4 D_003248A0;
-  extern int D_00324844,D_0032487C,D_00324880;
-  int func_0012F120(...),func_00131990(...);
-  extern char D_001D29C7;
-  int iVar1;
-  undefined4 uVar2;
-  __declspec(align(16)) char local_50[64];
-  
-  D_00324844 = func_001229B0(((undefined *)&D_001D5580));
-  func_00063F30(D_00324844,0x3f99999a,0x3fcccccd);
+  __declspec(align(16)) float m[16];
+
+  D_00324844 = func_001229B0(&D_001D5580);
+  func_00063F30(D_00324844, 1.2f, 1.6f);
   {
-  F4760Params a;
-  a.kind = 1;
-  a.flags[1] = 0;
-  a.scale = 1.0f;
-  a.tail[0] = 0;
-  a.tail[1] = 0;
-  a.color[0] = 1.0f;
-  a.color[1] = 1.0f;
-  a.color[2] = 1.0f;
-  D_0032487C = func_0011F890(((undefined *)&D_001D68E4),&a);
+    Params a;
+    memset(&a, 0, sizeof(a));
+    a.kind = 1;
+    a.flags[1] = 0;
+    a.scale = 1.0f;
+    a.tail[0] = 0;
+    a.tail[1] = 0;
+    a.color[0] = 1.0f;
+    a.color[1] = 1.0f;
+    a.color[2] = 1.0f;
+    D_0032487C = func_0011F890(&D_001D68E4, &a);
   }
-  func_0012F120(local_50);
-  func_0012FE20(local_50,0xc02fedd6,0x4016cbdc,0);
-  func_001105E0(D_0032487C,local_50,0);
+  func_0012F120(m);
+  func_0012FE20(m, -2.74889125f, 2.3561925f, 0.0f);
+  func_001105E0(D_0032487C, m, 0);
   {
-  F4760Params a;
-  a.kind = 0;
-  a.scale = 1.0f;
-  a.color[0] = 0.3f;
-  a.color[1] = 0.3f;
-  a.color[2] = 0.4f;
-  D_00324880 = func_0011F890(((undefined *)&D_001D68E4),&a);
+    Params a;
+    memset(&a, 0, sizeof(a));
+    a.kind = 0;
+    a.scale = 1.0f;
+    a.color[0] = 0.3f;
+    a.color[1] = 0.3f;
+    a.color[2] = 0.4f;
+    D_00324880 = func_0011F890(&D_001D68E4, &a);
   }
-  func_0010FB70(D_00324844,D_0032487C,3);
-  func_0010FB70(D_00324844,D_00324880,3);
-  func_00131990(((undefined *)&D_001D29C7));
-  D_00324884 = func_0009C590(((undefined *)&D_001DCE38));
-  D_0032485C = func_0009C590(((undefined *)&D_001DCE2C));
-  D_00324888 = func_0009C590(((undefined *)&D_001DCE24));
-  if (D_0032485C != 0) {
-    func_00110330(func_00110300(*(undefined4 *)(D_0032485C + 0x2c),((undefined *)&D_001DCE18),0x18),0);
-  }
-  if ((D_00324884 != 0) && (iVar1 = *(int *)(D_00324884 + 0x2c), *(volatile int *)(iVar1 + 0x2c) != 0)) {
-    func_00110420(**(undefined4 **)(iVar1 + 0x2c),iVar1);
-  }
-  if ((D_0032485C != 0) && (iVar1 = *(int *)(D_0032485C + 0x2c), *(volatile int *)(iVar1 + 0x2c) != 0)) {
-    func_00110420(**(undefined4 **)(iVar1 + 0x2c),iVar1);
-  }
-  if ((D_00324888 != 0) && (iVar1 = *(int *)(D_00324888 + 0x2c), *(volatile int *)(iVar1 + 0x2c) != 0)) {
-    func_00110420(**(undefined4 **)(iVar1 + 0x2c),iVar1);
-  }
+  func_0010FB70(D_00324844, D_0032487C, 3);
+  func_0010FB70(D_00324844, D_00324880, 3);
+  func_00131990(&D_001D29C7);
+  D_00324884 = func_0009C590(&D_001DCE38);
+  D_0032485C = func_0009C590(&D_001DCE2C);
+  D_00324888 = func_0009C590(&D_001DCE24);
+  if (D_0032485C != 0)
+    func_00110330(func_00110300(D_0032485C->frame, &D_001DCE18, 0x18), 0);
+  if (D_00324884 != 0 && D_00324884->frame->parent != 0)
+    func_00110420(*D_00324884->frame->parent, D_00324884->frame);
+  if (D_0032485C != 0 && D_0032485C->frame->parent != 0)
+    func_00110420(*D_0032485C->frame->parent, D_0032485C->frame);
+  if (D_00324888 != 0 && D_00324888->frame->parent != 0)
+    func_00110420(*D_00324888->frame->parent, D_00324888->frame);
   D_00324848 = 0;
   D_00324850 = 0;
   D_003248A0 = 0;
-  return;
 }
 
 void func_000F49A0(void)
