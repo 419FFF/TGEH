@@ -126,7 +126,7 @@ int _func_0013A020(int param_1, undefined4 param_2)
 int _func_0013A0A0(int param_1,int param_2){extern int _func_00116A90(int,int,int);extern void _func_0012E760(void*);extern void _func_0011C3B0(void*,void*,void*);extern int _D_00334C8C;int* p=(int*)_func_00116A90(0x8c,1,1);p[6]=param_2;p[8]=param_1;*((char*)p+0x1c)=1;_func_0012E760(p+10);_func_0012E760(p+14);_func_0012E760(p+18);p[22]=0;p[23]=0;p[24]=0;p[25]=0;p[26]=*(int*)(param_1+0xc);p[27]=0x3f800000;p[28]=0;p[5]=0;_func_0011C3B0(&_D_00334C8C,p,p);*((char*)p+0x1e)=0;return (int)p;}
 
 extern "C" double __cdecl pow(double, double);
-void __fastcall _func_0013A120(char *s, int unused, float p)
+static __declspec(noinline) void _func_0013A120(S960 *s, float p)
 {
   extern float _D_001D333C;
   extern float _D_001DF7DC;
