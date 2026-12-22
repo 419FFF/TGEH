@@ -278,7 +278,7 @@ void func_00075C60(int param_1)
     func_00104050((float)(a * D_001D29E0));
     return;
   }
-  func_00075A70();
+  func_00075A70(D_002FA608);
 }
 
 void func_00075D70(int param_1)
