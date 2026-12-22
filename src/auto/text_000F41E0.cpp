@@ -145,35 +145,23 @@ void func_000F4390(undefined4 param_1, undefined4 *param_2, undefined4 param_3, 
 
 void func_000F4400(int param_1)
 {
-  struct R
-  {
-    int key;
-    int pad[7];
-    int obj;
-  };
-  extern int D_00324838;
-  extern int D_00324834;
+  static int D_00324838;
+  static S_F4390 *D_00324834;
   int i;
-  int n = D_00324838;
-  R *base = (R *) D_00324834;
-  R *p = base;
+  S_F4390 *p = D_00324834;
   for (i = 0; i < D_00324838; i++, p++)
   {
-    if (p->key == param_1)
+    if (p->a == param_1)
     {
-      int o = p->obj;
-      D_00324838 = --n;
+      int o = p->x20;
+      D_00324838--;
       if (o)
       {
         *((int *) (o + 0x20)) = 0;
       }
-      base[i] = base[n];
+      D_00324834[i] = D_00324834[D_00324838];
       return;
     }
-  }
-
-  if (1)
-  {
   }
 }
 
