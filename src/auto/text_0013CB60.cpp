@@ -110,7 +110,18 @@ if(*(int*)(b+0x78)) *p|=1; else *p&=~1u;
 }
 }
 
-void func_0013D030(int *p, int mode, float value) { extern float D_001D6138; int *q = (int*)p[10]; double d = (double)value * D_001D6138; if (mode == 1) { func_0013CB60(0, (float)d); return; } func_0013CB60((float)d, (float)d); }
+void func_0013D030(int *p, int mode, float value)
+{
+  extern float D_001D6138;
+  int *pad = (int *)p[10];
+  double d = value;
+  d = d * D_001D6138;
+  if (mode == 1) {
+    func_0013CB60(0.0f, (float)d, pad);
+    return;
+  }
+  func_0013CB60((float)d, (float)d, pad);
+}
 
 void func_0013D070(int *param_1)
 {
