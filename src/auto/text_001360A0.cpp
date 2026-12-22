@@ -78,7 +78,7 @@ void func_001360A0(float *color,int *surface) {
  D_00332711=1;D_00332714=func_0010BA93();
 }
 
-#pragma optimize("t", off)
+#pragma optimize("", on)
 void func_00136320(void)
 {
     int i;
