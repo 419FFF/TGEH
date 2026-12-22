@@ -33,25 +33,29 @@ void _func_000ED830(int a, int b, int c, int d, int e, int g)
 {
   extern int D_0032464C, D_00324648;
   extern char *D_00324650;
-  extern float D_00324654, D_0032465C, D_001D2800, D_001D27B0, D_001D27B8;
+  extern float D_00324654, D_0032465C;
   float func_001219C0(char *);
   float func_00131210(float);
-  int func_00137870(int, int, int, float);
+  int func_00137870(float, float, float, float);
   int func_00105510(int, int, int, int, int, int);
   char buf[0x400];
-  long double v;
-  if (D_0032464C <= 0) {
-    int n = D_00324648 - 1;
-    memcpy(buf, D_00324650, n);
-    D_0032464C = n;
-    buf[n] = 0;
-  }
-  v = func_001219C0(buf);
-  v = func_00131210((float)(((long double)D_001D2800 - (v + (long double)D_00324654)) / (long double)D_0032465C));
-  v = (long double)D_001D27B0 - v;
-  if (v < (long double)D_001D27B8 || (long double)D_001D27B0 < v)
-    v = (long double)D_001D27B8;
-  func_00105510(a, b, c, func_00137870(0x3f800000, 0x3f800000, 0x3f800000, (float)((long double)D_001D27B0 - ((long double)D_001D27B0 - v) * ((long double)D_001D27B0 - v))), e, g);
+  float end;
+  float v;
+  int color;
+  int n = D_0032464C;
+  if (n <= 0)
+    n = D_00324648;
+  n--;
+  memcpy(buf, D_00324650, n);
+  D_0032464C = n;
+  buf[n] = 0;
+  end = func_001219C0(buf) + D_00324654;
+  v = 1.0f - func_00131210((320.0f - end) / D_0032465C);
+  if (v < 0.0f || v > 1.0f)
+    v = 0.0f;
+  v = 1.0f - v;
+  color = func_00137870(1.0f, 1.0f, 1.0f, 1.0f - v * v);
+  func_00105510(a, b, c, color, e, g);
 }
 
 void __cdecl _func_000ED920(void)
