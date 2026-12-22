@@ -15,7 +15,13 @@ void _func_00030A80(int p1,char *p2,float p3)
  *(float *)(o+0x9c)=t;
 }
 
-void _func_00030AD0(int a,int b,float c){float t=func_00131220((float)((double)c*8000.0f)); *(float*)(b+0x334)=(*(float*)(b+0x33c)-(float)**(unsigned int**)(b+0x32c))/(t*0.00025f); *(float*)(b+0x9c)=t;}
+void _func_00030AD0(int a, char *b, float c)
+{
+  char *anim = b + 0x310;
+  float t = func_00131220(c * 8000.0f);
+  *(float *)(anim + 0x24) = (*(float *)(anim + 0x2c) - (float)**(unsigned int **)(anim + 0x1c)) / (t * 0.00025f);
+  *(float *)(b + 0x9c) = t;
+}
 
 void func_00030B20(int p1, int p2)
 {
