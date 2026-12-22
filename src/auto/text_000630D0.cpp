@@ -247,7 +247,7 @@ static __declspec(noinline) void _func_00063690(int *self)
   D_002EF4FC = m[14];
   D_002EF500 = m[15];
   float f = func_00068CF0(*self, &D_002EF4F4, 10);
-  _func_00063530(f);
+  _func_00063530(self, f);
 }
 
 void _func_00063700(void) {
