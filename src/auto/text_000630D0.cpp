@@ -181,7 +181,7 @@ void __fastcall _func_00063490(float *self, float *a)
   _func_000633C0(D_001D27B0 / (float)D_001E4618 * r);
 }
 
-void _func_00063530(int *obj, float value) {
+static __declspec(noinline) void _func_00063530(int *obj, float value) {
  extern float D_001D27B8;
  int func_00135270(int);
  float func_00068BA0(int, float);
