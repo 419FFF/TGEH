@@ -3,12 +3,6 @@
 #include "ghidra.h"
 #include <string.h>
 
-#pragma optimize("p", on)
-
-#pragma optimize("", on)
-
-#pragma optimize("p", on)
-
 void __fastcall _func_000ED750(long a)
 {
     extern char D_001DCA6C[], D_001DCA60[], D_001DCA50[], D_001DCA3C[], D_001DCA24[], D_001DCA10[], D_001DCA00[], D_001DC9F0[];
