@@ -174,6 +174,8 @@ void func_00099EB0(int param_1)
 
 void func_00099EC0(void)
 {
+  struct Entry { char *obj; int type; };
+  struct Scene { char pad[0xe4]; int count; Entry entries[1]; };
   extern int D_00324AFC;
   int func_00088A50(...);
   unsigned char bVar1, bVar2, bVar4;
@@ -181,13 +183,11 @@ void func_00099EC0(void)
   int iVar5;
   int local_4;
   int *node;
-  char *local_8;
 
   local_4 = 0;
   if (*(int *)(D_00324AFC + 0xe4) != 0) {
-    local_8 = (char *)0xe8;
     do {
-      for (node = *(int **)(*(int *)(local_8 + D_00324AFC) + 0x294); node != 0; node = (int *)*node) {
+      for (node = *(int **)(((Scene *)D_00324AFC)->entries[local_4].obj + 0x294); node != 0; node = (int *)*node) {
         iVar5 = node[2];
         pbVar6 = 0;
         if (*(char *)(iVar5 + 0x12) == 1) {
@@ -233,7 +233,6 @@ void func_00099EC0(void)
         }
       }
       local_4 = local_4 + 1;
-      local_8 = local_8 + 8;
     } while (local_4 != *(int *)(D_00324AFC + 0xe4));
   }
 }
