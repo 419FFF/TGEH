@@ -413,7 +413,6 @@ void _func_00047F00(int self, int obj, float *pos, float dy, float *up, float li
     bool _func_00069E60(...);
     int _func_00069540(float *, float, void *, int);
     struct {
-        float cur;
         float a[4];
         float c[3];
         float b[4];
@@ -447,7 +446,7 @@ void _func_00047F00(int self, int obj, float *pos, float dy, float *up, float li
             s.c[2] = 0.0f;
             _func_00047E40(s.c, up, turn);
         }
-        if (float_ne(lim, 0.0f)) {
+        if (float_ne(0.0f, lim)) {
             *(float *)(obj + 0x34) = pos[1] = approach(pos[1], *(float *)(obj + 0x34), lim);
         } else {
             pos[1] = *(float *)(obj + 0x34);
