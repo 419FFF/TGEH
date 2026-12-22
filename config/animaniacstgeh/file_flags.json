@@ -515,6 +515,9 @@
   "src/auto/text_0011A6A0.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_0011CF30.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_0011D450.cpp": [
     "/Oy-"
   ],
