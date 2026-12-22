@@ -135,16 +135,13 @@ void func_000BDCF0(void) {
 }
 
 void func_000BDD90(void) {
-  unsigned int func_0013E3F4(...);
   func_000A3150(0,0);
   float *p=(float *)object_get_property(D_00308158,&D_001D967C,0);
-  float d = *(volatile float *)&D_001D27B8;
-  float a = *p;
-  if (d == a) return;
+  if ((double)D_001D27B8 == (double)*p) return;
   int *q=(int *)object_get_property(D_00308158,&D_001D9578,0);
   if (*q == 0x40400000) return;
   float *v=(float *)object_get_property(D_00308158,&D_001D9578,0);
-  unsigned int x=func_0013E3F4();
+  unsigned int x=(unsigned int)*v;
   if (x) func_000A3150(1,x);
 }
 
