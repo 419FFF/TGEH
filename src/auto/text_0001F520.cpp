@@ -92,7 +92,7 @@ int func_0004ECC0(...);
 int func_00047510(...);
 int func_000A1D10(...);
 extern undefined D_0000FFFF;
-int func_0004EF90(...);
+int angle_to_player(...);
 int func_00012070(...);
 extern undefined4 D_001D29E0;
 extern undefined4 D_001D29DC;
@@ -229,7 +229,7 @@ goto LAB_00002802;
 break;
 case 0x68:
 if (D_00307D6C == '\0') {
-lVar7 = (longdouble)func_0004EF90(param_1);
+lVar7 = (longdouble)angle_to_player(param_1);
 lVar8 = (longdouble)func_00012070(*(undefined4 *)(iVar1 + 0x158),(float)lVar7);
 if (lVar8 <= (longdouble)D_001D29E0) {
 if ((longdouble)D_001D29DC <= lVar8) {

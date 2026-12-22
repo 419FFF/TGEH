@@ -121,7 +121,7 @@ void func_00013FB0(int param_1)
   int func_000A1F50(...);
   int func_001100A0(...);
   int func_000124E0(...);
-  float func_0004EF90(...);
+  float angle_to_player(...);
   float func_00012070(int, float);
   extern float D_001D29E0;
   extern float D_001D29DC;
@@ -267,7 +267,7 @@ LAB_00002600:
   case 3:
     func_001100A0(*(undefined4 *)(param_1 + 0x2c),&local_78);
     func_000124E0(param_1,local_78,*(undefined4 *)piVar1[0xc],0x41700000);
-    local_7c = func_0004EF90(param_1);
+    local_7c = angle_to_player(param_1);
     fVar3 = func_00012070(piVar1[0x57],local_7c);
     if (fVar3 > D_001D29E0)
       *(float *)(piVar1 + 0x57) = *(float *)(piVar1 + 0x57) + D_001D29E0;

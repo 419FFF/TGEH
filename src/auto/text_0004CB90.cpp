@@ -132,7 +132,7 @@ void chase_enemy_update(int p)
   int func_00110330(...);
   int func_0007A5C0(...);
   int func_0009D3E0(...);
-  float func_0004EF90(...);
+  float angle_to_player(...);
   float func_00012070(...);
   int func_001100A0(...);
   int func_000124E0(...);
@@ -256,7 +256,7 @@ void chase_enemy_update(int p)
     {
       float f;
       float v;
-      f = func_0004EF90(p);
+      f = angle_to_player(p);
       v = func_00012070(s[0x13], *(undefined4 *)&f);
       if (v > D_001D29E0) {
         *(float *)&s[0x13] = *(float *)&s[0x13] + 0.1f;

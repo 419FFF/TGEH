@@ -39,7 +39,7 @@ float func_0012E870(void *, int);
 char func_00045E00(int, void *, void *, int, float, int, unsigned int, int);
 float func_000A2310(int);
 void func_000A2350(int, float);
-float func_0004EF90(int);
+float angle_to_player(int);
 void func_00110060(int, void *);
 void func_000124E0(int, void *, float, float);
 int func_00131310(void);
@@ -349,7 +349,7 @@ void _func_00053430(int a, char *s)
             goto to33;
         }
         {
-            float target = func_0004EF90(a);
+            float target = angle_to_player(a);
             t = func_00012070(SF(0x158), target);
             if (t > D_001D29E0)
                 SF(0x158) = SF(0x158) + D_001D29E0;

@@ -23,7 +23,7 @@ void func_00017A20(int param_1)
   extern char D_00307D6C;
   int anim_play(...);
   int func_0004F290(...);
-  float func_0004EF90(...);
+  float angle_to_player(...);
   float func_00012070(...);
   int anim_is_playing(...);
   int func_00110060(...);
@@ -93,7 +93,7 @@ void func_00017A20(int param_1)
       *piVar1 = 1;
       break;
     }
-    local_b0 = func_0004EF90(param_1);
+    local_b0 = angle_to_player(param_1);
     local_ac = func_00012070(piVar1[0x57], *(int *)&local_b0);
     if (local_ac > D_001D2C00) {
       *(float *)&piVar1[0x57] = *(float *)&piVar1[0x57] + 0.2f;

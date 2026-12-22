@@ -145,7 +145,7 @@ undefined4 func_00022BD0(void)
 
 float func_00022C10(int p, int q)
 {
-  float func_0004EF90(int);
+  float angle_to_player(int);
   long double func_00012070(float, float);
   int func_0012F120(...);
   int *new_var2;
@@ -158,7 +158,7 @@ float func_00022C10(int p, int q)
   extern float D_001D27B8;
   extern float D_001D2BF4;
   extern char D_001D3408;
-  float f = func_0004EF90(p);
+  float f = angle_to_player(p);
   volatile int new_var4;
   long double d = func_00012070(f, *((float *) (q + 0x2dc)));
   float r;

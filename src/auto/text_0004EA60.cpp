@@ -152,7 +152,7 @@ void func_0004ED30(int actor,int state,char active) {
  }
 }
 #pragma optimize("", on)
-void func_0004EF90(int param_1)
+void angle_to_player(int param_1)
 {
   int func_001100A0(...); extern int g_player; int func_0012F7A0(...); int func_0012E6D0(...);
   float func_0012EA60(...); int func_00047510(...);

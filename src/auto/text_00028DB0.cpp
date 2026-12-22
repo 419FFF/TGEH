@@ -208,11 +208,11 @@ void func_00029200(int o)
 
 float __cdecl _func_000293B0(int p, int q)
 {
-  float func_0004EF90(int); float func_00012070(float, float);
+  float angle_to_player(int); float func_00012070(float, float);
   int func_0012F120(...); int func_00115170(...); int func_0012F2E0(...);
   int func_00068DA0(...); int func_001105E0(...);
   extern float D_001D27B8, D_001D386C;
-  float f = func_0004EF90(p);
+  float f = angle_to_player(p);
   float d = func_00012070(f, *(float*)(q + 0x7c));
   float r;
   int b[4]; int t[16];

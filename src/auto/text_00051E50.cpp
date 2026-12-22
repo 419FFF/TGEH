@@ -43,7 +43,7 @@ extern void func_0004ECA0(int, int);
 extern void func_0004ECC0(int, int);
 extern int func_0004F910(int, int, int);
 extern float func_00012070(float, float);
-extern float func_0004EF90(int);
+extern float angle_to_player(int);
 extern void func_000124E0(int, void *, float, float);
 extern void func_00045AF0(int, int, int);
 extern char func_00045E00(int, int, int, int, float, int, int, int);
@@ -259,7 +259,7 @@ void _func_00051E50(int object, int q) {
         *(int *)(Q68 + 0x600) = 0;
         break;
     case 0x19:
-        t = func_0004EF90(object);
+        t = angle_to_player(object);
         d = func_00012070(QF(0x158), t);
         if (d > D_001D29E0)
             QF(0x158) = QF(0x158) + 0.1f;

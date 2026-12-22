@@ -562451,6 +562451,7 @@
   "func_00047960": "enemy_sense_player",
   "func_0004D210": "chase_enemy_can_reach_player",
   "func_0004D320": "chase_enemy_update",
+  "func_0004EF90": "angle_to_player",
   "func_00052D00": "npc_patrol_update",
   "func_0009C7A0": "object_get_property",
   "func_000A22B0": "anim_play",

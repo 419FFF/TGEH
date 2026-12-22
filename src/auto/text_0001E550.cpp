@@ -50,7 +50,7 @@ int _func_00115100(int, void *); void _func_001100A0(int, int *); void _func_001
 void _func_0004F290(int); float _func_000A1EE0(int); int _func_0013E3F4(void); void _func_000A1D10(int, int, int, int, float, float); void _func_000A1F10(int, float);
 void _func_000204F0(int); void _func_0007C3F0(float, int, int, int); void _func_0001E500(int); int _func_000A1F50(int); void _func_00110330(int, int);
 char _func_0004F1D0(int); void anim_play(int, int, int, int, int, float); int anim_is_playing(int); void _func_00056C00(int, int *);
-float _func_0004EF90(int); float _func_00012070(float, float); void _func_00110000(int); void _func_000F8FA0(int); void _func_00014DB0(int);
+float angle_to_player(int); float _func_00012070(float, float); void _func_00110000(int); void _func_000F8FA0(int); void _func_00014DB0(int);
 unsigned int enemy_sense_player(int, int *, int, int, int, int); int _func_000F8F40(int); void _func_00110420(int, int); void _func_00110480(int, int, int);
 void _func_0012F120(float *); void _func_000475E0(float *, int *, int *, int, int *); void _func_0004F0F0(int, float *, int *); void _func_001105E0(int, void *, int); void _func_0007C4C0(int);
 void func_0001E930(int *param_1);
@@ -209,7 +209,7 @@ void func_0001EAC0(int p)
             s[0x28] = 0x38;
             break;
         case 0x38:
-            f = _func_0004EF90(p);
+            f = angle_to_player(p);
             q = _func_00012070(*(float *)&s[0x58], f);
             if (q > 0.1f)
                 *(float *)&s[0x58] += 0.1f;

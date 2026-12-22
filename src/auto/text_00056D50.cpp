@@ -299,7 +299,7 @@ void func_00057480(int param_1)
 
 float func_00057610(int a, int p)
 {
-  float func_0004EF90(...);
+  float angle_to_player(...);
   float func_00012070(float, float);
   extern float D_001D27B8, D_001D386C;
   int func_0012F120(...), func_00115170(...), func_0012F2E0(...), func_00068DA0(...), func_001105E0(...);
@@ -307,7 +307,7 @@ float func_00057610(int a, int p)
   __declspec(align(16)) float m[12];
   float pos[3], dir[3];
   float q[19];
-  t = func_0004EF90(a);
+  t = angle_to_player(a);
   d = func_00012070(t, *(float *)(p + 0x8c));
   if (d > D_001D27B8) {
     d -= D_001D386C;

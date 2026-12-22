@@ -31,7 +31,7 @@ float func_00049E40(void *, void *);
 float func_0004A210(void *, void *);
 void func_0004A460(int, int *, char);
 float func_00047C90(int, int, int);
-float func_0004EF90(int);
+float angle_to_player(int);
 float func_00012070(float, float);
 char func_0004F1D0(int);
 void func_0004F290(int);
@@ -290,7 +290,7 @@ void _func_0004A580(int a)
                     return;
                 }
             } else {
-                float g = func_00012070(FL(s, 0x94), func_0004EF90(a));
+                float g = func_00012070(FL(s, 0x94), angle_to_player(a));
                 if (g > D_001D4F28) {
                     if (FL(s, 0x84) > D_001D37AC) {
                         func_000A1D10(s[0x15], 1, 0, 0xFFFF, 24.0f, 0.1f);
@@ -343,7 +343,7 @@ void _func_0004A580(int a)
             unsigned int mid = ((v[1] - v[0]) >> 1) + v[0];
             float g;
             if (r <= (float)mid)
-                f = func_0004EF90(a);
+                f = angle_to_player(a);
             else
                 f = FL(s, 0x98);
             g = func_00012070(FL(s, 0x94), f);

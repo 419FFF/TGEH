@@ -26,7 +26,7 @@ void func_0001A000(int p)
   int func_000461D0(int, int);
   char func_00045E00(int, int *, int *, int, int, int, int, int);
   void func_000124E0(int, int, int, int);
-  float func_0004EF90(int);
+  float angle_to_player(int);
   float func_00012070(float, float);
   void func_0007A4D0(int, int);
   void func_00110330(int, int);
@@ -177,7 +177,7 @@ void func_0001A000(int p)
     }
     func_001100A0(*(int *)(p + 0x2c), wpos);
     func_000124E0(p, *(int *)&wpos[2], *(int *)s[9], 0x41700000);
-    t = func_0004EF90(p);
+    t = angle_to_player(p);
     d = func_00012070(((float *)s)[0x2c], t);
     if (d > D_001D29E0)
       ((float *)s)[0x2c] = ((float *)s)[0x2c] + 0.1f;
