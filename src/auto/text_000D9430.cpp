@@ -224,7 +224,7 @@ void _func_000D9FB0(void)
   extern void func_0012F120(D9FB0_Mat *);
   extern void func_0012FE20(D9FB0_Mat *, int, int, int);
   extern void func_0012F2E0(D9FB0_Mat *, D9FB0_Obj *);
-  extern void func_000D5170(D9FB0_Obj *, int);
+  extern void part_update_transform(D9FB0_Obj *, int);
   D9FB0_Mat m;
   D9FB0_Obj *g = D_0031E514;
   D9FB0_Ent *e;
@@ -238,14 +238,14 @@ void _func_000D9FB0(void)
     func_0012FE20(&m, e->a, e->b, e->c);
     func_0012F2E0(&m, e->obj);
     *(D9FB0_Mat *)e->obj = m;
-    func_000D5170(e->obj, e->d);
+    part_update_transform(e->obj, e->d);
   }
   if (g->f4 > D_001D2808) g->flag = 1;
 }
 
 void __cdecl _func_000DA0A0(void) { extern int _D_0031E514; extern char _D_001DB34C; extern float _D_001DB348; extern int __cdecl sound_find(int,void*); extern void __cdecl sound_play(int,int); extern void __cdecl _func_000D9C50(void); int p=_D_0031E514; sound_play(sound_find(*(int *)(p+0x10),&_D_001DB34C),0); float *t=(float *)(p+0xc08); *t-=_D_001DB348; if(*t<0.0f){ *t=0.0f; _func_000D9C50(); } }
 
-unsigned char func_000DA2A0(char *p) { extern float D_001D27F4,D_001D3ADC; extern float func_00131210(float); extern void func_0012FE20(void*,int,int,float); extern int func_000D5170(...); float f=(*(float *)(p+0x130)-*(float *)(p+0x12c))*D_001D27F4; if(func_00131210(f)>D_001D3ADC) { f=f+*(float *)(p+0x12c); *(float *)(p+0x12c)=f; func_0012FE20(p+0xa0,0,0,f); func_000D5170(p+0xa0,*(int *)(p+0x94)); return 0; } return 1; }
+unsigned char func_000DA2A0(char *p) { extern float D_001D27F4,D_001D3ADC; extern float func_00131210(float); extern void func_0012FE20(void*,int,int,float); extern int part_update_transform(...); float f=(*(float *)(p+0x130)-*(float *)(p+0x12c))*D_001D27F4; if(func_00131210(f)>D_001D3ADC) { f=f+*(float *)(p+0x12c); *(float *)(p+0x12c)=f; func_0012FE20(p+0xa0,0,0,f); part_update_transform(p+0xa0,*(int *)(p+0x94)); return 0; } return 1; }
 
 float __cdecl _func_000DA320(float a,float b) { extern float _D_001D286C,_D_001D2868; if(b>a){ float d=b-a; if(d<_D_001D286C) return d; return d-_D_001D2868; } if(a-b<_D_001D286C) return b-a; return (b-a)+_D_001D2868; }
 

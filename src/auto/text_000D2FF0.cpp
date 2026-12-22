@@ -197,7 +197,7 @@ void func_000D36B0(void) {
 
 void func_000D3780(undefined4 p){int func_00110060(...);int func_001105E0(...);int func_00110000(...);extern int D_0031ACB0;extern float D_001D3418;__declspec(align(16)) float b[16];__declspec(align(16)) float a[16];func_00110060(D_0031ACB0,a);func_00110060(p,b);b[12]=a[12];b[13]=a[13]-D_001D3418;b[14]=a[14];func_001105E0(p,b,0);func_00110000(p);}
 
-unsigned char func_000D37F0(void){int func_00110330(...);int func_0012FE20(void*,float,float,int);int func_000D5170(...);extern int D_0031AE80,D_0031AD10,D_0031AD00;extern unsigned char D_0031AD9C;extern float D_0031ADDC,D_0031ADD8;unsigned char result=0;D_0031AD9C=result;func_00110330(D_0031AE80,0);D_0031ADDC+=0.02f;D_0031ADD8+=D_0031ADDC;if(D_0031ADD8>1.5707964f){D_0031ADD8=1.5707964f;result=1;}func_0012FE20(&D_0031AD10,D_0031ADD8+3.1415927f,3.1415927f,0);func_000D5170(&D_0031AD10,D_0031AD00);return result;}
+unsigned char func_000D37F0(void){int func_00110330(...);int func_0012FE20(void*,float,float,int);int part_update_transform(...);extern int D_0031AE80,D_0031AD10,D_0031AD00;extern unsigned char D_0031AD9C;extern float D_0031ADDC,D_0031ADD8;unsigned char result=0;D_0031AD9C=result;func_00110330(D_0031AE80,0);D_0031ADDC+=0.02f;D_0031ADD8+=D_0031ADDC;if(D_0031ADD8>1.5707964f){D_0031ADD8=1.5707964f;result=1;}func_0012FE20(&D_0031AD10,D_0031ADD8+3.1415927f,3.1415927f,0);part_update_transform(&D_0031AD10,D_0031AD00);return result;}
 
 unsigned char func_000D3880(void) {
  extern int D_0031ACB0; extern int D_0031B7E8; extern float D_0031B830,D_0031B834,D_0031B838;

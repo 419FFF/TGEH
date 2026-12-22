@@ -164,7 +164,7 @@ int _func_000D5C80(void)
   void _func_0011F270(int *, float, void *, int);
   void _func_0012E650(void *, void *);
   void vec3_add(void *, void *, void *);
-  void _func_000D5170(void *, int);
+  void part_update_transform(void *, int);
   void _func_00110330(int, int);
   char b1[16], b2[16];
   float f1, f2, t;
@@ -179,7 +179,7 @@ int _func_000D5C80(void)
   _func_0011F270((int *)(D_0031E4D0 + 4), f2, b2, 0);
   _func_0012E650(b2, b1);
   vec3_add(&D_0031BC50, &D_0031BC90, b2);
-  _func_000D5170(&D_0031BC20, D_0031BC14);
+  part_update_transform(&D_0031BC20, D_0031BC14);
   n = (unsigned int)(D_0031E4CC * D_001D2BB4 + D_001D4F88);
   if (n > 0) {
     i = n;
@@ -211,7 +211,7 @@ int func_000D5E00(void)
     extern int D_0031BA64, D_0031BAF4, D_0031BB84, D_0031BC14;
     extern char D_0031BA70, D_0031BB00, D_0031BB90, D_0031BC20, D_0031BB70;
     extern float D_0031D4A0[], D_0031C0F0[], D_0031D9C0[];
-    void func_000D5170(void *, int);
+    void part_update_transform(void *, int);
     float func_0012E7B0(void *, void *);
     float s;
     float *p, *q;
@@ -221,20 +221,20 @@ int func_000D5E00(void)
         D_0031E4F4 = -3.0f;
     s = -D_0031E4F4;
     D_0031BAA0 = D_0031BAA0 + s;
-    func_000D5170(&D_0031BA70, D_0031BA64);
+    part_update_transform(&D_0031BA70, D_0031BA64);
     D_0031BB30 = D_0031BB30 + s;
-    func_000D5170(&D_0031BB00, D_0031BAF4);
+    part_update_transform(&D_0031BB00, D_0031BAF4);
     D_0031BBC0 = D_0031BBC0 + s;
-    func_000D5170(&D_0031BB90, D_0031BB84);
+    part_update_transform(&D_0031BB90, D_0031BB84);
     p = D_0031D4A0;
     i = 3;
     do {
         p[0] = s + p[0];
-        func_000D5170(p - 0xc, *(int *)(p - 0xf));
+        part_update_transform(p - 0xc, *(int *)(p - 0xf));
         p[0x6c] = s + p[0x6c];
-        func_000D5170(p + 0x60, *(int *)(p + 0x5d));
+        part_update_transform(p + 0x60, *(int *)(p + 0x5d));
         p[0xd8] = s + p[0xd8];
-        func_000D5170(p + 0xcc, *(int *)(p + 0xc9));
+        part_update_transform(p + 0xcc, *(int *)(p + 0xc9));
         p += 0x24;
         i--;
     } while (i != 0);
@@ -245,9 +245,9 @@ int func_000D5E00(void)
         q = p;
         do {
             q[0] = s + q[0];
-            func_000D5170(q - 0xc, *(int *)(q - 0xf));
+            part_update_transform(q - 0xc, *(int *)(q - 0xf));
             q[-0xfc] = s + q[-0xfc];
-            func_000D5170(q - 0x108, *(int *)(q - 0x10b));
+            part_update_transform(q - 0x108, *(int *)(q - 0x10b));
             q += 0x24;
             j--;
         } while (j != 0);
@@ -258,12 +258,12 @@ int func_000D5E00(void)
     i = 0x14;
     do {
         p[0] = s + p[0];
-        func_000D5170(p - 0xc, *(int *)(p - 0xf));
+        part_update_transform(p - 0xc, *(int *)(p - 0xf));
         p += 0x24;
         i--;
     } while (i != 0);
     D_0031BC50 = D_0031BC50 + s;
-    func_000D5170(&D_0031BC20, D_0031BC14);
+    part_update_transform(&D_0031BC20, D_0031BC14);
     if (func_0012E7B0(&D_0031BB30, &D_0031BB70) > D_001DAE68)
         return 1;
     return 0;

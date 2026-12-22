@@ -58,7 +58,7 @@ void func_000DA480(void)
 {
   extern undefined4 D_0031E514;
   int func_0012FD80(...);
-  int func_000D5170(...);
+  int part_update_transform(...);
   int iVar1;
   int iVar2;
   int iVar3;
@@ -66,12 +66,12 @@ void func_000DA480(void)
   iVar1 = D_0031E514;
   iVar3 = D_0031E514 + 0xb0;
   func_0012FD80(iVar3,*(undefined4 *)(D_0031E514 + 0x918));
-  func_000D5170(iVar3,*(undefined4 *)(iVar1 + 0xa4));
+  part_update_transform(iVar3,*(undefined4 *)(iVar1 + 0xa4));
   iVar3 = iVar1 + 0x140;
   iVar2 = 5;
   do {
     func_0012FD80(iVar3,*(undefined4 *)(iVar1 + 0x91c));
-    func_000D5170(iVar3,*(undefined4 *)(iVar3 + -0xc));
+    part_update_transform(iVar3,*(undefined4 *)(iVar3 + -0xc));
     iVar3 = iVar3 + 0x90;
     iVar2 = iVar2 + -1;
   } while (iVar2 != 0);
@@ -148,7 +148,7 @@ void func_000DA6A0(void)
   extern char D_001DB3D0, D_0031E530;
   int func_000A27E0(float); int func_000B55C0(float); int sound_find(...); int sound_play(...);
   int func_0012F120(...); int func_0012FE20(void *, int, int, float); int func_0012F5B0(...);
-  int func_00011CB0(...); int func_0012E650(...); int vec3_add_to(...); int func_000D5170(...);
+  int func_00011CB0(...); int func_0012E650(...); int vec3_add_to(...); int part_update_transform(...);
   char *p = D_0031E514;
   float f, g;
   float v[3];
@@ -177,7 +177,7 @@ void func_000DA6A0(void)
     func_0012E650(m60, v);
     vec3_add_to(m60, m9c);
     func_00011CB0(p + 0x850, m90);
-    func_000D5170(p + 0x850, *(int *)(p + 0x844));
+    part_update_transform(p + 0x850, *(int *)(p + 0x844));
   }
 }
 
@@ -200,7 +200,7 @@ void _func_000DAE60(void)
   extern int D_0031B864;
   extern M_000DA570 D_0031B870;
   int func_00011CB0(...);
-  int func_000D5170(...);
+  int part_update_transform(...);
   int func_000D51E0(...);
   int iVar1;
   int iVar2;
@@ -209,22 +209,22 @@ void _func_000DAE60(void)
   iVar1 = D_0031E514;
   iVar3 = iVar1 + 0x6d0;
   func_00011CB0(iVar3, iVar1 + 0x710);
-  func_000D5170(iVar3, *(undefined4 *)(iVar1 + 0x6c4));
+  part_update_transform(iVar3, *(undefined4 *)(iVar1 + 0x6c4));
   iVar3 = iVar1 + 0xb0;
   func_00011CB0(iVar3, iVar1 + 0xf0);
-  func_000D5170(iVar3, *(undefined4 *)(iVar1 + 0xa4));
+  part_update_transform(iVar3, *(undefined4 *)(iVar1 + 0xa4));
   iVar3 = iVar1 + 0x7a0;
   func_00011CB0(iVar3, iVar1 + 0x7e0);
-  func_000D5170(iVar3, *(undefined4 *)(iVar1 + 0x794));
+  part_update_transform(iVar3, *(undefined4 *)(iVar1 + 0x794));
   iVar3 = iVar1 + 0x410;
   func_00011CB0(iVar3, iVar1 + 0x450);
-  func_000D5170(iVar3, *(undefined4 *)(iVar1 + 0x404));
+  part_update_transform(iVar3, *(undefined4 *)(iVar1 + 0x404));
   iVar3 = iVar1 + 0x4c0;
   func_00011CB0(iVar3, iVar1 + 0x500);
-  func_000D5170(iVar3, *(undefined4 *)(iVar1 + 0x4b4));
+  part_update_transform(iVar3, *(undefined4 *)(iVar1 + 0x4b4));
   iVar3 = iVar1 + 0x550;
   func_00011CB0(iVar3, iVar1 + 0x590);
-  func_000D5170(iVar3, *(undefined4 *)(iVar1 + 0x544));
+  part_update_transform(iVar3, *(undefined4 *)(iVar1 + 0x544));
   iVar3 = iVar1 + 0x144;
   iVar2 = 5;
   do {
@@ -244,7 +244,7 @@ void _func_000DAE60(void)
     *(volatile int *)(iVar3 + 0x30) = *(volatile int *)(iVar3 + 0x70);
     *(volatile int *)(iVar3 + 0x34) = *(volatile int *)(iVar3 + 0x74);
     *(volatile int *)(iVar3 + 0x38) = *(volatile int *)(iVar3 + 0x78);
-    func_000D5170(iVar3 - 4, *(volatile int *)(iVar3 - 0x10));
+    part_update_transform(iVar3 - 4, *(volatile int *)(iVar3 - 0x10));
     iVar3 = iVar3 + 0x90;
     iVar2 = iVar2 + -1;
   } while (iVar2 != 0);

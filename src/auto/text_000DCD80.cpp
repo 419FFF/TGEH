@@ -10,7 +10,7 @@ void func_000DCE40(void)
   extern int D_0031FC84, D_0031FC88, D_0031FC8C, D_0031FC78, D_0031FC7C, D_0031FC80;
   extern int D_0031FC10, D_0031FC14, D_0031FC18; extern float D_001D35F8, D_00307DB4, D_0031E6C4;
   extern char D_001DB5F4;
-  float func_0012E7B0(...); int func_000DCA80(...), vec3_sub(...), vec3_add(...), func_000D5170(...), func_00103210(...), sound_play(...);
+  float func_0012E7B0(...); int func_000DCA80(...), vec3_sub(...), vec3_add(...), part_update_transform(...), func_00103210(...), sound_play(...);
   char *p = D_0031FB50;
   int a[3], b[3], c[3], d[3];
   if (p != 0 && D_0031EA90 == 0) {
@@ -28,7 +28,7 @@ void func_000DCE40(void)
       *(int*)(p + 0x40) = a[0];
       *(int*)(p + 0x44) = a[1];
       *(int*)(p + 0x48) = a[2];
-      func_000D5170(p + 0x10, *(int*)(p + 4));
+      part_update_transform(p + 0x10, *(int*)(p + 4));
       b[0] = 0;
       *(float*)&b[1] = *(float*)(*(char**)p + 0xf8);
       b[2] = 0;
@@ -316,7 +316,7 @@ void func_000DD560(int *self)
 }
 
 #pragma optimize("y", on)
-void func_000DD770(int p,int q){int vec3_sub(...);int vec3_add(...);int func_000D5170(...);int func_000DCB30(...);float v[9];v[1]=(float)(-((double)*(float*)(p+0x214)-(double)*(float*)(p+0x44)-(double)*(float*)(*(int*)(p+0x1d4)+0x14)));*(int*)&v[0]=0;v[2]=0.0f;vec3_sub(&v[3],q+0x254,q+0x40);vec3_add(&v[6],q+0x40,&v[3]);vec3_add(p+0x40,&v[6],v);func_000D5170(p+0x10,*(int*)(p+4));func_000DCB30();}
+void func_000DD770(int p,int q){int vec3_sub(...);int vec3_add(...);int part_update_transform(...);int func_000DCB30(...);float v[9];v[1]=(float)(-((double)*(float*)(p+0x214)-(double)*(float*)(p+0x44)-(double)*(float*)(*(int*)(p+0x1d4)+0x14)));*(int*)&v[0]=0;v[2]=0.0f;vec3_sub(&v[3],q+0x254,q+0x40);vec3_add(&v[6],q+0x40,&v[3]);vec3_add(p+0x40,&v[6],v);part_update_transform(p+0x10,*(int*)(p+4));func_000DCB30();}
 
 void func_000DD800(void)
 {
@@ -368,7 +368,7 @@ void func_000DD930(void)
  extern float D_001D27B0,D_0031EA80,D_0031EA84,D_0031EA60,D_0031EA64,D_0031EA68,D_0031EA6C,D_0031EA70,D_0031FC2C,D_0031EA88,D_001D29E0,D_001D29D8,D_001DABB0,D_001D548C;
  extern unsigned char D_0031E770,D_0031E760;
  int func_000A29C0(...); void func_000DD800(void);
- int func_000ECB20(...); int func_0012ECA0(...);int func_0012F0F0(...);int func_0012FE20(...);int func_000D5170(...); int func_000DD560(...);
+ int func_000ECB20(...); int func_0012ECA0(...);int func_0012F0F0(...);int func_0012FE20(...);int part_update_transform(...); int func_000DD560(...);
  int *old=(int*)D_0031EA8C;
  int amountBits=0x3f800000;
  func_000A29C0(1);
@@ -398,7 +398,7 @@ void func_000DD930(void)
  else if((double)D_0031EA88<D_001D548C) *(int*)&D_0031EA88=0xbf32b8c3;
  func_0012F0F0(&D_0031E770);
  func_0012FE20(&D_0031E770,0,*(int*)&D_0031EA88,0);
- func_000D5170(&D_0031E770,D_0031E764);
+ part_update_transform(&D_0031E770,D_0031E764);
  if(!old){
  func_000DD560(&D_0031E760);func_000DCD80();return;
  }

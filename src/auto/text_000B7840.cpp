@@ -83,7 +83,7 @@ void func_000B7AE0(char *param)
   void vec3_sub(float *, char *, char *);
   void vec3_rotate(float *, char *);
   void vec3_add_to(float *, char *);
-  void func_000D5170(int, int);
+  void part_update_transform(int, int);
   int func_0009C590(char *);
   void func_00110060(int, void *);
   void func_001105E0(int, void *, int);
@@ -117,7 +117,7 @@ void func_000B7AE0(char *param)
   *(int *)(g + 0x1994) = *(int *)&vec[1];
   *(int *)(g + 0x1998) = *(int *)&vec[2];
   o = *(int *)(*(int *)(g + 0x1950) + 0x2c);
-  func_000D5170((int)d, o);
+  part_update_transform((int)d, o);
   func_00110060(*(int *)(func_0009C590(&D_001D8F4C) + 0x2c), &mat);
   t = *(float *)&mat.w[8];
   *(float *)&mat.w[12] = (float)(t * D_001D35FC + *(float *)&mat.w[12]);
@@ -126,7 +126,7 @@ void func_000B7AE0(char *param)
   t = *(float *)&mat.w[10];
   *(float *)&mat.w[14] = (float)(t * D_001D35FC + *(float *)&mat.w[14]);
   *(struct Block16 *)d = mat;
-  func_000D5170((int)d, *(int *)(*(int *)(g + 0x1950) + 0x2c));
+  part_update_transform((int)d, *(int *)(*(int *)(g + 0x1950) + 0x2c));
   func_001105E0(*(int *)(g + 0x1954), &mat, 0);
   func_00110000(*(int *)(g + 0x1954));
   func_00012D60(*(int *)(g + 0x1950), 0x2f);
@@ -141,7 +141,7 @@ void func_000B7C50(int arg)
   void vec3_sub(float *, char *, char *);
   void vec3_rotate(float *, char *);
   void vec3_add_to(float *, void *);
-  void func_000D5170(int, int);
+  void part_update_transform(int, int);
   void func_0012FE20(void *, float, float, float);
   void func_0012F160(void *, void *, void *);
   float func_0012E7B0(void *, void *);
@@ -183,7 +183,7 @@ void func_000B7C50(int arg)
   *(int *)(g + 0x1a30) = *(int *)&vec[0];
   *(int *)(g + 0x1a34) = *(int *)&vec[1];
   *(int *)(g + 0x1a38) = *(int *)&vec[2];
-  func_000D5170((int)m, *(int *)(*(int *)(g + 0x19f0) + 0x2c));
+  part_update_transform((int)m, *(int *)(*(int *)(g + 0x19f0) + 0x2c));
   ((int *)m)[0] = *(int *)src;
   ((int *)m)[1] = *(int *)(src + 4);
   ((int *)m)[2] = *(int *)(src + 8);

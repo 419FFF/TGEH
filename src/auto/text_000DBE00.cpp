@@ -21,7 +21,7 @@ void squisher_grinder_update(void)
   int vec3_add_to(...);
   int sound_find(...);
   int sound_play(...);
-  int func_000D5170(...);
+  int part_update_transform(...);
   float func_0009A8A0(...);
   char func_000DA2A0(...);
   char *g;
@@ -92,7 +92,7 @@ void squisher_grinder_update(void)
     *(int *)(g + 0x49c) = 0;
     break;
   }
-  func_000D5170(g + 0x410, *(int *)(g + 0x404));
+  part_update_transform(g + 0x410, *(int *)(g + 0x404));
   switch (*(int *)(e + 0x134)) {
   case 1:
     if (*(short *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18 + 0x10) != 0) {
@@ -180,8 +180,8 @@ void squisher_grinder_update(void)
     }
     break;
   }
-  func_000D5170(e + 0x10, *(int *)(e + 4));
-  func_000D5170(e + 0xa0, *(int *)(e + 0x94));
+  part_update_transform(e + 0x10, *(int *)(e + 4));
+  part_update_transform(e + 0xa0, *(int *)(e + 0x94));
 }
 
 void func_000DC430(void) { extern int D_0031E514,g_player,D_002EECA0,D_00308158,D_003251D8; extern char D_001D8018; int func_000687F0(...); int func_00136450(...); int func_000A29C0(...); int func_000A2840(...); int func_000A2780(...); int func_000A3070(...); int func_000DAE60(...); int func_0002DF20(...); int func_0009C590(...); int func_0009D3E0(...); int func_0009D640(...); int func_00107C40(...); int func_00116FB0(...); int func_000A2E30(...); char *p=(char*)D_0031E514,*q; func_000687F0();func_00136450();func_000A29C0(0);func_000A2840();q=(char*)D_0031E514;func_000A2780(0x3a,0,0);func_000A3070(q+0x9ec);func_000DAE60();func_0002DF20(g_player);D_002EECA0=1;func_0009D3E0(func_0009C590(&D_001D8018));func_0009D640(func_0009C590(&D_001D8018));if(*p)func_00107C40(D_003251D8,D_00308158,D_00308158);func_00116FB0(p);func_000A2E30(0); }
@@ -390,7 +390,7 @@ extern int D_0031E7F4, D_0031EA88, D_0031E894;
 extern float D_0031E974, D_0031E7A4;
 void func_0012E700(void*, void*, void*);
 void func_0012F730(void*, void*, void*);
-void func_000D5170(void*, int);
+void part_update_transform(void*, int);
 void func_0012FE20(void*, int, int, int);
 void vec3_add(void*, void*, void*);
 void func_000DCB30(void)
@@ -399,14 +399,14 @@ void func_000DCB30(void)
     struct { int x; float y; int z; int w; } v;
     func_0012E700(local, D_0031E9B0, D_0031E7E0);
     func_0012F730(D_0031E970, local, D_0031E770);
-    func_000D5170(D_0031E940, (int)D_0031E934);
+    part_update_transform(D_0031E940, (int)D_0031E934);
     func_0012E700(local, D_0031E870, D_0031E7E0);
     func_0012F730(D_0031E830, local, D_0031E770);
-    func_000D5170(D_0031E800, D_0031E7F4);
+    part_update_transform(D_0031E800, D_0031E7F4);
     func_0012E700(local, D_0031E910, D_0031E7E0);
     func_0012F730(D_0031E8D0, local, D_0031E770);
     func_0012FE20(D_0031E8A0, 0, D_0031EA88, 0);
-    func_000D5170(D_0031E8A0, D_0031E894);
+    part_update_transform(D_0031E8A0, D_0031E894);
     float t = (float)((double)D_0031E974 - D_0031E7A4 - *(float*)(D_0031E934 + 0x14));
     v.x = 0;
     v.y = t;

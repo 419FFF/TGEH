@@ -8,7 +8,7 @@ struct Obj_DB0D0 {
   char b4; char padb5[7]; int bc; char c0;
 };
 void func_0012E750(void*);
-void func_000D5170(int,void*);
+void part_update_transform(int,void*);
 extern float D_001D7B70, D_001D27D4, D_001D27B0;
 int func_000DA570(...);
 extern int D_0031E514,D_0031E518,D_0031E51C,D_0031E520;
@@ -59,7 +59,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
         *(int *)&s->pos[0] = D_0031E518;
         *(int *)&s->pos[1] = D_0031E51C;
         *(int *)&s->pos[2] = D_0031E520;
-        func_000D5170((int)s->m10, (void *)s->node);
+        part_update_transform((int)s->m10, (void *)s->node);
         s->c0 = 1;
         s->state = 2;
         break;
@@ -239,7 +239,7 @@ void func_000DB0D0(Obj_DB0D0 *s)
         *(int *)(g + 0x7d4) = *(int *)&s->pos[1];
         *(int *)(g + 0x7d8) = *(int *)&s->pos[2];
         *(float *)(g + 0x7d4) -= D_001D4270;
-        func_000D5170((int)(g + 0x7a0), (void *)*(int *)(g + 0x794));
+        part_update_transform((int)(g + 0x7a0), (void *)*(int *)(g + 0x794));
         func_00110000(*(int *)(g + 0x794));
         s->state = 0xb;
         *(int *)&s->pos[0] = D_0031E518;
@@ -368,7 +368,7 @@ void func_000DBCB0(void)
       }
       break;
   }
-  func_000D5170((int) (s + 0x7a0), (void *) (*((int *) (s + 0x794))));
+  part_update_transform((int) (s + 0x7a0), (void *) (*((int *) (s + 0x794))));
   if (b)
     func_00110000(*((int *) (s + 0x794)));
 }

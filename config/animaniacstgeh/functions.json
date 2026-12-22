@@ -562469,6 +562469,7 @@
   "func_000AD2F0": "prompt_draw_text",
   "func_000AD760": "exit_prompt_draw",
   "func_000AFD10": "get_localized_string",
+  "func_000D5170": "part_update_transform",
   "func_000DBE00": "squisher_grinder_update",
   "func_000DED90": "water_puzzle_init",
   "func_001031C0": "sound_find",

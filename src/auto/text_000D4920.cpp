@@ -128,7 +128,7 @@ void func_000D5130(undefined4 param_1, undefined4 *param_2)
 }
 
 void __fastcall func_000D4130(int);
-void func_000D5170(int param1, int param2)
+void part_update_transform(int param1, int param2)
 {
   int func_00011CB0(...), vec3_scale(...), func_0012F7A0(...), func_001105E0(...);
   __declspec(align(16)) char local[0x40];
@@ -163,9 +163,9 @@ void func_000D5250(int param_1,int param_2)
 void func_000D5290(int param_1)
 {
   int func_00011CB0(...);
-  int func_000D5170(...);
+  int part_update_transform(...);
   func_00011CB0(param_1 + 0x10,param_1 + 0x50);
-  func_000D5170(param_1 + 0x10,*(undefined4 *)(param_1 + 4));
+  part_update_transform(param_1 + 0x10,*(undefined4 *)(param_1 + 4));
   return;
 }
 
@@ -303,14 +303,14 @@ extern "C" void func_000D5750(char c)
   extern int D_0031BB84;
   void func_0012E700(char *, char *, char *);
   void func_0012E620(char *, char *, char *);
-  void func_000D5170(char *, int);
+  void part_update_transform(char *, int);
   void func_00110000(int);
   char buf[16];
   if (D_0031E4E0 == 3) func_0012E700(buf, D_0031BBC0, D_0031D530);
   else func_0012E700(buf, D_0031BBC0, D_0031BD00[0][D_001E5380[D_0031E4E0][6] + D_0031E4E0 * 14]);
   if (c == 3) func_0012E620(D_0031BBC0, buf, D_0031D530);
   else func_0012E620(D_0031BBC0, buf, D_0031BD00[c][D_001E5380[c][6]]);
-  func_000D5170(D_0031BB90, D_0031BB84);
+  part_update_transform(D_0031BB90, D_0031BB84);
   func_00110000(D_0031BB84);
   D_0031E4E0 = c;
 }
@@ -368,7 +368,7 @@ extern int D_0031BD00;
 extern int D_0031BBC0;
 extern void func_0012E700(char*, int, int);
 extern void func_0012E620(int, char*, int);
-extern void func_000D5170(int, int);
+extern void part_update_transform(int, int);
 extern void func_00110000(int);
 
 extern int D_00307D08;
