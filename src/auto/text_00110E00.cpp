@@ -2,61 +2,74 @@
 #include "common.h"
 #include "sphere_triangle.h"
 
-#pragma optimize("g", on)
-bool func_00110E00(int unused, float *param_1, float param_2, float *param_3, float *param_4, float *param_5)
+#pragma optimize("gp", on)
+bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
 {
-  int vec3_sub(...);
-  int func_0012EE00(...);
-  float func_0012EA60(...);
-  float func_0012E8C0(...);
-  char func_00110A20(...);
-  int func_0012ECA0(...);
-  int vec3_add(...);
-  int func_001107C0(...);
-  int func_0012EB70(...);
-  float fVar1;
-  float fVar2;
-  float local_d8;
-  unsigned int new_var;
-  float local_d4;
-  char local_d0[16];
-  char local_c0[16];
-  char local_b0[16];
-  char local_a0[16];
-  char local_90[16];
-  char local_80[16];
-  char local_70[16];
-  char local_60[16];
-  char local_50[16];
-  char local_40[16];
-  char local_30[16];
-  char local_20[16];
-  char local_10[16];
-  vec3_sub(local_d0, param_3, param_1);
-  vec3_sub(local_b0, param_4, param_1);
-  vec3_sub(local_c0, param_5, param_1);
-  vec3_sub(local_70, local_b0, local_d0);
-  vec3_sub(local_90, local_c0, local_b0);
-  func_0012EE00(local_10, local_70, local_90);
-  func_0012EA60(local_10);
-  fVar1 = func_0012E8C0(local_10, local_d0);
-  fVar2 = -param_2;
-  local_d4 = fVar2;
-  if (!func_00110A20(fVar1, fVar1, fVar2, param_2, &local_d4))
-  {
-    return false;
-  }
-  func_0012EA60(local_70);
-  func_0012ECA0(local_70, -func_0012E8C0(local_70, local_d0));
-  vec3_add(local_a0, local_d0, local_70);
-  func_0012EA60(local_a0);
-  func_0012ECA0(local_a0, -1.0f);
-  func_0012E8C0(local_c0, local_a0);
-  func_0012E8C0(local_b0, local_a0);
-  func_0012E8C0(local_d0, local_a0);
-  func_001107C0();
-  new_var = func_00110A20(fVar1, local_d8, fVar2, param_2, &local_d4) != 0;
-  return new_var;
+  void vec3_sub(float *, float *, float *);
+  void vec3_add(float *, float *, float *);
+  void func_0012EE00(float *, float *, float *);
+  float func_0012EA60(float *);
+  float func_0012E8C0(float *, float *);
+  unsigned char func_00110A20(float, float, float, float, float *);
+  void func_0012ECA0(float *, float);
+  float func_0012EB70(float *, float *);
+  float min, max, depth;
+  float a[4], c[4], b[4];
+  float axis1[4], edge2[4], axis2[4], edge1[4], axis3[4], edge3[4];
+  float axisB[4], axisC[4], axisA[4], normal[4];
+  float negRadius;
+
+  vec3_sub(a, v0, center);
+  vec3_sub(b, v1, center);
+  vec3_sub(c, v2, center);
+  vec3_sub(edge1, b, a);
+  vec3_sub(edge2, c, b);
+  func_0012EE00(normal, edge1, edge2);
+  func_0012EA60(normal);
+  min = func_0012E8C0(normal, a);
+  depth = -radius;
+  negRadius = depth;
+  if (!func_00110A20(min, min, negRadius, radius, &depth)) return false;
+
+  func_0012EA60(edge1);
+  func_0012ECA0(edge1, -func_0012E8C0(edge1, a));
+  vec3_add(axis1, a, edge1);
+  func_0012EA60(axis1);
+  func_0012ECA0(axis1, -1.0f);
+  func_001107C0(&min, &max, func_0012E8C0(a, axis1), func_0012E8C0(b, axis1), func_0012E8C0(c, axis1));
+  if (!func_00110A20(min, max, negRadius, radius, &depth)) return false;
+
+  func_0012EA60(edge2);
+  func_0012ECA0(edge2, -func_0012E8C0(edge2, b));
+  vec3_add(axis2, b, edge2);
+  func_0012EA60(axis2);
+  func_0012ECA0(axis2, -1.0f);
+  func_001107C0(&min, &max, func_0012E8C0(a, axis2), func_0012E8C0(b, axis2), func_0012E8C0(c, axis2));
+  if (!func_00110A20(min, max, negRadius, radius, &depth)) return false;
+
+  vec3_sub(edge3, a, c);
+  func_0012EA60(edge3);
+  func_0012ECA0(edge3, -func_0012E8C0(edge3, c));
+  vec3_add(axis3, c, edge3);
+  func_0012EA60(axis3);
+  func_0012ECA0(axis3, -1.0f);
+  func_001107C0(&min, &max, func_0012E8C0(a, axis3), func_0012E8C0(b, axis3), func_0012E8C0(c, axis3));
+  if (!func_00110A20(min, max, negRadius, radius, &depth)) return false;
+
+  func_0012EB70(axisA, a);
+  func_0012ECA0(axisA, -1.0f);
+  func_001107C0(&min, &max, func_0012E8C0(a, axisA), func_0012E8C0(b, axisA), func_0012E8C0(c, axisA));
+  if (!func_00110A20(min, max, negRadius, radius, &depth)) return false;
+
+  func_0012EB70(axisB, b);
+  func_0012ECA0(axisB, -1.0f);
+  func_001107C0(&min, &max, func_0012E8C0(a, axisB), func_0012E8C0(b, axisB), func_0012E8C0(c, axisB));
+  if (!func_00110A20(min, max, negRadius, radius, &depth)) return false;
+
+  func_0012EB70(axisC, c);
+  func_0012ECA0(axisC, -1.0f);
+  func_001107C0(&min, &max, func_0012E8C0(a, axisC), func_0012E8C0(b, axisC), func_0012E8C0(c, axisC));
+  return func_00110A20(min, max, negRadius, radius, &depth) ? true : false;
 }
 
 bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
