@@ -1,69 +1,52 @@
-/* _func_000A1D10: the closest attempt so far, 68.4% match, by autopilot; it belongs in src/auto/text_000A16A0.cpp */
+/* _func_000A1D10: the closest attempt so far, 74.3% match, by claude-opus-5-6-low-1; it belongs in src/auto/text_000A1D10.cpp */
 
-void func_000A1D10(int param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, float param_6)
+void func_000A1D10(int param_1, int param_2, int param_3, int param_4, int param_5, float param_6)
 {
+  struct Channel { int pad0[10]; float start; float length; };
+  struct Slot { Channel *channel; int pad4; };
+  struct Node { Node *next; Node *prev; void *data; int padC; };
+  struct Queue { int pad0; Node *first; int pad8[2]; Node end; };
+  struct Track;
+  struct Anim { Node *tracks; int pad4[7]; Track *current; short f24; short f26; short f28; short f2a; int f2c; int pad30; Queue *queue; };
+  struct Track { int pad0[3]; unsigned short count; short padE; Slot *slots; Channel *channel; Anim *anim; };
   extern float D_0032923C;
   int func_00115EB0(...);
-  int iVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  int *piVar4;
-  int iVar5;
-  uint uVar6;
-  float fVar7;
-  uint local_4;
-  
-  iVar1 = (*(undefined4 **)(param_1 + 0x18))[0xd];
-  if (iVar1 != 0) {
-    piVar4 = *(int **)(iVar1 + 4);
-    uVar6 = 0;
-    iVar5 = 0;
-    if (piVar4 != (int *)(iVar1 + 0x10)) {
-      while (uVar6 < 4) {
-        iVar2 = piVar4[2];
-        if (*(float *)(iVar2 + 0x2c) <= D_0032923C - *(float *)(iVar2 + 0x28)) {
-          if (((*(int *)(param_1 + 0x14) == iVar2) || (uVar6 == 3)) && (iVar5 != 0)) {
-            for (puVar3 = (undefined4 *)**(undefined4 **)(param_1 + 0x18);
-                puVar3 != (undefined4 *)0x0; puVar3 = (undefined4 *)*puVar3) {
-              iVar1 = puVar3[2];
-              if ((*(int *)(iVar1 + 0x14) == iVar5) && (uVar6 = 0, *(short *)(iVar1 + 0xc) != 0)) {
-                do {
-                  *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x10) + uVar6 * 8) + 0x2c) = 0;
-                  uVar6 = uVar6 + 1;
-                } while (uVar6 < *(ushort *)(iVar1 + 0xc));
-              }
+  Track *track = (Track *)param_1;
+  Anim *anim = track->anim;
+  Queue *queue = anim->queue;
+  if (queue) {
+    unsigned int n = 0;
+    Channel *last = 0;
+    for (Node *node = queue->first; node != &queue->end && n < 4; node = node->next) {
+      Channel *channel = (Channel *)node->data;
+      if (D_0032923C - channel->start >= channel->length) {
+        if ((track->channel == channel || n == 3) && last) {
+          for (Node *t = anim->tracks; t; t = t->next) {
+            Track *other = (Track *)t->data;
+            if (other->channel == last) {
+              for (unsigned int i = 0; i < other->count; i++)
+                *(int *)&other->slots[i].channel->length = 0;
             }
-            *(undefined4 *)(iVar5 + 0x2c) = 0;
           }
-          break;
+          *(int *)&last->length = 0;
         }
-        piVar4 = (int *)*piVar4;
-        uVar6 = uVar6 + 2;
-        iVar5 = iVar2;
-        if (piVar4 == (int *)(iVar1 + 0x10)) break;
+        break;
       }
+      n += 2;
+      last = channel;
     }
   }
-  local_4 = 0;
-  if (*(short *)(param_1 + 0xc) != 0) {
-    do {
-      iVar1 = *(int *)(*(int *)(param_1 + 0x10) + local_4 * 8);
-      if (iVar1 != 0) {
-        fVar7 = param_6;
-        if ((param_1 == *(int *)(*(int *)(param_1 + 0x18) + 0x20)) &&
-           (*(float *)(iVar1 + 0x2c) < param_6)) {
-          fVar7 = *(float *)(iVar1 + 0x2c);
-        }
-        func_00115EB0(iVar1,param_2,param_3,param_4,param_5,fVar7);
-      }
-      local_4 = local_4 + 1;
-    } while (local_4 < *(ushort *)(param_1 + 0xc));
+  for (unsigned int i = 0; i < track->count; i++) {
+    Channel *channel = track->slots[i].channel;
+    if (channel) {
+      func_00115EB0(channel, param_2, param_3, param_4, param_5,
+                    track == track->anim->current ? (channel->length < param_6 ? channel->length : param_6) : param_6);
+    }
   }
-  *(int *)(*(int *)(param_1 + 0x18) + 0x20) = param_1;
-  *(short *)(*(int *)(param_1 + 0x18) + 0x24) = (short)param_3;
-  *(short *)(*(int *)(param_1 + 0x18) + 0x26) = (short)param_4;
-  *(short *)(*(int *)(param_1 + 0x18) + 0x28) = (short)param_3;
-  *(undefined4 *)(*(int *)(param_1 + 0x18) + 0x2c) = param_5;
-  *(short *)(*(int *)(param_1 + 0x18) + 0x2a) = (short)param_2;
-  return;
+  track->anim->current = track;
+  track->anim->f24 = param_3;
+  track->anim->f26 = param_4;
+  track->anim->f28 = param_3;
+  track->anim->f2c = param_5;
+  track->anim->f2a = param_2;
 }

@@ -1,4 +1,4 @@
-/* _func_00095EF0: the closest attempt so far, 98.2% match, by permuter; it belongs in src/auto/text_000951D0.cpp */
+/* _func_00095EF0: the closest attempt so far, 98.2% match, by permuter; it belongs in src/auto/text_00095B30.cpp */
 
 void func_00095EF0(void)
 {

@@ -7,8 +7,8 @@ copy of its program and compared with what `src/` compiles to, function by funct
 
 | | Functions | Bytes of code |
 |---|---|---|
-| Matched | 2,812 of 4,254 (66.1%) | 352,428 of 1,249,989 (28.19%) |
-| Still open | 1,442 | 897,561 |
+| Matched | 2,873 of 4,254 (67.5%) | 373,358 of 1,249,989 (29.87%) |
+| Still open | 1,381 | 876,631 |
 
 The totals are the game's own code. 1,794 more functions (542,744 bytes), nearly all from Microsoft's XDK libraries, are set
 aside. More functions than bytes are done because the small ones tend to match first.

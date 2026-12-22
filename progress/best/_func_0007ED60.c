@@ -1,81 +1,49 @@
-/* _func_0007ED60: the closest attempt so far, 40.3% match, by deep-permuter; it belongs in src/auto/text_0007ECF0.cpp */
+/* _func_0007ED60: the closest attempt so far, 46.7% match, by claude-opus-5-6-low-1; it belongs in src/auto/text_0007ED60.cpp */
 
 void func_0007ED60(void)
 {
   extern int D_002FB3DC;
-  int func_00061610(...);
-  extern char D_002F7318;
-  extern char D_002EEFEC;
-  extern float D_002F731C;
-  extern float D_002EEFD4;
-  extern float D_001D35F8;
-  extern float D_001D27B0;
-  extern float D_001D2BB4;
-  extern float D_001E3F68;
-  extern float D_001E3F6C;
-  extern float D_001E3F70;
+  char func_00061610(...);
+  extern char D_002F7318, D_002EEFEC;
+  extern float D_002F731C, D_002EEFD4, D_001E3F68, D_001E3F6C, D_001E3F70;
   void func_00095650(int, float);
   extern unsigned int D_002FB3D8;
   extern V3_7ED60 D_002FB318[];
-  long double fVar1;
-  long double fz;
-  float fx;
-  float fy;
-  unsigned int idx;
-  int bits;
-  float *local_10 = (float *) (&bits);
-  char cVar4;
-  D_002FB3DC = 0;
-  cVar4 = func_00061610();
-  if (cVar4 != 0)
-  {
-    if (D_002EEFEC != 0)
-    {
-      D_002FB3DC = 1;
-      bits = *((int *) (&D_002EEFD4));
-      goto LAB;
-    }
-  }
-  else
-    if (D_002F7318 != 0)
-  {
-    D_002FB3DC = 1;
-    bits = *((int *) (&D_002F731C));
-    goto LAB;
-  }
-  if (D_002FB3DC != 1)
-  {
-    func_00095650(0, 0);
-    return;
-  }
-  LAB:
-  ;
+  V3_7ED60 color;
+  float value;
 
-  if ((*local_10) <= D_001D35F8)
-  {
-    fVar1 = ((long double) D_001D27B0) - (((long double) (*local_10)) * D_001D2BB4);
-    fx = ((((long double) D_001D27B0) - D_001E3F68) * fVar1) + D_001E3F68;
-    fy = ((((long double) D_001D27B0) - D_001E3F6C) * fVar1) + D_001E3F6C;
-    fz = ((((long double) D_001D27B0) - D_001E3F70) * fVar1) + D_001E3F70;
-    if (D_002FB3D8 < 0x10)
-    {
-      *((int *) (&D_002FB318[D_002FB3D8].x)) = *((int *) (&fx));
-      *((int *) (&D_002FB318[D_002FB3D8].y)) = *((int *) (&fy));
-      D_002FB318[D_002FB3D8].z = fz;
-      D_002FB3D8 = idx + 1;
-      func_00095650(1, *local_10);
-      return;
+  D_002FB3DC = 0;
+  if (func_00061610()) {
+    if (D_002EEFEC) {
+      D_002FB3DC = 1;
+      value = D_002EEFD4;
     }
+  } else if (D_002F7318) {
+    D_002FB3DC = 1;
+    value = D_002F731C;
   }
-  else
-    if (D_002FB3D8 < 0x10)
-  {
-    *((int *) (&D_002FB318[D_002FB3D8].x)) = *((int *) (&D_001E3F68));
-    *((int *) (&D_002FB318[D_002FB3D8].y)) = *((int *) (&D_001E3F6C));
-    *((int *) (&D_002FB318[D_002FB3D8].z)) = *((int *) (&D_001E3F70));
-    D_002FB3D8 = idx + 1;
-    func_00095650(1, *local_10);
-    return;
+  if (D_002FB3DC == 1) {
+    if (value > 50.0f) {
+      if (D_002FB3D8 < 0x10) {
+        D_002FB318[D_002FB3D8].x = D_001E3F68;
+        D_002FB318[D_002FB3D8].y = D_001E3F6C;
+        D_002FB318[D_002FB3D8].z = D_001E3F70;
+        D_002FB3D8++;
+      }
+    } else {
+      float t = 1.0f - value * 0.02f;
+      color.x = (1.0f - D_001E3F68) * t + D_001E3F68;
+      color.y = (1.0f - D_001E3F6C) * t + D_001E3F6C;
+      color.z = (1.0f - D_001E3F70) * t + D_001E3F70;
+      if (D_002FB3D8 < 0x10) {
+        D_002FB318[D_002FB3D8].x = color.x;
+        D_002FB318[D_002FB3D8].y = color.y;
+        D_002FB318[D_002FB3D8].z = color.z;
+        D_002FB3D8++;
+      }
+    }
+    func_00095650(1, value);
+  } else {
+    func_00095650(0, 0.0f);
   }
-  func_00095650(1, *local_10);
 }

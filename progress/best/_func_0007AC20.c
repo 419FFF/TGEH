@@ -1,4 +1,4 @@
-/* _func_0007AC20: the closest attempt so far, 79.2% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_00079E20.cpp */
+/* _func_0007AC20: the closest attempt so far, 79.2% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_0007A8D0.cpp */
 
 void _func_0007AC20(int obj, int arg1, int arg2) {
     if (*(int *)(obj + 0x4c) == 0) {

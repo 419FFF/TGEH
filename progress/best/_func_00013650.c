@@ -1,4 +1,4 @@
-/* _func_00013650: the closest attempt so far, 94.9% match, by deep-permuter; it belongs in src/auto/text_00013140.cpp */
+/* _func_00013650: the closest attempt so far, 95.8% match, by deep-permuter; it belongs in src/auto/text_00013140.cpp */
 
 void _func_00013650(int param_1)
 {
@@ -27,6 +27,7 @@ void _func_00013650(int param_1)
       *((int *) (param_1 + 0x118)) = 0;
       *((unsigned char *) (param_1 + 0x110)) = 1;
     }
+      *((int *) (param_1 + 0x114)) = 0xbf800000;
       break;
 
     case 1:

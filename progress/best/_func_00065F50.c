@@ -1,4 +1,4 @@
-/* _func_00065F50: the closest attempt so far, 21.6% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00065F00.cpp */
+/* _func_00065F50: the closest attempt so far, 21.6% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00065F50.cpp */
 
 bool func_00065F50(float *param_1, int param_2, float *param_3, int param_4, float *param_5)
 {
