@@ -8,14 +8,28 @@ static __declspec(noinline) void func_000ED300(int texture, float x, float y, fl
   void func_00133F30(int *);
   void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
   void func_000688D0(void);
-  float a[2], b[2], c[4];
-  int d[21];
-  c[0] = 1.0f; c[1] = 1.0f; c[2] = 1.0f; c[3] = 1.0f;
-  a[0] = 0.0f; a[1] = 0.0f;
-  b[0] = 1.0f; b[1] = 1.0f;
-  d[0] = 2; d[1] = 2; d[2] = texture; d[6] = 3; d[10] = 1; d[11] = 1; d[12] = 0; d[18] = 6; d[17] = 0; d[19] = 2;
-  func_00133F30(d);
-  func_0011E4A0(x, y, x + w, y + h, a, b, c, 1.0f);
+  float uv0[2], uv1[2], color[4];
+  int state[21];
+  color[0] = 1.0f;
+  color[1] = 1.0f;
+  color[2] = 1.0f;
+  color[3] = 1.0f;
+  uv0[0] = 0.0f;
+  uv0[1] = 0.0f;
+  uv1[0] = 1.0f;
+  uv1[1] = 1.0f;
+  state[0] = 2;
+  state[1] = 2;
+  state[2] = texture;
+  state[6] = 3;
+  state[10] = 1;
+  state[11] = 1;
+  state[12] = 0;
+  state[18] = 6;
+  state[17] = 0;
+  state[19] = 2;
+  func_00133F30(state);
+  func_0011E4A0(x, y, x + w, y + h, uv0, uv1, color, 1.0f);
   func_000688D0();
 }
 
@@ -102,7 +116,6 @@ void _func_000ED620(void)
   extern int D_003245A4, D_003245A8, D_00313AF8, D_00313A94, D_00313B00, D_00313A70, D_003245AC;
   extern unsigned int D_003245EC;
   int iVar2;
-  char cVar1;
   float color[4];
 
   color[0] = 0.0f;
@@ -124,15 +137,12 @@ void _func_000ED620(void)
     iVar2 = D_003245A8;
     D_003245EC = _func_0013B380(D_00313B00);
     D_003245A4 = iVar2;
-    if (iVar2 == 1) {
+    if (iVar2 == 1)
       D_00313A70 = 2;
-    } else {
+    else
       _func_0006E860();
-    }
-  } else {
-    cVar1 = _func_0006E890();
-    if (cVar1 == 0 && D_003245A8 != D_003245A4)
-      _func_0006E870();
+  } else if (_func_0006E890() == 0 && D_003245A8 != D_003245A4) {
+    _func_0006E870();
   }
   _func_0006E8C0();
 }
