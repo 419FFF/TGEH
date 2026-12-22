@@ -58,7 +58,7 @@ void func_00131780(int arg0, char *arg1) {
     func_0011C3B0((int)&D_00331B64, obj, obj);
 }
 
-#pragma intrinsic(strcmp)
+#pragma optimize("t", on)
 void _func_001317D0(char *name) {
     extern char *D_00331B64;
     extern int func_0011C3E0(char *);
@@ -66,10 +66,12 @@ void _func_001317D0(char *name) {
     extern int func_00116FB0(char *);
     char *node = D_00331B64;
     char *obj;
-    while (node) {
-        obj = node;
-        if (strcmp(node + 12, name) == 0) break;
-        node = *(char **)node;
+    if (D_00331B64) {
+        do {
+            obj = node;
+            if (strcmp(node + 12, name) == 0) break;
+            node = *(char **)node;
+        } while (node);
     }
     func_0011C3E0(node);
     func_00148540(*(int *)(obj + 0x8c));
