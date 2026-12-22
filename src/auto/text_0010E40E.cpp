@@ -26,14 +26,18 @@ void _func_0010EB69(void){extern int _D_0037C020,_D_0037C040,_D_0037C068,_D_0037
 
 extern "C" unsigned char *_imp__IdexChannelObject;
 extern "C" long (__stdcall *_imp__KeSetEvent)(void*,long,unsigned char);
-void _func_0010EBDD(void){extern int _D_001E6780;*(int*)(_imp__IdexChannelObject+0x20)=0;_imp__KeSetEvent(&_D_001E6780,1,0);}
+extern void *__imp__IdexChannelObject;
+extern void (__stdcall *__imp__KeSetEvent)(void*,int,int);
+extern int _D_001E6780;
+void _func_0010EBDD(void){*(int*)((char*)__imp__IdexChannelObject+0x20)=0;__imp__KeSetEvent(&_D_001E6780,1,0);}
 
-int __fastcall _func_0010EC50(unsigned int x,void *unused){return 0;}
+int __fastcall _func_0010EC50(unsigned int x,void *unused){return x;}
 
 extern "C" long _InterlockedExchange(long volatile *, long);
 #pragma intrinsic(_InterlockedExchange)
 long __stdcall func_0010EC54(long low, long high)
 {
+    long _InterlockedExchange(long volatile *, long);
     long *GetGdtBase();
     long *table = GetGdtBase();
     long old = _InterlockedExchange(table + 2, low);
@@ -127,13 +131,11 @@ int __stdcall func_0010EE47(unsigned int*p,unsigned char*out){
     if (out) {
         if (f) {
             func_0010ECE0(p + 2, p[1], 0x10, buf);
+            if (f) {
+                r = func_0010ED52(p, buf, out);
+            }
         }
-        if (f) {
-            r = func_0010ED52(p, buf, out);
-        }
-        else goto done;
     }
-done:
     func_0010AC43(p, 0x24830000);
     if (r) return 0;
     return func_0010AA7B();
@@ -200,13 +202,13 @@ int __stdcall func_0010EFC6(unsigned int *p, unsigned char *a)
 #pragma optimize("", on)
 int __stdcall func_0010F00B(void *dir, char *buf)
 {
-  struct 
+  struct
   {
     void *root;
     void *name;
     int attr;
   } oa;
-  struct 
+  struct
   {
     short len;
     short max;
@@ -228,24 +230,20 @@ int __stdcall func_0010F00B(void *dir, char *buf)
     {
       break;
     }
- ;
-    {
-      unsigned int attr = *((unsigned int *) (buf + 0x38));
-      buf[(*((int *) (buf + 0x3c))) + 0x40] = 0;
-      isDir = ((unsigned char) ((attr >> 2) >> 2)) & 1;
-      __imp__RtlInitAnsiString(&as, buf + 0x40);
-    }
+    isDir = (unsigned char)((*(unsigned int *)(buf + 0x38) & 0x10) != 0);
+    buf[*(int *)(buf + 0x3c) + 0x40] = 0;
+    __imp__RtlInitAnsiString(&as, buf + 0x40);
     oa.root = dir;
     oa.attr = 0x40;
-    status = __imp__NtOpenFile(&h2, (isDir != 0) | 0x110100, &oa, iosb, 7, ((isDir) ? (1) : (0x40)) | 0x4000);
+    oa.name = &as;
+    status = __imp__NtOpenFile(&h2, (isDir ? 1 : 0) | 0x110100, &oa, iosb, 7, (isDir ? 1 : 0x40) | 0x4000);
     if (status < 0)
     {
       break;
     }
     if (isDir)
     {
-      oa.name = &as;
-      status = func_0010F00B(h2, buf);
+      func_0010F00B(h2, buf);
     }
     else
     {
@@ -258,7 +256,11 @@ int __stdcall func_0010F00B(void *dir, char *buf)
       }
       if (status >= 0)
       {
- flag = 1; status = __imp__NtSetInformationFile(h2, iosb, &flag, 1, 0xd); } } __imp__NtClose(h2);
+        flag = 1;
+        status = __imp__NtSetInformationFile(h2, iosb, &flag, 1, 0xd);
+      }
+    }
+    __imp__NtClose(h2);
   }
   while (status >= 0);
   if ((status == ((int) 0x80000006)) || (status == ((int) 0xc000000f)))
@@ -293,9 +295,9 @@ int __stdcall func_0010F279(int a,int*b,int*c,int*d,int e){return __imp__RtlNtSt
 #pragma optimize("", on)
 float *__stdcall func_0010F29B(float *out, float *a, float *b)
 {
-    ((__m128 *)out)[0] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[0], ((__m128 *)a)[0], 0x00), ((__m128 *)b)[0]), _mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[0], ((__m128 *)a)[0], 0x55), ((__m128 *)b)[1])), _mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[0], ((__m128 *)a)[0], 0xaa), ((__m128 *)b)[2])), _mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[0], ((__m128 *)a)[0], 0xff), ((__m128 *)b)[3]));
-    ((__m128 *)out)[1] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[1], ((__m128 *)a)[1], 0x00), ((__m128 *)b)[0]), _mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[1], ((__m128 *)a)[1], 0x55), ((__m128 *)b)[1])), _mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[1], ((__m128 *)a)[1], 0xaa), ((__m128 *)b)[2])), _mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[1], ((__m128 *)a)[1], 0xff), ((__m128 *)b)[3]));
-    ((__m128 *)out)[2] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[2], ((__m128 *)a)[2], 0x00), ((__m128 *)b)[0]), _mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[2], ((__m128 *)a)[2], 0x55), ((__m128 *)b)[1])), _mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[2], ((__m128 *)a)[2], 0xaa), ((__m128 *)b)[2])), _mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[2], ((__m128 *)a)[2], 0xff), ((__m128 *)b)[3]));
-    ((__m128 *)out)[3] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[3], ((__m128 *)a)[3], 0x00), ((__m128 *)b)[0]), _mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[3], ((__m128 *)a)[3], 0x55), ((__m128 *)b)[1])), _mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[3], ((__m128 *)a)[3], 0xaa), ((__m128 *)b)[2])), _mm_mul_ps(_mm_shuffle_ps(((__m128 *)a)[3], ((__m128 *)a)[3], 0xff), ((__m128 *)b)[3]));
+    __m128 *o = (__m128 *)out, *x = (__m128 *)a, *y = (__m128 *)b;
+    int i;
+    for (i = 0; i < 4; i++)
+        o[i] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(x[i], x[i], 0x00), y[0]), _mm_mul_ps(_mm_shuffle_ps(x[i], x[i], 0x55), y[1])), _mm_mul_ps(_mm_shuffle_ps(x[i], x[i], 0xaa), y[2])), _mm_mul_ps(_mm_shuffle_ps(x[i], x[i], 0xff), y[3]));
     return out;
 }
