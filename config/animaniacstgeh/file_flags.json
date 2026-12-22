@@ -184,6 +184,9 @@
     "/GS",
     "-/arch:SSE"
   ],
+  "src/auto/text_00064F40.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_00066C20.cpp": [
     "/GS",
     "/Oy-"
