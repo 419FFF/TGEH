@@ -452,6 +452,9 @@
   "src/auto/text_000FD760.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_000FFA60.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_00100A60.cpp": [
     "/Ob1"
   ],
