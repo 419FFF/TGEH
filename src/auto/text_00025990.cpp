@@ -266,7 +266,7 @@ void func_00025C00(int param_1)
     func_000A1E60(piVar1[0x98]);
     *piVar1 = 4;
     piVar1[0x9d] = 0x40800000;
-    func_00025A20();
+    func_00025A20(param_1);
     func_0007C3F0(piVar1[0x9d],0xff00ff00,param_1,piVar1[0x9e]);
     break;
   case 4:
