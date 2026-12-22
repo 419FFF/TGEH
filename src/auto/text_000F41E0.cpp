@@ -166,73 +166,66 @@ void func_000F4400(int param_1)
 
 void func_000F4460(void)
 {
-  extern int D_00324838;
-  extern S_F4390 *D_00324834;
   extern int D_003268B0;
-  extern float D_001D314C, D_001D2BB4, D_001D27B0, D_00329310, D_001D31C8, D_00329314, D_00329318;
-  extern float D_001D6164, D_001D28E0, D_001D28E4, D_001D66D8, D_001D2B60;
+  extern float D_00329310, D_00329314, D_00329318;
   extern float D_001E5DE8[];
-  F4St *s;
-  F4Obj *o;
-  F4Out *p;
+  void func_001100A0(F4Owner *, float **);
   float *m;
-  float *f;
-  int func_001100A0(...);
-  int __ftol2(...);
-  char cl;
   int i;
+  F4Ent *e = (F4Ent *)D_00324834;
 
-  for (i = 0, s = (F4St *)((char *)D_00324834 + 0x10); i < D_00324838; i++, s++) {
-    f = (float *)s;
-    o = ((F4Obj **)s)[-4];
+  for (i = 0; i < D_00324838; i++, e++) {
+    F4Obj *o = e->obj;
     if (o->type == 4 || o->type == 0x34) {
-      cl = 0;
-      if (o->owner->id == D_003268B0 && (o->owner->flags & 1)) {
-        cl = 1;
-      }
-      if (o->link == 0 || o->link->active == 0 || o->busy != 0 || (o->flags & 2) != 0 || cl != 0) {
+      char hidden = 0;
+      if (o->owner->id == D_003268B0 && (o->owner->flags & 1))
+        hidden = 1;
+      if (o->link == 0 || o->link->active == 0 || o->busy != 0 || (o->flags & 2) != 0 || hidden != 0)
         goto cleanup;
-      }
     }
     else if (o->flags & 2) {
 cleanup:
-      if (s->out != 0) {
-        *(int *)((char *)s->out + 0x20) = 0;
-        s->out = 0;
+      if (e->out != 0) {
+        *(int *)&e->out->s0 = 0;
+        e->out = 0;
       }
       continue;
     }
-    if (s->state == 0) {
-      s->t = (double)s->t + D_001D314C;
-      if (s->t > s->limit) {
-        s->phase = 0;
-        s->state = 1;
-        s->out = (F4Out *)func_000F42D0();
+    if (e->state == 0) {
+      e->t += 0.01f;
+      if (e->t > e->limit) {
+        e->phase = 0;
+        e->state = 1;
+        e->out = (F4Out *)func_000F42D0();
       }
     }
     else {
-      s->phase = (float)((long double)s->phase + (long double)D_001D2BB4);
-      if (s->phase >= D_001D27B0) {
-        s->t = 0;
-        s->state = 0;
-        s->phase = 0;
-        if (s->out != 0) {
-          *(int *)((char *)s->out + 0x20) = 0;
-          s->out = 0;
+      e->phase += 0.02f;
+      if (e->phase >= 1.0f) {
+        e->t = 0;
+        e->state = 0;
+        e->phase = 0;
+        if (e->out != 0) {
+          e->out->s0 = 0;
+          e->out = 0;
         }
       }
     }
-    if (s->state != 0 && (p = s->out) != 0) {
-      func_001100A0(o->owner, &m);
-      p->x = (double)m[8] * f[-1] + m[4] * f[-2] + m[0] * f[-3] + m[12];
-      p->y = (double)m[9] * f[-1] + m[5] * f[-2] + f[-3] * m[1] + m[13];
-      p->z = (double)m[10] * f[-1] + m[6] * f[-2] + f[-3] * m[2] + m[14];
-      p->x = (float)((long double)p->x - (long double)D_00329310 * D_001D31C8);
-      p->y = (float)((long double)p->y - (long double)D_00329314 * D_001D31C8);
-      p->z = (float)((long double)p->z - (long double)D_00329318 * D_001D31C8);
-      p->shade = (char)(int)(((double)D_001E5DE8[-(int)((long double)s->phase * D_001D6164)] * D_001D28E0 + D_001D28E4) * D_001D66D8);
-      p->s0 = (double)D_001E5DE8[-(int)((long double)s->phase * D_001D6164)] * D_001D2B60;
-      p->s1 = (double)D_001E5DE8[-(int)((long double)s->phase * D_001D6164)] * D_001D2B60;
+    if (e->state != 0) {
+      F4Out *p = e->out;
+      if (p != 0) {
+        func_001100A0(o->owner, &m);
+        float *v = &e->x;
+        p->x = *v * m[0] + e->y * m[4] + e->z * m[8] + m[12];
+        p->y = m[9] * e->z + m[5] * e->y + m[1] * e->x + m[13];
+        p->z = m[10] * e->z + m[6] * e->y + m[2] * e->x + m[14];
+        p->x -= D_00329310 * 10.0f;
+        p->y -= D_00329314 * 10.0f;
+        p->z -= D_00329318 * 10.0f;
+        p->shade = (char)(int)((D_001E5DE8[-(int)(e->phase * -31.0f)] * 0.75f + 0.25f) * 255.0f);
+        p->s0 = D_001E5DE8[-(int)(e->phase * -31.0f)] * 25.0f;
+        p->s1 = D_001E5DE8[-(int)(e->phase * -31.0f)] * 25.0f;
+      }
     }
   }
 }
