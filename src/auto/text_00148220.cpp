@@ -150,6 +150,48 @@ void _func_00148540(char *obj)
     }
 }
 
+PackEntry *func_00148590(Pack *pack, char *path)
+{
+    int func_0011B530(const char *, const char *, int);
+    int func_0011B4F0(const char *, const char *);
+    int func_00131FB0(int);
+    unsigned int func_0012B1A0(const char *);
+    PackEntry *e;
+    PackEntry *best;
+    int bestDist;
+    int pos;
+    int dist;
+    int len;
+    unsigned int hash;
+    unsigned int i;
+
+    if (pack->last < pack->count - 1) {
+        e = &pack->entries[pack->last + 1];
+        len = strlen(e->dir);
+        if (func_0011B530(e->dir, path, len) == 0 && func_0011B4F0(e->name, path + len) == 0)
+            return e;
+    }
+    best = 0;
+    bestDist = 0x7f000000;
+    pos = func_00131FB0(pack->file);
+    hash = func_0012B1A0(path);
+    hash = ((hash >> 8) + (hash >> 16) + hash + (hash >> 24)) & 0xff;
+    for (i = 0; i < pack->bucketCount[hash]; i++) {
+        e = &pack->buckets[hash][i];
+        len = strlen(e->dir);
+        if (func_0011B530(e->dir, path, len) == 0 && func_0011B4F0(e->name, path + len) == 0) {
+            dist = e->offset - pos;
+            if (dist < 0)
+                dist = -dist;
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = e;
+            }
+        }
+    }
+    return best;
+}
+
 int _func_00148590(...);
 unsigned int _func_0013AF50(...);
 void _func_0013AF70(...);
