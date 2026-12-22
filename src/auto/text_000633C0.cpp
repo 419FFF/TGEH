@@ -88,7 +88,7 @@ static __declspec(noinline) void _func_00063530(int *obj, float value) {
  func_0012EA60(obj + 5);
 }
 #pragma optimize("", on)
-static __declspec(noinline) void _func_000635B0(int *p, float *v, int *out)
+static __declspec(noinline) void _func_000635B0(int *p, int *out, float *v)
 {
   extern int g_player;
   extern float D_002EF4E0, D_001D41D4, D_001E3B34, D_001D290C;
