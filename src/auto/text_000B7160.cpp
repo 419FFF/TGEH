@@ -129,7 +129,7 @@ void func_000B7480(void)
     char *p;
 
     p = (char *)D_00314240;
-    if ((D_00314054 += D_001E461C) > D_001D27B8) {
+    if ((D_00314054 += D_001E461C) > 0.0f) {
         switch (D_003142E4) {
         case 0:
             func_000B54A0(0);
@@ -161,11 +161,8 @@ void func_000B7480(void)
             break;
         }
     }
-    const double zero = D_001D27B8;
-    const double remaining = D_00314170;
-    const bool active = zero != remaining;
-    if (active) {
-        if ((D_00314170 -= D_001E461C) < D_001D27B8) {
+    if ((double)D_001D27B8 != (double)D_00314170) {
+        if ((D_00314170 -= D_001E461C) < 0.0f) {
             D_00314170 = 0.0f;
             func_000B7340();
         }
