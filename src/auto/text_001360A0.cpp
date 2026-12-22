@@ -359,10 +359,10 @@ void func_00136F90(short x, short y) {
   D_00332318 = y;
 }
 
-void func_00136FF0(unsigned int n) {
+void func_00136FF0(unsigned int n)
+{
   RtlEnterCriticalSection(&D_003326AC);
-  int __fastcall func_00088F10(unsigned int, int);
-  func_00088F10(n / 100, 0x95);
+  func_00088F10(0x95, n / 100);
   RtlLeaveCriticalSection(&D_003326AC);
 }
 
