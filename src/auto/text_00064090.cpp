@@ -140,7 +140,7 @@ void func_00064460(int param_1, undefined4 param_2)
   int func_00120F70(...);
   int func_00120F80(...);
   int func_00120E70(...);
-  int func_000AFD10(...);
+  int get_localized_string(...);
   extern undefined D_001D556C;
   extern undefined D_001D5564;
   extern undefined D_001D554C;
@@ -172,14 +172,14 @@ void func_00064460(int param_1, undefined4 param_2)
   func_00120F70(D_001D557C / (float)*(ushort *)(param_1 + 0x258a));
   func_00120F80(0x40200000,0x40200000);
   func_00120E70(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
-  uVar1 = func_000AFD10(((undefined *)&D_001D5574));
-  uVar2 = func_000AFD10(((undefined *)&D_001D556C));
-  uVar3 = func_000AFD10(((undefined *)&D_001D5564));
-  uVar4 = func_000AFD10(((undefined *)&D_001D5558));
-  func_000AFD10(((undefined *)&D_001D554C));
-  uVar5 = func_000AFD10(((undefined *)&D_001D5540));
-  uVar6 = func_000AFD10(((undefined *)&D_001D5534));
-  uVar7 = func_000AFD10(((undefined *)&D_001D5528));
+  uVar1 = get_localized_string(((undefined *)&D_001D5574));
+  uVar2 = get_localized_string(((undefined *)&D_001D556C));
+  uVar3 = get_localized_string(((undefined *)&D_001D5564));
+  uVar4 = get_localized_string(((undefined *)&D_001D5558));
+  get_localized_string(((undefined *)&D_001D554C));
+  uVar5 = get_localized_string(((undefined *)&D_001D5540));
+  uVar6 = get_localized_string(((undefined *)&D_001D5534));
+  uVar7 = get_localized_string(((undefined *)&D_001D5528));
   switch(D_002F769C) {
   case 1:
     lVar12 = (float)func_001219C0(uVar2,param_2);

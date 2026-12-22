@@ -18,18 +18,18 @@ extern "C" int __cdecl strcmp(const char *, const char *);
 #pragma intrinsic(strcmp)
 void func_00074760(unsigned int param_1)
 {
-  int func_000AFD10(...);
+  int get_localized_string(...);
   extern char D_001D60CC;
   int func_00073410(...);
   extern int D_002FA3A8, D_002FA574, D_002FA558;
   int func_00073B40(...);
   if (param_1 == 0xffffffff) {
-    if (*D_00313BAC == 0) func_000AFD10(&D_001D60CC);
+    if (*D_00313BAC == 0) get_localized_string(&D_001D60CC);
     func_00073410();
-    if (D_00313BAC[0x106c] == 0) func_000AFD10(&D_001D60CC);
+    if (D_00313BAC[0x106c] == 0) get_localized_string(&D_001D60CC);
     func_00073410();
     if (D_00313BAC[0x20d8] == 0) {
-      func_000AFD10(&D_001D60CC);
+      get_localized_string(&D_001D60CC);
       func_00073410();
       return;
     }
@@ -37,7 +37,7 @@ void func_00074760(unsigned int param_1)
   } else if (param_1 != 0xfffffffe && param_1 != 0xfffffffd) {
     if (param_1 & 4) {
       const char *a = *(const char **)(D_002FA3A8 + D_002FA574 * 0xc);
-      const char *b = (const char *)func_000AFD10(&D_001D60CC);
+      const char *b = (const char *)get_localized_string(&D_001D60CC);
       D_002FA558 = D_002FA574;
       *(int *)(D_002FA3A8 + 4 + D_002FA574 * 0xc) = (strcmp(b, a) == 0) ? 0xc : 0xb;
       D_002FA558 = D_002FA558 - 2;
@@ -100,7 +100,7 @@ void func_000749F0(int param_1)
   int func_00120F70(float);
   int func_00120F80(float,float);
   int func_00120E70(float,float,float,float);
-  int func_000AFD10(...);
+  int get_localized_string(...);
   extern char D_001D5FBC;
   extern char D_001D5404;
   extern char D_001D5400;
@@ -109,7 +109,7 @@ void func_000749F0(int param_1)
   int func_000B0FA0(...);
   extern unsigned char D_002FA5BC;
   int func_00073B40(int);
-  const int nextState = 2;
+  int nextState = 2;
   int iVar5;
   char *pcVar6;
   int uVar7;
@@ -182,7 +182,7 @@ void func_000749F0(int param_1)
         func_00120F70(0.75f);
         func_00120F80(1.5f,1.5f);
         func_00120E70(1.0f,1.0f,1.0f,1.0f);
-        pcVar6 = (char *)func_000AFD10(((char *)&D_001D5FBC));
+        pcVar6 = (char *)get_localized_string(((char *)&D_001D5FBC));
         pcVar8 = local_200;
         char cVar1;
         do {
@@ -191,7 +191,7 @@ void func_000749F0(int param_1)
           *pcVar8 = cVar1;
           pcVar8 = pcVar8 + 1;
         } while (cVar1 != '\0');
-        func_00072400(local_200,func_000AFD10(&D_001D5400),func_000AFD10(&D_001D5404),0,D_002FA5E0);
+        func_00072400(local_200,get_localized_string(&D_001D5400),get_localized_string(&D_001D5404),0,D_002FA5E0);
         func_00120E20(0.0f,0.0f,640.0f,480.0f);
         return;
       }

@@ -21,7 +21,7 @@ extern ScreenRect D_001E5C30, D_001E5C38, D_001E5C40, D_001E5C48, D_001E5C50, D_
 extern SaveSlot D_00310774[];
 extern float D_00324608, D_00324644, D_00324618, D_00324640;
 extern const char D_001DCCCC[], D_001DA8BC[];
-char *func_000AFD10(char *);
+char *get_localized_string(char *);
 unsigned int func_0013E9DB(char *);
 void func_000EDAE0(float x1, float y1, float x2, float y2, float scale, const char *fmt, ...);
 void func_000EDBC0(float x1, float y1, float x2, float y2, char dim);
@@ -37,21 +37,23 @@ extern "C" const float D_001D2800, D_001D28C0;
 
 void func_000F03A0(unsigned char slot, char *name)
 {
-    unsigned int len = func_0013E9DB(func_000AFD10(name));
-    unsigned int count = (D_00310774[slot].unk_0x8 >> 8) & 0x1ff;
+    unsigned int len = func_0013E9DB(get_localized_string(name));
+    SaveSlot *save = &D_00310774[slot];
+    unsigned int count = (save->unk_0x8 >> 8) & 0x1ff;
     int i;
+    int index = slot;
 
     if (count < len) {
-        func_000EDAE0(RECT_ARGS(D_001E5C30), 0.7f, D_001DCCCC, func_000AFD10(name));
+        func_000EDAE0(RECT_ARGS(D_001E5C30), 0.7f, D_001DCCCC, get_localized_string(name));
     } else {
         name[0xb] = '2';
-        func_000EDAE0(RECT_ARGS(D_001E5C30), 0.7f, D_001DCCCC, func_000AFD10(name));
+        func_000EDAE0(RECT_ARGS(D_001E5C30), 0.7f, D_001DCCCC, get_localized_string(name));
     }
     func_000EDAE0(RECT_ARGS(D_001E5C38), 0.7f, D_001DA8BC, count);
 
     for (i = 0; i < 7; i++) {
         int bit = 1 << i;
-        if (D_00310774[slot].unk_0x2 & bit)
+        if (D_00310774[index].unk_0x2 & bit)
             DRAW_ICON(4, D_001E5BC8[i], 0);
         else
             DRAW_ICON(4, D_001E5BC8[i], 1);
@@ -61,7 +63,7 @@ void func_000F03A0(unsigned char slot, char *name)
                 func_00120E70(D_00324608, D_00324644, D_00324618, D_00324640);
             else
                 func_00120E70(D_00324608, D_00324644, D_00324618, (float)((double)D_00324640 * D_001D28C0));
-            func_000EDAE0(RECT_ARGS(D_001E5BF8[i]), 0.7f, func_000AFD10(name));
+            func_000EDAE0(RECT_ARGS(D_001E5BF8[i]), 0.7f, get_localized_string(name));
         }
     }
 

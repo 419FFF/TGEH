@@ -12,7 +12,7 @@ void func_000F5DE0(void)
   void func_00120E20(int, int, float, float);
   void func_00120EA0(int, int, int, int);
   void func_00120E70(float, float, float, float);
-  int func_000AFD10(...);
+  int get_localized_string(...);
   extern char D_001DCED0, D_001DCEC4;
   float func_001219C0(int);
   void func_00120E50(float);
@@ -33,10 +33,10 @@ void func_000F5DE0(void)
       func_00120E20(0, 0, 640.0f, 480.0f);
       func_00120EA0(0, 1, 0, 0);
       func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
-      func_00120E50(D_001D56E8 - func_001219C0(func_000AFD10(&D_001DCED0, 0x43c08000)));
-      func_00121990(func_000AFD10(&D_001DCED0));
-      func_00120E50(D_001D56E8 - func_001219C0(func_000AFD10(&D_001DCEC4, 0x43d20000)));
-      func_00121990(func_000AFD10(&D_001DCEC4));
+      func_00120E50(D_001D56E8 - func_001219C0(get_localized_string(&D_001DCED0, 0x43c08000)));
+      func_00121990(get_localized_string(&D_001DCED0));
+      func_00120E50(D_001D56E8 - func_001219C0(get_localized_string(&D_001DCEC4, 0x43d20000)));
+      func_00121990(get_localized_string(&D_001DCEC4));
       D_003250F8 = 2;
       r[0] = 0x44110000;
       r[1] = 0x43b90000;

@@ -17,7 +17,7 @@ void func_000C2DA0(void)
     extern char D_001D9B74;
     int func_000A2500(int);
     int func_00120E50(int, int);
-    int func_000AFD10(char *);
+    int get_localized_string(char *);
     int func_0013E469(char *, char *, ...);
     int func_00121990(char *);
     char buf[64];
@@ -27,24 +27,24 @@ void func_000C2DA0(void)
         switch (D_00314EF4) {
         case 18:
             func_00120E50(0x43a00000, 0x43700000);
-            func_0013E469(buf, &D_001D9B98, func_000AFD10(&D_001D9BA0), D_00314ED8 + 1);
+            func_0013E469(buf, &D_001D9B98, get_localized_string(&D_001D9BA0), D_00314ED8 + 1);
             func_00121990(buf);
             return;
         case 13:
             func_00120E50(0x43a00000, 0x43700000);
-            func_0013E469(buf, &D_001D9B88, func_000AFD10(&D_001D9B8C));
+            func_0013E469(buf, &D_001D9B88, get_localized_string(&D_001D9B8C));
             func_00121990(buf);
             return;
         case 11:
             if (D_00314ED8 < 2)
                 break;
             func_00120E50(0x43a00000, 0x43700000);
-            func_0013E469(buf, &D_001D9B88, func_000AFD10(&D_001D9B80));
+            func_0013E469(buf, &D_001D9B88, get_localized_string(&D_001D9B80));
             func_00121990(buf);
             return;
         case 20:
             func_00120E50(0x43a00000, 0x43700000);
-            func_0013E469(buf, &D_001D9B88, func_000AFD10(&D_001D9B74));
+            func_0013E469(buf, &D_001D9B88, get_localized_string(&D_001D9B74));
             func_00121990(buf);
             return;
         }
@@ -383,7 +383,7 @@ void func_000C3880(void)
   int func_001054B0(int);
   int func_00105990(void);
   int func_00120E50(int, int);
-  int func_000AFD10(int *);
+  int get_localized_string(int *);
   extern int D_001D9C98;
   int func_00121990(int);
   extern int D_003080AC;
@@ -412,7 +412,7 @@ void func_000C3880(void)
     }
     if ((D_00314F08 & 2) != 0) {
       func_00120E50(0x43a00000, 0x43200000);
-      func_00121990(func_000AFD10(&D_001D9C98));
+      func_00121990(get_localized_string(&D_001D9C98));
     }
   }
   if (D_003080AC != 2) {

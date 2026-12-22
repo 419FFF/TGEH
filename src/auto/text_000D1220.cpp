@@ -236,7 +236,7 @@ extern char D_0031A9F6;
 void func_000CC830(void);
 void func_000A2500(float);
 void func_00120E50(float, float);
-char* func_000AFD10(char*);
+char* get_localized_string(char*);
 void func_0013E469(char*, char*, char*);
 void func_00121990(char*);
 #pragma optimize("yp", on)
@@ -250,26 +250,26 @@ void func_000D19D0(void)
     if (D_0031AC58 != 0.0f) {
         switch (D_0031A950) {
         case 1:
-            func_0013E469(buf, D_001DAB58, func_000AFD10(D_001DAB60));
+            func_0013E469(buf, D_001DAB58, get_localized_string(D_001DAB60));
             func_00121990(buf);
             break;
         case 2:
-            func_0013E469(buf, D_001DAB50, func_000AFD10(D_001DAB60));
+            func_0013E469(buf, D_001DAB50, get_localized_string(D_001DAB60));
             func_00121990(buf);
             break;
         case 3:
-            func_0013E469(buf, D_001DAB48, func_000AFD10(D_001DAB60));
+            func_0013E469(buf, D_001DAB48, get_localized_string(D_001DAB60));
             func_00121990(buf);
             break;
         case 4:
-            func_0013E469(buf, D_001DAB40, func_000AFD10(D_001DAB60));
+            func_0013E469(buf, D_001DAB40, get_localized_string(D_001DAB60));
             func_00121990(buf);
             break;
         }
     }
     if (D_0031A9F6) {
         func_00120E50(320.0f, 232.0f);
-        func_00121990(func_000AFD10(D_001D9B80));
+        func_00121990(get_localized_string(D_001D9B80));
     }
 }
 #pragma optimize("", on)

@@ -180,12 +180,12 @@ void exit_prompt_draw(void)
   int func_000688D0(...); int func_001383B0(...); int func_0012F120(...); int func_001364D0(...);
   int func_00133F30(...); int func_001378E0(...); int func_00137A20(...); int func_00137A70(...);
   int func_00137AB0(...); int func_00120E00(...); int func_00120EA0(...); int func_00120ED0(...);
-  int func_00120E20(...); int func_00120E70(...); int func_000AFD10(...); int prompt_draw_text(...);
+  int func_00120E20(...); int func_00120E70(...); int get_localized_string(...); int prompt_draw_text(...);
   M760 mat;
   int cfg[22];
   float F[8];
 #define SET(x, y) func_00137A20(); *(float *)&D_00332738 = x; *(float *)&D_0033273C = y; *(float *)&D_00332740 = 0.5f
-#define SHOW(s) prompt_draw_text(func_000AFD10(&s), func_000AFD10(&D_001D5400), func_000AFD10(&D_001D871C), 0)
+#define SHOW(s) prompt_draw_text(get_localized_string(&s), get_localized_string(&D_001D5400), get_localized_string(&D_001D871C), 0)
   func_000688D0();
   switch (D_00313910) {
   case 1:

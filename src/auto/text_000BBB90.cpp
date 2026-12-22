@@ -162,7 +162,7 @@ void func_000BC190(void)
   extern char D_001D93F4, D_001D93E8, D_001D93E0, D_001D93D8, D_001D93D4, D_001D93D0, D_001D93CC, D_001D93C8;
   int func_000A2560(...), func_0013E469(...);
   int func_001313C0(float);
-  int func_000AFD10(...);
+  int get_localized_string(...);
   int func_00120E50(...), func_00120EA0(...), func_00121990(...), func_000A2E40(...);
   int level;
   char buf[256];
@@ -171,11 +171,11 @@ void func_000BC190(void)
     level = func_001313C0((float)((double)D_001D29E0 * D_00314338)) + 1;
     if (level > 7)
       level = 7;
-    func_0013E469(buf, &D_001D93E8, func_000AFD10(&D_001D93F4), level, 7);
+    func_0013E469(buf, &D_001D93E8, get_localized_string(&D_001D93F4), level, 7);
     func_00120E50(0x41c00000, 0x42700000);
     func_00120EA0(0, 1, 0, 0);
     func_00121990(buf);
-    func_0013E469(buf, &D_001D93D8, func_000AFD10(&D_001D93E0), D_00314B34);
+    func_0013E469(buf, &D_001D93D8, get_localized_string(&D_001D93E0), D_00314B34);
     func_00120E50(0x441a0000, 0x42700000);
     func_00120EA0(2, 1, 0, 0);
     func_00121990(buf);

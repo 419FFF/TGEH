@@ -21,7 +21,7 @@ void func_000A2500(float);
 void func_00120E70(float,float,float,float);
 void func_00120E50(float,float);
 void func_00121990(char*, ...);
-char* func_000AFD10(char*);
+char* get_localized_string(char*);
 
 extern float D_0031621C, D_00316220, D_001D3418;
 extern int D_00316224, D_00316228, D_0031622C;
@@ -258,7 +258,7 @@ void func_000C9270(void)
     while (((int) q) < ((int) (&D_00316930)));
     func_00120E70(new_var, new_var, 1.0f, new_var);
     func_00120E50(320.0f, 70.0f);
-    func_00121990(func_000AFD10(&D_001DA8B4));
+    func_00121990(get_localized_string(&D_001DA8B4));
     func_00120E50(320.0f, 110.0f);
     func_00121990(&D_001DA8BC, D_00316258);
   }

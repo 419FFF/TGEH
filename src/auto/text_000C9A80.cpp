@@ -21,7 +21,7 @@ void func_000A2500(float);
 void func_00120E70(float,float,float,float);
 void func_00120E50(float,float);
 void func_00121990(char*, ...);
-char* func_000AFD10(char*);
+char* get_localized_string(char*);
 
 extern float D_0031621C, D_00316220, D_001D3418;
 extern int D_00316224, D_00316228, D_0031622C;

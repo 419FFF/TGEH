@@ -92,7 +92,7 @@ void func_000E0C10(void)
   extern float D_001D27D4;
   int func_00121990(...);
   extern char D_001DA8BC;
-  int func_000AFD10(...);
+  int get_localized_string(...);
   extern char D_001DBB00;
   extern float D_001D31C8;
   extern float D_00313EFC;
@@ -140,7 +140,7 @@ void func_000E0C10(void)
   case 4:
     if (func_000B5650(2)) func_00120E50(320.0f, 184.0f);
     else func_00120E50(320.0f, 232.0f);
-    uVar3 = func_000AFD10(&D_001DBB00);
+    uVar3 = get_localized_string(&D_001DBB00);
     func_00121990(uVar3);
     return;
   case 5:
@@ -171,7 +171,7 @@ draw:
         func_00120F70(*(int*)&scaled);
         func_00120F80(*(int*)&scaled,*(int*)&scaled);
         func_00120E50(320.0f,232.0f);
-        uVar3 = func_000AFD10(&D_001DBAEC);
+        uVar3 = get_localized_string(&D_001DBAEC);
         func_00121990(uVar3);
       }
     }
@@ -184,43 +184,43 @@ draw:
     break;
   case 6:
     func_00120E50(320.0f,232.0f);
-    uVar3 = func_000AFD10(&D_001D9B80);
+    uVar3 = get_localized_string(&D_001D9B80);
     func_00121990(uVar3);
     return;
   case 7:
     func_00120E50(320.0f,232.0f);
     cVar1 = func_000B5650(8);
     if (cVar1 != '\0') {
-      uVar3 = func_000AFD10(&D_001DBAE0);
+      uVar3 = get_localized_string(&D_001DBAE0);
       func_00121990(uVar3);
       return;
     }
-    uVar3 = func_000AFD10(&D_001DBAD8);
+    uVar3 = get_localized_string(&D_001DBAD8);
     func_00121990(uVar3);
     return;
   case 8:
     func_00120E50(320.0f,176.0f);
-    uVar3 = func_000AFD10(&D_001D53CC);
+    uVar3 = get_localized_string(&D_001D53CC);
     func_00121990(uVar3);
     func_00120E50(320.0f,232.0f);
     if (D_00313F0C != '\0') {
       if (D_00313EE8 & 1) func_00120E70(1.0f,1.0f,1.0f,1.0f);
       else func_00120E70(0.5f,0.5f,0.5f,1.0f);
-      uVar3 = func_000AFD10(&D_001D5400);
+      uVar3 = get_localized_string(&D_001D5400);
       func_00121990(uVar3);
       func_00120E50(320.0f,280.0f);
       func_00120E70(0.5f,0.5f,0.5f,1.0f);
-      uVar3 = func_000AFD10(&D_001D5404);
+      uVar3 = get_localized_string(&D_001D5404);
       func_00121990(uVar3);
       return;
     }
     func_00120E70(0.5f,0.5f,0.5f,1.0f);
-    uVar3 = func_000AFD10(&D_001D5400);
+    uVar3 = get_localized_string(&D_001D5400);
     func_00121990(uVar3);
     func_00120E50(320.0f,280.0f);
     if (D_00313EE8 & 1) func_00120E70(1.0f,1.0f,1.0f,1.0f);
     else func_00120E70(0.5f,0.5f,0.5f,1.0f);
-    uVar3 = func_000AFD10(&D_001D5404);
+    uVar3 = get_localized_string(&D_001D5404);
     func_00121990(uVar3);
   }
   return;

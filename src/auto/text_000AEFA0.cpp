@@ -42,8 +42,9 @@ void func_000AEFA0(int unused, int p)
   if (*(int *)(p + 0x30)) {
     i = 0;
     if (*(unsigned int *)(p + 0x2c) > 0) do {
-      func_0011B990(*(int *)(*(int *)(p + 0x30) + i * 20));
-      i = i + 1;
+      int *e = (int *)(*(int *)(p + 0x30) + i * 0x14);
+      func_0011B990(e[0]);
+      i++;
     } while (i < *(unsigned int *)(p + 0x2c));
     func_00116FB0(*(int *)(p + 0x30));
   }
@@ -100,16 +101,29 @@ void func_000AF0B0(void)
   func_00125D20(uVar5, &D_001D87F4, func_000AEF00);
 }
 
-void func_000AF3C0(int param_1)
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+void func_000AF3C0(int x)
 {
-    int local[21] = {0};
-    local[10]=4; local[11]=5; local[18]=6; local[19]=2;
-    func_00133F30(local);
-    int vals[4] = {0,0,0x3f800000,0x3f800000};
-    func_0011E4A0(0,0,0x44200000,0x43f00000,vals,&vals[2],param_1,0x3f800000);
+    int a[21];
+    int r[4];
+    memset(a, 0, sizeof(a));
+    a[0] = 0;
+    a[1] = 0;
+    a[2] = 0;
+    a[6] = 0;
+    a[10] = 4;
+    a[11] = 5;
+    a[12] = 0;
+    a[18] = 6;
+    a[17] = 0;
+    a[19] = 2;
+    func_00133F30(a);
+    r[0] = 0;
+    r[1] = 0;
+    func_0011E4A0(0, 0, 0x44200000, 0x43f00000, r, r + 2, x, (r[2] = 0x3f800000, r[3] = 0x3f800000, 0x3f800000));
     func_000688D0();
 }
-
 void func_000AF470(int ignored)
 {
   extern undefined4 D_00313B00;
@@ -178,7 +192,7 @@ void func_000AF540(void)
   int func_00120F80(...);
   int func_00120E70(...);
   int func_00120E50(...);
-  int func_000AFD10(...);
+  int get_localized_string(...);
   extern undefined D_001D5768;
   int func_00121990(...);
   int func_000688D0(...);
@@ -193,7 +207,7 @@ void func_000AF540(void)
     func_00120F80(0x40200000,0x40200000);
     func_00120E70(0x3f800000,0x3f800000,0x3f800000,0x3f800000);
     func_00120E50(0x42f00000,0x43d20000);
-    uVar1 = func_000AFD10(((undefined *)&D_001D5768));
+    uVar1 = get_localized_string(((undefined *)&D_001D5768));
     func_00121990(uVar1);
     func_000688D0();
     return;
@@ -392,7 +406,7 @@ void func_000AFD00(void) {
 }
 
 extern "C" unsigned int strlen(const char *);
-char *func_000AFD10(char *param_1)
+char *get_localized_string(char *param_1)
 {
     char *s = (char *)func_001266F0(param_1);
     if (s) {

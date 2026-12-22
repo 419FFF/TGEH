@@ -428,7 +428,7 @@ void func_00044E50(void)
   return;
 }
 
-void __cdecl func_00044F50(void *p) { extern int _D_002EEB04,_D_001D4D14; extern int __cdecl func_000F8F40(int); extern int __cdecl func_000AFD10(int); volatile int *q=(volatile int*)p; q[0x110/4]=0; q[0x114/4]=func_000F8F40(q[0x2c/4]); if(!_D_002EEB04)_D_002EEB04=func_000AFD10((int)&_D_001D4D14); }
+void __cdecl func_00044F50(void *p) { extern int _D_002EEB04,_D_001D4D14; extern int __cdecl func_000F8F40(int); extern int __cdecl get_localized_string(int); volatile int *q=(volatile int*)p; q[0x110/4]=0; q[0x114/4]=func_000F8F40(q[0x2c/4]); if(!_D_002EEB04)_D_002EEB04=get_localized_string((int)&_D_001D4D14); }
 
 void func_00044F90(void) {
     extern int D_002EEB70;

@@ -212,48 +212,78 @@ void func_000A6A40(void)
 }
 
 #pragma optimize("a", on)
-void func_000A6AA0(float x, float y, float w, float h, const long &texture)
+void func_000A6AA0(float x, float y, float w, float h, const int &texture)
 {
   void func_00133F30(int *);
   void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
   void func_000688D0(void);
   int state[21];
-  float color[4], uv0[2], uv1[2];
-  state[0] = 1;
-  state[1] = 1;
-  state[10] = 1;
-  state[11] = 1;
-  color[0] = 1.0f;
-  color[1] = 1.0f;
-  color[2] = 1.0f;
-  color[3] = 1.0f;
-  uv0[0] = 0;
-  uv0[1] = 0;
-  uv1[0] = 1.0f;
-  uv1[1] = 1.0f;
-  state[2] = texture;
-  *(volatile int *)&state[6] = 3;
-  state[12] = 0;
-  state[18] = 6;
-  state[17] = 0;
-  state[19] = 2;
-  func_00133F30(state);
-  func_0011E4A0(x, y, (double)x + w, (double)y + h, uv0, uv1, color, 1.0f);
-  func_000688D0();
+  float color[4];
+  float uv0[2];
+  float uv1[2];
+  if (color)
+  {
+    state[1] = 1;
+    state[10] = 1;
+    color[0] = 1.0f;
+    color[1] = 1.0f;
+    color[2] = 1.0f;
+    color[3] = 1.0f;
+    uv0[0] = 0;
+    uv0[1] = 0;
+    uv1[0] = 1.0f;
+    state[1] = 1;
+    uv1[1] = 1.0f;
+    state[2] = texture;
+    state[6] = 3;
+    state[12] = 0;
+    state[18] = 6;
+    state[17] = 0;
+    state[19] = 2;
+    func_00133F30(state);
+    func_0011E4A0(x, y, ((double) x) + w, ((double) y) + h, uv0, uv1, color, 1.0f);
+    func_000688D0();
+    state[11] = 1;
+  }
+  else
+  {
+    state[0] = 1;
+    state[1] = 1;
+    state[0] = 1;
+    state[10] = 1;
+    color[0] = 1.0f;
+    color[1] = 1.0f;
+    color[2] = 1.0f;
+    color[3] = 1.0f;
+    uv0[0] = 0;
+    uv0[1] = 0;
+    uv1[0] = 1.0f;
+    uv1[1] = 1.0f;
+    state[2] = texture;
+    state[6] = 3;
+    state[12] = 0;
+    state[18] = 6;
+    state[17] = 0;
+    state[19] = 2;
+    func_00133F30(state);
+    func_0011E4A0(x, y, ((double) x) + w, ((double) y) + h, uv0, uv1, color, 1.0f);
+    func_000688D0();
+    state[11] = 1;
+  }
 }
 #pragma optimize("", on)
-void __fastcall func_000A6B90(const int *tiles, float x, float y, float w, float h)
+void __fastcall func_000A6B90(const int (&tiles)[4], float x, float y, float w, float h)
 {
   void __fastcall func_000A6AA0(int, float, float, float, float);
-  float hw = w * 0.5f;
-  float hh = h * 0.5f;
-  func_000A6AA0(tiles[0], x, y, hw, hh);
-  w = hw + x;
+  w *= 0.5f;
+  h *= 0.5f;
+  func_000A6AA0(tiles[0], x, y, w, h);
+  float right = (double)w + x;
   _WriteBarrier();
-  func_000A6AA0(tiles[1], w, y, hw, hh);
-  y = hh + y;
-  func_000A6AA0(tiles[2], x, y, hw, hh);
-  func_000A6AA0(tiles[3], w, y, hw, hh);
+  func_000A6AA0(tiles[1], right, y, w, h);
+  y = (double)h + y;
+  func_000A6AA0(tiles[2], x, y, w, h);
+  func_000A6AA0(tiles[3], right, y, w, h);
 }
 
 void func_000A6C20(int text)
@@ -366,55 +396,20 @@ void func_000A6F80(void)
   extern void func_0006E860(void);
   extern volatile int D_00312C44;
   if (D_00312C40 == 10)
-  {
     func_000B0E30();
-  }
   int timer = (int) func_0013B380(D_00313B00);
   unsigned int state = D_00312C44;
   D_00312C4C = timer;
   switch (D_00312C40 = state)
   {
-    case 8:
-      D_00313A70 = 3;
-      return;
-
-    case 9:
-      D_00313A70 = 2;
-      return;
-
-    case 1:
-
-    case 2:
-
-    case 5:
-      func_00064440(1);
-      func_00064450(2);
-      return;
-
-    case 10:
-      return;
-
-    case 12:
-
-    case 13:
-
-    case 14:
-
-    case 16:
-      func_00064440(3);
-      func_00064450(3);
-      return;
-
-    case 11:
-      func_000716C0();
-      return;
-
-    default:
-      func_0006E860();
-      return;
-
+    case 8: D_00313A70 = 3; return;
+    case 9: D_00313A70 = 2; return;
+    case 1: case 2: case 5: func_00064440(1); func_00064450(2); return;
+    case 10: return;
+    case 12: case 13: case 14: case 16: func_00064440(3); func_00064450(3); return;
+    case 11: func_000716C0(); return;
+    default: func_0006E860(); return;
   }
-
 }
 void func_000A7030(void)
 {
@@ -425,7 +420,7 @@ void func_000A7030(void)
   void func_000ECF20(char *);
   void func_00120B80(unsigned int *, int);
   void func_000A6DC0(void);
-  int func_000AFD10(char *);
+  int get_localized_string(char *);
   void func_000A6CE0(int, float, float, float);
   void func_000A6C20(char *);
   void func_000727F0(void);
@@ -475,13 +470,13 @@ void func_000A7030(void)
     break;
   case 6:
     func_000A6B90(D_00312CB0, 0.0f, 0.0f, 640.0f, 480.0f);
-    func_000A6CE0(func_000AFD10(D_001D7698), 40.0f, 340.0f, 1.0f);
+    func_000A6CE0(get_localized_string(D_001D7698), 40.0f, 340.0f, 1.0f);
     break;
   case 7:
     func_000A6C20(D_001D7688);
     break;
   case 12: case 13: case 14: case 16: case 17: {
-    func_0013E469(text, D_001D7660, func_000AFD10(D_001D7668), func_000AFD10(D_001D7678));
+    func_0013E469(text, D_001D7660, get_localized_string(D_001D7668), get_localized_string(D_001D7678));
     func_000A6C20(text);
     float width = func_00121A30(D_001D572C);
     int font = D_00312B08;

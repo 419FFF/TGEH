@@ -86,12 +86,14 @@ void func_000ED3F0(float x, float y, float w, float h, int *objs)
 {
   extern float D_001D27EC;
   void __fastcall func_000ED300(int self, int unused, float x, float y, float w, float h);
-  w = w * D_001D27EC;
-  h = h * D_001D27EC;
+  w = (float)((double)w * 0.5f);
+  h = (float)((double)h * 0.5f);
   func_000ED300(objs[0], 0, x, y, w, h);
-  func_000ED300(objs[1], 0, x + w, y, w, h);
-  func_000ED300(objs[2], 0, x, y + h, w, h);
-  func_000ED300(objs[3], 0, x + w, y + h, w, h);
+  float right = (float)((double)w + x);
+  func_000ED300(objs[1], 0, right, y, w, h);
+  float bottom = (float)((double)h + y);
+  func_000ED300(objs[2], 0, x, bottom, w, h);
+  func_000ED300(objs[3], 0, right, bottom, w, h);
 }
 
 void func_000ED480(void)
@@ -203,23 +205,23 @@ LAB_skip:
 }
 
 #pragma optimize("p", on)
-void __fastcall _func_000ED750(int a)
+void __fastcall _func_000ED750(long a)
 {
     extern char D_001DCA6C[], D_001DCA60[], D_001DCA50[], D_001DCA3C[], D_001DCA24[], D_001DCA10[], D_001DCA00[], D_001DC9F0[];
     extern int D_00324648, D_0032464C, D_00324664;
     extern float D_0032465C, D_00324654, D_00324658, D_00324660;
     extern char *D_00324650;
-    char *func_000AFD10(const char *);
+    char *get_localized_string(const char *);
     const char *s, *p, *start;
     switch(a) {
-    case 8: D_00324650=func_000AFD10(D_001DCA6C); break;
-    case 1: D_00324650=func_000AFD10(D_001DCA60); break;
-    case 2: D_00324650=func_000AFD10(D_001DCA50); break;
-    case 4: D_00324650=func_000AFD10(D_001DCA3C); break;
-    case 0x40: D_00324650=func_000AFD10(D_001DCA24); break;
-    case 0x200: D_00324650=func_000AFD10(D_001DCA10); break;
-    case 0x100: D_00324650=func_000AFD10(D_001DCA00); break;
-    case 0x80: D_00324650=func_000AFD10(D_001DC9F0); break;
+    case 8: D_00324650=get_localized_string(D_001DCA6C); break;
+    case 1: D_00324650=get_localized_string(D_001DCA60); break;
+    case 2: D_00324650=get_localized_string(D_001DCA50); break;
+    case 4: D_00324650=get_localized_string(D_001DCA3C); break;
+    case 0x40: D_00324650=get_localized_string(D_001DCA24); break;
+    case 0x200: D_00324650=get_localized_string(D_001DCA10); break;
+    case 0x100: D_00324650=get_localized_string(D_001DCA00); break;
+    case 0x80: D_00324650=get_localized_string(D_001DC9F0); break;
     default: goto L;
     }
 L:
@@ -337,39 +339,48 @@ void func_000EDAE0(float x1, float y1, float x2, float y2, float scale, const ch
  func_00121990(buf);
 }
 #pragma optimize("", on)
-void _func_000EDBC0(float param_1, float param_2, float param_3, float param_4, char param_5)
+void _func_000EDBC0(float, float, float, float, char);
+void _func_000EDBC0(float x1, float y1, float x2, float y2, char dim, int icon)
 {
   extern float D_00324640, D_001D27B0, D_001D27EC, D_003246E0, D_001D31C8;
   extern char D_001E59B8, D_001E59B0, D_001E59A8, D_00324670;
   extern int D_001E59A4, D_003246F8;
   int _func_0011BDD0(...), _func_00133F30(...), _func_0011E4A0(...);
-  int unaff_EDI = 0;
-  int local_64[3];
-  float local_58;
-  int l54, l50, l4c, l3c, l2c, l28, l24, l10, l0c, l08;
-  float fVar1;
-  int iVar2;
+  int color[4];
+  int state[21];
+  int mode;
 
-  if (D_00324640 < D_001D27B0 || (l54 = 1, param_5 != 0))
-    l54 = 2;
-  iVar2 = unaff_EDI * 0x14;
-  l50 = l54;
-  l4c = _func_0011BDD0(**(int **)(&D_001E59B8 + iVar2), 0);
-  l3c = 3; l2c = 4; l28 = 5; l24 = 0; l0c = 6; l10 = 0; l08 = 2;
-  _func_00133F30(&l54);
-  local_64[0] = 0x3f800000; local_64[1] = 0x3f800000; local_64[2] = 0x3f800000;
-  local_58 = D_00324640;
-  if (param_5 != 0)
-    local_58 = D_00324640 * D_001D27EC;
-  if (D_001E59A4 == unaff_EDI || (D_003246F8 > -1 && (&D_00324670)[D_003246F8 * 5] == unaff_EDI)) {
-    fVar1 = D_003246E0 * D_001D31C8;
-    param_1 = param_1 - fVar1;
-    param_3 = param_3 + fVar1;
-    param_2 = param_2 - fVar1;
-    param_4 = fVar1 + param_4;
+  mode = ((double)D_00324640 < D_001D27B0 || dim) ? 2 : 1;
+  state[0] = mode;
+  state[1] = mode;
+  state[2] = _func_0011BDD0(**(int **)(&D_001E59B8 + icon * 0x14), 0);
+  state[6] = 3;
+  state[10] = 4;
+  state[11] = 5;
+  state[12] = 0;
+  state[18] = 6;
+  state[17] = 0;
+  state[19] = 2;
+  _func_00133F30(state);
+  *(float *)&color[0] = 1.0f;
+  *(float *)&color[1] = 1.0f;
+  color[2] = 0x3f800000;
+  color[3] = *(int *)&D_00324640;
+  if (dim) {
+    double alpha = D_00324640;
+    *(float *)&color[3] = (float)(alpha * D_001D27EC);
   }
-  _func_0011E4A0(param_1, param_2, param_3, param_4, &D_001E59A8 + iVar2, &D_001E59B0 + iVar2, local_64, 0x3f800000);
-  *(short *)(**(int **)(&D_001E59B8 + iVar2) + 0x2a) -= 1;
+  if (D_001E59A4 == icon || (D_003246F8 > -1 && (&D_00324670)[D_003246F8 * 5] == icon)) {
+    double grow = D_003246E0;
+    grow = grow * D_001D31C8;
+    x1 = (float)(x1 - grow);
+    x2 = (float)(x2 + grow);
+    y1 = (float)(y1 - grow);
+    grow += y2;
+    y2 = (float)grow;
+  }
+  _func_0011E4A0(*(int *)&x1, *(int *)&y1, *(int *)&x2, *(int *)&y2, &D_001E59A8 + icon * 0x14, &D_001E59B0 + icon * 0x14, color, 0x3f800000);
+  *(short *)(**(int **)(&D_001E59B8 + icon * 0x14) + 0x2a) -= 1;
 }
 
 extern undefined4 D_001D27EC;
@@ -397,14 +408,14 @@ void _func_000EDD30(float x0, float y0, float x1, float y1)
 }
 #pragma optimize("", on)
 int __fastcall func_000EDE10(int a) {
-  switch (a - 2) {
-  case 0: return 6;
-  case 2: return 1;
-  case 3: return 2;
-  case 4: return 3;
-  case 5: return 4;
-  case 6: return 5;
-  case 7: return 7;
+  switch (a) {
+  case 2: return 6;
+  case 4: return 1;
+  case 5: return 2;
+  case 6: return 3;
+  case 7: return 4;
+  case 8: return 5;
+  case 9: return 7;
   default: return 0;
   }
 }

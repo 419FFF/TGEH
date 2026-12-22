@@ -23,7 +23,7 @@ int func_001054C0(...);
 int func_001054B0(...);
 int func_00105990(...);
 int func_00120E50(...);
-int func_000AFD10(...);
+int get_localized_string(...);
 int func_00121990(...);
 int __ftol2(...);
 void func_000BD9D0(void)
@@ -131,7 +131,7 @@ void func_000BDCF0(void) {
  a[0]=0x43988000;a[1]=0x42e00000;a[2]=0x43a78000;a[3]=0x430a0000;
  func_001054C0(0,a,0x61,-1); func_001054B0(0); func_00105990();
  func_00120E50(0x43a00000,0x42a00000);
- func_00121990(func_000AFD10(&D_001D9678));
+ func_00121990(get_localized_string(&D_001D9678));
 }
 
 void func_000BDD90(void) {

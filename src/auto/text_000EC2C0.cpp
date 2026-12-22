@@ -333,7 +333,7 @@ bool func_000ECB90(void)
   extern float D_003245A0, D_001D27B8;
   extern unsigned int D_00324594, D_00324598;
   extern char *D_0032459C;
-  int func_000AFD10(...);
+  int get_localized_string(...);
   char func_000AFE70(...);
   extern int D_001DC8C8;
   extern short D_001DC8CC;
@@ -378,7 +378,7 @@ bool func_000ECB90(void)
   if (v <= t || D_00324598 <= D_00324594) {
     ps = &D_001D29C7;
   } else {
-    ps = (char *)func_000AFD10(D_0032459C + D_00324594 * 0x28);
+    ps = (char *)get_localized_string(D_0032459C + D_00324594 * 0x28);
     if (ps == 0 || func_000AFE70(D_0032459C + D_00324594 * 0x28) == 0) {
       src = D_0032459C + D_00324594 * 0x28;
       dst = buf;
@@ -393,7 +393,7 @@ bool func_000ECB90(void)
       } while (e[1] != 0);
       *(int *)e = D_001DC8C8;
       *(short *)(e + 4) = D_001DC8CC;
-      ps = (char *)func_000AFD10(buf);
+      ps = (char *)get_localized_string(buf);
       if (ps == 0 || func_000AFE70(buf) == 0) {
         ps = &D_001D29C7;
         goto L1;

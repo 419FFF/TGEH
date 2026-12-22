@@ -38,7 +38,7 @@ void _func_000F7790(void)
     int func_00133F30(int *); int func_0011E4A0(int, int, float, float, int, int, int *, float); int func_000688D0(...);
     int func_00120B60(...); int func_00120E00(...); int func_00120F60(float); int func_00120F70(float);
     int func_00120E20(int, int, float, float); int func_00120EA0(...); int func_00120E70(float, float, float, float);
-    int func_000AFD10(char *, ...); float func_001219C0(...); int func_00120E50(float); int func_00121990(...);
+    int get_localized_string(char *, ...); float func_001219C0(...); int func_00120E50(float); int func_00121990(...);
     int func_001054C0(int, int *, int, int); int func_001054B0(...); int func_00105990(...);
     int rect[4];
     int color[4];
@@ -59,10 +59,10 @@ void _func_000F7790(void)
             func_00120E20(0, 0, 640.0f, 480.0f);
             func_00120EA0(0, 1, 0, 0);
             func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
-            func_00120E50(D_001D56E8 - func_001219C0(func_000AFD10(D_001DCED0, 0x43c08000)));
-            func_00121990(func_000AFD10(D_001DCED0));
-            func_00120E50(D_001D56E8 - func_001219C0(func_000AFD10(D_001DCEC4, 0x43d20000)));
-            func_00121990(func_000AFD10(D_001DCEC4));
+            func_00120E50(D_001D56E8 - func_001219C0(get_localized_string(D_001DCED0, 0x43c08000)));
+            func_00121990(get_localized_string(D_001DCED0));
+            func_00120E50(D_001D56E8 - func_001219C0(get_localized_string(D_001DCEC4, 0x43d20000)));
+            func_00121990(get_localized_string(D_001DCEC4));
             D_003250F8 = 2;
             rect[0] = 0x44110000; rect[1] = 0x43b90000; rect[2] = 0x44188000; rect[3] = 0x43c60000;
             func_001054C0(0, rect, 0x6a, -1);

@@ -36,7 +36,7 @@ void func_0005B1E0(void)
   void func_00120E20(float, float, float, float);
   void func_00120E70(float, float, float, float);
   extern int D_002EEBC4;
-  char *func_000AFD10(char *);
+  char *get_localized_string(char *);
   char *func_000AFDF0(char *);
   void func_00059980(char *, char *, char *, int);
   void func_0005A040(char *, char *, char *, int, float, float);
@@ -122,12 +122,12 @@ void func_0005B1E0(void)
   func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
   if (D_002EEBC4 == 0x10)
   {
-    func_00059980(func_000AFD10(&D_001D53F4), func_000AFD10(&D_001D5400), func_000AFD10(&D_001D5404), 0);
+    func_00059980(get_localized_string(&D_001D53F4), get_localized_string(&D_001D5400), get_localized_string(&D_001D5404), 0);
   }
   else if (D_002EEBC4 == 0x11 && id == 0xb)
   {
-    func_0013E469(buf, func_000AFD10(&D_001D53E4));
-    a = func_000AFD10(&D_001D53DC);
+    func_0013E469(buf, get_localized_string(&D_001D53E4));
+    a = get_localized_string(&D_001D53DC);
     func_00059980(buf, a, 0, 0);
   }
   else
@@ -137,36 +137,36 @@ void func_0005B1E0(void)
     case 2:
     case 0x1e:
     case 100:
-      func_0013E469(buf, func_000AFD10(&D_001D52FC));
+      func_0013E469(buf, get_localized_string(&D_001D52FC));
       func_00059980(buf, 0, 0, 0);
       break;
     case 3:
       func_0013E469(buf, &D_001D29C7);
-      func_00059980(buf, func_000AFD10(&D_001D53CC), func_000AFD10(&D_001D53D4), 0);
+      func_00059980(buf, get_localized_string(&D_001D53CC), get_localized_string(&D_001D53D4), 0);
       break;
     case 5:
       func_0013E469(buf, &D_001D29C7);
       break;
     case 6:
       func_0013E469(buf, &D_001D29C7);
-      func_00059980(buf, func_000AFD10(&D_001D53C8), 0, 0);
+      func_00059980(buf, get_localized_string(&D_001D53C8), 0, 0);
       break;
     case 9:
-      func_0013E469(buf, func_000AFD10(&D_001D53B4));
-      a = func_000AFD10(&D_001D5400);
-      b = func_000AFD10(&D_001D5404);
+      func_0013E469(buf, get_localized_string(&D_001D53B4));
+      a = get_localized_string(&D_001D5400);
+      b = get_localized_string(&D_001D5404);
       func_00059980(buf, a, b, 0);
       break;
     case 0x13:
-      func_0013E469(buf, func_000AFD10(&D_001D533C));
-      a = func_000AFD10(&D_001D53CC);
-      b = func_000AFD10(&D_001D53D4);
+      func_0013E469(buf, get_localized_string(&D_001D533C));
+      a = get_localized_string(&D_001D53CC);
+      b = get_localized_string(&D_001D53D4);
       func_00059980(buf, a, b, 0);
       break;
     case 0x14:
       strcpy(buf, func_000AFDF0(&D_001D5328));
-      a = func_000AFD10(&D_001D53CC);
-      b = func_000AFD10(&D_001D53D4);
+      a = get_localized_string(&D_001D53CC);
+      b = get_localized_string(&D_001D53D4);
       switch (D_00313B6C)
       {
       case 0:
@@ -187,17 +187,17 @@ void func_0005B1E0(void)
       }
       break;
     case 0x18:
-      func_0013E469(buf, func_000AFD10(&D_001D5310));
-      a = func_000AFD10(&D_001D5308);
+      func_0013E469(buf, get_localized_string(&D_001D5310));
+      a = get_localized_string(&D_001D5308);
       func_00059980(buf, a, 0, 0);
       break;
     case 0x19:
-      func_0013E469(buf, func_000AFD10(&D_001D5378));
-      func_00059980(buf, func_000AFD10(&D_001D5400), func_000AFD10(&D_001D5404), 0);
+      func_0013E469(buf, get_localized_string(&D_001D5378));
+      func_00059980(buf, get_localized_string(&D_001D5400), get_localized_string(&D_001D5404), 0);
       break;
     case 0x1b:
-      func_0013E469(buf, func_000AFD10(&D_001D5364));
-      a = func_000AFD10(&D_001D53DC);
+      func_0013E469(buf, get_localized_string(&D_001D5364));
+      a = get_localized_string(&D_001D53DC);
       func_00059980(buf, a, 0, 0);
       break;
     case 0x1c:
@@ -214,7 +214,7 @@ void func_0005B1E0(void)
       func_00120E50(190.0f, 110.0f);
       func_00120EA0(1, 1, 1, 0);
       func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
-      func_00121990(func_000AFD10(&D_001D53A4));
+      func_00121990(get_localized_string(&D_001D53A4));
       if (D_002EEBC8 == 1)
       {
         func_00120F60(0.75f);
@@ -228,18 +228,18 @@ void func_0005B1E0(void)
       func_00120E50(190.0f, 150.0f);
       func_00120EA0(1, 1, 1, 0);
       func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
-      func_00121990(func_000AFD10(&D_001D5390));
+      func_00121990(get_localized_string(&D_001D5390));
       break;
     case 0x1d:
     case 0x2a:
       func_0013E469(buf, &D_001D5270);
-      a = func_000AFD10(&D_001D53CC);
-      b = func_000AFD10(&D_001D53D4);
+      a = get_localized_string(&D_001D53CC);
+      b = get_localized_string(&D_001D53D4);
       func_00059980(buf, a, b, 0);
       break;
     case 0x27:
       func_0013E469(buf, &D_001D5270);
-      func_00059980(buf, func_000AFD10(&D_001D53CC), func_000AFD10(&D_001D53D4), 0);
+      func_00059980(buf, get_localized_string(&D_001D53CC), get_localized_string(&D_001D53D4), 0);
       break;
     case 0x28:
       func_0013E469(buf, &D_001D5270);
@@ -247,17 +247,17 @@ void func_0005B1E0(void)
       break;
     case 0x29:
       func_0013E469(buf, &D_001D5270);
-      a = func_000AFD10(&D_001D53CC);
-      b = func_000AFD10(&D_001D53D4);
+      a = get_localized_string(&D_001D53CC);
+      b = get_localized_string(&D_001D53D4);
       func_00059980(buf, a, b, 0);
       break;
     case 0x2c:
       func_0013E469(buf, &D_001D5270);
-      func_00059980(buf, func_000AFD10(&D_001D5400), func_000AFD10(&D_001D5404), 0);
+      func_00059980(buf, get_localized_string(&D_001D5400), get_localized_string(&D_001D5404), 0);
       break;
     case 0x2e:
-      func_0013E469(buf, func_000AFD10(&D_001D5350));
-      a = func_000AFD10(&D_001D53DC);
+      func_0013E469(buf, get_localized_string(&D_001D5350));
+      a = get_localized_string(&D_001D53DC);
       func_00059980(buf, a, 0, 0);
       break;
     case 4:
@@ -272,7 +272,7 @@ void func_0005B1E0(void)
     case 0x6c:
     case 200:
     case 0xca:
-      func_0013E469(buf, func_000AFD10(&D_001D52FC));
+      func_0013E469(buf, get_localized_string(&D_001D52FC));
       func_00059980(buf, 0, 0, 0);
       break;
     case 7:
@@ -284,21 +284,21 @@ void func_0005B1E0(void)
     case 10:
     case 0x20:
     case 0x66:
-      func_0013E469(buf, func_000AFD10(&D_001D52E8));
+      func_0013E469(buf, get_localized_string(&D_001D52E8));
       func_00059980(buf, 0, 0, 0);
       break;
     case 0x1a:
     case 0x21:
     case 0x67:
     case 0xcc:
-      func_0013E469(buf, func_000AFD10(&D_001D52D4));
+      func_0013E469(buf, get_localized_string(&D_001D52D4));
       func_00059980(buf, 0, 0, 0);
       break;
     case 0x30:
     case 0x32:
     case 0x6d:
     case 0xcb:
-      func_0013E469(buf, func_000AFD10(&D_001D52C8));
+      func_0013E469(buf, get_localized_string(&D_001D52C8));
       func_00059980(buf, 0, 0, 0);
       break;
     case 300:

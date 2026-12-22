@@ -48,7 +48,7 @@ int func_000688D0(void);
 int func_00120B60(int a, int b);
 int func_001383B0(void);
 void func_00120E70(float r, float g, float b, float a);
-char *func_000AFD10(const char *id);
+char *get_localized_string(const char *id);
 void func_000EDAE0(float x0, float y0, float x1, float y1, float scale, const char *fmt, ...);
 void func_000EDBC0(float x0, float y0, float x1, float y1, int on);
 void func_000EDD30(float x0, float y0, float x1, float y1);
@@ -85,9 +85,9 @@ void func_000F0C60(void)
     case 1: f = D_00313A7A; break;
     case 2: f = D_00313A7C; break;
     }
-    f = f * 0.1f;
+    f *= 0.1f;
     func_0012F120(m);
-    m[12] = -(f * (long double)D_001D5278 - D_001DCDF4);
+    m[12] = -(f * 290.0f - D_001DCDF4);
     func_0010FF70(D_00324698[i], m);
   }
   func_000688D0();
@@ -97,39 +97,38 @@ void func_000F0C60(void)
   switch (D_00324694) {
   case 2:
     func_00120E70(1.0f, 87 / 255.0f, 36 / 255.0f, 1.0f);
-    func_000EDAE0(RECT(D_001E5C70, D_001E5C72, D_001E5C74, D_001E5C76), 0.9f, func_000AFD10(D_001DCDE4));
-    func_000EDAE0(RECT(D_001E5C78, D_001E5C7A, D_001E5C7C, D_001E5C7E), 0.9f, func_000AFD10(D_001DCDD4));
-    func_000EDAE0(RECT(D_001E5C80, D_001E5C82, D_001E5C84, D_001E5C86), 0.9f, func_000AFD10(D_001D86B8));
+    func_000EDAE0(RECT(D_001E5C70, D_001E5C72, D_001E5C74, D_001E5C76), 0.9f, get_localized_string(D_001DCDE4));
+    func_000EDAE0(RECT(D_001E5C78, D_001E5C7A, D_001E5C7C, D_001E5C7E), 0.9f, get_localized_string(D_001DCDD4));
+    func_000EDAE0(RECT(D_001E5C80, D_001E5C82, D_001E5C84, D_001E5C86), 0.9f, get_localized_string(D_001D86B8));
     func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
-    func_000EDAE0(110.0f, 375.0f, 527.0f, 418.0f, 1.0f, func_000AFD10(D_001DCDC8));
+    func_000EDAE0(110.0f, 375.0f, 527.0f, 418.0f, 1.0f, get_localized_string(D_001DCDC8));
     break;
   case 12:
     func_00120E70(1.0f, 190 / 255.0f, 70 / 255.0f, 1.0f);
-    func_000EDAE0(RECT(D_001E5C88, D_001E5C8A, D_001E5C8C, D_001E5C8E), 0.8f, func_000AFD10(D_001DCDBC));
-    func_000EDAE0(RECT(D_001E5C90, D_001E5C92, D_001E5C94, D_001E5C96), 0.8f, func_000AFD10(D_001DCDB0));
-    func_000EDAE0(RECT(D_001E5C98, D_001E5C9A, D_001E5C9C, D_001E5C9E), 0.8f, func_000AFD10(D_001DCDA0));
+    func_000EDAE0(RECT(D_001E5C88, D_001E5C8A, D_001E5C8C, D_001E5C8E), 0.8f, get_localized_string(D_001DCDBC));
+    func_000EDAE0(RECT(D_001E5C90, D_001E5C92, D_001E5C94, D_001E5C96), 0.8f, get_localized_string(D_001DCDB0));
+    func_000EDAE0(RECT(D_001E5C98, D_001E5C9A, D_001E5C9C, D_001E5C9E), 0.8f, get_localized_string(D_001DCDA0));
     break;
   case 3:
     func_00120E70(236 / 255.0f, 231 / 255.0f, 215 / 255.0f, 1.0f);
-    func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), 1.0f, func_000AFD10(D_001DCD94));
+    func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), 1.0f, get_localized_string(D_001DCD94));
     id = 14;
     func_000EDBC0(RECT(D_001E5CA8, D_001E5CAA, D_001E5CAC, D_001E5CAE), 0);
-    len = func_0013E9DB(func_000AFD10(D_001DCD84));
+    len = func_0013E9DB(get_localized_string(D_001DCD84));
     lvl = (D_0031077C >> 8) & 0x1ff;
     if (lvl < len)
-      func_000EDAE0(RECT(D_001E5CB0, D_001E5CB2, D_001E5CB4, D_001E5CB6), 0.7f, D_001DCCCC, func_000AFD10(D_001DCD74));
+      func_000EDAE0(RECT(D_001E5CB0, D_001E5CB2, D_001E5CB4, D_001E5CB6), 0.7f, D_001DCCCC, get_localized_string(D_001DCD74));
     else
-      func_000EDAE0(RECT(D_001E5CB0, D_001E5CB2, D_001E5CB4, D_001E5CB6), 0.7f, D_001DCCCC, func_000AFD10(D_001DCD64));
+      func_000EDAE0(RECT(D_001E5CB0, D_001E5CB2, D_001E5CB4, D_001E5CB6), 0.7f, D_001DCCCC, get_localized_string(D_001DCD64));
     func_000EDAE0(RECT(D_001E5CB8, D_001E5CBA, D_001E5CBC, D_001E5CBE), 0.7f, D_001DA8BC, lvl);
     id = 4;
     if (D_00310776 & 1) func_000EDBC0(RECT(D_001E5D08, D_001E5D0A, D_001E5D0C, D_001E5D0E), 0);
     else func_000EDBC0(RECT(D_001E5D08, D_001E5D0A, D_001E5D0C, D_001E5D0E), 1);
-    id = 4;
     if (D_00310776 & 2) func_000EDBC0(RECT(D_001E5D10, D_001E5D12, D_001E5D14, D_001E5D16), 0);
     else func_000EDBC0(RECT(D_001E5D10, D_001E5D12, D_001E5D14, D_001E5D16), 1);
     if (D_00310774 & 4) func_00120E70(236 / 255.0f, 231 / 255.0f, 215 / 255.0f, 1.0f);
     else func_00120E70(236 / 255.0f, 231 / 255.0f, 215 / 255.0f, 0.3f);
-    func_000EDAE0(RECT(D_001E5CC0, D_001E5CC2, D_001E5CC4, D_001E5CC6), 0.7f, func_000AFD10(D_001DCD54));
+    func_000EDAE0(RECT(D_001E5CC0, D_001E5CC2, D_001E5CC4, D_001E5CC6), 0.7f, get_localized_string(D_001DCD54));
     id = 4;
     if (D_00310776 & 4) func_000EDBC0(RECT(D_001E5D18, D_001E5D1A, D_001E5D1C, D_001E5D1E), 0);
     else func_000EDBC0(RECT(D_001E5D18, D_001E5D1A, D_001E5D1C, D_001E5D1E), 1);
@@ -164,7 +163,7 @@ void func_000F0C60(void)
     D_00324608 = 0x3f800000;
     D_00324644 = 0x3f78f8f9;
     D_00324618 = 0x3eb8b8b9;
-    func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), 1.0f, func_000AFD10(D_001DCD44));
+    func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), 1.0f, get_localized_string(D_001DCD44));
     name.a = D_001DCD34; name.b = D_001DCD38; name.c = D_001DCD3C; name.d = D_001DCD40;
     func_000F03A0(1, &name);
     id = 13;
@@ -174,7 +173,7 @@ void func_000F0C60(void)
     D_00324608 = 0x3f0d8d8e;
     D_00324644 = 0x3f46c6c7;
     D_00324618 = 0x3e7cfcfd;
-    func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), 1.0f, func_000AFD10(D_001DCD28));
+    func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), 1.0f, get_localized_string(D_001DCD28));
     name.a = *(int *)D_001DCD84; name.b = D_001DCD88; name.c = D_001DCD8C; name.d = D_001DCD90;
     func_000F03A0(2, &name);
     id = 24;
@@ -184,7 +183,7 @@ void func_000F0C60(void)
     D_00324608 = 0x3f69e9ea;
     D_00324644 = 0x3f66e6e7;
     D_00324618 = 0x3f65e5e6;
-    func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), 1.0f, func_000AFD10(D_001DCD1C));
+    func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), 1.0f, get_localized_string(D_001DCD1C));
     name.a = D_001DCD0C; name.b = D_001DCD10; name.c = D_001DCD14; name.d = D_001DCD18;
     func_000F03A0(3, &name);
     id = 23;
@@ -195,9 +194,9 @@ void func_000F0C60(void)
     D_00324644 = 0x3f52d2d3;
     D_00324618 = 0x3ec2c2c3;
     if (D_00313B6C != 3)
-      func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), 1.0f, func_000AFD10(D_001DCD00));
+      func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), 1.0f, get_localized_string(D_001DCD00));
     else
-      func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), 0.9f, func_000AFD10(D_001DCD00));
+      func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), 0.9f, get_localized_string(D_001DCD00));
     name.a = D_001DCCF0; name.b = D_001DCCF4; name.c = D_001DCCF8; name.d = D_001DCCFC;
     func_000F03A0(4, &name);
     id = 16;
@@ -207,7 +206,7 @@ void func_000F0C60(void)
     D_00324608 = 0;
     D_00324644 = 0x3f3fbfc0;
     D_00324618 = 0x3f73f3f4;
-    func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), 1.0f, func_000AFD10(D_001DCCE4));
+    func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), 1.0f, get_localized_string(D_001DCCE4));
     name.a = D_001DCCD4; name.b = D_001DCCD8; name.c = D_001DCCDC; name.d = D_001DCCE0;
     func_000F03A0(5, &name);
     id = 20;
