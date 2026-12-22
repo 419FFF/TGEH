@@ -217,69 +217,62 @@ bool func_000CC2C0(void)
   return ok;
 }
 
+#pragma optimize("y", on)
 void func_000CC300(int param_1)
 {
-  extern undefined D_00318D44;
-  extern undefined D_00318D40;
+  struct Cell { int occupied; int from; float dir[3]; };
+  struct Board
+  {
+    int sounds;
+    int pad4[10];
+    Cell cells[9];
+    int state;
+    int padE4;
+    int object;
+    int index;
+    float time;
+    int start[3];
+    int end[3];
+  };
   int func_00110060(...);
   extern undefined4 D_00318D10;
   int func_0012F420(...);
   int func_0012F250(...);
-  extern undefined4 D_00318E08;
-  extern undefined4 D_00318E0C;
-  extern undefined4 D_00318E10;
   int func_0012F5B0(...);
-  extern undefined D_00318D48;
   int vec3_add_to(...);
-  extern undefined4 D_00318E18;
-  extern undefined4 D_00318E14;
-  extern undefined4 D_00318E1C;
-  extern undefined4 D_00318E00;
-  extern undefined4 D_00318E04;
-  extern undefined4 D_00318DF4;
-  extern undefined4 D_00318DFC;
   int sound_find(...);
-  extern undefined4 D_00318D14;
+  extern int D_00318D14;
   extern undefined D_001DAA68;
   int sound_play(...);
-  int iVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined1 local_dc [12];
-  undefined1 local_d0 [48];
-  undefined4 local_a0;
-  undefined4 local_9c;
-  undefined4 local_98;
-  undefined1 local_90 [64];
-  undefined1 local_50 [76];
-  
-  iVar3 = param_1 * 0x14;
-  iVar1 = *(int *)(((undefined *)&D_00318D44) + iVar3);
-  uVar2 = *(undefined4 *)(((undefined *)&D_00318D40) + iVar3);
-  func_00110060(*(undefined4 *)(D_00318D10 + 0x2c),local_90);
-  func_00110060(uVar2,local_50);
-  func_0012F420(local_90);
-  func_0012F250(local_d0,local_50,local_90);
-  D_00318E08 = local_a0;
-  D_00318E0C = local_9c;
-  D_00318E10 = local_98;
-  func_0012F5B0(local_dc,((undefined *)&D_00318D48) + iVar3,local_d0);
-  vec3_add_to(&local_a0,local_dc);
-  D_00318E18 = local_9c;
-  D_00318E14 = local_a0;
-  D_00318E1C = local_98;
-  D_00318E00 = param_1;
-  D_00318E04 = 0;
-  D_00318DF4 = 1;
-  D_00318DFC = uVar2;
-  *(undefined4 *)(((undefined *)&D_00318D40) + iVar1 * 0x14) = uVar2;
-  *(undefined4 *)(((undefined *)&D_00318D40) + iVar3) = 0;
-  uVar2 = sound_find(D_00318D14,((undefined *)&D_001DAA68),0);
-  sound_play(uVar2);
-  return;
-}
+  int offset[3];
+  __declspec(align(16)) int local[16];
+  __declspec(align(16)) int inverse[16];
+  __declspec(align(16)) int world[16];
+#define BOARD ((Board *)&D_00318D14)
 
-#pragma optimize("y", on)
+  int from = BOARD->cells[param_1].from;
+  int object = BOARD->cells[param_1].occupied;
+  func_00110060(*(undefined4 *)(D_00318D10 + 0x2c), inverse);
+  func_00110060(object, world);
+  func_0012F420(inverse);
+  func_0012F250(local, world, inverse);
+  BOARD->start[0] = local[12];
+  BOARD->start[1] = local[13];
+  BOARD->start[2] = local[14];
+  func_0012F5B0(offset, BOARD->cells[param_1].dir, local);
+  vec3_add_to(&local[12], offset);
+  BOARD->end[0] = local[12];
+  BOARD->end[1] = local[13];
+  BOARD->end[2] = local[14];
+  BOARD->object = object;
+  BOARD->index = param_1;
+  BOARD->time = 0.0f;
+  BOARD->state = 1;
+  BOARD->cells[from].occupied = object;
+  BOARD->cells[param_1].occupied = 0;
+  sound_play(sound_find(BOARD->sounds, ((undefined *)&D_001DAA68)), 0);
+#undef BOARD
+}
 void func_000CC440(void)
 {
   struct Cell { int occupied; int from; float dir[3]; };
