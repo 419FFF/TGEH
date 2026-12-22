@@ -423,15 +423,12 @@ void func_000F49D0(int name, char activate)
 
 // Global data definitions (inferred from usage)
 extern int D_00324828;
-extern int D_00324834;
-extern int D_00324824;
 extern int D_0032483C;
 extern undefined1 D_001D29C7;
 extern undefined1 D_001DCDF8;
 extern int D_0032482C;
 extern int D_00324820;
 extern int D_00324830;
-extern int D_00324838;
 
 // Function prototypes (assuming void return unless assembly suggests otherwise)
 void func_000688D0(void);
