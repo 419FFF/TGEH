@@ -73,9 +73,9 @@ void func_000450F0(void)
         func_00120EA0(1, 1, 0, 0);
         func_00120ED0(4, 5);
         func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
-        func_00120F60(D_002EEB70 * 3.0f);
-        func_00120F70(D_002EEB70 * 3.0f);
-        s = D_002EEB70 * 3.0f;
+        func_00120F60(D_002EEB70 * 1.7f);
+        func_00120F70(D_002EEB70 * 1.7f);
+        s = D_002EEB70 * 1.7f;
         func_00120F80(s, s);
         func_00120E50(320.0f, 240.0f);
         func_00121990(D_002EEB04);
