@@ -6,7 +6,7 @@ struct __declspec(align(16)) V4a { float x, y, z, w; };
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 
-void func_000DBE00(void)
+void squisher_grinder_update(void)
 {
   extern char *D_0031E514;
   extern char *D_00307D08;
@@ -194,7 +194,7 @@ void _func_000DC4E0(void)
   extern char *D_0031E514;
   extern float D_001E461C, D_001D27B8, D_0031E510, D_001D28E0;
   extern char D_001DB5E0;
-  int func_000DA370(...); int func_000DA480(...); int func_000DBE00(...); int func_000DB0D0(...);
+  int func_000DA370(...); int func_000DA480(...); int squisher_grinder_update(...); int func_000DB0D0(...);
   int func_000DBCB0(...); int func_000DA100(...); int func_000DA6A0(...); int func_000D9FB0(...);
   int func_000DAFF0(...); int func_001031C0(...); int func_00103990(...);
   char func_000D5120(...); int func_000B6BE0(...); int func_000B6C80(...);
@@ -208,7 +208,7 @@ void _func_000DC4E0(void)
   } else {
     func_000DA370();
     func_000DA480();
-    func_000DBE00();
+    squisher_grinder_update();
     func_000DB0D0(s + 0x6c0);
     func_000DB0D0(s + 0x5f0);
     *(float *)(s + 0x69c) = D_001E461C + *(float *)(s + 0x69c);
