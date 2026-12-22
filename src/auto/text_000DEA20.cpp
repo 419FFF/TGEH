@@ -158,6 +158,7 @@ void func_000DED00(undefined4 param_1)
   }
 }
 
+// Sets up the water puzzle: finds the pipe, water and rocker nodes by name and applies the level's starting "WaterLevel" (1-3).
 void water_puzzle_init(void)
 {
   int func_00110300(...);
@@ -166,7 +167,7 @@ void water_puzzle_init(void)
   int func_00116110(...);
   int func_0011AF60(...);
   int func_00110330(...);
-  int object_get_property(...);
+  int func_0009C7A0(...);
   int func_0009C590(...);
   extern int D_00308158;
   extern int g_waterPipes, D_0031FCBC, D_0031FCC0, D_0031FCC4, D_0031FCC8, D_0031FCCC, D_0031FCD0, D_0031FCD4;
@@ -184,16 +185,15 @@ void water_puzzle_init(void)
   extern char D_0031FCF5, D_0031FCF6, D_0031FCF7, D_0031FCF8, D_0031FCF9, D_0031FCFA, D_0031FCFB;
   extern int D_0031FDF4, D_0031FDF8, D_0031FDFC, D_0031FE18;
   extern float D_0031FD24, D_0031FD28, D_0031FD2C, D_0031FD48;
-  extern float D_001DB884, D_001DB888;
+  extern float D_001DB884, D_001DB888; // rocker tilt angles, +/- pi/20
   extern float D_0031FE1C, D_0031FE20, D_0031FE24, D_0031FE28, D_0031FE2C, D_0031FE30;
   extern int D_0031FD64;
-  int c;
   int i;
 
   g_waterPipes = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA90, 0);
   D_0031FCBC = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA84, 0);
   D_0031FCC0 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA78, 0);
-  D_0031FCC4 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA68, 0);
+  D_0031FCC4 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA68, 0); // "pipes_AtoDrain" ...
   D_0031FCC8 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA58, 0);
   D_0031FCCC = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA48, 0);
   D_0031FCD0 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA38, 0);
@@ -203,7 +203,7 @@ void water_puzzle_init(void)
   D_0031FCE0 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9F8, 0);
   D_0031FCE4 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9E8, 0);
   D_0031FCE8 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9DC, 0);
-  g_waterMeshes = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9D0, 0);
+  g_waterMeshes = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9D0, 0); // "AtoD_water1" ...
   D_0031FD6C = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9C4, 0);
   D_0031FD70 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9B8, 0);
   D_0031FD74 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9AC, 0);
@@ -212,17 +212,17 @@ void water_puzzle_init(void)
   D_0031FD80 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB988, 0);
   D_0031FD84 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB97C, 0);
   D_0031FD88 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB970, 0);
-  D_0031FD8C = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB964, 0);
+  D_0031FD8C = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB964, 0); // "mouthwater1" ...
   D_0031FD90 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB958, 0);
   D_0031FD94 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB94C, 0);
-  D_0031FD98 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB940, 0);
-  D_0031FD9C = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB930, 0);
+  D_0031FD98 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB940, 0); // "drain_water"
+  D_0031FD9C = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB930, 0); // "AtoDrain_water" ...
   D_0031FDA0 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB920, 0);
   D_0031FDA4 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB910, 0);
   D_0031FDA8 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB900, 0);
   D_0031FDAC = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8F0, 0);
   D_0031FDB0 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8E0, 0);
-  D_0031FD4C = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8D4, 0);
+  D_0031FD4C = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8D4, 0); // "rocker_a" ...
   D_0031FD50 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8C8, 0);
   D_0031FD54 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8BC, 0);
   D_0031FD58 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8B0, 0);
@@ -230,12 +230,12 @@ void water_puzzle_init(void)
   D_0031FD60 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB898, 0);
   i = 0;
   do {
-    int o;
+    int sound;
     *(int *)(D_0031FDE8 + i) = 0;
     *(int *)(D_0031FD18 + i) = 0;
-    o = func_00100400(0, 1, 0);
-    *(int *)(g_waterPipeSounds + i) = o;
-    func_001160E0(o, 1, 0, 100, 0x42700000);
+    sound = func_00100400(0, 1, 0);
+    *(int *)(g_waterPipeSounds + i) = sound;
+    func_001160E0(sound, 1, 0, 100, 0x42700000);
     func_00116110(*(int *)(g_waterPipeSounds + i), 1);
     func_0011AF60(*(int *)((char *)&g_waterPipes + i), *(int *)(g_waterPipeSounds + i));
     i += 4;
@@ -246,7 +246,7 @@ void water_puzzle_init(void)
     g_waterMeshVisible[i] = 0;
     i++;
   } while (i < 0x13);
-  i = (int)*(float *)object_get_property(D_00308158, &D_001DB88C, 0);
+  i = (int)*(float *)func_0009C7A0(D_00308158, &D_001DB88C, 0);
   D_0031FD00 = 1;
   D_0031FD04 = 1;
   D_0031FD08 = 0;
@@ -293,7 +293,7 @@ void water_puzzle_init(void)
   D_0031FE28 = (float)(D_0031FD0C == 0 ? (double)D_001DB888 : (double)D_001DB884);
   D_0031FE2C = (float)(D_0031FD10 == 0 ? (double)D_001DB888 : (double)D_001DB884);
   D_0031FE30 = (float)(D_0031FD14 == 0 ? (double)D_001DB888 : (double)D_001DB884);
-  D_0031FD64 = func_0009C590(&D_001DB87C);
+  D_0031FD64 = func_0009C590(&D_001DB87C); // "waterbr"
 }
 
 void func_000DF3D0(void){int func_001160B0(...);extern undefined g_waterPipeSounds;extern undefined D_0031FDE8;undefined4*p=(undefined4*)&g_waterPipeSounds;do{func_001160B0(*p);p++;}while((int)p<(int)&D_0031FDE8);}
