@@ -414,12 +414,9 @@ unsigned char func_000FD330(unsigned int a,int* p){extern float D_001D27B8;exter
 
 unsigned char func_000FD380(int unused, float **msg)
 {
-  extern float D_001D27B8;
-  void func_0008EBB0(int, int, float *);
+  void func_0008EBB0(int, bool, float *);
   float v[4];
-  volatile unsigned char flag = 1;
-  if ((long double)D_001D27B8 == (long double)*msg[3])
-    flag = 0;
+  bool flag = *msg[3] != 0.0f;
   v[0] = *msg[5];
   v[1] = *msg[7];
   v[2] = *msg[9];
