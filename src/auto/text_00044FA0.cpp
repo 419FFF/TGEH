@@ -2,6 +2,15 @@
 #include "common.h"
 #include "ghidra.h"
 
+int sound_find(char *, char *);
+void sound_play(int, int);
+
+static inline void play_named_sound(char *obj, char *name)
+{
+    int sound = sound_find(obj, name);
+    sound_play(sound, 0);
+}
+
 void __cdecl _func_00044FA0(char *p)
 {
     extern float D_001E461C, D_002EEB70;
@@ -20,11 +29,13 @@ void __cdecl _func_00044FA0(char *p)
             func_001100A0(*(int *)(p + 0x2c), &a);
             func_001100A0(*(int *)(g_player + 0x2c), &b);
             if (func_0012E870(a + 0x30, b + 0x30) <= 250000.0f) {
+                int sound;
+                D_002EEAF0 = p;
                 *(int *)(p + 0x110) = 1;
                 *(float *)(p + 0x118) = 1.5f;
-                D_002EEAF0 = p;
                 D_002EEB70 = 1.0f;
-                sound_play(sound_find(p, D_001D4D20), 0);
+                sound = sound_find(p, D_001D4D20);
+                sound_play(sound, 0);
             }
         }
         break;
