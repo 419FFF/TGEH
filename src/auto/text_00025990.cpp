@@ -406,7 +406,7 @@ LAB_00002a09:
     func_001105E0(*(undefined4 *)(param_1 + 0x2c),local_90,1);
     if (*(char *)(param_1 + 0x174) != '\0') {
       func_0004F310(param_1,piVar1 + 1);
-      func_000259D0();
+      func_000259D0(param_1);
       func_0007C4C0(param_1);
       *piVar1 = 0;
     }
