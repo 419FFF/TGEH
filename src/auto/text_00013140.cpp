@@ -164,7 +164,7 @@ void func_00013470(int p)
 {
     int func_00011CB0(...);
     float func_00131210(float);
-    int sound_play(...);
+    int func_00103990(...);
     int func_0012F7A0(...);
     int func_00068DA0(...);
     int func_001105E0(...);
@@ -173,16 +173,16 @@ void func_00013470(int p)
     __declspec(align(16)) char matrix[64];
     extern float D_001D27B8;
     int state = *(int *)(p + 0x110);
-    if (*(int *)(state + 0x40) && (double)D_001D27B8 != *(volatile float *)(state + 0x48)) {
+    if (*(int *)(state + 0x40) && (double)D_001D27B8 != (double)*(float *)(state + 0x48)) {
         func_00011CB0(matrix, state);
         float *angle = (float *)(state + 0x44);
         float value = (float)((double)angle[1] + angle[0]);
         *angle = value;
         if (func_00131210(value) > 6.28318548f) {
-            sound_play(*(int *)(state + 0x4c), 0);
+            func_00103990(*(int *)(state + 0x4c), 0);
             *(char *)(state + 0x54) = 0;
         } else if (func_00131210(*angle) > 3.14159274f && !*(char *)(state + 0x54)) {
-            sound_play(*(int *)(state + 0x50), 0);
+            func_00103990(*(int *)(state + 0x50), 0);
             *(char *)(state + 0x54) = 1;
         }
         func_000131E0(angle);
@@ -225,10 +225,10 @@ void func_000135A0(char *a)
 void _func_00013650(int param_1)
 {
   extern float D_001E461C;
-  extern int g_player;
+  extern int D_00307DF8;
   extern char D_001E3628;
   extern void (*D_001E3698)(int);
-  int anim_is_playing(...);
+  int func_000A2370(...);
   int func_0007A4D0(...);
   int func_00110330(...);
   int func_0007A5C0(...);
@@ -239,42 +239,53 @@ void _func_00013650(int param_1)
   int func_0009D3E0(...);
   int iVar2;
   void (*fn)(int);
-
-  switch (*(unsigned char *)(param_1 + 0x110)) {
-  case 0:
-    if (anim_is_playing(param_1 + 100) == 0) {
+  switch (*((unsigned char *) (param_1 + 0x110)))
+  {
+    case 0:
+      if (func_000A2370(param_1 + 100) == 0)
+    {
       func_0007A4D0(param_1, param_1);
-      func_00110330(*(int *)(param_1 + 0x2c), 0);
-      *(int *)(param_1 + 0x118) = 0;
-      *(int *)(param_1 + 0x114) = 0x40000000;
-      *(unsigned char *)(param_1 + 0x110) = 1;
+      func_00110330(*((int *) (param_1 + 0x2c)), 0);
+      *((int *) (param_1 + 0x118)) = 0;
+      *((unsigned char *) (param_1 + 0x110)) = 1;
     }
-    break;
-  case 1:
-    if (*(int *)(param_1 + 0x114) != -0x40800000) {
-      long double v = (long double)D_001E461C + (long double)*(float *)(param_1 + 0x118);
-      *(float *)(param_1 + 0x118) = (float)v;
-      if (v > (long double)*(float *)(param_1 + 0x114)) {
-        func_0007A5C0(*(int *)(param_1 + 0x2c), param_1);
-        *(int *)(param_1 + 0x114) = 0xbf800000;
-        if (param_1 != g_player) {
-          fn = *(void (**)(int))(&D_001E3628 + *(unsigned char *)(param_1 + 0x15) * 12);
+      break;
+
+    case 1:
+      if ((*((int *) (param_1 + 0x114))) != (-0x40800000))
+    {
+      float v = (float) (((long double) D_001E461C) + ((long double) (*((float *) (param_1 + 0x118)))));
+      *((float *) (param_1 + 0x118)) = v;
+      if (((long double) (*((float *) (param_1 + 0x114)))) < ((long double) v))
+      {
+        func_0007A5C0(*((int *) (param_1 + 0x2c)), param_1);
+        *((int *) (param_1 + 0x114)) = 0xbf800000;
+        if (param_1 != D_00307DF8)
+        {
+          fn = *((void (**)(int)) ((&D_001E3628) + ((*((unsigned char *) (param_1 + 0x15))) * 12)));
           if (fn)
+          {
             fn(param_1);
-          *(unsigned char *)(param_1 + 0x15) = 10;
+          }
+          *((unsigned char *) (param_1 + 0x15)) = 10;
           if (D_001E3698)
+          {
             D_001E3698(param_1);
+          }
           func_000F8FA0(param_1);
         }
-        iVar2 = func_000F91D0(*(int *)(*(int *)(param_1 + 0x20) + 8));
-        func_00110420(*(int *)(param_1 + 0x2c), **(int **)(*(int *)(param_1 + 0x2c) + 0x2c));
-        func_00110480(*(int *)(iVar2 + 0xe0), *(int *)(param_1 + 0x2c), 8);
+        iVar2 = func_000F91D0(*((int *) ((*((int *) (param_1 + 0x20))) + 8)));
+        func_00110420(*((int *) (param_1 + 0x2c)), *(*((int **) ((*((int *) (param_1 + 0x2c))) + 0x2c))));
+        func_00110480(*((int *) (iVar2 + 0xe0)), *((int *) (param_1 + 0x2c)), 8);
         func_0009D3E0(param_1);
-        *(unsigned short *)(param_1 + 0x10) = *(unsigned short *)(param_1 + 0x10) & 0xff7f | 0x100;
+        *((unsigned short *) (param_1 + 0x10)) = ((*((unsigned short *) (param_1 + 0x10))) & 0xff7f) | 0x100;
       }
     }
-    break;
+      *((int *) (param_1 + 0x114)) = 0x40000000;
+      break;
+
   }
+
 }
 
 void func_00013790(int param_1)
