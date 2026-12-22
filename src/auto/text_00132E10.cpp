@@ -315,16 +315,19 @@ void func_00133860(S33860 *p)
       func_0014D9F0(5, *(int *)(p->f24 + k * 0x38) * 3, p->f14 + n * 6);
       n += *(int *)(p->f24 + k * 0x38);
     }
-    n = 0;
+    if (D_001E82A8 != 0) {
+      D_001E82A8 = 0;
+      func_0014CEF0(0);
+    }
   } else {
     func_0014D9F0(5, p->f10, p->f14);
-    if (p->f4 == 0) goto done;
+    if (p->f4 != 0) {
+      if (D_001E82A8 != 0) {
+        D_001E82A8 = 0;
+        func_0014CEF0(0);
+      }
+    }
   }
-  if (D_001E82A8 != n) {
-    D_001E82A8 = n;
-    func_0014CEF0(n);
-  }
-done:
   D_00329240 += p->f10 / 3;
   D_00329244 += p->f48;
   func_0013BF80();
