@@ -183,7 +183,28 @@ extern "C" void *memset(void*,int,unsigned int);
 #pragma intrinsic(memset)
 void func_0007E420(undefined4 *p,undefined4 *a,undefined4 *b,int c) { memset(p,0,0x3c); p[10]=b[0];p[11]=b[1];p[8]=a[0];p[9]=a[1];p[4]=p[3]=0x49742400;p[12]=c;*(char*)(p+14)=0; }
 
-void func_0007E470(int p) { int func_00116A90(...); float *q; double x,y; int z; if(*(int*)(p+0x60)==0 && (*(unsigned short*)(p+0x10)&0x200)) { q=(float*)func_00116A90(0x3c,1,1); x=*(float*)(p+0x38);y=*(float*)(p+0x40);z=*(int*)(p+0x48); *(float**)(p+0x60)=q; memset(q,0,0x3c); q[10]=x;q[11]=y;q[8]=x;((int*)q)[9]=z;((int*)q)[3]=0x49742400;((int*)q)[4]=0x49742400;((int*)q)[12]=0x42480000;((char*)q)[0x38]=0;*(unsigned short*)(p+0x10)|=0x2000; } }
+void func_0007E470(int p)
+{
+    int func_00116A90(...);
+    if (*(int *)(p + 0x60) == 0 && (*(unsigned short *)(p + 0x10) & 0x200)) {
+        float *q = (float *)func_00116A90(0x3c, 1, 1);
+        float pos[2];
+        float r = *(float *)(p + 0x38);
+        pos[0] = *(float *)(p + 0x40);
+        pos[1] = *(float *)(p + 0x48);
+        *(float **)(p + 0x60) = q;
+        memset(q, 0, 0x3c);
+        q[10] = r;
+        q[11] = r;
+        q[8] = pos[0];
+        q[9] = pos[1];
+        ((int *)q)[3] = 0x49742400;
+        ((int *)q)[4] = 0x49742400;
+        ((int *)q)[12] = 0x42480000;
+        ((char *)q)[0x38] = 0;
+        *(unsigned short *)(p + 0x10) |= 0x2000;
+    }
+}
 
 void func_0007E4F0(int p,undefined4 *a) { int func_00116A90(...); extern float D_001D27B8; float *q; double x,y; if(*(int*)(p+0x60)==0) { q=(float*)func_00116A90(0x3c,1,1); *(float**)(p+0x60)=q; if(*(unsigned short*)(p+0x10)&0x200){x=*(float*)(p+0x40);y=*(float*)(p+0x48);} else {x=D_001D27B8;y=D_001D27B8;} memset(q,0,0x3c); ((int*)q)[10]=a[0];((int*)q)[11]=a[1];q[8]=x;((int*)q)[3]=0x49742400;q[9]=y;((int*)q)[4]=0x49742400;((int*)q)[12]=0x42480000;((char*)q)[0x38]=0;*(unsigned short*)(p+0x10)|=0x2000; } }
 
