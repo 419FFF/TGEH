@@ -67,7 +67,7 @@ float* _func_00095670(void)
     local_4 = 1.0f;
     if (D_00307BF8 < D_001D4270) {
       local_4 = D_00307BF8;
-      local_4 *= D_001D2BF4;
+      local_4 *= 0.05f;
     }
     D_00307BFC = (D_001D27B0 + D_001D29E0 * (func_00131230(D_00307BEC * 6.28318548f) * local_4));
     D_00307C00 = (D_001D27B0 + D_001D29E0 * (func_00131250(D_00307BEC * D_001D2868) * local_4));
