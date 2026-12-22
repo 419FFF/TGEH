@@ -18,9 +18,8 @@ extern float D_0032465C, D_00324654, D_00324658, D_00324660;
 extern char *D_00324650;
 extern char D_001DC9F0[], D_001DCA24[], D_001DCA10[], D_001DCA00[];
 char *get_localized_string(const char *);
-void func_000ED750(int);
-extern "C" unsigned int strlen(const char *);
-#pragma intrinsic(strlen)
+#include "menu_text.h"
+#include "menu_slot.h"
 void func_000F3250(int a0)
 {
     D_003246EC = a0;
