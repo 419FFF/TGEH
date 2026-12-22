@@ -18,6 +18,17 @@ extern int func_0011B4F0(int, int);
 extern int func_00110300(int, int, int);
 extern int func_0011BDD0(int, int);
 
+struct MoveVec {
+  float x, y, z;
+  void operator=(const MoveVec &o) { x = o.x; y = o.y; z = o.z; }
+};
+struct MoveEntry { int a; int b; int obj; };
+struct MoveList { MoveEntry e[201]; int count; };
+struct MoveParams {
+  int *mtx; MoveVec d; int base; MoveVec size; MoveVec pos;
+  MoveList *list; unsigned int flags; int speed; char hit; int owner;
+};
+
 #pragma intrinsic(memcpy, memset)
 void func_0006D7A0(int param_1, int *param_2, uint *param_3)
 {
@@ -56,8 +67,8 @@ void func_0006D7A0(int param_1, int *param_2, uint *param_3)
   int *pos;
   float v[3];
   struct { float box[3]; int speed; } move;
-  float len;
   float step;
+  float len;
   List *list;
 
   param_3[0x10] = 0;
