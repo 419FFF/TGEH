@@ -327,33 +327,29 @@ int func_0011CE30(...);
 int func_0011CE50(...);
 int func_0011CF30(...);
 int func_0011CFC0(...);
-void func_00081730(int *param_1, int param_2)
+void func_00081730(Emitter **out, int param_2)
 {
-  int iVar1;
-  unsigned int uVar2;
+  unsigned int i;
 
-  iVar1 = func_0011CD40(1,1,1,4,1);
-  *param_1 = iVar1;
-  **(int **)(iVar1 + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 4) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 4) + 8) = 0;
-  **(float **)(*param_1 + 0xc) = D_001D67AC - func_00131760() * D_001D3330;
-  *(float *)(*(int *)(*param_1 + 0xc) + 4) = func_00131760() * D_001D3330 + D_001D3E00;
-  *(float *)(*(int *)(*param_1 + 0xc) + 8) = D_001D67AC - D_001D3330 * func_00131760();
-  uVar2 = 0;
-  **(int **)(*param_1 + 0x14) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x14) + 4) = 0x3e4ccccd;
-  *(int *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f000000;
-  do {
-    *(float *)(uVar2 + *(int *)(*param_1 + 0x1c)) = (func_00131760() + D_001D27B0) * D_001D31C8;
-    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + uVar2) = (func_00131760() + D_001D27B0) * D_001D31C8;
-    uVar2 += 8;
-  } while (uVar2 < 0x20);
-  **(int **)(*param_1 + 0x24) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
+  *out = (Emitter *)func_0011CD40(1,1,1,4,1);
+  (*out)->pos[0] = 0.0f;
+  (*out)->pos[1] = 0.0f;
+  (*out)->pos[2] = 0.0f;
+  (*out)->vel[0] = -0.4f - func_00131760() * 0.6f;
+  (*out)->vel[1] = func_00131760() * 0.6f + 0.4f;
+  (*out)->vel[2] = -0.4f - func_00131760() * 0.6f;
+  (*out)->col[0] = 1.0f;
+  (*out)->col[1] = 0.2f;
+  (*out)->col[2] = 1.0f;
+  (*out)->col[3] = 0.5f;
+  for (i = 0; i < 4; i++) {
+    (*out)->size[i * 2] = (func_00131760() + 1.0f) * 10.0f;
+    (*out)->size[i * 2 + 1] = (func_00131760() + 1.0f) * 10.0f;
+  }
+  (*out)->tex[0] = 0.0f;
+  (*out)->tex[1] = 0.0f;
+  (*out)->tex[2] = 1.0f;
+  (*out)->tex[3] = 1.0f;
   func_0011CDF0(param_2);
   func_0011CE10(param_2,0);
   func_0011CE20(param_2,0);
