@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 struct V3 { float x, y, z; };
 struct V4 { float x, y, z, w; };
+struct Burst { V3 pos[25]; V3 vel[25]; int life; int handle; };
 
 void func_0008F780(void)
 {
