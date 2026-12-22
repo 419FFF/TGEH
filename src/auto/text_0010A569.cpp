@@ -31,6 +31,8 @@ extern "C" int (__stdcall *__imp__NtWriteFile)(void *, void *, void *, void *, v
 extern "C" void (__stdcall *__imp__RtlInitAnsiString)(void *, const char *);
 struct XOBA_0010ADBC { void *root; void *name; unsigned int attr; };
 extern "C" unsigned int __cdecl strlen(const char *);
+extern "C" unsigned long __readfsdword(unsigned long);
+#pragma intrinsic(__readfsdword)
 #pragma optimize("sy", on)
 int __stdcall func_0010A569(char *name, int tid, int id, int unused)
 {
@@ -422,67 +424,60 @@ extern "C" __declspec(dllimport) void __stdcall HalReturnToFirmware(unsigned lon
 int __stdcall func_0010B1AA(int a0){int __stdcall func_0010AC5D(int,int);return func_0010AC5D(a0,0x4000);}
 #pragma optimize("", on)
 
+#pragma intrinsic(memset)
 #pragma optimize("s", on)
 void func_0010B1BB(void)
 {
   extern int D_001E6770, D_001E62D8, D_00010138, D_00010134, D_0037C074, D_00010124;
   extern char D_001E62D0[], D_001E62C8[];
-  extern int *D_00010118;
+  extern char *D_00010118;
   int __stdcall func_0010D67B(int, int, int, int, int, void *);
   int __stdcall func_0010A052(int);
   void __stdcall func_0010B145(int, int, int);
   void func_0010EB69(void);
   unsigned int func_0010C5C0(void);
-  int init[12];
   int local = 0;
   int *p = 0;
-  int a, b;
-  int st;
-  unsigned int v;
-  int i;
+  int init[12];
 
   HalRegisterShutdownNotification(&D_001E6770, 1);
   func_0010EB69();
-  for (i = 0; i < 12; i++)
-    init[i] = 0;
+  memset(init, 0, sizeof(init));
   init[0] = 0x30;
   D_0037C074 = func_0010D67B(2, 0, D_00010134, D_00010138, 0, init);
-  if (D_0037C074 == 0) {
-    a = 1; b = 1;
-    goto fail;
-  }
+  if (D_0037C074 == 0)
+    goto boot_fail;
   if (!(D_00010124 & 8)) {
     if (func_0010B1AA((int)&D_001E62D8) < 0) {
-      a = 1; b = 2;
-      goto fail;
+      func_0010B145(1, 2, local);
+      return;
     }
   }
   if (!(*__imp__XboxHardwareInfo & 8)) {
-    st = __imp__IoCreateSymbolicLink(D_001E62C8, D_001E62D0);
-    if (st < 0 && st != (int)0xc0000035) {
-      a = 1; b = 1;
-      goto fail;
-    }
+    int st = __imp__IoCreateSymbolicLink(D_001E62C8, D_001E62D0);
+    if (st < 0 && st != (int)0xc0000035)
+      goto boot_fail;
   }
   if (!(D_00010124 & 0x18)) {
-    st = func_0010B0F0(D_00010118[2], (unsigned int)(D_00010118 + 3));
+    int st = func_0010B0F0(*(int *)(D_00010118 + 8), (unsigned int)(D_00010118 + 0xc));
     if (st < 0) {
       if (st == (int)0xc000007f) {
-        a = 2; b = 0x54; local = 0x10;
+        local = 0x10;
+        func_0010B145(2, 0x54, local);
       } else {
-        a = 1; b = 2;
+        func_0010B145(1, 2, local);
       }
-      goto fail;
+      return;
     }
   }
   if (!(D_00010124 & 8) && (D_00010124 & 1)) {
     if (!func_0010A052(D_00010124 & 2))
       func_0010B145(1, 2, 0);
   }
-  v = D_00010118[0xa4 / 4];
-  if (v < func_0010C5C0()) {
-    a = 1; b = 4; local = v;
-    goto fail;
+  if (*(unsigned int *)(D_00010118 + 0xa4) < func_0010C5C0()) {
+    local = *(unsigned int *)(D_00010118 + 0xa4);
+    func_0010B145(1, 4, local);
+    return;
   }
   if (__imp__LaunchDataPage && *__imp__LaunchDataPage) {
     p = *__imp__LaunchDataPage;
@@ -495,8 +490,8 @@ void func_0010B1BB(void)
     __imp__MmFreeContiguousMemory(p);
   }
   return;
-fail:
-  func_0010B145(a, b, local);
+boot_fail:
+  func_0010B145(1, 1, local);
 }
 #pragma optimize("", on)
 
