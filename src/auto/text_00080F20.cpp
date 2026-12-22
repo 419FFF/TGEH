@@ -4,8 +4,11 @@
 static char D_002FBAFC;
 static char D_002FBAFD;
 
-struct PEOut { float p[3]; float pad[5]; float s0, s1; float pad2[2]; };
-struct PEMgr { unsigned n; int a[64]; int b[64]; float c[64][3]; float d[64]; int unk[23]; int h; PEOut o[64]; int e[64]; int f[64]; };
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+struct PEOut { float p[3]; unsigned char r, g, b, a; float pad[2]; float w, h; float s0, s1; float pad2[2]; };
+struct PEMaterial { int u0, u4, texture; int uC[3]; int u18; int u1C[3]; int u28, u2C; int u30[5]; int u44, u48, u4C; int u50; };
+struct PEMgr { unsigned n; int a[64]; int b[64]; float c[64][3]; float d[64]; union { int unk[23]; struct { PEMaterial mat; int image; int texture; }; }; int h; PEOut o[64]; int e[64]; int f[64]; };
 struct PENode { char pad[0x20]; unsigned char flags; char pad2[0xb]; PENode **parent; };
 static inline PENode *PENode_Root(PENode *n) { PENode *r = n; PENode **p = n->parent; while (p) { if (r->flags & 8) break; r = *p; p = r->parent; } return r; }
 struct Emitter { int u0; float *pos; int u8; float *vel; int u10; float *col; int u18; float *size; int u20; float *tex; };
