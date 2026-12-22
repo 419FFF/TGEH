@@ -269,19 +269,12 @@ void func_000F46A0(void)
 void func_000F4760(void)
 {
   struct Params { int kind; float color[3]; int flags[2]; float scale; int tail[2]; };
-  struct Frame {
-    char pad[0x2c];
-    int *parent;
-    static __forceinline void Detach(Frame *frame) {
-      void func_00110420(int, Frame *);
-      if (frame->parent) func_00110420(*frame->parent, frame);
-    }
-  };
-  struct Object { char pad[0x2c]; Frame *frame; };
+  typedef F4Frame Frame;
+  typedef F4Object Object;
   extern char D_001D5580, D_001D68E4, D_001D29C7, D_001DCE38, D_001DCE2C, D_001DCE24, D_001DCE18;
-  static int D_00324844, D_0032487C, D_00324880;
-  static Object *D_00324884, *D_0032485C, *D_00324888;
-  static int D_00324848, D_00324850, D_003248A0;
+  extern int D_00324844, D_0032487C, D_00324880;
+  extern F4Object *D_00324884, *D_0032485C, *D_00324888;
+  extern int D_00324848, D_00324850, D_003248A0;
   int func_001229B0(char *);
   void func_00063F30(int, float, float);
   int func_0011F890(char *, Params *);
