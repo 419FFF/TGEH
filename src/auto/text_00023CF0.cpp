@@ -88,19 +88,42 @@ void func_00024550(void *p)
 #pragma optimize("y", off)
 
 #pragma optimize("y", on)
-void func_00024580(unsigned int *p)
+void func_00024580(int *p)
 {
-    p[0x17c/4]=0;
-    p[0x180/4]=0x3f800000;
-    p[0x184/4]=0;
-    p[0x188/4]=0;
-    p[0x18c/4]=0;
-    p[0x190/4]=0;
-    p[0x194/4]=0;
-    p[0x198/4]=0;
-    p[0x19c/4]=0;
-    p[0x1a0/4]=0;
+    int *q = p + 0x17c / 4;
+    q[0] = 0;
+    q[1] = 0x3f800000;
+    q[2] = 0;
+    q[3] = 0;
+    q[4] = 0;
+    q[5] = 0;
+    q[6] = 0;
+    q[7] = 0;
+    q[8] = 0;
+    q[9] = 0;
 }
 #pragma optimize("y", off)
-void __fastcall func_000245D0(unsigned int *p){p[0x17c/4]=0;p[0x180/4]=0x3f800000;p[0x184/4]=0x3f800000;p[0x188/4]=0x3f800000;p[0x18c/4]=0x3f800000;p[0x190/4]=0;p[0x194/4]=0x3f800000;p[0x198/4]=0x3f800000;p[0x19c/4]=0;p[0x1a0/4]=0;}
+static __declspec(noinline) void func_000245D0(int *p)
+{
+    int *q = p + 0x17c / 4;
+    q[0] = 0;
+    q[1] = 0x3f800000;
+    q[2] = 0x3f800000;
+    q[3] = 0x3f800000;
+    q[4] = 0x3f800000;
+    q[5] = 0;
+    q[6] = 0x3f800000;
+    q[7] = 0x3f800000;
+    q[8] = 0;
+    q[9] = 0;
+}
+
+/* Not in the original here: the real callers are in other text_*.cpp files. A call the compiler can see gives
+   the static func_00024580 and func_000245D0 their register convention (p in eax). Remove it once the callers
+   share this file. */
+void func_00024580_callers(int *p)
+{
+    func_00024580(p);
+    func_000245D0(p);
+}
 
