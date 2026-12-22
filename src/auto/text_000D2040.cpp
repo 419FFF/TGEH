@@ -11,6 +11,15 @@ extern unsigned short D_0031151E;
 struct S_0031B3C0 { int key; char val; char pad[0x3b]; };
 extern S_0031B3C0 D_0031B3C0[16];
 struct V3_D2DF0 { float x, y, z; };
+struct Mover_D2BC0 {
+  int obj; char pad4[0x90];
+  V3_D2DF0 pos; int kind; char padA4[0xc];
+  V3_D2DF0 target; char padBC[4];
+  V3_D2DF0 dir; char padCC[4];
+  float speed; char active; char padD5[0xb]; char half_speed; char padE1[0x23];
+  char state; unsigned char timer; char pad106[0xa];
+};
+extern Mover_D2BC0 D_0031B090[3];
 
 #pragma optimize("y", on)
 void _func_000D2040(void)
