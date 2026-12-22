@@ -87,7 +87,7 @@ char _func_000AD0E0(void)
   return 0;
 }
 
-void func_000AD2F0(const char *title, const char *leftArg, const char *middleArg, const char *right)
+void prompt_draw_text(const char *title, const char *leftArg, const char *middleArg, const char *right)
 {
     extern float D_001D527C, D_001D27B4, D_001D27EC, D_001D27D0, D_001D5274;
     extern unsigned int D_001D526C, D_00313914;
@@ -180,12 +180,12 @@ void exit_prompt_draw(void)
   int func_000688D0(...); int func_001383B0(...); int func_0012F120(...); int func_001364D0(...);
   int func_00133F30(...); int func_001378E0(...); int func_00137A20(...); int func_00137A70(...);
   int func_00137AB0(...); int func_00120E00(...); int func_00120EA0(...); int func_00120ED0(...);
-  int func_00120E20(...); int func_00120E70(...); int func_000AFD10(...); int func_000AD2F0(...);
+  int func_00120E20(...); int func_00120E70(...); int func_000AFD10(...); int prompt_draw_text(...);
   M760 mat;
   int cfg[22];
   float F[8];
 #define SET(x, y) func_00137A20(); *(float *)&D_00332738 = x; *(float *)&D_0033273C = y; *(float *)&D_00332740 = 0.5f
-#define SHOW(s) func_000AD2F0(func_000AFD10(&s), func_000AFD10(&D_001D5400), func_000AFD10(&D_001D871C), 0)
+#define SHOW(s) prompt_draw_text(func_000AFD10(&s), func_000AFD10(&D_001D5400), func_000AFD10(&D_001D871C), 0)
   func_000688D0();
   switch (D_00313910) {
   case 1:
