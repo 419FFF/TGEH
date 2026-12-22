@@ -223,22 +223,3 @@ int __fastcall func_000EDE10(int a) {
   default: return 0;
   }
 }
-
-void func_000EDE70(void)
-{
-  void func_0012F120(...), func_0012FE20(...), func_001105E0(...);
-  extern int D_003246C0, D_003246C4, D_003246C8, D_003246F0;
-  extern int D_0032460C, D_003246BC, D_00324600;
-  __declspec(align(16)) char local[0x40];
-
-  func_0012F120(local);
-  func_0012FE20(local, 0, 0x40490fd0, 0);
-  *(int *)(local + 0x30) = D_003246C0;
-  *(int *)(local + 0x34) = D_003246C4;
-  *(int *)(local + 0x38) = D_003246C8;
-  func_001105E0(D_003246F0, local, 0);
-  func_0012F120(local);
-  func_0012FE20(local, D_003246BC, D_0032460C, 0);
-  func_001105E0(D_00324600, local, 0);
-}
-
