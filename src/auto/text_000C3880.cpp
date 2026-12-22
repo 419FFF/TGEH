@@ -27,14 +27,11 @@ void func_000C3880(void)
   extern int D_003080AC;
   int func_000A2780(int, int, int);
   extern int D_0031601C;
-  extern float D_001D27D0, D_00314FAC, D_00329234, D_001D27B0, D_00316024, D_001D9C94;
-  extern float D_00314FA8, D_00316020, D_001D557C, D_001D2800;
-  int func_000A2F00(int *, int, int);
+  extern float D_00314FAC, D_00329234, D_00316024, D_00314FA8, D_00316020;
+  int func_000A2F00(int *, float, float);
   extern int D_00315FC8, D_00315FF0;
   extern unsigned char D_00315FC4, D_0031599C, D_00315C90;
   int func_000A2F20(int *);
-  float fVar1, fVar2;
-  long double A;
   int local[4];
   func_000A2500(0x3fd9999a);
   if (D_00314F00 == 6) {
@@ -55,11 +52,10 @@ void func_000C3880(void)
   }
   if (D_003080AC != 2) {
     func_000A2780(0x3b, 1, D_0031601C);
-    A = (long double)D_00329234 * D_00314FA8 + D_00316020 * ((long double)D_001D27B0 - D_00329234);
-    fVar1 = (float)((long double)D_001D27D0 - ((long double)D_00314FAC * D_00329234 + ((long double)D_001D27B0 - D_00329234) * D_00316024) * D_001D9C94);
-    fVar2 = (float)(A * D_001D557C + D_001D2800);
-    func_000A2F00(&D_00315FC8, *(int *)&fVar2, *(int *)&fVar1);
-    func_000A2F00(&D_00315FF0, *(int *)&fVar2, *(int *)&fVar1);
+    float x = (1.0f - D_00329234) * D_00316020 + D_00329234 * D_00314FA8;
+    float y = (1.0f - D_00329234) * D_00316024 + D_00314FAC * D_00329234;
+    func_000A2F00(&D_00315FC8, x * 256.0f + 320.0f, 240.0f - y * 192.0f);
+    func_000A2F00(&D_00315FF0, x * 256.0f + 320.0f, 240.0f - y * 192.0f);
     D_00315FC4 = D_0031599C;
     if (D_00315C90 != 0) {
       func_000A2F20(&D_00315FC8);
