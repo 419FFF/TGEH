@@ -18,7 +18,7 @@ void func_00063090(float *out)
 {
   extern unsigned int D_002EF494;
   extern float D_002EF4D0, D_002EF4D4;
-  void func_001100A0(unsigned int, float **);
+  int func_001100A0(...);
   float *transform;
   func_001100A0(D_002EF494, &transform);
   out[0] = D_002EF4D0 + transform[12];
