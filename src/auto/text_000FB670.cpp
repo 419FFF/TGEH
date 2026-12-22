@@ -289,7 +289,17 @@ unsigned char func_000FC440(void *a,int *p){int func_00105F80(...);int func_0010
 
 extern int _D_0032511C;
 extern float _D_001D27B0;
-unsigned char func_000FC460(void *a,int *p){int func_00012D60(...);int *out=(int*)(*p+0x130);out[0]=p[3]+4;out[1]=*(int*)p[5];*(bool*)(out+2)=(_D_001D27B0==*(float*)p[7]);func_00012D60(*p,0x16);return 1;}
+unsigned char func_000FC460(void *a, int *p)
+{
+    int func_00012D60(...);
+    struct Out { int value; int id; bool flag; };
+    Out *out = (Out *)(*p + 0x130);
+    out->value = p[3] + 4;
+    out->id = *(int *)p[5];
+    out->flag = *(float *)p[7] == 1.0f;
+    func_00012D60(*p, 0x16);
+    return 1;
+}
 
 unsigned char func_000FC4C0(unsigned int a,int *p){int obj=*p;if(*(int*)(obj+0x11c)!=2){*(unsigned short*)(obj+0x10)|=0x80;return 0;}*(unsigned short*)(obj+0x10)&=~0x80;return 1;}
 
