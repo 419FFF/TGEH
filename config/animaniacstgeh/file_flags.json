@@ -297,7 +297,8 @@
     "/Oy-"
   ],
   "src/auto/text_000BCAB0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "-/arch:SSE"
   ],
   "src/auto/text_000BF200.cpp": [
     "/Oy-"
