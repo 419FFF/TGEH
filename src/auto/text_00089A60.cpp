@@ -274,11 +274,12 @@ void __cdecl _func_0008A000(void)
     int func_0011E830(...);
     int func_0011DEF0(...);
     int func_00110480(...);
-    __declspec(align(8)) int s[0x3d];
+    union { double align; int s[0x3d]; } u;
+    int *s = u.s;
     unsigned int off = 0;
     int z = 0;
     do {
-        memset(s, 0, sizeof(s));
+        memset(s, 0, 0xf4);
         s[0x2e] = 1;
         s[0x2f] = 1;
         s[0x24] = 2;
