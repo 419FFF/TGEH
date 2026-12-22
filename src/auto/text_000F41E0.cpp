@@ -125,22 +125,20 @@ void func_000F4320(void)
 
 void func_000F4390(undefined4 param_1, undefined4 *param_2, undefined4 param_3, float param_4)
 {
-  extern int D_00324838;
-  extern int D_00324824;
-  extern int D_00324834;
+  static int D_00324838;
+  static int D_00324824;
+  static S_F4390 *D_00324834;
   float func_00131760();
   if (D_00324824 != D_00324838) {
     float f = 1.0f / param_4;
-    S_F4390 *p = &((S_F4390 *)D_00324834)[D_00324838];
-    p->a = param_1;
-    p->v[0] = param_2[0];
-    p->v[1] = param_2[1];
-    p->v[2] = param_2[2];
-    p->x18 = f * 5.0f;
-    p = &((S_F4390 *)D_00324834)[D_00324838];
-    p->x14 = func_00131760() * p->x18;
-    p->x10 = 0;
-    p->x20 = 0;
+    D_00324834[D_00324838].a = param_1;
+    D_00324834[D_00324838].v[0] = param_2[0];
+    D_00324834[D_00324838].v[1] = param_2[1];
+    D_00324834[D_00324838].v[2] = param_2[2];
+    D_00324834[D_00324838].x18 = f * 5.0f;
+    D_00324834[D_00324838].x14 = func_00131760() * D_00324834[D_00324838].x18;
+    D_00324834[D_00324838].x10 = 0;
+    D_00324834[D_00324838].x20 = 0;
     D_00324838++;
   }
 }
