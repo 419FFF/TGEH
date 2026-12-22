@@ -172,7 +172,20 @@ void _func_001383B0(void)
   __imp__RtlLeaveCriticalSection(&_D_003326AC);
 }
 
-void _func_00138440(unsigned char a){extern unsigned char _D_00332AA9;extern int _D_003326AC;extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);int _func_00088F10(...);_D_00332AA9=a;__imp__RtlEnterCriticalSection(&_D_003326AC);if(a)_func_00088F10(0x66);__imp__RtlLeaveCriticalSection(&_D_003326AC);}
+void _func_00138440(unsigned char a)
+{
+  extern unsigned char _D_00332AA9;
+  extern int _D_003326AC;
+  extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*);
+  extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
+  _D_00332AA9 = a;
+  __imp__RtlEnterCriticalSection(&_D_003326AC);
+  if (!a)
+    func_00088F10(0x66, 0);
+  else
+    func_00088F10(0x66, 1);
+  __imp__RtlLeaveCriticalSection(&_D_003326AC);
+}
 
 bool func_00138480(void)
 {
