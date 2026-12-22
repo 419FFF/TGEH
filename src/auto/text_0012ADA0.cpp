@@ -378,15 +378,14 @@ void _func_0012B700(int p)
         *(int *)(p + 8) += *(unsigned char *)(p + 0x80) * 4;
         if (*(int *)(p + 8) > *(int *)(p + 0x7c)) {
             *(int *)(p + 8) = *(int *)(p + 0x7c);
-            *(unsigned char *)(p + 2) |= 1;
         }
     } else if (*(int *)(p + 8) > *(int *)(p + 0x7c)) {
         *(int *)(p + 8) -= *(unsigned char *)(p + 0x80) * 4;
         if (*(int *)(p + 8) < *(int *)(p + 0x7c)) {
             *(int *)(p + 8) = *(int *)(p + 0x7c);
-            *(unsigned char *)(p + 2) |= 1;
         }
     }
+    *(unsigned char *)(p + 2) |= 1;
 }
 
 void _func_0012B750(char *o)
