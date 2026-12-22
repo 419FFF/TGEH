@@ -197,7 +197,7 @@ void _func_000EDD30(float x0, float y0, float x1, float y1, int icon)
         t = *(float *)&D_001D27B0;
     s = *(float *)&D_001D27B0 - (_func_00131250(t * *(float *)&D_001D27AC) + *(float *)&D_001D27B0) * *(float *)&D_001D27EC + *(float *)&D_001D27B0;
     y0 = s * dx;
-    _func_000EDBC0(y1 - y0, x0 - x1 * s, y0 + y1, x0 + x1 * s, 0);
+    _func_000EDBC0(y1 - y0, x0 - x1 * s, y0 + y1, x0 + x1 * s, 0, icon);
 }
 #pragma optimize("", on)
 int __fastcall func_000EDE10(int a) {
