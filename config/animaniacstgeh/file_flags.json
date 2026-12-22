@@ -581,7 +581,8 @@
     "/Od"
   ],
   "src/auto/text_001360A0.cpp": [
-    "/Op"
+    "/Op",
+    "-/arch:SSE"
   ],
   "src/auto/text_00138E80.cpp": [
     "/GS"
