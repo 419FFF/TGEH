@@ -386,7 +386,12 @@ copy:
 }
 
 /* Move cur towards target by at most step. */
-static inline float approach(float cur, float target, float step)
+__forceinline bool float_ne(float a, float b)
+{
+    return a != b;
+}
+
+static __forceinline float approach(float cur, float target, float step)
 {
     float diff = target - cur;
     if (diff > step)
