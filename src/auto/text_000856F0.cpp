@@ -345,14 +345,14 @@ void func_000862D0(void)
   int func_001313C0(float);
   float func_00131230(float);
   float func_00131250(float);
-  float a;
   float dt;
+  float a;
   if (D_001E3F94 >= 0.0f) {
     dt = D_0032923C - D_001E3F94;
     D_001E3F94 = D_0032923C;
-    D_002FDDC4 += dt * 10.0f;
-    if (D_002FDDC4 >= 64.0f) {
-      D_002FDDC4 -= 64.0f;
+    D_002FDDC4 += dt * 0.5f;
+    if (D_002FDDC4 >= 6.2831855f) {
+      D_002FDDC4 -= 6.2831855f;
     }
   } else {
     dt = 0.0f;
@@ -364,7 +364,7 @@ void func_000862D0(void)
     D_002FDDC8 -= 1.0f;
   }
   a = D_002FDDC8;
-  D_002FDDD0 = func_00131230(D_002FDDC8 * 6.2831855f) * 0.02f;
-  D_002FDDD4 = func_00131250(a * 6.2831855f) * 0.02f;
+  D_002FDDD0 = func_00131230(D_002FDDC8 * 6.2831855f) * 0.5f;
+  D_002FDDD4 = func_00131250(a * 6.2831855f) * 0.5f;
 }
 
