@@ -12,7 +12,12 @@ extern undefined4 D_002EE840;
 extern undefined4 D_00325160;
 extern undefined4 D_00325218;
 extern undefined4 D_00325184;
-struct Vec3_3CCC0 { float x, y, z; };
+struct Vec3_3CCC0 {
+  float x, y, z;
+  Vec3_3CCC0() {}
+  Vec3_3CCC0(const Vec3_3CCC0 &o) { x = o.x; y = o.y; z = o.z; }
+  Vec3_3CCC0 &operator=(const Vec3_3CCC0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
 static inline void set_path(char *s, Vec3_3CCC0 from, Vec3_3CCC0 to, float rate)
 {
   *(int *)(s + 0x1e0) = 0;
