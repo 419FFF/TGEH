@@ -388,6 +388,20 @@ void func_000818F0(void) {
 
 static int D_002FBB00;
 
+static inline void PEMaterial_Init(PEMaterial *mat, int texture)
+{
+  memset(mat, 0, sizeof(*mat));
+  mat->u28 = 1;
+  mat->u2C = 1;
+  mat->u0 = 2;
+  mat->u4 = 2;
+  mat->texture = texture;
+  mat->u18 = 3;
+  mat->u48 = 0;
+  mat->u44 = 0;
+  mat->u4C = 0;
+}
+
 void func_00081900(void)
 {
   int func_00116A90(...); int func_000688D0(...); int func_00131990(...);
@@ -395,6 +409,42 @@ void func_00081900(void)
   extern int D_00313B54;
   extern char D_001D29C7, D_001D67C0;
   D_002FBB00 = 0;
+  if (D_00313B54 == 5 || D_00313B54 == 3) {
+    D_002FBB00 = func_00116A90(0x1464, 1, 1);
+    func_000688D0();
+    func_00131990(&D_001D29C7);
+    ((PEMgr *)D_002FBB00)->image = func_0011BF40(&D_001D67C0, 0);
+    func_00131990(&D_001D29C7);
+    ((PEMgr *)D_002FBB00)->texture = func_0011BDD0(((PEMgr *)D_002FBB00)->image, 0);
+    func_000688D0();
+    memset(&((PEMgr *)D_002FBB00)->mat, 0, sizeof(PEMaterial));
+    int texture = ((PEMgr *)D_002FBB00)->texture;
+    ((PEMgr *)D_002FBB00)->mat.u28 = 1;
+    ((PEMgr *)D_002FBB00)->mat.u2C = 1;
+    ((PEMgr *)D_002FBB00)->mat.u0 = 2;
+    ((PEMgr *)D_002FBB00)->mat.u4 = 2;
+    ((PEMgr *)D_002FBB00)->mat.texture = texture;
+    ((PEMgr *)D_002FBB00)->mat.u18 = 3;
+    ((PEMgr *)D_002FBB00)->mat.u48 = 0;
+    ((PEMgr *)D_002FBB00)->mat.u44 = 0;
+    ((PEMgr *)D_002FBB00)->mat.u4C = 0;
+    ((PEMgr *)D_002FBB00)->h = func_0013C000(0x40);
+    for (int i = 0; i < 0x40; i++) {
+      PEOut *o = &((PEMgr *)D_002FBB00)->o[i];
+      o->p[0] = 0;
+      o->p[1] = 0;
+      o->p[2] = 0;
+      o->r = 100;
+      o->g = 100;
+      o->b = 0x28;
+      o->a = 0xff;
+      o->w = 1.0f;
+      o->h = 1.0f;
+      o->s0 = 0;
+      o->s1 = 0;
+    }
+    ((PEMgr *)D_002FBB00)->n = 0;
+  }
 }
 
 void func_00081A40(void) { int func_0013C020(...); int func_0011B990(...); int func_00116FB0(...); if(D_002FBB00){func_0013C020(((int*)D_002FBB00)[0x660/4]); --*(short*)(((int*)D_002FBB00)[0x658/4]+0x2a); func_0011B990(((int*)D_002FBB00)[0x658/4]); func_00116FB0(D_002FBB00); D_002FBB00=0;} }
