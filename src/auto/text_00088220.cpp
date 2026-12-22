@@ -345,51 +345,40 @@ void _func_00088990(int p,unsigned int a,int b,unsigned char c) {
  int q=*(int*)(p+0x28);while(q&&c){int f=*(int*)q;_func_00088990(f,a,b,c);q=*(int*)(q+0xc);}
 }
 
-void func_00088A50(int p, int fi, int c)
+void func_00088A50(int p, float f, char c)
 {
   extern unsigned int D_003268B0;
-  extern float D_001D27B0;
   int func_00088840(...); int func_00088900(...);
-  int *q;
-  volatile float *pf = (volatile float*)&fi;
-  if (*(unsigned char*)(p + 0x22) == D_003268B0) {
-    if (*pf < D_001D27B0) {
-      if (*(int*)(p + 0x128) == 0 || !(*(unsigned char*)(p + 0xd0) & 8)) {
-        unsigned int i;
-        if (*(int*)(p + 0x128) == 0) {
-          func_00088840(p);
-          *(unsigned short*)(p + 0xd0) |= 8;
+  struct Track { char pad0[0x38]; int unk38; int unk3C; char pad40[0x14]; int unk54; char pad58[8]; float unk60; };
+  struct Link { int child; int pad4[2]; Link *next; };
+  struct Node { char pad0[0x22]; unsigned char unk22; char pad23[5]; Link *links; char pad2C[0xa4]; unsigned short flags; char padD2[0x56]; unsigned int count; Track *tracks; };
+  Node *n = (Node *)p;
+  Link *l;
+  unsigned int i;
+  if (n->unk22 == D_003268B0) {
+    if (f < 1.0f) {
+      if (n->count == 0 || !(n->flags & 8)) {
+        if (n->count == 0) {
+          func_00088840(n);
+          n->flags |= 8;
         }
-        for (i = 0; i < *(unsigned int*)(p + 0x128); i++) {
-          int b = i * 100 + *(int*)(p + 0x12c);
-          if (*(int*)(b + 0x3c) == 0) {
-            *(int*)(b + 0x38) = 10;
-            *(int*)(i * 100 + *(int*)(p + 0x12c) + 0x3c) = 11;
-            *(int*)(i * 100 + *(int*)(p + 0x12c) + 0x54) = 0;
+        for (i = 0; i < n->count; i++) {
+          if (n->tracks[i].unk3C == 0) {
+            n->tracks[i].unk38 = 10;
+            n->tracks[i].unk3C = 11;
+            n->tracks[i].unk54 = 0;
           }
         }
       }
-      {
-        unsigned int i;
-        for (i = 0; i < *(unsigned int*)(p + 0x128); i++)
-          *(float*)(i * 100 + *(int*)(p + 0x12c) + 0x60) = *pf;
-      }
+      for (i = 0; i < n->count; i++) n->tracks[i].unk60 = f;
+    } else if (n->flags & 8) {
+      func_00088900(n);
+      n->flags &= ~8;
     } else {
-      if (*(unsigned char*)(p + 0xd0) & 8) {
-        func_00088900(p);
-        *(unsigned short*)(p + 0xd0) &= ~8;
-      } else {
-        unsigned int i;
-        for (i = 0; i < *(unsigned int*)(p + 0x128); i++)
-          *(float*)(i * 100 + *(int*)(p + 0x12c) + 0x60) = *pf;
-      }
+      for (i = 0; i < n->count; i++) n->tracks[i].unk60 = f;
     }
   }
-  q = *(int**)(p + 0x28);
-  while (q != 0 && (char)c != 0) {
-    func_00088A50(*q, fi, c);
-    q = (int*)q[3];
-  }
+  for (l = n->links; l && c; l = l->next) func_00088A50(l->child, f, c);
 }
 
 void _func_00088BB0(int *param_1, int param_2)
