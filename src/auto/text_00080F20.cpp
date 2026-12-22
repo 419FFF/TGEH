@@ -388,19 +388,6 @@ void func_000818F0(void) {
 
 static int D_002FBB00;
 
-static inline void PEMaterial_Init(PEMaterial *mat, int texture)
-{
-  memset(mat, 0, sizeof(*mat));
-  mat->u28 = 1;
-  mat->u2C = 1;
-  mat->u0 = 2;
-  mat->u4 = 2;
-  mat->texture = texture;
-  mat->u18 = 3;
-  mat->u48 = 0;
-  mat->u44 = 0;
-  mat->u4C = 0;
-}
 
 void func_00081900(void)
 {
