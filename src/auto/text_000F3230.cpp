@@ -25,23 +25,15 @@ void func_000F3250(int a0)
     D_003246EC = a0;
     D_003246B8 = 1;
     switch (a0) {
-    case 10: D_00324650 = get_localized_string(D_001DC9F0); break;
-    case 11: D_00324650 = get_localized_string(D_001DCA24); break;
-    case 12: D_00324650 = get_localized_string(D_001DCA10); break;
-    case 19: D_00324650 = get_localized_string(D_001DCA00); break;
-    case 17: func_000ED750(1); return;
-    case 18: func_000ED750(8); return;
-    case 21: func_000ED750(4); return;
-    case 22: func_000ED750(2); return;
-    default: return;
+    case 10: func_000ED750(0x80); break;
+    case 11: func_000ED750(0x40); break;
+    case 12: func_000ED750(0x200); break;
+    case 17: func_000ED750(1); break;
+    case 18: func_000ED750(8); break;
+    case 19: func_000ED750(0x100); break;
+    case 21: func_000ED750(4); break;
+    case 22: func_000ED750(2); break;
     }
-    D_00324648 = strlen((const char *)D_00324650);
-    D_0032464C = 0;
-    D_0032465C = 165.0f;
-    D_00324654 = 485.0f;
-    D_00324658 = 485.0f;
-    D_00324660 = 485.0f;
-    D_00324664 = 0;
 }
 void func_000F33B0(int a0) {
     extern int D_001E59A4;
