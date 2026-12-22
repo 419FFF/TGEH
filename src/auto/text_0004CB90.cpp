@@ -116,7 +116,7 @@ unsigned char _func_0004D210(int unused, int obj) {
     return r;
 }
 
-void func_0004D320(int p)
+void chase_enemy_update(int p)
 {
   int func_00047960(...);
   float func_00131760(...);
