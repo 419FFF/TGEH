@@ -559,6 +559,9 @@
     "/Oi-",
     "-/arch:SSE"
   ],
+  "src/auto/text_00130F00.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_00133F30.cpp": [
     "/Od"
   ],
