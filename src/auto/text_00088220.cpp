@@ -475,6 +475,18 @@ void func_00088F00(void) {
     func_0011D0E0((int)&D_001D6D24);
 }
 
+/* Part of func_00089220, a caller of func_00088F10: both were in one original file, where func_00088F10
+   is static and so takes its value in a register. */
+void func_00089220_states(void)
+{
+    void func_00088F10(unsigned char idx, int value);
+    func_00088F10(0x3e, 0);
+    func_00088F10(0x3f, 1);
+    func_00088F10(0x3b, 0);
+    func_00088F10(0x8f, 0);
+    func_00088F10(0x39, 0x207);
+}
+
 #pragma optimize("p", off)
 void func_00088F10(unsigned char idx, const int &value)
 {
