@@ -129,9 +129,6 @@ void func_000F4320(void)
 
 void func_000F4390(undefined4 param_1, undefined4 *param_2, undefined4 param_3, float param_4)
 {
-  static int D_00324838;
-  static int D_00324824;
-  static S_F4390 *D_00324834;
   float func_00131760();
   if (D_00324824 != D_00324838) {
     float f = 1.0f / param_4;
