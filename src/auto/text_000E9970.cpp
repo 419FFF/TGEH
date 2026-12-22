@@ -278,37 +278,36 @@ void func_000EA1C0(int param_1)
   extern char D_001DC6F4, D_001DC6E8, D_003241E8;
   int func_0003F820(...), func_0009D3E0(...), func_0009D280(...), func_00110300(...), func_00110330(...);
   int func_00110060(...), func_0012F7A0(...), func_001105E0(...), func_00110000(...), sound_find(...), sound_play(...);
-  int *puVar1;
-  int uVar2;
-  __declspec(align(16)) char local_50[64];
-  int v[3];
+  int *state;
+  int sound;
+  __declspec(align(16)) float m[16];
+  __declspec(align(16)) float v[4];
 
-  puVar1 = *(int **)(g_player + 0x110);
-  func_0003F820(g_player, puVar1);
-  *puVar1 = 1;
+  state = *(int **)(g_player + 0x110);
+  func_0003F820(g_player, state);
+  *state = 1;
   func_0009D3E0(g_player);
   func_0009D280(D_00324194);
-  uVar2 = func_00110300(*(int *)(D_00324194 + 0x2c), &D_001DC6F4, 0x18, 0);
-  func_00110330(uVar2);
+  func_00110330(func_00110300(*(int *)(D_00324194 + 0x2c), &D_001DC6F4, 0x18), 0);
   func_00110330(*(int *)(g_player + 0x2c), 0);
   func_00110330(*(int *)(D_00324194 + 0x2c), 1);
   func_00110330(*(int *)(D_00324198 + 0x2c), 0);
-  func_00110060(*(int *)(g_player + 0x2c), local_50);
-  v[0] = *(int *)(g_player + 0xe8);
-  v[1] = *(int *)(g_player + 0xec);
-  v[2] = *(int *)(g_player + 0xf0);
-  *(float *)&v[1] = (long double)*(float *)&v[1] - *(float *)(g_player + 0xf8);
-  func_0012F7A0(v, local_50);
-  *(int *)(local_50 + 0x30) = v[0];
-  *(int *)(local_50 + 0x34) = v[1];
-  *(int *)(local_50 + 0x38) = v[2];
-  func_001105E0(*(int *)(D_00324194 + 0x2c), local_50, 0);
+  func_00110060(*(int *)(g_player + 0x2c), m);
+  v[0] = *(float *)(g_player + 0xe8);
+  v[1] = *(float *)(g_player + 0xec);
+  v[2] = *(float *)(g_player + 0xf0);
+  v[1] -= *(float *)(g_player + 0xf8);
+  func_0012F7A0(v, m);
+  m[12] = v[0];
+  m[13] = v[1];
+  m[14] = v[2];
+  func_001105E0(*(int *)(D_00324194 + 0x2c), m, 0);
   func_00110000(*(int *)(D_00324194 + 0x2c));
   D_00324190 = 5;
   D_003241E8 = 0;
   D_003241F8 = 0;
-  uVar2 = sound_find(param_1, &D_001DC6E8);
-  sound_play(uVar2, 0);
+  sound = sound_find(param_1, &D_001DC6E8);
+  sound_play(sound, 0);
 }
 
 void func_000EA330(int param_1)
