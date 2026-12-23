@@ -267,11 +267,17 @@
                       CASE_OTHER
                       }
                   } else {
-                      r = func_00138AD0(file, D_00313BAC, 0x3144);
+                                            r = func_00138AD0(file, D_00313BAC, 0x3144);
                       func_000B0AC0(&crc);
-                    if (D_00313B90 != 0 && r == 0 && crc != D_00313B90) {
-                        D_00313DAC = 0xd;
-                    }
+                      if (D_00313B90 != 0 && r == 0 && crc != D_00313B90) {
+                          D_00313DAC = 0xd;
+                      }
+                      if (crc != D_00313B90) {
+                      }
+                      if (crc != 0) {
+                      }
+                      if (crc == D_00313B90) {
+                      }
                                           if (r != 0) {
                           switch (r) {
                           case 12: D_00313DAC = 0x18; break;
