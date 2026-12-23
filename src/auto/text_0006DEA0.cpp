@@ -132,13 +132,15 @@ void func_0006E100(int index, char *name, char *key)
 {
   int func_00116A90(int, int, int);
   int func_0009C590(char *);
-  int *entry = (int *)func_00116A90(0x14, 1, 1);
+  int *entry = (int *) func_00116A90(0x14, 1, 1);
   entry[0] = index;
   entry[1] = func_0006DF20(key);
   entry[2] = func_0009C590(name);
-  entry[3] = D_002F9C00++;
+  entry[3] = D_002F9C00;
+  D_002F9C04 = (int) entry;
   entry[4] = D_002F9C04;
-  D_002F9C04 = (int)entry;
+  D_002F9C04 = (int) entry;
+  D_002F9C00++;
 }
 
 void func_0006E160(int a0, int a1) {
@@ -150,6 +152,7 @@ void func_0006E160(int a0, int a1) {
 
 void func_0006E180(int idx, int name)
 {
+    struct Slot { int set, id; };
     extern int D_002F9C04, D_00313B54, D_002F9C1C, D_002F9C18;
     extern char D_002EEFD0;
     extern int D_001D57BC, D_001D57B0;
@@ -158,22 +161,20 @@ void func_0006E180(int idx, int name)
     int func_000F9C00(...);
     int *p;
     int id;
-    if (*(int *)((char *)&D_002F9C18 + (idx + (D_00313B54 - 3) * 9) * 8) == 0) {
-        int one;
+#define SLOTS ((Slot (*)[9])&D_002F9C18)
+    if (SLOTS[D_00313B54 - 3][idx].set == 0) {
         id = func_0006DEE0((const char *)name);
-        int off = (idx + (D_00313B54 - 3) * 9) * 8;
-        one = 1;
-        *(int *)((char *)&D_002F9C1C + off) = id;
-        *(int *)((char *)&D_002F9C18 + off) = one;
+        SLOTS[D_00313B54 - 3][idx].id = id;
+        SLOTS[D_00313B54 - 3][idx].set = 1;
         for (p = (int *)D_002F9C04; p; p = (int *)p[4]) {
             if (p[0] == idx && p[1] == id) {
                 int obj = p[2];
                 if (obj) {
                     func_0009D280(obj);
-                    if (idx == 0 || idx == one) {
+                    if (idx == 0 || idx == 1) {
                         int *v = (int *)object_get_property(obj, &D_001D57BC, 0);
                         if (v && *v == 0x3f800000)
-                            D_002EEFD0 = (char)one;
+                            D_002EEFD0 = 1;
                         func_000F9C00(obj, &D_001D57B0);
                     }
                 }
