@@ -121,10 +121,10 @@
             CASE_OTHER
             }
         } else {
-            memset(arr, 0, sizeof(arr));
+            memset(&params, 0, sizeof(params));
             res = func_0011BF40(D_001E471C, 0);
-            arr[0] = func_0011BDD0(res, 0);
-            r = func_00138E80(obj, D_00313B78, 0x3144, &buf, arr);
+            params.unk0 = func_0011BDD0(res, 0);
+            r = func_00138E80(obj, D_00313B78, 0x3144, &buf, &params.unk0);
             if (r != 0) {
                 switch (r) {
                 case 3:
