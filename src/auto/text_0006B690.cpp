@@ -1,11 +1,37 @@
 /* 1 function from 0x0006B690 to 0x0006C84D, found by Ghidra. */
 #include "common.h"
 
-extern void __cdecl _func_0013E4F0(unsigned int);
-extern void __cdecl vec3_add(void *, void *, void *);
-extern void __cdecl _func_0012ECA0(void *, unsigned int);
-extern void __cdecl _func_00011CB0(void *, void *);
-extern void __cdecl _func_0012F7A0(void *, void *);
+struct Tri6B690 {
+    float v0[4];
+    float v1[4];
+    float v2[4];
+    float normal[3];
+    unsigned int flags;
+};
+
+struct Edge6B690 {
+    float a[3];
+    float b[3];
+};
+
+struct Entry6B690 {
+    int object;
+    int model;
+    int item;
+};
+
+struct List6B690 {
+    Entry6B690 entries[201];
+    unsigned int count;
+};
+
+struct Box6B690 {
+    float m[16];
+    float ext[3];
+};
+
+extern Tri6B690 *D_0032F710, *D_00313B1C;
+extern Box6B690 D_002EDC10, D_002EE860, D_002ED720;
 void _func_0006B690(float *a, float *b, void *c, float *d, float *e, void *f, void *g, float h, int *outA, int *outB)
 {
   void vec3_add(float *, float *, float *);
