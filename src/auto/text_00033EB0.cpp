@@ -352,7 +352,11 @@ static __declspec(noinline) void func_00034A60(Entity34730 *entity, char *query,
   normal[3] = *(float *)(query + 0xa8);
   func_0012EA60(forward);
   func_0012EA60(normal);
-  float side = func_00131240(normal[2] * forward[0] - forward[2] * normal[0]);
+  double turn = normal[2];
+  turn *= forward[0];
+  double back = forward[2];
+  back *= normal[0];
+  float side = func_00131240(turn - back);
   if (side != 0.0f) {
     if (side > 0.0f)
       func_0012FCF0(matrix, -0.05f);
