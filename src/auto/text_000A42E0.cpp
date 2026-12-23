@@ -767,7 +767,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             x = func_00131230(angle);
             y = func_00131250(angle);
             WEDGE_VERTEX(x * 20.0f, y * 20.0f)
-            angle = C == 15 ? D_001D2A10 : D_001D2A10 * ((float)(i + 1) * 6.0f);
+            angle = D_001D2A10 * ((float)(i + 1) * 6.0f);
             x = func_00131230(angle);
             y = func_00131250(angle);
             WEDGE_VERTEX(x * 20.0f, y * 20.0f)
