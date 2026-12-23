@@ -260,7 +260,7 @@ static __declspec(noinline) int func_0013D400(char *indices, unsigned int triang
 {
   char merged[0x42];
   unsigned int count = 0;
-  int i, j;
+  unsigned int i, j;
 
   memcpy(merged, set, sizeof(merged));
   for (i = 0; i < 64; i++)
@@ -272,7 +272,7 @@ static __declspec(noinline) int func_0013D400(char *indices, unsigned int triang
     return 0;
   for (i = 0; i < 3; i++)
   {
-    int vertex = tris[triangle * 3 + i];
+    unsigned int vertex = tris[triangle * 3 + i];
     for (j = 0; j < 4; j++)
     {
       unsigned int bone = indices[vertex * 4 + j];
@@ -309,11 +309,12 @@ static __declspec(noinline) void func_0013D500(unsigned short *tris, unsigned in
   memcpy(tris, sorted, size);
   func_00116FB0(sorted);
 }
-void func_0013D590(int self, unsigned char *buf)
+static __declspec(noinline) void func_0013D590(int self, unsigned char *buf)
 {
-    struct BoneSet { int unk0; unsigned int countA; unsigned char a[0x34]; unsigned int countB; unsigned char b[0x34]; };
-    struct Mesh { char unk0[0x24]; BoneSet *set; char unk28[0x20]; unsigned short verts; } *mesh = (Mesh *)self;
+    struct BoneGroup { int faceCount; unsigned int boneCount; unsigned char bones[48]; };
+    struct Mesh { char unk0[0x24]; BoneGroup *groups; char unk28[0x20]; unsigned short verts; } *mesh = (Mesh *)self;
     unsigned char usedA[48];
+    unsigned char usedB[48];
     unsigned char map[64];
     unsigned int orderA[48];
     unsigned int orderB[48];
@@ -321,37 +322,38 @@ void func_0013D590(int self, unsigned char *buf)
     unsigned int count;
 
     memset(usedA, 0, 48);
-    memset(map, 0, 48);
+    memset(usedB, 0, 48);
     n = 0;
-    for (i = 0; i < mesh->set->countA; i++) {
-        for (j = 0; j < mesh->set->countB; j++) {
-            if (mesh->set->a[i] == mesh->set->b[j]) {
-                map[j] = usedA[i] = 1;
-                orderA[n] = mesh->set->a[i];
-                orderB[n] = mesh->set->b[j];
+    for (i = 0; i < mesh->groups[0].boneCount; i++) {
+        for (j = 0; j < mesh->groups[1].boneCount; j++) {
+            if (mesh->groups[0].bones[i] == mesh->groups[1].bones[j]) {
+                usedA[i] = 1;
+                usedB[j] = 1;
+                orderA[n] = mesh->groups[0].bones[i];
+                orderB[n] = mesh->groups[1].bones[j];
                 n++;
             }
         }
     }
     k = n;
-    for (i = 0; i < mesh->set->countA; i++) {
+    for (i = 0; i < mesh->groups[0].boneCount; i++) {
         if (!usedA[i])
-            orderA[k++] = mesh->set->a[i];
+            orderA[k++] = mesh->groups[0].bones[i];
     }
     k = n;
-    for (i = 0; i < mesh->set->countB; i++) {
-        if (!map[i])
-            orderB[k++] = mesh->set->b[i];
+    for (i = 0; i < mesh->groups[1].boneCount; i++) {
+        if (!usedB[i])
+            orderB[k++] = mesh->groups[1].bones[i];
     }
-    for (i = 0; i < mesh->set->countA; i++)
-        mesh->set->a[i] = (unsigned char)orderA[i];
-    for (i = 0; i < mesh->set->countB; i++)
-        mesh->set->b[i] = (unsigned char)orderB[i];
+    for (i = 0; i < mesh->groups[0].boneCount; i++)
+        mesh->groups[0].bones[i] = (unsigned char)orderA[i];
+    for (i = 0; i < mesh->groups[1].boneCount; i++)
+        mesh->groups[1].bones[i] = (unsigned char)orderB[i];
     memset(map, 0xff, 64);
-    for (i = 0; i < mesh->set->countA; i++)
-        map[mesh->set->a[i]] = (unsigned char)i;
-    for (i = 0; i < mesh->set->countB; i++)
-        map[mesh->set->b[i]] = (unsigned char)i;
+    for (i = 0; i < mesh->groups[0].boneCount; i++)
+        map[mesh->groups[0].bones[i]] = (unsigned char)i;
+    for (i = 0; i < mesh->groups[1].boneCount; i++)
+        map[mesh->groups[1].bones[i]] = (unsigned char)i;
     count = mesh->verts * 4;
     for (i = 0; i < count; i++)
         buf[i] = map[(signed char)buf[i]];
@@ -410,12 +412,11 @@ void func_0013D7B0(int param_1, int param_2)
   char func_00132F90(unsigned char);
   Mesh *mesh = (Mesh *) param_1;
   Skin *skin = (Skin *) param_2;
-  char set[0x42];
+  unsigned int triCount = 0, count = 0, group = 0, i;
   char *indices;
   unsigned char *weights;
   unsigned int *order;
   char *used;
-  unsigned int triCount, count, group, i;
 
   func_00117100();
   triCount = mesh->indexCount / 3;
@@ -429,9 +430,9 @@ void func_0013D7B0(int param_1, int param_2)
   memset(used, 0, triCount);
   func_0013D1A0(indices, weights, (float *) skin->weights, skin->boneCount, skin->vertexCount);
 
-  count = 0;
-  for (group = 0; count < triCount; group++)
+  while (count < triCount)
   {
+    char set[0x42];
     mesh->groups = (BoneGroup *) func_00116E50(mesh->groups, (mesh->groupCount + 1) * sizeof(BoneGroup), 1, 1);
     memset(&mesh->groups[group], 0, sizeof(BoneGroup));
     memset(set, 0, sizeof(set));
@@ -439,8 +440,7 @@ void func_0013D7B0(int param_1, int param_2)
     {
       if (!used[i] && FITS(indices, i, set, skin->tris, 0x30))
       {
-        order[count] = i;
-        count++;
+        order[count++] = i;
         mesh->groups[mesh->groupCount].faceCount++;
         used[i] = 1;
       }
@@ -449,12 +449,12 @@ void func_0013D7B0(int param_1, int param_2)
     {
       if (set[bone])
       {
-        BoneGroup *last = &mesh->groups[mesh->groupCount];
-        last->bones[last->boneCount] = (unsigned char) bone;
+        mesh->groups[mesh->groupCount].bones[mesh->groups[mesh->groupCount].boneCount] = (unsigned char) bone;
         mesh->groups[mesh->groupCount].boneCount++;
       }
     }
     mesh->groupCount++;
+    group++;
   }
   func_0013D500(skin->tris, order, triCount);
   switch (mesh->groupCount)
@@ -475,9 +475,9 @@ void func_0013D7B0(int param_1, int param_2)
   for (i = 0; i < skin->vertexCount; i++)
   {
     unsigned char weight = weights[i * 4];
-    vertices[i].weight = weight;
-    vertices[i].rest = 255 - weight;
     vertices[i].unk0 = 0;
+    vertices[i].rest = 255 - weight;
+    vertices[i].weight = weight;
     vertices[i].unk3 = 0;
     vertices[i].bones[0] = func_00132F90(indices[i * 4]);
     vertices[i].bones[1] = func_00132F90(indices[i * 4 + 1]);
