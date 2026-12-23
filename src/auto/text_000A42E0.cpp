@@ -766,14 +766,32 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         float step, angle, x, y, z;
         for (i = 0; i < 60; ++i) {
             float step, x, y, angle;
-            step = i;
+            if ((C & 0xf0) != 0x20 && (C & 0xf0) != 0x30 && (C & 0xf0) != 0x40) step = i;
             color[2] = 1;
             color[1] = 0;
             color[0] = 0;
+            if ((C & 0xf0) == 0x30) step = i;
+            if ((C & 0xf0) == 0x10 || (C & 0xf0) == 0x20) {
+                color[3] = 0;
+                if (!((float)i * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f;
+            } else if ((C & 0xf0) == 0x40) {
+                color[3] = 0;
+                if (!((step = (float)i) * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f;
+            } else if ((C & 0xf0) == 0x50) {
+                color[3] = 0;
+                if (step * (5.0f / 3.0f) < hud_clock.progress) color[3] = 0.5f;
+            } else if ((C & 0xf0) == 0x60) {
+                color[3] = 0;
+                if (step * 5.0f / 3.0f < hud_clock.progress) color[3] = 0.5f;
+            } else if ((C & 0xf0) == 0x70) {
+                color[3] = 0;
+                if (i * (5.0f / 3.0f) < hud_clock.progress) color[3] = 0.5f;
+            } else
             if (step * (5.0f / 3.0f) >= hud_clock.progress) color[3] = 0;
             else color[3] = 0.5f;
             WEDGE_VERTEX(0, 0)
-            angle = D_001D2A10 * (step * 6.0f);
+            if ((C & 0xf0) == 0x20) angle = D_001D2A10 * ((float)i * 6.0f);
+            else angle = D_001D2A10 * (step * 6.0f);
             x = func_00131230(angle);
             y = func_00131250(angle);
             WEDGE_VERTEX(x * 20.0f, y * 20.0f)
