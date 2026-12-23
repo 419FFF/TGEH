@@ -1,5 +1,7 @@
 #ifdef BASE5
 #define BASE2
+#define CELLCODE int index = cell[1] * *(int *)(g + 0x68) + cell[0];
+#define CELLUSE if (((*(unsigned char **)(g + 0xc4))[index] & 3) != 3) (*(unsigned char **)(g + 0xc4))[index] = (*(unsigned char **)(g + 0xc4))[index] != 0x20 ? 7 : 3;
 #define ROWCODE *(int *)q = 5; COPY_FN(q + 0x148, &m.row[1]);
 #define LANDCODE COPY_FN(q + 0x13c, &v);
 #ifndef COPYUP
