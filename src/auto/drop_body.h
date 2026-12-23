@@ -150,7 +150,17 @@
     func_001105E0(*(int *)(p + 0x2c), &swing, 0);
     if (*(char *)(p + 0x174))
     {
+#if DMG == 2
+      char *damage = p + 0x150;
+#endif
+#if HP == 1
+      float amount = _func_00011D40(p);
+      **(float **)(q + 0x25c) -= amount;
+#elif HP == 2
+      **(float **)(q + 0x25c) = **(float **)(q + 0x25c) - _func_00011D40(p);
+#else
       **(float **)(q + 0x25c) -= _func_00011D40(p);
+#endif
       if (**(float **)(q + 0x25c) <= 1.0f)
       {
         DropHit landing;
