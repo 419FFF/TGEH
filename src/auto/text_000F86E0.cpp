@@ -2,6 +2,9 @@
 #include "common.h"
 #include "ghidra.h"
 #include <string.h>
+
+struct GroupPair { int item; unsigned int key; };
+struct Group { char pad0[0xe0]; int root; unsigned int count; GroupPair pairs[50]; char pad278[4]; int total; int buffer; };
 extern int D_002EED14, g_player, D_00313B60;
 static inline int GetCurrentCamera(void)
 {
@@ -219,7 +222,7 @@ void func_000F8A10(int p)
       func_001100A0((*(Ent **)(p + 0x280))[i].obj, &t);
       func_0012F730((*(Ent **)(p + 0x280))[i].v, (*(Ent **)(p + 0x280))[i].obj, t);
       float f = *(float *)((*(Ent **)(p + 0x280))[i].obj + 0xd8);
-      (*(Ent **)(p + 0x280))[i].sq = (float)(f * (double)f);
+      (*(Ent **)(p + 0x280))[i].sq = (float)((double)f * f);
     }
   }
 }
