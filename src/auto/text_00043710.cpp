@@ -246,7 +246,6 @@ int func_00043AB0(int param_1, int param_2, float *param_3, float *param_4)
   p = *(int *)(param_1 + 0x110);
   if (*(int *)(p + 0x258) != 0) {
     int t;
-    void func_00043A40(float *, int, float *);
     func_00043A40(param_4, p, param_3);
     t = *(int *)(*(int *)(p + 0x258) + 0x110);
     *(int *)(param_2 + 0x5c8) = 0;
