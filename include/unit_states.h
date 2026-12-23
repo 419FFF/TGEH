@@ -749,7 +749,7 @@
           DECL_T
           Obj_000B0F10* obj;
           int r;
-          void*& buf = (void*&)crc;
+          void* buf;
           int flag;
           Obj_0011BF40* res;
           char name[0x40];
