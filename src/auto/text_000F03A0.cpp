@@ -24,7 +24,6 @@ extern const char D_001DCCCC[], D_001DA8BC[];
 char *get_localized_string(char *);
 unsigned int func_0013E9DB(char *);
 void func_000EDAE0(float x1, float y1, float x2, float y2, float scale, const char *fmt, ...);
-void func_000EDBC0(float x1, float y1, float x2, float y2, char dim);
 void func_00120E70(float, float, float, float);
 }
 
