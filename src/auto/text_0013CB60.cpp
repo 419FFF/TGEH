@@ -459,7 +459,7 @@ void func_0013D7B0(int param_1, int param_2)
     mesh->groupCount++;
     group++;
   }
-  func_0013D500(skin->tris, order, triCount);
+  REORDER(skin->tris, order, triCount);
   switch (mesh->groupCount)
   {
     case 0:
