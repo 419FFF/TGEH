@@ -152,7 +152,7 @@ void _func_00097900(void) {
   func_00088F10(147, 0);
   MatrixIdentity(transform.m);
   func_0014AED0(0,view.m);
-  func_0010F399(temp.m,&determinant,view.m);
+  MatrixInverse(temp.m,view.m);
   transform *= temp;
   memset(&temp,0,sizeof(temp));
   temp.m[12] = D_00307C98;
