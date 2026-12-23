@@ -150,8 +150,8 @@ int func_0013E469(char*, const char*, ...);
     }
 
 /* The states' own locals. */
-#define UNIT_LOCALS int out;
-#define DECL_T unsigned int t;
+#define UNIT_LOCALS unsigned int t; int out;
+#define DECL_T
 #define DECL_BUF void* buf;
 #define DECL_OUT int out;
 #define DECL_TEXT
