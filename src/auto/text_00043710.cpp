@@ -121,8 +121,10 @@ static __declspec(noinline) void func_00043A40(float *radius, int state, float *
   }
 }
 
-/* Experiment: a caller with a 16-byte aligned frame, like _func_00044350 in the next file. */
-int probe_00044350(int entity)
+/* NOT IN THE GAME: a stand-in for _func_00044350 (text_00044350.cpp), the other caller of
+   func_00043A40, which was in this file originally. Its 16-byte aligned frame needs ebx, and that
+   makes the compiler pass radius on the stack. Delete it once _func_00044350 is in this file. */
+int stand_in_00044350(int entity)
 {
   int func_0012F120(...);
   __declspec(align(16)) float m[16];
