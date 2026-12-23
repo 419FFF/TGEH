@@ -867,6 +867,8 @@ static int D_00312480;
     && __D_003126C0.state == 0 && __D_00311B30.complete == 0)
 
 template <int N> static __forceinline void hud_draw(int param_1) {
+    int state;
+    float *spun;
     float dt;
     int frame[21];
     float f[4];
