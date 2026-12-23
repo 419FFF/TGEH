@@ -352,7 +352,29 @@ template <int P, int S, int M, int E> static __forceinline void PlayRow(XmModule
       int period;
       chan->realNote = key;
       if (mod->flags & 1)
-        period = -(key * 64) - smp->finetune / 2 + 0x1e00;
+      {
+        if (P == 0)
+          period = -(key * 64) - smp->finetune / 2 + 0x1e00;
+        else if (P == 1)
+          period = 0x1e00 - key * 64 - smp->finetune / 2;
+        else if (P == 2)
+        {
+          period = -(key * 64) - smp->finetune / 2;
+          period += 0x1e00;
+        }
+        else if (P == 3)
+          period = 0x1e00 + (-64 * key - smp->finetune / 2);
+        else if (P == 4)
+          period = 0x1e00 - (key * 64 + smp->finetune / 2);
+        else if (P == 5)
+          period = 0x1e00 - ((int) key << 6) - smp->finetune / 2;
+        else if (P == 6)
+          period = 0x1e00 - smp->finetune / 2 - key * 64;
+        else if (P == 7)
+          period = -smp->finetune / 2 - key * 64 + 0x1e00;
+        else if (P == 8)
+          period = (-key * 16 * 4) - (smp->finetune / 2) + 0x1e00;
+      }
       else
       {
         extern int D_001E7EA8[];
