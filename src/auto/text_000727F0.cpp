@@ -360,6 +360,9 @@ void func_000733C0(void)
   } while ((int)puVar4 < (int)&D_002FA3C8);
 }
 
+static unsigned int D_002FA524;
+static unsigned char D_002FA5BB;
+
 /* Starts the next vertex of a screen quad at x, y. */
 static __forceinline void BeginVertex(float x, float y)
 {
