@@ -857,6 +857,32 @@ hidden:
 
 static int D_00312480;
 #define HUD_X ((N >> 16) & 15)
+#define HUD_Y ((N >> 20) & 15)
+#define HUD_Z ((N >> 24) & 7)
+static inline int third_of(HudPieceCount *p) {
+    return p->total / 3;
+}
+static inline int is_whole(int n) {
+    return n < _D_0031151D / 3;
+}
+static inline int is_whole2(int n) {
+    return _D_0031151D / 3 > n;
+}
+static inline int trip_index() {
+    int n = _D_0031151D / 3;
+    if (n == 9) n = 8;
+    return n;
+}
+static inline int clamp_index(int n) {
+    if (n == 9) n = 8;
+    return n;
+}
+static inline float percent(float n) {
+    return n * (5.0f / 3.0f);
+}
+static inline int is_past(float n, float limit) {
+    return n * (5.0f / 3.0f) >= limit;
+}
 #define TWO_PI 6.28318023681640625f
 struct RotMatrix {
     float m[16];
@@ -1382,5 +1408,5 @@ template <int N> static __forceinline void hud_draw(int param_1) {
     _func_00084740();
 }
 void _func_000A42E0(int param_1) {
-    hud_draw<0>(param_1);
+    hud_draw<0x40002>(param_1);
 }
