@@ -39,6 +39,8 @@ void _func_00056D50(int self, int *msg)
     void _func_000500D0(...), _func_00051170(...), _func_00051C80(...), _func_00052C10(...), _func_00053350(...), _func_00054550(...), _func_00054620(...), _func_00054CE0(...), _func_00055E30(...);
     __declspec(align(16)) struct { int v[4]; int m[12]; int pad[4]; } L;
 
+    int *pos;
+
     _func_00110060(*(int *)(self + 0x2c), L.m);
     msg[0x51] = 0;
     msg[0x52] = 0x3f800000;
@@ -48,9 +50,10 @@ void _func_00056D50(int self, int *msg)
     L.v[2] = *(int *)(self + 0xf0);
     L.v[1] = 0;
     _func_0012F7A0(L.v, L.m);
-    msg[0x4e] = L.v[0];
-    msg[0x4f] = L.v[1];
-    msg[0x50] = L.v[2];
+    pos = &msg[0x4e];
+    pos[0] = L.v[0];
+    pos[1] = L.v[1];
+    pos[2] = L.v[2];
     *(char *)(self + 0x174) = 0;
     switch (msg[0]) {
     case 0: msg[0x26] = 0; return;
