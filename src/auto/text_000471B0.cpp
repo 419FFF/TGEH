@@ -376,23 +376,36 @@ void __cdecl _func_00047DA0(int *out, int *list, int a2, int a3, int a4, int d)
 
 void __cdecl _func_00047E40(float *src, float *dst, float limit)
 {
-    int _func_00131060(...); int _func_00130DD0(float *, float *, float *, float);extern float _D_001D27B8;
+    int _func_00131060(...);
+    int _func_00130DD0(float *, float *, float *, float);
     float out[3], local[4];
-    _func_00131060(src,dst,local);
-    if(_D_001D27B8 != local[3]) {
-        if(local[3] > _D_001D27B8) {
-            if(!(local[3] > limit)) goto copy;
-            local[3]=limit;
+
+    _func_00131060(src, dst, local);
+    if (local[3]) {
+        if (local[3] > 0.0f) {
+            if (local[3] > limit) {
+                local[3] = limit;
+            } else {
+                dst[0] = src[0];
+                dst[1] = src[1];
+                dst[2] = src[2];
+                return;
+            }
         } else {
-            if(!(local[3] < -limit)) goto copy;
-            local[3]=-limit;
+            if (local[3] < -limit) {
+                local[3] = -limit;
+            } else {
+                dst[0] = src[0];
+                dst[1] = src[1];
+                dst[2] = src[2];
+                return;
+            }
         }
-        _func_00130DD0(out,dst,local,local[3]);
-        dst[0]=out[0];dst[1]=out[1];dst[2]=out[2];
-        return;
+        _func_00130DD0(out, dst, local, local[3]);
+        dst[0] = out[0];
+        dst[1] = out[1];
+        dst[2] = out[2];
     }
-copy:
-    dst[0]=src[0];dst[1]=src[1];dst[2]=src[2];
 }
 
 /* Move cur towards target by at most step. */
