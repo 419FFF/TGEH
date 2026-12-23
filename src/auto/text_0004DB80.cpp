@@ -75,6 +75,13 @@ extern float D_001D280C;
 extern float D_001D314C;
 extern char D_0000FFFF[];
 extern void (*D_002EAF80)(int *);
+
+struct DropVec3 { float x, y, z; };
+struct DropVec4 { float x, y, z, w; };
+struct DropHit { char unk0[0x48]; DropVec3 point; char unk54[4]; };
+struct DropTris { char data[0x96c]; int count; };
+struct DropMessage { char *from; char *to; DropVec3 pos; DropVec3 dir; };
+
 void _func_0004DCE0(char *p)
 {
   char *q = *(char **)(p + 0x110);
