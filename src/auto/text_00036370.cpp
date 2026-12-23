@@ -163,9 +163,9 @@ void func_00036370(int object, int* state)
         if (state[199] == 2)
             *(float*)&work.previous[13] += _D_001E461C * D_001D35F8;
         func_00011CB0(state + 4, work.previous);
-        *(float*)(state + 0xd6) = pitch;
         *(float*)(state + 0xd7) = yaw;
         *(float*)(state + 0x26) = *(float*)(state + 0x27) = *(float*)(state + 0x28) = 0.0f;
+        *(float*)(state + 0xd6) = pitch;
         scale_by(*(float*)(state + 0xc5), 0.5f);
         *(char*)(state + 0x6a) = 0;
         vec3_scale(state + 0xe3, state + 0xc, -10.0f);
