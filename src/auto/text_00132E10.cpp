@@ -173,63 +173,92 @@ L.out[15]=L.a[15];
 #pragma optimize("", on)
 float _func_00131210(int);
 /* Orders two blend weights by size: 1 when weight a is the bigger one (0x41: no weight yet), -1 when b is. */
-static __declspec(noinline) int func_00133430(int *arr, int a, int b)
+static __declspec(noinline) int func_00133430(int *weights, int a, int b)
 {
     if (b != 0x41) {
-        float f = _func_00131210(arr[a]);
-        if (_func_00131210(arr[b]) < f) return 1;
+        if (_func_00131210(weights[a]) > _func_00131210(weights[b])) return 1;
     }
-    {
-        float f = _func_00131210(arr[a]);
-        if (_func_00131210(arr[b]) > f) return -1;
-    }
+    if (_func_00131210(weights[a]) < _func_00131210(weights[b])) return -1;
     return 0;
 }
 
-/* Gives p the default blend weights and their indices. */
+/* The default blend weights and their indices. */
+static float D_001E82DC = 1.0f;
+static float D_00331D68, D_00331D6C, D_00331D70;
+static unsigned short D_00331D74, D_00331D78, D_00331D7C, D_00331D80;
+
 static __declspec(noinline) void func_00133490(S33860 *p)
 {
-  extern unsigned int D_001E82DC, D_00331D68, D_00331D6C, D_00331D70;
-  extern unsigned short D_00331D74, D_00331D78, D_00331D7C, D_00331D80;
-  *(unsigned int *)&p->weights[0] = D_001E82DC;
-  *(unsigned int *)&p->weights[1] = D_00331D68;
-  *(unsigned int *)&p->weights[2] = D_00331D6C;
-  *(unsigned int *)&p->weights[3] = D_00331D70;
+  p->weights[0] = D_001E82DC;
+  p->weights[1] = D_00331D68;
+  p->weights[2] = D_00331D6C;
+  p->weights[3] = D_00331D70;
   p->indices[0] = D_00331D74;
   p->indices[1] = D_00331D78;
   p->indices[2] = D_00331D7C;
   p->indices[3] = D_00331D80;
 }
 
-void func_001334F0(S33860 *p) {
- extern float *D_00331C88; extern float D_001D27B8,D_001D27B0;
- extern unsigned int D_001E82DC,D_00331D68,D_00331D6C,D_00331D70;
- extern unsigned short D_00331D74,D_00331D78,D_00331D7C,D_00331D80;
- unsigned short *idx=(unsigned short *)((char *)p+0x2a); float *out=(float *)((char *)p+0x34);
- float *w; unsigned int i; unsigned short a,b,c,d; float x,y,z,t; double r;
- if(!(p->f18&0x40000)) return;
- w=D_00331C88;
- if(!w){func_00133490(p);return;}
- idx[0]=65;idx[1]=65;idx[2]=65;idx[3]=65;
- for(i=0;i<p->f28;i++){
- if((double)w[i]!=(double)D_001D27B8){
- if(func_00133430((int *)w,i,idx[0])>0){idx[3]=idx[2];idx[2]=idx[1];idx[1]=idx[0];idx[0]=(unsigned short)i;}
- else if(func_00133430((int *)w,i,idx[1])>0){idx[3]=idx[2];idx[2]=idx[1];idx[1]=(unsigned short)i;}
- else if(func_00133430((int *)w,i,idx[2])>0){idx[3]=idx[2];idx[2]=(unsigned short)i;}
- else if(func_00133430((int *)w,i,idx[3])>0)idx[3]=(unsigned short)i;
- }}
- a=idx[0];
- if(a==65){
- *(unsigned int *)&out[0]=D_001E82DC;*(unsigned int *)&out[1]=D_00331D68;*(unsigned int *)&out[2]=D_00331D6C;*(unsigned int *)&out[3]=D_00331D70;
- idx[0]=D_00331D74;idx[1]=D_00331D78;idx[2]=D_00331D7C;idx[3]=D_00331D80;return;
- }
- x=w[a];b=idx[1];out[0]=(float)x;
- y=b==65?(double)D_001D27B8:(double)w[b];c=idx[2];out[1]=(float)y;
- z=c==65?(double)D_001D27B8:(double)w[c];d=idx[3];out[2]=(float)z;
- t=d==65?(double)D_001D27B8:(double)w[d];
- r=(double)D_001D27B0/((double)t+(double)z+(double)y+(double)x);
- out[0]=(float)(x*r);out[1]=(float)(y*r);out[2]=(float)(z*r);out[3]=(float)(t*r);
- if(b==65)idx[1]=a;if(c==65)idx[2]=idx[1];if(d==65)idx[3]=idx[2];
+/* Picks the vertex's four biggest blend weights and scales them to add up to 1. */
+void func_001334F0(S33860 *p)
+{
+  extern float *D_00331C88;
+  if (!(p->f18 & 0x40000))
+    return;
+  float *weights = D_00331C88;
+  if (!weights) {
+    func_00133490(p);
+    return;
+  }
+  p->indices[0] = 0x41;
+  p->indices[1] = 0x41;
+  p->indices[2] = 0x41;
+  p->indices[3] = 0x41;
+  for (unsigned int i = 0; i < p->f28; i++) {
+    if (weights[i] != 0.0f) {
+      if (func_00133430((int *)weights, i, p->indices[0]) > 0) {
+        p->indices[3] = p->indices[2];
+        p->indices[2] = p->indices[1];
+        p->indices[1] = p->indices[0];
+        p->indices[0] = i;
+      }
+      else if (func_00133430((int *)weights, i, p->indices[1]) > 0) {
+        p->indices[3] = p->indices[2];
+        p->indices[2] = p->indices[1];
+        p->indices[1] = i;
+      }
+      else if (func_00133430((int *)weights, i, p->indices[2]) > 0) {
+        p->indices[3] = p->indices[2];
+        p->indices[2] = i;
+      }
+      else if (func_00133430((int *)weights, i, p->indices[3]) > 0) {
+        p->indices[3] = i;
+      }
+    }
+  }
+  if (p->indices[0] == 0x41) {
+    p->weights[0] = D_001E82DC;
+    p->weights[1] = D_00331D68;
+    p->weights[2] = D_00331D6C;
+    p->weights[3] = D_00331D70;
+    p->indices[0] = D_00331D74;
+    p->indices[1] = D_00331D78;
+    p->indices[2] = D_00331D7C;
+    p->indices[3] = D_00331D80;
+    return;
+  }
+  p->weights[0] = weights[p->indices[0]];
+  p->weights[1] = p->indices[1] == 0x41 ? 0.0f : weights[p->indices[1]];
+  p->weights[2] = p->indices[2] == 0x41 ? 0.0f : weights[p->indices[2]];
+  p->weights[3] = p->indices[3] == 0x41 ? 0.0f : weights[p->indices[3]];
+  float scale = 1.0f / (p->weights[3] + p->weights[2] + p->weights[1] + p->weights[0]);
+  p->weights[0] *= scale;
+  p->weights[1] *= scale;
+  p->weights[2] *= scale;
+  p->weights[3] *= scale;
+  if (p->indices[1] == 0x41) p->indices[1] = p->indices[0];
+  if (p->indices[2] == 0x41) p->indices[2] = p->indices[1];
+  if (p->indices[3] == 0x41) p->indices[3] = p->indices[2];
 }
 
 static __declspec(noinline) void func_001336F0(int *s)
@@ -377,7 +406,17 @@ void __fastcall _func_001339F0(int stage, int type, int value)
     _D_00332458[stage * 32 + type] = value;
 }
 
-void _func_00133AB0(unsigned char i) { extern int _D_00332380[]; extern void __stdcall _func_0014BB30(int,int); if (_D_00332380[i] != 0) { _func_0014BB30(i,0); _D_00332380[i]=0; } }
+void _func_00133AB0(unsigned char i)
+{
+  extern int _D_00332380[];
+  short new_var;
+  extern void __stdcall _func_0014BB30(int, int);
+  if ((new_var = _D_00332380[i]) != 0)
+  {
+    _func_0014BB30(i, 0);
+    _D_00332380[i] = 0;
+  }
+}
 
 extern "C" void __stdcall func_0014BB30(int, int);
 void func_00133AD0(unsigned char idx, unsigned char flags, int v)
