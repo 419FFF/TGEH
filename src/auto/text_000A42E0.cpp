@@ -721,6 +721,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             }
         }
     }
+    CUT(8)
     if (_D_003080AC!=2) _func_000A66A0();
     _func_000688D0();
     _func_00084660();
