@@ -283,45 +283,46 @@ void func_0010FC60(int param_1)
   *(unsigned short *)(param_1 + 0x20) &= ~2;
 }
 
-int _func_0010FDA0(int param_1, int param_2, int param_3)
+int func_0010FDA0(int param_1, int param_2, int param_3)
 {
-    extern int D_003291C0; extern float D_001D27B8;
-    int func_0010FC60(...), func_0012F810(...), func_00110A80(...), func_0011CCD0(...);
+    struct Poly { unsigned int n; float plane[4]; char (*v)[16]; };
+    struct Obj { char pad[0xe0]; unsigned int count; Poly *polys; };
+    struct Link { Obj *obj; unsigned short a, flags; int c; Link *next; };
+    extern int D_003291C0;
+    int func_0010FC60(...), func_0012F810(...), func_0011CCD0(...);
+    char func_00110A80(...);
     float func_0012E8C0(...);
-    int *piVar6;
-    int iVar3, iVar2, iVar9;
-    unsigned int uVar7, local_2c;
-    unsigned int *puVar8, *puVar1;
-    float x, y;
-    int local_10[4];
-    int local_20[4];
+    float a[4], b[4];
+    Link *l;
 
-    if (param_1 != param_2 && *(int *)(param_2 + 0x24) != D_003291C0) {
-        *(int *)(param_2 + 0x24) = D_003291C0;
-        for (piVar6 = *(int **)(param_2 + 0x30); piVar6 != 0; piVar6 = (int *)piVar6[3]) {
-            if ((*(unsigned char *)((int)piVar6 + 6) & 0x10) != 0) continue;
-            iVar3 = *piVar6;
-            if ((*(unsigned char *)(iVar3 + 0x20) & 0x10) != 0) continue;
-            func_0010FC60(iVar3);
-            func_0012F810(local_10, (unsigned int)*(unsigned char *)(param_1 + 0x23) * 0x40 + 0x70 + param_1,
-                          (*(unsigned char *)(iVar3 + 0x23) + 1) * 0x40 + iVar3);
-            func_0012F810(local_20, param_3 + 0x30, (*(unsigned char *)(iVar3 + 0x23) + 1) * 0x40 + iVar3);
-            param_2 = 0;
-            for (local_2c = 0; local_2c < *(unsigned int *)(iVar3 + 0xe0); local_2c++) {
-                puVar8 = (unsigned int *)(*(int *)(iVar3 + 0xe4) + param_2);
-                puVar1 = puVar8 + 1;
-                x = func_0012E8C0(local_10, puVar1) - func_0012E8C0(puVar8[5], puVar1);
-                y = func_0012E8C0(local_20, puVar1) - func_0012E8C0(puVar8[5], puVar1);
-                if (x >= D_001D27B8 && y <= D_001D27B8) {
-                    for (uVar7 = 2, iVar9 = 0x20; uVar7 < *puVar8; uVar7++, iVar9 += 0x10) {
-                        iVar2 = iVar9 + puVar8[5];
-                        if (func_00110A80(local_10, local_20, puVar8[5], iVar2 - 0x10, iVar2, 0, 0) != 0)
-                            return func_0011CCD0(iVar3);
+    if (param_1 == param_2)
+        return 0;
+    if (*(int *)(param_2 + 0x24) == D_003291C0)
+        return 0;
+    *(int *)(param_2 + 0x24) = D_003291C0;
+    l = *(Link **)(param_2 + 0x30);
+    while (l != 0) {
+        if (!(((unsigned char *)l)[6] & 0x10)) {
+            Obj *o = l->obj;
+            if (!(o->pad[0x20] & 0x10)) {
+                func_0010FC60(o);
+                func_0012F810(a, param_1 + *(unsigned char *)(param_1 + 0x23) * 0x40 + 0x70,
+                              (char *)o + (*(unsigned char *)&o->pad[0x23] + 1) * 0x40);
+                func_0012F810(b, param_3 + 0x30, (char *)o + (*(unsigned char *)&o->pad[0x23] + 1) * 0x40);
+                for (unsigned int i = 0; i < o->count; i++) {
+                    Poly *p = &o->polys[i];
+                    float x = func_0012E8C0(a, p->plane) - func_0012E8C0(p->v, p->plane);
+                    float y = func_0012E8C0(b, p->plane) - func_0012E8C0(p->v, p->plane);
+                    if (!(x < 0.0f) && !(y > 0.0f)) {
+                        for (unsigned int j = 2; j < p->n; j++) {
+                            if (func_00110A80(a, b, p->v, p->v[j - 1], p->v[j], 0, 0))
+                                return func_0011CCD0(o);
+                        }
                     }
                 }
-                param_2 += 0x18;
             }
         }
+        l = l->next;
     }
     return 0;
 }
