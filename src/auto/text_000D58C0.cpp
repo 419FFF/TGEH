@@ -1,7 +1,8 @@
 /* 12 functions from 0x000D58C0 to 0x000D65C4, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
-struct S_D5E00 { float x; float rest[0x23]; };
+// One piece of the puzzle display: its object and the matrix it's drawn with.
+struct Piece { int unk_0x00; int object; int unk_0x08[2]; float matrix[16]; int unk_0x50[16]; };
 
 struct S0x40 { int v[16]; };
 #define CP(off) (*(S0x40 *)(c + (off)) = *(S0x40 *)(c + (off) - 0x40))
@@ -206,7 +207,7 @@ int func_000D5E00(void)
     extern int D_0031BA64, D_0031BAF4, D_0031BB84, D_0031BC14;
     extern char D_0031BA70, D_0031BB00, D_0031BB90, D_0031BC20, D_0031BB70;
     extern float D_0031D4A0[], D_0031C0F0[], D_0031D9C0[];
-    void part_update_transform(void *, int);
+    void func_000D5170(void *, int);
     float func_0012E7B0(void *, void *);
     float s;
     float *p, *q;
@@ -216,20 +217,20 @@ int func_000D5E00(void)
         D_0031E4F4 = -3.0f;
     s = -D_0031E4F4;
     D_0031BAA0 = D_0031BAA0 + s;
-    part_update_transform(&D_0031BA70, D_0031BA64);
+    func_000D5170(&D_0031BA70, D_0031BA64);
     D_0031BB30 = D_0031BB30 + s;
-    part_update_transform(&D_0031BB00, D_0031BAF4);
+    func_000D5170(&D_0031BB00, D_0031BAF4);
     D_0031BBC0 = D_0031BBC0 + s;
-    part_update_transform(&D_0031BB90, D_0031BB84);
+    func_000D5170(&D_0031BB90, D_0031BB84);
     p = D_0031D4A0;
     i = 3;
     do {
         p[0] = s + p[0];
-        part_update_transform(p - 0xc, *(int *)(p - 0xf));
+        func_000D5170(p - 0xc, *(int *)(p - 0xf));
         p[0x6c] = s + p[0x6c];
-        part_update_transform(p + 0x60, *(int *)(p + 0x5d));
+        func_000D5170(p + 0x60, *(int *)(p + 0x5d));
         p[0xd8] = s + p[0xd8];
-        part_update_transform(p + 0xcc, *(int *)(p + 0xc9));
+        func_000D5170(p + 0xcc, *(int *)(p + 0xc9));
         p += 0x24;
         i--;
     } while (i != 0);
@@ -240,9 +241,9 @@ int func_000D5E00(void)
         q = p;
         do {
             q[0] = s + q[0];
-            part_update_transform(q - 0xc, *(int *)(q - 0xf));
+            func_000D5170(q - 0xc, *(int *)(q - 0xf));
             q[-0xfc] = s + q[-0xfc];
-            part_update_transform(q - 0x108, *(int *)(q - 0x10b));
+            func_000D5170(q - 0x108, *(int *)(q - 0x10b));
             q += 0x24;
             j--;
         } while (j != 0);
@@ -253,12 +254,12 @@ int func_000D5E00(void)
     i = 0x14;
     do {
         p[0] = s + p[0];
-        part_update_transform(p - 0xc, *(int *)(p - 0xf));
+        func_000D5170(p - 0xc, *(int *)(p - 0xf));
         p += 0x24;
         i--;
     } while (i != 0);
     D_0031BC50 = D_0031BC50 + s;
-    part_update_transform(&D_0031BC20, D_0031BC14);
+    func_000D5170(&D_0031BC20, D_0031BC14);
     if (func_0012E7B0(&D_0031BB30, &D_0031BB70) > D_001DAE68)
         return 1;
     return 0;
