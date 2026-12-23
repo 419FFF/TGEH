@@ -161,7 +161,7 @@ void func_00035770(char *a, char *p)
         func_001105E0(*(int *)(a + 0x2c), (float *)(p + 0x10), 1);
         func_00110000(*(int *)(a + 0x2c));
         *(int *)(p + 0x31c) = 2;
-        anim_play(a + 0x64, 2, (*(unsigned int **)(p + 0x350))[0], (*(unsigned int **)(p + 0x350))[1], (*(unsigned int **)(p + 0x350))[2], 0.0f);
+        play_clip35770(a + 0x64, *(unsigned int **)(p + 0x350), 0.0f);
         r = func_00131550(-(*(float *)(p + 0x30) / *(float *)(p + 0x38)));
         F[0] = 0.0f;
         F[1] = 1.0f;
