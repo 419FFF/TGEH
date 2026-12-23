@@ -275,7 +275,11 @@
     UPDECL
 #endif
     vec3_sub(&up, q + 0x2a0, &offset);
+#ifdef UPLEN
+    UPLEN
+#else
     func_0012EA60(&up);
+#endif
     COPYUP(&swing.row[1], &up);
 #ifdef UPDECL
     }
