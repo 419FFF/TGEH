@@ -4,9 +4,19 @@
 
 struct Mat16 { float m[16]; };
 
-#pragma optimize("y", on)
-
-#pragma optimize("y", off)
+struct __declspec(align(16)) TrailMtx { float m[16]; };
+struct TrailNode { char pad0[0x10]; unsigned char flags; char pad11[0x1b]; int frame; };
+struct Trail
+{
+  char pad0[0xb80];
+  float speed;
+  char padb84[0x3c];
+  TrailNode *nodes[4];
+  char reset;
+  char padbd1[15];
+  TrailMtx mats[4];
+  char visible[4];
+};
 
 void func_000E4430(int param_1)
 {
