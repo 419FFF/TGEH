@@ -1,43 +1,85 @@
 /* 16 functions from 0x0013DAD0 to 0x0013E3F2, found by Ghidra. */
 #include "common.h"
+#include "string.h"
 
 struct S_0013E290 { unsigned char b; };
 struct S_0013E290b { unsigned char b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
 
-void __fastcall func_0013DAD0(int idx, int type, char *dst)
+#pragma intrinsic(memcpy, strlen)
+char *__fastcall func_0013DAD0(int idx, int type, char *dst)
 {
   extern char *D_001E8B2C[], *D_001E8B1C[], *D_001E8B4C[], *D_001E8B5C[], *D_001E8B3C[];
-  char *src;
-  unsigned int n;
-  unsigned int i;
-  switch (type) {
-  case 1: src = D_001E8B2C[idx]; break;
-  case 2: src = D_001E8B1C[idx]; break;
-  case 3: src = D_001E8B4C[idx]; break;
-  case 4: src = D_001E8B5C[idx]; break;
-  case 5: src = D_001E8B3C[idx]; break;
-  default: return;
+  switch(type) {
+  case 1: {
+    char *src = D_001E8B2C[idx];
+    char *s = src; while (*s++) {}
+    unsigned n = s - src;
+    char *end = dst - 1; while (*++end) {}
+    memcpy(end, src, n);
+    return dst;
   }
-  n = 0;
-  while (src[n]) n++;
-  n++;
-  dst--;
-  while (dst[1]) dst++;
-  for (i = 0; i < n; i++) dst[i] = src[i];
+  case 2: {
+    char *src = D_001E8B1C[idx];
+    char *s = src; while (*s++) {}
+    unsigned n = s - src;
+    char *end = dst - 1; while (*++end) {}
+    memcpy(end, src, n);
+    return dst;
+  }
+  case 3: {
+    char *src = D_001E8B4C[idx];
+    char *s = src; while (*s++) {}
+    unsigned n = s - src;
+    char *end = dst - 1; while (*++end) {}
+    memcpy(end, src, n);
+    return dst;
+  }
+  case 4: {
+    char *src = D_001E8B5C[idx];
+    char *s = src; while (*s++) {}
+    unsigned n = s - src;
+    char *end = dst - 1; while (*++end) {}
+    memcpy(end, src, n);
+    return dst;
+  }
+  case 5: {
+    char *src = D_001E8B3C[idx];
+    char *s = src; while (*s++) {}
+    unsigned n = s - src;
+    char *end = dst - 1; while (*++end) {}
+    memcpy(end, src, n);
+    return dst;
+  }
+  }
+  return dst;
+}
+extern "C" char *__cdecl strcat(char *dst, const char *src);
+#pragma intrinsic(strcat)
+void __fastcall func_0013DBF0(int m, char *dst)
+{
+  extern char *D_001E8AB8, *D_001E8AB4, *D_001E8AAC, *D_001E8AB0;
+  switch (m & 3) {
+  case 0: strcat(dst, D_001E8AB8); break;
+  case 1: strcat(dst, D_001E8AB4); break;
+  case 2: strcat(dst, D_001E8AAC); break;
+  case 3: strcat(dst, D_001E8AB0); break;
+  }
 }
 
 int func_0013DCE0(unsigned int a, unsigned int *p, unsigned int n);
-int __fastcall func_0013DCE0(unsigned int n, unsigned int *p) { if(n<p[1]) { unsigned char *s=(unsigned char*)p[n+2]; if(s) { switch(*(unsigned int*)(s+4)) { case 0: return (*s=='\0')+1; case 1: case 4: return 4; case 2: case 6: return 5; case 3: case 5: return 3; } } return 1; } return ((1<<n)&*p) ? 1 : -1; }
+int __fastcall func_0013DCE0(unsigned int n, unsigned int *p) { if(n<p[1]) { unsigned char *s=(unsigned char*)p[n+2]; if(!s) return 1; switch(*(unsigned int*)(s+4)) { case 0: return (*s=='\0')+1; case 1: case 4: return 4; case 2: case 6: return 5; case 3: case 5: return 3; } return 1; } return ((1<<n)&*p) ? 1 : -1; }
 
 void __fastcall func_0013DAD0(int i, int v, int p);
 void func_0013DD50(int p, unsigned short bits)
 {
   int i = 0;
-  int s;
-  for (s = 0; s < 12; s += 3) {
-    func_0013DAD0(i, ((unsigned int)bits >> s >> 4) & 7, p);
+  int s = 0;
+  do {
+    int value = ((unsigned int)bits >> s >> 4) & 7;
+    if (value >= 0) func_0013DAD0(i, value, p);
+    s += 3;
     i++;
-  }
+  } while (s < 12);
 }
 
 extern "C" unsigned int __cdecl strlen(const char *);
@@ -45,11 +87,49 @@ extern "C" void * __cdecl memcpy(void *, const void *, unsigned int);
 extern "C" char * __cdecl strcat(char *, const char *);
 #pragma intrinsic(strcat)
 void __fastcall func_0013DD90(char *dst, unsigned int flags) { extern char *D_001E8B0C,*D_001E8B18; switch((flags>>2)&3){ case 1: strcat(dst,D_001E8B0C); break; case 2: strcat(dst,D_001E8B18); break; } }
-int _func_0013DE00(void) { return 0; }
-
+extern "C" char *__cdecl strcpy(char *, const char *);
+extern "C" char *__cdecl strcat(char *, const char *);
+#pragma intrinsic(strcpy, strcat, strlen)
+int func_0013DE00(int a)
+{
+  extern char *D_001E8AA8, *D_001E8B14;
+  extern char D_003785D8[];
+  extern char D_001E1A98[];
+  void __fastcall func_0013DBF0(int, char *);
+  void func_0013DD50(char *);
+  int __stdcall func_00164770(char *, char *, unsigned int, int, int, int *, int, int, int, int, int);
+  int r;
+  strcpy(D_003785D8, D_001E8AA8);
+  func_0013DBF0(a, D_003785D8);
+  func_0013DD50(D_003785D8);
+  func_0013DD90(D_003785D8, a);
+  strcat(D_003785D8, D_001E8B14);
+  func_00164770(D_001E1A98, D_003785D8, strlen(D_003785D8), 0, 0, &r, 0, 0, 0, 0, 0);
+  return r;
+}
 int _func_0013DEC0(unsigned int n) { int v=func_0013DCE0(0,0,0)-1; switch(v){case 0:return 1u << (n*3+4);case 1:return 2u << (n*3+4);case 2:return 3u << (n*3+4);case 3:return 4u << (n*3+4);case 4:return 5u << (n*3+4);default:return 0u << (n*3+4);} }
 
-unsigned short _func_0013DF30(void) { return 0; }
+unsigned short __fastcall _func_0013DF30(unsigned int *p)
+{
+  int func_00138480(void);
+  unsigned short __fastcall func_0013DEC0(int, unsigned int *);
+  unsigned int f = *p;
+  unsigned int r;
+  switch (f & 0x60000) {
+  case 0: r = 0; break;
+  case 0x20000: r = 1; break;
+  case 0x40000: r = 2; break;
+  case 0x60000: r = 3; break;
+  default: r = 0;
+  }
+  if ((f & 0x10) && (char)func_00138480()) r |= 8;
+  else if (*p & 0x100000) r |= 4;
+  unsigned short v = func_0013DEC0(3, p);
+  v |= func_0013DEC0(2, p);
+  v |= func_0013DEC0(1, p);
+  v |= func_0013DEC0(0, p);
+  return (unsigned short)(v | r);
+}
 
 int __fastcall func_0013DFD0(int unused, unsigned char f)
 {
@@ -77,58 +157,49 @@ int __fastcall func_0013DFD0(int unused, unsigned char f)
 }
 
 void *memcpy(void *, const void *, unsigned int);
-int func_0013E140(unsigned int param_1, unsigned char param_2)
+int func_0013E140(unsigned int key, unsigned char flags)
 {
-  int func_0013DFD0(...);
-  int func_00116A90(...);
-  extern char D_0037A9D8[];
-  extern char D_003351D8[];
-  extern int D_003781D8[];
-  extern int D_0037A5D8[];
-  extern int D_003381D8[];
-  extern int D_0037B9D8;
-  int func_0013DE00(...);
-  int __stdcall func_0015CBDC(int);
-  int __stdcall func_0014C9F0(int, int, int, int);
-  int uVar1;
-  unsigned int n;
-  int *buf;
-  int *ent;
-  unsigned int h;
-  int idx;
-
-  h = (unsigned char)((unsigned char)(param_1 >> 8) ^ (unsigned char)param_1 ^ param_2);
-  for (ent = (int *)D_003781D8[h]; ent != 0; ent = (int *)*ent) {
-    if (*(short *)(ent + 1) == (short)param_1 && *(unsigned char *)((int)ent + 6) == param_2)
-      return ent[2];
+ int func_0013DFD0(...), func_00116A90(...), func_0013DE00(...);
+ int __stdcall func_0015CBDC(int);
+ int __stdcall func_0014C9F0(int, int, int, int);
+ extern char D_0037A9D8[], D_003351D8[];
+ extern int D_003781D8[], D_0037A5D8[], D_003381D8[], D_0037B9D8;
+ volatile unsigned char hash = (unsigned char)(key >> 8) ^ (unsigned char)key ^ flags;
+ unsigned int bucket = hash;
+ int *node = (int *)D_003781D8[bucket];
+ while (node) {
+  if (*(unsigned short *)(node + 1) == (unsigned short)key && ((unsigned char *)node)[6] == flags)
+   return node[2];
+  node = (int *)node[0];
+ }
+ unsigned int group = (volatile unsigned char &)flags;
+ if (!D_0037A5D8[group]) {
+  unsigned int size = func_0013DFD0() * 4;
+  void *data = (void *)func_00116A90(size, 1, 0);
+  memcpy(data, D_0037A9D8, size);
+  D_0037A5D8[group] = (int)data;
+ }
+ int table = D_0037A5D8[group];
+ char *entry = D_003351D8 + D_0037B9D8++ * 12;
+ int head = D_003781D8[bucket];
+ *(unsigned short *)(entry + 4) = (unsigned short)key;
+ entry[6] = flags;
+ *(int *)entry = head;
+ D_003781D8[bucket] = (int)entry;
+ if (key & 3) {
+  unsigned int index = (unsigned short)key;
+  if (!D_003381D8[index])
+   D_003381D8[index] = func_0013DE00(key);
+  int handle = D_003381D8[index];
+  if (handle) {
+   int mode = 0;
+   if (flags & 0x40) mode = 0x400;
+   func_0014C9F0(table, func_0015CBDC(handle), (int)(entry + 8), mode);
+   return *(int *)(entry + 8);
   }
-  if (D_0037A5D8[param_2] == 0) {
-    n = func_0013DFD0();
-    buf = (int *)func_00116A90(n * 4, 1, 0);
-    memcpy(buf, D_0037A9D8, n * 4);
-    D_0037A5D8[param_2] = (int)buf;
-  }
-  uVar1 = D_0037A5D8[param_2];
-  idx = D_0037B9D8 * 12;
-  ent = (int *)D_003781D8[h];
-  D_0037B9D8++;
-  *(short *)(D_003351D8 + idx + 4) = (short)param_1;
-  *(unsigned char *)(D_003351D8 + idx + 6) = param_2;
-  *(int *)(D_003351D8 + idx) = (int)ent;
-  D_003781D8[h] = (int)(D_003351D8 + idx);
-  if ((param_1 & 3) != 0) {
-    unsigned int k = param_1 & 0xffff;
-    if (D_003381D8[k] == 0)
-      D_003381D8[k] = func_0013DE00(param_1);
-    if (D_003381D8[k] != 0) {
-      int fl = 0;
-      if (param_2 & 0x40) fl = 0x400;
-      func_0014C9F0(uVar1, func_0015CBDC(D_003381D8[k]), (int)(D_003351D8 + idx + 8), fl);
-      return *(int *)(D_003351D8 + idx + 8);
-    }
-  }
-  func_0014C9F0(uVar1, 0, (int)(D_003351D8 + idx + 8), 0);
-  return *(int *)(D_003351D8 + idx + 8);
+ }
+ func_0014C9F0(table, 0, (int)(entry + 8), 0);
+ return *(int *)(entry + 8);
 }
 
 unsigned char func_0013E270(unsigned int *a0) { return ((*a0 & 0x60000) == 0); }
@@ -137,15 +208,16 @@ void func_0013E290(unsigned int *param_1)
 {
   int func_0013DF30(...);
   int func_0013E140(...);
+  unsigned int *p = param_1;
   unsigned int flags;
   S_0013E290 result;
 
   func_0013DF30();
-  flags = *param_1;
+  flags = *p;
   result.b = 0;
   if ((flags & 0x40000) != 0) {
     result.b = 1;
-    if ((flags & 1) != 0) result.b = result.b | 2;
+    if ((flags & 1) != 0) result.b |= 2;
     if ((flags & 2) != 0) result.b |= 4;
     if ((flags & 4) != 0) result.b |= 8;
     if ((flags & 8) != 0) result.b |= 0x10;
@@ -174,18 +246,7 @@ void func_0013E3A5(void) {
 }
 
 #pragma optimize("s", on)
-void func_0013E3A6(void)
-{
-  extern unsigned int D_002E8C10, D_002E8C20, D_002E8C24;
-  extern volatile unsigned int D_002E8C14, D_002E8C18, D_002E8C1C;
-  extern int func_001405D8();
-  D_002E8C10 = (unsigned int)func_001405D8;
-  D_002E8C14 = 0;
-  D_002E8C18 = 0;
-  D_002E8C1C = 0;
-  D_002E8C20 = 0x1402d0;
-  D_002E8C24 = (unsigned int)func_001405D8;
-}
+void _func_0013E3A6(unsigned int *param_1, unsigned int *param_2, unsigned int param_3) { unsigned int old = *param_1; *param_2 = old; param_2[1] = param_3; *param_1 = (unsigned int)param_2; }
 #pragma optimize("", on)
 void func_0013E3A6(void);
 void func_00140629(void);
@@ -199,7 +260,7 @@ void func_0013E3DE(int x) {
     func_0013E3A6();
     if (x) {
         func_00140629();
-        _clearfp();
+        _clear87();
     }
 }
 extern unsigned int D_002E8C10, D_002E8C14, D_002E8C18, D_002E8C1C, D_002E8C20, D_002E8C24;
