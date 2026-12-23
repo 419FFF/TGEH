@@ -1,6 +1,105 @@
 /* 3 functions from 0x0010D67B to 0x0010E40E, found by Ghidra. */
 #include "common.h"
 
+struct HeapList { HeapList *Flink; HeapList *Blink; };
+struct HeapFreeEntry {
+    unsigned short Size;
+    unsigned short PreviousSize;
+    unsigned char SegmentIndex;
+    unsigned char Flags;
+    unsigned char UnusedBytes;
+    unsigned char unk7;
+    HeapList FreeList;
+};
+struct HeapVirtualAllocEntry {
+    HeapList Entry;
+    unsigned long CommitSize;
+    unsigned long ReserveSize;
+    HeapFreeEntry BusyBlock;
+};
+struct HeapSegment {
+    unsigned char unk0[0x2c];
+    HeapFreeEntry *LastValidEntry;
+    unsigned long UnCommittedPages;
+    unsigned char unk34[12];
+    HeapFreeEntry *LastEntry;
+};
+struct Heap {
+    unsigned char unk0[0x14];
+    unsigned long Flags;
+    unsigned long ForceFlags;
+    unsigned long VirtualMemoryThreshold;
+    unsigned long SegmentReserve;
+    unsigned long SegmentCommit;
+    unsigned long DeCommitFreeBlockThreshold;
+    unsigned long DeCommitTotalFreeThreshold;
+    unsigned long TotalFreeSize;
+    unsigned char unk34[0x24];
+    HeapList VirtualAllocdBlocks;
+    HeapSegment *Segments[64];
+    unsigned char FreeListsInUseBytes[32];
+    HeapList FreeLists[128];
+    void *LockVariable;
+};
+/* heap event passed to the profiler's hook */
+struct HeapEvent { void *mem; unsigned long flags; unsigned long size; };
+extern unsigned char D_0000FF00;
+extern "C" unsigned long __readfsdword(unsigned long);
+#pragma intrinsic(__readfsdword)
+extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void *);
+extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
+extern "C" __declspec(dllimport) long __stdcall NtFreeVirtualMemory(void **base, unsigned long *size, unsigned long type);
+void * __stdcall func_0010C944(Heap *heap, void *block, unsigned long *size, char flags);
+void __stdcall func_0010CBE9(Heap *heap, HeapFreeEntry *block, unsigned long freeSize);
+void __stdcall func_0010D3D1(Heap *heap, HeapFreeEntry *block, unsigned long freeSize);
+
+#define InsertTailList(head, entry) { \
+    HeapList *_EX_Blink; \
+    HeapList *_EX_ListHead; \
+    _EX_ListHead = (head); \
+    _EX_Blink = _EX_ListHead->Blink; \
+    (entry)->Flink = _EX_ListHead; \
+    (entry)->Blink = _EX_Blink; \
+    _EX_Blink->Flink = (entry); \
+    _EX_ListHead->Blink = (entry); \
+}
+#define RemoveEntryList(entry) { \
+    HeapList *_EX_Blink; \
+    HeapList *_EX_Flink; \
+    _EX_Flink = (entry)->Flink; \
+    _EX_Blink = (entry)->Blink; \
+    _EX_Blink->Flink = _EX_Flink; \
+    _EX_Flink->Blink = _EX_Blink; \
+}
+#define SetFreeListBit(heap, block) { \
+    unsigned long _Index_; \
+    unsigned long _Bit_; \
+    _Index_ = (block)->Size >> 3; \
+    _Bit_ = 1 << ((block)->Size & 7); \
+    (heap)->FreeListsInUseBytes[_Index_] |= _Bit_; \
+}
+#define InsertDedicatedFreeBlock(heap, block, size) { \
+    HeapList *_HEAD; \
+    (block)->Flags &= 0x10; \
+    _HEAD = &(heap)->FreeLists[(size)]; \
+    if (_HEAD->Flink == _HEAD) { \
+        SetFreeListBit(heap, block); \
+    } \
+    InsertTailList(_HEAD, &(block)->FreeList); \
+}
+#define InsertNonDedicatedFreeBlock(heap, block, size) { \
+    HeapList *_HEAD; \
+    HeapList *_NEXT; \
+    HeapFreeEntry *_FB1; \
+    (block)->Flags &= 0x10; \
+    _HEAD = &(heap)->FreeLists[0]; \
+    for (_NEXT = _HEAD->Flink; _HEAD != _NEXT; _NEXT = _NEXT->Flink) { \
+        _FB1 = (HeapFreeEntry *)((char *)_NEXT - 8); \
+        if ((size) <= _FB1->Size) break; \
+    } \
+    InsertTailList(_NEXT, &(block)->FreeList); \
+}
+
 #pragma optimize("g",off)
 #pragma optimize("y",off)
 extern int func_0010D12C(...);
