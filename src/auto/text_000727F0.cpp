@@ -360,6 +360,17 @@ void func_000733C0(void)
   } while ((int)puVar4 < (int)&D_002FA3C8);
 }
 
+/* Starts the next vertex of a screen quad at x, y. */
+static __forceinline void BeginVertex(float x, float y)
+{
+  void func_00137A20(void);
+  extern float D_00332738, D_0033273C, D_00332740;
+  func_00137A20();
+  D_00332738 = x;
+  D_0033273C = y;
+  D_00332740 = 0.0f;
+}
+
 static __declspec(noinline) void func_00073450(float *a, float *b, int color, int *u, int *v)
 {
   void func_00137A20(void);
