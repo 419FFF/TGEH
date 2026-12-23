@@ -1104,7 +1104,7 @@ void func_0012BF00(XmModule *mod)
         break;
 
       case 27:
-        if (new_var3 = note->param)
+        if (note->param)
       {
         chan->retrigVolume = hi;
         chan->retrigTicks = lo;
