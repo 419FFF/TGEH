@@ -176,6 +176,7 @@ void func_00029200(int o)
  int func_00116A90(...),object_get_property(...),func_0009CD40(...),func_00045A60(...),func_000A1BB0(...),func_00131990(...);
  void func_00110060(...); float func_00047510(...);
  extern char D_001D3854,D_001D383C,D_001D2950,D_001D3830,D_001D2940,D_001D381C,D_001D3808,D_001D3800,D_001D29C7;
+ int *t=(int*)(o+0x17c);
  int *p=(int*)func_00116A90(0x90,1,1),*q;
  *(int**)(o+0x110)=p;
  memset(p,0,0x90);
@@ -197,12 +198,13 @@ void func_00029200(int o)
  p[7]=func_000A1BB0(o,&D_001D3800);
  func_00131990(&D_001D29C7);
  p[0]=0;
- char valid=(char)(p[4] && p[5]);
- *(char*)(p+0x22)=valid;
- if(valid!=0){
-  *(int*)(o+0x17c)=0;
-  *(int*)(o+0x180)=0x3f800000; *(int*)(o+0x184)=0x3f800000; *(int*)(o+0x188)=0x3f800000; *(int*)(o+0x18c)=0x3f800000; *(int*)(o+0x190)=0x3f800000; *(int*)(o+0x194)=0x3f800000; *(int*)(o+0x198)=0x3f800000; *(int*)(o+0x19c)=0x3f800000;
-  *(int*)(o+0x1a0)=0;
+ int ready=p[4]&&p[5];
+ *(char*)(p+0x22)=(char)ready;
+ if(*(char*)(p+0x22)){
+  t[0]=0;
+  t[1]=0x3f800000; t[2]=0x3f800000; t[3]=0x3f800000; t[4]=0x3f800000;
+  t[5]=0x3f800000; t[6]=0x3f800000; t[7]=0x3f800000; t[8]=0x3f800000;
+  t[9]=0;
  }
 }
 
