@@ -961,6 +961,7 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
                 float x = func_00131230(angle);
                 float y = func_00131250(angle);
                 HUD_VERTEX(x * 20.0f, y * 20.0f)
+                if (CUT(14)) continue;
                 angle = BIT(6) || BIT(15) ? (float)(i + 1) * 6.0f * 0.0174532924f : (float)(i + 1) * 6.0f * D_001D2A10;
                 x = func_00131230(angle);
                 y = func_00131250(angle);
