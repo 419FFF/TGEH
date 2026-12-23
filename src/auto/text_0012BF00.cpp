@@ -1031,7 +1031,7 @@ static __forceinline void Row(XmModule *mod)
         {
           chan->finePortaUp = lo;
         }
-          chan->period -= chan->finePortaUp * 4;
+          chan->period -= chan->finePortaUp << 2;
           break;
 
         case 2:
