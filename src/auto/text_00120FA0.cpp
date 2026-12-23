@@ -153,58 +153,102 @@ void func_00121140(unsigned char *param_1)
   F(D_0032B6EC) = x1;
 }
 
-void func_001215E0(unsigned int first, int text)
+extern int D_001E7D34;
+/* The height of a line of text: the font's, scaled. */
+static __forceinline float line_height(void)
 {
- extern int D_001E7D3C,D_001E7D38,D_0032B6E8,D_0032B6E4,D_001E7D30,D_001E7D34,D_0032B6FC,D_0032B6F8,D_001E7D44;
- extern float D_0032B6EC,D_0032B6F0,D_0032B704,D_0032B708,D_001D27B8,D_001D27EC;
- extern RenderState215E0 D_00329388;
- int func_00137060(...),func_00137090(...),func_00133F30(...),func_001378E0(...),func_00121140(...),func_00137AB0(...);
- int func_00120FA0(int,void*,float*); int func_001313C0(float);
- int a,d,c,b; float width,x,y; double step; unsigned int count,i; int p;
- char buffer[1024]; RenderState215E0 state;
- func_00137060(&a,&c,&d,&b);
- func_00137090((int)(double)*(float*)&D_0032B6E4,(int)(double)*(float*)&D_0032B6E8,(int)(double)*(float*)&D_001E7D38,(int)(double)*(float*)&D_001E7D3C);
- func_001313C0((float)((double)*(float*)&D_001E7D3C/(((double)*(float*)&D_001E7D30*(double)*(float*)&D_001E7D34)*(int)D_0032B6F4[1])));
- if(D_0032B6FC==1 || D_0032B6FC==2) {
- count=0;p=text;
- while(p) { p=func_00120FA0(p,buffer,&width);++count; }
- if(D_0032B6FC==1) D_0032B6F0-=((double)*(float*)&D_001E7D30*(double)*(float*)&D_001E7D34)*(int)D_0032B6F4[1]*(long double)(unsigned int)count*D_001D27EC;
- else D_0032B6F0-=((double)*(float*)&D_001E7D30*(double)*(float*)&D_001E7D34)*(int)D_0032B6F4[1]*count;
- }
- x=D_0032B6EC;y=D_0032B6F0;
- if((double)D_001D27B8!=(double)D_0032B704 || (double)D_001D27B8!=(double)D_0032B708) {
- state=D_00329388;state.fields[10]=0;state.fields[11]=5;
- func_00133F30(&state);func_001378E0(D_001E7D44,7);
- D_0032B6EC=(double)D_0032B704+x;D_0032B6F0=(double)D_0032B708+y;
- p=text;i=0;
- while(p) {
- p=func_00120FA0(p,buffer,&width);
- double v=x;
- if(D_0032B6F8==1) v=(double)x-(double)width*D_001D27EC;
- else if(D_0032B6F8==2) v=(double)x-width;
- D_0032B6EC=(double)D_0032B704+v;
- if(i>=first) func_00121140(buffer);
- if(!p) break;
- D_0032B6F0=((double)*(float*)&D_001E7D30*(double)*(float*)&D_001E7D34)*(int)D_0032B6F4[1]+D_0032B6F0;
- ++i;
- if(!((double)D_0032B6F0<=(double)*(float*)&D_001E7D3C)) break;
- }
- func_00137AB0();
- }
- func_00133F30(&D_00329388);func_001378E0(D_001E7D44,7);
- D_0032B6EC=x;D_0032B6F0=y;p=text;i=0;
- while(p) {
- p=func_00120FA0(p,buffer,&width);
- if(D_0032B6F8==1) D_0032B6EC=(double)x-(double)width*D_001D27EC;
- else if(D_0032B6F8==2) D_0032B6EC=(double)x-width;
- else D_0032B6EC=x;
- if(i>=first) func_00121140(buffer);
- if(!p) break;
- D_0032B6F0=((double)*(float*)&D_001E7D30*(double)*(float*)&D_001E7D34)*(int)D_0032B6F4[1]+D_0032B6F0;
- ++i;
- if(!((double)D_0032B6F0<=(double)*(float*)&D_001E7D3C)) break;
- }
- func_00137AB0();func_00137090(a,c,d,b);
+    return *(float *)&D_001E7D30 * *(float *)&D_001E7D34 * D_0032B6F4[1];
+}
+
+void func_001215E0(unsigned int first, char *text)
+{
+#define LINE_HEIGHT line_height()
+    extern int D_0032B6FC, D_0032B6F8, D_001E7D44;
+    extern float D_001E7D3C, D_0032B6E8, D_0032B6E4, D_0032B6EC, D_0032B6F0, D_0032B704, D_0032B708;
+    extern RenderState215E0 D_00329388;
+    void func_00137060(int *, int *, int *, int *);
+    void func_00137090(int, int, int, int);
+    void func_00133F30(RenderState215E0 *);
+    void func_001378E0(int, int);
+    void func_00121140(unsigned char *);
+    void func_00137AB0(void);
+    void func_001313C0(float);
+    int left, top, right, bottom;
+    float width;
+    float x, y;
+    unsigned int i;
+    char *p;
+    RenderState215E0 state;
+    char line[1024];
+
+    func_00137060(&left, &top, &right, &bottom);
+    func_00137090((int)D_0032B6E4, (int)D_0032B6E8, (int)*(float *)&D_001E7D38, (int)D_001E7D3C);
+    func_001313C0(D_001E7D3C / LINE_HEIGHT);
+    if (D_0032B6FC == 1 || D_0032B6FC == 2) {
+        i = 0;
+        for (p = text; p != 0; i++) {
+            p = _func_00120FA0(p, line, &width);
+        }
+        if (D_0032B6FC == 1) {
+            D_0032B6F0 -= LINE_HEIGHT * i * 0.5f;
+        } else {
+            D_0032B6F0 -= LINE_HEIGHT * i;
+        }
+    }
+    x = D_0032B6EC;
+    y = D_0032B6F0;
+    if (D_0032B704 != 0.0f || D_0032B708 != 0.0f) {
+        state = D_00329388;
+        state.fields[10] = 0;
+        state.fields[11] = 5;
+        i = 0;
+        func_00133F30(&state);
+        func_001378E0(D_001E7D44, 7);
+        D_0032B6EC = x + D_0032B704;
+        D_0032B6F0 = y + D_0032B708;
+        p = text;
+        while (p != 0) {
+            p = _func_00120FA0(p, line, &width);
+            if (D_0032B6F8 == 1) {
+                D_0032B6EC = x - width * 0.5f;
+            } else if (D_0032B6F8 == 2) {
+                D_0032B6EC = x - width;
+            } else {
+                D_0032B6EC = x;
+            }
+            D_0032B6EC += D_0032B704;
+            if (i >= first) func_00121140((unsigned char *)line);
+            if (p == 0) break;
+            i++;
+            D_0032B6F0 += LINE_HEIGHT;
+            if (D_0032B6F0 > D_001E7D3C) break;
+        }
+        func_00137AB0();
+    }
+    i = 0;
+    func_00133F30(&D_00329388);
+    func_001378E0(D_001E7D44, 7);
+    D_0032B6EC = x;
+    D_0032B6F0 = y;
+    p = text;
+    while (p != 0) {
+        p = _func_00120FA0(p, line, &width);
+        if (D_0032B6F8 == 1) {
+            D_0032B6EC = x - width * 0.5f;
+        } else if (D_0032B6F8 == 2) {
+            D_0032B6EC = x - width;
+        } else {
+            D_0032B6EC = x;
+        }
+        if (i >= first) func_00121140((unsigned char *)line);
+        if (p == 0) break;
+        i++;
+        D_0032B6F0 += LINE_HEIGHT;
+        if (D_0032B6F0 > D_001E7D3C) break;
+    }
+    func_00137AB0();
+    func_00137090(left, top, right, bottom);
+#undef LINE_HEIGHT
 }
 
 void _func_00121990(int a0) {
