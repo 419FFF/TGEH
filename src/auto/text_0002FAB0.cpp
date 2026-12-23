@@ -30,6 +30,18 @@ static inline void set_mode_2FAB0(int *s, int mode) {
  s[0x6e]=mode;
  s[0x65]=D_00307DB4;
 }
+/* The frames an animation plays, at which speed. */
+struct AnimRange_2FAB0 { unsigned int start, end; int speed; };
+/* How far (0 to 1) a frame is into the range, and back. */
+static __forceinline float range_position_2FAB0(AnimRange_2FAB0 *range, float frame) {
+ float t = (frame - range->start) / (range->end - range->start);
+ if (t < 0.0f) return 0.0f;
+ if (t > 1.0f) return 1.0f;
+ return t;
+}
+static __forceinline float range_frame_2FAB0(AnimRange_2FAB0 *range, float t) {
+ return range->start + (range->end - range->start) * t;
+}
 extern unsigned int D_002EEA94;
 extern char D_001D3CC4;
 extern unsigned char D_001D2ACC,D_001D3E04,D_00307CF8;
@@ -250,8 +262,8 @@ void __cdecl _func_000303F0(int param_1, int *param_2)
 {
   int _func_0009CC90(...), _func_0002D030(...);
   float *f = (float *)param_2;
-  f[0x24] = D_002EE848 * 0.4f + 5.0f;
-  f[0x25] = D_002EE850 * 0.4f + 5.0f;
+  f[0x24] = D_002EE848 * 0.4f + 0.3f;
+  f[0x25] = D_002EE850 * 0.4f + 0.3f;
   char *t = (char *)_func_0009CC90(param_1, &D_001D3CC4);
   set_path_2FAB0((char *)param_2, *(Vec3_2FAB0 *)(param_1 + 0xf4), *(Vec3_2FAB0 *)(t + 0x54), 0.1f);
   param_2[0xc6] = 0;
