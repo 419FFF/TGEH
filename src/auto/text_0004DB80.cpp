@@ -78,6 +78,7 @@ extern void (*D_002EAF80)(int *);
 
 struct DropVec3 { float x, y, z; };
 struct DropVec4 { float x, y, z, w; };
+struct __declspec(align(16)) DropMatrix { DropVec4 row[4]; };
 struct DropHit { char unk0[0x48]; DropVec3 point; char unk54[4]; };
 struct DropTris { char data[0x96c]; int count; };
 struct DropMessage { char *from; char *to; DropVec3 pos; DropVec3 dir; };
@@ -90,9 +91,10 @@ void _func_0004DCE0(char *p)
   extern void (*D_002EAF80)(int *);
   extern char D_001D5054[], D_001D34CC[];
   int func_00110060(...), func_0012F7A0(...), func_001031C0(...), func_00103990(...), func_000F8F40(...);
-  int func_00069540(...), func_00011CB0(...), func_0012F120(...), func_0012FCF0(...);
+  int func_00069540(...), func_00011CB0(...), func_0012F120(...);
   int func_0012F610(...), vec3_sub(...), func_0012EE00(...), func_0012E650(...), func_000473B0(...);
   int func_00068DA0(...), func_0012F5B0(...), func_001105E0(...), func_001100A0(...), func_0012F4C0(...);
+  void func_0012FCF0(float *, float);
   void func_000A22B0(char *, int, float, float, float, float);
   void func_000A1D10(int, int, int, int, float, float);
   void func_000120B0(char *, float, int, int);
@@ -113,8 +115,8 @@ void _func_0004DCE0(char *p)
     DropVec4 a, b;
     func_00110060(*(int *)(p + 0x2c), m);
     func_00110060(*(int *)(g_player + 0x2c), playerMatrix);
-    *(DropVec3 *)&a = *(DropVec3 *)(p + 0xe8);
-    *(DropVec3 *)&b = *(DropVec3 *)(g_player + 0xe8);
+    COPY_VEC3(&a, p + 0xe8);
+    COPY_VEC3(&b, g_player + 0xe8);
     func_0012F7A0(&a, m);
     func_0012F7A0(&b, playerMatrix);
     b.y = 0.0f;
@@ -137,18 +139,18 @@ void _func_0004DCE0(char *p)
     DropHit hit;
     func_00110060(*(int *)(p + 0x2c), m);
     tris.count = func_00069540(&m[12], 500.0f, &tris, func_000F8F40(**(int **)(*(int *)(p + 0x2c) + 0x2c)));
-    *(DropVec3 *)&v = *(DropVec3 *)(p + 0xe8);
+    COPY_VEC3(&v, p + 0xe8);
     func_0012F7A0(&v, m);
-    *(DropVec3 *)&start = *(DropVec3 *)&v;
+    COPY_VEC3(&start, &v);
     v.y -= 200.0f;
-    *(DropVec3 *)&from = *(DropVec3 *)&v;
-    *(DropVec3 *)&to = *(DropVec3 *)&v;
+    COPY_VEC3(&from, &v);
+    COPY_VEC3(&to, &v);
     to.y -= 5000.0f;
     if (func_00069E60(&from, &to, &tris, &hit, 0))
     {
-      *(DropVec3 *)(q + 0x308) = hit.point;
+      COPY_VEC3(q + 0x308, &hit.point);
       func_00011CB0(q + 0x270, m);
-      *(DropVec3 *)(q + 0x2a0) = *(DropVec3 *)&start;
+      COPY_VEC3(q + 0x2a0, &start);
       *(float *)(q + 0x2f0) = 0.2618f;
       *(float *)(q + 0x304) = 0.0f;
       *(float *)(q + 0x2f4) = 0.0f;
@@ -195,22 +197,22 @@ void _func_0004DCE0(char *p)
     swing[14] = z;
     _func_0004DB80((int)p, (int)q);
     func_0012F120(m);
-    void func_0012FCF0(float *, float);
     func_0012FCF0(m, -(*(float *)(q + 0x314) - *(float *)(q + 0x318)));
     func_0012F610(&swing[12], m);
-    DropVec3 offset = *(DropVec3 *)&swing[12];
+    DropVec3 offset;
+    COPY_VEC3(&offset, &swing[12]);
     func_0012F7A0(&offset, q + 0x270);
-    DropVec3 *pos = (DropVec3 *)(p + 0xe8);
-    *(DropVec3 *)&v = *pos;
+    float *pos = (float *)(p + 0xe8);
+    COPY_VEC3(&v, p + 0xe8);
     vec3_sub(&start, q + 0x2a0, &offset);
     func_0012EA60(&start);
-    *(DropVec3 *)&swing[4] = *(DropVec3 *)&start;
+    COPY_VEC3(&swing[4], &start);
     func_0012EE00(&swing[0], &swing[4], &swing[8]);
     func_0012EA60(&swing[0]);
     func_0012E650(&swing[12], &v);
     func_0012F7A0(&swing[12], q + 0x270);
     func_000473B0(q + 0x2f0);
-    *(DropVec3 *)&a = *pos;
+    COPY_VEC3(&a, pos);
     axis.x = 0.0f;
     axis.y = 1.0f;
     axis.z = 0.0f;
@@ -232,11 +234,11 @@ void _func_0004DCE0(char *p)
         DropMessage msg;
         DropVec4 b;
         int matrix;
-        *(DropVec3 *)&b = *pos;
+        COPY_VEC3(&b, pos);
         msg.dir.x = msg.dir.y = msg.dir.z = 0.0f;
         func_001100A0(*(int *)(p + 0x2c), &matrix);
         func_0012F7A0(&b, matrix);
-        msg.pos = *(DropVec3 *)&b;
+        COPY_VEC3(&msg.pos, &b);
         msg.from = g_player;
         msg.to = p;
         D_002EAF80((int *)&msg);
@@ -256,9 +258,9 @@ void _func_0004DCE0(char *p)
       break;
     }
     *(char *)(p + 0x174) = 0;
-    int matrix;
-    func_001100A0(*(int *)(p + 0x2c), &matrix);
-    func_0012F4C0(q + 0x2b0, q + 0x270, matrix);
+    int matrix[2];
+    func_001100A0(*(int *)(p + 0x2c), matrix);
+    func_0012F4C0(q + 0x2b0, q + 0x270, matrix[0]);
     break;
   }
   case 3:
@@ -278,15 +280,15 @@ void _func_0004DCE0(char *p)
   case 4:
   {
     DropVec4 v;
-    int cell[4];
+    int cell[2];
     unsigned char *c;
     func_00110060(*(int *)(p + 0x2c), m);
     *(int *)q = 5;
-    *(DropVec3 *)(q + 0x148) = *(DropVec3 *)&m[4];
+    COPY_VEC3(q + 0x148, &m[4]);
     *(float *)(q + 0x15c) = _func_00047510(m[8], m[10]);
-    *(DropVec3 *)&v = *(DropVec3 *)(p + 0xe8);
+    COPY_VEC3(&v, p + 0xe8);
     func_0012F7A0(&v, m);
-    *(DropVec3 *)(q + 0x13c) = *(DropVec3 *)&v;
+    COPY_VEC3(q + 0x13c, &v);
     *(int *)(q + 4) = 2;
     _func_00056D50(p, (int *)(q + 4));
     _func_00106410(*(char **)(q + 0x258), &v.x, cell);
@@ -329,7 +331,7 @@ void _func_0004DCE0(char *p)
       if (D_002EAF80)
       {
         DropMessage msg;
-        msg.pos = *(DropVec3 *)damage;
+        COPY_VEC3(&msg.pos, damage);
         msg.dir.x = msg.dir.y = msg.dir.z = 0.0f;
         msg.from = *(char **)(p + 0x160);
         msg.to = p;
