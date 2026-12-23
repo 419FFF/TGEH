@@ -6,54 +6,52 @@ struct S_9D1A0_flags { unsigned char b0 : 1, b1 : 1, b2 : 1; };
 extern char D_0030C178[];
 
 
+struct ParamValue { float x, y, z, w; };
 void func_0009C8B0(int p, int q, float a, float b, float c, float d)
 {
- int func_0009C510(...), func_0009C590(...), func_0011B4F0(...);
- int func_001053E0(int,float);
- extern int D_00307D18;
- char x[512];
- unsigned i;
- unsigned n;
- int *s;
- int off;
- func_0009C510(q,x,x+256);
- if(!p)p=func_0009C590(x);
- s=*(int**)(p+28);
- n=0;i=0;
- if(i<*(unsigned short*)((char*)s+4)) {
- off=0;
- do {
- int cmp=func_0011B4F0(*(int*)((char*)s[2]+off),x+256);
- if(cmp==0) {
- char *field=(char*)s[2]+i*24;
- if(*(short*)(field+4)==3) {
- int *v=(int*)(D_0030C178+i*16);
- v[0]=*(int*)&a;v[1]=*(int*)&b;v[2]=*(int*)&c;v[3]=*(int*)&d;
- return;
- }
- switch(*(unsigned short*)(field+6)) {
- case 0: *(float*)(n*16+*(int*)(p+36))=a;return;
- case 1: {int val=func_001053E0(D_00307D18,a);*(int*)(n*16+*(int*)(p+36))=val;return;}
- case 2:
- n*=16;
- *(float*)(n+*(int*)(p+36))=a;
- *(float*)(*(int*)(p+36)+4+n)=b;
- *(float*)(*(int*)(p+36)+8+n)=b;
- *(float*)(*(int*)(p+36)+12+n)=b;
- return;
- case 3:
- n*=16;
- *(int*)(n+*(int*)(p+36))=*(int*)&a;
- *(int*)(*(int*)(p+36)+4+n)=*(int*)&b;
- *(float*)(*(int*)(p+36)+8+n)=c;
- return;
- }
- return;
- }
- if(*(short*)((char*)s[2]+off+4)==2)++n;
- ++i;off+=24;
- }while(i<*(unsigned short*)((char*)s+4));
- }
+    struct Param { int name; short kind; unsigned short type; int value[4]; };
+    struct Params { int unk0; unsigned short count; Param *list; };
+    int func_0009C510(...), func_0009C590(...), func_0011B4F0(...);
+    int func_001053E0(int, float);
+    extern int D_00307D18;
+    char object[256], name[256];
+
+    func_0009C510(q, object, name);
+    if (!p) p = func_0009C590(object);
+    Params *params = *(Params **)(p + 0x1c);
+    int n = 0;
+    for (unsigned int i = 0; i < params->count; i++) {
+        if (func_0011B4F0(params->list[i].name, name) == 0) {
+            if (params->list[i].kind == 3) {
+                ((int (*)[4])D_0030C178)[i][0] = *(int *)&a;
+                ((int (*)[4])D_0030C178)[i][1] = *(int *)&b;
+                ((int (*)[4])D_0030C178)[i][2] = *(int *)&c;
+                ((int (*)[4])D_0030C178)[i][3] = *(int *)&d;
+                return;
+            }
+            switch (params->list[i].type) {
+            case 0:
+                (*(float (**)[4])(p + 0x24))[n][0] = a;
+                return;
+            case 1:
+                (*(int (**)[4])(p + 0x24))[n][0] = func_001053E0(D_00307D18, a);
+                return;
+            case 2:
+                (*(float (**)[4])(p + 0x24))[n][0] = a;
+                (*(float (**)[4])(p + 0x24))[n][1] = b;
+                (*(float (**)[4])(p + 0x24))[n][2] = b;
+                (*(float (**)[4])(p + 0x24))[n][3] = b;
+                return;
+            case 3:
+                (*(int (**)[4])(p + 0x24))[n][0] = *(int *)&a;
+                (*(int (**)[4])(p + 0x24))[n][1] = *(int *)&b;
+                (*(float (**)[4])(p + 0x24))[n][2] = c;
+                return;
+            }
+            return;
+        }
+        if (params->list[i].kind == 2) n++;
+    }
 }
 #pragma optimize("", on)
 int func_0009CAA0(int p,int q) { int func_0009C510(...),func_0009C590(...),func_0011B4F0(...); char x[512]; int *s; int i; func_0009C510(q,x,x+256); if(!p)p=func_0009C590(x); s=*(int **)(p+28); i=0; if((unsigned)s[3]>0) { do { if(!func_0011B4F0(*(int *)((char *)s[4]+i*52),x+256)) return (int)((char *)s[4]+i*52); ++i; } while((unsigned)i<(unsigned)s[3]); } return 0; }
