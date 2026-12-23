@@ -109,25 +109,6 @@ static __forceinline float LargestScale(const ParticleVec *v)
     return 1.0f / a.y;
   return 1.0f / a.z;
 }
-/* Scales a vector so that its largest component is 1. */
-static __forceinline float ScaleToLargest(ParticleVec *v)
-{
-  ParticleVec a;
-  float s;
-  a.x = v->x > 0.0f ? v->x : -v->x;
-  a.y = v->y > 0.0f ? v->y : -v->y;
-  a.z = v->z > 0.0f ? v->z : -v->z;
-  if (a.x > a.y && a.x > a.z)
-    s = 1.0f / a.x;
-  else if (a.y > a.x && a.y > a.z)
-    s = 1.0f / a.y;
-  else
-    s = 1.0f / a.z;
-  v->x *= s;
-  v->y *= s;
-  v->z *= s;
-  return s;
-}
 
 #pragma optimize("y", on)
 
