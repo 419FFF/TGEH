@@ -293,6 +293,7 @@ static __declspec(noinline) int func_0013D400(char *indices, unsigned int triang
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
 /* Reorders the triangles of a mesh. */
+#define REORDER(tris, order, n) func_0013D500(tris, order, n)
 static __declspec(noinline) void func_0013D500(unsigned short *tris, unsigned int *order, unsigned int n)
 {
   int func_00116A90(...);
@@ -413,7 +414,7 @@ void func_0013D7B0(int param_1, int param_2)
   char func_00132F90(unsigned char);
   Mesh *mesh = (Mesh *) param_1;
   Skin *skin = (Skin *) param_2;
-  unsigned int triCount = 0, count = 0, group = 0, i;
+  unsigned int triCount, count, group = 0, i;
   char *indices;
   unsigned char *weights;
   unsigned int *order;
@@ -431,6 +432,7 @@ void func_0013D7B0(int param_1, int param_2)
   memset(used, 0, triCount);
   func_0013D1A0(indices, weights, (float *) skin->weights, skin->boneCount, skin->vertexCount);
 
+  count = 0;
   while (count < triCount)
   {
     char set[0x42];
@@ -476,9 +478,9 @@ void func_0013D7B0(int param_1, int param_2)
   for (i = 0; i < skin->vertexCount; i++)
   {
     unsigned char weight = weights[i * 4];
-    vertices[i].unk0 = 0;
-    vertices[i].rest = 255 - weight;
     vertices[i].weight = weight;
+    vertices[i].rest = 255 - weight;
+    vertices[i].unk0 = 0;
     vertices[i].unk3 = 0;
     vertices[i].bones[0] = func_00132F90(indices[i * 4]);
     vertices[i].bones[1] = func_00132F90(indices[i * 4 + 1]);
