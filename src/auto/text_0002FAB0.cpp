@@ -485,6 +485,7 @@ static __forceinline void slide_update(int param_1, int *param_2)
         if (PAD307D0(D_00313A68).pressed)
             param_2[0] = 0x18;
     }
+    if (V & 256) return;
     memset(&query, 0, sizeof(query));
     if (V & 8) {
         query.x = D_002EE848 * 0.4f + 5.0f;
