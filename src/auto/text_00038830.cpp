@@ -27,6 +27,82 @@ void func_00038830(int param_1, int param_2)
   func_00110330(r, 1);
 }
 
+struct Vec2H { float x, y; };
+struct Vec3H { float x, y, z; };
+struct __declspec(align(16)) MatrixH { float m[16]; };
+struct ContactH { int v[16]; };
+struct AnimH { int start, end; float speed; };
+struct ButtonH { float value; char pad04[0xc]; short pressed; char pad12[6]; };
+struct PadH { char pad00[0x10]; ButtonH *buttons; };
+struct HeroH { char pad00[0x2c]; int frame; char pad30[4]; float height; char pad38[0x2c]; char anim[4]; };
+struct HeroStateH {
+  int state;
+  char pad004[0xc];
+  MatrixH matrix;
+  MatrixH previous;
+  char pad090[8];
+  Vec3H velocity;
+  char pad0a4[0xc];
+  Vec3H input;
+  Vec3H boxMin;
+  Vec3H boxMax;
+  char pad0d4[0xcf];
+  char interacting;
+  char pad1a4[2];
+  char pushing;
+  char pad1a7;
+  char bounced;
+  char pad1a9;
+  char moved;
+  char pad1ab[5];
+  float ledgeHeight;
+  char pad1b4[8];
+  int landed;
+  char pad1c0[0x34];
+  float delay;
+  int unk1f8;
+  char pad1fc[0x114];
+  int step;
+  float speed;
+  int unk318;
+  int prop;
+  char pad320[0x26];
+  char unk346;
+  char unk347;
+  char pad348[0xc8];
+  union {
+    char side;
+    int mode;
+    float time;
+    struct { int pad; float height; } wall;
+    MatrixH matrix410;
+  };
+};
+struct MoveH {
+  unsigned int flags;
+  Vec3H delta;
+  float unk10;
+  float slopeX, slopeZ;
+  Vec3H boxMin;
+  Vec3H boxMax;
+  char pad34[0xc];
+  unsigned int result;
+  char pad44[0xc];
+  MatrixH matrix;
+  float stepHeight, wallHeight, ledgeHeight;
+  char pad9c[0xc];
+  ContactH contact;
+  int unke8;
+  int unkec;
+  char padf0[0x44];
+  int unk134;
+  int unk138;
+  char pad13c[0x10];
+  void *list;
+  char pad150[0x10];
+};
+inline void copy_vec3h(Vec3H *to, const Vec3H *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
+
 void func_00038900(int param_1, int *p) {
 int func_0002F450(...); int func_00131220(...);
 extern float D_001E461C, D_001D2808, D_001D27B8, D_001D314C, D_001E3A8C, D_001D3B20;
