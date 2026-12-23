@@ -871,9 +871,11 @@
         colors[0][2] = 210 / 255.0f;
         colors[1][2] = 90 / 255.0f;
         colors[2][2] = 90 / 255.0f;
+        ALPHA
       } else {
         colors[0][2] = 190 / 255.0f;
         colors[1][2] = colors[2][2] = 100 / 255.0f;
+        ALPHA
       }
       break;
     }
