@@ -809,7 +809,7 @@ void _func_000A42E0(int param_1) {
             color[3] = 0;
             if (!(step * (5.0f / 3.0f) >= D_00311674)) color[3] = 0.5f;
             hud_vertex(0, 0, D_001E4654, color);
-            float angle = step * D_001D27D4 * FBITS(0x3c8efa35u);
+            float angle = step * 6.0f * FBITS(0x3c8efa35u);
             float x = func_00131230(angle);
             float y = func_00131250(angle);
             hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
