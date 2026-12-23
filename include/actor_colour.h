@@ -35,6 +35,5 @@ static __declspec(noinline) void func_000204F0(int p)
   q[8] = 0x3f800000;
   q[9] = 0;
 }
-#pragma code_seg(pop)
 
 #endif
