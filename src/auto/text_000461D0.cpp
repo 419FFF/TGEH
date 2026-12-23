@@ -12,6 +12,15 @@ void func_00058B80(int, float, void *);
 void func_00059630(int, float, void *);
 int func_00106830(...);
 
+struct Point { float x, y; };
+struct Grid {
+  int unk0[2], size, unkC[2], x, z;
+  __forceinline void ToWorld(int *cell, int *world) { world[0] = cell[0] + x; world[1] = cell[1] + z; }
+  __forceinline void Locate(float *point, int *cell) { func_00106AC0(this, point, cell); }
+  __forceinline void Center(int *cell, float *point) { int func_00106210(...); func_00106210(this, cell, point); }
+};
+struct Path { char active; Grid grid; int unk20[2]; int map; };
+
 int func_000461D0(char *param_1, int *param_2)
 {
   int func_00106AC0(...);
@@ -200,29 +209,31 @@ int func_00046730(char *self, float *target)
   char *cells;
   float nearest;
   float radius;
-  float scale;
+  float delta;
   int cell[2];
   float point[2];
   float chosen[3];
 
   if (!*self)
     return 3;
-  scale = *(int *)(self + 0xc) * *(float *)(*(int *)(self + 8) + 0x74) * 0.5f;
-  radius = (func_00131760() + 1.0f) * scale * 0.5f;
-  cells = *(char **)(*(int *)(self + 0x28) + 4);
+  const float &scale = *(int *)(self + 0xc) * *(float *)(*(int *)(self + 8) + 0x74) * 0.5f;
+  const float &roll = func_00131760() + 1.0f;
   nearest = 3.4028235e+38f;
-  best = -1;
+  radius = roll * scale * 0.5f;
+  cells = *(char **)(*(int *)(self + 0x28) + 4);
   index = 0;
+  best = -1;
   for (row = 0; row != *(int *)(self + 0xc); row++) {
     for (col = 0; col != *(int *)(self + 0xc); col++) {
       if ((cells[2] & 0x50) == 0x50) {
-        float dx, dz, delta;
         cell[0] = col;
         cell[1] = row;
         func_00106210(self + 4, cell, point);
-        dx = point[0] - target[0];
-        dz = point[1] - target[2];
-        delta = radius - func_00131220(dx * dx + dz * dz);
+        double dz = point[1] - target[2];
+        double dx = point[0] - target[0];
+        float squared = (float)(dx * dx + dz * dz);
+        const float &distance = ((float (*)(int))func_00131220)(*(int *)&squared);
+        delta = radius - distance;
         if (func_00131210(delta) < nearest) {
           nearest = func_00131210(delta);
           best = index;
@@ -353,113 +364,79 @@ int func_00046900(char *param_1, int *param_2, int *param_3, float param_4)
 }
 #pragma optimize("y", off)
 
-#pragma optimize("y", off)
-int __cdecl func_00046C10(char *param_1, float *param_2, float *param_3)
+#pragma optimize("y", on)
+int __cdecl func_00046C10(char *self, float *from, float *to)
 {
-  int func_00106AC0(...);
-  float func_0012EA00(float *);
-  extern float D_001D4DF4;
-  void func_000139C0(float *, float);
-  extern float D_001D3330;
+  struct Point { float x, y; };
+  struct Grid {
+    int unk0[2], size, unkC[2], x, z;
+    __forceinline void ToWorld(int *cell, int *world) { world[0] = cell[0] + x; world[1] = cell[1] + z; }
+    __forceinline void Locate(float *point, int *cell) { func_00106AC0(this, point, cell); }
+    __forceinline void Center(int *cell, float *point) { int func_00106210(...); func_00106210(this, cell, point); }
+  };
+  struct Path { char active; Grid grid; int unk20[2]; int map; };
+  float func_0012EA00(Point *);
+  void func_000139C0(Point *, float);
   char func_00045A10(...);
-  int func_00106210(...);
-  int func_00026F50(...);
-  int func_00026EA0(...);
-  float fVar1;
-  double dVar1;
-  char cVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int uVar5;
-  float *pfVar6;
-  int local_bc;
-  int local_b8;
-  float local_b4;
-  float local_b0;
-  float local_ac;
-  int local_a8;
-  int local_a4;
-  int local_a0;
-  float local_9c[3];
-  int local_90;
-  int local_8c;
-  int local_88;
-  int local_84;
-  float local_80;
-  float local_7c;
-  float local_78[29];
+#define path ((Path *)self)
+  Point dirs[15];
+  int start[2], cell[2], world[2];
+  float target[3], pos[3];
+  int index;
 
-  if (*param_1 == '\0') {
+  if (*self == '\0')
     return 3;
-  }
-  func_00106AC0(param_1 + 4, param_2, &local_90);
-  if (local_90 >= 0 && local_90 < *(int *)(param_1 + 0xc) && local_8c >= 0 && local_8c < *(int *)(param_1 + 0xc)) {
-    local_80 = (float)((double)*param_3 - (double)*param_2);
-    local_7c = (float)((double)param_3[2] - (double)param_2[2]);
-    func_0012EA00(&local_80);
-    iVar3 = 0;
-    pfVar6 = local_78;
-    do {
-      iVar3 = iVar3 + 1;
-      *(int *)pfVar6 = *(int *)&local_80;
-      fVar1 = (float)((double)iVar3 * D_001D4DF4);
-      *(int *)(pfVar6 + 1) = *(int *)&local_7c;
-      *(int *)(pfVar6 + 2) = *(int *)&local_80;
-      *(int *)(pfVar6 + 3) = *(int *)&local_7c;
-      func_000139C0(pfVar6, -fVar1);
-      func_000139C0(pfVar6 + 2, fVar1);
-      pfVar6 = pfVar6 + 4;
-    } while (iVar3 != 3);
-    pfVar6 = &local_7c;
-    local_b8 = 0;
-    do {
-      local_bc = 4;
-      do {
-        local_a0 = local_bc + 1;
-        *(int *)&local_9c[1] = 0;
-        dVar1 = (double)local_a0 * *(float *)(*(int *)(param_1 + 8) + 0x74) * D_001D3330;
-        local_9c[0] = (float)(dVar1 * pfVar6[-1] + *param_3);
-        local_9c[2] = (float)(dVar1 * *pfVar6 + param_3[2]);
-        func_00106AC0(param_1 + 4, local_9c, &local_a8);
-        if (local_a8 >= 0 && local_a8 < *(int *)(param_1 + 0xc) && local_a4 >= 0 && local_a4 < *(int *)(param_1 + 0xc)) {
-          iVar3 = *(int *)(param_1 + 0xc);
-          uVar4 = iVar3 * local_a4 + local_a8;
-          if ((*(unsigned char *)(*(int *)(*(int *)(param_1 + 0x28) + 4) + 2 + uVar4 * 4) & 0x50) == 0x50
-              && uVar4 != *(unsigned short *)(*(int *)(param_1 + 0x28) + 0xc)) {
-            local_88 = *(int *)(param_1 + 0x18) + local_a8;
-            local_84 = *(int *)(param_1 + 0x1c) + local_a4;
-            cVar2 = func_00045A10(*(int *)(param_1 + 8), &local_88);
-            if (cVar2 == '\0') {
-              *(int *)&local_b0 = *(int *)(param_3 + 1);
-              *(int *)&local_b4 = *(int *)&local_9c[0];
-              *(int *)&local_ac = *(int *)&local_9c[2];
+  path->grid.Locate(from, start);
+  if (start[0] >= 0 && start[0] < path->grid.size && start[1] >= 0 && start[1] < path->grid.size) {
+    dirs[0].x = to[0] - from[0];
+    dirs[0].y = to[2] - from[2];
+    func_0012EA00(dirs);
+    for (int i = 0; i != 3; i++) {
+      float angle = (i + 1) * 0.5235988f;
+      dirs[i * 2 + 1].x = dirs[0].x;
+      dirs[i * 2 + 1].y = dirs[0].y;
+      *(int *)&dirs[i * 2 + 2].x = *(int *)&dirs[0].x;
+      *(int *)&dirs[i * 2 + 2].y = *(int *)&dirs[0].y;
+      func_000139C0(&dirs[i * 2 + 1], -angle);
+      func_000139C0(&dirs[i * 2 + 2], angle);
+    }
+    for (int k = 0; k != 15; k++) {
+      for (int j = 4; j != -1; j--) {
+        float distance = (j + 1) * *(float *)(path->grid.unk0[1] + 0x74) * 0.6f;
+        target[0] = distance * dirs[k].x + to[0];
+        target[1] = 0.0f;
+        target[2] = distance * dirs[k].y + to[2];
+        path->grid.Locate(target, cell);
+        if (cell[0] >= 0 && cell[0] < path->grid.size && cell[1] >= 0 && cell[1] < path->grid.size) {
+          index = path->grid.size * cell[1] + cell[0];
+          if ((*(unsigned char *)(*(int *)(path->map + 4) + index * 4 + 2) & 0x50) == 0x50
+              && index != *(unsigned short *)(path->map + 0xc)) {
+            path->grid.ToWorld(cell, world);
+            if (func_00045A10(path->grid.unk0[1], world)) {
+              path->grid.Center(cell, pos);
+              pos[2] = pos[1];
+              pos[1] = to[1];
             } else {
-              func_00106210(param_1 + 4, &local_a8, &local_b4);
-              *(int *)&local_ac = *(int *)&local_b0;
-              *(int *)&local_b0 = *(int *)(param_3 + 1);
+              pos[1] = to[1];
+              pos[0] = target[0];
+              pos[2] = target[2];
             }
-            if (uVar4 != 0xffffffff) {
-              uVar5 = func_00026F50(*(int *)(param_1 + 0x28), uVar4, param_1 + 0x118, 300);
-              uVar5 = func_00026EA0(*(int *)(param_1 + 0x28), param_1 + 0x118, uVar5);
-              *(int *)(param_1 + 0x5c8) = uVar5;
-              *(int *)(param_1 + 0x5dc) = *(int *)&local_ac;
-              *(int *)(param_1 + 0x5d4) = *(int *)&local_b4;
-              return 0;
-            }
+            if (index != -1)
+              goto found;
           }
         }
-        local_bc = local_bc + -1;
-      } while (local_bc != -1);
-      local_b8 = local_b8 + 1;
-      pfVar6 = pfVar6 + 2;
-      if (local_b8 == 0xf) {
-        return 2;
       }
-    } while (true);
+    }
+    return 2;
+found:
+    int count = func_00026F50(path->map, index, self + 0x118, 300);
+    *(int *)(self + 0x5c8) = func_00026EA0(path->map, self + 0x118, count);
+    *(float *)(self + 0x5d4) = pos[0];
+    *(float *)(self + 0x5dc) = pos[2];
+    return 0;
   }
   return 1;
 }
-#pragma optimize("y", on)
 longdouble func_0012E910(float*);
 void func_0012EA00(float*);
 extern float D_001D27B0;
