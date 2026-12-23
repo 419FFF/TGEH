@@ -250,8 +250,8 @@ void __cdecl _func_000303F0(int param_1, int *param_2)
 {
   int _func_0009CC90(...), _func_0002D030(...);
   float *f = (float *)param_2;
-  f[0x24] = D_002EE848 * 0.4f + 5.0f;
-  f[0x25] = D_002EE850 * 0.4f + 5.0f;
+  f[0x24] = D_002EE848 * 0.4f + 0.3f;
+  f[0x25] = D_002EE850 * 0.4f + 0.3f;
   char *t = (char *)_func_0009CC90(param_1, &D_001D3CC4);
   set_path_2FAB0((char *)param_2, *(Vec3_2FAB0 *)(param_1 + 0xf4), *(Vec3_2FAB0 *)(t + 0x54), 0.1f);
   param_2[0xc6] = 0;
@@ -419,6 +419,100 @@ void func_000307D0(int param_1, undefined4 *param_2)
   }
   D_003080FC = local_84;
   return;
+}
+
+/* The movement query func_0006D7A0 fills in. */
+__declspec(align(16)) struct MoveQuery307D0 {
+    int flags;
+    int unk4;
+    int unk8;
+    int unkC;
+    float height;
+    float x;
+    float z;
+    int unk1C[9];
+    unsigned int result;
+    int unk44[25];
+    struct Matrix { int m[16]; } matrix;
+    int groundE8;
+    char *groundEC;
+    int unkF0[28];
+};
+struct Button307D0 { float value; int unk4[3]; short pressed; short unk12; int unk14; };
+
+template <int V>
+static __forceinline void slide_update(int param_1, int *param_2)
+{
+    extern int D_00307D08;
+    extern int D_00313AF8, D_00313B34, D_00313AD0, D_00313A68;
+    extern int D_00307DF8;
+    extern undefined D_001D3E34, D_001D3E28;
+    extern float D_001E461C;
+    extern int D_00307DD8;
+    extern char *D_003080FC;
+    extern undefined D_003080B8;
+    int func_000F9C00(...);
+    int func_000A2370(...);
+    int func_0002D450(...);
+    int func_0006D7A0(...);
+    struct { float x, y, z; } stick;
+    MoveQuery307D0 query;
+#define PAD307D0(i) ((*(Button307D0 **)(D_00307D08 + 0x10))[i])
+
+    if (PAD307D0(D_00313AF8).pressed)
+        func_000F9C00(D_00307DF8, &D_001D3E34);
+    stick.x = PAD307D0(D_00313B34).value;
+    stick.z = PAD307D0(D_00313AD0).value;
+    if (V & 1)
+        *(float *)&param_2[0xc4] = D_001E461C + *(float *)&param_2[0xc4];
+    else
+        *(float *)&param_2[0xc4] += D_001E461C;
+    if (*(float *)&param_2[0xc4] > 0.2f) {
+        if (!func_000A2370(param_1 + 0x64) || ((V & 2) ? 0.0f != stick.x || 0.0f != stick.z : stick.x != 0.0f || stick.z != 0.0f)) {
+            param_2[0] = 2;
+            if (V & 4)
+                *(float *)&param_2[0x27] = 0.0f;
+            else
+                param_2[0x27] = 0;
+            func_0002D450(&D_001D3E28);
+        }
+        if (PAD307D0(D_00313AF8).pressed) {
+            param_2[0] = 4;
+            *(float *)&param_2[0x104] = 1.0f;
+            *((char *)param_2 + 0x346) = 0;
+            *((char *)param_2 + 0x347) = 0;
+        }
+        if (PAD307D0(D_00313A68).pressed)
+            param_2[0] = 0x18;
+    }
+    memset(&query, 0, sizeof(query));
+    if (V & 8) {
+        query.unk8 = 0;
+        query.x = D_002EE848 * 0.4f + 5.0f;
+        query.z = D_002EE850 * 0.4f + 5.0f;
+        query.flags = 0x19;
+        query.height = 30.0f;
+    } else {
+        query.flags = 0x19;
+        if (V & 16)
+            *(float *)&query.unk8 = 0.0f;
+        else
+            query.unk8 = 0;
+        query.height = 30.0f;
+        query.x = D_002EE848 * 0.4f + 5.0f;
+        query.z = D_002EE850 * 0.4f + 5.0f;
+    }
+    func_0006D7A0(param_1, param_2 + 4, &query);
+    if (!(query.result & 0x102))
+        param_2[0] = 2;
+    D_00307DD8 = query.groundE8;
+    if (V & 32) {
+        int i;
+        for (i = 0; i < 16; i++)
+            ((int *)&D_003080B8)[i] = query.matrix.m[i];
+    } else
+        *(MoveQuery307D0::Matrix *)&D_003080B8 = query.matrix;
+    D_003080FC = query.groundEC;
 }
 
 void func_000309B0(int a, char *b, float c)
