@@ -63,6 +63,123 @@ void func_00137A20();
 void func_00137A70(float *);
 extern float D_00332738, D_0033273C, D_00332740;
 
+/* The HUD's panels: state, slide position and time left are the _D_ globals above. */
+extern volatile int D_00312470[];
+extern float D_00312080[];
+extern unsigned D_003116A0, D_003119DC[], D_00311B30[];
+extern int D_003119C0[], D_003119F8[], D_00311A14[], D_00311D00[];
+extern float D_00311710[], D_00311B40[], D_00311BB0[], D_00311C20[], D_00311C90[];
+extern float D_001D27B4, D_001D27AC, D_001D3F8C, D_001D75F8, D_001D54E4, D_001D2A14, D_001D32C8, D_001D3F88;
+extern float D_001D28E4, D_001D2E24, D_001D313C, D_001D31C8, D_001D37AC, D_001D27D4, D_001D4270, D_001D2A2C;
+extern char D_001D75F4[], D_001D2E30[], D_001D75DC[], D_001D75E4[];
+extern char D_002EB02E, D_003128A0, D_003127A4, D_00311DD8, D_00312824, D_00312584;
+extern int D_002EEC00, D_00313AB8;
+extern float D_00312620[], D_00312624, D_00312628, D_0031262C, D_00312680, D_00312640[], D_00312654, D_00312668;
+extern int D_00312690, D_00312630, D_00312610;
+extern float D_00311D40[], D_00311D44, D_00311D48, D_00311D4C, D_00311D60[], D_00311DA0;
+extern int D_00311D50, D_00311DB0, D_00311D30;
+extern float D_00311E70[], D_00311E74, D_00311E78, D_00311E7C, D_00311E90[], D_00311ED0;
+extern int D_00311E80, D_00311EE0, D_00311E60;
+extern float D_00311F00[], D_00311F04, D_00311F08, D_00311F0C, D_00311F20[], D_00311F60;
+extern int D_00311F10, D_00311F70;
+extern int D_00312730, D_003126D0;
+extern float D_00312720, D_00312740, D_001D27FC, D_001D27EC;
+extern char *D_00307CFC, *D_00313B60;
+extern int D_00311660, D_00311600;
+extern float D_00311650;
+extern float D_003127B0[], D_003127B4, D_003127B8, D_003127BC, D_003127D0[], D_00312810;
+extern int D_003127C0, D_003127A8;
+extern char D_00312750[];
+extern float D_00311DE0[], D_00311DE4, D_00311DE8, D_00311DEC, D_00311E00[], D_00311E40, D_00311E50, D_00311E54;
+extern int D_00311DF0, D_00311DD0, D_00311DD4;
+extern float D_00312830[], D_00312834, D_00312838, D_0031283C, D_00312850[], D_00312890;
+extern int D_00312840, D_00312820;
+extern float D_00312590[], D_00312594, D_00312598, D_0031259C, D_003125B0[], D_003125F0;
+extern int D_003125A0, D_00312580;
+extern float D_00311AA0, D_00311A40[], D_00311A60[];
+extern float D_003126B0, D_003126B4, D_003126B8, D_003126BC;
+extern int D_00311684, D_00311688, D_0031168C, D_00311690;
+extern float D_00311674, D_001E4654;
+
+void func_000A2620(float *);
+void func_000A26C0(float *);
+void func_000845F0(float,float,float,float,float,float,float,int,void *,int);
+void func_000A25C0(float);
+void func_000A2560(float);
+void func_00120E50(float,float);
+void func_00121990(char *,...);
+void func_00011130(float*,float*,float*,float*,float*);
+float func_00095C80(float);
+void func_0012F120(float*);
+void func_00120E00(int);
+void func_00120F60(float);
+void func_00120F70(float);
+void func_00120F80(float,float);
+void func_00120E70(float,float,float,float);
+void func_00120ED0(int,int);
+void func_00120EA0(int,int,int,int);
+unsigned char func_000B5650(int);
+void func_00130620(float *, float *, float *, int);
+void func_001105E0(int, float *, int);
+void func_00110000(int);
+int func_00110300(int, char *, int);
+void func_0012F5B0(float *, float *, float *);
+void func_00095A30(int);
+void func_000A30A0(char *, int);
+void func_000A31E0();
+void func_00137AB0();
+void func_00084390();
+float func_00131230(float);
+float func_00131250(float);
+void __stdcall func_0014E4A0(int,int,int,int,float,int);
+
+/* Turns an icon: a third of a turn each second. */
+#define HUD_TURN(angle)                                    \
+    angle += dt * (1.0f / 3.0f);                           \
+    if (angle > _D_001D27B0) angle -= _D_001D27B0;
+
+/* A panel sliding in (state 2): it then stays for `time`. */
+#define HUD_SLIDE_IN(state, slide, offset, width, stay)    \
+    slide -= dt * 5.0f;                                    \
+    offset = width*slide;                                  \
+    if (slide <= _D_001D27B8) {                            \
+        slide = 0;                                         \
+        state = 1;                                         \
+        offset = 0;                                        \
+        stay                                               \
+    }
+
+/* A panel sliding out (state 3). */
+#define HUD_SLIDE_OUT(state, slide, offset, width, end)    \
+    slide += dt * 5.0f;                                    \
+    offset = width*slide;                                  \
+    if (slide >= _D_001D27B0) {                            \
+        slide = 1;                                         \
+        state = 0;                                         \
+        end                                                \
+    }
+
+/* A panel that's in (state 1) leaves when its time is over. */
+#define HUD_STAY(state, left)                              \
+    left -= dt;                                            \
+    if (left <= _D_001D27B8) state = 3;
+
+/* The font settings of the HUD's numbers. */
+#define HUD_FONT(align)                                    \
+    func_00120E00(D_00313AB8);                             \
+    func_00120F60(1);                                      \
+    func_00120F70(1);                                      \
+    func_00120F80(1, 1);                                   \
+    func_00120E70(1, 1, 1, 1);                             \
+    func_00120ED0(4, 5);                                   \
+    func_00120EA0(align, 1, 1, 0);
+
+#define COPY_MATRIX(d, s)                                                  \
+    d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3];                    \
+    d[4] = s[4]; d[5] = s[5]; d[6] = s[6]; d[7] = s[7];                    \
+    d[8] = s[8]; d[9] = s[9]; d[10] = s[10]; d[11] = s[11];                \
+    d[12] = s[12]; d[13] = s[13]; d[14] = s[14]; d[15] = s[15];
+
 /* Turns an icon's matrix to the angle that follows it. */
 void func_0012FE20(float *,float,float,float);
 static inline void hud_spin(float *mtx) {
