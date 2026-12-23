@@ -144,9 +144,9 @@ int func_0013E469(char*, const char*, ...);
 /* The state asking about save slot i's missing file, unless that was asked already. */
 #define SLOT_MISSING(i)                                     \
     switch (i) {                                            \
-    case 0: if (D_00313B9C != 0) D_00313DAC = 0x190; break; \
-    case 1: if (D_00313BA0 != 0) D_00313DAC = 0x191; break; \
     case 2: if (D_00313BA4 != 0) D_00313DAC = 0x192; break; \
+    case 1: if (D_00313BA0 != 0) D_00313DAC = 0x191; break; \
+    case 0: if (D_00313B9C != 0) D_00313DAC = 0x190; break; \
     }
 
 /* The states' own locals. */
