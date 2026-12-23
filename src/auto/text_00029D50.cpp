@@ -23,7 +23,7 @@ void func_00029D50(int param_1)
   int anim_play(...);
   int iVar2;
   int iVar5;
-  int uVar6;
+  unsigned int uVar6;
   int iVar7;
   int local_64;
   int local_60;
@@ -35,16 +35,15 @@ void func_00029D50(int param_1)
   iVar7 = *(int *)(iVar2 + 200);
   uVar3 = **(int **)(*(int *)(param_1 + 0x2c) + 0x2c);
   func_00110060(*(int *)(param_1 + 0x2c), &local_50);
-  uVar6 = 0;
-  func_00110330(*(int *)(param_1 + 0x2c), uVar6);
+  func_00110330(*(int *)(param_1 + 0x2c), 0);
   iVar5 = *(int *)(param_1 + 0x2c);
   if (*(unsigned char *)(iVar5 + 0x22) == D_003268B0) {
     local_60 = *(int *)(iVar5 + 0x124);
   }
   else {
     int p = *(int *)(iVar5 + 0x28);
-    local_60 = uVar6;
-    while (p != uVar6) {
+    local_60 = 0;
+    while (p != 0) {
       if (*(unsigned char *)(*(int *)p + 0x22) == D_003268B0) {
         local_60 = *(int *)(*(int *)p + 0x124);
         break;
@@ -54,6 +53,7 @@ void func_00029D50(int param_1)
   }
   local_64 = 0xff;
   local_5c = -1.0f;
+  uVar6 = 0;
   if ((unsigned)uVar6 < *(unsigned short *)(iVar7 + 0x2e)) {
     iVar5 = iVar7 + 0x34;
     do {
