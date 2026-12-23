@@ -381,6 +381,26 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
         if (trips.state != 0 && _D_003080AC == 3) { _func_000688D0(); return; }
         if (trips.state == 0 && _D_003080AC == 3) { _func_000688D0(); return; }
+    } else if (C == 0x40011) {
+        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
+        if (trips.state == 1) { if (_D_003080AC == 3) { _func_000688D0(); return; } }
+        else if (_D_003080AC == 3) { _func_000688D0(); return; }
+    } else if (C == 0x40012) {
+        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
+        if (trips.state) { }
+        if (_D_003080AC == 3) { _func_000688D0(); return; }
+    } else if (C == 0x40013) {
+        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
+        if (trips.state) shown = 1; else shown = 1;
+        if (_D_003080AC == 3) { _func_000688D0(); return; }
+    } else if (C == 0x40014) {
+        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
+        if (trips.state == 1) shown = 0; else shown = 1;
+        if (_D_003080AC == 3) { _func_000688D0(); return; }
+    } else if (C == 0x40015) {
+        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
+        switch (trips.state) { case 1: if (_D_00311680) break; break; case 2: break; case 3: break; }
+        if (_D_003080AC == 3) { _func_000688D0(); return; }
     } else if (C == 0x40004) {
         if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
         if (_D_003080AC == 3) {
@@ -826,5 +846,5 @@ template <int C> static __forceinline void hud_draw(int param_1) {
 
 #pragma optimize("gt", on)
 void _func_000A42E0(int param_1) {
-    hud_draw<0x40000>(param_1);
+    hud_draw<0x40007>(param_1);
 }
