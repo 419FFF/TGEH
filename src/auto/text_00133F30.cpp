@@ -465,7 +465,7 @@ static __forceinline void ApplyMaterial(S_00133F30 *p)
   RtlLeaveCriticalSection(&_D_003326AC);
 }
 
-void _func_00133F30(S_00133F30 *p)
+static void OldApplyMaterial(S_00133F30 *p)
 {
   volatile unsigned int n;
   char new_var2;
