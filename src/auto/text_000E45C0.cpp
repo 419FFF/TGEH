@@ -38,6 +38,7 @@ struct ShowE5 {
     int wait;
     char pade40[0x40];
     MtxE5 grip;
+    int padec0;
     int bone;
     int openFrame;
     int closedFrame;
