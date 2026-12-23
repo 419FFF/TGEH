@@ -830,6 +830,11 @@
 #if !B(24) && !B(25)
     float colors[3][4];
 #endif
+#if B(30)
+#define ALPHA colors[0][3] = 1.0f; colors[1][3] = 1.0f; colors[2][3] = 1.0f;
+#else
+#define ALPHA
+#endif
 #define RGB(i, r, g, b) colors[i][0] = r; colors[i][1] = g; colors[i][2] = b;
 #define BRG(i, r, g, b) colors[i][2] = b; colors[i][0] = r; colors[i][1] = g;
 #if B(17)
