@@ -1329,8 +1329,9 @@ static __forceinline void Row(XmModule *mod)
       {
         int offset[2];
         offset[1] = smp->finetune / 2;
-        offset[0] = -(chan->realNote << 6);
-        chan->basePeriod = offset[0] - offset[1] + 0x1e00;
+        offset[0] = -chan->realNote * 64;
+        chan->basePeriod = 0x1e00;
+        chan->basePeriod += offset[0] - offset[1];
       }
       else
       {
