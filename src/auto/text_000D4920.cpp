@@ -23,8 +23,8 @@ static __forceinline void AttachHead(TalkingHead *head, SceneObject *object)
     float v[4];
     func_00110060(object->root, head->matrix);
     func_0012F730(v, (int)object->pos, head->matrix);
-    head->origin = *(Vec_D54E0 *)v;
-    head->pos = head->origin;
+    head->pos = head->origin = *(Vec_D54E0 *)v;
+    func_000D51E0((int)head->matrix, (int)head->object);
 }
 extern int D_0031B900, D_0031B910, D_0031B950, D_0031B954, D_0031B958, D_0031B9A4, D_0031B9A8, D_0031B9AC;
 extern int D_0031B864, D_0031B860, D_0031B8A0, D_0031B8A4, D_0031B8A8, D_0031B8F4, D_0031B8F8, D_0031B8FC, D_0031B8F0;
@@ -267,7 +267,8 @@ void func_000D5450(int param_1, float *param_2)
 
 void func_000D54E0(int p, int a, int b) {
  int func_0009CBE0(...),func_00110300(...);
- TalkingHead *brain=(TalkingHead *)&D_0031B910, *pinky=(TalkingHead *)&D_0031B860;
+ TalkingHead *brain=(TalkingHead *)&D_0031B910;
+ TalkingHead *pinky=(TalkingHead *)&D_0031B860;
  char name[256];
  brain->state=b;
  pinky->state=a;
