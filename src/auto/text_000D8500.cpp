@@ -41,6 +41,36 @@ static __forceinline void dig_retile(DigRoom *room, char x, char y)
     }
 }
 
+static __forceinline bool dig_solid(DigCell *c)
+{
+    return c->tile == 0x14 || (char)func_000D74D0(c);
+}
+
+static __forceinline bool dig_open(DigCell *c)
+{
+    if (c->tile == 0x14) return false;
+    return !(char)func_000D74D0(c);
+}
+
+static __forceinline bool dig_inside(char x, char y)
+{
+    return x >= 0 && x < 16 && y >= 0 && y < 12;
+}
+
+static __forceinline DigCell *dig_cell(DigRoom *room, char x, char y)
+{
+    return &room->cells[x][y];
+}
+
+static __forceinline bool dig_open_at(DigRoom *room, char x, char y)
+{
+    if (x >= 0 && x < 16 && y >= 0 && y < 12) {
+        DigCell *c = &room->cells[x][y];
+        return c->tile != 0x14 && !(char)func_000D74D0(c);
+    }
+    return false;
+}
+
 void _func_000D85F0(char *param_1, char param_2)
 {
     extern int D_0031E508;
