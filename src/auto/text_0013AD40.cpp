@@ -491,13 +491,13 @@ void __cdecl _func_0013B7E0(int a, int unused, unsigned int track, int (*cb)(voi
       status = 0;
       break;
     }
-    if (frames != 0 && _func_0013B570(info.width, info.height, tex[cur ^ 1], surf[cur ^ 1], cb)) break;
+    if (frames != 0 && _func_0013B570(tex[cur ^ 1], surf[cur ^ 1], info.width, info.height, cb)) break;
     if (status == 1) {
       frames++;
       cur ^= 1;
     }
   }
-  if (status == 2) _func_0013B570(info.width, info.height, tex[cur ^ 1], surf[cur ^ 1], 0);
+  if (status == 2) _func_0013B570(tex[cur ^ 1], surf[cur ^ 1], info.width, info.height, 0);
   for (i = 0; i < 2; i++) {
     _func_0014DF80(surf[i]);
     _func_0014DF80(tex[i]);
