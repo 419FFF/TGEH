@@ -232,6 +232,7 @@ void func_00015BC0(int param_1)
   return;
 }
 
+#pragma optimize("y", on)
 void _func_00015DA0(int param_1, int param_2)
 {
   int func_000120B0(int, float, int, int);
@@ -263,6 +264,8 @@ void _func_00015DA0(int param_1, int param_2)
       anim_play(param_1 + 0x64, 1, range->start, range->end, *(int *)&range->speed, 0x3dcccccd);
       func_000120B0(body, (float)(range->end - range->start) / range->speed, 1, 1);
       *(int *)(param_2 + 0x20) = 9;
+      *(char *)(body + 0x24) = 0;
+      return;
     } else {
       Range *range = (Range *)object_get_property(param_1, &D_001D2910, 0);
       anim_play(param_1 + 0x64, 1, range->start, range->end, *(int *)&range->speed, 0x3dcccccd);
@@ -271,6 +274,9 @@ void _func_00015DA0(int param_1, int param_2)
       *scale = 0.0f;
       *(unsigned short *)(param_1 + 0x10) |= 0x80;
     }
+    *(char *)(body + 0x24) = 0;
+    return;
   }
   *(char *)(body + 0x24) = 0;
 }
+#pragma optimize("", on)
