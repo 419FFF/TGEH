@@ -23,6 +23,7 @@ static __declspec(noinline) int func_00141FF5(unsigned int *pCatch, unsigned int
     return 0;
   return 1;
 }
+#pragma optimize("", on)
 int func_00142067(unsigned int **p)
 {
   int *func_00142880(...);
