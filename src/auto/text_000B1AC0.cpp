@@ -6,7 +6,7 @@ struct Obj_000B0F10 {
     void func_000B0F10();
 };
 
-extern unsigned int D_00313DAC;
+extern int D_00313DAC;
 extern int D_00313B8C;
 extern unsigned int D_00313D8C;
 extern int D_00313D90;
