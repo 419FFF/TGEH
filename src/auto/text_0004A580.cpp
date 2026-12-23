@@ -223,6 +223,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
             n = *(unsigned short *)(**(int **)(s->animForward + 0x10) + 0x1a);
             s->forwardRate = *s->speed * (n * 0.041666668f);
         }
+        if (skip & 0x10000000) break;
         if (s->t < 0.2f) {
             s->curSpeed = *s->speed;
             func_000A1D10(s->animForward, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
