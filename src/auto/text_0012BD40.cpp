@@ -670,7 +670,6 @@ void func_0012BF00(XmModule *mod)
   void func_0012BA40(XmChannel *, int *, int *, unsigned char, int, XmPoint *, unsigned char, unsigned char, unsigned char, int *, int *, unsigned char *, int *, unsigned char);
   void func_0012B750(XmChannel *);
   void func_001271F0(XmModule *, int);
-  volatile unsigned int new_var3;
   void func_0012BCF0(XmChannel *);
   void func_0012B800(XmChannel *, XmInstrument *);
   void func_0012BD40(char *, int, char *);
