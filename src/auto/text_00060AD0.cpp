@@ -4,7 +4,7 @@
 #include "xmmintrin.h"
 struct Vec60 { float x,y,z,w; };
 struct Pos60 { float x,y,z; void set(const Pos60 &o) { x = o.x; y = o.y; z = o.z; } };
-struct Point60 { float x,y,z,w; void set(const Pos60 &o) { x = o.x; y = o.y; z = o.z; } };
+struct Point60 { float x,y,z,w; Point60() {} Point60(const Pos60 &o) { x = o.x; y = o.y; z = o.z; } ~Point60() {} void set(const Pos60 &o) { x = o.x; y = o.y; z = o.z; } };
 struct Ent60 { char a[16]; char b[16]; char c[28]; int kind; };
 
 struct Entry61 { int a, b; float t0; int d, c0, c1; float t1; int z0, s0, s1; float t2; int z1, one; };
@@ -114,31 +114,59 @@ void func_00060F60(void)
   return;
 }
 
-void func_00060F70(void) {
- int func_00060980(...),func_001100A0(...);
- extern int D_002EEF74,D_002EEF78,D_00307C08,D_00307C04,D_00313B60,D_002EEFD8,D_002EEFDC;
- extern unsigned char D_002EEFED,D_002EEFD0,D_002EEFEC;
- extern float D_002EEFD4,D_001D2888;
- int p; Vec60 a,b; int saved1,saved0;
- func_00060980();
- saved1=D_002EEF78; saved0=D_002EEF74;
- D_002EEF74=D_00307C08; D_002EEF78=D_00307C04;
- func_001100A0(D_00313B60,&p);
- if(D_002EEFED) {
- a.x=*(float*)(p+48);a.y=*(float*)(p+52);a.z=*(float*)(p+56); b.x=*(float*)(p+48);b.y=*(float*)(p+52);b.z=*(float*)(p+56);a.y+=10000.0f;
- D_002EEFEC=func_00060B60((int)&a,(int*)&b,0);
- if(D_002EEFD0 && !D_002EEFEC) {D_002EEFEC=1;D_002EEFD4=10000.0f;}
- D_002EEFED=0;
- } else if(func_00060B60((int)&D_002EEFD8,(int*)(p+48),0)) {
- if(*(float*)&D_002EEFDC>*(float*)(p+52)) D_002EEFEC=1;
- else {D_002EEFEC=0;D_002EEFD4=0;goto done;}
- }
- if(!D_002EEFEC) {D_002EEFD4=0;goto done;}
- a.x=*(float*)(p+48);a.y=*(float*)(p+52);a.z=*(float*)(p+56); b.x=*(float*)(p+48);b.y=*(float*)(p+52);b.z=*(float*)(p+56);a.y+=10000.0f;
- if(func_00060B60((int)&a,(int*)&b,(int*)&b)) {
- if(b.y>*(float*)(p+52)) D_002EEFD4=b.y-*(float*)(p+52);
- }else D_002EEFD4=10000.0f;
- done: D_002EEF74=saved0;D_002EEF78=saved1;{ extern __int64 func_00060AA0(void); func_00060AA0(); }
+void func_00060F70(void)
+{
+  int func_00060980(...), func_001100A0(...), func_00060AA0(...);
+  extern int D_002EEF74, D_002EEF78, D_00307C08, D_00307C04, D_00313B60;
+  extern Point60 D_002EEFD8;
+  extern unsigned char D_002EEFED, D_002EEFD0, D_002EEFEC;
+  extern float D_002EEFD4;
+  char *camera;
+  Point60 top;
+  volatile Point60 ground;
+
+  func_00060980();
+  int savedCount = D_002EEF78;
+  int savedList = D_002EEF74;
+  D_002EEF74 = D_00307C08;
+  D_002EEF78 = D_00307C04;
+  func_001100A0(D_00313B60, &camera);
+  if (D_002EEFED) {
+    top.set(*(Pos60 *)(camera + 0x30));
+    top.y += 10000.0f;
+    ground.x = *(float *)(camera + 0x30);
+    ground.y = *(float *)(camera + 0x34);
+    ground.z = *(float *)(camera + 0x38);
+    D_002EEFEC = func_00060B60((int)&top, (int *)&ground, 0);
+    if (D_002EEFD0 && !D_002EEFEC) {
+      D_002EEFEC = 1;
+      D_002EEFD4 = 10000.0f;
+    }
+    D_002EEFED = 0;
+  } else if (func_00060B60((int)&D_002EEFD8, (int *)(camera + 0x30), 0)) {
+    if (D_002EEFD8.y > *(float *)(camera + 0x34))
+      D_002EEFEC = 1;
+    else
+      D_002EEFEC = 0;
+  }
+  if (D_002EEFEC) {
+    top.set(*(Pos60 *)(camera + 0x30));
+    top.y += 10000.0f;
+    ground.x = *(float *)(camera + 0x30);
+    ground.y = *(float *)(camera + 0x34);
+    ground.z = *(float *)(camera + 0x38);
+    if (func_00060B60((int)&top, (int *)&ground, (int *)&ground)) {
+      if (ground.y > *(float *)(camera + 0x34))
+        D_002EEFD4 = ground.y - *(float *)(camera + 0x34);
+    } else {
+      D_002EEFD4 = 10000.0f;
+    }
+  } else {
+    D_002EEFD4 = 0.0f;
+  }
+  D_002EEF74 = savedList;
+  D_002EEF78 = savedCount;
+  func_00060AA0();
 }
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
