@@ -305,14 +305,12 @@ static __declspec(noinline) void func_001396C0(int obj, int k)
     }
     func_0013AF50(D_00332AD8);
     memcpy(((void **)(obj + 0xa0))[k], buf, 0x12000);
+    ((int *)(obj + 0xac))[k] = 0x8000000a;
     Packet packet;
-    int data = ((int *)(obj + 0xa0))[k];
-    int *status = &((int *)(obj + 0xac))[k];
     memset(&packet, 0, sizeof(packet));
-    packet.data = data;
-    *status = 0x8000000a;
-    packet.status = status;
+    packet.data = ((int *)(obj + 0xa0))[k];
     packet.size = 0x12000;
+    packet.status = &((int *)(obj + 0xac))[k];
     int *stream = *(int **)(obj + 0x9c);
     (*(void (__stdcall ***)(int *, void *, int))stream)[4](stream, &packet, 0);
     int state = *(int *)(obj + 0x90);
