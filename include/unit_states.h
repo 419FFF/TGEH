@@ -327,34 +327,34 @@
                     if (D_00313B90 != 0 && r == 0 && out != D_00313B90) {
                         D_00313DAC = 0xd;
                     }
-                    if (r == 0) {
-                        func_0009F010();
-                        func_0009F850(SAVE_SLOT(D_00313BA8));
-                        r = func_00138BD0(buf, D_00313BAC, 0x3144);
-                        if (r != 0) {
-                            UNIT_ERROR(r)
-                        } else {
-                            r = func_001387D0(obj, &out, &D_00313D70);
-                            if (r != 0) {
-                                UNIT_ERROR(r)
-                            } else {
-                                func_0009F0C0(SAVE_SLOT(D_00313BA8));
-                                D_00313BB0 = D_00313BA8;
-                                memcpy(D_00313D68, (void*)out, D_00313D70);
-                                D_00313D84 = D_00313D7C;
-                                D_00313DAC = 0x17;
-                                D_00313DB0 = 1;
-                            }
-                        }
-                    } else {
-                        switch (r) {
-                        case 12: D_00313DAC = 0x18; break;
-                        CASE_UNFORMATTED
-                        CASE_DAMAGED
-                        CASE_REMOVED
-                        CASE_OTHER
-                        }
-                    }
+                                          if (r != 0) {
+                          switch (r) {
+                          case 12: D_00313DAC = 0x18; break;
+                          CASE_UNFORMATTED
+                          CASE_DAMAGED
+                          CASE_REMOVED
+                          CASE_OTHER
+                          }
+                      } else {
+                          func_0009F010();
+                          func_0009F850(SAVE_SLOT(D_00313BA8));
+                          r = func_00138BD0(buf, D_00313BAC, 0x3144);
+                          if (r != 0) {
+                              UNIT_ERROR(r)
+                          } else {
+                              r = func_001387D0(obj, &out, &D_00313D70);
+                              if (r != 0) {
+                                  UNIT_ERROR(r)
+                              } else {
+                                  func_0009F0C0(SAVE_SLOT(D_00313BA8));
+                                  D_00313BB0 = D_00313BA8;
+                                  memcpy(D_00313D68, (void*)out, D_00313D70);
+                                  D_00313D84 = D_00313D7C;
+                                  D_00313DAC = 0x17;
+                                  D_00313DB0 = 1;
+                              }
+                          }
+                      }
                 }
                 func_00138D60(buf);
             }
