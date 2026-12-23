@@ -735,7 +735,8 @@ static __forceinline void hud_draw(int param_1) {
         float color[4];
         float step, angle, x, y, z;
         for (i = 0; i < 60; ++i) {
-            float x, y, angle;
+            float step, x, y, angle;
+            step = (float)i;
             color[2] = 1;
             color[1] = 0;
             color[0] = 0;
