@@ -23,6 +23,26 @@ static inline void set_path_2FAB0(char *s, Vec3_2FAB0 from, Vec3_2FAB0 to, float
 }
 extern float D_002EE848,D_002EE850,D_001D3E00,D_001D2B64,D_001D27B8,D_001D27B0,D_001D290C;
 extern int D_00307DB4;
+template <int V>
+static __forceinline void start_walk(int *s, int mode, char landed, bool on)
+{
+ float *f=(float *)s;
+ if (V & 1) { s[0xc6]=0; *((char *)s+0x314)=1; }
+ else { *((char *)s+0x314)=1; s[0xc6]=0; }
+ if (V & 2) { s[0x5c]=0; s[0x5e]=0; } else { s[0x5e]=0; s[0x5c]=0; }
+ if (V & 4) s[0x65]=D_00307DB4;
+ if (V & 8) { s[0x6e]=mode; s[0x5d]=mode; } else { s[0x5d]=mode; s[0x6e]=mode; }
+ if (V & 32) *((char *)s+0x35c)=1;
+ if (!(V & 4)) {
+  if (V & 16) f[0x65]=*(float *)&D_00307DB4; else s[0x65]=D_00307DB4;
+ }
+ if (!(V & 32)) *((char *)s+0x35c)=1;
+ if (V & 64) { f[0xd9]=1.0f; s[0xd8]=0; } else { if (V & 128) f[0xd8]=0.0f; else s[0xd8]=0; f[0xd9]=1.0f; }
+ f[0xda]=-1.0f;
+ s[0xdc]=0;*((char *)s+0x378)=0;
+ if (V & 256) f[0xdd]=0.0f; else s[0xdd]=0;
+ *((char *)s+0x1a3)=0;*((char *)s+0x1a4)=0;s[0x70]=0;
+}
 static inline void set_mode_2FAB0(int *s, int mode) {
  s[0x5e]=0;
  s[0x5c]=0;
@@ -292,39 +312,30 @@ void __cdecl _func_000303F0(int param_1, int *param_2)
 void func_00030540(int p,int *s)
 {
  int func_0009CC90(...),func_0002D030(...),object_get_property(...),anim_play(...);
- float func_000A2310(int); int func_000A2350(...);
+ float func_000A2310(int); void func_000A2350(int,float);
  float *f=(float *)s;
- f[0x24]=(float)D_001D3E00*D_002EE848+D_001D2B64;
- f[0x25]=(float)D_002EE850*D_001D3E00+D_001D2B64;
+ f[0x24]=D_002EE848*0.4f+5.0f;
+ f[0x25]=D_002EE850*0.4f+5.0f;
  float *v=(float *)(func_0009CC90(p,&D_001D3CC4)+0x54);
- Vec30540 va(v),vb((float *)(p+0xf4));
- s[0x78]=0;s[0x79]=0x3dcccccd;
- *(Vec30540 *)(s+0x4d)=vb;
- *(Vec30540 *)(s+0x50)=va;
- *((char *)s+0x1ae)=0;*((char *)s+0x314)=1;s[0xc6]=0;
- s[0x5e]=0;s[0x5c]=0;s[0x5d]=3;s[0x6e]=3;s[0x65]=D_00307DB4;
- *((char *)s+0x35c)=1;s[0xd8]=0;s[0xd9]=0x3f800000;s[0xda]=0xbf800000;
+ set_path_2FAB0((char *)s,*(Vec3_2FAB0 *)(p+0xf4),*(Vec3_2FAB0 *)v,0.1f);
+ *((char *)s+0x314)=1;s[0xc6]=0;
+ set_mode_2FAB0(s,3);
+ *((char *)s+0x35c)=1;s[0xd8]=0;f[0xd9]=1.0f;f[0xda]=-1.0f;
  s[0xdc]=0;*((char *)s+0x378)=0;s[0xdd]=0;
  *((char *)s+0x1a3)=0;*((char *)s+0x1a4)=0;s[0x70]=0;
- func_0002D030(p);*s=3;
- int *range=(int *)object_get_property(p,&D_001D2ACC,0);
+ func_0002D030(p);
+ *s=3;
+ AnimRange_2FAB0 *range=(AnimRange_2FAB0 *)object_get_property(p,&D_001D2ACC,0);
  D_00307CF8=1;
- *(int *)object_get_property(p,&D_001D3E04,0)=0x3f800000;
- int n=range[0]; float t;
- if(n==range[1]) t=D_001D27B8;
- else {
- float current=func_000A2310(p+100);
- float start=(float)*(volatile unsigned int *)range;
- n=range[0];
- t=(current-start)/(float)(unsigned int)(range[1]-n);
- if(t<D_001D27B8) t=D_001D27B8;
- else if(t>D_001D27B0) t=D_001D27B0;
- }
- int end=*(volatile int *)(range+1);
- float value=(float)(unsigned int)n+(float)(unsigned int)(end-n)*t;
- int bits=*(int *)&value;
- anim_play(p+100,2,n,end,range[2],0);
- func_000A2350(p+100,bits);
+ *(float *)object_get_property(p,&D_001D3E04,0)=1.0f;
+ float t;
+ if(range->start==range->end)
+  t=0.0f;
+ else
+  t=range_position_2FAB0(range,func_000A2310(p+100));
+ float frame=range_frame_2FAB0(range,t);
+ anim_play(p+100,2,range->start,range->end,range->speed,0);
+ func_000A2350(p+100,frame);
  s[0x5c]=0;s[0x5d]=3;D_002EEA94=3;s[0x80]=0;
 }
 
