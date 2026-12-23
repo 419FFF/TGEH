@@ -433,7 +433,7 @@ template <int V> static __forceinline void hud_update(int param_1) {
                 fov = HUD_FOV;
             } else {
                 item.angle = counters.items[0].angle;
-                hud_spin(item.mtx);
+                if (V==1) hud_spin_icon(&item); else if (V==2) hud_spin_to(item.mtx, item.angle); else if (V==3) func_0012FE20(item.mtx, 0, item.angle*6.28318023681640625f, 0); else hud_spin(item.mtx);
                 fov = HUD_FOV_SMALL;
             }
             if (counters.icons[0] == 34 && counters.counts[i] <= 0) continue;
