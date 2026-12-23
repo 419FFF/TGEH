@@ -4,6 +4,9 @@
 #include <xmmintrin.h>
 #include <string.h>
 
+static int D_002F9C00;
+static int D_002F9C04;
+
 extern int D_002FA004;
 extern int D_001D46D8;
 extern int D_001D57D4;
