@@ -535,21 +535,21 @@ int _func_00146D23(int ch, int *str) {
 int _func_00146E4B(int fh, char *buf, unsigned int cnt)
 {
     int bytes_read = 0;
-    char *q = buf;
-    char *&p = (char *&)cnt;
+    char *buffer = buf;
+    char *p, *q;
     unsigned int num_read;
     char peekchr;
     int err;
 
     if (cnt != 0 && !(OSFILE_00146E4B(fh) & 2)) {
         if ((OSFILE_00146E4B(fh) & 0x48) && PIPECH_00146E4B(fh) != '\n') {
-            *q = PIPECH_00146E4B(fh);
+            *buffer = PIPECH_00146E4B(fh);
             cnt--;
-            q++;
+            buffer++;
             bytes_read = 1;
             PIPECH_00146E4B(fh) = '\n';
         }
-        if (!func_0010BAA0(HANDLE_00146E4B(fh), q, cnt, &num_read, 0)) {
+        if (!func_0010BAA0(HANDLE_00146E4B(fh), buffer, cnt, &num_read, 0)) {
             err = func_0010AA7B();
             if (err == 5) {
                 *(int *)func_001460D6() = 9;
@@ -566,16 +566,15 @@ int _func_00146E4B(int fh, char *buf, unsigned int cnt)
                 OSFILE_00146E4B(fh) |= 4;
             else
                 OSFILE_00146E4B(fh) &= ~4;
-            bytes_read += (int)buf;
             p = q = buf;
-            while (p < (char *)bytes_read) {
+            while (p < buf + bytes_read) {
                 if (*p == 0x1a) {
                     if (!(OSFILE_00146E4B(fh) & 0x40)) OSFILE_00146E4B(fh) |= 2;
                     break;
                 }
                 if (*p != '\r') {
                     *q++ = *p++;
-                } else if (p < (char *)bytes_read - 1) {
+                } else if (p < buf + bytes_read - 1) {
                     if (p[1] == '\n') {
                         p += 2;
                         *q++ = '\n';
