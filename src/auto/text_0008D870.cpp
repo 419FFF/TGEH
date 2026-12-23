@@ -451,7 +451,8 @@ void func_0008E780(void)
     }
   }
   if (selected != 0) {
-    func_0008E140((int)&camera, hits != 0);
+    void func_0008E140(int *entry, float *camera, char force);
+    func_0008E140((int *)selected, (float *)&camera, hits != 0);
     func_00101650(1.0f);
     return;
   }
