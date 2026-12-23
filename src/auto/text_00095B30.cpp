@@ -129,49 +129,58 @@ void _func_00095CF0(int n, float *v)
 }
 void func_00095EF0(void)
 {
- extern int *D_00307C0C;
- extern float D_001D27B0, D_001D290C;
- float func_0012E870(float*,float*);
- int *obj=D_00307C0C;
- obj[6]=0xc7c35000;obj[7]=0xc7c35000;obj[8]=0xc7c35000;
- obj[9]=0x47c35000;obj[10]=0x47c35000;obj[11]=0x47c35000;
- unsigned i=0;
- unsigned off;
- if((unsigned)obj[2]>0) { off=0; do {
- unsigned num=*(unsigned*)(obj[0]+off+36);
- int *part=(int*)(obj[0]+off);
- float *center=(float*)(part+3);
- unsigned j=0;
- center[0]=0;((float*)part)[4]=0;((float*)part)[5]=0;
- if(num>0) do {
- float *vertex=(float*)(obj[5]+((unsigned short*)part[8])[j]*12);
- float x=vertex[0],y=vertex[1];
- float z=vertex[2];
- center[0]=(float)(x+center[0]);
- ((float*)part)[4]=(float)(y+((float*)part)[4]);
- ((float*)part)[5]=(float)(z+((float*)part)[5]);
- if(x>((float*)obj)[6])((float*)obj)[6]=(float)x;
- if(x<((float*)obj)[9])((float*)obj)[9]=(float)x;
- if(y>((float*)obj)[7])((float*)obj)[7]=(float)x;
- if(y<((float*)obj)[10])((float*)obj)[10]=(float)x;
- if(z>((float*)obj)[8])((float*)obj)[8]=(float)x;
- if(z<((float*)obj)[11])((float*)obj)[11]=(float)x;
- ++j;
- }while(j<(unsigned)part[9]);
- unsigned count=(unsigned)part[9];
- float scale=D_001D27B0/count;
- part[6]=0;
- center[0]=(float)(scale*center[0]);
- ((float*)part)[4]=(float)(scale*((float*)part)[4]);
- ((float*)part)[5]=(float)(scale*((float*)part)[5]);
- j=0;
- if(count>0)do {
- float dist=func_0012E870(center,(float*)(obj[5]+((unsigned short*)part[8])[j]*12));
- if(dist>((float*)part)[6])((float*)part)[6]=(float)dist;
- ++j;obj=D_00307C0C;
- }while(j<(unsigned)part[9]);
- ++i;off+=48;
- }while(i<(unsigned)obj[2]);
- }
+  struct Vec { float x, y, z; };
+  struct Part { int pad0[3]; Vec center; float radius; int pad1c; unsigned short *indices; unsigned int count; int pad28[2]; };
+  struct Mesh { Part *parts; int pad4; unsigned int part_count; int padc[2]; Vec *vertices; Vec max; Vec min; };
+  extern int *D_00307C0C;
+  float func_0012E870(float *, float *);
+  Mesh *mesh = (Mesh *)D_00307C0C;
+  unsigned int i;
+  unsigned int j;
+
+  mesh->max.x = -100000.0f;
+  mesh->max.y = -100000.0f;
+  mesh->max.z = -100000.0f;
+  mesh->min.x = 100000.0f;
+  mesh->min.y = 100000.0f;
+  mesh->min.z = 100000.0f;
+  for (i = 0; i < mesh->part_count; i++) {
+    Part *part = &mesh->parts[i];
+    part->center.x = 0;
+    part->center.y = 0;
+    part->center.z = 0;
+    for (j = 0; j < part->count; j++) {
+      Vec *vertex = &mesh->vertices[part->indices[j]];
+      float x = vertex->x;
+      float y = vertex->y;
+      float z = vertex->z;
+      part->center.x = x + part->center.x;
+      part->center.y = y + part->center.y;
+      part->center.z = z + part->center.z;
+      if (x > mesh->max.x)
+        mesh->max.x = x;
+      if (x < mesh->min.x)
+        mesh->min.x = x;
+      if (y > mesh->max.y)
+        mesh->max.y = x;
+      if (y < mesh->min.y)
+        mesh->min.y = x;
+      if (z > mesh->max.z)
+        mesh->max.z = x;
+      if (z < mesh->min.z)
+        mesh->min.z = x;
+    }
+    float scale = 1.0f / part->count;
+    part->center.x = scale * part->center.x;
+    part->center.y = scale * part->center.y;
+    part->center.z = scale * part->center.z;
+    part->radius = 0;
+    for (j = 0; j < part->count; j++) {
+      float dist = func_0012E870(&part->center.x, &mesh->vertices[part->indices[j]].x);
+      if (dist > part->radius)
+        part->radius = dist;
+      mesh = (Mesh *)D_00307C0C;
+    }
+  }
 }
 
