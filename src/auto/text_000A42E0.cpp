@@ -363,6 +363,54 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         _func_0011E4A0(0,0,640.0f,480.0f,0,0,f,1.0f);
         func_0014E4A0(0,0,3,0,1.0f,0);
     }
+    int shown;
+    if (C == 0x40001) {
+        if ((param_1 == 1 && hud_idle()) || _D_003080AC == 3) {
+            if (trips.state) { _func_000688D0(); return; }
+            _func_000688D0();
+            return;
+        }
+    } else if (C == 0x40002) {
+        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
+        if (_D_003080AC == 3) {
+            if (trips.state) { _func_000688D0(); return; }
+            _func_000688D0();
+            return;
+        }
+    } else if (C == 0x40003) {
+        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
+        if (trips.state != 0 && _D_003080AC == 3) { _func_000688D0(); return; }
+        if (trips.state == 0 && _D_003080AC == 3) { _func_000688D0(); return; }
+    } else if (C == 0x40004) {
+        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
+        if (_D_003080AC == 3) {
+            switch (trips.state) { case 1: case 2: case 3: break; }
+            _func_000688D0();
+            return;
+        }
+    } else if (C == 0x40005) {
+        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
+        if (_D_003080AC == 3) {
+            shown = trips.state;
+            _func_000688D0();
+            if (shown) return;
+            return;
+        }
+    } else if (C == 0x40006) {
+        if (param_1 != 1 || (shown = trips.state) != 0 || !hud_idle()) shown = trips.state;
+        else { _func_000688D0(); return; }
+        if (_D_003080AC == 3) { _func_000688D0(); return; }
+    } else if (C == 0x40007) {
+        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
+        if (_D_003080AC == 3) {
+            trips.state = trips.state;
+            _func_000688D0();
+            return;
+        }
+    } else if (C == 0x40008) {
+        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
+        if (trips.state == 1 ? _D_003080AC == 3 : _D_003080AC == 3) { _func_000688D0(); return; }
+    } else
     if ((param_1 == 1 && hud_idle()) || _D_003080AC == 3) {
         _func_000688D0();
         return;
