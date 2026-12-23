@@ -8,7 +8,7 @@ struct TextureFormatHeader {
     unsigned flags;
     unsigned masks[8];
 };
-struct P_00135A10 { bool flag : 1; int w; int h; int bpp; unsigned cnt; int fmt; int mode; };
+struct P_00135A10 { bool flag; int w; int h; int bpp; unsigned cnt; int fmt; int mode; };
 static undefined4 D_0033232C;
 static undefined4 D_0033228C;
 
