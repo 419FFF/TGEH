@@ -598,7 +598,7 @@ void func_000D73E0(undefined1 param_1, undefined1 param_2, undefined1 param_3, u
   return;
 }
 
-void func_000D7450(char a,char b,char c,char d){extern int D_0031E508;int i;for(i=0;i<0x32;i++)if(!*(int*)(D_0031E508+0xe95c+i*0x1c)){char *p=(char*)(D_0031E508+i*0x1c);p[0xe954]=a;p[0xe955]=b;p[0xe956]=c;p[0xe957]=d;*(int*)(D_0031E508+(i+0x856)*0x1c)=0;*(int*)(p+0xe95c)=1;*(int*)(p+0xe960)=3;p[0xe965]=1;return;}}
+void func_000D7450(char a,char b,char c,char d){extern int D_0031E508;struct W{char id[4];int next;int active;int dir;char u10;char turned;int count;int u18;};struct G{char pad[0xe954];W w[50];};G*g=(G*)D_0031E508;unsigned int i;for(i=0;i<0x32;i++)if(!g->w[i].active){g->w[i].active=1;g->w[i].id[0]=a;g->w[i].id[1]=b;g->w[i].id[2]=c;g->w[i].id[3]=d;g->w[i].dir=3;g->w[i].turned=1;g->w[i].count=0;return;}}
 
 unsigned char func_000D74D0(int *p)
 {
