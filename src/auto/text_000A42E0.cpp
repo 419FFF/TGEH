@@ -379,65 +379,24 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         _func_0011E4A0(0,0,640.0f,480.0f,0,0,f,1.0f);
         func_0014E4A0(0,0,3,0,1.0f,0);
     }
-    int state;
-    if ((C & 0xf) == 1) {
-        if (param_1 == 1) { if (HUD_IDLE && !_func_000A6690()) { _func_000688D0(); return; } }
-        if (_D_003080AC == 3) { _func_000688D0(); return; }
-    } else if ((C & 0xf) == 2) {
-        if (param_1 == 1 && HUD_IDLE && _func_000A6690() == 0) goto out;
-        if (_D_003080AC == 3) { out: _func_000688D0(); return; }
-    } else if ((C & 0xf) == 3) {
-        if (param_1 == 1) { if (HUD_IDLE) { if (!_func_000A6690()) goto out3; } }
-        if (_D_003080AC == 3) { out3: _func_000688D0(); return; }
-    } else if ((C & 0xf) == 4) {
-        if ((param_1 == 1 && !(trips.state || counters.state || pieces.state || timer.state || coins.state || lives.state || hud_clock.state || sign.state || actor_sign.state || pieces.complete || _func_000A6690())) || _D_003080AC == 3) { _func_000688D0(); return; }
-    } else if ((C & 0xf) == 5) {
-        if ((param_1 == 1 && _D_00312480 == 0 && _D_00311A30 == 0 && _D_00311D10 == 0 && _D_00312694 == 0 && _D_00311EE4 == 0 && _D_00311DB4 == 0
-            && _D_00311664 == 0 && _D_00311F74 == 0 && _D_00312734 == 0 && _D_00311D20 == 0 && !_func_000A6690()) || _D_003080AC == 3) { _func_000688D0(); return; }
-    } else if ((C & 0xf) == 6) {
-        bool done = false;
-        if (param_1 == 1) done = hud_idle();
-        if (done || _D_003080AC == 3) { _func_000688D0(); return; }
-    } else if ((C & 0xf) == 8) {
-        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
-        state = trips.state;
-        if (_D_003080AC == 3) { _func_000688D0(); return; }
-    } else if ((C & 0xf) == 7) {
-        if ((param_1 == 1 && !hud_busy()) || _D_003080AC == 3) { _func_000688D0(); return; }
-    } else if ((param_1 == 1 && hud_idle()) || _D_003080AC == 3) {
+    if ((param_1 == 1 && hud_idle()) || _D_003080AC == 3) {
         _func_000688D0();
         return;
     }
-#define TSTATE (*((C & 0x2000) ? &_D_00312480 : &trips.state))
-    if ((C & 0xf) == 8) {
-        switch (state) {
-        case 1:
-            if (_D_00311680==0 && pieces.complete==0) {
-                HUD_STAY(state = trips.state, trips.time)
-            }
-            break;
-        case 2:
-            HUD_SLIDE_IN(state = trips.state, trips.slide, trips.offset, _D_001D75FC, trips.time = 10;)
-            break;
-        case 3:
-            HUD_SLIDE_OUT(state = trips.state, trips.slide, trips.offset, _D_001D75FC, trips.offset = -400;)
-            break;
-        }
-    } else
-    switch (TSTATE) {
+    switch (trips.state) {
     case 1:
         if (_D_00311680==0 && pieces.complete==0) {
-            HUD_STAY(TSTATE, trips.time)
+            HUD_STAY(trips.state, trips.time)
         }
         break;
     case 2:
-        HUD_SLIDE_IN(TSTATE, trips.slide, trips.offset, _D_001D75FC, trips.time = 10;)
+        PANEL_IN(trips, _D_001D75FC, trips.time = 10;)
         break;
     case 3:
-        HUD_SLIDE_OUT(TSTATE, trips.slide, trips.offset, _D_001D75FC, trips.offset = -400;)
+        PANEL_OUT(trips, _D_001D75FC, -400)
         break;
     }
-    if ((C & 0xf) == 8 ? state : TSTATE) {
+    if (trips.state) {
         unsigned remaining = _D_0031151C;
         for (int i = 0; i < sizeof(trips.items) / sizeof(trips.items[0]); ++i) {
             if (remaining >= 3) {
@@ -864,5 +823,5 @@ template <int C> static __forceinline void hud_draw(int param_1) {
 
 #pragma optimize("gt", on)
 void _func_000A42E0(int param_1) {
-    hud_draw<0x40090>(param_1);
+    hud_draw<0x400b0>(param_1);
 }
