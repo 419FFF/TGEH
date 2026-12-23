@@ -1430,11 +1430,18 @@ template <int N> static __forceinline void hud_draw(int param_1) {
             else if (OPT(0) == 0) time = (float)i * (5.0f / 3.0f);
             else step = (float)i;
             if (OPT(0) == 2) time = step * (5.0f / 3.0f);
+            if (OPT(14) != 3) {
             color[2] = 1;
             color[1] = 0;
             color[0] = 0;
             if (!OPT(14)) color[3] = 0;
-            if (OPT(14) == 1) color[3] = time >= hud_clock.progress ? 0.0f : 0.5f;
+            }
+            if (OPT(14) == 3) {
+                if (OPT(0) == 0) wedge_time(color, (float)i * (5.0f / 3.0f), hud_clock.progress);
+                else if (OPT(0) == 1) wedge_step(color, step, hud_clock.progress);
+                else if (OPT(0) == 2) wedge_time(color, time, hud_clock.progress);
+                else wedge_step(color, (float)i, hud_clock.progress);
+            } else if (OPT(14) == 1) color[3] = time >= hud_clock.progress ? 0.0f : 0.5f;
             else if (OPT(14) == 2) { if (time >= hud_clock.progress) color[3] = 0; else color[3] = 0.5f; }
             else if (OPT(14) == 3) { float alpha = 0; if (!(time >= hud_clock.progress)) alpha = 0.5f; color[3] = alpha; }
             else if (HUD_Z == 4) { if (!is_past((float)i, hud_clock.progress)) color[3] = 0.5f; }
