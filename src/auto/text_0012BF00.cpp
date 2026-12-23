@@ -221,7 +221,7 @@ void func_001271F0(XmModule *, int);
 void func_0012BCF0(XmChannel *);
 void func_0012B800(XmChannel *, XmInstrument *);
 
-template <int P, int S, int M, int E> static __forceinline void PlayRow(XmModule *mod)
+template <int P, int S, int M, int E, int F, int G, int D> static __forceinline void PlayRow(XmModule *mod)
 {
     XmNote empty;
   char jumped;
