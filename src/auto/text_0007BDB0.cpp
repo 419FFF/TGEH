@@ -377,7 +377,6 @@ void func_0007C9F0(void) {
     func_0011D0E0((int)&D_001D6660);
 }
 
-#pragma optimize("s",on)
 void func_0007CA00(int param_1, struct S_0007C760 **param_2) {
 extern float D_001D27EC,D_001D27D4,D_001D28C0,D_001D386C,D_001D2E24,D_001D2B60; unsigned int i; float *p;
 *param_2=_func_0011CD40(20,20,1,4,1);i=0;
