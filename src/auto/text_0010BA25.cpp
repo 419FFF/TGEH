@@ -24,8 +24,29 @@ struct XHdr { int a[5]; int magic; unsigned int size; int rest[26]; };
 extern "C" unsigned long __readfsdword(unsigned long);
 #pragma intrinsic(__readfsdword)
 extern "C" unsigned char __readfsbyte(unsigned long);
-#pragma intrinsic(__readfsbyte, __readfsdword)
-int __stdcall func_0010BA25(int a, int stack, int c, int d, unsigned int flags, int f) { extern long (__stdcall *__imp__PsCreateSystemThreadEx)(int*,int,int,int,int,int,int,int,int,int); extern int D_00010130; extern int D_0037C07C; void __stdcall func_0010AAD1(long); long r; int s=stack; if(s==0) s=D_00010130; r=__imp__PsCreateSystemThreadEx(&stack,0,s,D_0037C07C,f,c,d,(flags>>2)&~0xfe,0,0x10b98d); if(r<0 && (unsigned char)__readfsbyte(0x24)<2 && *(int*)(__readfsdword(0x28)+0x28)!=0){func_0010AAD1(r);return 0;} return stack;}
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+int __stdcall func_0010BA25(int a, int stack, int c, int d, unsigned int flags, int f)
+{
+    extern long (__stdcall *__imp__PsCreateSystemThreadEx)(int *, int, int, int, int, int, int, int, int, int);
+    extern int D_00010130;
+    extern int D_0037C07C;
+    void __stdcall func_0010AAD1(long);
+    struct Status {
+        long r;
+        __forceinline Status(long v) : r(v) {}
+        __forceinline unsigned long irql() { unsigned long v = __readfsbyte(0x24); _ReadWriteBarrier(); return v; }
+        __forceinline unsigned long thread() { unsigned long v = __readfsdword(0x28); _ReadWriteBarrier(); return v; }
+    };
+    int s = stack;
+
+    if (s == 0) s = *(volatile int *)&D_00010130;
+    Status st(__imp__PsCreateSystemThreadEx(&stack, 0, s, D_0037C07C, f, c, d, (flags >> 2) & ~0xfe, 0, 0x10b98d));
+    if (st.r >= 0 || (unsigned char)st.irql() >= 2 || *(int *)(st.thread() + 0x28) == 0)
+        return stack;
+    func_0010AAD1(st.r);
+    return 0;
+}
 unsigned int func_0010BA93(void) { return *(unsigned int *)(__readfsdword(0x28) + 0x12c); }
 
 extern long (__stdcall *__imp__NtReadFile)(void*, void*, void*, void*, void*, void*, unsigned long, void*);
@@ -358,16 +379,15 @@ unsigned int __stdcall func_0010BF49(const char *name, unsigned int access, unsi
 }
 void __stdcall func_0010C0D4(int a,int b){extern void __stdcall XcHMAC(void*,unsigned int,void*,unsigned int,unsigned int,unsigned int,int);XcHMAC(XboxHDKey,0x10,&a,4,0,0,b);}
 
-#pragma optimize("sy", off)
-#pragma optimize("gs", on)
+#pragma optimize("s", on)
 int __stdcall func_0010C0F3(int hFile, int p2, unsigned int *p3, int p4) {
     void __stdcall func_0010C0D4(int, void*);
     void __stdcall func_0010EC79(void*, int, void*);
-    void func_0010ECDB(void*, void*, unsigned int);
+    void __stdcall func_0010ECDB(void*, void*, unsigned int);
     void __stdcall func_0010ECE0(void*, void*, int, int);
     void __stdcall func_0010AAD1(int);
     extern int (__stdcall *_imp__NtReadFile)(int,int,int,int,void*,void*,unsigned int,int);
-    unsigned char tmp[20], hdr[0x74], buf[512]; int io[2];
+    unsigned char hdr[0x74], tmp[20], buf[512]; int io[2];
     unsigned int n, total, chunk;
     if (p2 == 0) p2 = p3[9];
     func_0010C0D4(p2, tmp);
@@ -379,8 +399,8 @@ int __stdcall func_0010C0F3(int hFile, int p2, unsigned int *p3, int p4) {
         total = p3[6] - 0x88;
         while (total != 0) {
             int st;
-            chunk = 0x200;
-            if (total < chunk) chunk = total;
+            unsigned int max = 0x200;
+            if (total >= max) chunk = max; else chunk = total;
             st = _imp__NtReadFile(hFile, 0, 0, 0, io, buf, chunk, 0);
             if (st < 0) { func_0010AAD1(st); return 0; }
             if (io[1] != chunk) { func_0010AAD1(0xc0000011); return 0; }
@@ -391,26 +411,25 @@ int __stdcall func_0010C0F3(int hFile, int p2, unsigned int *p3, int p4) {
     func_0010ECE0(hdr, tmp, 0x14, p4);
     return 1;
 }
+#pragma optimize("", on)
 extern void __stdcall func_0010AAD1(long);
 extern void __stdcall func_0010AAA3(long);
 extern int __stdcall func_0010C0F3(int, int, int *, int *);
-#pragma optimize("y", off)
+#pragma optimize("s", on)
 int __stdcall func_0010C1D8(int h, int b, int check, int *buf) {
     int tmp[5];
-    int off[2];
-    int io[2];
+    LI64 off;
+    unsigned long io[2];
     unsigned int size;
     long r;
-    int zero = 0;
-    NtReadFn rd = __imp__NtReadFile;
-    off[0] = zero;
-    off[1] = zero;
-    r = rd((void*)h, (void*)zero, (void*)zero, (void*)zero, io, buf, 0x1c, off);
+    off.q = 0;
+    r = NtReadFile((void*)h, 0, 0, 0, io, buf, 0x1c, &off);
     if (r < 0) goto fail;
     if (io[1] != 0x1c) goto bad;
     size = buf[6];
-    if (size > 0x88) size = 0x88;
-    r = rd((void*)h, (void*)zero, (void*)zero, (void*)zero, io, buf + 7, size - 0x1c, (void*)zero);
+    if (size > 0x88) goto clamp;
+read:
+    r = NtReadFile((void*)h, 0, 0, 0, io, buf + 7, size - 0x1c, 0);
     if (r < 0) goto fail;
     if (io[1] != size - 0x1c) {
 bad:
@@ -425,7 +444,7 @@ fail:
     }
     if (size < 0x88)
         memset((char*)buf + size, 0, 0x88 - size);
-    if (check != zero) {
+    if (check != 0) {
         if (!func_0010C0F3(h, b, buf, tmp)) return 0;
         if (memcmp(tmp, buf, 20) != 0) {
             func_0010AAA3(5);
@@ -433,77 +452,99 @@ fail:
         }
     }
     return 1;
+clamp:
+    size = 0x88;
+    goto read;
 }
-
+#pragma optimize("", on)
 int __stdcall func_0010C2B9(unsigned int flags, unsigned char *s1, int n1, unsigned char *s2, int n2)
 {
     extern unsigned int _D_001E6330[];
     extern int _D_001E6730[];
-    unsigned char c1, c2;
-    unsigned int u1, u2;
-    unsigned int r = 0;
-    unsigned int k = ~(flags >> 12) & 1;
-    unsigned int f1 = flags & 1;
-    flags &= 4;
+    unsigned int result = 0;
+    int wordSort = !(flags & 0x1000);
+    int ignoreCase = flags & 1;
+    int ignoreSymbols = flags & 4;
     if (s1 == 0 || s2 == 0 || n1 < -1 || n2 < -1) {
         func_0010AAA3(0x57);
         return 0;
     }
-    while (n1 != 0) {
-        if (n2 == 0) {
-            if (*s2 == 0) goto l_b;
-            return 1;
-        }
+    while (n1 != 0 && n2 != 0) {
+        unsigned char c1, c2;
+        unsigned short w1, w2;
+        unsigned int t1, t2;
         c1 = *s1;
         if (c1 == 0) {
-            if (*s2 != 0) return 1;
-            return _D_001E6730[r];
+            if (*s2 == 0)
+                return _D_001E6730[result];
+            return 1;
         }
         c2 = *s2;
-        if (c2 == 0) return 3;
-        u1 = _D_001E6330[c1];
-        u2 = _D_001E6330[c2];
-        if (k != 0) {
-            if ((u1 & 0x10000) != 0) {
-                if ((u2 & 0x10000) == 0) {
-                    if (r == 0) r = 4;
-                    r |= 1;
-                    goto l_64;
+        if (c2 == 0)
+            return 3;
+        w1 = c1;
+        w2 = c2;
+        t1 = _D_001E6330[w1];
+        t2 = _D_001E6330[w2];
+        if (wordSort) {
+            if (t1 & 0x10000) {
+                if (t2 & 0x10000) {
+                    if (t1 < t2)
+                        result = 7;
+                    else if (t1 > t2)
+                        result = 0xb;
+                    s1++;
+                    n1--;
+                    s2++;
+                    n2--;
+                } else {
+                    if (result == 0)
+                        result = 4;
+                    result |= 1;
+                    s1++;
+                    n1--;
                 }
-                if (u1 < u2) r = 7;
-                else if (u2 < u1) r = 0xb;
-                goto l_c1;
+                continue;
             }
-            if ((u2 & 0x10000) == 0) goto l_83;
-            if (r == 0) r = 8;
-            r |= 2;
-            goto l_c7;
+            if (t2 & 0x10000) {
+                if (result == 0)
+                    result = 8;
+                result |= 2;
+                s2++;
+                n2--;
+                continue;
+            }
         }
-      l_83:
-        if (flags != 0) {
-            if ((u1 & 0x20000) != 0) goto l_64;
-            if ((u2 & 0x20000) != 0) goto l_c7;
+        if (ignoreSymbols) {
+            if (t1 & 0x20000) {
+                s1++;
+                n1--;
+                continue;
+            }
+            if (t2 & 0x20000) {
+                s2++;
+                n2--;
+                continue;
+            }
         }
-        if (f1 != 0) {
-            if ((u1 & 0x100000) != 0) u1 = (c1 + 0x20) | 0x80000;
-            if ((u2 & 0x100000) != 0) u2 = (c2 + 0x20) | 0x80000;
+        if (ignoreCase) {
+            if (t1 & 0x100000)
+                t1 = (w1 + 0x20) | 0x80000;
+            if (t2 & 0x100000)
+                t2 = (w2 + 0x20) | 0x80000;
         }
-        if (u1 < u2) return 1;
-        if (u2 < u1) return 3;
-      l_c1:
-        s1++; n1--;
-        goto l_c7;
-      l_64:
-        s1++; n1--;
-        continue;
-      l_c7:
-        s2++; n2--;
+        if (t1 < t2)
+            return 1;
+        if (t1 > t2)
+            return 3;
+        s1++;
+        n1--;
+        s2++;
+        n2--;
     }
-    if (n2 == 0) {
-      l_b:
-        return _D_001E6730[r];
-    }
-    return (n1 == 0) * 2 + 1;
+    if (n1 == 0 && n2 == 0)
+        return _D_001E6730[result];
+    return n1 == 0 ? 3 : 1;
 }
 
 #pragma optimize("sy", on)
@@ -596,6 +637,25 @@ void *__stdcall func_0010C5E5(void *arg)
     return node;
 }
 
+struct HeapEntry { unsigned short size, prevSize; unsigned char segment, flags; unsigned char pad[10]; };
+struct HeapRange { HeapRange *next; unsigned int address; unsigned int size; };
+struct HeapSegment {
+    char pad00[0x1c];
+    unsigned int largestRange;
+    char pad20[8];
+    HeapEntry *firstEntry;
+    HeapEntry *lastValidEntry;
+    unsigned int uncommittedPages;
+    int rangeCount;
+    HeapRange *ranges;
+    int pad3c;
+    HeapEntry *lastEntry;
+};
+struct Heap {
+    char pad000[0x584];
+    int (__stdcall *commit)(Heap *heap, unsigned int *address, unsigned int *size);
+};
+
 #pragma optimize("Ob1", on)
 void __stdcall func_0010C705(void *p, unsigned int *node) {
     unsigned int **head=(unsigned int **)((char *)p+0x18);
@@ -607,37 +667,38 @@ void __stdcall func_0010C705(void *p, unsigned int *node) {
 }
 void *__stdcall func_0010C5E5(void *);
 void __stdcall func_0010C726(void *p,unsigned int a,unsigned int b) {
+    struct Node { Node *next; unsigned int start; unsigned int len; };
     unsigned char *base=(unsigned char*)p;
-    unsigned int *link=(unsigned int*)(base+0x38);
-    unsigned int *n;
-    while ((n=(unsigned int*)*link)!=0) {
-        unsigned int s=n[1];
-        if (s > a) {
-            if (a+b == n[1]) {
-                n[2]+=b;
-                n[1]=a;
-                if (n[2] > *(unsigned int*)(base+0x1c)) *(unsigned int*)(base+0x1c)=n[2];
+    Node **link=(Node**)(base+0x38);
+    Node *n;
+    while ((n=*link)!=0) {
+        unsigned int s=n->start;
+        if (a < s) {
+            if (a+b == n->start) {
+                n->len+=b;
+                n->start=a;
+                if (n->len > *(unsigned int*)(base+0x1c)) *(unsigned int*)(base+0x1c)=n->len;
                 return;
             }
             break;
         }
-        if (n[2]+s == a) {
-            b+=n[2];
+        if (n->len+s == a) {
+            b+=n->len;
             a=s;
-            *link=n[0];
-            func_0010C705(p,n);
+            *link=n->next;
+            func_0010C705(p,(unsigned int*)n);
             (*(int*)(base+0x34))--;
             if (b > *(unsigned int*)(base+0x1c)) *(unsigned int*)(base+0x1c)=b;
-        } else {
-            link=n;
+            continue;
         }
+        link=&n->next;
     }
-    n=(unsigned int*)func_0010C5E5(p);
+    n=(Node*)func_0010C5E5(p);
     if (n) {
-        n[1]=a;
-        n[2]=b;
-        n[0]=*link;
-        *link=(unsigned int)n;
+        n->start=a;
+        n->len=b;
+        n->next=*link;
+        *link=n;
         (*(int*)(base+0x34))++;
         if (b >= *(unsigned int*)(base+0x1c)) *(unsigned int*)(base+0x1c)=b;
     }
@@ -645,91 +706,88 @@ void __stdcall func_0010C726(void *p,unsigned int a,unsigned int b) {
 
 unsigned short * __stdcall func_0010C7B9(unsigned int *param_1, unsigned short *param_2, unsigned int *param_3, unsigned short *param_4)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned short *puVar3;
-  int iVar5;
-  unsigned short *puVar6;
-  unsigned int *puVar7;
-  unsigned short *puVar8;
-  int *piVar10;
-  int *local_c;
-  int *local_8;
+  struct HeapEntry { unsigned short size, prevSize; unsigned char segment, flags; unsigned char pad[10]; };
+  struct Range { Range *next; unsigned int address; unsigned int size; };
+  struct Segment {
+    char pad00[0x1c]; unsigned int largestRange; char pad20[8];
+    HeapEntry *firstEntry; HeapEntry *lastValidEntry;
+    unsigned int uncommittedPages; int rangeCount;
+    Range *ranges; int pad3c; HeapEntry *lastEntry;
+  };
+  typedef int (__stdcall *CommitFn)(unsigned int *, unsigned int *, unsigned int *);
+  Segment *seg = (Segment *)param_2;
+  unsigned int address;
+  Range *prev, *range, **link;
+  HeapEntry *first, *last, *before;
+  int status;
 
-  iVar2 = (int)param_2;
-  local_8 = 0;
-  piVar1 = *(int **)(iVar2 + 0x38);
-  if (piVar1 != 0) {
-    local_c = (int *)(iVar2 + 0x38);
-    do {
-      piVar10 = piVar1;
-      if ((unsigned int)piVar10[2] >= *param_3 && (param_4 == 0 || (unsigned short *)piVar10[1] == param_4)) {
-        param_2 = (unsigned short *)piVar10[1];
-        if (param_1[0x161] != 0)
-          iVar5 = ((int (__stdcall *)(unsigned int *, unsigned short **, unsigned int *))param_1[0x161])(param_1, &param_2, param_3);
+  prev = 0;
+  link = &seg->ranges;
+  while ((range = *link) != 0) {
+    if (range->size >= *param_3 && (param_4 == 0 || range->address == (unsigned int)param_4)) {
+      address = range->address;
+      if (param_1[0x161] != 0)
+        status = ((CommitFn)param_1[0x161])(param_1, &address, param_3);
+      else
+        status = __imp__NtAllocateVirtualMemory(&address, 0, param_3, 0x1000, 4);
+      if (status < 0)
+        return 0;
+      seg->uncommittedPages -= *param_3 >> 12;
+      if (seg->largestRange == range->size)
+        seg->largestRange = 0;
+      first = (HeapEntry *)address;
+      last = seg->lastEntry;
+      if (!(last->flags & 0x10) || (unsigned int)(last + last->size) != range->address) {
+        if (prev == 0)
+          last = seg->firstEntry;
         else
-          iVar5 = __imp__NtAllocateVirtualMemory(&param_2, 0, param_3, 0x1000, 4);
-        puVar3 = param_2;
-        if (iVar5 < 0) return 0;
-        *(int *)(iVar2 + 0x30) = *(int *)(iVar2 + 0x30) - (*param_3 >> 0xc);
-        if (*(int *)(iVar2 + 0x1c) == piVar10[2]) *(int *)(iVar2 + 0x1c) = 0;
-        puVar8 = *(unsigned short **)(iVar2 + 0x40);
-        if ((*(unsigned char *)((int)puVar8 + 5) & 0x10) != 0 && puVar8 + (unsigned int)*puVar8 * 8 == (unsigned short *)piVar10[1]) goto found;
-        if (local_8 == 0) puVar8 = *(unsigned short **)(iVar2 + 0x28);
-        else puVar8 = (unsigned short *)(local_8[2] + local_8[1]);
-        if ((*(unsigned char *)((int)puVar8 + 5) & 0x10) != 0) goto found;
-        goto next;
+          last = (HeapEntry *)(prev->address + prev->size);
+        while (!(last->flags & 0x10)) {
+          before = last;
+          last += last->size;
+          if (last >= seg->lastValidEntry || last->size == 0) {
+            if (last != (HeapEntry *)address)
+              return 0;
+            last = before;
+            break;
+          }
+        }
       }
-      piVar1 = (int *)*piVar10;
-      local_c = piVar10;
-      local_8 = piVar10;
-    } while (piVar1 != 0);
+      last->flags &= ~0x10;
+      range->address += *param_3;
+      range->size -= *param_3;
+      if (range->size == 0) {
+        if (range->address == (unsigned int)seg->lastValidEntry) {
+          first->flags = 0x10;
+          seg->lastEntry = first;
+        } else {
+          first->flags = 0;
+          seg->lastEntry = seg->firstEntry;
+        }
+        *link = range->next;
+        func_0010C705(seg, (unsigned int *)range);
+        seg->rangeCount--;
+      } else {
+        first->flags = 0x10;
+        seg->lastEntry = first;
+      }
+      first->segment = last->segment;
+      first->size = (unsigned short)(*param_3 >> 4);
+      first->prevSize = last->size;
+      if (!(first->flags & 0x10))
+        (first + first->size)->prevSize = first->size;
+      if (seg->largestRange == 0) {
+        for (range = seg->ranges; range != 0; range = range->next) {
+          if (range->size >= seg->largestRange)
+            seg->largestRange = range->size;
+        }
+      }
+      return (unsigned short *)first;
+    }
+    prev = range;
+    link = &range->next;
   }
   return 0;
-next:
-  param_4 = puVar8;
-  puVar8 = param_4 + (unsigned int)*param_4 * 8;
-  if (*(unsigned short **)(iVar2 + 0x2c) <= puVar8 || *puVar8 == 0) {
-    if (puVar8 != param_2) return 0;
-    puVar8 = param_4;
-    goto found;
-  }
-  if ((*(unsigned char *)((int)puVar8 + 5) & 0x10) != 0) {
-found:
-    *(unsigned char *)((int)puVar8 + 5) &= 0xef;
-    piVar10[1] = piVar10[1] + *param_3;
-    piVar1 = piVar10 + 2;
-    *piVar1 = *piVar1 - *param_3;
-    if (*piVar1 == 0) {
-      if (piVar10[1] == *(int *)(iVar2 + 0x2c)) {
-        *(unsigned char *)((int)param_2 + 5) = 0x10;
-        puVar6 = param_2;
-      } else {
-        *(unsigned char *)((int)param_2 + 5) = 0;
-        puVar6 = *(unsigned short **)(iVar2 + 0x28);
-      }
-      *(unsigned short **)(iVar2 + 0x40) = puVar6;
-      iVar5 = *piVar10;
-      *local_c = iVar5;
-      func_0010C705((void *)iVar2, (unsigned int *)piVar10);
-      *(int *)(iVar2 + 0x34) = *(int *)(iVar2 + 0x34) - 1;
-    } else {
-      *(unsigned char *)((int)param_2 + 5) = 0x10;
-      *(unsigned short **)(iVar2 + 0x40) = param_2;
-    }
-    *(char *)(puVar3 + 2) = (char)puVar8[2];
-    *puVar3 = (unsigned short)(*param_3 >> 4);
-    puVar3[1] = *puVar8;
-    if ((*(unsigned char *)((int)puVar3 + 5) & 0x10) == 0)
-      puVar3[(unsigned int)*puVar3 * 8 + 1] = *puVar3;
-    if (*(int *)(iVar2 + 0x1c) == 0) {
-      for (puVar7 = *(unsigned int **)(iVar2 + 0x38); puVar7 != 0; puVar7 = (unsigned int *)*puVar7) {
-        if (*(unsigned int *)(iVar2 + 0x1c) <= puVar7[2]) *(unsigned int *)(iVar2 + 0x1c) = puVar7[2];
-      }
-    }
-    return puVar3;
-  }
-  goto next;
 }
 
 #pragma optimize("", on)
