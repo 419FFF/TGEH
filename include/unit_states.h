@@ -113,7 +113,7 @@
             CASE_DAMAGED
             CASE_UNFORMATTED
             case 14: D_00313DAC = 0x1d; break;
-            case 3:
+            case 3: D_00313DAC = 0x28; break;
             case 8: D_00313DAC = 0x28; break;
             case 13: D_00313DAC = 0x12c; break;
             case 1: D_00313DAC = 0x13; break;
