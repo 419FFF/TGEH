@@ -438,9 +438,6 @@
 #if B(26)
 #define destination surface
 #endif
-#if B(27)
-  int sample;
-#endif
   int *lastMesh;
   if (!_D_00307C78) return;
   _func_001383B0();
