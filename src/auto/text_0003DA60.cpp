@@ -396,52 +396,65 @@ void func_0003E880(int param_1, int *param_2)
   int func_00089320(...);
   int func_0002D450(...);
   extern char D_001D3BE4;
-  int sound_find(...);
-  extern int g_player;
+  int func_001031C0(...);
+  extern int D_00307DF8;
   extern char D_001D4828;
-  int sound_play(...);
+  int func_00103990(...);
   int func_0009D3E0(...);
   int func_000A1D10(...);
-  int *puVar1;
-  int *puVar2;
-  int iVar3;
-  int uVar4;
+  struct Point { int x, y, z; };
+  struct Body { char pad0[0x2c]; int frame; char pad30[0x28]; int *parts; };
+  struct Skin { char pad0[0x18]; struct { char pad0[0x34]; int textures; } *set; };
+  struct Actor
+  {
+    int state;
+    char pad4[0x1b0];
+    Body *body;
+    char pad1b8[0x18];
+    int part;
+    int texture;
+    char pad1d8[0x64];
+    Skin *skin;
+    int effect;
+    char pad244[0xb0];
+    Point *start;
+    Point *end;
+    char pad2fc[0x18];
+    int phase;
+    int nextState;
+  };
+  Actor *actor = (Actor *)param_2;
+  int matrix;
+  int sound;
 
-  puVar2 = param_2;
-  switch (param_2[0xc5]) {
+  switch (actor->phase) {
   case 0:
-    if (func_000A1F50(puVar2[0x90]) == 0) {
-      puVar1 = (int *)puVar2[0xbd];
-      func_000A1D10(puVar2[0x90],1,*puVar1,puVar1[1],puVar1[2],0);
-      func_00116160(*(int *)(*(int *)(puVar2[0x6d] + 0x58) + puVar2[0x74] * 4));
-      uVar4 = func_00115AB0(*(int *)(*(int *)(puVar2[0x8f] + 0x18) + 0x34),puVar2[0x75]);
-      *(int *)(*(int *)(puVar2[0x6d] + 0x58) + puVar2[0x74] * 4) = uVar4;
-      func_0010FBA0(*(int *)(puVar2[0x6d] + 0x2c),
-                     *(int *)(*(int *)(puVar2[0x6d] + 0x58) + puVar2[0x74] * 4));
-      func_001100A0(*(int *)(param_1 + 0x2c),&param_2);
-      func_001105E0(*(int *)(puVar2[0x6d] + 0x2c),param_2,0);
-      func_00110000(*(int *)(puVar2[0x6d] + 0x2c));
-      func_00089320(0,0);
+    if (func_000A1F50(actor->effect) == 0) {
+      func_000A1D10(actor->effect, 1, actor->start->x, actor->start->y, actor->start->z, 0);
+      func_00116160(actor->body->parts[actor->part]);
+      actor->body->parts[actor->part] = func_00115AB0(actor->skin->set->textures, actor->texture);
+      func_0010FBA0(actor->body->frame, actor->body->parts[actor->part]);
+      func_001100A0(*(int *)(param_1 + 0x2c), &matrix);
+      func_001105E0(actor->body->frame, matrix, 0);
+      func_00110000(actor->body->frame);
+      func_00089320(0, 0);
       func_0002D450(&D_001D3BE4);
-      iVar3 = sound_find(g_player,&D_001D4828);
-      if (iVar3 != 0) {
-        sound_play(iVar3,0);
-      }
-      puVar2[0xc5] = 1;
+      sound = func_001031C0(D_00307DF8, &D_001D4828);
+      if (sound)
+        func_00103990(sound, 0);
+      actor->phase = 1;
     }
     break;
   case 1:
-    if (func_000A1F50(puVar2[0x90]) == 0) {
-      puVar1 = (int *)puVar2[0xbe];
-      func_000A1D10(puVar2[0x90],1,*puVar1,puVar1[1],puVar1[2],0);
-      func_0009D3E0(puVar2[0x6d]);
-      puVar2[0xc5] = 2;
+    if (func_000A1F50(actor->effect) == 0) {
+      func_000A1D10(actor->effect, 1, actor->end->x, actor->end->y, actor->end->z, 0);
+      func_0009D3E0(actor->body);
+      actor->phase = 2;
     }
     break;
   case 2:
-    if (func_000A1F50(puVar2[0x90]) == 0) {
-      *puVar2 = puVar2[0xc6];
-    }
+    if (func_000A1F50(actor->effect) == 0)
+      actor->state = actor->nextState;
     break;
   }
 }
