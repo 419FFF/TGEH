@@ -748,7 +748,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         float step, angle, x, y, z;
         for (i = 0; i < 60; ++i) {
             float step, x, y, angle;
-            step = (float)i;
+            step = i;
             color[2] = 1;
             color[1] = 0;
             color[0] = 0;
@@ -771,6 +771,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
     _func_00084740();
 }
 
+#pragma optimize("gt", on)
 void _func_000A42E0(int param_1) {
-    hud_draw<0>(param_1);
+    hud_draw<0x40002>(param_1);
 }
