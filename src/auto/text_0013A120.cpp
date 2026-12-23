@@ -182,7 +182,30 @@ static __declspec(noinline) void func_00139C70(int voice)
   } while (status == 1);
 }
 
-void _func_0013A470(int param_1){extern int _D_00334C98,_D_001E8878,_D_00334CA4;extern void _func_0013AF50(int);extern void __stdcall _func_001AF9A1(int);extern void __stdcall _func_001AEB37(int);extern void _func_00139C70(int);extern void _func_0013AF70(int);char*p=(char*)param_1;if(*(p+0x1d)==0||*(int*)(p+0x14)==0)return;_func_0013AF50(_D_00334C98);_func_001AF9A1(*(int*)(p+0x88));if(*(p+0x1c)!=0&&_D_001E8878==8){_func_00139C70(*(int*)(p+0x88));}else{_func_001AEB37(*(int*)(p+0x88));--_D_00334CA4;}int global=_D_00334C98;*(int*)(p+0x88)=0;*(int*)(p+0x14)=0;*(p+0x1d)=0;_func_0013AF70(global);}
+void func_0013A470(SndObj *obj)
+{
+  extern int D_00334CA4;
+  void func_0013AF50(int);
+  void func_0013AF70(int);
+  void __stdcall func_001AF9A1(int);
+  void __stdcall func_001AEB37(int);
+
+  if (obj->b1d && obj->f14) {
+    func_0013AF50(_D_00334C98);
+    func_001AF9A1(obj->f88);
+    if (obj->b1c && _D_001E8878 == 8) {
+      func_00139C70(obj->f88);
+      obj->f88 = 0;
+    } else {
+      func_001AEB37(obj->f88);
+      D_00334CA4--;
+      obj->f88 = 0;
+    }
+    obj->f14 = 0;
+    obj->b1d = 0;
+    func_0013AF70(_D_00334C98);
+  }
+}
 
 static __declspec(noinline) void _func_0013A4F0(S960 *obj)
 {
