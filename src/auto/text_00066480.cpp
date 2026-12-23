@@ -39,6 +39,64 @@ float _func_00066480(unsigned int *tbl, int ctx, unsigned int scale)
     return bestIdx;
 }
 
+void func_00066590(void)
+{
+  int func_00110060(...);
+  int func_00115100(...);
+  int func_00115170(...);
+  int func_0012F250(...);
+  void func_0011F270(int, float, float *, float *);
+  float func_0012EA60(...);
+  int func_0012F120(...);
+  int func_00130620(...);
+  void func_0012FE20(float *, float, int, int);
+  extern int D_00307DF8;
+  extern char D_001D5450;
+  extern int D_002F776C;
+  extern float D_002F7774, D_002F7778, D_002F777C;
+  extern float D_001D2A10;
+  extern E660C0 D_002EEC60;
+  int bone;
+  float t;
+  float a[4], b[4], c[4];
+  __declspec(align(16)) float m[16];
+  float n[16];
+  float local_d0[16];
+  float local_90[16];
+  float p[16];
+
+  func_00110060(*(int *)(D_00307DF8 + 0x2c), m);
+  bone = func_00115100(*(int *)(D_00307DF8 + 0x98), &D_001D5450);
+  func_00115170(*(int *)(D_00307DF8 + 0x98), bone, local_90);
+  func_0012F250(p, local_90, m);
+  t = _func_00066480((unsigned int *)(D_002F776C + 4), (int)(p + 12), 0x32);
+  func_0011F270(D_002F776C + 4, t, b, c);
+  func_0012EA60(c);
+  a[0] = D_002F7774 * c[0] + b[0];
+  a[1] = D_002F7774 * c[1] + b[1];
+  a[2] = D_002F7774 * c[2] + b[2];
+  a[3] = 1.0f;
+  t = _func_00066480((unsigned int *)(D_002F776C + 4), (int)a, 0x32);
+  func_0011F270(D_002F776C + 4, t, a, 0);
+  a[1] = D_002F7778 + a[1];
+  b[1] = a[1];
+  a[3] = 1.0f;
+  b[3] = 1.0f;
+  func_0012F120(local_d0);
+  func_00130620(local_d0, a, b, 0);
+  func_0012F120(n);
+  func_0012FE20(n, D_002F777C * D_001D2A10, 0, 0);
+  func_0012F250(m, n, local_d0);
+  m[12] = a[0];
+  m[13] = a[1];
+  m[14] = a[2];
+  m[3] = 0.0f;
+  m[7] = 0.0f;
+  m[11] = 0.0f;
+  m[15] = 1.0f;
+  D_002EEC60 = *(E660C0 *)m;
+}
+
 void func_000667A0(int a0, int a1, int a2, int a3, int a4) {
     extern int D_002F776C;
     extern int D_002F7770;
