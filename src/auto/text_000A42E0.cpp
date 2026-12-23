@@ -407,7 +407,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         return;
     }
 #define TSTATE (*((C & 0x2000) ? &_D_00312480 : &trips.state))
-    switch (TSTATE) {
+    switch ((C & 0xf) == 8 ? state : TSTATE) {
     case 1:
         if (_D_00311680==0 && pieces.complete==0) {
             HUD_STAY(TSTATE, trips.time)
