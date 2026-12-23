@@ -8,23 +8,20 @@ struct Fader66290 { int obj; float alpha; unsigned char hidden; };
 
 #pragma optimize("", on)
 
+#pragma optimize("y", on)
 void func_00066290(int name)
 {
   struct Vec { float x, y, z; };
-  struct Item { int obj; float alpha; unsigned char hidden; };
   int func_0013F294(...);
   void func_00110060(...);
   char func_0011B020(...);
   void func_00088A50(int, float, int);
   extern char D_001D55E4[];
   extern int D_00307DF8, D_00313B60;
-  extern float D_001D27FC, D_001D29E0, D_001D27B0, D_001D3E00;
-  extern int D_002F773C;
-  Item *const items = (Item *)&D_002F773C;
+  extern Fader66290 D_002F773C[4];
   __declspec(align(16)) float hit[16];
   __declspec(align(16)) float m[16];
   Vec player, camera, left, right, point;
-  double ox, oy, oz;
   int i;
 
   if (func_0013F294(name, D_001D55E4, 14) == 0) {
@@ -36,30 +33,26 @@ void func_00066290(int name)
     camera.x = m[12];
     camera.y = m[13];
     camera.z = m[14];
-    ox = (double)m[0] * D_001D27FC;
-    oy = (double)m[1] * D_001D27FC;
-    oz = (double)m[2] * D_001D27FC;
-    left.x = player.x - ox;
-    left.y = player.y - oy;
-    left.z = player.z - oz;
-    right.x = ox + player.x;
-    right.y = oy + player.y;
-    right.z = oz + player.z;
+    left.x = player.x - m[0] * 100.0f;
+    left.y = player.y - m[1] * 100.0f;
+    left.z = player.z - m[2] * 100.0f;
+    right.x = m[0] * 100.0f + player.x;
+    right.y = m[1] * 100.0f + player.y;
+    right.z = m[2] * 100.0f + player.z;
     for (i = 0; i < 4; i++) {
-      items[i].hidden = 0;
-      if (func_0011B020(items[i].obj, &camera, &player, &point, 0, hit) ||
-          func_0011B020(items[i].obj, &camera, &left, &point, 0, hit) ||
-          func_0011B020(items[i].obj, &camera, &right, &point, 0, hit))
-        items[i].hidden = 1;
-      if (items[i].hidden) {
-        items[i].alpha = (double)items[i].alpha - D_001D29E0;
-        if ((double)items[i].alpha < D_001D3E00) items[i].alpha = 0.4f;
+      D_002F773C[i].hidden = 0;
+      if (func_0011B020(D_002F773C[i].obj, &camera, &player, &point, 0, hit) ||
+          func_0011B020(D_002F773C[i].obj, &camera, &left, &point, 0, hit) ||
+          func_0011B020(D_002F773C[i].obj, &camera, &right, &point, 0, hit))
+        D_002F773C[i].hidden = 1;
+      if (D_002F773C[i].hidden) {
+        D_002F773C[i].alpha -= 0.1f;
+        if (D_002F773C[i].alpha < 0.4f) D_002F773C[i].alpha = 0.4f;
       } else {
-        items[i].alpha = (double)items[i].alpha + D_001D29E0;
-        if ((double)items[i].alpha > D_001D27B0) items[i].alpha = 1.0f;
+        D_002F773C[i].alpha += 0.1f;
+        if (D_002F773C[i].alpha > 1.0f) D_002F773C[i].alpha = 1.0f;
       }
-      func_00088A50(items[i].obj, items[i].alpha, 1);
+      func_00088A50(D_002F773C[i].obj, D_002F773C[i].alpha, 1);
     }
   }
 }
-
