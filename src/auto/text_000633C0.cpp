@@ -86,21 +86,21 @@ static __declspec(noinline) void _func_00063530(int *obj, volatile float value)
 static __declspec(noinline) void _func_000635B0(int *p, int *out, float *v)
 {
   extern int g_player;
-  extern float D_002EF4E0, D_001D41D4, D_001E3B34, D_001D290C;
+  extern float D_002EF4E0, D_001D41D4, D_001E3B34;
   extern char D_001D3D68;
   int func_001100A0(...);
   void _func_00063270(float *);
   float func_00131210(float);
   int *object_get_property(int, void *, int);
-  int func_0005D410(...);
+  int func_0005D410(float, float *, int *);
   int tmp;
   int *st = *(int **)(g_player + 0x110);
   func_001100A0(*(int *)(g_player + 0x2c), &tmp);
   _func_00063270(v);
-  if (func_00131210(v[1] - D_002EF4E0) <= D_001D41D4)
-    v[1] = D_002EF4E0 = (v[1] - D_002EF4E0) * D_001E3B34 + D_002EF4E0;
-  else
+  if (func_00131210(v[1] - D_002EF4E0) > D_001D41D4)
     v[1] = D_002EF4E0 = v[1];
+  else
+    v[1] = D_002EF4E0 = (v[1] - D_002EF4E0) * D_001E3B34 + D_002EF4E0;
   if (st[0] == 0xf) {
     int *r = object_get_property(g_player, &D_001D3D68, 0);
     if (st[0xd5] == 1) {
