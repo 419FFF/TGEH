@@ -23,29 +23,26 @@ void func_0009C8B0(int p, int q, float a, float b, float c, float d)
     for (unsigned int i = 0; i < params->count; i++) {
         if (func_0011B4F0(params->list[i].name, name) == 0) {
             if (params->list[i].kind == 3) {
-                ((int (*)[4])D_0030C178)[i][0] = *(int *)&a;
-                ((int (*)[4])D_0030C178)[i][1] = *(int *)&b;
-                ((int (*)[4])D_0030C178)[i][2] = *(int *)&c;
-                ((int (*)[4])D_0030C178)[i][3] = *(int *)&d;
+                ((ParamValue *)D_0030C178)[i] = *(ParamValue *)&a;
                 return;
             }
             switch (params->list[i].type) {
             case 0:
-                (*(float (**)[4])(p + 0x24))[n][0] = a;
+                (*(ParamValue **)(p + 0x24))[n].x = a;
                 return;
             case 1:
-                (*(int (**)[4])(p + 0x24))[n][0] = func_001053E0(D_00307D18, a);
+                *(int *)&(*(ParamValue **)(p + 0x24))[n].x = func_001053E0(D_00307D18, a);
                 return;
             case 2:
-                (*(float (**)[4])(p + 0x24))[n][0] = a;
-                (*(float (**)[4])(p + 0x24))[n][1] = b;
-                (*(float (**)[4])(p + 0x24))[n][2] = b;
-                (*(float (**)[4])(p + 0x24))[n][3] = b;
+                (*(ParamValue **)(p + 0x24))[n].x = a;
+                (*(ParamValue **)(p + 0x24))[n].y = b;
+                (*(ParamValue **)(p + 0x24))[n].z = c;
+                (*(ParamValue **)(p + 0x24))[n].w = d;
                 return;
             case 3:
-                (*(int (**)[4])(p + 0x24))[n][0] = *(int *)&a;
-                (*(int (**)[4])(p + 0x24))[n][1] = *(int *)&b;
-                (*(float (**)[4])(p + 0x24))[n][2] = c;
+                *(int *)&(*(ParamValue **)(p + 0x24))[n].x = *(int *)&a;
+                *(int *)&(*(ParamValue **)(p + 0x24))[n].y = *(int *)&b;
+                (*(ParamValue **)(p + 0x24))[n].z = c;
                 return;
             }
             return;
