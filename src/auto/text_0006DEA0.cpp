@@ -48,7 +48,19 @@ static __declspec(noinline) unsigned int func_0006DEE0(const char *name)
 }
 
 #pragma intrinsic(strcpy)
-unsigned int func_0006DF20(const char *name){extern unsigned int D_002F9C10;extern char D_002F8300[][0x40];int func_0013F2E9(...);unsigned int i;for(i=0;i<D_002F9C10;i++){if(func_0013F2E9(name,D_002F8300[i])==0)return i;}strcpy(D_002F8300[D_002F9C10],name);return D_002F9C10++;}
+static __declspec(noinline) unsigned int func_0006DF20(const char *name)
+{
+  extern unsigned int D_002F9C10;
+  extern char D_002F8300[][0x40];
+  int func_0013F2E9(...);
+  unsigned int i;
+  for (i = 0; i < D_002F9C10; i++) {
+    if (func_0013F2E9(name, D_002F8300[i]) == 0)
+      return i;
+  }
+  strcpy(D_002F8300[D_002F9C10], name);
+  return D_002F9C10++;
+}
 
 void func_0006DF80(void)
 {
