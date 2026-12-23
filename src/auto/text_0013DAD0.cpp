@@ -70,7 +70,7 @@ int func_0013DCE0(unsigned int a, unsigned int *p, unsigned int n);
 int __fastcall func_0013DCE0(unsigned int n, unsigned int *p) { if(n<p[1]) { unsigned char *s=(unsigned char*)p[n+2]; if(!s) return 1; switch(*(unsigned int*)(s+4)) { case 0: return (*s=='\0')+1; case 1: case 4: return 4; case 2: case 6: return 5; case 3: case 5: return 3; } return 1; } return ((1<<n)&*p) ? 1 : -1; }
 
 void __fastcall func_0013DAD0(int i, int v, int p);
-void func_0013DD50(int p, unsigned short bits)
+static __declspec(noinline) void func_0013DD50(char *p, unsigned short bits)
 {
   int i = 0;
   int s = 0;
