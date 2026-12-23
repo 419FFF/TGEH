@@ -443,8 +443,9 @@ void _func_00088F10(int idx, int value);
     func_00088F10(0x8f, 0);
   else
     func_00088F10(0x8f, 1);
-  if (p->unk_0x2C != 0)
-    func_00088F10(0x3b, 1);
+      if (SKIP & 128) ;
+    else if (p->unk_0x2C != 0)
+      func_00088F10(0x3b, 1);
   else
     func_00088F10(0x3b, 0);
   if (p->unk_0x30 != 0)
