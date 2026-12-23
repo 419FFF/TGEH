@@ -386,7 +386,9 @@
     *(float *)(q + 0x15c) = _func_00047510(m.row[2].x, m.row[2].z);
     COPY_VEC3(&v, p + 0xe8);
     func_0012F7A0(&v, &m);
-#if LAND == 0
+#ifdef LANDCODE
+    LANDCODE
+#elif LAND == 0
     {
       int x = ((int *)&v)[0], y = ((int *)&v)[1];
       *(float *)(q + 0x144) = v.z;
