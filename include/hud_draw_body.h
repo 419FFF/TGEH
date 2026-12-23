@@ -49,7 +49,7 @@
         int i = 0;
         for (unsigned offset = 0; offset < 9 * sizeof(HudItem); offset += sizeof(HudItem), ++i) {
             float *entry = (float *)((char *)D_00312080 + offset);
-            int &icon = *(int *)(entry + 4);
+            volatile int &icon = ((HudItem *)entry)->icon;
             if (remaining >= 3) {
                 icon = D_00312470[3];
                 remaining -= 3;
