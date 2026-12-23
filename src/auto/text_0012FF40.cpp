@@ -6,9 +6,9 @@ struct Row4 { float v[4]; };
 struct Axis { float x, y, z; int w; };
 static __forceinline void CrossAxis(Axis *out, const Axis *a, const Axis *b)
 {
-  out->x = a->y * b->z - a->z * b->y;
-  out->y = a->z * b->x - a->x * b->z;
-  out->z = a->x * b->y - a->y * b->x;
+  out->x = b->z * a->y - b->y * a->z;
+  out->y = b->x * a->z - b->z * a->x;
+  out->z = b->y * a->x - b->x * a->y;
 }
 
 extern float D_001D27B0;
