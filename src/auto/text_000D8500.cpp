@@ -62,6 +62,11 @@ static __forceinline DigCell *dig_cell(DigRoom *room, char x, char y)
     return &room->cells[x][y];
 }
 
+static __forceinline void dig_update(DigRoom *room, const char &x, char y)
+{
+    room->cells[x][y].tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
+}
+
 static __forceinline bool dig_open_at(DigRoom *room, char x, char y)
 {
     if (x >= 0 && x < 16 && y >= 0 && y < 12) {
@@ -74,51 +79,27 @@ static __forceinline bool dig_open_at(DigRoom *room, char x, char y)
 void _func_000D85F0(char *param_1, char param_2)
 {
     extern int D_0031E508;
-    extern int D_001E5468[];
-    int func_000D74D0(...);
-    int *iVar1;
-    int iVar3;
-    int iVar4;
-    char cVar5;
-    char cVar7;
+    DigPos *pos = (DigPos *)param_1;
+    DigWorld *world = (DigWorld *)D_0031E508;
+    DigRoom *room = &world->rooms[0][pos->row * 6 + pos->col];
+    char x, y;
 
-    iVar4 = D_0031E508;
-    iVar3 = ((int)param_1[1] + *param_1 * 6) * 0x900 + 4 + D_0031E508;
-    if (param_2 != '\0') {
-        cVar7 = param_1[3];
-        cVar5 = func_000D8500(iVar3, param_1[2], cVar7);
-        *(int *)(iVar3 + 4 + ((int)cVar7 + param_1[2] * 0xc) * 0xc) = D_001E5468[cVar5];
-    }
-    cVar7 = param_1[2];
-    cVar5 = param_1[3] - 1;
-    if (cVar7 >= 0 && cVar7 < 0x10 && cVar5 >= 0 && cVar5 < 0xc) {
-        iVar1 = (int *)(iVar3 + ((int)cVar5 + cVar7 * 0xc) * 0xc);
-        if (iVar1[1] != 0x14 && !(char)func_000D74D0(iVar1)) {
-            cVar7 = func_000D8500(iVar3, cVar7, cVar5);
-            iVar1[1] = D_001E5468[cVar7];
-        }
-    }
-    cVar7 = param_1[3];
-    cVar5 = param_1[2] - 1;
-    if (cVar5 >= 0 && cVar5 < 0x10 && cVar7 >= 0 && cVar7 < 0xc) {
-        iVar1 = (int *)(iVar3 + ((int)cVar7 + cVar5 * 0xc) * 0xc);
-        if (iVar1[1] != 0x14 && !(char)func_000D74D0(iVar1)) {
-            cVar7 = func_000D8500(iVar3, cVar5, cVar7);
-            iVar1[1] = D_001E5468[cVar7];
-        }
-    }
-    cVar7 = param_1[2] - 1;
-    cVar5 = param_1[3] - 1;
-    if (cVar7 >= 0 && cVar7 < 0x10 && cVar5 >= 0 && cVar5 < 0xc) {
-        iVar1 = (int *)(iVar3 + ((int)cVar5 + cVar7 * 0xc) * 0xc);
-        if (iVar1[1] != 0x14 && !(char)func_000D74D0(iVar1)) {
-            cVar7 = func_000D8500(iVar3, cVar7, cVar5);
-            iVar1[1] = D_001E5468[cVar7];
-        }
-    }
-    if (param_2 != '\0') {
-        *(int *)(iVar4 + 0xd804) = *(int *)param_1;
-    }
+    if (param_2)
+        room->cells[pos->x][pos->y].tile = _D_001E5468[(char)func_000D8500((int)room, pos->x, pos->y)];
+    x = pos->x;
+    y = pos->y - 1;
+    if (dig_open_at(room, x, y))
+        room->cells[x][y].tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
+    x = pos->x - 1;
+    y = pos->y;
+    if (dig_open_at(room, x, y))
+        room->cells[x][y].tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
+    x = pos->x - 1;
+    y = pos->y - 1;
+    if (dig_open_at(room, x, y))
+        room->cells[x][y].tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
+    if (param_2)
+        world->player = *pos;
 }
 
 void func_000D87B0(char *param_1)
