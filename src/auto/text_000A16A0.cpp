@@ -39,6 +39,40 @@ extern void func_00116FB0(...);
 extern float _D_001D27B8;
 extern float _func_00116480(int);
 
- void _func_000A16A0(int param_1,int param_2,int param_3) { int func_000A18A0(...);extern int D_003080AC;if((param_3>>5)&1u){volatile int three=3;int eax=three;int v=param_2;func_000A18A0(param_1+0x64,v,eax);return;}int edx=D_003080AC;int eax=(edx!=0)+1;int v=param_2;func_000A18A0(param_1+0x64,v,eax);}
+extern "C" char *strcpy(char *, const char *);
+void func_000A16A0(int param_1, int *param_2, int param_3)
+{
+    int func_001154A0(...);
+    int func_00125490(...);
+    int func_00124F20(...);
+    extern int D_003080AC;
+    int item = param_2[1];
+    char name[128];
+
+    strcpy(name, *(char **)(*(int *)(param_1 + 0x18) + 0xc));
+    strcat(name, *(char **)(item + 0xc));
+    strcat(name, (char *)(param_1 + 0x1c));
+    switch (*(int *)(item + 0x14)) {
+    case 1:
+        strcat(name, ".anb");
+        *(int *)(param_1 + 0x14) = *param_2 = func_001154A0(*(int *)(item + 0x10), name, param_3);
+        break;
+    case 2:
+        strcat(name, ".anr");
+        *param_2 = func_00125490(*(int *)(item + 0x10), name, param_3);
+        break;
+    case 3:
+        strcat(name, ".anr");
+        *param_2 = func_00125490(*(int *)(item + 0x10), name, param_3);
+        break;
+    case 5:
+        strcat(name, ".anm");
+        if (D_003080AC == 0)
+            *param_2 = func_00124F20(*(int *)(item + 0x10), name, 0);
+        else
+            *param_2 = func_00124F20(*(int *)(item + 0x10), name, 1);
+        break;
+    }
+}
 
  void _func_000A18A0(unsigned char *param_1,int param_2,unsigned char param_3) { int func_001165E0(...);extern int D_003080AC;if((param_3>>5)&1){int eax=3;func_001165E0(param_1+0x64,param_2,eax);}else{int edx=D_003080AC;int eax=(edx!=0)+1;func_001165E0(param_1+0x64,param_2,eax);}}
