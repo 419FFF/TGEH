@@ -191,6 +191,7 @@ int func_0013F5D2(...);
 void func_00142ACC(void);
 void func_00142A90(void);
 #pragma optimize("s", on)
+#define BUILD_CATCH_OBJECT(rec, rn, catch_, conv) func_0014235E((unsigned char *)(conv), (int)(rn), rec, catch_)
 static __declspec(noinline) void func_0014235E(unsigned char *self, int off, int *obj, int *hdr)
 {
   int *dst = (int *)off;
@@ -236,10 +237,10 @@ static __declspec(noinline) void _func_001424DA(int *pExcept, int *pRN, int cont
   int continuation;
   if (pConv != 0)
     func_0014235E((unsigned char *)pConv, (int)pRN, pExcept, pCatch);
-  if (pMarker != 0)
-    _func_0013F5D9(pMarker, pExcept);
-  else
+  if (pMarker == 0)
     _func_0013F5D9(pRN, pExcept);
+  else
+    _func_0013F5D9(pMarker, pExcept);
   _func_00142085(pRN, pDC, pFuncInfo, pEntry[0]);
   pRN[2] = pEntry[1] + 1;
   continuation = CALL_CATCH_BLOCK(pCatch[3], pExcept, pRN, context, pFuncInfo, depth, 0x100);
