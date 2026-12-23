@@ -19,6 +19,14 @@ static __forceinline unsigned char ranges_overlap(float min0, float max0, float 
   return func_00110A20(min0, max0, min1, max1, &depth);
 }
 
+/* Whether a triangle reaches the sphere of this radius around the origin along an axis. */
+static __forceinline unsigned char axis_overlaps(float *axis, float *a, float *b, float *c, float radius)
+{
+  Range range;
+  project_triangle(&range, axis, a, b, c);
+  return ranges_overlap(range.min, range.max, -radius, radius);
+}
+
 #pragma optimize("", on)
 bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
 {
