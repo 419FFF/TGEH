@@ -478,7 +478,7 @@ void func_00132C60(MeshBuffers *buffers)
     }
   }
   if (buffers->flags & 0x20000) {
-    func_00116FB0(*(void **)&buffers->pad20[4]);
+    func_00116FB0(((void **)buffers)[9]);
   }
   for (i = (buffers->flags & 0x40000) ? 3 : 0; i < buffers->streamCount; i++) {
     func_0014E090(&buffers->streams[i]);
