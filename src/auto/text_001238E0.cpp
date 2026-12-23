@@ -264,68 +264,92 @@ void func_00124330(int param_1, int param_2)
 }
 void _func_001244D0(void){ extern unsigned char D_0033151C; extern int D_00331514,D_0033136C,D_00331368,D_0033150C; extern unsigned D_00331508,D_00331518; extern int D_003311D8[]; if(D_0033151C)func_00116FB0(D_00331514);func_00129C90(D_0033136C);func_00110760(D_00331368);func_00110760(D_0033150C);for(unsigned i=0;i<D_00331508;i++){int p=D_003311D8[i];if(*(int*)(p+0x70))func_00116FB0(*(int*)(p+0x70));func_00133BB0(*(int*)(p+0xc));*(int*)(p+0xc)=0;func_00116FB0(p);}D_00331508=0;D_00331518=0;}
 
+#pragma optimize("y", on)
 void func_00124570(int *param_1, int param_2)
 {
+  struct Caster {
+    int object;
+    int unk_0x4;
+    float maxDist;
+    int unk_0xC;
+    unsigned short size;
+    char unk_0x12;
+    char flags;
+    float unk_0x14[4];
+    float center[4];
+    float radius;
+  };
+  struct ShadowSlot {
+    int owner;
+    int object;
+    int frame;
+    int texture;
+    int unk_0x10[17];
+    Caster *caster;
+    float pos[3];
+    float dist;
+    int unk_0x68;
+    char unk_0x6C;
+    char unk_0x6D;
+    int unk_0x70;
+    int unk_0x74[3];
+  };
   int func_001100A0(...);
   int func_00123370(...);
-  extern float D_001D27B8;
   int func_0012F730(...);
   int func_0012F810(...);
-  extern char D_003292F0, D_00329280;
-  double func_0012E8E0(...);
-  double vec3_length(...);
+  extern char D_003292F0, D_00329280[][16];
+  float func_0012E8E0(...);
+  float func_0012E940(...);
   extern unsigned D_00331508;
   extern int* D_003311D8[];
-  int* func_00116A90(...);
+  ShadowSlot* func_00116A90(...);
   int func_00135860(...);
   extern int D_00331520;
-  int *p = param_1;
-  int local_20[3];
-  char local_10[16];
-  unsigned i;
-  char *q;
+  Caster *p = (Caster *)param_1;
   float f;
-  int *s;
+  int m;
+  int size;
+  float pos[4];
+  float plane[4];
+  unsigned i;
+  ShadowSlot *s;
   int e;
 
   if (p == 0) return;
-  func_001100A0(*p, &param_1);
-  p[0xd] = 0xbf800000;
-  func_00123370(p, param_1);
-  if (!((double)*(float*)&p[0xd] >= (double)D_001D27B8)) return;
-  func_0012F730(local_20, p + 9, param_1);
-  func_0012F810(local_10, local_20, &D_003292F0);
-  i = 0;
-  q = &D_00329280;
-  do {
-    if (func_0012E8E0(local_10, q) <= (double)*(float*)&p[0xd]) { i++; q += 0x10; }
-    else break;
-  } while (i < 6);
-  if (i >= 6) return;
-  f = (float)vec3_length(local_10);
-  if ((((char*)p)[0x13] & 0x10) || (double)f <= (double)*(float*)&p[2]) {
-    e = *p;
-    s = 0;
-    for (i = 0; i < D_00331508; i++) {
-      s = D_003311D8[i];
-      if (s[0] == param_2 && s[1] == e) goto found;
-    }
-    s = func_00116A90(0x80, 1, 1);
-    s[0] = param_2;
-    s[1] = e;
-    s[3] = func_00135860((short)p[4], (short)p[4], 0x10, 0, 0);
-    s[0x15] = (int)p;
-    s[0x1c] = 0;
-    *((char*)s + 0x6d) = 1;
-    s[0x19] = 0x49742400;
-    D_00331508++;
-    D_003311D8[i] = s;
-found:
-    s[2] = D_00331520;
-    *(float*)&s[0x19] = f;
-    s[0x16] = local_20[0];
-    s[0x17] = local_20[1];
-    s[0x18] = local_20[2];
+  func_001100A0(p->object, &m);
+  p->radius = -1.0f;
+  func_00123370(p, m);
+  if (p->radius < 0.0f) return;
+  func_0012F730(pos, p->center, m);
+  func_0012F810(plane, pos, &D_003292F0);
+  for (i = 0; i < 6; i++) {
+    if (func_0012E8E0(plane, D_00329280[i]) > p->radius) break;
   }
+  if (i < 6) return;
+  f = func_0012E940(plane);
+  if (!(p->flags & 0x10) && f > p->maxDist) return;
+  e = p->object;
+  for (i = 0; i < D_00331508; i++) {
+    s = (ShadowSlot *)D_003311D8[i];
+    if (s->owner == param_2 && s->object == e) goto found;
+  }
+  s = func_00116A90(0x80, 1, 1);
+  size = p->size;
+  s->owner = param_2;
+  s->object = e;
+  s->texture = func_00135860(size, size, 0x10, 0, 0);
+  s->caster = p;
+  s->unk_0x70 = 0;
+  s->unk_0x6D = 1;
+  s->dist = 1000000.0f;
+  D_003311D8[i] = (int *)s;
+  D_00331508++;
+found:
+  s->frame = D_00331520;
+  s->dist = f;
+  s->pos[0] = pos[0];
+  s->pos[1] = pos[1];
+  s->pos[2] = pos[2];
 }
-
+#pragma optimize("y", off)
