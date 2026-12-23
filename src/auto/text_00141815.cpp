@@ -90,15 +90,13 @@ void func_00142153(void *a, char b)
   }
 }
 
-int __fastcall _func_00142198(volatile int *p, int base)
+/* Moves an object pointer to the base class a pointer-to-member displacement names. */
+static __declspec(noinline) int _func_00142198(int obj, const int *pmd)
 {
-    int b = base;
-    int result = p[0] + b;
-    if (p[1] >= 0) {
-        int offset = p[1];
-        int field = p[2];
-        int table = *(int *)(offset + b);
-        result += *(int *)(table + field) + offset;
+    int result = obj + pmd[0];
+    if (pmd[1] >= 0) {
+        int offset = pmd[1];
+        result += *(int *)(*(int *)(offset + obj) + pmd[2]) + offset;
     }
     return result;
 }
