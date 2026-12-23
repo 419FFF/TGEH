@@ -3,7 +3,9 @@
 
 /* The two setters of an object's block at +0x17c (func_0001E500 of text_0001D6F0.cpp, func_000204F0 of
    text_000204F0.cpp). The game passes the object in eax, which Visual C++ 7 does for a static function whose
-   body it sees: files that call them include this. */
+        body it sees: files that call them include this. These copies aren't in the game's files that include them, so
+     they go to a section of their own: in .text they'd follow the file's last function and pad it. */
+#pragma code_seg(push, ".text$copies")
 static __declspec(noinline) void func_0001E500(int p)
 {
   int *q = (int *)(p + 0x17c);
