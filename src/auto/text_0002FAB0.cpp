@@ -484,7 +484,7 @@ static __forceinline void slide_update(int param_1, int *param_2)
             *((char *)param_2 + 0x346) = 0;
             *((char *)param_2 + 0x347) = 0;
         }
-        if (PAD307D0(D_00313A68).pressed)
+        if (!(V & 4096) && PAD307D0(D_00313A68).pressed)
             param_2[0] = 0x18;
     }
     if (V & 256) return;
