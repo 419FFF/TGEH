@@ -488,14 +488,14 @@
                                 if (r != 0) {
                                     UNIT_ERROR(r)
                                 } else {
-                                    D_00313D84 = D_00313D7C;
-                                    memcpy(D_00313D68, (void*)out, D_00313D70);
-                                    D_00313BB0 = D_00313BA8;
-                                    D_00313DAC = 0x31;
-                                }
-                            }
-                        }
-                    }
+                                                                          D_00313D84 = D_00313D7C;
+                                      D_00313BB0 = D_00313BA8;
+                                      memcpy(D_00313D68, (void*)out, D_00313D70);
+                                      D_00313DAC = 0x31;
+                                  }
+                              }
+                          }
+                      }
                     func_00138D60(buf);
                 }
             }
