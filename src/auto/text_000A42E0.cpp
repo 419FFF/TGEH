@@ -470,6 +470,7 @@ hidden:
             } else {
                 float *mtx = item.mtx;
                 item.angle = counters.items[0].angle;
+                if (V==7) hud_spin(mtx); else
                 if (V==1) hud_rotate(mtx, mtx[16]*6.28318023681640625f);
                 else if (V==7) ((HudModel *)mtx)->spin();
                 else if (V>=4) { float angle = mtx[16]*6.28318023681640625f; func_0012FE20(mtx, 0, angle, 0); }
