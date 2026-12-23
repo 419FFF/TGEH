@@ -93,8 +93,8 @@ bool func_00120040(char *obj, int arg, unsigned int n, unsigned int *counts, flo
     return true;
 }
 
-#pragma optimize("y", off)
-int func_00120170(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, char *param_7)
+#pragma optimize("y", on)
+int func_00120170(int param_1, int list, int count, int param_4, int param_5, int param_6, char *parent)
 {
   extern int D_003291C0, D_00329250, D_00329248, D_00329330, D_00329254, D_003281D0;
   extern char D_00325314[], D_00325318[];
@@ -103,67 +103,60 @@ int func_00120170(int param_1, int param_2, int param_3, int param_4, int param_
   char func_0011A930(...);
   char func_00120040(...);
   int func_0011F960(...);
-  int *piVar1;
-  int iVar2;
-  int *puVar3;
-  int uVar5;
-  char *puVar7;
-  int uVar6;
-  char local_50[76];
+  __declspec(align(16)) struct Matrix { float m[4][4]; };
+  Matrix local;
+  void *matrix;
+  int saved;
+  int *link;
 
-  if (*(int *)(param_1 + 0x24) == D_003291C0) {
-    return param_3;
-  }
+  if (*(int *)(param_1 + 0x24) == D_003291C0)
+    return count;
   *(int *)(param_1 + 0x24) = D_003291C0;
-  if (param_7 == 0) {
-    func_0011FED0(param_1, local_50);
-    param_7 = local_50;
-  }
-  uVar5 = func_0011F920(param_1);
+  matrix = parent ? (void *)parent : (func_0011FED0(param_1, &local), (void *)&local);
+  saved = func_0011F920(param_1);
   if ((*(unsigned short *)(param_1 + 0x20) & 0x201) != 0) {
     D_00329250++;
   } else {
     D_00329248++;
-    if (*(int *)(D_00325314 + (unsigned)*(unsigned char *)(param_1 + 0x22) * 0x1c) != 0) {
+    if (*(int *)(D_00325314 + *(unsigned char *)(param_1 + 0x22) * 0x1c) != 0) {
       if (D_00329330 == 0 && (*(unsigned short *)(param_1 + 0x20) & 0x804) != 0) {
-        if (!((*(unsigned short *)(param_1 + 0x20) & 0x800) ? func_0011A930(param_1, param_7, param_4, param_5, param_6) : func_00120040(param_1, param_7, param_4, param_5, param_6))) {
-          D_00329254++;
-          goto done;
+        if (*(unsigned short *)(param_1 + 0x20) & 0x800) {
+          if (!func_0011A930(param_1, matrix, param_4, param_5, param_6)) {
+            D_00329254++;
+            goto done;
+          }
+        } else {
+          if (!func_00120040(param_1, matrix, param_4, param_5, param_6)) {
+            D_00329254++;
+            goto done;
+          }
         }
       }
-      (**(void (**)(int, char *, int))(D_00325314 + (unsigned)*(unsigned char *)(param_1 + 0x22) * 0x1c))(param_1, param_7, 0);
+      (*(void (**)(int, void *, int))(D_00325314 + *(unsigned char *)(param_1 + 0x22) * 0x1c))(param_1, matrix, 0);
     }
   }
 done:
-  for (piVar1 = *(int **)(param_1 + 0x30); piVar1 != 0; piVar1 = (int *)piVar1[3]) {
-    if ((*(unsigned char *)((char *)piVar1 + 6) & 0x10) == 0) {
-      iVar2 = *piVar1;
-      if ((*(unsigned char *)(iVar2 + 0x20) & 1) == 0 && *(unsigned char *)(iVar2 + 0x22) == D_003281D0) {
-        *(int *)(param_2 + param_3 * 4) = iVar2;
-        param_3++;
-      }
+  for (link = *(int **)(param_1 + 0x30); link != 0; link = (int *)link[3]) {
+    if ((*(unsigned short *)((char *)link + 6) & 0x10) == 0) {
+      int node = *link;
+      if ((*(unsigned short *)(node + 0x20) & 1) == 0 && *(unsigned char *)(node + 0x22) == D_003281D0)
+        ((int *)list)[count++] = node;
     }
   }
-  for (puVar3 = *(int **)(param_1 + 0x28); puVar3 != 0; puVar3 = (int *)puVar3[3]) {
-    if ((*(unsigned short *)((char *)puVar3 + 6) & 0x10) == 0) {
-      if ((*(unsigned short *)((char *)puVar3 + 6) & 1) == 0) {
-        puVar7 = 0;
-        uVar6 = *puVar3;
-      } else {
-        uVar6 = *puVar3;
-        puVar7 = param_7;
-      }
-      param_3 = func_00120170(uVar6, param_2, param_3, param_4, param_5, param_6, puVar7);
+  for (link = *(int **)(param_1 + 0x28); link != 0; link = (int *)link[3]) {
+    unsigned short flags = *(unsigned short *)((char *)link + 6);
+    if ((flags & 0x10) == 0) {
+      if (flags & 1)
+        count = func_00120170(*link, list, count, param_4, param_5, param_6, (char *)matrix);
+      else
+        count = func_00120170(*link, list, count, param_4, param_5, param_6, 0);
     }
   }
-  func_0011F960(uVar5);
-  if (*(int *)(D_00325318 + (unsigned)*(unsigned char *)(param_1 + 0x22) * 0x1c) != 0) {
-    (**(void (**)(int))(D_00325318 + (unsigned)*(unsigned char *)(param_1 + 0x22) * 0x1c))(param_1);
-  }
-  return param_3;
+  func_0011F960(saved);
+  if (*(int *)(D_00325318 + *(unsigned char *)(param_1 + 0x22) * 0x1c) != 0)
+    (*(void (**)(int))(D_00325318 + *(unsigned char *)(param_1 + 0x22) * 0x1c))(param_1);
+  return count;
 }
-
-#pragma optimize("y", on)
 void _func_00120300(char *root, unsigned int n, unsigned int *counts, float *pts, float *bounds)
 {
   int func_0011FD20(...);
