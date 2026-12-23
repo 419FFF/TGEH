@@ -146,8 +146,6 @@ __forceinline void steer_velocity(HeroStateH *state)
 void func_00038900(HeroH *hero, HeroStateH *state)
 {
   void func_0002F450(HeroH *, HeroStateH *);
-  float func_00131220(float);
-  float func_0012EA00(Vec2H *);
   char func_000B5650(int);
   void func_0006D7A0(HeroH *, MatrixH *, MoveH *);
   void func_00011CB0(MatrixH *, MatrixH *);
@@ -159,7 +157,6 @@ void func_00038900(HeroH *hero, HeroStateH *state)
   AnimH *func_0009C7A0(HeroH *, char *, int);
   void func_000A22B0(void *, int, int, int, float, float);
   char func_0002D170(HeroH *, HeroStateH *);
-  extern float D_001E461C, D_001E3A8C;
   extern Vec3H D_002EE848;
   extern char D_002EDDE8, D_001D3F60[], D_001D4444[], D_001D4428[], D_001D4408[];
   extern int D_00307DD8, D_003080FC, D_003080F8, D_00307D0C;
@@ -170,17 +167,10 @@ void func_00038900(HeroH *hero, HeroStateH *state)
   MoveH move;
   AnimH *anim;
 
-  if (state->step == 1) {
-  run:
-    func_0002F450(hero, state);
-  } else if (state->step == 0) {
-    if (state->bounced)
-      goto run;
-  } else {
-    goto collide;
-  }
-  if (true) {
+  if (state->step == 1 || state->step == 0) {
     Vec2H dir;
+    if (state->bounced)
+      func_0002F450(hero, state);
     float lengthSq = state->input.x * state->input.x + state->input.z * state->input.z;
     float accel = func_00131220(lengthSq) * 3.0f;
     dir.x = state->input.x;
@@ -207,7 +197,6 @@ void func_00038900(HeroH *hero, HeroStateH *state)
     else
       state->velocity.y = -300.0f;
   }
-collide:
   memset(&move, 0, sizeof(move));
   move.delta.x = D_001E461C * state->velocity.x;
   move.delta.y = D_001E461C * state->velocity.y;
