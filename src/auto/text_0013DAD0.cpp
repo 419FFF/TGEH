@@ -60,16 +60,14 @@ static __declspec(noinline) int func_0013DCE0(RenderKey *key, unsigned int stage
 {
   if (stage < key->textureCount) {
     TextureInfo *texture = key->textures[stage];
-    if (!texture) {
-opaque:
+    if (!texture)
       return 1;
-    }
     switch (texture->format) {
+    default: return 1;
     case 0: return texture->alpha ? 1 : 2;
     case 1: case 4: return 4;
     case 2: case 6: return 5;
     case 3: case 5: return 3;
-    default: goto opaque;
     }
   }
   return (key->flags & (1 << stage)) ? 1 : -1;
@@ -266,7 +264,20 @@ void func_0013E3A5(void) {
 }
 
 #pragma optimize("s", on)
-void _func_0013E3A6(unsigned int *param_1, unsigned int *param_2, unsigned int param_3) { unsigned int old = *param_1; *param_2 = old; param_2[1] = param_3; *param_1 = (unsigned int)param_2; }
+void func_0013E3A6(void)
+{
+  extern unsigned int D_002E8C10, D_002E8C14, D_002E8C18, D_002E8C1C, D_002E8C20, D_002E8C24;
+  extern int func_001405D8();
+  extern int func_00000000();
+  extern int func_00000000(int);
+  extern int func_00000000(int, int);
+  D_002E8C10 = (unsigned int)func_001405D8;
+  D_002E8C14 = (unsigned int)(int (*)())func_00000000;
+  D_002E8C18 = (unsigned int)(int (*)(int))func_00000000;
+  D_002E8C1C = (unsigned int)(int (*)(int, int))func_00000000;
+  D_002E8C20 = 0x1402d0;
+  D_002E8C24 = (unsigned int)func_001405D8;
+}
 #pragma optimize("", on)
 void func_0013E3A6(void);
 void func_00140629(void);
