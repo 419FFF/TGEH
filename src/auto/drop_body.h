@@ -14,6 +14,7 @@
 #define RAYDECL DropMatrix m; ALIGNED DropVec4 rayFrom; ALIGNED DropVec4 rayTo;
 #ifndef LOCALS2
 #define LOCALS2 DropMatrix m; DropVec4 offset; DropMatrix swing; DropVec3 up; ALIGNED DropVec4 axis; DropVec4 a;
+#endif
 #define CASE3DECL DropMatrix m;
 #define CASE4DECL DropMatrix m;
 #endif
