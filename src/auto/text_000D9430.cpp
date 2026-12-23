@@ -245,6 +245,48 @@ void _func_000D9FB0(void)
 
 void __cdecl _func_000DA0A0(void) { extern int _D_0031E514; extern char _D_001DB34C; extern float _D_001DB348; extern int __cdecl sound_find(int,void*); extern void __cdecl sound_play(int,int); extern void __cdecl _func_000D9C50(void); int p=_D_0031E514; sound_play(sound_find(*(int *)(p+0x10),&_D_001DB34C),0); float *t=(float *)(p+0xc08); *t-=_D_001DB348; if(*t<0.0f){ *t=0.0f; _func_000D9C50(); } }
 
+static float D_0031E6B4;
+
+void __cdecl _func_000DA100(void)
+{
+    extern int _D_0031E514, _D_0031B864, _D_0031B900;
+    extern unsigned int *_D_0031B8F0; /* first and last frame */
+    extern float _D_0031E6B4;
+    extern char _D_001DB360, _D_001DB370;
+    extern int __cdecl _func_0009C7A0(int, void *, int);
+    extern float __cdecl _func_000A2310(int);
+    extern void __cdecl _func_000A22B0(int, int, int, int, int, float);
+    extern int __cdecl sound_find(int, void *);
+    extern void __cdecl sound_play(int, int);
+    int g = _D_0031E514;
+    int anim;
+    int target;
+    float frame;
+
+    if (_D_0031B900 == 0x21) {
+        anim = _func_0009C7A0(_D_0031B864, &_D_001DB370, 0);
+        frame = _func_000A2310(_D_0031B864 + 100);
+        _D_0031E6B4 += *(float *)(g + 0x918) * 5.0f;
+        if (_D_0031E6B4 >= 1.0f) {
+            frame += 1.0f;
+            if (frame > _D_0031B8F0[1])
+                frame = (float)_D_0031B8F0[0];
+            target = (int)frame;
+            _func_000A22B0(_D_0031B864 + 100, 1, target, target, *(int *)(anim + 8), 0.2f);
+            _D_0031E6B4 = 0.0f;
+            sound_play(sound_find(*(int *)(_D_0031E514 + 0x10), &_D_001DB360), 0);
+        } else if (_D_0031E6B4 <= -1.0f) {
+            frame -= 1.0f;
+            if (frame < _D_0031B8F0[0])
+                frame = (float)_D_0031B8F0[1];
+            target = (int)frame;
+            _func_000A22B0(_D_0031B864 + 100, 1, target, target, *(int *)(anim + 8), 0.2f);
+            _D_0031E6B4 = 0.0f;
+            sound_play(sound_find(*(int *)(_D_0031E514 + 0x10), &_D_001DB360), 0);
+        }
+    }
+}
+
 unsigned char func_000DA2A0(char *p) { extern float D_001D27F4,D_001D3ADC; extern float func_00131210(float); extern void func_0012FE20(void*,int,int,float); extern int part_update_transform(...); float f=(*(float *)(p+0x130)-*(float *)(p+0x12c))*D_001D27F4; if(func_00131210(f)>D_001D3ADC) { f=f+*(float *)(p+0x12c); *(float *)(p+0x12c)=f; func_0012FE20(p+0xa0,0,0,f); part_update_transform(p+0xa0,*(int *)(p+0x94)); return 0; } return 1; }
 
 float __cdecl _func_000DA320(float a,float b) { extern float _D_001D286C,_D_001D2868; if(b>a){ float d=b-a; if(d<_D_001D286C) return d; return d-_D_001D2868; } if(a-b<_D_001D286C) return b-a; return (b-a)+_D_001D2868; }
