@@ -245,7 +245,7 @@
           Obj_000B0F10* obj;
           int r;
           DECL_BUF
-          void* file;
+          int crc;
           t = func_0013B380(D_00313B00);
           D_00313B88 = D_00313DAC;
           OPEN_UNIT(obj, r)
@@ -259,6 +259,7 @@
                   D_00313B88 = 0x11;
                   D_00313DAC = 0x2a;
               } else {
+                  void* file;
                   r = func_00138950(obj, (char*)D_00313B78, &file);
                   if (r != 0) {
                       switch (r) {
