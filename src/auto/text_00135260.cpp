@@ -342,7 +342,7 @@ void _func_00135A10(P_00135A10 *param_1)
   int iVar2;
 
   memset(D_003323E8, 0, 0x44);
-  D_00332404 = (unsigned char)((Flags *)param_1)->interlaced;
+  D_00332404 = *(volatile unsigned char *)param_1 & 1;
   uVar1 = func_0014726E();
   D_003323FC = 2;
   D_003323E8[0] = param_1->w;
