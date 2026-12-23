@@ -8,7 +8,15 @@ struct TextureFormatHeader {
     unsigned flags;
     unsigned masks[8];
 };
-struct P_00135A10 { unsigned char flag; int w; int h; int bpp; unsigned cnt; int fmt; int mode; };
+struct P_00135A10 { unsigned flag : 8; int w; int h; int bpp; unsigned cnt; int fmt; int mode; };
+static inline void set_viewport(int x, int y, int width, int height)
+{
+  extern int D_003326C8, D_003326A4, D_0033232C, D_0033228C;
+  D_003326C8 = x;
+  D_003326A4 = y;
+  D_0033232C = width;
+  D_0033228C = height;
+}
 
 extern "C" void (__stdcall *_imp__RtlEnterCriticalSection)(void*);
 extern "C" void (__stdcall *_imp__RtlLeaveCriticalSection)(void*);
