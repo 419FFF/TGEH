@@ -55,7 +55,7 @@ static __forceinline void burst_uv(BurstSprite *sprite)
     break;
   }
 }
-static inline Burst *burst_find(void)
+static __forceinline Burst *burst_find(void)
 {
   for (int i = 0; i < 2; i++)
     if (_D_002FB3E8[i].time == 0.0f) return &_D_002FB3E8[i];
