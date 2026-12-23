@@ -157,7 +157,7 @@ static __forceinline int XmPeriod(unsigned char flags, unsigned char note, const
   } \
   else \
   { \
-    int start, from, span, next, frac; \
+    int start, from, next, frac; \
     (chan)->volEnv.stopped = 0; \
     (chan)->volEnv.tick = param; \
     next = j + 1; \
