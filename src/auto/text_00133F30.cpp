@@ -370,8 +370,9 @@ void _func_00088F10(int idx, int value);
       break;
   }
 
-  if (alphaStages > stages)
-  {
+      if (SKIP & 1) ;
+    else if (alphaStages > stages)
+    {
     for (; stages < alphaStages; stages++)
     {
       func_00133F30_SetState(stages, 0, 2);
