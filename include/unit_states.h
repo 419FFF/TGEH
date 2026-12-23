@@ -665,19 +665,19 @@
     case 0x12e: {
         Obj_000B0F10* obj;
         int r;
-        int x;
-        int arr[0x40];
-        D_00313DAC = 9;
-        obj = func_001387C0(0);
-        r = func_00136F80(obj, 0);
-        while (r == 2) {
-            func_000688D0(obj);
-            obj = func_001387C0(0);
-            r = func_00136F80(obj, 0);
-        }
-        if (r == 0) {
-            memset(arr, 0, sizeof(arr));
-            D_00313DAC = (func_00138DC0(obj, 0x3144, arr, &x) != 0xa) ? 9 : 0x14;
+                  int x[2];
+          int arr[0x40];
+          D_00313DAC = 9;
+          obj = func_001387C0(0);
+          r = func_00136F80(obj, 0);
+          while (r == 2) {
+              func_000688D0(obj);
+              obj = func_001387C0(0);
+              r = func_00136F80(obj, 0);
+          }
+          if (r == 0) {
+              memset(arr, 0, sizeof(arr));
+              D_00313DAC = (func_00138DC0(obj, 0x3144, arr, x) != 0xa) ? 9 : 0x14;
         } else {
             D_00313DAC = 9;
         }
