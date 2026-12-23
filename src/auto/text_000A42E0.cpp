@@ -192,6 +192,106 @@ struct HudIcon {
 extern HudIcon _D_00312080[];
 extern int _D_00312470[];
 
+/* The HUD's panels: icons, model numbers, then the state (0 hidden, 1 shown, 2 sliding in, 3 sliding out),
+   the slide position, the time left and the offset on the screen. */
+struct HudTrips {
+    HudIcon items[9];
+    int icons[4];
+    int state;
+    float slide, time, offset;
+};
+struct HudCounters {
+    unsigned count;
+    int unk04[3];
+    HudIcon items[7];
+    int icons[7];
+    unsigned counts[7];
+    int hidden[7];
+    int totals[7];
+    int state;
+    float slide, time, offset;
+};
+struct HudPieces {
+    unsigned states[4];
+    HudIcon items[4];
+    int icons[4];
+    int state;
+    float slide, time, offset;
+    int complete;
+};
+struct HudNumber {
+    int value;
+    int unk04[3];
+    HudIcon item;
+    int icon;
+    int state;
+    float slide, time, offset;
+};
+struct HudSign {
+    HudIcon item;
+    int icon;
+    int state;
+    float slide, offset;
+};
+struct HudActorSign {
+    HudIcon item;
+    int icon;
+    int state;
+    float slide, offset;
+    float height;
+    int actor;
+};
+struct HudClock {
+    HudIcon item;
+    int icon;
+    int state;
+    float slide, time, offset;
+    float progress;
+};
+struct HudText {
+    char text[0x54];
+    char shown;
+    char unk55[3];
+    int value;
+    int unk5C;
+    HudIcon item;
+};
+struct HudRatio {
+    int value, total;
+    char shown;
+    char unk09[7];
+    HudIcon item;
+    float x, y;
+};
+struct HudPrice {
+    int value;
+    char shown;
+    char unk05[11];
+    HudIcon item;
+};
+extern HudTrips __D_00312080;
+extern HudCounters __D_003116A0;
+extern HudPieces __D_00311B30;
+extern HudNumber __D_00312610, __D_00311D30, __D_00311E60;
+extern HudSign __D_00311F00;
+extern HudActorSign __D_003126C0;
+extern HudClock __D_003115F0;
+extern HudText __D_00312750;
+extern HudRatio __D_00311DD0;
+extern HudPrice __D_00312820, __D_00312580;
+extern HudIcon __D_00311A40;
+
+/* No panel is on the screen. */
+#define HUD_IDLE (__D_00312080.state == 0 && __D_003116A0.state == 0 && __D_00311B30.state == 0 && __D_00312610.state == 0 \
+    && __D_00311E60.state == 0 && __D_00311D30.state == 0 && __D_003115F0.state == 0 && __D_00311F00.state == 0 \
+    && __D_003126C0.state == 0 && __D_00311B30.complete == 0)
+
+#define HUD_DRAW(item, left) \
+    func_000845F0(left, (item).y, (item).w, (item).h, HUD_FOV, 1000, HUD_ASPECT, (item).icon, (item).mtx, 1);
+
+#define PANEL_IN(p, width, stay)  HUD_SLIDE_IN(p.state, p.slide, p.offset, width, stay)
+#define PANEL_OUT(p, width, away) HUD_SLIDE_OUT(p.state, p.slide, p.offset, width, p.offset = away;)
+
 /* Turns an icon's matrix to the angle that follows it. */
 void func_0012FE20(float *,float,float,float);
 static inline void hud_spin(float *mtx) {
