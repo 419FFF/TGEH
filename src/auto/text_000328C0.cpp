@@ -139,7 +139,7 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
     CUT(1);
 #define FLAGS (BIT(0) ? flags : query.flags)
     flags = query.flags;
-    if ((FLAGS & 0x10) && self->vel.y < 0.0f && object->height * 1.5f < query.ground) {
+    if ((FLAGS & 0x10) && self->vel.y < 0.0f && (BIT(9) ? query.ground > object->height * 1.5f : object->height * 1.5f < query.ground)) {
         self->state = 0x10;
         return;
     }
