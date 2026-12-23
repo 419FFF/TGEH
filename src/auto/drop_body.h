@@ -460,6 +460,9 @@
       _func_0007C4C0(p);
       if (D_002EAF80)
       {
+#ifdef MSGDECL6
+        MSGDECL6
+#endif
         COPY_VEC3(&msg.pos, damage);
         msg.dir.x = msg.dir.y = msg.dir.z = 0.0f;
         msg.from = *(char **)(p + 0x160);
