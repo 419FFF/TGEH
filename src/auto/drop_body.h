@@ -256,7 +256,9 @@
       if (**(float **)(q + 0x25c) <= 1.0f)
       {
         DropHit landing;
-#if DMG == 1
+#ifdef DAMAGE
+        DAMAGE
+#elif DMG == 1
         char *damage = p + 0x150;
         func_000120B0(damage, 1.0f, 1, 1);
 #elif DMG == 2
