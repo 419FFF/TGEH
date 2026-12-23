@@ -323,12 +323,9 @@ void func_00133860(S33860 *p)
   extern int D_001E82E0, D_001E82A8;
   extern unsigned int D_00329240, D_00329244;
   void func_0013BB90(int, int *);
-  void func_001334F0(S33860 *);
-  void func_00132E10(void);
   void __stdcall func_0014D160(int);
   int func_0013E290(int *);
   void func_00138440(int);
-  void func_00133220(S33860 *);
   void __stdcall func_0014CEF0(int);
   void __stdcall func_0014D9F0(int, int, char *);
   void func_0013BF80(void);
@@ -341,7 +338,7 @@ void func_00133860(S33860 *p)
   RtlEnterCriticalSection(&D_003326AC);
   func_0013BB90(p->f1c[1], p->f1c + 2);
   func_001334F0(p);
-  func_00132E10();
+  func_00132E10(p);
   r = p->f4;
   if (r != 0) {
     flags = 0;
