@@ -837,24 +837,11 @@ void func_0012BF00(XmModule *mod)
       chan->realNote = (note->note + smp->relativeNote) - 1;
       if (mod->flags & 1)
       {
-        period = ((short) ((-(chan->realNote * 64)) - (smp->finetune / 2))) + 0x1e00;
+        period = (short) (-(chan->realNote * 64) - smp->finetune / 2) + 0x1e00;
       }
       else
       {
-        int finetune = smp->finetune;
-        int key = chan->realNote;
-        int *entry = &D_001E7EA8[key];
-        int base = *entry;
-        int delta;
-        if ((finetune < 0) && (key != 0))
-        {
-          delta = base - entry[-1];
-        }
-        else
-        {
-          delta = D_001E7EAC[key] - base;
-        }
-        period = base + ((delta * finetune) / 128);
+        period = XmAmigaPeriod(chan->realNote, smp->finetune);
       }
       chan->basePeriod = period;
       if (!porta)
