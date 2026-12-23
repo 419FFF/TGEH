@@ -65,25 +65,36 @@ void func_000C3BE0(void) {
  }
 }
 
-void func_000C3E40(void) {
-    extern unsigned char D_00315718; extern float D_00314F60, D_00314F64, D_00314F68, D_0031601C; extern int D_00315CC8, D_00315998, D_00315F88;
-    int sound_play(...), func_00110330(...);
-    char *p = (char *)&D_00315718;
-    do {
-        if (p[-4] && !p[-3] && (float)fabs(*(float *)p - D_00314F60) < 300.0f &&
-            (float)fabs(*(float *)(p + 4) - D_00314F64) < 300.0f &&
-            (float)fabs(*(float *)(p + 8) - D_00314F68) < 400.0f) {
-            float n, d;
-            sound_play(D_00315CC8, 0);
-            p[-4] = 0;
-            ++D_00315998;
-            n = (float)D_00315998;
-            d = (float)D_00315F88;
-            D_0031601C = n / d;
-            func_00110330((*(int **)(p - 8))[11], 0);
-        }
-        p += 0x40;
-    } while ((int)p < (int)&D_00315998);
+void func_000C3E40(void)
+{
+  struct Vec { float x, y, z; };
+  struct Target { int *obj; char active, hit; Vec pos; char rest[0x2c]; };
+  struct Game {
+    char unk0[0x58]; Vec ship; char unk64[0x7A4];
+    Target targets[10];
+    int unkA88, unkA8C, hits; char unkA94[0x32C];
+    int sound; char unkDC4[0x2BC];
+    int total; char unk1084[0x90];
+    float ratio;
+  };
+  extern char D_00314F08[];
+  void func_00103990(int, int), func_00110330(int, int);
+  int i;
+
+  for (i = 0; i < 10; i++) {
+    if (((Game *)D_00314F08)->targets[i].active && !((Game *)D_00314F08)->targets[i].hit
+        && (float)fabs(((Game *)D_00314F08)->targets[i].pos.x - ((Game *)D_00314F08)->ship.x) < 300.0f
+        && (float)fabs(((Game *)D_00314F08)->targets[i].pos.y - ((Game *)D_00314F08)->ship.y) < 300.0f
+        && (float)fabs(((Game *)D_00314F08)->targets[i].pos.z - ((Game *)D_00314F08)->ship.z) < 400.0f) {
+      func_00103990(((Game *)D_00314F08)->sound, 0);
+      ((Game *)D_00314F08)->targets[i].active = 0;
+      ((Game *)D_00314F08)->hits++;
+      float hits = (float)((Game *)D_00314F08)->hits;
+      float total = (float)((Game *)D_00314F08)->total;
+      ((Game *)D_00314F08)->ratio = hits / total;
+      func_00110330(((Game *)D_00314F08)->targets[i].obj[11], 0);
+    }
+  }
 }
 
 void func_000C3F00(void)
