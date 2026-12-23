@@ -3,12 +3,7 @@
 #include "ghidra.h"
 struct Vec13B60 { float x, y, z; };
 
-static __forceinline void CopyVec(Vec13B60 *to, const Vec13B60 *from)
-{
-  to->x = from->x;
-  to->y = from->y;
-  to->z = from->z;
-}
+#define CopyVec(to, from) { (to)->x = (from)->x; (to)->y = (from)->y; (to)->z = (from)->z; }
 
 /* the same code as the func_0001E500 and func_000204F0 of text_000204F0.cpp: a static copy gets the original's
    register convention (the pointer in eax) */
