@@ -459,6 +459,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
         }
         break;
     case 9:
+        if (skip & 0x1000000) break;
         if (q[0x24]) {
             q[0x24] = 0;
             if (IN(q, 0x28) == 9) {
