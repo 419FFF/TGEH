@@ -39,7 +39,19 @@ void _func_00088F10(int idx, int value);
     } else (void)0
 
 
-/* func_00133F30 as the original's code reads: sets the texture stages and render states of a material.
+  static __forceinline void SetCachedState(int stage, int idx, int value)
+  {
+    if (_D_00332488[stage][idx] != value) {
+      _D_00159EE8 |= 0x800;
+      _D_00159F20[stage][idx] = value;
+      _D_00332488[stage][idx] = value;
+    }
+  }
+  #pragma push_macro("func_00133F30_SetState")
+  #undef func_00133F30_SetState
+  #define func_00133F30_SetState(stage, idx, value) SetCachedState(stage, idx, value)
+
+  /* func_00133F30 as the original's code reads: sets the texture stages and render states of a material.
    Built with /O2 it's far closer than the body below, which is what the file's /Od gives best. */
   template <int SKIP> static __forceinline void ApplyMaterial(S_00133F30 *p)
 
