@@ -3,7 +3,6 @@
 #include "ghidra.h"
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
-static __forceinline unsigned char *Lab12B360(unsigned short *param_1, unsigned param_2);
 struct AnimData12AE40 { char bits, flags; short pad2; int pad4; float *scale; short *rotation; void *size; void *position; void *rotationIndex; void *sizeIndex; void *positionIndex; };
 
 struct Chan12BB70 {
