@@ -107,67 +107,56 @@ void _func_000A1480(int param_1, int param_2)
   *(int *)(param_1 + 0x14) = _func_00116A90(param_2 * 0x18, 1, 1);
 }
 
-int _func_000A14A0(int param_1, char *param_2, int param_3, int param_4, int param_5)
+char *_func_000A14A0(char *self, char *name, int index, int type, int arg)
 {
-  extern char D_001D73E4[], D_001D7540, *D_00307D18;
-  extern int D_001D753C;
+  extern char D_001D73E4[], *D_00307D18;
   extern char *func_0013E600(char *, char *);
   extern char *func_001053E0(char *, char *);
   extern int func_00115380(char *, int), func_00125470(void), func_00124F00(void), func_00115100(int, int), func_00117100(void), func_00115410(int, int), func_00117130(void), func_00115AB0(int, int), func_001153F0(int);
+  char path[128];
   char buf[128];
-  char buf2[128];
-  int iVar2;
+  char *entry;
   char *p;
-  char *r;
-  char *e;
-  char c;
-  int i;
+  char *copy;
 
-  iVar2 = *(int *)(param_1 + 0x14) + (*(int *)(param_1 + 0x10))++ * 0x18;
-  strcpy(buf, param_2 + strlen(*(char **)(param_1 + 0xc)));
+  entry = *(char **)(self + 0x14) + (*(int *)(self + 0x10))++ * 0x18;
+  strcpy(buf, name + strlen(*(char **)(self + 0xc)));
   p = func_0013E600(buf, D_001D73E4);
-  if (p != 0) *p = 0;
-  r = func_001053E0(D_00307D18, buf);
-  *(int *)(iVar2 + 0x14) = param_4;
-  *(char **)(iVar2 + 0xc) = r;
-  switch (param_4) {
+  if (p) *p = 0;
+  copy = func_001053E0(D_00307D18, buf);
+  *(char **)(entry + 0xc) = copy;
+  *(int *)(entry + 0x14) = type;
+  switch (type) {
   case 1:
-    strcpy(buf2, *(char **)(param_1 + 0xc));
-    strcat(buf2, r);
-    e = buf2 - 1;
-    do {
-      c = e[1];
-      e++;
-    } while (c);
-    *(int *)e = D_001D753C;
-    e[4] = D_001D7540;
-    i = func_00115380(buf2, param_5);
-    *(int *)(iVar2 + 0x10) = i;
-    *(int *)(param_1 + 0x34) = i;
-    return iVar2;
+    strcpy(path, *(char **)(self + 0xc));
+    strcat(path, copy);
+    strcat(path, ".skl");
+    *(int *)(self + 0x34) = *(int *)(entry + 0x10) = func_00115380(path, arg);
+    break;
   case 2:
-    i = func_00125470();
-    *(int *)(iVar2 + 0x10) = i;
-    *(unsigned *)(i + 0x1c) |= 2;
-    return iVar2;
+    *(int *)(entry + 0x10) = func_00125470();
+    *(int *)(*(int *)(entry + 0x10) + 0x1c) |= 2;
+    break;
   case 3:
   case 4:
-    if (*(int *)(param_1 + 0x34) == 0 || func_00115100(*(int *)(param_1 + 0x34), param_3) == -1) {
+    if (*(int *)(self + 0x34) == 0)
+      goto load;
+    if (func_00115100(*(int *)(self + 0x34), index) == -1) {
+load:
       func_00117100();
-      func_00115410(*(int *)(param_1 + 0x34), 0);
+      func_00115410(*(int *)(self + 0x34), 0);
       func_00117130();
-      func_00115100(*(int *)(param_1 + 0x34), param_3);
-      i = func_00115AB0(*(int *)(param_1 + 0x34), func_00115100(*(int *)(param_1 + 0x34), param_3));
-      *(int *)(iVar2 + 0x10) = i;
-      func_001153F0(*(int *)(param_1 + 0x34));
-      return iVar2;
+      func_00115100(*(int *)(self + 0x34), index);
+      *(int *)(entry + 0x10) = func_00115AB0(*(int *)(self + 0x34), func_00115100(*(int *)(self + 0x34), index));
+      func_001153F0(*(int *)(self + 0x34));
+    } else {
+      *(int *)(entry + 0x10) = func_00115AB0(*(int *)(self + 0x34), func_00115100(*(int *)(self + 0x34), index));
     }
-    i = func_00115AB0(*(int *)(param_1 + 0x34), func_00115100(*(int *)(param_1 + 0x34), param_3));
-    *(int *)(iVar2 + 0x10) = i;
-    return iVar2;
+    break;
   case 5:
-    *(int *)(iVar2 + 0x10) = func_00124F00();
+    *(int *)(entry + 0x10) = func_00124F00();
+    break;
   }
-  return iVar2;
+  return entry;
 }
 
