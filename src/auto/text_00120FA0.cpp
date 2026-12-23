@@ -73,10 +73,8 @@ char *_func_00120FA0(char *s, char *out, float *width)
 }
 
 /* The character an escape (1, then two digits in base 128) stands for. */
-static __forceinline unsigned int escaped_char(const unsigned char *digits)
+static __forceinline unsigned int escaped_char(unsigned char hi, unsigned char lo)
 {
-    unsigned char hi = digits[0];
-    unsigned char lo = digits[1];
     hi -= 0x30;
     lo -= 0x30;
     return (hi << 7) + (lo & 0x7f);
@@ -102,12 +100,13 @@ void func_00121140(unsigned char *text)
     void func_00137A90(float, float);
     unsigned char *p = text;
     unsigned int c;
+    unsigned char hi, lo;
     float min[4], max[4], u[2], v[2];
 
     for (c = *p; c != 0; c = *++p) {
         if (c == 1) {
-            unsigned char hi = *++p;
-            unsigned char lo = *++p;
+            hi = *++p;
+            lo = *++p;
             hi -= 0x30;
             lo -= 0x30;
             c = (hi << 7) + (lo & 0x7f);
@@ -125,14 +124,12 @@ void func_00121140(unsigned char *text)
     max[3] = 1.0f;
     while (p > text) {
         if (p - 3 >= text && p[-3] == 1) {
-            unsigned char hi = p[-2];
-            unsigned char lo = p[-1];
+            hi = p[-2];
+            lo = p[-1];
+            p -= 3;
             hi -= 0x30;
             lo -= 0x30;
-            p -= 3;
-            unsigned int code = lo & 0x7f;
-            code += hi << 7;
-            c = code;
+            c = (hi << 7) + (lo & 0x7f);
         } else {
             c = *--p;
             if (D_0032B700 && c > 0x60 && c < 0x7b) {
