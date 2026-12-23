@@ -10,7 +10,7 @@ struct MeshData {
     int f0; unsigned int *format; int f8; int vertexCount;
     void *positions; float *normals; int *tangents; void *f1c, *f20, *f24, *f28;
     int weightCount; void *weights; int indexCount; void *indices; int f3c, f40;
-    unsigned int morphCount; void **morphs;
+    int morphCount; void **morphs;
 };
 struct VertexStream { int f0, f4, f8, stride; };
 struct MorphBuffer { int f0, f4, f8; };
@@ -356,10 +356,12 @@ static __declspec(noinline) MeshBuffers *func_00132950(MeshData *mesh)
   if (flags & 0x10) n++;
   if (flags & 0x100000) n++;
   if (flags & 0x20000) n++;
-  int size = sizeof(MeshBuffers) + n * sizeof(VertexStream) + mesh->morphCount * sizeof(MorphBuffer)
-             + mesh->indexCount * 2;
-  size += func_0013D090() * mesh->morphCount * mesh->vertexCount;
-  size += func_0013D0A0(*mesh->format) * mesh->vertexCount;
+  int size = sizeof(MeshBuffers);
+  size += n * sizeof(VertexStream);
+  size += mesh->morphCount * sizeof(MorphBuffer);
+  size += mesh->indexCount * 2;
+  size += mesh->vertexCount * (func_0013D090() * (int)mesh->morphCount);
+  size += mesh->vertexCount * func_0013D0A0(*mesh->format);
   return (MeshBuffers *)func_00116A90(size, 1, 0);
 }
 
