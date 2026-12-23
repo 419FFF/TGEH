@@ -255,7 +255,7 @@ static __forceinline void DrawShadows() {
   func_0014B1D0((V(2) ? surface2 : V(3) ? src : surface), 0);
   {
     Viewport screen = {0, 0, 256, 256, 0.0f, 1.0f};
-    Matrix oldWorld, oldModel, oldProjection, scratch;
+    Matrix oldWorld;
     SetViewport(&screen);
     func_0014AED0(0, oldWorld.m);
     func_0014AED0(6, oldModel.m);
