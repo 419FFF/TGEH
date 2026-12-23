@@ -66,9 +66,7 @@ extern unsigned int D_002EEA94;
 extern char D_001D3CC4;
 extern unsigned char D_001D2ACC,D_001D3E04,D_00307CF8;
 
-#pragma optimize("y", on)
 extern "C" void* __cdecl memset(void*,int,unsigned);
-#pragma optimize("yt", on)
 void func_0002FAB0(char *obj) {
  extern char D_002EEAAC,D_002EEAA2,D_002EEAA3,D_002EEAA4,D_00307D6C,D_002EDCD0,D_002EE758;
  extern unsigned char D_0031151C;
