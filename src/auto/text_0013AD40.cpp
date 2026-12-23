@@ -353,11 +353,10 @@ void __stdcall _func_0014BB30(int, int);
 void _func_00088F10(int);
 void _func_0011E4A0(int, int, unsigned, unsigned, float*, float*, int, unsigned);
 void _func_00136360(void);
-char _func_0013B570(unsigned int w, unsigned int h, int s)
+static __declspec(noinline) char _func_0013B570(unsigned int w, unsigned int h, int s, int (*cb)(void))
 {
     float rect[4];
     float sz[2];
-    int (*cb)(void);
     int z = 0;
     rect[0] = rect[1] = rect[2] = rect[3] = 0;
     sz[0] = 0; sz[1] = 0;
