@@ -41,6 +41,17 @@ static __declspec(noinline) void func_001339F0(int stage, int type, int value)
     }
 }
 
+static __declspec(noinline) void func_00133AB0(unsigned char stage, int texture)
+{
+    extern int _D_00332380[];
+    void __stdcall func_0014BB30(int, int);
+
+    if (_D_00332380[stage] != texture) {
+        func_0014BB30(stage, texture);
+        _D_00332380[stage] = texture;
+    }
+}
+
 static __declspec(noinline) void func_00133AD0(unsigned char stage, unsigned char flags, int texture)
 {
     extern int _D_00332380[];
