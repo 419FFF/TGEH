@@ -6,55 +6,19 @@ struct S_0013E290 { unsigned char b; };
 struct S_0013E290b { unsigned char b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
 
 #pragma intrinsic(memcpy, strlen)
-char *__fastcall func_0013DAD0(int idx, int type, char *dst)
-{
-  extern char *D_001E8B2C[], *D_001E8B1C[], *D_001E8B4C[], *D_001E8B5C[], *D_001E8B3C[];
-  switch(type) {
-  case 1: {
-    char *src = D_001E8B2C[idx];
-    char *s = src; while (*s++) {}
-    unsigned n = s - src;
-    char *end = dst - 1; while (*++end) {}
-    memcpy(end, src, n);
-    return dst;
-  }
-  case 2: {
-    char *src = D_001E8B1C[idx];
-    char *s = src; while (*s++) {}
-    unsigned n = s - src;
-    char *end = dst - 1; while (*++end) {}
-    memcpy(end, src, n);
-    return dst;
-  }
-  case 3: {
-    char *src = D_001E8B4C[idx];
-    char *s = src; while (*s++) {}
-    unsigned n = s - src;
-    char *end = dst - 1; while (*++end) {}
-    memcpy(end, src, n);
-    return dst;
-  }
-  case 4: {
-    char *src = D_001E8B5C[idx];
-    char *s = src; while (*s++) {}
-    unsigned n = s - src;
-    char *end = dst - 1; while (*++end) {}
-    memcpy(end, src, n);
-    return dst;
-  }
-  case 5: {
-    char *src = D_001E8B3C[idx];
-    char *s = src; while (*s++) {}
-    unsigned n = s - src;
-    char *end = dst - 1; while (*++end) {}
-    memcpy(end, src, n);
-    return dst;
-  }
-  }
-  return dst;
-}
 extern "C" char *__cdecl strcat(char *dst, const char *src);
 #pragma intrinsic(strcat)
+static __declspec(noinline) void func_0013DAD0(int idx, int type, char *dst)
+{
+  extern char *D_001E8B2C[], *D_001E8B1C[], *D_001E8B4C[], *D_001E8B5C[], *D_001E8B3C[];
+  switch (type) {
+  case 1: strcat(dst, D_001E8B2C[idx]); break;
+  case 2: strcat(dst, D_001E8B1C[idx]); break;
+  case 3: strcat(dst, D_001E8B4C[idx]); break;
+  case 4: strcat(dst, D_001E8B5C[idx]); break;
+  case 5: strcat(dst, D_001E8B3C[idx]); break;
+  }
+}
 static __declspec(noinline) void func_0013DBF0(int m, char *dst)
 {
   extern char *D_001E8AB8, *D_001E8AB4, *D_001E8AAC, *D_001E8AB0;
