@@ -62,56 +62,231 @@ static __declspec(noinline) void func_00034A60(Entity34E50 *entity, Query34E50 *
 }
 
 #pragma optimize("y", on)
-void func_00034E50(int param_1, int *p)
+void func_00034E50(Entity34E50 *self, State34E50 *p)
 {
-  extern float D_001E461C, D_001D27F8;
-  int vec3_scale(...);
-  int func_00011CB0(...);
-  int func_001105E0(...);
-  int func_00110000(...);
-  int func_0005CCC0(...);
-  int func_0005F310(...);
-  volatile int local_980[603];
+  extern float D_001E461C;
+  extern int D_002EEC00, D_00307D60, g_player, D_00313AA8, D_00313AF8, D_00313B68, D_00325160, D_003251A0, D_002EE754;
+  extern Input34E50 *D_00307D08;
+  extern Trigger34E50 **D_00325218;
+  extern Vec34E50 D_002EEA88;
+  extern Ignore34E50 D_002EDDE8[];
+  extern char D_001D4278, D_001D3CB8, D_001D4254, D_001D4234, D_001D3E34, D_001D4220;
+  void vec3_scale(Vec34E50 *, const Vec34E50 *, float);
+  void func_00011CB0(float *, const float *);
+  void func_001105E0(int, const float *, int);
+  void func_00110000(int);
+  void func_0005CCC0(int);
+  void func_0005F310(int);
+  signed char func_0009F820();
+  void func_00035710(Entity34E50 *, State34E50 *);
+  int object_get_property(Entity34E50 *, const char *, int);
+  void anim_play(char *, int, unsigned, unsigned, unsigned, float);
+  float func_00131550(float);
+  void func_00130DD0(float *, const float *, const float *, float);
+  float func_0012E8C0(const float *, const float *);
+  void func_0013E469(...);
+  int func_0009C590(char *);
+  void func_0009D280(int);
+  void func_00034360(Entity34E50 *, State34E50 *);
+  void vec3_add_to(Vec34E50 *, const Vec34E50 *);
+  void func_001100A0(int, char **);
+  float func_0012E7B0(char *, char *);
+  void func_00107BF0(Trigger34E50 *, int);
+  void func_00110060(int, float *);
+  int func_0002E300(...);
+  void func_0006D7A0(Entity34E50 *, float *, Query34E50 *);
+  void func_0002E000(State34E50 *, Vec34E50 *, Vec34E50 *, float, int);
+  void func_0006E280();
+  void func_0009C6A0(int, const char *);
+  void func_0002D410(const char *, int, int, float);
+  void func_0012F7A0(float *, const float *);
+  unsigned char func_00069E60(float *, float *, IgnoreList34E50 *, int *, int);
+
+  float from[4];
+  float to[4];
+  float turned[3];
+  __declspec(align(16)) float matrix[16];
+  __declspec(align(16)) Query34E50 query;
+  int hit[22];
+  IgnoreList34E50 ignore;
+  float height;
   int i;
-  if (*(char *)((char *)p + 0x340) != 0) {
-    double f = (double)D_001E461C * D_001D27F8 + *(float *)((char *)p + 0x350);
-    *(float *)((char *)p + 0x350) = (float)f;
-    if (D_001D27F8 < f) *(float *)((char *)p + 0x350) = 1000.0f;
-    vec3_scale((char *)p + 0x354, (char *)p + 0x344, D_001E461C * *(float *)((char *)p + 0x350));
-    f = D_001E461C + *(float *)((char *)p + 0x3a0);
-    *(float *)((char *)p + 0x3a0) = (float)f;
-    if (*(float *)((char *)p + 0x3a4) < f) {
-      *(int *)p = 2;
-      func_00011CB0((char *)p + 0x10, (char *)p + 0x360);
-      func_001105E0(*(int *)(param_1+0x2c), (char *)p+0x360, 0);
-      func_00110000(*(int *)(param_1+0x2c));
-      *(int *)((char *)p+0x98)=0;
-      *(int *)((char *)p+0x9c)=0;
-      *(int *)((char *)p+0xa0)=0;
+
+  if (p->c340) {
+    p->f350 = D_001E461C * 1000.0f + p->f350;
+    if (p->f350 > 1000.0f) p->f350 = 1000.0f;
+    vec3_scale(&p->v354, &p->v344, D_001E461C * p->f350);
+    p->f3a0 = D_001E461C + p->f3a0;
+    if (p->f3a0 > p->f3a4) {
+      p->s0 = 2;
+      func_00011CB0(p->m10, p->m360);
+      func_001105E0(self->h2c, p->m360, 0);
+      func_00110000(self->h2c);
+      p->f98 = 0.0f;
+      p->f9c = 0.0f;
+      p->fA0 = 0.0f;
       func_0005CCC0(1);
       func_0005F310(0);
       return;
     }
   } else {
-    *(int *)((char *)p+0x354)=0;
-    *(int *)((char *)p+0x358)=0;
-    *(int *)((char *)p+0x35c)=0;
+    p->v354.x = 0.0f;
+    p->v354.y = 0.0f;
+    p->v354.z = 0.0f;
   }
-  for (i=0;i<592;i++) local_980[i]=0;
-}
 
-void func_00035710(unsigned param_1, int param_2)
-{
-  extern int object_get_property(...);
-  extern char D_001D4278, D_001D3CEC;
-  int v;
-  *(int *)(param_2+0x318)=0;
-  *(int *)(param_2+0x31c)=0;
-  v=object_get_property(param_1,&D_001D4278,0);
-  *(int *)(param_2+0x350)=v;
-  v=object_get_property(param_1,&D_001D3CEC,0);
-  *(unsigned char *)(param_2+0x360)=0;
-  *(int *)(param_2+0x358)=0;
-  *(int *)(param_2+0x35c)=0;
-  *(int *)(param_2+0x354)=v;
+  if (D_002EEC00 != 4 && D_002EEC00 != 2 && D_002EEC00 != 3) {
+    p->f328 = D_001E461C + p->f328;
+    switch (p->i324) {
+    case 0:
+      p->f3b0 = D_001E461C + p->f3b0;
+      if (p->f3b0 > 5.0f && (func_0009F820() & 0x80)) {
+        __declspec(align(16)) char name[64];
+        float axis[3];
+        float forward[3];
+        float angle;
+        func_00035710(self, p);
+        p->i31c = 2;
+        p->s0 = 0x13;
+        unsigned *clip = (unsigned *)object_get_property(self, &D_001D4278, 0);
+        anim_play(self->anim, 2, clip[0], clip[1], clip[2], 0.2f);
+        angle = func_00131550(-(p->m10[8] / p->m10[10]));
+        axis[0] = 0.0f;
+        axis[1] = 1.0f;
+        axis[2] = 0.0f;
+        forward[0] = 0.0f;
+        forward[1] = 0.0f;
+        forward[2] = 1.0f;
+        func_00130DD0(turned, forward, axis, angle);
+        if (func_0012E8C0(turned, &p->m10[8]) < 0.0f) angle += 3.1415927f;
+        *(float *)((char *)p + 0x35c) = angle;
+        *(float *)((char *)p + 0x358) = 0.0f;
+        func_0013E469(name, &D_001D3CB8, self->hc);
+        func_0009D280(func_0009C590(name));
+        return;
+      }
+      if (p->f9c < 0.0f) {
+        float lift = p->f9c * p->f9c * 0.0004f;
+        if (lift > 2000.0f) lift = 2000.0f;
+        p->f9c = lift + p->f9c;
+      } else if (p->f9c < 4000.0f) {
+        p->f9c = p->f9c + 20.0f;
+      }
+      break;
+    case 1:
+      p->f9c = 0.0f;
+      break;
+    }
+    func_00034360(self, p);
+    memset(&query, 0, sizeof(query));
+    query.type = 0x3b;
+    if (p->i324 == 1) {
+      query.type = 0x3b;
+      query.f10 = 30.0f;
+    }
+    query.displacement.x = D_001E461C * p->fB0;
+    query.displacement.z = D_001E461C * p->fB8;
+    query.displacement.y += D_001E461C * p->f9c;
+    if (p->c340) vec3_add_to(&query.displacement, &p->v354);
+    if (p->i324 == 1 && D_00307D08->axes[D_00313AA8].pressed != 0) {
+      for (i = 0; i != D_00325160; i++) {
+        if (D_00325218[i]->type == D_003251A0) {
+          char *other;
+          char *own;
+          func_001100A0(D_00325218[i]->object->h2c, &other);
+          func_001100A0(self->h2c, &own);
+          Trigger34E50 *trigger = D_00325218[i];
+          if (func_0012E7B0(other + 0x30, own + 0x30) < trigger->radius)
+            func_00107BF0(trigger, 0);
+        }
+      }
+    }
+    query.extra = 0;
+    func_00110060(self->h2c, matrix);
+    if (p->i324 == 1) {
+      __declspec(align(16)) float base[16];
+      func_00110060(p->h1b0->h2c, base);
+      matrix[13] = p->f334;
+    }
+    height = matrix[13];
+    query.callback = func_0002E300;
+    query.ignored = D_002EDDE8;
+    func_0006D7A0(self, matrix, &query);
+    if (query.flags & 0x10) {
+      if (p->i324 == 0) {
+        if (p->f9c > 0.0f && query.height < self->f34 && !(query.flags & 0x20)) {
+          p->h1b0 = query.surface;
+          p->i324 = 1;
+          p->f334 = matrix[13] = query.f94 - self->f34;
+          if (!(func_0009F820() & 0x80)) {
+            Vec34E50 pos, rot;
+            pos.x = self->posF4.x;
+            pos.y = self->posF4.y;
+            pos.z = self->posF4.z;
+            rot = D_002EEA88;
+            func_0002E000(p, &pos, &rot, 0.5f, 0);
+          }
+        }
+      } else if (p->i324 == 1) {
+        if (matrix[13] > height && query.height < self->f34) {
+          p->s0 = 2;
+          D_00307D60 = 0;
+        }
+      }
+    }
+    func_00011CB0(p->m10, matrix);
+    func_001105E0(self->h2c, matrix, 1);
+    if (query.flags & 0x20) func_00011CB0(p->m10, p->m50);
+    if (query.flags & 0x40) func_00034A60(self, &query, p);
+    if (p->i324 == 1) {
+      if (p->c1a0) {
+        p->s0 = 0x1e;
+        D_00307D60 = 0;
+        p->i410 = object_get_property(self, &D_001D4254, 0);
+        return;
+      }
+      if (query.flags & 2) {
+        p->s0 = 2;
+        D_00307D60 = 0;
+      }
+    } else if (p->c1a0) {
+      p->s0 = 0x1e;
+      D_00307D60 = 0;
+      p->i410 = object_get_property(self, &D_001D4234, 0);
+      return;
+    }
+    func_0006E280();
+    if (D_00307D08->axes[D_00313AF8].pressed != 0 && p->i324 == 1 && !p->c340) {
+      p->f98 = p->f9c = p->fA0 = 0.0f;
+      D_00307D60 = 0;
+      p->s0 = 4;
+      p->f410 = 1.0f;
+      if (query.height > 0.0f) {
+        p->c1a4 = 1;
+        func_0009C6A0(g_player, &D_001D3E34);
+        p->f1ec = query.height;
+      }
+    }
+    if (D_00307D08->axes[D_00313B68].pressed != 0 && p->i324 == 1 && (func_0009F820() & 0x80) && !p->c340) {
+      p->s0 = 0x12;
+      func_0002D410(&D_001D4220, g_player, 0, 1.0f);
+    }
+    from[0] = self->posE8.x;
+    from[1] = self->posE8.y;
+    from[2] = self->posE8.z;
+    ignore.count = 0;
+    func_0012F7A0(from, p->m10);
+    to[0] = from[0];
+    to[1] = self->posF4.y * 1.5f + from[1];
+    to[2] = from[2];
+    for (i = 0; i != D_002EE754; i++) {
+      if (D_002EDDE8[i].object != 0 && D_002EDDE8[i].type == 10) {
+        ignore.entries[ignore.count] = D_002EDDE8[i];
+        ignore.count++;
+      }
+    }
+    if (func_00069E60(from, to, &ignore, hit, 0)) p->f9c = 0.0f;
+  } else {
+    p->i310 = -1;
+  }
 }
