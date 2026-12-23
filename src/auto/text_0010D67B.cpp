@@ -122,9 +122,67 @@ int __stdcall func_0010D67B(unsigned flags, int base, unsigned reserve, unsigned
 
 void func_0010DA9F(int a,int flags,int size){extern int func_0013EEE4(...);extern char D_001DF068;int *p=(int*)a;int rounded,blocks;func_0013EEE4(&D_001DF068,0x180);flags|=p[6];if(size==0)size=1;rounded=(size+31)&~15;blocks=rounded>>4;if((flags&1)==0)func_0013EEE4(0,0);if(blocks>=128)return;}
 
-unsigned char __stdcall func_0010E21A(int heap, unsigned int flags, int mem)
+#pragma optimize("", on)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+unsigned char __stdcall func_0010E21A(void *heapHandle, unsigned long flags, void *mem)
 {
-  return 1;
-}
+    Heap *heap = (Heap *)heapHandle;
+    HeapFreeEntry *busy;
+    HeapFreeEntry *freeBlock;
+    HeapVirtualAllocEntry *virtualBlock;
+    unsigned long freeSize;
+    unsigned char locked = 0;
+    unsigned char result = 1;
+    long status;
 
-#pragma optimize("",on)
+    if (mem == 0)
+        return 1;
+    {
+        HeapEvent event = { mem, 0, 0 };
+        int *hook = *(int **)(__readfsdword(0x20) + 0x250);
+        if (hook != 0)
+            ((void (__stdcall *)(int, void *))hook[5])(11, &event);
+    }
+    flags |= heap->ForceFlags;
+    busy = (HeapFreeEntry *)((char *)mem - 16);
+    __try {
+        if (!(flags & 1)) {
+            RtlEnterCriticalSection(heap->LockVariable);
+            locked = 1;
+        }
+        if (!(busy->Flags & 8)) {
+            freeSize = busy->Size;
+            freeBlock = (HeapFreeEntry *)func_0010C944(heap, busy, &freeSize, 0);
+            if (freeSize < 0x80) {
+                InsertDedicatedFreeBlock(heap, freeBlock, (unsigned short)freeSize);
+                heap->TotalFreeSize += freeSize;
+            } else if (freeSize < heap->DeCommitFreeBlockThreshold ||
+                       heap->TotalFreeSize + freeSize < heap->DeCommitTotalFreeThreshold) {
+                if (freeSize <= (unsigned long)&D_0000FF00) {
+                    InsertNonDedicatedFreeBlock(heap, freeBlock, (unsigned short)freeSize);
+                    heap->TotalFreeSize += freeSize;
+                } else {
+                    func_0010CBE9(heap, freeBlock, freeSize);
+                }
+            } else {
+                func_0010D3D1(heap, freeBlock, freeSize);
+            }
+        } else {
+            virtualBlock = (HeapVirtualAllocEntry *)((char *)busy - 0x20);
+            RemoveEntryList(&virtualBlock->Entry);
+            if (locked) {
+                RtlLeaveCriticalSection(heap->LockVariable);
+                locked = 0;
+            }
+            freeSize = 0;
+            status = NtFreeVirtualMemory((void **)&virtualBlock, &freeSize, 0x8000);
+            if (status < 0)
+                result = 0;
+        }
+    } __finally {
+        if (locked)
+            RtlLeaveCriticalSection(heap->LockVariable);
+    }
+    return result;
+}
