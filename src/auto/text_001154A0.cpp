@@ -7,10 +7,10 @@ int func_001154A0(int p,int q,int mode){int func_00115E10(...);int func_0011B820
 
 int func_00115510(int param_1)
 {
-  int func_0011BDD0(...); extern int D_0000FFFF;
-  int result;
+  int func_0011BDD0(...);
+  extern int D_0000FFFF;
   int f = func_0011BDD0(*(int *)(param_1 + 0x30), 0);
-  result = (int)&D_0000FFFF;
+  int result = (int)&D_0000FFFF;
   if (f != 0) {
     unsigned int i;
     for (i = 0; i < *(unsigned short *)(f + 2); i++) {
@@ -19,8 +19,8 @@ int func_00115510(int param_1)
         break;
       }
     }
+    (*(short *)(*(int *)(param_1 + 0x30) + 0x2a))--;
   }
-  (*(short *)(*(int *)(param_1 + 0x30) + 0x2a))--;
   return result;
 }
 
