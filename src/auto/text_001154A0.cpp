@@ -434,7 +434,13 @@ void func_00116150(void) {
     D_00326788 = 0;
 }
 
-void _func_00116160(unsigned short* p) { unsigned char* b=(unsigned char*)p; unsigned char* it=*(unsigned char**)(b+4); while(it!=b+0x10){void* x=*(void**)(it+8); unsigned short id=**(unsigned short**)((char*)x+0xc); void(*f)(void*)=(void(*)(void*))_D_00326198[id*6]; if(f)f(x); func_0011C3E0(x);func_00116FB0(x);it=*(unsigned char**)(b+4);} void(*g)(void*)=(void(*)(void*))_D_0032619C[p[0]*6];if(g)g(p);func_00116FB0(p); }
+void _func_00116160(unsigned short *p)
+{
+  char *head = (char *)p + 0x10;
+  while (*(char **)((char *)p + 4) != head)
+    func_00115E40(*(int *)(*(char **)((char *)p + 4) + 8));
+  _func_001160B0(p);
+}
 
 float _func_001161D0(int p,int delta) {
  extern float D_001D27B8,D_0032923C,D_001D290C,D_001D27B0;
