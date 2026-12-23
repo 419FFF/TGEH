@@ -195,7 +195,7 @@ void func_001383B0(void)
   D_00332AA8 = 1;
   for (i = 0; i < 8; i++) {
     if (D_00332A88[i] != 0) {
-      func_00137EF0((float *)D_00332A88[i], 0, 0);
+      func_00137EF0((Light *)D_00332A88[i], 0, false);
     }
   }
   D_00332AAC = 0.0f;
