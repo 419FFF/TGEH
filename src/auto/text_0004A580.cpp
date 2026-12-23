@@ -203,7 +203,7 @@ static __forceinline void patrol_update(int a)
     }
     if (!q[0x24]) {
         if (*s->health > 0.0f && *s->health < s->lastHealth) {
-            *s->health += D_001E461C * s->lastHealth * D_001D27EC;
+            *s->health += D_001E461C * s->lastHealth * 0.5f;
             if (*s->health > s->lastHealth)
                 *s->health = s->lastHealth;
         }
