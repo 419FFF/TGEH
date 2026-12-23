@@ -156,46 +156,41 @@ void func_000AA470(void)
 {
   extern char D_003130F8;
   extern int D_003080AC;
-  extern float D_00313088, D_0031309C, D_001D4F8C, D_001D6138, D_001D5444, D_001D7FAC, D_001D3F8C;
-  extern float D_001D2E24, D_001D7FA8, D_001D27D4, D_001D7FA4;
+  extern float D_00313088, D_0031309C;
   extern int D_003130A4, D_00313164;
   extern char D_00313168, D_003130B8;
-  int func_001313C0(...);
+  int func_001313C0(float);
   int func_0012F120(...);
-  int func_0012FD80(...);
+  int func_0012FD80(void *, float);
   int func_0012E650(...);
   int func_0012F2E0(...);
   int vec3_add_to(...);
   int func_001105E0(...);
-  float fVar1, fVar2, fVar3;
-  int iVar4;
-  char local_90[48];
-  char local_60[16];
-  char local_50[76];
+  __declspec(align(16)) float hand[16];
+  __declspec(align(16)) float rot[16];
 
   if (D_003130F8 != 0 && D_003080AC == 1) {
-    D_00313088 = D_0031309C * D_001D4F8C + D_00313088;
-    iVar4 = func_001313C0(D_00313088 * D_001D6138);
-    fVar1 = D_00313088 - (float)iVar4 * D_001D5444;
-    iVar4 = func_001313C0(D_00313088 * D_001D7FAC);
-    fVar2 = D_00313088 * D_001D6138;
-    fVar3 = (float)iVar4 * D_001D3F8C;
-    func_0012F120(local_50);
-    func_0012FD80(local_50, (fVar1 + D_001D2E24) * D_001D7FA8);
-    func_0012F120(local_90);
-    func_0012E650(local_60, D_003130A4 + 0xc0);
-    func_0012F2E0(local_90, local_50);
-    vec3_add_to(local_60, D_003130A4 + 0xc0);
-    vec3_add_to(local_60, &D_00313168);
-    func_001105E0(D_003130A4, local_90, 0);
-    func_0012F120(local_50);
-    func_0012FD80(local_50, ((fVar2 - fVar3) + D_001D27D4) * D_001D7FA4);
-    func_0012F120(local_90);
-    func_0012E650(local_60, D_00313164 + 0xc0);
-    func_0012F2E0(local_90, local_50);
-    vec3_add_to(local_60, D_00313164 + 0xc0);
-    vec3_add_to(local_60, &D_003130B8);
-    func_001105E0(D_00313164, local_90, 0);
+    D_00313088 = D_0031309C * 0.04f + D_00313088;
+    float turns = (float)func_001313C0(D_00313088 * (1.0f / 60.0f));
+    float minutes = D_00313088 - turns * 60.0f;
+    turns = (float)func_001313C0(D_00313088 * (1.0f / 720.0f));
+    float hours = D_00313088 * (1.0f / 60.0f) - turns * 12.0f;
+    func_0012F120(rot);
+    func_0012FD80(rot, (minutes + 30.0f) * 0.104719755f);
+    func_0012F120(hand);
+    func_0012E650(&hand[12], D_003130A4 + 0xc0);
+    func_0012F2E0(hand, rot);
+    vec3_add_to(&hand[12], D_003130A4 + 0xc0);
+    vec3_add_to(&hand[12], &D_00313168);
+    func_001105E0(D_003130A4, hand, 0);
+    func_0012F120(rot);
+    func_0012FD80(rot, (hours + 6.0f) * 0.5235988f);
+    func_0012F120(hand);
+    func_0012E650(&hand[12], D_00313164 + 0xc0);
+    func_0012F2E0(hand, rot);
+    vec3_add_to(&hand[12], D_00313164 + 0xc0);
+    vec3_add_to(&hand[12], &D_003130B8);
+    func_001105E0(D_00313164, hand, 0);
   }
 }
 
