@@ -103,7 +103,7 @@ static __declspec(noinline) void func_00043A00(int a, int b)
   func_00047040(*(int *)(follower + 0x6c));
 }
 #pragma optimize("", on)
-static __declspec(noinline) void func_00043A40(int state, float *out, float *radius)
+static __declspec(noinline) void func_00043A40(float *radius, int state, float *out)
 {
   int func_0004FDE0(...);
   int leader = *(int *)(state + 0x258);
@@ -119,6 +119,18 @@ static __declspec(noinline) void func_00043A40(int state, float *out, float *rad
     ((int *)out)[2] = from[2];
     *radius = *(float *)(state + 0x78) * 0.5f;
   }
+}
+
+/* Experiment: a caller with a 16-byte aligned frame, like _func_00044350 in the next file. */
+int probe_00044350(int entity)
+{
+  int func_0012F120(...);
+  __declspec(align(16)) float m[16];
+  float target[4];
+  float radius;
+  func_00043A40(&radius, *(int *)(entity + 0x110), target);
+  func_0012F120(m, target);
+  return radius > m[0];
 }
 
 int func_00043AB0(int param_1, int param_2, float *param_3, float *param_4)
