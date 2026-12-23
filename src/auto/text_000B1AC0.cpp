@@ -12,7 +12,7 @@ extern unsigned int D_00313D8C;
 extern int D_00313D90;
 extern int D_00313BB4;
 extern int D_00313B00;
-extern int D_00313D7C;
+static int D_00313D7C;
 extern int D_00313B88;
 extern unsigned int D_00313D60;
 extern int D_00313B94;
