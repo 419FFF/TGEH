@@ -1,4 +1,5 @@
 /* 1 function from 0x00133F30 to 0x00135258, found by Ghidra. */
+#pragma optimize("gty", on)
 #include "common.h"
 #include "render_state.h"
 #include "texture_stage.h"
