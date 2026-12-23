@@ -6,24 +6,11 @@ static int D_002FDDBC;
 static float D_002FDDD8;
 static float D_002FDDDC;
 
-void _func_00086AA0(float param_1)
+void _func_00086AA0(float height)
 {
-  int *p = (int *) D_002FDDBC;
-  int old = D_002FDDD8;
-  D_002FDDDC = old;
-  D_002FDDD8 = *((int *) (&param_1));
-  int n = *((int *) ((*((int *) (((char *) p) + 0xf8))) + 0xc));
-  int i = 0;
-  if (n > 0)
-  {
-    int offset = 0;
-    do
-    {
-      float *f = (float *) (((*((int *) (((*((int *) (((char *) p) + 0xf8))) & 0xFFFFFFFF) + 0x14))) + offset) + 4);
-      *f = ((*f) + param_1) - ((float) old);
-      i++;
-      offset += 0xc;
-    }
-    while (i < (*((int *) ((*((int *) (((char *) p) + 0xf8))) + 0xc))));
+  D_002FDDDC = D_002FDDD8;
+  D_002FDDD8 = height;
+  for (int i = 0; i < *(int *)(*(int *)(D_002FDDBC + 0xf8) + 0xc); i++) {
+    *(float *)(*(int *)(*(int *)(D_002FDDBC + 0xf8) + 0x14) + i * 0xc + 4) += height - D_002FDDDC;
   }
 }
