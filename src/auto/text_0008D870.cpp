@@ -177,28 +177,129 @@ char _func_0008DD60(int o, int q, float r)
   }
   return 0;
 }
-#pragma optimize("", on)
-void func_0008DEC0(char *self, float *out, int a)
+#pragma optimize("y", on)
+static __declspec(noinline) void func_0008DEC0(char *self, float *out, int center)
 {
-  int func_0012E700(...); int func_0012F810(...); int func_00131460(...); int vec3_rotate(...);
-  extern float D_001D3ADC, D_001D35FC, D_001D27B8;
-  float l[2]; float l2; float v[4];
-  func_0012E700(v, a, self + 0x48);
-  func_0012F810(l, v);
-  float fx = (float)func_00131460(*(float *)(self + 0x54) * D_001D3ADC) * D_001D35FC;
-  float fy = (float)func_00131460(*(float *)(self + 0x5c) * D_001D3ADC) * D_001D35FC;
+  int func_0012E700(...);
+  int func_0012F810(...);
+  int func_00131460(float);
+  int func_0012F610(...);
+  float delta[4];
+  float local[4];
+  float x;
+  float z;
+
+  func_0012E700(delta, center, self + 0x48);
+  func_0012F810(local, delta, self);
+  x = func_00131460(*(float *)(self + 0x54) * 0.005f) * 200.0f;
+  z = func_00131460(*(float *)(self + 0x5c) * 0.005f) * 200.0f;
   if (out) {
-    out[0] = 0; out[1] = 0; out[2] = 0; out[4] = 0; out[5] = 0; out[6] = 0; out[8] = 0; out[9] = 0; out[10] = 0;
+    out[0] = 0.0f;
+    out[1] = 0.0f;
+    out[2] = 0.0f;
+    out[4] = 0.0f;
+    out[5] = 0.0f;
+    out[6] = 0.0f;
+    out[8] = 0.0f;
+    out[9] = 0.0f;
+    out[10] = 0.0f;
+  }
+  switch (*(int *)(self + 0x44)) {
+  case 1:
+  case 3:
+    if (local[0] > 0.0f) {
+      if (local[0] >= *(float *)(self + 0x54)) {
+        if (local[2] >= *(float *)(self + 0x5c)) {
+          out[0] = x;
+          out[2] = -z;
+          out[4] = x;
+          out[6] = z;
+          out[8] = -x;
+          out[10] = z;
+        } else if (local[2] <= -*(float *)(self + 0x5c)) {
+          out[0] = -x;
+          out[2] = -z;
+          out[4] = x;
+          out[6] = -z;
+          out[8] = x;
+          out[10] = z;
+        } else {
+          out[0] = x;
+          out[2] = -z;
+          out[4] = x;
+          out[6] = z;
+          out[8] = x;
+          out[10] = z;
+        }
+      } else if (local[2] >= 0.0f) {
+        out[0] = x;
+        out[2] = z;
+        out[4] = -x;
+        out[6] = z;
+        out[8] = -x;
+        out[10] = z;
+      } else {
+        out[0] = -x;
+        out[2] = -z;
+        out[4] = x;
+        out[6] = -z;
+        out[8] = x;
+        out[10] = -z;
+      }
+    } else {
+      if (local[0] <= -*(float *)(self + 0x54)) {
+        if (local[2] >= *(float *)(self + 0x5c)) {
+          out[0] = x;
+          out[2] = z;
+          out[4] = -x;
+          out[6] = z;
+          out[8] = -x;
+          out[10] = -z;
+        } else if (local[2] <= -*(float *)(self + 0x5c)) {
+          out[0] = -x;
+          out[2] = z;
+          out[4] = -x;
+          out[6] = -z;
+          out[8] = x;
+          out[10] = -z;
+        } else {
+          out[0] = -x;
+          out[2] = z;
+          out[4] = -x;
+          out[6] = -z;
+          out[8] = -x;
+          out[10] = -z;
+        }
+      } else if (local[2] >= 0.0f) {
+        out[0] = x;
+        out[2] = z;
+        out[4] = -x;
+        out[6] = z;
+        out[8] = -x;
+        out[10] = z;
+      } else {
+        out[0] = -x;
+        out[2] = -z;
+        out[4] = x;
+        out[6] = -z;
+        out[8] = x;
+        out[10] = -z;
+      }
+    }
+    break;
   }
   if (out) {
-    vec3_rotate(out, self);
-    vec3_rotate(out + 4, self);
-    vec3_rotate(out + 8, self);
+    func_0012F610(out, self);
+    func_0012F610(out + 4, self);
+    func_0012F610(out + 8, self);
     out[0] += *(float *)(self + 0x48);
     out[2] += *(float *)(self + 0x50);
+    out[4] += *(float *)(self + 0x48);
+    out[6] += *(float *)(self + 0x50);
+    out[8] += *(float *)(self + 0x48);
+    out[10] += *(float *)(self + 0x50);
   }
 }
-
 void func_0008E140(int param_1, char param_2)
 {
   extern float D_001D3ADC, D_001D35FC;
