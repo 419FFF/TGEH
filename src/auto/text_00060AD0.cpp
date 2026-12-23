@@ -4,7 +4,21 @@
 #include "xmmintrin.h"
 struct Vec60 { float x,y,z,w; };
 struct Pos60 { float x,y,z; void set(const Pos60 &o) { x = o.x; y = o.y; z = o.z; } };
-struct Point60 { float x,y,z,w; Point60() {} Point60(const Pos60 &o) { x = o.x; y = o.y; z = o.z; } ~Point60() {} void set(const Pos60 &o) { x = o.x; y = o.y; z = o.z; } };
+struct ListSwap60 {
+  int count, list;
+  ListSwap60() {
+    extern int D_002EEF74, D_002EEF78, D_00307C08, D_00307C04;
+    count = D_002EEF78; list = D_002EEF74;
+    D_002EEF74 = D_00307C08; D_002EEF78 = D_00307C04;
+  }
+  ~ListSwap60() {
+    extern int D_002EEF74, D_002EEF78;
+    void func_00060AA0();
+    D_002EEF74 = list; D_002EEF78 = count;
+    func_00060AA0();
+  }
+};
+struct Point60 { float x,y,z,w; void set(const Pos60 &o) { x = o.x; y = o.y; z = o.z; } };
 struct Ent60 { char a[16]; char b[16]; char c[28]; int kind; };
 
 struct Entry61 { int a, b; float t0; int d, c0, c1; float t1; int z0, s0, s1; float t2; int z1, one; };
