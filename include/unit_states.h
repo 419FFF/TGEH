@@ -243,9 +243,9 @@
         unsigned int t;
         Obj_000B0F10* obj;
         int r;
-        int crc;
-        int out;
-        void* buf;
+                  void* buf;
+          int out;
+          int crc;
         t = func_0013B380(D_00313B00);
         D_00313B88 = D_00313DAC;
         OPEN_UNIT(obj, r)
