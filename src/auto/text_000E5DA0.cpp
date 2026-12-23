@@ -8,44 +8,57 @@ void func_000E5DD0(void *a, int *b) { extern char D_001DC18C; int func_0013E469(
 
 void func_000E5E60(void *a, char *b) { extern int D_001E57F0,D_001E583C; extern char D_001DC194; int func_0009CBE0(...); int func_0013E600(...); int *p=&D_001E57F0; char *q=b+0x350; do { int x=func_0009CBE0(*p); *(int*)(q-0x60)=x; int y=func_0013E600(*p,&D_001DC194); *q=(y!=0); ++p;q+=0x74;}while((int)p<(int)&D_001E583C); }
 
-void func_000E5EB0(int unused, int base)
+void func_000E5EB0(int unused, void *param)
 {
  int func_0009CBE0(...); void func_00110060(...),func_000A2350(...),func_000A22D0(...),func_0012F120(...),func_0009D9E0(...),func_00110330(...),func_0012E650(...),func_001105E0(...),func_00110000(...);
  float func_00131760(void);
- extern char D_001DC1A4; extern float D_001D27B0,D_001DC1A0,D_001DBF48;
- __declspec(align(16)) int v[40];
- int i, obj, t, node;
- node=func_0009CBE0(&D_001DC1A4); func_00110060(*(int*)(node+0x2c),v+24);
- v[1]=v[36]; v[2]=v[37]; v[5]=v[38]; i=0;
- do {
-  obj=base+i*0x74;
-  t=*(int*)(obj+0x2f0);
-  if(*(int*)(t+0x84)) {
-   func_000A2350(t+0x64,0x3f800000);
-   func_000A22D0(*(int*)(obj+0x2f0)+0x64);
-   func_0012F120(v+7);
-   func_0009D9E0(*(int*)(obj+0x2f0));
-   func_00110330(*(int*)(*(int*)(obj+0x2f0)+0x2c),1);
-   *(int*)(obj+0x2ec)=1;
-   if(i>0) *(float*)&v[5]=(float)((long double)*(float*)&v[5]+*(float*)(*(int*)(obj+0x2f0)+0x38)+*(float*)(*(int*)(obj+0x27c)+0x38));
-   *(int*)(obj+0x300)=v[1]; *(int*)(obj+0x304)=v[2]; *(int*)(obj+0x308)=v[5];
-   t=*(int*)(obj+0x2f0);
-   v[5]=*(int*)(t+0x40); v[6]=*(int*)(t+0x44); v[7]=*(int*)(t+0x48); v[6]=0;
-   func_0012E650(obj+0x300,v+3);
-   v[20]=*(int*)(obj+0x300); v[21]=*(int*)(obj+0x304); v[22]=*(int*)(obj+0x308);
-   func_001105E0(*(int*)(*(int*)(obj+0x2f0)+0x2c),v+7,0);
-   func_00110000(*(int*)(*(int*)(obj+0x2f0)+0x2c));
-   *(int*)(obj+0x2f4)=v[20]; *(int*)(obj+0x2f8)=v[21]; *(int*)(obj+0x2fc)=v[22];
-   if(i!=18) {
-    *(float*)(obj+0x2e4)=(func_00131760()+D_001D27B0)*D_001DC1A0;
-    *(float*)(obj+0x2e0)=func_00131760();
-    *(float*)(obj+0x2e8)=(func_00131760()+D_001D27B0)*D_001DBF48;
-   } else {
-    *(int*)(base+0xb0c)=0; *(int*)(base+0xb10)=0x461c4000; *(int*)(base+0xb08)=0;
-   }
+ extern char D_001DC1A4; extern float D_001DC1A0,D_001DBF48;
+ struct Vec { float x, y, z; };
+ struct __declspec(align(16)) Mtx { float m[3][4]; float x, y, z, w; };
+ struct Node { char pad0[0x2c]; int frame; char pad30[8]; float height; char pad3c[4]; Vec dir; char pad4c[0x18]; int anim[8]; int playing; };
+ struct Item { float phase, speed, size; int active; Node *node; float x, y, z; Vec pos; char pad2c[0x48]; };
+ struct Scene { char pad0[0x2e0]; Item items[19]; };
+ Scene *scene = (Scene *)param;
+ Mtx start, mtx;
+ Vec dir;
+ float pos[4];
+ int i, node;
+ node = func_0009CBE0(&D_001DC1A4);
+ func_00110060(*(int *)(node + 0x2c), &start);
+ pos[0] = start.x; pos[1] = start.y; pos[2] = start.z;
+ for (i = 0; i != 19; i++) {
+  if (scene->items[i].node->playing) {
+   func_000A2350(scene->items[i].node->anim, 0x3f800000);
+   func_000A22D0(scene->items[i].node->anim);
   }
-  i++;
- } while(i!=19);
+  func_0012F120(&mtx);
+  func_0009D9E0(scene->items[i].node);
+  func_00110330(scene->items[i].node->frame, 1);
+  scene->items[i].active = 1;
+  if (i > 0) {
+   pos[2] += scene->items[i].node->height;
+   pos[2] += scene->items[i - 1].node->height;
+  }
+  Vec *p = &scene->items[i].pos;
+  p->x = pos[0]; p->y = pos[1]; p->z = pos[2];
+  Vec *q = &scene->items[i].node->dir;
+  dir.x = q->x; dir.y = q->y; dir.z = q->z;
+  dir.y = 0.0f;
+  func_0012E650(p, &dir);
+  mtx.x = p->x; mtx.y = p->y; mtx.z = p->z;
+  func_001105E0(scene->items[i].node->frame, &mtx, 0);
+  func_00110000(scene->items[i].node->frame);
+  scene->items[i].x = mtx.x; scene->items[i].y = mtx.y; scene->items[i].z = mtx.z;
+  if (i != 18) {
+   scene->items[i].speed = (func_00131760() + 1.0f) * D_001DC1A0;
+   scene->items[i].phase = func_00131760();
+   scene->items[i].size = (func_00131760() + 1.0f) * D_001DBF48;
+  } else {
+   scene->items[18].speed = 0;
+   scene->items[18].size = 10000.0f;
+   scene->items[18].phase = 0;
+  }
+ }
 }
 
 void func_000E60A0(undefined4 param_1, int param_2)
