@@ -171,7 +171,9 @@
     func_0012E650(&swing.row[3], &v);
     func_0012F7A0(&swing.row[3], q + 0x270);
     func_000473B0(q + 0x2f0);
-#if AXIS == 1
+#ifdef AXISCODE
+    AXISCODE
+#elif AXIS == 1
     COPY_VEC3(&a, pos);
     axis.w = *(float *)(q + 0x314);
     axis.x = 0.0f;
