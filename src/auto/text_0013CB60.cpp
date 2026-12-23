@@ -293,8 +293,8 @@ static __declspec(noinline) int func_0013D400(char *indices, unsigned int triang
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
 /* Reorders the triangles of a mesh. */
-#define REORDER(tris, order, n) func_0013D500(tris, order, n)
-static __declspec(noinline) void func_0013D500(unsigned short *tris, unsigned int *order, unsigned int n)
+#define REORDER(tris, order, n) func_0013D500(order, tris, n)
+static __declspec(noinline) void func_0013D500(unsigned int *order, unsigned short *tris, unsigned int n)
 {
   int func_00116A90(...);
   void func_00116FB0(void *);
