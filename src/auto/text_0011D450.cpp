@@ -228,7 +228,8 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
             v.z = f->localPos.z - p->pos.z;
             distSq = v.z * v.z + v.y * v.y + v.x * v.x;
             if (distSq != 0.0f) {
-              s = f->strength * desc->mass * dt / distSq;
+              s = f->strength * desc->mass * dt;
+              s /= distSq;
               if (f->type == 3)
                 ScaleToLargest(&v);
               else
