@@ -535,11 +535,11 @@
     case 0x6b:
         D_00313DAC = 7;
         break;
-    case 0xc8: {
-        unsigned int t;
-        Obj_000B0F10* obj;
-        int r;
-                  int out;
+          case 0xc8: {
+          int out;
+          unsigned int t;
+          Obj_000B0F10* obj;
+          int r;
           void* buf;
           unsigned int i;
         unsigned int j;
