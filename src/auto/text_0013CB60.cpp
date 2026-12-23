@@ -369,15 +369,16 @@ void func_0013D590(int self, unsigned char *buf)
 
 static __declspec(noinline) void func_0013D750(int mesh, char *indices)
 {
-  unsigned int n = *(unsigned short *)(mesh + 0x48) << 2;
-  unsigned char *bones = *(unsigned char **)(mesh + 0x24);
+  struct BoneGroup { int faceCount; unsigned int boneCount; unsigned char bones[52]; };
   char table[0x42];
+  unsigned int n = *(unsigned short *)(mesh + 0x48) << 2;
   unsigned int i;
   memset(table, 0xff, 0x42);
-  unsigned int count = *(unsigned int *)(bones + 4);
-  for (i = 0; i < count; i++) {
-    table[bones[8 + i]] = (char)i;
+#define GROUP (*(BoneGroup **)(mesh + 0x24))
+  for (i = 0; i < GROUP->boneCount; i++) {
+    table[GROUP->bones[i]] = (char)i;
   }
+#undef GROUP
   for (i = 0; i < n; i++) {
     indices[i] = table[indices[i]];
   }
