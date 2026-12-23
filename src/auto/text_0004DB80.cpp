@@ -97,14 +97,19 @@ struct DropMessage { char *from; char *to; DropVec3 pos; DropVec3 dir; };
 #define COPY_VEC3(dst, src) \
   (((float *)(dst))[0] = ((float *)(src))[0], ((float *)(dst))[1] = ((float *)(src))[1], ((float *)(dst))[2] = ((float *)(src))[2])
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 void _func_0004DCE0(char *p)
 {
 #define OPEN {
 #define BASE5
+#define ROWCODE *(int *)q = 5; COPY_FN(q + 0x148, &m.row[1]);
+#define LANDCODE COPY_FN(q + 0x13c, &v);
+#define COPYUP COPY_FN
+#define CROSSCODE _ReadWriteBarrier(); func_0012EE00(&swing.row[0], &swing.row[1], &swing.row[2]);
 #include "drop_body.h"
 }
 }
-
 void func_0004E9B0(int param) {
     int func_000487A0(int, int);
     int func_00116FB0(int);
