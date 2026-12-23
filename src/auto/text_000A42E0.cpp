@@ -932,6 +932,7 @@ template <int X> static __forceinline void spin_x(HudIcon *icon) {
     else if (X == 4) spin_floats(&icon->x);
     else if (X == 5) spin_result(icon->mtx, icon->angle);
     else if (X == 6) { int p = (int)icon + 0x20; func_0012FE20((float *)p, 0, *(float *)(p + 0x40) * TWO_PI, 0); }
+    else if (X == 12) spin_floats(&icon->x);
     else if (X == 7) { RotModel *volatile m = (RotModel *)icon->mtx; RotModel *n = m; func_0012FE20(n->mtx.m, 0, n->angle * TWO_PI, 0); }
 }
 #define COUNTER counters.items[i]
