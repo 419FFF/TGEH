@@ -3,6 +3,30 @@
 #include "ghidra.h"
 struct P8_000A1F10 { int a; int b; };
 struct S8_2070 { int a; int b; };
+
+struct AnimTrack;
+struct AnimChannel { int pad00[10]; float start; float length; };
+struct AnimSlot { AnimChannel *channel; int pad4; };
+struct AnimNode { AnimNode *next; AnimNode *prev; void *data; int padC; };
+struct AnimQueue { int pad0; AnimNode *first; int pad8[2]; AnimNode end; };
+struct AnimState {
+  AnimNode *tracks;
+  int pad04[7];
+  AnimTrack *current;
+  unsigned short start, end, frame, flags;
+  float speed;
+  int pad30;
+  AnimQueue *queue;
+};
+struct AnimTrack {
+  int pad00[3];
+  unsigned short count;
+  AnimSlot *slots;
+  AnimChannel *channel;
+  AnimState *anim;
+};
+extern float D_0032923C;
+void func_00115EB0(AnimChannel *channel, int flags, int start, int end, float speed, float length);
 struct AnimPlayback_2070 {
   char pad_00[0x20];
   int current;
