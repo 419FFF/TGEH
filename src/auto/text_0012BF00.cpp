@@ -139,6 +139,11 @@ static inline int XmAmigaPeriod(int note, int finetune)
   return period;
 }
 
+static inline int XmFromMiddle(int x) { return x + 0x1e00; }
+static inline int XmLinear2(int n, int f, int k) { return k - n * 64 - f / 2; }
+static inline int XmLinear3(int n, int f, int s) { return 0x1e00 - n * s - f / 2; }
+static inline int XmLinear4(int n, int f) { int p = 0x1e00; p -= n * 64; p -= f / 2; return p; }
+static inline int XmLinear5(int n, int f) { return 0x1e00 - n - f; }
 static inline int XmLinearPeriod(int note, int finetune)
 {
   return 0x1e00 - note * 64 - finetune / 2;
