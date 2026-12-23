@@ -338,9 +338,12 @@ template <int P, int S, int M, int E> static __forceinline void PlayRow(XmModule
       if (!porta)
         chan->sample = smp;
     }
-    oldVolume = chan->volume;
-    oldPan = chan->pan;
-    oldPeriod = chan->period;
+    if (S == 0) { oldVolume = chan->volume; oldPan = chan->pan; oldPeriod = chan->period; }
+    if (S == 1) { oldVolume = chan->volume; oldPeriod = chan->period; oldPan = chan->pan; }
+    if (S == 2) { oldPeriod = chan->period; oldVolume = chan->volume; oldPan = chan->pan; }
+    if (S == 3) { oldPeriod = chan->period; oldPan = chan->pan; oldVolume = chan->volume; }
+    if (S == 4) { oldPan = chan->pan; oldPeriod = chan->period; oldVolume = chan->volume; }
+    if (S == 5) { oldPan = chan->pan; oldVolume = chan->volume; oldPeriod = chan->period; }
     if (chan->lastEffect == 7 && note->effect != 7)
       chan->volume = oldVolume + chan->volumeDelta;
     chan->lastEffect = note->effect;
