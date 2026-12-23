@@ -370,6 +370,9 @@
   "src/auto/text_000AB6E0.cpp": [
     "/Op"
   ],
+  "src/auto/text_000AC230.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_000AE080.cpp": [
     "/Oi-"
   ],
@@ -682,9 +685,6 @@
   ],
   "src/auto/text_00133F30.cpp": [
     "/Od"
-  ],
-  "src/auto/text_00135260.cpp": [
-    "/Zp16"
   ],
   "src/auto/text_001360A0.cpp": [
     "/Op",
