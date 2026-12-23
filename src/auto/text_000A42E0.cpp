@@ -1430,6 +1430,8 @@ template <int N> static __forceinline void hud_draw(int param_1) {
             else if (OPT(0) == 0) time = (float)i * (5.0f / 3.0f);
             else step = (float)i;
             if (OPT(0) == 2) time = step * (5.0f / 3.0f);
+            float steps[1];
+            if (OPT(18) == 3) steps[0] = (float)i;
             if (OPT(14) != 3) {
             color[2] = 1;
             color[1] = 0;
