@@ -162,7 +162,6 @@ static __forceinline float line_height(void)
 
 void func_001215E0(unsigned int first, char *text)
 {
-#define LINE_HEIGHT line_height()
     extern int D_0032B6FC, D_0032B6F8, D_001E7D44;
     extern float D_001E7D3C, D_0032B6E8, D_0032B6E4, D_0032B6EC, D_0032B6F0, D_0032B704, D_0032B708;
     extern RenderState215E0 D_00329388;
@@ -183,16 +182,16 @@ void func_001215E0(unsigned int first, char *text)
 
     func_00137060(&left, &top, &right, &bottom);
     func_00137090((int)D_0032B6E4, (int)D_0032B6E8, (int)*(float *)&D_001E7D38, (int)D_001E7D3C);
-    func_001313C0(D_001E7D3C / LINE_HEIGHT);
+    func_001313C0(D_001E7D3C / line_height());
     if (D_0032B6FC == 1 || D_0032B6FC == 2) {
         i = 0;
         for (p = text; p != 0; i++) {
             p = _func_00120FA0(p, line, &width);
         }
         if (D_0032B6FC == 1) {
-            D_0032B6F0 -= LINE_HEIGHT * i * 0.5f;
+            D_0032B6F0 -= line_height() * (float)i * 0.5f;
         } else {
-            D_0032B6F0 -= LINE_HEIGHT * i;
+            D_0032B6F0 -= line_height() * (float)i;
         }
     }
     x = D_0032B6EC;
@@ -220,17 +219,17 @@ void func_001215E0(unsigned int first, char *text)
             if (i >= first) func_00121140((unsigned char *)line);
             if (p == 0) break;
             i++;
-            D_0032B6F0 += LINE_HEIGHT;
+            D_0032B6F0 += line_height();
             if (D_0032B6F0 > D_001E7D3C) break;
         }
         func_00137AB0();
     }
-    i = 0;
     func_00133F30(&D_00329388);
     func_001378E0(D_001E7D44, 7);
+    i = 0;
+    p = text;
     D_0032B6EC = x;
     D_0032B6F0 = y;
-    p = text;
     while (p != 0) {
         p = _func_00120FA0(p, line, &width);
         if (D_0032B6F8 == 1) {
@@ -243,12 +242,11 @@ void func_001215E0(unsigned int first, char *text)
         if (i >= first) func_00121140((unsigned char *)line);
         if (p == 0) break;
         i++;
-        D_0032B6F0 += LINE_HEIGHT;
+        D_0032B6F0 += line_height();
         if (D_0032B6F0 > D_001E7D3C) break;
     }
     func_00137AB0();
     func_00137090(left, top, right, bottom);
-#undef LINE_HEIGHT
 }
 
 void _func_00121990(int a0) {
