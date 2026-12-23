@@ -76,23 +76,17 @@ void func_00036370(int object, int* state)
     void func_00110000(...);
     void func_0006E280();
     float vec3_length(void*);
-    void __fastcall func_00034B80(MovementQuery36370*, int*, int);
     extern char D_001D29E4, D_001D3CB8, D_001D42B8, D_001D4234;
-    extern float D_002EE84C, D_001D35F8, D_001D27EC, D_001D29D8;
+    extern float D_002EE84C, D_001D35F8, D_001D27EC;
 
-    register __m128 aligned = _mm_setzero_ps();
-    MovementScratch36370 work;
+    __declspec(align(16)) MovementScratch36370 work;
 
-    int pitch = state[0xd6];
     state[0xcf] = 0;
     state[0xd3] = 0;
     int yaw = state[0xd7];
+    int pitch = state[0xd6];
     func_00035770(object, state);
-    u32 mode = state[199];
-    {
-    if ((unsigned short)mode == 1 || *(char*)(state + 0xe2))
-        goto clearFlag;
-
+    if (state[199] != 1 && !*(char*)(state + 0xe2)) {
     func_00110060(*(int*)(object + 0x2c), work.current);
     func_00011CB0(work.previous, work.current);
     work.point[0] = *(int*)(object + 0xe8);
@@ -140,7 +134,7 @@ void func_00036370(int object, int* state)
                     *(int*)(object + 0xf4) = *(int*)&_D_002EE848;
                     *(int*)(object + 0xf8) = *(int*)&D_002EE84C;
                     *(int*)(object + 0xfc) = *(int*)&_D_002EE850;
-                    register int* clip = (int*)object_get_property(object, &D_001D42B8, 0);
+                    int* clip = (int*)object_get_property(object, &D_001D42B8, 0);
                     anim_play(object + 0x64, 2, clip[0], clip[1], clip[2], 0);
                     func_001105E0(*(int*)(object + 0x2c), state + 4, 1);
                     func_00110000(*(int*)(object + 0x2c));
@@ -163,12 +157,12 @@ void func_00036370(int object, int* state)
             *(float*)&work.previous[13] += _D_001E461C * D_001D35F8;
         func_00011CB0(state + 4, work.previous);
         state[0xd7] = yaw;
+        state[0xd6] = pitch;
         state[0x28] = 0;
         state[0x27] = 0;
         state[0x26] = 0;
-        state[0xd6] = pitch;
-        *(float*)(state + 0xc5) *= D_001D27EC;
-        *(char*)((short)state + 0x6a) = 0;
+        *(float*)(state + 0xc5) *= 0.5f;
+        *(char*)(state + 0x6a) = 0;
         vec3_scale(state + 0xe3, state + 0xc, -10.0f);
     } else {
         state[0xe3] = 0;
@@ -177,13 +171,10 @@ void func_00036370(int object, int* state)
         *(char*)(state + 0x6a) = 1;
     }
     if (vec3_length(work.query.normal) > _D_001D2B64)
-        *(float*)(state + 0xc5) *= D_001D29D8;
+        *(float*)(state + 0xc5) *= 0.8f;
     if ((work.query.flags & 0x40) && vec3_length(work.query.normal) > _D_001D27B8)
-        func_00034B80(&work.query, state, object);
-    return;
-    }
-clearFlag:
-    if (mode != 1)
+        func_00034B80((char*)state, (char*)&work.query, object);
+    } else if (state[199] != 1)
         *(char*)(state + 0xe2) = 0;
 }
 #pragma optimize("", on)
