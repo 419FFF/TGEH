@@ -37,6 +37,7 @@ void func_0012F0F0(float *);
 void func_00068DA0(float *, float *, int);
 struct Axis35770 { float value; char p4[0xc]; short pressed; char p12[6]; };
 struct Input35770 { int s0; int type; int s8; unsigned int count; Axis35770 *axes; };
+#define INPUT_35770 (*(Input35770 **)&D_00307D08)
 struct Vec35770 {
     float x, y, z;
     void set(const Vec35770 &o) { x = o.x; y = o.y; z = o.z; }
