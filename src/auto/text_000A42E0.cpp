@@ -763,9 +763,12 @@ hidden:
             color[1] = 0;
             color[0] = 0;
             color[3] = 0;
-            if (!(step * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f;
+            if (V==1) { if (!((float)i * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f; }
+            else if (V==2) { if ((float)i * (5.0f / 3.0f) < hud_clock.progress) color[3] = 0.5f; }
+            else if (V==3) { if (hud_clock.progress > step * (5.0f / 3.0f)) color[3] = 0.5f; }
+            else if (!(step * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f;
             hud_vertex(0, 0, D_001E4654, color);
-            float angle = to_radians(step * 6.0f);
+            float angle = V==4 ? to_radians((float)i * 6.0f) : V==1 ? step * D_001D27D4 * 0.0174532924f : to_radians(step * 6.0f);
             float x = func_00131230(angle);
             float y = func_00131250(angle);
             hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
