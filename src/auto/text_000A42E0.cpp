@@ -388,18 +388,18 @@ template <int W> static __forceinline void hud_update(int param_1) {
         _func_0011E4A0(0,0,640.0f,480.0f,0,0,f,1.0f);
         func_0014E4A0(0,0,3,0,1.0f,0);
     }
-          int state;
-      if (V&1) {
-          if (param_1 == 1 && HUD_IDLE) {
-              if (!_func_000A6690()) goto gone;
-          }
-          state = trips.state;
-          if (_D_003080AC == 3) {
-  gone:
-              _func_000688D0();
-              return;
-          }
-      } else if (V==1) {
+    int state;
+    if (N&1) {
+        if (param_1 == 1 && HUD_IDLE) {
+            if (!_func_000A6690()) goto gone;
+        }
+        state = trips.state;
+        if (_D_003080AC == 3) {
+gone:
+            _func_000688D0();
+            return;
+        }
+    } else if (V==1) {
           if (param_1 == 1) {
             if (HUD_IDLE && !_func_000A6690()) { _func_000688D0(); return; }
         }
