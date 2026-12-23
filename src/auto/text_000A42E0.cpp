@@ -456,7 +456,9 @@ template <int X> static __forceinline void spin_x(HudIcon *icon) {
     && __D_00311E60.state == 0 && __D_00311D30.state == 0 && __D_003115F0.state == 0 && __D_00311F00.state == 0 \
     && __D_003126C0.state == 0 && __D_00311B30.complete == 0)
 
-template <int N> static __forceinline void hud_draw(int param_1) {
+#define CUT(k) (((M >> 32) & 15) == (k))
+template <__int64 M> static __forceinline void hud_draw(int param_1) {
+    enum { N = (int)(M & 0x7fffffff) };
     int state;
     float *spun;
     float dt;
