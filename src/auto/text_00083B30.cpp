@@ -423,19 +423,20 @@ void func_000845F0(int a,int b,int c,int d,int e,int f,int g,int h,int *src,int 
 
 void _func_00084660(void)
 {
+  struct Entry { int d, e, f, g, a, c, b; int id; int m[16]; int j; int pad[3]; };
   extern unsigned int _D_002FDD60;
-  extern int _D_002FC16C[];
+  extern char _D_002FC160[];
   extern int _func_00084080(int);
   extern void _func_00084110(...);
   extern void _func_000841F0(int, char *);
   extern void _func_00084390(void);
+  Entry *list = (Entry *)_D_002FC160;
   unsigned int i;
-  unsigned char *p = (unsigned char *)_D_002FC16C;
-  for (i = 0; i < _D_002FDD60; i++, p += 0x70) {
-    int r = _func_00084080(*(int *)(p + 0x10));
-    if (*(int *)(p + 0x54) != 0 && r != 0) {
-      _func_00084110(*(int *)(p + 0), *(int *)(p + 8), *(int *)(p + 0xc), *(int *)(p - 0xc), *(int *)(p - 8), *(int *)(p - 4), *(int *)(p + 4));
-      _func_000841F0(*(int *)(p + 0x10), (char *)(p + 0x14));
+  for (i = 0; i < _D_002FDD60; i++) {
+    int r = _func_00084080(list[i].id);
+    if (list[i].j != 0 && r != 0) {
+      _func_00084110(list[i].a, list[i].b, list[i].c, list[i].d, list[i].e, list[i].f, list[i].g);
+      _func_000841F0(list[i].id, (char *)list[i].m);
       _func_00084390();
     }
   }
