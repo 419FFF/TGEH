@@ -878,6 +878,20 @@ static inline int clamp_index(int n) {
     return n;
 }
 extern float D_001D6738;
+static inline void wedge_time(float *color, float time, float limit) {
+    color[2] = 1;
+    color[1] = 0;
+    color[0] = 0;
+    color[3] = 0;
+    if (!(time >= limit)) color[3] = 0.5f;
+}
+static inline void wedge_step(float *color, float n, float limit) {
+    color[2] = 1;
+    color[1] = 0;
+    color[0] = 0;
+    color[3] = 0;
+    if (!(n * (5.0f / 3.0f) >= limit)) color[3] = 0.5f;
+}
 static inline float percent(float n) {
     return n * D_001D6738;
 }
