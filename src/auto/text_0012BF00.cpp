@@ -1343,8 +1343,11 @@ static __forceinline void Row(XmModule *mod)
         chan->period = chan->basePeriod;
         chan->flags |= 8;
       }
-      chan->periodDelta = 0;
-      chan->flags |= 3;
+      do
+      {
+        chan->periodDelta = 0;
+        chan->flags |= 3;
+      } while (0);
     }
     if (note->instrument)
     {
