@@ -249,7 +249,10 @@
             } else {
                 r = func_00138950(obj, (char*)D_00313B78, &buf);
                 if (r != 0) {
-                    D_00313DAC = (r == 3) ? 0x28 : 0x13;
+                    switch (r) {
+                    case 3: D_00313DAC = 0x28; break;
+                    CASE_OTHER
+                    }
                 } else {
                     r = func_00138AD0(buf, D_00313BAC, 0x3144);
                     func_000B0AC0(&crc);
