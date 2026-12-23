@@ -289,82 +289,70 @@ int __fastcall func_0013D400(char (*verts)[4], int idx, void *sp, unsigned short
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
-void func_0013D500(short *p, unsigned int n)
+/* Reorders the triangles of a mesh. */
+static __declspec(noinline) void func_0013D500(unsigned short *tris, unsigned int *order, unsigned int n)
 {
   int func_00116A90(...);
-  int func_00116FB0(...);
-  extern int D_0032519C[];
-  int new_var2;
-  char new_var3;
-  int *idx = D_0032519C;
-  unsigned int bytes = n * 6;
+  void func_00116FB0(void *);
+  unsigned int size = n * 6;
+  unsigned short *sorted = (unsigned short *) func_00116A90(size, 1, 0);
   unsigned int i;
-  int new_var;
-  short *tmp = (short *) func_00116A90(bytes, 1, 0);
-  short *d = tmp;
-  for (i = 0; i < n; i++, d += 3)
-  {
-    d[new_var2] = p[idx[i] * 3];
-    d[1] = p[(idx[i] * 3) + 1];
-    new_var2 = 0;
-    new_var3 = 3;
-    new_var2 = idx[i];
-    new_var = (new_var2 * new_var3) + 2;
-    d[2] = p[new_var];
-  }
 
-  memcpy(p, tmp, bytes);
-  func_00116FB0(tmp);
+  for (i = 0; i < n; i++)
+  {
+    sorted[i * 3] = tris[order[i] * 3];
+    sorted[i * 3 + 1] = tris[order[i] * 3 + 1];
+    sorted[i * 3 + 2] = tris[order[i] * 3 + 2];
+  }
+  memcpy(tris, sorted, size);
+  func_00116FB0(sorted);
 }
 void func_0013D590(int self, unsigned char *buf)
 {
-    unsigned char mA[48], mB[64];
-    unsigned int aA[48], aB[48];
-    unsigned int i, j, n = 0;
-    unsigned int cA, cB;
-    char *p;
-    memset(mA, 0, 48);
-    memset(mB, 0, 48);
-    cA = *(unsigned int *)(*(char **)(self + 0x24) + 4);
-    for (i = 0; i < cA; i++) {
-        cB = *(unsigned int *)(*(char **)(self + 0x24) + 0x3c);
-        for (j = 0; j < cB; j++) {
-            if (*(unsigned char *)(*(char **)(self + 0x24) + 8 + i) == *(unsigned char *)(*(char **)(self + 0x24) + 0x40 + j)) {
-                mA[i] = 1;
-                mB[j] = 1;
-                aA[n] = *(unsigned char *)(*(char **)(self + 0x24) + 8 + i);
-                aB[n] = *(unsigned char *)(*(char **)(self + 0x24) + 0x40 + j);
+    struct BoneSet { int unk0; unsigned int countA; unsigned char a[0x34]; unsigned int countB; unsigned char b[0x34]; };
+    struct Mesh { char unk0[0x24]; BoneSet *set; char unk28[0x20]; unsigned short verts; } *mesh = (Mesh *)self;
+    unsigned char usedA[48];
+    unsigned char map[64];
+    unsigned int orderA[48];
+    unsigned int orderB[48];
+    unsigned int i, j, n, k;
+    unsigned int count;
+
+    memset(usedA, 0, 48);
+    memset(map, 0, 48);
+    n = 0;
+    for (i = 0; i < mesh->set->countA; i++) {
+        for (j = 0; j < mesh->set->countB; j++) {
+            if (mesh->set->a[i] == mesh->set->b[j]) {
+                map[j] = usedA[i] = 1;
+                orderA[n] = mesh->set->a[i];
+                orderB[n] = mesh->set->b[j];
                 n++;
             }
         }
     }
-    {
-        unsigned int *q = aA + n;
-        for (i = 0; i < cA; i++)
-            if (!mA[i])
-                *q++ = *(unsigned char *)(*(char **)(self + 0x24) + 8 + i);
+    k = n;
+    for (i = 0; i < mesh->set->countA; i++) {
+        if (!usedA[i])
+            orderA[k++] = mesh->set->a[i];
     }
-    p = *(char **)(self + 0x24);
-    cB = *(unsigned int *)(p + 0x3c);
-    {
-        unsigned int *q = aB + n;
-        for (i = 0; i < cB; i++)
-            if (!mB[i])
-                *q++ = *(unsigned char *)(p + 0x40 + i);
+    k = n;
+    for (i = 0; i < mesh->set->countB; i++) {
+        if (!map[i])
+            orderB[k++] = mesh->set->b[i];
     }
-    for (i = 0; i < *(unsigned int *)(*(char **)(self + 0x24) + 4); i++)
-        *(*(char **)(self + 0x24) + 8 + i) = (char)aA[i];
-    for (i = 0; i < *(unsigned int *)(*(char **)(self + 0x24) + 0x3c); i++)
-        *(*(char **)(self + 0x24) + 0x40 + i) = (char)aB[i];
-    memset(mB, 0xff, 64);
-    p = *(char **)(self + 0x24);
-    for (i = 0; i < *(unsigned int *)(p + 4); i++)
-        mB[*(unsigned char *)(p + 8 + i)] = (unsigned char)i;
-    for (i = 0; i < *(unsigned int *)(p + 0x3c); i++)
-        mB[*(unsigned char *)(p + 0x40 + i)] = (unsigned char)i;
-    cA = (unsigned int)*(unsigned short *)(self + 0x48) << 2;
-    for (i = 0; i < cA; i++)
-        buf[i] = mB[(signed char)buf[i]];
+    for (i = 0; i < mesh->set->countA; i++)
+        mesh->set->a[i] = (unsigned char)orderA[i];
+    for (i = 0; i < mesh->set->countB; i++)
+        mesh->set->b[i] = (unsigned char)orderB[i];
+    memset(map, 0xff, 64);
+    for (i = 0; i < mesh->set->countA; i++)
+        map[mesh->set->a[i]] = (unsigned char)i;
+    for (i = 0; i < mesh->set->countB; i++)
+        map[mesh->set->b[i]] = (unsigned char)i;
+    count = mesh->verts * 4;
+    for (i = 0; i < count; i++)
+        buf[i] = map[(signed char)buf[i]];
 }
 
 static __declspec(noinline) void func_0013D750(int mesh, char *indices)
