@@ -803,9 +803,9 @@
                             } else {
                                 func_0009F0C0(SAVE_SLOT(D_00313BA8));
                                 D_00313D84 = D_00313D7C;
-                                memcpy(D_00313D68, (void*)out, D_00313D70);
-                                D_00313BB0 = D_00313BA8;
-                                D_00313DAC = 0x17;
+                                                                  D_00313BB0 = D_00313BA8;
+                                  memcpy(D_00313D68, (void*)out, D_00313D70);
+                                  D_00313DAC = 0x17;
                                 D_00313DB0 = 1;
                             }
                         }
