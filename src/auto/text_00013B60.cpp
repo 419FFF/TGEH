@@ -137,6 +137,12 @@ void func_00013E50(int p)
   x[0x9e] = 0xffffffff;
 }
 
+/* func_00013FB0's shorthands */
+#define ANIM (param_1 + 0x64)
+#define MODEL (*(int *)(param_1 + 0x2c))
+#define HIT (*(char *)(param_1 + 0x174))
+#define PLAY(n, v, blend) anim_play(ANIM, n, (v)->x, (v)->y, (v)->z, blend)
+
 #pragma optimize("t", on)
 void func_00013FB0(int param_1)
 {
