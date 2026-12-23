@@ -808,7 +808,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             if (step * (5.0f / 3.0f) >= hud_clock.progress) color[3] = 0;
             else color[3] = 0.5f;
             WEDGE_VERTEX(0, 0)
-            if ((C & 0xf0) == 0x20) angle = D_001D2A10 * ((float)i * 6.0f);
+            if ((C & 0xf0) == 0x20 || (C & 0xf0) == 0xe0) angle = D_001D2A10 * ((float)i * 6.0f);
             else angle = D_001D2A10 * (step * 6.0f);
             x = func_00131230(angle);
             y = func_00131250(angle);
