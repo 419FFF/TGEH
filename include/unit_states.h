@@ -259,8 +259,6 @@
                   D_00313B88 = 0x11;
                   D_00313DAC = 0x2a;
               } else {
-                  void* files[1];
-                  void*& file = files[0];
                   r = func_00138950(obj, (char*)D_00313B78, &file);
                   if (r != 0) {
                       switch (r) {
