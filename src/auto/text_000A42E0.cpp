@@ -1420,7 +1420,7 @@ template <int N> static __forceinline void hud_draw(int param_1) {
             color[0] = 0;
             color[3] = 0;
             if (HUD_Z == 4) { if (!is_past((float)i, hud_clock.progress)) color[3] = 0.5f; }
-            else if (HUD_Z) { if (!(time >= hud_clock.progress)) color[3] = 0.5f; }
+            else if (HUD_Z && HUD_Z != 5) { if (!(time >= hud_clock.progress)) color[3] = 0.5f; }
             else if (OPT(0) == 1) { if (!(step * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f; }
             else if (OPT(0) == 3) { if (!((float)i * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f; }
             else if (!(time >= hud_clock.progress)) color[3] = 0.5f;
