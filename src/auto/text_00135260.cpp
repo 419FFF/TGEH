@@ -268,14 +268,23 @@ int *func_00135860(int param_1, int param_2, int param_3, int param_4)
 
 void func_00135990(void)
 {
- extern int D_0033271C;
- extern int D_00332658[10];
- int __stdcall func_00109C1F(int);
- if(D_0033271C) { func_00109C1F(D_0033271C); return; }
- for(unsigned int i=0;i<0x28;i+=4) {
-   int f=*(int *)((char *)D_00332658+i);
-   if(f) ((void (*)(void))f)();
- }
+  extern int D_0033271C;
+  extern int D_00332658[10];
+  int __stdcall func_00109C1F(int);
+  if (D_0033271C)
+  {
+    func_00109C1F(D_0033271C);
+  }
+  return;
+  for (unsigned int i = 0; i < 0x28; i += 4)
+  {
+    int f = *((int *) (((char *) D_00332658) + i));
+    if (f)
+    {
+      ((void (*)(void)) f)();
+    }
+  }
+
 }
 
 void func_001359A0(void)
