@@ -59,8 +59,6 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
     void func_000ECB20(int, float, float);
     void func_0004F290(int);
     char func_00011D20(char *);
-    void __fastcall func_000459C0(int *, int *);
-    void func_000459C0(float (*)[4], float *);
     void func_00085FA0(int, float *, int *);
     void func_000860B0(void);
     float func_00131760(void);
