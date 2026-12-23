@@ -451,7 +451,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             HUD_STAY(pieces.state, pieces.time)
         }
         if (pieces.states[0]==2 && pieces.states[1]==2 && pieces.states[2]==2 && pieces.states[3]==2) {
-            int index = _D_0031151D / 3;
+            int index = _D_0031151D / (C == 12 ? 1 : 3);
             if (index == 9) index = 8;
             pieces.items[0].icon = pieces.icons[0];
             pieces.items[1].icon = pieces.icons[1];
