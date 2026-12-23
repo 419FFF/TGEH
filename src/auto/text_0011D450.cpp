@@ -91,7 +91,7 @@ static __forceinline void ClampParticleColor(Particle *p, unsigned int rising)
   }
 }
 /* Scales a vector so that its largest component is 1. */
-static __forceinline void ScaleToLargest(ParticleVec *v)
+static __forceinline float ScaleToLargest(ParticleVec *v)
 {
   ParticleVec a;
   float s;
@@ -107,6 +107,7 @@ static __forceinline void ScaleToLargest(ParticleVec *v)
   v->x *= s;
   v->y *= s;
   v->z *= s;
+  return s;
 }
 
 #pragma optimize("y", on)
@@ -194,33 +195,7 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
       if (points > 0 || placed > 0) {
         for (j = 0; j < 4; j++) {
           ParticleForce *f = &desc->forces[j];
-          if (f->type != 2 && f->type != 3) {
-            if (f->type == 4 || f->type == 5 || f->type == 6 || f->type == 7) {
-              ParticleVec v;
-              float distSq;
-              if (f->type == 6 || f->type == 7 || !f->placed) {
-                func_00110060(arg5, m);
-                func_0012F5B0(&f->worldPos, &f->localPos, m);
-                vec3_add_to(&f->worldPos, &m[12]);
-                f->placed = 1;
-              }
-              v.x = f->worldPos.x - p->pos.x;
-              v.y = f->worldPos.y - p->pos.y;
-              v.z = f->worldPos.z - p->pos.z;
-              distSq = v.z * v.z + v.y * v.y + v.x * v.x;
-              if (distSq != 0.0f) {
-                s = f->strength * desc->mass * dt;
-                s /= distSq;
-                if (f->type != 5 && f->type != 7)
-                  func_0012EA60(&v.x);
-                else
-                  ScaleToLargest(&v);
-                p->vel.x += v.x * s;
-                p->vel.y += v.y * s;
-                p->vel.z += v.z * s;
-              }
-            }
-          } else {
+          if (f->type == 2 || f->type == 3) {
             ParticleVec v;
             float distSq;
             v.x = f->localPos.x - p->pos.x;
@@ -234,9 +209,33 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
                 ScaleToLargest(&v);
               else
                 func_0012EA60(&v.x);
-              p->vel.x += s * v.x;
-              p->vel.y += s * v.y;
-              p->vel.z += s * v.z;
+              p->vel.x += v.x * s;
+              p->vel.y += v.y * s;
+              p->vel.z += v.z * s;
+            }
+          } else if (f->type == 4 || f->type == 5 || f->type == 6 || f->type == 7) {
+            ParticleVec v;
+            float distSq;
+            if (f->type == 6 || f->type == 7 || !f->placed) {
+              func_00110060(arg5, m);
+              func_0012F5B0(&f->worldPos, &f->localPos, m);
+              vec3_add_to(&f->worldPos, &m[12]);
+              f->placed = 1;
+            }
+            v.x = f->worldPos.x - p->pos.x;
+            v.y = f->worldPos.y - p->pos.y;
+            v.z = f->worldPos.z - p->pos.z;
+            distSq = v.z * v.z + v.y * v.y + v.x * v.x;
+            if (distSq != 0.0f) {
+              s = f->strength * desc->mass * dt;
+              s /= distSq;
+              if (f->type == 5 || f->type == 7)
+                ScaleToLargest(&v);
+              else
+                func_0012EA60(&v.x);
+              p->vel.x += v.x * s;
+              p->vel.y += v.y * s;
+              p->vel.z += v.z * s;
             }
           }
         }
