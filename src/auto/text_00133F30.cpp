@@ -404,9 +404,9 @@ void _func_00088F10(int idx, int value);
     case 10: func_00088F10(0x3e, 0x8003); break;
     case 11: func_00088F10(0x3e, 0x8004); break;
   }
-  switch (p->unk_0x2C)
-  {
-    case 0: func_00088F10(0x3f, 0); break;
+      if (!(SKIP & 4)) switch (p->unk_0x2C)
+    {
+      case 0: func_00088F10(0x3f, 0); break;
     case 1: func_00088F10(0x3f, 1); break;
     case 2: func_00088F10(0x3f, 0x300); break;
     case 3: func_00088F10(0x3f, 0x301); break;
