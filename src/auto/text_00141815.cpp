@@ -226,17 +226,18 @@ static __declspec(noinline) void func_0014235E(unsigned char *self, int off, int
     func_00142A90();
   }
 }
+#define BUILD_CATCH_OBJECT(rec, rn, hdr, conv) func_0014235E((unsigned char *)(conv), (int)(rn), rec, hdr)
 #pragma optimize("", on)
 int _func_001424CE(void) { return 1; }
 #pragma optimize("s", on)
 #pragma optimize("y", off)
-static __declspec(noinline) void _func_001424DA(int *pExcept, int *pRN, int context, int pDC, int *pFuncInfo, int *pCatch, int *pConv, int *pEntry, int depth, int *pMarker)
+static __declspec(noinline) void _func_001424DA(int *pExcept, int *pRN, int context, int pDC, int *pFuncInfo, int *pCatch, int *pConv, int *pEntry, int depth, int *pMarker, char isRethrow = 0)
 {
   extern void __stdcall _func_0013F5D9(int *, int *);
   extern void __stdcall _func_0013F5A2(int, int *);
   int continuation;
   if (pConv != 0)
-    func_0014235E((unsigned char *)pConv, (int)pRN, pExcept, pCatch);
+    BUILD_CATCH_OBJECT(pExcept, pRN, pCatch, pConv);
   if (pMarker == 0)
     _func_0013F5D9(pRN, pExcept);
   else
