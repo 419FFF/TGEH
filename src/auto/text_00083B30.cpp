@@ -107,7 +107,7 @@ void func_00083DD0(void) {
 
 int func_00083DE0(int param_1, int param_2)
 {
-  struct V { int w[9]; };
+  struct Material { int texture; float r, g, b, a; int pipeline; float ambient, specular, diffuse; };
   extern int D_002FC150;
   extern int D_002FBBD8[];
   extern char D_001D68E4;
@@ -115,62 +115,53 @@ int func_00083DE0(int param_1, int param_2)
   int func_00084750(...);
   int func_0011F890(...);
   int func_0012F120(...);
-  int func_0012FE20(...);
+  void func_0012FE20(float *, float, float, float);
   int func_001105E0(...);
-  int iVar1;
-  int iVar2;
+  int obj;
+  int id;
+  Material mat;
   __declspec(align(16)) float m[16];
 
-  iVar1 = func_0010F750(param_1, D_002FC150, 0xf0);
-  iVar2 = func_00084750(*(int *)(param_2 + 0xc));
-  *(int *)(iVar1 + 0xe0) = iVar2;
-  if (iVar2 != -1) {
-    D_002FBBD8[iVar2 * 5] = iVar1;
-    D_002FBBD8[*(int *)(iVar1 + 0xe0) * 5 + 1]++;
-    iVar2 = *(int *)(iVar1 + 0xe0);
-    if (D_002FBBD8[iVar2 * 5 + 1] == 1) {
-      {
-        V a = {0};
-        if (iVar2 != 4 && iVar2 != 0x18) {
-          a.w[0] = 1;
-          a.w[5] = 0;
-          a.w[6] = 0x3f800000;
-          a.w[7] = 0;
-          a.w[8] = 0;
-          a.w[1] = 0x3f800000;
-          a.w[2] = 0x3f800000;
-          a.w[3] = 0x3f800000;
-          D_002FBBD8[*(int *)(iVar1 + 0xe0) * 5 + 2] = func_0011F890(&D_001D68E4, &a);
-          func_0012F120(m);
-          func_0012FE20(m, 0x402fedd6, 0xbf490fd0, 0);
-          func_001105E0(D_002FBBD8[*(int *)(iVar1 + 0xe0) * 5 + 2], m, 0);
-          V b = {0};
-          b.w[5] = 0;
-          b.w[7] = 0;
-          b.w[8] = 0;
-          b.w[0] = 0;
-          b.w[6] = 0x3f800000;
-          b.w[1] = 0x3e99999a;
-          b.w[2] = 0x3e99999a;
-          b.w[3] = 0x3ecccccd;
-          D_002FBBD8[*(int *)(iVar1 + 0xe0) * 5 + 3] = func_0011F890(&D_001D68E4, &b);
-        }
+  obj = func_0010F750(param_1, D_002FC150, 0xf0);
+  id = func_00084750(*(int *)(param_2 + 0xc));
+  *(int *)(obj + 0xe0) = id;
+  if (id != -1) {
+    D_002FBBD8[id * 5] = obj;
+    D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 1]++;
+    id = *(int *)(obj + 0xe0);
+    if (D_002FBBD8[id * 5 + 1] == 1) {
+      memset(&mat, 0, sizeof(mat));
+      if (id != 4 && id != 0x18) {
+        mat.texture = 1;
+        mat.pipeline = 0;
+        mat.ambient = 1.0f;
+        mat.specular = 0.0f;
+        mat.diffuse = 0.0f;
+        mat.r = 1.0f;
+        mat.g = 1.0f;
+        mat.b = 1.0f;
+        D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 2] = func_0011F890(&D_001D68E4, &mat);
+        func_0012F120(m);
+        func_0012FE20(m, 2.7488914f, -0.7853975f, 0.0f);
+        func_001105E0(D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 2], m, 0);
+        memset(&mat, 0, sizeof(mat));
+        mat.texture = 0;
+        mat.ambient = 1.0f;
+        mat.r = 0.3f;
+        mat.g = 0.3f;
+        mat.b = 0.4f;
+        D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 3] = func_0011F890(&D_001D68E4, &mat);
       }
-      {
-        V c = {0};
-        c.w[5] = 0;
-        c.w[7] = 0;
-        c.w[8] = 0;
-        c.w[0] = 0;
-        c.w[6] = 0;
-        c.w[1] = 0;
-        c.w[2] = 0;
-        c.w[3] = 0;
-        D_002FBBD8[*(int *)(iVar1 + 0xe0) * 5 + 4] = func_0011F890(&D_001D68E4, &c);
-      }
+      memset(&mat, 0, sizeof(mat));
+      mat.texture = 0;
+      mat.ambient = 0.0f;
+      mat.r = 0.0f;
+      mat.g = 0.0f;
+      mat.b = 0.0f;
+      D_002FBBD8[*(int *)(obj + 0xe0) * 5 + 4] = func_0011F890(&D_001D68E4, &mat);
     }
   }
-  return iVar1;
+  return obj;
 }
 
 void func_00083FF0(int p) {
