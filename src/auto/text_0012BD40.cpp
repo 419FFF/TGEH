@@ -1052,10 +1052,9 @@ void func_0012BF00(XmModule *mod)
           chan->flags &= 0xf0;
           chan->period = oldPeriod;
           break;
-          new_var = mod->speed;
 
         case 14:
-          mod->patternDelay = new_var * lo;
+          mod->patternDelay = mod->speed * lo;
           break;
 
       }
