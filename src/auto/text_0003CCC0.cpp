@@ -20,7 +20,7 @@ struct Vec3_3CCC0 {
 };
 static inline void set_path(char *s, Vec3_3CCC0 from, Vec3_3CCC0 to, float rate)
 {
-  *(int *)(s + 0x1e0) = 0;
+  *(float *)(s + 0x1e0) = 0.0f;
   *(float *)(s + 0x1e4) = rate;
   *(Vec3_3CCC0 *)(s + 0x134) = from;
   *(Vec3_3CCC0 *)(s + 0x140) = to;
@@ -159,7 +159,6 @@ void func_0003D6C0(int param_1, char *s)
 void _func_0003D8E0(char *obj, char *s)
 {
   extern float D_002EE848, D_002EE850;
-  extern int D_00307DB4;
   extern char D_001D3CC4, D_00307CF8;
   extern char D_0000FFFF;
   char *func_0009CC90(...);
@@ -173,12 +172,8 @@ void _func_0003D8E0(char *obj, char *s)
   char *t = func_0009CC90(obj, &D_001D3CC4);
   set_path(s, *(Vec3_3CCC0 *)(obj + 0xf4), *(Vec3_3CCC0 *)(t + 0x54), 0.1f);
   s[0x310] = 1;
-  *(int *)(s + 0x178) = 0;
-  *(int *)(s + 0x170) = 0;
-  *(int *)(s + 0x174) = -1;
-  *(int *)(s + 0x1b8) = -1;
+  set_mode_3CCC0((Path_3CCC0 *)(s + 0x134), -1);
   s[0x354] = 1;
-  *(int *)(s + 0x194) = D_00307DB4;
   *(int *)(s + 0xa0) = 0;
   *(int *)(s + 0x98) = 0;
   *(float *)(s + 0x358) = 1.0f;
