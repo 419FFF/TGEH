@@ -312,7 +312,7 @@ draw:
     _func_0004F0F0(p, m, s + 2);
     _func_001105E0(*(int *)(p + 0x2c), m, 1);
     if (*(char *)(p + 0x174)) {
-        func_0001E930(s);
+        func_0001E930(p, s);
         _func_0007C4C0(p);
     }
 }
