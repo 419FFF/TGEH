@@ -1560,7 +1560,8 @@ static __forceinline void Row(XmModule *mod)
           break;
 
         case 7:
-          chan->waveControl = (chan->waveControl & 0xf) | (lo << 4);
+          chan->waveControl &= 0xf;
+          chan->waveControl |= lo << 4;
           break;
 
         case 8:
