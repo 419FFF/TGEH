@@ -115,11 +115,11 @@ extern unsigned char D_0000FFFF, D_00010000;
 /* heap event passed to the profiler's hook */
 struct HeapEvent { void *mem; unsigned long flags; unsigned long size; };
 extern unsigned char D_0000FF00;
-extern "C" unsigned long __readfsdword(unsigned long);
+EXTERN_C unsigned long __readfsdword(unsigned long);
 #pragma intrinsic(__readfsdword)
-extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void *);
-extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
-extern "C" __declspec(dllimport) long __stdcall NtFreeVirtualMemory(void **base, unsigned long *size, unsigned long type);
+EXTERN_C __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void *);
+EXTERN_C __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
+EXTERN_C __declspec(dllimport) long __stdcall NtFreeVirtualMemory(void **base, unsigned long *size, unsigned long type);
 void * __stdcall func_0010C944(Heap *heap, void *block, unsigned long *size, char flags);
 void __stdcall func_0010CBE9(Heap *heap, HeapFreeEntry *block, unsigned long freeSize);
 void __stdcall func_0010D3D1(Heap *heap, HeapFreeEntry *block, unsigned long freeSize);
