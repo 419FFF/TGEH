@@ -338,11 +338,8 @@ static __declspec(noinline) char *func_00132890(MeshBuffers *buffers, MeshData *
   for (i = 0; i < buffers->morphCount; i++) {
     char *start = mem;
     mem += buffers->vertexCount * buffers->streams[0].stride;
-    MorphBuffer *morph = &buffers->morphs[i];
-    func_001649F2(0, 0, 0, 0, morph, 0);
-    func_0014E060(morph, start);
-    memcpy(func_0014E420(&buffers->morphs[i], 0), mesh->morphs[i],
-           buffers->vertexCount * buffers->streams[0].stride);
+    InitBuffer(&buffers->morphs[i], start);
+    FillBuffer(&buffers->morphs[i], mesh->morphs[i], buffers->vertexCount, buffers->streams[0].stride);
   }
   return mem;
 }
