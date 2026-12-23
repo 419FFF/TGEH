@@ -91,12 +91,13 @@ void func_00142153(void *a, char b)
 }
 
 /* Moves an object pointer to the base class a pointer-to-member displacement names. */
-static __declspec(noinline) int _func_00142198(int obj, const int *pmd)
+static __declspec(noinline) int _func_00142198(int obj, const volatile int *pmd)
 {
     int result = obj + pmd[0];
     if (pmd[1] >= 0) {
         int offset = pmd[1];
-        result += *(int *)(*(int *)(offset + obj) + pmd[2]) + offset;
+        int field = pmd[2];
+        result += *(int *)(*(int *)(offset + obj) + field) + offset;
     }
     return result;
 }
