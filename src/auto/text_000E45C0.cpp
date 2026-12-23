@@ -100,6 +100,7 @@ struct EntE5 { int state; int obj; int arg; float f; Vec3E5 v; float timer; floa
 void func_000E45C0(int unused, ShowE5 *show)
 {
   extern int _D_0000FFFF;
+  MtxE5 handMatrix, playerMatrix, m;
   AnimE5 *anim;
   if (show->event) {
     bool started = false;
@@ -133,18 +134,17 @@ void func_000E45C0(int unused, ShowE5 *show)
       if (!func_000A2370(show->actor->anim) || show->timer > 1.0f) {
         Vec3E5 offset;
         float *frame;
-        Vec3E5 pos;
-        MtxE5 m;
-        pos = *show->event->pos;
+        PointE5 pos;
+        copy_vec3(&pos, show->event->pos);
         func_001100A0(show->event->pos, &frame);
         func_0012F7A0(&pos, frame);
-        func_0012F120(&m);
-        offset = *(Vec3E5 *)show->hand->frame;
-        offset.x -= 80.0f;
+        func_0012F120(&handMatrix);
+        copy_vec3(&offset, (Vec3E5 *)show->hand->frame);
         offset.y += 140.0f;
+        offset.x -= 80.0f;
         offset.z -= 30.0f;
         func_0012E650(&pos, &offset);
-        show->position = pos;
+        copy_vec3(&show->position, &pos);
         func_0012F890(&show->position, frame);
         show->event->state = 5;
         started = true;
@@ -250,14 +250,13 @@ void func_000E45C0(int unused, ShowE5 *show)
     if (show->visible) {
       Vec3E5 dir;
       float *frame;
-      Vec3E5 pos;
+      PointE5 pos;
       float *targetFrame;
-      Vec3E5 target;
-      MtxE5 handMatrix, playerMatrix, m;
-      pos = show->position;
+      PointE5 target;
+      copy_vec3(&pos, &show->position);
       func_001100A0(show->event->pos, &frame);
       func_0012F7A0(&pos, frame);
-      target = D_00307DF8->position;
+      copy_vec3(&target, &D_00307DF8->position);
       func_001100A0((void *)D_00307DF8->frame, &targetFrame);
       func_0012F7A0(&target, targetFrame);
       func_0012E6D0(&dir, &target, &pos);
@@ -296,7 +295,7 @@ void func_000E45C0(int unused, ShowE5 *show)
     }
   } else if (show->group && D_00322490 > 50 && !D_003227C8 && D_003227EC < D_00322808 && show->group->events[0].pos) {
     unsigned int index = (_func_00131310() & 0x7fff) % 3;
-    if (index == show->last && index == show->previous)
+    if (show->last == index && show->previous == index)
       index = (index + 1) % 3;
     if (show->group->events[index].state) {
       show->event = &show->group->events[index];
