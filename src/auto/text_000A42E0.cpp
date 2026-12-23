@@ -443,9 +443,9 @@ hidden:
         for (unsigned i = 0; i<counters.count; ++i) {
             if (counters.hidden[i]) continue;
             HudIcon &item = counters.items[i];
-            item.icon = V==1 || V==4 ? D_003119C0[i] : counters.icons[i];
-            unsigned count = V==1 || V==4 ? D_003119DC[i] : counters.counts[i];
-            int total = V==1 || V==4 ? D_00311A14[i] : counters.totals[i];
+            item.icon = D_003119C0[i];
+            unsigned count = D_003119DC[i];
+            int total = D_00311A14[i];
             HUD_TURN(item.angle)
             float fov;
             if (counters.icons[0] != 34) {
