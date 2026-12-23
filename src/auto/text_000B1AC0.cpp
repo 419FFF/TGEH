@@ -83,7 +83,27 @@ extern char D_001D8BFC[];
 extern char D_001D8BBC[];
 extern char D_001D8BCC[];
 extern char D_001D8BDC[];
-int __fastcall func_000B0F40(Obj_000B0F10*, int*);
+/* Whether the unit's data differs from the loaded data. Its own code is in text_000B0E80.cpp;
+   seeing it here gives the calls their register arguments. */
+static __declspec(noinline) int func_000B0F40(Obj_000B0F10* obj, int* out)
+{
+    char* text;
+    unsigned int count;
+    int status;
+
+    *out = 0;
+    do {
+        status = func_001387D0(obj, &text, &count);
+    } while (status == 2);
+    if (status != 0)
+        return status;
+    char* q = D_00313B7C;
+    for (unsigned int n = count, i = 0; n > 0; n--, i++) {
+        if (text[i] != q[i])
+            *out = 1;
+    }
+    return 0;
+}
 void func_000B0AC0(int*);
 int func_00138950(Obj_000B0F10*, char*, void**);
 int func_00138AD0(void*, void*, int);
