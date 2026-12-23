@@ -66,69 +66,67 @@ int _func_0011CD40(...),_func_0011CDF0(...),_func_0011CE10(...),_func_0011CE20(.
 
 void _func_0007F4C0(float scale, float *pos)
 {
-  extern float D_001D27B8, D_001D4210, D_001D515C, D_001D28C0, D_001D6744, D_001D27AC, D_001D27F0, D_001D2BF8, D_001D27B0, D_001D6018, D_001D31C8, D_001D27F4;
-  extern unsigned D_001E4618;
-  extern char *g_player;
-  unsigned _func_00131310();
-  float _func_00131250(float);
-  float _func_00131230(float);
-  void _func_00110420(...);
-  void _func_00110480(...);
-  void _func_00090180(...);
-  int i, n;
-  SpEmit *e;
-  for (i = 0; i < 2; i++)
-    if ((double)D_002FB3E8[i].f2c8 == (double)D_001D27B8) break;
-  if (i == 2) return;
-  e = &D_002FB3E8[i];
-  if (e) {
-    float s1 = (float)((double)scale * D_001D4210);
-    float s2 = (float)((double)scale * D_001D515C);
-    float s3 = (float)((double)scale * D_001D28C0);
-    SpVert *v = e->a->v;
-    SpVert *w = e->b->v;
-    for (n = 0; n < 16; n++) {
-      w[n].col[0] = 0; w[n].col[1] = 0; w[n].col[2] = 0; w[n].col[3] = 0;
-      switch (_func_00131310() & 4) {
-      case 0: w[n].q[0] = 0; w[n].q[1] = 0; w[n].q[2] = 0x3f000000; w[n].q[3] = 0x3f000000; break;
-      case 1: w[n].q[0] = 0x3f000000; w[n].q[1] = 0; w[n].q[2] = 0x3f800000; w[n].q[3] = 0x3f000000; break;
-      case 2: w[n].q[0] = 0; w[n].q[1] = 0x3f000000; w[n].q[2] = 0x3f000000; w[n].q[3] = 0x3f800000; break;
-      case 3: w[n].q[0] = 0x3f000000; w[n].q[1] = 0x3f000000; w[n].q[2] = 0x3f800000; w[n].q[3] = 0x3f800000; break;
-      }
-      v[n].col[0] = 0xff; v[n].col[1] = 0x9b; v[n].col[2] = 0x37; v[n].col[3] = 0xff;
-      float f = (float)((double)n * D_001D6744);
-      float a = (float)((double)D_001D27AC * f);
-      float b = (float)((double)f * D_001D27F0);
-      float x = (float)(_func_00131230(a) * (double)_func_00131250(b) * s1);
-      float y = (float)(_func_00131250(a) * (double)_func_00131250(b) * s1);
-      float z = (float)(_func_00131230(b) * (double)s1);
-      v[n].pos[0] = pos[0]; v[n].pos[1] = pos[1]; v[n].pos[2] = pos[2];
-      e->p[n].f[0] = (float)(_func_00131760() * x * D_001D2BF8 + x);
-      e->p[n].f[1] = (float)(_func_00131760() * z + z);
-      e->p[n].f[2] = (float)(_func_00131760() * y * D_001D2BF8 + y);
-      v[n].i28 = _func_00131310() & 0x1f;
-      float t = (float)((_func_00131760() + D_001D27B0) * s1);
-      v[n].f20 = t; v[n].f24 = t; e->p[n].f[3] = t;
-      e->p[n].f[4] = (float)(_func_00131760() * s2 + s3);
-      switch (_func_00131310() & 4) {
-      case 0: v[n].q[0] = 0; v[n].q[1] = 0; v[n].q[2] = 0x3f000000; v[n].q[3] = 0x3f000000; break;
-      case 1: v[n].q[0] = 0x3f000000; v[n].q[1] = 0; v[n].q[2] = 0x3f800000; v[n].q[3] = 0x3f000000; break;
-      case 2: v[n].q[0] = 0; v[n].q[1] = 0x3f000000; v[n].q[2] = 0x3f000000; v[n].q[3] = 0x3f800000; break;
-      case 3: v[n].q[0] = 0x3f000000; v[n].q[1] = 0x3f000000; v[n].q[2] = 0x3f800000; v[n].q[3] = 0x3f800000; break;
-      }
+  extern unsigned int D_001E4618;
+  extern char *D_00307DF8;
+  float func_00131250(float);
+  float func_00131230(float);
+  float func_00131760(void);
+  void func_00110420(BurstObject *, int);
+  void func_00110480(int, BurstObject *, int);
+  void func_00090180(float *, float *, float, float, int, int);
+
+  Burst *burst = 0;
+  for (int j = 0; j < 2; j++) {
+    if (_D_002FB3E8[j].time == 0.0f) {
+      burst = &_D_002FB3E8[j];
+      break;
     }
-    if (e->a->p2c) _func_00110420(e->a, *e->a->p2c);
-    int *r = **(int ***)(*(int *)(g_player + 0x2c) + 0x2c);
-    _func_00110480(r, e->a, 8);
-    if (e->b->p2c) _func_00110420(e->b, *e->b->p2c);
-    _func_00110480(r, e->b, 8);
-    float inv = (float)(D_001D27B0 / (double)D_001E4618);
-    float v1[4], v2[3];
-    e->f2c8 = 1.0f;
-    v1[0] = 0; v1[1] = 1.0f; v1[2] = 0; v1[3] = 1.0f;
-    e->f2cc = (float)((double)inv * D_001D6018);
-    v2[0] = pos[0]; v2[1] = (float)((double)pos[1] + D_001D31C8); v2[2] = pos[2];
-    _func_00090180(v1, v2, (float)((double)scale * D_001D27F4), 0x3ecccccd, -2155, 1);
+  }
+  if (burst) {
+    float radius = scale * 0.025f;
+    BurstSprite *p = burst->obj[0]->sprites;
+    BurstSprite *q = burst->obj[1]->sprites;
+    BurstMove *v = burst->move;
+    for (int i = 0; i < 16; i++, p++, v++, q++) {
+      q->b = 0;
+      q->g = 0;
+      q->r = 0;
+      q->a = 0;
+      burst_uv(q);
+      p->b = 0xff;
+      p->g = 0x9b;
+      p->r = 0x37;
+      p->a = 0xff;
+      float t = (float)i * 0.0625f;
+      float theta = t * 6.2831802f;
+      float phi = t * 3.1415901f;
+      float x = func_00131250(phi) * func_00131230(theta) * radius;
+      float z = func_00131250(phi) * func_00131250(theta) * radius;
+      float y = func_00131230(phi) * radius;
+      p->x = pos[0];
+      p->y = pos[1];
+      p->z = pos[2];
+      v->x = (float)(func_00131760() * x * 2.5f) + x;
+      v->y = (float)(func_00131760() * y) + y;
+      v->z = (float)(func_00131760() * z * 2.5f) + z;
+      p->frame = func_00131310() & 0x1f;
+      v->size = p->h = p->w = func_00131760() * radius + radius;
+      v->life = func_00131760() * (scale * 0.7f) + scale * 0.3f;
+      burst_uv(p);
+    }
+    if (burst->obj[0]->anim) func_00110420(burst->obj[0], *burst->obj[0]->anim);
+    int scene = **(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c);
+    func_00110480(scene, burst->obj[0], 8);
+    if (burst->obj[1]->anim) func_00110420(burst->obj[1], *burst->obj[1]->anim);
+    func_00110480(scene, burst->obj[1], 8);
+    burst->rate = (float)(1.0f / (float)D_001E4618) * 1.6f;
+    burst->time = 1.0f;
+    float rot[4] = {0.0f, 1.0f, 0.0f, 1.0f};
+    float at[3];
+    at[0] = pos[0];
+    at[1] = pos[1] + 10.0f;
+    at[2] = pos[2];
+    func_00090180(rot, at, scale * 1.5f, 0.4f, -2155, 1);
   }
 }
 
