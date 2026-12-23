@@ -136,8 +136,6 @@ static __declspec(noinline) unsigned short func_0013DF30(RenderKey *key)
   return result | bits;
 }
 
-static __declspec(noinline) int func_0013DFD0(unsigned char f);
-int __fastcall func_0013DFD0(int unused, unsigned char f) { return func_0013DFD0(f); }
 static __declspec(noinline) int func_0013DFD0(unsigned char f)
 {
   extern unsigned int D_0037A9D8[];
