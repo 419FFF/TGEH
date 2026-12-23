@@ -464,6 +464,14 @@ void func_00081A90(int obj, int key, int ent, float *pos)
 
 void *func_00081B80(unsigned int key) { extern int D_002FBB00; int *p=(int*)D_002FBB00; unsigned i; if(!p) return 0; for(i=0;i<(unsigned)p[0];i++) if(p[i+1]==(int)key) return (char*)p+i*48+0x670; return 0; }
 
+/* Follows the parents of an object up to the root, or to the first one with flag 8. */
+static __inline int PEFindRoot(int obj)
+{
+  while (*(int **)(obj + 0x2c) != 0 && (*(unsigned char *)(obj + 0x20) & 8) == 0)
+    obj = **(int **)(obj + 0x2c);
+  return obj;
+}
+
 void func_00081BD0(void)
 {
   extern int D_002FBB00;
