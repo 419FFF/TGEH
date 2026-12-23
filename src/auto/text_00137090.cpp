@@ -1,6 +1,7 @@
 /* 21 functions from 0x00137090 to 0x00137EE7, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "render_state.h"
 extern "C" void (__stdcall * __imp__RtlInitializeCriticalSection)(void*);
 extern "C" void (__stdcall * __imp__RtlEnterCriticalSection)(void*);
 extern "C" void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
@@ -371,7 +372,7 @@ void func_00137E30(void) {
  if(a>255)a=255; if(b>255)b=255;
  if(c>255)c=255; if(d>255)d=255;
  __imp__RtlEnterCriticalSection(&D_003326AC);
- func_00088F10(((((a&255)|(d<<8))<<8|(b&255))<<8)|(c&255));
+ func_00088F10(0x73, ((((a&255)|(d<<8))<<8|(b&255))<<8)|(c&255));
  __imp__RtlLeaveCriticalSection(&D_003326AC);
 }
 void _func_00135BA0(void) { }
