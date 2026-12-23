@@ -903,9 +903,16 @@
     switch (D_00313B54) {
     case 4: {
       int result = func_0011B4F0(mesh[14], D_001D723C);
-      colors[1][0] = colors[1][1] = colors[2][0] = colors[2][1] = 140 / 255.0f;
+#define CASE_4 \
+      colors[1][0] = colors[1][1] = colors[2][0] = colors[2][1] = 140 / 255.0f; \
       colors[0][0] = colors[0][1] = 130 / 255.0f;
+#if !B(25)
+      CASE_4
+#endif
       if (!result) {
+#if B(25)
+        CASE_4
+#endif
         colors[0][2] = 210 / 255.0f;
         colors[1][2] = 90 / 255.0f;
         colors[2][2] = 90 / 255.0f;
