@@ -50,6 +50,8 @@ struct Velocity36370 {
     void clear() { x = y = z = 0.0f; }
 };
 
+static inline void scale_by(float &value, const float &factor) { value *= factor; }
+
 struct S10 { char c[10]; };
 struct S6 { char c[6]; };
 struct S8 { char c[8]; };
