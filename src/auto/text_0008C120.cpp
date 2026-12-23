@@ -103,14 +103,30 @@ void func_0008C290(void) {
  D_002FE0C4=0;
 }
 
-void func_0008C310(void) {
- extern int D_002FE070,D_002FE0C0; int func_00116A90(...);
- int p=func_00116A90(0x2c,1,1);
- *(char *)(p+0x21)=0;*(int *)(p+0x1c)=0;*(short *)(p+2)=0;*(char *)(p+0x22)=0;*(char *)(p+0x23)=0;*(char *)(p+0x25)=0;
- *(int *)(p+8)=0x3f800000;*(int *)(p+0xc)=0;*(int *)(p+0x10)=0;*(int *)(p+0x14)=0x41200000;
- int n=D_002FE070; if(n<=0)return; int *base=(int *)D_002FE0C0; int i=0;
- while(base[i*0x18]!=0){++i;if(i>=n)return;}
- *(int **)(p+0x28)=base+i*0x18+1;
+static __declspec(noinline) int func_0008C310(int type)
+{
+  struct Type { int id; int data[23]; };
+  extern int D_002FE070;
+  int func_00116A90(...);
+  int i;
+  int p = func_00116A90(0x2c, 1, 1);
+  *(char *)(p + 0x21) = 0;
+  *(int *)(p + 0x1c) = 0;
+  *(short *)(p + 2) = 0;
+  *(char *)(p + 0x22) = 0;
+  *(char *)(p + 0x23) = 0;
+  *(char *)(p + 0x25) = 0;
+  *(int *)(p + 8) = 0x3f800000;
+  *(int *)(p + 0xc) = 0;
+  *(int *)(p + 0x10) = 0;
+  *(int *)(p + 0x14) = 0x41200000;
+  for (i = 0; i < D_002FE070; i++) {
+    if (((Type *)D_002FE0C0)[i].id == type) {
+      *(int **)(p + 0x28) = ((Type *)D_002FE0C0)[i].data;
+      break;
+    }
+  }
+  return p;
 }
 
 char *func_0008C380(char *s)
@@ -118,7 +134,7 @@ char *func_0008C380(char *s)
   extern int D_002FE0C4;
   extern char D_0000FF00;
   extern float D_001D27B0;
-  int func_0008C310(...);
+  int func_0008C310(int);
   int func_00116A90(...);
   float func_00131760(...);
   char *d;
