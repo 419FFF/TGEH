@@ -1330,20 +1330,17 @@ static __forceinline void Row(XmModule *mod)
         int offset[2];
         offset[1] = smp->finetune / 2;
         offset[0] = -chan->realNote * 64;
-        chan->basePeriod = offset[0] - offset[1] + 0x1e00;
+        period = offset[0] - offset[1] + 0x1e00;
       }
       else
       {
-        chan->basePeriod = XmAmigaPeriod(chan->realNote, smp->finetune);
+        period = XmAmigaPeriod(chan->realNote, smp->finetune);
       }
+      chan->basePeriod = period;
       if (!porta)
       {
         chan->period = chan->basePeriod;
         chan->flags |= 8;
-      }
-      else
-      {
-        chan->flags |= 0;
       }
       chan->periodDelta = 0;
       chan->flags |= 3;
