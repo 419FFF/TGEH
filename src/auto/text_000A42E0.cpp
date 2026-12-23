@@ -749,6 +749,7 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
         func_0012FE20(sign.item.mtx, angle, HUD_TILT, angle);
         HUD_DRAW(sign.item, sign.item.x - sign.offset)
     }
+    if (CUT(6)) return;
     switch (actor_sign.state) {
     case 2: {
         _func_0009D280(actor_sign.actor);
