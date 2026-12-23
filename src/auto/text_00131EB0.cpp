@@ -30,7 +30,8 @@ static inline void InitBuffer(void *buffer, char *mem)
 }
 static inline void FillBuffer(void *buffer, void *src, unsigned int count, unsigned int stride)
 {
-  memcpy(func_0014E420(buffer, 0), src, count * stride);
+  void *dst = func_0014E420(buffer, 0);
+  memcpy(dst, src, count * stride);
 }
 struct C_001321C0 {
     int func_001321C0(void);
@@ -346,22 +347,13 @@ static __declspec(noinline) MeshBuffers *func_00132950(MeshData *mesh)
 {
   int func_0013D090(void);
   int func_0013D0A0(unsigned int);
-  unsigned int flags = *mesh->format;
-  int n = 1;
-  if (flags & 0x40000) n = 4;
-  if (flags & 1) n++;
-  if (flags & 2) n++;
-  if (flags & 4) n++;
-  if (flags & 8) n++;
-  if (flags & 0x10) n++;
-  if (flags & 0x100000) n++;
-  if (flags & 0x20000) n++;
   int size = sizeof(MeshBuffers);
-  size += n * sizeof(VertexStream);
+  size += ((C_001321C0 *)*mesh->format)->func_001321C0() * sizeof(VertexStream);
   size += mesh->morphCount * sizeof(MorphBuffer);
   size += mesh->indexCount * 2;
-  size += mesh->vertexCount * (func_0013D090() * (int)mesh->morphCount);
-  size += mesh->vertexCount * func_0013D0A0(*mesh->format);
+  size += func_0013D090() * mesh->morphCount * mesh->vertexCount;
+  int *vertexCount = &mesh->vertexCount;
+  size += func_0013D0A0(*mesh->format) * *vertexCount;
   return (MeshBuffers *)func_00116A90(size, 1, 0);
 }
 
