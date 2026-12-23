@@ -158,6 +158,30 @@ void func_0013A1B0(SndObj *obj, int mode)
   }
 }
 
+/* A copy of the game's _func_00139C70, which text_00138E80.cpp also holds: it was a static of the same original
+   file as _func_0013A470 (its argument arrives in esi), so it goes once the two files are joined. */
+static __declspec(noinline) void func_00139C70(int voice)
+{
+  extern unsigned D_00334CA0;
+  extern int D_00332B88[], D_00332B84[];
+  int __stdcall func_001AF9D9(int, int *);
+  unsigned i;
+  int status;
+
+  for (i = 0; i < D_00334CA0; i++) {
+    if (D_00332B88[i] == voice)
+      break;
+  }
+  if (i != D_00334CA0) {
+    D_00332B88[i] = D_00332B84[D_00334CA0];
+    D_00334CA0--;
+    D_00332B88[D_00334CA0] = voice;
+  }
+  do {
+    func_001AF9D9(voice, &status);
+  } while (status == 1);
+}
+
 void _func_0013A470(int param_1){extern int _D_00334C98,_D_001E8878,_D_00334CA4;extern void _func_0013AF50(int);extern void __stdcall _func_001AF9A1(int);extern void __stdcall _func_001AEB37(int);extern void _func_00139C70(int);extern void _func_0013AF70(int);char*p=(char*)param_1;if(*(p+0x1d)==0||*(int*)(p+0x14)==0)return;_func_0013AF50(_D_00334C98);_func_001AF9A1(*(int*)(p+0x88));if(*(p+0x1c)!=0&&_D_001E8878==8){_func_00139C70(*(int*)(p+0x88));}else{_func_001AEB37(*(int*)(p+0x88));--_D_00334CA4;}int global=_D_00334C98;*(int*)(p+0x88)=0;*(int*)(p+0x14)=0;*(p+0x1d)=0;_func_0013AF70(global);}
 
 static __declspec(noinline) void _func_0013A4F0(S960 *obj)
