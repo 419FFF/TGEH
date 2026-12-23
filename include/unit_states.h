@@ -303,7 +303,8 @@
         CLOSE_UNIT(obj, r, t, 0x1f4)
         break;
     }
-          case 22: {
+          CHECK_END
+      case 22: {
           DECL_T
           Obj_000B0F10* obj;
           int r;
