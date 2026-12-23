@@ -300,12 +300,12 @@
         CLOSE_UNIT(obj, r, t, 0x1f4)
         break;
     }
-    case 22: {
-        unsigned int t;
-        Obj_000B0F10* obj;
-        int r;
-        int out;
-        void* buf;
+          case 22: {
+          DECL_T
+          Obj_000B0F10* obj;
+          int r;
+          DECL_OUT
+          DECL_BUF
         t = func_0013B380(D_00313B00);
         D_00313B88 = D_00313DAC;
         OPEN_UNIT(obj, r)
