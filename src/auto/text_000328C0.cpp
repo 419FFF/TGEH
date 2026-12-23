@@ -149,7 +149,9 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
         self->waterHeight = query.water;
         self->state = 0x4c;
     }
-    if (query.flags & 2) {
+    if (BIT(6)) flags = query.flags;
+#define HITS (BIT(6) ? flags : query.flags)
+    if (HITS & 2) {
         self->hit = query.hit;
         self->respawn = 1;
         if (query.kind == 0x13) self->state = 0x48;
