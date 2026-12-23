@@ -506,7 +506,12 @@
   SET_RS(D_00332468, D_00159F00, 1, 1)
   SET_RS(D_00332464, D_00159EFC, 1, 1)
   SET_RS(D_0033246C, D_00159F04, 1, 1)
+#if B(23)
+#define i index
+  for (i = 0; i < _D_00307C78; ++i) {
+#else
   for (unsigned i = 0; i < _D_00307C78; ++i) {
+#endif
     lastMesh = D_00307C18[i];
     func_0014CD60(0, lastMesh[62], 16);
     func_0014D160(0x42);
