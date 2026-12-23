@@ -78,6 +78,11 @@ void func_00092810(int param_1, undefined4 param_2)
 
 void func_00092830(int param_1, undefined4 param_2, int param_3)
 {
+  struct Vec3 { float x, y, z; };
+  struct Particle { int unk_0x00[8]; float life; int unk_0x24[13]; };
+  struct State { int unk_0x00; int active; float timer; float height; Vec3 last; };
+  struct Emitter { char unk_0x00[0x15c]; unsigned int count; Particle *particles; char unk_0x164[0x18]; State *state; };
+  struct Place { char unk_0x00[0x30]; Vec3 pos; };
   float func_000957F0(...);
   float func_0012EA60(...);
   extern undefined4 g_player;
@@ -89,15 +94,15 @@ void func_00092830(int param_1, undefined4 param_2, int param_3)
   extern char D_00306E50;
   int func_00110330(...);
   int func_0011CFC0(...);
-  int state = *(int *)(param_1 + 0x17c);
+  Emitter *emitter = (Emitter *)param_1;
+  Place *place = (Place *)param_3;
+  State *state = emitter->state;
   int hit;
   int active;
-  float dir[3];
-  float pos[3];
-  float height;
+  Vec3 dir;
+  Vec3 pos;
   unsigned int i;
-  unsigned int count;
-  height = func_000957F0(param_3 + 0x30, &hit, 0);
+  float height = func_000957F0(&place->pos, &hit, 0);
   int *mode = *(int **)(g_player + 0x110);
   if (!mode)
     active = 0;
@@ -109,52 +114,50 @@ void func_00092830(int param_1, undefined4 param_2, int param_3)
       active = 0;
   }
   if (!hit)
-    active = *(int *)(state + 4);
+    active = state->active;
   else if (active && func_00096940(hit))
     active = 0;
-  dir[0] = *(float *)(param_3 + 0x30) - *(float *)(state + 0x10);
-  dir[1] = 0.0f;
-  dir[2] = *(float *)(param_3 + 0x38) - *(float *)(state + 0x18);
-  if (dir[0] > D_001D715C || dir[2] > D_001D715C)
-    func_0012EA60(dir);
-  pos[0] = *(float *)(param_3 + 0x30);
-  pos[1] = height + *(float *)(param_3 + 0x34);
-  pos[2] = *(float *)(param_3 + 0x38);
-  if (dir[0] > D_001D715C || dir[2] > D_001D715C) {
-    pos[0] += dir[0] * 150.0f;
-    pos[2] += dir[2] * 150.0f;
+  dir.x = place->pos.x - state->last.x;
+  dir.y = 0.0f;
+  dir.z = place->pos.z - state->last.z;
+  if (dir.x > D_001D715C || dir.z > D_001D715C)
+    func_0012EA60(&dir);
+  pos.x = place->pos.x;
+  pos.y = height + place->pos.y;
+  pos.z = place->pos.z;
+  if (dir.x > D_001D715C || dir.z > D_001D715C) {
+    pos.x += dir.x * 150.0f;
+    pos.z += dir.z * 150.0f;
   }
-  if (dir[0] > D_001D715C || dir[2] > D_001D715C) {
-    pos[0] -= dir[0] * 50.0f;
-    pos[2] -= dir[2] * 50.0f;
+  if (dir.x > D_001D715C || dir.z > D_001D715C) {
+    pos.x -= dir.x * 50.0f;
+    pos.z -= dir.z * 50.0f;
   }
-  if (*(float *)(state + 8) > D_001D27B8) {
-    *(float *)(state + 8) -= D_001D4210;
-    if (*(float *)(state + 8) < D_001D27B8) {
+  if (state->timer > D_001D27B8) {
+    state->timer -= D_001D4210;
+    if (state->timer < D_001D27B8) {
       func_0011CFC0(param_1 + 0x54, 0x47c35000);
-      *(int *)(state + 8) = 0;
+      state->timer = 0.0f;
     }
-  } else if (!*(int *)(state + 4) && active) {
-    func_0008F380(pos);
-    *(int *)(state + 8) = 0x3d75c28f;
-    *(float *)(state + 0xc) = height + *(float *)(param_3 + 0x34);
+  } else if (!state->active && active) {
+    func_0008F380(&pos);
+    state->timer = 0.06f;
+    state->height = height + place->pos.y;
   } else {
     func_0011CFC0(param_1 + 0x54, 0);
   }
-  *(int *)(state + 4) = active;
-  *(int *)(param_3 + 0x34) = *(int *)(state + 0xc);
-  *(int *)(state + 0x10) = *(int *)(param_3 + 0x30);
-  *(int *)(state + 0x14) = *(int *)(param_3 + 0x34);
-  *(int *)(state + 0x18) = *(int *)(param_3 + 0x38);
-  count = *(unsigned int *)(param_1 + 0x15c);
-  for (i = 0; i < count; i++) {
-    if (*(float *)(*(int *)(param_1 + 0x160) + i * 0x58 + 0x20) != D_001D27B8)
-      break;
-  }
-  if (i == count) {
+  state->active = active;
+  place->pos.y = state->height;
+  state->last.x = place->pos.x;
+  state->last.y = place->pos.y;
+  state->last.z = place->pos.z;
+  i = 0;
+  while (i < emitter->count && emitter->particles[i].life == D_001D27B8)
+    i++;
+  if (i == emitter->count) {
     if (D_00306E50 >= 20) {
       func_00110330(param_2, 0);
-      *(int *)(state + 4) = 0;
+      state->active = 0;
       D_00306E50 = 0;
     } else {
       D_00306E50++;
