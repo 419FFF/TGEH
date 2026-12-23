@@ -777,6 +777,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             else if ((C & 0xf0) == 0xb0) { part = i; step = part; part *= 5.0f / 3.0f; }
             else if ((C & 0xf0) == 0xc0) { part = step = i; }
             else if ((C & 0xf0) == 0xd0) { step = part = i; }
+            else if ((C & 0xf0) == 0xe0) { part = (float)i * (5.0f / 3.0f); }
             else if ((C & 0xf0) != 0x20 && (C & 0xf0) != 0x30 && (C & 0xf0) != 0x40) step = i;
             color[2] = 1;
             color[1] = 0;
@@ -826,5 +827,5 @@ template <int C> static __forceinline void hud_draw(int param_1) {
 
 #pragma optimize("gt", on)
 void _func_000A42E0(int param_1) {
-    hud_draw<0x40002>(param_1);
+    hud_draw<0x40090>(param_1);
 }
