@@ -333,8 +333,26 @@ template <int P, int S, int M, int E> static __forceinline void PlayRow(XmModule
     {
       int k;
       ins = &mod->instruments[chan->instrument];
-      k = ins->keymap[chan->note];
-      smp = k >= ins->sampleCount ? &D_00331964 : ins->samples + k;
+      if (M == 0)
+      {
+        k = ins->keymap[chan->note];
+        smp = k >= ins->sampleCount ? &D_00331964 : ins->samples + k;
+      }
+      if (M == 1)
+      {
+        k = ins->keymap[chan->note];
+        if (k >= ins->sampleCount)
+          smp = &D_00331964;
+        else
+          smp = &ins->samples[k];
+      }
+      if (M == 2)
+      {
+        if (ins->keymap[chan->note] >= ins->sampleCount)
+          smp = &D_00331964;
+        else
+          smp = &ins->samples[ins->keymap[chan->note]];
+      }
       if (!porta)
         chan->sample = smp;
     }
