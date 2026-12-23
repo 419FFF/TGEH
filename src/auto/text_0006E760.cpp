@@ -312,7 +312,7 @@ void func_0006F1F0(int param_1, float *param_2, float *param_3, int param_4, int
   int func_00137A60(...);
   int func_00137A90(...);
   float p[4][2];
-  float hx, hy, cx, cy;
+  float cx, cy;
   float dx = (param_3[0] - param_2[0]) * 0.5f;
   float dy = (param_3[1] - param_2[1]) * 0.5f;
   cx = dx + param_2[0];
