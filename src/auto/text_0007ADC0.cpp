@@ -217,7 +217,7 @@ void func_0007B3A0(void)
   int func_00110760(...);
   extern int D_002FA6D8;
   extern undefined4 D_002FA6CC;
-  extern undefined4 D_002FA6C8;
+  extern int D_002FA6C8;
   func_001160B0(D_002FA6DC);
   func_00110760(D_002FA6D8);
   func_001160B0(D_002FA6CC);
