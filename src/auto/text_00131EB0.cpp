@@ -276,108 +276,105 @@ void func_00132350(S_132350_dst *a, S_132350_src *b)
     func_00136440();
 }
 
-void __fastcall func_001325C0(int *p) {
- int __cdecl func_00116FB0(int);
- if (p[4]) func_00116FB0(p[4]);
- if (p[5]) func_00116FB0(p[5]);
- if (p[7]) func_00116FB0(p[7]);
- if (p[8]) func_00116FB0(p[8]);
- if (p[9]) func_00116FB0(p[9]);
- if (p[10]) func_00116FB0(p[10]);
- if (p[6]) func_00116FB0(p[6]);
- if (p[12]) func_00116FB0(p[12]);
- if (p[14]) func_00116FB0(p[14]);
- func_00116FB0((int)p);
-}
+void *func_00116A90(int, int, int);
+void func_00116FB0(void *);
 
-int func_00132660(int *s) {
- int __stdcall func_00116A90(int,int,int);
- int *d=(int*)func_00116A90(0x4c,1,0);
- int i;
- for(i=0;i<19;i++)d[i]=0;
- d[13]=s[13]; d[3]=s[3]; d[11]=s[11];
- if(s[4]){d[4]=func_00116A90(s[3]*12,1,1);memcpy((void*)d[4],(void*)s[4],s[3]*12);}
- if(s[5]){d[5]=func_00116A90(s[3]*12,1,1);memcpy((void*)d[5],(void*)s[5],s[3]*12);}
- if(s[7]){d[7]=func_00116A90(s[3]*8,1,1);memcpy((void*)d[7],(void*)s[7],s[3]*8);}
- if(s[8]){d[8]=func_00116A90(s[3]*8,1,1);memcpy((void*)d[8],(void*)s[8],s[3]*8);}
- if(s[9]){d[9]=func_00116A90(s[3]*8,1,1);memcpy((void*)d[9],(void*)s[9],s[3]*8);}
- if(s[10]){d[10]=func_00116A90(s[3]*8,1,1);memcpy((void*)d[10],(void*)s[10],s[3]*8);}
- if(s[6]){d[6]=func_00116A90(s[3]*16,1,1);memcpy((void*)d[6],(void*)s[6],s[3]*16);}
- if(s[12]){d[12]=func_00116A90(s[11]*s[3]*4,1,1);memcpy((void*)d[12],(void*)s[12],s[11]*s[3]*4);}
- if(s[14]){d[14]=func_00116A90(s[13]*2,1,1);memcpy((void*)d[14],(void*)s[14],s[13]*2);}
- return (int)d;
-}
-
-extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
-#pragma intrinsic(memcpy)
-extern "C" void __stdcall func_001649F2(int, int, int, int, char *, int);
-extern "C" void __stdcall func_0014E060(char *, char *);
-extern "C" void *__stdcall func_0014E420(char *, int);
-void __fastcall func_00132890(char *s, int unused, char *a, char *buf)
+static __declspec(noinline) void func_001325C0(MeshData *mesh)
 {
-    unsigned int n = *(unsigned short *)(s + 0x28);
-    unsigned int off;
-    unsigned int i;
-    *(char **)(s + 0x44) = buf;
-    buf = buf + n * 12;
-    for (i = 0, off = 0; i < *(unsigned short *)(s + 0x28); i++, off += 12) {
-        char *dst = buf;
-        buf += *(unsigned short *)(s + 0x48) * (*(int **)(s + 0x50))[3];
-        func_001649F2(0, 0, 0, 0, *(char **)(s + 0x44) + off, 0);
-        func_0014E060(*(char **)(s + 0x44) + off, dst);
-        unsigned int len = (*(int **)(s + 0x50))[3];
-        void *src = (*(void ***)(a + 0x48))[i];
-        unsigned int sz = *(unsigned short *)(s + 0x48);
-        memcpy(func_0014E420(*(char **)(s + 0x44) + off, 0), src, sz * len);
-    }
+  if (mesh->positions) func_00116FB0(mesh->positions);
+  if (mesh->normals) func_00116FB0(mesh->normals);
+  if (mesh->f1c) func_00116FB0(mesh->f1c);
+  if (mesh->f20) func_00116FB0(mesh->f20);
+  if (mesh->f24) func_00116FB0(mesh->f24);
+  if (mesh->f28) func_00116FB0(mesh->f28);
+  if (mesh->tangents) func_00116FB0(mesh->tangents);
+  if (mesh->weights) func_00116FB0(mesh->weights);
+  if (mesh->indices) func_00116FB0(mesh->indices);
+  func_00116FB0(mesh);
 }
-int func_00132950(int *p)
+
+static __declspec(noinline) MeshData *func_00132660(MeshData *mesh)
+{
+  MeshData *copy = (MeshData *)func_00116A90(sizeof(MeshData), 1, 0);
+  memset(copy, 0, sizeof(MeshData));
+  copy->indexCount = mesh->indexCount;
+  copy->vertexCount = mesh->vertexCount;
+  copy->weightCount = mesh->weightCount;
+  if (mesh->positions) {
+    copy->positions = func_00116A90(mesh->vertexCount * 12, 1, 1);
+    memcpy(copy->positions, mesh->positions, mesh->vertexCount * 12);
+  }
+  if (mesh->normals) {
+    copy->normals = (float *)func_00116A90(mesh->vertexCount * 12, 1, 1);
+    memcpy(copy->normals, mesh->normals, mesh->vertexCount * 12);
+  }
+  if (mesh->f1c) {
+    copy->f1c = func_00116A90(mesh->vertexCount * 8, 1, 1);
+    memcpy(copy->f1c, mesh->f1c, mesh->vertexCount * 8);
+  }
+  if (mesh->f20) {
+    copy->f20 = func_00116A90(mesh->vertexCount * 8, 1, 1);
+    memcpy(copy->f20, mesh->f20, mesh->vertexCount * 8);
+  }
+  if (mesh->f24) {
+    copy->f24 = func_00116A90(mesh->vertexCount * 8, 1, 1);
+    memcpy(copy->f24, mesh->f24, mesh->vertexCount * 8);
+  }
+  if (mesh->f28) {
+    copy->f28 = func_00116A90(mesh->vertexCount * 8, 1, 1);
+    memcpy(copy->f28, mesh->f28, mesh->vertexCount * 8);
+  }
+  if (mesh->tangents) {
+    copy->tangents = (int *)func_00116A90(mesh->vertexCount * 16, 1, 1);
+    memcpy(copy->tangents, mesh->tangents, mesh->vertexCount * 16);
+  }
+  if (mesh->weights) {
+    copy->weights = func_00116A90(mesh->vertexCount * mesh->weightCount * 4, 1, 1);
+    memcpy(copy->weights, mesh->weights, mesh->vertexCount * mesh->weightCount * 4);
+  }
+  if (mesh->indices) {
+    copy->indices = func_00116A90(mesh->indexCount * 2, 1, 1);
+    memcpy(copy->indices, mesh->indices, mesh->indexCount * 2);
+  }
+  return copy;
+}
+
+static __declspec(noinline) char *func_00132890(MeshBuffers *buffers, MeshData *mesh, char *mem)
+{
+  unsigned int i;
+  buffers->morphs = (MorphBuffer *)mem;
+  mem += buffers->morphCount * sizeof(MorphBuffer);
+  for (i = 0; i < buffers->morphCount; i++) {
+    char *start = mem;
+    mem += buffers->vertexCount * buffers->streams[0].stride;
+    MorphBuffer *morph = &buffers->morphs[i];
+    func_001649F2(0, 0, 0, 0, morph, 0);
+    func_0014E060(morph, start);
+    memcpy(func_0014E420(&buffers->morphs[i], 0), mesh->morphs[i],
+           buffers->vertexCount * buffers->streams[0].stride);
+  }
+  return mem;
+}
+
+static __declspec(noinline) MeshBuffers *func_00132950(MeshData *mesh)
 {
   int func_0013D090(void);
-  int *new_var;
-  int func_0013D0A0(int);
-  int func_00116A90(int, int, int);
-  unsigned int flags;
-  int *new_var2;
+  int func_0013D0A0(unsigned int);
+  unsigned int flags = *mesh->format;
   int n = 1;
-  new_var2 = p;
-  if ((*((unsigned int *) (*((int *) new_var2[1])))) & 0x40000)
-  {
-    n = 4;
-  }
-  if ((*((unsigned int *) (*((int *) new_var2[1])))) & 1)
-  {
-    n++;
-  }
-  if ((*((unsigned int *) (*((int *) p[1])))) & 2)
-  {
-    n++;
-  }
-  if ((*((unsigned int *) (*((int *) p[1])))) & 4)
-  {
-    n++;
-  }
-  if ((*((unsigned int *) (*((int *) new_var2[1])))) & 8)
-  {
-    n++;
-  }
-  if ((*((unsigned int *) (*((int *) p[1])))) & 0x10)
-  {
-    n++;
-  }
-  if ((*((unsigned int *) (*((int *) p[1])))) & 0x100000)
-  {
-    n++;
-  }
-  if ((*((unsigned int *) (*((int *) new_var2[1])))) & 0x20000)
-  {
-    n++;
-  }
-  int size = (((n * 8) + ((p[0x44 / 4] + 7) * 6)) + p[0x34 / 4]) * 2;
-  size += (func_0013D090() * p[0x44 / 4]) * p[3];
-  new_var = &p[3];
-  size += func_0013D0A0(*((int *) p[1])) * (*new_var);
-  return func_00116A90(size, 1, 0);
+  if (flags & 0x40000) n = 4;
+  if (flags & 1) n++;
+  if (flags & 2) n++;
+  if (flags & 4) n++;
+  if (flags & 8) n++;
+  if (flags & 0x10) n++;
+  if (flags & 0x100000) n++;
+  if (flags & 0x20000) n++;
+  int size = sizeof(MeshBuffers) + n * sizeof(VertexStream) + mesh->morphCount * sizeof(MorphBuffer)
+             + mesh->indexCount * 2;
+  size += func_0013D090() * mesh->morphCount * mesh->vertexCount;
+  size += func_0013D0A0(*mesh->format) * mesh->vertexCount;
+  return (MeshBuffers *)func_00116A90(size, 1, 0);
 }
 
 int func_001329E0(int *arg)
