@@ -106,13 +106,65 @@ extern "C" void *__cdecl _exception_info(void);
 static __forceinline int IsRethrow(int **info)
 {
     int *record = *info;
-    return (record[0] == 0xe06d7363 && record[4] == 3 && record[5] == 0x19930520 && record[7] == 0) ? 1 : 0;
+    if (record[0] == 0xe06d7363 && record[4] == 3 && record[5] == 0x19930520 && record[7] == 0)
+        return 1;
+    return 0;
 }
 
-int _func_001421B7(int a, int b)
+int __fastcall _func_001421B7(int handler, int unused, int *pExcept, int *pRN, int context, int *pFuncInfo, int depth, int marker)
 {
-    int _func_0013F924(...);
-    return _func_0013F924(b, a);
+  extern int *_func_00142880(...);
+  extern int *_func_0013F88F(...);
+  extern int _func_0013F924(...);
+  extern void _func_00142085(int *, int, int *, int);
+  extern void _func_0013F8D8(...);
+  extern int _func_0013F8B7(...);
+  extern int _func_0013F0D2(...);
+  extern void _func_00142153(...);
+  int continuation = handler;
+  int curState;
+  int *tryMap;
+  int *unwindMap;
+  unsigned int i;
+  int savedStack;
+  int *frameInfo;
+  int savedException;
+  int savedContext;
+  int recovering = 0;
+  int frame[2];
+
+  savedStack = pRN[-1];
+  frameInfo = _func_0013F88F(frame, pExcept[6]);
+  savedException = _func_00142880()[0x1e];
+  savedContext = _func_00142880()[0x1f];
+  _func_00142880()[0x1e] = (int)pExcept;
+  _func_00142880()[0x1f] = context;
+  __try {
+    __try {
+      continuation = _func_0013F924(pRN, pFuncInfo, handler, depth, marker);
+    } __except (IsRethrow((int **)_exception_info())) {
+      unwindMap = (int *)pFuncInfo[2];
+      curState = pRN[2];
+      tryMap = (int *)pFuncInfo[4];
+      for (i = 0; i < (unsigned int)pFuncInfo[3]; i++) {
+        if (curState > tryMap[i * 5 + 1] && curState <= tryMap[i * 5 + 2]) {
+          curState = tryMap[i * 5 + 1] + 1;
+          curState = unwindMap[curState * 2];
+          break;
+        }
+      }
+      _func_00142085(pRN, 0, pFuncInfo, curState);
+      continuation = 0;
+    }
+  } __finally {
+    pRN[-1] = savedStack;
+    _func_0013F8D8(frameInfo);
+    _func_00142880()[0x1e] = savedException;
+    _func_00142880()[0x1f] = savedContext;
+    if (pExcept[0] == 0xe06d7363 && pExcept[4] == 3 && pExcept[5] == 0x19930520 && recovering == 0 && continuation != 0 && _func_0013F8B7(pExcept[6]))
+      _func_00142153(pExcept, _func_0013F0D2());
+  }
+  return continuation;
 }
 
 #pragma optimize("s", on)
