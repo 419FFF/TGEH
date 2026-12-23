@@ -15,30 +15,33 @@ static __declspec(noinline) void func_001339F0(int stage, int type, int value)
     void __stdcall func_0014A0E0(int, int);
     void __stdcall func_0014A030(int, int, int);
 
-    if (_D_00332458[stage * 32 + type] == value)
+    int n = stage * 32 + type;
+
+    if (_D_00332458[n] == value)
         return;
     if (type < 12) {
-        _D_00159EE8 |= 1 << stage;
-        _D_00159EF0[stage * 32 + type] = value;
-        _D_00332458[stage * 32 + type] = value;
-    } else if (type < 22) {
-        _D_00159EE8 |= _D_001D5D08[type];
-        _D_00159EF0[stage * 32 + type] = value;
-        _D_00332458[stage * 32 + type] = value;
-    } else if (type == 28) {
-        func_00149F20(stage, value);
-        _D_00332458[stage * 32 + type] = value;
-    } else if (type == 29) {
-        func_0014A0A0(stage, value);
-        _D_00332458[stage * 32 + type] = value;
-    } else if (type == 30) {
-        func_0014A0E0(stage, value);
-        _D_00332458[stage * 32 + type] = value;
-    } else {
-        if (type <= 27)
-            func_0014A030(stage, type, value);
-        _D_00332458[stage * 32 + type] = value;
+        int flags = _D_00159EE8 | (1 << stage);
+        _D_00159EF0[n] = value;
+        _D_00332458[n] = value;
+        _D_00159EE8 = flags;
+        return;
     }
+    if (type < 22) {
+        int flags = _D_00159EE8 | _D_001D5D08[type];
+        _D_00159EF0[n] = value;
+        _D_00332458[n] = value;
+        _D_00159EE8 = flags;
+        return;
+    }
+    if (type == 28)
+        func_00149F20(stage, value);
+    else if (type == 29)
+        func_0014A0A0(stage, value);
+    else if (type == 30)
+        func_0014A0E0(stage, value);
+    else if (type <= 27)
+        func_0014A030(stage, type, value);
+    _D_00332458[n] = value;
 }
 
 static __declspec(noinline) void func_00133AB0(unsigned char stage, int texture)
