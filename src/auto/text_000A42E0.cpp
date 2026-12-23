@@ -749,14 +749,14 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         for (i = 0; i < 60; ++i) {
             float step, x, y, angle;
             if ((float)i * (5.0f / 3.0f) >= hud_clock.progress) {
-                color[2] = 1;
-                color[1] = 0;
                 color[0] = 0;
+                color[1] = 0;
+                color[2] = 1;
                 color[3] = 0;
             } else {
-                color[2] = 1;
-                color[1] = 0;
                 color[0] = 0;
+                color[1] = 0;
+                color[2] = 1;
                 color[3] = 0.5f;
             }
             WEDGE_VERTEX(0, 0)
@@ -778,5 +778,5 @@ template <int C> static __forceinline void hud_draw(int param_1) {
 
 #pragma optimize("gt", on)
 void _func_000A42E0(int param_1) {
-    hud_draw<0x40002>(param_1);
+    hud_draw<0x40000>(param_1);
 }
