@@ -608,7 +608,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         local[1] = 0;
         local[2] = 0;
         local[3] = 1;
-        int part = func_00110300(obj, C == 38 ? "" : D_001D75E4, 24);
+        int part = func_00110300(obj, D_001D75E4, 24);
         func_0012F5B0(offset, local, matrix.m);
         matrix.m[12] += offset[0];
         matrix.m[13] += offset[1];
