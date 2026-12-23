@@ -92,7 +92,7 @@ struct MoveH {
   char pad44[0xc];
   MatrixH matrix;
   float stepHeight, wallHeight, ledgeHeight;
-  char pad9c[0xc];
+  Vec3H normal;
   ContactH contact;
   int unke8;
   int unkec;
@@ -105,25 +105,216 @@ struct MoveH {
 };
 inline void copy_vec3h(Vec3H *to, const Vec3H *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 
-void func_00038900(int param_1, int *p) {
-int func_0002F450(...); int func_00131220(...);
-extern float D_001E461C, D_001D2808, D_001D27B8, D_001D314C, D_001E3A8C, D_001D3B20;
-int func_0012EA00(...); int func_000B5650(...);
-volatile int local[88]; float dx, dz, v;
-if (p[0xc4] == 1 || p[0xc4] == 0) {
-if (*(char *)(p+0x6a)) func_0002F450(param_1,p);
-dx=(float)p[0x2c]; dz=(float)p[0x2e]; v=(float)func_00131220(dx*dx+dz*dz);
-p[0xc5]=(int)(D_001E461C*v*D_001D2808+(float)p[0xc5]);
-if (dx == D_001D27B8 && dz == D_001D27B8) { dx=(float)p[0xc]; v=(float)p[0xe]; } else { func_0012EA00(&dx); v=dz; }
-p[0x26]=(int)(dx*(float)p[0xc5]); p[0x28]=(int)(v*(float)p[0xc5]);
-v=(float)p[0xc5]-(float)p[0xc5]*(float)p[0xc5]*D_001E461C*D_001D314C; p[0xc5]=(int)v;
-if(v<D_001D27B8) p[0xc5]=0;
-v=D_001E3A8C*D_001E461C+(float)p[0x27];
-if(v>D_001D3B20) p[0x27]=(int)v;
-else if(D_001D3B20<=((float)p[0x27]-D_001E3A8C*D_001E461C)) p[0x27]=(int)0xc3960000;
-else p[0x27]=(int)((float)p[0x27]-D_001E3A8C*D_001E461C);
-} local[87]=0; }
+#pragma optimize("y", on)
+void func_00038900(HeroH *hero, HeroStateH *state)
+{
+  void func_0002F450(HeroH *, HeroStateH *);
+  float func_00131220(float);
+  float func_0012EA00(Vec2H *);
+  char func_000B5650(int);
+  void func_0006D7A0(HeroH *, MatrixH *, MoveH *);
+  void func_00011CB0(MatrixH *, MatrixH *);
+  void func_00110330(int, int);
+  int func_00103210(char *);
+  void func_00103960(int, HeroH *, int);
+  char func_00011D20(HeroH *);
+  int func_000A2370(void *);
+  AnimH *func_0009C7A0(HeroH *, char *, int);
+  void func_000A22B0(void *, int, int, int, float, float);
+  char func_0002D170(HeroH *, HeroStateH *);
+  extern float D_001E461C, D_001E3A8C;
+  extern Vec3H D_002EE848;
+  extern char D_002EDDE8, D_001D3F60[], D_001D4444[], D_001D4428[], D_001D4408[];
+  extern int D_00307DD8, D_003080FC, D_003080F8, D_00307D0C;
+  extern ContactH D_003080B8;
+  extern int D_00313B54, D_00313B34, D_00313AD0, D_00313AF8, D_00313A88;
+  extern PadH *D_00307D08;
+  extern char D_002EEAA1;
+  MoveH move;
+  AnimH *anim;
 
+  if (state->step == 1 || state->step == 0) {
+    Vec2H dir;
+    if (state->step != 0 || state->bounced)
+      func_0002F450(hero, state);
+    float lengthSq = state->input.x * state->input.x + state->input.z * state->input.z;
+    float accel = func_00131220(lengthSq) * 3.0f;
+    dir.x = state->input.x;
+    dir.y = state->input.z;
+    state->speed += D_001E461C * accel;
+    if (dir.x == 0.0f && dir.y == 0.0f) {
+      dir.x = state->matrix.m[8];
+      dir.y = state->matrix.m[10];
+    } else {
+      func_0012EA00(&dir);
+    }
+    state->velocity.x = dir.x * state->speed;
+    state->velocity.z = dir.y * state->speed;
+    state->speed -= state->speed * state->speed * D_001E461C * 0.01f;
+    if (state->speed < 0.0f)
+      state->speed = 0.0f;
+    float gravity = D_001E3A8C * D_001E461C;
+    if (state->velocity.y + gravity > -300.0f)
+      state->velocity.y = state->velocity.y + gravity;
+    else if (state->velocity.y - gravity < -300.0f)
+      state->velocity.y = state->velocity.y - gravity;
+    else
+      state->velocity.y = -300.0f;
+  }
+  memset(&move, 0, sizeof(move));
+  move.delta.x = D_001E461C * state->velocity.x;
+  move.delta.y = D_001E461C * state->velocity.y;
+  move.delta.z = D_001E461C * state->velocity.z;
+  move.flags = 0x15f;
+  if (func_000B5650(5))
+    move.flags &= ~4;
+  copy_vec3h(&move.boxMin, &state->boxMin);
+  copy_vec3h(&move.boxMax, &state->boxMax);
+  move.slopeX = D_002EE848.x * 0.4f + 5.0f;
+  move.slopeZ = D_002EE848.z * 0.4f + 5.0f;
+  move.unk10 = 30.0f;
+  move.list = &D_002EDDE8;
+  func_0006D7A0(hero, &state->matrix, &move);
+  D_00307DD8 = move.unke8;
+  D_003080B8 = move.contact;
+  D_003080FC = move.unkec;
+  if (move.result & 0x20) {
+    func_00011CB0(&state->matrix, &state->previous);
+    if (state->bounced) {
+      state->bounced = 0;
+      state->speed = state->velocity.x = state->velocity.z = 0;
+    } else {
+      state->velocity.x = 0;
+      state->velocity.y = 0;
+      state->velocity.z = 0;
+      state->state = 2;
+    }
+  }
+  if (state->matrix.m[13] > state->previous.m[13])
+    func_00011CB0(&state->matrix, &state->previous);
+  if ((move.result & 0x10) && state->velocity.y < 0.0f && hero->height * 1.5f < move.stepHeight) {
+    state->state = 0x10;
+    state->ledgeHeight = move.ledgeHeight;
+    func_00110330(state->prop, 0);
+    return;
+  }
+  if ((move.result & 0x200) && move.wallHeight - state->matrix.m[13] > 0.0f) {
+    if (!state->landed) {
+      int sound = func_00103210(D_001D3F60);
+      func_00103960(sound, hero, 0);
+      state->velocity.x = 0;
+      state->velocity.y = 0;
+      state->velocity.z = 0;
+    }
+    func_00110330(state->prop, 0);
+    state->landed = 1;
+    state->state = 2;
+    return;
+  }
+  if ((move.result & 0x480) && (D_00313B54 != 5 || !func_00011D20(hero))) {
+    state->side = (move.result >> 10) & 1;
+    state->wall.height = move.wallHeight;
+    state->state = 0x4c;
+    func_00110330(state->prop, 0);
+    return;
+  }
+  if (move.result & 1) {
+    state->state = 0xe;
+    state->velocity.x = 0;
+    state->velocity.y = 0;
+    state->velocity.z = 0;
+    func_00011CB0(&state->matrix410, &move.matrix);
+    D_00307D0C = move.unk134;
+    D_003080F8 = move.unk138;
+    func_00110330(state->prop, 0);
+    return;
+  }
+  switch (state->step) {
+  case 0:
+    if ((move.result & 2) || (move.result & 0x100)) {
+      state->moved = 1;
+      anim = func_0009C7A0(hero, D_001D4428, 0);
+      func_000A22B0(hero->anim, 1, anim->start, anim->end, anim->speed, 0.2f);
+      state->step = 2;
+      return;
+    }
+    if (func_000A2370(hero->anim))
+      return;
+    anim = func_0009C7A0(hero, D_001D4444, 0);
+    func_000A22B0(hero->anim, 2, anim->start, anim->end, anim->speed, 0.2f);
+    state->step = 1;
+  case 1:
+    if ((move.result & 2) || (move.result & 0x100)) {
+      Vec2H stick;
+      state->moved = 1;
+      stick.x = D_00307D08->buttons[D_00313B34].value;
+      stick.y = D_00307D08->buttons[D_00313AD0].value;
+      if (stick.x == 0.0f && stick.y == 0.0f) {
+        anim = func_0009C7A0(hero, D_001D4428, 0);
+        func_000A22B0(hero->anim, 1, anim->start, anim->end, anim->speed, 0.2f);
+        state->step = 2;
+      } else {
+        state->state = 2;
+        state->velocity.x = 0;
+        state->velocity.y = 0;
+        state->velocity.z = 0;
+        func_00110330(state->prop, 0);
+      }
+    }
+    if (D_00307D08->buttons[D_00313AF8].pressed) {
+      func_00110330(state->prop, 0);
+      D_002EEAA1 = 1;
+      state->state = 4;
+      state->time = 1.0f;
+      state->unk347 = 0;
+      state->unk346 = 0;
+      return;
+    }
+    if (D_00307D08->buttons[D_00313A88].value != 0.0f && state->state != 0x1b && state->delay == 0.0f) {
+      func_00110330(state->prop, 0);
+      state->state = 0x1a;
+      state->interacting = 1;
+      state->unk1f8 = 0;
+      state->mode = 5;
+    }
+    if (func_0002D170(hero, state)) {
+      func_00110330(state->prop, 0);
+      state->state = 0x30;
+      state->pushing = 1;
+    }
+    return;
+  case 2:
+    state->moved = 1;
+    state->velocity.x = state->velocity.y = state->velocity.z = 0;
+    if (D_00307D08->buttons[D_00313AF8].pressed) {
+      func_00110330(state->prop, 0);
+      D_002EEAA1 = 1;
+      state->state = 4;
+      state->time = 1.0f;
+      state->unk347 = 0;
+      state->unk346 = 0;
+      return;
+    }
+    if (func_000A2370(hero->anim))
+      return;
+    anim = func_0009C7A0(hero, D_001D4408, 0);
+    if (anim) {
+      func_000A22B0(hero->anim, 1, anim->start, anim->end, anim->speed, 0.2f);
+      state->step = 3;
+      return;
+    }
+    state->state = 2;
+    state->velocity.y = 0;
+    func_00110330(state->prop, 0);
+    return;
+  case 3:
+    if (!func_000A2370(hero->anim)) {
+      func_00110330(state->prop, 0);
+      state->state = 2;
+    }
+    return;
+  }
+}
 void func_00039100(int param_1, int param_2)
 {
   int anim_play(...);
