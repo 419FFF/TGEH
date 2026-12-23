@@ -759,6 +759,10 @@ static __forceinline void hud_update(int param_1) {
     _func_00084740();
 }
 
+void _func_000A42E0(int param_1) {
+    hud_update(param_1);
+}
+
 static void old_000A42E0(int param_1) {
     float dt;
     int frame[21];
