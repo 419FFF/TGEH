@@ -212,26 +212,26 @@
                     if (D_00313B90 != 0 && r == 0 && out != D_00313B90) {
                         D_00313DAC = 0xd;
                     }
-                    if (r == 0) {
-                        r = func_001387D0(obj, &out, &D_00313D70);
-                        if (r != 0) {
-                            UNIT_ERROR(r)
-                        } else {
-                            memcpy(D_00313D68, (void*)out, D_00313D70);
-                            D_00313BB0 = D_00313BA8;
-                            D_00313D84 = D_00313D7C;
-                            func_0009F0C0(SAVE_SLOT(D_00313BA8));
-                            D_00313DAC = 0xf;
-                        }
-                    } else {
-                        switch (r) {
-                        CASE_UNFORMATTED
-                        case 12: D_00313DAC = 0x18; break;
-                        CASE_DAMAGED
-                        CASE_REMOVED
-                        CASE_OTHER
-                        }
-                    }
+                                          if (r != 0) {
+                          switch (r) {
+                          CASE_UNFORMATTED
+                          case 12: D_00313DAC = 0x18; break;
+                          CASE_DAMAGED
+                          CASE_REMOVED
+                          CASE_OTHER
+                          }
+                      } else {
+                          r = func_001387D0(obj, &out, &D_00313D70);
+                          if (r != 0) {
+                              UNIT_ERROR(r)
+                          } else {
+                              memcpy(D_00313D68, (void*)out, D_00313D70);
+                              D_00313BB0 = D_00313BA8;
+                              D_00313D84 = D_00313D7C;
+                              func_0009F0C0(SAVE_SLOT(D_00313BA8));
+                              D_00313DAC = 0xf;
+                          }
+                      }
                 }
                 func_00138D60(buf);
             }
