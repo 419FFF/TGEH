@@ -48,64 +48,41 @@ void _func_00102A20(int p) { int func_00110060(int,void*); int func_001105E0(int
 
 void _func_00102A80(int p)
 {
-    extern float D_001D27B8; extern float D_001D290C;
-    int func_0011BDD0(...); int func_001288B0(...);
-    int i, n;
-    if ((*(unsigned char *)(p + 0xb6) >> 5) & 1) {
-        int o = *(int *)(p + 0xb8);
-        if (func_0011BDD0(*(int *)(o + 0xec), 0) == 0) return;
-        (*(short *)(*(int *)(o + 0xec) + 0x2a))--;
-        n = *(unsigned char *)(*(int *)(p + 0x78) + 0x30) - 1;
-        i = 0;
-        if (n > 0) {
-            int *q = (int *)(p + 0xbc);
-            do {
-                int c = *q;
-                if (func_0011BDD0(*(int *)(c + 0xec), 0) == 0) return;
-                (*(short *)(*(int *)(c + 0xec) + 0x2a))--;
-                i++; q++;
-            } while (i < *(unsigned char *)(*(int *)(p + 0x78) + 0x30) - 1);
+    int func_0011BDD0(...); unsigned int func_001288B0(...);
+    struct Source { char pad0[0x2c]; float range; unsigned char count; char pad31[0x1f]; float ranges[1]; };
+    struct Sound { char pad0[0xec]; int data; };
+    struct Emitter { char pad0[0x78]; Source *source; char pad7c[0x3a]; unsigned short flags; Sound *sound; Sound *sounds[4]; float range; float ranges[1]; };
+    Emitter *emitter = (Emitter *)p;
+    int i;
+    unsigned char pending = (unsigned char)(emitter->flags >> 5) & 1;
+
+    if (pending) {
+        Sound *sound = emitter->sound;
+        if (!func_0011BDD0(sound->data, 0)) return;
+        (*(short *)(sound->data + 0x2a))--;
+        for (i = 0; i < emitter->source->count - 1; i++) {
+            sound = emitter->sounds[i];
+            if (!func_0011BDD0(sound->data, 0)) return;
+            (*(short *)(sound->data + 0x2a))--;
         }
-        *(unsigned char *)(p + 0xb6) &= 0xdf;
+        emitter->flags &= ~0x20;
     }
-    unsigned short fl = *(unsigned short *)(p + 0xb6);
-    if (((fl >> 5) & 1) == 0 && ((fl >> 4) & 1) == 0) {
-        if (*(float *)(*(int *)(p + 0x78) + 0x2c) == D_001D27B8 && *(int *)(p + 0xb8) != 0) {
-            int r = func_001288B0(*(int *)(p + 0xb8));
-            float f = (float)r;
-            if (r < 0) f += D_001D290C;
-            *(float *)(*(int *)(p + 0x78) + 0x2c) = f;
-        }
-        n = *(unsigned char *)(*(int *)(p + 0x78) + 0x30) - 1;
-        i = 0;
-        if (n > 0) {
-            int off = 0x50;
-            int *q = (int *)(p + 0xbc);
-            do {
-                if (*(float *)(off + *(int *)(p + 0x78)) == D_001D27B8 && *q != 0) {
-                    int r = func_001288B0(*q);
-                    float f = (float)r;
-                    if (r < 0) f += D_001D290C;
-                    *(float *)(off + *(int *)(p + 0x78)) = f;
-                }
-                i++; q++; off += 4;
-            } while (i < *(unsigned char *)(*(int *)(p + 0x78) + 0x30) - 1);
-        }
-    }
-    if (*(float *)(p + 0xcc) == D_001D27B8) {
-        int s = *(int *)(p + 0x78);
-        if (*(float *)(s + 0x2c) != D_001D27B8) {
-            *(int *)(p + 0xcc) = *(int *)(s + 0x2c);
-            i = 0;
-            if (*(unsigned char *)(s + 0x30) - 1 > 0) {
-                int off = 0x50;
-                int *q = (int *)(p + 0xd0);
-                do {
-                    *q = *(int *)(off + *(int *)(p + 0x78));
-                    i++; off += 4; q++;
-                } while (i < *(unsigned char *)(*(int *)(p + 0x78) + 0x30) - 1);
+    unsigned char loading = (unsigned char)(emitter->flags >> 5) & 1;
+    if (!loading) {
+        unsigned char stopped = (unsigned char)(emitter->flags >> 4) & 1;
+        if (!stopped) {
+            if (emitter->source->range == 0.0f && emitter->sound)
+                emitter->source->range = (float)func_001288B0(emitter->sound);
+            for (i = 0; i < emitter->source->count - 1; i++) {
+                if (emitter->source->ranges[i] == 0.0f && emitter->sounds[i])
+                    emitter->source->ranges[i] = (float)func_001288B0(emitter->sounds[i]);
             }
         }
+    }
+    if (emitter->range == 0.0f && emitter->source->range != 0.0f) {
+        emitter->range = emitter->source->range;
+        for (i = 0; i < emitter->source->count - 1; i++)
+            emitter->ranges[i] = emitter->source->ranges[i];
     }
 }
 
