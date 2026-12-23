@@ -143,7 +143,7 @@ int func_00043AB0(int param_1, int param_2, float *param_3, float *param_4)
   extern float D_001D2CEC;
   int func_00106410(...);
   int func_00106070(...);
-  int func_00043A40(...);
+  void func_00043A40(int, float *, float *);
   int func_00106080(...);
   int func_00106210(...);
   int func_00026EA0(...);
