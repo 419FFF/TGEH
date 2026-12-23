@@ -144,7 +144,6 @@ int func_00033EB0(char *entity, char *state)
     }
     return mode;
 }
-#pragma optimize("y", off)
 
 void _func_00034360(Obj34360 *o, Ctl34360 *c)
 {
