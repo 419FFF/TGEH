@@ -99,28 +99,35 @@ int func_0013DE00(int a)
   func_00164770(D_001E1A98, D_003785D8, strlen(D_003785D8), 0, 0, &r, 0, 0, 0, 0, 0);
   return r;
 }
-int _func_0013DEC0(unsigned int n) { int v=func_0013DCE0(0,0,0)-1; switch(v){case 0:return 1u << (n*3+4);case 1:return 2u << (n*3+4);case 2:return 3u << (n*3+4);case 3:return 4u << (n*3+4);case 4:return 5u << (n*3+4);default:return 0u << (n*3+4);} }
-
-unsigned short __fastcall _func_0013DF30(unsigned int *p)
+static __declspec(noinline) unsigned short func_0013DEC0(RenderKey *key, int stage)
 {
-  int func_00138480(void);
-  unsigned short __fastcall func_0013DEC0(int, unsigned int *);
-  unsigned int f = *p;
-  unsigned int r;
-  switch (f & 0x60000) {
-  case 0: r = 0; break;
-  case 0x20000: r = 1; break;
-  case 0x40000: r = 2; break;
-  case 0x60000: r = 3; break;
-  default: r = 0;
+  switch (func_0013DCE0(key, stage)) {
+  case 1: return 1 << (stage * 3 + 4);
+  case 2: return 2 << (stage * 3 + 4);
+  case 3: return 3 << (stage * 3 + 4);
+  case 4: return 4 << (stage * 3 + 4);
+  case 5: return 5 << (stage * 3 + 4);
+  default: return 0 << (stage * 3 + 4);
   }
-  if ((f & 0x10) && (char)func_00138480()) r |= 8;
-  else if (*p & 0x100000) r |= 4;
-  unsigned short v = func_0013DEC0(3, p);
-  v |= func_0013DEC0(2, p);
-  v |= func_0013DEC0(1, p);
-  v |= func_0013DEC0(0, p);
-  return (unsigned short)(v | r);
+}
+
+static __declspec(noinline) unsigned short func_0013DF30(RenderKey *key)
+{
+  bool __cdecl func_00138480(int);
+  unsigned int bits = 0;
+  switch (key->flags & 0x60000) {
+  case 0: bits = 0; break;
+  case 0x20000: bits = 1; break;
+  case 0x40000: bits = 2; break;
+  case 0x60000: bits = 3; break;
+  }
+  if ((key->flags & 0x10) && func_00138480(0)) bits |= 8;
+  else if (key->flags & 0x100000) bits |= 4;
+  unsigned short result = func_0013DEC0(key, 3);
+  result |= func_0013DEC0(key, 2);
+  result |= func_0013DEC0(key, 1);
+  result |= func_0013DEC0(key, 0);
+  return result | bits;
 }
 
 int __fastcall func_0013DFD0(int unused, unsigned char f)
