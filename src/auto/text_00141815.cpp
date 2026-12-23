@@ -191,7 +191,7 @@ int func_0013F5D2(...);
 void func_00142ACC(void);
 void func_00142A90(void);
 #pragma optimize("s", on)
-void __fastcall func_0014235E(unsigned char *self, int off, int *obj, int *hdr)
+static __declspec(noinline) void func_0014235E(unsigned char *self, int off, int *obj, int *hdr)
 {
   int *dst = (int *)off;
   if (hdr[1] == 0 || *(char *)(hdr[1] + 8) == 0) return;
