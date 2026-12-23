@@ -90,7 +90,7 @@ void func_000475E0(MtxE5 *, Vec3E5 *, Vec3E5 *, float, float);
 char func_00040110();
 void func_000120B0(SphereE5 *, float, int, int);
 void func_0007E330(float *);
-int func_00131310();
+int _func_00131310(...);
 struct EntE5 { int state; int obj; int arg; float f; Vec3E5 v; float timer; float speed; float scale; };
 
 void func_000E45C0(unsigned int a, int b) {
