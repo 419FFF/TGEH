@@ -326,8 +326,9 @@ static __forceinline void DrawShadows() {
   }
   func_0014DF80((V(2) ? surface2 : V(3) ? src : surface));
   func_0014B1D0(target, saved);
+  if (V(6)) func_0014DF80(saved);
   func_0014DF80(target);
-  func_0014DF80(saved);
+  if (!V(6)) func_0014DF80(saved);
   CUT(11)
   func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
   func_00133AD0(0, 0, D_00307C70);
