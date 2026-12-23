@@ -15,8 +15,7 @@ void func_00013140(void)
   int func_00049480(...);
   int func_00105F80(...);
   int i;
-  memset(D_002EAF90, 0, 20);
-  memset(D_002EAF90 + 5, 0, 20);
+  memset(D_002EAF90, 0, sizeof(D_002EAF90));
   for (i = 1; i != D_003104B4; i++) {
     int p = D_0030C630[i];
     if (p) {
