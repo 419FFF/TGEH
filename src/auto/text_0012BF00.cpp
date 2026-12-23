@@ -1257,7 +1257,7 @@ static __forceinline void Row(XmModule *mod)
     XmSample *smp;
     unsigned char hi;
     unsigned char lo;
-    unsigned char porta;
+    bool porta;
     int oldVolume;
     int oldPeriod;
     int oldPan;
