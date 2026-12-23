@@ -296,18 +296,58 @@ void __fastcall func_0004A210(int obj, float *out)
     out[0] = a.x + c.x;
     out[2] = a.z + c.z;
     out[1] = *(float *)(obj + 0x6c);
-    func_0012E7B0(out, (void *)(obj + 0x68));
+    return func_0012E7B0(out, (void *)(obj + 0x68));
 }
 
-int _func_0004A2A0(int param_1)
+bool _func_0004A2A0(int a, int *s)
 {
     extern int g_player;
-    int func_00011D20(...);
-    int *piVar1 = *(int **)(g_player + 0x110);
-    if (func_00011D20(g_player) == 0) {
-        if (*piVar1 == 5) return 1;
+    extern char D_0000FFFF;
+    extern float D_001D27F4, D_001D27B0;
+    bool func_00011D20(int);
+    void __fastcall func_0004A210(int, float *);
+    longdouble func_00049E40(int, undefined4);
+    void func_000A1D10(int, int, int, char *, float, float);
+    float *f = (float *)s;
+    float pos[3];
+    int *player = *(int **)(g_player + 0x110);
+    if (func_00011D20(g_player))
+        return false;
+    if (*player == 5 && player[0xc4] <= 2) {
+        func_000A1D10(s[0x16], 1, 0, &D_0000FFFF, 24.0f, 0.1f);
+        *(char *)(s + 0x2a) = 0;
+        s[0x29] = 0;
+        s[0] = 4;
+        f[0x24] = 1000.0f;
+        f[0x27] = 40.0f;
+        return true;
     }
-    return 0;
+    func_0004A210((int)s, pos);
+    float t = func_00049E40((int)(s + 1), (undefined4)pos);
+    if (t < f[0x21]) {
+        t = f[0x21] - t;
+        if (t >= *(float *)(a + 0x30) / f[9]) {
+            f[0x28] = t / f[0x23] * f[9] * D_001D27F4;
+            if (f[0x28] > D_001D27B0)
+                f[0x28] = 1.0f;
+            f[0x28] = *(float *)s[0xd] * f[0x28];
+            func_000A1D10(s[0x15], 1, 0, &D_0000FFFF, 24.0f, 0.1f);
+            s[0] = 3;
+            return true;
+        }
+    } else {
+        t = t - f[0x21];
+        if (t >= *(float *)(a + 0x30) / f[9]) {
+            f[0x28] = t / f[0x22] * f[9] * D_001D27F4;
+            if (f[0x28] > D_001D27B0)
+                f[0x28] = 1.0f;
+            f[0x28] = *(float *)s[0xd] * f[0x28];
+            func_000A1D10(s[0x14], 1, 0, &D_0000FFFF, 24.0f, 0.1f);
+            s[0] = 2;
+            return true;
+        }
+    }
+    return false;
 }
 
 void func_0004A460(int param_1, int param_2, char param_3)
