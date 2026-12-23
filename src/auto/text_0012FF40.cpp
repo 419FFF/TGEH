@@ -80,8 +80,12 @@ void func_00130590(float *p)
   float func_0012EA60(float *);
   float *u = p + 8;
   float *v;
+  float *new_var2;
   float new_var;
   ((int *) p)[3] = 0;
+  if (((!new_var3) && (!new_var3)) && (!new_var3))
+  {
+  }
   ((int *) p)[7] = 0;
   ((int *) p)[11] = 0;
   new_var3[1] = 0;
@@ -90,12 +94,13 @@ void func_00130590(float *p)
   v = p + 4;
   v[0] = (p[2] * u[1]) - (p[1] * u[2]);
   new_var = p[new_var3[1]];
+  new_var2 = u;
   v[1] = (new_var * u[2]) - (u[new_var3[0]] * p[2]);
-  v[2] = (u[new_var3[0]] * p[1]) - (p[0] * u[1]);
+  v[2] = (new_var2[new_var3[0]] * p[1]) - (p[0] * u[1]);
   func_0012EA60(v);
   p[new_var3[0]] = (u[new_var3[0] + 2] * v[1]) - (u[new_var3[0] + 1] * v[2]);
-  p[1] = (u[new_var3[0]] * v[2]) - (v[new_var3[0]] * u[2]);
-  p[2] = (v[new_var3[0]] * u[1]) - (u[new_var3[0]] * v[1]);
+  p[1] = (u[new_var3[0]] * v[2]) - (v[new_var3[0]] * new_var2[2]);
+  p[2] = (v[new_var3[0]] * u[1]) - (new_var2[new_var3[0]] * v[1]);
 }
 
 void func_00130620(float *m, float *a, float *b, int p)
