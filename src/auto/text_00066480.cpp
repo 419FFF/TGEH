@@ -52,6 +52,88 @@ void func_000667A0(int a0, int a1, int a2, int a3, int a4) {
     D_002F777C = a4;
 }
 
+#pragma intrinsic(strlen, strcpy)
+void func_000667E0(void)
+{
+  struct TextLine { char *text; char isNewParagraph; };
+  int func_0011BF40(char *, int);
+  int func_00131C80(char *, int);
+  void func_00131D60(int, char *, int);
+  char func_00131FD0(int);
+  void func_00131D10(int);
+  void *func_00116A90(int, int, int);
+  extern int D_002F77A0, D_002F7798, D_002F77AC, D_002F7784, D_00313B6C;
+  extern int D_002F779C;
+  extern char D_002F778C;
+  extern float D_002F7780, D_002F77A4, D_002F7794;
+  extern char D_001D56C8[], D_001D56B4[], D_001D5694[], D_001D5674[];
+  extern char D_001D5654[], D_001D5634[], D_001D5614[], D_001D55F4[];
+  char line[0x100];
+  char text[0xFB8];
+  char *src;
+  char *dst;
+  int file;
+  int i;
+  char isNew = 1;
+
+  D_002F77A0 = 0;
+  D_002F7798 = func_0011BF40(D_001D56C8, 0);
+  D_002F77AC = func_0011BF40(D_001D56B4, 0);
+  D_002F7784 = func_0011BF40(D_001D5694, 0);
+  switch (D_00313B6C)
+  {
+    case 0: file = func_00131C80(D_001D5674, 0); break;
+    case 1: file = func_00131C80(D_001D5654, 0); break;
+    case 2: file = func_00131C80(D_001D5634, 0); break;
+    case 3: file = func_00131C80(D_001D5614, 0); break;
+    case 4: file = func_00131C80(D_001D55F4, 0); break;
+  }
+  i = 0;
+  while (!func_00131FD0(file))
+  {
+    func_00131D60(file, &text[i], 1);
+    if (text[i] == '\n')
+    {
+      D_002F77A0++;
+      text[i] = ';';
+    }
+    i++;
+  }
+  func_00131D10(file);
+  src = text;
+  dst = line;
+  i = 0;
+  D_002F779C = (int)func_00116A90(D_002F77A0 * 8, 1, 1);
+  do
+  {
+    *dst = *src++;
+    dst++;
+    if (*src == ';')
+    {
+      *dst = 0;
+      char *copy = (char *)func_00116A90(strlen(line) + 1, 1, 1);
+      TextLine *lines = (TextLine *)D_002F779C;
+      lines[i].text = copy;
+      const char *from = line;
+      char *to = copy;
+      char ch;
+      while (ch = *from, from++, *to = ch, to++, ch)
+        ;
+      lines[i].isNewParagraph = isNew;
+      isNew = 0;
+      if (strlen(line) < 3)
+        isNew = 1;
+      i++;
+      dst = line;
+      src++;
+    }
+  } while (i != D_002F77A0);
+  D_002F778C = 0;
+  D_002F7780 = 480.0f;
+  D_002F77A4 = 480.0f;
+  D_002F7794 = 0.0f;
+}
+
 void func_000669E0(void)
 {
   int func_0011B990(...), func_00116FB0(...);
