@@ -125,6 +125,10 @@ inline void SetViewport(Viewport *viewport) {
 #define CUT(n) if (K == n) return;
 #define OPEN {
 #define CLOSE }
+#define SHAPE 1103
+#if 0
+#include "shadows_body.h"
+#endif
 #pragma optimize("y", on)
 template <int K, int C>
 static __forceinline void DrawShadows() {
@@ -515,17 +519,16 @@ void _func_00097900(void) {
   Matrix world;
   QuadVertex2 quad2[4];
   int texture[5];
-  int previous, flags;
   int determinant;
+  int previous, flags;
   int *lastMesh;
   if (!_D_00307C78) return;
   _func_001383B0();
   _func_0012F120(world.m);
   _func_001364D0(world.m);
   {
-  int saved;
   s32 target = _func_0014B4A0();
-  saved = _func_0014B4C0();
+  int saved = _func_0014B4C0();
   Matrix oldModel;
   Matrix oldProjection;
   Matrix scratch;
