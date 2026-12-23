@@ -857,6 +857,11 @@ hidden:
 
 static int D_00312480;
 #define COUNTER counters.items[i]
+#define OPT(shift) ((N >> (shift)) & 3)
+#define TS (*(OPT(10) == 1 ? &D_00312480 : &trips.state))
+#define HUD_IDLE3 (TS == 0 && __D_003116A0.state == 0 && __D_00311B30.state == 0 && __D_00312610.state == 0 \
+    && __D_00311E60.state == 0 && __D_00311D30.state == 0 && __D_003115F0.state == 0 && __D_00311F00.state == 0 \
+    && __D_003126C0.state == 0 && __D_00311B30.complete == 0)
 #define HUD_IDLE2 (D_00312480 == 0 && __D_003116A0.state == 0 && __D_00311B30.state == 0 && __D_00312610.state == 0 \
     && __D_00311E60.state == 0 && __D_00311D30.state == 0 && __D_003115F0.state == 0 && __D_00311F00.state == 0 \
     && __D_003126C0.state == 0 && __D_00311B30.complete == 0)
