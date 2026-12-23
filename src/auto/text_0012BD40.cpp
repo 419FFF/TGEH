@@ -147,7 +147,8 @@ static __forceinline int XmPeriod(unsigned char flags, unsigned char note, const
 { \
   unsigned short pos = param; \
   int j = 0; \
-  while (pos > (ins)->volPoints[j + 1].pos && j < (ins)->volCount) \
+  int next; \
+  for (next = 1; pos > (ins)->volPoints[next].pos && j < (ins)->volCount; next++) \
     j++; \
   (chan)->volEnv.pos = j; \
   if (j >= (ins)->volCount - 1) \
