@@ -131,9 +131,10 @@ static __forceinline void hud_init(void)
     D_00311A34 = 1.0f;
     D_00311A3C = 400.0f;
     for (i = 0; i < 7; i++) {
-        *(volatile float *)&_D_003116B0[i][0] = 592.0f;
-        *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
-        _D_003116B0[i][3] = _D_003116B0[i][2] = 800.0f;
+        _D_003116B0[i][0] = 592.0f;
+        _D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+        *(volatile float *)&_D_003116B0[i][2] = 800.0f;
+        *(volatile float *)&_D_003116B0[i][3] = 800.0f;
         *(volatile int *)&_D_003116B0[i][4] = 0;
         func_0012F120(&_D_003116B0[i][8]);
         _D_003116B0[i][24] = func_00131760();
