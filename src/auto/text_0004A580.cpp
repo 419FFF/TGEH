@@ -210,7 +210,7 @@ static __forceinline void patrol_update(int a)
     }
     switch (s->state) {
     case 0:
-        if (D_001D27B8 == s->backRate && func_000A21A0(s->animBack)) {
+        if (0.0f == s->backRate && func_000A21A0(s->animBack)) {
             int n;
             func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
             n = *(unsigned short *)(**(int **)(s->animBack + 0x10) + 0x1a);
