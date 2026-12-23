@@ -143,35 +143,36 @@ static __forceinline int XmPeriod(unsigned char flags, unsigned char note, const
 }
 
 /* Moves an envelope to a tick and works out its value there. */
-#define XmSeekEnvelope(chan, ins, param) \
-{ \
-  unsigned short pos = param; \
-  int j = 0; \
-  int next; \
-  for (next = 1; pos > (ins)->volPoints[next].pos && j < (ins)->volCount; next++) \
-    j++; \
-  (chan)->volEnv.pos = j; \
-  if (j >= (ins)->volCount - 1) \
-  { \
-    (chan)->volEnv.value = (ins)->volPoints[(ins)->volCount - 1].value; \
-    (chan)->volEnv.stopped = 1; \
-  } \
-  else \
-  { \
-    int start, from, frac, next = j + 1; \
-    (chan)->volEnv.stopped = 0; \
-    (chan)->volEnv.tick = param; \
-    start = (ins)->volPoints[j].value << 16; \
-    from = (ins)->volPoints[j].pos; \
-    if ((ins)->volPoints[j + 1].pos - (ins)->volPoints[j].pos) \
-      (chan)->volEnv.delta = (((ins)->volPoints[next].value << 16) - ((ins)->volPoints[j].value << 16)) / ((ins)->volPoints[j + 1].pos - (ins)->volPoints[j].pos); \
-    else \
-      (chan)->volEnv.delta = 0; \
-    frac = ((chan)->volEnv.tick - from) * (chan)->volEnv.delta + start; \
-    (chan)->volEnv.frac = frac; \
-    (chan)->volEnv.pos = next; \
-    (chan)->volEnv.value = frac >> 16; \
-  } \
+static __forceinline void XmSeekEnvelope(XmChannel *chan, XmInstrument *ins, const unsigned char &param)
+{
+  unsigned short pos = param;
+  int j = 0;
+  while (pos > ins->volPoints[j + 1].pos && j < ins->volCount)
+    j++;
+  chan->volEnv.pos = j;
+  if (j >= ins->volCount - 1)
+  {
+    chan->volEnv.value = ins->volPoints[ins->volCount - 1].value;
+    chan->volEnv.stopped = 1;
+  }
+  else
+  {
+    int start, from, span, next, frac;
+    chan->volEnv.stopped = 0;
+    chan->volEnv.tick = param;
+    next = j + 1;
+    start = ins->volPoints[j].value << 16;
+    from = ins->volPoints[j].pos;
+    span = ins->volPoints[j + 1].pos - from;
+    if (span)
+      chan->volEnv.delta = ((ins->volPoints[next].value << 16) - start) / span;
+    else
+      chan->volEnv.delta = 0;
+    frac = (chan->volEnv.tick - from) * chan->volEnv.delta + start;
+    chan->volEnv.frac = frac;
+    chan->volEnv.pos = next;
+    chan->volEnv.value = frac >> 16;
+  }
 }
 
 extern "C" int __cdecl abs(int);
