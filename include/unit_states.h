@@ -79,7 +79,10 @@
         } else {
             r = func_00136F80(obj);
             if (r != 0) {
-                D_00313DAC = (r == 3) ? 0x28 : 0x1d;
+                switch (r) {
+                case 3: D_00313DAC = 0x28; break;
+                default: D_00313DAC = 0x1d; break;
+                }
             } else {
                 D_00313DAC = 6;
             }
