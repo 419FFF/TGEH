@@ -431,9 +431,6 @@
 #else
   int previous, flags;
 #endif
-#if B(25)
-  float colors[3][4];
-#endif
 #if B(23)
   unsigned index;
 #endif
