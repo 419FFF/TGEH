@@ -241,34 +241,34 @@
         break;
     }
     case 17: {
-        unsigned int t;
-        Obj_000B0F10* obj;
-        int r;
-                  void* buf;
-          int out;
+                  DECL_T
+          Obj_000B0F10* obj;
+          int r;
+          DECL_BUF
+          void* file;
           int crc;
-        t = func_0013B380(D_00313B00);
-        D_00313B88 = D_00313DAC;
-        OPEN_UNIT(obj, r)
-        if (r != 0) {
-            UNIT_ERROR(r)
-        } else {
-            r = func_000B0F40(obj, &out);
-            if (r != 0) {
-                UNIT_ERROR(r)
-            } else if (out != 0) {
-                D_00313B88 = 0x11;
-                D_00313DAC = 0x2a;
-            } else {
-                r = func_00138950(obj, (char*)D_00313B78, &buf);
-                if (r != 0) {
-                    switch (r) {
-                    case 3: D_00313DAC = 0x28; break;
-                    CASE_OTHER
-                    }
-                } else {
-                    r = func_00138AD0(buf, D_00313BAC, 0x3144);
-                    func_000B0AC0(&crc);
+          t = func_0013B380(D_00313B00);
+          D_00313B88 = D_00313DAC;
+          OPEN_UNIT(obj, r)
+          if (r != 0) {
+              UNIT_ERROR(r)
+          } else {
+              r = func_000B0F40(obj, (int*)&buf);
+              if (r != 0) {
+                  UNIT_ERROR(r)
+              } else if (buf != 0) {
+                  D_00313B88 = 0x11;
+                  D_00313DAC = 0x2a;
+              } else {
+                  r = func_00138950(obj, (char*)D_00313B78, &file);
+                  if (r != 0) {
+                      switch (r) {
+                      case 3: D_00313DAC = 0x28; break;
+                      CASE_OTHER
+                      }
+                  } else {
+                      r = func_00138AD0(file, D_00313BAC, 0x3144);
+                      func_000B0AC0(&crc);
                     if (D_00313B90 != 0 && r == 0 && crc != D_00313B90) {
                         D_00313DAC = 0xd;
                     }
