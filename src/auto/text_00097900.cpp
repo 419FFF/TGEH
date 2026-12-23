@@ -423,12 +423,14 @@ static __forceinline void DrawShadows() {
     }
     case 8:
       if (func_0011B4F0(mesh[14], D_001D7248) == 0) {
+        if (V(4)) colors[0][2] = 30 / 255.0f;
         colors[0][0] = 30 / 255.0f;
         colors[0][1] = 30 / 255.0f;
-        colors[0][2] = 30 / 255.0f;
+        if (!V(4)) colors[0][2] = 30 / 255.0f;
         colors[1][0] = 155 / 255.0f;
+        if (V(4)) colors[1][2] = 155 / 255.0f;
         colors[1][1] = 155 / 255.0f;
-        colors[1][2] = 155 / 255.0f;
+        if (!V(4)) colors[1][2] = 155 / 255.0f;
         colors[2][0] = 155 / 255.0f;
         colors[2][1] = 155 / 255.0f;
         colors[2][2] = 155 / 255.0f;
