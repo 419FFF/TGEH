@@ -79,6 +79,9 @@
   {
     DropVec4 start;
     DropHit hit;
+#ifdef RAYDECL
+    RAYDECL
+#endif
     func_00110060(*(int *)(p + 0x2c), &m);
     tris.count = func_00069540(&m.row[3], 500.0f, &tris, func_000F8F40(**(int **)(*(int *)(p + 0x2c) + 0x2c)));
     COPY_VEC3(&v, p + 0xe8);
