@@ -72,6 +72,16 @@ char *_func_00120FA0(char *s, char *out, float *width)
     return 0;
 }
 
+/* The character an escape (1, then two digits in base 128) stands for. */
+static __forceinline unsigned int escaped_char(const unsigned char *digits)
+{
+    unsigned char hi = digits[0];
+    unsigned char lo = digits[1];
+    hi -= 0x30;
+    lo -= 0x30;
+    return (hi << 7) + (lo & 0x7f);
+}
+
 /* One vertex of a glyph's quad: its position, on the z = 0 plane. */
 static __forceinline void glyph_vertex(float x, float y, float z)
 {
@@ -85,25 +95,26 @@ static __forceinline void glyph_vertex(float x, float y, float z)
 
 void func_00121140(unsigned char *text)
 {
-    extern float D_0032B6E4, D_0032B6E8, D_0032B6EC, D_0032B6F0;
+    extern float D_0032B6E4, D_0032B6E8, D_0032B6F0;
     extern void (*D_0032B70C)(unsigned int, float *, float *, undefined4, float *, float *);
     extern undefined4 D_003293DC;
     void func_00137A60(undefined4);
     void func_00137A90(float, float);
     unsigned char *p = text;
-    unsigned int c = *p;
+    unsigned int c;
     float min[4], max[4], u[2], v[2];
 
-    while (c != 0) {
+    for (c = *p; c != 0; c = *++p) {
         if (c == 1) {
-            unsigned char hi = *++p - 0x30;
-            unsigned char lo = *++p - 0x30;
+            unsigned char hi = *++p;
+            unsigned char lo = *++p;
+            hi -= 0x30;
+            lo -= 0x30;
             c = (hi << 7) + (lo & 0x7f);
         } else if (D_0032B700 && c > 0x60 && c < 0x7b) {
             c -= 0x20;
         }
         D_0032B6EC += (float)*(unsigned short *)(D_0032B6F4 + c * 8 + 2) * *(float *)&D_001E7D2C;
-        c = *++p;
     }
     float startX = D_0032B6EC;
     float du = 1.0f / (float)*(unsigned short *)(D_0032B6F4 + 0x258a);
@@ -114,10 +125,14 @@ void func_00121140(unsigned char *text)
     max[3] = 1.0f;
     while (p > text) {
         if (p - 3 >= text && p[-3] == 1) {
-            unsigned char hi = p[-2] - 0x30;
-            unsigned char lo = p[-1] - 0x30;
+            unsigned char hi = p[-2];
+            unsigned char lo = p[-1];
+            hi -= 0x30;
+            lo -= 0x30;
             p -= 3;
-            c = (hi << 7) + (lo & 0x7f);
+            unsigned int code = lo & 0x7f;
+            code += hi << 7;
+            c = code;
         } else {
             c = *--p;
             if (D_0032B700 && c > 0x60 && c < 0x7b) {
