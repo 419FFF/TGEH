@@ -19,7 +19,7 @@ static __declspec(noinline) void func_0013DAD0(char *dst, int idx, int type)
   case 5: strcat(dst, D_001E8B3C[idx]); break;
   }
 }
-static __declspec(noinline) void func_0013DBF0(char *dst, int m)
+static __declspec(noinline) void func_0013DBF0(char *dst, unsigned short m)
 {
   extern char *D_001E8AB8, *D_001E8AB4, *D_001E8AAC, *D_001E8AB0;
   switch (m & 3) {
@@ -188,7 +188,7 @@ static __declspec(noinline) int func_0013E140(unsigned short key, S_0013E290 ver
       return node->handle;
   }
   if (!D_0037A5D8[vertex.b]) {
-    unsigned int size = func_0013DFD0(0, vertex.b) * 4;
+    int size = func_0013DFD0(0, vertex.b) * 4;
     void *data = func_00116A90(size, 1, 0);
     memcpy(data, D_0037A9D8, size);
     D_0037A5D8[vertex.b] = data;
@@ -206,7 +206,8 @@ static __declspec(noinline) int func_0013E140(unsigned short key, S_0013E290 ver
     if (code) {
       int usage = 0;
       if (vertex.b & 0x40) usage = 0x400;
-      func_0014C9F0(declaration, func_0015CBDC(code), &node->handle, usage);
+      int function = func_0015CBDC(code);
+      func_0014C9F0(declaration, function, &node->handle, usage);
       return node->handle;
     }
   }
