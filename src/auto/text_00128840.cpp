@@ -32,30 +32,3 @@ void func_00128870(int param_1, undefined4 param_2)
   *(undefined4 *)(param_1 + 0x104) = param_2;
   return;
 }
-
-int func_001288B0(int p)
-{
-  int func_0011BDD0(...);
-  int func_00148AE0(...);
-  struct E { int h; int pad[4]; };
-  int r = *(int *)(p + 0x104);
-  int i, v;
-  E *e;
-  if (r == -1) {
-    for (i = 0; i < 1; i++) {
-      if (((E *)(p + 0xec))[i].h != 0) {
-        e = &((E *)(p + 0xec))[i];
-        v = func_0011BDD0(e->h, 0);
-        if (v != 0) {
-          r = func_00148AE0(v);
-          (*(short *)(e->h + 0x2a))--;
-        }
-        break;
-      }
-    }
-  }
-  return r;
-}
-
-void func_0013AC60(int, char);
-void func_0013AC60(int, bool);
