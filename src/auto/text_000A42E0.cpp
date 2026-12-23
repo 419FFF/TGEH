@@ -575,9 +575,7 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
             }
         }
     }
-    if (CUT(11)) return;
-    if (OPT(12)) state = counters.state;
-    switch (OPT(12) ? state : counters.state) {
+    switch (counters.state) {
     case 1:
         if (_D_00311680==0) {
             HUD_STAY(counters.state, counters.time)
