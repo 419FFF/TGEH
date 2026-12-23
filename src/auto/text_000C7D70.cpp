@@ -144,23 +144,30 @@ float func_000C8100(float x)
   extern float D_00316218;
   extern int D_00316214;
   extern float D_0031625C[];
+  float new_var;
   extern float D_00316260[];
   int func_001313C0(float);
   int i;
   float d;
-  float q;
   x = x / D_00316218;
   d = (x - func_001313C0(x)) * D_00316218;
   i = 0;
-  if (D_00316214 > 0) {
-    do {
-      if (d < D_0031625C[i]) break;
+  if (D_00316214 > 0)
+  {
+    do
+    {
+      if (d < D_0031625C[i])
+      {
+        break;
+      }
       i++;
-    } while (i < D_00316214);
+    }
+    while (i < D_00316214);
   }
   i--;
-  q = (d - D_0031625C[i]) / (D_00316260[i] - D_0031625C[i]);
-  return q + i;
+  new_var = i;
+  new_var = new_var + ((d - D_0031625C[i]) / (D_00316260[i] - D_0031625C[i]));
+  return new_var;
 }
 
 void _func_000C8180(float param_1)
@@ -364,8 +371,8 @@ void func_000C85E0(void)
   int func_0012F250(...);
   int func_0012F7A0(...);
   int func_001105E0(...);
-  int sound_find(...);
-  int sound_play(...);
+  int func_001031C0(...);
+  int func_00103990(...);
   Ent_C85E0 *e;
   int idx;
 
@@ -436,7 +443,7 @@ void func_000C85E0(void)
       if (func_00131760() < D_001D27EC) D_003163F0[idx].f1C *= D_001D2D4C;
       D_003163F0[idx].active = 1;
       D_003163EC = 0.0f;
-      sound_play(sound_find(D_003163F0[idx].obj, D_001D9444), 0);
+      func_00103990(func_001031C0(D_003163F0[idx].obj, D_001D9444), 0);
       func_00088A50(*(int *)(D_003163F0[idx].obj + 0x2c), 0.01f, 1);
     }
   }
