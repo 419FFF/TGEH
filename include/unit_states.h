@@ -29,9 +29,9 @@
         break;
     case 4: {
         Obj_000B0F10* obj;
-        int r;
-        void* buf;
-        func_0013B380(D_00313B00);
+                  int r;
+          DECL_BUF
+          func_0013B380(D_00313B00);
         D_00313B88 = D_00313DAC;
         OPEN_UNIT(obj, r)
         if (r == 0xd) {
