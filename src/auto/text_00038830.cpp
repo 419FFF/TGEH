@@ -472,77 +472,68 @@ void func_00039380(char *obj, char *state)
   func_0008BDC0(2, 0);
 }
 
-void func_00039550(int param_1, int *param_2)
+void func_00039550(HeroH *hero, HeroStateH *state)
 {
-  extern float D_001E461C, D_001D39B4, D_001D3B18, D_001D27B8, D_001D37AC, D_001D27F4;
+  void func_0002F450(HeroH *, HeroStateH *);
+  void func_0006D7A0(HeroH *, MatrixH *, MoveH *);
+  float func_0012EA60(Vec3H *);
+  void func_0008BFB0(int);
+  char func_00011D20(HeroH *);
+  int func_00103210(char *);
+  void func_00103960(int, HeroH *, int);
+  extern float D_001E461C;
   extern int D_00313B54;
-  extern char D_002EDDE8, D_001D3F60;
-  int func_0002F450(...);
-  int func_0006D7A0(...);
-  float func_0012EA60(...);
-  int func_0008BFB0(...);
-  int func_00011D20(...);
-  int func_00103210(...);
-  int func_00103960(...);
-  __declspec(align(16)) unsigned int loc[88];
-  float *pf = (float *)param_2;
-  float *lf = (float *)loc;
-  int i;
-  int dead;
+  extern char D_002EDDE8, D_001D3F60[];
+  MoveH move;
 
-  dead = pf[0x27] > D_001D27B8;
-  pf[0x27] = pf[0x27] - D_001E461C * D_001D39B4;
-  if (pf[0x27] < D_001D3B18) {
-    param_2[0x27] = 0xc53b8000;
-  }
-  func_0002F450(param_1,param_2);
-  for (i = 0; i < 88; i++) loc[i] = 0;
-  lf[1] = D_001E461C * pf[0x26];
-  lf[3] = D_001E461C * pf[0x28];
-  lf[2] = D_001E461C * pf[0x27];
-  loc[0] = 0x15b;
-  loc[0x53] = (int)&D_002EDDE8;
-  func_0006D7A0(param_1,param_2 + 4,loc);
-  if (((loc[0x10] & 2) != 0) || ((loc[0x10] & 0x100) != 0) ||
-      (((loc[0x10] & 0x40) != 0 &&
-        (!((double)D_001D27B8 == (double)lf[0x28]) && (func_0012EA60(&loc[0x27]), lf[0x28] > D_001D37AC)))) ||
-      ((loc[0x10] & 0x20) != 0)) {
-    *param_2 = 2;
-    param_2[0x27] = 0;
+  if (state->velocity.y > 0.0f)
+    state->velocity.y -= D_001E461C * 4000.0f;
+  else
+    state->velocity.y -= D_001E461C * 4000.0f;
+  if (state->velocity.y < -3000.0f)
+    state->velocity.y = -3000.0f;
+  func_0002F450(hero, state);
+  memset(&move, 0, sizeof(move));
+  move.delta.x = D_001E461C * state->velocity.x;
+  move.delta.z = D_001E461C * state->velocity.z;
+  move.delta.y = D_001E461C * state->velocity.y;
+  move.flags = 0x15b;
+  move.list = &D_002EDDE8;
+  func_0006D7A0(hero, &state->matrix, &move);
+  if ((move.result & 2) || (move.result & 0x100) ||
+      ((move.result & 0x40) && move.normal.y != 0.0f && (func_0012EA60(&move.normal), move.normal.y > 0.9f)) ||
+      (move.result & 0x20)) {
+    state->state = 2;
+    state->velocity.y = 0;
     func_0008BFB0(2);
+    return;
   }
-  else {
-    if (((loc[0x10] & 0x480) != 0) &&
-        (D_00313B54 != 5 || (char)func_00011D20(param_1) == 0)) {
-      *(char *)(param_2 + 0x104) = (char)((loc[0x10] >> 10) & 1);
-      param_2[0x105] = loc[0x25];
-      *param_2 = 0x4c;
-      func_0008BFB0(2);
-      return;
-    }
-    if (((loc[0x10] & 0x10) != 0) && (pf[0x27] < D_001D27B8) &&
-        (*(float *)(param_1 + 0x34) * D_001D27F4 < lf[0x24])) {
-      *param_2 = 0x10;
-      param_2[0x26] = 0;
-      param_2[0x28] = 0;
-      return;
-    }
-    if (((loc[0x10] & 0x200) == 0) || (lf[0x25] - pf[0x11] <= D_001D27B8)) {
-      param_2[0x6f] = 0;
-      return;
-    }
-    if (param_2[0x6f] == 0) {
-      int v = func_00103210(&D_001D3F60);
-      func_00103960(v,param_1,0);
-      param_2[0x26] = 0;
-      param_2[0x27] = 0;
-      param_2[0x28] = 0;
-    }
-    param_2[0x6f] = 1;
-    if (pf[0x27] < D_001D27B8) {
-      *param_2 = 2;
-      return;
-    }
+  if ((move.result & 0x480) && (D_00313B54 != 5 || !func_00011D20(hero))) {
+    state->side = (move.result >> 10) & 1;
+    state->wall.height = move.wallHeight;
+    state->state = 0x4c;
+    func_0008BFB0(2);
+    return;
   }
+  if ((move.result & 0x10) && state->velocity.y < 0.0f && hero->height * 1.5f < move.stepHeight) {
+    state->state = 0x10;
+    state->velocity.x = 0;
+    state->velocity.z = 0;
+    return;
+  }
+  if ((move.result & 0x200) && move.wallHeight - state->matrix.m[13] > 0.0f) {
+    if (!state->landed) {
+      int sound = func_00103210(D_001D3F60);
+      func_00103960(sound, hero, 0);
+      state->velocity.x = 0;
+      state->velocity.y = 0;
+      state->velocity.z = 0;
+    }
+    state->landed = 1;
+    if (state->velocity.y < 0.0f)
+      state->state = 2;
+    return;
+  }
+  state->landed = 0;
 }
 
