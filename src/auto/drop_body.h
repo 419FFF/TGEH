@@ -7,9 +7,12 @@
 #ifndef COPYUP
 #define COPYUP COPY_FN
 #endif
+#ifndef LOCALS
 #define LOCALS OPEN DropTris tris; int cell[2]; DropVec4 v;
+#endif
 #define CASE0DECL DropMatrix m, playerMatrix; DropVec4 a, b;
 #define RAYDECL DropMatrix m; ALIGNED DropVec4 rayFrom; ALIGNED DropVec4 rayTo;
+#ifndef LOCALS2
 #define LOCALS2 DropMatrix m; DropVec4 offset; DropMatrix swing; DropVec3 up; ALIGNED DropVec4 axis; DropVec4 a;
 #define CASE3DECL DropMatrix m;
 #define CASE4DECL DropMatrix m;
