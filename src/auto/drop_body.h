@@ -194,9 +194,15 @@
     axis.x = 0.0f;
     axis.y = 1.0f;
     axis.z = 0.0f;
+#elif AXIS == 5
+    COPYPOS(&a, pos);
+    Inline::Set(&axis, 0.0f, 1.0f, 0.0f, *(float *)(q + 0x314));
+#elif AXIS == 6
+    Inline::Set(&axis, 0.0f, 1.0f, 0.0f, *(float *)(q + 0x314));
+    COPYPOS(&a, pos);
 #else
     axis.w = *(float *)(q + 0x314);
-    COPY_VEC3(&a, pos);
+    COPYPOS(&a, pos);
     axis.x = 0.0f;
     axis.y = 1.0f;
     axis.z = 0.0f;
