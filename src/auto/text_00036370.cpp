@@ -45,6 +45,11 @@ struct MovementScratch36370 {
     int boneMatrix[16];
 };
 
+struct Velocity36370 {
+    float x, y, z;
+    void clear() { x = y = z = 0.0f; }
+};
+
 struct S10 { char c[10]; };
 struct S6 { char c[6]; };
 struct S8 { char c[8]; };
