@@ -282,6 +282,25 @@
         rayTo.z = rayFrom.z;
         rayTo.w = rayFrom.w;
         rayFrom.y = *(float *)(q + 0x30c) - 50.0f;
+#elif RAY == 7
+        Inline::Set(&rayFrom, m.row[3].x, *(float *)(q + 0x30c) - 50.0f, m.row[3].z, m.row[3].w);
+        rayTo = m.row[3];
+#elif RAY == 8
+        rayTo = m.row[3];
+        Inline::Set(&rayFrom, m.row[3].x, *(float *)(q + 0x30c) - 50.0f, m.row[3].z, m.row[3].w);
+#elif RAY == 9
+        Inline::Copy4(&rayFrom, &m.row[3]);
+        rayFrom.y = *(float *)(q + 0x30c) - 50.0f;
+        Inline::Copy4(&rayTo, &m.row[3]);
+#elif RAY == 10
+        Inline::Copy4(&rayTo, &m.row[3]);
+        Inline::Set(&rayFrom, m.row[3].x, *(float *)(q + 0x30c) - 50.0f, m.row[3].z, m.row[3].w);
+#elif RAY == 11
+        rayFrom.y = *(float *)(q + 0x30c) - 50.0f;
+        rayFrom.x = m.row[3].x;
+        rayFrom.z = m.row[3].z;
+        rayFrom.w = m.row[3].w;
+        rayTo = m.row[3];
 #elif RAY == 6
         rayTo = m.row[3];
         rayFrom = rayTo;
