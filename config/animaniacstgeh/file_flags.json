@@ -200,6 +200,9 @@
     "/GS",
     "-/arch:SSE"
   ],
+  "src/auto/text_000633C0.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_00064F40.cpp": [
     "-/arch:SSE"
   ],
