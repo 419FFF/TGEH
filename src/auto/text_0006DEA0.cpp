@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include <string.h>
 
-extern int D_002F9C00;
+static int D_002F9C00;
 static int D_002F9C04;
 
 extern int D_002FA004;
