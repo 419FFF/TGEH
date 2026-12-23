@@ -184,7 +184,7 @@ static __forceinline void patrol_update(int a)
             func_001100A0(IN(g_player, 0x2c), &m2);
             vec3_sub(v, m2 + 0x30, m1 + 0x30);
             v[1] = 0.0f;
-            if (func_0012E8C0(v, m1 + 0x20) > D_001D27B8) {
+            if (func_0012E8C0(v, m1 + 0x20) > 0.0f) {
                 int next;
                 q[0x24] = 0;
                 next = 5;
