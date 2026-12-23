@@ -319,7 +319,7 @@ void __fastcall _func_0013B440(int edi_arg, int ecx_arg, int index) {
     }
 }
 
-void __fastcall _func_0013B4B0(int *ctx, int dev, unsigned int index) {
+static __declspec(noinline) void _func_0013B4B0(int *ctx, int dev, unsigned int index) {
     extern int _D_001E8938, _D_001E8930, _D_00334E34, _D_001E894C;
     int __stdcall _func_0017E575(int, void*); int __stdcall _func_0017E7A8(int, unsigned int, void*); int __stdcall _func_0017E591(int, unsigned int, void*);
     void __stdcall _func_001AFA11(void*, int); void __stdcall _func_001B04BC(void*, void*);
