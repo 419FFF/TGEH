@@ -317,7 +317,7 @@ static inline void spin_floats(float *p) {
 /* One vertex of an immediate-mode primitive. */
 #define WEDGE_VERTEX(vx, vy) { float z = D_001E4654; func_00137A20(); D_00332738 = vx; D_0033273C = vy; D_00332740 = z; func_00137A70(color); }
 
-void _func_000A42E0(int param_1) {
+static __forceinline void hud_draw(int param_1) {
     float dt;
     int frame[21];
     float f[4];
