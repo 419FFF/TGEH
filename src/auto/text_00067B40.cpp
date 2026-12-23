@@ -80,6 +80,9 @@ top:
     goto top;
 }
 
+/* table of { object, position, type }, private to this file */
+static int *D_002F77B0;
+
 void func_00067CD0(void){extern int D_00308158; extern int D_001D573C; extern int D_002F77B4,*D_002F77B0; extern unsigned int D_002F77B8; float *object_get_property(int,void*,int); int func_00116A90(int,int,int); void func_00067B40(int); D_002F77B4=0;D_002F77B8=0;D_002F77B0=0; float *x=object_get_property(D_00308158,&D_001D573C,0); if(x){D_002F77B8=(unsigned int)*x;} unsigned int n=D_002F77B8; if(n>0)D_002F77B0=(int*)func_00116A90(n*12,1,1); func_00067B40(D_00308158);}
 
 void func_00067D50(void)
