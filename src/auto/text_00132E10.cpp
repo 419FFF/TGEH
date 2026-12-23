@@ -8,11 +8,31 @@ struct S33860 { char kind; char pad[3]; int f4; void (__cdecl *f8)(S33860 *, int
 struct VertexStream { int f0, f4, f8; int stride; };
 extern int D_00332248[16];
 extern int D_00332200[16];
-void _func_00132E10(void)
+void __stdcall func_0014CD60(int, int, int);
+inline void SetStreamSource(int stream, int buffer, int stride)
 {
-    for (int k = 0; k < 16; k++) {
-        D_00332248[k] = 0; D_00332200[k] = 0;
-    }
+  if (D_00332248[stream] != buffer || D_00332200[stream] != stride) {
+    D_00332248[stream] = buffer;
+    D_00332200[stream] = stride;
+    func_0014CD60(stream, buffer, stride);
+  }
+}
+
+/* Binds the mesh's vertex streams (the four blended ones first, when it has them) and clears the rest. */
+static __declspec(noinline) void func_00132E10(S33860 *p)
+{
+  unsigned int i = 0;
+  if (p->f18 & 0x40000) {
+    SetStreamSource(0, p->f44 + p->indices[0] * 12, p->streams->stride);
+    SetStreamSource(1, p->f44 + p->indices[1] * 12, p->streams->stride);
+    SetStreamSource(2, p->f44 + p->indices[2] * 12, p->streams->stride);
+    SetStreamSource(3, p->f44 + p->indices[3] * 12, p->streams->stride);
+    i = 4;
+  }
+  for (; i < p->streamCount; i++)
+    SetStreamSource(i, (int)&p->streams[i], p->streams[i].stride);
+  for (; i < 16; i++)
+    SetStreamSource(i, 0, 0);
 }
 
 signed char _func_00132F90(signed char index) { extern signed char _D_001E82AC[]; return _D_001E82AC[(int)index]; }
