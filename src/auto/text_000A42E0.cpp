@@ -1434,9 +1434,7 @@ template <int N> static __forceinline void hud_draw(int param_1) {
             if (HUD_Z == 2) time = (float)i * (5.0f / 3.0f);
             if (HUD_Z == 3 || HUD_Z == 5) time = step * (5.0f / 3.0f);
             if (HUD_Z == 4) wedge_percent(&time, &step);
-            if (HUD_Z == 6) angle = percent(step);
-            if (HUD_Z == 5) wedge_color(color, 0, 0, 1, 0);
-            else {
+            {
                 color[2] = 1;
                 color[1] = 0;
                 color[0] = 0;
