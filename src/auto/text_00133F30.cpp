@@ -457,10 +457,10 @@ void _func_00088F10(int idx, int value);
   }
   else
     func_00088F10(0x3c, 0);
-  switch (p->unk_0x4C)
-  {
-    case 2:
-      func_00088F10(0x93, 0);
+      if (!(SKIP & 512)) switch (p->unk_0x4C)
+    {
+      case 2:
+        func_00088F10(0x93, 0);
       break;
     case 1:
       if (_D_00329330 == 0)
