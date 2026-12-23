@@ -143,6 +143,61 @@ char __cdecl _func_000ABE30(int param_1)
   return 1;
 }
 
+void func_000ABEF0(void)
+{
+  extern float D_003137D4[4];
+  extern int D_003134A0[4][4][4];
+  extern int D_003137E4[4];
+  int func_0012F120(...);
+  int func_0012FD80(...);
+  int func_0012E650(...);
+  int func_0012F2E0(...);
+  int func_0012E590(...);
+  int func_001105E0(...);
+  unsigned int i;
+  int obj;
+  int *src;
+  __declspec(align(16)) int m[4][4];
+  char rot[64];
+
+  D_003137D4[0] += 0.01f;
+  D_003137D4[1] -= 0.01f;
+  D_003137D4[2] -= 0.01f;
+  D_003137D4[3] += 0.01f;
+  for (i = 0; i < 4; i++) {
+    obj = D_003137E4[i];
+    if (D_003137D4[i] > 3.14159274f) {
+      D_003137D4[i] -= 6.28318548f;
+    }
+    if (D_003137D4[i] < -3.14159274f) {
+      D_003137D4[i] += 6.28318548f;
+    }
+    func_0012F120(rot);
+    func_0012FD80(rot, *(int *)&D_003137D4[i]);
+    src = D_003134A0[i][0];
+    m[0][0] = src[0];
+    m[0][1] = src[1];
+    m[0][2] = src[2];
+    m[0][3] = src[3];
+    m[1][0] = src[4];
+    m[1][1] = src[5];
+    m[1][2] = src[6];
+    m[1][3] = src[7];
+    m[2][0] = src[8];
+    m[2][1] = src[9];
+    m[2][2] = src[10];
+    m[2][3] = src[11];
+    m[3][0] = src[12];
+    m[3][1] = src[13];
+    m[3][2] = src[14];
+    m[3][3] = src[15];
+    func_0012E650(m[3], obj + 0xc0);
+    func_0012F2E0(m, rot);
+    func_0012E590(m[3], obj + 0xc0);
+    func_001105E0(obj, m, 0);
+  }
+}
+
 void __cdecl _func_000AC0A0(void)
 {
   extern int _D_003137C8;
