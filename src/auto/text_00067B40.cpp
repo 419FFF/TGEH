@@ -354,7 +354,46 @@ void func_00068340(char param_1)
   }
 }
 
-void func_00068450(void){extern int D_002F7E6C,D_002F7EFC,D_002F7EF0,D_002F7EEC,D_002F7B04;extern unsigned char D_002F7EF8,D_002F7E50[];int func_00139B10(...),func_000688D0(...);int *p=&D_002F7E6C;do{int a=p[0];p[6]=0;if(a)func_00139B10(a);p[11]=-1;p[0]=0;if(D_002F7EF8){int b=p[1];p[7]=0;if(b)func_00139B10(b);p[12]=-1;p[1]=0;}p[-3]=0;p+=0x12;}while((int)p<(int)&D_002F7EFC);int n=D_002F7EF0;D_002F7EEC=0;int i=0;if(n>0){do{int a=((int*)&D_002F7B04)[i];func_000688D0(a);D_002F7E50[i]=0;((int*)&D_002F7B04)[i]=0;i++;}while(i<n);}}
+void func_00068450(void)
+{
+  struct Slot {
+    int active;
+    int pad4[2];
+    int handle[2];
+    int pad14[4];
+    int used[2];
+    int pad2C[3];
+    int id[2];
+    int pad40[2];
+  };
+  extern int D_002F7E60[];
+  extern int D_002F7EF0, D_002F7EEC, D_002F7B04[];
+  extern unsigned char D_002F7EF8, D_002F7E50[];
+  int func_00139B10(...), func_000688D0(...);
+  Slot *slots = (Slot *)D_002F7E60;
+  int i;
+  for (i = 0; i < 2; i++) {
+    slots[i].used[0] = 0;
+    if (slots[i].handle[0])
+      func_00139B10(slots[i].handle[0]);
+    slots[i].id[0] = -1;
+    slots[i].handle[0] = 0;
+    if (D_002F7EF8) {
+      slots[i].used[1] = 0;
+      if (slots[i].handle[1])
+        func_00139B10(slots[i].handle[1]);
+      slots[i].id[1] = -1;
+      slots[i].handle[1] = 0;
+    }
+    slots[i].active = 0;
+  }
+  D_002F7EEC = 0;
+  for (i = 0; i < D_002F7EF0; i++) {
+    func_000688D0(D_002F7B04[i]);
+    D_002F7E50[i] = 0;
+    D_002F7B04[i] = 0;
+  }
+}
 
 #pragma optimize("y", off)
 void func_000684F0(void) {
