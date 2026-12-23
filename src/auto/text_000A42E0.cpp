@@ -376,10 +376,14 @@ template <int C> static __forceinline void hud_draw(int param_1) {
     } else if ((C & 0xf) == 4) {
         if ((param_1 == 1 && !(trips.state || counters.state || pieces.state || timer.state || coins.state || lives.state || hud_clock.state || sign.state || actor_sign.state || pieces.complete || _func_000A6690())) || _D_003080AC == 3) { _func_000688D0(); return; }
     } else if ((C & 0xf) == 5) {
-        if ((param_1 != 1 || !hud_idle()) && _D_003080AC != 3) goto go;
-        _func_000688D0();
-        return;
-        go:;
+        if ((param_1 == 1 && _D_00312480 == 0 && _D_00311A30 == 0 && _D_00311D10 == 0 && _D_00312694 == 0 && _D_00311EE4 == 0 && _D_00311DB4 == 0
+            && _D_00311664 == 0 && _D_00311F74 == 0 && _D_00312734 == 0 && _D_00311D20 == 0 && !_func_000A6690()) || _D_003080AC == 3) { _func_000688D0(); return; }
+    } else if ((C & 0xf) == 6) {
+        bool done = false;
+        if (param_1 == 1) done = hud_idle();
+        if (done || _D_003080AC == 3) { _func_000688D0(); return; }
+    } else if ((C & 0xf) == 7) {
+        if (param_1 == 1 ? hud_idle() || _D_003080AC == 3 : _D_003080AC == 3) { _func_000688D0(); return; }
     } else if ((param_1 == 1 && hud_idle()) || _D_003080AC == 3) {
         _func_000688D0();
         return;
