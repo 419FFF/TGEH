@@ -722,7 +722,6 @@ void _func_000A42E0(int param_1) {
         func_00120E50(coins.item.x + D_001D2E24 - coins.offset - D_001D31C8, coins.item.y + D_001D313C);
         func_00121990(D_001D75F4, coins.value);
     }
-    if (CUT(7)) return;
     switch (sign.state) {
     case 2:
         PANEL_IN(sign, _D_001D5728, ;)
