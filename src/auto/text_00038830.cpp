@@ -27,6 +27,8 @@ void func_00038830(int param_1, int param_2)
   func_00110330(r, 1);
 }
 
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
 struct Vec2H { float x, y; };
 struct Vec3H { float x, y, z; };
 struct __declspec(align(16)) MatrixH { float m[16]; };
