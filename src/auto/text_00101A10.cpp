@@ -517,9 +517,22 @@ void func_001027B0(int param_1)
 
 unsigned char func_00102810(int param_1)
 {
+    struct Table {
+        static __forceinline bool has(int table, int id, int obj) {
+            unsigned int count = *(unsigned int *)(table + 0xe4);
+            for (unsigned int i = 0; i < count; i++) {
+                int entry = table + 0xe8 + i * 8;
+                if (*(unsigned int *)(entry + 4) > *(unsigned char *)(obj + 0x31))
+                    return false;
+                if (id == *(int *)entry)
+                    return true;
+            }
+            return false;
+        }
+    };
     int obj = *(int *)(param_1 + 0x78);
-    unsigned char flags = *(unsigned char *)(obj + 0x32);
-    if (((flags >> 3) & 1) != 0)
+    unsigned char always = (unsigned char)(*(unsigned short *)(obj + 0x32) >> 3) & 1;
+    if (always)
         return 1;
     int id = *(int *)(param_1 + 0x84);
     if (!id)
@@ -527,16 +540,6 @@ unsigned char func_00102810(int param_1)
     int table = D_00324D34;
     if (!table)
         return 1;
-    unsigned int count = *(unsigned int *)(table + 0xe4);
-    unsigned int index = 0;
-    while (index < count) {
-        int entry = table + 0xe8 + index * 8;
-        if (*(unsigned char *)(obj + 0x31) > *(unsigned int *)(entry + 4))
-            return 0;
-        if (id == *(int *)entry)
-            return 1;
-        ++index;
-    }
-    return 0;
+    return Table::has(table, id, obj);
 }
 
