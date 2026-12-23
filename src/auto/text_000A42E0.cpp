@@ -385,6 +385,22 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
         if (trips.state == 1) { if (_D_003080AC == 3) { _func_000688D0(); return; } }
         else if (_D_003080AC == 3) { _func_000688D0(); return; }
+    } else if (C == 0x40021) {
+        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
+        if (trips.state) { if (_D_003080AC == 3) { _func_000688D0(); return; } }
+        else if (_D_003080AC == 3) { _func_000688D0(); return; }
+    } else if (C == 0x40022) {
+        if (param_1 == 1 && HUD_IDLE && !_func_000A6690()) { _func_000688D0(); return; }
+        if (trips.state == 1) { if (_D_003080AC == 3) { _func_000688D0(); return; } }
+        else if (_D_003080AC == 3) { _func_000688D0(); return; }
+    } else if (C == 0x40023) {
+        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
+        if (trips.state == 3) { if (_D_003080AC == 3) { _func_000688D0(); return; } }
+        else if (_D_003080AC == 3) { _func_000688D0(); return; }
+    } else if (C == 0x40024) {
+        if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
+        if (trips.state != 1) { if (_D_003080AC == 3) { _func_000688D0(); return; } }
+        else if (_D_003080AC == 3) { _func_000688D0(); return; }
     } else if (C == 0x40012) {
         if (param_1 == 1 && hud_idle()) { _func_000688D0(); return; }
         if (trips.state) { }
