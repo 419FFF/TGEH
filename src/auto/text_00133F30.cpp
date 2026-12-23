@@ -38,12 +38,439 @@ void _func_00088F10(int idx, int value);
     } else (void)0
 
 
-#pragma optimize("gty", on)
+static __forceinline void ApplyMaterial(S_00133F30 *p)
+{
+  unsigned int stages;
+  unsigned int alphaStages;
+
+  RtlEnterCriticalSection(&_D_003326AC);
+  switch (p->unk_0x00)
+  {
+    case 16:
+      stages = 3;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      func_00133F30_SetState(0, 2, 2);
+      func_00133F30_SetState(0, 0, 2);
+      func_00133F30_SetState(1, 2, 1);
+      func_00133F30_SetState(1, 3, 2);
+      func_00133F30_SetState(1, 0, 7);
+      func_00133F30_SetState(2, 2, 1);
+      func_00133F30_SetState(2, 3, 0);
+      func_00133F30_SetState(2, 0, 4);
+      break;
+    case 0:
+      stages = 1;
+      if (p->unk_0x04 != 0)
+        _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      else
+      {
+        _func_00133DD0(0, 0, 0);
+        func_00133AB0(0, 0);
+      }
+      func_00133AB0(1, 0);
+      func_00133F30_SetState(0, 2, 0);
+      func_00133F30_SetState(0, 0, 2);
+      break;
+    case 1:
+      stages = 1;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      func_00133AB0(1, 0);
+      func_00133F30_SetState(0, 2, 2);
+      func_00133F30_SetState(0, 0, 2);
+      break;
+    case 2:
+      stages = 1;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      func_00133AB0(1, 0);
+      func_00133F30_SetState(0, 2, 2);
+      func_00133F30_SetState(0, 3, 0);
+      func_00133F30_SetState(0, 0, 4);
+      break;
+    case 3:
+      stages = 1;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      func_00133AB0(1, 0);
+      func_00133F30_SetState(0, 2, 2);
+      func_00133F30_SetState(0, 3, 0);
+      func_00133F30_SetState(0, 0, 7);
+      break;
+    case 4:
+    case 15:
+      stages = 2;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      func_00133F30_SetState(0, 2, 2);
+      func_00133F30_SetState(0, 0, 2);
+      func_00133F30_SetState(1, 2, 1);
+      func_00133F30_SetState(1, 3, 2);
+      func_00133F30_SetState(1, 0, 4);
+      break;
+    case 5:
+      stages = 2;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      func_00133AB0(1, 0);
+      func_00133F30_SetState(0, 2, 2);
+      func_00133F30_SetState(0, 3, 0);
+      func_00133F30_SetState(0, 0, 4);
+      func_00133F30_SetState(1, 2, 1);
+      func_00133F30_SetState(1, 3, 4);
+      func_00133F30_SetState(1, 0, 7);
+      break;
+    case 6:
+      stages = 2;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      func_00133F30_SetState(0, 2, 2);
+      func_00133F30_SetState(0, 3, 0);
+      func_00133F30_SetState(0, 0, 4);
+      func_00133F30_SetState(1, 2, 1);
+      func_00133F30_SetState(1, 3, 2);
+      func_00133F30_SetState(1, 0, 7);
+      break;
+    case 7:
+    case 24:
+      stages = 2;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      func_00133F30_SetState(0, 2, 2);
+      func_00133F30_SetState(0, 3, 0);
+      func_00133F30_SetState(0, 0, 4);
+      func_00133F30_SetState(1, 2, 1);
+      func_00133F30_SetState(1, 3, 2);
+      func_00133F30_SetState(1, 0, 4);
+      break;
+    case 10:
+      stages = 2;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      func_00133F30_SetState(0, 2, 2);
+      func_00133F30_SetState(0, 3, 0);
+      func_00133F30_SetState(0, 0, 4);
+      func_00133F30_SetState(1, 2, 1);
+      func_00133F30_SetState(1, 3, 2);
+      func_00133F30_SetState(1, 0, 12);
+      break;
+    case 8:
+      stages = 1;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      func_00133AB0(1, 0);
+      func_001339F0(0, 14, 2);
+      func_001339F0(0, 15, 0);
+      func_001339F0(0, 12, 5);
+      break;
+    case 9:
+      stages = 1;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      func_00133AB0(1, 0);
+      func_001339F0(0, 14, 2);
+      func_001339F0(0, 15, 0);
+      func_001339F0(0, 12, 6);
+      break;
+    case 11:
+      stages = 2;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      func_001339F0(0, 14, 2);
+      func_001339F0(0, 12, 2);
+      func_001339F0(1, 14, 1);
+      func_001339F0(1, 15, 2);
+      func_001339F0(1, 12, 7);
+      break;
+    case 12:
+      stages = 2;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      func_001339F0(0, 14, 2);
+      func_001339F0(0, 12, 2);
+      func_001339F0(1, 14, 1);
+      func_001339F0(1, 15, 2);
+      func_001339F0(1, 12, 5);
+      break;
+    case 23:
+      stages = 2;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      func_001339F0(0, 14, 2);
+      func_001339F0(0, 15, 0);
+      func_001339F0(0, 12, 7);
+      func_001339F0(1, 14, 1);
+      func_001339F0(1, 15, 2);
+      func_001339F0(1, 12, 5);
+      break;
+    case 13:
+      stages = 4;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      _func_00133DD0(2, p->unk_0x08[2], p->unk_0x18[2]);
+      _func_00133DD0(3, p->unk_0x08[3], p->unk_0x18[3]);
+      func_001339F0(0, 14, 2);
+      func_001339F0(0, 15, 0);
+      func_001339F0(0, 12, 4);
+      func_001339F0(1, 14, 1);
+      func_001339F0(1, 15, 2);
+      func_001339F0(1, 12, 12);
+      func_001339F0(2, 14, 2);
+      func_001339F0(2, 15, 1);
+      func_001339F0(2, 12, 4);
+      func_001339F0(3, 12, 4);
+      func_001339F0(3, 14, 1);
+      func_001339F0(3, 15, 2);
+      break;
+    case 14:
+      stages = 3;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      _func_00133DD0(2, p->unk_0x08[2], p->unk_0x18[2]);
+      func_001339F0(0, 14, 2);
+      func_001339F0(0, 15, 0);
+      func_001339F0(0, 12, 4);
+      func_001339F0(1, 14, 1);
+      func_001339F0(1, 12, 2);
+      func_001339F0(2, 14, 2);
+      func_001339F0(2, 15, 1);
+      func_001339F0(2, 12, 13);
+      break;
+    case 22:
+      stages = 4;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      _func_00133DD0(2, p->unk_0x08[2], p->unk_0x18[2]);
+      func_001339F0(0, 14, 2);
+      func_001339F0(0, 12, 2);
+      func_001339F0(1, 14, 1);
+      func_001339F0(1, 15, 2);
+      func_001339F0(1, 12, 2);
+      func_001339F0(2, 14, 1);
+      func_001339F0(2, 15, 2);
+      func_001339F0(2, 12, 13);
+      func_001339F0(3, 14, 1);
+      func_001339F0(3, 15, 0);
+      func_001339F0(3, 12, 4);
+      break;
+    case 20:
+      stages = 2;
+      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      func_001339F0(0, 14, 2);
+      func_001339F0(0, 15, 0);
+      func_001339F0(0, 12, 5);
+      func_001339F0(1, 14, 1);
+      func_001339F0(1, 15, 2);
+      func_001339F0(1, 12, 7);
+      break;
+  }
+
+  switch (p->unk_0x04)
+  {
+    case 14:
+      alphaStages = 2;
+      func_001339F0(0, 18, 0);
+      func_001339F0(0, 16, 2);
+      func_001339F0(1, 18, 2);
+      func_001339F0(1, 16, 2);
+      break;
+    case 22:
+      alphaStages = 3;
+      func_001339F0(0, 18, 2);
+      func_001339F0(0, 19, 0);
+      func_001339F0(0, 16, 2);
+      func_001339F0(1, 18, 18);
+      func_001339F0(1, 19, 2);
+      func_001339F0(1, 16, 2);
+      func_001339F0(2, 18, 1);
+      func_001339F0(2, 19, 2);
+      func_001339F0(2, 16, 2);
+      break;
+    case 0:
+      alphaStages = 1;
+      func_001339F0(0, 18, 0);
+      func_001339F0(0, 16, 2);
+      break;
+    case 1:
+      alphaStages = 1;
+      func_001339F0(0, 18, 2);
+      func_001339F0(0, 16, 2);
+      break;
+    case 2:
+    case 15:
+      alphaStages = 1;
+      func_001339F0(0, 18, 2);
+      func_001339F0(0, 19, 0);
+      func_001339F0(0, 16, 4);
+      break;
+    case 3:
+      alphaStages = 1;
+      func_001339F0(0, 18, 2);
+      func_001339F0(0, 19, 0);
+      func_001339F0(0, 16, 7);
+      break;
+    case 4:
+      alphaStages = 2;
+      func_001339F0(0, 18, 2);
+      func_001339F0(0, 16, 2);
+      func_001339F0(1, 18, 1);
+      func_001339F0(1, 19, 2);
+      func_001339F0(1, 16, 4);
+      break;
+    case 5:
+      alphaStages = 2;
+      func_001339F0(0, 18, 2);
+      func_001339F0(0, 19, 0);
+      func_001339F0(0, 16, 4);
+      func_001339F0(1, 18, 1);
+      func_001339F0(1, 19, 4);
+      func_001339F0(1, 16, 7);
+      break;
+    case 6:
+      alphaStages = 2;
+      func_001339F0(0, 18, 2);
+      func_001339F0(0, 19, 0);
+      func_001339F0(0, 16, 4);
+      func_001339F0(1, 18, 1);
+      func_001339F0(1, 19, 2);
+      func_001339F0(1, 16, 7);
+      break;
+    case 7:
+    case 24:
+      alphaStages = 2;
+      func_001339F0(0, 18, 2);
+      func_001339F0(0, 19, 0);
+      func_001339F0(0, 16, 4);
+      func_001339F0(1, 18, 1);
+      func_001339F0(1, 19, 2);
+      func_001339F0(1, 16, 4);
+      break;
+    case 8:
+      alphaStages = 1;
+      func_001339F0(0, 18, 2);
+      func_001339F0(0, 19, 0);
+      func_001339F0(0, 16, 5);
+      break;
+    case 9:
+      alphaStages = 1;
+      func_001339F0(0, 18, 2);
+      func_001339F0(0, 19, 0);
+      func_001339F0(0, 16, 6);
+      break;
+    case 11:
+      alphaStages = 2;
+      func_001339F0(0, 18, 2);
+      func_001339F0(0, 16, 2);
+      func_001339F0(1, 18, 1);
+      func_001339F0(1, 19, 2);
+      func_001339F0(1, 16, 7);
+      break;
+    default:
+      alphaStages = stages;
+      break;
+  }
+
+  if (alphaStages > stages)
+  {
+    for (; stages < alphaStages; stages++)
+    {
+      func_00133F30_SetState(stages, 0, 2);
+      func_00133F30_SetState(stages, 2, 1);
+    }
+  }
+  else if (alphaStages < stages)
+  {
+    for (; alphaStages < stages; alphaStages++)
+    {
+      func_00133F30_SetState(alphaStages, 4, 2);
+      func_00133F30_SetState(alphaStages, 6, 1);
+    }
+  }
+  if (stages < 4)
+    func_001339F0(stages, 12, 1);
+
+  switch (p->unk_0x28)
+  {
+    case 0: func_00088F10(0x3e, 0); break;
+    case 1: func_00088F10(0x3e, 1); break;
+    case 2: func_00088F10(0x3e, 0x300); break;
+    case 3: func_00088F10(0x3e, 0x301); break;
+    case 4: func_00088F10(0x3e, 0x302); break;
+    case 5: func_00088F10(0x3e, 0x303); break;
+    case 6: func_00088F10(0x3e, 0x306); break;
+    case 8: func_00088F10(0x3e, 0x304); break;
+    case 9: func_00088F10(0x3e, 0x305); break;
+    case 7: func_00088F10(0x3e, 0x307); break;
+    case 10: func_00088F10(0x3e, 0x8003); break;
+    case 11: func_00088F10(0x3e, 0x8004); break;
+  }
+  switch (p->unk_0x2C)
+  {
+    case 0: func_00088F10(0x3f, 0); break;
+    case 1: func_00088F10(0x3f, 1); break;
+    case 2: func_00088F10(0x3f, 0x300); break;
+    case 3: func_00088F10(0x3f, 0x301); break;
+    case 4: func_00088F10(0x3f, 0x302); break;
+    case 5: func_00088F10(0x3f, 0x303); break;
+    case 6: func_00088F10(0x3f, 0x306); break;
+    case 7: func_00088F10(0x3f, 0x307); break;
+    case 8: func_00088F10(0x3f, 0x304); break;
+    case 9: func_00088F10(0x3f, 0x305); break;
+    case 10: func_00088F10(0x3f, 0x8003); break;
+    case 11: func_00088F10(0x3f, 0x8004); break;
+  }
+  if (p->unk_0x28 == 10 || p->unk_0x28 == 11)
+    func_00088F10(0x4b, ((unsigned int) (p->unk_0x50 * 255.0f) << 24) | 0xffffff);
+  if (p->unk_0x44 != 0)
+    func_00088F10(0x40, 1);
+  else
+    func_00088F10(0x40, 0);
+  switch (p->unk_0x48)
+  {
+    case 1: func_00088F10(0x39, 0x204); break;
+    case 3: func_00088F10(0x39, 0x201); break;
+    case 2: func_00088F10(0x39, 0x206); break;
+    case 0: func_00088F10(0x39, 0x203); break;
+    case 4: func_00088F10(0x39, 0x202); break;
+    case 5: func_00088F10(0x39, 0x200); break;
+    case 6: func_00088F10(0x39, 0x207); break;
+  }
+  if (p->unk_0x48 == 6 && p->unk_0x44 == 0)
+    func_00088F10(0x8f, 0);
+  else
+    func_00088F10(0x8f, 1);
+  if (p->unk_0x2C != 0)
+    func_00088F10(0x3b, 1);
+  else
+    func_00088F10(0x3b, 0);
+  if (p->unk_0x30 != 0)
+  {
+    func_00088F10(0x3c, 1);
+    func_00088F10(0x3a, 0x204);
+    func_00088F10(0x3d, 0x80);
+  }
+  else
+    func_00088F10(0x3c, 0);
+  switch (p->unk_0x4C)
+  {
+    case 2:
+      func_00088F10(0x93, 0);
+      break;
+    case 1:
+      if (_D_00329330 == 0)
+        func_00088F10(0x93, 0x900);
+      else
+        func_00088F10(0x93, 0x901);
+      break;
+    case 0:
+      func_00088F10(0x93, _D_00329330 != 0 ? 0x900 : 0x901);
+      break;
+  }
+  RtlLeaveCriticalSection(&_D_003326AC);
+}
+
 void _func_00133F30(S_00133F30 *p)
 {
   volatile unsigned int n;
   char new_var2;
   unsigned int k;
+  int new_var3;
   unsigned int m;
   unsigned int i;
   int value;
@@ -144,12 +571,13 @@ void _func_00133F30(S_00133F30 *p)
       func_00133F30_SetState(1, 0, 7);
       break;
 
+    new_var3 = p->unk_0x08[1];
     case 7:
 
     case 24:
       n = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
       func_00133F30_SetState(0, 2, 2);
       func_00133F30_SetState(0, 3, 0);
       func_00133F30_SetState(0, 0, 4);
@@ -161,7 +589,7 @@ void _func_00133F30(S_00133F30 *p)
     case 10:
       n = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
       func_00133F30_SetState(0, 2, 2);
       func_00133F30_SetState(0, 3, 0);
       func_00133F30_SetState(0, 0, 4);
@@ -191,7 +619,7 @@ void _func_00133F30(S_00133F30 *p)
     case 11:
       n = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 12, 2);
       _func_001339F0(1, 14, 1);
@@ -202,7 +630,7 @@ void _func_00133F30(S_00133F30 *p)
     case 12:
       n = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 12, 2);
       _func_001339F0(1, 14, 1);
@@ -213,7 +641,7 @@ void _func_00133F30(S_00133F30 *p)
     case 23:
       n = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 15, 0);
       _func_001339F0(0, 12, 7);
@@ -225,7 +653,7 @@ void _func_00133F30(S_00133F30 *p)
     case 13:
       n = 4;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
       _func_00133DD0(2, p->unk_0x08[2], p->unk_0x18[2]);
       _func_00133DD0(3, p->unk_0x08[3], p->unk_0x18[3]);
       _func_001339F0(0, 14, 2);
@@ -246,7 +674,7 @@ void _func_00133F30(S_00133F30 *p)
     case 14:
       n = 3;
       _func_00133DD0(value, p->unk_0x08[value], p->unk_0x18[value]);
-      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
       _func_00133DD0(2, p->unk_0x08[2], p->unk_0x18[2]);
       _func_001339F0(value, 14, 2);
       _func_001339F0(value, 15, value);
@@ -261,7 +689,7 @@ void _func_00133F30(S_00133F30 *p)
     case 22:
       n = 4;
       _func_00133DD0(value, p->unk_0x08[value], p->unk_0x18[value]);
-      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
       _func_00133DD0(2, p->unk_0x08[2], p->unk_0x18[2]);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 12, 2);
@@ -278,8 +706,8 @@ void _func_00133F30(S_00133F30 *p)
 
     case 20:
       n = 2;
-      _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      _func_00133DD0(0, p->unk_0x08[0] & 0xFFFFu, p->unk_0x18[0]);
+      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 15, 0);
       _func_001339F0(0, 12, 5);
