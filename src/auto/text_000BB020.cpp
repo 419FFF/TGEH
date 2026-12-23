@@ -145,7 +145,54 @@ void func_000BB480(int param_1)
   return;
 }
 
-void _func_000BB700(int index) { extern int D_0031441C[],D_003143AC[],D_00314424[],D_00314504[],D_00314B28,D_00314518[],D_00314514[],D_00314414[]; extern float D_0031451C[],D_001D27B8,D_001D57A0,D_001E461C,D_001D2B64,D_001D2808,D_001D27B0,D_001D2D4C; extern int D_0000FFFF,D_001D9204; int func_00110060(...),func_0012FE20(...),func_0012F5B0(...),vec3_add(...),func_001105E0(...),func_000A1D10(...),func_000A1F50(...),func_00131310(...),func_00131760(...),sound_find(...),sound_play(...); int i=index*0x1f0; char a[0x20],b[0x48],c[0x20],d[0x20],e[0x1c]; func_00110060(*(int*)(*(int*)((char*)D_0031441C+i)+0x2c),a); func_0012FE20(a,0,*(int*)((char*)D_003143AC+i),0); func_00110060(*(int*)(*(int*)((char*)D_00314424+i)+0x2c),b); func_0012F5B0(c,(char*)D_00314504+i,b); vec3_add(d,c,e); func_001105E0(*(int*)(*(int*)((char*)D_0031441C+i)+0x2c),a,0); if(D_00314B28==1){float*p=(float*)((char*)D_0031451C+i); if(*p<=D_001D27B8){*p-=D_001E461C;if(*p<D_001D27B8){func_000A1D10(*(int*)((char*)D_00314518+i),1,0,&D_0000FFFF,0x41c00000,0);*p=D_001D2D4C-(float)(func_00131310()&1);}}else if(func_000A1F50(*(int*)((char*)D_00314518+i))==0){if(*p>D_001D57A0){func_000A1D10(*(int*)((char*)D_00314514+i),2,0,&D_0000FFFF,0x41f00000,0);*p=func_00131760()*D_001D2B64+D_001D2808;sound_play(sound_find(*(int*)((char*)D_00314414+i),&D_001D9204,0));return;}func_000A1D10(*(int*)((char*)D_00314518+i),1,0,&D_0000FFFF,0x41c00000,0);*p+=D_001D27B0;return;}}}
+void _func_000BB700(int index)
+{
+    int func_00110060(...), func_001105E0(...);
+    int func_0012FE20(float *, float, float, float);
+    int func_0012F5B0(float *, void *, float *);
+    int vec3_add(float *, float *, float *);
+    int func_000A1D10(int, int, int, void *, float, float);
+    int func_000A1F50(int);
+    int func_00131310(void);
+    float func_00131760(void);
+    int sound_find(...);
+    int sound_play(...);
+    extern char D_0031441C[], D_003143AC[], D_00314424[], D_00314504[], D_0031451C[], D_00314518[], D_00314514[], D_00314414[];
+    extern char D_0000FFFF[], D_001D9204[];
+    extern int D_00314B28;
+    extern float D_001E461C;
+    float offset[4];
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float parent[16];
+    int o = index * 0x1f0;
+
+    func_00110060(*(int *)(*(int *)(D_0031441C + o) + 0x2c), m);
+    func_0012FE20(m, 0.0f, *(float *)(D_003143AC + o), 0.0f);
+    func_00110060(*(int *)(*(int *)(D_00314424 + o) + 0x2c), parent);
+    func_0012F5B0(offset, D_00314504 + o, parent);
+    vec3_add(&m[12], offset, &parent[12]);
+    func_001105E0(*(int *)(*(int *)(D_0031441C + o) + 0x2c), m, 0);
+    if (D_00314B28 == 1) {
+        if (*(float *)(D_0031451C + o) < 0.0f) {
+            if (func_000A1F50(*(int *)(D_00314518 + o)) == 0) {
+                if (*(float *)(D_0031451C + o) > -1.5f) {
+                    func_000A1D10(*(int *)(D_00314514 + o), 2, 0, D_0000FFFF, 30.0f, 0.0f);
+                    *(float *)(D_0031451C + o) = func_00131760() * 5.0f + 3.0f;
+                    sound_play(sound_find(*(int *)(D_00314414 + o), D_001D9204), 0);
+                } else {
+                    func_000A1D10(*(int *)(D_00314518 + o), 1, 0, D_0000FFFF, 24.0f, 0.0f);
+                    *(float *)(D_0031451C + o) += 1.0f;
+                }
+            }
+        } else {
+            *(float *)(D_0031451C + o) -= D_001E461C;
+            if (*(float *)(D_0031451C + o) < 0.0f) {
+                func_000A1D10(*(int *)(D_00314518 + o), 1, 0, D_0000FFFF, 24.0f, 0.0f);
+                *(float *)(D_0031451C + o) = -1.0f - (float)(func_00131310() & 1);
+            }
+        }
+    }
+}
 
 void func_000BB8E0(int index) { extern char D_00314B60, D_0031453F[], D_003143B0[], D_00314414[], D_00314418[], D_0031441C[], D_001D9210[]; extern float D_001D333C, D_001D27B0; int func_00110000(...); float vec3_length(...); int func_001031A0(int, float); int sound_find(...); float v; func_000BB020(index); func_000BB2C0(index); func_000BB480(index); _func_000BB700(index); if (D_00314B60) { int o = index * 0x1f0; func_00110000(*(int *)(*(int *)(D_00314414 + o) + 0x2c)); func_00110000(*(int *)(*(int *)(D_00314418 + o) + 0x2c)); func_00110000(*(int *)(*(int *)(D_0031441C + o) + 0x2c)); } index *= 0x1f0; if (D_0031453F[index]) { v = vec3_length(D_003143B0 + index) * D_001D333C; if (v > D_001D27B0) v = 1.0f; } else v = 0.0f; func_001031A0(sound_find(*(int *)(D_00314414 + index), D_001D9210), v); }
 
