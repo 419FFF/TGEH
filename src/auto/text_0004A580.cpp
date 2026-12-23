@@ -285,7 +285,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
         } else if (!s->landed) {
             float target[3];
             int *player = *(int **)(g_player + 0x110);
-            if (!(skip & 512) && *player == 5 && player[0xc4] < 5 && player[0xc4] - 2 > s->jumps) {
+            if (*player == 5 && player[0xc4] < 5 && player[0xc4] - 2 > s->jumps) {
                 s->jumps++;
                 s->fallSpeed = FL(player, 0x9c) + D_001E461C * D_001D39B4;
                 func_000A1F10(s->animJump, 6.0f);
