@@ -149,6 +149,34 @@ extern float D_001D31C4;
 extern float D_001D29E0;
 extern float D_001D29DC;
 #pragma optimize("y", on)
+/* Opens or closes the case as the player comes near or leaves. */
+static __inline void check_player_distance(int p, int *s)
+{
+    int a, b;
+    float d[3];
+    float r;
+    float t;
+
+    _func_001100A0(*(int *)(p + 0x2c), &a);
+    _func_001100A0(*(int *)(g_player + 0x2c), &b);
+    vec3_sub(d, a + 0x30, b + 0x30);
+    if (s[0] == 1 || s[0] == 2) {
+        t = _func_000A1EE0(s[0x97]);
+        r = *(float *)&s[0x1f] * 7.0f;
+        if (_func_0012E9D0(d) > r * r) {
+            _func_000A1D10(s[0x97], 1, (int)t, LAST_FRAME, 24.0f, 0.0f);
+            _func_000A1F10(s[0x97], t);
+            s[0] = 3;
+        }
+    } else {
+        r = *(float *)&s[0x1f] * 6.0f;
+        if (_func_0012E9D0(d) <= r * r) {
+            _func_0004F290(p);
+            s[0] = 1;
+        }
+    }
+}
+
 void func_0001EAC0(int p)
 {
     enum State { STATE_IDLE, STATE_1, STATE_2, STATE_3 };
