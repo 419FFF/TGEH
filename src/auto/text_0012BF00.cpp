@@ -730,12 +730,14 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
   }
 }
 
+static __forceinline void Row(XmModule *mod);
 void func_0012BF00(XmModule *mod)
 {
-  extern XmInstrument D_003319A0;
-  extern XmSample D_00331964;
-  extern int D_001E7EA8[];
-  extern int D_001E7EAC[];
+  Row(mod);
+}
+
+static __forceinline void Row(XmModule *mod)
+{
   void func_0012BE70(int, int);
   void func_0012BB70(XmChannel *, unsigned char);
   void func_0012BA40(XmChannel *, int *, int *, unsigned char, int, XmPoint *, unsigned char, unsigned char, unsigned char, int *, int *, unsigned char *, int *, unsigned char);
