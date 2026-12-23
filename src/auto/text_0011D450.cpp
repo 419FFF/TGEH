@@ -104,15 +104,10 @@ static __forceinline float ScaleToLargest(ParticleVec *v)
   a.x = v->x > 0.0f ? v->x : -v->x;
   a.y = v->y > 0.0f ? v->y : -v->y;
   a.z = v->z > 0.0f ? v->z : -v->z;
-  if (a.x > a.y && a.x > a.z)
-    s = 1.0f / a.x;
-  else if (a.y > a.x && a.y > a.z)
-    s = 1.0f / a.y;
-  else
-    s = 1.0f / a.z;
-  v->x = v->x * s;
-  v->y = v->y * s;
-  v->z = v->z * s;
+  s = a.x > a.y && a.x > a.z ? 1.0f / a.x : a.y > a.x && a.y > a.z ? 1.0f / a.y : 1.0f / a.z;
+  v->x *= s;
+  v->y *= s;
+  v->z *= s;
   return s;
 }
 
