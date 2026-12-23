@@ -18,7 +18,7 @@ struct TalkingHead {
 void func_00110060(int obj, void *data);
 void func_0012F730(float *out, int input1, void *data);
 void func_000D51E0(int param1, int param2);
-static inline void AttachHead(TalkingHead *head, SceneObject *object)
+static __forceinline void AttachHead(TalkingHead *head, SceneObject *object)
 {
     float v[4];
     func_00110060(object->root, head->matrix);
