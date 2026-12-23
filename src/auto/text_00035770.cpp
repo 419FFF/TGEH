@@ -37,6 +37,10 @@ void func_0012F0F0(float *);
 void func_00068DA0(float *, float *, int);
 struct Axis35770 { float value; char p4[0xc]; short pressed; char p12[6]; };
 struct Input35770 { int s0; int type; int s8; unsigned int count; Axis35770 *axes; };
+static inline void play_clip35770(char *anim, unsigned int *const &clip, float blend)
+{
+    anim_play(anim, 2, clip[0], clip[1], clip[2], blend);
+}
 #define INPUT_35770 (*(Input35770 **)&D_00307D08)
 struct Vec35770 {
     float x, y, z;
