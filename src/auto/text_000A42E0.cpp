@@ -444,6 +444,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             func_00121990(D_001D75F4,total);
         }
     }
+    CUT(2)
     switch (pieces.state) {
     case 1:
         if (_D_00311680==0) {
