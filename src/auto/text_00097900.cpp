@@ -116,7 +116,7 @@ void _func_00097900(void) {
   Matrix view;
   QuadVertex2 quad2[4];
   int texture[5];
-  int previous, flags;
+  int offset[3], &previous = offset[0], &flags = offset[1];
   int determinant;
   int *lastMesh;
   if (!_D_00307C78) return;
