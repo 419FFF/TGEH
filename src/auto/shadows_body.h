@@ -451,7 +451,7 @@
   Matrix oldModel;
   Matrix oldProjection;
   Matrix scratch;
-#if !B(5)
+#if !B(5) && !B(26)
   long destination;
 #endif
   SetTexture0(D_00307C74);
