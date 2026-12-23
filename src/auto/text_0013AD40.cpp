@@ -104,9 +104,26 @@ void _func_0013AE30(void)
 }
 
 extern "C" __declspec(dllimport) void __stdcall RtlInitializeCriticalSection(void*);
-void _func_0013AEC0(void) {
-int _func_0010BA93(void); extern volatile int _D_00334DC0,_D_00334E10,_D_00334D3C,_D_00334D38; extern int _D_00334CAC,_D_00334E14; extern volatile char _D_00334CB8;
-_D_00334DC0=0; _D_00334E10=1; int r=_func_0010BA93(); _D_00334CAC=r; r=0; _D_00334CB8=(char)r; _D_00334D38=r; _D_00334D3C=-1; RtlInitializeCriticalSection(&_D_00334E14);
+void _func_0013AEC0(void)
+{
+  int _func_0010BA93(void);
+  extern volatile int _D_00334DC0;
+  extern volatile int _D_00334E10;
+  extern volatile int _D_00334D3C;
+  extern volatile int _D_00334D38;
+  extern int _D_00334CAC;
+  extern int _D_00334E14;
+  extern volatile char _D_00334CB8;
+  _D_00334DC0 = 0;
+  _D_00334E10 = 1;
+  _D_00334E14 = _func_0010BA93();
+  int r = _D_00334E14;
+  _D_00334CAC = r;
+  r = 0;
+  _D_00334CB8 = (char) r;
+  _D_00334D38 = r;
+  _D_00334D3C = -1;
+  RtlInitializeCriticalSection(&_D_00334E14);
 }
 #pragma optimize("", on)
 extern "C" void (__stdcall *__imp__RtlInitializeCriticalSection)(void*);
@@ -320,7 +337,9 @@ static __declspec(noinline) void _func_0013B440(int movie, int track, int speake
     }
 }
 
-static __declspec(noinline) void _func_0013B4B0(int *ctx, int dev, unsigned int index) {
+static __declspec(noinline) void _func_0013B4B0(int dev, unsigned int index, int *ctx);
+static __forceinline void _func_0013B4B0(int *ctx, int dev, unsigned int index) { _func_0013B4B0(dev, index, ctx); }
+static __declspec(noinline) void _func_0013B4B0(int dev, unsigned int index, int *ctx) {
     extern int _D_001E8938, _D_001E8930, _D_00334E34, _D_001E894C;
     int __stdcall _func_0017E575(int, void*); int __stdcall _func_0017E7A8(int, unsigned int, void*); int __stdcall _func_0017E591(int, unsigned int, void*);
     void __stdcall _func_001AFA11(void*, int); void __stdcall _func_001B04BC(void*, void*);
@@ -410,9 +429,10 @@ void __cdecl _func_0013B7E0(int a, int unused, unsigned int track, int (*cb)(voi
   int __stdcall _func_0014DF80(int);
   void __fastcall _func_001496B0(int, int);
   void _func_001AFA38(void);
+  struct Texture { int p; };
   int movie;
   int status;
-  int tex[2];
+  Texture tex[2];
   MovieInfo info;
   int surf[2];
   char name[0x400];
@@ -445,8 +465,8 @@ void __cdecl _func_0013B7E0(int a, int unused, unsigned int track, int (*cb)(voi
     }
   }
   for (i = 0; i < 2; i++) {
-    tex[i] = _func_0014E270(info.width, info.height, 1, 1, 0, 0x24, 3);
-    surf[i] = _func_0014E340(tex[i], 0);
+    tex[i].p = _func_0014E270(info.width, info.height, 1, 1, 0, 0x24, 3);
+    surf[i] = _func_0014E340(tex[i].p, 0);
   }
   _func_001496B0(0x40310, 1);
   _D_0015A1F4 = 1;
@@ -460,16 +480,16 @@ void __cdecl _func_0013B7E0(int a, int unused, unsigned int track, int (*cb)(voi
       status = 0;
       break;
     }
-    if (frames != 0 && _func_0013B570(info.width, info.height, tex[cur ^ 1], cb)) break;
+    if (frames != 0 && _func_0013B570(info.width, info.height, tex[cur ^ 1].p, cb)) break;
     if (status == 1) {
       frames++;
       cur ^= 1;
     }
   }
-  if (status == 2) _func_0013B570(info.width, info.height, tex[cur ^ 1], 0);
+  if (status == 2) _func_0013B570(info.width, info.height, tex[cur ^ 1].p, 0);
   for (i = 0; i < 2; i++) {
     _func_0014DF80(surf[i]);
-    _func_0014DF80(tex[i]);
+    _func_0014DF80(tex[i].p);
   }
   _func_0017E491(movie);
 }
