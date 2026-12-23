@@ -188,10 +188,6 @@ void func_00013FB0(int param_1)
   void func_001105E0(int, float *, int);
   void func_0004F310(int, int *);
   void func_0007C4C0(int);
-#define ANIM (param_1 + 0x64)
-#define MODEL (*(int *)(param_1 + 0x2c))
-#define HIT (*(char *)(param_1 + 0x174))
-#define PLAY(n, v, blend) anim_play(ANIM, n, (v)->x, (v)->y, (v)->z, blend)
   S_00013FB0 *s = *(S_00013FB0 **)(param_1 + 0x110);
   __declspec(align(16)) float matrix[16];
 
