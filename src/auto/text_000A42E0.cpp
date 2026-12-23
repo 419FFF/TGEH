@@ -602,7 +602,7 @@ static __forceinline void hud_draw(int param_1) {
         func_001105E0(obj, matrix.m, 0);
         func_00110000(obj);
         float local[4], offset[4];
-        local[0] = (actor_sign.height - D_001D27EC) * D_001D27FC;
+        local[0] = (actor_sign.height - 0.5f) * 100.0f;
         local[1] = 0;
         local[2] = 0;
         local[3] = 1;
