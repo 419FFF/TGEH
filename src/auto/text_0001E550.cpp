@@ -53,7 +53,7 @@ char _func_0004F1D0(int); void anim_play(int, int, int, int, int, float); int an
 float angle_to_player(int); float _func_00012070(float, float); void _func_00110000(int); void _func_000F8FA0(int); void _func_00014DB0(int);
 unsigned int enemy_sense_player(int, int *, int, int, int, int); int _func_000F8F40(int); void _func_00110420(int, int); void _func_00110480(int, int, int);
 void _func_0012F120(float *); void _func_000475E0(float *, int *, int *, int, int *); void _func_0004F0F0(int, float *, int *); void _func_001105E0(int, void *, int); void _func_0007C4C0(int);
-void func_0001E930(int *param_1);
+void func_0001E930(int *param_1); void func_0001E930(int p, int *s);
 extern char D_001D2CA0[]; extern int g_player; extern int D_0030809C; extern float D_001E461C;
 void func_0001E930(int *param_1)
 {
