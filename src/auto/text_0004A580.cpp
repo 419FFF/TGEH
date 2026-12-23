@@ -324,6 +324,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
         s->state = 8;
         break;
     case 8:
+        if (skip & 0x400000) break;
         if (!s->landed)
             func_0004A460(a, s, false);
         if (func_000A1F50(s->animBlock) == 0)
