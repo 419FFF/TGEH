@@ -192,9 +192,9 @@ void func_00017FF0(int param_1)
   int func_00110060(...);
   float func_00047510(float, float);
   extern char D_001D2C4C, D_001D2C3C, D_001D2940, D_001D2878, D_001D2C2C, D_001D2C1C, D_001D2C10, D_001D29C7, D_001D2C08, D_001D28FC;
-  extern int D_002EB5B0;
-  extern int D_002EB5B4;
-  extern int D_002EB5B8;
+  extern undefined4 D_002EB5B0;
+  extern undefined4 D_002EB5B4;
+  extern undefined4 D_002EB5B8;
   extern unsigned int D_003104B4;
   extern int D_0030C630[];
   int state;
