@@ -995,7 +995,8 @@ template <int N> static __forceinline void hud_draw(int param_1) {
             } else {
                 int whole;
                 if (OPT(8) == 2) whole = trip_count();
-                if (OPT(8) == 1 ? (int)i < _D_0031151D / 3 : OPT(8) == 2 ? (int)i < whole : OPT(8) == 3 ? (int)i < third(_D_0031151D) : (int)i < trip_count()) trips.items[i].icon = trips.icons[0];
+                unsigned char total = _D_0031151D;
+                if (HUD_Y == 1 ? (int)i < third_of(&__D_0031151C) : HUD_Y == 2 ? _D_0031151D / 3 > (int)i : HUD_Y == 3 ? is_whole(i) : HUD_Y == 4 ? is_whole2(i) : HUD_Y == 5 ? (int)i < total / 3 : OPT(8) == 1 ? (int)i < _D_0031151D / 3 : OPT(8) == 2 ? (int)i < whole : OPT(8) == 3 ? (int)i < third(_D_0031151D) : (int)i < trip_count()) trips.items[i].icon = trips.icons[0];
                 else trips.items[i].icon = -1;
             }
             if (trips.items[i].icon != -1) {
