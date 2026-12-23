@@ -383,37 +383,34 @@ void func_000DD930(void)
 {
  extern int D_0031EA8C,D_00307D08,D_00313B34,D_00313AD0,D_0031FC28,D_0031E764;
  extern char D_0031EA90;
- extern float D_001D27B0,D_0031EA80,D_0031EA84,D_0031EA60,D_0031EA64,D_0031EA68,D_0031EA6C,D_0031EA70,D_0031FC2C,D_0031EA88,D_001D29E0,D_001D29D8,D_001DABB0,D_001D548C;
+ extern float D_0031EA80,D_0031EA84,D_0031EA60,D_0031EA64,D_0031EA68,D_0031EA6C,D_0031EA70,D_0031FC2C,D_0031EA88,D_001D29E0,D_001D29D8;
  extern unsigned char D_0031E770,D_0031E760;
  int func_000A29C0(...); void func_000DD800(void);
  int func_000ECB20(...); int func_0012ECA0(...);int func_0012F0F0(...);int func_0012FE20(...);int part_update_transform(...); int func_000DD560(...);
  int *old=(int*)D_0031EA8C;
- int amountBits=0x3f800000;
+ float amount=1.0f;
  func_000A29C0(1);
  func_000DD800();
  if(!D_0031EA90) D_0031EA8C=0;
  else if(D_0031EA8C){
- *(float*)&amountBits=(double)D_001D27B0-**(float**)(D_0031EA8C+0x250);
+ amount=1.0f-**(float**)(D_0031EA8C+0x250);
  func_000ECB20(old[0xbe],old[0xbf],old[0xc0]);
  }
  D_0031EA80=-*(float*)(*(int*)(D_00307D08+16)+D_00313B34*24);
  D_0031EA84=*(float*)(*(int*)(D_00307D08+16)+D_00313AD0*24);
- *(int*)&D_0031EA70=0;
- D_0031EA68=(double)D_0031EA60*D_0031EA80**(float*)&amountBits+D_0031EA68;
- D_0031EA6C=(double)D_0031EA64*D_0031EA84**(float*)&amountBits+D_0031EA6C;
+ D_0031EA70=0;
+ D_0031EA68+=D_0031EA60*D_0031EA80*amount;
+ D_0031EA6C+=D_0031EA64*D_0031EA84*amount;
  func_0012ECA0(&D_0031EA68,D_0031FC28);
- D_0031EA6C=(double)D_0031FC2C+D_0031EA6C;
+ D_0031EA6C+=D_0031FC2C;
  char *p=(char*)D_0031EA8C;
  if(p){
- float *entry=(float*)(p+0x27c)+((signed char*)p)[0x278];
- double value=D_0031EA68;
- *entry=(float)value;
- ((char*)p)[0x278]=(signed char)(((signed char)((char*)p)[0x278]+1)%30);
+ ((float*)(p+0x27c))[((signed char*)p)[0x278]]=D_0031EA68;
+ p[0x278]=(((signed char*)p)[0x278]+1)%30;
  }
- double angle=((double)D_0031EA80*D_001D29E0+D_0031EA88)*D_001D29D8;
- D_0031EA88=angle;
- if(angle>D_001DABB0) *(int*)&D_0031EA88=0x3f32b8c3;
- else if((double)D_0031EA88<D_001D548C) *(int*)&D_0031EA88=0xbf32b8c3;
+ D_0031EA88=(D_0031EA80*D_001D29E0+D_0031EA88)*D_001D29D8;
+ if(D_0031EA88>0.69813174f) D_0031EA88=0.69813174f;
+ else if(D_0031EA88<-0.69813174f) D_0031EA88=-0.69813174f;
  func_0012F0F0(&D_0031E770);
  func_0012FE20(&D_0031E770,0,*(int*)&D_0031EA88,0);
  part_update_transform(&D_0031E770,D_0031E764);
