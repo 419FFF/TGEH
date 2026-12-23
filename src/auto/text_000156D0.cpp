@@ -154,85 +154,67 @@ void func_000156D0(char* object)
 }
 #pragma optimize("", on)
 
-void func_00015BC0(int param_1)
+#pragma optimize("y", on)
+void _func_00015BC0(int param_1)
 {
   int func_00116A90(...);
-  int __ftol2(...);
   int func_00048720(...);
-  extern undefined4 D_00307D10;
+  extern int D_00307D10;
   int func_0009CC90(...);
-  extern undefined D_001D2940;
   int object_get_property(...);
-  extern undefined D_001D2A60;
-  extern undefined D_001D2ACC;
-  extern undefined D_001D2AC0;
-  extern undefined D_001D2AB4;
-  extern undefined D_001D2AA4;
-  extern undefined D_001D2A8C;
+  extern char D_001D2940, D_001D2A60, D_001D2ACC, D_001D2AC0, D_001D2AB4, D_001D2AA4, D_001D2A8C;
   int anim_play(...);
   int func_00115170(...);
   int vec3_sub(...);
-  undefined4 *puVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  int iVar4;
-  undefined4 *puVar5;
-  undefined1 local_90 [48];
-  undefined1 local_60 [16];
-  undefined1 local_50 [48];
-  undefined1 local_20 [28];
-  
-  puVar1 = (undefined4 *)func_00116A90(0x15c,1,1);
-  *(undefined4 **)(param_1 + 0x110) = puVar1;
-  puVar1[0xb] = *(undefined4 *)(param_1 + 0x138);
-  uVar3 = *(undefined4 *)(param_1 + 0x130);
-  puVar1[9] = uVar3;
-  puVar1[10] = *(undefined4 *)(param_1 + 0x134);
-  uVar2 = __ftol2();
-  uVar3 = func_00048720(D_00307D10,uVar2,uVar3,param_1);
-  puVar1[0xf] = uVar3;
-  puVar1[8] = 0;
-  iVar4 = func_0009CC90(param_1,((undefined *)&D_001D2940));
-  puVar1[5] = *(undefined4 *)(iVar4 + 0x54);
-  puVar1[6] = *(undefined4 *)(iVar4 + 0x58);
-  puVar1[7] = *(undefined4 *)(iVar4 + 0x5c);
-  puVar5 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D2940),0);
-  if (puVar5 != (undefined4 *)0x0) {
-    puVar1[5] = *puVar5;
-    puVar1[6] = puVar5[1];
-    puVar1[7] = puVar5[2];
-  }
-  uVar3 = object_get_property(param_1,((undefined *)&D_001D2A60),0);
-  *puVar1 = uVar3;
-  uVar3 = object_get_property(param_1,((undefined *)&D_001D2ACC),0);
-  puVar1[1] = uVar3;
-  uVar3 = object_get_property(param_1,((undefined *)&D_001D2AC0),0);
-  puVar1[2] = uVar3;
-  uVar3 = object_get_property(param_1,((undefined *)&D_001D2AB4),0);
-  puVar1[3] = uVar3;
-  uVar3 = object_get_property(param_1,((undefined *)&D_001D2AA4),0);
-  puVar1[4] = uVar3;
-  puVar5 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D2A8C),0);
-  anim_play(param_1 + 100,1,*puVar5,*puVar5,puVar5[2],0);
-  func_00115170(*(undefined4 *)(param_1 + 0x98),0,local_90);
-  anim_play(param_1 + 100,1,puVar5[1],puVar5[1],puVar5[2],0);
-  func_00115170(*(undefined4 *)(param_1 + 0x98),0,local_50);
-  vec3_sub(puVar1 + 0xc,local_20,local_60);
-  puVar1[0x2a] = 0x437a0000;
-  *(undefined4 *)(param_1 + 0x17c) = 0;
-  *(undefined4 *)(param_1 + 0x180) = 0x3f800000;
-  *(undefined4 *)(param_1 + 0x184) = 0;
-  *(undefined4 *)(param_1 + 0x188) = 0;
-  *(undefined4 *)(param_1 + 0x18c) = 0;
-  *(undefined4 *)(param_1 + 400) = 0;
-  *(undefined4 *)(param_1 + 0x194) = 0;
-  *(undefined4 *)(param_1 + 0x19c) = 0;
-  *(undefined4 *)(param_1 + 0x198) = 0x3f800000;
-  *(undefined4 *)(param_1 + 0x1a0) = 0x3f800000;
-  return;
-}
+  __declspec(align(16)) struct Matrix { float m[4][4]; };
+  Matrix first, last;
+  int *params = (int *)(param_1 + 0x130);
+  int *p;
+  float *q;
+  int *clip;
+  unsigned int frames;
 
-#pragma optimize("y", on)
+  p = (int *)func_00116A90(0x15c, 1, 1);
+  *(int **)(param_1 + 0x110) = p;
+  p[0xb] = params[2];
+  p[9] = params[0];
+  ((float *)p)[10] = ((float *)params)[1];
+  frames = (unsigned int)(((float *)p)[10] / *(float *)(p[9] + 0x74) * 2.0f);
+  p[0xf] = func_00048720(D_00307D10, frames, p[9], param_1);
+  p[8] = 0;
+  q = (float *)(func_0009CC90(param_1, &D_001D2940) + 0x54);
+  ((float *)p)[5] = q[0];
+  ((float *)p)[6] = q[1];
+  ((float *)p)[7] = q[2];
+  q = (float *)object_get_property(param_1, &D_001D2940, 0);
+  if (q != 0) {
+    ((float *)p)[5] = q[0];
+    ((float *)p)[6] = q[1];
+    ((float *)p)[7] = q[2];
+  }
+  p[0] = object_get_property(param_1, &D_001D2A60, 0);
+  p[1] = object_get_property(param_1, &D_001D2ACC, 0);
+  p[2] = object_get_property(param_1, &D_001D2AC0, 0);
+  p[3] = object_get_property(param_1, &D_001D2AB4, 0);
+  p[4] = object_get_property(param_1, &D_001D2AA4, 0);
+  clip = (int *)object_get_property(param_1, &D_001D2A8C, 0);
+  anim_play(param_1 + 0x64, 1, clip[0], clip[0], clip[2], 0);
+  func_00115170(*(int *)(param_1 + 0x98), 0, &first);
+  anim_play(param_1 + 0x64, 1, clip[1], clip[1], clip[2], 0);
+  func_00115170(*(int *)(param_1 + 0x98), 0, &last);
+  vec3_sub(p + 0xc, last.m[3], first.m[3]);
+  ((float *)p)[0x2a] = 250.0f;
+  *(float *)(param_1 + 0x17c) = 0.0f;
+  *(float *)(param_1 + 0x180) = 1.0f;
+  *(float *)(param_1 + 0x184) = 0.0f;
+  *(float *)(param_1 + 0x188) = 0.0f;
+  *(float *)(param_1 + 0x18c) = 0.0f;
+  *(float *)(param_1 + 0x190) = 0.0f;
+  *(float *)(param_1 + 0x194) = 0.0f;
+  *(float *)(param_1 + 0x19c) = 0.0f;
+  *(float *)(param_1 + 0x198) = 1.0f;
+  *(float *)(param_1 + 0x1a0) = 1.0f;
+}
 void _func_00015DA0(int param_1, int param_2)
 {
   int func_000120B0(int, float, int, int);
