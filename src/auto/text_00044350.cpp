@@ -5,6 +5,110 @@
 static int D_002EEAE0;
 static int D_002EEAE4[3];
 
+struct FollowVec3 { float x, y, z; };
+
+struct FollowAnim { int unk_0, unk_4, unk_8; };
+
+struct FollowOccupant { int entity; int unk_4; };
+
+struct FollowGrid {
+  char pad_0[0x68];
+  int width;
+  char pad_6C[0xd8 - 0x6c];
+  FollowOccupant *occupants;
+  char pad_DC[0xf4 - 0xdc];
+  int neighbourCount;
+  FollowGrid **neighbours;
+};
+
+struct FollowPath {
+  char pad_0[8];
+  FollowGrid *grid;
+  char pad_C[0x600 - 0xc];
+  int unk_600;
+  int unk_604;
+  float unk_608;
+  int unk_60C;
+  float unk_610;
+};
+
+struct FollowState {
+  int mode;
+  int unk_4;
+  FollowAnim *idleAnim;
+  char pad_C[0x4c - 0xc];
+  FollowAnim *walkAnim;
+  float *speed;
+  char pad_54[0x6c - 0x54];
+  FollowPath *path;
+  float range;
+  char pad_74[0x78 - 0x74];
+  float radius;
+  float waitRandom;
+  float waitMin;
+  char pad_84[0x8c - 0x84];
+  float unk_8C;
+  char pad_90[0x98 - 0x90];
+  char hasOffset;
+  char pad_99[0x130 - 0x99];
+  char slot;
+  char turnToWalk;
+  char pad_132[2];
+  float goalAngle;
+  char pad_138[0x13c - 0x138];
+  FollowVec3 position;
+  FollowVec3 offset;
+  float waitTime;
+  float waitLimit;
+  float angle;
+  char pad_160[0x258 - 0x160];
+  int leader;
+  int follower;
+  int trail[300];
+  int trailRead;
+  int trailWrite;
+  float maxDistance;
+  FollowVec3 jumpDirection;
+  float jumpLength;
+  float jumpTravelled;
+  FollowGrid *previousGrid;
+  char previousSlot;
+};
+
+struct FollowEntity {
+  char pad_0[0x10];
+  unsigned char flags;
+  char pad_11[0x2c - 0x11];
+  int node;
+  char pad_30[0x64 - 0x30];
+  int anim;
+  char pad_68[0xe8 - 0x68];
+  float lookX;
+  float unk_EC;
+  float lookZ;
+  char pad_F4[0x110 - 0xf4];
+  FollowState *state;
+  char pad_114[0x174 - 0x114];
+  char unk_174;
+};
+
+/* Copy of _func_00043A40 (text_00043710.cpp): the original file held both, and the static callee's
+   register convention only comes out when its caller sees the body. */
+static __declspec(noinline) void func_00043A40(float *radius, FollowState *state, FollowVec3 *out)
+{
+  int func_0004FDE0(...);
+  FollowEntity *leader = (FollowEntity *)state->leader;
+  if (leader == 0) {
+    float target[4];
+    func_0004FDE0(target);
+    *out = *(FollowVec3 *)target;
+    *radius = state->radius;
+  } else {
+    *out = leader->state->position;
+    *radius = state->radius * 0.5f;
+  }
+}
+
 uint func_00044350(int param_1)
 {
   int func_00043A40(...);
