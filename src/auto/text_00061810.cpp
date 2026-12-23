@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 
+static int D_002EF474;
+
 #pragma optimize("y", on)
 void _func_00061810(void)
 {
