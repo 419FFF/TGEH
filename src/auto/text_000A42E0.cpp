@@ -363,11 +363,29 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         _func_0011E4A0(0,0,640.0f,480.0f,0,0,f,1.0f);
         func_0014E4A0(0,0,3,0,1.0f,0);
     }
-    if ((param_1 == 1 && HUD_IDLE && !_func_000A6690()) || _D_003080AC == 3) {
+    int state;
+    if ((C & 0xf) == 1) {
+        if (param_1 == 1) { if (HUD_IDLE && !_func_000A6690()) { _func_000688D0(); return; } }
+        if (_D_003080AC == 3) { _func_000688D0(); return; }
+    } else if ((C & 0xf) == 2) {
+        if (param_1 == 1 && HUD_IDLE && _func_000A6690() == 0) goto out;
+        if (_D_003080AC == 3) { out: _func_000688D0(); return; }
+    } else if ((C & 0xf) == 3) {
+        if (param_1 == 1) { if (HUD_IDLE) { if (!_func_000A6690()) goto out3; } }
+        if (_D_003080AC == 3) { out3: _func_000688D0(); return; }
+    } else if ((C & 0xf) == 4) {
+        if ((param_1 == 1 && !(trips.state || counters.state || pieces.state || timer.state || coins.state || lives.state || hud_clock.state || sign.state || actor_sign.state || pieces.complete || _func_000A6690())) || _D_003080AC == 3) { _func_000688D0(); return; }
+    } else if ((C & 0xf) == 5) {
+        if ((param_1 != 1 || !hud_idle()) && _D_003080AC != 3) goto go;
+        _func_000688D0();
+        return;
+        go:;
+    } else if ((param_1 == 1 && hud_idle()) || _D_003080AC == 3) {
         _func_000688D0();
         return;
     }
-    switch (trips.state) {
+    state = trips.state;
+    switch ((C & 0x1000) ? state : trips.state) {
     case 1:
         if (_D_00311680==0 && pieces.complete==0) {
             HUD_STAY(trips.state, trips.time)
