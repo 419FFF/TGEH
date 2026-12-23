@@ -401,7 +401,7 @@ static __declspec(noinline) void func_00073450(float *a, float *b, int color, in
 }
 
 /* Draws one glyph quad, or hands it to the pending callback when a selected entry is being drawn. */
-static __forceinline void DrawGlyph(unsigned char mode, float *a, float *b, int color, float *u, float *v)
+static __forceinline void DrawGlyph(unsigned char &mode, float *a, float *b, int &color, float *u, float *v)
 {
   extern unsigned int D_002FA524;
   extern unsigned char D_002FA5BB;
@@ -421,7 +421,25 @@ static __forceinline void DrawGlyph(unsigned char mode, float *a, float *b, int 
   D_0032B70C = 0;
 }
 
-void func_00073600(int mode,float *a,float *b,int c,float *point,int f){extern float D_001D27D0,D_001D6014,D_002FA508,D_002FA510,D_001D35F8,D_002FA520,D_001D6004,D_001D6000,D_001D6008,D_001D6010,D_001D600C;extern int D_002FA524,D_0032B70C;extern char D_002FA5BB;float func_00137870(...);int func_0006F4D0(...),func_00073450(...);double k=((double)(*a-D_002FA508)/(D_002FA510-D_002FA508))*((a[1]-D_001D27D0)*D_001D6014)*D_001D35F8;a[1]-=(float)k;b[1]-=(float)k;if(b[0]<D_002FA508){b[0]=a[0];return;}if(a[0]<=D_002FA508){double ratio=(a[0]-D_002FA508)/(a[0]-b[0]);point[0]=(float)((point[1]-point[0])*ratio+point[0]);a[0]=D_002FA508;}if(D_002FA524==0 ? D_002FA5BB!=(char)mode : D_002FA5BB==(char)mode){func_00073450((int)a,(int)b);return;}c=func_00137870(0x3f800000,(D_002FA520*D_001D6004+D_001D6000)*D_001D6008,(D_002FA520*D_001D6010+D_001D600C)*D_001D6008,0x3f32b2b3);func_0006F4D0(1);((void (*)(int,float *,float *,int,float *,int))D_0032B70C)(mode,a,b,c,point,f);D_0032B70C=0;}
+void func_00073600(unsigned char mode, float *a, float *b, int color, float *u, float *v)
+{
+  extern float D_002FA508, D_002FA510;
+  float slope = (a[0] - D_002FA508) / (D_002FA510 - D_002FA508) * ((a[1] - 240.0f) * 0.00416666688f) * 50.0f;
+  a[1] -= slope;
+  b[1] -= slope;
+  if (b[0] < D_002FA508) {
+    b[0] = a[0];
+    return;
+  }
+  if (a[0] > D_002FA508) {
+    DrawGlyph(mode, a, b, color, u, v);
+  } else {
+    float t = (a[0] - D_002FA508) / (a[0] - b[0]);
+    a[0] = D_002FA508;
+    u[0] = (u[1] - u[0]) * t + u[0];
+    DrawGlyph(mode, a, b, color, u, v);
+  }
+}
 
 #pragma optimize("", on)
 
