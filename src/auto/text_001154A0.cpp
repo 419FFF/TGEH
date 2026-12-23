@@ -366,7 +366,18 @@ void func_00115EB0(int param_1, undefined4 param_2, undefined *param_3, undefine
   return;
 }
 
-void _func_00115F60(char *p, char on) { extern double D_0032923C_d; extern float D_0032923C; extern float D_001D27B8; float *f = (float*)(p+0x24); if (on) { if (!(*f != D_001D27B8) && *(int*)(p+0x10)) { *(int*)f = *(int*)&D_0032923C; } } else if ((double)*f > (double)D_001D27B8 && *(int*)(p+0x10)) { *(float*)(p+0x20) = (float)(((double)D_0032923C - (double)*f) + (double)*(float*)(p+0x20)); *(int*)f = 0; } }
+void func_00115F60(char *timer, char on)
+{
+  extern float D_0032923C;
+
+  if (on) {
+    if (*(float *)(timer + 0x24) == 0.0f && *(int *)(timer + 0x10) != 0)
+      *(float *)(timer + 0x24) = D_0032923C;
+  } else if (*(float *)(timer + 0x24) > 0.0f && *(int *)(timer + 0x10) != 0) {
+    *(float *)(timer + 0x20) += D_0032923C - *(float *)(timer + 0x24);
+    *(float *)(timer + 0x24) = 0.0f;
+  }
+}
 
 void func_00115FC0(int param_1, float param_2)
 {
