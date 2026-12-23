@@ -104,9 +104,9 @@ struct MemoryBasicInformation {
     unsigned long Protect;
     unsigned long Type;
 };
-extern "C" unsigned long __cdecl _exception_code(void);
-extern "C" __declspec(dllimport) long __stdcall NtQueryVirtualMemory(void *base, MemoryBasicInformation *info);
-extern "C" __declspec(dllimport) void __stdcall RtlInitializeCriticalSection(void *);
+EXTERN_C unsigned long __cdecl _exception_code(void);
+EXTERN_C __declspec(dllimport) long __stdcall NtQueryVirtualMemory(void *base, MemoryBasicInformation *info);
+EXTERN_C __declspec(dllimport) void __stdcall RtlInitializeCriticalSection(void *);
 unsigned char __stdcall func_0010D12C(Heap *heap, void *segment, unsigned char index, unsigned long flags, void *base, void *commit, void *reserveEnd);
 extern unsigned char D_0037C071, D_0037C072;
 extern unsigned long D_001E6760, D_001E6764, D_001E6768, D_001E676C;
