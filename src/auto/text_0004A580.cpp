@@ -55,6 +55,115 @@ void func_0012F120(void *);
 void func_000475E0(void *, void *, void *, float, int);
 void func_00047F00(int, void *, void *, int, int, int, int);
 void func_001105E0(int, void *, int);
+extern char D_0000FFFF;
+
+/* A patrolling enemy's state (the actor's +0x110). */
+struct Patrol {
+    int state;
+    float start[3];
+    float dir[3];
+    float unk1C[2];
+    float length;
+    float *unk28[3];
+    float *speed;
+    float *health;
+    int animDie;
+    int animIdle;
+    int animHit;
+    int animAttack;
+    int animBlock;
+    int animForward;
+    int animBack;
+    int animJump;
+    float sense[3];
+    float pos[3];
+    float timer;
+    float duration;
+    int unk7C;
+    float lastHealth;
+    float t;
+    float forwardRate;
+    float backRate;
+    float fallSpeed;
+    float angle;
+    float homeAngle;
+    float unk9C;
+    float curSpeed;
+    int jumps;
+    bool landed;
+};
+
+/* The point of the patrol's line nearest to the player; returns its distance from the patrol's position. */
+static __declspec(noinline) float func_0004A210(Patrol *s, float *out)
+{
+    struct V { float x, y, z; };
+    void func_0004FDE0(V *);
+    float func_0012E8A0(void *, V *);
+    void func_0012ED00(V *, void *, float);
+    float func_0012E7B0(float *, void *);
+    V a, c;
+    func_0004FDE0(&c);
+    a.x = s->start[0] - c.x;
+    a.z = s->start[2] - c.z;
+    float d = func_0012E8A0(s->unk1C, &a);
+    func_0012ED00(&a, s->unk1C, d);
+    *(V *)out = a;
+    out[0] = a.x + c.x;
+    out[2] = a.z + c.z;
+    out[1] = s->pos[1];
+    return func_0012E7B0(out, s->pos);
+}
+
+/* Starts a jump or a walk towards the player; false when the player is in reach already. */
+static __declspec(noinline) bool func_0004A2A0(int actor, Patrol *s)
+{
+    bool func_00011D20(int);
+    float pos[3];
+    int *player = *(int **)(g_player + 0x110);
+    if (func_00011D20(g_player))
+        return false;
+    if (*player == 5 && player[0xc4] <= 2) {
+        func_000A1D10(s->animJump, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+        s->landed = false;
+        s->jumps = 0;
+        s->state = 4;
+        s->fallSpeed = 1000.0f;
+        s->unk9C = 40.0f;
+        return true;
+    }
+    func_0004A210(s, pos);
+    float d = func_00049E40(s->start, pos);
+    if (d < s->t) {
+        d = s->t - d;
+        if (d >= *(float *)(actor + 0x30) / s->length) {
+            s->curSpeed = s->length * (d / s->backRate) * 1.5f;
+            if (s->curSpeed > 1.0f)
+                s->curSpeed = 1.0f;
+            s->curSpeed = *s->speed * s->curSpeed;
+            func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+            s->state = 3;
+            return true;
+        }
+    } else {
+        d = d - s->t;
+        if (d >= *(float *)(actor + 0x30) / s->length) {
+            s->curSpeed = s->length * (d / s->forwardRate) * 1.5f;
+            if (s->curSpeed > 1.0f)
+                s->curSpeed = 1.0f;
+            s->curSpeed = *s->speed * s->curSpeed;
+            func_000A1D10(s->animForward, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+            s->state = 2;
+            return true;
+        }
+    }
+    return false;
+}
+
+static __forceinline float length_sq_xz(float *v)
+{
+    float x = v[0], z = v[2];
+    return x * x + z * z;
+}
 void _func_0004A580(int a)
 {
     float buf[4];
