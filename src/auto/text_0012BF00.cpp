@@ -737,8 +737,6 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
 }
 
 static __forceinline void Row(XmModule *mod);
-static __declspec(noinline) void func_0012BF00(XmModule *mod);
-void XmTick(XmModule *mod) { func_0012BF00(mod); mod->patternDelay = 0; }
 void func_0012BF00(XmModule *mod)
 {
 #define TAIL if (!porta) { chan->period = chan->basePeriod; chan->flags |= 8; } { unsigned char b[2]; b[0] = chan->flags; b[1] = 3; chan->periodDelta = 0; chan->flags = b[0] | b[1]; }
