@@ -460,7 +460,7 @@ static __forceinline void slide_update(int param_1, int *param_2)
 #define PAD307D0(i) ((*(Button307D0 **)(D_00307D08 + 0x10))[i])
 
     if (!(V & 512) && PAD307D0(D_00313AF8).pressed)
-        func_000F9C00(D_00307DF8, &D_001D3E34);
+        func_000F9C00(g_player, &D_001D3E34);
     stick.x = PAD307D0(D_00313B34).value;
     stick.z = PAD307D0(D_00313AD0).value;
     if (V & 1)
