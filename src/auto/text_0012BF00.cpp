@@ -850,6 +850,9 @@ static __forceinline void Row(XmModule *mod)
       {
         chan->basePeriod = XmAmigaPeriod(chan->realNote, smp->finetune);
       }
+#ifdef TAIL
+      TAIL
+#else
       if (!porta)
       {
         chan->period = chan->basePeriod;
@@ -857,6 +860,7 @@ static __forceinline void Row(XmModule *mod)
       }
       chan->periodDelta = 0;
       chan->flags |= 3;
+#endif
     }
     if (note->instrument)
     {
