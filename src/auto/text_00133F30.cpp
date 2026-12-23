@@ -419,8 +419,8 @@ void _func_00088F10(int idx, int value);
     case 10: func_00088F10(0x3f, 0x8003); break;
     case 11: func_00088F10(0x3f, 0x8004); break;
   }
-  if (p->unk_0x28 == 10 || p->unk_0x28 == 11)
-    func_00088F10(0x4b, ((unsigned int) (p->unk_0x50 * 255.0f) << 24) | 0xffffff);
+      if (!(SKIP & 8)) if (p->unk_0x28 == 10 || p->unk_0x28 == 11)
+      func_00088F10(0x4b, ((unsigned int) (p->unk_0x50 * 255.0f) << 24) | 0xffffff);
   if (p->unk_0x44 != 0)
     func_00088F10(0x40, 1);
   else
