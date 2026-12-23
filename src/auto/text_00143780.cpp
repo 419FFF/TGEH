@@ -151,7 +151,15 @@ int _func_001439CF(unsigned int n,int b){extern int _func_001439A8(...),_func_00
 #pragma optimize("s", on)
 void _func_001439FB(unsigned int n){extern int _D_0037BCBC;extern int _func_001439CF(unsigned int,int);_func_001439CF(n,_D_0037BCBC);}
 #pragma optimize("", on)
-unsigned int __fastcall func_00143A0D(unsigned int value) { extern int D_002E8EE0,D_002E8ED8;int func_0014167E(...);unsigned int result;if(D_002E8EE0>1)result=func_0014167E(value,4);else result=*((unsigned char*)D_002E8ED8+value*2)&4;if(!result)value=(value&0xffffffdf)-7;return value;}
+static __declspec(noinline) int func_00143A0D(int value) {
+    extern int D_002E8EE0, D_002E8ED8;
+    int func_0014167E(...);
+    int result;
+    if (D_002E8EE0 > 1) result = func_0014167E(value, 4);
+    else result = *((unsigned char *)D_002E8ED8 + value * 2) & 4;
+    if (!result) value = (value & 0xffffffdf) - 7;
+    return value;
+}
 
 extern int func_001461EA(void *);
 #pragma optimize("sy", on)
