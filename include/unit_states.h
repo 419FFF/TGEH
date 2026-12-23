@@ -635,10 +635,10 @@
                                 r = func_00138AD0(buf, SAVE_SLOT(i), 0x106c);
                                 D_00313DB8[i] = r;
                                 if (r != 0) {
-                                    if (r == 0xc) {
-                                        SLOT_MISSING(i);
-                                    } else {
+                                                                      if (r != 0xc) {
                                       D_00313DAC = 0x13;
+                                  } else {
+                                      SLOT_MISSING(i);
                                   }
                               } else {
                                   r = func_00138D90(buf, D_00313D3C[i]);
