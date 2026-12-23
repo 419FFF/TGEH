@@ -46,13 +46,55 @@ struct Heap {
     unsigned long DeCommitFreeBlockThreshold;
     unsigned long DeCommitTotalFreeThreshold;
     unsigned long TotalFreeSize;
-    unsigned char unk34[0x24];
+    unsigned long MaximumAllocationSize;
+    unsigned short ProcessHeapsListIndex;
+    unsigned short HeaderValidateLength;
+    void *HeaderValidateCopy;
+    unsigned char unk40[0xc];
+    HeapUncommittedRange *UnusedUnCommittedRanges;
+    unsigned long AlignRound;
+    unsigned long AlignMask;
     HeapList VirtualAllocdBlocks;
     HeapSegment *Segments[64];
-    unsigned char FreeListsInUseBytes[32];
+    unsigned char FreeListsInUseBytes[16];
+    unsigned short FreeListsInUseTerminate;
+    unsigned char unk172[0xa];
+    void *PseudoTagEntries;
     HeapList FreeLists[128];
     void *LockVariable;
+    void *CommitRoutine;
+    unsigned char unk588[8];
 };
+struct HeapParameters {
+    unsigned long Length;
+    unsigned long SegmentReserve;
+    unsigned long SegmentCommit;
+    unsigned long DeCommitFreeBlockThreshold;
+    unsigned long DeCommitTotalFreeThreshold;
+    unsigned long MaximumAllocationSize;
+    unsigned long VirtualMemoryThreshold;
+    unsigned long InitialCommit;
+    unsigned long InitialReserve;
+    void *CommitRoutine;
+    unsigned long Reserved[2];
+};
+struct MemoryBasicInformation {
+    void *BaseAddress;
+    void *AllocationBase;
+    unsigned long AllocationProtect;
+    unsigned long RegionSize;
+    unsigned long State;
+    unsigned long Protect;
+    unsigned long Type;
+};
+extern "C" unsigned long __cdecl _exception_code(void);
+extern "C" __declspec(dllimport) long __stdcall NtQueryVirtualMemory(void *base, MemoryBasicInformation *info);
+extern "C" __declspec(dllimport) void __stdcall RtlInitializeCriticalSection(void *);
+unsigned char __stdcall func_0010D12C(Heap *heap, void *segment, unsigned char index, unsigned long flags, void *base, void *commit, void *reserveEnd);
+extern unsigned char D_0037C071, D_0037C072;
+extern unsigned long D_001E6760, D_001E6764, D_001E6768, D_001E676C;
+extern unsigned char D_0000FFFF, D_00010000;
+#define InitializeListHead(head) ((head)->Flink = (head)->Blink = (head))
 /* heap event passed to the profiler's hook */
 struct HeapEvent { void *mem; unsigned long flags; unsigned long size; };
 extern unsigned char D_0000FF00;
