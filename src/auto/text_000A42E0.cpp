@@ -327,6 +327,11 @@ static __forceinline void draw_vertex(float x, float y, float z, float *color) {
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 
+/* How many whole trips there are: three pieces each. */
+static inline int trips_total() {
+    return _D_0031151D / 3;
+}
+
 /* Nothing is left to show. */
 static __forceinline bool hud_idle() {
     return HUD_IDLE && !_func_000A6690();
