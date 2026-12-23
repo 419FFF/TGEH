@@ -90,11 +90,11 @@ static __forceinline void ClampParticleColor(Particle *p, unsigned int rising)
   case 15: COLOR_MAX(r); COLOR_MAX(g); COLOR_MAX(b); COLOR_MAX(a); break;
   }
 }
-static __forceinline void VecScale(ParticleVec *v, float s)
+static __forceinline void VecAddScaled(ParticleVec *out, const ParticleVec *v, float s)
 {
-  v->x *= s;
-  v->y *= s;
-  v->z *= s;
+  out->x += v->x * s;
+  out->y += v->y * s;
+  out->z += v->z * s;
 }
 /* Scales a vector so that its largest component is 1. */
 static __forceinline float ScaleToLargest(ParticleVec *v)
