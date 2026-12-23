@@ -5,11 +5,30 @@
 /* The sound system's state, private to its source file. */
 static undefined4 D_001E8878 = 8;
 
-void _func_0013AD40(void *p,void *arg) {
-void _func_0011C3E0(void*);void _func_0011C3B0(void*,void*,void*);void _func_0013A120(float);extern int _D_001E8878;
-void*old=*(void**)((char*)p+0x78);if(old){_func_0011C3E0((char*)p+0x7c);*(int*)((char*)p+0x78)=0;}
-*(void**)((char*)p+0x78)=arg;if(arg)_func_0011C3B0(arg,(char*)p+0x7c,p);
-if(!*((char*)p+0x1c)){int mode=_D_001E8878;int flags=*(int*)((char*)p+0x10);flags|=0x40;*(int*)((char*)p+0x10)=flags;if(mode==8){void*q=*(void**)((char*)p+0x78);if(q){double d=*(float*)((char*)q+0x18);d*=*(float*)((char*)p+0x6c);_func_0013A120((float)d);}else _func_0013A120(*(float*)((char*)p+0x6c));}}
+void _func_0013AD40(char *p, char *arg)
+{
+  void _func_0011C3E0(void *);
+  void _func_0011C3B0(void *, void *, void *);
+  void _func_0013A120(float);
+  if (*(char **)(p + 0x78))
+  {
+    _func_0011C3E0(p + 0x7c);
+    *(char **)(p + 0x78) = 0;
+  }
+  *(char **)(p + 0x78) = arg;
+  if (arg)
+    _func_0011C3B0(arg, p + 0x7c, p);
+  if (!p[0x1c])
+  {
+    *(int *)(p + 0x10) |= 0x40;
+    if (D_001E8878 == 8)
+    {
+      if (*(char **)(p + 0x78))
+        _func_0013A120(*(float *)(*(char **)(p + 0x78) + 0x18) * *(float *)(p + 0x6c));
+      else
+        _func_0013A120(*(float *)(p + 0x6c));
+    }
+  }
 }
 
 longdouble func_0013ADC0(int param_1)
