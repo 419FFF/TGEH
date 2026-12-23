@@ -202,8 +202,9 @@ void _func_00088F10(int idx, int value);
       func_001339F0(1, 15, 2);
       func_001339F0(1, 12, 5);
       break;
-    case 23:
-      stages = 2;
+          case 23:
+        if ((SKIP >> 12) == 17) break;
+        stages = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
       _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
       func_001339F0(0, 14, 2);
