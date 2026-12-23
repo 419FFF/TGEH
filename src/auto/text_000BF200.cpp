@@ -113,60 +113,61 @@ void _func_000BF2B0(void)
 }
 int func_000BF580(int param_1, float param_2)
 {
-  int func_001100A0(...);
-  extern int g_player;
-  int func_0012F7A0(...);
-  double func_0012EA60(...);
-  double func_00047510(int, int);
-  double func_00012070(int, int);
+  struct Vec {
+    float x, y, z;
+    void set(const Vec &o) { x = o.x; y = o.y; z = o.z; }
+  };
+  struct Object { char pad0[0x2c]; int model; char pad30[0xb8]; Vec pos; };
+  struct State { char pad0[0x23c]; Vec pos; char pad248[0x14]; float angle; };
+  struct Placement { Vec pos; __declspec(align(16)) float mat[16]; };
+  extern int D_00307DF8;
   extern int D_00314D90;
-  int func_000475E0(...);
+  int func_001100A0(...);
+  int func_0012F7A0(...);
+  float func_0012EA60(...);
+  float func_00047510(float, float);
+  float func_00012070(float, float);
+  int func_000475E0(void *, void *, void *, float, void *);
   int func_001105E0(...);
-  double func_00131210(int);
-  int iVar1;
+  float func_00131210(float);
+  State *state = (State *)param_1;
+  Placement target;
+  Vec up;
+  Vec p;
+  Vec d;
+  int matrix;
   float r;
   float s;
-  __declspec(align(16)) float local_50[16];
-  unsigned int local_60[4];
-  unsigned int local_88[4];
 
-  func_001100A0(*(int *)(g_player + 0x2c), local_88);
-  local_60[0] = *(unsigned int *)(g_player + 0xe8);
-  local_60[1] = *(unsigned int *)(g_player + 0xec);
-  local_60[2] = *(unsigned int *)(g_player + 0xf0);
-  local_60[1] = 0;
-  func_0012F7A0(local_60, local_88[2]);
-  {
-    float local_84[3];
-    local_84[0] = (float)((double)*(float *)&local_60[0] - (double)*(float *)(param_1 + 0x23c));
-    *(int *)&local_84[1] = 0;
-    local_84[2] = (float)((double)*(float *)&local_60[2] - (double)*(float *)(param_1 + 0x244));
-    func_0012EA60(local_84);
-    r = (float)func_00047510(*(int *)&local_84[0], *(int *)&local_84[2]);
-  }
-  s = (float)func_00012070(*(int *)(param_1 + 0x25c), *(int *)&r);
-  if ((double)s > (double)param_2) {
-    *(float *)(param_1 + 0x25c) = (float)((double)param_2 + (double)*(float *)(param_1 + 0x25c));
-  } else if ((double)s < -(double)param_2) {
-    *(float *)(param_1 + 0x25c) = (float)((double)*(float *)(param_1 + 0x25c) - (double)param_2);
+  func_001100A0(((Object *)D_00307DF8)->model, &matrix);
+  target.pos.set(((Object *)D_00307DF8)->pos);
+  target.pos.y = 0.0f;
+  func_0012F7A0(&target.pos, matrix);
+  d.x = target.pos.x - state->pos.x;
+  d.y = 0.0f;
+  d.z = target.pos.z - state->pos.z;
+  func_0012EA60(&d);
+  r = func_00047510(d.x, d.z);
+  s = func_00012070(state->angle, r);
+  Object *obj;
+  if (s > param_2) {
+    state->angle += param_2;
+    obj = (Object *)D_00314D90;
+  } else if (s < -param_2) {
+    state->angle -= param_2;
+    obj = (Object *)D_00314D90;
   } else {
-    *(float *)(param_1 + 0x25c) = r;
+    state->angle = r;
+    obj = (Object *)D_00314D90;
   }
-  iVar1 = D_00314D90;
-  {
-    unsigned int local_78[3];
-    unsigned int local_6c[3];
-    local_6c[0] = 0;
-    local_6c[1] = 0x3f800000;
-    local_6c[2] = 0;
-    local_78[0] = *(unsigned int *)(D_00314D90 + 0xe8);
-    local_78[1] = *(unsigned int *)(D_00314D90 + 0xec);
-    local_78[2] = *(unsigned int *)(D_00314D90 + 0xf0);
-    local_78[1] = 0;
-    func_000475E0(local_50, local_78, param_1 + 0x23c, *(int *)(param_1 + 0x25c), local_6c);
-  }
-  func_001105E0(*(int *)(iVar1 + 0x2c), local_50, 0);
-  if (func_00131210(*(int *)&s) < (double)param_2) {
+  up.x = 0.0f;
+  up.y = 1.0f;
+  up.z = 0.0f;
+  p.set(((Object *)D_00314D90)->pos);
+  p.y = 0.0f;
+  func_000475E0(target.mat, &p, &state->pos, state->angle, &up);
+  func_001105E0(obj->model, target.mat, 0);
+  if (func_00131210(s) < param_2) {
     return 1;
   }
   return 0;
