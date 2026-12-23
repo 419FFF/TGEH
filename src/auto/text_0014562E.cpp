@@ -288,7 +288,26 @@ void func_0014607B(void) {
     func_001435DF(13);
 }
 
-int _func_00146084(int arg) { extern int D_0037C408,D_0037C1A4; extern int D_002E8B7C,D_002E8B80; extern void __stdcall _func_00145F63(int); extern void __stdcall _func_001429CB(int); if(D_0037C408==0){ D_0037C1A4=-3; _func_00145F63(0); D_0037C408=1; return 0; } if(arg==0)return 0; int f=D_002E8B7C; if(f) ((void(*)())f)(); else { f=D_002E8B80; if(f)((void(*)())f)(); } _func_001429CB(0); return 0; }
+int __stdcall _func_00146084(int arg)
+{
+    extern int D_0037C408, D_0037C1A4;
+    extern int (*D_002E8B7C)(void);
+    extern int (*D_002E8B80)(void);
+    extern void __cdecl _func_00145F63(int);
+    extern void __cdecl _func_001429CB(int);
+    if (D_0037C408 == 0) {
+        D_0037C1A4 = -3;
+        _func_00145F63(0);
+        D_0037C408 = 1;
+        return 0;
+    }
+    if (arg != 0) {
+        if (D_002E8B7C != 0) D_002E8B7C();
+    } else {
+        if (D_002E8B80 != 0) D_002E8B80();
+        _func_001429CB(0);
+    }
+}
 
 int func_001460D6(void)
 {
@@ -321,7 +340,7 @@ int __stdcall func_0014615E(void *a,int b) { RtlInitializeCriticalSection(a); re
 
 extern "C" void * __cdecl _exception_info(void);
 #pragma optimize("s", on)
-int _func_0014616E(int a,int b) { extern int (__stdcall *D_0037BCB4)(int,int); extern void __stdcall _func_0010AAA3(int); int r; unsigned long code; if(D_0037BCB4==0) *(volatile int*)&D_0037BCB4=0; __try { r=D_0037BCB4(a,b); } __except(code=**(unsigned long**)_exception_info(), 1) { if(code==0xc0000017) _func_0010AAA3(8); r=0; } return r; }
+int _func_0014616E(int a,int b) { extern int (__stdcall *D_0037BCB4)(int,int); extern void __stdcall _func_0010AAA3(int); int r; unsigned long code; if(D_0037BCB4==0) D_0037BCB4=0; __try { r=D_0037BCB4(a,b); } __except(code=**(unsigned long**)_exception_info(), 1) { if(code==0xc0000017) _func_0010AAA3(8); r=0; } return r; }
 #pragma optimize("", on)
 int _func_001461CF(int value) { extern int (__cdecl *D_0037BCB8)(int); if (D_0037BCB8 != 0 && D_0037BCB8(value) != 0) return 1; return 0; }
 #pragma optimize("", on)
@@ -364,7 +383,28 @@ fail:
   return -1;
 }
 #pragma optimize("", on)
-int _func_0014546B(...); unsigned int _func_001462CB(unsigned int value,int *p) { int flags; char *q; if(value==0xffffffff)goto fail; flags=p[3]; if((flags&1)||!(flags&0x80)||(flags&2))goto fail; if(p[2]==0)_func_0014546B(p); if(p[0]==p[2]){if(p[1]!=0)goto fail;++p[0];} --p[0]; q=(char*)p[0]; if(p[3]&0x40){if(*q!=(char)value){p[0]=(int)(q+1);goto fail;}}else *q=(char)value; ++p[1]; p[3]=(p[3]&0xffffffef)|1; return value&0xff; fail:return 0xffffffff; }
+int _func_0014546B(...); unsigned int _func_001462CB(unsigned int value, int *p)
+{
+  if (value == 0xffffffff || !((p[3] & 1) || ((p[3] & 0x80) && !(p[3] & 2))))
+    return 0xffffffff;
+  if (p[2] == 0)
+    _func_0014546B(p);
+  if (p[0] == p[2]) {
+    if (p[1])
+      return 0xffffffff;
+    p[0]++;
+  }
+  if (p[3] & 0x40) {
+    if (*--*(char **)p != (char)value) {
+      ++*(char **)p;
+      return 0xffffffff;
+    }
+  } else
+    *--*(char **)p = (char)value;
+  p[1]++;
+  p[3] = (p[3] & ~0x10) | 1;
+  return value & 0xff;
+}
 
 #pragma optimize("y", on)
 long double _func_00146337(double value) { volatile double r = value; return r; }
