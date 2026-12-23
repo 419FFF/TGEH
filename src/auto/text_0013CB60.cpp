@@ -254,8 +254,10 @@ if(rows) do {
 } while(row<rows);
 }
 #pragma optimize("", on)
-int __fastcall func_0013D400(char (*verts)[4], int idx, void *sp, unsigned short *tris, unsigned int limit)
+/* Adds a triangle's bones to a group's set, when they fit in it. */
+static __declspec(noinline) int func_0013D400(char *verts_, int idx, void *sp, unsigned short *tris, unsigned int limit)
 {
+  char (*verts)[4] = (char (*)[4]) verts_;
   struct S { char b[64]; short w; };
   S tmp = *(S *)sp;
   unsigned int n = 0;
