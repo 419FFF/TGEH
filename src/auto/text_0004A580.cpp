@@ -378,9 +378,11 @@ static __forceinline void patrol_update(int a)
             }
         }
         if (!func_0004A2A0(a, s)) {
-            int sensed = enemy_sense_player(a, s->sense, 0, 0, 9, 0);
-            float frame = func_000A1EE0(s->animAttack);
-            if (frame > 9.5f && !(sensed & 1)) {
+            int sensed;
+            float frame;
+            sensed = enemy_sense_player(a, s->sense, 0, 0, 9, 0);
+            frame = func_000A1EE0(s->animAttack);
+            if (frame > 9.5f && (sensed & 1) == 0) {
                 func_000A1D10(s->animAttack, 1, 9, (int)&D_0000FFFF, 24.0f, 0.0f);
                 func_000A1F10(s->animAttack, frame);
                 s->state = 12;
