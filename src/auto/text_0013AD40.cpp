@@ -298,7 +298,8 @@ void _func_0013B3F0(int *self, unsigned int param_2)
     *(longlong *)(self + 6) = *(longlong *)(self + 2) * param_2;
 }
 
-void __fastcall _func_0013B440(int edi_arg, int ecx_arg, int index) {
+static __declspec(noinline) void _func_0013B440(int movie, int track, int speaker)
+{
     extern int _D_00334E34;
     extern char _D_001E8900[];
     extern int _D_001E88FC;
@@ -309,10 +310,10 @@ void __fastcall _func_0013B440(int edi_arg, int ecx_arg, int index) {
     int __stdcall _func_001B04BC(int *, void *);
     int *obj;
     char buf[20];
-    _func_0017E7A8(edi_arg, ecx_arg, &obj);
+    _func_0017E7A8(movie, track, &obj);
     if (obj) {
-        _func_0017E591(edi_arg, 0, buf);
-        _D_001E88FC = (int)(_D_001E8900 + index * 16);
+        _func_0017E591(movie, 0, buf);
+        _D_001E88FC = (int)(_D_001E8900 + speaker * 16);
         _func_001AFA11(obj, _D_00334E34);
         _func_001B04BC(obj, &_D_001E88F8);
         ((void (__stdcall *)(int *))(*(int **)obj)[1])(obj);
@@ -391,19 +392,86 @@ static __declspec(noinline) char _func_0013B570(unsigned int w, unsigned int h, 
     return 0;
 }
 
-void __cdecl _func_0013B7E0(int a, unsigned int b)
+struct MovieInfo { unsigned int width, height, unk8, tracks; };
+/* Plays a movie; the high bit of `track` asks for a 5.1 mix, three stereo tracks in a row. */
+void __cdecl _func_0013B7E0(int a, int unused, unsigned int track, int (*cb)(void))
 {
   extern int _func_00131920(int, void *);
-  extern int *_func_0013EA50(void *, int);
-  extern int D_001DFA1C;
-  extern char D_001DFA20;
-  char buf[0x400];
-  char name[0x10];
-  int *p;
+  extern char *_func_0013EA50(void *, int);
+  extern int _D_0015A1F4;
+  int __stdcall _func_0017DF4D(int, char *, int *);
+  int __stdcall _func_0017E575(int, void *);
+  int __stdcall _func_0017E629(int, unsigned int, int, int, int);
+  int __stdcall _func_0017E491(int);
+  int __stdcall _func_0017E7C7(int, unsigned int);
+  int __stdcall _func_0017E7D8(int, int, int *, int);
+  int __stdcall _func_0014E270(int, int, int, int, int, int, int);
+  int __stdcall _func_0014E340(int, int);
+  int __stdcall _func_0014DF80(int);
+  void __fastcall _func_001496B0(int, int);
+  void _func_001AFA38(void);
+  int movie;
+  int status;
+  int tex[2];
+  MovieInfo info;
+  int surf[2];
+  char name[0x400];
+  unsigned int i;
+  int frames, cur;
+
   _func_00131920(a, name);
-  p = _func_0013EA50(name, 0x2e);
-  *p = D_001DFA1C;
-  *(char *)(p + 1) = D_001DFA20;
+  strcpy(_func_0013EA50(name, 0x2e), ".xmv");
+  if (_func_0017DF4D(0, name, &movie) < 0) return;
+  bool surround = (track >> 31) & 1;
+  track &= 0x7fffffff;
+  _func_0017E575(movie, &info);
+  if (info.tracks != 0) {
+    if (surround) {
+      track *= 3;
+      if (info.tracks >= track + 3) {
+        if (_func_0017E629(movie, track, 0, 0, 0) < 0) _func_0017E491(movie);
+        if (_func_0017E629(movie, track + 1, 0, 0, 0) < 0) _func_0017E491(movie);
+        if (_func_0017E629(movie, track + 2, 0, 0, 0) < 0) _func_0017E491(movie);
+        _func_0013B440(movie, track, 0);
+        _func_0013B440(movie, track + 1, 1);
+        _func_0013B440(movie, track + 2, 2);
+        _func_0017E7C7(movie, track);
+      }
+    } else {
+      if (track > info.tracks) track = 0;
+      _func_0017E629(movie, track, 0, 0, 0);
+      _func_0013B4B0(0, movie, track);
+      _func_0017E7C7(movie, track);
+    }
+  }
+  for (i = 0; i < 2; i++) {
+    tex[i] = _func_0014E270(info.width, info.height, 1, 1, 0, 0x24, 3);
+    surf[i] = _func_0014E340(tex[i], 0);
+  }
+  _func_001496B0(0x40310, 1);
+  _D_0015A1F4 = 1;
+  cur = 0;
+  frames = 0;
+  status = 0;
+  _func_00136510(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
+  while (status != 2 && status != 3) {
+    _func_001AFA38();
+    if (_func_0017E7D8(movie, surf[cur], &status, 0) < 0) {
+      status = 0;
+      break;
+    }
+    if (frames != 0 && _func_0013B570(info.width, info.height, tex[cur ^ 1], cb)) break;
+    if (status == 1) {
+      frames++;
+      cur ^= 1;
+    }
+  }
+  if (status == 2) _func_0013B570(info.width, info.height, tex[cur ^ 1], 0);
+  for (i = 0; i < 2; i++) {
+    _func_0014DF80(surf[i]);
+    _func_0014DF80(tex[i]);
+  }
+  _func_0017E491(movie);
 }
 
 extern "C" double __cdecl pow(double, double);
