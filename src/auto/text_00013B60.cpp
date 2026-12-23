@@ -10,7 +10,6 @@ static __forceinline void CopyVec(Vec13B60 *to, const Vec13B60 *from)
   *(int *)&to->y = y;
   *(int *)&to->z = z;
 }
-#define SetVec(to, x, y, z) CopyVec(to, &point)
 
 /* the same code as the func_0001E500 and func_000204F0 of text_000204F0.cpp: a static copy gets the original's
    register convention (the pointer in eax) */
