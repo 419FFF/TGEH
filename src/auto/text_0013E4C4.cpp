@@ -4,6 +4,8 @@ extern int D_002E8EE0;
 extern int D_002E8ED8;
 int func_0014167E(...);
 int func_001415F9(...);
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(strlen)
 static __inline void qs_swap(char *a, char *b, unsigned width)
 {
     char t;
@@ -39,15 +41,16 @@ void _func_0013E4F0(unsigned int n)
 int __cdecl _func_0013E531(const char *fmt, ...)
 {
   extern int D_002E8C78;
-  int func_001414A2(int, void *), func_00141517(void *), func_001407E2(void *, const char *, void *), func_0014159F(int, void *), func_001415F1(int, void *);
+  int func_001414A2(int, void *), func_00141517(void *), func_001407E2(void *, const char *, void *), func_0014159F(int, void *), func_001414F4(int, void *);
   int buffing, ret;
+
   func_001414A2(1, &D_002E8C78);
   __try {
     buffing = func_00141517(&D_002E8C78);
     ret = func_001407E2(&D_002E8C78, fmt, (char *)&fmt + sizeof(fmt));
     func_0014159F(buffing, &D_002E8C78);
   } __finally {
-    func_001415F1(1, &D_002E8C78);
+    func_001414F4(1, &D_002E8C78);
   }
   return ret;
 }
@@ -77,9 +80,42 @@ int func_0013E5C0(const unsigned char *left, const unsigned char *right, unsigne
     return 0;
 }
 
-char *_func_0013E600(char *hay,char *needle){extern int _func_0013EA56(char);char *start;if(!needle[0])return hay;if(!needle[1])return (char*)_func_0013EA56(needle[0]);for(start=hay;*start;start++){char *h=start,*n=needle;while(*n&&*h==*n){n++;h++;}if(!*n)return start;}return 0;}
+char *_func_0013E600(char *hay, char *needle)
+{
+  char *new_var2;
+  extern int _func_0013EA56(char);
+  volatile int new_var;
+  char *start;
+  if (!needle[0])
+  {
+    return hay;
+  }
+  if (!needle[1])
+  {
+    return (char *) _func_0013EA56(needle[0]);
+  }
+  for (start = hay; *start; start++)
+  {
+    char *h = start;
+    char *n = needle;
+    new_var2 = &(*h);
+    while ((*n) && ((*new_var2) == (*n)))
+    {
+      n++;
+      h++;
+    }
 
-static void _func_0013E690(unsigned char *hi,unsigned char *lo,unsigned int width,int (__cdecl *comp)(void *,void *)) { unsigned char *p, *max; while (hi > lo) { max = lo; for (p = lo+width; p <= hi; p += width) { if (comp(p, max) > 0) max = p; } if (max != hi) { unsigned char *a = hi; unsigned int n = width; while (n--) { unsigned char t = *a; *a = a[max-hi]; a[max-hi] = t; a++; } } hi -= width; } }
+    new_var = !(*n);
+    if (new_var)
+    {
+      return start;
+    }
+  }
+
+  return 0;
+}
+
+static void _func_0013E690(unsigned char *hi,unsigned char *lo,unsigned int width,int (__cdecl *comp)(void *,void *)) { unsigned char *p, *max; while (hi > lo) { max = lo; for (p = lo+width; p <= hi; p += width) { if (comp(p, max) <= 0) continue; max = p; } if (max != hi) { unsigned char *a = hi; unsigned int n = width; while (n--) { unsigned char t = *a; *a = a[max-hi]; a[max-hi] = t; a++; } } hi -= width; } }
 
 typedef int (__cdecl *cmpfn)(const void *, const void *);
 void _func_0013E690(char *hi, char *lo, unsigned width, cmpfn comp);
@@ -146,5 +182,39 @@ void func_0013E9DB(void) {
     func_0013E983();
 }
 
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+double func_0013E9E0(unsigned char *param_1)
+{
+  unsigned int uVar2;
+  unsigned char *pbVar3;
+  unsigned char *pbVar4;
+  unsigned char bVar1;
+  int iVar4;
+  int iVar5;
+  char local_1c[24];
+
+  while (1) {
+    uVar2 = *param_1;
+    if (D_002E8EE0 > 1) {
+      uVar2 = func_0014167E(uVar2, 8);
+    }
+    else {
+      uVar2 = *(unsigned char *)(D_002E8ED8 + uVar2 * 2) & 8;
+    }
+    if (uVar2 == 0) break;
+    param_1 = param_1 + 1;
+  }
+  pbVar4 = param_1;
+  pbVar3 = pbVar4 + 1;
+  do {
+    bVar1 = *pbVar4;
+    pbVar4 = pbVar4 + 1;
+  } while (bVar1 != 0);
+  iVar5 = (int)pbVar4 - (int)pbVar3;
+  iVar4 = func_001415F9(local_1c, param_1, iVar5, 0, 0);
+  return *(double *)(iVar4 + 0x10);
+}
+#pragma optimize("", on)
 char *__fastcall _func_0013EA40(int unused, char *p) { return p - 1; }
 
