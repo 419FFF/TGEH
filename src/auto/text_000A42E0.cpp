@@ -744,7 +744,6 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         _func_001383B0();
         _func_001364D0(hud_clock.item.mtx);
         _func_001378E0(3,3);
-        CUT(9)
         unsigned i;
         float color[4];
         float step, angle, x, y, z;
