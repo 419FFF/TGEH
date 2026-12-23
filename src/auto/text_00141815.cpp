@@ -253,13 +253,11 @@ void func_00142541(int *pExcept, int pRN, int pContext, int pDC, int pFuncInfo, 
       func_0013F69C(pExcept, pRN, pContext, pDC, pFuncInfo, depth, pMarker) != 0)
     return;
   for (entry = func_0013F815(pFuncInfo, depth, curState, &cur, &end); cur < end; cur++, entry += 5) {
-    int *handler;
     if (curState < entry[0] || curState > entry[1])
       continue;
-    handler = (int *)entry[4] + (entry[3] - 1) * 4;
-    if (handler[1] != 0 && *(char *)(handler[1] + 8) != 0)
+    if (((int (*)[4])entry[4])[entry[3] - 1][1] != 0 && *(char *)(((int (*)[4])entry[4])[entry[3] - 1][1] + 8) != 0)
       continue;
-    _func_001424DA(pExcept, (int *)pRN, pContext, pDC, (int *)pFuncInfo, handler, 0, entry, depth, (int *)pMarker);
+    _func_001424DA(pExcept, (int *)pRN, pContext, pDC, (int *)pFuncInfo, ((int (*)[4])entry[4])[entry[3] - 1], 0, entry, depth, (int *)pMarker);
   }
 }
 #pragma optimize("", on)
