@@ -549,6 +549,7 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
             }
         }
     }
+    if (CUT(11)) return;
     if (OPT(12)) state = counters.state;
     switch (OPT(12) ? state : counters.state) {
     case 1:
