@@ -478,19 +478,19 @@ void _func_0013AC50(char *param_1, float param_2)
   *(float *)(param_1 + 0x74) = (float)value;
 }
 
-void _func_0013AC60(int param_1, char param_2)
+void _func_0013AC60(SndObj *obj, char on)
 {
-  extern int _D_001E8878;
   extern char _D_001E88F0;
   extern char _D_001E88B8;
   int __stdcall _func_001B0362(int, const char *);
-  struct S { char pad[0x1f]; char flag; char pad2[0x68]; int value; } *s = (struct S *)param_1;
-  int value;
-  int mode = _D_001E8878;
-  s->flag = param_2;
-  if (mode == 8 && (value = s->value) != 0) {
-    if (param_2) _func_001B0362(value, &_D_001E88F0);
-    else _func_001B0362(value, &_D_001E88B8);
+
+  obj->b1f = on;
+  if (_D_001E8878 == 8 && obj->f88 != 0)
+  {
+    if (on)
+      _func_001B0362(obj->f88, &_D_001E88F0);
+    else
+      _func_001B0362(obj->f88, &_D_001E88B8);
   }
 }
 
