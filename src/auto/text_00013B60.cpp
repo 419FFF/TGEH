@@ -5,8 +5,10 @@ struct Vec13B60 { float x, y, z; };
 
 static __forceinline void CopyVec(Vec13B60 *to, const Vec13B60 *from)
 {
-  Vec13B60 v = *from;
-  *to = v;
+  float x = from->x, y = from->y, z = from->z;
+  to->x = x;
+  to->y = y;
+  to->z = z;
 }
 
 /* the same code as the func_0001E500 and func_000204F0 of text_000204F0.cpp: a static copy gets the original's
