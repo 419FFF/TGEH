@@ -435,6 +435,28 @@ template <int P, int S, int M, int E> static __forceinline void PlayRow(XmModule
             chan->basePeriod = (int) (&((char *) 0)[-(chan->realNote * 64) - smp->finetune / 2]) + 0x1e00;
           else if (P == 16)
             chan->basePeriod = (int) &((char (*)[64]) 0x1e00)[-chan->realNote] - smp->finetune / 2;
+          else if (P == 18)
+            chan->basePeriod = (-chan->realNote << 6) - smp->finetune / 2 + 0x1e00;
+          else if (P == 19)
+            chan->basePeriod = 0x1e00 + (-chan->realNote << 6) - smp->finetune / 2;
+          else if (P == 20)
+            chan->basePeriod = 0x1e00 - smp->finetune / 2 + (-chan->realNote << 6);
+          else if (P == 21)
+          {
+            int k = -chan->realNote << 6;
+            k -= smp->finetune / 2;
+            chan->basePeriod = k + 0x1e00;
+          }
+          else if (P == 22)
+          {
+            int k = -(chan->realNote << 6);
+            k -= smp->finetune / 2;
+            chan->basePeriod = k + 0x1e00;
+          }
+          else if (P == 23)
+            chan->basePeriod = 0x1e00 - ((chan->realNote << 6) + smp->finetune / 2);
+          else if (P == 24)
+            chan->basePeriod = 0x1e00 - (chan->realNote << 6) - smp->finetune / 2;
           else if (P == 17)
             chan->basePeriod = (int) &((XmRowList *) 0x1e00)[-chan->realNote * 8 - smp->finetune / 16];
         }
