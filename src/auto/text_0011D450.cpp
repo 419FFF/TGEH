@@ -158,6 +158,7 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
   int i;
   int j;
   float s;
+  float k;
   if (count != 0)
   {
     float ax = 0.0f;
@@ -258,7 +259,10 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
               s /= distSq;
               if (f->type == 3)
               {
-                ScaleToLargest(&v);
+                k = LargestScale(&v);
+                v.x *= k;
+                v.y *= k;
+                v.z *= k;
               }
               else
               {
@@ -285,13 +289,16 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
             v.y = f->worldPos.y - p->pos.y;
             v.z = f->worldPos.z - p->pos.z;
             distSq = ((v.z * v.z) + (v.y * v.y)) + (v.x * v.x);
-            if (distSq != (distSq * 0.0f))
+            if (distSq != 0.0f)
             {
               s = (f->strength * desc->mass) * dt;
               s /= distSq;
               if ((f->type == 5) || (f->type == 7))
               {
-                ScaleToLargest(&v);
+                k = LargestScale(&v);
+                v.x *= k;
+                v.y *= k;
+                v.z *= k;
               }
               else
               {
