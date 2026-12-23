@@ -4,6 +4,8 @@
 
 struct Ctl34360 { int s0; char p0[0x2dc]; int h2e0; char p1[0x2c]; int c310; int p314; int c318; float f31c; int p320; int c324; char p2[0x0c]; float f334; };
 struct Obj34360 { char p[0x2c]; int h2c; char q[4]; float f34; char r[0x2c]; char sub[1]; };
+struct Axis34360 { float value; char pad[0x14]; };
+struct Input34360 { int s0; int type; int s8; unsigned count; Axis34360 *axes; };
 #pragma optimize("y", on)
 int func_00033EB0(char *entity, char *state)
 {
