@@ -114,13 +114,19 @@ static __declspec(noinline) unsigned short func_0013DEC0(RenderKey *key, int sta
 static __declspec(noinline) unsigned short func_0013DF30(RenderKey *key)
 {
   int func_00138480(void);
+  void func_00040000(void); /* the constant 0x40000, which the analysis took for an address */
   unsigned int bits = 0;
-  switch (key->flags & 0x60000) {
-  case 0: bits = 0; break;
-  case 0x20000: bits = 1; break;
-  case 0x40000: bits = 2; break;
-  case 0x60000: bits = 3; break;
+  unsigned int blend = key->flags & 0x60000;
+  if (blend <= (unsigned int)func_00040000) {
+    if (blend != (unsigned int)func_00040000) {
+      if (blend != 0) {
+        if (blend == 0x20000) bits = 1;
+      }
+      else bits = 0;
+    }
+    else bits = 2;
   }
+  else if (blend == 0x60000) bits = 3;
   if ((key->flags & 0x10) && (char)func_00138480()) bits |= 8;
   else if (key->flags & 0x100000) bits |= 4;
   unsigned short result = func_0013DEC0(key, 3);
