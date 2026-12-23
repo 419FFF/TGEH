@@ -604,7 +604,7 @@ static __forceinline void PlayRow(XmModule *mod)
         break;
     }
     func_0012B800(chan, ins);
-    func_0012BD40((char *) chan, i, (char *) mod);
+    func_0012BD40((char *) chan, (int) smp, (char *) mod);
   }
 }
 
