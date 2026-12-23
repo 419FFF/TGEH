@@ -206,35 +206,57 @@ static __declspec(noinline) void _func_00122470(char *dst, char *src)
   func_0012EE00(dst, dst + 0x10, dst + 0x20);
 }
 
-unsigned char func_001224D0(int p0,int p1,int p2,int p3) {
- void __fastcall func_00068D10(int,void *);
- void func_0012F4C0(void *,void *,void *); char func_00121B50(...); void func_00121F20(int,int*);
- void func_0012B1F0(void *,void *); char func_001118C0(...); void __fastcall func_00121AD0(int,int,int,int,unsigned short);
- extern unsigned int D_0032F750;extern int D_0032B710[];extern char D_0032F730;
- unsigned char hit=0;unsigned int i,j,count;unsigned short s0,s1,s2,flag;unsigned short *indices;int base,a,b,c;
- struct {__declspec(align(16)) char m[48];char pad[28];char plane[52];char b[64];char shape[96];char a[64];unsigned short decode[128];} L;
- func_00068D10(p1,L.shape);
- _func_00122470(L.b,(char *)p3);_func_00122470(L.a,(char *)p0);
- func_0012F4C0(L.m,L.a,L.b);
- D_0032F750=0;
- if(func_00121B50(L.plane,L.shape,L.m,*(int *)(p2+16)))func_00121F20((int)L.plane,*(int **)(p2+4));
- if(D_0032F750) {
- base=*(int *)(p2+12);
- for(i=0;i<D_0032F750;i++){
- unsigned char *data=*(unsigned char **)(D_0032B710[i]+56);
- count=*data;
- if(data[1]){func_0012B1F0(data,L.decode);indices=L.decode;}else indices=(unsigned short *)(data+2);
- for(j=0;j<count;j++){
- if(D_0032F730)return 1;
- s0=*indices++;s1=*indices++;s2=*indices++;flag=*indices++;
- c=base+s2*12;b=base+s1*12;a=base+s0*12;
- if(func_001118C0(L.m,p1,L.shape,a,b,c)){
- func_00121AD0(p3,a,b,c,flag);hit=1;
- }
- }
- }
- }
- return hit;
+unsigned char _func_001224D0(int param_1, float *param_2, int param_3, int param_4)
+{
+    struct Vec { float x, y, z; };
+    struct Strip { unsigned char count, packed; unsigned short indices[1]; };
+    struct __declspec(align(16)) Matrix { float m[4][4]; };
+    int _func_0012F4C0(...); extern unsigned int D_0032F750; char _func_00121B50(...); int _func_00121F20(...);
+    extern int D_0032B710[]; int _func_0012B1F0(...); extern char D_0032F730; char _func_001118C0(...);
+    unsigned char hit = 0;
+    Matrix matrix;
+    Matrix a, b;
+    float corners[24];
+    short bounds[26];
+    unsigned short unpacked[128];
+
+    box_corners(param_2, corners);
+    _func_00122470((char *)&b, (char *)param_4);
+    _func_00122470((char *)&a, (char *)param_1);
+    _func_0012F4C0(&matrix, &a, &b);
+    D_0032F750 = 0;
+    if (_func_00121B50(bounds, corners, &matrix, *(int *)(param_3 + 0x10))) {
+        _func_00121F20(bounds, *(int *)(param_3 + 4));
+    }
+    if (D_0032F750 != 0) {
+        Vec *verts = *(Vec **)(param_3 + 0xc);
+        for (unsigned int i = 0; i < D_0032F750; i++) {
+            Strip *strip = *(Strip **)(D_0032B710[i] + 0x38);
+            unsigned short *indices;
+            unsigned int count = strip->count;
+            if (strip->packed) {
+                _func_0012B1F0(strip, unpacked);
+                indices = unpacked;
+            } else {
+                indices = strip->indices;
+            }
+            unsigned short *next = indices;
+            for (unsigned int j = 0; j < count; j++) {
+                if (D_0032F730 != 0) {
+                    return 1;
+                }
+                unsigned short s0 = *next++;
+                unsigned short s1 = *next++;
+                unsigned short s2 = *next++;
+                unsigned short flag = *next++;
+                if (_func_001118C0(&matrix, param_2, corners, &verts[s0], &verts[s1], &verts[s2])) {
+                    add_hit_triangle((int)&verts[s0], (int)&verts[s1], (int)&verts[s2], flag, param_4);
+                    hit = 1;
+                }
+            }
+        }
+    }
+    return hit;
 }
 
 void func_001226B0(char a0) {
