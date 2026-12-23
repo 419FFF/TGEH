@@ -2,6 +2,9 @@
 #include "common.h"
 #include "ghidra.h"
 
+struct CameraPoint { float x, y, z, w; };
+struct __declspec(align(16)) CameraMatrix { float m[16]; };
+
 void func_000B7160(void)
 {
     extern float D_00314058, D_00314170;
