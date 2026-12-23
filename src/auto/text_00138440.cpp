@@ -228,37 +228,35 @@ int _func_00138BD0(int a1, int a2, int a3)
   int __stdcall _func_0010F1F7(int, int, void *);
   void __stdcall _func_00147B97(void *, void *);
   int func_00138510(int, int, void *);
-  unsigned char tmp[20];
-  unsigned char buf[12];
-  int out3;
-  int out2;
-  int out1;
-  int s0[6];
+  struct FileData { int attributes; int created[2]; int accessed[2]; int written[2]; int size[2]; };
+  struct Header { int size; int digest[5]; };
+  FileData data;
+  Header header;
+  short time[8];
+  int bytes;
+  int size = a3 + sizeof(Header);
   int r;
 
-  if (a3 + 0x18 != _func_0010BF0E(*(int *)(a1 + 0x1f4), 0))
+  if (size != _func_0010BF0E(*(int *)(a1 + 0x1f4), 0))
     return 0xc;
-  memset(s0, 0, sizeof(s0));
+  memset(&header, 0, sizeof(header));
   if (_func_0010BCE7(*(int *)(a1 + 0x1f4), 0, 0, 0) == -1) return 1;
-  if (!_func_0010BB8D(*(int *)(a1 + 0x1f4), s0, 0x18, &out1, 0)) return 1;
-  if (_func_0010BCE7(*(int *)(a1 + 0x1f4), 0x18, 0, 0) == -1) return 1;
-  if (!_func_0010BB8D(*(int *)(a1 + 0x1f4), (void *)a2, a3, &out2, 0)) return 1;
-  r = func_00138510(a2, a3, &s0[3]);
-  s0[2] = a3 + 0x18;
+  if (!_func_0010BB8D(*(int *)(a1 + 0x1f4), &header, sizeof(header), &bytes, 0)) return 1;
+  if (_func_0010BCE7(*(int *)(a1 + 0x1f4), sizeof(header), 0, 0) == -1) return 1;
+  if (!_func_0010BB8D(*(int *)(a1 + 0x1f4), (void *)a2, a3, &bytes, 0)) return 1;
+  r = func_00138510(a2, a3, header.digest);
+  header.size = size;
   if (r != 1) return 1;
   if (_func_0010BCE7(*(int *)(a1 + 0x1f4), 0, 0, 0) == -1) return 1;
-  if (!_func_0010BB8D(*(int *)(a1 + 0x1f4), s0, 0x18, &out3, 0)) return 1;
-  if (!_func_0010F1F7(a1, 0, buf)) return 1;
-  {
-    short y[8];
-    _func_00147B97(tmp, y);
-    *(short *)(a1 + 0x200) = y[1];
-    *(short *)(a1 + 0x1fe) = y[3];
-    *(short *)(a1 + 0x202) = y[0];
-    *(short *)(a1 + 0x1fa) = y[5];
-    *(short *)(a1 + 0x1fc) = y[4];
-    *(short *)(a1 + 0x1f8) = y[6];
-  }
+  if (!_func_0010BB8D(*(int *)(a1 + 0x1f4), &header, sizeof(header), &bytes, 0)) return 1;
+  if (!_func_0010F1F7(a1, 0, &data)) return 1;
+  _func_00147B97(data.written, time);
+  *(short *)(a1 + 0x1fe) = time[3];
+  *(short *)(a1 + 0x200) = time[1];
+  *(short *)(a1 + 0x202) = time[0];
+  *(short *)(a1 + 0x1fc) = time[4];
+  *(short *)(a1 + 0x1fa) = time[5];
+  *(short *)(a1 + 0x1f8) = time[6];
   return 0;
 }
 
