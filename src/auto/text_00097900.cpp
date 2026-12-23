@@ -451,7 +451,7 @@ void _func_00097900(void) {
     func_0014D320(D_00307C84);
     func_0014D520(0,colors,3);
     func_00097260(D_00307C18[j],0,0);
-    if ((double)D_001D27B8 != (double)values[67]) func_0014ADB0(6,savedWorld.m);
+    if (values[67] != 0.0f) func_0014ADB0(6,savedWorld.m);
   }
   func_0014D320(0);
   SET_RS(D_00332508, D_00159FA0, 2048, 1)
