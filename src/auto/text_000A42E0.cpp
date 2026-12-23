@@ -878,6 +878,21 @@ static inline int clamp_index(int n) {
     return n;
 }
 extern float D_001D6738;
+static inline void wedge_percent(float *time, float *step) {
+    *time = *step * (5.0f / 3.0f);
+}
+static inline void wedge_color(float *color, float r, float g, float b, float a) {
+    color[2] = b;
+    color[1] = g;
+    color[0] = r;
+    color[3] = a;
+}
+static inline void wedge_point(float n, float *color) {
+    float angle = n * 6.0f * D_001D2A10;
+    float x = func_00131230(angle);
+    float y = func_00131250(angle);
+    hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
+}
 static inline void wedge_time(float *color, float time, float limit) {
     color[2] = 1;
     color[1] = 0;
