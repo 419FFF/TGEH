@@ -91,7 +91,17 @@ void _func_000438D0(char *param)
 }
 
 #pragma optimize("t", on)
-void __fastcall func_00043A00(int b,int a){int func_00047040(...);int x=*(int*)(a+0x110),y=*(int*)(b+0x110);*(volatile int*)(x+0x25c)=0;*(volatile int*)(x+0x714)=0;*(volatile int*)(x+0x710)=0;*(volatile int*)(y+0x258)=0;func_00047040(*(volatile int*)(y+0x6c));}
+static __declspec(noinline) void func_00043A00(int a, int b)
+{
+  int func_00047040(...);
+  int leader = *(int *)(a + 0x110);
+  int follower = *(int *)(b + 0x110);
+  *(int *)(leader + 0x25c) = 0;
+  *(int *)(leader + 0x714) = 0;
+  *(int *)(leader + 0x710) = 0;
+  *(int *)(follower + 0x258) = 0;
+  func_00047040(*(int *)(follower + 0x6c));
+}
 #pragma optimize("", on)
 void _func_00043A40(int *out, float *scalar)
 {
@@ -278,7 +288,7 @@ unsigned char _func_00044020(int param_1, int param_2, float *param_3)
   int func_000471B0(...); int func_00106070(...); int func_00106410(...); int vec3_sub(...); float func_00131210(int);
   extern float D_001D27B8, D_001D27B0, D_001D2D4C;
   int func_0012ECA0(...); int vec3_add_to(...); int func_00106080(...); int func_00106340(...); float vec3_length(...);
-  char func_00106150(...); int func_00043A00(...); int func_00047040(...);
+  char func_00106150(...); int func_00047040(...);
   float fVar1, local_c, local_10, local_18[2], f1;
   bool bVar2;
   int iVar5, iVar6, iVar7, local_20, local_1c;
