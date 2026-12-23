@@ -63,6 +63,12 @@ void func_00137A20();
 void func_00137A70(float *);
 extern float D_00332738, D_0033273C, D_00332740;
 
+/* Turns an icon's matrix to the angle that follows it. */
+void func_0012FE20(float *,float,float,float);
+static inline void hud_spin(float *mtx) {
+    func_0012FE20(mtx,0,mtx[16]*6.28318023681640625f,0);
+}
+
 /* One vertex of an immediate-mode primitive. */
 static inline void hud_vertex(float x, float y, float z, float *color) {
     func_00137A20();
