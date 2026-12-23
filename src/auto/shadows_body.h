@@ -942,13 +942,8 @@
           colors[0][0] = 200 / 255.0f;
           colors[0][1] = 200 / 255.0f;
           colors[0][2] = 200 / 255.0f;
-#if B(25)
-          REST_OF_PALETTE
-#endif
         }
-#if !B(25)
         REST_OF_PALETTE
-#endif
       }
       break;
     default:
