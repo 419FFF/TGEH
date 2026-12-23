@@ -220,7 +220,7 @@ void func_000AF540(void)
 #pragma optimize("", on)
 void func_000AF5D0(void)
 {
-  extern undefined4 D_00313B00, D_0031392C, D_00313950, D_0031394C, D_00313924;
+  extern undefined4 D_00313B00, D_00313950, D_0031394C, D_00313924;
   extern unsigned int D_001E46B4;
   extern float D_0031393C;
   extern unsigned char D_00313948;
@@ -245,8 +245,8 @@ void func_000AF5D0(void)
     start = (float)func_0013B380(D_00313B00) / (float)D_001E46B4;
     {
       int *anim = (int *)(D_00313950 + 0xe0);
-      int key = *(int *)(func_0011BDD0(*anim, 0) + 8);
-      *(float *)(key + 0xc) = (start - D_0031393C) * -0.096f;
+      int obj = func_0011BDD0(*anim, 0);
+      *(float *)(*(int *)(obj + 8) + 0xc) = (start - D_0031393C) * -0.096f;
       --*(short *)(*anim + 0x2a);
     }
     material = *(Material *)(D_0031392C + 0xe4);
@@ -273,7 +273,7 @@ void func_000AF5D0(void)
     }
     func_000AF540();
     func_00120BA0();
-    if (!(fade < 1.0f))
+    if (fade >= 1.0f)
       break;
     elapsed = ((float)func_0013B380(D_00313B00) / (float)D_001E46B4 - start) * 1000.0f;
     if (elapsed < 31.0f)
