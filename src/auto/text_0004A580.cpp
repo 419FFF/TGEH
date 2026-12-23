@@ -169,7 +169,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
     void func_00049ED0(void *, void *, void *, float);
     void func_0004A460(int, Patrol *, bool);
     float f;
-    char *q = (char *)(a + 0x150);
+        char *q = (char *)(a + 0x150);
     Patrol *s = *(Patrol **)(a + 0x110);
 
     if (!(skip & 16) && q[0x24]) {
