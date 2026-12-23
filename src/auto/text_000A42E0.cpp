@@ -898,11 +898,16 @@ template <int N> static __forceinline void hud_draw(int param_1) {
         _func_0011E4A0(0,0,640.0f,480.0f,0,0,f,1.0f);
         func_0014E4A0(0,0,3,0,1.0f,0);
     }
-    if ((param_1 == 1 && HUD_IDLE3 && !_func_000A6690()) || _D_003080AC == 3) {
+    if (param_1 == 1 && HUD_IDLE3 && !_func_000A6690()) {
         _func_000688D0();
         return;
     }
-    switch (TS) {
+    if (OPT(12)) state = TS;
+    if (_D_003080AC == 3) {
+        _func_000688D0();
+        return;
+    }
+    switch (OPT(12) ? state : TS) {
     case 1:
         if (_D_00311680==0 && pieces.complete==0) {
             HUD_STAY(TS, trips.time)
