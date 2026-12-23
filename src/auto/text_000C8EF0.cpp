@@ -170,36 +170,37 @@ void func_000C9270(void)
 
 void func_000C9340(int param_1)
 {
+  struct Emitter { int id; char on; char pad5[0x1b]; int fade; int unk24[2]; };
   extern int D_003161C0;
   extern int D_0031691C;
+  extern float D_00316920;
+  extern char D_001DA8C0;
+  extern int D_003163F0[];
   int func_000C8530(...);
   void func_0009D3E0(int);
-  extern float D_00316920;
   int sound_find(int, char *);
-  extern char D_001DA8C0;
   int sound_play(...);
-  extern int D_003163F0[];
-  struct E { int id; char on; char pad[0x1b]; int v; int pad2[2]; };
-  E *p;
-  int x;
+  Emitter *p;
+  int sound;
 
   if (D_003161C0 == 1) {
     if (param_1 == D_0031691C) {
       func_000C8530(D_0031691C, 0x32);
       func_0009D3E0(D_0031691C);
-      *(int *)&D_00316920 = 0;
-      x = sound_find(D_0031691C, &D_001DA8C0);
-      sound_play(x, 0);
+      D_00316920 = 0.0f;
+      sound = sound_find(D_0031691C, &D_001DA8C0);
+      sound_play(sound, 0);
       return;
     }
-    p = (E *)D_003163F0;
+    p = (Emitter *)D_003163F0;
     do {
       if (p->on && param_1 == p->id) {
-        func_000C8530(p->id, p->v);
+        func_000C8530(p->id, p->fade);
         func_0009D3E0(p->id);
+        int id = p->id;
         p->on = 0;
-        x = sound_find(p->id, &D_001DA8C0);
-        sound_play(x, 0);
+        sound = sound_find(id, &D_001DA8C0);
+        sound_play(sound, 0);
       }
       p++;
     } while ((int)p < (int)D_0031683C);
