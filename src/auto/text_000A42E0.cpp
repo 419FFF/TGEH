@@ -337,7 +337,7 @@ static __forceinline void hud_draw(int param_1) {
     _func_00028960();
     dt = _D_0032923C - _D_00312570;
     _D_00312570 = _D_0032923C;
-    if (HUD_IDLE) _func_000A6690();
+    hud_idle();
     _func_00138440(0);
     _func_00138490(0);
     _func_000688D0();
