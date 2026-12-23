@@ -555,6 +555,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
         func_0004F290(a);
         f = func_00011D40(a);
         FL(q, 0x10) = 0.0f;
+        if (skip & 8192) return;
         if (*s->health > -0.5f && f > 1e-6f) {
             s->lastHealth = *s->health;
             *s->health -= f;
