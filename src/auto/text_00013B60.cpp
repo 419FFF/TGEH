@@ -3,7 +3,14 @@
 #include "ghidra.h"
 struct Vec13B60 { float x, y, z; };
 
-static __forceinline void SetVec(Vec13B60 *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
+static __forceinline void CopyVec(Vec13B60 *to, const Vec13B60 *from)
+{
+  int x = *(int *)&from->x, y = *(int *)&from->y, z = *(int *)&from->z;
+  *(int *)&to->x = x;
+  *(int *)&to->y = y;
+  *(int *)&to->z = z;
+}
+#define SetVec(to, x, y, z) CopyVec(to, &point)
 
 /* the same code as the func_0001E500 and func_000204F0 of text_000204F0.cpp: a static copy gets the original's
    register convention (the pointer in eax) */
@@ -218,7 +225,6 @@ void func_00013FB0(int param_1)
 #define HIT (*(char *)(param_1 + 0x174))
 #define PLAY(n, v, blend) anim_play(ANIM, n, (v)->x, (v)->y, (v)->z, blend)
   S_00013FB0 *s = *(S_00013FB0 **)(param_1 + 0x110);
-  int position;
   Vec13B60 point, step, normal;
   __declspec(align(16)) float matrix[16];
 
@@ -299,9 +305,11 @@ update:
     PLAY(1, s->anim1C, 0.2f);
     s->state = 3;
   case 3: {
+    float angle;
+    int position;
     func_001100A0(MODEL, &position);
     func_000124E0(param_1, position, *s->unk30, 15.0f);
-    float angle = angle_to_player(param_1);
+    angle = angle_to_player(param_1);
     float turn = func_00012070(s->angle, angle);
     if (turn > 0.1f)
       s->angle += 0.1f;
@@ -317,25 +325,22 @@ update:
   }
   case 4:
     PLAY(1, s->anim258, 0.0f);
-    s->count = 0;
     s->state = 5;
+    s->count = 0;
     s->speed = *s->unk58 * *(float *)(s->path + 0x600) * 0.8f;
-    *(int *)(s->path + 0x600) = 0;
+    *(float *)(s->path + 0x600) = 0.0f;
     s->behaviour = 0x3d;
     func_00047040(s->path);
   case 5: {
     int node;
+    int position;
     func_001100A0(MODEL, &position);
     func_000124E0(param_1, position, *s->unk30, 15.0f);
     func_001100A0(MODEL, &node);
     vec3_scale(&step, node + 0x20, D_001E461C * s->speed);
     vec3_add(&point, &s->target, &step);
-    if (!func_00047260(param_1, *(int *)(s->path + 8), &point, &normal) && func_000471B0(s->path, &point, 0)) {
-      Vec13B60 *target = &s->target;
-      target->x = point.x;
-      target->y = point.y;
-      target->z = point.z;
-    }
+    if (!func_00047260(param_1, *(int *)(s->path + 8), &point, &normal) && func_000471B0(s->path, &point, 0))
+      SetVec(&s->target, point.x, point.y, point.z);
     if (anim_is_playing(ANIM))
       break;
     if (++s->count == 4) {
@@ -392,9 +397,8 @@ update:
     s->timer += D_001E461C;
     if (s->timer >= s->timeout) {
       func_0004ECA0(param_1, s->unk4);
-      char found = func_0004F1D0(param_1);
+      s->behaviour = func_0004F1D0(param_1) ? 0x31 : 0x33;
       s->state = 0;
-      s->behaviour = found ? 0x31 : 0x33;
       func_00056C00(param_1, s->unk4);
       break;
     }
