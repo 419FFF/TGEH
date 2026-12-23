@@ -737,10 +737,9 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
 }
 
 static __forceinline void Row(XmModule *mod);
+/* Plays one row of the module on every channel. */
 void func_0012BF00(XmModule *mod)
 {
-#define TAIL if (!porta) chan->period = chan->basePeriod; chan->flags |= 8;
-#define AFTER chan->periodDelta = 0; chan->flags |= 3;
   Row(mod);
 }
 
