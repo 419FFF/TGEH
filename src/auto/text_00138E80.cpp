@@ -88,7 +88,7 @@ int func_00138E80(int a0, char *name, int size, int *out, int a4, int **a5)
   return 0;
 }
 
-void __fastcall _func_00139170(void *p) {
+static __declspec(noinline) void func_00139170(void *p) {
 extern int _D_00332AC0;
 extern void __stdcall MmFreeContiguousMemory(void*);
 void _func_00131D10(void*);
