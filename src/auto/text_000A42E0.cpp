@@ -500,8 +500,8 @@ static __forceinline void hud_draw(int param_1) {
         float wave = func_00095C80(timer.item.angle*6.28318023681640625f);
         func_0012F120(timer.item.mtx);
         float scale = wave*0.2f;
-        timer.item.mtx[0]=D_001D37AC+scale;
-        timer.item.mtx[5] = D_001D37AC-scale;
+        timer.item.mtx[0] = scale + D_001D37AC;
+        timer.item.mtx[5] = D_001D37AC - scale;
         timer.item.mtx[10] = timer.item.mtx[0];
         HUD_DRAW(timer.item, timer.item.x - timer.offset)
         HUD_FONT(1)
