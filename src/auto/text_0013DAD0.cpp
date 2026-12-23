@@ -219,7 +219,7 @@ unsigned char func_0013E270(unsigned int *a0) { return ((*a0 & 0x60000) == 0); }
 
 int func_0013E290(RenderKey *key)
 {
-  unsigned int shader = func_0013DF30(key);
+  unsigned short shader = func_0013DF30(key);
   unsigned int flags = key->flags;
   S_0013E290 vertex;
 
