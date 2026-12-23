@@ -497,7 +497,6 @@ static __forceinline void patrol_update(int a, const int skip = 0)
         }
         break;
     case 18:
-        if (skip & 0x4000000) break;
         if (IN(s, 0x78) != 0xbf800000) {
             s->timer = D_001E461C + s->timer;
             if (s->timer > s->duration) {
