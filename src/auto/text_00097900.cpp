@@ -217,8 +217,9 @@ static __forceinline void DrawShadows() {
     quad[1].pos = Vector4(256.0f, 0.0f, 1.0f, 1.0f);
     quad[1].u = width;
     quad[1].v = 16.0f;
+    if (V(9)) quad[2].u = 0.0f;
     quad[2].pos = Vector4(0.0f, 256.0f, 1.0f, 1.0f);
-    quad[2].u = 0.0f;
+    if (!V(9)) quad[2].u = 0.0f;
     quad[2].v = height - 16.0f;
     quad[3].pos = Vector4(256.0f, 256.0f, 1.0f, 1.0f);
     quad[3].u = width;
