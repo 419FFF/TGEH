@@ -101,6 +101,14 @@ int __fastcall _func_00142198(volatile int *p, int base)
     return result;
 }
 
+extern "C" void *__cdecl _exception_info(void);
+/* True for a rethrown C++ exception (`throw;`), which carries no type information. */
+static __forceinline int IsRethrow(int **info)
+{
+    int *record = *info;
+    return (record[0] == 0xe06d7363 && record[4] == 3 && record[5] == 0x19930520 && record[7] == 0) ? 1 : 0;
+}
+
 int _func_001421B7(int a, int b)
 {
     int _func_0013F924(...);
@@ -130,33 +138,32 @@ void func_00142A90(void);
 #pragma optimize("s", on)
 void __fastcall func_0014235E(unsigned char *self, int off, int *obj, int *hdr)
 {
-  int *dst;
+  int *dst = (int *)off;
   if (hdr[1] == 0 || *(char *)(hdr[1] + 8) == 0) return;
   if (hdr[2] == 0 && !(hdr[0] & 0x80000000)) return;
-  dst = (int *)off;
-  if (hdr[0] >= 0)
-    dst = (int *)(hdr[2] + off + 12);
+  if (!(hdr[0] & 0x80000000))
+    dst = (int *)(hdr[2] + (int)dst + 12);
   __try {
     if (hdr[0] & 8) {
       if (func_00145DDC(obj[6], 1) && func_00145DF7(dst, 1)) {
         *dst = obj[6];
-        *dst = func_00142198(self + 8, *dst);
+        *dst = AdjustPointer(*dst, (int *)(self + 8));
       } else func_00142ACC();
     } else if (self[0] & 1) {
       if (func_00145DDC(obj[6], 1) && func_00145DF7(dst, 1)) {
         func_0013EB10(dst, obj[6], *(int *)(self + 0x14));
-        if (*(int *)(self + 0x14) == 4 && *dst) *dst = func_00142198(self + 8, *dst);
+        if (*(int *)(self + 0x14) == 4 && *dst) *dst = AdjustPointer(*dst, (int *)(self + 8));
       } else func_00142ACC();
     } else if (*(int *)(self + 0x18) == 0) {
       if (func_00145DDC(obj[6], 1) && func_00145DF7(dst, 1))
-        func_0013EB10(dst, func_00142198(self + 8, obj[6]), *(int *)(self + 0x14));
+        func_0013EB10(dst, AdjustPointer(obj[6], (int *)(self + 8)), *(int *)(self + 0x14));
       else func_00142ACC();
     } else {
       if (func_00145DDC(obj[6], 1) && func_00145DF7(dst, 1) && func_00145E12(*(int *)(self + 0x18))) {
         if (self[0] & 4)
-          func_0013F5D2(dst, *(int *)(self + 0x18), func_00142198(self + 8, obj[6]), 1);
+          ((void (__stdcall *)(int *, int, int, int))func_0013F5D2)(dst, *(int *)(self + 0x18), AdjustPointer(obj[6], (int *)(self + 8)), 1);
         else
-          func_0013F5D2(dst, *(int *)(self + 0x18), func_00142198(self + 8, obj[6]));
+          ((void (__stdcall *)(int *, int, int))func_0013F5D2)(dst, *(int *)(self + 0x18), AdjustPointer(obj[6], (int *)(self + 8)));
       } else func_00142ACC();
     }
   } __except (1) {
