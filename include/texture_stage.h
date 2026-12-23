@@ -18,13 +18,13 @@ static __declspec(noinline) void func_001339F0(int stage, int type, int value)
     if (_D_00332458[stage * 32 + type] == value)
         return;
     if (type < 12) {
-        _D_00159EF0[stage * 32 + type] = value;
-        _D_00332458[stage * 32 + type] = value;
         _D_00159EE8 |= 1 << stage;
-    } else if (type < 22) {
         _D_00159EF0[stage * 32 + type] = value;
         _D_00332458[stage * 32 + type] = value;
+    } else if (type < 22) {
         _D_00159EE8 |= _D_001D5D08[type];
+        _D_00159EF0[stage * 32 + type] = value;
+        _D_00332458[stage * 32 + type] = value;
     } else if (type == 28) {
         func_00149F20(stage, value);
         _D_00332458[stage * 32 + type] = value;
