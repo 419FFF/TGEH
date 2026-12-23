@@ -179,32 +179,38 @@ void _func_00109830(void)
 extern "C" void *memset(void *, int, unsigned int);
 void _func_001099A0(void)
 {
-  extern volatile unsigned int D_00332730;
-  int func_000B0730(...);
-  volatile short new_var;
-  int func_000B09A0(...);
-  unsigned int x[27];
-  memset(x, 0, sizeof(x));
-  x[4] = 2;
-  x[5] = 2;
-  x[6] = 1;
-  new_var = 1;
-  x[1] = 0x280;
-  x[2] = 0x1e0;
-  new_var = 0x20;
-  x[3] = new_var;
-  x[7] = 0x2800000;
-  x[8] = 30000;
-  x[9] = 0x20;
-  x[15] = 0x400000;
-  x[11] = 8;
-  D_00332730 = 0;
-  func_000B0730(x);
-  for (;;)
+  struct Startup
   {
+    int unk0;
+    int width, height, depth;
+    int buffers, unk14, unk18;
+    int memory, objects, unk24;
+    int unk28, unk2c;
+    int unk30[3];
+    int pushBuffer;
+    int unk40[11];
+  };
+  extern int D_00313A70, D_00332730;
+  int func_000B0730(...);
+  int func_000B09A0(...);
+  Startup config;
+  memset(&config, 0, sizeof(config));
+  config.width = 640;
+  config.height = 480;
+  config.depth = 32;
+  config.buffers = 2;
+  config.unk14 = 2;
+  config.unk18 = 1;
+  config.memory = 0x2800000;
+  config.objects = 30000;
+  config.unk24 = 32;
+  config.pushBuffer = 0x400000;
+  config.unk2c = 8;
+  D_00332730 = 0;
+  D_00313A70 = 1;
+  func_000B0730(&config);
+  for (;;)
     func_000B09A0();
-  }
-
 }
 
 #pragma optimize("sy", on)
