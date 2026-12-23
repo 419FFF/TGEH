@@ -318,7 +318,7 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
     chan->flags = 0;
     if (note->note && note->note != 0xff)
     {
-            int middle = 0x1e00, step = 64;
+            int middle = 0x1e00, step = 64, period;
         chan->realNote = note->note + smp->relativeNote - 1;
         if (mod->flags & 1)
         {
