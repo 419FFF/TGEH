@@ -31,7 +31,26 @@ void func_00143827(void) {
     func_001435DF(4);
 }
 
-void func_00143830(unsigned int n, unsigned int a, int z) { extern int _D_0037BCBC; extern int _func_0010C459(...), _func_0010E40E(...), _func_001461CF(...); extern void _func_0013EF1F(void); int r=0; if(n>0xffffffe0) { r=0; } else { if(n==z)n=1; r=_func_0010E40E(_func_0010C459(z,a,n),n); } if(r==0 && _D_0037BCBC!=0 && _func_001461CF(n)!=0){} else {r=0;_func_0013EF1F();} }
+int func_00143830(void *block, unsigned int size)
+{
+  extern int D_0037BCBC;
+  int func_0010C459(void);
+  int __stdcall func_0010E40E(int, int, void *, unsigned int);
+  int func_001461CF(unsigned int);
+  int result;
+
+  do {
+    result = 0;
+    if (size <= 0xffffffe0) {
+      if (size == 0)
+        size = 1;
+      result = func_0010E40E(func_0010C459(), 0, block, size);
+    }
+    if (result != 0 || D_0037BCBC == 0)
+      return result;
+  } while (func_001461CF(size) != 0);
+  return 0;
+}
 
 void func_0014386D(void) {
     int func_00143691(...);
@@ -97,7 +116,28 @@ void __fastcall _func_00143935(const int *frame, int zero) {
 #pragma optimize("s", on)
 void func_00143943(void) { void __cdecl func_0014387F(int,unsigned char); func_0014387F(1,0); }
 #pragma optimize("s", on)
-int _func_0014394F(unsigned int n){extern int _D_0037C090;extern int _func_00143691(int);extern int __stdcall _func_0010C459(void);extern int __stdcall _func_0010D0FD(int,int,unsigned int);extern void _func_0014399F(void);int p;volatile int r;if(_D_0037C090==3){_func_00143691(4);__try{p=0;}__finally{_func_0014399F();}if(p)goto out;}r=_func_0010D0FD(_func_0010C459(),0,n);out:return r;}
+int _func_0014394F(unsigned int size)
+{
+  extern int _D_0037C090;
+  extern int _func_00143691(int);
+  extern void _func_0014399F(void);
+  extern int __stdcall _func_0010C459(void);
+  extern int __stdcall _func_0010D0FD(int, int, unsigned int);
+  volatile int result;
+  int found;
+
+  if (_D_0037C090 == 3) {
+    _func_00143691(4);
+    __try {
+      found = 0;
+    } __finally {
+      _func_0014399F();
+    }
+    if (found) return result;
+  }
+  result = _func_0010D0FD(_func_0010C459(), 0, size);
+  return result;
+}
 #pragma optimize("", on)
 void func_0014399F(void) {
     int func_001435DF(...);
@@ -124,8 +164,8 @@ int _func_00143A55(void* stream, const unsigned char* format, char* arglist)
     extern int _func_0014167E(int, int); extern int _func_0013FD00(int);
     extern void _func_001462CB(int, void*); extern void _func_001439FB(unsigned int);
     extern void _func_001436BF(void*); extern int _func_00145D57(unsigned short*, const char*, int);
-    extern unsigned int __fastcall func_00143A3F(void*, void*); extern unsigned int __fastcall func_00143A0D(unsigned int);
-    char floatstring[351];
+    extern unsigned int __fastcall func_00143A3F(void*, void*); 
+      char floatstring[351];
     char *table = 0; int malloc_flag = 0;
     unsigned long number; unsigned __int64 num64;
     void *pointer = 0; void *start; char *argsave;
