@@ -294,87 +294,72 @@ extern "C" NtCreateFn __imp__NtCreateFile;
 #pragma optimize("s", on)
 unsigned int __stdcall func_0010BF49(const char *name, unsigned int access, unsigned int share, void *sa, int disp, unsigned int flags, void *tmpl)
 {
-  extern long __stdcall __imp__RtlInitAnsiString(void *, const char *);
   unsigned short ansi[4];
-  unsigned long attr[4];
+  unsigned long attr[3];
   unsigned long iosb[2];
   unsigned long handle;
   unsigned long opts;
-  unsigned long status;
-  unsigned int orig = access;
-  unsigned int new_var;
+  long status;
+  unsigned int create;
   int slash;
   switch (disp)
   {
     case 1:
-      access = 2;
+      create = 2;
       break;
-
     case 2:
-      access = 5;
+      create = 5;
       break;
-
     case 3:
-      access = 1;
+      create = 1;
       break;
-
     case 4:
-      access = 3;
+      create = 3;
       break;
-
     case 5:
-      access = 4;
-      if (orig & 0x40000000)
-    {
-      break;
-    }
-
+      create = 4;
+      if (access & 0x40000000)
+        break;
     default:
       _func_0010AAD1(0xc000000d);
       return 0xffffffff;
-
   }
 
-  __imp__RtlInitAnsiString(ansi, name);
-  if ((ansi[0] > 1) && (name[ansi[0] - 1] == '\\'))
-  {
+  RtlInitAnsiString(ansi, name);
+  if (ansi[0] > 1 && name[ansi[0] - 1] == '\\')
     slash = 1;
-  }
   else
-  {
     slash = 0;
-  }
-  attr[1] = (unsigned long) ansi;
   attr[0] = 0xfffffffd;
-  new_var = flags;
+  attr[1] = (unsigned long) ansi;
   attr[2] = 0x40;
-  opts = ((((((((((new_var >> 4) & 0x8000000) | (flags & 0x20000000)) >> 1) | (new_var & 0x8000000)) >> 8) | (flags & 0x10000000)) >> 6) | (new_var & 0x2000000)) >> 0xb) | ((~(new_var >> 0x19)) & 0x20);
-  if (new_var & 0x4000000)
+  opts = ((((((((((flags >> 4) & 0x8000000) | (flags & 0x20000000)) >> 1) | (flags & 0x8000000)) >> 8) | (flags & 0x10000000)) >> 6) | (flags & 0x2000000)) >> 0xb) | ((~(flags >> 0x19)) & 0x20);
+  if (flags & 0x4000000)
   {
     opts |= 0x1000;
-    orig |= 0x10000;
+    access |= 0x10000;
   }
-  new_var = (disp == 4) && (iosb[1] == 1);
-  if ((flags & (0x2000000 ^ 0)) == 0)
-  {
+  if (!(flags & 0x2000000))
     opts |= 0x40;
-  }
-  status = __imp__NtCreateFile(&handle, orig | 0x100080, attr, iosb, 0, new_var & 0x7fa7, share, access, opts);
-  if (((long) status) < 0)
+  status = __imp__NtCreateFile(&handle, access | 0x100080, attr, iosb, 0, flags & 0x7fa7, share, create, opts);
+  if (status < 0)
   {
     _func_0010AAD1(status);
     if (status == 0xc0000035)
-    {
       func_0010AAA3(0x50);
-    }
-    else
-      if (status == 0xc00000ba)
+    else if (status == 0xc00000ba)
     {
-      func_0010AAA3((slash) ? (3) : (5));
+      if (slash)
+        func_0010AAA3(3);
+      else
+        func_0010AAA3(5);
     }
     return 0xffffffff;
   }
-  func_0010AAA3((((disp == 2) && (iosb[1] == 3)) || new_var) ? (0xb7) : (0));
+  if ((disp == 2 && iosb[1] == 3) || (disp == 4 && iosb[1] == 1))
+    func_0010AAA3(0xb7);
+  else
+    func_0010AAA3(0);
   return handle;
 }
 void __stdcall func_0010C0D4(int a,int b){extern void __stdcall XcHMAC(void*,unsigned int,void*,unsigned int,unsigned int,unsigned int,int);XcHMAC(XboxHDKey,0x10,&a,4,0,0,b);}
@@ -704,58 +689,49 @@ void __stdcall func_0010C726(void *p,unsigned int a,unsigned int b) {
     }
 }
 
-unsigned short * __stdcall func_0010C7B9(unsigned int *param_1, unsigned short *param_2, unsigned int *param_3, unsigned short *param_4)
+HeapEntry * __stdcall func_0010C7B9(Heap *heap, HeapSegment *seg, unsigned int *size, unsigned int wanted)
 {
-  struct HeapEntry { unsigned short size, prevSize; unsigned char segment, flags; unsigned char pad[10]; };
-  struct Range { Range *next; unsigned int address; unsigned int size; };
-  struct Segment {
-    char pad00[0x1c]; unsigned int largestRange; char pad20[8];
-    HeapEntry *firstEntry; HeapEntry *lastValidEntry;
-    unsigned int uncommittedPages; int rangeCount;
-    Range *ranges; int pad3c; HeapEntry *lastEntry;
-  };
-  typedef int (__stdcall *CommitFn)(unsigned int *, unsigned int *, unsigned int *);
-  Segment *seg = (Segment *)param_2;
-  unsigned int address;
-  Range *prev, *range, **link;
-  HeapEntry *first, *last, *before;
   int status;
+  unsigned int address;
+  HeapEntry *first, *entry, *before, *last;
+  HeapRange *range, *prev, **link;
 
   prev = 0;
   link = &seg->ranges;
   while ((range = *link) != 0) {
-    if (range->size >= *param_3 && (param_4 == 0 || range->address == (unsigned int)param_4)) {
+    if (range->size >= *size && (wanted == 0 || range->address == wanted)) {
       address = range->address;
-      if (param_1[0x161] != 0)
-        status = ((CommitFn)param_1[0x161])(param_1, &address, param_3);
+      if (heap->commit != 0)
+        status = heap->commit(heap, &address, size);
       else
-        status = __imp__NtAllocateVirtualMemory(&address, 0, param_3, 0x1000, 4);
+        status = __imp__NtAllocateVirtualMemory(&address, 0, size, 0x1000, 4);
       if (status < 0)
         return 0;
-      seg->uncommittedPages -= *param_3 >> 12;
+      seg->uncommittedPages -= *size >> 12;
       if (seg->largestRange == range->size)
         seg->largestRange = 0;
       first = (HeapEntry *)address;
       last = seg->lastEntry;
       if (!(last->flags & 0x10) || (unsigned int)(last + last->size) != range->address) {
         if (prev == 0)
-          last = seg->firstEntry;
+          entry = seg->firstEntry;
         else
-          last = (HeapEntry *)(prev->address + prev->size);
-        while (!(last->flags & 0x10)) {
-          before = last;
-          last += last->size;
-          if (last >= seg->lastValidEntry || last->size == 0) {
-            if (last != (HeapEntry *)address)
+          entry = (HeapEntry *)(prev->address + prev->size);
+        while (!(entry->flags & 0x10)) {
+          before = entry;
+          entry += entry->size;
+          if (entry >= seg->lastValidEntry || entry->size == 0) {
+            if (entry != (HeapEntry *)address)
               return 0;
-            last = before;
+            entry = before;
             break;
           }
         }
+        last = entry;
       }
       last->flags &= ~0x10;
-      range->address += *param_3;
-      range->size -= *param_3;
+      range->address += *size;
+      range->size -= *size;
       if (range->size == 0) {
         if (range->address == (unsigned int)seg->lastValidEntry) {
           first->flags = 0x10;
@@ -772,17 +748,19 @@ unsigned short * __stdcall func_0010C7B9(unsigned int *param_1, unsigned short *
         seg->lastEntry = first;
       }
       first->segment = last->segment;
-      first->size = (unsigned short)(*param_3 >> 4);
+      first->size = (unsigned short)(*size >> 4);
       first->prevSize = last->size;
       if (!(first->flags & 0x10))
         (first + first->size)->prevSize = first->size;
       if (seg->largestRange == 0) {
-        for (range = seg->ranges; range != 0; range = range->next) {
+        range = seg->ranges;
+        while (range != 0) {
           if (range->size >= seg->largestRange)
             seg->largestRange = range->size;
+          range = range->next;
         }
       }
-      return (unsigned short *)first;
+      return first;
     }
     prev = range;
     link = &range->next;
