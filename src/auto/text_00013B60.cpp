@@ -340,7 +340,7 @@ update:
     vec3_scale(&step, node + 0x20, D_001E461C * s->speed);
     vec3_add(&point, &s->target, &step);
     if (!func_00047260(param_1, *(int *)(s->path + 8), &point, &normal) && func_000471B0(s->path, &point, 0))
-      SetVec(&s->target, point.x, point.y, point.z);
+      CopyVec(&s->target, &point);
     if (anim_is_playing(ANIM))
       break;
     if (++s->count == 4) {
