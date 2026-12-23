@@ -595,7 +595,7 @@ static __forceinline void hud_draw(int param_1) {
         func_0012F120(matrix.m);
         func_00130620(matrix.m, first.m + 12, second.m + 12, 0);
         matrix.m[12] = first.m[12];
-        matrix.m[13] = first.m[13] + 100.0f;
+        matrix.m[13] = first.m[13] + D_001D27FC;
         matrix.m[14] = first.m[14];
         matrix.m[15] = first.m[15];
         int obj = *(int *)(actor_sign.actor + 0x2c);
