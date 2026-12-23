@@ -890,7 +890,7 @@
                 res = func_0011BF40(D_001E471C, 0);
                 arr[0] = func_0011BDD0(res, 0);
                 buf = 0;
-                r = func_00138E80(obj, (int)name, 0x106c, &buf, arr);
+                r = func_00138E80(obj, (long)name, 0x106c, &buf, arr);
                 if (r != 0) {
                     switch (r) {
                     case 3: D_00313DAC = 0x28; break;
