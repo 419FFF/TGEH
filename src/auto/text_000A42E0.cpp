@@ -128,24 +128,25 @@ void _func_000A42E0(int param_1) {
         void func_000A2620(float *);
         void func_000845F0(float,float,float,float,float,float,float,int,void *,int);
         unsigned remaining = _D_0031151C;
-        HudItem *items = (HudItem *)D_00312080;
-        for (unsigned i = 0; i < 9; ++i) {
+        int i = 0;
+        for (unsigned offset = 0; offset < 9 * sizeof(HudItem); offset += sizeof(HudItem), ++i) {
+            float *entry = (float *)((char *)D_00312080 + offset);
+            volatile int &icon = *(int *)(entry + 4);
             if (remaining >= 3) {
-                items[i].icon = D_00312470[3];
+                icon = D_00312470[3];
                 remaining -= 3;
             } else if (remaining > 0) {
-                items[i].icon = D_00312470[remaining];
+                icon = D_00312470[remaining];
                 remaining = 0;
-            } else if ((int)i < _D_0031151D / 3) {
-                items[i].icon = D_00312470[0];
             } else {
-                items[i].icon = -1;
+                if (i < _D_0031151D / 3) icon = D_00312470[0];
+                else icon = -1;
             }
-            if (items[i].icon != -1) {
-                if (items[i].icon != D_00312470[0]) items[i].angle += dt * (1.0f / 3.0f);
-                if (items[i].angle > _D_001D27B0) items[i].angle -= _D_001D27B0;
-                func_000A2620(&items[i].x);
-                func_000845F0(items[i].x-_D_0031248C,items[i].y,items[i].w,items[i].h,HUD_FOV,1000.0f,HUD_ASPECT,items[i].icon,items[i].mtx,1);
+            if (icon != -1) {
+                if (icon != D_00312470[0]) entry[24] += dt * (1.0f / 3.0f);
+                if (entry[24] > _D_001D27B0) entry[24] -= _D_001D27B0;
+                func_000A2620(entry);
+                func_000845F0(entry[0]-_D_0031248C,entry[1],entry[2],entry[3],0.5235984f,1000.0f,HUD_ASPECT,icon,entry+8,1);
             }
         }
     }
