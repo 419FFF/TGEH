@@ -300,17 +300,59 @@ static __declspec(noinline) void func_0008DEC0(char *self, float *out, int cente
     out[10] += *(float *)(self + 0x50);
   }
 }
-void func_0008E140(int param_1, char param_2)
+#pragma optimize("y", on)
+static __declspec(noinline) void func_0008E140(int *entry, float *camera, char force)
 {
-  extern float D_001D3ADC, D_001D35FC;
-  int *unaff;
-  float pts[60];
-  float a, b, c;
-  unaff = (int *)param_1;
-  pts[0] = 0.0f; pts[1] = 0.0f; pts[2] = -100.0f; pts[3] = 1.0f;
-  (void)unaff; (void)param_2; (void)a; (void)b; (void)c;
-}
+  void func_00011CB0(void *, int);
+  int func_00131460(float);
+  float func_00131610(float, float);
+  void func_00131270(float, float *, float *);
+  void func_0008D760(int, void *);
+  void func_0008D820(int, float, float);
+  struct Vec4 { float x, y, z, w; };
+  struct __declspec(align(16)) Matrix { Vec4 row[4]; };
+  Matrix world;
+  Vec4 points[15] = {
+    { 0.0f, 0.0f, -100.0f, 1.0f }, { -200.0f, 0.0f, -100.0f, 1.0f }, { 200.0f, 0.0f, -100.0f, 1.0f },
+    { 0.0f, 0.0f, 100.0f, 1.0f },  { -200.0f, 0.0f, 100.0f, 1.0f },  { 200.0f, 0.0f, 100.0f, 1.0f },
+    { 0.0f, 0.0f, 300.0f, 1.0f },  { -200.0f, 0.0f, 300.0f, 1.0f },  { 200.0f, 0.0f, 300.0f, 1.0f },
+    { 0.0f, 0.0f, 500.0f, 1.0f },  { -200.0f, 0.0f, 500.0f, 1.0f },  { 200.0f, 0.0f, 500.0f, 1.0f },
+    { 0.0f, 0.0f, 700.0f, 1.0f },  { -200.0f, 0.0f, 700.0f, 1.0f },  { 200.0f, 0.0f, 700.0f, 1.0f },
+  };
+  Vec4 pos;
+  float sine;
+  float cosine;
+  float heading;
+  int cellX;
+  int cellZ;
+  int i;
+  int object = *entry;
 
+  func_00011CB0(&world, object);
+  world.row[3].x = camera[12];
+  world.row[3].y = *(float *)(object + 0x4c) + *(float *)(object + 0x58);
+  world.row[3].z = camera[14];
+  cellX = func_00131460((world.row[3].x - *(float *)(object + 0x48)) * 0.005f);
+  cellZ = func_00131460((world.row[3].z - *(float *)(*entry + 0x50)) * 0.005f);
+  world.row[3].x = cellX * 200.0f + *(float *)(*entry + 0x48);
+  world.row[3].z = cellZ * 200.0f + *(float *)(*entry + 0x50);
+  func_0008D760(entry[5], &world);
+  heading = func_00131610(camera[8], camera[10]);
+  func_00131270(heading, &sine, &cosine);
+  for (i = 0; i < 15; i++) {
+    pos.x = sine * points[i].z + cosine * points[i].x;
+    pos.z = cosine * points[i].z - sine * points[i].x;
+    pos.x += world.row[3].x;
+    pos.z += world.row[3].z;
+    cellX = func_00131460((pos.x - *(float *)(*entry + 0x48)) * 0.005f);
+    cellZ = func_00131460((pos.z - *(float *)(*entry + 0x50)) * 0.005f);
+    pos.x = cellX * 200.0f + *(float *)(*entry + 0x48);
+    pos.z = cellZ * 200.0f + *(float *)(*entry + 0x50);
+    pos.y = *(float *)(*entry + 0x4c);
+    if (force || _func_0008DD60(*entry, (int)&pos, 100.0f))
+      func_0008D820(entry[5], pos.x - world.row[3].x, pos.z - world.row[3].z);
+  }
+}
 extern float D_001D3ADC,D_001D27EC,D_001D27B8;
 extern void __cdecl func_00011CB0(void*,int);
 extern void __cdecl func_0008D760(int,void*);
