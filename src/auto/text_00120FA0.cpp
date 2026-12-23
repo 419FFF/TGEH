@@ -7,7 +7,7 @@ struct RenderState215E0 { int fields[21]; };
 struct Pair120F40 { int x; };
 
 extern int D_001E7D2C;
-extern unsigned char *D_0032B6F4;
+static unsigned char *D_0032B6F4;
 extern char D_0032B700;
 extern char D_001E7D40;
 extern int D_001E7D38;
@@ -19,65 +19,56 @@ static __forceinline void Store2_120F40(int a, int b) { D_001E7D2C = a; D_001E7D
 void func_00120F60(int);
 void func_00120F70(int);
 
-char *_func_00120FA0(char *s, char *out, float *width) {
-    char *p = s;
-    char k;
-    do { k = *p; p++; } while (k != 0);
-    unsigned int len = p - (s + 1);
+char *_func_00120FA0(char *s, char *out, float *width)
+{
+    unsigned int len = strlen(s);
     float cur = 0.0f;
     int lastSpace = -1;
     float spaceW = 0.0f;
     unsigned int i;
     *out = 0;
-    i = 0;
-    if (len != 0) {
-        unsigned char *tbl = D_0032B6F4;
-        do {
-            unsigned char c = s[i];
-            unsigned short ch = c;
-            if (c == 10) break;
-            if (c != 13) {
-                if (c == 1) {
-                    ch = (unsigned char)(s[i + 2] - 0x30) & 0x7f;
-                    ch += (unsigned char)(s[i + 1] - 0x30) << 7;
-                } else if (D_0032B700) {
-                    c = func_0013FF19(c);
-                    ch = c;
-                    tbl = D_0032B6F4;
+    for (i = 0; i < len; i++) {
+        unsigned char c = s[i];
+        unsigned short ch = c;
+        if (c == 10) break;
+        if (c == 13) continue;
+        if (c == 1) {
+            ch = (unsigned char)(s[i + 2] - 0x30) & 0x7f;
+            ch += (unsigned char)(s[i + 1] - 0x30) << 7;
+        } else if (D_0032B700) {
+            c = func_0013FF19(c);
+            ch = c;
+        }
+        if (D_001E7D40) {
+            if ((float)*(unsigned short *)(D_0032B6F4 + ch * 8 + 2) + cur > *(float *)&D_001E7D38) {
+                if (lastSpace >= 0) {
+                    out[lastSpace] = 0;
+                    *width = spaceW;
+                    return s + lastSpace + 1;
                 }
-                if (D_001E7D40) {
-                    if (*(float *)&D_001E7D38 < (float)*(unsigned short *)(tbl + ch * 8 + 2) + cur) {
-                        if (lastSpace < 0) {
-                            *width = cur;
-                            return s + i;
-                        }
-                        out[lastSpace] = 0;
-                        *width = spaceW;
-                        return s + lastSpace + 1;
-                    }
-                    if (c == 0x20) {
-                        spaceW = cur;
-                        lastSpace = i;
-                    }
-                }
-                if (!D_001E7D40 && c == 1) {
-                    out[i] = 1;
-                    out[i + 1] = s[i + 1];
-                    out[i + 2] = s[i + 2];
-                    out[i + 3] = 0;
-                    i += 2;
-                } else {
-                    out[i] = c;
-                    out[i + 1] = 0;
-                }
-                cur = (float)*(unsigned short *)(tbl + ch * 8 + 2) * *(float *)&D_001E7D2C + cur;
+                *width = cur;
+                return s + i;
             }
-            i++;
-        } while (i < len);
+            if (c == 0x20) {
+                lastSpace = i;
+                spaceW = cur;
+            }
+        }
+        if (c == 1) {
+            out[i] = c;
+            out[i + 1] = s[i + 1];
+            out[i + 2] = s[i + 2];
+            out[i + 3] = 0;
+            i += 2;
+        } else {
+            out[i] = c;
+            out[i + 1] = 0;
+        }
+        cur += (float)*(unsigned short *)(D_0032B6F4 + ch * 8 + 2) * *(float *)&D_001E7D2C;
     }
     *width = cur;
-    if (len <= i) return 0;
-    return s + i + 1;
+    if (i < len) return s + i + 1;
+    return 0;
 }
 
 void func_00121140(unsigned char *param_1)
