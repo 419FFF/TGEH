@@ -108,7 +108,6 @@ static __declspec(noinline) int func_0008C310(int type)
   struct Type { int id; int data[23]; };
   extern int D_002FE070;
   int func_00116A90(...);
-  int i;
   int p = func_00116A90(0x2c, 1, 1);
   *(char *)(p + 0x21) = 0;
   *(int *)(p + 0x1c) = 0;
@@ -120,11 +119,17 @@ static __declspec(noinline) int func_0008C310(int type)
   *(int *)(p + 0xc) = 0;
   *(int *)(p + 0x10) = 0;
   *(int *)(p + 0x14) = 0x41200000;
-  for (i = 0; i < D_002FE070; i++) {
-    if (((Type *)D_002FE0C0)[i].id == type) {
-      *(int **)(p + 0x28) = ((Type *)D_002FE0C0)[i].data;
-      break;
-    }
+  int n = D_002FE070;
+  if (n > 0) {
+    Type *types = (Type *)D_002FE0C0;
+    int i = 0;
+    do {
+      if (types[i].id == type) {
+        *(int **)(p + 0x28) = types[i].data;
+        break;
+      }
+      i++;
+    } while (i < n);
   }
   return p;
 }
