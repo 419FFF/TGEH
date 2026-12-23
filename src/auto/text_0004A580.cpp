@@ -280,6 +280,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
                 s->state = 10;
             }
         } else if (!s->landed) {
+            if (skip & 4) break;
             float target[3];
             int *player = *(int **)(g_player + 0x110);
             if (*player == 5 && player[0xc4] < 5 && player[0xc4] - 2 > s->jumps) {
