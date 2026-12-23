@@ -123,6 +123,8 @@ inline void SetViewport(Viewport *viewport) {
 /* K cuts the function short, C picks between spellings: for scoring against 7.1 without SSE */
 #define V(n) ((C >> (n)) & 1)
 #define CUT(n) if (K == n) return;
+#define OPEN
+#define CLOSE
 #pragma optimize("y", on)
 template <int K, int C>
 static __forceinline void DrawShadows() {
