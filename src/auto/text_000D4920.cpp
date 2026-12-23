@@ -23,12 +23,8 @@ static __forceinline void AttachHead(TalkingHead *head, SceneObject *object)
     float v[4];
     func_00110060(object->root, head->matrix);
     func_0012F730(v, (int)object->pos, head->matrix);
-    head->origin.x = ((int *)v)[0];
-    head->origin.y = ((int *)v)[1];
-    head->origin.z = ((int *)v)[2];
-    head->pos.x = ((int *)v)[0];
-    head->pos.y = ((int *)v)[1];
-    head->pos.z = ((int *)v)[2];
+    head->origin = *(Vec_D54E0 *)v;
+    head->pos = head->origin;
 }
 extern int D_0031B900, D_0031B910, D_0031B950, D_0031B954, D_0031B958, D_0031B9A4, D_0031B9A8, D_0031B9AC;
 extern int D_0031B864, D_0031B860, D_0031B8A0, D_0031B8A4, D_0031B8A8, D_0031B8F4, D_0031B8F8, D_0031B8FC, D_0031B8F0;
@@ -273,7 +269,8 @@ void func_000D54E0(int p, int a, int b) {
  int func_0009CBE0(...),func_00110300(...);
  TalkingHead *brain=(TalkingHead *)&D_0031B910, *pinky=(TalkingHead *)&D_0031B860;
  char name[256];
- brain->state=b; pinky->state=a;
+ brain->state=b;
+ pinky->state=a;
  strcpy(name,*(char **)(p+12)); strcat(name,".brain");
  brain->object=(SceneObject *)func_0009CBE0(name);
  brain->bone=func_00110300(brain->object->root,&D_001D748C,24);
@@ -284,7 +281,8 @@ void func_000D54E0(int p, int a, int b) {
  pinky->bone=func_00110300(pinky->object->root,&D_001DAE3C,24);
  AttachHead(pinky,pinky->object);
  func_000D51E0((int)pinky->matrix,(int)pinky->object);
- brain->anim=0; pinky->anim=0;
+ brain->anim=0;
+ pinky->anim=0;
 }
 
 void func_000D56C0(int a, int b)
