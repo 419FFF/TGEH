@@ -548,7 +548,9 @@ static __forceinline void patrol_update(int a, const int skip = 0)
             ev.pos.x = FL(q, 0);
             ev.pos.y = FL(q, 4);
             ev.pos.z = FL(q, 8);
-            ev.push.x = ev.push.y = ev.push.z = 0.0f;
+            ev.push.z = 0.0f;
+            ev.push.y = 0.0f;
+            ev.push.x = 0.0f;
             ev.damage = FL(q, 0x10);
             ev.actor = a;
             D_002EAF80(&ev);
