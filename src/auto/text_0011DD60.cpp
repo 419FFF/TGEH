@@ -118,41 +118,62 @@ static __forceinline void FreeEmitterData(int type)
 extern float D_001D27B8;
 extern float D_001D27B0;
 
-char *_func_0011DD60(int a, unsigned int count, int cbArg, Particle *buf)
+char *_func_0011DD60(int a, unsigned int count, int cbArg, char *buf)
 {
-    extern int _D_003281E4;
-    extern char *_func_0011D1E0(int);
-    extern char *_func_00116070(int, int);
-    extern char *_func_00116A90(int, int, int);
-    extern void _func_0011D310(Particle*, int, Blob108*);
-    char *type;
-    Emitter *obj;
-    unsigned int i;
-    void (*cb)(Emitter*, int);
-    if (count == 0) return 0;
-    type = _func_0011D1E0(a);
-    if (type == 0) return 0;
-    if (*(int*)(type + 0x28) == 0)
-        (*(void (**)(char*, char*))(type + 0x24))(type + 0x2c, type + 0x30);
-    (*(int*)(type + 0x28))++;
-    obj = (Emitter*)_func_00116070(_D_003281E4, 0x184);
-    obj->type = type;
-    obj->desc = *(Blob108*)(type + 0x30);
-    obj->state = 0;
-    obj->unk_0x168 = -1.0f;
-    obj->count = count;
-    if (buf == 0) {
-        obj->particles = (Particle*)_func_00116A90(count * sizeof(Particle), 1, 1);
-        obj->ownsNoParticles = 0;
-    } else {
-        obj->ownsNoParticles = 1;
-        obj->particles = buf;
+  extern int _D_003281E4;
+  extern char *_func_0011D1E0(int);
+  extern char *_func_00116070(int, int);
+  int *new_var;
+  extern char *_func_00116A90(int, int, int);
+  extern void _func_0011D310(char *, int, char *);
+  char *src;
+  char *obj;
+  unsigned int i;
+  void (*cb)(char *, int);
+  if (count == 0)
+  {
+    return 0;
+  }
+  src = _func_0011D1E0(a);
+  if (src == 0)
+  {
+    return 0;
+  }
+  new_var = &(*((int *) (src + 0x28)));
+  if ((*new_var) == 0)
+  {
+    (*((void (**)(char *, char *)) (src + 0x24)))(src + 0x2c, src + 0x30);
+  }
+  (*((int *) (src + 0x28)))++;
+  obj = _func_00116070(_D_003281E4, 0x184);
+  *((char **) (obj + 0x50)) = src;
+  *((Blob108 *) (obj + 0x54)) = *((Blob108 *) (src + 0x30));
+  *((int *) (obj + 0x4c)) = 0;
+  *((int *) (obj + 0x168)) = 0xbf800000;
+  *((unsigned int *) (obj + 0x15c)) = count;
+  if (buf == 0)
+  {
+    if (1)
+    {
+      *((char **) (obj + 0x160)) = _func_00116A90(count * 0x58, 1, 1);
     }
-    for (i = 0; i < count; i++) {
-        _func_0011D310(obj->particles + i, *(int*)(obj->type + 0x2c), &obj->desc);
-        obj->particles[i].size[0] = 0.0f;
-    }
-    cb = *(void (**)(Emitter*, int))(obj->type + 0x138);
-    if (cb) cb(obj, cbArg);
-    return (char*)obj;
+    *((int *) (obj + 0x164)) = 0;
+  }
+  else
+  {
+    *((int *) (obj + 0x164)) = 1;
+    *((char **) (obj + 0x160)) = buf;
+  }
+  for (i = 0; i < count; i++)
+  {
+    _func_0011D310((*((char **) (obj + 0x160))) + (i * 0x58), *((int *) ((*((int *) (obj + 0x50))) + 0x2c)), obj + 0x54);
+    *((int *) (((*((char **) (obj + 0x160))) + (i * 0x58)) + 0x20)) = 0;
+  }
+
+  cb = *((void (**)(char *, int)) ((*((int *) (obj + 0x50))) + 0x138));
+  if (cb)
+  {
+    cb(obj, cbArg);
+  }
+  return obj;
 }
