@@ -690,6 +690,7 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
         func_00120E50(timer.item.x+D_001D2E24-timer.offset-D_001D31C8,timer.item.y+D_001D313C);
         func_00121990(D_001D75F4,timer.value);
     }
+    if (CUT(8)) return;
     switch (lives.state) {
     case 1:
         if (_D_00311680==0) {
