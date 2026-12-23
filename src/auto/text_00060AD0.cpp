@@ -53,79 +53,49 @@ unsigned char func_00060B60(int p1, int *p2, int *p3)
   return result;
 }
 
-unsigned char func_00060C20(int p1,unsigned int *p2,unsigned int *p3){
-extern unsigned int D_002EEF78; extern int D_002EEF74,D_00313B1C,D_0032F724,D_0032F72C,D_0032F718,D_0032F71C,D_0032F714; extern int *D_0032F710; extern float D_0032F73C,D_0032F738,D_0032F734,D_0032F740; extern unsigned char D_0032F720,D_0032F728,D_0032F730;
-unsigned char func_00060AD0(...); int func_00110A80(...);
-int v[4],l[4];
-unsigned char result=0;
-v[0]=p2[0];v[1]=p2[1];v[2]=p2[2];v[3]=p2[3];
-p2=0;
-if(D_002EEF78>0){
-do{
-D_0032F710=(int*)D_00313B1C; l[0]=v[0];l[1]=v[1];l[2]=v[2];l[3]=v[3];
-D_0032F720=1;D_0032F724=0;D_0032F728=0;D_0032F72C=0;D_0032F730=0;D_0032F718=1000;D_0032F71C=0x40;D_0032F714=0;D_0032F73C=0;D_0032F738=0;D_0032F734=0;D_0032F740=0;
-if(func_00060AD0(*(int*)(D_002EEF74+(int)p2*4),p1,l)!=0){
-unsigned int n=D_0032F714;int *e=D_0032F710+8;unsigned int j=0;
-if(n>0){
-do{
-if(e[7]!=0x11){
-if(p3==0){
-D_0032F720=0;D_0032F724=0;D_0032F728=0;D_0032F72C=0;D_0032F730=0;D_0032F710=0;D_0032F718=0;D_0032F71C=0;D_0032F714=0;D_0032F73C=0;D_0032F738=0;D_0032F734=0;D_0032F740=0;
-return 1;}
-func_00110A80(p1,v,e-8,e-4,e,v,0);
-result=1;}
-j++;e+=16;
-}while(j<n);
-}}
-p2=(unsigned int*)((int)p2+1);
-D_0032F720=0;D_0032F724=0;D_0032F728=0;D_0032F72C=0;D_0032F730=0;D_0032F710=0;D_0032F718=0;D_0032F71C=0;D_0032F714=0;D_0032F73C=0;D_0032F738=0;D_0032F734=0;D_0032F740=0;
-}while((unsigned int)p2<D_002EEF78);
-}
-if(p3){p3[0]=v[0];p3[1]=v[1];p3[2]=v[2];p3[3]=v[3];}
-return result;}
-
-void func_00060E70(void) { extern int D_00326110,D_002EEF80,D_002EEFF0; extern float D_002EEFD8,D_002EEFDC,D_002EEFE0,D_002EEFE4; extern char D_001D5424; int func_0010F750(...); D_002EEF80=0; D_002EEFF0=func_0010F750(&D_001D5424,D_00326110,0xe0); D_002EEFD8=0.0f; D_002EEFDC=0.0f; D_002EEFE0=0.0f; D_002EEFE4=1.0f; }
-
-void func_00060EC0(void) {
-    extern int D_002EEFF0;
-    int func_00110760(...);
-    func_00110760(D_002EEFF0);
-}
-
-void func_00060ED0(void)
+unsigned char func_00060C20(int p1, Vec60 *p2, Vec60 *p3)
 {
-  extern int D_00313B60, D_002EF008, D_00307DB4, D_002EF010, D_002EF000;
-  extern char D_002EEFED;
-  int func_00110420(...);
-  int func_0009DAC0(...);
-  int func_00110480(...);
-  int func_00110060(...);
-  int func_001105E0(...);
-  int func_00110000(...);
-  __declspec(align(16)) float mat[16];
+  extern unsigned int D_002EEF78;
+  extern int *D_002EEF74;
+  extern Ent60 *D_00313B1C, *D_0032F710;
+  extern int D_0032F724, D_0032F72C, D_0032F718, D_0032F71C;
+  extern unsigned int D_0032F714;
+  extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
+  extern bool D_0032F720, D_0032F728, D_0032F730;
+  unsigned char func_00060AD0(...);
+  int func_00110A80(...);
+  bool result = false;
+  Vec60 pos;
+  pos.x = p2->x; pos.y = p2->y; pos.z = p2->z; pos.w = p2->w;
+  unsigned int i, j;
 
-  int parent = **(int **)(D_00313B60 + 0x2c);
-  if (parent)
-    func_00110420(parent, D_00313B60);
-  int node = func_0009DAC0(D_002EF008);
-  func_00110480(node, D_00313B60, 0);
-  func_00110060(*(int *)(D_002EF008 + 0x2c), mat);
-  func_001105E0(D_00313B60, mat, 0);
-  func_00110000(D_00313B60);
-  *(float *)&D_002EF010 = *(float *)&D_00307DB4;
-  *(float *)&D_002EF000 = *(float *)&D_00307DB4;
-  D_002EEFED = 1;
+  for (i = 0; i < D_002EEF78; i++) {
+    D_0032F720 = 1; D_0032F724 = 0; D_0032F728 = 0; D_0032F72C = 0; D_0032F730 = 0;
+    D_0032F710 = D_00313B1C; D_0032F718 = 1000; D_0032F71C = 0x40; D_0032F714 = 0;
+    D_0032F73C = 0; D_0032F738 = 0; D_0032F734 = 0; D_0032F740 = 0;
+    Vec60 hit = pos;
+    if (func_00060AD0(D_002EEF74[i], p1, &hit)) {
+      unsigned int count = D_0032F714;
+      Ent60 *triangles = D_0032F710;
+      for (j = 0; j < count; j++) {
+        if (triangles[j].kind != 0x11) {
+          if (!p3) {
+            D_0032F720 = 0; D_0032F724 = 0; D_0032F728 = 0; D_0032F72C = 0; D_0032F730 = 0;
+            D_0032F710 = 0; D_0032F718 = 0; D_0032F71C = 0; D_0032F714 = 0;
+            D_0032F73C = 0; D_0032F738 = 0; D_0032F734 = 0; D_0032F740 = 0;
+            return true;
+          }
+          Ent60 *tri = &triangles[j];
+          func_00110A80(p1, &pos, tri->a, tri->b, tri->c, &pos, 0);
+          result = true;
+        }
+      }
+    }
+    D_0032F720 = 0; D_0032F724 = 0; D_0032F728 = 0; D_0032F72C = 0; D_0032F730 = 0;
+    D_0032F710 = 0; D_0032F718 = 0; D_0032F71C = 0; D_0032F714 = 0;
+    D_0032F73C = 0; D_0032F738 = 0; D_0032F734 = 0; D_0032F740 = 0;
+  }
+  if (p3)
+    *p3 = pos;
+  return result;
 }
-
-void func_00060F60(void)
-{
-  int func_00101360(...);
-  int func_000A7B80(...);
-  int func_00060ED0(...);
-  func_00101360();
-  func_000A7B80();
-  func_00060ED0();
-  return;
-}
-
-#pragma optimize("p", on)
