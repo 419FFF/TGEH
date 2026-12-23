@@ -210,7 +210,6 @@ static __forceinline void patrol_update(int a, const int skip = 0)
     }
     switch (s->state) {
     case 0:
-        if (skip & 0x100000) break;
         if (!(skip & 0x8000000) && 0.0f == s->backRate && func_000A21A0(s->animBack)) {
             int n;
             func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
