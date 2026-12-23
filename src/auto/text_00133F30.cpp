@@ -510,7 +510,16 @@ void _func_00088F10(int idx, int value);
   RtlLeaveCriticalSection(&_D_003326AC);
 }
 
-void _func_00133F30(S_00133F30 *p)
+  #undef func_00133F30_SetState
+  #define func_00133F30_SetState(stage, idx, value) \
+      if (_D_00332488[stage][idx] != (value)) { \
+          _D_00159EE8 |= 0x800; \
+          _D_00159F20[stage][idx] = (value); \
+          _D_00332488[stage][idx] = (value); \
+      } else (void)0
+
+  void _func_00133F30(S_00133F30 *p)
+
 {
   volatile unsigned int n;
   char new_var2;
