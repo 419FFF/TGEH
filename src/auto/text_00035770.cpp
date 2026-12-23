@@ -45,21 +45,20 @@ struct Vec35770 {
 void func_000A23B0(char *, float);
 void func_00035770(char *a, char *p)
 {
-    struct Axis { float value; char p4[0xc]; short pressed; char p12[6]; };
     float M[16];
     __declspec(align(16)) float M2[16];
 
     switch (*(int *)(p + 0x31c)) {
     case 0: {
+        float t;
+        float E[4];
         float A[4];
-        float B[4];
         float C[3];
         float D[3];
-        float E[3];
-        float hit[22];
-        __declspec(align(16)) int S[0x58];
+        float B[4];
         char str[64];
-        float t;
+        __declspec(align(16)) int S[0x58];
+        float hit[22];
         unsigned int *q;
         A[0] = *(float *)(a + 0xe8);
         A[1] = *(float *)(a + 0xec);
@@ -128,12 +127,8 @@ void func_00035770(char *a, char *p)
         func_0012E650(D, C);
         if (*(float *)(p + 0x368) > 0.01f) {
             vec3_scale((float *)(p + 0x364), D, -1.0f);
-            *(float *)(p + 0x370) = M[12];
-            *(float *)(p + 0x374) = M[13];
-            *(float *)(p + 0x378) = M[14];
-            *(float *)(p + 0x37c) = M[12];
-            *(float *)(p + 0x380) = M[13];
-            *(float *)(p + 0x384) = M[14];
+            ((Vec35770 *)(p + 0x370))->set(*(Vec35770 *)&M[12]);
+            ((Vec35770 *)(p + 0x37c))->set(*(Vec35770 *)&M[12]);
         } else {
             func_0012E650((float *)(p + 0x364), D);
             *(float *)(p + 0x370) = M[12];
@@ -145,11 +140,12 @@ void func_00035770(char *a, char *p)
         }
     }
     case 1: {
-        float T[3];
-        float F[3];
-        float G[3];
+        float r;
         float R[3];
-        float t, r;
+        float T[3];
+        float G[3];
+        float F[3];
+        float t;
         unsigned int *q;
         t = func_000A2310(a + 0x64);
         q = object_get_property(a, &D_001D42A4, 0);
@@ -157,9 +153,7 @@ void func_00035770(char *a, char *p)
         vec3_add((float *)(p + 0x40), (float *)(p + 0x370), T);
         if (anim_is_playing(a + 0x64))
             return;
-        *(float *)(p + 0x40) = *(float *)(p + 0x37c);
-        *(float *)(p + 0x44) = *(float *)(p + 0x380);
-        *(float *)(p + 0x48) = *(float *)(p + 0x384);
+        ((Vec35770 *)(p + 0x40))->set(*(Vec35770 *)(p + 0x37c));
         func_001105E0(*(int *)(a + 0x2c), (float *)(p + 0x10), 1);
         func_00110000(*(int *)(a + 0x2c));
         *(int *)(p + 0x31c) = 2;
@@ -180,10 +174,11 @@ void func_00035770(char *a, char *p)
         return;
     }
     case 2: {
+        float x;
         float X[4];
         float Y[4];
-        float E[3];
-        float t, x;
+        float E[4];
+        float t;
         unsigned int *q;
         func_00110060(*(int *)(a + 0x2c), M);
         X[0] = 1.0f;
@@ -194,12 +189,12 @@ void func_00035770(char *a, char *p)
         Y[1] = 1.0f;
         Y[2] = 0.0f;
         Y[3] = 0.0f;
-        *(float *)(p + 0x35c) -= (*(Axis **)(D_00307D08 + 0x10))[D_00313B34].value * 0.1f;
-        *(float *)(p + 0x358) -= (*(Axis **)(D_00307D08 + 0x10))[D_00313AD0].value * 0.1f;
-        if (*(float *)(p + 0x358) < -1.5533431f)
-            *(float *)(p + 0x358) = -1.5533431f;
-        else if (*(float *)(p + 0x358) > 1.5533431f)
-            *(float *)(p + 0x358) = 1.5533431f;
+        *(float *)(p + 0x35c) -= INPUT_35770->axes[D_00313B34].value * 0.1f;
+        *(float *)(p + 0x358) -= INPUT_35770->axes[D_00313AD0].value * 0.1f;
+        if (*(float *)(p + 0x358) < -1.5533432f)
+            *(float *)(p + 0x358) = -1.5533432f;
+        else if (*(float *)(p + 0x358) > 1.5533432f)
+            *(float *)(p + 0x358) = 1.5533432f;
         E[0] = *(float *)(a + 0xe8);
         E[1] = *(float *)(a + 0xec);
         E[2] = *(float *)(a + 0xf0);
@@ -210,7 +205,7 @@ void func_00035770(char *a, char *p)
         func_00068DA0(M, Y, 0);
         vec3_rotate(X, M);
         func_00068DA0(M, X, 0);
-        if ((*(Axis **)(D_00307D08 + 0x10))[D_00313B2C].value == 0.0f && (*(Axis **)(D_00307D08 + 0x10))[D_00313B3C].value == 0.0f)
+        if (INPUT_35770->axes[D_00313B2C].value == 0.0f && INPUT_35770->axes[D_00313B3C].value == 0.0f)
             M[13] -= D_001E461C * 50.0f;
         func_001105E0(*(int *)(a + 0x2c), M, 1);
         func_00011CB0((float *)(p + 0x10), M);
@@ -221,7 +216,7 @@ void func_00035770(char *a, char *p)
         else
             x = t - **(unsigned int **)(p + 0x350);
         D_00307CF8 = 0;
-        if ((*(Axis **)(D_00307D08 + 0x10))[D_00313B2C].value > 0.0f) {
+        if (INPUT_35770->axes[D_00313B2C].value > 0.0f) {
             *(float *)(p + 0x314) += 5.0f;
             if (*(float *)(p + 0x314) > 300.0f)
                 *(float *)(p + 0x314) = 300.0f;
@@ -231,7 +226,7 @@ void func_00035770(char *a, char *p)
                 anim_play(a + 0x64, 2, q[0], q[1], q[2], 0.2f);
                 func_000A2350(a + 0x64, **(unsigned int **)(p + 0x354) + x);
             }
-        } else if ((*(Axis **)(D_00307D08 + 0x10))[D_00313B3C].pressed > 0) {
+        } else if (INPUT_35770->axes[D_00313B3C].pressed > 0) {
             D_00307CF8 = 1;
             if (p[0x360]) {
                 p[0x360] = 0;
@@ -256,7 +251,7 @@ void func_00035770(char *a, char *p)
     case 3: {
         float X[4];
         float Y[4];
-        float E[3];
+        float E[4];
         func_00110060(*(int *)(a + 0x2c), M2);
         X[0] = 1.0f;
         X[1] = 0.0f;
