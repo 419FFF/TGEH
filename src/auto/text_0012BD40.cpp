@@ -661,8 +661,6 @@ template <int P, int S, int M, int E> static __forceinline void PlayRow(XmModule
 
 void func_0012BF00(XmModule *mod)
 {
-  int new_var;
-  unsigned char new_var2;
   extern XmInstrument D_003319A0;
   extern XmSample D_00331964;
   extern int D_001E7EA8[];
