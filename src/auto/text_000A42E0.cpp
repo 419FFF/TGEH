@@ -622,7 +622,6 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         func_001105E0(part, matrix.m, 0);
         func_00095A30(obj);
     }
-    CUT(5)
     switch (hud_clock.state) {
     case 1:
         if (_D_00311680) break;
