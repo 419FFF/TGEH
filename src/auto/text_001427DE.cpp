@@ -9,9 +9,6 @@ extern "C" unsigned char __readfsbyte(unsigned long);
 extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall KeBugCheck(unsigned long);
 namespace kb { extern "C" __declspec(dllimport) void __stdcall KeBugCheck(unsigned long); }
 extern int D_003252D4;
-/* the thread's C runtime data: a slot in the thread local storage */
-struct ThreadSlots { int unk0[3]; int *data; };
-extern __declspec(thread) ThreadSlots threadSlots;
 extern int D_0037C40C;
 void __stdcall func_00142902(int);
 
