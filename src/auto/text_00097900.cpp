@@ -126,10 +126,10 @@ inline void SetViewport(Viewport *viewport) {
 #pragma optimize("y", on)
 template <int K, int C>
 static __forceinline void DrawShadows() {
-  Matrix transform, temp, view, world;
+  Matrix view, transform, temp, world;
+  QuadVertex2 quad2[4];
   int texture[5];
   Vector3 offset;
-  QuadVertex2 quad2[4];
   int *lastMesh;
   if (!_D_00307C78) return;
   _func_001383B0();
