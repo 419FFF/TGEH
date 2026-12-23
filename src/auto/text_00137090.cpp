@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include "render_state.h"
+#include "string.h"
 extern "C" void (__stdcall * __imp__RtlInitializeCriticalSection)(void*);
 extern "C" void (__stdcall * __imp__RtlEnterCriticalSection)(void*);
 extern "C" void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
@@ -316,8 +317,30 @@ undefined4 func_00137C40(int param_1)
   return *(undefined4 *)(((undefined *)&D_00332A88) + param_1 * 4);
 }
 
-void func_00137C50(void){void __stdcall func_0014AF00(float*);void func_00088F10(int);float a[17];for(int i=0;i<17;i++)a[i]=0;a[12]=0;a[13]=0;a[14]=0;a[4]=1.0f;a[5]=1.0f;a[6]=1.0f;a[7]=1.0f;a[0]=1.0f;a[1]=1.0f;a[2]=1.0f;a[3]=1.0f;a[8]=0.5f;a[9]=0.5f;a[10]=0.5f;a[16]=20.0f;func_0014AF00(a);func_00088F10(0x66);}
-
+#pragma intrinsic(memset)
+void func_00137C50(void)
+{
+  void __stdcall func_0014AF00(float *);
+  float a[17];
+  memset(a, 0, sizeof(a));
+  a[4] = 1.0f;
+  a[5] = 1.0f;
+  a[6] = 1.0f;
+  a[7] = 1.0f;
+  a[0] = 1.0f;
+  a[1] = 1.0f;
+  a[2] = 1.0f;
+  a[3] = 1.0f;
+  a[8] = 0.5f;
+  a[9] = 0.5f;
+  a[10] = 0.5f;
+  a[12] = 0;
+  a[13] = 0;
+  a[14] = 0;
+  a[16] = 20.0f;
+  func_0014AF00(a);
+  func_00088F10(0x66, 0);
+}
 extern "C" void *memcpy(void*,const void*,unsigned int);
 void func_00137CF0(int *p){int func_00116A90(...);int *d=(int*)func_00116A90(0x28,1,1);memcpy(d,p,36);d[9]=-1;}
 
