@@ -365,8 +365,8 @@ template <int C> static __forceinline void hud_draw(int param_1) {
     }
     if ((param_1 == 1 && hud_idle()) || _D_003080AC == 3) {
         _func_000688D0();
-        return;
-    }
+    } else {
+#define BODY_CLOSE }
     switch (trips.state) {
     case 1:
         if (_D_00311680==0 && pieces.complete==0) {
