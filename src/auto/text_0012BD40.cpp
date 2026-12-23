@@ -345,15 +345,34 @@ static __forceinline void PlayRow(XmModule *mod)
     chan->flags = 0;
     if (note->note && note->note != 0xff)
     {
-      chan->realNote = smp->relativeNote + note->note - 1;
-      chan->basePeriod = XmPeriod(mod->flags, chan->realNote, smp);
+      unsigned char key = smp->relativeNote + note->note - 1;
+      int period;
+      chan->realNote = key;
+      if (mod->flags & 1)
+        period = -(key * 64) - smp->finetune / 2 + 0x1e00;
+      else
+      {
+        extern int D_001E7EA8[];
+        extern int D_001E7EAC[];
+        int finetune = smp->finetune;
+        int k = key;
+        int *entry = &D_001E7EA8[k];
+        int delta;
+        period = *entry;
+        if (finetune < 0 && k != 0)
+          delta = period - entry[-1];
+        else
+          delta = D_001E7EAC[k] - period;
+        period += delta * finetune / 128;
+      }
+      chan->basePeriod = period;
       if (!porta)
       {
         chan->period = chan->basePeriod;
         chan->flags = 8;
       }
-      chan->flags |= 3;
       chan->periodDelta = 0;
+      chan->flags |= 3;
     }
     if (note->instrument)
       func_0012BE70((int) chan, (int) smp);
