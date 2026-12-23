@@ -43,9 +43,9 @@ void func_000C35B0(void)
       *(int *)(*p + 0x10c) = 3;
       func_00110480(src->obj[11], *p, 8);
       v = *(PlasmaVertex **)(*p + 0x14c);
-      for (i = 0; i < 12; i++) {
-        double t = (double)i * 0.0833333358f;
-        float k = (float)t;
+      i = 0;
+      do {
+        float k = (float)((double)i * 0.0833333358f);
         float size;
         *(int *)&v->x = 0;
         *(int *)&v->y = 0xc4c80000;
@@ -53,7 +53,7 @@ void func_000C35B0(void)
         *(int *)&v->normal[1] = 0;
         *(int *)&v->normal[2] = 0x3f800000;
         *(int *)&v->normal[3] = 0x3f800000;
-        size = (float)(300.0f - t * 250.0f);
+        size = (float)(300.0f - (double)k * 250.0f);
         v->width = size;
         v->height = size;
         v->z = (float)((double)k * 2500.0f - 300.0f);
@@ -61,9 +61,10 @@ void func_000C35B0(void)
         v->r = 0xff - (char)((double)k * 255.0f);
         v->g = 0x7a - (char)((double)k * 122.0f);
         v->b = 0x5e - (char)((double)k * 94.0f);
+        i++;
         v->a = 0xff;
         v++;
-      }
+      } while (i < 12);
       src++;
       p++;
     } while ((int)src < (int)D_00315450);
@@ -74,34 +75,27 @@ void func_000C35B0(void)
 void func_000C3760(char param_1)
 {
   extern int D_00316058[];
-  int *piVar3 = D_00316058;
-  do {
-    int i = 0;
-    float *pf = (float*)(*(int*)(*piVar3 + 0x14c) + 0x24);
-    do {
-      double k = (double)i * 0.0833333358f;
-      if (param_1 != 0) {
-        float f = (float)(300.0f - 100.0f * k);
-        pf[-1] = f;
-        pf[0] = f;
-        *((unsigned char*)pf - 0x18) = (unsigned char)(0xff - (char)(255.0f * k));
-        *((unsigned char*)pf - 0x17) = (unsigned char)(0x7a - (char)(122.0f * k));
-        *((unsigned char*)pf - 0x16) = (unsigned char)(0x5e - (char)(k * 94.0f));
+  int j;
+  for (j = 0; j < 16; j++) {
+    int i;
+    PlasmaVertex *v = *(PlasmaVertex **)(D_00316058[j] + 0x14c);
+    for (i = 0; i < 12; i++, v++) {
+      float k = i * 0.0833333358f;
+      if (param_1) {
+        v->height = v->width = 300.0f - k * 250.0f;
+        v->r = 0xff - (char)(k * 255.0f);
+        v->g = 0x7a - (char)(k * 122.0f);
+        v->b = 0x5e - (char)(k * 94.0f);
+        v->a = 0xff;
       } else {
-        float f;
-        *((unsigned char*)pf - 0x18) = 0;
-        *((unsigned char*)pf - 0x17) = 0x80;
-        *((unsigned char*)pf - 0x16) = 0xff;
-        f = (float)(200.0f - k * 100.0f);
-        pf[-1] = f;
-        pf[0] = f;
+        v->height = v->width = 200.0f - k * 100.0f;
+        v->r = 0;
+        v->g = 0x80;
+        v->b = 0xff;
+        v->a = 0xff;
       }
-      i++;
-      *((unsigned char*)pf - 0x15) = 0xff;
-      pf += 12;
-    } while (i < 12);
-    piVar3++;
-  } while ((int)piVar3 < (int)&D_00316058[0] + 0x40);
+    }
+  }
 }
 
 void func_000C3830(void)
