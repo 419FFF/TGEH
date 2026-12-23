@@ -172,7 +172,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
         char *q = (char *)(a + 0x150);
     Patrol *s = *(Patrol **)(a + 0x110);
 
-    if (!(skip & 16) && q[0x24]) {
+    if (q[0x24]) {
         if (IN(q, 0x28) == 4) {
             q[0x24] = 0;
             s->state = 7;
