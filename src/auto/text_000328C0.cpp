@@ -114,11 +114,25 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
     self->vel.y -= D_001E461C * 4000.0f;
     if (self->vel.y < -3000.0f) self->vel.y = -3000.0f;
     func_0012ED20(&query.vel, &self->vel, D_001E461C);
+    if (BIT(8)) {
+        query.radius = 30.0f;
+        query.minX = _D_002EE848.x * 0.4f + 5.0f;
+        query.minZ = _D_002EE848.z * 0.4f + 5.0f;
+        query.context = D_002EDDE8;
+        query.callback = func_0002E300;
+    } else if (BIT(10)) {
+        query.minX = _D_002EE848.x * 0.4f + 5.0f;
+        query.context = D_002EDDE8;
+        query.callback = func_0002E300;
+        query.radius = 30.0f;
+        query.minZ = _D_002EE848.z * 0.4f + 5.0f;
+    } else {
     query.context = D_002EDDE8;
     query.callback = func_0002E300;
     query.minX = _D_002EE848.x * 0.4f + 5.0f;
     query.minZ = _D_002EE848.z * 0.4f + 5.0f;
     query.radius = 30.0f;
+    }
     func_0006D7A0(object, self->mtx, &query);
     unsigned int flags;
 #define CUT(k) if (((N >> 12) & 15) == (k)) return
