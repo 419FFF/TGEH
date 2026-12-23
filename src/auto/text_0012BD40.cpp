@@ -659,226 +659,215 @@ template <int P, int S, int M, int E> static __forceinline void PlayRow(XmModule
   }
 }
 
-void func_0012BF00(char *p)
+void func_0012BF00(XmModule *mod)
 {
-  extern char D_003319A0;
-  char *new_var5;
-  extern char D_00331964;
+  int new_var;
+  unsigned char new_var2;
+  extern XmInstrument D_003319A0;
+  extern XmSample D_00331964;
   extern int D_001E7EA8[];
-  int new_var3;
   extern int D_001E7EAC[];
   void func_0012BE70(int, int);
-  void func_0012BB70(char *, int);
-  char *new_var6;
-  volatile unsigned short new_var2;
-  void func_0012BA40(char *, char *, char *, int, int, char *, int, int, int, char *, char *, char *, char *, int);
-  void func_0012B750(char *);
-  void func_001271F0(char *, int);
-  void func_0012BCF0(char *);
-  void func_0012B800(char *, char *);
+  void func_0012BB70(XmChannel *, unsigned char);
+  void func_0012BA40(XmChannel *, int *, int *, unsigned char, int, XmPoint *, unsigned char, unsigned char, unsigned char, int *, int *, unsigned char *, int *, unsigned char);
+  void func_0012B750(XmChannel *);
+  void func_001271F0(XmModule *, int);
+  volatile unsigned int new_var3;
+  void func_0012BCF0(XmChannel *);
+  void func_0012B800(XmChannel *, XmInstrument *);
   void func_0012BD40(char *, int, char *);
-  int new_var7;
-  unsigned char empty[6];
+  XmNote empty;
   char jumped;
-  char *pat;
-  unsigned char new_var4;
+  XmPattern *pattern;
   int i;
-  int new_var;
-  memset(empty, 0, sizeof(empty));
-  *((int *) (p + 0x154)) = -1;
-  *((int *) (p + 0x150)) = -1;
+  memset(&empty, 0, sizeof(empty));
+  mod->nextOrder = -1;
+  mod->nextRow = -1;
   jumped = 0;
-  pat = (*((char **) p)) + (((unsigned char) p[(*((int *) (p + 0x148))) + 0x2c]) * 8);
-  if (pat == 0)
+  pattern = &mod->patterns[mod->orders[mod->order]];
+  if (pattern == 0)
   {
     return;
   }
-  for (i = 0; i < (*((short *) (p + 0x18))); i++)
+  for (i = 0; i < mod->channelCount; i++)
   {
-    char *row = (*((char **) (pat + 4))) + (i * 8);
-    unsigned char *notes = *((unsigned char **) (row + 4));
-    unsigned char *note = empty;
-    char *ch;
-    char *ins;
-    char *smp;
+    XmRowList *list = &pattern->channels[i];
+    XmNote *notes = list->notes;
+    XmNote *note = &empty;
+    XmChannel *chan;
+    XmInstrument *ins;
+    XmSample *smp;
     unsigned char hi;
     unsigned char lo;
     unsigned char porta;
-    int save8;
-    int savec;
-    int save10;
+    int oldVolume;
+    int oldPeriod;
+    int oldPan;
     if (notes != 0)
     {
       unsigned int j;
-      for (j = 0; j < (*((unsigned int *) row)); j++)
+      for (j = 0; j < list->count; j++)
       {
-        if (notes[j * 6] == (*((int *) (p + 0x144))))
+        if (notes[j].row == mod->row)
         {
-          note = notes + (j * 6);
+          note = &notes[j];
           break;
         }
       }
 
     }
-    hi = note[5] >> 4;
-    lo = note[5] & 0xf;
-    ch = (*((char **) (p + 8))) + (i * 0xc8);
-    porta = ((note[4] == 3) || (note[4] == 5)) ? (1) : (0);
-    if ((((*((int *) (ch + 0xbc))) == 0) || (ch[0x61] != 0)) && porta)
+    hi = note->param >> 4;
+    lo = note->param & 0xf;
+    chan = &mod->channels[i];
+    porta = (note->effect == 3) || (note->effect == 5);
+    if (((chan->playing == 0) || chan->keyoff) && porta)
     {
       porta = 0;
     }
-    if ((note[2] != 0) && (!porta))
+    if (note->instrument && (!porta))
     {
-      ch[0x62] = note[2] - 1;
+      chan->instrument = note->instrument - 1;
     }
-    if (((note[1] != 0) && (note[1] != 0xff)) && (!porta))
+    if ((note->note && (note->note != 0xff)) && (!porta))
     {
-      ch[0] = note[1] - 1;
+      chan->note = note->note - 1;
     }
-    if (((unsigned char) ch[0x62]) > ((*((short *) (p + 0x24))) - 1))
+    if (chan->instrument >= mod->instrumentCount)
     {
       ins = &D_003319A0;
       smp = &D_00331964;
     }
     else
     {
-      unsigned int k;
-      ins = (*((char **) (p + 4))) + (((unsigned char) ch[0x62]) * 0x130);
-      k = (unsigned char) ins[((unsigned char) ch[0]) + 0x20];
-      if (((int) k) >= (*((int *) (ins + 0x18))))
+      ins = &mod->instruments[chan->instrument];
+      if (ins->keymap[chan->note] >= ins->sampleCount)
       {
         smp = &D_00331964;
       }
       else
       {
-        smp = (*((char **) (ins + 0x1c))) + (k * 0x38);
+        smp = &ins->samples[ins->keymap[chan->note]];
       }
       if (!porta)
       {
-        *((char **) (ch + 4)) = smp;
+        chan->sample = smp;
       }
     }
-    savec = *((int *) (ch + 0xc));
-    save8 = *((int *) (ch + 8));
-    save10 = *((int *) (ch + 0x10));
-    if ((ch[0x68] == 7) && (note[4] != 7))
+    oldVolume = chan->volume;
+    oldPeriod = chan->period;
+    oldPan = chan->pan;
+    if ((chan->lastEffect == 7) && (note->effect != 7))
     {
-      *((int *) (ch + 0xc)) = (*((int *) (ch + 0x14))) + savec;
+      chan->volume = oldVolume + chan->volumeDelta;
     }
-    ch[0x68] = note[4];
-    *((int *) (ch + 0x14)) = 0;
-    ch[2] = 0;
-    new_var = 1;
-    new_var4 = (unsigned char) ins[0x127];
-    if ((note[new_var] != 0) && (note[new_var] != 0xff))
+    chan->lastEffect = note->effect;
+    chan->volumeDelta = 0;
+    chan->flags = 0;
+    if (note->note && (note->note != 0xff))
     {
-      unsigned char n = (smp[0x31] + note[new_var]) - new_var;
-      int per;
-      ch[0x63] = n;
-      if (p[0x26] & new_var)
+      int period;
+      chan->realNote = (note->note + smp->relativeNote) - 1;
+      if (mod->flags & 1)
       {
-        per = (0x1e00 - (n * 64)) - (smp[0x2d] / 2);
+        period = ((short) ((-(chan->realNote * 64)) - (smp->finetune / 2))) + 0x1e00;
       }
       else
       {
-        int ft = smp[0x2d];
-        int base = D_001E7EA8[n];
-        int d;
-        new_var7 = ft;
-        if ((new_var7 < 0) && (n != 0))
+        int finetune = smp->finetune;
+        int key = chan->realNote;
+        int *entry = &D_001E7EA8[key];
+        int base = *entry;
+        int delta;
+        if ((finetune < 0) && (key != 0))
         {
-          d = base - D_001E7EA8[n - new_var];
+          delta = base - entry[-1];
         }
         else
         {
-          d = D_001E7EAC[n] - base;
+          delta = D_001E7EAC[key] - base;
         }
-        ch[2] |= 3;
-        per = base + ((d * new_var7) / 128);
+        period = base + ((delta * finetune) / 128);
       }
-      *((int *) (ch + 0x64)) = per;
+      chan->basePeriod = period;
       if (!porta)
       {
-        *((int *) (ch + 8)) = per;
-        ch[2] = 8;
+        chan->period = chan->basePeriod;
+        chan->flags = 8;
       }
-      *((int *) (ch + 0x18)) = 0;
+      chan->periodDelta = 0;
+      chan->flags |= 3;
     }
-    if (note[2] != 0)
+    if (note->instrument)
     {
-      func_0012BE70((int) ch, (int) smp);
+      func_0012BE70((int) chan, (int) smp);
     }
-    if (note[3] != 0)
+    if (note->volume)
     {
-      func_0012BB70(ch, note[3]);
+      func_0012BB70(chan, note->volume);
     }
-    if ((note[new_var] == 0xff) || (note[4] == 0x14))
+    if ((note->note == 0xff) || (note->effect == 0x14))
     {
-      ch[0x61] = new_var;
+      chan->keyoff = 1;
     }
-    new_var3 = 2;
-    if (ins[0x128] & new_var)
+    if (ins->volType & 1)
     {
-      if (ch[0x38] == 0)
+      if (!chan->volEnv.stopped)
       {
-        func_0012BA40(ch, ch + 0x28, ch + 0x24, ins[0x128], (unsigned char) ins[0x120], ins + 0x80, (unsigned char) ins[0x124], (unsigned char) ins[0x123], (unsigned char) ins[0x122], ch + 0x30, ch + 0x2c, ch + 0x38, ch + 0x34, 2);
+        func_0012BA40(chan, &chan->volEnv.pos, &chan->volEnv.tick, ins->volType, ins->volCount, ins->volPoints, ins->volLoopEnd, ins->volLoopStart, ins->volSustain, &chan->volEnv.value, &chan->volEnv.frac, &chan->volEnv.stopped, &chan->volEnv.delta, 2);
       }
     }
     else
-      if (ch[0x61] != 0)
+      if (chan->keyoff)
     {
-      *((int *) (ch + 0x30)) = 0;
+      chan->volEnv.value = 0;
     }
-    if ((ins[0x129] & new_var) && (ch[0x50] == 0))
+    if ((ins->panType & 1) && (!chan->panEnv.stopped))
     {
-      func_0012BA40(ch, ch + (((((0x40 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu), ch + 0x3c, ins[0x129], (unsigned char) ins[0x121], ins + 0xd0, new_var4, (unsigned char) ins[0x126], (unsigned char) ins[0x125], ch + 0x48, ch + 0x44, ch + 0x50, ch + 0x4c, 4);
+      func_0012BA40(chan, &chan->panEnv.pos, &chan->panEnv.tick, ins->panType, ins->panCount, ins->panPoints, ins->panLoopEnd, ins->panLoopStart, ins->panSustain, &chan->panEnv.value, &chan->panEnv.frac, &chan->panEnv.stopped, &chan->panEnv.delta, 4);
     }
-    if (ch[0x61] != 0)
+    if (chan->keyoff)
     {
-      *((int *) (ch + 0x54)) -= *((unsigned short *) (ins + 0x12e));
-      if ((*((int *) (ch + 0x54))) < 0)
+      chan->fade -= ins->fadeout;
+      if (chan->fade < 0)
       {
-        *((int *) (ch + 0x54)) = 0;
+        chan->fade = 0;
       }
-      ch[2] |= 2;
+      chan->flags |= 2;
     }
-    unsigned char &param = note[5];
-    switch (note[4])
+    switch (note->effect)
     {
       case 1:
-        if (param)
+        if (note->param)
       {
-        ch[0x75] = param;
+        chan->portaUp = note->param;
       }
         break;
 
       case 2:
-        if (param)
+        if (note->param)
       {
-        ch[0x74] = param;
+        chan->portaDown = note->param;
       }
         break;
 
       case 3:
-        if (param)
+        if (note->param)
       {
-        ch[0x80] = param;
+        chan->portaSpeed = note->param;
       }
-        *((int *) (ch + 0x7c)) = *((int *) (ch + 0x64));
-        goto porta_tail;
-        new_var2 = ((unsigned char) ch[0xa4]) * 4;
+        chan->portaTarget = chan->basePeriod;
+        goto checkPorta;
 
       case 5:
-        *((int *) (ch + 0x7c)) = *((int *) (ch + 0x64));
-        if (param)
+        chan->portaTarget = chan->basePeriod;
+        if (note->param)
       {
-        ch[0x78] = param;
+        chan->volumeSlide = note->param;
       }
-        porta_tail:
+        checkPorta:
       if (porta)
       {
-        ch[2] &= 0xf6;
+        chan->flags &= ~9;
       }
 
         break;
@@ -886,94 +875,89 @@ void func_0012BF00(char *p)
       case 4:
         if (hi)
       {
-        ch[0x82] = hi;
+        chan->vibratoSpeed = hi;
       }
         if (lo)
       {
-        ch[0x83] = lo;
+        chan->vibratoDepth = lo;
       }
-        func_0012B750(ch);
+        func_0012B750(chan);
         break;
 
       case 6:
-        if (param)
+        if (note->param)
       {
-        ch[0x78] = param;
+        chan->volumeSlide = note->param;
       }
-        func_0012B750(ch);
+        func_0012B750(chan);
         break;
 
       case 7:
         if (hi)
       {
-        ch[0x86] = hi;
+        chan->tremoloSpeed = hi;
       }
         if (lo)
       {
-        ch[0x87] = lo;
+        chan->tremoloDepth = lo;
       }
         break;
 
       case 8:
-        *((int *) (ch + 0x10)) = param;
-        ch[2] |= 4;
+        chan->pan = note->param;
+        chan->flags |= 4;
         break;
 
       case 9:
+        if (note->param)
       {
-        unsigned int off;
-        if (param)
-        {
-          *((int *) (ch + 0x6c)) = param;
-        }
-        off = (*((int *) (ch + 0x6c))) << 8;
-        if (off >= ((unsigned int) ((*((int *) (smp + 0x24))) + (*((int *) (smp + 0x20))))))
-        {
-          ch[2] = (ch[2] & 0xf7) | 0x20;
-        }
-        else
-        {
-          *((int *) (ch + 0xb4)) = off;
-        }
-        break;
+        chan->sampleOffset = note->param;
       }
+        if (((unsigned int) (chan->sampleOffset << 8)) >= (smp->loopStart + smp->loopLength))
+      {
+        chan->flags = (chan->flags & (~8)) | 0x20;
+      }
+      else
+      {
+        chan->startOffset = chan->sampleOffset << 8;
+      }
+        break;
 
       case 10:
-        if (param)
+        if (note->param)
       {
-        ch[0x78] = param;
+        chan->volumeSlide = note->param;
       }
         break;
 
       case 11:
-        *((int *) (p + 0x154)) = param;
-        *((int *) (p + 0x150)) = 0;
-        if ((*((int *) (p + 0x154))) >= (*((short *) (p + 0x14))))
+        mod->nextOrder = note->param;
+        mod->nextRow = 0;
+        if (mod->nextOrder >= mod->orderCount)
       {
-        *((int *) (p + 0x154)) = 0;
+        mod->nextOrder = 0;
       }
-        jumped = new_var;
+        jumped = 1;
         break;
 
       case 12:
-        *((int *) (ch + 0xc)) = param;
-        ch[2] |= 2;
+        chan->volume = note->param;
+        chan->flags |= 2;
         break;
 
       case 13:
-        *((int *) (p + 0x150)) = (hi * 10) + lo;
-        if ((*((int *) (p + 0x150))) > 0x3f)
+        mod->nextRow = (hi * 10) + lo;
+        if (mod->nextRow > 0x3f)
       {
-        *((int *) (p + 0x150)) = 0;
+        mod->nextRow = 0;
       }
         if (!jumped)
       {
-        new_var5 = p + 0x148;
-        *((int *) (p + 0x154)) = (*((int *) new_var5)) + new_var;
+        mod->nextOrder = mod->order + 1;
       }
-        if ((*((int *) (p + 0x154))) >= (*((short *) (p + 0x14))))
+        if (mod->nextOrder >= mod->orderCount)
       {
-        *((int *) (p + 0x154)) = 0;
+        mod->nextOrder = 0;
       }
         break;
 
@@ -983,233 +967,184 @@ void func_0012BF00(char *p)
         case 1:
           if (lo)
         {
-          ch[0xa4] = lo;
+          chan->finePortaUp = lo;
         }
-          *((int *) (ch + 8)) -= new_var2;
+          chan->period -= chan->finePortaUp * 4;
           break;
 
         case 2:
           if (lo)
         {
-          ch[0xa5] = lo;
+          chan->finePortaDown = lo;
         }
-          *((int *) (ch + 8)) += ((unsigned char) ch[0xa5]) * 4;
+          chan->period += chan->finePortaDown * 4;
           break;
 
         case 4:
-          ch[0x9e] = (ch[0x9e] & 0xf0) | lo;
+          chan->waveControl = (chan->waveControl & 0xf0) | lo;
           break;
 
         case 5:
-          smp[0x2d] = lo;
+          smp->finetune = lo;
           break;
 
         case 6:
           if (!lo)
         {
-          *((int *) (ch + 0x94)) = *((int *) (p + 0x144));
+          chan->loopRow = mod->row;
         }
         else
         {
-          if ((*((int *) (ch + 0x98))) == 0)
+          if (chan->loopCount == 0)
           {
-            *((int *) (ch + 0x98)) = lo;
+            chan->loopCount = lo;
           }
           else
           {
-            (*((int *) (ch + 0x98)))--;
+            chan->loopCount--;
           }
-          if ((*((int *) (ch + 0x98))) != 0)
+          if (chan->loopCount != 0)
           {
-            *((int *) (p + 0x144)) = (*((int *) (ch + 0x94))) - new_var;
+            mod->row = chan->loopRow - 1;
           }
         }
           break;
 
         case 7:
-          ch[0x9e] = (ch[0x9e] & 0xf) | (lo << 4);
+          chan->waveControl = (chan->waveControl & 0xf) | (lo << 4);
           break;
 
         case 8:
-          *((int *) (ch + 0x10)) = (*((short *) (ch + 0xb2)) = lo << 4);
-          ch[2] |= 4;
+          chan->pan = lo << 4;
+          chan->defaultPan = chan->pan;
+          chan->flags |= 4;
           break;
 
         case 10:
           if (lo)
         {
-          ch[0xa3] = lo;
+          chan->fineVolume = lo;
         }
-          *((int *) (ch + 0xc)) += (unsigned char) ch[0xa3];
-          if ((*((int *) (ch + 0xc))) > 0x40)
+          chan->volume += chan->fineVolume;
+          if (chan->volume > 0x40)
         {
-          *((int *) (ch + 0xc)) = 0x40;
+          chan->volume = 0x40;
         }
-          ch[new_var3] |= new_var3;
+          chan->flags |= 2;
           break;
 
         case 11:
           if (lo)
         {
-          ch[0xa3] = lo;
+          chan->fineVolume = lo;
         }
-          *((int *) (ch + 0xc)) -= (unsigned char) ch[0xa3];
-          if ((*((int *) (ch + 0xc))) < 0)
+          chan->volume -= chan->fineVolume;
+          if (chan->volume < 0)
         {
-          *((int *) (ch + 0xc)) = 0;
+          chan->volume = 0;
         }
-          ch[new_var3] |= new_var3;
+          chan->flags |= 2;
           break;
 
         case 13:
-          *((int *) (ch + 0xc)) = savec;
-          ch[new_var3] &= 0xf0;
-          *((int *) (ch + 0x10)) = save10;
-          *((int *) (ch + 8)) = save8;
+          chan->volume = oldVolume;
+          chan->pan = oldPan;
+          chan->flags &= 0xf0;
+          chan->period = oldPeriod;
           break;
+          new_var = mod->speed;
 
         case 14:
-          *((int *) (p + 0x14c)) = lo * (*((int *) (p + 0x13c)));
+          mod->patternDelay = new_var * lo;
           break;
 
       }
 
         break;
-        new_var6 = p;
 
       case 15:
-        if (param < 0x20)
+        if (note->param < 0x20)
       {
-        *((int *) (new_var6 + 0x13c)) = param;
+        mod->speed = note->param;
       }
       else
       {
-        func_001271F0(new_var6, param);
+        func_001271F0(mod, note->param);
       }
         break;
 
       case 16:
-        *((int *) (new_var6 + 0x130)) = param;
-        if ((*((int *) (new_var6 + 0x130))) > 0x40)
+        mod->globalVolume = new_var2;
+        if (mod->globalVolume > 0x40)
       {
-        *((int *) (new_var6 + 0x130)) = 0x40;
+        mod->globalVolume = 0x40;
       }
-        ch[new_var3] |= new_var3;
+        chan->flags |= 2;
         break;
 
       case 17:
-        if (param)
+        if (note->param)
       {
-        p[0x134] = param;
+        mod->globalSlide = note->param;
       }
         break;
 
       case 21:
-        if (ins[0x128] & new_var)
+        if (ins->volType & 1)
       {
-        unsigned short pos = param;
-        unsigned short *pt = (unsigned short *) (ins + 0x84);
-        int j = 0;
-        int n;
-        while ((pos > (*pt)) && (j < ((unsigned char) ins[0x120])))
-        {
-          pt += new_var3;
-          j++;
-        }
-
-        *((int *) (ch + 0x28)) = j;
-        n = (unsigned char) ins[0x120];
-        if (j >= (n - new_var))
-        {
-          *((int *) (ch + 0x30)) = *((unsigned short *) ((ins + (n * 4)) + 0x7e));
-          ch[0x38] = new_var;
-        }
-        else
-        {
-          int y0;
-          int x0;
-          int dx;
-          int v;
-          ch[0x38] = 0;
-          *((int *) (ch + 0x24)) = param;
-          y0 = (*((unsigned short *) ((ins + (j * 4)) + 0x82))) << 16;
-          x0 = *((unsigned short *) ((ins + (j * 4)) + 0x80));
-          dx = (*((unsigned short *) ((ins + (j * 4)) + 0x84))) - x0;
-          if (dx)
-          {
-            *((int *) (ch + 0x34)) = (((*((unsigned short *) ((ins + ((j + new_var) * 4)) + 0x82))) << 16) - y0) / dx;
-          }
-          else
-          {
-            *((int *) (ch + 0x34)) = 0;
-          }
-          v = (((*((int *) (ch + 0x24))) - x0) * (*((int *) (ch + 0x34)))) + y0;
-          *((int *) (ch + 0x2c)) = v;
-          *((int *) (ch + 0x28)) = j + new_var;
-          *((int *) (ch + 0x30)) = v >> 16;
-        }
-        dummy_label_905552:
-        ;
-
-        ;
-        ;
-        ;
-        ;
-        ;
-        ;
-        ;
+        XmSeekEnvelope(chan, ins, note->param);
       }
         break;
 
       case 25:
-        if (param)
+        if (note->param)
       {
-        ch[0x79] = param;
-        ch[new_var3] |= 4;
+        chan->panSlide = note->param;
+        chan->flags |= 4;
       }
         break;
 
       case 27:
-        if (param)
+        if (new_var3 = note->param)
       {
-        ch[0x7a] = hi;
-        ch[0x7b] = lo;
+        chan->retrigVolume = hi;
+        chan->retrigTicks = lo;
       }
         break;
 
       case 29:
-        if (param)
+        if (new_var3)
       {
-        ch[0x8f] = hi + new_var;
-        ch[0x90] = lo + new_var;
-        func_0012BCF0(ch);
+        chan->tremorOn = hi + 1;
+        chan->tremorOff = lo + 1;
       }
+        func_0012BCF0(chan);
         break;
 
       case 33:
-        if (hi == new_var)
+        if (hi == 1)
       {
         if (lo)
         {
-          ch[0x77] = lo;
+          chan->xfinePortaUp = lo;
         }
-        *((int *) (ch + 8)) -= (unsigned char) ch[0x77];
+        chan->period -= chan->xfinePortaUp;
       }
       else
-        if (hi == new_var3)
+        if (hi == 2)
       {
         if (lo)
         {
-          ch[0x76] = lo;
+          chan->xfinePortaDown = lo;
         }
-        *((int *) (ch + 8)) += (unsigned char) ch[0x76];
+        chan->period += chan->xfinePortaDown;
       }
         break;
 
     }
 
-    func_0012B800(ch, ins);
-    func_0012BD40(ch, i, new_var6);
+    func_0012B800(chan, ins);
+    func_0012BD40((char *) chan, (int) smp, (char *) mod);
   }
 
 }
