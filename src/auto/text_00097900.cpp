@@ -444,24 +444,28 @@ static __forceinline void DrawShadows() {
           colors[0][1] = 200 / 255.0f;
           colors[0][2] = 200 / 255.0f;
         }
+        if (V(4)) colors[1][1] = 0.4f;
         colors[1][0] = 0.4f;
-        colors[1][1] = 0.4f;
+        if (!V(4)) colors[1][1] = 0.4f;
+        if (V(4)) colors[2][1] = 0.4f;
         colors[2][0] = 0.4f;
-        colors[2][1] = 0.4f;
+        if (!V(4)) colors[2][1] = 0.4f;
         colors[2][2] = 0.4f;
         colors[1][2] = 100 / 255.0f;
       }
       break;
     default:
+      if (V(4)) colors[0][2] = 180 / 255.0f;
       colors[0][0] = 180 / 255.0f;
       colors[0][1] = 180 / 255.0f;
-      colors[0][2] = 180 / 255.0f;
+      if (!V(4)) colors[0][2] = 180 / 255.0f;
       colors[1][0] = 0.4f;
       colors[1][1] = 0.4f;
       colors[1][2] = 50 / 255.0f;
       colors[2][0] = 0.4f;
+      if (V(4)) colors[2][2] = 50 / 255.0f;
       colors[2][1] = 50 / 255.0f;
-      colors[2][2] = 50 / 255.0f;
+      if (!V(4)) colors[2][2] = 50 / 255.0f;
     }
     colors[0][3] = 1.0f;
     colors[1][3] = 1.0f;
