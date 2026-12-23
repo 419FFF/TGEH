@@ -445,7 +445,7 @@ static __forceinline void slide_update(int param_1, int *param_2)
 {
     extern int D_00307D08;
     extern int D_00313AF8, D_00313B34, D_00313AD0, D_00313A68;
-    extern int D_00307DF8;
+    extern int g_player;
     extern undefined D_001D3E34, D_001D3E28;
     extern float D_001E461C;
     extern int D_00307DD8;
