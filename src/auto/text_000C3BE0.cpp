@@ -10,6 +10,28 @@ struct S_000C44A0 { int obj; char on; char pad[3]; float x, y, z, vx, vy; int w;
 struct Q_000C44A0 { float x, y, z, w; };
 struct P_000C48B0 { float w; char on; char pad[3]; float x, y, z; };
 
+/* the flying level's state: one big struct at D_00314F08 */
+struct FlyVec { float x, y, z; };
+struct FlyShot { int *obj; char active; FlyVec pos; FlyVec speed; int pad20; float spin, scale; };
+struct FlyRing { int *obj; char active, whole; FlyVec pos; char unk14[0x14]; int *obj2; char aimed; int model; int unk34; float unk38, unk3C; };
+struct FlyEnemy { int unk0; FlyVec pos; char unk10[0xc]; int health, state; char unk24, aimed, dying; FlyVec start; char unk34[0xc]; int unk40[20]; };
+struct FlyGame {
+  char unk0[0xc]; int unkC; char unk10[0x48];
+  FlyVec ship; char unk64[4];
+  FlyVec aim; char unk74[4];
+  FlyVec boss; char unk84[0x1c];
+  FlyVec stick; char unkAC[0x64]; int world; char unk114[0x174];
+  FlyShot shots[16];
+  FlyShot bullets[16];
+  FlyRing rings[10];
+  int unkA88, unkA8C, hits; char aiming; int unkA98, bombTimer, unkAA0, unkAA4;
+  FlyEnemy enemies[5];
+  FlyVec camera; char unkD84[0xc];
+  int sfxD90, sfxD94, sfxD98, sfxD9C, sfxDA0, sfxDA4, unkDA8[3], sfxDB4, sfxDB8, sfxDBC, sfxDC0, sfxDC4;
+};
+extern char D_00314F08[];
+#define FLY ((FlyGame *)D_00314F08)
+
 void func_000C3BE0(void) {
  extern float D_00314FA8,D_00314FAC,D_00314FB0,D_00315C80,D_00315C84,D_00315C88,D_00314F70,D_00314F74,D_00314F78;
  extern float D_001D9CC0,D_001D9CBC,D_001D9CB8,D_001D9CB4,D_001D9CB0,D_001D4EB0,D_001D35FC;
