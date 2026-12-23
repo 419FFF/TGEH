@@ -16,13 +16,21 @@ static __forceinline float dot_00131060(const float *a, const float *b)
 {
   return a[0] * b[0] + b[1] * a[1] + a[2] * b[2];
 }
-static __forceinline float dotReversed_00131060(const float *a, const float *b)
+static __forceinline void crossV_00131060(V3_00131060 &out, const V3_00131060 &a, const V3_00131060 &b)
 {
-  return a[2] * b[2] + a[1] * b[1] + a[0] * b[0];
+  out.x = a.y * b.z - a.z * b.y;
+  out.y = a.z * b.x - a.x * b.z;
+  out.z = a.x * b.y - a.y * b.x;
 }
-static __forceinline float dotPlain_00131060(const float *a, const float *b)
+static __forceinline float dotV_00131060(const V3_00131060 &a, const V3_00131060 &b)
 {
-  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  return a.x * b.x + a.y * b.y + a.z * b.z;
+}
+static __forceinline void setV_00131060(V3_00131060 &out, const V3_00131060 &a)
+{
+  out.x = a.x;
+  out.y = a.y;
+  out.z = a.z;
 }
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
