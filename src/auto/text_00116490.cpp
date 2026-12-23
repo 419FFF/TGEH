@@ -368,40 +368,30 @@ void _func_00116CC0(HHeap *h, HNode *n)
 {
     extern void _func_001166D0(HHeap *, HNode *, HNode *);
     unsigned int addr;
-    unsigned int u;
-    HNode *p;
     HNode *ins;
+    HNode *node;
+    HNode *cur;
     HNode *nx;
     int i;
 
-    u = h->used;
     h->count--;
-    u -= n->size;
-    p = h->tail;
-    h->used = u;
-    if (p != 0) {
-        do {
-            if (p->addr <= n->addr) {
-                ins = p->next;
-                goto found;
-            }
-            p = p->prev;
-        } while (p != 0);
+    h->used -= n->size;
+    for (ins = h->tail; ins != 0; ins = ins->prev) {
+        if (ins->addr <= n->addr) {
+            ins = ins->next;
+            goto found;
+        }
     }
     ins = h->head;
 found:
-    p = h->freeList;
-    h->freeList = p->next;
-    p->next = 0;
-    p->prev = 0;
-    p->addr = 0;
-    p->size = 0;
-    p->unk10 = 0;
+    node = h->freeList;
+    h->freeList = node->next;
+    memset(node, 0, sizeof(HNode));
     h->freeCount--;
-    p->addr = n->addr;
-    p->size = n->size;
+    node->addr = n->addr;
+    node->size = n->size;
     addr = n->addr;
-    _func_001166D0(h, p, ins);
+    _func_001166D0(h, node, ins);
     if (n->prev != 0)
         n->prev->next = n->next;
     else
@@ -410,20 +400,17 @@ found:
         n->next->prev = n->prev;
     else
         h->tail2 = n->prev;
-    n->next = h->freeList;
-    h->freeList = n;
-    n->addr = 0;
-    n->size = 0;
-    h->freeCount++;
-    if (p->prev != 0)
-        p = p->prev;
-    i = 0;
-    do {
-        nx = p->next;
+    HFree(h, n);
+    cur = node;
+    node = node->prev;
+    if (node != 0)
+        cur = node;
+    for (i = 0; i < 3; i++) {
+        nx = cur->next;
         if (nx == 0)
             break;
-        if (p->addr + p->size == nx->addr) {
-            p->size = nx->size + p->size;
+        if (cur->addr + cur->size == nx->addr) {
+            cur->size += nx->size;
             if (nx->prev != 0)
                 nx->prev->next = nx->next;
             else
@@ -432,25 +419,19 @@ found:
                 nx->next->prev = nx->prev;
             else
                 h->tail = nx->prev;
-            nx->next = h->freeList;
-            h->freeList = nx;
-            nx->addr = 0;
-            nx->size = 0;
-            h->freeCount++;
-            nx = p;
+            HFree(h, nx);
+        } else {
+            cur = nx;
         }
-        i++;
-        p = nx;
-    } while (i < 3);
+    }
     if (addr >= h->mark) {
-        addr = h->base;
+        unsigned int top = h->base;
         for (nx = h->tail; nx != 0; nx = nx->prev) {
-            unsigned int e = nx->size + nx->addr;
-            if (e < h->mark)
+            if (nx->addr + nx->size < h->mark)
                 break;
-            addr = e;
+            top = nx->addr + nx->size;
         }
-        h->mark = addr;
+        h->mark = top;
     }
 }
 
