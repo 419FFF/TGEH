@@ -524,7 +524,9 @@
   func_0014DF80(surface);
   int src = func_0014B450(0);
   {
-#if !B(27)
+#if B(28)
+    unsigned desc[7];
+#else
     unsigned desc[8];
 #endif
 #if B(5)
