@@ -272,7 +272,7 @@ void _func_00121AD0(int a, int b, int c, int flag)
 
 char func_00121B50(short *out, float *in, int a, float scale)
 {
-  extern float D_001E7D70[], D_001D37FC, D_001DF668, D_001DF664;
+  extern float D_001E7D70[], D_001DF668, D_001DF664;
   int func_0012F730(float *, float *, int);
   short func_001313C0(float);
   float m[8][4];
@@ -284,12 +284,12 @@ char func_00121B50(short *out, float *in, int a, float scale)
     in += 3;
   }
   for (off = 0; off < 0x138; off += 12) {
-    float z = *(float *)((char *)D_001E7D70 + off + 8);
-    float y = *(float *)((char *)D_001E7D70 + off + 4);
     float x = *(float *)((char *)D_001E7D70 + off);
-    best = D_001D37FC;
+    float y = *(float *)((char *)D_001E7D70 + off + 4);
+    float z = *(float *)((char *)D_001E7D70 + off + 8);
+    best = 3.402823466e+38f;
     for (i = 0; i < 8; i++) {
-      d = m[i][0] * x + m[i][1] * y + m[i][2] * z;
+      d = m[i][2] * z + m[i][1] * y + m[i][0] * x;
       if (d < best) best = d;
     }
     best = best * scale;
