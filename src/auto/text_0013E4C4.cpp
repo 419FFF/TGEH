@@ -115,7 +115,29 @@ char *_func_0013E600(char *hay, char *needle)
   return 0;
 }
 
-static void _func_0013E690(unsigned char *hi,unsigned char *lo,unsigned int width,int (__cdecl *comp)(void *,void *)) { unsigned char *p, *max; while (hi > lo) { max = lo; for (p = lo+width; p <= hi; p += width) { if (comp(p, max) <= 0) continue; max = p; } if (max != hi) { unsigned char *a = hi; unsigned int n = width; while (n--) { unsigned char t = *a; *a = a[max-hi]; a[max-hi] = t; a++; } } hi -= width; } }
+static void _func_0013E690(unsigned char *hi, unsigned char *lo, unsigned int width, int (__cdecl *comp)(void *, void *))
+{
+  unsigned char *p, *max;
+
+  while (hi > lo) {
+    max = lo;
+    p = lo + width;
+    while (p <= hi) {
+      if (comp(p, max) > 0) {
+        max = p;
+        p += width;
+        if (p > hi)
+          break;
+      } else {
+        p += width;
+        if (p > hi)
+          break;
+      }
+    }
+    qs_swap((char *)max, (char *)hi, width);
+    hi -= width;
+  }
+}
 
 typedef int (__cdecl *cmpfn)(const void *, const void *);
 void _func_0013E690(char *hi, char *lo, unsigned width, cmpfn comp);
