@@ -1339,7 +1339,11 @@ static __forceinline void Row(XmModule *mod)
       if (!porta)
       {
         chan->period = chan->basePeriod;
-        chan->flags = 8;
+        chan->flags |= 8;
+      }
+      else
+      {
+        chan->flags |= 0;
       }
       chan->periodDelta = 0;
       chan->flags |= 3;
