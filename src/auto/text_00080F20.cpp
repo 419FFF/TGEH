@@ -230,7 +230,6 @@ void _func_000814E0(Emitter **param_1, int param_2)
     int func_0011CD40(...);
     float func_00131760(void);
     float func_0012EA60(...);
-    extern float D_001D27EC, D_001D2B64, D_001D3330, D_001D67AC, D_001D3E00, D_001D2808;
     int func_0011CDF0(...);
     int func_0011CE10(...);
     int func_0011CE20(...);
@@ -238,25 +237,20 @@ void _func_000814E0(Emitter **param_1, int param_2)
     int func_0011CE50(...);
     int func_0011CF30(...);
     int func_0011CFC0(...);
+    extern float D_001D27EC, D_001D2B64, D_001D3330, D_001D67AC, D_001D3E00, D_001D2808;
     unsigned int i;
     float r;
 
     *param_1 = (Emitter *)func_0011CD40(10, 10, 1, 4, 1);
-    i = 0;
-    do {
-        *(float *)(i + (int)(*param_1)->pos) = func_00131760() - D_001D27EC;
+    for (i = 0; i < 0x78; i += 0xc) {
+        *(float *)((int)(*param_1)->pos + i) = func_00131760() - D_001D27EC;
         *(float *)((int)(*param_1)->pos + i + 4) = func_00131760() - D_001D27EC;
         *(float *)((int)(*param_1)->pos + i + 8) = func_00131760() - D_001D27EC;
-        func_0012EA60((int)(*param_1)->pos + i);
-        int b = (int)(*param_1)->pos;
-        float *p = (float *)(b + i);
-        *p = func_00131760() * *p * D_001D2B64;
-        float *q = (float *)((int)(*param_1)->pos + i + 4);
-        *q = func_00131760() * *q * D_001D2B64;
-        float *s = (float *)((int)(*param_1)->pos + i + 8);
-        *s = func_00131760() * *s * D_001D2B64;
-        i += 0xc;
-    } while (i < 0x78);
+        func_0012EA60((void *)((int)(*param_1)->pos + i));
+        *(float *)((int)(*param_1)->pos + i) = func_00131760() * *(float *)((int)(*param_1)->pos + i) * D_001D2B64;
+        *(float *)((int)(*param_1)->pos + i + 4) = func_00131760() * *(float *)((int)(*param_1)->pos + i + 4) * D_001D2B64;
+        *(float *)((int)(*param_1)->pos + i + 8) = func_00131760() * *(float *)((int)(*param_1)->pos + i + 8) * D_001D2B64;
+    }
     i = 0;
     do {
         *(float *)(i + (int)(*param_1)->vel) = D_001D67AC - func_00131760() * D_001D3330;
