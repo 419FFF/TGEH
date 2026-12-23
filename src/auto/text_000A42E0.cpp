@@ -717,8 +717,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         _D_0031151D += 3;
         if (_D_0031151D > 27) _D_0031151D = 27;
         unsigned b = 27;
-        if (C == 23) b = (unsigned)_D_0031151D < 27 ? _D_0031151D : 27;
-        else if ((unsigned)_D_0031151D < b) b = _D_0031151D;
+        if ((unsigned)_D_0031151D < b) b = _D_0031151D;
         if (_D_0031151C != b) {
             _D_0031151C = b;
             if ((unsigned char)b != 0xff) {
