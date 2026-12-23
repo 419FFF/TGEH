@@ -139,7 +139,69 @@ void func_00039330(int param_1, undefined4 *param_2)
   return;
 }
 
-void __cdecl func_00039380(int a,int b) { extern int __cdecl _func_00011D20(int); _func_00011D20(a); _func_00011D20(b); }
+void func_00039380(char *obj, char *state)
+{
+  int func_001100A0(...), func_0012F7A0(...), func_0012ED20(...), func_00107C40(...), func_000A22B0(...), func_0002D030(...), func_0008BDC0(...);
+  float func_0012EA60(...);
+  int *func_0009C7A0(...);
+  bool func_00011D20(...);
+  extern int D_003251B8, D_00325200, D_00325150;
+  extern char D_001D4474[];
+  struct Vec3 { float x, y, z; };
+  struct Vec4 { float x, y, z, w; };
+  char *self = obj;
+  char *st = state;
+
+  if (*(char **)(st + 0x414) != 0) {
+    Vec3 dir;
+    Vec4 a;
+    Vec4 b;
+    char *node;
+    func_001100A0(*(int *)(self + 0x2c), &node);
+    a.x = *(float *)(self + 0xe8);
+    a.y = *(float *)(self + 0xec);
+    a.z = *(float *)(self + 0xf0);
+    func_0012F7A0(&a, node);
+    char *target = *(char **)(st + 0x414);
+    b.x = *(float *)(target + 0xe8);
+    b.y = *(float *)(target + 0xec);
+    b.z = *(float *)(target + 0xf0);
+    char *node2;
+    func_001100A0(*(int *)(target + 0x2c), &node2);
+    func_0012F7A0(&b, node2);
+    dir.x = a.x - b.x;
+    dir.y = 0;
+    dir.z = a.z - b.z;
+    func_0012EA60(&dir);
+    func_0012ED20(st + 0x98, &dir, 0x43fa0000);
+  } else {
+    *(int *)(st + 0x98) = 0;
+    *(int *)(st + 0xa0) = 0;
+  }
+  *(int *)(st + 0x9c) = 0x44bb8000;
+  if (!func_00011D20(self)) {
+    *(char *)(self + 0x174) = 1;
+    *(int *)(self + 0x16c) = *(int *)(st + 0x410);
+    int held = *(int *)(st + 0x414);
+    if (held != 0) {
+      *(int *)(self + 0x160) = held;
+      *(int *)(self + 0x178) = 0;
+    } else {
+      *(int *)(self + 0x160) = 0;
+      *(int *)(self + 0x178) = 1;
+    }
+    *(int *)(self + 0x150) = *(int *)(st + 0x40);
+    *(int *)(self + 0x154) = *(int *)(st + 0x44);
+    *(int *)(self + 0x158) = *(int *)(st + 0x48);
+    func_00107C40(D_003251B8, self, 0);
+    func_00107C40(D_00325200, self, 0);
+    func_00107C40(D_00325150, self, 0);
+  }
+  int *v = func_0009C7A0(self, D_001D4474, 0);
+  func_000A22B0(self + 0x64, 1, v[0], v[1], v[2], 0x3e4ccccd);
+  func_0002D030(self);
+  func_0008BDC0(2, 0);
+}
 
 void func_00039550(int param_1, int *param_2)
 {
