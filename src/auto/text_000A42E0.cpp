@@ -1389,7 +1389,11 @@ template <int N> static __forceinline void hud_draw(int param_1) {
         for (unsigned i = 0; i < 60; ++i) {
             float color[4];
             float step, time;
-            if (OPT(0) == 0) time = (float)i * (5.0f / 3.0f);
+            if (HUD_Z == 1) time = (step = (float)i) * (5.0f / 3.0f);
+            else if (HUD_Z == 2) { time = (float)i * (5.0f / 3.0f); step = (float)i; }
+            else if (HUD_Z == 3) time = percent((float)i);
+            else if (HUD_Z == 4) step = (float)i;
+            else if (OPT(0) == 0) time = (float)i * (5.0f / 3.0f);
             else step = (float)i;
             if (OPT(0) == 2) time = step * (5.0f / 3.0f);
             color[2] = 1;
