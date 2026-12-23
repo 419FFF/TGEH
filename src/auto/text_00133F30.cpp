@@ -39,14 +39,15 @@ void _func_00088F10(int idx, int value);
     } else (void)0
 
 
-  static __forceinline void SetCachedState(int stage, int idx, int value)
+  static __forceinline void SetRenderState(int &cache, int &pending, int bit, int value)
   {
-    if (_D_00332488[stage][idx] != value) {
-      _D_00159EE8 |= 0x800;
-      _D_00159F20[stage][idx] = value;
-      _D_00332488[stage][idx] = value;
+    if (cache != value) {
+      _D_00159EE8 |= bit;
+      pending = value;
+      cache = value;
     }
   }
+#define SetCachedState(stage, idx, value) SetRenderState(_D_00332488[stage][idx], _D_00159F20[stage][idx], 0x800, value)
   /* SKIP is only for measuring: a nonzero value leaves one section or case out (0 is the whole function). */
   #undef func_00133F30_SetState
   #define func_00133F30_SetState(stage, idx, value) SetCachedState(stage, idx, value)
@@ -518,16 +519,18 @@ void _func_00088F10(int idx, int value);
           _D_00332488[stage][idx] = (value); \
       } else (void)0
 
-  void _func_00133F30(S_00133F30 *p)
-
+void _func_00133F30(S_00133F30 *p)
 {
+  volatile unsigned int new_var6;
   volatile unsigned int n;
   char new_var2;
+  int new_var5;
   unsigned int k;
   unsigned long long new_var3;
   unsigned int m;
   unsigned int i;
   int value;
+  int new_var4;
   int new_var;
   RtlEnterCriticalSection(&_D_003326AC);
   switch (p->unk_0x00)
@@ -714,6 +717,7 @@ void _func_00088F10(int idx, int value);
       _func_001339F0(0, 15, 0);
       _func_001339F0(0, 12, 4);
       _func_001339F0(1, 14, 1);
+      p->unk_0x50 = p->unk_0x50;
       _func_001339F0(1, 15, 2);
       _func_001339F0(1, 12, 12);
       _func_001339F0(2, 14, 2);
@@ -732,7 +736,8 @@ void _func_00088F10(int idx, int value);
       _func_00133DD0(2, k, p->unk_0x18[2]);
       _func_001339F0(value, 14, 2);
       _func_001339F0(value, 15, value);
-      _func_001339F0(value, 12, 4);
+      new_var5 = value;
+      _func_001339F0(new_var5, 12, 4);
       _func_001339F0(1, 14, 1);
       _func_001339F0(1, 12, 2);
       _func_001339F0(2, 14, 2);
@@ -741,9 +746,10 @@ void _func_00088F10(int idx, int value);
       break;
 
     case 22:
+      new_var5 = p->unk_0x18[1];
       n = 4;
       _func_00133DD0(value, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
+      _func_00133DD0(1, new_var3, new_var5);
       _func_00133DD0(2, k, p->unk_0x18[2]);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 12, 2);
@@ -761,7 +767,7 @@ void _func_00088F10(int idx, int value);
     case 20:
       n = 2;
       _func_00133DD0(0, p->unk_0x08[0] & 0xFFFFu, p->unk_0x18[0]);
-      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
+      _func_00133DD0(1, new_var3, new_var5);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 15, 0);
       _func_001339F0(0, 12, 5);
@@ -1007,6 +1013,7 @@ void _func_00088F10(int idx, int value);
       value = 0x306;
       break;
 
+    new_var6 = 0x8003;
     case 7:
       value = 0x307;
       break;
@@ -1020,7 +1027,7 @@ void _func_00088F10(int idx, int value);
       break;
 
     case 10:
-      value = 0x8003;
+      value = new_var6;
       break;
 
     case 11:
@@ -1069,8 +1076,8 @@ void _func_00088F10(int idx, int value);
       break;
 
     case 4:
-      value = 0x202;
       break;
+      value = 0x202;
 
     case 5:
       value = 0x200;
@@ -1096,7 +1103,8 @@ void _func_00088F10(int idx, int value);
     value = 1;
   }
 
-  _func_00088F10(0x8F, value);
+  new_var4 = value;
+  _func_00088F10(0x8F, new_var4);
   if (p->unk_0x2C != 0)
   {
     value = 1;
