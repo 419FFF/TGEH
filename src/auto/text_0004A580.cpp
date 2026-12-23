@@ -349,7 +349,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
         break;
     case 11: {
         if (skip & 1) break;
-        float reach = func_00047C90(a, 0, 0);
+                    float reach;
         reach = func_00047C90(a, 0, 0) * reach;
         float own = length_sq_xz((float *)(a + 0x30));
         if (reach <= length_sq_xz((float *)(g_player + 0x30)) + own) {
