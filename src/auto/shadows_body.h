@@ -927,8 +927,12 @@
         CASE_4
 #endif
         colors[0][2] = 210 / 255.0f;
+#ifdef NINETY
+        NINETY
+#else
         colors[1][2] = 90 / 255.0f;
         colors[2][2] = 90 / 255.0f;
+#endif
         ALPHA
       } else {
 #if B(25)
