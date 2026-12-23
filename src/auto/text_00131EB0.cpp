@@ -392,8 +392,9 @@ int func_001329E0(int *arg)
   if (buffers->flags & 0x40000) mem = func_00132890(buffers, mesh, mem);
   buffers->indices = mem;
   if (buffers->flags & 0x20000) {
-    memcpy(mem, mesh->indices, buffers->indexCount * 2);
-    mem += buffers->indexCount * 2;
+    int size = buffers->indexCount * 2;
+    memcpy(mem, mesh->indices, size);
+    mem += size;
     mesh = func_00132660(mesh);
     func_0013D7B0(buffers, mesh);
     func_00132210(buffers, mem);
