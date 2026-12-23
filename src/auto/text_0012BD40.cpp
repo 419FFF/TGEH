@@ -239,7 +239,7 @@ void func_0012BD40(char *s, int unused, char *c)
   if (f & 1)
   {
     if (c[0x26] & 1)
-      *((int *) (s + 0xa8)) = (int) ((double) func_001314B0(2.0f, (float) (((double) 4608.5f - (double) b + a) * D_001DF730)) * D_001DF72C);
+      *((int *) (s + 0xa8)) = (int) (func_001314B0(2.0f, (4608.0f - (float) b + (float) a) * D_001DF730) * D_001DF72C);
     else
       *((int *) (s + 0xa8)) = 0xda7600 / t;
   }
