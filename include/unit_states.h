@@ -685,12 +685,12 @@
         func_000688D0(obj);
         break;
     }
-          case 0xca: {
-          unsigned int t;
+                case 0xca: {
+          DECL_T
           Obj_000B0F10* obj;
           int r;
-          int out;
-        void* buf;
+          DECL_TEXT
+          DECL_BUF
         char name[0x40];
         t = func_0013B380(D_00313B00);
         D_00313B88 = D_00313DAC;
