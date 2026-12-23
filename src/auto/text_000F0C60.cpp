@@ -125,7 +125,7 @@ struct ScreenRect {
   unsigned short x1, y1, x2, y2;
 };
 #define RX(v) (float)((double)((v) - 0x140) + D_001D2800)
-#define RY(v) (float)((double)(v) + 0.0)
+#define RY(v) (float)(double)(float)(v)
 #define RECT_ARGS(r) RX((r).x1), RY((r).y1), RX((r).x2), RY((r).y2)
 #define RECT(a, b, c, d) RECT_ARGS(*(ScreenRect *)&a)
 /* an icon in one screen rectangle, dimmed until its flag is set */
