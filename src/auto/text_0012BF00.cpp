@@ -139,6 +139,7 @@ static inline int XmAmigaPeriod(int note, int finetune)
   return period;
 }
 
+static inline int XmOffset(int note, int finetune) { return -note * 64 - finetune / 2; }
 static inline int XmFromMiddle(int x) { return x + 0x1e00; }
 static inline int XmLinear2(int n, int f, int k) { return k - n * 64 - f / 2; }
 static inline int XmLinear3(int n, int f, int s) { return 0x1e00 - n * s - f / 2; }
