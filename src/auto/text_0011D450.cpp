@@ -126,6 +126,7 @@ static __forceinline void FreeEmitterData(int type)
 extern float D_001D27B8;
 extern float D_001D27B0;
 
+#pragma optimize("y", on)
 undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, undefined4 arg5)
 {
   int func_00110060(...);
@@ -137,7 +138,6 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
   int i;
   int j;
   float s;
-  double t;
   if (count != 0) {
     float ax = 0.0f, ay = 0.0f, az = 0.0f;
     unsigned int points = 0;
@@ -166,9 +166,9 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
       floorY = m[13];
     }
     for (i = count - 1; i >= 0; i--, p++) {
-      if (D_001D27B8 == (double)p->size[0])
+      if (p->size[0] == 0.0f)
         continue;
-      if (D_001D27B8 != (double)p->life) {
+      if (p->life != 0.0f) {
         p->age += dt;
         if (p->age > p->life) {
           p->size[0] = 0.0f;
@@ -208,19 +208,16 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
               v.y = f->worldPos.y - p->pos.y;
               v.z = f->worldPos.z - p->pos.z;
               distSq = v.z * v.z + v.y * v.y + v.x * v.x;
-              if (D_001D27B8 != (double)distSq) {
+              if (distSq != 0.0f) {
                 s = f->strength * desc->mass * dt;
                 s /= distSq;
                 if (f->type != 5 && f->type != 7)
                   func_0012EA60(&v.x);
                 else
                   ScaleToLargest(&v);
-                t = v.x;
-                p->vel.x += t * s;
-                t = v.y;
-                p->vel.y += t * s;
-                t = v.z;
-                p->vel.z += t * s;
+                p->vel.x += v.x * s;
+                p->vel.y += v.y * s;
+                p->vel.z += v.z * s;
               }
             }
           } else {
@@ -230,31 +227,23 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
             v.y = f->localPos.y - p->pos.y;
             v.z = f->localPos.z - p->pos.z;
             distSq = v.z * v.z + v.y * v.y + v.x * v.x;
-            if (D_001D27B8 != (double)distSq) {
-              s = f->strength * desc->mass * dt;
-              s /= distSq;
+            if (distSq != 0.0f) {
+              s = f->strength * desc->mass * dt / distSq;
               if (f->type == 3)
                 ScaleToLargest(&v);
               else
                 func_0012EA60(&v.x);
-              double z = v.z;
-              t = s;
-              p->vel.x += t * v.x;
-              t = s;
-              p->vel.y += t * v.y;
-              t = s;
-              p->vel.z += t * z;
+              p->vel.x += s * v.x;
+              p->vel.y += s * v.y;
+              p->vel.z += s * v.z;
             }
           }
         }
       }
       if (desc->hasFloor && floorY + desc->floorOffset > p->pos.y && p->vel.y < 0.0f) {
-        t = p->vel.x;
-        p->vel.x = t * desc->bounce;
-        t = p->vel.y;
-        p->vel.y = -(t * desc->bounce);
-        t = p->vel.z;
-        p->vel.z = t * desc->bounce;
+        p->vel.x *= desc->bounce;
+        p->vel.y = -(p->vel.y * desc->bounce);
+        p->vel.z *= desc->bounce;
       }
       p->pos.x += dt * p->vel.x;
       p->pos.y += dt * p->vel.y;
