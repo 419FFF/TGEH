@@ -287,7 +287,7 @@ static __declspec(noinline) void func_001396C0(int obj, int k)
         *(int *)(obj + 0xc) = func_0012E460(*(int *)(obj + 0x94));
         func_00131EB0(*(int *)(obj + 0x94), *(int *)(*(int *)(obj + 0xc) + 0x1c), 0);
         *(int *)(obj + 0x98) = 0;
-        func_00139200();
+        ::func_00139200((char *)obj);
         func_0013AF50(D_00332AD8);
     }
     buf = D_00332AD4;
