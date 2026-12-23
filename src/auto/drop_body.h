@@ -449,7 +449,9 @@
 #else
     MOVE_VEC3(q + 0x13c, &v);
 #endif
+#ifndef LANDSTATE
     *(int *)(q + 4) = 2;
+#endif
     _func_00056D50(p, (int *)(q + 4));
     _func_00106410(*(char **)(q + 0x258), &v.x, cell);
     char *g = *(char **)(q + 0x258);
