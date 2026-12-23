@@ -173,13 +173,13 @@ void func_000D35B0(float *a, float *b)
 void func_000D36B0(void) {
  extern int *D_0031ACB0; extern int D_00313B60;
  int func_0012F120(...),func_00110060(...),func_0012F7A0(...),func_00011E30(...),func_001105E0(...);
- __declspec(align(16)) char a[64]; __declspec(align(16)) char b[64]; __declspec(align(16)) unsigned int v[4]; float t[3];
+ __declspec(align(16)) float a[16]; __declspec(align(16)) float b[16]; float t[3]; float v[4];
  func_0012F120(a); func_00110060(D_0031ACB0,b);
- v[0]=D_0031ACB0[0];v[1]=D_0031ACB0[1];v[2]=D_0031ACB0[2];v[1]=0x43af0000;
+ v[0]=((float *)D_0031ACB0)[0];v[1]=((float *)D_0031ACB0)[1];v[2]=((float *)D_0031ACB0)[2];v[1]=350.0f;
  func_0012F7A0(v,b);
- ((unsigned int*)b)[12]=v[0];((unsigned int*)b)[13]=v[1];((unsigned int*)b)[14]=v[2];
- t[0]=*(float*)((char*)D_0031ACB0+0x18)+1100.0f;
- *(unsigned int*)&t[1]=0x3fa78d36;*(unsigned int*)&t[2]=0x3fc90fdb;
+ b[12]=v[0];b[13]=v[1];b[14]=v[2];
+ t[0]=((float *)D_0031ACB0)[6]+1100.0f;
+ *(int *)&t[1]=0x3fa78d36;t[2]=1.5707964f;
  func_00011E30(b,a,t);func_001105E0(D_00313B60,a,1);
 }
 
