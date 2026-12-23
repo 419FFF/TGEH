@@ -195,11 +195,9 @@ static __declspec(noinline) char *func_00132210(MeshBuffers *buffers, char *mem)
 {
   unsigned int i = (buffers->flags & 0x40000) ? 3 : 0;
   for (; i < buffers->streamCount; i++) {
-    VertexStream *stream = &buffers->streams[i];
     char *start = mem;
-    mem += buffers->vertexCount * stream->stride;
-    func_001649F2(0, 0, 0, 0, stream, 0);
-    func_0014E060(stream, start);
+    mem += buffers->vertexCount * buffers->streams[i].stride;
+    InitBuffer(&buffers->streams[i], start);
   }
   return mem;
 }
