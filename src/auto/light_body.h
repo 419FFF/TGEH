@@ -139,7 +139,11 @@
         if (light->slot != -1)
           return;
         d.type = 3;
+#ifdef V_YX
+        d.direction.y = matrix->direction.y; d.direction.x = matrix->direction.x; d.direction.z = matrix->direction.z;
+#else
         COPY(d.direction, matrix->direction);
+#endif
         d.diffuse.r *= light->intensity;
         d.diffuse.g *= light->intensity;
         d.diffuse.b *= light->intensity;
