@@ -402,8 +402,9 @@ int func_001329E0(int *arg)
     memcpy(buffers->indices, mesh->indices, mesh->indexCount * 2);
     func_001325C0(mesh);
   } else {
-    memcpy(mem, mesh->indices, buffers->indexCount * 2);
-    mem += buffers->indexCount * 2;
+    int size = buffers->indexCount * 2;
+    memcpy(mem, mesh->indices, size);
+    mem += size;
     func_00132210(buffers, mem);
     func_00132350(buffers, mesh);
   }
