@@ -266,8 +266,121 @@ int func_0012B340(ushort *param_1, ushort *param_2)
 #pragma optimize("y", on)
 unsigned char *_func_0012B360(unsigned short *param_1, unsigned param_2)
 {
-#define HEAD p = out; header = p; *header++ = (unsigned char)param_2; p++; *p++ = (same ? 0x80 : 0) | (unsigned char)k;
-  return Lab12B360(param_1, param_2);
+  struct Quad { unsigned short x, y, z, w; };
+  void *func_00116A90(...);
+  void func_0013E700(void *, unsigned, unsigned, int (*)(const void *, const void *));
+  int _func_0012B340(const void *, const void *);
+  unsigned short A[1024];
+  unsigned short B[1024];
+  unsigned short C[1024];
+  unsigned bits1[256];
+  unsigned bits2[256];
+  Quad *in = (Quad *) param_1;
+  unsigned char *out, *p, *header;
+  unsigned *bits;
+  unsigned short first;
+  unsigned i, j, k, cnt, bpi, acc, pos, size, rawSize;
+  unsigned short *a;
+  bool same;
+
+  rawSize = param_2 * 8;
+  out = (unsigned char *)func_00116A90(rawSize + 4, 1, 1);
+  first = in[0].w;
+  for (i = 1; i < param_2; i++) {
+    if (in[i].w != first) break;
+  }
+  same = (i == param_2);
+  a = A;
+  for (i = 0; i < param_2; i++) {
+    *a++ = in[i].x;
+    *a++ = in[i].y;
+    *a++ = in[i].z;
+    if (!same)
+      *a++ = in[i].w;
+  }
+  cnt = (same ? 3 : 4) * param_2;
+  memcpy(B, A, cnt * 2);
+  func_0013E700(B, cnt, 2, (int (*)(const void *, const void *))_func_0012B340);
+  /* the distinct ranges of 16 values the coordinates fall in */
+  C[0] = B[0];
+  k = 1;
+  for (i = 1; i < cnt; i++) {
+    unsigned short v = B[i];
+    if (C[k - 1] + 15 < v) {
+      C[k++] = v;
+    }
+  }
+  if (k <= 2) {
+    bpi = 1;
+  } else if (k <= 4) {
+    bpi = 2;
+  } else if (k <= 16) {
+    bpi = 4;
+  } else {
+    /* too many ranges: stored as it is */
+    p = out;
+    *p++ = (unsigned char)param_2;
+    header = p;
+    *p++ = 0;
+    memcpy(p, param_1, rawSize);
+    goto done;
+  }
+  bits = bits1;
+  pos = 0;
+  acc = 0;
+  for (i = 0; i < cnt; i++) {
+    unsigned short v = A[i];
+    for (j = 0; j < k; j++) {
+      if (v >= C[j] && v <= C[j] + 15) break;
+    }
+    acc |= j << pos;
+    pos += bpi;
+    if (pos == 32) {
+      *bits++ = acc;
+      pos = 0;
+      acc = 0;
+    }
+  }
+  if (pos) *bits = acc;
+  bits = bits2;
+  pos = 0;
+  acc = 0;
+  for (i = 0; i < cnt; i++) {
+    unsigned short v = A[i];
+    for (j = 0; j < k; j++) {
+      if (v >= C[j] && v <= C[j] + 15) break;
+    }
+    acc |= (v - C[j]) << pos;
+    pos += 4;
+    if (pos == 32) {
+      *bits++ = acc;
+      pos = 0;
+      acc = 0;
+    }
+  }
+  if (pos) *bits = acc;
+  p = out;
+  header = p;
+  *header++ = (unsigned char)param_2;
+  p++;
+  *p++ = (same ? 0x80 : 0) | (unsigned char)k;
+  if (same) {
+    *(unsigned short *)p = first;
+    p += 2;
+  }
+  memcpy(p, C, k * 2);
+  p += k * 2;
+  if ((p - out) & 2) p += 2;
+  size = (bpi * cnt + 31) / 32 * 4;
+  memcpy(p, bits1, size);
+  p += size;
+  size = (cnt * 4 + 31) / 32 * 4;
+  memcpy(p, bits2, size);
+done:
+  {
+    volatile unsigned count = *header & 0x7f;
+  }
+  return out;
 }
 #pragma optimize("", on)
 
