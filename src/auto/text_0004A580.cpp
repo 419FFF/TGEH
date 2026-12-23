@@ -161,7 +161,7 @@ static __declspec(noinline) bool func_0004A2A0(int actor, Patrol *s)
 
 static __forceinline float length_sq_xz(float *v)
 {
-    float x = v[0], z = v[2];
+    float z = v[2], x = v[0];
     return x * x + z * z;
 }
 static __forceinline void patrol_update(int a)
