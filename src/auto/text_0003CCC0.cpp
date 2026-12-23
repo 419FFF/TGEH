@@ -16,7 +16,7 @@ struct Vec3_3CCC0 {
   float x, y, z;
   Vec3_3CCC0() {}
   Vec3_3CCC0(const Vec3_3CCC0 &o) { x = o.x; y = o.y; z = o.z; }
-  Vec3_3CCC0 &operator=(const Vec3_3CCC0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
+  void operator=(const Vec3_3CCC0 &o) { x = o.x; y = o.y; z = o.z; }
 };
 static inline void set_path(char *s, Vec3_3CCC0 from, Vec3_3CCC0 to, float rate)
 {
@@ -174,8 +174,8 @@ void _func_0003D8E0(char *obj, char *s)
   s[0x310] = 1;
   set_mode_3CCC0((Path_3CCC0 *)(s + 0x134), -1);
   s[0x354] = 1;
-  *(int *)(s + 0xa0) = 0;
-  *(int *)(s + 0x98) = 0;
+  *(float *)(s + 0xa0) = 0.0f;
+  *(float *)(s + 0x98) = 0.0f;
   *(float *)(s + 0x358) = 1.0f;
   *(float *)(s + 0x35c) = -1.0f;
   *(int *)(s + 0x364) = 0;
