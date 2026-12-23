@@ -265,10 +265,10 @@ void _func_00088F10(int idx, int value);
       break;
   }
 
-  switch (p->unk_0x04)
-  {
-    case 14:
-      alphaStages = 2;
+      if (!(SKIP & 1024)) switch (p->unk_0x04)
+    {
+      case 14:
+        alphaStages = 2;
       func_001339F0(0, 18, 0);
       func_001339F0(0, 16, 2);
       func_001339F0(1, 18, 2);
