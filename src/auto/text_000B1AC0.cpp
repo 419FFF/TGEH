@@ -150,11 +150,11 @@ int func_0013E469(char*, const char*, ...);
     }
 
 /* The states' own locals. */
-#define UNIT_LOCALS int unused;
+#define UNIT_LOCALS int out;
 #define DECL_T unsigned int t;
 #define DECL_BUF void* buf;
 #define DECL_OUT int out;
-#define DECL_TEXT int out;
+#define DECL_TEXT
 
 /* The next state for each error. */
 #define CASE_DAMAGED case 4: case 5: D_00313DAC = 0x29; break;
