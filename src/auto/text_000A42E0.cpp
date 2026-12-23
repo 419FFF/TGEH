@@ -1076,7 +1076,10 @@ template <int N> static __forceinline void hud_draw(int param_1) {
             pieces.items[i].angle += step;
             if (pieces.items[i].angle > _D_001D27B0) pieces.items[i].angle -= _D_001D27B0;
             if (pieces.states[i] > 0) {
-                if (OPT(4) == 1) {
+                if (HUD_X) {
+                    spin_x<HUD_X>(&pieces.items[i]);
+                    HUD_DRAW(pieces.items[i], pieces.items[i].x - pieces.offset)
+                } else if (OPT(4) == 1) {
                     HudIcon *entry = &pieces.items[i];
                     hud_spin_icon(entry);
                     HUD_DRAW((*entry), entry->x - pieces.offset)
