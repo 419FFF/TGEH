@@ -102,7 +102,6 @@ int func_0013DE00(int a)
   extern char *D_001E8AA8, *D_001E8B14;
   extern char D_003785D8[];
   extern char D_001E1A98[];
-  void __fastcall func_0013DBF0(int, char *);
   void func_0013DD50(char *);
   int __stdcall func_00164770(char *, char *, unsigned int, int, int, int *, int, int, int, int, int);
   int r;
