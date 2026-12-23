@@ -367,7 +367,21 @@ void func_0013D590(int self, unsigned char *buf)
         buf[i] = mB[(signed char)buf[i]];
 }
 
-void func_0013D750(int p,char *buf){unsigned int n=*(unsigned short*)(p+0x48)<<2;unsigned char *obj=*(unsigned char**)(p+0x24);unsigned char table[0x42];unsigned int i;memset(table,0xff,0x42);unsigned int count=*(unsigned int*)(obj+4);unsigned char *s=obj+8;for(i=0;i<count;i++){table[*s]=(unsigned char)i;s++;}for(i=0;i<n;i++)buf[i]=table[buf[i]];}
+static __declspec(noinline) void func_0013D750(int mesh, char *indices)
+{
+  unsigned int n = *(unsigned short *)(mesh + 0x48) << 2;
+  unsigned char *bones = *(unsigned char **)(mesh + 0x24);
+  char table[0x42];
+  unsigned int i;
+  memset(table, 0xff, 0x42);
+  unsigned int count = *(unsigned int *)(bones + 4);
+  for (i = 0; i < count; i++) {
+    table[bones[8 + i]] = (char)i;
+  }
+  for (i = 0; i < n; i++) {
+    indices[i] = table[indices[i]];
+  }
+}
 
 void func_0013D7B0(int param_1, int param_2)
 {
@@ -377,7 +391,6 @@ void func_0013D7B0(int param_1, int param_2)
   int func_00116E50(...);
   int func_0013D400(...);
   int func_0013D500(...);
-  int func_0013D750(...);
   int func_0013D590(...);
   int func_00116FB0(...);
   int func_00117130(...);
