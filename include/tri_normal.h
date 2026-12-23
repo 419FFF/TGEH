@@ -2,8 +2,6 @@
 #define TRI_NORMAL_H
 
 /* Unit normal of a triangle. Static, so its arguments travel in registers. */
-static __declspec(noinline) void func_000459C0(float (*tri)[4], float *normal);
-static __forceinline void func_000459C0(float *normal, float (*tri)[4]) { func_000459C0(tri, normal); }
 static __declspec(noinline) void func_000459C0(float (*tri)[4], float *normal)
 {
     void vec3_sub(float *, const float *, const float *);
