@@ -15,35 +15,39 @@ if(_func_00102810(p)){*f+=25.0f;if(*f>1.0f)*f=1.0f;}
 else{*f-=25.0f;if(*f<0.0f)*f=0.0f;}
 }
 
-void func_00102F50(int p)
+void func_00102F50(int self)
 {
     int func_001100A0(...); int vec3_sub(...); float vec3_length(...); int func_00102A80(...); int func_0011C3E0(...); int func_00128C00(...);
     extern int D_00324BD4; extern char D_001E5EC9;
-    int loc; char v[16];
-    int best = 0;
+    int loc; float v[4];
+    float maxDist;
+    int best;
     int *n;
-    int self = p;
     func_001100A0(D_00324BD4, &loc);
     vec3_sub(v, self + 0xe4, loc + 0x30);
-    *(float*)&p = vec3_length(v);
+    maxDist = vec3_length(v);
+    best = 0;
     for (n = *(int**)(*(int*)(self + 0x78) + 8); n; n = (int*)*n) {
         int o = n[1];
-        unsigned char fl;
         func_00102A80(o);
         if (*(int*)(o + 0xb8)) {
-            fl = (unsigned char)*(volatile unsigned short*)(o + 0xb6);
-            if (!((fl >> 5) & 1) && !((fl >> 4) & 1)) {
-                func_001100A0(D_00324BD4, &loc);
-                vec3_sub(v, o + 0xe4, loc + 0x30);
-                float d = vec3_length(v);
-                if (d > *(float*)&p) { *(float*)&p = d; best = o; }
+            unsigned short fl = *(unsigned short*)(o + 0xb6);
+            unsigned char b5 = (unsigned char)(fl >> 5) & 1;
+            if (!b5) {
+                unsigned char b4 = (unsigned char)(fl >> 4) & 1;
+                if (!b4) {
+                    func_001100A0(D_00324BD4, &loc);
+                    vec3_sub(v, o + 0xe4, loc + 0x30);
+                    float d = vec3_length(v);
+                    if (d > maxDist) { maxDist = d; best = o; }
+                }
             }
         }
     }
     if (best) {
         int h;
-        unsigned short fa;
-        *(unsigned char*)(best + 0xb6) &= 0xfd;
+        unsigned char mine, theirs;
+        *(unsigned short*)(best + 0xb6) &= ~2;
         h = *(int*)(best + 0xb8);
         if (D_001E5EC9) {
             if (*(int*)(best + 0x88) || *(int*)(best + 0x8c)) func_0011C3E0(best + 0x88);
@@ -52,15 +56,15 @@ void func_00102F50(int p)
             if (*(int*)(best + 0xb8)) func_00128C00(*(int*)(best + 0xb8));
         }
         *(int*)(best + 0xb8) = 0;
-        fa = *(unsigned short*)(self + 0xb6);
         *(int*)(self + 0xb8) = h;
-        if (((*(unsigned char*)(best + 0xb6)) >> 4) & 1) fa |= 0x10; else fa &= 0xffef;
-        *(unsigned short*)(self + 0xb6) = fa;
-        if ((fa >> 4) & 1) *(unsigned char*)(best + 0xb6) |= 0x10; else *(unsigned char*)(best + 0xb6) &= 0xef;
-        fa = *(unsigned short*)(self + 0xb6);
-        if (((*(unsigned char*)(best + 0xb6)) >> 5) & 1) fa |= 0x20; else fa &= 0xffdf;
-        *(unsigned short*)(self + 0xb6) = fa;
-        if ((fa >> 5) & 1) *(unsigned char*)(best + 0xb6) |= 0x20; else *(unsigned char*)(best + 0xb6) &= 0xdf;
+        mine = (unsigned char)(*(unsigned short*)(self + 0xb6) >> 4) & 1;
+        theirs = (unsigned char)(*(unsigned short*)(best + 0xb6) >> 4) & 1;
+        if (theirs) *(unsigned short*)(self + 0xb6) |= 0x10; else *(unsigned short*)(self + 0xb6) &= ~0x10;
+        if (mine) *(unsigned short*)(best + 0xb6) |= 0x10; else *(unsigned short*)(best + 0xb6) &= ~0x10;
+        mine = (unsigned char)(*(unsigned short*)(self + 0xb6) >> 5) & 1;
+        theirs = (unsigned char)(*(unsigned short*)(best + 0xb6) >> 5) & 1;
+        if (theirs) *(unsigned short*)(self + 0xb6) |= 0x20; else *(unsigned short*)(self + 0xb6) &= ~0x20;
+        if (mine) *(unsigned short*)(best + 0xb6) |= 0x20; else *(unsigned short*)(best + 0xb6) &= ~0x20;
     }
 }
 
