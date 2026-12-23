@@ -54,16 +54,14 @@ unsigned char _func_000FD8C0(unsigned int a, unsigned int *p) { int _func_0002A2
 
 unsigned char _func_000FD8E0(unsigned int a, unsigned int *p) { int _func_00021410(unsigned int); _func_00021410(*p); return 1; }
 
-char func_000FD900(undefined4 param_1, undefined4 *param_2)
+unsigned char func_000FD900(int param_1, int *param_2)
 {
   int func_00044C90(...);
-  undefined4 local_c;
-  undefined4 local_8;
-  undefined4 local_4;
-  local_c = 0;
-  local_8 = 0 & 0xFFFFu;
-  local_4 = 0;
-  func_00044C90((((((*param_2) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu, &local_c);
+  float v[3];
+  v[0] = 0.0f;
+  v[1] = 0.0f;
+  v[2] = 0.0f;
+  func_00044C90(*param_2, v);
   return 1;
 }
 
