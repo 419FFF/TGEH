@@ -225,16 +225,16 @@ void _func_0007C520(int *p, void *q)
     *(float *)(*(int *)(*p + 4) + i + 8) = func_00131760() * *(float *)(*(int *)(*p + 4) + i + 8) * _D_001D4270;
   }
   for (i = 0; i < 120; i += 12) {
-    *(float *)(*(int *)(*p + 12) + i) = -(*(float *)(*(int *)(*p + 4) + i) * _D_001D2BB4);
+    *(float *)(*(int *)(*p + 12) + i) = -(*(float *)(*(int *)(*p + 4) + i) * 0.02f);
     *(float *)(*(int *)(*p + 12) + i + 4) = _D_001D27B0 - func_00131760() * 2;
-    *(float *)(*(int *)(*p + 12) + i + 8) = -(*(float *)(*(int *)(*p + 4) + i + 8) * _D_001D2BB4);
+    *(float *)(*(int *)(*p + 12) + i + 8) = -(*(float *)(*(int *)(*p + 4) + i + 8) * 0.02f);
   }
   *(unsigned int *)(*(int *)(*p + 20)) = 0x3f800000;
   *(unsigned int *)(*(int *)(*p + 20) + 4) = 0x3f800000;
   *(unsigned int *)(*(int *)(*p + 20) + 8) = 0x3f800000;
   *(unsigned int *)(*(int *)(*p + 20) + 12) = 0x3f800000;
   for (i = 0; i < 32; i += 8) {
-    *(float *)(*(int *)(*p + 28) + i) = func_00131760() * _D_001D5D00 + _D_001D5D00;
+    *(float *)(*(int *)(*p + 28) + i) = func_00131760() * _D_001D5D00 + 70.0f;
     *(float *)(*(int *)(*p + 28) + i + 4) = *(float *)(*(int *)(*p + 28) + i);
   }
   *(unsigned int *)(*(int *)(*p + 36)) = 0;
