@@ -143,6 +143,7 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
     } else {
         self->inWater = 0;
     }
+    CUT(3);
     if (_D_00307D08->entries[D_00313AA8].unk10 != 0 && !func_000B5650(4)) {
         self->state = 0x1c;
         return;
