@@ -96,6 +96,12 @@ static __forceinline void VecAddScaled(ParticleVec *out, const ParticleVec *v, f
   out->y += v->y * s;
   out->z += v->z * s;
 }
+static __forceinline void VecScale(ParticleVec *out, const ParticleVec *v, float s)
+{
+  out->x = v->x * s;
+  out->y = v->y * s;
+  out->z = v->z * s;
+}
 /* Scales a vector so that its largest component is 1. */
 static __forceinline float ScaleToLargest(ParticleVec *v)
 {
