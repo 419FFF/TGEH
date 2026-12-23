@@ -99,8 +99,11 @@ int func_00116A90(...);
 int func_00131990(...);
 extern char D_001D29C7;
 int func_0011C3B0(...);
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
 int func_00029F00(char *name, unsigned short count)
 {
+  struct LoadParams { int mesh; char type; int anim; int *skin; char shared; char keep; };
   extern int *D_002ED3EC;
   extern char D_001D29C7;
   int func_00116A90(...);
@@ -112,10 +115,9 @@ int func_00029F00(char *name, unsigned short count)
   int func_0011B4F0(...);
   int *node;
   int obj;
-  char buf[0x80];
-  int loc[5];
+  char path[128];
+  LoadParams params;
   unsigned int i;
-  int *p;
 
   for (node = D_002ED3EC; node != 0; node = (int *)*node) {
     obj = node[2];
@@ -128,26 +130,27 @@ int func_00029F00(char *name, unsigned short count)
   strcpy((char *)(obj + 0xc), name);
   *(short *)(obj + 0x2c) = 1;
   *(unsigned short *)(obj + 0x2e) = count;
-  strcpy(buf, "models/");
-  strcat(buf, name);
-  strcat(buf, "/");
-  func_00131990(buf);
-  strcpy(buf + 4, name);
-  strcat(buf, ".mdl");
-  for (i = 0, p = (int *)(obj + 0x30); i < *(unsigned short *)(obj + 0x2e); i++, p += 0x10) {
-    loc[0] = 0; loc[1] = 0; loc[2] = 0;
-    loc[3] = (int)(p + 1);
-    *(short *)&loc[4] = 1;
-    func_000EBB10(buf + 4, loc);
-    *p = loc[0];
-    func_00110170(loc[0]);
-    func_00110330(*p, 0);
+  strcpy(path, "models/");
+  strcat(path, name);
+  strcat(path, "/");
+  func_00131990(path);
+  strcpy(path, name);
+  strcat(path, ".mdl");
+  for (i = 0; i < *(unsigned short *)(obj + 0x2e); i++) {
+    int *slot = (int *)(obj + 0x30 + i * 0x40);
+    memset(&params, 0, sizeof(params));
+    params.keep = 0;
+    params.shared = 1;
+    params.skin = slot + 1;
+    func_000EBB10(path, &params);
+    *slot = params.mesh;
+    func_00110170(params.mesh);
+    func_00110330(*slot, 0);
   }
   func_00131990(&D_001D29C7);
   func_0011C3B0(&D_002ED3EC, obj, obj);
   return obj;
 }
-
 void func_0002A0C0(int param_1)
 {
   int func_00029CB0(...);
