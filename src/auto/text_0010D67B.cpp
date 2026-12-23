@@ -221,10 +221,10 @@ struct HeapExceptionRecord {
     unsigned long NumberParameters;
     unsigned long ExceptionInformation[15];
 };
-extern "C" void *memset(void *, int, unsigned int);
+EXTERN_C void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-extern "C" __declspec(dllimport) long __stdcall NtAllocateVirtualMemory(void **base, unsigned long zeroBits, unsigned long *size, unsigned long type, unsigned long protect);
-extern "C" __declspec(dllimport) void __stdcall RtlRaiseException(HeapExceptionRecord *);
+EXTERN_C __declspec(dllimport) long __stdcall NtAllocateVirtualMemory(void **base, unsigned long zeroBits, unsigned long *size, unsigned long type, unsigned long protect);
+EXTERN_C __declspec(dllimport) void __stdcall RtlRaiseException(HeapExceptionRecord *);
 signed char __fastcall func_0010EC50(unsigned long bits);
 HeapFreeEntry * __stdcall func_0010D24A(Heap *heap, unsigned long size);
 
