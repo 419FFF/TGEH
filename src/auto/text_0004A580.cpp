@@ -510,7 +510,9 @@ static __forceinline void patrol_update(int a)
     }
     {
         __declspec(align(16)) float m[16];
+        __declspec(align(16)) float m2[16];
         float v[3];
+        float d[3];
         func_0012F120(m);
         IN(v, 0) = IN(a, 0xe8);
         IN(v, 8) = IN(a, 0xf0);
