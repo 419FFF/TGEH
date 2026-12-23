@@ -228,10 +228,6 @@ EXTERN_C __declspec(dllimport) void __stdcall RtlRaiseException(HeapExceptionRec
 signed char __fastcall func_0010EC50(unsigned long bits);
 HeapFreeEntry * __stdcall func_0010D24A(Heap *heap, unsigned long size);
 
-#pragma optimize("g",off)
-#pragma optimize("y",off)
-extern int func_0010D12C(...);
-extern "C" void *memcpy(void *, const void *, unsigned);
 void func_00040000(void); /* the constant 0x40000, which the analysis took for an address */
 void *func_0013EB10(void *, const void *, unsigned int);
 #pragma optimize("", on)
