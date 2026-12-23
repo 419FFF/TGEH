@@ -61,16 +61,13 @@ int func_00131410(float x) {
 }
 
 int func_00131460(float x) {
-    extern float D_001D27EC, D_001D27B8;
-    double y = x;
-    y += D_001D27EC;
-    x = (float)y;
+    x += 0.5f;
     unsigned int u = *(unsigned int *)&x;
-    unsigned int sh = 0x9d - ((u >> 23) & 0xff);
-    if (sh > 0x1f) sh = 0x1f;
+    int sh = 0x9d - ((u >> 23) & 0xff);
+    if ((unsigned int)sh > 0x1f) sh = 0x1f;
     int m = (int)((u & 0x7fffff) + 0x800000) << 7;
-    if (y < D_001D27B8) m = -m;
-    return m >> sh;
+    if (x < 0.0f) { m = -m; m >>= sh; } else { m >>= sh; }
+    return m;
 }
 
 extern void _D_0014001C(float, float);
