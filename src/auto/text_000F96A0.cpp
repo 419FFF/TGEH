@@ -418,15 +418,12 @@ void func_000FA5B0(int param_1,int param_2,int param_3) { extern int D_00324B68;
 
 void func_000FA600(void)
 {
- extern void *D_00324B68;
+ extern int D_00324B68;
  extern int D_00324B74;
  void func_0011C3E0(...);
  void func_0011C3B0(...);
- char *value;
- for (value = (char *)D_00324B68; value != 0; value = (char *)D_00324B68) {
-  func_0011C3E0(value);
-  func_0011C3B0(&D_00324B74, value, value);
- }
+ struct Pool { static __forceinline void move(int value) { func_0011C3E0(value); func_0011C3B0(&D_00324B74, value, value); } };
+ while (D_00324B68 != 0) Pool::move(D_00324B68);
 }
 
 void func_000FA640(int param_1, char param_2)
