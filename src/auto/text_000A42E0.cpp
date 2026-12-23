@@ -311,7 +311,7 @@ void func_0012FE20(float *,float,float,float);
 #define TWO_PI 6.28318023681640625f
 /* Turns an icon (as floats: 8 its matrix, 24 its angle) to its angle. The float pointer matters to the compiler. */
 static inline void spin_floats(float *p) {
-    func_0012FE20(p + 8, 0, p[24] * TWO_PI, 0);
+    func_0012FE20(((HudIcon *)p)->mtx, 0, ((HudIcon *)p)->angle * TWO_PI, 0);
 }
 #define COUNTER counters.items[i]
 /* One vertex of an immediate-mode primitive. */
