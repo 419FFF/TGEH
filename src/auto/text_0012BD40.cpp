@@ -423,6 +423,22 @@ template <int P, int S, int M, int E> static __forceinline void PlayRow(XmModule
             chan->basePeriod = (int) (short) (-(chan->realNote * 64) - smp->finetune / 2) + 0x1e00;
           else if (P == 9)
             chan->basePeriod = (int) (0x1e00 - chan->realNote * 64.0f - smp->finetune / 2);
+          else if (P == 10)
+            chan->basePeriod = (int) (0x1e00L - (long) chan->realNote * 16L * 4L - (long) smp->finetune / 2L);
+          else if (P == 11)
+            chan->basePeriod = (int) (0x1e00u + (unsigned int) (-(chan->realNote * 64) - smp->finetune / 2));
+          else if (P == 12)
+            chan->basePeriod = (int) ((char *) 0x1e00 + (-(chan->realNote * 64) - smp->finetune / 2));
+          else if (P == 13)
+            chan->basePeriod = (int) (char *) (-(chan->realNote * 64) - smp->finetune / 2) + 0x1e00;
+          else if (P == 14)
+            chan->basePeriod = (int) (0x1e00u - (chan->realNote * 64u) - (unsigned int) (smp->finetune / 2));
+          else if (P == 15)
+            chan->basePeriod = (int) (&((char *) 0)[-(chan->realNote * 64) - smp->finetune / 2]) + 0x1e00;
+          else if (P == 16)
+            chan->basePeriod = (int) &((char (*)[64]) 0x1e00)[-chan->realNote] - smp->finetune / 2;
+          else if (P == 17)
+            chan->basePeriod = (int) &((XmRowList *) 0x1e00)[-chan->realNote * 8 - smp->finetune / 16];
         }
         else
           chan->basePeriod = XmAmigaPeriod(chan->realNote, smp->finetune);
