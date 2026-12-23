@@ -3,15 +3,6 @@
 #include "sphere_triangle.h"
 
 #pragma optimize("gp", on)
-static __forceinline unsigned char triangle_overlaps_sphere(float *a, float *b, float *c, float *axis, float radius, float negRadius, float *depth)
-{
-  float func_0012E8C0(float *, float *);
-  unsigned char func_00110A20(float, float, float, float, float *);
-  float min, max;
-  func_001107C0(&min, &max, func_0012E8C0(a, axis), func_0012E8C0(b, axis), func_0012E8C0(c, axis));
-  return func_00110A20(min, max, negRadius, radius, depth);
-}
-
 bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
 {
   void vec3_sub(float *, float *, float *);
