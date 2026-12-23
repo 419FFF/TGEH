@@ -169,8 +169,9 @@ void _func_0004A580(int a)
     void func_00049ED0(void *, void *, void *, float);
     void func_0004A460(int, Patrol *, bool);
     float f;
-        char *q = (char *)(a + 0x150);
+    char *q = (char *)(a + 0x150);
     Patrol *s = *(Patrol **)(a + 0x110);
+    __declspec(align(16)) float m2[16];
 
     if (q[0x24]) {
         if (IN(q, 0x28) == 4) {
@@ -298,9 +299,8 @@ void _func_0004A580(int a)
                     func_00049ED0(s->start, &s->t, target, f);
                 s->pos[0] = target[0];
                 s->pos[2] = target[2];
-                float limit;
                 s->unk9C *= 2.0f;
-                limit = *s->speed * 1.5f;
+                float limit = *s->speed * 1.5f;
                 if (s->unk9C > limit)
                     s->unk9C = limit;
             } else {
@@ -345,7 +345,7 @@ void _func_0004A580(int a)
         }
         break;
     case 11: {
-                    float reach = func_00047C90(a, 0, 0);
+        float reach = func_00047C90(a, 0, 0);
         reach = func_00047C90(a, 0, 0) * reach;
         float own = length_sq_xz((float *)(a + 0x30));
         if (reach <= length_sq_xz((float *)(g_player + 0x30)) + own) {
@@ -379,11 +379,9 @@ void _func_0004A580(int a)
             }
         }
         if (!func_0004A2A0(a, s)) {
-            int sensed;
-            float frame;
-            sensed = enemy_sense_player(a, s->sense, 0, 0, 9, 0);
-            frame = func_000A1EE0(s->animAttack);
-            if (frame > 9.5f && (sensed & 1) == 0) {
+            int sensed = enemy_sense_player(a, s->sense, 0, 0, 9, 0);
+            float frame = func_000A1EE0(s->animAttack);
+            if (frame > 9.5f && !(sensed & 1)) {
                 func_000A1D10(s->animAttack, 1, 9, (int)&D_0000FFFF, 24.0f, 0.0f);
                 func_000A1F10(s->animAttack, frame);
                 s->state = 12;
