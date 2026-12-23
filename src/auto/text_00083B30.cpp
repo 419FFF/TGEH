@@ -195,19 +195,32 @@ undefined4 func_00084080(int param_1)
   return *(undefined4 *)(((undefined *)&D_002FBBD8) + param_1 * 0x14);
 }
 
-void func_00084090(int id, unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
- extern int D_002FBBE8[];
- int func_0011F8D0(int, void*);
- int obj=D_002FBBE8[id*5];
- if (obj != 0) {
-   volatile unsigned int local[9];
-   local[0]=0;local[1]=0;local[2]=0;local[3]=0;local[4]=0;local[5]=0;local[6]=0;local[7]=0;local[8]=0;
-   local[0]=0;local[5]=0;
-   local[6]=b;local[2]=c;local[1]=a;local[7]=d;
-   func_0011F8D0(obj,(void*)local);
- }
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+void func_00084090(int id, unsigned int a, unsigned int b, unsigned int c, unsigned int d)
+{
+  struct Color { unsigned int r, g, b, a; };
+  struct Surface { unsigned int ambient; float specular, diffuse; };
+  struct Material { int texture; Color color; int pipeline; Surface surface; };
+  extern int D_002FBBE8[];
+  int func_0011F8D0(int, void *);
+  int obj = D_002FBBE8[id * 5];
+  if (obj != 0)
+  {
+    Material m;
+    memset(&m, 0, 20);
+    memset(&m.pipeline, 0, 16);
+    m.texture = 0;
+    m.pipeline = 0;
+    m.surface.ambient = d;
+    m.surface.specular = 0.0f;
+    m.surface.diffuse = 0.0f;
+    m.color.r = a;
+    m.color.g = b;
+    m.color.b = c;
+    func_0011F8D0(obj, (void *)&m);
+  }
 }
-
 extern "C" float func_00131300(float);
 extern "C" void func_00136480(char *, float *);
 void func_00084110(float a, float b, int c, float d, float e, float f, float g)
@@ -373,6 +386,7 @@ void func_000844E0(void)
   extern float D_002FBB90;
   extern float D_002FBBB8;
   int func_00110370(void *);
+  void func_00083FF0(int);
   void func_00122A70();
   char *func_001229B0(char *);
   void func_0012F120(float *);
