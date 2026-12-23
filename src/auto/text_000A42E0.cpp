@@ -307,48 +307,7 @@ extern HudIcon __D_00311A40;
 #define PANEL_IN(p, width, stay)  HUD_SLIDE_IN(p.state, p.slide, p.offset, width, stay)
 #define PANEL_OUT(p, width, away) HUD_SLIDE_OUT(p.state, p.slide, p.offset, width, p.offset = away;)
 
-/* Turns an icon's matrix to the angle that follows it. */
 void func_0012FE20(float *,float,float,float);
-static inline void hud_spin(float *mtx) {
-    func_0012FE20(mtx,0,mtx[16]*6.28318023681640625f,0);
-}
-
-/* One vertex of an immediate-mode primitive. */
-static __forceinline void hud_vertex(float x, float y, float z, float *color) {
-    func_00137A20();
-    D_00332738 = x;
-    D_0033273C = y;
-    D_00332740 = z;
-    func_00137A70(color);
-}
-
-extern HudIcon __D_003116B0[7];
-
-static inline void hud_spin_icon(HudIcon *icon) {
-    func_0012FE20(icon->mtx, 0, icon->angle*6.28318023681640625f, 0);
-}
-static inline void hud_spin_to(float *mtx, float angle) {
-    func_0012FE20(mtx, 0, angle*6.28318023681640625f, 0);
-}
-static inline float to_radians(float degrees) {
-    return degrees * 0.0174532924f;
-}
-static const float __D_001D2A10 = 0.0174532924f;
-static inline void hud_rotate(float *mtx, float angle) {
-    func_0012FE20(mtx, 0, angle, 0);
-}
-/* An icon's matrix and the angle it's turned to. */
-struct HudModel {
-    float mtx[16];
-    float angle;
-    void spin() { func_0012FE20(mtx, 0, angle*6.28318023681640625f, 0); }
-};
-/* The pieces of the trips' icons: three make one. */
-struct HudPieceCount {
-    unsigned char shown, total;
-    int trips() { return total / 3; }
-};
-extern HudPieceCount __D_0031151C;
 #define TWO_PI 6.28318023681640625f
 /* Turns an icon (as floats: 8 its matrix, 24 its angle) to its angle. The float pointer matters to the compiler. */
 static inline void spin_floats(float *p) {
