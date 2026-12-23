@@ -540,8 +540,12 @@
 #else
     c = &(*(unsigned char **)(g + 0xc4))[cell[1] * *(int *)(g + 0x68) + cell[0]];
 #endif
+#ifdef CELLUSE
+    CELLUSE
+#else
     if ((*c & 3) != 3)
       *c = *c != 0x20 ? 7 : 3;
+#endif
     *(float *)(p + 0x184) = 1.0f;
     *(float *)(p + 0x188) = 0.0f;
     *(float *)(p + 0x18c) = 1.0f;
