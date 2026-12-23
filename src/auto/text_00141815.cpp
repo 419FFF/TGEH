@@ -226,7 +226,23 @@ void __fastcall func_0014235E(unsigned char *self, int off, int *obj, int *hdr)
 #pragma optimize("", on)
 int _func_001424CE(void) { return 1; }
 #pragma optimize("", on)
-void _func_001424DA(int a,int b,int c,int d,int e,int f) { extern void _func_0014235E(int); extern void __stdcall _func_0013F5D9(int,int); extern void __stdcall _func_0013F5A2(int,int); extern void _func_00142085(int,int,int,int); extern int _func_001421B7(int,int,int,int,int,int); int s; _func_0014235E(a); _func_0013F5D9(f?f:s,a); _func_00142085(s,c,d,0); if(int r=_func_001421B7(a,s,b,d,e,0x100)) _func_0013F5A2(r,s); }
+void _func_001424DA(int *pExcept, int *pRN, int context, int pDC, int *pFuncInfo, int *pCatch, int *pConv, int *pEntry, int depth, int *pMarker)
+{
+  extern void __stdcall _func_0013F5D9(int *, int *);
+  extern void __stdcall _func_0013F5A2(int, int *);
+  int continuation;
+  if (pConv != 0)
+    func_0014235E((unsigned char *)pConv, (int)pRN, pExcept, pCatch);
+  if (pMarker != 0)
+    _func_0013F5D9(pMarker, pExcept);
+  else
+    _func_0013F5D9(pRN, pExcept);
+  _func_00142085(pRN, pDC, pFuncInfo, pEntry[0]);
+  pRN[2] = pEntry[1] + 1;
+  continuation = CALL_CATCH_BLOCK(pCatch[3], pExcept, pRN, context, pFuncInfo, depth, 0x100);
+  if (continuation != 0)
+    _func_0013F5A2(continuation, pRN);
+}
 
 #pragma optimize("s", on)
 #pragma optimize("y", off)
