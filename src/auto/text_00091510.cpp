@@ -355,8 +355,7 @@ void func_00091F30(int *param_1, int param_2)
   *(int *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f4ccccd;
   *(int *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3ecccccd;
   for (uVar4 = 0; uVar4 < 0x28; uVar4 += 8) {
-    double f = func_00131760();
-    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4) = (float)((f + D_001D27B0) * D_001D31C8);
+    *(float *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4) = func_00131760() * D_001D31C8 + D_001D31C8;
     *(int *)(*(int *)(*param_1 + 0x1c) + uVar4) = *(int *)(*(int *)(*param_1 + 0x1c) + 4 + uVar4);
   }
   **(int **)(*param_1 + 0x24) = 0;
