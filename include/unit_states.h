@@ -126,7 +126,8 @@
             CASE_OTHER
             }
         } else {
-            memset(&params, 0, sizeof(params));
+            Params_00138E80* p = &params;
+            memset(p, 0, sizeof(*p));
             res = func_0011BF40(D_001E471C, 0);
             params.unk0 = func_0011BDD0(res, 0);
             r = func_00138E80(obj, D_00313B78, 0x3144, &buf, &params.unk0);
