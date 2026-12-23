@@ -10,6 +10,7 @@ struct __declspec(align(16)) MtxCC5F0 { float m[16]; };
 extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcat)
 
+#pragma optimize("y", on)
 void func_000CBA10(int param_1) { extern unsigned char D_00318E44; extern int D_0031A944,D_0031A948,D_001E4A30,D_001E4A34,D_001E4A38; extern char D_00318E54,D_00318E5C,D_00318E58,D_00318E70,D_00318EF0,D_00318EF8,D_00318E40,D_00318E4C,D_00318EB0; int func_00110060(...); int off=param_1*0xc0;if(*((unsigned char*)&D_00318E44+off))return;if(D_0031A944==-1){D_0031A944=param_1;}else{if(D_0031A948!=-1||D_0031A944==param_1)return;D_0031A948=param_1;}*(int*)(&D_00318E54+off)=D_001E4A30;*(int*)(&D_00318E58+off)=D_001E4A34;*(int*)(&D_00318E5C+off)=D_001E4A38;*(int*)(&D_00318EF0+off)=0;*(&D_00318EF8+off)=0;func_00110060(*(int*)(&D_00318E40+off),&D_00318E70+off);func_00110060(*(int*)(&D_00318E4C+off),&D_00318EB0+off);}
 
 #pragma optimize("y", on)
@@ -356,11 +357,12 @@ bool func_000CC4F0(int param_1)
   return (bool)func_0011B020(param_1, a, b, hit, 0, out);
 }
 
-char _func_000CC5F0(int *out)
+#pragma optimize("a", on)
+char _func_000CC5F0(float *out)
 {
     extern int D_00318D10, D_00313B60;
     extern char D_001DA9F8;
-    extern float D_0031AA0C, D_0031AA10, D_001D68EC, D_001D27B0, D_001D6014, D_001D2888;
+    extern float D_0031AA0C, D_0031AA10;
     extern int _func_00110300(int, void *, int);
     extern int _func_00110060(int, void *);
     extern int _func_0012F7A0(void *, void *);
@@ -370,24 +372,19 @@ char _func_000CC5F0(int *out)
     int cam = D_00313B60;
     MtxCC5F0 m1, m2, m3;
     float p[4], q[4];
-    int hit[3];
-    int a, b, c, n;
+    float hit[3];
+    int lo, hi, i, j;
     _func_00110060(cam, &m1);
-    a = 0;
-    n = 1;
-    c = a;
-    do {
-        for (; c < n; c += 3) {
-            b = a;
-            do {
-                float x, y;
-                x = (((float)c + D_0031AA0C) * D_001D68EC - D_001D27B0) / *(float *)(cam + 0xe4);
-                y = (D_001D27B0 - ((float)b + D_0031AA10) * D_001D6014) / *(float *)(cam + 0xe8);
+    for (lo = 0, hi = 1; hi < 10; lo -= 3, hi += 3) {
+        for (i = lo; i < hi; i += 3) {
+            for (j = lo; j < hi; j += 3) {
+                float x = ((i + D_0031AA0C) * 0.003125f - 1.0f) / *(float *)(cam + 0xe4);
+                float y = (1.0f - (j + D_0031AA10) * 0.004166667f) / *(float *)(cam + 0xe8);
                 p[0] = x;
                 p[1] = y;
                 p[2] = 1.0f;
-                q[0] = D_001D2888 * x;
-                q[1] = D_001D2888 * y;
+                q[0] = x * 10000.0f;
+                q[1] = y * 10000.0f;
                 q[2] = 10000.0f;
                 _func_0012F7A0(p, &m1);
                 _func_0012F7A0(q, &m1);
@@ -400,19 +397,14 @@ char _func_000CC5F0(int *out)
                     out[2] = hit[2];
                     return 1;
                 }
-                b += 3;
-            } while (b < n);
+            }
         }
-        c = a - 3;
-        n += 3;
-        a = c;
-    } while (n < 10);
-    out[0] = 0;
-    out[1] = 0;
-    out[2] = 0;
+    }
+    out[0] = 0.0f;
+    out[1] = 0.0f;
+    out[2] = 0.0f;
     return 0;
 }
-
 #pragma optimize("", on)
 void func_000CC7C0(void) { int func_000A2E70(...); extern int D_001D9C74,D_001D9C54,D_0031AA18,D_0031AA40,D_0031AA0C,D_0031AA10,D_0031AA14;func_000A2E70(&D_0031AA18,&D_001D9C74,0x43a00000,0x43700000,0x42800000,0x42800000);func_000A2E70(&D_0031AA40,&D_001D9C54,0x43a00000,0x43700000,0x42800000,0x42800000);D_0031AA0C=0x43a00000;D_0031AA10=0x43700000;D_0031AA14=0;}
 
