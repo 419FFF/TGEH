@@ -503,11 +503,7 @@ template <int T> static __forceinline void vertex_t(float x, float y, float *col
     func_00137A70(color);
 }
 #define CUT(k) 0
-template <__int64 M> static __forceinline void hud_draw(int param_1) {
-    enum { N = (int)(M & 0x7fffffff) };
-    int state;
-    float *spun;
-    float step, angle, x, y;
+void _func_000A42E0(int param_1) {
     float dt;
     int frame[21];
     float f[4];
