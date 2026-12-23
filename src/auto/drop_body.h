@@ -402,7 +402,9 @@
     _func_00056D50(p, (int *)(q + 4));
     _func_00106410(*(char **)(q + 0x258), &v.x, cell);
     char *g = *(char **)(q + 0x258);
-#if CELL == 0
+#ifdef CELLCODE
+    CELLCODE
+#elif CELL == 0
     int index = *(int *)(g + 0x68) * cell[1];
     index += cell[0];
     c = *(unsigned char **)(g + 0xc4) + index;
