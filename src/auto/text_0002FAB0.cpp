@@ -329,96 +329,76 @@ void func_00030790(int param_1, int param_2)
   return;
 }
 
-void func_000307D0(int param_1, undefined4 *param_2)
+void func_000307D0(int param_1, int *param_2)
 {
-  extern undefined4 D_00307D08;
-  extern undefined4 D_00313AF8;
-  int func_000F9C00(...);
-  extern undefined4 g_player;
-  extern undefined D_001D3E34;
-  extern undefined4 D_00313B34;
-  extern undefined4 D_00313AD0;
-  extern float D_001E461C;
-  extern float D_001D2C00;
-  int anim_is_playing(...);
-  extern float D_001D27B8;
-  int func_0002D450(...);
-  extern undefined D_001D3E28;
-  extern undefined4 D_00313A68;
-  extern float D_002EE848;
-  extern float D_001D3E00;
-  extern float D_001D2B64;
-  extern float D_002EE850;
-  int func_0006D7A0(...);
-  extern undefined4 D_00307DD8;
-  extern undefined D_003080B8;
-  extern undefined4 D_003080FC;
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  int iVar4;
-  undefined4 *puVar5;
-  undefined4 *puVar6;
-  byte bVar7;
-  __declspec(align(16)) undefined4 local_170 [0x4c];
-  undefined4 local_168;
-  undefined4 local_160;
-  float local_15c;
-  float local_158;
-  uint local_130;
-  undefined4 local_c8 [16];
-  undefined4 local_88;
-  undefined4 local_84;
-  
-  bVar7 = 0;
-  if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313AF8 * 0x18) != 0) {
-    func_000F9C00(g_player,((undefined *)&D_001D3E34));
-  }
-  fVar1 = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313B34 * 0x18);
-  fVar2 = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AD0 * 0x18);
-  fVar3 = D_001E461C + (float)*(float*)((char*)param_2+0x310);
-  *(float*)((char*)param_2+0x310) = fVar3;
-  if (!(fVar3 <= D_001D2C00)) {
-    iVar4 = anim_is_playing(param_1 + 100);
-    if (((iVar4 == 0) || (fVar1 != D_001D27B8)) || (fVar2 != D_001D27B8)) {
-      *param_2 = 2;
-      param_2[0x27] = 0;
-      func_0002D450(((undefined *)&D_001D3E28));
+    struct Button { float value; int unk4[3]; short pressed; short unk12; int unk14; };
+    struct Pad { int unk0[4]; Button *buttons; };
+    struct Vec { float x, y, z; };
+    struct Matrix { int m[16]; };
+    /* the movement query func_0006D7A0 fills in */
+    __declspec(align(16)) struct MoveQuery {
+        int flags;
+        int unk4;
+        float unk8;
+        int unkC;
+        float height;
+        float x;
+        float z;
+        int unk1C[9];
+        unsigned int result;
+        int unk44[25];
+        Matrix matrix;
+        int groundE8;
+        char *groundEC;
+        int unkF0[28];
+    };
+    extern int D_00307D08;
+    extern int D_00313AF8, D_00313B34, D_00313AD0, D_00313A68;
+    extern int g_player;
+    extern undefined D_001D3E34, D_001D3E28;
+    extern float D_001E461C;
+    extern int D_00307DD8;
+    extern char *D_003080FC;
+    extern undefined D_003080B8;
+    int func_000F9C00(...);
+    int anim_is_playing(...);
+    int func_0002D450(...);
+    int func_0006D7A0(...);
+    Vec stick;
+    MoveQuery query;
+
+    if ((*(Pad **)&D_00307D08)->buttons[D_00313AF8].pressed)
+        func_000F9C00(g_player, &D_001D3E34);
+    stick.x = (*(Pad **)&D_00307D08)->buttons[D_00313B34].value;
+    stick.z = (*(Pad **)&D_00307D08)->buttons[D_00313AD0].value;
+    *(float *)&param_2[0xc4] += D_001E461C;
+    if (*(float *)&param_2[0xc4] > 0.2f) {
+        if (!anim_is_playing(param_1 + 0x64) || stick.x != 0.0f || stick.z != 0.0f) {
+            param_2[0] = 2;
+            param_2[0x27] = 0;
+            func_0002D450(&D_001D3E28);
+        }
+        if ((*(Pad **)&D_00307D08)->buttons[D_00313AF8].pressed) {
+            param_2[0] = 4;
+            *(float *)&param_2[0x104] = 1.0f;
+            *((char *)param_2 + 0x346) = 0;
+            *((char *)param_2 + 0x347) = 0;
+        }
+        if ((*(Pad **)&D_00307D08)->buttons[D_00313A68].pressed)
+            param_2[0] = 0x18;
     }
-    if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313AF8 * 0x18) != 0) {
-      *param_2 = 4;
-      param_2[0x104] = 0x3f800000;
-      *(undefined1 *)((int)param_2 + 0x346) = 0;
-      *(undefined1 *)((int)param_2 + 0x347) = 0;
-    }
-    if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313A68 * 0x18) != 0) {
-      *param_2 = 0x18;
-    }
-  }
-  local_15c = D_002EE848 * D_001D3E00 + D_001D2B64;
-  puVar5 = local_170;
-  for (iVar4 = 0x58; iVar4 != 0; iVar4 = iVar4 + -1) {
-    *puVar5 = 0;
-    puVar5 = puVar5 + (uint)bVar7 * -2 + 1;
-  }
-  local_168 = 0;
-  local_158 = D_002EE850 * D_001D3E00 + D_001D2B64;
-  local_170[0] = 0x19;
-  local_160 = 0x41f00000;
-  func_0006D7A0(param_1,param_2 + 4,local_170);
-  if ((local_130 & 0x102) == 0) {
-    *param_2 = 2;
-  }
-  D_00307DD8 = local_88;
-  puVar5 = local_c8;
-  puVar6 = (undefined4 *)((undefined *)&D_003080B8);
-  for (iVar4 = 0x10; iVar4 != 0; iVar4 = iVar4 + -1) {
-    *puVar6 = *puVar5;
-    puVar5 = puVar5 + (uint)bVar7 * -2 + 1;
-    puVar6 = puVar6 + (uint)bVar7 * -2 + 1;
-  }
-  D_003080FC = local_84;
-  return;
+    memset(&query, 0, sizeof(query));
+    query.flags = 0x19;
+    query.unk8 = 0.0f;
+    query.height = 30.0f;
+    query.x = D_002EE848 * 0.4f + 5.0f;
+    query.z = D_002EE850 * 0.4f + 5.0f;
+    func_0006D7A0(param_1, param_2 + 4, &query);
+    if (!(query.result & 0x102))
+        param_2[0] = 2;
+    D_003080FC = query.groundEC;
+    D_00307DD8 = query.groundE8;
+    *(Matrix *)&D_003080B8 = query.matrix;
 }
 
 /* The movement query func_0006D7A0 fills in. */
