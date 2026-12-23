@@ -9,52 +9,57 @@ void _func_000D1220(void)
   int func_000CABE0(...);
   extern char D_0031A954, D_0031A9E0, D_0031AC84;
   extern int D_00318D10, D_00318D14, D_0031A9DC, D_0031A9D0, D_0031AA70, D_0031AA74, D_0031AA78;
-  extern float D_0031A9D8, D_001D27F4;
+  extern float D_0031A9D8;
   extern char D_001DAB1C, D_00317268;
   int func_00110060(int, void *);
   int func_0012F7A0(void *, void *);
   int func_000CAA90(void *);
   char func_000CC5F0(void *);
-  int sound_find(int, void *, int);
-  int sound_play(int);
-  float func_000CD020(int, int, int);
+  int sound_find(int, void *);
+  int sound_play(int, int);
+  float func_000CD020(float, float, float);
   float func_0012E7B0(void *, void *);
-  __declspec(align(16)) float m[16];
-  int v[3];
-  int w[3];
+  __declspec(align(16)) float matrix[16];
+  float target[4];
+
   func_000CABE0();
   D_0031A954 = 1;
-  if (D_0031A9E0 == 0) {
-    func_00110060(*(int *)(D_00318D10 + 0x2c), m);
-    if (D_0031A9DC == 0) {
-      w[0] = D_0031AA70;
-      w[1] = D_0031AA74;
+  if (!D_0031A9E0) {
+    func_00110060(*(int *)(D_00318D10 + 0x2c), matrix);
+    switch (D_0031A9DC) {
+    case 1:
+      if (func_000CC5F0(target)) {
+        D_0031A9D8 = func_000CD020(target[0], target[1], target[2]);
+        D_0031AC84 = 0;
+        if (func_0012E7B0(target, &D_00317268) < 1.5f) {
+          D_0031A9D8 = 0.99f;
+          D_0031A9E0 = 1;
+        }
+      } else {
+        int offset[4];
+        D_0031AC84 = 1;
+        sound_play(sound_find(D_00318D14, &D_001DAB1C), 0);
+        D_0031A9D8 = 0.0f;
+        offset[0] = D_0031AA70;
+        offset[1] = D_0031AA74;
+        offset[2] = D_0031AA78;
+        func_0012F7A0(offset, matrix);
+        func_000CAA90(offset);
+      }
+      break;
+    case 0: {
+      int offset[4];
       D_0031A9DC = 1;
-      w[2] = D_0031AA78;
-      func_0012F7A0(w, m);
-      func_000CAA90(w);
+      offset[0] = D_0031AA70;
+      offset[1] = D_0031AA74;
+      offset[2] = D_0031AA78;
+      func_0012F7A0(offset, matrix);
+      func_000CAA90(offset);
       D_0031AC84 = 1;
       D_0031A9D0 = 0;
       D_0031A9D8 = 0.0f;
-    } else if (D_0031A9DC == 1) {
-      if (func_000CC5F0(v) == 0) {
-        D_0031AC84 = 1;
-        sound_play(sound_find(D_00318D14, &D_001DAB1C, 0));
-        w[0] = D_0031AA70;
-        w[1] = D_0031AA74;
-        D_0031A9D8 = 0.0f;
-        w[2] = D_0031AA78;
-        func_0012F7A0(w, m);
-        func_000CAA90(w);
-        return;
-      }
-      D_0031A9D8 = func_000CD020(v[0], v[1], v[2]);
-      D_0031AC84 = 0;
-      if (func_0012E7B0(v, &D_00317268) < D_001D27F4) {
-        D_0031A9D8 = 0.99f;
-        D_0031A9E0 = 1;
-        return;
-      }
+      break;
+    }
     }
   }
 }
@@ -80,8 +85,8 @@ void _func_000D13B0(void)
   int func_000CB150(int, int);
   int func_000CAFA0(int, int, int);
   int func_000CC4F0(int);
-  int sound_find(int, char *);
-  int sound_play(int, int);
+  int func_001031C0(int, char *);
+  int func_00103990(int, int);
   int func_00110060(int, void *);
   int func_0012F250(void *, void *, void *);
   int func_001105E0(int, void *, int);
@@ -169,11 +174,11 @@ void _func_000D13B0(void)
     if (((Ent_D13B0 *)*(int *)(D_00307D08 + 0x10))[D_00313AF8].s > 0) {
       if (func_000CB150(D_0031A9BC, -1)) {
         D_0031A9BC = -1;
-        s = sound_find(D_00318D14, D_001DAB34);
+        s = func_001031C0(D_00318D14, D_001DAB34);
       } else {
-        s = sound_find(D_00318D14, D_001DAB28);
+        s = func_001031C0(D_00318D14, D_001DAB28);
       }
-      sound_play(s, 0);
+      func_00103990(s, 0);
     }
     if (D_0031A9F8 != 0) break;
     e = (Ent_D13B0 *)*(int *)(D_00307D08 + 0x10);
@@ -209,7 +214,7 @@ void _func_000D13B0(void)
         *q = m2;
         func_000CAD00(idx, 0, 1, 0, 0);
         D_0031A9AC = 1;
-        sound_play(sound_find(D_00318D14, D_001D9DAC), 0);
+        func_00103990(func_001031C0(D_00318D14, D_001D9DAC), 0);
       }
     }
     break;
@@ -288,12 +293,12 @@ void func_000D1AF0(void)
   char func_000CC4F0(int);
   void func_00110330(int, int);
   void func_000CBA10(int);
-  int sound_find(int, void *);
-  void sound_play(int, int);
+  int func_001031C0(int, void *);
+  void func_00103990(int, int);
   int func_00110060(int, void *);
   int func_0012F7A0(void *, void *);
   void func_0012F5B0(void *, void *, void *);
-  void vec3_add(void *, void *, void *);
+  void func_0012E5F0(void *, void *, void *);
   void func_0012ECA0(void *, float);
   void func_00068DA0(void *, void *, void *);
   void func_001105E0(int, void *, int);
@@ -328,7 +333,7 @@ void func_000D1AF0(void)
     p = &D_00318E40;
     do {
       if (*(short *)(*(int *)(D_00307D08 + 0x10) + D_00313AF8 * 0x18 + 0x10) != 0 && func_000CC4F0(*p)) {
-        sound_play(sound_find(D_00318D14, &D_001DAA3C), 0);
+        func_00103990(func_001031C0(D_00318D14, &D_001DAA3C), 0);
         if (i != -1) func_000CBA10(i);
         break;
       }
@@ -353,7 +358,7 @@ void func_000D1AF0(void)
           b = (struct Pair *)&D_00318E40 + D_0031A948;
           *(int *)&D_0031A94C = 0x3e800000;
           if (a->type == b->type) {
-            sound_play(sound_find(D_00318D14, &D_001DAB78), 0);
+            func_00103990(func_001031C0(D_00318D14, &D_001DAB78), 0);
             a->flag = 1;
             b->flag = 1;
             done = 1;
@@ -367,7 +372,7 @@ void func_000D1AF0(void)
             D_0031A948 = -1;
             *(int *)&D_0031A94C = 0;
           } else {
-            sound_play(sound_find(D_00318D14, &D_001DAB68), 0);
+            func_00103990(func_001031C0(D_00318D14, &D_001DAB68), 0);
             (&D_00318EF8)[D_0031A944[0] * 0xc0] = 2;
             (&D_00318EF8)[D_0031A948 * 0xc0] = 2;
           }
@@ -402,7 +407,7 @@ void func_000D1AF0(void)
       s = (unsigned *)e->obj2; v2[0] = s[0]; v2[1] = s[1]; v2[2] = s[2];
       func_0012F7A0(v1, e->m1);
       func_0012F7A0(v2, e->m2);
-      vec3_add(mid, v1, v2);
+      func_0012E5F0(mid, v1, v2);
       func_0012ECA0(mid, 0.5f);
       s = e->m1;
       tmp[0] = s[0]; tmp[1] = s[1]; tmp[2] = s[2]; tmp[3] = s[3]; tmp[4] = s[4]; tmp[5] = s[5]; tmp[6] = s[6]; tmp[7] = s[7];
