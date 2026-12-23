@@ -358,6 +358,9 @@
       }
       *(char *)(p + 0x174) = 0;
     }
+#ifdef CELLDECL2
+    CELLDECL2
+#endif
     func_001100A0(*(int *)(p + 0x2c), cell);
     func_0012F4C0(q + 0x2b0, q + 0x270, cell[0]);
     break;
