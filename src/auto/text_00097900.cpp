@@ -323,7 +323,7 @@ static __forceinline void DrawShadows() {
     func_0014ADB0(6, oldModel.m);
     func_0014ADB0(1, oldProjection.m);
   }
-  func_0014DF80(surface);
+  func_0014DF80((V(2) ? surface2 : V(3) ? src : surface));
   func_0014B1D0(target, saved);
   func_0014DF80(target);
   func_0014DF80(saved);
