@@ -328,75 +328,63 @@ void func_00091110(int param_1, undefined4 param_2, float param_3)
   int func_00110420(...), func_001105E0(...), func_00110000(...), func_000F8F40(...), func_00110480(...), func_0011CFC0(...), func_0011DED0(...);
   extern int D_003041DC;
   extern undefined D_00304158;
-  undefined4 *puVar1;
-  int iVar2;
-  int *piVar3;
-  undefined4 local_d0;
-  undefined4 local_cc;
-  undefined4 local_c8;
-  undefined4 local_c0;
-  undefined4 local_bc;
-  undefined4 local_b8;
-  undefined4 local_b0;
-  undefined4 local_ac;
-  undefined4 local_a8;
-  float local_9c;
-  __declspec(align(16)) undefined1 local_90 [64];
-  __declspec(align(16)) undefined1 local_50 [124];
-  
-  piVar3 = 0;
-  iVar2 = 999;
-  if (D_00304164 < 999) {
-    piVar3 = (int *)((undefined *)&D_00304158);
-    iVar2 = D_00304164;
+  struct __declspec(align(16)) Mat { float m[4][4]; };
+  Mat world;
+  Mat parent;
+  Mat bone;
+  int *child;
+  int scene;
+  int *slot = 0;
+  int oldest = 999;
+
+  if (D_00304164 < oldest) {
+    oldest = D_00304164;
+    slot = (int *)&D_00304158;
   }
-  if (D_00304178 < iVar2) {
-    piVar3 = (int *)((undefined *)&D_0030416C);
-    iVar2 = D_00304178;
+  if (D_00304178 < oldest) {
+    oldest = D_00304178;
+    slot = (int *)&D_0030416C;
   }
-  if (D_0030418C < iVar2) {
-    piVar3 = (int *)((undefined *)&D_00304180);
-    iVar2 = D_0030418C;
+  if (D_0030418C < oldest) {
+    oldest = D_0030418C;
+    slot = (int *)&D_00304180;
   }
-  if (D_003041A0 < iVar2) {
-    piVar3 = (int *)((undefined *)&D_00304194);
-    iVar2 = D_003041A0;
+  if (D_003041A0 < oldest) {
+    oldest = D_003041A0;
+    slot = (int *)&D_00304194;
   }
-  if (D_003041B4 < iVar2) {
-    piVar3 = (int *)((undefined *)&D_003041A8);
+  if (D_003041B4 < oldest) {
+    oldest = D_003041B4;
+    slot = (int *)&D_003041A8;
   }
-  func_00115170(*(undefined4 *)(param_1 + 0x98),param_2,local_50);
-  func_00110060(*(undefined4 *)(param_1 + 0x2c),local_90);
-  func_0012F250(&local_d0,local_50,local_90);
-  local_9c = local_9c + param_3;
-  local_d0 = 0x3f800000;
-  local_cc = 0;
-  local_c8 = 0;
-  local_c0 = 0;
-  local_bc = 0x3f800000;
-  local_b8 = 0;
-  local_b0 = 0;
-  local_ac = 0;
-  local_a8 = 0x3f800000;
-  puVar1 = *(undefined4 **)(*piVar3 + 0x2c);
-  if (puVar1 != (undefined4 *)0x0) {
-    func_00110420(*piVar3,*puVar1);
-  }
-  func_001105E0(*piVar3,&local_d0,0);
-  func_00110000(*piVar3);
-  iVar2 = func_000F8F40(*(undefined4 *)(param_1 + 0x2c));
-  func_00110480(*(undefined4 *)(iVar2 + 0xe0),*piVar3,8);
-  iVar2 = D_003041DC;
-  piVar3[2] = param_1;
-  piVar3[3] = iVar2;
-  piVar3[4] = 0;
-  func_0011CFC0(piVar3[1] + 0x54,0x40800000);
-  func_0011DED0(piVar3[1]);
-  D_003041DC = D_003041DC + 1;
-  if (5 < D_003041DC) {
+  func_00115170(*(int *)(param_1 + 0x98), param_2, &bone);
+  func_00110060(*(int *)(param_1 + 0x2c), &parent);
+  func_0012F250(&world, &bone, &parent);
+  world.m[3][1] += param_3;
+  world.m[0][0] = 1.0f;
+  world.m[0][1] = 0.0f;
+  world.m[0][2] = 0.0f;
+  world.m[1][0] = 0.0f;
+  world.m[1][1] = 1.0f;
+  world.m[1][2] = 0.0f;
+  world.m[2][0] = 0.0f;
+  world.m[2][1] = 0.0f;
+  world.m[2][2] = 1.0f;
+  child = *(int **)(*slot + 0x2c);
+  if (child != 0)
+    func_00110420(*slot, *child);
+  func_001105E0(*slot, &world, 0);
+  func_00110000(*slot);
+  scene = func_000F8F40(*(int *)(param_1 + 0x2c));
+  func_00110480(*(int *)(scene + 0xe0), *slot, 8);
+  slot[2] = param_1;
+  slot[3] = D_003041DC;
+  slot[4] = 0;
+  func_0011CFC0(slot[1] + 0x54, 0x40800000);
+  func_0011DED0(slot[1]);
+  D_003041DC++;
+  if (D_003041DC > 5)
     D_003041DC = 0;
-  }
-  return;
 }
 
 void func_000912B0(int param_1) { extern int D_00304168,D_003041CC; int func_0011CFC0(...); int *p=&D_00304168; do { if(p[-2]==param_1){*p=1;func_0011CFC0(p[-3]+0x54,0x3a83126f);}p+=5;}while((int)p<(int)&D_003041CC); }
