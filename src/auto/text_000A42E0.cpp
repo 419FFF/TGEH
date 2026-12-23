@@ -437,7 +437,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         HUD_SLIDE_OUT(TSTATE, trips.slide, trips.offset, _D_001D75FC, trips.offset = -400;)
         break;
     }
-    if (TSTATE) {
+    if ((C & 0xf) == 8 ? state : TSTATE) {
         unsigned remaining = _D_0031151C;
         for (int i = 0; i < sizeof(trips.items) / sizeof(trips.items[0]); ++i) {
             if (remaining >= 3) {
