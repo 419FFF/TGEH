@@ -80,7 +80,7 @@
   {
     DropVec4 offset;
     DropMatrix swing;
-    DropVec4 up;
+    DropVec3 up;
     float r;
     *(float *)(q + 0x2fc) += D_001E461C * 250.0f;
     if (*(float *)(q + 0x2fc) > *(float *)(q + 0x2f8))
