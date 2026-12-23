@@ -860,6 +860,7 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
             func_00121990(D_001D75F4, 3);
         }
     }
+    if (CUT(3)) return;
     func_000A31E0();
     if (func_000B5650(16)) {
         HudMatrix matrix;
