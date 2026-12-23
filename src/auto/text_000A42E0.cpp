@@ -423,7 +423,8 @@ hidden:
         _func_000688D0();
         return;
     }
-    switch (trips.state) {
+    if (!(N&1)) state = trips.state;
+    switch (state) {
     case 1:
         if (_D_00311680==0 && pieces.complete==0) {
             HUD_STAY(trips.state, trips.time)
