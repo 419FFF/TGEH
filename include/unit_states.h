@@ -689,8 +689,7 @@
           unsigned int t;
           Obj_000B0F10* obj;
           int r;
-          int pair[2];
-          int& out = pair[0];
+          int out;
         void* buf;
         char name[0x40];
         t = func_0013B380(D_00313B00);
