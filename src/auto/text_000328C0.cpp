@@ -129,6 +129,7 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
         self->state = 0x10;
         return;
     }
+    CUT(2);
     if ((FLAGS & 0x200) && query.water - self->mtx[13] > 0.0f) {
         if (self->inWater == 0) {
             int sound = func_00103210(D_001D3F60);
