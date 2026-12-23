@@ -401,6 +401,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             }
         }
     }
+    CUT(1)
     switch (counters.state) {
     case 1:
         if (_D_00311680==0) {
