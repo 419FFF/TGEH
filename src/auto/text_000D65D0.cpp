@@ -286,15 +286,19 @@ void func_000D6AB0(void)
 
 void func_000D6B70(void)
 {
- int sound_find(...); int sound_play(...); void func_000D5750(char);
- extern int D_00307D08,D_00313B34,D_0031B9D0; extern char D_0031E4E0; extern char D_001DAF88;
- s32 p=((int *)D_00307D08)[4];
- register short v=*(short *)(p+0x10+D_00313B34*0x18);
- register char n;
- if(v==0) v=*(short *)((short)p+0x148)-*(short *)(p+(unsigned)0x130);
- if(v!=0) sound_play(sound_find(D_0031B9D0,&D_001DAF88),0);
- n=(char)((D_0031E4E0+v+4)%4);
- if(n!=D_0031E4E0) func_000D5750(n);
+  int sound_find(...);
+  int sound_play(...);
+  void func_000D5750(char);
+  extern int D_00307D08, D_00313B34, D_0031B9D0;
+  extern char D_0031E4E0;
+  extern char D_001DAF88;
+  short step = *(short *)(*(int *)(D_00307D08 + 0x10) + D_00313B34 * 0x18 + 0x10);
+  char next;
+
+  if (step == 0) step = *(short *)(*(int *)(D_00307D08 + 0x10) + 0x148) - *(short *)(*(int *)(D_00307D08 + 0x10) + 0x130);
+  if (step != 0) sound_play(sound_find(D_0031B9D0, &D_001DAF88), 0);
+  next = (char)((D_0031E4E0 + step + 4) % 4);
+  if (next != D_0031E4E0) func_000D5750(next);
 }
 
 void func_000D6C00(void)
