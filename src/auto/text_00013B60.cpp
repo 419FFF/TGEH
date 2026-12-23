@@ -3,37 +3,7 @@
 #include "ghidra.h"
 struct Vec13B60 { float x, y, z; };
 
-/* the same code as the func_0001E500 and func_000204F0 of text_000204F0.cpp: a static copy gets the original's
-   register convention (the pointer in eax) */
-static __declspec(noinline) void func_0001E500(int p)
-{
-  int *q = (int *)(p + 0x17c);
-  q[0] = 0;
-  q[1] = 0x3f800000;
-  q[2] = 0;
-  q[3] = 0;
-  q[4] = 0;
-  q[5] = 0;
-  q[6] = 0;
-  q[7] = 0;
-  q[8] = 0x3f800000;
-  q[9] = 0;
-}
-
-static __declspec(noinline) void func_000204F0(int p)
-{
-  int *q = (int *)(p + 0x17c);
-  q[0] = 0;
-  q[1] = 0x3f800000;
-  q[2] = 0x3f800000;
-  q[3] = 0x3f800000;
-  q[4] = 0x3f800000;
-  q[5] = 0x3f800000;
-  q[6] = 0x3f800000;
-  q[7] = 0x3f800000;
-  q[8] = 0x3f800000;
-  q[9] = 0;
-}
+#include "actor_colour.h"
 
 /* what func_00013FB0's object keeps at +0x110 */
 struct S_00013FB0 {
@@ -167,6 +137,7 @@ void func_00013E50(int p)
   x[0x9e] = 0xffffffff;
 }
 
+#pragma optimize("t", on)
 void func_00013FB0(int param_1)
 {
   extern char D_001D29E4[];
@@ -440,7 +411,6 @@ update:
     }
   }
 }
-
 void func_000148F0(int param_1)
 {
   int func_000487A0(...);
