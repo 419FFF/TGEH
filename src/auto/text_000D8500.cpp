@@ -26,6 +26,21 @@ uint func_000D8500(int param_1, char x, char y)
   return r;
 }
 
+struct DigCell { int kind; int tile; char variant; };
+struct DigRoom { DigCell cells[16][12]; };
+struct DigPos { char row, col, x, y; };
+struct DigWorld { int unk0; DigRoom rooms[4][6]; DigPos player; };
+extern int _D_001E5468[];
+
+static inline void dig_retile(DigRoom *room, char x, char y)
+{
+    if (x >= 0 && x < 16 && y >= 0 && y < 12) {
+        DigCell *c = &room->cells[x][y];
+        if (c->tile != 0x14 && !(char)func_000D74D0(c))
+            c->tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
+    }
+}
+
 void _func_000D85F0(char *param_1, char param_2)
 {
     extern int D_0031E508;
