@@ -512,8 +512,8 @@ static __forceinline void patrol_update(int a)
         __declspec(align(16)) float m[16];
         float v[3];
         func_0012F120(m);
-        v[0] = FL(a, 0xe8);
-        v[2] = FL(a, 0xf0);
+        IN(v, 0) = IN(a, 0xe8);
+        IN(v, 8) = IN(a, 0xf0);
         v[1] = 0.0f;
         func_000475E0(m, v, s->pos, s->angle, 0);
         if (s->state != 4) {
