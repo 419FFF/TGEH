@@ -86,7 +86,14 @@ extern "C" unsigned int __cdecl strlen(const char *);
 extern "C" void * __cdecl memcpy(void *, const void *, unsigned int);
 extern "C" char * __cdecl strcat(char *, const char *);
 #pragma intrinsic(strcat)
-void __fastcall func_0013DD90(char *dst, unsigned int flags) { extern char *D_001E8B0C,*D_001E8B18; switch((flags>>2)&3){ case 1: strcat(dst,D_001E8B0C); break; case 2: strcat(dst,D_001E8B18); break; } }
+static __declspec(noinline) void func_0013DD90(char *dst, unsigned int flags)
+{
+  extern char *D_001E8B0C, *D_001E8B18;
+  switch ((flags >> 2) & 3) {
+  case 1: strcat(dst, D_001E8B0C); break;
+  case 2: strcat(dst, D_001E8B18); break;
+  }
+}
 extern "C" char *__cdecl strcpy(char *, const char *);
 extern "C" char *__cdecl strcat(char *, const char *);
 #pragma intrinsic(strcpy, strcat, strlen)
