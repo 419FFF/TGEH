@@ -239,8 +239,12 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
         func_0012EA60(&query.normal);
         if (query.normal.y > 0.9f && self->vel.y < -0.5f) {
             FallVec start, end;
-            if (BIT(3)) end = _D_002EE848;
-            else {
+            if (BIT(7)) {
+                float x = _D_002EE848.x, y = _D_002EE848.y, z = _D_002EE848.z;
+                end.x = x;
+                end.y = y;
+                end.z = z;
+            } else {
             end.x = _D_002EE848.x;
             end.y = _D_002EE848.y;
             end.z = _D_002EE848.z;
