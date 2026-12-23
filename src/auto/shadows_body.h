@@ -798,7 +798,9 @@
       func_0014ADB0(6, inverse.m);
 #endif
     }
+#if !B(24) && !B(25)
     float colors[3][4];
+#endif
 #define RGB(i, r, g, b) colors[i][0] = r; colors[i][1] = g; colors[i][2] = b;
 #define BRG(i, r, g, b) colors[i][2] = b; colors[i][0] = r; colors[i][1] = g;
 #if B(17)
