@@ -353,7 +353,12 @@ static inline int third(int n) {
     return n / 3;
 }
 
-template <int V> static __forceinline void hud_update(int param_1) {
+static inline int trip_count() {
+    return _D_0031151D / 3;
+}
+
+template <int W> static __forceinline void hud_update(int param_1) {
+    enum { V = W & 255, N = W >> 8 };
     float dt;
     int frame[21];
     float f[4];
