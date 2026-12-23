@@ -39,7 +39,9 @@ void _func_00088F10(int idx, int value);
     } else (void)0
 
 
-void _func_00133F30(S_00133F30 *p)
+/* func_00133F30 as the original's code reads: sets the texture stages and render states of a material.
+   Built with /O2 it's far closer than the body below, which is what the file's /Od gives best. */
+static __forceinline void ApplyMaterial(S_00133F30 *p)
 {
   unsigned int stages;
   unsigned int alphaStages;
