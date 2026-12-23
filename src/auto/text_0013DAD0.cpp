@@ -43,7 +43,7 @@ struct RenderKey
   TextureInfo *textures[4];
 };
 
-static inline int TextureOp(TextureInfo *texture)
+static __forceinline int TextureOp(TextureInfo *texture)
 {
   if (!texture)
     return 1;
