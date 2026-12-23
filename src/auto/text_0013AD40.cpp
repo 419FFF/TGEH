@@ -251,10 +251,15 @@ void func_0013B280(undefined4 *param_1, char param_2)
   return;
 }
 
-int _func_0013B2B0(int *param_1,float param_2) {
- int __stdcall func_00109CF3(int,int);int func_001313C0(float);
- if((double)param_2<0.0){func_00109CF3(*param_1,-1);return 0;}
- return func_00109CF3(*param_1,func_001313C0((float)((double)param_2*1000.0)))==0x102;
+int _func_0013B2B0(int *param_1, float param_2)
+{
+    int __stdcall func_00109CF3(int, int);
+    int func_001313C0(float);
+    if (param_2 < 0.0f) {
+        func_00109CF3(*param_1, -1);
+        return 0;
+    }
+    return func_00109CF3(*param_1, func_001313C0(param_2 * 1000.0f)) == 0x102;
 }
 
 void func_0013B300(undefined4 *param_1)
