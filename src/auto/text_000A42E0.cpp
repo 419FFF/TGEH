@@ -706,7 +706,7 @@ void _func_000A42E0(int param_1) {
         func_0012F120(matrix.m);
         func_00130620(matrix.m, first + 12, second + 12, 0);
         matrix.m[12] = first[12];
-        matrix.m[13] = first[13] + D_001D27FC;
+        matrix.m[13] = first[13] + 100.0f;
         matrix.m[14] = first[14];
         matrix.m[15] = first[15];
         int obj = *(int *)(_D_00312744 + 0x2c);
