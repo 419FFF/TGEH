@@ -422,7 +422,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
             float frame = func_000A2310(a + 0x64);
             unsigned int *v = (unsigned int *)s->unk28[2];
             float turn;
-            if (frame <= ((v[1] - v[0]) >> 1) + v[0])
+            if ((skip & 2048) ? frame <= 1.0f : frame <= ((v[1] - v[0]) >> 1) + v[0])
                 f = angle_to_player(a);
             else
                 f = s->homeAngle;
