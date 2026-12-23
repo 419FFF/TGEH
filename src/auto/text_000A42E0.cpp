@@ -385,7 +385,7 @@ static __forceinline void hud_draw(int param_1) {
     }
     if (trips.state) {
         unsigned remaining = _D_0031151C;
-        for (unsigned i = 0; i < sizeof(trips.items) / sizeof(trips.items[0]); ++i) {
+        for (int i = 0; i < sizeof(trips.items) / sizeof(trips.items[0]); ++i) {
             if (remaining >= 3) {
                 trips.items[i].icon = trips.icons[3];
                 remaining -= 3;
