@@ -5,18 +5,6 @@
 struct S_00132C60 { char pad0[0x18]; unsigned int flags; int pad1c, pad20; void *f24; unsigned short n; char pad2a[0x1a]; char *f44; int pad48; unsigned int cnt; char *f50; };
 extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void*);
-struct S_132350_dst { char pad0[0x18]; unsigned int flags; char pad1c[0x2c]; unsigned short w; char pad4a[6]; int *tbl; };
-struct S_132350_src { char pad0[0x10]; void *f10; int f14, f18; void *f1c, *f20, *f24, *f28; int pad2c; void *f30; };
-void* __stdcall func_0014E420(int*, int);
-static inline void CopyPlane_132350(S_132350_dst *a, void *s, int *pn)
-{
-    int *t = a->tbl + *pn * 4;
-    unsigned w = a->w;
-    int sz = t[3];
-    void *d = func_0014E420(t, 0);
-    memcpy(d, s, w * sz);
-    (*pn)++;
-}
 /* a mesh as loaded: one array per vertex element */
 struct MeshData {
     int f0; unsigned int *format; int f8; int vertexCount;
