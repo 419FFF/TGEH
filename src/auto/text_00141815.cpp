@@ -192,8 +192,6 @@ void func_00142ACC(void);
 void func_00142A90(void);
 #pragma optimize("s", on)
 #define BUILD_CATCH_OBJECT(rec, rn, catch_, conv) func_0014235E((unsigned char *)(conv), (int)(rn), rec, catch_)
-static __declspec(noinline) void func_0014235E(int *obj, int off, int *hdr, unsigned char *self);
-static __forceinline void func_0014235E(unsigned char *self, int off, int *obj, int *hdr) { func_0014235E(obj, off, hdr, self); }
 static __declspec(noinline) void func_0014235E(int *obj, int off, int *hdr, unsigned char *self)
 {
   int *dst = (int *)off;
