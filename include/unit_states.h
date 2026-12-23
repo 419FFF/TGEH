@@ -1,4 +1,5 @@
 /* The states of func_000B1AC0's switch. */
+      UNIT_LOCALS
     case 1:
         if (D_00313BB4 != 0 && arg != 0) {
             D_00313BB4 = 0;
