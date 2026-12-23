@@ -839,9 +839,9 @@ static __forceinline void Row(XmModule *mod)
       chan->realNote = (note->note + smp->relativeNote) - 1;
       if (mod->flags & 1)
       {
-        int finetune = smp->finetune;
+        int half = smp->finetune / 2;
         chan->basePeriod = -chan->realNote * 64;
-        chan->basePeriod -= finetune / 2;
+        chan->basePeriod -= half;
         chan->basePeriod += 0x1e00;
       }
       else
