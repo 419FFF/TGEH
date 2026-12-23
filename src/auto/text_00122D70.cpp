@@ -115,7 +115,61 @@ void func_00123170(int a0, int a1, int a2) {
     D_001E7D58 = a2;
 }
 
-unsigned char func_00123190(float *p,float *lo,float *hi,int arg){extern int D_003268B0;extern int D_00325314[];int func_001100A0(...),func_001151F0(...),func_0012F2E0(...),func_0012F4C0(...),func_0012F7A0(...);int i;unsigned char *child;float x,y,z;unsigned int one=0x3f800000;__declspec(align(16)) char local[0x74];unsigned int mode=((unsigned char *)p)[0x22];if(D_00325314[mode*7]&&((((unsigned short *)p)[0x10]&0x201)==0)&&mode==D_003268B0){if((((unsigned short *)p)[0x10]&0x400)==0)return 0;func_001100A0(p,local);if((((unsigned char *)p)[0x21]&8)&&*(int *)((char *)p+0xe4)){func_001151F0(*(int *)((char *)p+0xe4),0,local+4);func_0012F2E0(local+4,local);}func_0012F4C0(local+0x48,local,arg);for(i=0;i<8;i++){if(i&1)x=p[4]+p[0];else x=p[0]-p[4];if(i&2)y=p[5]+p[1];else y=p[1]-p[5];if(i&4)z=p[2]+p[6];else z=p[2]-p[6];func_0012F7A0(&x,local+0x48);if(hi[0]<x)hi[0]=x;if(hi[1]<y)hi[1]=y;if(hi[2]<z)hi[2]=z;if(x<lo[0])lo[0]=x;if(y<lo[1])lo[1]=y;if(z<lo[2])lo[2]=z;}}child=*(unsigned char **)((char *)p+0x28);while(child){if((child[6]&0x38)==0&&!func_00123190(*(float **)child,lo,hi,arg))return 0;child=*(unsigned char **)(child+0xc);}return 1;}
+unsigned char func_00123190(float *p, float *lo, float *hi, int arg)
+{
+  extern int D_003268B0;
+  extern int D_00325314[];
+  int func_001100A0(...);
+  int func_001151F0(...);
+  int func_0012F2E0(...);
+  int func_0012F4C0(...);
+  int func_0012F7A0(...);
+  struct __declspec(align(16)) Mat { float m[16]; };
+  struct Vec4 { float x, y, z, w; };
+  Vec4 corner;
+  Mat *world;
+  Mat local;
+  Mat matrix;
+  unsigned int i;
+  unsigned char *child;
+  unsigned int mode = ((unsigned char *)p)[0x22];
+
+  if (D_00325314[mode * 7] != 0 && (((unsigned short *)p)[0x10] & 0x201) == 0 && mode == D_003268B0) {
+    if ((((unsigned short *)p)[0x10] & 0x400) == 0)
+      return 0;
+    func_001100A0(p, &world);
+    if ((((unsigned short *)p)[0x10] & 0x800) && *(int *)((char *)p + 0xe4) != 0) {
+      func_001151F0(*(int *)((char *)p + 0xe4), 0, &local);
+      func_0012F2E0(&local, world);
+      world = &local;
+    }
+    func_0012F4C0(&matrix, world, arg);
+    for (i = 0; i < 8; i++) {
+      corner.x = (i & 1) ? p[4] + p[0] : p[0] - p[4];
+      corner.y = (i & 2) ? p[5] + p[1] : p[1] - p[5];
+      corner.z = (i & 4) ? p[2] + p[6] : p[2] - p[6];
+      corner.w = 1.0f;
+      func_0012F7A0(&corner, &matrix);
+      if (hi[0] < corner.x)
+        hi[0] = corner.x;
+      if (hi[1] < corner.y)
+        hi[1] = corner.y;
+      if (hi[2] < corner.z)
+        hi[2] = corner.z;
+      if (lo[0] > corner.x)
+        lo[0] = corner.x;
+      if (lo[1] > corner.y)
+        lo[1] = corner.y;
+      if (lo[2] > corner.z)
+        lo[2] = corner.z;
+    }
+  }
+  for (child = *(unsigned char **)((char *)p + 0x28); child != 0; child = *(unsigned char **)(child + 0xc)) {
+    if ((child[6] & 0x38) == 0 && !func_00123190(*(float **)child, lo, hi, arg))
+      return 0;
+  }
+  return 1;
+}
 
 void _func_00123370(int *p, int q)
 {
