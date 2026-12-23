@@ -26,7 +26,7 @@ struct Burst { BurstObject *obj[2]; BurstMove move[16]; float time, rate; };
 extern Burst _D_002FB3E8[2];
 
 /* Gives a sprite one of the four quarters of its texture. */
-static inline void burst_uv(BurstSprite *sprite)
+static __forceinline void burst_uv(BurstSprite *sprite)
 {
   switch (func_00131310() & 4) {
   case 0:
