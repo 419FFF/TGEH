@@ -292,7 +292,7 @@ void _func_000A42E0(int param_1) {
             entry[24]+=step;
             if (entry[24]>_D_001D27B0) entry[24]-=_D_001D27B0;
             if (D_00311B30[i] > 0) {
-                func_0012FE20(entry+8,0,entry[24]*6.28318023681640625f,0);
+                hud_spin(entry+8);
                 func_000845F0(entry[0]-_D_00311D1C,entry[1],entry[2],entry[3],HUD_FOV,1000,HUD_ASPECT,*(int*)(entry+4),entry+8,1);
             }
         }
