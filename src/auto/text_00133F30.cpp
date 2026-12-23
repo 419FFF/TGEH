@@ -47,7 +47,7 @@ void _func_00088F10(int idx, int value);
       _D_00332488[stage][idx] = value;
     }
   }
-  #pragma push_macro("func_00133F30_SetState")
+  /* SKIP is only for measuring: a nonzero value leaves one section or case out (0 is the whole function). */
   #undef func_00133F30_SetState
   #define func_00133F30_SetState(stage, idx, value) SetCachedState(stage, idx, value)
 
