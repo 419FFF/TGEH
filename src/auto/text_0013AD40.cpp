@@ -373,7 +373,9 @@ void __stdcall _func_0014BB30(int, int);
 void _func_00088F10(int);
 void _func_0011E4A0(int, int, unsigned, unsigned, float*, float*, int, unsigned);
 void _func_00136360(void);
-static __declspec(noinline) char _func_0013B570(unsigned int w, unsigned int h, int s, int (*cb)(void))
+static __declspec(noinline) char _func_0013B570(unsigned int w, unsigned int h, int s, int surface, int (*cb)(void));
+static __forceinline char _func_0013B570(unsigned int w, unsigned int h, int s, int (*cb)(void)) { return _func_0013B570(w, h, s, 0, cb); }
+static __declspec(noinline) char _func_0013B570(unsigned int w, unsigned int h, int s, int surface, int (*cb)(void))
 {
     float rect[4];
     float sz[2];
@@ -424,15 +426,26 @@ void __cdecl _func_0013B7E0(int a, int unused, unsigned int track, int (*cb)(voi
   int __stdcall _func_0017E491(int);
   int __stdcall _func_0017E7C7(int, unsigned int);
   int __stdcall _func_0017E7D8(int, int, int *, int);
-  int __stdcall _func_0014E270(int, int, int, int, int, int, int);
-  int __stdcall _func_0014E340(int, int);
   int __stdcall _func_0014DF80(int);
   void __fastcall _func_001496B0(int, int);
   void _func_001AFA38(void);
-  struct Texture { int p; };
+  struct D3D {
+    static __forceinline int CreateTexture(int w, int h, int *out)
+    {
+      int __stdcall _func_0014E270(int, int, int, int, int, int, int);
+      *out = _func_0014E270(w, h, 1, 1, 0, 0x24, 3);
+      return *out ? 0 : 1;
+    }
+    static __forceinline int GetSurfaceLevel(int texture, int level, int *out)
+    {
+      int __stdcall _func_0014E340(int, int);
+      *out = _func_0014E340(texture, level);
+      return 0;
+    }
+  };
   int movie;
   int status;
-  Texture tex[2];
+  int tex[2];
   MovieInfo info;
   int surf[2];
   char name[0x400];
@@ -460,13 +473,13 @@ void __cdecl _func_0013B7E0(int a, int unused, unsigned int track, int (*cb)(voi
     } else {
       if (track > info.tracks) track = 0;
       _func_0017E629(movie, track, 0, 0, 0);
-      _func_0013B4B0(0, movie, track);
+      _func_0013B4B0(movie, track, 0);
       _func_0017E7C7(movie, track);
     }
   }
   for (i = 0; i < 2; i++) {
-    tex[i].p = _func_0014E270(info.width, info.height, 1, 1, 0, 0x24, 3);
-    surf[i] = _func_0014E340(tex[i].p, 0);
+    D3D::CreateTexture(info.width, info.height, &tex[i]);
+    D3D::GetSurfaceLevel(tex[i], 0, &surf[i]);
   }
   _func_001496B0(0x40310, 1);
   _D_0015A1F4 = 1;
@@ -480,16 +493,22 @@ void __cdecl _func_0013B7E0(int a, int unused, unsigned int track, int (*cb)(voi
       status = 0;
       break;
     }
-    if (frames != 0 && _func_0013B570(info.width, info.height, tex[cur ^ 1].p, cb)) break;
+    if (frames != 0) {
+      int *shown = &tex[cur ^ 1];
+      if (_func_0013B570(info.width, info.height, *shown, cb)) break;
+    }
     if (status == 1) {
       frames++;
       cur ^= 1;
     }
   }
-  if (status == 2) _func_0013B570(info.width, info.height, tex[cur ^ 1].p, 0);
+  if (status == 2) {
+    int *shown = (int *)((char *)tex + (cur ^ 1) * 4);
+    _func_0013B570(info.width, info.height, *shown, 0);
+  }
   for (i = 0; i < 2; i++) {
     _func_0014DF80(surf[i]);
-    _func_0014DF80(tex[i].p);
+    _func_0014DF80(tex[i]);
   }
   _func_0017E491(movie);
 }
