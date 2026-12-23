@@ -177,7 +177,11 @@
   }
   case 1:
   {
+#ifdef SHARED
+#define start up
+#else
     DropVec4 start;
+#endif
     DropHit hit;
 #ifdef RAYDECL
     RAYDECL
