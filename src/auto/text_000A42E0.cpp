@@ -419,9 +419,7 @@ static __forceinline void hud_draw(int param_1) {
             COUNTER.icon = D_003119C0[i];
             unsigned count = D_003119DC[i];
             int total = D_00311A14[i];
-            float angle = COUNTER.angle + dt * (1.0f / 3.0f);
-            COUNTER.angle = angle;
-            if (angle > _D_001D27B0) COUNTER.angle = angle - _D_001D27B0;
+            HUD_TURN(COUNTER.angle)
             float fov;
             if (counters.icons[0] != 34) {
                 func_000A2620(&COUNTER.x);
