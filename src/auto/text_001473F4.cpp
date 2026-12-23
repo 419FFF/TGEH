@@ -32,69 +32,58 @@ int __stdcall func_001473F4(int h, unsigned short *name, unsigned short *out, in
   int func_0013EB10(...);
   int func_0013F492(...);
   int __stdcall func_0010BCE7(int, int, int, int);
-  int cur;
-  int gotv = 0;
-  int bytes;
-  volatile int ok = 0;
-  int namelen;
-  volatile unsigned short z;
-  unsigned short buf[0x8c];
+  unsigned short buf[0x8c + 1];
+  int found = 0;
   unsigned short *p = buf;
+  int room = 0x8c;
   int skipping = 0;
-  unsigned short *q, *e;
-  unsigned int total, off;
-  int n;
+  int haveData = 0;
+  int bytes;
+  int namelen = func_0013F47C(name);
 
-  cur = 0x8c;
-  namelen = func_0013F47C(name);
-  z = 0;
-  for (;;) {
-    if (!gotv) {
-      if (!func_0010BAA0(h, p, cur * 2, &bytes, 0) || !bytes)
-        return ok;
-    }
-    gotv = 0;
-    total = bytes + ((p - buf) * 2);
+  buf[0x8c] = 0;
+  while (haveData || (func_0010BAA0(h, p, room * 2, &bytes, 0) && bytes != 0)) {
+    unsigned int total = bytes + (p - buf) * 2;
+    haveData = 0;
     if (skipping) {
-      q = func_00148BC5(buf, &_D_001E2804);
+      unsigned short *eol = func_00148BC5(buf, &_D_001E2804);
       p = buf;
-      cur = 0x8c;
-      if (q) {
-        off = ((char *)q - (char *)buf) + 4;
+      room = 0x8c;
+      if (eol) {
+        unsigned int off = ((char *)eol - (char *)buf) + 4;
         if (off < total) {
-          total -= off;
-          func_0013EB10(p, (char *)buf + off, total);
-          p = (unsigned short *)((char *)buf + total);
-          cur = 0x8c - (total >> 1);
+          unsigned int rest = total - off;
+          func_0013EB10(p, (char *)buf + off, rest);
+          p = (unsigned short *)((char *)buf + rest);
+          room = 0x8c - (rest >> 1);
         }
         skipping = 0;
       }
     } else {
-      q = func_00148BC5(buf, name);
-      if (!q || *(unsigned short *)((char *)q + namelen * 2) != 0x3d) {
-        skipping = 1;
-        gotv = 1;
-      } else {
-        cur = (int)((char *)q + namelen * 2 + 2);
-        e = func_00148BC5((unsigned short *)cur, &_D_001E2804);
-        if (e) {
-          n = (e - (unsigned short *)cur);
-          if (n > outlen - 1)
-            n = outlen - 1;
-          func_0013F492(out, cur, n);
+      unsigned short *value = func_00148BC5(buf, name);
+      if (value && value[namelen] == '=') {
+        value += namelen + 1;
+        unsigned short *eol = func_00148BC5(value, &_D_001E2804);
+        if (eol) {
+          int n = (outlen - 1 < eol - value) ? outlen - 1 : eol - value;
+          unsigned int off;
+          func_0013F492(out, value, n);
           out[n] = 0;
-          off = ((char *)e - (char *)buf) + 4;
+          off = ((char *)eol - (char *)buf) + 4;
           if (off < total)
             func_0010BCE7(h, off - total, 0, 1);
-          ok = 1;
-          return ok;
+          found = 1;
+          break;
         }
         skipping = 1;
         p = buf;
-        cur = 0x8c;
+        room = 0x8c;
+      } else {
+        haveData = skipping = 1;
       }
     }
   }
+  return found;
 }
 #pragma optimize("", on)
 int __stdcall func_00147577(int a, int b)
@@ -300,11 +289,10 @@ int __stdcall func_00147986(unsigned char *src, int len, int used, int max)
   }
   if (len > 0)
   {
-    used = (0, 0);
+    used = 0;
     do
     {
-      unsigned int c = *p;
-      int extra = (unsigned short) ((short) D_002E99D0[c]);
+      int extra = (unsigned short) ((short) D_002E99D0[*p]);
       unsigned int v = 0;
       if (((p + extra) - src) > len)
       {
@@ -313,9 +301,9 @@ int __stdcall func_00147986(unsigned char *src, int len, int used, int max)
       switch (extra)
       {
         case 5:
+          v += *p;
           p++;
           used++;
-          v = ((((((((((c & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF;
           v <<= 6;
 
         case 4:
