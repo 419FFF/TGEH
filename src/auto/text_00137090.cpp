@@ -4,6 +4,8 @@
 extern "C" void (__stdcall * __imp__RtlInitializeCriticalSection)(void*);
 extern "C" void (__stdcall * __imp__RtlEnterCriticalSection)(void*);
 extern "C" void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
 
 void func_00137090(unsigned int x, unsigned int y, int w, int h)
 {
