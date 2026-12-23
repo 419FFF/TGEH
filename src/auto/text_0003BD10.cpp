@@ -4,67 +4,69 @@
 #include <string.h>
 
 struct __declspec(align(16)) M3BD10 { char b[64]; };
+struct V3BD10 { float x, y, z; };
+struct IV3BD10 { int x, y, z; };
 
 #pragma optimize("y", on)
 void func_0003BD10(int param_1, int param_2)
 {
   int func_0012F120(...);
-  int vec3_sub(...);
-  float vec3_length(...);
+  int func_0012E6D0(...);
+  float func_0012E940(...);
   float func_0012EA60(...);
   int func_001100D0(...);
   int func_00110060(...);
   int func_0006B640(...);
-  int *object_get_property(...);
-  extern char D_001D4650, D_001D4644;
+  int *func_0009C7A0(...);
+  extern char D_001D4650;
+  extern char D_001D4644;
   extern float D_001D2E24;
-  int anim_play(...);
+  int func_000A22B0(...);
   int func_0012F7A0(...);
   int func_0012F5B0(...);
   int func_0012E650(...);
   int func_001105E0(...);
   int func_00110000(...);
   int func_00103210(...);
-  int iVar1;
-  int *puVar2;
-  int lb[3];
-  int local_a8[4];
-  char local_9c[12];
-  char local_60[16];
-  char local_90[48];
-  M3BD10 local_50;
+  int path;
+  int *prop;
+  int *src;
+  int pos[4];
+  float dir[3];
+  int angles[3];
+  M3BD10 mtx;
+  M3BD10 identity;
 
-  func_0012F120(&local_50);
-  iVar1 = *(int *)(param_2 + 0x410);
-  *(int *)(param_2 + 0x310) = iVar1;
+  func_0012F120(&identity);
+  path = *(int *)(param_2 + 0x410);
+  *(int *)(param_2 + 0x310) = path;
   *(int *)(param_2 + 0x324) = *(int *)(param_2 + 0x414);
-  vec3_sub(local_a8, *(int *)(iVar1 + 4) + 0x10, *(int *)(iVar1 + 4));
-  *(float *)(param_2 + 0x318) = vec3_length(local_a8);
-  local_a8[3] = 0;
-  func_0012EA60(local_a8);
+  func_0012E6D0(dir, *(int *)(path + 4) + 0x10, *(int *)(path + 4));
+  *(float *)(param_2 + 0x318) = func_0012E940(dir);
+  dir[1] = 0.0f;
+  func_0012EA60(dir);
   func_001100D0(**(int **)(param_2 + 0x324), param_2 + 0x330);
-  func_00110060(**(int **)(param_2 + 0x324), local_90);
-  vec3_sub(param_2 + 0x370, local_60, *(int *)(iVar1 + 4));
-  iVar1 = param_2 + 0x10;
-  func_0006B640(iVar1, local_a8);
-  *(int *)(param_2 + 0x314) = 0;
-  *(int *)(param_2 + 0x31c) = 0x43a343eb;
+  func_00110060(**(int **)(param_2 + 0x324), &mtx);
+  func_0012E6D0(param_2 + 0x370, (char *)&mtx + 0x30, *(int *)(path + 4));
+  func_0006B640(param_2 + 0x10, dir);
+  *(float *)(param_2 + 0x314) = 0.0f;
+  *(float *)(param_2 + 0x31c) = 326.5306f;
   *(int *)(param_2 + 0x37c) = **(int **)(**(int **)(param_2 + 0x324) + 0x2c);
-  puVar2 = object_get_property(param_1, &D_001D4650, 0);
-  anim_play(param_1 + 100, 1, puVar2[0], puVar2[1], puVar2[2], 0x3e4ccccd);
-  *(int *)(param_2 + 800) = 0;
-  puVar2 = (int *)**(int **)(param_2 + 0x324);
-  lb[0] = puVar2[0];
-  lb[1] = puVar2[1];
-  *(float *)&lb[1] = (float)((double)*(float *)&lb[1] - (double)D_001D2E24);
-  lb[2] = puVar2[2];
-  func_0012F7A0(lb, local_90);
-  func_0012F5B0(local_9c, param_2 + 0x104, iVar1);
-  func_0012E650(lb, local_9c);
-  *(int *)(param_2 + 0x40) = lb[0];
-  *(int *)(param_2 + 0x44) = lb[1];
-  *(int *)(param_2 + 0x48) = lb[2];
-  func_001105E0(*(int *)(param_1 + 0x2c), iVar1, 1);
+  prop = func_0009C7A0(param_1, &D_001D4650, 0);
+  func_000A22B0(param_1 + 100, 1, prop[0], prop[1], prop[2], 0x3e4ccccd);
+  *(float *)(param_2 + 0x320) = 0.0f;
+  src = **(int ***)(param_2 + 0x324);
+  pos[0] = src[0];
+  pos[1] = src[1];
+  pos[2] = src[2];
+  *(float *)&pos[1] = (float)((double)*(float *)&pos[1] - (double)D_001D2E24);
+  func_0012F7A0(pos, &mtx);
+  func_0012F5B0(angles, param_2 + 0x104, param_2 + 0x10);
+  func_0012E650(pos, angles);
+  *(int *)(param_2 + 0x40) = pos[0];
+  *(int *)(param_2 + 0x44) = pos[1];
+  *(int *)(param_2 + 0x48) = pos[2];
+  func_001105E0(*(int *)(param_1 + 0x2c), param_2 + 0x10, 1);
   func_00110000(*(int *)(param_1 + 0x2c));
   *(int *)(param_2 + 0x380) = func_00103210(&D_001D4644);
 }
@@ -329,18 +331,17 @@ void func_0003CA30(int param_1, int *param_2)
 #pragma optimize("p", off)
 void func_0003CB30(int param_1, int *param_2)
 {
-  extern int D_002EDDE8, g_player, D_002EB038;
+  extern int D_002EDDE8, D_00307DF8, D_002EB038;
   extern float D_001D2808, D_002EE8C0, D_002EB03C, D_002EB040;
   extern char D_002EB06C, D_001D46D8, D_001D2B40, D_001D2B30;
   int func_0006D7A0(...), func_0009C590(...), func_00012D60(...);
   float func_000A1EE0(...);
-  float *object_get_property(int, const char *, int);
-  void func_00110060(int, void *);
-  void vec3_rotate(void *, void *);
+  int *func_0009C7A0(...);
+  int func_00110060(...), func_0012F610(...);
   void func_0002E300(void);
   __declspec(align(16)) int d[0x58];
   __declspec(align(16)) char buf[64];
-  float *v;
+  int *v;
   int i;
   int tmp;
   long double scale;
@@ -355,14 +356,14 @@ void func_0003CB30(int param_1, int *param_2)
     tmp = func_0009C590(&D_001D46D8);
     func_00012D60(tmp, 0x1d);
     D_002EB038 = 0;
-    v = object_get_property(g_player, &D_001D2B40, 0);
+    v = func_0009C7A0(D_00307DF8, &D_001D2B40, 0);
     scale = D_002EE8C0;
-    D_002EB03C = (float)(scale * (long double)*v);
-    v = object_get_property(g_player, &D_001D2B30, 0);
+    D_002EB03C = (float)(scale * (long double)*(float *)v);
+    v = func_0009C7A0(D_00307DF8, &D_001D2B30, 0);
     scale = D_002EE8C0;
     D_002EB040 = (float)(scale * (long double)*(float *)v);
-    func_00110060(*(int *)(g_player + 0x2c), buf);
-    vec3_rotate(&D_002EB038, buf);
+    func_00110060(*(int *)(D_00307DF8 + 0x2c), buf);
+    func_0012F610(&D_002EB038, buf);
     *param_2 = 0x3e;
   }
 }
