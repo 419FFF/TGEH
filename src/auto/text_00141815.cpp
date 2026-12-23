@@ -7,7 +7,8 @@ void _func_00141FD9(void *arg) { extern void _func_00145DBA(void); extern void _
 
 extern "C" int __cdecl strcmp(const char *, const char *);
 #pragma intrinsic(strcmp)
-int __fastcall func_00141FF5(unsigned int *pCatch, unsigned int *pType, unsigned int *pAttr)
+#pragma optimize("s", on)
+static __declspec(noinline) int func_00141FF5(unsigned int *pCatch, unsigned int *pType, unsigned int *pAttr)
 {
   char *td = (char *)pCatch[1];
   if (td == 0 || td[8] == 0)
