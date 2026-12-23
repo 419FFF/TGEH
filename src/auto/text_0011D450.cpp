@@ -96,6 +96,19 @@ static __forceinline void VecAddScaled(ParticleVec *out, const ParticleVec *v, f
   out->y += v->y * s;
   out->z += v->z * s;
 }
+/* What brings a vector's largest component to 1. */
+static __forceinline float LargestScale(const ParticleVec *v)
+{
+  ParticleVec a;
+  a.x = v->x > 0.0f ? v->x : -v->x;
+  a.y = v->y > 0.0f ? v->y : -v->y;
+  a.z = v->z > 0.0f ? v->z : -v->z;
+  if (a.x > a.y && a.x > a.z)
+    return 1.0f / a.x;
+  if (a.y > a.x && a.y > a.z)
+    return 1.0f / a.y;
+  return 1.0f / a.z;
+}
 /* Scales a vector so that its largest component is 1. */
 static __forceinline float ScaleToLargest(ParticleVec *v)
 {
@@ -272,7 +285,7 @@ undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, u
             v.y = f->worldPos.y - p->pos.y;
             v.z = f->worldPos.z - p->pos.z;
             distSq = ((v.z * v.z) + (v.y * v.y)) + (v.x * v.x);
-            if (distSq != 0.0f)
+            if (distSq != (distSq * 0.0f))
             {
               s = (f->strength * desc->mass) * dt;
               s /= distSq;
