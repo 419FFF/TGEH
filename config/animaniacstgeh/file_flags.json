@@ -167,13 +167,17 @@
   ],
   "src/auto/text_0004A580.cpp": [
     "/Oy-",
-    "/Od"
+    "/Od",
+    "/Zp1"
   ],
   "src/auto/text_0004BAA0.cpp": [
     "/Oy-"
   ],
   "src/auto/text_0004CB90.cpp": [
     "/Oy-"
+  ],
+  "src/auto/text_0004DB80.cpp": [
+    "/EHs"
   ],
   "src/auto/text_0004EA60.cpp": [
     "-/arch:SSE"
@@ -214,6 +218,9 @@
   ],
   "src/auto/text_0005EB20.cpp": [
     "/Oy-"
+  ],
+  "src/auto/text_0005FAD0.cpp": [
+    "-/arch:SSE"
   ],
   "src/auto/text_00060F70.cpp": [
     "/Oy-",
