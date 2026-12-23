@@ -1272,14 +1272,19 @@ template <int N> static __forceinline void hud_draw(int param_1) {
         _func_001378E0(3,3);
         for (unsigned i = 0; i < 60; ++i) {
             float color[4];
-            float time = (float)i * (5.0f / 3.0f);
+            float step, time;
+            if (OPT(0) == 0) time = (float)i * (5.0f / 3.0f);
+            else step = (float)i;
+            if (OPT(0) == 2) time = step * (5.0f / 3.0f);
             color[2] = 1;
             color[1] = 0;
             color[0] = 0;
             color[3] = 0;
-            if (!(time >= hud_clock.progress)) color[3] = 0.5f;
+            if (OPT(0) == 1) { if (!(step * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f; }
+            else if (OPT(0) == 3) { if (!((float)i * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f; }
+            else if (!(time >= hud_clock.progress)) color[3] = 0.5f;
             hud_vertex(0, 0, D_001E4654, color);
-            float angle = D_001D2A10 * ((float)i * 6.0f);
+            float angle = (OPT(0) == 1 || OPT(0) == 2) ? D_001D2A10 * (step * 6.0f) : D_001D2A10 * ((float)i * 6.0f);
             float x = func_00131230(angle);
             float y = func_00131250(angle);
             hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
