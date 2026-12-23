@@ -228,7 +228,7 @@ char func_000621F0(char doit, int mode, float *origin, float *dir)
             D_002EF4B0[1] = ((float *)hit)[19];
             D_002EF4B0[2] = ((float *)hit)[20];
             if (doit) {
-                func_000459C0(&hit[2], &D_002EF464);
+                func_000459C0((float (*)[4])&hit[2], (float *)&D_002EF464);
                 func_00085FA0(g_player, D_002EF4B0, &D_002EF464);
             } else {
                 func_000860B0();
