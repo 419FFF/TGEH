@@ -437,7 +437,9 @@ void _func_00088F10(int idx, int value);
     case 5: func_00088F10(0x39, 0x200); break;
     case 6: func_00088F10(0x39, 0x207); break;
   }
-  if (p->unk_0x48 == 6 && p->unk_0x44 == 0)
+      if (SKIP & 64) ;
+    else if (p->unk_0x48 == 6 && p->unk_0x44 == 0)
+
     func_00088F10(0x8f, 0);
   else
     func_00088F10(0x8f, 1);
