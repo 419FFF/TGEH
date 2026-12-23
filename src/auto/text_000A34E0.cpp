@@ -108,7 +108,7 @@ static __forceinline void hud_init(void)
     D_00312484 = 1.0f;
     D_0031248C = 400.0f;
     for (i = 0; i < 9; i++) {
-        float x = 590.0f - (float)i * 40.0f;
+        float x = 590.0 - i * 40.0;
         _D_00312080[i][0] = x;
         _D_00312080[i][1] = 60.0f;
         _D_00312080[i][2] = 560.0f;
@@ -393,6 +393,11 @@ done:
     D_0031259C = 800.0f;
     D_00312580 = 0;
     D_00311AA0 = func_00131760();
+}
+
+void func_000A34E0(void)
+{
+    hud_init();
 }
 
 void func_000A3F00(void)
