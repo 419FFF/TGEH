@@ -2,10 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 
-#define D_002EB5B0 pathNodes
-#define D_002EB5B4 pathNodeCount
-#undef D_002EB5B0
-#undef D_002EB5B4
+static undefined4 D_002EB5B0;
+static undefined4 D_002EB5B4;
 
 #pragma optimize("y", on)
 void func_00017A20(int param_1)
