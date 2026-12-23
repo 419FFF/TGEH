@@ -747,8 +747,7 @@ static __forceinline void hud_draw(int param_1) {
             x = func_00131230(angle);
             y = func_00131250(angle);
             WEDGE_VERTEX(x * 20.0f, y * 20.0f)
-            step = (float)(i + 1);
-            angle = step * 6.0f * D_001D2A10;
+            angle = (float)(i + 1) * 6.0f * D_001D2A10;
             x = func_00131230(angle);
             y = func_00131250(angle);
             WEDGE_VERTEX(x * 20.0f, y * 20.0f)
