@@ -252,6 +252,9 @@
         if (D_002EAF80)
         {
           int matrix;
+#ifdef MSGDECL
+          MSGDECL
+#endif
 #if ZERO == 1
           msg.dir.x = msg.dir.y = msg.dir.z = 0.0f;
           COPYPOS(&b, pos);
