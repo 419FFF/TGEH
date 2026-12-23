@@ -510,12 +510,12 @@ extern "C" double __cdecl pow(double, double);
 void func_0013BA90(float x) {
     extern int _D_00334E34;
     int _func_001313C0(float);
-    float value = (float)-pow(10.0, 3.80618f - x * 3.80618f);
-    if (value > 0.0)
-        value = 0.0f;
-    else if (value < -10000.0)
-        value = -10000.0f;
-    _D_00334E34 = _func_001313C0(value);
+    x = -(float)pow(10.0, 3.80618f - x * 3.80618f);
+    if (x > 0.0f)
+        x = 0.0f;
+    else if (x < -10000.0f)
+        x = -10000.0f;
+    _D_00334E34 = _func_001313C0(x);
     if (_D_00334E34 > 0)
         _D_00334E34 = 0;
     else if (_D_00334E34 < -10000)
