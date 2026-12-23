@@ -151,7 +151,8 @@ static __forceinline void SLOT_MISSING(unsigned int i)
     }
 }
 
-/* The states' own locals. */
+/* The states' locals. The unit handle, the start time and the text pointer are shared by the whole switch,
+   the checksum by states 14 and 17; which scope each is in decides its stack slot. */
 #define UNIT_LOCALS void* buf; unsigned int t; int text[2];
 #define DECL_T
 #define DECL_BUF
