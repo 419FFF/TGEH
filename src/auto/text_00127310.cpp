@@ -308,27 +308,26 @@ unsigned int func_00127B10(PixelFormat127D60 format)
   return bits >> 3;
 }
 
-unsigned int *func_00127B70(unsigned int a1, unsigned int a2, unsigned char flags, unsigned int a4, int a5, unsigned int a6, int a7, unsigned int a8, int a9, unsigned int a10)
+unsigned int *func_00127B70(unsigned int width, unsigned int height, PixelFormat127D60 format)
 {
-  int func_00116A90(...);
-  unsigned int *obj = (unsigned int *)func_00116A90(0x3c,1,1);
-  memcpy(obj, &flags, 0x24);
+  unsigned int *obj = (unsigned int *)_func_00116A90(0x3c,1,1);
+  *(PixelFormat127D60 *)obj = format;
   obj[11] = 1;
-  obj[9] = a1;
-  obj[10] = a2;
+  obj[9] = width;
+  obj[10] = height;
   unsigned int size;
-  if (flags & 0x20) size = 8;
-  else if (flags & 0x40) size = 4;
+  if (format.flags & 0x20) size = 8;
+  else if (format.flags & 0x40) size = 4;
   else {
-    unsigned int value = a10 | a4 | a8 | a6;
+    unsigned int value = format.a | format.r | format.g | format.b;
     if (value & 0xffff0000) size = 0x20;
     else size = (value & 0xff00) ? 16 : 8;
   }
-  size = size * a1 * a2 >> 3;
+  size = size * width * height >> 3;
   unsigned int bits = *obj;
   if (bits & 1) size >>= 3;
   if (bits & 0x80) size >>= 1;
-  obj[12] = func_00116A90(size,1,1);
+  obj[12] = _func_00116A90(size,1,1);
   return obj;
 }
 
@@ -429,7 +428,7 @@ void _func_00127FF0(unsigned short *p)
   s[0]=0;
   while(!(m&1) && m>0) { s[0]++; m>>=1; }
   s[1]=8;
-  while(m>0) { m>>=1; s[1]--; }
+  while(m>0) { m>>=1; --s[1]; }
  }
 }
 
