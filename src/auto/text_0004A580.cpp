@@ -291,6 +291,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
             f = D_001E4618 * func_0004A210(s, target);
             if (f > s->unk9C)
                 f = s->unk9C;
+            if (skip & 4) break;
             if (f > 10.0f) {
                 if (func_00049E40(s->start, target) < s->t)
                     func_00049F30(s->start, &s->t, target, f);
