@@ -358,7 +358,33 @@ void func_00045D00(int param_1, float *param_2)
   func_00106410(*(int *)(param_1 + 8), param_2, param_1 + 0x108);
 }
 
-void _func_00045D40(int a, int *c, int *d, float f0, float f1, float v, float *state, int flag){extern float _D_001D27B8;float _func_0012EA60(...);int _func_00058890(...);int x[7];if(!flag){x[0]=c[0];x[1]=c[2];x[2]=d[0];x[3]=d[2];if(!((double)_D_001D27B8==(double)state[1])){((int*)state)[1]=0;_func_0012EA60(state);}x[5]=*(int*)state;x[6]=((int*)state)[2];x[4]=*(int*)&v;_func_00058890(a,x);*(char*)(a+0x78)=1;}*(int*)(a+0x7c)=0;*(int*)(a+0x84)=*(int*)&f0;*(int*)(a+0x80)=*(int*)&v;*(float*)(a+0x88)=(float)((double)f1/f0);}
+void _func_00045D40(int a, float *start, float *end, float f0, float f1, float v, float *dir, int flag)
+{
+  float _func_0012EA60(float *);
+  int _func_00058890(int, float *);
+  float path[7];
+  if (!flag)
+  {
+    path[0] = start[0];
+    path[1] = start[2];
+    path[2] = end[0];
+    path[3] = end[2];
+    if (dir[1] != 0.0f)
+    {
+      dir[1] = 0.0f;
+      _func_0012EA60(dir);
+    }
+    path[5] = dir[0];
+    path[6] = dir[2];
+    path[4] = v;
+    _func_00058890(a, path);
+    *(char *)(a + 0x78) = 1;
+  }
+  *(int *)(a + 0x7c) = 0;
+  *(float *)(a + 0x84) = f0;
+  *(float *)(a + 0x80) = v;
+  *(float *)(a + 0x88) = f1 / f0;
+}
 
 undefined4 func_00045E00(int param_1, undefined4 param_2, int param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7, undefined4 param_8)
 {
