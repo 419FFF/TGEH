@@ -102,12 +102,11 @@ int func_0013DE00(int a)
   extern char *D_001E8AA8, *D_001E8B14;
   extern char D_003785D8[];
   extern char D_001E1A98[];
-  void func_0013DD50(char *);
   int __stdcall func_00164770(char *, char *, unsigned int, int, int, int *, int, int, int, int, int);
   int r;
   strcpy(D_003785D8, D_001E8AA8);
   func_0013DBF0(a, D_003785D8);
-  func_0013DD50(D_003785D8);
+  func_0013DD50(D_003785D8, a);
   func_0013DD90(D_003785D8, a);
   strcat(D_003785D8, D_001E8B14);
   func_00164770(D_001E1A98, D_003785D8, strlen(D_003785D8), 0, 0, &r, 0, 0, 0, 0, 0);
