@@ -122,7 +122,7 @@ void func_00133220(S33860 *p) {
  extern int D_003323A0,D_003326D0,D_003321C0;
  void func_0012F250(int *,int *,int *);
  void __fastcall func_0014CB90(int,int *); void __fastcall func_0014CB30(int,float *);
- int func_00132FA0(int *);void __fastcall func_00133150(int *);
+ int func_00132FA0(int *);
  void __stdcall func_0014DCF0(int,int);
  __declspec(align(16)) struct {int out[16],a[16],b[16];} L;
  int i;
@@ -246,15 +246,18 @@ void func_001334F0(S33860 *p)
     p->indices[3] = D_00331D80;
     return;
   }
-  p->weights[0] = weights[p->indices[0]];
-  p->weights[1] = p->indices[1] == 0x41 ? 0.0f : weights[p->indices[1]];
-  p->weights[2] = p->indices[2] == 0x41 ? 0.0f : weights[p->indices[2]];
-  p->weights[3] = p->indices[3] == 0x41 ? 0.0f : weights[p->indices[3]];
-  float scale = 1.0f / (p->weights[3] + p->weights[2] + p->weights[1] + p->weights[0]);
-  p->weights[0] *= scale;
-  p->weights[1] *= scale;
-  p->weights[2] *= scale;
-  p->weights[3] *= scale;
+  float w0 = weights[p->indices[0]];
+  p->weights[0] = w0;
+  float w1 = p->indices[1] == 0x41 ? 0.0f : weights[p->indices[1]];
+  p->weights[1] = w1;
+  float w2 = p->indices[2] == 0x41 ? 0.0f : weights[p->indices[2]];
+  p->weights[2] = w2;
+  float w3 = p->indices[3] == 0x41 ? 0.0f : weights[p->indices[3]];
+  float scale = 1.0f / (w3 + w2 + w1 + w0);
+  p->weights[0] = w0 * scale;
+  p->weights[1] = w1 * scale;
+  p->weights[2] = w2 * scale;
+  p->weights[3] = w3 * scale;
   if (p->indices[1] == 0x41) p->indices[1] = p->indices[0];
   if (p->indices[2] == 0x41) p->indices[2] = p->indices[1];
   if (p->indices[3] == 0x41) p->indices[3] = p->indices[2];
