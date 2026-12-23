@@ -1435,41 +1435,30 @@ template <int N> static __forceinline void hud_draw(int param_1) {
         _func_001378E0(3,3);
         for (unsigned i = 0; i < 60; ++i) {
             float color[4];
-            float step, time;
-            if (HUD_Z == 1) time = (step = (float)i) * (5.0f / 3.0f);
-            else if (HUD_Z == 2) { time = (float)i * (5.0f / 3.0f); step = (float)i; }
-            else if (HUD_Z == 3) time = percent((float)i);
-            else if (HUD_Z == 4) step = (float)i;
-            else if (HUD_Z == 5) step = (float)i;
-            else if (HUD_Z == 6) { step = i; time = i * (5.0f / 3.0f); }
-            else if (HUD_Z == 7) { step = (float)i; step *= 1; time = step * (5.0f / 3.0f); }
-            else if (OPT(0) == 0) time = (float)i * (5.0f / 3.0f);
-            else step = (float)i;
-            if (OPT(0) == 2) time = step * (5.0f / 3.0f);
-            float steps[1];
-            if (OPT(18) == 3) steps[0] = (float)i;
-            if (OPT(14) != 3) {
-            color[2] = 1;
-            color[1] = 0;
-            color[0] = 0;
-            if (!OPT(14)) color[3] = 0;
+            float step, time, angle;
+            if (HUD_Z != 2) step = (float)i;
+            if (HUD_Z == 1) angle = step * (5.0f / 3.0f);
+            if (HUD_Z == 2) time = (float)i * (5.0f / 3.0f);
+            if (HUD_Z == 3 || HUD_Z == 5) time = step * (5.0f / 3.0f);
+            if (HUD_Z == 4) wedge_percent(&time, &step);
+            if (HUD_Z == 6) angle = percent(step);
+            if (HUD_Z == 5) wedge_color(color, 0, 0, 1, 0);
+            else {
+                color[2] = 1;
+                color[1] = 0;
+                color[0] = 0;
+                color[3] = 0;
             }
-            if (OPT(18) == 3) { if (!(steps[0] * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f; }
-            else if (OPT(14) == 3) {
-                if (OPT(0) == 0) wedge_time(color, (float)i * (5.0f / 3.0f), hud_clock.progress);
-                else if (OPT(0) == 1) wedge_step(color, step, hud_clock.progress);
-                else if (OPT(0) == 2) wedge_time(color, time, hud_clock.progress);
-                else wedge_step(color, (float)i, hud_clock.progress);
-            } else if (OPT(14) == 1) color[3] = time >= hud_clock.progress ? 0.0f : 0.5f;
-            else if (OPT(14) == 2) { if (time >= hud_clock.progress) color[3] = 0; else color[3] = 0.5f; }
-            else if (OPT(14) == 3) { float alpha = 0; if (!(time >= hud_clock.progress)) alpha = 0.5f; color[3] = alpha; }
-            else if (HUD_Z == 4) { if (!is_past((float)i, hud_clock.progress)) color[3] = 0.5f; }
-            else if (HUD_Z && HUD_Z != 5) { if (!(time >= hud_clock.progress)) color[3] = 0.5f; }
-            else if (OPT(0) == 1) { if (!(step * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f; }
-            else if (OPT(0) == 3) { if (!((float)i * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f; }
-            else if (!(time >= hud_clock.progress)) color[3] = 0.5f;
+            if (HUD_Z == 0) { if (!(step * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f; }
+            else if (HUD_Z == 1 || HUD_Z == 6) { if (!(angle >= hud_clock.progress)) color[3] = 0.5f; }
+            else { if (!(time >= hud_clock.progress)) color[3] = 0.5f; }
             hud_vertex(0, 0, D_001E4654, color);
-            float angle = OPT(18) == 3 ? D_001D2A10 * (steps[0] * 6.0f) : (HUD_Z == 5 || OPT(0) == 1 || OPT(0) == 2) ? D_001D2A10 * (step * 6.0f) : D_001D2A10 * ((float)i * 6.0f);
+            if (HUD_Z == 2 || HUD_Z == 3) {
+                wedge_point(HUD_Z == 2 ? (float)i : step, color);
+                wedge_point((float)(i + 1), color);
+                continue;
+            }
+            angle = D_001D2A10 * (step * 6.0f);
             float x = func_00131230(angle);
             float y = func_00131250(angle);
             hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
