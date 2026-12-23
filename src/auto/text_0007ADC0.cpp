@@ -3,6 +3,8 @@
 #include "ghidra.h"
 #include "string.h"
 
+static int D_002FA6D8;
+static int D_002FA6C8;
 struct Blob22 { char c[23]; };
 struct RingVec { float x, y, z; };
 /* two concentric rings of 16 vertices, filled by func_0007BC40 */
