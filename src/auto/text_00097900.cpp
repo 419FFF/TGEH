@@ -2,6 +2,8 @@
 #include "common.h"
 #include "xmmintrin.h"
 #include "string.h"
+#include "render_state.h"
+#include "texture_stage.h"
 
 extern int _D_00307C78;
 
@@ -64,8 +66,8 @@ void _func_00097900(void) {
   void _func_0012F120(void *);
   void _func_001364D0(void *);
   int _func_0014B4A0();
-  int _func_0014B4C0();
   extern float D_00307C98;
+  int _func_0014B4C0();
   extern int *D_00307C18[];
   void func_00088F10(int);
   __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void *);
@@ -101,18 +103,18 @@ void _func_00097900(void) {
   int func_0011B4F0(int,char *);
   void func_00097260(int *,int,int);
   void func_00133AD0(int,int);
-  void __stdcall func_0014D520(int,void *,int);
   extern int D_003325C8;
+  void __stdcall func_0014D520(int,void *,int);
   extern float D_00307C9C,*D_00313B60,D_001D27EC,D_001D288C,D_001D3320;
   extern int D_00332588,D_00332598,D_0015A020,D_0015A030;
-  Matrix world;
-  Matrix view;
   Matrix transform;
+  Matrix view;
   Matrix temp;
+  Matrix world;
   QuadVertex2 quad2[4];
   int texture[5];
   int previous, flags;
-  int determinant;
+  register int determinant;
   int *lastMesh;
   if (!_D_00307C78) return;
   _func_001383B0();
@@ -124,6 +126,7 @@ void _func_00097900(void) {
   Matrix oldModel;
   Matrix oldProjection;
   Matrix scratch;
+  int destination;
   SetTexture0(D_00307C74);
   SET_RS(D_00332458, D_00159EF0, 1, 1)
   SET_RS(D_0033245C, D_00159EF4, 1, 1)
@@ -150,15 +153,16 @@ void _func_00097900(void) {
   MatrixMultiply(transform.m,transform.m,temp.m);
   memset(&temp,0,sizeof(temp));
   temp.m[12] = D_00307C98;
-  temp.m[14] = D_00307C98;
+  temp.m[13] = D_00307C98;
   temp.m[0] = 0.00083333335f;
   temp.m[9] = -0.00083333335f;
-  temp.m[13] = temp.m[15] = 1.0f;
+  temp.m[14] = 1.0f;
+  temp.m[15] = 1.0f;
   MatrixMultiply(transform.m,transform.m,temp.m);
   func_0014ADB0(2,transform.m);
   SET_TSS(D_003324C8, 0, 0x20000)
   SET_RS(D_003324AC, D_00159F44, 1024, 259)
-  int surface = func_0014E340(D_00307C7C,0);
+  unsigned long surface = func_0014E340(D_00307C7C,0);
   func_0014B1D0(surface,0);
   func_0014E4A0(0,0,0xf0,0x7f7f7f7f,0,0);
   int viewport[6] = {0,0,256,256,0,0x3f800000};
@@ -168,7 +172,7 @@ void _func_00097900(void) {
   SET_RS(D_00332468, D_00159F00, 1, 1)
   SET_RS(D_00332464, D_00159EFC, 1, 1)
   SET_RS(D_0033246C, D_00159F04, 1, 1)
-  for (unsigned i=0; i<(unsigned)_D_00307C78; ++i) {
+  for (unsigned i=0; i<_D_00307C78; ++i) {
     int *mesh = D_00307C18[i];
     lastMesh = mesh;
     func_0014CD60(0,mesh[62],16);
@@ -188,7 +192,7 @@ void _func_00097900(void) {
     func_001649C8(desc[5],desc[6],1,0,30,0,texture,0,desc[5]*4);
     texture[1] = ((int *)src)[1];
     D_00307C80 = (int)texture;
-    int destination = func_0014E340(D_00307C88,0);
+    register destination = func_0014E340(D_00307C88,0);
     func_0014B1D0(destination,0);
     sample = func_0014E340(D_00307C80,0);
     func_0014E230(sample,desc);
@@ -258,8 +262,8 @@ void _func_00097900(void) {
   quad2[0].u1 = 0.0f;
   quad2[0].v1 = 0.0f;
   quad2[0].u0 = 0.0f;
-  quad2[0].v0 = 0.0f;
   quad2[1].pos = Vector4(256.0f,0.0f,1.0f,1.0f);
+  quad2[0].v0 = 0.0f;
   quad2[1].u1 = 1.0f;
   quad2[1].v1 = 0.0f;
   quad2[1].u0 = 1.0f;
@@ -311,7 +315,7 @@ void _func_00097900(void) {
   func_0014ADB0(1,oldProjection.m);
   }
   func_0014DF80(surface);
-  int oldDepth = saved;
+  unsigned oldDepth = saved;
   int oldTarget = target;
   func_0014B1D0(oldTarget,oldDepth);
   func_0014DF80(oldTarget);
@@ -355,10 +359,11 @@ void _func_00097900(void) {
   MatrixMultiply(projection.m,projection.m,inverse.m);
   memset(&inverse,0,sizeof(inverse));
   inverse.m[12] = D_00307C9C;
-  inverse.m[14] = D_00307C9C;
+  inverse.m[13] = D_00307C9C;
   inverse.m[0] = 1.0f/1200;
   inverse.m[9] = -inverse.m[0];
-  inverse.m[13] = inverse.m[15] = 1.0f;
+  inverse.m[14] = 1.0f;
+  inverse.m[15] = 1.0f;
   MatrixMultiply(projection.m,projection.m,inverse.m);
   func_0014ADB0(3,projection.m);
   SET_TSS(D_00332548, 1, 0x20000)
@@ -369,15 +374,16 @@ void _func_00097900(void) {
   MatrixMultiply(projection.m,projection.m,inverse.m);
   memset(&inverse,0,sizeof(inverse));
   inverse.m[12] = D_00307C9C;
-  inverse.m[14] = D_00307C9C;
+  inverse.m[13] = D_00307C9C;
   inverse.m[0] = 1.0f/600;
   inverse.m[9] = -inverse.m[0];
-  inverse.m[13] = inverse.m[15] = 1.0f;
+  inverse.m[14] = 1.0f;
+  inverse.m[15] = 1.0f;
   MatrixMultiply(projection.m,projection.m,inverse.m);
   func_0014ADB0(4,projection.m);
   SET_TSS(D_003325C8, 2, 0x20000)
   func_001339F0(2,21);
-  for (unsigned j=0; j<(unsigned)_D_00307C78; ++j) {
+  for (unsigned j=0; j<_D_00307C78; ++j) {
     int *mesh = D_00307C18[j];
     float *values = (float *)mesh;
     Matrix savedWorld;
@@ -399,9 +405,8 @@ void _func_00097900(void) {
     case 4: {
       int result = func_0011B4F0(mesh[14],D_001D723C);
       colors[1][0]=colors[1][1]=colors[2][0]=colors[2][1]=140/255.0f;
-      colors[2][1] = 0.4f;
       colors[0][0]=colors[0][1]=130/255.0f;
-      if (!result) {
+      if (result == 0) {
         colors[0][2] = 210/255.0f;
         colors[1][2] = 90/255.0f;
         colors[2][2] = 90/255.0f;
@@ -425,8 +430,8 @@ void _func_00097900(void) {
       } else {
         if (mesh[60]) {
           colors[0][0] = 200/255.0f;
-          colors[0][1] = 100/255.0f;
           colors[0][2] = 100/255.0f;
+          colors[0][1] = 100/255.0f;
         } else {
           colors[0][0] = 200/255.0f;
           colors[0][1] = 200/255.0f;
@@ -435,16 +440,17 @@ void _func_00097900(void) {
         colors[1][0] = 0.4f;
         colors[1][1] = 0.4f;
         colors[2][0] = 0.4f;
+        colors[2][1] = 0.4f;
         colors[2][2] = 0.4f;
-        colors[1][2] = 0.4f;
+        colors[1][2] = 100/255.0f;
       }
       break;
     default:
       colors[0][0] = 180/255.0f;
       colors[0][1] = 180/255.0f;
       colors[0][2] = 180/255.0f;
-      colors[1][0] = 0.4f;
       colors[1][1] = 0.4f;
+      colors[1][0] = 0.4f;
       colors[1][2] = 50/255.0f;
       colors[2][0] = 0.4f;
       colors[2][1] = 50/255.0f;
