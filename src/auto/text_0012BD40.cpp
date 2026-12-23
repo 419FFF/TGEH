@@ -370,8 +370,9 @@ template <int P, int S, int M, int E> static __forceinline void PlayRow(XmModule
     if (note->note && note->note != 0xff)
     {
       unsigned char key = smp->relativeNote + note->note - 1;
-      int period;
-      chan->realNote = key;
+              int period;
+        int c = 0x1e00;
+        chan->realNote = key;
       if (mod->flags & 1)
       {
         if (P == 0)
