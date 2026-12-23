@@ -970,6 +970,22 @@ template <int N> static __forceinline void hud_draw(int param_1) {
         _func_000688D0();
         return;
     }
+    if (OPT(12) == 2) {
+#define TS2 trips.state = state
+        switch (state) {
+        case 1:
+            if (_D_00311680==0 && pieces.complete==0) {
+                HUD_STAY(TS2, trips.time)
+            }
+            break;
+        case 2:
+            HUD_SLIDE_IN(TS2, trips.slide, trips.offset, _D_001D75FC, trips.time = 10;)
+            break;
+        case 3:
+            HUD_SLIDE_OUT(TS2, trips.slide, trips.offset, _D_001D75FC, trips.offset = -400;)
+            break;
+        }
+    } else
     switch (OPT(12) ? state : TS) {
     case 1:
         if (_D_00311680==0 && pieces.complete==0) {
