@@ -89,9 +89,13 @@
   }
   case 2:
   {
+#ifdef LOCALS2
+    LOCALS2
+#else
     DropVec4 offset;
     DropMatrix swing;
     UPTYPE up;
+#endif
     float r;
     *(float *)(q + 0x2fc) += D_001E461C * 250.0f;
     if (*(float *)(q + 0x2fc) > *(float *)(q + 0x2f8))
