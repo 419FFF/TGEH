@@ -4,6 +4,13 @@
 
 struct Range { float min, max; };
 
+/* The range a triangle covers on an axis. */
+static __forceinline void project_triangle(Range *range, float *axis, float *a, float *b, float *c)
+{
+  float func_0012E8C0(float *, float *);
+  func_001107C0(&range->min, &range->max, func_0012E8C0(a, axis), func_0012E8C0(b, axis), func_0012E8C0(c, axis));
+}
+
 /* Whether two ranges overlap; how deep they do isn't needed here. */
 static __forceinline unsigned char ranges_overlap(float min0, float max0, float min1, float max1)
 {
