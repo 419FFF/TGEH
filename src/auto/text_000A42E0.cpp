@@ -337,6 +337,18 @@ static const float __D_001D2A10 = 0.0174532924f;
 static inline void hud_rotate(float *mtx, float angle) {
     func_0012FE20(mtx, 0, angle, 0);
 }
+/* An icon's matrix and the angle it's turned to. */
+struct HudModel {
+    float mtx[16];
+    float angle;
+    void spin() { func_0012FE20(mtx, 0, angle*6.28318023681640625f, 0); }
+};
+/* The pieces of the trips' icons: three make one. */
+struct HudPieceCount {
+    unsigned char shown, total;
+    int trips() { return total / 3; }
+};
+extern HudPieceCount __D_0031151C;
 static inline int third(int n) {
     return n / 3;
 }
