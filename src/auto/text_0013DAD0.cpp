@@ -73,7 +73,7 @@ extern "C" unsigned int __cdecl strlen(const char *);
 extern "C" void * __cdecl memcpy(void *, const void *, unsigned int);
 extern "C" char * __cdecl strcat(char *, const char *);
 #pragma intrinsic(strcat)
-static __declspec(noinline) void func_0013DD90(char *dst, unsigned int flags)
+static __declspec(noinline) void func_0013DD90(char *dst, unsigned short flags)
 {
   extern char *D_001E8B0C, *D_001E8B18;
   switch ((flags >> 2) & 3) {
