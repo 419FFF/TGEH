@@ -613,7 +613,6 @@ void _func_000A42E0(int param_1) {
             func_00121990(D_001D75F4,total);
         }
     }
-    if (CUT(10)) return;
     switch (pieces.state) {
     case 1:
         if (_D_00311680==0) {
