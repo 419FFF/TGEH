@@ -113,18 +113,15 @@ static __declspec(noinline) void func_00139200(char *self)
   int __stdcall D_001AFA16(int, int);
   int __stdcall D_001AFA1B(int, int);
   Wave139200 a;
+  Desc139200 b;
   memset(&a, 0, sizeof(a));
   func_001AEBB6(1, (*(int **)(self + 0xc))[2], &a);
   a.channels = 2;
   a.average *= 2;
   a.block *= 2;
-  int i = 0;
-again:
-  ((int *)(self + 0xa0))[i] = func_0010C49A(0x12000, -1, 0, 0x204);
-  if (++i < 3) goto again;
-  Desc139200 b;
-  memset(&b, 0, 16);
-  memset(&b.b, 0, 8);
+  for (int i = 0; i < 3; i++)
+    ((int *)(self + 0xa0))[i] = func_0010C49A(0x12000, -1, 0, 0x204);
+  memset(&b, 0, sizeof(b));
   b.size = 3;
   b.format = &a;
   func_001B1540(&b, self + 0x9c);
