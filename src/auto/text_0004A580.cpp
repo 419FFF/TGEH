@@ -479,7 +479,6 @@ static __forceinline void patrol_update(int a, const int skip = 0)
         }
         break;
     case 16: {
-        if (skip & 0x2000000) break;
         int n;
         func_000A1D10(s->animDie, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
         n = *(unsigned short *)(**(int **)(s->animDie + 0x10) + 0x1a);
