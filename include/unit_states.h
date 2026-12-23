@@ -48,8 +48,7 @@
             if (func_001387D0(obj, &buf, &D_00313D60) == 0) {
                 memcpy(&D_00313B94, buf, D_00313D60);
             } else {
-                D_00313B94 = 0;
-                D_00313B98 = 0;
+                memset(&D_00313B94, 0, 8);
             }
             if (r == 0) {
                 obj->func_000B0F10();
