@@ -111,6 +111,7 @@ static __forceinline int IsRethrow(int **info)
     return 0;
 }
 
+#define CALL_CATCH_BLOCK(handler, rec, rn, context, info, depth, marker) _func_001421B7(handler, 0, rec, rn, context, info, depth, marker)
 int __fastcall _func_001421B7(int handler, int unused, int *pExcept, int *pRN, int context, int *pFuncInfo, int depth, int marker)
 {
   extern int *_func_00142880(...);
