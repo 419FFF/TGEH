@@ -85,7 +85,7 @@ void func_00066590(void)
   func_0012F120(local_d0);
   func_00130620(local_d0, a, b, 0);
   func_0012F120(n);
-  func_0012FE20(n, D_002F777C * D_001D2A10, 0, 0);
+  func_0012FE20(n, D_001D2A10 * D_002F777C, 0, 0);
   func_0012F250(m, n, local_d0);
   m[12] = a[0];
   m[13] = a[1];
