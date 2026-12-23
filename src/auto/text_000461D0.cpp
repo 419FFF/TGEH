@@ -364,21 +364,13 @@ int func_00046900(char *param_1, int *param_2, int *param_3, float param_4)
 }
 #pragma optimize("y", off)
 
+#define path ((Path *)self)
 #pragma optimize("y", on)
 int __cdecl func_00046C10(char *self, float *from, float *to)
 {
-  struct Point { float x, y; };
-  struct Grid {
-    int unk0[2], size, unkC[2], x, z;
-    __forceinline void ToWorld(int *cell, int *world) { world[0] = cell[0] + x; world[1] = cell[1] + z; }
-    __forceinline void Locate(float *point, int *cell) { func_00106AC0(this, point, cell); }
-    __forceinline void Center(int *cell, float *point) { int func_00106210(...); func_00106210(this, cell, point); }
-  };
-  struct Path { char active; Grid grid; int unk20[2]; int map; };
   float func_0012EA00(Point *);
   void func_000139C0(Point *, float);
   char func_00045A10(...);
-#define path ((Path *)self)
   Point dirs[15];
   int start[2], cell[2], world[2];
   float target[3], pos[3];
