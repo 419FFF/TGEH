@@ -180,6 +180,24 @@ void __stdcall func_0014E4A0(int,int,int,int,float,int);
     d[8] = s[8]; d[9] = s[9]; d[10] = s[10]; d[11] = s[11];                \
     d[12] = s[12]; d[13] = s[13]; d[14] = s[14]; d[15] = s[15];
 
+/* The same icon with a plain model number. */
+struct HudIcon {
+    float x, y, w, h;
+    int icon;
+    int unk14[3];
+    float mtx[16];
+    float angle;
+    int unk64[3];
+};
+extern HudIcon _D_00312080[];
+extern int _D_00312470[];
+
+/* No panel of the HUD is showing. */
+static inline bool hud_idle() {
+    return _D_00312480==0 && _D_00311A30==0 && _D_00311D10==0 && _D_00312694==0 && _D_00311EE4==0
+        && _D_00311DB4==0 && _D_00311664==0 && _D_00311F74==0 && _D_00312734==0 && _D_00311D20==0;
+}
+
 /* Turns an icon's matrix to the angle that follows it. */
 void func_0012FE20(float *,float,float,float);
 static inline void hud_spin(float *mtx) {
