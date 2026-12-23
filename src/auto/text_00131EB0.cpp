@@ -386,20 +386,18 @@ int func_001329E0(int *arg)
   if (buffers->flags & 0x40000) mem = func_00132890(buffers, mesh, mem);
   buffers->indices = mem;
   if (buffers->flags & 0x20000) {
-    int size = buffers->indexCount * 2;
-    memcpy(mem, mesh->indices, size);
-    mem += size;
+    char *vertices = mem + buffers->indexCount * 2;
+    memcpy(mem, mesh->indices, buffers->indexCount * 2);
     mesh = func_00132660(mesh);
     func_0013D7B0(buffers, mesh);
-    func_00132210(buffers, mem);
+    func_00132210(buffers, vertices);
     func_00132350(buffers, mesh);
     memcpy(buffers->indices, mesh->indices, mesh->indexCount * 2);
     func_001325C0(mesh);
   } else {
-    int size = buffers->indexCount * 2;
-    memcpy(mem, mesh->indices, size);
-    mem += size;
-    func_00132210(buffers, mem);
+    char *vertices = mem + buffers->indexCount * 2;
+    memcpy(mem, mesh->indices, buffers->indexCount * 2);
+    func_00132210(buffers, vertices);
     func_00132350(buffers, mesh);
   }
   func_00136440();
