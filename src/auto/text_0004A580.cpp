@@ -172,7 +172,6 @@ static __forceinline void patrol_update(int a)
     float f;
     char *q = (char *)(a + 0x150);
     Patrol *s = *(Patrol **)(a + 0x110);
-    __declspec(align(16)) float m2[16];
 
     if (q[0x24]) {
         if (IN(q, 0x28) == 4) {
