@@ -401,12 +401,6 @@ __forceinline bool float_ne(float a, float b)
     return a != b;
 }
 
-static __forceinline float *tri_normal(float *out, float (*tri)[4])
-{
-    func_000459C0(out, tri);
-    return out;
-}
-
 static __forceinline float approach(float cur, float target, float step)
 {
     float diff = target - cur;
@@ -456,7 +450,7 @@ void _func_00047F00(int self, int obj, float *pos, float dy, float *up, float li
             s.c[2] = 0.0f;
             _func_00047E40(s.c, up, turn);
         }
-        if (float_ne(0.0f, lim)) {
+        if (lim) {
             *(float *)(obj + 0x34) = pos[1] = approach(pos[1], *(float *)(obj + 0x34), lim);
         } else {
             pos[1] = *(float *)(obj + 0x34);
