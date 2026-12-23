@@ -532,7 +532,9 @@
 #if B(5)
     int destination;
 #endif
+#if !B(27)
     int sample;
+#endif
     func_0014E230(src, desc);
     func_001649C8(desc[5], desc[6], 1, 0, 30, 0, texture, 0, desc[5] * 4);
     texture[1] = ((int *)src)[1];
