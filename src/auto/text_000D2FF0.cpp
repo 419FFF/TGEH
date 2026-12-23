@@ -4,6 +4,8 @@
 #include <math.h>
 struct Position2FF0 { int x, y, z; };
 struct D3300Entry { int model; int object; char rest[0xcc]; char active; char padding[11]; char complete; char tail[0x2f]; };
+struct D3300Body { int object; char rest[0xcc]; char active; char padding[11]; char complete; char tail[0x2f]; };
+struct D3300Slot { int model; D3300Body body; };
 
 void _func_000D2FF0(void)
 {
