@@ -483,7 +483,6 @@ void func_00081BD0(void)
   extern float D_00329324;
   extern float D_00329328;
   float func_0012EA60(...);
-  extern float D_001D541C;
   int func_00133F30(...);
   int func_0013C980(...);
   PEMgr *m;
@@ -494,12 +493,8 @@ void func_00081BD0(void)
     for (i = 0; i < 64; i++) {
       PEOut *o = &m->o[i];
       if (i < m->n) {
-        int ent = m->b[i];
-        int r = ent;
-        int *nx;
+        int r = PEFindRoot(m->b[i]);
         char flag;
-        while ((nx = *(int **)(r + 0x2c)) != 0 && (*(unsigned char *)(r + 0x20) & 8) == 0)
-          r = *nx;
         if (r == m->e[i]) {
           flag = *(char *)(m->f[i] + 0x284);
           if (flag == 0) {
@@ -510,7 +505,7 @@ void func_00081BD0(void)
         } else {
           int t;
           m->e[i] = r;
-          t = func_000F8F40(ent);
+          t = func_000F8F40(m->b[i]);
           m = (PEMgr *)D_002FBB00;
           m->f[i] = t;
           flag = *(char *)(t + 0x284);
@@ -531,9 +526,9 @@ void func_00081BD0(void)
           v[2] = -(D_00329328 - o->p[2]);
           func_0012EA60(v);
           m = (PEMgr *)D_002FBB00;
-          o->p[0] = o->p[0] - v[0] * D_001D541C;
-          o->p[1] = o->p[1] - v[1] * D_001D541C;
-          o->p[2] = o->p[2] - v[2] * D_001D541C;
+          o->p[0] = o->p[0] - v[0] * 150.0f;
+          o->p[1] = o->p[1] - v[1] * 150.0f;
+          o->p[2] = o->p[2] - v[2] * 150.0f;
           {
             float s = m->d[i];
             o->s0 = s;
