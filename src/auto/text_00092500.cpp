@@ -191,101 +191,58 @@ void func_00092E60(int param_1, undefined4 param_2, int param_3)
   int func_00096940(...);
   extern float D_001D27B8;
   extern float D_001D4210;
-  extern undefined D_00306E51;
+  extern char D_00306E51;
   int func_00110330(...);
   int func_0011CFC0(...);
-  int iVar1;
-  uint uVar2;
-  float fVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  uint uVar7;
-  float *pfVar8;
-  int iVar9;
-  
-  iVar5 = param_3;
-  iVar4 = param_1;
-  iVar1 = *(int *)(param_1 + 0x17c);
-  func_000957F0(param_3 + 0x30,&param_1,0);
-  if (*(int **)(g_player + 0x110) == (int *)0x0) {
-    iVar9 = 0;
-  }
+  int state = *(int *)(param_1 + 0x17c);
+  int hit;
+  int active;
+  unsigned int i;
+  unsigned int count;
+  func_000957F0(param_3 + 0x30, &hit, 0);
+  int *mode = *(int **)(g_player + 0x110);
+  if (!mode)
+    active = 0;
   else {
-    iVar9 = **(int **)(g_player + 0x110);
-    if (((((iVar9 == 0x10) || (iVar9 == 0x11)) || (iVar9 == 0x12)) ||
-        ((iVar9 == 0x13 || (iVar9 == 0x17)))) || (iVar9 == 0x16)) {
-      iVar9 = 1;
+    int t = *mode;
+    if (t == 0x10 || t == 0x11 || t == 0x12 || t == 0x13 || t == 0x17 || t == 0x16)
+      active = 1;
+    else
+      active = 0;
+  }
+  if (!hit)
+    active = *(int *)(state + 4);
+  else if (active && func_00096940(hit))
+    active = 0;
+  if (*(float *)(state + 8) > D_001D27B8) {
+    *(float *)(state + 8) -= D_001D4210;
+    if (*(float *)(state + 8) < D_001D27B8) {
+      func_0011CFC0(param_1 + 0x54, 0x47c35000);
+      *(int *)(state + 8) = 0;
     }
-    else {
-      iVar9 = 0;
+  } else if (!*(int *)(state + 4) && active) {
+    *(int *)(state + 8) = 0x3e4ccccd;
+    *(int *)(state + 0xc) = *(int *)(param_3 + 0x34);
+  } else {
+    func_0011CFC0(param_1 + 0x54, 0);
+  }
+  *(int *)(state + 4) = active;
+  *(int *)(param_3 + 0x34) = *(int *)(state + 0xc);
+  count = *(unsigned int *)(param_1 + 0x15c);
+  for (i = 0; i < count; i++) {
+    if (*(float *)(*(int *)(param_1 + 0x160) + i * 0x58 + 0x20) != D_001D27B8)
+      break;
+  }
+  if (i == count) {
+    if (D_00306E51 >= 20) {
+      func_00110330(param_2, 0);
+      D_00306E51 = 0;
+    } else {
+      D_00306E51++;
     }
+  } else {
+    D_00306E51 = 0;
   }
-  if (param_1 == 0) {
-    iVar9 = *(int *)(iVar1 + 4);
-  }
-  else if ((iVar9 != 0) && (iVar6 = func_00096940(param_1), iVar6 != 0)) {
-    iVar9 = 0;
-  }
-  if (*(float *)(iVar1 + 8) <= D_001D27B8) {
-    if ((*(int *)(iVar1 + 4) == 0) && (iVar9 != 0)) {
-      *(undefined4 *)(iVar1 + 8) = 0x3e4ccccd;
-      *(undefined4 *)(iVar1 + 0xc) = *(undefined4 *)(iVar5 + 0x34);
-    }
-    else {
-      func_0011CFC0(iVar4 + 0x54,0);
-    }
-  }
-  else {
-    fVar3 = *(float *)(iVar1 + 8) - D_001D4210;
-    *(float *)(iVar1 + 8) = fVar3;
-    if (fVar3 < D_001D27B8) {
-      func_0011CFC0(iVar4 + 0x54,0x47c35000);
-      *(undefined4 *)(iVar1 + 8) = 0;
-    }
-  }
-  *(int *)(iVar1 + 4) = iVar9;
-  *(undefined4 *)(iVar5 + 0x34) = *(undefined4 *)(iVar1 + 0xc);
-  uVar2 = *(uint *)(iVar4 + 0x15c);
-  uVar7 = 0;
-  if (3 < (int)uVar2) {
-    pfVar8 = (float *)(*(int *)(iVar4 + 0x160) + 0x78);
-    do {
-      if (pfVar8[-0x16] != D_001D27B8) goto LAB_00002acf;
-      if (*pfVar8 != D_001D27B8) {
-        uVar7 = uVar7 + 1;
-        goto LAB_00002acf;
-      }
-      if (pfVar8[0x16] != D_001D27B8) {
-        uVar7 = uVar7 + 2;
-        goto LAB_00002acf;
-      }
-      if (pfVar8[0x2c] != D_001D27B8) {
-        uVar7 = uVar7 + 3;
-        goto LAB_00002acf;
-      }
-      uVar7 = uVar7 + 4;
-      pfVar8 = pfVar8 + 0x58;
-    } while (uVar7 < uVar2 - 3);
-  }
-  if (uVar7 < uVar2) {
-    pfVar8 = (float *)(*(int *)(iVar4 + 0x160) + 0x20 + uVar7 * 0x58);
-    do {
-      if (*pfVar8 != D_001D27B8) break;
-      uVar7 = uVar7 + 1;
-      pfVar8 = pfVar8 + 0x16;
-    } while (uVar7 < uVar2);
-  }
-LAB_00002acf:
-  if (uVar7 >= uVar2) {
-    if (D_00306E51 < '\x14') {
-      D_00306E51 = D_00306E51 + '\x01';
-      return;
-    }
-    func_00110330(param_2,0);
-  }
-  D_00306E51 = 0;
-  return;
 }
 void func_00093040(void) {
     extern int D_001D2F30;
