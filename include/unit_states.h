@@ -857,12 +857,12 @@
         CLOSE_UNIT(obj, r, t, 0x1f4)
         break;
     }
-          case 0xcb: {
+                case 0xcb: {
           DECL_T
           Obj_000B0F10* obj;
           int r;
           DECL_TEXT
-        void* buf;
+          void*& buf = (void*&)crc;
         int flag;
         Obj_0011BF40* res;
         char name[0x40];
