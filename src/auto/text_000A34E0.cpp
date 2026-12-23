@@ -214,7 +214,7 @@ done:
     D_00311D1C = -400.0f;
     D_00311D20 = 0;
     for (i = 0; i < 4; i++) {
-        ((HudIcon *)_D_00311B40)[i].x = (float)i * 35.0f + 125.0f;
+        *(volatile float *)&((HudIcon *)_D_00311B40)[i].x = (float)i * 35.0f + 125.0f;
         ((HudIcon *)_D_00311B40)[i].y = 56.0f;
         ((HudIcon *)_D_00311B40)[i].w = 560.0f;
         ((HudIcon *)_D_00311B40)[i].h = 480.0f;
