@@ -532,7 +532,11 @@
   SET_RS(D_00332464, D_00159EFC, 1, 2)
   SET_RS(D_0033246C, D_00159F04, 1, 2)
   func_0014DF80(surface);
+#if B(29)
+  GetBackBuffer(0, &src);
+#else
   int src = func_0014B450(0);
+#endif
   {
 #if B(28)
     unsigned desc[7];
