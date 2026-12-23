@@ -478,7 +478,7 @@ static __forceinline void slide_update(int param_1, int *param_2)
                 param_2[0x27] = 0;
             func_0002D450(&D_001D3E28);
         }
-        if (PAD307D0(D_00313AF8).pressed) {
+        if (!(V & 2048) && PAD307D0(D_00313AF8).pressed) {
             param_2[0] = 4;
             *(float *)&param_2[0x104] = 1.0f;
             *((char *)param_2 + 0x346) = 0;
