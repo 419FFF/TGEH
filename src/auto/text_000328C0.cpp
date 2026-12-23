@@ -10,6 +10,77 @@ void func_0002D030(...);
 
 #pragma optimize("", on)
 
+struct FallVec { float x, y, z; };
+struct FallObject { char pad00[0x2c]; int node; int unk30; float height; char pad38[0x2c]; char anim[4]; };
+struct FallState {
+    int state;
+    int unk04[3];
+    float mtx[16];
+    float home[16];
+    int unk90[2];
+    FallVec vel;
+    int unkA4[0x24];
+    FallVec start;                  /* 0x134 */
+    FallVec end;                    /* 0x140 */
+    char unk14C[0x61];
+    char looping;                   /* 0x1ad */
+    char loop;                      /* 0x1ae */
+    char unk1AF[0xd];
+    int inWater;                    /* 0x1bc */
+    int unk1C0[8];
+    float time;                     /* 0x1e0 */
+    float length;                   /* 0x1e4 */
+    int unk1E8[0x4a];
+    float pushX, pushZ, push;       /* 0x310 */
+    char respawn;                   /* 0x31c */
+    char unk31D[3];
+    int hit;                        /* 0x320 */
+    int unk324[0x3b];
+    char deep;                      /* 0x410 */
+    char unk411[3];
+    float waterHeight;              /* 0x414 */
+};
+__declspec(align(16)) struct FallQuery {
+    int type;
+    FallVec vel;
+    float radius;                   /* 0x10 */
+    float minX, minZ;
+    int unk1C[9];
+    unsigned int flags;             /* 0x40 */
+    int unk44[0x13];
+    float ground;                   /* 0x90 */
+    float water;                    /* 0x94 */
+    int unk98;
+    FallVec normal;                 /* 0x9c */
+    int unkA8[0xf];
+    int kind;                       /* 0xe4 */
+    int unkE8;
+    int hit;                        /* 0xec */
+    int unkF0[0x16];
+    void (*callback)(void);         /* 0x148 */
+    void *context;                  /* 0x14c */
+    int unk150[4];
+};
+struct FallEntry { char pad00[0x10]; short unk10; char pad12[6]; };
+struct FallLevel { char pad00[0x10]; FallEntry *entries; };
+extern FallVec _D_002EE848;
+extern FallLevel *_D_00307D08;
+
+/* func_0002E000's body: starts the move from start to end. */
+static inline void fall_move(FallState *self, FallVec *start, FallVec *end, float length, char loop)
+{
+    self->length = length;
+    self->time = 0;
+    self->start.x = start->x;
+    self->start.y = start->y;
+    self->start.z = start->z;
+    self->end.x = end->x;
+    self->end.y = end->y;
+    self->end.z = end->z;
+    self->loop = loop;
+    if (loop) self->looping = 1;
+}
+
 void func_000328C0(int object, int *state)
 {
     extern float D_001D27B8, D_001E461C, D_001D2A1C, D_001D39B4, D_001D3B18;
