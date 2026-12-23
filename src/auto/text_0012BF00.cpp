@@ -615,7 +615,10 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
             }
             break;
           case 7:
-            chan->waveControl = (chan->waveControl & 0xf) | (lo << 4);
+            if (G == 0) chan->waveControl = (chan->waveControl & 0xf) | (lo << 4);
+            if (G == 1) { chan->waveControl &= 0xf; chan->waveControl |= lo << 4; }
+            if (G == 2) { chan->waveControl &= 0xf; chan->waveControl |= (unsigned char) (lo << 4); }
+            if (G == 3) chan->waveControl = (lo << 4) | (chan->waveControl & 0xf);
             break;
           case 8:
           {
