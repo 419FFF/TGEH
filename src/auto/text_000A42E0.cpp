@@ -995,7 +995,11 @@ template <int N> static __forceinline void hud_draw(int param_1) {
             HUD_STAY(pieces.state, pieces.time)
         }
         if (pieces.states[0]==2 && pieces.states[1]==2 && pieces.states[2]==2 && pieces.states[3]==2) {
-            int index = trip_count();
+            int index;
+            if (OPT(6) == 1) index = _D_0031151D / 3;
+            else if (OPT(6) == 2) { index = _D_0031151D; index /= 3; }
+            else if (OPT(6) == 3) index = third(_D_0031151D);
+            else index = trip_count();
             if (index == 9) index = 8;
             pieces.items[0].icon = pieces.icons[0];
             pieces.items[1].icon = pieces.icons[1];
