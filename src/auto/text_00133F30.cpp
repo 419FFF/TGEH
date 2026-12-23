@@ -389,9 +389,9 @@ void _func_00088F10(int idx, int value);
   if (stages < 4)
     func_001339F0(stages, 12, 1);
 
-  switch (p->unk_0x28)
-  {
-    case 0: func_00088F10(0x3e, 0); break;
+      if (!(SKIP & 2)) switch (p->unk_0x28)
+    {
+      case 0: func_00088F10(0x3e, 0); break;
     case 1: func_00088F10(0x3e, 1); break;
     case 2: func_00088F10(0x3e, 0x300); break;
     case 3: func_00088F10(0x3e, 0x301); break;
