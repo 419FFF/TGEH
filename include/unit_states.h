@@ -185,11 +185,12 @@
         }
         break;
     }
-          case 14: {
+          CHECK_BEGIN
+      case 14: {
           DECL_T
           Obj_000B0F10* obj;
           int r;
-          DECL_OUT
+          DECL_OUT14
           DECL_BUF
         t = func_0013B380(D_00313B00);
         D_00313B88 = D_00313DAC;
