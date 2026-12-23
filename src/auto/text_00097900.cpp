@@ -130,6 +130,7 @@ static __forceinline void DrawShadows() {
   QuadVertex2 quad2[4];
   int texture[5];
   Vector3 offset;
+  int determinant;
   int *lastMesh;
   if (!_D_00307C78) return;
   _func_001383B0();
