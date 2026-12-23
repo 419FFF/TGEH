@@ -623,7 +623,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
     CUT(5)
     switch (hud_clock.state) {
     case 1:
-        if (_D_00311680) break;
+        if (C != 28 && _D_00311680) break;
         break;
     case 2:
         PANEL_IN(hud_clock, _D_001D4EB0, hud_clock.time = 10;)
