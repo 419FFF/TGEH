@@ -264,6 +264,8 @@ void func_0012BE70(int param_1, int param_2)
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
+/* func_0012BF00 as the original's code reads, not matching yet (func_0012BF00's own body scores
+   better but isn't right): plays one row of the module. */
 static __forceinline void PlayRow(XmModule *mod)
 {
   extern XmInstrument D_003319A0;
