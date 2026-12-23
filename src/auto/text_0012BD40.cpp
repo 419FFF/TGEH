@@ -143,35 +143,30 @@ static __forceinline int XmPeriod(unsigned char flags, unsigned char note, const
 }
 
 /* Moves an envelope to a tick and works out its value there. */
-static __forceinline void XmSeekEnvelope(XmEnvelope *env, const XmPoint *points, const unsigned char &count, const unsigned char &tick)
-{
-  unsigned short pos = tick;
-  int j = 0;
-  while (pos > points[j + 1].pos && j < count)
-    j++;
-  env->pos = j;
-  if (j >= count - 1)
-  {
-    env->value = points[count - 1].value;
-    env->stopped = 1;
-  }
-  else
-  {
-    int next = j + 1;
-    int start, from, span;
-    env->stopped = 0;
-    env->tick = tick;
-    start = points[j].value << 16;
-    from = points[j].pos;
-    span = points[j + 1].pos - from;
-    if (span)
-      env->delta = ((points[next].value << 16) - start) / span;
-    else
-      env->delta = 0;
-    env->frac = (env->tick - from) * env->delta + start;
-    env->pos = next;
-    env->value = env->frac >> 16;
-  }
+#define XmSeekEnvelope(chan, ins, param) \
+{ \
+  unsigned short pos = param; \
+  int j = 0; \
+  while (pos > (ins)->volPoints[j + 1].pos && j < (ins)->volCount) \
+    j++; \
+  (chan)->volEnv.pos = j; \
+  if (j >= (ins)->volCount - 1) \
+  { \
+    (chan)->volEnv.value = (ins)->volPoints[(ins)->volCount - 1].value; \
+    (chan)->volEnv.stopped = 1; \
+  } \
+  else \
+  { \
+    (chan)->volEnv.stopped = 0; \
+    (chan)->volEnv.tick = param; \
+    if ((ins)->volPoints[j + 1].pos - (ins)->volPoints[j].pos) \
+      (chan)->volEnv.delta = (((ins)->volPoints[j + 1].value << 16) - ((ins)->volPoints[j].value << 16)) / ((ins)->volPoints[j + 1].pos - (ins)->volPoints[j].pos); \
+    else \
+      (chan)->volEnv.delta = 0; \
+    (chan)->volEnv.frac = ((chan)->volEnv.tick - (ins)->volPoints[j].pos) * (chan)->volEnv.delta + ((ins)->volPoints[j].value << 16); \
+    (chan)->volEnv.pos = j + 1; \
+    (chan)->volEnv.value = (chan)->volEnv.frac >> 16; \
+  } \
 }
 
 extern "C" int __cdecl abs(int);
