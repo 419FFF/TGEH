@@ -7,6 +7,26 @@ extern "C" char *strcpy(char *, const char *);
 
 struct V3_ { float x; int y, z; };
 
+/* _func_00121AD0 (still listed in text_00120E20.cpp) was a static of this file: its callers
+   here pass the matrix in edi, which the compiler only does for a static it can see. */
+static __declspec(noinline) void add_hit_triangle(int a, int b, int c, unsigned int flag, int matrix)
+{
+  extern unsigned char D_0032F720, D_0032F730;
+  extern unsigned int D_0032F714, D_0032F718, D_0032F710, D_0032F71C, D_0032F724;
+  void _func_0012F730(...);
+  if (D_0032F720) {
+    if (D_0032F714 == D_0032F718) return;
+    unsigned int triangle = D_0032F710 + D_0032F71C * D_0032F714;
+    D_0032F714++;
+    _func_0012F730(triangle, a, matrix);
+    _func_0012F730(triangle + 0x10, b, matrix);
+    _func_0012F730(triangle + 0x20, c, matrix);
+    *(unsigned int *)(triangle + 0x3c) = flag;
+    if (D_0032F714 != D_0032F724) return;
+  }
+  D_0032F730 = 1;
+}
+
 unsigned char func_00121DB0(short*out,float bias,int *v,float scale){extern float D_001E7D70,D_001E7D74,D_001E7D78,D_001DF668,D_001DF664;int func_001313C0(float);float x=*(float*)((char*)v+0x30),y=*(float*)((char*)v+0x34),z=*(float*)((char*)v+0x38);for(unsigned i=0;i<0x138;i+=12){float q=(z*(*(float*)((char*)&D_001E7D78+i))+y*(*(float*)((char*)&D_001E7D74+i))+x*(*(float*)((char*)&D_001E7D70+i))-bias)*scale;if(q>D_001DF668)return 0;if(q<D_001DF664)q=-32767.0f;*out++=(short)func_001313C0(q);}return 1;}
 
 unsigned char func_00121E60(short*out,float*a,float*b,float scale){extern float D_001E7D70[],D_001E7D74[],D_001E7D78[],D_001DF668,D_001DF664;extern short func_001313C0(float);
@@ -35,8 +55,7 @@ unsigned char _func_00121FC0(int param_1, int param_2, int *param_3, V3_ *param_
     extern int D_0032F74C;
     unsigned char local_185;
     unsigned int local_178, local_170;
-    int local_17c, iVar13;
-    V3_ *iVar12;
+    int local_17c, iVar12, iVar13;
     unsigned int bVar8;
     unsigned short *puVar17, uVar9, uVar10, uVar11;
     char cVar15;
@@ -52,7 +71,7 @@ unsigned char _func_00121FC0(int param_1, int param_2, int *param_3, V3_ *param_
         _func_00121F20(L.a134, param_3[1]);
     }
     if (D_0032F750 != 0) {
-        iVar12 = (V3_ *)param_3[3];
+        iVar12 = param_3[3];
         *param_4 = L.b;
         for (local_178 = 0; local_178 < D_0032F750; local_178++) {
             iVar13 = D_0032B710[local_178];
@@ -74,18 +93,18 @@ unsigned char _func_00121FC0(int param_1, int param_2, int *param_3, V3_ *param_
                     unsigned short uVarF = *puVar17++;
                     if (D_0032F720 != 0) {
                         if (D_0032F730 != 0) return 1;
-                        V3_ *a = iVar12 + uVar11;
-                        V3_ *b = iVar12 + uVar10;
-                        V3_ *c = iVar12 + uVar9;
+                        int a = iVar12 + uVar11 * 0xc;
+                        int b = iVar12 + uVar10 * 0xc;
+                        int c = iVar12 + uVar9 * 0xc;
                         if (_func_00110A80(L.m, &L.b, c, b, a, 0, 0)) {
                             _func_00121AD0(c, b, a, uVarF);
                             local_185 = 1;
                         }
                     } else {
                         L.v = *param_4;
-                        int *a = (int *)(iVar12 + uVar11);
-                        int *b = (int *)(iVar12 + uVar10);
-                        int *c = (int *)(iVar12 + uVar9);
+                        int *a = (int *)(iVar12 + uVar11 * 0xc);
+                        int *b = (int *)(iVar12 + uVar10 * 0xc);
+                        int *c = (int *)(iVar12 + uVar9 * 0xc);
                         if (_func_00110A80(L.m, &L.v, c, b, a, param_4, param_5)) {
                             if (param_6) {
                                 param_6[0] = c[0]; param_6[1] = c[1]; param_6[2] = c[2]; param_6[3] = 0x3f800000;
