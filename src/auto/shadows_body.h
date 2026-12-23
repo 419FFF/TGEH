@@ -428,6 +428,18 @@
 #else
   int previous, flags;
 #endif
+#if B(25)
+  float colors[3][4];
+#endif
+#if B(23)
+  unsigned index;
+#endif
+#if B(26)
+  int destination;
+#endif
+#if B(27)
+  unsigned desc[8];
+#endif
   int *lastMesh;
   if (!_D_00307C78) return;
   _func_001383B0();
