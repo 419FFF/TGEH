@@ -161,9 +161,10 @@ static __forceinline void XmSeekEnvelope(XmChannel *chan, XmInstrument *ins, con
     chan->volEnv.stopped = 0;
     chan->volEnv.tick = param;
     next = j + 1;
-    start = ins->volPoints[j].value << 16;
-    from = ins->volPoints[j].pos;
-    span = ins->volPoints[j + 1].pos - from;
+    XmPoint *point = &ins->volPoints[j];
+    start = point->value << 16;
+    from = point->pos;
+    span = point[1].pos - from;
     if (span)
       chan->volEnv.delta = ((ins->volPoints[next].value << 16) - start) / span;
     else
