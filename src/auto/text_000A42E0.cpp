@@ -923,7 +923,9 @@ template <int N> static __forceinline void hud_draw(int param_1) {
                 trips.items[i].icon = trips.icons[remaining];
                 remaining = 0;
             } else {
-                if ((int)i < trip_count()) trips.items[i].icon = trips.icons[0];
+                int whole;
+                if (OPT(8) == 2) whole = trip_count();
+                if (OPT(8) == 1 ? (int)i < _D_0031151D / 3 : OPT(8) == 2 ? (int)i < whole : OPT(8) == 3 ? (int)i < third(_D_0031151D) : (int)i < trip_count()) trips.items[i].icon = trips.icons[0];
                 else trips.items[i].icon = -1;
             }
             if (trips.items[i].icon != -1) {
