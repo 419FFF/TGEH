@@ -346,9 +346,6 @@ void func_00128EE0(int param_1, unsigned int *param_2)
 }
 
 extern float D_001E7D70[26][3];
-struct BoundsVec { float x, y, z; };
-struct BoundsList { int unk0; int count; float (*rows)[26]; };
-static inline float BoundsDot(const BoundsVec &a, const BoundsVec &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 void func_00129000(int *p, volatile float x, volatile float y, volatile float z)
 {
   unsigned i;
