@@ -339,6 +339,10 @@
   {
     unsigned char *c;
     func_00110060(*(int *)(p + 0x2c), &m);
+#if ROW == 1
+    *(int *)q = 5;
+    COPYROW(q + 0x148, &m.row[1]);
+#else
     {
       int x = ((int *)&m.row[1])[0], y = ((int *)&m.row[1])[1], z = ((int *)&m.row[1])[2];
       *(int *)q = 5;
@@ -346,6 +350,7 @@
       *(int *)(q + 0x14c) = y;
       *(int *)(q + 0x150) = z;
     }
+#endif
     *(float *)(q + 0x15c) = _func_00047510(m.row[2].x, m.row[2].z);
     COPY_VEC3(&v, p + 0xe8);
     func_0012F7A0(&v, &m);
