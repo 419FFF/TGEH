@@ -57,7 +57,14 @@ int func_001313C0(float x) {
     return m;
 }
 int func_00131410(float x) {
-    return -TruncToInt((float)-(double)x);
+    x = -x;
+    unsigned int u = *(unsigned int *)&x;
+    int sh = 0x9d - ((u >> 23) & 0xff);
+    if ((unsigned int)sh > 0x1f) sh = 0x1f;
+    int r;
+    int m = (int)((u & 0x7fffff) + 0x800000) << 7;
+    if (x < 0.0f) { m = -m; r = m >> sh; } else { r = m >> sh; }
+    return -r;
 }
 
 int func_00131460(float x) {
