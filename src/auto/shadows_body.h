@@ -852,9 +852,7 @@
       func_0014ADB0(6, inverse.m);
 #endif
     }
-#if !B(24)
     float colors[3][4];
-#endif
 #if B(30)
 #define ALPHA colors[0][3] = 1.0f; colors[1][3] = 1.0f; colors[2][3] = 1.0f;
 #else
