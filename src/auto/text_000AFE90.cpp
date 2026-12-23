@@ -343,11 +343,14 @@ void func_000B0AC0(int *sum) {
 *sum += *(int*)(D_00313BAC+base+4200);
 }}
 
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
 void func_000B0D90()
 {
-    extern unsigned char D_001D8BAC;
-    extern int D_00313DAC,D_00313D7C,D_00313BB4,D_00313B90,D_00313B8C,D_00313B84,D_00313D84,D_00313BB0,D_00313BAC,D_00313DD4,D_00313B78;
-    extern __int64 D_00313D74;
+    extern int D_00313DAC, D_00313D7C, D_00313BB4, D_00313B90, D_00313B8C, D_00313B84, D_00313D84, D_00313BB0, D_00313BAC, D_00313DD4;
+    extern void *D_00313D74;
+    extern int D_00313B78;
+    extern char D_001D8BAC;
     int func_00116A90(int, int, int);
     D_00313B8C = 0;
     D_00313BB4 = 0;
@@ -357,13 +360,11 @@ void func_000B0D90()
     D_00313D84 = -1;
     D_00313BB0 = -1;
     D_00313BAC = func_00116A90(0x3144, 1, 1);
-    D_00313D74 = 0;
+    memset(&D_00313D74, 0, 8);
     D_00313DD4 = 0;
     D_00313B90 = 0;
     D_00313B78 = (int)&D_001D8BAC;
 }
-
-#pragma optimize("", on)
 
 extern int D_00313D38,D_00313BB4,D_00313B9C,D_00313BA0,D_00313BA4,D_00313DAC;
 void func_000B0E00(void){D_00313D38=0x3144;D_00313BB4=1;D_00313B9C=1;D_00313BA0=1;D_00313BA4=1;D_00313DAC=1;}
