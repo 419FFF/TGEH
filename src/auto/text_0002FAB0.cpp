@@ -22,7 +22,7 @@ static inline void set_path_2FAB0(char *s, Vec3_2FAB0 from, Vec3_2FAB0 to, float
  s[0x1ae]=0;
 }
 extern float D_002EE848,D_002EE850,D_001D3E00,D_001D2B64,D_001D27B8,D_001D27B0,D_001D290C;
-extern int D_00307DB4;
+static int D_00307DB4;
 template <int V>
 static __forceinline void start_walk(int *s, int mode, char landed, bool on)
 {
@@ -319,8 +319,10 @@ void func_00030540(int p,int *s)
  float *v=(float *)(func_0009CC90(p,&D_001D3CC4)+0x54);
  set_path_2FAB0((char *)s,*(Vec3_2FAB0 *)(p+0xf4),*(Vec3_2FAB0 *)v,0.1f);
  *((char *)s+0x314)=1;s[0xc6]=0;
- set_mode_2FAB0(s,3);
- *((char *)s+0x35c)=1;s[0xd8]=0;f[0xd9]=1.0f;f[0xda]=-1.0f;
+ s[0x5e]=0;s[0x5c]=0;s[0x5d]=3;s[0x6e]=3;
+ *((char *)s+0x35c)=1;
+ s[0x65]=D_00307DB4;
+ s[0xd8]=0;f[0xd9]=1.0f;f[0xda]=-1.0f;
  s[0xdc]=0;*((char *)s+0x378)=0;s[0xdd]=0;
  *((char *)s+0x1a3)=0;*((char *)s+0x1a4)=0;s[0x70]=0;
  func_0002D030(p);
