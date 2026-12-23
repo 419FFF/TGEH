@@ -260,12 +260,10 @@ void _func_0004DCE0(char *p)
         tris.count = func_00069540(&m.row[3], 500.0f, &tris, func_000F8F40(**(int **)(*(int *)(p + 0x2c) + 0x2c)));
         from.x = m.row[3].x;
         from.y = *(float *)(q + 0x30c) - 50.0f;
-        from.z = m.row[3].z;
-        from.w = m.row[3].w;
         to.x = m.row[3].x;
         to.y = m.row[3].y;
-        to.z = m.row[3].z;
-        to.w = m.row[3].w;
+        from.z = to.z = m.row[3].z;
+        from.w = to.w = m.row[3].w;
         func_00069E60(&to, &from, &tris, &hit, 0);
         *(float *)(q + 0x2b4) = hit.point.y;
         break;
