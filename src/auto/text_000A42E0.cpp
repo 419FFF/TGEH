@@ -983,66 +983,21 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
         if (CUT(12)) return;
         for (unsigned i = 0; i < 60; ++i) {
             float color[4];
-            float step, time, angle;
-            if (HUD_Z != 2) step = (float)i;
-            if (HUD_Z == 1) angle = step * (5.0f / 3.0f);
-            if (HUD_Z == 2) time = (float)i * (5.0f / 3.0f);
-            if (HUD_Z == 3 || HUD_Z == 5) time = step * (5.0f / 3.0f);
-            if (HUD_Z == 4) time = (float)i * (5.0f / 3.0f);
-            if (BIT(30)) {
-                volatile float *c = color;
-                c[2] = 1;
-                c[1] = 0;
-                c[0] = 0;
-                c[3] = 0;
-            } else if (BIT(28)) {
-                int *c = (int *)color;
-                c[2] = 0x3f800000;
-                c[1] = 0;
-                c[0] = 0;
-                c[3] = 0;
-            } else {
-                color[2] = 1;
-                color[1] = 0;
-                color[0] = 0;
-                color[3] = 0;
-            }
-            if (HUD_Y == 1) { if (step * (5.0f / 3.0f) < hud_clock.progress) color[3] = 0.5f; }
-            else if (HUD_Y == 2) { if (hud_clock.progress > step * (5.0f / 3.0f)) color[3] = 0.5f; }
-            else if (HUD_Y == 3) color[3] = step * (5.0f / 3.0f) >= hud_clock.progress ? 0.0f : 0.5f;
-            else if (HUD_Y == 4) color[3] = 0;
-            else if (HUD_Y == 5) { if (!((float)i * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f; }
-            else if (HUD_Y == 6) { if ((float)i * (5.0f / 3.0f) < hud_clock.progress) color[3] = 0.5f; }
-            else if (HUD_Z == 0) { if (!(step * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f; }
-            else if (HUD_Z == 1 || HUD_Z == 6) { if (!(angle >= hud_clock.progress)) color[3] = 0.5f; }
-            else { if (!(time >= hud_clock.progress)) color[3] = 0.5f; }
-            if (BIT(14)) {
-#define HUD_VERTEX(x, y) { float z = D_001E4654; func_00137A20(); D_00332738 = x; D_0033273C = y; D_00332740 = z; func_00137A70(color); }
-                if (CUT(15)) continue;
-#undef HUD_VERTEX
-#define HUD_VERTEX(vx, vy) vertex_t<((N >> 27) & 15)>(vx, vy, color);
-                HUD_VERTEX(0, 0)
-                if (CUT(13)) continue;
-                angle = BIT(1) ? (float)i * 6.0f * D_001D2A10 : BIT(6) ? (float)i * 6.0f * 0.0174532924f : BIT(15) ? step * 6.0f * 0.0174532924f : step * 6.0f * D_001D2A10;
-                float x = func_00131230(angle);
-                float y = func_00131250(angle);
-                HUD_VERTEX(x * 20.0f, y * 20.0f)
-                if (CUT(14)) continue;
-                angle = BIT(6) || BIT(15) ? (float)(i + 1) * 6.0f * 0.0174532924f : (float)(i + 1) * 6.0f * D_001D2A10;
-                x = func_00131230(angle);
-                y = func_00131250(angle);
-                HUD_VERTEX(x * 20.0f, y * 20.0f)
-                continue;
-            }
-            hud_vertex(0, 0, D_001E4654, color);
-            angle = HUD_Z == 2 ? D_001D2A10 * ((float)i * 6.0f) : BIT(1) ? step * 6.0f * D_001D2A10 : BIT(6) ? step * 6.0f * 0.0174532924f : D_001D2A10 * (step * 6.0f);
+            float step = (float)i;
+            color[2] = 1;
+            color[1] = 0;
+            color[0] = 0;
+            color[3] = 0;
+            if (!(step * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f;
+            WEDGE_VERTEX(0, 0)
+            float angle = step * 6.0f * D_001D2A10;
             float x = func_00131230(angle);
             float y = func_00131250(angle);
-            hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
-            angle = (float)(i+1) * 6.0f * D_001D2A10;
+            WEDGE_VERTEX(x * 20.0f, y * 20.0f)
+            angle = (float)(i + 1) * 6.0f * D_001D2A10;
             x = func_00131230(angle);
             y = func_00131250(angle);
-            hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
+            WEDGE_VERTEX(x * 20.0f, y * 20.0f)
         }
         func_00137AB0();
         func_00084390();
