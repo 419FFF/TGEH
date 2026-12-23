@@ -320,7 +320,9 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
     {
             int middle = 0x1e00, step = 64, period;
         chan->realNote = note->note + smp->relativeNote - 1;
-        if (mod->flags & 1)
+        if (P >= 60)
+          ;
+        else if (mod->flags & 1)
         {
           if (P == 0)
             chan->basePeriod = XmLinearPeriod(chan->realNote, smp->finetune);
