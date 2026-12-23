@@ -318,8 +318,8 @@ void func_00044BC0(int param_1)
   extern undefined4 D_00307D10;
   int func_00116FB0(...);
   int func_000128D0(...);
-  extern undefined D_002EEAE4;
-  extern undefined4 D_002EEAE0;
+  extern int D_002EEAE4[3];
+  extern int D_002EEAE0;
   int iVar1;
   int iVar2;
   int iVar3;
