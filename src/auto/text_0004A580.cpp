@@ -378,6 +378,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
                 }
             }
         }
+        if (skip & 2) break;
         if (!func_0004A2A0(a, s)) {
             int sensed;
             float frame;
