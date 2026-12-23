@@ -373,9 +373,7 @@ void __stdcall _func_0014BB30(int, int);
 void _func_00088F10(int);
 void _func_0011E4A0(int, int, unsigned, unsigned, float*, float*, int, unsigned);
 void _func_00136360(void);
-static __declspec(noinline) char _func_0013B570(unsigned int w, unsigned int h, int s, int surface, int (*cb)(void));
-static __forceinline char _func_0013B570(unsigned int w, unsigned int h, int s, int (*cb)(void)) { return _func_0013B570(w, h, s, 0, cb); }
-static __declspec(noinline) char _func_0013B570(unsigned int w, unsigned int h, int s, int surface, int (*cb)(void))
+static __declspec(noinline) char _func_0013B570(int s, int surface, unsigned int w, unsigned int h, int (*cb)(void))
 {
     float rect[4];
     float sz[2];
@@ -493,19 +491,13 @@ void __cdecl _func_0013B7E0(int a, int unused, unsigned int track, int (*cb)(voi
       status = 0;
       break;
     }
-    if (frames != 0) {
-      int *shown = &tex[cur ^ 1];
-      if (_func_0013B570(info.width, info.height, *shown, cb)) break;
-    }
+    if (frames != 0 && _func_0013B570(info.width, info.height, tex[cur ^ 1], surf[cur ^ 1], cb)) break;
     if (status == 1) {
       frames++;
       cur ^= 1;
     }
   }
-  if (status == 2) {
-    int *shown = (int *)((char *)tex + (cur ^ 1) * 4);
-    _func_0013B570(info.width, info.height, *shown, 0);
-  }
+  if (status == 2) _func_0013B570(info.width, info.height, tex[cur ^ 1], surf[cur ^ 1], 0);
   for (i = 0; i < 2; i++) {
     _func_0014DF80(surf[i]);
     _func_0014DF80(tex[i]);
