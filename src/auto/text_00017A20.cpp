@@ -269,6 +269,9 @@ undefined4 func_000181C0(void)
   return 0;
 }
 
+#include "ghidra.h"
+#include "spawner_18200.h"
+#pragma optimize("y", on)
 void func_00018200(int param_1)
 {
   extern char D_001D2C90[], D_001D2C88[], D_001D2C80[], D_001D2C78[], D_001D2C70[], D_0000FFFF[];
