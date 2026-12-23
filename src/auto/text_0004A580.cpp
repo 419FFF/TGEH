@@ -214,7 +214,7 @@ static __forceinline void patrol_update(int a)
             int n;
             func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
             n = *(unsigned short *)(**(int **)(s->animBack + 0x10) + 0x1a);
-            s->backRate = (float)n * D_001D2F24 * *s->speed;
+            s->backRate = *s->speed * (n * 0.041666668f);
         }
         if (0.0f == s->forwardRate && func_000A21A0(s->animForward)) {
             int n;
