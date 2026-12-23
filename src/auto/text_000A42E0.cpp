@@ -870,7 +870,6 @@ void _func_000A42E0(int param_1) {
         func_000845F0(588, 410, 800, 800, HUD_FOV, 1000, HUD_ASPECT, D_00311690 + 53, digit.mtx, 1);
         digit.angle = saved;
     }
-    if (CUT(2)) return;
     if (pieces.complete && _func_00011190(dt, HUD_FOV)) {
         pieces.complete = 0;
         _D_0031151D += 3;
