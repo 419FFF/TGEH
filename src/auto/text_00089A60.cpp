@@ -201,12 +201,8 @@ void _func_00089EE0(int param_1, int param_2, int param_3)
   float func_00131760(void);
   void func_0011CE10(int, float);
   void func_0011CFC0(int, float);
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float scale;
-  int active;
-  int has;
+  float fVar2, fVar3, fVar4, scale;
+  int active, has;
 
   fVar2 = func_000957F0(param_3 + 0x30, 0, 0);
   active = fVar2 > D_001D2B64;
@@ -215,6 +211,13 @@ void _func_00089EE0(int param_1, int param_2, int param_3)
     if (has == 0) {
       func_0011DED0(param_1);
     }
+  }
+  else {
+    if (has != 0) {
+      func_0011DEF0(param_1);
+    }
+  }
+  if (active) {
     fVar3 = func_00131760() + D_001D27EC;
     if (fVar2 < D_001D504C) {
       scale = fVar2 * 0.004f;
@@ -223,10 +226,6 @@ void _func_00089EE0(int param_1, int param_2, int param_3)
     func_0011CE10(param_1 + 0x54, fVar3);
     fVar4 = func_00131760() * D_001D411C;
     func_0011CFC0(param_1 + 0x54, fVar4);
-  }
-  else {
-    if (has == 0) return;
-    func_0011DEF0(param_1);
   }
 }
 
