@@ -29,7 +29,7 @@ inline void MatrixMultiplyAssign(float *m, float *other) { func_0010F29B(m, m, o
 
 struct __declspec(align(16)) Matrix {
   float m[16];
-  Matrix &operator*=(Matrix &other) { func_0010F29B(m, m, other.m); return *this; }
+  Matrix &operator*=(Matrix &other) { MatrixMultiplyAssign(m, other.m); return *this; }
 };
 
 extern int D_00332380;
