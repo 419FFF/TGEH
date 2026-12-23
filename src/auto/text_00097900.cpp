@@ -125,10 +125,6 @@ inline void SetViewport(Viewport *viewport) {
 #define CUT(n) if (K == n) return;
 #define OPEN {
 #define CLOSE }
-#define SHAPE 1103
-#if 0
-#include "shadows_body.h"
-#endif
 #pragma optimize("y", on)
 template <int K, int C>
 static __forceinline void DrawShadows() {
