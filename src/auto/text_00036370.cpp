@@ -79,7 +79,7 @@ void func_00036370(int object, int* state)
     void func_0006E280();
     float vec3_length(void*);
     extern char D_001D29E4, D_001D3CB8, D_001D42B8, D_001D4234;
-    extern float D_002EE84C, D_001D35F8;
+    extern float D_002EE84C;
 
     __declspec(align(16)) MovementScratch36370 work;
     struct { float yaw, pitch; } saved;
