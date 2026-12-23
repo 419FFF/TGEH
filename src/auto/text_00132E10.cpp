@@ -268,18 +268,15 @@ void func_001334F0(S33860 *p)
     p->indices[3] = D_00331D80;
     return;
   }
-  float w0 = weights[p->indices[0]];
-  p->weights[0] = w0;
-  float w1 = p->indices[1] == 0x41 ? 0.0f : weights[p->indices[1]];
-  p->weights[1] = w1;
-  float w2 = p->indices[2] == 0x41 ? 0.0f : weights[p->indices[2]];
-  p->weights[2] = w2;
-  float w3 = p->indices[3] == 0x41 ? 0.0f : weights[p->indices[3]];
-  float scale = 1.0f / (w3 + w2 + w1 + w0);
-  p->weights[0] = w0 * scale;
-  p->weights[1] = w1 * scale;
-  p->weights[2] = w2 * scale;
-  p->weights[3] = w3 * scale;
+  p->weights[0] = p->indices[0] == 0x41 ? 0.0f : weights[p->indices[0]];
+  p->weights[1] = p->indices[1] == 0x41 ? 0.0f : weights[p->indices[1]];
+  p->weights[2] = p->indices[2] == 0x41 ? 0.0f : weights[p->indices[2]];
+  p->weights[3] = p->indices[3] == 0x41 ? 0.0f : weights[p->indices[3]];
+  float scale = 1.0f / (p->weights[3] + p->weights[2] + p->weights[1] + p->weights[0]);
+  p->weights[0] *= scale;
+  p->weights[1] *= scale;
+  p->weights[2] *= scale;
+  p->weights[3] *= scale;
   if (p->indices[1] == 0x41) p->indices[1] = p->indices[0];
   if (p->indices[2] == 0x41) p->indices[2] = p->indices[1];
   if (p->indices[3] == 0x41) p->indices[3] = p->indices[2];
