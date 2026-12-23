@@ -56,7 +56,11 @@
   {
   case 0:
   {
+#ifdef CASE0DECL
+    CASE0DECL
+#else
     DropMatrix playerMatrix;
+#endif
     func_00110060(*(int *)(p + 0x2c), &m);
     func_00110060(*(int *)(g_player + 0x2c), &playerMatrix);
     COPY_VEC3(&a, p + 0xe8);
