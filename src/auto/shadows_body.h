@@ -423,7 +423,8 @@
 #if !B(1)
   int determinant;
 #endif
-#if B(0)
+#if B(27)
+#elif B(0)
   Vector3 offset;
 #else
   int previous, flags;
