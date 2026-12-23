@@ -211,22 +211,22 @@ int func_00132210(char *o, int base)
   return cur;
 }
 
-void func_00132280(float *src, unsigned int n, int a) {
- int __stdcall func_0014E420(int, int);
- unsigned int *out=(unsigned int *)func_0014E420(a,0);
- for (unsigned int i=0;i<n;i++,src+=3) {
-  unsigned int v=(unsigned int)(src[1]*2047.0f)&0x7ff;
-  v=(v|((unsigned int)(src[2]*1023.0f)<<11))<<11;
-  out[i]=v|((unsigned int)(src[0]*2047.0f)&0x7ff);
- }
+/* packs normals into 11/11/10 bits */
+static __declspec(noinline) void func_00132280(VertexStream *stream, unsigned int count, float *src)
+{
+  unsigned int *out = (unsigned int *)func_0014E420(stream, 0);
+  for (unsigned int i = 0; i < count; i++) {
+    unsigned int v = (unsigned int)(src[i * 3 + 1] * 2047.0f) & 0x7ff;
+    v = (v | ((unsigned int)(src[i * 3 + 2] * 1023.0f) << 11)) << 11;
+    out[i] = v | ((unsigned int)(src[i * 3] * 2047.0f) & 0x7ff);
+  }
 }
 
-int * __stdcall func_0014E420(int size, int flags);
 int func_00137870(int a, int b, int c, int d);
-void func_00132300(int size, unsigned int count, int *src)
+static __declspec(noinline) void func_00132300(VertexStream *stream, unsigned int count, int *src)
 {
   unsigned int i;
-  int *out = func_0014E420(size, 0);
+  int *out = (int *)func_0014E420(stream, 0);
   for (i = 0; i < count; i++) {
     out[i] = func_00137870(src[i * 4], src[i * 4 + 1], src[i * 4 + 2], src[i * 4 + 3]);
   }
