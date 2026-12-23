@@ -2,6 +2,10 @@
 #include "common.h"
 #include "ghidra.h"
 
+extern "C" void *memset(void *, int, unsigned int);
+extern "C" char *strcpy(char *, const char *);
+#pragma intrinsic(memset, strcpy)
+
 /* The sound system's state, private to its source file. */
 static undefined4 D_001E8878 = 8;
 
