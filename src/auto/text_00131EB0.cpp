@@ -23,6 +23,15 @@ struct MeshBuffers {
 void * __stdcall func_0014E420(void *, int);
 void __stdcall func_001649F2(int, int, int, int, void *, int);
 void __stdcall func_0014E060(void *, char *);
+static inline void InitBuffer(void *buffer, char *mem)
+{
+  func_001649F2(0, 0, 0, 0, buffer, 0);
+  func_0014E060(buffer, mem);
+}
+static inline void FillBuffer(void *buffer, void *src, unsigned int count, unsigned int stride)
+{
+  memcpy(func_0014E420(buffer, 0), src, count * stride);
+}
 struct C_001321C0 {
     int func_001321C0(void);
 };
@@ -182,21 +191,17 @@ int C_001321C0::func_001321C0(void)
   return iVar1;
 }
 
-int func_00132210(char *o, int base)
+static __declspec(noinline) char *func_00132210(MeshBuffers *buffers, char *mem)
 {
-  extern void __stdcall func_001649F2(int,int,int,int,int,int);
-  extern void __stdcall func_0014E060(int,int);
-  unsigned int i;
-  int cur = base;
-  i = (*(int *)(o + 0x18) & 0x40000) ? 3 : 0;
-  for (; i < *(unsigned int *)(o + 0x4c); i++) {
-    int e = *(int *)(o + 0x50) + i * 16;
-    int start = cur;
-    cur += *(unsigned short *)(o + 0x48) * *(int *)(e + 0xc);
-    func_001649F2(0,0,0,0,e,0);
-    func_0014E060(e,start);
+  unsigned int i = (buffers->flags & 0x40000) ? 3 : 0;
+  for (; i < buffers->streamCount; i++) {
+    VertexStream *stream = &buffers->streams[i];
+    char *start = mem;
+    mem += buffers->vertexCount * stream->stride;
+    func_001649F2(0, 0, 0, 0, stream, 0);
+    func_0014E060(stream, start);
   }
-  return cur;
+  return mem;
 }
 
 /* packs normals into 11/11/10 bits */
@@ -372,43 +377,49 @@ int func_001329E0(int *arg)
 {
   extern char D_003326AC;
   extern int D_00331D64;
-  int func_00132950(...), func_0013E270(...), func_0013D0F0(...), func_00132890(...), func_00132660(...), func_0013D7B0(...), func_00132210(...), func_00132350(...), func_001325C0(...), func_00136440(...);
-  int src=*arg;
-  volatile int saved=src;
-  if (!*(int*)(src+0x34) || !*(int*)(src+0xc)) return 0;
+  char func_0013E270(unsigned int *);
+  void func_0013D0F0(VertexStream *, unsigned int);
+  void func_0013D7B0(MeshBuffers *, MeshData *);
+  void func_00136440(void);
+  MeshData *mesh = *(MeshData **)arg;
+  if (!mesh->indexCount || !mesh->vertexCount) return 0;
   RtlEnterCriticalSection(&D_003326AC);
-  int dst=func_00132950();
-  memset((void*)dst,0,84);
-  *(int*)(dst+0x18)=**(int**)(src+4);
-  *(int*)(dst+0x1c)=*(int*)(src+4);
-  *(short*)(dst+0x48)=*(short*)(src+0xc);
-  *(int*)(dst+0x10)=*(int*)(src+0x34);
-  *(short*)(dst+0x28)=*(short*)(src+0x44);
-  *(int*)(dst+0x4c)=((C_001321C0*)*(int*)(dst+0x18))->func_001321C0();
-  *(char*)dst=func_0013E270(*(int*)(src+4));
-  int end=dst+0x54+(*(int*)(dst+0x4c)<<4);
-  *(int*)(dst+0x50)=dst+0x54;
-  memset((void*)(dst+0x54),0,*(int*)(dst+0x4c)<<4);
-  func_0013D0F0(*(int*)(dst+0x50),*(int*)(dst+0x18));
-  if (*(int*)(dst+0x18)&0x40000) end=func_00132890(src,end);
-  *(int*)(dst+0x14)=end;
-  if (*(int*)(dst+0x18)&0x20000) {
-    memcpy((void*)end,*(void**)(src+0x38),*(int*)(dst+0x10)*2);
-    int tmp=func_00132660();
-    func_0013D7B0(dst,tmp);
-    func_00132210(end+*(int*)(dst+0x10)*2);
-    func_00132350(dst,tmp);
-    memcpy((void*)end,*(void**)(tmp+0x38),*(int*)(tmp+0x34)*2);
-    func_001325C0();
+  char *mem = (char *)func_00132950(mesh);
+  MeshBuffers *buffers = (MeshBuffers *)mem;
+  memset(mem, 0, sizeof(MeshBuffers));
+  mem += sizeof(MeshBuffers);
+  buffers->flags = *mesh->format;
+  buffers->format = mesh->format;
+  buffers->vertexCount = (unsigned short)mesh->vertexCount;
+  buffers->indexCount = mesh->indexCount;
+  buffers->morphCount = (unsigned short)mesh->morphCount;
+  buffers->streamCount = ((C_001321C0 *)buffers->flags)->func_001321C0();
+  buffers->type = func_0013E270(mesh->format);
+  buffers->streams = (VertexStream *)mem;
+  mem += buffers->streamCount * sizeof(VertexStream);
+  memset(buffers->streams, 0, buffers->streamCount * sizeof(VertexStream));
+  func_0013D0F0(buffers->streams, buffers->flags);
+  if (buffers->flags & 0x40000) mem = func_00132890(buffers, mesh, mem);
+  buffers->indices = mem;
+  if (buffers->flags & 0x20000) {
+    memcpy(mem, mesh->indices, buffers->indexCount * 2);
+    mem += buffers->indexCount * 2;
+    mesh = func_00132660(mesh);
+    func_0013D7B0(buffers, mesh);
+    func_00132210(buffers, mem);
+    func_00132350(buffers, mesh);
+    memcpy(buffers->indices, mesh->indices, mesh->indexCount * 2);
+    func_001325C0(mesh);
   } else {
-    memcpy((void*)end,*(void**)(src+0x38),*(int*)(dst+0x10)*2);
-    func_00132210(end+*(int*)(dst+0x10)*2);
-    func_00132350(dst,src);
+    memcpy(mem, mesh->indices, buffers->indexCount * 2);
+    mem += buffers->indexCount * 2;
+    func_00132210(buffers, mem);
+    func_00132350(buffers, mesh);
   }
   func_00136440();
   RtlLeaveCriticalSection(&D_003326AC);
   ++D_00331D64;
-  return dst;
+  return (int)buffers;
 }
 
 undefined4 func_00132B80(undefined4 param_1, undefined4 param_2)
