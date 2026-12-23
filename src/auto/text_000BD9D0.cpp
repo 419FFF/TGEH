@@ -235,7 +235,7 @@ void __cdecl _func_000BE0C0(void)
     extern float *_D_00314E54;
     extern Part *_D_00314E58;
     extern int _D_00314DB8;
-    extern float _D_001D3E00, _D_001D27B0, _D_001D9790, _D_001D333C, _D_001D29E0, _D_001D27B8;
+    extern float _D_001D27B0, _D_001D9790, _D_001D333C, _D_001D29E0, _D_001D27B8;
     float *p = _D_00314E54;
     if (p) {
         int i = 0;
@@ -244,7 +244,7 @@ void __cdecl _func_000BE0C0(void)
             Part *e = _D_00314E58;
             Part *end = e + cnt;
             do {
-                float v = _D_001D3E00 + e->f[6];
+                float v = e->f[6] + 0.4f;
                 *(int *)&e->f[7] = *(int *)&e->f[6];
                 e->f[6] = v;
                 if (v > _D_001D27B0)
