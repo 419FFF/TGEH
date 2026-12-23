@@ -36,11 +36,9 @@ int __fastcall func_0013DCE0(unsigned int n, unsigned int *p) { if(n<p[1]) { uns
 
 static __declspec(noinline) void func_0013DD50(char *dst, unsigned short bits)
 {
-  int i = 0;
-  for (int shift = 0; shift < 12; shift += 3) {
-    int type = ((unsigned int)bits >> shift >> 4) & 7;
-    if (type >= 0) func_0013DAD0(i, type, dst);
-    i++;
+  for (int i = 0; i < 4; i++) {
+    int type = ((unsigned int)bits >> i * 3 >> 4) & 7;
+    if (type >= 0) func_0013DAD0(dst, i, type);
   }
 }
 
