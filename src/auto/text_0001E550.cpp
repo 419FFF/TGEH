@@ -182,7 +182,8 @@ void func_0001EAC0(int p)
             }
         }
     }
-    switch (*(unsigned int *)s) {
+    st = s[0];
+    switch (st) {
     case 4:
         _func_000A1D10(s[0x9a], 2, 0, 0xFFFF, 24.0f, 0.2f);
         s[0xa0] = 0;
