@@ -327,30 +327,47 @@ void func_00034730(Entity34730 *a, State34730 *b)
   if (b->parts[4]) func_00110330(b->parts[4]->h2c, 1);
 }
 #pragma optimize("y", on)
-void func_00034A60(int p, int ei, int es)
-{
-  int func_00110060(...); int vec3_rotate(...); float func_0012EA60(...); int func_0012FCF0(...);
-  int func_001105E0(...); int func_00011CB0(...);
-  double func_00131240(float);
-  extern float D_001D27B8;
-  struct Matrix { int data[16]; };
-  __declspec(align(16)) Matrix mat;
-  Matrix *m = &mat;
-  float v[8];
-  func_00110060(*(int*)(ei + 0x2c), m);
-  v[0] = 0.0f; v[1] = 0.0f; v[2] = 1.0f; v[3] = 1.0f;
-  vec3_rotate(v, m);
-  v[5] = *(float*)(es + 0xa0); v[4] = *(float*)(es + 0x9c);
-  v[6] = *(float*)(es + 0xa4); v[7] = *(float*)(es + 0xa8);
-  func_0012EA60(v);
-  func_0012EA60(v + 4);
-  double r = func_00131240((double)v[6] * v[0] - (double)v[2] * v[4]);
-  if (r != (double)D_001D27B8) {
-    if (r <= 0.0f) func_0012FCF0(m, 0x3d4ccccd);
-    else func_0012FCF0(m, 0xbd4ccccd);
-  }
-  func_001105E0(*(int*)(ei + 0x2c), m, 0);
-  func_00011CB0(p + 0x10, m);
-}
 #pragma optimize("p", off)
+static __declspec(noinline) void func_00034A60(Entity34730 *entity, char *query, char *state)
+{
+  void func_00110060(int, float *);
+  void vec3_rotate(float *, const float *);
+  float func_0012EA60(float *);
+  float func_00131240(float);
+  void func_0012FCF0(float *, float);
+  void func_001105E0(int, const float *, int);
+  void func_00011CB0(char *, const float *);
+  float forward[4];
+  float normal[4];
+  __declspec(align(16)) float matrix[16];
+  func_00110060(entity->h2c, matrix);
+  forward[0] = 0.0f;
+  forward[1] = 0.0f;
+  forward[2] = 1.0f;
+  forward[3] = 1.0f;
+  vec3_rotate(forward, matrix);
+  normal[0] = *(float *)(query + 0x9c);
+  normal[1] = *(float *)(query + 0xa0);
+  normal[2] = *(float *)(query + 0xa4);
+  normal[3] = *(float *)(query + 0xa8);
+  func_0012EA60(forward);
+  func_0012EA60(normal);
+  float side = func_00131240(normal[2] * forward[0] - forward[2] * normal[0]);
+  if (side != 0.0f) {
+    if (side > 0.0f)
+      func_0012FCF0(matrix, -0.05f);
+    else
+      func_0012FCF0(matrix, 0.05f);
+  }
+  func_001105E0(entity->h2c, matrix, 0);
+  func_00011CB0(state + 0x10, matrix);
+}
+
+/* Not a function of the game: the call func_00034E50 (text_00034E50.cpp) makes. Both were in one original
+   file, where func_00034A60 is static and so takes its arguments in registers. Remove this when the two
+   files are joined. */
+void func_00034E50_turn(Entity34730 *entity, char *query, char *state)
+{
+  if (query[0x40] & 0x40) func_00034A60(entity, query, state);
+}
 #pragma optimize("y", on)
