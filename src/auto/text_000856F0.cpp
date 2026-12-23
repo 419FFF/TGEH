@@ -160,34 +160,45 @@ offset=0;do{
 
 void func_00085BF0(int p)
 {
-    float func_00131760(void);
-    int func_00110420(...);
-    int func_00110480(...);
-    int i;
+  float func_00131760(void);
+  int func_00110420(...);
+  int func_00110480(...);
+  int i;
+  int *new_var;
+  (*((float **) ((*((int *) ((*((int *) (p + 0x50))) + 0x2c))) + 4)))[0] = ((float *) D_002FDDB0)[0];
+  (*((float **) ((*((int *) ((*((int *) (p + 0x50))) + 0x2c))) + 4)))[1] = ((float *) D_002FDDB0)[1];
+  (*((float **) ((*((int *) ((*((int *) (p + 0x50))) + 0x2c))) + 4)))[2] = ((float *) D_002FDDB0)[2];
+  new_var = (int *) (D_002FDDAC + 0xe0);
+  if (D_002FDD9C)
+  {
+    for (i = 0; i < (*((int *) (p + 0x15c))); i++)
+    {
+      if ((*((float *) (((*((int *) (p + 0x160))) + (i * 0x58)) + 0x20))) != 0.0f)
+      {
+        break;
+      }
+    }
 
-    (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[0] = ((float *)D_002FDDB0)[0];
-    (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[1] = ((float *)D_002FDDB0)[1];
-    (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[2] = ((float *)D_002FDDB0)[2];
-    if (D_002FDD9C) {
-        for (i = 0; i < *(int *)(p + 0x15c); i++) {
-            if (*(float *)(*(int *)(p + 0x160) + i * 0x58 + 0x20) != 0.0f)
-                break;
-        }
-        if (i == *(int *)(p + 0x15c)) {
-            D_002FDD9C = 0;
-            D_002FDD98 = 0;
-            func_00110420(*(int *)(D_002FDDAC + 0xe0), D_002FDDA0);
-            func_00110480(D_0030809C, D_002FDDA0, 8);
-        }
+    if (i == (*((int *) (p + 0x15c))))
+    {
+      D_002FDD9C = 0;
+      D_002FDD98 = 0;
+      func_00110420(*new_var, D_002FDDA0);
+      func_00110480(D_0030809C, D_002FDDA0, 8);
     }
-    for (i = 0; i < *(int *)(p + 0x15c); i++) {
-        *(float *)(*(int *)(p + 0x160) + i * 0x58 + 0x34) -= 1.0f / D_001E4618 * 980.0f;
-    }
-    for (i = 0; i < 15; i++) {
-        (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 0xc))[i * 3] = (func_00131760() - 0.5f) * 3.0f + ((float *)D_002FDDB4)[0] * 6.0f;
-        (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 0xc))[i * 3 + 1] = (func_00131760() - 0.5f) * 3.0f + ((float *)D_002FDDB4)[1] * 6.0f;
-        (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 0xc))[i * 3 + 2] = (func_00131760() - 0.5f) * 3.0f + ((float *)D_002FDDB4)[2] * 6.0f;
-    }
+  }
+  for (i = 0; i < (*((int *) (p + 0x15c))); i++)
+  {
+    *((float *) (((*((int *) (p + 0x160))) + (i * 0x58)) + 0x34)) -= (1.0f / D_001E4618) * 980.0f;
+  }
+
+  for (i = 0; i < 15; i++)
+  {
+    (*((float **) ((*((int *) ((*((int *) (p + 0x50))) + 0x2c))) + 0xc)))[i * 3] = ((func_00131760() - 0.5f) * 3.0f) + (((float *) D_002FDDB4)[0] * 6.0f);
+    (*((float **) ((*((int *) ((*((int *) (p + 0x50))) + 0x2c))) + 0xc)))[(i * 3) + 1] = ((func_00131760() - 0.5f) * 3.0f) + (((float *) D_002FDDB4)[1] * 6.0f);
+    (*((float **) ((*((int *) ((*((int *) (p + 0x50))) + 0x2c))) + 0xc)))[(i * 3) + 2] = ((func_00131760() - 0.5f) * 3.0f) + (((float *) D_002FDDB4)[2] * 6.0f);
+  }
+
 }
 
 void func_00085E20(void) {
