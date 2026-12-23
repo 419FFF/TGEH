@@ -1,3 +1,21 @@
+#ifdef BASE
+#define LOCALS DropTris tris; DropMatrix m; DropVec4 v, a; int cell[2];
+#define CASE0DECL DropMatrix playerMatrix; DropVec4 b;
+#define RAYDECL ALIGNED DropVec4 rayFrom; ALIGNED DropVec4 rayTo;
+#define LOCALS2 DropVec4 offset; DropMatrix swing; DropVec3 up; ALIGNED DropVec4 axis;
+#define MSGDECL ALIGNED DropMessage msg; DropVec4 b;
+#define MSGDECL6 ALIGNED DropMessage msg;
+#ifndef RAYSET
+#define RAYSET to.y = *(float *)(q + 0x30c) - 50.0f; from = m.row[3]; to.x = m.row[3].x; to.z = m.row[3].z; to.w = m.row[3].w;
+#endif
+#define RAYCODE ALIGNED DropVec4 from; ALIGNED DropVec4 to; RAYSET
+#define rayTo from
+#define rayFrom to
+#define ZERO 1
+#ifndef LANDCODE
+#define LAND 0
+#endif
+#endif
   extern char *g_player;
   extern void (*D_002EAF80)(int *);
   extern char D_001D5054[], D_001D34CC[];
