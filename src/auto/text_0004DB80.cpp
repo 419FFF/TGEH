@@ -224,11 +224,11 @@ void _func_0004DCE0(char *p)
     func_0012E650(&swing.row[3], &v);
     func_0012F7A0(&swing.row[3], q + 0x270);
     func_000473B0(q + 0x2f0);
-    MOVE_VEC3(&a, pos);
+    axis.w = *(float *)(q + 0x314);
+    COPY_VEC3(&a, pos);
     axis.x = 0.0f;
     axis.y = 1.0f;
     axis.z = 0.0f;
-    axis.w = *(float *)(q + 0x314);
     func_0012F7A0(&a, &swing);
     func_0012F610(&axis, &swing);
     func_00068DA0(&swing, &axis, &a);
