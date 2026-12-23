@@ -71,6 +71,17 @@ char *_func_00120FA0(char *s, char *out, float *width)
     return 0;
 }
 
+/* One vertex of a glyph's quad: its position, on the z = 0 plane. */
+static __forceinline void glyph_vertex(float x, float y, float z)
+{
+    extern float D_00332738, D_0033273C, D_00332740;
+    void func_00137A20(void);
+    func_00137A20();
+    D_00332738 = x;
+    D_0033273C = y;
+    D_00332740 = z;
+}
+
 void func_00121140(unsigned char *param_1)
 {
   extern float D_001D27B0, D_001D27EC;
