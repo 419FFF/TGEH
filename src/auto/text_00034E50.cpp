@@ -24,8 +24,9 @@ struct Ignore34E50 { int type; int object; int extra; };
 struct IgnoreList34E50 { Ignore34E50 entries[201]; int count; };
 struct Trigger34E50 { short s0; unsigned short type; Entity34E50 *object; char p8[0x18]; float radius; };
 
-/* Matches as _func_00034A60 in text_00033EB0.cpp: the original has it and its only caller, func_00034E50,
-   in one source file, where it is static and takes its arguments in registers. */
+/* The original has this and its only caller, func_00034E50, in one source file, where it is static and
+   takes its arguments in registers (its symbol is judged in text_00033EB0.cpp). */
+#pragma optimize("p", off)
 static __declspec(noinline) void func_00034A60(Entity34E50 *entity, Query34E50 *query, State34E50 *state)
 {
   void func_00110060(int, float *);
