@@ -112,7 +112,7 @@ static __forceinline void hud_init(void)
         *(volatile float *)&_D_00312080[i][1] = 60.0f;
         _D_00312080[i][2] = 560.0f;
         _D_00312080[i][3] = 560.0f;
-        *(int *)&_D_00312080[i][4] = 0;
+        *(volatile int *)&_D_00312080[i][4] = 0;
         func_0012F120(&_D_00312080[i][8]);
         _D_00312080[i][24] = func_00131760();
     }
