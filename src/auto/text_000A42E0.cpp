@@ -59,11 +59,23 @@ void _func_001378E0(int,int);
 void _func_00133F30(void*);
 void _func_0011E4A0(int,int,float,float,int,int,float*,float);
 void _func_0014E4A0_24(int,int,int,int,float,int);
+void func_00137A20();
+void func_00137A70(float *);
+extern float D_00332738, D_0033273C, D_00332740;
+
+/* One vertex of an immediate-mode primitive. */
+static inline void hud_vertex(float x, float y, float z, float *color) {
+    func_00137A20();
+    D_00332738 = x;
+    D_0033273C = y;
+    D_00332740 = z;
+    func_00137A70(color);
+}
+
 void _func_000A42E0(int param_1) {
     float dt;
-    HudMatrix matrix;
-    float first[16], second[16];
     int frame[21];
+    float f[4];
     _func_00120E20(0,0,640.0f,480.0f);
     _func_00028960();
     dt = _D_0032923C - _D_00312570;
@@ -86,7 +98,7 @@ void _func_000A42E0(int param_1) {
         opts[17]=0;
         opts[19]=2;
         _func_00133F30(opts);
-        float f[4] = {0.8f, 0.8f, 0.4f, 1.0f};
+        f[0] = 0.8f; f[1] = 0.8f; f[2] = 0.4f; f[3] = 1.0f;
         _func_0011E4A0(0,0,640.0f,480.0f,0,0,f,1.0f);
         void __stdcall func_0014E4A0(int,int,int,int,float,int);
         func_0014E4A0(0,0,3,0,1.0f,0);
@@ -131,7 +143,7 @@ void _func_000A42E0(int param_1) {
         int i = 0;
         for (unsigned offset = 0; offset < 9 * sizeof(HudItem); offset += sizeof(HudItem), ++i) {
             float *entry = (float *)((char *)D_00312080 + offset);
-            volatile int &icon = *(int *)(entry + 4);
+            int &icon = *(int *)(entry + 4);
             if (remaining >= 3) {
                 icon = D_00312470[3];
                 remaining -= 3;
@@ -142,8 +154,8 @@ void _func_000A42E0(int param_1) {
                 if (i < _D_0031151D / 3) icon = D_00312470[0];
                 else icon = -1;
             }
-            if (icon != -1) {
-                if (icon != D_00312470[0]) entry[24] += dt * (1.0f / 3.0f);
+            if (((HudItem *)D_00312080)[i].icon != -1) {
+                if (((HudItem *)D_00312080)[i].icon != D_00312470[0]) entry[24] += dt * (1.0f / 3.0f);
                 if (entry[24] > _D_001D27B0) entry[24] -= _D_001D27B0;
                 func_000A2620(entry);
                 func_000845F0(entry[0]-_D_0031248C,entry[1],entry[2],entry[3],0.5235984f,1000.0f,HUD_ASPECT,icon,entry+8,1);
@@ -489,8 +501,8 @@ void _func_000A42E0(int param_1) {
     switch (_D_00312734) {
     case 2:
         _func_0009D280(_D_00312744);
-        _D_00312738 -= dt * 5.0f;
-        _D_0031273C = _D_001D5444*_D_00312738;
+        _D_00312738 = _D_00312738 - dt * 5.0f;
+        _D_0031273C = _D_00312738*480.0f;
         if (_D_00312738 <= _D_001D27B8) {
             _D_00312738 = 0;
             _D_00312734 = 1;
@@ -510,6 +522,8 @@ void _func_000A42E0(int param_1) {
     }
     if (_D_00312734) {
         extern int D_00312730, D_003126D0;
+        HudMatrix matrix;
+        float first[16], second[16];
         extern float D_00312720, D_00312740, D_001D27FC, D_001D27EC;
         extern char *D_00307CFC, *D_00313B60, D_001D75E4[];
         void func_0012F120(float *);
@@ -715,6 +729,7 @@ void _func_000A42E0(int param_1) {
     func_000A31E0();
     if (func_000B5650(16)) {
         extern float D_00311AA0, D_00311A40[], D_00311A60[];
+        HudMatrix matrix;
         extern float D_003126B0, D_003126B4, D_003126B8, D_003126BC;
         extern float D_001D6018, D_001D57F0, D_001D29D8;
         extern int D_00311684, D_00311688, D_0031168C, D_00311690;
@@ -742,8 +757,8 @@ void _func_000A42E0(int param_1) {
         D_00311AA0 = saved;
     }
     if (_D_00311D20 && _func_00011190(dt, HUD_FOV)) {
-        _D_0031151D += 3;
         _D_00311D20 = 0;
+        _D_0031151D += 3;
         if (_D_0031151D > 27) _D_0031151D = 27;
         unsigned b = 27;
         if ((unsigned)_D_0031151D < b) b = _D_0031151D;
