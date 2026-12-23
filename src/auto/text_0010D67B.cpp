@@ -1,6 +1,23 @@
 /* 3 functions from 0x0010D67B to 0x0010E40E, found by Ghidra. */
 #include "common.h"
 
+/* written so it compiles as C too: the original was C */
+#ifdef __cplusplus
+#define EXTERN_C extern "C"
+#else
+#define EXTERN_C extern
+#endif
+typedef struct HeapList HeapList;
+typedef struct HeapFreeEntry HeapFreeEntry;
+typedef struct HeapVirtualAllocEntry HeapVirtualAllocEntry;
+typedef struct HeapSegment HeapSegment;
+typedef struct HeapUncommittedRange HeapUncommittedRange;
+typedef struct Heap Heap;
+typedef struct HeapParameters HeapParameters;
+typedef struct MemoryBasicInformation MemoryBasicInformation;
+typedef struct HeapEvent HeapEvent;
+typedef struct HeapExceptionRecord HeapExceptionRecord;
+
 struct HeapList { HeapList *Flink; HeapList *Blink; };
 struct HeapFreeEntry {
     unsigned short Size;
@@ -215,25 +232,186 @@ HeapFreeEntry * __stdcall func_0010D24A(Heap *heap, unsigned long size);
 #pragma optimize("y",off)
 extern int func_0010D12C(...);
 extern "C" void *memcpy(void *, const void *, unsigned);
-int __stdcall func_0010D67B(unsigned flags, int base, unsigned reserve, unsigned commit, int lock, void *params)
-{
-    int parms[12];
-    int i;
-    for (i = 0; i < 12; i++) parms[i] = 0;
-    if (params) {
-        __try {
-            if (*(int *)params == 0x30) memcpy(parms, params, 0x30);
-        } __except (1) {
-            return 0;
-        }
-    }
-    if (parms[1] == 0) parms[1] = 1;
-    return func_0010D12C(flags, base, reserve, commit, lock, 0, 0);
-}
-
+void func_00040000(void); /* the constant 0x40000, which the analysis took for an address */
+void *func_0013EB10(void *, const void *, unsigned int);
 #pragma optimize("", on)
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned long reserveSize, unsigned long commitSize, void *lock, HeapParameters *parameters)
+{
+    unsigned long headerSize;
+    Heap *heap = 0;
+    unsigned long segmentFlags;
+    void *committedBase;
+    void *uncommittedBase;
+    void *nextHeader;
+    long status = 0;
+    HeapUncommittedRange *range;
+    HeapUncommittedRange **link;
+    HeapList *freeList;
+    unsigned long n;
+    unsigned long rangeCount;
+    MemoryBasicInformation memory;
+    HeapParameters temp;
+
+    memset(&temp, 0, sizeof(temp));
+    if (parameters != 0) {
+        __try {
+            if (parameters->Length == sizeof(temp))
+                func_0013EB10(&temp, parameters, sizeof(temp));
+        } __except (1) {
+            status = _exception_code();
+        }
+        if (status < 0)
+            return 0;
+    }
+    parameters = &temp;
+    if (D_0037C072 & 0x20)
+        flags |= 0x80;
+    if (parameters->SegmentReserve == 0)
+        parameters->SegmentReserve = D_001E6760;
+    if (parameters->SegmentCommit == 0)
+        parameters->SegmentCommit = D_001E6764;
+    if (parameters->DeCommitFreeBlockThreshold == 0)
+        parameters->DeCommitFreeBlockThreshold = D_001E676C;
+    if (parameters->DeCommitTotalFreeThreshold == 0)
+        parameters->DeCommitTotalFreeThreshold = D_001E6768;
+    if (parameters->MaximumAllocationSize == 0)
+        parameters->MaximumAllocationSize = 0x7ffdefff;
+    if (parameters->VirtualMemoryThreshold == 0 || parameters->VirtualMemoryThreshold > 0xff000)
+        parameters->VirtualMemoryThreshold = 0xff000;
+    if (commitSize == 0) {
+        commitSize = 0x1000;
+        if (reserveSize == 0)
+            reserveSize = (unsigned long)func_00040000;
+        else
+            reserveSize = (reserveSize + 0xfff) & ~0xfff;
+    } else {
+        commitSize = (commitSize + 0xfff) & ~0xfff;
+        if (reserveSize == 0)
+            reserveSize = (commitSize + 0xffff) & 0xffff0000;
+        else
+            reserveSize = (reserveSize + 0xfff) & ~0xfff;
+    }
+    headerSize = sizeof(Heap);
+    if (!(flags & 1)) {
+        if (lock != 0) {
+            flags |= 0x80000000;
+        } else {
+            headerSize += 0x1c;
+            lock = (void *)-1;
+        }
+    } else if (lock != 0) {
+        return 0;
+    }
+    if (heapBase != 0) {
+        if (parameters->CommitRoutine != 0) {
+            if (parameters->InitialCommit == 0 || parameters->InitialReserve == 0 ||
+                parameters->InitialCommit > parameters->InitialReserve || (flags & 2))
+                return 0;
+            committedBase = heapBase;
+            uncommittedBase = (char *)committedBase + parameters->InitialCommit;
+            reserveSize = parameters->InitialReserve;
+            memset(committedBase, 0, 0x1000);
+        } else {
+            status = NtQueryVirtualMemory(heapBase, &memory);
+            if (status < 0)
+                return 0;
+            if (memory.BaseAddress != heapBase)
+                return 0;
+            if (memory.State == (unsigned long)&D_00010000)
+                return 0;
+            committedBase = memory.BaseAddress;
+            if (memory.State == 0x1000) {
+                memset(committedBase, 0, 0x1000);
+                commitSize = memory.RegionSize;
+                uncommittedBase = (char *)committedBase + commitSize;
+                status = NtQueryVirtualMemory(uncommittedBase, &memory);
+                reserveSize = commitSize;
+                if (status >= 0 && memory.State == 0x2000)
+                    reserveSize += memory.RegionSize;
+            } else {
+                commitSize = 0x1000;
+                uncommittedBase = committedBase;
+            }
+        }
+        segmentFlags = 1;
+        heap = (Heap *)heapBase;
+    } else {
+        if (parameters->CommitRoutine != 0)
+            return 0;
+        status = NtAllocateVirtualMemory((void **)&heap, 0, &reserveSize, 0x2000, 4);
+        if (status < 0)
+            return 0;
+        segmentFlags = 0;
+        if (commitSize == 0)
+            commitSize = 0x1000;
+        committedBase = heap;
+        uncommittedBase = committedBase;
+    }
+    if (committedBase == uncommittedBase) {
+        status = NtAllocateVirtualMemory(&committedBase, 0, &commitSize, 0x1000, 4);
+        if (status < 0) {
+            if (heapBase == 0)
+                NtFreeVirtualMemory((void **)&heap, &reserveSize, 0x8000);
+            return 0;
+        }
+        uncommittedBase = (char *)uncommittedBase + commitSize;
+    }
+    nextHeader = heap + 1;
+    range = (HeapUncommittedRange *)(((unsigned long)nextHeader + 7) & ~7);
+    rangeCount = 8;
+    headerSize += rangeCount * sizeof(HeapUncommittedRange);
+    link = &heap->UnusedUnCommittedRanges;
+    while (rangeCount--) {
+        *link = range;
+        link = &range->Next;
+        range++;
+    }
+    nextHeader = range;
+    *link = 0;
+    if (D_0037C071 & 8) {
+        heap->PseudoTagEntries = (void *)(((unsigned long)nextHeader + 7) & ~7);
+        headerSize += 0x60c;
+        nextHeader = (char *)heap->PseudoTagEntries + 0x60c;
+    }
+    headerSize = (headerSize + 15) & ~15;
+    heap->Size = (unsigned short)(headerSize >> 4);
+    heap->EntryFlags = 1;
+    heap->Signature = 0xeeffeeff;
+    heap->Flags = flags;
+    heap->ForceFlags = flags & 0x6001007d;
+    heap->FreeListsInUseTerminate = 0xffff;
+    heap->HeaderValidateLength = (unsigned short)((char *)nextHeader - (char *)heap);
+    heap->HeaderValidateCopy = 0;
+    freeList = &heap->FreeLists[0];
+    n = 128;
+    while (n--) {
+        InitializeListHead(freeList);
+        freeList++;
+    }
+    InitializeListHead(&heap->VirtualAllocdBlocks);
+    if (lock == (void *)-1) {
+        lock = nextHeader;
+        RtlInitializeCriticalSection(lock);
+        nextHeader = (char *)lock + 0x1c;
+    }
+    heap->LockVariable = lock;
+    if (!func_0010D12C(heap, (char *)heap + headerSize, 0, segmentFlags, committedBase, uncommittedBase,
+                       (char *)committedBase + reserveSize))
+        return 0;
+    heap->ProcessHeapsListIndex = 0;
+    heap->SegmentReserve = parameters->SegmentReserve;
+    heap->SegmentCommit = parameters->SegmentCommit;
+    heap->DeCommitFreeBlockThreshold = parameters->DeCommitFreeBlockThreshold >> 4;
+    heap->DeCommitTotalFreeThreshold = parameters->DeCommitTotalFreeThreshold >> 4;
+    heap->MaximumAllocationSize = parameters->MaximumAllocationSize;
+    heap->VirtualMemoryThreshold = (parameters->VirtualMemoryThreshold + 15) >> 4;
+    heap->CommitRoutine = parameters->CommitRoutine;
+    heap->AlignRound = 0x1f;
+    heap->AlignMask = 0xfffffff0;
+    return heap;
+}
 void * __stdcall func_0010DA9F(void *heapHandle, unsigned long flags, unsigned long size)
 {
     Heap *heap = (Heap *)heapHandle;
