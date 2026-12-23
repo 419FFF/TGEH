@@ -1077,7 +1077,13 @@ template <int N> static __forceinline void hud_draw(int param_1) {
             else if (OPT(6) == 2) { index = _D_0031151D; index /= 3; }
             else if (OPT(6) == 3) index = third(_D_0031151D);
             else index = trip_count();
-            if (index == 9) index = 8;
+            if (HUD_Y == 1) { index = third_of(&__D_0031151C); if (index == 9) index = 8; }
+            else if (HUD_Y == 2) { index = 8; if (_D_0031151D / 3 != 9) index = _D_0031151D / 3; }
+            else if (HUD_Y == 3) index = trip_index();
+            else if (HUD_Y == 4) { if (_D_0031151D / 3 == 9) index = 8; else index = _D_0031151D / 3; }
+            else if (HUD_Y == 5) { unsigned char total = _D_0031151D; index = total / 3; if (index == 9) index = 8; }
+            else if (HUD_Y == 6) index = clamp_index(_D_0031151D / 3);
+            else if (index == 9) index = 8;
             pieces.items[0].icon = pieces.icons[0];
             pieces.items[1].icon = pieces.icons[1];
             pieces.items[2].icon = pieces.icons[2];
