@@ -14,6 +14,14 @@ static __forceinline void cross_00131060(float *out, const float *a, const float
 }
 static __forceinline float dot_00131060(const float *a, const float *b)
 {
+  return a[0] * b[0] + b[1] * a[1] + a[2] * b[2];
+}
+static __forceinline float dotReversed_00131060(const float *a, const float *b)
+{
+  return a[2] * b[2] + a[1] * b[1] + a[0] * b[0];
+}
+static __forceinline float dotPlain_00131060(const float *a, const float *b)
+{
   return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 extern "C" double __cdecl fabs(double);
