@@ -79,25 +79,13 @@ extern void (*D_002EAF80)(int *);
 struct DropVec3 { float x, y, z; };
 struct DropVec4 { float x, y, z, w; };
 struct __declspec(align(16)) DropMatrix { DropVec4 row[4]; };
-extern "C" void _func_0012EE00(DropVec4 *, DropVec4 *, DropVec4 *);
-extern "C" float _func_0012EA60(void *);
-extern "C" void _func_0012E6D0(void *, void *, void *);
-static __forceinline void SetUp(DropMatrix *m, const DropVec3 *up)
+static __forceinline void CopyVec3(void *dst, const void *src)
 {
-  m->row[1].x = up->x;
-  m->row[1].y = up->y;
-  m->row[1].z = up->z;
-  _func_0012EE00(&m->row[0], &m->row[1], &m->row[2]);
-}
-static __forceinline void Cross(DropVec4 *out, DropVec4 *a, DropVec4 *b) { _func_0012EE00(out, a, b); }
-static __forceinline void Cross2(DropVec4 *out, DropVec4 *a, DropVec4 *b) { _func_0012EE00(out, a, b); _func_0012EA60(out); }
-static __forceinline void SetUp2(DropMatrix *m, const DropVec3 *up)
-{
-  m->row[1].x = up->x;
-  m->row[1].y = up->y;
-  m->row[1].z = up->z;
-  _func_0012EE00(&m->row[0], &m->row[1], &m->row[2]);
-  _func_0012EA60(&m->row[0]);
+  DropVec3 *d = (DropVec3 *)dst;
+  const DropVec3 *s = (const DropVec3 *)src;
+  d->x = s->x;
+  d->y = s->y;
+  d->z = s->z;
 }
 struct DropHit { char unk0[0x48]; DropVec3 point; char unk54[4]; };
 struct DropTris { char data[0x96c]; int count; };
