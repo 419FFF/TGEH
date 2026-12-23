@@ -257,7 +257,11 @@
     vec3_sub(&up, q + 0x2a0, &offset);
     func_0012EA60(&up);
     COPYUP(&swing.row[1], &up);
+#ifdef CROSSCODE
+    CROSSCODE
+#else
     func_0012EE00(&swing.row[0], &swing.row[1], &swing.row[2]);
+#endif
     func_0012EA60(&swing.row[0]);
     func_0012E650(&swing.row[3], &v);
     func_0012F7A0(&swing.row[3], q + 0x270);
