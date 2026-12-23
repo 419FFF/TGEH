@@ -4,43 +4,38 @@
 
 static __declspec(noinline) void _func_000633C0(float param_1, int *self)
 {
-  extern float D_001D27B8;
   float func_00068B80(int);
   int func_00135270(int);
   float func_00068C50(int, float);
   int func_00068AC0(int, float, int *, int *);
-  int func_0012EAE0(int *);
-  double len;
-  double t;
-  int iVar1;
+  float func_0012EAE0(int *);
+  float len;
 
-  param_1 = (float)((double)param_1 + (double)*(float *)(self + 10));
+  param_1 += *(float *)(self + 10);
   len = func_00068B80(*self);
-  iVar1 = *self;
-  if (*(char *)(iVar1 + 0xc) == 0) {
-    if ((double)param_1 <= (double)D_001D27B8) {
+  if (*(char *)(*self + 0xc) != 0) {
+    if (param_1 < 0.0f) {
+      *(float *)(self + 10) = len;
+      *(float *)(self + 9) = (float)func_00135270(*self);
+    } else if (param_1 > len) {
       self[10] = 0;
       self[9] = 0;
-      goto done;
+    } else {
+      *(float *)(self + 10) = param_1;
+      *(float *)(self + 9) = func_00068C50(*self, param_1);
     }
-    if ((double)param_1 < len) goto mid;
-    *(float *)(self + 10) = (float)len;
-    t = (double)(func_00135270(iVar1) - 1);
-  } else if ((double)param_1 < (double)D_001D27B8) {
-    *(float *)(self + 10) = (float)len;
-    t = (double)func_00135270(iVar1);
   } else {
-    if (len < (double)param_1) {
+    if (param_1 <= 0.0f) {
       self[10] = 0;
       self[9] = 0;
-      goto done;
+    } else if (param_1 >= len) {
+      *(float *)(self + 10) = len;
+      *(float *)(self + 9) = (float)(func_00135270(*self) - 1);
+    } else {
+      *(float *)(self + 10) = param_1;
+      *(float *)(self + 9) = func_00068C50(*self, param_1);
     }
-mid:
-    *(float *)(self + 10) = param_1;
-    t = func_00068C50(iVar1, param_1);
   }
-  *(float *)(self + 9) = (float)t;
-done:
   func_00068AC0(*self, *(float *)(self + 9), self + 1, self + 5);
   func_0012EAE0(self + 5);
 }
@@ -69,23 +64,23 @@ static __declspec(noinline) void _func_00063490(float *self, float *a)
 }
 
 #pragma optimize("p", on)
-static __declspec(noinline) void _func_00063530(int *obj, float value) {
- extern float D_001D27B8;
- int func_00135270(int);
- float func_00068BA0(int, float);
- void func_00068AC0(int, float, int *, int *);
- float func_0012EA60(int *);
- int n = func_00135270(obj[0]);
- if ((double)value < (double)D_001D27B8) {
-  *(int *)&value = 0;
- } else {
-  double last = n - 1;
-  if ((double)value > last) value = (float)last;
- }
- obj[9] = *(int *)&value;
- *(float *)&obj[10] = func_00068BA0(obj[0], value);
- func_00068AC0(obj[0], *(float *)&obj[9], obj + 1, obj + 5);
- func_0012EA60(obj + 5);
+static __declspec(noinline) void _func_00063530(int *obj, volatile float value)
+{
+  int func_00135270(int);
+  float func_00068BA0(int, float);
+  void func_00068AC0(int, float, int *, int *);
+  float func_0012EA60(int *);
+  int n = func_00135270(obj[0]);
+  if (value < 0.0f) {
+    value = 0.0f;
+  } else {
+    float last = (float)(n - 1);
+    if (value > last)
+      value = last;
+  }
+  *(float *)&obj[10] = func_00068BA0(obj[0], *(float *)&obj[9] = value);
+  func_00068AC0(obj[0], *(float *)&obj[9], obj + 1, obj + 5);
+  func_0012EA60(obj + 5);
 }
 #pragma optimize("", on)
 static __declspec(noinline) void _func_000635B0(int *p, int *out, float *v)
