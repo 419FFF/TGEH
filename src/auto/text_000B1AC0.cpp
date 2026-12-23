@@ -142,7 +142,7 @@ int func_0013E469(char*, const char*, ...);
     }
 
 /* The state asking about save slot i's missing file, unless that was asked already. */
-static inline void SLOT_MISSING(unsigned int i)
+static __forceinline void SLOT_MISSING(unsigned int i)
 {
     switch (i) {
     case 0: if (D_00313B9C != 0) D_00313DAC = 0x190; break;
