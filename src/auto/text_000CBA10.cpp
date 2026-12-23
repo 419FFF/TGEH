@@ -14,7 +14,8 @@ extern "C" char *strcat(char *, const char *);
 void func_000CBA10(int param_1)
 {
   extern unsigned char D_00318E44;
-  extern int D_0031A944, D_0031A948, D_001E4A30, D_001E4A34, D_001E4A38;
+  extern int D_0031A944, D_0031A948, D_001E4A38;
+  extern volatile int D_001E4A30, D_001E4A34;
   extern char D_00318E54, D_00318E5C, D_00318E58, D_00318E70, D_00318EF0, D_00318EF8, D_00318E40, D_00318E4C, D_00318EB0;
   int func_00110060(...);
   int off = param_1 * 0xc0;
