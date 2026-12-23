@@ -532,6 +532,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
         }
         func_001105E0(IN(a, 0x2c), m, 1);
     }
+    if (skip & 32) return;
     q = (char *)(a + 0x150);
     if (q[0x24]) {
         q[0x24] = 0;
