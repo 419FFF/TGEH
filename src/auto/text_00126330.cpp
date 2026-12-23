@@ -5,7 +5,6 @@ static inline int slen_00127200(const char* s) { const char* t = s + 1; char c; 
 #include "string.h"
 struct S36_00126EC0 { int v[9]; };
 struct Hdr_00126EC0 { int idlen, f1, f2, f3, f4, depth, f6, f7, w, h, bpp, f11; };
-static inline void clampb_00126750(unsigned char *p) { int v = *p; if (v <= 0) *p = 0; else if (v >= 255) *p = 255; else *p = (unsigned char)v; }
 
 int func_00126330(int name)
 {
