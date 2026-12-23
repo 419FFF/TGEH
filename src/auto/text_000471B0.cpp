@@ -441,7 +441,7 @@ void _func_00047F00(int self, int obj, float *pos, float dy, float *up, float li
         if (_func_00069E60(s.a, s.b, s.f, s.e, 0)) {
             *(float *)(obj + 0x34) = s.g[0] + dy;
             if (up) {
-                func_000459C0(s.d, s.tri);
+                func_000459C0(s.tri, s.d);
                 _func_00047E40(s.d, up, turn);
             }
         } else if (up) {
