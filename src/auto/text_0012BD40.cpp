@@ -334,9 +334,9 @@ static __forceinline void PlayRow(XmModule *mod)
       if (!porta)
         chan->sample = smp;
     }
-    oldPeriod = chan->period;
     oldVolume = chan->volume;
     oldPan = chan->pan;
+    oldPeriod = chan->period;
     if (chan->lastEffect == 7 && note->effect != 7)
       chan->volume = oldVolume + chan->volumeDelta;
     chan->lastEffect = note->effect;
