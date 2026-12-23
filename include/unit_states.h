@@ -827,10 +827,10 @@
         D_00313BA4 = 0;
         break;
           case 0xcc: {
-          unsigned int t;
+          DECL_T
           Obj_000B0F10* obj;
           int r;
-          int out;
+          DECL_TEXT
         char name[0x40];
         t = func_0013B380(D_00313B00);
         D_00313B88 = D_00313DAC;
