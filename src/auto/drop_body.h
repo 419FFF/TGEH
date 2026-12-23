@@ -269,7 +269,7 @@
 #elif DMG == 1
         char *damage = p + 0x150;
         func_000120B0(damage, 1.0f, 1, 1);
-#elif DMG == 2
+#elif DMG == 2 || DMG == 4 || DMG == 5
         func_000120B0(damage, 1.0f, 1, 1);
 #elif DMG == 3
         float full = 1.0f;
