@@ -10,6 +10,10 @@ struct Vec34730 {
   Vec34730(float px, float py, float pz) { x = px; y = py; z = pz; }
   void set(const Vec34730 &o) { x = o.x; y = o.y; z = o.z; }
 };
+struct Timer34730 {
+  float time, length;
+  void set(const float &t, const float &l) { time = t; length = l; }
+};
 struct Entity34730 { char p0[0x2c]; int h2c; char p30[0xc4]; Vec34730 posF4; };
 struct State34730 {
   char p0[0xa8]; float fA8; char pAC[0x88]; Vec34730 v134; Vec34730 v140; char p14c[0x62]; char c1ae; char p1af[0x31];
@@ -257,81 +261,71 @@ void _func_00034360(Obj34360 *o, Ctl34360 *c)
   }
 }
 
-void func_00034730(int a, int b)
+void func_00034730(Entity34730 *a, State34730 *b)
 {
-  struct Vec { float x, y, z; };
   extern int D_00307D60, g_player;
   extern float D_00307DB4;
-  extern int D_002EEA88, D_002EEA8C, D_002EEA90;
+  extern Vec34730 D_002EEA88;
   extern char D_001D41EC, D_001D41D8, D_001D3BBC, D_001D3BE4, D_001D3BCC, D_001D41B8, D_001D41A0;
-  int func_0013F2E9(...), func_0009CBE0(...), func_00110060(...), func_00110300(...), func_00089320(...), func_0013E469(...), func_00103210(...), func_00102E80(...), func_00103960(...), func_00110330(...);
+  int func_0013F2E9(...), func_00110060(...), func_00110300(...), func_00089320(...), func_0013E469(...), func_00103210(...), func_00102E80(...), func_00103960(...), func_00110330(...);
+  Entity34730 *func_0009CBE0(const char *);
   int func_001031A0(int, float);
   signed char func_0009F820();
-  float v;
   char buffer[256];
   int object, sound, owner;
   if (func_0013F2E9(**(int **)(D_00307D60 + 0x1c), &D_001D41EC) == 0) {
-    *(char *)(b + 0x340) = 1;
-    *(float *)(b + 0x344) = 0.0f;
-    *(float *)(b + 0x348) = 0.0f;
-    *(float *)(b + 0x34c) = 1.0f;
-    *(float *)(b + 0x350) = 0.0f;
-    func_00110060(*(int *)(func_0009CBE0(&D_001D41D8) + 0x2c), b + 0x360);
-    *(float *)(b + 0x3a0) = 0.0f;
-    *(float *)(b + 0x3a4) = 3.0f;
+    b->c340 = 1;
+    ((Vec34730 *)&b->f344)->set(Vec34730(0.0f, 0.0f, 1.0f));
+    b->f350 = 0.0f;
+    func_00110060(func_0009CBE0(&D_001D41D8)->h2c, b->m360);
+    b->f3a0 = 0.0f;
+    b->f3a4 = 3.0f;
   } else
-    *(char *)(b + 0x340) = 0;
-  object = func_00110300(*(int *)(a + 0x2c), &D_001D3BBC, 0x18);
+    b->c340 = 0;
+  object = func_00110300(a->h2c, &D_001D3BBC, 0x18);
   if (object) *(unsigned char *)(object + 0x20) |= 1;
   func_00089320(0, 1);
   func_0013E469(buffer, &D_001D3BCC, *(int *)(g_player + 12), &D_001D3BE4);
   sound = func_00103210(buffer);
   if (sound) func_00102E80(sound);
-  *(int *)(b + 0x324) = 0;
-  *(int *)(b + 0x3b0) = 0;
-  *(int *)(b + 0x310) = -1;
-  *(float *)(b + 0x31c) = D_00307DB4;
-  *(int *)(b + 0x328) = 0;
-  *(float *)(b + 0x32c) = 0.5f;
+  b->i324 = 0;
+  b->i3b0 = 0;
+  b->i310 = -1;
+  b->f31c = D_00307DB4;
+  b->i328 = 0;
+  b->f32c = 0.5f;
   if (func_0009F820() & 0x80) {
-    Vec pos, rot;
-    pos.x = *(float *)(a + 0xf4);
-    pos.y = *(float *)(a + 0xf8);
-    pos.z = *(float *)(a + 0xfc);
-    rot = *(Vec *)&D_002EEA88;
-    *(float *)(b + 0x1e0) = 0.0f;
-    *(float *)(b + 0x1e4) = 0.5f;
-    *(Vec *)(b + 0x134) = pos;
-    *(Vec *)(b + 0x140) = rot;
-    *(char *)(b + 0x1ae) = 0;
+    Vec34730 pos(a->posF4.x, a->posF4.y, a->posF4.z);
+    Vec34730 rot;
+    rot = D_002EEA88;
+    b->f1e0 = 0.0f;
+    b->f1e4 = 0.5f;
+    b->v134.set(pos);
+    b->v140.set(rot);
+    b->c1ae = 0;
   }
-  v = -*(float *)(b + 0xa8);
-  if (v < 1200.0f) {
-    if (v < 500.0f) v = 0.2f;
-    else if (v > 1200.0f) v = 0.8f;
-    else v = (v - 500.0f) * (0.6f / 700.0f) + 0.2f;
+  if (-b->fA8 < 1200.0f) {
+    float volume = remap34730(-b->fA8, 500.0f, 1200.0f, 0.2f, 0.8f);
     owner = g_player;
     sound = func_00103210(&D_001D41B8);
     if (sound) {
-      func_001031A0(sound, v);
+      func_001031A0(sound, volume);
       func_00103960(sound, owner, 0);
     }
   } else {
-    if (v < 1200.0f) v = 0.5f;
-    else if (v > 1500.0f) v = 1.0f;
-    else v = (v - 1200.0f) * (0.5f / 300.0f) + 0.5f;
+    float volume = remap34730(-b->fA8, 1200.0f, 1500.0f, 0.5f, 1.0f);
     owner = g_player;
     sound = func_00103210(&D_001D41A0);
     if (sound) {
-      func_001031A0(sound, v);
+      func_001031A0(sound, volume);
       func_00103960(sound, owner, 0);
     }
   }
-  if (*(int *)(b + 0x220)) func_00110330(*(int *)(*(int *)(b + 0x220) + 0x2c), 1);
-  if (*(int *)(b + 0x224)) func_00110330(*(int *)(*(int *)(b + 0x224) + 0x2c), 1);
-  if (*(int *)(b + 0x228)) func_00110330(*(int *)(*(int *)(b + 0x228) + 0x2c), 1);
-  if (*(int *)(b + 0x22c)) func_00110330(*(int *)(*(int *)(b + 0x22c) + 0x2c), 1);
-  if (*(int *)(b + 0x230)) func_00110330(*(int *)(*(int *)(b + 0x230) + 0x2c), 1);
+  if (b->parts[0]) func_00110330(b->parts[0]->h2c, 1);
+  if (b->parts[1]) func_00110330(b->parts[1]->h2c, 1);
+  if (b->parts[2]) func_00110330(b->parts[2]->h2c, 1);
+  if (b->parts[3]) func_00110330(b->parts[3]->h2c, 1);
+  if (b->parts[4]) func_00110330(b->parts[4]->h2c, 1);
 }
 #pragma optimize("y", on)
 void func_00034A60(int p, int ei, int es)
