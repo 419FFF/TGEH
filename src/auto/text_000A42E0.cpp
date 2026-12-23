@@ -388,7 +388,7 @@ template <int V> static __forceinline void hud_update(int param_1) {
             if (HUD_IDLE && !_func_000A6690()) { _func_000688D0(); return; }
         }
         if (_D_003080AC == 3) { _func_000688D0(); return; }
-    } else if (V==2) {
+    } else if (V==2 || V==7) {
         if (param_1 == 1 && HUD_IDLE) {
             if (!_func_000A6690()) goto hidden;
         }
