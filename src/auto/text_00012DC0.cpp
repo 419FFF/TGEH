@@ -34,224 +34,62 @@ static inline void set_actor_state(Actor *actor, unsigned int state)
 
 void func_00012DC0(void)
 {
-  int func_000688D0(...);
   extern int D_003104B4;
   extern int D_002EB028;
-  extern int D_00307DF8;
   extern char D_002EB02C;
   extern char D_002EAF8C;
   extern char D_001D28A0;
-  extern int D_0030C630[];
-  extern void (*D_001E3628[][3])(int);
-  extern void (*D_001E3680)(int);
-  extern void (*D_001E368C)(int);
-  extern void (*D_001E398C)(int);
-  extern void (*D_001E3734)(int);
-  extern void (*D_001E37A0)(int);
-  extern void (*D_001E37E8)(int);
-  extern void (*D_001E3818)(int);
-  extern void (*D_001E3650)(int);
-  extern void (*D_001E383C)(int);
-  extern void (*D_001E386C)(int);
-  extern void (*D_001E3890)(int);
-  float *func_0009C7A0(int, char *, int);
-  void func_000F8FA0(int);
+  extern Actor *D_0030C630[];
+  int func_000688D0(...);
+  float *func_0009C7A0(Actor *, char *, int);
   void func_00011DA0(void);
   void func_0004F2E0(void);
-  int i = 0;
-  void (*callback)(int);
+  int i;
+
   D_002EB02C = 0;
   D_002EAF8C = 1;
   D_002EB028 = (int) func_000688D0;
-  if (D_003104B4)
+  for (i = 0; i != D_003104B4; i++)
   {
-    do
+    if (D_0030C630[i])
     {
-      if (D_0030C630[i])
+      switch ((int) *func_0009C7A0(D_0030C630[i], &D_001D28A0, 0))
       {
-        switch ((int) (*func_0009C7A0(D_0030C630[i], &D_001D28A0, 0)))
-        {
-          case 34:
-            i = D_0030C630[i];
-            if (i != D_00307DF8)
-          {
-            callback = D_001E3628[*((unsigned char *) (i + 0x15))][0];
-            if (callback)
-            {
-              callback(i);
-            }
-            *((char *) (i + 0x15)) = 8;
-            callback = D_001E3680;
-            goto changed;
-          }
-            break;
-
-          case 35:
-            i = D_0030C630[i];
-            if (i != D_00307DF8)
-          {
-            callback = D_001E3628[*((unsigned char *) (i + 0x15))][0];
-            if (callback)
-            {
-              callback(i);
-            }
-            *((char *) (i + 0x15)) = 9;
-            callback = D_001E368C;
-            goto changed;
-          }
-            break;
-
-          case 39:
-            i = D_0030C630[i];
-            if (i != D_00307DF8)
-          {
-            callback = D_001E3628[*((unsigned char *) (i + 0x15))][0];
-            if (callback)
-            {
-              callback(i);
-            }
-            *((char *) (i + 0x15)) = 73;
-            callback = D_001E398C;
-            goto changed;
-          }
-            break;
-
-          case 26:
-            i = D_0030C630[i];
-            if (i != D_00307DF8)
-          {
-            callback = D_001E3628[*((unsigned char *) (i + 0x15))][0];
-            if (callback)
-            {
-              callback(i);
-            }
-            *((char *) (i + 0x15)) = 23;
-            callback = D_001E3734;
-            goto changed;
-          }
-            break;
-
-          case 57:
-            i = D_0030C630[i];
-            if (i != D_00307DF8)
-          {
-            callback = D_001E3628[*((unsigned char *) (i + 0x15))][0];
-            if (callback)
-            {
-              callback(i);
-            }
-            *((char *) (i + 0x15)) = 32;
-            callback = D_001E37A0;
-            goto changed;
-          }
-            break;
-
-          case 63:
-            i = D_0030C630[i];
-            if (i != D_00307DF8)
-          {
-            callback = D_001E3628[*((unsigned char *) (i + 0x15))][0];
-            if (callback)
-            {
-              callback(i);
-            }
-            *((char *) (i + 0x15)) = 38;
-            callback = D_001E37E8;
-            goto changed;
-          }
-            break;
-
-          case 32:
-            i = D_0030C630[i];
-            if (i != D_00307DF8)
-          {
-            callback = D_001E3628[*((unsigned char *) (i + 0x15))][0];
-            if (callback)
-            {
-              callback(i);
-            }
-            *((char *) (i + 0x15)) = 42;
-            callback = D_001E3818;
-            goto changed;
-          }
-            break;
-
-          case 73:
-            i = D_0030C630[i];
-            if (i != D_00307DF8)
-          {
-            callback = D_001E3628[*((unsigned char *) (i + 0x15))][0];
-            if (callback)
-            {
-              callback(i);
-            }
-            *((char *) (i + 0x15)) = 4;
-            callback = D_001E3650;
-            goto changed;
-          }
-            break;
-
-          case 84:
-            i = D_0030C630[i];
-            if (i != D_00307DF8)
-          {
-            callback = D_001E3628[*((unsigned char *) (i + 0x15))][0];
-            if (callback)
-            {
-              callback(i);
-            }
-            *((char *) (i + 0x15)) = 45;
-            callback = D_001E383C;
-            goto changed;
-          }
-            break;
-
-          case 92:
-            i = D_0030C630[i];
-            if (i != D_00307DF8)
-          {
-            callback = D_001E3628[*((unsigned char *) (i + 0x15))][0];
-            if (callback)
-            {
-              callback(i);
-            }
-            *((char *) (i + 0x15)) = 49;
-            callback = D_001E386C;
-            goto changed;
-          }
-            break;
-
-          case 76:
-            i = D_0030C630[i];
-            if (i != D_00307DF8)
-          {
-            callback = D_001E3628[*((unsigned char *) (i + 0x15))][0];
-            if (callback)
-            {
-              callback(i);
-            }
-            *((char *) (i + 0x15)) = 52;
-            callback = D_001E3890;
-            goto changed;
-          }
-            break;
-
-        }
-
+        case 34:
+          set_actor_state(D_0030C630[i], 8);
+          break;
+        case 35:
+          set_actor_state(D_0030C630[i], 9);
+          break;
+        case 39:
+          set_actor_state(D_0030C630[i], 73);
+          break;
+        case 26:
+          set_actor_state(D_0030C630[i], 23);
+          break;
+        case 57:
+          set_actor_state(D_0030C630[i], 32);
+          break;
+        case 63:
+          set_actor_state(D_0030C630[i], 38);
+          break;
+        case 32:
+          set_actor_state(D_0030C630[i], 42);
+          break;
+        case 73:
+          set_actor_state(D_0030C630[i], 4);
+          break;
+        case 84:
+          set_actor_state(D_0030C630[i], 45);
+          break;
+        case 92:
+          set_actor_state(D_0030C630[i], 49);
+          break;
+        case 76:
+          set_actor_state(D_0030C630[i], 52);
+          break;
       }
-      goto next;
-      changed:
-      if (callback)
-      {
-        callback(i);
-      }
-
-      func_000F8FA0(i);
-      next:
-      ++i;
-
     }
-    while (i != D_003104B4);
   }
   func_00011DA0();
   func_0004F2E0();
