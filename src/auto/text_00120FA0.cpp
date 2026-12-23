@@ -72,14 +72,6 @@ char *_func_00120FA0(char *s, char *out, float *width)
     return 0;
 }
 
-/* The character an escape (1, then two digits in base 128) stands for. */
-static __forceinline unsigned int escaped_char(unsigned char hi, unsigned char lo)
-{
-    hi -= 0x30;
-    lo -= 0x30;
-    return (hi << 7) + (lo & 0x7f);
-}
-
 /* One vertex of a glyph's quad: its position, on the z = 0 plane. */
 static __forceinline void glyph_vertex(float x, float y, float z)
 {
