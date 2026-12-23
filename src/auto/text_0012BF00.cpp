@@ -1343,10 +1343,12 @@ static __forceinline void Row(XmModule *mod)
         chan->period = chan->basePeriod;
         chan->flags |= 8;
       }
-      chan->flags |= 1;
-      chan->periodDelta = 0;
-      chan->flags |= 1;
-      chan->flags |= 2;
+      {
+        struct F { unsigned char freq : 1, volume : 1, pan : 1, trigger : 1, rest : 4; };
+        ((F *) &chan->flags)->freq = 1;
+        chan->periodDelta = 0;
+        ((F *) &chan->flags)->volume = 1;
+      }
     }
     if (note->instrument)
     {
