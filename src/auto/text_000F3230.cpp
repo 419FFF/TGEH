@@ -1,7 +1,10 @@
 /* 7 functions from 0x000F3230 to 0x000F41D8, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#ifndef ENT_F3890
+#define ENT_F3890
 struct Ent_F3890 { char pad[0x10]; unsigned short w; char pad2[6]; };
+#endif
 
 undefined4 func_000F3230(void)
 {
@@ -111,27 +114,23 @@ void func_000F36C0(void)
     extern int D_00324668, D_00324694, D_003246D4, D_003246FC, D_003246D8, D_003246A8, D_003246AC, D_003246B0;
     extern char D_00324614, D_001D52B0, D_001D5298;
     int func_00103210(char *); int sound_play(...); int func_000F33C0(...); int func_000EDF00(...);
-    int func_00110330(...); int func_000EFB20(...);
-    short sVar1;
-    int iVar2;
-    int one = 1;
+    void func_00110330(int, bool); int func_000EFB20(...);
 
     if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313AC4 * 0x18) == -1) {
         sound_play(func_00103210(&D_001D52B0), 0);
         D_00324668 = D_00324694;
         D_00324694 = 0xf;
-        D_00324614 = one;
+        D_00324614 = 1;
         D_003246D4 = 0x3f800000;
         func_000F33C0();
         func_000EDF00();
     }
-    iVar2 = *(int *)(D_00307D08 + 0x10);
-    if (*(short *)(iVar2 + 0x10 + D_00313ABC * 0x18) != 0) {
+    if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313ABC * 0x18) != 0) {
         sound_play(func_00103210(&D_001D5298), 0);
         if (D_003246FC == 0) {
             func_000F33C0();
-            D_00324694 = one;
-        } else if (D_003246FC == one) {
+            D_00324694 = 1;
+        } else if (D_003246FC == 1) {
             D_00324668 = 2;
             D_003246D8 = 0xc;
             D_00324694 = 0xd;
@@ -141,27 +140,25 @@ void func_000F36C0(void)
             D_00324694 = 0;
             func_000EFB20();
         }
-    } else {
-        if ((*(short *)(iVar2 + 0x10 + D_00313A6C * 0x18) == 0) &&
-            (sVar1 = *(short *)(iVar2 + 0x10 + D_00313A64 * 0x18), sVar1 != one)) {
-            if ((*(short *)(iVar2 + 0x10 + D_00313A80 * 0x18) == 0) && (sVar1 != -1)) {
-                return;
-            }
-            D_003246FC = D_003246FC + 1;
-            if (2 < D_003246FC) {
-                D_003246FC = 0;
-            }
-        } else {
-            D_003246FC = D_003246FC - 1;
-            if (D_003246FC < 0) {
-                D_003246FC = 2;
-            }
-        }
-        sound_play(func_00103210(&D_001D52B0), 0);
-        func_00110330(D_003246A8, D_003246FC == 0);
-        func_00110330(D_003246AC, D_003246FC == one);
-        func_00110330(D_003246B0, D_003246FC == 2);
+        return;
     }
+    if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313A6C * 0x18) != 0 ||
+        *(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313A64 * 0x18) == 1) {
+        D_003246FC--;
+        if (D_003246FC < 0)
+            D_003246FC = 2;
+    } else if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313A80 * 0x18) != 0 ||
+               *(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313A64 * 0x18) == -1) {
+        D_003246FC++;
+        if (D_003246FC > 2)
+            D_003246FC = 0;
+    } else {
+        return;
+    }
+    sound_play(func_00103210(&D_001D52B0), 0);
+    func_00110330(D_003246A8, D_003246FC == 0);
+    func_00110330(D_003246AC, D_003246FC == 1);
+    func_00110330(D_003246B0, D_003246FC == 2);
 }
 
 extern int D_003246F4, D_003246CC, D_003246E8, D_003246D0, D_001E59A4;
