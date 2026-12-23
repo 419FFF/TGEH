@@ -4,6 +4,8 @@
 struct PV3 { float x, y, z; };
 struct PObj { int u0; PV3 *a; int u8; PV3 *b; int u10; float (*c)[4]; int u18; float (*d)[2]; int u20; float *e; };
 
+static int *D_00307C0C;
+
 void func_00096090(void)
 {
   extern int *D_00307C0C;
