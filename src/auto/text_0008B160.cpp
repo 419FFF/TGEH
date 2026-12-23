@@ -464,8 +464,66 @@ void func_0008BD80(void)
   return;
 }
 
-#pragma optimize("y", off)
-void func_0008BDC0(int p,int q){int func_00110420(...);int func_00110480(...);int func_0012F120(...);int func_0010FF70(...);int func_0011E3A0(...);int func_0011DED0(...);int func_00115100(...);int func_00115170(...);extern char D_002FE020,D_002FE02C,D_001D6EFC;extern unsigned int D_002FE018,D_002FE024;extern int D_002FE01C,D_002FE028,D_0030809C,g_player,D_003080B0,D_00307D00,D_00307CFC;extern float D_001D35F8,D_001D6E28,D_001D411C;char buf[52];float f;switch(p){case 0:if(!D_002FE020){func_00110420(D_0030809C,D_002FE018);func_00110480(*(int*)(g_player+44),D_002FE018,8);func_0012F120(buf);f=(float)q;func_0010FF70(D_002FE018,buf);func_0011E3A0(D_002FE01C,1);func_0011DED0(D_002FE01C);D_002FE020=1;}break;case 1:if(!D_002FE020){func_00110420(D_0030809C,D_002FE018);func_00110480(*(int*)(g_player+44),D_002FE018,8);func_0012F120(buf);f=(float)q;func_0010FF70(D_002FE018,buf);func_0011E3A0(D_002FE01C,0);func_0011DED0(D_002FE01C);D_002FE020=1;}break;case 2:if(!D_002FE02C){func_00110480(*(int*)(g_player+44),D_002FE024,8);q=func_00115100(*(int*)(g_player+152),&D_001D6EFC);func_00115170(*(int*)(g_player+152),q,(float*)buf);if(g_player==D_003080B0)f+=D_001D35F8;else if(g_player==D_00307D00)f+=D_001D6E28;else if(g_player==D_00307CFC)f+=D_001D411C;func_0010FF70(D_002FE024,buf);func_0011DED0(D_002FE028);D_002FE02C=1;}break;}}
+#pragma optimize("y", on)
+void func_0008BDC0(int mode, float height)
+{
+  int func_00110420(...);
+  int func_00110480(...);
+  int func_0012F120(...);
+  int func_0010FF70(...);
+  int func_0011E3A0(...);
+  int func_0011DED0(...);
+  int func_00115100(...);
+  int func_00115170(...);
+  extern char D_002FE020, D_002FE02C, D_001D6EFC;
+  extern unsigned int D_002FE018, D_002FE024;
+  extern int D_002FE01C, D_002FE028, D_0030809C, g_player, D_003080B0, D_00307D00, D_00307CFC;
+  __declspec(align(16)) float m[4][4];
+
+  switch (mode) {
+  case 0:
+    if (!D_002FE020) {
+      func_00110420(D_0030809C, D_002FE018);
+      func_00110480(*(int *)(g_player + 0x2c), D_002FE018, 8);
+      func_0012F120(m);
+      m[3][1] = height;
+      func_0010FF70(D_002FE018, m);
+      func_0011E3A0(D_002FE01C, 1);
+      func_0011DED0(D_002FE01C);
+      D_002FE020 = 1;
+    }
+    break;
+  case 1:
+    if (!D_002FE020) {
+      func_00110420(D_0030809C, D_002FE018);
+      func_00110480(*(int *)(g_player + 0x2c), D_002FE018, 8);
+      func_0012F120(m);
+      m[3][1] = height;
+      func_0010FF70(D_002FE018, m);
+      func_0011E3A0(D_002FE01C, 0);
+      func_0011DED0(D_002FE01C);
+      D_002FE020 = 1;
+    }
+    break;
+  case 2:
+    if (!D_002FE02C) {
+      int bone;
+      func_00110480(*(int *)(g_player + 0x2c), D_002FE024, 8);
+      bone = func_00115100(*(int *)(g_player + 0x98), &D_001D6EFC);
+      func_00115170(*(int *)(g_player + 0x98), bone, m);
+      if (g_player == D_003080B0)
+        m[3][1] += 50.0f;
+      else if (g_player == D_00307D00)
+        m[3][1] += 35.0f;
+      else if (g_player == D_00307CFC)
+        m[3][1] += 15.0f;
+      func_0010FF70(D_002FE024, m);
+      func_0011DED0(D_002FE028);
+      D_002FE02C = 1;
+    }
+    break;
+  }
+}
 #pragma optimize("", on)
 void func_0008BFB0(int param_1)
 {
