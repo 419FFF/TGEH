@@ -748,19 +748,19 @@
           unsigned int t;
           Obj_000B0F10* obj;
           int r;
+                    void* buf;
+          int flag;
+          Obj_0011BF40* res;
+          char name[0x40];
+          int arr[0x40];
           int out;
-        void* buf;
-        int flag;
-        Obj_0011BF40* res;
-        char name[0x40];
-        int arr[0x40];
-        t = func_0013B380(D_00313B00);
-        D_00313B88 = D_00313DAC;
-        OPEN_UNIT(obj, r)
-        if (r != 0) {
-            UNIT_ERROR(r)
-        } else {
-            r = func_000B0F40(obj, &out);
+          t = func_0013B380(D_00313B00);
+          D_00313B88 = D_00313DAC;
+          OPEN_UNIT(obj, r)
+          if (r != 0) {
+              UNIT_ERROR(r)
+          } else {
+              r = func_000B0F40(obj, &out);
             if (r != 0) {
                 UNIT_ERROR(r)
             } else if (out != 0) {
