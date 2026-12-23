@@ -205,7 +205,24 @@ void func_00093CA0(int p)
     func_000688D0();
 }
 
-void _func_00093D80(void){extern volatile float _D_001E45FC,_D_001D27B8,_D_0032923C,_D_001D27D4,_D_00306E74,_D_001D557C;extern int _D_00306E78;int _func_001313C0(...);if(_D_001E45FC>=_D_001D27B8){float x=_D_0032923C-_D_001E45FC;_D_001E45FC=_D_0032923C;_D_00306E74=x*_D_001D27D4+_D_00306E74;if(_D_00306E74>=_D_001D557C)_D_00306E74-=_D_001D557C;}else _D_001E45FC=_D_0032923C;_D_00306E78=_func_001313C0(_D_00306E74);}
+void _func_00093D80(void)
+{
+    extern float D_001E45FC, D_0032923C, D_00306E74;
+    extern int D_00306E78;
+    int func_001313C0(float);
+
+    if (D_001E45FC >= 0.0f) {
+        float dt = D_0032923C - D_001E45FC;
+        D_001E45FC = D_0032923C;
+        D_00306E74 += dt * 6.0f;
+        if (D_00306E74 >= 256.0f) {
+            D_00306E74 -= 256.0f;
+        }
+    } else {
+        D_001E45FC = D_0032923C;
+    }
+    D_00306E78 = func_001313C0(D_00306E74);
+}
 
 #pragma optimize("y", on)
 void func_00093E00(int param_1)
