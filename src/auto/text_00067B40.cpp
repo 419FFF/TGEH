@@ -118,12 +118,12 @@ void func_00067E60(int p, int i)
   if (D_002F7EF8)
   {
     if (i == 0)
-      *(float *)(p + 0x1c) = D_00324D04 * *(float *)(p + 4) * D_00324D14 * D_00324D30;
+      *(float *)(p + 0x1c) = D_00324D30 * D_00324D14 * *(float *)(p + 4) * D_00324D04;
     else
-      *volume = (D_001D27B0 - D_00324D30) * *(float *)(p + 4) * D_00324D04 * D_00324D14;
+      *volume = (D_001D27B0 - D_00324D30) * D_00324D14 * *(float *)(p + 4) * D_00324D04;
   }
   else
-    *volume = D_00324D04 * *(float *)(p + 4) * D_00324D14;
+    *volume = D_00324D14 * *(float *)(p + 4) * D_00324D04;
   func_00139460(h, *(int *)(p + 0x1c + i * 4));
   *(float *)(p + 0x24 + i * 4) = (float)func_00139440(*(int *)(p + 0x14 + i * 4));
 }
