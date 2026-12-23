@@ -19,7 +19,7 @@ void func_00058610(int edi)
   void func_0007C3F0(float, int, int, int);
   int func_000A1F50(int);
   void __fastcall func_0001E500(int);
-  void anim_play(int, int, int, int, int, int);
+  void func_000A22B0(int, int, int, int, int, int);
   void func_00056C00(int, int);
   void func_0004F310(int, int);
   void func_0007C4C0(int);
@@ -45,7 +45,7 @@ void func_00058610(int edi)
       *esi = 0;
       func_0006B5A0(edi, (int)&D_001D3CC4);
       p = (int *)esi[0x15];
-      anim_play(edi + 0x64, 2, p[0], p[1], p[2], 0);
+      func_000A22B0(edi + 0x64, 2, p[0], p[1], p[2], 0);
     } else {
       if (*(char *)(edi + 0x174) != 0) {
         func_0004F310(edi, (int)(esi + 1));
@@ -406,7 +406,19 @@ void func_00059260(char *a, int *b)
 }
 
 #pragma optimize("t", on)
-void func_00059320(int a,float t,int c){extern float D_001D27B0;void func_000139C0(void*, int);struct P2{int x,y;};float*p=(float*)a;int*q=(int*)c;if(t<D_001D27B0){}else t=1.0f;float*f=(float*)q;f[6]=((double)p[12]-p[10])*t+p[10];f[7]=((double)p[13]-p[11])*t+p[11];P2*r=(P2*)(q+3);t=p[28]+(double)t*(double)p[17];*r=*(P2*)(p+1);func_000139C0(r,*(int*)&t);}
+void func_00059320(float *p, float t, float *q)
+{
+    void func_000139C0(float *, int);
+    if (t >= 1.0f)
+        t = 1.0f;
+    float *r = q + 3;
+    q[6] = (p[12] - p[10]) * t + p[10];
+    q[7] = (p[13] - p[11]) * t + p[11];
+    t = t * p[17] + p[28];
+    r[0] = p[1];
+    q[4] = p[2];
+    func_000139C0(r, *(int *)&t);
+}
 #pragma optimize("", on)
 void func_00059390(char *param_1, float *param_2)
 {
