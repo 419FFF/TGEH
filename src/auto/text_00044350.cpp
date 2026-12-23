@@ -380,7 +380,46 @@ static __forceinline void release_actor(int obj)
   }
 }
 
-void func_00044BC0(int obj) { release_actor<2>(obj); }
+void func_00044BC0(int obj)
+{
+  int func_00047040(...);
+  int func_000487A0(...);
+  int func_00116FB0(...);
+  int func_000128D0(...);
+  extern int D_00307D10;
+  int state;
+  int other;
+  int mine;
+  int i;
+
+  state = *(int *)(obj + 0x110);
+  if (*(int *)(state + 0x258) != 0) {
+    other = *(int *)(*(int *)(state + 0x258) + 0x110);
+    *(int *)(other + 0x25c) = 0;
+    *(int *)(other + 0x714) = 0;
+    *(int *)(other + 0x710) = 0;
+    *(int *)(state + 0x258) = 0;
+    func_00047040(*(int *)(state + 0x6c));
+  }
+  if (*(int *)(state + 0x25c) != 0) {
+    mine = *(int *)(obj + 0x110);
+    other = *(int *)(*(int *)(state + 0x25c) + 0x110);
+    *(int *)(mine + 0x25c) = 0;
+    *(int *)(mine + 0x714) = 0;
+    *(int *)(mine + 0x710) = 0;
+    *(int *)(other + 0x258) = 0;
+    func_00047040(*(int *)(other + 0x6c));
+  }
+  func_000487A0(D_00307D10, *(int *)(state + 0x6c));
+  func_00116FB0(state);
+  func_000128D0(obj);
+  for (i = 0; i < 3; i++) {
+    if (D_002EEAE4[i] == obj) {
+      D_002EEAE4[i] = D_002EEAE4[--D_002EEAE0];
+      return;
+    }
+  }
+}
 
 void __cdecl func_00044C90(int p, float *v)
 {
