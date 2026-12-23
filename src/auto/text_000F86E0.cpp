@@ -479,80 +479,57 @@ void func_000F93A0(int a,int b) {
 
 void func_000F9440(int param_1)
 {
-  extern unsigned int D_00324AF8, D_00324968[], D_003268B0;
+  struct Node { int object; char pad4[2]; unsigned char flags; char pad7[5]; Node *next; };
+  extern unsigned int D_00324AF8;
+  extern Group *D_00324968[];
+  extern unsigned int D_003268B0;
   int func_000F9330(...);
   int func_000F7DE0(...);
   int func_000F7E60(...);
   int func_000F7F10(...);
   int func_00116A90(...);
-  unsigned int z = 0;
-  int *piVar9;
-  unsigned int i, j, k;
-  int cnt;
-  D_00324AF8 = z;
-  piVar9 = *(int **)(param_1 + 0x28);
-  if (piVar9 != (int *)z) {
-    do {
-      if ((*(unsigned char *)(*piVar9 + 0x20) & 8) != 0) func_000F9330(*piVar9);
-      piVar9 = (int *)piVar9[3];
-    } while (piVar9 != (int *)z);
+  Node *node;
+
+  D_00324AF8 = 0;
+  node = *(Node **)(param_1 + 0x28);
+  if (node) {
+    for (; node; node = node->next) {
+      if (*(unsigned char *)(node->object + 0x20) & 8)
+        func_000F9330(node->object);
+    }
   } else {
     func_000F9330(param_1);
   }
-  i = 0;
-  if (D_00324AF8 > z) {
+  for (unsigned int g = 0; g < D_00324AF8; g++)
+    func_000F7DE0(D_00324968[g]);
+  unsigned int i;
+  for (i = 0; i < D_00324AF8; i++) {
+    bool swapped;
+    func_000F7E60(D_00324968[i], D_00324968[i]->root, 0);
     do {
-      func_000F7DE0(D_00324968[i]);
-      i++;
-    } while (i < D_00324AF8);
-  }
-  k = z;
-  if (D_00324AF8 > z) {
-    unsigned int *q = D_00324968;
-    do {
-      bool swapped;
-      int off, b;
-      func_000F7E60(*q, *(int *)(*q + 0xe0), 0);
-      do {
-        b = *q;
-        j = 1;
-        swapped = false;
-        if (*(unsigned int *)(b + 0xe4) <= j) break;
-        off = 0xf0;
-        do {
-          if (*(unsigned int *)(off + 4 + *q) < *(unsigned int *)(off - 4 + *q)) {
-            int a0 = *(int *)(off - 8 + b);
-            int a1 = *(int *)(off - 4 + b);
-            *(int *)(off - 8 + b) = *(int *)(off + b);
-            *(int *)(off - 4 + b) = *(int *)(off + 4 + b);
-            b = *q;
-            *(int *)(off + b) = a0;
-            *(int *)(off + 4 + b) = a1;
-            swapped = true;
-          }
-          b = *q;
-          j++;
-          off += 8;
-        } while (j < *(unsigned int *)(b + 0xe4));
-      } while (swapped);
-      k++;
-      q++;
-    } while (k < D_00324AF8);
-  }
-  i = 0;
-  if (D_00324AF8 > 0) {
-    do {
-      int node;
-      cnt = (*(unsigned char *)(*(int *)(D_00324968[i] + 0xe0) + 0x22) == D_003268B0);
-      for (node = *(int *)(*(int *)(D_00324968[i] + 0xe0) + 0x28); node != 0; node = *(int *)(node + 0xc)) {
-        if ((*(unsigned char *)(node + 6) & 8) == 0)
-          cnt = func_000F7F10(*(int *)node, 0, cnt);
+      swapped = false;
+      for (unsigned int j = 1; j < D_00324968[i]->count; j++) {
+        if (D_00324968[i]->pairs[j - 1].key > D_00324968[i]->pairs[j].key) {
+          GroupPair pair = D_00324968[i]->pairs[j - 1];
+          D_00324968[i]->pairs[j - 1] = D_00324968[i]->pairs[j];
+          D_00324968[i]->pairs[j] = pair;
+          swapped = true;
+        }
       }
-      *(int *)(D_00324968[i] + 0x27c) = cnt;
-      *(int *)(D_00324968[i] + 0x280) = func_00116A90(*(int *)(D_00324968[i] + 0x27c) * 0x18, 1, 1);
-      func_000F7F10(*(int *)(D_00324968[i] + 0xe0), D_00324968[i], 0);
-      i++;
-    } while (i < D_00324AF8);
+    } while (swapped);
+  }
+  for (i = 0; i < D_00324AF8; i++) {
+    int root = D_00324968[i]->root;
+    int total = 0;
+    if (*(unsigned char *)(root + 0x22) == D_003268B0)
+      total = 1;
+    for (node = *(Node **)(root + 0x28); node; node = node->next) {
+      if (!(node->flags & 8))
+        total = func_000F7F10(node->object, 0, total);
+    }
+    D_00324968[i]->total = total;
+    D_00324968[i]->buffer = func_00116A90(D_00324968[i]->total * 0x18, 1, 1);
+    func_000F7F10(D_00324968[i]->root, D_00324968[i], 0);
   }
 }
 
