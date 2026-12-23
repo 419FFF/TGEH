@@ -410,6 +410,22 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
             chan->basePeriod = -(((chan->realNote - 120) << 6) + smp->finetune / 2);
           else if (P == 39)
             chan->basePeriod = 0x1e00 - (chan->realNote << 6) - (smp->finetune >> 1);
+          else if (P == 40)
+            chan->basePeriod = 0x1e00 - (int) (chan->realNote * 64u) - smp->finetune / 2;
+          else if (P == 41)
+            chan->basePeriod = 0x1e00 - (short) (chan->realNote * 64) - smp->finetune / 2;
+          else if (P == 42)
+            chan->basePeriod = 0x1e00 - (unsigned short) (chan->realNote * 64) - smp->finetune / 2;
+          else if (P == 43)
+            chan->basePeriod = 0x1e00 - chan->realNote * 64 - (short) (smp->finetune / 2);
+          else if (P == 44)
+            chan->basePeriod = 0x1e00 - chan->realNote * 64 - (signed char) (smp->finetune / 2);
+          else if (P == 45)
+            chan->basePeriod = 0x1e00 - (((int) chan->realNote << 8) >> 2) - smp->finetune / 2;
+          else if (P == 46)
+            chan->basePeriod = 0x1e00 - (chan->realNote << 6) + -(smp->finetune / 2);
+          else if (P == 47)
+            chan->basePeriod = 0x1e00 - (chan->realNote << 6) + smp->finetune / -2;
           else if (P == 17)
             chan->basePeriod = (int) &((XmRowList *) 0x1e00)[-chan->realNote * 8 - smp->finetune / 16];
         }
