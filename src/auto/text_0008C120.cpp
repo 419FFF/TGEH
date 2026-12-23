@@ -93,7 +93,7 @@ void func_0008C290(void) {
   func_0011B990(*(int *)(D_002FE0C0+i*0x60+0x5c));
  }
  func_00116FB0(D_002FE0C0);
- int *node=D_002FE0C4;
+ int *node=(int *)(int)D_002FE0C4;
  while(node) {
   func_0008C120(*node);
   int *cur=node;
