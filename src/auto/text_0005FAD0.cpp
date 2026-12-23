@@ -14,29 +14,26 @@ int func_00110060(int,void *);
 unsigned char func_000604D0(void *,void *);
 void func_0005F310(int);
 #define U(x) (*(unsigned int *)&(x))
-#pragma optimize("yp", on)
+#pragma optimize("y", on)
 char func_0005FAD0(float *p, float *q, float *r) {
     float func_0012E8A0(float*, float*);
-    extern float D_001D27B8; extern float D_001D27B0;
+    float *end = p + 2;
     float a = func_0012E8A0(p, r) - func_0012E8A0(q, r);
-    float b = func_0012E8A0(p + 2, r) - func_0012E8A0(q, r);
-    if (a <= D_001D27B8) {
-        if (b > D_001D27B8) {
-            float t = a / (a - b);
-            float u = D_001D27B0 - t;
-            p[2] = t * p[2] + u * p[0];
-            p[3] = t * p[3] + u * p[1];
-        }
-        return 1;
-    }
-    if (b <= D_001D27B8) {
+    float b = func_0012E8A0(end, r) - func_0012E8A0(q, r);
+    if (a > 0.0f) {
+        if (b > 0.0f)
+            return 0;
+        float t = b / (b - a);
+        float u = 1.0f - t;
+        p[0] = u * end[0] + t * p[0];
+        p[1] = u * end[1] + t * p[1];
+    } else if (b > 0.0f) {
         float t = a / (a - b);
-        float u = D_001D27B0 - t;
-        p[0] = t * p[0] + u * p[2];
-        p[1] = t * p[1] + u * p[3];
-        return 1;
+        float u = 1.0f - t;
+        end[0] = u * p[0] + t * end[0];
+        end[1] = u * p[1] + t * end[1];
     }
-    return 0;
+    return 1;
 }
 #pragma optimize("sy", on)
 unsigned int func_0005FBC0(float *a, unsigned int n)
