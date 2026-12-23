@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 static int D_00306E3C;
+static int D_00306E38;
 struct S91DE0_E { char pad[0x20]; int a; int b; char pad2[0x58-0x28]; };
 struct S91DE0_O { char pad[0x15c]; int n; S91DE0_E *e; };
 struct S91DE0_R { S91DE0_O *o; char pad[0x64]; char f68; char pad2[0x90-0x69]; };
