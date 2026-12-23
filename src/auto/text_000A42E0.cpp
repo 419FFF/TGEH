@@ -361,8 +361,8 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         _func_00133F30(opts);
         f[0] = 0.8f; f[1] = 0.8f; f[2] = 0.4f; f[3] = 1.0f;
         _func_0011E4A0(0,0,640.0f,480.0f,0,0,f,1.0f);
-        func_0014E4A0(0,0,3,0,1.0f,0);
     }
+    func_0014E4A0(0,0,3,0,1.0f,0);
     int shown;
     if (C == 0x40001) {
         if ((param_1 == 1 && hud_idle()) || _D_003080AC == 3) {
@@ -846,5 +846,5 @@ template <int C> static __forceinline void hud_draw(int param_1) {
 
 #pragma optimize("gt", on)
 void _func_000A42E0(int param_1) {
-    hud_draw<0x40007>(param_1);
+    hud_draw<0x40011>(param_1);
 }
