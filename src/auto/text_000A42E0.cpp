@@ -332,7 +332,8 @@ static __forceinline bool hud_idle() {
     return HUD_IDLE && !_func_000A6690();
 }
 
-static __forceinline void hud_draw(int param_1) {
+#define CUT(n) if (C == n) return;
+template <int C> static __forceinline void hud_draw(int param_1) {
     float dt;
     int frame[21];
     float f[4];
