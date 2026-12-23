@@ -472,38 +472,65 @@ struct AnimEntry_00326194 {
     int unk_0x04[5];
 };
 
-float _func_001161D0(int p,int delta) {
- extern float D_001D27B8,D_0032923C,D_001D290C,D_001D27B0;
- extern int D_0000FFFF; extern unsigned char D_00326194;
- int func_001313C0(float);
- int mode=*(int *)(p+0x10); if(mode==0)return *(float *)(p+0x20);
- double value;
- if((double)*(float *)(p+0x24)>(double)D_001D27B8)value=*(float *)(p+0x24);
- else value=(double)D_0032923C-(double)*(float *)(p+0x20);
- value=value*(double)*(float *)(p+0x1c)+delta;
- float saved=(float)value;
- unsigned int end=*(unsigned short *)(p+0x1a);
- if(end==(unsigned int)&D_0000FFFF) {
- int (*callback)(int)=*(int (**)(int))(&D_00326194+**(unsigned short **)(p+12)*24);
- if(callback){end=callback(p);value=saved;}else end=(unsigned int)&D_0000FFFF;
- }
- unsigned int difference=end-*(unsigned short *)(p+0x18);
- float span=(float)difference;
- mode=*(int *)(p+16);
- if(mode==2||mode==5)span=(float)((double)span+(double)D_001D27B0);
- if((double)span>(double)D_001D27B8){
- switch(mode){
- case 4:value=(double)span-value;
- case 1:
- if(value<(double)D_001D27B8)value=D_001D27B8;
- if(value>(double)span)return (double)span+(int)*(unsigned short *)(p+24);
- break;
- case 2:{int k=func_001313C0((float)(value/(double)span));return ((double)saved-(double)k*(double)span)+(int)*(unsigned short *)(p+24);}
- case 3:{float twice=(float)((double)span+(double)span);int k=func_001313C0((float)(value/(double)twice));value=(double)saved-(double)k*(double)twice;if(value>(double)span)return ((double)twice-value)+(int)*(unsigned short *)(p+24);break;}
- case 5:{int k=func_001313C0((float)(value/(double)span));return ((double)span-((double)saved-(double)k*(double)span))+(int)*(unsigned short *)(p+24);}
- }
- }else value=D_001D27B8;
- return value+(int)*(unsigned short *)(p+24);
+float _func_001161D0(int timer, int delta)
+{
+    extern float D_0032923C;
+    extern unsigned char D_00326194;
+    extern int D_0000FFFF;
+    int func_001313C0(float);
+    AnimPlay_001161D0 *p = (AnimPlay_001161D0 *)timer;
+    float t;
+    float range;
+    unsigned int end;
+
+    if (p->mode == 0)
+        return p->startTime;
+
+    t = ((p->time > 0.0f ? p->time : D_0032923C) - p->startTime) * p->speed + delta;
+    end = p->end;
+    if (end == (unsigned int)&D_0000FFFF) {
+        if (((AnimEntry_00326194 *)&D_00326194)[*p->anim].getEnd)
+            end = ((AnimEntry_00326194 *)&D_00326194)[*p->anim].getEnd(p);
+        else
+            end = (unsigned int)&D_0000FFFF;
+    }
+    range = (float)(end - p->start);
+    if (p->mode == 2 || p->mode == 5)
+        range += 1.0f;
+
+    if (range > 0.0f) {
+        switch (p->mode) {
+        case 1:
+            if (t < 0.0f)
+                t = 0.0f;
+            if (t > range)
+                t = range;
+            break;
+        case 2:
+            t = t - func_001313C0(t / range) * range;
+            break;
+        case 3: {
+            float twice = range + range;
+            t = t - func_001313C0(t / twice) * twice;
+            if (t > range)
+                t = twice - t;
+            break;
+        }
+        case 4:
+            t = range - t;
+            if (t < 0.0f)
+                t = 0.0f;
+            if (t > range)
+                t = range;
+            break;
+        case 5:
+            t = range - (t - func_001313C0(t / range) * range);
+            break;
+        }
+    } else {
+        t = 0.0f;
+    }
+    return t + p->start;
 }
 
 extern unsigned char _D_00326194;
