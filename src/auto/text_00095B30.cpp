@@ -59,6 +59,7 @@ void func_00095C80(void) {
     func_00131230();
 }
 
+static int *D_00307C0C;
 extern "C" double __cdecl fabs(double);
 static __declspec(noinline) int _func_00095C90(float *p)
 {
