@@ -1,3 +1,4 @@
+#ifndef SHAPE
   Matrix view, transform, temp, world;
   QuadVertex2 quad2[4];
   int texture[5];
