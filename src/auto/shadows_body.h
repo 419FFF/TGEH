@@ -546,7 +546,9 @@
 #endif
     int sample;
 #if B(27)
-#if B(0)
+#if B(0) && B(28)
+    Vector2 offset;
+#elif B(0)
     Vector3 offset;
 #else
     int previous, flags;
