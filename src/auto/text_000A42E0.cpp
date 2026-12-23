@@ -663,6 +663,7 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
             }
         }
     }
+    if (CUT(9)) return;
     switch (timer.state) {
     case 1:
         if (!_D_00311680 && !D_002EB02E) {
