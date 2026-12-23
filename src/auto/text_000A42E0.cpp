@@ -502,9 +502,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         float scale = wave*0.2f;
         timer.item.mtx[0] = scale + D_001D37AC;
         timer.item.mtx[5] = D_001D37AC - scale;
-        if (C == 34) timer.item.mtx[10] = scale + D_001D37AC;
-        else if (C == 35) timer.item.mtx[0] = timer.item.mtx[10] = scale + D_001D37AC;
-        else timer.item.mtx[10] = timer.item.mtx[0];
+        timer.item.mtx[10] = timer.item.mtx[0];
         HUD_DRAW(timer.item, timer.item.x - timer.offset)
         HUD_FONT(1)
         func_00120E50(timer.item.x+D_001D2E24-timer.offset-D_001D31C8,timer.item.y+D_001D313C);
