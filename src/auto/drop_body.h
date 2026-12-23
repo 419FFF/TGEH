@@ -1,3 +1,30 @@
+#ifdef BASE2
+#define AXIS 3
+#define DMG 4
+#ifndef LANDCODE
+#define LANDCODE COPY_VEC3(q + 0x13c, &v);
+#endif
+#ifndef ROWCODE
+#define ROWCODE COPY_VEC3(q + 0x148, &m.row[1]); *(int *)q = 5;
+#endif
+#ifndef LOCALS
+#define LOCALS DropTris tris; DropVec4 v, a; int cell[2];
+#define CASE0DECL DropMatrix m, playerMatrix; DropVec4 b;
+#define RAYDECL DropMatrix m; ALIGNED DropVec4 rayFrom; ALIGNED DropVec4 rayTo;
+#define LOCALS2 DropMatrix m; DropVec4 offset; DropMatrix swing; DropVec3 up; ALIGNED DropVec4 axis;
+#define CASE3DECL DropMatrix m;
+#define CASE4DECL DropMatrix m; DropVec4 v;
+#endif
+#define MSGDECL ALIGNED DropMessage msg; DropVec4 b;
+#define MSGDECL6 ALIGNED DropMessage msg;
+#ifndef RAYSET
+#define RAYSET to.y = *(float *)(q + 0x30c) - 50.0f; from = m.row[3]; to.x = m.row[3].x; to.z = m.row[3].z; to.w = m.row[3].w;
+#endif
+#define RAYCODE ALIGNED DropVec4 from; ALIGNED DropVec4 to; RAYSET
+#define rayTo from
+#define rayFrom to
+#define ZERO 1
+#endif
 #ifdef BASE
 #define LOCALS DropTris tris; DropMatrix m; DropVec4 v, a; int cell[2]; char *damage;
 #define CASE0DECL DropMatrix playerMatrix; DropVec4 b;
