@@ -74,7 +74,67 @@ void _func_0004CF70(int p) { extern float _func_00131760(void); float v=_func_00
 
 void _func_0004CF90(int p) { extern void _func_001100A0(int,void*); extern void _func_0012F120(void*); extern float _func_00131230(float); extern void _func_001105E0(int,void*,int); int *obj; __declspec(align(16)) float m[16]; float x=*(float*)(p+0x110)+0.001f; *(float*)(p+0x110)=x; if(x>1.0f) *(float*)(p+0x110)=x-1.0f; _func_001100A0(*(int*)(p+0x2c),&obj); _func_0012F120(m); m[0]=1.0f; m[5]=_func_00131230(*(float*)(p+0x110)*6.28318024f)*0.5f+1.0f; m[10]=1.0f; m[12]=*(float*)((char*)obj+0x30); m[13]=*(float*)((char*)obj+0x34); m[14]=*(float*)((char*)obj+0x38); _func_001105E0(*(int*)(p+0x2c),m,0); }
 
-void func_0004D050(int p){int func_00116A90(...),func_00048720(...),object_get_property(...),func_0009CC90(...),func_00110060(...),func_0012F7A0(...);float func_0012EA60(...),func_00047510(...);extern int D_00307D10;extern char D_001D4FFC,D_001D2ACC,D_001D2AC0,D_001D4FF0,D_001D4FD8,D_001D4FC0,D_001D4FA8,D_001D4F90,D_001D2940,D_001D3830;int i=func_00116A90(0x5c,1,1);*(int *)(p+0x110)=i;*(int *)(i+0x3c)=func_00048720(D_00307D10,0x1f,*(int *)(p+0x134),p);*(int *)(i+8)=object_get_property(p,&D_001D4FFC,0);*(int *)(i+4)=object_get_property(p,&D_001D2ACC,0);*(int *)(i+0xc)=object_get_property(p,&D_001D2AC0,0);*(int *)(i+0x10)=object_get_property(p,&D_001D4FF0,0);*(int *)(i+0x18)=object_get_property(p,&D_001D4FD8,0);*(int *)(i+0x1c)=object_get_property(p,&D_001D4FC0,0);*(int *)(i+0x14)=object_get_property(p,&D_001D4FA8,0);*(int *)(i+0x20)=object_get_property(p,&D_001D4F90,0);int q=func_0009CC90(p,&D_001D2940);int *base=(int *)(q+0x54);*(int *)(i+0x30)=base[0];*(int *)(i+0x34)=base[1];*(int *)(i+0x38)=base[2];int *r=(int *)object_get_property(p,&D_001D2940,0);if(r){*(int *)(i+0x30)=r[0];*(int *)(i+0x34)=r[1];*(int *)(i+0x38)=r[2];}*(int *)(i+0x24)=object_get_property(p,&D_001D3830,0);__declspec(align(16)) char xyz[0x64];func_00110060(*(int *)(p+0x2c),xyz);int x=*(int *)(p+0xe8),z=*(int *)(p+0xf0),y=0;func_0012F7A0(&x,xyz);*(int *)(i+0x40)=x;*(int *)(i+0x44)=y;*(int *)(i+0x48)=z;int a=*(int *)(p+0x6c),b=*(int *)(p+0x74),c=0;func_0012EA60(&a);*(float *)(i+0x4c)=func_00047510(a,b);*(int *)(i+0x50)=0;*(int *)(i+0x54)=0x3f800000;*(int *)(i+0x58)=0;}
+void func_0004D050(int param_1)
+{
+  int func_00116A90(...);
+  int func_00048720(...);
+  extern int D_00307D10;
+  int object_get_property(...);
+  extern char D_001D4FFC, D_001D2ACC, D_001D2AC0, D_001D4FF0, D_001D4FD8, D_001D4FC0, D_001D4FA8, D_001D4F90, D_001D2940, D_001D3830;
+  int func_0009CC90(...);
+  int func_00110060(...);
+  int func_0012F7A0(...);
+  float func_0012EA60(...);
+  float func_00047510(float, float);
+  struct Vec { float x, y, z; };
+  __declspec(align(16)) struct Matrix { float m[4][4]; };
+  struct Placement { Vec pos; Matrix matrix; };
+  Placement place;
+  Vec facing;
+  int *params = (int *)(param_1 + 0x130);
+  Vec *pos = (Vec *)(param_1 + 0xe8);
+  int *p;
+  float *q;
+
+  p = (int *)func_00116A90(0x5c, 1, 1);
+  *(int **)(param_1 + 0x110) = p;
+  p[0xf] = func_00048720(D_00307D10, 0x1f, params[1], param_1);
+  p[2] = object_get_property(param_1, &D_001D4FFC, 0);
+  p[1] = object_get_property(param_1, &D_001D2ACC, 0);
+  p[3] = object_get_property(param_1, &D_001D2AC0, 0);
+  p[4] = object_get_property(param_1, &D_001D4FF0, 0);
+  p[6] = object_get_property(param_1, &D_001D4FD8, 0);
+  p[7] = object_get_property(param_1, &D_001D4FC0, 0);
+  p[5] = object_get_property(param_1, &D_001D4FA8, 0);
+  p[8] = object_get_property(param_1, &D_001D4F90, 0);
+  q = (float *)(func_0009CC90(param_1, &D_001D2940) + 0x54);
+  ((float *)p)[0xc] = q[0];
+  ((float *)p)[0xd] = q[1];
+  ((float *)p)[0xe] = q[2];
+  q = (float *)object_get_property(param_1, &D_001D2940, 0);
+  if (q != 0) {
+    ((float *)p)[0xc] = q[0];
+    ((float *)p)[0xd] = q[1];
+    ((float *)p)[0xe] = q[2];
+  }
+  p[9] = object_get_property(param_1, &D_001D3830, 0);
+  func_00110060(*(int *)(param_1 + 0x2c), &place.matrix);
+  place.pos.x = pos->x;
+  place.pos.z = pos->z;
+  place.pos.y = 0.0f;
+  func_0012F7A0(&place.pos, &place.matrix);
+  ((float *)p)[0x10] = place.pos.x;
+  ((float *)p)[0x11] = place.pos.y;
+  ((float *)p)[0x12] = place.pos.z;
+  facing.x = place.matrix.m[2][0];
+  facing.z = place.matrix.m[2][2];
+  facing.y = 0.0f;
+  func_0012EA60(&facing);
+  ((float *)p)[0x13] = func_00047510(facing.x, facing.z);
+  ((float *)p)[0x14] = 0.0f;
+  ((float *)p)[0x15] = 1.0f;
+  ((float *)p)[0x16] = 0.0f;
+}
 
 extern int _func_00045CC0(int, int);
 extern int _func_00045D00(int, int);
