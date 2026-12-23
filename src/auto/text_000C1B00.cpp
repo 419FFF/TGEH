@@ -42,7 +42,7 @@ void func_000C1B00(void)
 void func_000C1BD0(void)
 {
   extern int D_00314ED4, D_00308158, g_player, D_00313B60, D_00314E74;
-  extern float D_001D27FC, D_001D541C, D_001D35FC, D_001D7FA0, D_00314EC8;
+  extern float D_00314EC8;
   extern Vec3_C1BD0 D_00314EE0;
   extern char D_001D9AD4, D_001D9AAC, D_00314EC4;
   int func_0009CBF0(...);
@@ -57,24 +57,28 @@ void func_000C1BD0(void)
   int func_0012ECA0(...);
   int vec3_add_to(...);
   int vec3_scale(...);
-  int iVar2;
-  __declspec(align(16)) float local_20[4];
-  float local_50[12];
-  Vec3_C1BD0 local_60;
-  float local_70[4];
-  float local_90[8];
-  Vec3_C1BD0 local_9c;
+  struct __declspec(align(16)) Matrix {
+    Vec3_C1BD0 right; float w0;
+    Vec3_C1BD0 up; float w1;
+    Vec3_C1BD0 at; float w2;
+    Vec3_C1BD0 pos; float w3;
+  };
+  int target;
+  Matrix bone;
+  Matrix camera;
+  Vec3_C1BD0 offset;
 
   if (D_00314ED4 != 0) {
-    iVar2 = func_0009CBF0(D_00308158, &D_001D9AD4);
-    func_00110060(*(int *)(g_player + 0x2c), local_50);
-    local_20[1] = (double)local_20[1] + D_001D27FC;
-    func_0012F120(local_90);
-    local_60 = **(Vec3_C1BD0 **)(iVar2 + 8);
-    local_60.y = (double)local_60.y + D_001D541C;
-    local_60.x = (double)local_60.x + D_001D35FC;
-    func_00130620(local_90, &local_60, local_20, 0);
-    func_001105E0(D_00313B60, local_90, 0);
+    target = func_0009CBF0(D_00308158, &D_001D9AD4);
+    func_00110060(*(int *)(g_player + 0x2c), &bone);
+    bone.pos.y += 100.0f;
+    func_0012F120(&camera);
+    Vec3_C1BD0 *pos = *(Vec3_C1BD0 **)(target + 8);
+    camera.pos = *pos;
+    camera.pos.y += 150.0f;
+    camera.pos.x += 200.0f;
+    func_00130620(&camera, &camera.pos, &bone.pos, 0);
+    func_001105E0(D_00313B60, &camera, 0);
     if (D_00314ED4 == 1) {
       func_00110000(D_00313B60);
     }
@@ -82,23 +86,23 @@ void func_000C1BD0(void)
     return;
   }
   D_00314E74 = func_0009C590(&D_001D9AAC);
-  func_00110060(*(int *)(D_00314E74 + 0x2c), local_90);
-  func_00115170(*(int *)(D_00314E74 + 0x98), 0, local_50);
-  func_0012F2E0(local_50, local_90);
+  func_00110060(*(int *)(D_00314E74 + 0x2c), &camera);
+  func_00115170(*(int *)(D_00314E74 + 0x98), 0, &bone);
+  func_0012F2E0(&bone, &camera);
   func_0012ECA0(&D_00314EC4, 0x40800000);
-  vec3_add_to(&D_00314EC4, local_20);
-  D_00314EC8 = (double)D_00314EC8 + D_001D35FC;
+  vec3_add_to(&D_00314EC4, &bone.pos);
+  D_00314EC8 += 200.0f;
   func_0012ECA0(&D_00314EC4, 0x3e4ccccd);
-  vec3_scale(&local_9c, local_70, 0xc4480000);
-  vec3_add_to(&local_9c, local_20);
-  local_9c.y = (double)local_9c.y + D_001D7FA0;
+  vec3_scale(&offset, &camera.at, 0xc4480000);
+  vec3_add_to(&offset, &bone.pos);
+  offset.y += 800.0f;
   func_0012ECA0(&D_00314EE0, 0x40800000);
-  vec3_add_to(&D_00314EE0, &local_9c);
+  vec3_add_to(&D_00314EE0, &offset);
   func_0012ECA0(&D_00314EE0, 0x3e4ccccd);
-  func_0012F120(local_90);
-  func_00130620(local_90, &D_00314EE0, &D_00314EC4, 0);
-  local_60 = D_00314EE0;
-  func_001105E0(D_00313B60, local_90, 0);
+  func_0012F120(&camera);
+  func_00130620(&camera, &D_00314EE0, &D_00314EC4, 0);
+  camera.pos = D_00314EE0;
+  func_001105E0(D_00313B60, &camera, 0);
 }
 
 void _func_000C1E00(int param_1) { extern int func_00131310(void); unsigned int v; unsigned int same; do { v = func_00131310() & 3; same = 0; if (*(unsigned int*)(param_1 + 0x2ec) == v) same = 1; if (*(unsigned int*)(param_1 + 0x2f0) == v) same++; } while (same >= 2U); *(unsigned int*)(param_1 + 0x2ec + *(int*)(param_1 + 0x2f4) * 4) = v; *(int*)(param_1 + 0x2f4) = (*(int*)(param_1 + 0x2f4) - 1) & 1; }
