@@ -2,6 +2,11 @@
 #include "common.h"
 #include "ghidra.h"
 
+#define D_002EB5B0 pathNodes
+#define D_002EB5B4 pathNodeCount
+#undef D_002EB5B0
+#undef D_002EB5B4
+
 #pragma optimize("y", on)
 void func_00017A20(int param_1)
 {
@@ -178,87 +183,70 @@ void func_00017FF0(int param_1)
 {
   int func_00116A90(...);
   int object_get_property(...);
-  extern char D_001D2C4C;
   int func_0009CD40(...);
-  extern char D_001D2C3C;
-  extern char D_001D2940;
-  extern char D_001D2878;
   int func_00045A60(...);
   int func_000A1BB0(...);
-  extern char D_001D2C2C;
-  extern char D_001D2C1C;
-  extern char D_001D2C10;
   int func_00131990(...);
-  extern char D_001D29C7;
+  int func_0011B530(...);
+  int func_00116E50(...);
+  int func_00110060(...);
+  float func_00047510(float, float);
+  extern char D_001D2C4C, D_001D2C3C, D_001D2940, D_001D2878, D_001D2C2C, D_001D2C1C, D_001D2C10, D_001D29C7, D_001D2C08, D_001D28FC;
   extern int D_002EB5B0;
   extern int D_002EB5B4;
   extern int D_002EB5B8;
   extern unsigned int D_003104B4;
   extern int D_0030C630[];
-  int func_0011B530(...);
-  extern char D_001D2C08;
-  int func_00116E50(...);
-  extern char D_001D28FC;
-  float func_00047510(float, float);
-  int func_00110060(...);
-  int iVar2;
-  int iVar4;
-  int *puVar5;
-  unsigned int i;
-  __declspec(align(16)) float local_50[16];
-  int *pf;
+  int state;
+  int target;
+  int *position;
+  float *mode;
+  __declspec(align(16)) float matrix[16];
 
-  iVar2 = func_00116A90(0x4c,1,1);
-  i = 0;
-  *(int *)(param_1 + 0x110) = iVar2;
-  *(int *)(iVar2 + 4) = object_get_property(param_1,&D_001D2C4C,i);
-  iVar4 = func_0009CD40(param_1,&D_001D2C3C);
-  if (iVar4 != i) {
-    *(int *)(iVar2 + 0x18) = *(int *)(iVar4 + 0x54);
-    *(int *)(iVar2 + 0x1c) = *(int *)(iVar4 + 0x58);
-    *(int *)(iVar2 + 0x20) = *(int *)(iVar4 + 0x5c);
+  state = func_00116A90(0x4c, 1, 1);
+  *(int *)(param_1 + 0x110) = state;
+  *(int *)(state + 4) = object_get_property(param_1, &D_001D2C4C, 0);
+  target = func_0009CD40(param_1, &D_001D2C3C);
+  if (target) {
+    *(int *)(state + 0x18) = *(int *)(target + 0x54);
+    *(int *)(state + 0x1c) = *(int *)(target + 0x58);
+    *(int *)(state + 0x20) = *(int *)(target + 0x5c);
+  } else {
+    *(float *)(state + 0x18) = 800.0f;
+    *(float *)(state + 0x1c) = 600.0f;
+    *(float *)(state + 0x20) = 200.0f;
   }
-  else {
-    *(int *)(iVar2 + 0x18) = 0x44480000;
-    *(int *)(iVar2 + 0x1c) = 0x44160000;
-    *(int *)(iVar2 + 0x20) = 0x43480000;
+  position = (int *)object_get_property(param_1, &D_001D2940, 0);
+  if (position) {
+    *(int *)(state + 0x18) = position[0];
+    *(int *)(state + 0x1c) = position[1];
+    *(int *)(state + 0x20) = position[2];
   }
-  puVar5 = (int *)object_get_property(param_1,&D_001D2940,i);
-  if ((unsigned int)puVar5 != i) {
-    *(int *)(iVar2 + 0x18) = *puVar5;
-    *(int *)(iVar2 + 0x1c) = puVar5[1];
-    *(int *)(iVar2 + 0x20) = puVar5[2];
-  }
-  pf = (int *)object_get_property(param_1,&D_001D2878,i);
-  if ((unsigned int)pf != i) {
-    *(char *)(iVar2 + 0x48) = (char)(int)(long double)*(float *)pf;
-  }
-  else {
-    *(char *)(iVar2 + 0x48) = 1;
-  }
-  *(int *)(iVar2 + 0x28) = i;
-  func_00110060(*(int *)(param_1 + 0x2c),local_50);
-  *(float *)(iVar2 + 0x2c) = func_00047510(local_50[8], local_50[10]);
+  mode = (float *)object_get_property(param_1, &D_001D2878, 0);
+  if (mode)
+    *(char *)(state + 0x48) = (unsigned int)*mode;
+  else
+    *(char *)(state + 0x48) = 1;
+  *(int *)(state + 0x28) = 0;
+  func_00110060(*(int *)(param_1 + 0x2c), matrix);
+  *(float *)(state + 0x2c) = func_00047510(matrix[8], matrix[10]);
   func_00045A60(param_1);
-  *(int *)(iVar2 + 8) = func_000A1BB0(param_1,&D_001D2C2C);
-  *(int *)(iVar2 + 0x10) = func_000A1BB0(param_1,&D_001D2C1C);
-  *(int *)(iVar2 + 0xc) = func_000A1BB0(param_1,&D_001D2C10);
+  *(int *)(state + 8) = func_000A1BB0(param_1, &D_001D2C2C);
+  *(int *)(state + 0x10) = func_000A1BB0(param_1, &D_001D2C1C);
+  *(int *)(state + 0xc) = func_000A1BB0(param_1, &D_001D2C10);
   func_00131990(&D_001D29C7);
-  if ((D_002EB5B0 == 0) && (D_003104B4 != 0)) {
-    do {
-      iVar4 = D_0030C630[i];
-      if ((iVar4 != 0) &&
-         ((*(char *)(iVar4 + 0x13) == 'L' &&
-          (func_0011B530(*(int *)(iVar4 + 0xc),&D_001D2C08,5) == 0)))) {
-        D_002EB5B0 = func_00116E50(D_002EB5B0,D_002EB5B4 * 4 + 4,1,1);
-        *(int *)(D_002EB5B0 + D_002EB5B4 * 4) = D_0030C630[i];
-        D_002EB5B4 = D_002EB5B4 + 1;
+  if (D_002EB5B0 == 0) {
+    for (unsigned int i = 0; i < D_003104B4; i++) {
+      int entry = D_0030C630[i];
+      if (entry && *(char *)(entry + 0x13) == 'L' && func_0011B530(*(int *)(entry + 0xc), &D_001D2C08, 5) == 0) {
+        D_002EB5B0 = func_00116E50(D_002EB5B0, D_002EB5B4 * 4 + 4, 1, 1);
+        ((int *)D_002EB5B0)[D_002EB5B4] = D_0030C630[i];
+        D_002EB5B4++;
       }
-      i = i + 1;
-    } while (i < D_003104B4);
+    }
   }
-  D_002EB5B8 = D_002EB5B8 + 1;
-  *(int *)(iVar2 + 0x14) = object_get_property(param_1,&D_001D28FC,2);
+  D_002EB5B8++;
+  *(int *)(state + 0x14) = object_get_property(param_1, &D_001D28FC, 2);
 }
 
 undefined4 func_000181C0(void)
