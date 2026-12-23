@@ -559,7 +559,7 @@ static __forceinline void PlayRow(XmModule *mod)
         break;
       case 21:
         if (ins->volType & 1)
-          XmSeekEnvelope(chan, ins, note->param)
+          XmSeekEnvelope(chan, ins, note->param);
         break;
       case 25:
         if (note->param)
