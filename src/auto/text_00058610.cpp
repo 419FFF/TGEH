@@ -1,6 +1,7 @@
 /* 9 functions from 0x00058610 to 0x00059610, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "actor_colour.h"
 struct CurveVec2 { float x,y; };
 static __forceinline CurveVec2 CurveScale(CurveVec2 v, float k) { CurveVec2 r; r.x=(double)k*v.x; r.y=(double)k*v.y; return r; }
 static __forceinline CurveVec2 CurveAdd(CurveVec2 a, CurveVec2 b) { CurveVec2 r; r.x=(double)a.x+b.x; r.y=(double)a.y+b.y; return r; }
@@ -12,32 +13,28 @@ void func_00058610(int edi)
   extern char D_001D2CA0;
   extern float D_001D2F24;
   extern char D_001D3CC4;
-  int func_000A1D10(int, int, int, int, int, int);
-  void __fastcall func_000204F0(int);
+  int func_000A1D10(int, int, int, int, float, float);
   void func_0006B5A0(int, int);
   int func_00115100(int, int);
   void func_0007C3F0(float, int, int, int);
   int func_000A1F50(int);
-  void __fastcall func_0001E500(int);
-  void func_000A22B0(int, int, int, int, int, int);
+  void func_000A22B0(int, int, int, int, int, float);
   void func_00056C00(int, int);
   void func_0004F310(int, int);
   void func_0007C4C0(int);
   int *esi = *(int **)(edi + 0x110);
   unsigned short w;
-  long double fv;
   int *p;
   switch (*esi) {
   case 1:
-    func_000A1D10(esi[0x96], 1, 0, (int)&D_0000FFFF, 0x41c00000, 0);
+    func_000A1D10(esi[0x96], 1, 0, (int)&D_0000FFFF, 24.0f, 0.0f);
     func_000204F0(edi);
     func_0006B5A0(edi, (int)&D_001D5218);
     if (esi[0x97] == -1) {
       esi[0x97] = func_00115100(*(int *)(*(int *)(esi[0x96] + 0x18) + 0x34), (int)&D_001D2CA0);
     }
     w = *(unsigned short *)(*(int *)(*(int *)(esi[0x96] + 0x10)) + 0x1a);
-    fv = (long double)w * (long double)D_001D2F24;
-    func_0007C3F0((float)fv, 0xff00ff00, edi, esi[0x97]);
+    func_0007C3F0(w * D_001D2F24, 0xff00ff00, edi, esi[0x97]);
     *esi = 2;
   case 2:
     if (func_000A1F50(esi[0x96]) == 0) {
@@ -45,7 +42,7 @@ void func_00058610(int edi)
       *esi = 0;
       func_0006B5A0(edi, (int)&D_001D3CC4);
       p = (int *)esi[0x15];
-      func_000A22B0(edi + 0x64, 2, p[0], p[1], p[2], 0);
+      func_000A22B0(edi + 0x64, 2, p[0], p[1], p[2], 0.0f);
     } else {
       if (*(char *)(edi + 0x174) != 0) {
         func_0004F310(edi, (int)(esi + 1));
