@@ -2,6 +2,9 @@
 #include "common.h"
 #include "ghidra.h"
 
+static int D_002EEAE0;
+static int D_002EEAE4[3];
+
 uint func_00044350(int param_1)
 {
   int func_00043A40(...);
