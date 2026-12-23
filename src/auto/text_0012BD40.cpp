@@ -289,19 +289,17 @@ void func_0012BE70(int param_1, int param_2)
 #pragma optimize("y", on)
 /* func_0012BF00 as the original's code reads, not matching yet (func_0012BF00's own body scores
    better but isn't right): plays one row of the module. */
+extern XmInstrument D_003319A0;
+extern XmSample D_00331964;
+void func_0012BB70(XmChannel *, unsigned char);
+void func_0012BA40(XmChannel *, int *, int *, unsigned char, int, XmPoint *, unsigned char, unsigned char, unsigned char, int *, int *, unsigned char *, int *, unsigned char);
+void func_0012B750(XmChannel *);
+void func_001271F0(XmModule *, int);
+void func_0012BCF0(XmChannel *);
+void func_0012B800(XmChannel *, XmInstrument *);
+
 template <int P, int S, int M, int E> static __forceinline void PlayRow(XmModule *mod)
 {
-  extern XmInstrument D_003319A0;
-  extern XmSample D_00331964;
-  void func_0012BE70(int, int);
-  void func_0012BB70(XmChannel *, unsigned char);
-  void func_0012BA40(XmChannel *, int *, int *, unsigned char, int, XmPoint *, unsigned char, unsigned char, unsigned char, int *, int *, unsigned char *, int *, unsigned char);
-  void func_0012B750(XmChannel *);
-  void func_001271F0(XmModule *, int);
-  void func_0012BCF0(XmChannel *);
-  void func_0012B800(XmChannel *, XmInstrument *);
-      void func_0012BD40(char *, int, char *);
-    /* BD40's second argument is the sample, not the channel's index */
     XmNote empty;
   char jumped;
   XmPattern *pattern;
