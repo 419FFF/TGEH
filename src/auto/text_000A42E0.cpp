@@ -333,6 +333,10 @@ static inline void hud_spin_to(float *mtx, float angle) {
 static inline float to_radians(float degrees) {
     return degrees * 0.0174532924f;
 }
+static const float __D_001D2A10 = 0.0174532924f;
+static inline void hud_rotate(float *mtx, float angle) {
+    func_0012FE20(mtx, 0, angle, 0);
+}
 static inline int third(int n) {
     return n / 3;
 }
