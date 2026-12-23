@@ -107,6 +107,41 @@ inline void copy_vec3h(Vec3H *to, const Vec3H *from) { to->x = from->x; to->y = 
 
 inline void set_vec3h(Vec3H *to, float x, float y, float z) { to->x = x; to->y = y; to->z = z; }
 
+extern float D_001E461C, D_001E3A8C;
+float func_00131220(float);
+float func_0012EA00(Vec2H *);
+
+/* steer by the stick, apply drag, and ease the fall speed towards -300 */
+__forceinline void steer_velocity(HeroStateH *state)
+{
+  Vec2H dir;
+  float lengthSq = state->input.x * state->input.x + state->input.z * state->input.z;
+  float accel = func_00131220(lengthSq) * 3.0f;
+  dir.x = state->input.x;
+  dir.y = state->input.z;
+  state->speed += D_001E461C * accel;
+  if (dir.x == 0.0f && dir.y == 0.0f) {
+    dir.x = state->matrix.m[8];
+    dir.y = state->matrix.m[10];
+  } else {
+    func_0012EA00(&dir);
+  }
+  state->velocity.x = dir.x * state->speed;
+  state->velocity.z = dir.y * state->speed;
+  float speed = state->speed;
+  float speedSq = speed * speed;
+  state->speed = speed - speedSq * D_001E461C * 0.01f;
+  if (state->speed < 0.0f)
+    state->speed = 0.0f;
+  float gravity = D_001E3A8C * D_001E461C;
+  if (state->velocity.y + gravity > -300.0f)
+    state->velocity.y = state->velocity.y + gravity;
+  else if (state->velocity.y - gravity < -300.0f)
+    state->velocity.y = state->velocity.y - gravity;
+  else
+    state->velocity.y = -300.0f;
+}
+
 #pragma optimize("y", on)
 void func_00038900(HeroH *hero, HeroStateH *state)
 {
@@ -135,10 +170,17 @@ void func_00038900(HeroH *hero, HeroStateH *state)
   MoveH move;
   AnimH *anim;
 
-  if (state->step == 1 || state->step == 0) {
+  if (state->step == 1) {
+  run:
+    func_0002F450(hero, state);
+  } else if (state->step == 0) {
+    if (state->bounced)
+      goto run;
+  } else {
+    goto collide;
+  }
+  if (true) {
     Vec2H dir;
-    if (state->step != 0 || state->bounced)
-      func_0002F450(hero, state);
     float lengthSq = state->input.x * state->input.x + state->input.z * state->input.z;
     float accel = func_00131220(lengthSq) * 3.0f;
     dir.x = state->input.x;
@@ -152,7 +194,9 @@ void func_00038900(HeroH *hero, HeroStateH *state)
     }
     state->velocity.x = dir.x * state->speed;
     state->velocity.z = dir.y * state->speed;
-    state->speed -= state->speed * state->speed * D_001E461C * 0.01f;
+    float speed = state->speed;
+    float speedSq = speed * speed;
+    state->speed = speed - speedSq * D_001E461C * 0.01f;
     if (state->speed < 0.0f)
       state->speed = 0.0f;
     float gravity = D_001E3A8C * D_001E461C;
@@ -163,6 +207,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
     else
       state->velocity.y = -300.0f;
   }
+collide:
   memset(&move, 0, sizeof(move));
   move.delta.x = D_001E461C * state->velocity.x;
   move.delta.y = D_001E461C * state->velocity.y;
@@ -177,9 +222,9 @@ void func_00038900(HeroH *hero, HeroStateH *state)
   move.unk10 = 30.0f;
   move.list = &D_002EDDE8;
   func_0006D7A0(hero, &state->matrix, &move);
+  D_003080FC = move.unkec;
   D_00307DD8 = move.unke8;
   D_003080B8 = move.contact;
-  D_003080FC = move.unkec;
   if (move.result & 0x20) {
     func_00011CB0(&state->matrix, &state->previous);
     if (state->bounced) {
@@ -222,9 +267,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
   }
   if (move.result & 1) {
     state->state = 0xe;
-    state->velocity.x = 0;
-    state->velocity.y = 0;
-    state->velocity.z = 0;
+    set_vec3h(&state->velocity, 0, 0, 0);
     func_00011CB0(&state->matrix410, &move.matrix);
     D_00307D0C = move.unk134;
     D_003080F8 = move.unk138;
@@ -257,9 +300,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
         state->step = 2;
       } else {
         state->state = 2;
-        state->velocity.x = 0;
-        state->velocity.y = 0;
-        state->velocity.z = 0;
+        set_vec3h(&state->velocity, 0, 0, 0);
         func_00110330(state->prop, 0);
       }
     }
