@@ -30,6 +30,55 @@ struct CollisionQueryAC9C0 {
     int count;
 };
 
+__declspec(align(16)) struct DoorMatrix { float m[4][4]; };
+struct DoorVec3 { float x, y, z; };
+struct DoorVec4 { float x, y, z, w; };
+struct DoorNode { char pad00[0x10]; float halfX, halfY, halfZ; char pad1C[0xa4]; float pos[3]; };
+struct DoorObject { DoorNode *node; int unk4; float extent[3]; };
+struct DoorHit {
+    float pos[3];
+    int unk0C;
+    int source;
+    int unk14;
+    float unk18, unk1C;
+    int unk20;
+    char active;
+    int count;
+};
+struct DoorActor {
+    char pad00[0x13];
+    char type;
+    char pad14[0x18];
+    void *node;
+    char pad30[0xb8];
+    float pos[3];
+    char bounds[0x5c];
+    DoorHit hit;
+};
+struct DoorEntry { int type; void *item; DoorActor *actor; };
+struct DoorList { DoorEntry entries[201]; int count; };
+
+static inline float max_extent(float *v) {
+    float radius = v[0];
+    for (int k = 1; k != 3; ++k)
+        if (radius < v[k]) radius = v[k];
+    return radius;
+}
+static inline void copy_vec(float *dst, float *src) {
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+}
+static inline void init_hit(DoorHit *hit) {
+    extern int D_00308158;
+    memset(hit, 0, sizeof(DoorHit));
+    hit->active = 1;
+    hit->unk1C = 255.0f;
+    hit->unk18 = 255.0f;
+    hit->source = D_00308158;
+    hit->count = 1;
+}
+
   void func_000AC230(void){
   extern int D_003138FC,D_00308158,D_003138C8,D_003138CC,D_00313804,D_00313808,D_0031380C,D_00313810,D_003138EC,D_003138F0,D_003138F4,D_003138F8,D_003138B8,D_003138BC,D_003138C0,D_003138C4,D_003138D0,D_003138D4,D_003138D8,D_003138DC,D_003138E4,D_003138E5,D_003138E6,D_003138E7,D_003138E8,D_00313900,D_00313904,D_00313908,D_00313800,D_003138B4,D_00313818,D_00313880;
   extern float D_003138AC,D_003138B0,D_001D27B8;
