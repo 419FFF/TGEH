@@ -456,6 +456,50 @@ template <int X> static __forceinline void spin_x(HudIcon *icon) {
     && __D_00311E60.state == 0 && __D_00311D30.state == 0 && __D_003115F0.state == 0 && __D_00311F00.state == 0 \
     && __D_003126C0.state == 0 && __D_00311B30.complete == 0)
 
+struct HudVertex { float x, y, z; };
+template <int T> static __forceinline void vertex_t(float x, float y, float *color) {
+    if (T == 0) {
+        float z = D_001E4654;
+        func_00137A20();
+        D_00332738 = x;
+        D_0033273C = y;
+        D_00332740 = z;
+    } else if (T == 1) {
+        func_00137A20();
+        D_00332738 = x;
+        D_0033273C = y;
+        D_00332740 = D_001E4654;
+    } else if (T == 2) {
+        HudVertex v;
+        v.x = x;
+        v.y = y;
+        v.z = D_001E4654;
+        func_00137A20();
+        D_00332738 = v.x;
+        D_0033273C = v.y;
+        D_00332740 = v.z;
+    } else if (T == 3) {
+        int z = *(int *)&D_001E4654;
+        func_00137A20();
+        D_00332738 = x;
+        D_0033273C = y;
+        *(int *)&D_00332740 = z;
+    } else if (T == 4) {
+        volatile float z = D_001E4654;
+        func_00137A20();
+        D_00332738 = x;
+        D_0033273C = y;
+        D_00332740 = z;
+    } else if (T == 5) {
+        float z[1];
+        z[0] = D_001E4654;
+        func_00137A20();
+        D_00332738 = x;
+        D_0033273C = y;
+        D_00332740 = z[0];
+    }
+    func_00137A70(color);
+}
 #define CUT(k) (((M >> 32) & 15) == (k))
 template <__int64 M> static __forceinline void hud_draw(int param_1) {
     enum { N = (int)(M & 0x7fffffff) };
