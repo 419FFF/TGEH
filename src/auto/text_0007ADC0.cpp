@@ -171,7 +171,6 @@ void func_0007B1D0(void)
   int func_0011E840(...); int func_0011DD60(...); int func_0011E830(...); int func_0011DEF0(...); int func_00110480(...);
   union { double align; int s[0x3d]; } u;
   int *s = u.s;
-  int sprite, image;
   memset(s, 0, 0xf4);
   s[0x3c] = 10;
   s[0x39] = 10;
@@ -184,10 +183,8 @@ void func_0007B1D0(void)
   s[0x37] = 0;
   strcpy((char *)s, "sprites/whitecloud.tga");
   s[0x3b] = 0x58;
-  sprite = func_0011E840(&D_001D65D4, s);
-  image = *(int *)(sprite + 0x14c);
-  D_002FA6D8 = sprite;
-  D_002FA6DC = func_0011DD60(&D_001D65C0, 10, D_002FA6D8, image);
+  D_002FA6D8 = func_0011E840(&D_001D65D4, s);
+  D_002FA6DC = func_0011DD60(&D_001D65C0, 10, D_002FA6D8, *(int *)(D_002FA6D8 + 0x14c));
   func_0011E830(D_002FA6D8, D_002FA6DC);
   func_0011DEF0(D_002FA6DC);
   func_00110480(D_0030809C, D_002FA6D8, 8);
@@ -202,10 +199,8 @@ void func_0007B1D0(void)
   s[0x39] = 0x1e;
   strcpy((char *)s, "sprites/whitecloud.tga");
   s[0x3b] = 0x58;
-  sprite = func_0011E840(&D_001D65C8, s);
-  image = *(int *)(sprite + 0x14c);
-  D_002FA6C8 = sprite;
-  D_002FA6CC = func_0011DD60(&D_001D65B8, 0x1e, D_002FA6C8, image);
+  D_002FA6C8 = func_0011E840(&D_001D65C8, s);
+  D_002FA6CC = func_0011DD60(&D_001D65B8, 0x1e, D_002FA6C8, *(int *)(D_002FA6C8 + 0x14c));
   func_0011E830(D_002FA6C8, D_002FA6CC);
   func_0011DEF0(D_002FA6CC);
   func_00110480(D_0030809C, D_002FA6C8, 8);
