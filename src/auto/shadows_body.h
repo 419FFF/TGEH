@@ -866,6 +866,11 @@
 #else
 #define ALPHA
 #endif
+#define REST_OF_PALETTE \
+    colors[1][0] = 0.4f; colors[1][1] = 0.4f; \
+    colors[2][0] = 0.4f; colors[2][1] = 0.4f; colors[2][2] = 0.4f; \
+    colors[1][2] = 100 / 255.0f; \
+    ALPHA
 #define RGB(i, r, g, b) colors[i][0] = r; colors[i][1] = g; colors[i][2] = b;
 #define BRG(i, r, g, b) colors[i][2] = b; colors[i][0] = r; colors[i][1] = g;
 #if B(17)
