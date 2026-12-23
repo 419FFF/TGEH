@@ -856,6 +856,43 @@ hidden:
 }
 
 static int D_00312480;
+#define HUD_X ((N >> 16) & 15)
+#define TWO_PI 6.28318023681640625f
+struct RotMatrix {
+    float m[16];
+    operator float *() { return m; }
+    float *data() { return m; }
+};
+struct RotModel {
+    RotMatrix mtx;
+    float angle;
+};
+void func_0012FE20(RotMatrix &, float, float, float);
+static inline void spin_checked(RotModel *m) {
+    if (m) func_0012FE20(m->mtx.m, 0, m->angle * TWO_PI, 0);
+}
+static inline void spin_operator(RotModel &m) {
+    func_0012FE20((float *)m.mtx, 0, m.angle * TWO_PI, 0);
+}
+static inline void spin_reference(RotModel &m) {
+    func_0012FE20(m.mtx, 0, m.angle * TWO_PI, 0);
+}
+static inline void spin_floats(float *p) {
+    func_0012FE20(p + 8, 0, p[24] * TWO_PI, 0);
+}
+static inline float *spin_result(float *mtx, float angle) {
+    func_0012FE20(mtx, 0, angle * TWO_PI, 0);
+    return mtx;
+}
+template <int X> static __forceinline void spin_x(HudIcon *icon) {
+    if (X == 1) spin_checked((RotModel *)icon->mtx);
+    else if (X == 2) spin_operator(*(RotModel *)icon->mtx);
+    else if (X == 3) spin_reference(*(RotModel *)icon->mtx);
+    else if (X == 4) spin_floats(&icon->x);
+    else if (X == 5) spin_result(icon->mtx, icon->angle);
+    else if (X == 6) { int p = (int)icon + 0x20; func_0012FE20((float *)p, 0, *(float *)(p + 0x40) * TWO_PI, 0); }
+    else if (X == 7) { RotModel *volatile m = (RotModel *)icon->mtx; RotModel *n = m; func_0012FE20(n->mtx.m, 0, n->angle * TWO_PI, 0); }
+}
 #define COUNTER counters.items[i]
 #define OPT(shift) ((N >> (shift)) & 3)
 #define TS (*(OPT(10) == 1 ? &D_00312480 : &trips.state))
