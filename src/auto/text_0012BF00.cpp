@@ -657,10 +657,7 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
             if (D == 6) { chan->volume = oldVolume; chan->pan = oldPan; chan->period = oldPeriod; chan->flags &= 0xf0; }
             break;
           case 14:
-            if (G == 0) mod->patternDelay = mod->speed * lo;
-            if (G == 1) mod->patternDelay = lo * mod->speed;
-            if (G == 2) { mod->patternDelay = lo; mod->patternDelay *= mod->speed; }
-            if (G == 3) { int delay = lo; mod->patternDelay = delay * mod->speed; }
+            mod->patternDelay = mod->speed * lo;
             break;
         }
         break;
