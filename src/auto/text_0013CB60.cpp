@@ -255,12 +255,12 @@ if(rows) do {
 }
 #pragma optimize("", on)
 /* Adds a triangle's bones to a group's set, when they fit in it. */
-#define FITS(indices, triangle, set, tris, limit) func_0013D400(triangle, set, indices, tris, limit)
-static __declspec(noinline) int func_0013D400(unsigned int triangle, char *set, char *indices, unsigned short *tris, unsigned int limit)
+#define FITS(indices, triangle, set, tris, limit) func_0013D400(set, tris, limit, indices, triangle)
+static __declspec(noinline) int func_0013D400(char *set, unsigned short *tris, unsigned int limit, char *indices, unsigned int triangle)
 {
   char merged[0x42];
   unsigned int count = 0;
-  unsigned int i, j;
+  int i, j;
 
   memcpy(merged, set, sizeof(merged));
   for (i = 0; i < 64; i++)
@@ -272,7 +272,7 @@ static __declspec(noinline) int func_0013D400(unsigned int triangle, char *set, 
     return 0;
   for (i = 0; i < 3; i++)
   {
-    unsigned int vertex = tris[triangle * 3 + i];
+    int vertex = tris[triangle * 3 + i];
     for (j = 0; j < 4; j++)
     {
       unsigned int bone = indices[vertex * 4 + j];
