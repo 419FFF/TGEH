@@ -52,6 +52,9 @@
   "src/auto/text_00029BA0.cpp": [
     "/Ob1"
   ],
+  "src/auto/text_0002CF30.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_0002DF20.cpp": [
     "/Oy-"
   ],
