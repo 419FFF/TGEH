@@ -3,6 +3,85 @@
 void _func_0001E7F0(int); void _func_0001E890(int);
 
 #pragma optimize("y", on)
+#pragma optimize("y", on)
+void func_0001E550(int p)
+{
+    int _func_00116A90(int, int, int); void _func_0004FA80(int, int *); int _func_00048720(int, int, int, int);
+    void _func_00056D50(int, int *); int _func_00110300(int, void *, int); int _func_0009C6A0(int, void *);
+    void _func_00045A60(int); int _func_000A1BB0(int, void *); int _func_00131990(void *);
+    float *_func_0009C7A0(int, void *, int);
+    extern int D_00307D10;
+    extern char D_001D31AC[], D_001D31A0[], D_001D3198[], D_001D3190[], D_001D2878[], D_001D3188[], D_001D3178[];
+    extern char D_001D3168[], D_001D3160[], D_001D3150[], D_001D29C7[];
+    int *w = (int *)(p + 0x17c);
+    int *s = (int *)_func_00116A90(0x28c, 1, 1);
+    int n;
+    float *scale;
+    int part;
+    int data;
+
+    *(int **)(p + 0x110) = s;
+    for (int i = 0; i < 0xa3; i++)
+        s[i] = 0;
+    _func_0004FA80(p, s + 2);
+    w[0] = 0; w[1] = 0x3f800000; w[2] = 0; w[3] = 0; w[4] = 0; w[5] = 0; w[6] = 0; w[7] = 0; w[8] = 0x3f800000; w[9] = 0;
+    *((char *)s + 0x9d) = 1;
+    s[0xe] = 0;
+    s[0x1b] = *(int *)(p + 0x134);
+    n = (int)(*(float *)(p + 0x138) / *(float *)(s[0x1b] + 0x74)) << 1;
+    s[0x22] = n;
+    s[0x1c] = _func_00048720(D_00307D10, n, s[0x1b], p);
+    s[0x1a] = *(int *)(p + 0x130);
+    s[2] = 5;
+    _func_00056D50(p, s + 2);
+    s[0x9c] = _func_00110300(*(int *)(p + 0x2c), D_001D31AC, 0x18);
+    s[0x9d] = _func_00110300(*(int *)(p + 0x2c), D_001D31A0, 0x18);
+    s[0x9e] = _func_0009C6A0(p, D_001D3198);
+    s[0x9f] = _func_0009C6A0(p, D_001D3190);
+    scale = _func_0009C7A0(p, D_001D2878, 0);
+    part = s[0x9e];
+    data = *(int *)(part + 0x110);
+    if (data == 0) {
+        if (scale != 0)
+            *(char *)(part + 0x13c) = (char)*scale;
+        *(float *)(part + 0x130) = -500.0f;
+        *(int *)(part + 0x134) = 0x3e32b8c3;
+        *(float *)(part + 0x138) = 2.5f;
+    } else {
+        if (scale != 0)
+            *(char *)(data + 0x5c) = (char)*scale;
+        *(float *)(data + 0x3c) = -500.0f;
+        *(int *)(data + 0x40) = 0x3e32b8c3;
+        *(float *)(data + 0x48) = 2.5f;
+    }
+    part = s[0x9f];
+    data = *(int *)(part + 0x110);
+    if (data == 0) {
+        if (scale != 0)
+            *(char *)(part + 0x13c) = (char)*scale;
+        *(float *)(part + 0x130) = -500.0f;
+        *(int *)(part + 0x134) = 0x3e32b8c3;
+        *(float *)(part + 0x138) = 2.5f;
+    } else {
+        if (scale != 0)
+            *(char *)(data + 0x5c) = (char)*scale;
+        *(float *)(data + 0x3c) = -500.0f;
+        *(int *)(data + 0x40) = 0x3e32b8c3;
+        *(float *)(data + 0x48) = 2.5f;
+    }
+    s[0xa2] = -1;
+    s[0xa1] = -1;
+    s[1] = 0;
+    _func_00045A60(p);
+    s[0x97] = _func_000A1BB0(p, D_001D3188);
+    s[0x98] = _func_000A1BB0(p, D_001D3178);
+    s[0x99] = _func_000A1BB0(p, D_001D3168);
+    s[0x9a] = _func_000A1BB0(p, D_001D3160);
+    s[0x9b] = _func_000A1BB0(p, D_001D3150);
+    _func_00131990(D_001D29C7);
+}
+#pragma optimize("", on)
+
 static __declspec(noinline) void func_0001E7F0(int p, int arm)
 {
   extern char _D_001D31B8[];
