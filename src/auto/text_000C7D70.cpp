@@ -22,51 +22,45 @@ void func_000C7D70(void)
   return;
 }
 
-void _func_000C7D90(void)
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+void func_000C7D90(void)
 {
   extern int D_003159A4, D_00315004;
-  extern float D_001E4928[], D_001E493C[], D_001D27B0, D_00314F70, D_00314F74, D_00314F78;
+  extern float D_001E4928[], D_001E493C[], D_00314F70, D_00314F74, D_00314F78;
   int func_00133F30(...);
   int func_00110060(...);
   int func_000C7790(...);
   int func_000C32F0(...);
-  __declspec(align(16)) float m[16];
-  float c0[3];
-  float c1[3];
-  int b[4];
-  int a[21];
   if (D_003159A4 != -1) {
-    int i;
-    for (i = 0; i < 21; i++) a[i] = 0;
+    __declspec(align(16)) float m[16];
+    int a[21];
+    float c0[3];
+    float c1[3];
+    memset(a, 0, sizeof(a));
     a[0] = 0;
     a[1] = 0;
     a[10] = 1;
     a[11] = 0;
     a[12] = 0;
-    a[20] = 0;
+    a[18] = 0;
+    a[17] = 0;
     a[19] = 0;
-    a[21 - 1 + 0] = 0;
     func_00133F30(a);
     float t0 = D_001E4928[D_003159A4];
     float t1 = D_001E493C[D_003159A4];
     func_00110060(*(int *)(D_00315004 + 0x2c), m);
-    float u = D_001D27B0 - t0;
-    c0[0] = D_00314F70 * t0 + m[12] * u;
-    b[0] = 0;
-    b[1] = 0x3f800000;
-    b[2] = 0;
-    b[3] = 0x3f800000;
-    c0[1] = D_00314F74 * t0 + m[13] * u;
-    c0[2] = D_00314F78 * t0 + u * m[14];
-    float u1 = D_001D27B0 - t1;
-    c1[0] = D_00314F70 * t1 + m[12] * u1;
-    c1[1] = D_00314F74 * t1 + m[13] * u1;
-    c1[2] = D_00314F78 * t1 + u1 * m[14];
+    float b[4] = {0.0f, 1.0f, 0.0f, 1.0f};
+    c0[0] = m[12] * (1.0f - t0) + D_00314F70 * t0;
+    c0[1] = m[13] * (1.0f - t0) + D_00314F74 * t0;
+    c0[2] = m[14] * (1.0f - t0) + D_00314F78 * t0;
+    c1[0] = m[12] * (1.0f - t1) + D_00314F70 * t1;
+    c1[1] = m[13] * (1.0f - t1) + D_00314F74 * t1;
+    c1[2] = m[14] * (1.0f - t1) + D_00314F78 * t1;
     func_000C7790(c0, c1, 0x41200000, 0x42200000, 6, 0, 0x40c90fdb, b);
   }
   func_000C32F0();
 }
-
 unsigned char func_000C7F20(unsigned char param_1)
 {
   extern unsigned char D_0031617D, D_0031617C;
