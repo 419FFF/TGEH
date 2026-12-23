@@ -274,20 +274,23 @@ void func_000D5450(int param_1, float *param_2)
 
 void func_000D54E0(int p, int a, int b) {
  int func_0009CBE0(...),func_00110300(...);
- TalkingHead *heads=(TalkingHead *)&D_0031B860;
+ TalkingHead *brain=(TalkingHead *)&D_0031B910;
+ TalkingHead *pinky=(TalkingHead *)&D_0031B860;
  char name[256];
- heads[1].state=b;
- heads[0].state=a;
- strcpy(name,*(char **)(p+12)); strcat(name,".brain");
- heads[1].object=(SceneObject *)func_0009CBE0(name);
- heads[1].bone=func_00110300(heads[1].object->root,&D_001D748C,24);
- AttachHead(&heads[1],heads[1].object);
- strcpy(name,*(char **)(p+12)); strcat(name,".pinky");
- heads[0].object=(SceneObject *)func_0009CBE0(name);
- heads[0].bone=func_00110300(heads[0].object->root,&D_001DAE3C,24);
- AttachHead(&heads[0],heads[0].object);
- heads[1].anim=0;
- heads[0].anim=0;
+ brain->state=b;
+ pinky->state=a;
+ strcpy(name,*(char **)(p+12));
+ strcat(name,".brain");
+ brain->object=(SceneObject *)func_0009CBE0(name);
+ brain->bone=func_00110300(brain->object->root,&D_001D748C,24);
+ AttachHead(brain,brain->object);
+ strcpy(name,*(char **)(p+12));
+ strcat(name,".pinky");
+ pinky->object=(SceneObject *)func_0009CBE0(name);
+ pinky->bone=func_00110300(pinky->object->root,&D_001DAE3C,24);
+ AttachHead(pinky,pinky->object);
+ brain->anim=0;
+ pinky->anim=0;
 }
 
 void func_000D56C0(int a, int b)
