@@ -815,7 +815,7 @@ hidden:
         for (unsigned i = 0; i < 60; ++i) {
             float color[4];
             float step = (float)i;
-            float time = V==7 ? (step = (float)i) * (5.0f / 3.0f) : (float)i * (5.0f / 3.0f);
+            float time = (N&8) ? 0 : V==7 ? (step = (float)i) * (5.0f / 3.0f) : (float)i * (5.0f / 3.0f);
             color[2] = 1;
             color[1] = 0;
             color[0] = 0;
