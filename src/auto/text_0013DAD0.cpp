@@ -43,19 +43,34 @@ struct RenderKey
   TextureInfo *textures[4];
 };
 
+static inline int TextureOp(TextureInfo *texture)
+{
+  if (!texture)
+    return 1;
+  switch (texture->format) {
+  case 0: return texture->alpha ? 1 : 2;
+  case 1: case 4: return 4;
+  case 2: case 6: return 5;
+  case 3: case 5: return 3;
+  default: return 1;
+  }
+}
+
 static __declspec(noinline) int func_0013DCE0(RenderKey *key, unsigned int stage)
 {
   if (stage < key->textureCount) {
     TextureInfo *texture = key->textures[stage];
-    if (!texture)
+    if (!texture) {
+opaque:
       return 1;
+    }
     switch (texture->format) {
     case 0: return texture->alpha ? 1 : 2;
     case 1: case 4: return 4;
     case 2: case 6: return 5;
     case 3: case 5: return 3;
+    default: goto opaque;
     }
-    return 1;
   }
   return (key->flags & (1 << stage)) ? 1 : -1;
 }
