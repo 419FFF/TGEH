@@ -191,6 +191,15 @@ void _func_00123F90(int param_1)
   }
 }
 #pragma optimize("y", off)
+struct ShadowCamera {
+  char unk_0x0[0xe0];
+  int type;
+  int unk_0xE4[2];
+  float nearDist;
+  float farDist;
+  int unk_0xF4[4];
+  float scale;
+};
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 void func_00124330(int param_1, int param_2)
