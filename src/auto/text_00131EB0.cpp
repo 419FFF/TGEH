@@ -225,11 +225,6 @@ static __declspec(noinline) void func_00132300(VertexStream *stream, unsigned in
   }
 }
 
-static inline void CopyStream(VertexStream *stream, unsigned int count, void *src)
-{
-  memcpy(func_0014E420(stream, 0), src, count * stream->stride);
-}
-
 /* fills the vertex streams the mesh's format has */
 static __declspec(noinline) void func_00132350(MeshBuffers *buffers, MeshData *mesh)
 {
@@ -239,23 +234,23 @@ static __declspec(noinline) void func_00132350(MeshBuffers *buffers, MeshData *m
   if (flags & 0x40000) {
     n = 4;
   } else {
-    CopyStream(&buffers->streams[0], buffers->vertexCount, mesh->positions);
+    FillBuffer(&buffers->streams[0], mesh->positions, buffers->vertexCount, buffers->streams[0].stride);
     n = 1;
   }
   if ((flags & 1) && mesh->f1c) {
-    CopyStream(&buffers->streams[n], buffers->vertexCount, mesh->f1c);
+    FillBuffer(&buffers->streams[n], mesh->f1c, buffers->vertexCount, buffers->streams[n].stride);
     n++;
   }
   if ((flags & 2) && mesh->f20) {
-    CopyStream(&buffers->streams[n], buffers->vertexCount, mesh->f20);
+    FillBuffer(&buffers->streams[n], mesh->f20, buffers->vertexCount, buffers->streams[n].stride);
     n++;
   }
   if ((flags & 4) && mesh->f24) {
-    CopyStream(&buffers->streams[n], buffers->vertexCount, mesh->f24);
+    FillBuffer(&buffers->streams[n], mesh->f24, buffers->vertexCount, buffers->streams[n].stride);
     n++;
   }
   if ((flags & 8) && mesh->f28) {
-    CopyStream(&buffers->streams[n], buffers->vertexCount, mesh->f28);
+    FillBuffer(&buffers->streams[n], mesh->f28, buffers->vertexCount, buffers->streams[n].stride);
     n++;
   }
   if ((flags & 0x10) && mesh->normals) {
