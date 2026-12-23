@@ -52,7 +52,7 @@ extern char D_00313B7C[];
 extern char D_00313BB8[][0x80];
 extern int D_00313DB8[];
 extern char D_00313D3C[][12];
-extern int D_00313BA8;
+extern unsigned int D_00313BA8;
 extern int D_00313BB0;
 extern int D_00313D84;
 extern int D_00313DB0;
