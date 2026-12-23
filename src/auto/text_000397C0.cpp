@@ -141,11 +141,13 @@ void _func_00039AA0(int a, int *p)
     extern void _func_00099EB0(int);
     extern int _func_0006D7A0(int, int *, int *);
     Vec2 v;
+    float len;
     __declspec(align(16)) int s[0x58];
     v.x = *(float *)(D_00307D08[4] + D_00313B34 * 0x18);
     v.y = *(float *)(D_00307D08[4] + D_00313AD0 * 0x18);
     _func_000BECD0();
-    if ((_func_0012E910(&v.x) > 0.3f && (_func_0012E8A0(&v.x, (float *)p + 0xc5) < -0.5f || p[0xc4] == 0))
+    len = _func_0012E910(&v.x);
+    if ((len > 0.3f && (_func_0012E8A0(&v.x, (float *)p + 0xc5) < -0.5f || p[0xc4] == 0))
         || *(short *)(D_00307D08[4] + D_00313AF8 * 0x18 + 0x10) != 0
         || *(short *)(D_00307D08[4] + D_00313A88 * 0x18 + 0x10) != 0) {
         _func_0012EA00(&v.x);
