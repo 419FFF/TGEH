@@ -249,33 +249,30 @@ void func_000AC9C0()
 }
 #pragma optimize("", on)
 
-void func_000ACE50(void *arg) {
-    struct V3 { float x, y, z; };
-    extern float D_001D27B8, D_001D85C0;
+void func_000ACE50(float *pos) {
     extern float D_003138EC[4];
     extern unsigned int *D_00313804[4];
-    extern int D_00313904, g_player;
-    extern float D_003138E0, D_00313814;
+    extern int D_00313904, D_00307DF8;
+    extern float D_003138E0;
+    extern float D_00313814, D_001D85C0;
     extern float __cdecl func_0012E870(void*,void*);
     extern void __cdecl func_00103960(int,int,int);
-    unsigned int i;
-    V3 v;
-    float pad;
-    for(i=0;i<4;i++) {
-        if((double)D_001D27B8==D_003138EC[i]) {
-            unsigned int *p=D_00313804[i];
-            v.x=((float*)p)[2];
-            v.y=((float*)p)[3];
-            v.z=((float*)p)[4];
-            v.y-=*(float*)(*(char**)p+0x14);
-            pad=func_0012E870(arg,&v);
-            if(pad<D_001D85C0) {
-                if(D_00313904) {
-                    func_00103960(D_00313904,g_player,0);
-                    D_003138E0=0.0f; D_00313814=0.0f;
+    float v[4];
+    for (unsigned int i = 0; i < 4; i++) {
+        if (D_003138EC[i] == 0.0f) {
+            v[0] = ((float *)D_00313804[i])[2];
+            v[1] = ((float *)D_00313804[i])[3];
+            v[2] = ((float *)D_00313804[i])[4];
+            v[1] -= *(float *)(*(char **)D_00313804[i] + 0x14);
+            if (func_0012E870(pos, v) < D_001D85C0) {
+                int sound = D_00313904;
+                if (sound) {
+                    func_00103960(sound, D_00307DF8, 0);
+                    D_003138E0 = 0;
+                    D_00313814 = 0.0f;
                 }
-                *(*(unsigned char**)D_00313804[i]+0xd0)|=4;
-                D_003138EC[i]=0.001f;
+                *(unsigned short *)(*(unsigned char **)D_00313804[i] + 0xd0) |= 4;
+                D_003138EC[i] = 0.001f;
             }
         }
     }
