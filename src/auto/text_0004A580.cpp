@@ -376,7 +376,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
                         s->state = 3;
                         return;
                     }
-                } else if (!(skip & 262144) && turn < -0.78539816f && s->t < 0.1f) {
+                } else if (turn < -0.78539816f && s->t < 0.1f) {
                     func_000A1D10(s->animForward, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
                     s->state = 2;
                     return;
