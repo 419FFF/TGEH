@@ -6,7 +6,7 @@
 static undefined4 D_001E8878 = 8;
 
 /* The running sound threads, and the lock around them. */
-static volatile int threadCount;
+static volatile int D_00334E10;
 extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
 struct SoundThread
