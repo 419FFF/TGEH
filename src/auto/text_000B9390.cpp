@@ -1,6 +1,9 @@
 /* 5 functions from 0x000B9390 to 0x000BA1F7, found by Ghidra. */
 #include "common.h"
 
+/* A digit's face on a combination wheel: its transform, then the box the player has to be in. */
+struct WheelDigit { char matrix[0x48]; float center[3]; float size[3]; };
+
 extern int D_00314240;
 extern int D_003142E4;
 extern char D_003142FC;
