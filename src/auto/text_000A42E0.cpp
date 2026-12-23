@@ -281,6 +281,21 @@ extern HudRatio __D_00311DD0;
 extern HudPrice __D_00312820, __D_00312580;
 extern HudIcon __D_00311A40;
 
+#define trips       __D_00312080
+#define counters    __D_003116A0
+#define pieces      __D_00311B30
+#define timer       __D_00312610
+#define lives       __D_00311D30
+#define coins       __D_00311E60
+#define sign        __D_00311F00
+#define actor_sign  __D_003126C0
+#define hud_clock   __D_003115F0
+#define hud_text    __D_00312750
+#define hud_ratio   __D_00311DD0
+#define price1      __D_00312820
+#define price3      __D_00312580
+#define digit       __D_00311A40
+
 /* No panel is on the screen. */
 #define HUD_IDLE (__D_00312080.state == 0 && __D_003116A0.state == 0 && __D_00311B30.state == 0 && __D_00312610.state == 0 \
     && __D_00311E60.state == 0 && __D_00311D30.state == 0 && __D_003115F0.state == 0 && __D_00311F00.state == 0 \
