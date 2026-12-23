@@ -134,15 +134,15 @@ void func_00124BE0(int param_1, float param_2)
   *(unsigned char *)(param_1 + 0x12) = 1;
 }
 
-void func_00124BF0(RNode *list)
+RNode *func_00124BF0(RNode *list)
 {
   RNode *b[256];
   RNode *a[256];
-  RNode *n, *nx, *t;
+  RNode *n, *nx, *t, *head;
   unsigned i;
   unsigned char c;
 
-  if (list == 0) return;
+  if (list == 0) return 0;
   for (i = 0; i < 256; i++) b[i] = 0;
   for (i = 0; i < 256; i++) a[i] = 0;
   n = list;
@@ -187,24 +187,21 @@ void func_00124BF0(RNode *list)
       n = nx;
     }
   }
-  i = 0;
-  do {
+  for (i = 0; i < 256; i++) {
     if (a[i] != 0) break;
-    if (a[i + 1] != 0) { i = i + 1; break; }
-    if (a[i + 2] != 0) { i = i + 2; break; }
-    if (a[i + 3] != 0) { i = i + 3; break; }
-    i = i + 4;
-  } while (i < 256);
-  nx = a[i];
-  if (nx == 0) return;
-  for (n = nx; n->next != 0; n = n->next) ;
+  }
+  head = a[i];
+  if (head == 0) return 0;
+  for (n = head; n->next != 0; n = n->next) ;
   while (++i < 256) {
     t = a[i];
     if (t != 0) {
       n->next = t;
-      for (n = t; n->next != 0; n = n->next) ;
+      while (t->next != 0) t = t->next;
+      n = t;
     }
   }
+  return head;
 }
 
 void func_00124DC0(undefined4 *param_1)
