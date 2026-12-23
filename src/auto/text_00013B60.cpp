@@ -3,15 +3,6 @@
 #include "ghidra.h"
 struct Vec13B60 { float x, y, z; };
 
-static __forceinline void CopyVec(Vec13B60 *to, const Vec13B60 *from)
-{
-  double unused;
-  int x = *(int *)&from->x, y = *(int *)&from->y, z = *(int *)&from->z;
-  *(int *)&to->z = z;
-  *(int *)&to->y = y;
-  *(int *)&to->x = x;
-}
-
 /* the same code as the func_0001E500 and func_000204F0 of text_000204F0.cpp: a static copy gets the original's
    register convention (the pointer in eax) */
 static __declspec(noinline) void func_0001E500(int p)
@@ -225,7 +216,6 @@ void func_00013FB0(int param_1)
 #define HIT (*(char *)(param_1 + 0x174))
 #define PLAY(n, v, blend) anim_play(ANIM, n, (v)->x, (v)->y, (v)->z, blend)
   S_00013FB0 *s = *(S_00013FB0 **)(param_1 + 0x110);
-  Vec13B60 point, step, normal;
   __declspec(align(16)) float matrix[16];
 
   if (s->sound == -1)
@@ -334,13 +324,14 @@ update:
   case 5: {
     int node;
     int position;
+    Vec13B60 step, point, normal;
     func_001100A0(MODEL, &position);
     func_000124E0(param_1, position, *s->unk30, 15.0f);
     func_001100A0(MODEL, &node);
     vec3_scale(&step, node + 0x20, D_001E461C * s->speed);
     vec3_add(&point, &s->target, &step);
     if (!func_00047260(param_1, *(int *)(s->path + 8), &point, &normal) && func_000471B0(s->path, &point, 0))
-      CopyVec(&s->target, &point);
+      s->target = point;
     if (anim_is_playing(ANIM))
       break;
     if (++s->count == 4) {
@@ -433,12 +424,12 @@ update:
     break;
   }
   if (s->state != 0) {
+    Vec13B60 point;
     func_0012F120(matrix);
-    char aimed = s->unk98;
     point.x = *(float *)(param_1 + 0xe8);
     point.z = *(float *)(param_1 + 0xf0);
     point.y = 0.0f;
-    func_000475E0(matrix, &point, &s->target, s->angle, aimed ? &s->unk148 : 0);
+    func_000475E0(matrix, &point, &s->target, s->angle, s->unk98 ? &s->unk148 : 0);
     func_0004F0F0(param_1, matrix, s->unk4);
     func_001105E0(MODEL, matrix, 1);
     if (HIT) {
