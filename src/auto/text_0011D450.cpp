@@ -116,10 +116,8 @@ static __forceinline float ScaleToLargest(ParticleVec *v)
     s = 1.0f / a.y;
   else
     s = 1.0f / a.z;
-  v->x = v->x * s;
-  v->y = v->y * s;
-  v->z = v->z * s;
-  return 1.0f / s;
+  VecScale(v, v, s);
+  return s;
 }
 
 #pragma optimize("y", on)
