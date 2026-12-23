@@ -410,8 +410,8 @@
   func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
   }
   _D_00307C78 = 0;
-/* body of func_00097900; the bits of C pick between spellings */
-#define B(n) ((C >> (n)) & 1)
+/* body of func_00097900; the bits of SHAPE pick between spellings */
+#define B(n) ((SHAPE >> (n)) & 1)
   Matrix view;
   Matrix transform;
   Matrix temp;
