@@ -384,7 +384,11 @@
         *(float *)(q + 0x2b4) = landing.point.y;
         break;
       }
+#if DMG == 4 || DMG == 5
+      damage[0x24] = 0;
+#else
       *(char *)(p + 0x174) = 0;
+#endif
     }
 #ifdef CELLDECL2
     CELLDECL2
