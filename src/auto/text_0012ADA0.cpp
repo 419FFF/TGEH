@@ -396,21 +396,17 @@ void _func_0012B750(char *o)
   extern float _func_00131210(float);
   int v;
   double x;
-  signed char pos = *((signed char *) (o + 0x81));
-  unsigned char ph = pos & 0x1f;
-  unsigned char r;
+  unsigned char r = *((signed char *) (o + 0x81)) & 0x1f;
   switch ((*((unsigned char *) (o + 0x9e))) & 3)
   {
     case 0:
-      x = pos;
+      x = *((signed char *) (o + 0x81));
       v = (int) ((double) _func_00131210((float) (((double) _func_00131230((float) (x * _D_001DF724))) * _D_001D557C)));
       break;
     case 1:
-      r = ph << 3;
-      if (pos < 0)
-      {
+      r <<= 3;
+      if (*((signed char *) (o + 0x81)) < 0)
         r = 0xff - r;
-      }
       v = r;
       break;
     case 2:
@@ -418,8 +414,13 @@ void _func_0012B750(char *o)
       v = 0xff;
       break;
   }
-  v = ((*((unsigned char *) (o + 0x83))) * v >> 5) & ~3;
-  *((int *) (o + 0x18)) = ((*((signed char *) (o + 0x81))) >= 0) ? -v : v;
+  v *= *((unsigned char *) (o + 0x83));
+  v >>= 7;
+  v <<= 2;
+  if (*((signed char *) (o + 0x81)) >= 0)
+    *((int *) (o + 0x18)) = -v;
+  else
+    *((int *) (o + 0x18)) = v;
   *((unsigned char *) (o + 2)) |= 1;
 }
 
