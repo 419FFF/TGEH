@@ -443,18 +443,19 @@ void _func_00084660(void)
 
 void _func_000846D0(void)
 {
+  struct Entry { int d, e; int f, g, a, c, b; int id; int data[20]; };
   extern unsigned int _D_002FDD60;
-  extern int _D_002FC168[];
+  extern char _D_002FC160[];
   extern int _func_00084080(int);
   extern void _func_00084110(...);
   extern void _func_000842B0(...);
   extern void _func_00084390(void);
+  Entry *list = (Entry *)_D_002FC160;
   unsigned int i;
-  char *p = (char *)_D_002FC168;
-  for (i = 0; i < _D_002FDD60; i++, p += 0x70) {
-    if (_func_00084080(*(int *)(p + 0x14)) != 0) {
-      _func_00084110(*(int *)(p + 8), *(int *)(p + 0x10), *(int *)(p + 0xc), *(int *)(p - 8), *(int *)(p - 4), *(int *)p, *(int *)(p + 4));
-      _func_000842B0(*(int *)(p + 0x14), (int)(p + 0x18));
+  for (i = 0; i < _D_002FDD60; i++) {
+    if (_func_00084080(list[i].id) != 0) {
+      _func_00084110(list[i].a, list[i].b, list[i].c, list[i].d, list[i].e, list[i].f, list[i].g);
+      _func_000842B0(list[i].id, list[i].data);
       _func_00084390();
     }
   }
