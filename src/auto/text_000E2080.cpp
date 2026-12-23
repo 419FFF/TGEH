@@ -311,7 +311,18 @@ void func_000E2870(){
  func_00110330(*(int*)(s+0x1f14),0);func_00110330(*(int*)(s+0x1f5c),0);func_00110330(*(int*)(s+0x1fa4),0);
 }
 
-void func_000E2BD0(void){func_0005CCC0(0x13);func_000B56D0(&D_002EED20,&D_001DBD3C,&D_001DBD4C,85.0f);func_0005C800();int *p=*(int**)(D_00313B60+0x2c);if(*p)func_00110420(*p,D_00313B60);int a=func_0009C590(&D_001DBD28);int c=*(int*)(a+0x2c);int *d=*(int**)(c+0x2c);int g=D_00313B60;int v=*(volatile int*)d;func_00110480(v,g,8);}
+void func_000E2BD0(void)
+{
+    struct Camera {
+        static void detach() { if (**(int **)(D_00313B60 + 0x2c)) func_00110420(**(int **)(D_00313B60 + 0x2c), D_00313B60); }
+        static void attach(int parent) { func_00110480(parent, D_00313B60, 8); }
+    };
+    func_0005CCC0(0x13);
+    func_000B56D0(&D_002EED20, &D_001DBD3C, &D_001DBD4C, 85.0f);
+    func_0005C800();
+    Camera::detach();
+    Camera::attach(**(int **)(*(int *)(func_0009C590(&D_001DBD28) + 0x2c) + 0x2c));
+}
 
 void func_000E2C40(void)
 {
