@@ -150,7 +150,7 @@ extern float D_001D29E0;
 extern float D_001D29DC;
 #pragma optimize("y", on)
 /* Opens or closes the case as the player comes near or leaves. */
-static __inline void check_player_distance(int p, int *s)
+static __forceinline void check_player_distance(int p, int *s)
 {
     int a, b;
     float d[3];
