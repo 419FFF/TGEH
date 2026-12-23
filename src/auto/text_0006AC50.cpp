@@ -288,26 +288,22 @@ int func_0009CD40(int, int);
 void func_0006B5A0(int p, int b)
 {
     struct B70 { int m[28]; };
+    struct V3 {
+        float x, y, z;
+        static __forceinline void Copy(V3 *d, const V3 *s) { d->x = s->x; d->y = s->y; d->z = s->z; }
+    };
     int *r = (int *)func_0009CD40(p, b);
-    int *q = (int *)p;
     if (r == 0) {
-        q[0x3a] = q[0x10];
-        q[0x3b] = q[0x11];
-        q[0x3c] = q[0x12];
-        q[0x3d] = q[0xc];
-        q[0x3e] = q[0xd];
-        q[0x3f] = q[0xe];
-        q[0x39] = 3;
+        V3::Copy((V3 *)(p + 0xe8), (V3 *)(p + 0x40));
+        V3::Copy((V3 *)(p + 0xf4), (V3 *)(p + 0x30));
+        *(int *)(p + 0xe4) = 3;
         return;
     }
     *(B70 *)(p + 0xa0) = *(B70 *)r;
     switch (r[0x11]) {
-    case 2: {
-        float v = *(float *)(p + 0xf4);
-        *(float *)(p + 0xfc) = v;
-        *(float *)(p + 0xf8) = v;
+    case 2:
+        *(float *)(p + 0xf8) = *(float *)(p + 0xfc) = *(float *)(p + 0xf4);
         break;
-    }
     case 4:
         *(int *)(p + 0xfc) = r[0x15];
         break;
