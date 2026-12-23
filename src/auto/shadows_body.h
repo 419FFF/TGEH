@@ -578,10 +578,12 @@
   func_0014DF80(src);
 #if B(6)
   D_00307C80 = 0;
-#else
+#elif !B(16)
   int D_00307C80 = 0;
 #endif
-#if B(13)
+#if B(16)
+  int surface2 = func_0014E340(D_00307C70, D_00307C80 = 0);
+#elif B(13)
 #define surface2 surface
   surface2 = func_0014E340(D_00307C70, 0);
 #elif B(14)
