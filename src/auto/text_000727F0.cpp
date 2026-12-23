@@ -423,6 +423,7 @@ static __forceinline void DrawGlyph(unsigned char &mode, float *a, float *b, int
 void func_00073600(unsigned char mode, float *a, float *b, int color, float *u, float *v)
 {
   extern float D_002FA508, D_002FA510;
+  int tint = color;
   float slope = (a[0] - D_002FA508) / (D_002FA510 - D_002FA508) * ((a[1] - 240.0f) * 0.00416666688f) * 50.0f;
   a[1] -= slope;
   b[1] -= slope;
@@ -431,12 +432,12 @@ void func_00073600(unsigned char mode, float *a, float *b, int color, float *u, 
     return;
   }
   if (a[0] > D_002FA508) {
-    DrawGlyph(mode, a, b, color, u, v);
+    DrawGlyph(mode, a, b, tint, u, v);
   } else {
     float t = (a[0] - D_002FA508) / (a[0] - b[0]);
     a[0] = D_002FA508;
     u[0] = (u[1] - u[0]) * t + u[0];
-    DrawGlyph(mode, a, b, color, u, v);
+    DrawGlyph(mode, a, b, tint, u, v);
   }
 }
 
