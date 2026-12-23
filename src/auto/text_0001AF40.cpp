@@ -22,42 +22,43 @@ void func_0001AF40(int param_1)
   extern char D_0000FFFF;
   int uVar1;
   int iVar2;
-  int *piVar3;
   unsigned int uVar4;
   int iVar5;
-  unsigned int local_64;
+  int *piVar3;
+  int local_64;
   int local_60;
   float local_5c;
-  double f;
   __declspec(align(16)) char local_50[64];
 
-  uVar1 = **(int **)(*(int *)(param_1 + 0x2c) + 0x2c);
   iVar5 = *(int *)(param_1 + 0x114);
+  uVar1 = **(int **)(*(int *)(param_1 + 0x2c) + 0x2c);
   func_00110060(*(int *)(param_1 + 0x2c), local_50);
-  uVar4 = 0;
   func_00110330(*(int *)(param_1 + 0x2c), 0);
   iVar2 = *(int *)(param_1 + 0x2c);
   if (*(unsigned char *)(iVar2 + 0x22) == D_003268B0) {
     local_60 = *(int *)(iVar2 + 0x124);
   } else {
-    piVar3 = *(int **)(iVar2 + 0x28);
-    local_60 = uVar4;
-    for (; piVar3 != (int *)uVar4; piVar3 = (int *)piVar3[3]) {
-      if (*(unsigned char *)(*piVar3 + 0x22) == D_003268B0) {
-        local_60 = *(int *)(*piVar3 + 0x124);
+    int p = *(int *)(iVar2 + 0x28);
+    local_60 = 0;
+    while (p != 0) {
+      if (*(unsigned char *)(*(int *)p + 0x22) == D_003268B0) {
+        local_60 = *(int *)(*(int *)p + 0x124);
         break;
       }
+      p = *(int *)(p + 0xc);
     }
   }
   local_64 = 0xff;
-  *(int *)&local_5c = 0xbf800000;
+  local_5c = -1.0f;
+  uVar4 = 0;
   if (uVar4 < *(unsigned short *)(iVar5 + 0x2e)) {
     piVar3 = (int *)(iVar5 + 0x6c);
     do {
       if (*piVar3 == 0) break;
       if (*(int *)(*piVar3 + 0x140) == 0) {
-        if ((f = func_000A2310(piVar3 - 0xe)) > local_5c) {
-          local_5c = (float)f;
+        float f = func_000A2310(piVar3 - 0xe);
+        if (f > local_5c) {
+          local_5c = f;
           local_64 = uVar4;
         }
       }
@@ -65,7 +66,7 @@ void func_0001AF40(int param_1)
       piVar3 = piVar3 + 0x10;
     } while (uVar4 < *(unsigned short *)(iVar5 + 0x2e));
   }
-  if (!(uVar4 < *(unsigned short *)(iVar5 + 0x2e))) {
+  if (uVar4 >= *(unsigned short *)(iVar5 + 0x2e)) {
     func_0001AED0(*(int *)(local_64 * 0x40 + 0x6c + iVar5));
     uVar4 = local_64;
   }
