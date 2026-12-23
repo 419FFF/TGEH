@@ -421,16 +421,41 @@ unsigned char func_00139A70(void) { extern int D_00332AF0,D_00332AE0,D_00332AE4,
 
 void func_00139B10(int p){extern int D_00332AD8,D_00332ACC;extern int func_0013AF50(...),func_00139370(...),func_00139630(...),func_0013AF70(...);extern void __stdcall func_00109C1F(int);if(!p)return;func_0013AF50(D_00332AD8);func_00139370(p);if(!*(int*)(p+0x90)){func_00139630(p);func_0013AF70(D_00332AD8);return;}*(int*)(p+0x90)=6;func_00109C1F(D_00332ACC);func_0013AF70(D_00332AD8);}
 
-void func_00139B80(char *p){extern int D_00332AD8,D_00332ACC;extern char D_00332AE0;extern void func_0013AF50(int),func_0013AF70(int),func_0011C3E0(void*),func_0011C3B0(void*,void*,void*),func_00139690(void);extern int func_00131C80(char*,int);extern void __stdcall func_00109C1F(int);
-if(p){
-func_0013AF50(D_00332AD8);
-switch(*(int*)(p+0x90)){
-case 0:*(unsigned char*)(p+0xb8)|=4;*(int*)(p+0x90)=1;*(int*)(p+0x94)=func_00131C80(p+0x10,0);func_0011C3E0(p);func_0011C3B0(&D_00332AE0,p,p);func_00109C1F(D_00332ACC);func_0013AF70(D_00332AD8);return;
-case 1:*(unsigned char*)(p+0xb8)|=4;break;
-case 2:func_00139690();break;
-case 5:*(int*)(p+0x90)=4;func_00109C1F(D_00332ACC);break;
+void func_00139B80(char *p)
+{
+  extern int D_00332AD8, D_00332ACC;
+  extern char D_00332AE0;
+  void func_0013AF50(int);
+  void func_0013AF70(int);
+  void func_0011C3E0(void *);
+  void func_0011C3B0(void *, void *, void *);
+  int func_00131C80(char *, int);
+  void __stdcall func_00109C1F(int);
+  int __stdcall _func_00109C1F(int);
+  if (!p) return;
+  func_0013AF50(D_00332AD8);
+  switch (*(int *)(p + 0x90)) {
+  case 0:
+    *(unsigned char *)(p + 0xb8) |= 4;
+    *(int *)(p + 0x90) = 1;
+    *(int *)(p + 0x94) = func_00131C80(p + 0x10, 0);
+    func_0011C3E0(p);
+    func_0011C3B0(&D_00332AE0, p, p);
+    _func_00109C1F(D_00332ACC);
+    break;
+  case 1:
+    *(unsigned char *)(p + 0xb8) |= 4;
+    break;
+  case 2:
+    func_00139690((int)p);
+    break;
+  case 5:
+    *(int *)(p + 0x90) = 4;
+    func_00109C1F(D_00332ACC);
+    break;
+  }
+  func_0013AF70(D_00332AD8);
 }
-func_0013AF70(D_00332AD8);}}
 
 void func_00139C70(int v) { extern unsigned D_00334CA0; extern int D_00332B88[64],D_00332B84[64]; extern int __stdcall func_001AF9D9(int,int*); unsigned i; int st; unsigned n=D_00334CA0; for(i=0;i<n;i++)if(D_00332B88[i]==v)break; if(i!=n){ D_00332B88[i]=D_00332B84[n]; n--; D_00334CA0=n; D_00332B88[n]=v; } do func_001AF9D9(v,&st); while(st==1); }
 
