@@ -782,7 +782,7 @@ hidden:
             float x = func_00131230(angle);
             float y = func_00131250(angle);
             hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
-            angle = to_radians((float)(i+1) * 6.0f);
+            angle = V==1 ? (float)(i+1) * 6.0f * __D_001D2A10 : (float)(i+1) * 6.0f * D_001D2A10;
             x = func_00131230(angle);
             y = func_00131250(angle);
             hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
