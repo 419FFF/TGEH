@@ -2,11 +2,12 @@
 #include "common.h"
 #include "ghidra.h"
 
+static int D_002FDDBC;
+static float D_002FDDD8;
+static float D_002FDDDC;
+
 void _func_00086AA0(float param_1)
 {
-  extern int D_002FDDD8;
-  extern int D_002FDDBC;
-  extern int D_002FDDDC;
   int *p = (int *) D_002FDDBC;
   int old = D_002FDDD8;
   D_002FDDDC = old;
