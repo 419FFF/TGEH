@@ -37,7 +37,7 @@ extern int* D_00313BAC;
 Obj_0011BF40* func_0011BF40(int, int);
 int func_0011BDD0(Obj_0011BF40*, int);
 int func_00138E80(Obj_000B0F10*, int, int, void**, int*);
-int func_00138BD0(void*, int*, int);
+int func_00138BD0(void*, void*, int);
 void func_0011B990(Obj_0011BF40*);
 struct Params_00138E80 {
     int unk0;
