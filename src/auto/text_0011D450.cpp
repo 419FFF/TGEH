@@ -113,7 +113,7 @@ static __forceinline float ScaleToLargest(ParticleVec *v)
   v->x = v->x * s;
   v->y = v->y * s;
   v->z = v->z * s;
-  return s;
+  return 1.0f / s;
 }
 
 #pragma optimize("y", on)
