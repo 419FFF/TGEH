@@ -357,7 +357,7 @@
       *(int *)(q + 0x140) = y;
     }
 #elif LAND == 1
-    COPY_VEC3(q + 0x13c, &v);
+    COPYLAND(q + 0x13c, &v);
 #else
     MOVE_VEC3(q + 0x13c, &v);
 #endif
