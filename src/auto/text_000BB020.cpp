@@ -29,10 +29,41 @@ void func_000BB220(int i)
 }
 #pragma optimize("", on)
 
-void func_000BB2C0(int param_1){int func_000A2310(...);int object_get_property(...);int anim_play(...);int func_000A23B0(...);int func_001313C0(...);int func_000BB220(...);extern int D_00314414,D_00314370,D_00314394,D_00314544;extern float D_001D27FC,D_001D290C,D_001D314C,D_001D27F8,D_001D2A1C,D_001E461C,D_001D6784;extern int D_001D2968,D_001D2ACC;int off=param_1*0x1f0;int *p;volatile float f;float g;f=(float)func_000A2310(*(int *)((char *)&D_00314414+off)+100);
-if(*(float *)((char *)&D_00314370+off)<D_001D27FC){p=(int *)object_get_property(*(int *)((char *)&D_00314414+off),&D_001D2968,0);g=(float)p[0];if(p[0]<0)g+=D_001D290C;if(g<=f){g=(float)p[1];if(p[1]<0)g+=D_001D290C;if(f<=g)return;}anim_play(*(int *)((char *)&D_00314414+off)+100,2,p[0],p[1],p[2],0x3e4ccccd);return;}
-p=(int *)object_get_property(*(int *)((char *)&D_00314414+off),&D_001D2ACC,0);g=(float)p[0];if(p[0]<0)g+=D_001D290C;if(g<=f){g=(float)p[1];if(p[1]<0)g+=D_001D290C;if(f<=g)goto done;}anim_play(*(int *)((char *)&D_00314414+off)+100,2,p[0],p[1],p[2],0x3e4ccccd);
-done:func_000A23B0(*(int *)((char *)&D_00314414+off)+100,*(float *)((char *)&D_00314370+off)*D_001D314C);f=*(float *)((char *)&D_00314370+off);if(f>D_001D2A1C)f=D_001D2A1C;f=f*D_001E461C+*(float *)((char *)&D_00314394+off);*(float *)((char *)&D_00314394+off)=f;if(f>D_001D27F8)*(float *)((char *)&D_00314394+off)=f-D_001D27F8;int x=func_001313C0(*(float *)((char *)&D_00314394+off)*D_001D6784);if(x!=*(int *)((char *)&D_00314544+off)){*(int *)((char *)&D_00314544+off)=x;func_000BB220(param_1);}}
+void func_000BB2C0(int index)
+{
+    float func_000A2310(int);
+    int object_get_property(...);
+    void anim_play(int, int, int, int, int, float);
+    void func_000A23B0(int, float);
+    int func_001313C0(float);
+    extern char D_00314414[], D_00314370[], D_00314394[], D_00314544[], D_001D2968[], D_001D2ACC[];
+    extern float D_001E461C;
+    struct Range { unsigned int start, end; int speed; } *range;
+    int o = index * 0x1f0;
+    float frame = func_000A2310(*(int *)(D_00314414 + o) + 0x64);
+
+    if (*(float *)(D_00314370 + o) < 100.0f) {
+        range = (Range *)object_get_property(*(int *)(D_00314414 + o), D_001D2968, 0);
+        if ((float)range->start > frame || (float)range->end < frame)
+            anim_play(*(int *)(D_00314414 + o) + 0x64, 2, range->start, range->end, range->speed, 0.2f);
+        return;
+    }
+    range = (Range *)object_get_property(*(int *)(D_00314414 + o), D_001D2ACC, 0);
+    if ((float)range->start > frame || (float)range->end < frame)
+        anim_play(*(int *)(D_00314414 + o) + 0x64, 2, range->start, range->end, range->speed, 0.2f);
+    func_000A23B0(*(int *)(D_00314414 + o) + 0x64, *(float *)(D_00314370 + o) * 0.01f);
+    float speed = *(float *)(D_00314370 + o);
+    if (speed > 2000.0f)
+        speed = 2000.0f;
+    *(float *)(D_00314394 + o) += speed * D_001E461C;
+    if (*(float *)(D_00314394 + o) > 1000.0f)
+        *(float *)(D_00314394 + o) -= 1000.0f;
+    int step = func_001313C0(*(float *)(D_00314394 + o) * 0.004f);
+    if (step != *(int *)(D_00314544 + o)) {
+        *(int *)(D_00314544 + o) = step;
+        func_000BB220(index);
+    }
+}
 
 void func_000BB480(int param_1)
 {
