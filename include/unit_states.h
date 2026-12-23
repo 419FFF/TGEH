@@ -105,6 +105,7 @@
         void* buf;
         Obj_0011BF40* res;
         int arr[0x40];
+        Params_00138E80 params;
         t = func_0013B380(D_00313B00);
         D_00313B88 = 0x20;
         OPEN_UNIT(obj, r)
