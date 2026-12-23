@@ -8,7 +8,7 @@ extern "C" unsigned int __cdecl _rotl(unsigned int, int);
 struct V3_00131060 { float x, y, z; };
 static __forceinline void cross_00131060(float *out, const float *a, const float *b)
 {
-  out[0] = b[2] * a[1] - b[1] * a[2];
+      out[0] = a[1] * b[2] - b[1] * a[2];
   out[1] = a[2] * b[0] - a[0] * b[2];
   out[2] = a[0] * b[1] - a[1] * b[0];
 }
@@ -79,13 +79,13 @@ void func_00131060(float *p1, float *p2, float *out)
     ((int *)a)[0] = ((int *)p1)[0]; ((int *)a)[1] = ((int *)p1)[1]; ((int *)a)[2] = ((int *)p1)[2];
     func_0012EA60(b);
     func_0012EA60(a);
-    cross_00131060(c, a, b);
+    crossV_00131060(*(V3_00131060 *)c, *(V3_00131060 *)a, *(V3_00131060 *)b);
     if (c[0] == 0.0f && c[1] == 0.0f && c[2] == 0.0f) {
         out[0] = 0; out[1] = 0; out[2] = 0; out[3] = 0;
         return;
     }
     func_0012EA60(c);
-    dot = dot_00131060(a, b);
+    dot = b[0] * a[0] + b[1] * a[1] + b[2] * a[2];
     if (func_00131210(dot) > 1.0f) {
         out[0] = 0; out[1] = 0; out[2] = 0; out[3] = 0;
         return;
