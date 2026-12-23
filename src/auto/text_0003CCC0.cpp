@@ -26,25 +26,17 @@ static inline void set_path(char *s, Vec3_3CCC0 from, Vec3_3CCC0 to, float rate)
   *(Vec3_3CCC0 *)(s + 0x140) = to;
   s[0x1ae] = 0;
 }
-/* The path a state follows (its +0x134), worked on through a pointer of its own. */
-struct Path_3CCC0
-{
-  float from[3], to[3];
-  int unk18[9];
-  int unk3C, mode, unk44;
-  int unk48[6];
-  int time;
-  int unk64[8];
-  int lastMode;
-};
-static inline void set_mode_3CCC0(Path_3CCC0 *path, int mode)
+/* Sets a state's mode, now. The time goes through a pointer to the state's path (its +0x134): that keeps the
+   original's order of stores. */
+static inline void set_mode(char *s, int mode)
 {
   extern int D_00307DB4;
-  path->unk44 = 0;
-  path->unk3C = 0;
-  path->mode = mode;
-  path->lastMode = mode;
-  path->time = D_00307DB4;
+  char *path = s + 0x134;
+  *(int *)(s + 0x178) = 0;
+  *(int *)(s + 0x170) = 0;
+  *(int *)(s + 0x174) = mode;
+  *(int *)(s + 0x1b8) = mode;
+  *(int *)(path + 0x60) = D_00307DB4;
 }
 template <int V>
 static __forceinline void set_mode_try(char *s, int mode)
