@@ -2,6 +2,30 @@
 #include "common.h"
 #include "ghidra.h"
 struct Vec_D54E0 { int x,y,z; };
+struct SceneObject { char pad00[0x2c]; int root; char pad30[0x10]; float pos[4]; };
+/* one of the two talking heads (pinky at D_0031B860, brain at D_0031B910) */
+struct TalkingHead {
+    int bone;            /* 0x00 */
+    SceneObject *object; /* 0x04 */
+    int pad08[2];
+    int matrix[12];      /* 0x10 */
+    Vec_D54E0 origin;    /* 0x40 */
+    int pad4c[17];
+    int anim;            /* 0x90 */
+    Vec_D54E0 pos;       /* 0x94 */
+    int state;           /* 0xa0 */
+};
+void func_00110060(int obj, void *data);
+void func_0012F730(float *out, int input1, void *data);
+void func_000D51E0(int param1, int param2);
+static inline void AttachHead(TalkingHead *head, SceneObject *object)
+{
+    float v[4];
+    func_00110060(object->root, head->matrix);
+    func_0012F730(v, (int)object->pos, head->matrix);
+    head->origin = *(Vec_D54E0 *)v;
+    head->pos = *(Vec_D54E0 *)v;
+}
 extern int D_0031B900, D_0031B910, D_0031B950, D_0031B954, D_0031B958, D_0031B9A4, D_0031B9A8, D_0031B9AC;
 extern int D_0031B864, D_0031B860, D_0031B8A0, D_0031B8A4, D_0031B8A8, D_0031B8F4, D_0031B8F8, D_0031B8FC, D_0031B8F0;
 extern char D_001DAE4C, D_001DAE44, D_001D748C, D_001DAE3C, D_0031B920, D_0031B870;
