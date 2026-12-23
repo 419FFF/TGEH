@@ -321,41 +321,35 @@ int func_000E37C0(unsigned int param_1)
   int func_00110330(...);
   float func_00131760(void);
   int func_0009D280(...);
-  extern char D_001DC054;
-  extern char D_001DC04C;
-  extern char D_001DC044;
-  char *new_var;
-  extern char D_001DC03C;
+  extern char D_001DC054, D_001DC04C, D_001DC044, D_001DC03C;
   extern int D_003234B8;
   extern float D_001D2C00;
-  int a[4];
-  a[0] = func_0009C6A0(param_1, &D_001DC054);
-  a[1] = func_0009C6A0(param_1, &D_001DC04C);
-  new_var = &D_001DC044;
-  a[2] = func_0009C6A0(param_1, new_var);
-  a[3] = func_0009C6A0(param_1, &D_001DC03C);
-  int result = 0;
+  int parts[4];
+  parts[0] = func_0009C6A0(param_1, &D_001DC054);
+  parts[1] = func_0009C6A0(param_1, &D_001DC04C);
+  parts[2] = func_0009C6A0(param_1, &D_001DC044);
+  parts[3] = func_0009C6A0(param_1, &D_001DC03C);
+  int shown = 0;
   int bit = 1;
-  int i = 0;
-  do
+  for (int i = 0; i != 4; i++)
   {
-    int p = a[i];
-    if (p)
+    int part = parts[i];
+    if (part)
     {
-      func_0009D3E0(p);
-      func_00110330(*((int *) (p + 0x2c)), 0);
-      if (func_00131760() >= ((D_003234B8 * D_001D2C00) + 1))
+      func_0009D3E0(part);
+      func_00110330(*(int *)(part + 0x2c), 0);
+      float roll = func_00131760();
+      float chance = D_003234B8 * D_001D2C00;
+      if (roll < chance)
       {
-        result += bit;
-        func_00110330(*((int *) (p + 0x2c)), 1);
-        func_0009D280(p);
+        shown += bit;
+        func_00110330(*(int *)(part + 0x2c), 1);
+        func_0009D280(part);
       }
     }
     bit += bit;
-    ++i;
   }
-  while (i != 4);
-  return result;
+  return shown;
 }
 
 void func_000E3880(int param_1, char *owner, int **item, int mode)
