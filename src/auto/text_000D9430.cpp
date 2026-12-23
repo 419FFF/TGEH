@@ -251,7 +251,6 @@ void __cdecl _func_000DA100(void)
 {
     extern int _D_0031E514, _D_0031B864, _D_0031B900;
     extern unsigned int *_D_0031B8F0; /* first and last frame */
-    extern float _D_0031E6B4;
     extern char _D_001DB360, _D_001DB370;
     extern int __cdecl _func_0009C7A0(int, void *, int);
     extern float __cdecl _func_000A2310(int);
@@ -266,22 +265,22 @@ void __cdecl _func_000DA100(void)
     if (_D_0031B900 == 0x21) {
         anim = _func_0009C7A0(_D_0031B864, &_D_001DB370, 0);
         frame = _func_000A2310(_D_0031B864 + 100);
-        _D_0031E6B4 += *(float *)(g + 0x918) * 5.0f;
-        if (_D_0031E6B4 >= 1.0f) {
+        D_0031E6B4 += *(float *)(g + 0x918) * 5.0f;
+        if (D_0031E6B4 >= 1.0f) {
             frame += 1.0f;
             if (frame > _D_0031B8F0[1])
                 frame = (float)_D_0031B8F0[0];
             target = (int)frame;
             _func_000A22B0(_D_0031B864 + 100, 1, target, target, *(int *)(anim + 8), 0.2f);
-            _D_0031E6B4 = 0.0f;
+            D_0031E6B4 = 0.0f;
             sound_play(sound_find(*(int *)(_D_0031E514 + 0x10), &_D_001DB360), 0);
-        } else if (_D_0031E6B4 <= -1.0f) {
+        } else if (D_0031E6B4 <= -1.0f) {
             frame -= 1.0f;
             if (frame < _D_0031B8F0[0])
                 frame = (float)_D_0031B8F0[1];
             target = (int)frame;
             _func_000A22B0(_D_0031B864 + 100, 1, target, target, *(int *)(anim + 8), 0.2f);
-            _D_0031E6B4 = 0.0f;
+            D_0031E6B4 = 0.0f;
             sound_play(sound_find(*(int *)(_D_0031E514 + 0x10), &_D_001DB360), 0);
         }
     }
