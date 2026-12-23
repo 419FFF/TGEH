@@ -150,6 +150,7 @@ void func_0001EAC0(int p)
 {
     int *s;
     int o;
+    int st;
     int *v;
     float r;
     float f;
