@@ -451,7 +451,7 @@ void func_00092240(int param){extern int D_00306E40,D_00306E3C,D_00306E44,D_0030
 #pragma optimize("", on)
 void func_00092300(void)
 {
-  extern undefined4 D_00306E38;
+  extern int D_00306E38;
   int func_0011CFC0(...);
   extern undefined4 D_00306E40;
   if (D_00306E38 == 0) {
@@ -462,4 +462,33 @@ void func_00092300(void)
 }
 
 #pragma optimize("", on)
-void _func_00092330(int p) { extern int D_00306E4C,g_player,D_00306E38,D_00306E3C,D_00306E48,D_0030809C,D_00306E40; extern float D_001D27B8; int func_00115170(...),func_00110060(...),func_0012F2E0(...),func_00110420(...),func_00110480(...),func_0011CFC0(...); char a[0x30],b[0x4c],c[0x0c]; int i,n; float *v; func_00115170(*(int*)(g_player+0x98),D_00306E4C,a);func_00110060(*(int*)(g_player+0x2c),b);func_0012F2E0(a,c); if(D_00306E38){n=*(int*)(p+0x15c);i=0;if(n>=4){v=(float*)(*(int*)(p+0x160)+0x78);do{if(v[-0x16]!=D_001D27B8){i++;goto tail;}if(v[0]!=D_001D27B8){i++;goto tail;}if(v[0x16]!=D_001D27B8){i+=2;goto tail;}if(v[0x2c]!=D_001D27B8){i+=3;goto tail;}i+=4;v+=0x58;}while(i<n-3);}tail:while(i<n){v=(float*)(*(int*)(p+0x160)+0x20+i*0x58);if(v[0]!=D_001D27B8)break;++i;}if(i==n){D_00306E38=0;func_00110420(*(int*)(D_00306E48+0xe0),D_00306E3C);func_00110480(D_0030809C,D_00306E3C,8);}}if(**(int**)(g_player+0x110)!=0x1b&&D_00306E38==0){D_00306E38=10;func_0011CFC0(D_00306E40+0x54,0x3a83126f);}}
+void _func_00092330(int p)
+{
+    extern int D_00306E4C, g_player, D_00306E38, D_00306E3C, D_00306E48, D_0030809C, D_00306E40;
+    int func_00115170(...), func_00110060(...), func_0012F2E0(...), func_00110420(...), func_00110480(...), func_0011CFC0(...);
+    __declspec(align(16)) float bone[16];
+    __declspec(align(16)) float world[16];
+    unsigned int i;
+
+    func_00115170(*(int *)(g_player + 0x98), D_00306E4C, bone);
+    func_00110060(*(int *)(g_player + 0x2c), world);
+    func_0012F2E0(bone, world);
+    (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[0] = bone[12];
+    (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[1] = bone[13];
+    (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[2] = bone[14];
+    if (D_00306E38) {
+        for (i = 0; i < *(unsigned int *)(p + 0x15c); i++) {
+            if ((*(S91B50_Entry **)(p + 0x160))[i].alive != 0.0f)
+                break;
+        }
+        if (i == *(unsigned int *)(p + 0x15c)) {
+            D_00306E38 = 0;
+            func_00110420(*(int *)(D_00306E48 + 0xe0), D_00306E3C);
+            func_00110480(D_0030809C, D_00306E3C, 8);
+        }
+    }
+    if (**(int **)(g_player + 0x110) != 0x1b && D_00306E38 == 0) {
+        D_00306E38 = 10;
+        func_0011CFC0(D_00306E40 + 0x54, 0x3a83126f);
+    }
+}
