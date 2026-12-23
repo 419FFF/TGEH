@@ -157,15 +157,21 @@ static __forceinline int XmPeriod(unsigned char flags, unsigned char note, const
   } \
   else \
   { \
+    int start, from, span, next, frac; \
     (chan)->volEnv.stopped = 0; \
     (chan)->volEnv.tick = param; \
-    if ((ins)->volPoints[j + 1].pos - (ins)->volPoints[j].pos) \
-      (chan)->volEnv.delta = (((ins)->volPoints[j + 1].value << 16) - ((ins)->volPoints[j].value << 16)) / ((ins)->volPoints[j + 1].pos - (ins)->volPoints[j].pos); \
+    next = j + 1; \
+    start = (ins)->volPoints[j].value << 16; \
+    from = (ins)->volPoints[j].pos; \
+    span = (ins)->volPoints[j + 1].pos - from; \
+    if (span) \
+      (chan)->volEnv.delta = (((ins)->volPoints[next].value << 16) - start) / span; \
     else \
       (chan)->volEnv.delta = 0; \
-    (chan)->volEnv.frac = ((chan)->volEnv.tick - (ins)->volPoints[j].pos) * (chan)->volEnv.delta + ((ins)->volPoints[j].value << 16); \
-    (chan)->volEnv.pos = j + 1; \
-    (chan)->volEnv.value = (chan)->volEnv.frac >> 16; \
+    frac = ((chan)->volEnv.tick - from) * (chan)->volEnv.delta + start; \
+    (chan)->volEnv.frac = frac; \
+    (chan)->volEnv.pos = next; \
+    (chan)->volEnv.value = frac >> 16; \
   } \
 }
 
