@@ -259,6 +259,9 @@
     func_0012F7A0(&offset, q + 0x270);
     float *pos = (float *)(p + 0xe8);
     COPY_VEC3(&v, p + 0xe8);
+#ifdef UPDECL
+    UPDECL
+#endif
     vec3_sub(&up, q + 0x2a0, &offset);
     func_0012EA60(&up);
     COPYUP(&swing.row[1], &up);
