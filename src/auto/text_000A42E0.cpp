@@ -685,7 +685,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         HudMatrix matrix;
         func_0012F120(matrix.m);
         digit.angle += dt;
-        if (digit.angle > 1.0f) digit.angle -= 1.0f;
+        if (C != 18 && digit.angle > 1.0f) digit.angle -= 1.0f;
         float saved;
         D_003126B0 += dt * 1.6f;
         D_003126B4 += dt * 1.3f;
