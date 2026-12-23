@@ -463,9 +463,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             if (trips.state != 1) trips.state = 2;
             else trips.time = 10;
             func_00011130(&pieces.items[0].x, &pieces.items[1].x, &pieces.items[2].x, &pieces.items[3].x, &trips.items[index].x);
-            if (C == 31) { for (int j = 0; j < 4; ++j) pieces.states[j] = 0; }
-            else if (C == 32) { pieces.states[0] = 0; pieces.states[1] = 0; pieces.states[2] = 0; pieces.states[3] = 0; }
-            else pieces.states[0]=pieces.states[1]=pieces.states[2]=pieces.states[3]=0;
+            pieces.states[0]=pieces.states[1]=pieces.states[2]=pieces.states[3]=0;
             pieces.complete = 1;
         }
         break;
