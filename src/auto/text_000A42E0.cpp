@@ -332,22 +332,6 @@ static __forceinline bool hud_idle() {
     return HUD_IDLE && !_func_000A6690();
 }
 
-static __forceinline void from_int(float &f, unsigned i) { f = i; }
-static __forceinline float percent_of(const float &f) { return f * (5.0f / 3.0f); }
-static __forceinline int hud_busy() {
-    if (trips.state) return 1;
-    if (counters.state) return 1;
-    if (pieces.state) return 1;
-    if (timer.state) return 1;
-    if (coins.state) return 1;
-    if (lives.state) return 1;
-    if (hud_clock.state) return 1;
-    if (sign.state) return 1;
-    if (actor_sign.state) return 1;
-    if (pieces.complete) return 1;
-    return _func_000A6690();
-}
-
 #define CUT(n) if (C == n) return;
 template <int C> static __forceinline void hud_draw(int param_1) {
     float dt;
