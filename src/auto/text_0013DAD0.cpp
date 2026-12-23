@@ -55,7 +55,7 @@ char *__fastcall func_0013DAD0(int idx, int type, char *dst)
 }
 extern "C" char *__cdecl strcat(char *dst, const char *src);
 #pragma intrinsic(strcat)
-void __fastcall func_0013DBF0(int m, char *dst)
+static __declspec(noinline) void func_0013DBF0(int m, char *dst)
 {
   extern char *D_001E8AB8, *D_001E8AB4, *D_001E8AAC, *D_001E8AB0;
   switch (m & 3) {
