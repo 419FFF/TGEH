@@ -839,7 +839,7 @@ static __forceinline void Row(XmModule *mod)
       chan->realNote = (note->note + smp->relativeNote) - 1;
       if (mod->flags & 1)
       {
-        period = (short) (-(chan->realNote * 64) - smp->finetune / 2) + 0x1e00;
+        period = 0x1e00 - chan->realNote * 64 - smp->finetune / 2;
       }
       else
       {
