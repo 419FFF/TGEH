@@ -1074,7 +1074,7 @@ void func_0012BF00(XmModule *mod)
         break;
 
       case 16:
-        mod->globalVolume = new_var2;
+        mod->globalVolume = note->param;
         if (mod->globalVolume > 0x40)
       {
         mod->globalVolume = 0x40;
