@@ -121,6 +121,24 @@ struct XmModule
   int row, order, patternDelay, nextRow, nextOrder;
 };
 
+/* A note's Amiga period, its finetune interpolated (_func_0012BC90, inlined here). */
+static inline int XmAmigaPeriod(int note, int finetune)
+{
+  extern int D_001E7EA8[];
+  extern int D_001E7EAC[];
+  int period = D_001E7EA8[note];
+  if (finetune < 0 && note != 0)
+  {
+    int *entry = &D_001E7EA8[note];
+    period += ((period - entry[-1]) * finetune) / 128;
+  }
+  else
+  {
+    period += ((D_001E7EAC[note] - period) * finetune) / 128;
+  }
+  return period;
+}
+
 /* The period of a note: linear, or from the Amiga table with the finetune interpolated. */
 static __forceinline int XmPeriod(unsigned char flags, unsigned char note, const XmSample *sample)
 {
