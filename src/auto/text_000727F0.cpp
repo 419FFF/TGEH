@@ -362,7 +362,45 @@ void func_000733C0(void)
 
 #pragma optimize("t", off)
 #pragma optimize("y", on)
-void func_00073450(int *a,int *b){void func_00137A20(void);void func_00137A60(void);void func_00137A90(int,int);extern volatile int _D_00332738,_D_0033273C,_D_00332740;int x,y; x=a[0];y=a[1];func_00137A20();_D_00332738=x;_D_0033273C=y;_D_00332740=0;func_00137A60();func_00137A90(b[0],a[0]);x=b[0];y=a[1];func_00137A20();_D_00332738=x;_D_0033273C=y;_D_00332740=0;func_00137A60();func_00137A90(b[1],a[0]);x=b[0];y=b[1];func_00137A20();_D_00332738=x;_D_0033273C=y;_D_00332740=0;func_00137A60();func_00137A90(b[1],a[1]);x=b[0];y=b[1];func_00137A20();_D_00332738=x;_D_0033273C=y;_D_00332740=0;func_00137A60();func_00137A90(b[1],a[1]);x=a[0];y=b[1];func_00137A20();_D_00332738=x;_D_0033273C=y;_D_00332740=0;func_00137A60();func_00137A90(b[0],a[1]);x=a[0];y=a[1];func_00137A20();_D_00332738=x;_D_0033273C=y;_D_00332740=0;func_00137A60();func_00137A90(b[0],a[0]);}
+static __declspec(noinline) void func_00073450(float *a, float *b, int color, int *u, int *v)
+{
+  void func_00137A20(void);
+  void func_00137A60(int);
+  void func_00137A90(int, int);
+  extern float D_00332738, D_0033273C, D_00332740;
+  float x, y;
+
+  y = a[1]; x = a[0];
+  func_00137A20();
+  D_00332738 = x; D_0033273C = y; D_00332740 = 0.0f;
+  func_00137A60(color);
+  func_00137A90(u[0], v[0]);
+  y = a[1]; x = b[0];
+  func_00137A20();
+  D_00332738 = x; D_0033273C = y; D_00332740 = 0.0f;
+  func_00137A60(color);
+  func_00137A90(u[1], v[0]);
+  y = b[1]; x = b[0];
+  func_00137A20();
+  D_00332738 = x; D_0033273C = y; D_00332740 = 0.0f;
+  func_00137A60(color);
+  func_00137A90(u[1], v[1]);
+  y = b[1]; x = b[0];
+  func_00137A20();
+  D_00332738 = x; D_0033273C = y; D_00332740 = 0.0f;
+  func_00137A60(color);
+  func_00137A90(u[1], v[1]);
+  y = b[1]; x = a[0];
+  func_00137A20();
+  D_00332738 = x; D_0033273C = y; D_00332740 = 0.0f;
+  func_00137A60(color);
+  func_00137A90(u[0], v[1]);
+  y = a[1]; x = a[0];
+  func_00137A20();
+  D_00332738 = x; D_0033273C = y; D_00332740 = 0.0f;
+  func_00137A60(color);
+  func_00137A90(u[0], v[0]);
+}
 
 void func_00073600(int mode,float *a,float *b,int c,float *point,int f){extern float D_001D27D0,D_001D6014,D_002FA508,D_002FA510,D_001D35F8,D_002FA520,D_001D6004,D_001D6000,D_001D6008,D_001D6010,D_001D600C;extern int D_002FA524,D_0032B70C;extern char D_002FA5BB;float func_00137870(...);int func_0006F4D0(...),func_00073450(...);double k=((double)(*a-D_002FA508)/(D_002FA510-D_002FA508))*((a[1]-D_001D27D0)*D_001D6014)*D_001D35F8;a[1]-=(float)k;b[1]-=(float)k;if(b[0]<D_002FA508){b[0]=a[0];return;}if(a[0]<=D_002FA508){double ratio=(a[0]-D_002FA508)/(a[0]-b[0]);point[0]=(float)((point[1]-point[0])*ratio+point[0]);a[0]=D_002FA508;}if(D_002FA524==0 ? D_002FA5BB!=(char)mode : D_002FA5BB==(char)mode){func_00073450((int)a,(int)b);return;}c=func_00137870(0x3f800000,(D_002FA520*D_001D6004+D_001D6000)*D_001D6008,(D_002FA520*D_001D6010+D_001D600C)*D_001D6008,0x3f32b2b3);func_0006F4D0(1);((void (*)(int,float *,float *,int,float *,int))D_0032B70C)(mode,a,b,c,point,f);D_0032B70C=0;}
 
@@ -1155,72 +1193,39 @@ void func_00075620(char param_1)
 {
   extern char D_002FA5ED;
   extern int D_002FA544;
-
-  extern int D_002FA3E8;
-
+  extern float D_002FA3E8;
   int func_00070380(...);
-  int local_20;
-  int local_1c;
-  int local_18;
-  int local_14;
-  int local_10;
-  int local_c;
-  int local_8;
-  float local_4;
-  
-  local_10 = 0x3f800000;
-  local_c = 0x3f800000;
-  local_8 = 0x3f800000;
-  if (D_002FA5ED != '\0') {
-    if (D_002FA544 != D_002FA550) {
-      local_4 = D_002FA3E8;
-    }
-    else {
-      local_4 = D_001D27B0 - D_002FA3E8;
-    }
-    local_20 = 0x41a00000;
-    local_1c = 0x41a00000;
-    local_18 = 0x42200000;
-    local_14 = 0x41b80000;
-    func_00070380(&local_10,&local_20);
-    local_20 = 0x41a00000;
-    local_1c = 0x41a00000;
-    local_18 = 0x41b80000;
-    local_14 = 0x42200000;
-    func_00070380(&local_10,&local_20);
-    local_20 = 0x44160000;
-    local_1c = 0x41a00000;
-    local_18 = 0x441b0000;
-    local_14 = 0x41b80000;
-    func_00070380(&local_10,&local_20);
-    local_20 = 0x441a4000;
-    local_1c = 0x41a00000;
-    local_18 = 0x441b0000;
-    local_14 = 0x42200000;
-    func_00070380(&local_10,&local_20);
-    local_20 = 0x41a00000;
-    local_1c = 0x43e48000;
-    local_18 = 0x42200000;
-    local_14 = 0x43e60000;
-    func_00070380(&local_10,&local_20);
-    local_20 = 0x41a00000;
-    local_1c = 0x43e60000;
-    local_18 = 0x41b80000;
-    local_14 = 0x43dc0000;
-    func_00070380(&local_10,&local_20);
-    local_20 = 0x44160000;
-    local_1c = 0x43e48000;
-    local_18 = 0x441b0000;
-    local_14 = 0x43e60000;
-    func_00070380(&local_10,&local_20);
-    local_20 = 0x441a4000;
-    local_1c = 0x43dc0000;
-    local_18 = 0x441b0000;
-    local_14 = 0x43e60000;
-    func_00070380(&local_10,&local_20);
+  float rect[4];
+  float colour[4];
+  char next = *(volatile char *)&param_1;
+
+  colour[0] = 1.0f;
+  colour[1] = 1.0f;
+  colour[2] = 1.0f;
+  colour[3] = 1.0f;
+  if (D_002FA5ED) {
+    if (D_002FA544 != D_002FA550)
+      colour[3] = *(float *)&D_001D27B0 - *(float *)&D_002FA3E8;
+    else
+      colour[3] = *(float *)&D_002FA3E8;
+    rect[0] = 20.0f; rect[1] = 20.0f; rect[2] = 40.0f; rect[3] = 23.0f;
+    func_00070380(colour, rect);
+    rect[0] = 20.0f; rect[1] = 20.0f; rect[2] = 23.0f; rect[3] = 40.0f;
+    func_00070380(colour, rect);
+    rect[0] = 600.0f; rect[1] = 20.0f; rect[2] = 620.0f; rect[3] = 23.0f;
+    func_00070380(colour, rect);
+    rect[0] = 617.0f; rect[1] = 20.0f; rect[2] = 620.0f; rect[3] = 40.0f;
+    func_00070380(colour, rect);
+    rect[0] = 20.0f; rect[1] = 457.0f; rect[2] = 40.0f; rect[3] = 460.0f;
+    func_00070380(colour, rect);
+    rect[0] = 20.0f; rect[1] = 460.0f; rect[2] = 23.0f; rect[3] = 440.0f;
+    func_00070380(colour, rect);
+    rect[0] = 600.0f; rect[1] = 457.0f; rect[2] = 620.0f; rect[3] = 460.0f;
+    func_00070380(colour, rect);
+    rect[0] = 617.0f; rect[1] = 440.0f; rect[2] = 620.0f; rect[3] = 460.0f;
+    func_00070380(colour, rect);
   }
-  D_002FA5ED = param_1;
-  return;
+  D_002FA5ED = next;
 }
 
 void func_00075810(int param_1)
