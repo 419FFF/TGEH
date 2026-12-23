@@ -820,10 +820,6 @@ hidden:
 }
 
 void _func_000A42E0(int param_1) {
-    hud_update<4>(param_1);
-}
-
-static void old_000A42E0(int param_1) {
     float dt;
     int frame[21];
     float f[4];
