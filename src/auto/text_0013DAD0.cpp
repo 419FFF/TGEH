@@ -84,7 +84,7 @@ static __declspec(noinline) void func_0013DD90(char *dst, unsigned short flags)
 extern "C" char *__cdecl strcpy(char *, const char *);
 extern "C" char *__cdecl strcat(char *, const char *);
 #pragma intrinsic(strcpy, strcat, strlen)
-int func_0013DE00(int a)
+int func_0013DE00(unsigned short a)
 {
   extern char *D_001E8AA8, *D_001E8B14;
   extern char D_003785D8[];
