@@ -246,6 +246,7 @@
           int r;
           DECL_BUF
           int crc;
+          void* file;
           t = func_0013B380(D_00313B00);
           D_00313B88 = D_00313DAC;
           OPEN_UNIT(obj, r)
