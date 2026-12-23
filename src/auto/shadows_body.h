@@ -717,7 +717,11 @@
   func_0014AED0(0, viewNow.m);
   INVERT(inverse.m, viewNow.m);
   projection *= inverse;
-#if B(10)
+#if B(15)
+  float reach = D_00307C9C;
+  memset(&inverse, 0, sizeof(inverse));
+  inverse.m[12] = reach;
+#elif B(10)
   memset(&inverse, 0, sizeof(inverse));
   inverse.m[12] = D_00307C9C;
 #else
