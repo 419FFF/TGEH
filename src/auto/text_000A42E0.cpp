@@ -600,24 +600,8 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
                 func_000A2620(&COUNTER.x);
                 fov = HUD_FOV;
             } else {
-                if (HUD_X && !BIT(8)) {
-                    COUNTER.angle = counters.items[0].angle;
-                    spin_x<HUD_X>(&COUNTER);
-                } else if (OPT(2) == 1) {
-                    HudIcon *icon = &COUNTER;
-                    icon->angle = counters.items[0].angle;
-                    hud_spin_icon(icon);
-                } else if (OPT(2) == 2) {
-                    COUNTER.angle = counters.items[0].angle;
-                    func_0012FE20(COUNTER.mtx, 0, COUNTER.angle*6.28318023681640625f, 0);
-                } else if (OPT(2) == 3) {
-                    spun = COUNTER.mtx;
-                    COUNTER.angle = counters.items[0].angle;
-                    func_0012FE20(spun, 0, spun[16]*6.28318023681640625f, 0);
-                } else {
-                    COUNTER.angle = counters.items[0].angle;
-                    hud_spin(COUNTER.mtx);
-                }
+                COUNTER.angle = counters.items[0].angle;
+                spin_floats(&COUNTER.x);
                 fov = HUD_FOV_SMALL;
             }
             if (counters.icons[0] == 34 && counters.counts[i] <= 0) continue;
