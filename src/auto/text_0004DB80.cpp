@@ -89,6 +89,8 @@ static __forceinline void SetUp(DropMatrix *m, const DropVec3 *up)
   m->row[1].z = up->z;
   _func_0012EE00(&m->row[0], &m->row[1], &m->row[2]);
 }
+static __forceinline void Cross(DropVec4 *out, DropVec4 *a, DropVec4 *b) { _func_0012EE00(out, a, b); }
+static __forceinline void Cross2(DropVec4 *out, DropVec4 *a, DropVec4 *b) { _func_0012EE00(out, a, b); _func_0012EA60(out); }
 static __forceinline void SetUp2(DropMatrix *m, const DropVec3 *up)
 {
   m->row[1].x = up->x;
