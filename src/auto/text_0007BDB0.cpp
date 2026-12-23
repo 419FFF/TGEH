@@ -28,6 +28,19 @@ static inline void vtx_7BE40(struct V3_7BE40 v, int col, int u, int w)
   _func_00137A90(u, w);
 }
 
+static inline void vtx3_7BE40(float x, float y, float z, int col, int u, int w)
+{
+  extern float D_00332738;
+  extern float D_0033273C;
+  extern float D_00332740;
+  _func_00137A20();
+  D_00332738 = x;
+  D_0033273C = y;
+  D_00332740 = z;
+  _func_00137A60(col);
+  _func_00137A90(u, w);
+}
+
 void func_0007BDB0(void)
 {
   extern undefined4 D_002FA718;
