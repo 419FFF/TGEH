@@ -549,6 +549,15 @@ hidden:
             entry->angle += step;
             if (entry->angle > _D_001D27B0) entry->angle -= _D_001D27B0;
             if (D_00311B30[i] > 0) {
+                enum { PS = (N >> 6) & 3 };
+                if (PS) {
+                    float *mtx = entry->mtx;
+                    if (PS==1) func_0012FE20(mtx, 0, entry->angle*6.28318023681640625f, 0);
+                    else if (PS==2) hud_spin(mtx);
+                    else hud_spin_to(mtx, entry->angle);
+                    func_000845F0(entry->x - pieces.offset, entry->y, entry->w, entry->h, HUD_FOV, 1000, HUD_ASPECT, entry->icon, mtx, 1);
+                    continue;
+                }
                 if (V==1) hud_rotate(entry->mtx, entry->angle*6.28318023681640625f);
                 else if (V==7) ((HudModel *)entry->mtx)->spin();
                 else if (V>=4) { float *mtx = entry->mtx; float angle = entry->angle*6.28318023681640625f; func_0012FE20(mtx, 0, angle, 0); }
