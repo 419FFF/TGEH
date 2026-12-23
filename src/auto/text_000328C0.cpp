@@ -178,13 +178,27 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
     CUT(5);
     if (HITS & 0x100) {
         FallVec start, end;
-        float x = _D_002EE848.x, y = _D_002EE848.y, z = _D_002EE848.z;
-        end.x = x;
-        end.y = y;
-        end.z = z;
-        start.x = x * 0.4f;
-        start.y = y;
-        start.z = z * 0.4f;
+        if (BIT(11)) {
+            float x = _D_002EE848.x, y = _D_002EE848.y, z = _D_002EE848.z;
+            end.x = x;
+            end.y = y;
+            end.z = z;
+            start.x = x * 0.4f;
+            start.y = y;
+            start.z = z * 0.4f;
+        } else if (BIT(3)) {
+            end = _D_002EE848;
+            start.x = _D_002EE848.x * 0.4f;
+            start.y = _D_002EE848.y;
+            start.z = _D_002EE848.z * 0.4f;
+        } else {
+            end.x = _D_002EE848.x;
+            end.y = _D_002EE848.y;
+            end.z = _D_002EE848.z;
+            start.x = end.x * 0.4f;
+            start.y = end.y;
+            start.z = end.z * 0.4f;
+        }
         if (BIT(4)) func_0002E000(self, &start, &end, 0.2f, 0);
         else fall_move(self, &start, &end, 0.2f, 0);
         self->respawn = 1;
