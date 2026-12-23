@@ -210,7 +210,7 @@ int maximum=0;
 char *p=indices+2;
 float *v=values;
 unsigned left=rows;
-if(left>0) do {
+if(left) do {
  int used=0;
  p[-2]='A';p[-1]='A';p[0]='A';p[1]='A';
  unsigned j=0;
@@ -233,13 +233,13 @@ maximum=0;
 unsigned row=0,base=0;
  int offset=(char*)weights-indices;
 p=indices+2;
-if(rows>0) do {
+if(rows) do {
  float a=p[-2]==65?0.0f:values[base+p[-2]];
  int ib=base+p[-1], ic=base+p[0], id=base+p[1];
- long double b=p[-1]==65?(double)D_001D27B8:values[ib];
- long double c=p[0]==65?(double)D_001D27B8:values[ic];
- long double d=p[1]==65?(double)D_001D27B8:values[id];
- long double scale=D_001D66D8/(d+c+b+a);
+ double b=p[-1]==65?(double)D_001D27B8:values[ib];
+ double c=p[0]==65?(double)D_001D27B8:values[ic];
+ double d=p[1]==65?(double)D_001D27B8:values[id];
+ double scale=D_001D66D8/(d+c+b+a);
  unsigned char w1=(__int64)(scale*b);
  p[offset-1]=w1;
  unsigned char w2=(int)(scale*c);
@@ -497,7 +497,7 @@ void func_0013D7B0(int param_1, int param_2)
   }
   func_0013D500(uVar10);
   if (*(uint *)(param_1 + 0x20) < 2) {
-    func_0013D750(puVar3);
+    func_0013D750(param_1,(char *)puVar3);
   }
   else if (*(uint *)(param_1 + 0x20) == 2) {
     func_0013D590(param_1,puVar3);
