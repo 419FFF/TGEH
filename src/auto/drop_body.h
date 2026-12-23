@@ -243,8 +243,16 @@
         if (D_002EAF80)
         {
           int matrix;
-          COPY_VEC3(&b, pos);
+#if ZERO == 1
           msg.dir.x = msg.dir.y = msg.dir.z = 0.0f;
+          COPYPOS(&b, pos);
+#elif ZERO == 2
+          Inline::Set3(&msg.dir, 0.0f, 0.0f, 0.0f);
+          COPYPOS(&b, pos);
+#else
+          COPYPOS(&b, pos);
+          msg.dir.x = msg.dir.y = msg.dir.z = 0.0f;
+#endif
           func_001100A0(*(int *)(p + 0x2c), &matrix);
           func_0012F7A0(&b, matrix);
           COPY_VEC3(&msg.pos, &b);
