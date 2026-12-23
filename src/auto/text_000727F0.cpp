@@ -360,8 +360,6 @@ void func_000733C0(void)
   } while ((int)puVar4 < (int)&D_002FA3C8);
 }
 
-#pragma optimize("t", off)
-#pragma optimize("y", on)
 static __declspec(noinline) void func_00073450(float *a, float *b, int color, int *u, int *v)
 {
   void func_00137A20(void);
