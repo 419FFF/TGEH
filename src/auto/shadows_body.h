@@ -435,10 +435,10 @@
   unsigned index;
 #endif
 #if B(26)
-  int destination;
+#define destination surface
 #endif
 #if B(27)
-  unsigned desc[8];
+  int sample;
 #endif
   int *lastMesh;
   if (!_D_00307C78) return;
