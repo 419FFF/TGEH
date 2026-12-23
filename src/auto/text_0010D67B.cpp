@@ -13,6 +13,7 @@ struct HeapFreeEntry {
 };
 struct HeapVirtualAllocEntry {
     HeapList Entry;
+    unsigned char ExtraStuff[16];
     unsigned long CommitSize;
     unsigned long ReserveSize;
     HeapFreeEntry BusyBlock;
