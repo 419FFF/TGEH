@@ -1,6 +1,8 @@
 /* 22 functions from 0x00083B30 to 0x0008474B, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+extern "C" void * __cdecl memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
 
 void _func_00083B30(int *self)
 {
