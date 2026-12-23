@@ -108,36 +108,24 @@ _func_0011C3E0(p);_func_0011C3B0(&_D_00332AC0,p,p);*(int*)((char*)p+0x90)=0;
 static __declspec(noinline) void func_00139200(char *self)
 {
   int __stdcall func_001AEBB6(int, int, void *);
-  int *new_var;
   int __stdcall func_0010C49A(int, int, int, int);
   int __stdcall func_001B1540(void *, void *);
   int __stdcall D_001AFA16(int, int);
   int __stdcall D_001AFA1B(int, int);
   Wave139200 a;
-  Desc139200 b;
-  int *data;
-  int *dest = (int *) (self + 0xa0);
   memset(&a, 0, sizeof(a));
-  new_var = (int *) (self + 0x9c);
-  func_001AEBB6(1, data[2], &a);
+  func_001AEBB6(1, (*(int **)(self + 0xc))[2], &a);
   a.channels = 2;
   a.average *= 2;
   a.block *= 2;
-  int i = 3;
-  do
-  {
-    *(dest++) = func_0010C49A(0x12000, -1, 0, 0x204);
-  }
-  while (--i);
-  memset(&b, 0, 16);
-  memset(&(&b)->b, 0, 8);
-  data = *((int **) (self + 12));
+  for (int i = 0; i < 3; i++)
+    ((int *)(self + 0xa0))[i] = func_0010C49A(0x12000, -1, 0, 0x204);
+  Desc139200 b = {0};
   b.size = 3;
-  i = 0x9c;
   b.format = &a;
   func_001B1540(&b, self + 0x9c);
-  D_001AFA16(*((int *) (self + i)), 600);
-  D_001AFA1B(*new_var, 1);
+  D_001AFA16(*(int *)(self + 0x9c), 600);
+  D_001AFA1B(*(int *)(self + 0x9c), 1);
 }
 #pragma optimize("", on)
 void func_001392D0(void) {
@@ -495,6 +483,33 @@ d.lpwfxFormat = &w;
 if(enabled){int *it=_D_00332B88;int n=64;do{_func_001B12C7(_D_00332B84,&d,it,0);it++;n--;}while(n);}
 }
 #pragma pack(pop)
+/* A copy of the game's _func_0013A470, which text_0013A120.cpp holds: the only caller of the static
+   func_00139C70, so it goes once the two files are joined. */
+void func_0013A470(char *obj)
+{
+  extern int D_00334CA4, D_00334C98, D_001E8878;
+  void func_0013AF50(int);
+  void func_0013AF70(int);
+  void __stdcall func_001AF9A1(int);
+  void __stdcall func_001AEB37(int);
+
+  if (obj[0x1d] && *(int *)(obj + 0x14)) {
+    func_0013AF50(D_00334C98);
+    func_001AF9A1(*(int *)(obj + 0x88));
+    if (obj[0x1c] && D_001E8878 == 8) {
+      func_00139C70(*(int *)(obj + 0x88));
+      *(int *)(obj + 0x88) = 0;
+    } else {
+      func_001AEB37(*(int *)(obj + 0x88));
+      D_00334CA4--;
+      *(int *)(obj + 0x88) = 0;
+    }
+    *(int *)(obj + 0x14) = 0;
+    obj[0x1d] = 0;
+    func_0013AF70(D_00334C98);
+  }
+}
+
 // Struct definitions
 struct S_D_00139370_arg0 {
     int field_90; // +0x90 s32 (5 functions)
