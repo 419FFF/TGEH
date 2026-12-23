@@ -11,56 +11,48 @@ int _func_00059610(void *arg)
 
 void func_00059630(char *p, float t, float *o)
 {
-    int func_00059320(...);
+    int func_00059320(char *, float, float *);
     extern float D_001D27B0;
     extern float D_001D27B8;
     float __cdecl func_00131230(float);
     float __cdecl func_00131250(float);
     float s, c, a, k;
 
-    if (*p != 0) {
+    if (*p == 0) {
+        if (t < *(float *)(p + 0x44)) {
+            a = *(float *)(p + 0x70) / *(float *)(p + 0x44) * t;
+            s = func_00131230(a);
+            c = func_00131250(a);
+            o[6] = (c * *(float *)(p + 0x50) + s * *(float *)(p + 0x58)) * *(float *)(p + 0x24) + *(float *)(p + 0x14);
+            o[7] = (c * *(float *)(p + 0x54) + s * *(float *)(p + 0x5c)) * *(float *)(p + 0x24) + *(float *)(p + 0x18);
+            o[3] = c * *(float *)(p + 0x58) - s * *(float *)(p + 0x50);
+            o[4] = c * *(float *)(p + 0x5c) - s * *(float *)(p + 0x54);
+        } else if (t < *(float *)(p + 0x48)) {
+            k = (t - *(float *)(p + 0x44)) / (*(float *)(p + 0x48) - *(float *)(p + 0x44));
+            o[6] = (*(float *)(p + 0x30) - *(float *)(p + 0x28)) * k + *(float *)(p + 0x28);
+            o[7] = (*(float *)(p + 0x34) - *(float *)(p + 0x2c)) * k + *(float *)(p + 0x2c);
+            o[3] = *(float *)(p + 0x38);
+            o[4] = *(float *)(p + 0x3c);
+        } else {
+            if (t > 1.0f)
+                t = 1.0f;
+            k = 1.0f - *(float *)(p + 0x48);
+            if (k == D_001D27B8)
+                k = 1.0f;
+            else
+                k = 1.0f - (1.0f - t) / k;
+            a = k * *(float *)(p + 0x74);
+            s = func_00131230(a);
+            c = func_00131250(a);
+            o[6] = (c * *(float *)(p + 0x60) + s * *(float *)(p + 0x68)) * *(float *)(p + 0x24) + *(float *)(p + 0x1c);
+            o[7] = (c * *(float *)(p + 0x64) + s * *(float *)(p + 0x6c)) * *(float *)(p + 0x24) + *(float *)(p + 0x20);
+            o[3] = c * *(float *)(p + 0x68) - s * *(float *)(p + 0x60);
+            o[4] = c * *(float *)(p + 0x6c) - s * *(float *)(p + 0x64);
+        }
+    } else {
         func_00059320(p, t, o);
-        o[1] = -o[3];
-        *(int *)o = *(int *)&o[4];
-        return;
     }
-    if (t < *(float *)(p + 0x44)) {
-        a = (*(float *)(p + 0x70) / *(float *)(p + 0x44)) * t;
-        s = func_00131230(a);
-        c = func_00131250(a);
-        o[6] = (s * *(float *)(p + 0x58) + c * *(float *)(p + 0x50)) * *(float *)(p + 0x24) + *(float *)(p + 0x14);
-        o[7] = (s * *(float *)(p + 0x5c) + c * *(float *)(p + 0x54)) * *(float *)(p + 0x24) + *(float *)(p + 0x18);
-        o[3] = c * *(float *)(p + 0x58) - s * *(float *)(p + 0x50);
-        o[4] = c * *(float *)(p + 0x5c) - s * *(float *)(p + 0x54);
-        *(int *)o = *(int *)&o[4];
-        o[1] = -o[3];
-        return;
-    }
-    if (t < *(float *)(p + 0x48)) {
-        k = (t - *(float *)(p + 0x44)) / (*(float *)(p + 0x48) - *(float *)(p + 0x44));
-        o[6] = (*(float *)(p + 0x30) - *(float *)(p + 0x28)) * k + *(float *)(p + 0x28);
-        o[7] = (*(float *)(p + 0x34) - *(float *)(p + 0x2c)) * k + *(float *)(p + 0x2c);
-        *(int *)&o[3] = *(int *)(p + 0x38);
-        *(int *)&o[4] = *(int *)(p + 0x3c);
-        o[1] = -o[3];
-        *(int *)o = *(int *)&o[4];
-        return;
-    }
-    if (t > D_001D27B0) {
-        t = 1.0f;
-    }
-    k = D_001D27B0;
-    if (D_001D27B0 - *(float *)(p + 0x48) != D_001D27B8) {
-        k = D_001D27B0 - (D_001D27B0 - t) / (D_001D27B0 - *(float *)(p + 0x48));
-    }
-    a = k * *(float *)(p + 0x74);
-    s = func_00131230(a);
-    c = func_00131250(a);
-    o[6] = (s * *(float *)(p + 0x68) + c * *(float *)(p + 0x60)) * *(float *)(p + 0x24) + *(float *)(p + 0x1c);
-    o[7] = (s * *(float *)(p + 0x6c) + c * *(float *)(p + 0x64)) * *(float *)(p + 0x24) + *(float *)(p + 0x20);
-    o[3] = c * *(float *)(p + 0x68) - s * *(float *)(p + 0x60);
-    o[4] = c * *(float *)(p + 0x6c) - s * *(float *)(p + 0x64);
-    *(int *)o = *(int *)&o[4];
+    o[0] = o[4];
     o[1] = -o[3];
 }
 
