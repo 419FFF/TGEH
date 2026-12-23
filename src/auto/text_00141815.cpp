@@ -227,8 +227,9 @@ static __declspec(noinline) void func_0014235E(unsigned char *self, int off, int
 }
 #pragma optimize("", on)
 int _func_001424CE(void) { return 1; }
-#pragma optimize("", on)
-void _func_001424DA(int *pExcept, int *pRN, int context, int pDC, int *pFuncInfo, int *pCatch, int *pConv, int *pEntry, int depth, int *pMarker)
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+static __declspec(noinline) void _func_001424DA(int *pExcept, int *pRN, int context, int pDC, int *pFuncInfo, int *pCatch, int *pConv, int *pEntry, int depth, int *pMarker)
 {
   extern void __stdcall _func_0013F5D9(int *, int *);
   extern void __stdcall _func_0013F5A2(int, int *);
@@ -276,72 +277,61 @@ void func_00142541(int *pExcept, int pRN, int pContext, int pDC, int pFuncInfo, 
 
 #pragma optimize("sy", off)
 #pragma optimize("s", on)
-void __cdecl _func_001425FF(int *param_1, int param_2, int param_3, int param_4, int param_5, char param_6, int param_7, int param_8)
+void __cdecl _func_001425FF(int *pExcept, int pRN, int context, int pDC, int pFuncInfo, char recursive, int depth, int pMarker)
 {
-  int _func_00142ACC(...);
-  int _func_00142880(...);
-  int _func_00145DDC(...);
-  int _func_0013F815(...);
-  int _func_00142153(...);
-  int _func_00141FF5(...);
-  int _func_001424DA(...);
-  int _func_00142541(...);
-  int _func_00142A90(...);
-  char local_5 = 0;
-  int local_20 = *(int *)(param_2 + 8);
-  unsigned int local_10, local_28;
-  int *local_24, local_1c, local_18, *local_14, local_c, local_8;
-  if (local_20 < -1 || *(int *)(param_5 + 4) <= local_20)
+  extern void __cdecl _func_00142ACC(void);
+  extern int _func_00142880(...);
+  extern int _func_00145DDC(...);
+  extern int *_func_0013F815(...);
+  extern void __declspec(noreturn) _func_00142A90(void);
+  unsigned int cur;
+  unsigned int end;
+  char isRethrow = 0;
+  int state = *(int *)(pRN + 8);
+
+  if (state < -1 || state >= *(int *)(pFuncInfo + 4))
     _func_00142ACC();
-  if (*param_1 == 0xe06d7363) {
-    if (param_1[4] == 3 && param_1[5] == 0x19930520 && param_1[7] == 0) {
+  if (pExcept[0] == 0xe06d7363) {
+    if (pExcept[4] == 3 && pExcept[5] == 0x19930520 && pExcept[7] == 0) {
       if (*(int *)(_func_00142880() + 0x78) == 0)
         return;
-      param_1 = *(int **)(_func_00142880() + 0x78);
-      param_3 = *(int *)(_func_00142880() + 0x7c);
-      local_5 = 1;
-      if (_func_00145DDC(param_1, 1) == 0)
+      pExcept = *(int **)(_func_00142880() + 0x78);
+      context = *(int *)(_func_00142880() + 0x7c);
+      isRethrow = 1;
+      if (!_func_00145DDC(pExcept, 1))
         _func_00142ACC();
-      if (*param_1 == 0xe06d7363 && param_1[4] == 3 && param_1[5] == 0x19930520 && param_1[7] == 0)
+      if (pExcept[0] == 0xe06d7363 && pExcept[4] == 3 && pExcept[5] == 0x19930520 && pExcept[7] == 0)
         _func_00142ACC();
     }
-    if (*param_1 == 0xe06d7363 && param_1[4] == 3 && param_1[5] == 0x19930520) {
-      int *piVar6 = (int *)_func_0013F815(param_5, param_7, local_20, &local_10, &local_28);
-      for (;;) {
-        local_24 = piVar6;
-        if (local_10 >= local_28) break;
-        if (*piVar6 <= local_20 && local_20 <= piVar6[1]) {
-          local_8 = piVar6[4];
-          local_1c = piVar6[3];
-          while (local_1c > 0) {
-            int *t = *(int **)(param_1[7] + 0xc);
-            local_14 = t + 1;
-            local_18 = *t;
-            while (local_18 > 0) {
-              if (_func_00141FF5(param_1[7]) != 0) {
-                _func_001424DA(param_1, param_3, param_4, param_5, param_7, param_8);
-                goto next;
-              }
-              local_18--;
-              local_14++;
-            }
-            local_1c--;
-            local_8 += 0x10;
+    if (pExcept[0] == 0xe06d7363 && pExcept[4] == 3 && pExcept[5] == 0x19930520) {
+      int *entry;
+      for (entry = _func_0013F815(pFuncInfo, depth, state, &cur, &end); cur < end; cur++, entry += 5) {
+        int *handler;
+        int catches;
+        if (entry[0] > state || state > entry[1])
+          continue;
+        handler = (int *)entry[4];
+        for (catches = entry[3]; catches > 0; catches--, handler += 4) {
+          int **type = (int **)(((int **)pExcept[7])[3] + 1);
+          int types = *((int **)pExcept[7])[3];
+          for (; types > 0; types--, type++) {
+            int *conv = *type;
+            if (!func_00141FF5((unsigned int *)handler, (unsigned int *)conv, (unsigned int *)pExcept[7]))
+              continue;
+            _func_001424DA(pExcept, (int *)pRN, context, pDC, (int *)pFuncInfo, handler, conv, entry, depth, (int *)pMarker);
+            goto next;
           }
         }
-next:
-        local_10++;
-        piVar6 = local_24 + 5;
+      next:;
       }
-      if (param_6 != 0)
-        _func_00142153(param_1, 1);
+      if (recursive)
+        func_00142153(pExcept, 1);
       return;
     }
   }
-  if (param_6 == 0) {
-    _func_00142541(param_1, param_2, param_3, param_4, param_5, local_20, param_7, param_8);
-    return;
-  }
-  _func_00142A90();
+  if (!recursive)
+    func_00142541(pExcept, pRN, context, pDC, pFuncInfo, state, depth, pMarker);
+  else
+    _func_00142A90();
 }
 #pragma optimize("", on)
