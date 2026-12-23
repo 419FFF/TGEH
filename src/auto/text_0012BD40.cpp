@@ -392,55 +392,41 @@ template <int P, int S, int M, int E> static __forceinline void PlayRow(XmModule
     chan->flags = 0;
     if (note->note && note->note != 0xff)
     {
-      unsigned char key = smp->relativeNote + note->note - 1;
-              int period;
-        int c = 0x1e00;
-        chan->realNote = key;
-      if (mod->flags & 1)
-      {
-        if (P == 0)
-          period = 0x1e00 - chan->realNote * 64 - smp->finetune / 2;
-        else if (P == 1)
-          period = c - key * 64 - smp->finetune / 2;
-        else if (P == 2)
-          period = (int) (0x1e00u - key * 64u) - smp->finetune / 2;
-        else if (P == 3)
+            int middle = 0x1e00, step = 64;
+        chan->realNote = note->note + smp->relativeNote - 1;
+        if (mod->flags & 1)
         {
-          int k = -(int) key;
-          period = k * 64 - smp->finetune / 2 + 0x1e00;
+          if (P == 0)
+            chan->basePeriod = XmLinearPeriod(chan->realNote, smp->finetune);
+          else if (P == 1)
+            chan->basePeriod = middle - chan->realNote * 64 - smp->finetune / 2;
+          else if (P == 2)
+            chan->basePeriod = 0x1e00 - chan->realNote * step - smp->finetune / 2;
+          else if (P == 3)
+            chan->basePeriod = middle - chan->realNote * step - smp->finetune / 2;
+          else if (P == 4)
+            chan->basePeriod = (int) (0x1e00i64 - chan->realNote * 64 - smp->finetune / 2);
+          else if (P == 5)
+            chan->basePeriod = 0x1e00 + (int) (__int64) (-(chan->realNote * 64) - smp->finetune / 2);
+          else if (P == 6)
+          {
+            chan->basePeriod = 0x1e00;
+            chan->basePeriod -= chan->realNote * 64;
+            chan->basePeriod -= smp->finetune / 2;
+          }
+          else if (P == 7)
+          {
+            chan->basePeriod = -(chan->realNote * 64) - smp->finetune / 2;
+            chan->basePeriod += 0x1e00;
+          }
+          else if (P == 8)
+            chan->basePeriod = (int) (short) (-(chan->realNote * 64) - smp->finetune / 2) + 0x1e00;
+          else if (P == 9)
+            chan->basePeriod = (int) (0x1e00 - chan->realNote * 64.0f - smp->finetune / 2);
         }
-        else if (P == 4)
-          period = (120 - key) * 64 - smp->finetune / 2;
-        else if (P == 5)
-          period = (int) (0x1e00L - (long) key * 64 - (long) smp->finetune / 2);
-        else if (P == 6)
-        {
-          int f = smp->finetune / 2;
-          int k = key * 64;
-          period = 0x1e00 - (k + f);
-        }
-        else if (P == 7)
-          period = 0x1e00 - (smp->finetune + key * 128) / 2;
-        else if (P == 8)
-          period = (int) (short) (-(key * 64) - smp->finetune / 2) + 0x1e00;
-      }
-      else
-      {
-        extern int D_001E7EA8[];
-        extern int D_001E7EAC[];
-        int finetune = smp->finetune;
-        int k = key;
-        int *entry = &D_001E7EA8[k];
-        int delta;
-        period = *entry;
-        if (finetune < 0 && k != 0)
-          delta = period - entry[-1];
         else
-          delta = D_001E7EAC[k] - period;
-        period += delta * finetune / 128;
-      }
-      chan->basePeriod = period;
-      if (!porta)
+          chan->basePeriod = XmAmigaPeriod(chan->realNote, smp->finetune);
+        if (!porta)
       {
         chan->period = chan->basePeriod;
         chan->flags = 8;
