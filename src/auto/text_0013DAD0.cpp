@@ -8,7 +8,7 @@ struct S_0013E290b { unsigned char b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:
 #pragma intrinsic(memcpy, strlen)
 extern "C" char *__cdecl strcat(char *dst, const char *src);
 #pragma intrinsic(strcat)
-static __declspec(noinline) void func_0013DAD0(int idx, int type, char *dst)
+static __declspec(noinline) void func_0013DAD0(char *dst, int idx, int type)
 {
   extern char *D_001E8B2C[], *D_001E8B1C[], *D_001E8B4C[], *D_001E8B5C[], *D_001E8B3C[];
   switch (type) {
@@ -19,6 +19,7 @@ static __declspec(noinline) void func_0013DAD0(int idx, int type, char *dst)
   case 5: strcat(dst, D_001E8B3C[idx]); break;
   }
 }
+inline void func_0013DAD0(int idx, int type, char *dst) { func_0013DAD0(dst, idx, type); }
 static __declspec(noinline) void func_0013DBF0(int m, char *dst)
 {
   extern char *D_001E8AB8, *D_001E8AB4, *D_001E8AAC, *D_001E8AB0;
@@ -33,16 +34,14 @@ static __declspec(noinline) void func_0013DBF0(int m, char *dst)
 int func_0013DCE0(unsigned int a, unsigned int *p, unsigned int n);
 int __fastcall func_0013DCE0(unsigned int n, unsigned int *p) { if(n<p[1]) { unsigned char *s=(unsigned char*)p[n+2]; if(!s) return 1; switch(*(unsigned int*)(s+4)) { case 0: return (*s=='\0')+1; case 1: case 4: return 4; case 2: case 6: return 5; case 3: case 5: return 3; } return 1; } return ((1<<n)&*p) ? 1 : -1; }
 
-static __declspec(noinline) void func_0013DD50(char *p, unsigned short bits)
+static __declspec(noinline) void func_0013DD50(char *dst, unsigned short bits)
 {
   int i = 0;
-  int s = 0;
-  do {
-    int value = ((unsigned int)bits >> s >> 4) & 7;
-    if (value >= 0) func_0013DAD0(i, value, p);
-    s += 3;
+  for (int shift = 0; shift < 12; shift += 3) {
+    int type = ((unsigned int)bits >> shift >> 4) & 7;
+    if (type >= 0) func_0013DAD0(i, type, dst);
     i++;
-  } while (s < 12);
+  }
 }
 
 extern "C" unsigned int __cdecl strlen(const char *);
