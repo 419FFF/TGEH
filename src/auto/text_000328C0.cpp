@@ -81,6 +81,149 @@ static inline void fall_move(FallState *self, FallVec *start, FallVec *end, floa
     if (loop) self->looping = 1;
 }
 
+#define BIT(k) ((N >> (k)) & 1)
+template <int N> static __forceinline void fall_update(FallObject *object, FallState *self)
+{
+    extern float D_001E461C;
+    extern char D_002EDDE8[], D_001D3F60[], D_001D4008[];
+    extern int D_00313AA8, D_00313B54;
+    void func_0012ED20(FallVec *, FallVec *, float);
+    void func_0002E300(void);
+    void func_0006D7A0(FallObject *, float *, FallQuery *);
+    int func_00103210(char *);
+    void func_00103960(int, FallObject *, int);
+    bool func_000B5650(int);
+    bool func_00011D20(FallObject *);
+    void func_00011CB0(float *, float *);
+    float func_0012EA60(FallVec *);
+    void func_0002E000(FallState *, FallVec *, FallVec *, float, int);
+    void func_00110000(int);
+    int *func_0009C7A0(FallObject *, char *, int);
+    void func_000A22B0(char *, int, int, int, int, int);
+    void func_000ECB20(int, float, float);
+    FallQuery query;
+
+    if (self->push > 0.0f) {
+        self->push -= D_001E461C * 2000.0f;
+        if (self->push < 0.0f) self->push = 0.0f;
+        self->vel.x = self->pushX * self->push;
+        self->vel.z = self->pushZ * self->push;
+    }
+    memset(&query, 0, sizeof(query));
+    query.type = 0x15b;
+    self->vel.y -= D_001E461C * 4000.0f;
+    if (self->vel.y < -3000.0f) self->vel.y = -3000.0f;
+    func_0012ED20(&query.vel, &self->vel, D_001E461C);
+    query.context = D_002EDDE8;
+    query.callback = func_0002E300;
+    query.minX = _D_002EE848.x * 0.4f + 5.0f;
+    query.minZ = _D_002EE848.z * 0.4f + 5.0f;
+    query.radius = 30.0f;
+    func_0006D7A0(object, self->mtx, &query);
+    unsigned int flags;
+#define FLAGS (BIT(0) ? flags : query.flags)
+    flags = query.flags;
+    if ((FLAGS & 0x10) && self->vel.y < 0.0f && object->height * 1.5f < query.ground) {
+        self->state = 0x10;
+        return;
+    }
+    if ((FLAGS & 0x200) && query.water - self->mtx[13] > 0.0f) {
+        if (self->inWater == 0) {
+            int sound = func_00103210(D_001D3F60);
+            func_00103960(sound, object, 0);
+            if (BIT(1)) { self->vel.x = 0; self->vel.y = 0; self->vel.z = 0; }
+            else if (BIT(2)) { int *v = (int *)&self->vel; v[0] = 0; v[1] = 0; v[2] = 0; }
+            else memset(&self->vel, 0, sizeof(self->vel));
+        }
+        self->inWater = 1;
+        self->respawn = 1;
+    } else {
+        self->inWater = 0;
+    }
+    if (_D_00307D08->entries[D_00313AA8].unk10 != 0 && !func_000B5650(4)) {
+        self->state = 0x1c;
+        return;
+    }
+    if ((query.flags & 0x480) && (D_00313B54 != 5 || !func_00011D20(object))) {
+        self->deep = (query.flags >> 10) & 1;
+        self->waterHeight = query.water;
+        self->state = 0x4c;
+    }
+    if (query.flags & 2) {
+        self->hit = query.hit;
+        self->respawn = 1;
+        if (query.kind == 0x13) self->state = 0x48;
+    }
+    if (query.flags & 0x100) {
+        FallVec start, end;
+        if (BIT(3)) end = _D_002EE848;
+        else {
+        end.x = _D_002EE848.x;
+        end.y = _D_002EE848.y;
+        end.z = _D_002EE848.z;
+        }
+        start.x = end.x * 0.4f;
+        start.y = end.y;
+        start.z = end.z * 0.4f;
+        if (BIT(4)) func_0002E000(self, &start, &end, 0.2f, 0);
+        else fall_move(self, &start, &end, 0.2f, 0);
+        self->respawn = 1;
+    }
+    if (query.flags & 0x20) {
+        FallVec start, end;
+        func_00011CB0(self->mtx, self->home);
+        if (BIT(3)) end = _D_002EE848;
+        else {
+        end.x = _D_002EE848.x;
+        end.y = _D_002EE848.y;
+        end.z = _D_002EE848.z;
+        }
+        if (BIT(5)) {
+            start.x = end.x * 0.4f;
+            start.y = end.y;
+            start.z = end.z * 0.4f;
+            start.x += 5.0f;
+            start.z += 5.0f;
+        } else {
+        start.x = end.x * 0.4f + 5.0f;
+        start.y = end.y;
+        start.z = end.z * 0.4f + 5.0f;
+        }
+        if (BIT(4)) func_0002E000(self, &start, &end, 0.2f, 0);
+        else fall_move(self, &start, &end, 0.2f, 0);
+        self->respawn = 1;
+    }
+    if (query.flags & 0x40) {
+        func_0012EA60(&query.normal);
+        if (query.normal.y > 0.9f && self->vel.y < -0.5f) {
+            FallVec start, end;
+            if (BIT(3)) end = _D_002EE848;
+            else {
+            end.x = _D_002EE848.x;
+            end.y = _D_002EE848.y;
+            end.z = _D_002EE848.z;
+            }
+            start.x = end.x * 0.4f;
+            start.y = end.y;
+            start.z = end.z * 0.4f;
+            func_0002E000(self, &start, &end, 0.2f, 0);
+        }
+    }
+    if (self->respawn) {
+        func_00110000(object->node);
+        int *anim = func_0009C7A0(object, D_001D4008, 0);
+        func_000A22B0(object->anim, 1, anim[0], anim[1], anim[2], 0);
+        self->state = 0xc;
+        func_000ECB20(0, 60.0f, 0.2f);
+        return;
+    }
+    if ((query.flags & 0x480) && (D_00313B54 != 5 || !func_00011D20(object))) {
+        self->deep = (query.flags >> 10) & 1;
+        self->waterHeight = query.water;
+        self->state = 0x4c;
+    }
+}
+
 void func_000328C0(int object, int *state)
 {
     extern float D_001D27B8, D_001E461C, D_001D2A1C, D_001D39B4, D_001D3B18;
