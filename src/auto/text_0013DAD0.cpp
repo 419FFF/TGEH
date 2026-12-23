@@ -66,7 +66,7 @@ int func_0013DE00(int a)
   int __stdcall func_00164770(char *, char *, unsigned int, int, int, int *, int, int, int, int, int);
   int r;
   strcpy(D_003785D8, D_001E8AA8);
-  func_0013DBF0(a, D_003785D8);
+  func_0013DBF0(D_003785D8, a);
   func_0013DD50(D_003785D8, a);
   func_0013DD90(D_003785D8, a);
   strcat(D_003785D8, D_001E8B14);
