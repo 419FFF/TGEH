@@ -146,7 +146,7 @@ static inline int XmLinear4(int n, int f) { int p = 0x1e00; p -= n * 64; p -= f 
 static inline int XmLinear5(int n, int f) { return 0x1e00 - n - f; }
 static inline int XmLinearPeriod(int note, int finetune)
 {
-  return 0x1e00 - (note << 6) - finetune / 2;
+  return 0x1e00 - finetune / 2 - (note << 6);
 }
 
 /* The period of a note: linear, or from the Amiga table with the finetune interpolated. */
