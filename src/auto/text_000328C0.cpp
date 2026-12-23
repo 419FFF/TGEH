@@ -156,7 +156,7 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
         self->respawn = 1;
         if (query.kind == 0x13) self->state = 0x48;
     }
-    if (query.flags & 0x100) {
+    if (HITS & 0x100) {
         FallVec start, end;
         if (BIT(3)) end = _D_002EE848;
         else {
