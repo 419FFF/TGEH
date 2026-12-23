@@ -51,7 +51,6 @@ static __forceinline void set_mode_try(char *s, int mode)
 {
   extern int D_00307DB4;
   char *path = s + 0x134;
-  *(int *)((V & 1 ? path : s + 0x134) + 0x44) = 0;
   if (V & 1) *(int *)(path + 0x44) = 0; else *(int *)(s + 0x178) = 0;
   if (V & 2) *(int *)(path + 0x3c) = 0; else *(int *)(s + 0x170) = 0;
   if (V & 4) *(int *)(path + 0x40) = mode; else *(int *)(s + 0x174) = mode;
