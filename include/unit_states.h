@@ -539,8 +539,7 @@
         unsigned int t;
         Obj_000B0F10* obj;
         int r;
-                  int pair[2];
-          int& out = pair[0];
+                  int out;
           void* buf;
           unsigned int i;
         unsigned int j;
