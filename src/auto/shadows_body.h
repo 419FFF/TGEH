@@ -446,8 +446,14 @@
   _func_0012F120(world.m);
   _func_001364D0(world.m);
   {
+#if B(29)
+  int target, saved, surface, src, surface2;
+  GetRenderTarget(&target);
+  GetDepthStencilSurface(&saved);
+#else
   int target = _func_0014B4A0();
   int saved = _func_0014B4C0();
+#endif
   Matrix oldModel;
   Matrix oldProjection;
   Matrix scratch;
