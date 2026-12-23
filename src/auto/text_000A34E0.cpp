@@ -24,6 +24,14 @@ static inline void hud_icon(HudIcon *icon, float x, float y, float w, float h, i
     icon->angle = func_00131760();
 }
 
+static inline void hud_place(float icons[][28], int i, float x, float y, float w, float h)
+{
+    icons[i][0] = x;
+    icons[i][1] = y;
+    icons[i][2] = w;
+    icons[i][3] = h;
+}
+
 static __forceinline void hud_init(void)
 {
     extern undefined4 D_00312480;
