@@ -475,7 +475,11 @@
     break;
   case 6:
   {
+#ifdef DAMAGE
+    damage = p + 0x150;
+#else
     char *damage = p + 0x150;
+#endif
     *(float *)(q + 0x2b0) -= D_001E461C;
     if (!(*(float *)(q + 0x2b0) <= 0.0f) && !damage[0x24])
       break;
