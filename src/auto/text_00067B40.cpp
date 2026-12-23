@@ -4,86 +4,51 @@
 
 #pragma intrinsic(strcmp)
 extern "C" int __cdecl strcmp(const char *, const char *);
-void __cdecl _func_00067B40(int param_1)
+extern "C" int strcmp(const char *, const char *);
+#pragma intrinsic(strcmp)
+void func_00067B40(int param_1)
 {
-    extern unsigned int _D_002F77B8, _D_002F77B4, _D_002F77C0;
-    extern int *_D_002F77B0;
-    extern int _D_002F77BC;
-    extern char _D_001D5730;
-    extern int __cdecl _func_0013F294(char *, char *, int);
-    extern int __cdecl _func_00067B00(char *);
-    int iVar5 = *(int *)(param_1 + 0x1c);
-    unsigned int local_4;
-    unsigned int uVar9;
-    int iVar10;
-    char *s;
-    int *q;
-    unsigned char *a, *b;
-    unsigned char c;
-    int r;
-    if (_D_002F77B8 == 0 || iVar5 == 0 || (local_4 = 0, *(int *)(iVar5 + 0x24) == 0))
-        return;
-    param_1 = 0;
-    uVar9 = _D_002F77B4;
-top:
-    if (_D_002F77B8 < uVar9) return;
-    iVar10 = *(int *)(iVar5 + 0x28) + param_1;
-    _D_002F77B0[uVar9 * 3] = 0;
-    _D_002F77B0[uVar9 * 3 + 1] = iVar10;
-    if (_func_0013F294(&_D_001D5730, *(char **)(iVar10 + 0x40), 10) == 0) {
-        uVar9 = _D_002F77B4;
-        _D_002F77B0[uVar9 * 3 + 2] = 1;
-        s = *(char **)(iVar10 + 0x40);
-        c = *s;
-        while (c != 0) {
-            if (c == '_') {
-                if (*s != 0) {
-                    s++;
-                    if ((_D_002F77C0 & 1) == 0) {
-                        _D_002F77C0 |= 1;
-                        _D_002F77BC = _func_00067B00(s);
-                        uVar9 = _D_002F77B4;
+    struct Node { int *object; int unk4, unk8; Node *next; };
+    struct List { char unk0[0x30]; Node *first; };
+    struct Part { char unk0[0x40]; char *name; char unk44[0x2c]; };
+    struct Model { char unk0[0x24]; unsigned int count; Part *parts; };
+    struct Entry { Node *match; Part *part; int used; };
+    extern unsigned int D_002F77B8, D_002F77B4;
+    extern int D_002F77B0;
+    extern char D_001D5730;
+    int func_0013F294(...);
+    int func_00067B00(...);
+
+    Model *model = *(Model **)(param_1 + 0x1c);
+    if (D_002F77B8 == 0 || model == 0) return;
+    for (unsigned int i = 0; i < model->count; i++) {
+        if (D_002F77B4 > D_002F77B8) return;
+        Part *part = &model->parts[i];
+        Entry *entry = &((Entry *)D_002F77B0)[D_002F77B4];
+        entry->match = 0;
+        entry->part = part;
+        if (func_0013F294(&D_001D5730, part->name, 10) == 0) {
+            ((Entry *)D_002F77B0)[D_002F77B4].used = 1;
+            char *name = part->name;
+            while (*name && *name != '_') name++;
+            if (*name) {
+                name++;
+                static List *list = (List *)func_00067B00(name);
+                for (Node *node = list->first; node; node = node->next) {
+                    if (strcmp(name, *(char **)((char *)node->object + 0x38) + 7) == 0) {
+                        ((Entry *)D_002F77B0)[D_002F77B4].match = node;
+                        break;
                     }
-                    q = *(int **)(_D_002F77BC + 0x30);
-                    while (q != 0) {
-                        a = (unsigned char *)(*(int *)(*q + 0x38) + 7);
-                        b = (unsigned char *)s;
-                        for (;;) {
-                            c = *b;
-                            if (c != *a) { r = (c < *a) ? -1 : 1; goto cmpd; }
-                            if (c == 0) break;
-                            c = b[1];
-                            if (c != a[1]) { r = (c < a[1]) ? -1 : 1; goto cmpd; }
-                            b += 2; a += 2;
-                            if (c == 0) break;
-                        }
-                        r = 0;
-                      cmpd:
-                        if (r == 0) {
-                            _D_002F77B0[uVar9 * 3] = (int)q;
-                            break;
-                        }
-                        q = (int *)q[3];
-                    }
-                    uVar9++;
-                    _D_002F77B4 = uVar9;
                 }
-                break;
+                D_002F77B4++;
             }
-            s++;
-            c = *s;
         }
     }
-    local_4++;
-    param_1 += 0x70;
-    if (*(unsigned int *)(iVar5 + 0x24) <= local_4) return;
-    goto top;
 }
-
 /* table of { object, position, type }, private to this file */
 static int *D_002F77B0;
 
-void func_00067CD0(void){extern int D_00308158; extern int D_001D573C; extern int D_002F77B4,*D_002F77B0; extern unsigned int D_002F77B8; float *object_get_property(int,void*,int); int func_00116A90(int,int,int); void func_00067B40(int); D_002F77B4=0;D_002F77B8=0;D_002F77B0=0; float *x=object_get_property(D_00308158,&D_001D573C,0); if(x){D_002F77B8=(unsigned int)*x;} unsigned int n=D_002F77B8; if(n>0)D_002F77B0=(int*)func_00116A90(n*12,1,1); func_00067B40(D_00308158);}
+void func_00067CD0(void){extern int D_00308158; extern int D_001D573C; extern unsigned int D_002F77B4; extern int *D_002F77B0; extern unsigned int D_002F77B8; float *object_get_property(int,void*,int); int func_00116A90(int,int,int); void func_00067B40(int); D_002F77B4=0;D_002F77B8=0;D_002F77B0=0; float *x=object_get_property(D_00308158,&D_001D573C,0); if(x){D_002F77B8=(unsigned int)*x;} unsigned int n=D_002F77B8; if(n>0)D_002F77B0=(int*)func_00116A90(n*12,1,1); func_00067B40(D_00308158);}
 
 void func_00067D50(void)
 {
