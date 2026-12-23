@@ -1,20 +1,7 @@
 /* 6 functions from 0x00017A20 to 0x000188D9, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
-
-struct Vec17A20 { float x, y, z; };
-
-/* what func_00018200's object keeps at +0x110 */
-struct S_00018200 {
-  int state;
-  Vec17A20 *idle;
-  int open, close, death;
-  int *unk14;
-  int sense[3];
-  float timer, angle, facing;
-  int root, nodes[5];
-  char unk48, spawned, ready;
-};
+#include "spawner_18200.h"
 
 static undefined4 D_002EB5B0;
 static undefined4 D_002EB5B4;
@@ -284,267 +271,192 @@ undefined4 func_000181C0(void)
 
 void func_00018200(int param_1)
 {
-  int anim_play(...);
-  int func_00115100(...);
-  extern undefined D_001D2C90;
-  extern undefined D_001D2C88;
-  extern undefined D_001D2C80;
-  extern undefined D_001D2C78;
-  extern undefined D_001D2C70;
-  int func_0007E470(...);
-  int enemy_sense_player(...);
-  extern undefined4 D_001D27B8;
-  int func_00131210(...);
-  extern undefined4 D_001D27B0;
-  extern undefined4 D_001D2C6C;
-  extern undefined4 D_001D2C00;
-  extern undefined4 D_001D2BF4;
-  int func_0012F120(...);
-  int func_0012FCF0(...);
-  extern undefined4 D_001D2BFC;
-  int func_001155F0(...);
-  int func_000A1D10(...);
-  int func_00110060(...);
-  int func_000A1EE0(...);
-  extern undefined4 D_001D2C68;
-  int func_00115170(...);
-  int func_0012F2E0(...);
-  int func_00130590(...);
-  int func_00110420(...);
-  extern undefined4 D_0030809C;
-  int func_000F8F40(...);
-  int func_00110480(...);
-  int func_001105E0(...);
-  int func_00110000(...);
-  int func_00110330(...);
-  int func_000F8FA0(...);
-  int func_00014DB0(...);
-  int func_000A1F50(...);
-  extern undefined D_0000FFFF;
-  int func_0007C3F0(...);
-  int func_00047C90(...);
-  int func_00047510(...);
-  extern undefined4 D_001D286C;
-  extern undefined4 D_001D2874;
-  extern undefined4 D_001D2868;
-  extern undefined4 D_001E461C;
-  extern undefined4 D_001D2C64;
-  int func_0007A4D0(...);
-  int func_0007A5C0(...);
-  int func_0009D3E0(...);
-  int func_000120B0(...);
-  int func_0007C4C0(...);
-  volatile int marker0 = 0;
-  int *piVar1;
-  undefined4 *puVar2;
-  float fVar3;
-  int iVar4;
-  uint uVar5;
-  int iVar6;
-  int iVar7;
-  int *piVar8;
-  longdouble lVar9;
-  float local_134;
-  undefined4 local_130 [2];
-  undefined4 local_128;
-  int local_124 [5];
-  undefined1 local_110 [64];
-  undefined1 local_d0 [64];
-  undefined1 local_90 [64];
-  undefined1 local_50 [76];
-  
-  piVar1 = *(int **)(param_1 + 0x110);
-  if (*(char *)((int)piVar1 + 0x4a) == '\0') {
-    puVar2 = (undefined4 *)piVar1[1];
-    *(undefined1 *)((int)piVar1 + 0x4a) = 1;
-    anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0);
-    *piVar1 = 1;
-    iVar4 = func_00115100(*(undefined4 *)(*(int *)(piVar1[2] + 0x18) + 0x34),((undefined *)&D_001D2C90));
-    piVar1[0xc] = iVar4;
-    iVar4 = func_00115100(*(undefined4 *)(*(int *)(piVar1[2] + 0x18) + 0x34),((undefined *)&D_001D2C88));
-    piVar1[0xd] = iVar4;
-    iVar4 = func_00115100(*(undefined4 *)(*(int *)(piVar1[2] + 0x18) + 0x34),((undefined *)&D_001D2C80));
-    piVar1[0xe] = iVar4;
-    iVar4 = func_00115100(*(undefined4 *)(*(int *)(piVar1[2] + 0x18) + 0x34),((undefined *)&D_001D2C78));
-    piVar1[0xf] = iVar4;
-    iVar4 = func_00115100(*(undefined4 *)(*(int *)(piVar1[2] + 0x18) + 0x34),((undefined *)&D_001D2C70));
-    piVar1[0x10] = iVar4;
-    iVar4 = func_00115100(*(undefined4 *)(*(int *)(piVar1[2] + 0x18) + 0x34),((undefined *)&D_001D2C90));
-    piVar1[0x11] = iVar4;
+  extern char D_001D2C90[], D_001D2C88[], D_001D2C80[], D_001D2C78[], D_001D2C70[], D_0000FFFF[];
+  extern int D_0030809C;
+  extern float D_001E461C;
+  void anim_play(int, int, float, float, float, float);
+  int func_00115100(int, char *);
+  void func_0007E470(int);
+  int enemy_sense_player(int, int *, int, int, int, int);
+  float func_00131210(float);
+  void func_0012F120(float *);
+  void func_0012FCF0(float *, float);
+  void func_001155F0(int, int, float *);
+  void func_000A1D10(int, int, int, int, float, float);
+  void func_00110060(int, float *);
+  float func_000A1EE0(int);
+  void func_00115170(int, int, float *);
+  void func_0012F2E0(float *, float *);
+  void func_00130590(float *);
+  void func_00110420(int, int);
+  int func_000F8F40(int);
+  void func_00110480(int, int, int);
+  void func_001105E0(int, float *, int);
+  void func_00110000(int);
+  void func_00110330(int, int);
+  void func_000F8FA0(int);
+  void func_00014DB0(int);
+  int func_000A1F50(int);
+  void func_0007C3F0(float, unsigned int, int, int);
+  float func_00047C90(int, int, Vec17A20 *);
+  float func_00047510(float, float);
+  void func_0007A4D0(int, int);
+  void func_0007A5C0(int, int);
+  void func_0009D3E0(int);
+  void func_000120B0(int, float, int, int);
+  void func_0007C4C0(int);
+#define MODEL (*(int *)(param_1 + 0x2c))
+#define SKELETON(anim) (*(int *)(*(int *)((anim) + 0x18) + 0x34))
+#define PLAY(n, v, blend) anim_play(param_1 + 0x64, n, (v)->x, (v)->y, (v)->z, blend)
+  S_00018200 *s = *(S_00018200 **)(param_1 + 0x110);
+
+  if (!s->ready) {
+    s->ready = 1;
+    PLAY(2, s->idle, 0.0f);
+    s->state = 1;
+    s->root = func_00115100(SKELETON(s->open), D_001D2C90);
+    s->nodes[0] = func_00115100(SKELETON(s->open), D_001D2C88);
+    s->nodes[1] = func_00115100(SKELETON(s->open), D_001D2C80);
+    s->nodes[2] = func_00115100(SKELETON(s->open), D_001D2C78);
+    s->nodes[3] = func_00115100(SKELETON(s->open), D_001D2C70);
+    s->nodes[4] = func_00115100(SKELETON(s->open), D_001D2C90);
   }
-  iVar4 = 0;
-  if (*(int *)(param_1 + 0x60) == 0) {
+  int count = 0;
+  if (*(int *)(param_1 + 0x60) == 0)
     func_0007E470(param_1);
-  }
-  switch(*piVar1) {
+  switch (s->state) {
   case 1:
-    uVar5 = enemy_sense_player(param_1,piVar1 + 6,0,0,0x10,0);
-    if ((uVar5 & 1) != 0) {
-      if ((float)piVar1[10] != D_001D27B8) {
-        lVar9 = (longdouble)func_00131210(piVar1[10]);
-        lVar9 = ((longdouble)D_001D27B0 - lVar9 * (longdouble)D_001D2C6C) *
-                (longdouble)D_001D2C00 + (longdouble)D_001D2BF4;
-        if ((longdouble)(float)piVar1[10] <= lVar9) {
-          if (-lVar9 <= (longdouble)(float)piVar1[10]) {
-            piVar1[10] = 0;
-          }
-          else {
-            piVar1[10] = (int)(float)(lVar9 + (longdouble)(float)piVar1[10]);
-          }
-        }
-        else {
-          piVar1[10] = (int)(float)((longdouble)(float)piVar1[10] - lVar9);
-        }
-        func_0012F120(local_110);
-        func_0012FCF0(local_110,(float)piVar1[10] * D_001D2BFC);
-        piVar8 = piVar1 + 0xd;
-        local_134 = 7.00649e-45;
-        do {
-          func_001155F0(*(undefined4 *)(param_1 + 0x98),*piVar8,local_110);
-          piVar8 = piVar8 + 1;
-          local_134 = (float)((int)local_134 + -1);
-        } while (local_134 != 0.0);
-      }
-    }
-    else {
-      *piVar1 = 2;
-      func_000A1D10(piVar1[2],1,0,0x80,0x41c00000,0x3dcccccd);
-      *(undefined1 *)((int)piVar1 + 0x49) = 0;
+    if (enemy_sense_player(param_1, s->sense, 0, 0, 16, 0) & 1) {
+      s->state = 2;
+      func_000A1D10(s->open, 1, 0, 0x80, 24.0f, 0.1f);
+      s->spawned = 0;
+    } else if (s->angle != 0.0f) {
+      __declspec(align(16)) float matrix[16];
+      float step = (1.0f - func_00131210(s->angle) * 0.31830987f) * 0.2f + 0.05f;
+      if (step < s->angle)
+        s->angle = s->angle - step;
+      else if (-step > s->angle)
+        s->angle = step + s->angle;
+      else
+        s->angle = 0.0f;
+      func_0012F120(matrix);
+      func_0012FCF0(matrix, s->angle * -0.2f);
+      for (int i = 0; i < 5; i++)
+        func_001155F0(*(int *)(param_1 + 0x98), s->nodes[i], matrix);
     }
     break;
-  case 2:
-    func_00110060(*(undefined4 *)(param_1 + 0x2c),local_90);
-    if (*(char *)((int)piVar1 + 0x49) == '\0') {
-      lVar9 = (longdouble)func_000A1EE0(*(undefined4 *)(param_1 + 0x84));
-      if ((longdouble)D_001D2C68 <= lVar9) {
-        func_00115170(*(undefined4 *)(*(int *)(piVar1[2] + 0x18) + 0x34),piVar1[0xc],local_110);
-        func_0012F2E0(local_110,local_90);
-        func_00130590(local_110);
+  case 2: {
+    __declspec(align(16)) float world[16];
+    func_00110060(MODEL, world);
+    if (!s->spawned) {
+      if (func_000A1EE0(*(int *)(param_1 + 0x84)) >= 119.0f) {
+        int shots[5];
+        __declspec(align(16)) float matrix[16];
+        func_00115170(SKELETON(s->open), s->root, matrix);
+        func_0012F2E0(matrix, world);
+        func_00130590(matrix);
         do {
-          iVar6 = func_000181C0();
-          local_124[iVar4] = iVar6;
-          if (iVar6 == 0) break;
-          iVar4 = iVar4 + 1;
-        } while (iVar4 < 5);
-        while (iVar4 != 0) {
-          iVar4 = iVar4 + -1;
-          iVar6 = local_124[iVar4];
-          iVar7 = *(int *)(iVar6 + 0x110);
-          *(char *)(iVar7 + 0x5c) = (char)piVar1[0x12];
-          *(undefined4 *)(iVar7 + 0x48) = 0x40000000;
-          *(int *)(iVar7 + 0x50) = local_124[0];
-          *(int *)(iVar7 + 0x54) = iVar4;
-          func_00110420(*(undefined4 *)(iVar6 + 0x2c),D_0030809C);
-          iVar7 = func_000F8F40(*(undefined4 *)(param_1 + 0x2c));
-          func_00110480(*(undefined4 *)(iVar7 + 0xe0),*(undefined4 *)(iVar6 + 0x2c),8);
-          func_00110060(*(undefined4 *)(param_1 + 0x2c),local_50);
-          func_001105E0(*(undefined4 *)(iVar6 + 0x2c),local_110,0);
-          func_00110000(*(undefined4 *)(iVar6 + 0x2c));
-          func_00110330(*(undefined4 *)(iVar6 + 0x2c),1);
-          func_000F8FA0(iVar6);
-          func_00014DB0(iVar6);
+          shots[count] = func_000181C0();
+          if (!shots[count])
+            break;
+          count++;
+        } while (count < 5);
+        while (count) {
+          __declspec(align(16)) float unused[16];
+          count--;
+          int shot = shots[count];
+          int data = *(int *)(shot + 0x110);
+          *(char *)(data + 0x5c) = s->unk48;
+          *(float *)(data + 0x48) = 2.0f;
+          *(int *)(data + 0x50) = shots[0];
+          *(int *)(data + 0x54) = count;
+          func_00110420(*(int *)(shot + 0x2c), D_0030809C);
+          int object = func_000F8F40(MODEL);
+          func_00110480(*(int *)(object + 0xe0), *(int *)(shot + 0x2c), 8);
+          func_00110060(MODEL, unused);
+          func_001105E0(*(int *)(shot + 0x2c), matrix, 0);
+          func_00110000(*(int *)(shot + 0x2c));
+          func_00110330(*(int *)(shot + 0x2c), 1);
+          func_000F8FA0(shot);
+          func_00014DB0(shot);
         }
-        *(undefined1 *)((int)piVar1 + 0x49) = 1;
+        s->spawned = 1;
       }
+    } else if (func_000A1F50(s->open) == 0) {
+      func_000A1D10(s->close, 2, 0, (int)D_0000FFFF, 24.0f, 0.0f);
+      s->state = 3;
+      s->timer = 3.0f;
+      func_0007C3F0(4.375f, 0xff00ff00, param_1, s->root);
+      break;
     }
-    else {
-      iVar4 = func_000A1F50(piVar1[2]);
-      if (iVar4 == 0) {
-        func_000A1D10(piVar1[3],2,0,((undefined *)&D_0000FFFF),0x41c00000,0);
-        *piVar1 = 3;
-        piVar1[9] = 0x40400000;
-        func_0007C3F0(0x408c0000,0xff00ff00,param_1,piVar1[0xc]);
-        break;
-      }
-    }
-    func_00047C90(param_1,0,local_130);
-    lVar9 = (longdouble)func_00131210(piVar1[10]);
-    lVar9 = ((longdouble)D_001D27B0 - lVar9 * (longdouble)D_001D2C6C) * (longdouble)D_001D2C00
-            + (longdouble)D_001D2BF4;
-    local_134 = (float)lVar9;
-    if (lVar9 < (longdouble)D_001D2BF4) {
-      local_134 = 0.05;
-    }
-    lVar9 = (longdouble)func_00047510(local_130[0],local_128);
-    lVar9 = lVar9 - (longdouble)(float)piVar1[0xb];
-    if (lVar9 <= (longdouble)D_001D286C) {
-      if (lVar9 < (longdouble)D_001D2874) {
-        lVar9 = lVar9 + (longdouble)D_001D2868;
-      }
-    }
-    else {
-      lVar9 = lVar9 - (longdouble)D_001D2868;
-    }
-    if (lVar9 - (longdouble)(float)piVar1[10] <= (longdouble)local_134) {
-      if (lVar9 - (longdouble)(float)piVar1[10] < -(longdouble)local_134) {
-        lVar9 = (longdouble)(float)piVar1[10] - (longdouble)local_134;
-      }
-    }
-    else {
-      lVar9 = (longdouble)local_134 + (longdouble)(float)piVar1[10];
-    }
-    piVar1[10] = (int)(float)lVar9;
-    func_0012F120(local_d0);
-    func_0012FCF0(local_d0,(float)piVar1[10] * D_001D2BFC);
-    piVar8 = piVar1 + 0xd;
-    local_134 = 7.00649e-45;
-    do {
-      func_001155F0(*(undefined4 *)(param_1 + 0x98),*piVar8,local_d0);
-      piVar8 = piVar8 + 1;
-      local_134 = (float)((int)local_134 + -1);
-    } while (local_134 != 0.0);
+    Vec17A20 toPlayer;
+    __declspec(align(16)) float turned[16];
+    func_00047C90(param_1, 0, &toPlayer);
+    float step = (1.0f - func_00131210(s->angle) * 0.31830987f) * 0.2f + 0.05f;
+    if (step < 0.05f)
+      step = 0.05f;
+    float angle = func_00047510(toPlayer.x, toPlayer.z) - s->facing;
+    if (angle > 3.1415927f)
+      angle -= 6.2831855f;
+    else if (angle < -3.1415927f)
+      angle += 6.2831855f;
+    if (angle - s->angle > step)
+      angle = step + s->angle;
+    else if (angle - s->angle < -step)
+      angle = s->angle - step;
+    s->angle = angle;
+    func_0012F120(turned);
+    func_0012FCF0(turned, s->angle * -0.2f);
+    for (int i = 0; i < 5; i++)
+      func_001155F0(*(int *)(param_1 + 0x98), s->nodes[i], turned);
     break;
+  }
   case 3:
-    fVar3 = (float)piVar1[9] - D_001E461C;
-    piVar1[9] = (int)fVar3;
-    if ((fVar3 < D_001D27B8 != (fVar3 == D_001D27B8)) &&
-       (lVar9 = (longdouble)func_000A1EE0(piVar1[3]), (longdouble)D_001D2C64 < lVar9)) {
-      func_000A1D10(piVar1[2],1,0x80,((undefined *)&D_0000FFFF),0x41c00000,0x3dcccccd);
-      *piVar1 = 4;
+    s->timer -= D_001E461C;
+    if (s->timer <= 0.0f && func_000A1EE0(s->close) > 25.5f) {
+      func_000A1D10(s->open, 1, 0x80, (int)D_0000FFFF, 24.0f, 0.1f);
+      s->state = 4;
     }
     break;
   case 4:
-    iVar4 = func_000A1F50(piVar1[2]);
-    if (iVar4 == 0) {
-      puVar2 = (undefined4 *)piVar1[1];
-      anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0);
-      *piVar1 = 1;
+    if (func_000A1F50(s->open) == 0) {
+      PLAY(2, s->idle, 0.0f);
+      s->state = 1;
     }
     break;
   case 5:
-    if ((*(byte *)(*(int *)(param_1 + 0x2c) + 0x20) & 1) == 0) {
-      iVar4 = func_000A1F50(piVar1[4]);
-      if (iVar4 == 0) {
-        func_00110330(*(undefined4 *)(param_1 + 0x2c),0);
-        func_0007A4D0(param_1,param_1);
-        piVar1[9] = 0x40000000;
+    if (!(*(unsigned char *)(MODEL + 0x20) & 1)) {
+      if (func_000A1F50(s->death) == 0) {
+        func_00110330(MODEL, 0);
+        func_0007A4D0(param_1, param_1);
+        s->timer = 2.0f;
       }
-    }
-    else {
-      fVar3 = (float)piVar1[9] - D_001E461C;
-      piVar1[9] = (int)fVar3;
-      if (fVar3 < D_001D27B8 != (fVar3 == D_001D27B8)) {
-        func_0007A5C0(*(undefined4 *)(param_1 + 0x2c),param_1);
-        *(undefined1 *)(param_1 + 0x175) = 0;
-        *piVar1 = 6;
+    } else {
+      s->timer -= D_001E461C;
+      if (s->timer <= 0.0f) {
+        func_0007A5C0(MODEL, param_1);
+        *(char *)(param_1 + 0x175) = 0;
+        s->state = 6;
       }
     }
     break;
   case 6:
     func_0009D3E0(param_1);
-    *(ushort *)(param_1 + 0x10) = *(ushort *)(param_1 + 0x10) & 0xff7f | 0x100;
+    *(unsigned short *)(param_1 + 0x10) = *(unsigned short *)(param_1 + 0x10) & ~0x80 | 0x100;
+    break;
   }
-  if ((*(char *)(param_1 + 0x174) != '\0') &&
-     (((*(undefined1 *)(param_1 + 0x174) = 0, *(int *)(param_1 + 0x178) == 8 || (*piVar1 == 3)) ||
-      (*piVar1 == 4)))) {
-    *(undefined4 *)piVar1[5] = 0;
-    func_000120B0(param_1 + 0x150,0xbf800000,0,0);
-    func_000A1D10(piVar1[4],1,0,((undefined *)&D_0000FFFF),0x41c00000,0x3e4ccccd);
-    *piVar1 = 5;
-    func_0007C4C0(param_1);
-    *(byte *)(param_1 + 0x10) = *(byte *)(param_1 + 0x10) | 0x80;
+  int hit = param_1 + 0x150;
+  if (*(char *)(hit + 0x24)) {
+    *(char *)(hit + 0x24) = 0;
+    if (*(int *)(hit + 0x28) == 8 || s->state == 3 || s->state == 4) {
+      *s->unk14 = 0;
+      func_000120B0(hit, -1.0f, 0, 0);
+      func_000A1D10(s->death, 1, 0, (int)D_0000FFFF, 24.0f, 0.2f);
+      s->state = 5;
+      func_0007C4C0(param_1);
+      *(unsigned short *)(param_1 + 0x10) |= 0x80;
+    }
   }
-  return;
 }
 
 void func_00018880(int param_1) { int func_000A1C00(...),func_00116FB0(...); extern undefined4 D_002EB5B8,D_002EB5B0,D_002EB5B4; int p=*(int*)(param_1+0x110);func_000A1C00(*(undefined4*)(p+8));func_000A1C00(*(undefined4*)(p+0x10));func_000A1C00(*(undefined4*)(p+0xc));func_00116FB0(p);D_002EB5B8--;if(D_002EB5B8==0){func_00116FB0(D_002EB5B0);D_002EB5B0=0;D_002EB5B4=0;} }
