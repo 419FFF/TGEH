@@ -7,7 +7,8 @@ void func_00089220(void)
 {
   extern int D_002FDF58, D_002FDF50, D_002FDF54, D_002FDF68;
   extern char D_002FDF64;
-  extern float D_002FDF5C, D_00307DB4, D_001D28C0;
+  extern float D_002FDF5C;
+  extern const float D_00307DB4, D_001D28C0;
   extern char D_001D6DE0[], D_001D6DCC[], D_001D6DB4[], D_001D6D58[], D_001D6D44[], D_001D6D30[];
   extern int D_002FDF60;
   int func_000688D0(...);
