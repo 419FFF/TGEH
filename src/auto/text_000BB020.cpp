@@ -2,12 +2,63 @@
 #include "common.h"
 #include "ghidra.h"
 
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-void __fastcall func_000BB020(int index) { extern char D_00314374,D_0031436C,D_00314398,D_00314414,D_00314420,D_003143AC,D_00314438,D_0031443C,D_00314440,D_00314418; extern float D_001D386C,D_001D2D4C; int func_000475E0(...),func_001105E0(...),func_00110060(...),func_0012F120(...),func_0012FCF0(...),vec3_rotate(...),vec3_add_to(...),func_0012EE00(...),func_0012EA60(...),func_00130590(...); char *p=(char*)&D_00314398+index*0x1f0; float a[3],b[3],c[3]; char x[64],y[64],z[64],w[64]; func_000475E0(x,a,(char*)&D_00314374+index*0x1f0,-*(float*)((char*)&D_0031436C+index*0x1f0),p);func_001105E0(*(int*)(*(int*)((char*)&D_00314414+index*0x1f0)+44),x,0);a[0]=a[1]=a[2]=0;*(float*)((char*)&D_003143AC+index*0x1f0)=(*(float*)((char*)&D_0031436C+index*0x1f0)-*(float*)((char*)&D_003143AC+index*0x1f0))*D_001D386C+*(float*)((char*)&D_003143AC+index*0x1f0);func_00110060(*(int*)(*(int*)((char*)&D_00314420+index*0x1f0)+44),y);a[0]=*(float*)((char*)&D_00314438+index*0x1f0)*D_001D2D4C;a[1]=*(float*)((char*)&D_0031443C+index*0x1f0)*D_001D2D4C;a[2]=*(float*)((char*)&D_00314440+index*0x1f0)*D_001D2D4C;func_0012F120(x);func_0012FCF0(x,*(int*)((char*)&D_003143AC+index*0x1f0));vec3_rotate(a,x);vec3_add_to(a,z);func_0012F120(x);func_0012FCF0(x,*(int*)((char*)&D_003143AC+index*0x1f0));b[0]=*(float*)p;b[1]=*(float*)(p+4);b[2]=*(float*)(p+8);c[0]=a[0];c[1]=a[1];c[2]=a[2];func_0012EE00(x,b,w);func_0012EA60(x);func_0012EE00(w,x,c);func_0012EA60(w);func_00130590(x);func_001105E0(*(int*)(*(int*)((char*)&D_00314418+index*0x1f0)+44),x,0);}
+#pragma optimize("", on)
+static __declspec(noinline) void func_000BB020(int index)
+{
+    extern char D_00314374[], D_0031436C[], D_00314398[], D_00314414[], D_00314420[], D_003143AC[], D_00314438[], D_00314418[];
+    extern char D_0031443C[], D_00314440[];
+    int func_000475E0(float *, float *, void *, float, void *);
+    int func_001105E0(...), func_00110060(...), func_0012F120(...), func_0012FCF0(float *, float);
+    int vec3_rotate(float *, float *);
+    int vec3_add_to(float *, float *);
+    int func_0012EE00(float *, float *, float *);
+    float func_0012EA60(float *);
+    int func_00130590(float *);
+    int o = index * 0x1f0;
+    float v[4];
+    float up[3];
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float parent[16];
 
-#pragma optimize("t", on)
-#pragma optimize("y", on)
+    v[0] = 0.0f;
+    v[1] = 0.0f;
+    v[2] = 0.0f;
+    func_000475E0(m, v, D_00314374 + o, -*(float *)(D_0031436C + o), D_00314398 + o);
+    func_001105E0(*(int *)(*(int *)(D_00314414 + o) + 0x2c), m, 0);
+    v[0] = 0.0f;
+    v[1] = 0.0f;
+    v[2] = 0.0f;
+    *(float *)(D_003143AC + o) += (*(float *)(D_0031436C + o) - *(float *)(D_003143AC + o)) * 0.15f;
+    func_00110060(*(int *)(*(int *)(D_00314420 + o) + 0x2c), parent);
+    v[0] = *(float *)(D_00314438 + o);
+    v[1] = *(float *)(D_0031443C + o);
+    v[2] = *(float *)(D_00314440 + o);
+    v[0] *= -1.0f;
+    v[1] *= -1.0f;
+    v[2] *= -1.0f;
+    func_0012F120(m);
+    func_0012FCF0(m, *(float *)(D_003143AC + o));
+    vec3_rotate(v, m);
+    vec3_add_to(v, &parent[12]);
+    func_0012F120(m);
+    func_0012FCF0(m, *(float *)(D_003143AC + o));
+    float *normal = (float *)(D_00314398 + o);
+    m[12] = v[0];
+    m[13] = v[1];
+    m[14] = v[2];
+    up[0] = normal[0];
+    up[1] = normal[1];
+    up[2] = normal[2];
+    m[4] = up[0];
+    m[5] = up[1];
+    m[6] = up[2];
+    func_0012EE00(&m[0], up, &m[8]);
+    func_0012EA60(&m[0]);
+    func_0012EE00(&m[8], &m[0], &m[4]);
+    func_0012EA60(&m[8]);
+    func_00130590(m);
+    func_001105E0(*(int *)(*(int *)(D_00314418 + o) + 0x2c), m, 0);
+}
 void func_000BB220(int i)
 {
     extern char D_00314370[], D_00314544[], D_003143A4[], D_00314414[];
