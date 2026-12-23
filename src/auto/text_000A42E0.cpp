@@ -877,11 +877,12 @@ static inline int clamp_index(int n) {
     if (n == 9) n = 8;
     return n;
 }
+extern float D_001D6738;
 static inline float percent(float n) {
-    return n * (5.0f / 3.0f);
+    return n * D_001D6738;
 }
 static inline int is_past(float n, float limit) {
-    return n * (5.0f / 3.0f) >= limit;
+    return n * D_001D6738 >= limit;
 }
 #define TWO_PI 6.28318023681640625f
 struct RotMatrix {
