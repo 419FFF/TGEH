@@ -162,7 +162,15 @@ void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned
     }
 }
 
-#pragma optimize("s", on)
+struct S91B50_Vec { float x, y, z; };
+struct S91B50_Entry { char pad[0x20]; float alive; char pad24[0x10]; float life; char pad38[0x20]; };
+struct S91B50_Obj { char pad[0x15c]; int count; S91B50_Entry *entries; };
+struct S91B50_Kind { float rate; char pad[0x50]; };
+struct S91B50 {
+    int unk_00; S91B50_Obj *obj; int unk_08; int node; int unk_10[2]; int state; int unk_1c[17];
+    float timer; int kind; int target; unsigned char active; char unk_6d; unsigned char follow; char unk_6f[5];
+    S91B50_Vec pos; S91B50_Vec last;
+};
 void _func_00091B50(int p)
 {
     extern float D_001E4618, D_001D290C, D_001D27B0, D_001D65B0, D_001D27B8, D_001E461C;
