@@ -753,7 +753,7 @@
           Obj_0011BF40* res;
           char name[0x40];
           int arr[0x40];
-          int out;
+          DECL_TEXT
           t = func_0013B380(D_00313B00);
           D_00313B88 = D_00313DAC;
           OPEN_UNIT(obj, r)
