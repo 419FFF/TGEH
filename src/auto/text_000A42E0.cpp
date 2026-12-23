@@ -1022,8 +1022,21 @@ template <int N> static __forceinline void hud_draw(int param_1) {
             pieces.items[i].angle += step;
             if (pieces.items[i].angle > _D_001D27B0) pieces.items[i].angle -= _D_001D27B0;
             if (pieces.states[i] > 0) {
-                hud_spin(pieces.items[i].mtx);
-                HUD_DRAW(pieces.items[i], pieces.items[i].x - pieces.offset)
+                if (OPT(4) == 1) {
+                    HudIcon *entry = &pieces.items[i];
+                    hud_spin_icon(entry);
+                    HUD_DRAW((*entry), entry->x - pieces.offset)
+                } else if (OPT(4) == 2) {
+                    float *mtx = pieces.items[i].mtx;
+                    func_0012FE20(mtx, 0, pieces.items[i].angle*6.28318023681640625f, 0);
+                    HUD_DRAW(pieces.items[i], pieces.items[i].x - pieces.offset)
+                } else if (OPT(4) == 3) {
+                    hud_spin_to(pieces.items[i].mtx, pieces.items[i].angle);
+                    HUD_DRAW(pieces.items[i], pieces.items[i].x - pieces.offset)
+                } else {
+                    hud_spin(pieces.items[i].mtx);
+                    HUD_DRAW(pieces.items[i], pieces.items[i].x - pieces.offset)
+                }
             }
         }
     }
