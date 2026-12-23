@@ -11,7 +11,6 @@ int func_00033EB0(char *entity, char *state)
     extern int D_00313AD0, D_00313B34, D_00313B60;
     extern char D_001D3CD4, D_001D4150, D_001D4144, D_001D4138;
     extern unsigned char D_00307CF8;
-    extern float D_001D27B8, D_001D29E0, D_001D2C00, D_001D28C0, D_001D27EC, D_001D28E0;
     float func_00131210(float);
     float func_00131610(float, float);
     float func_0012E910(const float *);
@@ -30,31 +29,28 @@ int func_00033EB0(char *entity, char *state)
     float vec3_length(const float *);
     void vec3_scale(float *, const float *, float);
 
-    __m128 alignment = _mm_setzero_ps();
     float amount;
     float angle;
     float direction[3];
     float raw[2];
     float sign;
-    float movement[3];
+    float movement[4];
     float projected[3];
-    float matrix[16];
-    float rotation[16];
-    float camera[16];
-    char *input = D_00307D08;
-    float *axes = *(float **)(input + 0x10);
-    if (*(int *)(input + 4) == 3) {
-        angle = func_00131210(axes[D_00313AD0 * 6]);
+    __declspec(align(16)) float matrix[16];
+    __declspec(align(16)) float rotation[16];
+    __declspec(align(16)) float camera[16];
+    float &speed = *(float *)(state + 0x314);
+    if (*(int *)(D_00307D08 + 4) == 3) {
+        angle = func_00131210((*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6]);
     } else {
-        raw[0] = axes[D_00313B34 * 6];
-        raw[1] = (*(float **)(input + 0x10))[D_00313AD0 * 6];
+        raw[0] = (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6];
+        raw[1] = (*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6];
         func_00131610(raw[0], raw[1]);
         angle = func_0012E910(raw);
     }
     if (*(int *)(state + 0x324) == 0 && !(func_0009F820() & 0x80))
         angle = 0.0f;
     int mode = func_0002F380(entity, state, *(int *)(state + 0x310), angle);
-    float &speed = *(float *)(state + 0x314);
     switch (mode) {
     case 0:
         object_get_property(entity, &D_001D3CD4, 0);
@@ -65,10 +61,10 @@ int func_00033EB0(char *entity, char *state)
         break;
     case 2:
         speed = *object_get_property(entity, &D_001D4144, 0);
-        goto mark;
+        D_00307CF8 = 1;
+        break;
     case 3:
         speed = *object_get_property(entity, &D_001D4138, 0);
-    mark:
         D_00307CF8 = 1;
         break;
     }
@@ -76,23 +72,21 @@ int func_00033EB0(char *entity, char *state)
     movement[0] = 0.0f;
     movement[1] = 0.0f;
     movement[2] = speed;
-    input = D_00307D08;
-    if (*(int *)(input + 4) == 3) {
-        if ((*(float **)(input + 0x10))[D_00313AD0 * 6] < D_001D27B8)
+    if (*(int *)(D_00307D08 + 4) == 3) {
+        if ((*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6] < 0.0f)
             movement[2] = -movement[2];
         func_00110060(*(int *)(entity + 0x2c), matrix);
-        func_0012FCF0(matrix, (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6] * 0.5f);
+        func_0012FCF0(matrix, (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6] * 0.1f);
         func_001105E0(*(int *)(entity + 0x2c), matrix, 0);
         func_00011CB0(state + 0x10, matrix);
         vec3_rotate(movement, matrix);
-        *(float *)(state + 0xb8) = movement[2];
         *(float *)(state + 0xb0) = movement[0];
-        movement[0] = matrix[4];
-        movement[1] = 0.0f;
-        movement[2] = matrix[6];
-        func_0012EA60(movement);
-        float length = vec3_length((float *)(state + 0xb0));
-        vec3_scale((float *)(state + 0xb0), movement, length);
+        *(float *)(state + 0xb8) = movement[2];
+        direction[0] = matrix[8];
+        direction[1] = 0.0f;
+        direction[2] = matrix[10];
+        func_0012EA60(direction);
+        vec3_scale((float *)(state + 0xb0), direction, vec3_length(movement));
         return mode;
     }
 
@@ -107,47 +101,44 @@ int func_00033EB0(char *entity, char *state)
     projected[1] = 0.0f;
     func_0012EA60(direction);
     func_0012EA60(projected);
-    float turn = func_00131610(projected[0], projected[2]);
-    sign = -1.0f;
-    if (!(turn < D_001D27B8))
-        sign = 1.0f;
-    amount = func_00131210(turn);
+    amount = func_00131610(projected[0], projected[2]);
+    sign = amount < 0.0f ? -1.0f : 1.0f;
+    amount = func_00131210(amount);
     switch (mode) {
     case 0:
-        if (amount > D_001D29E0) {
+        if (amount > 0.1f) {
             speed = 0.0f;
             amount = 0.1f;
         }
         break;
     case 1:
-        if (amount > D_001D2C00) {
+        if (amount > 0.2f) {
             speed = 0.0f;
             amount = 0.2f;
         }
         break;
     case 2:
-        if (amount > D_001D28C0) {
+        if (amount > 0.3f) {
             amount = 0.3f;
             speed = 0.0f;
         }
         break;
     case 3:
-        if (amount > D_001D28C0) {
+        if (amount > 0.3f) {
             amount = 0.3f;
-            speed *= D_001D27EC;
+            speed *= 0.5f;
         }
         break;
     }
 
     func_0012F120(rotation);
-    float heading = func_00131610(matrix[4], matrix[6]);
-    func_0012FE20(rotation, 0.0f, sign * amount * D_001D28E0 + heading, 0.0f);
+    func_0012FE20(rotation, 0.0f, func_00131610(matrix[8], matrix[10]) + sign * amount * 0.75f, 0.0f);
     *(float *)(state + 0xb0) = direction[0] * speed;
-    matrix[12] = rotation[12];
-    matrix[13] = rotation[13];
-    matrix[14] = rotation[14];
     *(float *)(state + 0xb8) = direction[2] * speed;
-    if (angle != D_001D27B8) {
+    rotation[12] = matrix[12];
+    rotation[13] = matrix[13];
+    rotation[14] = matrix[14];
+    if (angle != 0.0f) {
         func_001105E0(*(int *)(entity + 0x2c), rotation, 0);
         func_00011CB0(state + 0x10, rotation);
     }
