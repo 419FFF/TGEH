@@ -565,14 +565,7 @@ static __forceinline void hud_draw(int param_1) {
     switch (actor_sign.state) {
     case 2: {
         _func_0009D280(actor_sign.actor);
-        float slide = actor_sign.slide - dt * 5.0f;
-        actor_sign.slide = slide;
-        actor_sign.offset = _D_001D5444 * slide;
-        if (slide <= _D_001D27B8) {
-            actor_sign.slide = 0;
-            actor_sign.state = 1;
-            actor_sign.offset = 0;
-        }
+        PANEL_IN(actor_sign, _D_001D5444, ;)
         break;
     }
     case 3:
