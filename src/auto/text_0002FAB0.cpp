@@ -405,20 +405,23 @@ void func_000309B0(int a, char *b, float c)
 {
   float func_00131220(float);
   float func_000A2310(int);
-  extern float D_001D29E0;
-  float t = func_00131220(c * 8000.0f);
+  char *s = b;
+  float &t = *(float *)&b;
+  t = func_00131220(c * 8000.0f);
   c = t * 0.00025f;
-  *((float *) (b + 0x334)) = (*((float *) (b + 0x33c)) - (float) **((unsigned int **) (b + 0x318))) / c;
-  if (0.0f != *((float *) (b + 0x358)))
+  *((float *) (s + 0x334)) = (*((float *) (s + 0x33c)) - **((unsigned int **) (s + 0x318))) / c;
+  if (*((float *) (s + 0x358)) != 0.0f)
   {
-    float q = func_000A2310(a + 100);
-    float z = c - *((float *) (b + 0x358));
-    if (z <= D_001D29E0)
+    float frame = func_000A2310(a + 100);
+    float left = c - *((float *) (s + 0x358));
+    if (left <= 0.1f)
       return;
-    *((float *) (b + 0x334)) = (*((float *) (b + 0x33c)) - q) / z;
-    *((float *) (b + 0x9c)) = t - *((float *) (b + 0x358)) * 4000.0f;
-    return;
+    *((float *) (s + 0x334)) = (*((float *) (s + 0x33c)) - frame) / left;
+    *((float *) (s + 0x9c)) = t - *((float *) (s + 0x358)) * 4000.0f;
   }
-  *((float *) (b + 0x9c)) = t;
+  else
+  {
+    *((float *) (s + 0x9c)) = t;
+  }
 }
 
