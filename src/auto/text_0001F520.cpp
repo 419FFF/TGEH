@@ -363,11 +363,12 @@ void func_0001FF10(int p)
     unsigned int *x;
     float *f;
     int q = p;
+    unsigned int *w = (unsigned int *)(p + 0x130);
     x = (unsigned int *)func_00116A90(0x330, 1, 1);
     *(unsigned int **)(q + 0x110) = x;
     func_0004FA80(q, x + 2);
-    x[0] = *(unsigned int *)(q + 0x134);
-    x[0x97] = *(unsigned int *)(q + 0x130);
+    x[0] = w[1];
+    x[0x97] = w[0];
     *(V4_1FF10 *)(x + 0x9d) = *(V4_1FF10 *)x[0x16];
     *(V4_1FF10 *)(x + 0xa5) = *(V4_1FF10 *)x[0x14];
     *(V4_1FF10 *)(x + 0xa1) = *(V4_1FF10 *)x[0x17];
