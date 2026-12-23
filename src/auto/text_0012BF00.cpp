@@ -212,6 +212,8 @@ extern "C" int __cdecl abs(int);
    better but isn't right): plays one row of the module. */
 extern XmInstrument D_003319A0;
 extern XmSample D_00331964;
+void func_0012BD40(char *, int, char *);
+void func_0012BE70(int, int);
 void func_0012BB70(XmChannel *, unsigned char);
 void func_0012BA40(XmChannel *, int *, int *, unsigned char, int, XmPoint *, unsigned char, unsigned char, unsigned char, int *, int *, unsigned char *, int *, unsigned char);
 void func_0012B750(XmChannel *);
