@@ -360,7 +360,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
                     s->state = 2;
                     return;
                 }
-                if (s->t > 0.9f) {
+                if (!(skip & 524288) && s->t > 0.9f) {
                     s->curSpeed = *s->speed;
                     func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
                     s->state = 3;
