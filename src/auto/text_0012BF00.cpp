@@ -632,12 +632,8 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
             break;
           case 8:
           {
-            int pan = lo << 4;
-            if (E == 0) { chan->defaultPan = pan; chan->pan = pan; }
-            if (E == 1) { chan->pan = pan; chan->defaultPan = pan; }
-            if (E == 2) { chan->pan = lo << 4; chan->defaultPan = chan->pan; }
-            if (E == 3) { chan->pan = lo << 4; chan->defaultPan = lo << 4; }
-            if (E == 4) { chan->defaultPan = lo << 4; chan->pan = lo << 4; }
+            chan->pan = lo << 4;
+            chan->defaultPan = chan->pan;
             chan->flags |= 4;
             break;
           }
