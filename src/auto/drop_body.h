@@ -403,6 +403,9 @@
   }
   case 3:
   {
+#ifdef CASE3DECL
+    CASE3DECL
+#endif
     func_00110060(*(int *)(p + 0x2c), &m);
     *(float *)(q + 0x2b0) -= D_001E461C * 3000.0f;
     m.row[3].y += *(float *)(q + 0x2b0) * D_001E461C;
