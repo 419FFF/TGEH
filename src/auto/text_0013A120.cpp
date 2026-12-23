@@ -17,7 +17,7 @@ int _func_00116A90(...);
 int _func_0012E760(...);
 int _func_0011C3B0(...);
 int _func_00116FB0(...);
-extern int _D_00334C98;
+static int _D_00334C98;
 extern int _D_00334C8C;
 extern "C" double acos(double);
 #pragma intrinsic(acos)
