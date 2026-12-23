@@ -971,9 +971,9 @@ template <int N> static __forceinline void hud_draw(int param_1) {
                     COUNTER.angle = counters.items[0].angle;
                     func_0012FE20(COUNTER.mtx, 0, COUNTER.angle*6.28318023681640625f, 0);
                 } else if (OPT(2) == 3) {
-                    float *mtx = COUNTER.mtx;
+                    spun = COUNTER.mtx;
                     COUNTER.angle = counters.items[0].angle;
-                    func_0012FE20(mtx, 0, mtx[16]*6.28318023681640625f, 0);
+                    func_0012FE20(spun, 0, spun[16]*6.28318023681640625f, 0);
                 } else {
                     COUNTER.angle = counters.items[0].angle;
                     hud_spin(COUNTER.mtx);
