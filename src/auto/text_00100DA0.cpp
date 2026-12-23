@@ -39,6 +39,76 @@ void func_00100E70(void) {
     D_00324D64 = 1;
 }
 
+void _func_00100E80(void)
+{
+  extern int D_003080AC, D_002EEC00, g_player, D_00324D68, D_00307D04;
+  extern float D_001E5ED8;
+  extern char D_00324D70, D_00324D64;
+  extern int D_001E5EDC[];
+  char _func_000B5650(int);
+  float _func_00100C80(void);
+  void _func_00100C30(float);
+  float _func_00100CF0(void);
+  void _func_00100CA0(float);
+  float _func_00100D60(void);
+  void _func_00100D10(float);
+  int _func_00103210(int);
+  int _func_00116800(...);
+  int sound_play(...);
+  int _func_00116820(...);
+  bool muted = false;
+  int sound;
+
+  if (_func_000B5650(6)) {
+    _func_00100D10(0.0f);
+    muted = true;
+  }
+  if (D_003080AC == 2) {
+    _func_00100C30(_func_00100C80() - 0.1f);
+    _func_00100CA0(_func_00100CF0() - 0.1f);
+    _func_00100D10(_func_00100D60() - 0.1f);
+  } else if (D_002EEC00 == 6) {
+    _func_00100C30(_func_00100C80() - 0.1f);
+    if (_func_00100C80() < D_001E5ED8) {
+      _func_00100C30(D_001E5ED8);
+    }
+    _func_00100CA0(_func_00100C80());
+    _func_00100D10(_func_00100C80());
+    D_00324D70 = 0;
+  } else {
+    int *state = *(int **)(g_player + 0x110);
+    if (state[0] == 3) {
+      if (state[0x5d] == 1) {
+        _func_00100C30(_func_00100C80() - 0.1f);
+        if (_func_00100C80() <= 0.0f) {
+          if (!D_00324D70) {
+            D_00324D68 = 0;
+            D_00324D70 = 1;
+            D_00324D64 = 0;
+          } else if (D_00324D64) {
+            sound = _func_00103210(D_001E5EDC[D_00324D68]);
+            _func_00116800(D_00307D04);
+            sound_play(sound, 0);
+            _func_00116820();
+            D_00324D64 = 0;
+            D_00324D68 = (D_00324D68 + 1) % 8;
+          }
+        }
+      } else {
+        D_00324D70 = 0;
+        _func_00100C30(_func_00100C80() + 0.1f);
+      }
+    } else {
+      D_00324D70 = 0;
+      _func_00100C30(_func_00100C80() + 0.1f);
+    }
+    _func_00100CA0(_func_00100CF0() + 0.1f);
+    if (!muted) {
+      _func_00100D10(_func_00100D60() + 0.1f);
+    }
+  }
+}
+
 void func_00101080(void) { extern int D_003080AC; void func_001007D0(char); void func_00102470(void); func_001007D0(D_003080AC != 0); func_00102470(); }
 
 void func_001010A0(void) {
