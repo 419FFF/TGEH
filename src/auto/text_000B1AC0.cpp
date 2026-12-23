@@ -33,7 +33,7 @@ struct Obj_0011BF40 {
 };
 extern volatile int D_001E471C;
 extern int D_00313B78;
-static int* D_00313BAC;
+extern int* D_00313BAC;
 Obj_0011BF40* func_0011BF40(int, int);
 int func_0011BDD0(Obj_0011BF40*, int);
 int func_00138E80(Obj_000B0F10*, int, int, void**, int*);
