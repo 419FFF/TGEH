@@ -983,7 +983,7 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
         _func_001378E0(3,3);
         if (CUT(12)) return;
         float color[4];
-        for (unsigned i = 0; i < 60; ++i) {
+        for (unsigned i = 0; i < 60;) {
             step = (float)i;
             color[2] = 1;
             color[1] = 0;
