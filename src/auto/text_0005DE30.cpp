@@ -263,7 +263,7 @@ void func_0005E650()
     extern char D_002EEF29, D_002EEEB0, D_002EEEA4;
     extern unsigned char D_002EEE84;
     extern float D_001D2B64, D_001D32C4, D_002EEED0, D_001D4F8C, D_002EEE8C, D_002EEE90;
-    extern float D_001D2888, D_002EEE88;
+    extern float D_002EEE88;
     void func_0005CCF0(V3*);
     void func_00060980();
     void func_0005DB00();
@@ -342,7 +342,7 @@ void func_0005E650()
         func_0012E750(correction);
     }
 
-    if ((float)func_0012E9D0(&D_002EEE58) > D_001D27B8) {
+    if ((float)func_0012E9D0(&D_002EEE58) > 0.0f) {
         func_0012EB70(&work.temp, &D_002EEE58);
         func_0012ECA0(&work.temp, func_0012E8C0(&work.temp, correction));
         func_0012E650(correction, &work.temp);
@@ -380,16 +380,13 @@ void func_0005E650()
     if (func_00060B60(&D_002EEF18, &g_cameraPosition, 0))
         D_002EEEB0 = !D_002EEEB0;
 
-    int x = *(int*)&g_cameraPosition.x;
-    float lifted = g_cameraPosition.y + 10000.0f;
-    int z = *(int*)&g_cameraPosition.z;
-    *(int*)&work.raised.x = x;
-    s32 y = *(int*)&g_cameraPosition.y;
-    work.raised.y = lifted;
-    *(int*)&work.raised.z = z;
-    *(int*)&work.clipped.y = y;
-    *(int*)&work.clipped.x = x;
-    *(int*)&work.clipped.z = z;
+    work.raised.x = g_cameraPosition.x;
+    work.raised.y = g_cameraPosition.y;
+    work.raised.z = g_cameraPosition.z;
+    work.clipped.x = g_cameraPosition.x;
+    work.clipped.y = g_cameraPosition.y;
+    work.clipped.z = g_cameraPosition.z;
+    work.raised.y += 10000.0f;
     if (D_002EEEB0) {
         if (!func_00060B60(&work.raised, &work.clipped, &work.clipped))
             goto restore;
