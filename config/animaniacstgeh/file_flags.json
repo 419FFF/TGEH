@@ -284,6 +284,9 @@
   "src/auto/text_00082CC0.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_00083B30.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_000856F0.cpp": [
     "-/arch:SSE"
   ],
