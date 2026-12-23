@@ -83,8 +83,8 @@ void func_00036370(int object, int* state)
 
     state[0xcf] = 0;
     state[0xd3] = 0;
-    float yaw = *(float*)(state + 0xd7);
     float pitch = *(float*)(state + 0xd6);
+    float yaw = *(float*)(state + 0xd7);
     func_00035770(object, state);
     if (state[199] != 1 && !*(char*)(state + 0xe2)) {
     func_00110060(*(int*)(object + 0x2c), work.current);
