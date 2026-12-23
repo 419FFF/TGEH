@@ -187,7 +187,8 @@ void _func_0007D1F0(void)
 
   if (D_002FAC8C != 0) {
     if (D_002FAC88 < D_001D27B8) {
-      *(int *)&D_002FAC88 = D_0032923C;
+              extern float D_0032923C;
+        D_002FAC88 = D_0032923C;
       return;
     }
     D_002FAC80 = D_002FAC80 + D_001D2BF4;
