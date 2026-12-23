@@ -371,7 +371,7 @@ void _func_001398C0(void)
                     obj = list[i];
                     switch (*(int *)(obj + 0x90)) {
                     case 6:
-                        func_00139170();
+                        ::func_00139170((void *)obj);
                         if (*(int *)(obj + 0xc0) != 0) func_0011C3E0(obj + 0xc4);
                         *(int *)(obj + 0xc0) = 0;
                         func_00139460(obj, *(int *)(obj + 0xbc));
@@ -380,31 +380,30 @@ void _func_001398C0(void)
                         func_00109C1F(D_00332AEC);
                         did = 1;
                         break;
-                        break;
                     case 1:
                     case 4:
-                        if (*(char *)(obj + 0xba) == 0) {
-                            for (j = 0; j < 3; j++) {
-                                if (*(int *)(obj + 0xac + j * 4) == 0) {
-                                    func_001396C0(j);
-                                    did = 1;
-                                }
-                            }
-                        } else {
+                        if (*(char *)(obj + 0xba) != 0) {
                             for (j = 0; j < 3; j++) {
                                 if (*(int *)(obj + 0xac + j * 4) != 0) break;
                             }
                             if (j == 3) {
                                 *(int *)(obj + 0x90) = 5;
-                                func_00139170();
+                                ::func_00139170((void *)obj);
                                 did = 1;
                             } else {
                                 *(int *)(obj + 0x90) = 4;
                             }
+                        } else {
+                            for (j = 0; j < 3; j++) {
+                                if (*(int *)(obj + 0xac + j * 4) == 0) {
+                                    ::func_001396C0(obj, j);
+                                    did = 1;
+                                }
+                            }
                         }
                         break;
                     case 5:
-                        func_00139170();
+                        ::func_00139170((void *)obj);
                         did = 1;
                         break;
                     }
