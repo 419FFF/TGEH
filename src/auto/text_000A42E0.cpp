@@ -397,7 +397,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         if (param_1 == 1) done = hud_idle();
         if (done || _D_003080AC == 3) { _func_000688D0(); return; }
     } else if ((C & 0xf) == 7) {
-        if (param_1 == 1 ? hud_idle() || _D_003080AC == 3 : _D_003080AC == 3) { _func_000688D0(); return; }
+        if ((param_1 == 1 && !hud_busy()) || _D_003080AC == 3) { _func_000688D0(); return; }
     } else if ((param_1 == 1 && hud_idle()) || _D_003080AC == 3) {
         _func_000688D0();
         return;
