@@ -288,7 +288,7 @@ static __forceinline void patrol_update(int a)
                 func_000A1F10(s->animJump, 6.0f);
                 func_000A1F80(s->animJump, 12.0f);
             }
-            f = func_0004A210(s, target) * D_001E4618;
+            f = D_001E4618 * func_0004A210(s, target);
             if (f > s->unk9C)
                 f = s->unk9C;
             if (f > 10.0f) {
