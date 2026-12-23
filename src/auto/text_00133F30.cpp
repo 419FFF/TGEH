@@ -64,8 +64,9 @@ void _func_00088F10(int idx, int value);
       func_00133F30_SetState(2, 3, 0);
       func_00133F30_SetState(2, 0, 4);
       break;
-    case 0:
-      stages = 1;
+          case 0:
+        if ((SKIP >> 12) == 8) break;
+        stages = 1;
       if (p->unk_0x04 != 0)
         _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
       else
