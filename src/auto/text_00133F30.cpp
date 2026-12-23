@@ -38,7 +38,7 @@ void _func_00088F10(int idx, int value);
     } else (void)0
 
 
-static __forceinline void ApplyMaterial(S_00133F30 *p)
+void _func_00133F30(S_00133F30 *p)
 {
   unsigned int stages;
   unsigned int alphaStages;
