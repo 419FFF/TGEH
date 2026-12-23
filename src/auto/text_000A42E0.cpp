@@ -384,21 +384,21 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         _func_000688D0();
         return;
     }
-    state = trips.state;
-    switch ((C & 0x1000) ? state : trips.state) {
+#define TSTATE (*((C & 0x2000) ? &_D_00312480 : &trips.state))
+    switch (TSTATE) {
     case 1:
         if (_D_00311680==0 && pieces.complete==0) {
-            HUD_STAY(trips.state, trips.time)
+            HUD_STAY(TSTATE, trips.time)
         }
         break;
     case 2:
-        PANEL_IN(trips, _D_001D75FC, trips.time = 10;)
+        HUD_SLIDE_IN(TSTATE, trips.slide, trips.offset, _D_001D75FC, trips.time = 10;)
         break;
     case 3:
-        PANEL_OUT(trips, _D_001D75FC, -400)
+        HUD_SLIDE_OUT(TSTATE, trips.slide, trips.offset, _D_001D75FC, trips.offset = -400;)
         break;
     }
-    if (trips.state) {
+    if (TSTATE) {
         unsigned remaining = _D_0031151C;
         for (int i = 0; i < sizeof(trips.items) / sizeof(trips.items[0]); ++i) {
             if (remaining >= 3) {
