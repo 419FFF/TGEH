@@ -43,272 +43,194 @@ struct Params_00138E80 {
     int unk0;
     int pad[0x3f];
 };
-volatile unsigned char _func_000B1AC0(int arg)
+#pragma intrinsic(memcpy, memset, strcpy)
+extern int D_00313B90;
+extern unsigned int D_00313D70;
+extern unsigned int D_00313D64;
+extern char D_00313D68[];
+extern char D_00313B7C[];
+extern char D_00313BB8[][0x80];
+extern int D_00313DB8[];
+extern char D_00313D3C[][12];
+extern int D_00313BA8;
+extern int D_00313BB0;
+extern int D_00313D84;
+extern int D_00313DB0;
+extern int D_00313DD0;
+extern int D_00313B9C;
+extern int D_00313BA0;
+extern int D_00313BA4;
+extern char D_00313DD8[];
+extern char D_001D4E88[];
+extern char D_001D8CDC[];
+extern char D_001D8CE8[];
+extern char D_001D8CF4[];
+extern char D_001D8CAC[];
+extern char D_001D8CBC[];
+extern char D_001D8CCC[];
+extern char D_001D8C7C[];
+extern char D_001D8C8C[];
+extern char D_001D8C9C[];
+extern char D_001D8C40[];
+extern char D_001D8C54[];
+extern char D_001D8C68[];
+extern char D_001D8C04[];
+extern char D_001D8C18[];
+extern char D_001D8C2C[];
+extern char D_001D8BEC[];
+extern char D_001D8BF4[];
+extern char D_001D8BFC[];
+extern char D_001D8BBC[];
+extern char D_001D8BCC[];
+extern char D_001D8BDC[];
+int __fastcall func_000B0F40(Obj_000B0F10*, int*);
+void func_000B0AC0(int*);
+int func_00138950(Obj_000B0F10*, char*, void**);
+int func_00138AD0(void*, void*, int);
+void func_0009F0C0(void*);
+void func_0009F850(void*);
+void func_0009F010(void);
+void func_00138D60(void*);
+int func_00138D90(void*, void*);
+int func_001387F0(Obj_000B0F10*, char*);
+int func_00138910(Obj_000B0F10*, char*);
+int func_00138DC0(Obj_000B0F10*, int, int*, int*);
+int func_0013E469(char*, const char*, ...);
+
+/* The save slot's part of the loaded data. */
+#define SAVE_SLOT(n) ((char*)D_00313BAC + (n) * 0x106c)
+
+/* Opens the selected memory unit, again while it reports a change (2). */
+#define OPEN_UNIT(obj, r)                      \
+    obj = func_001387C0(D_00313D7C);           \
+    r = func_00136F80(obj, D_00313D7C);        \
+    while (r == 2) {                           \
+        func_000688D0(obj);                    \
+        obj = func_001387C0(D_00313D7C);       \
+        r = func_00136F80(obj, D_00313D7C);    \
+    }
+
+/* Closes the unit and keeps the message on screen for `ms`. */
+#define CLOSE_UNIT(obj, r, t, ms)                       \
+    if (r == 0) {                                       \
+        obj->func_000B0F10();                           \
+    }                                                   \
+    func_000688D0(obj);                                 \
+    while (func_0013B380(D_00313B00) - t <= ms) {       \
+        func_001008C0();                                \
+        func_00100DA0();                                \
+    }
+
+/* The next state for each error. */
+#define CASE_DAMAGED case 4: case 5: D_00313DAC = 0x29; break;
+#define CASE_UNFORMATTED case 6: case 7: D_00313DAC = 5; break;
+#define CASE_REMOVED                           \
+    case 14: D_00313DAC = 0x1d; break;         \
+    case 3: D_00313DAC = 0x28; break;          \
+    case 13: D_00313DAC = 0x12c; break;
+#define CASE_OTHER default: D_00313DAC = 0x13; break;
+#define UNIT_ERROR(r)                          \
+    switch (r) {                               \
+    CASE_DAMAGED                               \
+    CASE_UNFORMATTED                           \
+    CASE_REMOVED                               \
+    CASE_OTHER                                 \
+    }
+int func_000B1AC0(int arg)
 {
-  unsigned int new_var13;
-  volatile long long new_var5;
-  int zero = 0;
-  int new_var21;
   int b = 0;
-  volatile char pad;
-  int new_var24;
-  volatile long long new_var11;
-  int s = D_00313DAC;
-  Obj_000B0F10 *obj;
   int new_var3;
-  int *new_var16;
-  int new_var23;
-  Obj_0011BF40 *res;
-  volatile int new_var;
-  int new_var12;
-  int r;
-  volatile int t;
-  int new_var15;
-  unsigned int *new_var22;
-  void *buf;
-  volatile int new_var9;
-  int new_var25;
-  int new_var8;
-  unsigned int new_var6;
-  unsigned long long new_var26;
-  int new_var18;
-  int new_var10;
-  int new_var17;
-  volatile long new_var19;
-  volatile int new_var20;
-  int *new_var4;
-  Obj_000B0F10 *new_var14;
-  int new_var7;
-  volatile long long new_var2;
-  new_var10 = (((((s == 2) || (s == 4)) || (s == 10)) || (s == 0x1a)) || ((s ^ 0) == 0xe)) || (s == 0x11);
-  if (((((new_var10 || (s == 0x16)) || (s == 7)) || (s == 8)) || ((s & 0xFFFFFFFF) == 0x30)) != 0)
+  volatile unsigned int new_var2;
+  int s = D_00313DAC;
+  if ((((((((((s == 2) || (s == 4)) || (s == 10)) || (s == 0x1a)) || (s == 0xe)) || (new_var3 = s == 0x11)) || (s == 0x16)) || (s == 7)) || (s == 8)) || (s == 0x30))
   {
     b = 1;
   }
-  if (0)
-  {
-  }
   D_00313B8C = 1;
-  new_var21 = 0;
-  D_00313D8C = (new_var2 = func_00136F80(zero, b));
-  new_var12 = 3;
-  new_var2 = new_var2;
-  zero = 2;
-  new_var2 = new_var2;
-  new_var2 = zero;
-  while (new_var2)
+  D_00313D8C = func_00136F80(0, b);
+  D_00313D90 = 3;
+  while (D_00313D8C == 2)
   {
-    D_00313D8C = func_00136F80(zero, b);
+    D_00313D8C = func_00136F80(0, b);
   }
 
-  switch (D_00313DAC)
+  switch ((unsigned int) D_00313DAC)
   {
-    new_var13 = 0xFFFFu;
     case 1:
+      if ((D_00313BB4 != 0) && (arg != 0))
     {
-      new_var2 = new_var21;
-      D_00313BB4 = new_var2;
-      D_00313D90 = new_var12;
-      return D_00313DAC;
+      D_00313BB4 = 0;
+      D_00313DAC = 0x1e;
     }
       break;
-      new_var25 = 0x12f;
 
     case 2:
       func_0013B380(D_00313B00);
-      switch (D_00313D8C)
+      switch ((unsigned int) D_00313D8C)
     {
-      case 3:
-        D_00313D7C = -(new_var12 = 1);
-        D_00313DAC = 0x28;
-        return D_00313DAC;
-
       case 4:
 
       case 5:
         if (D_00313D7C == (-1))
       {
-        D_00313D7C = new_var2;
+        D_00313D7C = 0;
+      }
         D_00313DAC = 0x29;
-        return D_00313DAC;
-      }
-        if (D_00313D7C || D_00313B00)
-      {
         break;
-      }
-      else
-      {
-        break;
-      }
 
       default:
         if (D_00313D7C == (-1))
       {
-        D_00313D7C = new_var2;
-        D_00313DAC = 0x1f;
-        return D_00313DAC;
+        D_00313D7C = 0;
       }
+        D_00313DAC = 0x1f;
+        break;
+
+      case 3:
+        D_00313D7C = -1;
+        D_00313DAC = 0x28;
         break;
 
     }
 
       break;
-      new_var2 = 0x2ee;
-      new_var26 = D_00313D7C;
 
     case 4:
-      func_0013B380(new_var8 = D_00313B00);
-      obj = func_001387C0(new_var26);
+    {
+      Obj_000B0F10 *obj;
+      int r;
+      void *buf;
+      func_0013B380(D_00313B00);
       D_00313B88 = D_00313DAC;
-      pad = D_00313D7C;
-      obj = func_001387C0(pad);
-      r = func_00136F80(obj, D_00313D7C);
-      buf = &D_00313B94;
-      while (r == zero)
-    {
-      if (!(new_var2 || new_var17))
-      {
-        func_000688D0(obj);
-        r = func_00136F80(obj, D_00313D7C);
-      }
-      else
-      {
-        func_000688D0(obj);
-        r = func_00136F80(obj, D_00313D7C);
-      }
-    }
-
-      if (r == 0xd)
-    {
-      r = new_var2;
-    }
-      switch (r)
-    {
-      case 4:
-
-      case 5:
-        D_00313DAC = 0x29;
-        break;
-
-      case 6:
-        new_var17 = 0x13;
-
-      case 7:
-        D_00313DAC = 5;
-        break;
-
-      case 0:
-        D_00313DAC = (new_var21, 0x26);
-        break;
-
-      case 14:
-        D_00313DAC = 0x1d;
-        func_000688D0(obj);
-        return D_00313DAC;
-
-      case 3:
-        D_00313DAC = 0x28;
-        func_000688D0(obj);
-        return D_00313DAC;
-
-      case 13:
-        D_00313DAC = 0x12c;
-        func_000688D0(obj);
-        return D_00313DAC;
-
-      default:
-        D_00313DAC = new_var17;
-        break;
-
-    }
-
-      new_var18 = 7;
-      if (((r == new_var2) || (r == new_var18)) || (r == 6))
-    {
-      new_var12 = func_001387D0(obj, &buf, &D_00313D60);
-      if (new_var12 == (new_var5 = new_var2))
-      {
-        memcpy(buf, buf, D_00313D60);
-      }
-      else
-      {
-        D_00313B94 = new_var2;
-        D_00313B98 = new_var2;
-      }
-      new_var3 = r;
-      if (new_var3 == new_var2)
-      {
-        obj->func_000B0F10();
-      }
-    }
-      func_000688D0(obj);
-      D_00313DAC = 0x1e;
-      return D_00313DAC;
-      new_var22 = &new_var13;
-      new_var20 = *new_var22;
-
-    case 5:
-      if (D_002FA5B7)
-    {
-      if (obj)
-      {
-        ;
-        D_002FA5B7 = new_var2;
-        return new_var25;
-      }
-      else
-      {
-        D_00313DAC = 0x12f;
-        D_002FA5B7 = new_var2;
-        return D_00313DAC;
-      }
-    }
-      break;
-
-    case 7:
-      t = func_0013B380(D_00313B00);
-      D_00313B88 = D_00313DAC;
-      do
-    {
       obj = func_001387C0(D_00313D7C);
       r = func_00136F80(obj, D_00313D7C);
-      while (r == zero)
+      while (r == 2)
       {
-        if (1)
-        {
-          func_000688D0(obj);
-          obj = func_001387C0(D_00313D7C);
-          r = func_00136F80(obj, D_00313D7C);
-        }
+        func_000688D0(obj);
+        obj = func_001387C0(D_00313D7C);
+        r = func_00136F80(obj, D_00313D7C);
       }
 
-      new_var15 = r == 6;
-      new_var = 7;
-    }
-    while (new_var21);
-      obj->func_000B0F10();
-      if (((r == new_var2) || (r == new_var)) || new_var15)
-    {
-      r = func_00136F80(obj);
-      new_var19 = new_var12;
-      if (r == new_var19)
+      if (r == 0xd)
       {
-        D_00313DAC = 6;
+        r = 0;
       }
-      else
-      {
-        new_var19 = (new_var11 = new_var2);
-        D_00313DAC = ((new_var6 = r) == new_var19) ? (0x28) : (0x1d);
-      }
-    }
-    else
-    {
-      switch (new_var6)
+      switch (r)
       {
         case 4:
 
         case 5:
           D_00313DAC = 0x29;
+          break;
+
+        case 6:
+
+        case 7:
+          D_00313DAC = 5;
+          break;
+
+        case 0:
+          D_00313DAC = 0x26;
           break;
 
         case 14:
@@ -322,189 +244,188 @@ volatile unsigned char _func_000B1AC0(int arg)
         case 13:
           D_00313DAC = 0x12c;
           break;
-          if (new_var21)
-        {
-        }
 
         default:
-          D_00313DAC = new_var17;
+          D_00313DAC = 0x13;
           break;
 
       }
 
-    }
+      if (((r == 0) || (r == 7)) || (r == 6))
+      {
+        if (func_001387D0(obj, &buf, &D_00313D60) == 0)
+        {
+          memcpy(&D_00313B94, buf, D_00313D60);
+        }
+        else
+        {
+          D_00313B94 = 0;
+          D_00313B98 = 0;
+        }
+        if (r == 0)
+        {
+          obj->func_000B0F10();
+        }
+      }
       func_000688D0(obj);
-      new_var12 = t;
       break;
-      if ((((func_0013B380(D_00313B00) - new_var12) - 1) - 1) >= (0x2ee - 1))
-    {
     }
-      do
+
+    case 5:
+      if (D_002FA5B7)
     {
-      func_001008C0();
-      D_00313DAC = 0x29;
-      func_00100DA0();
+      D_00313DAC = 0x12f;
+      D_002FA5B7 = 0;
     }
-    while ((func_0013B380(D_00313B00) - t) <= new_var11);
-      return D_00313DAC;
+      break;
+
+    case 7:
+    {
+      unsigned int t;
+      Obj_000B0F10 *obj;
+      int r;
+      t = func_0013B380(D_00313B00);
+      D_00313B88 = D_00313DAC;
+      obj = func_001387C0(D_00313D7C);
+      r = func_00136F80(obj, D_00313D7C);
+      while (r == 2)
+      {
+        func_000688D0(obj);
+        obj = func_001387C0(D_00313D7C);
+        r = func_00136F80(obj, D_00313D7C);
+      }
+
+      if (((r != 0) && (r != 7)) && (r != 6))
+      {
+        switch (r)
+        {
+          case 4:
+
+          case 5:
+            D_00313DAC = 0x29;
+            break;
+
+          case 14:
+            D_00313DAC = 0x1d;
+            break;
+
+          case 3:
+            D_00313DAC = 0x28;
+            break;
+
+          case 13:
+            D_00313DAC = 0x12c;
+            break;
+
+          default:
+            D_00313DAC = 0x13;
+            break;
+
+        }
+
+      }
+      else
+      {
+        r = func_00136F80(obj);
+        if (r != 0)
+        {
+          D_00313DAC = (r == 3) ? (0x28) : (0x1d);
+        }
+        else
+        {
+          D_00313DAC = 6;
+        }
+      }
+      if (r == 0)
+      {
+        obj->func_000B0F10();
+      }
+      func_000688D0(obj);
+      while ((func_0013B380(D_00313B00) - t) <= 0x2ee)
+      {
+        func_001008C0();
+        func_00100DA0();
+      }
+
+      break;
+    }
 
     case 8:
       func_000B16E0();
-      return D_00313DAC;
-      new_var24 = new_var2;
-      new_var24 = new_var24 && new_var2;
+      break;
 
     case 9:
       if (D_002FA5B6)
     {
-      D_00313DAC = new_var25;
-      return D_00313DAC;
+      D_00313DAC = 0x12f;
     }
-      new_var18 = (((((D_00313B78 & (*new_var22)) & (*new_var22)) & (*new_var22)) & new_var20) & (*new_var22)) & (*new_var22);
       break;
-      new_var = func_0013B380(new_var8);
-      new_var4 = &D_00313B00;
-      new_var9 = new_var18;
-      new_var16 = new_var4;
 
     case 10:
-      if (new_var24 && new_var2)
     {
-    }
-      t = new_var;
-      obj = func_001387C0(D_00313D7C);
+      unsigned int t;
+      Obj_000B0F10 *obj;
+      int r;
+      void *buf;
+      Obj_0011BF40 *res;
+      int arr[0x40];
+      t = func_0013B380(D_00313B00);
       D_00313B88 = 0x20;
-      r = func_00136F80(obj, D_00313D7C);
-      dummy_label_823624:
-    ;
-
-      ;
-      ;
-      ;
-      ;
-      ;
-      ;
-      ;
-      ;
-      ;
-      ;
-      ;
-      ;
-      ;
-      ;
-      ;
-      while ((r == zero) != new_var21)
-    {
-      func_000688D0(obj);
       obj = func_001387C0(D_00313D7C);
       r = func_00136F80(obj, D_00313D7C);
-    }
-
-      switch (r)
-    {
-      new_var14 = obj;
-      case 4:
-
-      case 5:
-        if (new_var11)
+      while (r == 2)
       {
+        func_000688D0(obj);
+        obj = func_001387C0(D_00313D7C);
+        r = func_00136F80(obj, D_00313D7C);
       }
-        break;
 
-      case 6:
-
-      case 7:
-        D_00313DAC = 5;
-        break;
-        new_var6 = 0x12c;
-
-      case 14:
-        D_00313DAC = 0x1d;
-        break;
-
-      case 3:
-
-      case 8:
-        D_00313DAC = 0x28;
-        break;
-
-      case 13:
-        D_00313DAC = new_var6;
-        break;
-
-      default:
-        D_00313DAC = new_var17;
-        break;
-
-      case 0:
+      if (r != 0)
       {
-        int arr[0x40] = {0};
-        int r2;
-        res = func_0011BF40(D_001E471C, new_var11);
-        arr[new_var11] = func_0011BDD0(res, new_var11);
-        r2 = func_00138E80(new_var14, new_var9 & (*new_var22), 0x3144, &buf, arr);
-        if (((r2 & 0xFFFFFFFFu) & 0xFFFFFFFFu) == new_var11)
+        switch (r)
         {
-          pad = 2;
-          pad = pad * (1051 * 2);
-          memset(D_00313BAC, new_var11, pad * 3);
-          new_var19 = new_var11;
-          r2 = func_00138BD0(buf, D_00313BAC, 0x3144);
-          D_00313DAC = 0x2e;
-          if (r2 == new_var19)
-          {
-            new_var2 = new_var2 == new_var2;
-          }
-          else
-          {
-            switch (r2 ^ 0)
-            {
-              case 4:
+          case 4:
 
-              case 5:
-                D_00313DAC = 0x29;
-                break;
+          case 5:
+            D_00313DAC = 0x29;
+            break;
 
-              case 6:
+          case 6:
 
-              case 7:
-                D_00313DAC = 5;
-                break;
+          case 7:
+            D_00313DAC = 5;
+            break;
 
-              case 14:
-                do
-              {
-                D_00313DAC = 0x1d;
-              }
-              while (new_var21);
-                break;
+          case 14:
+            D_00313DAC = 0x1d;
+            break;
 
-              case 3:
+          case 3:
 
-              case 8:
-                D_00313DAC = 0x28;
-                break;
-              {
-              }
+          case 8:
+            D_00313DAC = 0x28;
+            break;
 
-              case 13:
-                D_00313DAC = new_var6;
-                break;
+          case 13:
+            D_00313DAC = 0x12c;
+            break;
 
-              default:
-                D_00313DAC = new_var17;
-                break;
+          default:
+            D_00313DAC = 0x13;
+            break;
 
-            }
-
-            if (!new_var2)
-            {
-            }
-          }
         }
-        else
+
+      }
+      else
+      {
+        memset(arr, 0, sizeof(arr));
+        res = func_0011BF40(D_001E471C, 0);
+        arr[0] = func_0011BDD0(res, 0);
+        r = func_00138E80(obj, D_00313B78, 0x3144, &buf, arr);
+        if (r != 0)
         {
-          switch (r2)
+          switch (r)
           {
             case 3:
 
@@ -521,49 +442,2807 @@ volatile unsigned char _func_000B1AC0(int arg)
               break;
 
             case 13:
-              D_00313DAC = new_var6;
+              D_00313DAC = 0x12c;
+              break;
+
+            case 1:
+
+            case 7:
+              D_00313DAC = 0x13;
               break;
 
             default:
-              D_00313DAC = new_var17;
+              D_00313DAC = 0x13;
               break;
 
           }
 
         }
+        else
+        {
+          memset(D_00313BAC, 0, 0x3144);
+          r = func_00138BD0(buf, D_00313BAC, 0x3144);
+          if (r != 0)
+          {
+            switch (r)
+            {
+              case 4:
+
+              case 5:
+                D_00313DAC = 0x29;
+                break;
+
+              case 6:
+
+              case 7:
+                D_00313DAC = 5;
+                break;
+
+              case 14:
+                D_00313DAC = 0x1d;
+                break;
+
+              case 3:
+
+              case 8:
+                D_00313DAC = 0x28;
+                break;
+
+              case 13:
+                D_00313DAC = 0x12c;
+                break;
+
+              default:
+                D_00313DAC = 0x13;
+                break;
+
+            }
+
+          }
+          else
+          {
+            D_00313DAC = 0x2e;
+          }
+        }
         res->unk2A--;
         func_0011B990(res);
-        break;
+        if (buf != 0)
+        {
+          if (r == 0)
+          {
+            func_00138D60(buf);
+          }
+        }
+      }
+      if (r == 0)
+      {
+        obj->func_000B0F10();
+      }
+      func_000688D0(obj);
+      while ((func_0013B380(D_00313B00) - t) <= 0x1f4)
+      {
+        func_001008C0();
+        func_00100DA0();
       }
 
+      break;
     }
 
-      new_var7 = t;
-      new_var7 = new_var7;
-      new_var7 = func_0013B380(*new_var16) - new_var7;
+    case 11:
     {
-      new_var11 = D_00313D7C;
-      if (new_var11)
+      int r = (&D_00313D8C)[D_00313D7C];
+      if (r != 0)
       {
-        (*(obj = &(*obj))).func_000B0F10();
+        D_00313B88 = 0x1e;
+        switch (r)
+        {
+          case 4:
+
+          case 5:
+            D_00313DAC = 0x29;
+            break;
+
+          case 6:
+
+          case 7:
+            D_00313DAC = 5;
+            break;
+
+          case 14:
+            D_00313DAC = 0x1d;
+            break;
+
+          case 3:
+            D_00313DAC = 0x28;
+            break;
+
+          case 13:
+            D_00313DAC = 0x12c;
+            break;
+
+          default:
+            D_00313DAC = 0x13;
+            break;
+
+        }
+
+      }
+      break;
+    }
+
+    case 14:
+    {
+      unsigned int t;
+      Obj_000B0F10 *obj;
+      int r;
+      int out;
+      void *buf;
+      t = func_0013B380(D_00313B00);
+      D_00313B88 = D_00313DAC;
+      obj = func_001387C0(D_00313D7C);
+      r = func_00136F80(obj, D_00313D7C);
+      while (r == 2)
+      {
+        func_000688D0(obj);
+        obj = func_001387C0(D_00313D7C);
+        r = func_00136F80(obj, D_00313D7C);
+      }
+
+      if (r != 0)
+      {
+        switch (r)
+        {
+          case 4:
+
+          case 5:
+            D_00313DAC = 0x29;
+            break;
+
+          case 6:
+
+          case 7:
+            D_00313DAC = 5;
+            break;
+
+          case 14:
+            D_00313DAC = 0x1d;
+            break;
+
+          case 3:
+            D_00313DAC = 0x28;
+            break;
+
+          case 13:
+            D_00313DAC = 0x12c;
+            break;
+
+          default:
+            D_00313DAC = 0x13;
+            break;
+
+        }
+
       }
       else
       {
-        (*(obj = &(*obj))).func_000B0F10();
+        r = func_000B0F40(obj, &out);
+        if (r != 0)
+        {
+          switch (r)
+          {
+            case 4:
+
+            case 5:
+              D_00313DAC = 0x29;
+              break;
+
+            case 6:
+
+            case 7:
+              D_00313DAC = 5;
+              break;
+
+            case 14:
+              D_00313DAC = 0x1d;
+              break;
+
+            case 3:
+              D_00313DAC = 0x28;
+              break;
+
+            case 13:
+              D_00313DAC = 0x12c;
+              break;
+
+            default:
+              D_00313DAC = 0x13;
+              break;
+
+          }
+
+        }
+        else
+          if (out != 0)
+        {
+          D_00313B88 = 0xe;
+          D_00313DAC = 0x2a;
+        }
+        else
+        {
+          r = func_00138950(obj, (char *) D_00313B78, &buf);
+          if (r != 0)
+          {
+            D_00313DAC = 0x13;
+          }
+          else
+          {
+            r = func_00138AD0(buf, D_00313BAC, 0x3144);
+            func_000B0AC0(&out);
+            if (((D_00313B90 != 0) && (r == 0)) && (out != D_00313B90))
+            {
+              D_00313DAC = 0xd;
+            }
+            if (r == 0)
+            {
+              r = func_001387D0(obj, &out, &D_00313D70);
+              if (r != 0)
+              {
+                switch (r)
+                {
+                  case 4:
+
+                  case 5:
+                    D_00313DAC = 0x29;
+                    break;
+
+                  case 6:
+
+                  case 7:
+                    D_00313DAC = 5;
+                    break;
+
+                  case 14:
+                    D_00313DAC = 0x1d;
+                    break;
+
+                  case 3:
+                    D_00313DAC = 0x28;
+                    break;
+
+                  case 13:
+                    D_00313DAC = 0x12c;
+                    break;
+
+                  default:
+                    D_00313DAC = 0x13;
+                    break;
+
+                }
+
+              }
+              else
+              {
+                memcpy(D_00313D68, (void *) out, D_00313D70);
+                D_00313BB0 = D_00313BA8;
+                D_00313D84 = D_00313D7C;
+                func_0009F0C0(((char *) D_00313BAC) + (D_00313BA8 * 0x106c));
+                D_00313DAC = 0xf;
+              }
+            }
+            else
+            {
+              switch (r)
+              {
+                case 6:
+
+                case 7:
+                  D_00313DAC = 5;
+                  break;
+
+                case 12:
+                  D_00313DAC = 0x18;
+                  break;
+
+                case 4:
+
+                case 5:
+                  D_00313DAC = 0x29;
+                  break;
+
+                case 14:
+                  D_00313DAC = 0x1d;
+                  break;
+
+                case 3:
+                  D_00313DAC = 0x28;
+                  break;
+
+                case 13:
+                  D_00313DAC = 0x12c;
+                  break;
+
+                default:
+                  D_00313DAC = 0x13;
+                  break;
+
+              }
+
+            }
+          }
+          func_00138D60(buf);
+        }
       }
-    }
+      if (r == 0)
+      {
+        obj->func_000B0F10();
+      }
       func_000688D0(obj);
-      if ((new_var7 + 1) > (0x1f4 + 1))
-    {
+      while ((func_0013B380(D_00313B00) - t) <= 0x1f4)
+      {
+        func_001008C0();
+        func_00100DA0();
+      }
+
       break;
     }
-      do
+
+    case 17:
     {
-      func_001008C0();
-      func_00100DA0();
+      unsigned int t;
+      Obj_000B0F10 *obj;
+      int r;
+      int crc;
+      int out;
+      void *buf;
+      t = func_0013B380(D_00313B00);
+      D_00313B88 = D_00313DAC;
+      obj = func_001387C0(D_00313D7C);
+      r = func_00136F80(obj, D_00313D7C);
+      while (r == 2)
+      {
+        func_000688D0(obj);
+        obj = func_001387C0(D_00313D7C);
+        r = func_00136F80(obj, D_00313D7C);
+      }
+
+      if (r != 0)
+      {
+        switch (r)
+        {
+          case 4:
+
+          case 5:
+            D_00313DAC = 0x29;
+            break;
+
+          case 6:
+
+          case 7:
+            D_00313DAC = 5;
+            break;
+
+          case 14:
+            D_00313DAC = 0x1d;
+            break;
+
+          case 3:
+            D_00313DAC = 0x28;
+            break;
+
+          case 13:
+            D_00313DAC = 0x12c;
+            break;
+
+          default:
+            D_00313DAC = 0x13;
+            break;
+
+        }
+
+      }
+      else
+      {
+        r = func_000B0F40(obj, &out);
+        if (r != 0)
+        {
+          switch (r)
+          {
+            case 4:
+
+            case 5:
+              D_00313DAC = 0x29;
+              break;
+
+            case 6:
+
+            case 7:
+              D_00313DAC = 5;
+              break;
+
+            case 14:
+              D_00313DAC = 0x1d;
+              break;
+
+            case 3:
+              D_00313DAC = 0x28;
+              break;
+
+            case 13:
+              D_00313DAC = 0x12c;
+              break;
+
+            default:
+              D_00313DAC = 0x13;
+              break;
+
+          }
+
+        }
+        else
+          if (out != 0)
+        {
+          D_00313B88 = 0x11;
+          D_00313DAC = 0x2a;
+        }
+        else
+        {
+          r = func_00138950(obj, (char *) D_00313B78, &buf);
+          if (r != 0)
+          {
+            D_00313DAC = (r == 3) ? (0x28) : (0x13);
+          }
+          else
+          {
+            r = func_00138AD0(buf, D_00313BAC, 0x3144);
+            func_000B0AC0(&crc);
+            if (((D_00313B90 != 0) && (r == 0)) && (crc != D_00313B90))
+            {
+              D_00313DAC = 0xd;
+            }
+            if (r == 0)
+            {
+              memset(((char *) D_00313BAC) + (D_00313BA8 * 0x106c), 0, 0x106c);
+              r = func_00138BD0(buf, D_00313BAC, 0x3144);
+              if (r != 0)
+              {
+                switch (r)
+                {
+                  case 4:
+
+                  case 5:
+                    D_00313DAC = 0x29;
+                    break;
+
+                  case 6:
+
+                  case 7:
+                    D_00313DAC = 5;
+                    break;
+
+                  case 14:
+                    D_00313DAC = 0x1d;
+                    break;
+
+                  case 3:
+                    D_00313DAC = 0x28;
+                    break;
+
+                  case 13:
+                    D_00313DAC = 0x12c;
+                    break;
+
+                  default:
+                    D_00313DAC = 0x13;
+                    break;
+
+                }
+
+              }
+              else
+              {
+                if ((D_00313D84 == D_00313D7C) && (D_00313BB0 == D_00313BA8))
+                {
+                  D_00313D84 = -1;
+                  D_00313BB0 = -1;
+                }
+                D_00313DAC = 0x12;
+              }
+            }
+            else
+            {
+              switch (r)
+              {
+                case 12:
+                  D_00313DAC = 0x18;
+                  break;
+
+                case 4:
+
+                case 5:
+                  D_00313DAC = 0x29;
+                  break;
+
+                case 6:
+
+                case 7:
+                  D_00313DAC = 5;
+                  break;
+
+                case 14:
+                  D_00313DAC = 0x1d;
+                  break;
+
+                case 3:
+                  D_00313DAC = 0x28;
+                  break;
+
+                case 13:
+                  D_00313DAC = 0x12c;
+                  break;
+
+                default:
+                  D_00313DAC = 0x13;
+                  break;
+
+              }
+
+            }
+          }
+          func_00138D60(buf);
+        }
+      }
+      if (r == 0)
+      {
+        obj->func_000B0F10();
+      }
+      func_000688D0(obj);
+      while ((func_0013B380(D_00313B00) - t) <= 0x1f4)
+      {
+        func_001008C0();
+        func_00100DA0();
+      }
+
+      break;
     }
-    while (((func_0013B380(D_00313B00) - t) <= 0x1f4) ^ (new_var21 & 0xFFFFFFFFFFFFFFFF));
-      return (double) D_00313DAC;
+
+    case 22:
+    {
+      unsigned int t;
+      Obj_000B0F10 *obj;
+      int r;
+      int out;
+      void *buf;
+      t = func_0013B380(D_00313B00);
+      D_00313B88 = D_00313DAC;
+      obj = func_001387C0(D_00313D7C);
+      r = func_00136F80(obj, D_00313D7C);
+      while (r == 2)
+      {
+        func_000688D0(obj);
+        obj = func_001387C0(D_00313D7C);
+        r = func_00136F80(obj, D_00313D7C);
+      }
+
+      if (r != 0)
+      {
+        switch (r)
+        {
+          case 4:
+
+          case 5:
+            D_00313DAC = 0x29;
+            break;
+
+          case 6:
+
+          case 7:
+            D_00313DAC = 5;
+            break;
+
+          case 14:
+            D_00313DAC = 0x1d;
+            break;
+
+          case 3:
+            D_00313DAC = 0x28;
+            break;
+
+          case 13:
+            D_00313DAC = 0x12c;
+            break;
+
+          default:
+            D_00313DAC = 0x13;
+            break;
+
+        }
+
+      }
+      else
+      {
+        r = func_000B0F40(obj, &out);
+        if (r != 0)
+        {
+          switch (r)
+          {
+            case 4:
+
+            case 5:
+              D_00313DAC = 0x29;
+              break;
+
+            case 6:
+
+            case 7:
+              D_00313DAC = 5;
+              break;
+
+            case 14:
+              D_00313DAC = 0x1d;
+              break;
+
+            case 3:
+              D_00313DAC = 0x28;
+              break;
+
+            case 13:
+              D_00313DAC = 0x12c;
+              break;
+
+            default:
+              D_00313DAC = 0x13;
+              break;
+
+          }
+
+        }
+        else
+          if (out != 0)
+        {
+          D_00313B88 = 0x16;
+          D_00313DAC = 0x2a;
+        }
+        else
+        {
+          r = func_00138950(obj, (char *) D_00313B78, &buf);
+          if (r != 0)
+          {
+            switch (r)
+            {
+              case 4:
+
+              case 5:
+                D_00313DAC = 0x29;
+                break;
+
+              case 6:
+
+              case 7:
+                D_00313DAC = 5;
+                break;
+
+              case 14:
+                D_00313DAC = 0x1d;
+                break;
+
+              case 3:
+                D_00313DAC = 0x28;
+                break;
+
+              case 13:
+                D_00313DAC = 0x12c;
+                break;
+
+              default:
+                D_00313DAC = 0x13;
+                break;
+
+            }
+
+          }
+          else
+          {
+            r = func_00138AD0(buf, D_00313BAC, 0x3144);
+            func_000B0AC0(&out);
+            if (((D_00313B90 != 0) && (r == 0)) && (out != D_00313B90))
+            {
+              D_00313DAC = 0xd;
+            }
+            if (r == 0)
+            {
+              func_0009F010();
+              func_0009F850(((char *) D_00313BAC) + (D_00313BA8 * 0x106c));
+              r = func_00138BD0(buf, D_00313BAC, 0x3144);
+              if (r != 0)
+              {
+                switch (r)
+                {
+                  case 4:
+
+                  case 5:
+                    D_00313DAC = 0x29;
+                    break;
+
+                  case 6:
+
+                  case 7:
+                    D_00313DAC = 5;
+                    break;
+
+                  case 14:
+                    D_00313DAC = 0x1d;
+                    break;
+
+                  case 3:
+                    D_00313DAC = 0x28;
+                    break;
+
+                  case 13:
+                    D_00313DAC = 0x12c;
+                    break;
+
+                  default:
+                    D_00313DAC = 0x13;
+                    break;
+
+                }
+
+              }
+              else
+              {
+                r = func_001387D0(obj, &out, &D_00313D70);
+                if (r != 0)
+                {
+                  switch (r)
+                  {
+                    case 4:
+
+                    case 5:
+                      D_00313DAC = 0x29;
+                      break;
+
+                    case 6:
+
+                    case 7:
+                      D_00313DAC = 5;
+                      break;
+
+                    case 14:
+                      D_00313DAC = 0x1d;
+                      break;
+
+                    case 3:
+                      D_00313DAC = 0x28;
+                      break;
+
+                    case 13:
+                      D_00313DAC = 0x12c;
+                      break;
+
+                    default:
+                      D_00313DAC = 0x13;
+                      break;
+
+                  }
+
+                }
+                else
+                {
+                  func_0009F0C0(((char *) D_00313BAC) + (D_00313BA8 * 0x106c));
+                  D_00313BB0 = D_00313BA8;
+                  memcpy(D_00313D68, (void *) out, D_00313D70);
+                  D_00313D84 = D_00313D7C;
+                  D_00313DAC = 0x17;
+                  D_00313DB0 = 1;
+                }
+              }
+            }
+            else
+            {
+              switch (r)
+              {
+                case 12:
+                  D_00313DAC = 0x18;
+                  break;
+
+                case 6:
+
+                case 7:
+                  D_00313DAC = 5;
+                  break;
+
+                case 4:
+
+                case 5:
+                  D_00313DAC = 0x29;
+                  break;
+
+                case 14:
+                  D_00313DAC = 0x1d;
+                  break;
+
+                case 3:
+                  D_00313DAC = 0x28;
+                  break;
+
+                case 13:
+                  D_00313DAC = 0x12c;
+                  break;
+
+                default:
+                  D_00313DAC = 0x13;
+                  break;
+
+              }
+
+            }
+          }
+          func_00138D60(buf);
+        }
+      }
+      if (r == 0)
+      {
+        obj->func_000B0F10();
+      }
+      func_000688D0(obj);
+      while ((func_0013B380(D_00313B00) - t) <= 0x1f4)
+      {
+        func_001008C0();
+        func_00100DA0();
+      }
+
+      break;
+    }
+
+    case 0x1a:
+    {
+      unsigned int t;
+      Obj_000B0F10 *obj;
+      int r;
+      b = D_00313D7C;
+      t = func_0013B380(D_00313B00);
+      D_00313B88 = D_00313DAC;
+      obj = func_001387C0(D_00313D7C);
+      r = func_00136F80(obj, D_00313D7C);
+      while (r == 2)
+      {
+        func_000688D0(obj);
+        obj = func_001387C0(b);
+        r = func_00136F80(obj, D_00313D7C);
+      }
+
+      if (r != 0)
+      {
+        switch (r)
+        {
+          case 4:
+
+          case 5:
+            D_00313DAC = 0x29;
+            break;
+
+          case 6:
+
+          case 7:
+            D_00313DAC = 5;
+            break;
+
+          case 14:
+            D_00313DAC = 0x1d;
+            break;
+
+          case 3:
+            D_00313DAC = 0x28;
+            break;
+
+          case 13:
+            D_00313DAC = 0x12c;
+            break;
+
+          default:
+            D_00313DAC = 0x13;
+            break;
+
+        }
+
+      }
+      else
+      {
+        r = func_00138910(obj, (char *) D_00313B78);
+        if (r != 0)
+        {
+          switch (r)
+          {
+            case 4:
+
+            case 5:
+              D_00313DAC = 0x29;
+              break;
+
+            case 6:
+
+            case 7:
+              D_00313DAC = 5;
+              break;
+
+            case 14:
+              D_00313DAC = 0x1d;
+              break;
+
+            case 3:
+              D_00313DAC = 0x28;
+              break;
+
+            case 13:
+              D_00313DAC = 0x12c;
+              break;
+
+            default:
+              D_00313DAC = 0x13;
+              break;
+
+          }
+
+        }
+        else
+        {
+          D_00313DAC = 0x1b;
+        }
+      }
+      if (r == 0)
+      {
+        obj->func_000B0F10();
+      }
+      func_000688D0(obj);
+      while ((func_0013B380(D_00313B00) - t) <= 0x1f4)
+      {
+        func_001008C0();
+        func_00100DA0();
+      }
+
+      break;
+    }
+
+    case 0x1e:
+      D_00313DAC = 0x64;
+      break;
+
+    case 0x1f:
+      D_00313DAC = 0x65;
+      break;
+
+    case 0x26:
+      D_00313DAC = 0x6c;
+      break;
+
+    case 0x20:
+      D_00313DAC = 0x66;
+      break;
+
+    case 0x21:
+      D_00313DAC = 0x67;
+      break;
+
+    case 0x22:
+      D_00313DAC = 0x68;
+      break;
+
+    case 0x32:
+      D_00313DAC = 0x6d;
+      D_00313DD0 = 0x32;
+      break;
+
+    case 0x23:
+      D_00313DAC = 0x69;
+      break;
+
+    case 0x24:
+      D_00313DAC = 0x6a;
+      break;
+
+    case 0x25:
+      D_00313DAC = 0x6b;
+      break;
+
+    case 0x2d:
+    {
+      unsigned int t;
+      Obj_000B0F10 *obj;
+      int r;
+      t = func_0013B380(D_00313B00);
+      D_00313B88 = D_00313DAC;
+      obj = func_001387C0(b);
+      r = func_00136F80(obj, b);
+      while (r == 2)
+      {
+        func_000688D0(obj);
+        obj = func_001387C0(b);
+        r = func_00136F80(obj, b);
+      }
+
+      if (r != 0)
+      {
+        switch (r)
+        {
+          case 4:
+
+          case 5:
+            D_00313DAC = 0x29;
+            break;
+
+          case 6:
+
+          case 7:
+            D_00313DAC = 5;
+            break;
+
+          case 14:
+            D_00313DAC = 0x1d;
+            break;
+
+          case 3:
+            D_00313DAC = 0x28;
+            break;
+
+          case 13:
+            D_00313DAC = 0x12c;
+            break;
+
+          default:
+            D_00313DAC = 0x13;
+            break;
+
+        }
+
+      }
+      else
+        if ((D_00313D84 == D_00313D7C) && (D_00313BB0 == D_00313BA8))
+      {
+        D_00313D84 = -1;
+        D_00313BB0 = -1;
+        D_00313DAC = 0x2b;
+      }
+      else
+      {
+        D_00313DAC = 0x10;
+      }
+      if (r == 0)
+      {
+        obj->func_000B0F10();
+      }
+      func_000688D0(obj);
+      while ((func_0013B380(D_00313B00) - t) <= 0x1f4)
+      {
+        func_001008C0();
+        func_00100DA0();
+      }
+
+      break;
+    }
+
+    case 0x30:
+    {
+      unsigned int t;
+      Obj_000B0F10 *obj;
+      int r;
+      int out;
+      void *buf;
+      t = func_0013B380(D_00313B00);
+      D_00313B88 = D_00313DAC;
+      obj = func_001387C0(b);
+      r = func_00136F80(obj, b);
+      while (r == 2)
+      {
+        func_000688D0(obj);
+        obj = func_001387C0(b);
+        r = func_00136F80(obj, D_00313D7C);
+      }
+
+      if (r != 0)
+      {
+        switch (r)
+        {
+          case 4:
+
+          case 5:
+            D_00313DAC = 0x29;
+            break;
+
+          case 6:
+
+          case 7:
+            D_00313DAC = 5;
+            break;
+
+          case 14:
+            D_00313DAC = 0x1d;
+            break;
+
+          case 3:
+            D_00313DAC = 0x28;
+            break;
+
+          case 13:
+            D_00313DAC = 0x12c;
+            break;
+
+          default:
+            D_00313DAC = 0x13;
+            break;
+
+        }
+
+      }
+      else
+      {
+        r = func_000B0F40(obj, &out);
+        if (r != 0)
+        {
+          switch (r)
+          {
+            case 4:
+
+            case 5:
+              D_00313DAC = 0x29;
+              break;
+
+            case 6:
+
+            case 7:
+              D_00313DAC = 5;
+              break;
+
+            case 14:
+              D_00313DAC = 0x1d;
+              break;
+
+            case 3:
+              D_00313DAC = 0x28;
+              break;
+
+            case 13:
+              D_00313DAC = 0x12c;
+              break;
+
+            default:
+              D_00313DAC = 0x13;
+              break;
+
+          }
+
+        }
+        else
+          if (out != 0)
+        {
+          D_00313DAC = 0x2a;
+        }
+        else
+        {
+          r = func_001387F0(obj, (char *) D_00313B78);
+          if (r != 0)
+          {
+            switch (r)
+            {
+              case 4:
+
+              case 5:
+                D_00313DAC = 0x29;
+                break;
+
+              case 6:
+
+              case 7:
+                D_00313DAC = 5;
+                break;
+
+              case 14:
+                D_00313DAC = 0x1d;
+                break;
+
+              case 3:
+                D_00313DAC = 0x28;
+                break;
+
+              case 13:
+                D_00313DAC = 0x12c;
+                break;
+
+              case 9:
+                D_00313DAC = 9;
+                break;
+
+              default:
+                D_00313DAC = 0x13;
+                break;
+
+            }
+
+          }
+          else
+          {
+            r = func_00138950(obj, (char *) D_00313B78, &buf);
+            if (r != 0)
+            {
+              switch (r)
+              {
+                case 4:
+
+                case 5:
+                  D_00313DAC = 0x29;
+                  break;
+
+                case 6:
+
+                case 7:
+                  D_00313DAC = 5;
+                  break;
+
+                case 14:
+                  D_00313DAC = 0x1d;
+                  break;
+
+                case 3:
+                  D_00313DAC = 0x28;
+                  break;
+
+                case 13:
+                  D_00313DAC = 0x12c;
+                  break;
+
+                default:
+                  D_00313DAC = 0x13;
+                  break;
+
+              }
+
+            }
+            else
+            {
+              r = func_00138AD0(buf, D_00313BAC, 0x3144);
+              func_000B0AC0(&out);
+              if (((D_00313B90 != 0) && (r == 0)) && (out != D_00313B90))
+              {
+                r = 0xd;
+              }
+              if (r != 0)
+              {
+                switch (r)
+                {
+                  case 12:
+                    D_00313DAC = 0x18;
+                    break;
+
+                  case 6:
+
+                  case 7:
+                    D_00313DAC = 5;
+                    break;
+
+                  case 4:
+
+                  case 5:
+                    D_00313DAC = 0x29;
+                    break;
+
+                  case 14:
+                    D_00313DAC = 0x1d;
+                    break;
+
+                  case 3:
+                    D_00313DAC = 0x28;
+                    break;
+
+                  case 13:
+                    D_00313DAC = 0x12c;
+                    break;
+
+                  default:
+                    D_00313DAC = 0x13;
+                    break;
+
+                }
+
+              }
+              else
+              {
+                func_0009F850(((char *) D_00313BAC) + (D_00313BA8 * 0x106c));
+                r = func_00138BD0(buf, D_00313BAC, 0x3144);
+                if (r != 0)
+                {
+                  switch (r)
+                  {
+                    case 4:
+
+                    case 5:
+                      D_00313DAC = 0x29;
+                      break;
+
+                    case 6:
+
+                    case 7:
+                      D_00313DAC = 5;
+                      break;
+
+                    case 14:
+                      D_00313DAC = 0x1d;
+                      break;
+
+                    case 3:
+                      D_00313DAC = 0x28;
+                      break;
+
+                    case 13:
+                      D_00313DAC = 0x12c;
+                      break;
+
+                    default:
+                      D_00313DAC = 0x13;
+                      break;
+
+                  }
+
+                }
+                else
+                {
+                  r = func_001387D0(obj, &out, &D_00313D70);
+                  if (r != 0)
+                  {
+                    switch (r)
+                    {
+                      case 4:
+
+                      case 5:
+                        D_00313DAC = 0x29;
+                        break;
+
+                      case 6:
+
+                      case 7:
+                        D_00313DAC = 5;
+                        break;
+
+                      case 14:
+                        D_00313DAC = 0x1d;
+                        break;
+
+                      case 3:
+                        D_00313DAC = 0x28;
+                        break;
+
+                      case 13:
+                        D_00313DAC = 0x12c;
+                        break;
+
+                      default:
+                        D_00313DAC = 0x13;
+                        break;
+
+                    }
+
+                  }
+                  else
+                  {
+                    D_00313D84 = D_00313D7C;
+                    memcpy(D_00313D68, (void *) out, D_00313D70);
+                    D_00313BB0 = D_00313BA8;
+                    D_00313DAC = 0x31;
+                  }
+                }
+              }
+            }
+            func_00138D60(buf);
+          }
+        }
+      }
+      if (r == 0)
+      {
+        obj->func_000B0F10();
+      }
+      func_000688D0(obj);
+      while ((func_0013B380(D_00313B00) - t) <= 0x1f4)
+      {
+        func_001008C0();
+        func_00100DA0();
+      }
+
+      break;
+    }
+
+    case 0x64:
+      D_00313DAC = 2;
+      break;
+
+    case 0x65:
+      D_00313DAC = 4;
+      break;
+
+    case 0x6c:
+      D_00313DAC = 8;
+      break;
+
+    case 0x66:
+      D_00313DAC = 0xa;
+      break;
+
+    case 0x67:
+      D_00313DAC = 0xcc;
+      break;
+
+    case 0x68:
+      D_00313DAC = 0xca;
+      break;
+
+    case 0x6d:
+      if ((--D_00313DD0) <= 0)
+    {
+      D_00313DAC = 0x30;
+    }
+      break;
+      D_00313DAC = 0x12c;
+
+    case 0x69:
+      D_00313DAC = 0x11;
+      break;
+
+    case 0x6a:
+      D_00313DAC = 0xc9;
+      break;
+
+    case 0x6b:
+      D_00313DAC = 7;
+      break;
+
+    case 0xc8:
+    {
+      unsigned int t;
+      Obj_000B0F10 *obj;
+      int r;
+      int out;
+      void *buf;
+      unsigned int i;
+      unsigned int j;
+      char name[0x40];
+      t = func_0013B380(D_00313B00);
+      D_00313B88 = 0x1e;
+      obj = func_001387C0(b);
+      r = func_00136F80(obj, D_00313D7C);
+      new_var2 = b;
+      while (r == 2)
+      {
+        func_000688D0(obj);
+        obj = func_001387C0(new_var2);
+        r = func_00136F80(obj, D_00313D7C);
+      }
+
+      if (r != 0)
+      {
+        switch (r)
+        {
+          case 4:
+
+          case 5:
+            D_00313DAC = 0x29;
+            break;
+
+          case 6:
+
+          case 7:
+            D_00313DAC = 5;
+            break;
+
+          case 14:
+            D_00313DAC = 0x1d;
+            break;
+
+          case 3:
+            D_00313DAC = 0x28;
+            break;
+
+          case 13:
+            D_00313DAC = 0x12c;
+            break;
+
+          default:
+            D_00313DAC = 0x13;
+            break;
+
+        }
+
+      }
+      else
+      {
+        r = func_001387D0(obj, &out, &D_00313D64);
+        if (r != 0)
+        {
+          switch (r)
+          {
+            case 4:
+
+            case 5:
+              D_00313DAC = 0x29;
+              break;
+
+            case 6:
+
+            case 7:
+              D_00313DAC = 5;
+              break;
+
+            case 14:
+              D_00313DAC = 0x1d;
+              break;
+
+            case 3:
+              D_00313DAC = 0x28;
+              break;
+
+            case 13:
+              D_00313DAC = 0x12c;
+              break;
+
+            default:
+              D_00313DAC = 0x13;
+              break;
+
+          }
+
+        }
+        else
+        {
+          memcpy(D_00313B7C, (void *) out, D_00313D64);
+          memset(D_00313BAC, 0, 0x3144);
+          for (i = 0; i < 3; i++)
+          {
+            func_0013E469(name, D_001D4E88, D_00313DD8);
+            r = func_001387F0(obj, name);
+            strcpy(D_00313BB8[i], name);
+            if (r == 9)
+            {
+              for (j = 0; j < 6; j++)
+              {
+                switch (j)
+                {
+                  case 0:
+                    switch (i)
+                  {
+                    case 0:
+                      func_0013E469(name, D_001D4E88, D_001D8CDC);
+                      break;
+
+                    case 1:
+                      func_0013E469(name, D_001D4E88, D_001D8CE8);
+                      break;
+
+                    case 2:
+                      func_0013E469(name, D_001D4E88, D_001D8CF4);
+                      break;
+
+                  }
+
+                    break;
+
+                  case 1:
+                    switch (i)
+                  {
+                    case 0:
+                      func_0013E469(name, D_001D4E88, D_001D8CAC);
+                      break;
+
+                    case 1:
+                      func_0013E469(name, D_001D4E88, D_001D8CBC);
+                      break;
+
+                    case 2:
+                      func_0013E469(name, D_001D4E88, D_001D8CCC);
+                      break;
+
+                  }
+
+                    break;
+
+                  case 2:
+                    switch (i)
+                  {
+                    case 0:
+                      func_0013E469(name, D_001D4E88, D_001D8C7C);
+                      break;
+
+                    case 1:
+                      func_0013E469(name, D_001D4E88, D_001D8C8C);
+                      break;
+
+                    case 2:
+                      func_0013E469(name, D_001D4E88, D_001D8C9C);
+                      break;
+
+                  }
+
+                    break;
+
+                  case 3:
+                    switch (i)
+                  {
+                    case 0:
+                      func_0013E469(name, D_001D4E88, D_001D8C40);
+                      break;
+
+                    case 1:
+                      func_0013E469(name, D_001D4E88, D_001D8C54);
+                      break;
+
+                    case 2:
+                      func_0013E469(name, D_001D4E88, D_001D8C68);
+                      break;
+
+                  }
+
+                    break;
+
+                  case 4:
+                    switch (i)
+                  {
+                    case 0:
+                      func_0013E469(name, D_001D4E88, D_001D8C04);
+                      break;
+
+                    case 1:
+                      func_0013E469(name, D_001D4E88, D_001D8C18);
+                      break;
+
+                    case 2:
+                      func_0013E469(name, D_001D4E88, D_001D8C2C);
+                      break;
+
+                  }
+
+                    break;
+
+                  case 5:
+                    switch (i)
+                  {
+                    case 0:
+                      func_0013E469(name, D_001D4E88, D_001D8BEC);
+                      break;
+
+                    case 1:
+                      func_0013E469(name, D_001D4E88, D_001D8BF4);
+                      break;
+
+                    case 2:
+                      func_0013E469(name, D_001D4E88, D_001D8BFC);
+                      break;
+
+                  }
+
+                    break;
+
+                  case 6:
+                    switch (i)
+                  {
+                    case 0:
+                      func_0013E469(name, D_001D4E88, D_001D8BBC);
+                      break;
+
+                    case 1:
+                      func_0013E469(name, D_001D4E88, D_001D8BCC);
+                      break;
+
+                    case 2:
+                      func_0013E469(name, D_001D4E88, D_001D8BDC);
+                      break;
+
+                  }
+
+                    break;
+
+                }
+
+                r = func_001387F0(obj, name);
+                if (r != 9)
+                {
+                  strcpy(D_00313BB8[i], name);
+                  break;
+                }
+              }
+
+            }
+            D_00313DB8[i] = 0;
+            if (r == 0)
+            {
+              r = func_00138950(obj, name, &buf);
+              D_00313DB8[i] = r;
+              if (r == 0)
+              {
+                r = func_00138AD0(buf, ((char *) D_00313BAC) + (i * 0x106c), 0x106c);
+                D_00313DB8[i] = r;
+                if (r == 0)
+                {
+                  r = func_00138D90(buf, D_00313D3C[i]);
+                  D_00313DB8[i] = r;
+                  if (r != 0)
+                  {
+                    D_00313DAC = 0x13;
+                  }
+                }
+                else
+                  if (r == 0xc)
+                {
+                  switch (i)
+                  {
+                    case 0:
+                      if (D_00313B9C != 0)
+                    {
+                      D_00313DAC = 0x190;
+                    }
+                      break;
+
+                    case 1:
+                      if (D_00313BA0 != 0)
+                    {
+                      D_00313DAC = 0x191;
+                    }
+                      break;
+
+                    case 2:
+                      if (D_00313BA4 != 0)
+                    {
+                      D_00313DAC = 0x192;
+                    }
+                      break;
+
+                  }
+
+                }
+                else
+                {
+                  D_00313DAC = 0x13;
+                }
+              }
+              else
+                if (r == 0xc)
+              {
+                switch (i)
+                {
+                  case 0:
+                    if (D_00313B9C != 0)
+                  {
+                    D_00313DAC = 0x190;
+                  }
+                    break;
+
+                  case 1:
+                    if (D_00313BA0 != 0)
+                  {
+                    D_00313DAC = 0x191;
+                  }
+                    break;
+
+                  case 2:
+                    if (D_00313BA4 != 0)
+                  {
+                    D_00313DAC = 0x192;
+                  }
+                    break;
+
+                }
+
+              }
+              else
+              {
+                D_00313DAC = 0x13;
+              }
+              func_00138D60(buf);
+            }
+            if (D_00313DAC != 0xc8)
+            {
+              break;
+            }
+          }
+
+          if (i >= 3)
+          {
+            D_00313B9C = 1;
+            D_00313BA0 = 1;
+            D_00313BA4 = 1;
+            D_00313DAC = 0xb;
+          }
+        }
+      }
+      if (r == 0)
+      {
+        obj->func_000B0F10();
+      }
+      func_000688D0(obj);
+      while ((func_0013B380(D_00313B00) - t) <= 0x1f4)
+      {
+        func_001008C0();
+        func_00100DA0();
+      }
+
+      break;
+    }
+
+    case 0x12e:
+    {
+      Obj_000B0F10 *obj;
+      int r;
+      int x;
+      int arr[0x40];
+      D_00313DAC = 9;
+      obj = func_001387C0(0);
+      r = func_00136F80(obj, 0);
+      while (r == 2)
+      {
+        func_000688D0(obj);
+        obj = func_001387C0(0);
+        r = func_00136F80(obj, 0);
+      }
+
+      if (r == 0)
+      {
+        memset(arr, 0, sizeof(arr));
+        D_00313DAC = (func_00138DC0(obj, 0x3144, arr, &x) != 0xa) ? (9) : (0x14);
+      }
+      else
+      {
+        D_00313DAC = 9;
+      }
+      func_000688D0(obj);
+      break;
+    }
+
+    case 0xca:
+    {
+      unsigned int t;
+      Obj_000B0F10 *obj;
+      int r;
+      int out;
+      void *buf;
+      char name[0x40];
+      t = func_0013B380(D_00313B00);
+      D_00313B88 = D_00313DAC;
+      obj = func_001387C0(new_var2);
+      r = func_00136F80(obj, D_00313D7C);
+      while (r == 2)
+      {
+        func_000688D0(obj);
+        obj = func_001387C0(new_var2);
+        r = func_00136F80(obj, new_var2);
+      }
+
+      if (r != 0)
+      {
+        switch (r)
+        {
+          case 4:
+
+          case 5:
+            D_00313DAC = 0x29;
+            break;
+
+          case 6:
+
+          case 7:
+            D_00313DAC = 5;
+            break;
+
+          case 14:
+            D_00313DAC = 0x1d;
+            break;
+
+          case 3:
+            D_00313DAC = 0x28;
+            break;
+
+          case 13:
+            D_00313DAC = 0x12c;
+            break;
+
+          default:
+            D_00313DAC = 0x13;
+            break;
+
+        }
+
+      }
+      else
+      {
+        r = func_000B0F40(obj, &out);
+        if (r != 0)
+        {
+          switch (r)
+          {
+            case 4:
+
+            case 5:
+              D_00313DAC = 0x29;
+              break;
+
+            case 6:
+
+            case 7:
+              D_00313DAC = 5;
+              break;
+
+            case 14:
+              D_00313DAC = 0x1d;
+              break;
+
+            case 3:
+              D_00313DAC = 0x28;
+              break;
+
+            case 13:
+              D_00313DAC = 0x12c;
+              break;
+
+            default:
+              D_00313DAC = 0x13;
+              break;
+
+          }
+
+        }
+        else
+          if (out != 0)
+        {
+          D_00313B88 = 0xe;
+          D_00313DAC = 0x2a;
+        }
+        else
+        {
+          func_0013E469(name, D_001D4E88, D_00313BB8[D_00313BA8]);
+          r = func_00138950(obj, name, &buf);
+          if (r != 0)
+          {
+            D_00313DAC = 0x13;
+          }
+          else
+          {
+            r = func_00138AD0(buf, ((char *) D_00313BAC) + (D_00313BA8 * 0x106c), 0x106c);
+            if (r != 0)
+            {
+              switch (r)
+              {
+                case 12:
+                  switch (D_00313BA8)
+                {
+                  case 0:
+                    D_00313DAC = 0x190;
+                    break;
+
+                  case 1:
+                    D_00313DAC = 0x191;
+                    break;
+
+                  case 2:
+                    D_00313DAC = 0x192;
+                    break;
+
+                }
+
+                  break;
+
+                case 4:
+
+                case 5:
+                  D_00313DAC = 0x29;
+                  break;
+
+                case 6:
+
+                case 7:
+                  D_00313DAC = 5;
+                  break;
+
+                case 14:
+                  D_00313DAC = 0x1d;
+                  break;
+
+                case 3:
+                  D_00313DAC = 0x28;
+                  break;
+
+                case 13:
+                  D_00313DAC = 0x12c;
+                  break;
+
+                default:
+                  D_00313DAC = 0x13;
+                  break;
+
+              }
+
+            }
+            else
+            {
+              r = func_001387D0(obj, &out, &D_00313D70);
+              if (r != 0)
+              {
+                switch (r)
+                {
+                  case 4:
+
+                  case 5:
+                    D_00313DAC = 0x29;
+                    break;
+
+                  case 6:
+
+                  case 7:
+                    D_00313DAC = 5;
+                    break;
+
+                  case 14:
+                    D_00313DAC = 0x1d;
+                    break;
+
+                  case 3:
+                    D_00313DAC = 0x28;
+                    break;
+
+                  case 13:
+                    D_00313DAC = 0x12c;
+                    break;
+
+                  default:
+                    D_00313DAC = 0x13;
+                    break;
+
+                }
+
+              }
+              else
+              {
+                memcpy(D_00313D68, (void *) out, D_00313D70);
+                D_00313BB0 = D_00313BA8;
+                D_00313D84 = D_00313D7C;
+                func_0009F0C0(((char *) D_00313BAC) + (D_00313BA8 * 0x106c));
+                D_00313DAC = 0xf;
+              }
+            }
+          }
+          func_00138D60(buf);
+        }
+      }
+      if (r == 0)
+      {
+        obj->func_000B0F10();
+      }
+      func_000688D0(obj);
+      while ((func_0013B380(D_00313B00) - t) <= 0x1f4)
+      {
+        func_001008C0();
+        func_00100DA0();
+      }
+
+      break;
+    }
+
+    case 0xc9:
+    {
+      unsigned int t;
+      Obj_000B0F10 *obj;
+      int r;
+      int out;
+      void *buf;
+      int flag;
+      Obj_0011BF40 *res;
+      char name[0x40];
+      int arr[0x40];
+      t = func_0013B380(D_00313B00);
+      D_00313B88 = D_00313DAC;
+      obj = func_001387C0(D_00313D7C);
+      r = func_00136F80(obj, D_00313D7C);
+      while (r == 2)
+      {
+        func_000688D0(obj);
+        obj = func_001387C0(new_var2);
+        r = func_00136F80(obj, new_var2);
+      }
+
+      if (r != 0)
+      {
+        switch (r)
+        {
+          case 4:
+
+          case 5:
+            D_00313DAC = 0x29;
+            break;
+
+          case 6:
+
+          case 7:
+            D_00313DAC = 5;
+            break;
+
+          case 14:
+            D_00313DAC = 0x1d;
+            break;
+
+          case 3:
+            D_00313DAC = 0x28;
+            break;
+
+          case 13:
+            D_00313DAC = 0x12c;
+            break;
+
+          default:
+            D_00313DAC = 0x13;
+            break;
+
+        }
+
+      }
+      else
+      {
+        r = func_000B0F40(obj, &out);
+        if (r != 0)
+        {
+          switch (r)
+          {
+            case 4:
+
+            case 5:
+              D_00313DAC = 0x29;
+              break;
+
+            case 6:
+
+            case 7:
+              D_00313DAC = 5;
+              break;
+
+            case 14:
+              D_00313DAC = 0x1d;
+              break;
+
+            case 3:
+              D_00313DAC = 0x28;
+              break;
+
+            case 13:
+              D_00313DAC = 0x12c;
+              break;
+
+            default:
+              D_00313DAC = 0x13;
+              break;
+
+          }
+
+        }
+        else
+          if (out != 0)
+        {
+          D_00313B88 = 0x16;
+          D_00313DAC = 0x2a;
+        }
+        else
+        {
+          flag = 0;
+          func_0013E469(name, D_001D4E88, D_00313BB8[D_00313BA8]);
+          if (func_001387F0(obj, name) == 9)
+          {
+            res = func_0011BF40(D_001E471C, 0);
+            arr[0] = func_0011BDD0(res, 0);
+            r = func_00138E80(obj, (int) name, 0x106c, &buf, arr);
+            if (r != 0)
+            {
+              switch (r)
+              {
+                case 3:
+                  D_00313DAC = 0x28;
+                  break;
+
+                case 10:
+                  D_00313DAC = 0x14;
+                  break;
+
+                case 13:
+                  D_00313DAC = 0x12c;
+                  break;
+
+                default:
+                  D_00313DAC = 0x13;
+                  break;
+
+              }
+
+              flag = 1;
+            }
+            func_00138D60(buf);
+            res->unk2A--;
+            func_0011B990(res);
+          }
+          if (!flag)
+          {
+            r = func_00138950(obj, name, &buf);
+            if (r != 0)
+            {
+              switch (r)
+              {
+                case 4:
+
+                case 5:
+                  D_00313DAC = 0x29;
+                  break;
+
+                case 6:
+
+                case 7:
+                  D_00313DAC = 5;
+                  break;
+
+                case 14:
+                  D_00313DAC = 0x1d;
+                  break;
+
+                case 3:
+                  D_00313DAC = 0x28;
+                  break;
+
+                case 13:
+                  D_00313DAC = 0x12c;
+                  break;
+
+                default:
+                  D_00313DAC = 0x13;
+                  break;
+
+              }
+
+            }
+            else
+            {
+              func_0009F010();
+              func_0009F850(((char *) D_00313BAC) + (D_00313BA8 * 0x106c));
+              r = func_00138BD0(buf, (int *) (((char *) D_00313BAC) + (D_00313BA8 * 0x106c)), 0x106c);
+              if (r != 0)
+              {
+                switch (r)
+                {
+                  case 4:
+
+                  case 5:
+                    D_00313DAC = 0x29;
+                    break;
+
+                  case 6:
+
+                  case 7:
+                    D_00313DAC = 5;
+                    break;
+
+                  case 14:
+                    D_00313DAC = 0x1d;
+                    break;
+
+                  case 3:
+                    D_00313DAC = 0x28;
+                    break;
+
+                  case 13:
+                    D_00313DAC = 0x12c;
+                    break;
+
+                  default:
+                    D_00313DAC = 0x13;
+                    break;
+
+                }
+
+              }
+              else
+              {
+                r = func_001387D0(obj, &out, &D_00313D70);
+                if (r != 0)
+                {
+                  switch (r)
+                  {
+                    case 4:
+
+                    case 5:
+                      D_00313DAC = 0x29;
+                      break;
+
+                    case 6:
+
+                    case 7:
+                      D_00313DAC = 5;
+                      break;
+
+                    case 14:
+                      D_00313DAC = 0x1d;
+                      break;
+
+                    case 3:
+                      D_00313DAC = 0x28;
+                      break;
+
+                    case 13:
+                      D_00313DAC = 0x12c;
+                      break;
+
+                    default:
+                      D_00313DAC = 0x13;
+                      break;
+
+                  }
+
+                }
+                else
+                {
+                  func_0009F0C0(((char *) D_00313BAC) + (D_00313BA8 * 0x106c));
+                  D_00313D84 = D_00313D7C;
+                  memcpy(D_00313D68, (void *) out, D_00313D70);
+                  D_00313BB0 = D_00313BA8;
+                  D_00313DAC = 0x17;
+                  D_00313DB0 = 1;
+                }
+              }
+            }
+            func_00138D60(buf);
+          }
+        }
+      }
+      if (r == 0)
+      {
+        obj->func_000B0F10();
+      }
+      func_000688D0(obj);
+      while ((func_0013B380(D_00313B00) - t) <= 0x1f4)
+      {
+        func_001008C0();
+        func_00100DA0();
+      }
+
+      break;
+    }
+
+    case 0x190:
+      D_00313B9C = 0;
+      break;
+
+    case 0x191:
+      D_00313BA0 = 0;
+      break;
+
+    case 0x192:
+      D_00313BA4 = 0;
+      break;
+
+    case 0xcc:
+    {
+      unsigned int t;
+      Obj_000B0F10 *obj;
+      int r;
+      int out;
+      char name[0x40];
+      t = func_0013B380(D_00313B00);
+      D_00313B88 = D_00313DAC;
+      obj = func_001387C0(new_var2);
+      r = func_00136F80(obj, new_var2);
+      while (r == 2)
+      {
+        func_000688D0(obj);
+        obj = func_001387C0(D_00313D7C);
+        r = func_00136F80(obj, new_var2);
+      }
+
+      if (r != 0)
+      {
+        switch (r)
+        {
+          case 4:
+
+          case 5:
+            D_00313DAC = 0x29;
+            break;
+
+          case 6:
+
+          case 7:
+            D_00313DAC = 5;
+            break;
+
+          case 14:
+            D_00313DAC = 0x1d;
+            break;
+
+          case 3:
+            D_00313DAC = 0x28;
+            break;
+
+          case 13:
+            D_00313DAC = 0x12c;
+            break;
+
+          default:
+            D_00313DAC = 0x13;
+            break;
+
+        }
+
+      }
+      else
+      {
+        r = func_000B0F40(obj, &out);
+        if (r != 0)
+        {
+          switch (r)
+          {
+            case 4:
+
+            case 5:
+              D_00313DAC = 0x29;
+              break;
+
+            case 6:
+
+            case 7:
+              D_00313DAC = 5;
+              break;
+
+            case 14:
+              D_00313DAC = 0x1d;
+              break;
+
+            case 3:
+              D_00313DAC = 0x28;
+              break;
+
+            case 13:
+              D_00313DAC = 0x12c;
+              break;
+
+            default:
+              D_00313DAC = 0x13;
+              break;
+
+          }
+
+        }
+        else
+          if (out != 0)
+        {
+          D_00313B88 = 0x1a;
+          D_00313DAC = 0x2a;
+        }
+        else
+        {
+          func_0013E469(name, D_001D4E88, D_00313BB8[D_00313BA8]);
+          r = func_00138910(obj, name);
+          if (r != 0)
+          {
+            switch (r)
+            {
+              case 4:
+
+              case 5:
+                D_00313DAC = 0x29;
+                break;
+
+              case 6:
+
+              case 7:
+                D_00313DAC = 5;
+                break;
+
+              case 14:
+                D_00313DAC = 0x1d;
+                break;
+
+              case 3:
+                D_00313DAC = 0x28;
+                break;
+
+              case 13:
+                D_00313DAC = 0x12c;
+                break;
+
+              default:
+                D_00313DAC = 0x13;
+                break;
+
+            }
+
+          }
+          else
+          {
+            D_00313DAC = 0x1b;
+          }
+        }
+      }
+      if (r == 0)
+      {
+        obj->func_000B0F10();
+      }
+      func_000688D0(obj);
+      while ((func_0013B380(D_00313B00) - t) <= 0x1f4)
+      {
+        func_001008C0();
+        func_00100DA0();
+      }
+
+      break;
+    }
+
+    case 0xcb:
+    {
+      unsigned int t;
+      Obj_000B0F10 *obj;
+      int r;
+      int out;
+      void *buf;
+      int flag;
+      Obj_0011BF40 *res;
+      char name[0x40];
+      int arr[0x40];
+      t = func_0013B380(D_00313B00);
+      D_00313B88 = D_00313DAC;
+      obj = func_001387C0(new_var2);
+      r = func_00136F80(obj, D_00313D7C);
+      while (r == 2)
+      {
+        func_000688D0(obj);
+        obj = func_001387C0(new_var2);
+        r = func_00136F80(obj, new_var2);
+      }
+
+      if (r != 0)
+      {
+        switch (r)
+        {
+          case 4:
+
+          case 5:
+            D_00313DAC = 0x29;
+            break;
+
+          case 6:
+
+          case 7:
+            D_00313DAC = 5;
+            break;
+
+          case 14:
+            D_00313DAC = 0x1d;
+            break;
+
+          case 3:
+            D_00313DAC = 0x28;
+            break;
+
+          case 13:
+            D_00313DAC = 0x12c;
+            break;
+
+          default:
+            D_00313DAC = 0x13;
+            break;
+
+        }
+
+      }
+      else
+      {
+        flag = 0;
+        func_0013E469(name, D_001D4E88, D_00313BB8[D_00313BA8]);
+        if (func_001387F0(obj, name) == 9)
+        {
+          res = func_0011BF40(new_var2 = D_001E471C, 0);
+          arr[0] = func_0011BDD0(res, 0);
+          buf = 0;
+          r = func_00138E80(obj, (int) name, 0x106c, &buf, arr);
+          if (r != 0)
+          {
+            switch (r)
+            {
+              case 3:
+                D_00313DAC = 0x28;
+                break;
+
+              case 10:
+                D_00313DAC = 0x14;
+                break;
+
+              case 13:
+                D_00313DAC = 0x12c;
+                break;
+
+              default:
+                D_00313DAC = 0x13;
+                break;
+
+            }
+
+            flag = 1;
+          }
+          func_00138D60(buf);
+          res->unk2A--;
+          func_0011B990(res);
+        }
+        if (!flag)
+        {
+          r = func_00138950(obj, name, &buf);
+          if (r != 0)
+          {
+            switch (r)
+            {
+              case 12:
+                switch (D_00313BA8)
+              {
+                case 0:
+                  D_00313DAC = 0x190;
+                  break;
+
+                case 1:
+                  D_00313DAC = 0x191;
+                  break;
+
+                case 2:
+                  D_00313DAC = 0x192;
+                  break;
+
+              }
+
+                break;
+
+              case 4:
+
+              case 5:
+                D_00313DAC = 0x29;
+                break;
+
+              case 6:
+
+              case 7:
+                D_00313DAC = 5;
+                break;
+
+              case 14:
+                D_00313DAC = 0x1d;
+                break;
+
+              case 3:
+                D_00313DAC = 0x28;
+                break;
+
+              case 13:
+                D_00313DAC = 0x12c;
+                break;
+
+              default:
+                D_00313DAC = 0x13;
+                break;
+
+            }
+
+          }
+          else
+          {
+            func_0009F850(((char *) D_00313BAC) + (D_00313BA8 * 0x106c));
+            r = func_00138BD0(buf, (int *) (((char *) D_00313BAC) + (D_00313BA8 * 0x106c)), 0x106c);
+            if (r != 0)
+            {
+              switch (r)
+              {
+                case 12:
+                  switch (D_00313BA8)
+                {
+                  case 0:
+                    D_00313DAC = 0x190;
+                    break;
+
+                  case 1:
+                    D_00313DAC = 0x191;
+                    break;
+
+                  case 2:
+                    D_00313DAC = 0x192;
+                    break;
+
+                }
+
+                  break;
+
+                case 4:
+
+                case 5:
+                  D_00313DAC = 0x29;
+                  break;
+
+                case 6:
+
+                case 7:
+                  D_00313DAC = 5;
+                  break;
+
+                case 14:
+                  D_00313DAC = 0x1d;
+                  break;
+
+                case 3:
+                  D_00313DAC = 0x28;
+                  break;
+
+                case 13:
+                  D_00313DAC = 0x12c;
+                  break;
+
+                default:
+                  D_00313DAC = 0x13;
+                  break;
+
+              }
+
+            }
+            else
+            {
+              r = func_001387D0(obj, &out, &D_00313D70);
+              if (r != 0)
+              {
+                switch (r)
+                {
+                  case 4:
+
+                  case 5:
+                    D_00313DAC = 0x29;
+                    break;
+
+                  case 6:
+
+                  case 7:
+                    D_00313DAC = 5;
+                    break;
+
+                  case 14:
+                    D_00313DAC = 0x1d;
+                    break;
+
+                  case 3:
+                    D_00313DAC = 0x28;
+                    break;
+
+                  case 13:
+                    D_00313DAC = 0x12c;
+                    break;
+
+                  default:
+                    D_00313DAC = 0x13;
+                    break;
+
+                }
+
+              }
+              else
+              {
+                D_00313D84 = D_00313D7C;
+                memcpy(D_00313D68, (void *) out, D_00313D70);
+                D_00313BB0 = D_00313BA8;
+                D_00313DAC = 0x31;
+              }
+            }
+          }
+          func_00138D60(buf);
+        }
+      }
+      if (r == 0)
+      {
+        obj->func_000B0F10();
+      }
+      func_000688D0(obj);
+      while ((func_0013B380(D_00313B00) - t) <= 0x1f4)
+      {
+        func_001008C0();
+        func_00100DA0();
+      }
+
+      break;
+    }
 
   }
 
