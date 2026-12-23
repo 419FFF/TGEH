@@ -6,6 +6,58 @@
 
 extern "C" void (__stdcall * __imp__RtlEnterCriticalSection)(void*);
 extern "C" void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
+
+struct Vec3f
+{
+  float x, y, z;
+};
+
+struct Colorf
+{
+  float r, g, b, a;
+};
+
+/* Direct3D's light (0x68 bytes). */
+struct D3DLight
+{
+  int type; /* 1 point, 2 spot, 3 directional */
+  Colorf diffuse, specular, ambient;
+  Vec3f position, direction;
+  float range, falloff;
+  float attenuation0, attenuation1, attenuation2;
+  float theta, phi;
+};
+
+/* One of the game's lights. */
+struct Light
+{
+  int type; /* 0 ambient, 1 directional, 2 point, 3 spot, 4 fog */
+  Colorf color;
+  int attenuation; /* 0 constant, 1 linear, 2 quadratic; the mode of a fog */
+  float intensity; /* a fog's density */
+  union
+  {
+    struct
+    {
+      float theta, phi;
+    } cone;
+    struct
+    {
+      int start, end;
+    } fog;
+  };
+  int slot; /* its Direct3D light, or -1 */
+};
+
+struct LightMatrix
+{
+  float m[2][4];
+  Vec3f direction;
+  float unk2c;
+  Vec3f position;
+};
+
+void func_00137EF0(Light *light, LightMatrix *matrix, bool on);
 void func_00137EF0(float *p, int ctx, char flag)
 {
   extern float D_001D66D8, D_001D27B0, D_001D557C, D_001D2A10;
