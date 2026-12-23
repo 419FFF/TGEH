@@ -379,6 +379,9 @@
   case 4:
   {
     unsigned char *c;
+#ifdef CASE4DECL
+    CASE4DECL
+#endif
     func_00110060(*(int *)(p + 0x2c), &m);
 #ifdef ROWCODE
     ROWCODE
