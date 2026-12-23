@@ -247,8 +247,10 @@ static __forceinline void DrawShadows() {
   func_0014DF80(src);
   D_00307C80 = 0;
   CUT(7)
-  surface = func_0014E340(D_00307C70, 0);
-  func_0014B1D0(surface, 0);
+  int surface2;
+  int &last = V(2) ? surface2 : V(3) ? src : surface;
+  (V(2) ? surface2 : V(3) ? src : surface) = func_0014E340(D_00307C70, 0);
+  func_0014B1D0((V(2) ? surface2 : V(3) ? src : surface), 0);
   {
     Viewport screen = {0, 0, 256, 256, 0.0f, 1.0f};
     Matrix oldWorld, oldModel, oldProjection, scratch;
