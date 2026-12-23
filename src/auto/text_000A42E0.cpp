@@ -982,27 +982,24 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
         _func_001364D0(hud_clock.item.mtx);
         _func_001378E0(3,3);
         if (CUT(12)) return;
-        float color[4];
         for (unsigned i = 0; i < 60;) {
-            step = (float)i;
+            float color[4];
+            float step = (float)i;
             color[2] = 1;
             color[1] = 0;
             color[0] = 0;
             color[3] = 0;
             if (!(step * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f;
             WEDGE_VERTEX(0, 0)
-            {
-                angle = step * 6.0f * D_001D2A10;
-                x = func_00131230(angle);
-                y = func_00131250(angle);
-                WEDGE_VERTEX(x * 20.0f, y * 20.0f)
-            }
-            {
-                float                 angle = (float)(i + 1) * 6.0f * D_001D2A10;
-                float x = func_00131230(angle);
-                float y = func_00131250(angle);
-                WEDGE_VERTEX(x * 20.0f, y * 20.0f)
-            }
+            float angle = step * 6.0f * D_001D2A10;
+            float x = func_00131230(angle);
+            float y = func_00131250(angle);
+            WEDGE_VERTEX(x * 20.0f, y * 20.0f)
+            ++i;
+            angle = (float)i * 6.0f * D_001D2A10;
+            x = func_00131230(angle);
+            y = func_00131250(angle);
+            WEDGE_VERTEX(x * 20.0f, y * 20.0f)
         }
         func_00137AB0();
         func_00084390();
