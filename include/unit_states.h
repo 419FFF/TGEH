@@ -667,7 +667,7 @@
     case 0x12e: {
         Obj_000B0F10* obj;
         int r;
-                  int x[2];
+                  DECL_TEXT
           int arr[0x40];
           D_00313DAC = 9;
           obj = func_001387C0(0);
@@ -679,7 +679,7 @@
           }
           if (r == 0) {
               memset(arr, 0, sizeof(arr));
-              D_00313DAC = (func_00138DC0(obj, 0x3144, arr, x) != 0xa) ? 9 : 0x14;
+              D_00313DAC = (func_00138DC0(obj, 0x3144, arr, &out) != 0xa) ? 9 : 0x14;
         } else {
             D_00313DAC = 9;
         }
