@@ -99,7 +99,7 @@ extern int D_003125A0, D_00312580;
 extern float D_00311AA0, D_00311A40[], D_00311A60[];
 extern float D_003126B0, D_003126B4, D_003126B8, D_003126BC;
 extern int D_00311684, D_00311688, D_0031168C, D_00311690;
-extern float D_00311674, D_001E4654;
+extern float D_00311674, D_001E4654, D_001D2A10;
 
 void func_000A2620(float *);
 void func_000A26C0(float *);
