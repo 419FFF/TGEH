@@ -859,8 +859,10 @@ static __forceinline void Row(XmModule *mod)
       }
       chan->periodDelta = 0;
       chan->flags |= 3;
+      goto instrument;
     }
-    if (note->instrument != 0 ? 1 : 0)
+  instrument:
+    if (note->instrument)
     {
       func_0012BE70((int) chan, (int) smp);
     }
