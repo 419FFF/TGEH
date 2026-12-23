@@ -760,7 +760,7 @@ static __forceinline void hud_update(int param_1) {
 }
 
 void _func_000A42E0(int param_1) {
-    hud_update(param_1);
+    hud_update<0>(param_1);
 }
 
 static void old_000A42E0(int param_1) {
