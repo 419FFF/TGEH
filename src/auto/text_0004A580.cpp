@@ -164,7 +164,8 @@ static __forceinline float length_sq_xz(float *v)
     float z = v[2], x = v[0];
     return x * x + z * z;
 }
-void _func_0004A580(int a)
+
+static __forceinline void patrol_update(int a)
 {
     void func_00049ED0(void *, void *, void *, float);
     void func_0004A460(int, Patrol *, bool);
