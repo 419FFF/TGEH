@@ -32,7 +32,7 @@ struct DigPos { char row, col, x, y; };
 struct DigWorld { int unk0; DigRoom rooms[4][6]; DigPos player; };
 extern int _D_001E5468[];
 
-static inline void dig_retile(DigRoom *room, char x, char y)
+static __forceinline void dig_retile(DigRoom *room, char x, char y)
 {
     if (x >= 0 && x < 16 && y >= 0 && y < 12) {
         DigCell *c = &room->cells[x][y];
