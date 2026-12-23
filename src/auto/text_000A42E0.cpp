@@ -507,6 +507,7 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
     enum { N = (int)(M & 0x7fffffff) };
     int state;
     float *spun;
+    float step, angle, x, y;
     float dt;
     int frame[21];
     float f[4];
