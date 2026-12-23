@@ -55,7 +55,7 @@ extern char D_00313D3C[][12];
 static unsigned int D_00313BA8;
 static int D_00313BB0;
 static int D_00313D84;
-extern int D_00313DB0;
+static int D_00313DB0;
 extern int D_00313DD0;
 static int D_00313B9C;
 static int D_00313BA0;
