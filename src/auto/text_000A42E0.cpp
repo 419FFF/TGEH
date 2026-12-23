@@ -794,6 +794,12 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             } else if ((C & 0xf0) == 0x60) {
                 color[3] = 0;
                 if (step * 5.0f / 3.0f < hud_clock.progress) color[3] = 0.5f;
+            } else if ((C & 0xf0) == 0xc0 || (C & 0xf0) == 0xd0) {
+                if (part * (5.0f / 3.0f) >= hud_clock.progress) color[3] = 0;
+                else color[3] = 0.5f;
+            } else if ((C & 0xf0) >= 0x80) {
+                if (part >= hud_clock.progress) color[3] = 0;
+                else color[3] = 0.5f;
             } else if ((C & 0xf0) == 0x70) {
                 color[3] = 0;
                 if (i * (5.0f / 3.0f) < hud_clock.progress) color[3] = 0.5f;
