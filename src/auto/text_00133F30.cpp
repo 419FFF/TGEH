@@ -461,9 +461,14 @@ static __forceinline void ApplyMaterial(S_00133F30 *p)
       else
         func_00088F10(0x93, 0x901);
       break;
-    case 0:
-      func_00088F10(0x93, _D_00329330 != 0 ? 0x900 : 0x901);
-      break;
+          case 0:
+      {
+        int value = 0x901;
+        if (_D_00329330 != 0)
+          value = 0x900;
+        func_00088F10(0x93, value);
+        break;
+      }
   }
   RtlLeaveCriticalSection(&_D_003326AC);
 }
@@ -473,7 +478,7 @@ void _func_00133F30(S_00133F30 *p)
   volatile unsigned int n;
   char new_var2;
   unsigned int k;
-  int new_var3;
+  unsigned long long new_var3;
   unsigned int m;
   unsigned int i;
   int value;
@@ -573,8 +578,8 @@ void _func_00133F30(S_00133F30 *p)
       func_00133F30_SetState(1, 3, 2);
       func_00133F30_SetState(1, 0, 7);
       break;
+      new_var3 = p->unk_0x08[1];
 
-    new_var3 = p->unk_0x08[1];
     case 7:
 
     case 24:
@@ -657,7 +662,7 @@ void _func_00133F30(S_00133F30 *p)
       n = 4;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
       _func_00133DD0(1, new_var3, p->unk_0x18[1]);
-      _func_00133DD0(2, p->unk_0x08[2], p->unk_0x18[2]);
+      _func_00133DD0(2, k = p->unk_0x08[2], p->unk_0x18[2]);
       _func_00133DD0(3, p->unk_0x08[3], p->unk_0x18[3]);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 15, 0);
@@ -678,7 +683,7 @@ void _func_00133F30(S_00133F30 *p)
       n = 3;
       _func_00133DD0(value, p->unk_0x08[value], p->unk_0x18[value]);
       _func_00133DD0(1, new_var3, p->unk_0x18[1]);
-      _func_00133DD0(2, p->unk_0x08[2], p->unk_0x18[2]);
+      _func_00133DD0(2, k, p->unk_0x18[2]);
       _func_001339F0(value, 14, 2);
       _func_001339F0(value, 15, value);
       _func_001339F0(value, 12, 4);
@@ -691,9 +696,9 @@ void _func_00133F30(S_00133F30 *p)
 
     case 22:
       n = 4;
-      _func_00133DD0(value, p->unk_0x08[value], p->unk_0x18[value]);
+      _func_00133DD0(value, p->unk_0x08[0], p->unk_0x18[0]);
       _func_00133DD0(1, new_var3, p->unk_0x18[1]);
-      _func_00133DD0(2, p->unk_0x08[2], p->unk_0x18[2]);
+      _func_00133DD0(2, k, p->unk_0x18[2]);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 12, 2);
       _func_001339F0(1, 14, 1);
