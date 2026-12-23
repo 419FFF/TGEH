@@ -724,7 +724,8 @@ static __forceinline void hud_draw(int param_1) {
     _func_000846D0();
     if (hud_clock.state) {
         _func_00084110(HUD_FOV, HUD_ASPECT, 1000, hud_clock.item.x - hud_clock.offset, hud_clock.item.y, hud_clock.item.w, hud_clock.item.h);
-        int opts[21] = {0};
+        int opts[21];
+        memset(opts, 0, sizeof(opts));
         opts[0] = 0;
         opts[1] = 0;
         opts[2] = 0;
