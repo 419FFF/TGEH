@@ -45,11 +45,6 @@ struct MovementScratch36370 {
     int boneMatrix[16];
 };
 
-struct Velocity36370 {
-    float x, y, z;
-    void clear() { x = y = z = 0.0f; }
-};
-
 static inline void scale_by(float &value, const float &factor) { value *= factor; }
 
 struct S10 { char c[10]; };
