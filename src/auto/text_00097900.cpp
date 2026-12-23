@@ -179,7 +179,7 @@ static __forceinline void DrawShadows() {
   int surface = func_0014E340(D_00307C7C, 0);
   func_0014B1D0(surface, 0);
   func_0014E4A0(0, 0, 0xf0, 0x7f7f7f7f, 0, 0);
-  Viewport viewport = {0, 0, 256, 256, 0.0f, 1.0f};
+  Viewport viewport = {0, 0, 256, 256, 0.0f, V(11) ? 0.0f : 1.0f};
   SetViewport(&viewport);
   CUT(3)
   SET_RS(D_00332468, D_00159F00, 1, 1)
