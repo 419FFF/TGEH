@@ -201,33 +201,33 @@ struct ShadowCamera {
   float scale;
 };
 extern "C" void *memset(void *, int, unsigned int);
-#pragma intrinsic(memset)
+#pragma optimize("y", on)
 void func_00124330(int param_1, int param_2)
 {
   extern int D_00331118[0x15];
   extern int D_00331180[0x15];
-  extern int D_00331508, D_00331518, D_001E7D50, D_001E7D54, D_001E7D58, D_001E7D60;
+  extern int D_00331508, D_00331518;
+  extern float D_001E7D50, D_001E7D54, D_001E7D58, D_001E7D60;
   extern int D_0033116C, D_00331504, D_00331140, D_00331144, D_0033111C, D_0033115C, D_00331148, D_00331160, D_00331164;
-  extern char *D_00331368;
-  extern char *D_0033150C;
-  extern char *D_00331510;
+  extern ShadowCamera *D_00331368;
+  extern ShadowCamera *D_0033150C;
+  extern ShadowCamera *D_00331510;
   extern int D_0033136C, D_00331514, D_00331174;
-  extern int D_003311A8, D_003311C8, D_003311CC, D_00331184, D_00331198, D_003311AC, D_003311D0;
+  extern int D_003311A8, D_003311C8, D_003311CC, D_00331184, D_00331198, D_003311AC;
+  extern float D_003311D0;
   extern char D_0033151C, D_001DF694, D_001DF67C;
   int func_001229B0(...);
   int func_0013BB30(...);
   int func_00116A90(...);
   void func_00040000(void);
-  char *a;
-  char *b;
 
   memset(D_00331118, 0, 0x54);
   D_00331508 = 0;
   D_00331518 = 0;
-  D_001E7D50 = 0x3f000000;
-  D_001E7D54 = 0x3f000000;
-  D_001E7D58 = 0x3f000000;
-  D_001E7D60 = 0x40a00000;
+  D_001E7D50 = 0.5f;
+  D_001E7D54 = 0.5f;
+  D_001E7D58 = 0.5f;
+  D_001E7D60 = 5.0f;
   D_0033116C = 0;
   D_00331504 = 0;
   D_00331140 = 1;
@@ -238,19 +238,17 @@ void func_00124330(int param_1, int param_2)
   D_00331148 = 0;
   D_00331160 = 6;
   D_00331164 = 0;
-  D_00331368 = (char *)func_001229B0(&D_001DF694);
-  b = (char *)func_001229B0(&D_001DF67C);
-  a = D_00331368;
-  D_0033150C = b;
-  D_00331510 = a;
-  *(int *)(a + 0xe0) = 1;
-  *(int *)(a + 0xec) = 0x41200000;
-  *(int *)(a + 0x104) = 0x3f800000;
-  *(int *)(a + 0xf0) = 0x49742400;
-  *(int *)(b + 0xe0) = 0;
-  *(int *)(b + 0xec) = 0x41200000;
-  *(int *)(b + 0xf0) = 0x49742400;
-  *(int *)(b + 0x104) = 0x3f800000;
+  D_00331368 = (ShadowCamera *)func_001229B0(&D_001DF694);
+  D_0033150C = (ShadowCamera *)func_001229B0(&D_001DF67C);
+  D_00331368->type = 1;
+  D_00331368->nearDist = 10.0f;
+  D_00331368->farDist = 1000000.0f;
+  D_00331368->scale = 1.0f;
+  D_0033150C->type = 0;
+  D_0033150C->nearDist = 10.0f;
+  D_0033150C->farDist = 1000000.0f;
+  D_0033150C->scale = 1.0f;
+  D_00331510 = D_00331368;
   D_0033136C = func_0013BB30(3);
   if (param_1 == 0) {
     D_00331174 = 0x1000;
@@ -269,9 +267,10 @@ void func_00124330(int param_1, int param_2)
   D_00331184 = 2;
   D_00331198 = 3;
   D_003311AC = 3;
-  D_003311D0 = 0x3f800000;
+  D_003311D0 = 1.0f;
 }
-void _func_001244D0(void){ extern unsigned char D_0033151C; extern int D_00331514,D_0033136C,D_00331368,D_0033150C; extern unsigned D_00331508,D_00331518; extern int D_003311D8[]; if(D_0033151C)func_00116FB0(D_00331514);func_00129C90(D_0033136C);func_00110760(D_00331368);func_00110760(D_0033150C);for(unsigned i=0;i<D_00331508;i++){int p=D_003311D8[i];if(*(int*)(p+0x70))func_00116FB0(*(int*)(p+0x70));func_00133BB0(*(int*)(p+0xc));*(int*)(p+0xc)=0;func_00116FB0(p);}D_00331508=0;D_00331518=0;}
+#pragma optimize("y", off)
+void _func_001244D0(void){ extern unsigned char D_0033151C; extern int D_00331514,D_0033136C,D_00331368,D_0033150C; extern unsigned D_00331508,D_00331518; extern int D_003311D8[]; if(D_0033151C)func_00116FB0(D_00331514);func_00129C90(D_0033136C);func_00110760((int)D_00331368);func_00110760((int)D_0033150C);for(unsigned i=0;i<D_00331508;i++){int p=D_003311D8[i];if(*(int*)(p+0x70))func_00116FB0(*(int*)(p+0x70));func_00133BB0(*(int*)(p+0xc));*(int*)(p+0xc)=0;func_00116FB0(p);}D_00331508=0;D_00331518=0;}
 
 #pragma optimize("y", on)
 void func_00124570(int *param_1, int param_2)
