@@ -105,6 +105,8 @@ struct MoveH {
 };
 inline void copy_vec3h(Vec3H *to, const Vec3H *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 
+inline void set_vec3h(Vec3H *to, float x, float y, float z) { to->x = x; to->y = y; to->z = z; }
+
 #pragma optimize("y", on)
 void func_00038900(HeroH *hero, HeroStateH *state)
 {
