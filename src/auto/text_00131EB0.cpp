@@ -232,48 +232,51 @@ static __declspec(noinline) void func_00132300(VertexStream *stream, unsigned in
   }
 }
 
-void func_00132350(S_132350_dst *a, S_132350_src *b)
+static inline void CopyStream(VertexStream *stream, unsigned int count, void *src)
 {
-    void* __stdcall func_0014E420(int*, int);
-    void func_00132280(int);
-    void func_00132300(int);
-    void func_00136440(void);
-    unsigned int flags = a->flags;
-    int n;
-    void *s;
-    if (flags & 0x40000) {
-        n = 4;
-    } else {
-        int *t = a->tbl;
-        int sz = t[3];
-        unsigned w = a->w;
-        void *d = func_0014E420(t, 0);
-        memcpy(d, b->f10, w * sz);
-        n = 1;
-    }
-#define CP(fl, fld) \
-    if ((flags & fl) && (s = b->fld) != 0) { \
-        int *t = a->tbl + n * 4; unsigned w = a->w; int sz = t[3]; \
-        void *d = func_0014E420(t, 0); \
-        memcpy(d, s, w * sz); n++; }
-    CP(1, f1c)
-    CP(2, f20)
-    CP(4, f24)
-    CP(8, f28)
-    if ((flags & 0x10) && b->f14) {
-        func_00132280(b->f14);
-        n++;
-    }
-    if ((flags & 0x100000) && b->f18) {
-        func_00132300(b->f18);
-        n++;
-    }
-    if ((flags & 0x20000) && (s = b->f30) != 0) {
-        int *t = a->tbl + n * 4; unsigned w = a->w; int sz = t[3];
-        void *d = func_0014E420(t, 0);
-        memcpy(d, s, w * sz);
-    }
-    func_00136440();
+  memcpy(func_0014E420(stream, 0), src, count * stream->stride);
+}
+
+/* fills the vertex streams the mesh's format has */
+static __declspec(noinline) void func_00132350(MeshBuffers *buffers, MeshData *mesh)
+{
+  void func_00136440(void);
+  unsigned int flags = buffers->flags;
+  int n;
+  if (flags & 0x40000) {
+    n = 4;
+  } else {
+    CopyStream(&buffers->streams[0], buffers->vertexCount, mesh->positions);
+    n = 1;
+  }
+  if ((flags & 1) && mesh->f1c) {
+    CopyStream(&buffers->streams[n], buffers->vertexCount, mesh->f1c);
+    n++;
+  }
+  if ((flags & 2) && mesh->f20) {
+    CopyStream(&buffers->streams[n], buffers->vertexCount, mesh->f20);
+    n++;
+  }
+  if ((flags & 4) && mesh->f24) {
+    CopyStream(&buffers->streams[n], buffers->vertexCount, mesh->f24);
+    n++;
+  }
+  if ((flags & 8) && mesh->f28) {
+    CopyStream(&buffers->streams[n], buffers->vertexCount, mesh->f28);
+    n++;
+  }
+  if ((flags & 0x10) && mesh->normals) {
+    func_00132280(&buffers->streams[n], buffers->vertexCount, mesh->normals);
+    n++;
+  }
+  if ((flags & 0x100000) && mesh->tangents) {
+    func_00132300(&buffers->streams[n], buffers->vertexCount, mesh->tangents);
+    n++;
+  }
+  if ((flags & 0x20000) && mesh->weights) {
+    CopyStream(&buffers->streams[n], buffers->vertexCount, mesh->weights);
+  }
+  func_00136440();
 }
 
 void *func_00116A90(int, int, int);
