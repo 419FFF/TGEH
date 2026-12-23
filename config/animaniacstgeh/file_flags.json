@@ -360,6 +360,9 @@
   "src/auto/text_000A0780.cpp": [
     "/Oy-"
   ],
+  "src/auto/text_000A42E0.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_000A6570.cpp": [
     "-/arch:SSE"
   ],
