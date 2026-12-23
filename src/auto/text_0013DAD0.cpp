@@ -30,8 +30,36 @@ static __declspec(noinline) void func_0013DBF0(char *dst, int m)
   }
 }
 
+struct TextureInfo
+{
+  unsigned char alpha;
+  unsigned int format;
+};
+
+struct RenderKey
+{
+  unsigned int flags;
+  unsigned int textureCount;
+  TextureInfo *textures[4];
+};
+
+static __declspec(noinline) int func_0013DCE0(RenderKey *key, unsigned int stage)
+{
+  if (stage < key->textureCount) {
+    TextureInfo *texture = key->textures[stage];
+    if (!texture)
+      return 1;
+    switch (texture->format) {
+    case 0: return texture->alpha ? 1 : 2;
+    case 1: case 4: return 4;
+    case 2: case 6: return 5;
+    case 3: case 5: return 3;
+    }
+    return 1;
+  }
+  return (key->flags & (1 << stage)) ? 1 : -1;
+}
 int func_0013DCE0(unsigned int a, unsigned int *p, unsigned int n);
-int __fastcall func_0013DCE0(unsigned int n, unsigned int *p) { if(n<p[1]) { unsigned char *s=(unsigned char*)p[n+2]; if(!s) return 1; switch(*(unsigned int*)(s+4)) { case 0: return (*s=='\0')+1; case 1: case 4: return 4; case 2: case 6: return 5; case 3: case 5: return 3; } return 1; } return ((1<<n)&*p) ? 1 : -1; }
 
 static __declspec(noinline) void func_0013DD50(char *dst, unsigned short bits)
 {
