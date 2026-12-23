@@ -5,6 +5,18 @@
 /* The sound system's state, private to its source file. */
 static undefined4 D_001E8878 = 8;
 
+/* The running sound threads, and the lock around them. */
+static volatile int threadCount;
+extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void *);
+extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
+struct SoundThread
+{
+  int handle, id, user, extra;
+  char unk10[0x80];
+  int unk90, unk94;
+  char unk98[0x80];
+};
+
 void _func_0013AD40(char *p, char *arg)
 {
   void _func_0011C3E0(void *);
