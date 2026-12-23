@@ -124,8 +124,8 @@ static __declspec(noinline) void func_000EDD30(float x0, float y0, float x1, flo
 struct ScreenRect {
   unsigned short x1, y1, x2, y2;
 };
-#define RX(v) (float)((v) - 0x140) + D_001D2800
-#define RY(v) (float)(double)(v)
+#define RX(v) (float)((v) - 0x140) + 320.0f
+#define RY(v) (float)(v)
 #define RECT_ARGS(r) RX((r).x1), RY((r).y1), RX((r).x2), RY((r).y2)
 #define RECT(a, b, c, d) RECT_ARGS(*(ScreenRect *)&a)
 /* an icon in one screen rectangle, dimmed until its flag is set */
