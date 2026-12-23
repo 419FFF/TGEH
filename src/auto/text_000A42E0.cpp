@@ -390,7 +390,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
                 trips.items[i].icon = trips.icons[remaining];
                 remaining = 0;
             } else {
-                if (i < _D_0031151D / 3) trips.items[i].icon = trips.icons[0];
+                if (i < _D_0031151D / (C == 11 ? 1 : 3)) trips.items[i].icon = trips.icons[0];
                 else trips.items[i].icon = -1;
             }
             if (trips.items[i].icon != -1) {
