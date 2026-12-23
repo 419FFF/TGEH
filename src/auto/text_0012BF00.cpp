@@ -866,7 +866,13 @@ static __forceinline void Row(XmModule *mod)
       chan->flags |= 3;
 #endif
     }
-    if (note->instrument)
+#ifdef AFTER
+    AFTER
+#endif
+#ifndef HASINST
+#define HASINST note->instrument
+#endif
+    if (HASINST)
     {
       func_0012BE70((int) chan, (int) smp);
     }
