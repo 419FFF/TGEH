@@ -467,8 +467,12 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
           else if (P == 17)
             chan->basePeriod = (int) &((XmRowList *) 0x1e00)[-chan->realNote * 8 - smp->finetune / 16];
         }
-        else
+        else if (P < 54)
           chan->basePeriod = XmAmigaPeriod(chan->realNote, smp->finetune);
+        else
+          period = XmAmigaPeriod(chan->realNote, smp->finetune);
+        if (P >= 54)
+          chan->basePeriod = period;
         if (!porta)
       {
         chan->period = chan->basePeriod;
