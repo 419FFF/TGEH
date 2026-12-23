@@ -267,7 +267,7 @@ static __declspec(noinline) void func_00132350(MeshBuffers *buffers, MeshData *m
     n++;
   }
   if ((flags & 0x20000) && mesh->weights) {
-    CopyStream(&buffers->streams[n], buffers->vertexCount, mesh->weights);
+    FillBuffer(&buffers->streams[n], mesh->weights, buffers->vertexCount, buffers->streams[n].stride);
   }
   func_00136440();
 }
