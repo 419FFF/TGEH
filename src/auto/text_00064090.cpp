@@ -389,8 +389,6 @@ void func_00064EA0(void) {
 
 void func_00064EB0(int param_1)
 {
-  extern int D_002F7720;
-  extern int D_002F7730;
   int func_00110300(...);
   extern char D_001D5590;
   void func_00110060(...);
@@ -402,12 +400,9 @@ void func_00064EB0(int param_1)
     static void reparent(int frame) { int func_00110420(...); func_00110420(**(int **)(frame + 0x2c), frame); }
   };
   if (param_1 != 0) {
-    int frame = *(int *)(param_1 + 0x2c);
     D_002F7720 = param_1;
-    int saved = func_00110300(frame, &D_001D5590, 0x18);
-    int frame2 = *(int *)(param_1 + 0x2c);
-    D_002F7730 = saved;
-    func_00110060(frame2, &D_002F76B0);
+    D_002F7730 = func_00110300(*(int *)(param_1 + 0x2c), &D_001D5590, 0x18);
+    func_00110060(*(int *)(param_1 + 0x2c), &D_002F76B0);
     Local::reparent(*(int *)(D_002F7720 + 0x2c));
     func_00110480(D_002F7718, *(int *)(D_002F7720 + 0x2c), 8);
     func_00110330(*(int *)(D_002F7720 + 0x2c), 0);
