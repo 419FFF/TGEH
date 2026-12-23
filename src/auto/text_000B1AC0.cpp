@@ -150,10 +150,10 @@ int func_0013E469(char*, const char*, ...);
     }
 
 /* The states' own locals. */
-#define UNIT_LOCALS void* buf; unsigned int t; int text[2];
+#define UNIT_LOCALS int crc; void* buf; unsigned int t; int text[2];
 #define DECL_T
 #define DECL_BUF
-#define DECL_OUT int out;
+#define DECL_OUT int& out = crc;
 #define DECL_TEXT int& out = text[0];
 
 /* The next state for each error. */
@@ -184,8 +184,7 @@ int func_000B1AC0(int arg)
     while (D_00313D8C == 2) {
         D_00313D8C = func_00136F80(0, b);
     }
-    unsigned int state = D_00313DAC;
-    switch (state) {
+    switch ((unsigned int)D_00313DAC) {
 #include "unit_states.h"
     }
     return D_00313DAC;
