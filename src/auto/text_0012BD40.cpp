@@ -139,6 +139,11 @@ static inline int XmAmigaPeriod(int note, int finetune)
   return period;
 }
 
+static inline int XmLinearPeriod(int note, int finetune)
+{
+  return 0x1e00 - note * 64 - finetune / 2;
+}
+
 /* The period of a note: linear, or from the Amiga table with the finetune interpolated. */
 static __forceinline int XmPeriod(unsigned char flags, unsigned char note, const XmSample *sample)
 {
