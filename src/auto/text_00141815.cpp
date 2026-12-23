@@ -226,7 +226,6 @@ static __declspec(noinline) void func_0014235E(unsigned char *self, int off, int
     func_00142A90();
   }
 }
-#define BUILD_CATCH_OBJECT(rec, rn, hdr, conv) func_0014235E((unsigned char *)(conv), (int)(rn), rec, hdr)
 #pragma optimize("", on)
 int _func_001424CE(void) { return 1; }
 #pragma optimize("s", on)
