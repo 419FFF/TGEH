@@ -17,57 +17,46 @@ void func_000C35B0(void)
   extern char D_001D9C38[];
   extern char D_001D9C28;
   extern int D_00316058[];
-  extern PlasmaSource D_00315190[], D_00315450[];
+  extern PlasmaSource D_00315190[];
   int func_0011E840(...);
   int func_00110480(...);
   int func_00131310(void);
   int desc[0x3d];
-  PlasmaSource *src;
-  int *p;
   PlasmaVertex *v;
-  int i;
+  int i, j;
 
   if (!D_00316098) {
     memset(desc, 0, sizeof(desc));
     desc[0x3a] = 0;
     desc[0x39] = 12;
     memcpy(desc, D_001D9C38, 25);
-    p = D_00316058;
-    src = D_00315190;
-    do {
-      *p = func_0011E840(&D_001D9C28, desc);
-      *(int *)(*p + 0xf4) = 2;
-      *(int *)(*p + 0xf8) = 2;
-      *(int *)(*p + 0x11c) = 1;
-      *(int *)(*p + 0x120) = 1;
-      *(int *)(*p + 0x10c) = 3;
-      func_00110480(src->obj[11], *p, 8);
-      v = *(PlasmaVertex **)(*p + 0x14c);
-      i = 0;
-      do {
-        float k = (float)((double)i * 0.0833333358f);
-        float size;
-        *(int *)&v->x = 0;
-        *(int *)&v->y = 0xc4c80000;
-        *(int *)&v->normal[0] = 0;
-        *(int *)&v->normal[1] = 0;
-        *(int *)&v->normal[2] = 0x3f800000;
-        *(int *)&v->normal[3] = 0x3f800000;
-        size = (float)(300.0f - (double)k * 250.0f);
-        v->width = size;
-        v->height = size;
-        v->z = (float)((double)k * 2500.0f - 300.0f);
+    for (j = 0; j < 16; j++) {
+      D_00316058[j] = func_0011E840(&D_001D9C28, desc);
+      *(int *)(D_00316058[j] + 0xf4) = 2;
+      *(int *)(D_00316058[j] + 0xf8) = 2;
+      *(int *)(D_00316058[j] + 0x11c) = 1;
+      *(int *)(D_00316058[j] + 0x120) = 1;
+      *(int *)(D_00316058[j] + 0x10c) = 3;
+      func_00110480(D_00315190[j].obj[11], D_00316058[j], 8);
+      v = *(PlasmaVertex **)(D_00316058[j] + 0x14c);
+      for (i = 0; i < 12; i++, v++) {
+        float k;
+        v->x = 0.0f;
+        v->y = -1600.0f;
+        v->normal[0] = 0.0f;
+        v->normal[1] = 0.0f;
+        v->normal[2] = 1.0f;
+        v->normal[3] = 1.0f;
+        k = i * 0.0833333358f;
+        v->height = v->width = 300.0f - k * 250.0f;
+        v->z = k * 2500.0f - 300.0f;
         v->frame = func_00131310() & 0x1f;
-        v->r = 0xff - (char)((double)k * 255.0f);
-        v->g = 0x7a - (char)((double)k * 122.0f);
-        v->b = 0x5e - (char)((double)k * 94.0f);
-        i++;
+        v->r = 0xff - (char)(k * 255.0f);
+        v->g = 0x7a - (char)(k * 122.0f);
+        v->b = 0x5e - (char)(k * 94.0f);
         v->a = 0xff;
-        v++;
-      } while (i < 12);
-      src++;
-      p++;
-    } while ((int)src < (int)D_00315450);
+      }
+    }
     D_00316098 = 1;
   }
 }
