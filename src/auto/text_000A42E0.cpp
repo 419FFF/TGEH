@@ -354,70 +354,10 @@ extern HudPieceCount __D_0031151C;
 static inline void spin_floats(float *p) {
     func_0012FE20(p + 8, 0, p[24] * TWO_PI, 0);
 }
-static inline float *spin_result(float *mtx, float angle) {
-    func_0012FE20(mtx, 0, angle * TWO_PI, 0);
-    return mtx;
-}
-template <int X> static __forceinline void spin_x(HudIcon *icon) {
-    spin_floats(&icon->x);
-}
 #define COUNTER counters.items[i]
 /* One vertex of an immediate-mode primitive. */
 #define WEDGE_VERTEX(vx, vy) { float z = D_001E4654; func_00137A20(); D_00332738 = vx; D_0033273C = vy; D_00332740 = z; func_00137A70(color); }
-#define OPT(shift) ((N >> (shift)) & 3)
-#define TS (*(OPT(10) == 1 ? &D_00312480 : &trips.state))
-#define HUD_IDLE3 (TS == 0 && __D_003116A0.state == 0 && __D_00311B30.state == 0 && __D_00312610.state == 0 \
-    && __D_00311E60.state == 0 && __D_00311D30.state == 0 && __D_003115F0.state == 0 && __D_00311F00.state == 0 \
-    && __D_003126C0.state == 0 && __D_00311B30.complete == 0)
-#define HUD_IDLE2 (D_00312480 == 0 && __D_003116A0.state == 0 && __D_00311B30.state == 0 && __D_00312610.state == 0 \
-    && __D_00311E60.state == 0 && __D_00311D30.state == 0 && __D_003115F0.state == 0 && __D_00311F00.state == 0 \
-    && __D_003126C0.state == 0 && __D_00311B30.complete == 0)
 
-struct HudVertex { float x, y, z; };
-template <int T> static __forceinline void vertex_t(float x, float y, float *color) {
-    if (T == 0) {
-        float z = D_001E4654;
-        func_00137A20();
-        D_00332738 = x;
-        D_0033273C = y;
-        D_00332740 = z;
-    } else if (T == 1) {
-        func_00137A20();
-        D_00332738 = x;
-        D_0033273C = y;
-        D_00332740 = D_001E4654;
-    } else if (T == 2) {
-        HudVertex v;
-        v.x = x;
-        v.y = y;
-        v.z = D_001E4654;
-        func_00137A20();
-        D_00332738 = v.x;
-        D_0033273C = v.y;
-        D_00332740 = v.z;
-    } else if (T == 3) {
-        int z = *(int *)&D_001E4654;
-        func_00137A20();
-        D_00332738 = x;
-        D_0033273C = y;
-        *(int *)&D_00332740 = z;
-    } else if (T == 4) {
-        volatile float z = D_001E4654;
-        func_00137A20();
-        D_00332738 = x;
-        D_0033273C = y;
-        D_00332740 = z;
-    } else if (T == 5) {
-        float z[1];
-        z[0] = D_001E4654;
-        func_00137A20();
-        D_00332738 = x;
-        D_0033273C = y;
-        D_00332740 = z[0];
-    }
-    func_00137A70(color);
-}
-#define CUT(k) 0
 void _func_000A42E0(int param_1) {
     float dt;
     int frame[21];
