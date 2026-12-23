@@ -428,9 +428,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
             else
                 f = s->homeAngle;
             turn = func_00012070(s->angle, f);
-            if (skip & 4096)
-                ;
-            else if (turn > 0.1f)
+            if (turn > 0.1f)
                 s->angle += 0.1f;
             else if (turn < -0.1f)
                 s->angle -= 0.1f;
