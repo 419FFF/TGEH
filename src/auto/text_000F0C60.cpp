@@ -124,6 +124,17 @@ static __declspec(noinline) void func_000EDD30(float x0, float y0, float x1, flo
 #define RX(v) ((float)((long double)((v) - 0x140) * 1.0 + D_001D2800))
 #define RY(v) ((float)((long double)(v) * 1.0 + 0.0))
 #define RECT(a, b, c, d) RX(a), RY(b), RX(c), RY(d)
+/* an icon in one screen rectangle, dimmed until its flag is set */
+#define DRAW_ICON(a, b, c, d) func_000EDBC0(RECT(a, b, c, d), 0, id)
+#define DRAW_ICON_IF(flag, a, b, c, d) \
+  if (flag) func_000EDBC0(RECT(a, b, c, d), 0, id); \
+  else func_000EDBC0(RECT(a, b, c, d), 1, id)
+/* the same for the bonus screen, where the icon just won pulses */
+#define DRAW_BONUS_ICON(flag, a, b, c, d) \
+  if (D_00324694 == 14 && D_003246EC == id) func_000EDD30(RECT(a, b, c, d), id); \
+  else DRAW_ICON_IF(func_0009F820() & (flag), a, b, c, d)
+#define DRAW_TITLE(scale, text) \
+  func_000EDAE0(RECT(D_001E5CA0, D_001E5CA2, D_001E5CA4, D_001E5CA6), scale, get_localized_string(text))
 
 #pragma optimize("y", on)
 void func_000F0C60(void)
