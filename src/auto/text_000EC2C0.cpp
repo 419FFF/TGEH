@@ -36,22 +36,19 @@ void func_000EC3C0(int param_1,int *param_2)
  *(float *)(param_1+0x68)=func_0013E9E0(param_2[2]);
 }
 
-void func_000EC400(int *out,char **in)
+extern "C" unsigned int strlen(const char *);
+void func_000EC400(int *out, char **in)
 {
- int func_001053E0(...); extern int D_00324588;
- char *s=*in; char *last=s; int index=0; int len=0; char c;
- char *p=s;
- do { c=*p; ++p; } while(c);
- len=(int)(p-(s+1));
- if(len>0) {
-   do {
-     c=s[index];
-     if(c==':'||c=='/'||c=='\\') last=s+index+1;
-     ++index;
-     p=s; do { c=*p; ++p; } while(c);
-   } while(index < (int)(p-(s+1)));
- }
- *out=func_001053E0(D_00324588,last);
+  int func_001053E0(...);
+  extern int D_00324588;
+  int i;
+  char *name = *in;
+
+  for (i = 0; i < (int)strlen(*in); i++) {
+    if ((*in)[i] == ':' || (*in)[i] == '/' || (*in)[i] == '\\')
+      name = &(*in)[i + 1];
+  }
+  *out = func_001053E0(D_00324588, name);
 }
 
 void func_000EC470(int param_1,int *param_2)
