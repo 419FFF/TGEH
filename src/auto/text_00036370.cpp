@@ -157,7 +157,7 @@ void func_00036370(int object, int* state)
     func_00011CB0(state + 4, work.current);
     if (work.query.flags & 0x20) {
         if (state[199] == 2)
-            *(float*)&work.previous[13] += _D_001E461C * D_001D35F8;
+            *(float*)&work.previous[13] += _D_001E461C * 50.0f;
         func_00011CB0(state + 4, work.previous);
         *(float*)(state + 0xd6) = saved.pitch;
         *(float*)(state + 0xd7) = saved.yaw;
