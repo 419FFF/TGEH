@@ -1,3 +1,19 @@
+#ifdef BASE4
+#define BASE2
+#ifndef LOCALS
+#define LOCALS DropTris tris;
+#endif
+#define CASE0DECL DropMatrix m, playerMatrix; DropVec4 a, b;
+#ifndef RAYDECL
+#define RAYDECL DropMatrix m; DropVec4 v; ALIGNED DropVec4 rayFrom; ALIGNED DropVec4 rayTo;
+#endif
+#ifndef LOCALS2
+#define LOCALS2 DropMatrix m; DropVec4 v; DropVec4 offset; DropMatrix swing; DropVec3 up; ALIGNED DropVec4 axis; DropVec4 a;
+#endif
+#define CASE3DECL DropMatrix m;
+#define CASE4DECL DropMatrix m; DropVec4 v; int cell[2];
+#define CELLDECL2 int cell[2];
+#endif
 #ifdef BASE3
 #define BASE2
 #define LOCALS DropTris tris; DropVec4 v; int cell[2];
