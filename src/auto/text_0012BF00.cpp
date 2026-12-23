@@ -1596,9 +1596,9 @@ static __forceinline void Row(XmModule *mod)
 
         case 13:
           chan->volume = oldVolume;
-          chan->period = oldPeriod;
           chan->pan = oldPan;
           chan->flags &= 0xf0;
+          chan->period = oldPeriod;
           break;
 
         case 14:
