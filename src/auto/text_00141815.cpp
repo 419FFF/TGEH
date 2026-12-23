@@ -168,17 +168,6 @@ static __declspec(noinline) int _func_001421B7(int *pExcept, int *pRN, int conte
   return continuation;
 }
 
-#pragma optimize("s", on)
-static __declspec(noinline) int AdjustPointer(int obj, const int *pmd)
-{
-    int result = obj + pmd[0];
-    if (pmd[1] >= 0) {
-        int offset = pmd[1];
-        result += *(int *)(*(int *)(offset + obj) + pmd[2]) + offset;
-    }
-    return result;
-}
-#pragma optimize("", on)
 
 int func_00145DDC(...);
 int func_00145DF7(...);
@@ -192,6 +181,7 @@ void func_00142A90(void);
 #define BUILD_CATCH_OBJECT(rec, rn, catch_, conv) func_0014235E((unsigned char *)(conv), (int)(rn), rec, catch_)
 static __declspec(noinline) void func_0014235E(int *obj, int off, int *hdr, unsigned char *self)
 {
+  extern __declspec(noreturn) void _func_00142A90(void);
   int *dst = (int *)off;
   if (hdr[1] == 0 || *(char *)(hdr[1] + 8) == 0) return;
   if (hdr[2] == 0 && !(hdr[0] & 0x80000000)) return;
@@ -201,27 +191,27 @@ static __declspec(noinline) void func_0014235E(int *obj, int off, int *hdr, unsi
     if (hdr[0] & 8) {
       if (func_00145DDC(obj[6], 1) && func_00145DF7(dst, 1)) {
         *dst = obj[6];
-        *dst = AdjustPointer(*dst, (int *)(self + 8));
+        *dst = _func_00142198(*dst, (int *)(self + 8));
       } else func_00142ACC();
     } else if (self[0] & 1) {
       if (func_00145DDC(obj[6], 1) && func_00145DF7(dst, 1)) {
         func_0013EB10(dst, obj[6], *(int *)(self + 0x14));
-        if (*(int *)(self + 0x14) == 4 && *dst) *dst = AdjustPointer(*dst, (int *)(self + 8));
+        if (*(int *)(self + 0x14) == 4 && *dst) *dst = _func_00142198(*dst, (int *)(self + 8));
       } else func_00142ACC();
     } else if (*(int *)(self + 0x18) == 0) {
       if (func_00145DDC(obj[6], 1) && func_00145DF7(dst, 1))
-        func_0013EB10(dst, AdjustPointer(obj[6], (int *)(self + 8)), *(int *)(self + 0x14));
+        func_0013EB10(dst, _func_00142198(obj[6], (int *)(self + 8)), *(int *)(self + 0x14));
       else func_00142ACC();
     } else {
       if (func_00145DDC(obj[6], 1) && func_00145DF7(dst, 1) && func_00145E12(*(int *)(self + 0x18))) {
         if (self[0] & 4)
-          ((void (__stdcall *)(int *, int, int, int))func_0013F5D2)(dst, *(int *)(self + 0x18), AdjustPointer(obj[6], (int *)(self + 8)), 1);
+          ((void (__stdcall *)(int *, int, int, int))func_0013F5D2)(dst, *(int *)(self + 0x18), _func_00142198(obj[6], (int *)(self + 8)), 1);
         else
-          ((void (__stdcall *)(int *, int, int))func_0013F5D2)(dst, *(int *)(self + 0x18), AdjustPointer(obj[6], (int *)(self + 8)));
+          ((void (__stdcall *)(int *, int, int))func_0013F5D2)(dst, *(int *)(self + 0x18), _func_00142198(obj[6], (int *)(self + 8)));
       } else func_00142ACC();
     }
   } __except (1) {
-    func_00142A90();
+    _func_00142A90();
   }
 }
 #pragma optimize("", on)
