@@ -282,7 +282,7 @@
                           }
                       } else {
                           memset(SAVE_SLOT(D_00313BA8), 0, 0x106c);
-                          r = func_00138BD0(buf, D_00313BAC, 0x3144);
+                                                    r = func_00138BD0(file, D_00313BAC, 0x3144);
                           if (r != 0) {
                               UNIT_ERROR(r)
                           } else {
@@ -294,8 +294,8 @@
                               D_00313DAC = 0x12;
                           }
                       }
-                }
-                func_00138D60(buf);
+                  }
+                  func_00138D60(file);
             }
         }
         CLOSE_UNIT(obj, r, t, 0x1f4)
