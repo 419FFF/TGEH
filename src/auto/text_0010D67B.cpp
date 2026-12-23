@@ -100,6 +100,56 @@ void __stdcall func_0010D3D1(Heap *heap, HeapFreeEntry *block, unsigned long fre
     } \
     InsertTailList(_NEXT, &(block)->FreeList); \
 }
+#define InsertFreeBlock(heap, block, size) { \
+    if ((size) < 0x80) { \
+        InsertDedicatedFreeBlock(heap, block, size); \
+    } else { \
+        InsertNonDedicatedFreeBlock(heap, block, size); \
+    } \
+}
+#define ClearFreeListBit(heap, block) { \
+    unsigned long _Index_; \
+    unsigned long _Bit_; \
+    _Index_ = (block)->Size >> 3; \
+    _Bit_ = 1 << ((block)->Size & 7); \
+    (heap)->FreeListsInUseBytes[_Index_] ^= _Bit_; \
+}
+#define RemoveDedicatedFreeBlock(heap, block) { \
+    HeapList *_EX_Blink; \
+    HeapList *_EX_Flink; \
+    _EX_Flink = (block)->FreeList.Flink; \
+    _EX_Blink = (block)->FreeList.Blink; \
+    _EX_Blink->Flink = _EX_Flink; \
+    _EX_Flink->Blink = _EX_Blink; \
+    if (_EX_Flink == _EX_Blink) { \
+        ClearFreeListBit(heap, block); \
+    } \
+}
+#define RemoveFreeBlock(heap, block) { \
+    HeapList *_EX_Blink; \
+    HeapList *_EX_Flink; \
+    _EX_Flink = (block)->FreeList.Flink; \
+    _EX_Blink = (block)->FreeList.Blink; \
+    _EX_Blink->Flink = _EX_Flink; \
+    _EX_Flink->Blink = _EX_Blink; \
+    if (_EX_Flink == _EX_Blink && (block)->Size < 0x80) { \
+        ClearFreeListBit(heap, block); \
+    } \
+}
+struct HeapExceptionRecord {
+    unsigned long ExceptionCode;
+    unsigned long ExceptionFlags;
+    HeapExceptionRecord *ExceptionRecord;
+    void *ExceptionAddress;
+    unsigned long NumberParameters;
+    unsigned long ExceptionInformation[15];
+};
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+extern "C" __declspec(dllimport) long __stdcall NtAllocateVirtualMemory(void **base, unsigned long zeroBits, unsigned long *size, unsigned long type, unsigned long protect);
+extern "C" __declspec(dllimport) void __stdcall RtlRaiseException(HeapExceptionRecord *);
+signed char __fastcall func_0010EC50(unsigned long bits);
+HeapFreeEntry * __stdcall func_0010D24A(Heap *heap, unsigned long size);
 
 #pragma optimize("g",off)
 #pragma optimize("y",off)
