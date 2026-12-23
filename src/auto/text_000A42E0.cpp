@@ -470,9 +470,10 @@ static __forceinline void hud_draw(int param_1) {
         break;
     }
     if (pieces.state) {
+        const float step = dt * (1.0f / 3.0f);
         for (unsigned i = 0; i<4; ++i) {
             pieces.items[i].icon = pieces.icons[i];
-            pieces.items[i].angle += dt * (1.0f / 3.0f);
+            pieces.items[i].angle += step;
             if (pieces.items[i].angle > _D_001D27B0) pieces.items[i].angle -= _D_001D27B0;
             if (pieces.states[i] > 0) {
                 spin_floats(&pieces.items[i].x);
