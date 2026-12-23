@@ -114,10 +114,10 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
   int i;
 
   if (p->c340) {
-    p->f350 = D_001E461C * 1000.0f + p->f350;
+    p->f350 += D_001E461C * 1000.0f;
     if (p->f350 > 1000.0f) p->f350 = 1000.0f;
     vec3_scale(&p->v354, &p->v344, D_001E461C * p->f350);
-    p->f3a0 = D_001E461C + p->f3a0;
+    p->f3a0 += D_001E461C;
     if (p->f3a0 > p->f3a4) {
       p->s0 = 2;
       func_00011CB0(p->m10, p->m360);
@@ -137,10 +137,10 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
   }
 
   if (D_002EEC00 != 4 && D_002EEC00 != 2 && D_002EEC00 != 3) {
-    p->f328 = D_001E461C + p->f328;
+    p->f328 += D_001E461C;
     switch (p->i324) {
     case 0:
-      p->f3b0 = D_001E461C + p->f3b0;
+      p->f3b0 += D_001E461C;
       if (p->f3b0 > 5.0f && (func_0009F820() & 0x80)) {
         __declspec(align(16)) char name[64];
         float axis[3];
@@ -169,9 +169,9 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
       if (p->f9c < 0.0f) {
         float lift = p->f9c * p->f9c * 0.0004f;
         if (lift > 2000.0f) lift = 2000.0f;
-        p->f9c = lift + p->f9c;
+        p->f9c = lift + p->f9c + 20.0f;
       } else if (p->f9c < 4000.0f) {
-        p->f9c = p->f9c + 20.0f;
+        p->f9c += 20.0f;
       }
       break;
     case 1:
