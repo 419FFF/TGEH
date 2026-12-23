@@ -26,7 +26,65 @@ void func_0004CBF0(int param_1)
   *(int *)(param_1 + 0x110) = 2;
 }
 
-void func_0004CC00(int p){int func_0009A8A0(...);int func_001100A0(...);int func_0012F120(...);int func_001105E0(...);extern float D_001D314C,D_001D27B8,D_001D27B0;float a[19];int*q=(int*)a;longdouble r;if(*(int*)(p+0x110)==2){*(int*)(p+0x110)=0;r=func_0009A8A0();a[0]=(float)(r+r);func_001100A0(*(int*)(p+0x2c),q);*(int*)(p+0x118)=*(int*)(q[0]+0x30);*(int*)(p+0x11c)=*(int*)(q[0]+0x34);*(int*)(p+0x120)=*(int*)(q[0]+0x38);func_0012F120(q+1);q[5]=*(int*)(p+0x118);q[6]=*(int*)(p+0x11c);q[7]=*(int*)(p+0x120);q[1]=0x3f800000;q[10]=0;q[13]=0x3f800000;func_001105E0(*(int*)(p+0x2c),q+1,0);}switch(*(int*)(p+0x110)){case 0:r=*(float*)(p+0x114)-D_001D314C;*(float*)(p+0x114)=(float)r;if(r<D_001D27B8){*(int*)(p+0x110)=1;*(float*)(p+0x114)=0;}break;case 1:r=*(float*)(p+0x114)+D_001D314C;*(float*)(p+0x114)=(float)r;func_0012F120(q+1);q[5]=*(int*)(p+0x118);q[6]=*(int*)(p+0x11c);q[12]=*(int*)(p+0x114);q[7]=*(int*)(p+0x120);q[1]=0x3f800000;q[13]=0x3f800000;func_001105E0(*(int*)(p+0x2c),q+1,0);if(D_001D27B0<*(float*)(p+0x114)){*(int*)(p+0x110)=0;r=func_0009A8A0();*(float*)(p+0x114)=(float)(r+D_001D27B0);func_0012F120(q+1);q[5]=*(int*)(p+0x118);q[6]=*(int*)(p+0x11c);q[7]=*(int*)(p+0x120);q[1]=0x3f800000;q[10]=0;q[13]=0x3f800000;func_001105E0(*(int*)(p+0x2c),q+1,0);}}}
+void func_0004CC00(int p)
+{
+    extern float _func_0009A8A0(void);
+    extern void _func_001100A0(int, void *);
+    extern void _func_0012F120(void *);
+    extern void _func_001105E0(int, void *, int);
+    float *obj;
+    __declspec(align(16)) float m[16];
+    float *f = (float *)(p + 0x110);
+
+    if (*(int *)f == 2) {
+        *(int *)f = 0;
+        f[1] = _func_0009A8A0() * 2.0f;
+        _func_001100A0(*(int *)(p + 0x2c), &obj);
+        f[2] = obj[12];
+        f[3] = obj[13];
+        f[4] = obj[14];
+        _func_0012F120(m);
+        m[0] = 1.0f;
+        m[5] = 0.0f;
+        m[10] = 1.0f;
+        m[12] = f[2];
+        m[13] = f[3];
+        m[14] = f[4];
+        _func_001105E0(*(int *)(p + 0x2c), m, 0);
+    }
+    switch (*(int *)f) {
+    case 0:
+        f[1] -= 0.01f;
+        if (f[1] < 0.0f) {
+            *(int *)f = 1;
+            f[1] = 0.0f;
+        }
+        break;
+    case 1:
+        f[1] += 0.01f;
+        _func_0012F120(m);
+        m[0] = 1.0f;
+        m[5] = f[1];
+        m[10] = 1.0f;
+        m[12] = f[2];
+        m[13] = f[3];
+        m[14] = f[4];
+        _func_001105E0(*(int *)(p + 0x2c), m, 0);
+        if (f[1] > 1.0f) {
+            *(int *)f = 0;
+            f[1] = _func_0009A8A0() + 1.0f;
+            _func_0012F120(m);
+            m[0] = 1.0f;
+            m[5] = 0.0f;
+            m[10] = 1.0f;
+            m[12] = f[2];
+            m[13] = f[3];
+            m[14] = f[4];
+            _func_001105E0(*(int *)(p + 0x2c), m, 0);
+        }
+        break;
+    }
+}
 
 void func_0004CDF0(int p) { extern float func_00131760(void); float *f=(float*)(p+0x110); *f=func_00131760()*3.0f+2.0f; *(int*)(f+1)=2; }
 
