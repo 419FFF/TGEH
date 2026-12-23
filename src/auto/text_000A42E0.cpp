@@ -1017,21 +1017,8 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
             if (BIT(14)) {
 #define HUD_VERTEX(x, y) { float z = D_001E4654; func_00137A20(); D_00332738 = x; D_0033273C = y; D_00332740 = z; func_00137A70(color); }
                 if (CUT(15)) continue;
-                if (BIT(27)) {
-                    float z = D_001E4654;
-                    func_00137A20();
-                    *(volatile float *)&D_00332738 = 0;
-                    *(volatile float *)&D_0033273C = 0;
-                    D_00332740 = z;
-                    func_00137A70(color);
-                } else if (BIT(29)) {
-                    float z = D_001E4654;
-                    func_00137A20();
-                    *(int *)&D_00332738 = 0;
-                    *(int *)&D_0033273C = 0;
-                    D_00332740 = z;
-                    func_00137A70(color);
-                } else
+#undef HUD_VERTEX
+#define HUD_VERTEX(vx, vy) vertex_t<((N >> 27) & 15)>(vx, vy, color);
                 HUD_VERTEX(0, 0)
                 if (CUT(13)) continue;
                 angle = BIT(1) ? (float)i * 6.0f * D_001D2A10 : BIT(6) ? (float)i * 6.0f * 0.0174532924f : BIT(15) ? step * 6.0f * 0.0174532924f : step * 6.0f * D_001D2A10;
