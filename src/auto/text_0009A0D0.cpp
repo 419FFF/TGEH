@@ -80,7 +80,6 @@ void func_0009A1E0(void)
 void func_0009A460(void)
 {
   extern int D_00307DD0, D_00313B60, D_00324AFC, D_00307F08;
-  extern float D_001D5728, D_001D2B64, D_001D2CEC, D_001D7298;
   int func_001100A0(...);
   int vec3_sub(...);
   float func_0012EB70(...);
@@ -115,13 +114,13 @@ void func_0009A460(void)
         size = *(float *)(obj + 0x34) / vec3_length(delta);
         if (func_0012E9D0(delta) >= 9000000.0f)
           *(unsigned short *)(obj + 0x10) |= 0x20;
-        if (size * D_001D5728 > D_001D2B64)
+        if (size * 480.0f > 5.0f)
           continue;
       } else {
         dist = func_0012E9D0(delta);
-        if (dist >= D_001D2CEC)
+        if (dist >= 250000.0f)
           *(unsigned short *)(obj + 0x10) |= 0x20;
-        if (dist < D_001D7298)
+        if (dist < 2250000.0f)
           continue;
       }
       func_00110330(*(int *)(obj + 0x2c), 0);
