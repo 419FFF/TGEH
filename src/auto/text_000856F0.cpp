@@ -7,6 +7,8 @@ static int D_002FDDB0,D_002FDDB4,D_002FDD9C,D_002FDD98;
 extern int D_002FDDAC,D_0030809C;
 extern unsigned int D_001E4618;
 extern float D_001D27B8,D_001D290C,D_001D27B0,D_001D65B0,D_001D27EC,D_001D2808,D_001D27D4;
+struct TrailParticle { char unk0[0x20]; float alive; char unk24[0xc]; float velocity[3]; char unk3C[0x1c]; };
+static __forceinline float FrameTime(void) { return 1.0f / D_001E4618; }
 struct S856F0 { int unk0; float *a; int unk8; int *b; int unk10; int *c; int unk18; int *d; int unk20; int *e; };
 
 void _func_000856F0(int *param_1, undefined4 param_2)
@@ -158,48 +160,34 @@ offset=0;do{
 
 void func_00085BF0(int p)
 {
- float func_00131760(void); int func_00110420(...); int func_00110480(...);
- **(int **)(*(int *)(*(int *)(p+0x50)+0x2c)+4)=*(int *)D_002FDDB0;
- ((int *)*(int *)(*(int *)(*(int *)(p+0x50)+0x2c)+4))[1]=((int *)D_002FDDB0)[1];
- ((int *)*(int *)(*(int *)(*(int *)(p+0x50)+0x2c)+4))[2]=((int *)D_002FDDB0)[2];
- if(D_002FDD9C) {
- int count=*(int *)(p+0x15c),i=0;
- for(;i<count;++i) {
- if(*(float *)(*(int *)(p+0x160)+i*0x58+0x20)!=D_001D27B8) break;
- }
+    float func_00131760(void);
+    int func_00110420(...);
+    int func_00110480(...);
+    int i;
 
- if(i==count) {
- D_002FDD9C=0;D_002FDD98=0;
- func_00110420(*(int *)(D_002FDDAC+0xe0),D_002FDDA0);
- func_00110480(D_0030809C,D_002FDDA0,8);
- }
- }
- int i=0;
-
- if(*(int *)(p+0x15c)>0) {
- int offset=0;
- do {
- longdouble time=(longdouble)(int)D_001E4618;
- float *a=(float *)(*(int *)(p+0x160)+offset+0x34);
- if((int)D_001E4618<0) time+=D_001D290C;
- time=D_001D27B0/time;
- time=time*D_001D65B0;
- *a=*a-time;
- offset+=0x58;++i;
- }while(i<*(int *)(p+0x15c));
- }
- int off=0;
- do {
- longdouble r=func_00131760();
- *(float *)(*(int *)(*(int *)(*(int *)(p+0x50)+0x2c)+12)+off)=
- (longdouble)*(float *)D_002FDDB4*D_001D27D4+(r-D_001D27EC)*D_001D2808;
- r=func_00131760();
- *(float *)(*(int *)(*(int *)(*(int *)(p+0x50)+0x2c)+12)+off+4)=
- (longdouble)((float *)D_002FDDB4)[1]*D_001D27D4+(r-D_001D27EC)*D_001D2808;
- r=func_00131760();off+=12;
- *(float *)(*(int *)(*(int *)(*(int *)(p+0x50)+0x2c)+12)+off-4)=
- (longdouble)((float *)D_002FDDB4)[2]*D_001D27D4+(r-D_001D27EC)*D_001D2808;
- }while(off<180);
+    (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[0] = ((float *)D_002FDDB0)[0];
+    (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[1] = ((float *)D_002FDDB0)[1];
+    (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 4))[2] = ((float *)D_002FDDB0)[2];
+    if (D_002FDD9C) {
+        for (i = 0; i < *(int *)(p + 0x15c); i++) {
+            if (*(float *)(*(int *)(p + 0x160) + i * 0x58 + 0x20) != 0.0f)
+                break;
+        }
+        if (i == *(int *)(p + 0x15c)) {
+            D_002FDD9C = 0;
+            D_002FDD98 = 0;
+            func_00110420(*(int *)(D_002FDDAC + 0xe0), D_002FDDA0);
+            func_00110480(D_0030809C, D_002FDDA0, 8);
+        }
+    }
+    for (i = 0; i < *(int *)(p + 0x15c); i++) {
+        *(float *)(*(int *)(p + 0x160) + i * 0x58 + 0x34) -= 1.0f / D_001E4618 * 980.0f;
+    }
+    for (i = 0; i < 15; i++) {
+        (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 0xc))[i * 3] = (func_00131760() - 0.5f) * 3.0f + ((float *)D_002FDDB4)[0] * 6.0f;
+        (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 0xc))[i * 3 + 1] = (func_00131760() - 0.5f) * 3.0f + ((float *)D_002FDDB4)[1] * 6.0f;
+        (*(float **)(*(int *)(*(int *)(p + 0x50) + 0x2c) + 0xc))[i * 3 + 2] = (func_00131760() - 0.5f) * 3.0f + ((float *)D_002FDDB4)[2] * 6.0f;
+    }
 }
 
 void func_00085E20(void) {
