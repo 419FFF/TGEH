@@ -121,8 +121,8 @@ static __declspec(noinline) void func_000EDD30(float x0, float y0, float x1, flo
 }
 
 /* a screen rectangle from the layout table: x is centred on 320 */
-#define RX(v) (((v) - 320) * 1.0f + 320.0f)
-#define RY(v) ((v) * 1.0f)
+#define RX(v) ((float)((long double)((v) - 0x140) + D_001D2800))
+#define RY(v) ((float)((long double)(v) + 0.0))
 #define RECT(a, b, c, d) RX(a), RY(b), RX(c), RY(d)
 
 #pragma optimize("y", on)
