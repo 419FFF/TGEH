@@ -332,6 +332,8 @@ static __forceinline bool hud_idle() {
     return HUD_IDLE && !_func_000A6690();
 }
 
+static __forceinline void from_int(float &f, unsigned i) { f = i; }
+static __forceinline float percent_of(const float &f) { return f * (5.0f / 3.0f); }
 static __forceinline int hud_busy() {
     if (trips.state) return 1;
     if (counters.state) return 1;
