@@ -284,8 +284,7 @@ static __forceinline void patrol_update(int a)
             int *player = *(int **)(g_player + 0x110);
             if (*player == 5 && player[0xc4] < 5 && player[0xc4] - 2 > s->jumps) {
                 s->jumps++;
-                s->fallSpeed = D_001E461C * 4000.0f;
-                s->fallSpeed += FL(player, 0x9c);
+                s->fallSpeed = FL(player, 0x9c) + D_001E461C * D_001D39B4;
                 func_000A1F10(s->animJump, 6.0f);
                 func_000A1F80(s->animJump, 12.0f);
             }
