@@ -124,17 +124,17 @@ int _func_00142A1D(void)
   int func_001455E1(...);
   int func_0010BA93(...);
   void __stdcall func_0010B908(void *, int);
-  int *new_var;
+  struct ThreadSlots { int unk0[3]; int *data; };
   if (func_0014356D() == 0)
   {
     func_001435B6();
     return 0;
   }
   int *p = (int *) func_001455E1(1, 0x88);
-  int i = D_003252D4;
-  int *t = (int *) __readfsdword(4);
-  new_var = &i;
-  *((int *) (t[*new_var] + 0xc)) = (int) p;
+  int index = D_003252D4;
+  ThreadSlots **slots = (ThreadSlots **) __readfsdword(4);
+  int *slot = &index;
+  slots[*slot]->data = p;
   if (p == 0)
   {
     p[0x15] = (int) (&D_002E9360);
@@ -381,75 +381,76 @@ void __cdecl _func_00142E65(unsigned int *param_1, unsigned int *param_2, unsign
   *param_6 = *(double *)(param_1 + 0x14);
 }
 
-bool _func_00143109(unsigned int p1, double *p2, unsigned int p3)
+int _func_00143109(unsigned int flags, double *value, unsigned int control)
 {
     extern double D_001DF1B0, D_002E8F20, D_002E8F10;
     double func_00142DB1(double, int *);
     int func_00143517(...);
-    unsigned int r = p1 & 0x1f;
-    unsigned int loc = r;
-    if ((p1 & 8) && (p3 & 1)) {
+    unsigned int left = flags & 0x1f;
+
+    if ((flags & 8) && (control & 1)) {
         func_00143517(1);
-        r &= ~8u;
-    } else if ((p1 & 4) && (p3 & 4)) {
+        left &= ~8;
+    } else if ((flags & 4) && (control & 4)) {
         func_00143517(4);
-        r &= ~4u;
-    } else if ((p1 & 1) && (p3 & 8)) {
-        unsigned int m = p3 & 0xc00;
-        double a, b;
+        left &= ~4;
+    } else if ((flags & 1) && (control & 8)) {
         func_00143517(8);
-        a = D_002E8F10;
-        b = D_002E8F10;
-        if (m == 0) {
-        } else if (m == 0x400) {
-            b = D_002E8F20;
-        } else {
-            a = D_002E8F20;
-            if (m == 0x800) {
-            } else if (m == 0xc00) {
-                b = D_002E8F20;
-            }
+        switch (control & 0xc00) {
+        case 0xc00:
+            *value = *value > D_001DF1B0 ? D_002E8F20 : -D_002E8F20;
+            break;
+        case 0x800:
+            *value = *value > D_001DF1B0 ? D_002E8F10 : -D_002E8F20;
+            break;
+        case 0x400:
+            *value = *value > D_001DF1B0 ? D_002E8F20 : -D_002E8F10;
+            break;
+        case 0:
+            *value = *value > D_001DF1B0 ? D_002E8F10 : -D_002E8F10;
+            break;
         }
-        if (*p2 <= D_001DF1B0) b = -a;
-        *p2 = b;
-        r &= ~1u;
-    } else if ((p1 & 2) && (p3 & 0x10)) {
-        bool flag = (p1 & 0x10) != 0;
-        if (*p2 != D_001DF1B0) {
-            int e;
-            double m = func_00142DB1(*p2, &e);
-            union { double d; unsigned int w[2]; } u;
-            double res;
-            e -= 0x600;
-            if (e < -0x432) {
-                res = m * D_001DF1B0;
-                flag = true;
+        left &= ~1;
+    } else if ((flags & 2) && (control & 0x10)) {
+        int inexact = 0;
+        if (flags & 0x10)
+            inexact = 1;
+        if (*value != D_001DF1B0) {
+            int exponent;
+            int scaled;
+            int negative;
+            double result = func_00142DB1(*value, &exponent);
+            scaled = exponent - 0x600;
+            if (scaled < -0x432) {
+                result *= D_001DF1B0;
+                inexact = 1;
             } else {
-                u.d = m;
-                u.w[1] = (u.w[1] & 0xfffff) | 0x100000;
-                if (e < -0x3fd) {
-                    int n = -0x3fd - e;
-                    do {
-                        if ((u.w[0] & 1) && !flag) flag = true;
-                        u.w[0] >>= 1;
-                        if (u.w[1] & 1) u.w[0] |= 0x80000000;
-                        u.w[1] >>= 1;
-                    } while (--n);
+                negative = result < D_001DF1B0;
+                ((unsigned short *)&result)[3] = (((unsigned short *)&result)[3] & 0xf) | 0x10;
+                for (; scaled < -0x3fd; scaled++) {
+                    if ((((unsigned int *)&result)[0] & 1) && !inexact)
+                        inexact = 1;
+                    ((unsigned int *)&result)[0] >>= 1;
+                    if (((unsigned int *)&result)[1] & 1)
+                        ((unsigned int *)&result)[0] |= 0x80000000;
+                    ((unsigned int *)&result)[1] >>= 1;
                 }
-                res = u.d;
-                if (m < D_001DF1B0) res = -res;
+                if (negative)
+                    result = -result;
             }
-            *p2 = res;
+            *value = result;
+        } else {
+            inexact = 1;
         }
-        if (flag) func_00143517(0x10);
-        loc &= ~2u;
-        r = loc;
+        if (inexact)
+            func_00143517(0x10);
+        left &= ~2;
     }
-    if ((p1 & 0x10) && (p3 & 0x20)) {
+    if ((flags & 0x10) && (control & 0x20)) {
         func_00143517(0x20);
-        r &= ~0x10u;
+        left &= ~0x10;
     }
-    return r == 0;
+    return left == 0;
 }
 
 #pragma optimize("y", on)
