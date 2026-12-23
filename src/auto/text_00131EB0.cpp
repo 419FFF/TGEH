@@ -228,40 +228,55 @@ static __declspec(noinline) void func_00132300(VertexStream *stream, unsigned in
 static __declspec(noinline) void func_00132350(MeshBuffers *buffers, MeshData *mesh)
 {
   void func_00136440(void);
-  unsigned int flags = buffers->flags;
   int n;
+  unsigned int flags = buffers->flags;
   if (flags & 0x40000) {
     n = 4;
   } else {
     FillBuffer(&buffers->streams[0], mesh->positions, buffers->vertexCount, buffers->streams[0].stride);
     n = 1;
   }
-  if ((flags & 1) && mesh->f1c) {
-    FillBuffer(&buffers->streams[n], mesh->f1c, buffers->vertexCount, buffers->streams[n].stride);
-    n++;
+  if (flags & 1) {
+    if (mesh->f1c) {
+      FillBuffer(&buffers->streams[n], mesh->f1c, buffers->vertexCount, buffers->streams[n].stride);
+      n++;
+    }
   }
-  if ((flags & 2) && mesh->f20) {
-    FillBuffer(&buffers->streams[n], mesh->f20, buffers->vertexCount, buffers->streams[n].stride);
-    n++;
+  if (flags & 2) {
+    if (mesh->f20) {
+      FillBuffer(&buffers->streams[n], mesh->f20, buffers->vertexCount, buffers->streams[n].stride);
+      n++;
+    }
   }
-  if ((flags & 4) && mesh->f24) {
-    FillBuffer(&buffers->streams[n], mesh->f24, buffers->vertexCount, buffers->streams[n].stride);
-    n++;
+  if (flags & 4) {
+    if (mesh->f24) {
+      FillBuffer(&buffers->streams[n], mesh->f24, buffers->vertexCount, buffers->streams[n].stride);
+      n++;
+    }
   }
-  if ((flags & 8) && mesh->f28) {
-    FillBuffer(&buffers->streams[n], mesh->f28, buffers->vertexCount, buffers->streams[n].stride);
-    n++;
+  if (flags & 8) {
+    if (mesh->f28) {
+      FillBuffer(&buffers->streams[n], mesh->f28, buffers->vertexCount, buffers->streams[n].stride);
+      n++;
+    }
   }
-  if ((flags & 0x10) && mesh->normals) {
-    func_00132280(&buffers->streams[n], buffers->vertexCount, mesh->normals);
-    n++;
+  if (flags & 0x10) {
+    if (mesh->normals) {
+      func_00132280(&buffers->streams[n], buffers->vertexCount, mesh->normals);
+      n++;
+    }
   }
-  if ((flags & 0x100000) && mesh->tangents) {
-    func_00132300(&buffers->streams[n], buffers->vertexCount, mesh->tangents);
-    n++;
+  if (flags & 0x100000) {
+    if (mesh->tangents) {
+      func_00132300(&buffers->streams[n], buffers->vertexCount, mesh->tangents);
+      n++;
+    }
   }
-  if ((flags & 0x20000) && mesh->weights) {
-    FillBuffer(&buffers->streams[n], mesh->weights, buffers->vertexCount, buffers->streams[n].stride);
+  if (flags & 0x20000) {
+    if (mesh->weights) {
+      FillBuffer(&buffers->streams[n], mesh->weights, buffers->vertexCount, buffers->streams[n].stride);
+      n++;
+    }
   }
   func_00136440();
 }
@@ -343,18 +358,19 @@ static __declspec(noinline) char *func_00132890(MeshBuffers *buffers, MeshData *
   return mem;
 }
 
-static __declspec(noinline) MeshBuffers *func_00132950(MeshData *mesh)
+__declspec(noinline) static MeshBuffers *func_00132950(MeshData *mesh)
 {
   int func_0013D090(void);
   int func_0013D0A0(unsigned int);
+  MeshData *new_var;
   int size = sizeof(MeshBuffers);
-  size += ((C_001321C0 *)*mesh->format)->func_001321C0() * sizeof(VertexStream);
-  size += mesh->morphCount * sizeof(MorphBuffer);
-  size += mesh->indexCount * 2;
-  size += func_0013D090() * mesh->morphCount * mesh->vertexCount;
-  int *vertexCount = &mesh->vertexCount;
-  size += func_0013D0A0(*mesh->format) * *vertexCount;
-  return (MeshBuffers *)func_00116A90(size, 1, 0);
+  size += ((C_001321C0 *) (*mesh->format))->func_001321C0() * (sizeof(VertexStream));
+  new_var = mesh;
+  size += new_var->morphCount * (sizeof(MorphBuffer));
+  size += new_var->indexCount * 2;
+  size += (func_0013D090() * new_var->morphCount) * new_var->vertexCount;
+  size += func_0013D0A0(*new_var->format) * new_var->vertexCount;
+  return (MeshBuffers *) func_00116A90(size, 1, 0);
 }
 
 int func_001329E0(int *arg)
