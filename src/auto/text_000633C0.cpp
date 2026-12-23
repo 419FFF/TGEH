@@ -441,7 +441,23 @@ void func_00063F40(void) {
     D_002F7328 = 0;
 }
 
-void _func_00063F60(int *p,int a,int b){extern int _D_002F732C,_D_002F7330,_D_002F7334,_D_002F7338,_D_002F733C,_D_002F7340,_D_002F7344;if(p){_D_002F732C=p[0];_D_002F7330=p[1];_D_002F7334=p[2];}else{_D_002F732C=0;_D_002F7330=0;_D_002F7334=0;}_D_002F7338=a;_D_002F733C=b;_D_002F7340=0;_D_002F7344=0x3f800000;}
+void _func_00063F60(float *v, float a, float b)
+{
+    extern float D_002F732C, D_002F7330, D_002F7334, D_002F7338, D_002F733C, D_002F7340, D_002F7344;
+    if (v) {
+        D_002F732C = v[0];
+        D_002F7330 = v[1];
+        D_002F7334 = v[2];
+    } else {
+        D_002F732C = 0.0f;
+        D_002F7330 = 0.0f;
+        D_002F7334 = 0.0f;
+    }
+    D_002F7338 = a;
+    D_002F733C = b;
+    D_002F7340 = 0.0f;
+    D_002F7344 = 1.0f;
+}
 
 extern float D_002F7324, D_001D27B8, D_001E461C, D_002EECA4, D_002EECAC, D_001D54E4, D_002F7328, D_001D54E0, D_001D27B0, D_001D54DC;
 float func_00131250(float);
