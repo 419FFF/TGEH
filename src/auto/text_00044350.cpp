@@ -361,7 +361,62 @@ void func_00044BC0(int param_1)
   return;
 }
 
-void __cdecl func_00044C90(int p, float *v) { extern int __cdecl _func_000F8F40(int); int x=_func_000F8F40(*(int*)(p+0x2c)); v[2]=(float)(x+1); }
+void __cdecl func_00044C90(int p, float *v)
+{
+  extern int D_00307DF8, D_00313B60, D_00313B54, D_002EEC00;
+  extern char D_001D47D8, D_001D47C0, D_001D47A8;
+  int func_000F8F40(...);
+  int func_00110420(...);
+  int func_00110480(...);
+  int func_00110060(...);
+  int func_0012F5B0(...);
+  int func_0012E590(...);
+  int func_001105E0(...);
+  int func_00110000(...);
+  int func_0002FAB0(...);
+  int func_000F8FA0(...);
+  int func_000F8B60(...);
+  int func_00136450(...);
+  int func_0011BE30(...);
+  int func_000F9700(...);
+  int func_0005F310(bool);
+  int func_0005CCC0(...);
+  int func_0005DA70(...);
+  int func_00103210(...);
+  int func_00102E80(...);
+  __declspec(align(16)) float matrix[16];
+  float pos[3];
+  int x;
+
+  x = func_000F8F40(*(int *)(p + 0x2c));
+  func_00110420(*(int *)(D_00307DF8 + 0x2c), **(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c));
+  func_00110480(*(int *)(x + 0xe0), *(int *)(D_00307DF8 + 0x2c), 8);
+  func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
+  func_00110480(*(int *)(x + 0xe0), D_00313B60, 8);
+  func_00110060(*(int *)(p + 0x2c), matrix);
+  func_0012F5B0(pos, v, matrix);
+  func_0012E590(&matrix[12], pos);
+  func_001105E0(*(int *)(D_00307DF8 + 0x2c), matrix, 0);
+  func_00110000(*(int *)(D_00307DF8 + 0x2c));
+  func_0002FAB0(D_00307DF8);
+  func_000F8FA0(D_00307DF8);
+  if (D_00313B54 == 3 && D_002EEC00 == 6) {
+    func_000F8B60(1, 0);
+  } else {
+    func_000F8B60(0, 0);
+    func_00136450();
+    func_0011BE30();
+    func_0011BE30();
+    func_000F8B60(0, 0);
+    func_000F9700();
+  }
+  func_0005F310(v[0] != 0.0f || v[1] != 0.0f || v[2] != 0.0f);
+  func_0005CCC0(1);
+  func_0005DA70(0);
+  func_00102E80(func_00103210(&D_001D47D8));
+  func_00102E80(func_00103210(&D_001D47C0));
+  func_00102E80(func_00103210(&D_001D47A8));
+}
 
 void func_00044E50(void)
 {
