@@ -774,6 +774,9 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         func_00084390();
     }
     _func_00084740();
+#ifdef BODY_CLOSE
+    BODY_CLOSE
+#endif
 }
 
 #pragma optimize("gt", on)
