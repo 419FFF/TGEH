@@ -763,6 +763,10 @@ static __forceinline unsigned char *Lab12B360(unsigned short *param_1, unsigned 
     }
   }
   if (pos) *bits = acc;
+#ifdef REST
+  REST
+  goto done;
+#endif
   HEAD
   if (same) {
     *(unsigned short *)p = first;
