@@ -17,7 +17,7 @@ bool func_001127A0(float* inverse, float* extents, float* pose)
     float func_0012E8C0(const void*, const void*);
     bool func_00110940(float, float, float, float);
     void func_0012EE00(void*, const void*, const void*);
-    void vec3_scale(void*, const void*, float);
+    void func_0012ED20(void*, const void*, float);
     int tmp[4];
     float axes[3][3], swept[8][3], fixed[8][3];
     *(int*)&D_00326150 = 0x49742400;
@@ -25,10 +25,9 @@ bool func_001127A0(float* inverse, float* extents, float* pose)
     func_00068D10(pose + 16, swept[0]);
     for (int i = 0; i != 8; ++i) {
         int* v = (int*)swept[i];
-        int x = v[0], y = v[1], z = v[2];
-        tmp[0] = x;
-        tmp[1] = y;
-        tmp[2] = z;
+        tmp[0] = v[0];
+        tmp[1] = v[1];
+        tmp[2] = v[2];
         *(float*)&tmp[3] = 1.0f;
         func_0012F7A0(tmp, pose);
         func_0012F890(tmp, inverse);
@@ -123,7 +122,7 @@ bool func_001127A0(float* inverse, float* extents, float* pose)
             if (func_00110940(fixedMin, fixedMax, sweptMin, sweptMax)) return false;
         }
     }
-    vec3_scale(pose + 20, &D_00326144, D_00326150 + D_001D29F4);
+    func_0012ED20(pose + 20, &D_00326144, D_00326150 + D_001D29F4);
     return true;
 }
 
@@ -283,12 +282,12 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
   void __fastcall _func_00068D10(float *out, float *in);
   float _func_0012EA60(float *);
   float _func_0012E8C0(float *, float *);
-  void vec3_sub(float *, float *, float *);
-  void vec3_scale(float *, float *, float);
+  void _func_0012E6D0(float *, float *, float *);
+  void _func_0012ED20(float *, float *, float);
   void _func_0012EE00(float *, float *, float *);
   void _func_0012F7A0(float *, float *);
   void _func_0012F890(float *, int);
-  void vec3_rotate(float *, int);
+  void _func_0012F610(float *, int);
   void _func_0012F6D0(float *, float *);
   unsigned char _func_00110940(float, float, float, float);
   int tri[18];
@@ -314,15 +313,15 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
   for (i = 0; i < 6; i++) {
     float *p0 = v[tri[i * 3 + 1]];
     float *p1 = v[tri[i * 3]];
-    vec3_sub(a, p1, p0);
-    vec3_sub(b, v[tri[i * 3 + 2]], p1);
+    _func_0012E6D0(a, p1, p0);
+    _func_0012E6D0(b, v[tri[i * 3 + 2]], p1);
     _func_0012EA60(a);
     _func_0012EA60(b);
     _func_0012EE00(&e[i * 3][0], a, b);
-    vec3_scale(t, a, _func_0012E8C0(p0, a));
-    vec3_sub(&e[i * 3 + 1][0], p0, t);
-    vec3_scale(u, b, _func_0012E8C0(p1, b));
-    vec3_sub(&e[i * 3 + 2][0], p1, u);
+    _func_0012ED20(t, a, _func_0012E8C0(p0, a));
+    _func_0012E6D0(&e[i * 3 + 1][0], p0, t);
+    _func_0012ED20(u, b, _func_0012E8C0(p1, b));
+    _func_0012E6D0(&e[i * 3 + 2][0], p1, u);
     _func_0012EA60(&e[i * 3][0]);
     _func_0012EA60(&e[i * 3 + 1][0]);
     _func_0012EA60(&e[i * 3 + 2][0]);
@@ -342,13 +341,32 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
     if (_func_00110940(-zf, zf, mn, mx))
       return 0;
   }
-  vec3_scale((float *)(obj + 0x40), (float *)&D_00326144, (D_00326150 + D_001D29F4) * D_001D2D4C);
-  vec3_rotate((float *)(obj + 0x40), obj);
+  _func_0012ED20((float *)(obj + 0x40), (float *)&D_00326144, (D_00326150 + D_001D29F4) * D_001D2D4C);
+  _func_0012F610((float *)(obj + 0x40), obj);
   _func_0012F6D0((float *)(obj + 0x40), mat);
   return 1;
 }
 
-typedef struct { unsigned int a,b,c; } U3; void _func_00113380(U3 *p, unsigned int x, U3 *q, unsigned int y) { void _func_0012F120(...); void _func_00011CB0(...); void _func_00113000(...); __declspec(align(16)) unsigned char a[0x48]; unsigned char b[0x48]; U3 l=*p; U3 r=*q; _func_0012F120(a); _func_00011CB0(b,a); _func_00113000(a,y,b); }
+void _func_00113380(int *from, int radius, int *to, int param_4)
+{
+  void _func_0012F120(...);
+  void _func_00011CB0(...);
+  void _func_00113000(...);
+  struct Sweep { int m[16]; int unk_40[3]; int radius; };
+  __declspec(align(16)) int end[16];
+  __declspec(align(16)) Sweep start;
+
+  _func_0012F120(end);
+  _func_00011CB0(&start, end);
+  start.m[12] = from[0];
+  start.m[13] = from[1];
+  start.m[14] = from[2];
+  start.radius = radius;
+  end[12] = to[0];
+  end[13] = to[1];
+  end[14] = to[2];
+  _func_00113000(end, param_4, &start);
+}
 
 int func_00113400(undefined4 param_1)
 {
