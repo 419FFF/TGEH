@@ -64,6 +64,10 @@ void func_0007CC50(int *param_1, undefined4 param_2)
   func_0011CFC0(param_2, 0);
 }
 
+/* state of the fade, private to this file */
+static int D_002FAC8C, D_002FAC90;
+static float D_002FAC80, D_002FAC88;
+
 #pragma optimize("gy", on)
 void func_0007CE20(char *param_1)
 {
