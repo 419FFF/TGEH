@@ -265,7 +265,41 @@ extern int D_0031405C;
 void func_000B8010(int a){ int p=D_00314240; *(char*)(p+0x1a80)=1; *(char*)(p+0x1a81)=1; func_0009D280(*(int*)(p+0x19f0)); func_000B7C50(a); int q=*(int*)(p+0x19f4); *(unsigned char*)(q+0x20)=*(unsigned char*)(q+0x20)&0xfb; p=D_00314240; *(char*)(p+0x1a81)=1; func_00110330(*(int*)(p+0x19f4),1); sound_play(D_003142E0,1); D_0031405C=0; }
 #pragma optimize("", on)
 #pragma optimize("y", on)
-void func_000B8080(void){ float *p=(float*)(D_00314240+0x1570); int outer=3; do { int i=3; do { switch(((int*)p)[-3]){ case 2: { __declspec(align(16)) float m[16]; *p=(float)((long double)*p+D_001D29F4); func_00110060(*(int*)(((int*)p)[-4]+0x2c),m); m[13]=(float)((long double)m[13]-*p); if((long double)m[13]<=p[-1]){m[13]=p[-1];((int*)p)[-3]=0;func_000400C0(0);} func_001105E0(*(int*)(((int*)p)[-4]+0x2c),m,0); } } p+=5; }while(--i); }while(--outer); }
+void func_000B8080(void)
+{
+  struct Dropper {
+    int object;
+    int state;
+    int pad8;
+    float floor;
+    float speed;
+  };
+  struct Room {
+    char pad0[0x1560];
+    Dropper droppers[3][3];
+  };
+  Room *room = (Room *)D_00314240;
+  for (int i = 0; i < 3; i++) {
+    for (int j = 0; j < 3; j++) {
+      Dropper *d = &room->droppers[i][j];
+      switch (d->state) {
+      case 2: {
+        __declspec(align(16)) float m[16];
+        d->speed += 2.0f;
+        func_00110060(*(int *)(d->object + 0x2c), m);
+        m[13] -= d->speed;
+        if (m[13] <= d->floor) {
+          *(volatile float *)&m[13] = d->floor;
+          *(volatile int *)&d->state = 0;
+          func_000400C0(0);
+        }
+        func_001105E0(*(int *)(d->object + 0x2c), m, 0);
+        break;
+      }
+      }
+    }
+  }
+}
 void func_000B8120(int a)
 {
   int base = D_00314240;
