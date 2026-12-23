@@ -634,6 +634,8 @@
 #elif B(14)
 #define surface2 src
   surface2 = func_0014E340(D_00307C70, 0);
+#elif B(29)
+  GetSurfaceLevel(D_00307C70, 0, &surface2);
 #else
   int surface2 = func_0014E340(D_00307C70, 0);
 #endif
