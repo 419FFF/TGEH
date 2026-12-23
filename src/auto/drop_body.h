@@ -154,7 +154,17 @@
       if (**(float **)(q + 0x25c) <= 1.0f)
       {
         DropHit landing;
+#if DMG == 1
+        char *damage = p + 0x150;
+        func_000120B0(damage, 1.0f, 1, 1);
+#elif DMG == 2
+        func_000120B0(damage, 1.0f, 1, 1);
+#elif DMG == 3
+        float full = 1.0f;
+        func_000120B0(p + 0x150, full, 1, 1);
+#else
         func_000120B0(p + 0x150, 1.0f, 1, 1);
+#endif
         if (D_002EAF80)
         {
           int matrix;
