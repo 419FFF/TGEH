@@ -3,6 +3,7 @@
 #include "ghidra.h"
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
+static __forceinline unsigned char *Lab12B360(unsigned short *param_1, unsigned param_2);
 struct AnimData12AE40 { char bits, flags; short pad2; int pad4; float *scale; short *rotation; void *size; void *position; void *rotationIndex; void *sizeIndex; void *positionIndex; };
 
 struct Chan12BB70 {
@@ -265,46 +266,37 @@ int func_0012B340(ushort *param_1, ushort *param_2)
 #pragma optimize("y", on)
 unsigned char *_func_0012B360(unsigned short *param_1, unsigned param_2)
 {
+  struct Quad { unsigned short x, y, z, w; };
   void *func_00116A90(...);
   void func_0013E700(void *, unsigned, unsigned, int (*)(const void *, const void *));
   int _func_0012B340(const void *, const void *);
   unsigned short A[1024];
-  unsigned bits2[256];
   unsigned short B[1024];
-  unsigned bits1[256];
   unsigned short C[1024];
-  unsigned char *out, *p;
+  unsigned bits1[256];
+  unsigned bits2[256];
+  Quad *in = (Quad *) param_1;
+  unsigned char *out, *p, *header;
+  unsigned *bits;
   unsigned short first;
-  unsigned i, j, k, cnt, bpi, acc, pos, nwords, rawBytes;
+  unsigned i, j, k, cnt, bpi, acc, pos, size, rawSize;
   unsigned short *a;
   bool same;
-  volatile unsigned local_4;
 
-  rawBytes = param_2 * 8;
-  out = (unsigned char *)func_00116A90(param_2 * 8 + 4, 1, 1);
-  first = param_1[3];
-  i = 1;
-  if (i < param_2) {
-    unsigned short *q = param_1 + 7;
-    do {
-      if (*q != first) break;
-      i++;
-      q += 4;
-    } while (i < param_2);
+  rawSize = param_2 * 8;
+  out = (unsigned char *)func_00116A90(rawSize + 4, 1, 1);
+  first = in[0].w;
+  for (i = 1; i < param_2; i++) {
+    if (in[i].w != first) break;
   }
   same = (i == param_2);
   a = A;
-  {
-    unsigned short *q = param_1 + 2;
-    for (i = param_2; i > 0; i--) {
-      *a++ = q[-2];
-      *a++ = q[-1];
-      *a++ = q[0];
-      if (!same) {
-        *a++ = q[1];
-      }
-      q += 4;
-    }
+  for (i = 0; i < param_2; i++) {
+    *a++ = in[i].x;
+    *a++ = in[i].y;
+    *a++ = in[i].z;
+    if (!same)
+      *a++ = in[i].w;
   }
   cnt = (same ? 3 : 4) * param_2;
   memcpy(B, A, cnt * 2);
@@ -312,9 +304,9 @@ unsigned char *_func_0012B360(unsigned short *param_1, unsigned param_2)
   C[0] = B[0];
   k = 1;
   for (i = 1; i < cnt; i++) {
-    if (C[k - 1] + 15 < B[i]) {
-      C[k] = B[i];
-      k++;
+    unsigned short v = B[i];
+    if (C[k - 1] + 15 < v) {
+      C[k++] = v;
     }
   }
   if (k <= 2) {
@@ -324,62 +316,67 @@ unsigned char *_func_0012B360(unsigned short *param_1, unsigned param_2)
   } else if (k <= 16) {
     bpi = 4;
   } else {
-    out[0] = (unsigned char)param_2;
-    out[1] = 0;
-    memcpy(out + 2, param_1, rawBytes);
-    return out;
+    p = out;
+    *p++ = (unsigned char)param_2;
+    header = p;
+    *p++ = 0;
+    memcpy(p, param_1, rawSize);
+    goto done;
   }
-  acc = 0;
+  bits = bits1;
   pos = 0;
-  p = (unsigned char *)bits1;
+  acc = 0;
   for (i = 0; i < cnt; i++) {
+    unsigned short v = A[i];
     for (j = 0; j < k; j++) {
-      if (A[i] >= C[j] && A[i] <= C[j] + 15) break;
+      if (v >= C[j] && v <= C[j] + 15) break;
     }
     acc |= j << pos;
     pos += bpi;
     if (pos == 32) {
-      *(unsigned *)p = acc;
-      p += 4;
+      *bits++ = acc;
       pos = 0;
       acc = 0;
     }
   }
-  if (pos > 0) *(unsigned *)p = acc;
-  acc = 0;
+  if (pos) *bits = acc;
+  bits = bits2;
   pos = 0;
-  p = (unsigned char *)bits2;
+  acc = 0;
   for (i = 0; i < cnt; i++) {
     unsigned short v = A[i];
     for (j = 0; j < k; j++) {
-      if (C[j] <= v && v <= C[j] + 15) break;
+      if (v >= C[j] && v <= C[j] + 15) break;
     }
     acc |= (v - C[j]) << pos;
     pos += 4;
     if (pos == 32) {
-      *(unsigned *)p = acc;
-      p += 4;
+      *bits++ = acc;
       pos = 0;
       acc = 0;
     }
   }
-  if (pos > 0) *(unsigned *)p = acc;
-  out[0] = (unsigned char)param_2;
-  out[1] = (same ? 0x80 : 0) | (unsigned char)k;
-  p = out + 2;
+  if (pos) *bits = acc;
+  p = out;
+  *p++ = (unsigned char)param_2;
+  header = p;
+  *p++ = (same ? 0x80 : 0) | (unsigned char)k;
   if (same) {
     *(unsigned short *)p = first;
     p += 2;
   }
   memcpy(p, C, k * 2);
   p += k * 2;
-  if (((p - out) & 2) != 0) p += 2;
-  nwords = (bpi * cnt + 31) >> 5;
-  memcpy(p, bits1, nwords * 4);
-  p += nwords * 4;
-  nwords = (cnt * 4 + 31) >> 5;
-  memcpy(p, bits2, nwords * 4);
-  local_4 = out[1] & 0x7f;
+  if ((p - out) & 2) p += 2;
+  size = (bpi * cnt + 31) / 32 * 4;
+  memcpy(p, bits1, size);
+  p += size;
+  size = (cnt * 4 + 31) / 32 * 4;
+  memcpy(p, bits2, size);
+done:
+  {
+    volatile unsigned count = *header & 0x7f;
+  }
   return out;
 }
 #pragma optimize("", on)
