@@ -732,9 +732,11 @@ static __forceinline void hud_draw(int param_1) {
         _func_001383B0();
         _func_001364D0(hud_clock.item.mtx);
         _func_001378E0(3,3);
-        for (unsigned i = 0; i < 60; ++i) {
-            float color[4];
-            float step = (float)i;
+        unsigned i;
+        float color[4];
+        float step, angle, x, y;
+        for (i = 0; i < 60; ++i) {
+            step = (float)i;
             color[2] = 1;
             color[1] = 0;
             color[0] = 0;
