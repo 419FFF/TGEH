@@ -4,7 +4,7 @@
 
 /* Stops a sound object. The body of func_0013AB30 in text_00139D80.cpp: it's static, and the compiler only
    passes its second argument in a register (eax) when it has seen the body, so the caller here needs this copy. */
-static __declspec(noinline) void func_0013AB30(char *sound, int buffer)
+static __declspec(noinline) void func_0013AB30(int buffer, char *sound)
 {
     extern int D_00334C98, D_00334C8C;
     void func_0013AF50(int);
@@ -52,10 +52,37 @@ if(*(int*)((char*)p+0x14))_func_0013AB30(p);
 _func_0011C3E0(p);if(*(int*)((char*)p+0x78))_func_0011C3E0((char*)p+0x7c);_func_00116FB0(p);
 }
 
-void _func_0013AE30(void) {
-extern int _D_00332B00,_D_00334C98,_D_00332B84;void _func_001AFA38(void);void _func_0013AF50(int);void _func_0013AF70(int);void _func_0013A960(void*);void _func_0013AB30(int,void*);void __stdcall _func_001AF9D9(int,int*);int __stdcall _func_001B0FA1(int);
-int st;
-_func_001AFA38();int *node=(int*)_D_00332B00;if(node){do{int *next=(int*)node[0];char *it=(char*)node[2];if(it[0x1d]==0||*(int*)(it+0x14)==1){_func_0013A960(it);}else{_func_0013AF50(_D_00334C98);_func_001AF9D9(*(int*)(it+0x88),&st);_func_0013AF70(_D_00334C98);if((st&1)==0)_func_0013AB30(*(int*)(it+0x24),it);else _func_0013A960(it);}node=next;}while(node);} _func_001B0FA1(_D_00332B84);
+void _func_0013AE30(void)
+{
+  extern int _D_00332B00, _D_00334C98, _D_00332B84;
+  void _func_001AFA38(void);
+  void _func_0013AF50(int);
+  void _func_0013AF70(int);
+  void _func_0013A960(void *);
+  void _func_0013AB30(void *);
+  void __stdcall _func_001AF9D9(int, int *);
+  int __stdcall _func_001B0FA1(int);
+  int st;
+
+  _func_001AFA38();
+  int *node = (int *)_D_00332B00;
+  while (node) {
+    int *next = (int *)node[0];
+    char *it = (char *)node[2];
+    if (it[0x1d] == 0 || *(int *)(it + 0x14) == 1) {
+      _func_0013A960(it);
+    } else {
+      _func_0013AF50(_D_00334C98);
+      _func_001AF9D9(*(int *)(it + 0x88), &st);
+      _func_0013AF70(_D_00334C98);
+      if ((st & 1) == 0)
+        _func_0013AB30((*(volatile int *)(it + 0x24), it));
+      else
+        _func_0013A960(it);
+    }
+    node = next;
+  }
+  _func_001B0FA1(_D_00332B84);
 }
 
 extern "C" __declspec(dllimport) void __stdcall RtlInitializeCriticalSection(void*);
