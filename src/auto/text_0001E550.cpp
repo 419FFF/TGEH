@@ -296,7 +296,7 @@ void func_0001EAC0(int p)
         if (*(char *)(p + 0x174)) {
             if (*(int *)(p + 0x178) != 8)
                 *(char *)(p + 0x174) = 0;
-            func_0001E930(s);
+            func_0001E930(p, s);
         }
         break;
     }
