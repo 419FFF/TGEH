@@ -2,7 +2,17 @@
 #include "common.h"
 #include "sphere_triangle.h"
 
-#pragma optimize("gp", on)
+struct Range { float min, max; };
+
+/* Whether two ranges overlap; how deep they do isn't needed here. */
+static __forceinline bool ranges_overlap(float min0, float max0, float min1, float max1)
+{
+  unsigned char func_00110A20(float, float, float, float, float *);
+  float depth;
+  return func_00110A20(min0, max0, min1, max1, &depth) != 0;
+}
+
+#pragma optimize("", on)
 bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
 {
   void vec3_sub(float *, float *, float *);
@@ -17,7 +27,6 @@ bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
   float a[4], c[4], b[4];
   float axis1[4], edge2[4], axis2[4], edge1[4], axis3[4], edge3[4];
   float axisB[4], axisC[4], axisA[4], normal[4];
-  float sphereMin, sphereMax;
 
   vec3_sub(a, v0, center);
   vec3_sub(b, v1, center);
@@ -27,10 +36,7 @@ bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
   func_0012EE00(normal, edge1, edge2);
   func_0012EA60(normal);
   min = func_0012E8C0(normal, a);
-  sphereMax = radius;
-  depth = -radius;
-  sphereMin = depth;
-  if (!func_00110A20(min, min, sphereMin, sphereMax, &depth)) return false;
+  if (!func_00110A20(min, min, -radius, radius, &depth)) return false;
 
   func_0012EA60(edge1);
   func_0012ECA0(edge1, -func_0012E8C0(edge1, a));
@@ -38,7 +44,7 @@ bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
   func_0012EA60(axis1);
   func_0012ECA0(axis1, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axis1), func_0012E8C0(b, axis1), func_0012E8C0(c, axis1));
-  if (!func_00110A20(min, max, sphereMin, sphereMax, &depth)) return false;
+  if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
 
   func_0012EA60(edge2);
   func_0012ECA0(edge2, -func_0012E8C0(edge2, b));
@@ -46,7 +52,7 @@ bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
   func_0012EA60(axis2);
   func_0012ECA0(axis2, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axis2), func_0012E8C0(b, axis2), func_0012E8C0(c, axis2));
-  if (!func_00110A20(min, max, sphereMin, sphereMax, &depth)) return false;
+  if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
 
   vec3_sub(edge3, a, c);
   func_0012EA60(edge3);
@@ -55,25 +61,24 @@ bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
   func_0012EA60(axis3);
   func_0012ECA0(axis3, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axis3), func_0012E8C0(b, axis3), func_0012E8C0(c, axis3));
-  if (!func_00110A20(min, max, sphereMin, sphereMax, &depth)) return false;
+  if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
 
   func_0012EB70(axisA, a);
   func_0012ECA0(axisA, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axisA), func_0012E8C0(b, axisA), func_0012E8C0(c, axisA));
-  if (!func_00110A20(min, max, sphereMin, sphereMax, &depth)) return false;
+  if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
 
   func_0012EB70(axisB, b);
   func_0012ECA0(axisB, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axisB), func_0012E8C0(b, axisB), func_0012E8C0(c, axisB));
-  if (!func_00110A20(min, max, sphereMin, sphereMax, &depth)) return false;
+  if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
 
   func_0012EB70(axisC, c);
   func_0012ECA0(axisC, -1.0f);
   func_001107C0(&min, &max, func_0012E8C0(a, axisC), func_0012E8C0(b, axisC), func_0012E8C0(c, axisC));
-  if (!func_00110A20(min, max, sphereMin, sphereMax, &depth)) return false;
+  if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
   return true;
 }
-
 bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
 {
   extern float D_00326150;
