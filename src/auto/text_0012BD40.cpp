@@ -326,11 +326,10 @@ static __forceinline void PlayRow(XmModule *mod)
     }
     else
     {
+      int k;
       ins = &mod->instruments[chan->instrument];
-      if (ins->keymap[chan->note] >= ins->sampleCount)
-        smp = &D_00331964;
-      else
-        smp = &ins->samples[ins->keymap[chan->note]];
+      k = ins->keymap[chan->note];
+      smp = k >= ins->sampleCount ? &D_00331964 : ins->samples + k;
       if (!porta)
         chan->sample = smp;
     }
