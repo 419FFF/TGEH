@@ -581,7 +581,15 @@
 #else
   int D_00307C80 = 0;
 #endif
+#if B(13)
+#define surface2 surface
+  surface2 = func_0014E340(D_00307C70, 0);
+#elif B(14)
+#define surface2 src
+  surface2 = func_0014E340(D_00307C70, 0);
+#else
   int surface2 = func_0014E340(D_00307C70, 0);
+#endif
   func_0014B1D0(surface2, 0);
   {
 #if B(2)
