@@ -623,72 +623,43 @@
                     if (r == 0) {
                         r = func_00138950(obj, name, &buf);
                         D_00313DB8[i] = r;
-                        if (r == 0) {
-                            r = func_00138AD0(buf, SAVE_SLOT(i), 0x106c);
-                            D_00313DB8[i] = r;
-                            if (r == 0) {
-                                r = func_00138D90(buf, D_00313D3C[i]);
-                                D_00313DB8[i] = r;
-                                if (r != 0) {
-                                    D_00313DAC = 0x13;
-                                }
-                            } else if (r == 0xc) {
-                                switch (i) {
-                                case 0:
-                                    if (D_00313B9C != 0) {
-                                        D_00313DAC = 0x190;
-                                    }
-                                    break;
-                                case 1:
-                                    if (D_00313BA0 != 0) {
-                                        D_00313DAC = 0x191;
-                                    }
-                                    break;
-                                case 2:
-                                    if (D_00313BA4 != 0) {
-                                        D_00313DAC = 0x192;
-                                    }
-                                    break;
-                                }
-                            } else {
-                                D_00313DAC = 0x13;
-                            }
-                        } else if (r == 0xc) {
-                            switch (i) {
-                            case 0:
-                                if (D_00313B9C != 0) {
-                                    D_00313DAC = 0x190;
-                                }
-                                break;
-                            case 1:
-                                if (D_00313BA0 != 0) {
-                                    D_00313DAC = 0x191;
-                                }
-                                break;
-                            case 2:
-                                if (D_00313BA4 != 0) {
-                                    D_00313DAC = 0x192;
-                                }
-                                break;
-                            }
-                        } else {
-                            D_00313DAC = 0x13;
-                        }
-                        func_00138D60(buf);
-                    }
-                    if (D_00313DAC != 0xc8) {
-                        break;
-                    }
-                }
-                if (i >= 3) {
-                    D_00313B9C = 1;
-                    D_00313BA0 = 1;
-                    D_00313BA4 = 1;
-                    D_00313DAC = 0xb;
-                }
-            }
-        }
-        CLOSE_UNIT(obj, r, t, 0x1f4)
+                                                  if (r != 0) {
+                              if (r == 0xc) {
+                                  SLOT_MISSING(i)
+                              } else {
+                                  D_00313DAC = 0x13;
+                              }
+                          } else {
+                              r = func_00138AD0(buf, SAVE_SLOT(i), 0x106c);
+                              D_00313DB8[i] = r;
+                              if (r != 0) {
+                                  if (r == 0xc) {
+                                      SLOT_MISSING(i)
+                                  } else {
+                                      D_00313DAC = 0x13;
+                                  }
+                              } else {
+                                  r = func_00138D90(buf, D_00313D3C[i]);
+                                  D_00313DB8[i] = r;
+                                  if (r != 0) {
+                                      D_00313DAC = 0x13;
+                                  }
+                              }
+                          }
+                          func_00138D60(buf);
+                      }
+                      if (D_00313DAC != 0xc8) {
+                          goto close;
+                      }
+                  }
+                  D_00313B9C = 1;
+                  D_00313BA0 = 1;
+                  D_00313BA4 = 1;
+                  D_00313DAC = 0xb;
+              }
+          }
+      close:
+          CLOSE_UNIT(obj, r, t, 0x1f4)
         break;
     }
     case 0x12e: {
