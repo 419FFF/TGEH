@@ -819,7 +819,7 @@ void _func_000A42E0(int param_1) {
             D_00332738 = D_0033273C = 0;
             D_00332740 = z;
             func_00137A70(color);
-            float angle = step * 6.0f * FBITS(0x3c8efa35u);
+            float angle = step * D_001D27D4 * FBITS(0x3c8efa35u);
             float x = func_00131230(angle);
             float y = func_00131250(angle);
             z = D_001E4654;
