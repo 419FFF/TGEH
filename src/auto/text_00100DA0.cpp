@@ -267,33 +267,40 @@ void func_001019D0(int param_1)
 void _func_00101430(void)
 {
     extern int D_003080AC, D_00324D7C, D_00324D74, D_00324D80, D_00324D78, D_00307CFC;
-    extern volatile float D_001D28C0, D_001D515C, D_001D27EC;
     extern char D_001DE4E4, D_001DE4D8, D_001DE4CC, D_001DE4C0, D_001DE4B4, D_001DE4A8, D_001DE49C;
     float _func_00131760(void); int sound_play(int, int); void _func_00101360(void); int sound_find(int, char *);
     float f;
     if (D_003080AC == 2) {
-        if (0 < D_00324D7C) {
+        if (D_00324D7C > 0) {
             _func_00101360();
-            return;
         }
-    } else {
-        D_00324D7C = D_00324D7C + 1;
-        if (D_00324D74 != 0) {
-            if (D_00324D74 == 1 || D_00324D74 == 2 || D_00324D74 == 3) {
-                if (D_00324D7C < D_00324D80) return;
-            } else if (D_00324D74 == 4) {
-                if (D_00324D7C < D_00324D80) return;
-            } else return;
-        }
+        return;
+    }
+    D_00324D7C++;
+    if (D_00324D74 == 0
+        || (D_00324D74 == 1 && D_00324D7C >= D_00324D80)
+        || (D_00324D74 == 2 && D_00324D7C >= D_00324D80)
+        || (D_00324D74 == 3 && D_00324D7C >= D_00324D80)
+        || (D_00324D74 == 4 && D_00324D7C >= D_00324D80)) {
         D_00324D74 = D_00324D78;
-        if (D_00324D78 == 4) D_00324D78 = 0;
+        if (D_00324D74 == 4) D_00324D78 = 0;
         f = _func_00131760();
         if (D_00324D74 == 1) {
-            sound_play(sound_find(D_00307CFC, D_001D28C0 > f ? &D_001DE4E4 : (D_001D515C > f ? &D_001DE4D8 : &D_001DE4CC)), 0);
+            if (f < 0.3f) {
+                sound_play(sound_find(D_00307CFC, &D_001DE4E4), 0);
+            } else if (f < 0.7f) {
+                sound_play(sound_find(D_00307CFC, &D_001DE4D8), 0);
+            } else {
+                sound_play(sound_find(D_00307CFC, &D_001DE4CC), 0);
+            }
             D_00324D80 = D_00324D7C + 0x1a;
         }
         if (D_00324D74 == 2) {
-            sound_play(sound_find(D_00307CFC, D_001D27EC > f ? &D_001DE4C0 : &D_001DE4B4), 0);
+            if (f < 0.5f) {
+                sound_play(sound_find(D_00307CFC, &D_001DE4C0), 0);
+            } else {
+                sound_play(sound_find(D_00307CFC, &D_001DE4B4), 0);
+            }
             D_00324D80 = D_00324D7C + 0x1b;
         }
         if (D_00324D74 == 3) {
