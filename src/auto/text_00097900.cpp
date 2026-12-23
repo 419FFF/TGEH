@@ -248,7 +248,6 @@ static __forceinline void DrawShadows() {
   D_00307C80 = 0;
   CUT(7)
   int surface2;
-  int &last = V(2) ? surface2 : V(3) ? src : surface;
   (V(2) ? surface2 : V(3) ? src : surface) = func_0014E340(D_00307C70, 0);
   func_0014B1D0((V(2) ? surface2 : V(3) ? src : surface), 0);
   {
