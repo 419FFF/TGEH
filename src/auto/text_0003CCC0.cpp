@@ -18,14 +18,15 @@ struct Vec3_3CCC0 {
   Vec3_3CCC0(const Vec3_3CCC0 &o) { x = o.x; y = o.y; z = o.z; }
   Vec3_3CCC0 &operator=(const Vec3_3CCC0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-static inline void set_path(char *s, Vec3_3CCC0 from, Vec3_3CCC0 to, float rate)
+static inline void set_path_at(char *path, Vec3_3CCC0 from, Vec3_3CCC0 to, float rate)
 {
-  *(float *)(s + 0x1e4) = rate;
-  *(float *)(s + 0x1e0) = 0.0f;
-  *(Vec3_3CCC0 *)(s + 0x134) = from;
-  *(Vec3_3CCC0 *)(s + 0x140) = to;
-  s[0x1ae] = 0;
+  *(float *)(path + 0xac) = 0.0f;
+  *(float *)(path + 0xb0) = rate;
+  *(Vec3_3CCC0 *)path = from;
+  *(Vec3_3CCC0 *)(path + 0xc) = to;
+  path[0x7a] = 0;
 }
+#define set_path(s, from, to, rate) set_path_at((s) + 0x134, from, to, rate)
 /* The path a state follows (its +0x134), worked on through a pointer of its own. */
 struct Path_3CCC0
 {
