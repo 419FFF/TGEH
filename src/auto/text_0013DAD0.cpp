@@ -156,49 +156,54 @@ int __fastcall func_0013DFD0(int unused, unsigned char f)
 }
 
 void *memcpy(void *, const void *, unsigned int);
-int func_0013E140(unsigned int key, unsigned char flags)
+struct ShaderNode
 {
- int func_0013DFD0(...), func_00116A90(...), func_0013DE00(...);
- int __stdcall func_0015CBDC(int);
- int __stdcall func_0014C9F0(int, int, int, int);
- extern char D_0037A9D8[], D_003351D8[];
- extern int D_003781D8[], D_0037A5D8[], D_003381D8[], D_0037B9D8;
- volatile unsigned char hash = (unsigned char)(key >> 8) ^ (unsigned char)key ^ flags;
- unsigned int bucket = hash;
- int *node = (int *)D_003781D8[bucket];
- while (node) {
-  if (*(unsigned short *)(node + 1) == (unsigned short)key && ((unsigned char *)node)[6] == flags)
-   return node[2];
-  node = (int *)node[0];
- }
- unsigned int group = (volatile unsigned char &)flags;
- if (!D_0037A5D8[group]) {
-  unsigned int size = func_0013DFD0() * 4;
-  void *data = (void *)func_00116A90(size, 1, 0);
-  memcpy(data, D_0037A9D8, size);
-  D_0037A5D8[group] = (int)data;
- }
- int table = D_0037A5D8[group];
- char *entry = D_003351D8 + D_0037B9D8++ * 12;
- int head = D_003781D8[bucket];
- *(unsigned short *)(entry + 4) = (unsigned short)key;
- entry[6] = flags;
- *(int *)entry = head;
- D_003781D8[bucket] = (int)entry;
- if (key & 3) {
-  unsigned int index = (unsigned short)key;
-  if (!D_003381D8[index])
-   D_003381D8[index] = func_0013DE00(key);
-  int handle = D_003381D8[index];
-  if (handle) {
-   int mode = 0;
-   if (flags & 0x40) mode = 0x400;
-   func_0014C9F0(table, func_0015CBDC(handle), (int)(entry + 8), mode);
-   return *(int *)(entry + 8);
+  ShaderNode *next;
+  unsigned short key;
+  unsigned char vertex;
+  int handle;
+};
+
+static __declspec(noinline) int func_0013E140(unsigned short key, S_0013E290 vertex)
+{
+  void *func_00116A90(unsigned int, int, int);
+  int __stdcall func_0015CBDC(int);
+  int __stdcall func_0014C9F0(void *, int, int *, int);
+  extern unsigned int D_0037A9D8[];
+  extern ShaderNode D_003351D8[], *D_003781D8[];
+  extern void *D_0037A5D8[];
+  extern int D_003381D8[], D_0037B9D8;
+  unsigned char hash = (key >> 8) ^ key ^ vertex.b;
+  ShaderNode *node;
+  for (node = D_003781D8[hash]; node; node = node->next) {
+    if (node->key == key && node->vertex == vertex.b)
+      return node->handle;
   }
- }
- func_0014C9F0(table, 0, (int)(entry + 8), 0);
- return *(int *)(entry + 8);
+  if (!D_0037A5D8[vertex.b]) {
+    unsigned int size = func_0013DFD0(0, vertex.b) * 4;
+    void *data = func_00116A90(size, 1, 0);
+    memcpy(data, D_0037A9D8, size);
+    D_0037A5D8[vertex.b] = data;
+  }
+  void *declaration = D_0037A5D8[vertex.b];
+  node = &D_003351D8[D_0037B9D8++];
+  node->key = key;
+  node->vertex = vertex.b;
+  node->next = D_003781D8[hash];
+  D_003781D8[hash] = node;
+  if (key & 3) {
+    if (!D_003381D8[key])
+      D_003381D8[key] = func_0013DE00(key);
+    int code = D_003381D8[key];
+    if (code) {
+      int usage = 0;
+      if (vertex.b & 0x40) usage = 0x400;
+      func_0014C9F0(declaration, func_0015CBDC(code), &node->handle, usage);
+      return node->handle;
+    }
+  }
+  func_0014C9F0(declaration, 0, &node->handle, 0);
+  return node->handle;
 }
 
 unsigned char func_0013E270(unsigned int *a0) { return ((*a0 & 0x60000) == 0); }
