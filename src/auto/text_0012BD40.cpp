@@ -257,7 +257,327 @@ void func_0012BE70(int param_1, int param_2)
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
-void func_0012BF00(char *p)
+void func_0012BF00(XmModule *mod)
+{
+  extern XmInstrument D_003319A0;
+  extern XmSample D_00331964;
+  void func_0012BE70(int, int);
+  void func_0012BB70(XmChannel *, unsigned char);
+  void func_0012BA40(XmChannel *, int *, int *, unsigned char, int, XmPoint *, unsigned char, unsigned char, unsigned char, int *, int *, unsigned char *, int *, unsigned char);
+  void func_0012B750(XmChannel *);
+  void func_001271F0(XmModule *, int);
+  void func_0012BCF0(XmChannel *);
+  void func_0012B800(XmChannel *, XmInstrument *);
+  void func_0012BD40(char *, int, char *);
+  XmNote empty;
+  char jumped;
+  XmPattern *pattern;
+  int i;
+
+  memset(&empty, 0, sizeof(empty));
+  mod->nextOrder = -1;
+  mod->nextRow = -1;
+  jumped = 0;
+  pattern = &mod->patterns[mod->orders[mod->order]];
+  if (pattern == 0)
+    return;
+  for (i = 0; i < mod->channelCount; i++)
+  {
+    XmRowList *list = &pattern->channels[i];
+    XmNote *notes = list->notes;
+    XmNote *note = &empty;
+    XmChannel *chan;
+    XmInstrument *ins;
+    XmSample *smp;
+    unsigned char hi, lo, porta;
+    int oldPeriod, oldVolume, oldPan;
+
+    if (notes != 0)
+    {
+      unsigned int j;
+      for (j = 0; j < list->count; j++)
+      {
+        if (notes[j].row == mod->row)
+        {
+          note = &notes[j];
+          break;
+        }
+      }
+    }
+    hi = note->param >> 4;
+    lo = note->param & 0xf;
+    chan = &mod->channels[i];
+    porta = note->effect == 3 || note->effect == 5;
+    if ((chan->playing == 0 || chan->keyoff) && porta)
+      porta = 0;
+    if (note->instrument && !porta)
+      chan->instrument = note->instrument - 1;
+    if (note->note && note->note != 0xff && !porta)
+      chan->note = note->note - 1;
+    if (chan->instrument >= mod->instrumentCount)
+    {
+      ins = &D_003319A0;
+      smp = &D_00331964;
+    }
+    else
+    {
+      ins = &mod->instruments[chan->instrument];
+      if (ins->keymap[chan->note] >= ins->sampleCount)
+        smp = &D_00331964;
+      else
+        smp = &ins->samples[ins->keymap[chan->note]];
+      if (!porta)
+        chan->sample = smp;
+    }
+    oldPeriod = chan->period;
+    oldVolume = chan->volume;
+    oldPan = chan->pan;
+    if (chan->lastEffect == 7 && note->effect != 7)
+      chan->volume = oldVolume + chan->volumeDelta;
+    chan->lastEffect = note->effect;
+    chan->volumeDelta = 0;
+    chan->flags = 0;
+    if (note->note && note->note != 0xff)
+    {
+      chan->realNote = smp->relativeNote + note->note - 1;
+      chan->basePeriod = XmPeriod(mod->flags, chan->realNote, smp);
+      if (!porta)
+      {
+        chan->period = chan->basePeriod;
+        chan->flags = 8;
+      }
+      chan->flags |= 3;
+      chan->periodDelta = 0;
+    }
+    if (note->instrument)
+      func_0012BE70((int) chan, (int) smp);
+    if (note->volume)
+      func_0012BB70(chan, note->volume);
+    if (note->note == 0xff || note->effect == 0x14)
+      chan->keyoff = 1;
+    if (ins->volType & 1)
+    {
+      if (!chan->volEnv.stopped)
+        func_0012BA40(chan, &chan->volEnv.pos, &chan->volEnv.tick, ins->volType, ins->volCount, ins->volPoints, ins->volLoopEnd, ins->volLoopStart, ins->volSustain, &chan->volEnv.value, &chan->volEnv.frac, &chan->volEnv.stopped, &chan->volEnv.delta, 2);
+    }
+    else if (chan->keyoff)
+      chan->volEnv.value = 0;
+    if ((ins->panType & 1) && !chan->panEnv.stopped)
+      func_0012BA40(chan, &chan->panEnv.pos, &chan->panEnv.tick, ins->panType, ins->panCount, ins->panPoints, ins->panLoopEnd, ins->panLoopStart, ins->panSustain, &chan->panEnv.value, &chan->panEnv.frac, &chan->panEnv.stopped, &chan->panEnv.delta, 4);
+    if (chan->keyoff)
+    {
+      chan->fade -= ins->fadeout;
+      if (chan->fade < 0)
+        chan->fade = 0;
+      chan->flags |= 2;
+    }
+    switch (note->effect)
+    {
+      case 1:
+        if (note->param)
+          chan->portaUp = note->param;
+        break;
+      case 2:
+        if (note->param)
+          chan->portaDown = note->param;
+        break;
+      case 3:
+        if (note->param)
+          chan->portaSpeed = note->param;
+        chan->portaTarget = chan->basePeriod;
+        goto checkPorta;
+      case 5:
+        chan->portaTarget = chan->basePeriod;
+        if (note->param)
+          chan->volumeSlide = note->param;
+      checkPorta:
+        if (porta)
+          chan->flags &= ~9;
+        break;
+      case 4:
+        if (hi)
+          chan->vibratoSpeed = hi;
+        if (lo)
+          chan->vibratoDepth = lo;
+        func_0012B750(chan);
+        break;
+      case 6:
+        if (note->param)
+          chan->volumeSlide = note->param;
+        func_0012B750(chan);
+        break;
+      case 7:
+        if (hi)
+          chan->tremoloSpeed = hi;
+        if (lo)
+          chan->tremoloDepth = lo;
+        break;
+      case 8:
+        chan->pan = note->param;
+        chan->flags |= 4;
+        break;
+      case 9:
+        if (note->param)
+          chan->sampleOffset = note->param;
+        if ((unsigned int) (chan->sampleOffset << 8) >= smp->loopStart + smp->loopLength)
+          chan->flags = (chan->flags & ~8) | 0x20;
+        else
+          chan->startOffset = chan->sampleOffset << 8;
+        break;
+      case 10:
+        if (note->param)
+          chan->volumeSlide = note->param;
+        break;
+      case 11:
+        mod->nextOrder = note->param;
+        mod->nextRow = 0;
+        if (mod->nextOrder >= mod->orderCount)
+          mod->nextOrder = 0;
+        jumped = 1;
+        break;
+      case 12:
+        chan->volume = note->param;
+        chan->flags |= 2;
+        break;
+      case 13:
+        mod->nextRow = hi * 10 + lo;
+        if (mod->nextRow > 0x3f)
+          mod->nextRow = 0;
+        if (!jumped)
+          mod->nextOrder = mod->order + 1;
+        if (mod->nextOrder >= mod->orderCount)
+          mod->nextOrder = 0;
+        break;
+      case 14:
+        switch (hi)
+        {
+          case 1:
+            if (lo)
+              chan->finePortaUp = lo;
+            chan->period -= chan->finePortaUp * 4;
+            break;
+          case 2:
+            if (lo)
+              chan->finePortaDown = lo;
+            chan->period += chan->finePortaDown * 4;
+            break;
+          case 4:
+            chan->waveControl = (chan->waveControl & 0xf0) | lo;
+            break;
+          case 5:
+            smp->finetune = lo;
+            break;
+          case 6:
+            if (!lo)
+              chan->loopRow = mod->row;
+            else
+            {
+              if (chan->loopCount == 0)
+                chan->loopCount = lo;
+              else
+                chan->loopCount--;
+              if (chan->loopCount != 0)
+                mod->row = chan->loopRow - 1;
+            }
+            break;
+          case 7:
+            chan->waveControl = (chan->waveControl & 0xf) | (lo << 4);
+            break;
+          case 8:
+            chan->defaultPan = lo << 4;
+            chan->pan = lo << 4;
+            chan->flags |= 4;
+            break;
+          case 10:
+            if (lo)
+              chan->fineVolume = lo;
+            chan->volume += chan->fineVolume;
+            if (chan->volume > 0x40)
+              chan->volume = 0x40;
+            chan->flags |= 2;
+            break;
+          case 11:
+            if (lo)
+              chan->fineVolume = lo;
+            chan->volume -= chan->fineVolume;
+            if (chan->volume < 0)
+              chan->volume = 0;
+            chan->flags |= 2;
+            break;
+          case 13:
+            chan->volume = oldVolume;
+            chan->pan = oldPan;
+            chan->flags &= 0xf0;
+            chan->period = oldPeriod;
+            break;
+          case 14:
+            mod->patternDelay = lo * mod->speed;
+            break;
+        }
+        break;
+      case 15:
+        if (note->param < 0x20)
+          mod->speed = note->param;
+        else
+          func_001271F0(mod, note->param);
+        break;
+      case 16:
+        mod->globalVolume = note->param;
+        if (mod->globalVolume > 0x40)
+          mod->globalVolume = 0x40;
+        chan->flags |= 2;
+        break;
+      case 17:
+        if (note->param)
+          mod->globalSlide = note->param;
+        break;
+      case 21:
+        if (ins->volType & 1)
+          XmSeekEnvelope(chan, ins, note->param)
+        break;
+      case 25:
+        if (note->param)
+        {
+          chan->panSlide = note->param;
+          chan->flags |= 4;
+        }
+        break;
+      case 27:
+        if (note->param)
+        {
+          chan->retrigVolume = hi;
+          chan->retrigTicks = lo;
+        }
+        break;
+      case 29:
+        if (note->param)
+        {
+          chan->tremorOn = hi + 1;
+          chan->tremorOff = lo + 1;
+        }
+        func_0012BCF0(chan);
+        break;
+      case 33:
+        if (hi == 1)
+        {
+          if (lo)
+            chan->xfinePortaUp = lo;
+          chan->period -= chan->xfinePortaUp;
+        }
+        else if (hi == 2)
+        {
+          if (lo)
+            chan->xfinePortaDown = lo;
+          chan->period += chan->xfinePortaDown;
+        }
+        break;
+    }
+    func_0012B800(chan, ins);
+    func_0012BD40((char *) chan, i, (char *) mod);
+  }
+}
+
+static void oldPlayRow(char *p)
 {
   extern char D_003319A0;
   char *new_var5;
