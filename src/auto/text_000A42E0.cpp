@@ -324,6 +324,9 @@ static __forceinline void draw_vertex(float x, float y, float z, float *color) {
 }
 #define WEDGE_VERTEX(vx, vy) { float z = D_001E4654; func_00137A20(); D_00332738 = vx; D_0033273C = vy; D_00332740 = z; func_00137A70(color); }
 
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+
 /* Nothing is left to show. */
 static __forceinline bool hud_idle() {
     return HUD_IDLE && !_func_000A6690();
