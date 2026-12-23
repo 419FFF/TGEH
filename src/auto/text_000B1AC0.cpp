@@ -149,6 +149,12 @@ int func_0013E469(char*, const char*, ...);
     case 2: if (D_00313BA4 != 0) D_00313DAC = 0x192; break; \
     }
 
+/* The states' own locals. */
+#define DECL_T unsigned int t;
+#define DECL_BUF void* buf;
+#define DECL_OUT int out;
+#define DECL_TEXT int out;
+
 /* The next state for each error. */
 #define CASE_DAMAGED case 4: case 5: D_00313DAC = 0x29; break;
 #define CASE_UNFORMATTED case 6: case 7: D_00313DAC = 5; break;
@@ -177,7 +183,8 @@ int func_000B1AC0(int arg)
     while (D_00313D8C == 2) {
         D_00313D8C = func_00136F80(0, b);
     }
-    switch ((unsigned int)D_00313DAC) {
+    unsigned int state = D_00313DAC;
+    switch (state) {
 #include "unit_states.h"
     }
     return D_00313DAC;
