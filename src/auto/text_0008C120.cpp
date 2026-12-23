@@ -213,7 +213,8 @@ char *func_0008C380(char *s)
   return d;
 }
 
-#pragma auto_inline(off)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 static __declspec(noinline) int func_0008C600(int d, int a)
 {
   struct N { char flag; char pad[0x1f]; int f20; int f24; };
@@ -233,14 +234,13 @@ static __declspec(noinline) int func_0008C600(int d, int a)
     }
   } else {
     e->cnt++;
-    n->flag = 1;
-    n->f20 = 0;
-    n->f24 = 0;
   }
+  n->flag = 1;
+  n->f20 = 0;
+  n->f24 = 0;
   e->idx++;
   return (int)n;
 }
-#pragma auto_inline(on)
 
 #pragma auto_inline(off)
 char func_0008C660(int param_1, int *param_2, int param_3, int param_4, int param_5, int param_6)
