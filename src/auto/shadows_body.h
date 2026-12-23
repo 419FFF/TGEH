@@ -898,6 +898,7 @@
         colors[2][1] = 0.4f;
         colors[2][2] = 0.4f;
         colors[1][2] = 100 / 255.0f;
+        ALPHA
       }
       break;
     default:
