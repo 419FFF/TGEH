@@ -314,6 +314,72 @@ LAB_000023b1:
   return uVar8;
 }
 
+static __forceinline void list_remove(int i)
+{
+  D_002EEAE4[i] = D_002EEAE4[D_002EEAE0 - 1];
+  D_002EEAE0--;
+}
+
+static __forceinline int list_pop()
+{
+  int last = D_002EEAE4[D_002EEAE0 - 1];
+  D_002EEAE0--;
+  return last;
+}
+
+template <int C>
+static __forceinline void release_actor(int obj)
+{
+  int func_00047040(...);
+  int func_000487A0(...);
+  int func_00116FB0(...);
+  int func_000128D0(...);
+  extern int D_00307D10;
+  int state;
+  int other;
+  int mine;
+  int i;
+
+  state = *(int *)(obj + 0x110);
+  if (*(int *)(state + 0x258) != 0) {
+    other = *(int *)(*(int *)(state + 0x258) + 0x110);
+    *(int *)(other + 0x25c) = 0;
+    *(int *)(other + 0x714) = 0;
+    *(int *)(other + 0x710) = 0;
+    *(int *)(state + 0x258) = 0;
+    func_00047040(*(int *)(state + 0x6c));
+  }
+  if (*(int *)(state + 0x25c) != 0) {
+    mine = *(int *)(obj + 0x110);
+    other = *(int *)(*(int *)(state + 0x25c) + 0x110);
+    *(int *)(mine + 0x25c) = 0;
+    *(int *)(mine + 0x714) = 0;
+    *(int *)(mine + 0x710) = 0;
+    *(int *)(other + 0x258) = 0;
+    func_00047040(*(int *)(other + 0x6c));
+  }
+  func_000487A0(D_00307D10, *(int *)(state + 0x6c));
+  func_00116FB0(state);
+  func_000128D0(obj);
+  for (i = 0; i < 3; i++) {
+    if (D_002EEAE4[i] == obj) {
+      if (C == 0) list_remove(i);
+      if (C == 1) D_002EEAE4[i] = list_pop();
+      if (C == 2) D_002EEAE4[i] = D_002EEAE4[--D_002EEAE0];
+      if (C == 3) { D_002EEAE0--; D_002EEAE4[i] = D_002EEAE4[D_002EEAE0]; }
+      if (C == 4) { int n = D_002EEAE0 - 1; D_002EEAE4[i] = D_002EEAE4[n]; D_002EEAE0 = n; }
+      if (C == 5) { int n = D_002EEAE0; int v = D_002EEAE4[n - 1]; n--; D_002EEAE4[i] = v; D_002EEAE0 = n; }
+      if (C == 6) { D_002EEAE4[i] = (&D_002EEAE0)[D_002EEAE0]; D_002EEAE0--; }
+      if (C == 7) { D_002EEAE4[i] = D_002EEAE4[D_002EEAE0 - 1]; D_002EEAE0--; break; }
+      if (C == 8) { D_002EEAE4[i] = D_002EEAE4[D_002EEAE0 - 1]; D_002EEAE0--; i = 3; }
+      if (C == 9) { D_002EEAE4[i] = (&D_002EEAE0)[D_002EEAE0--]; }
+      if (C == 10) { int *p = &D_002EEAE4[i]; *p = D_002EEAE4[--D_002EEAE0]; }
+      if (C == 11) { int n = D_002EEAE0; D_002EEAE0 = n - 1; D_002EEAE4[i] = (&D_002EEAE0)[n]; }
+      return;
+    }
+  }
+}
+
 void func_00044BC0(int param_1)
 {
   int func_00047040(...);
