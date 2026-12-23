@@ -520,7 +520,7 @@ void func_00132D50(int vertexShader, int pixelShader)
   D_00331C84 = 0;
   D_00331C88 = 0;
   if (vertexShader) {
-    if (vertexShader == D_00331B84 && D_0032923C == D_00331D60) {
+    if (vertexShader == D_00331B84 && D_00331D60 == D_0032923C) {
       D_00331C84 = D_00331B80;
       if (D_00331B80) goto pixel;
     }
