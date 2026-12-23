@@ -481,66 +481,41 @@ void __cdecl func_00044C90(int p, float *v)
 void func_00044E50(void)
 {
   int func_001100A0(...);
-  extern undefined4 g_player;
-  extern undefined D_00324B08;
-  int func_0012E870(...);
-  int func_00044C90(...);
-  int iVar1;
-  uint uVar2;
-  int *piVar3;
-  int iVar4;
-  int *piVar5;
-  longdouble lVar6;
-  int local_20;
-  float local_1c;
-  int local_18;
-  int local_14;
-  int local_10[4];
-  func_001100A0(*((undefined4 *) (g_player + 0x2c)), local_10);
-  local_18 = -1;
-  local_20 = 0;
-  piVar3 = (int *) ((undefined *) (&D_00324B08));
-  uVar2 = 0;
-  do
-  {
-    local_1c = 3.4028235e+38;
-    iVar4 = 0;
-    piVar5 = piVar3;
-    do
-    {
-      iVar1 = *piVar5;
-      if (iVar1 == 0)
-      {
+  float func_0012E870(int, int);
+  extern int D_00307DF8;
+  extern int D_00324B08[2][10];
+  unsigned int row;
+  float best;
+  int nearest;
+  int matrix;
+  int playerMatrix;
+  int i;
+
+  func_001100A0(*(int *)(D_00307DF8 + 0x2c), &playerMatrix);
+  nearest = -1;
+  for (row = 0; row < 2; row++) {
+    best = 3.4028235e+38f;
+    for (i = 0; i < 10; i++) {
+      int obj = D_00324B08[row][i];
+      if (obj == 0) {
         break;
       }
-      if (((*((byte *) (iVar1 + 0x10))) & 2) == 0)
-      {
-        func_001100A0(*((undefined4 *) (iVar1 + 0x2c)), &local_14);
-        lVar6 = (longdouble) func_0012E870(local_10[0] + 0x30, local_14 + 0x30);
-        if (lVar6 < ((longdouble) local_1c))
-        {
-          local_1c = (float) lVar6;
-          local_18 = iVar4;
+      if ((*(unsigned char *)(obj + 0x10) & 2) == 0) {
+        float distance;
+        func_001100A0(*(int *)(obj + 0x2c), &matrix);
+        distance = func_0012E870(playerMatrix + 0x30, matrix + 0x30);
+        if (distance < best) {
+          best = distance;
+          nearest = i;
         }
       }
-      iVar4 = iVar4 + 1;
-      piVar5 = piVar5 + 1;
     }
-    while (iVar4 < 10);
-    if ((-1) < local_18)
-    {
+    if (nearest >= 0) {
       break;
     }
-    local_20 = local_20 + 1;
-    uVar2 = uVar2 + 0x28;
-    piVar3 = piVar3 + 10;
   }
-  while (uVar2 < 0x50);
-  local_10[1] = 0;
-  local_10[2] = 0;
-  local_10[3] = 0;
-  func_00044C90((*((undefined4 *) (((undefined *) (&D_00324B08)) + ((local_18 + (local_20 * 10)) * 4)))) & 0xFFFFFFFFFFFFFFFFu, local_10 + 1);
-  return;
+  float offset[3] = {0.0f, 0.0f, 0.0f};
+  func_00044C90(D_00324B08[row][nearest], offset);
 }
 
 void __cdecl func_00044F50(void *p) { extern int _D_002EEB04,_D_001D4D14; extern int __cdecl func_000F8F40(int); extern int __cdecl get_localized_string(int); volatile int *q=(volatile int*)p; q[0x110/4]=0; q[0x114/4]=func_000F8F40(q[0x2c/4]); if(!_D_002EEB04)_D_002EEB04=get_localized_string((int)&_D_001D4D14); }
