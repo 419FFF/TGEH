@@ -857,6 +857,7 @@ hidden:
 
 static int D_00312480;
 #define HUD_X ((N >> 16) & 15)
+#define BIT(n) ((N >> (n)) & 1)
 #define HUD_Y ((N >> 20) & 15)
 #define HUD_Z ((N >> 24) & 7)
 static inline int third_of(HudPieceCount *p) {
