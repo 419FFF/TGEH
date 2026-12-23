@@ -339,6 +339,8 @@ static __forceinline void DrawShadows() {
   func_00133AD0(0, 0, D_00307C70);
   func_00133DD0(1, lastMesh[65], 0);
   func_00133DD0(2, lastMesh[65], 0);
+  CLOSE
+  OPEN
   func_00088F10(62, 1);
   func_00088F10(63, 0);
   func_001339F0(0, 0, 1);
