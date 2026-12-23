@@ -179,7 +179,6 @@ static __forceinline void check_player_distance(int p, int *s)
 
 void func_0001EAC0(int p)
 {
-    enum State { STATE_IDLE, STATE_1, STATE_2, STATE_3 };
     int *s;
     int o;
     int *v;
@@ -192,9 +191,28 @@ void func_0001EAC0(int p)
         s[0xa1] = _func_00115100(*(int *)(p + 0x98), D_001D2CA0);
     if (s[0] != 4 && s[0] != 5 && s[0] != 6 && s[0] != 7 && s[0] != 8 &&
         (s[0] != 0 || (s[0x28] != 0x37 && s[0x28] != 0x38 && s[0x28] != 0x81 && s[0x28] != 0x82 && s[0x28] != 0x83))) {
-        check_player_distance(p, s);
+        int a, b;
+        float d[3];
+        _func_001100A0(*(int *)(p + 0x2c), &a);
+        _func_001100A0(*(int *)(g_player + 0x2c), &b);
+        vec3_sub(d, a + 0x30, b + 0x30);
+        if (s[0] == 1 || s[0] == 2) {
+            f = _func_000A1EE0(s[0x97]);
+            r = *(float *)&s[0x1f] * 7.0f;
+            if (_func_0012E9D0(d) > r * r) {
+                _func_000A1D10(s[0x97], 1, (int)f, LAST_FRAME, 24.0f, 0.0f);
+                _func_000A1F10(s[0x97], f);
+                s[0] = 3;
+            }
+        } else {
+            r = *(float *)&s[0x1f] * 6.0f;
+            if (_func_0012E9D0(d) <= r * r) {
+                _func_0004F290(p);
+                s[0] = 1;
+            }
+        }
     }
-    switch (s[0]) {
+    switch (*(volatile int *)s) {
     case 4:
         _func_000A1D10(s[0x9a], 2, 0, LAST_FRAME, 24.0f, 0.2f);
         s[0xa0] = 0;
