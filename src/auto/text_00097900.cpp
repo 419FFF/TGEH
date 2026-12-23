@@ -503,6 +503,7 @@ static __forceinline void DrawShadows() {
   func_00133DD0(1, 0, 0);
   func_00133DD0(2, 0, 0);
   func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+  CLOSE
   _D_00307C78 = 0;
 }
 
