@@ -373,40 +373,25 @@ static __forceinline void BeginVertex(float x, float y)
 
 static __declspec(noinline) void func_00073450(float *a, float *b, int color, int *u, int *v)
 {
-  void func_00137A20(void);
   void func_00137A60(int);
   void func_00137A90(int, int);
-  extern float D_00332738, D_0033273C, D_00332740;
-  float x, y;
 
-  y = a[1]; x = a[0];
-  func_00137A20();
-  D_00332738 = x; D_0033273C = y; D_00332740 = 0.0f;
+  BeginVertex(a[0], a[1]);
   func_00137A60(color);
   func_00137A90(u[0], v[0]);
-  y = a[1]; x = b[0];
-  func_00137A20();
-  D_00332738 = x; D_0033273C = y; D_00332740 = 0.0f;
+  BeginVertex(b[0], a[1]);
   func_00137A60(color);
   func_00137A90(u[1], v[0]);
-  y = b[1]; x = b[0];
-  func_00137A20();
-  D_00332738 = x; D_0033273C = y; D_00332740 = 0.0f;
+  BeginVertex(b[0], b[1]);
   func_00137A60(color);
   func_00137A90(u[1], v[1]);
-  y = b[1]; x = b[0];
-  func_00137A20();
-  D_00332738 = x; D_0033273C = y; D_00332740 = 0.0f;
+  BeginVertex(b[0], b[1]);
   func_00137A60(color);
   func_00137A90(u[1], v[1]);
-  y = b[1]; x = a[0];
-  func_00137A20();
-  D_00332738 = x; D_0033273C = y; D_00332740 = 0.0f;
+  BeginVertex(a[0], b[1]);
   func_00137A60(color);
   func_00137A90(u[0], v[1]);
-  y = a[1]; x = a[0];
-  func_00137A20();
-  D_00332738 = x; D_0033273C = y; D_00332740 = 0.0f;
+  BeginVertex(a[0], a[1]);
   func_00137A60(color);
   func_00137A90(u[0], v[0]);
 }
