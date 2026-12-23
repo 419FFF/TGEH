@@ -3,6 +3,44 @@
 #include <string.h>
 #include "ghidra.h"
 struct V4_13790 { int a, b, c, d; };
+struct Param13790 { int id; unsigned short kind; unsigned short type; V4_13790 value; };
+struct Defaults13790 { int unk0; unsigned short count; Param13790 *params; };
+struct Overrides13790 { char unk0[0xe]; unsigned short count; Param13790 *params; };
+struct Actor13790
+{
+    char unk0[0x11];
+    unsigned char flags;
+    char unk12[3];
+    unsigned char state;
+    char unk16[6];
+    Defaults13790 *defaults;
+    Overrides13790 *overrides;
+    V4_13790 *values;
+    int unk28;
+    int model;
+    char unk30[0x120];
+    int unk150[11];
+};
+struct StateFuncs13790 { void (*enter)(Actor13790 *); void (*update)(Actor13790 *); void (*leave)(Actor13790 *); };
+struct Slot13790 { unsigned short used; unsigned short id; Actor13790 *actor; char unk8[0x38]; };
+struct SlotInfo13790 { char unk0[0x14]; unsigned int count; };
+struct Slots13790 { char unk0[0x1c]; SlotInfo13790 *info; char unk20[8]; Slot13790 *slots; };
+
+/* func_00012D60, as it is inlined here */
+static __forceinline void set_state_13790(Actor13790 *actor, unsigned int next)
+{
+    extern int g_player;
+    extern void *D_001E3628[], *D_001E3620[];
+    void func_000F8FA0(int);
+    if ((int)actor == g_player && next != 0x15 && next != 0)
+        return;
+    if (D_001E3628[actor->state * 3])
+        ((void (*)(Actor13790 *))D_001E3628[actor->state * 3])(actor);
+    actor->state = (unsigned char)next;
+    if (D_001E3620[(unsigned char)next * 3])
+        ((void (*)(Actor13790 *))D_001E3620[(unsigned char)next * 3])(actor);
+    func_000F8FA0((int)actor);
+}
 
 void func_000131E0(float*p){extern float D_001D27B8,D_001D28AC;if(*p<D_001D27B8)*p=(float)((double)*p+D_001D28AC);if(*p>D_001D28AC)*p-=D_001D28AC;}
 
