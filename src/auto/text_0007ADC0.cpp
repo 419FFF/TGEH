@@ -266,10 +266,6 @@ void func_0007B560(int *param_1, int param_2)
 {
   int func_0011CD40(...);
   float func_00131760(void);
-  extern float D_001D3E00;
-  extern float D_001D2C00;
-  extern float D_001D27B0;
-  extern float D_001D31D0;
   int func_0011CDF0(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
@@ -278,50 +274,31 @@ void func_0007B560(int *param_1, int param_2)
   int func_0011CF30(...);
   int func_0011CFC0(...);
   int func_0011CF90(...);
-  int *puVar1;
-  int iVar2;
-  unsigned int uVar3;
-  double lVar4;
+  unsigned int i;
 
-  iVar2 = func_0011CD40(10,0x19,1,10,1);
-  *param_1 = iVar2;
-  uVar3 = 0;
-  do {
-    lVar4 = func_00131760();
-    *(float *)(uVar3 + *(int *)(*param_1 + 4)) = (float)(lVar4 * D_001D3E00 - D_001D2C00);
-    *(int *)(*(int *)(*param_1 + 4) + 4 + uVar3) = 0;
-    lVar4 = func_00131760();
-    uVar3 = uVar3 + 0xc;
-    *(float *)(*(int *)(*param_1 + 4) + -4 + uVar3) = (float)(lVar4 * D_001D3E00 - D_001D2C00);
-  } while (uVar3 < 0x78);
-  uVar3 = 0;
-  do {
-    lVar4 = func_00131760();
-    *(float *)(uVar3 + *(int *)(*param_1 + 0xc)) = (float)(lVar4 * D_001D3E00 - D_001D2C00);
-    *(int *)(*(int *)(*param_1 + 0xc) + 4 + uVar3) = 0x3dcccccd;
-    lVar4 = func_00131760();
-    uVar3 = uVar3 + 0xc;
-    *(float *)(*(int *)(*param_1 + 0xc) + -4 + uVar3) = (float)(lVar4 * D_001D3E00 - D_001D2C00);
-  } while (uVar3 < 300);
-  **(int **)(*param_1 + 0x14) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x14) + 4) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x14) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f4ccccd;
-  uVar3 = 0;
-  do {
-    lVar4 = func_00131760();
-    lVar4 = lVar4 + D_001D27B0;
-    iVar2 = *(int *)(*param_1 + 0x1c);
-    *(float *)(uVar3 + iVar2) = (float)(lVar4 * D_001D31D0);
-    puVar1 = (int *)(*(int *)(*param_1 + 0x1c) + uVar3);
-    iVar2 = *(int *)(*param_1 + 0x1c) + uVar3;
-    uVar3 = uVar3 + 8;
-    *(int *)(iVar2 + 4) = *puVar1;
-  } while (uVar3 < 0x50);
-  **(int **)(*param_1 + 0x24) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 0xc) = 0x3f800000;
+  *param_1 = func_0011CD40(10,0x19,1,10,1);
+  for (i = 0; i < 0x78; i += 0xc) {
+    *(float *)(*(int *)(*param_1 + 4) + i) = func_00131760() * 0.4f - 0.2f;
+    *(float *)(*(int *)(*param_1 + 4) + i + 4) = 0.0f;
+    *(float *)(*(int *)(*param_1 + 4) + i + 8) = func_00131760() * 0.4f - 0.2f;
+  }
+  for (i = 0; i < 300; i += 0xc) {
+    *(float *)(*(int *)(*param_1 + 0xc) + i) = func_00131760() * 0.4f - 0.2f;
+    *(float *)(*(int *)(*param_1 + 0xc) + i + 4) = 0.1f;
+    *(float *)(*(int *)(*param_1 + 0xc) + i + 8) = func_00131760() * 0.4f - 0.2f;
+  }
+  (*(float **)(*param_1 + 0x14))[0] = 1.0f;
+  (*(float **)(*param_1 + 0x14))[1] = 1.0f;
+  (*(float **)(*param_1 + 0x14))[2] = 1.0f;
+  (*(float **)(*param_1 + 0x14))[3] = 0.8f;
+  for (i = 0; i < 0x50; i += 8) {
+    *(float *)(*(int *)(*param_1 + 0x1c) + i) = (func_00131760() + 1.0f) * 7.0f;
+    *(float *)(*(int *)(*param_1 + 0x1c) + i + 4) = *(float *)(*(int *)(*param_1 + 0x1c) + i);
+  }
+  (*(float **)(*param_1 + 0x24))[0] = 0.0f;
+  (*(float **)(*param_1 + 0x24))[1] = 0.0f;
+  (*(float **)(*param_1 + 0x24))[2] = 1.0f;
+  (*(float **)(*param_1 + 0x24))[3] = 1.0f;
   func_0011CDF0(param_2);
   func_0011CE10(param_2,0);
   func_0011CE20(param_2,0);
