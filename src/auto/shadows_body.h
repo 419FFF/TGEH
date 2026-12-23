@@ -826,7 +826,7 @@
 #endif
 #if B(23)
 #define j index
-  for (j = 0; j < _D_00307C78; ++j) {
+  for (j = 0; j < _D_00307C78; j++) {
 #else
   for (unsigned j = 0; j < _D_00307C78; ++j) {
 #endif
