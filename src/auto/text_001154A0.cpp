@@ -453,6 +453,25 @@ void _func_00116160(unsigned short *p)
   _func_001160B0(p);
 }
 
+/* A playing animation: how far it is depends on its mode (0 stopped, 1 clamp, 2 loop, 3 ping-pong, 4 clamp
+   backwards, 5 loop backwards). */
+struct AnimPlay_001161D0 {
+    int unk_0x00[3];
+    unsigned short *anim;
+    int mode;
+    int unk_0x14;
+    unsigned short start;
+    unsigned short end;
+    float speed;
+    float startTime;
+    float time;
+};
+
+struct AnimEntry_00326194 {
+    unsigned int (*getEnd)(AnimPlay_001161D0 *);
+    int unk_0x04[5];
+};
+
 float _func_001161D0(int p,int delta) {
  extern float D_001D27B8,D_0032923C,D_001D290C,D_001D27B0;
  extern int D_0000FFFF; extern unsigned char D_00326194;
