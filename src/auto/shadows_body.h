@@ -553,9 +553,17 @@
     func_001649C8(desc[5], desc[6], 1, 0, 30, 0, texture, 0, desc[5] * 4);
     texture[1] = ((int *)src)[1];
     D_00307C80 = (int)texture;
+#if B(29)
+    GetSurfaceLevel(D_00307C88, 0, (int *)&destination);
+#else
     destination = func_0014E340(D_00307C88, 0);
+#endif
     func_0014B1D0(destination, 0);
+#if B(29)
+    GetSurfaceLevel(D_00307C80, 0, &sample);
+#else
     sample = func_0014E340(D_00307C80, 0);
+#endif
     func_0014E230(sample, desc);
     float width = (float)desc[5], height = (float)desc[6];
     QuadVertex quad[4];
