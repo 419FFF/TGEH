@@ -49,6 +49,8 @@ struct ShowE5 {
     unsigned int previous;
     char idle;
 };
+extern "C" double fabs(double);
+#pragma intrinsic(fabs)
 extern float D_001E461C;
 extern int D_00322490, D_003227EC, D_00322808;
 extern char D_003227C8;
