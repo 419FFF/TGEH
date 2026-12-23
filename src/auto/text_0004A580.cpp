@@ -399,6 +399,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
         break;
     }
     case 12:
+        if (skip & 32768) break;
         if (func_000A1F50(s->animAttack) == 0)
             s->state = 0;
         break;
