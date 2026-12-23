@@ -25,8 +25,19 @@ struct HeapSegment {
     unsigned char unk34[12];
     HeapFreeEntry *LastEntry;
 };
+struct HeapUncommittedRange {
+    HeapUncommittedRange *Next;
+    unsigned long Address;
+    unsigned long Size;
+    unsigned long filler;
+};
 struct Heap {
-    unsigned char unk0[0x14];
+    unsigned short Size;
+    unsigned short PreviousSize;
+    unsigned char SegmentIndex;
+    unsigned char EntryFlags;
+    unsigned char unk6[10];
+    unsigned long Signature;
     unsigned long Flags;
     unsigned long ForceFlags;
     unsigned long VirtualMemoryThreshold;
@@ -345,7 +356,7 @@ LookInNonDedicatedList:
             status = 0xc0000017;
         } else if (heap->Flags & 2) {
             virtualBlock = 0;
-            allocationSize += 0x20;
+            allocationSize = allocationSize + 0x20;
             status = NtAllocateVirtualMemory((void **)&virtualBlock, 0, &allocationSize,
                                              0x1000 | ((flags & 8) ? 0 : 0x800000), 4);
             if (status >= 0) {
@@ -374,12 +385,8 @@ LookInNonDedicatedList:
         if (lockAcquired)
             RtlLeaveCriticalSection(heap->LockVariable);
     }
-    if (returnValue != 0) {
-        HeapEvent event = { returnValue, size, 0 };
-        int *hook = *(int **)(__readfsdword(0x20) + 0x250);
-        if (hook != 0)
-            ((void (__stdcall *)(int, void *))hook[5])(10, &event);
-    }
+    if (returnValue != 0)
+        NotifyHeapEvent(10, returnValue, size);
     return returnValue;
 }
 unsigned char __stdcall func_0010E21A(void *heapHandle, unsigned long flags, void *mem)
