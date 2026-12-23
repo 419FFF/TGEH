@@ -498,10 +498,14 @@ static __forceinline void slide_update(int param_1, int *param_2)
             *(float *)&query.unk8 = 0.0f;
         else
             query.unk8 = 0;
-        query.height = 30.0f;
+        if (!(V & 64))
+            query.height = 30.0f;
         query.x = D_002EE848 * 0.4f + 5.0f;
         query.z = D_002EE850 * 0.4f + 5.0f;
+        if (V & 64)
+            query.height = 30.0f;
     }
+    if (V & 128) return;
     func_0006D7A0(param_1, param_2 + 4, &query);
     if (!(query.result & 0x102))
         param_2[0] = 2;
