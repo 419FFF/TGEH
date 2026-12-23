@@ -859,25 +859,15 @@ static __forceinline void Row(XmModule *mod)
       {
         chan->basePeriod = XmAmigaPeriod(chan->realNote, smp->finetune);
       }
-#ifdef TAIL
-      TAIL
-#else
       if (!porta)
       {
         chan->period = chan->basePeriod;
-        chan->flags |= 8;
       }
-      chan->periodDelta = 0;
-      chan->flags |= 3;
-#endif
+      chan->flags |= 8;
     }
-#ifdef AFTER
-    AFTER
-#endif
-#ifndef HASINST
-#define HASINST note->instrument
-#endif
-    if (HASINST)
+    chan->periodDelta = 0;
+    chan->flags |= 3;
+    if (note->instrument)
     {
       func_0012BE70((int) chan, (int) smp);
     }
