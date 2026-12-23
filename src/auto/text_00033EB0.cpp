@@ -292,8 +292,7 @@ void func_00034730(Entity34730 *a, State34730 *b)
   b->i3b0 = 0;
   b->i310 = -1;
   b->f31c = D_00307DB4;
-  b->i328 = 0;
-  b->f32c = 0.5f;
+  ((Timer34730 *)&b->i328)->set(0.0f, 0.5f);
   if (func_0009F820() & 0x80) {
     Vec34730 pos(a->posF4.x, a->posF4.y, a->posF4.z);
     Vec34730 rot;
