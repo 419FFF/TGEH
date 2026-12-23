@@ -138,8 +138,10 @@ static __forceinline void DrawShadows() {
   _func_001383B0();
   _func_0012F120(world.m);
   _func_001364D0(world.m);
+  OPEN
   int target = _func_0014B4A0();
   int saved = _func_0014B4C0();
+  Matrix oldModel, oldProjection, scratch;
   SetTexture0(D_00307C74);
   SET_RS(D_00332458, D_00159EF0, 1, 1)
   SET_RS(D_0033245C, D_00159EF4, 1, 1)
