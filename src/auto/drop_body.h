@@ -131,7 +131,13 @@
     COPY_VEC3(&v, p + 0xe8);
     vec3_sub(&up, q + 0x2a0, &offset);
     func_0012EA60(&up);
+#if UPROW == 1
+    COPY_VEC3(&swing.row[1], &up);
+#elif UPROW == 2
+    *(DropVec3 *)&swing.row[1] = *(DropVec3 *)&up;
+#else
     MOVE_VEC3(&swing.row[1], &up);
+#endif
     func_0012EE00(&swing.row[0], &swing.row[1], &swing.row[2]);
     func_0012EA60(&swing.row[0]);
     func_0012E650(&swing.row[3], &v);
