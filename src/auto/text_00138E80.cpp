@@ -264,12 +264,13 @@ static __declspec(noinline) void func_00139690(int self)
 
 static __declspec(noinline) void func_001396C0(int obj, int k)
 {
-    extern int D_00332AD8; extern char *D_00332AD4;
+    extern int D_00332AD8;
+    extern char *D_00332AD4;
     int func_0013AF70(...), func_0013AF50(...), func_0012E460(...), func_00131EB0(...), func_00131D60(...);
+    struct Packet { int data; unsigned int size; int done; int *status; int event; int stamp; };
     unsigned int rem, cnt;
     int off;
     char *buf;
-    struct { int a; unsigned int sz; int c; int d; int e; int f; } v;
 
     if (*(int *)(obj + 0x90) == 1 && k == 0) {
         func_0013AF70(D_00332AD8);
@@ -283,14 +284,14 @@ static __declspec(noinline) void func_001396C0(int obj, int k)
     rem = 0x12000;
     off = 0;
     func_0013AF70(D_00332AD8);
-    for (;;) {
+    while (rem > 0) {
         cnt = *(int *)(*(int *)(obj + 0xc) + 0x20) - *(int *)(obj + 0x98);
-        if (rem <= cnt) {
-            func_00131D60(*(int *)(obj + 0x94), (int)buf + off, rem);
+        if (cnt >= rem) {
+            func_00131D60(*(int *)(obj + 0x94), buf + off, rem);
             *(int *)(obj + 0x98) += rem;
             break;
         }
-        func_00131D60(*(int *)(obj + 0x94), (int)buf + off, cnt);
+        func_00131D60(*(int *)(obj + 0x94), buf + off, cnt);
         *(int *)(obj + 0x98) += cnt;
         off += cnt;
         rem -= cnt;
@@ -301,32 +302,29 @@ static __declspec(noinline) void func_001396C0(int obj, int k)
         }
         func_00131EB0(*(int *)(obj + 0x94), *(int *)(*(int *)(obj + 0xc) + 0x1c), 0);
         *(int *)(obj + 0x98) = 0;
-        if (rem == 0) break;
     }
     func_0013AF50(D_00332AD8);
-    memcpy(*(void **)(obj + 0xa0 + k * 4), buf, 0x12000);
-    v.a = *(int *)(obj + 0xa0 + k * 4);
-    v.c = 0;
-    v.e = 0;
-    v.f = 0;
-    v.d = (int)(obj + 0xac + k * 4);
-    *(int *)v.d = 0x8000000a;
-    v.sz = 0x12000;
-    {
-        int *dev = *(int **)(obj + 0x9c);
-        ((void (__stdcall *)(int *, void *, int))(*(int **)dev)[4])(dev, &v, 0);
-    }
-    cnt = *(int *)(obj + 0x90);
-    if ((cnt == 3 || cnt == 1) && k == 2) {
-        if (cnt == 1) {
-            if ((*(unsigned char *)(obj + 0xb8) & 4) == 0) {
+    memcpy(((void **)(obj + 0xa0))[k], buf, 0x12000);
+    Packet packet;
+    int data = ((int *)(obj + 0xa0))[k];
+    int *status = &((int *)(obj + 0xac))[k];
+    memset(&packet, 0, sizeof(packet));
+    packet.data = data;
+    *status = 0x8000000a;
+    packet.status = status;
+    packet.size = 0x12000;
+    int *stream = *(int **)(obj + 0x9c);
+    (*(void (__stdcall ***)(int *, void *, int))stream)[4](stream, &packet, 0);
+    int state = *(int *)(obj + 0x90);
+    if ((state == 3 || state == 1) && k == 2) {
+        if (state == 1) {
+            if (*(unsigned char *)(obj + 0xb8) & 4)
+                func_00139690(obj);
+            else
                 *(int *)(obj + 0x90) = 2;
-                return;
-            }
-            func_00139690(obj);
-            return;
+        } else {
+            *(int *)(obj + 0x90) = 4;
         }
-        *(int *)(obj + 0x90) = 4;
     }
 }
 
@@ -341,66 +339,64 @@ void _func_001398C0(void)
     int list[10];
     int *node;
     int obj;
-    char did;
+    bool did;
 
     func_00109CF3(D_00332ACC, -1);
-    if (D_00332ADC == 0) {
+    while (D_00332ADC == 0) {
         do {
-            do {
-                func_0013AF50(D_00332AD8);
-                n = 0;
-                did = 0;
-                node = (int *)D_00332AE0;
-                while (node) {
-                    list[n] = node[2];
-                    node = (int *)*node;
-                    n++;
-                }
-                for (i = 0; i < n; i++) {
-                    obj = list[i];
-                    switch (*(int *)(obj + 0x90)) {
-                    case 6:
-                        ::func_00139170((void *)obj);
-                        if (*(int *)(obj + 0xc0) != 0) func_0011C3E0(obj + 0xc4);
-                        *(int *)(obj + 0xc0) = 0;
-                        func_00139460(obj, *(int *)(obj + 0xbc));
-                        func_0011C3E0(obj);
-                        func_00116FB0(obj);
-                        func_00109C1F(D_00332AEC);
-                        did = 1;
-                        break;
-                    case 1:
-                    case 4:
-                        if (*(char *)(obj + 0xba) != 0) {
-                            for (j = 0; j < 3; j++) {
-                                if (*(int *)(obj + 0xac + j * 4) != 0) break;
-                            }
-                            if (j == 3) {
-                                *(int *)(obj + 0x90) = 5;
-                                ::func_00139170((void *)obj);
-                                did = 1;
-                            } else {
-                                *(int *)(obj + 0x90) = 4;
-                            }
+            func_0013AF50(D_00332AD8);
+            n = 0;
+            did = false;
+            node = (int *)D_00332AE0;
+            while (node) {
+                list[n] = node[2];
+                node = (int *)*node;
+                n++;
+            }
+            for (i = 0; i < n; i++) {
+                obj = list[i];
+                switch (*(int *)(obj + 0x90)) {
+                case 5:
+                    ::func_00139170((void *)obj);
+                    did = true;
+                    break;
+                case 6:
+                    ::func_00139170((void *)obj);
+                    if (*(int *)(obj + 0xc0) != 0) func_0011C3E0(obj + 0xc4);
+                    *(int *)(obj + 0xc0) = 0;
+                    func_00139460(obj, *(int *)(obj + 0xbc));
+                    func_0011C3E0(obj);
+                    func_00116FB0(obj);
+                    func_00109C1F(D_00332AEC);
+                    did = true;
+                    break;
+                case 1:
+                case 4:
+                    if (*(char *)(obj + 0xba) != 0) {
+                        for (j = 0; j < 3; j++) {
+                            if (*(int *)(obj + 0xac + j * 4) != 0) break;
+                        }
+                        if (j == 3) {
+                            *(int *)(obj + 0x90) = 5;
+                            ::func_00139170((void *)obj);
+                            did = true;
                         } else {
-                            for (j = 0; j < 3; j++) {
-                                if (*(int *)(obj + 0xac + j * 4) == 0) {
-                                    ::func_001396C0(obj, j);
-                                    did = 1;
-                                }
+                            *(int *)(obj + 0x90) = 4;
+                        }
+                    } else {
+                        for (j = 0; j < 3; j++) {
+                            if (*(int *)(obj + 0xac + j * 4) == 0) {
+                                ::func_001396C0(obj, j);
+                                did = true;
                             }
                         }
-                        break;
-                    case 5:
-                        ::func_00139170((void *)obj);
-                        did = 1;
-                        break;
                     }
+                    break;
                 }
-                func_0013AF70(D_00332AD8);
-            } while (did);
-            func_00109CF3(D_00332ACC, -1);
-        } while (D_00332ADC == 0);
+            }
+            func_0013AF70(D_00332AD8);
+        } while (did);
+        func_00109CF3(D_00332ACC, -1);
     }
     D_00332ADC = 0;
 }
