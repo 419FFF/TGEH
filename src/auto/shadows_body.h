@@ -918,6 +918,9 @@
         colors[2][2] = 90 / 255.0f;
         ALPHA
       } else {
+#if B(25)
+        CASE_4
+#endif
         colors[0][2] = 190 / 255.0f;
         colors[1][2] = colors[2][2] = 100 / 255.0f;
         ALPHA
