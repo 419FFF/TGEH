@@ -201,8 +201,8 @@ static __forceinline void XmSeekEnvelope(XmChannel *chan, XmInstrument *ins, con
     else
       chan->volEnv.delta = 0;
     chan->volEnv.frac = (chan->volEnv.tick - from) * chan->volEnv.delta + start;
-    chan->volEnv.pos = next;
     chan->volEnv.value = chan->volEnv.frac >> 16;
+    chan->volEnv.pos = next;
   }
 }
 
