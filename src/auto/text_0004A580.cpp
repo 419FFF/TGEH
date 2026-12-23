@@ -536,6 +536,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
             vec3_sub(d, m + 12, m2 + 12);
             if (func_0012E9D0(d) > 1e-6f && !(CH(a, 0x10) & 0x20))
                 func_00047F00(a, m, s->pos, 0, 0, 0, 0);
+            if (skip & 131072) return;
         }
         func_001105E0(IN(a, 0x2c), m, 1);
     }
