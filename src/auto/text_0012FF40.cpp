@@ -3,11 +3,12 @@
 #include <math.h>
 #include <xmmintrin.h>
 struct Row4 { float v[4]; };
-static inline void Cross_00130590(float *out, const float *a, const float *b)
+struct Axis { float x, y, z; int w; };
+static __forceinline void CrossAxis(Axis *out, const Axis *a, const Axis *b)
 {
-  out[0] = a[1] * b[2] - a[2] * b[1];
-  out[1] = a[2] * b[0] - a[0] * b[2];
-  out[2] = a[0] * b[1] - a[1] * b[0];
+  out->x = a->y * b->z - a->z * b->y;
+  out->y = a->z * b->x - a->x * b->z;
+  out->z = a->x * b->y - a->y * b->x;
 }
 
 extern float D_001D27B0;
@@ -75,7 +76,6 @@ void func_00130590(float *p)
   float *u = p + 8;
   float *v;
   float new_var;
-  float t;
   ((int *) p)[3] = 0;
   ((int *) p)[7] = 0;
   ((int *) p)[11] = 0;
@@ -88,37 +88,37 @@ void func_00130590(float *p)
   v[1] = (new_var * u[2]) - (u[new_var3[0]] * p[2]);
   v[2] = (u[new_var3[0]] * p[1]) - (p[0] * u[1]);
   func_0012EA60(v);
-  t = u[new_var3[1] + 1];
-  p[new_var3[0]] = (u[new_var3[0] + 2] * v[1]) - (t * v[2]);
+  p[new_var3[0]] = (u[new_var3[0] + 2] * v[1]) - (u[new_var3[0] + 1] * v[2]);
   p[1] = (u[new_var3[0]] * v[2]) - (v[new_var3[0]] * u[2]);
   p[2] = (v[new_var3[0]] * u[1]) - (u[new_var3[0]] * v[1]);
 }
 
 void func_00130620(float *m, float *a, float *b, int p)
 {
-    float func_0012EA60(float *);
-    int func_0012FD80(float *, int);
-    float *dir = m + 8;
-    float *up = m + 4;
-    float x = b[0] - a[0];
-    float y = b[1] - a[1];
-    float z = b[2] - a[2];
-    up[0] = 0.0f;
-    up[1] = 1.0f;
-    up[2] = 0.0f;
-    dir[2] = z;
-    dir[0] = x;
-    dir[1] = y;
-    m[0] = up[1] * dir[2] - up[2] * dir[1];
-    m[1] = up[2] * dir[0] - dir[2] * up[0];
-    m[2] = dir[1] * up[0] - up[1] * dir[0];
-    up[0] = m[2] * dir[1] - m[1] * dir[2];
-    up[1] = m[0] * dir[2] - dir[0] * m[2];
-    up[2] = m[1] * dir[0] - dir[1] * m[0];
-    func_0012EA60(m);
-    func_0012EA60(up);
-    func_0012EA60(dir);
-    func_0012FD80(m, p);
+  float func_0012EA60(float *);
+  int func_0012FD80(float *, int);
+  float *dir = m + 8;
+  float *up = m + 4;
+  float x = b[0] - a[0];
+  float y = b[1] - a[1];
+  float z = b[2] - a[2];
+  up[0] = 0.0f;
+  up[1] = 1.0f;
+  up[2] = (m[1] * (m + 8)[0]) - ((m + 8)[1] * m[0]);
+  up[2] = 0.0f;
+  (m + 8)[2] = z;
+  (m + 8)[0] = x;
+  dir[1] = y;
+  m[0] = (up[1] * dir[2]) - (up[2] * dir[1]);
+  m[1] = (up[2] * dir[0]) - (dir[2] * up[0]);
+  m[2] = (dir[1] * up[0]) - (up[1] * dir[0]);
+  up[0] = (m[2] * dir[1]) - (m[1] * dir[2]);
+  up[1] = (m[0] * dir[2]) - (dir[0] * m[2]);
+  up[2] = (m[1] * dir[0]) - (dir[1] * m[0]);
+  func_0012EA60(m);
+  func_0012EA60(up);
+  func_0012EA60(dir);
+  func_0012FD80(m, p);
 }
 
 void func_00130700(float *out, float *m) { extern float _func_00131220(float); extern float _func_00131610(float, float); extern float D_001DF750; float len = _func_00131220(m[4] * m[4] + m[0] * m[0]); if (len > D_001DF750) { out[0] = _func_00131610(-m[9], m[10]); out[1] = _func_00131610(m[8], len); out[2] = _func_00131610(-m[4], m[0]); } else { out[0] = _func_00131610(m[6], m[5]); out[1] = _func_00131610(m[8], len); out[2] = 0.0f; } }
@@ -183,28 +183,35 @@ void func_001308D0(float *q, float *m)
 extern float D_001D27B0, D_001D3324;
 void _func_001309B0(float *m, float *a, float *b)
 {
+  float *new_var2;
+  float new_var;
   float t;
-  float d;
+  float *new_var3;
   t = a[0] * a[0];
   m[0] = 1.0f - (t + t);
-  m[4] = a[1] * a[0] * -2.0f;
-  m[8] = a[2] * a[0] * -2.0f;
-  d = a[1] * b[1] + a[0] * b[0] + a[2] * b[2];
-  t = d * a[0];
+  new_var3 = a;
+  m[4] = (new_var3[1] * new_var3[0]) * (-2.0f);
+  m[8] = (a[2] * new_var3[0]) * (-2.0f);
+  t = (new_var = (((new_var3[1] * b[1]) + (new_var3[0] * b[0])) + (new_var3[2] * b[2])) * new_var3[0]);
+  if (((!new_var3) && (!new_var3)) != 0)
+  {
+  }
   m[12] = t + t;
-  m[1] = a[1] * a[0] * -2.0f;
-  t = a[1] * a[1];
+  m[1] = (a[1] * a[0]) * (-2.0f);
+  new_var2 = a;
+  t = new_var2[1] * new_var2[1];
+  if ((new_var3 && new_var3) && new_var2)
+  {
+  }
   m[5] = 1.0f - (t + t);
-  m[9] = a[1] * a[2] * -2.0f;
-  d = a[1] * b[1] + a[0] * b[0] + a[2] * b[2];
-  t = d * a[1];
+  m[9] = (new_var2[1] * new_var2[2]) * (-2.0f);
+  t = (((new_var3[1] * b[1]) + (new_var2[0] * b[0])) + (new_var2[2] * b[2])) * a[1];
   m[13] = t + t;
-  m[2] = a[2] * a[0] * -2.0f;
-  m[6] = a[1] * a[2] * -2.0f;
-  t = a[2] * a[2];
+  m[2] = (a[2] * new_var2[0]) * (-2.0f);
+  m[6] = (((double) new_var2[1]) * new_var3[2]) * (-(2.0f * 1.0f));
+  t = new_var2[2] * new_var2[2];
   m[10] = 1.0f - (t + t);
-  d = a[1] * b[1] + a[0] * b[0] + a[2] * b[2];
-  t = d * a[2];
+  t = (((new_var2[1] * b[1]) + (new_var3[0] * b[0])) + (new_var3[2] * b[2])) * a[2];
   m[3] = 0.0f;
   m[7] = 0.0f;
   m[11] = 0.0f;
