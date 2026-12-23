@@ -3,13 +3,10 @@
 #include "ghidra.h"
 struct Vec13B60 { float x, y, z; };
 
+struct IVec13B60 { int x, y, z; };
 static __forceinline void CopyVec(Vec13B60 *to, const Vec13B60 *from)
 {
-  Vec13B60 v;
-  v.x = from->x;
-  v.y = from->y;
-  v.z = from->z;
-  *to = v;
+  *(IVec13B60 *)to = *(const IVec13B60 *)from;
 }
 
 /* the same code as the func_0001E500 and func_000204F0 of text_000204F0.cpp: a static copy gets the original's
