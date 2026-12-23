@@ -156,8 +156,10 @@ static __forceinline void SLOT_MISSING(unsigned int i)
 #define DECL_T
 #define DECL_BUF
 #define DECL_OUT int out;
-#define CHECK_BEGIN {
-#define CHECK_END }
+#define CHECK_BEGIN
+#define CHECK_END
+#define DECL_OUT14 int out;
+#define DECL_CRC int crc;
 #define DECL_TEXT int& out = text[0];
 
 /* The next state for each error. */
