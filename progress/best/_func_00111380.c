@@ -1,4 +1,4 @@
-/* _func_00111380: the closest attempt so far, 92.6% match, by deep-permuter; it belongs in src/auto/text_00110E00.cpp */
+/* _func_00111380: the closest attempt so far, 62.1% match, by deep-permuter; it belongs in src/auto/text_00110E00.cpp */
 
 bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
 {
@@ -18,6 +18,7 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   extern float D_001D27EC;
   char cVar1;
   int iVar2;
+  float new_var;
   unsigned char *puVar3;
   int iVar4;
   undefined4 *puVar5;
@@ -31,6 +32,7 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   unsigned char *local_9c;
   undefined4 axis[3];
   int local_8c;
+  int new_var2;
   int local_88;
   undefined4 normal[4];
   undefined4 c[4];
@@ -53,23 +55,25 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   *((float *) (&c[3])) = 1.0f;
   func_0012F890(&a[0], param_1);
   func_0012F890(&b[0], param_1);
-  func_0012F890(&c[0], param_1);
-  vertices[0] = a[0];
+  D_00326144 = 0;
+  func_0012F890(&c[D_00326144], param_1);
+  vertices[D_00326144] = a[D_00326144];
   vertices[1] = a[1];
   vertices[2] = a[2];
-  vertices[3] = b[0];
+  vertices[3] = b[D_00326144];
   vertices[4] = b[1];
   vertices[5] = b[2];
-  vertices[6] = c[0];
+  vertices[6] = c[D_00326144];
   vertices[7] = c[1];
   vertices[8] = c[2];
-  func_0012E6D0(edges[0], &b[0], &a[0]);
-  func_0012E6D0(edges[1], &c[0], &b[0]);
-  func_0012E6D0(edges[2], &a[0], &c[0]);
-  func_0012EE00(&normal[0], edges[1], edges[0]);
-  func_0012EA60(&normal[0]);
+  func_0012E6D0(edges[D_00326144], &b[D_00326144], &a[D_00326144]);
+  func_0012E6D0(edges[1], &c[D_00326144], &b[D_00326144]);
+  func_0012E6D0(edges[2], &a[D_00326144], &c[D_00326144]);
+  func_0012EE00(&normal[D_00326144], edges[1], edges[D_00326144]);
+  new_var2 = D_00326144;
+  func_0012EA60(&normal[new_var2]);
   puVar5 = (undefined4 *) ((unsigned char *) (&D_001E7CB0));
-  iVar4 = 0;
+  iVar4 = new_var2;
   {
     lVar8 = func_0012E8C0(param_2, puVar5);
     local_a8 = lVar8;
@@ -91,8 +95,8 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
       iVar6 = iVar6 + 0xc;
       iVar2 = iVar2 + (-1);
     }
-    while (iVar2 != 0);
-    lVar8 = func_0012E8C0(&vertices[0], puVar5);
+    while (iVar2 != new_var2);
+    lVar8 = func_0012E8C0(&vertices[new_var2], puVar5);
     local_a4 = lVar8;
     local_a0 = lVar8;
     puVar7 = &vertices[3];
@@ -112,19 +116,19 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
       puVar7 = puVar7 + 3;
       iVar6 = iVar6 + (-1);
     }
-    while (iVar6 != 0);
+    while (iVar6 != new_var2);
     D_00326138 = *puVar5;
     D_0032613C = puVar5[1];
     D_00326140 = puVar5[2];
     cVar1 = func_00110940(local_a8, local_ac, local_a4, local_a0);
     if (cVar1 != '\0')
     {
-      return 0;
+      return new_var2;
     }
     iVar4 = iVar4 + 0xc;
     puVar5 = puVar5 + 3;
   }
-  lVar8 = func_0012E8C0(param_2, &normal[0]);
+  lVar8 = func_0012E8C0(param_2, &normal[new_var2]);
   local_a0 = lVar8;
   local_a4 = lVar8;
   iVar6 = 7;
@@ -132,7 +136,7 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   do
   {
     iVar4 = iVar4 + 0xc;
-    lVar8 = func_0012E8C0(iVar4, &normal[0]);
+    lVar8 = func_0012E8C0(iVar4, &normal[new_var2]);
     if (lVar8 > local_a4)
     {
       local_a4 = lVar8;
@@ -144,15 +148,15 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
     }
     iVar6 = iVar6 + (-1);
   }
-  while (iVar6 != 0);
-  lVar8 = func_0012E8C0(&vertices[0], &normal[0]);
+  while (iVar6 != new_var2);
+  lVar8 = func_0012E8C0(&vertices[new_var2], &normal[new_var2]);
   local_ac = lVar8;
   local_a8 = lVar8;
   puVar5 = &vertices[3];
   iVar4 = 2;
   do
   {
-    lVar8 = func_0012E8C0(puVar5, &normal[0]);
+    lVar8 = func_0012E8C0(puVar5, &normal[new_var2]);
     if (lVar8 > local_a8)
     {
       local_a8 = lVar8;
@@ -165,26 +169,26 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
     puVar5 = puVar5 + 3;
     iVar4 = iVar4 + (-1);
   }
-  while (iVar4 != 0);
-  D_00326138 = normal[0];
+  while (iVar4 != new_var2);
+  D_00326138 = normal[new_var2];
   D_0032613C = normal[1];
   D_00326140 = normal[2];
   cVar1 = func_00110940(local_a0, local_a4, local_ac, local_a8);
   if (cVar1 != '\0')
   {
-    return 0;
+    return new_var2;
   }
-  local_9c = edges[0];
-  local_8c = 0;
+  local_9c = edges[new_var2];
+  local_8c = new_var2;
   do
   {
     puVar3 = (unsigned char *) (&D_001E7CB0);
-    local_88 = 0;
+    local_88 = new_var2;
     do
     {
-      func_0012EE00(&axis[0], local_9c, puVar3);
-      func_0012EA60(&axis[0]);
-      lVar8 = func_0012E8C0(param_2, &axis[0]);
+      func_0012EE00(&axis[new_var2], local_9c, puVar3);
+      func_0012EA60(&axis[new_var2]);
+      lVar8 = func_0012E8C0(param_2, &axis[new_var2]);
       local_a0 = lVar8;
       ;
       iVar6 = 7;
@@ -192,27 +196,28 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
       do
       {
         iVar4 = iVar4 + 0xc;
-        lVar8 = func_0012E8C0(iVar4, &axis[0]);
+        lVar8 = func_0012E8C0(iVar4, &axis[new_var2]);
         if (lVar8 > lVar8)
         {
           local_a4 = lVar8;
         }
         else
-          if (lVar8 < local_a0)
+          if (lVar8 < (new_var = local_a0))
         {
           local_a0 = lVar8;
         }
         iVar6 = iVar6 + (-1);
       }
-      while (iVar6 != 0);
-      lVar8 = func_0012E8C0(&vertices[0], &axis[0]);
+      while (iVar6 != new_var2);
+      lVar8 = func_0012E8C0(&vertices[new_var2], &axis[new_var2]);
       local_ac = lVar8;
       local_a8 = lVar8;
       puVar5 = &vertices[3];
       iVar4 = 2;
+      new_var2 = iVar4 != new_var2;
       do
       {
-        lVar8 = func_0012E8C0(puVar5, &axis[0]);
+        lVar8 = func_0012E8C0(puVar5, &axis[new_var2]);
         if (lVar8 > local_a8)
         {
           local_a8 = lVar8;
@@ -225,15 +230,15 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
         puVar5 = puVar5 + 3;
         iVar4 = iVar4 + (-1);
       }
-      while (iVar4 != 0);
-      func_0012EA60(&axis[0]);
-      D_00326138 = axis[0];
+      while (new_var2);
+      func_0012EA60(&axis[new_var2]);
+      D_00326138 = axis[new_var2];
       D_0032613C = axis[1];
       D_00326140 = axis[2];
       cVar1 = func_00110940(local_a0, local_a4, local_ac, local_a8);
       if (cVar1 != '\0')
       {
-        return 0;
+        return new_var2;
       }
       local_88 = local_88 + 0xc;
       puVar3 = puVar3 + 0xc;

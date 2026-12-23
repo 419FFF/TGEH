@@ -1,55 +1,53 @@
-/* _func_00095CF0: the closest attempt so far, 76.6% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_00095B30.cpp */
+/* _func_00095CF0: the closest attempt so far, 88.3% match, by claude-opus-5-6-low-1; it belongs in src/auto/text_00095C90.cpp */
 
-void _func_00095CF0(int n, float *v)
+void _func_00095CF0(float *tris, unsigned int n)
 {
+  struct Part { float pos[3]; float center[3]; float radius; int unk1c; unsigned short *indices; unsigned int count; int pad28[2]; };
+  struct Mesh { Part *parts; unsigned int part_max; unsigned int part_count; };
   extern int *D_00307C0C;
-  extern float D_001D27B4;
-  extern double D_001D7208;
-  int _func_00117100(void);
-  int _func_00116A90(int, int, int);
-  int _func_00117130(void);
-  int _func_00095C90(float *);
-  int _func_00116E50(int, int, int, int);
-  int _func_00116FB0(int);
-  int *g = D_00307C0C;
-  int r;
-  g[2] = 0;
-  g[1] = 100;
-  _func_00117100();
-  D_00307C0C[0] = _func_00116A90(D_00307C0C[1] * 0x30, 1, 0);
-  _func_00117130();
-  g = D_00307C0C;
-  float *q = v + 4;
-  for (; n != 0; n--, q += 16) {
+  int func_00117100(void);
+  int func_00116A90(int, int, int);
+  int func_00117130(void);
+  int func_00116E50(void *, int, int, int);
+  int func_00116FB0(void *);
+  Part *parts;
+  unsigned int i;
+
+  ((Mesh *)D_00307C0C)->part_count = 0;
+  ((Mesh *)D_00307C0C)->part_max = 100;
+  func_00117100();
+  ((Mesh *)D_00307C0C)->parts = (Part *)func_00116A90(((Mesh *)D_00307C0C)->part_max * sizeof(Part), 1, 0);
+  func_00117130();
+  for (i = 0; i < n; i++) {
+    float *q = tris + i * 16;
     float t[3];
-    t[0] = (q[-4] + q[4] + q[0]) * D_001D27B4;
-    t[1] = (q[5] + q[-3] + q[1]) * D_001D27B4;
-    t[2] = (q[6] + q[-2] + q[2]) * D_001D27B4;
-    t[0] = t[0] - (float)fmod(t[0], D_001D7208);
-    t[1] = t[1] - (float)fmod(t[1], D_001D7208);
-    t[2] = t[2] - (float)fmod(t[2], D_001D7208);
+    t[0] = (q[0] + q[4] + q[8]) * 0.33333334f;
+    t[1] = (q[1] + q[5] + q[9]) * 0.33333334f;
+    t[2] = (q[2] + q[6] + q[10]) * 0.33333334f;
+    t[0] = t[0] - (float)fmod(t[0], 1000.0);
+    t[1] = t[1] - (float)fmod(t[1], 1000.0);
+    t[2] = t[2] - (float)fmod(t[2], 1000.0);
     if (_func_00095C90(t) == -1) {
-      if (g[2] == g[1]) {
-        g = D_00307C0C;
-        g[0] = _func_00116E50(g[0], (g[1] * 3 + 300) * 16, 1, 1);
-        g[1] = g[1] + 100;
+      if (((Mesh *)D_00307C0C)->part_count == ((Mesh *)D_00307C0C)->part_max) {
+        ((Mesh *)D_00307C0C)->parts = (Part *)func_00116E50(((Mesh *)D_00307C0C)->parts, (((Mesh *)D_00307C0C)->part_max + 100) * sizeof(Part), 1, 1);
+        ((Mesh *)D_00307C0C)->part_max += 100;
       }
-      ((float *)g[0])[g[2] * 12] = t[0];
-      ((float *)g[0])[g[2] * 12 + 1] = t[1];
-      ((float *)g[0])[g[2] * 12 + 2] = t[2];
-      g[2]++;
+      ((Mesh *)D_00307C0C)->parts[((Mesh *)D_00307C0C)->part_count].pos[0] = t[0];
+      ((Mesh *)D_00307C0C)->parts[((Mesh *)D_00307C0C)->part_count].pos[1] = t[1];
+      ((Mesh *)D_00307C0C)->parts[((Mesh *)D_00307C0C)->part_count].pos[2] = t[2];
+      ((Mesh *)D_00307C0C)->part_count++;
     }
   }
-  r = _func_00116A90(g[2] * 0x30, 1, 0);
-  g = D_00307C0C;
-  for (unsigned i = 0; i < (unsigned)g[2]; i++) {
-    int *d = (int *)(r + i * 0x30);
-    int *s = (int *)(g[0] + i * 0x30);
-    d[0] = s[0]; d[1] = s[1]; d[2] = s[2];
-    d[7] = 0; d[6] = 0; d[8] = 0;
+  parts = (Part *)func_00116A90(((Mesh *)D_00307C0C)->part_count * sizeof(Part), 1, 0);
+  for (i = 0; i < ((Mesh *)D_00307C0C)->part_count; i++) {
+    parts[i].pos[0] = ((Mesh *)D_00307C0C)->parts[i].pos[0];
+    parts[i].pos[1] = ((Mesh *)D_00307C0C)->parts[i].pos[1];
+    parts[i].pos[2] = ((Mesh *)D_00307C0C)->parts[i].pos[2];
+    parts[i].indices = 0;
+    parts[i].unk1c = 0;
+    parts[i].count = 0;
   }
-  _func_00116FB0(g[0]);
-  g = D_00307C0C;
-  g[0] = r;
-  g[1] = g[2];
+  func_00116FB0(((Mesh *)D_00307C0C)->parts);
+  ((Mesh *)D_00307C0C)->parts = parts;
+  ((Mesh *)D_00307C0C)->part_max = ((Mesh *)D_00307C0C)->part_count;
 }

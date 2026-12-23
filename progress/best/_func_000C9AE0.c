@@ -1,4 +1,4 @@
-/* _func_000C9AE0: the closest attempt so far, 95.8% match, by deep-permuter; it belongs in src/auto/text_000C9AE0.cpp */
+/* _func_000C9AE0: the closest attempt so far, 95.9% match, by deep-permuter; it belongs in src/auto/text_000C9AE0.cpp */
 
 void func_000C9AE0(void)
 {
@@ -168,7 +168,7 @@ void func_000C9AE0(void)
       rot.m[12] += (func_00131230(a) * D_00316D30) * D_001D313C;
       rot.m[14] += (func_00131230(a) * D_00316D38) * D_001D313C;
       rot.m[12] += ((func_00131250(a) - D_001D27B0) * D_001D27EC) * D_00316D24;
-      rot.m[14] += ((func_00131250(a) - D_001D27B0) * D_001D27EC) * D_00316D2C;
+      rot.m[14] = rot.m[14] + (((func_00131250(a) - D_001D27B0) * D_001D27EC) * D_00316D2C);
       func_001105E0(*((int *) (D_00316948[D_00316C70] + 0x2c)), &rot, 0);
       rot = D_00316CC0;
       rot.m[12] -= (func_00131230(a) * D_00316D30) * D_001D313C;

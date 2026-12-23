@@ -1,4 +1,4 @@
-/* _func_00130AC0: the closest attempt so far, 55.3% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_0012FF40.cpp */
+/* _func_00130AC0: the closest attempt so far, 25.6% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_0012FF40.cpp */
 
 void func_00130AC0(float *m, float *axis, float *pivot, float angle)
 {

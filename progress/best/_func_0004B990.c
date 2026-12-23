@@ -1,4 +1,4 @@
-/* _func_0004B990: the closest attempt so far, 87.9% match, by deep-permuter; it belongs in src/auto/text_0004B5E0.cpp */
+/* _func_0004B990: the closest attempt so far, 89.8% match, by deep-permuter; it belongs in src/auto/text_0004B5E0.cpp */
 
 unsigned char __cdecl _func_0004B990(int p, int a)
 {
@@ -49,6 +49,7 @@ unsigned char __cdecl _func_0004B990(int p, int a)
   *((int *) (p + 0x74)) = 0;
 
   new_var = new_var3;
+  new_var = new_var;
   new_var = new_var;
   new_var = new_var;
   new_var = p + new_var;

@@ -1,4 +1,4 @@
-/* _func_0005FAD0: the closest attempt so far, 28.2% match, by deep-permuter; it belongs in src/auto/text_0005FAD0.cpp */
+/* _func_0005FAD0: the closest attempt so far, 54.8% match, by deep-permuter; it belongs in src/auto/text_0005FAD0.cpp */
 
 char func_0005FAD0(float *p, float *q, float *r)
 {

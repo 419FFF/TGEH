@@ -1,4 +1,4 @@
-/* _func_0008F2F0: the closest attempt so far, 74.9% match, by codex-gpt-6-luna-medium-5; it belongs in src/auto/text_0008E780.cpp */
+/* _func_0008F2F0: the closest attempt so far, 36.5% match, by codex-gpt-6-luna-medium-5; it belongs in src/auto/text_0008E780.cpp */
 
 void _func_0008F2F0(void) {
  int _func_0011F890(...); extern int D_001D6F74,D_00302DA4,D_00302DA8;

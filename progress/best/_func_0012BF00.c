@@ -1,9 +1,11 @@
-/* _func_0012BF00: the closest attempt so far, 17.0% match, by claude-opus-5-6-low-3; it belongs in src/auto/text_0012BD40.cpp */
+/* _func_0012BF00: the closest attempt so far, 17.7% match, by deep-permuter; it belongs in src/auto/text_0012BD40.cpp */
 
 void func_0012BF00(char *p)
 {
-  extern char D_003319A0, D_00331964;
-  extern int D_001E7EA8[], D_001E7EAC[];
+  extern char D_003319A0;
+  extern char D_00331964;
+  extern int D_001E7EA8[];
+  extern int D_001E7EAC[];
   void func_0012BE70(int, int);
   void func_0012BB70(char *, int);
   void func_0012BA40(char *, char *, char *, int, int, char *, int, int, int, char *, char *, char *, char *, int);
@@ -16,44 +18,60 @@ void func_0012BF00(char *p)
   char jumped;
   char *pat;
   int i;
+  int new_var;
   memset(empty, 0, sizeof(empty));
-  *(int *)(p + 0x154) = -1;
-  *(int *)(p + 0x150) = -1;
+  *((int *) (p + 0x154)) = -1;
+  *((int *) (p + 0x150)) = -1;
   jumped = 0;
-  pat = *(char **)p + (unsigned char)p[*(int *)(p + 0x148) + 0x2c] * 8;
+  pat = (*((char **) p)) + (((unsigned char) p[(*((int *) (p + 0x148))) + 0x2c]) * 8);
   if (pat == 0)
-    return;
-  for (i = 0; i < *(short *)(p + 0x18); i++)
   {
-    char *row = *(char **)(pat + 4) + i * 8;
-    unsigned char *notes = *(unsigned char **)(row + 4);
+    return;
+  }
+  for (i = 0; i < (*((short *) (p + 0x18))); i++)
+  {
+    char *row = (*((char **) (pat + 4))) + (i * 8);
+    unsigned char *notes = *((unsigned char **) (row + 4));
     unsigned char *note = empty;
-    char *ch, *ins, *smp;
-    unsigned char hi, lo, porta;
-    int save8, savec, save10;
+    char *ch;
+    char *ins;
+    char *smp;
+    unsigned char hi;
+    unsigned char lo;
+    unsigned char porta;
+    int save8;
+    int savec;
+    int save10;
     if (notes != 0)
     {
       unsigned int j;
-      for (j = 0; j < *(unsigned int *)row; j++)
+      for (j = 0; j < (*((unsigned int *) row)); j++)
       {
-        if (notes[j * 6] == *(int *)(p + 0x144))
+        if (notes[j * 6] == (*((int *) (p + 0x144))))
         {
-          note = notes + j * 6;
+          note = notes + (j * 6);
           break;
         }
       }
+
     }
     hi = note[5] >> 4;
     lo = note[5] & 0xf;
-    ch = *(char **)(p + 8) + i * 0xc8;
-    porta = (note[4] == 3 || note[4] == 5) ? 1 : 0;
-    if ((*(int *)(ch + 0xbc) == 0 || ch[0x61] != 0) && porta)
+    ch = (*((char **) (p + 8))) + (i * 0xc8);
+    porta = ((note[4] == 3) || (note[4] == 5)) ? (1) : (0);
+    if ((((*((int *) (ch + 0xbc))) == 0) || (ch[0x61] != 0)) && porta)
+    {
       porta = 0;
-    if (note[2] != 0 && !porta)
+    }
+    if ((note[2] != 0) && (!porta))
+    {
       ch[0x62] = note[2] - 1;
-    if (note[1] != 0 && note[1] != 0xff && !porta)
+    }
+    if (((note[1] != 0) && (note[1] != 0xff)) && (!porta))
+    {
       ch[0] = note[1] - 1;
-    if ((unsigned char)ch[0x62] >= *(short *)(p + 0x24))
+    }
+    if (((unsigned char) ch[0x62]) >= (*((short *) (p + 0x24))))
     {
       ins = &D_003319A0;
       smp = &D_00331964;
@@ -61,301 +79,457 @@ void func_0012BF00(char *p)
     else
     {
       unsigned int k;
-      ins = *(char **)(p + 4) + (unsigned char)ch[0x62] * 0x130;
-      k = (unsigned char)ins[(unsigned char)ch[0] + 0x20];
-      if ((int)k >= *(int *)(ins + 0x18))
+      ins = (*((char **) (p + 4))) + (((unsigned char) ch[0x62]) * 0x130);
+      k = (unsigned char) ins[((unsigned char) ch[0]) + 0x20];
+      if (((int) k) >= (*((int *) (ins + 0x18))))
+      {
         smp = &D_00331964;
+      }
       else
-        smp = *(char **)(ins + 0x1c) + k * 0x38;
+      {
+        smp = (*((char **) (ins + 0x1c))) + (k * 0x38);
+      }
       if (!porta)
-        *(char **)(ch + 4) = smp;
+      {
+        *((char **) (ch + 4)) = smp;
+      }
     }
-    save8 = *(int *)(ch + 8);
-    savec = *(int *)(ch + 0xc);
-    save10 = *(int *)(ch + 0x10);
-    if (ch[0x68] == 7 && note[4] != 7)
-      *(int *)(ch + 0xc) = *(int *)(ch + 0x14) + savec;
-    ch[0x68] = note[4];
-    *(int *)(ch + 0x14) = 0;
-    ch[2] = 0;
-    if (note[1] != 0 && note[1] != 0xff)
+    save8 = *((int *) (ch + 8));
+    savec = *((int *) (ch + 0xc));
+    save10 = *((int *) (ch + 0x10));
+    if ((ch[0x68] == 7) && (note[4] != 7))
     {
-      unsigned char n = smp[0x31] + note[1] - 1;
+      *((int *) (ch + 0xc)) = (*((int *) (ch + 0x14))) + savec;
+    }
+    ch[0x68] = note[4];
+    *((int *) (ch + 0x14)) = 0;
+    ch[2] = 0;
+    new_var = 1;
+    if ((note[new_var] != 0) && (note[new_var] != 0xff))
+    {
+      unsigned char n = (smp[0x31] + note[new_var]) - new_var;
       int per;
       ch[0x63] = n;
-      if (p[0x26] & 1)
+      if (p[0x26] & new_var)
       {
-        per = 0x1e00 - n * 64 - smp[0x2d] / 2;
+        per = (0x1e00 - (n * 64)) - (smp[0x2d] / 2);
       }
       else
       {
         int ft = smp[0x2d];
         int base = D_001E7EA8[n];
         int d;
-        if (ft < 0 && n != 0)
-          d = base - D_001E7EA8[n - 1];
+        if ((ft < 0) && (n != 0))
+        {
+          d = base - D_001E7EA8[n - new_var];
+        }
         else
+        {
           d = D_001E7EAC[n] - base;
-        per = base + d * ft / 128;
+        }
+        per = base + ((d * ft) / 128);
       }
-      *(int *)(ch + 0x64) = per;
+      *((int *) (ch + 0x64)) = per;
       if (!porta)
       {
-        *(int *)(ch + 8) = per;
+        *((int *) (ch + 8)) = per;
         ch[2] = 8;
       }
       ch[2] |= 3;
-      *(int *)(ch + 0x18) = 0;
+      *((int *) (ch + 0x18)) = 0;
     }
     if (note[2] != 0)
-      func_0012BE70((int)ch, (int)smp);
+    {
+      func_0012BE70((int) ch, (int) smp);
+    }
     if (note[3] != 0)
+    {
       func_0012BB70(ch, note[3]);
-    if (note[1] == 0xff || note[4] == 0x14)
-      ch[0x61] = 1;
-    if (ins[0x128] & 1)
+    }
+    if ((note[new_var] == 0xff) || (note[4] == 0x14))
+    {
+      ch[0x61] = new_var;
+    }
+    if (ins[0x128] & new_var)
     {
       if (ch[0x38] == 0)
-        func_0012BA40(ch, ch + 0x28, ch + 0x24, ins[0x128], (unsigned char)ins[0x120], ins + 0x80,
-                      (unsigned char)ins[0x124], (unsigned char)ins[0x123], (unsigned char)ins[0x122],
-                      ch + 0x30, ch + 0x2c, ch + 0x38, ch + 0x34, 2);
+      {
+        func_0012BA40(ch, ch + 0x28, ch + 0x24, ins[0x128], (unsigned char) ins[0x120], ins + 0x80, (unsigned char) ins[0x124], (unsigned char) ins[0x123], (unsigned char) ins[0x122], ch + 0x30, ch + 0x2c, ch + 0x38, ch + 0x34, 2);
+      }
     }
-    else if (ch[0x61] != 0)
-      *(int *)(ch + 0x30) = 0;
-    if ((ins[0x129] & 1) && ch[0x50] == 0)
-      func_0012BA40(ch, ch + 0x40, ch + 0x3c, ins[0x129], (unsigned char)ins[0x121], ins + 0xd0,
-                    (unsigned char)ins[0x127], (unsigned char)ins[0x126], (unsigned char)ins[0x125],
-                    ch + 0x48, ch + 0x44, ch + 0x50, ch + 0x4c, 4);
+    else
+      if (ch[0x61] != 0)
+    {
+      *((int *) (ch + 0x30)) = 0;
+    }
+    if ((ins[0x129] & new_var) && (ch[0x50] == 0))
+    {
+      func_0012BA40(ch, ch + 0x40, ch + 0x3c, ins[0x129], (unsigned char) ins[0x121], ins + 0xd0, (unsigned char) ins[0x127], (unsigned char) ins[0x126], (unsigned char) ins[0x125], ch + 0x48, ch + 0x44, ch + 0x50, ch + 0x4c, 4);
+    }
     if (ch[0x61] != 0)
     {
-      *(int *)(ch + 0x54) -= *(unsigned short *)(ins + 0x12e);
-      if (*(int *)(ch + 0x54) < 0)
-        *(int *)(ch + 0x54) = 0;
+      *((int *) (ch + 0x54)) -= *((unsigned short *) (ins + 0x12e));
+      if ((*((int *) (ch + 0x54))) < 0)
+      {
+        *((int *) (ch + 0x54)) = 0;
+      }
       ch[2] |= 2;
     }
     unsigned char &param = note[5];
     switch (note[4])
     {
-    case 1:
-      if (param) ch[0x75] = param;
-      break;
-    case 2:
-      if (param) ch[0x74] = param;
-      break;
-    case 3:
-      if (param) ch[0x80] = param;
-      *(int *)(ch + 0x7c) = *(int *)(ch + 0x64);
-      goto porta_tail;
-    case 5:
-      *(int *)(ch + 0x7c) = *(int *)(ch + 0x64);
-      if (param) ch[0x78] = param;
-    porta_tail:
-      if (porta)
-        ch[2] &= 0xf6;
-      break;
-    case 4:
-      if (hi) ch[0x82] = hi;
-      if (lo) ch[0x83] = lo;
-      func_0012B750(ch);
-      break;
-    case 6:
-      if (param) ch[0x78] = param;
-      func_0012B750(ch);
-      break;
-    case 7:
-      if (hi) ch[0x86] = hi;
-      if (lo) ch[0x87] = lo;
-      break;
-    case 8:
-      *(int *)(ch + 0x10) = param;
-      ch[2] |= 4;
-      break;
-    case 9:
-    {
-      unsigned int off;
-      if (param) *(int *)(ch + 0x6c) = param;
-      off = *(int *)(ch + 0x6c) << 8;
-      if (off >= (unsigned int)(*(int *)(smp + 0x24) + *(int *)(smp + 0x20)))
-        ch[2] = (ch[2] & 0xf7) | 0x20;
-      else
-        *(int *)(ch + 0xb4) = off;
-      break;
-    }
-    case 10:
-      if (param) ch[0x78] = param;
-      break;
-    case 11:
-      *(int *)(p + 0x154) = param;
-      *(int *)(p + 0x150) = 0;
-      if (*(int *)(p + 0x154) >= *(short *)(p + 0x14))
-        *(int *)(p + 0x154) = 0;
-      jumped = 1;
-      break;
-    case 12:
-      *(int *)(ch + 0xc) = param;
-      ch[2] |= 2;
-      break;
-    case 13:
-      *(int *)(p + 0x150) = hi * 10 + lo;
-      if (*(int *)(p + 0x150) > 0x3f)
-        *(int *)(p + 0x150) = 0;
-      if (!jumped)
-        *(int *)(p + 0x154) = *(int *)(p + 0x148) + 1;
-      if (*(int *)(p + 0x154) >= *(short *)(p + 0x14))
-        *(int *)(p + 0x154) = 0;
-      break;
-    case 14:
-      switch (hi)
-      {
       case 1:
-        if (lo) ch[0xa4] = lo;
-        *(int *)(ch + 8) -= (unsigned char)ch[0xa4] * 4;
+        if (param)
+      {
+        ch[0x75] = param;
+      }
         break;
+
       case 2:
-        if (lo) ch[0xa5] = lo;
-        *(int *)(ch + 8) += (unsigned char)ch[0xa5] * 4;
+        if (param)
+      {
+        ch[0x74] = param;
+      }
         break;
-      case 4:
-        ch[0x9e] = (ch[0x9e] & 0xf0) | lo;
-        break;
+
+      case 3:
+        if (param)
+      {
+        ch[0x80] = param;
+      }
+        *((int *) (ch + 0x7c)) = *((int *) (ch + 0x64));
+        goto porta_tail;
+
       case 5:
-        smp[0x2d] = lo;
+        *((int *) (ch + 0x7c)) = *((int *) (ch + 0x64));
+        if (param)
+      {
+        ch[0x78] = param;
+      }
+        porta_tail:
+      if (porta)
+      {
+        ch[2] &= 0xf6;
+      }
+
         break;
+
+      case 4:
+        if (hi)
+      {
+        ch[0x82] = hi;
+      }
+        if (lo)
+      {
+        ch[0x83] = lo;
+      }
+        func_0012B750(ch);
+        break;
+
       case 6:
-        if (!lo)
-          *(int *)(ch + 0x94) = *(int *)(p + 0x144);
-        else
-        {
-          if (*(int *)(ch + 0x98) == 0)
-            *(int *)(ch + 0x98) = lo;
-          else
-            (*(int *)(ch + 0x98))--;
-          if (*(int *)(ch + 0x98) != 0)
-            *(int *)(p + 0x144) = *(int *)(ch + 0x94) - 1;
-        }
+        if (param)
+      {
+        ch[0x78] = param;
+      }
+        func_0012B750(ch);
         break;
+
       case 7:
-        ch[0x9e] = (ch[0x9e] & 0xf) | (lo << 4);
+        if (hi)
+      {
+        ch[0x86] = hi;
+      }
+        if (lo)
+      {
+        ch[0x87] = lo;
+      }
         break;
+
       case 8:
-        *(short *)(ch + 0xb2) = lo << 4;
-        *(int *)(ch + 0x10) = lo << 4;
+        *((int *) (ch + 0x10)) = param;
         ch[2] |= 4;
         break;
-      case 10:
-        if (lo) ch[0xa3] = lo;
-        *(int *)(ch + 0xc) += (unsigned char)ch[0xa3];
-        if (*(int *)(ch + 0xc) > 0x40)
-          *(int *)(ch + 0xc) = 0x40;
-        ch[2] |= 2;
-        break;
-      case 11:
-        if (lo) ch[0xa3] = lo;
-        *(int *)(ch + 0xc) -= (unsigned char)ch[0xa3];
-        if (*(int *)(ch + 0xc) < 0)
-          *(int *)(ch + 0xc) = 0;
-        ch[2] |= 2;
-        break;
-      case 13:
-        *(int *)(ch + 0xc) = savec;
-        ch[2] &= 0xf0;
-        *(int *)(ch + 0x10) = save10;
-        *(int *)(ch + 8) = save8;
-        break;
-      case 14:
-        *(int *)(p + 0x14c) = lo * *(int *)(p + 0x13c);
+
+      case 9:
+      {
+        unsigned int off;
+        if (param)
+        {
+          *((int *) (ch + 0x6c)) = param;
+        }
+        off = (*((int *) (ch + 0x6c))) << 8;
+        if (off >= ((unsigned int) ((*((int *) (smp + 0x24))) + (*((int *) (smp + 0x20))))))
+        {
+          ch[2] = (ch[2] & 0xf7) | 0x20;
+        }
+        else
+        {
+          *((int *) (ch + 0xb4)) = off;
+        }
         break;
       }
-      break;
-    case 15:
-      if (param < 0x20)
-        *(int *)(p + 0x13c) = param;
+
+      case 10:
+        if (param)
+      {
+        ch[0x78] = param;
+      }
+        break;
+
+      case 11:
+        *((int *) (p + 0x154)) = param;
+        *((int *) (p + 0x150)) = 0;
+        if ((*((int *) (p + 0x154))) >= (*((short *) (p + 0x14))))
+      {
+        *((int *) (p + 0x154)) = 0;
+      }
+        jumped = new_var;
+        break;
+
+      case 12:
+        *((int *) (ch + 0xc)) = param;
+        ch[2] |= 2;
+        break;
+
+      case 13:
+        *((int *) (p + 0x150)) = (hi * 10) + lo;
+        if ((*((int *) (p + 0x150))) > 0x3f)
+      {
+        *((int *) (p + 0x150)) = 0;
+      }
+        if (!jumped)
+      {
+        *((int *) (p + 0x154)) = (*((int *) (p + 0x148))) + new_var;
+      }
+        if ((*((int *) (p + 0x154))) >= (*((short *) (p + 0x14))))
+      {
+        *((int *) (p + 0x154)) = 0;
+      }
+        break;
+
+      case 14:
+        switch (hi)
+      {
+        case 1:
+          if (lo)
+        {
+          ch[0xa4] = lo;
+        }
+          *((int *) (ch + 8)) -= ((unsigned char) ch[0xa4]) * 4;
+          break;
+
+        case 2:
+          if (lo)
+        {
+          ch[0xa5] = lo;
+        }
+          *((int *) (ch + 8)) += ((unsigned char) ch[0xa5]) * 4;
+          break;
+
+        case 4:
+          ch[0x9e] = (ch[0x9e] & 0xf0) | lo;
+          break;
+
+        case 5:
+          smp[0x2d] = lo;
+          break;
+
+        case 6:
+          if (!lo)
+        {
+          *((int *) (ch + 0x94)) = *((int *) (p + 0x144));
+        }
+        else
+        {
+          if ((*((int *) (ch + 0x98))) == 0)
+          {
+            *((int *) (ch + 0x98)) = lo;
+          }
+          else
+          {
+            (*((int *) (ch + 0x98)))--;
+          }
+          if ((*((int *) (ch + 0x98))) != 0)
+          {
+            *((int *) (p + 0x144)) = (*((int *) (ch + 0x94))) - new_var;
+          }
+        }
+          break;
+
+        case 7:
+          ch[0x9e] = (ch[0x9e] & 0xf) | (lo << 4);
+          break;
+
+        case 8:
+          *((short *) (ch + 0xb2)) = lo << 4;
+          *((int *) (ch + 0x10)) = lo << 4;
+          ch[2] |= 4;
+          break;
+
+        case 10:
+          if (lo)
+        {
+          ch[0xa3] = lo;
+        }
+          *((int *) (ch + 0xc)) += (unsigned char) ch[0xa3];
+          if ((*((int *) (ch + 0xc))) > 0x40)
+        {
+          *((int *) (ch + 0xc)) = 0x40;
+        }
+          ch[2] |= 2;
+          break;
+
+        case 11:
+          if (lo)
+        {
+          ch[0xa3] = lo;
+        }
+          *((int *) (ch + 0xc)) -= (unsigned char) ch[0xa3];
+          if ((*((int *) (ch + 0xc))) < 0)
+        {
+          *((int *) (ch + 0xc)) = 0;
+        }
+          ch[2] |= 2;
+          break;
+
+        case 13:
+          *((int *) (ch + 0xc)) = savec;
+          ch[2] &= 0xf0;
+          *((int *) (ch + 0x10)) = save10;
+          *((int *) (ch + 8)) = save8;
+          break;
+
+        case 14:
+          *((int *) (p + 0x14c)) = lo * (*((int *) (p + 0x13c)));
+          break;
+
+      }
+
+        break;
+
+      case 15:
+        if (param < 0x20)
+      {
+        *((int *) (p + 0x13c)) = param;
+      }
       else
+      {
         func_001271F0(p, param);
-      break;
-    case 16:
-      *(int *)(p + 0x130) = param;
-      if (*(int *)(p + 0x130) > 0x40)
-        *(int *)(p + 0x130) = 0x40;
-      ch[2] |= 2;
-      break;
-    case 17:
-      if (param) p[0x134] = param;
-      break;
-    case 21:
-      if (ins[0x128] & 1)
+      }
+        break;
+
+      case 16:
+        *((int *) (p + 0x130)) = param;
+        if ((*((int *) (p + 0x130))) > 0x40)
+      {
+        *((int *) (p + 0x130)) = 0x40;
+      }
+        ch[2] |= 2;
+        break;
+
+      case 17:
+        if (param)
+      {
+        p[0x134] = param;
+      }
+        break;
+
+      case 21:
+        if (ins[0x128] & new_var)
       {
         unsigned short pos = param;
-        unsigned short *pt = (unsigned short *)(ins + 0x84);
+        unsigned short *pt = (unsigned short *) (ins + 0x84);
         int j = 0;
         int n;
-        while (pos > *pt && j < (unsigned char)ins[0x120])
+        while ((pos > (*pt)) && (j < ((unsigned char) ins[0x120])))
         {
           pt += 2;
           j++;
         }
-        *(int *)(ch + 0x28) = j;
-        n = (unsigned char)ins[0x120];
-        if (j >= n - 1)
+
+        *((int *) (ch + 0x28)) = j;
+        n = (unsigned char) ins[0x120];
+        if (j >= (n - new_var))
         {
-          *(int *)(ch + 0x30) = *(unsigned short *)(ins + n * 4 + 0x7e);
-          ch[0x38] = 1;
+          *((int *) (ch + 0x30)) = *((unsigned short *) ((ins + (n * 4)) + 0x7e));
+          ch[0x38] = new_var;
         }
         else
         {
-          int y0, x0, dx, v;
+          int y0;
+          int x0;
+          int dx;
+          int v;
           ch[0x38] = 0;
-          *(int *)(ch + 0x24) = param;
-          y0 = *(unsigned short *)(ins + j * 4 + 0x82) << 16;
-          x0 = *(unsigned short *)(ins + j * 4 + 0x80);
-          dx = *(unsigned short *)(ins + j * 4 + 0x84) - x0;
+          *((int *) (ch + 0x24)) = param;
+          y0 = (*((unsigned short *) ((ins + (j * 4)) + 0x82))) << 16;
+          x0 = *((unsigned short *) ((ins + (j * 4)) + 0x80));
+          dx = (*((unsigned short *) ((ins + (j * 4)) + 0x84))) - x0;
           if (dx)
-            *(int *)(ch + 0x34) = ((*(unsigned short *)(ins + (j + 1) * 4 + 0x82) << 16) - y0) / dx;
+          {
+            *((int *) (ch + 0x34)) = (((*((unsigned short *) ((ins + ((j + new_var) * 4)) + 0x82))) << 16) - y0) / dx;
+          }
           else
-            *(int *)(ch + 0x34) = 0;
-          v = (*(int *)(ch + 0x24) - x0) * *(int *)(ch + 0x34) + y0;
-          *(int *)(ch + 0x2c) = v;
-          *(int *)(ch + 0x28) = j + 1;
-          *(int *)(ch + 0x30) = v >> 16;
+          {
+            *((int *) (ch + 0x34)) = 0;
+          }
+          v = (((*((int *) (ch + 0x24))) - x0) * (*((int *) (ch + 0x34)))) + y0;
+          *((int *) (ch + 0x2c)) = v;
+          *((int *) (ch + 0x28)) = j + new_var;
+          *((int *) (ch + 0x30)) = v >> 16;
         }
       }
-      break;
-    case 25:
-      if (param)
+        break;
+
+      case 25:
+        if (param)
       {
         ch[0x79] = param;
         ch[2] |= 4;
       }
-      break;
-    case 27:
-      if (param)
+        break;
+
+      case 27:
+        if (param)
       {
         ch[0x7a] = hi;
         ch[0x7b] = lo;
       }
-      break;
-    case 29:
-      if (param)
+        break;
+
+      case 29:
+        if (param)
       {
-        ch[0x8f] = hi + 1;
-        ch[0x90] = lo + 1;
+        ch[0x8f] = hi + new_var;
+        ch[0x90] = lo + new_var;
         func_0012BCF0(ch);
       }
-      break;
-    case 33:
-      if (hi == 1)
+        break;
+
+      case 33:
+        if (hi == new_var)
       {
-        if (lo) ch[0x77] = lo;
-        *(int *)(ch + 8) -= (unsigned char)ch[0x77];
+        if (lo)
+        {
+          ch[0x77] = lo;
+        }
+        *((int *) (ch + 8)) -= (unsigned char) ch[0x77];
       }
-      else if (hi == 2)
+      else
+        if (hi == 2)
       {
-        if (lo) ch[0x76] = lo;
-        *(int *)(ch + 8) += (unsigned char)ch[0x76];
+        if (lo)
+        {
+          ch[0x76] = lo;
+        }
+        *((int *) (ch + 8)) += (unsigned char) ch[0x76];
       }
-      break;
+        break;
+
     }
+
     func_0012B800(ch, ins);
     func_0012BD40(ch, i, p);
   }
+
 }

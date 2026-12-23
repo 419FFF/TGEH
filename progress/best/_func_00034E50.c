@@ -1,4 +1,4 @@
-/* _func_00034E50: the closest attempt so far, 13.4% match, by deep-permuter; it belongs in src/auto/text_00034E50.cpp */
+/* _func_00034E50: the closest attempt so far, 13.9% match, by deep-permuter; it belongs in src/auto/text_00034E50.cpp */
 
 void func_00034E50(int param_1, int *p)
 {
@@ -28,7 +28,8 @@ void func_00034E50(int param_1, int *p)
     else
     {
       *((float *) (((char *) p) + 0x350)) = (float) f;
-      new_var2 = (*((float *) (((char *) p) + 0x3a4))) < (D_001E461C + (*((float *) (((char *) p) + 0x3a0))));
+      new_var2 = D_001E461C + (*((float *) (((char *) p) + 0x3a0)));
+      new_var2 = (*((float *) (((char *) p) + 0x3a4))) < new_var2;
     }
     if (D_001D27F8 < f)
     {

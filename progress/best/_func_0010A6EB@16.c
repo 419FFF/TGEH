@@ -1,4 +1,4 @@
-/* _func_0010A6EB@16: the closest attempt so far, 87.9% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_0010A569.cpp */
+/* _func_0010A6EB@16: the closest attempt so far, 99.6% match, by claude-sonnet-5-6-low-12; it belongs in src/auto/text_0010A569.cpp */
 
 int __stdcall func_0010A6EB(char *path, int a1, int flags, int a3)
 {
@@ -11,7 +11,6 @@ int __stdcall func_0010A6EB(char *path, int a1, int flags, int a3)
   int func_0013F116(...);
   char bufA[360];
   char bufB[360];
-  char *base = D_00010118;
   int isD;
   int kind;
   int r;
@@ -20,16 +19,16 @@ int __stdcall func_0010A6EB(char *path, int a1, int flags, int a3)
   char *name;
   int tid;
   if (p == 0)
-    return func_00109B4A(0, 0, (a1 != 0) * 2 - 1, *(int *)(base + 8), a1);
-  tid = *(int *)(base + 8);
+    return func_00109B4A(0, 0, (a1 != 0) * 2 - 1, *(int *)(D_00010118 + 8), a1);
+  tid = *(int *)(D_00010118 + 8);
   isD = 0;
   kind = 1;
   func_0010A456(bufA, 0x168);
   if ((p[0] == 'D' || p[0] == 'd') && p[1] == ':' && p[2] == '\\') {
-    p += 3;
-    isD = 1;
-    name = p;
+    name = p + 3;
+    p = name;
     other = bufA;
+    isD = 1;
   } else {
     if ((p[0] == 'T' || p[0] == 't') && p[1] == ':' && p[2] == '\\' && p[3] == '$' &&
         (p[4] == 'U' || p[4] == 'u') && p[5] == '\\') {
@@ -41,15 +40,17 @@ int __stdcall func_0010A6EB(char *path, int a1, int flags, int a3)
     } else
       return 0x57;
     if (r < 0) return 0x57;
-    kind = 0;
-    name = bufB;
     other = 0;
+    name = bufB;
+    kind = 0;
   }
   r = func_00109A69(name, other, kind, a1 ? a3 : -1, tid, a1);
   if (!isD || a1)
     func_0010A4E8(bufA, p);
-  if (r < 0)
-    return RtlNtStatusToDosError(r);
-  HalReturnToFirmware(2);
-  return 0;
+  if (r >= 0) {
+    int *hook = *(int **)(__readfsdword(0x20) + 0x250);
+    if (hook != 0) ((void (__stdcall *)(int, int))hook[5])(2, 0);
+    HalReturnToFirmware(2);
+  }
+  return RtlNtStatusToDosError(r);
 }

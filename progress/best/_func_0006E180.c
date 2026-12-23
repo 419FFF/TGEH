@@ -1,4 +1,4 @@
-/* _func_0006E180: the closest attempt so far, 88.2% match, by deep-permuter; it belongs in src/auto/text_0006DEA0.cpp */
+/* _func_0006E180: the closest attempt so far, 98.0% match, by deep-permuter; it belongs in src/auto/text_0006DEA0.cpp */
 
 void func_0006E180(int idx, int name)
 {

@@ -1,4 +1,4 @@
-/* _func_0008C970: the closest attempt so far, 30.4% match, by deep-permuter; it belongs in src/auto/text_0008C970.cpp */
+/* _func_0008C970: the closest attempt so far, 30.7% match, by deep-permuter; it belongs in src/auto/text_0008C970.cpp */
 
 void __fastcall _func_0008C970(void *self, float rate, float threshold, char mode)
 {
@@ -100,7 +100,7 @@ void __fastcall _func_0008C970(void *self, float rate, float threshold, char mod
   t += rate;
   while (n)
   {
-    float z1 = n->z - r->z;
+    float z1 = (n->z * 1.0f) - r->z;
     float y1 = n->y - r->y;
     float x1 = n->x - r->x;
     _func_00137A20();

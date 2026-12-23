@@ -1,3 +1,9 @@
-/* _func_00096230: the closest attempt so far, 0.8% match, by codex-gpt-6-luna-medium-2; it belongs in src/auto/text_00096090.cpp */
+/* _func_00096230: the closest attempt so far, 1.0% match, by deep-permuter; it belongs in src/auto/text_00096090.cpp */
 
-void func_00096230(void) { volatile int marker = 1; (void)marker; }
+void func_00096230(void)
+{
+  volatile int new_var;
+  volatile int marker = 1;
+  new_var = marker;
+  (void) new_var;
+}

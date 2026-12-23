@@ -1,4 +1,4 @@
-/* _func_00050860: the closest attempt so far, 66.6% match, by autopilot; it belongs in src/auto/text_00050860.cpp */
+/* _func_00050860: the closest attempt so far, 67.7% match, by autopilot; it belongs in src/auto/text_00050860.cpp */
 
 void func_00050860(int param_1, int param_2)
 {
@@ -6,7 +6,7 @@ void func_00050860(int param_1, int param_2)
   int func_0006B5A0(...);
   extern undefined D_001D2B50;
   int func_0012E910(...);
-  extern undefined4 D_001D27B8;
+  extern float D_001D27B8;
   int func_001100A0(...);
   int func_0012E7B0(...);
   extern undefined4 D_001D27EC;
@@ -31,13 +31,13 @@ void func_00050860(int param_1, int param_2)
   int func_0004FE30(...);
   int func_0004FEC0(...);
   int func_0004FF10(...);
-  int func_00110060(...);
+  void func_00110060(int, float *);
   extern undefined4 D_00307DF8;
   int func_0012F4C0(...);
   int func_0012E750(...);
   int func_000475E0(...);
   int func_0004F0F0(...);
-  int func_001105E0(...);
+  void func_001105E0(int, const float *, int);
   int func_0004F310(...);
   extern undefined4 D_003080FC;
   int func_0009C7A0(...);
@@ -291,8 +291,8 @@ LAB_00002397:
     func_0004FF10(param_1,param_2);
   }
 LAB_000026d3:
-  func_00110060(*(undefined4 *)(D_00307DF8 + 0x2c),local_90);
-  func_00110060(*(undefined4 *)(param_1 + 0x2c),local_d0);
+  func_00110060((int)(*(undefined4 *)(D_00307DF8 + 0x2c)), (float *)(local_90));
+  func_00110060((int)(*(undefined4 *)(param_1 + 0x2c)), (float *)(local_d0));
   func_0012F4C0(local_50,local_90,local_d0);
   func_0012E750(local_11c);
   if (*(char *)(param_2 + 0x94) == '\0') {
@@ -305,7 +305,7 @@ LAB_000026d3:
   }
   func_000475E0(local_110,local_11c,param_2 + 0x138,uVar10,iVar7);
   func_0004F0F0(param_1,local_110,param_2);
-  func_001105E0(*(undefined4 *)(param_1 + 0x2c),local_110,1);
+  func_001105E0((int)(*(undefined4 *)(param_1 + 0x2c)), (const float *)(local_110), (int)(1));
   if (*(char *)(param_1 + 0x174) != '\0') {
     func_0004F310(param_1,param_2);
   }
@@ -318,7 +318,7 @@ LAB_000026d3:
     func_0012EA60((float *)(&local_140));
     func_0012EE00((float *)(&local_160), (const float *)(&local_150), (const float *)(&local_140));
     func_0012EA60((float *)(&local_160));
-    func_001105E0(*(undefined4 *)(D_00307DF8 + 0x2c),&local_160,1);
+    func_001105E0((int)(*(undefined4 *)(D_00307DF8 + 0x2c)), (const float *)(&local_160), (int)(1));
   }
   return;
 }

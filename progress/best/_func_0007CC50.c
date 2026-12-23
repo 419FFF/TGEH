@@ -1,4 +1,4 @@
-/* _func_0007CC50: the closest attempt so far, 45.3% match, by deep-permuter; it belongs in src/auto/text_0007CC50.cpp */
+/* _func_0007CC50: the closest attempt so far, 45.5% match, by deep-permuter; it belongs in src/auto/text_0007CC50.cpp */
 
 void func_0007CC50(int *param_1, undefined4 param_2)
 {
@@ -50,7 +50,7 @@ void func_0007CC50(int *param_1, undefined4 param_2)
   while (uVar5 < 0x78);
   *(*((undefined4 **) ((*param_1) + 0xc))) = 0xbc23d70a;
   *((undefined4 *) ((*((int *) ((*param_1) + 0xc))) + 4)) = 0x3d4ccccd;
-  *((undefined4 *) ((*((int *) ((*param_1) + 0xc))) + 8)) = 0x3e99999a;
+  *((undefined4 *) ((*((int *) ((*param_1) + 0xc))) - -8)) = 0x3e99999a;
   uVar5 = 0;
   do
   {
@@ -68,7 +68,7 @@ void func_0007CC50(int *param_1, undefined4 param_2)
     uVar5++;
     uVar5--;
   }
-  while (uVar6 < 0x100);
+  while ((uVar6 + 1) <= 0x100);
   *(*((undefined4 **) ((*param_1) + 0x1c))) = 0x40c00000;
   *((undefined4 *) ((*((int *) ((*param_1) + 0x1c))) + 4)) = 0x40c00000;
   *(*((undefined4 **) ((*param_1) + 0x24))) = 0;

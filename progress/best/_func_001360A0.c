@@ -1,4 +1,4 @@
-/* _func_001360A0: the closest attempt so far, 70.2% match, by deep-permuter; it belongs in src/auto/text_001360A0.cpp */
+/* _func_001360A0: the closest attempt so far, 83.6% match, by deep-permuter; it belongs in src/auto/text_001360A0.cpp */
 
 void func_001360A0(float *color, int *surface)
 {
@@ -69,7 +69,8 @@ void func_001360A0(float *color, int *surface)
       viewport[1] = 0;
       viewport[2] = D_003326A0;
       viewport[3] = D_00332328;
-      viewport[4] = 0;
+      D_0033228C = 4;
+      viewport[D_0033228C] = 0;
       viewport[5] = 0x3f800000;
       func_0014B4E0(viewport);
       unsigned int c = func_00131460(color[3] * 255.0f);

@@ -1,4 +1,4 @@
-/* _func_0008F200: the closest attempt so far, 86.9% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_0008E780.cpp */
+/* _func_0008F200: the closest attempt so far, 82.3% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_0008E780.cpp */
 
 void func_0008F200(int obj, int arg)
 {

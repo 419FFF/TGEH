@@ -1,4 +1,4 @@
-/* _func_000DCD80: the closest attempt so far, 76.5% match, by deep-permuter; it belongs in src/auto/text_000DCD80.cpp */
+/* _func_000DCD80: the closest attempt so far, 72.8% match, by deep-permuter; it belongs in src/auto/text_000DCD80.cpp */
 
 void func_000DCD80(void)
 {

@@ -1,4 +1,4 @@
-/* _func_0007F4C0: the closest attempt so far, 64.3% match, by deep-permuter; it belongs in src/auto/text_0007F4C0.cpp */
+/* _func_0007F4C0: the closest attempt so far, 65.9% match, by deep-permuter; it belongs in src/auto/text_0007F4C0.cpp */
 
 void _func_0007F4C0(float scale, float *pos)
 {

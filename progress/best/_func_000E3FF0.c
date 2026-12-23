@@ -1,4 +1,4 @@
-/* _func_000E3FF0: the closest attempt so far, 77.2% match, by deep-permuter; it belongs in src/auto/text_000E3EC0.cpp */
+/* _func_000E3FF0: the closest attempt so far, 77.8% match, by deep-permuter; it belongs in src/auto/text_000E3EC0.cpp */
 
 void func_000E3FF0(int param_1, int param_2)
 {

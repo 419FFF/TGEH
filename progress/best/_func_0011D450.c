@@ -1,4 +1,4 @@
-/* _func_0011D450: the closest attempt so far, 98.8% match, by claude-opus-5-6-low-4; it belongs in src/auto/text_0011D450.cpp */
+/* _func_0011D450: the closest attempt so far, 92.7% match, by claude-opus-5-6-low-4; it belongs in src/auto/text_0011D450.cpp */
 
 undefined4 func_0011D450(Particle *p, int count, float dt, ParticleDesc *desc, undefined4 arg5)
 {

@@ -1,4 +1,4 @@
-/* _func_0003BED0: the closest attempt so far, 90.2% match, by deep-permuter; it belongs in src/auto/text_0003BD10.cpp */
+/* _func_0003BED0: the closest attempt so far, 89.6% match, by deep-permuter; it belongs in src/auto/text_0003BD10.cpp */
 
 void func_0003BED0(int p1, int p2)
 {
@@ -37,6 +37,7 @@ void func_0003BED0(int p1, int p2)
   float *sf = (float *) p2;
   int *new_var;
   int *r;
+  unsigned int new_var4;
   int base;
   int obj;
   int loc[3];
@@ -48,6 +49,7 @@ void func_0003BED0(int p1, int p2)
   char v6c[12];
   char m50[48];
   char m20[28];
+  int *new_var3;
   switch (s[200])
   {
     case 2:
@@ -106,6 +108,7 @@ void func_0003BED0(int p1, int p2)
   base = *((int *) (s[0xc4] + 4));
   func_0012E6D0(loc, base + 0x10, base);
   func_0012EA60(loc);
+  new_var4 = *((int *) s[0xc9]);
   func_0012ECA0(loc, f2);
   func_0012E590(loc, *((int *) (s[0xc4] + 4)));
   func_00110060(*((int *) s[0xc9]), m50);
@@ -113,7 +116,7 @@ void func_0003BED0(int p1, int p2)
   new_var2 = (int **) s[0xc9];
   base++;
   base--;
-  func_001105E0(*((int *) s[0xc9]), m50, 0);
+  func_001105E0(new_var4, m50, 0);
   func_00110420(*((int *) s[0xc9]), *(*((int **) ((*((int *) s[0xc9])) + 0x2c))));
   new_var = &s[0x12];
   func_00110480(*(*((int **) ((*((int *) (D_00307DF8 + 0x2c))) + 0x2c))), *((int *) s[0xc9]), 0);
@@ -122,7 +125,8 @@ void func_0003BED0(int p1, int p2)
   v60[1] = (*((float *) (&pv[1]))) - D_001D2E24;
   v60[2] = *((float *) (&pv[2]));
   func_0012F7A0(v60, m50);
-  func_0012F5B0(v6c, s + 0x41, s + 4);
+  new_var3 = s + 4;
+  func_0012F5B0(v6c, s + 0x41, new_var3);
   func_0012E650(v60, v6c);
   *((float *) (&s[0x11])) = v60[1];
   *((float *) (&s[0x10])) = v60[0];

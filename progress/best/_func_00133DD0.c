@@ -1,4 +1,4 @@
-/* _func_00133DD0: the closest attempt so far, 80.9% match, by deep-permuter; it belongs in src/auto/text_00133DD0.cpp */
+/* _func_00133DD0: the closest attempt so far, 81.8% match, by deep-permuter; it belongs in src/auto/text_00133DD0.cpp */
 
 void __cdecl _func_00133DD0(unsigned int n, int *s, int c)
 {
@@ -18,7 +18,7 @@ void __cdecl _func_00133DD0(unsigned int n, int *s, int c)
   extern unsigned int _D_00159EE8;
   char new_var;
   int v;
-  _D_00331D84[n * 12] = 0;
+  _D_00331D84[n * 12] = 4 * 0;
   new_var = n & 0xff;
   if (s)
   {
@@ -43,8 +43,7 @@ void __cdecl _func_00133DD0(unsigned int n, int *s, int c)
       }
       while (0);
     }
-    flag = s[0x14 / 4];
-    v = flag;
+    flag = (v = s[0x14 / 4]);
     if (v && (_D_00332468[n * 32] != v))
     {
       _D_00332468[n * 32] = v;

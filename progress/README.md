@@ -8,8 +8,8 @@ The matched functions aren't here: they're in the project's own source files (an
 match was judged byte for byte. No game data is in this folder.
 
 <!-- decompdecomp:progress:start -->
-- **Progress:** 3005 matching function(s), 1232 best attempt(s)
-- **Completion:** 3,005 / 4,237 functions (70.9%). 1,796 set aside, excluded from completion.
+- **Progress:** 3124 matching function(s), 1112 best attempt(s)
+- **Completion:** 3,124 / 4,236 functions (73.7%). 1,797 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 <!-- decompdecomp:visuals:start -->

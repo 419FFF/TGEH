@@ -8,8 +8,8 @@ void _func_001099A0(void)
   int func_000B09A0(...);
   unsigned int x[27];
   memset(x, 0, sizeof(x));
-  x[4] = 2;
   x[5] = 2;
+  x[4] = 2;
   x[6] = 1;
   new_var = 1;
   x[1] = 0x280;

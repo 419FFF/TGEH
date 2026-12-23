@@ -1,4 +1,4 @@
-/* _func_00116A90: the closest attempt so far, 4.7% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00116490.cpp */
+/* _func_00116A90: the closest attempt so far, 5.6% match, by claude-sonnet-5-5-medium-2; it belongs in src/auto/text_00116490.cpp */
 
 unsigned int *func_00116A90(unsigned int param_1, unsigned int param_2, char param_3)
 {

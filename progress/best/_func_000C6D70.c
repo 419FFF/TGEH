@@ -1,4 +1,4 @@
-/* _func_000C6D70: the closest attempt so far, 92.4% match, by x87-sweep; it belongs in src/auto/text_000C6D70.cpp */
+/* _func_000C6D70: the closest attempt so far, 94.0% match, by deep-permuter; it belongs in src/auto/text_000C6D70.cpp */
 
 void func_000C6D70(void)
 {
@@ -29,6 +29,7 @@ void func_000C6D70(void)
   extern float D_00314FE4;
   extern float D_00314F04;
   extern float D_00314FD0;
+  float new_var2;
   extern float D_00314FD8;
   extern float D_00314FD4;
   extern float D_0031601C;
@@ -296,7 +297,8 @@ void func_000C6D70(void)
       vec[0] = (func_00131230(a) * r) + D_00314F80;
       vec[1] = (func_00131250(a) * r) + D_00314F84;
       vec[2] = D_00314F88 + D_001D7FA0;
-      func_0007F4C0((func_00131760() + D_001D27B0) * D_001D3418, vec);
+      new_var2 = (func_00131760() + D_001D27B0) * D_001D3418;
+      func_0007F4C0(new_var2, vec);
       h = D_001D27B0 - (D_00314F04 * D_001D28E4);
       D_00315FA0 = (D_00315FA0 + 1) % 3;
       if (h < D_001D27B8)

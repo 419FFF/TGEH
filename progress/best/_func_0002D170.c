@@ -1,4 +1,4 @@
-/* _func_0002D170: the closest attempt so far, 83.2% match, by deep-permuter; it belongs in src/auto/text_0002CF30.cpp */
+/* _func_0002D170: the closest attempt so far, 84.8% match, by deep-permuter; it belongs in src/auto/text_0002CF30.cpp */
 
 char func_0002D170(int param_1, int param_2)
 {
@@ -15,6 +15,7 @@ char func_0002D170(int param_1, int param_2)
   extern int D_00313B60;
   int func_0012F6D0(...);
   float func_0012EA60(...);
+  int new_var;
   extern S_0002D170_hit D_002EDDA8;
   unsigned func_0009F820(...);
   int func_0012F120(...);
@@ -22,6 +23,7 @@ char func_0002D170(int param_1, int param_2)
   int func_0012ED20(...);
   int func_0012EE00(...);
   int func_0012F5B0(...);
+  int *new_var2;
   int iVar3;
   float local_ec[3];
   float b[3];
@@ -51,6 +53,7 @@ char func_0002D170(int param_1, int param_2)
     local_ec[0] = *((float *) ((*((int *) (D_00307D08 + 0x10))) + (D_00313B34 * 0x18)));
     local_ec[2] = *((float *) ((*((int *) (D_00307D08 + 0x10))) + (D_00313AD0 * 0x18)));
     local_ec[1] = 0.0f;
+    new_var2 = &(*((int *) (param_2 + 0x44)));
     if ((((double) local_ec[0]) == ((double) D_001D27B8)) && (((double) local_ec[2]) == ((double) D_001D27B8)))
     {
       return 0;
@@ -77,12 +80,13 @@ char func_0002D170(int param_1, int param_2)
         func_0012EE00(iVar3, param_2 + 0x420, param_2 + 0x430);
         func_0012EA60(iVar3);
         *((int *) (param_2 + 0x444)) = local_5c;
+        new_var = param_2;
         *((int *) (param_2 + 0x448)) = local_58;
-        *((int *) (param_2 + 0x440)) = local_60;
-        *((int *) (param_2 + 0x444)) = *((int *) (param_2 + 0x44));
-        func_0012F5B0(local_b4, param_2 + 0xd4, iVar3);
-        *((float *) (param_2 + 0x440)) = (float) (((double) (*((float *) (param_2 + 0x440)))) - ((double) local_b4[0]));
-        *((float *) (param_2 + 0x448)) = (float) ((int) (((double) (*((float *) (param_2 + 0x448)))) - ((double) local_b4[2])));
+        *((int *) (new_var + 0x440)) = local_60;
+        *((int *) (new_var + 0x444)) = *new_var2;
+        func_0012F5B0(local_b4, new_var + 0xd4, iVar3);
+        *((float *) (new_var + 0x440)) = (float) (((double) (*((float *) (new_var + 0x440)))) - ((double) local_b4[0]));
+        *((float *) (param_2 + 0x448)) = (float) ((int) (((double) (*((float *) (new_var + 0x448)))) - ((double) local_b4[2])));
         return 1;
       }
     }

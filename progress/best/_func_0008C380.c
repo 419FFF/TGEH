@@ -1,11 +1,9 @@
-/* _func_0008C380: the closest attempt so far, 87.9% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_0008C120.cpp */
+/* _func_0008C380: the closest attempt so far, 99.0% match, by claude-opus-5-6-low-1; it belongs in src/auto/text_0008C120.cpp */
 
 char *func_0008C380(char *s)
 {
-  extern int D_002FE0C4;
   extern char D_0000FF00;
   extern float D_001D27B0;
-  int func_0008C310(...);
   int func_00116A90(...);
   float func_00131760(...);
   char *d;
@@ -15,12 +13,11 @@ char *func_0008C380(char *s)
   int k;
   int off;
   char *e;
-  int *ip;
   char *g;
-  float r, t;
+  int *ip;
+  float t, r;
 
-  d = *(char *volatile *)(s + 0x24);
-  d = (char *)func_0008C310();
+  d = (char *)func_0008C310(*(int *)(s + 0x24));
   *(char **)(d + 0x1c) = (char *)func_00116A90(*(int *)(s + 0x18) * 0x28, 1, 1);
   memset(*(void **)(d + 0x1c), 0, *(int *)(s + 0x18) * 0x28);
   sv = *(short *)(s + 0x18);
@@ -36,33 +33,34 @@ char *func_0008C380(char *s)
       *(char *)(e + 4) = 0;
       *(short *)e = 0;
       if (g != 0) {
-        *(int *)(e + 8) = 0;
-        *(int *)(e + 0xc) = 0;
-        *(int *)(e + 0x10) = 0;
-        g = *(char **)(e + 0x18);
+        *(volatile int *)(e + 8) = 0;
+        *(volatile int *)(e + 0xc) = 0;
+        *(volatile int *)(e + 0x10) = 0;
+        g = *(char *volatile *)(e + 0x18);
         j = 0;
         if (0 < *(short *)d) {
           ip = (int *)(g + 0x10);
           do {
-            ip[-2] = 0;
-            ip[-1] = 0;
-            ip[0] = 0;
-            j++;
+            *(volatile int *)&ip[-2] = 0;
+            *(volatile int *)&ip[-1] = 0;
+            *(volatile int *)&ip[0] = 0;
             ip[1] = 0;
             ip[2] = 0;
             *g = 0;
+            j++;
             g += 0x28;
             ip += 10;
           } while (j < *(short *)d);
         }
         r = func_00131760();
         t = D_001D27B0 - r;
-        *(unsigned char *)(e + 0x14) = (int)(*(unsigned char *)(s + 0xa) * r + *(unsigned char *)(s + 0xe) * t);
-        *(unsigned char *)(e + 0x15) = (int)(*(unsigned char *)(s + 9) * r + *(unsigned char *)(s + 0xd) * t);
-        *(unsigned char *)(e + 0x16) = (int)((*(unsigned int *)(s + 8) & 0xff) * r + (*(unsigned int *)(s + 0xc) & 0xff) * t);
+        *(unsigned char *)(e + 0x14) = (int)((double)(*(unsigned char *)(s + 0xa) * r) + *(unsigned char *)(s + 0xe) * t);
+        *(unsigned char *)(e + 0x15) = (int)((double)(*(unsigned char *)(s + 9) * r) + *(unsigned char *)(s + 0xd) * t);
+        *(unsigned char *)(e + 0x16) = (int)((double)((*(unsigned int *)(s + 8) & 0xff) * r) + (*(unsigned int *)(s + 0xc) & 0xff) * t);
+        g = *(char *volatile *)(e + 0x18);
         k = 0;
         if (0 < *(short *)d) {
-          ip = (int *)(*(char **)(e + 0x18) + 4);
+          ip = (int *)(g + 4);
           do {
             *ip = ((((int)&D_0000FF00 + *(unsigned char *)(e + 0x14)) << 8) + *(unsigned char *)(e + 0x15)) * 0x100 + *(unsigned char *)(e + 0x16);
             k++;

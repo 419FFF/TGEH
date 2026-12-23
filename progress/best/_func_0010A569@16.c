@@ -1,4 +1,4 @@
-/* _func_0010A569@16: the closest attempt so far, 87.1% match, by permuter; it belongs in src/auto/text_0010A569.cpp */
+/* _func_0010A569@16: the closest attempt so far, 98.1% match, by claude-sonnet-5-6-low-12; it belongs in src/auto/text_0010A569.cpp */
 
 int __stdcall func_0010A569(char *name, int tid, int id, int unused)
 {
@@ -17,95 +17,44 @@ int __stdcall func_0010A569(char *name, int tid, int id, int unused)
   char path[260];
   char sha[116];
   int hdr[34];
-  struct 
-  {
-    unsigned int count;
-    unsigned int ids[16];
-  } blk;
+  struct { unsigned int count; unsigned int ids[16]; } blk;
+  unsigned int digest[5];
   int ov[5];
   unsigned int size;
   unsigned int n;
   int h = -1;
   int result;
   size = 260;
-  if (!func_0010A2DC(D_001DED64, path, &size))
-  {
-    goto fail;
-  }
+  if (!func_0010A2DC(D_001DED64, path, &size)) goto fail;
   h = func_0010BF49(path, 0x80000000, 1, 0, 3, 0, 0);
-  if (h == (-1))
-  {
-    goto fail;
-  }
-  if (!func_0010C1D8(h, tid, 1, hdr))
-  {
-    goto fail;
-  }
-  if (!(hdr[8] & 1))
-  {
-    goto fail;
-  }
+  if (h == -1) goto fail;
+  if (!func_0010C1D8(h, tid, 1, hdr)) goto fail;
+  if (!(hdr[8] & 1)) goto fail;
   memset(ov, 0, 20);
   ov[2] = hdr[13];
-  if (hdr[14] != 0x44)
-  {
-    goto fail;
-  }
-  if (!func_0010BAA0(h, &blk, 0x44, &size, ov))
-  {
-    goto fail;
-  }
-  if (size != 0x44)
-  {
-    goto fail;
-  }
+  if (hdr[14] != 0x44) goto fail;
+  if (!func_0010BAA0(h, &blk, 0x44, &size, ov)) goto fail;
+  if (size != 0x44) goto fail;
   XcSHAInit(sha);
   XcSHAUpdate(sha, &blk, 0x44);
-  XcSHAFinal(sha, hdr);
-  if (memcmp(hdr, &hdr[15], 20) != 0)
-  {
-    goto fail;
-  }
-  if (blk.count > 0x10)
-  {
-    goto fail;
-  }
+  XcSHAFinal(sha, digest);
+  if (memcmp(digest, &hdr[15], 20) != 0) goto fail;
+  if (blk.count > 0x10) goto fail;
   for (n = 0; n < blk.count; n++)
-  {
-    if (blk.ids[n] == ((unsigned) id))
-    {
-      break;
-    }
-  }
-
-  if (n == blk.count)
-  {
-    goto fail;
-  }
+    if (blk.ids[n] == (unsigned)id) break;
+  if (n == blk.count) goto fail;
   size = 260;
-  if (!func_0010A2DC(name, path, &size))
-  {
+  if (!func_0010A2DC(name, path, &size)) {
     func_0010AA7B();
     func_0010AA7B();
     goto fail;
   }
   result = func_0010A326(path, info);
-  if (result < 0)
-  {
-    goto fail;
-  }
-  if (info[2] == tid)
-  {
-    goto done;
-  }
-  fail:
+  if (result < 0) goto fail;
+  if (info[2] == tid) goto done;
+fail:
   result = 0x8007000d;
-
-  done:
-  if (h != (-1))
-  {
-    func_0010B7F8(h);
-  }
-
+done:
+  if (h != -1) func_0010B7F8(h);
   return result;
 }

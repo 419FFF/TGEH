@@ -1,4 +1,4 @@
-/* _func_00133F30: the closest attempt so far, 83.6% match, by deep-permuter; it belongs in src/auto/text_00133F30.cpp */
+/* _func_00133F30: the closest attempt so far, 83.8% match, by deep-permuter; it belongs in src/auto/text_00133F30.cpp */
 
 void _func_00133F30(S_00133F30 *p)
 {
@@ -516,7 +516,7 @@ void _func_00133F30(S_00133F30 *p)
   skip_3f:
   if ((p->unk_0x28 == 10) || (p->unk_0x28 == 11))
   {
-    value = (((unsigned int) (p->unk_0x50 * 255.0f)) << 24) | 0xFFFFFF;
+    value = (((unsigned int) (p->unk_0x50 * 255.0)) << 24) | 0xFFFFFF;
     _func_00088F10(0x4B, value);
   }
 

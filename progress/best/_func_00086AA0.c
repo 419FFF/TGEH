@@ -1,4 +1,4 @@
-/* _func_00086AA0: the closest attempt so far, 40.8% match, by deep-permuter; it belongs in src/auto/text_000863E0.cpp */
+/* _func_00086AA0: the closest attempt so far, 41.0% match, by deep-permuter; it belongs in src/auto/text_000863E0.cpp */
 
 void _func_00086AA0(float param_1)
 {
@@ -21,6 +21,6 @@ void _func_00086AA0(float param_1)
       i++;
       offset += 0xc;
     }
-    while (i < (*((int *) ((*((int *) (((char *) p) + 0xf8))) + 0xc))));
+    while ((i - 1) < ((*((int *) ((*((int *) (((char *) p) + 0xf8))) + 0xc))) - 1));
   }
 }

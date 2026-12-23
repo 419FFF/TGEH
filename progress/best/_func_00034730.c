@@ -1,46 +1,68 @@
-/* _func_00034730: the closest attempt so far, 69.5% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_00033EB0.cpp */
+/* _func_00034730: the closest attempt so far, 99.4% match, by claude-opus-5-6-medium-1; it belongs in src/auto/text_00033EB0.cpp */
 
-void func_00034730(int a,int b){
- extern int D_00307D60,D_00307DF8,D_00307DB4,D_002EEA88,D_002EEA8C,D_002EEA90;
- extern char D_001D41EC,D_001D41D8,D_001D3BBC,D_001D3BE4,D_001D3BCC,D_001D41B8,D_001D41A0;
- extern float D_001D41D4,D_001D3418,D_001D41D0,D_001D2C00,D_001D3AE4,D_001D41B4,D_001D27EC;
- int func_0013F2E9(...),func_0009CBE0(...),func_00110060(...),func_00110300(...),func_00089320(...),func_0013E469(...),func_00103210(...),func_00102E80(...),func_00103960(...),func_00110330(...);
- int func_001031A0(int,float);signed char func_0009F820();
- float v;char buffer[256];
- if(func_0013F2E9(**(int**)(D_00307D60+0x1c),&D_001D41EC)==0){
-  *(char*)(b+0x340)=1;*(int*)(b+0x344)=0;*(int*)(b+0x348)=0;*(int*)(b+0x34c)=0x3f800000;*(int*)(b+0x350)=0;
-  func_00110060(*(int*)(func_0009CBE0(&D_001D41D8)+0x2c),b+0x360);
-  *(int*)(b+0x3a0)=0;*(int*)(b+0x3a4)=0x40400000;
- }else *(char*)(b+0x340)=0;
- int object=func_00110300(*(int*)(a+0x2c),&D_001D3BBC,0x18);if(object)*(unsigned char*)(object+0x20)|=1;
- func_00089320(0,1);
- func_0013E469(buffer,&D_001D3BCC,*(int*)(D_00307DF8+12),&D_001D3BE4);
- object=func_00103210(buffer);if(object)func_00102E80(object);
- *(int*)(b+0x324)=0;*(int*)(b+0x3b0)=0;*(int*)(b+0x310)=-1;*(int*)(b+0x31c)=D_00307DB4;*(int*)(b+0x328)=0;*(int*)(b+0x32c)=0x3f000000;
- if(func_0009F820()<0){
-  float x=*(float*)(a+0xf4),y=*(float*)(a+0xf8);int z=*(int*)(a+0xfc);
-  int rotation[3];rotation[0]=D_002EEA88;rotation[1]=D_002EEA8C;rotation[2]=D_002EEA90;
-  *(int*)(b+0x1e0)=0;*(int*)(b+0x1e4)=0x3f000000;
-  *(float*)(b+0x134)=(long double)x;*(float*)(b+0x138)=(long double)y;*(int*)(b+0x13c)=z;
-  *(int*)(b+0x140)=rotation[0];*(int*)(b+0x144)=rotation[1];*(int*)(b+0x148)=rotation[2];*(char*)(b+0x1ae)=0;
- }
- v=-(long double)*(float*)(b+0xa8);
- int owner;
- if((long double)v<D_001D41D4){
-  if((long double)v<D_001D3418)*(int*)&v=0x3e4ccccd;
-  else if((long double)v>D_001D41D4)*(int*)&v=0x3f4ccccd;
-  else v=((long double)v-D_001D3418)*D_001D41D0+D_001D2C00;
-  owner=D_00307DF8;object=func_00103210(&D_001D41B8);
- }else{
-  if((long double)v<D_001D41D4)*(int*)&v=0x3f000000;
-  else if((long double)v>D_001D3AE4)*(int*)&v=0x3f800000;
-  else v=((long double)v-D_001D41D4)*D_001D41B4+D_001D27EC;
-  owner=D_00307DF8;object=func_00103210(&D_001D41A0);
- }
- if(object){func_001031A0(object,v);func_00103960(object,owner,0);}
- if(*(int*)(b+0x220))func_00110330(*(int*)(*(int*)(b+0x220)+0x2c),1);
- if(*(int*)(b+0x224))func_00110330(*(int*)(*(int*)(b+0x224)+0x2c),1);
- if(*(int*)(b+0x228))func_00110330(*(int*)(*(int*)(b+0x228)+0x2c),1);
- if(*(int*)(b+0x22c))func_00110330(*(int*)(*(int*)(b+0x22c)+0x2c),1);
- if(*(int*)(b+0x230))func_00110330(*(int*)(*(int*)(b+0x230)+0x2c),1);
+void func_00034730(Entity34730 *a, State34730 *b)
+{
+  extern int D_00307D60, g_player;
+  extern float D_00307DB4;
+  extern Vec34730 D_002EEA88;
+  extern char D_001D41EC, D_001D41D8, D_001D3BBC, D_001D3BE4, D_001D3BCC, D_001D41B8, D_001D41A0;
+  int func_0013F2E9(...), func_00110060(...), func_00110300(...), func_00089320(...), func_0013E469(...), func_00103210(...), func_00102E80(...), func_00103960(...), func_00110330(...);
+  Entity34730 *func_0009CBE0(const char *);
+  int func_001031A0(int, float);
+  signed char func_0009F820();
+  char buffer[256];
+  int object, sound, owner;
+  if (func_0013F2E9(**(int **)(D_00307D60 + 0x1c), &D_001D41EC) == 0) {
+    b->c340 = 1;
+    ((Vec34730 *)&b->f344)->set(Vec34730(0.0f, 0.0f, 1.0f));
+    b->f350 = 0.0f;
+    func_00110060(func_0009CBE0(&D_001D41D8)->h2c, b->m360);
+    b->f3a0 = 0.0f;
+    b->f3a4 = 3.0f;
+  } else
+    b->c340 = 0;
+  object = func_00110300(a->h2c, &D_001D3BBC, 0x18);
+  if (object) *(unsigned char *)(object + 0x20) |= 1;
+  func_00089320(0, 1);
+  func_0013E469(buffer, &D_001D3BCC, *(int *)(g_player + 12), &D_001D3BE4);
+  sound = func_00103210(buffer);
+  if (sound) func_00102E80(sound);
+  b->i324 = 0;
+  b->i3b0 = 0;
+  b->i310 = -1;
+  b->f31c = D_00307DB4;
+  b->i328 = 0;
+  b->f32c = 0.5f;
+  if (func_0009F820() & 0x80) {
+    Vec34730 pos(a->posF4.x, a->posF4.y, a->posF4.z);
+    Vec34730 rot;
+    rot = D_002EEA88;
+    b->f1e0 = 0.0f;
+    b->f1e4 = 0.5f;
+    b->v134.set(pos);
+    b->v140.set(rot);
+    b->c1ae = 0;
+  }
+  if (-b->fA8 < 1200.0f) {
+    float volume = remap34730(-b->fA8, 500.0f, 1200.0f, 0.2f, 0.8f);
+    owner = g_player;
+    sound = func_00103210(&D_001D41B8);
+    if (sound) {
+      func_001031A0(sound, volume);
+      func_00103960(sound, owner, 0);
+    }
+  } else {
+    float volume = remap34730(-b->fA8, 1200.0f, 1500.0f, 0.5f, 1.0f);
+    owner = g_player;
+    sound = func_00103210(&D_001D41A0);
+    if (sound) {
+      func_001031A0(sound, volume);
+      func_00103960(sound, owner, 0);
+    }
+  }
+  if (b->parts[0]) func_00110330(b->parts[0]->h2c, 1);
+  if (b->parts[1]) func_00110330(b->parts[1]->h2c, 1);
+  if (b->parts[2]) func_00110330(b->parts[2]->h2c, 1);
+  if (b->parts[3]) func_00110330(b->parts[3]->h2c, 1);
+  if (b->parts[4]) func_00110330(b->parts[4]->h2c, 1);
 }

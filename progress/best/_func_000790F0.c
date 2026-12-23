@@ -1,4 +1,4 @@
-/* _func_000790F0: the closest attempt so far, 76.3% match, by claude-opus-5-6-low-1; it belongs in src/auto/text_00078F40.cpp */
+/* _func_000790F0: the closest attempt so far, 79.1% match, by deep-permuter; it belongs in src/auto/text_00078F40.cpp */
 
 void func_000790F0(int param_1, int param_2, int param_3)
 {
@@ -19,40 +19,60 @@ void func_000790F0(int param_1, int param_2, int param_3)
   int near_;
   int active;
   int *state;
-
   dist = func_000957F0(param_3 + 0x30, &hit, 0);
   near_ = dist > 5.0f;
   active = func_0011DF40(param_1);
-  state = *(int **)(D_00307DF8 + 0x110);
-  if (state == 0) {
+  state = *((int **) (D_00307DF8 + 0x110));
+  if (!state)
+  {
     near_ = 0;
-  } else {
+  }
+  else
+  {
     int type = *state;
-    near_ &= (type == 0x11 || type == 0x13);
-    if (type != 0x11 && type != 0x13 && type != 0x12)
+    near_ &= (type == 0x11) || (type == 0x13);
+    if (((type != 0x11) && (type != 0x13)) && (type != 0x12))
+    {
       func_00110330(param_2, 0);
+    }
   }
-  if (hit != 0 && func_00096940(hit) != 0)
+  if ((hit != 0) && (func_00096940(hit) != 0))
+  {
     near_ = 0;
-  if (near_) {
-    if (!active)
-      func_0011DED0(param_1);
-  } else {
-    if (active)
-      func_0011DEF0(param_1);
   }
-  if (near_) {
+  if (near_)
+  {
+    if (!active)
+    {
+      func_0011DED0(param_1);
+    }
+  }
+  else
+    if (active)
+  {
+    func_0011DEF0(param_1);
+  }
+  if (near_)
+  {
     v = func_00131760() + 0.5f;
     if (dist < 150.0f)
-      v = dist * 0.0066666668f * v;
+    {
+      v = (dist * 0.0066666668f) * v;
+    }
     func_0011CE10(param_1 + 0x54, v);
     v = func_00131760() * 7.5f;
     func_0011CFC0(param_1 + 0x54, v);
     if (v != 0.0f)
+    {
       D_002FA684 = 5.0f / v;
+    }
     else
+    {
       D_002FA684 = 1.0f;
+    }
   }
   if (near_)
-    func_00078F40();
+  {
+  }
+  func_00078F40();
 }

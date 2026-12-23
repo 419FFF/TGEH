@@ -1,4 +1,4 @@
-/* _func_0006A4A0: the closest attempt so far, 13.3% match, by deep-permuter; it belongs in src/auto/text_0006A4A0.cpp */
+/* _func_0006A4A0: the closest attempt so far, 13.8% match, by deep-permuter; it belongs in src/auto/text_0006A4A0.cpp */
 
 unsigned int func_0006A4A0(unsigned int param_1, int param_2, float *param_3, int param_4, float *param_5, int param_6, float param_7, void (*param_8)(void *))
 {
@@ -25,6 +25,7 @@ unsigned int func_0006A4A0(unsigned int param_1, int param_2, float *param_3, in
   if (param_6 == 0)
   {
     param_5[0] = 0;
+    D_0032F714 = 0;
     param_5[1] = 0;
     param_5[2] = 0;
     return 1;
@@ -33,12 +34,7 @@ unsigned int func_0006A4A0(unsigned int param_1, int param_2, float *param_3, in
   D_0032F720 = 1;
   D_0032F724 = 0;
   D_0032F728 = 1;
-  D_0032F72C = 0;
-  D_0032F730 = 0;
-  D_0032F714 = 0;
-  D_0032F738 = 0;
-  D_0032F734 = 0;
-  D_0032F740 = 0;
+  D_0032F740 = (D_0032F734 = (D_0032F738 = (D_0032F730 = (D_0032F72C = 0))));
   if (param_7 != D_001D27B8)
   {
     if (1)

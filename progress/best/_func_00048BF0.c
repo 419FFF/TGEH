@@ -1,8 +1,8 @@
-/* _func_00048BF0: the closest attempt so far, 33.3% match, by autopilot; it belongs in src/auto/text_00048BF0.cpp */
+/* _func_00048BF0: the closest attempt so far, 34.2% match, by autopilot; it belongs in src/auto/text_00048BF0.cpp */
 
 int func_00048BF0(int param_1, float *param_2, float *param_3)
 {
-  extern undefined4 D_001D27B8;
+  extern float D_001D27B8;
   extern float D_001E461C;
   int func_00130DD0(...);
   int func_00059610(...);

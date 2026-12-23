@@ -1,4 +1,4 @@
-/* _func_00013790: the closest attempt so far, 91.8% match, by deep-permuter; it belongs in src/auto/text_00013140.cpp */
+/* _func_00013790: the closest attempt so far, 91.9% match, by deep-permuter; it belongs in src/auto/text_00013140.cpp */
 
 void func_00013790(int param_1)
 {
@@ -23,37 +23,42 @@ void func_00013790(int param_1)
   int *puVar8;
   unsigned short *puVar4;
   __declspec(align(16)) char local_50[64];
+  int new_var2;
   unsigned int bVar9;
   iVar3 = 0;
   new_var = (int *) (param_1 + 0x24);
+  new_var2 = param_1 + 0x24;
   iVar5 = 0;
   for (uVar7 = 0; uVar7 < (*((unsigned short *) ((*((int *) (param_1 + 0x1c))) + 4))); uVar7++, iVar5 += 0x18)
   {
-    iVar6 = (*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + iVar5;
-    if ((*((short *) (iVar6 + 4))) == 2)
+    if (1)
     {
-      switch (*((unsigned short *) (iVar6 + 6)))
+      iVar6 = (*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + iVar5;
+      if ((*((short *) (iVar6 + 4))) == 2)
       {
-        case 0:
-          *((int *) (iVar3 + (*((int *) (param_1 + 0x24))))) = *((int *) (iVar6 + 8));
-          break;
+        switch (*((unsigned short *) (iVar6 + 6)))
+        {
+          case 0:
+            *((int *) (iVar3 + (*((int *) (param_1 + 0x24))))) = *((int *) (iVar6 + 8));
+            break;
 
-        case 2:
-          *((int *) (iVar3 + (*((int *) (param_1 + 0x24))))) = *((int *) (iVar6 + 8));
-          *((int *) ((iVar3 + 4) + (*new_var))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0xc) + iVar5));
-          *((int *) ((iVar3 + 8) + (*((int *) (param_1 + 0x24))))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0x10) + iVar5));
-          *((int *) ((iVar3 + 0xc) + (*((int *) (param_1 + 0x24))))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0x14) + iVar5));
-          break;
+          case 2:
+            *((int *) (iVar3 + (*((int *) (param_1 + 0x24))))) = *((int *) (iVar6 + 8));
+            *((int *) ((iVar3 + 4) + (*((int *) (param_1 + 0x24))))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0xc) + iVar5));
+            *((int *) ((iVar3 + 8) + (*((int *) new_var2)))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0x10) + iVar5));
+            *((int *) ((iVar3 + 0xc) + (*((int *) (param_1 + 0x24))))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0x14) + iVar5));
+            break;
 
-        case 3:
-          *((int *) (iVar3 + (*((int *) (param_1 + 0x24))))) = *((int *) (iVar6 + 8));
-          *((int *) ((iVar3 + 4) + (*new_var))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0xc) + iVar5));
-          *((int *) ((iVar3 + 8) + (*((int *) (param_1 + 0x24))))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0x10) + iVar5));
-          break;
+          case 3:
+            *((int *) (iVar3 + (*((int *) (param_1 + 0x24))))) = *((int *) (iVar6 + 8));
+            *((int *) ((iVar3 + 4) + (*((int *) (param_1 + 0x24))))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0xc) + iVar5));
+            *((int *) ((iVar3 + 8) + (*((int *) (param_1 + 0x24))))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0x10) + iVar5));
+            break;
 
+        }
+
+        iVar3 += 0x10;
       }
-
-      iVar3 += 0x10;
     }
   }
 

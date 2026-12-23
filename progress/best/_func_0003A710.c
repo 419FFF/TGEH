@@ -1,4 +1,4 @@
-/* _func_0003A710: the closest attempt so far, 15.4% match, by autopilot; it belongs in src/auto/text_0003A710.cpp */
+/* _func_0003A710: the closest attempt so far, 16.1% match, by autopilot; it belongs in src/auto/text_0003A710.cpp */
 
 void func_0003A710(int param_1, undefined4 *param_2)
 {
@@ -10,12 +10,12 @@ void func_0003A710(int param_1, undefined4 *param_2)
   int func_0006D7A0(...);
   extern undefined4 D_00313B54;
   int func_00011D20(...);
-  extern undefined4 D_001D27B8;
+  extern float D_001D27B8;
   int func_00103210(...);
   extern undefined D_001D3F60;
   int func_00103960(...);
   extern undefined4 D_001D27F4;
-  int func_00131210(...);
+  float func_00131210(float);
   extern undefined4 D_001D27B0;
   extern undefined4 D_001D27EC;
   extern undefined4 D_001D4524;
@@ -28,8 +28,8 @@ void func_0003A710(int param_1, undefined4 *param_2)
   extern undefined D_002EDDE8;
   int func_00069E60(...);
   int func_0012E6D0(...);
-  int func_0012EE00(...);
-  int func_0012EA60(...);
+  void func_0012EE00(float *, const float *, const float *);
+  float func_0012EA60(float *);
   int func_0012ECA0(...);
   extern undefined4 D_001D35F8;
   float fVar1;
@@ -172,13 +172,13 @@ LAB_0000210a:
     local_b70 = 0;
     func_0012E6D0(local_b44,local_b20,local_b30);
     func_0012E6D0(local_b50,local_b10,local_b30);
-    func_0012EE00(local_b84,local_b44,local_b50);
-    func_0012EA60(local_b84);
-    func_0012EE00(local_b6c,local_b84,&local_b78);
-    func_0012EA60(local_b6c);
-    func_0012EE00(local_ba4,local_b84,local_b6c);
+    func_0012EE00((float *)(local_b84), (const float *)(local_b44), (const float *)(local_b50));
+    func_0012EA60((float *)(local_b84));
+    func_0012EE00((float *)(local_b6c), (const float *)(local_b84), (const float *)(&local_b78));
+    func_0012EA60((float *)(local_b6c));
+    func_0012EE00((float *)(local_ba4), (const float *)(local_b84), (const float *)(local_b6c));
     local_ba4[1] = 0.0;
-    func_0012EA60(local_ba4);
+    func_0012EA60((float *)(local_ba4));
     func_0012ECA0(local_ba4,D_001E461C * D_001D35F8);
     param_2[0xc4] = local_ba4[0] + (float)param_2[0xc4];
     param_2[0xc6] = local_ba4[2] + (float)param_2[0xc6];

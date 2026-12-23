@@ -1,4 +1,4 @@
-/* _func_00116490: the closest attempt so far, 70.4% match, by deep-permuter; it belongs in src/auto/text_00116490.cpp */
+/* _func_00116490: the closest attempt so far, 86.2% match, by deep-permuter; it belongs in src/auto/text_00116490.cpp */
 
 void func_00116490(int obj, unsigned int n, unsigned int *out)
 {

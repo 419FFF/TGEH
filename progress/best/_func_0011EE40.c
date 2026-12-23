@@ -1,4 +1,4 @@
-/* _func_0011EE40: the closest attempt so far, 67.3% match, by deep-permuter; it belongs in src/auto/text_0011EE40.cpp */
+/* _func_0011EE40: the closest attempt so far, 68.3% match, by deep-permuter; it belongs in src/auto/text_0011EE40.cpp */
 
 int _func_0011EE40(int param_1, int param_2, int param_3)
 {
@@ -49,14 +49,15 @@ int _func_0011EE40(int param_1, int param_2, int param_3)
   if ((*((char *) (param_1 + 0x54))) == 0)
   {
     local_1c = (float) (((((((double) u) * (*((float *) (param_1 + 0x60)))) + (*((float *) (param_1 + 100)))) * u) + (*((float *) (param_1 + 0x68)))) * (((double) t) - ((double) (*((float *) (param_1 + 0x58))))));
+    *((float *) (param_1 + 0x58)) = t;
     if (_D_001D27B8 < local_1c)
     {
-      *((float *) (param_1 + 0x58)) = t;
     }
   }
   else
   {
     local_1c = 0.0f;
+    local_1c = (-2) * local_1c;
   }
   pcVar16 = *((char **) (param_1 + 0xec));
   i = 0;
@@ -76,13 +77,12 @@ int _func_0011EE40(int param_1, int param_2, int param_3)
           *(((unsigned char *) pfVar18) + 0xd) = _func_00131460((float) (((((f * ((double) (*((float *) (param_1 + 0xac))))) + (*((float *) (param_1 + 0xb0)))) * f) + (*((float *) (param_1 + 0xb4)))) * _D_001D66D8));
           *(((unsigned char *) pfVar18) + 0xe) = _func_00131460((float) (((((f * ((double) (*((float *) (param_1 + 0xb8))))) + (*((float *) (param_1 + 0xbc)))) * f) + (*((float *) (param_1 + 0xc0)))) * _D_001D66D8));
           *(((unsigned char *) pfVar18) + 0xf) = _func_00131460((float) (((((f * ((double) (*((float *) (param_1 + 0xc4))))) + (*((float *) (param_1 + 200)))) * f) + (*((float *) (param_1 + 0xcc)))) * _D_001D66D8));
-          g = (float) ((((f * ((double) (*((float *) (param_1 + 0xd0))))) + (*((float *) (param_1 + 0xd4)))) * f) + (*((float *) (param_1 + 0xd8))));
-          pfVar18[8] = g;
+          pfVar18[8] = (g = (float) ((((f * ((double) (*((float *) (param_1 + 0xd0))))) + (*((float *) (param_1 + 0xd4)))) * f) + (*((float *) (param_1 + 0xd8)))));
           pfVar18[9] = g;
           pfVar18[0] = (float) ((((double) rate) * pfVar17[0]) + pfVar18[0]);
           pfVar18[1] = (float) ((((double) rate) * pfVar17[1]) + pfVar18[1]);
           pfVar18[2] = (float) ((((double) rate) * pfVar17[2]) + pfVar18[2]);
-          *((char *) (param_1 + 0x54)) = 0;
+          *((char *) (((0, param_1)) + 0x54)) = 0;
         }
         else
         {

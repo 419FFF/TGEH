@@ -1,8 +1,8 @@
-/* _func_00057760: the closest attempt so far, 6.3% match, by deep-permuter; it belongs in src/auto/text_00057760.cpp */
+/* _func_00057760: the closest attempt so far, 6.6% match, by deep-permuter; it belongs in src/auto/text_00057760.cpp */
 
 void func_00057760(void *p)
 {
-  int *data = *((int **) (((char *) p) + 0x110));
+  int *data = *((int **) (((char *) p) - -0x110));
   int new_var;
   if ((*((int *) (((char *) p) + 0x60))) == 0)
   {
@@ -25,8 +25,8 @@ void func_00057760(void *p)
     case 3:
       data[0] = 4;
       break;
+      new_var = 0;
 
-    new_var = 0;
     case 4:
       data[0] = 5;
       break;
@@ -40,8 +40,7 @@ void func_00057760(void *p)
       break;
 
     case 7:
-      data[new_var] = 8;
-      break;
+ do { data[new_var] = 8; break; } while (0);
 
     case 8:
       data[new_var] = 9;

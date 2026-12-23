@@ -1,4 +1,4 @@
-/* _func_0013C0F0: the closest attempt so far, 99.3% match, by claude-fable-low-1; it belongs in src/auto/text_0013BB90.cpp */
+/* _func_0013C0F0: the closest attempt so far, 65.1% match, by claude-fable-low-1; it belongs in src/auto/text_0013BB90.cpp */
 
 void func_0013C0F0(int *self, char *verts, int flags, int stride)
 {

@@ -1,8 +1,9 @@
-/* _func_000E8AB0: the closest attempt so far, 82.8% match, by deep-permuter; it belongs in src/auto/text_000E8AB0.cpp */
+/* _func_000E8AB0: the closest attempt so far, 83.7% match, by deep-permuter; it belongs in src/auto/text_000E8AB0.cpp */
 
 void func_000E8AB0(void)
 {
   int new_var;
+  unsigned char new_var2;
   typedef Ent_00323500 Ent;
   typedef Mat_00323AB0 Mat;
   int func_000A1D10(int, int, int, void *, float, int);
@@ -232,7 +233,8 @@ void func_000E8AB0(void)
       if (D_00323E40)
     {
       D_003234E0 = 6;
-      v = func_0009C7A0(D_003234E4, &D_001DC604, 0);
+      new_var2 = D_003234E4;
+      v = func_0009C7A0(new_var2, &D_001DC604, 0);
       func_000A22B0(D_003234E4 + 100, 1, v[0], v[1], v[2], 0.2f);
       v = func_0009C7A0(D_003234E4, &D_001DC5F8, 0);
       D_00323B54 = (float) ((unsigned int) v[0]);
@@ -419,7 +421,7 @@ void func_000E8AB0(void)
       }
 
       func_00102E80(func_001031C0(D_003234E4, &D_001DC61C));
-      func_00107C40(D_00325168, D_00308158, D_00308158);
+      func_00107C40(D_00325168, D_00308158 & 0xFFFFu, D_00308158);
       D_00323E49 = 1;
       func_000B6600(0xc);
       return;

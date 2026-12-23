@@ -1,4 +1,4 @@
-/* _func_000DDB30: the closest attempt so far, 92.3% match, by deep-permuter; it belongs in src/auto/text_000DDB30.cpp */
+/* _func_000DDB30: the closest attempt so far, 92.4% match, by deep-permuter; it belongs in src/auto/text_000DDB30.cpp */
 
 void _func_000DDB30(void) {
     extern char D_001D7908[], D_001DB830[], D_001DB820[], D_001DB814[], D_001D32B4[], D_001DB7F8[], D_001D5814[];

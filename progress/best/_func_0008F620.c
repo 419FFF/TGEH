@@ -1,4 +1,4 @@
-/* _func_0008F620: the closest attempt so far, 97.8% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_0008E780.cpp */
+/* _func_0008F620: the closest attempt so far, 90.4% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_0008E780.cpp */
 
 void func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9)
 {

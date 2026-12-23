@@ -1,4 +1,4 @@
-/* _func_000EFBE0: the closest attempt so far, 28.9% match, by deep-permuter; it belongs in src/auto/text_000EFBE0.cpp */
+/* _func_000EFBE0: the closest attempt so far, 29.3% match, by deep-permuter; it belongs in src/auto/text_000EFBE0.cpp */
 
 void func_000EFBE0(char a, int b, int c)
 {
@@ -47,7 +47,7 @@ void func_000EFBE0(char a, int b, int c)
       --_D_00313A7A;
       func_00100BE0(((float) _D_00313A7A) * _D_001D29E0);
     }
-    if ((_D_00324700 == 2) && (_D_00313A7C > 0))
+    if ((_D_00324700 == 2) && ((_D_00313A7C + 1) > (0 + 1)))
     {
       --_D_00313A7C;
       func_00100C10(((float) _D_00313A7C) * _D_001D29E0);

@@ -1,4 +1,4 @@
-/* _func_0005CCF0: the closest attempt so far, 77.2% match, by deep-permuter; it belongs in src/auto/text_0005C0F0.cpp */
+/* _func_0005CCF0: the closest attempt so far, 78.1% match, by deep-permuter; it belongs in src/auto/text_0005C0F0.cpp */
 
 void func_0005CCF0(unsigned int *p)
 {
@@ -9,7 +9,7 @@ void func_0005CCF0(unsigned int *p)
   int func_000A1F50(...);
   int func_0012E590(...);
   extern int D_002EED64;
-  extern int D_00307DF8;
+  extern volatile unsigned int D_00307DF8;
   extern int D_002EEC00;
   extern volatile unsigned int D_002EECA0;
   extern float D_001D4270;
@@ -46,7 +46,7 @@ void func_0005CCF0(unsigned int *p)
       break;
 
     case 0xf:
-      ((float *) p)[1] = (((double) (*((float *) (D_002EED64 + 0x34)))) * 2) + ((float *) a)[13];
+      ((float *) p)[1] = ((((double) (*((float *) (D_002EED64 + 0x34)))) * 2) * 1.0) + ((float *) a)[13];
       func_0012F5B0(v, obj + 0x38, obj + 4);
       switch (obj[0xd5])
     {

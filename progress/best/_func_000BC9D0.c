@@ -23,9 +23,11 @@ void func_000BC9D0(float mode)
   extern int D_002EEC40;
   extern int D_002EEC44;
   extern int D_002EEC48;
+  float new_var5;
   extern int D_002EEC4C;
   new_var2 = 0;
   D_002EEC48 = (long) new_var2;
+  new_var5 = 1.0f;
   if (mode == D_001D27B8)
   {
     D_00314CD4 = 0;
@@ -40,7 +42,7 @@ void func_000BC9D0(float mode)
     D_002EEC4C++;
     D_002EEC4C--;
   }
-  new_var3 = mode == (D_001D27B0 * 1.0f);
+  new_var3 = mode == (D_001D27B0 * new_var5);
   if (new_var3)
   {
     D_00314CD4 = (2 * 0, 0x3f800000);

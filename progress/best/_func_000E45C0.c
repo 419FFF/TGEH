@@ -1,4 +1,4 @@
-/* _func_000E45C0: the closest attempt so far, 1.6% match, by deep-permuter; it belongs in src/auto/text_000E45C0.cpp */
+/* _func_000E45C0: the closest attempt so far, 1.8% match, by deep-permuter; it belongs in src/auto/text_000E45C0.cpp */
 
 void func_000E45C0(volatile int a, int b)
 {
@@ -7,12 +7,12 @@ void func_000E45C0(volatile int a, int b)
   if (state == 0)
   {
     return;
+    (void) a;
   }
-  unsigned int n = state[2];
+  int n = state[2];
   if ((n == 0) || (n > 15))
   {
     return;
   }
   state[2] = n;
-  (void) a;
 }

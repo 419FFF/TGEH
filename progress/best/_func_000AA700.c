@@ -1,4 +1,4 @@
-/* _func_000AA700: the closest attempt so far, 85.2% match, by autopilot; it belongs in src/auto/text_000A9E10.cpp */
+/* _func_000AA700: the closest attempt so far, 85.2% match, by deep-permuter; it belongs in src/auto/text_000A9E10.cpp */
 
 void func_000AA700(void)
 {
@@ -48,10 +48,9 @@ void func_000AA700(void)
   undefined4 local_5c;
   undefined4 local_58;
   undefined4 local_54;
-  undefined1 local_50 [76];
-  
+  undefined1 local_50[76];
   D_00313060 = D_00313060 + D_001D4F8C;
-  puVar3 = (undefined4 *)((undefined *)&D_00313188);
+  puVar3 = (undefined4 *) ((undefined *) (&D_00313188));
   iVar4 = 0;
   local_98 = 10;
   D_00313404 = D_00313404 + D_001D4F8C;
@@ -63,29 +62,35 @@ void func_000AA700(void)
   D_0031307C = D_0031307C + D_001D4F8C;
   D_0031311C = D_0031311C - D_001D5414;
   D_00313084 = D_00313084 + D_001D4F8C;
-  do {
-    iVar1 = *(int *)(((undefined *)&D_00313130) + iVar4);
-    if (D_001D286C < *(float *)(((undefined *)&D_003130FC) + iVar4)) {
-      *(float *)(((undefined *)&D_003130FC) + iVar4) = *(float *)(((undefined *)&D_003130FC) + iVar4) - D_001D2868;
+  do
+  {
+    iVar1 = *((int *) (((undefined *) (&D_00313130)) + iVar4));
+    if (D_001D286C < (*((float *) (((undefined *) (&D_003130FC)) + iVar4))))
+    {
+      *((float *) (((undefined *) (&D_003130FC)) + iVar4)) = (*((float *) (((undefined *) (&D_003130FC)) + iVar4))) - D_001D2868;
     }
-    if (*(float *)(((undefined *)&D_003130FC) + iVar4) < D_001D2874) {
-      *(float *)(((undefined *)&D_003130FC) + iVar4) = *(float *)(((undefined *)&D_003130FC) + iVar4) + D_001D2868;
+    if ((*((float *) (((undefined *) (&D_003130FC)) + 0))) < D_001D2874)
+    {
+      *((float *) (((undefined *) (&D_003130FC)) + 0)) = (*((float *) (((undefined *) (&D_003130FC)) + 0))) + D_001D2868;
     }
-    if (D_001D286C < *(float *)(((undefined *)&D_00313400) + iVar4)) {
-      *(float *)(((undefined *)&D_00313400) + iVar4) = *(float *)(((undefined *)&D_00313400) + iVar4) - D_001D2868;
+    if (D_001D286C < (*((float *) (((undefined *) (&D_00313400)) + 0))))
+    {
+      *((float *) (((undefined *) (&D_00313400)) + 0)) = (*((float *) (((undefined *) (&D_00313400)) + 0))) - D_001D2868;
     }
-    if (*(float *)(((undefined *)&D_00313400) + iVar4) < D_001D2874) {
-      *(float *)(((undefined *)&D_00313400) + iVar4) = *(float *)(((undefined *)&D_00313400) + iVar4) + D_001D2868;
+    if ((*((float *) (((undefined *) (&D_00313400)) + 0))) < D_001D2874)
+    {
+      *((float *) (((undefined *) (&D_00313400)) + 0)) = (*((float *) (((undefined *) (&D_00313400)) + 0))) + D_001D2868;
     }
-    if (D_001D286C < *(float *)(iVar4 + 0x3e00)) {
-      *(float *)(iVar4 + 0x3e00) = *(float *)(iVar4 + 0x3e00) - D_001D2868;
+    if (D_001D286C < (*((float *) (0 + 0x3e00))))
+    {
+      *((float *) (0 + 0x3e00)) = (*((float *) (0 + 0x3e00))) - D_001D2868;
     }
-    if (*(float *)(iVar4 + 0x3e00) < D_001D2874) {
-      *(float *)(iVar4 + 0x3e00) = *(float *)(iVar4 + 0x3e00) + D_001D2868;
+    if ((*((float *) (0 + 0x3e00))) < D_001D2874)
+    {
+      *((float *) (0 + 0x3e00)) = (*((float *) (0 + 0x3e00))) + D_001D2868;
     }
     func_0012F120(local_50);
-    func_0012FE20(local_50,*(undefined4 *)(((undefined *)&D_003130FC) + iVar4),
-                   *(undefined4 *)(((undefined *)&D_00313400) + iVar4),*(undefined4 *)(iVar4 + 0x3e00));
+    func_0012FE20(local_50, *((undefined4 *) (((undefined *) (&D_003130FC)) + 0)), *((undefined4 *) (((undefined *) (&D_00313400)) + 0)), *((undefined4 *) (0 + 0x3e00)));
     local_8c = puVar3[-1];
     local_90 = puVar3[-2];
     local_88 = *puVar3;
@@ -103,13 +108,14 @@ void func_000AA700(void)
     iVar2 = iVar1 + 0xc0;
     local_58 = puVar3[0xc];
     local_54 = puVar3[0xd];
-    func_0012E650(&local_60,iVar2);
-    func_0012F2E0(&local_90,local_50);
-    func_0012E590(&local_60,iVar2);
-    func_001105E0(iVar1,&local_90,0);
+    func_0012E650(&local_60, iVar2);
+    func_0012F2E0(&local_90, local_50);
+    func_0012E590(&local_60, iVar2);
+    func_001105E0(iVar1, &local_90, 0);
     iVar4 = iVar4 + 4;
     puVar3 = puVar3 + 0x10;
-    local_98 = local_98 + -1;
-  } while (local_98 != 0);
+    local_98 = local_98 + (-1);
+  }
+  while (local_98 != 0);
   return;
 }

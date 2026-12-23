@@ -1,10 +1,10 @@
-/* _func_000CC5F0: the closest attempt so far, 81.8% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_000CBA10.cpp */
+/* _func_000CC5F0: the closest attempt so far, 97.0% match, by claude-opus-5-6-low-2; it belongs in src/auto/text_000CBA10.cpp */
 
-char _func_000CC5F0(int *out)
+char _func_000CC5F0(float *out)
 {
     extern int D_00318D10, D_00313B60;
     extern char D_001DA9F8;
-    extern float D_0031AA0C, D_0031AA10, D_001D68EC, D_001D27B0, D_001D6014, D_001D2888;
+    extern float D_0031AA0C, D_0031AA10;
     extern int _func_00110300(int, void *, int);
     extern int _func_00110060(int, void *);
     extern int _func_0012F7A0(void *, void *);
@@ -14,24 +14,19 @@ char _func_000CC5F0(int *out)
     int cam = D_00313B60;
     MtxCC5F0 m1, m2, m3;
     float p[4], q[4];
-    int hit[3];
-    int a, b, c, n;
+    float hit[3];
+    int lo, hi, i, j;
     _func_00110060(cam, &m1);
-    a = 0;
-    n = 1;
-    c = a;
-    do {
-        for (; c < n; c += 3) {
-            b = a;
-            do {
-                float x, y;
-                x = (((float)c + D_0031AA0C) * D_001D68EC - D_001D27B0) / *(float *)(cam + 0xe4);
-                y = (D_001D27B0 - ((float)b + D_0031AA10) * D_001D6014) / *(float *)(cam + 0xe8);
+    for (lo = 0, hi = 1; hi < 10; lo -= 3, hi += 3) {
+        for (i = lo; i < hi; i += 3) {
+            for (j = lo; j < hi; j += 3) {
+                float x = ((i + D_0031AA0C) * 0.003125f - 1.0f) / *(float *)(cam + 0xe4);
+                float y = (1.0f - (j + D_0031AA10) * 0.004166667f) / *(float *)(cam + 0xe8);
                 p[0] = x;
                 p[1] = y;
                 p[2] = 1.0f;
-                q[0] = x * D_001D2888;
-                q[1] = y * D_001D2888;
+                q[0] = x * 10000.0f;
+                q[1] = y * 10000.0f;
                 q[2] = 10000.0f;
                 _func_0012F7A0(p, &m1);
                 _func_0012F7A0(q, &m1);
@@ -44,15 +39,11 @@ char _func_000CC5F0(int *out)
                     out[2] = hit[2];
                     return 1;
                 }
-                b += 3;
-            } while (b < n);
+            }
         }
-        c = a - 3;
-        n += 3;
-        a = c;
-    } while (n < 10);
-    out[0] = 0;
-    out[1] = 0;
-    out[2] = 0;
+    }
+    out[0] = 0.0f;
+    out[1] = 0.0f;
+    out[2] = 0.0f;
     return 0;
 }

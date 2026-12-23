@@ -1,4 +1,4 @@
-/* _func_00078540: the closest attempt so far, 78.7% match, by deep-permuter; it belongs in src/auto/text_00077F50.cpp */
+/* _func_00078540: the closest attempt so far, 80.9% match, by deep-permuter; it belongs in src/auto/text_00077F50.cpp */
 
 void func_00078540(int *param_1, int param_2)
 {
@@ -16,6 +16,7 @@ void func_00078540(int *param_1, int param_2)
   extern float D_001D27EC;
   extern float D_001D27B0;
   extern float D_001D2C00;
+  double new_var;
   extern float D_001D2A14;
   int func_0011CDF0(...);
   int func_0011CE20(...);
@@ -47,7 +48,7 @@ void func_00078540(int *param_1, int param_2)
     lVar9 = (double) func_00131250((float) (lVar6 * lVar9));
     lVar6 = (double) func_00131760();
     uVar4 = uVar4 + 0xc;
-    *((float *) (((*((int *) ((*param_1) + 4))) + (-4)) + uVar4)) = (float) ((lVar6 * ((double) ((float) lVar9))) * ((double) D_001D31C8));
+    *((float *) (((*((int *) ((*param_1) + 4))) + (-4)) + uVar4)) = (float) ((lVar6 * ((double) lVar9)) * ((double) D_001D31C8));
   }
   while (uVar4 < 0xb4);
   uVar4 = 0;
@@ -56,7 +57,8 @@ void func_00078540(int *param_1, int param_2)
     lVar9 = (double) func_00131760();
     uVar5 = 0xc;
     uVar5 = uVar4 + uVar5;
-    *((float *) (uVar4 + (*((int *) ((*param_1) + 0xc))))) = (float) ((lVar9 * ((double) D_001D27D4)) - ((double) D_001D2808));
+    new_var = lVar9;
+    *((float *) (uVar4 + (*((int *) ((*param_1) + 0xc))))) = (float) ((new_var * ((double) D_001D27D4)) - ((double) D_001D2808));
     *((int *) (((*((int *) ((*param_1) + 0xc))) + (-8)) + uVar5)) = 0x3f800000;
     *((int *) (((*((int *) ((*param_1) + 0xc))) + (-4)) + uVar5)) = 0x40800000;
     uVar4 = uVar5;

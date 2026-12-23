@@ -1,4 +1,4 @@
-/* _func_001064C0: the closest attempt so far, 67.6% match, by deep-permuter; it belongs in src/auto/text_00106340.cpp */
+/* _func_001064C0: the closest attempt so far, 70.3% match, by deep-permuter; it belongs in src/auto/text_00106340.cpp */
 
 void func_001064C0(int self, int object, unsigned char clear, unsigned char set, unsigned char mapClear, unsigned char mapSet, float scale, int transform)
 {
@@ -13,9 +13,10 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
   int minx = 1000;
   int miny = 1000;
   int maxx = -1000;
-  int maxy = -1000;
+  int maxy;
   if (!transform)
   {
+    maxy = -1000;
     func_00110060(*((int *) (object + 44)), matrix);
   }
   else
@@ -36,9 +37,9 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
   corners[1][2] = position[2] + rz;
   corners[2][0] = position[0] + rx;
   corners[3][1] = (corners[2][1] = 0);
-  corners[2][2] = corners[0][2];
   corners[3][0] = corners[2][0];
   corners[3][2] = corners[1][2];
+  corners[2][2] = corners[0][2];
   for (int i = 0; i < 4; ++i)
   {
     func_00106410(*((int *) (self + 4)), corners[i], xy);
@@ -80,7 +81,7 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
       int cy = y - (*((int *) (self + 0x18)));
       if ((((cx >= 0) && (cx < (*((int *) (self + 8))))) && (cy >= 0)) && (cy < (*((int *) (self + 8)))))
       {
-        int index = ((*((int *) (self + 8))) * cy) + cx;
+        volatile unsigned int index = ((*((int *) (self + 8))) * cy) + cx;
         if (((*((unsigned char *) (((*((int *) ((*((int *) (self + 0x24))) + 4))) + (index * 4)) + 2))) & clear) == clear)
         {
           *((unsigned char *) (((*((int *) ((*((int *) (self + 0x24))) + 4))) + (index * 4)) + 2)) -= clear;

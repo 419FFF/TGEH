@@ -1,4 +1,4 @@
-/* _func_001313C0: the closest attempt so far, 81.1% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_00131310.cpp */
+/* _func_001313C0: the closest attempt so far, 81.1% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_001313C0.cpp */
 
 int func_001313C0(float x) {
     extern float D_001D27B8;

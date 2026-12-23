@@ -1,4 +1,4 @@
-/* _func_0010B32A@8: the closest attempt so far, 22.1% match, by deep-permuter; it belongs in src/auto/text_0010B32A.cpp */
+/* _func_0010B32A@8: the closest attempt so far, 23.1% match, by deep-permuter; it belongs in src/auto/text_0010B32A.cpp */
 
 int __stdcall func_0010B32A(void *name, unsigned size)
 {
@@ -23,6 +23,7 @@ int __stdcall func_0010B32A(void *name, unsigned size)
   int st;
   unsigned page;
   unsigned shift;
+  void *new_var;
   unsigned chunk;
   unsigned *p;
   int ok;
@@ -36,14 +37,15 @@ int __stdcall func_0010B32A(void *name, unsigned size)
     return 0;
   }
   st = __imp__NtDeviceIoControlFile(file, 0, 0, 0, iosb, 0x70000, 0, 0, info1, 0x18);
+  new_var = file;
   if (st < 0)
   {
     __imp__NtClose(file);
-    _func_0010AAD1(st);
     return 0;
   }
   shift = _func_0010EC50();
   st = __imp__NtDeviceIoControlFile(file, 0, 0, 0, iosb, 0x74004, 0, 0, buf, 0x20);
+  _func_0010AAD1(st);
   if (st < 0)
   {
     __imp__NtClose(file);
@@ -56,6 +58,6 @@ int __stdcall func_0010B32A(void *name, unsigned size)
     size = page;
     return 0;
   }
-  __imp__NtClose(file);
+  __imp__NtClose(new_var);
   _func_0010AAA3(0x70);
 }

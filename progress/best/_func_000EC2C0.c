@@ -1,4 +1,4 @@
-/* _func_000EC2C0: the closest attempt so far, 97.4% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_000EC2C0.cpp */
+/* _func_000EC2C0: the closest attempt so far, 99.2% match, by deep-permuter; it belongs in src/auto/text_000EC2C0.cpp */
 
 void func_000EC2C0(char *p, int *src)
 {

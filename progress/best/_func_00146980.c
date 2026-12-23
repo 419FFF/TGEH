@@ -1,4 +1,4 @@
-/* _func_00146980: the closest attempt so far, 93.5% match, by codex-gpt-6.2-astra-medium-1; it belongs in src/auto/text_001464F0.cpp */
+/* _func_00146980: the closest attempt so far, 88.7% match, by codex-gpt-6.2-astra-medium-1; it belongs in src/auto/text_001464F0.cpp */
 
 int _func_00146980(unsigned int *stream)
 {
