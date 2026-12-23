@@ -24,6 +24,31 @@ static inline void set_path_2FAB0(char *s, Vec3_2FAB0 from, Vec3_2FAB0 to, float
 extern float D_002EE848,D_002EE850,D_001D3E00,D_001D2B64,D_001D27B8,D_001D27B0,D_001D290C;
 extern int D_00307DB4;
 template <int V>
+static __forceinline void start_walk2(int *s, int mode)
+{
+ struct Path { float from[3], to[3]; int unk18[5]; int mode5c, mode5d, mode5e; int unk38[6]; int time; int unk54[8]; int next; };
+ float *f=(float *)s;
+ Path *path=(Path *)(s+0x4d);
+ *((char *)s+0x314)=1; s[0xc6]=0;
+ if (V & 1) {
+  volatile int *late = &path->time;
+  path->mode5e=0; path->mode5c=0; path->mode5d=mode; path->next=mode; *late=D_00307DB4;
+ } else if (V & 2) {
+  s[0x5e]=0; s[0x5c]=0; s[0x5d]=mode; s[0x6e]=mode; *(volatile int *)(s+0x65)=D_00307DB4;
+ } else if (V & 4) {
+  s[0x5e]=0; s[0x5c]=0; s[0x5d]=mode; s[0x6e]=mode; s[0x65]=*(volatile int *)&D_00307DB4;
+ } else {
+  path->mode5e=0; path->mode5c=0; path->mode5d=mode; path->next=mode; path->time=D_00307DB4;
+ }
+ if (V & 8) *(bool *)((char *)s+0x35c)=true;
+ else *((char *)s+0x35c)=1;
+ s[0xd8]=0; f[0xd9]=1.0f;
+ f[0xda]=-1.0f;
+ s[0xdc]=0;*((char *)s+0x378)=0;
+ s[0xdd]=0;
+ *((char *)s+0x1a3)=0;*((char *)s+0x1a4)=0;s[0x70]=0;
+}
+template <int V>
 static __forceinline void start_walk(int *s, int mode, char landed, bool on)
 {
  float *f=(float *)s;
