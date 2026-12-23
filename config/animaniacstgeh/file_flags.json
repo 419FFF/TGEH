@@ -141,6 +141,9 @@
   "src/auto/text_00044350.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_000452F0.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_000471B0.cpp": [
     "-/arch:SSE"
   ],
@@ -705,7 +708,7 @@
     "-/arch:SSE"
   ],
   "src/auto/text_00133F30.cpp": [
-    "/Od"
+    "/O2"
   ],
   "src/auto/text_001360A0.cpp": [
     "/Op",
