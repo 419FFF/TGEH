@@ -276,9 +276,10 @@ static __declspec(noinline) int func_0013D400(char *indices, unsigned int triang
     for (j = 0; j < 4; j++)
     {
       unsigned int bone = indices[vertex * 4 + j];
-      if (bone < 64 && !merged[bone])
+      if (bone < 64)
       {
-        count++;
+        if (!merged[bone])
+          count++;
         merged[bone] = 1;
       }
     }
