@@ -232,52 +232,45 @@ void func_00015BC0(int param_1)
   return;
 }
 
-#pragma optimize("y", on)
 void _func_00015DA0(int param_1, int param_2)
 {
-  int func_000120B0(...);
+  int func_000120B0(int, float, int, int);
   int anim_play(...);
   int object_get_property(...);
   extern void (*D_002EAF80)(void *);
   extern undefined D_001D2AF8, D_001D2AE0, D_001D2910;
-  extern float D_001D2AF4, D_001D27B0, D_001D290C;
-  float *pfVar3;
-  int *piVar4;
-  float fVar2;
-  int local_20[8];
-  undefined4 *puVar1 = (undefined4 *)(param_1 + 0x150);
-  if ((*(int *)(param_2 + 0x20) == 6) || (*(int *)(param_2 + 0x20) == 5)) {
+  struct Vec { float x, y, z; };
+  struct Range { unsigned int start, end; float speed; };
+  struct { int id; int object; Vec pos; Vec dir; } event;
+  int body = param_1 + 0x150;
+
+  if (*(int *)(param_2 + 0x20) == 6 || *(int *)(param_2 + 0x20) == 5) {
     if (D_002EAF80 != 0) {
-      local_20[2] = *puVar1;
-      local_20[3] = *(int *)(param_1 + 0x154);
-      local_20[4] = *(int *)(param_1 + 0x158);
-      local_20[0] = *(int *)(param_1 + 0x160);
-      local_20[7] = 0;
-      local_20[6] = 0;
-      local_20[5] = 0;
-      local_20[1] = param_1;
-      D_002EAF80(local_20);
+      event.pos.x = ((Vec *)body)->x;
+      event.pos.y = ((Vec *)body)->y;
+      event.pos.z = ((Vec *)body)->z;
+      event.dir.z = 0.0f;
+      event.dir.y = 0.0f;
+      event.dir.x = 0.0f;
+      event.id = *(int *)(param_1 + 0x160);
+      event.object = param_1;
+      D_002EAF80(&event);
     }
-    pfVar3 = (float *)object_get_property(param_1, &D_001D2AF8, 2);
-    if (D_001D2AF4 < *pfVar3) {
-      *pfVar3 = *pfVar3 - D_001D27B0;
-      piVar4 = (int *)object_get_property(param_1, &D_001D2AE0, 0);
-      anim_play(param_1 + 100, 1, *piVar4, piVar4[1], piVar4[2], 0x3dcccccd);
-      fVar2 = (float)(piVar4[1] - *piVar4);
-      if (piVar4[1] - *piVar4 < 0) fVar2 = fVar2 + D_001D290C;
-      func_000120B0(puVar1, fVar2 / (float)piVar4[2], 1, 1);
+    float *scale = (float *)object_get_property(param_1, &D_001D2AF8, 2);
+    if (*scale > 1.1f) {
+      *scale = *scale - 1.0f;
+      Range *range = (Range *)object_get_property(param_1, &D_001D2AE0, 0);
+      anim_play(param_1 + 0x64, 1, range->start, range->end, *(int *)&range->speed, 0x3dcccccd);
+      func_000120B0(body, (float)(range->end - range->start) / range->speed, 1, 1);
       *(int *)(param_2 + 0x20) = 9;
-      *(char *)(param_1 + 0x174) = 0;
-      return;
+    } else {
+      Range *range = (Range *)object_get_property(param_1, &D_001D2910, 0);
+      anim_play(param_1 + 0x64, 1, range->start, range->end, *(int *)&range->speed, 0x3dcccccd);
+      func_000120B0(body, (float)(range->end - range->start) / range->speed, 0, 0);
+      *(int *)(param_2 + 0x20) = 10;
+      *scale = 0.0f;
+      *(unsigned short *)(param_1 + 0x10) |= 0x80;
     }
-    piVar4 = (int *)object_get_property(param_1, &D_001D2910, 0);
-    anim_play(param_1 + 100, 1, *piVar4, piVar4[1], piVar4[2], 0x3dcccccd);
-    fVar2 = (float)(piVar4[1] - *piVar4);
-    if (piVar4[1] - *piVar4 < 0) fVar2 = fVar2 + D_001D290C;
-    func_000120B0(puVar1, fVar2 / (float)piVar4[2], 0, 0);
-    *(int *)(param_2 + 0x20) = 10;
-    *pfVar3 = 0.0f;
-    *(unsigned char *)(param_1 + 0x10) |= 0x80;
   }
-  *(char *)(param_1 + 0x174) = 0;
+  *(char *)(body + 0x24) = 0;
 }
