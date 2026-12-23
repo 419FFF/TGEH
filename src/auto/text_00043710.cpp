@@ -103,29 +103,21 @@ static __declspec(noinline) void func_00043A00(int a, int b)
   func_00047040(*(int *)(follower + 0x6c));
 }
 #pragma optimize("", on)
-void _func_00043A40(int *out, float *scalar)
+static __declspec(noinline) void func_00043A40(int state, float *out, float *radius)
 {
-  int _func_0004FDE0(...);
-  extern float D_001D27EC;
-  int *edi = (int *)scalar;
-  int *esi = out;
-  int p;
-  volatile short new_var;
-  new_var = p;
-  p = *(int *)((char *)edi + 0x258);
-  if (new_var == 0) {
-    int temp[4];
-    _func_0004FDE0(temp);
-    esi[0] = temp[0];
-    esi[1] = temp[1];
-    esi[2] = temp[2];
-    *scalar = *(float *)((char *)edi + 0x78);
+  int func_0004FDE0(...);
+  int leader = *(int *)(state + 0x258);
+  if (leader == 0) {
+    float target[4];
+    func_0004FDE0(target);
+    *(V3 *)out = *(V3 *)target;
+    *radius = *(float *)(state + 0x78);
   } else {
-    int *v = (int *)(*(int *)(p + 0x110) + 0x13c);
-    esi[0] = v[0];
-    esi[1] = v[1];
-    esi[2] = v[2];
-    *scalar = *(float *)((char *)edi + 0x78) * 0.5f;
+    int *from = (int *)(*(int *)(leader + 0x110) + 0x13c);
+    ((int *)out)[0] = from[0];
+    ((int *)out)[1] = from[1];
+    ((int *)out)[2] = from[2];
+    *radius = *(float *)(state + 0x78) * 0.5f;
   }
 }
 
@@ -241,7 +233,8 @@ int func_00043AB0(int param_1, int param_2, float *param_3, float *param_4)
   p = *(int *)(param_1 + 0x110);
   if (*(int *)(p + 0x258) != 0) {
     int t;
-    func_00043A40(p, param_3, param_4);
+    void func_00043A40(float *, int, float *);
+    func_00043A40(param_4, p, param_3);
     t = *(int *)(*(int *)(p + 0x258) + 0x110);
     *(int *)(param_2 + 0x5c8) = 0;
     while (*(int *)(t + 0x710) != *(int *)(t + 0x714)) {
