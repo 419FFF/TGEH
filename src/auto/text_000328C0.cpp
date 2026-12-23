@@ -219,6 +219,7 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
             func_0002E000(self, &start, &end, 0.2f, 0);
         }
     }
+    CUT(8);
     if (self->respawn) {
         func_00110000(object->node);
         int *anim = func_0009C7A0(object, D_001D4008, 0);
