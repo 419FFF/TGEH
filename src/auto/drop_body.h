@@ -178,6 +178,29 @@
         rayTo.x = m.row[3].x;
         rayFrom.z = rayTo.z = m.row[3].z;
         rayFrom.w = rayTo.w = m.row[3].w;
+#elif RAY == 4
+        rayTo.x = m.row[3].x;
+        rayTo.y = m.row[3].y;
+        rayTo.z = m.row[3].z;
+        rayTo.w = m.row[3].w;
+        rayFrom.x = m.row[3].x;
+        rayFrom.y = *(float *)(q + 0x30c) - 50.0f;
+        rayFrom.z = rayTo.z;
+        rayFrom.w = rayTo.w;
+#elif RAY == 5
+        rayFrom.x = m.row[3].x;
+        rayFrom.y = m.row[3].y;
+        rayFrom.z = m.row[3].z;
+        rayFrom.w = m.row[3].w;
+        rayTo.x = rayFrom.x;
+        rayTo.y = rayFrom.y;
+        rayTo.z = rayFrom.z;
+        rayTo.w = rayFrom.w;
+        rayFrom.y = *(float *)(q + 0x30c) - 50.0f;
+#elif RAY == 6
+        rayTo = m.row[3];
+        rayFrom = rayTo;
+        rayFrom.y = *(float *)(q + 0x30c) - 50.0f;
 #elif RAY == 1
         rayFrom = m.row[3];
         rayFrom.y = *(float *)(q + 0x30c) - 50.0f;
