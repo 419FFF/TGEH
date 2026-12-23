@@ -3,6 +3,22 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 
+// Where the edge a-b crosses zero on the axis that isn't `axis` (0 or 1): false when it doesn't.
+static inline bool edge_crossing(const float *a, const float *b, float *out, int axis)
+{
+    extern float D_001D27B8;
+    float d = b[1 - axis] - a[1 - axis];
+    if (d != D_001D27B8) {
+        float t = b[1 - axis] / d;
+        if (t >= D_001D27B8 && t <= 1.0f) {
+            out[0] = (1.0f - t) * b[axis] + t * a[axis];
+            out[1] = (1.0f - t) * b[2] + t * a[2];
+            return true;
+        }
+    }
+    return false;
+}
+
 #pragma optimize("y", on)
 // Per-frame camera: picks the point to look at from the player's state, smooths it, sets the camera matrix and resets idle states.
 void camera_update(char smooth)
@@ -537,39 +553,42 @@ void func_0005F8B0(void) {
 extern float D_001D27B8,D_001D27B0;
 extern void __cdecl func_0012F810(float*,int,int);
 #pragma optimize("y", on)
-unsigned char __cdecl _func_0005F8E0(int p,int q,float *out,int axis)
+bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
 {
- float v[12]; double t,d; int n; n=0;
- func_0012F810(v,p,q);
- func_0012F810(v+4,p+0x10,q);
- func_0012F810(v+8,p+0x20,q);
- d=v[5-axis]-v[1-axis];
- if(d!=D_001D27B8) {
-  t=v[5-axis]/d;
-  if(t>=D_001D27B8 && t<=D_001D27B0){
-   out[0]=t*v[axis]+(D_001D27B0-t)*v[axis+4];
-   out[1]=t*v[2]+(D_001D27B0-t)*v[6];
-   ++n;
+  int func_0012F810(...);
+  float v[3][4];
+  float d, t;
+  int n = 0;
+  func_0012F810(v[0], tri[0], matrix);
+  func_0012F810(v[1], tri[1], matrix);
+  func_0012F810(v[2], tri[2], matrix);
+  d = v[1][1 - axis] - v[0][1 - axis];
+  if (d != 0.0f) {
+    t = v[1][1 - axis] / d;
+    if (t >= 0.0f && t <= 1.0f) {
+      out[n][0] = (1.0f - t) * v[1][axis] + t * v[0][axis];
+      out[n][1] = (1.0f - t) * v[1][2] + t * v[0][2];
+      n++;
+    }
   }
- }
- d=v[9-axis]-v[5-axis];
- if(d!=D_001D27B8){
-  t=v[9-axis]/d;
-  if(t>=D_001D27B8 && t<=D_001D27B0){
-   out[n*2]=(D_001D27B0-t)*v[axis+8]+t*v[axis+4];
-   out[n*2+1]=(D_001D27B0-t)*v[10]+t*v[6];
-   ++n;
+  d = v[2][1 - axis] - v[1][1 - axis];
+  if (d != 0.0f) {
+    t = v[2][1 - axis] / d;
+    if (t >= 0.0f && t <= 1.0f) {
+      out[n][0] = (1.0f - t) * v[2][axis] + t * v[1][axis];
+      out[n][1] = (1.0f - t) * v[2][2] + t * v[1][2];
+      n++;
+    }
   }
- }
- d=v[1-axis]-v[9-axis];
- if(d!=D_001D27B8){
-  t=v[1-axis]/d;
-  if(t>=D_001D27B8 && t<=D_001D27B0){
-   out[n*2]=(D_001D27B0-t)*v[axis]+t*v[axis+8];
-   out[n*2+1]=(D_001D27B0-t)*v[2]+t*v[10];
-   ++n;
+  d = v[0][1 - axis] - v[2][1 - axis];
+  if (d != 0.0f) {
+    t = v[0][1 - axis] / d;
+    if (t >= 0.0f && t <= 1.0f) {
+      out[n][0] = (1.0f - t) * v[0][axis] + t * v[2][axis];
+      out[n][1] = (1.0f - t) * v[0][2] + t * v[2][2];
+      n++;
+    }
   }
- }
- return n==2;
+  return n == 2;
 }
 #pragma optimize("", on)
