@@ -565,7 +565,6 @@ static __forceinline void patrol_update(int a, const int skip = 0)
                 *s->health = 0.0f;
             }
         }
-        if (skip & 16384) return;
         if (s->state != 16) {
             if (IN(q, 0x28) == 9) {
                 s->state = 9;
