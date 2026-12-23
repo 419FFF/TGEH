@@ -1453,12 +1453,7 @@ template <int N> static __forceinline void hud_draw(int param_1) {
             else if (HUD_Z == 1 || HUD_Z == 6) { if (!(angle >= hud_clock.progress)) color[3] = 0.5f; }
             else { if (!(time >= hud_clock.progress)) color[3] = 0.5f; }
             hud_vertex(0, 0, D_001E4654, color);
-            if (HUD_Z == 2 || HUD_Z == 3) {
-                wedge_point(HUD_Z == 2 ? (float)i : step, color);
-                wedge_point((float)(i + 1), color);
-                continue;
-            }
-            angle = D_001D2A10 * (step * 6.0f);
+            angle = HUD_Z == 2 ? D_001D2A10 * ((float)i * 6.0f) : D_001D2A10 * (step * 6.0f);
             float x = func_00131230(angle);
             float y = func_00131250(angle);
             hud_vertex(x * 20.0f, y * 20.0f, D_001E4654, color);
