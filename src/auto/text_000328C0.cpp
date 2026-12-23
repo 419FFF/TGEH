@@ -187,7 +187,41 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
         end.y = _D_002EE848.y;
         end.z = _D_002EE848.z;
         }
-        if (BIT(5)) {
+#define VAR ((N >> 16) & 15)
+        if (VAR == 1) {
+            start.x = end.x * 0.4f;
+            start.z = end.z * 0.4f;
+            start.x += 5.0f;
+            start.z += 5.0f;
+            start.y = end.y;
+        } else if (VAR == 2) {
+            float x = _D_002EE848.x, y = _D_002EE848.y, z = _D_002EE848.z;
+            end.x = x;
+            end.y = y;
+            end.z = z;
+            start.x = x * 0.4f + 5.0f;
+            start.y = y;
+            start.z = z * 0.4f + 5.0f;
+        } else if (VAR == 3) {
+            start.x = _D_002EE848.x * 0.4f + 5.0f;
+            start.y = _D_002EE848.y;
+            start.z = _D_002EE848.z * 0.4f + 5.0f;
+        } else if (VAR == 4) {
+            start.x = end.x * 0.4f;
+            start.y = end.y;
+            start.z = end.z * 0.4f;
+            start.x = start.x + 5.0f;
+            start.z = start.z + 5.0f;
+        } else if (VAR == 5) {
+            float x = end.x * 0.4f, z = end.z * 0.4f;
+            start.x = x + 5.0f;
+            start.y = end.y;
+            start.z = z + 5.0f;
+        } else if (VAR == 6) {
+            start.x = (float)(end.x * 0.4f) + 5.0f;
+            start.y = end.y;
+            start.z = (float)(end.z * 0.4f) + 5.0f;
+        } else if (BIT(5)) {
             start.x = end.x * 0.4f;
             start.y = end.y;
             start.z = end.z * 0.4f;
