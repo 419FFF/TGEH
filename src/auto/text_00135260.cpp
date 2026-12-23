@@ -11,14 +11,6 @@ struct TextureFormatHeader {
 struct P_00135A10 { bool flag : 1; int w; int h; int bpp; unsigned cnt; int fmt; int mode; };
 static undefined4 D_0033232C;
 static undefined4 D_0033228C;
-static inline void set_viewport(int x, int y, int width, int height)
-{
-  extern int D_003326C8, D_003326A4;
-  D_003326C8 = x;
-  D_003326A4 = y;
-  D_0033232C = width;
-  D_0033228C = height;
-}
 
 extern "C" void (__stdcall *_imp__RtlEnterCriticalSection)(void*);
 extern "C" void (__stdcall *_imp__RtlLeaveCriticalSection)(void*);
@@ -341,15 +333,16 @@ void _func_00135A10(P_00135A10 *param_1)
 {
   extern int D_003323E8[17];
   extern int D_00332404, D_003323FC, D_003323EC, D_00332408, D_00332410, D_00332414, D_003323F0, D_0033240C, D_003323F4, D_00332418, D_003323F8;
-  extern int D_00332330, D_00332324, D_00332430, D_003323E0;
+  extern int D_00332330, D_00332324, D_003326C8, D_003326A4, D_00332430, D_003323E0;
   extern unsigned func_0014726E(void);
   extern int func_00147245(void);
   extern int __stdcall func_00157D70(int, int, int, int, int);
+  struct Flags { unsigned interlaced : 1; };
   unsigned uVar1;
   int iVar2;
 
   memset(D_003323E8, 0, 0x44);
-  D_00332404 = param_1->flag & 1;
+  D_00332404 = (unsigned char)((Flags *)param_1)->interlaced;
   uVar1 = func_0014726E();
   D_003323FC = 2;
   D_003323E8[0] = param_1->w;
@@ -407,7 +400,10 @@ void _func_00135A10(P_00135A10 *param_1)
   }
   D_00332330 = param_1->w;
   D_00332324 = param_1->h;
-  set_viewport(0, 0, param_1->w, param_1->h);
+  D_0033232C = param_1->w;
+  D_0033228C = param_1->h;
+  D_003326C8 = 0;
+  D_003326A4 = 0;
   D_00332430 = 0x280;
   D_003323E0 = 0x1e0;
 }
