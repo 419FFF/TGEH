@@ -114,7 +114,8 @@ void _func_0004DCE0(char *p)
   int cell[2];
   __declspec(align(16)) DropVec4 from;
   __declspec(align(16)) DropVec4 to;
-  DropMessage msg;
+  __declspec(align(16)) DropMessage msg;
+  __declspec(align(16)) DropVec4 axis;
   if (*(int *)(q + 0x268) == -1)
     *(int *)(q + 0x268) = _func_00115100(*(int *)(p + 0x98), D_001D2CA0);
   switch (*(int *)q)
@@ -171,7 +172,7 @@ void _func_0004DCE0(char *p)
   case 2:
   {
     DropVec4 up;
-    DropVec4 axis;
+    __declspec(align(16)) DropVec4 axis;
     DropMatrix swing;
     DropVec4 offset;
     float r;
@@ -203,8 +204,9 @@ void _func_0004DCE0(char *p)
     func_0012F120(&swing);
     {
       float z = -(func_00131230(*(float *)(q + 0x2f0)) * *(float *)(q + 0x2fc));
+      float y = func_00131250(*(float *)(q + 0x2f0)) * *(float *)(q + 0x2fc);
       swing.row[3].x = 0.0f;
-      swing.row[3].y = -(func_00131250(*(float *)(q + 0x2f0)) * *(float *)(q + 0x2fc));
+      swing.row[3].y = -y;
       swing.row[3].z = z;
     }
     _func_0004DB80((int)p, (int)q);
@@ -217,13 +219,13 @@ void _func_0004DCE0(char *p)
     COPY_VEC3(&v, p + 0xe8);
     vec3_sub(&up, q + 0x2a0, &offset);
     func_0012EA60(&up);
-    COPY_VEC3(&swing.row[1], &up);
+    MOVE_VEC3(&swing.row[1], &up);
     func_0012EE00(&swing.row[0], &swing.row[1], &swing.row[2]);
     func_0012EA60(&swing.row[0]);
     func_0012E650(&swing.row[3], &v);
     func_0012F7A0(&swing.row[3], q + 0x270);
     func_000473B0(q + 0x2f0);
-    COPY_VEC3(&a, pos);
+    MOVE_VEC3(&a, pos);
     axis.x = 0.0f;
     axis.y = 1.0f;
     axis.z = 0.0f;
@@ -257,9 +259,14 @@ void _func_0004DCE0(char *p)
         *(float *)(q + 0x2b0) = 0.0f;
         func_00110060(*(int *)(p + 0x2c), &m);
         tris.count = func_00069540(&m.row[3], 500.0f, &tris, func_000F8F40(**(int **)(*(int *)(p + 0x2c) + 0x2c)));
-        from = m.row[3];
+        from.x = m.row[3].x;
         from.y = *(float *)(q + 0x30c) - 50.0f;
-        to = m.row[3];
+        from.z = m.row[3].z;
+        from.w = m.row[3].w;
+        to.x = m.row[3].x;
+        to.y = m.row[3].y;
+        to.z = m.row[3].z;
+        to.w = m.row[3].w;
         func_00069E60(&to, &from, &tris, &hit, 0);
         *(float *)(q + 0x2b4) = hit.point.y;
         break;
@@ -288,18 +295,17 @@ void _func_0004DCE0(char *p)
   {
     unsigned char *c;
     func_00110060(*(int *)(p + 0x2c), &m);
+    MOVE_VEC3(q + 0x148, &m.row[1]);
     *(int *)q = 5;
-    COPY_VEC3(q + 0x148, &m.row[1]);
     *(float *)(q + 0x15c) = _func_00047510(m.row[2].x, m.row[2].z);
     COPY_VEC3(&v, p + 0xe8);
     func_0012F7A0(&v, &m);
-    COPY_VEC3(q + 0x13c, &v);
+    MOVE_VEC3(q + 0x13c, &v);
     *(int *)(q + 4) = 2;
     _func_00056D50(p, (int *)(q + 4));
     _func_00106410(*(char **)(q + 0x258), &v.x, cell);
     char *g = *(char **)(q + 0x258);
-    int index = *(int *)(g + 0x68) * cell[1] + cell[0];
-    c = *(unsigned char **)(g + 0xc4) + index;
+    c = (unsigned char *)(*(int *)(g + 0xc4) + (*(int *)(g + 0x68) * cell[1] + cell[0]));
     if ((*c & 3) != 3)
       *c = *c != 0x20 ? 7 : 3;
     *(float *)(p + 0x184) = 1.0f;
