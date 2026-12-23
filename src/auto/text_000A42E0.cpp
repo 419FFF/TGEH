@@ -456,8 +456,11 @@ hidden:
                 func_000A2620(&item.x);
                 fov = HUD_FOV;
             } else {
+                float *mtx = item.mtx;
                 item.angle = counters.items[0].angle;
-                if (V==1) hud_spin_icon(&item); else if (V==2) hud_spin_to(item.mtx, item.angle); else if (V==3) func_0012FE20(item.mtx, 0, item.angle*6.28318023681640625f, 0); else hud_spin(item.mtx);
+                if (V==1) hud_rotate(mtx, mtx[16]*6.28318023681640625f);
+                else if (V==4) { float angle = mtx[16]*6.28318023681640625f; func_0012FE20(mtx, 0, angle, 0); }
+                else if (V==2) hud_spin_to(item.mtx, item.angle); else if (V==3) func_0012FE20(item.mtx, 0, item.angle*6.28318023681640625f, 0); else hud_spin(item.mtx);
                 fov = HUD_FOV_SMALL;
             }
             if (counters.icons[0] == 34 && counters.counts[i] <= 0) continue;
