@@ -487,7 +487,11 @@ hidden:
             } else {
                 float *mtx = item.mtx;
                 item.angle = counters.items[0].angle;
-                if (V==7) hud_spin(mtx); else
+                enum { CS = (N >> 4) & 3 };
+                if (CS==1) { float *m = item.mtx; func_0012FE20(m, 0, m[16]*6.28318023681640625f, 0); }
+                else if (CS==2) { HudModel *m = (HudModel *)item.mtx; func_0012FE20(m->mtx, 0, m->angle*6.28318023681640625f, 0); }
+                else if (CS==3) hud_spin(item.mtx);
+                else if (V==7) hud_spin(mtx); else
                 if (V==1) hud_rotate(mtx, mtx[16]*6.28318023681640625f);
                 else if (V==7) ((HudModel *)mtx)->spin();
                 else if (V>=4) { float angle = mtx[16]*6.28318023681640625f; func_0012FE20(mtx, 0, angle, 0); }
