@@ -416,6 +416,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
             func_000A1D10(s->animAttack, 1, 0, 6, 24.0f, 0.1f);
             s->state = 10;
         } else {
+            if (skip & 8) break;
             float frame = func_000A2310(a + 0x64);
             unsigned int *v = (unsigned int *)s->unk28[2];
             float turn;
