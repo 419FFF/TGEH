@@ -1329,12 +1329,10 @@ static __forceinline void Row(XmModule *mod)
       chan->realNote = (note->note + smp->relativeNote) - 1;
       if (mod->flags & 1)
       {
-        int offset = -chan->realNote * 64;
-        offset -= smp->finetune / 2;
-        if (chan->realNote)
-          period = offset + 0x1e00;
-        else
-          period = offset + 0x1e00;
+        int *out = &period;
+        *out = -chan->realNote * 64;
+        *out -= smp->finetune / 2;
+        *out += 0x1e00;
       }
       else
       {
