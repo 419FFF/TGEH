@@ -362,7 +362,8 @@ static __forceinline void patrol_update(int a)
                     return;
                 }
             } else {
-                float turn = func_00012070(s->angle, angle_to_player(a));
+                float toward = angle_to_player(a);
+                float turn = func_00012070(s->angle, toward);
                 if (turn > 0.78539816f) {
                     if (s->t > 0.9f) {
                         func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
