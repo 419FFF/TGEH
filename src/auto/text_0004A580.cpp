@@ -308,6 +308,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
                 if (s->unk9C < 40.0f)
                     s->unk9C = 40.0f;
             }
+            if (skip & 64) break;
             f = func_000A1EE0(s->animJump);
             if (f >= 14.0f)
                 func_000A1F10(s->animJump, 12.0f);
