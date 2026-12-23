@@ -5,7 +5,6 @@ struct S_9D1A0_flags { unsigned char b0 : 1, b1 : 1, b2 : 1; };
 
 extern char D_0030C178[];
 
-#pragma optimize("p", on)
 
 void func_0009C8B0(int p, int q, float a, float b, float c, float d)
 {
