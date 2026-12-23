@@ -765,5 +765,5 @@ static __forceinline void hud_draw(int param_1) {
 }
 
 void _func_000A42E0(int param_1) {
-    hud_draw(param_1);
+    hud_draw<0>(param_1);
 }
