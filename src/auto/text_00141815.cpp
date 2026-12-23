@@ -238,7 +238,7 @@ static __declspec(noinline) void _func_001424DA(int *pExcept, int *pRN, int cont
   extern void __stdcall _func_0013F5A2(int, int *);
   int continuation;
   if (pConv != 0)
-    BUILD_CATCH_OBJECT(pExcept, pRN, pCatch, pConv);
+    func_0014235E(pExcept, (int)pRN, pCatch, (unsigned char *)pConv);
   if (pMarker == 0)
     _func_0013F5D9(pRN, pExcept);
   else
