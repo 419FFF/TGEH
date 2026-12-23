@@ -240,7 +240,15 @@
     func_0012F5B0(&a, pos, &swing);
     func_0012E650(&swing.row[3], &a);
     func_001105E0(*(int *)(p + 0x2c), &swing, 0);
+#if DMG == 4
+    char *damage = p + 0x150;
+    if (damage[0x24])
+#elif DMG == 5
+    char *damage = p + 0x150;
     if (*(char *)(p + 0x174))
+#else
+    if (*(char *)(p + 0x174))
+#endif
     {
 #if DMG == 2
       char *damage = p + 0x150;
