@@ -322,7 +322,7 @@ static __forceinline void draw_vertex(float x, float y, float z, float *color) {
     D_00332740 = z;
     func_00137A70(color);
 }
-#define WEDGE_VERTEX(vx, vy) draw_vertex(vx, vy, D_001E4654, color);
+#define WEDGE_VERTEX(vx, vy) { float z = D_001E4654; func_00137A20(); D_00332738 = vx; D_0033273C = vy; D_00332740 = z; func_00137A70(color); }
 
 static __forceinline void hud_draw(int param_1) {
     float dt;
