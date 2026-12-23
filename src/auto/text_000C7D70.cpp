@@ -303,20 +303,19 @@ void _func_000C8180(float param_1)
 void func_000C84C0(void)
 {
   extern float D_001E461C;
-  extern int D_00316258;
-  extern Pt_C84C0 D_0031683C[8];
+  extern Board_C84C0 D_00316258;
   int i;
 
   for (i = 0; i < 8; i++) {
-    if (D_0031683C[i].active) {
-      D_0031683C[i].timer -= D_001E461C;
-      D_0031683C[i].x += D_001E461C * D_0031683C[i].vx;
-      D_0031683C[i].y += D_001E461C * D_0031683C[i].vy;
-      if (D_0031683C[i].timer < 0.0f) {
-        D_0031683C[i].active = 0;
-        D_00316258 += D_0031683C[i].score;
-        if (D_00316258 < 0)
-          D_00316258 = 0;
+    if (D_00316258.popups[i].active) {
+      D_00316258.popups[i].timer -= D_001E461C;
+      D_00316258.popups[i].x += D_001E461C * D_00316258.popups[i].vx;
+      D_00316258.popups[i].y += D_001E461C * D_00316258.popups[i].vy;
+      if (D_00316258.popups[i].timer < 0.0f) {
+        D_00316258.popups[i].active = 0;
+        D_00316258.total += D_00316258.popups[i].score;
+        if (D_00316258.total < 0)
+          D_00316258.total = 0;
       }
     }
   }
