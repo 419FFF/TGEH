@@ -32,8 +32,7 @@ extern "C" void (__stdcall *__imp__RtlInitAnsiString)(void *, const char *);
 struct XOBA_0010ADBC { void *root; void *name; unsigned int attr; };
 extern "C" unsigned int __cdecl strlen(const char *);
 extern "C" unsigned long __readfsdword(unsigned long);
-#pragma intrinsic(__readfsdword)
-#pragma optimize("sy", on)
+#pragma intrinsic(memset, memcmp)
 int __stdcall func_0010A569(char *name, int tid, int id, int unused)
 {
   extern char D_001DED64[];
@@ -92,7 +91,6 @@ done:
   if (h != -1) func_0010B7F8(h);
   return result;
 }
-#pragma optimize("", on)
 int __stdcall func_0010A6EB(char *path, int a1, int flags, int a3)
 {
   extern char *D_00010118;
@@ -217,7 +215,28 @@ int __stdcall func_0010A9D1(const char *a, const char *b)
 }
 
 #pragma optimize("s", on)
-int __stdcall func_0010AA16(char *dst,char *src,unsigned int n){__try{char *s=src;char *d=dst;if(n!=0){while(n!=0){if(*s==0)break;*d=*s;d++;s++;n--;}if(n==0)d--;*d=0;}return (int)dst;}__except(1){return 0;}}
+char *__stdcall func_0010AA16(char *dst, const char *src, unsigned int n)
+{
+  __try {
+    const char *s = src;
+    char *d = dst;
+    if (n != 0) {
+      while (n != 0 && *s != 0) {
+        *d++ = *s++;
+        n--;
+      }
+      if (n != 0) {
+        *d = 0;
+      } else {
+        d--;
+        *d = 0;
+      }
+    }
+  } __except (1) {
+    return 0;
+  }
+  return dst;
+}
 #pragma optimize("", on)
 extern int D_003252D4;
 int _func_0010AA7B(void) {
@@ -437,17 +456,24 @@ void func_0010B1BB(void)
   void __stdcall func_0010B145(int, int, int);
   void func_0010EB69(void);
   unsigned int func_0010C5C0(void);
-  int local = 0;
-  int *p = 0;
   int init[12];
+  int local = 0;
+  int st;
+  unsigned int v;
+  int *p = 0;
+  int i;
+  int *info = (int *)D_00010118;
 
   HalRegisterShutdownNotification(&D_001E6770, 1);
   func_0010EB69();
-  memset(init, 0, sizeof(init));
+  for (i = 0; i < 12; i++)
+    init[i] = 0;
   init[0] = 0x30;
   D_0037C074 = func_0010D67B(2, 0, D_00010134, D_00010138, 0, init);
-  if (D_0037C074 == 0)
-    goto boot_fail;
+  if (D_0037C074 == 0) {
+    func_0010B145(1, 1, local);
+    return;
+  }
   if (!(D_00010124 & 8)) {
     if (func_0010B1AA((int)&D_001E62D8) < 0) {
       func_0010B145(1, 2, local);
@@ -455,19 +481,19 @@ void func_0010B1BB(void)
     }
   }
   if (!(*__imp__XboxHardwareInfo & 8)) {
-    int st = __imp__IoCreateSymbolicLink(D_001E62C8, D_001E62D0);
-    if (st < 0 && st != (int)0xc0000035)
-      goto boot_fail;
+    st = __imp__IoCreateSymbolicLink(D_001E62C8, D_001E62D0);
+    if (st < 0 && st != (int)0xc0000035) {
+      func_0010B145(1, 1, local);
+      return;
+    }
   }
   if (!(D_00010124 & 0x18)) {
-    int st = func_0010B0F0(*(int *)(D_00010118 + 8), (unsigned int)(D_00010118 + 0xc));
+    st = func_0010B0F0(info[2], (unsigned int)(info + 3));
     if (st < 0) {
-      if (st == (int)0xc000007f) {
-        local = 0x10;
-        func_0010B145(2, 0x54, local);
-      } else {
+      if (st == (int)0xc000007f)
+        func_0010B145(2, 0x54, 0x10);
+      else
         func_0010B145(1, 2, local);
-      }
       return;
     }
   }
@@ -475,9 +501,9 @@ void func_0010B1BB(void)
     if (!func_0010A052(D_00010124 & 2))
       func_0010B145(1, 2, 0);
   }
-  if (*(unsigned int *)(D_00010118 + 0xa4) < func_0010C5C0()) {
-    local = *(unsigned int *)(D_00010118 + 0xa4);
-    func_0010B145(1, 4, local);
+  v = info[0xa4 / 4];
+  if (v < func_0010C5C0()) {
+    func_0010B145(1, 4, v);
     return;
   }
   if (__imp__LaunchDataPage && *__imp__LaunchDataPage) {
@@ -490,9 +516,6 @@ void func_0010B1BB(void)
     *__imp__LaunchDataPage = 0;
     __imp__MmFreeContiguousMemory(p);
   }
-  return;
-boot_fail:
-  func_0010B145(1, 1, local);
 }
 #pragma optimize("", on)
 
