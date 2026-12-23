@@ -172,7 +172,6 @@ void _func_0004DCE0(char *p)
   case 2:
   {
     DropVec4 up;
-    __declspec(align(16)) DropVec4 axis;
     DropMatrix swing;
     DropVec4 offset;
     float r;
