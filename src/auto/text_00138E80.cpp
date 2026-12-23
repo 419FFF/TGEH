@@ -345,7 +345,7 @@ void _func_001398C0(void)
 {
     extern int D_00332AD8, D_00332AE0, D_00332AEC, D_00332ACC;
     extern char D_00332ADC;
-    int func_0013AF50(...), func_0013AF70(...), func_00139170(...), func_0011C3E0(...), func_00139460(...), func_00116FB0(...),func_001396C0(...);
+    int func_0013AF50(...), func_0013AF70(...), func_0011C3E0(...), func_00139460(...), func_00116FB0(...);
     void __stdcall func_00109CF3(int, int);
     void __stdcall func_00109C1F(int);
     unsigned int i, n, j;
