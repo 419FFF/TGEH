@@ -305,7 +305,6 @@ bool _func_0004A2A0(int a, int *s)
     extern char D_0000FFFF;
     extern float D_001D27F4, D_001D27B0;
     bool func_00011D20(int);
-    void __fastcall func_0004A210(int, float *);
     longdouble func_00049E40(int, undefined4);
     void func_000A1D10(int, int, int, char *, float, float);
     float *f = (float *)s;
