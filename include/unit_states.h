@@ -745,7 +745,7 @@
         break;
     }
           case 0xc9: {
-          unsigned int t;
+          DECL_T
           Obj_000B0F10* obj;
           int r;
                     void* buf;
