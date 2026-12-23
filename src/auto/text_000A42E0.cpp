@@ -409,7 +409,22 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         return;
     }
 #define TSTATE (*((C & 0x2000) ? &_D_00312480 : &trips.state))
-    switch ((C & 0xf) == 8 ? state : TSTATE) {
+    if ((C & 0xf) == 8) {
+        switch (state) {
+        case 1:
+            if (_D_00311680==0 && pieces.complete==0) {
+                HUD_STAY(state = trips.state, trips.time)
+            }
+            break;
+        case 2:
+            HUD_SLIDE_IN(state = trips.state, trips.slide, trips.offset, _D_001D75FC, trips.time = 10;)
+            break;
+        case 3:
+            HUD_SLIDE_OUT(state = trips.state, trips.slide, trips.offset, _D_001D75FC, trips.offset = -400;)
+            break;
+        }
+    } else
+    switch (TSTATE) {
     case 1:
         if (_D_00311680==0 && pieces.complete==0) {
             HUD_STAY(TSTATE, trips.time)
