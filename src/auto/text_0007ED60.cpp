@@ -11,88 +11,99 @@ struct V3_7ED60 { float x, y, z; };
 void func_0007ED60(void)
 {
   extern int D_002FB3DC;
-  int func_00061610(...);
+  char func_00061610(...);
   extern char D_002F7318, D_002EEFEC;
-  extern float D_002F731C, D_002EEFD4, D_001D35F8, D_001D27B0, D_001D2BB4, D_001E3F68, D_001E3F6C, D_001E3F70;
+  extern float D_002F731C, D_002EEFD4, D_001E3F68, D_001E3F6C, D_001E3F70;
   void func_00095650(int, float);
   extern unsigned int D_002FB3D8;
   extern V3_7ED60 D_002FB318[];
-  long double fVar1, fz;
-  float fx, fy;
-  unsigned int idx;
-  int bits;
-  float *local_10 = (float *)&bits;
-  char cVar4;
+  V3_7ED60 color;
+  float value;
 
   D_002FB3DC = 0;
-  cVar4 = func_00061610();
-  if (cVar4 != 0) {
-    if (D_002EEFEC != 0) {
+  if (func_00061610()) {
+    if (D_002EEFEC) {
       D_002FB3DC = 1;
-      bits = *(int *)&D_002EEFD4;
-      goto LAB;
+      value = D_002EEFD4;
     }
-  } else if (D_002F7318 != 0) {
+  } else if (D_002F7318) {
     D_002FB3DC = 1;
-    bits = *(int *)&D_002F731C;
-    goto LAB;
+    value = D_002F731C;
   }
-  if (D_002FB3DC != 1) {
-    func_00095650(0, 0);
-    return;
-  }
-LAB:
-  idx = D_002FB3D8;
-  if (*local_10 <= D_001D35F8) {
-    fVar1 = (long double)D_001D27B0 - (long double)*local_10 * D_001D2BB4;
-    fx = ((long double)D_001D27B0 - D_001E3F68) * fVar1 + D_001E3F68;
-    fy = ((long double)D_001D27B0 - D_001E3F6C) * fVar1 + D_001E3F6C;
-    fz = ((long double)D_001D27B0 - D_001E3F70) * fVar1 + D_001E3F70;
-    if (idx < 0x10) {
-      *(int *)&D_002FB318[idx].x = *(int *)&fx;
-      *(int *)&D_002FB318[idx].y = *(int *)&fy;
-      D_002FB318[idx].z = fz;
-      D_002FB3D8 = idx + 1;
-      func_00095650(1, *local_10);
-      return;
+  if (D_002FB3DC == 1) {
+    if (value > 50.0f) {
+      if (D_002FB3D8 < 0x10) {
+        D_002FB318[D_002FB3D8].x = D_001E3F68;
+        D_002FB318[D_002FB3D8].y = D_001E3F6C;
+        D_002FB318[D_002FB3D8].z = D_001E3F70;
+        D_002FB3D8++;
+      }
+    } else {
+      float t = 1.0f - value * 0.02f;
+      color.x = (1.0f - D_001E3F68) * t + D_001E3F68;
+      color.y = (1.0f - D_001E3F6C) * t + D_001E3F6C;
+      color.z = (1.0f - D_001E3F70) * t + D_001E3F70;
+      if (D_002FB3D8 < 0x10) {
+        D_002FB318[D_002FB3D8].x = color.x;
+        D_002FB318[D_002FB3D8].y = color.y;
+        D_002FB318[D_002FB3D8].z = color.z;
+        D_002FB3D8++;
+      }
     }
-  } else if (idx < 0x10) {
-    *(int *)&D_002FB318[idx].x = *(int *)&D_001E3F68;
-    *(int *)&D_002FB318[idx].y = *(int *)&D_001E3F6C;
-    *(int *)&D_002FB318[idx].z = *(int *)&D_001E3F70;
-    D_002FB3D8 = idx + 1;
-    func_00095650(1, *local_10);
-    return;
+    func_00095650(1, value);
+  } else {
+    func_00095650(0, 0.0f);
   }
-  func_00095650(1, *local_10);
 }
 
 void func_0007EEE0(void)
 {
-  extern float D_001D27B8, D_001D290C, D_001D27B0;
-  extern float D_002FB318[][3];
+  extern float D_001D27B8, D_001D27B0;
+  extern V3_7ED60 D_002FB318[];
   extern unsigned int D_002FB3D8;
-  int func_001383B0(...);
-  int func_00133F30(...);
-  int func_0011E4A0(...);
-  long double sx, sy, sz;
-  float inv, avg[3];
-  int a[20], b[20];
+  struct RenderState {
+    int f00, f04, f08, pad0c[3], f18, pad1c[3], f28, f2c, f30, pad34[4], f44, f48, f4c, pad50;
+  };
+  void func_001383B0(void);
+  void func_00133F30(RenderState *);
+  void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
   unsigned int i;
 
   func_0007ED60();
   if (D_002FB3D8 != 0) {
-    sx = D_001D27B8; sy = D_001D27B8; sz = D_001D27B8;
+    float r = D_001D27B8;
+    float g = D_001D27B8;
+    float b = D_001D27B8;
+    RenderState state;
+    float color[4];
+    float uv0[2];
+    float uv1[2];
+
     for (i = 0; i < D_002FB3D8; i++) {
-      sx += D_002FB318[i][0];
-      sy += D_002FB318[i][1];
-      sz += D_002FB318[i][2];
+      r += D_002FB318[i].x;
+      g += D_002FB318[i].y;
+      b += D_002FB318[i].z;
     }
-    inv = D_001D27B0 / (float)(int)D_002FB3D8;
-    avg[0] = inv * sx; avg[1] = inv * sy; avg[2] = inv * sz;
+    r *= D_001D27B0 / D_002FB3D8;
+    g *= D_001D27B0 / D_002FB3D8;
+    b *= D_001D27B0 / D_002FB3D8;
     func_001383B0();
-    func_00133F30(a);
-    func_0011E4A0(0,0,0x44200000,0x43f00000,b,&inv,avg,0x3f800000);
+    state.f00 = 0;
+    state.f04 = 0;
+    state.f08 = 0;
+    state.f28 = 0;
+    state.f2c = 2;
+    state.f18 = 0;
+    state.f30 = 0;
+    state.f48 = 6;
+    state.f44 = 0;
+    state.f4c = 0;
+    func_00133F30(&state);
+    color[0] = r;
+    color[1] = g;
+    color[2] = b;
+    color[3] = 1.0f;
+    func_0011E4A0(0.0f, 0.0f, 640.0f, 480.0f, uv0, uv1, color, 1.0f);
   }
   D_002FB3D8 = 0;
 }
