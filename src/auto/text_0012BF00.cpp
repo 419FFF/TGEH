@@ -1340,10 +1340,10 @@ static __forceinline void Row(XmModule *mod)
       if (!porta)
       {
         chan->period = period;
-        chan->flags = 8;
+        chan->flags |= 8;
       }
-      chan->periodDelta = 0;
       chan->flags |= 3;
+      chan->periodDelta = 0;
     }
     if (note->instrument)
     {
