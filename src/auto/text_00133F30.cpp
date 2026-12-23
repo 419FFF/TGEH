@@ -50,8 +50,9 @@ void _func_00088F10(int idx, int value);
   RtlEnterCriticalSection(&_D_003326AC);
   switch (p->unk_0x00)
   {
-    case 16:
-      stages = 3;
+          case 16:
+        if ((SKIP >> 12) == 1) break;
+        stages = 3;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
       _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
       func_00133F30_SetState(0, 2, 2);
