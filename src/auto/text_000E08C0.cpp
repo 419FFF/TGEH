@@ -16,10 +16,7 @@ void func_000E08C0(void)
     void func_00120E70(float, float, float, float);
     void func_00120E50(float, float);
     void func_00121990(char *, ...);
-    int x;
-    unsigned int i;
-    int *ip;
-    float *fp;
+    int i;
 
     func_00120E00(D_00313AB8);
     func_00120EA0(0, 1, 0, 0);
@@ -32,42 +29,26 @@ void func_000E08C0(void)
     func_00120F70(0.6f);
     func_00120E50(25.0f, 400.0f);
     func_00121990(&D_001DBAD0);
-    ip = D_0031FDE8;
-    x = 0x7d;
-    do {
-        func_00120E50((float)x, 400.0f);
-        func_00121990(&D_001DBACC, *ip);
-        x += 0x1e;
-        ip++;
-    } while (x < 0x203);
+    for (i = 0; i < 13; i++) {
+        func_00120E50((float)(125 + i * 30), 400.0f);
+        func_00121990(&D_001DBACC, D_0031FDE8[i]);
+    }
     func_00120E50(25.0f, 420.0f);
     func_00121990(&D_001DBAC4);
-    fp = D_0031FD18;
-    x = 0x7d;
-    do {
-        func_00120E50((float)x, 420.0f);
-        func_00121990(&D_001DBACC, (int)(*fp * 100.0f));
-        x += 0x1e;
-        fp++;
-    } while (x < 0x203);
+    for (i = 0; i < 13; i++) {
+        func_00120E50((float)(125 + i * 30), 420.0f);
+        func_00121990(&D_001DBACC, (int)(D_0031FD18[i] * 100.0f));
+    }
     func_00120E50(25.0f, 440.0f);
     func_00121990(&D_001DBABC);
-    ip = D_0031FD00;
-    x = 0x7d;
-    do {
-        func_00120E50((float)x, 440.0f);
-        func_00121990(&D_001DBACC, *ip);
-        x += 0x1e;
-        ip++;
-    } while (x < 0x131);
+    for (i = 0; i < 6; i++) {
+        func_00120E50((float)(125 + i * 30), 440.0f);
+        func_00121990(&D_001DBACC, D_0031FD00[i]);
+    }
     func_00120E50(25.0f, 460.0f);
     func_00121990(&D_001DBAB4);
-    i = 0;
-    x = 0x7d;
-    do {
-        func_00120E50((float)x, 460.0f);
+    for (i = 0; i < 19; i++) {
+        func_00120E50((float)(125 + i * 20), 460.0f);
         func_00121990(&D_001DBACC, g_waterMeshVisible[i]);
-        i++;
-        x += 0x14;
-    } while (x < 0x1f9);
+    }
 }
