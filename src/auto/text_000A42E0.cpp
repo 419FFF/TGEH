@@ -1006,7 +1006,10 @@ template <int N> static __forceinline void hud_draw(int param_1) {
                 func_000A2620(&COUNTER.x);
                 fov = HUD_FOV;
             } else {
-                if (OPT(2) == 1) {
+                if (HUD_X) {
+                    COUNTER.angle = counters.items[0].angle;
+                    spin_x<HUD_X>(&COUNTER);
+                } else if (OPT(2) == 1) {
                     HudIcon *icon = &COUNTER;
                     icon->angle = counters.items[0].angle;
                     hud_spin_icon(icon);
