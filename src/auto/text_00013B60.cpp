@@ -3,12 +3,12 @@
 #include "ghidra.h"
 struct Vec13B60 { float x, y, z; };
 
+extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
+#pragma intrinsic(memcpy)
+
 static __forceinline void CopyVec(Vec13B60 *to, const Vec13B60 *from)
 {
-  int x = *(int *)&from->x, y = *(int *)&from->y, z = *(int *)&from->z;
-  *(int *)&to->x = x;
-  *(int *)&to->y = y;
-  *(int *)&to->z = z;
+  memcpy(to, from, sizeof(Vec13B60));
 }
 
 /* the same code as the func_0001E500 and func_000204F0 of text_000204F0.cpp: a static copy gets the original's
