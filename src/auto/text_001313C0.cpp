@@ -47,36 +47,30 @@ static __forceinline int TruncToInt(float x) {
 
 #pragma optimize("p", on)
 
+#pragma optimize("p", off)
 int func_001313C0(float x) {
-    extern float D_001D27B8;
     unsigned int u = *(unsigned int *)&x;
-    unsigned int sh = 0x9d - ((u >> 23) & 0xff);
-    if (sh > 0x1f) sh = 0x1f;
+    int sh = 0x9d - ((u >> 23) & 0xff);
+    if ((unsigned int)sh > 0x1f) sh = 0x1f;
     int m = (int)((u & 0x7fffff) + 0x800000) << 7;
-    if ((double)x < (double)D_001D27B8) m = -m;
-    return m >> sh;
+    if (x < 0.0f) { m = -m; m >>= sh; } else { m >>= sh; }
+    return m;
 }
-#pragma optimize("", on)
 int func_00131410(float x) {
-    extern float D_001D27B8;
-    x = -x;
-    unsigned int u = *(unsigned int *)&x;
-    unsigned int sh = 0x9d - ((u >> 23) & 0xff);
-    if (sh > 0x1f) sh = 0x1f;
-    int m = (int)((u & 0x7fffff) + 0x800000) << 7;
-    if (x < D_001D27B8) m = -m;
-    return -(m >> sh);
+    return -TruncToInt((float)-(double)x);
 }
 
 int func_00131460(float x) {
- extern double D_001D27EC, D_001D27B8;
- volatile float y = (float)(x + D_001D27EC);
- unsigned int b = *(volatile unsigned int *)&y;
- unsigned int s = 0x9d - ((b >> 23) & 255);
- if (s > 31) s = 31;
- int v = ((b & 0x7fffff) + 0x800000) << 7;
- if (y < D_001D27B8) v = -v;
- return v >> s;
+    extern float D_001D27EC, D_001D27B8;
+    double y = x;
+    y += D_001D27EC;
+    x = (float)y;
+    unsigned int u = *(unsigned int *)&x;
+    unsigned int sh = 0x9d - ((u >> 23) & 0xff);
+    if (sh > 0x1f) sh = 0x1f;
+    int m = (int)((u & 0x7fffff) + 0x800000) << 7;
+    if (y < D_001D27B8) m = -m;
+    return m >> sh;
 }
 
 extern void _D_0014001C(float, float);
