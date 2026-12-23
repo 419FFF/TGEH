@@ -206,71 +206,68 @@ void camera_update(char smooth)
   func_00110330(playerState[0x210 / 4], 0);
   *(char *)((char *)playerState + 0x1ac) = 0;
 }
-#pragma optimize("", on)
-void _func_0005F110(void)
+#pragma optimize("y", on)
+void func_0005F110(void)
 {
+  struct Vec4 { float x, y, z, w; };
+  __declspec(align(16)) struct Matrix { Vec4 right, up, at, pos; };
+  extern int D_00313B60;
+  extern int D_002EED64;
+  extern int D_002EEC00;
+  extern int D_002EECA0;
+  extern int g_cameraPosition;
+  extern float D_002EEF00;
+  extern float D_002EEF0C;
+  extern int D_002EEF10;
+  extern int D_002EEF14;
+  extern float D_002EEE68;
+  extern float D_002EEC50;
+  extern float D_002EECA8;
   int func_00110420(...);
-  extern undefined4 D_00313B60;
   int func_00110480(...);
-  extern undefined4 D_002EED64;
   int func_00110060(...);
-  extern float D_001D541C;
-  extern undefined4 D_002EEC00;
-  extern undefined4 D_002EECA0;
   int func_001105E0(...);
   int func_00110000(...);
-  int func_0012ED50(...);
-  extern undefined4 g_cameraPosition;
-  extern float D_002EEF00;
+  void func_0012ED50(void *, void *, float);
   int func_0012E5C0(...);
-  extern float D_002EEF0C;
-  extern float D_001D2B98;
   int func_00130620(...);
-  extern undefined4 D_002EEF10;
-  extern undefined4 D_002EEF14;
-  extern undefined4 D_002EEE68;
-  float __cdecl func_00131300(float);
-  extern float D_001D27B0;
-  extern float D_001D5410;
-  extern float D_002EEC50, D_002EECA8;
-  longdouble lVar1;
-  undefined1 local_90 [48];
-  undefined4 local_60;
-  float local_5c;
-  undefined4 local_58;
-  undefined4 local_54;
-  undefined1 local_50 [48];
-  undefined1 local_30 [16];
-  undefined4 local_20;
-  float local_1c;
-  undefined4 local_18;
-  undefined4 local_14;
-  func_00110420(D_00313B60,**(undefined4 **)(D_00313B60 + 0x2c));
-  func_00110480(**(undefined4 **)(*(int *)(D_002EED64 + 0x2c) + 0x2c),D_00313B60,8);
-  func_00110060(*(undefined4 *)(D_002EED64 + 0x2c),local_50);
-  local_1c = (float)((double)local_1c + (double)D_001D541C);
-  func_00110060(D_00313B60,local_90);
-  if ((D_002EEC00 == 1) || (D_002EECA0 == 1)) {
-    local_5c = local_1c; local_58 = local_18; local_60 = local_20; local_54 = local_14;
-    func_001105E0(D_00313B60,local_90,0);
-    func_00110000(D_00313B60);
+  float func_00131300(float);
+  Matrix camera;
+  Matrix target;
+  func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
+  func_00110480(**(int **)(*(int *)(D_002EED64 + 0x2c) + 0x2c), D_00313B60, 8);
+  func_00110060(*(int *)(D_002EED64 + 0x2c), &target);
+  target.pos.y += 150.0f;
+  func_00110060(D_00313B60, &camera);
+  if (D_002EEC00 != 1 && D_002EECA0 != 1) {
+    func_0012ED50(&g_cameraPosition, &target.at, -D_002EEF00);
+    func_0012E5C0(&g_cameraPosition, &target.pos);
+    D_002EEF0C += 300.0f;
+    func_00130620(&camera, &g_cameraPosition, &target.pos, 0);
+    *(int *)&camera.pos.x = g_cameraPosition;
+    *(int *)&camera.pos.y = *(int *)&D_002EEF0C;
+    *(int *)&camera.pos.z = D_002EEF10;
+    *(int *)&camera.pos.w = D_002EEF14;
+    func_001105E0(D_00313B60, &camera, 0);
   } else {
-    func_0012ED50(((undefined *)&g_cameraPosition),local_30,-D_002EEF00);
-    func_0012E5C0(((undefined *)&g_cameraPosition),&local_20);
-    D_002EEF0C = (float)((double)D_002EEF0C + (double)D_001D2B98);
-    func_00130620(local_90,((undefined *)&g_cameraPosition),&local_20,0);
-    local_5c = D_002EEF0C; local_58 = D_002EEF10; local_60 = g_cameraPosition; local_54 = D_002EEF14;
-    func_001105E0(D_00313B60,local_90,0);
+    camera.pos.x = target.pos.x;
+    camera.pos.y = target.pos.y;
+    camera.pos.z = target.pos.z;
+    camera.pos.w = target.pos.w;
+    func_001105E0(D_00313B60, &camera, 0);
+    func_00110000(D_00313B60);
   }
-  local_5c = D_002EEF0C; local_58 = D_002EEF10; local_60 = g_cameraPosition; local_54 = D_002EEF14;
-  func_001105E0(D_00313B60,local_90,1);
+  *(int *)&camera.pos.x = g_cameraPosition;
+  *(int *)&camera.pos.y = *(int *)&D_002EEF0C;
+  *(int *)&camera.pos.z = D_002EEF10;
+  *(int *)&camera.pos.w = D_002EEF14;
+  func_001105E0(D_00313B60, &camera, 1);
   func_00110000(D_00313B60);
-  D_002EEE68 = 0x41f00000;
-  lVar1 = (longdouble)func_00131300(0x3f1c61aa);
-  D_002EEC50 = (float)((longdouble)D_001D27B0 / lVar1);
-  D_002EECA8 = (float)(((longdouble)D_001D27B0 / lVar1) * (longdouble)D_001D5410);
+  D_002EEE68 = 30.0f;
+  D_002EEC50 = 1.0f / func_00131300(0.61086524f); // 35 degrees
+  D_002EECA8 = D_002EEC50 * 1.3333334f;
 }
-
+#pragma optimize("", on)
 void func_0005F2F0(void) {
     extern int D_002EEC50;
     extern int D_002EECA8;
