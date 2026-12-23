@@ -804,7 +804,7 @@
                     } else {
                         func_0009F010();
                         func_0009F850(SAVE_SLOT(D_00313BA8));
-                        r = func_00138BD0(buf, (int*)SAVE_SLOT(D_00313BA8), 0x106c);
+                        r = func_00138BD0(buf, SAVE_SLOT(D_00313BA8), 0x106c);
                         if (r != 0) {
                             UNIT_ERROR(r)
                         } else {
