@@ -59,7 +59,13 @@
     COPY_VEC3(&start, &v);
     v.y -= 200.0f;
     COPY_VEC3(&rayFrom, &v);
-    COPY_VEC3(&rayTo, &rayFrom);
+#ifndef TOSRC
+#define TOSRC &rayFrom
+#endif
+#ifndef UPTYPE
+#define UPTYPE DropVec3
+#endif
+    COPY_VEC3(&rayTo, TOSRC);
     rayTo.y -= 5000.0f;
     if (func_00069E60(&rayFrom, &rayTo, &tris, &hit, 0))
     {
