@@ -22,7 +22,7 @@ static inline void set_path_2FAB0(char *s, Vec3_2FAB0 from, Vec3_2FAB0 to, float
  s[0x1ae]=0;
 }
 extern float D_002EE848,D_002EE850,D_001D3E00,D_001D2B64,D_001D27B8,D_001D27B0,D_001D290C;
-static int D_00307DB4;
+extern int D_00307DB4;
 template <int V>
 static __forceinline void start_walk(int *s, int mode, char landed, bool on)
 {
