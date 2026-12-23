@@ -632,6 +632,7 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
             break;
           case 8:
           {
+            int pan = lo << 4;
             chan->pan = lo << 4;
             chan->defaultPan = chan->pan;
             chan->flags |= 4;
