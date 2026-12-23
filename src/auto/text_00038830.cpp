@@ -135,7 +135,7 @@ void func_00038900(HeroH *hero, HeroStateH *state)
 
   if (state->step == 1 || state->step == 0) {
     Vec2H dir;
-    if (state->step != 0 || state->bounced)
+    if (state->step == 1 || state->bounced)
       func_0002F450(hero, state);
     float lengthSq = state->input.x * state->input.x + state->input.z * state->input.z;
     float accel = func_00131220(lengthSq) * 3.0f;
