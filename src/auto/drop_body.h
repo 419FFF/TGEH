@@ -40,6 +40,10 @@
     static __forceinline void Set(DropVec4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
     static __forceinline void Set3(DropVec3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
   };
+#define COPY_TMP(dst, src) { DropVec3 t = *(DropVec3 *)(src); *(DropVec3 *)(dst) = t; }
+#define COPY_TMP2(dst, src) { DropVec3 t; COPY_VEC3(&t, src); *(DropVec3 *)(dst) = t; }
+#define COPY_TMP3(dst, src) { DropVec3 t; COPY_VEC3(&t, src); COPY_VEC3(dst, &t); }
+#define COPY_TMP4(dst, src) { DropVec3 t = *(DropVec3 *)(src); COPY_VEC3(dst, &t); }
 #define COPY_FN(dst, src) Inline::Copy((DropVec3 *)(dst), (const DropVec3 *)(src))
 #define COPY_STRUCT(dst, src) (*(DropVec3 *)(dst) = *(const DropVec3 *)(src))
 #define COPY_SET(dst, src) Inline::Set3((DropVec3 *)(dst), ((float *)(src))[0], ((float *)(src))[1], ((float *)(src))[2])
