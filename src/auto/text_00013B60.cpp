@@ -3,6 +3,68 @@
 #include "ghidra.h"
 struct Vec13B60 { float x, y, z; };
 
+/* the same code as the func_0001E500 and func_000204F0 of text_000204F0.cpp: a static copy gets the original's
+   register convention (the pointer in eax) */
+static __declspec(noinline) void func_0001E500(int p)
+{
+  int *q = (int *)(p + 0x17c);
+  q[0] = 0;
+  q[1] = 0x3f800000;
+  q[2] = 0;
+  q[3] = 0;
+  q[4] = 0;
+  q[5] = 0;
+  q[6] = 0;
+  q[7] = 0;
+  q[8] = 0x3f800000;
+  q[9] = 0;
+}
+
+static __declspec(noinline) void func_000204F0(int p)
+{
+  int *q = (int *)(p + 0x17c);
+  q[0] = 0;
+  q[1] = 0x3f800000;
+  q[2] = 0x3f800000;
+  q[3] = 0x3f800000;
+  q[4] = 0x3f800000;
+  q[5] = 0x3f800000;
+  q[6] = 0x3f800000;
+  q[7] = 0x3f800000;
+  q[8] = 0x3f800000;
+  q[9] = 0;
+}
+
+/* what func_00013FB0's object keeps at +0x110 */
+struct S_00013FB0 {
+  int state;
+  int unk4[5];
+  Vec13B60 *anim18, *anim1C;
+  int unk20[4];
+  int *unk30;
+  int unk34[8];
+  Vec13B60 *anim54;
+  float *unk58;
+  int unk5C[4];
+  char *path;
+  int unk70[6];
+  int unk88, unk8C, unk90, unk94;
+  char unk98, pad99[3];
+  int behaviour;
+  int unkA0[36];
+  char pad130, unk131, pad132[2];
+  float unk134;
+  int unk138;
+  Vec13B60 target, unk148;
+  float timer, timeout, angle, speed;
+  int unk164[61];
+  Vec13B60 *anim258, *anim25C, *anim260;
+  int unk264, unk268;
+  float unk26C;
+  int unk270, count, sound;
+  char unk27C;
+};
+
 #pragma optimize("t", on)
 void func_00013B60(int p)
 {
