@@ -830,9 +830,6 @@
 #else
   for (unsigned j = 0; j < _D_00307C78; ++j) {
 #endif
-#if B(24)
-    float colors[3][4];
-#endif
     int *mesh = D_00307C18[j];
     float *values = (float *)mesh;
     Matrix savedWorld;
