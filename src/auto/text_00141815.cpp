@@ -320,7 +320,7 @@ void __cdecl _func_001425FF(int *pExcept, int pRN, int context, int pDC, int pFu
             int *conv = *type;
             if (!func_00141FF5((unsigned int *)handler, (unsigned int *)conv, (unsigned int *)pExcept[7]))
               continue;
-            _func_001424DA(pExcept, (int *)pRN, context, pDC, (int *)pFuncInfo, handler, conv, entry, depth, (int *)pMarker);
+            _func_001424DA(pExcept, (int *)pRN, context, pDC, (int *)pFuncInfo, handler, conv, entry, depth, (int *)pMarker, isRethrow);
             goto next;
           }
         }
