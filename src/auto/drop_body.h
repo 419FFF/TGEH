@@ -15,6 +15,28 @@
   float func_0012E870(...), func_0012EA60(...);
   float func_00131220(float), func_00131230(float), func_00131250(float);
   char *q = *(char **)(p + 0x110);
+  struct Inline
+  {
+    static __forceinline void Copy(DropVec3 *d, const DropVec3 *s) { d->x = s->x; d->y = s->y; d->z = s->z; }
+    static __forceinline void Copy4(DropVec4 *d, const DropVec4 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
+    static __forceinline void Set(DropVec4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
+    static __forceinline void Set3(DropVec3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
+  };
+#define COPY_FN(dst, src) Inline::Copy((DropVec3 *)(dst), (const DropVec3 *)(src))
+#define COPY_STRUCT(dst, src) (*(DropVec3 *)(dst) = *(const DropVec3 *)(src))
+#define COPY_SET(dst, src) Inline::Set3((DropVec3 *)(dst), ((float *)(src))[0], ((float *)(src))[1], ((float *)(src))[2])
+#ifndef COPYUP
+#define COPYUP MOVE_VEC3
+#endif
+#ifndef COPYPOS
+#define COPYPOS COPY_VEC3
+#endif
+#ifndef COPYROW
+#define COPYROW MOVE_VEC3
+#endif
+#ifndef COPYLAND
+#define COPYLAND COPY_VEC3
+#endif
 #define ALIGNED __declspec(align(16))
 #ifdef LOCALS
   LOCALS
