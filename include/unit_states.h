@@ -116,7 +116,7 @@
             case 3:
             case 8: D_00313DAC = 0x28; break;
             case 13: D_00313DAC = 0x12c; break;
-            case 1:
+            case 1: D_00313DAC = 0x13; break;
             CASE_OTHER
             }
         } else {
