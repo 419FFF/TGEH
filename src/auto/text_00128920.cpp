@@ -346,14 +346,19 @@ void func_00128EE0(int param_1, unsigned int *param_2)
 }
 
 extern float D_001E7D70[26][3];
+struct BoundsVec { float x, y, z; };
+struct BoundsList { int unk0; int count; float (*rows)[26]; };
+static inline float BoundsDot(const BoundsVec &a, const BoundsVec &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 void func_00129000(int *p, volatile float x, volatile float y, volatile float z)
 {
-    unsigned i;
-    for (i = 0; i < 26; i += 2) {
-        ((float *)p[2])[p[1] * 26 + i] = (float)((double)x * *(volatile float *)&D_001E7D70[i][0] + (double)y * *(volatile float *)&D_001E7D70[i][1] + (double)z * *(volatile float *)&D_001E7D70[i][2]);
-        ((float *)p[2])[p[1] * 26 + i + 1] = (float)((double)x * *(volatile float *)&D_001E7D70[i + 1][0] + (double)y * *(volatile float *)&D_001E7D70[i + 1][1] + (double)z * *(volatile float *)&D_001E7D70[i + 1][2]);
-    }
-    p[1]++;
+  unsigned i;
+  for (i = 0; i < 26; i += 2)
+  {
+    ((float *) p[2])[(p[1] * 26) + i] = (float) (((((double) x) * D_001E7D70[i][0]) + (((double) y) * D_001E7D70[i][1])) + (((double) z) * D_001E7D70[i][2]));
+    ((float *) p[2])[(((13 * p[1]) * 2) + i) + 1] = (float) (((((double) x) * D_001E7D70[i + 1][0]) + (((double) y) * D_001E7D70[i + 1][1])) + (((double) z) * D_001E7D70[i + 1][2]));
+  }
+
+  p[1]++;
 }
 
 // Prototypes
