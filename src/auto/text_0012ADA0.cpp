@@ -26,33 +26,45 @@ void _func_0012FA20(int, void *, int, void *, int);
 #pragma optimize("y", on)
 int func_0012ADA0(undefined4 param_1, unsigned int param_2)
 {
-  int func_00126180(...);
-  int base;
-  int *p;
+  void *func_00126180(...);
+  AnimData12AE40 *anims = (AnimData12AE40 *) func_00126180(param_1);
   unsigned int i;
 
-  base = func_00126180(param_1);
-  p = (int *)(base + 0x18);
-  for (i = 0; i < param_2; i++) {
-    if (*(short *)((char *)p - 0x16) != 0) {
-      *((volatile unsigned char *)p - 0x18);
-      p[0] = func_00126180(param_1);
-      p[1] = func_00126180(param_1);
-      p[2] = func_00126180(param_1);
-      if (*((unsigned char *)p - 0x17) & 1) {
-        p[-3] = func_00126180(param_1);
-      } else {
-        p[-3] = func_00126180(param_1);
-        *((volatile unsigned char *)p - 0x17);
-        p[-2] = func_00126180(param_1);
+  for (i = 0; i < param_2; i++)
+  {
+    AnimData12AE40 *anim = &anims[i];
+    if (anim->pad2 != 0)
+    {
+      if (anim->bits == 8)
+      {
+        anim->rotationIndex = (unsigned char *) func_00126180(param_1);
+        anim->sizeIndex = (unsigned char *) func_00126180(param_1);
+        anim->positionIndex = (unsigned char *) func_00126180(param_1);
       }
-      *((volatile unsigned char *)p - 0x17);
-      p[-1] = func_00126180(param_1);
-      p[-4] = func_00126180(param_1);
+      else
+      {
+        anim->rotationIndex = (unsigned short *) func_00126180(param_1);
+        anim->sizeIndex = (unsigned short *) func_00126180(param_1);
+        anim->positionIndex = (unsigned short *) func_00126180(param_1);
+      }
+      if (anim->flags & 1)
+        anim->rotation = (short *) func_00126180(param_1);
+      else
+      {
+        anim->rotation = (short *) func_00126180(param_1);
+        if (anim->flags & 2)
+          anim->size = (float *) func_00126180(param_1);
+        else
+          anim->size = (short *) func_00126180(param_1);
+      }
+      if (anim->flags & 4)
+        anim->position = (float *) func_00126180(param_1);
+      else
+        anim->position = (short *) func_00126180(param_1);
+      anim->scale = (float *) func_00126180(param_1);
     }
-    p += 9;
   }
-  return base;
+  return (int) anims;
 }
 
 void func_0012AE40(char *param_1, int param_2, float *param_3)
