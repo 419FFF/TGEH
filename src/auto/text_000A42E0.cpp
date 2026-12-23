@@ -448,7 +448,7 @@ template <int X> static __forceinline void spin_x(HudIcon *icon) {
 }
 #define COUNTER counters.items[i]
 /* One vertex of an immediate-mode primitive. */
-#define WEDGE_VERTEX(vx, vy) { int z = *(int *)&D_001E4654; func_00137A20(); D_00332738 = vx; D_0033273C = vy; *(int *)&D_00332740 = z; func_00137A70(color); }
+#define WEDGE_VERTEX(vx, vy) { }
 #define OPT(shift) ((N >> (shift)) & 3)
 #define TS (*(OPT(10) == 1 ? &D_00312480 : &trips.state))
 #define HUD_IDLE3 (TS == 0 && __D_003116A0.state == 0 && __D_00311B30.state == 0 && __D_00312610.state == 0 \
