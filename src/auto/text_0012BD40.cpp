@@ -520,7 +520,7 @@ static __forceinline void PlayRow(XmModule *mod)
             chan->period = oldPeriod;
             break;
           case 14:
-            mod->patternDelay = lo * mod->speed;
+            mod->patternDelay = mod->speed * lo;
             break;
         }
         break;
