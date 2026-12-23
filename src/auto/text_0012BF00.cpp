@@ -139,6 +139,10 @@ static inline int XmAmigaPeriod(int note, int finetune)
   return period;
 }
 
+static __forceinline void XmFlag(XmChannel *chan, int flags) { chan->flags |= flags; }
+static __forceinline void XmFlagByte(unsigned char *flags, unsigned char bits) { *flags |= bits; }
+static __forceinline void XmStart(XmChannel *chan) { chan->periodDelta = 0; chan->flags |= 3; }
+static __forceinline void XmSetPeriod(XmChannel *chan, int period) { chan->period = period; chan->flags |= 8; }
 static inline int XmOffset(int note, int finetune)
 {
   return -note * 64 - finetune / 2;
