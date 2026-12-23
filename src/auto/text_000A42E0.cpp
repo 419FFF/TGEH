@@ -679,7 +679,6 @@ static __forceinline void hud_draw(int param_1) {
         D_003126B4 += dt * 1.3f;
         D_003126B8 += dt;
         D_003126BC += dt * 0.8f;
-        saved = digit.angle;
         digit.angle = D_003126B0;
         func_000A2620(&digit.x);
         func_000845F0(588, 230, 800, 800, HUD_FOV, 1000, HUD_ASPECT, D_00311684 + 53, digit.mtx, 1);
