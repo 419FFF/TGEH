@@ -425,9 +425,9 @@ void _func_00088F10(int idx, int value);
     func_00088F10(0x40, 1);
   else
     func_00088F10(0x40, 0);
-  switch (p->unk_0x48)
-  {
-    case 1: func_00088F10(0x39, 0x204); break;
+      if (!(SKIP & 32)) switch (p->unk_0x48)
+    {
+      case 1: func_00088F10(0x39, 0x204); break;
     case 3: func_00088F10(0x39, 0x201); break;
     case 2: func_00088F10(0x39, 0x206); break;
     case 0: func_00088F10(0x39, 0x203); break;
