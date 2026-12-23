@@ -103,6 +103,8 @@ void func_000AF0B0(void)
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
+static undefined4 D_0031392C;
+
 void func_000AF3C0(int x)
 {
     int a[21];
