@@ -104,7 +104,7 @@ int _func_00132FA0(float *arg)
     return m + n;
 }
 
-void __fastcall func_00133150(int *data)
+static __declspec(noinline) void func_00133150(int *data)
 {
   extern float D_003326D0[], D_00332370[];
   int func_0013BB70(int);
