@@ -19,8 +19,6 @@ static __declspec(noinline) void func_0013DAD0(char *dst, int idx, int type)
   case 5: strcat(dst, D_001E8B3C[idx]); break;
   }
 }
-static void func_0013DBF0(char *dst, int m);
-inline void func_0013DBF0(int m, char *dst) { func_0013DBF0(dst, m); }
 static __declspec(noinline) void func_0013DBF0(char *dst, int m)
 {
   extern char *D_001E8AB8, *D_001E8AB4, *D_001E8AAC, *D_001E8AB0;
