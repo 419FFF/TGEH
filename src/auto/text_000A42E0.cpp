@@ -12,7 +12,7 @@
 /* One 3D icon of the HUD: screen rectangle, model and its matrix. */
 struct HudItem {
     float x, y, w, h;
-    int icon;
+    volatile int icon;
     int unk14[3];
     float mtx[16];
     float angle;
