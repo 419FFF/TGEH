@@ -7,13 +7,19 @@ struct V3_7ED60 { float x, y, z; };
 #pragma optimize("y", on)
 void func_0007E720(void)
 {
+  struct V9 {
+    float a[3], b[3], c[3];
+  };
   struct Obj {
     float x, y, z, px, pz;
     unsigned short cap, count;
-    float *pts;
-    float *uvs;
+    V9 *pts;
+    V9 *uvs;
     float f20, f24, f28, f2c, f30;
     int handle;
+  };
+  struct Tri {
+    float a[4], b[4], c[4], d[4];
   };
   extern int D_002FB308;
   extern unsigned int D_002FB30C;
@@ -34,8 +40,8 @@ void func_0007E720(void)
   float func_00131210(float);
   float func_0012E9D0(float *);
   int func_0007E630(int, float *, float *, float);
-  int func_00116FB0(float *);
-  float *func_00116A90(int, int, int);
+  int func_00116FB0(void *);
+  void *func_00116A90(int, int, int);
   int func_0012EE00(float *, float *, float *);
   float func_0012EA60(float *);
   int func_00137A20(void);
@@ -46,20 +52,23 @@ void func_0007E720(void)
   unsigned int i;
   unsigned int n;
   unsigned int j;
-  int off;
-  float *p;
+  int h;
+  int k;
+  Tri *p;
+  float *q;
+  float *v;
+  float *t;
   float r, sx, sz;
   float ax, ay, az, bx, by, bz, cx, cy, cz;
   float half[3];
-  float d2[3];
-  float d1[3];
   float nrm[3];
-  int cfg[20];
+  int cfg[22];
   __declspec(align(16)) float m[16];
 
-  cfg[2] = func_0011BDD0(D_002FB308, 0);
+  h = func_0011BDD0(D_002FB308, 0);
   cfg[0] = 1;
   cfg[1] = 1;
+  cfg[2] = h;
   cfg[6] = 3;
   cfg[10] = 0;
   cfg[11] = 5;
@@ -94,12 +103,12 @@ void func_0007E720(void)
       half[2] = obj->f2c + obj->f2c;
       func_0012F120(m);
       m[12] = obj->f20 + obj->x;
-      m[13] = obj->y - obj->f30 + D_001D2B60;
+      m[13] = obj->y - obj->f30 + 25.0f;
       m[14] = obj->f24 + obj->z;
       r = func_0012E9D0(half);
       func_0007E630(obj->handle, m, half, r);
       n = D_0032F714;
-      p = (float *)D_0032F710;
+      p = (Tri *)D_0032F710;
       if (n > obj->cap) {
         if (obj->pts != 0) {
           func_00116FB0(obj->pts);
@@ -108,84 +117,77 @@ void func_0007E720(void)
           obj->uvs = 0;
         }
         obj->cap = (unsigned short)n;
-        obj->pts = func_00116A90((unsigned short)n * 0x24, 1, 0);
-        obj->uvs = func_00116A90(obj->cap * 0x24, 1, 0);
+        obj->pts = (V9 *)func_00116A90((unsigned short)n * 0x24, 1, 0);
+        obj->uvs = (V9 *)func_00116A90(obj->cap * 0x24, 1, 0);
       }
       obj->count = 0;
-      off = 0;
-      for (; n != 0; n--) {
-        ax = p[0];
-        ay = p[1];
-        az = p[2];
-        bx = p[4];
-        by = p[5];
-        bz = p[6];
-        cx = p[8];
-        cy = p[9];
-        cz = p[10];
-        d1[0] = bx - ax;
-        d1[1] = by - ay;
-        d1[2] = bz - az;
-        d2[0] = cx - bx;
-        d2[1] = cy - by;
-        d2[2] = cz - bz;
-        func_0012EE00(nrm, d1, d2);
+      k = 0;
+      for (j = 0; j < n; j++) {
+        q = p[k].a;
+        ax = q[0];
+        ay = q[1];
+        az = q[2];
+        bx = q[4];
+        by = q[5];
+        bz = q[6];
+        cx = q[8];
+        cy = q[9];
+        cz = q[10];
+        float e1[3] = {bx - ax, by - ay, bz - az};
+        float e2[3] = {cx - bx, cy - by, cz - bz};
+        func_0012EE00(nrm, e1, e2);
         func_0012EA60(nrm);
         if (func_00131210(nrm[1]) > D_001D2BF4) {
-          *(float *)((char *)obj->pts + off) = ax;
-          *(float *)((char *)obj->pts + off + 0x4) = ay;
-          *(float *)((char *)obj->pts + off + 0x8) = az;
-          *(float *)((char *)obj->pts + off + 0xc) = bx;
-          *(float *)((char *)obj->pts + off + 0x10) = by;
-          *(float *)((char *)obj->pts + off + 0x14) = bz;
-          *(float *)((char *)obj->pts + off + 0x18) = cx;
-          *(float *)((char *)obj->pts + off + 0x1c) = cy;
-          *(float *)((char *)obj->pts + off + 0x20) = cz;
-          sx = D_001D27B0 / (obj->f28 * D_001D2808);
-          sz = D_001D27B0 / (obj->f2c * D_001D2808);
-          *(float *)((char *)obj->uvs + off) = (*(float *)((char *)obj->pts + off) - m[12]) * sx + D_001D27EC;
-          *(float *)((char *)obj->uvs + off + 0x4) = (*(float *)((char *)obj->pts + off + 0x8) - m[14]) * sz + D_001D27EC;
-          *(float *)((char *)obj->uvs + off + 0x8) = 1.0f;
-          *(float *)((char *)obj->uvs + off + 0xc) = (*(float *)((char *)obj->pts + off + 0xc) - m[12]) * sx + D_001D27EC;
-          *(float *)((char *)obj->uvs + off + 0x10) = (*(float *)((char *)obj->pts + off + 0x14) - m[14]) * sz + D_001D27EC;
-          *(float *)((char *)obj->uvs + off + 0x14) = 1.0f;
-          *(float *)((char *)obj->uvs + off + 0x18) = (*(float *)((char *)obj->pts + off + 0x18) - m[12]) * sx + D_001D27EC;
-          *(float *)((char *)obj->uvs + off + 0x1c) = (*(float *)((char *)obj->pts + off + 0x20) - m[14]) * sz + D_001D27EC;
-          *(float *)((char *)obj->uvs + off + 0x20) = 1.0f;
+          obj->pts[j].a[0] = ax;
+          obj->pts[j].a[1] = ay;
+          obj->pts[j].a[2] = az;
+          obj->pts[j].b[0] = bx;
+          obj->pts[j].b[1] = by;
+          obj->pts[j].b[2] = bz;
+          obj->pts[j].c[0] = cx;
+          obj->pts[j].c[1] = cy;
+          obj->pts[j].c[2] = cz;
+          sx = 1.0f / (obj->f28 * 3.0f);
+          sz = 1.0f / (obj->f2c * 3.0f);
+          obj->uvs[j].a[0] = (obj->pts[j].a[0] - m[12]) * sx + 0.5f;
+          obj->uvs[j].a[1] = (obj->pts[j].a[2] - m[14]) * sz + 0.5f;
+          obj->uvs[j].a[2] = 1.0f;
+          obj->uvs[j].b[0] = (obj->pts[j].b[0] - m[12]) * sx + 0.5f;
+          obj->uvs[j].b[1] = (obj->pts[j].b[2] - m[14]) * sz + 0.5f;
+          obj->uvs[j].b[2] = 1.0f;
+          obj->uvs[j].c[0] = (obj->pts[j].c[0] - m[12]) * sx + 0.5f;
+          obj->uvs[j].c[1] = (obj->pts[j].c[2] - m[14]) * sz + 0.5f;
+          obj->uvs[j].c[2] = 1.0f;
+          k++;
           obj->count++;
-          off += 0x24;
         }
-        p += 16;
       }
       D_0032F720 = 0;
     }
     *(int *)&obj->px = *(int *)&obj->x;
     *(int *)&obj->pz = *(int *)&obj->z;
-    off = 0;
     for (j = 0; j < obj->count; j++) {
-      float *v = (float *)((char *)obj->pts + off);
-      float *t;
+      v = obj->pts[j].a;
       func_00137A20();
       D_00332738 = v[0];
       D_0033273C = v[1];
       D_00332740 = v[2];
-      t = (float *)((char *)obj->uvs + off);
+      t = obj->uvs[j].a;
       func_00137A90(t[0], t[1]);
-      v = (float *)((char *)obj->pts + off + 0xc);
+      v = obj->pts[j].b;
       func_00137A20();
       D_00332738 = v[0];
       D_0033273C = v[1];
       D_00332740 = v[2];
-      t = (float *)((char *)obj->uvs + off + 0xc);
+      t = obj->uvs[j].b;
       func_00137A90(t[0], t[1]);
-      v = (float *)((char *)obj->pts + off + 0x18);
+      v = obj->pts[j].c;
       func_00137A20();
       D_00332738 = v[0];
       D_0033273C = v[1];
       D_00332740 = v[2];
-      t = (float *)((char *)obj->uvs + off + 0x18);
+      t = obj->uvs[j].c;
       func_00137A90(t[0], t[1]);
-      off += 0x24;
     }
   }
   func_00137AB0();
