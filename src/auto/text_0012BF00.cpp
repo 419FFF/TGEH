@@ -840,9 +840,6 @@ static __forceinline void Row(XmModule *mod)
     chan->lastEffect = note->effect;
     chan->volumeDelta = 0;
     chan->flags = 0;
-#ifdef BEFORE
-    BEFORE
-#endif
     if (note->note && (note->note != 0xff))
     {
       int period;
