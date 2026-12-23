@@ -453,13 +453,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         if (pieces.states[0]==2 && pieces.states[1]==2 && pieces.states[2]==2 && pieces.states[3]==2) {
             int index = _D_0031151D / 3;
             if (index == 9) index = 8;
-            if (C == 33) { for (int j = 0; j < 4; ++j) pieces.items[j].icon = pieces.icons[j]; }
-            else {
-            pieces.items[0].icon = pieces.icons[0];
-            pieces.items[1].icon = pieces.icons[1];
-            pieces.items[2].icon = pieces.icons[2];
-            pieces.items[3].icon = pieces.icons[3];
-            }
+            for (int j = 0; j < 4; ++j) pieces.items[j].icon = pieces.icons[j];
             if (trips.state != 1) trips.state = 2;
             else trips.time = 10;
             func_00011130(&pieces.items[0].x, &pieces.items[1].x, &pieces.items[2].x, &pieces.items[3].x, &trips.items[index].x);
