@@ -314,6 +314,9 @@
   "src/auto/text_0008E780.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_00091510.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_00092500.cpp": [
     "-/arch:SSE"
   ],
@@ -602,7 +605,8 @@
     "/O1"
   ],
   "src/auto/text_0010D67B.cpp": [
-    "/O1"
+    "/O1",
+    "/QIfist"
   ],
   "src/auto/text_0010E40E.cpp": [
     "/O1"
