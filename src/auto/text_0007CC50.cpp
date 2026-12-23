@@ -203,7 +203,7 @@ void __fastcall func_0007CFE0(int *obj, int flag, float scale, int color)
 
 void _func_0007D1F0(void)
 {
-  extern int D_002FAC8C, D_002FAC90, D_0032923C, g_player;
+  extern int D_002FAC8C, D_002FAC90, g_player;
   extern float D_002FAC88, D_002FAC80, D_002FAC84, D_001D27B8, D_001D27B0, D_001D2BF4, D_001D2BF8, D_001E3F60, D_001E3F64, D_001E3F5C, D_001D2804, D_001D35F8;
   int func_00110060(...); int func_00133F30(...); int func_001364D0(...); int func_001383B0(...); int func_001378E0(...); int func_0007CFE0(...); int func_00137AB0(...);
   struct { float b0[8]; float v90[4]; unsigned int z[16]; } L;
