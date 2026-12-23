@@ -17,6 +17,24 @@ static inline void CopyPlane_132350(S_132350_dst *a, void *s, int *pn)
     memcpy(d, s, w * sz);
     (*pn)++;
 }
+/* a mesh as loaded: one array per vertex element */
+struct MeshData {
+    int f0; unsigned int *format; int f8; int vertexCount;
+    void *positions; float *normals; int *tangents; void *f1c, *f20, *f24, *f28;
+    int weightCount; void *weights; int indexCount; void *indices; int f3c, f40;
+    unsigned int morphCount; void **morphs;
+};
+struct VertexStream { int f0, f4, f8, stride; };
+struct MorphBuffer { int f0, f4, f8; };
+/* the vertex buffers made from it, in one allocation */
+struct MeshBuffers {
+    char type; char pad1[0xf]; int indexCount; char *indices; unsigned int flags; unsigned int *format;
+    char pad20[8]; unsigned short morphCount; char pad2a[0x1a]; MorphBuffer *morphs;
+    unsigned short vertexCount; unsigned int streamCount; VertexStream *streams;
+};
+void * __stdcall func_0014E420(void *, int);
+void __stdcall func_001649F2(int, int, int, int, void *, int);
+void __stdcall func_0014E060(void *, char *);
 struct C_001321C0 {
     int func_001321C0(void);
 };
