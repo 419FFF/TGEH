@@ -536,11 +536,11 @@
         D_00313DAC = 7;
         break;
           case 0xc8: {
-          int out;
-          unsigned int t;
+          DECL_TEXT
+          DECL_T
           Obj_000B0F10* obj;
           int r;
-          void* buf;
+          DECL_BUF
           unsigned int i;
         unsigned int j;
         char name[0x40];
