@@ -732,7 +732,7 @@ static __forceinline void hud_draw(int param_1) {
             color[1] = 0;
             color[0] = 0;
             color[3] = 0;
-            if (!(step * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f;
+            if (step * (5.0f / 3.0f) < hud_clock.progress) color[3] = 0.5f;
             WEDGE_VERTEX(0, 0)
             float angle = step * 6.0f * D_001D2A10;
             float x = func_00131230(angle);
