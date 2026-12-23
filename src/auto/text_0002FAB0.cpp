@@ -456,7 +456,7 @@ static __forceinline void slide_update(int param_1, int *param_2)
     int func_0002D450(...);
     int func_0006D7A0(...);
     MoveQuery307D0 query;
-    struct { float x, y, z; } stick;
+    struct { float w, x, y, z; } stick;
 #define PAD307D0(i) ((*(Button307D0 **)(D_00307D08 + 0x10))[i])
 
     if (!(V & 512) && PAD307D0(D_00313AF8).pressed)
