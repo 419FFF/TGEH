@@ -3,13 +3,13 @@
 #include "ghidra.h"
 struct Vec13B60 { float x, y, z; };
 
-extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
-#pragma intrinsic(memcpy)
-
-static __forceinline void CopyVec(Vec13B60 *to, const Vec13B60 *from)
+static __forceinline void SetVec(Vec13B60 *to, int x, int y, int z)
 {
-  memcpy(to, from, sizeof(Vec13B60));
+  *(int *)&to->x = x;
+  *(int *)&to->y = y;
+  *(int *)&to->z = z;
 }
+#define CopyVec(to, from) SetVec(to, *(int *)&(from)->x, *(int *)&(from)->y, *(int *)&(from)->z)
 
 /* the same code as the func_0001E500 and func_000204F0 of text_000204F0.cpp: a static copy gets the original's
    register convention (the pointer in eax) */
