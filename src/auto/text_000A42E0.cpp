@@ -337,7 +337,7 @@ static inline int third(int n) {
     return n / 3;
 }
 
-static __forceinline void hud_update(int param_1) {
+template <int V> static __forceinline void hud_update(int param_1) {
     float dt;
     int frame[21];
     float f[4];
