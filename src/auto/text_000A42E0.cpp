@@ -673,9 +673,8 @@ static __forceinline void hud_draw(int param_1) {
     if (func_000B5650(16)) {
         HudMatrix matrix;
         func_0012F120(matrix.m);
-        digit.angle += dt;
-        if (digit.angle > _D_001D27B0) digit.angle -= _D_001D27B0;
-        float saved;
+        float saved = digit.angle + dt;
+        if (saved > _D_001D27B0) saved -= _D_001D27B0;
         D_003126B0 += dt * 1.6f;
         D_003126B4 += dt * 1.3f;
         D_003126B8 += dt;
