@@ -499,7 +499,11 @@
   func_0014ADB0(2, transform.m);
   SET_TSS(D_003324C8, 0, 0x20000)
   SET_RS(D_003324AC, D_00159F44, 1024, 259)
+#if B(29)
+  GetSurfaceLevel(D_00307C7C, 0, &surface);
+#else
   int surface = func_0014E340(D_00307C7C, 0);
+#endif
   func_0014B1D0(surface, 0);
   func_0014E4A0(0, 0, 0xf0, 0x7f7f7f7f, 0, 0);
 #if B(2)
