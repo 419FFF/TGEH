@@ -930,14 +930,13 @@
           colors[0][0] = 200 / 255.0f;
           colors[0][1] = 200 / 255.0f;
           colors[0][2] = 200 / 255.0f;
+#if B(25)
+          REST_OF_PALETTE
+#endif
         }
-        colors[1][0] = 0.4f;
-        colors[1][1] = 0.4f;
-        colors[2][0] = 0.4f;
-        colors[2][1] = 0.4f;
-        colors[2][2] = 0.4f;
-        colors[1][2] = 100 / 255.0f;
-        ALPHA
+#if !B(25)
+        REST_OF_PALETTE
+#endif
       }
       break;
     default:
