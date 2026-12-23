@@ -1342,14 +1342,11 @@ static __forceinline void Row(XmModule *mod)
       {
         chan->period = chan->basePeriod;
         chan->flags |= 8;
-      }
-      {
-        unsigned char f[1];
-        f[0] = chan->flags;
         chan->periodDelta = 0;
-        f[0] |= 3;
-        chan->flags = f[0];
       }
+      else
+        chan->periodDelta = 0;
+      chan->flags |= 3;
     }
     if (note->instrument)
     {
