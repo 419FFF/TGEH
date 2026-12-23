@@ -101,12 +101,16 @@ int func_00110760(int);
 int func_00110330(int, int);
 extern int func_00116FB0(int);
 void func_000968D0(int *p) {
+    struct Entry { char pad0[0x20]; int unk20[1]; int unk24; int unk28[1]; int unk2C; };
     unsigned int i;
+    int j;
     func_00116FB0(p[5]);
     if ((unsigned)p[1] > 0) {
-        for (i=0; i<(unsigned)p[2]; ++i) {
-            func_00116FB0(*(int *)(*p+8+i*0x30));
-            func_00116FB0(*(int *)(*p+i*0x30));
+        for (i = 0; i < (unsigned)p[2]; ++i) {
+            for (j = 0; j < 1; j++) {
+                func_00116FB0(((Entry *)*p)[i].unk28[j]);
+                func_00116FB0(((Entry *)*p)[i].unk20[j]);
+            }
         }
         func_00116FB0(*p);
     }
