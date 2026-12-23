@@ -314,7 +314,7 @@ static inline void hud_spin(float *mtx) {
 }
 
 /* One vertex of an immediate-mode primitive. */
-static inline void hud_vertex(float x, float y, float z, float *color) {
+static __forceinline void hud_vertex(float x, float y, float z, float *color) {
     func_00137A20();
     D_00332738 = x;
     D_0033273C = y;
