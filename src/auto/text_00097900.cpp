@@ -518,6 +518,7 @@ static __forceinline void DrawShadows() {
 
 #pragma optimize("y", on)
 void _func_00097900(void) {
-#define SHAPE (3140)
+#define SHAPE (3141 + (1 << 28) + (1 << 25) + (1 << 30) + (63 << 17) + (1 << 24))
+#define PAIR colors[0][0] = 130 / 255.0f; colors[0][1] = 130 / 255.0f;
 #include "shadows_body.h"
 }
