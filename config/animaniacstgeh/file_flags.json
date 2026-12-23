@@ -299,10 +299,16 @@
   "src/auto/text_00088220.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_00089220.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_0008D870.cpp": [
     "/Oy-"
   ],
   "src/auto/text_0008E780.cpp": [
+    "-/arch:SSE"
+  ],
+  "src/auto/text_000934F0.cpp": [
     "-/arch:SSE"
   ],
   "src/auto/text_000951D0.cpp": [
