@@ -522,7 +522,10 @@ static __forceinline void slide_update(int param_1, int *param_2)
             ((int *)&D_003080B8)[i] = query.matrix.m[i];
     } else
         *(MoveQuery307D0::Matrix *)&D_003080B8 = query.matrix;
-    D_003080FC = query.groundEC;
+    if (V & 16384)
+        D_00307DD8 = query.groundE8;
+    if (!(V & 8192))
+        D_003080FC = query.groundEC;
 }
 
 void func_000309B0(int a, char *b, float c)
