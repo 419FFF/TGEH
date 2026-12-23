@@ -121,45 +121,41 @@ void func_000C3E40(void)
 
 void func_000C3F00(void)
 {
-  extern int D_003159A4, D_00315CC0, D_00315CA0, D_00315C98, D_00314F14;
-  extern S_000C3F00_A D_00315714[10];
-  extern S_000C3F00_B D_003159B4[5];
-  extern char D_001D7108;
-  int sound_play(...), func_0007F4C0(...), func_00110330(...), func_00091510(...);
+  extern char D_001D7108[];
+  void func_00103990(int, int), func_0007F4C0(float, FlyVec *), func_00110330(int, int), func_00091510(char *, int, int *, int, int);
   int i;
-  if (D_003159A4 != -1) {
-    D_003159A4++;
-    if (D_003159A4 == 5) {
-      D_003159A4 = -1;
+
+  if (FLY->bombTimer != -1) {
+    FLY->bombTimer++;
+    if (FLY->bombTimer == 5) {
+      FLY->bombTimer = -1;
       return;
     }
-    if (D_003159A4 == 2) {
+    if (FLY->bombTimer == 2) {
       for (i = 0; i < 10; i++) {
-        S_000C3F00_A *p = &D_00315714[i];
-        if (p->a != 0 && p->b != 0 && p->c != 0) {
-          sound_play(D_00315CC0, 0);
-          func_0007F4C0(0x43fa0000, p->pos);
-          p->b = 0;
-          func_00110330(p->obj2, 0);
-          func_00110330(*(int *)(p->obj + 0x2c), 1);
-          p->x = 0;
-          *(int *)&p->y = 0x43fa0000;
+        if (FLY->rings[i].active && FLY->rings[i].whole && FLY->rings[i].aimed) {
+          func_00103990(FLY->sfxDB8, 0);
+          func_0007F4C0(500.0f, &FLY->rings[i].pos);
+          FLY->rings[i].whole = 0;
+          func_00110330(FLY->rings[i].model, 0);
+          func_00110330(FLY->rings[i].obj2[11], 1);
+          FLY->rings[i].unk38 = 0.0f;
+          FLY->rings[i].unk3C = 500.0f;
         }
       }
       for (i = 0; i < 5; i++) {
-        S_000C3F00_B *q = &D_003159B4[i];
-        if (q->count != 0 && q->f1 != 0) {
-          sound_play(D_00315CA0, 0);
-          q->count--;
-          q->state = 3;
-          if (q->count == 0) {
-            q->f2 = 1;
-            q->v[0] = q->pos[0];
-            q->v[1] = q->pos[1];
-            q->v[2] = q->pos[2];
-            sound_play(D_00315C98, 0);
-            func_0007F4C0(0x447a0000, q->pos);
-            func_00091510(&D_001D7108, D_00314F14, q->arg, 1, 0);
+        if (FLY->enemies[i].health != 0 && FLY->enemies[i].aimed) {
+          func_00103990(FLY->sfxD98, 0);
+          FLY->enemies[i].health--;
+          FLY->enemies[i].state = 3;
+          if (FLY->enemies[i].health == 0) {
+            FLY->enemies[i].dying = 1;
+            FLY->enemies[i].start.x = FLY->enemies[i].pos.x;
+            FLY->enemies[i].start.y = FLY->enemies[i].pos.y;
+            FLY->enemies[i].start.z = FLY->enemies[i].pos.z;
+            func_00103990(FLY->sfxD90, 0);
+            func_0007F4C0(1000.0f, &FLY->enemies[i].pos);
+            func_00091510(D_001D7108, FLY->unkC, FLY->enemies[i].unk40, 1, 0);
           }
         }
       }
