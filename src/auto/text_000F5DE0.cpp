@@ -1,6 +1,10 @@
 /* 7 functions from 0x000F5DE0 to 0x000F63E5, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <string.h>
+
+struct F5Frame { char pad[0x2c]; int *parent; };
+struct F5Object { char pad[0x2c]; F5Frame *frame; };
 
 void func_000F5DE0(void)
 {
