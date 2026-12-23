@@ -858,7 +858,7 @@
       func_0014ADB0(6, inverse.m);
 #endif
     }
-#if !B(24) && !B(25)
+#if !B(24)
     float colors[3][4];
 #endif
 #if B(30)
