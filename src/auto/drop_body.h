@@ -373,7 +373,9 @@
   {
     unsigned char *c;
     func_00110060(*(int *)(p + 0x2c), &m);
-#if ROW == 1
+#ifdef ROWCODE
+    ROWCODE
+#elif ROW == 1
     *(int *)q = 5;
     COPYROW(q + 0x148, &m.row[1]);
 #else
