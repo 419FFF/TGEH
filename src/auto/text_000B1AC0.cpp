@@ -52,9 +52,9 @@ extern char D_00313B7C[];
 extern char D_00313BB8[][0x80];
 extern int D_00313DB8[];
 extern char D_00313D3C[][12];
-extern unsigned int D_00313BA8;
-extern int D_00313BB0;
-extern int D_00313D84;
+static unsigned int D_00313BA8;
+static int D_00313BB0;
+static int D_00313D84;
 extern int D_00313DB0;
 extern int D_00313DD0;
 extern int D_00313B9C;
@@ -177,7 +177,7 @@ int func_000B1AC0(int arg)
     while (D_00313D8C == 2) {
         D_00313D8C = func_00136F80(0, b);
     }
-    switch (D_00313DAC) {
+    switch ((unsigned int)D_00313DAC) {
 #include "unit_states.h"
     }
     return D_00313DAC;
