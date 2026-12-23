@@ -346,8 +346,8 @@ void _func_00097900(void) {
   func_0014AED0(0,viewNow.m);
   func_0010F399(inverse.m,&determinant2,viewNow.m);
   projection *= inverse;
-  inverse.m[12] = D_00307C9C;
   memset(&inverse,0,sizeof(inverse));
+  inverse.m[12] = D_00307C9C;
   inverse.m[13] = D_00307C9C;
   inverse.m[0] = 1.0f/1200;
   inverse.m[9] = -inverse.m[0];
