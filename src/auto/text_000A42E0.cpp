@@ -943,35 +943,33 @@ void _func_000A42E0(int param_1) {
         break;
     }
     if (counters.state) {
-#define item counters.items[i]
         for (unsigned i = 0; i<counters.count; ++i) {
             if (counters.hidden[i]) continue;
-            item.icon = D_003119C0[i];
+            COUNTER.icon = D_003119C0[i];
             unsigned count = D_003119DC[i];
             int total = D_00311A14[i];
-            HUD_TURN(item.angle)
+            HUD_TURN(COUNTER.angle)
             float fov;
             if (counters.icons[0] != 34) {
-                func_000A2620(&item.x);
+                func_000A2620(&COUNTER.x);
                 fov = HUD_FOV;
             } else {
-                item.angle = counters.items[0].angle;
-                hud_spin(item.mtx);
+                COUNTER.angle = counters.items[0].angle;
+                hud_spin(COUNTER.mtx);
                 fov = HUD_FOV_SMALL;
             }
             if (counters.icons[0] == 34 && counters.counts[i] <= 0) continue;
-            func_000845F0(item.x-counters.offset,item.y,item.w,item.h,fov,1000,HUD_ASPECT,item.icon,item.mtx,1);
+            func_000845F0(COUNTER.x-counters.offset,COUNTER.y,COUNTER.w,COUNTER.h,fov,1000,HUD_ASPECT,COUNTER.icon,COUNTER.mtx,1);
             if (counters.icons[0] == 34) continue;
             func_000A25C0(1);
-            func_00120E50(item.x-D_001D75F8-counters.offset,item.y-D_001D3F8C);
+            func_00120E50(COUNTER.x-D_001D75F8-counters.offset,COUNTER.y-D_001D3F8C);
             func_00121990(D_001D75F4,count);
             func_000A2560(1);
-            func_00120E50(item.x-D_001D75F8-counters.offset-D_001D54E4+D_001D2A14,item.y-D_001D3F8C+D_001D3F8C);
+            func_00120E50(COUNTER.x-D_001D75F8-counters.offset-D_001D54E4+D_001D2A14,COUNTER.y-D_001D3F8C+D_001D3F8C);
             func_00121990(D_001D2E30);
-            func_00120E50(item.x-D_001D75F8-counters.offset-D_001D54E4+D_001D3F88,item.y-D_001D3F8C+D_001D32C8);
+            func_00120E50(COUNTER.x-D_001D75F8-counters.offset-D_001D54E4+D_001D3F88,COUNTER.y-D_001D3F8C+D_001D32C8);
             func_00121990(D_001D75F4,total);
         }
-#undef item
     }
     switch (pieces.state) {
     case 1:
