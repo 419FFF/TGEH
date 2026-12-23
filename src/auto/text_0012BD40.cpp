@@ -375,26 +375,30 @@ template <int P, int S, int M, int E> static __forceinline void PlayRow(XmModule
       if (mod->flags & 1)
       {
         if (P == 0)
-          period = -(key * 64) - smp->finetune / 2 + 0x1e00;
+          period = 0x1e00 - chan->realNote * 64 - smp->finetune / 2;
         else if (P == 1)
-          period = 0x1e00 - key * 64 - smp->finetune / 2;
+          period = c - key * 64 - smp->finetune / 2;
         else if (P == 2)
-        {
-          period = -(key * 64) - smp->finetune / 2;
-          period += 0x1e00;
-        }
+          period = (int) (0x1e00u - key * 64u) - smp->finetune / 2;
         else if (P == 3)
-          period = 0x1e00 + (-64 * key - smp->finetune / 2);
+        {
+          int k = -(int) key;
+          period = k * 64 - smp->finetune / 2 + 0x1e00;
+        }
         else if (P == 4)
-          period = 0x1e00 - (key * 64 + smp->finetune / 2);
+          period = (120 - key) * 64 - smp->finetune / 2;
         else if (P == 5)
-          period = 0x1e00 - ((int) key << 6) - smp->finetune / 2;
+          period = (int) (0x1e00L - (long) key * 64 - (long) smp->finetune / 2);
         else if (P == 6)
-          period = 0x1e00 - smp->finetune / 2 - key * 64;
+        {
+          int f = smp->finetune / 2;
+          int k = key * 64;
+          period = 0x1e00 - (k + f);
+        }
         else if (P == 7)
-          period = -smp->finetune / 2 - key * 64 + 0x1e00;
+          period = 0x1e00 - (smp->finetune + key * 128) / 2;
         else if (P == 8)
-          period = (-key * 16 * 4) - (smp->finetune / 2) + 0x1e00;
+          period = (int) (short) (-(key * 64) - smp->finetune / 2) + 0x1e00;
       }
       else
       {
