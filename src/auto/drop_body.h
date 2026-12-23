@@ -1,5 +1,5 @@
 #ifdef BASE
-#define LOCALS DropTris tris; DropMatrix m; DropVec4 v, a; int cell[2];
+#define LOCALS DropTris tris; DropMatrix m; DropVec4 v, a; int cell[2]; char *damage;
 #define CASE0DECL DropMatrix playerMatrix; DropVec4 b;
 #define RAYDECL ALIGNED DropVec4 rayFrom; ALIGNED DropVec4 rayTo;
 #define LOCALS2 DropVec4 offset; DropMatrix swing; DropVec3 up; ALIGNED DropVec4 axis;
