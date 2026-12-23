@@ -158,10 +158,9 @@ static __forceinline int XmPeriod(unsigned char flags, unsigned char note, const
   } \
   else \
   { \
-    int start, from, frac; \
+    int start, from, frac, next = j + 1; \
     (chan)->volEnv.stopped = 0; \
     (chan)->volEnv.tick = param; \
-    next = j + 1; \
     start = (ins)->volPoints[j].value << 16; \
     from = (ins)->volPoints[j].pos; \
     if ((ins)->volPoints[j + 1].pos - (ins)->volPoints[j].pos) \
