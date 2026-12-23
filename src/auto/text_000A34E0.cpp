@@ -2,7 +2,29 @@
 #include "common.h"
 #include "ghidra.h"
 
-void func_000A34E0(void)
+/* One 3D icon of the HUD: its place on the screen, model number, matrix and angle. */
+struct HudIcon {
+    float x, y, w, h;
+    int model;
+    int unk14[3];
+    float mtx[16];
+    float angle;
+    int unk64[3];
+};
+extern void func_0012F120(void *);
+extern float func_00131760(void);
+static inline void hud_icon(HudIcon *icon, float x, float y, float w, float h, int model)
+{
+    icon->x = x;
+    icon->y = y;
+    icon->w = w;
+    icon->h = h;
+    icon->model = model;
+    func_0012F120(icon->mtx);
+    icon->angle = func_00131760();
+}
+
+static __forceinline void hud_init(void)
 {
     extern undefined4 D_00312480;
     extern float D_00312484, D_0031248C;
