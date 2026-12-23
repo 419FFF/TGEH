@@ -152,7 +152,7 @@ static __forceinline void SLOT_MISSING(unsigned int i)
 }
 
 /* The states' own locals. */
-#define UNIT_LOCALS void* buf; unsigned int t; int text[2];
+#define UNIT_LOCALS void* buf; unsigned int t; int text[2]; void* file;
 #define DECL_T
 #define DECL_BUF
 #define DECL_OUT int out;
