@@ -784,7 +784,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         float step, angle, x, y, z;
         for (i = 0; i < 60; ++i) {
             float step, x, y, angle;
-            float part;
+            float part, steps[1];
             if ((C & 0xf0) == 0x80) { step = i; part = step * (5.0f / 3.0f); }
             else if ((C & 0xf0) == 0x90) part = (step = i) * (5.0f / 3.0f);
             else if ((C & 0xf0) == 0xa0) { step = i; part = i * (5.0f / 3.0f); }
