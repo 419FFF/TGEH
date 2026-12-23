@@ -237,40 +237,57 @@ void _func_000DC4E0(void)
 }
 #pragma optimize("", on)
 extern float D_0031FC70, D_0031FC74, D_0031FC90, D_0031FC94;
-extern unsigned char D_0031FCA8;
+static unsigned char D_0031FCA8;
 extern void __cdecl _func_0012F7A0(void *, void *);
 bool __cdecl _func_000DC610(int *param_1, float *param_2)
 {
-  float v[3];
+  float v[4];
   float ox, oy;
-  long double lo, hi;
+  float xMin, xMax, yMin, yMax;
+  float lim;
+  int obj;
   bool r;
   bool ch;
-  int base = *param_1;
-  const int *src = (int *)(base + 0xe8);
+  const int *src = (int *)(*param_1 + 0xe8);
   ((int *)v)[0] = src[0];
   ((int *)v)[1] = src[1];
   ((int *)v)[2] = src[2];
   _func_0012F7A0(v, param_2);
+  obj = *param_1;
+  xMin = D_0031FC70;
+  xMax = D_0031FC74;
+  yMin = D_0031FC90;
+  yMax = D_0031FC94;
   ox = v[0];
   oy = v[1];
-  base = *param_1;
-  volatile float yMin = D_0031FC90, yMax = D_0031FC94;
-  lo = (long double)D_0031FC70 + *(float *)(base + 0xf4);
-  bool belowX = (long double)v[0] < lo;
+  lim = *(float *)(obj + 0xf4) + xMin;
   D_0031FCA8 = 0;
+  r = false;
   ch = false;
-  if (belowX) { v[0] = (float)lo; ch = true; }
-  hi = (long double)D_0031FC74 - *(float *)(base + 0xf4);
-  if ((long double)v[0] > hi) { v[0] = (float)hi; ch = true; }
-  hi = (long double)yMax - *(float *)(base + 0xf8);
-  if ((long double)v[1] > hi) { v[1] = (float)hi; ch = true; }
-  r = ch;
-  lo = (long double)yMin + *(float *)(base + 0xf8);
-  if ((long double)v[1] < lo) { v[1] = (float)lo; D_0031FCA8 = 1; ch = true; }
+  if (v[0] < lim) {
+    v[0] = lim;
+    ch = true;
+  }
+  lim = xMax - *(float *)(obj + 0xf4);
+  if (v[0] > lim) {
+    v[0] = lim;
+    ch = true;
+  }
+  lim = yMax - *(float *)(obj + 0xf8);
+  if (v[1] > lim) {
+    v[1] = lim;
+    ch = true;
+    r = true;
+  }
+  lim = yMin + *(float *)(obj + 0xf8);
+  if (v[1] < lim) {
+    v[1] = lim;
+    D_0031FCA8 = 1;
+    ch = true;
+  }
   if (ch) {
-    param_2[12] = (float)((long double)v[0] - ox + param_2[12]);
-    param_2[13] = (float)((long double)v[1] - oy + param_2[13]);
+    param_2[12] = v[0] - ox + param_2[12];
+    param_2[13] = v[1] - oy + param_2[13];
   }
   return r;
 }
