@@ -6,6 +6,7 @@ struct S_000C8530 { float a, b, c, d; unsigned int y; float e; unsigned char act
 struct Ent_C8180 { int obj; char c; char pad[0x1b]; int a; int b; int d; };
 struct Mtx_C85E0 { float m[16]; };
 struct Pt_C84C0 { float x, y, vx, vy; int score; float timer; char active; };
+struct Board_C84C0 { int total; char pad[0x5e0]; Pt_C84C0 popups[8]; };
 struct Ent_C85E0 { int obj; char active; char pad[3]; float f8, fC, f10, f14, f18, f1C, f20, f24, f28; };
 #include <math.h>
 
@@ -299,7 +300,27 @@ void _func_000C8180(float param_1)
   func_000B5520(0);
 }
 
-void func_000C84C0(void) { extern float D_001E461C,D_001D27B8; extern int D_00316258; extern char D_00316850,D_00316930; float *p=(float*)&D_00316850; do { if(*(char*)(p+1)) { float f=*p-D_001E461C; *p=f; p[-5]=D_001E461C*p[-3]+p[-5]; p[-4]=D_001E461C*p[-2]+p[-4]; if(f<D_001D27B8) { *(char*)(p+1)=0; *(volatile int*)&D_00316258+=((int*)p)[-1]; if(D_00316258<0) D_00316258=0; } } p+=7; } while((int)p<(int)&D_00316930); }
+void func_000C84C0(void)
+{
+  extern float D_001E461C;
+  extern int D_00316258;
+  extern Pt_C84C0 D_0031683C[8];
+  int i;
+
+  for (i = 0; i < 8; i++) {
+    if (D_0031683C[i].active) {
+      D_0031683C[i].timer -= D_001E461C;
+      D_0031683C[i].x += D_001E461C * D_0031683C[i].vx;
+      D_0031683C[i].y += D_001E461C * D_0031683C[i].vy;
+      if (D_0031683C[i].timer < 0.0f) {
+        D_0031683C[i].active = 0;
+        D_00316258 += D_0031683C[i].score;
+        if (D_00316258 < 0)
+          D_00316258 = 0;
+      }
+    }
+  }
+}
 
 void func_000C8530(unsigned int x, unsigned int y)
 {
