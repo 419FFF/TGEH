@@ -218,7 +218,7 @@ done:
         ((HudIcon *)_D_00311B40)[i].y = 56.0f;
         ((HudIcon *)_D_00311B40)[i].w = 560.0f;
         ((HudIcon *)_D_00311B40)[i].h = 480.0f;
-        ((HudIcon *)_D_00311B40)[i].model = i;
+        *(volatile int *)&((HudIcon *)_D_00311B40)[i].model = i;
         func_0012F120(&_D_00311B40[i][8]);
         _D_00311B40[i][24] = func_00131760();
         D_00311B30[i] = 0;
