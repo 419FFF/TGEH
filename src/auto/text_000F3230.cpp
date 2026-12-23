@@ -161,6 +161,17 @@ void func_000F36C0(void)
     func_00110330(D_003246B0, D_003246FC == 2);
 }
 
+#ifndef ENT_F3890
+#define ENT_F3890
+struct Ent_F3890 { char pad[0x10]; unsigned short w; char pad2[6]; };
+#endif
+extern int D_003246EC, D_003246B8, D_00324648, D_0032464C, D_00324664;
+extern float D_0032465C, D_00324654, D_00324658, D_00324660;
+extern char *D_00324650;
+extern char D_001DC9F0[], D_001DCA24[], D_001DCA10[], D_001DCA00[];
+char *get_localized_string(const char *);
+#include "menu_text.h"
+#include "menu_slot.h"
 extern int D_003246F4, D_003246CC, D_003246E8, D_003246D0, D_001E59A4;
 extern int D_00324620[1024];
 int func_0009D3E0(int);
