@@ -27,6 +27,7 @@ static inline float Lerp61(const float &a, const float &b, const float &t) { ret
 
 #pragma optimize("p", on)
 
+#pragma optimize("y", on)
 void func_00060F70(void)
 {
   void func_00060980(void);
@@ -72,7 +73,6 @@ void func_00060F70(void)
     D_002EEFD4 = 0.0f;
   }
 }
-#pragma optimize("p", off)
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
 void func_00061130(void) {
