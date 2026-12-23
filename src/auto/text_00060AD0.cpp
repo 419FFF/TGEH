@@ -3,6 +3,8 @@
 #include "ghidra.h"
 #include "xmmintrin.h"
 struct Vec60 { float x,y,z,w; };
+struct Pos60 { float x,y,z; void set(const Pos60 &o) { x = o.x; y = o.y; z = o.z; } };
+struct Point60 { float x,y,z,w; void set(const Pos60 &o) { x = o.x; y = o.y; z = o.z; } };
 struct Ent60 { char a[16]; char b[16]; char c[28]; int kind; };
 
 struct Entry61 { int a, b; float t0; int d, c0, c1; float t1; int z0, s0, s1; float t2; int z1, one; };
