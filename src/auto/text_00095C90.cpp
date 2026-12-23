@@ -1,6 +1,7 @@
 /* 16 functions from 0x000951D0 to 0x00096088, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <string.h>
 #include <xmmintrin.h>
 
 #pragma optimize("y", on)
@@ -74,12 +75,13 @@ void _func_00095CF0(float *tris, unsigned int n)
   }
   parts = (Part *)func_00116A90(((Mesh *)D_00307C0C)->part_count * sizeof(Part), 1, 0);
   for (i = 0; i < ((Mesh *)D_00307C0C)->part_count; i++) {
-    parts[i].pos[0] = ((Mesh *)D_00307C0C)->parts[i].pos[0];
-    parts[i].pos[1] = ((Mesh *)D_00307C0C)->parts[i].pos[1];
-    parts[i].pos[2] = ((Mesh *)D_00307C0C)->parts[i].pos[2];
-    parts[i].indices = 0;
-    parts[i].unk1c = 0;
-    parts[i].count = 0;
+    Part *part = &parts[i];
+    part->pos[0] = ((Mesh *)D_00307C0C)->parts[i].pos[0];
+    part->pos[1] = ((Mesh *)D_00307C0C)->parts[i].pos[1];
+    part->pos[2] = ((Mesh *)D_00307C0C)->parts[i].pos[2];
+    part->indices = 0;
+    part->unk1c = 0;
+    part->count = 0;
   }
   func_00116FB0(((Mesh *)D_00307C0C)->parts);
   ((Mesh *)D_00307C0C)->parts = parts;
