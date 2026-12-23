@@ -19,8 +19,15 @@ static inline int inl_strlen(const char *s)
 
 #pragma optimize("p", off)
 
-void _func_00128840(int p,volatile float v){void _func_0013AC00(int,float);*(float*)(p+0x100)=(float)(long double)v; int h=*(int*)(p+0xf0); if(h){ _func_0013AC00(h,(float)((long double)v * *(float*)(p+0xf4)));}}
 #pragma optimize("", on)
+void _func_00128840(int p, float v)
+{
+  void _func_0013AC00(int, float);
+  *(volatile float *)(p + 0x100) = v;
+  int h = *(volatile int *)(p + 0xf0);
+  if (h != 0)
+    _func_0013AC00(h, v * *(float *)(p + 0xf4));
+}
 void func_00128870(int param_1, undefined4 param_2)
 {
   int func_0013AC20(...);
