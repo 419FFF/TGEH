@@ -1,7 +1,7 @@
 /* 21 functions from 0x00137090 to 0x00137EE7, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
-extern "C" void* __imp__RtlInitializeCriticalSection;
+extern "C" void (__stdcall * __imp__RtlInitializeCriticalSection)(void*);
 extern "C" void (__stdcall * __imp__RtlEnterCriticalSection)(void*);
 extern "C" void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
 
@@ -79,6 +79,8 @@ void func_00137260(float a0, float a1, float a2, float a3, int *a4, int *a5)
     func_00137AB0();
 }
 
+extern "C" void __wbinvd(void);
+#pragma intrinsic(__wbinvd)
 void * func_001373A0(void)
 {
   extern undefined D_00332298;
@@ -86,8 +88,8 @@ void * func_001373A0(void)
   extern undefined D_001E8B70;
   extern int D_0033231C;
   int func_00133CF0(...);
-  undefined4 *puVar2;
   int iVar1;
+  undefined4 *puVar2;
   
   puVar2 = (undefined4 *)((undefined *)&D_00332298);
   for (iVar1 = 0x20; iVar1 != 0; iVar1 = iVar1 + -1) {
@@ -95,10 +97,10 @@ void * func_001373A0(void)
     puVar2 = puVar2 + 1;
   }
   func_00165A09((int)(((undefined *)&D_001E8B70)), (int)(0), (int)(0), (int)(D_0033231C), (int)(0x200), (int)(0x200), (int)(0), (int)(1));
+  __wbinvd();
   func_00133CF0(0x200,0x200,1,1,((undefined *)&D_00332298),D_0033231C);
   return ((undefined *)&D_00332298);
 }
-
 void func_00137400(void)
 {
  extern unsigned char D_00332711; extern int D_00332714; extern int D_003326AC;
@@ -178,15 +180,16 @@ unsigned char func_00137690(int* s) {
 }
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
-#pragma optimize("s", on)
-unsigned int func_00137870(float a,float b,float c,float d) {
- extern float D_001D66D8;
- int pixels[4];
- pixels[0]=(int)(a*D_001D66D8);
- pixels[1]=(int)(d*D_001D66D8);
- pixels[2]=(int)(b*D_001D66D8);
- pixels[3]=(int)(c*D_001D66D8);
- return (pixels[0]&255)|((pixels[1]&255)<<8)|((pixels[2]&255)<<16)|((pixels[3]&255)<<24);
+#pragma optimize("g", off)
+#pragma optimize("y", on)
+unsigned int func_00137870(float r, float g, float b, float a)
+{
+    int argb[4];
+    argb[1] = (int)(a * 255.0f);
+    argb[0] = (int)(r * 255.0f);
+    argb[2] = (int)(g * 255.0f);
+    argb[3] = (int)(b * 255.0f);
+    return (((((argb[0] & 0xff) | (argb[1] << 8)) << 8) | (argb[2] & 0xff)) << 8) | (argb[3] & 0xff);
 }
 #pragma optimize("", on)
 extern "C" void *memset(void *, int, unsigned int);
@@ -310,7 +313,7 @@ undefined4 func_00137C40(int param_1)
   return *(undefined4 *)(((undefined *)&D_00332A88) + param_1 * 4);
 }
 
-void func_00137C50(void){void __stdcall func_0014AF00(int);void func_00088F10(...);volatile unsigned int a[16];for(int i=0;i<16;i++)a[i]=0;for(int i=0;i<8;i++)a[i]=0x3f800000;a[8]=a[9]=a[10]=0x3f000000;func_0014AF00((int)a);func_00088F10(0x66);}
+void func_00137C50(void){void __stdcall func_0014AF00(float*);void func_00088F10(int);float a[17];for(int i=0;i<17;i++)a[i]=0;a[12]=0;a[13]=0;a[14]=0;a[4]=1.0f;a[5]=1.0f;a[6]=1.0f;a[7]=1.0f;a[0]=1.0f;a[1]=1.0f;a[2]=1.0f;a[3]=1.0f;a[8]=0.5f;a[9]=0.5f;a[10]=0.5f;a[16]=20.0f;func_0014AF00(a);func_00088F10(0x66);}
 
 extern "C" void *memcpy(void*,const void*,unsigned int);
 void func_00137CF0(int *p){int func_00116A90(...);int *d=(int*)func_00116A90(0x28,1,1);memcpy(d,p,36);d[9]=-1;}
@@ -360,13 +363,13 @@ extern void func_00088F10(int);
 extern void __stdcall RtlEnterCriticalSection(int *);
 extern void __stdcall RtlLeaveCriticalSection(int *);
 void func_00137E30(void) {
- int a,b,c,d;
+ unsigned int a,b,c,d;
  a=func_00131460(D_00332AAC); b=func_00131460(D_00332AB0);
  c=func_00131460(D_00332AB4); d=func_00131460(D_00332AB8);
- if((unsigned)a>255)a=255; if((unsigned)b>255)b=255;
- if((unsigned)c>255)c=255; if((unsigned)d>255)d=255;
- RtlEnterCriticalSection(&D_003326AC);
- func_00088F10((a&255)<<24 | (d&255)<<16 | (b&255)<<8 | (c&255));
- RtlLeaveCriticalSection(&D_003326AC);
+ if(a>255)a=255; if(b>255)b=255;
+ if(c>255)c=255; if(d>255)d=255;
+ __imp__RtlEnterCriticalSection(&D_003326AC);
+ func_00088F10(((((a&255)|(d<<8))<<8|(b&255))<<8)|(c&255));
+ __imp__RtlLeaveCriticalSection(&D_003326AC);
 }
 void _func_00135BA0(void) { }
