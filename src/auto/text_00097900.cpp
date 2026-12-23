@@ -111,6 +111,7 @@ inline void SetViewport(int *viewport) {
   RtlLeaveCriticalSection(&D_003326AC);
 }
 
+struct Vector2 { float x, y; };
 struct Vector3 { float x, y, z; };
 struct Viewport { int x, y, width, height; float minZ, maxZ; };
 void __stdcall func_0014B060(float *, float *);
@@ -517,6 +518,6 @@ static __forceinline void DrawShadows() {
 
 #pragma optimize("y", on)
 void _func_00097900(void) {
-#define SHAPE (3141 + (1 << 28))
+#define SHAPE (3140)
 #include "shadows_body.h"
 }
