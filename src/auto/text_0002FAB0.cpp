@@ -452,7 +452,7 @@ static __forceinline void slide_update(int param_1, int *param_2)
     extern char *D_003080FC;
     extern undefined D_003080B8;
     int func_000F9C00(...);
-    int func_000A2370(...);
+    int anim_is_playing(...);
     int func_0002D450(...);
     int func_0006D7A0(...);
     MoveQuery307D0 query;
