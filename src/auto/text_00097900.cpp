@@ -111,9 +111,9 @@ inline void SetViewport(int *viewport) {
 #pragma optimize("y", on)
 void _func_00097900(void) {
   Matrix transform;
-  Matrix view;
   Matrix temp;
   Matrix world;
+  Matrix view;
   QuadVertex2 quad2[4];
   int texture[5];
   int previous, flags;
@@ -124,7 +124,7 @@ void _func_00097900(void) {
   _func_0012F120(world.m);
   _func_001364D0(world.m);
   {
-  int target = _func_0014B4A0();
+  long target = _func_0014B4A0();
   int saved = _func_0014B4C0();
   Matrix oldModel;
   Matrix oldProjection;
@@ -152,7 +152,7 @@ void _func_00097900(void) {
   func_00088F10(147, 0);
   MatrixIdentity(transform.m);
   func_0014AED0(0,view.m);
-  MatrixInverse(temp.m,view.m);
+  func_0010F399(temp.m,&determinant,view.m);
   transform *= temp;
   memset(&temp,0,sizeof(temp));
   temp.m[12] = D_00307C98;
@@ -234,12 +234,12 @@ void _func_00097900(void) {
   }
   func_0014DF80(src);
   D_00307C80 = 0;
-  int surface2 = func_0014E340(D_00307C70,0);
+  unsigned surface2 = func_0014E340(D_00307C70,0);
   func_0014B1D0(surface2,0);
   {
   int screen[6] = {0,0,256,256,0,0x3f800000};
-  SetViewport(screen);
   Matrix oldWorld;
+  SetViewport(screen);
   func_0014AED0(0,oldWorld.m);
   func_0014AED0(6,oldModel.m);
   func_0014AED0(1,oldProjection.m);
@@ -346,8 +346,8 @@ void _func_00097900(void) {
   func_0014AED0(0,viewNow.m);
   func_0010F399(inverse.m,&determinant2,viewNow.m);
   projection *= inverse;
-  memset(&inverse,0,sizeof(inverse));
   inverse.m[12] = D_00307C9C;
+  memset(&inverse,0,sizeof(inverse));
   inverse.m[13] = D_00307C9C;
   inverse.m[0] = 1.0f/1200;
   inverse.m[9] = -inverse.m[0];
@@ -383,7 +383,7 @@ void _func_00097900(void) {
       values[67] += D_00307CA4 * values[69];
       if (values[67] < values[68]) values[67] = values[68];
     }
-    if (values[67] != 0.0f) {
+    if ((double)D_001D27B8 != (double)values[67]) {
       func_0014AED0(6,savedWorld.m);
       memcpy(&inverse,&savedWorld,sizeof(inverse));
       inverse.m[13] += values[67];
@@ -395,7 +395,7 @@ void _func_00097900(void) {
       int result = func_0011B4F0(mesh[14],D_001D723C);
       colors[1][0]=colors[1][1]=colors[2][0]=colors[2][1]=140/255.0f;
       colors[0][0]=colors[0][1]=130/255.0f;
-      if (result == 0) {
+      if (!result) {
         colors[0][2] = 210/255.0f;
         colors[1][2] = 90/255.0f;
         colors[2][2] = 90/255.0f;
@@ -428,8 +428,8 @@ void _func_00097900(void) {
         }
         colors[1][0] = 0.4f;
         colors[1][1] = 0.4f;
-        colors[2][0] = 0.4f;
         colors[2][1] = 0.4f;
+        colors[2][0] = 0.4f;
         colors[2][2] = 0.4f;
         colors[1][2] = 100/255.0f;
       }
@@ -451,7 +451,7 @@ void _func_00097900(void) {
     func_0014D320(D_00307C84);
     func_0014D520(0,colors,3);
     func_00097260(D_00307C18[j],0,0);
-    if (values[67] != 0.0f) func_0014ADB0(6,savedWorld.m);
+    if ((double)D_001D27B8 != (double)values[67]) func_0014ADB0(6,savedWorld.m);
   }
   func_0014D320(0);
   SET_RS(D_00332508, D_00159FA0, 2048, 1)
