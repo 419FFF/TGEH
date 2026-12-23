@@ -278,8 +278,9 @@ void _func_00088F10(int idx, int value);
       func_001339F0(1, 18, 2);
       func_001339F0(1, 16, 2);
       break;
-    case 22:
-      alphaStages = 3;
+          case 22:
+        if ((SKIP >> 12) == 5) break;
+        alphaStages = 3;
       func_001339F0(0, 18, 2);
       func_001339F0(0, 19, 0);
       func_001339F0(0, 16, 2);
