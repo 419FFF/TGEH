@@ -119,7 +119,6 @@ void func_0006E100(int index, char *name, char *key)
   extern undefined4 D_002F9C04;
   extern undefined4 D_002F9C00;
   int func_00116A90(int, int, int);
-  unsigned int __fastcall func_0006DF20(char *);
   undefined4 count = *((volatile undefined4 *) (&D_002F9C00));
   int func_0009C590(char *);
   undefined4 *entry = (undefined4 *) func_00116A90(0x14, 1, 1);
