@@ -15,6 +15,8 @@ extern float D_001E3B3C;
 extern float D_002F7330;
 extern float D_002F7334;
 extern void* D_00313B60;
+static int D_002F7720;
+static int D_002F7730;
 void func_00110060(void*,void*);
 void func_001105E0(void*,void*,int);
 #pragma optimize("y", on)
@@ -393,21 +395,22 @@ void func_00064EB0(int param_1)
   extern char D_001D5590;
   void func_00110060(...);
   extern char D_002F76B0;
-  int func_00110420(...);
   int func_00110480(...);
   extern int D_002F7718;
   int func_00110330(...);
+  struct Local {
+    static void reparent(int frame) { int func_00110420(...); func_00110420(**(int **)(frame + 0x2c), frame); }
+  };
   if (param_1 != 0) {
-    int a = *(int *)(param_1 + 0x2c);
+    int frame = *(int *)(param_1 + 0x2c);
     D_002F7720 = param_1;
-    int r = func_00110300(a,&D_001D5590,0x18);
-    int b = *(int *)(param_1 + 0x2c);
-    D_002F7730 = r;
-    func_00110060(b, &D_002F76B0);
-    int *c = *(int **)(D_002F7720 + 0x2c);
-    func_00110420(*(int *)c[11], c);
-    func_00110480(D_002F7718,*(int *)(D_002F7720 + 0x2c),8);
-    func_00110330(*(int *)(D_002F7720 + 0x2c),0);
+    int saved = func_00110300(frame, &D_001D5590, 0x18);
+    int frame2 = *(int *)(param_1 + 0x2c);
+    D_002F7730 = saved;
+    func_00110060(frame2, &D_002F76B0);
+    Local::reparent(*(int *)(D_002F7720 + 0x2c));
+    func_00110480(D_002F7718, *(int *)(D_002F7720 + 0x2c), 8);
+    func_00110330(*(int *)(D_002F7720 + 0x2c), 0);
   }
 }
 
