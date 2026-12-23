@@ -569,7 +569,3 @@ static __forceinline void patrol_update(int a)
         }
     }
 }
-void _func_0004A580(int a)
-{
-    patrol_update(a);
-}
