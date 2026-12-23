@@ -49,6 +49,9 @@ struct ShowE5 {
     unsigned int previous;
     char idle;
 };
+/* the frame has room for a fourth component of the points */
+struct PointE5 : Vec3E5 { float w; };
+inline void copy_vec3(Vec3E5 *to, const Vec3E5 *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 extern float D_001E461C;
@@ -93,17 +96,219 @@ void func_0007E330(float *);
 int _func_00131310(...);
 struct EntE5 { int state; int obj; int arg; float f; Vec3E5 v; float timer; float speed; float scale; };
 
-void func_000E45C0(unsigned int a, int b) {
-    volatile unsigned char *s = (volatile unsigned char *)b;
-    volatile unsigned int *state = *(volatile unsigned int **)(s + 0xcf4);
-    if (state == 0) return;
-    unsigned int n = state[2];
-    if (n == 0 || n > 15) return;
-    state[2] = n;
-    (void)a;
-}
-
 #pragma optimize("y", on)
+void func_000E45C0(int unused, ShowE5 *show)
+{
+  extern int _D_0000FFFF;
+  AnimE5 *anim;
+  if (show->event) {
+    bool started = false;
+    switch (show->event->state) {
+    case 1:
+      show->event->state = 2;
+      anim = show->event->anim0;
+      func_000A22B0(show->actor->anim, 1, anim->start, anim->end, anim->speed, 0);
+      func_00103990(show->sound, 0);
+      show->idle = 0;
+      show->timer += D_001E461C;
+      break;
+    case 2:
+      show->timer += D_001E461C;
+      if (!func_000A2370(show->actor->anim) || show->timer > 0.5f) {
+        show->timer = 0;
+        show->event->state = 3;
+      }
+      break;
+    case 3:
+      show->timer += D_001E461C;
+      if (show->timer > 0.4f) {
+        show->event->state = 4;
+        anim = show->event->anim1;
+        func_000A22B0(show->actor->anim, 1, anim->start, anim->end, anim->speed, 0);
+        func_00103990(show->sound, 0);
+        show->timer = 0;
+      }
+      break;
+    case 4:
+      if (!func_000A2370(show->actor->anim) || show->timer > 1.0f) {
+        Vec3E5 offset;
+        float *frame;
+        Vec3E5 pos;
+        MtxE5 m;
+        pos = *show->event->pos;
+        func_001100A0(show->event->pos, &frame);
+        func_0012F7A0(&pos, frame);
+        func_0012F120(&m);
+        offset = *(Vec3E5 *)show->hand->frame;
+        offset.x -= 80.0f;
+        offset.y += 140.0f;
+        offset.z -= 30.0f;
+        func_0012E650(&pos, &offset);
+        show->position = pos;
+        func_0012F890(&show->position, frame);
+        show->event->state = 5;
+        started = true;
+        anim = func_0009C7A0(show->hand, D_001DC118, 0);
+        func_000A22B0(show->hand->anim, 1, anim->start, anim->end, anim->speed, 0);
+        func_00110330(show->hand->frame, 1);
+        show->visible = 1;
+        func_0009D3E0(show->shadow);
+        show->hand->sphere.active = 0;
+      }
+      break;
+    case 5:
+      if (!func_000A2370(show->hand->anim)) {
+        func_000A1D10(show->reach, 1, 10, 11, 24.0f, 0);
+        func_00115FC0(show->reach->slots[0], 10.0f);
+        func_00115100(show->reach->state->skeleton, D_001DC0FC);
+        func_00115170(show->reach->state->skeleton, show->bone, &show->grip);
+        show->idle = 1;
+        show->event->state = 6;
+        func_000A1D10(show->swing, 1, 0, (int)&_D_0000FFFF, 24.0f, 0);
+      }
+      break;
+    case 6:
+      if (func_000A1EE0(show->swing) >= 8.0f) {
+        show->spin = 0;
+        show->event->state = 7;
+        func_00110330(show->openFrame, 0);
+        func_00110330(show->closedFrame, 1);
+      }
+      break;
+    case 7:
+      if (func_000A1EE0(show->swing) >= 19.0f) {
+        func_00110330(show->openFrame, 0);
+        func_00110330(show->closedFrame, 0);
+        show->event->state = 8;
+        func_0009D280(show->shadow);
+        func_000E3FF0(show, D_00307DF8);
+        func_000E4340(show);
+        show->thrown = 1;
+      }
+      break;
+    case 8:
+      func_000E4340(show);
+      if (!func_000A1F50(show->swing)) {
+        show->event->state = 9;
+        show->wait = 0;
+      }
+      break;
+    case 9:
+      func_000E4340(show);
+      if (++show->wait >= 10) {
+        show->event->state = 10;
+        func_000A1D10(show->reach, 1, 0, (int)&_D_0000FFFF, 24.0f, 0);
+      }
+      break;
+    case 10:
+      func_000E4340(show);
+      if (func_000A1EE0(show->reach) > 10.0f) {
+        func_0009D3E0(show->shadow);
+        func_00110330(show->openFrame, 0);
+        func_00110330(show->closedFrame, 1);
+        show->event->state = 11;
+      }
+      break;
+    case 11:
+      if (func_000A1EE0(show->reach) > 18.0f) {
+        func_00110330(show->openFrame, 1);
+        func_00110330(show->closedFrame, 0);
+        show->event->state = 12;
+      }
+      break;
+    case 12:
+      if (!func_000A1F50(show->reach)) {
+        show->event->state = 13;
+        anim = func_0009C7A0(show->hand, D_001DC118, 0);
+        func_000A22B0(show->hand->anim, 4, anim->start, anim->end, anim->speed, 0);
+      }
+      break;
+    case 13:
+      if (!func_000A2370(show->hand->anim)) {
+        show->event->state = 14;
+        show->idle = 0;
+      }
+      break;
+    case 14:
+      func_00110330(show->hand->frame, 0);
+      show->event->state = 15;
+      show->event->timer = 0;
+      func_000A22D0(show->actor->anim);
+      func_000A2350(show->actor->anim, 1.0f);
+      break;
+    case 15:
+      show->event->timer += D_001E461C;
+      if (show->event->timer > 2.0f) {
+        show->visible = 0;
+        show->event->state = 1;
+        show->event = 0;
+        show->thrown = 0;
+      }
+      break;
+    }
+    func_000E4430(show);
+    if (show->visible) {
+      Vec3E5 dir;
+      float *frame;
+      Vec3E5 pos;
+      float *targetFrame;
+      Vec3E5 target;
+      MtxE5 handMatrix, playerMatrix, m;
+      pos = show->position;
+      func_001100A0(show->event->pos, &frame);
+      func_0012F7A0(&pos, frame);
+      target = D_00307DF8->position;
+      func_001100A0((void *)D_00307DF8->frame, &targetFrame);
+      func_0012F7A0(&target, targetFrame);
+      func_0012E6D0(&dir, &target, &pos);
+      dir.y = 0;
+      func_0012EA60(&dir);
+      if (!show->thrown)
+        show->heading = func_00047510(dir.x, dir.z);
+      dir.x = 0;
+      dir.y = 0;
+      dir.z = 0;
+      func_000475E0(&m, &dir, &pos, show->heading, 0);
+      func_001105E0(show->hand->frame, &m, 0);
+      if (started)
+        func_00110000(show->hand->frame);
+      if (show->event->state >= 5 && show->event->state <= 12) {
+        bool hit = false;
+        if (func_00040110()) {
+          func_00110060(show->hand->frame, &handMatrix);
+          func_00110060(D_00307DF8->frame, &playerMatrix);
+          if ((float)fabs(handMatrix.m[14] - (playerMatrix.m[10] * 100.0f + playerMatrix.m[14])) < 100.0f)
+            hit = true;
+        }
+        SphereE5 *sphere = &show->hand->sphere;
+        if (hit) {
+          func_000120B0(sphere, 0.5f, 1, 1);
+          sphere->active = 0;
+          show->event->state = 13;
+          anim = func_0009C7A0(show->hand, D_001DC118, 0);
+          func_000A22B0(show->hand->anim, 4, anim->start, anim->end, anim->speed * 2.0f, 0);
+          func_00110060(show->hand->frame, &handMatrix);
+          func_0007E330(&handMatrix.m[12]);
+          D_003227EC++;
+          func_00103990(func_001031C0(show->hand, D_001DC108), 0);
+        }
+      }
+    }
+  } else if (show->group && D_00322490 > 50 && !D_003227C8 && D_003227EC < D_00322808 && show->group->events[0].pos) {
+    unsigned int index = (_func_00131310() & 0x7fff) % 3;
+    if (index == show->last && index == show->previous)
+      index = (index + 1) % 3;
+    if (show->group->events[index].state) {
+      show->event = &show->group->events[index];
+      show->previous = show->last;
+      show->last = index;
+    }
+    if (show->event) {
+      show->event->state = 1;
+      show->actor = show->group->actor;
+    }
+  }
+}
 char _func_000E4FD0(int unused, int *obj)
 {
  extern int _D_001E583C; int _func_00131310(...); int i; int *p;
