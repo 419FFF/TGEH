@@ -337,16 +337,29 @@ int func_000D2D40(int key)
 }
 #pragma optimize("", on)
 #pragma optimize("y", on)
-unsigned char func_000D2D70(void* p,int a,int b) {
- extern float _D_001D27B8,_D_001D27B0;
- *(char*)((char*)p+0xe0)=1;
- if (!*(char*)((char*)p+a*8+0xe4)) {
-   if (!*(char*)((char*)p+b*8+0xe4)) return 0;
-   a=b;
- }
- if (*(float*)((char*)p+a*8+0xe8) > _D_001D27B8) { *(float*)((char*)p+a*8+0xe8)-=_D_001D27B0; return 0; }
- *(char*)((char*)p+a*8+0xe4)=0;
- return 1;
+unsigned char func_000D2D70(char *p, int a, int b)
+{
+    extern float _D_001D27B8, _D_001D27B0;
+    struct Slot { char on; float time; };
+    struct Fader { char pad[0xe0]; char active; Slot slot[1]; };
+    Fader *f = (Fader *)p;
+    f->active = 1;
+    if (f->slot[a].on) {
+        if (f->slot[a].time > _D_001D27B8) {
+            f->slot[a].time -= _D_001D27B0;
+        } else {
+            f->slot[a].on = 0;
+            return 1;
+        }
+    } else if (f->slot[b].on) {
+        if (f->slot[b].time > _D_001D27B8) {
+            f->slot[b].time -= _D_001D27B0;
+        } else {
+            f->slot[b].on = 0;
+            return 1;
+        }
+    }
+    return 0;
 }
 
 char _func_000D2DF0(int *pos, int *dst)
