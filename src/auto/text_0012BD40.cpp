@@ -277,8 +277,9 @@ static __forceinline void PlayRow(XmModule *mod)
   void func_001271F0(XmModule *, int);
   void func_0012BCF0(XmChannel *);
   void func_0012B800(XmChannel *, XmInstrument *);
-  void func_0012BD40(char *, int, char *);
-  XmNote empty;
+      void func_0012BD40(char *, int, char *);
+    /* BD40's second argument is the sample, not the channel's index */
+    XmNote empty;
   char jumped;
   XmPattern *pattern;
   int i;
@@ -625,6 +626,7 @@ void func_0012BF00(char *p)
   void func_0012BCF0(char *);
   void func_0012B800(char *, char *);
   void func_0012BD40(char *, int, char *);
+  int new_var7;
   unsigned char empty[6];
   char jumped;
   char *pat;
@@ -706,8 +708,8 @@ void func_0012BF00(char *p)
         *((char **) (ch + 4)) = smp;
       }
     }
-    save8 = *((int *) (ch + 8));
     savec = *((int *) (ch + 0xc));
+    save8 = *((int *) (ch + 8));
     save10 = *((int *) (ch + 0x10));
     if ((ch[0x68] == 7) && (note[4] != 7))
     {
@@ -732,7 +734,8 @@ void func_0012BF00(char *p)
         int ft = smp[0x2d];
         int base = D_001E7EA8[n];
         int d;
-        if ((ft < 0) && (n != 0))
+        new_var7 = ft;
+        if ((new_var7 < 0) && (n != 0))
         {
           d = base - D_001E7EA8[n - new_var];
         }
@@ -740,7 +743,8 @@ void func_0012BF00(char *p)
         {
           d = D_001E7EAC[n] - base;
         }
-        per = base + ((d * ft) / 128);
+        ch[2] |= 3;
+        per = base + ((d * new_var7) / 128);
       }
       *((int *) (ch + 0x64)) = per;
       if (!porta)
@@ -748,7 +752,6 @@ void func_0012BF00(char *p)
         *((int *) (ch + 8)) = per;
         ch[2] = 8;
       }
-      ch[2] |= 3;
       *((int *) (ch + 0x18)) = 0;
     }
     if (note[2] != 0)
@@ -977,8 +980,7 @@ void func_0012BF00(char *p)
           break;
 
         case 8:
-          *((short *) (ch + 0xb2)) = lo << 4;
-          *((int *) (ch + 0x10)) = lo << 4;
+          *((int *) (ch + 0x10)) = (*((short *) (ch + 0xb2)) = lo << 4);
           ch[2] |= 4;
           break;
 
@@ -1022,8 +1024,8 @@ void func_0012BF00(char *p)
       }
 
         break;
+        new_var6 = p;
 
-      new_var6 = p;
       case 15:
         if (param < 0x20)
       {
@@ -1098,6 +1100,9 @@ void func_0012BF00(char *p)
         dummy_label_905552:
         ;
 
+        ;
+        ;
+        ;
         ;
         ;
         ;
