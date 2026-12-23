@@ -115,6 +115,7 @@ static __declspec(noinline) float func_0004A210(Patrol *s, float *out)
 }
 
 /* Starts a jump or a walk towards the player; false when the player is in reach already. */
+#define func_0004A2A0(actor, s) func_0004A2A0(s, actor)
 static __declspec(noinline) bool func_0004A2A0(int actor, Patrol *s)
 {
     bool func_00011D20(int);
