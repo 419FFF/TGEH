@@ -171,9 +171,9 @@ void _func_0004DCE0(char *p)
   }
   case 2:
   {
-    DropVec4 up;
-    DropMatrix swing;
     DropVec4 offset;
+    DropMatrix swing;
+    DropVec4 up;
     float r;
     *(float *)(q + 0x2fc) += D_001E461C * 250.0f;
     if (*(float *)(q + 0x2fc) > *(float *)(q + 0x2f8))
@@ -258,10 +258,10 @@ void _func_0004DCE0(char *p)
         *(float *)(q + 0x2b0) = 0.0f;
         func_00110060(*(int *)(p + 0x2c), &m);
         tris.count = func_00069540(&m.row[3], 500.0f, &tris, func_000F8F40(**(int **)(*(int *)(p + 0x2c) + 0x2c)));
-        from.x = m.row[3].x;
-        from.y = *(float *)(q + 0x30c) - 50.0f;
         to.x = m.row[3].x;
         to.y = m.row[3].y;
+        from.x = m.row[3].x;
+        from.y = *(float *)(q + 0x30c) - 50.0f;
         from.z = to.z = m.row[3].z;
         from.w = to.w = m.row[3].w;
         func_00069E60(&to, &from, &tris, &hit, 0);
@@ -292,17 +292,29 @@ void _func_0004DCE0(char *p)
   {
     unsigned char *c;
     func_00110060(*(int *)(p + 0x2c), &m);
-    MOVE_VEC3(q + 0x148, &m.row[1]);
-    *(int *)q = 5;
+    {
+      int x = ((int *)&m.row[1])[0], y = ((int *)&m.row[1])[1], z = ((int *)&m.row[1])[2];
+      *(int *)q = 5;
+      *(int *)(q + 0x148) = x;
+      *(int *)(q + 0x14c) = y;
+      *(int *)(q + 0x150) = z;
+    }
     *(float *)(q + 0x15c) = _func_00047510(m.row[2].x, m.row[2].z);
     COPY_VEC3(&v, p + 0xe8);
     func_0012F7A0(&v, &m);
-    MOVE_VEC3(q + 0x13c, &v);
+    {
+      int x = ((int *)&v)[0], y = ((int *)&v)[1];
+      *(float *)(q + 0x144) = v.z;
+      *(int *)(q + 0x13c) = x;
+      *(int *)(q + 0x140) = y;
+    }
     *(int *)(q + 4) = 2;
     _func_00056D50(p, (int *)(q + 4));
     _func_00106410(*(char **)(q + 0x258), &v.x, cell);
     char *g = *(char **)(q + 0x258);
-    c = (unsigned char *)(*(int *)(g + 0xc4) + (*(int *)(g + 0x68) * cell[1] + cell[0]));
+    int index = *(int *)(g + 0x68) * cell[1];
+    index += cell[0];
+    c = *(unsigned char **)(g + 0xc4) + index;
     if ((*c & 3) != 3)
       *c = *c != 0x20 ? 7 : 3;
     *(float *)(p + 0x184) = 1.0f;
