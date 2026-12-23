@@ -436,9 +436,8 @@ void _func_0004A580(int a)
                     s->angle = s->homeAngle;
                 }
             } else {
-                __declspec(align(16)) float m[16];
-                func_00110060(IN(a, 0x2c), m);
-                func_000124E0(a, m, *(int *)s->unk28[1], 15.0f);
+                func_00110060(IN(a, 0x2c), m2);
+                func_000124E0(a, m2, *(int *)s->unk28[1], 15.0f);
             }
         }
         break;
