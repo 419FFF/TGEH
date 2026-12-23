@@ -833,7 +833,8 @@
   ],
   "src/auto/text_001427DE.cpp": [
     "/O1",
-    "/Ob1"
+    "/Ob1",
+    "-/arch:SSE"
   ],
   "src/auto/text_00143780.cpp": [
     "/O1"
