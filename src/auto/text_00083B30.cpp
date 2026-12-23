@@ -199,25 +199,22 @@ extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 void func_00084090(int id, unsigned int a, unsigned int b, unsigned int c, unsigned int d)
 {
-  struct Color { unsigned int r, g, b, a; };
-  struct Surface { unsigned int ambient; float specular, diffuse; };
-  struct Material { int texture; Color color; int pipeline; Surface surface; };
+  struct Material { int texture; int r, g, b, a; int pipeline; int ambient; float specular, diffuse; };
   extern int D_002FBBE8[];
   int func_0011F8D0(int, void *);
   int obj = D_002FBBE8[id * 5];
   if (obj != 0)
   {
     Material m;
-    memset(&m, 0, 20);
-    memset(&m.pipeline, 0, 16);
+    memset(&m, 0, sizeof(m));
     m.texture = 0;
     m.pipeline = 0;
-    m.surface.ambient = d;
-    m.surface.specular = 0.0f;
-    m.surface.diffuse = 0.0f;
-    m.color.r = a;
-    m.color.g = b;
-    m.color.b = c;
+    m.ambient = d;
+    m.specular = 0.0f;
+    m.diffuse = 0.0f;
+    m.r = a;
+    m.g = b;
+    m.b = c;
     func_0011F8D0(obj, (void *)&m);
   }
 }
