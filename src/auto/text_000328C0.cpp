@@ -121,6 +121,8 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
     query.radius = 30.0f;
     func_0006D7A0(object, self->mtx, &query);
     unsigned int flags;
+#define CUT(k) if (((N >> 12) & 15) == (k)) return
+    CUT(1);
 #define FLAGS (BIT(0) ? flags : query.flags)
     flags = query.flags;
     if ((FLAGS & 0x10) && self->vel.y < 0.0f && object->height * 1.5f < query.ground) {
