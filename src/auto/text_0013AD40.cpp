@@ -92,8 +92,10 @@ void _func_0013AE30(void)
       _func_001AF9D9(*(int *)(it + 0x88), &st);
       _func_0013AF70(_D_00334C98);
       if ((st & 1) == 0) {
-        if (*(volatile int *)(it + 0x24)) {}
-        _func_0013AB30(it);
+        if (*(int *)(it + 0x24))
+          _func_0013AB30(it);
+        else
+          _func_0013AB30(it);
       } else {
         _func_0013A960(it);
       }
