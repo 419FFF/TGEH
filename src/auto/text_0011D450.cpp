@@ -99,8 +99,8 @@ static __forceinline void VecScale(ParticleVec *v, float s)
 /* Scales a vector so that its largest component is 1. */
 static __forceinline float ScaleToLargest(ParticleVec *v)
 {
-  ParticleVec a;
   float s;
+  ParticleVec a;
   a.x = v->x > 0.0f ? v->x : -v->x;
   a.y = v->y > 0.0f ? v->y : -v->y;
   a.z = v->z > 0.0f ? v->z : -v->z;
