@@ -381,13 +381,14 @@ static __forceinline void DrawShadows() {
   func_001339F0(1, 21, 259);
   MatrixIdentity(projection.m);
   func_0014AED0(0, viewNow.m);
-  MatrixInverse(inverse.m, viewNow.m);
+  if (V(5)) func_0010F399(inverse.m, &determinant2, viewNow.m);
+  else MatrixInverse(inverse.m, viewNow.m);
   projection *= inverse;
   memset(&inverse, 0, sizeof(inverse));
   inverse.m[12] = D_00307C9C;
   inverse.m[13] = D_00307C9C;
   inverse.m[0] = 1.0f / 600.0f;
-  inverse.m[9] = -1.0f / 600.0f;
+  inverse.m[9] = V(10) ? -inverse.m[0] : -1.0f / 600.0f;
   inverse.m[14] = 1.0f;
   inverse.m[15] = 1.0f;
   projection *= inverse;
