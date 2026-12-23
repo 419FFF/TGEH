@@ -33,6 +33,9 @@ static inline void FillBuffer(void *buffer, void *src, unsigned int count, unsig
   void *dst = func_0014E420(buffer, 0);
   memcpy(dst, src, count * stride);
 }
+/* busy flag of the file code */
+static volatile int D_00331B70;
+
 struct C_001321C0 {
     int func_001321C0(void);
 };
