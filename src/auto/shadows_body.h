@@ -791,10 +791,37 @@
 #endif
     }
     float colors[3][4];
-#if B(3)
-#define COLOR(i, r, g, b) colors[i][0] = r; colors[i][1] = g; colors[i][2] = b;
+#define RGB(i, r, g, b) colors[i][0] = r; colors[i][1] = g; colors[i][2] = b;
+#define BRG(i, r, g, b) colors[i][2] = b; colors[i][0] = r; colors[i][1] = g;
+#if B(17)
+#define COLOR_A RGB
 #else
-#define COLOR(i, r, g, b) colors[i][2] = b; colors[i][0] = r; colors[i][1] = g;
+#define COLOR_A BRG
+#endif
+#if B(18)
+#define COLOR_B RGB
+#else
+#define COLOR_B BRG
+#endif
+#if B(19)
+#define COLOR_C RGB
+#else
+#define COLOR_C BRG
+#endif
+#if B(20)
+#define COLOR_D RGB
+#else
+#define COLOR_D BRG
+#endif
+#if B(21)
+#define COLOR_E RGB
+#else
+#define COLOR_E BRG
+#endif
+#if B(22)
+#define COLOR_F RGB
+#else
+#define COLOR_F BRG
 #endif
     switch (D_00313B54) {
     case 4: {
