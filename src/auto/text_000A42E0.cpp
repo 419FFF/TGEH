@@ -802,7 +802,6 @@ void _func_000A42E0(int param_1) {
         func_000A26C0(&hud_clock.item.x);
         HUD_DRAW(hud_clock.item, hud_clock.item.x - hud_clock.offset)
     }
-    if (CUT(4)) return;
     if (_D_003080AC != 2) {
         if (hud_text.shown) {
             func_000A30A0(hud_text.text, hud_text.value);
