@@ -357,13 +357,14 @@ void func_0010FF70(int p, unsigned int *data)
 void func_00110000(int p)
 {
  struct M { int m[16]; };
+ struct G { int h[6]; int cur; int pad; struct M m[2]; };
  void func_0010F930(int);
  if(p) {
-   int d=*(int *)(p+0x2c);
-   int s;
-   if(d) { s=d+*(int *)(d+0x18)*64+32; d=d+96-*(int *)(d+0x18)*64; }
-   else { int n=*(unsigned char *)(p+0x23); s=p+(n+1)*64; d=p+(2-n)*64; }
-   *(struct M *)d=*(struct M *)s;
+   struct G *g=*(struct G **)(p+0x2c);
+   struct M *s, *d;
+   if(g) { s=&g->m[g->cur]; d=&g->m[1-g->cur]; }
+   else { int n=*(unsigned char *)(p+0x23); s=(struct M *)p+(n+1); d=(struct M *)p+(2-n); }
+   *d=*s;
    *(unsigned short *)(p+0x20)|=2; func_0010F930(p);
  }
 }
