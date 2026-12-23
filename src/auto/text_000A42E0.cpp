@@ -537,45 +537,24 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
         _func_0011E4A0(0,0,640.0f,480.0f,0,0,f,1.0f);
         func_0014E4A0(0,0,3,0,1.0f,0);
     }
-    if (param_1 == 1 && HUD_IDLE3 && !_func_000A6690()) {
+    if ((param_1 == 1 && HUD_IDLE && !_func_000A6690()) || _D_003080AC == 3) {
         _func_000688D0();
         return;
     }
-    if (OPT(12)) state = TS;
-    if (_D_003080AC == 3) {
-        _func_000688D0();
-        return;
-    }
-    if (OPT(12) == 2) {
-#define TS2 trips.state = state
-        switch (state) {
-        case 1:
-            if (_D_00311680==0 && pieces.complete==0) {
-                HUD_STAY(TS2, trips.time)
-            }
-            break;
-        case 2:
-            HUD_SLIDE_IN(TS2, trips.slide, trips.offset, _D_001D75FC, trips.time = 10;)
-            break;
-        case 3:
-            HUD_SLIDE_OUT(TS2, trips.slide, trips.offset, _D_001D75FC, trips.offset = -400;)
-            break;
-        }
-    } else
-    switch (OPT(12) ? state : TS) {
+    switch (trips.state) {
     case 1:
         if (_D_00311680==0 && pieces.complete==0) {
-            HUD_STAY(TS, trips.time)
+            HUD_STAY(trips.state, trips.time)
         }
         break;
     case 2:
-        HUD_SLIDE_IN(TS, trips.slide, trips.offset, _D_001D75FC, trips.time = 10;)
+        PANEL_IN(trips, _D_001D75FC, trips.time = 10;)
         break;
     case 3:
-        HUD_SLIDE_OUT(TS, trips.slide, trips.offset, _D_001D75FC, trips.offset = -400;)
+        PANEL_OUT(trips, _D_001D75FC, -400)
         break;
     }
-    if (OPT(12) == 2 ? state : TS) {
+    if (trips.state) {
         unsigned remaining = _D_0031151C;
         for (unsigned i = 0; i < sizeof(trips.items) / sizeof(trips.items[0]); ++i) {
             if (remaining >= 3) {
