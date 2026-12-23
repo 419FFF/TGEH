@@ -577,6 +577,11 @@ static __forceinline void PlayRow(XmModule *mod)
   }
 }
 
+void func_0012BF00(XmModule *mod)
+{
+  PlayRow(mod);
+}
+
 static void oldPlayRow(char *p)
 {
   extern char D_003319A0;
