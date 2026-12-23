@@ -203,28 +203,23 @@ int func_0013E140(unsigned int key, unsigned char flags)
 
 unsigned char func_0013E270(unsigned int *a0) { return ((*a0 & 0x60000) == 0); }
 
-void func_0013E290(unsigned int *param_1)
+int func_0013E290(RenderKey *key)
 {
-  int func_0013DF30(...);
-  int func_0013E140(...);
-  unsigned int *p = param_1;
-  unsigned int flags;
-  S_0013E290 result;
+  int func_0013E140(unsigned int, S_0013E290);
+  unsigned int shader = func_0013DF30(key);
+  unsigned int flags = key->flags;
+  S_0013E290 vertex;
 
-  func_0013DF30();
-  flags = *p;
-  result.b = 0;
-  if ((flags & 0x40000) != 0) {
-    result.b = 1;
-    if ((flags & 1) != 0) result.b |= 2;
-    if ((flags & 2) != 0) result.b |= 4;
-    if ((flags & 4) != 0) result.b |= 8;
-    if ((flags & 8) != 0) result.b |= 0x10;
-    if ((flags & 0x10) != 0) result.b |= 0x20;
-    if ((flags & 0x100000) != 0) result.b |= 0x40;
-    if ((flags & 0x20000) != 0) result.b |= 0x80;
-  }
-  func_0013E140(result);
+  vertex.b = 0;
+  if (flags & 0x40000) vertex.b = 1;
+  if (flags & 1) vertex.b |= 2;
+  if (flags & 2) vertex.b |= 4;
+  if (flags & 4) vertex.b |= 8;
+  if (flags & 8) vertex.b |= 0x10;
+  if (flags & 0x10) vertex.b |= 0x20;
+  if (flags & 0x100000) vertex.b |= 0x40;
+  if (flags & 0x20000) vertex.b |= 0x80;
+  return func_0013E140(shader, vertex);
 }
 
 void func_0013E310(void)
