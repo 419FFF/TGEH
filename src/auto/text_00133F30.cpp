@@ -38,6 +38,7 @@ void _func_00088F10(int idx, int value);
     } else (void)0
 
 
+#pragma optimize("gty", on)
 void _func_00133F30(S_00133F30 *p)
 {
   volatile unsigned int n;
