@@ -219,9 +219,8 @@ void _func_000A42E0(int param_1) {
                 func_000A2620(entry);
                 fov = HUD_FOV;
             } else {
-                float *mtx = entry+8;
                 entry[24] = D_00311710[0];
-                func_0012FE20(mtx,0,mtx[16]*6.28318023681640625f,0);
+                hud_spin(entry+8);
                 fov = HUD_FOV_SMALL;
             }
             if (D_003119C0[0] == 34 && D_003119DC[i] <= 0) continue;
