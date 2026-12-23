@@ -3,7 +3,7 @@
 void _func_0001E7F0(int); void _func_0001E890(int);
 
 #pragma optimize("y", on)
-void __cdecl _func_0001E7F0(int p)
+static __declspec(noinline) void func_0001E7F0(int p, int arm)
 {
   extern char _D_001D31B8[];
   extern int __cdecl _func_00115100(int, int);
@@ -14,38 +14,35 @@ void __cdecl _func_0001E7F0(int p)
   extern void __cdecl _func_001105E0(int, void *, int);
   __declspec(align(16)) float a[16];
   __declspec(align(16)) float b[16];
-  int *s = *((int **) (p + 0x110));
-  if (s[0x288 / 4] == (-1))
-  {
-    s[0x288 / 4] = _func_00115100(*((int *) ((*((int *) (s[0x264 / 4] + 0x18))) + 0x34)), (int) _D_001D31B8);
-  }
-  _func_00115170(*((int *) ((*((int *) (s[0x264 / 4] + 0x18))) + 0x34)), s[0x288 / 4], a);
-  _func_00110060(*((int *) (p + 0x2c)), b);
+  int *s = *(int **)(p + 0x110);
+  if (s[0x288 / 4] == -1)
+    s[0x288 / 4] = _func_00115100(*(int *)(*(int *)(s[0x264 / 4] + 0x18) + 0x34), (int)_D_001D31B8);
+  _func_00115170(*(int *)(*(int *)(s[0x264 / 4] + 0x18) + 0x34), s[0x288 / 4], a);
+  _func_00110060(*(int *)(p + 0x2c), b);
   _func_0012F2E0(a, b);
   _func_00130590(a);
-  _func_001105E0(*((int *) (p + 0x2c)), a, 0);
+  _func_001105E0(*(int *)(arm + 0x2c), a, 0);
 }
 #pragma optimize("", on)
-void __cdecl _func_0001E890(int p)
+static __declspec(noinline) void func_0001E890(int p, int arm)
 {
-    extern char _D_001D31B8[];
-    extern int __cdecl _func_00115100(int, int);
-    extern void __cdecl _func_00115170(int, int, void *);
-    extern void __cdecl _func_00110060(int, void *);
-    extern void __cdecl _func_0012F2E0(void *, void *);
-    extern void __cdecl _func_00130590(void *);
-    extern void __cdecl _func_001105E0(int, void *, int);
-    __declspec(align(16)) unsigned char a[48];
-    unsigned char b[48];
-    unsigned char c[48];
-    int *s = *(int **)(p + 0x110);
-    if (s[0x288 / 4] == -1)
-        s[0x288 / 4] = _func_00115100(*(int *)(*(int *)(s[0x260 / 4] + 0x18) + 0x34), (int)_D_001D31B8);
-    _func_00115170(*(int *)(*(int *)(s[0x260 / 4] + 0x18) + 0x34), s[0x288 / 4], a);
-    _func_00110060(*(int *)(p + 0x2c), b);
-    _func_0012F2E0(a, b);
-    _func_00130590(a);
-    _func_001105E0(*(int *)(p + 0x2c), c, 0);
+  extern char _D_001D31B8[];
+  extern int __cdecl _func_00115100(int, int);
+  extern void __cdecl _func_00115170(int, int, void *);
+  extern void __cdecl _func_00110060(int, void *);
+  extern void __cdecl _func_0012F2E0(void *, void *);
+  extern void __cdecl _func_00130590(void *);
+  extern void __cdecl _func_001105E0(int, void *, int);
+  __declspec(align(16)) float a[16];
+  __declspec(align(16)) float b[16];
+  int *s = *(int **)(p + 0x110);
+  if (s[0x288 / 4] == -1)
+    s[0x288 / 4] = _func_00115100(*(int *)(*(int *)(s[0x260 / 4] + 0x18) + 0x34), (int)_D_001D31B8);
+  _func_00115170(*(int *)(*(int *)(s[0x260 / 4] + 0x18) + 0x34), s[0x288 / 4], a);
+  _func_00110060(*(int *)(p + 0x2c), b);
+  _func_0012F2E0(a, b);
+  _func_00130590(a);
+  _func_001105E0(*(int *)(arm + 0x2c), a, 0);
 }
 int _func_00115100(int, void *); void _func_001100A0(int, int *); void vec3_sub(float *, int, int); float _func_0012E9D0(float *);
 void _func_0004F290(int); float _func_000A1EE0(int); int _func_0013E3F4(void); void _func_000A1D10(int, int, int, int, float, float); void _func_000A1F10(int, float);
@@ -152,44 +149,39 @@ extern float D_001D29DC;
 void func_0001EAC0(int p)
 {
     int *s;
-    int st;
-    int b;
-    int a;
-    float d[3];
-    float t;
-    float r;
     int o;
     int *v;
+    float r;
     float f;
-    float q;
+    float d[3];
     __declspec(align(16)) float m[16];
 
     s = *(int **)(p + 0x110);
     if (s[0xa1] == -1)
         s[0xa1] = _func_00115100(*(int *)(p + 0x98), D_001D2CA0);
-    st = s[0];
-    if (st != 4 && st != 5 && st != 6 && st != 7 && st != 8 &&
-        (st != 0 || (s[0x28] != 0x37 && s[0x28] != 0x38 && s[0x28] != 0x81 && s[0x28] != 0x82 && s[0x28] != 0x83))) {
+    if (s[0] != 4 && s[0] != 5 && s[0] != 6 && s[0] != 7 && s[0] != 8 &&
+        (s[0] != 0 || (s[0x28] != 0x37 && s[0x28] != 0x38 && s[0x28] != 0x81 && s[0x28] != 0x82 && s[0x28] != 0x83))) {
+        int a, b;
         _func_001100A0(*(int *)(p + 0x2c), &a);
         _func_001100A0(*(int *)(g_player + 0x2c), &b);
         vec3_sub(d, a + 0x30, b + 0x30);
         if (s[0] == 1 || s[0] == 2) {
-            t = _func_000A1EE0(s[0x97]);
+            f = _func_000A1EE0(s[0x97]);
             r = *(float *)&s[0x1f] * 7.0f;
-            if (r * r < _func_0012E9D0(d)) {
-                _func_000A1D10(s[0x97], 1, (int)t, 0xFFFF, 24.0f, 0.0f);
-                _func_000A1F10(s[0x97], t);
+            if (_func_0012E9D0(d) > r * r) {
+                _func_000A1D10(s[0x97], 1, (int)f, 0xFFFF, 24.0f, 0.0f);
+                _func_000A1F10(s[0x97], f);
                 s[0] = 3;
             }
         } else {
             r = *(float *)&s[0x1f] * 6.0f;
-            if (r * r >= _func_0012E9D0(d)) {
+            if (_func_0012E9D0(d) <= r * r) {
                 _func_0004F290(p);
                 s[0] = 1;
             }
         }
     }
-    switch (s[0]) {
+    switch (*(unsigned int *)s) {
     case 4:
         _func_000A1D10(s[0x9a], 2, 0, 0xFFFF, 24.0f, 0.2f);
         s[0xa0] = 0;
@@ -237,7 +229,7 @@ void func_0001EAC0(int p)
         if (*(int *)(p + 0x178) != 8)
             *(char *)(p + 0x174) = 0;
         if (*(short *)(*(int *)(s[0x97] + 0x18) + 0x2a) == 1) {
-            t = _func_000A1EE0(s[0x97]);
+            float t = _func_000A1EE0(s[0x97]);
             if (t > 10.0f) {
                 _func_000A1D10(s[0x97], 2, 10, 0x13, 24.0f, 0.0f);
                 _func_000A1F10(s[0x97], t);
@@ -283,10 +275,15 @@ void func_0001EAC0(int p)
                 s[1] = 1;
             }
             s[0x28] = 0x38;
+            if (*(char *)(p + 0x174)) {
+                if (*(int *)(p + 0x178) != 8)
+                    *(char *)(p + 0x174) = 0;
+                func_0001E930(p, s);
+            }
             break;
-        case 0x38:
+        case 0x38: {
             f = angle_to_player(p);
-            q = _func_00012070(*(float *)&s[0x58], f);
+            float q = _func_00012070(*(float *)&s[0x58], f);
             if (q > 0.1f)
                 *(float *)&s[0x58] += 0.1f;
             else if (q < -0.1f)
@@ -296,7 +293,7 @@ void func_0001EAC0(int p)
             switch (s[1]) {
             case 1:
                 if (_func_000A1EE0(s[0x99]) >= 11.0f) {
-                    _func_0001E7F0(s[0x9f]);
+                    func_0001E7F0(p, s[0x9f]);
                     _func_00110330(*(int *)(s[0x9f] + 0x2c), 1);
                     _func_00110000(*(int *)(s[0x9f] + 0x2c));
                     _func_000F8FA0(s[0x9f]);
@@ -305,19 +302,21 @@ void func_0001EAC0(int p)
                 }
                 break;
             case 2:
-                t = _func_000A1EE0(s[0x99]);
-                _func_0001E7F0(s[0x9f]);
-                if (t >= 31.5f) {
+                r = _func_000A1EE0(s[0x99]);
+                func_0001E7F0(p, s[0x9f]);
+                if (r >= 31.5f) {
                     _func_00014DB0(s[0x9f]);
                     s[1] = 3;
                 }
                 break;
             case 3:
-                o = s[0x99];
-                goto wait;
+                o = _func_000A1F50(s[0x99]);
+                if (o == 0)
+                    s[1] = o;
+                break;
             case 4:
                 if (_func_000A1EE0(s[0x98]) >= 11.0f) {
-                    _func_0001E890(s[0x9e]);
+                    func_0001E890(p, s[0x9e]);
                     _func_00110330(*(int *)(s[0x9e] + 0x2c), 1);
                     _func_00110000(*(int *)(s[0x9e] + 0x2c));
                     _func_000F8FA0(s[0x9e]);
@@ -326,17 +325,15 @@ void func_0001EAC0(int p)
                 }
                 break;
             case 5:
-                t = _func_000A1EE0(s[0x98]);
-                _func_0001E890(s[0x9e]);
-                if (t >= 31.5f) {
+                r = _func_000A1EE0(s[0x98]);
+                func_0001E890(p, s[0x9e]);
+                if (r >= 31.5f) {
                     _func_00014DB0(s[0x9e]);
                     s[1] = 6;
                 }
                 break;
             case 6:
-                o = s[0x98];
-            wait:
-                o = _func_000A1F50(o);
+                o = _func_000A1F50(s[0x98]);
                 if (o == 0)
                     s[1] = o;
                 break;
@@ -346,11 +343,12 @@ void func_0001EAC0(int p)
                     _func_0004F290(p);
                     s[0] = 4;
                 } else {
-                    _func_001100A0(*(int *)(p + 0x2c), &b);
-                    _func_001100A0(*(int *)(g_player + 0x2c), &a);
-                    vec3_sub(d, b + 0x30, a + 0x30);
+                    int a, b;
+                    _func_001100A0(*(int *)(p + 0x2c), &a);
+                    _func_001100A0(*(int *)(g_player + 0x2c), &b);
+                    vec3_sub(d, a + 0x30, b + 0x30);
                     r = *(float *)&s[0x1f] * 6.0f;
-                    if (r * r >= _func_0012E9D0(d)) {
+                    if (_func_0012E9D0(d) <= r * r) {
                         _func_0004F290(p);
                         s[0] = 1;
                         goto draw;
@@ -369,27 +367,23 @@ void func_0001EAC0(int p)
                     *(char *)(p + 0x174) = 0;
                 func_0001E930(p, s);
             }
-            goto done;
+            break;
+        }
         default:
             _func_00056C00(p, s + 2);
-            goto done;
-        }
-        if (*(char *)(p + 0x174)) {
-            if (*(int *)(p + 0x178) != 8)
-                *(char *)(p + 0x174) = 0;
-            func_0001E930(p, s);
+            break;
         }
         break;
     }
-done:
     if (s[0] == 0)
         return;
 draw:
     _func_0012F120(m);
     d[0] = *(float *)(p + 0xe8);
-    d[1] = 0.0f;
+    int heading = s[0x58];
     d[2] = *(float *)(p + 0xf0);
-    _func_000475E0(m, (int *)d, s + 0x50, s[0x58], s + 0x53);
+    d[1] = 0.0f;
+    _func_000475E0(m, (int *)d, s + 0x50, heading, s + 0x53);
     _func_0004F0F0(p, m, s + 2);
     _func_001105E0(*(int *)(p + 0x2c), m, 1);
     if (*(char *)(p + 0x174)) {
