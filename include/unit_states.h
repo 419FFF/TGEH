@@ -860,11 +860,12 @@
         CLOSE_UNIT(obj, r, t, 0x1f4)
         break;
     }
-    case 0xcb: {
-        unsigned int t;
-        Obj_000B0F10* obj;
-        int r;
-        int out;
+          case 0xcb: {
+          unsigned int t;
+          Obj_000B0F10* obj;
+          int r;
+          int pair[2];
+          int& out = pair[0];
         void* buf;
         int flag;
         Obj_0011BF40* res;
