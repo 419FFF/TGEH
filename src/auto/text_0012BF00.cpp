@@ -426,6 +426,16 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
             chan->basePeriod = 0x1e00 - (chan->realNote << 6) + -(smp->finetune / 2);
           else if (P == 47)
             chan->basePeriod = 0x1e00 - (chan->realNote << 6) + smp->finetune / -2;
+          else if (P == 49)
+            chan->basePeriod = XmFromMiddle(-(chan->realNote * 64) - smp->finetune / 2);
+          else if (P == 50)
+            chan->basePeriod = XmLinear2(chan->realNote, smp->finetune, 0x1e00);
+          else if (P == 51)
+            chan->basePeriod = XmLinear3(chan->realNote, smp->finetune, 64);
+          else if (P == 52)
+            chan->basePeriod = XmLinear4(chan->realNote, smp->finetune);
+          else if (P == 53)
+            chan->basePeriod = XmLinear5(chan->realNote * 64, smp->finetune / 2);
           else if (P == 17)
             chan->basePeriod = (int) &((XmRowList *) 0x1e00)[-chan->realNote * 8 - smp->finetune / 16];
         }
