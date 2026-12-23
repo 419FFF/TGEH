@@ -300,10 +300,11 @@ static __forceinline void patrol_update(int a, const int skip = 0)
                     func_00049ED0(s->start, &s->t, target, f);
                 s->pos[0] = target[0];
                 s->pos[2] = target[2];
-                s->unk9C += s->unk9C;
-                f = *s->speed * 1.5f;
-                if (s->unk9C > f)
-                    s->unk9C = f;
+                float limit;
+                s->unk9C *= 2.0f;
+                limit = *s->speed * 1.5f;
+                if (s->unk9C > limit)
+                    s->unk9C = limit;
             } else {
                 s->unk9C *= 0.5f;
                 if (s->unk9C < 40.0f)
