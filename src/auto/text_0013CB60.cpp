@@ -437,7 +437,7 @@ void func_0013D7B0(int param_1, int param_2)
     memset(set, 0, sizeof(set));
     for (i = 0; i < triCount; i++)
     {
-      if (!used[i] && func_0013D400(indices, i, set, skin->tris, 0x30))
+      if (!used[i] && FITS(indices, i, set, skin->tris, 0x30))
       {
         order[count] = i;
         count++;
