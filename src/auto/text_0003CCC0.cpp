@@ -21,11 +21,11 @@ struct Vec3_3CCC0 {
 static inline void set_path(char *s, Vec3_3CCC0 from, Vec3_3CCC0 to, float rate)
 {
   Vec3_3CCC0 *path = (Vec3_3CCC0 *)(s + 0x134);
-  *(float *)(s + 0x1e0) = 0.0f;
-  *(float *)(s + 0x1e4) = rate;
+  ((float *)path)[0x2b] = 0.0f;
+  ((float *)path)[0x2c] = rate;
   path[0] = from;
   path[1] = to;
-  s[0x1ae] = 0;
+  ((char *)path)[0x7a] = 0;
 }
 /* The path a state follows (its +0x134), worked on through a pointer of its own. */
 struct Path_3CCC0
