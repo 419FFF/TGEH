@@ -277,7 +277,6 @@ void _func_001396C0(int obj, int k)
 {
     extern int D_00332AD8; extern char *D_00332AD4;
     int func_0013AF70(...), func_0013AF50(...), func_0012E460(...), func_00131EB0(...), func_00131D60(...), func_00139200(...);
-    void func_00139690(int);
     unsigned int rem, cnt;
     int off;
     char *buf;
