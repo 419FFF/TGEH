@@ -903,8 +903,12 @@
       colors[1][0] = colors[1][1] = colors[2][0] = colors[2][1] = 140 / 255.0f;
       colors[0][0] = colors[0][1] = 130 / 255.0f;
 #elif B(24)
+#ifdef PAIR
+#define CASE_4 PAIR
+#else
 #define CASE_4 \
       colors[0][0] = colors[0][1] = 130 / 255.0f;
+#endif
       colors[1][0] = colors[1][1] = colors[2][0] = colors[2][1] = 140 / 255.0f;
 #elif B(31)
 #define CASE_4 \
