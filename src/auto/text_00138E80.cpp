@@ -88,7 +88,7 @@ int func_00138E80(int a0, char *name, int size, int *out, int a4, int **a5)
   return 0;
 }
 
-void _func_00139170(void *p) {
+void __fastcall _func_00139170(void *p) {
 extern int _D_00332AC0;
 extern void __stdcall MmFreeContiguousMemory(void*);
 void _func_00131D10(void*);
@@ -116,13 +116,13 @@ void __fastcall func_00139200(char *self)
   Wave139200 a;
   Desc139200 b;
   int *data;
+  int *dest = (int *) (self + 0xa0);
   memset(&a, 0, sizeof(a));
   new_var = (int *) (self + 0x9c);
   func_001AEBB6(1, data[2], &a);
   a.channels = 2;
   a.average *= 2;
   a.block *= 2;
-  int *dest = (int *) (self + 0xa0);
   int i = 3;
   do
   {
@@ -229,17 +229,22 @@ void func_00139460(int p, float v)
 
 int func_00139570(int param_1)
 {
-  int r = 0;
-  if (param_1 != 0) {
-    switch (*(int *)(param_1 + 0x90)) {
+  if (param_1 != 0)
+  {
+    switch (*(int *)(param_1 + 0x90))
+    {
     case 3:
-    case 4: r = 0; break;
-    case 1: r = 4; break;
-    case 2: r = 3; break;
-    case 0: r = 1; break;
+    case 4:
+      return 0;
+    case 1:
+      return 4;
+    case 2:
+      return 3;
+    case 0:
+      return 1;
     }
   }
-  return r;
+  return 1;
 }
 
 void func_001395C0(void)
