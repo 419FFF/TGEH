@@ -471,8 +471,16 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
           chan->basePeriod = XmAmigaPeriod(chan->realNote, smp->finetune);
         else
           period = XmAmigaPeriod(chan->realNote, smp->finetune);
-        if (P >= 54)
+        if (P >= 54 && P < 60)
           chan->basePeriod = period;
+        if (P == 60)
+          chan->basePeriod = (mod->flags & 1) ? 0x1e00 - chan->realNote * 64 - smp->finetune / 2 : XmAmigaPeriod(chan->realNote, smp->finetune);
+        if (P == 61)
+          chan->basePeriod = (mod->flags & 1) ? (short) (-(chan->realNote * 64) - smp->finetune / 2) + 0x1e00 : XmAmigaPeriod(chan->realNote, smp->finetune);
+        if (P == 62)
+          chan->basePeriod = (mod->flags & 1) ? 0x1e00 - (chan->realNote << 6) - smp->finetune / 2 : XmAmigaPeriod(chan->realNote, smp->finetune);
+        if (P == 63)
+          chan->basePeriod = XmPeriod(mod->flags, chan->realNote, smp);
         if (!porta)
       {
         chan->period = chan->basePeriod;
