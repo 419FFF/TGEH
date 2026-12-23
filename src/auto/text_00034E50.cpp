@@ -272,10 +272,10 @@ void func_00034E50(Entity34E50 *self, State34E50 *p)
       p->s0 = 0x12;
       func_0002D410(&D_001D4220, g_player, 0, 1.0f);
     }
+    ignore.count = 0;
     from[0] = self->posE8.x;
     from[1] = self->posE8.y;
     from[2] = self->posE8.z;
-    ignore.count = 0;
     func_0012F7A0(from, p->m10);
     to[0] = from[0];
     to[1] = self->posF4.y * 1.5f + from[1];
