@@ -419,8 +419,7 @@ hidden:
                 remaining = 0;
             } else {
                 int n = i;
-                if (V==5) trips.items[i].icon = (int)i < _D_0031151D / 3 ? trips.icons[0] : -1; else
-                if (V==1 ? (int)i < third(_D_0031151D) : V==2 ? n < _D_0031151D / 3 : V==3 ? _D_0031151D / 3 > (int)i : V==4 ? (int)i - _D_0031151D / 3 < 0 : (int)i < _D_0031151D / 3) trips.items[i].icon = trips.icons[0];
+                if (V==6 ? _D_0031151D / 3 > (int)i : V==7 ? i * 3 < _D_0031151D : V==8 ? _D_0031151D / 3 - (int)i > 0 :V==1 ? (int)i < third(_D_0031151D) : V==2 ? n < _D_0031151D / 3 : V==3 ? _D_0031151D / 3 > (int)i : V==4 ? (int)i - _D_0031151D / 3 < 0 : (int)i < _D_0031151D / 3) trips.items[i].icon = trips.icons[0];
                 else trips.items[i].icon = -1;
             }
             if (trips.items[i].icon != -1) {
