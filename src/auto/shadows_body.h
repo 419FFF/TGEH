@@ -718,9 +718,15 @@
   func_00088F10(57, 0x203);
   func_00088F10(60, 0);
   func_00088F10(147, 0);
+#if B(29)
+  Matrix viewNow;
+  Matrix inverse;
+  Matrix projection;
+#else
   Matrix projection;
   Matrix inverse;
   Matrix viewNow;
+#endif
 #if B(1)
 #define INVERT(out, in) MatrixInverse(out, in)
 #else
