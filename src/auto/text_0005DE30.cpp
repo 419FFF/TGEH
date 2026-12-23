@@ -219,15 +219,17 @@ add:
     return 1;
 }
 
-bool func_0005E4B0()
+char func_0005E4B0()
 {
-    V3 v;
-    V3* p = &v;
+    struct { V3 v; int unused; } probe;
+    V3* p = &probe.v;
     func_0012E760(&D_002EEE58);
-    if (!func_00060700() || !func_0005E1C0())
-        return false;
+    if (!func_00060700())
+        return 0;
+    if (!func_0005E1C0())
+        return 0;
     if (func_0012E9D0(&D_002EEECC) == D_001D27B8 && func_0012E9D0(&D_002EEE58) == D_001D27B8)
-        return true;
+        return 1;
     vec3_add(p, &g_cameraPosition, &D_002EEE58);
     if (func_00060C20(&g_cameraPosition, p, 0)) {
         if (func_00060C20(&D_002EEE94, p, p)) {
@@ -236,19 +238,19 @@ bool func_0005E4B0()
             func_0012ECA0(p, (l - D_001D2E24) / l);
             vec3_add(p, &D_002EEE94, p);
             if (!func_00060C20(&g_cameraPosition, p, 0))
-                g_cameraPosition = v;
+                g_cameraPosition = probe.v;
         }
         D_002EEEDC = D_002EEEDC - D_001D29E0;
         if (D_002EEEDC < D_001D27B8) {
             D_002EEEDC = 0.0f;
             func_0012E760(&D_002EEE58);
-            return true;
+            return 1;
         }
     } else {
-        g_cameraPosition = v;
+        g_cameraPosition = probe.v;
     }
     func_0012E760(&D_002EEE58);
-    return true;
+    return 1;
 }
 
 void func_0005E650()
