@@ -264,7 +264,9 @@
         *(float *)(q + 0x2b0) = 0.0f;
         func_00110060(*(int *)(p + 0x2c), &m);
         tris.count = func_00069540(&m.row[3], 500.0f, &tris, func_000F8F40(**(int **)(*(int *)(p + 0x2c) + 0x2c)));
-#if RAY == 0
+#ifdef RAYCODE
+        RAYCODE
+#elif RAY == 0
         rayFrom.y = *(float *)(q + 0x30c) - 50.0f;
         rayTo.y = m.row[3].y;
         rayFrom.x = m.row[3].x;
