@@ -3,7 +3,9 @@
 extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void*);
 
-struct S33860 { char kind; char pad[3]; int f4; void (__cdecl *f8)(S33860 *, int); int fc; unsigned int f10; char *f14; unsigned int f18; int *f1c; unsigned int f20; char *f24; unsigned short f28; unsigned short indices[4]; unsigned short f32; float weights[4]; int f44; unsigned short f48; };
+struct S33860 { char kind; char pad[3]; int f4; void (__cdecl *f8)(S33860 *, int); int fc; unsigned int f10; char *f14; unsigned int f18; int *f1c; unsigned int f20; char *f24; unsigned short f28; unsigned short indices[4]; unsigned short f32; float weights[4]; int f44; unsigned short f48; unsigned int streamCount; struct VertexStream *streams; };
+/* A vertex buffer (12 bytes) and its stride. */
+struct VertexStream { int f0, f4, f8; int stride; };
 extern int D_00332248[16];
 extern int D_00332200[16];
 void _func_00132E10(void)
