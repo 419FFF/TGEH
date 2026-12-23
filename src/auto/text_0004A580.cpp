@@ -545,7 +545,9 @@ static __forceinline void patrol_update(int a, const int skip = 0)
         if (D_002EAF80) {
             struct Vec { float x, y, z; };
             struct { float damage; int actor; Vec pos; Vec push; } ev;
-            ev.pos = *(Vec *)q;
+            ev.pos.x = FL(q, 0);
+            ev.pos.y = FL(q, 4);
+            ev.pos.z = FL(q, 8);
             ev.push.x = ev.push.y = ev.push.z = 0.0f;
             ev.damage = FL(q, 0x10);
             ev.actor = a;
