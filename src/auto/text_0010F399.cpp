@@ -220,7 +220,6 @@ void func_0010FBA0(int p, int value)
 void func_0010FC10(void)
 {
  extern int *D_00326128;
- int func_0010F930(...);
  int *it;
  for(it=D_00326128;it;it=(int *)*it) {
   int obj=it[2];
