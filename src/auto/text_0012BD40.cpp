@@ -490,10 +490,13 @@ static __forceinline void PlayRow(XmModule *mod)
             chan->waveControl = (chan->waveControl & 0xf) | (lo << 4);
             break;
           case 8:
-            chan->defaultPan = lo << 4;
-            chan->pan = lo << 4;
+          {
+            int pan = lo << 4;
+            chan->defaultPan = pan;
+            chan->pan = pan;
             chan->flags |= 4;
             break;
+          }
           case 10:
             if (lo)
               chan->fineVolume = lo;
