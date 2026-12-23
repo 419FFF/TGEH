@@ -138,6 +138,9 @@
   "src/auto/text_00042590.cpp": [
     "/Od"
   ],
+  "src/auto/text_00044350.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_000471B0.cpp": [
     "-/arch:SSE"
   ],
