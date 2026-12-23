@@ -605,8 +605,9 @@ template <int C> static __forceinline void hud_draw(int param_1) {
         func_00110000(obj);
         float local[4], offset[4];
         local[0] = (actor_sign.height - 0.5f) * 100.0f;
-        if (C == 37) { local[3] = 1; local[2] = 0; local[1] = 0; }
-        else { local[1] = 0; local[2] = 0; local[3] = 1; }
+        local[1] = 0;
+        local[2] = 0;
+        local[3] = 1;
         int part = func_00110300(obj, C == 38 ? "" : D_001D75E4, 24);
         func_0012F5B0(offset, local, matrix.m);
         matrix.m[12] += offset[0];
