@@ -786,7 +786,8 @@ hidden:
             color[1] = 0;
             color[0] = 0;
             color[3] = 0;
-            if (V==1 || V>=4) { if (!(time >= hud_clock.progress)) color[3] = 0.5f; }
+            if (V==7) { if (!(step * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f; }
+            else if (V==1 || V>=4) { if (!(time >= hud_clock.progress)) color[3] = 0.5f; }
             else if (V==2) { if ((float)i * (5.0f / 3.0f) < hud_clock.progress) color[3] = 0.5f; }
             else if (V==3) { if (hud_clock.progress > step * (5.0f / 3.0f)) color[3] = 0.5f; }
             else if (!(step * (5.0f / 3.0f) >= hud_clock.progress)) color[3] = 0.5f;
