@@ -753,7 +753,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
             else if ((C & 0xf0) == 0x90) part = (step = i) * (5.0f / 3.0f);
             else if ((C & 0xf0) == 0xa0) { step = i; part = i * (5.0f / 3.0f); }
             else if ((C & 0xf0) == 0xb0) { part = i; step = part; part *= 5.0f / 3.0f; }
-            else if ((C & 0xf0) == 0xc0) { part = step = i; }
+            else if ((C & 0xf0) == 0xc0) { step = (float)i; (void)0; part = (float)i; }
             else if ((C & 0xf0) == 0xd0) { step = part = i; }
             else if ((C & 0xf0) == 0xf0) { part = (float)i * (5.0f / 3.0f); angle = D_001D2A10 * ((float)i * 6.0f); }
             else if ((C & 0xf0) == 0xe0) { part = (float)i * (5.0f / 3.0f); }
