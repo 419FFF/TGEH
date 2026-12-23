@@ -1,6 +1,7 @@
 /* 19 functions from 0x0007ADC0 to 0x0007BDB0, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "string.h"
 
 struct Blob22 { char c[23]; };
 struct RingVec { float x, y, z; };
@@ -159,17 +160,17 @@ void func_0007B1B0(void)
 
 void func_0007B1D0(void)
 {
-  extern Blob22 D_001D65E0;
   extern undefined D_001D65D4;
   extern undefined D_001D65C8;
   extern undefined D_001D65C0;
   extern undefined D_001D65B8;
   extern int D_002FA6D8, D_002FA6DC, D_002FA6C8, D_002FA6CC, D_0030809C;
   extern char D_002FA6D4;
-  int func_0011E840(void*, void*); int func_0011DD60(void*, int, int, int); void func_0011E830(int, int); void func_0011DEF0(int); void func_00110480(int, int, int);
-  int s[61];
-  int i, r, v;
-  for (i = 0; i < 61; i++) s[i] = 0;
+  int func_0011E840(...); int func_0011DD60(...); int func_0011E830(...); int func_0011DEF0(...); int func_00110480(...);
+  union { double align; int s[0x3d]; } u;
+  int *s = u.s;
+  int sprite, image;
+  memset(s, 0, 0xf4);
   s[0x3c] = 10;
   s[0x39] = 10;
   s[0x2e] = 4;
@@ -179,12 +180,12 @@ void func_0007B1D0(void)
   s[0x2a] = 3;
   s[0x36] = 0;
   s[0x37] = 0;
-  *(Blob22*)s = D_001D65E0;
+  strcpy((char *)s, "sprites/whitecloud.tga");
   s[0x3b] = 0x58;
-  r = func_0011E840(&D_001D65D4, s);
-  v = *(int*)(r + 0x14c);
-  D_002FA6D8 = r;
-  D_002FA6DC = func_0011DD60(&D_001D65C0, 10, r, v);
+  sprite = func_0011E840(&D_001D65D4, s);
+  image = *(int *)(sprite + 0x14c);
+  D_002FA6D8 = sprite;
+  D_002FA6DC = func_0011DD60(&D_001D65C0, 10, D_002FA6D8, image);
   func_0011E830(D_002FA6D8, D_002FA6DC);
   func_0011DEF0(D_002FA6DC);
   func_00110480(D_0030809C, D_002FA6D8, 8);
@@ -197,12 +198,12 @@ void func_0007B1D0(void)
   s[0x37] = 0;
   s[0x3c] = 10;
   s[0x39] = 0x1e;
-  *(Blob22*)s = D_001D65E0;
+  strcpy((char *)s, "sprites/whitecloud.tga");
   s[0x3b] = 0x58;
-  r = func_0011E840(&D_001D65C8, s);
-  v = *(int*)(r + 0x14c);
-  D_002FA6C8 = r;
-  D_002FA6CC = func_0011DD60(&D_001D65B8, 0x1e, r, v);
+  sprite = func_0011E840(&D_001D65C8, s);
+  image = *(int *)(sprite + 0x14c);
+  D_002FA6C8 = sprite;
+  D_002FA6CC = func_0011DD60(&D_001D65B8, 0x1e, D_002FA6C8, image);
   func_0011E830(D_002FA6C8, D_002FA6CC);
   func_0011DEF0(D_002FA6CC);
   func_00110480(D_0030809C, D_002FA6C8, 8);
@@ -214,7 +215,7 @@ void func_0007B3A0(void)
   int func_001160B0(...);
   extern undefined4 D_002FA6DC;
   int func_00110760(...);
-  extern undefined4 D_002FA6D8;
+  extern int D_002FA6D8;
   extern undefined4 D_002FA6CC;
   extern undefined4 D_002FA6C8;
   func_001160B0(D_002FA6DC);
