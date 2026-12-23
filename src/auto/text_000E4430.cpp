@@ -18,42 +18,41 @@ struct Trail
   char visible[4];
 };
 
-void func_000E4430(int param_1)
+#pragma optimize("y", on)
+void func_000E4430(void *param)
 {
   int func_00110060(...);
-  extern float D_001E461C;
   int func_001105E0(...);
   int func_0009D3E0(...);
   int func_0009D280(...);
-  int func_00088A50(...);
-  extern float D_001D27B0;
+  int func_00088A50(int, float, int);
+  extern float D_001E461C;
   extern float D_001DBF48;
-  Mat16 local;
+  Trail *trail = (Trail *)param;
+  TrailMtx local;
   int i;
-  Mat16 *mats = (Mat16 *)(param_1 + 0xbe0);
-  char *flags = (char *)(param_1 + 0xce0);
-  int *ptrs = (int *)(param_1 + 0xbcc);
 
-  func_00110060(*(int *)(*(int *)(param_1 + 0xbc0) + 0x2c), &local);
-  if (*(char *)(param_1 + 0xbd0) != 0) {
+  func_00110060(trail->nodes[0]->frame, &local);
+  if (trail->reset) {
     for (i = 0; i < 4; i++) {
-      mats[i] = local;
-      flags[i] = 0;
+      trail->mats[i] = local;
+      trail->visible[i] = 0;
     }
-    *(char *)(param_1 + 0xbd0) = 0;
+    trail->reset = 0;
   }
   for (i = 0; i < 3; i++) {
-    mats[3 - i] = mats[2 - i];
-    mats[3 - i].m[14] += D_001E461C * *(float *)(param_1 + 0xb80);
-    flags[3 - i] = flags[2 - i];
-    func_001105E0(*(int *)(ptrs[-i] + 0x2c), &mats[3 - i], 0);
-    if (flags[3 - i] != 0)
-      func_0009D280(ptrs[-i]);
+    int k = 3 - i;
+    trail->mats[k] = trail->mats[k - 1];
+    trail->mats[k].m[14] += trail->speed * D_001E461C;
+    trail->visible[k] = trail->visible[k - 1];
+    func_001105E0(trail->nodes[k]->frame, &trail->mats[k], 0);
+    if (trail->visible[k])
+      func_0009D280(trail->nodes[k]);
     else
-      func_0009D3E0(ptrs[-i]);
-    func_00088A50(*(int *)(ptrs[-i] + 0x2c), ((float)i + D_001D27B0) * D_001DBF48, 1);
+      func_0009D3E0(trail->nodes[k]);
+    func_00088A50(trail->nodes[k]->frame, (i + 1.0f) * D_001DBF48, 1);
   }
-  mats[0] = local;
-  flags[0] = ~(*(unsigned char *)(*(int *)(param_1 + 0xbc0) + 0x10) >> 1) & 1;
+  trail->mats[0] = local;
+  trail->visible[0] = ~(trail->nodes[0]->flags >> 1) & 1;
 }
-
+#pragma optimize("", on)
