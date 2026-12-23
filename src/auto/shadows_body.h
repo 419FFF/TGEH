@@ -424,6 +424,8 @@
   int determinant;
 #endif
 #if B(27)
+#elif B(0) && B(28)
+  Vector2 offset;
 #elif B(0)
   Vector3 offset;
 #else
