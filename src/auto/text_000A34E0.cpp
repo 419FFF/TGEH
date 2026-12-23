@@ -11,26 +11,6 @@ struct HudIcon {
     float angle;
     int unk64[3];
 };
-extern void func_0012F120(void *);
-extern float func_00131760(void);
-static inline void hud_icon(HudIcon *icon, float x, float y, float w, float h, int model)
-{
-    icon->x = x;
-    icon->y = y;
-    icon->w = w;
-    icon->h = h;
-    icon->model = model;
-    func_0012F120(icon->mtx);
-    icon->angle = func_00131760();
-}
-
-static inline void hud_place(float icons[][28], int i, float x, float y, float w, float h)
-{
-    icons[i][0] = x;
-    icons[i][1] = y;
-    icons[i][2] = w;
-    icons[i][3] = h;
-}
 
 static __forceinline void hud_init(void)
 {
