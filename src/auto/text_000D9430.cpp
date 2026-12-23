@@ -170,7 +170,39 @@ void func_000D9430(void)
   func_000B5520(1);
 }
 
-void __cdecl _func_000D9B60(void) { extern int _D_0031E508; extern float _D_00307DB4,_D_001D2808; extern void __cdecl _func_000D8EC0(void); extern void __cdecl _func_000D8C60(void); extern void __cdecl _func_000D92E0(void); extern void __cdecl _func_000D76B0(void); extern void __cdecl _func_000D9230(void); extern char __cdecl _func_000D5120(void); extern void __cdecl _func_000B6C80(void); extern void __cdecl _func_000B6BE0(void); char *p=(char *)_D_0031E508; _func_000D8EC0(); _func_000D8C60(); _func_000D92E0(); _func_000D76B0(); if(!p[0xda98] && _D_00307DB4-*(float *)(p+0xda9c)>_D_001D2808){ --*(int *)(p+0xdaa0); _func_000D9230(); } if(!_func_000D5120() && !*p) { if(*(int *)(p+0xdaa0)<0 && !*(char *)_D_0031E508) _func_000B6C80(); return; } *p=1; if(*(char *)_D_0031E508) _func_000B6BE0(); }
+void __cdecl _func_000D9B60(void) {
+  extern int _D_0031E508;
+  extern float _D_00307DB4, _D_001D2808;
+  extern void __cdecl _func_000D8EC0(void);
+  extern void __cdecl _func_000D8C60(void);
+  extern void __cdecl _func_000D92E0(void);
+  extern void __cdecl _func_000D76B0(void);
+  extern void __cdecl _func_000D9230(void);
+  extern char __cdecl _func_000D5120(void);
+  extern void __cdecl _func_000B6C80(void);
+  extern void __cdecl _func_000B6BE0(void);
+  char *p = (char *)_D_0031E508;
+  _func_000D8EC0();
+  _func_000D8C60();
+  _func_000D92E0();
+  _func_000D76B0();
+  if (!p[0xda98] && _D_00307DB4 - *(float *)(p + 0xda9c) > _D_001D2808) {
+    --*(int *)(p + 0xdaa0);
+    _func_000D9230();
+  }
+  if (_func_000D5120() || *p) {
+    *p = 1;
+    if (*(char *)_D_0031E508)
+      _func_000B6BE0();
+    else
+      _func_000B6C80();
+  } else if (*(int *)(p + 0xdaa0) < 0) {
+    if (*(char *)_D_0031E508)
+      _func_000B6BE0();
+    else
+      _func_000B6C80();
+  }
+}
 
 void __cdecl _func_000D9BF0(int p) { extern int _D_0031E514; extern char _D_001DB33C; extern int __cdecl sound_find(int,void*); extern void __cdecl sound_play(int,int); extern void __cdecl _func_00110060(int,void*); extern void __cdecl _func_0007F4C0(int,void*); extern void __cdecl _func_00063F60(int,int,int); __declspec(align(16)) float m[16]; sound_play(sound_find(*(int *)(_D_0031E514+0x10),&_D_001DB33C),0); _func_00110060(p,m); _func_0007F4C0(0x43960000,&m[12]); _func_00063F60(0,0x40a00000,0x3f800000); }
 
