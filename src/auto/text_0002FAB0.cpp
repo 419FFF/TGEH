@@ -512,7 +512,10 @@ static __forceinline void slide_update(int param_1, int *param_2)
     func_0006D7A0(param_1, param_2 + 4, &query);
     if (!(query.result & 0x102))
         param_2[0] = 2;
-    D_00307DD8 = query.groundE8;
+    if (!(V & 16384))
+        D_00307DD8 = query.groundE8;
+    if (V & 8192)
+        D_003080FC = query.groundEC;
     if (V & 32) {
         int i;
         for (i = 0; i < 16; i++)
