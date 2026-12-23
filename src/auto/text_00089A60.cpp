@@ -59,19 +59,10 @@ void func_00089B20(int *param_1, undefined4 param_2)
   *param_1 = iVar2;
   uVar4 = 0;
   do {
-    lVar5 = (longdouble)func_00131760();
-    lVar5 = lVar5 + lVar5;
-    *(float *)(uVar4 + *(int *)(*param_1 + 4)) = (float)(lVar5 - (longdouble)D_001D27B0)
-    ;
-    lVar5 = (longdouble)func_00131760();
-    lVar5 += lVar5;
-    *(float *)(*(int *)(*param_1 + 4) + 4 + uVar4) =
-         (float)(lVar5 - (longdouble)D_001D27B0);
-    lVar5 = (longdouble)func_00131760();
-    lVar5 += lVar5;
-    *(float *)(*(int *)(*param_1 + 4) + 8 + uVar4) =
-         (float)(lVar5 - (longdouble)D_001D27B0);
-    uVar4 = 0xc + uVar4;
+    *(float *)(*(int *)(*param_1 + 4) + uVar4) = func_00131760() * 2.0f - 1.0f;
+    *(float *)(*(int *)(*param_1 + 4) + uVar4 + 4) = func_00131760() * 2.0f - 1.0f;
+    *(float *)(*(int *)(*param_1 + 4) + uVar4 + 8) = func_00131760() * 2.0f - 1.0f;
+    uVar4 += 0xc;
   } while (uVar4 < 0x78);
   **(undefined4 **)(*param_1 + 0xc) = 0;
   *(undefined4 *)(*(int *)(*param_1 + 0xc) + 4) = 0;
