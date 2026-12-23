@@ -999,7 +999,7 @@ template <int N> static __forceinline void hud_draw(int param_1) {
         HUD_SLIDE_OUT(TS, trips.slide, trips.offset, _D_001D75FC, trips.offset = -400;)
         break;
     }
-    if (TS) {
+    if (OPT(12) == 2 ? state : TS) {
         unsigned remaining = _D_0031151C;
         for (unsigned i = 0; i < sizeof(trips.items) / sizeof(trips.items[0]); ++i) {
             if (remaining >= 3) {
