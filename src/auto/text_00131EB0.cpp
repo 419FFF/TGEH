@@ -45,9 +45,9 @@ int func_00131EB0(char *f, int off, int whence)
   int func_0010AA7B(void);
   void func_00137400(int);
   void func_001489A0(int, int, int);
-  extern int D_00331B70;
+  extern volatile int D_00331B70;
   int h;
-  while (*(volatile int *)&D_00331B70 != 0) ;
+  while (D_00331B70 != 0) ;
   if (*f == 0) {
     if (*(int *)(f + 8) != 0) {
       func_001489A0(*(int *)(f + 8), off, whence);
