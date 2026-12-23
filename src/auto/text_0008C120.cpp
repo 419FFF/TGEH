@@ -83,9 +83,9 @@ void __cdecl _func_0008C180(void)
 }
 #pragma optimize("", on)
 static int D_002FE0C0;
+static int D_002FE0C4;
 void func_0008C290(void) {
  extern int D_002FE070;
- extern int *D_002FE0C4;
  int func_0011B990(...),func_00116FB0(...),func_0008C120(...);
  int i;
  for(i=0;i<D_002FE070;i++) {
