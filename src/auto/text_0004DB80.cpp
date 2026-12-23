@@ -81,58 +81,217 @@ struct DropVec4 { float x, y, z, w; };
 struct DropHit { char unk0[0x48]; DropVec3 point; char unk54[4]; };
 struct DropTris { char data[0x96c]; int count; };
 struct DropMessage { char *from; char *to; DropVec3 pos; DropVec3 dir; };
+#define COPY_VEC3(dst, src) \
+  (((float *)(dst))[0] = ((float *)(src))[0], ((float *)(dst))[1] = ((float *)(src))[1], ((float *)(dst))[2] = ((float *)(src))[2])
 
 void _func_0004DCE0(char *p)
 {
+  extern char *g_player;
+  extern void (*D_002EAF80)(int *);
+  extern char D_001D5054[], D_001D34CC[];
+  int func_00110060(...), func_0012F7A0(...), func_001031C0(...), func_00103990(...), func_000F8F40(...);
+  int func_00069540(...), func_00011CB0(...), func_0012F120(...), func_0012FCF0(...);
+  int func_0012F610(...), vec3_sub(...), func_0012EE00(...), func_0012E650(...), func_000473B0(...);
+  int func_00068DA0(...), func_0012F5B0(...), func_001105E0(...), func_001100A0(...), func_0012F4C0(...);
+  void func_000A22B0(char *, int, float, float, float, float);
+  void func_000A1D10(int, int, int, int, float, float);
+  void func_000120B0(char *, float, int, int);
+  bool func_00069E60(DropVec4 *, DropVec4 *, DropTris *, DropHit *, int);
+  float *func_0009C7A0(char *, void *, int);
+  float func_0012E870(...), func_0012EA60(...);
+  float func_00131220(float), func_00131230(float), func_00131250(float);
   char *q = *(char **)(p + 0x110);
-  float m[16];
+  __declspec(align(16)) float m[16];
+  DropTris tris;
   if (*(int *)(q + 0x268) == -1)
     *(int *)(q + 0x268) = _func_00115100(*(int *)(p + 0x98), D_001D2CA0);
   switch (*(int *)q)
   {
   case 0:
+  {
+    __declspec(align(16)) float playerMatrix[16];
+    DropVec4 a, b;
+    func_00110060(*(int *)(p + 0x2c), m);
+    func_00110060(*(int *)(g_player + 0x2c), playerMatrix);
+    *(DropVec3 *)&a = *(DropVec3 *)(p + 0xe8);
+    *(DropVec3 *)&b = *(DropVec3 *)(g_player + 0xe8);
+    func_0012F7A0(&a, m);
+    func_0012F7A0(&b, playerMatrix);
+    b.y = 0.0f;
+    a.y = 0.0f;
+    if (func_0012E870(&a, &b) < 250000.0f)
+    {
+      *(int *)q = 1;
+      func_00103990(func_001031C0(p, D_001D5054), 0);
+    }
+    if (*(char *)(p + 0x174))
+      *(int *)q = 1;
+    else if (*(int *)q != 1)
+      break;
+  }
   case 1:
+  {
+    DropVec4 v, start;
+    __declspec(align(16)) DropVec4 from;
+    __declspec(align(16)) DropVec4 to;
+    DropHit hit;
+    func_00110060(*(int *)(p + 0x2c), m);
+    tris.count = func_00069540(&m[12], 500.0f, &tris, func_000F8F40(**(int **)(*(int *)(p + 0x2c) + 0x2c)));
+    *(DropVec3 *)&v = *(DropVec3 *)(p + 0xe8);
+    func_0012F7A0(&v, m);
+    *(DropVec3 *)&start = *(DropVec3 *)&v;
+    v.y -= 200.0f;
+    *(DropVec3 *)&from = *(DropVec3 *)&v;
+    *(DropVec3 *)&to = *(DropVec3 *)&v;
+    to.y -= 5000.0f;
+    if (func_00069E60(&from, &to, &tris, &hit, 0))
+    {
+      *(DropVec3 *)(q + 0x308) = hit.point;
+      func_00011CB0(q + 0x270, m);
+      *(DropVec3 *)(q + 0x2a0) = *(DropVec3 *)&start;
+      *(float *)(q + 0x2f0) = 0.2618f;
+      *(float *)(q + 0x304) = 0.0f;
+      *(float *)(q + 0x2f4) = 0.0f;
+      *(float *)(q + 0x2f8) = start.y - hit.point.y - *(float *)(g_player + 0xf8) * 2.0f;
+      *(float *)(q + 0x2fc) = 10.0f;
+      *(int *)q = 2;
+      float *color = func_0009C7A0(p, D_001D34CC, 0);
+      func_000A22B0(p + 0x64, 2, color[0], color[1], color[2], 0.2f);
+    }
+  }
   case 2:
+  {
+    DropVec4 v, a, start;
+    DropVec4 axis;
+    __declspec(align(16)) float swing[16];
+    float r, before;
+    *(float *)(q + 0x2fc) += D_001E461C * 250.0f;
+    if (*(float *)(q + 0x2fc) > *(float *)(q + 0x2f8))
+      *(float *)(q + 0x2fc) = *(float *)(q + 0x2f8);
+    *(float *)(q + 0x300) = *(float *)(q + 0x2fc) * 0.002f;
+    r = 6.2831855f / *(float *)(q + 0x300);
+    r = func_00131220(r);
+    before = -func_00131230((*(float *)(q + 0x2f4) - 0.5f) * r);
+    *(float *)(q + 0x2f4) += D_001E461C;
+    if (-func_00131230((*(float *)(q + 0x2f4) - 0.5f + D_001E461C) * r) * before < 0.0f)
+    {
+      if (*(char *)(q + 0x328))
+      {
+        func_00103990(*(int *)(q + 0x320), 0);
+        *(char *)(q + 0x328) = 0;
+      }
+      else
+      {
+        func_00103990(*(int *)(q + 0x324), 0);
+        *(char *)(q + 0x328) = 1;
+      }
+    }
+    *(float *)(q + 0x2f0) = func_00131250(r * *(float *)(q + 0x2f4)) * 0.43633232f;
+    func_0012F120(swing);
+    float z = -(func_00131230(*(float *)(q + 0x2f0)) * *(float *)(q + 0x2fc));
+    float y = -(func_00131250(*(float *)(q + 0x2f0)) * *(float *)(q + 0x2fc));
+    swing[12] = 0.0f;
+    swing[13] = y;
+    swing[14] = z;
+    _func_0004DB80((int)p, (int)q);
+    func_0012F120(m);
+    void func_0012FCF0(float *, float);
+    func_0012FCF0(m, -(*(float *)(q + 0x314) - *(float *)(q + 0x318)));
+    func_0012F610(&swing[12], m);
+    DropVec3 offset = *(DropVec3 *)&swing[12];
+    func_0012F7A0(&offset, q + 0x270);
+    DropVec3 *pos = (DropVec3 *)(p + 0xe8);
+    *(DropVec3 *)&v = *pos;
+    vec3_sub(&start, q + 0x2a0, &offset);
+    func_0012EA60(&start);
+    *(DropVec3 *)&swing[4] = *(DropVec3 *)&start;
+    func_0012EE00(&swing[0], &swing[4], &swing[8]);
+    func_0012EA60(&swing[0]);
+    func_0012E650(&swing[12], &v);
+    func_0012F7A0(&swing[12], q + 0x270);
+    func_000473B0(q + 0x2f0);
+    *(DropVec3 *)&a = *pos;
+    axis.x = 0.0f;
+    axis.y = 1.0f;
+    axis.z = 0.0f;
+    axis.w = *(float *)(q + 0x314);
+    func_0012F7A0(&a, swing);
+    func_0012F610(&axis, swing);
+    func_00068DA0(swing, &axis, &a);
+    func_0012F5B0(&a, pos, swing);
+    func_0012E650(&swing[12], &a);
+    func_001105E0(*(int *)(p + 0x2c), swing, 0);
+    if (!*(char *)(p + 0x174))
+      break;
+    **(float **)(q + 0x25c) -= _func_00011D40(p);
+    if (**(float **)(q + 0x25c) <= 1.0f)
+    {
+      func_000120B0(p + 0x150, 1.0f, 1, 1);
+      if (D_002EAF80)
+      {
+        DropMessage msg;
+        DropVec4 b;
+        int matrix;
+        *(DropVec3 *)&b = *pos;
+        msg.dir.x = msg.dir.y = msg.dir.z = 0.0f;
+        func_001100A0(*(int *)(p + 0x2c), &matrix);
+        func_0012F7A0(&b, matrix);
+        msg.pos = *(DropVec3 *)&b;
+        msg.from = g_player;
+        msg.to = p;
+        D_002EAF80((int *)&msg);
+      }
+      *(int *)q = 3;
+      *(float *)(q + 0x2b0) = 0.0f;
+      func_00110060(*(int *)(p + 0x2c), m);
+      tris.count = func_00069540(&m[12], 500.0f, &tris, func_000F8F40(**(int **)(*(int *)(p + 0x2c) + 0x2c)));
+      __declspec(align(16)) DropVec4 to;
+      __declspec(align(16)) DropVec4 from;
+      DropHit hit;
+      from = *(DropVec4 *)&m[12];
+      to = *(DropVec4 *)&m[12];
+      to.y = *(float *)(q + 0x30c) - 50.0f;
+      func_00069E60(&from, &to, &tris, &hit, 0);
+      *(float *)(q + 0x2b4) = hit.point.y;
+      break;
+    }
+    *(char *)(p + 0x174) = 0;
+    int matrix;
+    func_001100A0(*(int *)(p + 0x2c), &matrix);
+    func_0012F4C0(q + 0x2b0, q + 0x270, matrix);
     break;
+  }
   case 3:
   {
-    float t;
-    _func_00110060(*(int *)(p + 0x2c), m);
-    t = *(float *)(q + 0x2b0) - D_001E461C * D_001D341C;
-    *(float *)(q + 0x2b0) = t;
-    m[13] += t * D_001E461C;
-    if (m[13] > *(float *)(q + 0x2b4))
+    func_00110060(*(int *)(p + 0x2c), m);
+    *(float *)(q + 0x2b0) -= D_001E461C * 3000.0f;
+    m[13] += *(float *)(q + 0x2b0) * D_001E461C;
+    float floor = *(float *)(q + 0x2b4);
+    if (m[13] < floor)
     {
-      m[13] = *(float *)(q + 0x2b4);
+      m[13] = floor;
       *(int *)q = 4;
     }
-    _func_001105E0(*(int *)(p + 0x2c), m, 0);
+    func_001105E0(*(int *)(p + 0x2c), m, 0);
     break;
   }
   case 4:
   {
-    float v[3];
-    int pos[4];
-    char *g;
+    DropVec4 v;
+    int cell[4];
     unsigned char *c;
-    _func_00110060(*(int *)(p + 0x2c), m);
+    func_00110060(*(int *)(p + 0x2c), m);
     *(int *)q = 5;
-    *(float *)(q + 0x148) = m[6];
-    *(float *)(q + 0x14c) = m[7];
-    *(float *)(q + 0x150) = m[8];
-    *(float *)(q + 0x15c) = _func_00047510(m[10], m[12]);
-    v[0] = *(float *)(p + 0xe8);
-    v[1] = *(float *)(p + 0xec);
-    v[2] = *(float *)(p + 0xf0);
-    _func_0012F7A0(v, &m[4]);
-    *(float *)(q + 0x13c) = v[0];
-    *(float *)(q + 0x140) = v[1];
-    *(float *)(q + 0x144) = v[2];
+    *(DropVec3 *)(q + 0x148) = *(DropVec3 *)&m[4];
+    *(float *)(q + 0x15c) = _func_00047510(m[8], m[10]);
+    *(DropVec3 *)&v = *(DropVec3 *)(p + 0xe8);
+    func_0012F7A0(&v, m);
+    *(DropVec3 *)(q + 0x13c) = *(DropVec3 *)&v;
     *(int *)(q + 4) = 2;
     _func_00056D50(p, (int *)(q + 4));
-    _func_00106410(*(char **)(q + 0x258), v, pos);
-    g = *(char **)(q + 0x258);
-    c = (unsigned char *)(*(int *)(g + 0x68) * pos[3] + pos[2] + *(int *)(g + 0xc4));
+    _func_00106410(*(char **)(q + 0x258), &v.x, cell);
+    char *g = *(char **)(q + 0x258);
+    c = (unsigned char *)(*(int *)(g + 0x68) * cell[1] + cell[0] + *(int *)(g + 0xc4));
     if ((*c & 3) != 3)
       *c = (*c != 0x20) * 4 + 3;
     *(float *)(p + 0x184) = 1.0f;
@@ -149,16 +308,53 @@ void _func_0004DCE0(char *p)
     if (*(char *)(p + 0x174) && *(int *)(p + 0x178) == 5)
     {
       _func_0004F290(p);
-      _func_000A1D10(*(int *)(q + 0x260), 2, 0, (int)D_0000FFFF, 0x41c00000, 0);
-      *(int *)(q + 0x2b0) = 0x40800000;
+      func_000A1D10(*(int *)(q + 0x260), 2, 0, 0xffff, 24.0f, 0.0f);
+      *(float *)(q + 0x2b0) = 4.0f;
       *(int *)q = 6;
       *(char *)(p + 0x174) = 0;
+      _func_0007C3F0(*(int *)(q + 0x2b0), 0xff00ff00, p, *(int *)(q + 0x268));
+      break;
     }
-    _func_0007C3F0(*(int *)(q + 0x2b0), 0xff00ff00, p, *(int *)(q + 0x268));
-    break;
-  case 6:
     _func_00056C00(p, (int *)(q + 4));
     break;
+  case 6:
+  {
+    char *damage = p + 0x150;
+    *(float *)(q + 0x2b0) -= D_001E461C;
+    if (!(*(float *)(q + 0x2b0) <= 0.0f) && !damage[0x24])
+      break;
+    if (damage[0x24])
+    {
+      _func_0007C4C0(p);
+      if (D_002EAF80)
+      {
+        DropMessage msg;
+        msg.pos = *(DropVec3 *)damage;
+        msg.dir.x = msg.dir.y = msg.dir.z = 0.0f;
+        msg.from = *(char **)(p + 0x160);
+        msg.to = p;
+        D_002EAF80((int *)&msg);
+      }
+      float amount = _func_00011D40(p);
+      *(int *)(p + 0x160) = 0;
+      if (**(float **)(q + 0x25c) > -0.5f && amount > 0.000001f)
+      {
+        **(float **)(q + 0x25c) -= amount;
+        if (**(float **)(q + 0x25c) < 0.01f)
+        {
+          _func_00028B40(p);
+          *(int *)q = 5;
+          *(int *)(q + 0x9c) = 0x81;
+          func_000120B0(damage, -1.0f, 0, 0);
+          **(float **)(q + 0x25c) = 0.0f;
+          break;
+        }
+      }
+    }
+    func_000A1D10(*(int *)(q + 0x264), 1, 0, 0xffff, 24.0f, 0.1f);
+    *(int *)q = 7;
+    break;
+  }
   case 7:
     if (_func_000A1F50(*(int *)(q + 0x264)) == 0)
     {
