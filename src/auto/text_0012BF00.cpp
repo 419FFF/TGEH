@@ -571,10 +571,13 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
             chan->flags |= 2;
             break;
           case 13:
-            chan->volume = oldVolume;
-            chan->pan = oldPan;
-            chan->flags &= 0xf0;
-            chan->period = oldPeriod;
+            if (D == 0) { chan->volume = oldVolume; chan->pan = oldPan; chan->flags &= 0xf0; chan->period = oldPeriod; }
+            if (D == 1) { chan->volume = oldVolume; chan->period = oldPeriod; chan->pan = oldPan; chan->flags &= 0xf0; }
+            if (D == 2) { chan->period = oldPeriod; chan->volume = oldVolume; chan->pan = oldPan; chan->flags &= 0xf0; }
+            if (D == 3) { chan->flags &= 0xf0; chan->volume = oldVolume; chan->period = oldPeriod; chan->pan = oldPan; }
+            if (D == 4) { chan->volume = oldVolume; chan->flags &= 0xf0; chan->period = oldPeriod; chan->pan = oldPan; }
+            if (D == 5) { chan->volume = oldVolume; chan->period = oldPeriod; chan->flags &= 0xf0; chan->pan = oldPan; }
+            if (D == 6) { chan->volume = oldVolume; chan->pan = oldPan; chan->period = oldPeriod; chan->flags &= 0xf0; }
             break;
           case 14:
             if (G == 0) mod->patternDelay = mod->speed * lo;
