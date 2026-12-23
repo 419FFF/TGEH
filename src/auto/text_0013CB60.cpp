@@ -255,8 +255,8 @@ if(rows) do {
 }
 #pragma optimize("", on)
 /* Adds a triangle's bones to a group's set, when they fit in it. */
-#define FITS(indices, triangle, set, tris, limit) func_0013D400(indices, triangle, set, tris, limit)
-static __declspec(noinline) int func_0013D400(char *indices, unsigned int triangle, char *set, unsigned short *tris, unsigned int limit)
+#define FITS(indices, triangle, set, tris, limit) func_0013D400(triangle, set, indices, tris, limit)
+static __declspec(noinline) int func_0013D400(unsigned int triangle, char *set, char *indices, unsigned short *tris, unsigned int limit)
 {
   char merged[0x42];
   unsigned int count = 0;
