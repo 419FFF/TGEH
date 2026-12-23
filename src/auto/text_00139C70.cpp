@@ -42,24 +42,53 @@ static __declspec(noinline) void func_00139C70(int voice)
 }
 
 #pragma pack(push, 1)
-void _func_00139CD0(char enabled) {
-extern int _D_00332B84; extern int _D_00332B88[64]; int __stdcall _func_001B12C7(int,void*,int*,int);
-struct WFX { unsigned short wFormatTag, nChannels; unsigned long nSamplesPerSec, nAvgBytesPerSec; unsigned short nBlockAlign, wBitsPerSample, cbSize; };
-struct DSBD { unsigned long dwSize, dwFlags, dwBufferBytes; WFX *lpwfxFormat; void *lpMixBins; unsigned long dwInputMixBin; };
-DSBD d = {0};
-WFX w = {0};
-w.wFormatTag = 1;
-w.nChannels = 1;
-w.wBitsPerSample = 0x10;
-d.dwFlags = 0x10;
-d.dwSize = 0x18;
-w.cbSize = 0;
-w.nSamplesPerSec = 0x2b2a;
-w.nBlockAlign = 2;
-w.nAvgBytesPerSec = 0x5654;
-d.dwBufferBytes = 0;
-d.lpwfxFormat = &w;
-if(enabled){int *it=_D_00332B88;int n=64;do{_func_001B12C7(_D_00332B84,&d,it,0);it++;n--;}while(n);}
+void func_00139CD0(char enabled)
+{
+  extern int D_00332B84;
+  extern int D_00332B88[64];
+  int __stdcall func_001B12C7(int, void *, int *, int);
+  struct WFX {
+    unsigned short wFormatTag;
+    unsigned short nChannels;
+    unsigned long nSamplesPerSec;
+    unsigned long nAvgBytesPerSec;
+    unsigned short nBlockAlign;
+    unsigned short wBitsPerSample;
+    unsigned short cbSize;
+  };
+  struct DSBD {
+    unsigned long dwSize;
+    unsigned long dwFlags;
+    unsigned long dwBufferBytes;
+    WFX *lpwfxFormat;
+    void *lpMixBins;
+    unsigned long dwInputMixBin;
+  };
+  DSBD d;
+  WFX w;
+  int *voice;
+  int n;
+
+  memset(&d, 0, sizeof(d));
+  d.dwSize = 0x18;
+  memset(&w, 0, sizeof(w));
+  w.wFormatTag = 1;
+  w.nChannels = 1;
+  w.wBitsPerSample = 0x10;
+  d.dwFlags = 0x10;
+  w.nSamplesPerSec = 0x2b2a;
+  w.nBlockAlign = 2;
+  w.nAvgBytesPerSec = 0x5654;
+  d.dwBufferBytes = 0;
+  d.lpwfxFormat = &w;
+  if (enabled) {
+    voice = D_00332B88;
+    n = 64;
+    do {
+      func_001B12C7(D_00332B84, &d, voice, 0);
+      voice++;
+    } while (--n);
+  }
 }
 #pragma pack(pop)
 /* A copy of the game's _func_0013A470, which text_0013A120.cpp holds: the only caller of the static
