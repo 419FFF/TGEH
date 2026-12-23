@@ -70,20 +70,21 @@ void func_000A34E0(void)
     void func_000688D0(void);
     int func_0011BF40(char *, int);
     int func_0011BDD0(int, int);
+    /* The HUD's icons, as floats: x, y, w, h, model number, matrix at 8, angle at 24. */
+    extern float _D_00312080[9][28], _D_003116B0[7][28], _D_00311B40[4][28];
     unsigned int i;
-    unsigned int off;
 
     D_00312480 = 0;
     D_00312484 = 1.0f;
     D_0031248C = 400.0f;
-    for (i = 0, off = 0; off < 0x3f0; off += 0x70, i++) {
-        *(float *)(D_00312080 + off) = D_001D75D8 - (float)i * D_001D313C;
-        *(float *)(D_00312088 + off) = 560.0f;
-        *(float *)(D_0031208C + off) = 560.0f;
-        *(float *)(D_00312084 + off) = 60.0f;
-        *(undefined4 *)(D_00312090 + off) = 0;
-        func_0012F120(D_003120A0 + off);
-        *(float *)(D_003120E0 + off) = func_00131760();
+    for (i = 0; i < 9; i++) {
+        _D_00312080[i][0] = 590.0f - (float)i * 40.0f;
+        _D_00312080[i][1] = 60.0f;
+        _D_00312080[i][2] = 560.0f;
+        _D_00312080[i][3] = 560.0f;
+        *(int *)&_D_00312080[i][4] = 0;
+        func_0012F120(&_D_00312080[i][8]);
+        _D_00312080[i][24] = func_00131760();
     }
     if (D_00313B54 >= 3 && D_00313B54 <= 8) {
         D_00312470 = 4;
@@ -99,14 +100,14 @@ void func_000A34E0(void)
     D_00311A30 = 0;
     D_00311A34 = 1.0f;
     D_00311A3C = 400.0f;
-    for (i = 0, off = 0; off < 0x310; off += 0x70, i++) {
-        *(float *)(D_003116B0 + off) = 592.0f;
-        *(float *)(D_003116B4 + off) = D_001D75D4 - (float)i * D_001D35F8;
-        *(float *)(D_003116B8 + off) = 800.0f;
-        *(float *)(D_003116BC + off) = 800.0f;
-        *(undefined4 *)(D_003116C0 + off) = 0;
-        func_0012F120(D_003116D0 + off);
-        *(float *)(D_00311710 + off) = func_00131760();
+    for (i = 0; i < 7; i++) {
+        _D_003116B0[i][0] = 592.0f;
+        _D_003116B0[i][1] = D_001D75D4 - (float)i * D_001D35F8;
+        _D_003116B0[i][2] = 800.0f;
+        _D_003116B0[i][3] = 800.0f;
+        *(int *)&_D_003116B0[i][4] = 0;
+        func_0012F120(&_D_003116B0[i][8]);
+        _D_003116B0[i][24] = func_00131760();
         D_003119DC[i] = 0;
         D_003119F8[i] = 0;
     }
@@ -185,14 +186,14 @@ done:
     D_00311D14 = 1.0f;
     D_00311D1C = -400.0f;
     D_00311D20 = 0;
-    for (i = 0, off = 0; off < 0x1c0; off += 0x70, i++) {
-        *(float *)(D_00311B40 + off) = (float)i * D_001D6E28 + D_001D75D0;
-        *(float *)(D_00311B44 + off) = 56.0f;
-        *(float *)(D_00311B48 + off) = 560.0f;
-        *(float *)(D_00311B4C + off) = 480.0f;
-        *(undefined4 *)(D_00311B50 + off) = i;
-        func_0012F120(D_00311B60 + off);
-        *(float *)(D_00311BA0 + off) = func_00131760();
+    for (i = 0; i < 4; i++) {
+        _D_00311B40[i][0] = (float)i * D_001D6E28 + D_001D75D0;
+        _D_00311B40[i][1] = 56.0f;
+        _D_00311B40[i][2] = 560.0f;
+        _D_00311B40[i][3] = 480.0f;
+        *(int *)&_D_00311B40[i][4] = i;
+        func_0012F120(&_D_00311B40[i][8]);
+        _D_00311B40[i][24] = func_00131760();
         D_00311B30[i] = 0;
     }
     if (D_00313B54 >= 3 && D_00313B54 <= 8) {
