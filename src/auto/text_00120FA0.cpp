@@ -157,7 +157,7 @@ extern int D_001E7D34;
 /* The height of a line of text: the font's, scaled. */
 static __forceinline float line_height(void)
 {
-    return *(float *)&D_001E7D30 * *(float *)&D_001E7D34 * D_0032B6F4[1];
+    return (*(float *)&D_001E7D30 * *(float *)&D_001E7D34) * D_0032B6F4[1];
 }
 
 void func_001215E0(unsigned int first, char *text)
