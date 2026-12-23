@@ -858,10 +858,10 @@
         break;
     }
           case 0xcb: {
-          unsigned int t;
+          DECL_T
           Obj_000B0F10* obj;
           int r;
-          int out;
+          DECL_TEXT
         void* buf;
         int flag;
         Obj_0011BF40* res;
