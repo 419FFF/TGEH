@@ -254,15 +254,18 @@ char func_00110940(float a, float b, float c, float d)
     return 0;
 }
 
-unsigned char _func_00110A20(float a, float b, float c, float d, float *out)
+unsigned char func_00110A20(float a, float b, float c, float d, float *out)
 {
     extern float D_001D333C;
-    if (!((b - D_001D333C) > c) && !((d - D_001D333C) > a)) {
-        if (b > c) { *out = b - c; return 1; }
-        *out = d - a;
+    if (b - D_001D333C <= c || d - D_001D333C <= a) {
+        return 0;
+    }
+    if (b > c) {
+        *out = b - c;
         return 1;
     }
-    return 0;
+    *out = d - a;
+    return 1;
 }
 
 #pragma optimize("p", off)
