@@ -1,5 +1,10 @@
 #ifdef BASE5
 #define BASE2
+#define ROWCODE *(int *)q = 5; COPY_FN(q + 0x148, &m.row[1]);
+#define LANDCODE COPY_FN(q + 0x13c, &v);
+#ifndef COPYUP
+#define COPYUP COPY_FN
+#endif
 #define LOCALS OPEN DropTris tris; int cell[2]; DropVec4 v;
 #define CASE0DECL DropMatrix m, playerMatrix; DropVec4 a, b;
 #define RAYDECL DropMatrix m; ALIGNED DropVec4 rayFrom; ALIGNED DropVec4 rayTo;
