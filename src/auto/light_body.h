@@ -53,9 +53,23 @@
   if (light->type == 4)
   {
     __imp__RtlEnterCriticalSection(&D_003326AC);
+#ifdef V_CVAR
+    int color = (func_00131460(light->color.r * 255.0f) & 0xff) | 0xffffff00;
+    color <<= 8;
+    color |= func_00131460(light->color.g * 255.0f) & 0xff;
+    color <<= 8;
+    color |= func_00131460(light->color.b * 255.0f) & 0xff;
+    func_00088F10(0x8a, color);
+#elif defined(V_ARGB)
+    func_00088F10(0x8a, (0xff << 24) | ((func_00131460(light->color.r * 255.0f) & 0xff) << 16)
+      | ((func_00131460(light->color.g * 255.0f) & 0xff) << 8)
+      | (func_00131460(light->color.b * 255.0f) & 0xff));
+#elif defined(V_NOCOL)
+#else
     func_00088F10(0x8a, ((((func_00131460(light->color.r * 255.0f) & 0xff) | (0xff << 8)) << 8
       | (func_00131460(light->color.g * 255.0f) & 0xff)) << 8)
       | (func_00131460(light->color.b * 255.0f) & 0xff));
+#endif
     switch (light->attenuation)
     {
       case 1:
