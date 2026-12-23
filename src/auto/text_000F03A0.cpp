@@ -30,10 +30,51 @@ void func_00120E70(float, float, float, float);
 
 extern "C" const float D_001D2800, D_001D28C0;
 
-#define RECT_ARGS(r) (float)((double)((r).x1 - 0x140) + D_001D2800), (float)(double)(r).y1, \
-                     (float)((double)((r).x2 - 0x140) + D_001D2800), (float)(double)(r).y2
-/* The original passes icon to func_000EDBC0 in edi (link-time code generation). */
-#define DRAW_ICON(icon, r, dim) func_000EDBC0(RECT_ARGS(r), dim)
+/* The icon drawing helper is file-local in the original (icon arrives in edi);
+   this file is part of the same original source file as text_000ED750.cpp. */
+static __declspec(noinline) void func_000EDBC0(float x1, float y1, float x2, float y2, int dimmed, int icon)
+{
+  extern float D_003246E0, D_001D27B0, D_001D27EC, D_001D31C8;
+  extern char D_001E59B8, D_001E59B0, D_001E59A8, D_00324670;
+  extern int D_001E59A4, D_003246F8;
+  int _func_0011BDD0(...), _func_00133F30(...), _func_0011E4A0(...);
+  float color[4];
+  int state[21];
+  int mode;
+  char dim = (char)dimmed;
+
+  mode = (D_00324640 < 1.0f || dim) ? 2 : 1;
+  state[0] = mode;
+  state[1] = mode;
+  state[2] = _func_0011BDD0(**(int **)(&D_001E59B8 + icon * 0x14), 0);
+  state[6] = 3;
+  state[10] = 4;
+  state[11] = 5;
+  state[12] = 0;
+  state[18] = 6;
+  state[17] = 0;
+  state[19] = 2;
+  _func_00133F30(state);
+  color[0] = 1.0f;
+  color[1] = 1.0f;
+  color[2] = 1.0f;
+  color[3] = D_00324640;
+  if (dim)
+    color[3] = D_00324640 * 0.5f;
+  if (D_001E59A4 == icon || (D_003246F8 > -1 && (&D_00324670)[D_003246F8 * 5] == icon)) {
+    float grow = D_003246E0 * 10.0f;
+    x1 -= grow;
+    x2 += grow;
+    y1 -= grow;
+    y2 += grow;
+  }
+  _func_0011E4A0(*(int *)&x1, *(int *)&y1, *(int *)&x2, *(int *)&y2, &D_001E59A8 + icon * 0x14, &D_001E59B0 + icon * 0x14, color, 0x3f800000);
+  *(short *)(**(int **)(&D_001E59B8 + icon * 0x14) + 0x2a) -= 1;
+}
+
+#define RECT_ARGS(r) (float)((r).x1 - 0x140) + 320.0f, (float)(r).y1, \
+                     (float)((r).x2 - 0x140) + 320.0f, (float)(r).y2
+#define DRAW_ICON(icon, r, dim) func_000EDBC0(RECT_ARGS(r), dim, icon)
 
 void func_000F03A0(unsigned char slot, char *name)
 {
