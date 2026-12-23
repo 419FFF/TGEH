@@ -3,6 +3,9 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 struct C2FVec { float x, y, z, w; };
+struct PlasmaVertex { float x, y, z; unsigned char r, g, b, a; float normal[4]; float width, height; int frame; int pad; };
+struct PlasmaSource { int *obj; int rest[10]; };
+extern "C" void *memcpy(void *, const void *, unsigned);
 
 void func_000C2DA0(void)
 {
