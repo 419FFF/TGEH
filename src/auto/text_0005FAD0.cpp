@@ -32,7 +32,6 @@ char func_0005FAD0(float *p, float *q, float *r) {
     }
     return 1;
 }
-#pragma optimize("sy", on)
 unsigned int func_0005FBC0(float *a, unsigned int n)
 {
     unsigned int i;
