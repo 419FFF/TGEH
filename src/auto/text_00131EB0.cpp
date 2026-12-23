@@ -224,11 +224,6 @@ static __declspec(noinline) void func_00132300(VertexStream *stream, unsigned in
   }
 }
 
-static inline void FillStream(MeshBuffers *buffers, int n, void *src)
-{
-  FillBuffer(&buffers->streams[n], src, buffers->vertexCount, buffers->streams[n].stride);
-}
-
 /* fills the vertex streams the mesh's format has */
 static __declspec(noinline) void func_00132350(MeshBuffers *buffers, MeshData *mesh)
 {
