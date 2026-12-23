@@ -188,9 +188,9 @@ static __declspec(noinline) int func_0013E140(unsigned short key, S_0013E290 ver
       return node->handle;
   }
   if (!D_0037A5D8[vertex.b]) {
-    int size = func_0013DFD0(0, vertex.b) * 4;
-    void *data = func_00116A90(size, 1, 0);
-    memcpy(data, D_0037A9D8, size);
+    int count = func_0013DFD0(vertex.b);
+    void *data = func_00116A90(count * 4, 1, 0);
+    memcpy(data, D_0037A9D8, count * 4);
     D_0037A5D8[vertex.b] = data;
   }
   void *declaration = D_0037A5D8[vertex.b];
