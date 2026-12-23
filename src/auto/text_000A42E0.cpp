@@ -1005,6 +1005,4 @@ template <__int64 M> static __forceinline void hud_draw(int param_1) {
     }
     _func_00084740();
 }
-void _func_000A42E0(int param_1) {
-    hud_draw<0x40002>(param_1);
-}
+
