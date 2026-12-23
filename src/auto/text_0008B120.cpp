@@ -8,16 +8,18 @@
 
 #pragma optimize("sy", on)
 
-void func_0008B120(int object)
+#pragma optimize("", on)
+void func_0008B120(int param_1, int param_2)
 {
-    int func_00116A90(...);
-    void func_0011DED0(...);
-    int *data = (int *)func_00116A90(0x10, 1, 0);
-    *(int **)(object + 0x17c) = data;
-    ((float *)data)[0] = 0.0f;
-    ((float *)data)[1] = 0.0f;
-    ((float *)data)[2] = 0.0f;
-    ((float *)data)[3] = 0.0f;
-    func_0011DED0(object);
+  int func_00116A90(...);
+  int func_0011DED0(...);
+  undefined4 *puVar1;
+
+  puVar1 = (undefined4 *)func_00116A90(0x10,1,0);
+  *(undefined4 **)(param_1 + 0x17c) = puVar1;
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  puVar1[2] = 0;
+  puVar1[3] = 0;
+  func_0011DED0(param_1);
 }
-#pragma optimize("y", off)
