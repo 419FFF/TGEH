@@ -1112,7 +1112,7 @@ void func_0012BF00(XmModule *mod)
         break;
 
       case 29:
-        if (new_var3)
+        if (note->param)
       {
         chan->tremorOn = hi + 1;
         chan->tremorOff = lo + 1;
