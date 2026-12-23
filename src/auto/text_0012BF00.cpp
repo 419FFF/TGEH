@@ -512,12 +512,14 @@ template <int P, int S, int M, int E, int F, int G, int D> static __forceinline 
           case 1:
             if (lo)
               chan->finePortaUp = lo;
-            chan->period -= chan->finePortaUp * 4;
+            if (F == 0) chan->period -= chan->finePortaUp * 4;
+            if (F == 1) chan->period -= chan->finePortaUp << 2;
             break;
           case 2:
             if (lo)
               chan->finePortaDown = lo;
-            chan->period += chan->finePortaDown * 4;
+            if (F == 0) chan->period += chan->finePortaDown * 4;
+            if (F == 1) chan->period += chan->finePortaDown << 2;
             break;
           case 4:
             chan->waveControl = (chan->waveControl & 0xf0) | lo;
