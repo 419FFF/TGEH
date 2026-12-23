@@ -98,11 +98,11 @@
             D_00313DAC = 0x12f;
         }
         break;
-    case 10: {
-        unsigned int t;
-        Obj_000B0F10* obj;
-        int r;
-        void* buf;
+          case 10: {
+          DECL_T
+          Obj_000B0F10* obj;
+          int r;
+          DECL_BUF
         Obj_0011BF40* res;
         int arr[0x40];
         Params_00138E80 params;
