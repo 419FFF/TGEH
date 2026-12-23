@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 
+/* The sound system's state, private to its source file. */
+static undefined4 D_001E8878 = 8;
 
 void _func_0013AD40(void *p,void *arg) {
 void _func_0011C3E0(void*);void _func_0011C3B0(void*,void*,void*);void _func_0013A120(float);extern int _D_001E8878;
@@ -54,10 +56,12 @@ void _func_0013AE30(void)
       _func_0013AF50(_D_00334C98);
       _func_001AF9D9(*(int *)(it + 0x88), &st);
       _func_0013AF70(_D_00334C98);
-      if ((st & 1) == 0)
-        _func_0013AB30((*(volatile int *)(it + 0x24), it));
-      else
+      if ((st & 1) == 0) {
+        if (*(volatile int *)(it + 0x24)) {}
+        _func_0013AB30(it);
+      } else {
         _func_0013A960(it);
+      }
     }
     node = next;
   }
