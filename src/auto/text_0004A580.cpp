@@ -512,7 +512,6 @@ void _func_0004A580(int a)
     {
         float d[3];
         float v[3];
-        __declspec(align(16)) float m2[16];
         __declspec(align(16)) float m[16];
         func_0012F120(m);
         IN(v, 0) = IN(a, 0xe8);
