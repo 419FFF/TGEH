@@ -161,63 +161,59 @@ int __cdecl _func_00144BC6(unsigned short *p, unsigned int *dst, int *fmt)
   int func_00144B17(...);
   int func_00144AA5(...);
   int func_00144B4B(...);
-  unsigned int tmp[3];
   unsigned int man[3];
-  unsigned int se = p[5];
-  unsigned int sign = se & 0x8000;
-  int e = (se & 0x7fff) - 0x3fff;
-  int result;
+  unsigned int saved[3];
+  int e = (p[5] & 0x7fff) - 0x3fff;
+  unsigned int sign = p[5] & 0x8000;
   int exp;
+  int ret;
   man[0] = *(unsigned int *)((char *)p + 6);
   man[1] = *(unsigned int *)((char *)p + 2);
   man[2] = (unsigned int)p[0] << 16;
   if (e == -0x3fff) {
     exp = 0;
     if (func_00144B32(man)) {
-      result = 0;
-      goto done;
+      ret = 0;
+    } else {
+      memset(man, 0, 12);
+      ret = 2;
     }
-    memset(man, 0, 12);
-    result = 2;
   } else {
-    func_00144B17(tmp, man);
+    func_00144B17(saved, man);
     if (func_00144AA5(man, fmt[2])) e++;
     if (e < fmt[1] - fmt[2]) {
       memset(man, 0, 12);
       exp = 0;
-      result = 2;
-    } else if (e > fmt[1]) {
-      if (e >= fmt[0]) {
-        memset(man, 0, 12);
-        man[2] |= 0x80000000;
-        func_00144B4B(man, fmt[3]);
-        exp = fmt[5] + fmt[0];
-        result = 1;
-      } else {
-        man[2] &= 0x7fffffff;
-        exp = fmt[5] + e;
-        func_00144B4B(man, fmt[3]);
-        result = 0;
-      }
-      goto done;
-    } else {
-      func_00144B17(man, tmp);
-      func_00144B4B(man, fmt[1] - e);
+      ret = 2;
+    } else if (e <= fmt[1]) {
+      int shift = fmt[1] - e;
+      func_00144B17(man, saved);
+      func_00144B4B(man, shift);
       func_00144AA5(man, fmt[2]);
       func_00144B4B(man, fmt[3] + 1);
       exp = 0;
-      result = 2;
+      ret = 2;
+    } else if (e >= fmt[0]) {
+      memset(man, 0, 12);
+      man[0] |= 0x80000000;
+      func_00144B4B(man, fmt[3]);
+      exp = fmt[5] + fmt[0];
+      ret = 1;
+    } else {
+      man[0] &= 0x7fffffff;
+      exp = fmt[5] + e;
+      func_00144B4B(man, fmt[3]);
+      ret = 0;
     }
   }
-done:
-  man[2] = (exp << (0x1f - fmt[3])) | (sign ? 0x80000000 : 0) | man[2];
+  exp = (exp << (0x1f - fmt[3])) | (sign ? 0x80000000 : 0) | man[0];
   if (fmt[4] == 0x40) {
-    dst[1] = man[2];
+    dst[1] = exp;
     dst[0] = man[1];
   } else if (fmt[4] == 0x20) {
-    dst[0] = man[2];
+    dst[0] = exp;
   }
-  return result;
+  return ret;
 }
 #pragma optimize("", on)
 
@@ -508,75 +504,74 @@ int __cdecl func_00145235(int fh, const char *buf, unsigned int cnt)
   int func_001468B3(...);
   int func_001460E8(...);
   int __stdcall func_0010BB8D(void *, const void *, unsigned long, int *, void *);
-  int func_0010AA7B(...);
-  int lfcount = 0;
-  int written = 0;
-  int err;
+  unsigned long func_0010AA7B(...);
+  int lfcount;
+  int written;
+  unsigned long err;
   int n;
-  int *slot;
-  int off;
+  int done;
   const char *p;
-  int total;
-  char tmp[0x400];
-  char *out;
   char c;
+  char tmp[0x401];
+  char *out;
 
-  if (cnt == 0) return 0;
-  slot = (int *)((char *)D_0037C300 + (fh >> 5) * 4);
-  off = (fh & 0x1f) * 0x28;
-  if (*(unsigned char *)(*slot + off + 4) & 0x20)
+  lfcount = written = 0;
+  if (cnt == 0)
+    return 0;
+#define SLOT (*(char **)((char *)D_0037C300 + (fh >> 5) * 4) + (fh & 0x1f) * 0x28)
+  if (SLOT[4] & 0x20)
     func_001468B3(fh, 0, 0, 2);
-  if (*(unsigned char *)(*slot + off + 4) & 0x80) {
+  if (SLOT[4] & 0x80) {
     p = buf;
     err = 0;
-    if (cnt != 0) {
-      do {
-        unsigned int used = p - buf;
-        out = tmp;
-        n = 0;
-        do {
-          if (cnt <= used) break;
-          c = *p++;
-          used++;
-          if (c == '\n') {
-            lfcount++;
-            *out++ = '\r';
-            n++;
-          }
-          *out++ = c;
+    while ((unsigned int)(p - buf) < cnt) {
+      out = tmp;
+      n = 0;
+      while (n < 0x400 && (unsigned int)(p - buf) < cnt) {
+        c = *p++;
+        if (c == '\n') {
+          lfcount++;
+          *out++ = '\r';
           n++;
-        } while (n < 0x400);
-        total = out - tmp;
-        if (!func_0010BB8D(*(void **)(*slot + off), tmp, total, &n, 0)) {
-          err = func_0010AA7B();
-          break;
         }
-        written += n;
-        if (n < total) break;
-      } while ((unsigned int)(p - buf) < cnt);
+        *out++ = c;
+        n++;
+      }
+      if (func_0010BB8D(*(void **)SLOT, tmp, out - tmp, &done, 0)) {
+        written += done;
+        if (done < out - tmp)
+          break;
+      } else {
+        err = func_0010AA7B();
+        break;
+      }
     }
   } else {
-    if (func_0010BB8D(*(void **)(*slot + off), buf, cnt, &n, 0)) {
+    if (func_0010BB8D(*(void **)SLOT, buf, cnt, &done, 0)) {
       err = 0;
-      written = n;
+      written = done;
     } else {
       err = func_0010AA7B();
     }
   }
-  if (written != 0) return written - lfcount;
-  if (err != 0) {
-    if (err == 5) {
-      *func_001460D6() = 9;
-      *func_001460DF() = err;
+  if (written == 0) {
+    if (err != 0) {
+      if (err == 5) {
+        *func_001460D6() = 9;
+        *func_001460DF() = err;
+      } else {
+        func_001460E8(err);
+      }
+    } else if ((SLOT[4] & 0x40) && *buf == 0x1a) {
+      return 0;
     } else {
-      func_001460E8(err);
+      *func_001460D6() = 0x1c;
+      *func_001460DF() = 0;
     }
     return -1;
   }
-  if ((*(unsigned char *)(*slot + off + 4) & 0x40) && *buf == 0x1a) return 0;
-  *func_001460D6() = 0x1c;
-  *func_001460DF() = 0;
-  return -1;
+  return written - lfcount;
+#undef SLOT
 }
 
 #pragma optimize("s", on)
