@@ -81,6 +81,8 @@ static inline void fall_move(FallState *self, FallVec *start, FallVec *end, floa
     if (loop) self->looping = 1;
 }
 
+/* Draft of func_000328C0 for VC 7.1 without /arch:SSE, not used by the build yet: fall_update<4> is the best
+   (score 4852 with try_compiler); the other bits of N are variants that were tried. */
 #define BIT(k) ((N >> (k)) & 1)
 template <int N> static __forceinline void fall_update(FallObject *object, FallState *self)
 {
