@@ -279,13 +279,38 @@ void func_00049F90(int *p)
   func_00131990(D_001D29C7);
 }
 
-void __fastcall func_0004A210(int obj, float *out)
+/* A patrolling enemy's state (the actor's +0x110). */
+struct Patrol {
+    int state;
+    float start[3];
+    float dir[3];
+    float unk1C[2];
+    float length;
+    float *unk28[3];
+    float *speed;
+    int unk38[6];
+    int animForward;
+    int animBack;
+    int animJump;
+    int unk5C[10];
+    float t;
+    float forwardRate;
+    float backRate;
+    float unk90[3];
+    float unk9C;
+    float curSpeed;
+    int unkA4;
+    char unkA8;
+    bool func_0004A2A0(int actor);
+};
+
+float __fastcall func_0004A210(int obj, float *out)
 {
     struct V { float x, y, z; };
     void func_0004FDE0(V *);
     float func_0012E8A0(void *, V *);
     void func_0012ED00(V *, void *, float);
-    void func_0012E7B0(float *, void *);
+    float func_0012E7B0(float *, void *);
     V a, c;
     func_0004FDE0(&c);
     a.x = *(float *)(obj + 4) - c.x;
