@@ -9,6 +9,9 @@ extern "C" unsigned char __readfsbyte(unsigned long);
 extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall KeBugCheck(unsigned long);
 namespace kb { extern "C" __declspec(dllimport) void __stdcall KeBugCheck(unsigned long); }
 extern int D_003252D4;
+/* the thread's C runtime data: a slot in the thread local storage */
+struct ThreadSlots { int unk0[3]; int *data; };
+extern __declspec(thread) ThreadSlots threadSlots;
 extern int D_0037C40C;
 void __stdcall func_00142902(int);
 
@@ -464,11 +467,23 @@ void _func_001432F6(int n) {
 }
 int _func_0014331E(unsigned char flags)
 {
-    if (flags & 0x20) return 5;
-    if (flags & 8) return 1;
-    if (flags & 4) return 2;
-    if (flags & 1) return 3;
-    return ((unsigned int)flags >> 1 & 1) * 4;
+  if (flags & 0x20)
+  {
+    return 5;
+  }
+  if (flags & 8)
+  {
+    return 1;
+  }
+  if (flags & 4)
+  {
+    return 2;
+  }
+  if (flags & 1)
+  {
+    return 3;
+  }
+  return (((unsigned int) flags) >> 1) * 4;
 }
 
 double _func_0014334B(void *type, unsigned int opcode, double arg1, double arg2, double retval, unsigned int cw) {
