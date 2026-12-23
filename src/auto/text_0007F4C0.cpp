@@ -9,6 +9,58 @@ struct SpNode { char pad0[0x2c]; int **p2c; char pad1[0x11c]; SpVert *v; };
 struct SpPart { float f[5]; float pad[6]; };
 struct SpEmit { SpNode *a; SpNode *b; SpPart p[16]; float f2c8; float f2cc; };
 extern SpEmit D_002FB3E8[];
+extern unsigned int func_00131310(void);
+
+/* A burst of 16 sprites: two objects that hold them, how each one moves, and the time left. */
+struct BurstSprite {
+  float x, y, z;
+  unsigned char b, g, r, a;
+  float u0, v0, u1, v1;
+  float w, h;
+  int frame;
+  int pad;
+};
+struct BurstObject { char pad00[0x2c]; int *anim; char pad30[0x11c]; BurstSprite *sprites; };
+struct BurstMove { float x, y, z, size, life; char pad14[0x18]; };
+struct Burst { BurstObject *obj[2]; BurstMove move[16]; float time, rate; };
+extern Burst _D_002FB3E8[2];
+
+/* Gives a sprite one of the four quarters of its texture. */
+static inline void burst_uv(BurstSprite *sprite)
+{
+  switch (func_00131310() & 4) {
+  case 0:
+    sprite->u0 = 0.0f;
+    sprite->v0 = 0.0f;
+    sprite->u1 = 0.5f;
+    sprite->v1 = 0.5f;
+    break;
+  case 1:
+    sprite->u0 = 0.5f;
+    sprite->v0 = 0.0f;
+    sprite->u1 = 1.0f;
+    sprite->v1 = 0.5f;
+    break;
+  case 2:
+    sprite->u0 = 0.0f;
+    sprite->v0 = 0.5f;
+    sprite->u1 = 0.5f;
+    sprite->v1 = 1.0f;
+    break;
+  case 3:
+    sprite->u0 = 0.5f;
+    sprite->v0 = 0.5f;
+    sprite->u1 = 1.0f;
+    sprite->v1 = 1.0f;
+    break;
+  }
+}
+static inline Burst *burst_find(void)
+{
+  for (int i = 0; i < 2; i++)
+    if (_D_002FB3E8[i].time == 0.0f) return &_D_002FB3E8[i];
+  return 0;
+}
 int _func_0011CD40(...),_func_0011CDF0(...),_func_0011CE10(...),_func_0011CE20(...),_func_0011CE30(...),_func_0011CE50(...),_func_0011CF30(...),_func_0011CFC0(...);
 
 
