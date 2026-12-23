@@ -177,6 +177,7 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
         else fall_move(self, &start, &end, 0.2f, 0);
         self->respawn = 1;
     }
+    CUT(6);
     if (HITS & 0x20) {
         FallVec start, end;
         func_00011CB0(self->mtx, self->home);
