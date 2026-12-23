@@ -163,9 +163,8 @@ static __forceinline int XmPeriod(unsigned char flags, unsigned char note, const
     next = j + 1; \
     start = (ins)->volPoints[j].value << 16; \
     from = (ins)->volPoints[j].pos; \
-    span = (ins)->volPoints[j + 1].pos - from; \
-    if (span) \
-      (chan)->volEnv.delta = (((ins)->volPoints[next].value << 16) - start) / span; \
+    if ((ins)->volPoints[j + 1].pos - (ins)->volPoints[j].pos) \
+      (chan)->volEnv.delta = (((ins)->volPoints[next].value << 16) - ((ins)->volPoints[j].value << 16)) / ((ins)->volPoints[j + 1].pos - (ins)->volPoints[j].pos); \
     else \
       (chan)->volEnv.delta = 0; \
     frac = ((chan)->volEnv.tick - from) * (chan)->volEnv.delta + start; \
