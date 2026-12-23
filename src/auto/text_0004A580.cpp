@@ -432,6 +432,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
                 s->angle -= 0.1f;
             else
                 s->angle = f;
+            if (skip & 128) break;
             if (anim_is_playing(a + 0x64) == 0) {
                 if (enemy_sense_player(a, s->sense, s->unk7C, 0, 1, 0) & 4) {
                     s->state = 13;
