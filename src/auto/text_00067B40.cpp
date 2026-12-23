@@ -25,9 +25,8 @@ void func_00067B40(int param_1)
     for (unsigned int i = 0; i < model->count; i++) {
         if (D_002F77B4 > D_002F77B8) return;
         Part *part = &model->parts[i];
-        Entry *entry = &((Entry *)D_002F77B0)[D_002F77B4];
-        entry->match = 0;
-        entry->part = part;
+        ((Entry *)D_002F77B0)[D_002F77B4].match = 0;
+        ((Entry *)D_002F77B0)[D_002F77B4].part = part;
         if (func_0013F294(&D_001D5730, part->name, 10) == 0) {
             ((Entry *)D_002F77B0)[D_002F77B4].used = 1;
             char *name = part->name;
