@@ -7,10 +7,11 @@
 
 extern int _D_00307C78;
 
+#define inline __forceinline
 struct Vector4 {
   float x, y, z, w;
-  Vector4() {}
-  Vector4(float fx, float fy, float fz, float fw) { x = fx; y = fy; z = fz; w = fw; }
+  __forceinline Vector4() {}
+  __forceinline Vector4(float fx, float fy, float fz, float fw) { x = fx; y = fy; z = fz; w = fw; }
 };
 struct QuadVertex { Vector4 pos; float u, v; };
 struct QuadVertex2 { Vector4 pos; float u0, v0, u1, v1; };
