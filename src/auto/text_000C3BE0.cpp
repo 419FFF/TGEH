@@ -310,65 +310,44 @@ found:
 
 void func_000C4600(void)
 {
-  extern char D_00315454, D_00315714;
-  extern int D_00315450, D_00315458, D_0031545C, D_00315460, D_0031546C, D_00315474;
-  extern float D_00315464, D_00315468, D_00315478;
-  extern float D_00314F80, D_00314F84, D_00314F88, D_00314F60, D_00314F64, D_00314F68;
-  extern float D_001D4F28, D_001D3418, D_001D27B0, D_001D9CD0, D_001D27F8;
+  struct Vec { float x, y, z; };
+  struct Slot { int obj; char active; Vec pos; float vx, vy, vz; int pad; float spin, w; };
+  struct Game { char unk0[0x58]; Vec ship; char unk64[0x14]; Vec boss; char unk84[0x4C4]; Slot shots[16]; };
+  extern char D_00314F08[];
   extern int D_00315CCC;
-  double func_00131230(float);
-  double func_00131250(float);
-  double func_00131760(void);
-  int func_0012F120(void *);
-  int func_0012FE20(void *, int, int, int);
-  int func_001105E0(int, void *, int);
-  int func_00110330(int, int);
-  int func_00110000(int);
-  int sound_play(int, int);
-  __declspec(align(16)) struct {
-    char pad[0x30];
-    int x;
-    int y;
-    int z;
-  } buf;
+  float func_00131230(float), func_00131250(float), func_00131760(void);
+  int func_0012F120(void *), func_0012FE20(void *, int, int, int), func_001105E0(int, void *, int), func_00110330(int, int), func_00110000(int), func_00103990(int, int);
+  __declspec(align(16)) struct { char pad[0x30]; Vec pos; } buf;
   int n, i;
-  char *p;
-  float f, x;
-  double y, k;
 
   for (n = 0; n < 8; n++) {
-    i = 0;
-    p = &D_00315454;
-    do {
-      if (*p == 0) {
-        i *= 0x2c;
-        f = (float)n * D_001D4F28;
-        *(int *)((char *)&D_00315458 + i) = *(int *)&D_00314F80;
-        *(int *)((char *)&D_0031545C + i) = *(int *)&D_00314F84;
-        *(int *)((char *)&D_00315460 + i) = *(int *)&D_00314F88;
-        x = (float)(func_00131230(f) * D_001D3418 + D_00314F60 - D_00314F80);
-        y = func_00131250(f) * D_001D3418 + D_00314F64 - D_00314F84;
-        *(int *)((char *)&D_0031546C + i) = 0xc4fa0000;
-        *((char *)&D_00315454 + i) = 1;
-        *(int *)((char *)&D_00315474 + i) = 0;
-        k = D_001D27B0 / (D_00314F68 - D_00314F88);
-        *(float *)((char *)&D_00315464 + i) = (float)(k * x * D_001D9CD0);
-        *(float *)((char *)&D_00315468 + i) = (float)(y * k * D_001D9CD0);
-        *(float *)((char *)&D_00315478 + i) = (float)(func_00131760() * D_001D27F8 - D_001D3418);
+    for (i = 0; i < 16; i++) {
+      if (!((Game *)D_00314F08)->shots[i].active) {
+        float angle = n * 0.785398185f;
+        ((Game *)D_00314F08)->shots[i].pos.x = ((Game *)D_00314F08)->boss.x;
+        ((Game *)D_00314F08)->shots[i].pos.y = ((Game *)D_00314F08)->boss.y;
+        ((Game *)D_00314F08)->shots[i].pos.z = ((Game *)D_00314F08)->boss.z;
+        float dx = func_00131230(angle) * 500.0f + ((Game *)D_00314F08)->ship.x - ((Game *)D_00314F08)->boss.x;
+        float dy = func_00131250(angle) * 500.0f + ((Game *)D_00314F08)->ship.y - ((Game *)D_00314F08)->boss.y;
+        float inv = 1.0f / (((Game *)D_00314F08)->ship.z - ((Game *)D_00314F08)->boss.z);
+        ((Game *)D_00314F08)->shots[i].vz = -2000.0f;
+        ((Game *)D_00314F08)->shots[i].active = 1;
+        ((Game *)D_00314F08)->shots[i].spin = 0.0f;
+        ((Game *)D_00314F08)->shots[i].vx = dx * inv * -2000.0f;
+        ((Game *)D_00314F08)->shots[i].vy = dy * inv * -2000.0f;
+        ((Game *)D_00314F08)->shots[i].w = func_00131760() * 1000.0f - 500.0f;
         func_0012F120(&buf);
         func_0012FE20(&buf, 0, 0, 0);
-        buf.x = *(int *)((char *)&D_00315458 + i);
-        buf.y = *(int *)((char *)&D_0031545C + i);
-        buf.z = *(int *)((char *)&D_00315460 + i);
-        func_001105E0(*(int *)(*(int *)((char *)&D_00315450 + i) + 0x2c), &buf, 0);
-        func_00110330(*(int *)(*(int *)((char *)&D_00315450 + i) + 0x2c), 1);
-        func_00110000(*(int *)(*(int *)((char *)&D_00315450 + i) + 0x2c));
-        sound_play(D_00315CCC, 0);
+        buf.pos.x = ((Game *)D_00314F08)->shots[i].pos.x;
+        buf.pos.y = ((Game *)D_00314F08)->shots[i].pos.y;
+        buf.pos.z = ((Game *)D_00314F08)->shots[i].pos.z;
+        func_001105E0(*(int *)(((Game *)D_00314F08)->shots[i].obj + 0x2c), &buf, 0);
+        func_00110330(*(int *)(((Game *)D_00314F08)->shots[i].obj + 0x2c), 1);
+        func_00110000(*(int *)(((Game *)D_00314F08)->shots[i].obj + 0x2c));
+        func_00103990(D_00315CCC, 0);
         break;
       }
-      p += 0x2c;
-      i++;
-    } while ((int)p < (int)&D_00315714);
+    }
   }
 }
 
