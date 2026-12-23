@@ -107,8 +107,81 @@ void func_000ABB80(void)
 }
 
 void *memcpy(void *,const void *,unsigned int);
-void func_000ABC40(void){int func_0012F120(...),func_0012FC50(...),func_0012FCF0(...),func_0012FD80(...),func_0012E750(...),func_0012F270(...),func_00130590(...),vec3_rotate(...),func_0012F730(...),func_0012E650(...),vec3_add_to(...),func_001105E0(...);extern float D_00313498,D_00307DB4,D_001D27B0,D_001D342C;extern char D_003137D0,D_003137F8,D_003137C4[];extern int D_003135A0[],D_003135C0[];char local[76];double f;int i,j,k;int a[16];if((unsigned char)D_003137D0!=0xff){func_0012F120(local);f=(double)D_001D27B0-(double)(D_00313498-D_00307DB4);if((double)D_001D27B0<f)f=D_001D27B0;if(D_003137F8)f=D_001D27B0;f=f*(double)D_001D342C;switch(D_003137D0){case 0:func_0012FC50(local,(float)f);break;case 1:func_0012FCF0(local,(float)f);break;case 2:func_0012FD80(local,(float)f);break;}for(i=0;i<4;i++){j=(unsigned char)D_003137C4[i];k=D_003135A0[j];memcpy(a,(char*)D_003135C0+j*64,64);func_0012E750(&a[12]);func_0012E650(&a[12],k+0xc0);func_0012F270(a,local);func_00130590(a);vec3_rotate(&a[12],a);vec3_add_to(&a[12],k+0xc0);func_001105E0(k,a,0);func_0012F730(D_003135A0[j]+8,k,a);}if(D_00313498<D_00307DB4)D_003137D0=-1;}}
+#pragma optimize("p", off)
+void func_000ABC40(void)
+{
+  int func_0012F120(...);
+  void func_0012FC50(char *, float);
+  void func_0012FCF0(char *, float);
+  void func_0012FD80(char *, float);
+  int func_0012E750(...);
+  int func_0012F270(...);
+  int func_00130590(...);
+  int func_0012F610(...);
+  int func_0012F730(...);
+  int func_0012E650(...);
+  int func_0012E590(...);
+  int func_001105E0(...);
+  extern float D_00313498, D_00307DB4;
+  extern char D_003137D0, D_003137F8;
+  extern unsigned char D_003137C4[4];
+  extern int *D_003135A0[];
+  extern int D_003135C0[][4][4];
+  float t;
+  unsigned int i;
+  int obj;
+  int *src;
+  __declspec(align(16)) int m[4][4];
+  char rot[64];
 
+  if (D_003137D0 == -1) return;
+  func_0012F120(rot);
+  t = 1.0f - (D_00313498 - D_00307DB4);
+  if (t > 1.0f) t = 1.0f;
+  if (D_003137F8) t = 1.0f;
+  t *= 1.57079637f;
+  switch (D_003137D0) {
+    case 0:
+      func_0012FC50(rot, t);
+      break;
+    case 1:
+      func_0012FCF0(rot, t);
+      break;
+    case 2:
+      func_0012FD80(rot, t);
+      break;
+  }
+  for (i = 0; i < 4; i++) {
+    obj = D_003135A0[D_003137C4[i]][0];
+    src = D_003135C0[D_003137C4[i]][0];
+    m[0][0] = src[0];
+    m[0][1] = src[1];
+    m[0][2] = src[2];
+    m[0][3] = src[3];
+    m[1][0] = src[4];
+    m[1][1] = src[5];
+    m[1][2] = src[6];
+    m[1][3] = src[7];
+    m[2][0] = src[8];
+    m[2][1] = src[9];
+    m[2][2] = src[10];
+    m[2][3] = src[11];
+    m[3][0] = src[12];
+    m[3][1] = src[13];
+    m[3][2] = src[14];
+    m[3][3] = src[15];
+    func_0012E750(m[3]);
+    func_0012E650(m[3], obj + 0xc0);
+    func_0012F270(m, rot);
+    func_00130590(m);
+    func_0012F610(m[3], m);
+    func_0012E590(m[3], obj + 0xc0);
+    func_001105E0(obj, m, 0);
+    func_0012F730(&D_003135A0[D_003137C4[i]][2], obj, m);
+  }
+  if (D_00307DB4 > D_00313498) D_003137D0 = -1;
+}
+#pragma optimize("", on)
 char __cdecl _func_000ABE30(int param_1)
 {
   extern signed char _D_003137D0;
