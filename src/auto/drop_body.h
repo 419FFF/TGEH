@@ -108,6 +108,8 @@
   struct Inline
   {
     static __forceinline void Copy(DropVec3 *d, const DropVec3 *s) { d->x = s->x; d->y = s->y; d->z = s->z; }
+    static __forceinline void CopyOther(DropVec3 *d, const DropVec3 *s) { if (d != s) { d->x = s->x; d->y = s->y; d->z = s->z; } }
+    static __forceinline DropVec3 *CopyRet(DropVec3 *d, const DropVec3 *s) { d->x = s->x; d->y = s->y; d->z = s->z; return d; }
     static __forceinline void Copy4(DropVec4 *d, const DropVec4 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
     static __forceinline void Set(DropVec4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
     static __forceinline void Set3(DropVec3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
