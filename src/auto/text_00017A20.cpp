@@ -2,6 +2,20 @@
 #include "common.h"
 #include "ghidra.h"
 
+struct Vec17A20 { float x, y, z; };
+
+/* what func_00018200's object keeps at +0x110 */
+struct S_00018200 {
+  int state;
+  Vec17A20 *idle;
+  int open, close, death;
+  int *unk14;
+  int sense[3];
+  float timer, angle, facing;
+  int root, nodes[5];
+  char unk48, spawned, ready;
+};
+
 static undefined4 D_002EB5B0;
 static undefined4 D_002EB5B4;
 
