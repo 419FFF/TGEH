@@ -385,7 +385,7 @@ static __forceinline void PlayRow(XmModule *mod)
       if (!chan->volEnv.stopped)
         func_0012BA40(chan, &chan->volEnv.pos, &chan->volEnv.tick, ins->volType, ins->volCount, ins->volPoints, ins->volLoopEnd, ins->volLoopStart, ins->volSustain, &chan->volEnv.value, &chan->volEnv.frac, &chan->volEnv.stopped, &chan->volEnv.delta, 2);
     }
-    else if (chan->keyoff)
+    if (!(ins->volType & 1) && chan->keyoff)
       chan->volEnv.value = 0;
     if ((ins->panType & 1) && !chan->panEnv.stopped)
       func_0012BA40(chan, &chan->panEnv.pos, &chan->panEnv.tick, ins->panType, ins->panCount, ins->panPoints, ins->panLoopEnd, ins->panLoopStart, ins->panSustain, &chan->panEnv.value, &chan->panEnv.frac, &chan->panEnv.stopped, &chan->panEnv.delta, 4);
