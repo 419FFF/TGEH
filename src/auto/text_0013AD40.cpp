@@ -2,27 +2,6 @@
 #include "common.h"
 #include "ghidra.h"
 
-/* Stops a sound object. The body of func_0013AB30 in text_00139D80.cpp: it's static, and the compiler only
-   passes its second argument in a register (eax) when it has seen the body, so the caller here needs this copy. */
-static __declspec(noinline) void func_0013AB30(int buffer, char *sound)
-{
-    extern int D_00334C98, D_00334C8C;
-    void func_0013AF50(int);
-    void func_0013AF70(int);
-    void func_0013A470(char *);
-    void func_0011C3E0(char *);
-    void func_0011C3B0(int *, char *, char *);
-
-    if (*(int *)(sound + 0x14)) {
-        func_0013AF50(D_00334C98);
-        func_0013A470(sound);
-        func_0011C3E0(sound);
-        func_0011C3B0(&D_00334C8C, sound, sound);
-        sound[0x1e] = 0;
-        *(int *)(sound + 0x14) = 0;
-        func_0013AF70(D_00334C98);
-    }
-}
 
 void _func_0013AD40(void *p,void *arg) {
 void _func_0011C3E0(void*);void _func_0011C3B0(void*,void*,void*);void _func_0013A120(float);extern int _D_001E8878;
