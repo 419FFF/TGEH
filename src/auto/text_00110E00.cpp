@@ -5,11 +5,11 @@
 struct Range { float min, max; };
 
 /* Whether two ranges overlap; how deep they do isn't needed here. */
-static __forceinline bool ranges_overlap(float min0, float max0, float min1, float max1)
+static __forceinline unsigned char ranges_overlap(float min0, float max0, float min1, float max1)
 {
   unsigned char func_00110A20(float, float, float, float, float *);
   float depth;
-  return func_00110A20(min0, max0, min1, max1, &depth) != 0;
+  return func_00110A20(min0, max0, min1, max1, &depth);
 }
 
 #pragma optimize("", on)
