@@ -172,7 +172,8 @@ L.out[15]=L.a[15];
 }
 #pragma optimize("", on)
 float _func_00131210(int);
-int _func_00133430(int *arr, int a, int b)
+/* Orders two blend weights by size: 1 when weight a is the bigger one (0x41: no weight yet), -1 when b is. */
+static __declspec(noinline) int func_00133430(int *arr, int a, int b)
 {
     if (b != 0x41) {
         float f = _func_00131210(arr[a]);
@@ -185,33 +186,37 @@ int _func_00133430(int *arr, int a, int b)
     return 0;
 }
 
-void _func_00133490(void *p) {
- extern unsigned int _D_001E82DC, _D_00331D68, _D_00331D6C, _D_00331D70;
- extern unsigned short _D_00331D74, _D_00331D78, _D_00331D7C, _D_00331D80;
- unsigned char *q=(unsigned char*)p;
- *(unsigned int*)(q+0x34)=_D_001E82DC; *(unsigned int*)(q+0x38)=_D_00331D68;
- *(unsigned int*)(q+0x3c)=_D_00331D6C; *(unsigned int*)(q+0x40)=_D_00331D70;
- *(unsigned short*)(q+0x2a)=_D_00331D74; *(unsigned short*)(q+0x2c)=_D_00331D78;
- *(unsigned short*)(q+0x2e)=_D_00331D7C; *(unsigned short*)(q+0x30)=_D_00331D80;
+/* Gives p the default blend weights and their indices. */
+static __declspec(noinline) void func_00133490(S33860 *p)
+{
+  extern unsigned int D_001E82DC, D_00331D68, D_00331D6C, D_00331D70;
+  extern unsigned short D_00331D74, D_00331D78, D_00331D7C, D_00331D80;
+  *(unsigned int *)&p->weights[0] = D_001E82DC;
+  *(unsigned int *)&p->weights[1] = D_00331D68;
+  *(unsigned int *)&p->weights[2] = D_00331D6C;
+  *(unsigned int *)&p->weights[3] = D_00331D70;
+  p->indices[0] = D_00331D74;
+  p->indices[1] = D_00331D78;
+  p->indices[2] = D_00331D7C;
+  p->indices[3] = D_00331D80;
 }
 
 void func_001334F0(S33860 *p) {
  extern float *D_00331C88; extern float D_001D27B8,D_001D27B0;
  extern unsigned int D_001E82DC,D_00331D68,D_00331D6C,D_00331D70;
  extern unsigned short D_00331D74,D_00331D78,D_00331D7C,D_00331D80;
- void func_00133490(S33860 *); int __fastcall func_00133430(unsigned int,unsigned int);
  unsigned short *idx=(unsigned short *)((char *)p+0x2a); float *out=(float *)((char *)p+0x34);
  float *w; unsigned int i; unsigned short a,b,c,d; float x,y,z,t; double r;
  if(!(p->f18&0x40000)) return;
  w=D_00331C88;
  if(!w){func_00133490(p);return;}
  idx[0]=65;idx[1]=65;idx[2]=65;idx[3]=65;
- for(i=0;i<*(unsigned short *)((char *)p+0x28);i++){
+ for(i=0;i<p->f28;i++){
  if((double)w[i]!=(double)D_001D27B8){
- if(func_00133430(i,idx[0])>0){idx[3]=idx[2];idx[2]=idx[1];idx[1]=idx[0];idx[0]=(unsigned short)i;}
- else if(func_00133430(i,idx[1])>0){idx[3]=idx[2];idx[2]=idx[1];idx[1]=(unsigned short)i;}
- else if(func_00133430(i,idx[2])>0){idx[3]=idx[2];idx[2]=(unsigned short)i;}
- else if(func_00133430(i,idx[3])>0)idx[3]=(unsigned short)i;
+ if(func_00133430((int *)w,i,idx[0])>0){idx[3]=idx[2];idx[2]=idx[1];idx[1]=idx[0];idx[0]=(unsigned short)i;}
+ else if(func_00133430((int *)w,i,idx[1])>0){idx[3]=idx[2];idx[2]=idx[1];idx[1]=(unsigned short)i;}
+ else if(func_00133430((int *)w,i,idx[2])>0){idx[3]=idx[2];idx[2]=(unsigned short)i;}
+ else if(func_00133430((int *)w,i,idx[3])>0)idx[3]=(unsigned short)i;
  }}
  a=idx[0];
  if(a==65){
@@ -334,7 +339,43 @@ void func_00133860(S33860 *p)
   RtlLeaveCriticalSection(&D_003326AC);
 }
 
-void __fastcall _func_001339F0(int port, int idx, int v) { extern int _D_00332458[]; extern int _D_00159EE8; extern int _D_00159EF0[]; extern int _D_001D5D08[]; extern void __stdcall _func_00149F20(int,int); extern void __stdcall _func_0014A0A0(int,int); extern void __stdcall _func_0014A0E0(int,int); extern void __stdcall _func_0014A030(int,int,int); int i = port * 32 + idx; if (_D_00332458[i] == v) return; if (idx < 12) { _D_00159EF0[i] = v; _D_00332458[i] = v; _D_00159EE8 |= 1 << port; return; } if (idx < 22) { _D_00159EF0[i] = v; _D_00332458[i] = v; _D_00159EE8 |= _D_001D5D08[idx]; return; } if (idx == 28) _func_00149F20(port, v); else if (idx == 29) _func_0014A0A0(port, v); else if (idx == 30) _func_0014A0E0(port, v); else if (idx <= 27) _func_0014A030(port, idx, v); else return; _D_00332458[i] = v; }
+void __fastcall _func_001339F0(int stage, int type, int value)
+{
+    extern int _D_00332458[], _D_00159EF0[], _D_001D5D08[];
+    extern int _D_00159EE8;
+    extern void __stdcall _func_00149F20(int, int);
+    extern void __stdcall _func_0014A0A0(int, int);
+    extern void __stdcall _func_0014A0E0(int, int);
+    extern void __stdcall _func_0014A030(int, int, int);
+
+    if (_D_00332458[stage * 32 + type] == value)
+        return;
+    if (type < 12) {
+        int bit = 1 << stage;
+        _D_00159EF0[stage * 32 + type] = value;
+        _D_00332458[stage * 32 + type] = value;
+        _D_00159EE8 |= bit;
+        return;
+    }
+    if (type < 22) {
+        int bits = _D_001D5D08[type];
+        int flags = _D_00159EE8;
+        flags |= bits;
+        _D_00159EF0[stage * 32 + type] = value;
+        _D_00332458[stage * 32 + type] = value;
+        _D_00159EE8 = flags;
+        return;
+    }
+    if (type == 28)
+        _func_00149F20(stage, value);
+    else if (type == 29)
+        _func_0014A0A0(stage, value);
+    else if (type == 30)
+        _func_0014A0E0(stage, value);
+    else if (type <= 27)
+        _func_0014A030(stage, type, value);
+    _D_00332458[stage * 32 + type] = value;
+}
 
 void _func_00133AB0(unsigned char i) { extern int _D_00332380[]; extern void __stdcall _func_0014BB30(int,int); if (_D_00332380[i] != 0) { _func_0014BB30(i,0); _D_00332380[i]=0; } }
 
