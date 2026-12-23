@@ -3,12 +3,17 @@
 #include <math.h>
 #include <xmmintrin.h>
 struct Row4 { float v[4]; };
-struct Axis { float x, y, z; int w; };
-static __forceinline void CrossAxis(Axis *out, const Axis *a, const Axis *b)
+struct Axis
 {
-  out->x = b->z * a->y - b->y * a->z;
-  out->y = b->x * a->z - b->z * a->x;
-  out->z = b->y * a->x - b->x * a->y;
+  float v[3];
+  int w;
+  __forceinline float &operator[](int i) { return v[i]; }
+};
+static __forceinline void CrossAxis(Axis &out, Axis &a, Axis &b)
+{
+  out[0] = a[1] * b[2] - a[2] * b[1];
+  out[1] = a[2] * b[0] - a[0] * b[2];
+  out[2] = a[0] * b[1] - a[1] * b[0];
 }
 
 extern float D_001D27B0;
