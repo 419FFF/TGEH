@@ -132,8 +132,7 @@ char *func_0008C380(char *s)
   char *g;
   float r, t;
 
-  d = *(char *volatile *)(s + 0x24);
-  d = (char *)func_0008C310();
+  d = (char *)func_0008C310(*(int *)(s + 0x24));
   *(char **)(d + 0x1c) = (char *)func_00116A90(*(int *)(s + 0x18) * 0x28, 1, 1);
   memset(*(void **)(d + 0x1c), 0, *(int *)(s + 0x18) * 0x28);
   sv = *(short *)(s + 0x18);
