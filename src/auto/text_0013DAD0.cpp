@@ -113,7 +113,7 @@ static __declspec(noinline) unsigned short func_0013DEC0(RenderKey *key, int sta
 
 static __declspec(noinline) unsigned short func_0013DF30(RenderKey *key)
 {
-  bool __cdecl func_00138480(int);
+  int func_00138480(void);
   unsigned int bits = 0;
   switch (key->flags & 0x60000) {
   case 0: bits = 0; break;
@@ -121,7 +121,7 @@ static __declspec(noinline) unsigned short func_0013DF30(RenderKey *key)
   case 0x40000: bits = 2; break;
   case 0x60000: bits = 3; break;
   }
-  if ((key->flags & 0x10) && func_00138480(0)) bits |= 8;
+  if ((key->flags & 0x10) && (char)func_00138480()) bits |= 8;
   else if (key->flags & 0x100000) bits |= 4;
   unsigned short result = func_0013DEC0(key, 3);
   result |= func_0013DEC0(key, 2);
