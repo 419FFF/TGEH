@@ -1,5 +1,6 @@
 /* 6 functions from 0x0001E550 to 0x0001F512, found by Ghidra. */
 #include "common.h"
+void _func_0001E7F0(int); void _func_0001E890(int);
 
 #pragma optimize("y", on)
 void __cdecl _func_0001E7F0(int p)
@@ -152,8 +153,8 @@ void func_0001EAC0(int p)
 {
     int *s;
     int st;
-    int a;
     int b;
+    int a;
     float d[3];
     float t;
     float r;
@@ -161,7 +162,6 @@ void func_0001EAC0(int p)
     int *v;
     float f;
     float q;
-    float loc[3];
     __declspec(align(16)) float m[16];
 
     s = *(int **)(p + 0x110);
@@ -183,7 +183,7 @@ void func_0001EAC0(int p)
             }
         } else {
             r = *(float *)&s[0x1f] * 6.0f;
-            if (!(r * r < _func_0012E9D0(d))) {
+            if (r * r >= _func_0012E9D0(d)) {
                 _func_0004F290(p);
                 s[0] = 1;
             }
@@ -194,22 +194,23 @@ void func_0001EAC0(int p)
         _func_000A1D10(s[0x9a], 2, 0, 0xFFFF, 24.0f, 0.2f);
         s[0xa0] = 0;
         s[0] = 5;
-        _func_000204F0(p);
+        func_000204F0(p);
         _func_0007C3F0(4.0f, 0xff00ff00, p, s[0xa1]);
         break;
     case 5:
         *(float *)&s[0xa0] += D_001E461C;
-        if (*(float *)&s[0xa0] < 4.0f)
-            break;
-        s[0] = 6;
-        goto draw;
+        if (*(float *)&s[0xa0] >= 4.0f) {
+            s[0] = 6;
+            goto draw;
+        }
+        break;
     case 6:
         _func_000A1D10(s[0x9b], 1, 0, 0xFFFF, 24.0f, 0.2f);
-        _func_0001E500(p);
+        func_0001E500(p);
         s[0] = 7;
         goto draw;
     case 7:
-        if ((*(unsigned char *)(s[0x9d] + 0x20) & 1) && !(_func_000A1EE0(s[0x9b]) < 11.0f)) {
+        if ((*(unsigned char *)(s[0x9d] + 0x20) & 1) && _func_000A1EE0(s[0x9b]) >= 11.0f) {
             _func_00110330(s[0x9d], 1);
             _func_00110330(s[0x9c], 1);
         }
@@ -294,7 +295,7 @@ void func_0001EAC0(int p)
                 *(float *)&s[0x58] = f;
             switch (s[1]) {
             case 1:
-                if (!(_func_000A1EE0(s[0x99]) < 11.0f)) {
+                if (_func_000A1EE0(s[0x99]) >= 11.0f) {
                     _func_0001E7F0(s[0x9f]);
                     _func_00110330(*(int *)(s[0x9f] + 0x2c), 1);
                     _func_00110000(*(int *)(s[0x9f] + 0x2c));
@@ -306,7 +307,7 @@ void func_0001EAC0(int p)
             case 2:
                 t = _func_000A1EE0(s[0x99]);
                 _func_0001E7F0(s[0x9f]);
-                if (!(t < 31.5f)) {
+                if (t >= 31.5f) {
                     _func_00014DB0(s[0x9f]);
                     s[1] = 3;
                 }
@@ -315,7 +316,7 @@ void func_0001EAC0(int p)
                 o = s[0x99];
                 goto wait;
             case 4:
-                if (!(_func_000A1EE0(s[0x98]) < 11.0f)) {
+                if (_func_000A1EE0(s[0x98]) >= 11.0f) {
                     _func_0001E890(s[0x9e]);
                     _func_00110330(*(int *)(s[0x9e] + 0x2c), 1);
                     _func_00110000(*(int *)(s[0x9e] + 0x2c));
@@ -327,7 +328,7 @@ void func_0001EAC0(int p)
             case 5:
                 t = _func_000A1EE0(s[0x98]);
                 _func_0001E890(s[0x9e]);
-                if (!(t < 31.5f)) {
+                if (t >= 31.5f) {
                     _func_00014DB0(s[0x9e]);
                     s[1] = 6;
                 }
@@ -349,7 +350,7 @@ void func_0001EAC0(int p)
                     _func_001100A0(*(int *)(g_player + 0x2c), &a);
                     vec3_sub(d, b + 0x30, a + 0x30);
                     r = *(float *)&s[0x1f] * 6.0f;
-                    if (!(r * r < _func_0012E9D0(d))) {
+                    if (r * r >= _func_0012E9D0(d)) {
                         _func_0004F290(p);
                         s[0] = 1;
                         goto draw;
@@ -363,7 +364,12 @@ void func_0001EAC0(int p)
                     anim_play(p + 0x64, 2, v[0], v[1], v[2], 0.2f);
                 }
             }
-            break;
+            if (*(char *)(p + 0x174)) {
+                if (*(int *)(p + 0x178) != 8)
+                    *(char *)(p + 0x174) = 0;
+                func_0001E930(p, s);
+            }
+            goto done;
         default:
             _func_00056C00(p, s + 2);
             goto done;
@@ -380,10 +386,10 @@ done:
         return;
 draw:
     _func_0012F120(m);
-    *(int *)&loc[0] = *(int *)(p + 0xe8);
-    *(int *)&loc[2] = *(int *)(p + 0xf0);
-    *(int *)&loc[1] = 0;
-    _func_000475E0(m, (int *)loc, s + 0x50, s[0x58], s + 0x53);
+    d[0] = *(float *)(p + 0xe8);
+    d[1] = 0.0f;
+    d[2] = *(float *)(p + 0xf0);
+    _func_000475E0(m, (int *)d, s + 0x50, s[0x58], s + 0x53);
     _func_0004F0F0(p, m, s + 2);
     _func_001105E0(*(int *)(p + 0x2c), m, 1);
     if (*(char *)(p + 0x174)) {
