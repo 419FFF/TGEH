@@ -557,7 +557,19 @@ char *func_000D7340(char *param)
  return 0;
 }
 
-char *func_000D7390(char *p){extern int D_0031E508;unsigned int i;char *c;char *d;c=(char*)D_0031E508+0xe955;for(i=0;i<0x32;i++,c+=0x1c){d=c-1;if(*(int*)(c+7)==1&&d[0]==p[0]&&c[0]==p[1]&&c[1]==p[2]&&c[2]==p[3])return d;}return 0;}
+char *func_000D7390(char *param)
+{
+ extern char *D_0031E508;
+ struct E { char id[4]; int unk4; int type; int unkC; int unk10; int unk14; int unk18; };
+ unsigned int i;
+ char *base = D_0031E508;
+ E *e;
+ for (i = 0; i < 0x32; i++) {
+  e = (E *)(base + 0xe954 + i * 0x1c);
+  if (e->type==1 && e->id[0]==param[0]&&e->id[1]==param[1]&&e->id[2]==param[2]&&e->id[3]==param[3]) return (char *)e;
+ }
+ return 0;
+}
 
 void func_000D73E0(undefined1 param_1, undefined1 param_2, undefined1 param_3, undefined1 param_4)
 {
