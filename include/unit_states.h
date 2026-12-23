@@ -271,27 +271,27 @@
                     if (D_00313B90 != 0 && r == 0 && crc != D_00313B90) {
                         D_00313DAC = 0xd;
                     }
-                    if (r == 0) {
-                        memset(SAVE_SLOT(D_00313BA8), 0, 0x106c);
-                        r = func_00138BD0(buf, D_00313BAC, 0x3144);
-                        if (r != 0) {
-                            UNIT_ERROR(r)
-                        } else {
-                            if (D_00313D84 == D_00313D7C && D_00313BB0 == D_00313BA8) {
-                                D_00313D84 = -1;
-                                D_00313BB0 = -1;
-                            }
-                            D_00313DAC = 0x12;
-                        }
-                    } else {
-                        switch (r) {
-                        case 12: D_00313DAC = 0x18; break;
-                        CASE_DAMAGED
-                        CASE_UNFORMATTED
-                        CASE_REMOVED
-                        CASE_OTHER
-                        }
-                    }
+                                          if (r != 0) {
+                          switch (r) {
+                          case 12: D_00313DAC = 0x18; break;
+                          CASE_DAMAGED
+                          CASE_UNFORMATTED
+                          CASE_REMOVED
+                          CASE_OTHER
+                          }
+                      } else {
+                          memset(SAVE_SLOT(D_00313BA8), 0, 0x106c);
+                          r = func_00138BD0(buf, D_00313BAC, 0x3144);
+                          if (r != 0) {
+                              UNIT_ERROR(r)
+                          } else {
+                              if (D_00313D84 == D_00313D7C && D_00313BB0 == D_00313BA8) {
+                                  D_00313D84 = -1;
+                                  D_00313BB0 = -1;
+                              }
+                              D_00313DAC = 0x12;
+                          }
+                      }
                 }
                 func_00138D60(buf);
             }
