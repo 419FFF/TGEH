@@ -505,7 +505,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
     if (!D_003128A0 && (D_002EEC00!=6 || _D_003080AC==2) && timer.state) {
         timer.item.icon = timer.icon;
         HUD_TURN(timer.item.angle)
-        float wave = func_00095C80(timer.item.angle*6.28318023681640625f);
+        float wave = func_00095C80(timer.item.angle*(C == 36 ? D_001D27AC : 6.28318023681640625f));
         func_0012F120(timer.item.mtx);
         float scale = wave*0.2f;
         timer.item.mtx[0] = scale + D_001D37AC;
