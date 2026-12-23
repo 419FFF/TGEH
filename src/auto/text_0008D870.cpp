@@ -240,50 +240,137 @@ void func_0012E6D0(ShadowVec *, ShadowVec *, ShadowVec *);
 float func_0012E940(ShadowVec *);
 void func_0012E590(ShadowVec *, ShadowVec *);
 
-void _func_0008E590(float *param_1,float *param_2,float *param_3,char param_4)
+void func_0008E590(ShadowEntry *entry, ShadowVec *center, ShadowVec *from, ShadowVec *to, char skipFirst)
 {
-  int iVar1;
-  register int *unaff_EDI;
-  long double lVar2;
-  float local_c0;
-  int local_bc;
-  float local_b8;
-  char local_b0[4];
-  int local_ac;
-  char local_a0[48];
-  float local_70,local_6c,local_68;
-  char local_60[32],local_50[76];
-  if (((double)*param_3 != (double)*param_2) || ((double)param_3[2] != (double)param_2[2])) {
-    iVar1 = *unaff_EDI;
-    func_00011CB0(local_a0,iVar1);
-    local_70 = *(float *)(iVar1 + 0x48);
-    local_6c = (float)((double)*(float *)(iVar1 + 0x58) + (double)*(float *)(iVar1 + 0x4c));
-    local_68 = *(float *)(iVar1 + 0x50);
-    func_0008D760(unaff_EDI[5],local_a0);
-    vec3_sub(local_b0,param_3,param_2);
-    lVar2 = (long double)vec3_length(local_b0);
-    iVar1 = func_00131460((float)(lVar2 * (long double)D_001D3ADC + (long double)D_001D27EC));
-    func_0012EA60(local_b0);
-    local_ac = 0;
-    func_0012ECA0(local_b0,0x43480000);
-    func_0012F120(local_50);
-    func_0012FCF0(local_50,0x3fc90fdb);
-    func_0012F730(local_60,local_b0,local_50);
-    if (param_4 != 0) { --iVar1; vec3_add_to(param_2,local_b0); }
-    local_bc = *(int *)(*unaff_EDI + 0x4c);
-    if (0 < iVar1) {
-      do {
-        local_c0 = *param_2; local_b8 = param_2[2];
-        if ((float)unaff_EDI[3] == D_001D27B8 ||
-           func_00131220((local_b8-param_1[2])*(local_b8-param_1[2])+(local_c0-*param_1)*(local_c0-*param_1)) < (float)unaff_EDI[3]) {
-          func_0008D820(unaff_EDI[5],local_c0-local_70,local_b8-local_68);
-          func_0012E650(&local_c0,local_60);
-          func_0008D820(unaff_EDI[5],local_c0-local_70,local_b8-local_68);
-        }
-        vec3_add_to(param_2,local_b0);
-        --iVar1;
-      } while(iVar1 != 0);
+  __declspec(align(16)) ShadowMatrix rotation;
+  ShadowVec side;
+  ShadowMatrix world;
+  ShadowVec step;
+  ShadowVec pos;
+  int count;
+  int object;
+
+  if (from->x != to->x || from->z != to->z) {
+    object = entry->object;
+    func_00011CB0(&world, object);
+    world.row[3].x = *(float *)(object + 0x48);
+    world.row[3].y = *(float *)(object + 0x4c) + *(float *)(object + 0x58);
+    world.row[3].z = *(float *)(object + 0x50);
+    func_0008D760(entry->handle, &world);
+    func_0012E6D0(&step, to, from);
+    count = func_00131460(func_0012E940(&step) * D_001D3ADC + D_001D27EC);
+    func_0012EA60(&step);
+    step.y = 0.0f;
+    func_0012ECA0(&step, 0x43480000);
+    func_0012F120(&rotation);
+    func_0012FCF0(&rotation, 0x3fc90fdb);
+    func_0012F730(&side, &step, &rotation);
+    if (skipFirst) {
+      func_0012E590(from, &step);
+      count--;
+    }
+    pos.y = *(float *)(entry->object + 0x4c);
+    for (; count > 0; count--) {
+      pos.x = from->x;
+      pos.z = from->z;
+      if (entry->radius == 0.0f || func_00131220((pos.x - center->x) * (pos.x - center->x) + (pos.z - center->z) * (pos.z - center->z)) < entry->radius) {
+        func_0008D820(entry->handle, pos.x - world.row[3].x, pos.z - world.row[3].z);
+        func_0012E650(&pos, &side);
+        func_0008D820(entry->handle, pos.x - world.row[3].x, pos.z - world.row[3].z);
+      }
+      func_0012E590(from, &step);
     }
   }
 }
+/* The only caller of the static functions above. Its address falls in text_0008E780.cpp, where the automatic
+   split starts a new file; the callees only get their register arguments with it in the same file. */
+#pragma optimize("y", on)
+void func_0008E780(void)
+{
+  extern char D_001E3FB8;
+  extern int D_00313B60;
+  extern int g_player;
+  extern ShadowEntry D_003028D8[8];
+  int func_0012F120(...);
+  int func_0011FED0(...);
+  int func_00136480(...);
+  int func_00136510(float, float, float, float);
+  int func_0008F1F0(...);
+  int func_0008D800(...);
+  int func_00101650(float);
+  int func_0012E700(...);
+  int func_0012F890(...);
+  float func_0012E910(...);
+  float func_001312C0(float, float);
+  __declspec(align(16)) ShadowMatrix identity;
+  ShadowMatrix player;
+  ShadowEntry *candidates[8];
+  ShadowVec corners[3];
+  ShadowMatrix camera;
+  ShadowVec delta;
+  float best;
+  unsigned int hits;
+  unsigned int count;
+  unsigned int i;
+  unsigned int j;
+  ShadowEntry *selected;
 
+  if (D_001E3FB8 == 0)
+    return;
+  best = 0.0f;
+  func_0012F120(&identity);
+  func_0011FED0(D_00313B60, &camera);
+  func_00136480(D_00313B60, &camera);
+  func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+  func_0008F1F0(0);
+  selected = 0;
+  hits = 0;
+  count = 0;
+  for (i = 0; i < 8; i++) {
+    ShadowEntry *entry = &D_003028D8[i];
+    if (entry->active && entry->object != 0) {
+      if (entry->handle != -1)
+        func_0008D800(entry->handle);
+      if (entry->actor != 0 && *(char *)(entry->actor + 0x28e) != 0 && *(char *)(entry->actor + 0x284) != 0) {
+        if (_func_0008DD60(entry->object, (int)&camera.row[3], 100.0f)) {
+          for (j = i; j < 8; j++) {
+            if (D_003028D8[j].handle != -1)
+              func_0008D800(D_003028D8[j].handle);
+          }
+          if (hits == 0) {
+            func_0008F1F0(1);
+            selected = entry;
+          }
+          hits++;
+        } else if (entry->radius >= 0.0f) {
+          candidates[count++] = entry;
+        }
+      }
+    }
+  }
+  if (selected != 0) {
+    func_0008E140((int)&camera, hits != 0);
+    func_00101650(1.0f);
+    return;
+  }
+  for (i = 0; i < count; i++) {
+    ShadowEntry *entry = candidates[i];
+    if (entry->radius != 0.0f) {
+      func_0008DEC0((char *)entry->object, (float *)corners, (int)&camera.row[3]);
+      func_0008E590(entry, &camera.row[3], &corners[0], &corners[1], 0);
+      func_0008E590(entry, &camera.row[3], &corners[1], &corners[2], 1);
+      func_0011FED0(*(int *)(g_player + 0x2c), &player);
+      if (_func_0008DD60(entry->object, (int)&player.row[3], 100.0f))
+        func_0008F1F0(1);
+      func_0012E700(&delta, &camera.row[3], entry->object + 0x48);
+      func_0012F890(&delta, entry->object);
+      delta.x = func_00131210(delta.x) - func_00131210(*(float *)(entry->object + 0x54));
+      delta.y = func_00131210(delta.z) - func_00131210(*(float *)(entry->object + 0x5c));
+      float fade = func_001312C0(1.0f, 1.0f - func_0012E910(&delta) / entry->radius);
+      if (fade > best)
+        best = fade;
+    }
+  }
+  func_00101650(best);
+}
+#pragma optimize("", on)
