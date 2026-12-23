@@ -862,5 +862,5 @@ template <int C> static __forceinline void hud_draw(int param_1) {
 
 #pragma optimize("gt", on)
 void _func_000A42E0(int param_1) {
-    hud_draw<0x40022>(param_1);
+    hud_draw<0x40023>(param_1);
 }
