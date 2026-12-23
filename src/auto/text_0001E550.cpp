@@ -151,13 +151,12 @@ extern float D_001D29DC;
 #pragma optimize("y", on)
 void func_0001EAC0(int p)
 {
+    enum State { STATE_IDLE, STATE_1, STATE_2, STATE_3 };
     int *s;
     int o;
-    int st;
     int *v;
     float r;
     float f;
-    float d[3];
     __declspec(align(16)) float m[16];
 
     s = *(int **)(p + 0x110);
@@ -166,6 +165,7 @@ void func_0001EAC0(int p)
     if (s[0] != 4 && s[0] != 5 && s[0] != 6 && s[0] != 7 && s[0] != 8 &&
         (s[0] != 0 || (s[0x28] != 0x37 && s[0x28] != 0x38 && s[0x28] != 0x81 && s[0x28] != 0x82 && s[0x28] != 0x83))) {
         int a, b;
+        float d[3];
         _func_001100A0(*(int *)(p + 0x2c), &a);
         _func_001100A0(*(int *)(g_player + 0x2c), &b);
         vec3_sub(d, a + 0x30, b + 0x30);
@@ -173,22 +173,22 @@ void func_0001EAC0(int p)
             f = _func_000A1EE0(s[0x97]);
             r = *(float *)&s[0x1f] * 7.0f;
             if (_func_0012E9D0(d) > r * r) {
-                _func_000A1D10(s[0x97], 1, (int)f, 0xFFFF, 24.0f, 0.0f);
+                _func_000A1D10(s[0x97], 1, (int)f, LAST_FRAME, 24.0f, 0.0f);
                 _func_000A1F10(s[0x97], f);
-                s[0] = 3;
+                *(State *)s = STATE_3;
             }
         } else {
             r = *(float *)&s[0x1f] * 6.0f;
             if (_func_0012E9D0(d) <= r * r) {
                 _func_0004F290(p);
-                s[0] = 1;
+                *(State *)s = STATE_1;
             }
         }
     }
-    st = s[0];
-    switch (st) {
+    v = s;
+    switch (v[0]) {
     case 4:
-        _func_000A1D10(s[0x9a], 2, 0, 0xFFFF, 24.0f, 0.2f);
+        _func_000A1D10(s[0x9a], 2, 0, LAST_FRAME, 24.0f, 0.2f);
         s[0xa0] = 0;
         s[0] = 5;
         func_000204F0(p);
@@ -202,7 +202,7 @@ void func_0001EAC0(int p)
         }
         break;
     case 6:
-        _func_000A1D10(s[0x9b], 1, 0, 0xFFFF, 24.0f, 0.2f);
+        _func_000A1D10(s[0x9b], 1, 0, LAST_FRAME, 24.0f, 0.2f);
         func_0001E500(p);
         s[0] = 7;
         goto draw;
@@ -262,13 +262,13 @@ void func_0001EAC0(int p)
                 o = _func_000F8F40(*(int *)(p + 0x2c));
                 _func_00110420(*(int *)(s[0x9f] + 0x2c), D_0030809C);
                 _func_00110480(*(int *)(o + 0xe0), *(int *)(s[0x9f] + 0x2c), 8);
-                _func_000A1D10(s[0x99], 1, 0, 0xFFFF, 24.0f, 0.2f);
+                _func_000A1D10(s[0x99], 1, 0, LAST_FRAME, 24.0f, 0.2f);
                 s[1] = 1;
             } else if (!(*(unsigned char *)(s[0x9c] + 0x20) & 1)) {
                 o = _func_000F8F40(*(int *)(p + 0x2c));
                 _func_00110420(*(int *)(s[0x9e] + 0x2c), D_0030809C);
                 _func_00110480(*(int *)(o + 0xe0), *(int *)(s[0x9e] + 0x2c), 8);
-                _func_000A1D10(s[0x98], 1, 0, 0xFFFF, 24.0f, 0.2f);
+                _func_000A1D10(s[0x98], 1, 0, LAST_FRAME, 24.0f, 0.2f);
                 s[1] = 4;
             } else {
                 _func_00110330(s[0x9d], 1);
@@ -276,7 +276,7 @@ void func_0001EAC0(int p)
                 o = _func_000F8F40(*(int *)(p + 0x2c));
                 _func_00110420(*(int *)(s[0x9f] + 0x2c), D_0030809C);
                 _func_00110480(*(int *)(o + 0xe0), *(int *)(s[0x9f] + 0x2c), 8);
-                _func_000A1D10(s[0x99], 1, 0, 0xFFFF, 24.0f, 0.2f);
+                _func_000A1D10(s[0x99], 1, 0, LAST_FRAME, 24.0f, 0.2f);
                 s[1] = 1;
             }
             s[0x28] = 0x38;
@@ -349,6 +349,7 @@ void func_0001EAC0(int p)
                     s[0] = 4;
                 } else {
                     int a, b;
+                    float d[3];
                     _func_001100A0(*(int *)(p + 0x2c), &a);
                     _func_001100A0(*(int *)(g_player + 0x2c), &b);
                     vec3_sub(d, a + 0x30, b + 0x30);
@@ -384,11 +385,10 @@ void func_0001EAC0(int p)
         return;
 draw:
     _func_0012F120(m);
-    d[0] = *(float *)(p + 0xe8);
-    int heading = s[0x58];
-    d[2] = *(float *)(p + 0xf0);
-    d[1] = 0.0f;
-    _func_000475E0(m, (int *)d, s + 0x50, heading, s + 0x53);
+    {
+        float pos[3] = { *(float *)(p + 0xe8), 0.0f, *(float *)(p + 0xf0) };
+        _func_000475E0(m, (int *)pos, s + 0x50, s[0x58], s + 0x53);
+    }
     _func_0004F0F0(p, m, s + 2);
     _func_001105E0(*(int *)(p + 0x2c), m, 1);
     if (*(char *)(p + 0x174)) {
