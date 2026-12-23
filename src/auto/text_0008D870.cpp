@@ -225,6 +225,21 @@ extern void __cdecl vec3_add_to(float*,void*);
 extern void __cdecl func_0008D820(int,float,float);
 extern void __cdecl func_0012E650(void*,void*);
 extern float __cdecl func_00131220(float);
+
+struct ShadowVec { float x, y, z, w; };
+struct ShadowMatrix { ShadowVec row[4]; };
+struct ShadowEntry {
+  int object;
+  int actor;
+  char active;
+  float radius;
+  int unk_0x10;
+  int handle;
+};
+void func_0012E6D0(ShadowVec *, ShadowVec *, ShadowVec *);
+float func_0012E940(ShadowVec *);
+void func_0012E590(ShadowVec *, ShadowVec *);
+
 void _func_0008E590(float *param_1,float *param_2,float *param_3,char param_4)
 {
   int iVar1;
