@@ -388,7 +388,7 @@ template <int C> static __forceinline void hud_draw(int param_1) {
     if (trips.state) {
         unsigned remaining = _D_0031151C;
         for (int i = 0; i < sizeof(trips.items) / sizeof(trips.items[0]); ++i) {
-            if (C == 25 ? remaining > 2 : remaining >= 3) {
+            if (remaining >= 3) {
                 trips.items[i].icon = trips.icons[3];
                 remaining -= 3;
             } else if (remaining > 0) {
