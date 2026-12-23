@@ -100,7 +100,26 @@ void func_00067D50(void)
   return;
 }
 
-void func_00067D90(void){extern int D_00313B60; extern unsigned int D_002F77B4; extern int *D_002F77B0; int func_001100A0(int,int*); unsigned char func_000679D0(int,int); int local=0; unsigned int i; int *base; if(D_00313B60){func_001100A0(D_00313B60,&local); if(D_002F77B4>0){ base=D_002F77B0; i=0; do{ switch(base[i*3+2]){ case 1: { unsigned char r=func_000679D0(base[i*3+1],local+0x30); base=D_002F77B0; if(r)*(unsigned char*)(base[i*3]+6)|=0x10;} break; } i++;}while(i<D_002F77B4);}}}
+void func_00067D90(void)
+{
+  struct Entry { int object; int position; int type; };
+  extern int D_00313B60;
+  extern unsigned int D_002F77B4;
+  int func_001100A0(int, int *);
+  unsigned char func_000679D0(int, int);
+  int player = 0;
+  if (D_00313B60 != 0) {
+    func_001100A0(D_00313B60, &player);
+    for (unsigned int i = 0; i < D_002F77B4; i++) {
+      switch (((Entry *)D_002F77B0)[i].type) {
+      case 1:
+        if (func_000679D0(((Entry *)D_002F77B0)[i].position, player + 0x30))
+          *(unsigned char *)(((Entry *)D_002F77B0)[i].object + 6) |= 0x10;
+        break;
+      }
+    }
+  }
+}
 
 void func_00067E00(void){extern unsigned int D_002F77B4; extern int *D_002F77B0; unsigned int n=D_002F77B4; if(n>0){int *base=D_002F77B0; unsigned int i; for(i=0;i<n;i++){int *entry=(int*)((char*)base+i*12); switch(entry[2]){case 1:*(unsigned char*)(entry[0]+6)&=0xef;break;}}}}
 
