@@ -257,7 +257,7 @@ void func_0012BE70(int param_1, int param_2)
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
-void func_0012BF00(XmModule *mod)
+static __forceinline void PlayRow(XmModule *mod)
 {
   extern XmInstrument D_003319A0;
   extern XmSample D_00331964;
