@@ -200,6 +200,9 @@ struct ShadowCamera {
   int unk_0xF4[4];
   float scale;
 };
+static ShadowCamera *D_00331368;
+static ShadowCamera *D_0033150C;
+static ShadowCamera *D_00331510;
 extern "C" void *memset(void *, int, unsigned int);
 #pragma optimize("y", on)
 void func_00124330(int param_1, int param_2)
