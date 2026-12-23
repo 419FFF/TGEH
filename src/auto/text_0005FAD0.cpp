@@ -260,20 +260,21 @@ float func_0005FFD0(float *p1, float *p2, float *p3, int p4)
     return D_001D27B8;
 }
 
-char func_000604D0(int p1, int p2)
+char func_000604D0(float *p1, float *p2)
 {
     extern int D_002EEC00, D_002EECA0;
-    extern char D_002EEF70, D_002EEF28, D_002EEF29;
+    extern unsigned char D_002EEF70;
+    extern char D_002EEF28, D_002EEF29;
     extern float D_001D27B8, D_001D4C9C;
     extern char D_002EEE58;
-    void vec3_sub(...);
-    void func_0012EDC0(...);
-    float func_0012EA60(...);
-    void func_0012ECA0(...);
-    void vec3_add(...);
-    void vec3_add_to(...);
-    float func_0005FFD0(...);
-    float a[3], b[3], c[3];
+    void vec3_sub(float *, float *, float *);
+    void func_0012EDC0(float *, float *);
+    float func_0012EA60(float *);
+    void func_0012ECA0(float *, float);
+    void vec3_add(float *, float *, float *);
+    void vec3_add_to(void *, float *);
+    float func_0005FFD0(float *, float *, float *, int);
+    float a[4], b[4], c[4];
     float r1, r2;
     if (D_002EEC00 == 1 || D_002EECA0 == 1) {
         vec3_sub(a, p2, p1);
