@@ -105,7 +105,7 @@ _func_0011C3E0(p);_func_0011C3B0(&_D_00332AC0,p,p);*(int*)((char*)p+0x90)=0;
 }
 
 #pragma optimize("g", on)
-void __fastcall func_00139200(char *self)
+static __declspec(noinline) void func_00139200(char *self)
 {
   int __stdcall func_001AEBB6(int, int, void *);
   int *new_var;
