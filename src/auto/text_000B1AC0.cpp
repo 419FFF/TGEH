@@ -45,7 +45,7 @@ struct Params_00138E80 {
 };
 #pragma intrinsic(memcpy, memset, strcpy)
 extern int D_00313B90;
-extern unsigned int D_00313D70;
+static unsigned int D_00313D70;
 extern unsigned int D_00313D64;
 extern char D_00313D68[];
 extern char D_00313B7C[];
