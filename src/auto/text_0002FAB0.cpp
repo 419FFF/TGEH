@@ -470,7 +470,7 @@ static __forceinline void slide_update(int param_1, int *param_2)
     if (*(float *)&param_2[0xc4] > 0.2f) {
         if (V & 1024)
             ;
-        else if (!func_000A2370(param_1 + 0x64) || ((V & 2) ? 0.0f != stick.x || 0.0f != stick.z : stick.x != 0.0f || stick.z != 0.0f)) {
+        else if (!anim_is_playing(param_1 + 0x64) || ((V & 2) ? 0.0f != stick.x || 0.0f != stick.z : stick.x != 0.0f || stick.z != 0.0f)) {
             param_2[0] = 2;
             if (V & 4)
                 *(float *)&param_2[0x27] = 0.0f;
