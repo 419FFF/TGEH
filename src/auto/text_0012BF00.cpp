@@ -1329,8 +1329,8 @@ static __forceinline void Row(XmModule *mod)
       {
         int offset[2];
         offset[1] = smp->finetune / 2;
-        offset[0] = -chan->realNote * 64 - offset[1];
-        chan->basePeriod = offset[0] + 0x1e00;
+        offset[0] = -chan->realNote * 64;
+        chan->basePeriod = offset[0] - offset[1] + 0x1e00;
       }
       else
       {
@@ -1339,7 +1339,7 @@ static __forceinline void Row(XmModule *mod)
       if (!porta)
       {
         chan->period = chan->basePeriod;
-        chan->flags |= 8;
+        chan->flags = 8;
       }
       chan->periodDelta = 0;
       chan->flags |= 3;
