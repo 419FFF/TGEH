@@ -482,7 +482,7 @@ hidden:
             HUD_STAY(pieces.state, pieces.time)
         }
         if (pieces.states[0]==2 && pieces.states[1]==2 && pieces.states[2]==2 && pieces.states[3]==2) {
-            int index = V==1 ? third(_D_0031151D) : V==2 ? _D_0031151D / 3u : V==3 ? (signed char)_D_0031151D / 3 : V==4 ? (_D_0031151D / 3 == 9 ? 8 : _D_0031151D / 3) : _D_0031151D / 3;
+            int index = V==2 ? int((unsigned char)(_D_0031151D / 3)) : V==3 ? int(short(_D_0031151D) / short(3)) : V==4 ? (_D_0031151D / 3 == 9 ? 8 : _D_0031151D / 3) : _D_0031151D / 3;
             if (V != 4) if (index == 9) index = 8;
             pieces.items[0].icon = pieces.icons[0];
             pieces.items[1].icon = pieces.icons[1];
