@@ -1419,7 +1419,7 @@ template <int N> static __forceinline void hud_draw(int param_1) {
             color[2] = 1;
             color[1] = 0;
             color[0] = 0;
-            color[3] = 0;
+            if (!OPT(14)) color[3] = 0;
             if (OPT(14) == 1) color[3] = time >= hud_clock.progress ? 0.0f : 0.5f;
             else if (OPT(14) == 2) { if (time >= hud_clock.progress) color[3] = 0; else color[3] = 0.5f; }
             else if (OPT(14) == 3) { float alpha = 0; if (!(time >= hud_clock.progress)) alpha = 0.5f; color[3] = alpha; }
