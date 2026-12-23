@@ -135,7 +135,7 @@ bool func_0010F8A0(void)
  return false;
 }
 
-void func_0010F930(int param_1)
+static __declspec(noinline) void func_0010F930(int param_1)
 {
   ushort *puVar1;
   int *piVar2;
