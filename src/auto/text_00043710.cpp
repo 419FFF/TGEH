@@ -358,7 +358,7 @@ unsigned char _func_00044020(int param_1, int param_2, float *param_3)
                 *(char *)(param_2 + 0x734) = *(char *)(param_2 + 0x130);
                 *(char *)(param_2 + 0x130) = func_00106150(iVar7, param_3, 1);
               }
-              if (*(int *)(param_2 + 0x25c) != 0) func_00043A00(param_3);
+              if (*(int *)(param_2 + 0x25c) != 0) func_00043A00((int)param_3, *(int *)(param_2 + 0x25c));
               func_00047040(*(int *)(param_2 + 0x6c));
               *(int *)(*(int *)(param_2 + 0x6c) + 8) = iVar7;
               return 1;
