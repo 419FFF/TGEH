@@ -487,8 +487,8 @@ static __forceinline void slide_update(int param_1, int *param_2)
     }
     memset(&query, 0, sizeof(query));
     if (V & 8) {
-        query.unk8 = 0;
         query.x = D_002EE848 * 0.4f + 5.0f;
+        *(float *)&query.unk8 = 0.0f;
         query.z = D_002EE850 * 0.4f + 5.0f;
         query.flags = 0x19;
         query.height = 30.0f;
