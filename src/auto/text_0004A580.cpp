@@ -220,7 +220,7 @@ static __forceinline void patrol_update(int a)
             int n;
             func_000A1D10(s->animForward, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
             n = *(unsigned short *)(**(int **)(s->animForward + 0x10) + 0x1a);
-            s->forwardRate = n * 0.041666668f * *s->speed;
+            s->forwardRate = *s->speed * (n * 0.041666668f);
         }
         if (s->t < 0.2f) {
             s->curSpeed = *s->speed;
