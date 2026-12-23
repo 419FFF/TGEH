@@ -105,17 +105,18 @@ void func_000EC5C0(undefined4 param_1, undefined4 *param_2)
 
 void func_000EC5D0(int p,unsigned int*a){int func_0013E9DB(...);if(*a){if(func_0013E9DB(*a)==1)*(unsigned short*)(p+0x9e)|=2;else *(unsigned short*)(p+0x9e)&=~2;}}
 
-void func_000EC600(int param_1)
+char *func_000EC600(int param_1)
 {
-  int *new_var;
   int func_00116E50(...);
-  int iVar1;
-  new_var = &(*((int *) (param_1 + 8)));
-  iVar1 = func_00116E50(*((undefined4 *) (param_1 + 0xc)), ((*new_var) + 1) * 0x80, 1, 1);
-  *((int *) (param_1 + 0xc)) = iVar1;
-  *((undefined1 *) (((unsigned char) (((*new_var) * 0x80) + iVar1)) + 0x50)) = 0;
-  *((int *) (param_1 + 8)) = (*new_var) + 1;
-  return;
+  struct Entry { char unk_0x0[0x50]; char name[0x30]; };
+  struct List { int unk_0x0[2]; int count; Entry *entries; };
+  List *list = (List *)param_1;
+  Entry *entry;
+  list->entries = (Entry *)func_00116E50(list->entries, (list->count + 1) * sizeof(Entry), 1, 1);
+  entry = &list->entries[list->count];
+  entry->name[0] = 0;
+  list->count++;
+  return (char *)entry;
 }
 
 void func_000EC640(undefined4 *param_1, undefined4 *param_2)
