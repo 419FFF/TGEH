@@ -259,6 +259,7 @@ static __forceinline void patrol_update(int a, const int skip = 0)
         func_00049ED0(s->start, &s->t, s->pos, s->curSpeed);
         break;
     case 3:
+        if (skip & 0x200000) break;
         if (func_000A1F50(s->animBack) == 0) {
             if (!(enemy_sense_player(a, s->sense, 0, 0, 9, 0) & 1)) {
                 s->state = 0;
