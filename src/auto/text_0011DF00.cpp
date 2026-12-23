@@ -166,94 +166,81 @@ void func_0011E480(int a0, int a1) {
     func_0011DD60(a0, a1, 0, 0);
 }
 
-void func_0011E4A0(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 *param_5, undefined4 *param_6, undefined4 *param_7, undefined4 param_8)
+void func_0011E4A0(float x0, float y0, float x1, float y1, int *uv0, int *uv1, int *color, float z)
 {
-  int func_00137870(...);
+  int func_00137870(int, int, int, int);
   void func_001378E0(int, int);
-  int func_00137A20(...);
-  extern undefined4 D_00332738;
-  extern undefined4 D_0033273C;
-  extern undefined4 D_00332740;
-  int func_00137A60(...);
-  int func_00137A90(...);
-  int func_00137AB0(...);
-  undefined4 uVar1;
-  uint uVar2;
-  
-  uVar1 = param_8;
-  if (param_7 != (undefined4 *)0x0) {
-    uVar1 = func_00137870(*param_7,param_7[1],param_7[2],param_7[3]);
-  }
-  uVar2 = 1;
-  if (param_5 != (undefined4 *)0x0) {
-    uVar2 = 5;
-  }
-  if (param_7 != (undefined4 *)0x0) {
-    uVar2 += 2;
-  }
-  func_001378E0(8,uVar2);
+  void func_00137A20(void);
+  extern float D_00332738, D_0033273C, D_00332740;
+  void func_00137A60(int);
+  void func_00137A90(int, int);
+  void func_00137AB0(void);
+  int handle;
+  int flags;
+
+  if (color)
+    handle = func_00137870(color[0], color[1], color[2], color[3]);
+  flags = 1;
+  if (uv0)
+    flags = 5;
+  if (color)
+    flags |= 2;
+  func_001378E0(8, flags);
+
   func_00137A20();
-  D_00332738 = param_1;
-  D_0033273C = param_2;
-  D_00332740 = param_8;
-  if (param_7 != (undefined4 *)0x0) {
-    func_00137A60(uVar1);
-  }
-  if (param_5 != (undefined4 *)0x0) {
-    func_00137A90(*param_5,param_5[1]);
-  }
+  D_00332738 = x0;
+  D_0033273C = y0;
+  D_00332740 = z;
+  if (color)
+    func_00137A60(handle);
+  if (uv0)
+    func_00137A90(uv0[0], uv0[1]);
+
   func_00137A20();
-  D_00332738 = param_3;
-  D_0033273C = param_2;
-  D_00332740 = param_8;
-  if (param_7 != (undefined4 *)0x0) {
-    func_00137A60(uVar1);
-  }
-  if (param_5 != (undefined4 *)0x0) {
-    func_00137A90(*param_6,param_5[1]);
-  }
+  D_00332738 = x1;
+  D_0033273C = y0;
+  D_00332740 = z;
+  if (color)
+    func_00137A60(handle);
+  if (uv0)
+    func_00137A90(uv1[0], uv0[1]);
+
   func_00137A20();
-  D_00332738 = param_3;
-  D_0033273C = param_4;
-  D_00332740 = param_8;
-  if (param_7 != (undefined4 *)0x0) {
-    func_00137A60(uVar1);
-  }
-  if (param_5 != (undefined4 *)0x0) {
-    func_00137A90(*param_6,param_6[1]);
-  }
+  D_00332738 = x1;
+  D_0033273C = y1;
+  D_00332740 = z;
+  if (color)
+    func_00137A60(handle);
+  if (uv0)
+    func_00137A90(uv1[0], uv1[1]);
+
   func_00137A20();
-  D_00332738 = param_3;
-  D_0033273C = param_4;
-  D_00332740 = param_8;
-  if (param_7 != (undefined4 *)0x0) {
-    func_00137A60(uVar1);
-  }
-  if (param_5 != (undefined4 *)0x0) {
-    func_00137A90(*param_6,param_6[1]);
-  }
+  D_00332738 = x1;
+  D_0033273C = y1;
+  D_00332740 = z;
+  if (color)
+    func_00137A60(handle);
+  if (uv0)
+    func_00137A90(uv1[0], uv1[1]);
+
   func_00137A20();
-  D_00332738 = param_1;
-  D_0033273C = param_4;
-  D_00332740 = param_8;
-  if (param_7 != (undefined4 *)0x0) {
-    func_00137A60(uVar1);
-  }
-  if (param_5 != (undefined4 *)0x0) {
-    func_00137A90(*param_5,param_6[1]);
-  }
+  D_00332738 = x0;
+  D_0033273C = y1;
+  D_00332740 = z;
+  if (color)
+    func_00137A60(handle);
+  if (uv0)
+    func_00137A90(uv0[0], uv1[1]);
+
   func_00137A20();
-  D_00332738 = param_1;
-  D_0033273C = param_2;
-  D_00332740 = param_8;
-  if (param_7 != (undefined4 *)0x0) {
-    func_00137A60(uVar1);
-  }
-  if (param_5 != (undefined4 *)0x0) {
-    func_00137A90(*param_5,param_5[1]);
-  }
+  D_00332738 = x0;
+  D_0033273C = y0;
+  D_00332740 = z;
+  if (color)
+    func_00137A60(handle);
+  if (uv0)
+    func_00137A90(uv0[0], uv0[1]);
   func_00137AB0();
-  return;
 }
 
 void func_0011E690(int param_1, char *param_2, char param_3)
