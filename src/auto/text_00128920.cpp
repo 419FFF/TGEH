@@ -33,16 +33,15 @@ void func_00128920(int p, bool b)
 }
 
 void func_0013AC50(int);
-#pragma optimize("p", on)
-void func_00128960(int p, float v)
+#pragma optimize("", on)
+void func_00128960(int p, int v)
 {
-    void func_0013AC50(int, float);
-    *(volatile float *)(p + 0x10c) = v;
+    void func_0013AC50(int, int);
+    *(float *)(p + 0x10c) = *(float *)&v;
     p = *(int *)(p + 0xf0);
     if (p)
         func_0013AC50(p, v);
 }
-#pragma optimize("", on)
 void func_00128990(int param_1, char param_2)
 {
   if (param_2 != '\0') {
