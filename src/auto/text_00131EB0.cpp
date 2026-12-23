@@ -451,61 +451,40 @@ undefined4 func_00132B80(undefined4 param_1, undefined4 param_2)
   return uVar2;
 }
 
-void func_00132C60(char *p)
+void func_00132C60(MeshBuffers *buffers)
 {
   extern char D_003326AC[];
   extern int D_00332248[16];
   extern int D_00332200[16];
   extern int D_00331D64;
   void __stdcall func_0014CD60(unsigned int, int, int);
-  unsigned int new_var;
   void __stdcall func_0014E090(void *);
   void func_00116FB0(void *);
   void func_0013E310(void);
   unsigned int i;
-  int off = 0;
-  if (p == 0)
-  {
-    return;
-  }
+  if (!buffers) return;
   RtlEnterCriticalSection(D_003326AC);
-  for (i = 0; i < 16; i++)
-  {
-    if (D_00332248[i] || D_00332200[i])
-    {
+  for (i = 0; i < 16; i++) {
+    if (D_00332248[i] || D_00332200[i]) {
       D_00332248[i] = 0;
       D_00332200[i] = 0;
       func_0014CD60(i, 0, 0);
     }
   }
-
-  new_var = (off += 0xc);
   RtlLeaveCriticalSection(D_003326AC);
-  if (*((int *) (p + 0x44)))
-  {
-    for (i = 0; i < (*((unsigned short *) (p + 0x28))); i++, new_var)
-    {
-      func_0014E090((void *) ((*((int *) (p + 0x44))) + off));
+  if (buffers->morphs) {
+    for (i = 0; i < buffers->morphCount; i++) {
+      func_0014E090(&buffers->morphs[i]);
     }
-
   }
-  if ((*((unsigned int *) (p + 0x18))) & 0x20000)
-  {
-    func_00116FB0(*((void **) (p + 0x24)));
+  if (buffers->flags & 0x20000) {
+    func_00116FB0(*(void **)&buffers->pad20[4]);
   }
-  i = ((*((unsigned int *) (p + 0x18))) & 0x40000) ? (3) : (0);
-  if (i < (*((unsigned int *) (p + 0x4c))))
-  {
-    off = i << 4;
-    for (; i < (*((unsigned int *) (p + 0x4c))); i++, off += 0x10)
-    {
-      func_0014E090((void *) ((*((int *) (p + 0x50))) + off));
-    }
-
+  for (i = (buffers->flags & 0x40000) ? 3 : 0; i < buffers->streamCount; i++) {
+    func_0014E090(&buffers->streams[i]);
   }
-  func_00116FB0(p);
-  if ((--D_00331D64) == 0)
-  {
+  func_00116FB0(buffers);
+  if (--D_00331D64 == 0) {
     func_0013E310();
   }
 }
