@@ -195,7 +195,7 @@ template <int N> static __forceinline void fall_update(FallObject *object, FallS
         else fall_move(self, &start, &end, 0.2f, 0);
         self->respawn = 1;
     }
-    if (query.flags & 0x40) {
+    if (HITS & 0x40) {
         func_0012EA60(&query.normal);
         if (query.normal.y > 0.9f && self->vel.y < -0.5f) {
             FallVec start, end;
