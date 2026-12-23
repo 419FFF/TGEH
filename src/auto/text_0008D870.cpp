@@ -240,7 +240,8 @@ void func_0012E6D0(ShadowVec *, ShadowVec *, ShadowVec *);
 float func_0012E940(ShadowVec *);
 void func_0012E590(ShadowVec *, ShadowVec *);
 
-void func_0008E590(ShadowEntry *entry, ShadowVec *center, ShadowVec *from, ShadowVec *to, char skipFirst)
+#pragma optimize("y", on)
+static __declspec(noinline) void func_0008E590(ShadowEntry *entry, ShadowVec *center, ShadowVec *from, ShadowVec *to, char skipFirst)
 {
   __declspec(align(16)) ShadowMatrix rotation;
   ShadowVec side;
@@ -250,7 +251,7 @@ void func_0008E590(ShadowEntry *entry, ShadowVec *center, ShadowVec *from, Shado
   int count;
   int object;
 
-  if (from->x != to->x || from->z != to->z) {
+  if (to->x != from->x || to->z != from->z) {
     object = entry->object;
     func_00011CB0(&world, object);
     world.row[3].x = *(float *)(object + 0x48);
@@ -266,8 +267,8 @@ void func_0008E590(ShadowEntry *entry, ShadowVec *center, ShadowVec *from, Shado
     func_0012FCF0(&rotation, 0x3fc90fdb);
     func_0012F730(&side, &step, &rotation);
     if (skipFirst) {
-      func_0012E590(from, &step);
       count--;
+      func_0012E590(from, &step);
     }
     pos.y = *(float *)(entry->object + 0x4c);
     for (; count > 0; count--) {
