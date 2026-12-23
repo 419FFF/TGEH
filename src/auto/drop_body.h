@@ -15,14 +15,19 @@
   float func_0012E870(...), func_0012EA60(...);
   float func_00131220(float), func_00131230(float), func_00131250(float);
   char *q = *(char **)(p + 0x110);
+#define ALIGNED __declspec(align(16))
+#ifdef LOCALS
+  LOCALS
+#else
   DropTris tris;
   DropMatrix m;
   DropVec4 v, a, b;
   int cell[2];
-  __declspec(align(16)) DropVec4 rayFrom;
-  __declspec(align(16)) DropVec4 rayTo;
-  __declspec(align(16)) DropMessage msg;
-  __declspec(align(16)) DropVec4 axis;
+  ALIGNED DropVec4 rayFrom;
+  ALIGNED DropVec4 rayTo;
+  ALIGNED DropMessage msg;
+  ALIGNED DropVec4 axis;
+#endif
   if (*(int *)(q + 0x268) == -1)
     *(int *)(q + 0x268) = _func_00115100(*(int *)(p + 0x98), D_001D2CA0);
   switch (*(int *)q)
