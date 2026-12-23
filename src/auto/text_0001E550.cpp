@@ -60,6 +60,36 @@ struct Vec3_1E930 { float x, y, z; };
 struct Range_1E930 { int start, end; float speed; };
 struct Event_1E930 { int id; int object; Vec3_1E930 pos; Vec3_1E930 dir; };
 #pragma optimize("y", on)
+/* The same code as the statics of text_000204F0.cpp and text_0001D6F0.cpp: this file needs its own copies (the
+   pointer comes in eax, a convention the compiler only uses for a static it can see). */
+static __declspec(noinline) void func_000204F0(int p)
+{
+  int *q = (int *)(p + 0x17c);
+  q[0] = 0;
+  q[1] = 0x3f800000;
+  q[2] = 0x3f800000;
+  q[3] = 0x3f800000;
+  q[4] = 0x3f800000;
+  q[5] = 0x3f800000;
+  q[6] = 0x3f800000;
+  q[7] = 0x3f800000;
+  q[8] = 0x3f800000;
+  q[9] = 0;
+}
+static __declspec(noinline) void func_0001E500(int p)
+{
+  int *q = (int *)(p + 0x17c);
+  q[0] = 0;
+  q[1] = 0x3f800000;
+  q[2] = 0;
+  q[3] = 0;
+  q[4] = 0;
+  q[5] = 0;
+  q[6] = 0;
+  q[7] = 0;
+  q[8] = 0x3f800000;
+  q[9] = 0;
+}
 static __declspec(noinline) void func_0001E930(int p, int *s)
 {
   int body = p + 0x150;
