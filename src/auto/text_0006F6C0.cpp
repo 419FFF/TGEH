@@ -72,6 +72,7 @@ void func_0006F820(void)
 }
 
 struct Flags6F990 { unsigned short active : 1; };
+__forceinline unsigned short Active6F990(int obj) { return *(unsigned short *)(obj + 0x20) & 1; }
 __forceinline void SetFade6F990(int state, float value, float time)
 {
     extern int D_001E3CD8;
@@ -99,22 +100,16 @@ void func_0006F990(void)
 
     if (obj != 0) {
         if (D_002FA05C != 0) {
-            if ((*(unsigned char *)(obj + 0x20) & 1) != 0 && D_001E3CD8 != 2) {
-                D_002FA080 = 1.0f;
-                D_001E3CD8 = 2;
+            if ((*(unsigned char *)(obj + 0x20) & 1) != 0)
+                SetFade6F990(2, 1.0f, 0.15f);
+        } else {
+            unsigned short flag = *(volatile unsigned short *)(obj + 0x20) & 1;
+            if (flag == 0 && D_001E3CD8 != 1) {
+                D_002FA080 = 0.0f;
+                D_001E3CD8 = 1;
                 D_002FA060 = 0.15f;
             }
-        } else {
-            unsigned short flag = *(unsigned short *)(obj + 0x20) & 1;
-            if (flag == 0) {
-                if (D_001E3CD8 != 1) {
-                    D_002FA080 = 0.0f;
-                    D_001E3CD8 = 1;
-                    D_002FA060 = 0.15f;
-                }
-            } else if (flag != 0) {
-                return;
-            }
+            if (flag) return;
         }
         func_000688D0();
         if (D_002FA058 != 0) {
