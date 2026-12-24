@@ -190,24 +190,29 @@
     func_0009C240(&desc);
     return 0;
   case 0x28:
-    obj = func_0009E050(&desc, a); break;
+    obj = func_0009E050(&desc, a); DONE;
   case 0x1b:
-    obj = func_0001B820(&desc); break;
+    obj = func_0001B820(&desc); DONE;
   case 0x30:
-    obj = func_0001B2F0(&desc); break;
+    obj = func_0001B2F0(&desc); DONE;
   case 0xe: case 0x10: case 0x3c:
-    obj = func_0009E190(&desc); break;
+    obj = func_0009E190(&desc); DONE;
   case 0xc: case 0x33: case 0x42:
-    obj = func_0009E0D0(&desc); break;
+    obj = func_0009E0D0(&desc); DONE;
   case 0x13: case 0x14:
-    obj = func_0009E0D0(&desc); break;
+    obj = func_0009E0D0(&desc); DONE;
   case 0x43:
-    obj = func_00019480(&desc); break;
+    obj = func_00019480(&desc); DONE;
   case 0x2d:
-    obj = func_0009E3B0(&desc); break;
+    obj = func_0009E3B0(&desc); DONE;
   default:
-    obj = func_0009E250(&desc); break;
+    obj = func_0009E250(&desc); DONE;
   }
+#if V & 32768
+  obj = none;
+created:
+#endif
+#undef DONE
   D_0030C630[D_003104B4] = (SortEnt*)obj;
   D_003104B4++;
   if (D_003104B4 == 1) D_00308158 = (unsigned)obj;
