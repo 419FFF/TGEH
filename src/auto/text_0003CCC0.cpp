@@ -115,7 +115,7 @@ void func_0003D6C0(int param_1, char *s)
     }
     memset(buf, 0, sizeof(buf));
     buf[0] = 0x15b;
-    *(float *)(s + 0x9c) -= D_001E461C * D_001D39B4;
+    *(float *)(s + 0x9c) -= D_001D39B4 * D_001E461C;
     if (*(float *)(s + 0x9c) < D_001D3B18) {
       *(float *)(s + 0x9c) = -3000.0f;
     }
