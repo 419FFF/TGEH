@@ -162,3 +162,23 @@ void func_0011F8D0(Model *model, Block9 *block);
 void func_000687C0(const char *name);
 void func_000B54C0(int a);
 void func_000B5520(int a);
+
+void func_000C5630(void)
+{
+#define START \
+    func_0009D280(func_0009C590(D_001D7918)); \
+    Vec3 pos; \
+    pos.x = 0.0f; \
+    pos.y = 0.0f; \
+    pos.z = 100.0f; \
+    Obj *scene = func_0009C590(D_001DA674); \
+    func_00044C90(scene, &pos);
+#define ENDING \
+    Obj *sky = func_0009C590(D_001D57EC); \
+    Model *model = sky->model; \
+    Block9 block = model->block; \
+    D_00316018 = block.f[6]; \
+    block.f[6] *= 0.1f; \
+    func_0011F8D0(sky->model, &block);
+#include "fly_start.h"
+}
