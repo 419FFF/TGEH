@@ -423,8 +423,3 @@ static __forceinline void func_0001BFD0_update(char *o)
     break;
   }
 }
-void _func_0001BFD0(char *object)
-{
-  func_0001BFD0_update(object);
-}
-#pragma optimize("", on)
