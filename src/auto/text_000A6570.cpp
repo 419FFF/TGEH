@@ -639,7 +639,7 @@ void func_000A75D0(void)
   func_00116780(1);
   func_000688D0();
   func_00131990(D_001D788C);
-  *(int *)&D_00312B08 = (int)func_00120BF0(D_001D7880);
+  D_00312B08 = (int)func_00120BF0(D_001D7880);
   func_00131990(D_001D29C7);
   func_000688D0();
   func_000688D0();
