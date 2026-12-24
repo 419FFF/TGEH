@@ -145,14 +145,13 @@ unsigned int _func_00144FDD(unsigned int cw)
     return r;
 }
 
-unsigned int _func_00144F4B();
-unsigned int _func_00144FDD();
 #pragma optimize("s", on)
 #pragma optimize("y", off)
 unsigned int _func_0014506B(unsigned int value,unsigned int mask){
-    unsigned int result=_func_00144F4B();
+    volatile unsigned short cw;
+    unsigned int result=_func_00144F4B(cw);
     result=(result & ~mask) | (value & mask);
-    *(volatile unsigned int *)&mask=_func_00144FDD();
+    *(volatile unsigned int *)&mask=_func_00144FDD(result);
     return result;
 }
 #pragma optimize("", on)
