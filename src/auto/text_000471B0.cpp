@@ -229,7 +229,8 @@ bool func_00047840(int *param_1, float *m)
   m[6] = 0.0f;
   m[1] = 0.0f;
   m[9] = 0.0f;
-  if (p->t > 1.0f) p->t = -1.0f;
+  extern float D_001D27B0;
+  if (p->t > D_001D27B0) p->t = -1.0f;
   return false;
 }
 
