@@ -84,21 +84,16 @@ static __forceinline void glyph_vertex(float x, float y, float z)
     D_00332740 = z;
 }
 
-/* The glyph for a one-byte character: a capital when the font has no small letters. */
-static __forceinline unsigned int glyph_index(unsigned int c)
-{
-    if (D_0032B700 && c > 0x60 && c < 0x7b)
-        return c - 0x20;
-    return c;
-}
-
-/* The glyph for a two-byte character, 7 bits in each byte. */
-static __forceinline unsigned int wide_glyph_index(unsigned char hi, unsigned char lo)
-{
-    hi -= 0x30;
-    lo -= 0x30;
-    return (hi << 7) + (lo & 0x7f);
-}
+/* A font as loaded from its file: D_0032B6F4 points to the current one. */
+struct FontGlyph { unsigned short width, height, u, v; };
+struct Font {
+    unsigned char first;
+    unsigned char lineHeight;
+    FontGlyph glyphs[1201];
+    unsigned short texWidth;
+    unsigned short texHeight;
+};
+#define FONT ((Font *)D_0032B6F4)
 
 void func_00121140(unsigned char *text)
 {
