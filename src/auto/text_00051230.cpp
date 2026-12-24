@@ -86,26 +86,8 @@ void func_000124E0(char *, void *, int, float);
 float *object_get_property(char *, char *, int);
 void func_00028B40(char *);
 void func_000120B0(char *, float, int, int);
-/* Turns the turret's head bone to its current angle. */
-static inline int same_float(float x, float y) { return x == y; }
-static inline void set_bone_matrix(int skeleton, int bone, void *matrix)
-{
-    func_00116800(D_00307D04);
-    func_001155F0(skeleton, bone, matrix);
-    func_00116820();
-}
-
+/* Runs a turret enemy's state machine and turns its head to the player. */
 void func_00051230(int p1, int p2)
 {
-#define OUTER void *ma; void *mp; Vec4 va; Vec4 vp; Vec3 d;
-#define INNER void *mp; Vec4 vp; Vec4 va; Vec3 d;
-#define TURN(target) \
-    if (v > b->turnSpeed) { float angle = b->angle; angle += b->turnSpeed; b->angle = angle; } \
-    else if (v < -b->turnSpeed) b->angle -= b->turnSpeed; \
-    else b->angle = target;
-#define TURN2(target) \
-    if (v > b->turnSpeed) F32(b, 0x178) += F32(b, 0x184); \
-    else if (v < -b->turnSpeed) b->angle -= b->turnSpeed; \
-    else b->angle = target;
 #include "turret_body.h"
 }
