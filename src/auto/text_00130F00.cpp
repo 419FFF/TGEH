@@ -12,13 +12,6 @@ static __forceinline void cross_00131060(float *out, const float *a, const float
   out[1] = a[2] * b[0] - a[0] * b[2];
   out[2] = a[0] * b[1] - a[1] * b[0];
 }
-static __forceinline void crossP_00131060(float *out, const float *a, const float *b)
-{
-    float ay = a[1], az = a[2];
-    out[0] = b[1] * az - b[2] * ay;
-    out[1] = b[2] * a[0] - b[0] * az;
-    out[2] = b[0] * ay - b[1] * a[0];
-}
 static __forceinline float dot_00131060(const float *a, const float *b)
 {
   return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
