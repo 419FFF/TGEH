@@ -13,12 +13,11 @@ static __forceinline void set_object_matrix(int obj, const float *m, int flag)
  void func_001105E0(int, const float *, int);
  func_001105E0(*(int *)(obj + 0x2c), m, flag);
 }
-/* Moves an object to where the named marker of the level is. */
-static __forceinline void place_at_marker(int obj, const void *name)
+/* Moves an object to where a marker of the level is. */
+static __forceinline void place_at_marker(int marker, int obj)
 {
- int func_0009C590(...);
  __declspec(align(16)) float m[16];
- get_object_matrix(func_0009C590(name), m);
+ get_object_matrix(marker, m);
  set_object_matrix(obj, m, 1);
 }
 
@@ -319,26 +318,37 @@ void func_000E8AB0(void)
 
 void func_000E9740(void)
 {
- int func_0005CCC0(...); int func_0009C590(...); void func_00110060(int, float *); void func_00131990(...); int func_000A1BB0(...); void func_0009D3E0(...);
+ int func_0005CCC0(...); int func_0009C590(...); void func_00131990(...); int func_000A1BB0(...); void func_0009D3E0(...);
  float func_00131250(float); float func_00131230(float);
  extern char D_001DC6D4,D_001D95B0,D_001D958C,D_001DC6C8,D_001DC6BC,D_001D9508,D_001D9480,D_001D29C7,D_001D94E4,D_001DC6B0;
  extern int D_00323E88,D_00323EAC,D_00323E9C,D_00323EA0,D_00323EA4,D_00323EA8,D_00323EB8,D_00323EBC,D_00323EC0,D_00323EC4,g_player;
- extern int D_00323E6C,D_00323E70,D_00323E74;
+ extern float D_00323E6C[3];
  extern float D_00323E8C,D_00323EB0,D_00323EB4,D_00323E84,D_00323E80,D_00323ECC,D_00323ED0,D_00323ED4,D_00323E68;
- __declspec(align(16)) float a[16];
+ struct Vec { float x, y, z; };
+ struct Matrix { __declspec(align(16)) float m[12]; Vec pos; float w; };
+ void func_00110060(int, Matrix *); void func_001105E0(int, const Matrix *, int);
+ Matrix a, b;
+ int obj, marker;
  func_0005CCC0(17);
- func_00110060(*(int*)(func_0009C590(&D_001DC6D4)+44),a);
- D_00323E6C=*(int*)&a[12];D_00323E70=*(int*)&a[13];D_00323E74=*(int*)&a[14];
+ func_00110060(*(int*)(func_0009C590(&D_001DC6D4)+44),&a);
+ *(Vec *)D_00323E6C=a.pos;
  D_00323E88=func_0009C590(&D_001D95B0);D_00323E8C=0;
  D_00323EAC=func_0009C590(&D_001D958C);D_00323EB0=0;D_00323EB4=0;
- place_at_marker(D_00323E88,&D_001DC6C8);
- place_at_marker(D_00323EAC,&D_001DC6BC);
+ obj=D_00323E88;
+ marker=func_0009C590(&D_001DC6C8);
+ func_00110060(*(int*)(marker+44),&b);
+ func_001105E0(*(int*)(obj+44),&b,1);
+ obj=D_00323EAC;
+ marker=func_0009C590(&D_001DC6BC);
+ func_00110060(*(int*)(marker+44),&b);
+ func_001105E0(*(int*)(obj+44),&b,1);
  func_00131990(&D_001D9508);
  D_00323E9C=func_000A1BB0(D_00323E88,&D_001D9480);
  D_00323EA0=func_000A1BB0(D_00323E88,&D_001D9480);
  D_00323EA4=func_000A1BB0(D_00323E88,&D_001D9480);
  D_00323EA8=func_000A1BB0(D_00323E88,&D_001D9480);
- func_00131990(&D_001D29C7);func_00131990(&D_001D94E4);
+ func_00131990(&D_001D29C7);
+ func_00131990(&D_001D94E4);
  D_00323EB8=func_000A1BB0(D_00323EAC,&D_001D9480);
  D_00323EBC=func_000A1BB0(D_00323EAC,&D_001DC6B0);
  D_00323EC0=func_000A1BB0(D_00323EAC,&D_001DC6B0);
