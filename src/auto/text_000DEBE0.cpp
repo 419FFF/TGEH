@@ -201,7 +201,15 @@ void water_puzzle_init(void)
   D_0031FD64 = func_0009C590(&D_001DB87C); // "waterbr"
 }
 
-void func_000DF3D0(void){int func_001160B0(...);extern undefined g_waterPipeSounds;extern undefined D_0031FDE8;undefined4*p=(undefined4*)&g_waterPipeSounds;do{func_001160B0(*p);p++;}while((int)p<(int)&D_0031FDE8);}
+void func_000DF3D0(void)
+{
+  int func_001160B0(...);
+  extern int g_waterPipeSounds[];
+  int i;
+
+  for (i = 0; i < 13; i++)
+    func_001160B0(g_waterPipeSounds[i]);
+}
 
 void func_000DF3F0(void)
 {
