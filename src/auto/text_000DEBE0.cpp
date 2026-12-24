@@ -258,9 +258,68 @@ static __forceinline void turn_from(int door)
   }
 }
 
-#define SHOW(n, on) \
-  g_waterMeshVisible[n] = (on); \
-  func_00110330(g_waterMeshes[n], (on))
+#define FADE(state, level, on) \
+  do { \
+    if (on) { \
+      if (state == 0) { \
+        state = 1; \
+        level = 0.0f; \
+      } \
+    } else if (state == 2) { \
+      state = 3; \
+      level = 0.5f; \
+    } \
+  } while (0)
+
+#define FADE_DOOR(door, sb, lb, sc, lc, flag) \
+  do { \
+    if (door == 0) { \
+      FADE(sb, lb, flag); \
+      FADE(sc, lc, 0); \
+    } \
+    if (door == 1) { \
+      FADE(sb, lb, 0); \
+      FADE(sc, lc, flag); \
+    } \
+  } while (0)
+
+#define FADE_DOOR4() FADE_DOOR(D_0031FD10, D_0031FE04, D_0031FD34, D_0031FE10, D_0031FD40, D_0031FCED)
+#define FADE_DOOR5() FADE_DOOR(D_0031FD14, D_0031FE14, D_0031FD44, D_0031FE08, D_0031FD38, D_0031FCEE)
+
+#define TURN5 FADE_DOOR5()
+#define TURN4 FADE_DOOR4(); TURN5
+#define TURN3 func_000DEC50(3, 6, 9, 0); TURN4
+#define TURN2 func_000DEC50(2, 5, 2, 11); TURN3
+#define TURN1 func_000DEC50(1, 1, 4, 10); TURN2
+#define TURN0 func_000DEC50(0, 0, 3, 9); TURN1
+#define turn_from(n) TURN##n
+
+extern int D_0031FD10, D_0031FD14, D_0031FE04, D_0031FE08, D_0031FE10, D_0031FE14;
+extern float D_0031FD34, D_0031FD38, D_0031FD40, D_0031FD44;
+extern char D_0031FCEC, D_0031FCED, D_0031FCEE, D_0031FCEF, D_0031FCF0, D_0031FCF1, D_0031FCF2, D_0031FCF3, D_0031FCF4;
+extern char D_0031FCF5, D_0031FCF6, D_0031FCF7, D_0031FCF8, D_0031FCF9, D_0031FCFA, D_0031FCFB, D_0031FCFC, D_0031FCFD, D_0031FCFE;
+extern int D_0031FD68, D_0031FD6C, D_0031FD70, D_0031FD74, D_0031FD78, D_0031FD7C, D_0031FD80, D_0031FD84, D_0031FD88, D_0031FD8C;
+extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA4, D_0031FDA8, D_0031FDAC, D_0031FDB0;
+#define SHOW0(on) LIGHT(D_0031FCEC, D_0031FD68, on)
+#define SHOW1(on) LIGHT(D_0031FCED, D_0031FD6C, on)
+#define SHOW2(on) LIGHT(D_0031FCEE, D_0031FD70, on)
+#define SHOW3(on) LIGHT(D_0031FCEF, D_0031FD74, on)
+#define SHOW4(on) LIGHT(D_0031FCF0, D_0031FD78, on)
+#define SHOW5(on) LIGHT(D_0031FCF1, D_0031FD7C, on)
+#define SHOW6(on) LIGHT(D_0031FCF2, D_0031FD80, on)
+#define SHOW7(on) LIGHT(D_0031FCF3, D_0031FD84, on)
+#define SHOW8(on) LIGHT(D_0031FCF4, D_0031FD88, on)
+#define SHOW9(on) LIGHT(D_0031FCF5, D_0031FD8C, on)
+#define SHOW10(on) LIGHT(D_0031FCF6, D_0031FD90, on)
+#define SHOW11(on) LIGHT(D_0031FCF7, D_0031FD94, on)
+#define SHOW12(on) LIGHT(D_0031FCF8, D_0031FD98, on)
+#define SHOW13(on) LIGHT(D_0031FCF9, D_0031FD9C, on)
+#define SHOW14(on) LIGHT(D_0031FCFA, D_0031FDA0, on)
+#define SHOW15(on) LIGHT(D_0031FCFB, D_0031FDA4, on)
+#define SHOW16(on) LIGHT(D_0031FCFC, D_0031FDA8, on)
+#define SHOW17(on) LIGHT(D_0031FCFD, D_0031FDAC, on)
+#define SHOW18(on) LIGHT(D_0031FCFE, D_0031FDB0, on)
+#define SHOW(n, on) SHOW##n(on)
 
 #define LIGHT(flag, snd, on) \
   do { \
