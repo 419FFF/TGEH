@@ -18,7 +18,7 @@ struct TrailHead { char unk0[8]; TrailVec pos; char unk14[8]; TrailNode *node; }
   _func_00137A60(n->color); \
   _func_00137A90(u, v);
 
-static __forceinline void trail_vertex(TrailNode *n, float x, float y, float z, float u, float v)
+static __forceinline void   trail_vertex(TrailNode *n, float x, float y, float z, float u, float v)
 {
   _func_00137A20();
   _D_00332738 = x;
@@ -28,66 +28,83 @@ static __forceinline void trail_vertex(TrailNode *n, float x, float y, float z, 
   _func_00137A90(u, v);
 }
 
-static __declspec(noinline) void _func_0008C970(void *self, TrailVec *side, float rate, float threshold, char mode)
+__declspec(noinline) static void _func_0008C970(void *self, TrailVec *side, float rate, float threshold, char mode)
 {
-  TrailHead *head = (TrailHead *)self;
+  TrailHead *head = (TrailHead *) self;
   TrailNode *n = head->node;
   float t = 0.0f;
-  float sx = _D_00329234 * head->pos.x + (_D_001D27B0 - _D_00329234) * n->pos.x;
-  float sy = _D_00329234 * head->pos.y + (_D_001D27B0 - _D_00329234) * n->pos.y;
-  float sz = _D_00329234 * head->pos.z + (_D_001D27B0 - _D_00329234) * n->pos.z;
-  float *s = (float *)side;
-  TrailVec p;
-  if (threshold > _D_001D27B8) {
+  float sx = ((_D_001D27B0 - _D_00329234) * n->pos.x) + (_D_00329234 * head->pos.x);
+  float sy = (_D_00329234 * head->pos.y) + ((_D_001D27B0 - _D_00329234) * n->pos.y);
+  float *new_var;
+  float sz = (_D_00329234 * head->pos.z) + ((_D_001D27B0 - _D_00329234) * n->pos.z);
+  float *s = (float *) side;
+  if (threshold > _D_001D27B8)
+  {
     float d[3];
     volatile float dz = head->pos.z - n->pos.z;
     float dy = head->pos.y - n->pos.y;
     float dx = head->pos.x - n->pos.x;
-    *(int *)&d[2] = *(volatile int *)&dz;
     d[0] = dx;
+    *((int *) (&d[2])) = *((volatile int *) (&dz));
+    n = n->next;
     d[1] = dy;
-    if (!(_D_001D27B8 == d[0] && _D_001D27B8 == dy && _D_001D27B8 == dz))
+    if (!(((_D_001D27B8 == d[0]) && (_D_001D27B8 == dy)) && (_D_001D27B8 == dz)))
+    {
       _func_0012EA60(d);
+    }
     t = 0.265625f;
-    float x = d[0] * threshold + sx;
-    float y = d[1] * threshold + sy;
-    threshold = d[2] * threshold + sz;
+    float x = (d[0] * threshold) + sx;
+    float y = (d[1] * threshold) + sy;
+    threshold = (d[2] * threshold) + sz;
     rate *= 0.734375f;
-    TRAIL_EMIT(x - s[0], y - s[1], threshold - s[2], 0.0f, 0.0f)
-    TRAIL_EMIT(x - s[0], y - s[1], threshold - s[2], 0.0f, 0.0f)
-    TRAIL_EMIT(x - s[0], y - s[1], threshold - s[2], 0.0f, 0.0f)
-    TRAIL_EMIT(s[0] + x, s[1] + y, s[2] + threshold, 1.0f, 0.0f)
-    TRAIL_EMIT(sx - s[0], sy - s[1], sz - s[2], 0.0f, 0.265625f)
-    TRAIL_EMIT(s[0] + sx, s[1] + sy, s[2] + sz, 1.0f, 0.265625f)
-  } else {
-    TRAIL_EMIT(sx - s[0], sy - s[1], sz - s[2], 0.0f, 0.0f)
-    TRAIL_EMIT(sx - s[0], sy - s[1], sz - s[2], 1.0f, 0.0f)
-    TRAIL_EMIT(sx - s[0], sy - s[1], sz - s[2], 0.0f, 0.0f)
-    TRAIL_EMIT(s[0] + sx, s[1] + sy, s[2] + sz, 1.0f, 0.0f)
+    trail_vertex(n, x - s[0], y - s[1], threshold - s[2], 0.0f, 0.0f);
+    trail_vertex(n, x - s[0], y - s[1], threshold - s[2], 0.0f, 0.0f);
+    trail_vertex(n, x - s[0], y - s[1], threshold - s[2], 0.0f, 0.0f);
+    trail_vertex(n, s[0] + x, s[1] + y, s[2] + threshold, 1.0f, 0.0f);
+    trail_vertex(n, sx - s[0], sy - s[1], sz - s[2], 0.0f, 0.265625f);
+    trail_vertex(n, s[0] + sx, s[1] + sy, s[2] + sz, 1.0f, 0.265625f);
+  }
+  else
+  {
+    trail_vertex(n, sx - s[0], sy - s[1], sz - s[2], 0.0f, 0.0f);
+    trail_vertex(n, sx - s[0], sy - s[1], sz - s[2], 1.0f, 0.0f);
+    trail_vertex(n, sx - s[0], sy - s[1], sz - s[2], 0.0f, 0);
+    trail_vertex(n, s[0] + sx, s[1] + sy, s[2] + sz, 1.0f, 0.0f);
   }
   t += rate;
-  if (mode) {
-    do {
-      TRAIL_EMIT(n->pos.x - s[0] * n->width, n->pos.y - s[1] * n->width, n->pos.z - s[2] * n->width, 0.0f, t)
-      TRAIL_EMIT(s[0] * n->width + n->pos.x, s[1] * n->width + n->pos.y, s[2] * n->width + n->pos.z, 1.0f, t)
+  if (mode)
+  {
+ do { } while (0);
+    do
+    {
+      trail_vertex(n, n->pos.x - (s[0] * n->width), n->pos.y - (s[1] * n->width), n->pos.z - (s[2] * n->width), 0.0f, t);
+      trail_vertex(n, (s[0] * n->width) + n->pos.x, (s[1] * n->width) + n->pos.y, (s[2] * n->width) + n->pos.z, 1.0f, t);
       t += rate;
-      if (!n->next) {
-        TRAIL_EMIT(s[0] * n->width + n->pos.x, s[1] * n->width + n->pos.y, s[2] * n->width + n->pos.z, 1.0f, t)
-        TRAIL_EMIT(s[0] * n->width + n->pos.x, s[1] * n->width + n->pos.y, s[2] * n->width + n->pos.z, 1.0f, t)
+      if (!n->next)
+      {
+        trail_vertex(n, (s[0] * n->width) + n->pos.x, (s[1] * n->width) + n->pos.y, (s[2] * n->width) + n->pos.z, 1.0f, t);
+        trail_vertex(n, (s[0] * n->width) + n->pos.x, (s[1] * n->width) + n->pos.y, (s[2] * n->width) + n->pos.z, 1.0f, t);
       }
       n = n->next;
-    } while (n);
-  } else {
-    do {
-      TRAIL_EMIT(n->pos.x - s[0], n->pos.y - s[1], n->pos.z - s[2], 0.0f, t)
-      TRAIL_EMIT(s[0] + n->pos.x, s[1] + n->pos.y, s[2] + n->pos.z, 1.0f, t)
+    }
+    while (n);
+  }
+  else
+  {
+    do
+    {
+      trail_vertex(n, n->pos.x - s[0], n->pos.y - s[1], n->pos.z - s[2], 0.0f, t);
+      trail_vertex(n, n->pos.x + s[0], n->pos.y + s[1], n->pos.z + s[2], 1.0f, t);
       t += rate;
-      if (!n->next) {
-        TRAIL_EMIT(s[0] + n->pos.x, s[1] + n->pos.y, s[2] + n->pos.z, 1.0f, t)
-        TRAIL_EMIT(s[0] + n->pos.x, s[1] + n->pos.y, s[2] + n->pos.z, 1.0f, t)
+      if (!n->next)
+      {
+        new_var = s;
+        trail_vertex(n, n->pos.x + s[0], n->pos.y + s[1], n->pos.z + new_var[2], 1.0f, t);
+        trail_vertex(n, n->pos.x + new_var[0], n->pos.y + new_var[1], n->pos.z + new_var[2], 1.0f, t);
       }
       n = n->next;
-    } while (n);
+    }
+    while (n);
   }
 }
 static __declspec(noinline) void _func_0008D130(int unaff_EBX)
@@ -106,7 +123,9 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
   void func_0012F610(Vec *, float *);
   void func_0012ECA0(Vec *, float);
   Emitter *self = (Emitter *)unaff_EBX;
-  float inv;
+  float inv, width, y, z;
+  Vec4 a, b;
+  Vec v;
   int i;
 
   self->obj[12] = self->color;
@@ -116,58 +135,57 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
     Part *p = &self->parts[i];
     short life = p->life;
     Part *next = p->next;
-    if (life >= 2) {
-      if (life > 0)
-        inv = _D_001D27B0 / (float)life;
-      float width = self->width;
-      Vec4 a, b;
-      Vec v;
-      float z = p->pos.z, y = p->pos.y;
-      a.x = p->pos.x;
-      a.y = y;
-      a.z = z;
-      if (next) {
-        z = next->pos.z;
-        y = next->pos.y;
-        b.x = next->pos.x;
-      } else {
-        z = p->node->pos.z;
-        y = p->node->pos.y;
-        b.x = p->node->pos.x;
+    if (life < 2)
+      continue;
+    if (life > 0)
+      inv = _D_001D27B0 / (float)life;
+    width = self->width;
+    z = p->pos.z;
+    y = p->pos.y;
+    a.x = p->pos.x;
+    a.y = y;
+    a.z = z;
+    if (next) {
+      z = next->pos.z;
+      y = next->pos.y;
+      b.x = next->pos.x;
+    } else {
+      z = p->node->pos.z;
+      y = p->node->pos.y;
+      b.x = p->node->pos.x;
+    }
+    b.y = y;
+    b.z = z;
+    switch (p->type) {
+    case 0:
+      a.w = 1.0f;
+      b.w = 1.0f;
+      func_0012F7A0(&a, D_002FE030);
+      func_0012F7A0(&b, D_002FE030);
+      v.x = -(a.y - b.y);
+      v.y = a.x - b.x;
+      v.z = 0.0f;
+      {
+        float s = _D_001D27B0 / func_00131220(v.y * v.y + v.x * v.x);
+        v.x *= s;
+        v.y *= s;
       }
-      b.y = y;
-      b.z = z;
-      switch (p->type) {
-      case 0:
-        a.w = 1.0f;
-        b.w = 1.0f;
-        func_0012F7A0(&a, D_002FE030);
-        func_0012F7A0(&b, D_002FE030);
-        v.x = -(a.y - b.y);
-        v.y = a.x - b.x;
-        v.z = 0.0f;
-        {
-          float s = _D_001D27B0 / func_00131220(v.y * v.y + v.x * v.x);
-          v.x *= s;
-          v.y *= s;
-        }
-        func_0012F610(&v, D_002FE080);
-        func_0012ECA0(&v, width);
-        _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
-        break;
-      case 1:
-        v.x = width;
-        v.y = 0.0f;
-        v.z = 0.0f;
-        _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
-        break;
-      case 2:
-        v.x = 0.0f;
-        v.y = width;
-        v.z = 0.0f;
-        _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
-        break;
-      }
+      func_0012F610(&v, D_002FE080);
+      func_0012ECA0(&v, width);
+      _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
+      break;
+    case 1:
+      v.x = width;
+      v.y = 0.0f;
+      v.z = 0.0f;
+      _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
+      break;
+    case 2:
+      v.x = 0.0f;
+      v.y = width;
+      v.z = 0.0f;
+      _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
+      break;
     }
   }
   func_00137AB0();
