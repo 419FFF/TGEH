@@ -222,7 +222,7 @@ static __forceinline void jump_stop_fall(JumpState *self, float moved)
 }
 
 /* The normal of a triangle (the function in text_000452F0.cpp: a static, its arguments go in registers). */
-static __declspec(noinline) void func_000459C0(float *normal, float (*tri)[4])
+static __declspec(noinline) void func_000459C0(float (*tri)[4], float *normal)
 {
     void vec3_sub(float *, const float *, const float *);
     void func_0012EE00(float *, const float *, const float *);
@@ -234,6 +234,7 @@ static __declspec(noinline) void func_000459C0(float *normal, float (*tri)[4])
     func_0012EE00(normal, a, b);
     func_0012EA60(normal);
 }
+#define func_000459C0(normal, tri) func_000459C0(tri, normal)
 
 #pragma optimize("y", on)
 void _func_00030F10(JumpObject *object, JumpState *self)
