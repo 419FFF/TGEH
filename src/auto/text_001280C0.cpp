@@ -15,6 +15,11 @@ static inline int inl_strlen(const char *s)
     return (int)((unsigned)s - (unsigned)e);
 }
 
+static __inline int isPow2Size_001280C0(unsigned n)
+{
+  return n == 2 || n == 4 || n == 8 || n == 0x10 || n == 0x20 || n == 0x40 || n == 0x80 || n == 0x100 || n == 0x200 || n == 0x400;
+}
+
 void func_001280C0(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
 {
   extern char D_0000FF00;
