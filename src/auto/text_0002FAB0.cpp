@@ -151,10 +151,8 @@ void func_0002FD50(int param_1)
   int local_19c[3];
   __declspec(align(16)) float m190[16];
   __declspec(align(16)) float m150[16];
-  __declspec(align(16)) float m110[16];
-  __declspec(align(16)) float md0[16];
-  __declspec(align(16)) float m90[16];
-  __declspec(align(16)) float m50[16];
+  __declspec(align(16)) float lfoot[16];
+  __declspec(align(16)) float rfoot[16];
 
   iVar2 = *(int *)(param_1 + 0x110);
   puVar4 = (int *)object_get_property(param_1, &D_001D3DE0, 0);
@@ -162,14 +160,14 @@ void func_0002FD50(int param_1)
   anim_play(iVar1, 1, puVar4[0], puVar4[1], puVar4[2], 0);
   uVar5 = func_00115100(*(int *)(param_1 + 0x98), &D_001D3DD4);
   uVar6 = func_00115100(*(int *)(param_1 + 0x98), &D_001D3408);
-  func_00115170(*(int *)(param_1 + 0x98), uVar5, md0);
-  func_00115170(*(int *)(param_1 + 0x98), uVar6, m90);
-  *(float *)(iVar2 + 0xbc) = md0[12];
-  *(float *)(iVar2 + 0xc0) = md0[13];
-  *(float *)(iVar2 + 0xc4) = md0[14];
-  *(float *)(iVar2 + 200) = m90[12];
-  *(float *)(iVar2 + 0xcc) = m90[13];
-  *(float *)(iVar2 + 0xd0) = m90[14];
+  func_00115170(*(int *)(param_1 + 0x98), uVar5, lfoot);
+  func_00115170(*(int *)(param_1 + 0x98), uVar6, rfoot);
+  *(float *)(iVar2 + 0xbc) = lfoot[12];
+  *(float *)(iVar2 + 0xc0) = lfoot[13];
+  *(float *)(iVar2 + 0xc4) = lfoot[14];
+  *(float *)(iVar2 + 200) = rfoot[12];
+  *(float *)(iVar2 + 0xcc) = rfoot[13];
+  *(float *)(iVar2 + 0xd0) = rfoot[14];
   puVar4 = (int *)object_get_property(param_1, &D_001D3DB8, 0);
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);
   func_00115170(*(int *)(param_1 + 0x98), 0, m190);
@@ -185,13 +183,15 @@ void func_0002FD50(int param_1)
   *(int *)(iVar2 + 0x1c8) = func_00115100(*(int *)(param_1 + 0x98), &D_001D3D90);
   *(int *)(iVar2 + 0x1cc) = func_00115100(*(int *)(param_1 + 0x98), &D_001D3D84);
   if (func_000A21A0(*(int *)(iVar2 + 0x238))) {
+    __declspec(align(16)) float lhand[16];
+    __declspec(align(16)) float rhand[16];
     iVar8 = object_get_property(param_1, &D_001D3D68, 0);
     func_000A1D10(*(int *)(iVar2 + 0x238), 1, *(int *)(iVar8 + 4), *(int *)(iVar8 + 4), *(int *)(iVar8 + 8), 0);
-    func_00115170(*(int *)(*(int *)(*(int *)(iVar2 + 0x238) + 0x18) + 0x34), *(int *)(iVar2 + 0x1cc), m50);
-    func_00115170(*(int *)(*(int *)(*(int *)(iVar2 + 0x238) + 0x18) + 0x34), *(int *)(iVar2 + 0x1c8), m110);
-    *(float *)(iVar2 + 0xe0) = (m50[12] + m110[12]) * D_001D27EC;
-    *(float *)(iVar2 + 0xe4) = (m50[13] + m110[13]) * D_001D27EC;
-    *(float *)(iVar2 + 0xe8) = (m50[14] + m110[14]) * D_001D27EC;
+    func_00115170(*(int *)(*(int *)(*(int *)(iVar2 + 0x238) + 0x18) + 0x34), *(int *)(iVar2 + 0x1cc), lhand);
+    func_00115170(*(int *)(*(int *)(*(int *)(iVar2 + 0x238) + 0x18) + 0x34), *(int *)(iVar2 + 0x1c8), rhand);
+    *(float *)(iVar2 + 0xe0) = (rhand[12] + lhand[12]) * D_001D27EC;
+    *(float *)(iVar2 + 0xe4) = (rhand[13] + lhand[13]) * D_001D27EC;
+    *(float *)(iVar2 + 0xe8) = (rhand[14] + lhand[14]) * D_001D27EC;
   }
   iVar8 = object_get_property(param_1, &D_001D3D50, 0);
   anim_play(iVar1, 1, *(int *)(iVar8 + 4), *(int *)(iVar8 + 4), *(int *)(iVar8 + 8), 0);
@@ -205,9 +205,9 @@ void func_0002FD50(int param_1)
   *(float *)(iVar2 + 0xdc) = *(float *)(iVar2 + 0xdc) + 10.0f;
   puVar4 = (int *)object_get_property(param_1, &D_001D3D3C, 0);
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);
-  func_00115170(*(int *)(param_1 + 0x98), uVar5, md0);
-  func_00115170(*(int *)(param_1 + 0x98), uVar6, m90);
-  vec3_add(iVar2 + 0x104, &md0[12], &m90[12]);
+  func_00115170(*(int *)(param_1 + 0x98), uVar5, lfoot);
+  func_00115170(*(int *)(param_1 + 0x98), uVar6, rfoot);
+  vec3_add(iVar2 + 0x104, &lfoot[12], &rfoot[12]);
   func_0012ECA0(iVar2 + 0x104, 0x3f000000);
   puVar4 = (int *)object_get_property(param_1, &D_001D3D28, 0);
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);
@@ -217,12 +217,13 @@ void func_0002FD50(int param_1)
   vec3_sub(iVar2 + 0x110, &m150[12], &m190[12]);
   iVar8 = object_get_property(param_1, &D_001D3D0C, 0);
   if (iVar8 != 0) {
+    __declspec(align(16)) float head[16];
     anim_play(iVar1, 1, *(int *)(iVar8 + 4), *(int *)(iVar8 + 4), *(int *)(iVar8 + 8), 0);
     uVar5 = func_00115100(*(int *)(param_1 + 0x98), &D_001D31B8);
-    func_00115170(*(int *)(param_1 + 0x98), uVar5, m110);
-    D_002EE7C0 = m110[12];
-    D_002EE7C4 = m110[13];
-    D_002EE7C8 = m110[14];
+    func_00115170(*(int *)(param_1 + 0x98), uVar5, head);
+    D_002EE7C0 = head[12];
+    D_002EE7C4 = head[13];
+    D_002EE7C8 = head[14];
   }
   puVar4 = (int *)object_get_property(param_1, &D_001D3CEC, 0);
   anim_play(iVar1, 1, puVar4[0], puVar4[0], puVar4[2], 0);
