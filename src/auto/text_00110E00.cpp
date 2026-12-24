@@ -16,6 +16,11 @@ static __forceinline unsigned char point_hits_sphere(float distance, float radiu
     return func_00110A20(distance, distance, -radius, radius, depth);
 }
 
+static __forceinline unsigned char range_overlaps_sphere(float min, float max, float radius, float *depth)
+{
+    return func_00110A20(min, max, -radius, radius, depth);
+}
+
 
 #pragma optimize("", on)
 bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
@@ -25,7 +30,6 @@ bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
   void func_0012EE00(float *, float *, float *);
   float func_0012EA60(float *);
   float func_0012E8C0(float *, float *);
-  unsigned char func_00110A20(float, float, float, float, float *);
   void func_0012ECA0(float *, float);
   float func_0012EB70(float *, float *);
   float min, max, depth;
@@ -41,7 +45,7 @@ bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
   func_0012EE00(normal, edge1, edge2);
   func_0012EA60(normal);
   min = func_0012E8C0(normal, a);
-  if (!func_00110A20(min, min, -radius, radius, &depth)) return false;
+  if (!point_hits_sphere(min, radius, &depth)) return false;
 
   func_0012EA60(edge1);
   func_0012ECA0(edge1, -func_0012E8C0(edge1, a));
