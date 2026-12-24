@@ -291,10 +291,7 @@
     "/Oy-"
   ],
   "src/auto/text_0006D7A0.cpp": [
-    "/Oi-"
-  ],
-  "src/auto/text_0006DEA0.cpp": [
-    "/Oi-"
+    "-/arch:SSE"
   ],
   "src/auto/text_0006F6C0.cpp": [
     "/GS",
