@@ -226,6 +226,7 @@ void _func_00040990(WalkObject *object, WalkState *self)
         if (self->timer > 0.2f)
             self->timer = -1.0f;
     }
+    WalkQuery query, probe;
     char grounded = 0;
     if (D_002EEC00 != 4 && D_002EEC00 != 2 && D_002EEC00 != 3 && D_002EECA0 != 2) {
         if (PRESSED(D_00313AF8)) {
