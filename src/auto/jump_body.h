@@ -221,7 +221,14 @@
         if (t >= jump->poundTime && func_000A21A0(self->anims[4])) {
             PLAY(4, 5);
             float *offset = func_0009C7A0(object, D_001D3FAC, 0);
+#if K & 16
+            if (offset)
+                func_00030AD0(object, self, *offset);
+            else
+                func_00030AD0(object, self, 200.0f);
+#else
             func_00030AD0(object, self, offset ? *offset : 200.0f);
+#endif
             jump->state = 8;
             D_001E3A48 = D_00307DB4;
         }
