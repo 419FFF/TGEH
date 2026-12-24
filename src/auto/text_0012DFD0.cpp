@@ -3,6 +3,8 @@
 #include "ghidra.h"
 struct V3 { float x, y, z; };
 struct S9_0012DFD0 { int a[9]; };
+struct BmpFile_0012DFD0 { unsigned char bfType[2]; unsigned int bfSize; unsigned short bfReserved1; unsigned short bfReserved2; unsigned int bfOffBits; };
+struct BmpInfo_0012DFD0 { unsigned int biSize; int biWidth; int biHeight; unsigned short biPlanes; unsigned short biBitCount; unsigned int biCompression; unsigned int biSizeImage; int biXPelsPerMeter; int biYPelsPerMeter; unsigned int biClrUsed; unsigned int biClrImportant; };
 struct Tex_0012DFD0 { char pad[0x24]; unsigned int w; unsigned int h; int unk2c; unsigned char *data; };
 union U_0012E2E0 { unsigned int u; unsigned char b[4]; };
 
@@ -17,13 +19,11 @@ int func_00116FB0(...);
 extern char D_0000FF00;
 int _func_0012DFD0(int path)
 {
-    int buf, a, b, bpp;
+    int buf, a, b, c, bpp;
     unsigned char *src;
     unsigned int x, y;
     Tex_0012DFD0 *tex;
     bool is32;
-    char out[44];
-    S9_0012DFD0 fmt;
     func_00117100();
     buf = func_00132140(path, 0);
     func_00117130();
@@ -37,7 +37,7 @@ int _func_0012DFD0(int path)
     a = func_0012DF90(4);
     func_0012DF90(4);
     b = func_0012DF90(4);
-    path = func_0012DF90(4);
+    c = func_0012DF90(4);
     func_0012DF90(2);
     bpp = func_0012DF90(2);
     func_0012DF90(4);
@@ -49,7 +49,7 @@ int _func_0012DFD0(int path)
     if (bpp == 0x18) is32 = false;
     else if (bpp == 0x20) is32 = true;
     else return 0;
-    tex = 0;
+    tex = (Tex_0012DFD0 *)func_00127B70(b, c, func_00128050(0xff000000, 0xff0000, (unsigned int)&D_0000FF00, 0xff, 0));
     src = (unsigned char *)(buf + a);
     if (!is32) {
         for (y = 0; y < tex->h; y++) {
