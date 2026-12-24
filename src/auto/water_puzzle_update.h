@@ -47,7 +47,20 @@
 #else
 #define DOOR5 d5
 #endif
-#if K & 256
+#if K & 65536
+#define KEEP5 d5 = D_0031FD14; on = D_0031FCEE
+#elif K & 131072
+#define KEEP5 on = D_0031FCEE
+#else
+#define KEEP5
+#endif
+#if (K & 65536) && (K & 256)
+#define LOAD5
+#define FLAG5 D_0031FCEE
+#elif K & 131072
+#define LOAD5 d5 = D_0031FD14
+#define FLAG5 D_0031FCEE
+#elif K & 256
 #define LOAD5 d5 = D_0031FD14; on = D_0031FCEE
 #define FLAG5 D_0031FCEE
 #elif K & 128
