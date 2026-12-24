@@ -1,0 +1,423 @@
+    extern int D_0032F724, D_0032F72C, D_0032F718, D_0032F71C;
+    extern unsigned int D_0032F714;
+    extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
+    extern unsigned char D_0032F720, D_0032F728, D_0032F730;
+    void vec3_add(float *, float *, float *);
+    void _func_0012ECA0(float *, float);
+    void _func_00011CB0(float *, float *);
+    void _func_0012F7A0(float *, float *);
+    void _func_00069340(float *, float *, List6B690 *, int *, int *);
+    int _func_000692C0(float *, float *, int *, int, Tri6B690 *, unsigned int);
+    void _func_0012E6D0(float *, float *, float *);
+    void _func_0012EE00(float *, float *, float *);
+    float _func_0012EA60(float *);
+    float _func_0012E870(float *, float *);
+    bool _func_00065F50(float *, float *, float *, float *, float *);
+    float _func_0012E780(float *, float *);
+    void _func_0012F5B0(float *, float *, float *);
+    void _func_0012E650(float *, float *);
+    float _func_0012E8C0(float *, float *);
+    float _func_00131210(float);
+    void _func_0012F610(float *, float *);
+    void _func_0012E590(float *, float *);
+    bool _func_00069250(float *, float *, unsigned int, Tri6B690 *);
+    bool _func_00069E60(float *, float *, List6B690 *, int *, int);
+    void _func_000691E0(float *, float *, List6B690 *);
+    void _func_001100A0(int, int *);
+    void _func_0011AFD0(int, float *, float *, int);
+
+    int arrB[500];
+    int arrA[500];
+    Edge6B690 edges[60];
+    int idx[500];
+    int buf[22];
+    int edgeTri[60];
+    Vec6B690 ext2;
+    float pA[4];
+    float pB[4];
+    float tD[4];
+    float tA[4];
+    unsigned int count;
+    int bestA;
+    Vec6B690 mid;
+    Vec6B690 tC;
+    Vec6B690 tB;
+    __declspec(align(16)) float M1[16];
+    Vec6B690 box;
+    int n;
+    int bestB;
+    float best;
+    Vec6B690 v1;
+    __declspec(align(16)) float M2[16];
+    Tri6B690 *tris;
+    int i;
+    int edgeCount;
+    bool found;
+
+    vec3_add(mid, d, e);
+    _func_0012ECA0(mid, 0.5f);
+    a[13] = (b[13] + a[13]) * 0.5f;
+#if K & 1
+    box.Set(50.0f, h, 200.0f);
+#else
+    box.x = 50.0f;
+    box.y = h;
+    box.z = 200.0f;
+#endif
+    _func_00011CB0(M1, a);
+    M1[12] = mid.x;
+    M1[13] = mid.y;
+    M1[14] = mid.z;
+    _func_0012F7A0(M1 + 12, a);
+#if !(K & 2)
+    ext2.x = box.x;
+    ext2.y = box.y * 3.0f;
+    ext2.z = box.z;
+#endif
+    D_0032F720 = 1;
+    D_0032F724 = 500;
+    D_0032F728 = 0;
+    D_0032F72C = 0;
+    D_0032F730 = 0;
+    D_0032F710 = D_00313B1C;
+    D_0032F718 = 1000;
+    D_0032F71C = 64;
+    D_0032F714 = 0;
+    D_0032F73C = 0.0f;
+    D_0032F738 = 0.0f;
+    D_0032F734 = 0.0f;
+    D_0032F740 = 0.0f;
+#if K & 2
+    ext2.x = box.x;
+    ext2.y = box.y * 3.0f;
+    ext2.z = box.z;
+#endif
+    _func_00069340(M1, ext2, c, arrA, arrB);
+    tris = D_0032F710;
+    count = D_0032F714;
+    n = _func_000692C0(M1, box, idx, 500, tris, count);
+    edgeCount = 0;
+    for (i = 0; i != n; i++) {
+        Tri6B690 *tri;
+        float *ea;
+        float *eb;
+        if (edgeCount > 50)
+            break;
+        tri = &tris[idx[i]];
+        _func_0012E6D0(tA, tri->v1, tri->v0);
+        _func_0012E6D0(tB, tri->v2, tri->v0);
+        _func_0012EE00(tC, tA, tB);
+        _func_0012EA60(tC);
+        if (tC.y < 0.97f)
+            continue;
+        ea = edges[edgeCount].a;
+        eb = edges[edgeCount].b;
+        ea[0] = tri->v0[0];
+        ea[1] = tri->v0[1];
+        ea[2] = tri->v0[2];
+        eb[0] = tri->v1[0];
+        eb[1] = tri->v1[1];
+        eb[2] = tri->v1[2];
+        edgeTri[edgeCount] = idx[i];
+        if (_func_0012E870(tris[idx[i]].v0, tris[idx[i]].v1) > 100.0f)
+            edgeCount++;
+        ea = edges[edgeCount].a;
+        eb = edges[edgeCount].b;
+        ea[0] = tri->v1[0];
+        ea[1] = tri->v1[1];
+        ea[2] = tri->v1[2];
+        eb[0] = tri->v2[0];
+        eb[1] = tri->v2[1];
+        eb[2] = tri->v2[2];
+        edgeTri[edgeCount] = idx[i];
+        if (_func_0012E870(tris[idx[i]].v1, tris[idx[i]].v2) > 100.0f)
+            edgeCount++;
+        ea = edges[edgeCount].a;
+        eb = edges[edgeCount].b;
+        ea[0] = tri->v2[0];
+        ea[1] = tri->v2[1];
+        ea[2] = tri->v2[2];
+        eb[0] = tri->v0[0];
+        eb[1] = tri->v0[1];
+        eb[2] = tri->v0[2];
+        edgeTri[edgeCount] = idx[i];
+        if (_func_0012E870(tris[idx[i]].v2, tris[idx[i]].v0) > 100.0f)
+            edgeCount++;
+    }
+    pA[0] = mid.x;
+    pA[1] = mid.y;
+    pA[2] = mid.z - 80.0f;
+    _func_0012F7A0(pA, a);
+    pB[0] = mid.x;
+    pB[1] = mid.y;
+    pB[2] = mid.z + 50.0f;
+    _func_0012F7A0(pB, a);
+    found = false;
+    best = 150.0f;
+    bestA = 0;
+    bestB = 0;
+    for (i = 0; i != edgeCount; i++) {
+        float q1[2];
+        float q2[2];
+        float p1[2];
+        float p2[2];
+        float out[2];
+        float dot;
+        float dist;
+        float t;
+        int valB = arrB[edgeTri[i]];
+        int valA = arrA[edgeTri[i]];
+        p1[0] = pA[0];
+        p1[1] = pA[2];
+        p2[0] = pB[0];
+        p2[1] = pB[2];
+        q1[0] = edges[i].a[0];
+        q1[1] = edges[i].a[2];
+        q2[0] = edges[i].b[0];
+        q2[1] = edges[i].b[2];
+        if (!_func_00065F50(p1, p2, q1, q2, out))
+            continue;
+        dist = _func_0012E780(out, p1);
+        if (dist > best)
+            continue;
+        M2[0] = a[0]; M2[1] = a[1]; M2[2] = a[2]; M2[3] = a[3];
+        M2[4] = a[4]; M2[5] = a[5]; M2[6] = a[6]; M2[7] = a[7];
+        M2[8] = a[8]; M2[9] = a[9]; M2[10] = a[10]; M2[11] = a[11];
+        M2[12] = a[12]; M2[13] = a[13]; M2[14] = a[14]; M2[15] = a[15];
+        _func_0012F5B0(tD, mid, a);
+        if (edges[i].b[0] - edges[i].a[0] != 0.0f)
+            t = (out[0] - edges[i].a[0]) / (edges[i].b[0] - edges[i].a[0]);
+        else
+            t = (out[1] - edges[i].a[2]) / (edges[i].b[2] - edges[i].a[2]);
+        tB.x = out[0];
+        tB.y = (edges[i].b[1] - edges[i].a[1]) * t + edges[i].a[1];
+        tB.z = out[1];
+        _func_0012E650(tB, tD);
+        M2[12] = tB.x;
+        M2[13] = tB.y;
+        M2[14] = tB.z;
+        _func_0012E6D0(M2, edges[i].a, edges[i].b);
+        g[1] = 0.0f;
+        _func_0012EA60(M2);
+        if ((dot = _func_0012E8C0(M2, a)) < 0.0f)
+            _func_0012ECA0(M2, -1.0f);
+        if (_func_00131210(dot) < 0.8f)
+            continue;
+        M2[4] = 0.0f;
+        M2[5] = 1.0f;
+        M2[6] = 0.0f;
+        M2[1] = 0.0f;
+        _func_0012EA60(M2);
+        _func_0012EE00(M2 + 8, M2, M2 + 4);
+        _func_0012EA60(M2 + 8);
+        tC.x = 0.0f;
+        tC.y = 0.0f;
+        tC.z = -4.0f;
+        _func_0012F610(tC, M2);
+        _func_0012E590(M2 + 12, tC);
+
+#if K & 4
+        v1.Set(d[0], d[1] - 15.0f, d[2] - 16.0f);
+#else
+        v1.x = d[0];
+        v1.y = d[1] - 15.0f;
+        v1.z = d[2] - 16.0f;
+#endif
+        M1[0] = M2[0]; M1[1] = M2[1]; M1[2] = M2[2]; M1[3] = M2[3];
+        M1[4] = M2[4]; M1[5] = M2[5]; M1[6] = M2[6]; M1[7] = M2[7];
+        M1[8] = M2[8]; M1[9] = M2[9]; M1[10] = M2[10]; M1[11] = M2[11];
+        M1[12] = M2[12]; M1[13] = M2[13]; M1[14] = M2[14]; M1[15] = M2[15];
+        _func_0012F7A0(v1, M2);
+        M1[12] = v1.x;
+        M1[13] = v1.y;
+        M1[14] = v1.z;
+#if K & 8
+        box.Set(15.0f, 30.0f, 10.0f);
+#else
+        box.x = 15.0f;
+        box.y = 30.0f;
+        box.z = 10.0f;
+#endif
+        D_002EDC10.m[0] = M1[0]; D_002EDC10.m[1] = M1[1]; D_002EDC10.m[2] = M1[2]; D_002EDC10.m[3] = M1[3];
+        D_002EDC10.m[4] = M1[4]; D_002EDC10.m[5] = M1[5]; D_002EDC10.m[6] = M1[6]; D_002EDC10.m[7] = M1[7];
+        D_002EDC10.m[8] = M1[8]; D_002EDC10.m[9] = M1[9]; D_002EDC10.m[10] = M1[10]; D_002EDC10.m[11] = M1[11];
+        D_002EDC10.m[12] = M1[12]; D_002EDC10.m[13] = M1[13]; D_002EDC10.m[14] = M1[14]; D_002EDC10.m[15] = M1[15];
+        D_002EDC10.ext[0] = box.x;
+        D_002EDC10.ext[1] = box.y;
+        D_002EDC10.ext[2] = box.z;
+        if (_func_00069250(M1, box, count, tris)) {
+            found = false;
+            continue;
+        }
+
+#if K & 4
+        v1.Set(e[0], e[1] - 15.0f, e[2] - 16.0f);
+#else
+        v1.x = e[0];
+        v1.y = e[1] - 15.0f;
+        v1.z = e[2] - 16.0f;
+#endif
+        M1[0] = M2[0]; M1[1] = M2[1]; M1[2] = M2[2]; M1[3] = M2[3];
+        M1[4] = M2[4]; M1[5] = M2[5]; M1[6] = M2[6]; M1[7] = M2[7];
+        M1[8] = M2[8]; M1[9] = M2[9]; M1[10] = M2[10]; M1[11] = M2[11];
+        M1[12] = M2[12]; M1[13] = M2[13]; M1[14] = M2[14]; M1[15] = M2[15];
+        _func_0012F7A0(v1, M2);
+        M1[12] = v1.x;
+        M1[13] = v1.y;
+        M1[14] = v1.z;
+#if K & 8
+        box.Set(15.0f, 30.0f, 10.0f);
+#else
+        box.x = 15.0f;
+        box.y = 30.0f;
+        box.z = 10.0f;
+#endif
+        D_002EE860.m[0] = M1[0]; D_002EE860.m[1] = M1[1]; D_002EE860.m[2] = M1[2]; D_002EE860.m[3] = M1[3];
+        D_002EE860.m[4] = M1[4]; D_002EE860.m[5] = M1[5]; D_002EE860.m[6] = M1[6]; D_002EE860.m[7] = M1[7];
+        D_002EE860.m[8] = M1[8]; D_002EE860.m[9] = M1[9]; D_002EE860.m[10] = M1[10]; D_002EE860.m[11] = M1[11];
+        D_002EE860.m[12] = M1[12]; D_002EE860.m[13] = M1[13]; D_002EE860.m[14] = M1[14]; D_002EE860.m[15] = M1[15];
+        D_002EE860.ext[0] = box.x;
+        D_002EE860.ext[1] = box.y;
+        D_002EE860.ext[2] = box.z;
+        if (_func_00069250(M1, box, count, tris)) {
+            found = false;
+            continue;
+        }
+
+        _func_00011CB0(g, M2);
+        best = dist;
+        found = true;
+        bestA = valA;
+        bestB = valB;
+    }
+    D_0032F720 = 0;
+    D_0032F724 = 0;
+    D_0032F728 = 0;
+    D_0032F72C = 0;
+    D_0032F730 = 0;
+    D_0032F710 = 0;
+    D_0032F718 = 0;
+    D_0032F71C = 0;
+    D_0032F714 = 0;
+    D_0032F73C = 0.0f;
+    D_0032F738 = 0.0f;
+    D_0032F734 = 0.0f;
+    D_0032F740 = 0.0f;
+    if (found) {
+        float *ext;
+        unsigned int j;
+        unsigned int k;
+        tA[0] = f[18];
+        tA[1] = f[19];
+        tA[2] = f[20];
+        tD[0] = 0.0f;
+        tD[1] = f[22] * -1.25f;
+        tD[2] = 0.0f;
+        _func_0012E590(tD, tA);
+        _func_0012F7A0(tA, g);
+        _func_0012F7A0(tD, g);
+        if (_func_00069E60(tA, tD, c, buf, 0))
+            found = false;
+#if K & 16
+        ext = f + 21;
+#endif
+        tB.x = f[21] * 0.75f;
+        tB.y = f[22];
+        tB.z = f[23];
+#if !(K & 16)
+        ext = f + 21;
+#endif
+        M2[0] = g[0]; M2[1] = g[1]; M2[2] = g[2]; M2[3] = g[3];
+        M2[4] = g[4]; M2[5] = g[5]; M2[6] = g[6]; M2[7] = g[7];
+        M2[8] = g[8]; M2[9] = g[9]; M2[10] = g[10]; M2[11] = g[11];
+        M2[12] = g[12]; M2[13] = g[13]; M2[14] = g[14]; M2[15] = g[15];
+        v1.x = f[18];
+        v1.y = f[19];
+        v1.z = f[20] - 10.0f;
+        _func_0012F7A0(v1, M2);
+        M2[12] = v1.x;
+        M2[13] = v1.y;
+        M2[14] = v1.z;
+        D_0032F720 = 1;
+        D_0032F724 = 1;
+        D_0032F728 = 0;
+        D_0032F72C = 0;
+        D_0032F730 = 0;
+        D_0032F710 = D_00313B1C;
+        D_0032F718 = 1000;
+        D_0032F71C = 64;
+        D_0032F714 = 0;
+        D_0032F73C = 0.0f;
+        D_0032F738 = 0.0f;
+        D_0032F734 = 0.0f;
+        D_0032F740 = 0.0f;
+        _func_000691E0(M2, tB, c);
+        if (D_0032F714 != 0)
+            found = false;
+        D_0032F720 = 0;
+        D_0032F724 = 0;
+        D_0032F728 = 0;
+        D_0032F72C = 0;
+        D_0032F730 = 0;
+        D_0032F710 = 0;
+        D_0032F718 = 0;
+        D_0032F71C = 0;
+        D_0032F714 = 0;
+        D_0032F73C = 0.0f;
+        D_0032F738 = 0.0f;
+        D_0032F734 = 0.0f;
+        D_0032F740 = 0.0f;
+        tC.x = 0.0f;
+        tC.y = 0.0f;
+        tC.z = f[23];
+        _func_0012F610(tC, M2);
+        _func_0012E590(M2 + 12, tC);
+        D_002ED720.m[0] = M2[0]; D_002ED720.m[1] = M2[1]; D_002ED720.m[2] = M2[2]; D_002ED720.m[3] = M2[3];
+        D_002ED720.m[4] = M2[4]; D_002ED720.m[5] = M2[5]; D_002ED720.m[6] = M2[6]; D_002ED720.m[7] = M2[7];
+        D_002ED720.m[8] = M2[8]; D_002ED720.m[9] = M2[9]; D_002ED720.m[10] = M2[10]; D_002ED720.m[11] = M2[11];
+        D_002ED720.m[12] = M2[12]; D_002ED720.m[13] = M2[13]; D_002ED720.m[14] = M2[14]; D_002ED720.m[15] = M2[15];
+        D_002ED720.ext[0] = ext[0];
+        D_002ED720.ext[1] = ext[1];
+        D_002ED720.ext[2] = ext[2];
+        D_0032F720 = 1;
+        D_0032F724 = 0;
+        D_0032F728 = 0;
+        D_0032F72C = 0;
+        D_0032F730 = 0;
+        D_0032F710 = D_00313B1C;
+        D_0032F718 = 1000;
+        D_0032F71C = 64;
+        D_0032F714 = 0;
+        D_0032F73C = 0.0f;
+        D_0032F738 = 0.0f;
+        D_0032F734 = 0.0f;
+        D_0032F740 = 0.0f;
+        for (j = 0; j != c->count; j++) {
+            if (c->entries[j].model) {
+                int node;
+                _func_001100A0(c->entries[j].model, &node);
+                _func_0011AFD0(c->entries[j].model, M2, ext, node);
+            }
+        }
+        for (k = 0; k != D_0032F714; k++) {
+            if (D_0032F710[k].flags & 0x80)
+                found = false;
+        }
+        D_0032F720 = 0;
+        D_0032F724 = 0;
+        D_0032F728 = 0;
+        D_0032F72C = 0;
+        D_0032F730 = 0;
+        D_0032F710 = 0;
+        D_0032F718 = 0;
+        D_0032F71C = 0;
+        D_0032F714 = 0;
+        D_0032F73C = 0.0f;
+        D_0032F738 = 0.0f;
+        D_0032F734 = 0.0f;
+        D_0032F740 = 0.0f;
+        if (found) {
+            *outA = bestA;
+            *outB = bestB;
+        }
+    }
