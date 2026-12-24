@@ -436,6 +436,7 @@ void func_000D6E80()
     void func_00090180(void *, float *, float, float, unsigned int, int);
 
     signed char count = 0;
+    char done = 0;
     switch (D_0031B9B0) {
     case 0x11:
         D_0031B9B0 = 0x12;
@@ -458,28 +459,31 @@ void func_000D6E80()
         func_000D56C0(&D_001DADE8, 0x14);
         break;
     case 0x17:
-        goto finish;
+        D_0031B9C0 = 1;
+        func_000B6BE0();
+        return;
     case 0x14:
         D_0031E4E8 = D_00307DB4;
         D_0031B9B0 = 0x15;
         func_00103990(func_001031C0(D_0031B9D0, &D_001DB01C), 1);
         break;
-    case 0x15: {
+    case 0x15:
         func_000D50D0(&D_0031B910, &D_001DABE8, 2);
         D_0031B900 = 0x1b;
         func_000D6B70();
         func_000D5810();
         func_000D6C00();
-        char cancel = func_000D5C80();
+        done = func_000D5C80();
         if ((*(Level **)(D_00307D08 + 0x10))[D_00313A88].unk10 != 0 && D_0031E4E0 == 3) {
             count = 1;
             char selection = func_000D5A30();
-            if (selection == 0) {
+            if (selection == 0)
                 func_00103990(func_001031C0(D_0031B9D0, &D_001DB00C), 0);
-            } else if (selection != 3) {
-                func_00103990(func_001031C0(D_0031B9D0, &D_001DAFE0), 0);
-            } else {
+            else if (selection == 3)
                 func_00103990(func_001031C0(D_0031B9D0, &D_001DAFFC), 0);
+            else
+                func_00103990(func_001031C0(D_0031B9D0, &D_001DAFE0), 0);
+            if (selection == 3) {
                 D_0031B9B0 = 0x16;
                 D_0031B900 = 0x1c;
                 D_0031E4EC = D_00307DB4;
@@ -491,10 +495,7 @@ void func_000D6E80()
             func_000ECB20(0, 50.0f, 5.0f);
             func_00103990(func_001031C0(D_0031B9D0, &D_001DAFEC), 0);
         }
-        if (cancel)
-            goto noBackdrop;
         break;
-    }
     case 0x16:
         func_000D6C00();
         if (D_00307DB4 - D_0031E4EC >= 0.5f) {
@@ -502,7 +503,7 @@ void func_000D6E80()
             D_0031E4EC = D_00307DB4;
         }
         break;
-    case 0x18: {
+    case 0x18:
         if (D_00307DB4 - D_0031E4F0 < 5.0f) {
             if (!D_0031E500) {
                 __declspec(align(16)) float matrix[16];
@@ -526,24 +527,20 @@ void func_000D6E80()
             D_0031B9B0 = 0x19;
         }
         return;
-    }
     case 0x19:
         if (D_0031B9C0)
-            goto run;
+            func_000B6BE0();
         else
             func_000B6C80();
         return;
     }
-    func_000D5AD0(&D_0031BCA0);
-    goto draw;
-noBackdrop:
-    func_000D5AD0(0);
-draw:
+    if (done)
+        func_000D5AD0(0);
+    else
+        func_000D5AD0(&D_0031BCA0);
     func_000D64F0();
     if (func_000D5120() || D_0031B9C0) {
-finish:
         D_0031B9C0 = 1;
-run:
         func_000B6BE0();
     }
 }
