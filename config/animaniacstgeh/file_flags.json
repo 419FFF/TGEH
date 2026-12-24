@@ -36,6 +36,9 @@
   "src/auto/text_0001AF40.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_0001BB90.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_0001BE60.cpp": [
     "/Op"
   ],
