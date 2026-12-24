@@ -101,7 +101,16 @@
         D_002EAE94 = func_00131230(D_002EAE9C + 5.061451f) * 100.0f + 1000.0f;
         D_002EAEB4 = func_00131230(D_002EAE9C + 0.34906557f) * 100.0f + 1000.0f;
         if (D_002EAEA8 == 1.0f) {
-            START_MERGE
+            _D_002EAEE0.w = 1.0f;
+            _D_002EAEE0.h = 1.0f;
+            _D_002EAEE0.x = 320.0f;
+            _D_002EAEE0.y = 240.0f;
+            D_002EAEC0 = 320.0f;
+            D_002EAE6C = 240.0f;
+            D_002EAEA8 = 0.0f;
+            D_002EAEC8 = 5;
+            D_002EAE64 = 1.0f;
+            D_002EAE78 = D_002EAF64->w;
         }
         break;
     case 5:
