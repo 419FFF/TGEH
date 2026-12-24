@@ -146,9 +146,9 @@
 #else
         tri = &tris[idx[i]];
 #endif
-        _func_0012E6D0(tA, tri->v1, tri->v0);
+        _func_0012E6D0(P(tA), tri->v1, tri->v0);
         _func_0012E6D0(tB, tri->v2, tri->v0);
-        _func_0012EE00(tC, tA, tB);
+        _func_0012EE00(tC, P(tA), tB);
         _func_0012EA60(tC);
         if (tC.y < 0.97f)
             continue;
