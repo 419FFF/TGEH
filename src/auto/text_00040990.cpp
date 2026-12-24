@@ -466,8 +466,8 @@ void _func_00040990(WalkObject *object, WalkState *self)
             func_00115170(object->model, leftNode, &left);
             func_00115170(object->model, rightNode, &right);
             WalkVec *box = &func_0009CC90(object, D_001D2B50)->size;
-            COPY(end, *box);
-            COPY(start, object->size);
+            COPY(start, *box);
+            COPY(end, object->size);
             float z = right.m[14];
             if (z > left.m[14])
                 z = left.m[14];
