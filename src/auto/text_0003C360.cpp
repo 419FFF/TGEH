@@ -11,7 +11,7 @@ struct IV3BD10 { int x, y, z; };
 
 void func_0003C360(void)
 {
-    extern int D_00307DF8;
+    extern char *D_00307DF8;
     extern int D_002EF41C, D_003292E4, D_00313B60;
     extern float D_002EE8C0;
     extern float D_00332738, D_0033273C, D_00332740;
@@ -21,11 +21,11 @@ void func_0003C360(void)
     void func_00110060(int, void *);
     void func_00136480(int, void *);
     void func_00136510(float, float, float, float);
-    float *func_0009C7A0(int, char *, int);
+    float *func_0009C7A0(void *, char *, int);
     float func_00131210(float);
     void vec3_rotate(void *, void *);
     void vec3_add_to(void *, void *);
-    void func_000696A0(void *, float, void *, int);
+    void func_000696A0(void *, float, void *, void *);
     char func_00069E60(void *, void *, void *, void *, int);
     void func_0012F0F0(void *);
     void func_001364D0(void *);
@@ -38,9 +38,10 @@ void func_0003C360(void)
     struct Msg { int v[0x16]; };
     struct Vec3 { float x, y, z; };
     struct Vec4 { float x, y, z, w; };
-    int type = *(int *)*(int *)(D_00307DF8 + 0x110);
+    int *state = *(int **)(D_00307DF8 + 0x110);
 
-    if (type == 0x3c || type == 0x3d || type == 0x3e) {
+    if (*state != 0x3c && *state != 0x3d && *state != 0x3e) return;
+    {
         float size[2];
         float dist;
         Vec4 vec;
