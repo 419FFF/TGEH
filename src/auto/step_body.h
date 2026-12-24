@@ -206,6 +206,9 @@
     func_0006C850(param_3, &p);
     if (p.hit) param_3[0x10] |= 0x20;
   }
+#ifdef TAIL_LABEL
+tail:
+#endif
   param_3[0x10] |= 0x40;
   if (param_3[0x10] & 0x20) {
 #ifdef TAIL_COPY
