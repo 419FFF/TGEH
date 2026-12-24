@@ -294,10 +294,13 @@
             self->sliding = 0;
         }
         if (query.flags & 2) {
-            COPY(start, object->size);
-            WalkVec *box = &((WalkNode *)func_0009CC90(object, D_001D2B50))->size;
-            COPY(end, *box);
-            func_0002E000(self, &start, &end, 0.5f, 0);
+            {
+                WalkVec start, end;
+                COPY(start, object->size);
+                WalkVec *box = &((WalkNode *)func_0009CC90(object, D_001D2B50))->size;
+                COPY(end, *box);
+                func_0002E000(self, &start, &end, 0.5f, 0);
+            }
             if (self->onGround && self->pushTime > 15) {
 #if !(K & 4)
                 WalkInput *inputs = D_00307D08->inputs;
