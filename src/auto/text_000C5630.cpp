@@ -46,7 +46,7 @@ struct Actor {
     unsigned char flag;
     char unk5[0x1f];
     Obj *part;
-    int mesh;
+    Obj *mesh;
     char unk2c[4];
     int tex[2];
     char unk38[8];
