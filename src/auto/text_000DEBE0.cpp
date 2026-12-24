@@ -292,7 +292,16 @@ static __forceinline void turn_from(int door)
 #define TURN2 func_000DEC50(2, 5, 2, 11); TURN3
 #define TURN1 func_000DEC50(1, 1, 4, 10); TURN2
 #define TURN0 func_000DEC50(0, 0, 3, 9); TURN1
-#define turn_from(n) TURN##n
+
+extern int g_waterMeshes[];
+extern unsigned char g_waterMeshVisible[];
+extern "C++" void func_00110330(int, int);
+
+static __forceinline void show_water(int n, int on)
+{
+  g_waterMeshVisible[n] = on;
+  func_00110330(g_waterMeshes[n], on);
+}
 
 extern int D_0031FD10, D_0031FD14, D_0031FE04, D_0031FE08, D_0031FE10, D_0031FE14;
 extern float D_0031FD34, D_0031FD38, D_0031FD40, D_0031FD44;
