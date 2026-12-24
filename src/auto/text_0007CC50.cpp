@@ -147,7 +147,7 @@ void func_0007CED0(void)
 #pragma optimize("y", on)
 void func_0007CF70(void) { extern int g_player; extern float D_001D2888; extern unsigned char D_00308151; extern int D_002FAC8C,D_002FAC90; int func_00110060(int,void*); int func_001105E0(int,void*,int); int func_00110000(int); void func_0005A750(void); __m128 dummy = _mm_setzero_ps(); float a[16]; int esi=*(int*)(g_player+44); func_00110060(esi,a); a[13] -= D_001D2888; func_001105E0(esi,a,0); func_00110000(esi); D_002FAC8C=0; D_002FAC90=0; if(!D_00308151)func_0005A750(); }
 #pragma optimize("", on)
-void __fastcall func_0007CFE0(int *obj, int flag, float scale, int color)
+static __declspec(noinline) void func_0007CFE0(int *obj, int flag, float scale, int color)
 {
   extern float D_001D290C, D_001D6688, D_001D27B8, D_001D27B0;
   extern float D_00332738, D_0033273C;
