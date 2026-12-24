@@ -58,11 +58,11 @@ void func_00097260(int param_1)
 
 void __stdcall func_000972C0(char *p, int step, int count, void (MeshObj::*fn)()) { while (--count >= 0) { (((MeshObj *)p)->*fn)(); p += step; } }
 
-void _func_000972F0(void)
+static __declspec(noinline) void func_000972F0(int width, int height)
 {
   extern int D_00307C74;
   extern float D_001D290C, D_001D27EC, D_001D27B0, D_001D29D8, D_001D3330, D_001D3E00, D_001D2C00, D_001D27B8, D_001D2868, D_001D27D4, D_001D31CC, D_001D54D8, D_001D7238, D_001D7234;
-  int __stdcall func_0014E270(...); unsigned int __stdcall func_0014E320(int); int __stdcall func_0014E340(int, unsigned int);
+  int __stdcall func_0014E270(int, int, int, int, int, int, int); unsigned int __stdcall func_0014E320(int); int __stdcall func_0014E340(int, unsigned int);
   int __stdcall func_0014E250(int, int, void *, int); int __stdcall func_0014E230(int, void *); int func_00116A90(...);
   int __stdcall func_00165153(int); int __stdcall func_00165A09(...); int func_00116FB0(...); int __stdcall func_0014DF80(int);
   char _ftol2(float);
@@ -72,7 +72,7 @@ void _func_000972F0(void)
   char b;
   unsigned char *px;
 
-  D_00307C74 = func_0014E270();
+  D_00307C74 = func_0014E270(width, height, 1, 6, 0, 6, 3);
   n = func_0014E320(D_00307C74);
   for (idx = 0; idx < n; ) {
     tex = func_0014E340(D_00307C74, idx);
