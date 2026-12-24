@@ -56,7 +56,7 @@ void func_0005A790(void)
         up = 1;
     if (PAD_VALUE(D_00313AC0) != 0 || PAD_VALUE(D_00313B10) == 1)
         down = 1;
-    select = PAD_VALUE(D_00313A94) | PAD_VALUE(D_00313ABC);
+    select = PAD_VALUE(D_00313ABC) | PAD_VALUE(D_00313A94);
     back = PAD_VALUE(D_00313B58);
 
     if (D_002EEBC4 != 1) {
