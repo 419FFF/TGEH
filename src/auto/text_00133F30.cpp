@@ -452,7 +452,11 @@ void _func_00088F10(int idx, int value);
     case 11: func_00088F10(0x3f, 0x8004); break;
   }
       if (!(SKIP & 8)) if (p->unk_0x28 == 10 || p->unk_0x28 == 11)
-      func_00088F10(0x4b, ((unsigned int) (p->unk_0x50 * 255.0f) << 24) | 0xffffff);
+    {
+      int color = (int) (p->unk_0x50 * 255.0f);
+      color = (color << 24) | 0xffffff;
+      func_00088F10(0x4b, color);
+    }
       if (SKIP & 16) ;
     else if (p->unk_0x44 != 0)
       func_00088F10(0x40, 1);
