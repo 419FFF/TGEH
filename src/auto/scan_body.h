@@ -199,10 +199,10 @@
     bestA = 0;
     bestB = 0;
     for (i = 0; i != edgeCount; i++) {
-        float q1[2];
-        float q2[2];
-        float p1[2];
-        float out[2];
+        VEC2 q1 DIM2;
+        VEC2 q2 DIM2;
+        VEC2 p1 DIM2;
+        VEC2 out DIM2;
         float dot;
         float dist;
         float t;
