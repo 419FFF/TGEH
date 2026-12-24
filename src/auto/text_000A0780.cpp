@@ -6,7 +6,7 @@
 /* Sets the camera's target and position, `smooth` keeping the position at most 100 units from the target. The same
    function as in text_0009F370.cpp: the game passes its arguments in al, edi and esi, which the compiler does only
    for a static function whose body it sees, so the file that calls it has it here. */
-static __declspec(noinline) void func_0009F8F0(bool smooth, float *target, float *position)
+static __declspec(noinline) void func_0009F8F0(bool smooth, float *position, float *target)
 {
     extern float D_003115B4[3], D_003115A0[3];
     extern float D_00307DB4, D_0031154C;
@@ -36,26 +36,40 @@ static __declspec(noinline) void func_0009F8F0(bool smooth, float *target, float
 #pragma optimize("y", on)
 void _func_000A0780(void)
 {
-    extern int D_00311548, D_003115C0, g_player, D_00311554, D_002EEC00, D_002EF478, D_00313B60, D_00307D08, D_00313B4C, D_00311530;
-    extern unsigned D_001E4618;
+    extern int D_00311548, D_003115C0, D_00307DF8, D_00311554, D_002EEC00, D_002EF478, D_00313B60, D_00307D08, D_00313B4C, D_00311530;
+    extern unsigned int D_001E4618;
     extern unsigned char D_002EB02D, D_001E4630, D_002EF4AC;
     extern float D_002EF4B0[3], D_003115AC, D_00311534, D_003115D0, D_00311544;
-    extern float D_003115DC, D_001E4638, D_001E4634, D_001D27D0, D_001D2800, D_001D27B8, D_001D27B0, D_001D2D4C, D_003115CC, D_0031154C, D_00307DB4;
+    extern float D_003115DC, D_001E4638, D_001E4634, D_003115CC, D_0031154C, D_00307DB4;
     extern unsigned char func_0009F820();
-    extern int func_00083200(int), func_0009F990(), func_00110060(int,void*), func_00011CB0(void*,void*), func_00063090(void*), func_0009F890(float,float,void*), func_0012ECA0(void*,float), func_0012F7A0(void*,void*), func_000A05D0(bool), __fastcall func_0009F8F0(void*,void*,bool);
-    __m128 dummy = _mm_setzero_ps();
-    struct { float angles[2], direction[4], origin[4], basis[16], m[16]; } frame;
+    extern int func_00083200(int), func_0009F990(), func_00110060(int, void *), func_00011CB0(void *, void *), func_00063090(void *);
+    extern int func_0009F890(float, float, void *), func_0012ECA0(void *, float), func_0012F7A0(void *, void *), func_000A05D0(bool);
+    struct {
+        float angles[2];
+        __declspec(align(16)) float direction[3];
+        __declspec(align(16)) float origin[4];
+        __declspec(align(16)) float basis[16];
+        __declspec(align(16)) float m[16];
+    } f;
+    int *p;
+
     D_00311548 = 0;
     if (!(func_0009F820() & 0x40)) {
-        if (D_003115C0 < 0) D_003115C0 = 0;
-        else if (D_003115C0 < 175) D_003115C0 += 2;
-        else D_003115C0 = 175;
+        if (D_003115C0 < 0)
+            D_003115C0 = 0;
+        else if (D_003115C0 < 175)
+            D_003115C0 += 2;
+        else
+            D_003115C0 = 175;
         return;
     }
-    float *direction = frame.direction, *origin = frame.origin;
-    int *p = *(int**)(g_player + 0x110);
+    p = *(int **)(D_00307DF8 + 0x110);
     if (*p != 0x58) {
-        if (!func_00083200(D_00311554) || D_002EEC00 != 4 || D_002EF478 != 1) {
+        if (!func_00083200(D_00311554) || D_002EEC00 != 4) {
+            func_0009F990();
+            return;
+        }
+        if (D_002EF478 != 1) {
             func_0009F990();
             return;
         }
@@ -63,71 +77,81 @@ void _func_000A0780(void)
         func_0009F990();
         return;
     }
-    func_00110060(D_00313B60, frame.m);
-    func_00011CB0(frame.basis, frame.m);
-    const unsigned oneBits = 0x3f800000;
-    memcpy(&frame.origin[3], &oneBits, sizeof(float));
-    double x = (double)frame.basis[0] * D_003115DC + frame.basis[12];
-    double y = (double)frame.basis[1] * D_003115DC + frame.basis[13];
-    double z0 = (double)frame.basis[2] * D_003115DC + frame.basis[14];
-    frame.basis[14] = z0;
-    frame.basis[12] = (double)frame.basis[4] * D_001E4638 + x;
-    frame.basis[13] = (double)frame.basis[5] * D_001E4638 + y;
-    double z = (double)frame.basis[6] * D_001E4638 + frame.basis[14];
-    double ox = (double)frame.basis[8] * D_001E4634 + frame.basis[12];
-    double oy = (double)frame.basis[9] * D_001E4634 + frame.basis[13];
-    frame.basis[14] = (double)frame.basis[10] * D_001E4634 + z;
-    memcpy(&frame.origin[2], &frame.basis[14], sizeof(float));
-    frame.origin[0] = ox;
-    frame.origin[1] = oy;
+    func_00110060(D_00313B60, f.m);
+    func_00011CB0(f.basis, f.m);
+    f.origin[3] = 1.0f;
+    f.basis[12] += f.basis[0] * D_003115DC;
+    f.basis[13] += f.basis[1] * D_003115DC;
+    f.basis[14] += f.basis[2] * D_003115DC;
+    f.basis[12] += f.basis[4] * D_001E4638;
+    f.basis[13] += f.basis[5] * D_001E4638;
+    f.basis[14] += f.basis[6] * D_001E4638;
+    f.basis[12] += f.basis[8] * D_001E4634;
+    f.basis[13] += f.basis[9] * D_001E4634;
+    f.basis[14] += f.basis[10] * D_001E4634;
+    f.origin[0] = f.basis[12];
+    f.origin[1] = f.basis[13];
+    f.origin[2] = f.basis[14];
     if (D_002EF4AC) {
-        memcpy(frame.direction, D_002EF4B0, 3 * sizeof(float));
+        f.direction[0] = D_002EF4B0[0];
+        f.direction[1] = D_002EF4B0[1];
+        f.direction[2] = D_002EF4B0[2];
     } else {
-        func_00063090(frame.angles);
-        func_0009F890(frame.angles[0]+D_001D27D0, frame.angles[1]+D_001D2800, frame.direction);
-        func_0012ECA0(frame.direction, 5000.0f);
-        func_0012F7A0(frame.direction, frame.m);
+        func_00063090(f.angles);
+        func_0009F890(f.angles[0] + 320.0f, f.angles[1] + 240.0f, f.direction);
+        func_0012ECA0(f.direction, 5000.0f);
+        func_0012F7A0(f.direction, f.m);
     }
-    func_000A05D0(*(float*)(*(int*)(D_00307D08+16)+D_00313B4C*24) != D_001D27B8 && D_001E4630);
-    if (*(float*)(*(int*)(D_00307D08+16)+D_00313B4C*24) != D_001D27B8 && D_001E4630) {
-        unsigned ticks = D_001E4618;
+    func_000A05D0(*(float *)(*(int *)(D_00307D08 + 16) + D_00313B4C * 24) != 0.0f && D_001E4630);
+    if (*(float *)(*(int *)(D_00307D08 + 16) + D_00313B4C * 24) != 0.0f && D_001E4630) {
+        float step, twice;
+
         D_003115AC = D_00311534;
         D_003115D0 = D_00311544;
-        float step = (double)D_001D27B0 / ticks;
-        double twice = (double)step + step;
+        step = 1.0f / D_001E4618;
+        twice = step + step;
         D_00311534 -= twice;
-        D_00311544 -= (double)step;
-        if (D_003115AC < D_001D2D4C) {
+        D_00311544 -= step;
+        if (D_003115AC < -1.0f) {
             D_003115AC = 0.0f;
             D_00311534 = -twice;
         }
-        if (D_003115D0 < D_001D2D4C) {
+        if (D_003115D0 < -1.0f) {
             D_003115D0 = 0.0f;
-            D_00311544 = -(double)step;
+            D_00311544 = -step;
         }
-        if ((!D_002EB02D && D_003115C0 > 44 ? --D_00311530 : (D_00311530 = 5)) > 0) {
+        if (!D_002EB02D && D_003115C0 > 44)
+            D_00311530--;
+        else
+            D_00311530 = 5;
+        if (D_00311530 > 0) {
             D_003115CC += twice;
-            if (D_003115CC > D_001D27B0) memcpy(&D_003115CC, &oneBits, sizeof(float));
+            if (D_003115CC > 1.0f)
+                D_003115CC = 1.0f;
         } else {
             D_003115CC -= twice;
-            if (D_003115CC < D_001D27B8) D_003115CC = 0.0f;
+            if (D_003115CC < 0.0f)
+                D_003115CC = 0.0f;
         }
         if (D_003115C0 > 40) {
-            func_0009F8F0(direction, origin, *p != 0x58);
-            --D_003115C0;
+            func_0009F8F0(*p != 0x58, f.direction, f.origin);
+            D_003115C0--;
         } else if (D_003115C0 > 44) {
-            if (D_003115C0 & 1) func_0009F8F0(direction, origin, *p != 0x58);
-            --D_003115C0;
+            if (D_003115C0 & 1)
+                func_0009F8F0(*p != 0x58, f.direction, f.origin);
+            D_003115C0--;
         } else if (D_003115C0 > 0) {
-            if ((int)(D_003115C0 & 3) == 3) func_0009F8F0(direction, origin, *p != 0x58);
-            --D_003115C0;
+            if ((D_003115C0 & 3) == 3)
+                func_0009F8F0(*p != 0x58, f.direction, f.origin);
+            D_003115C0--;
         }
     } else {
         D_003115CC = 0.0f;
         D_00311530 = 0;
         func_0009F990();
     }
-    if (D_0031154C < D_00307DB4) D_00311548 = 0;
+    if (D_0031154C < D_00307DB4)
+        D_00311548 = 0;
 }
 #pragma optimize("y", on)
 void _func_000A1480(int param_1, int param_2)
