@@ -8,6 +8,7 @@ extern "C" unsigned char __readfsbyte(unsigned long);
 #pragma intrinsic(__readfsdword, __readfsbyte)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+extern __declspec(thread) int tls_ptd;
 static __forceinline unsigned char current_irql(void) { unsigned long v = __readfsbyte(0x24); _ReadWriteBarrier(); return (unsigned char)v; }
 static __forceinline unsigned long current_thread(void) { unsigned long v = __readfsdword(0x28); _ReadWriteBarrier(); return v; }
 extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall KeBugCheck(unsigned long);
@@ -106,10 +107,11 @@ void func_001429C2(void) {
 void __cdecl _func_001429CB(int h)
 {
     int *slot;
-    unsigned int irql = __readfsbyte(0x24);
-    if (irql >= 2) ((void (__stdcall *)(unsigned long))KeBugCheck)(10);
-    if (*(int *)(__readfsdword(0x28) + 0x28) != 0) {
+    if (current_irql() >= 2)
+        KeBugCheck(10);
+    if (*(int *)(current_thread() + 0x28) != 0) {
         int idx = D_003252D4;
+        _ReadWriteBarrier();
         slot = (int *)(((int *)__readfsdword(4))[idx] + 0xc);
     } else
         slot = &D_0037C40C;
