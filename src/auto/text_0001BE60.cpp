@@ -94,7 +94,7 @@ static __forceinline void func_0001BFD0_slide(char *o, char *s, int up)
   func_001105E0(*(int *)(o + 0x2c), m, 1);
 }
 
-void _func_0001BFD0(char *o)
+static __forceinline void func_0001BFD0_update(char *o)
 {
   extern char D_001D2CA0, D_0000FFFF, D_001D2F14, D_001D28FC, D_001D2F04, D_001D2878;
   extern float D_001D2F24, D_001E461C, D_001D27B8, D_001D29E0, D_001D27EC;
