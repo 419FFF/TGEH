@@ -453,7 +453,8 @@ void func_00033D50(int p1, int *p2)
   if ((D_00311512 & 2) == 0)
   {
     float x = (_D_001D27B0 - (*((float *) (((char *) p2) + 0x9c)) - _D_001D3B18) * _D_001D3AE0) * _D_001D2B64;
-    x = (x < _D_001D27B0) ? x : _D_001D27B0;
+    if (x < _D_001D27B0)
+      x = _D_001D27B0;
     _func_000A4010(D_0031151C - (unsigned int) x);
     if (D_0031151C != 0)
       _func_000120B0(p1 + 0x150, 0x3f800000, 1, 1);
