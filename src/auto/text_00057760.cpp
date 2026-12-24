@@ -109,112 +109,107 @@ void _func_00058080(ActorBase *o)
   t[8] = 0x3f800000; t[9] = 0x3f800000;
 }
 
-void _func_00058200(int param_1)
+void _func_00058200(int p)
 {
-    int func_000A1D10(...);
-    int enemy_sense_player(...);
+    int func_000A1D10(int, int, int, int, float, float);
+    int func_00047960(...);
     int func_000A1F50(...);
-    int anim_play(...);
+    int func_000A22B0(int, int, int, int, int, float);
     int func_00110060(...);
-    int func_000124E0(...);
-    int anim_is_playing(...);
+    int func_000124E0(int, float *, int, float);
+    int func_000A2370(...);
     float func_00011D40(...);
-    int func_000120B0(...);
-    extern float D_001E461C, D_001D27B8, D_001D280C;
-    extern void (*D_002EAF80)(void *);
+    void func_000120B0(int, float, int, int);
+    extern float D_001E461C;
+    struct Event { int msg; int obj; int pos[3]; float vel[3]; };
+    typedef void (*Handler)(Event *);
+    extern Handler D_002EAF80;
     extern char D_0000FFFF;
-    int *piVar1;
-    int *puVar2;
-    int iVar6;
-    float fVar3;
-    unsigned char bVar4;
-    __declspec(align(16)) char matrix[64];
-    int *local_50 = (int *)matrix;
+    int *s = *(int **)(p + 0x110);
 
-    piVar1 = *(int **)(param_1 + 0x110);
-    switch (*piVar1) {
+    switch (s[0]) {
     case 0:
-        func_000A1D10(piVar1[2], 1, 0, 0, 0x41c00000, 0);
-        *(unsigned short *)(param_1 + 0x10) |= 0x800;
-        *(char *)(param_1 + 0x14) = 0;
-        *piVar1 = 1;
+        func_000A1D10(s[2], 1, 0, 0, 24.0f, 0.0f);
+        *(unsigned short *)(p + 0x10) |= 0x800;
+        *(char *)(p + 0x14) = 0;
+        s[0] = 1;
         break;
     case 1:
-        func_000A1D10(piVar1[2], 1, 0, (int)&D_0000FFFF, 0x41c00000, 0);
-        *(char *)(param_1 + 0x14) = 2;
-        *piVar1 = 2;
+        func_000A1D10(s[2], 1, 0, (int)&D_0000FFFF, 24.0f, 0.0f);
+        *(char *)(p + 0x14) = 2;
+        s[0] = 2;
         break;
     case 2:
-        iVar6 = piVar1[2];
-        goto L_wait;
+        if (!func_000A1F50(s[2]))
+            s[0] = 9;
+        break;
     case 4:
-        func_000A1D10(piVar1[3], 2, 0, (int)&D_0000FFFF, 0x41c00000, 0x3e4ccccd);
-        *piVar1 = 5;
+        func_000A1D10(s[3], 2, 0, (int)&D_0000FFFF, 24.0f, 0.2f);
+        s[0] = 5;
         break;
     case 5:
-        if ((enemy_sense_player(param_1, piVar1 + 8, 0, 0, 1, 0) & 2) == 0) break;
-        goto L_next;
+        if (func_00047960(p, s + 8, 0, 0, 1, 0) & 2)
+            s[0] = 9;
+        break;
+    case 9:
+    {
+        int *a = (int *)s[1];
+        func_000A22B0(p + 0x64, 1, a[0], a[1], a[2], 0.2f);
+        s[0] = 10;
+        break;
+    }
+    case 10:
+    {
+        __declspec(align(16)) float matrix[16];
+        func_00110060(*(int *)(p + 0x2c), matrix);
+        func_000124E0(p, matrix, *(int *)s[6], 15.0f);
+        if (!func_000A2370(p + 0x64))
+            s[0] = (func_00047960(p, s + 8, 0, 0, 1, 0) & 2) ? 9 : 4;
+        break;
+    }
     case 6:
-        iVar6 = func_000A1F50(piVar1[4]);
-        if (iVar6 == 0) {
-            *(char *)(param_1 + 0x174) = 0;
-            *(int *)(param_1 + 0x160) = 0;
-            *(char *)(param_1 + 0x175) = 0;
-            *piVar1 = 7;
-            piVar1[0xb] = *(int *)piVar1[7];
-            *(char *)(param_1 + 0x14) = 0;
+        if (!func_000A1F50(s[4])) {
+            *(char *)(p + 0x174) = 0;
+            *(int *)(p + 0x160) = 0;
+            *(char *)(p + 0x175) = 0;
+            s[0] = 7;
+            s[0xb] = *(int *)s[7];
+            *(char *)(p + 0x14) = 0;
         }
         break;
     case 7:
-        fVar3 = *(float *)&piVar1[0xb] - D_001E461C;
-        *(float *)&piVar1[0xb] = fVar3;
-        if (fVar3 <= D_001D27B8) {
-            func_000A1D10(piVar1[5], 1, 2, (int)&D_0000FFFF, 0x41c00000, 0);
-            *piVar1 = 8;
-            *(char *)(param_1 + 0x14) = 2;
+        *(float *)(s + 0xb) -= D_001E461C;
+        if (*(float *)(s + 0xb) <= 0.0f) {
+            func_000A1D10(s[5], 1, 2, (int)&D_0000FFFF, 24.0f, 0.0f);
+            s[0] = 8;
+            *(char *)(p + 0x14) = 2;
         }
         break;
     case 8:
-        iVar6 = piVar1[5];
-L_wait:
-        iVar6 = func_000A1F50(iVar6);
-        if (iVar6 == 0) {
-L_next:
-            *piVar1 = 9;
-        }
+        if (!func_000A1F50(s[5]))
+            s[0] = 9;
         break;
-    case 9:
-        puVar2 = (int *)piVar1[1];
-        anim_play(param_1 + 100, 1, puVar2[0], puVar2[1], puVar2[2], 0x3e4ccccd);
-        *piVar1 = 10;
-        break;
-    case 10:
-        func_00110060(*(int *)(param_1 + 0x2c), matrix);
-        func_000124E0(param_1, matrix, *(int *)piVar1[6], 0x41700000);
-        iVar6 = anim_is_playing(param_1 + 100);
-        if (iVar6 == 0) {
-            bVar4 = (unsigned char)enemy_sense_player(param_1, piVar1 + 8, 0, 0, 1, 0);
-            *piVar1 = (-(unsigned int)((bVar4 & 2) != 0) & 5) + 4;
-        }
     }
-    if (*(char *)(param_1 + 0x174) != 0) {
-        *(char *)(param_1 + 0x174) = 0;
-        *(int *)(param_1 + 0x160) = 0;
-        if (func_00011D40(param_1) > D_001D280C) {
-            if (D_002EAF80 != 0) {
-                local_50[2] = *(int *)(param_1 + 0x150);
-                local_50[3] = *(int *)(param_1 + 0x154);
-                local_50[4] = *(int *)(param_1 + 0x158);
-                local_50[0] = *(int *)(param_1 + 0x160);
-                local_50[7] = 0;
-                local_50[6] = 0;
-                local_50[5] = 0;
-                local_50[1] = param_1;
-                D_002EAF80(local_50);
+
+    if (*(char *)(p + 0x174)) {
+        *(char *)(p + 0x174) = 0;
+        *(int *)(p + 0x160) = 0;
+        if (func_00011D40(p) > 1e-6f) {
+            if (D_002EAF80) {
+                Event e;
+                e.pos[0] = *(int *)(p + 0x150);
+                e.pos[1] = *(int *)(p + 0x154);
+                e.pos[2] = *(int *)(p + 0x158);
+                e.vel[2] = 0;
+                e.vel[1] = 0;
+                e.vel[0] = 0;
+                e.msg = *(int *)(p + 0x160);
+                e.obj = p;
+                D_002EAF80(&e);
             }
-            func_000A1D10(piVar1[4], 1, 0, 0x14, 0x41c00000, 0x3e4ccccd);
-            *piVar1 = 6;
-            func_000120B0(param_1 + 0x150, 0xbf800000, 0, 0);
+            func_000A1D10(s[4], 1, 0, 0x14, 24.0f, 0.2f);
+            s[0] = 6;
+            func_000120B0(p + 0x150, -1.0f, 0, 0);
         }
     }
 }
