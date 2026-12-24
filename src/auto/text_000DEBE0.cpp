@@ -41,7 +41,7 @@ void func_000DEC50(int door, int b, int c, int d)
   }
 }
 
-void func_000DED00(undefined4 param_1)
+inline void func_000DED00(undefined4 param_1)
 {
   switch(param_1) {
   case 0:
