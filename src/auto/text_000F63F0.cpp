@@ -119,7 +119,13 @@ void func_0009A0D0(int);
 void func_000450D0(void);
 void func_00104770(void);
 
-static inline int WRAP3(int x)
+static inline void PlayObjectSound(void *obj, const char *name)
+{
+    int sound = sound_find(obj, name);
+    sound_play(sound, 0);
+}
+
+static __forceinline int WRAP3(int x)
 {
     return x < 0 ? 2 - (2 - x) % 3 : x % 3;
 }
