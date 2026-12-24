@@ -61,7 +61,6 @@
         for (; i < 3; i++) {
 #elif K & 16384
         for (unsigned int i = 0; i < 3; i++) {
-            extern int D_0032492C_;
 #elif K & 4
         for (unsigned int i = 0; i < 3; i++) {
 #else
