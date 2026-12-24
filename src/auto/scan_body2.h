@@ -118,8 +118,10 @@
         if (edgeCount > 50)
             break;
         TRI;
-        _func_0012E6D0(&tA.x, &tri->v1.x, &tri->v0.x);
-        _func_0012E6D0(tB, &tri->v2.x, &tri->v0.x);
+#ifndef SUBS
+#define SUBS _func_0012E6D0(&tA.x, &tri->v1.x, &tri->v0.x); _func_0012E6D0(tB, &tri->v2.x, &tri->v0.x)
+#endif
+        SUBS;
         _func_0012EE00(tC, &tA.x, tB);
         _func_0012EA60(tC);
         if (tC.y < 0.97f)
