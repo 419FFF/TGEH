@@ -80,11 +80,20 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
       unsigned int j;
       unsigned int outIndex = 0;
       for (j = 0; j < f->n; j++) {
+#if V & 8
+#define EN f->e[j]
+#else
         CfgEntry* en = &f->e[j];
+#define EN (*en)
+#endif
+#if V & 16
+        if (EN.type == 2) {
+#else
         if (f->e[j].type == 2) {
-          switch ((unsigned short)en->sub) {
+#endif
+          switch ((unsigned short)EN.sub) {
           case 0:
-            *(int*)(desc.rest[0] + 16 * outIndex) = en->v[0];
+            *(int*)(desc.rest[0] + 16 * outIndex) = EN.v[0];
             break;
           case 1:
             if (d != 0) {
