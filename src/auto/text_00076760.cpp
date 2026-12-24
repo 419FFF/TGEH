@@ -39,6 +39,10 @@ void func_00120E50(float, float);
 int get_localized_string(char *);
 float func_001219C0(int, float);
 float func_001219C0(int);
+static __forceinline float menu_lerp(float a, float b, float t)
+{
+    return (1.0f - t) * a + t * b;
+}
 /* The two-line "press start" text, at the column that suits the language. */
 #define START_PROMPT(x) \
     func_00120E50(x, 300.0f); \
@@ -54,7 +58,8 @@ void func_0006F410(void);
 void func_00076760(void) {
     float uv1[2];
     float uv0[2];
-    float x, t;
+    float x;
+    float t;
     float color[4];
     int desc[21];
     __declspec(align(16)) float m[16];
@@ -94,8 +99,7 @@ void func_00076760(void) {
     func_000A2350(D_002FA580 + 100, x);
     func_000A2350(D_002FA3CC + 100, x);
     if (!D_002FA57C) {
-        x = (1.0f - D_00329234) * D_002FA378 + D_002FA3E8 * D_00329234;
-        func_000A2350(D_002FA3C8 + 100, x * 12.0f);
+        func_000A2350(D_002FA3C8 + 100, ((1.0f - D_00329234) * D_002FA378 + D_002FA3E8 * D_00329234) * 12.0f);
     }
     ((unsigned int *)m)[0] = 0xbf76412d; ((unsigned int *)m)[1] = 0xbc2d14a1; ((unsigned int *)m)[2] = 0x3e8bd189;
     ((unsigned int *)m)[4] = 0x3bdb8bac; ((unsigned int *)m)[5] = 0x3f7f7f9d; ((unsigned int *)m)[6] = 0x3d7ecdd1;
@@ -103,8 +107,7 @@ void func_00076760(void) {
     ((unsigned int *)m)[12] = 0x4436e4b4; ((unsigned int *)m)[13] = 0x4308fb56; ((unsigned int *)m)[14] = 0x4311f42c;
     func_001105E0(D_002FA55C, m, 0);
     func_00120B60(D_002FA55C, 0);
-    x = (1.0f - D_00329234) * D_002FA538 + D_002FA518 * D_00329234;
-    D_002FA520 = x;
+    D_002FA520 = (1.0f - D_00329234) * D_002FA538 + D_002FA518 * D_00329234;
     func_001383B0();
 
     for (i = 0; i < 8; i++) {
