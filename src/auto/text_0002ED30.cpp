@@ -1218,11 +1218,20 @@ static __forceinline void jump_blend(JumpState *self, JumpVec *start, JumpVec *e
     if (loop) self->looping = 1;
 }
 
-/* The same move, its two sizes passed by value. */
-static __forceinline void jump_blend_sizes(JumpState *self, Vec3_2FAB0 start, Vec3_2FAB0 end, float length, int loop)
+/* text_0002DF20.cpp's function: its body has to be visible here, the callers load and store around it accordingly.
+   volatile: all five arguments stay on the stack, as the original passes them. */
+static __declspec(noinline) void func_0002E000(JumpState *volatile self, JumpVec *volatile start, JumpVec *volatile end, float length, volatile int loop)
 {
-    void func_0002E000(JumpState *, JumpVec *, JumpVec *, float, int);
-    func_0002E000(self, (JumpVec *)&start, (JumpVec *)&end, length, loop);
+    self->length = length;
+    self->time = 0;
+    self->start.x = start->x;
+    self->start.y = start->y;
+    self->start.z = start->z;
+    self->end.x = end->x;
+    self->end.y = end->y;
+    self->end.z = end->z;
+    self->loop = loop;
+    if (loop) self->looping = 1;
 }
 
 /* Turns the distance really moved back into a fall speed when something stopped the fall. */
