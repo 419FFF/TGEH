@@ -87,19 +87,10 @@ void func_00082230(int param_1, int param_2)
     if (iVar1 >= 4) {
       pfVar4 = (float *)(*(int *)(param_1 + 0x160) + 0x78);
       do {
-        if ((long double)D_001D27B8 != pfVar4[-0x16]) goto done;
-        if ((long double)D_001D27B8 != pfVar4[0]) {
-          uVar3++;
-          goto done;
-        }
-        if ((long double)D_001D27B8 != pfVar4[0x16]) {
-          uVar3 += 2;
-          goto done;
-        }
-        if ((long double)D_001D27B8 != pfVar4[0x2c]) {
-          uVar3 += 3;
-          goto done;
-        }
+        if (!((long double)D_001D27B8 == pfVar4[-0x16])) goto done;
+        if (!((long double)D_001D27B8 == pfVar4[0])) { uVar3++; goto done; }
+        if (!((long double)D_001D27B8 == pfVar4[0x16])) { uVar3 += 2; goto done; }
+        if (!((long double)D_001D27B8 == pfVar4[0x2c])) { uVar3 += 3; goto done; }
         uVar3 += 4;
         pfVar4 += 0x58;
       } while (uVar3 < uVar1 - 3);
@@ -107,7 +98,7 @@ void func_00082230(int param_1, int param_2)
     if (uVar3 < uVar1) {
       pfVar4 = (float *)(*(int *)(param_1 + 0x160) + 0x20 + uVar3 * 0x58);
       do {
-        if ((long double)D_001D27B8 != *pfVar4) break;
+        if (!((long double)D_001D27B8 == *pfVar4)) break;
         uVar3++;
         pfVar4 += 0x16;
       } while (uVar3 < uVar1);
@@ -142,6 +133,8 @@ void func_00082390(void) {
 
 extern "C" void *memset(void *, int, unsigned int);
 extern "C" char *strcpy(char *, const char *);
+struct Emitter823A0 { char pad[0x14c]; int frames; };
+
 void func_000823A0(void)
 {
   extern int D_001D67F8, D_0030809C;
@@ -178,9 +171,8 @@ void func_000823A0(void)
   int obj = func_0011E840("__GroundFallSmoke", &s);
   int n = *(int *)(obj + 0x14c);
   D_002FBB08 = obj;
-  int r = func_0011DD60(&D_001D67F8, 0x28, obj, n);
-  D_002FBB0C = r;
-  func_0011E830(D_002FBB08, r);
+  D_002FBB0C = func_0011DD60(&D_001D67F8, 0x28, obj, n);
+  func_0011E830(D_002FBB08, D_002FBB0C);
   func_0011DEF0(D_002FBB0C);
   func_00110480(D_0030809C, D_002FBB08, 8);
   D_002FBB04 = 0;
@@ -275,6 +267,7 @@ void func_00082570(int *p,unsigned q) {
  func_0011CDF0(q);func_0011CE20(q,0x3f000000);func_0011CE10(q,0);func_0011CE30(q,0x41f00000,0x41f00000);func_0011CE50(q,0,0,0,0xbecccccd);func_0011CF30(q,0x42200000,0x42200000);func_0011CFC0(q,0x447a0000);
 }
 
+#pragma optimize("p", on)
 void func_00082820(int param_1, int param_2)
 {
   extern float D_001D27B8;
@@ -282,12 +275,12 @@ void func_00082820(int param_1, int param_2)
   int func_000F8F40(...);
   int func_00110420(...);
   int func_00110480(...);
-  int n, i;
+  unsigned int n, i;
 
   if (*(int *)(param_1 + 0x4c) == 0) {
     n = *(int *)(param_1 + 0x15c);
     for (i = 0; i < n; i++) {
-      if ((long double)D_001D27B8 != *(float *)(*(int *)(param_1 + 0x160) + i * 0x58 + 0x20)) break;
+      if (D_001D27B8 != *(float *)(*(int *)(param_1 + 0x160) + i * 0x58 + 0x20)) break;
     }
     if (i == n) {
       int r = func_000F8F40(param_2);
@@ -297,8 +290,63 @@ void func_00082820(int param_1, int param_2)
     }
   }
 }
+#pragma optimize("", on)
+void func_00082930(int *p, int *q)
+{
+  extern float D_001D29E0, D_001D27AC, D_001D29D8, D_001D2C00, D_001D2A2C;
+  extern float D_001D27B0, D_001D2A14, D_001D31C8, D_001D3F88;
+  float func_00131760(...);
+  float func_00131230(float);
+  float func_00131250(float);
+  int func_0011CF30(...);
+  struct Point { float x, y, z; };
+  struct Size { float width, height; };
+  struct Particles {
+    char unk_0x0[0xc];
+    Point *points;
+    char unk_0x10[0xc];
+    Size *sizes;
+  };
+  Particles *particles = *(Particles **)(*(int *)((char *)p + 0x50) + 0x2c);
+  int i;
+  int k = 0;
+  float angle;
+  float speed;
 
-void func_00082930(int *p,int *q){extern float D_001D29E0,D_001D27AC,D_001D29D8,D_001D2C00,D_001D2A2C,D_001D27B0,D_001D2A14,D_001D31C8,D_001D3F88;int func_00131230(...),func_00131250(...),func_0011CF30(...);float func_00131760(...);int obj=*(int*)(*(int*)((char*)p+0x50)+0x2c);int j=0,k=0;float f,g;if(*q){do{f=(float)k*D_001D29E0*D_001D27AC;g=(func_00131760()*D_001D29D8+D_001D2C00)*D_001D2A2C;*(float*)(obj+12+j)=func_00131230(f)*g;*(float*)(obj+16+j)=func_00131760()+D_001D27B0;*(float*)(obj+20+j)=func_00131250(f)*g;if(++k==10)k=0;j+=12;}while(j<240);for(j=0;j<80;j+=8){*(float*)(obj+32+j)=func_00131760()*D_001D2A14+D_001D2A2C;*(unsigned*)(obj+28+j)=*(unsigned*)(obj+32+j);}func_0011CF30((char*)p+0x54,0x42200000,0x42200000);return;}do{f=(float)k*D_001D29E0*D_001D27AC;g=(func_00131760()*D_001D29D8+D_001D2C00)*D_001D31C8;*(float*)(obj+12+j)=func_00131230(f)*g;*(float*)(obj+16+j)=2*(func_00131760()+D_001D27B0);*(float*)(obj+20+j)=func_00131250(f)*g;if(++k==10)k=0;j+=12;}while(j<240);for(j=0;j<80;j+=8){*(float*)(obj+32+j)=func_00131760()*D_001D3F88+D_001D2A14;*(unsigned*)(obj+28+j)=*(unsigned*)(obj+32+j);}func_0011CF30((char*)p+0x54,0x42b40000,0x42b40000);}
+  if (*q == 0) {
+    for (i = 0; i < 20; i++) {
+      angle = (float)k * D_001D29E0 * D_001D27AC;
+      speed = (func_00131760() * D_001D29D8 + D_001D2C00) * D_001D31C8;
+      particles->points[i].x = func_00131230(angle) * speed;
+      particles->points[i].y = (func_00131760() + D_001D27B0) * 2.0f;
+      particles->points[i].z = func_00131250(angle) * speed;
+      k++;
+      if (k == 10)
+        k = 0;
+    }
+    for (i = 0; i < 10; i++) {
+      particles->sizes[i].height = func_00131760() * D_001D3F88 + D_001D2A14;
+      particles->sizes[i].width = particles->sizes[i].height;
+    }
+    func_0011CF30((char *)p + 0x54, 0x42b40000, 0x42b40000);
+    return;
+  }
+  for (i = 0; i < 20; i++) {
+    angle = (float)k * D_001D29E0 * D_001D27AC;
+    speed = (func_00131760() * D_001D29D8 + D_001D2C00) * D_001D2A2C;
+    particles->points[i].x = func_00131230(angle) * speed;
+    particles->points[i].y = func_00131760() + D_001D27B0;
+    particles->points[i].z = func_00131250(angle) * speed;
+    k++;
+    if (k == 10)
+      k = 0;
+  }
+  for (i = 0; i < 10; i++) {
+    particles->sizes[i].height = func_00131760() * D_001D2A14 + D_001D2A2C;
+    particles->sizes[i].width = particles->sizes[i].height;
+  }
+  func_0011CF30((char *)p + 0x54, 0x42200000, 0x42200000);
+}
 
 void func_00082B20(void)
 {
