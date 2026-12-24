@@ -168,9 +168,9 @@
 #endif
       Params p;
       if (j < n) {
-        C1(cur, dir);
+        STEP_IF
       } else {
-        C2(cur, work.rem);
+        STEP_ELSE
         if (func_0012E9D0(&work.rem) == 0.0f) continue;
       }
       STEP_FILL
