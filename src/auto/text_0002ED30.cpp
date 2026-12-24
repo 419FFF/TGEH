@@ -72,6 +72,103 @@ void _func_0002ED30(int o, int *arr, int a2, int a3, int a4, int a5){
  }
 }
 
+void func_0002EFC0(int o, int *arr, int from, int to)
+{
+  int func_001100A0(...); int func_0012F7A0(...); char func_00011D20(...); char func_0002EB20(...); char func_0002EBB0(...);
+  int func_0001B7F0(...); int func_0002D4A0(...); int func_00107C40(...); int func_000C7F80(...);
+  int func_0013F2E9(...); int func_000ECB20(...);
+  extern int D_003251B8, D_00307DF8, D_00307DF0;
+  extern char D_001D3C58, D_001D3C40, D_001D3C28;
+  struct Hit { V3 pos; int unkC; int source; int unk14; int scale; int unk1C[2]; char active; int type; };
+  int m;
+  int v[4];
+  int i;
+
+  if (*(int *)(o + 8) == 0)
+    return;
+  func_001100A0(*(int *)(*(int *)(o + 8) + 0x2c), &m);
+  int *pos = (int *)(*(int *)(o + 8) + 0x40);
+  v[0] = pos[0];
+  v[1] = pos[1];
+  v[2] = pos[2];
+  func_0012F7A0(v, m);
+  for (i = 0; arr[i] != 0; ) {
+    if (arr[i] == *(int *)(o + 8))
+      return;
+    i++;
+    if (i == 10)
+      return;
+  }
+  int obj = *(int *)(o + 8);
+  char kind = *(char *)(obj + 0x13);
+  if (kind == 0x19 || kind == 0x26 || kind == 0x4b || kind == 0x17 || kind == 5) {
+    if (func_00011D20(obj))
+      return;
+    if (!func_0002EB20(from, to, *(int *)(o + 8)))
+      return;
+    Hit *hit = (Hit *)(*(int *)(o + 8) + 0x150);
+    memset(hit, 0, sizeof(Hit));
+    hit->active = 1;
+    hit->source = D_00307DF8;
+    hit->type = 2;
+    hit->pos.x = v[0];
+    hit->pos.y = v[1];
+    hit->pos.z = v[2];
+    hit->scale = 0x3f800000;
+    arr[i] = *(int *)(o + 8);
+    func_0002D4A0();
+    func_00107C40(D_003251B8, *(int *)(o + 8), D_00307DF8);
+    func_000ECB20(0, 0x42700000, 0x3e4ccccd);
+  } else if (*(char *)(obj + 0x12) == 0xb) {
+    if (!func_0002EB20(from, to, obj))
+      return;
+    func_0001B7F0(*(int *)(o + 8), 1, 2);
+    arr[i] = *(int *)(o + 8);
+    func_0002D4A0();
+    func_00107C40(D_003251B8, *(int *)(o + 8), D_00307DF8);
+  } else if (kind == 0x4f) {
+    if (!func_0002EB20(from, to, obj))
+      return;
+    arr[i] = *(int *)(o + 8);
+    func_0002D4A0();
+    D_00307DF0 = *(int *)(o + 8);
+  } else if (kind == 4) {
+    if (*(int *)(obj + 0x118) != 0x15)
+      return;
+    if (!func_0002EB20(from, to, obj))
+      return;
+    arr[i] = *(int *)(o + 8);
+    func_0002D4A0();
+    D_00307DF0 = *(int *)(o + 8);
+  } else if (kind == 0x45) {
+    if (*(int *)(o + 4) == 0)
+      return;
+    if (!func_0002EBB0(from, to, *(int *)(o + 4)))
+      return;
+    if (func_0013F2E9(*(int *)(*(int *)(o + 4) + 0x38), &D_001D3C58) == 0 ||
+        func_0013F2E9(*(int *)(*(int *)(o + 4) + 0x38), &D_001D3C40) == 0 ||
+        func_0013F2E9(*(int *)(*(int *)(o + 4) + 0x38), &D_001D3C28) == 0) {
+      Hit *hit = (Hit *)(*(int *)(o + 8) + 0x150);
+      memset(hit, 0, sizeof(Hit));
+      hit->active = 1;
+      hit->source = D_00307DF8;
+      hit->type = 2;
+      hit->pos.x = v[0];
+      hit->pos.y = v[1];
+      hit->pos.z = v[2];
+      hit->scale = 0x3f800000;
+      arr[i] = *(int *)(o + 8);
+      func_0002D4A0();
+      func_00107C40(D_003251B8, *(int *)(o + 8), D_00307DF8);
+      func_000ECB20(0, 0x42700000, 0x3e4ccccd);
+    }
+  } else {
+    if (!func_0002EB20(from, to, obj))
+      return;
+    func_000C7F80(*(int *)(o + 8));
+  }
+}
+
 char func_0002F2A0(int p1, int p2, int p3, int p4)
 {
   int func_00115100(...);
