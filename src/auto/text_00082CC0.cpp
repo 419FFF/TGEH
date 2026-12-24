@@ -4,6 +4,10 @@
 
 
 
+struct Tint82CC0 {
+  char *node;
+  __forceinline float *color() { return *(float **)(*(char **)(node + 0x2c) + 0x14); }
+};
 void func_00082CC0(int param_1)
 {
   int func_00110060(...);
