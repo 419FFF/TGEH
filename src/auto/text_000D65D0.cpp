@@ -4,6 +4,15 @@
 
 /* 12 functions from 0x000D65D0 to 0x000D753D, found by Ghidra. */
 
+struct PieceMatrix { int m[16]; };
+struct Piece {
+  int model;
+  int node;
+  int pad8[2];
+  PieceMatrix world;
+  PieceMatrix home;
+};
+
 static inline short func_000D6B70_span(char *q)
 {
   return *(short *)(q + 0x148) - *(short *)(q + 0x130);
