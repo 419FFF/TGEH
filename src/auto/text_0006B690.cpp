@@ -40,10 +40,52 @@ struct Point6B690 : Vec6B690 {
 
 extern Tri6B690 *D_0032F710, *D_00313B1C;
 extern Box6B690 D_002EDC10, D_002EE860, D_002ED720;
+extern int D_0032F724, D_0032F72C, D_0032F718, D_0032F71C;
+extern unsigned int D_0032F714;
+extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
+extern unsigned char D_0032F720, D_0032F728, D_0032F730;
+
+void vec3_add(float *, float *, float *);
+void _func_0012ECA0(float *, float);
+void _func_00011CB0(float *, float *);
+void _func_0012F7A0(float *, float *);
+void _func_00069340(float *, float *, List6B690 *, int *, int *);
+int _func_000692C0(float *, float *, int *, int, Tri6B690 *, unsigned int);
+void _func_0012E6D0(float *, float *, float *);
+void _func_0012EE00(float *, float *, float *);
+float _func_0012EA60(float *);
+float _func_0012E870(float *, float *);
+bool _func_00065F50(float *, float *, float *, float *, float *);
+float _func_0012E780(float *, float *);
+void _func_0012F5B0(float *, float *, float *);
+void _func_0012E650(float *, float *);
+float _func_0012E8C0(float *, float *);
+float _func_00131210(float);
+void _func_0012F610(float *, float *);
+void _func_0012E590(float *, float *);
+bool _func_00069250(float *, float *, unsigned int, Tri6B690 *);
+bool _func_00069E60(float *, float *, List6B690 *, int *, int);
+void _func_000691E0(float *, float *, List6B690 *);
+void _func_001100A0(int, int *);
+void _func_0011AFD0(int, float *, float *, int);
+void vec3_add(Vec6B690 &, float *, float *);
+void _func_0012ECA0(Vec6B690 &, float);
+void _func_0012F7A0(Vec6B690 &, float *);
+void _func_00069340(float *, Vec6B690 &, List6B690 *, int *, int *);
+int _func_000692C0(float *, Vec6B690 &, int *, int, Tri6B690 *, unsigned int);
+void _func_0012E6D0(Vec6B690 &, float *, float *);
+void _func_0012EE00(Vec6B690 &, float *, Vec6B690 &);
+float _func_0012EA60(Vec6B690 &);
+void _func_0012F5B0(float *, Vec6B690 &, float *);
+void _func_0012E650(Vec6B690 &, float *);
+void _func_0012F610(Vec6B690 &, float *);
+void _func_0012E590(float *, Vec6B690 &);
+bool _func_00069250(float *, Vec6B690 &, unsigned int, Tri6B690 *);
+void _func_000691E0(float *, Vec6B690 &, List6B690 *);
 #pragma optimize("gty", on)
 void _func_0006B690(float *a, float *b, List6B690 *c, float *d, float *e, float *f, float *g, float h, int *outA, int *outB)
 {
-#define K 2
+#define K (2 | 64)
 #include "scan_body.h"
 }
 #pragma optimize("", on)
