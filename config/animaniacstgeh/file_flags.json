@@ -82,7 +82,8 @@
     "/Op"
   ],
   "src/auto/text_00027E00.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "-/arch:SSE"
   ],
   "src/auto/text_00028DB0.cpp": [
     "/Ob1"
