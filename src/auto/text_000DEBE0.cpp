@@ -285,7 +285,7 @@ extern float D_001DB884;
   } while (0)
 
 #pragma optimize("y", on)
-void func_000DF450(void)
+void old_DF450(void)
 {
 
 
