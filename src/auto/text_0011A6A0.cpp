@@ -116,140 +116,221 @@ bool func_0011A930(char *obj, float *pos, unsigned int n, unsigned int *counts, 
 
 void func_0011AA30(int param_1, undefined4 param_2, char param_3)
 {
-    extern char D_003268D5;
-    extern int D_0032924C, D_00326890, D_00331B18;
-    extern unsigned int D_001E7D24;
-    extern float D_001D27B8;
-    int func_0011BDD0(void *, int);
-    unsigned short func_0011F980(char *, int, int, char *);
-    void func_0011FF70(char *, int);
-    void func_001364D0(int);
-    void func_00115E70(int, char *, int);
-    void func_0011FCC0(char *, int);
-    int func_00136F80(void *, int, int);
-    void func_001151F0(int, int, float *);
-    void func_0012F730(float *, char *, float *);
-    void func_00132D50(int, int);
-    void func_00133F30(void *);
-    void func_0011A700(float *, int);
-    void func_0011A7A0(int);
-    void func_00133860(int, int);
-    void func_0011A8B0(char *, int, Frame_11AA30 *, int);
-    char *obj = (char *)param_1;
-    State_11AA30 *state;
-    unsigned int i, j, end;
-    int handle;
+  extern char D_003268D5;
+  extern int D_0032924C;
+  extern int D_00326890;
+  extern int D_00331B18;
+  extern unsigned int D_001E7D24;
+  extern float D_001D27B8;
+  int func_0011BDD0(void *, int);
+  unsigned short func_0011F980(char *, int, int, char *);
+  void func_0011FF70(char *, int);
+  void func_001364D0(int);
+  void func_00115E70(int, char *, int);
+  void func_0011FCC0(char *, int);
+  int func_00136F80(void *, int, int);
+  Entry_11AA30 **new_var;
+  void func_001151F0(int, int, float *);
+  void func_0012F730(float *, char *, float *);
+  void func_00132D50(int, int);
+  void func_00133F30(void *);
+  void func_0011A700(float *, int);
+  void func_0011A7A0(int);
+  void func_00133860(int, int);
+  void func_0011A8B0(char *, int, Frame_11AA30 *, int);
+  char *obj = (char *) param_1;
+  State_11AA30 *state;
+  unsigned int i;
+  unsigned int j;
+  Frame_11AA30 *new_var2;
+  unsigned int end;
+  int handle;
+  if (D_003268D5)
+  {
+    return;
+  }
+  state = (State_11AA30 *) func_0011BDD0(*((void **) (obj + 0xe0)), 0);
+  if (!state)
+  {
+    return;
+  }
+  if (state->flags & 4)
+  {
+    goto done;
+  }
+  if (!param_3)
+  {
+    D_0032924C++;
+    *((unsigned short *) (obj + 0xfe)) = func_0011F980(obj, param_2, *((int *) (obj + 0x124)), obj + 0x100);
+    if (*((unsigned int *) (obj + 0x128)))
+    {
+      unsigned int n = 0;
+      unsigned int k;
+      for (k = 0; k < (*((unsigned int *) (obj + 0x128))); k++)
+      {
+        if ((*((Entry_11AA30 **) (obj + 0x12c)))->active)
+        {
+          n++;
+        }
+      }
 
-    if (D_003268D5)
-        return;
-    state = (State_11AA30 *)func_0011BDD0(*(void **)(obj + 0xe0), 0);
-    if (!state)
-        return;
-    if (state->flags & 4)
-        goto done;
-    if (!param_3) {
-        D_0032924C++;
-        *(unsigned short *)(obj + 0xfe) = func_0011F980(obj, param_2, *(int *)(obj + 0x124), obj + 0x100);
-        if (*(unsigned int *)(obj + 0x128)) {
-            unsigned int n = 0, k;
-            for (k = 0; k < *(unsigned int *)(obj + 0x128); k++) {
-                if ((*(Entry_11AA30 **)(obj + 0x12c))->active)
-                    n++;
-            }
-            if (n)
-                func_0011FF70(obj, param_2);
-            if (n != *(unsigned int *)(obj + 0x128))
-                goto draw;
-            goto done;
-        }
-        if (state->first != state->last)
-            func_0011FF70(obj, param_2);
-        if (state->last == 0) {
-            (*(Res_11AA30 **)(obj + 0xe0))->refs--;
-            return;
-        }
+      if (n)
+      {
+        func_0011FF70(obj, param_2);
+      }
+      if (n != (*((unsigned int *) (obj + 0x128))))
+      {
+        goto draw;
+      }
+      goto done;
     }
-draw:
-    func_001364D0(param_2);
-    *(unsigned short *)(obj + 0xfc) = 0;
-    if (*(int *)(obj + 0xec))
-        func_00115E70(*(int *)(obj + 0xec), obj, param_2);
-    func_0011FCC0(obj + 0x100, *(unsigned short *)(obj + 0xfe));
-    if (!param_3) {
-        i = 0;
-        end = state->last;
-    } else if (*(unsigned int *)(obj + 0x128) != 0) {
-        i = 0;
-        end = state->first;
-    } else {
-        i = state->last;
-        end = state->first;
+    if (state->first != state->last)
+    {
+      func_0011FF70(obj, param_2);
     }
-    if ((*(unsigned char *)(obj + 0x21) & 8) && *(int *)(obj + 0xe4)) {
-        __declspec(align(16)) float m[16];
-        __declspec(align(16)) float v[4];
-        func_001151F0(*(int *)(obj + 0xe4), 0, m);
-        func_0012F730(v, obj, m);
-        handle = func_00136F80(v, *(int *)(obj + 0xd8), param_2);
-    } else {
-        handle = func_00136F80(obj, *(int *)(obj + 0xd8), param_2);
+    if (state->last == 0)
+    {
+      (*((Res_11AA30 **) (obj + 0xe0)))->refs--;
+      return;
     }
-    func_00132D50(*(int *)(obj + 0xe4), *(int *)(obj + 0xe8));
-    for (; i < end; i++) {
-        unsigned int count = *(unsigned int *)(obj + 0x128);
-        Entry_11AA30 *entry = 0;
-        Frame_11AA30 *frame;
-        if (count) {
-            if (i < count)
-                entry = *(Entry_11AA30 **)(obj + 0x12c) + i;
-            else
-                entry = *(Entry_11AA30 **)(obj + 0x12c) + (count - 1);
-            if (!entry->active) {
-                if (param_3)
-                    continue;
-            } else if (!param_3) {
-                continue;
-            }
+  }
+  draw:
+  func_001364D0(param_2);
+
+  *((unsigned short *) (obj + 0xfc)) = 0;
+  if (*((int *) (obj + 0xec)))
+  {
+    func_00115E70(*((int *) (obj + 0xec)), obj, param_2);
+  }
+  func_0011FCC0(obj + 0x100, *((unsigned short *) (obj + 0xfe)));
+  if (!param_3)
+  {
+    i = 0;
+    end = state->last;
+  }
+  else
+    if ((*((unsigned int *) (obj + 0x128))) != 0)
+  {
+    i = 0;
+    end = state->first;
+  }
+  else
+  {
+    i = state->last;
+    end = state->first;
+  }
+  if (((*((unsigned char *) (obj + 0x21))) & 8) && (*((int *) (obj + 0xe4))))
+  {
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float v[4];
+    func_001151F0(*((int *) (obj + 0xe4)), 0, m);
+    func_0012F730(v, obj, m);
+    handle = func_00136F80(v, *((int *) (obj + 0xd8)), param_2);
+  }
+  else
+  {
+    handle = func_00136F80(obj, *((int *) (obj + 0xd8)), param_2);
+  }
+  func_00132D50(*((int *) (obj + 0xe4)), *((int *) (obj + 0xe8)));
+  new_var = (Entry_11AA30 **) (obj + 0x12c);
+  for (; i < end; i++)
+  {
+    unsigned int count = *((unsigned int *) (obj + 0x128));
+    Entry_11AA30 *entry = 0;
+    Frame_11AA30 *frame;
+    if (count)
+    {
+      if (i < count)
+      {
+        entry = &(*((Entry_11AA30 **) (obj + 0x12c)))[i];
+      }
+      else
+      {
+        entry = &(*new_var)[count + -1];
+      }
+      if (!entry->active)
+      {
+        if (param_3)
+        {
+          continue;
         }
-        frame = (Frame_11AA30 *)state->frames + i;
-        if (!entry && frame->entries) {
-            unsigned int f = *(unsigned short *)(obj + 0xfc);
-            if (f >= frame->count)
-                entry = (Entry_11AA30 *)frame->entries + (frame->count - 1);
-            else
-                entry = (Entry_11AA30 *)frame->entries + f;
-        }
-        if (entry) {
-            for (j = 0; j < 4; j++) {
-                if (entry->ids[j])
-                    entry->ptrs[j] = func_0011BDD0(entry->ids[j], 1);
-            }
-            func_00133F30(entry->unk10);
-            for (j = 0; j < 4; j++) {
-                Res_11AA30 *res = (Res_11AA30 *)entry->ids[j];
-                if (res)
-                    res->refs--;
-            }
-        }
-        if (!*(int *)(obj + 0xf0)) {
-            for (j = 0; j < frame->info->count; j++) {
-                if (frame->uv[j][0] != D_001D27B8 || frame->uv[j][1] != D_001D27B8)
-                    func_0011A700(frame->uv[j], frame->info->tex[j]);
-            }
-        } else {
-            D_00331B18 = i;
-            func_00115E70(*(int *)(obj + 0xf0), obj, param_2);
-        }
-        if (frame->info->tex[0] == D_00326890 || frame->info->tex[1] == D_00326890)
-            func_0011A7A0((int)obj);
-        for (j = 0; j < D_001E7D24; j++)
-            func_00133860(frame->unk2c, handle);
-        if (frame->info->tex[0] == D_00326890)
-            func_0011A8B0(obj, param_2, frame, handle);
+      }
+      else
+        if (!param_3)
+      {
+        continue;
+      }
     }
-    func_00132D50(0, 0);
-done:
-    (*(Res_11AA30 **)(obj + 0xe0))->refs--;
+    frame = ((Frame_11AA30 *) state->frames) + i;
+    if ((!entry) && frame->entries)
+    {
+      unsigned int f = *((unsigned short *) (obj + 0xfc));
+      new_var2 = frame;
+      if (f >= new_var2->count)
+      {
+        entry = ((Entry_11AA30 *) new_var2->entries) + (new_var2->count - 1);
+      }
+      else
+      {
+        entry = ((Entry_11AA30 *) new_var2->entries) + f;
+      }
+    }
+    if (entry)
+    {
+      for (j = 0; j < 4; j++)
+      {
+        if (entry->ids[j])
+        {
+          entry->ptrs[j] = func_0011BDD0(entry->ids[j], 1);
+        }
+      }
+
+      func_00133F30(entry->unk10);
+      for (j = 0; j < 4; j++)
+      {
+        Res_11AA30 *res = (Res_11AA30 *) entry->ids[j];
+        if (res)
+        {
+          res->refs--;
+        }
+      }
+
+    }
+    if (!(*((int *) (obj + 0xf0))))
+    {
+      for (j = 0; j < frame->info->count; j++)
+      {
+        if ((frame->uv[j][0] != D_001D27B8) || (frame->uv[j][1] != D_001D27B8))
+        {
+          func_0011A700(frame->uv[j], frame->info->tex[j]);
+        }
+      }
+
+    }
+    else
+    {
+      D_00331B18 = i;
+      func_00115E70(*((int *) (obj + 0xf0)), obj, param_2);
+    }
+    if ((frame->info->tex[0] == D_00326890) || (frame->info->tex[1] == D_00326890))
+    {
+      func_0011A7A0((int) obj);
+    }
+    for (j = 0; j < D_001E7D24; j++)
+    {
+      func_00133860(frame->unk2c, handle);
+    }
+
+    if (frame->info->tex[0] == D_00326890)
+    {
+      func_0011A8B0(obj, param_2, frame, handle);
+    }
+  }
+
+  func_00132D50(0, 0);
+  done:
+  (*((Res_11AA30 **) (obj + 0xe0)))->refs--;
+
 }
 
 int func_0011BDD0(int, int);
