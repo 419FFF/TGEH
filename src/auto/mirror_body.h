@@ -171,8 +171,7 @@
             D_00324918 = 0.0f;
             D_0032492C = 0.0f;
             D_003248E0 = 3;
-            k = sound_find(D_003248E8[0], D_001DCE88);
-            sound_play(k, 0);
+            SOUND(D_001DCE88);
             func_0009D500(D_00324948);
             q = object_get_property(D_00324948, D_001D2968, 0);
             anim_play(D_00324948->sub64, 2, q[0], q[1], q[2], 0);
