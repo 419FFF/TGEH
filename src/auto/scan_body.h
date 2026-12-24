@@ -176,6 +176,31 @@
         _func_0012EA60(tC);
         if (tC.y < 0.97f)
             continue;
+#if K & 0x20000
+#undef ea
+#undef eb
+#define ea edges[edgeCount].a
+#define eb edges[edgeCount].b
+#define COPY3(d, s) (*(Vec6B690 *) (d) = *(Vec6B690 *) (s))
+        COPY3(ea, tri->v0);
+        COPY3(eb, tri->v1);
+        edgeTri[edgeCount] = idx[i];
+        if (_func_0012E870(tris[idx[i]].v0, tris[idx[i]].v1) > 100.0f)
+            edgeCount++;
+        COPY3(ea, tri->v1);
+        COPY3(eb, tri->v2);
+        edgeTri[edgeCount] = idx[i];
+        if (_func_0012E870(tris[idx[i]].v1, tris[idx[i]].v2) > 100.0f)
+            edgeCount++;
+        COPY3(ea, tri->v2);
+        COPY3(eb, tri->v0);
+        edgeTri[edgeCount] = idx[i];
+        if (_func_0012E870(tris[idx[i]].v2, tris[idx[i]].v0) > 100.0f)
+            edgeCount++;
+        continue;
+#undef ea
+#undef eb
+#endif
         ea = edges[edgeCount].a;
         eb = edges[edgeCount].b;
         ea[0] = tri->v0[0];
