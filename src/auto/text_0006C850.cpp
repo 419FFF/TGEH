@@ -241,9 +241,7 @@ void func_0006C850(uint *param_1, int *param_2)
     inv.m[13] = start.y;
     inv.m[14] = start.z;
     func_00011CB0(D_002EEA00, &inv);
-    D_002EEA40[1] = scale.y;
-    D_002EEA40[2] = scale.z;
-    D_002EEA40[0] = scale.x;
+    *(V3 *) D_002EEA40 = scale;
     if (param_1[0x10] & 0x100)
     {
       param_1[0x10] -= 0x100;
