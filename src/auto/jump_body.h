@@ -509,7 +509,11 @@
             }
         }
         JumpVec start, end;
+#if K & 8192
+        BOXS(end);
+#else
         BOX(end);
+#endif
         start.x = end.x * 0.4f;
         start.y = end.y;
         start.z = end.z * 0.4f;
