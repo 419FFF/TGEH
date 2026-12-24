@@ -9,7 +9,7 @@ extern "C" void *memset(void *, int, unsigned int);
 void _func_0002A510(char *o)
 {
   struct Vec3 { float x, y, z; void Set(float a, float b, float c) { x = a; y = b; z = c; } };
-  struct Angle { static float Degrees(float radians) { return radians * 57.2957764f; } };
+  struct Angle { static float Degrees(float radians) { extern const float D_001D38B8; return D_001D38B8 * radians; } };
   struct ModelInfo { int mesh; int unk_4, unk_8, unk_C; char unk_10, unk_11, unk_12, unk_13; };
   extern int D_00307D04, D_00308158, D_00313B54;
   extern char D_001D2BD8, D_001D2BC4, D_001D3A28, D_001D3A20, D_001D3A18, D_001D3A0C, D_001D3A00;
