@@ -174,7 +174,7 @@ void func_000B9EE0(int param_1)
   D_00314338[param_1] = (float)tens * D_001D31C8 + (float)ones + frac;
 }
 
-static __inline int wheel_highest(const bool *used)
+static __forceinline int wheel_highest(const bool *used)
 {
     extern float D_00314338[4];
     int j, best = -1;
