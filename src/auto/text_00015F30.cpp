@@ -20,7 +20,10 @@ struct Mover {
   char unk40[0x64];
   float unkA4;
   float speed;
-  float pos[3];
+  union {
+    float pos[3];
+    MoverVec position;
+  };
   float dist;
   float saved[3];
   char unkC8[0x90];
@@ -75,21 +78,13 @@ void func_00015F30(char *a)
   __declspec(align(16)) float camMtx[16];
   __declspec(align(16)) float m[16];
   __declspec(align(16)) float out[16];
-  float m2[16];
-  float cam[3];
-  float v[4];
-  float w[4];
+  float cam[4];
+  MoverVec here;
   Mover *s;
   float *anim;
   float step;
   float target;
   char manual;
-  unsigned int i;
-  int best;
-  int off;
-  float bestDot;
-  float d;
-  int node;
 
   func_00110060(*(int *)(g_player + 0x2c), camMtx);
   cam[0] = *(float *)(g_player + 0xe8);
@@ -101,24 +96,25 @@ void func_00015F30(char *a)
   step = *s->speedB * 0.5f;
   manual = 0;
   switch (s->state) {
-  case 0:
+  case 0: {
+    MoverVec v;
+    MoverVec w;
     anim = object_get_property(a, D_001D2968, 0);
     anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
     s->state = 1;
     func_00110060(*(int *)(a + 0x2c), m);
-    v[0] = *(float *)(a + 0xe8);
-    v[2] = *(float *)(a + 0xf0);
-    v[1] = 0.0f;
-    func_0012F7A0(v, m);
-    s->pos[2] = v[2];
-    s->pos[0] = v[0];
-    s->pos[1] = v[1];
-    w[0] = m[8];
-    w[2] = m[10];
-    w[1] = 0.0f;
-    func_0012EA60(w);
-    s->dist = func_00047510(w[0], w[2]);
+    v.x = *(float *)(a + 0xe8);
+    v.y = 0.0f;
+    v.z = *(float *)(a + 0xf0);
+    func_0012F7A0(&v.x, m);
+    *(MoverVec *)s->pos = v;
+    w.x = m[8];
+    w.y = 0.0f;
+    w.z = m[10];
+    func_0012EA60(&w.x);
+    s->dist = func_00047510(w.x, w.z);
     target = s->pos[1];
+  }
   case 1:
     if (enemy_sense_player(a, s->unk14, 0, 0, 0, 0) & 2)
       s->state = 2;
@@ -132,37 +128,37 @@ void func_00015F30(char *a)
     anim_play(a + 0x64, 1, anim[0], anim[1], anim[2], 0.2f);
     s->state = 3;
     break;
-  case 3:
+  case 3: {
+    MoverVec v;
+    MoverVec w;
     if (anim_is_playing(a + 0x64))
       break;
     func_00110060(*(int *)(a + 0x2c), m);
-    func_0012F5B0(v, s->dir, m);
-    vec3_add_to(&m[12], v);
+    func_0012F5B0(&w.x, s->dir, m);
+    vec3_add_to(&m[12], &w.x);
     anim = s->anim0;
     anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0);
     func_001105E0(*(int *)(a + 0x2c), m, 0);
     func_00110000(*(int *)(a + 0x2c));
     s->state = 4;
-    v[0] = *(float *)(a + 0xe8);
-    v[2] = *(float *)(a + 0xf0);
-    v[1] = 0.0f;
-    func_0012F7A0(v, m);
-    s->pos[0] = v[0];
-    s->pos[1] = v[1];
-    s->pos[2] = v[2];
+    v.x = *(float *)(a + 0xe8);
+    v.y = 0.0f;
+    v.z = *(float *)(a + 0xf0);
+    func_0012F7A0(&v.x, m);
+    *(MoverVec *)s->pos = v;
+  }
   case 4:
     s->state = 5;
     func_00047DA0(s->unk40, s->list, s->speed * 0.5f, -2, *s->speedB, s->pos);
   case 5:
     if (enemy_sense_player(a, s->unk14, 0, 0, 2, 0) & 3) {
-      float *pos = s->pos;
-      func_00045CC0(s->path, pos);
-      func_00045D00(s->path, pos);
+      func_00045CC0(s->path, s->pos);
+      func_00045D00(s->path, s->pos);
       func_00045C20(s->path, 1, 0);
       if (*s->path) {
-        s->saved[0] = pos[0];
-        s->saved[1] = pos[1];
-        s->saved[2] = pos[2];
+        s->saved[0] = s->pos[0];
+        s->saved[1] = s->pos[1];
+        s->saved[2] = s->pos[2];
         if (func_000463C0(s->path, cam, s->radius) == 0) {
           func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
           anim = s->anim1;
@@ -174,7 +170,9 @@ void func_00015F30(char *a)
     func_000476A0(s->unk40, s->pos, &s->dist);
     target = s->unkA4;
     break;
-  case 6:
+  case 6: {
+    __declspec(align(16)) float m2[16];
+    MoverVec v;
     step = *s->speedA * 0.5f;
     manual = 1;
     if (func_000492F0(s->path, s->pos, &s->dist)) {
@@ -185,27 +183,34 @@ void func_00015F30(char *a)
       else
         s->state = 7;
     }
-    if (!func_000471B0(s->path, s->pos, 0))
-      break;
-    if (!func_00011D20(g_player)) {
-      func_00110060(*(int *)(a + 0x2c), m2);
-      func_00110060(*(int *)(g_player + 0x2c), m);
-      vec3_sub(v, &m2[12], &m[12]);
-      if (s->radius * s->radius <= func_0012E9D0(v))
-        break;
+    if (func_000471B0(s->path, s->pos, 0)) {
+      if (!func_00011D20(g_player)) {
+        func_00110060(*(int *)(a + 0x2c), m2);
+        func_00110060(*(int *)(g_player + 0x2c), m);
+        vec3_sub(&v.x, &m2[12], &m[12]);
+        float dist = func_0012E9D0(&v.x);
+        float radius = s->radius;
+        if (!(dist < radius * radius))
+          break;
+      }
+      s->state = 7;
     }
-    goto lost;
-  case 7:
+    break;
+  }
+  case 7: {
+    MoverVec v;
+    unsigned int i;
+    int best;
+    float bestDot;
     func_00110060(*(int *)(a + 0x2c), m);
     best = -1;
     bestDot = -2.0f;
-    for (i = 0, off = 0; i < s->list[0]; i++, off += 16) {
-      vec3_sub(v, (float *)(s->list[1] + off), &m[12]);
-      d = vec3_length(v);
+    for (i = 0; i < s->list[0]; i++) {
+      vec3_sub(&v.x, (float *)(s->list[1] + i * 16), &m[12]);
+      float d = vec3_length(&v.x);
       if (d < (float)*(int *)(s->path + 0xc) * *(float *)(s->unk24 + 0x74) * 0.5f) {
-        float dot;
-        func_0012ECA0(v, 1.0f / d);
-        dot = func_0012E8C0(v, &m[8]);
+        func_0012ECA0(&v.x, 1.0f / d);
+        float dot = func_0012E8C0(&v.x, &m[8]);
         if (dot > bestDot) {
           bestDot = dot;
           best = i;
@@ -223,6 +228,7 @@ void func_00015F30(char *a)
       anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
       func_000492F0(s->path, s->pos, &s->dist);
     } else {
+      int node;
       func_00045D00(s->path, s->pos);
       func_00045CC0(s->path, s->saved);
       func_00045C20(s->path, 0, 0);
@@ -232,24 +238,16 @@ void func_00015F30(char *a)
       s->state = func_00045E00(s->path, s->unkC8, s->pos, node + 0x20, *s->speedB, 0, s->speed, 0) ? 12 : 4;
     }
     break;
+  }
+  case 12:
+    if (func_00048AE0(s->unkC8, s->pos, &s->dist))
+      s->state = 7;
+    break;
   case 8:
     target = *(float *)(s->path + 0xf4);
     if (func_000492F0(s->path, s->pos, &s->dist) == 2)
       s->state = 4;
     break;
-  case 9:
-    if (anim_is_playing(a + 0x64))
-      break;
-    func_00045D00(s->path, s->pos);
-    func_00045C20(s->path, 1, 0);
-    if (func_000463C0(s->path, cam, s->radius) == 0) {
-      anim = s->anim1;
-      anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.1f);
-      func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
-      s->state = 6;
-      break;
-    }
-    goto lost;
   case 10:
     manual = 1;
     if (!a[0x175]) {
@@ -271,17 +269,25 @@ void func_00015F30(char *a)
       }
     }
     break;
-  case 12:
-    if (!func_00048AE0(s->unkC8, s->pos, &s->dist))
-      break;
-  lost:
-    s->state = 7;
+  case 9:
+    if (!anim_is_playing(a + 0x64)) {
+      func_00045D00(s->path, s->pos);
+      func_00045C20(s->path, 1, 0);
+      if (func_000463C0(s->path, cam, s->radius) == 0) {
+        anim = s->anim1;
+        anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.1f);
+        func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
+        s->state = 6;
+      } else {
+        s->state = 7;
+      }
+    }
     break;
   }
-  v[0] = *(float *)(a + 0xe8);
-  v[2] = *(float *)(a + 0xf0);
-  v[1] = 0.0f;
-  func_000475E0(out, v, s->pos, s->dist, 0);
+  here.x = *(float *)(a + 0xe8);
+  here.y = 0.0f;
+  here.z = *(float *)(a + 0xf0);
+  func_000475E0(out, &here.x, s->pos, s->dist, 0);
   step = D_001E461C * step;
   if (manual) {
     func_00047F00(a, out, s->pos, *s->unk10, 0, step, 0);
