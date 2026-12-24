@@ -64,15 +64,20 @@ unsigned int func_0011C8A0(int camera, MeshSrc *mesh, unsigned int planeCount,
                          const unsigned int (*planes)[4], float (*edges)[4],
                          float *bounds, unsigned int (*vertices)[4])
 {
-    extern float D_003278B8[][4], D_003280D0[];
+    struct Vec4 { float x, y, z, w; };
+    struct Vert {
+        float x, y, z, w;
+        void Set(const float *v) { x = v[0]; y = v[1]; z = v[2]; w = v[3]; }
+    };
+    extern float D_003278B8[][4];
+    extern float D_003280BC[4];
+    extern float D_003280D0[];
     extern float D_00329320[4], D_003292F0[4];
-    extern float D_003280BC, D_003280C0, D_003280C4, D_003280C8;
-    extern float D_001D27B8, D_001D27B0, D_001D29E0;
     extern unsigned int D_003280B8;
     void func_0011FED0(int, void *), func_0012F5B0(float *, const void *, const void *);
     void func_0012F730(float *, const void *, const void *), func_0012E650(float *, float *);
     void func_0012F890(float *, float *), func_0012EE00(float *, float *, float *);
-    longdouble func_0012E8C0(float *, float *), func_0012E870(float *, float *), func_0012EA60(float *);
+    float func_0012E8C0(float *, float *), func_0012E870(float *, float *), func_0012EA60(float *);
     char func_0011C7E0(unsigned int);
     void func_0011C5F0(unsigned int);
 
@@ -82,94 +87,56 @@ unsigned int func_0011C8A0(int camera, MeshSrc *mesh, unsigned int planeCount,
     func_0012F5B0(direction, mesh->pos, matrix);
     func_0012F730(point, mesh->verts, matrix);
     func_0012E650(point, D_00329320);
-    if (func_0012E8C0(direction, point) >= D_001D27B8)
+    if (func_0012E8C0(direction, point) >= 0.0f)
         return 0;
 
-    for (unsigned int i = 0, offset = 0; i < mesh->count; ++i, offset += 16) {
-        float *dest = (float *)((char *)D_003278B8 + offset);
-        func_0012F730(dest, (const char *)mesh->verts + offset, matrix);
-        func_0012F890(dest, D_003292F0);
+    unsigned int i;
+    for (i = 0; i < mesh->count; i++) {
+        func_0012F730(D_003278B8[i], (const Vec4 *)mesh->verts + i, matrix);
+        func_0012F890(D_003278B8[i], D_003292F0);
     }
-    unsigned int count = mesh->count;
-    D_003280B8 = count;
-    for (unsigned int p = 0; p < planeCount; ++p) {
-        *(unsigned int *)&D_003280BC = planes[p][0];
-        *(unsigned int *)&D_003280C0 = planes[p][1];
-        *(unsigned int *)&D_003280C4 = planes[p][2];
-        *(unsigned int *)&D_003280C8 = planes[p][3];
-        unsigned int i = 0;
-        if ((int)count >= 4) {
-            float *coord = &D_003278B8[0][1];
-            do {
-                D_003280D0[i] = (double)D_003280C4 * coord[1] + (double)D_003280BC * coord[-1]
-                    + (double)D_003280C0 * coord[0] + D_003280C8;
-                D_003280D0[i + 1] = (double)D_003280C4 * coord[5] + (double)D_003280C0 * coord[4]
-                    + (double)D_003280BC * coord[3] + D_003280C8;
-                D_003280D0[i + 2] = (double)D_003280C4 * coord[9] + (double)D_003280C0 * coord[8]
-                    + (double)D_003280BC * coord[7] + D_003280C8;
-                D_003280D0[i + 3] = (double)D_003280C4 * coord[13] + (double)D_003280C0 * coord[12]
-                    + (double)D_003280BC * coord[11] + D_003280C8;
-                i += 4;
-                coord += 16;
-            } while (i < count - 3);
-        }
-        if (i < count) {
-            float *coord = &D_003278B8[i][1];
-            do {
-                D_003280D0[i] = (double)D_003280C4 * coord[1] + (double)D_003280BC * coord[-1]
-                    + (double)D_003280C0 * coord[0] + D_003280C8;
-                ++i;
-                coord += 4;
-            } while (i < count);
-        }
-        for (i = 0; i < count; ++i) {
-            if ((double)D_003280D0[i] > (double)D_001D27B8) {
-                char removed = func_0011C7E0(i);
-                count = D_003280B8;
-                if (removed)
-                    --i;
+    D_003280B8 = mesh->count;
+    for (unsigned int p = 0; p < planeCount; p++) {
+        D_003280BC[0] = ((const float (*)[4])planes)[p][0];
+        D_003280BC[1] = ((const float (*)[4])planes)[p][1];
+        D_003280BC[2] = ((const float (*)[4])planes)[p][2];
+        D_003280BC[3] = ((const float (*)[4])planes)[p][3];
+        for (i = 0; i < D_003280B8; i++)
+            D_003280D0[i] = D_003280BC[0] * D_003278B8[i][0] + D_003280BC[1] * D_003278B8[i][1]
+                + D_003280BC[2] * D_003278B8[i][2] + D_003280BC[3];
+        for (i = 0; i < D_003280B8; i++) {
+            if (D_003280D0[i] > 0.0f) {
+                if (func_0011C7E0(i))
+                    i--;
             }
         }
-        if (count < 3)
+        if (D_003280B8 < 3)
             return 0;
     }
 
-    unsigned int next = 1;
-    float (*pointIn)[4] = D_003278B8;
-    float *z = &D_003278B8[0][2], *y = &D_003278B8[0][1];
-    for (unsigned int i = 0; i < count; ++i, ++next, ++pointIn, y += 4, z += 4, ++vertices, ++edges) {
-        if (func_0012E870(*pointIn, D_003278B8[next % count]) < D_001D29E0) {
+    for (i = 0; i < D_003280B8; i++) {
+        if (func_0012E870(D_003278B8[i], D_003278B8[(i + 1) % D_003280B8]) < 0.1f) {
             func_0011C5F0(i);
-            --i;
-            --next;
-            --pointIn;
-            y -= 4;
-            z -= 4;
-            --vertices;
-            --edges;
+            i--;
         } else {
-            func_0012EE00(*edges, *pointIn, D_003278B8[next % D_003280B8]);
-            func_0012EA60(*edges);
-            double invZ = D_001D27B0 / (double)*z;
-            *(unsigned int *)&(*edges)[3] = 0;
-            float px = (float)((double)(*pointIn)[0] * invZ);
-            longdouble py = *y * invZ;
-            if ((double)bounds[0] > (double)px)
-                *(unsigned int *)&bounds[0] = *(unsigned int *)&px;
+            func_0012EE00(edges[i], D_003278B8[i], D_003278B8[(i + 1) % D_003280B8]);
+            func_0012EA60(edges[i]);
+            edges[i][3] = 0.0f;
+            float invZ = 1.0f / D_003278B8[i][2];
+            float px = D_003278B8[i][0] * invZ;
+            float py = D_003278B8[i][1] * invZ;
+            if (bounds[0] > px)
+                bounds[0] = px;
             if (py < bounds[1])
                 bounds[1] = py;
-            if ((double)bounds[2] < (double)px)
-                *(unsigned int *)&bounds[2] = *(unsigned int *)&px;
+            if (bounds[2] < px)
+                bounds[2] = px;
             if (py > bounds[3])
                 bounds[3] = py;
-            (*vertices)[0] = ((unsigned int *)*pointIn)[0];
-            (*vertices)[1] = ((unsigned int *)*pointIn)[1];
-            (*vertices)[2] = ((unsigned int *)*pointIn)[2];
-            (*vertices)[3] = ((unsigned int *)*pointIn)[3];
+            ((Vert *)vertices)[i].Set(D_003278B8[i]);
         }
-        count = D_003280B8;
     }
-    return count;
+    return D_003280B8;
 }
 #pragma optimize("", on)
 #pragma optimize("", on)
