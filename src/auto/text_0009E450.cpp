@@ -223,7 +223,15 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
     func_00110000(*(int*)(obj + 0x2c));
   }
   p = (float*)object_get_property(obj, D_001D74A4, 0);
+#if (V & 6) == 0
   if (p && (double)D_001D27B8 == (double)*p) func_00110330(*(int*)(obj + 0x2c), 0);
+#elif (V & 6) == 2
+  if (p && *p == 0.0f) func_00110330(*(int*)(obj + 0x2c), 0);
+#elif (V & 6) == 4
+  if (p && 0.0f == *p) func_00110330(*(int*)(obj + 0x2c), 0);
+#else
+  if (p && *(volatile float*)&D_001D27B8 == *p) func_00110330(*(int*)(obj + 0x2c), 0);
+#endif
   for (i = 0; i < f->nchild; i++) {
     strcpy(buf, path);
     if (strlen(buf) != 0) strcat(buf, "/");
