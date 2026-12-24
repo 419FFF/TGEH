@@ -120,7 +120,7 @@ void func_0003D6C0(int param_1, char *s)
       *(float *)(s + 0x9c) = -3000.0f;
     }
     func_0012ED20(&buf[1], s + 0x98, *(int *)&D_001E461C);
-    ((float *)buf)[5] = D_002EE848 * D_001D3E00 + D_001D2B64;
+    ((float *)buf)[5] = D_001D3E00 * D_002EE848 + D_001D2B64;
     buf[83] = (unsigned int)&D_002EDDE8;
     buf[82] = (unsigned int)&func_0002E300;
     ((float *)buf)[4] = 30.0f;
