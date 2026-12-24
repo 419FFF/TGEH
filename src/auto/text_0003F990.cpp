@@ -471,7 +471,7 @@ static __declspec(noinline) void func_0002E000(WalkState *volatile p, WalkVec *v
     /* volatile: all five arguments stay on the stack, as the original passes them. */
     ((float *)p)[0x1e4 / 4] = length;
     ((float *)p)[0x1e0 / 4] = 0;
-    ((WalkVec *)p)[0x134 / 12].y = a->x;
+    ((float *)p)[0x134 / 4] = a->x;
     ((float *)p)[0x138 / 4] = a->y;
     ((float *)p)[0x13c / 4] = a->z;
     ((float *)p)[0x140 / 4] = b->x;
