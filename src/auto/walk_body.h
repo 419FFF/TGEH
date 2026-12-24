@@ -299,7 +299,7 @@
             self->sliding = 0;
         }
         {
-        VEC(start) VEC(end)
+        VEC(end) VEC(start)
         if (query.flags & 2) {
             COPY(start, object->size);
             WalkVec *box = &((WalkNode *)func_0009CC90(object, D_001D2B50))->size;
