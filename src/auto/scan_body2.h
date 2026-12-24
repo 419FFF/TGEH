@@ -177,12 +177,13 @@
     bestA = 0;
     bestB = 0;
     for (i = 0; i != edgeCount; i++) {
-        struct Flat { float x, y; } q1, q2, p1, out;
         LD2;
-        float dot;
-        float dist;
-        int valA = arrA[edgeTri[i]];
-        int valB = arrB[edgeTri[i]];
+#ifndef IN2
+#define IN2 Flat q1, q2, p1, out; float dot; float dist; int valA; int valB
+#endif
+        IN2;
+        valA = arrA[edgeTri[i]];
+        valB = arrB[edgeTri[i]];
         FLAT(p1, pA.x, pA.z);
         FLAT(tA, pB.x, pB.z);
         FLAT(q1, edges[i].a[0], edges[i].a[2]);
