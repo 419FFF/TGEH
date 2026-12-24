@@ -59,9 +59,7 @@
     void func_000ECB20(int, float, float);
     void func_000A4010(int);
     bool func_00069E60(WalkVec *, WalkVec *, char *, WalkTrace *, int);
-    bool func_00040150(WalkObject *);
     void func_0002D670(WalkObject *);
-    void func_0002D4F0(void);
     void func_00110060(int, WalkMatrix *);
     void func_0012F610(WalkVec *, WalkMatrix *);
     void func_0012F6D0(WalkVec *, WalkMatrix *);
