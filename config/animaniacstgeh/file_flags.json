@@ -716,7 +716,8 @@
     "/O1"
   ],
   "src/auto/text_0010BA25.cpp": [
-    "/O1"
+    "/O1",
+    "-/arch:SSE"
   ],
   "src/auto/text_0010C944.cpp": [
     "/Oy-",
