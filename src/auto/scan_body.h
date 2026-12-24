@@ -25,6 +25,20 @@
     void _func_000691E0(float *, float *, List6B690 *);
     void _func_001100A0(int, int *);
     void _func_0011AFD0(int, float *, float *, int);
+    void vec3_add(Vec6B690 &, float *, float *);
+    void _func_0012ECA0(Vec6B690 &, float);
+    void _func_0012F7A0(Vec6B690 &, float *);
+    void _func_00069340(float *, Vec6B690 &, List6B690 *, int *, int *);
+    int _func_000692C0(float *, Vec6B690 &, int *, int, Tri6B690 *, unsigned int);
+    void _func_0012E6D0(Vec6B690 &, float *, float *);
+    void _func_0012EE00(Vec6B690 &, float *, Vec6B690 &);
+    float _func_0012EA60(Vec6B690 &);
+    void _func_0012F5B0(float *, Vec6B690 &, float *);
+    void _func_0012E650(Vec6B690 &, float *);
+    void _func_0012F610(Vec6B690 &, float *);
+    void _func_0012E590(float *, Vec6B690 &);
+    bool _func_00069250(float *, Vec6B690 &, unsigned int, Tri6B690 *);
+    void _func_000691E0(float *, Vec6B690 &, List6B690 *);
 
     int arrB[500];
     int arrA[500];
