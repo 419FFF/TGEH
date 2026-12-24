@@ -71,13 +71,9 @@
     vec3_add(mid, d, e);
     _func_0012ECA0(mid, 0.5f);
     a[13] = (b[13] + a[13]) * 0.5f;
-#if K & 1
-    box.Set(50.0f, h, 200.0f);
-#else
     box.x = 50.0f;
-    box.y = h;
     box.z = 200.0f;
-#endif
+    box.y = h;
     _func_00011CB0(M1, a);
     M1[12] = mid.x;
     M1[13] = mid.y;
