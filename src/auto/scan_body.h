@@ -40,6 +40,15 @@
     bool _func_00069250(float *, Vec6B690 &, unsigned int, Tri6B690 *);
     void _func_000691E0(float *, Vec6B690 &, List6B690 *);
 
+#if K & 512
+#define box size
+#endif
+#if K & 1024
+#define box extent
+#endif
+#if K & 2048
+#define tB side
+#endif
     int arrB[500];
     int arrA[500];
     Edge6B690 edges[60];
