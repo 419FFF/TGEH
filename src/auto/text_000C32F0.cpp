@@ -1,14 +1,6 @@
 /* 10 functions from 0x000C2DA0 to 0x000C3BD1, found by Ghidra. */
 #include "common.h"
-#include "ghidra.h"
-#include <xmmintrin.h>
 struct C2FVec { float x, y, z, w; };
-struct PlasmaVertex { float x, y, z; unsigned char r, g, b, a; float normal[4]; float width, height; int frame; int pad; };
-struct PlasmaSource { int *obj; int rest[10]; };
-extern "C" void *memcpy(void *, const void *, unsigned);
-
-#pragma optimize("y", on)
-
 extern "C" void *memset(void*,int,unsigned);
 
 void func_000C32F0(void) {
