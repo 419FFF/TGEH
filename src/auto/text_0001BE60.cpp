@@ -257,10 +257,7 @@ static __forceinline void func_0001BFD0_update(char *o)
       }
       else
       {
-        func_0004F290(o);
-        p = *(float **)(s + 0x4c);
-        anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
-        *(int *)(s + 0x9c) = 0x33;
+        func_0001BFD0_state(o, s, 0x33);
       }
     }
     else
