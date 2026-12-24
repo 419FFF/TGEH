@@ -199,6 +199,29 @@
         origin[0] = x;
         origin[1] = y;
     }
+#elif MOVE >= 11 && MOVE <= 13
+    basis[12] += basis[8] * D_001E4634;
+    basis[13] += basis[9] * D_001E4634;
+    basis[14] += basis[10] * D_001E4634;
+#if MOVE == 11
+    Set3(origin, basis[12], basis[13], basis[14]);
+#elif MOVE == 12
+    Set4(origin, basis[12], basis[13], basis[14], 1.0f);
+#else
+    Copy3(origin, &basis[12]);
+#endif
+#elif MOVE == 14
+    AddScaled(&basis[12], &basis[8], D_001E4634);
+    origin[0] = basis[12];
+    origin[1] = basis[13];
+    origin[2] = basis[14];
+#elif MOVE == 15
+    Set3(origin, basis[12] + basis[8] * D_001E4634, basis[13] + basis[9] * D_001E4634, basis[14] + basis[10] * D_001E4634);
+#elif MOVE == 16
+    ((Vec3_000A0780 *)&basis[12])->x += basis[8] * D_001E4634;
+    ((Vec3_000A0780 *)&basis[12])->y += basis[9] * D_001E4634;
+    ((Vec3_000A0780 *)&basis[12])->z += basis[10] * D_001E4634;
+    Copy3(origin, &basis[12]);
 #endif
     if (D_002EF4AC) {
         direction[0] = D_002EF4B0[0];
