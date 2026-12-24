@@ -42,10 +42,10 @@ int func_0013F0D2(void)
 {
     int result = 0;
     _ReadWriteBarrier();
-    volatile int *record = (volatile int *)__readfsdword(0);
-    if (record[1] == (int)func_0013F048) {
+    int *record = (int *)__readfsdword(0);
+    if ((int (*)(...))record[1] == (int (*)(...))func_0013F048) {
         int saved = *(int *)(record[3] + 0xc);
-        if (record[2] == saved)
+        if (*(volatile int *)&record[2] == saved)
             result = 1;
     }
     return result;
