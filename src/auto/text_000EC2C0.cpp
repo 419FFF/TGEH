@@ -28,7 +28,8 @@ void func_000EC2C0(char *p, int *src)
     *(float *)(p + 0x54) = func_0013E9E0(src[13]);
     *(float *)(p + 0x58) = func_0013E9E0(src[14]);
     *(float *)(p + 0x5c) = func_0013E9E0(src[15]);
-    if (!(func_0012FF00(m) > 1.01f))
+    extern float D_001DC7F0;
+    if (!(func_0012FF00(m) > D_001DC7F0))
         func_0012FF00(m);
 }
 
