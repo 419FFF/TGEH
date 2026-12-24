@@ -290,8 +290,9 @@
             self->bumped = 0;
         } else if (self->vel.y < 0.001f) {
             self->state = 2;
-            JumpVec end = ((JumpNode *)func_0009CC90(object, D_001D2B50))->size;
-            JumpVec start = object->size;
+            JumpVec end, start;
+            BOX(end);
+            COPY2(start, object->size);
             end.x *= 0.4f;
             end.z *= 0.4f;
             jump_blend(self, &start, &end, 0.2f, 0);
