@@ -156,5 +156,10 @@
         }
         break;
     }
-    DRAW_ICONS
+    draw_icon(D_002EAF64, drawTime, D_002EAE8C);
+    draw_icon(D_002EAF68, drawTime, D_002EAED0);
+    draw_icon(D_002EAF6C, drawTime, D_002EAE94);
+    draw_icon(D_002EAF70, drawTime, D_002EAEB4);
+    if (D_002EAE64 != 0.0f)
+        draw_icon(&_D_002EAEE0, drawTime, 1000.0f);
     return done;
