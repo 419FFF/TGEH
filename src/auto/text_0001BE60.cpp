@@ -335,8 +335,9 @@ void _func_0001BFD0(char *o)
     if (*(char *)(s + 0x264))
     {
       float center[4];
-      float playerSize[3];
       float size[3];
+      float playerSize[3];
+      float *world;
       __declspec(align(16)) float playerMatrix[16];
       __declspec(align(16)) float inverse[16];
       func_001100A0(*(int *)(*(char **)(s + 0x25c) + 0x2c), &world);
