@@ -92,8 +92,6 @@ void _func_0001BFD0(char *o)
   int sound_find(char *, void *);
   void func_00102E80(int);
   void sound_play(int, int);
-  void func_0001BE10(char *);
-  void func_00024580(char *);
   void func_0007C3F0(float, int, char *, int);
   void func_00110060(int, float *);
   void func_001105E0(int, float *, int);
@@ -101,15 +99,15 @@ void _func_0001BFD0(char *o)
   float func_00011D40(char *);
   float *object_get_property(char *, void *, int);
   void func_000120B0(char *, float, int, int);
-  void func_001100A0(int, int *);
-  void func_0012F7A0(float *, int);
+  void func_001100A0(int, float **);
+  void func_0012F7A0(float *, float *);
   void func_00045D00(int, char *);
   void func_00045C20(int, int, int);
   char func_0004F1D0(char *);
-  int func_000463C0(int, int *, float);
+  int func_000463C0(int, float *, float);
   void anim_play(char *, int, float, float, float, float);
   void func_00046F90(int, int, float, int, int, int);
-  void func_00046EB0(int, int, float, int, float, int *);
+  void func_00046EB0(int, int, float, int, float, float *);
   void func_0007A4D0(char *, char *);
   void func_00110330(int, int);
   void func_0007A5C0(int, char *);
@@ -121,16 +119,16 @@ void _func_0001BFD0(char *o)
   int func_00116E50(int, int, int, int);
   int func_00115AB0(int, int);
   void func_0010FBA0(int, int);
-  void func_00011CB0(float *, int);
+  void func_00011CB0(float *, float *);
   void func_0012F310(float *, float *);
   void func_0012F250(float *, float *, float *);
   char func_00112250(float *, float *, float *);
   char func_00011D20(char *);
   char *s = *(char **)(o + 0x110);
-  int info[3];
-  float v[3];
+  float *world;
+  float *node;
+  float v[4];
   __declspec(align(16)) float m[16];
-  int n;
   float *p;
   char *b;
   int r;
@@ -199,17 +197,17 @@ void _func_0001BFD0(char *o)
     if (r == 0)
     {
       *(int *)s = r;
-      func_001100A0(*(int *)(g_player + 0x2c), info);
+      func_001100A0(*(int *)(g_player + 0x2c), &world);
       v[0] = *(float *)(g_player + 0xe8);
       v[1] = *(float *)(g_player + 0xec);
       v[2] = *(float *)(g_player + 0xf0);
-      func_0012F7A0(v, info[2]);
+      func_0012F7A0(v, world);
       func_00045D00(*(int *)(s + 0x6c), s + 0x13c);
       func_00045C20(*(int *)(s + 0x6c), 1, 0);
       *(int *)(s + 0x178) = *(int *)(s + 0x15c);
       if (func_0004F1D0(o))
       {
-        if (func_000463C0(*(int *)(s + 0x6c), &info[1], *(float *)(s + 0x78)) == 0)
+        if (func_000463C0(*(int *)(s + 0x6c), v, *(float *)(s + 0x78)) == 0)
         {
           p = *(float **)(s + 0x54);
           anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
@@ -265,11 +263,11 @@ void _func_0001BFD0(char *o)
     switch (*(int *)(s + 0x9c))
     {
     case 0x36:
-      func_001100A0(*(int *)(g_player + 0x2c), info);
+      func_001100A0(*(int *)(g_player + 0x2c), &world);
       v[0] = *(float *)(g_player + 0xe8);
       v[1] = *(float *)(g_player + 0xec);
       v[2] = *(float *)(g_player + 0xf0);
-      func_0012F7A0(v, info[2]);
+      func_0012F7A0(v, world);
       r = func_0004F910(o, s + 4, *(int *)(s + 0x6c));
       if (r > 0)
       {
@@ -287,8 +285,8 @@ void _func_0001BFD0(char *o)
         {
           func_00045D00(*(int *)(s + 0x6c), s + 0x13c);
           func_00045C20(*(int *)(s + 0x6c), 1, 0);
-          if (func_000463C0(*(int *)(s + 0x6c), &info[2], *(float *)(s + 0x78) * 0.5f) == 0)
-            func_00046EB0(*(int *)(s + 0x6c), **(int **)(s + 0x58), D_001E461C, *(int *)(s + 0x8c), 0.5f, &info[1]);
+          if (func_000463C0(*(int *)(s + 0x6c), v, *(float *)(s + 0x78) * 0.5f) == 0)
+            func_00046EB0(*(int *)(s + 0x6c), **(int **)(s + 0x58), D_001E461C, *(int *)(s + 0x8c), 0.5f, v);
           else
           {
             func_0004F290(o);
@@ -336,28 +334,37 @@ void _func_0001BFD0(char *o)
     }
     if (*(char *)(s + 0x264))
     {
-      float h[3], g[3], f[3], e[3], d[3], c[3], a[3];
-      __declspec(align(16)) float cm[16];
-      int mt;
-      func_001100A0(*(int *)(*(char **)(s + 0x25c) + 0x2c), info);
-      mt = info[2];
-      a[0] = 30.0f; a[1] = 40.0f; a[2] = 60.0f;
-      func_00011CB0(a, mt);
-      c[0] = 0.0f; c[1] = 0.0f; c[2] = 60.0f;
-      func_0012F7A0(c, mt);
-      d[0] = c[0]; d[1] = c[1]; d[2] = c[2];
-      func_00110060(*(int *)(g_player + 0x2c), cm);
-      e[0] = *(float *)(g_player + 0xe8);
-      e[1] = *(float *)(g_player + 0xec);
-      e[2] = *(float *)(g_player + 0xf0);
-      func_0012F7A0(e, (int)cm);
-      f[0] = e[0]; f[1] = e[1]; f[2] = e[2];
-      g[0] = *(float *)(g_player + 0xf4);
-      g[1] = *(float *)(g_player + 0xf8);
-      g[2] = *(float *)(g_player + 0xfc);
-      func_0012F310(f, g);
-      func_0012F250(h, g, f);
-      if (func_00112250(d, h, a) && !func_00011D20(g_player))
+      float center[4];
+      float playerSize[3];
+      float size[3];
+      __declspec(align(16)) float playerMatrix[16];
+      __declspec(align(16)) float inverse[16];
+      func_001100A0(*(int *)(*(char **)(s + 0x25c) + 0x2c), &world);
+      size[0] = 30.0f;
+      size[1] = 40.0f;
+      size[2] = 60.0f;
+      func_00011CB0(m, world);
+      center[0] = 0.0f;
+      center[1] = 0.0f;
+      center[2] = 60.0f;
+      func_0012F7A0(center, world);
+      m[12] = center[0];
+      m[13] = center[1];
+      m[14] = center[2];
+      func_00110060(*(int *)(g_player + 0x2c), playerMatrix);
+      v[0] = *(float *)(g_player + 0xe8);
+      v[1] = *(float *)(g_player + 0xec);
+      v[2] = *(float *)(g_player + 0xf0);
+      func_0012F7A0(v, playerMatrix);
+      playerMatrix[12] = v[0];
+      playerMatrix[13] = v[1];
+      playerMatrix[14] = v[2];
+      playerSize[0] = *(float *)(g_player + 0xf4);
+      playerSize[1] = *(float *)(g_player + 0xf8);
+      playerSize[2] = *(float *)(g_player + 0xfc);
+      func_0012F310(inverse, playerMatrix);
+      func_0012F250(playerMatrix, m, inverse);
+      if (func_00112250(playerSize, playerMatrix, size) && !func_00011D20(g_player))
       {
         int *cs = *(int **)(g_player + 0x110);
         if (*cs != 0x25 && *cs != 0x26)
