@@ -59,10 +59,21 @@
     void func_00137AB0(void);
     extern float D_00332738, D_0033273C, D_00332740;
     extern float D_0032247C, D_00322480;
+#if T & 256
+    int i;
+    float dist;
+#endif
+#if T & 2048
+    float side[3];
+    float up[3];
+#else
     float up[3];
     float side[3];
+#endif
+#if !(T & 256)
     float dist;
     int i;
+#endif
 #if T & 32
     LOOP_DECLS
 #endif
