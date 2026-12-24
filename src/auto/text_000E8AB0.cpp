@@ -328,20 +328,25 @@ void func_000E8AB0(void)
 
 void func_000E9740(void)
 {
- int func_0005CCC0(...); int func_0009C590(...); void func_00110060(int, float *); void func_00131990(...); int func_000A1BB0(...); void func_0009D3E0(...);
+ int func_0005CCC0(...); int func_0009C590(...); void func_00110060(int, float *); void func_001105E0(int, const float *, int); void func_00131990(...); int func_000A1BB0(...); void func_0009D3E0(...);
  float func_00131250(float); float func_00131230(float);
  extern char D_001DC6D4,D_001D95B0,D_001D958C,D_001DC6C8,D_001DC6BC,D_001D9508,D_001D9480,D_001D29C7,D_001D94E4,D_001DC6B0;
  extern int D_00323E88,D_00323EAC,D_00323E9C,D_00323EA0,D_00323EA4,D_00323EA8,D_00323EB8,D_00323EBC,D_00323EC0,D_00323EC4,g_player;
  extern int D_00323E6C,D_00323E70,D_00323E74;
  extern float D_00323E8C,D_00323EB0,D_00323EB4,D_00323E84,D_00323E80,D_00323ECC,D_00323ED0,D_00323ED4,D_00323E68;
- __declspec(align(16)) float a[16];
+ __declspec(align(16)) float a[16],b[16];
+ int obj;
  func_0005CCC0(17);
  func_00110060(*(int*)(func_0009C590(&D_001DC6D4)+44),a);
  D_00323E6C=*(int*)&a[12];D_00323E70=*(int*)&a[13];D_00323E74=*(int*)&a[14];
  D_00323E88=func_0009C590(&D_001D95B0);D_00323E8C=0;
  D_00323EAC=func_0009C590(&D_001D958C);D_00323EB0=0;D_00323EB4=0;
- place_at_marker(func_0009C590(&D_001DC6C8),D_00323E88);
- place_at_marker(func_0009C590(&D_001DC6BC),D_00323EAC);
+ obj=D_00323E88;
+ func_00110060(find_node(&D_001DC6C8),b);
+ func_001105E0(object_node(obj),b,1);
+ obj=D_00323EAC;
+ func_00110060(find_node(&D_001DC6BC),b);
+ func_001105E0(object_node(obj),b,1);
  func_00131990(&D_001D9508);
  D_00323E9C=func_000A1BB0(D_00323E88,&D_001D9480);
  D_00323EA0=func_000A1BB0(D_00323E88,&D_001D9480);
