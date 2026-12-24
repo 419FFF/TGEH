@@ -100,6 +100,38 @@
 #define FADE_DOOR4() turn_inline(4, 7, 10, 1)
 #define FADE_DOOR5() turn_inline(5, 11, 8, 2)
 #endif
+#if K & 33554432
+#ifndef FIRST_ZERO
+#define FIRST_ZERO(l) l = 0.0f
+#endif
+#ifndef IS0
+#define IS0(d) (d == 0)
+#endif
+#ifndef IS1
+#define IS1(d) (d == 1)
+#endif
+#define FADE_FIRST \
+  do { \
+    if (IS0(DOOR5)) { \
+      if (FLAG5) { \
+        if (D_0031FE14 == 0) { \
+          D_0031FE14 = 1; \
+          FIRST_ZERO(D_0031FD44); \
+        } \
+      } else if (D_0031FE14 == 2) { \
+        D_0031FE14 = 3; \
+        D_0031FD44 = 0.5f; \
+      } \
+      FADE(D_0031FE08, D_0031FD38, 0); \
+    } \
+    if (IS1(DOOR5)) { \
+      FADE(D_0031FE14, D_0031FD44, 0); \
+      FADE(D_0031FE08, D_0031FD38, FLAG5); \
+    } \
+  } while (0)
+#else
+#define FADE_FIRST FADE_DOOR(DOOR5, D_0031FE14, D_0031FD44, D_0031FE08, D_0031FD38, FLAG5)
+#endif
   extern int D_00308158;
   extern char D_001DBA9C[];
   extern const float D_001DBAB0, D_001DB888, D_001DB884, D_001DB3CC, D_001D7B70, D_001D27B0, D_001D27FC;
