@@ -116,11 +116,12 @@
     d.specular.r = light->color.r;
     d.specular.g = light->color.g;
     d.specular.b = light->color.b;
+    P2
     d.specular.a = light->color.a;
 #endif
-    D_00332AA8 = 0;
+    P3
 #ifndef V_NOSWITCH
-    switch (light->type)
+    switch (TYPE)
     {
       case 0:
       {
