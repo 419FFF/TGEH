@@ -5,6 +5,37 @@ struct Mid_1CB60 { char pad0[0x14c]; char *buf; int kind; int unk154; Inner_1CB6
 struct Obj_1CB60 { char pad0[0x2c]; Mid_1CB60 *m; };
 #include "ghidra.h"
 
+/* Copies of the two animation-flag resets: static with their caller here, they take the object in eax. */
+static __declspec(noinline) void func_0001BE10(char *object)
+{
+  int *q = (int *)(object + 0x17c);
+  q[0] = 0;
+  q[1] = 0x3f800000;
+  q[2] = 0x3f800000;
+  q[3] = 0x3f800000;
+  q[4] = 0x3f800000;
+  q[5] = 0x3f800000;
+  q[6] = 0x3f800000;
+  q[7] = 0x3f800000;
+  q[8] = 0;
+  q[9] = 0;
+}
+
+static __declspec(noinline) void func_00024580(char *object)
+{
+  int *q = (int *)(object + 0x17c);
+  q[0] = 0;
+  q[1] = 0x3f800000;
+  q[2] = 0;
+  q[3] = 0;
+  q[4] = 0;
+  q[5] = 0;
+  q[6] = 0;
+  q[7] = 0;
+  q[8] = 0;
+  q[9] = 0;
+}
+
 void func_0001BE60(int p)
 {
   int func_00116A90(...); int func_0004FA80(...); int func_00048720(...); int func_00056D50(...);
