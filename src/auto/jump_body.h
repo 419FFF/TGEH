@@ -10,6 +10,7 @@
 #else
 #define COPY(d, s) ((d) = (s))
 #endif
+#define BOXS(d) d = ((JumpNode *)func_0009CC90(object, D_001D2B50))->size
 #if K & 4
 #define BOX(d) { JumpVec *box = &((JumpNode *)func_0009CC90(object, D_001D2B50))->size; d.x = box->x; d.y = box->y; d.z = box->z; }
 #else
