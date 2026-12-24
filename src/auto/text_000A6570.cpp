@@ -351,6 +351,14 @@ extern "C" void _ReadWriteBarrier(void);
 struct Input { char unk0[0x10]; short pressed; char unk12[6]; };
 struct InputState { char unk0[0x10]; Input *inputs; };
 
+static __forceinline unsigned char input_pressed(char *base, int index)
+{
+  unsigned char result = 0;
+  if (*(short *)(base + index * 0x18 + 0x10) != 0)
+    result = 1;
+  return result;
+}
+
 /* 1 when button `index` of the current pad is down */
 static __forceinline unsigned char input_pressed(int index)
 {
