@@ -15,6 +15,7 @@ int _func_000120B0(...),_func_0004F290(...),_func_00014D90(...),enemy_sense_play
 float _func_00011D40(...),_func_00022C10(...),_func_000A2310(...),_func_00012070(...),_func_00131210(...);
 extern int D_001D34CC,D_001D34B4,D_001D3498,D_001D347C,D_001D3468,D_001D3454,D_001D3430,D_001D3408,D_001D3420,D_001D2B50,D_001D2C4C;
 struct S70 { int d[0x1c]; };
+struct EnemyVec { float x, y, z; };
 extern float D_001D27EC,D_001D342C,D_001D286C,D_001D341C,D_001D3418;
 
 #pragma optimize("y", on)
@@ -23,32 +24,23 @@ void func_00022D70(int a, int *p)
     int *v;
     int r;
     int s;
-    float t;
-    float k1;
-    float k2;
-    float d;
-    float q[4];
-    float pos[3];
-    float hit[4];
     __declspec(align(16)) float m1[16];
-    __declspec(align(16)) float m2[16];
-    __declspec(align(16)) float m3[16];
-    char buf[256];
-    char ray[0x8b0];
 
-    if (p[0] < 9 && *(char *)(a + 0x174)) {
+    if (p[0] < 9) {
         s = a + 0x150;
-        *(char *)(s + 0x24) = 0;
-        _func_000120B0(s, 0x3f800000, 1, 1);
-        d = _func_00011D40(a);
-        *(float *)p[0xac] = *(float *)p[0xac] - d;
-        if (*(float *)p[0xac] <= 0.0f) {
-            _func_0004F290(a);
-            p[0] = 9;
-            if (p[0xaf]) {
-                _func_00014D90(p[0xaf]);
-                _func_00110330(*(int *)(p[0xaf] + 0x2c), 0);
-                p[0xaf] = 0;
+        if (*(char *)(s + 0x24)) {
+            *(char *)(s + 0x24) = 0;
+            _func_000120B0(s, 0x3f800000, 1, 1);
+            float d = _func_00011D40(a);
+            *(float *)p[0xac] = *(float *)p[0xac] - d;
+            if (*(float *)p[0xac] <= 0.0f) {
+                _func_0004F290(a);
+                p[0] = 9;
+                if (p[0xaf]) {
+                    _func_00014D90(p[0xaf]);
+                    _func_00110330(*(int *)(p[0xaf] + 0x2c), 0);
+                    p[0xaf] = 0;
+                }
             }
         }
     }
@@ -121,10 +113,11 @@ void func_00022D70(int a, int *p)
         s = _func_000F8F40(*(int *)(a + 0x2c));
         _func_00110480(*(int *)(s + 0xe0), *(int *)(p[0xaf] + 0x2c), 8);
         p[0] = 8;
-    case 8:
-        t = _func_000A2310(a + 0x64);
-        k1 = *(float *)object_get_property(a, &D_001D3468, 1);
-        k2 = *(float *)object_get_property(a, &D_001D3454, 1);
+    case 8: {
+        __declspec(align(16)) float m2[16];
+        float t = _func_000A2310(a + 0x64);
+        float end = *(float *)object_get_property(a, &D_001D3468, 1);
+        float release = *(float *)object_get_property(a, &D_001D3454, 1);
         _func_00022C10(a, p);
         s = _func_00115100(*(int *)(a + 0x98), &_D_001D3448);
         _func_00115170(*(int *)(a + 0x98), s, m1);
@@ -132,30 +125,34 @@ void func_00022D70(int a, int *p)
         _func_0012F2E0(m1, m2);
         _func_00130590(m1);
         _func_001105E0(*(int *)(p[0xaf] + 0x2c), m1, 0);
-        if (t >= k1 && (*(unsigned char *)(*(int *)(p[0xaf] + 0x2c) + 0x20) & 1)) {
+        if (t >= release && (*(unsigned char *)(*(int *)(p[0xaf] + 0x2c) + 0x20) & 1)) {
             _func_00110330(*(int *)(p[0xaf] + 0x2c), 1);
             _func_00110000(*(int *)(p[0xaf] + 0x2c));
             _func_000F8FA0(p[0xaf]);
         }
-        if (t >= k2) {
+        if (t >= end) {
             _func_00014DB0(p[0xaf]);
             p[0] = 4;
             p[0xaf] = 0;
             p[0xb3] = p[0xb4];
         }
         return;
-    case 5:
+    }
+    case 5: {
         v = (int *)object_get_property(a, &D_001D3430, 1);
         anim_play(a + 0x64, 1, v[0], v[1], v[2], 0x3dcccccd);
-        d = _func_00012070(p[0xb7], p[0xb6]);
-        if (_func_00131210(*(int *)&d) > D_001D342C) {
+        float turn = _func_00012070(p[0xb7], p[0xb6]);
+        if (_func_00131210(*(int *)&turn) > D_001D342C) {
             *(float *)&p[0xb6] = *(float *)&p[0xb6] + 3.14159274f;
             _func_000473B0(&p[0xb6]);
-            d = _func_00012070(p[0xb7], p[0xb6]);
+            turn = _func_00012070(p[0xb7], p[0xb6]);
         }
-        *(float *)&p[0xb8] = d / ((float)(unsigned int)(v[1] - v[0]) / *(float *)&v[2]);
+        *(float *)&p[0xb8] = turn / ((float)(unsigned int)(v[1] - v[0]) / *(float *)&v[2]);
         p[0] = 6;
-    case 6:
+    }
+    case 6: {
+        __declspec(align(16)) float m2[16];
+        float q[4];
         if (!anim_is_playing(a + 0x64)) {
             p[0] = 0;
             p[0xb7] = p[0xb6];
@@ -163,54 +160,72 @@ void func_00022D70(int a, int *p)
             *(float *)&p[0xb7] += _D_001E461C * *(float *)&p[0xb8];
         }
         _func_0012F120(m1);
-        pos[0] = *(float *)&p[0xa4];
-        pos[1] = *(float *)&p[0xa5];
-        pos[2] = *(float *)&p[0xa6];
+        m1[12] = *(float *)&p[0xa4];
+        m1[13] = *(float *)&p[0xa5];
+        m1[14] = *(float *)&p[0xa6];
         q[0] = 0.0f;
         q[1] = 1.0f;
         q[2] = 0.0f;
         q[3] = *(float *)&p[0xb7];
         s = _func_00115100(*(int *)(a + 0x98), &D_001D3408);
         _func_00115170(*(int *)(a + 0x98), s, m2);
-        _func_0012F2E0(m3, m2);
+        _func_0012F2E0(m2, m1);
         _func_00068DA0(m1, q, 0);
         _func_001105E0(*(int *)(a + 0x2c), m1, 0);
         return;
-    case 9:
+    }
+    case 9: {
+        char name[0x80];
         _func_000A1D10(p[0xae], 1, 0, 8, 0x41c00000, 0x3e4ccccd);
         p[0] = 10;
-        _func_0013E469(buf, &D_001D3420, *(int *)(a + 0xc));
-        s = _func_00103210(buf);
+        _func_0013E469(name, &D_001D3420, *(int *)(a + 0xc));
+        s = _func_00103210(name);
         _func_000120B0(a + 0x150, 0x40000000, 1, 1);
         sound_play(s, 0);
         return;
+    }
     case 10:
         if (_func_000A1F50(p[0xae]))
             return;
         p[0] = 11;
         p[0xba] = 0;
-    case 11:
+    case 11: {
+        float move[3];
+        float from[3];
+        float to[3];
+        struct { int unk0; int found; char unk8[0x44]; float y; char unk50[0x30]; } hit;
+        struct { char unk0[0x96c]; int count; } list;
         *(float *)&p[0xba] = *(float *)&p[0xba] - _D_001E461C * D_001D341C;
         _func_00110060(*(int *)(a + 0x2c), m1);
         m1[13] += _D_001E461C * *(float *)&p[0xba];
         _func_001105E0(*(int *)(a + 0x2c), m1, 0);
-        _func_0012F5B0(m2, p + 0xa8, m1);
-        vec3_add_to(m3, m1);
-        *(int *)(ray + 0x200) = 0;
-        r = _func_00069540(hit, 0x43480000, ray, _func_000F8F40(**(int **)(*(int *)(a + 0x2c) + 0x2c)));
-        pos[0] = *(float *)(a + 0xe8);
-        pos[1] = *(float *)(a + 0xec);
-        pos[2] = *(float *)(a + 0xf0);
-        _func_0012F7A0(pos, hit);
-        if ((char)_func_00069E60(pos, hit, ray, buf, 0) && *(int *)(buf + 0x10)) {
+        _func_0012F5B0(move, p + 0xa8, m1);
+        vec3_add_to(m1 + 12, move);
+        list.count = 0;
+        list.count = _func_00069540(m1 + 12, 0x43480000, &list, _func_000F8F40(**(int **)(*(int *)(a + 0x2c) + 0x2c)));
+        from[0] = *(float *)(a + 0xe8);
+        from[1] = *(float *)(a + 0xec);
+        from[2] = *(float *)(a + 0xf0);
+        _func_0012F7A0(from, m1);
+        to[0] = from[0];
+        to[1] = from[1];
+        to[2] = from[2];
+        from[1] += D_001D3418;
+        to[1] -= *(float *)(a + 0xf8);
+        if ((char)_func_00069E60(from, to, &list, &hit, 0) && hit.found) {
             p[0] = 12;
+            m1[13] = hit.y;
             _func_000A1D10(p[0xae], 1, 8, &_D_0000FFFF, 0x41c00000, 0x3e4ccccd);
             _func_001105E0(*(int *)(a + 0x2c), m1, 0);
             _func_00110000(*(int *)(a + 0x2c));
             *(struct S70 *)(a + 0xa0) = *(struct S70 *)_func_0009CC90(a, &D_001D2B50);
         }
         return;
-    case 12:
+    }
+    case 12: {
+        float move[3];
+        __declspec(align(16)) float m2[16];
+        __declspec(align(16)) float m3[16];
         if (_func_000A1F50(p[0xae]))
             return;
         *(char *)(a + 0x174) = 0;
@@ -222,12 +237,13 @@ void func_00022D70(int a, int *p)
         v = (int *)p[2];
         anim_play(a + 0x64, 2, v[0], v[1], v[2], 0);
         _func_00115170(*(int *)(a + 0x98), 0, m3);
-        vec3_sub(q, m3, m2);
-        vec3_rotate(m2, q);
-        _func_0012E650(m1, m2);
+        vec3_sub(move, m3 + 12, m2 + 12);
+        vec3_rotate(move, m1);
+        _func_0012E650(m1 + 12, move);
         _func_001105E0(*(int *)(a + 0x2c), m1, 0);
         _func_00110000(*(int *)(a + 0x2c));
         return;
+    }
     }
 }
 #pragma optimize("", on)
