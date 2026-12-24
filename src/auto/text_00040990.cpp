@@ -443,7 +443,8 @@ void _func_00040990(WalkObject *object, WalkState *self)
                     D_002EDC00 = 0;
                 } else if ((query.flags & 0x200) && query.water - self->mtx.m[13] > 0.0f) {
                     if (!self->inWater) {
-                        func_00103960(func_00103210(D_001D3F60), object, 0);
+                        int sound = func_00103210(D_001D3F60);
+                        func_00103960(sound, object, 0);
                         walk_zero(&self->vel);
                     }
                     self->inWater = 1;
