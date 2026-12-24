@@ -54,7 +54,7 @@ void func_0006F410(void);
 void func_00076760(void) {
     float uv1[2];
     float uv0[2];
-    float t, x;
+    float x, t;
     float color[4];
     int desc[21];
     __declspec(align(16)) float m[16];
@@ -81,7 +81,8 @@ void func_00076760(void) {
     func_000688D0();
     func_00063F30(D_002FA55C, 2.0f, 2.65f);
     func_0012F120(m);
-    t = (1.0f - D_00329234) * D_002FA3F0 + D_002FA3EC * D_00329234;
+    x = (1.0f - D_00329234) * D_002FA3F0 + D_00329234 * D_002FA3EC;
+    t = x;
     x = t * 100.0f;
     func_00116130(D_002FA5B0, x);
     func_00116130(D_002FA58C, x);
@@ -93,7 +94,8 @@ void func_00076760(void) {
     func_000A2350(D_002FA580 + 100, x);
     func_000A2350(D_002FA3CC + 100, x);
     if (!D_002FA57C) {
-        func_000A2350(D_002FA3C8 + 100, ((1.0f - D_00329234) * D_002FA378 + D_002FA3E8 * D_00329234) * 12.0f);
+        x = (1.0f - D_00329234) * D_002FA378 + D_002FA3E8 * D_00329234;
+        func_000A2350(D_002FA3C8 + 100, x * 12.0f);
     }
     ((unsigned int *)m)[0] = 0xbf76412d; ((unsigned int *)m)[1] = 0xbc2d14a1; ((unsigned int *)m)[2] = 0x3e8bd189;
     ((unsigned int *)m)[4] = 0x3bdb8bac; ((unsigned int *)m)[5] = 0x3f7f7f9d; ((unsigned int *)m)[6] = 0x3d7ecdd1;
@@ -101,7 +103,8 @@ void func_00076760(void) {
     ((unsigned int *)m)[12] = 0x4436e4b4; ((unsigned int *)m)[13] = 0x4308fb56; ((unsigned int *)m)[14] = 0x4311f42c;
     func_001105E0(D_002FA55C, m, 0);
     func_00120B60(D_002FA55C, 0);
-    D_002FA520 = (1.0f - D_00329234) * D_002FA538 + D_002FA518 * D_00329234;
+    x = (1.0f - D_00329234) * D_002FA538 + D_002FA518 * D_00329234;
+    D_002FA520 = x;
     func_001383B0();
 
     for (i = 0; i < 8; i++) {
@@ -178,8 +181,7 @@ void func_00076760(void) {
         s = get_localized_string(D_001D6148);
     else
         s = get_localized_string(D_001D6154);
-    x = 570.0f - func_001219C0(s);
-    func_00120E50(x, 375.0f);
+    func_00120E50(570.0f - func_001219C0(s), 375.0f);
     func_00121990(s);
     if (D_002FA544 > 0) {
         func_00133F30(desc);
@@ -187,8 +189,7 @@ void func_00076760(void) {
         uv1[0] = 1.0f;
         func_0011E4A0(580.0f, 400.0f, 612.0f, 432.0f, uv0, uv1, color, 1.0f);
         s = get_localized_string(D_001D613C);
-        x = 570.0f - func_001219C0(s);
-        func_00120E50(x, 415.0f);
+        func_00120E50(570.0f - func_001219C0(s), 415.0f);
         func_00121990(s);
     }
     *(short *)(D_002FA5A0 + 0x2a) -= 1;
