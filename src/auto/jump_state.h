@@ -233,6 +233,10 @@
     case 7: {
 #if K & 128
         t = jump_begin_pound(self->anims[0]);
+#elif K & 0x200000
+        int anim = self->anims[0];
+        D_001E3A88 = 0;
+        t = func_000A1EE0(anim);
 #else
         D_001E3A88 = 0;
         t = func_000A1EE0(self->anims[0]);
