@@ -10,6 +10,58 @@ typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef long double longdouble;
 
+/* One nearby object: its collision model and the thing it belongs to. */
+struct NearEntry
+{
+  int object;
+  int model;
+  char *item;
+};
+
+struct NearList
+{
+  NearEntry entries[201];
+  unsigned int count;
+};
+
+extern char D_0032F720, D_0032F728, D_0032F730;
+extern int D_0032F724, D_0032F72C, D_0032F710, D_00313B1C, D_0032F718, D_0032F71C, D_0032F714;
+extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
+
+inline void BeginQuery(int maxHits)
+{
+  D_0032F720 = 1;
+  D_0032F724 = maxHits;
+  D_0032F728 = 0;
+  D_0032F72C = 0;
+  D_0032F730 = 0;
+  D_0032F710 = D_00313B1C;
+  D_0032F718 = 1000;
+  D_0032F71C = 0x40;
+  D_0032F714 = 0;
+  D_0032F73C = 0.0f;
+  D_0032F738 = 0.0f;
+  D_0032F734 = 0.0f;
+  D_0032F740 = 0.0f;
+}
+
+inline void EndQuery()
+{
+  D_0032F720 = 0;
+  D_0032F724 = 0;
+  D_0032F728 = 0;
+  D_0032F72C = 0;
+  D_0032F730 = 0;
+  D_0032F710 = 0;
+  D_0032F718 = 0;
+  D_0032F71C = 0;
+  D_0032F714 = 0;
+  D_0032F73C = 0.0f;
+  D_0032F738 = 0.0f;
+  D_0032F734 = 0.0f;
+  D_0032F740 = 0.0f;
+}
+
 #pragma optimize("y", on)
 #pragma optimize("p", off)
 void func_0006C850(uint *param_1, int *param_2)
