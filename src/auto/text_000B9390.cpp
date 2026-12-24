@@ -114,99 +114,100 @@ void func_000B9E10(void) {
 
 void func_000B9EE0(int param_1)
 {
+  struct __declspec(align(16)) Vec { float x, y, z, w; };
+  struct __declspec(align(16)) Matrix { Vec row[3]; Vec pos; };
   int func_0009C590(...);
-  extern char D_001D918C, D_001D9168;
   int func_00110060(...);
-  extern char D_00314414[];
   int func_0012E700(...);
-  int func_001313C0(int);
-  extern float D_00314338[];
-  extern float D_001D2BB4, D_001D4F88, D_001D31C8;
-  extern int* D_00314310[];
   int func_0012F810(...);
-  double func_00131210(int);
+  int func_001313C0(float);
+  float func_00131210(float);
   int func_00103210(...);
-  int sound_play(...);
-  int iVar1, iVar3, iVar4, uVar2;
-  float local_cc;
-  int local_c0[3];
-  char local_b0[16];
-  char local_a0[16];
-  char local_90[48];
-  char local_60[16];
-  char local_50[48];
-  char local_20[28];
+  int func_00103990(...);
+  extern char D_001D918C, D_001D9168;
+  extern char D_00314414[];
+  extern float D_00314338[];
+  extern float D_001D2BB4, D_001D31C8;
+  extern WheelDigit *D_00314310[];
+  Vec local, rel, delta;
+  Matrix actor, wheel;
+  float frac;
+  int tens, ones, value, i;
 
-  iVar1 = func_0009C590(&D_001D918C);
-  func_00110060(*(int*)(iVar1 + 0x2c), local_90);
-  func_00110060(*(int*)(*(int*)(D_00314414 + param_1 * 0x1f0) + 0x2c), local_50);
-  func_0012E700(local_a0, local_20, local_60);
-  iVar1 = func_001313C0(((int*)D_00314338)[param_1]);
-  iVar3 = iVar1 % 10;
-  local_cc = (float)((double)D_00314338[param_1] - (double)iVar1 + (double)D_001D2BB4);
-  iVar1 = (iVar1 - iVar3) / 10;
-  if ((double)local_cc > (double)D_001D4F88) local_cc = 0.99f;
-  iVar4 = 0;
-  do {
-    func_0012E700(local_b0, local_a0, (char*)D_00314310[iVar4] + 0x48);
-    func_0012F810(local_c0, local_b0, D_00314310[iVar4]);
-    if (func_00131210(local_c0[0]) < *(float*)((char*)D_00314310[iVar4] + 0x54) &&
-        func_00131210(local_c0[1]) < *(float*)((char*)D_00314310[iVar4] + 0x58) &&
-        func_00131210(local_c0[2]) < *(float*)((char*)D_00314310[iVar4] + 0x5c)) {
-      if (iVar4 - iVar3 == 1 || (iVar4 == 0 && iVar3 == 9)) {
-        iVar3++;
-        local_cc = 0.0f;
-        if (iVar3 == 10) {
-          iVar3 = 0;
-          iVar1++;
-          if (param_1 == 0) {
-            uVar2 = func_00103210(&D_001D9168, 0);
-            sound_play(uVar2);
-          }
+  int object = func_0009C590(&D_001D918C);
+  func_00110060(*(int *)(object + 0x2c), &actor);
+  func_00110060(*(int *)(*(int *)(D_00314414 + param_1 * 0x1f0) + 0x2c), &wheel);
+  func_0012E700(&delta, &wheel.pos, &actor.pos);
+  value = func_001313C0(D_00314338[param_1]);
+  ones = value % 10;
+  tens = (value - ones) / 10;
+  frac = D_00314338[param_1] - (float)value + D_001D2BB4;
+  if (frac > 0.99f) frac = 0.99f;
+  for (i = 0; i < 10; i++) {
+    func_0012E700(&rel, &delta, D_00314310[i]->center);
+    func_0012F810(&local, &rel, D_00314310[i]);
+    if (func_00131210(local.x) < D_00314310[i]->size[0] &&
+        func_00131210(local.y) < D_00314310[i]->size[1] &&
+        func_00131210(local.z) < D_00314310[i]->size[2]) {
+      if (i - ones == 1 || (i == 0 && ones == 9)) {
+        ones++;
+        frac = 0.0f;
+        if (ones == 10) {
+          ones = 0;
+          tens++;
+          if (param_1 == 0) func_00103990(func_00103210(&D_001D9168), 0);
         }
-      } else if (iVar4 - iVar3 == -1 || (iVar4 == 9 && iVar3 == 0)) {
-        iVar3--;
-        local_cc = 0.0f;
-        if (iVar3 == -1) {
-          iVar1--;
-          iVar3 = 9;
-          if (iVar1 < 0) { iVar3 = 0; iVar1 = 0; }
+      } else if (i - ones == -1 || (i == 9 && ones == 0)) {
+        ones--;
+        frac = 0.0f;
+        if (ones == -1) {
+          tens--;
+          ones = 9;
+          if (tens < 0) {
+            ones = 0;
+            tens = 0;
+          }
         }
       }
     }
-    iVar4++;
-  } while (iVar4 < 10);
-  D_00314338[param_1] = (float)((double)iVar1 * (double)D_001D31C8 + (double)iVar3 + (double)local_cc);
+  }
+  D_00314338[param_1] = (float)tens * D_001D31C8 + (float)ones + frac;
+}
+
+static __inline int wheel_highest(const bool *used)
+{
+    extern float D_00314338[4];
+    int j, best = -1;
+    float v = -1.0f;
+    for (j = 0; j < 4; j++) {
+        if (!used[j] && D_00314338[j] > v) { v = D_00314338[j]; best = j; }
+    }
+    return best;
 }
 
 int func_000BA0F0(void)
 {
     extern int D_00314348[];
-    extern int D_00314358;
-    extern float D_001D2D4C, D_001D5D00;
+    extern float D_001D5D00;
     extern float D_00314338[4];
-    extern float D_0031433C, D_00314340, D_00314344;
     int func_000B9EE0(...);
-    bool used[8];
-    int i, best, k;
+    union { bool b[4]; int all; double align; } used;
+    int i, j, best;
     float v;
-    int *out;
 
     for (i = 0; i < 4; i++) func_000B9EE0(i);
-    *(int *)used = 0;
-    out = D_00314348;
-    do {
-        best = -1;
+    used.all = 0;
+    for (i = 0; i < 4; i++) {
         v = -1.0f;
-        if (!used[0] && D_00314338[0] > D_001D2D4C) { best = 0; v = D_00314338[0]; }
-        if (!used[1] && D_0031433C > v) { best = 1; v = D_0031433C; }
-        if (!used[2] && D_00314340 > v) { best = 2; v = D_00314340; }
-        if (!used[3] && D_00314344 > v) { best = 3; }
-        *out++ = best;
-        used[best] = true;
-    } while ((int)out < (int)&D_00314358);
-    for (k = 0; k < 4; k++) {
-        if (D_00314338[k] >= D_001D5D00) return k;
+        best = -1;
+        for (j = 0; j < 4; j++) {
+            if (!used.b[j] && D_00314338[j] > v) { v = D_00314338[j]; best = j; }
+        }
+        used.b[best] = true;
+        D_00314348[i] = best;
+    }
+    for (i = 0; i < 4; i++) {
+        if (D_00314338[i] >= D_001D5D00) return i;
     }
     return -1;
 }
