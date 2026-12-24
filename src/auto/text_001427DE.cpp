@@ -82,7 +82,7 @@ void __stdcall func_00142902(int arg)
     extern int *D_0037C098;
     int func_001436BF(...);
     void func_00143691(int);
-    void func_001429C2(void);
+    int func_001435DF(...);
     int *p = (int *)arg;
     int *q;
     if (p != 0) {
@@ -99,7 +99,7 @@ void __stdcall func_00142902(int arg)
             if (q != 0 && --*q == 0 && q != D_0037C098)
                 func_001436BF(q);
         } __finally {
-            func_001429C2();
+            func_001435DF(13);
         }
         func_001436BF(p);
     }
@@ -107,10 +107,6 @@ void __stdcall func_00142902(int arg)
 #pragma optimize("", on)
 
 #pragma optimize("", on)
-void func_001429C2(void) {
-    int func_001435DF(...);
-    func_001435DF(13);
-}
 
 #pragma optimize("s", on)
 void __cdecl _func_001429CB(int h)
