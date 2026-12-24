@@ -242,12 +242,12 @@
         vel.y = 0;
         func_00068F90(&self->floor, &vel, &self->sliding);
         func_0012ED20(&query.move, &vel, D_001E461C);
+        float oldY = self->mtx.m[13];
         query.radius = 30.0f;
-        query.minX = self->minX;
-        query.minZ = self->minZ;
         query.callback = func_0002E300;
         query.context = D_002EDDE8;
-        float oldY = self->mtx.m[13];
+        query.minX = self->minX;
+        query.minZ = self->minZ;
         if (self->inWater)
             self->vel.y = D_001E461C * -1000.0f;
         else
