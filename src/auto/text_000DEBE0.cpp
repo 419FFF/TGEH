@@ -26,6 +26,7 @@ void func_000DEBE0(int i, unsigned char on)
   }
 }
 
+#pragma auto_inline(off)
 void func_000DEC50(int door, int b, int c, int d)
 {
   extern int D_0031FD00[];
@@ -40,6 +41,7 @@ void func_000DEC50(int door, int b, int c, int d)
     func_000DEBE0(c, g_waterMeshVisible[d]);
   }
 }
+#pragma auto_inline(on)
 
 inline void func_000DED00(undefined4 param_1)
 {
