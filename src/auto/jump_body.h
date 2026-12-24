@@ -144,7 +144,11 @@
             self->state = 0x1e;
             return;
         }
+#if K & 2048
+        BOXS(end);
+#else
         BOX(end);
+#endif
         COPY2(start, object->size);
         func_0002E000(self, &start, &end, 0.2f, 0);
         func_000700B0(self->unkA4);
