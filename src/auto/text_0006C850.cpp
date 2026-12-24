@@ -335,19 +335,7 @@ void func_0006C850(uint *param_1, int *param_2)
         param_1[0x3b] = owners[bestSet];
         param_1[0x3a] = meshes[bestSet];
       }
-      D_0032F720 = 0;
-      D_0032F724 = 0;
-      D_0032F728 = 0;
-      D_0032F72C = 0;
-      D_0032F730 = 0;
-      D_0032F710 = 0;
-      D_0032F718 = 0;
-      D_0032F71C = 0;
-      D_0032F714 = 0;
-      D_0032F73C = 0;
-      D_0032F738 = 0;
-      D_0032F734 = 0;
-      D_0032F740 = 0;
+      EndQuery();
       if (best == 3.4028235e+38f)
       {
         for (uint k = 0; k != (*((uint *) (param_2[0xb] + 0x96c))); k++)
