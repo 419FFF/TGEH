@@ -138,23 +138,7 @@ void func_00048510(int *p, float *q, float *out, int n, float v)
   }
 }
 
-void func_00048640(int *param_1, float *param_2, float *param_3, int param_4, float param_5, int param_6)
-{
-  volatile int new_var;
-  extern float D_001D27B8;
-  void func_00048510(int *p, float *q, float *out, int n, float v);
-  int n;
-  float step;
-  n = (param_5 > D_001D27B8) ? (param_6) : (1);
-  step = param_5 / ((float) n);
-  for (param_6 = n; param_6 != 0; param_6--)
-  {
-    n = param_4;
-    new_var = n;
-    func_00048510(param_1, param_2, param_3, new_var, step);
-  }
-
-}
+void func_00048640(int *a, float *b, float *c, int d, float e, int n) { extern float D_001D27B8; void func_00048510(int *p, float *q, float *out, int n, float v); int cnt = (e > D_001D27B8) ? n : 1; float f = e / (float)cnt; while (cnt) { func_00048510(a,b,c,d,f); --cnt; } }
 
 void func_000486B0(void) {
     int func_00116A90(...);
