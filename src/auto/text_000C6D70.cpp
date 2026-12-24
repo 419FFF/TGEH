@@ -153,12 +153,13 @@ void func_000C6D70(void)
       D_00314F00 = 8;
     }
     func_000C5040();
-    long double alive = (float)D_003159CC;
+    float alive = (float)D_003159CC;
     alive += D_00315A5C;
     alive += D_00315AEC;
     alive += D_00315B7C;
     alive += D_00315C0C;
-    if (alive == (long double)D_001D27B8) {
+    long double none = D_001D27B8;
+    if ((long double)alive == none) {
       D_00314F00 = 10;
       D_00314F04 = 0.0f;
     }
