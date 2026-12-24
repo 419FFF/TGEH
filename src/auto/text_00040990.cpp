@@ -475,9 +475,9 @@ void _func_00040990(WalkObject *object, WalkState *self)
             float minZ = D_002EE848.z * 0.4f + 5.0f;
             if (z < minZ)
                 z = minZ;
-            end.z = z;
-            end.x = D_002EE848.x * 0.4f + 5.0f;
-            func_0002E000(self, &start, &end, 0.1f, 0);
+            start.z = z;
+            start.x = D_002EE848.x * 0.4f + 5.0f;
+            func_0002E000(self, &end, &start, 0.1f, 0);
             self->onGround = 0;
             self->minX = D_002EE848.x * 0.4f + 5.0f;
             self->minZ = z;
