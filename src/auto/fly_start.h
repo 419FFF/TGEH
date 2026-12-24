@@ -286,11 +286,7 @@
     D_0031602C = 0.0f;
     func_000A2E70(D_00315FC8, D_001D9C74, 320.0f, 240.0f, 64.0f, 64.0f);
     func_000A2E70(D_00315FF0, D_001D9C54, 320.0f, 240.0f, 64.0f, 64.0f);
-    Obj *sky = func_0009C590(D_001D57EC);
-    Block9 block = sky->model->block;
-    D_00316018 = block.f[6];
-    block.f[6] *= 0.1f;
-    func_0011F8D0(sky->model, &block);
+    ENDING
     func_000687C0(D_001D9CF8);
     func_000B54C0(1);
     func_000B5520(1);
