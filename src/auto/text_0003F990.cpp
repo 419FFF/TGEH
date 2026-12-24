@@ -341,6 +341,7 @@ struct WalkObject;
 
 struct WalkVec { float x, y, z; };
 struct WalkVec2 { float x, z; };
+struct WalkVec4 : WalkVec { float w; };
 struct WalkMatrix { float m[16]; };
 /* A property of the object: a range of frames and a speed. */
 struct WalkClip { unsigned int start, end; float speed; };
