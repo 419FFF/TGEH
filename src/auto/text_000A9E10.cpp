@@ -214,75 +214,65 @@ void _func_000AA6E0(int value)
 
 void func_000AA700(void)
 {
-    extern float D_00313060, D_001D4F8C, D_00313404, D_00313068, D_0031306C, D_0031310C, D_00313110;
-    extern float D_00313078, D_0031307C, D_0031311C, D_001D5414, D_00313084;
-    extern float D_001D286C, D_001D2868, D_001D2874;
-    extern char D_00313188, D_00313130, D_003130FC, D_00313400;
+    extern float D_00313060[10];
+    extern float D_003130FC[10];
+    extern float D_00313400[10];
+    extern int D_00313130[10];
+    extern int D_00313180[10][4][4];
     int func_0012F120(...);
-    int func_0012FE20(...);
+    int func_0012FE20(void *, float, float, float);
     int func_0012E650(...);
     int func_0012F2E0(...);
-    int vec3_add_to(...);
+    int func_0012E590(...);
     int func_001105E0(...);
-    int iVar1, iVar2, iVar4, n;
-    int *p;
-    int m[16];
-    char local_50[76];
+    unsigned int i;
+    int obj;
+    int *src;
+    __declspec(align(16)) int m[4][4];
+    char rot[64];
 
-    D_00313060 = D_00313060 + D_001D4F8C;
-    p = (int *)&D_00313188;
-    iVar4 = 0;
-    n = 10;
-    D_00313404 = D_00313404 + D_001D4F8C;
-    D_00313068 = D_00313068 + D_001D4F8C;
-    D_0031306C = D_0031306C + D_001D4F8C;
-    D_0031310C = D_0031310C + D_001D4F8C;
-    D_00313110 = D_00313110 + D_001D4F8C;
-    D_00313078 = D_00313078 + D_001D4F8C;
-    D_0031307C = D_0031307C + D_001D4F8C;
-    D_0031311C = D_0031311C - D_001D5414;
-    D_00313084 = D_00313084 + D_001D4F8C;
-    do {
-        iVar1 = *(int *)(&D_00313130 + iVar4);
-        if (D_001D286C < *(float *)(&D_003130FC + iVar4))
-            *(float *)(&D_003130FC + iVar4) = *(float *)(&D_003130FC + iVar4) - D_001D2868;
-        if (*(float *)(&D_003130FC + iVar4) < D_001D2874)
-            *(float *)(&D_003130FC + iVar4) = *(float *)(&D_003130FC + iVar4) + D_001D2868;
-        if (D_001D286C < *(float *)(&D_00313400 + iVar4))
-            *(float *)(&D_00313400 + iVar4) = *(float *)(&D_00313400 + iVar4) - D_001D2868;
-        if (*(float *)(&D_00313400 + iVar4) < D_001D2874)
-            *(float *)(&D_00313400 + iVar4) = *(float *)(&D_00313400 + iVar4) + D_001D2868;
-        if (D_001D286C < *(float *)((char *)&D_00313060 + iVar4))
-            *(float *)((char *)&D_00313060 + iVar4) = *(float *)((char *)&D_00313060 + iVar4) - D_001D2868;
-        if (*(float *)((char *)&D_00313060 + iVar4) < D_001D2874)
-            *(float *)((char *)&D_00313060 + iVar4) = *(float *)((char *)&D_00313060 + iVar4) + D_001D2868;
-        func_0012F120(local_50);
-        func_0012FE20(local_50, *(int *)(&D_003130FC + iVar4), *(int *)(&D_00313400 + iVar4), *(int *)((char *)&D_00313060 + iVar4));
-        m[1] = p[-1];
-        m[0] = p[-2];
-        m[2] = p[0];
-        m[4] = p[2];
-        m[3] = p[1];
-        m[7] = p[5];
-        m[5] = p[3];
-        m[6] = p[4];
-        m[10] = p[8];
-        m[8] = p[6];
-        m[9] = p[7];
-        m[13] = p[11];
-        m[11] = p[9];
-        m[12] = p[10];
-        iVar2 = iVar1 + 0xc0;
-        m[14] = p[12];
-        m[15] = p[13];
-        func_0012E650(&m[12], iVar2);
-        func_0012F2E0(m, local_50);
-        vec3_add_to(&m[12], iVar2);
-        func_001105E0(iVar1, m, 0);
-        iVar4 = iVar4 + 4;
-        p = p + 0x10;
-        n = n - 1;
-    } while (n != 0);
+    D_00313060[0] += 0.04f;
+    D_00313400[1] += 0.04f;
+    D_00313060[2] += 0.04f;
+    D_00313060[3] += 0.04f;
+    D_003130FC[4] += 0.04f;
+    D_003130FC[5] += 0.04f;
+    D_00313060[6] += 0.04f;
+    D_00313060[7] += 0.04f;
+    D_003130FC[8] -= 0.08f;
+    D_00313060[9] += 0.04f;
+    for (i = 0; i < 10; i++) {
+        obj = D_00313130[i];
+        if (D_003130FC[i] > 3.14159274f) D_003130FC[i] -= 6.28318548f;
+        if (D_003130FC[i] < -3.14159274f) D_003130FC[i] += 6.28318548f;
+        if (D_00313400[i] > 3.14159274f) D_00313400[i] -= 6.28318548f;
+        if (D_00313400[i] < -3.14159274f) D_00313400[i] += 6.28318548f;
+        if (D_00313060[i] > 3.14159274f) D_00313060[i] -= 6.28318548f;
+        if (D_00313060[i] < -3.14159274f) D_00313060[i] += 6.28318548f;
+        func_0012F120(rot);
+        func_0012FE20(rot, D_003130FC[i], D_00313400[i], D_00313060[i]);
+        src = D_00313180[i][0];
+        m[0][0] = src[0];
+        m[0][1] = src[1];
+        m[0][2] = src[2];
+        m[0][3] = src[3];
+        m[1][0] = src[4];
+        m[1][1] = src[5];
+        m[1][2] = src[6];
+        m[1][3] = src[7];
+        m[2][0] = src[8];
+        m[2][1] = src[9];
+        m[2][2] = src[10];
+        m[2][3] = src[11];
+        m[3][0] = src[12];
+        m[3][1] = src[13];
+        m[3][2] = src[14];
+        m[3][3] = src[15];
+        func_0012E650(m[3], obj + 0xc0);
+        func_0012F2E0(m, rot);
+        func_0012E590(m[3], obj + 0xc0);
+        func_001105E0(obj, m, 0);
+    }
 }
 
 #pragma optimize("", on)
