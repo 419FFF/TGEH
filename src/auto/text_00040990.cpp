@@ -258,7 +258,7 @@ void _func_00040990(WalkObject *object, WalkState *self)
                 *(float *)func_0009C7A0(object, D_001D3E04, 0) = 1.0f;
                 break;
             default:
-                clip = PROPERTY(self->carrying ? D_001D4CE8 : D_001D2968);
+                clip = self->carrying ? PROPERTY(D_001D4CE8) : PROPERTY(D_001D2968);
                 D_00307CF8 = 0;
                 *(float *)func_0009C7A0(object, D_001D3E04, 0) = 1.0f;
                 break;
