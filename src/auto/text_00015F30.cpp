@@ -1,8 +1,10 @@
 /* 4 functions from 0x00015F30 to 0x00016B6B, found by Ghidra. */
 #include "common.h"
 
+struct MoverVec { float x, y, z; };
+
 struct Mover {
-  float *anim0;
+    float *anim0;
   float *anim1;
   float *speedA;
   float *speedB;
