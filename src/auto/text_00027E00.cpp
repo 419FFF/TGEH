@@ -93,7 +93,8 @@ void _func_00027E00(void* arg)
         }
         if (f < r * r + 22500.0f) {
             v.x = *(float*)(b + 0x30);
-            v.y = *(float*)(g_player + 0x44) + *(float*)(b + 0x34) - r;
+            v.y = *(float*)(g_player + 0x44) + *(float*)(b + 0x34);
+            v.y -= r;
             v.z = *(float*)(b + 0x38);
             w.x = 0.0f; w.y = r + r; w.z = 0.0f;
             if (_func_0012EE40(&v, &w, a + 0x30) < 22500.0f) {
