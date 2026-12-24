@@ -218,7 +218,7 @@ extern int func_0011BDD0(int, int);
 
 /* 17 functions from 0x0006D7A0 to 0x0006E753, found by Ghidra. */
 
-extern int D_002F9C00;
+static int D_002F9C00;
 extern int D_002F9C04;
 
 extern int D_002FA004;
@@ -350,11 +350,12 @@ void func_0006E100(int index, char *name, char *key)
   entry[0] = index;
   entry[1] = func_0006DF20(key);
   entry[2] = func_0009C590(name);
-  entry[3] = D_002F9C00;
+  int next = D_002F9C04;
   D_002F9C04 = (int) entry;
-  entry[4] = D_002F9C04;
-  D_002F9C04 = (int) entry;
-  D_002F9C00++;
+  int id = D_002F9C00;
+  entry[3] = id;
+  entry[4] = next;
+  D_002F9C00 = id + 1;
 }
 
 void func_0006E160(int a0, int a1) {
