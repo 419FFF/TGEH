@@ -98,11 +98,6 @@ struct RaceBA3A0 {
     float boostTimer;           // 0x820
 };
 
-inline float Lerp000BA3A0(float from, float to, float t)
-{
-    return from + (to - from) * t;
-}
-
 #pragma optimize("y", on)
 void func_000BA3A0(int index)
 {
