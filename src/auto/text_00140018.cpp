@@ -221,7 +221,7 @@ int func_001404F9(int *p, int width, int prec)
 
 void func_0014054B(unsigned int *p, char *a, int b, int d)
 {
-    int func_00144EDD(...); int func_00144DA4(...); int func_0014034B(...); int func_00140452(...);
+    int func_00144EDD(...); int func_00144DA4(...);
     struct STRFLT_0014054B flt;
     char buf[24];
     int magnitude;
@@ -234,13 +234,13 @@ void func_0014054B(unsigned int *p, char *a, int b, int d)
     rounded = magnitude < flt.decpt - 1;
     magnitude = flt.decpt - 1;
     if (magnitude < -4 || magnitude >= b) {
-        func_0014034B(a, b, d, 1);
+        _func_0014034B(&flt, a, b, d, 1);
     } else {
         if (rounded) {
             while (*s++) ;
             s[-2] = 0;
         }
-        func_00140452(a, b, 1);
+        func_00140452((int *)&flt, a, b, 1);
     }
 }
 
