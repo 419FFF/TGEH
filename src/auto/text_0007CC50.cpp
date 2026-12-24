@@ -147,56 +147,47 @@ void func_0007CED0(void)
 #pragma optimize("y", on)
 void func_0007CF70(void) { extern int g_player; extern float D_001D2888; extern unsigned char D_00308151; extern int D_002FAC8C,D_002FAC90; int func_00110060(int,void*); int func_001105E0(int,void*,int); int func_00110000(int); void func_0005A750(void); __m128 dummy = _mm_setzero_ps(); float a[16]; int esi=*(int*)(g_player+44); func_00110060(esi,a); a[13] -= D_001D2888; func_001105E0(esi,a,0); func_00110000(esi); D_002FAC8C=0; D_002FAC90=0; if(!D_00308151)func_0005A750(); }
 #pragma optimize("", on)
-static __declspec(noinline) void func_0007CFE0(int *obj, int flag, float scale, int color)
+static __declspec(noinline) void func_0007CFE0(int *obj, int flag, float scale, float color)
 {
-  extern float D_001D290C, D_001D6688, D_001D27B8, D_001D27B0;
-  extern float D_00332738, D_0033273C;
-  extern int D_00332740;
+  extern float D_00332738, D_0033273C, D_00332740;
   float func_00131230(float);
   float func_00131250(float);
   int func_00137A20(void);
   int func_00137A70(int *);
+  struct Vec { float x, y, z; };
   unsigned int i;
   float a, b;
-  float s0, c0, s1, c1;
+  Vec p0, p1;
   for (i = 0; i < 20; i++) {
-    a = (float)(int)i;
-    if ((int)i < 0) a += D_001D290C;
-    a *= D_001D6688;
-    if (i == 19) {
-      b = 0.0f;
-    } else {
-      b = (float)(int)(i + 1);
-      if ((int)(i + 1) < 0) b += D_001D290C;
-      b *= D_001D6688;
-    }
-    s0 = func_00131230(a) * scale;
-    c0 = func_00131250(a) * scale;
-    s1 = func_00131230(b) * scale;
-    c1 = func_00131250(b) * scale;
+    a = (float)i * 0.314159006f;
+    b = i == 19 ? 0.0f : (float)(i + 1) * 0.314159006f;
+    p0.x = func_00131230(a) * scale;
+    p0.y = func_00131250(a) * scale;
+    p1.x = func_00131230(b) * scale;
+    p1.y = func_00131250(b) * scale;
     func_00137A20();
     D_00332738 = 0.0f; D_0033273C = 0.0f; D_00332740 = color;
-    *(int *)((char *)obj + 0xc) = 0x3f800000;
+    *(float *)((char *)obj + 0xc) = 1.0f;
     func_00137A70(obj);
     func_00137A20();
-    D_00332738 = s1; D_0033273C = c1; D_00332740 = color;
-    *(float *)((char *)obj + 0xc) = flag ? D_001D27B8 : D_001D27B0;
+    D_00332738 = p1.x; D_0033273C = p1.y; D_00332740 = color;
+    *(float *)((char *)obj + 0xc) = flag ? 0.0f : 1.0f;
     func_00137A70(obj);
     func_00137A20();
-    D_00332738 = s0; D_0033273C = c0; D_00332740 = color;
-    *(float *)((char *)obj + 0xc) = flag ? D_001D27B8 : D_001D27B0;
+    D_00332738 = p0.x; D_0033273C = p0.y; D_00332740 = color;
+    *(float *)((char *)obj + 0xc) = flag ? 0.0f : 1.0f;
     func_00137A70(obj);
     func_00137A20();
     D_00332738 = 0.0f; D_0033273C = 0.0f; D_00332740 = color;
-    *(int *)((char *)obj + 0xc) = 0x3f800000;
+    *(float *)((char *)obj + 0xc) = 1.0f;
     func_00137A70(obj);
     func_00137A20();
-    D_00332738 = s0; D_0033273C = c0; D_00332740 = color;
-    *(float *)((char *)obj + 0xc) = flag ? D_001D27B8 : D_001D27B0;
+    D_00332738 = p0.x; D_0033273C = p0.y; D_00332740 = color;
+    *(float *)((char *)obj + 0xc) = flag ? 0.0f : 1.0f;
     func_00137A70(obj);
     func_00137A20();
-    D_00332738 = s1; D_0033273C = c1; D_00332740 = color;
-    *(float *)((char *)obj + 0xc) = flag ? D_001D27B8 : D_001D27B0;
+    D_00332738 = p1.x; D_0033273C = p1.y; D_00332740 = color;
+    *(float *)((char *)obj + 0xc) = flag ? 0.0f : 1.0f;
     func_00137A70(obj);
   }
 }
