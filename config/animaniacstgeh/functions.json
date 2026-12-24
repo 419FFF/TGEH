@@ -428629,7 +428629,9 @@
      ]
     ],
     "generated": "an import thunk the linker adds for calls to DbgPrint, a DLL's function: no C of its own makes it"
-   },
+   }
+  ],
+  "text_0010F750": [
    {
     "name": "_func_0010F750",
     "addr": 1111888,
