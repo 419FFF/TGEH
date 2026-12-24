@@ -1,4 +1,5 @@
-    /* Work in progress: _func_000A0780's body with switches, to compare variants by score (see its notes). */
+    /* Not used any more (can be deleted): the variants of _func_000A0780 that led to the match in text_000A0780.cpp
+       (FRAME 21, MOVE 28, STEP 0). */
     extern int D_00311548, D_003115C0, D_00307DF8, D_00311554, D_002EEC00, D_002EF478, D_00313B60, D_00311530;
     extern unsigned int D_001E4618;
     extern unsigned char D_002EB02D, D_001E4630, D_002EF4AC;
