@@ -147,9 +147,13 @@
             self->state = 0x1e;
             return;
         }
+#if K & 0x800000
+        jump_blend_sizes(self, *(Vec3_2FAB0 *)&object->size, *(Vec3_2FAB0 *)SIZE(), 0.2f, 0);
+#else
         GETSIZE();
         jump_copy(&start, &object->size);
         func_0002E000(self, &start, &end, 0.2f, 0);
+#endif
         func_000700B0(self->unkA4);
         JumpInput *inputs = D_00307D08->inputs;
         end.x = inputs[D_00313B34].value;
