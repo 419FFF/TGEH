@@ -10,6 +10,16 @@
 #else
 #define COPY(d, s) ((d) = (s))
 #endif
+#if K & 4
+#define BOX(d) { JumpVec *box = &((JumpNode *)func_0009CC90(object, D_001D2B50))->size; d.x = box->x; d.y = box->y; d.z = box->z; }
+#else
+#define BOX(d) d = ((JumpNode *)func_0009CC90(object, D_001D2B50))->size
+#endif
+#if K & 8
+#define COPY2(d, s) (d.x = s.x, d.y = s.y, d.z = s.z)
+#else
+#define COPY2(d, s) d = s
+#endif
 #define PLAY(n, c) JumpClip *clip = jump->clips[c]; func_000A1D10(self->anims[n], 1, clip->anim, clip->start, clip->end, 0)
 #define POS (*(JumpVec *)&self->mtx.m[12])
 #define PRESSED(k) (D_00307D08->inputs[k].pressed)
