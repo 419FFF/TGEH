@@ -4,39 +4,26 @@
 
 /* 8 functions from 0x000DEA20 to 0x000DF44D, found by Ghidra. */
 
-void func_000DEBE0(int param_1, char param_2)
+void func_000DEBE0(int i, unsigned char on)
 {
-  extern undefined D_0031FDE8;
-  extern undefined D_0031FD18;
-  extern undefined4 D_0031FD48;
-  int v = *((int *) (((undefined *) (&D_0031FDE8)) + (param_1 * 4)));
-  if (param_2)
-  {
-    if (v == 0)
-    {
-      *((int *) (((undefined *) (&D_0031FDE8)) + (param_1 * 4))) = 1;
-      if (param_1 != 12)
-      {
-        *((undefined4 *) (((undefined *) (&D_0031FD18)) + (param_1 * 4))) = 0;
-      }
+  extern int D_0031FDE8[];
+  extern float D_0031FD18[];
+  extern float D_0031FD48;
+
+  if (on) {
+    if (D_0031FDE8[i] == 0) {
+      D_0031FDE8[i] = 1;
+      if (i != 12)
+        D_0031FD18[i] = 0.0f;
       else
-      {
-        D_0031FD48 = 0x3ed70a3d;
-      }
+        D_0031FD48 = 0.42f;
     }
-  }
-  else
-    if ((*((int *) (((undefined *) (&D_0031FDE8)) + (param_1 * 4)))) == 2)
-  {
-    *((int *) (((undefined *) (&D_0031FDE8)) + (param_1 * 4))) = 3;
-    if (param_1 != 12)
-    {
-      *((undefined4 *) (((undefined *) (&D_0031FD18)) + (param_1 * 4))) = 0x3f000000;
-    }
+  } else if (D_0031FDE8[i] == 2) {
+    D_0031FDE8[i] = 3;
+    if (i != 12)
+      D_0031FD18[i] = 0.5f;
     else
-    {
-      D_0031FD48 = 0x3f6b851f;
-    }
+      D_0031FD48 = 0.92f;
   }
 }
 
