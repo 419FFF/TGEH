@@ -123,13 +123,13 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
         v.x = 0.0f;
         v.y = width;
         v.z = 0.0f;
-        ((void (__fastcall *)(Part *, Vec *, float, float, int))_func_0008C970)(p, &v, inv, self->threshold, self->mode);
+        _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
         break;
       case 1:
         v.x = width;
         v.y = 0.0f;
         v.z = 0.0f;
-        ((void (__fastcall *)(Part *, Vec *, float, float, int))_func_0008C970)(p, &v, inv, self->threshold, self->mode);
+        _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
         break;
       case 0:
         a.w = 1.0f;
@@ -146,7 +146,7 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
         }
         func_0012F610(&v, D_002FE080);
         func_0012ECA0(&v, width);
-        ((void (__fastcall *)(Part *, Vec *, float, float, int))_func_0008C970)(p, &v, inv, self->threshold, self->mode);
+        _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
         break;
       }
     }
