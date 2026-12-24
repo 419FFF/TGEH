@@ -23,9 +23,9 @@ struct Input_000F63F0 {
     Btn_000F63F0 *btns;
 };
 
-extern int D_003248E0;
-extern int D_00324914;
-extern int D_00324964;
+static int D_003248E0;
+static int D_00324914;
+static int D_00324964;
 extern Obj_000F63F0 *D_003248E8[];
 extern Obj_000F63F0 *D_003248EC;
 extern Obj_000F63F0 *D_003248F0;
