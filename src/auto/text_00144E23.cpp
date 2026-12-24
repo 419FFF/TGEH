@@ -193,25 +193,28 @@ int _func_001450B3(int fh, int off, int origin)
 
 #pragma optimize("", on)
 #pragma optimize("s", on)
-int _func_00145125(int index, int arg1, int arg2)
+int _func_00145125(int fh, int off, int origin)
 {
- int _func_001467F1(...); int _func_001450B3(...); int *_func_001460D6(...); int *_func_001460DF(...); int _func_001451AC(...);
- int result = 0;
+ int _func_001467F1(...); int *_func_001460D6(...); int *_func_001460DF(...); int _func_00146891(...);
  extern unsigned int _D_0037C2E0; extern char *_D_0037C300[];
- if ((unsigned int)index < _D_0037C2E0 && (_D_0037C300[index >> 5][(index & 31) * 40 + 4] & 1)) {
-  _func_001467F1(index);
-  __try {
-   if (_D_0037C300[index >> 5][(index & 31) * 40 + 4] & 1)
-    register result = _func_001450B3(index, arg1, arg2);
-   else {
-    *_func_001460D6() = 9;
-    *_func_001460DF() = 0;
-    register result = -1;
-   }
+ int result;
+ if ((unsigned int)fh >= _D_0037C2E0 || !(_D_0037C300[fh >> 5][(fh & 31) * 40 + 4] & 1)) {
+  *_func_001460D6() = 9;
+  *_func_001460DF() = 0;
+  return -1;
+ }
+ _func_001467F1(fh);
+ __try {
+  if (_D_0037C300[fh >> 5][(fh & 31) * 40 + 4] & 1)
+   result = _func_001450B3(fh, off, origin);
+  else {
+   *_func_001460D6() = 9;
+   *_func_001460DF() = 0;
+   result = -1;
   }
-  __finally {
-   _func_001451AC();
-  }
+ }
+ __finally {
+  _func_00146891(fh);
  }
  return result;
 }
