@@ -10,6 +10,7 @@ extern float D_001D37AC;
 struct __declspec(align(16)) Mtx39F90 { float m[16]; };
 struct __declspec(align(16)) Vec39F90 { float v[4]; };
 struct Vec39D30 { int x,y,z; };
+static __forceinline void msg_init(int *msg, int type, int x, int y, int z) { msg[0] = type; msg[1] = x; msg[2] = y; msg[3] = z; }
 
 extern char func_000A21A0(int);
 extern void func_000A1D10(int, int, int, int, int, int);
