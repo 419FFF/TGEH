@@ -532,11 +532,7 @@
                     self->jump.state = 5;
             }
             VECS
-#if K & 64
-            end = *SIZE();
-#else
-            jump_copy(&end, SIZE());
-#endif
+            GETSIZE();
             start.x = end.x * 0.4f;
             start.y = end.y;
             start.z = end.z * 0.4f;
