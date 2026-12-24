@@ -362,8 +362,7 @@
             float depth = func_00131210(z) + 5.0f;
 #endif
             float minZ = D_002EE848.z * 0.4f + 5.0f;
-            if (depth < minZ)
-                depth = minZ;
+            depth = depth < minZ ? minZ : depth;
             start.z = depth;
             start.x = D_002EE848.x * 0.4f + 5.0f;
             func_0002E000(self, &end, &start, 0.1f, 0);
