@@ -16,7 +16,41 @@ static inline void set_float_pair(float first, float second)
 }
 
 #pragma optimize("y", on)
-unsigned char func_000FB670(unsigned int a,int **p){extern int *g_player;extern int D_00307DB4,D_001E3A48;int func_0009DAC0(...),func_000F8F40(...),func_00110060(...),func_001105E0(...),func_00110000(...),func_00110420(...),func_00110480(...),func_000F8FA0(...);__declspec(align(16)) char local[64];int r;int child=p[2][11];int *obj=p[0];int node=obj[11];if(obj==g_player){D_001E3A48=D_00307DB4;}r=func_000F8F40(func_0009DAC0(p[2]));func_00110060(child,local);func_001105E0(node,local,0);func_00110000(node);if(*(int**)(node+0x2c))func_00110420(node,**(int**)(node+0x2c));if(r)func_00110480(*(int*)(r+0xe0),node,8);func_000F8FA0(*p);return 1;}
+unsigned char func_000FB670(unsigned int a, int **p)
+{
+  extern int *D_00307DF8;
+  extern float D_00307DB4;
+  extern float D_001E3A48;
+  int func_0009DAC0(...);
+  int *func_000F8F40(...);
+  int func_00110060(...);
+  int func_001105E0(...);
+  int func_00110000(...);
+  int func_00110420(...);
+  int func_00110480(...);
+  int func_000F8FA0(...);
+  __declspec(align(16)) float local[16];
+  int **node = (int **)p[0][11];
+  int child = p[2][11];
+  if (p[0] == D_00307DF8)
+  {
+    D_001E3A48 = D_00307DB4;
+  }
+  int *r = func_000F8F40(func_0009DAC0(p[2]));
+  func_00110060(child, local);
+  func_001105E0(node, local, 0);
+  func_00110000(node);
+  if (node[11])
+  {
+    func_00110420(node, *node[11]);
+  }
+  if (r)
+  {
+    func_00110480(r[56], node, 8);
+  }
+  func_000F8FA0(p[0]);
+  return 1;
+}
 unsigned char func_000FB720(unsigned int param_1, int p) { int func_000F91D0(...); int i=func_000F91D0(**(int**)(p+4)); if(*(char*)(i+0x284)) **(unsigned int**)(p+12)=0x3f800000; else **(unsigned int**)(p+12)=0; return 1; }
 
 unsigned char func_000FB760(unsigned int param_1,int *p) { int func_00124BE0(...); int a=*p,b=*(int*)(a+0x60); if(b)func_00124BE0(b,*(int*)p[3]); return 1; }
@@ -316,14 +350,17 @@ unsigned char func_000FC530(unsigned int a,int *p)
     return 1;
 }
 
-unsigned char func_000FC560(int a,int *p)
+unsigned char func_000FC560(unsigned short a, int *p)
 {
-    int func_000F8F40(...);
-    **(unsigned int**)((char*)p+4)=0x40400000;
-    int *q=*(int**)(a+0xc);
-    int obj=func_000F8F40(q[0xb]);
-    *(unsigned char*)(obj+0x308)=1;
-    return 1;
+  int new_var;
+  int func_000F8F40(...);
+  *(*((unsigned int **) (((char *) p) + 4))) = 0x40400000;
+  *(*((unsigned int **) (((char *) p) + 4))) = 0x40400000;
+  int *q;
+  int obj = func_000F8F40((*((int **) (a + 0xc)))[0xb]);
+  new_var = 1;
+  *((unsigned char *) (obj + 0x308)) = 1;
+  return new_var;
 }
 
 unsigned char func_000FC590(int *p){extern unsigned int _D_00324840;int func_0009A0D0(...);_D_00324840=*(unsigned int*)((char*)p+0xc);func_0009A0D0(3);return 1;}
