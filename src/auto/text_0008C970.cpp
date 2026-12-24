@@ -9,40 +9,79 @@ void _func_0012EA60(float *);
 void _func_00137A20(void);
 void _func_00137A60(int);
 void _func_00137A90(float, float);
-#pragma optimize("", off)
-void __fastcall _func_0008C970(void *self, float rate, float threshold, char mode) {
-  struct R { char pad[8]; float x,y,z; char p[8]; void *node; };
-  struct N { char pad[4]; int type; float x,y,z,w; char p[8]; void *next; };
-  struct R *r=(struct R*)self; struct N *n=(struct N*)r->node;
-  float z=r->z, y=r->y, x=r->x;
-  float t=rate;
-  if(threshold>_D_001D27B8) {
-    float dz=r->z-n->z, dy=r->y-n->y, dx=r->x-n->x;
-    float d[3]={dx,dy,dz};
-    if(d[0]!=_D_001D27B8||d[1]!=_D_001D27B8||d[2]!=_D_001D27B8) _func_0012EA60(d);
-    t=0.265625f;
-    x=d[0]*threshold+x; y=d[1]*threshold+y; z=d[2]*threshold+z;
-    _func_00137A20(); _D_00332738=x;_D_0033273C=y;_D_00332740=z; _func_00137A60(n->type); _func_00137A90(0,0);
-    _func_00137A20(); _D_00332738=x;_D_0033273C=y;_D_00332740=z; _func_00137A60(n->type); _func_00137A90(1,0);
-    _func_00137A20(); _D_00332738=x;_D_0033273C=y;_D_00332740=z; _func_00137A60(n->type); _func_00137A90(0,1);
-    _func_00137A20(); _D_00332738=x;_D_0033273C=y;_D_00332740=z; _func_00137A60(n->type); _func_00137A90(1,1);
+struct TrailVec { float x, y, z; };
+struct TrailNode { char unk0[4]; int color; TrailVec pos; float width; char unk18[8]; TrailNode *next; };
+struct TrailHead { char unk0[8]; TrailVec pos; char unk14[8]; TrailNode *node; };
+static __forceinline TrailVec TrailMake(float x, float y, float z)
+{
+  TrailVec v;
+  v.x = x; v.y = y; v.z = z;
+  return v;
+}
+static __forceinline void TrailVertex(const TrailVec &pos, int color, float u, float v)
+{
+  _func_00137A20();
+  *(TrailVec *)&_D_00332738 = pos;
+  _func_00137A60(color);
+  _func_00137A90(u, v);
+}
+#define TRAIL_SUB(a, b) TrailMake((a).x - (b)->x, (a).y - (b)->y, (a).z - (b)->z)
+#define TRAIL_ADD(a, b) TrailMake((a).x + (b)->x, (a).y + (b)->y, (a).z + (b)->z)
+
+static __declspec(noinline) void _func_0008C970(void *self, TrailVec *side, float rate, float threshold, char mode)
+{
+  TrailHead *head = (TrailHead *)self;
+  TrailNode *n = head->node;
+  float t = 0.0f;
+  float s = _D_001D27B0 - _D_00329234;
+  TrailVec start = TrailMake(_D_00329234 * head->pos.x + s * n->pos.x,
+                             _D_00329234 * head->pos.y + s * n->pos.y,
+                             _D_00329234 * head->pos.z + s * n->pos.z);
+  if (threshold > _D_001D27B8) {
+    TrailVec d = TrailMake(head->pos.x - n->pos.x, head->pos.y - n->pos.y, head->pos.z - n->pos.z);
+    if (d.x != _D_001D27B8 || d.y != _D_001D27B8 || d.z != _D_001D27B8)
+      _func_0012EA60(&d.x);
+    t = 0.265625f;
+    TrailVec base = TrailMake(d.x * threshold + start.x, d.y * threshold + start.y, d.z * threshold + start.z);
+    rate *= _D_001D6F38;
+    TrailVertex(TRAIL_SUB(base, side), n->color, 0.0f, 0.0f);
+    TrailVertex(TRAIL_SUB(base, side), n->color, 0.0f, 0.0f);
+    TrailVertex(TRAIL_SUB(base, side), n->color, 0.0f, 0.0f);
+    TrailVertex(TRAIL_ADD(base, side), n->color, 1.0f, 0.0f);
+    TrailVertex(TRAIL_SUB(start, side), n->color, 0.0f, 0.265625f);
+    TrailVertex(TRAIL_ADD(start, side), n->color, 1.0f, 0.265625f);
   } else {
-    _func_00137A20(); _D_00332738=x;_D_0033273C=y;_D_00332740=z; _func_00137A60(n->type); _func_00137A90(0,0);
-    _func_00137A20(); _D_00332738=x;_D_0033273C=y;_D_00332740=z; _func_00137A60(n->type); _func_00137A90(1,0);
-    _func_00137A20(); _D_00332738=x;_D_0033273C=y;_D_00332740=z; _func_00137A60(n->type); _func_00137A90(0,1);
-    _func_00137A20(); _D_00332738=x;_D_0033273C=y;_D_00332740=z; _func_00137A60(n->type); _func_00137A90(1,1);
+    TrailVertex(TRAIL_SUB(start, side), n->color, 0.0f, 0.0f);
+    TrailVertex(TRAIL_SUB(start, side), n->color, 1.0f, 0.0f);
+    TrailVertex(TRAIL_SUB(start, side), n->color, 0.0f, 0.0f);
+    TrailVertex(TRAIL_ADD(start, side), n->color, 1.0f, 0.0f);
   }
   t += rate;
-  while(n) {
-    float z1=n->z-r->z,y1=n->y-r->y,x1=n->x-r->x;
-    _func_00137A20(); _D_00332738=x1;_D_0033273C=y1;_D_00332740=z1; _func_00137A60(n->type); _func_00137A90(0,t);
-    _func_00137A20(); _D_00332738=x1;_D_0033273C=y1;_D_00332740=z1; _func_00137A60(n->type); _func_00137A90(1,t);
-    t+=rate; n=(struct N*)n->next;
+  if (mode) {
+    do {
+      TrailVertex(TrailMake(n->pos.x - side->x * n->width, n->pos.y - side->y * n->width, n->pos.z - side->z * n->width), n->color, 0.0f, t);
+      TrailVertex(TrailMake(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z), n->color, 1.0f, t);
+      t += rate;
+      if (!n->next) {
+        TrailVertex(TrailMake(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z), n->color, 1.0f, t);
+        TrailVertex(TrailMake(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z), n->color, 1.0f, t);
+      }
+      n = n->next;
+    } while (n);
+  } else {
+    do {
+      TrailVertex(TRAIL_SUB(n->pos, side), n->color, 0.0f, t);
+      TrailVertex(TRAIL_ADD(n->pos, side), n->color, 1.0f, t);
+      t += rate;
+      if (!n->next) {
+        TrailVertex(TRAIL_ADD(n->pos, side), n->color, 1.0f, t);
+        TrailVertex(TRAIL_ADD(n->pos, side), n->color, 1.0f, t);
+      }
+      n = n->next;
+    } while (n);
   }
 }
-
-#pragma optimize("", on)
-void _func_0008D130(int unaff_EBX)
+static __declspec(noinline) void _func_0008D130(int unaff_EBX)
 {
   struct Vec { float x, y, z; };
   struct Vec4 { float x, y, z, w; };
@@ -73,19 +112,12 @@ void _func_0008D130(int unaff_EBX)
         inv = _D_001D27B0 / (float)life;
       Vec4 a, b;
       Vec v;
-      a.x = p->pos.x;
-      a.y = p->pos.y;
-      a.z = p->pos.z;
+      *(Vec *)&a = p->pos;
       float width = self->width;
-      if (next) {
-        b.x = next->pos.x;
-        b.y = next->pos.y;
-        b.z = next->pos.z;
-      } else {
-        b.x = p->node->pos.x;
-        b.y = p->node->pos.y;
-        b.z = p->node->pos.z;
-      }
+      if (next)
+        *(Vec *)&b = next->pos;
+      else
+        *(Vec *)&b = p->node->pos;
       switch (p->type) {
       case 2:
         v.x = 0.0f;
