@@ -36,6 +36,12 @@ static __forceinline void TrailPoint(float x, float y, float z, const TrailNode 
   _func_00137A60(n->color);
   _func_00137A90(u, v);
 }
+#define TRAIL_EMIT(px, py, pz, u, v) \
+  p.z = (pz); p.y = (py); p.x = (px); \
+  _func_00137A20(); \
+  *(TrailVec *)&_D_00332738 = p; \
+  _func_00137A60(n->color); \
+  _func_00137A90(u, v);
 #define TRAIL_SUB(a, b) TrailMake((a).x - (b)->x, (a).y - (b)->y, (a).z - (b)->z)
 #define TRAIL_ADD(a, b) TrailMake((a).x + (b)->x, (a).y + (b)->y, (a).z + (b)->z)
 
@@ -44,49 +50,53 @@ static __declspec(noinline) void _func_0008C970(void *self, TrailVec *side, floa
   TrailHead *head = (TrailHead *)self;
   TrailNode *n = head->node;
   float t = 0.0f;
-  float s = _D_001D27B0 - _D_00329234;
-  TrailVec start = TrailMake(_D_00329234 * head->pos.x + s * n->pos.x,
-                             _D_00329234 * head->pos.y + s * n->pos.y,
-                             _D_00329234 * head->pos.z + s * n->pos.z);
+  float sx = _D_00329234 * head->pos.x + (_D_001D27B0 - _D_00329234) * n->pos.x;
+  float sy = _D_00329234 * head->pos.y + (_D_001D27B0 - _D_00329234) * n->pos.y;
+  float sz = _D_00329234 * head->pos.z + (_D_001D27B0 - _D_00329234) * n->pos.z;
   if (threshold > _D_001D27B8) {
-    TrailVec d = TrailMake(head->pos.x - n->pos.x, head->pos.y - n->pos.y, head->pos.z - n->pos.z);
-    if (d.x != _D_001D27B8 || d.y != _D_001D27B8 || d.z != _D_001D27B8)
-      _func_0012EA60(&d.x);
+    float dz = head->pos.z - n->pos.z;
+    float dy = head->pos.y - n->pos.y;
+    float dx = head->pos.x - n->pos.x;
+    float d[3] = {dx, dy, dz};
+    if (d[0] != 0.0f || d[1] != 0.0f || d[2] != 0.0f)
+      _func_0012EA60(d);
     t = 0.265625f;
-    TrailVec base = TrailMake(d.x * threshold + start.x, d.y * threshold + start.y, d.z * threshold + start.z);
+    sx = d[0] * threshold + sx;
+    float y = d[1] * threshold + sy;
+    threshold = d[2] * threshold + sz;
     rate *= _D_001D6F38;
-    TrailVertex(TRAIL_SUB(base, side), n->color, 0.0f, 0.0f);
-    TrailVertex(TRAIL_SUB(base, side), n->color, 0.0f, 0.0f);
-    TrailVertex(TRAIL_SUB(base, side), n->color, 0.0f, 0.0f);
-    TrailVertex(TRAIL_ADD(base, side), n->color, 1.0f, 0.0f);
-    TrailVertex(TRAIL_SUB(start, side), n->color, 0.0f, 0.265625f);
-    TrailVertex(TRAIL_ADD(start, side), n->color, 1.0f, 0.265625f);
+    TrailPoint(sx - side->x, y - side->y, threshold - side->z, n, 0.0f, 0.0f);
+    TrailPoint(sx - side->x, y - side->y, threshold - side->z, n, 0.0f, 0.0f);
+    TrailPoint(sx - side->x, y - side->y, threshold - side->z, n, 0.0f, 0.0f);
+    TrailPoint(side->x + sx, side->y + y, side->z + threshold, n, 1.0f, 0.0f);
+    TrailPoint(sx - side->x, sy - side->y, sz - side->z, n, 0.0f, 0.265625f);
+    TrailPoint(side->x + sx, side->y + sy, side->z + sz, n, 1.0f, 0.265625f);
   } else {
-    TrailVertex(TRAIL_SUB(start, side), n->color, 0.0f, 0.0f);
-    TrailVertex(TRAIL_SUB(start, side), n->color, 1.0f, 0.0f);
-    TrailVertex(TRAIL_SUB(start, side), n->color, 0.0f, 0.0f);
-    TrailVertex(TRAIL_ADD(start, side), n->color, 1.0f, 0.0f);
+    TrailPoint(sx - side->x, sy - side->y, sz - side->z, n, 0.0f, 0.0f);
+    TrailPoint(sx - side->x, sy - side->y, sz - side->z, n, 1.0f, 0.0f);
+    TrailPoint(sx - side->x, sy - side->y, sz - side->z, n, 0.0f, 0.0f);
+    TrailPoint(side->x + sx, side->y + sy, side->z + sz, n, 1.0f, 0.0f);
   }
   t += rate;
   if (mode) {
     do {
-      TrailVertex(TrailMake(n->pos.x - side->x * n->width, n->pos.y - side->y * n->width, n->pos.z - side->z * n->width), n->color, 0.0f, t);
-      TrailVertex(TrailMake(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z), n->color, 1.0f, t);
+      TrailPoint(n->pos.x - side->x * n->width, n->pos.y - side->y * n->width, n->pos.z - side->z * n->width, n, 0.0f, t);
+      TrailPoint(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z, n, 1.0f, t);
       t += rate;
       if (!n->next) {
-        TrailVertex(TrailMake(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z), n->color, 1.0f, t);
-        TrailVertex(TrailMake(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z), n->color, 1.0f, t);
+        TrailPoint(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z, n, 1.0f, t);
+        TrailPoint(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z, n, 1.0f, t);
       }
       n = n->next;
     } while (n);
   } else {
     do {
-      TrailVertex(TRAIL_SUB(n->pos, side), n->color, 0.0f, t);
-      TrailVertex(TRAIL_ADD(n->pos, side), n->color, 1.0f, t);
+      TrailPoint(n->pos.x - side->x, n->pos.y - side->y, n->pos.z - side->z, n, 0.0f, t);
+      TrailPoint(side->x + n->pos.x, side->y + n->pos.y, side->z + n->pos.z, n, 1.0f, t);
       t += rate;
       if (!n->next) {
-        TrailVertex(TRAIL_ADD(n->pos, side), n->color, 1.0f, t);
-        TrailVertex(TRAIL_ADD(n->pos, side), n->color, 1.0f, t);
+        TrailPoint(side->x + n->pos.x, side->y + n->pos.y, side->z + n->pos.z, n, 1.0f, t);
+        TrailPoint(side->x + n->pos.x, side->y + n->pos.y, side->z + n->pos.z, n, 1.0f, t);
       }
       n = n->next;
     } while (n);
