@@ -56,6 +56,25 @@ void __cdecl _func_00029BF0(int *object)
   }
 }
 
+struct Anim00029CB0 {
+    char pad00[0x2c];
+    int *unk2c;
+};
+struct Slot00029CB0 {
+    char pad00[0x30];
+    Anim00029CB0 *anim;
+    char pad34[8];
+    char pad3c[0x30];
+    int unk6c;
+    char pad70[0];
+};
+struct Queue00029CB0 {
+    char *slots;
+    int unk4;
+    int current;
+    int next;
+};
+
 void __cdecl _func_00029CB0(int *object)
 {
   extern void __cdecl _func_00110420(int, int);
