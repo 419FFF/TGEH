@@ -205,8 +205,6 @@ static __forceinline void func_0001BFD0_update(char *o)
       func_00045C20(*(int *)(s + 0x6c), 1, 0);
       *(int *)(s + 0x178) = *(int *)(s + 0x15c);
       char walking = func_0004F1D0(o);
-      if (!walking)
-        func_0004F290(o);
       if (walking)
       {
         if (func_000463C0(*(int *)(s + 0x6c), v, *(float *)(s + 0x78)) == 0)
