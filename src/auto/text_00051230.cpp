@@ -14,6 +14,41 @@ void func_001100A0(int,void*);
 #define U8(p, o) (*(unsigned char *)((char *)(p) + (o)))
 struct Vec3 { float x, y, z; };
 struct AxisAngle { float x, y, z, angle; };
+/* The state block of a turret-like enemy. */
+struct TurretState {
+    int unk0;
+    float *fireAnim;            /* 0x04 */
+    char unk8[0xc];
+    float *turnAnim;            /* 0x14 */
+    float *hitAnim;             /* 0x18 */
+    float *deathAnim;           /* 0x1c */
+    char unk20[8];
+    int *headBone;              /* 0x28 */
+    int *aimBone;               /* 0x2c */
+    char unk30[0x3c];
+    char sense[8];              /* 0x6c */
+    float range;                /* 0x74 */
+    float delayScale;           /* 0x78 */
+    float delayBase;            /* 0x7c */
+    int unk80;
+    int senseArgB;              /* 0x84 */
+    char unk88[8];
+    int senseArgA;              /* 0x90 */
+    int unk94;
+    int state;                  /* 0x98 */
+    char unk9c[0xb4];
+    float timer;                /* 0x150 */
+    float delay;                /* 0x154 */
+    char unk158[0x19];
+    unsigned char headReset;    /* 0x171 */
+    char unk172[2];
+    unsigned char fired;        /* 0x174 */
+    char unk175[3];
+    float angle;                /* 0x178 */
+    float minFacing;            /* 0x17c */
+    float maxAngle;             /* 0x180 */
+    float turnSpeed;            /* 0x184 */
+};
 struct CamEvent { int id; char *obj; float pos[3]; float zero[3]; };
 extern float D_001D27B0, D_001E461C, D_001D286C, D_001D2868, D_001D2874, D_001D27B8;
 extern float D_001D288C, D_001D280C, D_001D314C;
@@ -59,13 +94,13 @@ void func_00051230(int p1, int p2)
     char doTail;
     void *ma;
     void *mp;
-    Vec3 va, vp, d;
-    float len, ang, v, lim;
+    __declspec(align(16)) Vec3 va;
+    __declspec(align(16)) Vec3 vp;
+    __declspec(align(16)) Vec3 d;
+    float len, v;
     int mesh;
-    __declspec(align(16)) char matC[72];
+    __declspec(align(16)) char matC[64];
     __declspec(align(16)) char rot[64];
-    AxisAngle aa;
-    Vec3 pos;
 
     flags = enemy_sense_player(p1, (int)(b + 0x6c), I32(b, 0x90), I32(b, 0x84), 0, 0) & ~4;
     func_001100A0(I32(a, 0x2c), &ma);
@@ -78,13 +113,13 @@ void func_00051230(int p1, int p2)
     *(int *)&vp.z = I32(g_player, 0xf0);
     func_0012F7A0(&va, ma);
     func_0012F7A0(&vp, mp);
-    vec3_sub(&d, &va, &vp);
+    vec3_sub(&d, &vp, &va);
     func_0012F6D0(&d, ma);
     d.y = 0.0f;
     len = vec3_length(&d);
     if (len < F32(b, 0x74)) {
-        func_0012ECA0(&d, D_001D27B0 / len);
-        if (d.z >= F32(b, 0x17c))
+        func_0012ECA0(&d, 1.0f / len);
+        if (d.z > F32(b, 0x17c))
             flags |= 4;
     }
 
@@ -103,7 +138,7 @@ void func_00051230(int p1, int p2)
             I32(b, 0x98) = 8;
             break;
         }
-        if (F32(b, 0x154) < F32(b, 0x150) && func_0004F9B0(a, b, flags)) {
+        if (F32(b, 0x150) > F32(b, 0x154) && func_0004F9B0(a, b, flags)) {
             I32(b, 0x98) = 5;
             U8(b, 0x174) = 0;
         }
@@ -155,7 +190,10 @@ void func_00051230(int p1, int p2)
         func_00110060(I32(a, 0x2c), matC);
         if (!func_00011D20(g_player) && I32(b, 0x28)) {
             void *mp;
-            Vec3 vp, va, d;
+            __declspec(align(16)) Vec3 vp;
+            __declspec(align(16)) Vec3 va;
+            __declspec(align(16)) Vec3 d;
+            float ang, lim;
             U8(b, 0x171) = 0;
             doTail = 0;
             func_001100A0(I32(g_player, 0x2c), &mp);
@@ -166,55 +204,56 @@ void func_00051230(int p1, int p2)
             *(int *)&va.x = I32(a, 0xe8);
             *(int *)&va.y = I32(a, 0xec);
             *(int *)&va.z = I32(a, 0xf0);
-            func_0012F7A0(&va, matC + 8);
+            func_0012F7A0(&va, matC);
             vec3_sub(&d, &vp, &va);
             d.y = 0.0f;
             func_0012EA60(&d);
             func_0012F6D0(&d, matC);
             ang = func_00047510(d.x, d.z);
-            if (ang > D_001D286C)
-                ang -= D_001D2868;
+            if (ang > 3.1415927f)
+                ang -= 6.2831855f;
             v = func_00012070(F32(b, 0x178), ang);
             if (v > F32(b, 0x184))
-                F32(b, 0x178) += F32(b, 0x184);
+                F32(b, 0x178) = F32(b, 0x178) + F32(b, 0x184);
             else if (v < -F32(b, 0x184))
-                F32(b, 0x178) -= F32(b, 0x184);
+                F32(b, 0x178) = F32(b, 0x178) - F32(b, 0x184);
             else
                 F32(b, 0x178) = ang;
             v = F32(b, 0x178);
-            if (v > D_001D286C)
-                v -= D_001D2868;
-            if (v < D_001D2874)
-                v += D_001D2868;
+            if (v > 3.1415927f)
+                v -= 6.2831855f;
+            if (v < -3.1415927f)
+                v += 6.2831855f;
             lim = F32(b, 0x180);
-            if (v > lim) {
+            if (v > lim)
                 v = lim;
-            } else {
-                lim = -lim;
-                if (v < lim)
-                    v = lim;
-            }
-            if (v < D_001D27B8)
-                v += D_001D2868;
+            else if (v < -lim)
+                v = -lim;
+            if (v < 0.0f)
+                v += 6.2831855f;
             F32(b, 0x178) = v;
             mesh = func_00115100(I32(a, 0x98), **(int **)(b + 0x28));
             func_0012F120(rot);
-            aa.angle = F32(b, 0x178);
-            aa.x = 0.0f;
-            aa.y = 1.0f;
-            aa.z = 0.0f;
-            pos.x = 0.0f;
-            pos.y = 0.0f;
-            pos.z = 0.0f;
-            func_00068DA0(rot, &aa, &pos);
+            {
+                AxisAngle aa;
+                Vec3 pos;
+                aa.angle = F32(b, 0x178);
+                aa.x = 0.0f;
+                aa.y = 1.0f;
+                aa.z = 0.0f;
+                pos.x = 0.0f;
+                pos.y = 0.0f;
+                pos.z = 0.0f;
+                func_00068DA0(rot, &aa, &pos);
+            }
             func_00116800(D_00307D04);
             func_001155F0(I32(a, 0x98), mesh, rot);
             func_00116820();
-            func_000124E0(a, matC + 8, **(int **)(b + 0x2c), 15.0f);
-            if (!anim_is_playing(a + 0x64)) {
-                I32(b, 0x98) = 3;
-                func_0004F290(a);
-            }
+            func_000124E0(a, matC, **(int **)(b + 0x2c), 15.0f);
+        }
+        if (!anim_is_playing(a + 0x64)) {
+            I32(b, 0x98) = 3;
+            func_0004F290(a);
         }
         break;
     case 0x81:
@@ -229,28 +268,32 @@ void func_00051230(int p1, int p2)
     }
 
     if (doTail && I32(b, 0x28) && !U8(b, 0x171)) {
-        if (D_001D27B8 == F32(b, 0x178)) {
+        if (F32(b, 0x178) == 0.0f) {
             U8(b, 0x171) = 1;
             func_001156D0(I32(a, 0x98));
         } else {
             func_00110060(I32(a, 0x2c), matC);
             v = func_00012070(F32(b, 0x178), 0.0f);
             if (v > F32(b, 0x184))
-                F32(b, 0x178) += F32(b, 0x184);
+                F32(b, 0x178) = F32(b, 0x178) + F32(b, 0x184);
             else if (v < -F32(b, 0x184))
-                F32(b, 0x178) -= F32(b, 0x184);
+                F32(b, 0x178) = F32(b, 0x178) - F32(b, 0x184);
             else
                 F32(b, 0x178) = 0.0f;
             mesh = func_00115100(I32(a, 0x98), **(int **)(b + 0x28));
             func_0012F120(rot);
-            aa.angle = F32(b, 0x178);
-            aa.x = 0.0f;
-            aa.y = 1.0f;
-            aa.z = 0.0f;
-            pos.x = 0.0f;
-            pos.y = 0.0f;
-            pos.z = 0.0f;
-            func_00068DA0(rot, &aa, &pos);
+            {
+                AxisAngle aa;
+                Vec3 pos;
+                aa.angle = F32(b, 0x178);
+                aa.x = 0.0f;
+                aa.y = 1.0f;
+                aa.z = 0.0f;
+                pos.x = 0.0f;
+                pos.y = 0.0f;
+                pos.z = 0.0f;
+                func_00068DA0(rot, &aa, &pos);
+            }
             func_00116800(D_00307D04);
             func_001155F0(I32(a, 0x98), mesh, rot);
             func_00116820();
@@ -277,9 +320,9 @@ void func_00051230(int p1, int p2)
         t = object_get_property(a, D_001D28FC, 2);
         if (t) {
             float dt = func_00011D40(a);
-            if (*t > D_001D288C && dt > D_001D280C) {
+            if (*t > -0.5f && dt > 0.000001f) {
                 *t -= dt;
-                if (*t < D_001D314C) {
+                if (*t < 0.01f) {
                     func_00028B40(a);
                     I32(b, 0x98) = 0x81;
                     func_000120B0(a + 0x150, -1.0f, 0, 0);
