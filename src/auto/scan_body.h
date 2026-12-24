@@ -206,10 +206,17 @@
     E1(pB) = mid.y;
     E2(pB) = mid.z + 50.0f;
     _func_0012F7A0(P(pB), a);
+#if K & 2048
+    best = 150.0f;
+    bestA = 0;
+    bestB = 0;
+    found = false;
+#else
     found = false;
     best = 150.0f;
     bestA = 0;
     bestB = 0;
+#endif
     for (i = 0; i != edgeCount; i++) {
         VEC2 q1 DIM2;
         VEC2 q2 DIM2;
