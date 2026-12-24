@@ -318,6 +318,7 @@ void func_00146A8B(unsigned short *px, const unsigned short *py)
   int func_00146348(unsigned int, unsigned int, unsigned int *);
   void func_001463C7(void *);
   void func_001463F5(void *);
+  extern int _D_0000FFFF;
   int i;
   int j;
   int poffs, qoffs, roffs;
@@ -328,11 +329,9 @@ void func_00146A8B(unsigned short *px, const unsigned short *py)
   *(unsigned int *)&man[0] = 0;
   *(unsigned int *)&man[4] = 0;
   *(unsigned int *)&man[8] = 0;
-  xe = px[5];
-  ye = py[5];
-  sign = (ye ^ xe) & 0x8000;
-  ye &= 0x7fff;
-  xe &= 0x7fff;
+  sign = (py[5] ^ px[5]) & 0x8000;
+  xe = px[5] & 0x7fff;
+  ye = py[5] & 0x7fff;
   s = ye + xe;
   if (xe >= 0x7fff || ye >= 0x7fff || s > 0xbffd) goto overflow;
   if (s <= 0x3fbf) {
@@ -362,9 +361,10 @@ void func_00146A8B(unsigned short *px, const unsigned short *py)
     poffs = i << 1;
     qoffs = 8;
     for (j = 5 - i; j > 0; j--) {
-      if (func_00146348(*(unsigned int *)&man[roffs],
-                        (unsigned int)*(const unsigned short *)((const char *)py + qoffs) * (unsigned int)*(unsigned short *)((char *)px + poffs),
-                        (unsigned int *)&man[roffs]))
+      unsigned int prod;
+      prod = *(const unsigned short *)((const char *)py + qoffs);
+      prod *= *(unsigned short *)((char *)px + poffs);
+      if (func_00146348(*(unsigned int *)&man[roffs], prod, (unsigned int *)&man[roffs]))
         (*(unsigned short *)&man[roffs + 4])++;
       poffs += 2;
       qoffs -= 2;
@@ -374,10 +374,10 @@ void func_00146A8B(unsigned short *px, const unsigned short *py)
   s += 0xc002;
   while ((short)s > 0 && !(man[11] & 0x80)) {
     func_001463C7(man);
-    s += 0xffff;
+    *(int *)&s += (int)&D_0000FFFF;
   }
   if ((short)s <= 0) {
-    s += 0xffff;
+    *(int *)&s += (int)&_D_0000FFFF;
     if ((short)s < 0) {
       int n = (unsigned short)-(short)s;
       s += n;
