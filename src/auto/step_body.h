@@ -17,6 +17,15 @@
   float func_0012E9D0(...);
   int func_0012E6D0(...);
   struct V { float x, y, z; };
+  struct Mtx {
+    int m[12]; int at[4];
+    __forceinline void copy(const int *o, int *pos) {
+      m[0] = o[0]; m[1] = o[1]; m[2] = o[2]; m[3] = o[3];
+      m[4] = o[4]; m[5] = o[5]; m[6] = o[6]; m[7] = o[7];
+      m[8] = o[8]; m[9] = o[9]; m[10] = o[10]; m[11] = o[11];
+      pos[0] = o[12]; at[1] = o[13]; at[2] = o[14]; at[3] = o[15];
+    }
+  };
   struct Entry { int a; int b; int obj; };
   struct List { Entry e[201]; int count; };
   struct Params {
