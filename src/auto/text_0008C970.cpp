@@ -25,7 +25,7 @@ static __forceinline void TrailVertex(const TrailVec &pos, int color, float u, f
   _func_00137A60(color);
   _func_00137A90(u, v);
 }
-static __forceinline void TrailPoint(float x, float y, float z, int color, float u, float v)
+static __forceinline void TrailPoint(float x, float y, float z, const TrailNode *n, float u, float v)
 {
   TrailVec p;
   p.x = x;
@@ -33,7 +33,7 @@ static __forceinline void TrailPoint(float x, float y, float z, int color, float
   p.z = z;
   _func_00137A20();
   *(TrailVec *)&_D_00332738 = p;
-  _func_00137A60(color);
+  _func_00137A60(n->color);
   _func_00137A90(u, v);
 }
 #define TRAIL_SUB(a, b) TrailMake((a).x - (b)->x, (a).y - (b)->y, (a).z - (b)->z)
