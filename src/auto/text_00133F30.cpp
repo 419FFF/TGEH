@@ -166,7 +166,7 @@ void _func_00088F10(int idx, int value);
       func_00133F30_SetState(1, 0, 4);
       break;
           case 10:
-        if ((SKIP >> 12) == 14) break;
+        if ((SKIP >> 12) == 14 || (SKIP >> 12) >= 31) break;
         if ((SKIP >> 12) != 26) stages = 2;
       if ((SKIP >> 12) != 27) _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
       if ((SKIP >> 12) != 28) _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
