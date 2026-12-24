@@ -4,7 +4,8 @@
   ],
   "src/auto/text_00011190.cpp": [
     "/Ob1",
-    "-/arch:SSE"
+    "-/arch:SSE",
+    "/arch:SSE"
   ],
   "src/auto/text_00011CB0.cpp": [
     "/Ob1"
@@ -26,6 +27,9 @@
   ],
   "src/auto/text_00015F30.cpp": [
     "/Oy-"
+  ],
+  "src/auto/text_00016B70.cpp": [
+    "/QIfist"
   ],
   "src/auto/text_00018200.cpp": [
     "/Oy-",
@@ -309,9 +313,9 @@
   ],
   "src/auto/text_0006B690.cpp": [
     "/Oy-",
+    "/Od",
     "/GS",
-    "-/arch:SSE",
-    "/O2"
+    "-/arch:SSE"
   ],
   "src/auto/text_0006C850.cpp": [
     "/Oy-",
@@ -545,6 +549,9 @@
   ],
   "src/auto/text_000C4AC0.cpp": [
     "/Oy-",
+    "-/arch:SSE"
+  ],
+  "src/auto/text_000C5630.cpp": [
     "-/arch:SSE"
   ],
   "src/auto/text_000C65F0.cpp": [
