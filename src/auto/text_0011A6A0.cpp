@@ -77,16 +77,6 @@ static __forceinline Entry_11AA30 *entry_at_11AA30(char *entries, unsigned int i
     return (Entry_11AA30 *)entries + n - 1;
 }
 
-static __forceinline Entry_11AA30 *last_entry_11AA30(Entry_11AA30 *entries, unsigned int n)
-{
-    return &entries[n - 1];
-}
-
-static __forceinline int tex_11AA30(Info_11AA30 *info, unsigned int i)
-{
-    return info->tex[i];
-}
-
 bool func_0011A930(char *obj, float *pos, unsigned int n, unsigned int *counts, float *pts)
 {
     void func_001151F0(int, int, float *);
@@ -124,7 +114,7 @@ bool func_0011A930(char *obj, float *pos, unsigned int n, unsigned int *counts, 
     return true;
 }
 
-void func_0011AA30(char *obj, int view, char pass)
+void func_0011AA30(int param_1, undefined4 param_2, char param_3)
 {
     extern char D_003268D5;
     extern int D_0032924C, D_00326890, D_00331B18;
@@ -145,6 +135,7 @@ void func_0011AA30(char *obj, int view, char pass)
     void func_0011A7A0(int);
     void func_00133860(int, int);
     void func_0011A8B0(char *, int, Frame_11AA30 *, int);
+    char *obj = (char *)param_1;
     State_11AA30 *state;
     unsigned int i, j, end;
     int handle;
@@ -156,9 +147,9 @@ void func_0011AA30(char *obj, int view, char pass)
         return;
     if (state->flags & 4)
         goto done;
-    if (!pass) {
+    if (!param_3) {
         D_0032924C++;
-        *(unsigned short *)(obj + 0xfe) = func_0011F980(obj, view, *(int *)(obj + 0x124), obj + 0x100);
+        *(unsigned short *)(obj + 0xfe) = func_0011F980(obj, param_2, *(int *)(obj + 0x124), obj + 0x100);
         if (*(unsigned int *)(obj + 0x128)) {
             unsigned int n = 0, k;
             for (k = 0; k < *(unsigned int *)(obj + 0x128); k++) {
@@ -166,25 +157,25 @@ void func_0011AA30(char *obj, int view, char pass)
                     n++;
             }
             if (n)
-                func_0011FF70(obj, view);
+                func_0011FF70(obj, param_2);
             if (n != *(unsigned int *)(obj + 0x128))
                 goto draw;
             goto done;
         }
         if (state->first != state->last)
-            func_0011FF70(obj, view);
+            func_0011FF70(obj, param_2);
         if (state->last == 0) {
             (*(Res_11AA30 **)(obj + 0xe0))->refs--;
             return;
         }
     }
 draw:
-    func_001364D0(view);
+    func_001364D0(param_2);
     *(unsigned short *)(obj + 0xfc) = 0;
     if (*(int *)(obj + 0xec))
-        func_00115E70(*(int *)(obj + 0xec), obj, view);
+        func_00115E70(*(int *)(obj + 0xec), obj, param_2);
     func_0011FCC0(obj + 0x100, *(unsigned short *)(obj + 0xfe));
-    if (!pass) {
+    if (!param_3) {
         i = 0;
         end = state->last;
     } else if (*(unsigned int *)(obj + 0x128) != 0) {
@@ -199,9 +190,9 @@ draw:
         __declspec(align(16)) float v[4];
         func_001151F0(*(int *)(obj + 0xe4), 0, m);
         func_0012F730(v, obj, m);
-        handle = func_00136F80(v, *(int *)(obj + 0xd8), view);
+        handle = func_00136F80(v, *(int *)(obj + 0xd8), param_2);
     } else {
-        handle = func_00136F80(obj, *(int *)(obj + 0xd8), view);
+        handle = func_00136F80(obj, *(int *)(obj + 0xd8), param_2);
     }
     func_00132D50(*(int *)(obj + 0xe4), *(int *)(obj + 0xe8));
     for (; i < end; i++) {
@@ -212,11 +203,11 @@ draw:
             if (i < count)
                 entry = *(Entry_11AA30 **)(obj + 0x12c) + i;
             else
-                entry = *(Entry_11AA30 **)(obj + 0x12c) + count - 1;
+                entry = *(Entry_11AA30 **)(obj + 0x12c) + (count - 1);
             if (!entry->active) {
-                if (pass)
+                if (param_3)
                     continue;
-            } else if (!pass) {
+            } else if (!param_3) {
                 continue;
             }
         }
@@ -224,7 +215,7 @@ draw:
         if (!entry && frame->entries) {
             unsigned int f = *(unsigned short *)(obj + 0xfc);
             if (f >= frame->count)
-                entry = (Entry_11AA30 *)frame->entries + frame->count - 1;
+                entry = (Entry_11AA30 *)frame->entries + (frame->count - 1);
             else
                 entry = (Entry_11AA30 *)frame->entries + f;
         }
@@ -247,14 +238,14 @@ draw:
             }
         } else {
             D_00331B18 = i;
-            func_00115E70(*(int *)(obj + 0xf0), obj, view);
+            func_00115E70(*(int *)(obj + 0xf0), obj, param_2);
         }
         if (frame->info->tex[0] == D_00326890 || frame->info->tex[1] == D_00326890)
             func_0011A7A0((int)obj);
         for (j = 0; j < D_001E7D24; j++)
             func_00133860(frame->unk2c, handle);
         if (frame->info->tex[0] == D_00326890)
-            func_0011A8B0(obj, view, frame, handle);
+            func_0011A8B0(obj, param_2, frame, handle);
     }
     func_00132D50(0, 0);
 done:
