@@ -39,8 +39,9 @@ __declspec(align(16)) struct JumpQuery {
     JumpSurface surface;            /* 0xa8 */
     int unkE8;
     JumpHit *hit;                   /* 0xec */
-    int unkF0[0x12];
-    int ropeId;                     /* 0x138 */
+    int unkF0[0x11];
+    int grab;                       /* 0x134 */
+    int grabNode;                   /* 0x138 */
     int unk13C;
     int unk140;
     int unk144;
