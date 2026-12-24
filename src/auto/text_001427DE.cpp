@@ -6,6 +6,10 @@ struct FpuG_00142E65 { unsigned f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1; };
 extern "C" unsigned long __readfsdword(unsigned long);
 extern "C" unsigned char __readfsbyte(unsigned long);
 #pragma intrinsic(__readfsdword, __readfsbyte)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+static __forceinline unsigned char current_irql(void) { unsigned long v = __readfsbyte(0x24); _ReadWriteBarrier(); return (unsigned char)v; }
+static __forceinline unsigned long current_thread(void) { unsigned long v = __readfsdword(0x28); _ReadWriteBarrier(); return v; }
 extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall KeBugCheck(unsigned long);
 namespace kb { extern "C" __declspec(dllimport) void __stdcall KeBugCheck(unsigned long); }
 extern int D_003252D4;
