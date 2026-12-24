@@ -1,7 +1,10 @@
 /* 4 functions from 0x00015F30 to 0x00016B6B, found by Ghidra. */
 #include "common.h"
 
-struct MoverVec { float x, y, z; };
+struct MoverVec {
+  float x, y, z;
+  void Set(float newX, float newY, float newZ) { x = newX; y = newY; z = newZ; }
+};
 
 struct Mover {
     float *anim0;
@@ -97,20 +100,20 @@ void func_00015F30(char *a)
   manual = 0;
   switch (s->state) {
   case 0: {
-    MoverVec v;
+    float v[4];
     MoverVec w;
     anim = object_get_property(a, D_001D2968, 0);
     anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
     s->state = 1;
     func_00110060(*(int *)(a + 0x2c), m);
-    v.x = *(float *)(a + 0xe8);
-    v.y = 0.0f;
-    v.z = *(float *)(a + 0xf0);
-    func_0012F7A0(&v.x, m);
-    *(MoverVec *)s->pos = v;
+    v[0] = *(float *)(a + 0xe8);
+    v[2] = *(float *)(a + 0xf0);
+    v[1] = 0.0f;
+    func_0012F7A0(v, m);
+    s->position = *(MoverVec *)v;
     w.x = m[8];
-    w.y = 0.0f;
     w.z = m[10];
+    w.y = 0.0f;
     func_0012EA60(&w.x);
     s->dist = func_00047510(w.x, w.z);
     target = s->pos[1];
@@ -129,7 +132,7 @@ void func_00015F30(char *a)
     s->state = 3;
     break;
   case 3: {
-    MoverVec v;
+    float v[4];
     MoverVec w;
     if (anim_is_playing(a + 0x64))
       break;
@@ -141,24 +144,25 @@ void func_00015F30(char *a)
     func_001105E0(*(int *)(a + 0x2c), m, 0);
     func_00110000(*(int *)(a + 0x2c));
     s->state = 4;
-    v.x = *(float *)(a + 0xe8);
-    v.y = 0.0f;
-    v.z = *(float *)(a + 0xf0);
-    func_0012F7A0(&v.x, m);
-    *(MoverVec *)s->pos = v;
+    v[0] = *(float *)(a + 0xe8);
+    v[2] = *(float *)(a + 0xf0);
+    v[1] = 0.0f;
+    func_0012F7A0(v, m);
+    s->position = *(MoverVec *)v;
   }
   case 4:
     s->state = 5;
     func_00047DA0(s->unk40, s->list, s->speed * 0.5f, -2, *s->speedB, s->pos);
   case 5:
     if (enemy_sense_player(a, s->unk14, 0, 0, 2, 0) & 3) {
-      func_00045CC0(s->path, s->pos);
-      func_00045D00(s->path, s->pos);
+      float *pos = s->pos;
+      func_00045CC0(s->path, pos);
+      func_00045D00(s->path, pos);
       func_00045C20(s->path, 1, 0);
       if (*s->path) {
-        s->saved[0] = s->pos[0];
-        s->saved[1] = s->pos[1];
-        s->saved[2] = s->pos[2];
+        s->saved[0] = pos[0];
+        s->saved[1] = pos[1];
+        s->saved[2] = pos[2];
         if (func_000463C0(s->path, cam, s->radius) == 0) {
           func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
           anim = s->anim1;
@@ -285,8 +289,8 @@ void func_00015F30(char *a)
     break;
   }
   here.x = *(float *)(a + 0xe8);
-  here.y = 0.0f;
   here.z = *(float *)(a + 0xf0);
+  here.y = 0.0f;
   func_000475E0(out, &here.x, s->pos, s->dist, 0);
   step = D_001E461C * step;
   if (manual) {
