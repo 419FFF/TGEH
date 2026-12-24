@@ -121,20 +121,21 @@ int _func_00142A1D(void)
   extern int D_002E9360;
   extern int D_0037BA14;
   extern int D_0037BA1C;
+  extern char _tls_data_offset[];
   int func_001455E1(...);
   int func_0010BA93(...);
   void __stdcall func_0010B908(void *, int);
-  struct ThreadSlots { int unk0[3]; int *data; };
+  int *new_var;
   if (func_0014356D() == 0)
   {
     func_001435B6();
     return 0;
   }
   int *p = (int *) func_001455E1(1, 0x88);
-  int index = D_003252D4;
-  ThreadSlots **slots = (ThreadSlots **) __readfsdword(4);
-  int *slot = &index;
-  slots[*slot]->data = p;
+  int i = D_003252D4;
+  int *t = (int *) __readfsdword(4);
+  new_var = &i;
+  *((int *) ((char *) t[*new_var] + (int) _tls_data_offset)) = (int) p;
   if (p == 0)
   {
     p[0x15] = (int) (&D_002E9360);
