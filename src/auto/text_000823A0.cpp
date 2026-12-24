@@ -3,6 +3,7 @@
 #include "ghidra.h"
 extern float D_001D290C,D_001D2BF4,D_001D27AC,D_001D29D8,D_001D2C00,D_001D31C8,D_001D2B64;
 static int D_002FBB18;
+static int D_002FBB08;
 
 extern "C" void *memset(void *, int, unsigned int);
 extern "C" char *strcpy(char *, const char *);
