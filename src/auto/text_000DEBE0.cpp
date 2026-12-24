@@ -508,6 +508,8 @@ extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA
   func_000DF3F0();
 
 #define turn_from(n) TURN##n
+#undef show_water
+#define show_water(n, on) SHOW(n, on)
 #pragma optimize("y", on)
 /* old
 {
