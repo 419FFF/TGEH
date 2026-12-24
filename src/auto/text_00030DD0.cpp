@@ -200,6 +200,14 @@ static __forceinline void jump_copy(JumpVec *to, const JumpVec *from) { to->x = 
 static __forceinline void jump_set(JumpVec *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 static __forceinline void jump_copy_surface(JumpSurface *to, const JumpSurface *from) { *to = *from; }
 static __forceinline void jump_set_state(int *state, int value) { *state = value; }
+static __forceinline JumpVec jump_size(const JumpVec *size) { return *size; }
+static __forceinline float jump_begin_pound(int anim)
+{
+    extern char D_001E3A88;
+    float func_000A1EE0(int);
+    D_001E3A88 = 0;
+    return func_000A1EE0(anim);
+}
 
 /* func_0002E000's body: starts the move from start to end. */
 static __forceinline void jump_blend(JumpState *self, JumpVec *start, JumpVec *end, float length, char loop)
@@ -239,8 +247,8 @@ static __declspec(noinline) void func_000459C0(float (*tri)[4], float *normal)
 #pragma optimize("y", on)
 void _func_00030F10(JumpObject *object, JumpState *self)
 {
-#define K 541
-#include "jump_body.h"
+#define K 4
+#include "jump_state.h"
 }
 #pragma optimize("y", off)
 #pragma optimize("", on)
