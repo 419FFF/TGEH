@@ -143,12 +143,11 @@ int _func_001403F4(int *p, int width, int prec, int mode)
 {
     extern int _func_00144EDD(int, int, int *, char *);
     extern int _func_00144DA4(int, int, int *);
-    extern int _func_0014034B(int, int, int, int);
     char temp[24];
     int f[4];
     _func_00144EDD(p[0], p[1], f, temp);
     _func_00144DA4((prec > 0) + (f[0] == 0x2d) + width, prec + 1, f);
-    _func_0014034B(width, prec, mode, 0);
+    _func_0014034B((STRFLT_0014054B *)f, (char *)width, prec, mode, 0);
     return width;
 }
 
