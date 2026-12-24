@@ -138,7 +138,8 @@ int __stdcall func_00147306(int value) { if (value <= 9) { value += 0x30; } else
 #pragma optimize("", on)
 __int64 __stdcall func_0013EEB0(__int64, __int64);
 __int64 __stdcall func_00148B50(__int64, __int64);
-extern "C" char D_00010000, D_0000FFFF;
+extern "C" void D_00010000(void);
+extern "C" void D_0000FFFF(void);
 #pragma optimize("s", on)
 void __stdcall func_0014731A(unsigned short* text, char* out, int unused)
 {
