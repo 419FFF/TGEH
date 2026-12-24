@@ -473,8 +473,8 @@
                 D_002EDC00 = 0;
             }
         }
-        JumpVec start;
-        JumpVec end = ((JumpNode *)func_0009CC90(object, D_001D2B50))->size;
+        JumpVec start, end;
+        BOX(end);
         start.x = end.x * 0.4f;
         start.y = end.y;
         start.z = end.z * 0.4f;
