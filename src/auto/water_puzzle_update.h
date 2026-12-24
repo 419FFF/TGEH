@@ -1,4 +1,16 @@
 /* The body of func_000DF450 while it is worked on (K picks variants to measure). */
+#if K & 262144
+#undef LIGHT
+#define LIGHT(f, m, o) \
+  do { \
+    f = (o); \
+    func_00110330(m, f); \
+  } while (0)
+#endif
+#if K & 524288
+#undef LIGHT
+#define LIGHT(f, m, o) func_00110330(m, f = (o))
+#endif
 #if K & 4096
 #undef FADE_DOOR
 #define FADE_DOOR(door, sb, lb, sc, lc, flag) \
