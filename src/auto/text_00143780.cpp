@@ -202,8 +202,8 @@ int _func_00143A55(void* stream, const unsigned char* format, char* arglist)
     char widechar;
     char fl_wchar_arg;
     char match;
-    char *table = 0;
-    int malloc_flag = 0;
+    char *table;
+    int malloc_flag;
     unsigned char rngch, last, prevchar;
     char wctemp[2];
     char *argsave;
