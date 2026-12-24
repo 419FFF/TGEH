@@ -28,10 +28,10 @@ extern char D_0032F720, D_0032F728, D_0032F730;
 extern int D_0032F724, D_0032F72C, D_0032F710, D_00313B1C, D_0032F718, D_0032F71C, D_0032F714;
 extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
 
-__forceinline void BeginQuery(int maxHits)
+inline void BeginQuery()
 {
   D_0032F720 = 1;
-  D_0032F724 = maxHits;
+  D_0032F724 = 0;
   D_0032F728 = 0;
   D_0032F72C = 0;
   D_0032F730 = 0;
