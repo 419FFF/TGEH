@@ -228,6 +228,7 @@ void func_00017840(int p)
 float func_00131210(float);
 extern float _D_001D2BF4;
 extern float _D_001D27B8;
+#pragma optimize("p", on)
 static __declspec(noinline) void func_00017960(char *s, float a)
 {
   if (func_00131210(a) >= _D_001D2BF4) {
