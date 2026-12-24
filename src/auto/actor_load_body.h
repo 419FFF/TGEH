@@ -136,23 +136,29 @@
 #else
 #define FAIL return 0
 #endif
+#if V & 32768
+#define DONE goto created
+  char* none;
+#else
+#define DONE break
+#endif
   switch ((unsigned char)desc.type) {
   case 0: case 0x4f: case 0x60:
-    obj = func_0009DD00(&desc); break;
+    obj = func_0009DD00(&desc); DONE;
   case 9:
-    obj = func_0009DD90(&desc); break;
+    obj = func_0009DD90(&desc); DONE;
   case 6:
-    obj = func_0001CE80(&desc, a); break;
+    obj = func_0001CE80(&desc, a); DONE;
   case 0x18:
-    obj = func_0001D160(&desc); break;
+    obj = func_0001D160(&desc); DONE;
   case 8:
     obj = func_00101080(((CfgChild*)d)->str, &desc, a);
     if (obj == 0) FAIL;
-    break;
+    DONE;
   case 0x37:
     obj = func_001010A0(&desc, a);
     if (obj == 0) FAIL;
-    break;
+    DONE;
   case 0x5d:
     if (*((CfgChild*)d)->str != 0) {
       int t = func_000F91D0(((CfgChild*)d)->str);
