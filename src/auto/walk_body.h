@@ -300,9 +300,10 @@
             if (self->onGround && self->pushTime > 15) {
 #if !(K & 4)
                 WalkInput *inputs = D_00307D08->inputs;
-                float x = inputs[D_00313B34].value;
-                float z = inputs[D_00313AD0].value;
-                if (x == 0.0f && z == 0.0f && func_000302F0(object, self)) {
+                WalkVec input;
+                input.x = inputs[D_00313B34].value;
+                input.z = inputs[D_00313AD0].value;
+                if (input.x == 0.0f && input.z == 0.0f && func_000302F0(object, self)) {
 #else
                 start.x = VALUE(D_00313B34);
                 start.z = VALUE(D_00313AD0);
