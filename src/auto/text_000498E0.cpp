@@ -426,9 +426,10 @@ struct Patrol {
 
 /* The point of the patrol's line nearest to the player; returns its distance from the patrol's position. */
 struct PatrolVec { float x, y, z; };
-#define OUT_POINT(p) (p)
-static float func_0004A210(Patrol *s, float *out)
+#define OUT_POINT(p) (*(PatrolVec *)(p))
+static float func_0004A210(Patrol *s, PatrolVec &nearest)
 {
+    float *const out = &nearest.x;
     int obj = (int)s;
     struct V { float x, y, z, w; };
     struct V2 { float x, z; };
@@ -455,7 +456,7 @@ static float func_0004A210(Patrol *s, float *out)
 extern float D_001D27B0;
 static __declspec(noinline) bool func_0004A2A0(int actor, Patrol *s)
 {
-#define NEAREST struct E {}; struct V3 { float x, y, z; }; struct W : E, V3 {}; W pos; V3 *p = &pos; func_0004A210(s, &p->x); float d = ((float (*)(float *, V3 *))func_00049E40)(&s->start[0], p);
+#define NEAREST PatrolVec pos; func_0004A210(s, OUT_POINT(&pos.x)); float d = ((float (*)(float *, PatrolVec &))func_00049E40)(&s->start[0], pos);
 #include "patrol_start.h"
 }
 
