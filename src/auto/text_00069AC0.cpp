@@ -182,8 +182,10 @@ char _func_0006A1C0(int a, int b, float *c, int d, void (*cb)(int *)){
       cb((int *)info);
     }
     static __forceinline float length(float x, float z) {
-      float func_00131220(float);
-      return func_00131220(x * x + z * z);
+      float func_00131220(...);
+      float sq = x * x;
+      sq += z * z;
+      return func_00131220(*(int *)&sq);
     }
     static __forceinline void copy(V4 *d, const V3 *s) {
       d->x = s->x;
@@ -206,10 +208,10 @@ char _func_0006A1C0(int a, int b, float *c, int d, void (*cb)(int *)){
   Hit meshHit;
   Hit boxHit;
   Hit cylHit;
-  V4 center;
   V4 q;
+  V4 center;
   V2 diff;
-  V3 pos;
+  V4 pos;
   char found = 0;
   int i;
   Group *group = (Group *)d;
@@ -254,8 +256,8 @@ char _func_0006A1C0(int a, int b, float *c, int d, void (*cb)(int *)){
           float ly = func_00131210(q.y - pos.y);
           float ln = Calc::length(c[0], c[2]);
           float r = group->entries[i].item->size.x;
-          float dd = func_0012E910(&diff);
-          if (ly - c[1] - group->entries[i].item->size.y < D_001D27B8 && dd - ln - r < D_001D27B8) {
+          float dd = func_0012E910(&diff) - ln - r;
+          if (ly - c[1] - group->entries[i].item->size.y < D_001D27B8 && dd < D_001D27B8) {
             found = 1;
             if (cb) {
               Calc::report(cb, &cylHit, a, &group->entries[i]);
