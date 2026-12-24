@@ -1,4 +1,42 @@
 /* The body of func_000DF450 while it is worked on (K picks variants to measure). */
+#if K & 4096
+#undef FADE_DOOR
+#define FADE_DOOR(door, sb, lb, sc, lc, flag) \
+  do { \
+    if (door == 0) { \
+      FADE(sb, lb, flag); \
+      FADE(sc, lc, 0); \
+    } else if (door == 1) { \
+      FADE(sb, lb, 0); \
+      FADE(sc, lc, flag); \
+    } \
+  } while (0)
+#endif
+#if K & 8192
+#undef FADE
+#define FADE(state, level, on) \
+  do { \
+    if (on) { \
+      if (state == 0) { \
+        level = 0.0f; \
+        state = 1; \
+      } \
+    } else if (state == 2) { \
+      level = 0.5f; \
+      state = 3; \
+    } \
+  } while (0)
+#endif
+#if K & 16384
+#define ZARG D_001DBAB0
+#else
+#define ZARG 0
+#endif
+#if K & 32768
+#define ZERO1 D_001DBAB0
+#else
+#define ZERO1 0
+#endif
 #if K & 512
 #define DEC(x) x -= 1
 #else
