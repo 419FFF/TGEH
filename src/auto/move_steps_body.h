@@ -113,6 +113,9 @@
       func_0012F310(&inv, &mtx);
       for (i = 0; i < list->count; i++) {
         if (list->e[i].obj != 0) {
+#if VECS == 2
+          Vec4 opt;
+#endif
           opos.x = *(float *)(list->e[i].obj + 0x30);
           opos.y = *(float *)(list->e[i].obj + 0x34);
           opos.z = *(float *)(list->e[i].obj + 0x38);
