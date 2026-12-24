@@ -1,6 +1,10 @@
 /* 25 functions from 0x000EC2C0 to 0x000ECF11, found by Ghidra. */
 #include "common.h"
 #include <string.h>
+
+struct Line_000ECB90 { char name[0x20]; float start; float end; };
+struct Slot_000ECB90 { char pad[0x10]; short state; char pad2[6]; };
+struct Set_000ECB90 { char pad[0x10]; Slot_000ECB90 *slots; };
 #include "ghidra.h"
 
 void func_000EC2C0(char *p, int *src)
@@ -319,6 +323,8 @@ void func_000ECB70(unsigned int param_1)
 
 bool func_000ECB90(void)
 {
+  struct Line { char name[0x20]; float start; float end; };
+  struct Slot { char pad[0x10]; short state; char pad2[6]; };
   unsigned int func_0013B380(...);
   extern int D_00313B00, D_00313A74;
   extern unsigned int D_001E46B4;
@@ -327,89 +333,58 @@ bool func_000ECB90(void)
   void func_00120E70(float, float, float, float);
   void func_00120EA0(int, int, int, int);
   void func_00120ED0(int, int);
-  extern float D_003245A0, D_001D27B8;
-  extern unsigned int D_00324594, D_00324598;
+  extern float D_003245A0;
+  extern unsigned int D_00324594, D_00324598, D_001E599C;
   extern char *D_0032459C;
-  int get_localized_string(...);
+  void *func_000AFD10(...);
   char func_000AFE70(...);
-  extern int D_001DC8C8;
-  extern short D_001DC8CC;
-  extern unsigned int D_001E599C;
-  extern char D_001D29C7;
   void func_00105D10(...);
   void func_00105D40(float, int);
   int func_0009A1E0(...);
   int func_000B06B0(...);
   extern int D_00313AF8, D_00313A94;
-  unsigned int n;
   float t;
-  float *pf;
-  int p;
-  char *ps;
-  char *src;
-  char *dst;
-  char *e;
-  char c;
-  char buf[32];
-  long double v;
+  void *sound;
+  char name[32];
+  Slot *slots;
+  unsigned int i;
 
-  n = func_0013B380(D_00313B00);
-  t = (float)n / (float)D_001E46B4;
+  t = (float)func_0013B380(D_00313B00) / (float)D_001E46B4;
   func_00120E50(16.0f, 16.0f);
   func_00120E00(D_00313A74);
   func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
   func_00120EA0(0, 0, 0, 0);
   func_00120ED0(4, 5);
-  v = D_003245A0;
-  if (v < D_001D27B8) {
+  if (D_003245A0 < 0.0f)
     D_003245A0 = t;
-  }
-  t = t - D_003245A0;
-  pf = (float *)(D_0032459C + 0x48 + D_00324594 * 0x28);
-  v = *pf;
-  for (; v < t && D_00324594 < D_00324598; D_00324594++) {
-    v = pf[10];
-    pf += 10;
-  }
-  v = *(float *)(D_0032459C + 0x24 + D_00324594 * 0x28);
-  if (v <= t || D_00324598 <= D_00324594) {
-    ps = &D_001D29C7;
-  } else {
-    ps = (char *)get_localized_string(D_0032459C + D_00324594 * 0x28);
-    if (ps == 0 || func_000AFE70(D_0032459C + D_00324594 * 0x28) == 0) {
-      src = D_0032459C + D_00324594 * 0x28;
-      dst = buf;
-      do {
-        c = *src;
-        dst[src - buf] = c;
-        src++;
-      } while (c != 0);
-      e = buf - 1;
-      do {
-        e++;
-      } while (e[1] != 0);
-      *(int *)e = D_001DC8C8;
-      *(short *)(e + 4) = D_001DC8CC;
-      ps = (char *)get_localized_string(buf);
-      if (ps == 0 || func_000AFE70(buf) == 0) {
-        ps = &D_001D29C7;
-        goto L1;
-      }
+  t -= D_003245A0;
+  i = D_00324594;
+  while (((Line *)D_0032459C)[i + 1].start < t && i < D_00324598)
+    i++;
+  D_00324594 = i;
+  if (((Line *)D_0032459C)[D_00324594].end > t && D_00324594 < D_00324598) {
+    sound = func_000AFD10(((Line *)D_0032459C)[D_00324594].name);
+    if (sound == 0 || !func_000AFE70(((Line *)D_0032459C)[D_00324594].name)) {
+      strcpy(name, ((Line *)D_0032459C)[D_00324594].name);
+      strcat(name, "_XBOX");
+      sound = func_000AFD10(name);
+      if (sound == 0 || !func_000AFE70(name))
+        goto silent;
     }
-    if (D_001E599C == D_00324594) goto L2;
-    D_001E599C = D_00324594;
+    if (D_001E599C != D_00324594) {
+      D_001E599C = D_00324594;
+      func_00105D10(sound);
+    }
+  } else {
+  silent:
+    func_00105D10("");
   }
-L1:
-  func_00105D10(ps);
-L2:
   func_00105D40(t, 1);
   func_0009A1E0();
-  p = func_000B06B0();
-  if (*(short *)(*(int *)(p + 0x10) + 0x10 + D_00313AF8 * 0x18) == 0 &&
-      *(short *)(*(int *)(p + 0x10) + 0x10 + D_00313A94 * 0x18) == 0) {
-    return 0;
-  }
-  return 1;
+  slots = *(Slot **)(func_000B06B0() + 0x10);
+  if (slots[D_00313AF8].state == 0 && slots[D_00313A94].state == 0)
+    return false;
+  return true;
 }
 
 void _func_000ECDB0(int unused, char **arg)
