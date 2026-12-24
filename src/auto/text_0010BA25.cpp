@@ -28,24 +28,34 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 int __stdcall func_0010BA25(int a, int stack, int c, int d, unsigned int flags, int f)
 {
-    extern long (__stdcall *__imp__PsCreateSystemThreadEx)(int *, int, int, int, int, int, int, int, int, int);
-    extern int D_00010130;
-    extern int D_0037C07C;
-    void __stdcall func_0010AAD1(long);
-    struct Status {
-        long r;
-        __forceinline Status(long v) : r(v) {}
-        __forceinline unsigned long irql() { unsigned long v = __readfsbyte(0x24); _ReadWriteBarrier(); return v; }
-        __forceinline unsigned long thread() { unsigned long v = __readfsdword(0x28); _ReadWriteBarrier(); return v; }
-    };
-    int s = stack;
-
-    if (s == 0) s = *(volatile int *)&D_00010130;
-    Status st(__imp__PsCreateSystemThreadEx(&stack, 0, s, D_0037C07C, f, c, d, (flags >> 2) & ~0xfe, 0, 0x10b98d));
-    if (st.r >= 0 || (unsigned char)st.irql() >= 2 || *(int *)(st.thread() + 0x28) == 0)
-        return stack;
-    func_0010AAD1(st.r);
-    return 0;
+  extern long (__stdcall *__imp__PsCreateSystemThreadEx)(int *, int, int, int, int, int, int, int, int, int);
+  extern int D_00010130;
+  extern int D_0037C07C;
+  void __stdcall func_0010AAD1(long);
+  long r;
+  int s = stack;
+  if (s == 0)
+  {
+    s = *((volatile int *) (&D_00010130));
+  }
+  r = __imp__PsCreateSystemThreadEx(&stack, 0, s, D_0037C07C, f, c, d, (flags >> 2) & (~0xfe), 0, 0x10b98d);
+  D_00010130 = 0;
+  if (r < D_00010130)
+  {
+    unsigned long irql = __readfsbyte(0x24);
+    _ReadWriteBarrier();
+    if (((unsigned char) irql) < 2)
+    {
+      unsigned long thread = __readfsdword(0x28);
+      if ((*((int *) (thread + 0x28))) != 0)
+      {
+        func_0010AAD1(r);
+        _ReadWriteBarrier();
+        return 0;
+      }
+    }
+  }
+  return stack;
 }
 unsigned int func_0010BA93(void) { return *(unsigned int *)(__readfsdword(0x28) + 0x12c); }
 
@@ -384,8 +394,8 @@ int __stdcall func_0010C0F3(int hFile, int p2, unsigned int *p3, int p4) {
         total = p3[6] - 0x88;
         while (total != 0) {
             int st;
-            unsigned int max = 0x200;
-            if (total >= max) chunk = max; else chunk = total;
+            chunk = 0x200;
+            if (total < chunk) chunk = total;
             st = _imp__NtReadFile(hFile, 0, 0, 0, io, buf, chunk, 0);
             if (st < 0) { func_0010AAD1(st); return 0; }
             if (io[1] != chunk) { func_0010AAD1(0xc0000011); return 0; }
