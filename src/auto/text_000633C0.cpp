@@ -63,26 +63,24 @@ static __declspec(noinline) void _func_00063490(float *self, float *a)
   _func_000633C0(D_001D27B0 / (float)D_001E4618 * r, (int *)self);
 }
 
-#pragma optimize("p", on)
-static __declspec(noinline) void _func_00063530(int *obj, volatile float value)
+#pragma optimize("p", off)
+static __declspec(noinline) void _func_00063530(int *obj, float value)
 {
   int func_00135270(int);
   float func_00068BA0(int, float);
   void func_00068AC0(int, float, int *, int *);
   float func_0012EA60(int *);
-  int n = func_00135270(obj[0]);
-  if (value < 0.0f) {
+  struct Track { int anim; int pos[4]; int dir[4]; float frame; float time; };
+  Track *track = (Track *)obj;
+  int n = func_00135270(track->anim);
+  if (value < 0.0f)
     value = 0.0f;
-  } else {
-    float last = (float)(n - 1);
-    if (value > last)
-      value = last;
-  }
-  *(float *)&obj[10] = func_00068BA0(obj[0], *(float *)&obj[9] = value);
-  func_00068AC0(obj[0], *(float *)&obj[9], obj + 1, obj + 5);
-  func_0012EA60(obj + 5);
+  else if (value > (float)(n - 1))
+    value = (float)(n - 1);
+  track->time = func_00068BA0(track->anim, track->frame = value);
+  func_00068AC0(track->anim, track->frame, track->pos, track->dir);
+  func_0012EA60(track->dir);
 }
-#pragma optimize("", on)
 static __declspec(noinline) void _func_000635B0(int *p, int *out, float *v)
 {
   extern int g_player;
