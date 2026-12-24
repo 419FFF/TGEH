@@ -359,12 +359,10 @@ static __forceinline void func_0001BFD0_update(char *o)
       float center[4];
       float size[3];
       float playerSize[3];
-      float *node;
-      float *world;
+      float *world = func_0001BFD0_world(*(int *)(*(char **)(s + 0x25c) + 0x2c));
+      __declspec(align(16)) float m[16];
       __declspec(align(16)) float playerMatrix[16];
       __declspec(align(16)) float inverse[16];
-      func_001100A0(*(int *)(*(char **)(s + 0x25c) + 0x2c), &node);
-      world = node;
       size[0] = 30.0f;
       size[1] = 40.0f;
       size[2] = 60.0f;
