@@ -1,6 +1,7 @@
 /* 19 functions from 0x000D4920 to 0x000D58BA, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
 struct Vec_D54E0 { int x,y,z; };
 struct SceneObject { char pad00[0x2c]; int root; char pad30[0x10]; float pos[4]; };
 /* one of the two talking heads (pinky at D_0031B860, brain at D_0031B910) */
@@ -339,31 +340,40 @@ extern "C" void func_000D5750(char c)
 
 void func_000D5810(void)
 {
-  extern char D_0031E4E0;
+  extern signed char D_0031E4E0;
+  signed char *new_var;
   extern int D_00307D08;
   extern int D_00313AD0;
   extern int D_0031B9D0;
   extern char D_001DAE60;
   extern char D_001DAE54;
-  extern char D_0031BCA0[];
-  int sound_find(...);
-  int sound_play(...);
-  short d;
+  short new_var2;
+  extern signed char D_0031BCA0[];
+  int func_001031C0(...);
+  int func_00103990(...);
   int base;
-  char i;
-
-  if (D_0031E4E0 >= 3) return;
-  base = *(int *)(D_00307D08 + 0x10);
-  d = *(short *)(base + D_00313AD0 * 0x18 + 0x10);
+  short d;
+  if (D_0031E4E0 >= 3)
+  {
+    return;
+  }
+  new_var = &D_0031E4E0;
+  base = *((int *) (D_00307D08 + 0x10));
+  d = *((short *) ((base + (D_00313AD0 * 0x18)) + 0x10));
   if (d == 0)
-    d = *(short *)(base + 0x100) - *(short *)(base + 0x118);
+  {
+    new_var2 = base + (0x100 & 0xFFu);
+    d = (*((short *) new_var2)) - (*((short *) (base + 0x118)));
+  }
   if (d > 0)
-    sound_play(sound_find(D_0031B9D0, &D_001DAE60), 0);
+  {
+    func_00103990(func_001031C0(D_0031B9D0, &D_001DAE60), 0);
+  }
   if (d < 0)
-    sound_play(sound_find(D_0031B9D0, &D_001DAE54), 0);
-  i = D_0031E4E0;
-  d = (D_0031BCA0[i] + d + 10) % 10;
-  D_0031BCA0[i] = (char)d;
+  {
+    func_00103990(func_001031C0(D_0031B9D0, &D_001DAE54), 0);
+  }
+  D_0031BCA0[*new_var] = ((D_0031BCA0[*new_var] + d) + 10) % 10;
 }
 
 extern int D_0031B914;
