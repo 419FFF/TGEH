@@ -140,7 +140,11 @@
       box.y += func_00131210(v[1] * 0.5f);
       func_0012F310(inv, mtx);
       for (i = 0; i < list->count; i++) {
+#ifdef E_INDEX
+#define e (&list->e[i])
+#else
         Entry *e = &list->e[i];
+#endif
         int obj = e->obj;
         if (obj != 0) {
           int *src;
