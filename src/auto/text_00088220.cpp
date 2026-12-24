@@ -5,6 +5,7 @@ struct Copy100 { int x[25]; };
 
 int func_00088220(int param_1)
 {
+  struct F { float f; };
   extern undefined D_001D28A0;
   undefined4 func_000886A0(undefined4);
   int object_get_property(...);
@@ -27,16 +28,15 @@ int func_00088220(int param_1)
   extern undefined D_001D6CB8;
   int func_0007D750(...);
   extern undefined D_001D6C6C;
-  int func_0007DD80(...);
+  void func_0007DD80(int, F);
   int func_00093C50(...);
   extern undefined D_001D6CCC;
   int iVar1;
   undefined4 *puVar2;
   undefined4 uVar3;
-  undefined4 v;
   volatile undefined4 local_4;
   int flag;
-  
+
   iVar1 = func_000886A0(param_1);
   if (iVar1 == 0) {
     puVar2 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D28A0),0);
@@ -80,18 +80,18 @@ int func_00088220(int param_1)
     case 0x14:
       iVar1 = func_00083190(((undefined *)&D_001D6C74),param_1);
       break;
-    case 0x33:
+    case 0x33: {
+      F r;
       iVar1 = func_0007D750(*(undefined4 *)(param_1 + 0xc));
       puVar2 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D6C6C),0);
       if (puVar2 != (undefined4 *)0x0) {
-        v = *puVar2;
-        local_4 = v;
-        func_0007DD80(iVar1,v);
-        break;
+        r.f = *(float *)puVar2;
+      } else {
+        r.f = 100.0f;
       }
-      local_4 = 0x42c80000;
-      func_0007DD80(iVar1,local_4);
+      func_0007DD80(iVar1,r);
       break;
+    }
     }
   }
   return iVar1;
@@ -388,7 +388,7 @@ void _func_00088BB0(int *param_1, int param_2)
   extern float D_001D290C, D_001D6D20, D_001D2B60, D_001D4F8C, D_001D2BB4, D_001D27EC, D_001D2BF4, D_001D2868, D_001D4270, D_001D411C;
   int iVar4;
   unsigned int iVar5, uVar7;
-  float sc, local_8;
+  float local_8, sc;
 
   iVar4 = func_0011CD40(0x14, 0x3c, 1, 4, 1);
   iVar5 = 0;
@@ -397,10 +397,10 @@ void _func_00088BB0(int *param_1, int param_2)
   do {
     func_00131270((float)iVar5 * D_001D6D20, &sc, &local_8);
     uVar7 += 12;
-    *(float *)(*(int *)(*param_1 + 4) + uVar7 - 12) = D_001D2B60 * sc;
+    *(float *)(*(int *)(*param_1 + 4) + uVar7 - 12) = sc * D_001D2B60;
     *(int *)(*(int *)(*param_1 + 4) + uVar7 - 8) = 0;
     iVar5++;
-    *(float *)(*(int *)(*param_1 + 4) + uVar7 - 4) = D_001D2B60 * local_8;
+    *(float *)(*(int *)(*param_1 + 4) + uVar7 - 4) = local_8 * D_001D2B60;
   } while (uVar7 < 0xf0);
   iVar5 = 0; uVar7 = 0;
   do {
