@@ -190,7 +190,7 @@ int _func_00143A55(void* stream, const unsigned char* format, char* arglist)
     int i64; unsigned char rngch, last;
     char *scanptr; char wctemp[2]; unsigned short wch;
 #define ISX(c,m) (_D_002E8EE0 > 1 ? _func_0014167E(c,m) : (_D_002E8ED8[c] & (m)))
-#define INC() (++charcount, func_00143A3F(0, stream))
+#define INC() (++charcount, READ_CHAR(stream))
 #define UNINC(c) do { --charcount; if ((c) != -1) _func_001462CB(c, stream); } while (0)
     while (*format) {
         if (ISX(*format, 8)) {
