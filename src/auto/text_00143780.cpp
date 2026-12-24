@@ -168,9 +168,9 @@ static __declspec(noinline) int func_00143A0D(int value) {
 }
 
 extern int func_001461EA(void *);
-#define READ_CHAR(s) func_00143A3F(0, (unsigned int **)(s))
+#define READ_CHAR(s) func_00143A3F((unsigned int **)(s))
 #pragma optimize("sy", on)
-unsigned int __fastcall func_00143A3F(void *unused, unsigned int **p) { if (--((int*)p)[1] >= 0) { unsigned char *c = (unsigned char*)p[0]; unsigned int r = *c; p[0] = (unsigned int*)(c + 1); return r; } return func_001461EA(p); }
+static __declspec(noinline) unsigned int func_00143A3F(unsigned int **p) { if (--((int*)p)[1] >= 0) { unsigned char *c = (unsigned char*)p[0]; unsigned int r = *c; p[0] = (unsigned int*)(c + 1); return r; } return func_001461EA(p); }
 #pragma optimize("s", on)
 int _func_00143A55(void* stream, const unsigned char* format, char* arglist)
 {
