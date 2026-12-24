@@ -25,6 +25,17 @@ static __forceinline void TrailVertex(const TrailVec &pos, int color, float u, f
   _func_00137A60(color);
   _func_00137A90(u, v);
 }
+static __forceinline void TrailPoint(float x, float y, float z, int color, float u, float v)
+{
+  TrailVec p;
+  p.x = x;
+  p.y = y;
+  p.z = z;
+  _func_00137A20();
+  *(TrailVec *)&_D_00332738 = p;
+  _func_00137A60(color);
+  _func_00137A90(u, v);
+}
 #define TRAIL_SUB(a, b) TrailMake((a).x - (b)->x, (a).y - (b)->y, (a).z - (b)->z)
 #define TRAIL_ADD(a, b) TrailMake((a).x + (b)->x, (a).y + (b)->y, (a).z + (b)->z)
 
@@ -83,7 +94,7 @@ static __declspec(noinline) void _func_0008C970(void *self, TrailVec *side, floa
 }
 static __declspec(noinline) void _func_0008D130(int unaff_EBX)
 {
-  struct Vec { float x, y, z; };
+  struct Vec { float x, y, z; static __forceinline void Copy(Vec *d, const Vec *s) { float y = s->y, z = s->z; *(int *)&d->x = *(const int *)&s->x; d->y = y; d->z = z; } };
   struct Vec4 { float x, y, z, w; };
   struct Part { short unk0; short life; signed char type; char unk5[3]; Vec pos; char unk14[0xc]; struct Part *node; Part *next; };
   struct Emitter { short unk0; short count; float width; char unk8[0xc]; float threshold; char unk18[4]; Part *parts; unsigned char color; char unk21[3]; unsigned char mode; char unk25[3]; int *obj; };
@@ -97,7 +108,7 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
   void func_0012F610(Vec *, float *);
   void func_0012ECA0(Vec *, float);
   Emitter *self = (Emitter *)unaff_EBX;
-  float inv = 0.0f;
+  float inv;
   int i;
 
   self->obj[12] = self->color;
@@ -112,12 +123,12 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
         inv = _D_001D27B0 / (float)life;
       Vec4 a, b;
       Vec v;
-      *(Vec *)&a = p->pos;
+      Vec::Copy((Vec *)&a, &p->pos);
       float width = self->width;
       if (next)
-        *(Vec *)&b = next->pos;
+        Vec::Copy((Vec *)&b, &next->pos);
       else
-        *(Vec *)&b = p->node->pos;
+        Vec::Copy((Vec *)&b, &p->node->pos);
       switch (p->type) {
       case 2:
         v.x = 0.0f;
