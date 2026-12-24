@@ -133,7 +133,8 @@ void func_000BA3A0(int index)
     }
     D_00314338.karts[index].maxSpeed = D_00314338.karts[index].baseSpeed;
     if (index > 0) {
-        D_00314338.karts[index].maxSpeed += (D_00314338.dist[0] - D_00314338.dist[0] / 70.0f * 4.0f + 3.0f
+        float place = D_00314338.dist[0] / 70.0f;
+        D_00314338.karts[index].maxSpeed += (D_00314338.dist[0] - place * 4.0f + 3.0f
             - D_00314338.dist[index]) * 50.0f;
         if (D_00314338.karts[index].maxSpeed < 1000.0f) {
             D_00314338.karts[index].maxSpeed = 1000.0f;
