@@ -210,6 +210,20 @@
 #else
     Copy3(origin, &basis[12]);
 #endif
+#elif MOVE == 17
+    origin[0] = basis[12] + basis[8] * D_001E4634;
+    origin[1] = basis[13] + basis[9] * D_001E4634;
+    basis[14] += basis[10] * D_001E4634;
+    *(int *)&origin[2] = *(int *)&basis[14];
+#elif MOVE == 18
+    {
+        float x = basis[12] + basis[8] * D_001E4634;
+        float y = basis[13] + basis[9] * D_001E4634;
+        basis[14] += basis[10] * D_001E4634;
+        *(int *)&origin[2] = *(int *)&basis[14];
+        origin[0] = x;
+        origin[1] = y;
+    }
 #elif MOVE == 14
     AddScaled(&basis[12], &basis[8], D_001E4634);
     origin[0] = basis[12];
