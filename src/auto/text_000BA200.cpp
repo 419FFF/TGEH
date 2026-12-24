@@ -98,111 +98,124 @@ struct RaceBA3A0 {
     float boostTimer;           // 0x820
 };
 
+inline float Lerp000BA3A0(float from, float to, float t)
+{
+    return from + (to - from) * t;
+}
+
 #pragma optimize("y", on)
 void func_000BA3A0(int index)
 {
-    extern unsigned int D_00314368, D_00314360, D_00314364;
-    extern int D_00314B34, D_00314B54;
-    extern float D_00314B58;
-    extern volatile float D_00314338[];
-    extern unsigned char D_00314418, D_00314480, D_003144C0;
-    extern unsigned char D_0031453D, D_00314540, D_0031453F, D_0031436C;
-    extern float D_003143C0, D_003143BC, D_00314370, D_003143A8, D_003143B0, D_003143B4, D_003143B8;
-    extern float D_001D27B8, D_001D3418, D_001D919C, D_001D2A2C, D_001D2808, D_001D35F8, D_001D27F8;
-    extern float D_001D37AC, D_001D3340, D_001E461C, D_001D2888, D_001D341C, D_001D9198, D_001D27B0;
-    extern char D_001D91A0, D_001D7034;
-    int func_00103210(char*);
+    extern RaceBA3A0 D_00314338;
+    extern float D_001E461C;
+    int func_00103210(const char*);
     void func_00103990(int, int);
-    void func_00091510(char*, int, void*, int, int);
-    void func_0012F0F0(float*);
-    void func_0012FCF0(float*, float);
-    void func_0012F5B0(float*, const float*, const float*);
+    void func_00091510(const char*, void*, void*, int, int);
+    void func_0012F0F0(MtxBA3A0*);
+    void func_0012FCF0(MtxBA3A0*, float);
+    void func_0012F5B0(Vec3BA3A0*, Vec3BA3A0*, MtxBA3A0*);
     float func_00131230(float);
     float func_00131250(float);
-    float func_0012E8C0(const float*, const float*);
-    float func_0012E940(const float*);
-    __m128 alignment = _mm_setzero_ps();
-    int offset = index * 0x1f0;
+    float func_0012E8C0(Vec3BA3A0*, Vec3BA3A0*);
+    float func_0012E940(Vec3BA3A0*);
     float damp;
-    float localVelocity[3], normalized[3], forward[3], matrix[16];
+    Vec3BA3A0 v;
+    Vec3BA3A0 dir;
+    Vec3BA3A0 forward;
+    MtxBA3A0 m;
 
-    if (*(int*)((char*)&D_00314368 + offset) && D_00314B34) {
-        --D_00314B34;
-        *(int*)&D_00314B58 = 0x40200000;
-        func_00103990(func_00103210(&D_001D91A0), 0);
-        func_00091510(&D_001D7034, *(int*)(&D_00314418 + offset), &D_00314480 + offset, 1, 1);
-        func_00091510(&D_001D7034, *(int*)(&D_00314418 + offset), &D_003144C0 + offset, 1, 1);
+    if (D_00314338.karts[index].boost && D_00314338.boosts) {
+        D_00314338.boosts--;
+        D_00314338.boostTimer = 2.5f;
+        func_00103990(func_00103210("Hippodrome.SFX_Boost"), 0);
+        func_00091510("AxleSparks", D_00314338.karts[index].model, &D_00314338.karts[index].leftAxle, 1, 1);
+        func_00091510("AxleSparks", D_00314338.karts[index].model, &D_00314338.karts[index].rightAxle, 1, 1);
     }
-    double base = *(float*)((char*)&D_003143C0 + offset);
-    *(float*)((char*)&D_003143BC + offset) = (float)base;
+    D_00314338.karts[index].maxSpeed = D_00314338.karts[index].baseSpeed;
     if (index > 0) {
-        double value = (((D_00314338[0] - (double)D_00314338[0] * D_001D919C * D_001D2A2C)
-                       + D_001D2808) - D_00314338[index]) * D_001D35F8 + base;
-        *(float*)((char*)&D_003143BC + offset) = (float)value;
-        if (value < D_001D27F8) *(int*)((char*)&D_003143BC + offset) = 0x447a0000;
-    } else if ((double)D_00314B58 > D_001D27B8) {
-        *(float*)((char*)&D_003143BC + offset) = (float)(base + D_001D3418);
+        D_00314338.karts[index].maxSpeed += (D_00314338.dist[0] - D_00314338.dist[0] / 70.0f * 4.0f + 3.0f
+            - D_00314338.dist[index]) * 50.0f;
+        if (D_00314338.karts[index].maxSpeed < 1000.0f) {
+            D_00314338.karts[index].maxSpeed = 1000.0f;
+        }
+    } else if (D_00314338.boostTimer > 0.0f) {
+        D_00314338.karts[index].maxSpeed += 500.0f;
     }
-    *(int*)&damp = 0x3f7ae148;
+    damp = 0.98f;
     if (index == 0) {
-        if (D_0031453D) *(int*)&damp = 0x3f553f7e;
-        if (D_00314540) damp = (float)((double)damp * D_001D37AC);
+        if (D_00314338.karts[0].slowed) {
+            damp *= 0.85f;
+        }
+        if (D_00314338.karts[0].braking) {
+            damp *= 0.9f;
+        }
     }
-    if ((&D_0031453F)[offset]) damp = (float)((double)damp * D_001D3340);
-    (&D_0031453F)[D_00314B54 * 0x1f0] = 0;
-    func_0012F0F0(matrix);
-    func_0012FCF0(matrix, (float)-(double)*(float*)(&D_0031436C + offset));
-    float* velocity = (float*)((char*)&D_003143B0 + offset);
-    func_0012F5B0(localVelocity, velocity, matrix);
-    localVelocity[0] = (float)((double)localVelocity[0] * damp);
-    double forwardVelocity = (double)localVelocity[2] * damp;
-    if ((double)localVelocity[0] > D_001D27B8) {
-        double x = localVelocity[0] - (double)D_001E461C * D_001D2888;
-        localVelocity[0] = (float)x;
-        if (x < D_001D27B8) localVelocity[0] = 0.0f;
-    } else if ((double)localVelocity[0] < D_001D27B8) {
-        double x = (double)D_001E461C * D_001D2888 + localVelocity[0];
-        localVelocity[0] = (float)x;
-        if (x > D_001D27B8) localVelocity[0] = 0.0f;
+    if (D_00314338.karts[index].dragged) {
+        damp *= 0.999f;
     }
-    localVelocity[2] = (float)((double)*(float*)((char*)&D_00314364 + offset) * *(float*)((char*)&D_003143BC + offset) * D_001E461C + forwardVelocity);
-    if ((double)localVelocity[2] > D_001D27B8) {
-        double z = localVelocity[2] - (double)D_001E461C * D_001D35F8;
-        localVelocity[2] = (float)z;
-        if (z < D_001D27B8) localVelocity[2] = 0.0f;
-    } else if ((double)localVelocity[2] < D_001D27B8) {
-        double z = (double)D_001E461C * D_001D35F8 + localVelocity[2];
-        localVelocity[2] = (float)z;
-        if (z > D_001D27B8) localVelocity[2] = 0.0f;
+    D_00314338.karts[D_00314338.current].dragged = 0;
+    func_0012F0F0(&m);
+    func_0012FCF0(&m, -D_00314338.karts[index].heading);
+    func_0012F5B0(&v, &D_00314338.karts[index].vel, &m);
+    v.x *= damp;
+    v.z *= damp;
+    if (v.x > 0.0f) {
+        v.x -= D_001E461C * 10000.0f;
+        if (v.x < 0.0f) {
+            v.x = 0.0f;
+        }
+    } else if (v.x < 0.0f) {
+        v.x += D_001E461C * 10000.0f;
+        if (v.x > 0.0f) {
+            v.x = 0.0f;
+        }
     }
-    *(int*)((char*)&D_00314370 + offset) = ((int*)localVelocity)[2];
-    func_0012F0F0(matrix);
-    func_0012FCF0(matrix, *(float*)(&D_0031436C + offset));
-    func_0012F5B0(velocity, localVelocity, matrix);
-    if ((double)velocity[0] > D_001D341C) ((int*)velocity)[0] = 0x453b8000;
-    if ((double)velocity[0] < D_001D9198) ((int*)velocity)[0] = 0xc53b8000;
-    if ((double)*(float*)((char*)&D_003143B8 + offset) > D_001D341C) *(int*)((char*)&D_003143B8 + offset) = 0x453b8000;
-    if ((double)*(float*)((char*)&D_003143B8 + offset) < D_001D9198) *(int*)((char*)&D_003143B8 + offset) = 0xc53b8000;
-    *(int*)((char*)&D_003143B4 + offset) = 0;
-    forward[1] = 0.0f;
-    forward[0] = func_00131230(*(float*)(&D_0031436C + offset));
-    forward[2] = func_00131250(*(float*)(&D_0031436C + offset));
-    func_0012E8C0(forward, velocity);
-    double turn = (double)D_001E461C * *(float*)((char*)&D_00314360 + offset);
-    float heading = (float)(turn + turn + *(float*)(&D_0031436C + offset));
-    *(float*)(&D_0031436C + offset) = heading;
-    forward[0] = func_00131230(heading);
-    forward[2] = func_00131250(*(float*)(&D_0031436C + offset));
-    ((int*)normalized)[0] = ((int*)velocity)[0];
-    ((int*)normalized)[2] = *(int*)((char*)&D_003143B8 + offset);
-    normalized[1] = 0.0f;
-    double len = func_0012E940(normalized);
-    if (len != D_001D27B8) {
-        double inverse = D_001D27B0 / len;
-        normalized[0] = (float)(normalized[0] * inverse);
-        normalized[2] = (float)(inverse * normalized[2]);
+    v.z += D_00314338.karts[index].throttle * D_00314338.karts[index].maxSpeed * D_001E461C;
+    if (v.z > 0.0f) {
+        v.z -= D_001E461C * 50.0f;
+        if (v.z < 0.0f) {
+            v.z = 0.0f;
+        }
+    } else if (v.z < 0.0f) {
+        v.z += D_001E461C * 50.0f;
+        if (v.z > 0.0f) {
+            v.z = 0.0f;
+        }
     }
-    *(float*)((char*)&D_003143A8 + offset) = func_0012E8C0(forward, normalized);
+    D_00314338.karts[index].speed = v.z;
+    func_0012F0F0(&m);
+    func_0012FCF0(&m, D_00314338.karts[index].heading);
+    func_0012F5B0(&D_00314338.karts[index].vel, &v, &m);
+    if (D_00314338.karts[index].vel.x > 3000.0f) {
+        D_00314338.karts[index].vel.x = 3000.0f;
+    }
+    if (D_00314338.karts[index].vel.x < -3000.0f) {
+        D_00314338.karts[index].vel.x = -3000.0f;
+    }
+    if (D_00314338.karts[index].vel.z > 3000.0f) {
+        D_00314338.karts[index].vel.z = 3000.0f;
+    }
+    if (D_00314338.karts[index].vel.z < -3000.0f) {
+        D_00314338.karts[index].vel.z = -3000.0f;
+    }
+    D_00314338.karts[index].vel.y = 0.0f;
+    forward.y = 0.0f;
+    forward.x = func_00131230(D_00314338.karts[index].heading);
+    forward.z = func_00131250(D_00314338.karts[index].heading);
+    func_0012E8C0(&forward, &D_00314338.karts[index].vel);
+    D_00314338.karts[index].heading += D_00314338.karts[index].turn * D_001E461C * 2.0f;
+    forward.x = func_00131230(D_00314338.karts[index].heading);
+    forward.z = func_00131250(D_00314338.karts[index].heading);
+    dir.x = D_00314338.karts[index].vel.x;
+    dir.z = D_00314338.karts[index].vel.z;
+    dir.y = 0.0f;
+    float len = func_0012E940(&dir);
+    if (len != 0.0f) {
+        float inv = 1.0f / len;
+        dir.x *= inv;
+        dir.z *= inv;
+    }
+    D_00314338.karts[index].facing = func_0012E8C0(&forward, &dir);
 }
 #pragma optimize("", on)
 
