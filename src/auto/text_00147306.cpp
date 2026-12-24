@@ -1,0 +1,181 @@
+/* 33 functions from 0x001464F0 to 0x001473F4, found by Ghidra. */
+#include "common.h"
+#include "ghidra.h"
+struct LD80 { unsigned int lo; unsigned int hi; unsigned short se; };
+struct STRFLT_ { short decpt; char sign; char len; char mant[24]; };
+struct S6_ { char c[6]; };
+struct S7_ { char c[7]; };
+struct LD12_ { unsigned char b[12]; };
+#pragma pack(push, 1)
+struct LDX_ { unsigned short pad; unsigned int lo; unsigned int hi; unsigned short exp; };
+#pragma pack(pop)
+
+struct C_00147245 { unsigned int func_00147245(void); };
+struct C_0014726E { unsigned int func_0014726E(void); };
+extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
+extern unsigned int _D_0037C2E0;
+extern unsigned int _D_0037C300[];
+extern int func_001414C5(...);
+extern int func_001460D6(...);
+extern int func_001460DF(...);
+extern "C" int __stdcall func_0010BAA0(unsigned int, void *, unsigned int, unsigned int *, void *);
+extern int func_0010AA7B(...);
+extern int func_001460E8(...);
+extern int func_001450B3(...);
+#define OSFILE_00146E4B(fh) (*((unsigned char *)_D_0037C300[(fh) >> 5] + ((fh) & 31) * 40 + 4))
+#define PIPECH_00146E4B(fh) (*((char *)_D_0037C300[(fh) >> 5] + ((fh) & 31) * 40 + 5))
+#define HANDLE_00146E4B(fh) (*(unsigned int *)((char *)_D_0037C300[(fh) >> 5] + ((fh) & 31) * 40))
+
+extern char _D_001E26F4[7], _D_001E26EC[6], _D_001E26E4[6], _D_001E26DC[7];
+void _func_00146CAD(void *, int, int);
+void _func_00146A8B(void *, void *);
+void _func_001463C7(void *);
+void _func_001463F5(void *);
+void _func_00146369(void *, void *);
+#pragma optimize("s", on)
+
+#pragma optimize("", on)
+
+extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void *);
+#pragma optimize("s", on)
+
+#pragma optimize("", on)
+
+#pragma optimize("sy", on)
+
+#pragma optimize("", on)
+
+#pragma optimize("s", on)
+
+#pragma optimize("", on)
+extern void __imp__RtlLeaveCriticalSection(void*);
+#pragma optimize("sy", on)
+void _func_001469C9(void) { func_001414C5(0); }
+#pragma optimize("s", on)
+
+#pragma optimize("", on)
+void __fastcall func_00146A6F(int unused, int lock)
+{
+    void _func_00146891(int);
+    _func_00146891(lock);
+}
+
+#pragma optimize("sy", on)
+int _func_00146A77(void) {
+    int func_001460D6(...);
+    int __fastcall func_0013EF1F(int);
+    *(int *)func_001460D6() = 9;
+    return func_0013EF1F(-1);
+}
+#pragma optimize("", on)
+extern "C" char D_0000FFFF;
+
+extern void func_00146A8B(unsigned short *, const unsigned short *);
+
+#pragma optimize("s", on)
+
+#pragma optimize("", on)
+
+#pragma optimize("s", on)
+
+void func_001470A9(void)
+{
+    void _func_00146891(int);
+    _func_00146891(-1);
+}
+
+#pragma optimize("", on)
+
+#pragma optimize("", on)
+int _func_001460D6(...);
+int _func_001460DF(...);
+int _func_0013EF1F(...);
+#pragma optimize("s", on)
+int _func_001470B1(void)
+{
+  *(int *)_func_001460D6() = 9;
+  *(int *)_func_001460DF() = 0;
+  return -1;
+}
+#pragma optimize("", on)
+
+void __fastcall func_001471C5(int fh)
+{
+    void _func_00146891(int);
+    _func_00146891(fh);
+}
+
+#pragma optimize("s", on)
+int func_001471CD()
+{
+    void func_0013EF1F();
+    *(int *)func_001460D6() = 9;
+    *(int *)func_001460DF() = 0;
+    return ((int (__fastcall *)(int))func_0013EF1F)(-1);
+}
+#pragma optimize("", on)
+
+#pragma optimize("", on)
+
+extern unsigned __int64 __rdtsc(void);
+#pragma intrinsic(__rdtsc)
+#pragma optimize("sy", on)
+
+#pragma optimize("sy", on)
+
+#pragma optimize("", on)
+extern "C" int __stdcall _ExQueryNonVolatileSetting(int, void *, void *, int, int);
+extern int func_00147D10(void);
+#pragma optimize("y", off)
+
+#pragma optimize("", on)
+extern int func_00147245(void);
+
+extern void* __imp__MmQueryStatistics;
+
+extern int __stdcall _ExQueryNonVolatileSetting(unsigned int, void*, void*, unsigned int, unsigned int);
+extern void __stdcall MmQueryStatistics(void*);
+#pragma optimize("sy", on)
+
+int __stdcall func_00147306(int value) { if (value <= 9) { value += 0x30; } else { value += 0x37; } return value; }
+#pragma optimize("", on)
+long long __stdcall func_0013EEB0(long long, long long);
+long long __stdcall func_00148B50(long long, long long);
+extern "C" char D_00010000, D_0000FFFF;
+extern "C" void _ReadWriteBarrier(void);
+#pragma optimize("s", on)
+void __stdcall func_0014731A(unsigned short* text, char* out, int unused)
+{
+ typedef long long (__stdcall *LL4)(int,int,int,int);
+ long long v=0;
+ volatile int *parts=(volatile int*)&v;
+ unsigned short first=*text;
+ if(first) {
+  unsigned int c=first;
+  do {
+   long long prod=((LL4)func_0013EEB0)(parts[0],parts[1],(int)&D_00010000,0);
+   prod+=(int)(unsigned short)c;
+   int *sum=(int*)&prod;
+   long long next=((LL4)func_00148B50)(sum[0],sum[1],-59,(int)&D_0000FFFF);
+   ++text;
+   c=*text;
+   v=next;
+  } while((unsigned short)c);
+ }
+ for(int i=11;i>=0;--i) out[i]=(char)func_00147306((int)(v>>((11-i)*4))&15);
+ out[12]=0;
+}
+#pragma optimize("s", on)
+int __stdcall func_001473AC(int a,int b){extern int __stdcall func_0010BCE7(int,int,int,int);extern int __stdcall func_0010BAA0(int,short*,int,int*,int);int local;short* ch=(short*)((char*)&b+2);if(b)func_0010BCE7(a,0,0,0);return (func_0010BAA0(a,ch,2,&local,0)&&local==2)||*ch==(short)0xfeff;}
+#pragma optimize("", on)
+extern int __stdcall func_0013EEB0(int a, int b, int c, int d);
+extern long long __stdcall func_00148B50(int a, long b, int c, int d);
+extern int __cdecl func_00148B30(int a, long b, int c);
+extern int __stdcall func_00147306(int n);
+extern void _func_00147577_8();
+extern int __stdcall func_0010F188_8();
+extern int _D_00010000;
+extern int _D_0000FFFF;
+extern int _D_001E2854;
+extern int _D_001E274C;
+extern void __imp__RtlNtStatusToDosError();
