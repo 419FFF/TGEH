@@ -186,10 +186,16 @@
   for (n = 0; n < 13; n++) {
     int pipe = g_waterPipes[n];
 #endif
-    int voice = func_0011BDD0(*(int *)(pipe + 0xe0), 0);
-    if (voice) {
-      *(Zero *)(*(int *)(voice + 8) + 8) = 0;
-      *(Zero *)(*(int *)(voice + 8) + 0xc) = 0;
+#ifndef Z1
+#define Z1 0
+#endif
+#ifndef Z2
+#define Z2 Z1
+#endif
+    int voice = func_0011BDD0(*(int *)(pipe + 0xe0), Z1);
+    if (voice != Z2) {
+      *(Zero *)(*(int *)(voice + 8) + 8) = Z1;
+      *(Zero *)(*(int *)(voice + 8) + 0xc) = Z1;
 #ifdef LOOP1
       LOOP1
 #endif
