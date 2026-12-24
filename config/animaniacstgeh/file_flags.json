@@ -293,9 +293,6 @@
   "src/auto/text_0006D7A0.cpp": [
     "/Oi-"
   ],
-  "src/auto/text_0006DEA0.cpp": [
-    "/Oi-"
-  ],
   "src/auto/text_0006F6C0.cpp": [
     "/GS",
     "-/arch:SSE"
@@ -635,8 +632,7 @@
     "-/arch:SSE"
   ],
   "src/auto/text_000FB670.cpp": [
-    "-/arch:SSE",
-    "/Od"
+    "-/arch:SSE"
   ],
   "src/auto/text_000FC660.cpp": [
     "-/arch:SSE"
