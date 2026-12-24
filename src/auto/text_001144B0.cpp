@@ -80,29 +80,6 @@ static __forceinline Pose *FindAnimPose(Anim *anim, int frame)
     return 0;
 }
 
-static __forceinline Pose *NewPose(AnimClip *clip, Anim *anim, int frame, float time)
-{
-    Pose *pose = ((PoseLink *)D_00326164)->obj;
-    if (pose->clip)
-        _func_0011C3E0(&pose->clipLink);
-    if (pose->anim)
-        _func_0011C3E0(&pose->animLink);
-    if (clip) {
-        pose->clip = clip;
-        pose->anim = 0;
-        pose->frame = frame;
-        pose->time = time;
-        _func_0011C3B0(&clip->poses, &pose->clipLink, pose);
-    } else {
-        pose->anim = anim;
-        pose->clip = 0;
-        pose->frame = frame;
-        pose->time = time;
-        _func_0011C3B0(&anim->poses, &pose->animLink, pose);
-    }
-    return pose;
-}
-
 static __forceinline Pose *NewClipPose(AnimClip *clip, int frame, float time)
 {
     Pose *pose = ((PoseLink *)D_00326164)->obj;
