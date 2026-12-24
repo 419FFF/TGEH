@@ -17,6 +17,7 @@ typedef struct HeapParameters HeapParameters;
 typedef struct MemoryBasicInformation MemoryBasicInformation;
 typedef struct HeapEvent HeapEvent;
 typedef struct HeapExceptionRecord HeapExceptionRecord;
+typedef union HeapFlags { unsigned long value; unsigned char bytes[4]; } HeapFlags;
 
 struct HeapList { HeapList *Flink; HeapList *Blink; };
 struct HeapFreeEntry {
@@ -250,7 +251,6 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
     unsigned long heapFlags;
     void *heapLock;
     void *base;
-    Heap *newHeap;
     MemoryBasicInformation memory;
     HeapParameters temp;
 
@@ -289,7 +289,7 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
         int size = (commitSize + 0xfff) & ~0xfff;
         commitSize = size;
         if (reserveSize == 0) {
-            size += (int)&D_0000FFFF;
+            size += (int)D_0000FFFF;
             reserveSize = size & 0xffff0000;
         } else {
             reserveSize = (reserveSize + 0xfff) & ~0xfff;
@@ -381,9 +381,7 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
     heap->Size = (unsigned short)(headerSize >> 4);
     heap->EntryFlags = 1;
     heap->Signature = 0xeeffeeff;
-    newHeap = heap;
-    heapFlags = *(volatile unsigned long *)&flags;
-    newHeap->Flags = heapFlags;
+    (*(Heap *volatile *)&heap)->Flags = (heapFlags = *(volatile unsigned long *)&flags);
     heap->ForceFlags = heapFlags & 0x6001007d;
     heap->FreeListsInUseTerminate = 0xffff;
     heap->HeaderValidateLength = (unsigned short)(nextHeader - (char *)heap);
