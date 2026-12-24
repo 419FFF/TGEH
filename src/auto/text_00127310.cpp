@@ -16,7 +16,7 @@ struct PixelFormat127D60 {
   return bits>>3;
  }
 };
-#define CHANNEL127D60(c, cs) (((((pixel & old.c) >> *(unsigned short *)&old.cs) << *((unsigned short *)&old.cs + 1)) >> *((unsigned short *)&format.cs + 1)) << *(unsigned short *)&format.cs)
+#define CHANNEL127D60(c, cs) (((((pixel & old.c) >> ((unsigned short *)&old.cs)[0]) << ((unsigned short *)&old.cs)[1]) >> ((unsigned short *)&format.cs)[1]) << ((unsigned short *)&format.cs)[0])
 struct E38 { char pad[0x18]; int f18; char pad2[0x1c]; };
 struct E130 { char pad[0x18]; int n; E38 *a; char pad2[0x110]; };
 int _func_00116FB0(...);
@@ -417,10 +417,7 @@ void func_00127D60(unsigned *p, PixelFormat127D60 format)
       pixel = src[0] | ((unsigned)src[1] << 8);
     else if (oldSize == 4)
       pixel = (((unsigned)src[3] << 8 | src[2]) << 8 | src[1]) << 8 | src[0];
-    pixel = (((((pixel & old.r) >> *(unsigned short *)&old.rs) << *((unsigned short *)&old.rs + 1)) >> *((unsigned short *)&format.rs + 1)) << *(unsigned short *)&format.rs)
-      | (((((pixel & old.b) >> *(unsigned short *)&old.bs) << *((unsigned short *)&old.bs + 1)) >> *((unsigned short *)&format.bs + 1)) << *(unsigned short *)&format.bs)
-      | (((((pixel & old.g) >> *(unsigned short *)&old.gs) << *((unsigned short *)&old.gs + 1)) >> *((unsigned short *)&format.gs + 1)) << *(unsigned short *)&format.gs)
-      | (((((pixel & old.a) >> *(unsigned short *)&old.as) << *((unsigned short *)&old.as + 1)) >> *((unsigned short *)&format.as + 1)) << *(unsigned short *)&format.as);
+    pixel = CHANNEL127D60(r, rs) | (CHANNEL127D60(b, bs) | (CHANNEL127D60(g, gs) | CHANNEL127D60(a, as)));
     if (size == 1)
       dst[0] = (unsigned char)pixel;
     else if (size == 2)
