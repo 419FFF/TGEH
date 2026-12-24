@@ -1192,6 +1192,12 @@ static __forceinline void jump_copy(JumpVec *to, const JumpVec *from) { to->x = 
 static __forceinline void jump_set(JumpVec *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 static __forceinline void jump_copy_surface(JumpSurface *to, const JumpSurface *from) { *to = *from; }
 static __forceinline void jump_set_state(int *state, int value) { *state = value; }
+static __forceinline void jump_land(JumpState *self, JumpQuery *query)
+{
+    extern JumpSurface D_003080B8;
+    self->landed = 1;
+    D_003080B8 = query->surface;
+}
 static __forceinline JumpVec jump_size(const JumpVec *size) { return *size; }
 static __forceinline float jump_begin_pound(int anim)
 {
