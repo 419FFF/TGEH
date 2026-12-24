@@ -174,14 +174,6 @@ char _func_000FCC40(void)
   return 0;
 }
 
-struct Node_000FCE40 { char unk0[0x2c]; Node_000FCE40 *volatile parent; };
-struct Holder_000FCE40 { char unk0[0x2c]; Node_000FCE40 *node; };
-static __forceinline void detach_000FCE40(Node_000FCE40 *node)
-{
-  void func_00110420(int, Node_000FCE40 *);
-  func_00110420(*(int *)node->parent, node);
-}
-
 static inline void unlinkObject(int obj)
 {
   void func_00110420(int, int);
