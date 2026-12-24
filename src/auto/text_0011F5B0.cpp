@@ -13,18 +13,18 @@ float _func_0011F5B0(unsigned int *t, unsigned int n, unsigned int a, unsigned i
     struct Point { Vec3 v; float w; };
     extern void _func_0011F270(unsigned int*, float, Point*, int);
     extern float _func_0012E7B0(Point*, Point*);
-    unsigned int *spline = t;
     Point prev, cur;
     float total;
     unsigned int u, i;
     total = 0.0f;
-    _func_0011F270(spline, (float)a, &prev, 0);
-    if (b < a) b += *spline;
+    _func_0011F270(t, (float)a, &prev, 0);
+    if (b < a) b += *t;
+    t = t;
     for (; a != b; a++) {
         u = a;
-        if (u >= *spline) u -= *spline;
+        if (u >= *t) u -= *t;
         for (i = 0; i != n; i++) {
-            _func_0011F270(spline, (float)i / (float)n + (float)u, &cur, 0);
+            _func_0011F270(t, (float)i / (float)n + (float)u, &cur, 0);
             total += _func_0012E7B0(&prev, &cur);
             prev.v = cur.v;
         }
