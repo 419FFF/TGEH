@@ -340,7 +340,24 @@ int __stdcall func_0014615E(void *a,int b) { RtlInitializeCriticalSection(a); re
 
 extern "C" void * __cdecl _exception_info(void);
 #pragma optimize("s", on)
-int _func_0014616E(int a,int b) { extern int (__stdcall *D_0037BCB4)(int,int); extern void __stdcall _func_0010AAA3(int); int r; unsigned long code; if(D_0037BCB4==0) D_0037BCB4=0; __try { r=D_0037BCB4(a,b); } __except(code=**(unsigned long**)_exception_info(), 1) { if(code==0xc0000017) _func_0010AAA3(8); r=0; } return r; }
+int _func_0014616E(int a, int b)
+{
+  extern int (__stdcall *D_0037BCB4)(void *, int);
+  extern void __stdcall _func_0010AAA3(int);
+  int __stdcall func_0014615E(void *a, int b);
+  int r;
+  unsigned long code;
+  if (D_0037BCB4 == 0)
+    D_0037BCB4 = func_0014615E;
+  __try {
+    r = D_0037BCB4((void *)a, b);
+  } __except (code = **(unsigned long **)_exception_info(), 1) {
+    if (code == 0xc0000017)
+      _func_0010AAA3(8);
+    r = 0;
+  }
+  return r;
+}
 #pragma optimize("", on)
 int _func_001461CF(int value) { extern int (__cdecl *D_0037BCB8)(int); if (D_0037BCB8 != 0 && D_0037BCB8(value) != 0) return 1; return 0; }
 #pragma optimize("", on)
