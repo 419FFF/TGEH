@@ -1212,6 +1212,13 @@ static __forceinline void jump_blend(JumpState *self, JumpVec *start, JumpVec *e
     if (loop) self->looping = 1;
 }
 
+/* The same move, its two sizes passed by value. */
+static __forceinline void jump_blend_sizes(JumpState *self, Vec3_2FAB0 start, Vec3_2FAB0 end, float length, int loop)
+{
+    void func_0002E000(JumpState *, JumpVec *, JumpVec *, float, int);
+    func_0002E000(self, (JumpVec *)&start, (JumpVec *)&end, length, loop);
+}
+
 /* Turns the distance really moved back into a fall speed when something stopped the fall. */
 static __forceinline void jump_stop_fall(JumpState *self, float moved)
 {
@@ -1240,6 +1247,7 @@ static __declspec(noinline) void func_000459C0(float (*tri)[4], float *normal)
 void _func_00030F10(JumpObject *object, JumpState *self)
 {
 #define K (4 + 0x40000)
+#include "jump_state.h"
 }
 #pragma optimize("y", off)
 #pragma optimize("", on)
