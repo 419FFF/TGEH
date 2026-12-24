@@ -2,6 +2,29 @@
 #include "common.h"
 #include "ghidra.h"
 
+extern undefined D_0031E6C0;
+
+static __forceinline void updateFlag_000DEB50(void)
+{
+  int func_000D5120(...);
+  int func_000DD0D0(...);
+  int func_000B6C80(...);
+  int func_000B6BE0(...);
+  if ((char)func_000D5120() == '\0' && D_0031E6C0 == '\0')
+  {
+    if ((char)func_000DD0D0() != '\0')
+    {
+      D_0031E6C0 = 0;
+      func_000B6C80();
+    }
+  }
+  else
+  {
+    D_0031E6C0 = 1;
+    func_000B6BE0();
+  }
+}
+
 #pragma optimize("p", off)
 void func_000DEB50(void)
 {
