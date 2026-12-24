@@ -268,11 +268,19 @@
         if (query.move.y > -10.0f)
             query.move.y = -10.0f;
     }
+#if K & 512
+    self->minX = query.minX = D_002EE848.x * 0.4f + 5.0f;
+#else
     query.minX = self->minX = D_002EE848.x * 0.4f + 5.0f;
+#endif
     query.radius = 30.0f;
     query.context = D_002EDDE8;
     float oldY = self->mtx.m[13];
+#if K & 512
+    self->minZ = query.minZ = D_002EE848.z * 0.4f + 5.0f;
+#else
     query.minZ = self->minZ = D_002EE848.z * 0.4f + 5.0f;
+#endif
     func_0006D7A0(object, &self->mtx, &query);
     float newY = self->mtx.m[13];
     D_003080FC = query.hit;
