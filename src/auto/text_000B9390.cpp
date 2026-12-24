@@ -174,8 +174,6 @@ void func_000B9EE0(int param_1)
   D_00314338[param_1] = (float)tens * D_001D31C8 + (float)ones + frac;
 }
 
-static __forceinline bool better_000BA0F0(const float &w, float v) { return w > v; }
-
 int func_000BA0F0(void)
 {
     extern int D_00314348[];
