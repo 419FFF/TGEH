@@ -195,7 +195,7 @@
 #if K & 1
         WalkQuery query;
 #endif
-        WalkVec vel, start, end;
+        WalkVec vel;
         WalkVec2 dir;
         memset(&query, 0, sizeof(query));
         query.type = 0x17b;
