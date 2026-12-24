@@ -112,8 +112,7 @@ void func_00015F30(char *a)
     v[1] = 0.0f;
     func_0012F7A0(v, m);
     s->position.Set(v[0], v[1], v[2]);
-    w.x = m[8];
-    w.z = m[10];
+    w.Set(m[8], m[9], m[10]);
     w.y = 0.0f;
     func_0012EA60(&w.x);
     s->dist = func_00047510(w.x, w.z);
@@ -161,9 +160,7 @@ void func_00015F30(char *a)
       func_00045D00(s->path, pos);
       func_00045C20(s->path, 1, 0);
       if (*s->path) {
-        s->saved[0] = pos[0];
-        s->saved[1] = pos[1];
-        s->saved[2] = pos[2];
+        ((MoverVec *)s->saved)->Copy(*(MoverVec *)pos);
         if (func_000463C0(s->path, cam, s->radius) == 0) {
           func_00046F90(s->path, *s->speedA, D_001E461C, s->speed, 0.5f, 0);
           anim = s->anim1;
