@@ -200,7 +200,7 @@ char __cdecl _func_000ABE30(int param_1)
   {
     return 0;
   }
-  _D_00313498 = _D_00307DB4 + _D_001D27B0;
+  _D_00313498 = _D_001D27B0 + _D_00307DB4;
   _D_003137D0 = (signed char) param_1;
   for (i = 0, out = _D_003137C4; i < 8; i++)
   {
