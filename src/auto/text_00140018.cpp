@@ -321,6 +321,7 @@ extern "C" int func_0014063B(int c, void *p);
 /* printf's engine in the C runtime (_output) and its three output helpers. */
 struct OutStream { char *ptr; int cnt; char *base; int flag; };
 struct CountedString { short length; short maximum; char *buffer; };
+struct DoubleBits { double x; };
 
 enum {
     FL_SIGN = 0x1, FL_SIGNSP = 0x2, FL_LEFT = 0x4, FL_LEADZERO = 0x8,
@@ -369,7 +370,7 @@ static __declspec(noinline) void func_001407AB(const char *text, int count, OutS
     }
 }
 
-int func_001407E2(void *file, const char *format, void *argptr)
+int func_001407E2(OutStream *stream, const char *format, char *args)
 {
     extern const char D_001E1B10[], D_001E1B30[];
     extern char D_001E1B8C[];
@@ -382,8 +383,6 @@ int func_001407E2(void *file, const char *format, void *argptr)
     void func_001436BF(void *);
     int func_001454D9(char *, unsigned short);
 
-    OutStream *stream = (OutStream *)file;
-    char *args = (char *)argptr;
     int hexadd;
     char ch;
     int flags;
@@ -412,15 +411,6 @@ int func_001407E2(void *file, const char *format, void *argptr)
         chclass = (ch < ' ' || ch > 'x') ? 0 : D_001E1B10[ch] & 0xf;
         state = D_001E1B30[chclass * 8 + state] >> 4;
         switch (state) {
-        case ST_NORMAL:
-        NORMAL_STATE:
-            bufferiswide = 0;
-            if (D_002E8ED8[(unsigned char)ch] & 0x8000) {
-                func_00140754(ch, stream, &charsout);
-                ch = *format++;
-            }
-            func_00140754(ch, stream, &charsout);
-            break;
         case ST_PERCENT:
             prefixlen = fldwidth = no_output = capexp = 0;
             flags = 0;
@@ -459,24 +449,35 @@ int func_001407E2(void *file, const char *format, void *argptr)
             break;
         case ST_SIZE:
             switch (ch) {
-            case 'l': flags |= FL_LONG; break;
+            case 'l': flags |= FL_LONG; continue;
             case 'I':
                 if (format[0] == '6' && format[1] == '4') {
                     format += 2;
                     flags |= FL_I64;
-                } else if (format[0] == '3' && format[1] == '2') {
+                    continue;
+                }
+                if (format[0] == '3' && format[1] == '2') {
                     format += 2;
                     flags &= ~FL_I64;
-                } else if (format[0] == 'd' || format[0] == 'i' || format[0] == 'o' ||
-                           format[0] == 'u' || format[0] == 'x' || format[0] == 'X') {
-                } else {
-                    state = ST_NORMAL;
-                    goto NORMAL_STATE;
+                    continue;
                 }
+                if (format[0] == 'd' || format[0] == 'i' || format[0] == 'o' ||
+                    format[0] == 'u' || format[0] == 'x' || format[0] == 'X')
+                    continue;
+                state = ST_NORMAL;
                 break;
-            case 'h': flags |= FL_SHORT; break;
-            case 'w': flags |= FL_WIDECHAR; break;
+            case 'h': flags |= FL_SHORT; continue;
+            case 'w': flags |= FL_WIDECHAR; continue;
+            default: continue;
             }
+            /* a plain 'I' is ordinary text: fall through */
+        case ST_NORMAL:
+            bufferiswide = 0;
+            if (D_002E8ED8[(unsigned char)ch] & 0x8000) {
+                func_00140754(ch, stream, &charsout);
+                ch = *format++;
+            }
+            func_00140754(ch, stream, &charsout);
             break;
         case ST_TYPE:
             switch (ch) {
@@ -588,75 +589,78 @@ int func_001407E2(void *file, const char *format, void *argptr)
                 flags |= FL_SIGNED;
             case 'u':
                 radix = 10;
-                goto COMMON_INT;
+                /* the other radixes join here; a goto label would cut the function's symbol */
+                if (0) {
             case 'p':
-                precision = 8;
+                    precision = 8;
             case 'X':
-                hexadd = 'A' - '9' - 1;
-                goto COMMON_HEX;
+                    hexadd = 'A' - '9' - 1;
+                    if (0) {
             case 'x':
-                hexadd = 'a' - '9' - 1;
-            COMMON_HEX:
-                radix = 16;
-                if (flags & FL_ALTERNATE) {
-                    prefix[0] = '0';
-                    prefix[1] = (char)('x' - 'a' + '9' + 1 + hexadd);
-                    prefixlen = 2;
-                }
-                goto COMMON_INT;
+                        hexadd = 'a' - '9' - 1;
+                    }
+                    radix = 16;
+                    if (flags & FL_ALTERNATE) {
+                        prefix[0] = '0';
+                        prefix[1] = (char)('x' - 'a' + '9' + 1 + hexadd);
+                        prefixlen = 2;
+                    }
+                    if (0) {
             case 'o':
-                radix = 8;
-                if (flags & FL_ALTERNATE)
-                    flags |= FL_FORCEOCTAL;
-            COMMON_INT: {
-                unsigned __int64 number;
-                int digit;
-                __int64 l;
-                if (flags & FL_I64)
-                    l = *(__int64 *)((args += 8) - 8);
-                else if (flags & FL_SHORT) {
-                    if (flags & FL_SIGNED)
-                        l = *(short *)((args += 4) - 4);
-                    else
-                        l = *(unsigned short *)((args += 4) - 4);
-                } else {
-                    if (flags & FL_SIGNED)
-                        l = *(int *)((args += 4) - 4);
-                    else
-                        l = *(unsigned int *)((args += 4) - 4);
+                        radix = 8;
+                        if (flags & FL_ALTERNATE)
+                            flags |= FL_FORCEOCTAL;
+                    }
                 }
-                if ((flags & FL_SIGNED) && l < 0) {
-                    number = -l;
-                    flags |= FL_NEGATIVE;
-                } else
-                    number = l;
-                if ((flags & FL_I64) == 0)
-                    number &= 0xffffffff;
-                if (precision < 0)
-                    precision = 1;
-                else {
-                    flags &= ~FL_LEADZERO;
-                    if (precision > 512)
-                        precision = 512;
-                }
-                if (number == 0)
-                    prefixlen = 0;
-                text.sz = &buffer.sz[511];
-                while (precision-- > 0 || number != 0) {
-                    digit = (int)(number % radix) + '0';
-                    number /= radix;
-                    if (digit > '9')
-                        digit += hexadd;
-                    *text.sz-- = (char)digit;
-                }
-                textlen = (int)(&buffer.sz[511] - text.sz);
-                ++text.sz;
-                if ((flags & FL_FORCEOCTAL) && (text.sz[0] != '0' || textlen == 0)) {
-                    *--text.sz = '0';
-                    ++textlen;
+                {
+                    unsigned __int64 number;
+                    int digit;
+                    __int64 l;
+                    if (flags & FL_I64)
+                        l = *(__int64 *)((args += 8) - 8);
+                    else if (flags & FL_SHORT) {
+                        if (flags & FL_SIGNED)
+                            l = *(short *)((args += 4) - 4);
+                        else
+                            l = *(unsigned short *)((args += 4) - 4);
+                    } else {
+                        if (flags & FL_SIGNED)
+                            l = *(int *)((args += 4) - 4);
+                        else
+                            l = *(unsigned int *)((args += 4) - 4);
+                    }
+                    if ((flags & FL_SIGNED) && l < 0) {
+                        number = -l;
+                        flags |= FL_NEGATIVE;
+                    } else
+                        number = l;
+                    if ((flags & FL_I64) == 0)
+                        number &= 0xffffffff;
+                    if (precision < 0)
+                        precision = 1;
+                    else {
+                        flags &= ~FL_LEADZERO;
+                        if (precision > 512)
+                            precision = 512;
+                    }
+                    if (number == 0)
+                        prefixlen = 0;
+                    text.sz = &buffer.sz[511];
+                    while (precision-- > 0 || number != 0) {
+                        digit = (int)(number % radix) + '0';
+                        number /= radix;
+                        if (digit > '9')
+                            digit += hexadd;
+                        *text.sz-- = (char)digit;
+                    }
+                    textlen = (int)(&buffer.sz[511] - text.sz);
+                    ++text.sz;
+                    if ((flags & FL_FORCEOCTAL) && (text.sz[0] != '0' || textlen == 0)) {
+                        *--text.sz = '0';
+                        ++textlen;
+                    }
                 }
                 break;
-            }
             }
             if (!no_output) {
                 int padding;
