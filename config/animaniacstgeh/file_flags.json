@@ -37,8 +37,7 @@
     "-/arch:SSE"
   ],
   "src/auto/text_0001BE60.cpp": [
-    "/Op",
-    "-/arch:SSE"
+    "/Op"
   ],
   "src/auto/text_0001E550.cpp": [
     "/Ob1"
@@ -51,6 +50,9 @@
     "/Op"
   ],
   "src/auto/text_00026990.cpp": [
+    "-/arch:SSE"
+  ],
+  "src/auto/text_000276E0.cpp": [
     "-/arch:SSE"
   ],
   "src/auto/text_00027950.cpp": [
@@ -569,9 +571,6 @@
   ],
   "src/auto/text_000DDB30.cpp": [
     "/Ob1"
-  ],
-  "src/auto/text_000DEBE0.cpp": [
-    "-/arch:SSE"
   ],
   "src/auto/text_000E1330.cpp": [
     "/Oy-"
