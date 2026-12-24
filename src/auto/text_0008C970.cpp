@@ -15,9 +15,7 @@ struct TrailHead { char unk0[8]; TrailVec pos; char unk14[8]; TrailNode *node; }
 #define TRAIL_EMIT(px, py, pz, u, v) \
   p.z = (pz); p.y = (py); p.x = (px); \
   _func_00137A20(); \
-  *(int *)&_D_00332738 = *(int *)&p.x; \
-  *(int *)&_D_0033273C = *(int *)&p.y; \
-  *(int *)&_D_00332740 = *(int *)&p.z; \
+  *(TrailVec *)&_D_00332738 = p; \
   _func_00137A60(n->color); \
   _func_00137A90(u, v);
 
