@@ -185,7 +185,7 @@
       p.mtx = param_2;
 #endif
 #if !B(13)
-      COPYB(p.d, d);
+      COPYB(p.d, DV);
 #endif
       COPYC(p.size, *(V3 *)(param_1 + 0xf4));
       COPYC(p.pos, *(V3 *)(param_1 + 0xe8));
