@@ -65,7 +65,9 @@
   V3 rem;
   int *pos;
   V3 v;
+#if !B(18)
   int speed;
+#endif
   float len;
   float step;
   List *list;
