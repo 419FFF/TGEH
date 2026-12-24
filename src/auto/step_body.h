@@ -20,7 +20,7 @@
   struct Entry { int a; int b; int obj; };
   struct List { Entry e[201]; int count; };
   struct Params {
-    int *mtx; V d; int base; V size; V pos;
+    int *mtx; V d; int base; V size; V at;
     List *list; uint flags; int speed; char hit; int owner;
   };
 #define VEC(p) (*(V *)(p))
