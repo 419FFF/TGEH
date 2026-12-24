@@ -416,33 +416,12 @@ extern int D_00307DB4;
 void func_000D6E80()
 {
     struct Level { char pad0[0x10]; short unk10; char pad12[6]; };
-    extern int D_0031E504;
-    extern int D_0031B9D0;
-    extern int D_0031BA60;
-    extern char D_0031B9C0;
-    extern char D_0031E4E0;
-    extern char D_0031E500;
-    extern char D_001DB028;
-    extern char D_0031BCA0;
-    extern char D_001DAF88;
-    extern char D_001DADE8;
-    extern char D_001DB01C;
-    extern char D_0031B910;
-    extern char D_001DABE8;
-    extern char D_001DB00C;
-    extern char D_001DAFFC;
-    extern char D_001DAFEC;
-    extern char D_001DAFE0;
-    extern char D_001DAFD0;
-    extern char D_001D70A4;
-    extern char D_001D7094;
-    extern char D_001D7084;
-    extern float D_0031E4E8;
-    extern float D_0031E4EC;
-    extern float D_0031E4F0;
-    extern int D_00307D08;
-    extern int D_00313A88;
-    extern int D_0031B864;
+    extern int D_0031E504, D_0031B9D0, D_0031BA60;
+    extern char D_0031B9C0, D_0031E4E0, D_0031E500;
+    extern char D_001DB028, D_0031BCA0, D_001DAF88, D_001DADE8, D_001DB01C, D_0031B910, D_001DABE8;
+    extern char D_001DB00C, D_001DAFFC, D_001DAFEC, D_001DAFE0, D_001DAFD0, D_001D70A4, D_001D7094, D_001D7084;
+    extern float D_0031E4E8, D_0031E4EC, D_0031E4F0;
+    extern int D_00307D08, D_00313A88, D_0031B864;
     void func_000D56C0(char *, int), func_000D50D0(char *, char *, int);
     void func_000D58C0(char *, char, int), func_000D5AD0(char *);
     void func_000D64F0(), func_000D6B70(), func_000D5810(), func_000D6C00();
@@ -492,19 +471,16 @@ void func_000D6E80()
         char cancel = func_000D5C80();
         if ((*(Level **)(D_00307D08 + 0x10))[D_00313A88].unk10 != 0 && D_0031E4E0 == 3) {
             count = 1;
-            switch (func_000D5A30()) {
-            case 0:
+            char selection = func_000D5A30();
+            if (selection == 0) {
                 func_00103990(func_001031C0(D_0031B9D0, &D_001DB00C), 0);
-                break;
-            case 3:
+            } else if (selection != 3) {
+                func_00103990(func_001031C0(D_0031B9D0, &D_001DAFE0), 0);
+            } else {
                 func_00103990(func_001031C0(D_0031B9D0, &D_001DAFFC), 0);
                 D_0031B9B0 = 0x16;
                 D_0031B900 = 0x1c;
                 D_0031E4EC = D_00307DB4;
-                break;
-            default:
-                func_00103990(func_001031C0(D_0031B9D0, &D_001DAFE0), 0);
-                break;
             }
         }
         if (func_000D5C00(count)) {
@@ -513,8 +489,9 @@ void func_000D6E80()
             func_000ECB20(0, 50.0f, 5.0f);
             func_00103990(func_001031C0(D_0031B9D0, &D_001DAFEC), 0);
         }
-        func_000D5AD0(cancel ? 0 : &D_0031BCA0);
-        goto draw;
+        if (cancel)
+            goto noBackdrop;
+        break;
     }
     case 0x16:
         func_000D6C00();
@@ -556,6 +533,9 @@ void func_000D6E80()
         return;
     }
     func_000D5AD0(&D_0031BCA0);
+    goto draw;
+noBackdrop:
+    func_000D5AD0(0);
 draw:
     func_000D64F0();
     if (func_000D5120() || D_0031B9C0) {
