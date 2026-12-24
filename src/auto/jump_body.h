@@ -447,7 +447,7 @@
                 self->vel.y *= 0.25f;
             }
             self->state = 0x10;
-            self->vel.x = 0;
+            vel->x = 0;
             self->vel.z = 0;
             D_002EEAA1 = 0;
             self->canGrab = 1;
