@@ -8,7 +8,7 @@ extern "C" unsigned int __cdecl _rotl(unsigned int, int);
 struct V3_00131060 { float x, y, z; };
 static __forceinline void cross_00131060(float *out, const float *a, const float *b)
 {
-      out[0] = a[1] * b[2] - b[1] * a[2];
+      out[0] = b[2] * a[1] - b[1] * a[2];
   out[1] = a[2] * b[0] - a[0] * b[2];
   out[2] = a[0] * b[1] - a[1] * b[0];
 }
@@ -72,7 +72,8 @@ void func_00130F00(float *out, float *m)
 void func_00131060(float *p1, float *p2, float *out)
 {
     float func_0012EA60(float *); float func_00131210(float); float func_00131260(float); int func_00130DD0(float *, float *, float *, float);
-    float d[3], c[3];
+    V3_00131060 d;
+    float c[3];
     float b[3], a[3];
     float ang, dot;
     ((int *)b)[0] = ((int *)p2)[0]; ((int *)b)[1] = ((int *)p2)[1]; ((int *)b)[2] = ((int *)p2)[2];
@@ -91,8 +92,8 @@ void func_00131060(float *p1, float *p2, float *out)
         return;
     }
     ang = func_00131260(dot);
-    func_00130DD0(d, b, c, ang);
-    if (dot_00131060(a, d) < 0.9995f)
+    func_00130DD0(&d.x, b, c, ang);
+    if (dotV_00131060(*(V3_00131060 *)a, d) < 0.9995f)
         ang = -ang;
     out[0] = c[0]; out[1] = c[1]; out[2] = c[2]; out[3] = ang;
 }
