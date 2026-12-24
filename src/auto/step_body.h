@@ -166,7 +166,12 @@
           omtx[14] = opt[2];
           func_0012F250(mtx, omtx, inv);
           if (!func_00112250(&box, mtx, opos)) {
+#undef e
+#ifdef E_INDEX
+            list->e[i] = list->e[list->count - 1];
+#else
             *e = list->e[list->count - 1];
+#endif
             list->count--;
             i--;
           }
