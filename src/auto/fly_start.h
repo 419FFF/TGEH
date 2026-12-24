@@ -229,7 +229,11 @@
     D_003159A0[5].obj = 0;
     for (i = 0; i < 10; i++)
         D_00315710[i].flag = 0;
-    D_00315F70 = (int)*func_0009C7A0(D_00314F14, D_001D9F58, 0);
+#ifndef TOINT
+#define TOINT (int)
+#endif
+#if !(CUT & 1)
+    D_00315F70 = TOINT*func_0009C7A0(D_00314F14, D_001D9F58, 0);
     D_00315F74 = (int)*func_0009C7A0(D_00314F14, D_001D9F44, 0);
     D_00315F78 = (int)*func_0009C7A0(D_00314F14, D_001D9F30, 0);
     D_00315F7C = (int)*func_0009C7A0(D_00314F14, D_001D9F1C, 0);
