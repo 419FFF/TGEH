@@ -30,5 +30,3 @@ struct TraceHit {
   char unk38[0x20];
 };
 
-struct V3_0003AD10 { int x, y, z; };
-#pragma optimize("y", on)
