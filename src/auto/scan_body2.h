@@ -208,6 +208,7 @@
         float *ext;
         unsigned int j;
         unsigned int k;
+        LD3;
         CP3B(&tA.x, f + 18);
         SET3(tD, 0.0f, f[22] * -1.25f, 0.0f);
         _func_0012E590(&tD.x, &tA.x);
