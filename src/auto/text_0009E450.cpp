@@ -87,10 +87,11 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
 #define EN (*en)
 #endif
 #if V & 16
-        if (EN.type == 2) {
+#define EN2 EN
 #else
-        if (f->e[j].type == 2) {
+#define EN2 f->e[j]
 #endif
+        if (EN2.type == 2) {
           switch ((unsigned short)EN.sub) {
           case 0:
             *(int*)(desc.rest[0] + 16 * outIndex) = EN.v[0];
