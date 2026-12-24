@@ -15,11 +15,6 @@ static inline int inl_strlen(const char *s)
     return (int)((unsigned)s - (unsigned)e);
 }
 
-static __forceinline int isPow2Size_001280C0(unsigned n)
-{
-  return n == 2 || n == 4 || n == 8 || n == 0x10 || n == 0x20 || n == 0x40 || n == 0x80 || n == 0x100 || n == 0x200 || n == 0x400;
-}
-
 void func_001280C0(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
 {
   extern char D_0000FF00;
@@ -28,10 +23,8 @@ void func_001280C0(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
   int func_00127C50(...);
   int func_00116A90(...);
   int func_00116FB0(...);
-  unsigned w, h, levels, lvl, n0, x, y;
-  unsigned char *s, *d, *src, *dst, *buf;
-  unsigned char *srcBase;
-  int rs;
+  unsigned w, h, levels, lvl, x, y;
+  unsigned char *src, *dst, *buf, *srcBase, *s0, *s1, *d;
 
   if (maxLv == 1) {
     img[0] &= 0xfffeffff;
@@ -39,13 +32,13 @@ void func_001280C0(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
     return;
   }
   w = img[9];
-  h = img[10];
   if ((w != 2 && w != 4 && w != 8 && w != 0x10 && w != 0x20 && w != 0x40 && w != 0x80 && w != 0x100 && w != 0x200 && w != 0x400) ||
-      (h != 2 && h != 4 && h != 8 && h != 0x10 && h != 0x20 && h != 0x40 && h != 0x80 && h != 0x100 && h != 0x200 && h != 0x400)) {
+      (img[10] != 2 && img[10] != 4 && img[10] != 8 && img[10] != 0x10 && img[10] != 0x20 && img[10] != 0x40 && img[10] != 0x80 && img[10] != 0x100 && img[10] != 0x200 && img[10] != 0x400)) {
     img[0] &= 0xfffeffff;
     img[0xb] = 1;
     return;
   }
+  h = img[10];
   levels = 0;
   if (w >= minW) {
     do {
@@ -60,36 +53,39 @@ void func_001280C0(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
       return;
     }
   }
-  func_00127D60(func_00128050((img[7] ? 0xffffffff : 0) & 0xff000000, 0xff0000, (int)&D_0000FF00, 0xff, img[0] | 0x10000), img);
+  func_00127D60(img, func_00128050(img[7] ? 0xff000000 : 0, 0xff0000, (int)&D_0000FF00, 0xff, img[0] | 0x10000));
   img[0xb] = levels;
-  n0 = func_00127C50(img);
+  levels = func_00127C50(img);
   srcBase = (unsigned char *)img[0xc];
-  buf = (unsigned char *)func_00116A90(n0 << 2, 1, 1);
+  buf = (unsigned char *)func_00116A90(levels << 2, 1, 1);
   h = img[10];
   img[0xc] = (unsigned)buf;
   w = img[9];
   memcpy(buf, srcBase, h * w * 4);
   src = buf;
   for (lvl = 0; lvl < img[0xb] - 1; lvl++) {
-    n0 = h * w;
+    dst = src + h * w * 4;
     h >>= 1;
     w >>= 1;
-    dst = src + n0 * 4;
-    if (h != 0) {
-      s = src;
-      d = dst;
-      rs = w * 8;
-      for (y = h; y != 0; y--) {
-        for (x = w; x != 0; x--) {
-          d[0] = (s[0] + s[4] + s[rs] + s[rs + 4]) >> 2;
-          d[1] = (s[1] + s[5] + s[rs + 1] + s[rs + 5]) >> 2;
-          d[2] = (s[2] + s[6] + s[rs + 2] + s[rs + 6]) >> 2;
-          d[3] = (s[3] + s[7] + s[rs + 3] + s[rs + 7]) >> 2;
-          d += 4;
-          s += 8;
-        }
-        s += rs;
+    d = dst;
+    s0 = src;
+    s1 = src + w * 8;
+    for (y = 0; y < h; y++) {
+      unsigned char *r0 = s0, *g0 = s0 + 1, *b0 = s0 + 2, *a0 = s0 + 3;
+      unsigned char *r1 = s1, *g1 = s1 + 1, *b1 = s1 + 2, *a1 = s1 + 3;
+      unsigned char *p = d;
+      for (x = 0; x < w; x++) {
+        p[0] = (unsigned)(r0[0] + r0[4] + r1[0] + r1[4]) >> 2;
+        p[1] = (unsigned)(g0[0] + g0[4] + g1[0] + g1[4]) >> 2;
+        p[2] = (unsigned)(b0[0] + b0[4] + b1[0] + b1[4]) >> 2;
+        p[3] = (unsigned)(a0[0] + a0[4] + a1[0] + a1[4]) >> 2;
+        r0 += 8; g0 += 8; b0 += 8; a0 += 8;
+        r1 += 8; g1 += 8; b1 += 8; a1 += 8;
+        p += 4;
       }
+      d += w * 4;
+      s0 += w * 16;
+      s1 += w * 16;
     }
     src = dst;
   }
