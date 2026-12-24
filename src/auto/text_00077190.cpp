@@ -17,7 +17,13 @@ struct MenuItem {
     void *func;
 };
 
-static __forceinline MenuItem *build_menu(MenuItem *a, MenuItem *b, MenuItem *c, MenuItem *d, MenuItem *e, MenuItem *f, MenuItem *g, MenuItem *h, MenuItem *i)
+struct Text {
+    char s[40];
+};
+
+#pragma optimize("gty", on)
+/* The body of func_00073260 (text_000727F0.cpp), which takes a in ebx only as a static function. */
+static __declspec(noinline) MenuItem *func_00073260(MenuItem *a, MenuItem *b, MenuItem *c, MenuItem *d, MenuItem *e, MenuItem *f, MenuItem *g, MenuItem *h, MenuItem *i)
 {
     int n = (a != 0) + (b != 0) + (c != 0) + (d != 0) + (e != 0) + (f != 0) + (g != 0) + (h != 0) + (i != 0) + 1;
     MenuItem *base = (MenuItem *)func_00116A90(n * sizeof(MenuItem), 1, 1);
@@ -43,12 +49,6 @@ static __forceinline MenuItem *build_menu(MenuItem *a, MenuItem *b, MenuItem *c,
     out->text = func_00116A90(2, 1, 1);
     *out->text = 0x2d;
     return base;
-}
-
-/* The body of func_00073260 (text_000727F0.cpp), which takes a in ebx only as a static function. */
-static __declspec(noinline) MenuItem *func_00073260(MenuItem *a, MenuItem *b, MenuItem *c, MenuItem *d, MenuItem *e, MenuItem *f, MenuItem *g, MenuItem *h, MenuItem *i)
-{
-    return build_menu(a, b, c, d, e, f, g, h, i);
 }
 
 extern char *D_00313BAC;
