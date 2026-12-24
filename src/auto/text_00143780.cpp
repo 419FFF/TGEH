@@ -31,24 +31,30 @@ void func_00143827(void) {
     func_001435DF(4);
 }
 
-int func_00143830(void *block, unsigned int size)
+volatile unsigned short func_00143830(void *block, unsigned int size)
 {
   extern int D_0037BCBC;
   int func_0010C459(void);
   int __stdcall func_0010E40E(int, int, void *, unsigned int);
   int func_001461CF(unsigned int);
   int result;
-
-  do {
+  do
+  {
     result = 0;
-    if (size <= 0xffffffe0) {
+    if (size <= 0xffffffe0)
+    {
       if (size == 0)
+      {
         size = 1;
+      }
       result = func_0010E40E(func_0010C459(), 0, block, size);
     }
-    if (result != 0 || D_0037BCBC == 0)
+    if (((result & 0xFFu) != 0) || (D_0037BCBC == 0))
+    {
       return result;
-  } while (func_001461CF(size) != 0);
+    }
+  }
+  while (func_001461CF(size) != 0);
   return 0;
 }
 
@@ -162,6 +168,7 @@ static __declspec(noinline) int func_00143A0D(int value) {
 }
 
 extern int func_001461EA(void *);
+#define READ_CHAR(s) func_00143A3F(0, (unsigned int **)(s))
 #pragma optimize("sy", on)
 unsigned int __fastcall func_00143A3F(void *unused, unsigned int **p) { if (--((int*)p)[1] >= 0) { unsigned char *c = (unsigned char*)p[0]; unsigned int r = *c; p[0] = (unsigned int*)(c + 1); return r; } return func_001461EA(p); }
 #pragma optimize("s", on)
