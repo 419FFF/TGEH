@@ -157,15 +157,53 @@ struct Vec4_18EB0 { float x, y, z, w; };
 #pragma optimize("y", on)
 void func_00018EB0(int param_1)
 {
+  struct Check {
+    static __forceinline bool inFront(int param_1, int *puVar1)
+    {
+      extern int D_00307DF8;
+      extern float D_001D2CEC;
+      int func_001100A0(...);
+      int func_0012F7A0(...);
+      float func_0012EA60(...);
+      int func_0012F6D0(...);
+      __declspec(align(16)) Vec4_18EB0 v;
+      float d[3];
+      int h1, h2;
+      v.x = *(float *)(D_00307DF8 + 0xe8);
+      v.y = *(float *)(D_00307DF8 + 0xec);
+      v.z = *(float *)(D_00307DF8 + 0xf0);
+      v.w = *(float *)(D_00307DF8 + 0xf4);
+      func_001100A0(*(int *)(D_00307DF8 + 0x2c), &h1);
+      func_0012F7A0(&v, h1);
+      d[0] = v.x - *(float *)&puVar1[0x6e];
+      d[1] = 0.0f;
+      d[2] = v.z - *(float *)&puVar1[0x70];
+      if (!(d[0] * d[0] + d[2] * d[2] < D_001D2CEC)) return false;
+      func_0012EA60(d);
+      func_001100A0(*(int *)(param_1 + 0x2c), &h2);
+      func_0012F6D0(d, h2);
+      return d[2] > 0.5f;
+    }
+    static __forceinline void rotate(void *m, float x, float y, float z, float w)
+    {
+      int func_00068DA0(...);
+      __declspec(align(16)) Vec4_18EB0 v;
+      v.x = x;
+      v.y = y;
+      v.z = z;
+      v.w = w;
+      func_00068DA0(m, &v, 0);
+    }
+  };
   int func_00056D50(...);
   int func_00056C00(...);
-  int func_001100A0(...);
-  extern float D_001D2CEC, D_001D27EC, D_001D27B8, D_001D29E0, D_001E461C;
+  extern float D_001E461C;
   extern char D_001D2CC4[];
-  extern int g_player, D_00307D04;
-  int anim_play(...);
+  extern int D_00307DF8;
+  extern int D_00307D04;
+  int func_000A22B0(...);
   float func_000A2310(...);
-  int anim_is_playing(...);
+  int func_000A2370(...);
   int func_000A22D0(...);
   int func_00045D00(...);
   int func_00045C20(...);
@@ -173,27 +211,19 @@ void func_00018EB0(int param_1)
   int func_00046F90(...);
   int func_001156D0(...);
   int func_0012F120(...);
-  int func_00068DA0(...);
   int func_00116800(...);
   int func_001155F0(...);
   int func_00116820(...);
   int func_00018A40(...);
-  int func_0012F7A0(...);
-  float func_0012EA60(...);
-  int func_0012F6D0(...);
   int func_00110060(...);
-  int *object_get_property(...);
+  int *func_0009C7A0(...);
   char func_00011D20(...);
   float func_00018D90(...);
-  int *puVar1, *puVar5, *piVar6;
-  float fVar2;
+  int *puVar1;
+  int *puVar5;
   bool bVar3;
   int iVar7;
-  int uVar9, uVar10, uVar11;
-  float local_6c[3];
-  int local_70;
   float local_74;
-  __declspec(align(16)) Vec4_18EB0 v;
   __declspec(align(16)) char local_50[64];
 
   puVar1 = *(int **)(param_1 + 0x110);
@@ -202,100 +232,72 @@ void func_00018EB0(int param_1)
   case 0:
     puVar1[0x20] = 2;
     func_00056D50(param_1, puVar1 + 0x20);
+    *puVar1 = 1;
     break;
   case 1:
     func_00056C00(param_1, puVar1 + 0x20);
-    if (puVar1[0x46] != 0x17) goto done;
-    v.x = *(float *)(g_player + 0xe8);
-    v.y = *(float *)(g_player + 0xec);
-    v.z = *(float *)(g_player + 0xf0);
-    v.w = *(float *)(g_player + 0xf4);
-    func_001100A0(*(int *)(g_player + 0x2c), &local_70);
-    func_0012F7A0(&v, local_70);
-    local_6c[0] = v.x - *(float *)&puVar1[0x6e];
-    local_6c[1] = 0.0f;
-    local_6c[2] = v.z - *(float *)&puVar1[0x70];
-    if (!(local_6c[0] * local_6c[0] + local_6c[2] * local_6c[2] < D_001D2CEC)) goto done;
-    func_0012EA60(local_6c);
-    func_001100A0(*(int *)(param_1 + 0x2c), &local_74);
-    func_0012F6D0(local_6c, *(int *)&local_74);
-    if (!(local_6c[2] > D_001D27EC)) goto done;
-    puVar5 = object_get_property(param_1, D_001D2CC4, 0);
-    uVar11 = puVar5[2]; uVar10 = puVar5[1]; uVar9 = *puVar5;
-    goto L28c1;
+    if (puVar1[0x46] == 0x17 && Check::inFront(param_1, puVar1)) {
+      puVar5 = func_0009C7A0(param_1, D_001D2CC4, 0);
+      func_000A22B0(param_1 + 100, 1, puVar5[0], puVar5[1], puVar5[2], 0x3e4ccccd);
+      *puVar1 = 2;
+      *(char *)&puVar1[0xb7] = 1;
+    }
+    break;
   case 2:
     if (func_00011D20(param_1) != 0) {
       func_000A22D0(param_1 + 100);
+      *puVar1 = 1;
       break;
     }
-    {
-      bVar3 = true;
-      if (*(char *)&puVar1[0xb7] != 0) {
-       if (*(float *)&puVar1[0xb6] <= func_000A2310(param_1 + 100)) {
+    bVar3 = true;
+    if (*(char *)&puVar1[0xb7] != 0) {
+      if (*(float *)&puVar1[0xb6] <= func_000A2310(param_1 + 100)) {
         *(char *)&puVar1[0xb7] = 0;
-        iVar7 = 0;
-        piVar6 = puVar1 + 0xb9;
-        do {
-          if (*piVar6 == 0) { puVar1[iVar7 * 5 + 0xb9] = 1; break; }
-          iVar7++;
-          piVar6 += 5;
-        } while (iVar7 < 3);
-       }
-      } else {
-        bVar3 = false;
+        for (iVar7 = 0; iVar7 < 3; iVar7++) {
+          if (puVar1[iVar7 * 5 + 0xb9] == 0) {
+            puVar1[iVar7 * 5 + 0xb9] = 1;
+            break;
+          }
+        }
       }
-      if (anim_is_playing(param_1 + 100) != 0) goto done;
+    } else {
+      bVar3 = false;
+    }
+    if (func_000A2370(param_1 + 100) == 0) {
       puVar5 = (int *)puVar1[0x21];
       *puVar1 = 3;
-      anim_play(param_1 + 100, 2, puVar5[0], puVar5[1], puVar5[2], 0x3e4ccccd);
+      func_000A22B0(param_1 + 100, 2, puVar5[0], puVar5[1], puVar5[2], 0x3e4ccccd);
       puVar1[199] = 0;
-      v = *(Vec4_18EB0 *)(g_player + 0xe8);
-      func_001100A0(*(int *)(g_player + 0x2c), &local_70);
-      func_0012F7A0(&v, local_70);
-      local_6c[0] = v.x - *(float *)&puVar1[0x6e];
-      local_6c[1] = 0.0f;
-      local_6c[2] = v.z - *(float *)&puVar1[0x70];
-      if (!(local_6c[0] * local_6c[0] + local_6c[2] * local_6c[2] < D_001D2CEC)) goto done;
-      func_0012EA60(local_6c);
-      func_001100A0(*(int *)(param_1 + 0x2c), &local_74);
-      func_0012F6D0(local_6c, *(int *)&local_74);
-      if (!(local_6c[2] > D_001D27EC)) goto done;
-      puVar5 = object_get_property(param_1, D_001D2CC4, 0);
-      uVar11 = puVar5[2]; uVar10 = puVar5[1]; uVar9 = *puVar5;
-  L28c1:
-      anim_play(param_1 + 100, 1, uVar9, uVar10, uVar11, 0x3e4ccccd);
-      *puVar1 = 2;
-      *(char *)&puVar1[0xb7] = 1;
-      goto done;
+      if (Check::inFront(param_1, puVar1)) {
+        puVar5 = func_0009C7A0(param_1, D_001D2CC4, 0);
+        func_000A22B0(param_1 + 100, 1, puVar5[0], puVar5[1], puVar5[2], 0x3e4ccccd);
+        *puVar1 = 2;
+        *(char *)&puVar1[0xb7] = 1;
+      }
     }
+    break;
   case 3:
     if (func_00011D20(param_1) != 0) {
       func_000A22D0(param_1 + 100);
       *puVar1 = 1;
     }
-    fVar2 = D_001E461C + *(float *)&puVar1[199];
-    *(float *)&puVar1[199] = fVar2;
-    if (!(fVar2 > D_001D27EC)) goto done;
-    *puVar1 = 1;
-    {
-    func_00110060(*(int *)(g_player + 0x2c), local_50);
-    func_00045D00(puVar1[0x3a], puVar1 + 0x6e);
-    func_00045C20(puVar1[0x3a], 1, 0);
-    if (func_000463C0(puVar1[0x3a], local_50 + 0x30, puVar1[0x3d]) == 0) {
-      puVar5 = (int *)puVar1[0x34];
-      anim_play(param_1 + 100, 2, puVar5[0], puVar5[1], puVar5[2], 0x3e4ccccd);
-      func_00046F90(puVar1[0x3a], *(int *)puVar1[0x35], *(int *)&D_001E461C, puVar1[0x42], 0, 0);
-      puVar1[0x46] = 0x17;
-    } else {
-      puVar1[0x46] = 0x11;
-    }
+    if ((*(float *)&puVar1[199] += D_001E461C) > 0.5f) {
+      *puVar1 = 1;
+      func_00110060(*(int *)(D_00307DF8 + 0x2c), local_50);
+      func_00045D00(puVar1[0x3a], puVar1 + 0x6e);
+      func_00045C20(puVar1[0x3a], 1, 0);
+      if (func_000463C0(puVar1[0x3a], local_50 + 0x30, puVar1[0x3d]) == 0) {
+        puVar5 = (int *)puVar1[0x34];
+        func_000A22B0(param_1 + 100, 2, puVar5[0], puVar5[1], puVar5[2], 0x3e4ccccd);
+        func_00046F90(puVar1[0x3a], *(int *)puVar1[0x35], *(int *)&D_001E461C, puVar1[0x42], 0, 0);
+        puVar1[0x46] = 0x17;
+      } else {
+        puVar1[0x46] = 0x11;
+      }
+      *puVar1 = 1;
     }
     break;
-  default:
-    goto done;
   }
-  *puVar1 = 1;
-done:
   if (puVar1[0x46] == 0x83) *puVar1 = 4;
   if (bVar3) {
     local_74 = func_00018D90(param_1);
@@ -304,23 +306,19 @@ done:
     local_74 = 0.0f;
   }
   if (*(char *)&puVar1[0xcb] == 0) {
-    if (*(float *)&puVar1[200] == D_001D27B8 && !bVar3) {
+    if (*(float *)&puVar1[200] == 0.0f && !bVar3) {
       *(char *)&puVar1[0xcb] = 1;
       func_001156D0(*(int *)(param_1 + 0x98));
     }
     if (*(char *)&puVar1[0xcb] == 0) {
-      if (*(float *)&puVar1[200] + D_001D29E0 < local_74)
-        *(float *)&puVar1[200] = *(float *)&puVar1[200] + D_001D29E0;
-      else if (*(float *)&puVar1[200] - D_001D29E0 > local_74)
-        *(float *)&puVar1[200] = *(float *)&puVar1[200] - D_001D29E0;
+      if (*(float *)&puVar1[200] + 0.1f < local_74)
+        *(float *)&puVar1[200] = *(float *)&puVar1[200] + 0.1f;
+      else if (*(float *)&puVar1[200] - 0.1f > local_74)
+        *(float *)&puVar1[200] = *(float *)&puVar1[200] - 0.1f;
       else
         *(float *)&puVar1[200] = local_74;
       func_0012F120(local_50);
-      v.x = 0.0f;
-      *(int *)&v.y = 0x3f800000;
-      v.z = 0.0f;
-      v.w = *(float *)&puVar1[200];
-      func_00068DA0(local_50, &v, 0);
+      Check::rotate(local_50, 0.0f, 1.0f, 0.0f, *(float *)&puVar1[200]);
       func_00116800(D_00307D04);
       func_001155F0(*(int *)(param_1 + 0x98), puVar1[0xca], local_50);
       func_00116820();
