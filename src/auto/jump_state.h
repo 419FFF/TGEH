@@ -349,23 +349,23 @@
     switch (self->jump.state) {
     case 2:
     case 7:
-        jump_stop_fall(self, newY - oldY);
+        STOP_FALL();
         self->vel.y -= (self->vel.y > 0.0f ? D_001E461C : D_001E461C) * 4000.0f;
         break;
     case 3:
-        jump_stop_fall(self, newY - oldY);
+        STOP_FALL();
         t = func_000A1EE0(self->anims[1]);
-        self->vel.y -= (self->vel.y > 0.0f || t > 12.0f ? D_001E461C : D_001E461C * D_001E461C) * 4000.0f;
+        FALL(12.0f);
         break;
     case 4:
-        jump_stop_fall(self, newY - oldY);
+        STOP_FALL();
         t = func_000A1EE0(self->anims[2]);
-        self->vel.y -= (self->vel.y > 0.0f || t > 18.0f ? D_001E461C : D_001E461C * D_001E461C) * 4000.0f;
+        FALL(18.0f);
         break;
     case 8:
         t = func_000A1EE0(self->anims[4]);
         if (t <= self->poundDelay) {
-            jump_stop_fall(self, newY - oldY);
+            STOP_FALL();
             self->vel.y -= D_001E461C * 4000.0f;
         } else if (self->landed) {
             self->vel.y = 0;
