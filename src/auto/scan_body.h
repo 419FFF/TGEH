@@ -170,7 +170,6 @@
         float q1[2];
         float q2[2];
         float p1[2];
-        float p2[2];
         float out[2];
         float dot;
         float dist;
