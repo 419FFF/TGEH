@@ -386,31 +386,63 @@ void func_00133860(S33860 *p)
   RtlLeaveCriticalSection(&D_003326AC);
 }
 
-/* temporary: to read ApplyMaterial's code with this file's flags */
-#define _D_003326AC _D_003326AC_lock
-#define func_00133AD0 func_00133AD0_copy
-#define func_0014BB30 func_0014BB30_copy
-#include "text_00133F30.cpp"
-#undef _D_003326AC
-#undef func_00133AD0
-#undef func_0014BB30
-#pragma optimize("", on)
-
-void _func_001339F0(S_00133F30 *p)
+/* Sets a texture stage state through the game's cache of them. */
+static __declspec(noinline) void _func_001339F0(int stage, int type, int value)
 {
-    ApplyMaterial<0>(p);
+    extern int _D_00332458[], _D_00159EF0[], _D_001D5D08[];
+    extern int _D_00159EE8;
+    extern void __stdcall _func_00149F20(int, int);
+    extern void __stdcall _func_0014A0A0(int, int);
+    extern void __stdcall _func_0014A0E0(int, int);
+    extern void __stdcall _func_0014A030(int, int, int);
+
+    if (_D_00332458[stage * 32 + type] == value)
+        return;
+    if (type < 12) {
+        int flags = _D_00159EE8 | (1 << stage);
+        _D_00159EF0[stage * 32 + type] = value;
+        _D_00332458[stage * 32 + type] = value;
+        _D_00159EE8 = flags;
+        return;
+    }
+    if (type < 22) {
+        int flags = _D_00159EE8 | _D_001D5D08[type];
+        _D_00159EF0[stage * 32 + type] = value;
+        _D_00332458[stage * 32 + type] = value;
+        _D_00159EE8 = flags;
+        return;
+    }
+    if (type == 28)
+        _func_00149F20(stage, value);
+    else if (type == 29)
+        _func_0014A0A0(stage, value);
+    else if (type == 30)
+        _func_0014A0E0(stage, value);
+    else if (type <= 27)
+        _func_0014A030(stage, type, value);
+    _D_00332458[stage * 32 + type] = value;
 }
 
-void _func_00133AB0(unsigned char i)
+/* Sets a stage's texture. */
+static __declspec(noinline) void _func_00133AB0(unsigned char stage, int texture)
 {
-  extern int _D_00332380[];
-  short new_var;
-  extern void __stdcall _func_0014BB30(int, int);
-  if ((new_var = _D_00332380[i]) != 0)
-  {
-    _func_0014BB30(i, 0);
-    _D_00332380[i] = 0;
-  }
+    extern int _D_00332380[];
+    extern void __stdcall _func_0014BB30(int, int);
+
+    if (_D_00332380[stage] != texture) {
+        _func_0014BB30(stage, texture);
+        _D_00332380[stage] = texture;
+    }
+}
+
+/* STAND-IN, not in the game: the two statics above are only emitted, with the original's register arguments, when
+   a caller is in the same file. Their real callers (_func_00133DD0 and _func_00133F30) were in this file in the
+   original, but the analysis put them in text_00133DD0.cpp and text_00133F30.cpp. Remove this function when those
+   files are joined with this one. */
+void func_001339F0_callers_stand_in(int stage, int type, int value)
+{
+    _func_001339F0(stage, type, value);
+    _func_00133AB0(stage, 0);
 }
 
 extern "C" void __stdcall func_0014BB30(int, int);
