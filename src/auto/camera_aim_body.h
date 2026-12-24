@@ -75,6 +75,41 @@
     __declspec(align(16)) float origin[4];
     __declspec(align(16)) float direction[4];
     float angles[4];
+#elif FRAME == 10
+    struct __declspec(align(16)) M { float v[4][4]; } mV, basisV;
+    struct __declspec(align(16)) V { float x, y, z, w; } originV;
+    struct __declspec(align(16)) W { float x, y, z; } directionV;
+    struct { float x, y; } anglesV;
+#define origin (&originV.x)
+#define direction (&directionV.x)
+#define angles (&anglesV.x)
+#define basis basisV.v[0]
+#define m mV.v[0]
+#elif FRAME == 11
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float basis[16];
+    float angles[2];
+    float vecs[2][4];
+#define direction vecs[0]
+#define origin vecs[1]
+#elif FRAME == 12
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float basis[16];
+    __declspec(align(16)) float origin[4];
+    float direction[4];
+    float angles[2];
+#elif FRAME == 13
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float basis[16];
+    float origin[4];
+    float direction[4];
+    float angles[2];
+#elif FRAME == 14
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float basis[16];
+    float origin[4];
+    float direction[3];
+    float angles[2];
 #elif FRAME == 9
     __declspec(align(16)) float m[16];
     __declspec(align(16)) float basis[16];
