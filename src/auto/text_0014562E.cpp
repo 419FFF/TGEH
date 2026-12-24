@@ -288,25 +288,34 @@ void func_0014607B(void) {
     func_001435DF(13);
 }
 
-int __stdcall _func_00146084(int arg)
+int _func_00146084(int arg)
 {
     extern int D_0037C408, D_0037C1A4;
-    extern int (*D_002E8B7C)(void);
-    extern int (*D_002E8B80)(void);
     extern void __cdecl _func_00145F63(int);
-    extern void __cdecl _func_001429CB(int);
+    int __cdecl _func_001460AC(int);
     if (D_0037C408 == 0) {
         D_0037C1A4 = -3;
         _func_00145F63(0);
         D_0037C408 = 1;
         return 0;
     }
-    if (arg != 0) {
-        if (D_002E8B7C != 0) D_002E8B7C();
-    } else {
-        if (D_002E8B80 != 0) D_002E8B80();
-        _func_001429CB(0);
-    }
+    return _func_001460AC(arg);
+}
+
+void __stdcall func_001460AC(int param_1)
+{
+  extern void (*D_002E8B7C)(void);
+  extern void (*D_002E8B80)(void);
+  void func_001429CB(int);
+
+  if (param_1) {
+    if (D_002E8B7C)
+      D_002E8B7C();
+  } else {
+    if (D_002E8B80)
+      D_002E8B80();
+    func_001429CB(0);
+  }
 }
 
 int func_001460D6(void)
