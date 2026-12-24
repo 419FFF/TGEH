@@ -770,9 +770,6 @@
     "/Oi-",
     "-/arch:SSE"
   ],
-  "src/auto/text_00130F00.cpp": [
-    "-/arch:SSE"
-  ],
   "src/auto/text_001313C0.cpp": [
     "-/arch:SSE"
   ],
