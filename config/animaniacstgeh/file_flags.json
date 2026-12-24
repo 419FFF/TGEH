@@ -812,6 +812,10 @@
     "/Op",
     "-/arch:SSE"
   ],
+  "src/auto/text_00136320.cpp": [
+    "/Op",
+    "-/arch:SSE"
+  ],
   "src/auto/text_00137090.cpp": [
     "-/arch:SSE"
   ],
