@@ -402,97 +402,81 @@ void _func_0008F380(unsigned int *param) {
 
 void func_0008F400(void)
 {
-  struct E { int w[7]; };
+  struct E { int type; float x, y, z, t, dt, life; };
+  struct L { int a; float col[4]; float b, c, d, e; };
   extern unsigned int D_00302DA8;
   extern int D_00302DA4;
-  extern float D_001D27B0, D_001D27B8, D_001D27FC;
+  extern float D_001D27FC;
   extern unsigned int D_00302A18[];
-  int func_001383B0(...);
-  int func_00138440(...);
-  int func_0012F120(...);
-  int func_00084080(...);
-  int func_00095AA0(...);
-  int func_0011F8D0(...);
-  int func_0010FB70(...);
-  int func_0011FD20(...);
-  int func_0011F920(...);
-  float func_000957F0(...);
-  int func_001105E0(...);
-  int func_00110000(...);
-  int func_00096940(...);
-  int func_00095A30(...);
-  int func_001206B0(...);
-  int func_0011F960(...);
-  int func_00110420(...);
+  void func_001383B0(void);
+  void func_00138440(int);
+  void func_0012F120(float *);
+  int func_00084080(int);
+  void func_00095AA0(int);
+  void func_0011F8D0(int, L *);
+  void func_0010FB70(int, int, int);
+  void func_0011FD20(void);
+  int func_0011F920(int);
+  float func_000957F0(float *, int *, int);
+  void func_001105E0(int, float *, int);
+  void func_00110000(int);
+  int func_00096940(int);
+  void func_00095A30(int);
+  void func_001206B0(void);
+  void func_0011F960(int);
+  void func_00110420(int, int);
   unsigned int i;
-  int *p;
+  E *p;
   int obj;
   int h;
-  float *q;
-  double f;
+  int hit;
+  L light;
   __declspec(align(16)) float m[16];
-  int c[9];
 
-  p = (int *)D_00302A18;
+  p = (E *)D_00302A18;
   if (D_00302DA8 != 0) {
     func_001383B0();
     func_00138440(1);
     func_0012F120(m);
-    i = 0;
-    if (D_00302DA8 != 0) {
-      do {
-        q = (float *)p;
-        if ((q[4] = (double)q[5] + q[4]) > q[6]) {
-          D_00302DA8--;
-          *(E *)p = *(E *)((char *)D_00302A18 + D_00302DA8 * 0x1c);
-          i--;
-          p -= 7;
-        } else {
-          obj = func_00084080(p[0]);
-          if (obj != 0) {
-            func_00095AA0(obj);
-            f = D_001D27B0 - (double)q[4] / q[6];
-            c[1] = 0;
-            c[2] = 0;
-            c[3] = 0;
-            c[4] = 0;
-            c[5] = 0;
-            c[6] = 0;
-            c[7] = 0;
-            c[8] = 0;
-            c[0] = 0;
-            c[1] = 0x3f800000;
-            c[2] = 0x3f800000;
-            c[3] = 0x3f800000;
-            c[4] = 0x3f800000;
-            *(float *)&c[6] = f;
-            if (f < D_001D27B8) {
-              c[6] = 0;
-            }
-            func_0011F8D0(D_00302DA4, c);
-            func_0010FB70(obj, D_00302DA4, 3);
-            func_0011FD20();
-            h = func_0011F920(obj);
-            m[13] = q[2] - D_001D27FC;
-            m[0] = q[4];
-            m[12] = q[1];
-            m[14] = q[3];
-            m[5] = m[0];
-            m[10] = m[0];
-            m[13] = (double)func_000957F0(&m[12], c, 1) + m[13];
-            func_001105E0(obj, m, 0);
-            func_00110000(obj);
-            if (c[0] == 0 || func_00096940(c[0]) == 0) {
-              func_00095A30(obj);
-              func_001206B0();
-            }
-            func_0011F960(h);
-            func_00110420(obj, D_00302DA4);
+    for (i = 0; i < D_00302DA8; i++, p++) {
+      if ((p->t += p->dt) > p->life) {
+        D_00302DA8--;
+        *p = ((E *)D_00302A18)[D_00302DA8];
+        i--;
+        p--;
+      } else {
+        obj = func_00084080(p->type);
+        if (obj != 0) {
+          func_00095AA0(obj);
+          memset(&light, 0, sizeof(light));
+          light.a = 0;
+          light.col[0] = 1.0f;
+          light.col[1] = 1.0f;
+          light.col[2] = 1.0f;
+          light.col[3] = 1.0f;
+          light.c = 1.0f - p->t / p->life;
+          if (light.c < 0.0f) light.c = 0.0f;
+          func_0011F8D0(D_00302DA4, &light);
+          func_0010FB70(obj, D_00302DA4, 3);
+          func_0011FD20();
+          h = func_0011F920(obj);
+          m[0] = p->t;
+          m[5] = p->t;
+          m[10] = p->t;
+          m[12] = p->x;
+          m[13] = p->y - D_001D27FC;
+          m[14] = p->z;
+          m[13] += func_000957F0(&m[12], &hit, 1);
+          func_001105E0(obj, m, 0);
+          func_00110000(obj);
+          if (hit == 0 || func_00096940(hit) == 0) {
+            func_00095A30(obj);
+            func_001206B0();
           }
+          func_0011F960(h);
+          func_00110420(obj, D_00302DA4);
         }
-        i++;
-        p += 7;
-      } while (i < D_00302DA8);
+      }
     }
   }
 }
