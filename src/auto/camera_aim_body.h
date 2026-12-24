@@ -296,6 +296,58 @@
         origin[1] = y;
         *(int *)&origin[2] = *(int *)&basis[14];
     }
+#elif MOVE == 28
+    {
+        Vec3_000A0780 t;
+        t.x = basis[12] + basis[8] * D_001E4634;
+        t.y = basis[13] + basis[9] * D_001E4634;
+        basis[14] += basis[10] * D_001E4634;
+        origin[0] = t.x;
+        origin[1] = t.y;
+        *(int *)&origin[2] = *(int *)&basis[14];
+    }
+#elif MOVE == 29
+    {
+        float x = basis[12] + basis[8] * D_001E4634;
+        float y = basis[13] + basis[9] * D_001E4634;
+        float d[2];
+        basis[14] += basis[10] * D_001E4634;
+        d[0] = x;
+        d[1] = y;
+        origin[0] = x;
+        origin[1] = y;
+        *(int *)&origin[2] = *(int *)&basis[14];
+    }
+#elif MOVE == 30
+    {
+        float t[3];
+        t[0] = basis[12] + basis[8] * D_001E4634;
+        t[1] = basis[13] + basis[9] * D_001E4634;
+        t[2] = basis[14] + basis[10] * D_001E4634;
+        *(Vec3_000A0780 *)origin = *(Vec3_000A0780 *)t;
+    }
+#elif MOVE == 31
+    {
+        Vec3_000A0780 t;
+        t.x = basis[12] + basis[8] * D_001E4634;
+        t.y = basis[13] + basis[9] * D_001E4634;
+        t.z = basis[14] + basis[10] * D_001E4634;
+        basis[14] = t.z;
+        origin[0] = t.x;
+        origin[1] = t.y;
+        *(int *)&origin[2] = *(int *)&t.z;
+    }
+#elif MOVE == 32
+    {
+        float x = basis[12] + basis[8] * D_001E4634;
+        float y = basis[13] + basis[9] * D_001E4634;
+        *(float *)&basis[14] += basis[10] * D_001E4634;
+        origin[0] = x;
+        origin[1] = y;
+        *(int *)&origin[2] = *(int *)&basis[14];
+        origin[0] = x;
+        origin[1] = y;
+    }
 #elif MOVE == 25
     {
         double x = basis[12] + basis[8] * D_001E4634;
