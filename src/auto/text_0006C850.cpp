@@ -284,9 +284,9 @@ void func_0006C850(uint *param_1, int *param_2)
       V3 a;
       a.x = center[0];
       unsigned tris = D_0032F710;
+      float best = 3.4028235e+38f;
       a.y = center[1];
       a.z = center[2];
-      float best = 3.4028235e+38f;
       func_0012F610(&a, (void *) (*param_2));
       register V4 c;
       center = (float *) (param_2[4] + 0x48);
