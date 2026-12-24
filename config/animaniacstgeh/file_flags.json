@@ -284,6 +284,10 @@
     "/Oy-"
   ],
   "src/auto/text_0006D7A0.cpp": [
+    "-/arch:SSE",
+    "/G6"
+  ],
+  "src/auto/text_0006E760.cpp": [
     "-/arch:SSE"
   ],
   "src/auto/text_0006F6C0.cpp": [
