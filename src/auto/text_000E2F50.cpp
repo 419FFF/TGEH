@@ -501,19 +501,17 @@ void _func_000E3C00(int arg, char *p)
   extern int D_003227F8;
   extern char *D_00307DF8;
   extern float D_001E461C;
-  extern float D_001D31D0;
-  extern float D_001DBF48;
-  extern float D_001D35F8;
-  extern float D_001D27B8;
-  struct V3 { int x, y, z; };
-  union { float f; int *m; } u;
-  float sum;
+  struct __declspec(align(16)) V3 { int x, y, z; };
+  struct __declspec(align(16)) Mat { int m[16]; };
+  struct Node { char unk0[0x38]; float y; };
+  struct Seg { char unk0[0xc]; int state; Node *node; char unk14[8]; float pos; char unk20[0xc]; float vel; float timer; char unk34[0x40]; };
+  struct Chain { char unk0[0x2e0]; Seg seg[19]; char unkB7C[4]; float speed; char unkB84[4]; int attached; };
+  Chain *c = (Chain *)p;
   char *cur;
   V3 vec;
-  char *e;
-  int k;
+  int i;
   int *obj;
-  __declspec(align(16)) int mat[15];
+  Mat mat;
 
   cur = 0;
   if (D_003080FC != 0) {
@@ -522,75 +520,74 @@ void _func_000E3C00(int arg, char *p)
       cur = (char *)obj[4];
     }
   } else {
-    if (*(int *)(p + 0xb88) != 0) {
-      cur = *(char **)(*(int *)(p + 0xb88) + 0x10);
+    if (c->attached != 0) {
+      cur = *(char **)(c->attached + 0x10);
     }
   }
-  obj = (int *)func_000E3BB0(p, cur);
-  D_003227F8 = (int)obj;
+  obj = (int *)(D_003227F8 = func_000E3BB0(p, cur));
   if (obj != 0) {
-    func_001100A0(*(int *)(cur + 0x2c), &sum);
-    func_001100A0(*(int *)(D_00307DF8 + 0x2c), &u.m);
-    vec.x = u.m[0xc];
-    vec.y = u.m[0xd];
-    vec.z = u.m[0xe];
-    func_0012F890(&vec, *(int *)&sum);
-    *(int **)(p + 0xb88) = obj;
+    int *from;
+    int *m;
+    func_001100A0(*(int *)(cur + 0x2c), &from);
+    func_001100A0(*(int *)(D_00307DF8 + 0x2c), &m);
+    vec.x = m[0xc];
+    vec.y = m[0xd];
+    vec.z = m[0xe];
+    func_0012F890(&vec, from);
+    c->attached = (int)obj;
   }
-  *(int *)&u.f = *(int *)(p + 0xb80);
-  *(int *)(p + 0xb34) = *(int *)&u.f;
-  *(float *)(p + 0xb24) = D_001E461C * u.f + *(float *)(p + 0xb24);
-  sum = 0;
-  func_000E34A0(p, p + 0xb08);
-  e = p + 0xa94;
-  k = 0x12;
-  do {
-    sum = sum + *(float *)(*(char **)(e + 0x84) + 0x38) + *(float *)(*(char **)(e + 0x10) + 0x38);
-    switch (*(int *)(e + 0xc)) {
+  float speed = c->speed;
+  c->seg[18].vel = speed;
+  c->seg[18].pos = D_001E461C * speed + c->seg[18].pos;
+  float sum = 0;
+  func_000E34A0(p, &c->seg[18]);
+  for (i = 17; i >= 0; i--) {
+    sum += c->seg[i + 1].node->y;
+    sum += c->seg[i].node->y;
+    switch (c->seg[i].state) {
     case 0:
-      *(int *)(e + 0xc) = 1;
+      c->seg[i].state = 1;
     case 1:
-      *(float *)(e + 0x2c) = u.f;
-      *(float *)(e + 0x1c) = *(float *)(p + 0xb24) - sum;
+      c->seg[i].vel = speed;
+      c->seg[i].pos = c->seg[18].pos - sum;
       break;
     case 2:
-      *(int *)(e + 0xc) = 3;
-      *(float *)(e + 0x30) = 0;
+      c->seg[i].state = 3;
+      c->seg[i].timer = 0;
     case 3:
-      *(float *)(e + 0x30) = D_001E461C + *(float *)(e + 0x30);
-      *(float *)(e + 0x1c) = *(float *)(p + 0xb24) - sum;
-      if (*(float *)(e + 0x30) > D_001D31D0) {
-        *(int *)(e + 0xc) = 4;
+      c->seg[i].timer = D_001E461C + c->seg[i].timer;
+      c->seg[i].pos = c->seg[18].pos - sum;
+      if (c->seg[i].timer > 7.0f) {
+        c->seg[i].state = 4;
       }
       break;
     case 4:
-      *(float *)(e + 0x1c) = D_001E461C * *(float *)(e + 0x2c) + *(float *)(e + 0x1c);
-      *(float *)(e + 0x2c) = *(float *)(e + 0x2c) - (*(float *)(e + 0x2c) * D_001DBF48 + D_001D35F8) * D_001E461C;
-      if (*(float *)(e + 0x2c) < D_001D27B8) {
-        *(int *)(e + 0xc) = 5;
-        *(float *)(e + 0x2c) = 0;
+      c->seg[i].pos = D_001E461C * c->seg[i].vel + c->seg[i].pos;
+      c->seg[i].vel -= (c->seg[i].vel * 0.25f + 50.0f) * D_001E461C;
+      if (c->seg[i].vel < 0.0f) {
+        c->seg[i].state = 5;
+        c->seg[i].vel = 0;
       }
       break;
     case 5:
-      *(float *)(e + 0x1c) = D_001E461C * *(float *)(e + 0x2c) + *(float *)(e + 0x1c);
-      *(float *)(e + 0x2c) = *(float *)(e + 0x2c) - (*(float *)(e + 0x2c) * D_001DBF48 + D_001D35F8) * D_001E461C;
-      if (*(float *)(e + 0x2c) < D_001D27B8) {
-        *(float *)(e + 0x2c) = 0;
+      c->seg[i].pos = D_001E461C * c->seg[i].vel + c->seg[i].pos;
+      c->seg[i].vel -= (c->seg[i].vel * 0.25f + 50.0f) * D_001E461C;
+      if (c->seg[i].vel < 0.0f) {
+        c->seg[i].vel = 0;
       }
       break;
     }
-    func_000E34A0(p, e);
-    e -= 0x74;
-    k--;
-  } while (k != 0);
+    func_000E34A0(p, &c->seg[i]);
+  }
   if (cur != 0) {
-    func_001100A0(*(int *)(cur + 0x2c), &u.m);
-    func_0012F7A0(&vec, u.m);
-    func_00110060(*(int *)(D_00307DF8 + 0x2c), mat);
-    mat[12] = vec.x;
-    mat[13] = vec.y;
-    mat[14] = vec.z;
-    func_001105E0(*(int *)(D_00307DF8 + 0x2c), mat, 0);
+    int *m;
+    func_001100A0(*(int *)(cur + 0x2c), &m);
+    func_0012F7A0(&vec, m);
+    func_00110060(*(int *)(D_00307DF8 + 0x2c), &mat);
+    mat.m[12] = vec.x;
+    mat.m[13] = vec.y;
+    mat.m[14] = vec.z;
+    func_001105E0(*(int *)(D_00307DF8 + 0x2c), &mat, 0);
   }
   func_000E3430();
   func_000E31C0(arg);
