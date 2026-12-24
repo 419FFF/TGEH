@@ -181,7 +181,7 @@
 #undef eb
 #define ea edges[edgeCount].a
 #define eb edges[edgeCount].b
-#define COPY3(d, s) (*(Vec6B690 *) (d) = *(Vec6B690 *) (s))
+#define COPY3(d, s) Vec3Copy(d, s)
         COPY3(ea, tri->v0);
         COPY3(eb, tri->v1);
         edgeTri[edgeCount] = idx[i];
