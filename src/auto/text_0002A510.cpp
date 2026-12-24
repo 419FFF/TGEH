@@ -8,14 +8,15 @@ extern "C" void *memset(void *, int, unsigned int);
 
 void _func_0002A510(char *o)
 {
+  struct Vec3 { float x, y, z; void Set(float a, float b, float c) { x = a; y = b; z = c; } };
+  struct Angle { static float Degrees(float radians) { return radians * 57.2957764f; } };
+  struct ModelInfo { int mesh; int unk_4, unk_8, unk_C; char unk_10, unk_11, unk_12, unk_13; };
   extern int D_00307D04, D_00308158, D_00313B54;
   extern char D_001D2BD8, D_001D2BC4, D_001D3A28, D_001D3A20, D_001D3A18, D_001D3A0C, D_001D3A00;
   extern char D_001D39F8, D_001D39F0, D_001D39EC, D_001D39DC, D_001D39D0, D_001D39C8, D_001D39B8, D_001D39A8;
   extern char D_001D399C, D_001D3990, D_001D3984, D_001D3978, D_001D396C, D_001D395C, D_001D394C, D_001D393C;
   extern char D_001D29C7, D_001D3934, D_001D3928, D_001D3918, D_001D3908, D_001D2E3C, D_001D3258, D_001D3248;
   extern char D_001D38F4, D_001D38E0, D_001D38CC, D_001D38BC;
-  extern char D_001D2E34[8], D_001D2E30[2], D_001D2E28[5];
-  extern float D_001D2BC0, D_001D290C, D_001D27B8, D_001D39B4, D_001D38F0, D_001D38B8;
   void func_00116800(int);
   char *func_00116A90(int, int, int);
   void func_00116820(void);
@@ -26,17 +27,17 @@ void _func_0002A510(char *o)
   unsigned int func_000482B0(int, char *);
   float func_0011F6C0(int, int);
   float func_0012EA60(float *);
-  void func_00048640(char *, char *, char *, float *, int, int);
+  void func_00048640(int *, char *, char *, float *, int, int);
   float func_00047510(float, float);
   float func_00131220(float);
   int sound_find(char *, void *);
   void func_00131990(char *);
-  void func_000EBB10(char *, int *);
+  void func_000EBB10(char *, ModelInfo *);
   void func_00110170(int);
   void func_00110330(int, int);
   int func_00131460(int);
   float func_001312E0(float, float);
-  int func_00029F00(int, unsigned short);
+  int func_00029F00(int, int);
   void func_00130700(float *, float *);
   void func_0012F120(float *);
   void func_0012FCF0(float *, float);
@@ -47,16 +48,14 @@ void _func_0002A510(char *o)
   float *f;
   int *ip;
   char **name;
-  float v[3];
-  int info[5];
-  __declspec(align(16)) float m1[16];
   __declspec(align(16)) float m2[16];
-  char buf[128];
+  __declspec(align(16)) float m1[16];
 
+  char **slot = (char **)(o + 0x110);
   func_00116800(D_00307D04);
-  *(char **)(o + 0x110) = func_00116A90(0xf8, 1, 1);
+  *slot = func_00116A90(0xf8, 1, 1);
   func_00116820();
-  s = *(char **)(o + 0x110);
+  s = *slot;
   memset(s, 0, 0xf8);
   ip = (int *)object_get_property(o, &D_001D2BD8, 0);
   if (ip)
@@ -67,15 +66,16 @@ void _func_0002A510(char *o)
   }
   f = (float *)object_get_property(o, &D_001D2BC4, 0);
   if (f)
-    func_0012FE20(m1, f[0] * D_001D2BC0, f[1] * D_001D2BC0, f[2] * D_001D2BC0);
+    func_0012FE20(m1, f[0] * 0.0174532942f, f[1] * 0.0174532942f, f[2] * 0.0174532942f);
   else
     func_0012F0F0(m1);
   name = (char **)object_get_property(o, &D_001D3A28, 0);
   if (name && *name && **name)
   {
+    float v[3];
     int r = func_0009CBF0(D_00308158, *name) + 4;
-    char *a = s + 0x54;
-    *(int *)a = r;
+    int *a = (int *)(s + 0x54);
+    *a = r;
     s[0x59] = 0;
     *(float *)(s + 0x50) = (float)func_000482B0(r, s + 0x20);
     ip = (int *)object_get_property(o, &D_001D3A20, 0);
@@ -84,26 +84,16 @@ void _func_0002A510(char *o)
     else
     {
       f = (float *)object_get_property(o, &D_001D3A18, 1);
-      *(float *)(s + 0x5c) = func_0011F6C0(*(int *)a, 0x19) / *f;
+      *(float *)(s + 0x5c) = func_0011F6C0(*a, 0x19) / *f;
     }
     f = (float *)object_get_property(o, &D_001D3A0C, 0);
     if (f)
-    {
-      if (*f != D_001D27B8)
-        *(int *)s = 1;
-      else
-        *(int *)s = 0;
-    }
+      *(int *)s = *f ? 1 : 0;
     else
       *(int *)s = 1;
     f = (float *)object_get_property(o, &D_001D3A00, 0);
     if (f)
-    {
-      if (*f != D_001D27B8)
-        s[0x58] = 1;
-      else
-        s[0x58] = 0;
-    }
+      s[0x58] = *f ? 1 : 0;
     else
       s[0x58] = 0;
     v[0] = m1[8];
@@ -118,22 +108,17 @@ void _func_0002A510(char *o)
     *(int *)s = 0;
   f = (float *)object_get_property(o, &D_001D39F8, 0);
   if (f)
-    *(float *)(s + 0x30) = *f * D_001D2BC0;
+    *(float *)(s + 0x30) = *f * 0.0174532942f;
   f = (float *)object_get_property(o, &D_001D39F0, 0);
   if (f)
-    *(float *)(s + 0x34) = *f * D_001D2BC0;
+    *(float *)(s + 0x34) = *f * 0.0174532942f;
   f = (float *)object_get_property(o, &D_001D39EC, 0);
   *(float **)(s + 0x60) = f;
-  if (f && *f != D_001D27B8)
+  if (f && *f)
   {
     f = (float *)object_get_property(o, &D_001D39DC, 0);
     if (f)
-    {
-      if (*f != D_001D27B8)
-        *(int *)(s + 4) = 1;
-      else
-        *(int *)(s + 4) = 0;
-    }
+      *(int *)(s + 4) = *f ? 1 : 0;
     else
       *(int *)(s + 4) = 1;
     if (*(int *)(s + 4) == 1)
@@ -149,11 +134,11 @@ void _func_0002A510(char *o)
   }
   *(float *)(s + 0x2c) = func_00047510(m1[8], m1[10]);
   f = (float *)object_get_property(o, &D_001D39C8, 0);
-  if (f && *f != D_001D27B8)
+  if (f && *f)
   {
     f = (float *)object_get_property(o, &D_001D39B8, 0);
     if (f)
-      *(float *)(s + 0x68) = func_00131220(*f * D_001D39B4);
+      *(float *)(s + 0x68) = func_00131220(*f * 4000.0f);
     ip = (int *)object_get_property(o, &D_001D39A8, 0);
     if (ip)
       *(int *)(s + 0x6c) = *ip;
@@ -188,7 +173,7 @@ void _func_0002A510(char *o)
     *(int *)(s + 0x98) = *ip;
   if (*(int *)(s + 8) != 0)
   {
-    if (*(float *)(s + 0x98) == D_001D27B8)
+    if (!*(float *)(s + 0x98))
       *(float *)(s + 0x98) = *(float *)(o + 0xf8) + *(float *)(o + 0xf8);
     *(int *)(s + 0x80) = 0;
     *(int *)(s + 0xa0) = sound_find(o, &D_001D395C);
@@ -197,26 +182,19 @@ void _func_0002A510(char *o)
     name = (char **)object_get_property(o, &D_001D393C, 0);
     if (name && *name && **name)
     {
-      *(int *)(buf + 4) = *(int *)(D_001D2E34 + 4);
-      *(int *)buf = *(int *)D_001D2E34;
-      strcat(buf, *name);
-      *(short *)(buf + strlen(buf)) = *(short *)D_001D2E30;
-      func_00131990(buf);
-      strcpy(buf + 4, *name);
-      {
-        char *e = buf + strlen(buf);
-        info[0] = 0;
-        info[1] = 0;
-        *(int *)e = *(int *)D_001D2E28;
-        info[2] = 0;
-        e[4] = D_001D2E28[4];
-        info[3] = 0;
-        info[4] = 0;
-        ((char *)info)[0x11] = 0;
-      }
-      func_000EBB10(buf, info);
-      *(int *)(s + 0x9c) = info[0];
-      func_00110170(info[0]);
+      ModelInfo info;
+      char path[128];
+      strcpy(path, "models/");
+      strcat(path, *name);
+      strcat(path, "/");
+      func_00131990(path);
+      strcpy(path, *name);
+      strcat(path, ".mdl");
+      memset(&info, 0, sizeof(info));
+      info.unk_11 = 0;
+      func_000EBB10(path, &info);
+      *(int *)(s + 0x9c) = info.mesh;
+      func_00110170(info.mesh);
       func_00110330(*(int *)(s + 0x9c), 0);
       func_00131990(&D_001D29C7);
     }
@@ -224,19 +202,19 @@ void _func_0002A510(char *o)
   }
   *(int *)(s + 0x10) = 0;
   f = (float *)object_get_property(o, &D_001D3934, 0);
-  if (f && *f > D_001D27B8)
+  if (f && *f > 0.0f)
     *(float *)(s + 0xb4) = *f;
   else
     *(float *)(s + 0xb4) = 1.0f;
   f = (float *)object_get_property(o, &D_001D3928, 0);
-  if (f && *f > D_001D27B8)
+  if (f && *f > 0.0f)
     *(float *)(s + 0xb8) = *f;
   else
     *(int *)(s + 0xb8) = *(int *)(*(char **)(o + 0x2c) + 0x14);
   f = (float *)object_get_property(o, &D_001D3918, 0);
   if (f)
   {
-    *(int *)(s + 0x10) = *f != D_001D27B8;
+    *(int *)(s + 0x10) = *f ? 1 : 0;
     *(int *)(s + 0x1c) |= 0x10;
   }
   *(int *)(s + 0xc0) = 0;
@@ -247,12 +225,12 @@ void _func_0002A510(char *o)
   {
     switch (func_00131460(*ip))
     {
-    case 1:
-      *(int *)(s + 0xc4) = 1;
-      break;
     case 2:
       *(int *)(s + 0xc4) = 2;
       *(float *)(s + 0xd8) = func_001312E0(*(float *)(o + 0xf4), func_001312E0(*(float *)(o + 0xf8), *(float *)(o + 0xfc)));
+      break;
+    case 1:
+      *(int *)(s + 0xc4) = 1;
       break;
     default:
       *(int *)(s + 0xc4) = 0;
@@ -263,22 +241,14 @@ void _func_0002A510(char *o)
   ip = (int *)object_get_property(o, &D_001D2E3C, 0);
   if (ip)
   {
-    int mode = 3;
+    unsigned short mode = 3;
     if (D_00313B54 == 3)
       mode = 1;
     *(int *)(s + 0xc8) = func_00029F00(*ip, mode);
     *(int *)(s + 0x1c) |= 0x20;
     ip = (int *)object_get_property(o, &D_001D3258, 0);
-    if (ip && *ip == 0x3f800000)
-    {
-      s[0xdc] = 1;
-      s[0xdd] = o[0x14];
-    }
-    else
-    {
-      s[0xdc] = 0;
-      s[0xdd] = o[0x14];
-    }
+    s[0xdc] = ip && *ip == 0x3f800000 ? 1 : 0;
+    s[0xdd] = o[0x14];
   }
   else
     *(int *)(s + 0xc4) = 0;
@@ -289,15 +259,16 @@ void _func_0002A510(char *o)
   f = (float *)object_get_property(o, &D_001D38F4, 0);
   if (f)
   {
+    float v[3];
     *(int *)(s + 0x1c) |= 0x80;
-    *(float *)(s + 0xe4) = *f * D_001D38F0;
+    *(float *)(s + 0xe4) = *f * 0.00277777785f;
     s[0xf4] = 0;
     ip = (int *)object_get_property(o, &D_001D38E0, 0);
     if (ip && *ip == 0x3f800000)
       s[0xf4] = 1;
     f = (float *)object_get_property(o, &D_001D38CC, 0);
     if (f)
-      *(int *)(s + 0x18) = *f == D_001D27B8;
+      *(int *)(s + 0x18) = *f ? 0 : 1;
     *(float *)(s + 0xf0) = 1.0f;
     ip = (int *)object_get_property(o, &D_001D38BC, 0);
     if (ip)
@@ -323,9 +294,6 @@ void _func_0002A510(char *o)
   }
   f = (float *)object_get_property(o, &D_001D2BC4, 0);
   if (f)
-  {
-    f[0] = *(float *)(s + 0x38) * D_001D38B8;
-    f[1] = -*(float *)(s + 0x2c) * D_001D38B8;
-    f[2] = *(float *)(s + 0x3c) * D_001D38B8;
-  }
+    ((Vec3 *)f)->Set(Angle::Degrees(*(float *)(s + 0x38)), Angle::Degrees(-*(float *)(s + 0x2c)),
+                     Angle::Degrees(*(float *)(s + 0x3c)));
 }
