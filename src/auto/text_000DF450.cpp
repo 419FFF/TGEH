@@ -48,7 +48,7 @@ static __forceinline void turn_inline(int door, int b, int c, int d)
   }
 }
 
-#ifdef SEEN_DED00
+#if 1
 inline __declspec(noinline) void func_000DED00(undefined4 param_1)
 {
   switch(param_1) {
