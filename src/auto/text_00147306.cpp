@@ -139,24 +139,23 @@ extern void __stdcall MmQueryStatistics(void*);
 
 int __stdcall func_00147306(int value) { if (value <= 9) { value += 0x30; } else { value += 0x37; } return value; }
 #pragma optimize("", on)
-long long __stdcall func_0013EEB0(long long, long long);
-long long __stdcall func_00148B50(long long, long long);
+__int64 __stdcall func_0013EEB0(__int64, __int64);
+__int64 __stdcall func_00148B50(__int64, __int64);
 extern "C" char D_00010000, D_0000FFFF;
-extern "C" void _ReadWriteBarrier(void);
 #pragma optimize("s", on)
 void __stdcall func_0014731A(unsigned short* text, char* out, int unused)
 {
- typedef long long (__stdcall *LL4)(int,int,int,int);
- long long v=0;
+ typedef __int64 (__stdcall *LL4)(int,int,int,int);
+ __int64 v=0;
  volatile int *parts=(volatile int*)&v;
  unsigned short first=*text;
  if(first) {
   unsigned int c=first;
   do {
-   long long prod=((LL4)func_0013EEB0)(parts[0],parts[1],(int)&D_00010000,0);
+   __int64 prod=((LL4)func_0013EEB0)(parts[0],parts[1],(int)&D_00010000,0);
    prod+=(int)(unsigned short)c;
    int *sum=(int*)&prod;
-   long long next=((LL4)func_00148B50)(sum[0],sum[1],-59,(int)&D_0000FFFF);
+   __int64 next=((LL4)func_00148B50)(sum[0],sum[1],-59,(int)&D_0000FFFF);
    ++text;
    c=*text;
    v=next;
