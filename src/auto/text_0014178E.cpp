@@ -419,8 +419,10 @@ static __declspec(noinline) int func_00141FF5(unsigned int *pCatch, unsigned int
     return 0;
   return 1;
 }
-#pragma optimize("", on)
-int func_00142067(unsigned int **p)
+extern "C" void *__cdecl _exception_info(void);
+#define UNWIND_FILTER(info) func_00142067((unsigned int **)(info))
+/* Exception filter for unwinding: a C++ exception that escapes a destructor terminates. */
+static __declspec(noinline) int func_00142067(unsigned int **p)
 {
   int *func_00142880(...);
   int func_00142A90(...);
@@ -428,14 +430,13 @@ int func_00142067(unsigned int **p)
   func_00142880()[0x20] = 0;
   return func_00142A90();
 }
-#pragma optimize("s", on)
 void _func_00142085(int *rn, int dc, int *fi, int target)
 {
     extern int _func_00142880(void);
     extern void _func_00142ACC(void);
     extern void __stdcall _func_00142B00(int, int *, int);
-    extern int _func_00142067(void);
     extern void _func_00142138(void);
+#define _func_00142067() UNWIND_FILTER(_exception_info())
     int cur = rn[2];
     int next;
     ++*(int *)(_func_00142880() + 0x80);
