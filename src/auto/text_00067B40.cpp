@@ -363,7 +363,7 @@ void func_000684F0(void) {
  extern unsigned char D_002F7F00,D_002F7F02,D_002F7F03,D_002F7EF8;
  extern int D_002EED18,D_002F7EE8,D_002F7EFC,D_002F7B10,D_002F7B00;extern char D_002F77D0;
  extern float D_002F7EF4,D_001E461C,D_001D29F4,D_001D27EC,D_00324D30;
- int func_0013F2E9(int,int);void func_00067E60(int,int);void func_00067EF0(int,int);
+ int func_0013F2E9(int,int);void func_00067E60(int,int);void func_00067EF0(int,int);unsigned char func_000680B0(int);
  if(!D_002F7F00)D_002F7EE8=D_002EED18;
  if(D_002F7EE8==D_002F7EFC){*(int *)&D_002F7EF4=0;return;}
  if(!func_000680B0(D_002F7B10))return;
