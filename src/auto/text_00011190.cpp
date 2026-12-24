@@ -31,16 +31,7 @@ static float D_002EAF5C, D_002EAE68, D_002EAEB0, D_002EAE74;
 static float D_002EAEBC, D_002EAEC4, D_002EAE90, D_002EAE98;          /* last places */
 static float D_002EAEB8, D_002EAE7C, D_002EAE80, D_002EAED4;
 static float D_002EAEC0, D_002EAE6C, D_002EAE78, D_002EAE64;
-static float D_002EAEE0, D_002EAEE4, D_002EAEE8, D_002EAEEC;          /* the merged icon */
 
-extern int _D_002EAEC8;
-extern float _D_002EAE70;
-extern float _D_002EAF58;
-extern float _D_002EAEAC;
-extern float _D_002EAE60;
-extern float _D_002EAEA8;
-extern float _D_001D2808;
-extern float _D_001D27B0;
 extern void __cdecl func_00011000(float);
 
 int func_00011190(float dt, float drawTime)
