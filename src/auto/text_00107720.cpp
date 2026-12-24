@@ -159,11 +159,6 @@ void func_00107C40(unsigned int param_1, int param_2, int param_3)
   }
 }
 
-static __forceinline int same_float(float a, float b)
-{
-  return a == b;
-}
-
 void func_00107DC0(int param_1)
 {
   extern undefined4 D_003251D0;
@@ -244,6 +239,7 @@ extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strcpy, strcat, strlen)
 void func_00108220(int param_1)
 {
+  extern float D_001D27B0;
   int func_0011B4F0(...);
   float func_00116480(...);
   int func_001313C0(float);
@@ -266,22 +262,21 @@ void func_00108220(int param_1)
       dir = 1.0f;
       if (*(int *)(anim + 0x10) == 4 || *(int *)(anim + 0x10) == 5)
         dir = -1.0f;
-      n = func_001313C0(func_00116480(anim));
-      end = (float)n;
+      end = (float)func_001313C0(func_00116480(anim));
       lo = (float)*(unsigned short *)(anim + 0x18);
       if (lo > *(float *)(param_1 + 0x14) ||
           (float)*(unsigned short *)(anim + 0x1a) < *(float *)(param_1 + 0x14)) {
-        if (dir == 1.0f)
-          *(float *)(param_1 + 0x14) = lo - 1.0f;
+        if (dir == D_001D27B0)
+          *(float *)(param_1 + 0x14) = lo - D_001D27B0;
         else
-          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x1a) + 1.0f;
+          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x1a) + D_001D27B0;
       }
       limit = dir * end;
       if (dir * *(float *)(param_1 + 0x14) > limit) {
-        if (dir == 1.0f)
-          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x18) - 1.0f;
+        if (dir == D_001D27B0)
+          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x18) - D_001D27B0;
         else
-          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x1a) + 1.0f;
+          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x1a) + D_001D27B0;
       }
       if (end != *(float *)(param_1 + 0x14)) {
         mark = dir * *(float *)(param_1 + 0x20);
