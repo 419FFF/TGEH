@@ -1,3 +1,8 @@
+#if K & 1024
+#define WRAP3(x) WrapIndex(x, 3)
+#elif K & 2048
+#define WRAP3(x) WrapIndex2(x, 3)
+#endif
 #if K & 512
 #define SOUND(name) { int sound = sound_find(D_003248E8[0], name); sound_play(sound, 0); }
 #define INT int
