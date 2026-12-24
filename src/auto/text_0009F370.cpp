@@ -293,8 +293,7 @@ void func_0009FB60(void)
     Color4 colPrev, colCur;
     int state[21];
     __declspec(align(16)) char mat[64];
-    float base, t0, t1, sq, a, b, c, w, u0, u1;
-    int n;
+    float base, t0, t1, sq, a, b, c, w, u0, u1, whole;
 
     boost = func_000B5650(0xc);
     boost |= func_000B5650(8);
@@ -404,23 +403,23 @@ void func_0009FB60(void)
             nr1.y = up.y * w + p.y;
             nr1.z = up.z * w + p.z;
 
-            a = t0 * D_00311558 * 0.000133333335f + base;
-            b = t1 * D_00311558 * 0.000133333335f + base;
-            n = func_001313C0(a);
-            a = a - (float)n;
-            b = b - (float)n;
-            BEAM_VERTEX(l0, colPrev, 0.0f, a)
-            BEAM_VERTEX(nl0, colCur, 0.0f, b)
-            BEAM_VERTEX(r0, colPrev, 1.0f, a)
-            BEAM_VERTEX(nl0, colCur, 0.0f, b)
-            BEAM_VERTEX(nr0, colCur, 1.0f, b)
-            BEAM_VERTEX(r0, colPrev, 1.0f, a)
+            u0 = t0 * D_00311558 * 0.000133333335f + base;
+            u1 = t1 * D_00311558 * 0.000133333335f + base;
+            whole = (float)func_001313C0(u0);
+            u0 -= whole;
+            u1 -= whole;
+            BEAM_VERTEX(l0, colPrev, 0.0f, u0)
+            BEAM_VERTEX(nl0, colCur, 0.0f, u1)
+            BEAM_VERTEX(r0, colPrev, 1.0f, u0)
+            BEAM_VERTEX(nl0, colCur, 0.0f, u1)
+            BEAM_VERTEX(nr0, colCur, 1.0f, u1)
+            BEAM_VERTEX(r0, colPrev, 1.0f, u0)
 
             u0 = t0 * D_00311558 * 0.000133333335f + base;
             u1 = t1 * D_00311558 * 0.000133333335f + base;
-            n = func_001313C0(u0);
-            u0 = u0 - (float)n;
-            u1 = u1 - (float)n;
+            whole = (float)func_001313C0(u0);
+            u0 -= whole;
+            u1 -= whole;
             BEAM_VERTEX(l1, colPrev, 0.0f, u0)
             BEAM_VERTEX(nl1, colCur, 0.0f, u1)
             BEAM_VERTEX(r1, colPrev, 1.0f, u0)
