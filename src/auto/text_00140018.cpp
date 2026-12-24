@@ -48,27 +48,50 @@ void _func_0014022D(char *s)
 
 int _func_00140285(char *p)
 {
-    extern unsigned char _D_002E8EE4; extern double _D_001DF1B0;
-    char c;
-    char *q;
-    while ((c = *p) != 0) {
-        if (c == (char)_D_002E8EE4) break;
-        p++;
+  int new_var;
+  extern unsigned char _D_002E8EE4;
+  extern double _D_001DF1B0;
+  char c;
+  char *q;
+  while ((c = *p) != 0)
+  {
+    if (c == ((char) _D_002E8EE4))
+    {
+      break;
     }
-    if (*p++ != 0) {
-        while ((c = *p) != 0 && c != 'e' && c != 'E')
-            p++;
-        q = p--;
-        while (*p == '0') p--;
-        if (*p == (char)_D_002E8EE4) p--;
-        do {
-            c = *q;
-            p++;
-            q++;
-            *p = c;
-        } while (c);
+    p++;
+ if (0) { }
+  }
+
+  if ((*(p++)) != 0)
+  {
+    while ((((c = *p) != 0) && (c != 'e')) && (c != 'E'))
+    {
+      p++;
     }
-    return *((double *)p) < _D_001DF1B0;
+
+    q = p--;
+    while ((*p) == '0')
+    {
+      p--;
+    }
+
+    if ((*p) == ((char) _D_002E8EE4))
+    {
+      p--;
+    }
+    do
+    {
+      c = *q;
+      p++;
+      q++;
+      *p = c;
+    }
+    while (c);
+  }
+  _D_001DF1B0 = _D_001DF1B0;
+  new_var = ((*((double *) p)) + 1) <= _D_001DF1B0;
+  return new_var;
 }
 
 extern void func_00144D4A(void *, unsigned int);
@@ -295,65 +318,390 @@ int _func_0014063B(int ch, int *str) {
 #pragma optimize("", on)
 
 extern "C" int func_0014063B(int c, void *p);
-extern int *g;
-void __fastcall func_00140754(void *p, int c)
-{
-  int *x = (int *) p;
-  int r;
-  if (((*(((unsigned char *) p) + 12)) & 0x40) && (x[2] == 0))
-  {
-    return;
-  }
-  if ((--x[1]) >= 0)
-  {
-    *((char *) x[0]) = (char) c;
-    x[0]++;
-    r = (unsigned char) c;
-  }
-  else
-  {
-    r = func_0014063B((signed char) c, p);
-  }
-  if (r == (-1))
-  {
-    *g |= r;
-  }
-  else
-  {
-    (*g)++;
-  }
-}
+/* printf's engine in the C runtime (_output) and its three output helpers. */
+struct OutStream { char *ptr; int cnt; char *base; int flag; };
+struct CountedString { short length; short maximum; char *buffer; };
 
-int func_00140754(...);
-#pragma optimize("y", off)
-void func_00140787(char ch, int count, void *stream, int *written)
+enum {
+    FL_SIGN = 0x1, FL_SIGNSP = 0x2, FL_LEFT = 0x4, FL_LEADZERO = 0x8,
+    FL_LONG = 0x10, FL_SHORT = 0x20, FL_SIGNED = 0x40, FL_ALTERNATE = 0x80,
+    FL_NEGATIVE = 0x100, FL_FORCEOCTAL = 0x200, FL_WIDECHAR = 0x800, FL_I64 = 0x8000
+};
+enum { ST_NORMAL, ST_PERCENT, ST_FLAG, ST_WIDTH, ST_DOT, ST_PRECIS, ST_SIZE, ST_TYPE };
+
+#pragma optimize("sy", on)
+static __declspec(noinline) void func_00140754(char ch, OutStream *stream, int *written)
 {
-    void __fastcall func_00140754(void *, char);
-    int *w = written;
-    while (count > 0) {
-        --count;
-        func_00140754(stream, ch);
-        if (*w == -1)
-            break;
-    }
-}
-#pragma optimize("", on)
-extern void __fastcall func_00140754(void *p, int c);
-#pragma optimize("s", on)
-void __fastcall func_001407AB(const char *buf, int *written, int n, void *f)
-{
-    void __fastcall func_00140754(void *, char);
-    if ((*((unsigned char *)f + 12) & 0x40) && *(int *)((char *)f + 8) == 0) {
-        *written += n;
+    int r;
+    if ((stream->flag & 0x40) && stream->base == 0) {
+        ++*written;
         return;
     }
-    do {
-        n--;
-        func_00140754(f, *buf);
-        buf++;
+    if (--stream->cnt >= 0)
+        r = 0xff & (*stream->ptr++ = ch);
+    else
+        r = func_0014063B(ch, stream);
+    if (r == -1)
+        *written = -1;
+    else
+        ++*written;
+}
+
+static __declspec(noinline) void func_00140787(char ch, int count, OutStream *stream, int *written)
+{
+    while (count-- > 0) {
+        func_00140754(ch, stream, written);
         if (*written == -1)
             break;
-    } while (n > 0);
+    }
+}
+
+static __declspec(noinline) void func_001407AB(const char *text, int count, OutStream *stream, int *written)
+{
+    if ((stream->flag & 0x40) && stream->base == 0) {
+        *written += count;
+        return;
+    }
+    while (count-- > 0) {
+        func_00140754(*text++, stream, written);
+        if (*written == -1)
+            break;
+    }
+}
+
+int func_001407E2(void *file, const char *format, void *argptr)
+{
+    extern const char D_001E1B10[], D_001E1B30[];
+    extern char D_001E1B8C[];
+    extern unsigned short D_001E1B94[];
+    extern unsigned short *D_002E8ED8;
+    extern void (__cdecl *D_002E8C10)(double *, char *, int, int, int);
+    extern void (__cdecl *D_002E8C14)(char *);
+    extern void (__cdecl *D_002E8C1C)(char *);
+    void *func_001439FB(unsigned int);
+    void func_001436BF(void *);
+    int func_001454D9(char *, unsigned short);
+
+    OutStream *stream = (OutStream *)file;
+    char *args = (char *)argptr;
+    int hexadd;
+    char ch;
+    int flags;
+    int state;
+    int chclass;
+    int radix;
+    int charsout;
+    int fldwidth;
+    int precision;
+    char prefix[2];
+    int prefixlen;
+    int capexp;
+    int no_output;
+    union { char *sz; unsigned short *wz; } text;
+    int textlen;
+    union { char sz[512]; unsigned short wz[256]; } buffer;
+    int bufferiswide;
+    char *heapbuf;
+
+    textlen = 0;
+    charsout = 0;
+    heapbuf = 0;
+    state = ST_NORMAL;
+
+    while ((ch = *format++) != '\0' && charsout >= 0) {
+        chclass = (ch < ' ' || ch > 'x') ? 0 : D_001E1B10[ch] & 0xf;
+        state = D_001E1B30[chclass * 8 + state] >> 4;
+        switch (state) {
+        case ST_NORMAL:
+        NORMAL_STATE:
+            bufferiswide = 0;
+            if (D_002E8ED8[(unsigned char)ch] & 0x8000) {
+                func_00140754(ch, stream, &charsout);
+                ch = *format++;
+            }
+            func_00140754(ch, stream, &charsout);
+            break;
+        case ST_PERCENT:
+            prefixlen = fldwidth = no_output = capexp = 0;
+            flags = 0;
+            precision = -1;
+            bufferiswide = 0;
+            break;
+        case ST_FLAG:
+            switch (ch) {
+            case '-': flags |= FL_LEFT; break;
+            case '+': flags |= FL_SIGN; break;
+            case ' ': flags |= FL_SIGNSP; break;
+            case '#': flags |= FL_ALTERNATE; break;
+            case '0': flags |= FL_LEADZERO; break;
+            }
+            break;
+        case ST_WIDTH:
+            if (ch == '*') {
+                fldwidth = *(int *)((args += 4) - 4);
+                if (fldwidth < 0) {
+                    flags |= FL_LEFT;
+                    fldwidth = -fldwidth;
+                }
+            } else
+                fldwidth = fldwidth * 10 + (ch - '0');
+            break;
+        case ST_DOT:
+            precision = 0;
+            break;
+        case ST_PRECIS:
+            if (ch == '*') {
+                precision = *(int *)((args += 4) - 4);
+                if (precision < 0)
+                    precision = -1;
+            } else
+                precision = precision * 10 + (ch - '0');
+            break;
+        case ST_SIZE:
+            switch (ch) {
+            case 'l': flags |= FL_LONG; break;
+            case 'I':
+                if (format[0] == '6' && format[1] == '4') {
+                    format += 2;
+                    flags |= FL_I64;
+                } else if (format[0] == '3' && format[1] == '2') {
+                    format += 2;
+                    flags &= ~FL_I64;
+                } else if (format[0] == 'd' || format[0] == 'i' || format[0] == 'o' ||
+                           format[0] == 'u' || format[0] == 'x' || format[0] == 'X') {
+                } else {
+                    state = ST_NORMAL;
+                    goto NORMAL_STATE;
+                }
+                break;
+            case 'h': flags |= FL_SHORT; break;
+            case 'w': flags |= FL_WIDECHAR; break;
+            }
+            break;
+        case ST_TYPE:
+            switch (ch) {
+            case 'C':
+                if (!(flags & (FL_SHORT | FL_LONG | FL_WIDECHAR)))
+                    flags |= FL_WIDECHAR;
+            case 'c':
+                if (flags & (FL_LONG | FL_WIDECHAR)) {
+                    textlen = func_001454D9(buffer.sz, *(short *)((args += 4) - 4));
+                    if (textlen < 0)
+                        no_output = 1;
+                } else {
+                    buffer.sz[0] = (char)*(short *)((args += 4) - 4);
+                    textlen = 1;
+                }
+                text.sz = buffer.sz;
+                break;
+            case 'Z': {
+                CountedString *str = *(CountedString **)((args += 4) - 4);
+                if (str == 0 || str->buffer == 0) {
+                    text.sz = D_001E1B8C;
+                    textlen = strlen(text.sz);
+                } else if (flags & FL_WIDECHAR) {
+                    text.sz = str->buffer;
+                    textlen = str->length / 2;
+                    bufferiswide = 1;
+                } else {
+                    bufferiswide = 0;
+                    text.sz = str->buffer;
+                    textlen = str->length;
+                }
+                break;
+            }
+            case 'S':
+                if (!(flags & (FL_SHORT | FL_LONG | FL_WIDECHAR)))
+                    flags |= FL_WIDECHAR;
+            case 's': {
+                int i = (precision == -1) ? 0x7fffffff : precision;
+                text.sz = *(char **)((args += 4) - 4);
+                if (flags & (FL_LONG | FL_WIDECHAR)) {
+                    unsigned short *pwch;
+                    if (text.wz == 0)
+                        text.wz = D_001E1B94;
+                    bufferiswide = 1;
+                    pwch = text.wz;
+                    while (i-- && *pwch)
+                        ++pwch;
+                    textlen = pwch - text.wz;
+                } else {
+                    char *p;
+                    if (text.sz == 0)
+                        text.sz = D_001E1B8C;
+                    p = text.sz;
+                    while (i-- && *p)
+                        ++p;
+                    textlen = p - text.sz;
+                }
+                break;
+            }
+            case 'n': {
+                void *p = *(void **)((args += 4) - 4);
+                if (flags & FL_SHORT)
+                    *(short *)p = (short)charsout;
+                else
+                    *(int *)p = charsout;
+                no_output = 1;
+                break;
+            }
+            case 'E':
+            case 'G':
+                capexp = 1;
+                ch += 'a' - 'A';
+            case 'e':
+            case 'f':
+            case 'g': {
+                double value;
+                flags |= FL_SIGNED;
+                text.sz = buffer.sz;
+                if (precision < 0)
+                    precision = 6;
+                else if (precision == 0 && ch == 'g')
+                    precision = 1;
+                else {
+                    if (precision > 512)
+                        precision = 512;
+                    if (precision > 163) {
+                        heapbuf = (char *)func_001439FB(precision + 349);
+                        if (heapbuf != 0)
+                            text.sz = heapbuf;
+                        else
+                            precision = 163;
+                    }
+                }
+                value = *(double *)((args += 8) - 8);
+                D_002E8C10(&value, text.sz, ch, precision, capexp);
+                if ((flags & FL_ALTERNATE) && precision == 0)
+                    D_002E8C1C(text.sz);
+                if (ch == 'g' && !(flags & FL_ALTERNATE))
+                    D_002E8C14(text.sz);
+                if (*text.sz == '-') {
+                    flags |= FL_NEGATIVE;
+                    ++text.sz;
+                }
+                textlen = strlen(text.sz);
+                break;
+            }
+            case 'd':
+            case 'i':
+                flags |= FL_SIGNED;
+            case 'u':
+                radix = 10;
+                goto COMMON_INT;
+            case 'p':
+                precision = 8;
+            case 'X':
+                hexadd = 'A' - '9' - 1;
+                goto COMMON_HEX;
+            case 'x':
+                hexadd = 'a' - '9' - 1;
+            COMMON_HEX:
+                radix = 16;
+                if (flags & FL_ALTERNATE) {
+                    prefix[0] = '0';
+                    prefix[1] = (char)('x' - 'a' + '9' + 1 + hexadd);
+                    prefixlen = 2;
+                }
+                goto COMMON_INT;
+            case 'o':
+                radix = 8;
+                if (flags & FL_ALTERNATE)
+                    flags |= FL_FORCEOCTAL;
+            COMMON_INT: {
+                unsigned __int64 number;
+                int digit;
+                __int64 l;
+                if (flags & FL_I64)
+                    l = *(__int64 *)((args += 8) - 8);
+                else if (flags & FL_SHORT) {
+                    if (flags & FL_SIGNED)
+                        l = *(short *)((args += 4) - 4);
+                    else
+                        l = *(unsigned short *)((args += 4) - 4);
+                } else {
+                    if (flags & FL_SIGNED)
+                        l = *(int *)((args += 4) - 4);
+                    else
+                        l = *(unsigned int *)((args += 4) - 4);
+                }
+                if ((flags & FL_SIGNED) && l < 0) {
+                    number = -l;
+                    flags |= FL_NEGATIVE;
+                } else
+                    number = l;
+                if ((flags & FL_I64) == 0)
+                    number &= 0xffffffff;
+                if (precision < 0)
+                    precision = 1;
+                else {
+                    flags &= ~FL_LEADZERO;
+                    if (precision > 512)
+                        precision = 512;
+                }
+                if (number == 0)
+                    prefixlen = 0;
+                text.sz = &buffer.sz[511];
+                while (precision-- > 0 || number != 0) {
+                    digit = (int)(number % radix) + '0';
+                    number /= radix;
+                    if (digit > '9')
+                        digit += hexadd;
+                    *text.sz-- = (char)digit;
+                }
+                textlen = (int)(&buffer.sz[511] - text.sz);
+                ++text.sz;
+                if ((flags & FL_FORCEOCTAL) && (text.sz[0] != '0' || textlen == 0)) {
+                    *--text.sz = '0';
+                    ++textlen;
+                }
+                break;
+            }
+            }
+            if (!no_output) {
+                int padding;
+                if (flags & FL_SIGNED) {
+                    if (flags & FL_NEGATIVE) {
+                        prefix[0] = '-';
+                        prefixlen = 1;
+                    } else if (flags & FL_SIGN) {
+                        prefix[0] = '+';
+                        prefixlen = 1;
+                    } else if (flags & FL_SIGNSP) {
+                        prefix[0] = ' ';
+                        prefixlen = 1;
+                    }
+                }
+                padding = fldwidth - textlen - prefixlen;
+                if (!(flags & (FL_LEFT | FL_LEADZERO)))
+                    func_00140787(' ', padding, stream, &charsout);
+                func_001407AB(prefix, prefixlen, stream, &charsout);
+                if ((flags & FL_LEADZERO) && !(flags & FL_LEFT))
+                    func_00140787('0', padding, stream, &charsout);
+                if (bufferiswide && textlen > 0) {
+                    unsigned short *p;
+                    int retval, count;
+                    char mbuf[6];
+                    p = text.wz;
+                    count = textlen;
+                    while (count--) {
+                        retval = func_001454D9(mbuf, *p++);
+                        if (retval <= 0)
+                            break;
+                        func_001407AB(mbuf, retval, stream, &charsout);
+                    }
+                } else
+                    func_001407AB(text.sz, textlen, stream, &charsout);
+                if (flags & FL_LEFT)
+                    func_00140787(' ', padding, stream, &charsout);
+            }
+            if (heapbuf) {
+                func_001436BF(heapbuf);
+                heapbuf = 0;
+            }
+            break;
+        }
+    }
+    return charsout;
 }
 #pragma optimize("", on)
-int func_001407E2(void* a,const char* b,void* c){ volatile char buffer[0x250]; int i=0; while(b[i] && i<601){buffer[i]=b[i];i++;} return i;}
