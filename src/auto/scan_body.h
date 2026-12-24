@@ -61,7 +61,7 @@
     int n;
     int bestB;
     float best;
-    Vec6B690 v1;
+    Point6B690 v1;
     __declspec(align(16)) float M2[16];
     Tri6B690 *tris;
     int i;
