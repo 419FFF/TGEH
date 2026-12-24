@@ -232,6 +232,9 @@
       p.base = param_1 + 0xa0;
       p.speed = speed;
 #endif
+#if B(20)
+      COPYB(p.d, DV);
+#endif
       p.hit = 0;
       func_0006C850(param_3, &p);
       if (p.hit) param_3[0x10] |= 0x20;
