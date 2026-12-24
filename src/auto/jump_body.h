@@ -562,7 +562,7 @@
         self->arg.c = (query.flags >> 10) & 1;
         self->arg2.f = query.water;
         self->state = 0x4c;
-        jump_zero(&self->vel);
+        jump_zero(vel);
     }
     self->airTime += D_001E461C;
     if (self->vel.y >= 0.0f) {
