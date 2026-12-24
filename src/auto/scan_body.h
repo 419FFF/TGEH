@@ -230,15 +230,15 @@
         M2[4] = a[4]; M2[5] = a[5]; M2[6] = a[6]; M2[7] = a[7];
         M2[8] = a[8]; M2[9] = a[9]; M2[10] = a[10]; M2[11] = a[11];
         M2[12] = a[12]; M2[13] = a[13]; M2[14] = a[14]; M2[15] = a[15];
-        _func_0012F5B0(tD, mid, a);
+        _func_0012F5B0(P(tD), mid, a);
         if (edges[i].b[0] - edges[i].a[0] != 0.0f)
-            t = (out[0] - edges[i].a[0]) / (edges[i].b[0] - edges[i].a[0]);
+            t = (E0(out) - edges[i].a[0]) / (edges[i].b[0] - edges[i].a[0]);
         else
-            t = (out[1] - edges[i].a[2]) / (edges[i].b[2] - edges[i].a[2]);
-        tB.x = out[0];
+            t = (E1(out) - edges[i].a[2]) / (edges[i].b[2] - edges[i].a[2]);
+        tB.x = E0(out);
         tB.y = (edges[i].b[1] - edges[i].a[1]) * t + edges[i].a[1];
-        tB.z = out[1];
-        _func_0012E650(tB, tD);
+        tB.z = E1(out);
+        _func_0012E650(tB, P(tD));
         M2[12] = tB.x;
         M2[13] = tB.y;
         M2[14] = tB.z;
