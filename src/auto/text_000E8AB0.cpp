@@ -14,6 +14,15 @@ static __forceinline void set_object_matrix(int obj, const float *m, int flag)
  void func_001105E0(int, const float *, int);
  func_001105E0(*(int *)(obj + 0x2c), m, flag);
 }
+static __forceinline int object_node(int obj)
+{
+ return *(int *)(obj + 0x2c);
+}
+static __forceinline int find_node(const void *name)
+{
+ int func_0009C590(...);
+ return *(int *)(func_0009C590(name) + 0x2c);
+}
 /* Moves an object to where a marker of the level is. */
 static __forceinline void place_at_marker(int marker, int obj)
 {
