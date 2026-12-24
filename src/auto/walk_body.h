@@ -398,7 +398,7 @@
         if (query.flags & 0x10) {
             if (object->height * 0.6666667f < query.ground) {
                 self->wading = 1;
-                WalkVec start;
+                WalkVec4 start;
                 start.x = object->feet.x;
                 start.z = object->feet.z;
                 func_0012F7A0(&start, &self->mtx);
