@@ -278,13 +278,13 @@ double _func_00142DB1(double x, int *pexp) {
         int neg;
         exp = -1021;
         neg = x < _D_001DF1B0;
-        do {
+        while (!(((unsigned char *)&x)[6] & 0x10)) {
             ((unsigned int *)&x)[1] <<= 1;
             if (((unsigned char *)&x)[3] & 0x80)
                 ((unsigned int *)&x)[1] |= 1;
             ((unsigned int *)&x)[0] <<= 1;
             exp--;
-        } while (!(((unsigned char *)&x)[6] & 0x10));
+        }
         ((unsigned char *)&x)[6] &= 0xef;
         if (neg)
             ((unsigned char *)&x)[7] |= 0x80;
