@@ -20,7 +20,7 @@ void func_00017A20(int param_1)
   int func_00017960(...);
   float func_000A1EE0(...);
   int func_000A1F10(...);
-  unsigned int func_0013E3F4(float);
+  unsigned int _ftol2(float);
   extern char D_0000FFFF[];
   char func_0004F1D0(...);
   int func_000A1F50(...);

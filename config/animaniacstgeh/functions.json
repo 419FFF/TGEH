@@ -562483,7 +562483,7 @@
   "func_0012E940": "vec3_length",
   "func_0012ED20": "vec3_scale",
   "func_0012F610": "vec3_rotate",
-  "func_0013E3F4": "__ftol2",
+  "func_0013E3F4": "_ftol2",
   "func_001480BA": "RtlUnwind"
  }
 }

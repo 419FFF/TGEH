@@ -428,7 +428,7 @@ void func_0002DA10(int a, char *s)
   void func_00059610(char *, float *);
   void func_00059630(char *, float, float *);
   void func_0011F270(int, float, float *, float *);
-  int func_0013E3F4(void);
+  int _ftol2(void);
   float func_0011F5B0(int, int, int, int);
   void func_0012E750(float *);
   void func_000475E0(char *, float *, char *, float, int);
@@ -536,7 +536,7 @@ void func_0002DA10(int a, char *s)
         p324 = (float *)(s + 0x324);
         *(int *)(s + 0x318) = 3;
         func_0011F270(*(int *)(s + 0x31c), *p324, v2, v3);
-        i = func_0013E3F4();
+        i = _ftol2();
         *p324 = rem / func_0011F5B0(*(int *)(s + 0x31c), 5, i, i + 1) + *p324;
         func_00048430(*(int *)(s + 0x31c), p324, v2, v3, 0, 3);
         v3[1] = 0;

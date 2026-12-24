@@ -196,7 +196,7 @@ unsigned char func_000124E0(int param_1, undefined4 param_2, undefined4 param_3,
   int func_00110060(...);
   int object_get_property(...);
   extern undefined D_001D2878;
-  int func_0013E3F4(...);
+  int _ftol2(...);
   unsigned char func_00012120(int, int *, int *, int, unsigned char);
   extern undefined4 g_player;
   int func_0012F7A0(...);

@@ -124,7 +124,7 @@ static __declspec(noinline) void func_0001E890(int p, int arm)
   _func_001105E0(*(int *)(arm + 0x2c), a, 0);
 }
 int _func_00115100(int, void *); void _func_001100A0(int, int *); void vec3_sub(float *, int, int); float _func_0012E9D0(float *);
-void _func_0004F290(int); float _func_000A1EE0(int); int _func_0013E3F4(void); void _func_000A1D10(int, int, int, int, float, float); void _func_000A1F10(int, float);
+void _func_0004F290(int); float _func_000A1EE0(int); int _ftol2(void); void _func_000A1D10(int, int, int, int, float, float); void _func_000A1F10(int, float);
 void _func_000204F0(int); void _func_0007C3F0(float, int, int, int); void _func_0001E500(int); int _func_000A1F50(int); void _func_00110330(int, int);
 char _func_0004F1D0(int); void anim_play(int, int, int, int, int, float); int anim_is_playing(int); void _func_00056C00(int, int *);
 float angle_to_player(int); float _func_00012070(float, float); void _func_00110000(int); void _func_000F8FA0(int); void _func_00014DB0(int);

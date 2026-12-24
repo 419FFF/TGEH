@@ -34,7 +34,7 @@ void _func_000D2040(void)
   void _func_000CC300(int);
   unsigned _func_0009A880(void);
   void _func_00131210(float);
-  int _func_0013E3F4(void);
+  int _ftol2(void);
   void _func_00110060(unsigned, float *);
   void _func_0012F310(float *, float *);
   void _func_0012F250(float *, float *, float *);
@@ -98,7 +98,7 @@ void _func_000D2040(void)
     if (D_0031AC8C != D_00318DF8) {
       do {
         _func_00131210((float)_func_0009A880());
-        k = _func_0013E3F4() % 9;
+        k = _ftol2() % 9;
         if ((&D_00318D44)[k * 5] != -1 && D_0031AC88 != (&D_00318D40)[k * 5]) {
           D_0031AC88 = (&D_00318D40)[k * 5];
           _func_000CC300(k);

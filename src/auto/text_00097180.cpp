@@ -65,7 +65,7 @@ void _func_000972F0(void)
   int __stdcall func_0014E270(...); unsigned int __stdcall func_0014E320(int); int __stdcall func_0014E340(int, unsigned int);
   int __stdcall func_0014E250(int, int, void *, int); int __stdcall func_0014E230(int, void *); int func_00116A90(...);
   int __stdcall func_00165153(int); int __stdcall func_00165A09(...); int func_00116FB0(...); int __stdcall func_0014DF80(int);
-  char func_0013E3F4(float);
+  char _ftol2(float);
   unsigned int idx, x, y, w, h, n;
   int tex, buf, loc[4];
   float fx, fy, s, c, v;

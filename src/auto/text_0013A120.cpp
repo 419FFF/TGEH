@@ -280,7 +280,7 @@ static __declspec(noinline) void _func_0013A700(S960 *obj)
   void func_0013A120(float);
   extern float D_001D27EC, D_001D27B0, D_001D27B8, D_001D8FAC, D_001DFA18, D_001D290C, D_001DFA14, D_001DFA10, D_00332B18;
   int __stdcall func_001B0346(int, int);
-  int func_0013E3F4(...);
+  int _ftol2(...);
   int __stdcall func_001AF961(int, int);
   void func_0013A470(int);
   float fVar1, fVar2, local_1c;
@@ -337,7 +337,7 @@ static __declspec(noinline) void _func_0013A700(S960 *obj)
         *(int *)(param_1 + 0x10) = 0;
         return;
       }
-      func_001B0346(*(int *)(param_1 + 0x88), func_0013E3F4());
+      func_001B0346(*(int *)(param_1 + 0x88), _ftol2());
       *(int *)(param_1 + 0x10) = 0;
       return;
     }

@@ -103,7 +103,7 @@ unsigned char func_000D4FB0(int param_1, int param_2, float param_3, float param
     int object_get_property(int, int, int);
     void anim_play(int, int, unsigned int, unsigned int, int, int);
     double func_000A2310(int);
-    int func_0013E3F4(...);
+    int _ftol2(...);
     unsigned int *p = (unsigned int *)object_get_property(*(int *)(param_1 + 4), param_2, 0);
     if (p != *(unsigned int **)(param_1 + 0x90) && param_3 > D_001D27B8) {
         *(unsigned int **)(param_1 + 0x90) = p;
