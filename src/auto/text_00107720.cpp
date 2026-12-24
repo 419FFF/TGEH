@@ -159,6 +159,11 @@ void func_00107C40(unsigned int param_1, int param_2, int param_3)
   }
 }
 
+static __forceinline int same_float(float a, float b)
+{
+  return a == b;
+}
+
 void func_00107DC0(int param_1)
 {
   extern undefined4 D_003251D0;
@@ -239,58 +244,51 @@ extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strcpy, strcat, strlen)
 void func_00108220(int param_1)
 {
-  extern float D_001D27B0;
   int func_0011B4F0(...);
-  double func_00116480(...);
+  float func_00116480(...);
   int func_001313C0(float);
-  float func_00107BF0(...);
-  int iVar2, iVar6, iVar7;
-  float fVar3, fVar4, fVar5, local_84;
-  float lo;
-  char local_80[128];
+  int obj, data, anim, n, tag;
+  float dir, lo, end, limit, mark;
+  char name[128];
 
-  iVar6 = *(int *)(param_1 + 4);
-  if ((*(unsigned char *)(*(int *)(iVar6 + 0x2c) + 0x20) & 1) == 0 &&
-      (iVar7 = *(int *)(iVar6 + 0x84)) != 0 && *(short *)(iVar7 + 0xc) != 0) {
-    iVar2 = *(int *)(param_1 + 0x30);
-    if (iVar2 != 0) {
-      strcpy(local_80, *(char **)(iVar6 + 0x70));
-      strcat(local_80, (char *)(*(int *)(iVar6 + 0x84) + 0x1c));
-      iVar6 = func_0011B4F0(local_80, iVar2);
+  obj = *(int *)(param_1 + 4);
+  if (!(*(unsigned char *)(*(int *)(obj + 0x2c) + 0x20) & 1) &&
+      (data = *(int *)(obj + 0x84)) != 0 && *(short *)(data + 0xc) != 0) {
+    tag = *(int *)(param_1 + 0x30);
+    if (tag != 0) {
+      strcpy(name, *(char **)(obj + 0x70));
+      strcat(name, (char *)(*(int *)(obj + 0x84) + 0x1c));
+      n = func_0011B4F0(name, tag);
     } else {
-      iVar6 = strlen((char *)(iVar7 + 0x1c));
+      n = strlen((char *)(data + 0x1c));
     }
-    if (iVar6 == 0 && (iVar6 = **(int **)(*(int *)(*(int *)(param_1 + 4) + 0x84) + 0x10)) != 0) {
-      *(int *)&local_84 = 0x3f800000;
-      if (*(int *)(iVar6 + 0x10) == 4 || *(int *)(iVar6 + 0x10) == 5)
-        *(int *)&local_84 = 0xbf800000;
-      iVar7 = func_001313C0((float)func_00116480(iVar6));
-      fVar4 = (float)iVar7;
-      lo = (float)*(unsigned short *)(iVar6 + 0x18);
-      if ((long double)lo > *(float *)(param_1 + 0x14) ||
-          (long double)(float)*(unsigned short *)(iVar6 + 0x1a) < *(float *)(param_1 + 0x14)) {
-        if ((long double)local_84 == D_001D27B0)
-          fVar3 = (float)(lo - (long double)D_001D27B0);
+    if (n == 0 && (anim = **(int **)(*(int *)(*(int *)(param_1 + 4) + 0x84) + 0x10)) != 0) {
+      dir = 1.0f;
+      if (*(int *)(anim + 0x10) == 4 || *(int *)(anim + 0x10) == 5)
+        dir = -1.0f;
+      n = func_001313C0(func_00116480(anim));
+      end = (float)n;
+      lo = (float)*(unsigned short *)(anim + 0x18);
+      if (lo > *(float *)(param_1 + 0x14) ||
+          (float)*(unsigned short *)(anim + 0x1a) < *(float *)(param_1 + 0x14)) {
+        if (dir == 1.0f)
+          *(float *)(param_1 + 0x14) = lo - 1.0f;
         else
-          fVar3 = (float)((float)*(unsigned short *)(iVar6 + 0x1a) + (long double)D_001D27B0);
-        *(float *)(param_1 + 0x14) = fVar3;
+          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x1a) + 1.0f;
       }
-      fVar3 = (float)(local_84 * (long double)fVar4);
-      if ((long double)fVar3 < local_84 * (long double)*(float *)(param_1 + 0x14)) {
-        if ((long double)local_84 == D_001D27B0)
-          fVar5 = (float)((float)*(unsigned short *)(iVar6 + 0x18) - (long double)D_001D27B0);
+      limit = dir * end;
+      if (dir * *(float *)(param_1 + 0x14) > limit) {
+        if (dir == 1.0f)
+          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x18) - 1.0f;
         else
-          fVar5 = (float)((float)*(unsigned short *)(iVar6 + 0x1a) + (long double)D_001D27B0);
-        *(float *)(param_1 + 0x14) = fVar5;
+          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x1a) + 1.0f;
       }
-      if ((long double)fVar4 != *(float *)(param_1 + 0x14)) {
-        fVar5 = (float)(local_84 * (long double)*(float *)(param_1 + 0x20));
-        if (local_84 * (long double)*(float *)(param_1 + 0x14) < fVar5 && fVar5 <= fVar3) {
-          *(float *)(param_1 + 0x14) = func_00107BF0(param_1, 0);
-          return;
-        }
+      if (end != *(float *)(param_1 + 0x14)) {
+        mark = dir * *(float *)(param_1 + 0x20);
+        if (dir * *(float *)(param_1 + 0x14) < mark && mark <= limit)
+          _func_00107BF0((short *)param_1, 0);
       }
-      *(float *)(param_1 + 0x14) = fVar4;
+      *(float *)(param_1 + 0x14) = end;
     }
   }
 }
