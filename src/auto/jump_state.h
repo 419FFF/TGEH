@@ -296,7 +296,7 @@
         if (query.move.y > -10.0f)
             query.move.y = -10.0f;
     }
-    self->minX = query.minX = D_002EE848.x * 0.4f + 5.0f;
+    self->minX = query.minX = D_002EE848 * 0.4f + 5.0f;
     query.radius = 30.0f;
     query.context = D_002EDDE8;
     float oldY = self->mtx.m[13];
