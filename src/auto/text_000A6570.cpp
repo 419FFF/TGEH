@@ -5,6 +5,8 @@
 /* 20 functions from 0x000A6570 to 0x000A7263, found by Ghidra. */
 struct R65B0 { int x, y, z, w; };
 
+static int D_00312B08; /* the screen's font */
+
 void func_000A6570(void)
 {
   extern unsigned _D_003080AC;
