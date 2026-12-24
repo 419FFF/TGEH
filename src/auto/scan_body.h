@@ -155,6 +155,18 @@
         tri = &tris[index];
 #elif K & 32
         tri = (Tri6B690 *) ((idx[i] << 6) + (int) tris);
+#elif K & 8192
+        int index = idx[i];
+        tri = &tris[index];
+#elif K & 16384
+        Tri6B690 &r = tris[idx[i]];
+        tri = &r;
+#elif K & 32768
+        int index = idx[i] << 6;
+        tri = (Tri6B690 *) (index + (int) tris);
+#elif K & 65536
+        tri = tris;
+        tri += idx[i];
 #else
         tri = &tris[idx[i]];
 #endif
