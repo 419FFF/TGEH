@@ -113,7 +113,14 @@
         float *eb;
         if (edgeCount > 50)
             break;
+#if K & 16
+        int index = idx[i];
+        tri = &tris[index];
+#elif K & 32
+        tri = (Tri6B690 *) ((idx[i] << 6) + (int) tris);
+#else
         tri = &tris[idx[i]];
+#endif
         _func_0012E6D0(tA, tri->v1, tri->v0);
         _func_0012E6D0(tB, tri->v2, tri->v0);
         _func_0012EE00(tC, tA, tB);
