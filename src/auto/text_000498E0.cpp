@@ -425,7 +425,7 @@ struct Patrol {
 };
 
 /* The point of the patrol's line nearest to the player; returns its distance from the patrol's position. */
-static __declspec(noinline) float func_0004A210(Patrol *s, float *out)
+static float func_0004A210(Patrol *s, float *out)
 {
     int obj = (int)s;
     struct V { float x, y, z, w; };
