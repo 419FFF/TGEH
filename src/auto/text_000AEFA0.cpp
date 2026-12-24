@@ -18,37 +18,38 @@ void func_000AEFA0(int unused, int p)
 {
   int func_00116FB0(...);
   int func_0011B990(...);
+  struct A { int a; int b; int data; int d; };
+  struct B { char pad[0x28]; void *x; int y; void *z; };
+  struct C { void *tex; int pad[4]; };
+  struct S {
+    int unk0, unk4; void *unk8;
+    unsigned int countB; B *b; void *unk14; void *unk18;
+    unsigned int countA; A *a; int unk24; void *unk28;
+    unsigned int countC; C *c;
+  };
+  S *s = (S *)p;
   unsigned int i;
-  if (*(int *)(p + 8)) func_00116FB0(*(int *)(p + 8));
-  if (*(int *)(p + 0x20)) {
-    i = 0;
-    if (*(unsigned int *)(p + 0x1c) > 0) do {
-      func_00116FB0(*(int *)(*(int *)(p + 0x20) + i * 0x10 + 8));
-      i++;
-    } while (i < *(unsigned int *)(p + 0x1c));
-    func_00116FB0(*(int *)(p + 0x20));
+  if (s->unk8) func_00116FB0(s->unk8);
+  if (s->a) {
+    for (i = 0; i < s->countA; i++)
+      func_00116FB0(s->a[i].data);
+    func_00116FB0(s->a);
   }
-  if (*(int *)(p + 0x10)) {
-    i = 0;
-    if (*(unsigned int *)(p + 0xc) > 0) do {
-      func_00116FB0(*(int *)(*(int *)(p + 0x10) + i * 0x34 + 0x30));
-      func_00116FB0(*(int *)(*(int *)(p + 0x10) + i * 0x34 + 0x28));
-      i++;
-    } while (i < *(unsigned int *)(p + 0xc));
-    func_00116FB0(*(int *)(p + 0x10));
+  if (s->b) {
+    for (i = 0; i < s->countB; i++) {
+      func_00116FB0(s->b[i].z);
+      func_00116FB0(s->b[i].x);
+    }
+    func_00116FB0(s->b);
   }
-  if (*(int *)(p + 0x18)) func_00116FB0(*(int *)(p + 0x18));
-  if (*(int *)(p + 0x28)) func_00116FB0(*(int *)(p + 0x28));
-  if (*(int *)(p + 0x30)) {
-    i = 0;
-    if (*(unsigned int *)(p + 0x2c) > 0) do {
-      int *e = (int *)(*(int *)(p + 0x30) + i * 0x14);
-      func_0011B990(e[0]);
-      i++;
-    } while (i < *(unsigned int *)(p + 0x2c));
-    func_00116FB0(*(int *)(p + 0x30));
+  if (s->unk18) func_00116FB0(s->unk18);
+  if (s->unk28) func_00116FB0(s->unk28);
+  if (s->c) {
+    for (i = 0; i < s->countC; i++)
+      func_0011B990(s->c[i].tex);
+    func_00116FB0(s->c);
   }
-  func_00116FB0(p);
+  func_00116FB0(s);
 }
 
 void func_000AF0B0(void)
