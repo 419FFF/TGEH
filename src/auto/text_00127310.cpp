@@ -10,7 +10,7 @@ struct PixelFormat127D60 {
  __forceinline unsigned Bytes() const {
   unsigned bits;
   if(flags&0x20)bits=8;else if(flags&0x40)bits=4;else {
-        unsigned value=a|r|g|b;
+        unsigned value=b|g|r|a;
    if(value&0xffff0000)bits=32;else bits=(value&0xff00)?16:8;
   }
   return bits>>3;
@@ -400,7 +400,8 @@ void func_00127D60(unsigned *p, PixelFormat127D60 format)
   void func_00116FB0(void *);
   if (p[7] == format.a && p[1] == format.r && p[3] == format.g && p[5] == format.b && p[0] == format.flags)
     return;
-  PixelFormat127D60 old = *(PixelFormat127D60 *)p;
+  PixelFormat127D60 old;
+  memcpy(&old, p, 36);
   unsigned char *oldData = (unsigned char *)p[12];
   unsigned count = func_00127C50(p);
   unsigned size = format.Bytes();
@@ -417,7 +418,7 @@ void func_00127D60(unsigned *p, PixelFormat127D60 format)
       pixel = src[0] | ((unsigned)src[1] << 8);
     else if (oldSize == 4)
       pixel = (((unsigned)src[3] << 8 | src[2]) << 8 | src[1]) << 8 | src[0];
-    pixel = CHANNEL127D60(r, rs) | (CHANNEL127D60(b, bs) | (CHANNEL127D60(g, gs) | CHANNEL127D60(a, as)));
+    pixel = CHANNEL127D60(r, rs) | CHANNEL127D60(b, bs) | CHANNEL127D60(g, gs) | CHANNEL127D60(a, as);
     if (size == 1)
       dst[0] = (unsigned char)pixel;
     else if (size == 2)
