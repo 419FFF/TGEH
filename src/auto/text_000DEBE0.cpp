@@ -218,11 +218,17 @@ static __forceinline void fade_inline(int i, unsigned char on)
   if (on) {
     if (D_0031FDE8[i] == 0) {
       D_0031FDE8[i] = 1;
-      D_0031FD18[i] = 0.0f;
+      if (i != 12)
+        D_0031FD18[i] = 0.0f;
+      else
+        D_0031FD18[12] = 0.42f;
     }
   } else if (D_0031FDE8[i] == 2) {
     D_0031FDE8[i] = 3;
-    D_0031FD18[i] = 0.5f;
+    if (i != 12)
+      D_0031FD18[i] = 0.5f;
+    else
+      D_0031FD18[12] = 0.92f;
   }
 }
 
