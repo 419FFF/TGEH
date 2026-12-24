@@ -36,7 +36,30 @@ void _func_00117460(unsigned int *p) {
 }
 
 #pragma optimize("p", on)
-unsigned int _func_00117650(unsigned char *p) { unsigned int _func_00129C50(...); int _func_0011B4F0(...); void _func_00129C70(...); extern unsigned int _D_003268A8,_D_003268BC,_D_00326890,_D_00326898[4]; extern float _D_001D27B8; extern char _D_001DF26C,_D_001DF260,_D_001DF254; unsigned int obj=_func_00129C50(*(unsigned int*)(p+4)); unsigned int i=0; for(;i<4;i++){ int r=_func_0011B4F0(p+8+i*32,&_D_001DF26C); unsigned int x; if(r==0)x=_D_003268A8; else {r=_func_0011B4F0(p+8+i*32,&_D_001DF260); if(!r)x=_D_003268BC; else {r=_func_0011B4F0(p+8+i*32,&_D_001DF254); if(!r)x=_D_00326890; else {float *f=(float*)(p+0x88+i*8); if(f[-1]==_D_001D27B8 && f[0]==_D_001D27B8)continue; x=_D_00326898[i];}}} _func_00129C70(obj,i,x);} return obj;}
+unsigned int _func_00117650(unsigned char *p)
+{
+  unsigned int _func_00129C50(...);
+  int _func_0011B4F0(...);
+  void _func_00129C70(...);
+  extern unsigned int _D_003268A8, _D_003268BC, _D_00326890, _D_00326898[4];
+  extern float _D_001D27B8;
+  extern char _D_001DF26C, _D_001DF260, _D_001DF254;
+  struct Obj { char unk0[4]; unsigned int id; char names[4][0x20]; float pos[4][2]; };
+  Obj *o = (Obj *)p;
+  unsigned int obj = _func_00129C50(o->id);
+  for (unsigned int i = 0; i < 4; i++)
+  {
+    if (!_func_0011B4F0(o->names[i], &_D_001DF26C))
+      _func_00129C70(obj, i, _D_003268A8);
+    else if (!_func_0011B4F0(o->names[i], &_D_001DF260))
+      _func_00129C70(obj, i, _D_003268BC);
+    else if (!_func_0011B4F0(o->names[i], &_D_001DF254))
+      _func_00129C70(obj, i, _D_00326890);
+    else if (o->pos[i][0] != _D_001D27B8 || o->pos[i][1] != _D_001D27B8)
+      _func_00129C70(obj, i, _D_00326898[i]);
+  }
+  return obj;
+}
 
 void _func_00117710(int a, unsigned int *o) {
   int _func_00116A90(...); int _func_001319B0(...); int _func_00131990(...); int _func_0011BF40(...);
