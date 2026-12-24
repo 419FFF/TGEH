@@ -222,56 +222,11 @@ void func_000DF3F0(void)
   func_000DEBE0(12, on);
 }
 
-extern int D_0031FD00;
-extern float D_0031FE1C;
-extern int D_0031FD4C;
-extern undefined D_0031FDE8;
-extern undefined D_0031FD18;
-extern volatile unsigned char D_0031FCFC;
-extern volatile unsigned char D_0031FCFD;
-extern volatile unsigned char D_0031FCFE;
-extern float D_001DB888;
-extern float D_001DB884;
-#define D_0031FD00 ((int *)&D_0031FD00)
-#define D_0031FE1C ((float *)&D_0031FE1C)
-#define D_0031FD4C ((int *)&D_0031FD4C)
-#define D_0031FDE8 ((int *)&D_0031FDE8)
-#define D_0031FD18 ((float *)&D_0031FD18)
-#define D_0031FCFC (*(char *)&D_0031FCFC)
-#define D_0031FCFD (*(char *)&D_0031FCFD)
-#define D_0031FCFE (*(char *)&D_0031FCFE)
-#define D_001DB888 (*(const float *)&D_001DB888)
-#define D_001DB884 (*(const float *)&D_001DB884)
-/* 1 function from 0x000DF450 to 0x000E08B4, found by Ghidra. */
-
-/* func_000DEBE0, inlined: fade a light toward on/off */
-#define FADE(state, level, on) \
-  do { \
-    if (on) { \
-      if (state == 0) { \
-        state = 1; \
-        level = 0.0f; \
-      } \
-    } else if (state == 2) { \
-      state = 3; \
-      level = 0.5f; \
-    } \
-  } while (0)
-
-/* func_000DEC50, inlined */
-#define FADE_DOOR(door, sb, lb, sc, lc, flag) \
-  do { \
-    if (door == 0) { \
-      FADE(sb, lb, flag); \
-      FADE(sc, lc, 0); \
-    } else if (door == 1) { \
-      FADE(sb, lb, 0); \
-      FADE(sc, lc, flag); \
-    } \
-  } while (0)
-
-#define FADE_DOOR4() FADE_DOOR(D_0031FD10, D_0031FE04, D_0031FD34, D_0031FE10, D_0031FD40, D_0031FCED)
-#define FADE_DOOR5() FADE_DOOR(D_0031FD14, D_0031FE14, D_0031FD44, D_0031FE08, D_0031FD38, D_0031FCEE)
+extern int D_0031FD00[];
+extern float D_0031FE1C[];
+extern int D_0031FD4C[];
+extern int D_0031FDE8[];
+extern float D_0031FD18[];
 
 static __forceinline void fade_inline(int i, unsigned char on)
 {
