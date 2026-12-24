@@ -629,7 +629,8 @@ void func_000FE410(void)
   func_000F9CA0(((undefined *)&D_001DDCEC),&func_000FC530,3,1,8,0);
   func_000F9CA0(((undefined *)&D_001DDCE0),&func_000FC560,1,0);
   func_000F9CA0(((undefined *)&D_001DDCD0),&func_000FC590,0);
-  func_000F9CA0(((undefined *)&D_001DDCB8),0xfc570,0);
+  int func_000FC570(...);
+  func_000F9CA0(((undefined *)&D_001DDCB8),&func_000FC570,0);
   func_000F9CA0(((undefined *)&D_001DDCAC),&func_000FC5B0,3,8,7,0);
   func_000F9CA0(((undefined *)&D_001DDCA4),&func_000FC5F0,3,0,0,0);
   func_000F9CA0(((undefined *)&D_001DDC90),&func_000FC730,2,8,0);
