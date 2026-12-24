@@ -233,9 +233,7 @@
         return;
     case 7: {
 #if K & 128
-        int anim = self->anims[0];
-        D_001E3A88 = 0;
-        t = func_000A1EE0(anim);
+        t = jump_begin_pound(self->anims[0]);
 #else
         D_001E3A88 = 0;
         t = func_000A1EE0(self->anims[0]);
