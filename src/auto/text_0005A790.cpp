@@ -21,7 +21,7 @@ void func_0009A160(void);
 void func_0009A0D0(int);
 int func_00103210(char *);
 void sound_play(int, int);
-void func_00136F80(int, int);
+void func_00136F80(void *, int);
 
 #define PAD_VALUE(button) (D_00307D08->buttons[button].value)
 #define MENU_SOUND(name) sound_play(func_00103210(name), 0)
@@ -43,7 +43,6 @@ void func_00136F80(int, int);
 
 void func_0005A790(void)
 {
-    PadState *p = D_00307D08;
     int changed = 0;
     int upA = 0, up = 0, downA = 0, down = 0;
     int select, back;
@@ -57,7 +56,8 @@ void func_0005A790(void)
         up = 1;
     if (PAD_VALUE(D_00313AC0) != 0 || PAD_VALUE(D_00313B10) == 1)
         down = 1;
-    select = PAD_VALUE(D_00313A94) | PAD_VALUE(D_00313ABC);
+    select = PAD_VALUE(D_00313A94);
+    select |= PAD_VALUE(D_00313ABC);
     back = PAD_VALUE(D_00313B58);
 
     if (D_002EEBC4 != 1) {
@@ -121,9 +121,10 @@ void func_0005A790(void)
     }
 
     v = func_000B1AC0(1);
-    if (D_001E3A9C != v)
+    if (D_001E3A9C != v) {
+        D_001E3A9C = v;
         changed = 1;
-    D_001E3A9C = v;
+    }
     switch (v) {
     case 3:
         if (changed)
