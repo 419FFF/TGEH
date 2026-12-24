@@ -48,7 +48,6 @@
     void func_00115170(int, int, WalkMatrix *);
     int func_0009CC90(WalkObject *, char *);
     float func_00131210(float);
-    void func_0002E000(WalkState *, WalkVec *, WalkVec *, float, int);
     void func_000700B0(int *);
     int func_00103210(char *);
     void func_00103960(int, WalkObject *, int);
