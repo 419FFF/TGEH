@@ -131,6 +131,35 @@
           LIGHT(D_0031FCF5, D_0031FD8C, 0);
           LIGHT(D_0031FCF6, D_0031FD90, 1);
           func_000DEC50(0, 0, 3, 9);
+#if K & 64
+          func_000DEC50(1, 1, 4, 10);
+          func_000DEC50(2, 5, 2, 11);
+          func_000DEC50(3, 6, 9, 0);
+          FADE_DOOR4();
+          FADE_DOOR5();
+          func_000DEC50(1, 1, 4, 10);
+          func_000DEC50(2, 5, 2, 11);
+          func_000DEC50(3, 6, 9, 0);
+          FADE_DOOR4();
+          FADE_DOOR5();
+          func_000F9C00(D_00308158, D_001DBA9C);
+        } else if (i == 11) {
+          LIGHT(D_0031FCEF, D_0031FD74, 1);
+          LIGHT(D_0031FCF2, D_0031FD80, 1);
+          LIGHT(D_0031FCF6, D_0031FD90, 0);
+          LIGHT(D_0031FCF7, D_0031FD94, 1);
+          func_000DEC50(1, 1, 4, 10);
+          func_000DEC50(2, 5, 2, 11);
+          func_000DEC50(3, 6, 9, 0);
+          FADE_DOOR4();
+          FADE_DOOR5();
+          func_000DEC50(2, 5, 2, 11);
+          func_000DEC50(3, 6, 9, 0);
+          FADE_DOOR4();
+          FADE_DOOR5();
+          func_000F9C00(D_00308158, D_001DBA9C);
+        } else if (i == 10) {
+#else
           func_000DEC50(1, 1, 4, 10);
           func_000DEC50(2, 5, 2, 11);
           func_000DEC50(3, 6, 9, 0);
