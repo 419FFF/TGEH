@@ -18,12 +18,12 @@ struct MenuItem {
 };
 
 struct Text {
-    char s[40];
+    int s[10];
 };
-#define b0 t0.s
-#define b1 t1.s
-#define b2 t2.s
-#define b3 t3.s
+#define b0 ((char *)t0.s)
+#define b1 ((char *)t1.s)
+#define b2 ((char *)t2.s)
+#define b3 ((char *)t3.s)
 
 #pragma optimize("gty", on)
 /* The body of func_00073260 (text_000727F0.cpp), which takes a in ebx only as a static function. */
