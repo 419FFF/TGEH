@@ -180,11 +180,9 @@ static inline void unlinkObject(int obj)
   func_00110420(**(int **)(obj + 0x2c), obj);
 }
 
-struct Obj_000FCE40 {
-  char pad[0x2c];
-  int *volatile node;
-  __forceinline void Detach() { void func_00110420(int, void *); func_00110420(*node, this); }
-  __forceinline void Unlink() { if (node) Detach(); }
+struct Obj_000FCE40 { char pad[0x2c]; int *node; };
+struct Handle_000FCE40 {
+  Obj_000FCE40 *volatile obj;
 };
 
 unsigned char func_000FCE40(void)
