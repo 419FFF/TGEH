@@ -33,26 +33,6 @@ static inline void matrix_copy(int *to, int *from)
   to[15] = from[15];
 }
 
-static inline void matrix_copy_next(int *to, int *from)
-{
-  *to++ = *from++;
-  to[0] = from[0];
-  to[1] = from[1];
-  to[2] = from[2];
-  to[3] = from[3];
-  to[4] = from[4];
-  to[5] = from[5];
-  to[6] = from[6];
-  to[7] = from[7];
-  to[8] = from[8];
-  to[9] = from[9];
-  to[10] = from[10];
-  to[11] = from[11];
-  to[12] = from[12];
-  to[13] = from[13];
-  to[14] = from[14];
-}
-
 static inline short func_000D6B70_span(char *q)
 {
   return *(short *)(q + 0x148) - *(short *)(q + 0x130);
