@@ -217,6 +217,9 @@
 #ifdef TAIL_LABEL
 tail:
 #endif
+#ifdef TAIL_ALL
+  TAIL_ALL
+#else
   param_3[0x10] |= 0x40;
   if (param_3[0x10] & 0x20) {
 #ifdef TAIL_COPY
