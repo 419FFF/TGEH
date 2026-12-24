@@ -157,10 +157,10 @@
 #if K & 16
                 func_000A1D10(gait ? self->anims[1] : self->anims[0], 2, clip->start, clip->end, clip->speed, 0.2f);
 #else
-                if (gait == 0)
-                    func_000A1D10(self->anims[0], 2, clip->start, clip->end, clip->speed, 0.2f);
-                else
+                if (gait)
                     func_000A1D10(self->anims[1], 2, clip->start, clip->end, clip->speed, 0.2f);
+                else
+                    func_000A1D10(self->anims[0], 2, clip->start, clip->end, clip->speed, 0.2f);
 #endif
                 func_00110330(self->shadow, 1);
             } else {
