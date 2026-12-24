@@ -512,9 +512,10 @@
         if (PRESSED(D_00313A68) && (query.flags & 0x102) && !(query.flags & 0x10) && !(query.flags & 0x200)) {
 #if !(K & 4)
             WalkInput *inputs = D_00307D08->inputs;
-            float x = inputs[D_00313B34].value;
-            float z = inputs[D_00313AD0].value;
-            if (!((float)fabs(x) >= 0.5f || (float)fabs(z) >= 0.5f)) {
+            WalkVec input;
+            input.x = inputs[D_00313B34].value;
+            input.z = inputs[D_00313AD0].value;
+            if (!((float)fabs(input.x) >= 0.5f || (float)fabs(input.z) >= 0.5f)) {
 #else
             start.x = VALUE(D_00313B34);
             start.z = VALUE(D_00313AD0);
