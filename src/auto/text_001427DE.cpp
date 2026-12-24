@@ -169,7 +169,15 @@ extern "C" void __stdcall func_00142B00(int a, int b, int c) { }
 
 void _func_00142B4C(void) { volatile unsigned int local_20,local_10,local_0c; local_20=0; local_10=0; local_0c=0; }
 
-long double _func_00142B63(long double x) { volatile double d=(double)x; return (long double)d; }
+long double _func_00142B63(long double x)
+{
+  unsigned int new_var;
+  volatile double d = (double) x;
+  if (!d)
+  {
+  }
+  return new_var = (long double) d;
+}
 
 extern "C" double __cdecl pow(double, double);
 #pragma intrinsic(pow)
@@ -465,7 +473,12 @@ void _func_001432F6(int n) {
  }
  *_func_001460D6() = 0x21;
 }
-static __forceinline int errCode_0014331E(unsigned int flags)
+static __forceinline int lastBit_0014331E(unsigned int flags)
+{
+  return (flags & 2) << 1;
+}
+
+static __forceinline int errCode_0014331E(unsigned char flags)
 {
   if (flags & 0x20)
     return 5;
