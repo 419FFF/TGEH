@@ -41,6 +41,7 @@ int _func_001427DE(unsigned int *pExcept, unsigned int pRN, unsigned int pContex
 #pragma optimize("s", on)
 void *_func_00142880(void) {
     extern int D_002E9360;
+    // Stand-in: really a __declspec(thread) variable's offset (0xc), which objdiff can't judge. Fix before linking.
     extern char D_0000000C[];
     int func_001455E1(...); int func_0010BA93(...); int func_00141FD9(...);
     int *slot, *p;
