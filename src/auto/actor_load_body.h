@@ -178,9 +178,9 @@
 #endif
     break;
   case 0x11:
-    obj = func_0001A980(&desc); break;
+    obj = func_0001A980(&desc); DONE;
   case 4: case 0x34:
-    obj = func_00027580(&desc, ((CfgChild*)d)->str); break;
+    obj = func_00027580(&desc, ((CfgChild*)d)->str); DONE;
   case 0xb:
     func_0009DF20(&desc, a);
     func_0009C240(&desc);
