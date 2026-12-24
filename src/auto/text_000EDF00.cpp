@@ -1688,6 +1688,7 @@ extern int D_001E59A4;
 
 int func_0009D3E0(int);
 int func_00110420(int, int);
+#undef D_003246D4
 void _func_000F3890(void)
 {
   extern int D_002EEC00;
