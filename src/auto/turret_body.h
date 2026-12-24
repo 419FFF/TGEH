@@ -3,7 +3,11 @@
     struct Vec4 : Vec3 { float w; };
     int flags;
     char doTail;
-    OUTER
+    void *ma;
+    void *mp;
+    Vec4 va;
+    Vec4 vp;
+    Vec3 d;
     float len, v;
     int mesh;
     __declspec(align(16)) char matC[64];
