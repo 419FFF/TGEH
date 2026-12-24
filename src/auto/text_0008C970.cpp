@@ -5,7 +5,7 @@ struct S_002FE120 { int active; float t; float limit; float k0; float k1; char p
 
 extern float _D_001D27B0, _D_00329234, _D_001D27B8, _D_001D6F38;
 extern float _D_00332738, _D_0033273C, _D_00332740;
-void _func_0012EA60(float *);
+float _func_0012EA60(float *);
 void _func_00137A20(void);
 void _func_00137A60(int);
 void _func_00137A90(float, float);
