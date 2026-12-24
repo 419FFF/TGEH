@@ -165,7 +165,6 @@ extern "C" void *memset(void *, int, unsigned int);
 static __declspec(noinline) char *func_00140452(int *pflt, char *buf, int ndec, char g_fmt)
 {
   extern char D_002E8EE4;
-  int func_00140328(...);
   char *p;
   int decpt = pflt[1] - 1;
   if (g_fmt && decpt == ndec) {
@@ -175,23 +174,22 @@ static __declspec(noinline) char *func_00140452(int *pflt, char *buf, int ndec, 
   }
   p = buf;
   if (pflt[0] == '-') {
-    *p = '-';
-    p++;
+    *p++ = '-';
   }
   if (pflt[1] <= 0) {
-    func_00140328(p, 1);
+    _func_00140328(p, 1);
     *p++ = '0';
   } else {
     p += pflt[1];
   }
   if (ndec > 0) {
-    func_00140328(p, 1);
+    _func_00140328(p, 1);
     *p++ = D_002E8EE4;
     if (pflt[1] < 0) {
       int n = -pflt[1];
       if (g_fmt || ndec >= n)
         ndec = n;
-      func_00140328(p, ndec);
+      _func_00140328(p, ndec);
       memset(p, '0', ndec);
     }
   }
