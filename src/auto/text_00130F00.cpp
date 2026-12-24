@@ -20,7 +20,7 @@ static __forceinline void crossV_00131060(V3_00131060 &out, const V3_00131060 &a
 {
   out.x = a.y * b.z - a.z * b.y;
   out.y = a.z * b.x - a.x * b.z;
-  out.z = b.y * a.x - a.y * b.x;
+  out.z = (&a.x)[0] * (&b.x)[1] - (&a.x)[1] * (&b.x)[0];
 }
 static __forceinline float dotV_00131060(const V3_00131060 &a, const V3_00131060 &b)
 {
