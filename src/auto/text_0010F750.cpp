@@ -313,27 +313,24 @@ int func_0010FDA0(int param_1, int param_2, int param_3)
 void func_0010FF70(int p, unsigned int *data)
 {
   extern int D_00329238;
-  int func_0010F930(...);
-  int obj = *((int *) (p + 0x2c));
-  if (obj)
+  struct Node { int obj; short type; unsigned short identity : 1; int other; int next; int x; int time; int cur; int pad; CopyBlock m[2]; };
+  struct Object { char pad[0x20]; unsigned short b0 : 1; unsigned short dirty : 1; };
+  Node *node = *(Node **)(p + 0x2c);
+  if (node)
   {
-    if ((*((int *) (obj + 0x14))) != D_00329238)
-    {
-      *((unsigned int *) (obj + 0x18)) ^= 1;
-    }
-    *((int *) (obj + 0x14)) = D_00329238;
-    *((struct CopyBlock *) ((obj + 0x20) + ((*((int *) (obj + 0x18))) * 64))) = *((struct CopyBlock *) data);
-    *((unsigned char *) (obj + 6)) &= 0xfe;
-    *((unsigned char *) (p + 0x20)) |= 2;
-    func_0010F930(p & 0xFFu);
+    if (node->time != D_00329238)
+      node->cur ^= 1;
+    node->time = D_00329238;
+    node->m[node->cur] = *(CopyBlock *)data;
+    node->identity = 0;
+    ((Object *)p)->dirty = 1;
+    func_0010F930(p);
     return;
   }
-  if ((*((int *) (p + 0xd4))) != D_00329238)
-  {
-    *((unsigned char *) (p + 0x23)) ^= 1;
-  }
-  *((int *) (p + 0xd4)) = D_00329238;
-  *((struct CopyBlock *) (p + (((*((unsigned char *) (p + 0x23))) + 1) * 64))) = *((struct CopyBlock *) data);
+  if (*(int *)(p + 0xd4) != D_00329238)
+    *(unsigned char *)(p + 0x23) ^= 1;
+  *(int *)(p + 0xd4) = D_00329238;
+  *(CopyBlock *)(p + (*(unsigned char *)(p + 0x23) + 1) * 64) = *(CopyBlock *)data;
   func_0010F930(p);
 }
 
