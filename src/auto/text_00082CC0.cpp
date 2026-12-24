@@ -6,7 +6,8 @@
 
 struct Tint82CC0 {
   char *node;
-  __forceinline float *color() { return *(float **)(*(char **)(node + 0x2c) + 0x14); }
+  __forceinline void set(int i, float v) { (*(float **)(*(char **)(node + 0x2c) + 0x14))[i] = v; }
+  __forceinline void one(int i) { (*(int **)(*(char **)(node + 0x2c) + 0x14))[i] = 0x3f800000; }
 };
 void func_00082CC0(int param_1)
 {
