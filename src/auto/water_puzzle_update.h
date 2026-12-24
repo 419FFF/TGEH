@@ -1,4 +1,22 @@
 /* The body of func_000DF450 while it is worked on (K picks variants to measure). */
+#if K & 4
+#undef FADE_DOOR
+#define FADE_DOOR(d, sb, lb, sc, lc, f) fade_door(d, sb, lb, sc, lc, f)
+#endif
+#if K & 8
+#undef FADE
+#define FADE(s, l, o) fade_state(s, l, o)
+#endif
+#if K & 16
+#undef LIGHT
+#define LIGHT(f, m, o) light_inline(f, m, o)
+#endif
+#if K & 32
+#undef FADE_DOOR4
+#undef FADE_DOOR5
+#define FADE_DOOR4() turn_inline(4, 7, 10, 1)
+#define FADE_DOOR5() turn_inline(5, 11, 8, 2)
+#endif
   extern int D_00308158;
   extern char D_001DBA9C[];
   extern const float D_001DBAB0, D_001DB888, D_001DB884, D_001DB3CC, D_001D7B70, D_001D27B0, D_001D27FC;
