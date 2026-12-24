@@ -187,6 +187,8 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
     obj = func_0001B820(&desc); break;
   case 0x30:
     obj = func_0001B2F0(&desc); break;
+  case 0xe: case 0x10: case 0x3c:
+    obj = func_0009E190(&desc); break;
   case 0xc: case 0x33: case 0x42:
     obj = func_0009E0D0(&desc); break;
   case 0x13: case 0x14:
@@ -195,8 +197,6 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
     obj = func_00019480(&desc); break;
   case 0x2d:
     obj = func_0009E3B0(&desc); break;
-  case 0xe: case 0x10: case 0x3c:
-    obj = func_0009E190(&desc); break;
   default:
     obj = func_0009E250(&desc); break;
   }
