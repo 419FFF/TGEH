@@ -2,7 +2,7 @@
 #if K & 512
 #define DEC(x) x -= 1
 #else
-#define DEC(x) x--
+#define DEC(x) (x)--
 #endif
 #if K & 256
 #define DOOR5 D_0031FD14
