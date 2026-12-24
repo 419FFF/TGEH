@@ -302,6 +302,11 @@ void func_000D6B70(void)
   if (next != D_0031E4E0) func_000D5750(next);
 }
 
+static __forceinline int func_000D6C00_done(float t, unsigned int length)
+{
+  return t >= length;
+}
+
 void func_000D6C00(void)
 {
   extern undefined4 D_0031B8A0;
@@ -316,10 +321,9 @@ void func_000D6C00(void)
   extern undefined D_001D2968;
   extern undefined D_001DAFB8;
   extern undefined D_001DAF9C;
-  double func_000A2310(...);
+  float func_000A2310(...);
   extern undefined4 D_0031B864;
   extern undefined4 D_0031B8F0;
-  extern float D_001D290C;
   char func_000D4FB0(void *,void *,float,float,int,float);
   extern undefined D_001DAC04;
   int func_0012FE20(...);
@@ -333,13 +337,10 @@ void func_000D6C00(void)
   extern undefined4 D_0031B8FC;
   extern undefined D_0031B920;
   extern undefined4 D_0031B914;
-  char cVar1;
-  float lVar2;
-  float lVar3;
   float fVar4;
   unsigned int vec[3];
   unsigned int tmp[3];
-  
+
   vec[0] = D_0031B8A0;
   vec[1] = D_0031B8A4;
   vec[2] = D_0031B8A8;
@@ -375,8 +376,7 @@ void func_000D6C00(void)
     }
     break;
   case 0x1f:
-    cVar1 = func_000D5E00();
-    if (cVar1 != '\0') {
+    if (func_000D5E00()) {
       D_0031B900 = 0x20;
       D_0031B9B0 = 0x17;
     }
@@ -384,8 +384,7 @@ void func_000D6C00(void)
     tmp[1] = 0;
     tmp[2] = 0xc32a0000;
     func_000D6490(&vec[0],&tmp[0],0x3fc90fdb);
-    cVar1 = func_000D4FB0(((undefined *)&D_0031B860),((undefined *)&D_001DAC04),fVar4,6.0f,1,0.2f);
-    if (cVar1 != '\0') {
+    if (func_000D4FB0(((undefined *)&D_0031B860),((undefined *)&D_001DAC04),fVar4,6.0f,1,0.2f)) {
       D_0031B8F4 = vec[0];
       D_0031B8F8 = vec[1];
       D_0031B8FC = vec[2];
