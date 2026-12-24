@@ -298,9 +298,10 @@
             end = func_0009CC90(object, D_001D2B50)->size;
             func_0002E000(self, &start, &end, 0.5f, 0);
             if (self->onGround && self->pushTime > 15) {
-#if K & 4
-                float x = VALUE(D_00313B34);
-                float z = VALUE(D_00313AD0);
+#if !(K & 4)
+                WalkInput *inputs = D_00307D08->inputs;
+                float x = inputs[D_00313B34].value;
+                float z = inputs[D_00313AD0].value;
                 if (x == 0.0f && z == 0.0f && func_000302F0(object, self)) {
 #else
                 start.x = VALUE(D_00313B34);
