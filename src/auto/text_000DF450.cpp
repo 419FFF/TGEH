@@ -49,6 +49,40 @@ static __forceinline void turn_inline(int door, int b, int c, int d)
 }
 
 #if 1
+// Copies of the neighbours' functions: what they leave alone stays in registers over the calls.
+inline __declspec(noinline) void func_000DEBE0(int i, unsigned char on)
+{
+  if (on) {
+    if (D_0031FDE8[i] == 0) {
+      D_0031FDE8[i] = 1;
+      if (i != 12)
+        D_0031FD18[i] = 0.0f;
+      else
+        D_0031FD18[12] = 0.42f;
+    }
+  } else if (D_0031FDE8[i] == 2) {
+    D_0031FDE8[i] = 3;
+    if (i != 12)
+      D_0031FD18[i] = 0.5f;
+    else
+      D_0031FD18[12] = 0.92f;
+  }
+}
+
+inline __declspec(noinline) void func_000DEC50(int door, int b, int c, int d)
+{
+  extern unsigned char g_waterMeshVisible[];
+
+  if (D_0031FD00[door] == 0) {
+    func_000DEBE0(b, g_waterMeshVisible[d]);
+    func_000DEBE0(c, 0);
+  }
+  if (D_0031FD00[door] == 1) {
+    func_000DEBE0(b, 0);
+    func_000DEBE0(c, g_waterMeshVisible[d]);
+  }
+}
+
 inline __declspec(noinline) void func_000DED00(undefined4 param_1)
 {
   switch(param_1) {
