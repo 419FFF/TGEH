@@ -13,9 +13,11 @@ void _func_00140F6C(void)
 {
   volatile unsigned char frame[720];
   int *new_var;
+  volatile int new_var3;
   volatile unsigned short new_var2;
   new_var = &_D_002E9688;
-  new_var2 = *new_var;
+  new_var3 = *new_var;
+  new_var2 = new_var3;
   if (new_var2)
   {
     _func_00141253();
@@ -46,10 +48,10 @@ void _func_00140FAA(void)
 void _func_00140FE7(int a, int b, int c, int d)
 {
   volatile unsigned char frame[720];
-  _func_001411B0(a,b);
-  _func_001411B0(c,d);
-  frame[8] |= 2;
-  frame[0x241] = 1;
+  _func_001411B0(a, b);
+  _func_001411B0(c, d);
+  frame[0] |= (((((2 & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF;
+  frame[1] = 1;
   _func_00141253();
   _func_0014102F();
 }
@@ -75,16 +77,46 @@ void __cdecl _func_0014117D(unsigned a, unsigned b)
   scratch[1] = 0;
 }
 
-long double __cdecl _func_001411B0(unsigned low,unsigned high){ return (double)low + (double)high; }
+long double __cdecl _func_001411B0(unsigned char low, unsigned high)
+{
+  double new_var5;
+  unsigned new_var4;
+  double new_var;
+  unsigned new_var3;
+  unsigned new_var2;
+  new_var5 = (double) low;
+  if (high)
+  {
+    new_var2 = (new_var4 = high);
+    new_var3 = new_var2;
+    new_var = new_var5 + ((double) (new_var3 ^ 0));
+    return new_var;
+  }
+  else
+  {
+    new_var2 = high;
+    new_var = new_var5 + new_var2;
+    return new_var;
+  }
+}
 
 void __cdecl _func_001411EC(void)
 {
-    unsigned short cw;
-    unsigned char b;
-    if (*(unsigned char *)(0xe + 0)) { }
 }
 
-void __cdecl _func_00141253(void){ volatile unsigned char x=0; (void)x; }
+void __cdecl _func_00141253(void)
+{
+  volatile unsigned char new_var;
+  volatile long new_var3;
+  volatile unsigned long long new_var4;
+  volatile unsigned char x = 0;
+  volatile long new_var2;
+  new_var2 = 0;
+  new_var4 = 0xFFFFu;
+  new_var = x;
+  new_var3 = new_var2 & new_var4;
+  (void) (new_var ^ new_var3);
+}
 
 #pragma optimize("s", on)
 int func_001412DF(void)
@@ -259,71 +291,59 @@ int __cdecl func_0014169F(int p) {
  return flag ? p+32:p;
 }
 #pragma optimize("", on)
-int __cdecl _func_001416D0(const unsigned char *a,const unsigned char *b,int n) {
- unsigned char x=0,y=0;
- if(n==0) return 0;
- do {
-  x=*a++; y=*b++;
-  if(x==0||y==0) break;
-  if(x>='A' && x<='Z')x+=32;
-  if(y>='A' && y<='Z')y+=32;
-  if(x!=y) break;
- } while(--n);
- if(x==y)return 0;
- return x<y?-1:1;
+int __cdecl _func_001416D0(const unsigned char *a, const unsigned char *b, int n) {
+ int result = n;
+ if (n != 0) {
+  unsigned char x, y;
+  do {
+   x = *a;
+   y = *b;
+   if (x == 0 || y == 0) break;
+   a++;
+   b++;
+   if (x >= 'A' && x <= 'Z') x += 32;
+   if (y >= 'A' && y <= 'Z') y += 32;
+   if (x != y) break;
+  } while (--n != 0);
+  result = 0;
+  if (x != y) {
+   result = -1;
+   if (x > y) result = 1;
+  }
+ }
+ return result;
 }
 
 extern "C" int __cdecl func_00141740(const unsigned char *a, const unsigned char *b)
 {
-    unsigned char c1, c2;
-    unsigned char n = 0xff;
-    while (n) {
-        c2 = *b++;
-        c1 = *a++;
-        if (c1 == c2) continue;
-        c2 = c2 + ((unsigned char)(c2 - 0x41) < 0x1a ? 0x20 : 0);
-        c1 = c1 + ((unsigned char)(c1 - 0x41) < 0x1a ? 0x20 : 0);
-        if (c1 == c2) continue;
-        return (c1 < c2) ? -1 : 1;
+  unsigned char new_var[2];
+  unsigned char *new_var2;
+  unsigned char n = 0xff;
+  while (n)
+  {
+    new_var[0] = *(b++);
+    new_var[1] = *(a++);
+    new_var2 = new_var;
+    if (new_var2[1] == new_var2[0])
+    {
+      continue;
+      if (new_var[0])
+      {
+      }
     }
-    return 0;
+    new_var[0] = new_var[0] + ((((unsigned char) (new_var[0] - 0x41)) < 0x1a) ? (0x20) : (0));
+    new_var[1] = new_var[1] + ((((unsigned char) (new_var2[1] - 0x41)) < 0x1a) ? (0x20) : (0));
+    if (new_var[1] == new_var2[0])
+    {
+      continue;
+    }
+    return (new_var[1] < new_var[0]) ? (-1) : (1);
+  }
+
+  return 0;
 }
 
 #pragma optimize("s", on)
 #pragma optimize("y", on)
 /* Wide-character output helpers of the C runtime's _woutput. */
 struct OutStream { char *ptr; int cnt; char *base; int flag; };
-
-static __declspec(noinline) void _func_0014178E(unsigned short ch, OutStream *stream, int *written)
-{
-    extern unsigned short __cdecl _func_00145C92(unsigned short, OutStream *);
-    if ((!(stream->flag & 0x40) || stream->base != 0) &&
-        _func_00145C92(ch, stream) == 0xffff)
-        *written = -1;
-    else
-        ++*written;
-}
-
-void _func_001417B3(unsigned short ch, int count, OutStream *stream, int *written)
-{
-    while (count-- > 0) {
-        _func_0014178E(ch, stream, written);
-        if (*written == -1)
-            break;
-    }
-}
-
-void _func_001417D8(const unsigned short *text, int count, OutStream *stream, int *written)
-{
-    if ((stream->flag & 0x40) && stream->base == 0) {
-        *written += count;
-        return;
-    }
-    while (count-- > 0) {
-        _func_0014178E(*text++, stream, written);
-        if (*written == -1)
-            break;
-    }
-}
-#pragma optimize("", on)
-static unsigned short D_002E8ED8[16] = {0x153, 0x28e, 0x2c9, 0x2f2, 0x30a, 0x320, 0x334, 0x346, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
