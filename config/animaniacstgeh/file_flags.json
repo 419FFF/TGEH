@@ -586,7 +586,8 @@
     "/Ob1"
   ],
   "src/auto/text_000DF450.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/Ob1"
   ],
   "src/auto/text_000E1330.cpp": [
     "/Oy-"
@@ -733,6 +734,9 @@
   ],
   "src/auto/text_001127A0.cpp": [
     "/Ob1",
+    "-/arch:SSE"
+  ],
+  "src/auto/text_001144B0.cpp": [
     "-/arch:SSE"
   ],
   "src/auto/text_001154A0.cpp": [
