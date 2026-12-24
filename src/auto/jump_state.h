@@ -217,6 +217,8 @@
             }
             break;
         }
+#undef x
+#undef y
         self->state = 2;
         jump_zero(&self->vel);
     }
