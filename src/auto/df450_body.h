@@ -73,13 +73,13 @@
         D_0031FDE8[i] = 2;
         if (i == 0) {
           SHOW(0, 1);
-          func_000DED00(3);
+          turn_from(3);
         } else if (i == 1) {
           SHOW(2, 1);
-          func_000DEC50(5, 11, 8, 2);
+          turn_from(5);
         } else if (i == 2) {
           SHOW(1, 1);
-          func_000DED00(4);
+          turn_from(4);
         } else if (i == 3) {
           SHOW(13, 1);
         } else if (i == 4) {
