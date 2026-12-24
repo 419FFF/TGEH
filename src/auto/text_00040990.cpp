@@ -475,7 +475,8 @@ void _func_00040990(WalkObject *object, WalkState *self)
             float z = right.m[14];
             if (z > left.m[14])
                 z = left.m[14];
-            z = func_00131210(z - object->feet.z) + 5.0f;
+            z -= object->feet.z;
+            z = func_00131210(z) + 5.0f;
             float minZ = D_002EE848.z * 0.4f + 5.0f;
             if (z < minZ)
                 z = minZ;
