@@ -29,6 +29,10 @@ extern "C" unsigned long __readfsdword(unsigned long);
 #pragma intrinsic(__readfsdword)
 extern "C" void __writefsdword(unsigned long, unsigned long);
 #pragma intrinsic(__writefsdword)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+static __forceinline void link_guard(volatile unsigned long *next) { *next = __readfsdword(0); __writefsdword(0, (unsigned long)next); }
+static __forceinline void unlink_guard(volatile unsigned long *next) { __writefsdword(0, *next); }
 extern "C" int __stdcall func_00142B00(int funclet, int registration, int code);
 /* C++ runtime exception registration that guards a call to a catch block. */
 struct CatchGuard { unsigned long next; int handler; int cookie; int func_info; int registration; int depth; };
