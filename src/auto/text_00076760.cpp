@@ -301,7 +301,7 @@ struct MenuItem {
 };
 
 struct Text {
-    int s[10];
+    char s[40];
 };
 #define b0 ((char *)t0.s)
 #define b1 ((char *)t1.s)
