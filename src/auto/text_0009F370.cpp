@@ -270,9 +270,15 @@ void func_00137A90(float, float);
 void func_00137AB0(void);
 
 /* one vertex of the beam: position, colour, texture coordinates */
+static inline void beam_position(float x, float y, float z)
+{
+    D_00332738.x = x;
+    D_00332738.y = y;
+    D_00332738.z = z;
+}
 #define BEAM_VERTEX(pos, col, u, v) \
     func_00137A20(); \
-    *(int *)&D_00332738.x = *(int *)&(pos).x; D_0033273C = *(int *)&(pos).y; D_00332740 = *(int *)&(pos).z; \
+    beam_position((pos).x, (pos).y, (pos).z); \
     func_00137A70(&(col)); \
     func_00137A90(u, v);
 void func_0009F9C0(void);
@@ -284,7 +290,7 @@ void func_0009FB60(void)
     Vec3 dir, side, up, seg, p;
     Vec3 l0, r0, l1, r1, nl0, nr0, nl1, nr1;
     Vec3 tint;
-    Color4 colPrev, colCur, colKeep;
+    Color4 colPrev, colCur;
     int state[21];
     __declspec(align(16)) char mat[64];
     float base, t0, t1, sq, a, b, c, w, u0, u1, k;
@@ -311,7 +317,7 @@ void func_0009FB60(void)
         state[12] = 0;
         state[18] = 0;
         state[17] = 0;
-        state[20] = 2;
+        state[19] = 2;
         func_00133F30(state);
         func_0012F120(mat);
         func_001364D0(mat);
@@ -320,28 +326,31 @@ void func_0009FB60(void)
         tint.x = D_001D7508 * k + D_003115CC * D_001D7504;
         tint.y = k * D_001D7500 + D_003115CC * D_001D74FC;
         tint.z = k * D_001D74F8 + D_003115CC * D_001D74F4;
-        colKeep.r = tint.x;
-        colKeep.g = tint.y;
-        colKeep.b = tint.z;
-        colKeep.a = 1.0f;
+        colPrev.r = tint.x;
+        colPrev.g = tint.y;
+        colPrev.b = tint.z;
+        colPrev.a = 1.0f;
         colCur.r = tint.x;
         colCur.g = tint.y;
         colCur.b = tint.z;
         colCur.a = 1.0f;
         func_001378E0(3, 7);
         base = (D_001D27B0 - D_00329234) * D_003115AC + D_00329234 * D_00311534;
-        l0.x = D_003115B4.x - side.x;
-        l0.y = D_003115B4.y - side.y;
-        l0.z = D_003115B4.z - side.z;
-        r0.x = side.x + D_003115B4.x;
-        r0.y = side.y + D_003115B4.y;
-        r0.z = side.z + D_003115B4.z;
-        l1.x = D_003115B4.x - up.x;
-        l1.y = D_003115B4.y - up.y;
-        l1.z = D_003115B4.z - up.z;
-        r1.x = D_003115B4.x + up.x;
-        r1.y = D_003115B4.y + up.y;
-        r1.z = D_003115B4.z + up.z;
+        p.x = D_003115B4.x;
+        p.y = D_003115B4.y;
+        p.z = D_003115B4.z;
+        l0.x = p.x - side.x;
+        l0.y = p.y - side.y;
+        l0.z = p.z - side.z;
+        r0.x = side.x + p.x;
+        r0.y = side.y + p.y;
+        r0.z = side.z + p.z;
+        l1.x = p.x - up.x;
+        l1.y = p.y - up.y;
+        l1.z = p.z - up.z;
+        r1.x = p.x + up.x;
+        r1.y = p.y + up.y;
+        r1.z = p.z + up.z;
         seg.x = D_003115A0.x - D_003115B4.x;
         seg.y = D_003115A0.y - D_003115B4.y;
         seg.z = D_003115A0.z - D_003115B4.z;
@@ -353,8 +362,7 @@ void func_0009FB60(void)
         }
         t0 = 0.0f;
         t1 = 1.0f;
-        i = 1;
-        do {
+        for (i = 1; i < 50; i++) {
             t0 = t0 + D_001D2BB4;
             t1 = t1 + D_001D2BB4;
             sq = t0 * t0;
@@ -363,9 +371,9 @@ void func_0009FB60(void)
                 colPrev.g = 0.0f;
                 colPrev.b = 0.0f;
             } else {
-                colPrev.r = colKeep.r;
-                colPrev.g = colKeep.g;
-                colPrev.b = colKeep.b;
+                colPrev.r = tint.x;
+                colPrev.g = tint.y;
+                colPrev.b = tint.z;
             }
             p.x = seg.x * sq + D_003115B4.x;
             p.y = seg.y * sq + D_003115B4.y;
@@ -402,67 +410,30 @@ void func_0009FB60(void)
             n = func_001313C0(u0);
             u0 = u0 - (float)n;
             u1 = u1 - (float)n;
-            func_00137A20();
-            *(int *)&D_00332738.x = *(int *)&l0.x; D_0033273C = *(int *)&l0.y; D_00332740 = *(int *)&l0.z;
-            func_00137A70(&colPrev);
-            func_00137A90(0.0f, u0);
-            func_00137A20();
-            *(int *)&D_00332738.x = *(int *)&nl0.x; D_0033273C = *(int *)&nl0.y; D_00332740 = *(int *)&nl0.z;
-            func_00137A70(&colCur);
-            func_00137A90(0.0f, u1);
-            func_00137A20();
-            *(int *)&D_00332738.x = *(int *)&r0.x; D_0033273C = *(int *)&r0.y; D_00332740 = *(int *)&r0.z;
-            func_00137A70(&colPrev);
-            func_00137A90(1.0f, u0);
-            func_00137A20();
-            *(int *)&D_00332738.x = *(int *)&nl0.x; D_0033273C = *(int *)&nl0.y; D_00332740 = *(int *)&nl0.z;
-            func_00137A70(&colCur);
-            func_00137A90(0.0f, u1);
-            func_00137A20();
-            *(int *)&D_00332738.x = *(int *)&nr0.x; D_0033273C = *(int *)&nr0.y; D_00332740 = *(int *)&nr0.z;
-            func_00137A70(&colCur);
-            func_00137A90(1.0f, u1);
-            func_00137A20();
-            *(int *)&D_00332738.x = *(int *)&r0.x; D_0033273C = *(int *)&r0.y; D_00332740 = *(int *)&r0.z;
-            func_00137A70(&colPrev);
-            func_00137A90(1.0f, u0);
+            BEAM_VERTEX(l0, colPrev, 0.0f, u0)
+            BEAM_VERTEX(nl0, colCur, 0.0f, u1)
+            BEAM_VERTEX(r0, colPrev, 1.0f, u0)
+            BEAM_VERTEX(nl0, colCur, 0.0f, u1)
+            BEAM_VERTEX(nr0, colCur, 1.0f, u1)
+            BEAM_VERTEX(r0, colPrev, 1.0f, u0)
 
             u0 = t0 * D_00311558 * 0.000133333335f + base;
             u1 = t1 * D_00311558 * 0.000133333335f + base;
             n = func_001313C0(u0);
             u0 = u0 - (float)n;
             u1 = u1 - (float)n;
-            func_00137A20();
-            *(int *)&D_00332738.x = *(int *)&l1.x; D_0033273C = *(int *)&l1.y; D_00332740 = *(int *)&l1.z;
-            func_00137A70(&colPrev);
-            func_00137A90(0.0f, u0);
-            func_00137A20();
-            *(int *)&D_00332738.x = *(int *)&nl1.x; D_0033273C = *(int *)&nl1.y; D_00332740 = *(int *)&nl1.z;
-            func_00137A70(&colCur);
-            func_00137A90(0.0f, u1);
-            func_00137A20();
-            *(int *)&D_00332738.x = *(int *)&r1.x; D_0033273C = *(int *)&r1.y; D_00332740 = *(int *)&r1.z;
-            func_00137A70(&colPrev);
-            func_00137A90(1.0f, u0);
-            func_00137A20();
-            *(int *)&D_00332738.x = *(int *)&nl1.x; D_0033273C = *(int *)&nl1.y; D_00332740 = *(int *)&nl1.z;
-            func_00137A70(&colCur);
-            func_00137A90(0.0f, u1);
-            func_00137A20();
-            *(int *)&D_00332738.x = *(int *)&nr1.x; D_0033273C = *(int *)&nr1.y; D_00332740 = *(int *)&nr1.z;
-            func_00137A70(&colCur);
-            func_00137A90(1.0f, u1);
-            func_00137A20();
-            *(int *)&D_00332738.x = *(int *)&r1.x; D_0033273C = *(int *)&r1.y; D_00332740 = *(int *)&r1.z;
-            func_00137A70(&colPrev);
-            func_00137A90(1.0f, u0);
+            BEAM_VERTEX(l1, colPrev, 0.0f, u0)
+            BEAM_VERTEX(nl1, colCur, 0.0f, u1)
+            BEAM_VERTEX(r1, colPrev, 1.0f, u0)
+            BEAM_VERTEX(nl1, colCur, 0.0f, u1)
+            BEAM_VERTEX(nr1, colCur, 1.0f, u1)
+            BEAM_VERTEX(r1, colPrev, 1.0f, u0)
 
             l0 = nl0;
             r0 = nr0;
             l1 = nl1;
             r1 = nr1;
-            i++;
-        } while (i < 0x32);
+        }
         func_00137AB0();
     }
     func_0009F9C0();
