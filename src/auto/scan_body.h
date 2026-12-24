@@ -357,9 +357,11 @@
         D_002EE860.m[4] = M1[4]; D_002EE860.m[5] = M1[5]; D_002EE860.m[6] = M1[6]; D_002EE860.m[7] = M1[7];
         D_002EE860.m[8] = M1[8]; D_002EE860.m[9] = M1[9]; D_002EE860.m[10] = M1[10]; D_002EE860.m[11] = M1[11];
         D_002EE860.m[12] = M1[12]; D_002EE860.m[13] = M1[13]; D_002EE860.m[14] = M1[14]; D_002EE860.m[15] = M1[15];
+#if !(K & 256)
         D_002EE860.ext[0] = box.x;
         D_002EE860.ext[1] = box.y;
         D_002EE860.ext[2] = box.z;
+#endif
         if (_func_00069250(M1, box, count, tris)) {
             found = false;
             continue;
