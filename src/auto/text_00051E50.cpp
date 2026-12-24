@@ -63,7 +63,6 @@ void _func_00051E50(int object, int q) {
     char saved;
     int flags;
     int mat;
-    int mp;
     char flag2;
     Vec3_51E50 w;
     struct { float x, y, z, w; } v;
