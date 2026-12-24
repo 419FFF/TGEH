@@ -71,7 +71,9 @@
   List *list;
 #if B(8)
   V3 box;
-#define d box
+#define DV box
+#else
+#define DV d
 #endif
 #if B(9)
   V4 pt;
