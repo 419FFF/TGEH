@@ -181,7 +181,7 @@ extern undefined4 D_003246D4;
 extern undefined4 D_001D27B0;
 extern undefined4 D_001D27AC;
 longdouble func_00131250(float param_1, float param_2);
-void _func_000EDD30(float x0, float y0, float x1, float y1, int icon)
+static __declspec(noinline) void _func_000EDD30(float x0, float y0, float x1, float y1, int icon)
 {
     extern float _D_003246D4;
     float _func_00131250(float);
