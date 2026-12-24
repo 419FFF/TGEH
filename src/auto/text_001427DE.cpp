@@ -1,5 +1,11 @@
 struct FpuB_00142E65 { unsigned b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1; };
 struct FpuG_00142E65 { unsigned f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1; };
+struct FpValue_00142E65 { double value; int pad[2]; unsigned valid : 1, format : 4; int pad2; };
+struct FpRecord_00142E65 {
+    unsigned rounding : 2, precision : 3, operation : 12;
+    FpuG_00142E65 cause, enable, status;
+    FpValue_00142E65 operand1, operand2, result;
+};
 /* 47 functions from 0x001427DE to 0x00143780, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
@@ -230,8 +236,15 @@ volatile unsigned long __fastcall _func_00142BE5(unsigned int unused, unsigned i
 #pragma optimize("t", on)
 unsigned int _func_00142C28(unsigned int low, volatile unsigned int high)
 {
-    unsigned int exponent = high & 0x7ff00000;
-    return exponent == 0x7ff00000 ? high : exponent;
+  unsigned int exponent = high & 0x7ff00000;
+  if (exponent != 0x7ff00000)
+  {
+    if (high)
+    {
+    }
+    return exponent;
+  }
+  return high;
 }
 #pragma optimize("", on)
 void _func_00142C3E(volatile unsigned short value) { volatile unsigned short copy=value; if (copy != 0x27f) return; }
@@ -671,27 +684,29 @@ extern void _func_0013EF1F(void);
 extern void _func_00143688(void);
 extern void _func_0013F06A(void *,int);
 #pragma optimize("s", on)
-int _func_001435F1(int index) {
-    extern undefined D_002E9038;
-    int *slot = (int *)((char *)&D_002E9038 + index * 8);
-    int value;
+int _func_001435F1(int index)
+{
+    extern int D_002E9038[][2];
+    int *slot = D_002E9038[index];
+    int lock;
+
     if (*slot == 0) {
-        value = _func_001439FB(0x1c);
-        if (value == 0) {
+        lock = _func_001439FB(0x1c);
+        if (lock == 0) {
             *_func_001460D6() = 0xc;
             return 0;
         }
         _func_00143691(10);
         __try {
             if (*slot == 0) {
-                if (_func_0014616E(value, 4000) == 0) {
-                    _func_001436BF(value);
+                if (_func_0014616E(lock, 4000) == 0) {
+                    _func_001436BF(lock);
                     *_func_001460D6() = 0xc;
                     return 0;
                 }
-                *slot = value;
+                *slot = lock;
             } else {
-                _func_001436BF(value);
+                _func_001436BF(lock);
             }
         } __finally {
             _func_00143688();
