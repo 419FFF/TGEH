@@ -303,7 +303,7 @@
     self->minZ = query.minZ = D_002EE848.z * 0.4f + 5.0f;
     func_0006D7A0(object, &self->mtx, &query);
     float newY = self->mtx.m[13];
-    D_003080FC = query.hit;
+    D_003080FC = (int)query.hit;
     D_00307DD8 = query.unkE8;
     if (query.unkE8)
         D_003080B8 = query.surface;
