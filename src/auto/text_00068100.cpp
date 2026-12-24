@@ -12,105 +12,68 @@ extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcpy, strcat)
 
+struct Clip { char unk0[0x310]; char *name; int unk314; char unk318[4]; unsigned char unk31c; };
+struct Channel { Clip *clip; int unk4; int state; unsigned char unkC; char unkD[7]; int buffers[5]; char unk28[4]; char *name; int unk30; };
+
 void func_00068100(int param_1)
 {
-  char func_000680B0(...);
-  int func_00067F50(...);
-  int func_00067E60(...);
-  int func_00067EF0(...);
-  int func_00068050(...);
-  char func_00068090(...);
-  int func_001393E0(...);
-  extern char D_002F7EF8, D_002F7EF9;
-  extern float D_001D5794, D_001D27B0, D_001D27B8;
-  float fVar1;
-  char cVar2;
-  bool bVar3;
+  unsigned char func_000680B0(int);
+  unsigned char func_00068090(int, int);
+  void func_00067F50(int, int);
+  void func_00067E60(int, int);
+  void func_00067EF0(int, int);
+  void func_00068050(int, int);
+  void func_001393E0(int, int);
+  extern unsigned char D_002F7EF8, D_002F7EF9;
+  struct Obj { int unk0; float t; int state; int unkC[2]; int h14; int h18; int unk1C[6]; unsigned char f34, f35; int m38; int m3c; };
+  Obj *s = (Obj *)param_1;
 
-  cVar2 = func_000680B0(param_1);
-  if (cVar2 != '\0') {
-    switch(*(int *)(param_1 + 8)) {
+  if (func_000680B0(param_1)) {
+    switch (s->state) {
     case 1:
-      *(int *)(param_1 + 4) = 0;
-      func_00067F50(param_1,0);
-      if (D_002F7EF8 != '\0') {
-        func_00067F50(param_1,1);
-      }
-      bVar3 = D_002F7EF8 != '\0';
-      *(char *)(param_1 + 0x34) = 0;
-      if (bVar3) {
-        *(char *)(param_1 + 0x35) = 0;
-      }
-      *(int *)(param_1 + 8) = 2;
-      return;
+      s->t = 0.0f;
+      func_00067F50(param_1, 0);
+      if (D_002F7EF8) func_00067F50(param_1, 1);
+      s->f34 = 0;
+      if (D_002F7EF8) s->f35 = 0;
+      s->state = 2;
+      break;
     case 2:
-      cVar2 = func_00068090(param_1,0);
-      if ((cVar2 != '\0') && (*(char *)(param_1 + 0x34) == '\0')) {
-        *(char *)(param_1 + 0x34) = 1;
-      }
-      if (((D_002F7EF8 != '\0') && (cVar2 = func_00068090(param_1,1), cVar2 != '\0')) &&
-         (*(char *)(param_1 + 0x35) == '\0')) {
-        *(char *)(param_1 + 0x35) = 1;
-      }
-      *(int *)(param_1 + 4) = 0;
-      func_00067E60(param_1,0);
-      if (D_002F7EF8 != '\0') {
-        func_00067E60(param_1,1);
-      }
-      if ((*(char *)(param_1 + 0x34) != '\0') &&
-         ((D_002F7EF8 == '\0' || (*(char *)(param_1 + 0x35) != '\0')))) {
-        *(int *)(param_1 + 4) = 0;
-        func_00067E60(param_1,0);
-        if (D_002F7EF8 != '\0') {
-          func_00067E60(param_1,1);
-        }
-        func_00068050(param_1,0);
-        if (D_002F7EF8 != '\0') {
-          func_00068050(param_1,1);
-        }
-        *(int *)(param_1 + 8) = 3;
-        return;
+      if (func_00068090(param_1, 0) && !s->f34) s->f34 = 1;
+      if (D_002F7EF8 && func_00068090(param_1, 1) && !s->f35) s->f35 = 1;
+      s->t = 0.0f;
+      func_00067E60(param_1, 0);
+      if (D_002F7EF8) func_00067E60(param_1, 1);
+      if (s->f34 && (!D_002F7EF8 || s->f35)) {
+        s->t = 0.0f;
+        func_00067E60(param_1, 0);
+        if (D_002F7EF8) func_00067E60(param_1, 1);
+        func_00068050(param_1, 0);
+        if (D_002F7EF8) func_00068050(param_1, 1);
+        s->state = 3;
       }
       break;
     case 3:
-      fVar1 = *(float *)(param_1 + 4) + D_001D5794;
-      *(float *)(param_1 + 4) = fVar1;
-      if (D_001D27B0 < fVar1) {
-        *(int *)(param_1 + 4) = 0x3f800000;
-      }
-      func_00067E60(param_1,0);
-      if (D_002F7EF8 != '\0') {
-        func_00067E60(param_1,1);
-      }
-      if ((*(int *)(param_1 + 0x38) == 0) || (*(int *)(param_1 + 0x38) == 2)) {
-        func_001393E0(*(int *)(param_1 + 0x14),D_002F7EF9);
-      }
-      if ((D_002F7EF8 != '\0') &&
-         ((*(int *)(param_1 + 0x3c) == 0 || (*(int *)(param_1 + 0x3c) == 2)))) {
-        func_001393E0(*(int *)(param_1 + 0x18),D_002F7EF9);
-        return;
-      }
+      s->t += 0.032f;
+      if (s->t > 1.0f) s->t = 1.0f;
+      func_00067E60(param_1, 0);
+      if (D_002F7EF8) func_00067E60(param_1, 1);
+      if (s->m38 == 0 || s->m38 == 2) func_001393E0(s->h14, D_002F7EF9);
+      if (D_002F7EF8 && (s->m3c == 0 || s->m3c == 2)) func_001393E0(s->h18, D_002F7EF9);
       break;
     case 4:
-      fVar1 = *(float *)(param_1 + 4) - D_001D5794;
-      *(float *)(param_1 + 4) = fVar1;
-      if (fVar1 < D_001D27B8 != (fVar1 == D_001D27B8)) {
-        *(int *)(param_1 + 4) = 0;
+      s->t -= 0.032f;
+      if (s->t <= 0.0f) s->t = 0.0f;
+      func_00067E60(param_1, 0);
+      if (D_002F7EF8) func_00067E60(param_1, 1);
+      if (s->t == 0.0f) {
+        func_00067EF0(param_1, 0);
+        if (D_002F7EF8) func_00067EF0(param_1, 1);
+        s->state = 0;
       }
-      func_00067E60(param_1,0);
-      if (D_002F7EF8 != '\0') {
-        func_00067E60(param_1,1);
-      }
-      if (*(float *)(param_1 + 4) == D_001D27B8) {
-        func_00067EF0(param_1,0);
-        if (D_002F7EF8 != '\0') {
-          func_00067EF0(param_1,1);
-        }
-        *(int *)(param_1 + 8) = 0;
-      }
+      break;
     }
   }
-  return;
 }
 
 void func_00068340(char param_1)
