@@ -388,9 +388,9 @@ void func_000CA850(void)
     }
     func_0013E469(buf, &D_001DA9D8, i);
     int k = (int)*object_get_property(D_00308158, buf, 0);
-    int e = D_001E4A00[k] + D_001E4A10[k];
-    int s;
-    for (s = D_001E4A10[k]; s < e; s++)
+    int count = D_001E4A00[k];
+    int first = D_001E4A10[k];
+    for (int s = first; s < first + count; s++)
     {
       int q;
       func_0013E469(buf, &D_001DA93C, i, s + 1);
