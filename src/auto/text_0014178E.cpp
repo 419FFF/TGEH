@@ -435,8 +435,6 @@ void _func_00142085(int *rn, int dc, int *fi, int target)
     extern int _func_00142880(void);
     extern void _func_00142ACC(void);
     extern void __stdcall _func_00142B00(int, int *, int);
-    extern void _func_00142138(void);
-#define _func_00142067() UNWIND_FILTER(_exception_info())
     int cur = rn[2];
     int next;
     ++*(int *)(_func_00142880() + 0x80);
@@ -450,26 +448,19 @@ void _func_00142085(int *rn, int dc, int *fi, int target)
                     rn[2] = next;
                     _func_00142B00(((int *)fi[2])[cur * 2 + 1], rn, 0x103);
                 }
-            } __except (_func_00142067()) {
+            } __except (UNWIND_FILTER(_exception_info())) {
             }
             cur = next;
         }
     } __finally {
-        _func_00142138();
+        if (*(int *)(_func_00142880() + 0x80) > 0)
+            --*(int *)(_func_00142880() + 0x80);
     }
     if (cur != target)
         _func_00142ACC();
     rn[2] = cur;
 }
 #pragma optimize("", on)
-void func_00142138(void)
-{
-  int *func_00142880(...);
-  if (0 < func_00142880()[0x20]) {
-    int *p = &func_00142880()[0x20];
-    --*p;
-  }
-}
 
 void func_00142153(void *a, char b)
 {
