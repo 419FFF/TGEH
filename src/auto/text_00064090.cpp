@@ -53,62 +53,56 @@ void func_00064180(void)
 
 void _func_00064190(void) { extern int D_00308158; extern char D_001D54FC,D_001D54E8,D_002F7348,D_002F734C,D_002F7350; extern int _func_0013E469(...); extern int _func_00110300(...); char local[256]; int i=0; do { if(i!=0) { _func_0013E469(local,&D_001D54FC,i); } else { _func_0013E469(local,&D_001D54E8); } int a=_func_00110300(*(int*)(D_00308158+0x2c),local,0); *(int*)(&D_002F7348+i*12)=a; *(int*)(&D_002F734C+i*12)=0x3f800000; *(&D_002F7350+i*12)=0; ++i; } while(i<0x47); }
 
-void func_00064210(int param_1)
+void func_00064210(int name)
 {
-    extern char D_001D5510, D_002F734C;
-    extern int g_player;
-    extern float D_001D35FC, D_001D29E0, D_001D3E00;
-    extern char D_002F76A0;
-    int func_0013F294(...);
-    char func_0011B020(int, float *, float *, float *, int, void *);
-    void func_00088A50(int, float, int);
-    __declspec(align(16)) float m[16];
-    float cur[3], c1[3], c2[3], c3[3], c4[3];
-    float tmp[3];
-    char hit[76];
-    Ent_00064210 *e;
-    float rz;
+  struct Vec { float x, y, z; };
+  int func_0013F294(...);
+  void func_00110060(...);
+  char func_0011B020(...);
+  void func_00088A50(int, float, int);
+  extern char D_001D5510[];
+  extern int D_00307DF8;
+  extern Ent_00064210 D_002F7348[71];
+  __declspec(align(16)) float hit[16];
+  __declspec(align(16)) float m[16];
+  Vec player, camera, left, right, below, point;
+  int i;
 
-    if (func_0013F294(param_1, &D_001D5510, 0x14) != 0)
-        return;
-    func_00110060(*(void **)(g_player + 0x2c), m);
-    *(int *)&cur[0] = *(int *)&m[12];
-    *(int *)&cur[1] = *(int *)&m[13];
-    *(int *)&cur[2] = *(int *)&m[14];
+  if (func_0013F294(name, D_001D5510, 20) == 0) {
+    func_00110060(*(int *)(D_00307DF8 + 0x2c), m);
+    player.x = m[12];
+    player.y = m[13];
+    player.z = m[14];
     func_00110060(D_00313B60, m);
-    c3[1] = (float)((long double)cur[1] - (long double)D_001D35FC);
-    *(int *)&c1[0] = *(int *)&m[12];
-    *(int *)&c1[1] = *(int *)&m[13];
-    *(int *)&c1[2] = *(int *)&m[14];
-    c2[0] = (float)((long double)cur[0] - (long double)m[0] * (long double)D_001D35FC);
-    *(int *)&c3[0] = *(int *)&cur[0];
-    *(int *)&c3[2] = *(int *)&cur[2];
-    c2[1] = (float)((long double)cur[1] - (long double)m[1] * (long double)D_001D35FC);
-    rz = (float)((long double)m[2] * (long double)D_001D35FC);
-    c2[2] = (float)((long double)cur[2] - (long double)rz);
-    c4[0] = (float)((long double)m[0] * (long double)D_001D35FC + (long double)cur[0]);
-    c4[1] = (float)((long double)m[1] * (long double)D_001D35FC + (long double)cur[1]);
-    c4[2] = (float)((long double)rz + (long double)cur[2]);
-    e = (Ent_00064210 *)(&D_002F734C - 4);
-    do {
-        e->flag = 0;
-        if (func_0011B020(e->obj, c1, cur, tmp, 0, hit)
-            || func_0011B020(e->obj, c1, c3, tmp, 0, hit)
-            || func_0011B020(e->obj, c1, c2, tmp, 0, hit)
-            || func_0011B020(e->obj, c1, c4, tmp, 0, hit))
-            e->flag = 1;
-        if (e->flag == 0) {
-            e->f = (float)((long double)e->f + (long double)D_001D29E0);
-            if (D_001D27B0 < e->f)
-                e->f = 1.0f;
-        } else {
-            e->f = (float)((long double)e->f - (long double)D_001D29E0);
-            if (e->f < D_001D3E00)
-                e->f = 0.4f;
-        }
-        func_00088A50(e->obj, e->f, 1);
-        e++;
-    } while ((char *)&e->f < &D_002F76A0);
+    camera.x = m[12];
+    camera.y = m[13];
+    camera.z = m[14];
+    below.x = player.x;
+    below.y = player.y - 200.0f;
+    below.z = player.z;
+    left.x = player.x - m[0] * 200.0f;
+    left.y = player.y - m[1] * 200.0f;
+    left.z = player.z - m[2] * 200.0f;
+    right.x = m[0] * 200.0f + player.x;
+    right.y = m[1] * 200.0f + player.y;
+    right.z = m[2] * 200.0f + player.z;
+    for (i = 0; i < 71; i++) {
+      D_002F7348[i].flag = 0;
+      if (func_0011B020(D_002F7348[i].obj, &camera, &player, &point, 0, hit) ||
+          func_0011B020(D_002F7348[i].obj, &camera, &below, &point, 0, hit) ||
+          func_0011B020(D_002F7348[i].obj, &camera, &left, &point, 0, hit) ||
+          func_0011B020(D_002F7348[i].obj, &camera, &right, &point, 0, hit))
+        D_002F7348[i].flag = 1;
+      if (D_002F7348[i].flag) {
+        D_002F7348[i].f -= 0.1f;
+        if (D_002F7348[i].f < 0.4f) D_002F7348[i].f = 0.4f;
+      } else {
+        D_002F7348[i].f += 0.1f;
+        if (D_002F7348[i].f > 1.0f) D_002F7348[i].f = 1.0f;
+      }
+      func_00088A50(D_002F7348[i].obj, D_002F7348[i].f, 1);
+    }
+  }
 }
 
 void func_00064440(int a0) {
