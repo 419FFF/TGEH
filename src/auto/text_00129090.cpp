@@ -262,25 +262,25 @@ int *_func_00129820(int *param_1)
     float _func_00131210(int);
     void _func_00129790(int, int, float);
     extern float _D_001DF708;
-    struct Obj { unsigned char flag; char pad[3]; int child; int u8; int uc; float scale; } *object;
+    struct Frame { int v[0x1a]; };
+    struct Src { int a; unsigned int count; Frame *frames; };
+    struct Obj { unsigned char flag; char pad[3]; int child; int u8; int uc; float scale; };
+    Src *src = (Src *)param_1;
+    Obj *object = (Obj *)_func_00116A90(0x14, 1, 0);
     float max;
     unsigned int i;
-    int off;
-    object = (struct Obj *)_func_00116A90(0x14, 1, 0);
-    memset(object, 0, 0x14);
+    int j;
+    memset(object, 0, sizeof(Obj));
     object->flag = 0;
     max = 0.0f;
-    off = 0;
-    for (i = 0; i < (unsigned int)param_1[1]; i++) {
-        int j;
+    for (i = 0; i < src->count; i++) {
         for (j = 0; j < 0x1a; j++) {
-            float v = _func_00131210(*(int *)(param_1[2] + off));
+            float v = _func_00131210(src->frames[i].v[j]);
             if (v > max) max = v;
-            off += 4;
         }
     }
     object->scale = _D_001DF708 / max;
     object->child = _func_00116A90(0x40, 1, 1);
-    _func_00129790(param_1[0], object->child, object->scale);
+    _func_00129790(src->a, object->child, object->scale);
     return (int *)object;
 }
