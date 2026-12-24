@@ -463,6 +463,23 @@ static __forceinline unsigned char walk_lose_life(void)
     return D_0031151C;
 }
 static __forceinline float walk_max(float a, float b) { return b < a ? a : b; }
+struct WalkState;
+/* text_0002DF20.cpp's function: its body has to be visible here (the callers keep values in st across it). */
+inline __declspec(noinline) void func_0002E000(WalkState *p, WalkVec *a, WalkVec *b, float length, char loop)
+{
+    char *self = (char *)p;
+    *(float *)(self + 0x1e4) = length;
+    *(float *)(self + 0x1e0) = 0;
+    *(float *)(self + 0x134) = a->x;
+    *(float *)(self + 0x138) = a->y;
+    *(float *)(self + 0x13c) = a->z;
+    *(float *)(self + 0x140) = b->x;
+    *(float *)(self + 0x144) = b->y;
+    *(float *)(self + 0x148) = b->z;
+    self[0x1ae] = loop;
+    if (loop)
+        self[0x1ad] = 1;
+}
 static __forceinline void walk_zero(WalkVec *v) { v->x = 0; v->y = 0; v->z = 0; }
 static __forceinline void walk_copy(WalkVec *to, const WalkVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 
