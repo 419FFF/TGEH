@@ -1,3 +1,4 @@
+    struct TriP { Point6B690 v0, v1, v2; float normal[3]; unsigned int flags; };
     int arrB[500];
     int arrA[500];
     Edge6B690 edges[60];
