@@ -494,7 +494,6 @@ void _func_001432F6(int n) {
  }
  *_func_001460D6() = 0x21;
 }
-static __forceinline int errBit(int value, int mask) { return value & mask; }
 int _func_0014331E(unsigned char flags)
 {
   if (flags & 0x20) return 5;
