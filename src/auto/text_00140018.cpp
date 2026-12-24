@@ -86,21 +86,15 @@ void func_001402EA(int input, int *out, unsigned int arg)
     }
 }
 
-#pragma optimize("s", on)
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(strlen)
 static __declspec(noinline) void _func_00140328(char *p, int offset)
 {
     int _func_0013EB10(...);
     if (offset) {
-        char *end = p;
-        char *start = p + 1;
-        char c;
-        do {
-            c = *end++;
-        } while (c);
-        _func_0013EB10(p + offset, p, (end - start) + 1);
+        _func_0013EB10(p + offset, p, strlen(p) + 1);
     }
 }
-#pragma optimize("", on)
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #pragma optimize("y", off)
 char *_func_0014034B(char *buf, int ndec, int caps, char g_fmt)
@@ -161,7 +155,7 @@ int _func_001403F4(int *p, int width, int prec, int mode)
 }
 
 extern "C" void *memset(void *, int, unsigned int);
-#pragma optimize("y", off)
+#pragma intrinsic(memset)
 static __declspec(noinline) char *func_00140452(int *pflt, char *buf, int ndec, char g_fmt)
 {
   extern char D_002E8EE4;
@@ -195,7 +189,6 @@ static __declspec(noinline) char *func_00140452(int *pflt, char *buf, int ndec, 
   }
   return buf;
 }
-#pragma optimize("", on)
 extern int func_00144EDD(int, int, int *, char *);
 extern int func_00144DA4(int, int, int *);
 extern int func_00140452(int, int, int);
