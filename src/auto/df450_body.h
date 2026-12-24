@@ -112,7 +112,7 @@
           SHOW(4, 1);
           SHOW(7, 1);
           SHOW(11, 0);
-          func_000DED00(2);
+          turn_from(2);
           func_000F9C00(D_00308158, D_001DBA9C);
         } else if (i == 12) {
           SHOW(12, 1);
