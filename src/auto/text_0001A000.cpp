@@ -75,9 +75,7 @@ void func_0001A000(int p)
       func_00045C20(s[3], 1, 0);
       if (*(char *)s[3] != 0)
       {
-        s[0x51] = goal[0];
-        s[0x52] = goal[1];
-        s[0x53] = goal[2];
+        ((Vec3i *)(s + 0x51))->Copy((Vec3i *)goal);
       }
       if (func_000463C0(s[3], pos, s[0xc]) == 0)
       {
