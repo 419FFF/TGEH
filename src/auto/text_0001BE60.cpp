@@ -77,6 +77,23 @@ void func_0001BE60(int p)
 }
 
 #pragma optimize("y", on)
+#pragma optimize("p", off)
+/* Move the object up or down by the distance its rise animation covers this frame. */
+static __forceinline void func_0001BFD0_slide(char *o, char *s, int up)
+{
+  extern float D_001E461C;
+  void func_00110060(int, float *);
+  void func_001105E0(int, float *, int);
+  __declspec(align(16)) float m[16];
+
+  func_00110060(*(int *)(o + 0x2c), m);
+  if (up)
+    m[13] += *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
+  else
+    m[13] -= *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
+  func_001105E0(*(int *)(o + 0x2c), m, 1);
+}
+
 void _func_0001BFD0(char *o)
 {
   extern char D_001D2CA0, D_0000FFFF, D_001D2F14, D_001D28FC, D_001D2F04, D_001D2878;
