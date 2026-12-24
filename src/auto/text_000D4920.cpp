@@ -337,6 +337,17 @@ extern "C" void func_000D5750(char c)
   D_0031E4E0 = c;
 }
 
+struct Pad_000D5810 { char unk0[0x10]; short value; char unk12[6]; };
+static __forceinline short menu_step_000D5810(Pad_000D5810 *pads, int item, int up, int down)
+{
+  short step = pads[item].value;
+  if (step == 0) step = pads[up].value - pads[down].value;
+  return step;
+}
+static __forceinline void digit_step_000D5810(char *digits, char i, short step)
+{
+  digits[i] = (digits[i] + step + 10) % 10;
+}
 void func_000D5810(void)
 {
   extern char D_0031E4E0;
