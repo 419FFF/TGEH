@@ -192,7 +192,6 @@ void func_00013E50(int p)
 #define HIT (*(char *)(param_1 + 0x174))
 #define PLAY(n, v, blend) anim_play(ANIM, n, (v)->x, (v)->y, (v)->z, blend)
 
-#pragma code_seg(".text$a")
 void func_00013FB0(int param_1)
 {
   extern char D_001D29E4[];
