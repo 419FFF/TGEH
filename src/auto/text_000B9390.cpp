@@ -174,7 +174,7 @@ void func_000B9EE0(int param_1)
   D_00314338[param_1] = (float)tens * D_001D31C8 + (float)ones + frac;
 }
 
-static __forceinline int wheel_highest(const bool *used)
+static __forceinline void wheel_highest(const bool *used, int *out)
 {
     extern float D_00314338[4];
     int j, best = -1;
@@ -182,7 +182,7 @@ static __forceinline int wheel_highest(const bool *used)
     for (j = 0; j < 4; j++) {
         if (!used[j] && D_00314338[j] > v) { v = D_00314338[j]; best = j; }
     }
-    return best;
+    *out = best;
 }
 
 int func_000BA0F0(void)
