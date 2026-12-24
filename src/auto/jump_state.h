@@ -17,7 +17,9 @@
 #else
 #define STOP_FALL() jump_stop_fall(self, newY - oldY)
 #endif
-#if K & 8192
+#if K & 0x400000
+#define FALL(limit) if (self->vel.y > 0.0f || t > limit) self->vel.y -= D_001E461C * 4000.0f; else self->vel.y -= D_001E461C * D_001E461C * 4000.0f
+#elif K & 8192
 #define FALL(limit) { float step; if (self->vel.y > 0.0f) step = D_001E461C; else { step = D_001E461C; if (!(t > limit)) step *= D_001E461C; } self->vel.y -= step * 4000.0f; }
 #else
 #define FALL(limit) self->vel.y -= (self->vel.y > 0.0f || t > limit ? D_001E461C : D_001E461C * D_001E461C) * 4000.0f
