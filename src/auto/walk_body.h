@@ -11,7 +11,9 @@
     extern int D_002EEC00, D_002EECA0, D_00307DF8, D_002EEA94, D_001E3A90, D_00307DD8, D_00313B54, D_00313B60;
     extern int D_00313AF8, D_00313AD0, D_00313B34, D_00313A88, D_00313A68;
     extern float D_001E461C, D_00307DB4;
+#ifndef D_00307D08
     extern WalkPad *D_00307D08;
+#endif
     extern WalkVec D_002EE848;
     extern WalkHit *D_003080FC;
     extern WalkSurface D_003080B8;
