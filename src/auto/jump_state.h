@@ -595,6 +595,10 @@
             self->arg.i = 1;
             break;
         default:
+#elif K & 0x10000
+        if (*(float **)&self->jump.state == (float *)6) {
+            self->arg.i = 1;
+        } else {
 #else
         if (self->jump.state == 6) {
             self->arg.i = 1;
