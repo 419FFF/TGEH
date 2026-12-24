@@ -139,8 +139,8 @@
             self->state = 0x1e;
             return;
         }
-        end = ((JumpNode *)func_0009CC90(object, D_001D2B50))->size;
-        start = object->size;
+        BOX(end);
+        COPY2(start, object->size);
         func_0002E000(self, &start, &end, 0.2f, 0);
         func_000700B0(self->unkA4);
         end.x = D_00307D08->inputs[D_00313B34].value;
