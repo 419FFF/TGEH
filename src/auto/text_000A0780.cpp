@@ -88,8 +88,8 @@ static __forceinline void AddScaled(float *v, const float *s, float k)
 #pragma optimize("y", on)
 void _func_000A0780(void)
 {
-#define FRAME 0
-#define MOVE 6
+#define FRAME 21
+#define MOVE 28
 #define STEP 0
 #include "camera_aim_body.h"
 }
