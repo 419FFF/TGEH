@@ -46,6 +46,41 @@
 #define direction f.direction
 #define basis f.basis
 #define m f.m
+#elif FRAME == 5
+    struct __declspec(align(16)) V4 { float v[4]; } originV, directionV;
+    struct V2 { float v[2]; } anglesV;
+    struct __declspec(align(16)) M { float v[16]; } mV, basisV;
+#define origin originV.v
+#define direction directionV.v
+#define angles anglesV.v
+#define basis basisV.v
+#define m mV.v
+#elif FRAME == 6
+    struct V2 { float v[2]; } anglesV;
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float basis[16];
+    __declspec(align(16)) float origin[4];
+    __declspec(align(16)) float direction[4];
+#define angles anglesV.v
+#elif FRAME == 7
+    struct __declspec(align(16)) V4 { float v[4]; } originV, directionV;
+    float angles[2];
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float basis[16];
+#define origin originV.v
+#define direction directionV.v
+#elif FRAME == 8
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float basis[16];
+    __declspec(align(16)) float origin[4];
+    __declspec(align(16)) float direction[4];
+    float angles[4];
+#elif FRAME == 9
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float basis[16];
+    __declspec(align(16)) float origin[4];
+    __declspec(align(16)) float direction[4];
+    float angles[3];
 #endif
     int *p;
 
