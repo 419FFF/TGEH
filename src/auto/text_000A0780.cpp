@@ -32,6 +32,25 @@ static __declspec(noinline) void func_0009F8F0(bool smooth, float *position, flo
     D_003115A0[2] = target[2];
 }
 
+struct CamKey_000A0780 {
+    float weight;
+    int unk_0x04[5];
+};
+
+struct CamTrack_000A0780 {
+    int unk_0x00[4];
+    CamKey_000A0780 *keys;
+};
+
+/* The weight of the current key of the camera's track. */
+static __forceinline float func_000A0780_Weight()
+{
+    extern CamTrack_000A0780 *D_00307D08;
+    extern int D_00313B4C;
+
+    return D_00307D08->keys[D_00313B4C].weight;
+}
+
 #pragma optimize("", on)
 #pragma optimize("y", on)
 void _func_000A0780(void)
@@ -44,13 +63,11 @@ void _func_000A0780(void)
     extern unsigned char func_0009F820();
     extern int func_00083200(int), func_0009F990(), func_00110060(int, void *), func_00011CB0(void *, void *), func_00063090(void *);
     extern int func_0009F890(float, float, void *), func_0012ECA0(void *, float), func_0012F7A0(void *, void *), func_000A05D0(bool);
-    struct {
-        float angles[2];
-        __declspec(align(16)) float direction[3];
-        __declspec(align(16)) float origin[4];
-        __declspec(align(16)) float basis[16];
-        __declspec(align(16)) float m[16];
-    } f;
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float basis[16];
+    __declspec(align(16)) float origin[4];
+    float direction[3];
+    float angles[2];
     int *p;
 
     D_00311548 = 0;
@@ -77,33 +94,33 @@ void _func_000A0780(void)
         func_0009F990();
         return;
     }
-    func_00110060(D_00313B60, f.m);
-    func_00011CB0(f.basis, f.m);
-    f.origin[3] = 1.0f;
-    f.basis[12] += f.basis[0] * D_003115DC;
-    f.basis[13] += f.basis[1] * D_003115DC;
-    f.basis[14] += f.basis[2] * D_003115DC;
-    f.basis[12] += f.basis[4] * D_001E4638;
-    f.basis[13] += f.basis[5] * D_001E4638;
-    f.basis[14] += f.basis[6] * D_001E4638;
-    f.basis[12] += f.basis[8] * D_001E4634;
-    f.basis[13] += f.basis[9] * D_001E4634;
-    f.basis[14] += f.basis[10] * D_001E4634;
-    f.origin[0] = f.basis[12];
-    f.origin[1] = f.basis[13];
-    f.origin[2] = f.basis[14];
+    func_00110060(D_00313B60, m);
+    func_00011CB0(basis, m);
+    origin[3] = 1.0f;
+    basis[12] += basis[0] * D_003115DC;
+    basis[13] += basis[1] * D_003115DC;
+    basis[14] += basis[2] * D_003115DC;
+    basis[12] += basis[4] * D_001E4638;
+    basis[13] += basis[5] * D_001E4638;
+    basis[14] += basis[6] * D_001E4638;
+    basis[12] += basis[8] * D_001E4634;
+    basis[13] += basis[9] * D_001E4634;
+    basis[14] += basis[10] * D_001E4634;
+    origin[0] = basis[12];
+    origin[1] = basis[13];
+    origin[2] = basis[14];
     if (D_002EF4AC) {
-        f.direction[0] = D_002EF4B0[0];
-        f.direction[1] = D_002EF4B0[1];
-        f.direction[2] = D_002EF4B0[2];
+        direction[0] = D_002EF4B0[0];
+        direction[1] = D_002EF4B0[1];
+        direction[2] = D_002EF4B0[2];
     } else {
-        func_00063090(f.angles);
-        func_0009F890(f.angles[0] + 320.0f, f.angles[1] + 240.0f, f.direction);
-        func_0012ECA0(f.direction, 5000.0f);
-        func_0012F7A0(f.direction, f.m);
+        func_00063090(angles);
+        func_0009F890(angles[0] + 320.0f, angles[1] + 240.0f, direction);
+        func_0012ECA0(direction, 5000.0f);
+        func_0012F7A0(direction, m);
     }
-    func_000A05D0(*(float *)(*(int *)(D_00307D08 + 16) + D_00313B4C * 24) != 0.0f && D_001E4630);
-    if (*(float *)(*(int *)(D_00307D08 + 16) + D_00313B4C * 24) != 0.0f && D_001E4630) {
+    func_000A05D0(0.0f != *(float *)(*(int *)(D_00307D08 + 16) + D_00313B4C * 24) && D_001E4630);
+    if (0.0f != *(float *)(*(int *)(D_00307D08 + 16) + D_00313B4C * 24) && D_001E4630) {
         float step, twice;
 
         D_003115AC = D_00311534;
@@ -134,15 +151,15 @@ void _func_000A0780(void)
                 D_003115CC = 0.0f;
         }
         if (D_003115C0 > 40) {
-            func_0009F8F0(*p != 0x58, f.direction, f.origin);
+            func_0009F8F0(*p != 0x58, origin, direction);
             D_003115C0--;
         } else if (D_003115C0 > 44) {
             if (D_003115C0 & 1)
-                func_0009F8F0(*p != 0x58, f.direction, f.origin);
+                func_0009F8F0(*p != 0x58, origin, direction);
             D_003115C0--;
         } else if (D_003115C0 > 0) {
             if ((D_003115C0 & 3) == 3)
-                func_0009F8F0(*p != 0x58, f.direction, f.origin);
+                func_0009F8F0(*p != 0x58, origin, direction);
             D_003115C0--;
         }
     } else {
