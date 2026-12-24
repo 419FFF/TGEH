@@ -71,87 +71,92 @@ void func_0006F820(void)
   }
 }
 
+struct Flags6F990 { unsigned short active : 1; };
+__forceinline void SetFade6F990(int state, float value, float time)
+{
+    extern int D_001E3CD8;
+    extern float D_002FA080, D_002FA060;
+    if (D_001E3CD8 != state) {
+        D_002FA080 = value;
+        D_001E3CD8 = state;
+        D_002FA060 = time;
+    }
+}
+
 void func_0006F990(void)
 {
-    extern int g_player, D_001E3CD8, D_002FA080, D_002FA060, D_002FA058, D_002FA068, D_002FA078, D_002FA064;
-    extern int D_002FA06C, D_002FA070, D_002FA074, D_002FA07C, D_00313B60, D_00324AFC;
+    extern int D_00307DF8, D_001E3CD8, D_002FA058, D_002FA068, D_002FA078, D_002FA064, D_002FA07C, D_00313B60, D_00324AFC;
+    extern float D_002FA080, D_002FA060, D_002FA06C, D_002FA070, D_002FA074;
     extern char D_002FA05C, D_0000FFFF;
-    int func_000688D0(...), func_0012F120(...), func_0012FE20(int, int, int, int);
-    int func_00110000(...), func_0011FED0(...), func_00136480(...), func_00136510(...);
-    int func_001364D0(...), func_001383B0(...), func_00136FF0(...), func_0011BDD0(...), func_00133F30(...);
-    int func_00133860(...), func_00137030(...);
-    int func_00110330(int, float), func_001105E0(int, void *, float), func_00120B60(int, float);
-    __declspec(align(16)) struct { char pad[0x30]; int x, y, z; } local_90;
-    char local_50[76];
-    int iVar2, iVar5, iVar6, uVar4;
-    unsigned int uVar7;
-    unsigned short uVar3;
+    int func_000688D0(...), func_00110330(...), func_0012F120(...), func_0012FE20(float *, float, float, float);
+    int func_001105E0(...), func_00110000(...), func_00120B60(...), func_0011FED0(...), func_00136480(...);
+    int func_00136510(float, float, float, float), func_001364D0(...), func_001383B0(...), func_00136FF0(...);
+    int func_0011BDD0(...), func_00133F30(...), func_00133860(...), func_00137030(...);
+    __declspec(align(16)) float mtx[16];
+    __declspec(align(16)) float view[16];
+    unsigned int i;
+    int obj = *(int *)(*(int *)(D_00307DF8 + 0x110) + 0x210);
 
-    iVar5 = *(int *)(*(int *)(g_player + 0x110) + 0x210);
-    if (iVar5 != 0) {
-        if (D_002FA05C == 0) {
-            uVar3 = *(unsigned short *)(iVar5 + 0x20) & 1;
-            if (uVar3 == 0) {
+    if (obj != 0) {
+        if (D_002FA05C != 0) {
+            if ((*(unsigned char *)(obj + 0x20) & 1) != 0 && D_001E3CD8 != 2) {
+                D_002FA080 = 1.0f;
+                D_001E3CD8 = 2;
+                D_002FA060 = 0.15f;
+            }
+        } else {
+            unsigned short flag = *(unsigned short *)(obj + 0x20) & 1;
+            if (flag == 0) {
                 if (D_001E3CD8 != 1) {
-                    D_002FA080 = 0;
+                    D_002FA080 = 0.0f;
                     D_001E3CD8 = 1;
-                    D_002FA060 = 0x3e19999a;
+                    D_002FA060 = 0.15f;
                 }
-            } else if (uVar3 != 0) {
+            } else if (flag != 0) {
                 return;
             }
-        } else if (((*(unsigned char *)(iVar5 + 0x20) & 1) != 0) && (D_001E3CD8 != 2)) {
-            D_002FA080 = 0x3f800000;
-            D_001E3CD8 = 2;
-            D_002FA060 = 0x3e19999a;
         }
         func_000688D0();
         if (D_002FA058 != 0) {
-            func_00110330(D_002FA068, 0.0f);
-            func_00110330(D_002FA078, 0.0f);
-            func_00110330(D_002FA064, 1.0f);
-            func_0012F120(&local_90);
-            func_0012FE20((int)&local_90, 0, 0x40490fd0, 0);
-            local_90.x = D_002FA06C;
-            local_90.y = D_002FA070;
-            local_90.z = D_002FA074;
-            func_001105E0(D_002FA07C, &local_90, 0.0f);
+            func_00110330(D_002FA068, 0);
+            func_00110330(D_002FA078, 0);
+            func_00110330(D_002FA064, 1);
+            func_0012F120(mtx);
+            func_0012FE20(mtx, 0, 3.14159f, 0);
+            mtx[12] = D_002FA06C;
+            mtx[13] = D_002FA070;
+            mtx[14] = D_002FA074;
+            func_001105E0(D_002FA07C, mtx, 0);
             func_00110000(D_002FA07C);
-            func_00120B60(D_002FA07C, 0.0f);
+            func_00120B60(D_002FA07C, 0);
         }
         func_000688D0();
-        func_0011FED0(D_00313B60, local_50);
-        func_00136480(D_00313B60, local_50);
-        func_00136510(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
-        func_0012F120(local_50);
-        func_001364D0(local_50);
+        func_0011FED0(D_00313B60, view);
+        func_00136480(D_00313B60, view);
+        func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+        func_0012F120(view);
+        func_001364D0(view);
         func_001383B0();
         func_00136FF0(1);
-        if (*(int *)(D_00324AFC + 0xe4) != 0) {
-            iVar6 = 0xe8;
-            uVar7 = 0;
-            iVar5 = D_00324AFC;
-            do {
-                iVar2 = *(int *)(*(int *)(iVar6 + iVar5) + 0x304);
-                if (iVar2 != 0 && (iVar2 = *(int *)(iVar2 + 0x58), iVar2 != 0)) {
-                    uVar4 = func_0011BDD0(**(int **)(*(int *)(iVar2 + 8) + 0x28), 1);
-                    *(int *)(*(int *)(*(int *)(iVar2 + 8) + 0x28) + 0x18) = uVar4;
-                    func_00133F30(*(int *)(*(int *)(iVar2 + 8) + 0x28) + 0x10);
-                    *(short *)(**(int **)(*(int *)(iVar2 + 8) + 0x28) + 0x2a) -= 1;
-                    func_00133860(*(int *)(*(int *)(iVar2 + 8) + 0x2c), &D_0000FFFF);
-                    iVar5 = D_00324AFC;
+        for (i = 0; i < *(unsigned int *)(D_00324AFC + 0xe4); i++) {
+            int item = *(int *)(*(int *)(D_00324AFC + 0xe8 + i * 8) + 0x304);
+            if (item != 0) {
+                int anim = *(int *)(item + 0x58);
+                if (anim != 0) {
+                    *(int *)(*(int *)(*(int *)(anim + 8) + 0x28) + 0x18) = func_0011BDD0(**(int **)(*(int *)(anim + 8) + 0x28), 1);
+                    func_00133F30(*(int *)(*(int *)(anim + 8) + 0x28) + 0x10);
+                    --*(short *)(**(int **)(*(int *)(anim + 8) + 0x28) + 0x2a);
+                    func_00133860(*(int *)(*(int *)(anim + 8) + 0x2c), &D_0000FFFF);
                 }
-                uVar7 = uVar7 + 1;
-                iVar6 = iVar6 + 8;
-            } while (uVar7 < *(unsigned int *)(iVar5 + 0xe4));
+            }
         }
         func_00137030();
         if (D_002FA058 != 0) {
-            func_00110330(D_002FA068, 1.0f);
-            func_00110330(D_002FA078, 1.0f);
-            func_00110330(D_002FA064, 0.0f);
-            func_001105E0(D_002FA07C, &local_90, 0.0f);
-            func_00120B60(D_002FA07C, 0.0f);
+            func_00110330(D_002FA068, 1);
+            func_00110330(D_002FA078, 1);
+            func_00110330(D_002FA064, 0);
+            func_001105E0(D_002FA07C, mtx, 0);
+            func_00120B60(D_002FA07C, 0);
         }
     }
 }
@@ -194,62 +199,88 @@ bool func_0006FD80(void) { extern int g_player; extern int D_002FA2CC; extern in
 
 void func_0006FE60(void)
 {
-    extern int g_player, D_003080F4, D_002FA2C4, D_002FA2C8, D_00307D04;
+    extern int g_player, D_002FA2C4, D_002FA2C8, D_00307D04, D_00324AFC;
+    extern unsigned int D_003080F4;
     extern int D_002FA0A8[], D_002FA0AC[];
-    char func_00100D90(...);
-    char func_00081290(...);
-    char func_0006FD80(...);
-    int func_00110330(...);
-    int func_0013ADF0(...);
-    int func_0009A8D0(...);
-    int func_0011BDD0(...);
-    int func_00116800(...);
-    int func_0013A0A0(...);
-    int func_00116820(...);
-    int func_00110060(...);
-    int func_0013ABA0(...);
-    int iVar1;
-    unsigned int uVar4;
-    int uVar3;
-    int local_50[8];
-    float scale;
-    int zero[4];
-    if (!func_00100D90())
-        return;
-    iVar1 = *(int *)(g_player + 0x110);
-    if (!func_00081290()) {
-        if (D_003080F4 == 10 || (D_003080F4 >= 12 && D_003080F4 <= 14) || D_003080F4 == 0x200) {
-            iVar1 = *(int *)(iVar1 + 0x234);
-            if (iVar1 != 0)
-                func_00110330(*(int *)(iVar1 + 0x2c), 1);
+    extern float D_001D27B8;
+    char func_00100D90(void);
+    char func_00081290(void);
+    void func_00110330(int, int);
+    void func_0013ADF0(int);
+    int func_0009A8D0(int, int);
+    int func_0011BDD0(int, int);
+    void func_00116800(int);
+    int func_0013A0A0(int, float);
+    void func_00116820(void);
+    void func_00110060(int, float *);
+    void func_0013ABA0(int, float *);
+    void func_0013ABC0(int, float *);
+    void func_0013AB80(int, float *);
+    void func_0013ABE0(int, float, float);
+    void func_0013AC00(int, float);
+    void func_0013AC60(int, int);
+    void func_0013AA30(int, int);
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float vel[4];
+    float volume;
+    unsigned int state;
+    int obj;
+
+    if (func_00100D90()) {
+        obj = *(int *)(g_player + 0x110);
+        if (!func_00081290()) {
+            switch (D_003080F4) {
+            case 1:
+            case 2:
+            case 3:
+            case 5:
+            case 6:
+            case 10:
+            case 12:
+            case 13:
+            case 14:
+            case 0x200:
+                obj = *(int *)(obj + 0x234);
+                if (obj != 0)
+                    func_00110330(*(int *)(obj + 0x2c), 1);
+                break;
+            }
+        }
+        state = D_003080F4;
+        if (func_0006FD80())
+            state = 0x1a;
+        if (state > 0 && state < 0x1b && D_002FA0A8[state * 5] != 0) {
+            if (D_002FA2C4 != 0)
+                func_0013ADF0(D_002FA2C4);
+            D_002FA2C8 = func_0009A8D0(D_002FA0A8[state * 5], D_002FA2C8);
+            int sound = func_0011BDD0(D_002FA0AC[state * 5 + D_002FA2C8], 0);
+            func_00116800(D_00307D04);
+            D_002FA2C4 = func_0013A0A0(sound, 1.0f);
+            func_00116820();
+            --*(short *)(D_002FA0AC[state * 5 + D_002FA2C8] + 0x2a);
+            func_00110060(*(int *)(g_player + 0x2c), m);
+            vel[0] = 0.0f;
+            vel[1] = 0.0f;
+            vel[2] = 0.0f;
+            vel[3] = 0.0f;
+            if (*(int *)(g_player + 0x114) == 1)
+                volume = 0.4f;
+            else if (*(int *)(g_player + 0x114) == 2)
+                volume = 0.75f;
+            else
+                volume = 1.0f;
+            func_0013ABA0(D_002FA2C4, &m[12]);
+            func_0013ABC0(D_002FA2C4, vel);
+            func_0013AB80(D_002FA2C4, &m[8]);
+            func_0013ABE0(D_002FA2C4, 1000.0f, 10000.0f);
+            func_0013AC00(D_002FA2C4, volume);
+            if (*(float *)(D_00324AFC + 0x320) != D_001D27B8)
+                func_0013AC60(D_002FA2C4, 1);
+            else
+                func_0013AC60(D_002FA2C4, 0);
+            func_0013AA30(D_002FA2C4, 0);
         }
     }
-    uVar4 = D_003080F4;
-    if (func_0006FD80()) {
-        uVar4 = 0x1a;
-    } else if (uVar4 == 0 || uVar4 >= 0x1b) {
-        return;
-    }
-    if (D_002FA0A8[uVar4 * 5] == 0)
-        return;
-    if (D_002FA2C4 != 0)
-        func_0013ADF0(D_002FA2C4);
-    D_002FA2C8 = func_0009A8D0(D_002FA0A8[uVar4 * 5], D_002FA2C8);
-    uVar3 = func_0011BDD0(D_002FA0AC[uVar4 * 5 + D_002FA2C8], 0);
-    func_00116800(D_00307D04);
-    D_002FA2C4 = func_0013A0A0(uVar3, 0x3f800000);
-    func_00116820();
-    (*(short *)(D_002FA0AC[uVar4 * 5 + D_002FA2C8] + 0x2a))--;
-    func_00110060(*(int *)(g_player + 0x2c), local_50);
-    zero[0] = zero[1] = zero[2] = zero[3] = 0;
-    if (*(int *)(g_player + 0x114) == 1)
-        *(int *)&scale = 0x3ecccccd;
-    else {
-        *(int *)&scale = 0x3f400000;
-        if (*(int *)(g_player + 0x114) != 2)
-            *(int *)&scale = 0x3f800000;
-    }
-    func_0013ABA0(D_002FA2C4, local_50);
 }
 
 void func_00070006(void) { extern int D_002FA2C4; extern float D_001D27B8; extern char *D_00324AFC; extern void _func_0013ABC0(void); extern void _func_0013AB80(int,void*); extern void _func_0013ABE0(int,float,float); extern void _func_0013AC00(int,int); extern void _func_0013AC60(int,int); extern void _func_0013AA30(int,int); int temp[20]; _func_0013ABC0(); _func_0013AB80(D_002FA2C4,&temp[0x50/4]); _func_0013ABE0(D_002FA2C4,1000.0f,10000.0f); _func_0013AC00(D_002FA2C4,temp[0]); if(D_001D27B8 != *(float *)(D_00324AFC+0x320)) _func_0013AC60(D_002FA2C4,1); else _func_0013AC60(D_002FA2C4,0); _func_0013AA30(D_002FA2C4,0); }
