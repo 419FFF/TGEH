@@ -119,83 +119,65 @@ void func_00106880(void) {
     D_0032512C = -1;
 }
 
-void func_001068B0(int param_1, int *param_2, int param_3, int param_4, char param_5)
+void func_001068B0(int self, int *pos, int param_3, int param_4, char fade)
 {
-  int func_00110060(...);
-  extern int g_player;
-  extern float D_001D3330, D_001D29E0, D_001D54E4;
-  int func_00106410(...);
+  struct Grid { char unk0[0x68]; int width; int height; char unk70[0x54]; unsigned char *flags; };
+  struct Cell { unsigned short id; unsigned char flags; unsigned char pad; };
+  struct Cells { int unk0; Cell *data; };
+  struct Map { int unk0; Grid *grid; int size; int x; int y; int x0; int y0; int x1; int y1; Cells *cells; };
+  struct __declspec(align(16)) Matrix { float m[4][4]; };
+  int func_00110060(int, Matrix *);
   float func_00131220(float);
-  int func_00106730(...);
-  unsigned char bVar2;
-  int iVar3, iVar4, iVar5, iVar6, iVar7;
-  int local_6c, local_68;
-  double fd, dq;
-  volatile int sq;
-  __declspec(align(16)) char local_20[16];
-  char local_50[48];
-  int local_58, local_54;
+  void func_00106730(int *);
+  extern int D_00307DF8;
+  extern float D_001D3330, D_001D29E0, D_001D54E4;
+  Map *map = (Map *)self;
+  Matrix matrix;
+  int center[2];
 
-  if (param_5 != 0) {
-    func_00110060(*(int *)(g_player + 0x2c), local_50);
-    func_00106410(*(int *)(param_1 + 4), local_20, &local_58);
+  if (fade) {
+    func_00110060(*(int *)(D_00307DF8 + 0x2c), &matrix);
+    func_00106410((int)map->grid, matrix.m[3], center);
   }
-  *(int *)(param_1 + 0xc) = *param_2;
-  *(int *)(param_1 + 0x10) = param_2[1];
-  iVar3 = *(int *)(param_1 + 8) / 2;
-  *(int *)(param_1 + 0x14) = *param_2 - iVar3;
-  *(int *)(param_1 + 0x18) = param_2[1] - iVar3;
-  *(int *)(param_1 + 0x1c) = *param_2 + iVar3;
-  iVar7 = param_2[1];
-  iVar5 = *(int *)(param_1 + 0x18);
-  *(int *)(param_1 + 0x20) = iVar3 + iVar7;
-  iVar6 = *(int *)(*(int *)(param_1 + 4) + 0x68) * iVar5 + *(int *)(param_1 + 0x14);
-  if (iVar5 != iVar3 + iVar7 + 1) {
-    local_68 = local_54 - iVar5;
-    iVar7 = 0;
-    do {
-      iVar3 = *(int *)(param_1 + 0x14);
-      if (iVar3 != *(int *)(param_1 + 0x1c) + 1) {
-        local_6c = local_58 - iVar3;
-        do {
-          *(unsigned char *)(*(int *)(*(int *)(param_1 + 0x24) + 4) + 2 + iVar7 * 4) = 0;
-          *(unsigned short *)(*(int *)(*(int *)(param_1 + 0x24) + 4) + iVar7 * 4) = 0xffff;
-          iVar4 = *(int *)(param_1 + 4);
-          if (iVar5 < *(int *)(iVar4 + 0x6c) && iVar5 >= 0 &&
-              iVar3 < *(int *)(iVar4 + 0x68) && iVar3 >= 0 &&
-              ((bVar2 = *(unsigned char *)(iVar6 + *(int *)(iVar4 + 0xc4))) & 2) != 0 &&
-              (bVar2 & 1) != 0) {
-            iVar4 = 0;
-            if (param_5 != 0) {
-              sq = local_68 * local_68 + local_6c * local_6c;
-              dq = (double)sq;
-              fd = (double)func_00131220((float)dq) * D_001D3330;
-              if (!(fd > D_001D29E0)) fd = D_001D29E0;
-              iVar4 = (int)(D_001D54E4 / fd);
-            }
-            *(unsigned char *)(*(int *)(*(int *)(param_1 + 0x24) + 4) + 2 + iVar7 * 4) |= 0x10;
-            if ((*(unsigned char *)(iVar6 + *(int *)(*(int *)(param_1 + 4) + 0xc4)) & 4) == 0) {
-              iVar4 = iVar4 + 1;
-            } else {
-              iVar4 = iVar4 + 4;
-            }
-            if (0xf < iVar4) {
-              iVar4 = 0xf;
-            }
-            *(unsigned char *)(*(int *)(*(int *)(param_1 + 0x24) + 4) + 2 + iVar7 * 4) |= (unsigned char)iVar4;
-          }
-          iVar7 = iVar7 + 1;
-          iVar6 = iVar6 + 1;
-          iVar3 = iVar3 + 1;
-          local_6c = local_6c + -1;
-        } while (iVar3 != *(int *)(param_1 + 0x1c) + 1);
+  map->x = pos[0];
+  map->y = pos[1];
+  int half = map->size / 2;
+  map->x0 = pos[0] - half;
+  map->y0 = pos[1] - half;
+  map->x1 = pos[0] + half;
+  map->y1 = pos[1] + half;
+  int index = map->grid->width * map->y0 + map->x0;
+  int n = 0;
+  for (int y = map->y0; y != map->y1 + 1; y++) {
+    for (int x = map->x0; x != map->x1 + 1; x++) {
+      map->cells->data[n].flags = 0;
+      map->cells->data[n].id = 0xffff;
+      if (y < map->grid->height && y >= 0 && x < map->grid->width && x >= 0 &&
+          (map->grid->flags[index] & 2) && (map->grid->flags[index] & 1)) {
+        int level = 0;
+        if (fade) {
+          int dx = center[0] - x;
+          int dy = center[1] - y;
+          float dist = func_00131220((float)(dy * dy + dx * dx)) * D_001D3330;
+          if (dist < D_001D29E0)
+            dist = D_001D29E0;
+          level = (int)(D_001D54E4 / dist);
+        }
+        map->cells->data[n].flags |= 0x10;
+        if (map->grid->flags[index] & 4)
+          level += 4;
+        else
+          level += 1;
+        if (level > 0xf)
+          level = 0xf;
+        map->cells->data[n].flags |= level;
       }
-      iVar6 = iVar6 + (*(int *)(*(int *)(param_1 + 4) + 0x68) - *(int *)(param_1 + 8));
-      iVar5 = iVar5 + 1;
-      local_68 = local_68 + -1;
-    } while (iVar5 != *(int *)(param_1 + 0x20) + 1);
+      n++;
+      index++;
+    }
+    index += map->grid->width - map->size;
   }
-  func_00106730(param_1);
+  func_00106730((int *)map);
 }
 
 void func_00106410(int,float*,int*);
