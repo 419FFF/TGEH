@@ -72,7 +72,6 @@ void __cdecl _func_000ED620(void);
 void __cdecl _func_000708D0(void);
 void __cdecl _func_0009ABD0(void);
 
-#pragma optimize("t", on)
 struct SaveLevel {
     unsigned char flag;
     float times[100];
