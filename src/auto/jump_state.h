@@ -492,7 +492,7 @@
         self->inWater = 0;
     }
 #if K & 8
-#define LAND() (self->landed = 1, memcpy(&D_003080B8, &query.surface, sizeof(JumpSurface)))
+#define LAND() jump_land(self, &query)
 #else
 #define LAND() (self->landed = 1, D_003080B8 = query.surface)
 #endif
