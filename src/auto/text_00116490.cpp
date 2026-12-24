@@ -301,6 +301,26 @@ static __forceinline unsigned int HRound(unsigned int size, unsigned int align)
 {
     return (size + align + 3) & ~(align - 1);
 }
+static __forceinline HNode *HCarve(HHeap *h, unsigned int size, unsigned int align, unsigned int low)
+{
+    unsigned int ha = *(unsigned int *)((char *)h + 4);
+    unsigned int total = HRound(size, ha < align ? align : ha);
+    HNode *node;
+    HNode *found;
+    if (align < ha)
+        align = ha;
+    node = HNewNode(h);
+    node->size = total;
+    *(unsigned short *)&node->unk10 = total - size;
+    found = HTake(h, total, align, node, low);
+    if (!found)
+        return 0;
+    if (!found->size) {
+        _func_00116740((int *)h, (int *)found);
+        HFree(h, found);
+    }
+    return node;
+}
 unsigned int *func_00116A90(unsigned int param_1, unsigned int param_2, char param_3)
 {
   struct Tls { char unk0[0x80]; unsigned int low; int top; HHeap *stack[1]; };
