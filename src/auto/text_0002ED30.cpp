@@ -1246,7 +1246,7 @@ static __declspec(noinline) void func_000459C0(float (*tri)[4], float *normal)
 #pragma optimize("y", on)
 void _func_00030F10(JumpObject *object, JumpState *self)
 {
-#define K (4 + 0x40000 + 128)
+#define K (4 + 0x40000 + 32)
 #include "jump_state.h"
 }
 #pragma optimize("y", off)
