@@ -260,7 +260,7 @@
 
     memset(&query, 0, sizeof(query));
 #if K & 2
-    *(void **)&self->rope = 0;
+    *(float *)&self->rope = 0;
 #elif !(K & 32)
     self->rope = 0;
 #endif
