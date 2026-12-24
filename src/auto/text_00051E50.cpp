@@ -69,7 +69,6 @@ void _func_00051E50(int object, int q) {
     Vec3_51E50 u;
     Vec3_51E50 a;
     Vec3_51E50 b;
-    float t;
     float d;
     float *p;
     __declspec(align(16)) float M[16];
