@@ -165,7 +165,7 @@ void _func_000DDB30(void) {
     D_0031E920 = 30.0f;
     D_0031E880 = 30.0f;
     func_0012E750(&D_0031EA68);
-    D_0031EA88 = 0;
+    *(float *)&D_0031EA88 = 0.0f;
     D_0031FC1C = 0;
     *(float *)&D_0031FC24 = 0.0f;
     *(float *)&D_0031FB50 = 0.0f;
