@@ -62,26 +62,19 @@ static __declspec(noinline) unsigned char plane_box_overlap(TriVec *normal, floa
 #pragma optimize("y", on)
 bool _func_001118C0(float *matrix, float *half, int unused, float *p0, float *p1, float *p2)
 {
-  float e0[3], e1[3], e2[3];
   float v0[3], v1[3], v2[3];
   float min, max, d, a0, a1, a2, rad, fex, fey, fez;
-  float normal[3];
-  struct Local {
-    static __forceinline void point(float *out, const float *m, const float *p)
-    {
-      float d[3];
-      d[0] = p[0] - m[12];
-      d[1] = p[1] - m[13];
-      d[2] = p[2] - m[14];
-      out[0] = d[1] * m[1] + d[2] * m[2] + d[0] * m[0];
-      out[1] = d[1] * m[5] + d[2] * m[6] + d[0] * m[4];
-      out[2] = d[1] * m[9] + d[2] * m[10] + d[0] * m[8];
-    }
-  };
+  float normal[3], e0[3], e1[3], e2[3];
 
-  Local::point(v0, matrix, p0);
-  Local::point(v1, matrix, p1);
-  Local::point(v2, matrix, p2);
+  v0[0] = (p0[0] - matrix[12]) * matrix[0] + (p0[1] - matrix[13]) * matrix[1] + (p0[2] - matrix[14]) * matrix[2];
+  v0[1] = (p0[2] - matrix[14]) * matrix[6] + (p0[0] - matrix[12]) * matrix[4] + (p0[1] - matrix[13]) * matrix[5];
+  v0[2] = (p0[2] - matrix[14]) * matrix[10] + (p0[0] - matrix[12]) * matrix[8] + (p0[1] - matrix[13]) * matrix[9];
+  v1[0] = (p1[1] - matrix[13]) * matrix[1] + (p1[2] - matrix[14]) * matrix[2] + (p1[0] - matrix[12]) * matrix[0];
+  v1[1] = (p1[1] - matrix[13]) * matrix[5] + (p1[2] - matrix[14]) * matrix[6] + (p1[0] - matrix[12]) * matrix[4];
+  v1[2] = (p1[1] - matrix[13]) * matrix[9] + (p1[2] - matrix[14]) * matrix[10] + (p1[0] - matrix[12]) * matrix[8];
+  v2[0] = (p2[2] - matrix[14]) * matrix[2] + (p2[1] - matrix[13]) * matrix[1] + (p2[0] - matrix[12]) * matrix[0];
+  v2[1] = (p2[2] - matrix[14]) * matrix[6] + (p2[1] - matrix[13]) * matrix[5] + (p2[0] - matrix[12]) * matrix[4];
+  v2[2] = (p2[2] - matrix[14]) * matrix[10] + (p2[1] - matrix[13]) * matrix[9] + (p2[0] - matrix[12]) * matrix[8];
 
   e0[0] = v1[0] - v0[0];
   e0[1] = v1[1] - v0[1];
