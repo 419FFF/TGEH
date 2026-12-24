@@ -183,7 +183,37 @@ bool func_00124F50(Resource5 *);
 struct ResourceType { char unk0[0x14]; int kind; };
 struct ResourceRef { void *resource; ResourceType *type; };
 struct ResourceList { char unk0[0xc]; unsigned short count; ResourceRef *refs; };
-bool _func_000A21A0(int p){bool _func_00124F50(int);unsigned int i;bool seen=false;bool ok;for(i=0;i<*(unsigned short*)(p+0xc);i++){int *a=*(int**)(p+0x10)+i*2;int x=*a;if(x){seen=true;switch(*(int*)(a[1]+0x14)){case 1:ok=_func_00124F50(x);goto chk;case 2:ok=_func_00124F50(x);goto chk;case 3:ok=_func_00124F50(x);goto chk;case 5:ok=_func_00124F50(x);chk:if(!ok)return false;break;}}}return seen;}
+bool _func_000A21A0(ResourceList *list)
+{
+    unsigned int i;
+    bool found = false;
+    for (i = 0; i < list->count; i++) {
+        ResourceRef *ref = &list->refs[i];
+        void *resource = ref->resource;
+        if (resource) {
+            found = true;
+            switch (ref->type->kind) {
+            case 1:
+                if (!func_00124F50((Resource1 *)resource))
+                    return false;
+                break;
+            case 2:
+                if (!func_00124F50((Resource2 *)resource))
+                    return false;
+                break;
+            case 3:
+                if (!func_00124F50((Resource3 *)resource))
+                    return false;
+                break;
+            case 5:
+                if (!func_00124F50((Resource5 *)resource))
+                    return false;
+                break;
+            }
+        }
+    }
+    return found;
+}
 
 int func_000A2230(undefined4 *param_1, undefined4 param_2)
 {
