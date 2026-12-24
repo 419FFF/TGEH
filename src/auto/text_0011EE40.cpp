@@ -119,7 +119,7 @@ int func_0011F200(int *param_1)
 void __cdecl _func_0011F220(void)
 {
     extern int _D_003281FC, _D_003281F8;
-    int _func_0011EE40(...), _func_0011F200(...), _func_00115D60(...);
+    int _func_0011F200(...), _func_00115D60(...);
     if (_D_003281FC == 0) {
         int local[6];
         local[1] = 0;
