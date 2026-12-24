@@ -220,11 +220,9 @@ static __forceinline void func_0001BFD0_update(char *o)
         anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
         *(int *)(s + 0x9c) = 0x33;
       }
+      return;
     }
-    else
-    {
-      func_0001BFD0_slide(o, s, 1);
-    }
+    func_0001BFD0_slide(o, s, 1);
     break;
   case 5:
     func_000A1D10(*(int *)(s + 0x27c), 1, 0, &D_0000FFFF, 24.0f, 0.2f);
