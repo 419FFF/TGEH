@@ -125,7 +125,7 @@ static __declspec(noinline) unsigned int _func_00144F4B(unsigned short cw) {
  return r;
 }
 
-unsigned int _func_00144FDD(unsigned int cw)
+static __declspec(noinline) unsigned int _func_00144FDD(unsigned int cw)
 {
     unsigned int r = 0;
     if (cw & 0x10) r = 1;
@@ -134,15 +134,16 @@ unsigned int _func_00144FDD(unsigned int cw)
     if (cw & 0x2) r |= 0x10;
     if (cw & 0x1) r |= 0x20;
     if (cw & 0x80000) r |= 2;
-    switch (cw & 0x300) {
+    unsigned int pc = cw & 0x300;
+    if (pc) switch (pc) {
     case 0x100: r |= 0x400; break;
     case 0x200: r |= 0x800; break;
     case 0x300: r |= 0xc00; break;
     }
-    switch (cw & 0x30000) {
-    case 0: r |= 0x300; break;
-    case 0x10000: r |= 0x200; break;
-    }
+    unsigned int rc = cw & 0x30000;
+    if (rc) {
+        if (rc == (unsigned int)&D_00010000) r |= 0x200;
+    } else r |= 0x300;
     if (cw & 0x40000) r |= 0x1000;
     return r;
 }
