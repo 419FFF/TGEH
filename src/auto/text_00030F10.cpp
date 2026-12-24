@@ -148,7 +148,7 @@ static __forceinline void jump_blend(JumpState *self, JumpVec *start, JumpVec *e
 }
 
 /* Turns the distance really moved back into a fall speed when something stopped the fall. */
-static inline void jump_stop_fall(JumpState *self, float moved)
+static __forceinline void jump_stop_fall(JumpState *self, float moved)
 {
     extern float D_001E461C;
     extern unsigned int D_001E4618;
