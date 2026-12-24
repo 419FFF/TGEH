@@ -1697,9 +1697,6 @@ void _func_000F3890(void)
   extern int D_0032481C;
   extern int D_003246F8;
   extern int D_00324668;
-  extern float D_001D27B0;
-  extern float D_001D27B8;
-  extern float D_001D55B8;
   extern float D_003246E4;
   extern float D_00324640;
   extern float D_003246DC;
@@ -1730,8 +1727,8 @@ void _func_000F3890(void)
   void func_000F36C0(void);
   void func_000EDA30(void);
   void func_000F3460(void);
-  int func_00103210(void *);
-  void sound_play(int, int);
+  int func_00103210(char *);
+  int sound_play(...);
   void func_000EE120(void);
   unsigned int func_0009F820(void);
   int l0, l1;
@@ -1751,7 +1748,7 @@ void _func_000F3890(void)
   else if (c == 3 || c == 4 || c == 5 || c == 6 || c == 7 || c == 8)
     func_000A3170(1, 1);
   D_003246E0 += D_00324610;
-  if (D_003246E0 > D_001D27B0 || D_003246E0 < D_001D27B8)
+  if (D_003246E0 > 1.0f || D_003246E0 < 0.0f)
     D_00324610 = -D_00324610;
   D_0032481C = D_00324694;
   func_000EDE70();
@@ -1782,8 +1779,13 @@ void _func_000F3890(void)
     char back = D_00324614;
     busy = 1;
     if (D_001E5BB8)
-      D_003246D4 = back ? D_003246D4 - D_001D55B8 : D_003246D4 + D_001D55B8;
-    if (D_003246D4 > D_001D27B0 || D_003246D4 < D_001D27B8)
+    {
+      if (back)
+        D_003246D4 -= 0.07f;
+      else
+        D_003246D4 += 0.07f;
+    }
+    if (D_003246D4 > 1.0f || D_003246D4 < 0.0f)
     {
       D_003246D4 = 0.0f;
       if (!back)
@@ -1806,8 +1808,8 @@ void _func_000F3890(void)
   }
   case 11:
     busy = 1;
-    D_003246D4 += D_001D55B8;
-    if (D_003246D4 > D_001D27B0)
+    D_003246D4 += 0.07f;
+    if (D_003246D4 > 1.0f)
     {
       D_003246D4 = 1.0f;
       D_00324694 = D_003246D8;
@@ -1820,23 +1822,18 @@ void _func_000F3890(void)
     break;
   case 13:
     busy = 1;
-    D_003246D4 += D_001D55B8;
-    if (D_003246D4 > D_001D27B0)
+    D_003246D4 += 0.07f;
+    if (D_003246D4 > 1.0f)
     {
       D_003246D4 = 1.0f;
       D_00324694 = D_003246D8;
       if (D_00324694 == 0xc)
-      {
         func_000EEC80();
-        break;
-      }
+      else if (D_00324694 == 2)
+        D_003246CC = func_000EDE10(D_00324694);
     }
-    if (D_00324694 == 2)
-    {
-      D_003246CC = func_000EDE10(D_00324694);
-      flag = 1;
-      goto skip;
-    }
+    else
+      func_000EEC80();
     break;
   case 14:
     D_003246D4 = 2.5f;
@@ -1845,20 +1842,21 @@ void _func_000F3890(void)
       func_000F33C0();
       D_00324694 = 1;
     }
+    else
+      goto fade;
     break;
   }
-  c = D_00324694;
-  if (c != 0 && c != 10 && c != 1 && c != 11 && c != 13 && c != 15 && c != 14)
+  if (D_00324694 != 0 && D_00324694 != 10 && D_00324694 != 1 && D_00324694 != 11 && D_00324694 != 13 && D_00324694 != 15 && D_00324694 != 14)
     flag = 1;
-skip:
+fade:
   if (busy)
     D_003246E4 = -0.2f;
   else
     D_003246E4 = 0.2f;
   D_00324640 += D_003246E4;
-  if (D_00324640 > D_001D27B0)
+  if (D_00324640 > 1.0f)
     D_00324640 = 1.0f;
-  else if (D_00324640 < D_001D27B8)
+  else if (D_00324640 < 0.0f)
     D_00324640 = 0.0f;
   func_000F0240(&l1, &l0, D_00324694);
   func_000EEDB0();
@@ -1881,32 +1879,60 @@ skip:
       func_000EFBE0(D_0032481C != 0xc);
     else
     {
-      unsigned short w = t[D_00313A90].w;
-      if (w == 0xffff)
+      short w = t[D_00313A90].w;
+      if (w == -1)
       {
-        if (!D_0031078C)
-          goto done;
-        if (c == 3 && !D_00310A40)
-          goto done;
-        sound_play(func_00103210(&D_001D52B0), 0);
-        D_00324668 = D_00324694;
-        D_003246D8 = l0;
-        D_003246DC = -1.0f;
-        D_00324694 = 0xb;
-        D_003246D4 = 0.0f;
+        if (D_0031078C)
+        {
+          if (c == 3)
+          {
+            if (D_00310A40)
+            {
+              sound_play(func_00103210(&D_001D52B0), 0);
+              D_00324668 = D_00324694;
+              D_003246D8 = l0;
+              D_003246DC = -1.0f;
+              D_00324694 = 0xb;
+              D_003246D4 = 0.0f;
+            }
+          }
+          else
+          {
+            sound_play(func_00103210(&D_001D52B0), 0);
+            D_00324668 = D_00324694;
+            D_003246D8 = l0;
+            D_003246DC = -1.0f;
+            D_00324694 = 0xb;
+            D_003246D4 = 0.0f;
+          }
+        }
       }
       else if (w == 1)
       {
-        if (!D_0031078C)
-          goto done;
-        if (c == 4 && !D_00310A40)
-          goto done;
-        sound_play(func_00103210(&D_001D52B0), 0);
-        D_00324668 = D_00324694;
-        D_003246D8 = l1;
-        D_003246DC = 1.0f;
-        D_00324694 = 0xb;
-        D_003246D4 = 0.0f;
+        if (D_0031078C)
+        {
+          if (c == 4)
+          {
+            if (D_00310A40)
+            {
+              sound_play(func_00103210(&D_001D52B0), 0);
+              D_00324668 = D_00324694;
+              D_003246D8 = l1;
+              D_003246DC = 1.0f;
+              D_00324694 = 0xb;
+              D_003246D4 = 0.0f;
+            }
+          }
+          else
+          {
+            sound_play(func_00103210(&D_001D52B0), 0);
+            D_00324668 = D_00324694;
+            D_003246D8 = l1;
+            D_003246DC = 1.0f;
+            D_00324694 = 0xb;
+            D_003246D4 = 0.0f;
+          }
+        }
       }
       else
       {
@@ -1922,7 +1948,7 @@ skip:
           func_000F33C0();
           func_000EE120();
         }
-        else if (w == 0xffff)
+        else if (w == -1)
         {
           sound_play(func_00103210(&D_001D52B0), 0);
           D_00324668 = D_00324694;
@@ -2006,7 +2032,6 @@ skip:
       }
     }
   }
-done:
   func_000EDA30();
 }
 #undef D_00324650
