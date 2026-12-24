@@ -397,6 +397,10 @@ static __forceinline void func_0001BFD0_update(char *o)
     break;
   }
 }
+void _func_0001BFD0(char *o)
+{
+  func_0001BFD0_update(o);
+}
 #pragma optimize("", on)
 void func_0001C930(int param_1)
 {
