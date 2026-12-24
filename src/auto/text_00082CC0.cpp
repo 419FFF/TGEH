@@ -9,6 +9,34 @@ struct Tint82CC0 {
   __forceinline void set(int i, float v) { (*(float **)(*(char **)(node + 0x2c) + 0x14))[i] = v; }
   __forceinline void one(int i) { (*(int **)(*(char **)(node + 0x2c) + 0x14))[i] = 0x3f800000; }
 };
+struct Thing82CC0 { char pad[0x50]; Tint82CC0 tint; };
+static __forceinline void tintRed82CC0(Tint82CC0 &t)
+{
+  float func_00131760(void);
+  extern float D_001D29E0, D_001D2C00, D_001D28C0, D_001D27B0;
+  t.set(0, func_00131760() * D_001D29E0 + D_001D2C00);
+  t.one(1);
+  t.set(2, func_00131760() * D_001D29E0 + D_001D28C0);
+  t.set(3, (func_00131760() + D_001D27B0) * D_001D29E0);
+}
+static __forceinline void tintGold82CC0(Tint82CC0 &t)
+{
+  float func_00131760(void);
+  extern float D_001D29E0, D_001D29D8, D_001D27EC, D_001D2C00;
+  t.one(0);
+  t.set(1, func_00131760() * D_001D29E0 + D_001D29D8);
+  t.set(2, func_00131760() * D_001D29E0 + D_001D27EC);
+  t.set(3, func_00131760() * D_001D2C00 + D_001D29E0);
+}
+static __forceinline void tintPlain82CC0(Tint82CC0 &t)
+{
+  float func_00131760(void);
+  extern float D_001D29E0, D_001D27EC, D_001D2C00;
+  t.set(0, func_00131760() * D_001D2C00 + D_001D27EC);
+  t.set(1, func_00131760() * D_001D2C00 + D_001D27EC);
+  t.set(2, func_00131760() * D_001D2C00 + D_001D27EC);
+  t.set(3, func_00131760() * D_001D2C00 + D_001D29E0);
+}
 void func_00082CC0(int param_1)
 {
   int func_00110060(...);
