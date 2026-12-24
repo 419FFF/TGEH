@@ -9,9 +9,6 @@ float _func_0012EA60(float *);
 void _func_00137A20(void);
 void _func_00137A60(int);
 void _func_00137A90(float, float);
-struct TrailVec { float x, y, z; };
-struct TrailNode { char unk0[4]; int color; TrailVec pos; float width; char unk18[8]; TrailNode *next; };
-struct TrailHead { char unk0[8]; TrailVec pos; char unk14[8]; TrailNode *node; };
 #define TRAIL_EMIT(px, py, pz, u, v) \
   p.z = (pz); p.y = (py); p.x = (px); \
   _func_00137A20(); \
