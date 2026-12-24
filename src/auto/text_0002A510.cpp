@@ -74,6 +74,7 @@ void _func_0002A510(char *o)
   {
     float v[3];
     int r = func_0009CBF0(D_00308158, *name) + 4;
+    char *place = s + 0x20;
     int *a = (int *)(s + 0x54);
     *a = r;
     s[0x59] = 0;
