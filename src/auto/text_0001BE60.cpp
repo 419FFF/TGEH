@@ -94,6 +94,22 @@ static __forceinline void func_0001BFD0_slide(char *o, char *s, int up)
   func_001105E0(*(int *)(o + 0x2c), m, 1);
 }
 
+static __forceinline void func_0001BFD0_state(char *o, char *s, int state)
+{
+  void func_0004F290(char *);
+  void anim_play(char *, int, float, float, float, float);
+  float *p = 0;
+  if (state == 0x33)
+    func_0004F290(o);
+  switch (state)
+  {
+  case 0x32: p = *(float **)(s + 0x54); break;
+  case 0x33: p = *(float **)(s + 0x4c); break;
+  }
+  anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
+  *(int *)(s + 0x9c) = state;
+}
+
 static __forceinline float *func_0001BFD0_world(int node)
 {
   void func_001100A0(int, float **);
