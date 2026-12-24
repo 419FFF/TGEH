@@ -71,6 +71,8 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
   float func_00131220(float);
   void __stdcall func_0014B9D0(int, int);
   void __stdcall func_0014B710(int, D3DLight *);
+  D3DLight d;
+  int i;
 
   if (!on)
   {
@@ -82,25 +84,24 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
       D_00332AB4 -= scale * light->color.b;
       D_00332AB8 -= scale * light->color.a;
       func_00137E30();
-      return;
     }
-    if (light->slot == -1)
-      return;
-    __imp__RtlEnterCriticalSection(&D_003326AC);
-    func_0014B9D0(light->slot, 0);
-    D_00332A88[light->slot] = 0;
-    light->slot = -1;
-    __imp__RtlLeaveCriticalSection(&D_003326AC);
+    else if (light->slot != -1)
+    {
+      __imp__RtlEnterCriticalSection(&D_003326AC);
+      func_0014B9D0(light->slot, 0);
+      D_00332A88[light->slot] = 0;
+      light->slot = -1;
+      __imp__RtlLeaveCriticalSection(&D_003326AC);
+    }
     return;
   }
-  if (light->type == 4)
+  int type = light->type;
+  if (type == 4)
   {
-    int color;
     __imp__RtlEnterCriticalSection(&D_003326AC);
-    color = func_00131460(light->color.r * 255.0f) | 0xffffff00;
-    color = (color << 8) | (func_00131460(light->color.g * 255.0f) & 0xff);
-    color = (color << 8) | (func_00131460(light->color.b * 255.0f) & 0xff);
-    func_00088F10(0x8a, color);
+    func_00088F10(0x8a, ((((func_00131460(light->color.r * 255.0f) & 0xff) | (0xff << 8)) << 8
+      | (func_00131460(light->color.g * 255.0f) & 0xff)) << 8)
+      | (func_00131460(light->color.b * 255.0f) & 0xff));
     switch (light->attenuation)
     {
       case 1:
@@ -124,115 +125,114 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
         break;
     }
     __imp__RtlLeaveCriticalSection(&D_003326AC);
-    return;
   }
-
-  D3DLight d;
-  int i;
-  memset(&d, 0, sizeof(d));
-  d.diffuse.r = light->color.r;
-  d.diffuse.g = light->color.g;
-  d.diffuse.b = light->color.b;
-  d.diffuse.a = light->color.a;
-  d.specular.r = light->color.r;
-  d.specular.g = light->color.g;
-  d.specular.b = light->color.b;
-  d.specular.a = light->color.a;
-  D_00332AA8 = 0;
-  switch (light->type)
+  else
   {
-    case 0:
+    memset(&d, 0, sizeof(d));
+    d.diffuse.r = light->color.r;
+    d.diffuse.g = light->color.g;
+    d.diffuse.b = light->color.b;
+    d.diffuse.a = light->color.a;
+    d.specular.r = light->color.r;
+    d.specular.g = light->color.g;
+    D_00332AA8 = 0;
+    d.specular.b = light->color.b;
+    d.specular.a = light->color.a;
+    switch (type)
     {
-      float scale = light->intensity * 255.0f;
-      D_00332AAC += scale * light->color.r;
-      D_00332AB0 += scale * light->color.g;
-      D_00332AB4 += scale * light->color.b;
-      D_00332AB8 += scale * light->color.a;
+      case 0:
+      {
+        float scale = light->intensity * 255.0f;
+        D_00332AAC += scale * light->color.r;
+        D_00332AB0 += scale * light->color.g;
+        D_00332AB4 += scale * light->color.b;
+        D_00332AB8 += scale * light->color.a;
+        __imp__RtlEnterCriticalSection(&D_003326AC);
+        func_00137E30();
+        func_00088F10(0x66, 1);
+        __imp__RtlLeaveCriticalSection(&D_003326AC);
+        return;
+      }
+      case 1:
+        if (light->slot != -1)
+          return;
+        d.type = 3;
+        d.direction.x = matrix->direction.x;
+        d.direction.y = matrix->direction.y;
+        d.direction.z = matrix->direction.z;
+        d.diffuse.r *= light->intensity;
+        d.diffuse.g *= light->intensity;
+        d.diffuse.b *= light->intensity;
+        d.diffuse.a *= light->intensity;
+        break;
+      case 2:
+        if (light->slot != -1)
+          return;
+        d.type = 1;
+        d.position.x = matrix->position.x;
+        d.position.y = matrix->position.y;
+        d.position.z = matrix->position.z;
+        switch (light->attenuation)
+        {
+          case 0:
+            d.attenuation0 = D_001D27B0 / light->intensity;
+            d.range = func_00131220(3.4028235e+38f);
+            break;
+          case 1:
+            d.attenuation1 = D_001D27B0 / light->intensity;
+            d.range = light->intensity * 256.0f;
+            break;
+          case 2:
+            d.attenuation2 = D_001D27B0 / light->intensity;
+            d.range = func_00131220(light->intensity * 256.0f);
+            break;
+        }
+        break;
+      case 3:
+        if (light->slot != -1)
+          return;
+        d.type = 2;
+        d.position.x = matrix->position.x;
+        d.position.y = matrix->position.y;
+        d.position.z = matrix->position.z;
+        d.direction.x = matrix->direction.x;
+        d.direction.y = matrix->direction.y;
+        d.direction.z = matrix->direction.z;
+        d.theta = light->cone.theta * 0.0174532924f;
+        d.phi = light->cone.phi * 0.0174532924f;
+        d.falloff = 1.0f;
+        switch (light->attenuation)
+        {
+          case 0:
+            d.attenuation0 = D_001D27B0 / light->intensity;
+            d.range = func_00131220(3.4028235e+38f);
+            break;
+          case 1:
+            d.attenuation1 = D_001D27B0 / light->intensity;
+            d.range = light->intensity * 256.0f;
+            break;
+          case 2:
+            d.attenuation2 = D_001D27B0 / light->intensity;
+            d.range = func_00131220(light->intensity * 256.0f);
+            break;
+        }
+        break;
+    }
+    for (i = 0; i < 8; i++)
+    {
+      if (D_00332A88[i] == 0)
+        break;
+    }
+    if (i < 8)
+    {
+      D_00332A88[i] = (int)light;
+      light->slot = i;
+      D_00332748[i] = d;
       __imp__RtlEnterCriticalSection(&D_003326AC);
-      func_00137E30();
+      func_0014B710(i, &d);
+      func_0014B9D0(i, 1);
       func_00088F10(0x66, 1);
       __imp__RtlLeaveCriticalSection(&D_003326AC);
-      return;
     }
-    case 1:
-      if (light->slot != -1)
-        return;
-      d.type = 3;
-      d.direction.x = matrix->direction.x;
-      d.direction.y = matrix->direction.y;
-      d.direction.z = matrix->direction.z;
-      d.diffuse.r *= light->intensity;
-      d.diffuse.g *= light->intensity;
-      d.diffuse.b *= light->intensity;
-      d.diffuse.a *= light->intensity;
-      break;
-    case 2:
-      if (light->slot != -1)
-        return;
-      d.type = 1;
-      d.position.x = matrix->position.x;
-      d.position.y = matrix->position.y;
-      d.position.z = matrix->position.z;
-      switch (light->attenuation)
-      {
-        case 0:
-          d.attenuation0 = D_001D27B0 / light->intensity;
-          d.range = func_00131220(3.4028235e+38f);
-          break;
-        case 1:
-          d.attenuation1 = D_001D27B0 / light->intensity;
-          d.range = light->intensity * 256.0f;
-          break;
-        case 2:
-          d.attenuation2 = D_001D27B0 / light->intensity;
-          d.range = func_00131220(light->intensity * 256.0f);
-          break;
-      }
-      break;
-    case 3:
-      if (light->slot != -1)
-        return;
-      d.type = 2;
-      d.position.x = matrix->position.x;
-      d.position.y = matrix->position.y;
-      d.position.z = matrix->position.z;
-      d.direction.x = matrix->direction.x;
-      d.direction.y = matrix->direction.y;
-      d.direction.z = matrix->direction.z;
-      d.theta = light->cone.theta * 0.0174532924f;
-      d.phi = light->cone.phi * 0.0174532924f;
-      d.falloff = 1.0f;
-      switch (light->attenuation)
-      {
-        case 0:
-          d.attenuation0 = D_001D27B0 / light->intensity;
-          d.range = func_00131220(3.4028235e+38f);
-          break;
-        case 1:
-          d.attenuation1 = D_001D27B0 / light->intensity;
-          d.range = light->intensity * 256.0f;
-          break;
-        case 2:
-          d.attenuation2 = D_001D27B0 / light->intensity;
-          d.range = func_00131220(light->intensity * 256.0f);
-          break;
-      }
-      break;
-  }
-  for (i = 0; i < 8; i++)
-  {
-    if (D_00332A88[i] == 0)
-      break;
-  }
-  if (i < 8)
-  {
-    D_00332A88[i] = (int)light;
-    light->slot = i;
-    D_00332748[i] = d;
-    __imp__RtlEnterCriticalSection(&D_003326AC);
-    func_0014B710(i, &d);
-    func_0014B9D0(i, 1);
-    func_00088F10(0x66, 1);
-    __imp__RtlLeaveCriticalSection(&D_003326AC);
   }
 }
