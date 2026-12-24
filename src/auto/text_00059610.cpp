@@ -103,17 +103,18 @@ void func_00059880(void)
   return;
 }
 
-void _func_000598D0(int a,int b,int c,int d,int e,float *out)
+static __declspec(noinline) void _func_000598D0(int a, int b, int c, int d, int e, float *out)
 {
-  extern float D_001D27B8, D_001D526C;
+  extern float D_001D27B8;
+  extern char D_001D526C[];
   float _func_001219C0(...);
-  out[0]=a?_func_001219C0(a):D_001D27B8;
-  out[1]=b?_func_001219C0(b):D_001D27B8;
-  out[2]=c?_func_001219C0(c):D_001D27B8;
-  out[3]=d?_func_001219C0(d):D_001D27B8;
-  if(c) out[2]=_func_001219C0(&D_001D526C)+out[2];
-  if(d) out[3]=_func_001219C0(&D_001D526C)+out[3];
-  out[4]=_func_001219C0(e);
+  out[0] = a ? _func_001219C0(a) : D_001D27B8;
+  out[1] = b ? _func_001219C0(b) : D_001D27B8;
+  out[2] = c ? _func_001219C0(c) : D_001D27B8;
+  out[3] = d ? _func_001219C0(d) : D_001D27B8;
+  if (c) out[2] = _func_001219C0(D_001D526C) + out[2];
+  if (d) out[3] = _func_001219C0(D_001D526C) + out[3];
+  out[4] = _func_001219C0(e);
 }
 
 extern int _D_002EEBC8;
