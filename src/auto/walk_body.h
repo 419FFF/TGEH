@@ -459,7 +459,7 @@
             grounded = 1;
             if (!self->onGround) {
                 WalkTrace trace;
-                WalkVec start, end;
+                WalkVec4 start, end;
                 COPY(start, object->feet);
                 grounded = 0;
                 end.x = start.x;
