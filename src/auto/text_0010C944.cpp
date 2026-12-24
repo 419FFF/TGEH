@@ -43,9 +43,8 @@ static __forceinline void InsertHeapFreeEntry(Heap *heap,HeapFreeEntry *entry,un
  prev->Flink=&entry->FreeList;
  list->Blink=&entry->FreeList;
 }
- void __cdecl D_0000FF00(void);
- void __cdecl D_0000FF01(void);
- namespace heapmax { extern unsigned char D_0000FF00; }
+ extern unsigned char D_0000FF00;
+ extern unsigned char D_0000FF01;
 extern "C" __declspec(dllimport) long __stdcall NtAllocateVirtualMemory(char **base, unsigned long zeroBits, unsigned long *size, unsigned long type, unsigned long protect);
 void __stdcall func_0010C726(void *p, unsigned int a, unsigned int b);
 extern "C" __declspec(dllimport) long __stdcall NtFreeVirtualMemory(char **base, unsigned long *size, unsigned long type);
