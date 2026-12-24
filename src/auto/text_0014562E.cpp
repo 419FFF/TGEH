@@ -9,7 +9,27 @@ int func_001454D9(...); int func_0014063B(...); int func_00146D23(...); __declsp
 
 extern int _D_001E2320; extern int _D_0037C414; extern int *_D_0037C410; int _func_0013EEE4(...); int _func_00143691(...); int _func_00146980(...); int _func_001436BF(...); void _func_001456A9(void); int _func_0013EF1F(...);
 #pragma optimize("s", on)
-int _func_0014562E(void) { int count = 0; int i; _func_00143691(1); __try { for (i = 3; i < _D_0037C414; i++) { if (_D_0037C410[i] != 0) { if ((*(unsigned char*)(_D_0037C410[i] + 12) & 0x83) && _func_00146980(_D_0037C410[i]) != -1) count++; if (i >= 20) { _func_001436BF(_D_0037C410[i]); _D_0037C410[i] = 0; } } } } __finally { _func_001456A9(); } return count; }
+int _func_0014562E(void)
+{
+  int count = 0;
+  int i;
+  _func_00143691(1);
+  __try {
+    for (i = 3; i < _D_0037C414; i++) {
+      if (_D_0037C410[i] != 0) {
+        if ((*(unsigned char *)(_D_0037C410[i] + 12) & 0x83) && _func_00146980(_D_0037C410[i]) != -1)
+          count++;
+        if (i >= 20) {
+          _func_001436BF(_D_0037C410[i]);
+          _D_0037C410[i] = 0;
+        }
+      }
+    }
+  } __finally {
+    _func_001456A9();
+  }
+  return count;
+}
 #pragma optimize("", on)
 void func_001456A9(void) {
     int func_001435DF(...);
@@ -290,16 +310,18 @@ void func_0014607B(void) {
 
 int _func_00146084(int arg)
 {
-    extern int D_0037C408, D_0037C1A4;
-    extern void __cdecl _func_00145F63(int);
-    int __cdecl _func_001460AC(int);
-    if (D_0037C408 == 0) {
-        D_0037C1A4 = -3;
-        _func_00145F63(0);
-        D_0037C408 = 1;
-        return 0;
-    }
-    return _func_001460AC(arg);
+  extern int D_0037C408;
+  extern int D_0037C1A4;
+  extern void __cdecl _func_00145F63(int);
+  int __cdecl _func_001460AC(int);
+  if (D_0037C408 == 0)
+  {
+    D_0037C1A4 = -3;
+    _func_00145F63(0);
+    D_0037C408 = 1;
+  }
+  return 0;
+  return _func_001460AC(arg);
 }
 
 void __stdcall func_001460AC(int param_1)
