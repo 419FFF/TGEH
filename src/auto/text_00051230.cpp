@@ -88,22 +88,10 @@ void func_00028B40(char *);
 void func_000120B0(char *, float, int, int);
 /* Turns the turret's head bone to its current angle. */
 static inline int same_float(float x, float y) { return x == y; }
-static inline void turret_pose_head(char *a, TurretState *b, char *rot)
+static inline void set_bone_matrix(int skeleton, int bone, void *matrix)
 {
-    int mesh = func_00115100(I32(a, 0x98), *b->headBone);
-    AxisAngle aa;
-    Vec3 pos;
-    func_0012F120(rot);
-    aa.angle = b->angle;
-    aa.x = 0.0f;
-    aa.y = 1.0f;
-    aa.z = 0.0f;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    func_00068DA0(rot, &aa, &pos);
     func_00116800(D_00307D04);
-    func_001155F0(I32(a, 0x98), mesh, rot);
+    func_001155F0(skeleton, bone, matrix);
     func_00116820();
 }
 
