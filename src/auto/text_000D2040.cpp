@@ -514,36 +514,29 @@ unsigned char func_000D2D70(char *p, int a, int b)
 
 char _func_000D2DF0(int *pos, int *dst)
 {
+    struct V { float x, y, z; void set(float a, float b, float c) { x = a; y = b; z = c; } };
+    struct W { int key; char active; char pad5[3]; V pos; V vel; V angles; V spin; char pad38[8]; };
     extern S_0031B3C0 D_0031B7C0[];
     void _func_00110060(unsigned, float *);
     float _func_0009A8A0(void);
-    void _func_0012FE20(float *, int, int, int);
+    void _func_0012FE20(float *, float, float, float);
     void _func_001105E0(unsigned, float *, int);
     void _func_00110000(unsigned);
     __declspec(align(16)) float m[16];
-    S_0031B3C0 *e;
-    float *f;
-    float t;
-    e = D_0031B3C0;
+    W *e = (W *)D_0031B3C0;
     do {
-        if (e->val == 0) {
-            f = (float *)e;
+        if (!e->active) {
             _func_00110060(e->key, m);
             ((int *)m)[12] = pos[0]; ((int *)m)[13] = pos[1]; ((int *)m)[14] = pos[2];
-            t = _func_0009A8A0() * 6.2831855f;
-            f[11] = 0.0f;
-            f[12] = 0.0f;
-            f[13] = t - 3.1415927f;
-            t = _func_0009A8A0() * 6.2831855f;
-            f[8] = 1.5707964f;
-            f[9] = 0.0f;
-            f[10] = t - 3.1415927f;
-            _func_0012FE20(m, *(int *)&f[8], *(int *)&f[9], *(int *)&f[10]);
+            e->spin.set(0.0f, 0.0f, _func_0009A8A0() * 6.2831855f - 3.1415927f);
+            e->angles.set(1.5707964f, 0.0f, _func_0009A8A0() * 6.2831855f - 3.1415927f);
+            _func_0012FE20(m, e->angles.x, e->angles.y, e->angles.z);
             _func_001105E0(e->key, m, 0);
             _func_00110000(e->key);
-            ((int *)f)[2] = dst[0]; ((int *)f)[3] = dst[1]; ((int *)f)[4] = dst[2];
-            f[5] = 0.0f; f[6] = 0.0f; f[7] = 0.0f;
-            return e->val = 1;
+            ((int *)&e->pos)[0] = dst[0]; ((int *)&e->pos)[1] = dst[1]; ((int *)&e->pos)[2] = dst[2];
+            e->vel.set(0.0f, 0.0f, 0.0f);
+            e->active = 1;
+            return 1;
         }
         e++;
     } while ((int)e < (int)D_0031B7C0);
