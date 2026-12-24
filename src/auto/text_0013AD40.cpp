@@ -110,20 +110,18 @@ extern "C" __declspec(dllimport) void __stdcall RtlInitializeCriticalSection(voi
 void _func_0013AEC0(void)
 {
   int _func_0010BA93(void);
-  extern volatile int _D_00334DC0;
-  extern volatile int _D_00334E10;
-  extern volatile int _D_00334D3C;
-  extern volatile int _D_00334D38;
+  extern float _D_00334DC0;
+  extern int _D_00334E10;
+  extern int _D_00334D3C;
+  extern int _D_00334D38;
   extern int _D_00334CAC;
   extern int _D_00334E14;
-  extern volatile char _D_00334CB8;
-  _D_00334DC0 = 0;
+  extern bool _D_00334CB8;
+  _D_00334DC0 = 0.0f;
   _D_00334E10 = 1;
-  _D_00334E14 = _func_0010BA93();
-  int r = _D_00334E14;
-  _D_00334D38 = (_D_00334CAC = r);
-  r = 0;
-  _D_00334CB8 = (char) r;
+  _D_00334CAC = _func_0010BA93();
+  _D_00334CB8 = false;
+  _D_00334D38 = 0;
   _D_00334D3C = -1;
   RtlInitializeCriticalSection(&_D_00334E14);
 }
