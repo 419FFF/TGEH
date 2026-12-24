@@ -250,151 +250,153 @@ int func_0002F380(int a, int b, int n, float f)
   return i;
 }
 
-int func_0002F450(int param_1, int param_2)
+int func_0002F450(int entity, char *state)
 {
-  char func_000B5650(int);
-  extern int D_00307D08, D_00313AD0, D_00313B34, D_00313B60;
-  extern float D_001D27B8, D_001D29E0, D_001D2C00, D_001D3330, D_001D27EC;
+  extern char *D_00307D08;
+  extern int D_00313AD0, D_00313B34, D_00313B60;
   extern char D_001D2968, D_001D3C70, D_001D2A30, D_001D3314;
+  char func_000B5650(int);
   float func_00131210(float);
   float func_00131220(float);
   float func_00131250(float);
   float func_00131230(float);
   float func_00131610(float, float);
-  float func_0012E910(float *);
+  float func_0012E910(const float *);
   int func_0002F380(int, int, int, float);
   int *object_get_property(int, char *, int);
   void func_0012FCF0(float *, float);
-  void vec3_rotate(float *, void *);
-  void func_00110060(int, void *);
-  void func_0012F670(float *, float *, float *);
+  void vec3_rotate(float *, const float *);
+  void func_00110060(int, float *);
+  void func_0012F670(float *, const float *, const float *);
   float func_0012EA60(float *);
-  void func_0012F120(void *);
-  void func_0012FE20(void *, int, float);
-  void func_00011CB0(float *, void *);
-  float x, z, len, ang, sgn;
-  int r;
-  float d[3];
-  float v[3];
-  float w[3];
-  __declspec(align(16)) unsigned char cam[64];
-  __declspec(align(16)) unsigned char mat[64];
-  int *p;
+  void func_0012F120(float *);
+  void func_0012FE20(float *, int, float, int);
+  void func_00011CB0(float *, const float *);
+  union Speed { int i; float f; };
+  float amount;
+  float angle;
+  float raw[2];
+  int mode;
+  float direction[3];
+  float sign;
+  float movement[4];
+  float projected[3];
+  __declspec(align(16)) float rotation[16];
+  __declspec(align(16)) float camera[16];
+  Speed &speed = *(Speed *)(state + 0x178);
 
   if (func_000B5650(4))
     return 0;
   if (*(int *)(D_00307D08 + 4) == 3) {
-    len = func_00131210(*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AD0 * 0x18));
+    angle = func_00131210((*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6]);
   } else {
-    x = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313B34 * 0x18) + 0.0f;
-    z = *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AD0 * 0x18) + 0.0f;
+    raw[0] = (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6];
+    raw[1] = (*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6];
     if (func_000B5650(5)) {
-      if ((float)fabs(z) <= (float)fabs(x + x)) {
-        float m = func_00131220(x * x + z * z);
-        if (x < D_001D27B8) {
-          x = -(func_00131250(0.34906587f) * m);
-          z = -(func_00131230(0.34906587f) * m);
-        } else {
-          x = func_00131250(0.34906587f) * m;
-          z = func_00131230(0.34906587f) * m;
-        }
+      if (fabsf(raw[0] * 2.0f) < fabsf(raw[1])) {
+        raw[0] = 0.0f;
+        raw[1] = 0.0f;
       } else {
-        x = 0;
-        z = 0;
+        float length = func_00131220(raw[0] * raw[0] + raw[1] * raw[1]);
+        if (raw[0] < 0.0f) {
+          raw[0] = -(func_00131250(0.34906587f) * length);
+          raw[1] = -(func_00131230(0.34906587f) * length);
+        } else {
+          raw[0] = func_00131250(0.34906587f) * length;
+          raw[1] = func_00131230(0.34906587f) * length;
+        }
       }
     }
-    func_00131610(x, z);
-    len = func_0012E910(&x);
+    func_00131610(raw[0], raw[1]);
+    angle = func_0012E910(raw);
   }
-  r = func_0002F380(param_1, param_2, *(int *)(param_2 + 0x174), len);
-  if (*(char *)(param_2 + 0x1a9) != 0 && (*(char *)(param_2 + 0x1a9) = 0, r != 0))
-    r = 2;
-  switch (r) {
+  mode = func_0002F380(entity, (int)state, *(int *)(state + 0x174), angle);
+  if (state[0x1a9]) {
+    state[0x1a9] = 0;
+    if (mode != 0)
+      mode = 2;
+  }
+  switch (mode) {
   case 0:
-    object_get_property(param_1, &D_001D2968, 0);
+    object_get_property(entity, &D_001D2968, 0);
   default:
-    *(int *)(param_2 + 0x178) = 0;
+    speed.i = 0;
     break;
   case 1:
-    p = object_get_property(param_1, &D_001D3C70, 0);
-    *(int *)(param_2 + 0x178) = *p;
+    speed.i = *object_get_property(entity, &D_001D3C70, 0);
     break;
   case 2:
-    p = object_get_property(param_1, &D_001D2A30, 0);
-    *(int *)(param_2 + 0x178) = *p;
+    speed.i = *object_get_property(entity, &D_001D2A30, 0);
     break;
   case 3:
-    p = object_get_property(param_1, &D_001D3314, 0);
-    *(int *)(param_2 + 0x178) = *p;
+    speed.i = *object_get_property(entity, &D_001D3314, 0);
     break;
   }
-  w[0] = 0;
-  w[1] = 0;
-  w[2] = *(float *)(param_2 + 0x178);
+
+  movement[0] = 0.0f;
+  movement[1] = 0.0f;
+  movement[2] = speed.f;
   if (*(int *)(D_00307D08 + 4) == 3) {
-    if (*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AD0 * 0x18) < D_001D27B8)
-      w[2] = -w[2];
-    func_0012FCF0((float *)(param_2 + 0x10), *(float *)(*(int *)(D_00307D08 + 0x10) + D_00313B34 * 0x18) * D_001D29E0);
-    vec3_rotate(w, (float *)(param_2 + 0x10));
-    *(float *)(param_2 + 0xb8) = w[2];
-    *(float *)(param_2 + 0xb0) = w[0];
-    return r;
+    if ((*(float **)(D_00307D08 + 0x10))[D_00313AD0 * 6] < 0.0f)
+      movement[2] = -movement[2];
+    func_0012FCF0((float *)(state + 0x10), (*(float **)(D_00307D08 + 0x10))[D_00313B34 * 6] * 0.1f);
+    vec3_rotate(movement, (float *)(state + 0x10));
+    *(float *)(state + 0xb0) = movement[0];
+    *(float *)(state + 0xb8) = movement[2];
+  } else if (speed.f != 0.0f) {
+    func_00110060(D_00313B60, camera);
+    direction[0] = raw[0];
+    direction[1] = 0.0f;
+    direction[2] = raw[1];
+    vec3_rotate(direction, camera);
+    func_0012F670(projected, direction, (float *)(state + 0x10));
+    direction[1] = 0.0f;
+    projected[1] = 0.0f;
+    func_0012EA60(direction);
+    func_0012EA60(projected);
+    amount = func_00131610(projected[0], projected[2]);
+    sign = amount < 0.0f ? -1.0f : 1.0f;
+    amount = func_00131210(amount);
+    switch (mode) {
+    case 0:
+      if (amount > 0.1f) {
+        speed.i = 0;
+        amount = 0.1f;
+      }
+      break;
+    case 1:
+      if (amount > 0.2f) {
+        speed.i = 0;
+        amount = 0.2f;
+      }
+      break;
+    case 2:
+      if (amount > 0.6f) {
+        speed.i = 0;
+        amount = 0.6f;
+      }
+      break;
+    case 3:
+      if (amount > 0.6f) {
+        speed.f *= 0.5f;
+        amount = 0.6f;
+      }
+      break;
+    }
+    if (*(int *)(state + 0x1bc) != 0 || *(int *)(state + 0x1c0) != 0)
+      amount *= 0.5f;
+
+    func_0012F120(rotation);
+    func_0012FE20(rotation, 0, func_00131610(*(float *)(state + 0x30), *(float *)(state + 0x38)) + sign * amount, 0);
+    *(float *)(state + 0xb0) = direction[0] * speed.f;
+    *(float *)(state + 0xb8) = direction[2] * speed.f;
+    rotation[12] = *(float *)(state + 0x40);
+    rotation[13] = *(float *)(state + 0x44);
+    rotation[14] = *(float *)(state + 0x48);
+    if (angle != 0.0f)
+      func_00011CB0((float *)(state + 0x10), rotation);
   }
-  if (*(float *)(param_2 + 0x178) == D_001D27B8)
-    return r;
-  func_00110060(D_00313B60, cam);
-  d[0] = x;
-  d[1] = 0;
-  d[2] = z;
-  vec3_rotate(d, cam);
-  func_0012F670(v, d, (float *)(param_2 + 0x10));
-  d[1] = 0;
-  v[1] = 0;
-  func_0012EA60(d);
-  func_0012EA60(v);
-  ang = func_00131610(v[0], v[2]);
-  sgn = -1.0f;
-  if (ang >= D_001D27B8)
-    sgn = 1.0f;
-  ang = func_00131210(ang);
-  switch (r) {
-  case 0:
-    if (ang > D_001D29E0) {
-      *(int *)(param_2 + 0x178) = 0;
-      ang = 0.1f;
-    }
-    break;
-  case 1:
-    if (ang > D_001D2C00) {
-      *(int *)(param_2 + 0x178) = 0;
-      ang = 0.2f;
-    }
-    break;
-  case 2:
-    if (ang > D_001D3330) {
-      *(int *)(param_2 + 0x178) = 0;
-      ang = 0.6f;
-    }
-    break;
-  case 3:
-    if (ang > D_001D3330) {
-      *(float *)(param_2 + 0x178) = *(float *)(param_2 + 0x178) * D_001D27EC;
-      ang = 0.6f;
-    }
-    break;
-  }
-  if (*(int *)(param_2 + 0x1bc) != 0 || *(int *)(param_2 + 0x1c0) != 0)
-    ang = ang * D_001D27EC;
-  func_0012F120(mat);
-  func_0012FE20(mat, 0, sgn * ang + func_00131610(*(float *)(param_2 + 0x30), *(float *)(param_2 + 0x38)));
-  *(float *)(param_2 + 0xb0) = d[0] * *(float *)(param_2 + 0x178);
-  *(int *)(mat + 0x30) = *(int *)(param_2 + 0x40);
-  *(int *)(mat + 0x34) = *(int *)(param_2 + 0x44);
-  *(int *)(mat + 0x38) = *(int *)(param_2 + 0x48);
-  *(float *)(param_2 + 0xb8) = d[2] * *(float *)(param_2 + 0x178);
-  if (len != D_001D27B8)
-    func_00011CB0((float *)(param_2 + 0x10), mat);
-  return r;
+  return mode;
 }
 
 void func_0002F950(int p1)
