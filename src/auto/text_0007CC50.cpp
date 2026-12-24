@@ -220,14 +220,14 @@ void _func_0007D1F0(void)
     func_001383B0();
     c[0] = 1.0f; c[1] = 1.0f; c[2] = 1.0f; c[3] = 1.0f;
     func_001378E0(3, 3);
-    func_0007CFE0((int *)c, 0, D_001E3F5C * D_001D2804, 0);
+    func_0007CFE0((int *)c, 0, D_001E3F5C * D_001D2804, 0.0f);
     func_00137AB0();
     c[0] = 1.0f; c[1] = 0.0f; c[2] = 0.0f; c[3] = 1.0f;
     func_001378E0(3, 3);
-    func_0007CFE0((int *)c, 1, D_001E3F5C * D_002FAC80 * D_001D35F8, 0x40800000);
+    func_0007CFE0((int *)c, 1, D_001E3F5C * D_002FAC80 * D_001D35F8, 4.0f);
     func_00137AB0();
     func_001378E0(3, 3);
-    func_0007CFE0((int *)c, 1, D_001E3F5C * D_002FAC80 * D_001D35F8, 0xc0800000);
+    func_0007CFE0((int *)c, 1, D_001E3F5C * D_002FAC80 * D_001D35F8, -4.0f);
     func_00137AB0();
     if (D_002FAC90 != 0) {
       D_002FAC84 = D_002FAC84 + D_001D2BF4;
