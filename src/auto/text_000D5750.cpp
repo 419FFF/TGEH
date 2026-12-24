@@ -60,13 +60,14 @@ extern "C" void func_000D5750(char c)
   void part_update_transform(char *, int);
   void func_00110000(int);
   char buf[16];
-  if (D_0031E4E0 == 3) func_0012E700(buf, D_0031BBC0, D_0031D530);
-  else func_0012E700(buf, D_0031BBC0, D_0031BD00[0][D_001E5380[D_0031E4E0][6] + D_0031E4E0 * 14]);
+  char *current = &D_0031E4E0;
+  if (*current == 3) func_0012E700(buf, D_0031BBC0, D_0031D530);
+  else func_0012E700(buf, D_0031BBC0, D_0031BD00[*current][D_001E5380[*current][6]]);
   if (c == 3) func_0012E620(D_0031BBC0, buf, D_0031D530);
   else func_0012E620(D_0031BBC0, buf, D_0031BD00[c][D_001E5380[c][6]]);
   part_update_transform(D_0031BB90, D_0031BB84);
   func_00110000(D_0031BB84);
-  D_0031E4E0 = c;
+  *current = c;
 }
 
 void func_000D5810(void)
