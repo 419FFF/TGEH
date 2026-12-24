@@ -179,7 +179,43 @@ unsigned char func_00026D90(unsigned char *m, int a, int b)
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
-char func_00026D90(...); int func_00026EA0(int a,unsigned int *p,int n){ unsigned int t[255]; int i,j,k,last; t[0]=*p; last=n-1; i=0; k=1; do { j=i+11; if(j>last)j=last; while(!func_00026D90(a,p[i],p[j])){ --j; if(j==i)return k; } t[k]=p[j];k++;i=j;} while(i!=last); if(k!=0) memcpy(p,t,k*4); return k;}
+int func_00026EA0(int a, unsigned int *p, int n)
+{
+  unsigned int t[255];
+  int i;
+  int j;
+  int k;
+  int last;
+  t[0] = p[0];
+  i = 0;
+  k = 1;
+  last = n - 1;
+  do
+  {
+    j = i + 11;
+    if (j > last)
+    {
+      j = last;
+    }
+    while (!func_00026D90((unsigned char *)a, p[i], p[j]))
+    {
+      if (--j == i)
+      {
+        goto done;
+      }
+    }
+    t[k++] = p[j];
+    i = j;
+  }
+  while (j != last);
+  if (k)
+  {
+    memcpy(p, t, k * sizeof(unsigned int));
+    return k;
+  }
+done:
+  return k;
+}
 extern unsigned char D_0000FFFF;
 int func_00026F50(PathGrid *grid, int start, unsigned int *out, unsigned short limit)
 {
