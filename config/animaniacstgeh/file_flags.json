@@ -46,6 +46,9 @@
     "/Op",
     "-/arch:SSE"
   ],
+  "src/auto/text_0001CC10.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_0001E550.cpp": [
     "/Ob1"
   ],
@@ -366,6 +369,9 @@
     "-/arch:SSE"
   ],
   "src/auto/text_0008B160.cpp": [
+    "-/arch:SSE"
+  ],
+  "src/auto/text_0008C970.cpp": [
     "-/arch:SSE"
   ],
   "src/auto/text_0008D870.cpp": [
