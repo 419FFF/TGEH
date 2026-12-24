@@ -148,24 +148,24 @@ void func_000A2EE0(int **param_1) { int func_0011B990(...); (*(short*)((char*)*p
 
 void func_000A2F00(void *p,float x,int y) { *(float*)((char*)p+8)=x; *(int*)((char*)p+12)=y; }
 
+struct Quad_000A2F20 { int unk0; int tex; float x, y, w, h, ax, ay, bx, by; };
 void func_000A2F20(float *p)
 {
-    extern float D_001D27EC;
     void func_00133F30(int *);
     void func_001383B0(void);
-    void func_0011E4A0(float, float, float, float, int *, int *, int, float);
+    void func_0011E4A0(float, float, float, float, float *, float *, int, float);
     int state[21];
-    int a[2];
-    int b[2];
-    double x0, y0;
+    float a[2];
+    float b[2];
+    float x0, y0;
     float left, top, right, bottom;
     state[0] = 1;
     state[1] = 1;
     state[2] = ((int *)p)[1];
-    a[0] = ((int *)p)[6];
-    a[1] = ((int *)p)[7];
-    x0 = p[2] - p[4] * (double)D_001D27EC;
-    left = (float)(p[6] * (double)p[4] + x0);
+    a[0] = p[6];
+    a[1] = p[7];
+    x0 = p[2] - p[4] * 0.5f;
+    left = p[6] * p[4] + x0;
     state[6] = 3;
     state[10] = 4;
     state[11] = 5;
@@ -173,12 +173,12 @@ void func_000A2F20(float *p)
     state[18] = 6;
     state[17] = 0;
     state[19] = 0;
-    right = (float)(p[8] * (double)p[4] + x0);
-    b[0] = ((int *)p)[8];
-    y0 = p[3] - p[5] * (double)D_001D27EC;
-    top = (float)(p[5] * (double)p[7] + y0);
-    b[1] = ((int *)p)[9];
-    bottom = (float)(p[9] * (double)p[5] + y0);
+    b[0] = p[8];
+    right = p[8] * p[4] + x0;
+    y0 = p[3] - p[5] * 0.5f;
+    top = p[5] * p[7] + y0;
+    bottom = p[9] * p[5] + y0;
+    b[1] = p[9];
     func_00133F30(state);
     func_001383B0();
     func_0011E4A0(left, top, right, bottom, a, b, 0, 1.0f);
