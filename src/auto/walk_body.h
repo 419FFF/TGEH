@@ -519,7 +519,7 @@
 #else
             start.x = VALUE(D_00313B34);
             start.z = VALUE(D_00313AD0);
-            if ((float)fabs(start.x) < 0.5f && (float)fabs(start.z) < 0.5f) {
+            if (!((float)fabs(start.x) >= 0.5f || (float)fabs(start.z) >= 0.5f)) {
 #endif
                 self->state = 0x18;
                 func_00110330(self->shadow, 0);
