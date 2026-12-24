@@ -377,4 +377,7 @@ void func_00096F20(undefined4 param_1, int param_2, undefined4 param_3)
   *(undefined4 *)(iVar1 + 0x100) = 0;
   return;
 }
-
+struct Vec3_96BB0 { float x, y, z; };
+struct Vec4_96BB0 { float x, y, z, w; };
+struct Vec2_96BB0 { float x, y; };
+struct Obj_96BB0 { int unk0; Vec3_96BB0 *a; int unk8; Vec3_96BB0 *b; int unk10; Vec4_96BB0 *c; int unk18; Vec2_96BB0 *d; int unk20; float *e; };
