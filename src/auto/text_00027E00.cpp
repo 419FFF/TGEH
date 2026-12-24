@@ -281,7 +281,7 @@ done8:
         return;
     }
     case 9: {
-        char *a; float d; Vec4 v; Vec4 w;
+        char *a; float d; Vec4 v; Vec3 w;
         v.x = *(float*)(g_player + 0xe8);
         v.y = *(float*)(g_player + 0xec);
         v.z = *(float*)(g_player + 0xf0);
