@@ -110,16 +110,6 @@ void func_0009CDE0(int self)
   func_00110760(self);
 }
 
-static __forceinline bool MatchesName(int obj, char *str, int n)
-{
-  int func_0011B530(...);
-  int func_0013E600(...);
-  extern char D_001D73E4;
-  if (obj == 0 || func_0011B530(*((int *) (obj + 0xc)), str, n) != 0)
-    return false;
-  return !(bool) func_0013E600((*((int *) (obj + 0xc))) + n, &D_001D73E4);
-}
-
 bool func_0009CE20(char *str, int obj)
 {
   int func_0011B530(...);
