@@ -8,6 +8,7 @@ struct Color0011EE40 { int c[4]; };
 inline float Fraction0011EE40(float x, float start, float end) { return (x - start) / (end - start); }
 inline float Quadratic0011EE40(const float *k, float x) { return (k[0] * x + k[1]) * x + k[2]; }
 struct Vertex0011EE40 { float pos[3]; unsigned char b, g, r, a; Color0011EE40 uv; float width, height; };
+struct Tint0011EE40 { float b, g, r, a; };
 struct Mesh0011EE40 { char unk0[0x148]; unsigned int count; char *vertices; int stride; };
 struct Matrix0011EE40 { float m[3][4]; V3f pos; float w; };
 struct Emitter0011EE40 {
