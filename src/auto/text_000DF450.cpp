@@ -48,7 +48,7 @@ static __forceinline void turn_inline(int door, int b, int c, int d)
   }
 }
 
-#if 1
+#if 0
 // Copies of the neighbours' functions: what they leave alone stays in registers over the calls.
 inline __declspec(noinline) void func_000DEBE0(int i, unsigned char on)
 {
