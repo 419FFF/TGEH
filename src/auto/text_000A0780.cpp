@@ -3,6 +3,35 @@
 #include <string.h>
 #include "xmmintrin.h"
 
+/* Sets the camera's target and position, `smooth` keeping the position at most 100 units from the target. The same
+   function as in text_0009F370.cpp: the game passes its arguments in al, edi and esi, which the compiler does only
+   for a static function whose body it sees, so the file that calls it has it here. */
+static __declspec(noinline) void func_0009F8F0(bool smooth, float *target, float *position)
+{
+    extern float D_003115B4[3], D_003115A0[3];
+    extern float D_00307DB4, D_0031154C;
+    extern int D_00311548;
+    extern void func_0012E6D0(float *, float *, float *), func_0012ECA0(float *, float), func_0012E5F0(float *, float *, float *);
+    extern float func_0012EA60(float *);
+    float offset[3];
+
+    if (smooth) {
+        func_0012E6D0(offset, target, position);
+        func_0012EA60(offset);
+        func_0012ECA0(offset, 100.0f);
+        func_0012E5F0(D_003115B4, position, offset);
+    } else {
+        D_003115B4[0] = position[0];
+        D_003115B4[1] = position[1];
+        D_003115B4[2] = position[2];
+    }
+    D_00311548 = 1;
+    D_0031154C = D_00307DB4 + 0.1f;
+    D_003115A0[0] = target[0];
+    D_003115A0[1] = target[1];
+    D_003115A0[2] = target[2];
+}
+
 #pragma optimize("", on)
 #pragma optimize("y", on)
 void _func_000A0780(void)
