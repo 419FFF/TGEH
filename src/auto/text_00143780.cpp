@@ -377,7 +377,7 @@ f_incwidth2:                if (!width--) ++width; else ch = INC();
             if ((int)*format++ != (ch = INC())) { UNINC(ch); goto error_return; }
             if (_D_002E8ED8[(unsigned char)ch] & 0x8000) {
                 ++charcount;
-                if ((int)*format++ != (ch = func_00143A3F(0, stream))) { UNINC(ch); --charcount; goto error_return; }
+                if ((int)*format++ != (ch = READ_CHAR(stream))) { UNINC(ch); --charcount; goto error_return; }
                 --charcount;
             }
         }
