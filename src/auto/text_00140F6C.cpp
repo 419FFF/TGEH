@@ -11,10 +11,15 @@ extern void _func_001411B0(int, int);
 extern void _func_0014102F(void);
 void _func_00140F6C(void)
 {
-  volatile unsigned char frame[0x2d0];
-  if (_D_002E9688) {
+  volatile unsigned char frame[720];
+  int *new_var;
+  volatile unsigned short new_var2;
+  new_var = &_D_002E9688;
+  new_var2 = *new_var;
+  if (new_var2)
+  {
     _func_00141253();
-    frame[0x2d0 - 0x2c8 + 0x2c8 - 0x2d0 + 0x58] |= 3;
+    frame[0] |= 3;
     _func_00141036();
   }
 }
@@ -33,8 +38,8 @@ void _func_00140FE7(int a, int b, int c, int d)
   volatile unsigned char frame[720];
   _func_001411B0(a,b);
   _func_001411B0(c,d);
-  frame[0] |= 2;
-  frame[1] = 1;
+  frame[8] |= 2;
+  frame[0x241] = 1;
   _func_00141253();
   _func_0014102F();
 }
@@ -50,30 +55,57 @@ void func_00141036(void)
 void __cdecl _func_0014117D(unsigned a, unsigned b)
 {
   volatile unsigned char scratch[0x2c8];
-  extern long double __cdecl _func_001411B0(unsigned, unsigned);
+  extern void __cdecl _func_001411B0(unsigned, unsigned);
   extern void __cdecl _func_001411EC(void);
   extern void __cdecl _func_0014102F(void);
-  volatile long double result = _func_001411B0(a, b);
+  _func_001411B0(a, b);
   scratch[0] &= 0xfd;
   _func_001411EC();
   _func_0014102F();
+  scratch[1] = 0;
 }
 
 long double __cdecl _func_001411B0(unsigned low,unsigned high){ return (double)low + (double)high; }
 
 void __cdecl _func_001411EC(void)
 {
+    unsigned short cw;
+    unsigned char b;
+    if (*(unsigned char *)(0xe + 0)) { }
 }
 
 void __cdecl _func_00141253(void){ volatile unsigned char x=0; (void)x; }
 
-double func_001412DF(void)
-{
-  extern double D_002E8C3C;
-  return D_002E8C3C;
-}
-
 #pragma optimize("s", on)
+int func_001412DF(void)
+{
+  extern int D_0037C414;
+  extern int *D_0037C410;
+  extern int D_002E8C58[];
+  extern int *D_0037C300[];
+  int func_001455E1(int, int);
+  int i;
+  if (D_0037C414 == 0)
+    D_0037C414 = 512;
+  else if (D_0037C414 < 20)
+    D_0037C414 = 20;
+  D_0037C410 = (int *)func_001455E1(D_0037C414, 4);
+  if (D_0037C410 == 0) {
+    D_0037C414 = 20;
+    D_0037C410 = (int *)func_001455E1(D_0037C414, 4);
+    if (D_0037C410 == 0)
+      return 26;
+  }
+  for (i = 0; i < 20; i++)
+    D_0037C410[i] = (int)&D_002E8C58[i * 8];
+  for (i = 0; i < 3; i++) {
+    int h = D_0037C300[i >> 5][(i & 31) * 10];
+    if (h == -1 || h == 0)
+      D_002E8C58[i * 8 + 4] = -1;
+  }
+  return 0;
+}
+#pragma optimize("", on)
 void func_0014145F(void)
 {
   extern bool D_0037BBC0;
@@ -219,17 +251,14 @@ int __cdecl func_0014169F(int p) {
 #pragma optimize("", on)
 int __cdecl _func_001416D0(const unsigned char *a,const unsigned char *b,int n) {
  unsigned char x=0,y=0;
- if(n!=0) {
-  while(n!=0) {
-   x=*a++; y=*b++;
-   if(x==0) break;
-   if(y==0) break;
-   if(x>=65 && x<=90)x+=32;
-   if(y>=65 && y<=90)y+=32;
-   if(x!=y) break;
-   n--;
-  }
- }
+ if(n==0) return 0;
+ do {
+  x=*a++; y=*b++;
+  if(x==0||y==0) break;
+  if(x>='A' && x<='Z')x+=32;
+  if(y>='A' && y<='Z')y+=32;
+  if(x!=y) break;
+ } while(--n);
  if(x==y)return 0;
  return x<y?-1:1;
 }
@@ -250,9 +279,41 @@ extern "C" int __cdecl func_00141740(const unsigned char *a, const unsigned char
     return 0;
 }
 
-void __cdecl _func_0014178E(int eax, int esi) { if ((*(unsigned char *)(eax+12)&64) && *(int *)(eax+8)==0) { int *p=(int *)esi; ++*p; return; } extern short __cdecl _func_00145C92(int,int); short v=_func_00145C92(*(int *)((char *)&eax+4),eax); if(v==-1) *(int *)esi=-1; else ++*(int *)esi; }
+#pragma optimize("s", on)
+#pragma optimize("y", on)
+/* Wide-character output helpers of the C runtime's _woutput. */
+struct OutStream { char *ptr; int cnt; char *base; int flag; };
 
-extern void _func_0014178E(int); void _func_001417B3(int *p,int value,int count) { while(count>0) { --count; _func_0014178E(value); if(*p==-1) break; } }
+static __declspec(noinline) void _func_0014178E(unsigned short ch, OutStream *stream, int *written)
+{
+    extern unsigned short __cdecl _func_00145C92(int, OutStream *);
+    if ((!(stream->flag & 0x40) || stream->base != 0) &&
+        _func_00145C92(ch, stream) == 0xffff)
+        *written = -1;
+    else
+        ++*written;
+}
 
-void __fastcall _func_001417D8(int *esi, unsigned short *p, int count) { extern int edi; extern void __cdecl _func_0014178E(int,int); if (((*(unsigned char *)(edi+12)&64)==0) || *(int *)(edi+8)!=0) { while(count>0) { --count; _func_0014178E(edi,*p++); if(*esi==-1)break; } } else *esi+=count; }
+void _func_001417B3(unsigned short ch, int count, OutStream *stream, int *written)
+{
+    while (count-- > 0) {
+        _func_0014178E(ch, stream, written);
+        if (*written == -1)
+            break;
+    }
+}
+
+void _func_001417D8(const unsigned short *text, int count, OutStream *stream, int *written)
+{
+    if ((stream->flag & 0x40) && stream->base == 0) {
+        *written += count;
+        return;
+    }
+    while (count-- > 0) {
+        _func_0014178E(*text++, stream, written);
+        if (*written == -1)
+            break;
+    }
+}
+#pragma optimize("", on)
 static unsigned short D_002E8ED8[16] = {0x153, 0x28e, 0x2c9, 0x2f2, 0x30a, 0x320, 0x334, 0x346, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
