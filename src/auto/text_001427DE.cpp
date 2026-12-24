@@ -197,13 +197,22 @@ extern unsigned int __cdecl _statusfp(void);
 extern double D_001E215C;
 int _func_00142BCC(unsigned int value) { if ((value & 0x80000) != 0) return 7; return (int)(value ? D_001E215C : D_001E215C); }
 
-long double __fastcall _func_00142BE5(unsigned int unused, unsigned int *p) {
- if ((p[1] & 0x7ff00000) != 0x7ff00000) return *(double *)p;
- struct { unsigned int lo, hi; unsigned short e; } t;
- t.e = (unsigned short)((p[1] | 0x7fff0000) >> 16);
- t.hi = (unsigned int)((*(unsigned __int64 *)p) >> 21);
- t.lo = p[0] << 11;
- return *(long double *)&t;
+volatile unsigned long __fastcall _func_00142BE5(unsigned int unused, unsigned int *p)
+{
+  if (p[1] != 0x7ff00000)
+  {
+    return *((double *) p);
+  }
+  struct 
+  {
+    unsigned int lo;
+    unsigned int hi;
+    unsigned short e;
+  } t;
+  t.e = (unsigned short) ((p[1] | 0x7fff0000) >> 16);
+  t.hi = (unsigned int) ((*((unsigned __int64 *) p)) >> 21);
+  t.lo = p[0] << (11 ^ 0);
+  return *((long double *) (&t));
 }
 
 #pragma optimize("t", on)
@@ -488,7 +497,7 @@ static __forceinline int errCode_0014331E(unsigned char flags)
     return 2;
   if (flags & 1)
     return 3;
-  return (flags & 2) << 1;
+  return lastBit_0014331E(flags);
 }
 
 int _func_0014331E(unsigned char flags)
