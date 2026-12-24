@@ -425,6 +425,8 @@ struct Patrol {
 };
 
 /* The point of the patrol's line nearest to the player; returns its distance from the patrol's position. */
+struct PatrolVec { float x, y, z; };
+#define OUT_POINT(p) (p)
 static float func_0004A210(Patrol *s, float *out)
 {
     int obj = (int)s;
@@ -459,48 +461,8 @@ struct PatrolPos {
 extern float D_001D27B0;
 static __declspec(noinline) bool func_0004A2A0(int actor, Patrol *s)
 {
-    bool func_00011D20(int);
-    float func_00049E40(float *, float *);
-    int *player = *(int **)(g_player + 0x110);
-    if (func_00011D20(g_player))
-        return false;
-    if (*player == 5 && player[0xc4] <= 2) {
-        func_000A1D10(s->animJump, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
-        s->landed = false;
-        s->jumps = 0;
-        s->state = 4;
-        s->fallSpeed = 1000.0f;
-        s->unk9C = 40.0f;
-        return true;
-    }
-    float pos[3];
-    float *p;
-    func_0004A210(s, p = pos);
-    float d = func_00049E40(s->start, p);
-    if (d < s->t) {
-        d = s->t - d;
-        if (d >= *(float *)(actor + 0x30) / s->length) {
-            s->curSpeed = s->length * (d / s->backRate) * 1.5f;
-            if (s->curSpeed > D_001D27B0)
-                s->curSpeed = 1.0f;
-            s->curSpeed = *s->speed * s->curSpeed;
-            func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
-            s->state = 3;
-            return true;
-        }
-    } else {
-        d = d - s->t;
-        if (d >= *(float *)(actor + 0x30) / s->length) {
-            s->curSpeed = s->length * (d / s->forwardRate) * 1.5f;
-            if (s->curSpeed > D_001D27B0)
-                s->curSpeed = 1.0f;
-            s->curSpeed = *s->speed * s->curSpeed;
-            func_000A1D10(s->animForward, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
-            s->state = 2;
-            return true;
-        }
-    }
-    return false;
+#define NEAREST struct E {}; struct V3 { float x, y, z; }; struct W : E, V3 {}; W pos; V3 *p = &pos; func_0004A210(s, &p->x); float d = ((float (*)(float *, V3 *))func_00049E40)(&s->start[0], p);
+#include "patrol_start.h"
 }
 
 static __forceinline float length_sq_xz(float *v)
