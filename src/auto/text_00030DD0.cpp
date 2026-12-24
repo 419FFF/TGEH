@@ -203,12 +203,8 @@ static __forceinline void jump_blend(JumpState *self, JumpVec *start, JumpVec *e
 {
     self->length = length;
     self->time = 0;
-    self->start.x = start->x;
-    self->start.y = start->y;
-    self->start.z = start->z;
-    self->end.x = end->x;
-    self->end.y = end->y;
-    self->end.z = end->z;
+    jump_copy(&self->start, start);
+    jump_copy(&self->end, end);
     self->loop = loop;
     if (loop) self->looping = 1;
 }
