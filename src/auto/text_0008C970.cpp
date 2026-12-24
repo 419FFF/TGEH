@@ -18,6 +18,16 @@ struct TrailHead { char unk0[8]; TrailVec pos; char unk14[8]; TrailNode *node; }
   _func_00137A60(n->color); \
   _func_00137A90(u, v);
 
+static __forceinline void trail_vertex(TrailNode *n, float x, float y, float z, float u, float v)
+{
+  _func_00137A20();
+  _D_00332738 = x;
+  _D_0033273C = y;
+  _D_00332740 = z;
+  _func_00137A60(n->color);
+  _func_00137A90(u, v);
+}
+
 static __declspec(noinline) void _func_0008C970(void *self, TrailVec *side, float rate, float threshold, char mode)
 {
   TrailHead *head = (TrailHead *)self;
@@ -30,19 +40,19 @@ static __declspec(noinline) void _func_0008C970(void *self, TrailVec *side, floa
   TrailVec p;
   if (threshold > _D_001D27B8) {
     float d[3];
-    float dz = head->pos.z - n->pos.z;
+    volatile float dz = head->pos.z - n->pos.z;
     float dy = head->pos.y - n->pos.y;
     float dx = head->pos.x - n->pos.x;
+    *(int *)&d[2] = *(volatile int *)&dz;
     d[0] = dx;
     d[1] = dy;
-    d[2] = dz;
-    if (!(d[0] == _D_001D27B8 && d[1] == _D_001D27B8 && d[2] == _D_001D27B8))
+    if (!(_D_001D27B8 == d[0] && _D_001D27B8 == dy && _D_001D27B8 == dz))
       _func_0012EA60(d);
     t = 0.265625f;
     float x = d[0] * threshold + sx;
     float y = d[1] * threshold + sy;
     threshold = d[2] * threshold + sz;
-    rate *= _D_001D6F38;
+    rate *= 0.734375f;
     TRAIL_EMIT(x - s[0], y - s[1], threshold - s[2], 0.0f, 0.0f)
     TRAIL_EMIT(x - s[0], y - s[1], threshold - s[2], 0.0f, 0.0f)
     TRAIL_EMIT(x - s[0], y - s[1], threshold - s[2], 0.0f, 0.0f)
@@ -82,7 +92,7 @@ static __declspec(noinline) void _func_0008C970(void *self, TrailVec *side, floa
 }
 static __declspec(noinline) void _func_0008D130(int unaff_EBX)
 {
-  struct Vec { float x, y, z; static __forceinline void Copy(Vec *d, const Vec *s) { float y = s->y, z = s->z; *(int *)&d->x = *(const int *)&s->x; d->y = y; d->z = z; } };
+  struct Vec { float x, y, z; };
   struct Vec4 { float x, y, z, w; };
   struct Part { short unk0; short life; signed char type; char unk5[3]; Vec pos; char unk14[0xc]; struct Part *node; Part *next; };
   struct Emitter { short unk0; short count; float width; char unk8[0xc]; float threshold; char unk18[4]; Part *parts; unsigned char color; char unk21[3]; unsigned char mode; char unk25[3]; int *obj; };
@@ -109,27 +119,25 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
     if (life >= 2) {
       if (life > 0)
         inv = _D_001D27B0 / (float)life;
+      float width = self->width;
       Vec4 a, b;
       Vec v;
-      Vec::Copy((Vec *)&a, &p->pos);
-      float width = self->width;
-      if (next)
-        Vec::Copy((Vec *)&b, &next->pos);
-      else
-        Vec::Copy((Vec *)&b, &p->node->pos);
+      float z = p->pos.z, y = p->pos.y;
+      a.x = p->pos.x;
+      a.y = y;
+      a.z = z;
+      if (next) {
+        z = next->pos.z;
+        y = next->pos.y;
+        b.x = next->pos.x;
+      } else {
+        z = p->node->pos.z;
+        y = p->node->pos.y;
+        b.x = p->node->pos.x;
+      }
+      b.y = y;
+      b.z = z;
       switch (p->type) {
-      case 2:
-        v.x = 0.0f;
-        v.y = width;
-        v.z = 0.0f;
-        _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
-        break;
-      case 1:
-        v.x = width;
-        v.y = 0.0f;
-        v.z = 0.0f;
-        _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
-        break;
       case 0:
         a.w = 1.0f;
         b.w = 1.0f;
@@ -145,6 +153,18 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
         }
         func_0012F610(&v, D_002FE080);
         func_0012ECA0(&v, width);
+        _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
+        break;
+      case 1:
+        v.x = width;
+        v.y = 0.0f;
+        v.z = 0.0f;
+        _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
+        break;
+      case 2:
+        v.x = 0.0f;
+        v.y = width;
+        v.z = 0.0f;
         _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
         break;
       }
