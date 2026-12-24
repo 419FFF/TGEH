@@ -4,9 +4,6 @@
 /* A digit's face on a combination wheel: its transform, then the box the player has to be in. */
 struct WheelDigit { char matrix[0x48]; float center[3]; float size[3]; };
 
-static __forceinline bool heavier(float a, float b) { return a > b; }
-static __forceinline float greater(float a, float b) { return a > b ? a : b; }
-
 extern int D_00314240;
 extern int D_003142E4;
 extern char D_003142FC;
