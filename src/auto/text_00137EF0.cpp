@@ -57,6 +57,8 @@ struct LightMatrix
   Vec3f position;
 };
 
+static unsigned char D_00332AA8;
+
 void func_00137EF0(Light *light, LightMatrix *matrix, bool on);
 void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
 {
