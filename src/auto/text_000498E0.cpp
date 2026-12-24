@@ -304,70 +304,71 @@ struct Patrol {
     bool func_0004A2A0(int actor);
 };
 
-float __fastcall func_0004A210(int obj, float *out)
+static __declspec(noinline) float func_0004A210(int obj, float *out)
 {
-    struct V { float x, y, z; };
+    struct V { float x, y, z, w; };
+    struct V2 { float x, z; };
     void func_0004FDE0(V *);
-    float func_0012E8A0(void *, V *);
-    void func_0012ED00(V *, void *, float);
+    float func_0012E8A0(void *, V2 *);
+    void func_0012ED00(V2 *, void *, float);
     float func_0012E7B0(float *, void *);
-    V a, c;
+    V c;
+    V2 a;
     func_0004FDE0(&c);
     a.x = *(float *)(obj + 4) - c.x;
     a.z = *(float *)(obj + 0xc) - c.z;
     float d = func_0012E8A0((void *)(obj + 0x1c), &a);
     func_0012ED00(&a, (void *)(obj + 0x1c), d);
-    *(V *)out = a;
     out[0] = a.x + c.x;
-    out[2] = a.z + c.z;
+    out[1] = c.y;
+    out[2] = c.z;
     out[1] = *(float *)(obj + 0x6c);
+    out[2] = a.z + c.z;
     return func_0012E7B0(out, (void *)(obj + 0x68));
 }
 
-bool _func_0004A2A0(int a, int *s)
+bool Patrol::func_0004A2A0(int actor)
 {
     extern int g_player;
     extern char D_0000FFFF;
-    extern float D_001D27F4, D_001D27B0;
+    extern float D_001D27B0;
     bool func_00011D20(int);
-    longdouble func_00049E40(int, undefined4);
     void func_000A1D10(int, int, int, char *, float, float);
-    float *f = (float *)s;
     float pos[3];
     int *player = *(int **)(g_player + 0x110);
     if (func_00011D20(g_player))
         return false;
     if (*player == 5 && player[0xc4] <= 2) {
-        func_000A1D10(s[0x16], 1, 0, &D_0000FFFF, 24.0f, 0.1f);
-        *(char *)(s + 0x2a) = 0;
-        s[0x29] = 0;
-        s[0] = 4;
-        f[0x24] = 1000.0f;
-        f[0x27] = 40.0f;
+        func_000A1D10(animJump, 1, 0, &D_0000FFFF, 24.0f, 0.1f);
+        unkA8 = 0;
+        unkA4 = 0;
+        state = 4;
+        unk90[0] = 1000.0f;
+        unk9C = 40.0f;
         return true;
     }
-    func_0004A210((int)s, pos);
-    float t = func_00049E40((int)(s + 1), (undefined4)pos);
-    if (t < f[0x21]) {
-        t = f[0x21] - t;
-        if (t >= *(float *)(a + 0x30) / f[9]) {
-            f[0x28] = t / f[0x23] * f[9] * D_001D27F4;
-            if (f[0x28] > D_001D27B0)
-                f[0x28] = 1.0f;
-            f[0x28] = *(float *)s[0xd] * f[0x28];
-            func_000A1D10(s[0x15], 1, 0, &D_0000FFFF, 24.0f, 0.1f);
-            s[0] = 3;
+    func_0004A210((int)this, pos);
+    float d = func_00049E40((int)start, (undefined4)pos);
+    if (d < t) {
+        d = t - d;
+        if (d >= *(float *)(actor + 0x30) / length) {
+            curSpeed = length * (d / backRate) * 1.5f;
+            if (curSpeed > D_001D27B0)
+                curSpeed = 1.0f;
+            curSpeed = *speed * curSpeed;
+            func_000A1D10(animBack, 1, 0, &D_0000FFFF, 24.0f, 0.1f);
+            state = 3;
             return true;
         }
     } else {
-        t = t - f[0x21];
-        if (t >= *(float *)(a + 0x30) / f[9]) {
-            f[0x28] = t / f[0x22] * f[9] * D_001D27F4;
-            if (f[0x28] > D_001D27B0)
-                f[0x28] = 1.0f;
-            f[0x28] = *(float *)s[0xd] * f[0x28];
-            func_000A1D10(s[0x14], 1, 0, &D_0000FFFF, 24.0f, 0.1f);
-            s[0] = 2;
+        d = d - t;
+        if (d >= *(float *)(actor + 0x30) / length) {
+            curSpeed = length * (d / forwardRate) * 1.5f;
+            if (curSpeed > D_001D27B0)
+                curSpeed = 1.0f;
+            curSpeed = *speed * curSpeed;
+            func_000A1D10(animForward, 1, 0, &D_0000FFFF, 24.0f, 0.1f);
+            state = 2;
             return true;
         }
     }
