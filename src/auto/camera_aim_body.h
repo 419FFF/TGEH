@@ -269,6 +269,22 @@
         origin[0] = x;
         origin[1] = y;
     }
+#elif MOVE == 19
+    {
+        float x = basis[12] + basis[8] * D_001E4634;
+        float y = basis[13] + basis[9] * D_001E4634;
+        basis[14] += basis[10] * D_001E4634;
+        origin[0] = x;
+        origin[1] = y;
+        *(int *)&origin[2] = *(int *)&basis[14];
+    }
+#elif MOVE == 20
+    basis[12] += basis[8] * D_001E4634;
+    basis[13] += basis[9] * D_001E4634;
+    basis[14] += basis[10] * D_001E4634;
+    origin[0] = basis[12];
+    origin[1] = basis[13];
+    *(int *)&origin[2] = *(int *)&basis[14];
 #elif MOVE == 14
     AddScaled(&basis[12], &basis[8], D_001E4634);
     origin[0] = basis[12];
