@@ -284,13 +284,14 @@ void _func_00144DA4(char *buf, int digits, _STRFLT_ *pflt)
         _func_0013EB10(buf, start, strlen(start) + 1);
     }
 }
+extern char D_0000FFFF;
 void func_00144E23(unsigned int *pld, unsigned int *px)
 {
     unsigned short exp;
-    unsigned short sign;
+    unsigned int sign;
     unsigned int manhi, manlo;
     unsigned int msb = 0x80000000;
-    unsigned short ldexp = 0;
+    unsigned short ldexp;
 
     exp = (unsigned short)((*((unsigned short *)px + 3) >> 4) & 0x7ff);
     sign = *((unsigned short *)px + 3) & 0x8000;
@@ -320,9 +321,9 @@ void func_00144E23(unsigned int *pld, unsigned int *px)
         unsigned int hi = pld[1], lo = pld[0];
         pld[1] = (hi << 1) | (lo >> 31);
         pld[0] = lo + lo;
-        ldexp--;
+        (unsigned int &)ldexp += (unsigned int)&D_0000FFFF;
     }
-    *(unsigned short *)(pld + 2) = sign | ldexp;
+    *(unsigned short *)(pld + 2) = (unsigned short)(sign | ldexp);
 }
 
 int * _func_00144EDD(int param_1, int param_2, int *param_3, int param_4)
