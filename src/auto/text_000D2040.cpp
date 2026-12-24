@@ -252,7 +252,7 @@ void _func_000D2360(void)
             break;
         }
         func_0012F120(a);
-        func_0012FCF0(a, D_001E4A2C * D_001D2A10 + D_0031AA08);
+        func_0012FCF0(a, D_001D2A10 * D_001E4A2C + D_0031AA08);
         func_00110060(*(unsigned *)(D_00318D14 + 0x2c), c);
         a[12] = c[12];
         a[13] = c[13];
