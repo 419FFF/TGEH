@@ -36,6 +36,7 @@
     extern int *D_002EAF84, *D_002EAF88;
     extern int D_00308158, D_00307D0C, D_003080F8;
     extern float D_001E461C, D_002EE7CC;
+    extern unsigned int D_001E4618;
     extern JumpVec D_002EE848;
     extern char D_001D3FE4[], D_001D3FD8[], D_001D3FC4[], D_001D2B50[], D_001D3FAC[], D_001D3F94[], D_001D3F60[], D_001D3F54[];
     extern char D_001D3F40[], D_001D3F70[], D_001D3F7C[], D_002EDDE8[];
