@@ -32,6 +32,14 @@ static __forceinline void setV_00131060(V3_00131060 &out, const V3_00131060 &a)
   out.y = a.y;
   out.z = a.z;
 }
+static __forceinline V3_00131060 crossR_00131060(const V3_00131060 &a, const V3_00131060 &b)
+{
+  V3_00131060 r;
+  r.x = a.y * b.z - a.z * b.y;
+  r.y = a.z * b.x - a.x * b.z;
+  r.z = a.x * b.y - a.y * b.x;
+  return r;
+}
 struct Vec_00131060 {
   float x, y, z;
   __forceinline void Cross(const Vec_00131060 &a, const Vec_00131060 &b)
@@ -86,28 +94,26 @@ void func_00131060(float *p1, float *p2, float *out)
 {
     int func_00130DD0(float *, float *, float *, float);
     float ang, dot;
-    V3_00131060 d;
-    float c[3];
-    V3_00131060 b;
-    float a[3];
-    setV_00131060(b, *(V3_00131060 *)p2);
+    float d[3], c[3];
+    float b[3], a[3];
+    ((int *)b)[0] = ((int *)p2)[0]; ((int *)b)[1] = ((int *)p2)[1]; ((int *)b)[2] = ((int *)p2)[2];
     ((int *)a)[0] = ((int *)p1)[0]; ((int *)a)[1] = ((int *)p1)[1]; ((int *)a)[2] = ((int *)p1)[2];
-    func_0012EA60(&b.x);
+    func_0012EA60(b);
     func_0012EA60(a);
-    cross_00131060(c, a, &b.x);
+    cross_00131060(c, a, b);
     if (c[0] == 0.0f && c[1] == 0.0f && c[2] == 0.0f) {
         out[0] = 0; out[1] = 0; out[2] = 0; out[3] = 0;
         return;
     }
     func_0012EA60(c);
-    dot = b.x * a[0] + b.y * a[1] + b.z * a[2];
+    dot = b[0] * a[0] + b[1] * a[1] + b[2] * a[2];
     if (func_00131210(dot) > 1.0f) {
         out[0] = 0; out[1] = 0; out[2] = 0; out[3] = 0;
         return;
     }
     ang = func_00131260(dot);
-    func_00130DD0(&d.x, &b.x, c, ang);
-    if (dotV_00131060(*(V3_00131060 *)a, d) < 0.9995f)
+    func_00130DD0(d, b, c, ang);
+    if (dot_00131060(d, a) < 0.9995f)
         ang = -ang;
     out[0] = c[0]; out[1] = c[1]; out[2] = c[2]; out[3] = ang;
 }
