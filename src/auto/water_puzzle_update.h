@@ -297,6 +297,10 @@
           LIGHT(D_0031FCF2, D_0031FD80, 1);
           LIGHT(D_0031FCF6, D_0031FD90, 0);
           LIGHT(D_0031FCF7, D_0031FD94, 1);
+#if K & 16777216
+          int d4, d5;
+          char on;
+#endif
           func_000DEC50(1, 1, 4, 10);
           func_000DEC50(2, 5, 2, 11);
           func_000DEC50(3, 6, 9, 0);
