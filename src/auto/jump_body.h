@@ -129,7 +129,11 @@
             jump->state = 7;
         goto bump;
     case 5: {
+#if K & 128
+        JumpVec start, end;
+#else
         JumpVec end, start;
+#endif
         if (jump->lastState != 8)
             func_000854E0(object, 1);
         D_002EEAA1 = 0;
