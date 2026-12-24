@@ -106,7 +106,7 @@ void func_00076760(void) {
     for (i = 0; i < 8; i++) {
         if (D_002FA380[D_002FA544][i].name && *D_002FA380[D_002FA544][i].name == '-')
             break;
-        t = (1.0f - x) * D_002FA3D8[i].b + x * D_002FA3D8[i].a;
+        float t = (1.0f - x) * D_002FA3D8[i].b + x * D_002FA3D8[i].a;
         D_002FA3D8[i].t = t;
         if (D_002FA380[D_002FA544][i].name)
             func_000737F0(D_002FA380[D_002FA544][i].name, t, D_002FA3D8[i].unkC, i == D_002FA574);
