@@ -26,8 +26,9 @@
   for (i = 13; i; --i, ++pipes) {
     int pipe = *pipes;
 #else
-  for (i = 0; i < 13; i++) {
-    int pipe = g_waterPipes[i];
+  unsigned int n;
+  for (n = 0; n < 13; n++) {
+    int pipe = g_waterPipes[n];
 #endif
     int voice = func_0011BDD0(*(int *)(pipe + 0xe0), 0);
     if (voice) {
