@@ -569,20 +569,19 @@
             switch (moving) {
             case 1:
                 clip = PROPERTY(D_001D4C6C);
-                func_000A23B0(object->anim, clip->speed);
                 break;
             case 2:
                 clip = PROPERTY(D_001D2DC0);
-                func_000A23B0(object->anim, clip->speed);
                 break;
             case 3:
                 clip = PROPERTY(D_001D4C84);
-                func_000A23B0(object->anim, clip->speed);
                 break;
             default:
                 moving = -1;
                 break;
             }
+            if (moving != -1)
+                func_000A23B0(object->anim, clip->speed);
             float phase = 0.0f;
             if (clip->start != clip->end) {
 #if K & 2
