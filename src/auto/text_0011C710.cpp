@@ -25,7 +25,6 @@ char func_0011C7E0(int param_1)
 {
   extern unsigned int D_003280B8;
   extern float D_003280D0[];
-  extern float D_001D27B8;
   void func_0011C5F0(int);
   void func_0011C710(int, int, int);
   void func_0011C590(int);
@@ -39,15 +38,15 @@ char func_0011C7E0(int param_1)
   }
   next = param_1 + 1;
   n = next % D_003280B8;
-  if ((long double)D_003280D0[prev] > D_001D27B8) {
-    if ((long double)D_003280D0[n] > D_001D27B8) {
+  if (D_003280D0[prev] > 0.0f) {
+    if (D_003280D0[n] > 0.0f) {
       func_0011C5F0(param_1);
       return 1;
     }
     func_0011C710(param_1, param_1, n);
     return 0;
   }
-  if ((long double)D_003280D0[n] > D_001D27B8) {
+  if (D_003280D0[n] > 0.0f) {
     func_0011C710(param_1, param_1, prev);
     return 0;
   }
