@@ -50,7 +50,6 @@ void _func_00027E00(void* arg)
 {
     struct Vec3 { float x, y, z; };
     struct Vec4 { float x, y, z, w; };
-    struct Vec2 { float x, y; Vec2() { x = 0.0f; y = 0.0f; } };
     extern char *g_player; extern float _D_001E461C, _D_00307DB4;
     extern float *_D_002ED388; extern int _D_001D37EC; extern Slot _D_002ED358[7];
     extern float *_D_002ED37C[]; extern char *_D_00324AFC; extern int _D_00325164; extern int _D_00313B54; extern float _D_002ED3E0[];
@@ -64,7 +63,7 @@ void _func_00027E00(void* arg)
     float vec3_length(void*); void _func_0011C3E0(void*); char *_func_000F8F40(void*); void _func_0011C3B0(void*, void*, void*);
     char *p = (char*)arg;
     char *obj;
-    unsigned int i; int x;
+    unsigned int i; int x; Vec4 pos, v1, v2; float o[2]; char *b, *a, *b2;
     if (*(int*)(p + 0x114) == (int)&_D_0000FFFF) _func_00027A70(p);
     obj = *(char**)(p + 0x2c);
     if (*(unsigned char*)(obj + 0x22) == _D_003268B0) {
@@ -80,7 +79,7 @@ void _func_00027E00(void* arg)
     }
     switch (*(int*)(p + 0x114)) {
     case 0: {
-        float r, f; char *a; char *b; Vec4 v; Vec4 w;
+        float r, f; Vec4 w; Vec4 v;
         if (*(unsigned char*)(*(char**)(p + 0x2c) + 0x20) & 1) return;
         if (*(int*)(p + 0x118) == 21) return;
         if (_D_0031151C <= 0) {
@@ -101,8 +100,8 @@ void _func_00027E00(void* arg)
                 x = *(int*)(p + 0x118);
                 if (x == 3) {
                     *_D_002ED388 += 1.0f;
-                    int state = **(int**)(g_player + 0x110);
-                    if (state != 0x11 && state != 0x13) _func_00027CE0(p);
+                    int *state = *(int**)(g_player + 0x110);
+                    if (*state != 0x11 && *state != 0x13) _func_00027CE0(p);
                     char *e = _func_000F9C00(g_player, &_D_001D37EC);
                     *(char**)(e + 0x20) = e + 0x5c;
                     *(char**)(e + 0x1c) = p;
@@ -154,9 +153,9 @@ void _func_00027E00(void* arg)
         if (p[0x13] != 0x34) return;
         if (!(_D_00307DB4 > *(float*)(p + 0x138))) return;
         if (*(char**)(p + 0x15c) == 0) {
-            Slot *s; int n = 0;
-            for (s = _D_002ED358; s != _D_002ED358 + 7; s++, n++) {
-                if (!s->used) {
+            int n;
+            for (n = 0; n != 7; n++) {
+                if (!_D_002ED358[n].used) {
                     *(Slot**)(p + 0x15c) = &_D_002ED358[n];
                     _D_002ED358[n].used = 1;
                     break;
@@ -166,9 +165,9 @@ void _func_00027E00(void* arg)
             return;
         }
         if (*(float*)(p + 0x138) + 1.0f < _D_00307DB4) {
-            Slot *s;
-            for (s = _D_002ED358; s != _D_002ED358 + 7; s++)
-                if (*(Slot**)(p + 0x15c) == s) s->used = 0;
+            int n;
+            for (n = 0; n != 7; n++)
+                if (*(Slot**)(p + 0x15c) == &_D_002ED358[n]) _D_002ED358[n].used = 0;
             *(int*)(p + 0x15c) = 0;
             *(int*)(p + 0x114) = 6;
             _func_0009D3E0(p);
@@ -265,9 +264,8 @@ void _func_00027E00(void* arg)
         int keep = 1;
         __declspec(align(16)) float m[16];
         _func_00110060(*(void**)(p + 0x2c), m);
-        Vec4 pos;
         *(Vec3*)&pos = *(Vec3*)&m[12];
-        float o[2] = { 0.0f, 0.0f };
+        memset(o, 0, sizeof(o));
         o[0] = -5.0f; o[1] = 30.0f;
         _func_0005C520(p + 0x140, o, &m[12], 0, 0, 0);
         if (_func_0012E7B0(&pos, &m[12]) <= 5.0f) keep = 0;
@@ -283,7 +281,7 @@ done8:
         return;
     }
     case 9: {
-        char *a; float d; Vec4 w; Vec4 v; char *b;
+        char *a; float d; Vec4 v; Vec4 w;
         v.x = *(float*)(g_player + 0xe8);
         v.y = *(float*)(g_player + 0xec);
         v.z = *(float*)(g_player + 0xf0);
@@ -291,8 +289,8 @@ done8:
         _func_0012F7A0(&v, a);
         obj = *(char**)(p + 0x2c);
         w.x = *(float*)(obj + 0); w.y = *(float*)(obj + 4); w.z = *(float*)(obj + 8);
-        _func_001100A0(obj, &b);
-        _func_0012F7A0(&w, b);
+        _func_001100A0(obj, &b2);
+        _func_0012F7A0(&w, b2);
         d = _func_0012E7B0(&v, &w);
         if (vec3_length(g_player + 0xf4) + *(float*)(*(char**)(p + 0x2c) + 0xd8) < d) {
             _func_0011C3E0(p);
