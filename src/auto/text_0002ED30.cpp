@@ -491,6 +491,39 @@ extern unsigned char D_001D3E04;
 extern unsigned char D_00307CF8;
 
 extern "C" void* __cdecl memset(void*,int,unsigned);
+struct Data2FAB0 {
+    int state; char pad4[0x94];
+    float v98, v9c, va0; char pada4[0xc];
+    float vb0, vb4, vb8; char padbc[0x60];
+    float v11c, v120, v124, v128, v12c, v130; char pad134[0x6c];
+    char b1a0, b1a1, b1a2, b1a3, b1a4, b1a5, b1a6, b1a7, b1a8, b1a9, b1aa, b1ab, b1ac; char pad1ad[7];
+    int h1b4; int v1b8; int v1bc; int v1c0; int v1c4; char pad1c8[0x14];
+    float v1dc; float v1e0; int pad1e4; int v1e8; char pad1ec[0x24]; int h210;
+};
+__forceinline void ResetData2FAB0(Data2FAB0 *data)
+{
+    data->state = 2;
+    data->v98 = 0.0f;
+    data->v9c = 0.0f;
+    data->va0 = 0.0f;
+    data->vb0 = 0.0f;
+    data->vb4 = 0.0f;
+    data->vb8 = 0.0f;
+    data->b1a0 = 0;
+    data->b1a1 = 0;
+    data->v11c = 0.0f;
+    data->v120 = 1000000.0f;
+    data->v124 = 0.0f;
+    data->v128 = 0.0f;
+    data->v12c = 0.0f;
+    data->v130 = 0.0f;
+    data->v1dc = -1.0f;
+    data->v1b8 = -1;
+    data->b1a2 = 0;
+    data->b1a5 = 0;
+    data->v1e0 = -1.0f;
+}
+
 void func_0002FAB0(char *obj) {
  extern char D_002EEAAC;
  extern char D_002EEAA2;
