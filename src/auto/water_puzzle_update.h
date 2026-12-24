@@ -103,7 +103,28 @@
   extern int D_00308158;
   extern char D_001DBA9C[];
   extern const float D_001DBAB0, D_001DB888, D_001DB884, D_001DB3CC, D_001D7B70, D_001D27B0, D_001D27FC;
+#if K & 1048576
+  int func_0011BDD0(int, float);
+#else
   int func_0011BDD0(int, int);
+#endif
+#if K & 4194304
+#undef LIGHT
+#define LIGHT(f, m, o) \
+  do { \
+    f = (o); \
+    if (o) func_00110330(m, 1); else func_00110330(m, 0.0f); \
+  } while (0)
+  void func_00110330(int, float);
+#endif
+#if K & 2097152
+  void func_001105E0(int, float *, float);
+#endif
+#if K & 8388608
+  typedef float Zero;
+#else
+  typedef int Zero;
+#endif
   void func_0012F120(float *);
   void func_0012FE20(float *, float, float, float);
   void func_0012E650(float *, int);
