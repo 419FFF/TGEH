@@ -695,8 +695,10 @@ void _func_00040990(WalkObject *object, WalkState *self)
                 break;
             }
             float phase = 0.0f;
-            if (clip->start != clip->end)
-                phase = (func_000A2310(object->anim) - clip->start) / (clip->end - clip->start);
+            if (clip->start != clip->end) {
+                float frame = func_000A2310(object->anim);
+                phase = (frame - clip->start) / (clip->end - clip->start);
+            }
             if ((moving == 1 || moving == 2 || moving == 3) &&
                 (phase < self->stepPhase || (self->stepPhase < 0.5f && phase > 0.5f)))
                 func_0006FE60();
