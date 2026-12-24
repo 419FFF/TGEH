@@ -4,6 +4,12 @@
 
 void _func_00086B10(void){extern int D_002FDDC0,D_002FDDBC,D_002FDDB8;int _func_000860F0(...);int _func_000863E0(...);int _func_00110370(...);int _func_00096E30(...);int local[7];D_002FDDBC=0;if(!D_002FDDC0){local[4]=0;local[3]=(int)_func_000860F0;local[1]=(int)_func_000863E0;local[2]=0;D_002FDDB8=_func_00110370(local);_func_00096E30(0);}D_002FDDC0++;}
 
+static __forceinline void load_00086B70(int *slot, void *name)
+{
+  int func_0011BF40(...);
+  *slot = func_0011BF40(name, 0);
+}
+
 void _func_00086B70(int param_1){
  int func_00096230(...); int func_00116A90(...); int func_00096E40(...); int func_000861A0(...); int object_get_property(...); int func_000688D0(...); int func_00131990(...); int func_0011BF40(...); int func_0011BDD0(...);
  extern int D_002FDDBC,D_002FDDD8,D_002FDDDC; extern undefined D_001D6BFC,D_001D29C7,D_001D6BC4,D_001D6BDC;
