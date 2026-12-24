@@ -36,7 +36,7 @@ void func_000E5AC0(void)
     case 2:
         *(int *)(iVar4 + 0x40) = 3;
     case 3:
-        fVar6 = *(float *)(iVar4 + 0xb80) - D_001E461C * D_001D27FC;
+        fVar6 = *(float *)(iVar4 + 0xb80) - D_001D27FC * D_001E461C;
         *(float *)(iVar4 + 0xb80) = fVar6;
         if (fVar6 < D_001D27B8) {
             *(int *)(iVar4 + 0xb80) = 0;
@@ -51,7 +51,7 @@ void func_000E5AC0(void)
         goto L_end;
     }
     if (*(float *)(iVar4 + 0xb80) < *(float *)(iVar4 + 0xb7c))
-        *(float *)(iVar4 + 0xb80) = D_001E461C * D_001D5420 + *(float *)(iVar4 + 0xb80);
+        *(float *)(iVar4 + 0xb80) = D_001D5420 * D_001E461C + *(float *)(iVar4 + 0xb80);
     p = *(char **)(iVar4 + 0xba4) + 0x150;
     if (p[0x25] != 0) {
         p[0x24] = 0;
