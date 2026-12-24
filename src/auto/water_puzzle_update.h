@@ -1,4 +1,11 @@
 /* The body of func_000DF450 while it is worked on (K picks variants to measure). */
+#if K & 128
+#define LOAD5 d5 = D_0031FD14; on = D_0031FCEE
+#define FLAG5 on
+#else
+#define LOAD5 d5 = D_0031FD14
+#define FLAG5 (on = D_0031FCEE)
+#endif
 #if K & 4
 #undef FADE_DOOR
 #define FADE_DOOR(d, sb, lb, sc, lc, f) fade_door(d, sb, lb, sc, lc, f)
