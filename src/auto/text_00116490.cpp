@@ -268,101 +268,99 @@ HNode *_func_00116960(HHeap *h, unsigned int size, unsigned int align, HNode *ou
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
+static __forceinline HNode *HNewNode(HHeap *h)
+{
+    HNode *p = h->freeList;
+    h->freeList = p->next;
+    memset(p, 0, sizeof(HNode));
+    h->freeCount--;
+    return p;
+}
+static __forceinline HNode *HTake(HHeap *h, unsigned int size, unsigned int align, HNode *out, unsigned int low)
+{
+    HNode *found;
+    if (low > 0) {
+        found = _func_00116960(h, size, align, out);
+        if (!found)
+            found = func_00116830(h, size, align, out);
+    } else {
+        found = func_00116830(h, size, align, out);
+        if (!found)
+            found = _func_00116960(h, size, align, out);
+    }
+    return found;
+}
 unsigned int *func_00116A90(unsigned int param_1, unsigned int param_2, char param_3)
 {
-  int func_00116640(...);
-  int func_00116960(...);
-  extern int D_00326880, D_00326814;
+  struct Tls { char unk0[0x80]; unsigned int low; int top; HHeap *stack[1]; };
+  void _func_00116640(int);
+  extern int D_00326880;
   extern unsigned char D_0032687C;
   extern void (*D_00326888)(void);
-  int func_00116740(...);
-  int func_0013EB10(...);
-  int func_0013B1E0(...);
-  int func_0013AF50(...);
-  int func_0013AF70(...);
-  int func_00116830(...);
-  unsigned int *puVar1;
-  unsigned int *puVar4;
-  unsigned int uVar5, uVar6;
-  int iVar3, iVar7;
+  void func_0013EB10(...);
+  Tls *func_0013B1E0(...);
+  void func_0013AF50(int);
+  void func_0013AF70(int);
+  Tls *tls = func_0013B1E0();
+  HHeap *h = tls->top >= 0 && tls->low <= 0 ? tls->stack[tls->top] : (HHeap *)D_00326880;
+  unsigned int a, total;
+  HNode *node, *found;
+  char *ptr;
 
-  iVar3 = func_0013B1E0();
-  if (*(int *)(iVar3 + 0x84) >= 0 && *(int *)(iVar3 + 0x80) == 0)
-    iVar7 = *(int *)(iVar3 + 0x88 + *(int *)(iVar3 + 0x84) * 4);
-  else
-    iVar7 = D_00326880;
-  if (*(unsigned int *)(iVar7 + 0xdc) < 0x14)
-    func_00116640(iVar7);
+  if ((unsigned int)h->freeCount < 20)
+    _func_00116640((int)h);
   func_0013AF50(D_00326814);
-  uVar5 = *(unsigned int *)(iVar7 + 4);
-  uVar6 = uVar5;
-  if (uVar6 < param_2)
-    uVar6 = param_2;
-  uVar6 = (uVar6 + 3 + param_1) & ~(uVar6 - 1);
-  if (param_2 < uVar5)
-    param_2 = uVar5;
-  puVar1 = *(unsigned int **)(iVar7 + 0xb4);
-  *(unsigned int *)(iVar7 + 0xb4) = *puVar1;
-  *puVar1 = 0;
-  puVar1[1] = 0;
-  puVar1[2] = 0;
-  puVar1[3] = 0;
-  puVar1[4] = 0;
-  *(int *)(iVar7 + 0xdc) = *(int *)(iVar7 + 0xdc) - 1;
-  *(unsigned char *)((int)puVar1 + 0x12) = D_0032687C;
-  puVar1[3] = uVar6;
-  *(short *)(puVar1 + 4) = (short)uVar6 - (short)param_1;
-  *(unsigned char *)((int)puVar1 + 0x13) = *(unsigned char *)(iVar7 + 0xe8);
-  if (*(int *)(iVar3 + 0x80) == 0) {
-    puVar4 = (unsigned int *)func_00116830(iVar7, uVar6, param_2, puVar1);
-    if (puVar4 == 0) {
-      puVar4 = (unsigned int *)func_00116960(iVar7, uVar6, param_2, puVar1);
-      goto L_chk;
-    }
+  a = *(unsigned int *)((char *)h + 4);
+  if (a < param_2)
+    a = param_2;
+  total = (param_1 + a + 3) & ~(a - 1);
+  if (param_2 < *(unsigned int *)((char *)h + 4))
+    param_2 = *(unsigned int *)((char *)h + 4);
+  node = h->freeList;
+  h->freeList = node->next;
+  memset(node, 0, sizeof(HNode));
+  h->freeCount--;
+  node->size = total;
+  *(unsigned short *)&node->unk10 = total - param_1;
+  *((unsigned char *)node + 0x12) = D_0032687C;
+  *((unsigned char *)node + 0x13) = *((unsigned char *)h + 0xe8);
+  if (tls->low > 0) {
+    found = _func_00116960(h, total, param_2, node);
+    if (!found)
+      found = func_00116830(h, total, param_2, node);
   } else {
-    puVar4 = (unsigned int *)func_00116960(iVar7, uVar6, param_2, puVar1);
-    if (puVar4 == 0) {
-      puVar4 = (unsigned int *)func_00116830(iVar7, uVar6, param_2, puVar1);
-L_chk:
-      if (puVar4 == 0) {
-        func_0013AF70(D_00326814);
-        if (D_00326888 != 0)
-          D_00326888();
-        return 0;
-      }
-    }
+    found = func_00116830(h, total, param_2, node);
+    if (!found)
+      found = _func_00116960(h, total, param_2, node);
   }
-  if (puVar4[3] == 0) {
-    func_00116740(iVar7, puVar4);
-    *puVar4 = *(unsigned int *)(iVar7 + 0xb4);
-    *(unsigned int **)(iVar7 + 0xb4) = puVar4;
-    puVar4[2] = 0;
-    puVar4[3] = 0;
-    *(int *)(iVar7 + 0xdc) = *(int *)(iVar7 + 0xdc) + 1;
+  if (!found) {
+    func_0013AF70(D_00326814);
+    if (D_00326888)
+      D_00326888();
+    return 0;
   }
-  puVar4 = (unsigned int *)(puVar1[2] + *(int *)(iVar7 + 0x10));
-  if (*(int *)(iVar7 + 0xe0) != 0)
-    func_0013EB10(puVar4 + 1, *(int *)(iVar7 + 0xe0), *(unsigned int *)(iVar7 + 0xe4));
-  if (param_3 != 0) {
-    if (*(int *)(iVar7 + 0xe0) == 0) {
-      memset(puVar4 + 1, 0, param_1);
-    } else {
-      uVar5 = *(unsigned int *)(iVar7 + 0xe4);
-      if (param_1 > uVar5)
-        memset((char *)puVar4 + uVar5 + 4, 0, param_1 - uVar5);
-    }
+  if (found->size == 0) {
+    _func_00116740((int *)h, (int *)found);
+    HFree(h, found);
   }
-  *puVar4 = (unsigned int)puVar1;
-  uVar5 = *(int *)(iVar7 + 0xcc) + 1;
-  uVar6 = *(int *)(iVar7 + 0xc8) + uVar6;
-  *(unsigned int *)(iVar7 + 0xcc) = uVar5;
-  *(unsigned int *)(iVar7 + 0xc8) = uVar6;
-  if (*(unsigned int *)(iVar7 + 0xd4) < uVar5)
-    *(unsigned int *)(iVar7 + 0xd4) = uVar5;
-  if (*(unsigned int *)(iVar7 + 0xd0) < uVar6)
-    *(unsigned int *)(iVar7 + 0xd0) = uVar6;
+  ptr = (char *)(node->addr + *(unsigned int *)((char *)h + 0x10));
+  if (*(void **)((char *)h + 0xe0))
+    func_0013EB10(ptr + 4, *(void **)((char *)h + 0xe0), *(unsigned int *)((char *)h + 0xe4));
+  if (param_3) {
+    if (!*(void **)((char *)h + 0xe0))
+      memset(ptr + 4, 0, param_1);
+    else if (*(unsigned int *)((char *)h + 0xe4) < param_1)
+      memset(ptr + 4 + *(unsigned int *)((char *)h + 0xe4), 0, param_1 - *(unsigned int *)((char *)h + 0xe4));
+  }
+  *(HNode **)ptr = node;
+  h->count++;
+  h->used += total;
+  if (*(unsigned int *)((char *)h + 0xd4) < (unsigned int)h->count)
+    *(unsigned int *)((char *)h + 0xd4) = h->count;
+  if (*(unsigned int *)((char *)h + 0xd0) < h->used)
+    *(unsigned int *)((char *)h + 0xd0) = h->used;
   func_0013AF70(D_00326814);
-  return puVar4 + 1;
+  return (unsigned int *)(ptr + 4);
 }
 void _func_00116CC0(HHeap *h, HNode *n)
 {
