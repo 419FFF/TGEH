@@ -144,7 +144,7 @@
           omtx[13] = opt[1];
           omtx[14] = opt[2];
           func_0012F250(mtx, omtx, inv);
-          if (!func_00112250(&move.box, mtx, opos)) {
+          if (!func_00112250(&box, mtx, opos)) {
             *e = list->e[list->count - 1];
             list->count--;
             i--;
