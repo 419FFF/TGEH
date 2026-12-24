@@ -14,9 +14,16 @@ extern "C" void __wbinvd(void);
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
 
+/* colour channel 0..1 to 0..255 */
+static __forceinline int ColorChannel(float f)
+{
+    volatile int i = (int)(f * 255.0f);
+    return i;
+}
+
 unsigned int func_00137870(float r, float g, float b, float a)
 {
-    int argb[4];
+    volatile int argb[4];
     argb[1] = (int)(a * 255.0f);
     argb[0] = (int)(r * 255.0f);
     argb[2] = (int)(g * 255.0f);
