@@ -126,7 +126,6 @@ static __forceinline void func_0001BFD0_update(char *o)
   char func_00011D20(char *);
   char *s = *(char **)(o + 0x110);
   float v[4];
-  __declspec(align(16)) float m[16];
   float *p;
   char *b;
   int r;
