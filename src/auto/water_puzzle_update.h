@@ -130,7 +130,9 @@
   void func_0012E650(float *, int);
   void func_0012F2E0(float *, float *);
   void func_0012E590(float *, int);
+#if !(K & 2097152)
   void func_001105E0(int, float *, int);
+#endif
   void func_000F9C00(int, char *);
   void func_00116130(int, float);
 #if K & 1
