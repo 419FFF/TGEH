@@ -133,6 +133,156 @@ void _func_000D2040(void)
   }
 }
 
+extern "C" void __cdecl _func_000D2360_unused(void);
+void _func_000D2360(void)
+{
+    extern unsigned D_00307DF8, D_00307D08;
+    extern float D_0031AC58, D_001E461C, D_001D27B8, D_00317260, D_0031AC6C, D_00317274, D_0031AA08;
+    extern float D_00318D00, D_0031857C, D_0031A9DC, D_001E4A2C, D_001D2A10;
+    extern int D_00318D18, D_001E4A3C, D_0031A950, D_00313AF4;
+    extern bool D_0031A9E6;
+    extern char D_001DAB88;
+    void func_0009D3E0(unsigned);
+    void func_00110330(unsigned, int);
+    void func_000CC8A0(void);
+    void func_000CCB40(void);
+    void func_000CB2F0(void);
+    void func_000CBEB0(void);
+    void func_000D2040(void);
+    void func_000D1AF0(void);
+    void func_000D13B0(void);
+    void func_000D1220(void);
+    void func_00110060(unsigned, float *);
+    void func_0012F120(float *);
+    void func_0012FCF0(float *, float);
+    void func_001105E0(unsigned, float *, int);
+    int func_001031C0(unsigned, char *);
+    void func_00103990(int, int);
+    void func_000B6600(int);
+    float c[16], b[16];
+    __declspec(align(16)) float a[16];
+
+    func_0009D3E0(D_00307DF8);
+    func_00110330(*(unsigned *)(D_00307DF8 + 0x2c), 0);
+    D_0031AC58 -= D_001E461C;
+    if (D_0031AC58 < D_001D27B8)
+        D_0031AC58 = 0.0f;
+    if (D_0031A9F6) {
+        *(float *)&D_0031A9E8 -= D_001E461C;
+        if (*(float *)&D_0031A9E8 < D_001D27B8) {
+            D_0031A9E6 = true;
+            *(float *)&D_0031A9E8 = 0.0f;
+            D_0031A9F6 = false;
+            D_0031A9E4 = true;
+            func_000B6600(7);
+        }
+    } else {
+        if (D_0031A955)
+            func_000CC8A0();
+        func_000CCB40();
+        func_000CB2F0();
+        switch (D_00318D18) {
+        case 2:
+            D_0031A954 = false;
+            func_00110060(*(unsigned *)(D_00318D10 + 0x2c), b);
+            if (D_00317260 > D_0031AC6C) {
+                D_00317260 -= D_0031AC6C;
+                D_0031AA08 += D_00317274 * D_0031AC6C;
+            } else {
+                D_00317260 = 0.0f;
+                D_00318D00 = 0.0f;
+                D_0031857C = 0.0f;
+                D_00318D18 = 1;
+                D_0031A950 = (((int)D_00317274 + D_0031A950 - 1) & 3) + 1;
+                switch (D_0031A950) {
+                case 1:
+                    D_0031A950 = 1;
+                    D_0031AA08 = 0.0f;
+                    break;
+                case 2:
+                    D_0031A950 = 2;
+                    D_0031AA08 = 1.5707964f;
+                    break;
+                case 3:
+                    D_0031A950 = 3;
+                    D_0031AA08 = 3.1415927f;
+                    break;
+                case 4:
+                    D_0031A950 = 4;
+                    D_0031A9DC = 0.0f;
+                    D_0031AA08 = 4.712389f;
+                    break;
+                }
+                D_0031AC58 = 1.0f;
+            }
+            break;
+        case 0:
+        case 1:
+            if (D_0031A954 || D_001E4A3C)
+                func_000CBEB0();
+            switch (D_0031A950) {
+            case 1:
+                if (!D_001E4A3C) {
+                    D_0031A9F4 = true;
+                    func_000D2040();
+                }
+                break;
+            case 2:
+                if (!D_001E4A3C) {
+                    D_0031A9F4 = true;
+                    func_000D1AF0();
+                }
+                break;
+            case 3:
+                if (!D_001E4A3C)
+                    func_000D13B0();
+                break;
+            case 4:
+                if (!D_001E4A3C) {
+                    D_0031A9F4 = true;
+                    D_0031A9F5 = true;
+                    func_000D1220();
+                }
+                break;
+            case 0:
+                D_0031A9F4 = true;
+                D_0031A954 = true;
+                break;
+            }
+            break;
+        }
+        func_0012F120(a);
+        func_0012FCF0(a, D_001E4A2C * D_001D2A10 + D_0031AA08);
+        func_00110060(*(unsigned *)(D_00318D14 + 0x2c), c);
+        a[12] = c[12];
+        a[13] = c[13];
+        a[14] = c[14];
+        func_001105E0(*(unsigned *)(D_00318D10 + 0x2c), a, 1);
+        if (D_0031A954) {
+            int n = 0;
+            if (D_00318D1C)
+                n = 1;
+            if (D_00318E30)
+                n++;
+            if (D_0031A9B4)
+                n++;
+            if (D_0031A9E0)
+                n++;
+            D_0031A9F6 = false;
+            if (n == 4) {
+                D_0031A9F6 = true;
+                func_00103990(func_001031C0(D_00318D14, &D_001DAB88), 0);
+            }
+            if (*(float *)(*(int *)(D_00307D08 + 0x10) + D_00313AF4 * 0x18) > D_001D27B8) {
+                D_0031A9E6 = n > 0;
+                if (n == 4)
+                    D_0031A9E4 = true;
+                func_000B6600(7);
+            }
+        }
+    }
+}
+
 void func_000D2750(void)
 {
     extern unsigned D_00308158, g_player;
