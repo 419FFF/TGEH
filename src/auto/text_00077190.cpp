@@ -105,9 +105,9 @@ void _func_00077190(void)
         D_00313A7A = D_0031151B;
         SET(c, b2, 10, 0);
         SET(d, b3, 7, 0);
-        func_00100BC0(D_00313A78 * 0.1f);
-        func_00104050(D_00313A78 * 0.1f);
-        func_00100BE0(D_00313A7A * 0.1f);
+        func_00100BC0((float)((double)D_00313A78 * 0.1f));
+        func_00104050((float)((double)D_00313A78 * 0.1f));
+        func_00100BE0((float)((double)D_00313A7A * 0.1f));
         func_00136F90(D_00311515, D_00311516);
     }
     SET(e, b1, 2, 0);
