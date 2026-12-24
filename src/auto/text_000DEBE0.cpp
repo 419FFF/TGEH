@@ -258,6 +258,7 @@ static __forceinline void turn_from(int door)
   }
 }
 
+#define turn_from func_000DED00
 #define SHOW(n, on) \
   g_waterMeshVisible[n] = (on); \
   func_00110330(g_waterMeshes[n], (on))
