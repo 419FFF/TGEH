@@ -143,6 +143,10 @@ extern "C" void D_00010000(void);
 extern "C" void D_0000FFFF(void);
 static __forceinline __int64 AddChar_0014731A(__int64 h, unsigned short c) { h += c; return h; }
 static __forceinline __int64 AddCharR_0014731A(__int64 h, unsigned short c) { return c + h; }
+static __forceinline __int64 Mod_0014731A(__int64 h)
+{
+ return func_00148B50(h,0xFFFFFFC5,(unsigned int)D_0000FFFF);
+}
 static __forceinline __int64 HashStep_0014731A(__int64 h, unsigned short c)
 {
  h += c;
