@@ -1,0 +1,158 @@
+/* 13 functions from 0x0008C970 to 0x0008D866, found by Ghidra. */
+#include "common.h"
+struct S_002FE120 { int active; float t; float limit; float k0; float k1; char pad[0x40c]; struct { unsigned char pad; unsigned char c; unsigned short age; } p[100]; char pad2[0x50]; };
+#include "ghidra.h"
+
+extern float _D_001D27B0, _D_00329234, _D_001D27B8, _D_001D6F38;
+extern float _D_00332738, _D_0033273C, _D_00332740;
+float _func_0012EA60(float *);
+void _func_00137A20(void);
+void _func_00137A60(int);
+void _func_00137A90(float, float);
+struct TrailVec { float x, y, z; };
+struct TrailNode { char unk0[4]; int color; TrailVec pos; float width; char unk18[8]; TrailNode *next; };
+struct TrailHead { char unk0[8]; TrailVec pos; char unk14[8]; TrailNode *node; };
+#define TRAIL_EMIT(px, py, pz, u, v) \
+  p.z = (pz); p.y = (py); p.x = (px); \
+  _func_00137A20(); \
+  *(TrailVec *)&_D_00332738 = p; \
+  _func_00137A60(n->color); \
+  _func_00137A90(u, v);
+
+void func_0008D4A0(void) { extern char D_002FE120[]; extern char D_00302920[]; extern char D_001D29C7[]; extern char D_001D6F3C[]; extern int D_003028D0; extern int D_003028D4; void func_00131990(char *); int func_0011BF40(char *, int); int func_0011BDD0(int, int); int *p = (int *)D_002FE120; do { *p = 0; p += 0x180; } while ((int)p < (int)D_00302920); func_00131990(D_001D29C7); D_003028D0 = func_0011BF40(D_001D6F3C, 0); D_003028D4 = func_0011BDD0(D_003028D0, 0); }
+
+void func_0008D4F0(void)
+{
+  extern char D_002FE120[];
+  extern char *D_003028D0;
+  extern int D_003028D4;
+  int func_0011B990(...);
+  unsigned i;
+  char *p;
+  for (i = 0; i < 0x4800; i += 0x600)
+    *(int *)(D_002FE120 + i) = 0;
+  p = D_003028D0;
+  --*(short *)(p + 0x2a);
+  func_0011B990(p);
+  D_003028D0 = 0;
+  D_003028D4 = 0;
+}
+
+void func_0008D540(void)
+{
+  extern char D_002FE120[];
+  extern float D_00307DB4, D_001D5444, D_001D6138;
+  extern int D_002EED14;
+  int func_00131310(void);
+  unsigned int off;
+  int j;
+  for (off = 0; off < 0x4800; off += 0x600) {
+    S_002FE120 *e = (S_002FE120 *)(D_002FE120 + off);
+    if (e->active) {
+      unsigned int v = (unsigned int)((D_00307DB4 - e->t) * D_001D5444);
+      e->t = (float)v * D_001D6138 + e->t;
+      if (D_002EED14) v = 1;
+      for (j = 0; j < 100; j++) {
+        e->p[j].age += (unsigned short)v;
+        if (e->limit < ((float)e->p[j].c * e->k1 + e->k0) * (float)e->p[j].age * D_001D6138) {
+          int c;
+          e->p[j].age = 0;
+          c = func_00131310() & 0xff;
+          if (c == 0) c = 1;
+          e->p[j].c = (unsigned char)c;
+        }
+      }
+    }
+  }
+}
+
+int _func_0008D630(int a, int *v, float lo, float hi)
+{
+    extern char _D_002FE110[], _D_002FE114[], _D_002FE118[], _D_002FE11C[], _D_002FE120[];
+    extern char _D_002FE124[], _D_002FE128[], _D_002FE12C[], _D_002FE130[], _D_002FE134[], _D_002FE542[];
+    extern int _D_00307DB4;
+    extern float _D_001D6F50;
+    extern float _func_00131290(int, int, float);
+    extern unsigned int _func_00131310(void);
+    int i;
+    unsigned int off;
+    for (i = 0, off = 0; off < 0x4800; off += 0x600, i++) {
+        if (*(int*)(_D_002FE120 + off) == 0) {
+            int o = i * 0x600;
+            int k;
+            unsigned short *p;
+            *(int*)(_D_002FE120 + o) = 1;
+            if (v) {
+                *(float*)(_D_002FE110 + o) = _func_00131290(v[0], 0, 1.0f);
+                *(float*)(_D_002FE114 + o) = _func_00131290(v[1], 0, 1.0f);
+                *(float*)(_D_002FE118 + o) = _func_00131290(v[2], 0, 1.0f);
+                *(float*)(_D_002FE11C + o) = _func_00131290(v[3], 0, 1.0f);
+            }
+            *(int*)(_D_002FE124 + o) = _D_00307DB4;
+            *(int*)(_D_002FE128 + o) = a;
+            *(int*)(_D_002FE134 + o) = 0;
+            *(float*)(_D_002FE130 + o) = (hi - lo) * _D_001D6F50;
+            *(float*)(_D_002FE12C + o) = lo;
+            p = (unsigned short*)(_D_002FE542 + o);
+            for (k = 100; k != 0; k--) {
+                unsigned int r = _func_00131310();
+                unsigned int c = r & 0xff;
+                if (c == 0) c = 1;
+                *((unsigned char*)p - 1) = (unsigned char)c;
+                *p = (unsigned short)((r >> 8) & 0xff);
+                p += 2;
+            }
+            return i;
+        }
+    }
+    return -1;
+}
+
+void func_0008D740(int param_1)
+{
+  extern undefined D_002FE120;
+  *(undefined4 *)(((undefined *)&D_002FE120) + param_1 * 0x600) = 0;
+  return;
+}
+
+extern int D_002FE0D0;
+extern int D_002FE0C4;
+extern int D_002FE120;
+extern int D_00302920;
+extern int D_001D29C7;
+extern int D_001D6F3C;
+extern int D_003028D0;
+extern int D_003028D4;
+void func_00011CB0(void *, void *);
+char func_0008C740(int);
+void func_0008C120(int);
+void func_00116FB0(int);
+int func_00131990(int);
+int func_0011BF40(int,int);
+int func_0011BDD0(int,int);
+int func_0011B990(int);
+struct Blk0600 { char b[0x600]; };
+void func_0008D760(int index, void *src)
+{
+    func_00011CB0((char *)&D_002FE0D0 + index * 0x600, src);
+}
+void func_0008D780(int index,int *values) { float func_00131290(...); extern float D_002FE110,D_002FE114,D_002FE118,D_002FE11C; if(!values)return; int off=index*0x600; *(float *)((char *)&D_002FE110+off)=func_00131290(values[0],0,0x3f800000); *(float *)((char *)&D_002FE114+off)=func_00131290(values[1],0,0x3f800000); *(float *)((char *)&D_002FE118+off)=func_00131290(values[2],0,0x3f800000); *(float *)((char *)&D_002FE11C+off)=func_00131290(values[3],0,0x3f800000); }
+
+void func_0008D800(int param_1)
+{
+  extern undefined D_002FE134;
+  *(undefined4 *)(((undefined *)&D_002FE134) + param_1 * 0x600) = 0;
+  return;
+}
+
+void func_0008D820(int index, float a, float b)
+{
+    struct Ent { unsigned count; int pad[2]; float pts[0x80][2]; char rest[0x1f4]; };
+    extern int D_002FE134;
+    if (((Ent *)&D_002FE134)[index].count < 0x80) {
+        ((Ent *)&D_002FE134)[index].pts[((Ent *)&D_002FE134)[index].count][0] = a;
+        ((Ent *)&D_002FE134)[index].pts[((Ent *)&D_002FE134)[index].count][1] = b;
+        ((Ent *)&D_002FE134)[index].count++;
+    }
+}
+
