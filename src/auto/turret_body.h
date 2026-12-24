@@ -124,7 +124,14 @@
             if (ang > 3.1415927f)
                 ang -= 6.2831855f;
             v = func_00012070(b->angle, ang);
-            TURN(ang)
+            if (v > b->turnSpeed) {
+                float angle = b->angle;
+                angle += b->turnSpeed;
+                b->angle = angle;
+            } else if (v < -b->turnSpeed)
+                b->angle -= b->turnSpeed;
+            else
+                b->angle = ang;
             v = b->angle;
             if (v > 3.1415927f)
                 v -= 6.2831855f;
