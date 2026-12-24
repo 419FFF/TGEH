@@ -12,7 +12,10 @@ extern int _D_002EECA0;
 int _func_0002F450(int, int *);
 
 #include <string.h>
-#pragma intrinsic(memset, memcpy)
+#pragma intrinsic(memset, memcpy, fabs)
+
+struct WalkState;
+struct WalkObject;
 
 struct WalkVec { float x, y, z; };
 struct WalkVec2 { float x, z; };
