@@ -667,6 +667,9 @@
   "src/auto/text_00105990.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_00105BE0.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_00106B00.cpp": [
     "/GS",
     "-/arch:SSE"
