@@ -45,35 +45,31 @@ extern void func_00116FB0(...);
 extern float _D_001D27B8;
 extern float _func_00116480(int);
 
-void func_000A1D10(int param_1, int param_2, int param_3, int param_4, int param_5, float param_6)
+void func_000A1D10(AnimTrack *track, int flags, int start, int end, float speed, float length)
 {
-  struct Channel { int pad0[10]; float start; float length; };
-  struct Slot { Channel *channel; int pad4; };
-  struct Node { Node *next; Node *prev; void *data; int padC; };
-  struct Queue { int pad0; Node *first; int pad8[2]; Node end; };
-  struct Track;
-  struct Anim { Node *tracks; int pad4[7]; Track *current; short f24; short f26; short f28; short f2a; int f2c; int pad30; Queue *queue; };
-  struct Track { int pad0[3]; unsigned short count; short padE; Slot *slots; Channel *channel; Anim *anim; };
-  extern float D_0032923C;
-  int func_00115EB0(...);
-  Track *track = (Track *)param_1;
-  Anim *anim = track->anim;
-  Queue *queue = anim->queue;
-  if (queue) {
+  AnimState *anim = track->anim;
+  AnimQueue *queue = anim->queue;
+  if (queue)
+  {
     unsigned int n = 0;
-    Channel *last = 0;
-    for (Node *node = queue->first; node != &queue->end && n < 4; node = node->next) {
-      Channel *channel = (Channel *)node->data;
-      if (D_0032923C - channel->start >= channel->length) {
-        if ((track->channel == channel || n == 3) && last) {
-          for (Node *t = anim->tracks; t; t = t->next) {
-            Track *other = (Track *)t->data;
-            if (other->channel == last) {
+    AnimChannel *last = 0;
+    for (AnimNode *node = queue->first; node != &queue->end && n < 4; node = node->next)
+    {
+      AnimChannel *channel = (AnimChannel *)node->data;
+      if (D_0032923C - channel->start >= channel->length)
+      {
+        if ((track->channel == channel || n == 3) && last)
+        {
+          for (AnimNode *t = anim->tracks; t; t = t->next)
+          {
+            AnimTrack *other = (AnimTrack *)t->data;
+            if (other->channel == last)
+            {
               for (unsigned int i = 0; i < other->count; i++)
-                *(int *)&other->slots[i].channel->length = 0;
+                other->slots[i].channel->length = 0.0f;
             }
           }
-          *(int *)&last->length = 0;
+          last->length = 0.0f;
         }
         break;
       }
@@ -81,17 +77,26 @@ void func_000A1D10(int param_1, int param_2, int param_3, int param_4, int param
       last = channel;
     }
   }
-  for (unsigned int i = 0; i < track->count; i++) {
-    Channel *channel = track->slots[i].channel;
-    if (channel) {
-      func_00115EB0(channel, param_2, param_3, param_4, param_5,
-                    track == track->anim->current ? (channel->length < param_6 ? channel->length : param_6) : param_6);
+  for (unsigned int i = 0; i < track->count; i++)
+  {
+    AnimSlot *slot = &track->slots[i];
+    if (slot->channel)
+    {
+      if (track == track->anim->current)
+      {
+        if (slot->channel->length < length)
+          func_00115EB0(slot->channel, flags, start, end, speed, slot->channel->length);
+        else
+          func_00115EB0(slot->channel, flags, start, end, speed, length);
+      }
+      else
+        func_00115EB0(slot->channel, flags, start, end, speed, length);
     }
   }
   track->anim->current = track;
-  track->anim->f24 = param_3;
-  track->anim->f26 = param_4;
-  track->anim->f28 = param_3;
-  track->anim->f2c = param_5;
-  track->anim->f2a = param_2;
+  track->anim->start = start;
+  track->anim->end = end;
+  track->anim->frame = start;
+  track->anim->speed = speed;
+  track->anim->flags = flags;
 }
