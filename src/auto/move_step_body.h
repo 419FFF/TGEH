@@ -192,8 +192,16 @@
 #if !B(13)
       COPYB(p.d, DV);
 #endif
-      COPYC(p.size, *(V3 *)(param_1 + 0xf4));
+#if B(27)
       COPYC(p.pos, *(V3 *)(param_1 + 0xe8));
+#endif
+      COPYC(p.size, *(V3 *)(param_1 + 0xf4));
+#if B(19)
+      COPYB(p.d, DV);
+#endif
+#if !B(27)
+      COPYC(p.pos, *(V3 *)(param_1 + 0xe8));
+#endif
 #if !B(12)
       p.mtx = param_2;
 #endif
