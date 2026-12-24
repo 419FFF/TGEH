@@ -97,18 +97,16 @@ static __declspec(noinline) void _func_00140328(char *p, int offset)
 }
 extern "C" void *memcpy(void *, const void *, unsigned int);
 #pragma optimize("y", off)
-char *_func_0014034B(char *buf, int ndec, int caps, char g_fmt)
+static __declspec(noinline) char *_func_0014034B(STRFLT_0014054B *pflt, char *buf, int ndec, int caps, char g_fmt)
 {
-  int _func_00140328(...);
   extern char D_002E8EE4;
   extern char D_001E1B24[];
-  int *pflt;
   char *p;
   int exp;
   if (g_fmt)
-    _func_00140328(buf + (pflt[0] == '-'), ndec > 0);
+    _func_00140328(buf + (pflt->sign == '-'), ndec > 0);
   p = buf;
-  if (pflt[0] == '-')
+  if (pflt->sign == '-')
     *p++ = '-';
   if (ndec > 0) {
     p[0] = p[1];
@@ -120,8 +118,8 @@ char *_func_0014034B(char *buf, int ndec, int caps, char g_fmt)
   if (caps)
     *p = 'E';
   p++;
-  if (*(char *)pflt[3] != '0') {
-    exp = pflt[1] - 1;
+  if (*pflt->mantissa != '0') {
+    exp = pflt->decpt - 1;
     if (exp < 0) {
       exp = -exp;
       *p = '-';
