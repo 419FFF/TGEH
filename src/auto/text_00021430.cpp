@@ -103,56 +103,62 @@ void func_000218D0(int param_1)
 
 void func_00021900(int o)
 {
- extern char D_001D2940, D_001D3314, D_001D2A30, D_001D2AA4, D_001D3304, D_001D32F4, D_001D32E4, D_001D32D8, D_001D32CC; extern int D_00307D10;
- int *func_00116A90(...); int func_00110060(...); float func_00047510(...); int func_0012F7A0(...); int *func_0009CD40(...); int *object_get_property(...);
- int func_00048720(...); int func_00048820(...); int func_00045CC0(...); float func_0012EA60(...); int anim_play(...); int func_001313C0(...); int func_00110300(...);
- int *s; float *f; __declspec(align(16)) int m[19]; int v[3]; int w[3]; int x[3]; int *q; int *p; int k; int r;
+ extern char D_001D2940, D_001D3314, D_001D2A30, D_001D2AA4, D_001D3304, D_001D32F4, D_001D32E4, D_001D32D8, D_001D32CC, D_0000FFFF; extern int D_00307D10;
+ int *func_00116A90(...); int func_00110060(...); float func_00047510(float, float); int func_0012F7A0(...); int *func_0009CD40(...); int *func_0009C7A0(...);
+ int func_00048720(...); int func_00048820(...); int func_00045CC0(...); float func_0012EA60(...); int func_000A22B0(int, int, int, int, float, int); int func_001313C0(...); int func_00110300(...);
+ struct Vec { float x, y, z;
+  __forceinline void set(float a, float b, float c) { x = a; y = b; z = c; }
+  __forceinline void copy(const Vec &v) { x = v.x; y = v.y; z = v.z; } };
+ struct Vec4 : Vec { float w; };
+ struct Node { char unk0[0x20]; unsigned short flags; };
+ struct Clip { int model; float length; };
+ Clip *clip = (Clip *)(o + 0x130); int **slot = (int **)(o + 0x110); int *s; __declspec(align(16)) float m[16]; Vec4 pos; Vec4 start; Vec dir; int *q; float e; Node *n;
  s = func_00116A90(0x8c, 1, 1);
- *(int **)(o + 0x110) = s;
- f = (float *)s;
+ *slot = s;
  func_00110060(*(int *)(o + 0x2c), m);
- s[0xc] = 0; s[0xd] = 0x3f800000; s[0xe] = 0;
- f[0x10] = func_00047510(m[10], m[12]);
- v[0] = *(int *)(o + 0xe8); v[2] = *(int *)(o + 0xf0); v[1] = 0;
- func_0012F7A0(v, m);
- s[9] = v[0]; s[10] = v[1]; s[11] = v[2];
- p = func_0009CD40(o, &D_001D2940);
- if (p) { s[0x15] = p[0x15]; s[0x16] = p[0x16]; s[0x17] = p[0x17]; }
- else { s[0x15] = 0x44480000; s[0x16] = 0x44160000; s[0x17] = 0x43480000; }
- q = object_get_property(o, &D_001D2940, 0);
- if (q) { s[0x15] = q[0]; s[0x16] = q[1]; s[0x17] = q[2]; }
- s[0x18] = (int)object_get_property(o, &D_001D3314, 0);
- s[0x19] = (int)object_get_property(o, &D_001D2A30, 0);
- q = object_get_property(o, &D_001D2AA4, 0);
+ ((Vec *)(s + 0xc))->set(0.0f, 1.0f, 0.0f);
+ *(float *)(s + 0x10) = func_00047510(m[8], m[10]);
+ pos.copy(*(Vec *)(o + 0xe8));
+ pos.y = 0.0f;
+ func_0012F7A0(&pos, m);
+ ((Vec *)(s + 9))->copy(pos);
+ q = func_0009CD40(o, &D_001D2940);
+ if (q) ((Vec *)(s + 0x15))->copy(*(Vec *)(q + 0x15));
+ else ((Vec *)(s + 0x15))->set(800.0f, 600.0f, 200.0f);
+ q = func_0009C7A0(o, &D_001D2940, 0);
+ if (q) ((Vec *)(s + 0x15))->copy(*(Vec *)q);
+ s[0x18] = (int)func_0009C7A0(o, &D_001D3314, 0);
+ s[0x19] = (int)func_0009C7A0(o, &D_001D2A30, 0);
+ q = func_0009C7A0(o, &D_001D2AA4, 0);
  if (q) s[0x13] = *q; else s[0x13] = 0;
  *(char *)(s + 0xf) = 0;
- q = object_get_property(o, &D_001D3304, 0);
+ q = func_0009C7A0(o, &D_001D3304, 0);
  if (q) { *(char *)(s + 0xf) = 1; s[0x11] = *q; }
- q = object_get_property(o, &D_001D32F4, 0);
+ q = func_0009C7A0(o, &D_001D32F4, 0);
  if (q) s[0x12] = *q; else *(char *)((int)s + 0x3d) = 1;
- s[1] = *(int *)(o + 0x130);
- k = (int)(*(float *)(o + 0x134) / *(float *)(s[1] + 0x74));
- s[2] = k << 1;
- s[3] = func_00048720(D_00307D10, k << 1, s[1], o);
+ s[1] = clip->model;
+ s[2] = (int)(clip->length / *(float *)(s[1] + 0x74)) * 2;
+ s[3] = func_00048720(D_00307D10, s[2], s[1], o);
  *(char *)(o + 0x174) = 0;
  s[0] = 0;
- w[0] = *(int *)(o + 0xe8); w[2] = *(int *)(o + 0xf0); w[1] = 0;
+ start.copy(*(Vec *)(o + 0xe8));
+ start.y = 0.0f;
  func_00110060(*(int *)(o + 0x2c), m);
- func_0012F7A0(w, m);
- func_00048820(*(int *)(s[3] + 8), w);
- s[9] = w[0]; s[10] = w[1]; s[11] = w[2];
- s[6] = w[0]; s[7] = w[1]; s[8] = w[2];
- func_00045CC0(s[3], w);
- x[0] = m[10]; x[1] = 0; x[2] = m[12];
- func_0012EA60(x);
- s[4] = x[0]; s[5] = x[2];
- q = object_get_property(o, &D_001D32E4, 0);
- if (q) k = *q; else k = 0x41c00000;
- anim_play(o + 0x64, 2, 0, 0xFFFF, k, 0);
- q = object_get_property(o, &D_001D32D8, 0);
+ func_0012F7A0(&start, m);
+ func_00048820(*(int *)(s[3] + 8), &start);
+ ((Vec *)(s + 9))->copy(start);
+ ((Vec *)(s + 6))->copy(start);
+ func_00045CC0(s[3], &start);
+ dir.set(m[8], 0.0f, m[10]);
+ func_0012EA60(&dir);
+ *(float *)(s + 4) = dir.x; *(float *)(s + 5) = dir.z;
+ q = func_0009C7A0(o, &D_001D32E4, 0);
+ if (q) e = *(float *)q; else e = 24.0f;
+ func_000A22B0(o + 0x64, 2, 0, (int)&D_0000FFFF, e, 0);
+ q = func_0009C7A0(o, &D_001D32D8, 0);
  s[0x1a] = func_001313C0(*q);
- r = func_00110300(*(int *)(o + 0x2c), &D_001D32CC, 0);
- *(unsigned char *)(r + 0x20) &= 0xfb;
+ n = (Node *)func_00110300(*(int *)(o + 0x2c), &D_001D32CC, 0);
+ n->flags &= 0xfffb;
 }
 
 void func_00021BD0(int param_1)
