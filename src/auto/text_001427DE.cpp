@@ -121,6 +121,7 @@ int _func_00142A1D(void)
   extern int D_002E9360;
   extern int D_0037BA14;
   extern int D_0037BA1C;
+  // Stand-in, defined nowhere: really a __declspec(thread) field's offset (0xc), which objdiff can't judge. Fix before linking.
   extern char _tls_data_offset[];
   int func_001455E1(...);
   int func_0010BA93(...);
