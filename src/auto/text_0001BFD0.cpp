@@ -204,7 +204,10 @@ static __forceinline void func_0001BFD0_update(char *o)
       func_00045D00(*(int *)(s + 0x6c), s + 0x13c);
       func_00045C20(*(int *)(s + 0x6c), 1, 0);
       *(int *)(s + 0x178) = *(int *)(s + 0x15c);
-      if (func_0004F1D0(o))
+      char walking = func_0004F1D0(o);
+      if (!walking)
+        func_0004F290(o);
+      if (walking)
       {
         if (func_000463C0(*(int *)(s + 0x6c), v, *(float *)(s + 0x78)) == 0)
         {
@@ -214,11 +217,6 @@ static __forceinline void func_0001BFD0_update(char *o)
         }
         *(int *)(s + 0x9c) = 0x32;
         return;
-      }
-      while (1)
-      {
-        func_0004F290(o);
-        break;
       }
       p = *(float **)(s + 0x4c);
       anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
