@@ -236,4 +236,5 @@ tail:
     if (!(func_0012E9D0(param_3 + 0x27) > 0.01f))
       param_3[0x10] -= 0x40;
   }
+#endif
   param_3[0] = 0;
