@@ -30,6 +30,7 @@ int _func_0014486F(double x) {
 }
 
 extern double D_001DF1B0, D_001D3A30, D_002E8F10, D_002E8F18, D_002E8F30;
+int _func_0014486F(double);
 #pragma optimize("s", on)
 int _func_001448D4(double x, double y, double *out)
 {
