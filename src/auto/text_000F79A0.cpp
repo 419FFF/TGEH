@@ -32,7 +32,7 @@ static inline unsigned int find_000F7E60(int p)
 void _func_000F7E60(int a, int p, int mode);
 void func_000F7D70(int param_1, int param_2, unsigned int param_3);
 int func_0011CCD0(int);
-static inline void visit_000F7E60(int root, int p, int mode)
+static __forceinline void visit_000F7E60(int root, int p, int mode)
 {
   for (int *node = *(int **)(p + 0x30); node; node = (int *)node[3])
     if ((*(unsigned char *)(*node + 0x20) & 0x10) == 0)
