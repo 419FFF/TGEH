@@ -398,14 +398,17 @@
     if (self->vel.y < -3000.0f && self->jump.state != 8)
         self->vel.y = -3000.0f;
 #if K & 16
-    int grab = query.grab;
+    int grab;
     if (self->rope) {
         if (self->jump.state != 8) {
             query.flags |= 1;
-            grab = self->rope;
-            query.grab = grab;
+            grab = query.grab = self->rope;
+        } else {
+            grab = query.grab;
         }
         self->rope = 0;
+    } else {
+        grab = query.grab;
     }
 #else
     if (self->rope) {
