@@ -62,7 +62,6 @@ static unsigned char D_00332AA8;
 void func_00137EF0(Light *light, LightMatrix *matrix, bool on);
 void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
 {
-  extern float D_001D27B0;
   extern float D_00332AAC, D_00332AB0, D_00332AB4, D_00332AB8;
   extern unsigned char D_00332AA8;
   extern int D_003326AC;
@@ -177,15 +176,15 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
         switch (light->attenuation)
         {
           case 0:
-            d.attenuation0 = D_001D27B0 / light->intensity;
+            d.attenuation0 = 1.0f / light->intensity;
             d.range = func_00131220(3.4028235e+38f);
             break;
           case 1:
-            d.attenuation1 = D_001D27B0 / light->intensity;
+            d.attenuation1 = 1.0f / light->intensity;
             d.range = light->intensity * 256.0f;
             break;
           case 2:
-            d.attenuation2 = D_001D27B0 / light->intensity;
+            d.attenuation2 = 1.0f / light->intensity;
             d.range = func_00131220(light->intensity * 256.0f);
             break;
         }
@@ -206,15 +205,15 @@ void func_00137EF0(Light *light, LightMatrix *matrix, bool on)
         switch (light->attenuation)
         {
           case 0:
-            d.attenuation0 = D_001D27B0 / light->intensity;
+            d.attenuation0 = 1.0f / light->intensity;
             d.range = func_00131220(3.4028235e+38f);
             break;
           case 1:
-            d.attenuation1 = D_001D27B0 / light->intensity;
+            d.attenuation1 = 1.0f / light->intensity;
             d.range = light->intensity * 256.0f;
             break;
           case 2:
-            d.attenuation2 = D_001D27B0 / light->intensity;
+            d.attenuation2 = 1.0f / light->intensity;
             d.range = func_00131220(light->intensity * 256.0f);
             break;
         }
