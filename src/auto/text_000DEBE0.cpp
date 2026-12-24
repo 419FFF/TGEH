@@ -27,17 +27,32 @@ void func_000DEBE0(int i, unsigned char on)
   }
 }
 
-inline void func_000DEC50(int door, int b, int c, int d)
+static inline void fade_off(int i)
+{
+  extern int D_0031FDE8[];
+  extern float D_0031FD18[];
+  extern float D_0031FD48;
+
+  if (D_0031FDE8[i] == 2) {
+    D_0031FDE8[i] = 3;
+    if (i != 12)
+      D_0031FD18[i] = 0.5f;
+    else
+      D_0031FD48 = 0.92f;
+  }
+}
+
+void func_000DEC50(int door, int b, int c, int d)
 {
   extern int D_0031FD00[];
   extern unsigned char g_waterMeshVisible[];
 
   if (D_0031FD00[door] == 0) {
     func_000DEBE0(b, g_waterMeshVisible[d]);
-    func_000DEBE0(c, 0);
+    fade_off(c);
   }
   if (D_0031FD00[door] == 1) {
-    func_000DEBE0(b, 0);
+    fade_off(b);
     func_000DEBE0(c, g_waterMeshVisible[d]);
   }
 }
