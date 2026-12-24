@@ -116,6 +116,11 @@ inline void Vec3Set(float *dst, float x, float y, float z)
     dst[2] = z;
 }
 
+inline void Vec3Sub(Vec6B690 &out, const Vec6B690 &a, const Vec6B690 &b)
+{
+    _func_0012E6D0(&out.x, (float *) &a.x, (float *) &b.x);
+}
+
 inline void BeginQuery(int maxHits)
 {
     D_0032F720 = 1;
