@@ -215,11 +215,9 @@ static __forceinline void func_0001BFD0_update(char *o)
         *(int *)(s + 0x9c) = 0x32;
         return;
       }
-      else
-      {
-        func_0004F290(o);
-      }
-      p = *(float **)(s + 0x4c);
+      func_0004F290(o);
+      if (o)
+        p = *(float **)(s + 0x4c);
       anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
       *(int *)(s + 0x9c) = 0x33;
       return;
@@ -381,9 +379,9 @@ static __forceinline void func_0001BFD0_update(char *o)
   }
 }
 
-void _func_0001BFD0(char *o)
+void _func_0001BFD0(char *object)
 {
-  func_0001BFD0_update(o);
+  func_0001BFD0_update(object);
 }
 #pragma optimize("", on)
 #if 0
