@@ -190,6 +190,9 @@
     if (voice) {
       *(Zero *)(*(int *)(voice + 8) + 8) = 0;
       *(Zero *)(*(int *)(voice + 8) + 0xc) = 0;
+#ifdef LOOP1
+      LOOP1
+#endif
 #if K & 1024
       *(int *)(*(int *)(voice + 8) + 0x10) = 1;
 #endif
