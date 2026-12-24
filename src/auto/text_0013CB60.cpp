@@ -214,10 +214,10 @@ void func_0013D1A0(char *indices, unsigned char *weights, float *values, unsigne
 {
   extern float D_001D66D8;
   int maximum = 0;
-  float *v = values;
   unsigned i, j;
   for (i = 0; i < rows; i++) {
     int used = 0;
+    float *v = &values[i * count];
     indices[i * 4 + 0] = 'A';
     indices[i * 4 + 1] = 'A';
     indices[i * 4 + 2] = 'A';
@@ -225,19 +225,19 @@ void func_0013D1A0(char *indices, unsigned char *weights, float *values, unsigne
     for (j = 0; j < count; j++) {
       if (v[j] != D_001D27B8) {
         used++;
-        if (indices[i * 4 + 0] == 'A' || v[j] > v[indices[i * 4 + 0]]) {
+        if (WeightBefore(v, j, indices[i * 4 + 0])) {
           indices[i * 4 + 3] = indices[i * 4 + 2];
           indices[i * 4 + 2] = indices[i * 4 + 1];
           indices[i * 4 + 1] = indices[i * 4 + 0];
           indices[i * 4 + 0] = (char)j;
-        } else if (indices[i * 4 + 1] == 'A' || v[j] > v[indices[i * 4 + 1]]) {
+        } else if (WeightBefore(v, j, indices[i * 4 + 1])) {
           indices[i * 4 + 3] = indices[i * 4 + 2];
           indices[i * 4 + 2] = indices[i * 4 + 1];
           indices[i * 4 + 1] = (char)j;
-        } else if (indices[i * 4 + 2] == 'A' || v[j] > v[indices[i * 4 + 2]]) {
+        } else if (WeightBefore(v, j, indices[i * 4 + 2])) {
           indices[i * 4 + 3] = indices[i * 4 + 2];
           indices[i * 4 + 2] = (char)j;
-        } else if (indices[i * 4 + 3] == 'A' || v[j] > v[indices[i * 4 + 3]]) {
+        } else if (WeightBefore(v, j, indices[i * 4 + 3])) {
           indices[i * 4 + 3] = (char)j;
         }
       }
@@ -246,7 +246,6 @@ void func_0013D1A0(char *indices, unsigned char *weights, float *values, unsigne
       indices[i * 4 + 0] = 0;
     if (used > maximum)
       maximum = used;
-    v += count;
   }
   for (i = 0; i < rows; i++) {
     int i1 = i * count + indices[i * 4 + 1];
