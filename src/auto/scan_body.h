@@ -231,7 +231,17 @@
         _func_0012E590(M2 + 12, tC);
 
 #if K & 4
-        v1.Set(d[0], d[1] - 15.0f, d[2] - 16.0f);
+        {
+            float y = d[1] - 15.0f;
+            float z = d[2] - 16.0f;
+            v1.x = d[0];
+            v1.y = y;
+            v1.z = z;
+        }
+#elif K & 8
+        v1.x = d[0];
+        v1.z = d[2] - 16.0f;
+        v1.y = d[1] - 15.0f;
 #else
         v1.x = d[0];
         v1.y = d[1] - 15.0f;
