@@ -139,7 +139,15 @@
       pt.y += v.y * 0.5f;
       func_0012F7A0(&pt, mtx);
       COPYD(*(V3 *)&mtx[12], *(V3 *)&pt);
+#if B(25)
+      box = *(V3 *)(param_1 + 0xf4);
+#elif B(26)
+      box.x = *(float *)(param_1 + 0xf4);
+      box.y = *(float *)(param_1 + 0xf8);
+      box.z = *(float *)(param_1 + 0xfc);
+#else
       COPYD(box, *(V3 *)(param_1 + 0xf4));
+#endif
       box.y += func_00131210(v.y * 0.5f);
       func_0012F310(inv, mtx);
       for (i = 0; i < list->count; i++) {
