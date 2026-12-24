@@ -367,8 +367,25 @@ int _func_0013F8B7(int param_1) {
     return 1;
 }
 
-void _func_0013F8D8(int *node) { extern int func_00142880(void); extern void func_00142ACC(void); int *p; int *q; if(node==*(int**)(func_00142880()+0x84)){*(int*)(func_00142880()+0x84)=node[1];return;} p=*(int**)(func_00142880()+0x84); do { q=(int*)p[1]; if(node==q){p[1]=node[1];return;} p=q; } while(p[1]!=0); func_00142ACC(); }
-
+#pragma optimize("s", on)
+void _func_0013F8D8(int *node)
+{
+    extern int func_00142880(void);
+    extern void func_00142ACC(void);
+    int *p;
+    if (node == *(int **)(func_00142880() + 0x84)) {
+        *(int *)(func_00142880() + 0x84) = node[1];
+        return;
+    }
+    for (p = *(int **)(func_00142880() + 0x84); p[1] != 0; p = (int *)p[1]) {
+        if (node == (int *)p[1]) {
+            p[1] = node[1];
+            return;
+        }
+    }
+    func_00142ACC();
+}
+#pragma optimize("", on)
 extern int _func_00142B00(int,int,int);
 int _func_0013F924(int a, int b, int c, int d, int e) {
     extern int _D_002E8F08;
