@@ -20,7 +20,7 @@ static __forceinline void crossV_00131060(V3_00131060 &out, const V3_00131060 &a
 {
   out.x = a.y * b.z - a.z * b.y;
   out.y = a.z * b.x - a.x * b.z;
-  out.z = a.x * b.y - a.y * b.x;
+  out.z = b.y * a.x - a.y * b.x;
 }
 static __forceinline float dotV_00131060(const V3_00131060 &a, const V3_00131060 &b)
 {
@@ -79,12 +79,14 @@ void func_00130F00(float *out, float *m)
 }
 
 #pragma optimize("t", on)
+extern float func_0012EA60(float *);
+extern float func_00131210(float);
+extern float func_00131260(float);
 void func_00131060(float *p1, float *p2, float *out)
 {
-    float func_0012EA60(float *); float func_00131210(float); float func_00131260(float); int func_00130DD0(float *, float *, float *, float);
-    float d[3], c[3];
-    float b[3], a[3];
+    int func_00130DD0(float *, float *, float *, float);
     float ang, dot;
+    float a[3], b[3], c[3], d[3];
     ((int *)b)[0] = ((int *)p2)[0]; ((int *)b)[1] = ((int *)p2)[1]; ((int *)b)[2] = ((int *)p2)[2];
     ((int *)a)[0] = ((int *)p1)[0]; ((int *)a)[1] = ((int *)p1)[1]; ((int *)a)[2] = ((int *)p1)[2];
     func_0012EA60(b);
@@ -95,7 +97,7 @@ void func_00131060(float *p1, float *p2, float *out)
         return;
     }
     func_0012EA60(c);
-    dot = dot_00131060(a, b);
+    dot = b[0] * a[0] + b[1] * a[1] + b[2] * a[2];
     if (func_00131210(dot) > 1.0f) {
         out[0] = 0; out[1] = 0; out[2] = 0; out[3] = 0;
         return;
