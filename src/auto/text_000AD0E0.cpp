@@ -53,15 +53,21 @@ char _func_000AD0E0(void)
     iVar4 = *(int *)(D_00307D08 + 0x10);
     if (*(short *)(iVar4 + 0x10 + D_00313ABC * 0x18) == 0 &&
         *(short *)(iVar4 + 0x10 + D_00313A94 * 0x18) == 0) {
-      if (*(short *)(iVar4 + 0x10 + D_00313B58 * 0x18) == 0)
+      if (*(short *)(iVar4 + 0x10 + D_00313B58 * 0x18) != 0) {
+        sound_play(func_00103210(&D_001D5298), 0);
+        func_0009A160();
         return 0;
-    } else if (!D_00313914) {
+      }
+    } else {
+      if (D_00313914) {
+        sound_play(func_00103210(&D_001D5298), 0);
+        func_0009A160();
+        return 0;
+      }
       sound_play(func_00103210(&D_001D5280), 0);
       D_00313910 = 2;
       return 0;
     }
-    sound_play(func_00103210(&D_001D5298), 0);
-    func_0009A160();
     return 0;
   case 2:
     if (g_exitPromptKind == 10) {
