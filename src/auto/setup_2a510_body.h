@@ -319,5 +319,22 @@
   }
   f = (float *)object_get_property(o, &D_001D2BC4, 0);
   if (f)
+#if K & 64
+  {
+    float yaw = -*(float *)(s + 0x2c);
+    ((Vec3 *)f)->Set(*(float *)(s + 0x38) * 57.2957764f, yaw * 57.2957764f, *(float *)(s + 0x3c) * 57.2957764f);
+  }
+#elif K & 128
+  {
+    extern const float D_001D38B8;
+    ((Vec3 *)f)->Set(*(float *)(s + 0x38) * D_001D38B8, -*(float *)(s + 0x2c) * D_001D38B8, *(float *)(s + 0x3c) * D_001D38B8);
+  }
+#elif K & 256
+  {
+    struct Deg { static float Of(const float &r) { return r * 57.2957764f; } };
+    ((Vec3 *)f)->Set(Deg::Of(*(float *)(s + 0x38)), Deg::Of(-*(float *)(s + 0x2c)), Deg::Of(*(float *)(s + 0x3c)));
+  }
+#else
     ((Vec3 *)f)->Set(Angle::Degrees(*(float *)(s + 0x38)), Angle::Degrees(-*(float *)(s + 0x2c)),
                      Angle::Degrees(*(float *)(s + 0x3c)));
+#endif
