@@ -3,7 +3,8 @@
     "/Ob1"
   ],
   "src/auto/text_00011190.cpp": [
-    "/Ob1"
+    "/Ob1",
+    "-/arch:SSE"
   ],
   "src/auto/text_00011CB0.cpp": [
     "/Ob1"
