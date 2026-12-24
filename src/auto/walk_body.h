@@ -349,7 +349,8 @@
             int rightNode = func_00115100(object->model, D_001D3D84);
             func_00115170(object->model, leftNode, &left);
             func_00115170(object->model, rightNode, &right);
-            start.y = func_0009CC90(object, D_001D2B50)->size.y;
+            WalkVec *box = &((WalkNode *)func_0009CC90(object, D_001D2B50))->size;
+            COPY(start, *box);
             COPY(end, object->size);
             float z = right.m[14];
             if (z > left.m[14])
