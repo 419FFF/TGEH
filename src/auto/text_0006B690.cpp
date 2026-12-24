@@ -82,10 +82,29 @@ void _func_0012F610(Vec6B690 &, float *);
 void _func_0012E590(float *, Vec6B690 &);
 bool _func_00069250(float *, Vec6B690 &, unsigned int, Tri6B690 *);
 void _func_000691E0(float *, Vec6B690 &, List6B690 *);
-#pragma optimize("gty", on)
-void _func_0006B690(float *a, float *b, List6B690 *c, float *d, float *e, float *f, float *g, float h, int *outA, int *outB)
+inline void Vec3Copy(float *dst, const float *src)
 {
-#define K (2 | 64)
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+}
+
+#pragma optimize("gty", on)
+bool _func_0006B690(float *a, float *b, List6B690 *c, float *d, float *e, float *f, float *g, float h, int *outA, int *outB)
+{
+#define K (2 | 64 | 256 | 8192 | 4096)
+#define tB side
+#define tC normal
+#define pA from
+#define pB to
+#define q1 start
+#define q2 end
+#define out hit
+#define valA vertA
+#define bestA nearA
+#define box size
+#define n triCount
 #include "scan_body.h"
+    return found;
 }
 #pragma optimize("", on)
