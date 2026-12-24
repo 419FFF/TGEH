@@ -243,11 +243,21 @@
   } else {
     Params p;
     memset(&p, 0, sizeof(p));
+#if B(21)
+    p.mtx = param_2;
+#endif
     COPYC(p.size, *(V3 *)(param_1 + 0xf4));
     COPYC(p.pos, *(V3 *)(param_1 + 0xe8));
+#if !B(21)
     p.mtx = param_2;
+#endif
+#if B(22)
+    p.flags = param_3[4];
+    p.owner = param_1;
+#else
     p.owner = param_1;
     p.flags = param_3[4];
+#endif
     p.list = list;
     p.base = param_1 + 0xa0;
     p.speed = speed;
