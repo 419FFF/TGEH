@@ -136,8 +136,9 @@ extern void __stdcall MmQueryStatistics(void*);
 
 int __stdcall func_00147306(int value) { if (value <= 9) { value += 0x30; } else { value += 0x37; } return value; }
 #pragma optimize("", on)
-__int64 __stdcall func_0013EEB0(__int64, __int64);
-__int64 __stdcall func_00148B50(__int64, __int64);
+/* 64-bit multiply and remainder; the second operand is passed as its low and high halves */
+__int64 __stdcall func_0013EEB0(__int64 a, unsigned int bLow, unsigned int bHigh);
+__int64 __stdcall func_00148B50(__int64 a, unsigned int bLow, unsigned int bHigh);
 extern "C" void D_00010000(void);
 extern "C" void D_0000FFFF(void);
 #pragma optimize("s", on)
