@@ -46,6 +46,7 @@ extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strlen)
 
 extern char D_0000FFFF;
+extern char D_00010000;
 
 void func_00144E23(unsigned int *pld, unsigned int *px)
 {
