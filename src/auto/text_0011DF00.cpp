@@ -452,107 +452,95 @@ struct Emitter0011EE40 {
     Color0011EE40 uv; Particle0011EE40 *particles;
 };
 
-int _func_0011EE40(int param_1, int param_2, int param_3)
+bool _func_0011EE40(Emitter0011EE40 *self, Mesh0011EE40 *mesh, Matrix0011EE40 *mtx)
 {
-    int _func_001163C0(int);
-    float _func_00116480(int);
+    int _func_001163C0(char *);
+    float _func_00116480(char *);
     unsigned char _func_00131460(float);
-    double _func_00131760(void);
-    void _func_0012EA60(float *);
+    float _func_00131760(void);
+    float _func_0012EA60(float *);
     void _func_0012ECA0(float *, float);
-    void vec3_rotate(float *, int);
-    extern float _D_001D27B8, _D_0032923C, _D_001D66D8, _D_001D27EC, _D_001D27B0;
-    float t, local_1c, rate;
-    float u;
-    int iVar10 = *(int *)(*(int *)(param_1 + 4) + 8);
-    unsigned int i;
-    char *pcVar16;
-    float *pfVar17;
-    float *pfVar18;
-
-    if (_func_001163C0(iVar10) == 0) {
-        if (*(char *)(param_1 + 0x54) != 0) {
-            return 0;
+    void vec3_rotate(void *, const void *);
+    extern float _D_0032923C;
+    char *anim = *(char **)(self->owner + 8);
+    if (_func_001163C0(anim) == 0) {
+        if (self->paused) {
+            return false;
         }
-        *(char *)(param_1 + 0x54) = 1;
+        self->paused = 1;
     } else {
-        *(char *)(param_1 + 0x54) = 0;
+        self->paused = 0;
     }
-    if (*(float *)(iVar10 + 0x1c) == _D_001D27B8) {
+    float t, u;
+    if (*(float *)(anim + 0x1c) == 0.0f) {
         t = _D_0032923C;
-        u = _D_001D27B8;
+        u = 0.0f;
     } else {
-        t = _func_00116480(iVar10);
-        u = (float)(((double)t - (double)*(unsigned short *)(iVar10 + 0x18)) /
-            ((double)*(unsigned short *)(iVar10 + 0x1a) - (double)*(unsigned short *)(iVar10 + 0x18)));
+        t = _func_00116480(anim);
+        u = Fraction0011EE40(t, *(unsigned short *)(anim + 0x18), *(unsigned short *)(anim + 0x1a));
     }
-    rate = (float)((double)t - (double)*(float *)(param_1 + 0x5c));
-    if (*(char *)(param_1 + 0x54) == 0) {
-        local_1c = (float)((((double)u * *(float *)(param_1 + 0x60) + *(float *)(param_1 + 100)) * u +
-                    *(float *)(param_1 + 0x68)) * ((double)t - (double)*(float *)(param_1 + 0x58)));
-        if (_D_001D27B8 < local_1c) {
-            *(float *)(param_1 + 0x58) = t;
+    float dt = t - self->lastTime;
+    float pending;
+    if (!self->paused) {
+        pending = Quadratic0011EE40(self->rate, u) * (t - self->emitTime);
+        if (pending > 0.0f) {
+            self->emitTime = t;
         }
     } else {
-        local_1c = 0.0f;
+        pending = 0.0f;
     }
-    pcVar16 = *(char **)(param_1 + 0xec);
-    i = 0;
-    if (*(unsigned int *)(param_2 + 0x148) != 0) {
-        pfVar17 = (float *)(pcVar16 + 0xc);
-        do {
-            pfVar18 = (float *)(*(int *)(param_2 + 0x150) * i + *(int *)(param_2 + 0x14c));
-            if (*pcVar16 != 0) {
-                if ((double)t <= (double)pfVar17[-2] + (double)pfVar17[-1]) {
-                    float f = (float)(((double)t - (double)pfVar17[-2]) / (double)pfVar17[-1]);
-                    float g;
-                    *((unsigned char *)pfVar18 + 0xc) = _func_00131460((float)(((f * (double)*(float *)(param_1 + 0xa0) + *(float *)(param_1 + 0xa4)) * f + *(float *)(param_1 + 0xa8)) * _D_001D66D8));
-                    *((unsigned char *)pfVar18 + 0xd) = _func_00131460((float)(((f * (double)*(float *)(param_1 + 0xac) + *(float *)(param_1 + 0xb0)) * f + *(float *)(param_1 + 0xb4)) * _D_001D66D8));
-                    *((unsigned char *)pfVar18 + 0xe) = _func_00131460((float)(((f * (double)*(float *)(param_1 + 0xb8) + *(float *)(param_1 + 0xbc)) * f + *(float *)(param_1 + 0xc0)) * _D_001D66D8));
-                    *((unsigned char *)pfVar18 + 0xf) = _func_00131460((float)(((f * (double)*(float *)(param_1 + 0xc4) + *(float *)(param_1 + 200)) * f + *(float *)(param_1 + 0xcc)) * _D_001D66D8));
-                    g = (float)((f * (double)*(float *)(param_1 + 0xd0) + *(float *)(param_1 + 0xd4)) * f + *(float *)(param_1 + 0xd8));
-                    pfVar18[8] = g;
-                    pfVar18[9] = g;
-                    pfVar18[0] = (float)((double)rate * pfVar17[0] + pfVar18[0]);
-                    pfVar18[1] = (float)((double)rate * pfVar17[1] + pfVar18[1]);
-                    pfVar18[2] = (float)((double)rate * pfVar17[2] + pfVar18[2]);
-                    *(char *)(param_1 + 0x54) = 0;
-                } else {
-                    *pcVar16 = 0;
-                    pfVar18[8] = 0.0f;
-                }
+    Particle0011EE40 *p = self->particles;
+    for (unsigned int i = 0; i < mesh->count; p++, i++) {
+        Vertex0011EE40 *v = (Vertex0011EE40 *)(mesh->vertices + mesh->stride * i);
+        if (p->active) {
+            if (p->birth + p->life < t) {
+                p->active = 0;
+                v->width = 0.0f;
+            } else {
+                float f = (t - p->birth) / p->life;
+                Tint0011EE40 c;
+                c.r = Quadratic0011EE40(self->red, f);
+                c.g = Quadratic0011EE40(self->green, f);
+                c.b = Quadratic0011EE40(self->blue, f);
+                c.a = Quadratic0011EE40(self->alpha, f);
+                v->b = _func_00131460(c.b * 255.0f);
+                v->g = _func_00131460(c.g * 255.0f);
+                v->r = _func_00131460(c.r * 255.0f);
+                v->a = _func_00131460(c.a * 255.0f);
+                v->height = v->width = Quadratic0011EE40(self->size, f);
+                v->pos[0] += dt * p->vel[0];
+                v->pos[1] += dt * p->vel[1];
+                v->pos[2] += dt * p->vel[2];
+                self->paused = 0;
             }
-            if (_D_001D27B8 < local_1c && *pcVar16 == 0) {
-                if (*(char *)(param_1 + 0x4c) == 1) {
-                    *pcVar16 = 1;
-                    pfVar17[-2] = t;
-                    pfVar17[-1] = (float)(_func_00131760() * *(float *)(param_1 + 0x9c) + *(float *)(param_1 + 0x98));
-                    pfVar17[0] = (float)((_func_00131760() - _D_001D27EC) * *(float *)(param_1 + 0x84) + *(float *)(param_1 + 0x78));
-                    pfVar17[1] = (float)((_func_00131760() - _D_001D27EC) * *(float *)(param_1 + 0x88) + *(float *)(param_1 + 0x7c));
-                    pfVar17[2] = (float)((_func_00131760() - _D_001D27EC) * *(float *)(param_1 + 0x8c) + *(float *)(param_1 + 0x80));
-                    _func_0012EA60(pfVar17);
-                    _func_0012ECA0(pfVar17, (float)((_func_00131760() - _D_001D27EC) * *(float *)(param_1 + 0x94) + *(float *)(param_1 + 0x90)));
-                    vec3_rotate(pfVar17, param_3);
-                    pfVar18[0] = *(float *)(param_3 + 0x30);
-                    pfVar18[1] = *(float *)(param_3 + 0x34);
-                    pfVar18[2] = *(float *)(param_3 + 0x38);
-                    pfVar17[0] = (float)(*(float *)(param_1 + 0x6c) + (double)pfVar17[0]);
-                    pfVar17[1] = (float)(*(float *)(param_1 + 0x70) + (double)pfVar17[1]);
-                    pfVar17[2] = (float)(*(float *)(param_1 + 0x74) + (double)pfVar17[2]);
-                    pfVar18[4] = *(float *)(param_1 + 0xdc);
-                    pfVar18[5] = *(float *)(param_1 + 0xe0);
-                    pfVar18[6] = *(float *)(param_1 + 0xe4);
-                    pfVar18[7] = *(float *)(param_1 + 0xe8);
-                }
-                local_1c = (float)((double)local_1c - _D_001D27B0);
+        }
+        if (pending > 0.0f && !p->active) {
+            if (self->mode == 1) {
+                p->active = 1;
+                p->birth = t;
+                p->life = _func_00131760() * self->lifeRange + self->lifeBase;
+                p->vel[0] = (_func_00131760() - 0.5f) * self->velRange[0] + self->velBase[0];
+                p->vel[1] = (_func_00131760() - 0.5f) * self->velRange[1] + self->velBase[1];
+                p->vel[2] = (_func_00131760() - 0.5f) * self->velRange[2] + self->velBase[2];
+                _func_0012EA60(p->vel);
+                _func_0012ECA0(p->vel, (_func_00131760() - 0.5f) * self->speedRange + self->speedBase);
+                vec3_rotate(p->vel, mtx);
+                v->pos[0] = ((float *)&mtx->pos)[0];
+                v->pos[1] = ((float *)&mtx->pos)[1];
+                v->pos[2] = ((float *)&mtx->pos)[2];
+                p->vel[0] += self->offset[0];
+                p->vel[1] += self->offset[1];
+                p->vel[2] += self->offset[2];
+                v->uv.c[0] = self->uv.c[0];
+                v->uv.c[1] = self->uv.c[1];
+                v->uv.c[2] = self->uv.c[2];
+                v->uv.c[3] = self->uv.c[3];
             }
-            pcVar16 += 0x18;
-            pfVar17 += 6;
-            i++;
-        } while (i < *(unsigned int *)(param_2 + 0x148));
+            pending -= 1.0f;
+        }
     }
-    *(float *)(param_1 + 0x5c) = t;
-    return 1;
+    self->lastTime = t;
+    return true;
 }
 #pragma optimize("", on)
 int func_0011F200(int *param_1)
