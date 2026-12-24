@@ -270,83 +270,71 @@ static __declspec(noinline) void _func_0013A4F0(S960 *obj)
 
 static __declspec(noinline) void _func_0013A700(S960 *obj)
 {
-  int param_1 = (int)obj;
   int vec3_sub(...);
+  float func_0012E940(...);
+  float func_0012EA60(...);
+  float func_0012E8C0(...);
   extern char D_00332B60[], D_00332B50[], D_00332B30[], D_00332B70[];
-  double vec3_length(...);
-  void func_0013A1B0(int, int);
-  int func_0012EA60(...);
-  double func_0012E8C0(...);
-  void func_0013A120(float);
-  extern float D_001D27EC, D_001D27B0, D_001D27B8, D_001D8FAC, D_001DFA18, D_001D290C, D_001DFA14, D_001DFA10, D_00332B18;
-  int __stdcall func_001B0346(int, int);
-  int _ftol2(...);
+  extern float D_00332B18;
+  void func_0013A1B0(S960 *, int);
+  int __stdcall func_001B0346(int, unsigned int);
   int __stdcall func_001AF961(int, int);
-  void func_0013A470(int);
-  float fVar1, fVar2, local_1c;
-  double lVar4, lVar5;
-  char local_18[12], local_c[12];
+  void func_0013A470(S960 *);
+  float diff[3];
+  float vel[3];
+  float len, vol, t, pan, gain, doppler, freq;
 
-  vec3_sub(local_18, param_1 + 0x28, D_00332B60);
-  lVar4 = vec3_length(local_18);
-  fVar1 = (float)lVar4;
-  if (lVar4 < (double)*(float *)(param_1 + 0x5c)) {
-    if (*(char *)(param_1 + 0x1d) == '\0') {
-      func_0013A1B0(param_1, *(int *)(param_1 + 0x24));
+  vec3_sub(diff, (char *)obj + 0x28, D_00332B60);
+  len = func_0012E940(diff);
+  if (len >= *(float *)((char *)obj + 0x5c)) {
+    if (obj->b && obj->c) {
+      func_001AF961(obj->g, -10000);
+      func_0013A470(obj);
     }
-    if (fVar1 < *(float *)(param_1 + 0x58) == (fVar1 == *(float *)(param_1 + 0x58))) {
-      local_1c = D_001D27B0 - (fVar1 - *(float *)(param_1 + 0x58)) / (*(float *)(param_1 + 0x5c) - *(float *)(param_1 + 0x58));
-      fVar2 = D_001D27B0;
-    } else {
-      local_1c = 1.0f;
-      fVar2 = (D_001D27B0 / *(float *)(param_1 + 0x58)) * fVar1;
-      fVar2 = fVar2 * fVar2;
-    }
-    fVar2 = D_001D27B0 - fVar2 * D_001D27EC;
-    func_0012EA60(local_18);
-    lVar4 = func_0012E8C0(D_00332B50, local_18);
-    lVar4 = (lVar4 + (double)D_001D27B0) * (double)D_001D27EC;
-    if (fVar1 < D_001D27B0 != (fVar1 == D_001D27B0)) {
-      lVar4 = (double)D_001D27EC;
-    }
-    lVar4 = (((double)D_001D27B0 - (double)fVar2) * lVar4 + (double)fVar2) * (double)local_1c;
-    if (*(int *)(param_1 + 0x78) != 0) {
-      lVar4 = lVar4 * (double)*(float *)(*(int *)(param_1 + 0x78) + 0x18);
-    }
-    _func_0013A120((S960 *)param_1, (float)(lVar4 * (double)*(float *)(param_1 + 0x6c)));
-    func_0012E8C0(D_00332B30, local_18);
-    if (*(float *)(param_1 + 0x74) == D_001D27B8) {
-      lVar4 = (double)D_001D27B0;
-    } else {
-      vec3_sub(local_c, D_00332B70, param_1 + 0x48);
-      lVar4 = func_0012E8C0(local_c, local_18);
-      lVar4 = ((double)D_001D8FAC - lVar4 * (double)*(float *)(param_1 + 0x74) * (double)D_00332B18) * (double)D_001DFA18;
-    }
-    if (((*(unsigned char *)(param_1 + 0x10) & 0x20) != 0) || (lVar4 != (double)D_001D27B0)) {
-      lVar5 = (double)*(int *)(param_1 + 0x68);
-      if (*(int *)(param_1 + 0x68) < 0) {
-        lVar5 = lVar5 + (double)D_001D290C;
-      }
-      if (D_001DFA14 < (float)(lVar5 * lVar4)) {
-        func_001B0346(*(int *)(param_1 + 0x88), 0x2edef);
-        *(int *)(param_1 + 0x10) = 0;
-        return;
-      }
-      if ((float)(lVar5 * lVar4) < D_001DFA10) {
-        func_001B0346(*(int *)(param_1 + 0x88), 0xbc);
-        *(int *)(param_1 + 0x10) = 0;
-        return;
-      }
-      func_001B0346(*(int *)(param_1 + 0x88), _ftol2());
-      *(int *)(param_1 + 0x10) = 0;
-      return;
-    }
-    *(int *)(param_1 + 0x10) = 0;
-  } else if ((*(char *)(param_1 + 0x1d) != '\0') && (*(int *)(param_1 + 0x24) != 0)) {
-    func_001AF961(*(int *)(param_1 + 0x88), 0xffffd8f0);
-    func_0013A470(param_1);
     return;
   }
+  if (!obj->b)
+    func_0013A1B0(obj, obj->c);
+  if (len <= *(float *)((char *)obj + 0x58)) {
+    t = 1.0f / *(float *)((char *)obj + 0x58);
+    vol = 1.0f;
+    t *= len;
+    t *= t;
+  } else {
+    t = 1.0f;
+    vol = 1.0f - (len - *(float *)((char *)obj + 0x58)) / (*(float *)((char *)obj + 0x5c) - *(float *)((char *)obj + 0x58));
+  }
+  t = 1.0f - t * 0.5f;
+  func_0012EA60(diff);
+  pan = (func_0012E8C0(D_00332B50, diff) + 1.0f) * 0.5f;
+  if (len <= 1.0f)
+    pan = 0.5f;
+  gain = ((1.0f - t) * pan + t) * vol;
+  if (obj->f)
+    gain *= *(float *)(obj->f + 0x18);
+  _func_0013A120(obj, gain * obj->e);
+  func_0012E8C0(D_00332B30, diff);
+  if (*(float *)((char *)obj + 0x74) != 0.0f) {
+    vec3_sub(vel, D_00332B70, (char *)obj + 0x48);
+    doppler = (700.0f - func_0012E8C0(vel, diff) * *(float *)((char *)obj + 0x74) * D_00332B18) * (1.0f / 700.0f);
+  } else {
+    doppler = 1.0f;
+  }
+  if ((obj->flags & 0x20) || doppler != 1.0f) {
+    freq = obj->d * doppler;
+    if (freq > 191983.0f) {
+      func_001B0346(obj->g, 0x2edef);
+      obj->flags = 0;
+      return;
+    }
+    if (freq < 188.0f) {
+      func_001B0346(obj->g, 0xbc);
+      obj->flags = 0;
+      return;
+    }
+    func_001B0346(obj->g, (unsigned int)freq);
+  }
+  obj->flags = 0;
 }
 
 void _func_0013A1B0(S960 *, int);
