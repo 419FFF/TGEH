@@ -272,7 +272,24 @@ extern void __cdecl vec3_rotate(void *, void *);
 extern void __cdecl _func_0012E650(void *, void *);
 extern void __cdecl vec3_sub(void *, void *, void *);
 extern float __cdecl _func_00131610(float, float, int);
-extern void __cdecl _func_0012FE20(void *, int, float, int);
+extern float __cdecl _func_00131610(float, float);
+extern void __cdecl _func_0012FE20(void *, float, float, float);
+struct ShotVec { float x, y, z; };
+struct ShotVec4 { float x, y, z, w; };
+struct ShotMatrix { float m[3][4]; ShotVec pos; float w; };
+struct ShotState { int state; char unk4[0x18]; float y; float time; ShotVec velocity; char index; };
+struct ShotTarget {
+    char unk0[0x2c]; int node; char unk30[0xb8]; ShotVec pos; char unkF4[8]; float radius; char unk100[0x10];
+    ShotState shot;
+};
+struct ShotList {
+    int count; ShotTarget *objs[62]; int level; char unk100[0x370]; float speeds[4]; char speed;
+};
+struct ShotOwner {
+    char unk0[0x2c]; int node; char unk30[0xb8]; ShotVec pos; char unkF4[8]; float radius; char unk100[0x10];
+    ShotList *list;
+};
+extern void __cdecl vec3_scale(void *, void *, float);
 extern float __cdecl vec3_length(void *);
 extern void __cdecl _func_0012F0F0(void *);
 extern void __cdecl _func_0012EA60(void *);
