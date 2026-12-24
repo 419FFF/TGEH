@@ -124,19 +124,6 @@ static __forceinline int WRAP3(int x)
     return x < 0 ? 2 - (2 - x) % 3 : x % 3;
 }
 
-static __forceinline int WrapIndex(int x, int n)
-{
-    if (x < 0)
-        return n - 1 - (n - 1 - x) % n;
-    return x % n;
-}
-
-static __forceinline int WrapIndex2(int x, int n)
-{
-    int last = n - 1;
-    return x >= 0 ? x % n : last - (last - x) % n;
-}
-
 #pragma optimize("y", on)
 void _func_000F63F0(void)
 {
