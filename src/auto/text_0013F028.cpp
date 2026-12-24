@@ -37,10 +37,11 @@ extern "C" int __stdcall func_00142B00(int funclet, int registration, int code);
 /* C++ runtime exception registration that guards a call to a catch block. */
 struct CatchGuard { unsigned long next; int handler; int cookie; int func_info; int registration; int depth; };
 unsigned int func_0013F048(unsigned int *p, unsigned int a1, unsigned int a2, unsigned int *a3);
-#pragma intrinsic(__readfsdword)
+#pragma optimize("t", on)
 int func_0013F0D2(void)
 {
     int result = 0;
+    _ReadWriteBarrier();
     volatile int *record = (volatile int *)__readfsdword(0);
     if (record[1] == (int)func_0013F048) {
         int saved = *(int *)(record[3] + 0xc);
@@ -49,6 +50,7 @@ int func_0013F0D2(void)
     }
     return result;
 }
+#pragma optimize("", on)
 extern int _D_002E8BE0;
 void __stdcall func_0013F0F5(int value) {
     extern void __stdcall func_0013F0FE(int);
@@ -278,7 +280,13 @@ extern void helper(void); void __stdcall func_0013F5CD(int a,int b) { register i
 void __stdcall _func_0013F5D2(void) {}
 
 extern "C" __declspec(dllimport) void __stdcall RtlUnwind(void *, void *, void *, void *);
-void __stdcall func_0013F5D9(void *a, int *b) { RtlUnwind(a, 0, b, 0); b[1] &= ~2; }
+void __stdcall func_0013F5D9(void *a, int *b)
+{
+  volatile unsigned int new_var;
+  RtlUnwind(a, 0, b, 0);
+  new_var = ~2;
+  b[1] &= new_var & 0xFFu;
+}
 
 long long func_0013F62B(int a, int b, int c, int d)
 {
@@ -509,6 +517,7 @@ __declspec(noreturn) void func_00142A90(void);
 #pragma optimize("s", on)
 void __stdcall func_0013FE5B(void *ptr, unsigned size, int count, void (__fastcall *dtor)(void *))
 {
+    extern void func_00142A90(void);
     unsigned long **ep;
     unsigned long *rec;
     int r;
@@ -564,7 +573,7 @@ void __fastcall func_0013FB1C(int *a, int b)
     a[0] = (int)&D_001E1AB4;
     func_00143691(14);
     __try {
-        if ((void *)a[1])
+        if (a[1] != 0)
             func_001436BF((void *)a[1]);
     } __finally {
         func_001435DF(14);
@@ -626,7 +635,7 @@ int _func_0013FC5F(int arg)
 {
     void _func_0014386D();
     void _func_00143876();
-    volatile int result;
+    int result;
     _func_0014386D();
     __try {
         result = func_0013FBB7(arg);
