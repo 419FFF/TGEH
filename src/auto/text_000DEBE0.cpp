@@ -42,7 +42,7 @@ inline void func_000DEC50(int door, int b, int c, int d)
 }
 #pragma auto_inline(on)
 
-inline void func_000DED00(undefined4 param_1)
+void func_000DED00(undefined4 param_1)
 {
   switch(param_1) {
   case 0:
