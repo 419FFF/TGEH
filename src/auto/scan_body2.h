@@ -140,6 +140,8 @@
         continue;
     }
     for (; 0;) {
+#undef TRI
+#define TRI tri = tris
 #endif
         Tri6B690 *tri;
         LD1;
