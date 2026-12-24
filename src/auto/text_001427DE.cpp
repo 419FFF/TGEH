@@ -482,11 +482,6 @@ void _func_001432F6(int n) {
  }
  *_func_001460D6() = 0x21;
 }
-static __forceinline unsigned int flagBits_0014331E(unsigned int flags, unsigned int bits)
-{
-  return flags & bits;
-}
-
 int _func_0014331E(unsigned char flags)
 {
   if (flags & 0x20)
