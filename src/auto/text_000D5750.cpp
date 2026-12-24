@@ -75,15 +75,15 @@ extern "C" void func_000D5750(char c)
 
 void func_000D5810(void)
 {
-  extern signed char D_0031E4E0;
-  signed char *new_var;
+  extern char D_0031E4E0;
+  char *new_var;
   extern int D_00307D08;
   extern int D_00313AD0;
   extern int D_0031B9D0;
   extern char D_001DAE60;
   extern char D_001DAE54;
   short new_var2;
-  extern signed char D_0031BCA0[];
+  extern unsigned char D_0031BCA0;
   int func_001031C0(...);
   int func_00103990(...);
   int base;
