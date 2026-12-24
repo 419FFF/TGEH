@@ -86,19 +86,161 @@ struct SweepQuery {
 };
 
 #pragma intrinsic(memcpy, memset)
-void func_0006D7A0(int param_1, int *param_2, uint *param_3)
+void func_0006D7A0(SweepObject *self, SweepMatrix *m, SweepQuery *query)
 {
-#define A 3
-#define B 0
-#define CURLOCAL
-#define BOXLOCAL
-#define TAIL_COPY { struct V4 { float x, y, z, w; }; struct M4 { V4 r[4]; }; M4 *t = (M4 *)param_2; M4 *f = (M4 *)saved; t->r[0] = f->r[0]; t->r[1] = f->r[1]; t->r[2] = f->r[2]; t->r[3] = f->r[3]; }
-#define STEP_EXIT break
-#define STEP_IF COPYF(cur, dir);
-#define STEP_ELSE COPYF(cur, work.rem);
-#define STEP_FILL CP(p.size, VEC(param_1 + 0xf4)); CP(p.at, VEC(param_1 + 0xe8)); p.mtx = param_2; p.flags = param_3[4]; COPYF(p.d, cur); p.owner = param_1; p.list = list; p.base = param_1 + 0xa0; p.speed = move.speed; p.hit = 0;
-#define LAST_FILL CP(p.size, VEC(param_1 + 0xf4)); CP(p.at, VEC(param_1 + 0xe8)); p.mtx = param_2; p.flags = param_3[4]; p.owner = param_1; p.list = list; p.base = param_1 + 0xa0; p.speed = move.speed; p.hit = 0;
-#include "step_body.h"
+  int func_00011CB0(...);
+  int func_000696A0(SweepVec *, float, SweepList *, SweepObject *);
+  int func_0012E590(...);
+  int func_0012E5F0(...);
+  float func_0012E940(...);
+  int func_0006C850(...);
+  int func_0012ED20(void *, void *, float);
+  int func_00110060(...);
+  int func_0012F7A0(...);
+  float func_00131210(float);
+  int func_0012F310(...);
+  int func_0012F250(...);
+  bool func_00112250(...);
+  int func_0012ECA0(void *, float);
+  float func_0012EB70(...);
+  float func_0012E9D0(...);
+  int func_0012E6D0(...);
+  SweepList local;
+  SweepVec target;
+  SweepMatrix saved;
+  SweepVec dir;
+  SweepVec rem;
+  SweepVec v;
+  int depth;
+  float len;
+  float step;
+  SweepList *list;
+
+  query->result = 0;
+  func_00011CB0(&saved, m);
+  list = query->list;
+  if (list == 0) {
+    func_000696A0(&m->pos, 250.0f, &local, self);
+    list = &local;
+  } else if (query->flags & 0x200) {
+    memcpy(local.entries, list->entries, list->count * sizeof(SweepEntry));
+    local.count = list->count;
+    list = &local;
+  }
+  v.x = 0.0f;
+  v.y = 0.0f;
+  v.z = 0.0f;
+  if (query->flags & 8)
+    func_0012E590(&v, &query->delta);
+  func_0012E5F0(&target, &v, &m->pos);
+  depth = query->depth;
+  if (depth == 0)
+    depth = 5;
+  len = func_0012E940(&v);
+  if (len > 0.01f) {
+    int n;
+    int j;
+    func_0012ED20(&dir, &v, 1.0f / len);
+    if (query->flags & 0x200) {
+      SweepMatrix inverse;
+      SweepMatrix objMtx;
+      SweepMatrix mtx;
+      SweepVec objPos;
+      SweepVec4 offset;
+      SweepVec4 center;
+      SweepVec box;
+      int i;
+      step = self->size[1];
+      func_00110060(self->frame, &mtx);
+      center = self->center;
+      center.y += v.y * 0.5f;
+      func_0012F7A0(&center, &mtx);
+      mtx.SetPos(center);
+      box = *(SweepVec *)self->size;
+      box.y += func_00131210(v.y * 0.5f);
+      func_0012F310(&inverse, &mtx);
+      for (i = 0; i < list->count; i++) {
+        if (list->entries[i].obj) {
+          objPos = list->entries[i].obj->pos;
+          func_00110060(list->entries[i].obj->frame, &objMtx);
+          offset = list->entries[i].obj->offset;
+          func_0012F7A0(&offset, &objMtx);
+          objMtx.SetPos(offset);
+          func_0012F250(&mtx, &objMtx, &inverse);
+          if (!func_00112250(&box, &mtx, &objPos)) {
+            list->entries[i] = list->entries[list->count - 1];
+            list->count--;
+            i--;
+          }
+        }
+      }
+    } else {
+      float *size = self->size;
+      float least = size[0];
+      int i = 1;
+      do {
+        if (least > size[i])
+          least = size[i];
+        i++;
+      } while (i != 3);
+      step = least;
+    }
+    func_0012ECA0(&dir, step);
+    n = (int)(len / step);
+    func_0012EB70(&rem, &v);
+    func_0012ECA0(&rem, len - n * step);
+    for (j = 0; j != n + 1; j++) {
+      SweepVec delta;
+      SweepParams p;
+      if (j < n) {
+        delta = dir;
+      } else {
+        delta = rem;
+        if (func_0012E9D0(&rem) == 0.0f)
+          continue;
+      }
+      p.size = *(SweepVec *)self->size;
+      p.center = self->center;
+      p.mtx = m;
+      p.mask = query->mask;
+      p.delta = delta;
+      p.owner = self;
+      p.list = list;
+      p.base = self->base;
+      p.depth = depth;
+      p.hit = false;
+      func_0006C850(query, &p);
+      if (p.hit)
+        query->result |= 0x20;
+      if (query->result & 1)
+        break;
+    }
+  } else {
+    SweepParams p;
+    memset(&p, 0, sizeof(p));
+    p.size = *(SweepVec *)self->size;
+    p.owner = self;
+    p.center = self->center;
+    p.mtx = m;
+    p.mask = query->mask;
+    p.list = list;
+    p.base = self->base;
+    p.depth = depth;
+    p.hit = false;
+    func_0006C850(query, &p);
+    if (p.hit)
+      query->result |= 0x20;
+  }
+  query->result |= 0x40;
+  if (query->result & 0x20) {
+    *m = saved;
+    query->result -= 0x40;
+  } else {
+    func_0012E6D0(&query->moved, &m->pos, &target);
+    if (!(func_0012E9D0(&query->moved) > 0.01f))
+      query->result -= 0x40;
+  }
+  query->flags = 0;
 }
 
 /* 17 functions from 0x0006D7A0 to 0x0006E753, found by Ghidra. */
