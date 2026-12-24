@@ -16,7 +16,14 @@
   float func_0012EB70(...);
   float func_0012E9D0(...);
   int func_0012E6D0(...);
+#ifdef OPASSIGN
+  struct V {
+    float x, y, z;
+    __forceinline V &operator=(const V &o) { x = o.x; y = o.y; z = o.z; return *this; }
+  };
+#else
   struct V { float x, y, z; };
+#endif
   struct Mtx {
     int m[12]; int at[4];
     __forceinline void copy(const int *o, int *pos) {
