@@ -308,7 +308,7 @@ struct Text {
 #define b2 ((char *)t2.s)
 #define b3 ((char *)t3.s)
 
-#pragma optimize("gty", on)
+#pragma optimize("y", on)
 /* The body of func_00073260 (text_000727F0.cpp), which takes a in ebx only as a static function. */
 static __declspec(noinline) MenuItem *func_00073260(MenuItem *a, MenuItem *b, MenuItem *c, MenuItem *d, MenuItem *e, MenuItem *f, MenuItem *g, MenuItem *h, MenuItem *i)
 {
@@ -389,8 +389,8 @@ void _func_00077190(void)
     char *s4 = get_localized_string(D_001D56EC);
     char *s5 = get_localized_string(D_001D60CC);
     char *s6 = get_localized_string(D_001D62B8);
-    Text t0, t1, t2, t3;
     MenuItem a, b, c, d, e, f, g;
+    Text t0, t1, t2, t3;
 
     sprintf(b0, D_001D5FF8, 0, get_localized_string(D_001D62B0));
     sprintf(b1, D_001D4E88, get_localized_string(D_001D62A4));
@@ -403,10 +403,10 @@ void _func_00077190(void)
         SET(c, b2, 10, 0);
         SET(d, b3, 7, 0);
     } else {
-        D_00313A78 = D_0031151A;
-        D_00313A7A = D_0031151B;
         SET(c, b2, 10, 0);
         SET(d, b3, 7, 0);
+        D_00313A78 = D_0031151A;
+        D_00313A7A = D_0031151B;
         func_00100BC0(D_00313A78 * 0.1f);
         func_00104050(D_00313A78 * 0.1f);
         func_00100BE0(D_00313A7A * 0.1f);
