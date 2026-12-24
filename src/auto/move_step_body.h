@@ -176,9 +176,9 @@
 #endif
       Params p;
       if (j < n) {
-        COPYA(d, dir);
+        COPYA(DV, dir);
       } else {
-        COPYA(d, rem);
+        COPYA(DV, rem);
         if (func_0012E9D0(&rem) == 0.0f) continue;
       }
 #if B(12)
