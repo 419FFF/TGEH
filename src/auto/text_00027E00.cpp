@@ -63,7 +63,7 @@ void _func_00027E00(void* arg)
     float vec3_length(void*); void _func_0011C3E0(void*); char *_func_000F8F40(void*); void _func_0011C3B0(void*, void*, void*);
     char *p = (char*)arg;
     char *obj;
-    unsigned int i; int x; Vec4 pos, v1, v2; float o[2]; char *b, *a, *b2;
+    unsigned int i; int x; Vec4 pos, v1; float o[2]; char *b, *a, *b2;
     if (*(int*)(p + 0x114) == (int)&_D_0000FFFF) _func_00027A70(p);
     obj = *(char**)(p + 0x2c);
     if (*(unsigned char*)(obj + 0x22) == _D_003268B0) {
