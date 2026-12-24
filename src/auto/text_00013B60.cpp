@@ -3,9 +3,7 @@
 #include "ghidra.h"
 struct Vec13B60 { float x, y, z; };
 
-#pragma optimize("s", on)
 #include "actor_colour.h"
-#pragma optimize("", on)
 
 /* what func_00013FB0's object keeps at +0x110 */
 struct S_00013FB0 {
@@ -194,7 +192,7 @@ void func_00013E50(int p)
 #define HIT (*(char *)(param_1 + 0x174))
 #define PLAY(n, v, blend) anim_play(ANIM, n, (v)->x, (v)->y, (v)->z, blend)
 
-#pragma optimize("t", on)
+#pragma code_seg(".text$a")
 void func_00013FB0(int param_1)
 {
   extern char D_001D29E4[];
