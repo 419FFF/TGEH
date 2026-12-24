@@ -146,11 +146,7 @@
             self->state = 0x1e;
             return;
         }
-#if K & 64
-        end = *SIZE();
-#else
-        jump_copy(&end, SIZE());
-#endif
+        GETSIZE();
         jump_copy(&start, &object->size);
         func_0002E000(self, &start, &end, 0.2f, 0);
         func_000700B0(self->unkA4);
