@@ -160,6 +160,37 @@ extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA
     func_00110330(snd, (on)); \
   } while (0)
 
+static __forceinline void fade_state(int &state, float &level, char on)
+{
+  if (on) {
+    if (state == 0) {
+      state = 1;
+      level = 0.0f;
+    }
+  } else if (state == 2) {
+    state = 3;
+    level = 0.5f;
+  }
+}
+
+static __forceinline void fade_door(int &door, int &sb, float &lb, int &sc, float &lc, char &flag)
+{
+  if (door == 0) {
+    fade_state(sb, lb, flag);
+    fade_state(sc, lc, 0);
+  }
+  if (door == 1) {
+    fade_state(sb, lb, 0);
+    fade_state(sc, lc, flag);
+  }
+}
+
+static __forceinline void light_inline(char &flag, int mesh, int on)
+{
+  flag = on;
+  func_00110330(mesh, on);
+}
+
 /* old
 {
 
