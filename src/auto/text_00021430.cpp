@@ -157,140 +157,93 @@ void func_00021900(int o)
 
 void func_00021BD0(int param_1)
 {
-  extern int D_00313B60;
-  int func_001100A0(...);
-  int func_000A2B20(...);
-  int func_000A2B40(...);
-  int func_000A2B60(...);
-  int func_000A2B80(...);
-  int func_000A2BA0(...);
-  int func_000A2BC0(...);
-  int func_000A2AE0(...);
-  int func_000A2B00(...);
+  extern char *D_00313B60;
   extern int D_00313B54;
-  int func_000A2AA0(...);
-  int func_000A2AC0(...);
-  int func_000A2A00(...);
-  int func_000A2A50(...);
-  extern float D_001D3328;
-  extern float D_001D27B0;
-  extern float D_001D3324;
-  extern float D_001D3320;
-  int iVar2;
-  int iVar3;
-  int iVar5;
-  unsigned int uVar6;
-  int local_14[1];
-  float v[2];
-  int local_8[2];
+  extern float D_001D3324, D_001D3320;
+  int func_001100A0(...);
+  int func_000A2B20(...), func_000A2B40(...), func_000A2B60(...), func_000A2B80(...);
+  int func_000A2BA0(...), func_000A2BC0(...), func_000A2AE0(...), func_000A2B00(...);
+  int func_000A2AA0(...), func_000A2AC0(...), func_000A2A00(...), func_000A2A50(...);
+  char *cam = D_00313B60;
+  char *obj = *(char **)(param_1 + 0x110);
+  int screen, pos;
+  float a[2], b[2];
+  int index;
 
-  iVar5 = D_00313B60;
-  iVar3 = param_1;
-  iVar2 = *(int *)(param_1 + 0x110);
-  func_001100A0(iVar5,&param_1);
-  func_001100A0(*(int *)(iVar3 + 0x2c),local_14);
-  iVar3 = *(int *)(iVar2 + 0x68);
-  if ((iVar3 < 4) || (7 < iVar3)) {
-    *(int *)(iVar2 + 0x88) = 0x447a0000;
-  }
-  else {
-    *(int *)(iVar2 + 0x88) = 0x44fa0000;
-  }
-  switch(iVar3) {
+  func_001100A0(D_00313B60, &screen);
+  func_001100A0(*(int *)(param_1 + 0x2c), &pos);
+  if (*(int *)(obj + 0x68) >= 4 && *(int *)(obj + 0x68) <= 7)
+    *(float *)(obj + 0x88) = 2000.0f;
+  else
+    *(float *)(obj + 0x88) = 1000.0f;
+  switch (*(int *)(obj + 0x68)) {
   case 1:
-    func_000A2B20(v);
-    func_000A2B40(local_8);
+    func_000A2B20(a);
+    func_000A2B40(b);
     break;
   case 2:
-    func_000A2B60(v);
-    func_000A2B80(local_8);
+    func_000A2B60(a);
+    func_000A2B80(b);
     break;
   case 3:
-    func_000A2BA0(v);
-    func_000A2BC0(local_8);
+    func_000A2BA0(a);
+    func_000A2BC0(b);
     break;
   case 4:
   case 5:
   case 6:
   case 7:
-    func_000A2AE0(iVar3 + -4,v);
-    func_000A2B00(*(int *)(iVar2 + 0x68) + -4,local_8);
+    func_000A2AE0(*(int *)(obj + 0x68) - 4, a);
+    func_000A2B00(*(int *)(obj + 0x68) - 4, b);
     break;
-  case 0xe:
-    func_000A2A00(v);
-    func_000A2A50(local_8);
+  case 14:
+    func_000A2A00(a);
+    func_000A2A50(b);
     break;
   case 8:
   case 9:
   case 10:
-  case 0xb:
-  case 0xc:
-  case 0xd:
-  case 0x16:
-    uVar6 = 0;
-    switch(D_00313B54) {
+  case 11:
+  case 12:
+  case 13:
+  case 22:
+    index = 0;
+    switch (D_00313B54) {
     case 3:
     case 4:
-      uVar6 = 0;
+      index = 0;
       break;
     case 5:
-      uVar6 = iVar3 - 8;
+      index = *(int *)(obj + 0x68) - 8;
       break;
     case 6:
-      if (iVar3 == 8) {
-        uVar6 = 1;
-      }
-      if (iVar3 == 9) {
-        uVar6 = 0;
-      }
-      if (iVar3 == 10) {
-        uVar6 = 2;
-      }
+      if (*(int *)(obj + 0x68) == 8) index = 1;
+      if (*(int *)(obj + 0x68) == 9) index = 0;
+      if (*(int *)(obj + 0x68) == 10) index = 2;
       break;
     case 7:
-      if (iVar3 == 8) {
-        uVar6 = 0;
-      }
-      if (iVar3 == 9) {
-        uVar6 = 1;
-      }
-      if (iVar3 == 10) {
-        uVar6 = 2;
-      }
+      if (*(int *)(obj + 0x68) == 8) index = 0;
+      if (*(int *)(obj + 0x68) == 9) index = 1;
+      if (*(int *)(obj + 0x68) == 10) index = 2;
       break;
     case 8:
-      if (iVar3 == 8) {
-        uVar6 = 0;
-      }
-      if (iVar3 == 9) {
-        uVar6 = 0;
-      }
-      if (iVar3 == 10) {
-        uVar6 = 1;
-      }
-      if (iVar3 == 0xb) {
-        uVar6 = 2;
-      }
-      if (iVar3 == 0xc) {
-        uVar6 = 3;
-      }
-      if (iVar3 == 0xd) {
-        uVar6 = 4;
-      }
-      if (iVar3 == 0x16) {
-        uVar6 = 5;
-      }
+      if (*(int *)(obj + 0x68) == 8) index = 0;
+      if (*(int *)(obj + 0x68) == 9) index = 0;
+      if (*(int *)(obj + 0x68) == 10) index = 1;
+      if (*(int *)(obj + 0x68) == 11) index = 2;
+      if (*(int *)(obj + 0x68) == 12) index = 3;
+      if (*(int *)(obj + 0x68) == 13) index = 4;
+      if (*(int *)(obj + 0x68) == 22) index = 5;
+      break;
     }
-    func_000A2AA0(uVar6,v);
-    func_000A2AC0(uVar6,local_8);
+    func_000A2AA0(index, a);
+    func_000A2AC0(index, b);
     break;
   }
-  *(float *)(iVar2 + 0x7c) =
-       (float)((((long double)v[0] + v[0]) * D_001D3328 - D_001D27B0) / *(float *)(iVar5 + 0xe4)) *
-       *(float *)(iVar2 + 0x88);
-  *(int *)(iVar2 + 0x84) = *(int *)(iVar2 + 0x88);
-  *(float *)(iVar2 + 0x80) = (float)(((long double)v[1] * D_001D3324 * (long double)D_001D3320 + D_001D27B0) / *(float *)(iVar5 + 0xe8)) * *(float *)(iVar2 + 0x88);
-  return;
+  *(float *)(obj + 0x7c) = ((a[0] + a[0]) * (1.0f / 640.0f) - 1.0f) / *(float *)(cam + 0xe4) * *(float *)(obj + 0x88);
+  float scale = *(float *)(obj + 0x88);
+  *(float *)(obj + 0x80) = (*(volatile float *)&a[1] * D_001D3324 * D_001D3320 + 1.0f) / *(float *)(cam + 0xe8) * *(float *)(obj + 0x88);
+  *(float *)(obj + 0x84) = scale;
 }
 
 void func_00021E40(int p, int other) {
@@ -315,23 +268,26 @@ void func_00021F20(int param_1)
   int func_00110060(...);
   int func_001105E0(...);
   extern int D_00313B60;
-  float *m;
-  float d[3];
-  float p[3];
+  struct V3 { float x, y, z; };
+  struct Part { char unk0[0x6c]; float scale; V3 base; V3 local; };
+  struct M44 { float _11, _12, _13, _14, _21, _22, _23, _24, _31, _32, _33, _34, _41, _42, _43, _44; };
+  M44 *m;
+  V3 d;
+  V3 p;
   __declspec(align(16)) float out[16];
-  float *s = *(float **)(param_1 + 0x110);
+  Part *s = *(Part **)(param_1 + 0x110);
   func_001100A0(D_00313B60, &m);
-  float *v = s + 0x1f;
-  p[0] = m[8] * v[2] + m[4] * v[1] + m[0] * v[0] + m[12];
-  p[1] = m[9] * v[2] + m[5] * v[1] + m[1] * v[0] + m[13];
-  p[2] = m[10] * v[2] + m[6] * v[1] + m[2] * v[0] + m[14];
-  d[0] = p[0] - s[0x1c];
-  d[1] = p[1] - s[0x1d];
-  d[2] = p[2] - s[0x1e];
+  for (int i = 0; i < 1; i++)
+    (&p.x)[i] = (&m->_11)[i] * s->local.x + (&m->_21)[i] * s->local.y + (&m->_31)[i] * s->local.z + (&m->_41)[i];
+  p.y = m->_12 * s->local.x + (m->_22 * s->local.y + m->_32 * s->local.z) + m->_42;
+  p.z = m->_13 * s->local.x + (m->_23 * s->local.y + m->_33 * s->local.z) + m->_43;
+  d.x = p.x - s->base.x;
+  d.y = p.y - s->base.y;
+  d.z = p.z - s->base.z;
   func_00110060(*(int *)(param_1 + 0x2c), out);
-  out[12] = d[0] * s[0x1b] + s[0x1c];
-  out[13] = d[1] * s[0x1b] + s[0x1d];
-  out[14] = d[2] * s[0x1b] + s[0x1e];
+  out[12] = d.x * s->scale + s->base.x;
+  out[13] = d.y * s->scale + s->base.y;
+  out[14] = d.z * s->scale + s->base.z;
   func_001105E0(*(int *)(param_1 + 0x2c), out, 0);
 }
 
