@@ -149,9 +149,13 @@
           opos[2] = *(int *)(obj + 0x38);
           func_00110060(*(int *)(obj + 0x2c), omtx);
           src = (int *)(e->obj + 0x40);
+#ifdef OPT_STRUCT
+          *(V *)opt = *(V *)(e->obj + 0x40);
+#else
           opt[0] = src[0];
           opt[1] = src[1];
           opt[2] = src[2];
+#endif
           func_0012F7A0(opt, omtx);
           omtx[12] = opt[0];
           omtx[13] = opt[1];
