@@ -42,7 +42,7 @@
 #define MCPG(d, s) MatrixCopy(d, s)
 #endif
 #ifndef BEGIN
-#define BEGIN(n) BeginQuery(n)
+#define BEGIN(n) D_0032F720 = 1; D_0032F724 = n; D_0032F728 = 0; D_0032F72C = 0; D_0032F730 = 0; D_0032F710 = D_00313B1C; D_0032F718 = 1000; D_0032F71C = 64; D_0032F714 = 0; D_0032F73C = 0.0f; D_0032F738 = 0.0f; D_0032F734 = 0.0f; D_0032F740 = 0.0f
 #endif
 #ifndef END
 #define END() EndQuery()
