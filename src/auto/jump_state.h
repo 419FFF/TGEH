@@ -49,7 +49,6 @@
     void func_00030A80(JumpObject *, JumpState *, float);
     void func_0002F450(JumpObject *, JumpState *);
     char *func_0009CC90(JumpObject *, char *);
-    void func_0002E000(JumpState *, JumpVec *, JumpVec *, float, int);
     void func_000700B0(int *);
     bool func_000302F0(JumpObject *, JumpState *);
     int func_000A1F50(int);
