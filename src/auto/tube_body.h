@@ -60,6 +60,7 @@
     float q[4][3]; float q0[3]; float q1[3]; float q2[3]; float q3[3]; \
     float u[2]; float u0, u1; float ang[2]; float a0, a1; \
     float s[2]; float c[2]; float s0, c0, s1, c1;
+#endif
     float func_0012E7B0(float *, float *);
     void func_0012EE00(float *, float *, float *);
     float func_0012EA60(float *);
