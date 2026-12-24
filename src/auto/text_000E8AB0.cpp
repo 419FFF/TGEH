@@ -3,10 +3,10 @@
 static int D_00323EA8;
 struct Ent_00323500 { int obj; int state; int unk8; int unkC; float m[16]; float f50; int f54; int unk58; int unk5C; };
 struct Mat_00323AB0 { float m[16]; };
-int func_0009C590(...); int func_00110060(...); int func_001105E0(...);
 /* Moves an object to where the named marker of the level is. */
 static __forceinline void place_at_marker(int obj, const void *name)
 {
+ int func_0009C590(...); void func_00110060(int, float *); void func_001105E0(int, const float *, int);
  __declspec(align(16)) float m[16];
  int marker = func_0009C590(name);
  func_00110060(*(int *)(marker + 0x2c), m);
@@ -315,15 +315,14 @@ void func_000E9740(void)
  extern char D_001DC6D4,D_001D95B0,D_001D958C,D_001DC6C8,D_001DC6BC,D_001D9508,D_001D9480,D_001D29C7,D_001D94E4,D_001DC6B0;
  extern int D_00323E6C,D_00323E70,D_00323E74,D_00323E88,D_00323EAC,D_00323E9C,D_00323EA0,D_00323EA4,D_00323EA8,D_00323EB8,D_00323EBC,D_00323EC0,D_00323EC4,g_player;
  extern float D_00323E8C,D_00323EB0,D_00323EB4,D_00323E84,D_00323E80,D_00323ECC,D_00323ED0,D_00323ED4,D_00323E68;
- __declspec(align(16)) int a[16],b[16];
- int p,q;
+ __declspec(align(16)) int a[16];
  func_0005CCC0(17);
  func_00110060(*(int*)(func_0009C590(&D_001DC6D4)+44),a);
  D_00323E6C=a[12];D_00323E70=a[13];D_00323E74=a[14];
  D_00323E88=func_0009C590(&D_001D95B0);D_00323E8C=0;
- D_00323EAC=func_0009C590(&D_001D958C);p=D_00323E88;D_00323EB0=0;D_00323EB4=0;
- q=func_0009C590(&D_001DC6C8);func_00110060(*(int*)(q+44),b);func_001105E0(*(int*)(p+44),b,1);
- p=D_00323EAC;q=func_0009C590(&D_001DC6BC);func_00110060(*(int*)(q+44),b);func_001105E0(*(int*)(p+44),b,1);
+ D_00323EAC=func_0009C590(&D_001D958C);D_00323EB0=0;D_00323EB4=0;
+ place_at_marker(D_00323E88,&D_001DC6C8);
+ place_at_marker(D_00323EAC,&D_001DC6BC);
  func_00131990(&D_001D9508);
  D_00323E9C=func_000A1BB0(D_00323E88,&D_001D9480);
  D_00323EA0=func_000A1BB0(D_00323E88,&D_001D9480);
