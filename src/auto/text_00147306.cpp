@@ -68,9 +68,6 @@ int _func_00146A77(void) {
     return func_0013EF1F(-1);
 }
 #pragma optimize("", on)
-extern "C" char D_0000FFFF;
-
-extern void func_00146A8B(unsigned short *, const unsigned short *);
 
 #pragma optimize("s", on)
 
@@ -145,21 +142,16 @@ extern "C" char D_00010000, D_0000FFFF;
 #pragma optimize("s", on)
 void __stdcall func_0014731A(unsigned short* text, char* out, int unused)
 {
- typedef __int64 (__stdcall *LL4)(int,int,int,int);
  __int64 v=0;
- volatile int *parts=(volatile int*)&v;
  unsigned short first=*text;
+ int n=first;
  if(first) {
-  unsigned int c=first;
+  unsigned short c=n;
   do {
-   __int64 prod=((LL4)func_0013EEB0)(parts[0],parts[1],(int)&D_00010000,0);
-   prod+=(int)(unsigned short)c;
-   int *sum=(int*)&prod;
-   __int64 next=((LL4)func_00148B50)(sum[0],sum[1],-59,(int)&D_0000FFFF);
-   ++text;
+   v=(v*0x10000+c)%0xFFFFFFFFFFC5i64;
+   text++;
    c=*text;
-   v=next;
-  } while((unsigned short)c);
+  } while(c);
  }
  for(int i=11;i>=0;--i) out[i]=(char)func_00147306((int)(v>>((11-i)*4))&15);
  out[12]=0;
