@@ -505,7 +505,7 @@ extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA
   } \
   func_000DF3F0();
 
-#pragma optimize("y", on)
+#define turn_from(n) func_000DED00(n)
 /* old
 {
 
