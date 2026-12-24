@@ -108,7 +108,7 @@ void func_000D5810(void)
   {
     func_00103990(func_001031C0(D_0031B9D0, &D_001DAE54), 0);
   }
-  D_0031BCA0[*new_var] = ((D_0031BCA0[*new_var] + d) + 10) % 10;
+  ((char *)&D_0031BCA0)[*new_var] = ((((char *)&D_0031BCA0)[*new_var] + d) + 10) % 10;
 }
 
 extern int D_0031B914;
