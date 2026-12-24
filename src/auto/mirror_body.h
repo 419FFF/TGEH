@@ -345,7 +345,11 @@
     switch (mode) {
     case 0:
         func_00110330(D_00324948->node, 0);
+#if K & 32768
+        for (unsigned int i = 0; i < 3; i++) {
+#else
         for (i = 0; i < 3; i++) {
+#endif
             func_00110330(D_00324958[i], false);
             func_0012F970(m2, 0.0f);
             func_001105E0(D_00324958[i], m2, 0);
