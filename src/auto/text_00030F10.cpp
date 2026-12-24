@@ -4,11 +4,176 @@
 #include <xmmintrin.h>
 #include <string.h>
 
+struct JumpVec { float x, y, z; };
+struct JumpMatrix { float m[16]; };
+struct JumpClip { int anim, start, end; };
+struct JumpNode { char pad00[0x54]; JumpVec size; };
+struct JumpObject {
+    char pad00[0x2c];
+    int node;
+    int unk30;
+    float height;                   /* 0x34 */
+    char pad38[0x2c];
+    char anim[0x90];                /* 0x64 */
+    JumpVec size;                   /* 0xf4 */
+};
+/* A triangle hit by the move, its surface type in the last word. */
+struct JumpSurface { float m[3][4]; int unk30[3]; int type; };
+struct JumpHit { char pad00[0x13]; char kind; };
+
+/* The argument block of func_0006D7A0 (character movement and collision). */
+__declspec(align(16)) struct JumpQuery {
+    int type;
+    JumpVec move;
+    float radius;                   /* 0x10 */
+    float minX, minZ;
+    JumpVec unk1C, unk28;
+    int unk34[3];
+    unsigned int flags;             /* 0x40 */
+    int unk44[3];
+    JumpMatrix rope;                /* 0x50 */
+    float ground;                   /* 0x90 */
+    float water;                    /* 0x94 */
+    int unk98;
+    JumpVec normal;                 /* 0x9c */
+    JumpSurface surface;            /* 0xa8 */
+    int unkE8;
+    JumpHit *hit;                   /* 0xec */
+    int unkF0[0x12];
+    int ropeId;                     /* 0x138 */
+    int unk13C;
+    int unk140;
+    int unk144;
+    void (*callback)(void);         /* 0x148 */
+    void *context;                  /* 0x14c */
+    int unk150[4];
+};
+
+/* The jump's own part of the player's state. */
+struct Jump {
+    int state;
+    int lastState;
+    JumpClip *clips[6];             /* 0x08 */
+    int unk20[3];
+    float fallTime;                 /* 0x2c */
+    float poundTime;                /* 0x30 */
+    char landed;                    /* 0x34 */
+    char unk35;
+    char fromWater;                 /* 0x36 */
+    char moved;                     /* 0x37 */
+    int unk38[4];
+    float totalTime;                /* 0x48 */
+    int unk4C[3];
+    float airTime;                  /* 0x58 */
+    float unk5C;
+    float poundEnd;                 /* 0x60 */
+    float poundDelay;               /* 0x64 */
+    char again;                     /* 0x68 */
+};
+
+struct JumpState {
+    int state;
+    int unk04[3];
+    JumpMatrix mtx;                 /* 0x10 */
+    JumpMatrix home;                /* 0x50 */
+    float minX, minZ;               /* 0x90 */
+    JumpVec vel;                    /* 0x98 */
+    int unkA4[3];
+    JumpVec move;                   /* 0xb0 */
+    JumpVec unkBC, unkC8;
+    int unkD4[0x12];
+    JumpVec lastPos;                /* 0x11c */
+    JumpVec push;                   /* 0x128 */
+    JumpVec start;                  /* 0x134 */
+    JumpVec end;                    /* 0x140 */
+    JumpVec unk14C;
+    JumpVec takeoff;                /* 0x158 */
+    int unk164[0xf];
+    char dead;                      /* 0x1a0 */
+    char unk1A1;
+    char onRamp;                    /* 0x1a2 */
+    char unk1A3;
+    char unk1A4;
+    char thrown;                    /* 0x1a5 */
+    char unk1A6;
+    char unk1A7;
+    char bumped;                    /* 0x1a8 */
+    char unk1A9;
+    char canGrab;                   /* 0x1aa */
+    char unk1AB[2];
+    char looping;                   /* 0x1ad */
+    char loop;                      /* 0x1ae */
+    char unk1AF[9];
+    int unk1B8;
+    int inWater;                    /* 0x1bc */
+    int unk1C0;
+    int unk1C4;
+    int unk1C8[6];
+    float time;                     /* 0x1e0 */
+    float length;                   /* 0x1e4 */
+    int unk1E8;
+    float unk1EC;
+    int unk1F0;
+    float unk1F4;
+    int unk1F8;
+    int unk1FC[8];
+    int rope;                       /* 0x21c */
+    int unk220[0x18];
+    int anims[6];                   /* 0x280 */
+    int unk298[0x1e];
+    Jump jump;                      /* 0x310 */
+    int unk37C[0x25];
+    union { int i; float f; char c; } arg;  /* 0x410 */
+    union { int i; float f; } arg2; /* 0x414 */
+};
+struct JumpInput { float value; int unk04[3]; short pressed; char pad12[6]; };
+struct JumpPad { char pad00[0x10]; JumpInput *inputs; };
+
+static inline void jump_zero(JumpVec *v) { v->x = 0; v->y = 0; v->z = 0; }
+
+/* func_0002E000's body: starts the move from start to end. */
+static inline void jump_blend(JumpState *self, JumpVec *start, JumpVec *end, float length, char loop)
+{
+    self->length = length;
+    self->time = 0;
+    self->start.x = start->x;
+    self->start.y = start->y;
+    self->start.z = start->z;
+    self->end.x = end->x;
+    self->end.y = end->y;
+    self->end.z = end->z;
+    self->loop = loop;
+    if (loop) self->looping = 1;
+}
+
+/* Turns the distance really moved back into a fall speed when something stopped the fall. */
+static inline void jump_stop_fall(JumpState *self, float moved)
+{
+    extern float D_001E461C;
+    extern unsigned int D_001E4618;
+    if (D_001E461C * -40000.0f > self->vel.y && D_001E461C * self->vel.y < moved)
+        self->vel.y = D_001E4618 * moved;
+}
+
+/* The normal of a triangle (the function in text_000452F0.cpp: a static, its arguments go in registers). */
+static __declspec(noinline) void func_000459C0(float *normal, float (*tri)[4])
+{
+    void vec3_sub(float *, const float *, const float *);
+    void func_0012EE00(float *, const float *, const float *);
+    float func_0012EA60(float *);
+    float a[3], b[3];
+
+    vec3_sub(a, tri[1], tri[0]);
+    vec3_sub(b, tri[2], tri[0]);
+    func_0012EE00(normal, a, b);
+    func_0012EA60(normal);
+}
+
 #pragma optimize("y", on)
 void _func_00030F10(int param_1, int *p)
 {
   extern char D_002EEAA1, D_001E3A88, D_002EDC00;
-  extern int D_00307D08, D_00313AF8, D_00313A68, D_00313B34, D_00313AD0, g_player, D_00307CFC;
+  extern int D_00307D08, D_00313AF8, D_00313A68, D_00313B34, D_00313AD0, D_00307DF8, D_00307CFC;
   extern int D_001E3A48, D_00307DB4, D_001E3A94, D_003080FC, D_00307DD8, D_00313B54, D_00313AA8, D_00313B60, D_00313A88;
   extern int *D_002EAF84, *D_002EAF88;
   extern int D_00308158, D_00307D0C, D_003080F8;
@@ -23,7 +188,7 @@ void _func_00030F10(int param_1, int *p)
   void func_000A1D10(int, int, int, int, int, int);
   float func_000A1EE0(int);
   void func_000854E0(int, int);
-  int *object_get_property(int, char *, int);
+  int *func_0009C7A0(int, char *, int);
   void func_00030A80(int, int *, int);
   void func_0002F450(int, int *);
   int func_0009CC90(int, char *);
@@ -34,14 +199,14 @@ void _func_00030F10(int param_1, int *p)
   void func_00030AD0(int, int *, int);
   void func_000A1F10(int, int);
   char func_000B5650(int);
-  void vec3_scale(int *, int *, float);
+  void func_0012ED20(int *, int *, float);
   void func_0012ECA0(int *, float);
-  void vec3_add_to(int *, int *);
+  void func_0012E590(int *, int *);
   void func_0002E300(void);
   void func_0006D7A0(int, int *, int *);
   void func_0013E469(char *, char *, int);
   int func_00103210(char *);
-  void sound_play(int, int);
+  void func_00103990(int, int);
   void func_001031A0(int, float);
   void __fastcall func_000459C0(float *, int *);
   char func_0002D0F0(int *, int *, int *, int);
@@ -66,8 +231,8 @@ void _func_00030F10(int param_1, int *p)
   int *v;
   unsigned obj, h, k;
   float t, dt, d, f, f0, f1, g;
-  float b[3];
   float a[3];
+  float b[3];
   int c[0x58];
   float *cf = (float *)c;
   char path[256];
@@ -101,7 +266,7 @@ void _func_00030F10(int param_1, int *p)
             func_000A1D10(p[0xa1], 1, v[0], v[1], v[2], 0);
             func_000854E0(param_1, 0);
           }
-          func_00030A80(param_1, p, *object_get_property(param_1, D_001D3FE4, 0));
+          func_00030A80(param_1, p, *func_0009C7A0(param_1, D_001D3FE4, 0));
           s[0] = 3;
           *((char *)p + 0x378) = 0;
         }
@@ -120,7 +285,7 @@ void _func_00030F10(int param_1, int *p)
         func_000A1D10(p[0xa2], 1, v[0], v[1], v[2], 0);
         func_000854E0(param_1, 0);
       }
-      func_00030A80(param_1, p, *object_get_property(param_1, D_001D3FD8, 0));
+      func_00030A80(param_1, p, *func_0009C7A0(param_1, D_001D3FD8, 0));
       s[0] = 4;
       *((char *)p + 0x378) = 0;
     }
@@ -137,7 +302,7 @@ void _func_00030F10(int param_1, int *p)
     D_002EEAA1 = 0;
     *((char *)p + 0x1aa) = 1;
     if (*(char *)(p + 0x68)) {
-      p[0x104] = (int)object_get_property(param_1, D_001D3FC4, 0);
+      p[0x104] = (int)func_0009C7A0(param_1, D_001D3FC4, 0);
       p[0] = 0x1e;
       return;
     }
@@ -171,7 +336,7 @@ void _func_00030F10(int param_1, int *p)
     }
     if (D_001D27B8 == a[0] && D_001D27B8 == a[2]) {
       s = p + 0xc4;
-      if (s[1] == 8 && g_player == D_00307CFC) {
+      if (s[1] == 8 && D_00307DF8 == D_00307CFC) {
         if (!func_000A21A0(p[0xa5])) goto keep;
         v = (int *)s[6];
         func_000A1D10(p[0xa5], 1, v[0], v[1], v[2], 0);
@@ -205,7 +370,7 @@ void _func_00030F10(int param_1, int *p)
       p[0x28] = 0;
       goto done;
     }
-    if (s[1] == 8 && g_player == D_00307CFC) {
+    if (s[1] == 8 && D_00307DF8 == D_00307CFC) {
       if (func_000A1F50(p[0xa5]) == 0) {
         p[0x6e] = -1;
         p[0] = 2;
@@ -232,7 +397,7 @@ void _func_00030F10(int param_1, int *p)
     if (t >= sf[12] && func_000A21A0(p[0xa4])) {
       v = (int *)s[7];
       func_000A1D10(p[0xa4], 1, v[0], v[1], v[2], 0);
-      v = object_get_property(param_1, D_001D3FAC, 0);
+      v = func_0009C7A0(param_1, D_001D3FAC, 0);
       func_00030AD0(param_1, p, v ? *v : 0x43480000);
       s[0] = 8;
       D_001E3A48 = D_00307DB4;
@@ -263,10 +428,10 @@ void _func_00030F10(int param_1, int *p)
     p[0x28] = 0;
   }
   vel = p + 0x26;
-  vec3_scale(&c[1], vel, D_001E461C);
+  func_0012ED20(&c[1], vel, D_001E461C);
   func_0012ECA0(p + 0x2c, D_001E461C);
-  vec3_add_to(&c[1], p + 0x2c);
-  vec3_add_to(&c[1], p + 0x4a);
+  func_0012E590(&c[1], p + 0x2c);
+  func_0012E590(&c[1], p + 0x4a);
   c[9] = p[0x31];
   c[7] = p[0x2f];
   c[8] = p[0x30];
@@ -294,10 +459,10 @@ void _func_00030F10(int param_1, int *p)
     memcpy(D_003080B8, &c[42], 64);
   if (cf[36] < D_001D314C && *((char *)p + 0x346)) {
     *((char *)p + 0x346) = 0;
-    func_0013E469(path, D_001D3F94, *(int *)(g_player + 0xc));
+    func_0013E469(path, D_001D3F94, *(int *)(D_00307DF8 + 0xc));
     h = func_00103210(path);
     if (h != 0) {
-      sound_play(h, 0);
+      func_00103990(h, 0);
       g = pf[0x7b] / *(float *)(param_1 + 0xf8);
       if (g > D_001D27B0)
         g = 1.0f;
@@ -501,7 +666,7 @@ clamp:
       if (cf[40] <= D_001D2A28) {
         if (cf[40] < D_001D3F50) {
           g = func_000A2310(param_1 + 100);
-          f = (float)(int)*(float *)object_get_property(param_1, D_001D3F40, 0);
+          f = (float)(int)*(float *)func_0009C7A0(param_1, D_001D3F40, 0);
           if (g < f) {
             func_000A2350(param_1 + 100, f);
             p[0x27] = 0xc3480000;
