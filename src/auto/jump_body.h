@@ -493,7 +493,7 @@
         }
         if (query.surface.type == 0x13) {
             self->state = 0x48;
-            jump_zero(&self->vel);
+            jump_zero(vel);
         }
     }
     if (query.flags & 0x100) {
