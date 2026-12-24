@@ -122,14 +122,6 @@ undefined4 func_00096940(int param_1)
   return *(undefined4 *)(**(int **)(param_1 + 0x2c) + 0xe0);
 }
 
-/* A random number from limit - 1 to limit. */
-static __forceinline float random_below_96950(float limit)
-{
-    float func_00131760(...);
-    limit -= func_00131760();
-    return limit;
-}
-
 void func_00096950(int *p, int q)
 {
   int func_0011CD40(...), func_0011CDF0(...), func_0011CE20(...), func_0011CE10(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...), func_0011CF90(...), func_00131310(...);
