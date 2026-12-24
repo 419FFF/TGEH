@@ -11,7 +11,7 @@ int func_00117100(...);
 int func_00132140(...);
 int func_00117130(...);
 int func_0012DF90(...);
-S9_0012DFD0 *func_00128050(void *, unsigned int, unsigned int, unsigned int, unsigned int, int);
+S9_0012DFD0 func_00128050(unsigned int, unsigned int, unsigned int, unsigned int, int);
 int func_00127B70(int, int, S9_0012DFD0);
 int func_00116FB0(...);
 extern char D_0000FF00;
