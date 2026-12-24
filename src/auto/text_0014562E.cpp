@@ -25,16 +25,10 @@ int _func_0014562E(void)
         }
       }
     }
-  } __finally {
-    _func_001456A9();
-  }
+  } __finally { int func_001435DF(...); func_001435DF(1); }
   return count;
 }
 #pragma optimize("", on)
-void func_001456A9(void) {
-    int func_001435DF(...);
-    func_001435DF(1);
-}
 
 int _func_001453C0(...); int _func_001456B2(int *s) { int r=0; int fl=s[3]; if((fl&3)==2 && (fl&0x108)) { int n=s[0]-s[2]; if(n>0) { if(_func_001453C0(s[4],s[2],n)==n) { fl=s[3]; if(fl&0x80) s[3]=fl&~2; } else { s[3]|=0x20; r=-1; } } } s[1]=0; s[0]=s[2]; return r; }
 
