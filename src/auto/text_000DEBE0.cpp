@@ -467,11 +467,10 @@ extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA
           turn_from(3); \
         } else if (i == 1) { \
           show_water(2, 0); \
-          func_000DEC50(5, 11, 8, 2); \
+          func_000DED00(5); \
         } else if (i == 2) { \
           show_water(1, 0); \
-          func_000DEC50(4, 7, 10, 1); \
-          func_000DEC50(5, 11, 8, 2); \
+          func_000DED00(4); \
         } else if (i == 3) { \
           show_water(13, 0); \
         } else if (i == 4) { \
