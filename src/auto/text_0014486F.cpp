@@ -32,29 +32,3 @@ int _func_0014486F(double x) {
 extern double D_001DF1B0, D_001D3A30, D_002E8F10, D_002E8F18, D_002E8F30;
 int _func_0014486F(double);
 #pragma optimize("s", on)
-int _func_001448D4(double x, double y, double *out)
-{
-  extern double D_002E8F10, D_002E8F18, D_002E8F30;
-  int r = 0;
-  double ax = x < 0.0 ? -x : x;
-  if (((int *)&y)[1] == 0x7ff00000 && ((int *)&y)[0] == 0) {
-    if (ax > 1.0) *out = D_002E8F10;
-    else if (ax < 1.0) *out = 0.0;
-    else { *out = D_002E8F18; r = 1; }
-  } else if (((int *)&y)[1] == (int)0xfff00000 && ((int *)&y)[0] == 0) {
-    if (ax > 1.0) *out = 0.0;
-    else if (ax < 1.0) *out = D_002E8F10;
-    else { *out = D_002E8F18; r = 1; }
-  } else if (((int *)&x)[1] == 0x7ff00000 && ((int *)&x)[0] == 0) {
-    if (y > 0.0) *out = D_002E8F10;
-    else if (y < 0.0) *out = 0.0;
-    else *out = 1.0;
-  } else if (((int *)&x)[1] == (int)0xfff00000 && ((int *)&x)[0] == 0) {
-    int odd = ((int (__cdecl *)(double))_func_0014486F)(y);
-    if (y > 0.0) *out = odd == 1 ? -D_002E8F10 : D_002E8F10;
-    else if (y < 0.0) *out = odd == 1 ? D_002E8F30 : 0.0;
-    else *out = 1.0;
-  }
-  return r;
-}
-#pragma optimize("", on)
