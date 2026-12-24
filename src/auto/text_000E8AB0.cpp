@@ -5,9 +5,11 @@ struct Ent_00323500 { int obj; int state; int unk8; int unkC; float m[16]; float
 struct Mat_00323AB0 { float m[16]; };
 int func_0009C590(...); int func_00110060(...); int func_001105E0(...);
 /* Moves an object to where the named marker of the level is. */
-static __forceinline void place_at_marker(int obj, const void *marker, void *m)
+static __forceinline void place_at_marker(int obj, const void *name)
 {
- func_00110060(*(int *)(func_0009C590(marker) + 0x2c), m);
+ __declspec(align(16)) float m[16];
+ int marker = func_0009C590(name);
+ func_00110060(*(int *)(marker + 0x2c), m);
  func_001105E0(*(int *)(obj + 0x2c), m, 1);
 }
 
