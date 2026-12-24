@@ -187,7 +187,7 @@
             self->state = 0x18;
             return;
         }
-        if (x == 0.0f && y == 0.0f) {
+        if (ZERO(x) && ZERO(y)) {
             if (jump->lastState == 8 && D_00307DF8 == D_00307CFC) {
                 if (func_000A1F50(self->anims[5]) == 0) {
                     self->unk1B8 = -1;
