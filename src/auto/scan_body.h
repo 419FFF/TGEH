@@ -56,15 +56,10 @@
     int buf[22];
     int edgeTri[60];
     Vec6B690 ext2;
-#if K & 64
-    float pB[4];
-    float pA[4];
-#else
-    float pA[4];
-    float pB[4];
-#endif
-    float tD[4];
-    float tA[4];
+    VEC4 pA DIM4;
+    VEC4 pB DIM4;
+    VEC4 tD DIM4;
+    VEC4 tA DIM4;
     unsigned int count;
     int bestA;
     Vec6B690 mid;
