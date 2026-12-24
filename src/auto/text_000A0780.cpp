@@ -55,35 +55,6 @@ struct Vec3_000A0780 {
     float x, y, z;
 };
 
-static __forceinline void Set3(float *v, float x, float y, float z)
-{
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-}
-
-static __forceinline void Set4(float *v, float x, float y, float z, float w)
-{
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-    v[3] = w;
-}
-
-static __forceinline void Copy3(float *v, const float *s)
-{
-    v[0] = s[0];
-    v[1] = s[1];
-    v[2] = s[2];
-}
-
-static __forceinline void AddScaled(float *v, const float *s, float k)
-{
-    v[0] += s[0] * k;
-    v[1] += s[1] * k;
-    v[2] += s[2] * k;
-}
-
 #pragma optimize("", on)
 #pragma optimize("y", on)
 void _func_000A0780(void)
