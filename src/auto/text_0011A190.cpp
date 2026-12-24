@@ -141,14 +141,13 @@ void _func_0011A600(undefined4 param_1)
 {
   int _func_0012F120(...); int _func_0012F4F0(...); int _func_0012F2E0(...); int _func_0013BB50(...);
   extern undefined4 _D_003268BC;
-  struct M { float m[16]; };
-  __declspec(align(16)) M a;
-  __declspec(align(16)) M b;
-  _func_0012F120(&a);
-  _func_0012F4F0(&a, param_1);
-  _func_0012F120(&b);
-  b.m[0] = 0.5f; b.m[5] = -0.5f; b.m[12] = 0.5f; b.m[13] = 0.5f;
-  _func_0012F2E0(&a, &b);
-  a.m[2] = 0.0f; a.m[6] = 0.0f; a.m[10] = 0.0f; a.m[14] = 1.0f;
-  _func_0013BB50(_D_003268BC, &a);
+  __declspec(align(16)) float a[16];
+  __declspec(align(16)) float b[16];
+  _func_0012F120(a);
+  _func_0012F4F0(a, param_1);
+  _func_0012F120(b);
+  b[0] = 0.5f; b[5] = -0.5f; b[12] = 0.5f; b[13] = 0.5f;
+  _func_0012F2E0(a, b);
+  a[2] = 0.0f; a[6] = 0.0f; a[10] = 0.0f; a[14] = 1.0f;
+  _func_0013BB50(_D_003268BC, a);
 }
