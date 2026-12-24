@@ -187,7 +187,8 @@ void func_00076760(void) {
         uv1[0] = 1.0f;
         func_0011E4A0(580.0f, 400.0f, 612.0f, 432.0f, uv0, uv1, color, 1.0f);
         s = get_localized_string(D_001D613C);
-        func_00120E50(570.0f - func_001219C0(s), 415.0f);
+        x = 570.0f - func_001219C0(s);
+        func_00120E50(x, 415.0f);
         func_00121990(s);
     }
     *(short *)(D_002FA5A0 + 0x2a) -= 1;
