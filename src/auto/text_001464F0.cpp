@@ -32,83 +32,85 @@ void _func_00146A8B(void *, void *);
 void _func_001463C7(void *);
 void _func_001463F5(void *);
 void _func_00146369(void *, void *);
-#pragma optimize("s", on)
+extern "C" char *strcpy(char *, const char *);
+#pragma intrinsic(strcpy)
 int _func_001464F0(LD80 ld, int ndigits, unsigned int flags, STRFLT_ *p)
 {
     LDX_ ld12;
-    LD12_ tenth;
     LDX_ tmp;
-    int cnt2;
-    volatile int retval;
-    unsigned short sign = (unsigned short)(ld.se & 0x8000);
-    unsigned short e = (unsigned short)(ld.se & 0x7fff);
-    unsigned short exp2;
-    unsigned int hi;
-    char *src;
-    char *q, *first;
-    int decexp, cnt, n;
+    unsigned short expn = ld.se;
+    unsigned int hi = ld.hi;
+    unsigned int lo = ld.lo;
+    unsigned short sign = expn & 0x8000;
+    LD12_ tenth = { { 0xcc, 0xcc, 0xcc, 0xcc, 0xcc, 0xcc, 0xcc, 0xcc, 0xcc, 0xcc, 0xfb, 0x3f } };
+    int retval = 1;
+    unsigned short hh, mm;
+    short ir;
+    char *q;
+    int ub_exp, i;
 
-    tenth.b[0] = 0xcc; tenth.b[1] = 0xcc; tenth.b[2] = 0xcc; tenth.b[3] = 0xcc; tenth.b[4] = 0xcc;
-    tenth.b[5] = 0xcc; tenth.b[6] = 0xcc; tenth.b[7] = 0xcc; tenth.b[8] = 0xcc; tenth.b[9] = 0xcc;
-    tenth.b[10] = 0xfb; tenth.b[11] = 0x3f;
-    retval = 1;
-    exp2 = e;
-    if (sign) p->sign = '-'; else p->sign = ' ';
-    hi = ld.hi;
-    if (exp2 == 0 && hi == 0 && ld.lo == 0) goto zero;
-    if (exp2 == 0x7fff) {
+    expn &= 0x7fff;
+    if (sign)
+        p->sign = '-';
+    else
+        p->sign = ' ';
+    if (expn == 0 && hi == 0 && lo == 0)
+        goto zero1;
+    if (expn == 0x7fff) {
         p->decpt = 1;
-        if (!((hi == 0x80000000 && ld.lo == 0) || (hi & 0x40000000))) {
-            src = _D_001E26F4;
-            goto six;
+        if (!(hi == 0x80000000 && lo == 0) && !(hi & 0x40000000)) {
+            strcpy(p->mant, "1#SNAN");
+            p->len = 6;
+            retval = 0;
+        } else if (sign && hi == 0xc0000000 && lo == 0) {
+            strcpy(p->mant, "1#IND");
+            p->len = 5;
+            retval = 0;
+        } else if (hi == 0x80000000 && lo == 0) {
+            strcpy(p->mant, "1#INF");
+            p->len = 5;
+            retval = 0;
+        } else {
+            strcpy(p->mant, "1#QNAN");
+            p->len = 6;
+            retval = 0;
         }
-        if (sign && hi == 0xc0000000 && ld.lo == 0) src = _D_001E26EC;
-        else if (hi == 0x80000000 && ld.lo == 0) src = _D_001E26E4;
-        else { src = _D_001E26DC; goto six; }
-        *(S6_ *)p->mant = *(S6_ *)src;
-        p->len = 5;
-        goto done0;
-six:
-        *(S7_ *)p->mant = *(S7_ *)src;
-        p->len = 6;
-done0:
-        retval = 0;
-        return retval;
-    }
-    ld12.pad = 0;
-    ld12.lo = ld.lo;
-    ld12.hi = hi;
-    ld12.exp = exp2;
-    decexp = (int)(((exp2 >> 8) + (hi >> 24) * 2) * 0x4d + exp2 * 0x4d10 - 0x134312f4) >> 16;
-    _func_00146CAD(&ld12, -(short)decexp, 1);
-    if (ld12.exp >= 0x3fff) {
-        decexp++;
-        _func_00146A8B(&ld12, &tenth);
-    }
-    p->decpt = (short)decexp;
-    if (flags & 1) {
-        ndigits += (short)decexp;
-        if (ndigits <= 0) {
-zero:
-            p->mant[0] = '0';
-            goto zero2;
+    } else {
+        hh = expn >> 8;
+        mm = (unsigned short)(hi >> 24);
+        ir = (short)(((int)(mm * 0x9a + expn * 0x4d10 + hh * 0x4d) - 0x134312f4) >> 16);
+        ld12.pad = 0;
+        ld12.lo = lo;
+        ld12.exp = expn;
+        ld12.hi = hi;
+        _func_00146CAD(&ld12, -ir, 1);
+        if (ld12.exp >= 0x3fff) {
+            ir++;
+            _func_00146A8B(&ld12, &tenth);
         }
-    }
-    if (ndigits > 0x15) ndigits = 0x15;
-    e = ld12.exp;
-    ld12.exp = 0;
-    cnt = 8;
-    do { _func_001463C7(&ld12); } while (--cnt);
-    n = (int)e - 0x3ffe;
-    if (n < 0) {
-        n = (-n) & 0xff;
-        while (n > 0) { _func_001463F5(&ld12); n--; }
-    }
-    first = p->mant;
-    q = first;
-    if (ndigits + 1 > 0) {
-        cnt2 = ndigits + 1;
-        do {
+        p->decpt = ir;
+        if (flags & 1) {
+            ndigits += ir;
+            if (ndigits <= 0) {
+zero1:
+                p->mant[0] = '0';
+                goto zero;
+            }
+        }
+        if (ndigits > 0x15) ndigits = 0x15;
+        ub_exp = ld12.exp - 0x3ffe;
+        ld12.exp = 0;
+        for (i = 0; i < 8; i++)
+            _func_001463C7(&ld12);
+        if (ub_exp < 0) {
+            int shift = (-ub_exp) & 0xff;
+            while (shift > 0) {
+                _func_001463F5(&ld12);
+                shift--;
+            }
+        }
+        q = p->mant;
+        for (i = ndigits + 1; i > 0; i--) {
             tmp = ld12;
             _func_001463C7(&ld12);
             _func_001463C7(&ld12);
@@ -116,30 +118,32 @@ zero:
             _func_001463C7(&ld12);
             *q++ = ((unsigned char *)&ld12)[11] + '0';
             ((unsigned char *)&ld12)[11] = 0;
-        } while (--cnt2);
-    }
-    q--;
-    if (*q >= '5') {
-        while (q >= first && *q == '9') *q-- = '0';
-        if (q < first) { q++; p->decpt++; }
-        (*q)++;
-    } else {
-        while (q >= first && *q == '0') q--;
-        if (q < first) {
-            p->mant[0] = '0';
-zero2:
-            p->decpt = 0;
-            p->sign = ' ';
-            p->len = 1;
-            p->mant[1] = 0;
-            return 1;
         }
+        q--;
+        if (*q-- >= '5') {
+            while (q >= p->mant && *q == '9') *q-- = '0';
+            if (q < p->mant) {
+                q++;
+                p->decpt++;
+            }
+            (*q)++;
+        } else {
+            while (q >= p->mant && *q == '0') q--;
+            if (q < p->mant) {
+                p->mant[0] = '0';
+zero:
+                p->decpt = 0;
+                p->sign = ' ';
+                p->len = 1;
+                p->mant[1] = 0;
+                return 1;
+            }
+        }
+        p->len = (char)(q - p->mant + 1);
+        p->mant[p->len] = 0;
     }
-    p->len = (char)(q - (char *)p - 3);
-    p->mant[p->len] = 0;
     return retval;
 }
-#pragma optimize("", on)
 undefined4 func_00146767(uint param_1)
 {
   extern undefined4 D_0037C2E0;
