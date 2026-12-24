@@ -1,4 +1,83 @@
 /* The body of func_000C5630 (the flying level's start) while it is worked on. */
+#ifndef INIT
+#define INIT \
+    D_003159A0[0].time = D_00315F70; \
+    D_00314FA8 = 0.0f; \
+    D_00314FAC = 0.0f; \
+    D_00314FB0 = 0.0f; \
+    D_00314FB4 = 0.0f; \
+    D_00314FB8 = -0.5f; \
+    D_00314FBC = 0.0f; \
+    D_00314FCC = 0.0f; \
+    D_00314FD0 = -5.0f; \
+    D_00314FD4 = 7000.0f; \
+    D_00314FDC = 0.0f; \
+    D_00314FE0 = 0.0f; \
+    D_00314FD8 = 3.1415927f; \
+    D_00314F90 = 0.0f; \
+    D_003159A0[1].time = D_00315F74; \
+    D_003159A0[2].time = D_00315F78; \
+    D_003159A0[3].time = D_00315F7C; \
+    INIT2
+#define INIT2 \
+    D_003159A0[4].time = 0; \
+    D_003159A0[0].hidden = 0; \
+    D_003159A0[1].hidden = 0; \
+    D_003159A0[2].hidden = 0; \
+    D_003159A0[3].hidden = 0; \
+    D_003159A0[4].hidden = 0; \
+    D_003159A0[0].alpha = 0.22f; \
+    D_003159A0[1].alpha = 0.32f; \
+    D_003159A0[2].alpha = 0.42f; \
+    D_003159A0[3].alpha = 0.52f; \
+    D_003159A0[4].alpha = 0.62f; \
+    D_003159A0[0].on = 1; \
+    D_003159A0[1].on = 1; \
+    D_003159A0[2].on = 1; \
+    D_003159A0[3].on = 1; \
+    D_003159A0[4].on = 1; \
+    INIT3
+#define INIT3 \
+    D_003159A0[1].pos.x = 19.0f; \
+    D_003159A0[1].pos.y = 43.0f; \
+    D_003159A0[1].pos.z = -1365.0f; \
+    D_003159A0[3].pos.x = -358.0f; \
+    D_003159A0[3].pos.y = -170.0f; \
+    D_003159A0[3].pos.z = -1008.0f; \
+    D_003159A0[2].pos.x = 395.0f; \
+    D_003159A0[2].pos.y = -170.0f; \
+    D_003159A0[2].pos.z = -1008.0f; \
+    D_003159A0[0].pos.x = 19.0f; \
+    D_003159A0[0].pos.y = -500.0f; \
+    D_003159A0[0].pos.z = -388.0f; \
+    D_003159A0[4].pos.x = 0.0f; \
+    D_003159A0[4].pos.y = 0.0f; \
+    D_003159A0[4].pos.z = 0.0f; \
+    D_003159A0[0].obj = 0; \
+    D_003159A0[0].index = -1; \
+    D_00315C8C = 1.0f; \
+    D_00314F7C = 1.0f; \
+    D_00314F00 = 0; \
+    D_00314F04 = 0.0f; \
+    D_00315C90 = 1;
+#endif
+#ifndef START
+#define START \
+    func_0009D280(func_0009C590(D_001D7918)); \
+    Vec3 pos; \
+    pos.x = 0.0f; \
+    pos.y = 0.0f; \
+    pos.z = 100.0f; \
+    func_00044C90(func_0009C590(D_001DA674), &pos);
+#endif
+#ifndef ENDING
+#define ENDING \
+    Obj *sky = func_0009C590(D_001D57EC); \
+    Block9 block = sky->model->block; \
+    D_00316018 = block.f[6]; \
+    block.f[6] *= 0.1f; \
+    func_0011F8D0(sky->model, &block);
+#endif
 #ifndef FLAGS
 #define FLAGS unsigned int *flags = func_0011BDD0(model->list, 0); if (flags) { *flags |= 4; ((short *)model->list)[0x15]--; }
 #endif
