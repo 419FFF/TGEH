@@ -174,6 +174,15 @@ void func_000A2070(int param_1, char param_2)
   func_00131990(&_D_001D29C7);
 }
 
+/* One readiness check per resource type; the linker folded the identical bodies into one address. */
+struct Resource1; struct Resource2; struct Resource3; struct Resource5;
+bool func_00124F50(Resource1 *);
+bool func_00124F50(Resource2 *);
+bool func_00124F50(Resource3 *);
+bool func_00124F50(Resource5 *);
+struct ResourceType { char unk0[0x14]; int kind; };
+struct ResourceRef { void *resource; ResourceType *type; };
+struct ResourceList { char unk0[0xc]; unsigned short count; ResourceRef *refs; };
 bool _func_000A21A0(int p){bool _func_00124F50(int);unsigned int i;bool seen=false;bool ok;for(i=0;i<*(unsigned short*)(p+0xc);i++){int *a=*(int**)(p+0x10)+i*2;int x=*a;if(x){seen=true;switch(*(int*)(a[1]+0x14)){case 1:ok=_func_00124F50(x);goto chk;case 2:ok=_func_00124F50(x);goto chk;case 3:ok=_func_00124F50(x);goto chk;case 5:ok=_func_00124F50(x);chk:if(!ok)return false;break;}}}return seen;}
 
 int func_000A2230(undefined4 *param_1, undefined4 param_2)
