@@ -561,9 +561,9 @@
             }
             VECS
             GETSIZE();
-            start.x = end.x * 0.4f;
-            start.y = end.y;
-            start.z = end.z * 0.4f;
+            jump_copy(&start, &end);
+            start.x *= 0.4f;
+            start.z *= 0.4f;
             self->unk1C4 = 0;
             self->vel.y = 0;
             func_0002E000(self, &start, &end, 0.2f, 0);
