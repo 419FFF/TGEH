@@ -368738,7 +368738,7 @@
     "name": "_func_000EC540",
     "addr": 968000,
     "offset": 906560,
-    "size": 124,
+    "size": 112,
     "relocs": [
      [
       10,
@@ -368783,6 +368783,13 @@
       0
      ]
     ]
+   },
+   {
+    "name": "_func_000EC5B0",
+    "addr": 968112,
+    "offset": 906672,
+    "size": 12,
+    "relocs": []
    },
    {
     "name": "_func_000EC5C0",
