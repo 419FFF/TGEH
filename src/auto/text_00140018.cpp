@@ -4,7 +4,10 @@ struct STRFLT_0014054B { int sign; int decpt; int flag; char *mantissa; };
 
 void func_00140018(void) { for (;;) {} }
 
-void __cdecl func_0014001E(void) { int __cdecl func_00140040(...); long double x=0.0L; func_00140040(x,x); }
+double __cdecl func_0014001E(double x, double y) {
+    double __cdecl func_00140040(double, double);
+    return func_00140040(y, x);
+}
 
 #pragma optimize("y", on)
 void __fastcall func_00140037(int context, int unused, int a, int b, int record) {
@@ -83,26 +86,83 @@ void func_001402EA(int input, int *out, unsigned int arg)
     }
 }
 
-void __fastcall _func_00140328(char* p,int n) { int _func_0013EB10(...); if(n){char* q=p; do {q++;} while(q[-1]!=0); int count=(int)(q-p); _func_0013EB10(p+n,p,count);} }
-
-char* _func_0014034B(char* out,int precision,int exp,char mode) { int _func_00140328(...); extern char D_002E8EE4; extern char D_001E1B24[]; char* p=out; if(mode){_func_00140328(out,precision);} if(*p==45){*p++='-';} if(precision>0){p[0]=p[1];p[1]=D_002E8EE4;} int n=exp; if(n){*p++='E';} if(n<0){*p++='-';n=-n;} if(n>=100){int q=n/100;*p+=(char)q;n%=100;} if(n>=10){int q=n/10;*p+++=(char)q;n%=10;} *p+=(char)n; return out; }
-
+#pragma optimize("s", on)
+void __fastcall _func_00140328(char *p, int offset)
+{
+    int _func_0013EB10(...);
+    if (offset) {
+        char *end = p;
+        char *start = p + 1;
+        char c;
+        do {
+            c = *end++;
+        } while (c);
+        _func_0013EB10(p + offset, p, (end - start) + 1);
+    }
+}
+#pragma optimize("", on)
+extern "C" void *memcpy(void *, const void *, unsigned int);
+#pragma optimize("y", off)
+char *_func_0014034B(char *buf, int ndec, int caps, char g_fmt)
+{
+  int _func_00140328(...);
+  extern char D_002E8EE4;
+  extern char D_001E1B24[];
+  int *pflt;
+  char *p;
+  int exp;
+  if (g_fmt)
+    _func_00140328(buf + (pflt[0] == '-'), ndec > 0);
+  p = buf;
+  if (pflt[0] == '-')
+    *p++ = '-';
+  if (ndec > 0) {
+    p[0] = p[1];
+    p++;
+    *p = D_002E8EE4;
+  }
+  p = p + ndec + (g_fmt == 0);
+  memcpy(p, D_001E1B24, 6);
+  if (caps)
+    *p = 'E';
+  p++;
+  if (*(char *)pflt[3] != '0') {
+    exp = pflt[1] - 1;
+    if (exp < 0) {
+      exp = -exp;
+      *p = '-';
+    }
+    p++;
+    if (exp >= 100) {
+      *p += (char)(exp / 100);
+      exp %= 100;
+    }
+    p++;
+    if (exp >= 10) {
+      *p += (char)(exp / 10);
+      exp %= 10;
+    }
+    p[1] += (char)exp;
+  }
+  return buf;
+}
+#pragma optimize("", on)
 int _func_001403F4(int *p, int width, int prec, int mode)
 {
-    extern int func_00144EDD(int, int, int *, char *);
-    extern int func_00144DA4(int, int, int *);
-    extern int func_0014034B(int, int, int, int);
+    extern int _func_00144EDD(int, int, int *, char *);
+    extern int _func_00144DA4(int, int, int *);
+    extern int _func_0014034B(int, int, int, int);
     char temp[24];
     int f[4];
-    func_00144EDD(p[0], p[1], f, temp);
-    func_00144DA4((prec > 0) + (f[0] == 0x2d) + width, prec + 1, f);
-    func_0014034B(width, prec, mode, 0);
+    _func_00144EDD(p[0], p[1], f, temp);
+    _func_00144DA4((prec > 0) + (f[0] == 0x2d) + width, prec + 1, f);
+    _func_0014034B(width, prec, mode, 0);
     return width;
 }
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma optimize("y", off)
-char *func_00140452(int *pflt, char *buf, int ndec, char g_fmt)
+static __declspec(noinline) char *func_00140452(int *pflt, char *buf, int ndec, char g_fmt)
 {
   extern char D_002E8EE4;
   int func_00140328(...);
@@ -151,7 +211,30 @@ int func_001404F9(int *p, int width, int prec)
     return width;
 }
 
-void func_0014054B(unsigned int *p,int a,int b,unsigned int d){int func_00144EDD(...);int func_00144DA4(...);int func_0014034B(...);int func_00140452(...);char buf[24];int n;int q;func_00144EDD(p[0],p[1],&n,buf);int i=n-1;int *marker=(int*)buf;char *s=(char*)((n==45)+a);func_00144DA4(s,b,&n);int t=n-1;if(t>=-4&&t<b){if(i<t){char *z=s;while(*z++){}z[-2]=0;}func_00140452(a,b,1);}else func_0014034B(a,b,d,1);}
+void func_0014054B(unsigned int *p, char *a, int b, int d)
+{
+    int func_00144EDD(...); int func_00144DA4(...); int func_0014034B(...); int func_00140452(...);
+    struct STRFLT_0014054B flt;
+    char buf[24];
+    int magnitude;
+    char rounded;
+    char *s;
+    func_00144EDD(p[0], p[1], &flt, buf);
+    magnitude = flt.decpt - 1;
+    s = a + (flt.sign == '-');
+    func_00144DA4(s, b, &flt);
+    rounded = magnitude < flt.decpt - 1;
+    magnitude = flt.decpt - 1;
+    if (magnitude < -4 || magnitude >= b) {
+        func_0014034B(a, b, d, 1);
+    } else {
+        if (rounded) {
+            while (*s++) ;
+            s[-2] = 0;
+        }
+        func_00140452(a, b, 1);
+    }
+}
 
 void func_001405D8(int a,int b,volatile int c,int d,int e){int func_001403F4(...);int func_001404F9(...);int func_0014054B(...);if(c==0x65||c==0x45){func_0014054B(a,b,d,e);return;}if(c==0x66){func_001404F9(a,b,d);return;}func_001403F4(a,b,d,e);}
 
@@ -230,43 +313,62 @@ extern "C" int func_0014063B(int c, void *p);
 extern int *g;
 void __fastcall func_00140754(void *p, int c)
 {
-    int *x = (int *)p;
-    int r;
-    if ((*((unsigned char *)p + 12) & 0x40) && x[2] == 0) {
-        (*g)++;
-        return;
-    }
-    if (--x[1] >= 0) {
-        *(char *)x[0] = (char)c;
-        x[0]++;
-        r = (unsigned char)c;
-    } else {
-        r = func_0014063B((signed char)c, p);
-    }
-    if (r == -1)
-        *g |= r;
-    else
-        (*g)++;
+  int *x = (int *) p;
+  int r;
+  if (((*(((unsigned char *) p) + 12)) & 0x40) && (x[2] == 0))
+  {
+    return;
+  }
+  if ((--x[1]) >= 0)
+  {
+    *((char *) x[0]) = (char) c;
+    x[0]++;
+    r = (unsigned char) c;
+  }
+  else
+  {
+    r = func_0014063B((signed char) c, p);
+  }
+  if (r == (-1))
+  {
+    *g |= r;
+  }
+  else
+  {
+    (*g)++;
+  }
 }
 
 int func_00140754(...);
-void func_00140787(int *p, int a, int n){do{if(n<=0)return;n--;func_00140754();}while(*p!=-1);}
-
+#pragma optimize("y", off)
+void func_00140787(char ch, int count, void *stream, int *written)
+{
+    void __fastcall func_00140754(void *, char);
+    int *w = written;
+    while (count > 0) {
+        --count;
+        func_00140754(stream, ch);
+        if (*w == -1)
+            break;
+    }
+}
+#pragma optimize("", on)
 extern void __fastcall func_00140754(void *p, int c);
+#pragma optimize("s", on)
 void __fastcall func_001407AB(const char *buf, int *written, int n, void *f)
 {
+    void __fastcall func_00140754(void *, char);
     if ((*((unsigned char *)f + 12) & 0x40) && *(int *)((char *)f + 8) == 0) {
         *written += n;
         return;
     }
     do {
-        char c = *buf;
         n--;
-        func_00140754(f, c);
+        func_00140754(f, *buf);
         buf++;
         if (*written == -1)
-            return;
+            break;
     } while (n > 0);
 }
-
+#pragma optimize("", on)
 int func_001407E2(void* a,const char* b,void* c){ volatile char buffer[0x250]; int i=0; while(b[i] && i<601){buffer[i]=b[i];i++;} return i;}
