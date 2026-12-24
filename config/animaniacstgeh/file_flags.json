@@ -603,6 +603,9 @@
   "src/auto/text_000EA520.cpp": [
     "/Oy-"
   ],
+  "src/auto/text_000EC2C0.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_000ED300.cpp": [
     "-/arch:SSE"
   ],
