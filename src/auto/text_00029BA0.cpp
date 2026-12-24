@@ -56,40 +56,35 @@ void __cdecl _func_00029BF0(int *object)
   }
 }
 
-void __cdecl _func_00029CB0(int *object)
+void _func_00029CB0(int p)
 {
-  extern void __cdecl _func_00110420(int, int);
-  extern void __cdecl _func_00110330(int, int);
-  extern void __cdecl _func_00088A50(int, unsigned int, int);
-  int *state = *((int **) (((char *) object) + 0x110));
-  unsigned short index = *((int *) (((char *) state) + 0xd0));
-  if ((*((int *) (((char *) state) + 0xd0))) != 0xff)
-  {
-    int *base = (int *) (((char *) state) + 0xc8);
-    char *entry = ((char *) base) + (index << 6);
-    int *target = *((int **) (entry + 0x30));
-    int *ref = *((int **) (((char *) target) + 0x2c));
-    if (ref)
-    {
-      _func_00110420((int) target, *ref);
+  int _func_00110420(...);
+  int _func_00110330(...);
+  int _func_00088A50(...);
+  struct Slot { int unk_0x00[16]; };
+  struct Slots { Slot *base; int index; };
+  char *self = *(char **)(p + 0x110);
+  if (*(int *)(self + 0xd0) != 0xff) {
+    Slots slots;
+    slots.index = *(int *)(self + 0xd0);
+    slots.base = *(Slot **)(self + 0xc8);
+    Slot *slot = &slots.base[slots.index];
+    int *object = (int *)slots.base[slots.index].unk_0x00[12];
+    int *entry = *(int **)((char *)object + 0x2c);
+    if (entry != 0) {
+      _func_00110420(object, *entry);
     }
-    target = *((int **) (entry + 0x30));
-    _func_00110330((int) target, 0);
-    target = *((int **) (entry + 0x30));
-    _func_00088A50((int) target, 0x3f800000, 1);
-    *((int *) (entry + 0x6c)) = 0;
-    int next = *((int *) (((char *) state) + 0xd4));
-    *((int *) (((char *) state) + 0xd0)) = 0xff;
-    if (next)
-    {
-      *((int *) (((char *) object) + 0x2c)) = next;
-      *((int *) (((char *) state) + 0xd4)) = 0;
+    _func_00110330(slot->unk_0x00[12], 0);
+    _func_00088A50(slot->unk_0x00[12], 0x3f800000, 1);
+    slot->unk_0x00[27] = 0;
+    *(int *)(self + 0xd0) = 0xff;
+    if (*(int *)(self + 0xd4) != 0) {
+      *(int *)(p + 0x2c) = *(int *)(self + 0xd4);
+      *(int *)(self + 0xd4) = 0;
     }
-    *((int *) (((char *) state) + 0x14)) = 3;
-    int *other = *((int **) (((char *) object) + 0x60));
-    if (other)
-    {
-      *(((unsigned char *) other) + 0x38) &= 0xfe;
+    *(int *)(self + 0x14) = 3;
+    if (*(int *)(p + 0x60) != 0) {
+      *(unsigned char *)(*(int *)(p + 0x60) + 0x38) &= 0xfe;
     }
   }
 }
