@@ -180,14 +180,6 @@ static inline void unlinkObject(int obj)
   func_00110420(**(int **)(obj + 0x2c), obj);
 }
 
-struct LinkNode { char unk0[0x2c]; int *parent; };
-struct LinkHolder { char unk0[0x2c]; LinkNode *node; };
-static inline void unlinkNode(int obj)
-{
-  void func_00110420(int, int);
-  func_00110420(**(int * volatile *)(obj + 0x2c), obj);
-}
-
 unsigned char func_000FCE40(void)
 {
   extern int D_00324884, D_0032485C, D_00324888;
