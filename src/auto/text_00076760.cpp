@@ -54,8 +54,8 @@ void func_0006F410(void);
 void func_00076760(void) {
     float uv1[2];
     float uv0[2];
-    float x;
     float t;
+    float x;
     float color[4];
     int desc[21];
     __declspec(align(16)) float m[16];
@@ -82,15 +82,17 @@ void func_00076760(void) {
     func_000688D0();
     func_00063F30(D_002FA55C, 2.0f, 2.65f);
     func_0012F120(m);
-    x = (1.0f - D_00329234) * D_002FA3F0 + D_00329234 * D_002FA3EC;
-    func_00116130(D_002FA5B0, x * 100.0f);
-    func_00116130(D_002FA58C, x * 100.0f);
-    func_00116130(D_002FA584, x * 100.0f);
-    func_000A2350(D_002FA500 + 100, x * -31.0f);
-    func_000A2350(D_002FA530 + 100, x * 31.0f);
-    func_000A2350(D_002FA568 + 100, x * 31.0f);
-    func_000A2350(D_002FA580 + 100, x * 31.0f);
-    func_000A2350(D_002FA3CC + 100, x * 31.0f);
+    t = (1.0f - D_00329234) * D_002FA3F0 + D_00329234 * D_002FA3EC;
+    x = t * 100.0f;
+    func_00116130(D_002FA5B0, x);
+    func_00116130(D_002FA58C, x);
+    func_00116130(D_002FA584, x);
+    func_000A2350(D_002FA500 + 100, t * -31.0f);
+    x = t * 31.0f;
+    func_000A2350(D_002FA530 + 100, x);
+    func_000A2350(D_002FA568 + 100, x);
+    func_000A2350(D_002FA580 + 100, x);
+    func_000A2350(D_002FA3CC + 100, x);
     if (!D_002FA57C) {
         func_000A2350(D_002FA3C8 + 100, ((1.0f - D_00329234) * D_002FA378 + D_002FA3E8 * D_00329234) * 12.0f);
     }
@@ -106,10 +108,10 @@ void func_00076760(void) {
     for (i = 0; i < 8; i++) {
         if (D_002FA380[D_002FA544][i].name && *D_002FA380[D_002FA544][i].name == '-')
             break;
-        float t = (1.0f - x) * D_002FA3D8[i].b + x * D_002FA3D8[i].a;
-        D_002FA3D8[i].t = t;
+        x = (1.0f - t) * D_002FA3D8[i].b + t * D_002FA3D8[i].a;
+        D_002FA3D8[i].t = x;
         if (D_002FA380[D_002FA544][i].name)
-            func_000737F0(D_002FA380[D_002FA544][i].name, t, D_002FA3D8[i].unkC, i == D_002FA574);
+            func_000737F0(D_002FA380[D_002FA544][i].name, x, D_002FA3D8[i].unkC, i == D_002FA574);
         if (D_002FA380[D_002FA544][i].fn)
             D_002FA380[D_002FA544][i].fn(-2);
     }
