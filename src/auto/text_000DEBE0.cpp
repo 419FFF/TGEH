@@ -85,133 +85,120 @@ void water_puzzle_init(void)
   int func_001160E0(...);
   int func_00116110(...);
   int func_0011AF60(...);
-  int func_00110330(...);
+  void func_00110330(int, int);
   int func_0009C7A0(...);
   int func_0009C590(...);
   extern int D_00308158;
-  extern int g_waterPipes, D_0031FCBC, D_0031FCC0, D_0031FCC4, D_0031FCC8, D_0031FCCC, D_0031FCD0, D_0031FCD4;
-  extern int D_0031FCD8, D_0031FCDC, D_0031FCE0, D_0031FCE4, D_0031FCE8;
-  extern int g_waterMeshes, D_0031FD6C, D_0031FD70, D_0031FD74, D_0031FD78, D_0031FD7C, D_0031FD80, D_0031FD84;
-  extern int D_0031FD88, D_0031FD8C, D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA4;
-  extern int D_0031FDA8, D_0031FDAC, D_0031FDB0, D_0031FD4C, D_0031FD50, D_0031FD54, D_0031FD58, D_0031FD5C, D_0031FD60;
+  extern int g_waterPipes[], g_waterMeshes[], D_0031FD4C[], g_waterPipeSounds[];
+  extern unsigned char g_waterMeshVisible[];
+  extern int D_0031FD00[], D_0031FDE8[];
+  extern float D_0031FD18[], D_0031FE1C[];
   extern char D_001DBA90, D_001DBA84, D_001DBA78, D_001DBA68, D_001DBA58, D_001DBA48, D_001DBA38, D_001DBA28;
   extern char D_001DBA18, D_001DBA08, D_001DB9F8, D_001DB9E8, D_001DB9DC, D_001DB9D0, D_001DB9C4, D_001DB9B8;
   extern char D_001DB9AC, D_001DB9A0, D_001DB994, D_001DB988, D_001DB97C, D_001DB970, D_001DB964, D_001DB958;
   extern char D_001DB94C, D_001DB940, D_001DB930, D_001DB920, D_001DB910, D_001DB900, D_001DB8F0, D_001DB8E0;
   extern char D_001DB8D4, D_001DB8C8, D_001DB8BC, D_001DB8B0, D_001DB8A4, D_001DB898, D_001DB88C, D_001DB87C;
-  extern char D_0031FDE8[], D_0031FD18[], g_waterPipeSounds[], g_waterMeshVisible[];
-  extern int D_0031FD00, D_0031FD04, D_0031FD08, D_0031FD0C, D_0031FD10, D_0031FD14;
-  extern char D_0031FCF5, D_0031FCF6, D_0031FCF7, D_0031FCF8, D_0031FCF9, D_0031FCFA, D_0031FCFB;
-  extern int D_0031FDF4, D_0031FDF8, D_0031FDFC, D_0031FE18;
-  extern float D_0031FD24, D_0031FD28, D_0031FD2C, D_0031FD48;
   extern float D_001DB884, D_001DB888; // rocker tilt angles, +/- pi/20
-  extern float D_0031FE1C, D_0031FE20, D_0031FE24, D_0031FE28, D_0031FE2C, D_0031FE30;
   extern int D_0031FD64;
   int i;
 
-  g_waterPipes = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA90, 0);
-  D_0031FCBC = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA84, 0);
-  D_0031FCC0 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA78, 0);
-  D_0031FCC4 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA68, 0); // "pipes_AtoDrain" ...
-  D_0031FCC8 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA58, 0);
-  D_0031FCCC = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA48, 0);
-  D_0031FCD0 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA38, 0);
-  D_0031FCD4 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA28, 0);
-  D_0031FCD8 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA18, 0);
-  D_0031FCDC = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA08, 0);
-  D_0031FCE0 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9F8, 0);
-  D_0031FCE4 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9E8, 0);
-  D_0031FCE8 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9DC, 0);
-  g_waterMeshes = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9D0, 0); // "AtoD_water1" ...
-  D_0031FD6C = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9C4, 0);
-  D_0031FD70 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9B8, 0);
-  D_0031FD74 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9AC, 0);
-  D_0031FD78 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9A0, 0);
-  D_0031FD7C = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB994, 0);
-  D_0031FD80 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB988, 0);
-  D_0031FD84 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB97C, 0);
-  D_0031FD88 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB970, 0);
-  D_0031FD8C = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB964, 0); // "mouthwater1" ...
-  D_0031FD90 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB958, 0);
-  D_0031FD94 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB94C, 0);
-  D_0031FD98 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB940, 0); // "drain_water"
-  D_0031FD9C = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB930, 0); // "AtoDrain_water" ...
-  D_0031FDA0 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB920, 0);
-  D_0031FDA4 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB910, 0);
-  D_0031FDA8 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB900, 0);
-  D_0031FDAC = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8F0, 0);
-  D_0031FDB0 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8E0, 0);
-  D_0031FD4C = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8D4, 0); // "rocker_a" ...
-  D_0031FD50 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8C8, 0);
-  D_0031FD54 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8BC, 0);
-  D_0031FD58 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8B0, 0);
-  D_0031FD5C = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8A4, 0);
-  D_0031FD60 = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB898, 0);
-  i = 0;
-  do {
-    int sound;
-    *(int *)(D_0031FDE8 + i) = 0;
-    *(int *)(D_0031FD18 + i) = 0;
-    sound = func_00100400(0, 1, 0);
-    *(int *)(g_waterPipeSounds + i) = sound;
-    func_001160E0(sound, 1, 0, 100, 0x42700000);
-    func_00116110(*(int *)(g_waterPipeSounds + i), 1);
-    func_0011AF60(*(int *)((char *)&g_waterPipes + i), *(int *)(g_waterPipeSounds + i));
-    i += 4;
-  } while (i < 0x34);
-  i = 0;
-  do {
-    func_00110330((&g_waterMeshes)[i], 0);
-    g_waterMeshVisible[i] = 0;
-    i++;
-  } while (i < 0x13);
-  i = (int)*(float *)func_0009C7A0(D_00308158, &D_001DB88C, 0);
-  D_0031FD00 = 1;
-  D_0031FD04 = 1;
-  D_0031FD08 = 0;
-  D_0031FD0C = 0;
-  D_0031FD10 = 0;
-  D_0031FD14 = 1;
-  if (i == 1) {
-    D_0031FCF5 = 1;
-    func_00110330(D_0031FD8C, 1);
-    D_0031FDF4 = 2;
-    D_0031FD24 = 0.5f;
-    D_0031FCF9 = 1;
-    D_0031FE18 = 2;
-    D_0031FD48 = 0.5f;
-    func_00110330(D_0031FD9C, 1);
-    D_0031FCF8 = 1;
-    func_00110330(D_0031FD98, 1);
-  } else if (i == 2) {
-    D_0031FCF6 = 1;
-    func_00110330(D_0031FD90, 1);
-    D_0031FDF8 = 2;
-    D_0031FD28 = 0.5f;
-    D_0031FCFA = 1;
-    D_0031FE18 = 2;
-    D_0031FD48 = 0.5f;
-    func_00110330(D_0031FDA0, 1);
-    D_0031FCF8 = 1;
-    func_00110330(D_0031FD98, 1);
-  } else if (i == 3) {
-    D_0031FCF7 = 1;
-    func_00110330(D_0031FD94, 1);
-    D_0031FDFC = 2;
-    D_0031FD2C = 0.5f;
-    D_0031FCFB = 1;
-    D_0031FE18 = 2;
-    D_0031FD48 = 0.5f;
-    func_00110330(D_0031FDA4, 1);
-    D_0031FCF8 = 1;
-    func_00110330(D_0031FD98, 1);
+  g_waterPipes[0] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA90, 0);
+  g_waterPipes[1] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA84, 0);
+  g_waterPipes[2] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA78, 0);
+  g_waterPipes[3] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA68, 0); // "pipes_AtoDrain" ...
+  g_waterPipes[4] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA58, 0);
+  g_waterPipes[5] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA48, 0);
+  g_waterPipes[6] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA38, 0);
+  g_waterPipes[7] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA28, 0);
+  g_waterPipes[8] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA18, 0);
+  g_waterPipes[9] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBA08, 0);
+  g_waterPipes[10] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9F8, 0);
+  g_waterPipes[11] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9E8, 0);
+  g_waterPipes[12] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9DC, 0);
+  g_waterMeshes[0] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9D0, 0); // "AtoD_water1" ...
+  g_waterMeshes[1] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9C4, 0);
+  g_waterMeshes[2] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9B8, 0);
+  g_waterMeshes[3] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9AC, 0);
+  g_waterMeshes[4] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB9A0, 0);
+  g_waterMeshes[5] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB994, 0);
+  g_waterMeshes[6] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB988, 0);
+  g_waterMeshes[7] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB97C, 0);
+  g_waterMeshes[8] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB970, 0);
+  g_waterMeshes[9] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB964, 0); // "mouthwater1" ...
+  g_waterMeshes[10] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB958, 0);
+  g_waterMeshes[11] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB94C, 0);
+  g_waterMeshes[12] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB940, 0); // "drain_water"
+  g_waterMeshes[13] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB930, 0); // "AtoDrain_water" ...
+  g_waterMeshes[14] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB920, 0);
+  g_waterMeshes[15] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB910, 0);
+  g_waterMeshes[16] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB900, 0);
+  g_waterMeshes[17] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8F0, 0);
+  g_waterMeshes[18] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8E0, 0);
+  D_0031FD4C[0] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8D4, 0); // "rocker_a" ...
+  D_0031FD4C[1] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8C8, 0);
+  D_0031FD4C[2] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8BC, 0);
+  D_0031FD4C[3] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8B0, 0);
+  D_0031FD4C[4] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB8A4, 0);
+  D_0031FD4C[5] = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DB898, 0);
+  for (i = 0; i < 13; i++) {
+    D_0031FDE8[i] = 0;
+    D_0031FD18[i] = 0.0f;
+    g_waterPipeSounds[i] = func_00100400(0, 1, 0);
+    func_001160E0(g_waterPipeSounds[i], 1, 0, 100, 0x42700000);
+    func_00116110(g_waterPipeSounds[i], 1);
+    func_0011AF60(g_waterPipes[i], g_waterPipeSounds[i]);
   }
-  D_0031FE1C = (float)(D_0031FD00 == 0 ? (double)D_001DB888 : (double)D_001DB884);
-  D_0031FE20 = (float)(D_0031FD04 == 0 ? (double)D_001DB888 : (double)D_001DB884);
-  D_0031FE24 = (float)(D_0031FD08 == 0 ? (double)D_001DB888 : (double)D_001DB884);
-  D_0031FE28 = (float)(D_0031FD0C == 0 ? (double)D_001DB888 : (double)D_001DB884);
-  D_0031FE2C = (float)(D_0031FD10 == 0 ? (double)D_001DB888 : (double)D_001DB884);
-  D_0031FE30 = (float)(D_0031FD14 == 0 ? (double)D_001DB888 : (double)D_001DB884);
+  for (i = 0; i < 19; i++) {
+    func_00110330(g_waterMeshes[i], 0);
+    g_waterMeshVisible[i] = 0;
+  }
+  i = (int)*(float *)func_0009C7A0(D_00308158, &D_001DB88C, 0);
+  D_0031FD00[0] = 1;
+  D_0031FD00[1] = 1;
+  D_0031FD00[2] = 0;
+  D_0031FD00[3] = 0;
+  D_0031FD00[4] = 0;
+  D_0031FD00[5] = 1;
+  if (i == 1) {
+    g_waterMeshVisible[9] = 1;
+    func_00110330(g_waterMeshes[9], 1);
+    D_0031FDE8[3] = 2;
+    D_0031FD18[3] = 0.5f;
+    g_waterMeshVisible[13] = 1;
+    D_0031FDE8[12] = 2;
+    D_0031FD18[12] = 0.5f;
+    func_00110330(g_waterMeshes[13], 1);
+    g_waterMeshVisible[12] = 1;
+    func_00110330(g_waterMeshes[12], 1);
+  } else if (i == 2) {
+    g_waterMeshVisible[10] = 1;
+    func_00110330(g_waterMeshes[10], 1);
+    D_0031FDE8[4] = 2;
+    D_0031FD18[4] = 0.5f;
+    g_waterMeshVisible[14] = 1;
+    D_0031FDE8[12] = 2;
+    D_0031FD18[12] = 0.5f;
+    func_00110330(g_waterMeshes[14], 1);
+    g_waterMeshVisible[12] = 1;
+    func_00110330(g_waterMeshes[12], 1);
+  } else if (i == 3) {
+    g_waterMeshVisible[11] = 1;
+    func_00110330(g_waterMeshes[11], 1);
+    D_0031FDE8[5] = 2;
+    D_0031FD18[5] = 0.5f;
+    g_waterMeshVisible[15] = 1;
+    D_0031FDE8[12] = 2;
+    D_0031FD18[12] = 0.5f;
+    func_00110330(g_waterMeshes[15], 1);
+    g_waterMeshVisible[12] = 1;
+    func_00110330(g_waterMeshes[12], 1);
+  }
+  D_0031FE1C[0] = (float)(D_0031FD00[0] == 0 ? (double)D_001DB888 : (double)D_001DB884);
+  D_0031FE1C[1] = (float)(D_0031FD00[1] == 0 ? (double)D_001DB888 : (double)D_001DB884);
+  D_0031FE1C[2] = (float)(D_0031FD00[2] == 0 ? (double)D_001DB888 : (double)D_001DB884);
+  D_0031FE1C[3] = (float)(D_0031FD00[3] == 0 ? (double)D_001DB888 : (double)D_001DB884);
+  D_0031FE1C[4] = (float)(D_0031FD00[4] == 0 ? (double)D_001DB888 : (double)D_001DB884);
+  D_0031FE1C[5] = (float)(D_0031FD00[5] == 0 ? (double)D_001DB888 : (double)D_001DB884);
   D_0031FD64 = func_0009C590(&D_001DB87C); // "waterbr"
 }
 
