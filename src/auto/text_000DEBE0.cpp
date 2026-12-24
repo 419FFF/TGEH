@@ -713,10 +713,6 @@ extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA
   func_000DF3F0();
 }
 /* end */
-#include "common.h"
-#include "ghidra.h"
-#include <xmmintrin.h>
-#include "water_puzzle.h"
 void func_000DF450(void)
 {
   extern int D_0031FD00[6];
