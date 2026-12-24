@@ -136,10 +136,10 @@
         D_002EAF6C->h = size;
         D_002EAF70->w = size;
         D_002EAF70->h = size;
-        D_002EAEE0 = D_002EAEC0;
-        D_002EAEE4 = D_002EAE6C;
-        D_002EAEE8 = D_002EAEA8 * D_002EAF74->w;
-        D_002EAEEC = D_002EAEA8 * D_002EAF74->h;
+        _D_002EAEE0.x = D_002EAEC0;
+        _D_002EAEE0.y = D_002EAE6C;
+        _D_002EAEE0.w = D_002EAEA8 * D_002EAF74->w;
+        _D_002EAEE0.h = D_002EAEA8 * D_002EAF74->h;
         if (D_002EAEA8 == 1.0f) {
             done = 1;
             D_002EAF74->visible = 0;
