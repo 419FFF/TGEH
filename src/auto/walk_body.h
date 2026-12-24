@@ -311,7 +311,7 @@
                     self->state = 8;
                     func_00110330(self->shadow, 0);
                     self->mtx = self->home;
-                    COPY(self->lastPos, POS);
+                    walk_copy(&self->lastPos, &POS);
                     func_00110330(self->shadow, 0);
                 }
             }
