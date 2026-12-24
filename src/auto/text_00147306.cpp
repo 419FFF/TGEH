@@ -167,8 +167,6 @@ void __stdcall func_0014731A(unsigned short* text, char* out, int unused)
 #pragma optimize("s", on)
 int __stdcall func_001473AC(int a,int b){extern int __stdcall func_0010BCE7(int,int,int,int);extern int __stdcall func_0010BAA0(int,short*,int,int*,int);int local;short* ch=(short*)((char*)&b+2);if(b)func_0010BCE7(a,0,0,0);return (func_0010BAA0(a,ch,2,&local,0)&&local==2)||*ch==(short)0xfeff;}
 #pragma optimize("", on)
-extern int __stdcall func_0013EEB0(int a, int b, int c, int d);
-extern long long __stdcall func_00148B50(int a, long b, int c, int d);
 extern int __cdecl func_00148B30(int a, long b, int c);
 extern int __stdcall func_00147306(int n);
 extern void _func_00147577_8();
