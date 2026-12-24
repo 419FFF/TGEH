@@ -22,10 +22,9 @@ static __forceinline void trail_vertex(TrailNode *n, float x, float y, float z, 
   _func_00137A90(u, v);
 }
 
-#define TRAIL_DRAW(p, v) _func_0008C970(p, v, inv, self->threshold, self->mode)
-__declspec(noinline) static void _func_0008C970(void *self, TrailVec *side, float rate, float threshold, char mode)
+#define TRAIL_DRAW(p, v) _func_0008C970(v, p, inv, self->threshold, self->mode)
+static __declspec(noinline) void _func_0008C970(TrailVec *side, TrailHead *head, float rate, float threshold, char mode)
 {
-  TrailHead *head = (TrailHead *) self;
   TrailNode *n = head->node;
   float t = 0.0f;
   float sx = ((_D_001D27B0 - _D_00329234) * n->pos.x) + (_D_00329234 * head->pos.x);
@@ -104,9 +103,8 @@ __declspec(noinline) static void _func_0008C970(void *self, TrailVec *side, floa
 }
 static __declspec(noinline) void _func_0008D130(int unaff_EBX)
 {
-  struct Vec { float x, y, z; };
   struct Vec4 { float x, y, z, w; };
-  struct Part { short unk0; short life; signed char type; char unk5[3]; Vec pos; char unk14[0xc]; struct Part *node; Part *next; };
+  struct Part { short unk0; short life; signed char type; char unk5[3]; TrailVec pos; char unk14[0xc]; struct Part *node; Part *next; };
   struct Emitter { short unk0; short count; float width; char unk8[0xc]; float threshold; char unk18[4]; Part *parts; unsigned char color; char unk21[3]; unsigned char mode; char unk25[3]; int *obj; };
   extern float D_002FE030[16];
   extern float D_002FE080[16];
@@ -115,12 +113,12 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
   void func_00137AB0(void);
   void func_0012F7A0(Vec4 *, float *);
   float func_00131220(float);
-  void func_0012F610(Vec *, float *);
-  void func_0012ECA0(Vec *, float);
+  void func_0012F610(TrailVec *, float *);
+  void func_0012ECA0(TrailVec *, float);
   Emitter *self = (Emitter *)unaff_EBX;
   float inv, width, y, z;
   Vec4 a, b;
-  Vec v;
+  TrailVec v;
   int i;
 
   self->obj[12] = self->color;
@@ -167,19 +165,19 @@ static __declspec(noinline) void _func_0008D130(int unaff_EBX)
       }
       func_0012F610(&v, D_002FE080);
       func_0012ECA0(&v, width);
-      _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
+      TRAIL_DRAW((TrailHead *)p, &v);
       break;
     case 1:
       v.x = width;
       v.y = 0.0f;
       v.z = 0.0f;
-      _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
+      TRAIL_DRAW((TrailHead *)p, &v);
       break;
     case 2:
       v.x = 0.0f;
       v.y = width;
       v.z = 0.0f;
-      _func_0008C970(p, (TrailVec *)&v, inv, self->threshold, self->mode);
+      TRAIL_DRAW((TrailHead *)p, &v);
       break;
     }
   }
