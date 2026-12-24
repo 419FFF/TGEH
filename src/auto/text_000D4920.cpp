@@ -45,6 +45,7 @@ extern short D_001DAE50,D_001DAE48;
 extern char D_001DAE52,D_001DAE4A;
 
 void func_000D4920(int param_1) {
+    __m128 aligned = _mm_setzero_ps();
     float local_a0, local_8c;
     int i = 0;
 }
