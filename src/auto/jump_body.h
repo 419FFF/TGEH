@@ -320,7 +320,11 @@
         } else if (self->vel.y < 0.001f) {
             self->state = 2;
             JumpVec end, start;
+#if K & 4096
+            BOXS(end);
+#else
             BOX(end);
+#endif
             COPY2(start, object->size);
             end.x *= 0.4f;
             end.z *= 0.4f;
