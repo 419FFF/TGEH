@@ -141,6 +141,7 @@ __int64 __stdcall func_0013EEB0(__int64 a, unsigned int bLow, unsigned int bHigh
 __int64 __stdcall func_00148B50(__int64 a, unsigned int bLow, unsigned int bHigh);
 extern "C" void D_00010000(void);
 extern "C" void D_0000FFFF(void);
+static __forceinline __int64 Rem_0014731A(__int64 value) { return func_00148B50(value, 0xFFFFFFC5, (unsigned int)D_0000FFFF); }
 #pragma optimize("s", on)
 void __stdcall func_0014731A(unsigned short* text, char* out, int unused)
 {
@@ -150,7 +151,7 @@ void __stdcall func_0014731A(unsigned short* text, char* out, int unused)
  if(first) {
   unsigned short c=n;
   do {
-   v=(v*0x10000+c)%0xFFFFFFFFFFC5i64;
+   v=(func_0013EEB0(v,(unsigned int)D_00010000,0)+c)%0xFFFFFFFFFFC5i64;
    text++;
    c=*text;
   } while(c);
