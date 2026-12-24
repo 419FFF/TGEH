@@ -232,60 +232,84 @@ void func_0008ECF0(void)
 
 void func_0008ED40(void)
 {
- extern int _D_00302A08,_D_00302A0C;
- extern int _D_001E4618;
- extern float _D_001D27B0,_D_003029A8,_D_001D290C;
- extern unsigned char _D_00302A14;
- struct E { float v[7]; };
- if(_D_00302A08) {
-   double t=(double)_D_001E4618;
-   if(_D_001E4618<0) t+=_D_001D290C;
-   double d=_D_001D27B0/t;
-   float dt=(float)d;
-   _D_003029A8=(float)(_D_003029A8+d);
-   E *p=(E *)_D_00302A08;
-   int i=0;
-   int count=_D_00302A0C;
-   if(count>0) {
-     E *last=p+count;
-     do {
-       if(!((double)p->v[1]<p->v[2])) {
-         _D_00302A0C=--count;
-         *p=*--last;
-         p--; i--;
-         count=_D_00302A0C;
-       } else {
-         double n=p->v[0]+(double)dt;
-         p->v[1]=p->v[0];
-         p->v[0]=(float)n;
-         if(n>p->v[2]) p->v[0]=p->v[2];
-       }
-       i++; p++;
-     } while(i<count);
-   }
-   _D_00302A14=0;
- }
+  extern int _D_00302A08;
+  extern int _D_00302A0C;
+  extern int _D_001E4618;
+  extern float _D_003029A8;
+  extern unsigned char _D_00302A14;
+  struct E { float time; float prev; float end; float v[4]; };
+  if (_D_00302A08)
+  {
+    float dt = 1.0f / *(unsigned int *)&_D_001E4618;
+    _D_003029A8 += 1.0f / *(unsigned int *)&_D_001E4618;
+    E *p = (E *) _D_00302A08;
+    int i = 0;
+    int count = _D_00302A0C;
+    if (count > 0)
+    {
+      E *last = p + count;
+      do
+      {
+        if (p->prev >= p->end)
+        {
+          _D_00302A0C = --count;
+          *p = *(--last);
+          p--;
+          i--;
+          count = _D_00302A0C;
+        }
+        else
+        {
+          p->prev = p->time;
+          p->time = dt + p->time;
+          if (p->time > p->end)
+          {
+            p->time = p->end;
+          }
+        }
+        i++;
+        p++;
+      }
+      while (i < count);
+    }
+    _D_00302A14 = 0;
+  }
 }
 
-void __fastcall func_0008EDF0(float *p) {
- extern float D_001D27B0,D_00329234,D_00302A04,D_003029A0,D_00332738,D_0033273C,D_00332740;
- int func_00137870(float,float,float,float);void func_00137A20();void func_00137A60(int);void func_00137A90(float,float);
- float c,b,a;float v[3];
- a=(double)D_001D27B0-((double)D_00329234*p[0]+((double)D_001D27B0-D_00329234)*p[1])/p[2];
- int color=func_00137870(0.49019608f,0.83529413f,0.74901962f,a);
- a=(double)D_001D27B0-a;b=(double)a*p[3];a=(double)a*a*p[3];c=(double)D_00302A04*a;a=(double)D_003029A0*a;
- v[2]=(double)a+p[6];v[1]=(double)b+p[5];v[0]=(double)c+p[4];
- func_00137A20();*(unsigned*)&D_00332738=((unsigned*)v)[0];*(unsigned*)&D_0033273C=((unsigned*)v)[1];*(unsigned*)&D_00332740=((unsigned*)v)[2];func_00137A60(color);func_00137A90(1,0);
- v[2]=(double)p[6]-a;v[1]=(double)b+p[5];v[0]=(double)p[4]-c;
- func_00137A20();*(unsigned*)&D_00332738=((unsigned*)v)[0];*(unsigned*)&D_0033273C=((unsigned*)v)[1];*(unsigned*)&D_00332740=((unsigned*)v)[2];func_00137A60(color);func_00137A90(0,0);
- v[2]=(double)p[6]-a;v[0]=(double)p[4]-c;v[1]=p[5];
- func_00137A20();*(unsigned*)&D_00332738=((unsigned*)v)[0];*(unsigned*)&D_0033273C=((unsigned*)v)[1];*(unsigned*)&D_00332740=((unsigned*)v)[2];func_00137A60(color);func_00137A90(0,1);
- v[2]=(double)p[6]-a;v[1]=p[5];v[0]=(double)p[4]-c;
- func_00137A20();*(unsigned*)&D_00332738=((unsigned*)v)[0];*(unsigned*)&D_0033273C=((unsigned*)v)[1];*(unsigned*)&D_00332740=((unsigned*)v)[2];func_00137A60(color);func_00137A90(0,1);
- v[2]=(double)a+p[6];v[1]=p[5];v[0]=(double)c+p[4];
- func_00137A20();*(unsigned*)&D_00332738=((unsigned*)v)[0];*(unsigned*)&D_0033273C=((unsigned*)v)[1];*(unsigned*)&D_00332740=((unsigned*)v)[2];func_00137A60(color);func_00137A90(1,1);
- v[2]=(double)a+p[6];v[1]=(double)b+p[5];v[0]=(double)c+p[4];
- func_00137A20();*(unsigned*)&D_00332738=((unsigned*)v)[0];*(unsigned*)&D_0033273C=((unsigned*)v)[1];*(unsigned*)&D_00332740=((unsigned*)v)[2];func_00137A60(color);func_00137A90(1,0);
+static __declspec(noinline) void func_0008EDF0(float *p)
+{
+  extern float D_00329234, D_00302A04, D_003029A0;
+  int func_00137870(float, float, float, float);
+  struct Emit {
+    static __forceinline void Vertex(float x, float y, float z, int color, float u, float v)
+    {
+      void func_00137A20();
+      void func_00137A60(int);
+      void func_00137A90(float, float);
+      extern float D_00332738, D_0033273C, D_00332740;
+      func_00137A20();
+      D_00332738 = x;
+      D_0033273C = y;
+      D_00332740 = z;
+      func_00137A60(color);
+      func_00137A90(u, v);
+    }
+  };
+  float a, b, c;
+
+  b = 1.0f - ((1.0f - D_00329234) * p[1] + D_00329234 * p[0]) / p[2];
+  int color = func_00137870(0.49019608f, 0.83529413f, 0.74901962f, b);
+  float t = 1.0f - b;
+  b = t * p[3];
+  float size = (t * t) * p[3];
+  c = D_00302A04 * size;
+  a = D_003029A0 * size;
+  Emit::Vertex(p[4] + c, p[5] + b, p[6] + a, color, 1.0f, 0.0f);
+  Emit::Vertex(p[4] - c, p[5] + b, p[6] - a, color, 0.0f, 0.0f);
+  Emit::Vertex(p[4] - c, p[5], p[6] - a, color, 0.0f, 1.0f);
+  Emit::Vertex(p[4] - c, p[5], p[6] - a, color, 0.0f, 1.0f);
+  Emit::Vertex(p[4] + c, p[5], p[6] + a, color, 1.0f, 1.0f);
+  Emit::Vertex(p[4] + c, p[5] + b, p[6] + a, color, 1.0f, 0.0f);
 }
 #pragma optimize("", on)
 void func_0008F070(void)
