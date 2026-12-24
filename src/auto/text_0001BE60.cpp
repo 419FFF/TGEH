@@ -77,7 +77,6 @@ void func_0001BE60(int p)
 }
 
 #pragma optimize("y", on)
-#pragma optimize("p", off)
 void _func_0001BFD0(char *o)
 {
   extern char D_001D2CA0, D_0000FFFF, D_001D2F14, D_001D28FC, D_001D2F04, D_001D2878;
