@@ -376,11 +376,12 @@ int func_001407E2(OutStream *stream, const char *format, char *args)
     extern char D_001E1B8C[];
     extern unsigned short D_001E1B94[];
     extern unsigned short *D_002E8ED8;
-    extern void (__cdecl *D_002E8C10)(double *, char *, int, int, int);
+    extern void (__cdecl *D_002E8C10)(DoubleBits *, char *, int, int, int);
     extern void (__cdecl *D_002E8C14)(char *);
     extern void (__cdecl *D_002E8C1C)(char *);
     void *func_001439FB(unsigned int);
     void func_001436BF(void *);
+    int func_001454D9(char *, short);
     int func_001454D9(char *, unsigned short);
 
     int hexadd;
@@ -553,7 +554,7 @@ int func_001407E2(OutStream *stream, const char *format, char *args)
             case 'e':
             case 'f':
             case 'g': {
-                double value;
+                DoubleBits value;
                 flags |= FL_SIGNED;
                 text.sz = buffer.sz;
                 if (precision < 0)
@@ -571,7 +572,7 @@ int func_001407E2(OutStream *stream, const char *format, char *args)
                             precision = 163;
                     }
                 }
-                value = *(double *)((args += 8) - 8);
+                value = *(DoubleBits *)((args += 8) - 8);
                 D_002E8C10(&value, text.sz, ch, precision, capexp);
                 if ((flags & FL_ALTERNATE) && precision == 0)
                     D_002E8C1C(text.sz);
