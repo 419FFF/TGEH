@@ -3,7 +3,9 @@
 #include "ghidra.h"
 struct Vec13B60 { float x, y, z; };
 
+#pragma optimize("s", on)
 #include "actor_colour.h"
+#pragma optimize("", on)
 
 /* what func_00013FB0's object keeps at +0x110 */
 struct S_00013FB0 {
