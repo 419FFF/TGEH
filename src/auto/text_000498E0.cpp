@@ -595,7 +595,7 @@ void _func_0004A580(int a)
                 func_000A1F10(s->animJump, 6.0f);
                 func_000A1F80(s->animJump, 12.0f);
             }
-            f = D_001E4618 * func_0004A210(s, target);
+                          f = D_001E4618 * func_0004A210(s, OUT_POINT(target));
             if (f > s->unk9C)
                 f = s->unk9C;
             if (f > 10.0f) {
