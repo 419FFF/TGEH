@@ -977,6 +977,18 @@ void func_00074760(int param_1)
   if (param_1 & 2) func_00073B40(2);
 }
 
+void func_000748C0(int param_1)
+{
+  extern int D_00313A70;
+  int func_00073B40(int);
+  if (param_1 == -1 || param_1 == -2 || param_1 == -3) return;
+  if (param_1 & 4) {
+    D_00313A70 = 3;
+    return;
+  }
+  if (param_1 & 2) func_00073B40(2);
+}
+
 void func_00074900(int param_1)
 {
   if (param_1 == -1) {
