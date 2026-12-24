@@ -191,35 +191,26 @@ void _func_00061EF0(void)
 #pragma optimize("y", on)
 void _func_00062040(void)
 {
-  extern float D_002EF454;
-  extern float D_002EF458;
-  extern float D_002EF498;
-  extern float D_002EF49C;
-  unsigned short new_var;
-  extern int D_002EF45C;
-  extern int D_002EF460;
-  extern int D_002EF4A0;
-  extern int D_002EF4A4;
-  extern int D_002EF424;
-  extern int D_002EF434;
-  extern int D_002EF444;
-  extern int D_002EF484;
+  struct Rect { float x, y, w, h; };
+  extern int D_002EF424, D_002EF434, D_002EF444, D_002EF484;
+  extern float D_002EF454, D_002EF498;
   void _func_00061CA0(...);
-  volatile int t[4];
+  Rect *a = (Rect *)&D_002EF454;
+  Rect *b = (Rect *)&D_002EF498;
+  Rect t;
   _func_00061CA0(&D_002EF484, &D_002EF444, 0, &D_002EF434, &D_002EF424, 0);
-  new_var = D_002EF460;
-  float bx = D_002EF498;
-  float by = D_002EF49C;
-  t[2] = D_002EF4A0;
-  t[3] = D_002EF4A4;
-  *((int *) (&D_002EF498)) = *((int *) (&D_002EF454));
-  *((int *) (&D_002EF49C)) = *((int *) (&D_002EF458));
-  D_002EF454 = bx;
-  D_002EF458 = by;
-  D_002EF4A0 = D_002EF45C;
-  D_002EF4A4 = new_var;
-  D_002EF45C = t[2];
-  D_002EF460 = t[3];
+  t.x = b->x;
+  t.y = b->y;
+  t.w = b->w;
+  t.h = b->h;
+  b->x = a->x;
+  b->y = a->y;
+  b->w = a->w;
+  b->h = a->h;
+  a->x = t.x;
+  a->y = t.y;
+  a->w = t.w;
+  a->h = t.h;
 }
 #pragma optimize("y", off)
 void _func_000620E0(void)
