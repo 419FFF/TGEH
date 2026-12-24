@@ -109,6 +109,37 @@
     n = _func_000692C0(M1, box, idx, 500, tris, count);
     edgeCount = 0;
     for (i = 0; i != n; i++) {
+#ifdef PT
+#undef TRI
+#define TRI tri = &((TriP *) tris)[idx[i]]
+        TriP *tri;
+        LD1;
+        if (edgeCount > 50)
+            break;
+        TRI;
+        _func_0012E6D0(&tA.x, &tri->v1.x, &tri->v0.x);
+        _func_0012E6D0(tB, &tri->v2.x, &tri->v0.x);
+        _func_0012EE00(tC, &tA.x, tB);
+        _func_0012EA60(tC);
+        if (tC.y < 0.97f)
+            continue;
+#define EDGE(p, q) \
+        edges[edgeCount].a[0] = tri->p.x; \
+        edges[edgeCount].a[1] = tri->p.y; \
+        edges[edgeCount].a[2] = tri->p.z; \
+        edges[edgeCount].b[0] = tri->q.x; \
+        edges[edgeCount].b[1] = tri->q.y; \
+        edges[edgeCount].b[2] = tri->q.z; \
+        edgeTri[edgeCount] = idx[i]; \
+        if (_func_0012E870(&((TriP *) tris)[idx[i]].p.x, &((TriP *) tris)[idx[i]].q.x) > 100.0f) \
+            edgeCount++
+        EDGE(v0, v1);
+        EDGE(v1, v2);
+        EDGE(v2, v0);
+        continue;
+    }
+    for (; 0;) {
+#endif
         Tri6B690 *tri;
         LD1;
         if (edgeCount > 50)
