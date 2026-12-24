@@ -5,6 +5,17 @@
 
 struct S_0002D170_hit { int d[16]; };
 
+struct Mtx_0002D670 { float m[4][4]; };
+struct Owner_0002D670 { char pad0[0x2c]; int handle; };
+struct Item_0002D670 { char pad0[2]; unsigned short room; Owner_0002D670 *owner; char pad8[0x18]; float radius; };
+static __forceinline float *pos_0002D670(Owner_0002D670 *o)
+{
+  int func_001100A0(int, Mtx_0002D670 **);
+  Mtx_0002D670 *m;
+  func_001100A0(o->handle, &m);
+  return m->m[3];
+}
+
 void func_0002CF30(undefined4 param_1)
 {
   int func_0009C6A0(...);
