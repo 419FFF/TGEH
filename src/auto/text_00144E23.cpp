@@ -104,10 +104,7 @@ int *_func_00144EDD(double x, int *flt, char *result)
   flt[2] = func_001464F0(ld, 17, 0, &digits);
   flt[0] = digits.sign;
   flt[1] = digits.exp;
-  char *man = digits.man;
-  char *out = result;
-  char c;
-  do { c = *man; *out++ = c; man++; } while (c);
+  strcpy(result, digits.man);
   flt[3] = (int)result;
   return flt;
 }
