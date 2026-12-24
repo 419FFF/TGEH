@@ -179,29 +179,27 @@ void func_0006EC20(float x) { extern float D_002FA014; extern int D_002FA020,D_0
 
 void func_0006EC40(void)
 {
-    extern float D_001D27B8, D_001D27B0, D_002FA014, D_002FA018, D_002FA01C, D_002FA020, D_0032923C;
+    extern float D_002FA014, D_002FA018, D_002FA01C, D_002FA020, D_0032923C;
     extern int D_002FA024;
     struct S9 { float f[9]; };
     int func_0011F8D0(...);
-    int obj;
-    struct S9 local;
-    if ((double)D_002FA014 == (double)D_001D27B8)
-        return;
-    D_002FA018 = (float)(((double)D_0032923C - (double)D_002FA020) / (double)D_002FA014 + (double)D_002FA018);
-    if ((double)D_002FA018 < (double)D_001D27B8) {
-        D_002FA018 = 0.0f;
-        if ((double)D_002FA014 < (double)D_001D27B8)
-            D_002FA014 = 0.0f;
-    } else if ((double)D_002FA018 > (double)D_001D27B0) {
-        D_002FA018 = 1.0f;
-        if ((double)D_002FA014 > (double)D_001D27B8)
-            D_002FA014 = 0.0f;
+    if (D_002FA014 != 0.0f) {
+        D_002FA018 += (D_0032923C - D_002FA020) / D_002FA014;
+        if (D_002FA018 < 0.0f) {
+            D_002FA018 = 0.0f;
+            if (D_002FA014 < 0.0f)
+                D_002FA014 = 0.0f;
+        } else if (D_002FA018 > 1.0f) {
+            D_002FA018 = 1.0f;
+            if (D_002FA014 > 0.0f)
+                D_002FA014 = 0.0f;
+        }
+        D_002FA020 = D_0032923C;
+        int obj = *(int *)(D_002FA024 + 0x2c);
+        S9 local = *(S9 *)(obj + 0xe4);
+        local.f[6] = D_002FA01C * D_002FA018;
+        func_0011F8D0(obj, &local);
     }
-    *(int *)&D_002FA020 = *(int *)&D_0032923C;
-    obj = *(int *)(D_002FA024 + 0x2c);
-    local = *(struct S9 *)(obj + 0xe4);
-    local.f[7] = (float)((double)D_002FA01C * (double)D_002FA018);
-    func_0011F8D0(obj, &local);
 }
 
 void func_0006ED30(unsigned int param_1, float *param_2, float *param_3, int param_4, int *param_5, int *param_6)
@@ -251,58 +249,60 @@ void func_0006ED30(unsigned int param_1, float *param_2, float *param_3, int par
   func_00137A90(param_5[0], param_6[0]);
 }
 
-void func_0006EF70(int param_1, float *param_2, float *param_3, int param_4, int *param_5, int *param_6)
+void func_0006EF70(char param_1, float *param_2, float *param_3, int param_4, int *param_5, int *param_6)
 {
-    extern float D_001D27EC, D_001D57F0, D_001D286C, D_001D4788, D_002FA028[];
-    extern int D_00332738, D_0033273C;
-    extern int D_00332740;
-    int func_00137A20(...);
-    int func_00137A60(...);
-    int func_00137A90(...);
-    void func_00131270(float, float *, float *);
-    float sc[2];
-    float p[4][2];
-    int *q = (int *)p;
-    float dx = ((double)param_3[0] - param_2[0]) * D_001D27EC;
-    float dy = ((double)param_3[1] - param_2[1]) * D_001D27EC;
-    float cx = (double)dx + param_2[0];
-    float cy = (double)dy + param_2[1];
-    float hx = (double)dx * D_001D57F0;
-    float hy = (double)dy * D_001D57F0;
-    func_00131270((double)D_002FA028[(char)param_1 & 7] + D_001D286C, &sc[0], &sc[1]);
-    double a = sc[0] * hx;
-    double b = sc[1] * hx;
-    sc[0] = sc[0] * hy;
-    sc[1] = sc[1] * hy;
-    double v = (double)D_002FA028[((char)param_1 + 3) & 7] * D_001D4788 + cy;
-    p[0][0] = cx - a - b;       p[0][1] = v - sc[0] + sc[1];
-    p[1][0] = cx - a + b;       p[1][1] = sc[0] + sc[1] + v;
-    p[2][0] = b + a + cx;       p[2][1] = sc[0] + v - sc[1];
-    p[3][0] = a + cx - b;       p[3][1] = v - sc[0] - sc[1];
-    func_00137A20();
-    D_00332738 = q[0]; D_0033273C = q[1]; D_00332740 = 0;
-    func_00137A60(param_4);
-    func_00137A90(param_5[1], param_6[0]);
-    func_00137A20();
-    D_00332738 = q[2]; D_0033273C = q[3]; D_00332740 = 0;
-    func_00137A60(param_4);
-    func_00137A90(param_5[0], param_6[0]);
-    func_00137A20();
-    D_00332738 = q[4]; D_0033273C = q[5]; D_00332740 = 0;
-    func_00137A60(param_4);
-    func_00137A90(param_5[0], param_6[1]);
-    func_00137A20();
-    D_00332738 = q[4]; D_0033273C = q[5]; D_00332740 = 0;
-    func_00137A60(param_4);
-    func_00137A90(param_5[0], param_6[1]);
-    func_00137A20();
-    D_00332738 = q[6]; D_0033273C = q[7]; D_00332740 = 0;
-    func_00137A60(param_4);
-    func_00137A90(param_5[1], param_6[1]);
-    func_00137A20();
-    D_00332738 = q[0]; D_0033273C = q[1]; D_00332740 = 0;
-    func_00137A60(param_4);
-    func_00137A90(param_5[1], param_6[0]);
+  extern float D_002FA028[];
+  extern float D_00332738, D_0033273C, D_00332740;
+  int func_00137A20(...);
+  int func_00137A60(...);
+  int func_00137A90(...);
+  void func_00131270(float, float *, float *);
+  float p[4][2];
+  float dx = (param_3[0] - param_2[0]) * 0.5f;
+  float dy = (param_3[1] - param_2[1]) * 0.5f;
+  float cx = dx + param_2[0];
+  float cy = dy + param_2[1];
+  float hx = dx * 1.3f;
+  float hy = dy * 1.3f;
+  float s, c;
+  func_00131270(D_002FA028[param_1 & 7] + 1.0f, &s, &c);
+  float a = s * hx;
+  float b = c * hx;
+  s *= hy;
+  c *= hy;
+  float v = D_002FA028[(param_1 + 3) & 7] * 3.0f + cy;
+  p[0][0] = cx - a - b;
+  p[0][1] = v - s + c;
+  p[1][0] = cx - a + b;
+  p[1][1] = (float)(s + c) + v;
+  p[2][0] = a + b + cx;
+  p[2][1] = (float)(v + s) - c;
+  p[3][0] = cx + a - b;
+  p[3][1] = v - s - c;
+  func_00137A20();
+  D_00332738 = p[0][0]; D_0033273C = p[0][1]; D_00332740 = 0.0f;
+  func_00137A60(param_4);
+  func_00137A90(param_5[1], param_6[0]);
+  func_00137A20();
+  D_00332738 = p[1][0]; D_0033273C = p[1][1]; D_00332740 = 0.0f;
+  func_00137A60(param_4);
+  func_00137A90(param_5[0], param_6[0]);
+  func_00137A20();
+  D_00332738 = p[2][0]; D_0033273C = p[2][1]; D_00332740 = 0.0f;
+  func_00137A60(param_4);
+  func_00137A90(param_5[0], param_6[1]);
+  func_00137A20();
+  D_00332738 = p[2][0]; D_0033273C = p[2][1]; D_00332740 = 0.0f;
+  func_00137A60(param_4);
+  func_00137A90(param_5[0], param_6[1]);
+  func_00137A20();
+  D_00332738 = p[3][0]; D_0033273C = p[3][1]; D_00332740 = 0.0f;
+  func_00137A60(param_4);
+  func_00137A90(param_5[1], param_6[1]);
+  func_00137A20();
+  D_00332738 = p[0][0]; D_0033273C = p[0][1]; D_00332740 = 0.0f;
+  func_00137A60(param_4);
+  func_00137A90(param_5[1], param_6[0]);
 }
 
 void func_0006F1F0(int param_1, float *param_2, float *param_3, int param_4, int *param_5, int *param_6)
