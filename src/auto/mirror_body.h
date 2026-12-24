@@ -186,7 +186,8 @@
             k = WRAP3(D_00324914 - 1);
             if (D_003248E8[k] && D_0032494C[k] && *D_0032494C[k] != 0.0f) {
                 D_00324914--;
-                sound_play(sound_find(D_003248E8[0], D_001D28E8), 0);
+                k = sound_find(D_003248E8[0], D_001D28E8);
+                sound_play(k, 0);
             }
         }
         if (D_00307D08->btns[D_00313B38].state != 0 || D_00307D08->btns[D_00313B10].state == -1) {
