@@ -111,6 +111,18 @@ struct JumpState {
     int anims[6];                   /* 0x280 */
     int unk298[0x1e];
     Jump jump;                      /* 0x310 */
+    char landed;                    /* 0x344 */
+    char unk345;
+    char fromWater;                 /* 0x346 */
+    char moved;                     /* 0x347 */
+    int unk348[4];
+    float totalTime;                /* 0x358 */
+    int unk35C[3];
+    float airTime;                  /* 0x368 */
+    float unk36C;
+    float poundEnd;                 /* 0x370 */
+    float poundDelay;               /* 0x374 */
+    char again;                     /* 0x378 */
     int unk37C[0x25];
     union { int i; float f; char c; } arg;  /* 0x410 */
     union { int i; float f; } arg2; /* 0x414 */
