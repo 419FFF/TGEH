@@ -199,6 +199,9 @@
   }
   param_3[0x10] |= 0x40;
   if (param_3[0x10] & 0x20) {
+#ifdef TAIL_COPY
+    TAIL_COPY
+#else
     param_2[0] = saved[0]; param_2[1] = saved[1]; param_2[2] = saved[2]; param_2[3] = saved[3];
     param_2[4] = saved[4]; param_2[5] = saved[5]; param_2[6] = saved[6]; param_2[7] = saved[7];
     param_2[8] = saved[8]; param_2[9] = saved[9]; param_2[10] = saved[10]; param_2[11] = saved[11];
