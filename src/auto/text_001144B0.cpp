@@ -8,6 +8,131 @@ void _func_00116490(int, int, float *); void _func_0013AF50(int); void _func_001
 void _func_0011C3E0(int); void _func_0011C3B0(int, int, int);
 void _func_00113F50(int, int, int, float *, float *, int, int, float *, int);
 extern int D_00329238; extern float D_00329234; extern float D_0032923C; extern int D_0032615C; extern int D_00326164; extern int D_00326178[];
+struct Pose;
+struct PoseLink { PoseLink *next; PoseLink *prev; Pose *obj; };
+struct PoseList { PoseLink *first; PoseLink *last; int count; };
+struct AnimHandle { char unk0[0x2a]; short refs; };
+struct AnimClip { unsigned char flags; char unk1[5]; unsigned short frames; char unk8[4]; int data; PoseList poses; };
+struct Anim {
+    char unk0[0x10];
+    int mode;
+    char unk14[4];
+    unsigned short start;
+    unsigned short end;
+    float rate;
+    float startTime;
+    char unk24[4];
+    float fadeStart;
+    float fadeLength;
+    AnimHandle *handle;
+    PoseList poses;
+};
+struct Pose {
+    char unk0[0xc];
+    PoseLink clipLink;
+    AnimClip *clip;
+    PoseLink animLink;
+    Anim *anim;
+    int buffer;
+    int frame;
+    float time;
+};
+struct Skeleton { int unk0; unsigned int count; };
+struct BoneOverride { char disabled; char unk1[3]; int stamp; int current; char unkC[4]; float mats[2][16]; };
+struct AnimLink { AnimLink *next; AnimLink *prev; Anim *obj; };
+struct Animator {
+    int unk0;
+    AnimLink *first;
+    char unk8[8];
+    int end;
+    char unk14[0xc];
+    BoneOverride *overrides;
+    Anim *layers[2];
+    float fadeStart;
+};
+struct FramePair { int frame[2]; float weight[2]; };
+float _func_00131210(float);
+AnimClip *_func_0011BDD0(AnimHandle *, int);
+void _func_00116490(Anim *, int, FramePair *);
+void _func_0011C3E0(PoseLink *);
+void _func_0011C3E0(Pose *);
+void _func_0011C3B0(PoseList *, PoseLink *, Pose *);
+void _func_0011C3B0(int *, Pose *, Pose *);
+void _func_00113F50(Skeleton *, int, int, int *, FramePair *, float, char *, float (*)[16], int);
+
+static __forceinline Pose *FindClipPose(AnimClip *clip, int frame)
+{
+    for (PoseLink *link = clip->poses.first; link; link = link->next) {
+        Pose *pose = link->obj;
+        if (pose->frame == frame)
+            return pose;
+    }
+    return 0;
+}
+
+static __forceinline Pose *FindAnimPose(Anim *anim, int frame)
+{
+    for (PoseLink *link = anim->poses.first; link; link = link->next) {
+        Pose *pose = link->obj;
+        if (pose->frame == frame && pose->time == D_0032923C)
+            return pose;
+    }
+    return 0;
+}
+
+static __forceinline Pose *NewPose(AnimClip *clip, Anim *anim, int frame, float time)
+{
+    Pose *pose = ((PoseLink *)D_00326164)->obj;
+    if (pose->clip)
+        _func_0011C3E0(&pose->clipLink);
+    if (pose->anim)
+        _func_0011C3E0(&pose->animLink);
+    if (clip) {
+        pose->clip = clip;
+        pose->anim = 0;
+        pose->frame = frame;
+        pose->time = time;
+        _func_0011C3B0(&clip->poses, &pose->clipLink, pose);
+    } else {
+        pose->anim = anim;
+        pose->clip = 0;
+        pose->frame = frame;
+        pose->time = time;
+        _func_0011C3B0(&anim->poses, &pose->animLink, pose);
+    }
+    return pose;
+}
+
+static __forceinline Pose *NewClipPose(AnimClip *clip, int frame, float time)
+{
+    Pose *pose = ((PoseLink *)D_00326164)->obj;
+    if (pose->clip)
+        _func_0011C3E0(&pose->clipLink);
+    if (pose->anim)
+        _func_0011C3E0(&pose->animLink);
+    pose->clip = clip;
+    pose->anim = 0;
+    pose->frame = frame;
+    pose->time = time;
+    _func_0011C3B0(&clip->poses, &pose->clipLink, pose);
+    return pose;
+}
+
+static __forceinline Pose *NewAnimPose(Anim *anim, int frame, float time)
+{
+    Pose *pose = ((PoseLink *)D_00326164)->obj;
+    if (pose->clip)
+        _func_0011C3E0(&pose->clipLink);
+    if (pose->anim)
+        _func_0011C3E0(&pose->animLink);
+    pose->anim = anim;
+    pose->clip = 0;
+    pose->frame = frame;
+    pose->time = time;
+    _func_0011C3B0(&anim->poses, &pose->animLink, pose);
+    return pose;
+}
+
 void func_001144B0(int self, int b, struct BlendOut *out)
 {
     float scale;
