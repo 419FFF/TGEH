@@ -51,11 +51,15 @@ static __forceinline float func_000A0780_Weight()
     return D_00307D08->keys[D_00313B4C].weight;
 }
 
+struct Vec3_000A0780 {
+    float x, y, z;
+};
+
 #pragma optimize("", on)
 #pragma optimize("y", on)
 void _func_000A0780(void)
 {
-    extern int D_00311548, D_003115C0, D_00307DF8, D_00311554, D_002EEC00, D_002EF478, D_00313B60, D_00307D08, D_00313B4C, D_00311530;
+    extern int D_00311548, D_003115C0, D_00307DF8, D_00311554, D_002EEC00, D_002EF478, D_00313B60, D_00311530;
     extern unsigned int D_001E4618;
     extern unsigned char D_002EB02D, D_001E4630, D_002EF4AC;
     extern float D_002EF4B0[3], D_003115AC, D_00311534, D_003115D0, D_00311544;
@@ -66,7 +70,7 @@ void _func_000A0780(void)
     __declspec(align(16)) float m[16];
     __declspec(align(16)) float basis[16];
     __declspec(align(16)) float origin[4];
-    float direction[3];
+    __declspec(align(16)) float direction[4];
     float angles[2];
     int *p;
 
@@ -103,11 +107,9 @@ void _func_000A0780(void)
     basis[12] += basis[4] * D_001E4638;
     basis[13] += basis[5] * D_001E4638;
     basis[14] += basis[6] * D_001E4638;
-    basis[12] += basis[8] * D_001E4634;
-    basis[13] += basis[9] * D_001E4634;
+    origin[0] = basis[12] + basis[8] * D_001E4634;
+    origin[1] = basis[13] + basis[9] * D_001E4634;
     basis[14] += basis[10] * D_001E4634;
-    origin[0] = basis[12];
-    origin[1] = basis[13];
     origin[2] = basis[14];
     if (D_002EF4AC) {
         direction[0] = D_002EF4B0[0];
@@ -119,8 +121,8 @@ void _func_000A0780(void)
         func_0012ECA0(direction, 5000.0f);
         func_0012F7A0(direction, m);
     }
-    func_000A05D0(0.0f != *(float *)(*(int *)(D_00307D08 + 16) + D_00313B4C * 24) && D_001E4630);
-    if (0.0f != *(float *)(*(int *)(D_00307D08 + 16) + D_00313B4C * 24) && D_001E4630) {
+    func_000A05D0(0.0f != func_000A0780_Weight() && D_001E4630);
+    if (0.0f != func_000A0780_Weight() && D_001E4630) {
         float step, twice;
 
         D_003115AC = D_00311534;
