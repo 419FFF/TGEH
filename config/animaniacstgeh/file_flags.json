@@ -725,6 +725,9 @@
     "/Ob1",
     "-/arch:SSE"
   ],
+  "src/auto/text_00101A10.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_00102870.cpp": [
     "-/arch:SSE"
   ],
