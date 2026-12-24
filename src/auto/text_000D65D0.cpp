@@ -13,6 +13,46 @@ struct Piece {
   PieceMatrix home;
 };
 
+static inline void matrix_copy(int *to, int *from)
+{
+  to[0] = from[0];
+  to[1] = from[1];
+  to[2] = from[2];
+  to[3] = from[3];
+  to[4] = from[4];
+  to[5] = from[5];
+  to[6] = from[6];
+  to[7] = from[7];
+  to[8] = from[8];
+  to[9] = from[9];
+  to[10] = from[10];
+  to[11] = from[11];
+  to[12] = from[12];
+  to[13] = from[13];
+  to[14] = from[14];
+  to[15] = from[15];
+}
+
+static inline void matrix_copy_next(int *to, int *from)
+{
+  *to++ = *from++;
+  to[0] = from[0];
+  to[1] = from[1];
+  to[2] = from[2];
+  to[3] = from[3];
+  to[4] = from[4];
+  to[5] = from[5];
+  to[6] = from[6];
+  to[7] = from[7];
+  to[8] = from[8];
+  to[9] = from[9];
+  to[10] = from[10];
+  to[11] = from[11];
+  to[12] = from[12];
+  to[13] = from[13];
+  to[14] = from[14];
+}
+
 static inline short func_000D6B70_span(char *q)
 {
   return *(short *)(q + 0x148) - *(short *)(q + 0x130);
@@ -21,102 +61,47 @@ static inline short func_000D6B70_span(char *q)
 #pragma optimize("y", on)
 void func_000D65D0(void)
 {
-  __m128 aligned = _mm_setzero_ps();
-  extern char D_0031E500, D_001D80F8, D_0031B870, D_0031E4E0, D_0031B9C0;
-  extern int D_0031B9D0,D_0031BA60,D_0031B8A0,D_0031B864,D_00307DB4,g_player,D_002EECA0;
-  int func_00136450(...),func_0010F8A0(...),func_0011BE30(...),func_0009C590(...),func_0009D280(...);
-  void func_00110060(int,void*); char func_000D5A30();
-  int func_000D51E0(...),func_000A2E30(...);
-  extern char D_001DAF2C, D_0031BCC0, D_0031D460, D_0031D7C0, D_0031E514;
-  int func_0013B380(...);
-  extern undefined4 D_00313B00;
-  int func_00131370(...);
-  extern undefined4 D_00324AFC;
-  int func_000F86E0(...);
-  int func_000688D0(...);
-  int func_0009D780(...);
-  int func_0011BED0(...);
-  int func_0009D9E0(...);
-  extern undefined D_001DAF78;
-  int func_000D52C0(...);
-  extern undefined D_001DAF68;
-  extern undefined D_001DAF4C;
-  extern undefined4 D_0031BAF0;
-  extern undefined D_001DAF3C;
-  int func_0013E469(...);
-  extern undefined D_001DAF20;
-  extern undefined D_001DAF14;
-  extern undefined D_0031D610;
-  extern undefined D_001DAF04;
-  extern undefined D_001DAEF4;
-  extern undefined D_001DAEE4;
-  extern undefined D_0031D96F;
-  extern undefined D_001DAED4;
-  extern undefined D_0031BC10;
-  extern undefined4 D_0031E4D0;
-  int func_0009CBF0(...);
-  extern undefined D_001DAEC8;
-  extern undefined D_0031D9D4;
-  extern undefined D_001DAEB8;
-  int func_00110300(...);
-  int func_000D5250(...);
-  int func_00110330(...);
-  extern undefined4 D_0031E4CC;
-  extern undefined4 D_0031BB84;
-  extern undefined D_001DAEB0;
-  extern undefined D_0031BB90;
-  extern undefined D_0031BCB2;
+  struct Vec { float x, y, z, w; };
+  extern char D_0031E500, D_001D80F8, D_0031E4E0, D_0031B9C0;
+  extern int D_0031B9D0, D_0031BA60;
+  extern Piece D_0031BAF0, D_0031BB80, D_0031BC10;
+  extern Piece D_0031BCC0[3][2][7], D_0031D460[3][3], D_0031D980[20];
+  extern char D_0031D970[3];
+  extern unsigned char D_0031BCB0[3];
+  extern int D_0031B8A0, D_0031B864, D_00307DB4, g_player, D_002EECA0, D_0031BB30;
+  extern char D_0031B870;
+  int func_00136450(...), func_0010F8A0(...), func_0011BE30(...), func_0009C590(...), func_0009D280(...);
+  void func_00110060(int, void *);
+  char func_000D5A30();
+  int func_000D51E0(...), func_000A2E30(...);
+  int func_0013B380(...), func_00131370(...), func_000F86E0(...), func_000688D0(...);
+  int func_0009D780(...), func_0011BED0(...), func_0009D9E0(...), func_000D52C0(...), func_0013E469(...);
+  int func_0009CBF0(...), func_00110300(...), func_000D5250(...), func_00110330(...);
   int func_00131310(...);
-  int func_000D54E0(...);
-  extern undefined4 D_0031BAF4;
-  int vec3_rotate(...);
-  int vec3_add(...);
-  extern undefined D_0031BB30;
-  int func_000D5FF0(...);
-  int object_get_property(...);
-  extern undefined D_001DAEA0;
-  extern undefined4 D_0031E4C0;
-  extern undefined D_001DAE8C;
-  extern undefined4 D_0031E4C4;
-  extern undefined4 D_0031E4E4;
-  extern undefined4 D_0031E4C8;
-  int func_0002D7B0(...);
-  int func_00110420(...);
-  extern undefined4 D_00313B60;
-  int func_00110480(...);
+  int func_000D54E0(...), vec3_rotate(...), vec3_add(...), func_000D5FF0(...), object_get_property(...);
+  int func_0002D7B0(...), func_00110420(...), func_00110480(...), func_000B5520(...), func_000687C0(...);
+  extern undefined4 D_00313B00, D_00324AFC, D_0031E4D0, D_0031E4C0, D_0031E4C4, D_0031E4E4, D_00313B60;
+  extern float D_0031E4CC, D_0031E4C8, D_0031E4F4;
+  extern undefined D_001DAF78, D_001DAF68, D_001DAF4C, D_001DAF3C, D_001DAF20, D_001DAF14, D_001DAF04;
+  extern undefined D_001DAEF4, D_001DAEE4, D_001DAED4, D_001DAEC8, D_001DAEB8, D_001DAEB0, D_001DAEA0;
+  extern undefined D_001DAE8C, D_001DAE80;
+  extern char D_001DAF2C;
   extern unsigned short D_0031151E;
-  extern undefined4 D_0031E4F4;
-  int func_000B5520(...);
-  int func_000687C0(...);
-  extern undefined D_001DAE80;
-  undefined4 uVar1;
-  int iVar2;
-  uint uVar3;
-  int iVar4;
-  volatile undefined4 *puVar5;
-  int iVar6;
-  char *puVar7;
-  int local_164;
-  float local_160[4];
-  undefined4 local_15c;
-  undefined4 local_158;
-  undefined1 local_150 [64];
-  undefined1 local_110 [256];
-  
+  int i, j;
+  int count;
+  int node;
+  int *from, *to;
+  uint n;
+  Vec pos;
+  __declspec(align(16)) PieceMatrix matrix;
+  char name[256];
+
   D_0031E500 = 0;
-  uVar1 = func_0013B380(D_00313B00);
-  func_00131370(uVar1);
+  func_00131370(func_0013B380(D_00313B00));
   func_00136450();
-  uVar3 = 0;
-  iVar6 = D_00324AFC;
-  if (uVar3 < *(uint *)(D_00324AFC + 0xe4)) {
-    do {
-      if (1 < *(uint *)(iVar6 + 0xec + uVar3 * 8)) {
-        func_000F86E0(*(undefined4 *)(iVar6 + 0xe8 + uVar3 * 8));
-        iVar6 = D_00324AFC;
-      }
-      uVar3 = uVar3 + 1;
-    } while (uVar3 < *(uint *)(iVar6 + 0xe4));
+  for (n = 0; n < *(uint *)(D_00324AFC + 0xe4); n++) {
+    if (*(uint *)(D_00324AFC + 0xec + n * 8) > 1)
+      func_000F86E0(*(undefined4 *)(D_00324AFC + 0xe8 + n * 8));
   }
   func_0010F8A0();
   func_0010F8A0();
@@ -125,118 +110,92 @@ void func_000D65D0(void)
   func_0011BE30();
   func_0011BE30();
   func_000688D0();
-  uVar1 = func_0009C590(((undefined *)&D_001D80F8));
-  func_0009D280(uVar1);
-  uVar1 = func_0009C590(((undefined *)&D_001D80F8));
-  func_0009D780(uVar1);
+  func_0009D280(func_0009C590(&D_001D80F8));
+  func_0009D780(func_0009C590(&D_001D80F8));
   func_0011BED0();
-  uVar1 = func_0009C590(((undefined *)&D_001D80F8));
-  func_0009D9E0(uVar1);
+  func_0009D9E0(func_0009C590(&D_001D80F8));
   func_000688D0();
-  D_0031B9D0 = func_0009C590(((undefined *)&D_001DAF78));
-  func_000D52C0(&D_0031B9D0,((undefined *)&D_001DAF68),&D_0031B9D0);
-  D_0031BA60 = func_0009C590(((undefined *)&D_001DAF4C));
-  D_0031BAF0 = D_0031BA60;
-  func_000D52C0(&D_0031BA60,((undefined *)&D_001DAF3C),&D_0031BA60);
-  func_000D52C0(&D_0031BAF0,&D_001DAF2C,&D_0031BAF0);
-  iVar6 = 1;
-  local_164 = (int)&D_0031BCC0;
-  do {
-    iVar2 = 7;
-    iVar4 = local_164;
-    do {
-      func_0013E469(local_110,((undefined *)&D_001DAF20),iVar6);
-      func_000D52C0(&D_0031BA60,local_110,iVar4 + 0x3f0);
-      func_0013E469(local_110,((undefined *)&D_001DAF14),iVar6);
-      func_000D52C0(&D_0031BA60,local_110,iVar4);
-      iVar4 = iVar4 + 0x90;
-      iVar6 = iVar6 + 1;
-      iVar2 = iVar2 + -1;
-    } while (iVar2 != 0);
-    local_164 = local_164 + 0x7e0;
-  } while (local_164 < (int)&D_0031D460);
-  iVar6 = 1;
-  puVar7 = ((char *)&D_0031D610);
-  do {
-    func_0013E469(local_110,((undefined *)&D_001DAF04),iVar6);
-    func_000D52C0(&D_0031BA60,local_110,puVar7 + -0x1b0);
-    func_0013E469(local_110,((undefined *)&D_001DAEF4),iVar6);
-    func_000D52C0(&D_0031BA60,local_110,puVar7);
-    func_0013E469(local_110,((undefined *)&D_001DAEE4),iVar6);
-    func_000D52C0(&D_0031BA60,local_110,puVar7 + 0x1b0);
-    (((undefined *)&D_0031D96F))[iVar6] = 0;
-    puVar7 = puVar7 + 0x90;
-    iVar6 = iVar6 + 1;
-  } while ((int)puVar7 < (int)&D_0031D7C0);
-  func_000D52C0(&D_0031BA60,((undefined *)&D_001DAED4),((undefined *)&D_0031BC10));
-  D_0031E4D0 = func_0009CBF0(D_0031BA60,((undefined *)&D_001DAEC8));
-  iVar6 = 0;
-  puVar5 = (undefined4 *)((undefined *)&D_0031D9D4);
-  do {
-    iVar6 = iVar6 + 1;
-    func_0013E469(local_110,((undefined *)&D_001DAEB8),iVar6);
-    uVar1 = func_00110300(*(undefined4 *)(D_0031BA60 + 0x2c),local_110,0x18);
-    puVar5[-0x14] = uVar1;
-    func_00110060(uVar1,local_150);
-    func_000D5250(uVar1,puVar5 + -0x11);
-    puVar5[-1] = puVar5[-0x11];
-    *puVar5 = puVar5[-0x10];
-    puVar5[1] = puVar5[-0xf];
-    puVar5[2] = puVar5[-0xe];
-    puVar5[3] = puVar5[-0xd];
-    puVar5[4] = puVar5[-0xc];
-    puVar5[5] = puVar5[-0xb];
-    puVar5[6] = puVar5[-10];
-    puVar5[7] = puVar5[-9];
-    puVar5[8] = puVar5[-8];
-    puVar5[9] = puVar5[-7];
-    puVar5[10] = puVar5[-6];
-    puVar5[0xb] = puVar5[-5];
-    puVar5[0xc] = puVar5[-4];
-    puVar5[0xd] = puVar5[-3];
-    puVar5[0xe] = puVar5[-2];
-    func_00110330(puVar5[-0x14],1);
-    puVar5 = puVar5 + 0x24;
-  } while ((int)puVar5 < (int)&D_0031E514);
-  D_0031E4CC = 0x447a0000;
-  D_0031BB84 = func_00110300(*(undefined4 *)(D_0031BA60 + 0x2c),((undefined *)&D_001DAEB0),0x18);
-  func_000D5250(D_0031BB84,((undefined *)&D_0031BB90));
-  iVar6 = 3;
-  puVar7 = ((char *)&D_0031BCB2);
-  do {
-    uVar3 = func_00131310();
-    iVar6 = iVar6 + -1;
-    *puVar7 = (char)(uVar3 % 10U);
-    puVar7 = puVar7 + -1;
-  } while (iVar6 != 0);
+  D_0031B9D0 = func_0009C590(&D_001DAF78);
+  func_000D52C0(&D_0031B9D0, &D_001DAF68, &D_0031B9D0);
+  D_0031BA60 = D_0031BAF0.model = func_0009C590(&D_001DAF4C);
+  func_000D52C0(&D_0031BA60, &D_001DAF3C, &D_0031BA60);
+  func_000D52C0(&D_0031BAF0, &D_001DAF2C, &D_0031BAF0);
+  count = 1;
+  for (i = 0; i < 3; i++) {
+    for (j = 0; j < 7; j++, count++) {
+      func_0013E469(name, &D_001DAF20, count);
+      func_000D52C0(&D_0031BA60, name, &D_0031BCC0[i][1][j]);
+      func_0013E469(name, &D_001DAF14, count);
+      func_000D52C0(&D_0031BA60, name, &D_0031BCC0[i][0][j]);
+    }
+  }
+  for (i = 1; i <= 3; i++) {
+    func_0013E469(name, &D_001DAF04, i);
+    func_000D52C0(&D_0031BA60, name, &D_0031D460[0][i - 1]);
+    func_0013E469(name, &D_001DAEF4, i);
+    func_000D52C0(&D_0031BA60, name, &D_0031D460[1][i - 1]);
+    func_0013E469(name, &D_001DAEE4, i);
+    func_000D52C0(&D_0031BA60, name, &D_0031D460[2][i - 1]);
+    D_0031D970[i - 1] = 0;
+  }
+  func_000D52C0(&D_0031BA60, &D_001DAED4, &D_0031BC10);
+  D_0031E4D0 = func_0009CBF0(D_0031BA60, &D_001DAEC8);
+  for (i = 0; i < 20; i++) {
+    func_0013E469(name, &D_001DAEB8, i + 1);
+    node = func_00110300(*(int *)(D_0031BA60 + 0x2c), name, 0x18);
+    D_0031D980[i].node = node;
+    func_00110060(node, &matrix);
+    func_000D5250(node, &D_0031D980[i].world);
+    from = D_0031D980[i].world.m;
+    to = D_0031D980[i].home.m;
+    *to++ = *from++;
+    *to++ = *from++;
+    *to++ = *from++;
+    *to++ = *from++;
+    *to++ = *from++;
+    *to++ = *from++;
+    *to++ = *from++;
+    *to++ = *from++;
+    *to++ = *from++;
+    *to++ = *from++;
+    *to++ = *from++;
+    *to++ = *from++;
+    *to++ = *from++;
+    *to++ = *from++;
+    *to++ = *from++;
+    *to++ = *from++;
+    func_00110330(D_0031D980[i].node, 1);
+  }
+  D_0031E4CC = 1000.0f;
+  D_0031BB80.node = func_00110300(*(int *)(D_0031BA60 + 0x2c), &D_001DAEB0, 0x18);
+  func_000D5250(D_0031BB80.node, &D_0031BB80.world);
+  for (i = 2; i >= 0; i--)
+    D_0031BCB0[i] = (uint)func_00131310() % 10;
   func_000D5A30();
-  func_000D54E0(D_0031B9D0,0x1a,0x11);
-  local_160[0] = -270.0f;
-  local_160[1] = 0;
-  local_160[2] = -50.0f;
-  func_00110060(D_0031BAF4,local_150);
-  vec3_rotate(&local_160,local_150);
-  vec3_add(((undefined *)&D_0031B8A0),((undefined *)&D_0031BB30),&local_160);
-  func_000D51E0(((undefined *)&D_0031B870),D_0031B864);
+  func_000D54E0(D_0031B9D0, 0x1a, 0x11);
+  pos.x = -270.0f;
+  pos.y = 0.0f;
+  pos.z = -50.0f;
+  func_00110060(D_0031BAF0.node, &matrix);
+  vec3_rotate(&pos, &matrix);
+  vec3_add(&D_0031B8A0, &D_0031BB30, &pos);
+  func_000D51E0(&D_0031B870, D_0031B864);
   func_000D5FF0();
-  puVar5 = (undefined4 *)object_get_property(D_0031BA60,((undefined *)&D_001DAEA0),0);
-  D_0031E4C0 = *puVar5;
-  puVar5 = (undefined4 *)object_get_property(D_0031BA60,((undefined *)&D_001DAE8C),0);
-  D_0031E4C4 = *puVar5;
+  D_0031E4C0 = *(int *)object_get_property(D_0031BA60, &D_001DAEA0, 0);
+  D_0031E4C4 = *(int *)object_get_property(D_0031BA60, &D_001DAE8C, 0);
   D_0031E4E4 = D_00307DB4;
-  *(float *)&D_0031E4C8 = 0.0f;
-  func_0002D7B0(g_player,1);
+  D_0031E4C8 = 0.0f;
+  func_0002D7B0(g_player, 1);
   D_002EECA0 = 0x12;
-  func_00110420(D_00313B60,**(undefined4 **)(D_00313B60 + 0x2c));
-  func_00110480(*(undefined4 *)(D_0031B9D0 + 0x2c),D_00313B60,8);
-  D_0031151E = D_0031151E | 0x80;
-  *(float *)&D_0031E4F4 = 0.0f;
+  func_00110420(D_00313B60, **(undefined4 **)(D_00313B60 + 0x2c));
+  func_00110480(*(undefined4 *)(D_0031B9D0 + 0x2c), D_00313B60, 8);
+  D_0031151E |= 0x80;
+  D_0031E4F4 = 0.0f;
   D_0031E4E0 = 0;
   D_0031B9C0 = 0;
   func_000B5520(1);
-  func_000687C0(((undefined *)&D_001DAE80));
+  func_000687C0(&D_001DAE80);
   func_000A2E30(1);
-  return;
 }
 #pragma optimize("", on)
 
