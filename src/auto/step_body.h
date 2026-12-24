@@ -184,7 +184,7 @@
       STEP_FILL
       func_0006C850(param_3, &p);
       if (p.hit) param_3[0x10] |= 0x20;
-      if (param_3[0x10] & 1) goto tail;
+      if (param_3[0x10] & 1) STEP_EXIT;
     }
   } else {
     Params p;
