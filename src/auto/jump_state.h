@@ -374,7 +374,7 @@
         }
         break;
     case 6:
-        jump_stop_fall(self, newY - oldY);
+        STOP_FALL();
         if (query.flags & 2)
             self->vel.y = 0;
         self->vel.y -= D_001E461C * 4000.0f;
