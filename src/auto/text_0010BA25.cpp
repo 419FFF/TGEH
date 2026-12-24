@@ -651,41 +651,41 @@ void __stdcall func_0010C705(void *p, unsigned int *node) {
     node[2]=0;
 }
 void *__stdcall func_0010C5E5(void *);
-void __stdcall func_0010C726(void *p,unsigned int a,unsigned int b) {
-    struct Node { Node *next; unsigned int start; unsigned int len; };
-    unsigned char *base=(unsigned char*)p;
-    Node **link=(Node**)(base+0x38);
+void __stdcall func_0010C726(void *p,char *addr,unsigned int b) {
+    struct Node { Node *next; char *start; unsigned int len; };
+    struct Seg { char pad[0x1c]; unsigned int largest; char pad2[0x14]; int count; Node *ranges; };
+    Seg *seg=(Seg*)p;
+    Node **link=&seg->ranges;
     Node *n;
     while ((n=*link)!=0) {
-        unsigned int s=n->start;
-        if (a < s) {
-            if (a+b == n->start) {
+        if (n->start > addr) {
+            if (addr+b == n->start) {
+                n->start=addr;
                 n->len+=b;
-                n->start=a;
-                if (n->len > *(unsigned int*)(base+0x1c)) *(unsigned int*)(base+0x1c)=n->len;
+                if (n->len > seg->largest) seg->largest=n->len;
                 return;
             }
             break;
         }
-        if (n->len+s == a) {
+        if (n->start+n->len == addr) {
+            addr=n->start;
             b+=n->len;
-            a=s;
             *link=n->next;
             func_0010C705(p,(unsigned int*)n);
-            (*(int*)(base+0x34))--;
-            if (b > *(unsigned int*)(base+0x1c)) *(unsigned int*)(base+0x1c)=b;
-            continue;
+            seg->count--;
+            if (b > seg->largest) seg->largest=b;
+        } else {
+            link=&n->next;
         }
-        link=&n->next;
     }
     n=(Node*)func_0010C5E5(p);
     if (n) {
-        n->start=a;
+        n->start=addr;
         n->len=b;
         n->next=*link;
         *link=n;
-        (*(int*)(base+0x34))++;
-        if (b >= *(unsigned int*)(base+0x1c)) *(unsigned int*)(base+0x1c)=b;
+        seg->count++;
+        if (b >= seg->largest) seg->largest=b;
     }
 }
 
