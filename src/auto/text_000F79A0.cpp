@@ -29,6 +29,16 @@ static inline unsigned int find_000F7E60(int p)
   return i;
 }
 
+void _func_000F7E60(int a, int p, int mode);
+void func_000F7D70(int param_1, int param_2, unsigned int param_3);
+int func_0011CCD0(int);
+static inline void visit_000F7E60(int root, int p, int mode)
+{
+  for (int *node = *(int **)(p + 0x30); node; node = (int *)node[3])
+    if ((*(unsigned char *)(*node + 0x20) & 0x10) == 0)
+      _func_000F7E60(root, func_0011CCD0(*node), mode + 1);
+}
+
 void func_000F79A0(int param_1)
 {
   int func_0013F2E9(...);
@@ -184,18 +194,20 @@ void _func_000F7E60(int a, int p, int mode)
 {
  extern unsigned int _D_00324AF8, _D_00324968[];
  int _func_000F7D70(int, int, int), _func_0011CCD0(int);
- unsigned int i;
+ unsigned int i = 0;
  int *node;
- for(i=0;i<_D_00324AF8;i++) if (*(int *)(_D_00324968[i]+0xe0)==p) goto found;
- return;
-found:
- if(i>=_D_00324AF8) return;
- _func_000F7D70(a,_D_00324968[i],mode);
- if(mode==2) return;
- for(node=*(int **)(p+0x30); node; node=(int *)node[3]) {
-   int obj=*node;
-   if ((*(unsigned char *)(obj+0x20)&0x10)==0)
-    _func_000F7E60(a,_func_0011CCD0(obj),mode+1);
+ while (i < _D_00324AF8) {
+  while (i < _D_00324AF8 && *(int *)(_D_00324968[i] + 0xe0) != p)
+   i++;
+  if (i >= _D_00324AF8) return;
+  _func_000F7D70(a, _D_00324968[i], mode);
+  if (mode == 2) return;
+  for (node = *(int **)(p + 0x30); node; node = (int *)node[3]) {
+   int obj = *node;
+   if ((*(unsigned char *)(obj + 0x20) & 0x10) == 0)
+    _func_000F7E60(a, _func_0011CCD0(obj), mode + 1);
+  }
+  return;
  }
 }
 
