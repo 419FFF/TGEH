@@ -356,12 +356,12 @@
             z = func_00131210(z - object->feet.z) + 5.0f;
 #else
             z -= object->feet.z;
-            z = func_00131210(z) + 5.0f;
+            float depth = func_00131210(z) + 5.0f;
 #endif
             float minZ = D_002EE848.z * 0.4f + 5.0f;
-            if (z < minZ)
-                z = minZ;
-            start.z = z;
+            if (depth < minZ)
+                depth = minZ;
+            start.z = depth;
             start.x = D_002EE848.x * 0.4f + 5.0f;
             func_0002E000(self, &end, &start, 0.1f, 0);
             self->onGround = 0;
