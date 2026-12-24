@@ -174,6 +174,14 @@ char _func_000FCC40(void)
   return 0;
 }
 
+struct Node_000FCE40 { char unk0[0x2c]; Node_000FCE40 *volatile parent; };
+struct Holder_000FCE40 { char unk0[0x2c]; Node_000FCE40 *node; };
+static __forceinline void detach_000FCE40(Node_000FCE40 *node)
+{
+  void func_00110420(int, Node_000FCE40 *);
+  func_00110420(*(int *)node->parent, node);
+}
+
 static inline void unlinkObject(int obj)
 {
   void func_00110420(int, int);
@@ -492,60 +500,37 @@ unsigned char func_000FD500(void)
   return 1;
 }
 
-unsigned char func_000FD510(int unused, int *msg)
+unsigned char func_000FD510(int unused, int **msg)
 {
   extern int D_002EEA60[10];
   int *func_000F91D0(char *);
   char buffer[512];
-  int new_var2;
   char name[64];
-  int *new_var;
-  const char *src = *(*((char ***) (msg + 1)));
-  char *dst = buffer;
-  while ((*(dst++) = *(src++)) != 0)
-  {
-  }
-
-  memset(&D_002EEA60[0], 0, 5 * (sizeof(int)));
-  D_002EEA60[5] = 0;
+  strcpy(buffer, *(char **)msg[1]);
   char *p = buffer;
-  new_var = &D_002EEA60[6];
-  int *out;
-  memset(new_var, 0, 4 * (sizeof(int)));
-  new_var2 = '-';
-  out = D_002EEA60;
-  for (;;)
-  {
+  for (int i = 0; i < 10; i++)
+    memset(&D_002EEA60[i], 0, sizeof(int));
+  int *out = D_002EEA60;
+  for (;;) {
     char c = *p;
-    if (c)
-    {
-      dst = name;
-      do
-      {
-        if (c == new_var2)
-        {
+    if (c) {
+      char *dst = name;
+      do {
+        if (c == '-')
           break;
-        }
         ++p;
-        *(dst++) = c;
+        *dst++ = c;
         c = *p;
         *dst = 0;
-      }
-      while (c);
+      } while (c);
     }
     int *entry = func_000F91D0(name);
     if (entry)
-    {
-      *(out++) = entry[0x38];
-    }
-    if (!(*p))
-    {
-      D_002EEA60[5] = 0;
+      *out++ = entry[0x38];
+    if (!*p)
       break;
-    }
     ++p;
   }
-
   return 1;
 }
 
