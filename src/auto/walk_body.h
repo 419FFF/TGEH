@@ -303,7 +303,7 @@
             if (self->onGround && self->pushTime > 15) {
 #if !(K & 4)
                 WalkInput *inputs = D_00307D08->inputs;
-                WalkVec input;
+                WalkVec4 input;
                 input.x = inputs[D_00313B34].value;
                 input.z = inputs[D_00313AD0].value;
                 if (input.x == 0.0f && input.z == 0.0f && func_000302F0(object, self)) {
