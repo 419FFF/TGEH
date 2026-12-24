@@ -193,13 +193,32 @@
       p.mtx = param_2;
 #endif
 #if B(13)
-      COPYB(p.d, d);
+      COPYB(p.d, DV);
 #endif
+#if B(14)
+      p.owner = param_1;
+      p.flags = param_3[4];
+#else
       p.flags = param_3[4];
       p.owner = param_1;
+#endif
+#if B(15)
+      p.base = param_1 + 0xa0;
+      p.list = list;
+      p.speed = speed;
+#elif B(16)
+      p.list = list;
+      p.speed = speed;
+      p.base = param_1 + 0xa0;
+#elif B(17)
+      p.base = param_1 + 0xa0;
+      p.speed = speed;
+      p.list = list;
+#else
       p.list = list;
       p.base = param_1 + 0xa0;
       p.speed = speed;
+#endif
       p.hit = 0;
       func_0006C850(param_3, &p);
       if (p.hit) param_3[0x10] |= 0x20;
