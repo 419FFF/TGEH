@@ -234,6 +234,10 @@
       func_0011C3B0(D_00308158, sub, sub);
       int parent;
       int t;
+#if V & 512
+#undef C
+#define C f->child[i]
+#endif
       if (obj == (char*)D_00308158 && *C.str != 0 && (t = func_000F91D0(C.str)) != 0)
         parent = *(int*)(t + 0xe0);
       else
