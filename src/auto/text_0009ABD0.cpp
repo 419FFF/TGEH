@@ -36,7 +36,6 @@ void func_0009ABD0(void)
     __declspec(align(16)) float v[4];
     __declspec(align(16)) float m2[16];
     __declspec(align(16)) float m1[16];
-    int tmp;
     unsigned int j;
     unsigned int i;
     char *list;
@@ -58,8 +57,7 @@ void func_0009ABD0(void)
         if (*(unsigned int *)(D_00324AFC + i * 8 + 0xec) > 1)
             break;
         ent = *(char **)(D_00324AFC + i * 8 + 0xe8);
-        list = ent + 0x294;
-        for (j = 0; j < 5; j++, list += 0xc) {
+        for (j = 0, list = ent + 0x294; j < 5; j++, list += 0xc) {
             if (j == 1 || j == 4)
                 continue;
             for (node = *(char **)list; node; node = *(char **)node) {
@@ -68,6 +66,7 @@ void func_0009ABD0(void)
                     if (*(unsigned char *)(obj + 0x11) & 0x20) {
                         p = *(char **)(obj + 0x2c);
                         if (!(*(unsigned short *)(p + 0x20) & 0x201)) {
+                            int tmp;
                             _func_001100A0((int)p, &tmp);
                             _func_0007E5C0(*(int *)(obj + 0x60), ent, tmp + 0x30);
                         }
@@ -217,7 +216,10 @@ void func_0009ABD0(void)
     }
     _func_0014B1D0(0, 0);
     _func_00120BA0();
-    _func_001100A0(D_00313B60, &tmp);
+    {
+        int cam;
+        _func_001100A0(D_00313B60, &cam);
+    }
     for (k = 0; k < D_00307DD0; k++)
         _func_00110330(*(int *)(D_00307F08[k] + 0x2c), 1);
     _func_00067E00();
@@ -266,7 +268,7 @@ void func_0009ABD0(void)
             break;
         case 5:
             if (_func_000AD0E0())
-                goto end;
+                return;
             break;
         case 6:
             _func_0005A790();
@@ -295,6 +297,5 @@ void func_0009ABD0(void)
         _func_000F8B60(0, 0);
     _func_0010F8A0();
     _func_0011FE60((float)(D_001E4618 * frames % D_001E46B4) / (float)D_001E46B4);
-end:
     _func_00122830();
 }
