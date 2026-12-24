@@ -194,8 +194,8 @@ void _func_00077190(void)
     char *s4 = get_localized_string(D_001D56EC);
     char *s5 = get_localized_string(D_001D60CC);
     char *s6 = get_localized_string(D_001D62B8);
+    MenuItem a, b, c, d, e, f, g;
     Text t0, t1, t2, t3;
-    MenuItem a, c, b, d, e, f, g;
 
     sprintf(b0, D_001D5FF8, 0, get_localized_string(D_001D62B0));
     sprintf(b1, D_001D4E88, get_localized_string(D_001D62A4));
