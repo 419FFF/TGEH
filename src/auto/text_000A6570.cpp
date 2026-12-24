@@ -351,6 +351,7 @@ extern "C" void _ReadWriteBarrier(void);
 struct Input { char unk0[0x10]; short pressed; char unk12[6]; };
 struct InputState { char unk0[0x10]; Input *inputs; };
 
+#define PAD(index) (*(short *)(*(char **)(D_00312D78 + 0x10) + 0x10 + (index) * 0x18))
 static __forceinline unsigned char input_pressed(char *base, int index)
 {
   unsigned char result = 0;
