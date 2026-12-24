@@ -162,9 +162,8 @@ void func_000A2F20(float *p)
     state[1] = 1;
     state[2] = ((int *)p)[1];
     a[0] = p[6];
-    a[1] = p[7];
     x0 = p[2] - p[4] * 0.5f;
-    left = x0 + p[6] * p[4];
+    left = p[6] * p[4] + x0;
     state[6] = 3;
     state[10] = 4;
     state[11] = 5;
@@ -172,11 +171,12 @@ void func_000A2F20(float *p)
     state[18] = 6;
     state[17] = 0;
     state[19] = 0;
+    a[1] = p[7];
     b[0] = p[8];
-    right = x0 + p[8] * p[4];
+    right = p[8] * p[4] + x0;
     y0 = p[3] - p[5] * 0.5f;
-    top = y0 + p[7] * p[5];
-    bottom = y0 + p[9] * p[5];
+    top = p[5] * p[7] + y0;
+    bottom = p[9] * p[5] + y0;
     b[1] = p[9];
     func_00133F30(state);
     func_001383B0();
