@@ -210,6 +210,10 @@ int _func_00143A55(void* stream, const unsigned char* format, char* arglist)
 #define ISX(c,m) (_D_002E8EE0 > 1 ? _func_0014167E(c,m) : (_D_002E8ED8[c] & (m)))
 #define INC() (++charcount, READ_CHAR(stream))
 #define UNINC(c) do { --charcount; if ((c) != -1) _func_001462CB(c, stream); } while (0)
+    table = 0;
+    malloc_flag = 0;
+    pointer = 0;
+    ch = 0;
     match = 0;
     charcount = 0;
     count = 0;
