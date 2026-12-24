@@ -478,7 +478,8 @@
     "/GS"
   ],
   "src/auto/text_000AB6E0.cpp": [
-    "/Op"
+    "/Op",
+    "-/arch:SSE"
   ],
   "src/auto/text_000AC230.cpp": [
     "-/arch:SSE"
