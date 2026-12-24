@@ -16,6 +16,15 @@
   float func_0012EB70(...);
   float func_0012E9D0(...);
   int func_0012E6D0(...);
+#define SIZEPOS p.size.x = *(float *)(param_1 + 0xf4); p.size.y = *(float *)(param_1 + 0xf8); p.size.z = *(float *)(param_1 + 0xfc); \
+  p.pos.x = *(float *)(param_1 + 0xe8); p.pos.y = *(float *)(param_1 + 0xec); p.pos.z = *(float *)(param_1 + 0xf0);
+#if ORDER == 0
+#define PARAMS SIZEPOS p.mtx = param_2; p.owner = param_1; p.flags = param_3[4]; p.list = list; p.base = param_1 + 0xa0; p.speed = speed; p.hit = 0;
+#elif ORDER == 1
+#define PARAMS p.mtx = param_2; p.base = param_1 + 0xa0; SIZEPOS p.list = list; p.flags = param_3[4]; p.speed = speed; p.hit = 0; p.owner = param_1;
+#elif ORDER == 2
+#define PARAMS p.owner = param_1; p.mtx = param_2; SIZEPOS p.base = param_1 + 0xa0; p.flags = param_3[4]; p.list = list; p.speed = speed; p.hit = 0;
+#endif
   struct Vec3 { float x, y, z; };
   struct Vec4 { float x, y, z, w; };
   struct __declspec(align(16)) Matrix { float m[16]; };
