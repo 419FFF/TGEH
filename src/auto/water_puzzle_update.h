@@ -72,6 +72,14 @@
     if (voice) {
       *(int *)(*(int *)(voice + 8) + 8) = 0;
       *(int *)(*(int *)(voice + 8) + 0xc) = 0;
+#if K & 1024
+      *(int *)(*(int *)(voice + 8) + 0x10) = 1;
+#endif
+#if K & 2048
+      *(int *)(*(int *)(voice + 8) + 0x10) = 1;
+      *(int *)(*(int *)(voice + 8) + 0x10) = 1;
+      *(int *)(*(int *)(voice + 8) + 0x10) = 1;
+#endif
       DEC(*(short *)(*(int *)(pipe + 0xe0) + 0x2a));
     }
   }
