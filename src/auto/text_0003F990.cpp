@@ -466,7 +466,7 @@ static __forceinline unsigned char walk_lose_life(void)
 static __forceinline float walk_max(float a, float b) { return b < a ? a : b; }
 struct WalkState;
 /* text_0002DF20.cpp's function: its body has to be visible here (the callers keep values in st across it). */
-static __declspec(noinline) void func_0002E000(WalkState *p, WalkVec *volatile a, WalkVec *volatile b, float length, char loop)
+static __declspec(noinline) void func_0002E000(WalkState *volatile p, WalkVec *volatile a, WalkVec *volatile b, float length, volatile int loop)
 {
     char *self = (char *)p;
     *(float *)(self + 0x1e4) = length;
