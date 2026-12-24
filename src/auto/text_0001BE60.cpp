@@ -125,10 +125,10 @@ void _func_0001BFD0(char *o)
   char func_00112250(float *, float *, float *);
   char func_00011D20(char *);
   char *s = *(char **)(o + 0x110);
-  float *world;
   float *node;
   float v[4];
   __declspec(align(16)) float m[16];
+#define world node
   float *p;
   char *b;
   int r;
