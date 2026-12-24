@@ -106,10 +106,11 @@ extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 static undefined4 D_0031392C;
 
+int func_0011E4A0(int,int,float,float,float *,float *,int,float);
 void func_000AF3C0(int x)
 {
     int a[21];
-    int r[4];
+    float r[4];
     memset(a, 0, sizeof(a));
     a[0] = 0;
     a[1] = 0;
@@ -122,9 +123,11 @@ void func_000AF3C0(int x)
     a[17] = 0;
     a[19] = 2;
     func_00133F30(a);
-    r[0] = 0;
-    r[1] = 0;
-    func_0011E4A0(0, 0, 0x44200000, 0x43f00000, r, r + 2, x, (r[2] = 0x3f800000, r[3] = 0x3f800000, 0x3f800000));
+    r[0] = 0.0f;
+    r[1] = 0.0f;
+    r[2] = 1.0f;
+    r[3] = 1.0f;
+    func_0011E4A0(0, 0, 640.0f, 480.0f, r, r + 2, x, 1.0f);
     func_000688D0();
 }
 void func_000AF470(int ignored)
