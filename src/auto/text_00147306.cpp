@@ -141,9 +141,9 @@ __int64 __stdcall func_0013EEB0(__int64 a, unsigned int bLow, unsigned int bHigh
 __int64 __stdcall func_00148B50(__int64 a, unsigned int bLow, unsigned int bHigh);
 extern "C" void D_00010000(void);
 extern "C" void D_0000FFFF(void);
-static __forceinline __int64 HashStep(unsigned short c, __int64 h)
+static __forceinline __int64 HashStep(__int64 c, __int64 h)
 {
-  return func_00148B50(h += c, 0xFFFFFFC5, (unsigned int)D_0000FFFF);
+  return func_00148B50(c + h, 0xFFFFFFC5, (unsigned int)D_0000FFFF);
 }
 #pragma optimize("s", on)
 void __stdcall func_0014731A(unsigned short* text, char* out, int unused)
