@@ -234,7 +234,15 @@ created:
   }
   p = (float*)object_get_property(obj, D_001D74A4, 0);
   if (p && *p == 0.0f) func_00110330(*(int*)(obj + 0x2c), 0);
+#if V & 65536
+  for (int i = 0; i < f->nchild; i++) {
+#elif V & 131072
+  unsigned int n = 0;
+#define i n
+  for (; n < f->nchild; n++) {
+#else
   FOR i < f->nchild; i++) {
+#endif
     strcpy(buf, path);
     if (strlen(buf) != 0) strcat(buf, "/");
 #if V & 4096
