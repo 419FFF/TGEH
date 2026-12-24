@@ -80,9 +80,6 @@
   "src/auto/text_0002FAB0.cpp": [
     "-/arch:SSE"
   ],
-  "src/auto/text_00030A80.cpp": [
-    "-/arch:SSE"
-  ],
   "src/auto/text_000328C0.cpp": [
     "-/arch:SSE"
   ],
