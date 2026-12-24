@@ -161,6 +161,20 @@
         }
       }
     } else {
+#if B(23)
+      step = ((float *)(param_1 + 0xf4))[0];
+      for (int i = 1; i != 3; i++) {
+        if (step > ((float *)(param_1 + 0xf4))[i])
+          step = ((float *)(param_1 + 0xf4))[i];
+      }
+#elif B(24)
+      float m = ((float *)(param_1 + 0xf4))[0];
+      for (int i = 1; i != 3; i++) {
+        if (m > ((float *)(param_1 + 0xf4))[i])
+          m = ((float *)(param_1 + 0xf4))[i];
+      }
+      step = m;
+#else
       float *s = (float *)(param_1 + 0xf4);
       float m = s[0];
       int i = 1;
@@ -170,6 +184,7 @@
         i++;
       } while (i != 3);
       step = m;
+#endif
     }
     func_0012ECA0(&dir, step);
     n = (int)(len / step);
