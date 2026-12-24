@@ -111,6 +111,12 @@ void func_000EC540(int p, unsigned int *a)
   *(unsigned short *)(o + 0x9c) |= 0x400;
 }
 
+/* 0x000EC5B0: the analysis still counts it as the end of func_000EC540 */
+void func_000EC5B0(int p)
+{
+  *(unsigned short *)(p + 0x9c) |= 0x800;
+}
+
 void func_000EC5C0(undefined4 param_1, undefined4 *param_2)
 {
   int func_0013E9DB(...);
