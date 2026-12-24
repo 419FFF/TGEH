@@ -69,7 +69,6 @@ void _func_00051E50(int object, int q) {
     Vec3_51E50 u;
     Vec3_51E50 a;
     Vec3_51E50 b;
-    float m2[16];
     float t;
     float d;
     float *p;
@@ -260,8 +259,9 @@ void _func_00051E50(int object, int q) {
         QI(0x98) = 0x19;
         *(int *)(Q68 + 0x600) = 0;
         break;
-    case 0x19:
-        t = angle_to_player(object);
+    case 0x19: {
+        float m2[16];
+        float t = angle_to_player(object);
         d = func_00012070(QF(0x158), t);
         if (d > D_001D29E0)
             QF(0x158) = QF(0x158) + 0.1f;
@@ -283,6 +283,7 @@ void _func_00051E50(int object, int q) {
         if (QI(0x2c))
             func_000124E0(object, m2, **(float **)(q + 0x2c), 15.0f);
         break;
+    }
     case 0x1e:
         p = *(float **)(q + 0x30);
         if (QI(0x34) && (func_00131310() & 1))
