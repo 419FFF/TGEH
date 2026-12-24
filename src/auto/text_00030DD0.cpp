@@ -196,6 +196,7 @@ struct JumpInput { float value; int unk04[3]; short pressed; char pad12[6]; };
 struct JumpPad { char pad00[0x10]; JumpInput *inputs; };
 
 static inline void jump_zero(JumpVec *v) { v->x = 0; v->y = 0; v->z = 0; }
+static __forceinline void jump_copy(JumpVec *to, const JumpVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 
 /* func_0002E000's body: starts the move from start to end. */
 static __forceinline void jump_blend(JumpState *self, JumpVec *start, JumpVec *end, float length, char loop)
