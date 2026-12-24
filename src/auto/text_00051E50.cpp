@@ -83,8 +83,11 @@ void _func_00051E50(int object, int q) {
     v.y = *(float *)(D + 0xec);
     v.z = *(float *)(D + 0xf0);
     v.y = 0.0f;
-    func_001100A0(*(int *)(D + 0x2c), &mat);
-    func_0012F7A0(&v, mat);
+    {
+        int facing;
+        func_001100A0(*(int *)(D + 0x2c), &facing);
+        func_0012F7A0(&v, facing);
+    }
     saved = *(char *)(g_player + 0x175);
     if (QF(0x164) > D_001D27B8)
         QF(0x164) = QF(0x164) - D_001E461C;
