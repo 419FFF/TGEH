@@ -129,7 +129,6 @@ void func_00097740(void)
     int __stdcall func_0014E270(int, int, int, int, int, int, int);
     int __stdcall func_001649C8(int, int, int, int, int, int, void *, int, int);
     struct { int a; void *c; int d; void *e; int f; int g; int h; } s;
-#undef func_000972F0
     if (D_00307C94 == 0) {
         s.f = 0;
         s.e = (void *)func_00096EB0;
