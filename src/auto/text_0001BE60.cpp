@@ -183,7 +183,10 @@ static __forceinline void func_0001BFD0_update(char *o)
     }
     else
     {
-      func_0001BFD0_slide(o, s, 0);
+      func_00110060(*(int *)(o + 0x2c), m);
+      m[13] -= *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
+    apply:
+      func_001105E0(*(int *)(o + 0x2c), m, 1);
     }
     break;
   case 3:
@@ -403,9 +406,9 @@ static __forceinline void func_0001BFD0_update(char *o)
     break;
   }
 }
-void _func_0001BFD0(char *o)
+void _func_0001BFD0(char *object)
 {
-  func_0001BFD0_update(o);
+  func_0001BFD0_update(object);
 }
 #pragma optimize("", on)
 void func_0001C930(int param_1)
