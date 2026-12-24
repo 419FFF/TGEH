@@ -6,6 +6,7 @@ static inline long double U2F(int v) { long double r = (long double)v; if (v < 0
 
 void func_0001A000(int p)
 {
+  struct Vec3i { int x, y, z; void Copy(const Vec3i *from) { x = from->x; y = from->y; z = from->z; } };
   extern float D_001E461C;
   extern int g_player;
   extern char D_001D2AF8, D_001D2910, D_001D2AE0;
