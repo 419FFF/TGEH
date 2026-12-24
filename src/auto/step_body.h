@@ -158,7 +158,10 @@
     func_0012EB70(&work.rem, v);
     func_0012ECA0(&work.rem, len - n * step);
     for (j = 0; j != n + 1; j++) {
-#ifdef CURLOCAL
+#ifdef CURFLOATS
+      struct { float &x, &y, &z; } *unused;
+      float curx, cury, curz;
+#elif defined(CURLOCAL)
       V cur;
 #else
 #define cur move.box
