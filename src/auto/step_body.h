@@ -121,8 +121,8 @@
   pos = param_2 + 0xc;
 #endif
   func_0012E5F0(target, v, pos);
-  move.speed = param_3[0x54];
-  if (move.speed == 0) move.speed = 5;
+  SPEED = param_3[0x54];
+  if (SPEED == 0) SPEED = 5;
   len = func_0012E940(v);
   if (len > 0.01f) {
     int n;
