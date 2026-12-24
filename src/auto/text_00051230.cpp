@@ -87,10 +87,10 @@ float *object_get_property(char *, char *, int);
 void func_00028B40(char *);
 void func_000120B0(char *, float, int, int);
 /* Turns the turret's head bone to its current angle. */
-static inline void turret_pose_head(char *a, TurretState *b)
+static inline int same_float(float x, float y) { return x == y; }
+static inline void turret_pose_head(char *a, TurretState *b, char *rot)
 {
     int mesh = func_00115100(I32(a, 0x98), *b->headBone);
-    __declspec(align(16)) char rot[64];
     AxisAngle aa;
     Vec3 pos;
     func_0012F120(rot);
