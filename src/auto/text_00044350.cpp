@@ -221,7 +221,7 @@ void func_00044350(FollowEntity *entity)
         state->jumpTravelled += D_001E461C * *state->speed;
         if (state->jumpTravelled > state->jumpLength) {
           FollowGrid *grid = state->path->grid;
-          int i;
+          int &i = u.coords[0];
           for (i = 0; i < grid->neighbourCount; i++) {
             state->path->grid = grid->neighbours[i];
             func_00045D00(state->path, position);
