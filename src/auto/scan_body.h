@@ -175,12 +175,17 @@
         float dot;
         float dist;
         float t;
+#if K & 1
         int valB = arrB[edgeTri[i]];
         int valA = arrA[edgeTri[i]];
+#else
+        int valA = arrA[edgeTri[i]];
+        int valB = arrB[edgeTri[i]];
+#endif
         p1[0] = pA[0];
         p1[1] = pA[2];
-        p2[0] = pB[0];
-        p2[1] = pB[2];
+        tA[0] = pB[0];
+        tA[1] = pB[2];
         q1[0] = edges[i].a[0];
         q1[1] = edges[i].a[2];
         q2[0] = edges[i].b[0];
