@@ -173,7 +173,7 @@
         } else {
             func_00110060(I32(a, 0x2c), matC);
             v = func_00012070(b->angle, 0.0f);
-            TURN(0.0f)
+            TURN2(0.0f)
             mesh = func_00115100(I32(a, 0x98), *b->headBone);
             func_0012F120(rot);
             {
