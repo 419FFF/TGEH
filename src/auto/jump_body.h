@@ -145,7 +145,12 @@
         func_000700B0(self->unkA4);
         end.x = D_00307D08->inputs[D_00313B34].value;
         end.z = D_00307D08->inputs[D_00313AD0].value;
-        if (end.x == 0.0f && end.z == 0.0f && !self->thrown && func_000302F0(object, self)) {
+#if K & 64
+#define ZERO(v) (0.0f == (v))
+#else
+#define ZERO(v) ((v) == 0.0f)
+#endif
+        if (ZERO(end.x) && ZERO(end.z) && !self->thrown && func_000302F0(object, self)) {
             self->state = 8;
             jump_zero(&self->vel);
             self->mtx = self->home;
