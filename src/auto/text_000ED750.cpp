@@ -225,6 +225,15 @@ void func_000F3250_text(int a0)
   }
 }
 
+/* Part of func_000F0C60, a caller of func_000EDD30 (text_000EDF00.cpp), for the same reason: the icon arrives
+   in edi. Not a function of the game. */
+void func_000F0C60_bonus_icon(float x0, float y0, float x1, float y1, int id)
+{
+  extern int D_00324694, D_003246EC;
+  if (D_00324694 == 14 && D_003246EC == id)
+    _func_000EDD30(x0, y0, x1, y1, id);
+}
+
 /* Part of func_000EE120, a caller of func_000EDE10: both were in one original file, where func_000EDE10
    is static and so takes its argument in a register. Not a function of the game. */
 int func_000EE120_slot(void)
