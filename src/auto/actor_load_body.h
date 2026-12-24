@@ -221,8 +221,18 @@
   FOR i < f->nchild; i++) {
     strcpy(buf, path);
     if (strlen(buf) != 0) strcat(buf, "/");
+#if V & 4096
+    strcat(buf, f->get_child(i)->name);
+#elif V & 8192
+    strcat(buf, (i + f->child)->name);
+#else
     strcat(buf, f->child[i].name);
-#if V & 128
+#endif
+#if V & 4096
+#define C (*f->get_child(i))
+#elif V & 8192
+#define C (*(i + f->child))
+#elif V & 128
     CfgChild* c = &f->child[i];
 #define C (*c)
 #else
