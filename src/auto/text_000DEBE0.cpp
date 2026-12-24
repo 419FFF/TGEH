@@ -236,24 +236,7 @@ void turn_inline(int door, int b, int c, int d)
   }
 }
 
-void turn_from(int door)
-{
-  switch (door) {
-  case 0:
-    turn_inline(0, 0, 3, 9);
-  case 1:
-    turn_inline(1, 1, 4, 10);
-  case 2:
-    turn_inline(2, 5, 2, 11);
-  case 3:
-    turn_inline(3, 6, 9, 0);
-  case 4:
-    turn_inline(4, 7, 10, 1);
-  case 5:
-    turn_inline(5, 11, 8, 2);
-  }
-}
-
+#define turn_from func_000DED00
 #define SHOW(n, on) \
   g_waterMeshVisible[n] = (on); \
   func_00110330(g_waterMeshes[n], (on))
