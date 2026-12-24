@@ -1,3 +1,10 @@
+#if K & 512
+#define SOUND(name) { int sound = sound_find(D_003248E8[0], name); sound_play(sound, 0); }
+#define INT int
+#else
+#define SOUND(name) k = sound_find(D_003248E8[0], name); sound_play(k, 0)
+#define INT
+#endif
     int mode;
     int sel;
     int k;
