@@ -174,29 +174,35 @@ void func_000B9EE0(int param_1)
   D_00314338[param_1] = (float)tens * D_001D31C8 + (float)ones + frac;
 }
 
+static __forceinline bool better_000BA0F0(float w, float v) { return w > v; }
+
 int func_000BA0F0(void)
 {
     extern int D_00314348[];
-    extern float D_001D5D00;
+    extern int D_00314358;
+    extern float D_001D2D4C, D_001D5D00;
     extern float D_00314338[4];
     int func_000B9EE0(...);
-    union { bool b[4]; int all; double align; } used;
-    int i, j, best;
+    struct { union { bool b[4]; int all; } u[2]; } used;
+    int i, best, k, j;
     float v;
+    int *out;
 
     for (i = 0; i < 4; i++) func_000B9EE0(i);
-    used.all = 0;
-    for (i = 0; i < 4; i++) {
-        v = -1.0f;
+    used.u[0].all = 0;
+    out = D_00314348;
+    do {
         best = -1;
-        for (j = 0; j < 4; j++) {
-            if (!used.b[j] && D_00314338[j] > v) { v = D_00314338[j]; best = j; }
+        v = -1.0f;
+        if (!used.u[0].b[0] && D_00314338[0] > D_001D2D4C) { best = 0; v = D_00314338[0]; }
+        for (j = 1; j < 4; j++) {
+            if (!used.u[0].b[j] && D_00314338[j] > v) { best = j; v = D_00314338[j]; }
         }
-        used.b[best] = true;
-        D_00314348[i] = best;
-    }
-    for (i = 0; i < 4; i++) {
-        if (D_00314338[i] >= D_001D5D00) return i;
+        *out++ = best;
+        used.u[0].b[best] = 1;
+    } while ((int)out < (int)&D_00314358);
+    for (k = 0; k < 4; k++) {
+        if (D_00314338[k] >= D_001D5D00) return k;
     }
     return -1;
 }
