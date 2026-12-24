@@ -79,7 +79,7 @@ void _func_00027E00(void* arg)
     }
     switch (*(int*)(p + 0x114)) {
     case 0: {
-        float r, f; Vec4 &v = v2, &w = v1;
+        float r, f; Vec4 &w = v1, &v = v2;
         if (*(unsigned char*)(*(char**)(p + 0x2c) + 0x20) & 1) return;
         if (*(int*)(p + 0x118) == 21) return;
         if (_D_0031151C <= 0) {
