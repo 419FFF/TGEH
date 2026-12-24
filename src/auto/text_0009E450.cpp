@@ -166,7 +166,9 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
         return 0;
       }
     }
+#if !(V & 1)
     obj = 0;
+#endif
     break;
   }
   case 0x11:
