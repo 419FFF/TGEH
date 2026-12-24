@@ -182,18 +182,18 @@ static inline void unlinkObject(int obj)
 
 unsigned char func_000FCE40(void)
 {
+  struct Node { char unk0[0x2c]; int *link; static __forceinline void detach(Node *const &n) { void func_00110420(int, Node *); func_00110420(*n->link, n); } };
+  struct Holder { char unk0[0x2c]; Node *node; };
   extern int D_00324884, D_0032485C, D_00324888;
   int _func_000F8FA0(int);
 
-  if (*(int **)(*(int *)(D_00324884 + 0x2c) + 0x2c)) {
-    unlinkObject(*(volatile int *)(D_00324884 + 0x2c));
-  }
-  if (*(int **)(*(int *)(D_0032485C + 0x2c) + 0x2c)) {
-    unlinkObject(*(volatile int *)(D_0032485C + 0x2c));
-  }
-  if (*(int **)(*(int *)(D_00324888 + 0x2c) + 0x2c)) {
-    unlinkObject(*(volatile int *)(D_00324888 + 0x2c));
-  }
+  Holder *h;
+  h = (Holder *)D_00324884;
+  if (h->node->link) Node::detach(h->node);
+  h = (Holder *)D_0032485C;
+  if (h->node->link) Node::detach(h->node);
+  h = (Holder *)D_00324888;
+  if (h->node->link) Node::detach(h->node);
   _func_000F8FA0(D_00324884);
   _func_000F8FA0(D_0032485C);
   _func_000F8FA0(D_00324888);
