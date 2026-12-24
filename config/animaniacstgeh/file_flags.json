@@ -52,6 +52,9 @@
   "src/auto/text_0001E550.cpp": [
     "/Ob1"
   ],
+  "src/auto/text_00021430.cpp": [
+    "/Od"
+  ],
   "src/auto/text_00023CF0.cpp": [
     "/Oy-"
   ],
@@ -295,7 +298,8 @@
   "src/auto/text_0006B690.cpp": [
     "/Oy-",
     "/Od",
-    "/GS"
+    "/GS",
+    "-/arch:SSE"
   ],
   "src/auto/text_0006C850.cpp": [
     "/Oy-",
