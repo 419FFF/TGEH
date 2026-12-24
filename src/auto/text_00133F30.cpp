@@ -154,7 +154,7 @@ void _func_00088F10(int idx, int value);
       break;
     case 7:
           case 24:
-        if ((SKIP >> 12) == 13) break;
+        if ((SKIP >> 12) == 13 || (SKIP >> 12) >= 30) break;
         stages = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
       _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
