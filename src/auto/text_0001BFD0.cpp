@@ -161,6 +161,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     else
     {
       func_0001BFD0_slide(o, s, 0);
+      return;
     }
     break;
   case 3:
