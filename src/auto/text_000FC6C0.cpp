@@ -180,6 +180,12 @@ static inline void unlinkObject(int obj)
   func_00110420(**(int **)(obj + 0x2c), obj);
 }
 
+struct Obj_000FCE40 {
+  char pad[0x2c];
+  int *node;
+  __forceinline void Unlink() { void func_00110420(int, void *); if (node) func_00110420(*node, this); }
+};
+
 unsigned char func_000FCE40(void)
 {
   extern int D_00324884, D_0032485C, D_00324888;
