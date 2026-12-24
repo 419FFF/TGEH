@@ -27,8 +27,11 @@ static __forceinline void InsertHeapFreeEntry(Heap *heap,HeapFreeEntry *entry,un
  entry->Flags &= 0xf8;
  if(size<0x80){
   list=&heap->FreeLists[size];
-  if(list->Flink==list)
-   heap->FreeListsInUseBytes[entry->Size>>3]|=(unsigned char)(1<<(entry->Size&7));
+      if(list->Flink==list){
+     unsigned long index=entry->Size>>3;
+     unsigned long bit=1<<(entry->Size&7);
+     heap->FreeListsInUseBytes[index]|=(unsigned char)bit;
+    }
  } else {
   HeapList *head=&heap->FreeLists[0];
   list=head->Flink;
@@ -129,7 +132,7 @@ void __stdcall func_0010CBE9(Heap *heap, HeapFreeEntry *block, unsigned long fre
     flags = block->Flags;
     heap->TotalFreeSize += freeSize;
     while (freeSize != 0) {
-        if (freeSize > 0xFF00) {
+        if (freeSize > (unsigned long)&D_0000FF00) {
             size = 0xFF00;
             if (freeSize == 0xFF01)
                 size = 0xFF00 - 16;
