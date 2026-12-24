@@ -148,7 +148,7 @@ void _func_00116610(void *p)
     }
 }
 
-void _func_00116640(int x){extern int _func_00116A90(int,int,int); int* s=(int*)x; unsigned int c=s[2]; unsigned int n=5000; if(c<n){n=*(volatile unsigned int*)&c;} s[0xdc/4]+=n;int* p=(int*)_func_00116A90(n*20,1,1);unsigned int b;for(b=0;b<n-1;b++)p[b*5]=(int)&p[(b+1)*5];p[b*5]=0;int* node=(int*)s[0xb4/4];while(*node)node=(int*)*node;*node=(int)p;s[5+s[3]]=n;s[25+s[3]]=(int)p;s[3]++;}
+void _func_00116640(int x){extern int _func_00116A90(int,int,int); int* s=(int*)x; unsigned int n=5000; if((unsigned int)s[2]<n)n=s[2]; s[0xdc/4]+=n;int* p=(int*)_func_00116A90(n*20,1,1);unsigned int b;for(b=0;b<n-1;b++)p[b*5]=(int)&p[(b+1)*5];p[b*5]=0;int* node=(int*)s[0xb4/4];while(*node)node=(int*)*node;*node=(int)p;s[5+s[3]]=n;s[25+s[3]]=(int)p;s[3]++;}
 
 void _func_001166D0(int* param_1, int* param_2, int param_3) {
   if (param_3 == 0) {
