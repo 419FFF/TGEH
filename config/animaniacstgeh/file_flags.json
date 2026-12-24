@@ -635,7 +635,8 @@
     "-/arch:SSE"
   ],
   "src/auto/text_000FB670.cpp": [
-    "-/arch:SSE"
+    "-/arch:SSE",
+    "/Od"
   ],
   "src/auto/text_000FC660.cpp": [
     "-/arch:SSE"
@@ -746,6 +747,9 @@
     "-/arch:SSE"
   ],
   "src/auto/text_00128920.cpp": [
+    "-/arch:SSE"
+  ],
+  "src/auto/text_00129090.cpp": [
     "-/arch:SSE"
   ],
   "src/auto/text_00129CA0.cpp": [
