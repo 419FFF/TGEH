@@ -141,6 +141,7 @@ static __forceinline int WrapIndex2(int x, int n)
 void _func_000F63F0(void)
 {
 #define K 4
+#define DEC --*(unsigned int *)&D_00324914
 #include "mirror_body.h"
 }
 #pragma optimize("y", off)
