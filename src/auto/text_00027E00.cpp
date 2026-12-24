@@ -1,5 +1,6 @@
 /* 4 functions from 0x00027E00 to 0x00028DA4, found by Ghidra. */
 #include "common.h"
+#include <string.h>
 
 extern int _D_0000FFFF;
 extern int _D_003268B0;
@@ -51,7 +52,7 @@ void _func_00027E00(void* arg)
     struct Vec4 { float x, y, z, w; };
     struct Vec2 { float x, y; Vec2() { x = 0.0f; y = 0.0f; } };
     extern char *g_player; extern float _D_001E461C, _D_00307DB4;
-    extern float *_D_002ED388; extern int _D_001D37EC; extern char _D_002ED358[]; extern char _D_002ED35C[]; extern char _D_002ED37F[];
+    extern float *_D_002ED388; extern int _D_001D37EC; extern Slot _D_002ED358[7];
     extern float *_D_002ED37C[]; extern char *_D_00324AFC; extern int _D_00325164; extern int _D_00313B54; extern float _D_002ED3E0[];
     void _func_001100A0(void*, void*); float _func_0012E870(void*, void*); float _func_0012EE40(void*, void*, void*);
     char *_func_000F9C00(void*, void*); void _func_000FA660(void*, int); void _func_0006E240(int); void _func_000A4260(int);
@@ -63,7 +64,6 @@ void _func_00027E00(void* arg)
     float vec3_length(void*); void _func_0011C3E0(void*); char *_func_000F8F40(void*); void _func_0011C3B0(void*, void*, void*);
     char *p = (char*)arg;
     char *obj;
-    __declspec(align(16)) float m[16];
     unsigned int i; int x;
     if (*(int*)(p + 0x114) == (int)&_D_0000FFFF) _func_00027A70(p);
     obj = *(char**)(p + 0x2c);
@@ -101,8 +101,8 @@ void _func_00027E00(void* arg)
                 x = *(int*)(p + 0x118);
                 if (x == 3) {
                     *_D_002ED388 += 1.0f;
-                    x = **(int**)(g_player + 0x110);
-                    if (x != 0x11 && x != 0x13) _func_00027CE0(p);
+                    int state = **(int**)(g_player + 0x110);
+                    if (state != 0x11 && state != 0x13) _func_00027CE0(p);
                     char *e = _func_000F9C00(g_player, &_D_001D37EC);
                     *(char**)(e + 0x20) = e + 0x5c;
                     *(char**)(e + 0x1c) = p;
@@ -154,11 +154,11 @@ void _func_00027E00(void* arg)
         if (p[0x13] != 0x34) return;
         if (!(_D_00307DB4 > *(float*)(p + 0x138))) return;
         if (*(char**)(p + 0x15c) == 0) {
-            char *s; int n = 0;
-            for (s = _D_002ED35C; s != _D_002ED37F; s += 5, n++) {
-                if (*s == 0) {
-                    *(char**)(p + 0x15c) = _D_002ED358 + n * 5;
-                    _D_002ED35C[n * 5] = 1;
+            Slot *s; int n = 0;
+            for (s = _D_002ED358; s != _D_002ED358 + 7; s++, n++) {
+                if (!s->used) {
+                    *(Slot**)(p + 0x15c) = &_D_002ED358[n];
+                    _D_002ED358[n].used = 1;
                     break;
                 }
             }
@@ -166,9 +166,9 @@ void _func_00027E00(void* arg)
             return;
         }
         if (*(float*)(p + 0x138) + 1.0f < _D_00307DB4) {
-            char *s;
-            for (s = _D_002ED35C; s != _D_002ED37F; s += 5)
-                if (*(char**)(p + 0x15c) == s - 4) *s = 0;
+            Slot *s;
+            for (s = _D_002ED358; s != _D_002ED358 + 7; s++)
+                if (*(Slot**)(p + 0x15c) == s) s->used = 0;
             *(int*)(p + 0x15c) = 0;
             *(int*)(p + 0x114) = 6;
             _func_0009D3E0(p);
@@ -229,12 +229,15 @@ void _func_00027E00(void* arg)
             }
         }
         return;
-    case 7:
+    case 7: {
+        __declspec(align(16)) float m[16];
         if (p[0x12] == 0x15) p[0x14] = 0;
         _func_00110060(*(void**)(p + 0x2c), m);
         if (_D_00313B54 == 8 && *(int*)(p + 0x118) == 13) {
             _func_0005C500(p + 0x140, *(int*)(p + 0x110), &m[12], 200.0f);
-            *(Vec3*)(p + 0x140) = *(Vec3*)&m[8];
+            *(float*)(p + 0x140) = m[8];
+            *(float*)(p + 0x144) = m[9];
+            *(float*)(p + 0x148) = m[10];
             _func_0012ECA0(p + 0x140, 10.0f);
             *(float*)(p + 0x144) = 60.0f;
             *(float*)(p + 0x13c) = -3.40282347e+38f;
@@ -246,7 +249,10 @@ void _func_00027E00(void* arg)
             *(float*)(p + 0x144) = 0.0f;
             *(float*)(p + 0x148) = _func_00131760() - 0.5f;
             _func_0012EA60(p + 0x140);
-            _func_0012ECA0(p + 0x140, _func_0012E8C0(p + 0x140, _D_002ED3E0) > 0.85f ? -7.0f : 7.0f);
+            if (_func_0012E8C0(p + 0x140, _D_002ED3E0) > 0.85f)
+                _func_0012ECA0(p + 0x140, -7.0f);
+            else
+                _func_0012ECA0(p + 0x140, 7.0f);
             vec3_scale(_D_002ED3E0, p + 0x140, 0.14285715f);
             *(float*)(p + 0x144) = 40.0f;
             _func_001105E0(*(void**)(p + 0x2c), m, 0);
@@ -254,14 +260,16 @@ void _func_00027E00(void* arg)
         *(int*)(p + 0x114) = 8;
         *(float*)(p + 0x11c) = 0.0f;
         return;
+    }
     case 8: {
         int keep = 1;
+        __declspec(align(16)) float m[16];
         _func_00110060(*(void**)(p + 0x2c), m);
         Vec4 pos;
         *(Vec3*)&pos = *(Vec3*)&m[12];
-        Vec2 o;
-        o.x = -5.0f; o.y = 30.0f;
-        _func_0005C520(p + 0x140, &o, &m[12], 0, 0, 0);
+        float o[2] = { 0.0f, 0.0f };
+        o[0] = -5.0f; o[1] = 30.0f;
+        _func_0005C520(p + 0x140, o, &m[12], 0, 0, 0);
         if (_func_0012E7B0(&pos, &m[12]) <= 5.0f) keep = 0;
         *(float*)(p + 0x11c) += _D_001E461C;
         if (*(float*)(p + 0x11c) > 3.0f) keep = 0;
