@@ -607,84 +607,31 @@ void _func_000A7270(void)
 }
 
 extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-#pragma optimize("p", on)
+#pragma optimize("p", off)
 void func_000A75D0(void)
 {
-
-  extern unsigned int D_00312B10;
-  extern unsigned int D_00312B20;
-  extern unsigned int D_00312B24;
-  extern unsigned int D_00312B28;
-  extern unsigned int D_00312B2C;
-  extern unsigned int D_00312B40;
-  extern unsigned int D_00312B44;
-  extern unsigned int D_00312B48;
-  extern unsigned int D_00312B4C;
-  extern unsigned int D_00312B70;
-  extern unsigned int D_00312B74;
-  extern unsigned int D_00312B78;
-  extern unsigned int D_00312B7C;
-  extern unsigned int D_00312D74;
-  extern unsigned int D_00312C30;
-  extern unsigned int D_00312C38;
-  extern unsigned int D_00312C3C;
-  extern unsigned int D_001E46B4;
-  extern int * D_00313B00;
-  extern char D_001D29C7[];
+  extern unsigned int D_00312B10, D_00312B20, D_00312B24, D_00312B28, D_00312B2C, D_00312B40, D_00312B44, D_00312B48, D_00312B4C, D_00312B70, D_00312B74, D_00312B78, D_00312B7C, D_00312D74, D_00312C30, D_00312C38, D_00312C3C, D_001E46B4;
+  extern int *D_00313B00;
+  extern char D_001D29C7[], D_001D7894[], D_001D5CC4[], D_001D788C[], D_001D7880[], D_001D7864[], D_001D784C[];
+  extern char D_001D77B8[], D_001D7794[], D_001D7770[], D_001D774C[], D_001D7830[], D_001D7814[], D_001D77F8[], D_001D77DC[];
+  extern char D_001D7730[], D_001D7714[], D_001D76F8[], D_001D76DC[], D_001D5238[], D_001D64A0[];
+  extern undefined4 D_00312C50, D_00312C60, D_00312C64, D_00312C68, D_00312C6C, D_00312C84, D_00312C88, D_00312C8C, D_00312CB4, D_00312CB8, D_00312CBC;
+  extern int D_00313B6C, D_00312C44, D_00312B0C;
+  extern float D_00312C48;
   void func_000688D0(void);
   u64 func_0013B380(int *);
   void func_000ECF20(char *);
-  extern char D_001D7894[];
   void func_00131780(char *, char *);
-  extern char D_001D5CC4[];
   void func_00100790(undefined4);
   void func_00116780(unsigned char);
   void func_00131990(char *);
-  extern char D_001D788C[];
   void *func_00120BF0(char *);
-  extern char D_001D7880[];
   int func_0011BF40(char *, int);
-  extern char D_001D7864[];
-  extern undefined4 D_00312C50;
   int func_0011BDD0(int, char);
-  extern char D_001D784C[];
-  extern undefined4 D_00312C60;
-  extern undefined4 D_00312C64;
-  extern undefined4 D_00312C68;
-  extern undefined4 D_00312C6C;
-  extern int D_00313B6C;
-  extern char D_001D77B8[];
-
-  extern char D_001D7794[];
-  extern undefined4 D_00312C84;
-  extern char D_001D7770[];
-  extern undefined4 D_00312C88;
-  extern char D_001D774C[];
-  extern char D_001D7830[];
-  extern char D_001D7814[];
-  extern char D_001D77F8[];
-  extern char D_001D77DC[];
-  extern undefined4 D_00312C8C;
-  extern char D_001D7730[];
-
-  extern char D_001D7714[];
-  extern undefined4 D_00312CB4;
-  extern char D_001D76F8[];
-  extern undefined4 D_00312CB8;
-  extern char D_001D76DC[];
-  extern undefined4 D_00312CBC;
-  extern char D_001D5238[];
   void func_0006E9B0(void);
   int func_000AFB90(char *);
-  extern char D_001D64A0[];
-
   void func_00105BE0(void);
-  extern int D_00312C44;
-  
-  extern unsigned int D_00312C48;
-  extern int D_00312B0C;
-  
+
   func_000ECF20(D_001D7894);
   func_000688D0();
   func_00131780(D_001D5CC4, D_001D29C7);
@@ -743,17 +690,13 @@ void func_000A75D0(void)
   D_00312C30 = func_000AFB90(D_001D64A0);
   D_00312C34 = 0;
   D_00312B0C = 0x19;
-  D_00312C48 = 0;
+  D_00312C48 = 0.0f;
   D_00312C38 = 0;
   D_00312C3C = (unsigned)(D_00312B0C * (int)func_0013B380(D_00313B00)) / D_001E46B4;
   func_00105BE0();
   D_00312C44 = 0;
-  _ReadWriteBarrier();
   func_000A6F80(0);
-  _ReadWriteBarrier();
 }
-#pragma optimize("", on)
-#pragma optimize("", on)
 #undef D_00312C34
 #undef D_00312B08
 #undef D_00312C80
