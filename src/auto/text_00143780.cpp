@@ -179,7 +179,7 @@ int _func_00143A55(void* stream, const unsigned char* format, char* arglist)
     extern int _func_0014167E(int, int); extern int _func_0013FD00(int);
     extern void _func_001462CB(int, void*); extern void _func_001439FB(unsigned int);
     extern void _func_001436BF(void*); extern int _func_00145D57(unsigned short*, const char*, int);
-    extern unsigned int __fastcall func_00143A3F(void*, void*); 
+     
       char floatstring[351];
     char *table = 0; int malloc_flag = 0;
     unsigned long number; unsigned __int64 num64;
