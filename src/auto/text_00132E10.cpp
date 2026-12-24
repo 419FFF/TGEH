@@ -386,6 +386,16 @@ void func_00133860(S33860 *p)
   RtlLeaveCriticalSection(&D_003326AC);
 }
 
+/* temporary: to read ApplyMaterial's code with this file's flags */
+#define _D_003326AC _D_003326AC_lock
+#define func_00133AD0 func_00133AD0_copy
+#define func_0014BB30 func_0014BB30_copy
+#include "text_00133F30.cpp"
+#undef _D_003326AC
+#undef func_00133AD0
+#undef func_0014BB30
+#pragma optimize("", on)
+
 void __fastcall _func_001339F0(int stage, int type, int value)
 {
     extern int _D_00332458[], _D_00159EF0[], _D_001D5D08[];
