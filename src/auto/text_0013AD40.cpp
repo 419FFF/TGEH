@@ -21,12 +21,6 @@ struct SoundThread
   char unk98[0x80];
 };
 
-static __forceinline void clearName_0013AEC0(char *name, int *state, int zero)
-{
-  *name = (char) zero;
-  *state = zero;
-}
-
 void _func_0013AD40(char *p, char *arg)
 {
   void _func_0011C3E0(void *);
@@ -126,10 +120,9 @@ void _func_0013AEC0(void)
   _D_00334E10 = 1;
   _D_00334E14 = _func_0010BA93();
   int r = _D_00334E14;
-  _D_00334CAC = r;
+  _D_00334D38 = (_D_00334CAC = r);
   r = 0;
   _D_00334CB8 = (char) r;
-  _D_00334D38 = r;
   _D_00334D3C = -1;
   RtlInitializeCriticalSection(&_D_00334E14);
 }
