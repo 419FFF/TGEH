@@ -598,6 +598,10 @@
         if (*(float **)&self->jump.state == (float *)6) {
             self->arg.i = 1;
         } else {
+#elif K & 0x100000
+        if (jump->state == 6) {
+            self->arg.i = 1;
+        } else {
 #else
         if (self->jump.state == 6) {
             self->arg.i = 1;
