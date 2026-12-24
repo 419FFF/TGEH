@@ -370,9 +370,9 @@ void __cdecl _func_00142E65(FpRecord_00142E65 *prec, unsigned int *pcw, int flag
     case 0: *pcw &= ~0xc00; break;
     }
     switch (prec->precision) {
-    case 2: *pcw &= ~0x300; break;
-    case 1: *pcw = (*pcw & ~0x300) | 0x200; break;
-    case 0: *pcw = (*pcw & ~0x300) | 0x300; break;
+    case 2: *pcw &= ~0xc00; break;
+    case 1: *pcw = (*pcw & ~0xc00) | 0x200; break;
+    case 0: *pcw = (*pcw & ~0xc00) | 0x300; break;
     }
     *presult = prec->result.value;
 }
