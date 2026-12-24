@@ -126,7 +126,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   if (p) mode = (int)*p;
   else {
     mode = 0;
-    if (D_003104B4 != 0 && D_00313B54 != 2 && desc.type != 0xc && desc.type != 0x42 &&
+    if (D_003104B4 > 0 && D_00313B54 != 2 && desc.type != 0xc && desc.type != 0x42 &&
         *((CfgChild*)d)->str != 0 && func_000F91D0(((CfgChild*)d)->str) != 0)
       mode = 3;
   }
