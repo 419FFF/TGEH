@@ -47,19 +47,35 @@
     int buf[22];
     int edgeTri[60];
     Vec6B690 ext2;
+#if K & 64
+    float pB[4];
+    float pA[4];
+#else
     float pA[4];
     float pB[4];
+#endif
     float tD[4];
     float tA[4];
     unsigned int count;
     int bestA;
     Vec6B690 mid;
+#if K & 128
+    Vec6B690 tB;
+    Vec6B690 tC;
+#else
     Vec6B690 tC;
     Vec6B690 tB;
+#endif
     __declspec(align(16)) float M1[16];
+#if K & 256
+    int n;
+    int bestB;
+    Vec6B690 box;
+#else
     Vec6B690 box;
     int n;
     int bestB;
+#endif
     float best;
     Point6B690 v1;
     __declspec(align(16)) float M2[16];
