@@ -14,7 +14,7 @@ void func_0013F028(void *frame)
 unsigned int func_0013F048(unsigned int *record, unsigned int frame, unsigned int context, unsigned int *dispatch)
 {
     unsigned int result = 1;
-    if (record[1] & 6u) {
+    if (record[1] & 0xffffff06u) {
         *dispatch = frame;
         result = 3;
     }
@@ -27,6 +27,11 @@ void func_0013F06A(void *p) {
 
 extern "C" unsigned long __readfsdword(unsigned long);
 #pragma intrinsic(__readfsdword)
+extern "C" void __writefsdword(unsigned long, unsigned long);
+#pragma intrinsic(__writefsdword)
+extern "C" int __stdcall func_00142B00(int funclet, int registration, int code);
+/* C++ runtime exception registration that guards a call to a catch block. */
+struct CatchGuard { unsigned long next; int handler; int cookie; int func_info; int registration; int depth; };
 unsigned int func_0013F048(unsigned int *p, unsigned int a1, unsigned int a2, unsigned int *a3);
 #pragma intrinsic(__readfsdword)
 int func_0013F0D2(void)
@@ -378,7 +383,7 @@ void _func_00142C28(...); void _func_0013F9BD(void); void _func_0013F9A0(void) {
 extern __declspec(noreturn) void __fastcall func_00142BE5(void*, float*);
 void __fastcall _func_0013F9B4(void* self, float a0) { extern void __fastcall func_00142BE5(void*, float*); func_00142BE5(self, &a0); }
 
-void _func_0013F9BD(void) { return; }
+void _func_0013F9BD(void) { }
 
 #pragma optimize("s", on)
 int _func_0013FC97(int a) { extern int _func_0013FC5F(int); return (_func_0013FC5F(a) != 0) - 1; }
@@ -512,7 +517,21 @@ int _func_0013FA80(double x)
     return sign ? 8 : 0x100;
 }
 #pragma optimize("", on)
-void __fastcall func_0013FB1C(int *a,int b) { extern int func_00143691(int); extern int func_001436BF(void*); extern int D_001E1AB4; extern int func_00143703(int); a[0]=(int)&D_001E1AB4; func_00143691(14); __try { if((void*)a[1]) func_001436BF((void*)a[1]); } __finally { func_00143703(14); } }
+void __fastcall func_0013FB1C(int *a, int b)
+{
+    extern int func_00143691(int);
+    extern int func_001435DF(int);
+    extern int func_001436BF(void *);
+    extern int D_001E1AB4;
+    a[0] = (int)&D_001E1AB4;
+    func_00143691(14);
+    __try {
+        if ((void *)a[1])
+            func_001436BF((void *)a[1]);
+    } __finally {
+        func_001435DF(14);
+    }
+}
 #pragma optimize("", on)
 void func_0013FB59(void) {
     int func_001435DF(...);
