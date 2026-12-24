@@ -2,8 +2,6 @@
 #include "common.h"
 #include "ghidra.h"
 
-static unsigned char D_0031E6C0;
-
 #pragma optimize("p", off)
 void func_000DEB50(void)
 {
