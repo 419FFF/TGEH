@@ -244,8 +244,6 @@ bool __cdecl _func_000DC610(int *param_1, float *param_2)
   float v[4];
   float ox, oy;
   float xMin, xMax, yMin, yMax;
-  float lim;
-  int obj;
   bool r;
   bool ch;
   const int *src = (int *)(*param_1 + 0xe8);
@@ -253,35 +251,30 @@ bool __cdecl _func_000DC610(int *param_1, float *param_2)
   ((int *)v)[1] = src[1];
   ((int *)v)[2] = src[2];
   _func_0012F7A0(v, param_2);
-  obj = *param_1;
-  xMin = D_0031FC70;
   xMax = D_0031FC74;
+  xMin = D_0031FC70;
   yMin = D_0031FC90;
   yMax = D_0031FC94;
   ox = v[0];
   oy = v[1];
-  lim = *(float *)(obj + 0xf4) + xMin;
   D_0031FCA8 = 0;
   r = false;
   ch = false;
-  if (v[0] < lim) {
-    v[0] = lim;
+  if (v[0] < xMin + *(float *)(*param_1 + 0xf4)) {
+    v[0] = xMin + *(float *)(*param_1 + 0xf4);
     ch = true;
   }
-  lim = xMax - *(float *)(obj + 0xf4);
-  if (v[0] > lim) {
-    v[0] = lim;
+  if (v[0] > xMax - *(float *)(*param_1 + 0xf4)) {
+    v[0] = xMax - *(float *)(*param_1 + 0xf4);
     ch = true;
   }
-  lim = yMax - *(float *)(obj + 0xf8);
-  if (v[1] > lim) {
-    v[1] = lim;
+  if (v[1] > yMax - *(float *)(*param_1 + 0xf8)) {
+    v[1] = yMax - *(float *)(*param_1 + 0xf8);
     ch = true;
     r = true;
   }
-  lim = yMin + *(float *)(obj + 0xf8);
-  if (v[1] < lim) {
-    v[1] = lim;
+  if (v[1] < yMin + *(float *)(*param_1 + 0xf8)) {
+    v[1] = yMin + *(float *)(*param_1 + 0xf8);
     D_0031FCA8 = 1;
     ch = true;
   }
