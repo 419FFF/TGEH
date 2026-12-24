@@ -26,7 +26,7 @@ void _func_000DDB30(void) {
     extern int *D_0031EE50, *D_0031F160, *D_0031F470, *D_0031F780, *D_0031FA90;
     extern float D_0031FCA4, D_001D27B0, D_001D2B64, D_0031FC70, D_0031FC74, D_0031FC90, D_0031FC94;
     extern int D_0031EA88, D_0031FC24, D_0031FB50, D_0031EA94, g_player, D_002EECA0, D_00313B60, D_00312D8C;
-    extern char D_0031FC1C, D_0031EA90, D_0031E6C0, D_0031FC30;
+    extern bool D_0031FC1C, D_0031EA90, D_0031E6C0, D_0031FC30;
     extern unsigned short D_0031151E;
     extern int D_0031FC34, D_0031FC38, D_0031FC3C, D_0031FC40, D_0031FC44, D_0033116C;
     extern int D_001E555C, D_001E5560, D_001E5554, D_001E5558;
@@ -71,14 +71,12 @@ void _func_000DDB30(void) {
     int func_000B54C0(int);
     int func_000B5520(int);
     int n;
-    struct LightDesc { int type; float r, g, b; int f4; int f5; float f6; int f7; int f8;
-        LightDesc() { int *w = (int *)this; w[0] = 0; w[1] = 0; w[2] = 0; w[3] = 0; w[4] = 0; w[5] = 0; w[6] = 0; w[7] = 0; w[8] = 0; } };
+    struct LightDesc { int type; float r, g, b; int f4; int f5; float f6; float f7; float f8; };
     int func_000A2E30(int);
     float v[4];
     unsigned e;
-    float m[16];
+    __declspec(align(16)) float m[16];
     char buf[256];
-    __m128 aligned = _mm_setzero_ps();
     char *p;
     char *q;
     int i;
@@ -187,6 +185,7 @@ void _func_000DDB30(void) {
     D_0031FC34 = func_0009CBE0(D_001DB680);
     {
     LightDesc s;
+    memset(&s, 0, sizeof(s));
     s.type = 1;
     s.f5 = 0;
     s.f6 = 1.0f;
@@ -203,6 +202,7 @@ void _func_000DDB30(void) {
     func_001105E0(D_0031FC38, m, 0);
     {
     LightDesc s2;
+    memset(&s2, 0, sizeof(s2));
     s2.type = 0;
     s2.f6 = 1.0f;
     s2.r = 0.2f;
@@ -213,6 +213,7 @@ void _func_000DDB30(void) {
     }
     {
     LightDesc s3;
+    memset(&s3, 0, sizeof(s3));
     s3.type = 1;
     s3.f5 = 0;
     s3.f6 = 1.0f;
@@ -238,7 +239,7 @@ void _func_000DDB30(void) {
     func_0010FB70(obj, D_0031FC38, 3);
     func_0010FB70(obj, D_0031FC3C, 3);
     D_0031FC44 = D_0033116C;
-    *(volatile int *)&D_0033116C = 0;
+    *(float *)&D_0033116C = 0.0f;
     if (D_00312D8C != 0)
         func_00110330(D_00312D8C, 0);
     func_00110300(*(int *)(D_0031E7F0 + 0x2c), D_001DB764, 0x18);
@@ -249,9 +250,9 @@ void _func_000DDB30(void) {
     ((int *)v)[1] = *(int *)(q + 0x4c);
     ((int *)v)[2] = *(int *)(q + 0x50);
     func_0012F7A0(v, e);
-    D_0031FC70 = (float)((double)v[0] - (double)*(float *)(q + 0x54));
+    D_0031FC70 = v[0] - *(float *)(q + 0x54);
     D_0031FC74 = v[0] + *(float *)(q + 0x54);
-    D_0031FC90 = (float)((double)v[1] - (double)*(float *)(q + 0x58));
+    D_0031FC90 = v[1] - *(float *)(q + 0x58);
     D_0031FC94 = v[1] + *(float *)(q + 0x58);
     sound_play(func_00103210(D_001DB628), 1);
     func_001031A0(func_00103210(D_001DB628), 0.5f);
