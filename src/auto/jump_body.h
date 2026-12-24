@@ -433,7 +433,7 @@
             break;
         }
         self->state = 0xe;
-        jump_zero(&self->vel);
+        jump_zero(vel);
         func_00011CB0(&self->arg, &query.rope);
         D_00307D0C = grab;
         D_003080F8 = query.grabNode;
