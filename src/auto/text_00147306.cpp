@@ -145,9 +145,9 @@ static __forceinline __int64 HashMod(__int64 x)
 {
   return func_00148B50(x, 0xFFFFFFC5, (unsigned int)D_0000FFFF);
 }
-static __forceinline __int64 HashStep(__int64 h, unsigned short c)
+static __forceinline __int64 HashStep(unsigned short c, __int64 h)
 {
-  return func_00148B50(c + func_0013EEB0(h, (unsigned int)D_00010000, 0), 0xFFFFFFC5, (unsigned int)D_0000FFFF);
+  return func_00148B50(c + h, 0xFFFFFFC5, (unsigned int)D_0000FFFF);
 }
 #pragma optimize("s", on)
 void __stdcall func_0014731A(unsigned short* text, char* out, int unused)
