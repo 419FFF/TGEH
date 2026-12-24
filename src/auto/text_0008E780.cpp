@@ -454,8 +454,9 @@ void func_0008F400(void)
           light.col[1] = 1.0f;
           light.col[2] = 1.0f;
           light.col[3] = 1.0f;
-          light.c = 1.0f - p->t / p->life;
-          if (light.c < 0.0f) light.c = 0.0f;
+          extern float D_001D27B0, D_001D27B8;
+          light.c = D_001D27B0 - p->t / p->life;
+          if (light.c < D_001D27B8) light.c = 0.0f;
           func_0011F8D0(D_00302DA4, &light);
           func_0010FB70(obj, D_00302DA4, 3);
           func_0011FD20();
