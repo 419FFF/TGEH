@@ -521,10 +521,8 @@
             self->state = 0x14;
         if (PRESSED(D_00313A68) && (query.flags & 0x102) && !(query.flags & 0x10) && !(query.flags & 0x200)) {
 #if !(K & 4)
-            WalkInput *inputs = D_00307D08->inputs;
-            WalkVec4 input;
-            input.x = inputs[D_00313B34].value;
-            input.z = inputs[D_00313AD0].value;
+            input.x = VALUE(D_00313B34);
+            input.z = VALUE(D_00313AD0);
             if (!((float)fabs(input.x) >= 0.5f || (float)fabs(input.z) >= 0.5f)) {
 #else
             start.x = VALUE(D_00313B34);
