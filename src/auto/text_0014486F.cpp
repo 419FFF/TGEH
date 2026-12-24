@@ -18,11 +18,10 @@ struct ioinfo { int osfhnd; char osfile; char pipech; int lockinitflag; char loc
 
 int _func_0014486F(double x) {
  if (!(_func_0013FA80(x) & 0x90)) {
-  long double f = _func_00146337(x);
-  if (x == f) {
-   double h = x * 0.5;
-   long double g = _func_00146337(h);
-   if (h == g) return 2;
+  double h = _func_00146337(x);
+  if (h == x) {
+   h = x / 2;
+   if (_func_00146337(h) == h) return 2;
    return 1;
   }
  }
