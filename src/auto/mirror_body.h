@@ -9,10 +9,23 @@
     float t[3];
     float pos[3];
     float ang;
+#if K & 1
+    __m128 dummy = _mm_setzero_ps();
+    float mtx[16];
+    float m2[16];
+    float quat[4];
+    float rot[16];
+#elif K & 2
+    __declspec(align(16)) float rot[16];
+    __declspec(align(16)) float quat[4];
+    __declspec(align(16)) float m2[16];
+    __declspec(align(16)) float mtx[16];
+#else
     __declspec(align(16)) float mtx[16];
     __declspec(align(16)) float m2[16];
     __declspec(align(16)) float quat[4];
     __declspec(align(16)) float rot[16];
+#endif
 
     sel = WRAP3(D_00324914);
     switch (D_003248E0) {
