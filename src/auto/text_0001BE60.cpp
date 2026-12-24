@@ -196,6 +196,7 @@ void _func_0001BFD0(char *o)
     r = func_000A1F50(*(int *)(s + 0x278));
     if (r == 0)
     {
+      float *world;
       *(int *)s = r;
       func_001100A0(*(int *)(g_player + 0x2c), &world);
       v[0] = *(float *)(g_player + 0xe8);
