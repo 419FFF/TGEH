@@ -169,7 +169,63 @@ void func_0005C5E0(int param_1)
 
 void _func_0005C610(void){extern unsigned int D_002EECA4,D_002EECAC,D_002EEC50,D_002EECA8;extern int D_00313B60,g_player,D_002EED64,D_002EEC00,D_002EECA0,D_002EED60,D_002EED14;extern char D_001D5408;int _func_00063F30(...),_func_00110480(...),_func_001226D0(...),_func_0005F8B0(...),_func_00063F10(...),_func_00060E70(...),_func_00063000(...),_func_000688D0(...),_func_000632D0(...);D_002EECA4=1;D_002EECAC=1;D_002EEC50=2.4f;D_002EECA8=3.3f;_func_00063F30(D_00313B60,2.4f,3.3f);D_002EED64=g_player;D_002EEC00=0;D_002EECA0=1;int a=*(int*)(g_player+0x2c);int b=*(int*)(a+0x2c);_func_00110480(*(int*)b,D_00313B60,0);D_002EED60=_func_001226D0(&D_001D5408);_func_0005F8B0();_func_00063F10();_func_00060E70();_func_00063000();_func_000688D0();_func_000632D0();D_002EED14=0;}
 
-void _func_0005C6C0(void){extern char *D_00313B60;extern int D_002EED60;extern int *D_002EEE50;extern unsigned int D_002EEC50,D_002EECA8;int _func_00063700(...),_func_000688D0(...),_func_00060EC0(...),_func_00063240(...),_func_00110420(...),_func_00122710(...),_func_0011C3E0(...),_func_00116FB0(...);_func_00063700();_func_000688D0();_func_000688D0();_func_000688D0();_func_00060EC0();_func_00063240();for(unsigned off=0x28;off<0x38;off+=4){int* p=*(int**)(off+D_00313B60);while(p){_func_00110420(D_00313B60,*p);p=*(int**)(off+D_00313B60);}}_func_00122710(D_002EED60);int* q=D_002EEE50;D_002EEC50=0x4019999a;D_002EECA8=0x40533333;if(q){do{int* r=q;int* nx=(int*)*q;D_002EEE50=nx;_func_0011C3E0(r);_func_0011C3E0(q);_func_00116FB0(q);q=D_002EEE50;}while(q);}}
+static __forceinline int *check_0005C6C0(int *n)
+{
+  if (!n)
+    return 0;
+  return n;
+}
+
+void _func_0005C6C0(void)
+{
+  struct Lists { char pad[0x28]; int *head[4]; };
+  extern int D_00313B60;
+  extern int D_002EED60;
+  extern int D_002EEE50;
+  extern unsigned int D_002EEC50;
+  extern unsigned int D_002EECA8;
+  int _func_00063700(...);
+  int _func_000688D0(...);
+  int _func_00060EC0(...);
+  int _func_00063240(...);
+  int _func_00110420(...);
+  int _func_00122710(...);
+  int _func_0011C3E0(...);
+  int _func_00116FB0(...);
+  _func_00063700();
+  _func_000688D0();
+  _func_000688D0();
+  _func_000688D0();
+  _func_00060EC0();
+  _func_00063240();
+  for (unsigned i = 0; i < 4; i++)
+  {
+    while (((Lists *) D_00313B60)->head[i])
+    {
+      _func_00110420(D_00313B60, *((Lists *) D_00313B60)->head[i]);
+    }
+  }
+  _func_00122710(D_002EED60);
+  int *head = (int *) D_002EEE50;
+  D_002EEC50 = 0x4019999a;
+  D_002EECA8 = 0x40533333;
+  if (head)
+  {
+    do
+    {
+      int *q = head;
+      void *first = q;
+      if (!q)
+        q = 0;
+      D_002EEE50 = *head;
+      _func_0011C3E0(first);
+      _func_0011C3E0(q);
+      _func_00116FB0(q);
+      head = (int *) D_002EEE50;
+    }
+    while (head);
+  }
+}
 
 void __cdecl _func_0005C780(void) { extern unsigned char _D_002EECB0; extern int _D_002EED60; extern int _D_00313B60; extern int _D_002EECA0; extern int _D_002EED18; extern int _D_002EEC00; extern void __cdecl _func_00122780(int); extern int __cdecl _func_000F8F40(int); extern void __cdecl _func_000639A0(void); extern void __cdecl _func_00060F70(void); extern void __cdecl _func_0005E650(void); extern void __cdecl _func_000638D0(void); extern void __cdecl _func_001227E0(int); if(!_D_002EECB0){ _func_00122780(_D_002EED60); _D_002EED18=_func_000F8F40(**(int **)(_D_00313B60+0x2c)); if(_D_002EEC00==_D_002EECA0){ switch(_D_002EEC00){ case 1: _func_0005E650(); _func_000638D0(); break; case 6: _func_00060F70(); break; case 23: _func_000639A0(); break; } } _func_001227E0(_D_002EED60); _D_002EECB0=1; } }
 
@@ -374,44 +430,80 @@ void func_0005CCE0(char a0) {
 #pragma optimize("p", on)
 void func_0005CCF0(unsigned int *p)
 {
- int func_00110060(...),func_00115170(...),func_0012F2E0(...),func_0012F5B0(...),func_000A1F50(...),vec3_add_to(...);
- extern int D_002EED64,g_player,D_002EEC00,D_002EECA0;
- extern float D_001D4270;
- CameraBits old;
- float v[4];
- __declspec(align(16)) unsigned int b[16];
- __declspec(align(16)) unsigned int a[16];
- old=*(CameraBits*)p;
- func_00110060(*(int*)(D_002EED64+0x2c),a);
- func_00115170(*(int*)(D_002EED64+0x98),0,b);
- func_0012F2E0(b,a);
- p[0]=b[12];p[1]=b[13];p[2]=b[14];p[3]=b[15];
- int *obj=*(int**)(g_player+0x110);
- switch(obj[0]){
- case 5:
-  if(obj[0xc4]!=5 && obj[0xc4]!=6){
-   p[0]=a[12];p[2]=a[14];((float*)p)[1]=(double)*(float*)(D_002EED64+0x34)+*(float*)(D_002EED64+0x34)+((float*)a)[13];
-   if((double)((float*)&old)[1]-D_001D4270<((float*)p)[1])p[1]=old.y;
-   break;
-  }
-  p[0]=a[12];p[2]=a[14];((float*)p)[1]=(double)*(float*)(D_002EED64+0x34)*2+((float*)a)[13];break;
- case 0xf:
-  ((float*)p)[1]=(double)*(float*)(D_002EED64+0x34)*2+((float*)a)[13];
-  func_0012F5B0(v,obj+0x38,obj+4);
-  switch(obj[0xd5]) { case 1: {
-   p[0]=obj[0x10];((float*)p)[1]=(double)*(float*)(D_002EED64+0x34)*2+((float*)obj)[0x11];p[2]=obj[0x12];
-   if(func_000A1F50(obj[0x8e]))vec3_add_to(p,v);
-  break; } case 2: {
-   p[0]=obj[0x10];((float*)p)[1]=(double)*(float*)(D_002EED64+0x34)*2+((float*)obj)[0x11];p[2]=obj[0x12];
-   if(func_000A1F50(obj[0x8e]))vec3_add_to(p,v);
-  break; }}break;
- case 0x12:case 0x13:
-  p[0]=a[12];((float*)p)[1]=(double)((float*)a)[13]+*(float*)(D_002EED64+0x34);p[2]=a[14];break;
- case 0x15:case 0x17:p[0]=old.x;p[1]=old.y;p[2]=old.z;break;
- case 0x31:break;
- default:p[0]=a[12];p[2]=a[14];((float*)p)[1]=(double)*(float*)(D_002EED64+0x34)+*(float*)(D_002EED64+0x34)+((float*)a)[13];break;
- }
- if(D_002EEC00==5 || D_002EECA0==5)p[0]=old.x;
+    struct Vec3 { float x, y, z; };
+    struct Vec4 { float x, y, z, w; };
+    struct __declspec(align(16)) Matrix { Vec4 row[3]; Vec4 pos; };
+    struct __declspec(align(16)) Offset { float v[4]; };
+    struct Player { char pad0[0x2c]; int model; char pad30[4]; float height; char pad38[0x60]; int anim; };
+    int func_00110060(...), func_00115170(...), func_0012F2E0(...), func_0012F5B0(...), func_000A1F50(...), func_0012E590(...);
+    extern int D_002EED64;
+    extern int D_002EEC00, D_002EECA0;
+    extern int D_00307DF8;
+    extern float D_001D4270;
+    Vec3 old;
+    Matrix camera, joint;
+    Offset offset;
+
+    old = *(Vec3 *)p;
+    func_00110060(((Player *)D_002EED64)->model, &camera);
+    func_00115170(((Player *)D_002EED64)->anim, 0, &joint);
+    func_0012F2E0(&joint, &camera);
+    *(Vec4 *)p = joint.pos;
+    int *obj = *(int **)(D_00307DF8 + 0x110);
+    switch (obj[0]) {
+    case 5:
+        if (obj[0xc4] != 5 && obj[0xc4] != 6) {
+            ((float *)p)[0] = camera.pos.x;
+            ((float *)p)[2] = camera.pos.z;
+            ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
+            if (old.y - D_001D4270 < ((float *)p)[1])
+                ((float *)p)[1] = old.y;
+        } else {
+            ((float *)p)[0] = camera.pos.x;
+            ((float *)p)[2] = camera.pos.z;
+            ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
+        }
+        break;
+    case 0x12:
+    case 0x13:
+        ((float *)p)[0] = camera.pos.x;
+        ((float *)p)[1] = camera.pos.y + ((Player *)D_002EED64)->height;
+        ((float *)p)[2] = camera.pos.z;
+        break;
+    case 0x15:
+    case 0x17:
+        *(Vec3 *)p = old;
+        break;
+    case 0xf:
+        ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
+        func_0012F5B0(&offset, obj + 0x38, obj + 4);
+        switch (obj[0xd5]) {
+        case 2:
+            ((float *)p)[0] = ((float *)obj)[0x10];
+            ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + ((float *)obj)[0x11];
+            ((float *)p)[2] = ((float *)obj)[0x12];
+            if (func_000A1F50(obj[0x8e]))
+                func_0012E590(p, &offset);
+            break;
+        case 1:
+            ((float *)p)[0] = ((float *)obj)[0x10];
+            ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + ((float *)obj)[0x11];
+            ((float *)p)[2] = ((float *)obj)[0x12];
+            if (func_000A1F50(obj[0x8e]))
+                func_0012E590(p, &offset);
+            break;
+        }
+        break;
+    case 0x31:
+        break;
+    default:
+        ((float *)p)[0] = camera.pos.x;
+        ((float *)p)[2] = camera.pos.z;
+        ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
+        break;
+    }
+    if (D_002EEC00 == 5 || D_002EECA0 == 5)
+        ((float *)p)[0] = old.x;
 }
 #pragma optimize("", on)
 void func_0005CF90(char a0) {
