@@ -327,7 +327,6 @@ void _func_00040990(WalkObject *object, WalkState *self)
         if (D_002EEC00 == 6 || D_002EECA0 == 6)
             return;
 
-        WalkQuery query;
         WalkVec vel, start, end;
         WalkVec2 dir;
         memset(&query, 0, sizeof(query));
