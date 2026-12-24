@@ -52,10 +52,10 @@ void func_000727F0(void);
 void func_0006F410(void);
 #pragma optimize("y", on)
 void func_00076760(void) {
-    float uv0[2];
     float uv1[2];
-    float t;
+    float uv0[2];
     float x;
+    float t;
     float color[4];
     int desc[21];
     __declspec(align(16)) float m[16];
@@ -106,13 +106,12 @@ void func_00076760(void) {
     func_001383B0();
 
     for (i = 0; i < 8; i++) {
-        MenuEntry *e = &D_002FA380[D_002FA544][i];
-        if (e->name && *e->name == '-')
+        if (D_002FA380[D_002FA544][i].name && *D_002FA380[D_002FA544][i].name == '-')
             break;
         t = (1.0f - x) * D_002FA3D8[i].b + x * D_002FA3D8[i].a;
         D_002FA3D8[i].t = t;
-        if (e->name)
-            func_000737F0(e->name, t, D_002FA3D8[i].unkC, i == D_002FA574);
+        if (D_002FA380[D_002FA544][i].name)
+            func_000737F0(D_002FA380[D_002FA544][i].name, t, D_002FA3D8[i].unkC, i == D_002FA574);
         if (D_002FA380[D_002FA544][i].fn)
             D_002FA380[D_002FA544][i].fn(-2);
     }
@@ -180,15 +179,15 @@ void func_00076760(void) {
         s = get_localized_string(D_001D6148);
     else
         s = get_localized_string(D_001D6154);
-    func_00120E50(570.0f - func_001219C0(s, 375.0f), 375.0f);
+    func_00120E50(570.0f - func_001219C0(s), 375.0f);
     func_00121990(s);
     if (D_002FA544 > 0) {
         func_00133F30(desc);
-        uv1[0] = 0.5f;
-        uv1[1] = 1.0f;
+        uv0[0] = 0.5f;
+        uv1[0] = 1.0f;
         func_0011E4A0(580.0f, 400.0f, 612.0f, 432.0f, uv0, uv1, color, 1.0f);
         s = get_localized_string(D_001D613C);
-        func_00120E50(570.0f - func_001219C0(s, 415.0f), 415.0f);
+        func_00120E50(570.0f - func_001219C0(s), 415.0f);
         func_00121990(s);
     }
     *(short *)(D_002FA5A0 + 0x2a) -= 1;
@@ -220,21 +219,23 @@ void func_00076760(void) {
         func_00120E70(1.0f, (D_002FA520 + 1.0f) * 0.5f, D_002FA520 * 0.4f + 0.2f, D_002FA5A4 * D_002FA5A4);
         func_0006F4D0(1);
         switch (D_00313B6C) {
-        case 1:
-            func_00120E50(200.0f, 300.0f);
-            func_00121990(get_localized_string(D_001D6128));
-            func_00120E50(200.0f, 350.0f);
-            func_00121990(get_localized_string(D_001D6118));
-            break;
         case 0:
+            START_PROMPT(175.0f);
+            break;
+        case 1:
+            START_PROMPT(200.0f);
+            break;
         case 2:
+            START_PROMPT(175.0f);
+            break;
         case 3:
+            START_PROMPT(175.0f);
+            break;
         case 4:
+            START_PROMPT(175.0f);
+            break;
         default:
-            func_00120E50(175.0f, 300.0f);
-            func_00121990(get_localized_string(D_001D6128));
-            func_00120E50(175.0f, 350.0f);
-            func_00121990(get_localized_string(D_001D6118));
+            START_PROMPT(175.0f);
             break;
         }
         func_0006F4D0(0);
