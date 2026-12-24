@@ -3,6 +3,25 @@
 #define POS ((JumpVec *)&self->mtx.m[12])
 #define PRESSED(k) (D_00307D08->inputs[k].pressed)
 #define SIZE() (&((JumpNode *)func_0009CC90(object, D_001D2B50))->size)
+#if K & 2048
+#define GETSIZE() { JumpVec *size = SIZE(); float sx = size->x, sy = size->y, sz = size->z; end.x = sx; end.y = sy; end.z = sz; }
+#elif K & 4096
+#define GETSIZE() end = jump_size(SIZE())
+#elif K & 64
+#define GETSIZE() end = *SIZE()
+#else
+#define GETSIZE() jump_copy(&end, SIZE())
+#endif
+#if K & 1024
+#define STOP_FALL() { float moved = newY - oldY; if (D_001E461C * -40000.0f > self->vel.y && D_001E461C * self->vel.y < moved) self->vel.y = *(unsigned int *)&D_001E4618 * moved; }
+#else
+#define STOP_FALL() jump_stop_fall(self, newY - oldY)
+#endif
+#if K & 8192
+#define FALL(limit) { float step; if (self->vel.y > 0.0f) step = D_001E461C; else { step = D_001E461C; if (!(t > limit)) step *= D_001E461C; } self->vel.y -= step * 4000.0f; }
+#else
+#define FALL(limit) self->vel.y -= (self->vel.y > 0.0f || t > limit ? D_001E461C : D_001E461C * D_001E461C) * 4000.0f
+#endif
 #if K & 1
 #define VECS
 #else
