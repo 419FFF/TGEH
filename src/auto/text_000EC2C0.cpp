@@ -173,7 +173,7 @@ void func_000EC660(char *p, int *src)
     *(float *)(p + 0x44) = func_0013E9E0(src[13]);
     *(float *)(p + 0x48) = func_0013E9E0(src[14]);
     *(float *)(p + 0x4c) = func_0013E9E0(src[15]);
-    if (func_0012FF00(m) <= D_001DC7F0)
+    if (!(func_0012FF00(m) > D_001DC7F0))
         func_0012FF00(m);
 }
 
