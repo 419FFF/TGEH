@@ -332,16 +332,16 @@ void func_000D6C00(void)
   extern undefined4 D_0031B8FC;
   extern undefined D_0031B920;
   extern undefined4 D_0031B914;
-  float fVar4;
+  float distance;
   unsigned int vec[3];
   unsigned int tmp[3];
 
   vec[0] = D_0031B8A0;
   vec[1] = D_0031B8A4;
   vec[2] = D_0031B8A8;
-  fVar4 = func_0012E780(&vec[0],((undefined *)&D_0031B8F4));
-  if (fVar4 < D_001D2808) {
-    fVar4 = 0.0;
+  distance = func_0012E780(&vec[0],((undefined *)&D_0031B8F4));
+  if (distance < D_001D2808) {
+    distance = 0.0;
   }
   switch(D_0031B900) {
   case 0x1a:
@@ -354,8 +354,10 @@ void func_000D6C00(void)
     func_000D50D0(((undefined *)&D_0031B860),((undefined *)&D_001DAF9C),1);
     D_0031B900 = 0x1d;
     break;
-  case 0x1d:
-    if (func_000A2310(D_0031B864 + 100) >= (float)*(unsigned int *)(D_0031B8F0 + 4)) {
+  case 0x1d: {
+    float frame = func_000A2310(D_0031B864 + 100);
+    float end = (float)*(unsigned int *)(D_0031B8F0 + 4);
+    if (frame >= end) {
       func_000D4FB0(((undefined *)&D_0031B860),((undefined *)&D_001DAC04),0.1f,6.0f,1,0.0f);
       func_0012FE20(((undefined *)&D_0031B870),0,0x3fc90fdb,0);
       tmp[0] = 0;
@@ -370,6 +372,7 @@ void func_000D6C00(void)
       vec[2] = D_0031B8A8;
     }
     break;
+  }
   case 0x1f:
     if (func_000D5E00()) {
       D_0031B900 = 0x20;
@@ -379,7 +382,7 @@ void func_000D6C00(void)
     tmp[1] = 0;
     tmp[2] = 0xc32a0000;
     func_000D6490(&vec[0],&tmp[0],0x3fc90fdb);
-    if (func_000D4FB0(((undefined *)&D_0031B860),((undefined *)&D_001DAC04),fVar4,6.0f,1,0.2f)) {
+    if (func_000D4FB0(((undefined *)&D_0031B860),((undefined *)&D_001DAC04),distance,6.0f,1,0.2f)) {
       D_0031B8F4 = vec[0];
       D_0031B8F8 = vec[1];
       D_0031B8FC = vec[2];
@@ -390,7 +393,6 @@ void func_000D6C00(void)
   D_0031B8A8 = vec[2];
   func_000D51E0(((undefined *)&D_0031B870),D_0031B864);
   func_000D51E0(((undefined *)&D_0031B920),D_0031B914);
-  return;
 }
 
 #pragma optimize("y", on)
