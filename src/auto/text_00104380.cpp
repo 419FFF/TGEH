@@ -114,8 +114,11 @@ void func_00104770(void)
     void func_00104610(void);
     void func_00104190(void);
     unsigned int i;
-    int info[4];
-    __declspec(align(16)) float mat[15];
+    struct Info { void *name; float a, b, c; };
+    struct Vec3 { float x, y, z; };
+    Info info;
+    Vec3 pos;
+    __declspec(align(16)) float mat[16];
 
     switch (_D_00324F70) {
     case 2:
@@ -153,16 +156,19 @@ void func_00104770(void)
     if (_D_00324EB8 != 0) {
         _D_00324F1C = func_001286C0(&_D_001DE7CC);
         func_0012F120(mat);
-        mat[12] = 0;
-        mat[13] = 0;
-        mat[14] = 100.0f;
+        pos.x = 0.0f;
+        pos.y = 0.0f;
+        pos.z = 100.0f;
+        mat[12] = pos.x;
+        mat[13] = pos.y;
+        mat[14] = pos.z;
         func_001105E0(_D_00324F1C, mat, 0);
-        info[0] = 0; info[1] = 0; info[2] = 0; info[3] = 0;
-        info[0] = (int)&_D_00324EC0;
-        info[1] = 0x3f800000;
-        info[3] = 0x49742400;
-        info[2] = 0x49742400;
-        func_00128710(_D_00324F1C, 0, info);
+        memset(&info, 0, sizeof(info));
+        info.name = &_D_00324EC0;
+        info.a = 1.0f;
+        info.c = 1000000.0f;
+        info.b = 1000000.0f;
+        func_00128710(_D_00324F1C, 0, &info);
         func_00128840(_D_00324F1C, _D_00324D08);
         func_00110550(_D_00313B60, _D_00324F1C, 8);
         func_00128A80(_D_00324F1C, 0, 1.0f);
