@@ -191,63 +191,66 @@ extern char D_00314F08[];
 #pragma optimize("a", off)
 void func_000C6A00(void)
 {
- extern float D_00315728;
- extern char D_003159A8;
- extern volatile float D_00314F88;
- extern float D_001D341C,D_001DA69C,D_001D2868,D_001D27F8,D_001D5050,D_001E461C,D_001D2A1C,D_001D55B8,D_001DA698,D_001D3AE4,D_001D27B0,D_001D2A18,D_001D27B8,D_001DA694,D_001DA690,D_00315F94;
- double func_001312C0(float,float),func_00131230(float),func_00131250(float),func_00131760(void);
- int func_0012F120(void*),func_0012FE20(void*,int,int,int),func_001105E0(int,void*,int),func_0012F910(void*,int),func_00088A50(int,float,int),func_000C44A0(int,int,int);
- float tmp[2];
- __declspec(align(16)) Buf65F0 buf;
- int i=0;
- unsigned int p=(unsigned int)&D_00315728;
- while (1) {
- if ((char)*(int*)((char*)p-0x14)) {
- tmp[0]=((D_00314F88+D_001D341C)-(*(float*)(p-8)))*D_001DA69C;
- double t=func_001312C0(1.0f,tmp[0]);
- tmp[0]=t;
- tmp[1]=(tmp[0]+tmp[0]+func_00131230((float)(t*D_001D2868)))*D_001D27F8;
- if (*(char*)(p-0x13)) {
- (*(float*)(p-16))=func_00131230((*(float*)(p-4))*(*(float*)p))*tmp[1];
- (*(float*)(p-12))=func_00131250((*(float*)(p-4))*(*(float*)p))*tmp[1]+D_001D5050;
- tmp[1]=*(volatile float*)&D_001E461C*D_001D2A1C;
- } else {
- (*(float*)(p-16))=(D_00314F60-(*(float*)(p-16)))*D_001D55B8+(*(float*)(p-16));
- (*(float*)(p-12))=(D_00314F64-(*(float*)(p-12)))*D_001D55B8+(*(float*)(p-12));
- tmp[1]=D_001E461C*D_001DA698;
- }
- *(volatile float*)(p-8)-=tmp[1];
- (*(float*)p)=D_001E461C+(*(float*)p);
- if (D_00314F68-D_001D27F8>(*(float*)(p-8))) {
- *(char*)(p-0x14)=0;
- func_00110330(*(int*)(*(int*)(p-24)+0x2c),0);
- func_00110330(*(int*)(*(int*)(p+12)+0x2c),0);
- func_00110330(*(int*)(p+24),0); func_00110330(*(int*)(p+28),0);
- } else {
- func_0012F120(&buf); func_0012FE20(&buf,0,0x40490fdb,0);
- buf.x=*(int*)(p-16); buf.y=*(int*)(p-12); buf.z=(*(float*)(p-8));
- func_001105E0(*(int*)(*(int*)(p+16)+0x2c),&buf,0);
- if (*(char*)(p-0x13)) {
- func_0012F910(&buf,0x40800000);
- func_001105E0(*(int*)(*(int*)(p+12)+0x2c),&buf,0);
- } else {
- func_0012F910(&buf,0x40400000);
- func_001105E0(*(int*)(*(int*)(p+16)+0x2c),&buf,0);
- func_0012F910(&buf,0x3eaaaaab);
- (*(float*)(p+32))=D_001E461C*(*(float*)(p+36))+(*(float*)(p+32)); (*(float*)(p+36))=D_001E461C*D_001D3AE4+(*(float*)(p+36));
- tmp[1]=D_001D27B0-(*(float*)(p+32))*D_001D2A18;
- if(tmp[1]<D_001D27B8) tmp[1]=0;
- func_00088A50(*(int*)(*(int*)(p+12)+0x2c),tmp[1],1);
- *(float*)&buf.y-=(*(float*)(p+32));
- func_0012F910(&buf,0x40800000);
- func_001105E0(*(int*)(*(int*)(p+12)+0x2c),&buf,0);
- }
- if ((float)(tmp[0]*D_001DA694)<D_001DA690 && (float)func_00131760()<D_00315F94) func_000C44A0(0,0,i);
- }
- }
- p+=64; ++i;
- if(i>=10) break;
- }
+    extern float D_001E461C;
+    float func_001312C0(float, float), func_00131230(float), func_00131250(float);
+    double func_00131760(void);
+    int func_0012F120(void *), func_0012FE20(void *, float, float, float), func_001105E0(int, void *, int), func_0012F910(void *, float), func_00088A50(int, float, int), func_000C44A0(int, int, int);
+    int i;
+
+    for (i = 0; i < 10; i++) {
+        if (((PieceGame *)D_00314F08)->pieces[i].active) {
+            float t = (((PieceGame *)D_00314F08)->top + 3000.0f - ((PieceGame *)D_00314F08)->pieces[i].z) / 16000.0f;
+            t = func_001312C0(1.0f, t);
+            float radius = (func_00131230(t * 6.2831855f) + 2.0f * t) * 1000.0f;
+
+            if (((PieceGame *)D_00314F08)->pieces[i].spiral) {
+                ((PieceGame *)D_00314F08)->pieces[i].x = func_00131230(((PieceGame *)D_00314F08)->pieces[i].speed * ((PieceGame *)D_00314F08)->pieces[i].phase) * radius;
+                ((PieceGame *)D_00314F08)->pieces[i].y = func_00131250(((PieceGame *)D_00314F08)->pieces[i].speed * ((PieceGame *)D_00314F08)->pieces[i].phase) * radius + 5000.0f;
+                ((PieceGame *)D_00314F08)->pieces[i].z -= D_001E461C * 2000.0f;
+            } else {
+                ((PieceGame *)D_00314F08)->pieces[i].x += (((PieceGame *)D_00314F08)->x - ((PieceGame *)D_00314F08)->pieces[i].x) * 0.07f;
+                ((PieceGame *)D_00314F08)->pieces[i].y += (((PieceGame *)D_00314F08)->y - ((PieceGame *)D_00314F08)->pieces[i].y) * 0.07f;
+                ((PieceGame *)D_00314F08)->pieces[i].z -= D_001E461C * 6000.0f;
+            }
+            ((PieceGame *)D_00314F08)->pieces[i].phase += D_001E461C;
+            if (((PieceGame *)D_00314F08)->pieces[i].z < ((PieceGame *)D_00314F08)->z - 1000.0f) {
+                ((PieceGame *)D_00314F08)->pieces[i].active = 0;
+                func_00110330(((PieceGame *)D_00314F08)->pieces[i].model->node, 0);
+                func_00110330(((PieceGame *)D_00314F08)->pieces[i].shadow->node, 0);
+                func_00110330(((PieceGame *)D_00314F08)->pieces[i].fx0, 0);
+                func_00110330(((PieceGame *)D_00314F08)->pieces[i].fx1, 0);
+            } else {
+                __declspec(align(16)) struct { char pad[0x30]; float x, y, z; } mtx;
+
+                func_0012F120(&mtx);
+                func_0012FE20(&mtx, 0.0f, 3.1415927f, 0.0f);
+                mtx.x = ((PieceGame *)D_00314F08)->pieces[i].x;
+                mtx.y = ((PieceGame *)D_00314F08)->pieces[i].y;
+                mtx.z = ((PieceGame *)D_00314F08)->pieces[i].z;
+                func_001105E0(((PieceGame *)D_00314F08)->pieces[i].body->node, &mtx, 0);
+                if (((PieceGame *)D_00314F08)->pieces[i].spiral) {
+                    func_0012F910(&mtx, 4.0f);
+                    func_001105E0(((PieceGame *)D_00314F08)->pieces[i].shadow->node, &mtx, 0);
+                } else {
+                    float fade;
+                    func_0012F910(&mtx, 3.0f);
+                    func_001105E0(((PieceGame *)D_00314F08)->pieces[i].body->node, &mtx, 0);
+                    func_0012F910(&mtx, 0.33333334f);
+                    ((PieceGame *)D_00314F08)->pieces[i].drop += D_001E461C * ((PieceGame *)D_00314F08)->pieces[i].dropSpeed;
+                    ((PieceGame *)D_00314F08)->pieces[i].dropSpeed += D_001E461C * 1500.0f;
+                    fade = 1.0f - ((PieceGame *)D_00314F08)->pieces[i].drop * 0.0005f;
+                    if (fade < 0.0f)
+                        fade = 0.0f;
+                    func_00088A50(((PieceGame *)D_00314F08)->pieces[i].shadow->node, fade, 1);
+                    mtx.y -= ((PieceGame *)D_00314F08)->pieces[i].drop;
+                    func_0012F910(&mtx, 4.0f);
+                    func_001105E0(((PieceGame *)D_00314F08)->pieces[i].shadow->node, &mtx, 0);
+                }
+                if (t * 16000.0f < 12000.0f && (float)func_00131760() < ((PieceGame *)D_00314F08)->chance)
+                    func_000C44A0(0, 0, i);
+            }
+        }
+    }
 }
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
