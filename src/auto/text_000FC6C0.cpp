@@ -185,7 +185,7 @@ struct LinkHolder { char unk0[0x2c]; LinkNode *node; };
 static inline void unlinkNode(LinkNode *node)
 {
   void func_00110420(int, LinkNode *);
-  func_00110420(*node->parent, node);
+  func_00110420(**(int * volatile *)&node->parent, node);
 }
 
 unsigned char func_000FCE40(void)
