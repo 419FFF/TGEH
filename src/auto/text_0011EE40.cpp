@@ -8,6 +8,15 @@ struct Color0011EE40 { int c[4]; };
 inline float Fraction0011EE40(float x, float start, float end) { return (x - start) / (end - start); }
 inline float Quadratic0011EE40(const float *k, float x) { return (k[0] * x + k[1]) * x + k[2]; }
 struct Vertex0011EE40 { float pos[3]; unsigned char b, g, r, a; Color0011EE40 uv; float width, height; };
+struct Mesh0011EE40 { char unk0[0x148]; unsigned int count; char *vertices; int stride; };
+struct Matrix0011EE40 { float m[3][4]; V3f pos; float w; };
+struct Emitter0011EE40 {
+    char unk0[4]; char *owner; char unk8[0x44]; char mode; char unk4d[7]; char paused; char unk55[3];
+    float emitTime; float lastTime; float rate[3]; float offset[3]; float velBase[3]; float velRange[3];
+    float speedBase; float speedRange; float lifeBase; float lifeRange;
+    float red[3]; float green[3]; float blue[3]; float alpha[3]; float size[3];
+    Color0011EE40 uv; Particle0011EE40 *particles;
+};
 
 int _func_0011EE40(int param_1, int param_2, int param_3)
 {
