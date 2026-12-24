@@ -191,8 +191,8 @@ void func_00022D70(int a, int *p)
         p[0xba] = 0;
     case 11: {
         float move[3];
-        float from[3];
-        float to[3];
+        float from[4];
+        float to[4];
         struct { int unk0; int found; char unk8[0x44]; float y; char unk50[0x30]; } hit;
         struct { char unk0[0x96c]; int count; } list;
         *(float *)&p[0xba] = *(float *)&p[0xba] - _D_001E461C * D_001D341C;
@@ -210,11 +210,11 @@ void func_00022D70(int a, int *p)
         to[0] = from[0];
         to[1] = from[1];
         to[2] = from[2];
-        from[1] += D_001D3418;
+        from[1] += 500.0f;
         to[1] -= *(float *)(a + 0xf8);
         if ((char)_func_00069E60(from, to, &list, &hit, 0) && hit.found) {
-            p[0] = 12;
             m1[13] = hit.y;
+            p[0] = 12;
             _func_000A1D10(p[0xae], 1, 8, &_D_0000FFFF, 0x41c00000, 0x3e4ccccd);
             _func_001105E0(*(int *)(a + 0x2c), m1, 0);
             _func_00110000(*(int *)(a + 0x2c));
