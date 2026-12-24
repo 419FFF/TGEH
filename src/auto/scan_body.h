@@ -40,15 +40,26 @@
     bool _func_00069250(float *, Vec6B690 &, unsigned int, Tri6B690 *);
     void _func_000691E0(float *, Vec6B690 &, List6B690 *);
 
-#if K & 512
-#define box size
+#if K & 4096
+#define VEC4 Point6B690
+#define DIM4
+#define VEC2 Point6B690Flat
+#define DIM2
+#define E0(v) (v).x
+#define E1(v) (v).y
+#define E2(v) (v).z
+#define P(v) (&(v).x)
+#else
+#define VEC4 float
+#define DIM4 [4]
+#define VEC2 float
+#define DIM2 [2]
+#define E0(v) (v)[0]
+#define E1(v) (v)[1]
+#define E2(v) (v)[2]
+#define P(v) (v)
 #endif
-#if K & 1024
-#define box extent
-#endif
-#if K & 2048
-#define tB side
-#endif
+    struct Point6B690Flat { float x, y; };
     int arrB[500];
     int arrA[500];
     Edge6B690 edges[60];
