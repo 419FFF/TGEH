@@ -274,6 +274,10 @@
           func_000F9C00(D_00308158, D_001DBA9C);
         } else if (i == 10) {
 #else
+#if K & 16777216
+          int d4, d5;
+          char on;
+#endif
           func_000DEC50(1, 1, 4, 10);
           func_000DEC50(2, 5, 2, 11);
           func_000DEC50(3, 6, 9, 0);
