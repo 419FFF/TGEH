@@ -6,7 +6,7 @@ struct V3f { int x, y, z; };
 struct Particle0011EE40 { char active; float birth; float life; float vel[3]; };
 struct Color0011EE40 { int c[4]; };
 inline float Fraction0011EE40(float x, float start, float end) { return (x - start) / (end - start); }
-struct ColorF0011EE40 { float r, g, b, a; };
+inline float Quadratic0011EE40(const float *k, float x) { return (k[0] * x + k[1]) * x + k[2]; }
 struct Vertex0011EE40 { float pos[3]; unsigned char b, g, r, a; Color0011EE40 uv; float width, height; };
 
 int _func_0011EE40(int param_1, int param_2, int param_3)
