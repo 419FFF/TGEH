@@ -217,18 +217,12 @@ static __forceinline void func_0001BFD0_update(char *o)
       }
       else
       {
-        func_0004F290(o);
-        p = *(float **)(s + 0x4c);
-        anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
-        *(int *)(s + 0x9c) = 0x33;
+        func_0001BFD0_state(o, s, 0x33);
       }
     }
     else
     {
-      __declspec(align(16)) float m[16];
-      func_00110060(*(int *)(o + 0x2c), m);
-      m[13] += *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
-      func_001105E0(*(int *)(o + 0x2c), m, 1);
+      func_0001BFD0_slide(o, s, 1);
     }
     break;
   case 5:
