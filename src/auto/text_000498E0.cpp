@@ -449,11 +449,19 @@ static __declspec(noinline) float func_0004A210(Patrol *s, float *out)
     return func_0012E7B0(out, (void *)(obj + 0x68));
 }
 
+static __forceinline float patrol_nearest(Patrol *s, float *out)
+{
+    float func_00049E40(float *, float *);
+    func_0004A210(s, out);
+    return func_00049E40(s->start, out);
+}
+
 /* Starts a jump or a walk towards the player; false when the player is in reach already. */
+extern float D_001D27B0;
 static __declspec(noinline) bool func_0004A2A0(int actor, Patrol *s)
 {
     bool func_00011D20(int);
-    float pos[3];
+    float func_00049E40(float *, float *);
     int *player = *(int **)(g_player + 0x110);
     if (func_00011D20(g_player))
         return false;
@@ -466,13 +474,15 @@ static __declspec(noinline) bool func_0004A2A0(int actor, Patrol *s)
         s->unk9C = 40.0f;
         return true;
     }
-    func_0004A210(s, pos);
-    float d = func_00049E40(s->start, pos);
+    float pos[3];
+    float *p;
+    func_0004A210(s, p = pos);
+    float d = func_00049E40(s->start, p);
     if (d < s->t) {
         d = s->t - d;
         if (d >= *(float *)(actor + 0x30) / s->length) {
             s->curSpeed = s->length * (d / s->backRate) * 1.5f;
-            if (s->curSpeed > 1.0f)
+            if (s->curSpeed > D_001D27B0)
                 s->curSpeed = 1.0f;
             s->curSpeed = *s->speed * s->curSpeed;
             func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
@@ -483,7 +493,7 @@ static __declspec(noinline) bool func_0004A2A0(int actor, Patrol *s)
         d = d - s->t;
         if (d >= *(float *)(actor + 0x30) / s->length) {
             s->curSpeed = s->length * (d / s->forwardRate) * 1.5f;
-            if (s->curSpeed > 1.0f)
+            if (s->curSpeed > D_001D27B0)
                 s->curSpeed = 1.0f;
             s->curSpeed = *s->speed * s->curSpeed;
             func_000A1D10(s->animForward, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
