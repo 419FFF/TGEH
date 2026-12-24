@@ -53,7 +53,7 @@
         D_00324914 = 0;
         D_00324964 = 0;
 #if K & 4096
-        for (int i = 0; i < 3U; i++) {
+        for (ITYPE i = ISTART; i < 3; i++) {
 #elif K & 8192
         i = 0;
         D_00324914 = 0;
