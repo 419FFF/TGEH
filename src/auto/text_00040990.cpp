@@ -244,7 +244,7 @@ void _func_00040990(WalkObject *object, WalkState *self)
             int index;
             switch (self->gait) {
             case 1:
-                clip = PROPERTY(self->carrying ? D_001D4CCC : D_001D4CB4);
+                clip = self->carrying ? PROPERTY(D_001D4CCC) : PROPERTY(D_001D4CB4);
                 D_00307CF8 = 0;
                 break;
             case 2:
