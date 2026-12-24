@@ -14,7 +14,7 @@ static __forceinline void cross_00131060(float *out, const float *a, const float
 }
 static __forceinline float dot_00131060(const float *a, const float *b)
 {
-  return a[0] * b[0] + b[1] * a[1] + a[2] * b[2];
+  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 static __forceinline void crossV_00131060(V3_00131060 &out, const V3_00131060 &a, const V3_00131060 &b)
 {
@@ -86,7 +86,8 @@ void func_00131060(float *p1, float *p2, float *out)
 {
     int func_00130DD0(float *, float *, float *, float);
     float ang, dot;
-    float d[3], c[3];
+    V3_00131060 d;
+    float c[3];
     V3_00131060 b;
     float a[3];
     setV_00131060(b, *(V3_00131060 *)p2);
@@ -105,8 +106,8 @@ void func_00131060(float *p1, float *p2, float *out)
         return;
     }
     ang = func_00131260(dot);
-    func_00130DD0(d, &b.x, c, ang);
-    if (dot_00131060(a, d) < 0.9995f)
+    func_00130DD0(&d.x, &b.x, c, ang);
+    if (dotV_00131060(*(V3_00131060 *)a, d) < 0.9995f)
         ang = -ang;
     out[0] = c[0]; out[1] = c[1]; out[2] = c[2]; out[3] = ang;
 }
