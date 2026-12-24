@@ -182,10 +182,10 @@ static inline void unlinkObject(int obj)
 
 struct LinkNode { char unk0[0x2c]; int *parent; };
 struct LinkHolder { char unk0[0x2c]; LinkNode *node; };
-static inline void unlinkNode(LinkNode *node)
+static inline void unlinkNode(int obj)
 {
-  void func_00110420(int, LinkNode *);
-  func_00110420(**(int * volatile *)&node->parent, node);
+  void func_00110420(int, int);
+  func_00110420(**(int * volatile *)(obj + 0x2c), obj);
 }
 
 unsigned char func_000FCE40(void)
