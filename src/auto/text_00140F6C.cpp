@@ -26,10 +26,20 @@ void _func_00140F6C(void)
 
 void _func_00140FAA(void)
 {
+  int new_var3;
   volatile unsigned char frame[720];
-  if (_D_002E9688 == 0) return;
+  unsigned char new_var;
+  unsigned char new_var2;
+  new_var = (unsigned char) ((frame[(new_var = 632) ^ 0] | 1) & 0xfd);
+  new_var3 = _D_002E9688;
+  if (new_var3 == 0)
+  {
+ do { } while (0);
+    return;
+  }
   _func_001411EC();
-  frame[632] = (unsigned char)((frame[632] | 1) & 0xfd);
+  new_var2 = new_var;
+  frame[new_var] = new_var2;
   _func_00141036();
 }
 
@@ -286,7 +296,7 @@ struct OutStream { char *ptr; int cnt; char *base; int flag; };
 
 static __declspec(noinline) void _func_0014178E(unsigned short ch, OutStream *stream, int *written)
 {
-    extern unsigned short __cdecl _func_00145C92(int, OutStream *);
+    extern unsigned short __cdecl _func_00145C92(unsigned short, OutStream *);
     if ((!(stream->flag & 0x40) || stream->base != 0) &&
         _func_00145C92(ch, stream) == 0xffff)
         *written = -1;
