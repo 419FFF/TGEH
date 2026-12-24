@@ -451,6 +451,17 @@ struct WalkState {
 struct WalkInput { float value; int unk04[3]; short pressed; char pad12[6]; };
 struct WalkPad { char pad00[0xc]; unsigned int count; WalkInput *inputs; };
 
+/* Takes a life unless lives are infinite; false when none are left. */
+static __forceinline bool walk_lose_life(void)
+{
+    extern char D_00311512;
+    extern unsigned char D_0031151C;
+    void func_000A4010(int);
+    if (D_00311512 & 2)
+        return true;
+    func_000A4010(D_0031151C - 1);
+    return D_0031151C != 0;
+}
 static __forceinline void walk_zero(WalkVec *v) { v->x = 0; v->y = 0; v->z = 0; }
 static __forceinline void walk_copy(WalkVec *to, const WalkVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 
