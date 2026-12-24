@@ -154,92 +154,81 @@ void _func_000455A0(int param_1)
 
 void func_00045790(int param_1)
 {
-  int func_00110060(...);
-  int func_00110420(...);
-  int func_00110480(...);
-  int func_001105E0(...);
-  int func_00110000(...);
-  int func_00131310(...);
-  int sound_play(...);
-  int vec3_sub(...);
-  int func_0012ECA0(...);
-  int vec3_add_to(...);
-  extern float D_001E461C, D_001D27B0;
-  int *s;
-  int *p;
+  struct Vec { int x, y, z; };
+  struct S { int *path; float speed; float delay; int state; float wait; float waitEnd; char paused; int anim;
+             float time; float length; int startSound[2]; int endSound[2]; };
+  void func_00110060(int, float *);
+  void func_00110420(int, int);
+  void func_00110480(int, int, int);
+  void func_001105E0(int, float *, int);
+  void func_00110000(int);
+  int func_00131310(void);
+  void func_00103990(int, int);
+  void func_0012E6D0(Vec *, int, int);
+  void func_0012ECA0(Vec *, float);
+  void func_0012E590(Vec *, int);
+  extern float D_001E461C;
+  S *s;
   int h;
   unsigned int u;
   float t;
-  long double ld;
-  int v[3];
+  Vec v;
   __declspec(align(16)) float m[16];
 
-  s = *(int **)(param_1 + 0x110);
+  s = *(S **)(param_1 + 0x110);
   func_00110060(*(int *)(param_1 + 0x2c), m);
-  switch (s[3]) {
+  switch (s->state) {
   case 0:
     h = **(int **)(*(int *)(param_1 + 0x2c) + 0x2c);
     if (h != 0) {
       func_00110420(h, *(int *)(param_1 + 0x2c));
     }
-    func_00110480(s[7], *(int *)(param_1 + 0x2c), 8);
-    p = *(int **)(*s + 4);
-    *(int *)&m[12] = p[0];
-    *(int *)&m[13] = p[1];
-    *(int *)&m[14] = p[2];
+    func_00110480(s->anim, *(int *)(param_1 + 0x2c), 8);
+    *(Vec *)&m[12] = *(Vec *)s->path[1];
     func_001105E0(*(int *)(param_1 + 0x2c), m, 0);
     func_00110000(*(int *)(param_1 + 0x2c));
-    s[3] = 1;
-    s[8] = 0;
-    if (s[10] != 0) {
+    s->state = 1;
+    s->time = 0;
+    if (s->startSound[0] != 0) {
       u = func_00131310() & 1;
-      h = s[u + 10];
-      while (h == 0) {
+      while (s->startSound[u] == 0) {
         u = (u - 1) & 1;
-        h = s[u + 10];
       }
-      sound_play(s[u + 10], 0);
+      func_00103990(s->startSound[u], 0);
       return;
     }
     break;
   case 1:
-    ld = ((float *)s)[8] + ((float *)s)[1] * (long double)D_001E461C;
-    ((float *)s)[8] = ld;
-    ld = ld / ((float *)s)[9];
-    t = ld;
-    if (ld > D_001D27B0) {
-      *(int *)&t = 0x3f800000;
-      s[3] = 2;
+    s->time += D_001E461C * s->speed;
+    t = s->time / s->length;
+    if (t > 1.0f) {
+      t = 1.0f;
+      s->state = 2;
     }
-    vec3_sub(v, *(int *)(*s + 4) + 0x10, *(int *)(*s + 4));
-    func_0012ECA0(v, *(int *)&t);
-    vec3_add_to(v, *(int *)(*s + 4));
-    *(int *)&m[12] = v[0];
-    *(int *)&m[13] = v[1];
-    *(int *)&m[14] = v[2];
+    func_0012E6D0(&v, s->path[1] + 0x10, s->path[1]);
+    func_0012ECA0(&v, t);
+    func_0012E590(&v, s->path[1]);
+    *(Vec *)&m[12] = v;
     func_001105E0(*(int *)(param_1 + 0x2c), m, 1);
     return;
   case 2:
-    s[4] = 0;
-    s[5] = s[2];
-    s[3] = 3;
-    if (s[12] != 0) {
+    s->wait = 0;
+    s->waitEnd = s->delay;
+    s->state = 3;
+    if (s->endSound[0] != 0) {
       u = func_00131310() & 1;
-      h = s[u + 12];
-      while (h == 0) {
+      while (s->endSound[u] == 0) {
         u = (u - 1) & 1;
-        h = s[u + 12];
       }
-      sound_play(s[u + 12], 0);
+      func_00103990(s->endSound[u], 0);
       return;
     }
     break;
   case 3:
-    if (s[2] != 0xbf800000 && (char)s[6] == 0) {
-      ld = (long double)D_001E461C + ((float *)s)[4];
-      ((float *)s)[4] = ld;
-      if (ld > ((float *)s)[5]) {
-        s[3] = 0;
+    if (*(int *)&s->delay != 0xbf800000 && !s->paused) {
+      s->wait += D_001E461C;
+      if (s->wait > s->waitEnd) {
+        s->state = 0;
       }
     }
   }
