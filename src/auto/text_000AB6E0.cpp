@@ -185,7 +185,9 @@ void func_000ABC40(void)
 char __cdecl _func_000ABE30(int param_1)
 {
   extern signed char _D_003137D0;
-  extern float _D_00307DB4, _D_001D27B0, _D_00313498;
+  extern float _D_00307DB4;
+  extern float _D_001D27B0;
+  extern float _D_00313498;
   extern unsigned char _D_003137C4[];
   extern char _D_003135C0[];
   extern int **_D_003135A0[];
@@ -194,25 +196,28 @@ char __cdecl _func_000ABE30(int param_1)
   float values[4];
   unsigned int i;
   unsigned char *out;
-  char *buffer;
-  if (_D_003137D0 != -1) return 0;
+  if (_D_003137D0 != (-1))
+  {
+    return 0;
+  }
   _D_00313498 = _D_00307DB4 + _D_001D27B0;
-  _D_003137D0 = (signed char)param_1;
-  out = _D_003137C4;
-  buffer = _D_003135C0;
-  i = 0;
-  do {
-    _func_00110060(*_D_003135A0[i], buffer);
-    _func_0012F730(values, *_D_003135A0[i], buffer);
-    if (values[_D_003137D0] > ((float *)((char *)*_D_003135A0[i] + 0xc0))[_D_003137D0]) {
-      if (param_1 != 2) *out = (unsigned char)i;
-    } else if (param_1 != 0 && param_1 != 1) {
-      *out = (unsigned char)i;
+  _D_003137D0 = (signed char) param_1;
+  for (i = 0, out = _D_003137C4; i < 8; i++)
+  {
+    _func_00110060(*_D_003135A0[i], _D_003135C0 + i * 0x40);
+    _func_0012F730(values, *_D_003135A0[i], _D_003135C0 + i * 0x40);
+    if (values[_D_003137D0] > ((float *) (((char *) (*_D_003135A0[i])) + 0xc0))[_D_003137D0])
+    {
+      if (param_1 != 2)
+      {
+        *out++ = (unsigned char) i;
+      }
     }
-    i++;
-    out++;
-    buffer += 0x40;
-  } while (out < _D_003137C4 + 8);
+    else if ((param_1 != 0) && (param_1 != 1))
+    {
+      *out++ = (unsigned char) i;
+    }
+  }
   return 1;
 }
 
