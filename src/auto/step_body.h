@@ -193,7 +193,6 @@
     func_0006C850(param_3, &p);
     if (p.hit) param_3[0x10] |= 0x20;
   }
-tail:
   param_3[0x10] |= 0x40;
   if (param_3[0x10] & 0x20) {
     param_2[0] = saved[0]; param_2[1] = saved[1]; param_2[2] = saved[2]; param_2[3] = saved[3];
