@@ -204,8 +204,12 @@
       if (param_3[0x10] & 1) STEP_EXIT;
     }
   } else {
+#ifdef LAST_DECL
+    LAST_DECL
+#else
     Params p;
     memset(&p, 0, sizeof(p));
+#endif
     LAST_FILL
     func_0006C850(param_3, &p);
     if (p.hit) param_3[0x10] |= 0x20;
