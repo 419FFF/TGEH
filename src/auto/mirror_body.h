@@ -52,18 +52,7 @@
         mode = 0;
         D_00324914 = 0;
         D_00324964 = 0;
-#if K & 4096
-        for (ITYPE i = ISTART; i < 3; i++) {
-#elif K & 8192
-        i = 0;
-        do {
-#elif K & 16384
         for (unsigned int i = 0; i < 3; i++) {
-#elif K & 4
-        for (unsigned int i = 0; i < 3; i++) {
-#else
-        for (i = 0; i < 3; i++) {
-#endif
             char *name = D_003248E8[i]->name;
             int n = func_0013E9DB(name + strlen(name) - 2);
             D_00324958[i] = ((Obj_000F63F0 **)&D_0032492C)[n]->node;
