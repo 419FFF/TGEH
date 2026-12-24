@@ -264,11 +264,14 @@ void _func_0001BFD0(char *o)
     switch (*(int *)(s + 0x9c))
     {
     case 0x36:
-      func_001100A0(*(int *)(g_player + 0x2c), &world);
-      v[0] = *(float *)(g_player + 0xe8);
-      v[1] = *(float *)(g_player + 0xec);
-      v[2] = *(float *)(g_player + 0xf0);
-      func_0012F7A0(v, world);
+      {
+        float *world;
+        func_001100A0(*(int *)(g_player + 0x2c), &world);
+        v[0] = *(float *)(g_player + 0xe8);
+        v[1] = *(float *)(g_player + 0xec);
+        v[2] = *(float *)(g_player + 0xf0);
+        func_0012F7A0(v, world);
+      }
       r = func_0004F910(o, s + 4, *(int *)(s + 0x6c));
       if (r > 0)
       {
