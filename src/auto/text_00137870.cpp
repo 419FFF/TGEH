@@ -13,8 +13,6 @@ extern "C" void __wbinvd(void);
 #pragma intrinsic(__wbinvd)
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
-#pragma optimize("g", off)
-#pragma optimize("y", on)
 
 unsigned int func_00137870(float r, float g, float b, float a)
 {
