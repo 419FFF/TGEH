@@ -148,7 +148,6 @@ void func_000A2EE0(int **param_1) { int func_0011B990(...); (*(short*)((char*)*p
 
 void func_000A2F00(void *p,float x,int y) { *(float*)((char*)p+8)=x; *(int*)((char*)p+12)=y; }
 
-struct Quad_000A2F20 { int unk0; int tex; float x, y, w, h, ax, ay, bx, by; };
 void func_000A2F20(float *p)
 {
     void func_00133F30(int *);
@@ -165,7 +164,7 @@ void func_000A2F20(float *p)
     a[0] = p[6];
     a[1] = p[7];
     x0 = p[2] - p[4] * 0.5f;
-    left = p[6] * p[4] + x0;
+    left = x0 + p[6] * p[4];
     state[6] = 3;
     state[10] = 4;
     state[11] = 5;
@@ -174,10 +173,10 @@ void func_000A2F20(float *p)
     state[17] = 0;
     state[19] = 0;
     b[0] = p[8];
-    right = p[8] * p[4] + x0;
+    right = x0 + p[8] * p[4];
     y0 = p[3] - p[5] * 0.5f;
-    top = p[5] * p[7] + y0;
-    bottom = p[9] * p[5] + y0;
+    top = y0 + p[7] * p[5];
+    bottom = y0 + p[9] * p[5];
     b[1] = p[9];
     func_00133F30(state);
     func_001383B0();
