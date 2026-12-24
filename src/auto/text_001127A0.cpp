@@ -126,141 +126,74 @@ bool func_001127A0(float* inverse, float* extents, float* pose)
     return true;
 }
 
-undefined2 func_00112BF0(float *param_1, float *param_2, float *param_3, float *param_4)
+char func_00112BF0(float *a, float *b, float *h, float *out)
 {
-  int vec3_sub(...);
-  extern undefined4 D_001D27B0;
-  float fVar1;
-  int iVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float *pfVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  float *pfVar10;
-  int iVar11;
-  int iVar12;
-  int iVar13;
-  int iVar14;
-  float afStack_18 [6];
-  
-  pfVar6 = param_1;
-  fVar1 = -*param_3;
-  if (((((fVar1 < *param_1) && (*param_1 < *param_3)) && (-param_3[1] < param_1[1])) &&
-      ((param_1[1] < param_3[1] && (-param_3[2] < param_1[2])))) && (param_1[2] < param_3[2])) {
-    if (param_4 != (float *)0x0) {
-      *param_4 = *param_1;
-      param_4[1] = param_1[1];
-      param_4[2] = param_1[2];
-    }
-    return 1;
-  }
-  if ((fVar1 <= *param_1) || (fVar1 <= *param_2)) {
-    if ((param_1[1] < -param_3[1]) && (param_2[1] < -param_3[1])) {
-      return 0;
-    }
-    if (((((-param_3[2] <= param_1[2]) || (-param_3[2] <= param_2[2])) &&
-         ((*param_1 <= *param_3 || (*param_2 <= *param_3)))) &&
-        ((param_1[1] <= param_3[1] || (param_2[1] <= param_3[1])))) &&
-       ((param_1[2] <= param_3[2] || (param_2[2] <= param_3[2])))) {
-      vec3_sub(afStack_18 + 3,param_2,param_1);
-      fVar1 = 1.0;
-      iVar2 = -(int)param_1;
-      iVar7 = (int)afStack_18 + (0xc - (int)param_1);
-      iVar8 = 8 - (int)param_1;
-      iVar11 = 4 - (int)param_1;
-      iVar13 = (int)param_3 - (int)param_1;
-      iVar9 = (int)param_4 - (int)param_1;
-      param_1 = (float *)0x2;
-      pfVar10 = pfVar6;
-      do {
-        fVar3 = -*(float *)(iVar13 + (int)pfVar10);
-        if (fVar3 <= *pfVar10) {
-          if ((*(float *)(iVar13 + (int)pfVar10) < *pfVar10) &&
-             (fVar3 = (*(float *)(iVar13 + (int)pfVar10) - *pfVar10) /
-                      *(float *)(iVar7 + (int)pfVar10), fVar3 < fVar1)) {
-            iVar14 = iVar11;
-            if (2 < (int)param_1 + -1) {
-              iVar14 = iVar2 + -8;
-            }
-            iVar14 = iVar14 + (int)pfVar10;
-            iVar12 = iVar8;
-            if (2 < (int)param_1) {
-              iVar12 = iVar2 + -4;
-            }
-            iVar12 = iVar12 + (int)pfVar10;
-            fVar5 = fVar3 * *(float *)((int)afStack_18 + iVar14 + 0xc) +
-                    *(float *)(iVar14 + (int)pfVar6);
-            *(float *)((int)afStack_18 + iVar14) = fVar5;
-            if ((-*(float *)(iVar14 + (int)param_3) <= fVar5) &&
-               (fVar5 < *(float *)(iVar14 + (int)param_3) !=
-                (fVar5 == *(float *)(iVar14 + (int)param_3)))) {
-              fVar5 = fVar3 * *(float *)((int)afStack_18 + iVar12 + 0xc) +
-                      *(float *)(iVar12 + (int)pfVar6);
-              *(float *)((int)afStack_18 + iVar12) = fVar5;
-              if ((-*(float *)(iVar12 + (int)param_3) <= fVar5) &&
-                 (fVar5 < *(float *)(iVar12 + (int)param_3) !=
-                  (fVar5 == *(float *)(iVar12 + (int)param_3)))) {
-                if (param_4 == (float *)0x0) {
-                  return 1;
-                }
-                *(undefined4 *)((int)pfVar10 + iVar9) = *(undefined4 *)(iVar13 + (int)pfVar10);
-                *(undefined4 *)(iVar14 + (int)param_4) = *(undefined4 *)((int)afStack_18 + iVar14);
-                *(undefined4 *)(iVar12 + (int)param_4) = *(undefined4 *)((int)afStack_18 + iVar12);
-                fVar1 = fVar3;
-              }
-            }
-          }
+    void func_0012E6D0(float *, float *, float *);
+    float d[3];
+    float p[3];
+    float tmin = 1.0f;
+    int i, j, k;
+
+    if (a[0] > -h[0] && a[0] < h[0] && -h[1] < a[1] && a[1] < h[1] && -h[2] < a[2] && a[2] < h[2]) {
+        if (out) {
+            out[0] = a[0];
+            out[1] = a[1];
+            out[2] = a[2];
         }
-        else {
-          fVar5 = (fVar3 - *pfVar10) / *(float *)(iVar7 + (int)pfVar10);
-          if (fVar5 < fVar1) {
-            iVar14 = iVar11;
-            if (2 < (int)param_1 + -1) {
-              iVar14 = iVar2 + -8;
-            }
-            iVar14 = iVar14 + (int)pfVar10;
-            iVar12 = iVar8;
-            if (2 < (int)param_1) {
-              iVar12 = iVar2 + -4;
-            }
-            iVar12 = iVar12 + (int)pfVar10;
-            fVar4 = fVar5 * *(float *)((int)afStack_18 + iVar14 + 0xc) +
-                    *(float *)(iVar14 + (int)pfVar6);
-            *(float *)((int)afStack_18 + iVar14) = fVar4;
-            if ((-*(float *)(iVar14 + (int)param_3) <= fVar4) &&
-               (fVar4 < *(float *)(iVar14 + (int)param_3) !=
-                (fVar4 == *(float *)(iVar14 + (int)param_3)))) {
-              fVar4 = fVar5 * *(float *)((int)afStack_18 + iVar12 + 0xc) +
-                      *(float *)(iVar12 + (int)pfVar6);
-              *(float *)((int)afStack_18 + iVar12) = fVar4;
-              if ((-*(float *)(iVar12 + (int)param_3) <= fVar4) &&
-                 (fVar4 < *(float *)(iVar12 + (int)param_3) !=
-                  (fVar4 == *(float *)(iVar12 + (int)param_3)))) {
-                if (param_4 == (float *)0x0) {
-                  return 1;
-                }
-                *(float *)(iVar9 + (int)pfVar10) = fVar3;
-                *(undefined4 *)(iVar14 + (int)param_4) = *(undefined4 *)((int)afStack_18 + iVar14);
-                *(undefined4 *)(iVar12 + (int)param_4) = *(undefined4 *)((int)afStack_18 + iVar12);
-                fVar1 = fVar5;
-              }
-            }
-          }
-        }
-        iVar14 = (int)param_1 + -1;
-        pfVar10 = pfVar10 + 1;
-        param_1 = (float *)((int)param_1 + 1);
-      } while (iVar14 < 3);
-      if (fVar1 < D_001D27B0) {
         return 1;
-      }
-      return 0;
     }
-  }
-  return 0;
+    if (a[0] < -h[0] && b[0] < -h[0]) return 0;
+    if (-h[1] > a[1] && -h[1] > b[1]) return 0;
+    if (-h[2] > a[2] && -h[2] > b[2]) return 0;
+    if (a[0] > h[0] && b[0] > h[0]) return 0;
+    if (a[1] > h[1] && b[1] > h[1]) return 0;
+    if (a[2] > h[2] && b[2] > h[2]) return 0;
+
+    func_0012E6D0(d, b, a);
+    for (i = 0; i < 3; i++) {
+        float neg = -h[i];
+        float t;
+        if (a[i] < neg) {
+            t = (neg - a[i]) / d[i];
+            if (t < tmin) {
+                j = i + 1;
+                if (j > 2) j -= 3;
+                k = i + 2;
+                if (k > 2) k -= 3;
+                p[j] = t * d[j] + a[j];
+                if (p[j] >= -h[j] && p[j] <= h[j]) {
+                    p[k] = t * d[k] + a[k];
+                    if (p[k] >= -h[k] && p[k] <= h[k]) {
+                        if (!out) return 1;
+                        tmin = t;
+                        out[i] = neg;
+                        out[j] = p[j];
+                        out[k] = p[k];
+                    }
+                }
+            }
+        } else if (a[i] > h[i]) {
+            t = (h[i] - a[i]) / d[i];
+            if (t < tmin) {
+                j = i + 1;
+                if (j > 2) j -= 3;
+                k = i + 2;
+                if (k > 2) k -= 3;
+                p[j] = t * d[j] + a[j];
+                if (p[j] >= -h[j] && p[j] <= h[j]) {
+                    p[k] = t * d[k] + a[k];
+                    if (p[k] >= -h[k] && p[k] <= h[k]) {
+                        if (!out) return 1;
+                        tmin = t;
+                        out[i] = h[i];
+                        out[j] = p[j];
+                        out[k] = p[k];
+                    }
+                }
+            }
+        }
+    }
+    return tmin < 1.0f;
 }
 
 void _func_00112FA0(unsigned int *p, float x)
