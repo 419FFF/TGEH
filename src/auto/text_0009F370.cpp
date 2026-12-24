@@ -268,6 +268,13 @@ void func_00137A20(void);
 void func_00137A70(Color4 *);
 void func_00137A90(float, float);
 void func_00137AB0(void);
+
+/* one vertex of the beam: position, colour, texture coordinates */
+#define BEAM_VERTEX(pos, col, u, v) \
+    func_00137A20(); \
+    *(int *)&D_00332738.x = *(int *)&(pos).x; D_0033273C = *(int *)&(pos).y; D_00332740 = *(int *)&(pos).z; \
+    func_00137A70(&(col)); \
+    func_00137A90(u, v);
 void func_0009F9C0(void);
 
 void func_0009FB60(void)
