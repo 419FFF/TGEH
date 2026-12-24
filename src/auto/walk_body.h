@@ -294,7 +294,7 @@
         }
         if (query.flags & 2) {
             {
-                WalkVec start, end;
+                WalkVec end, start;
                 COPY(start, object->size);
                 WalkVec *box = &((WalkNode *)func_0009CC90(object, D_001D2B50))->size;
                 COPY(end, *box);
