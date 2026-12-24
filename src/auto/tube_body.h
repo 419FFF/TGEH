@@ -42,6 +42,19 @@
 #define Q2 q[2]
 #define Q3 q[3]
 #endif
+#if T & 512
+#define LOOP_DECLS \
+    float s0, c0, s1, c1; float s[2]; float c[2]; float a0, a1; float ang[2]; \
+    float p[2][3]; float p0[3]; float p1[3]; \
+    float u0, u1; float u[2]; \
+    float q[4][3]; float q0[3]; float q1[3]; float q2[3]; float q3[3];
+#elif T & 1024
+#define LOOP_DECLS \
+    float u[2]; float u0, u1; float ang[2]; float a0, a1; \
+    float q3[3]; float q2[3]; float q1[3]; float q0[3]; float q[4][3]; \
+    float p1[3]; float p0[3]; float p[2][3]; \
+    float c1, s1, c0, s0; float c[2]; float s[2];
+#else
 #define LOOP_DECLS \
     float p[2][3]; float p0[3]; float p1[3]; \
     float q[4][3]; float q0[3]; float q1[3]; float q2[3]; float q3[3]; \
