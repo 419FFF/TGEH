@@ -2,6 +2,12 @@
 #include "common.h"
 #include "ghidra.h"
 
+struct SoundItem { int unk0; short unk4; short unk6; int unk8; int unkC; int unk10; int unk14; };
+struct SoundEntry { char unk0[0xc]; short type; unsigned short count; SoundItem *items; };
+struct SoundModel { char unk0[0x2c]; unsigned int entryCount; SoundEntry *entries; };
+struct SoundState { char unk0[0xc]; short state; unsigned short count; };
+struct SoundObj { char unk0[0xc]; char *name; char unk10[2]; char type; char unk13[9]; SoundModel *model; SoundState *state; };
+
 extern unsigned char D_00308150,D_00308151,D_00308152; extern void func_0006FD40(void); void func_0009B5C0(void){ D_00308150=0; D_00308151=0; D_00308152=0; func_0006FD40(); }
 
 void func_0009BDB0(int param_1, float *param_2, float *param_3, undefined4 param_4)
