@@ -33,6 +33,8 @@ static inline unsigned int pack_color_001360A0(float *color) {
  return c;
 }
 
+#pragma optimize("p", off)
+#pragma optimize("a", on)
 void func_001360A0(float *color, int *surface)
 {
   extern int D_00332454, D_003326A8, D_0033232C, D_0033228C, D_003291CC, D_003291D0;
@@ -63,10 +65,13 @@ void func_001360A0(float *color, int *surface)
   }
   if (color) {
     if (surface) {
-      if (surface[4])
-        func_0014E4A0(0, 0, 0xf1, C::Pack(color), 1.0f, 0);
-      else
-        func_0014E4A0(0, 0, 0xf0, C::Pack(color), 1.0f, 0);
+      if (surface[4]) {
+        unsigned int c = C::Pack(color);
+        func_0014E4A0(0, 0, 0xf1, c, 1.0f, 0);
+      } else {
+        unsigned int c = C::Pack(color);
+        func_0014E4A0(0, 0, 0xf0, c, 1.0f, 0);
+      }
     } else {
       VP viewport;
       viewport.x = 0;
@@ -76,7 +81,8 @@ void func_001360A0(float *color, int *surface)
       viewport.minz = 0.0f;
       viewport.maxz = 1.0f;
       func_0014B4E0(&viewport);
-      func_0014E4A0(0, 0, 0xf3, C::Pack(color), 1.0f, 0);
+      unsigned int c = C::Pack(color);
+      func_0014E4A0(0, 0, 0xf3, c, 1.0f, 0);
       func_0014B4E0(&D_00332434);
     }
   } else if (!surface)
@@ -84,5 +90,4 @@ void func_001360A0(float *color, int *surface)
   D_00332711 = 1;
   D_00332714 = func_0010BA93();
 }
-
-#pragma optimize("p", off)
+#pragma optimize("", on)
