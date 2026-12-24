@@ -20,11 +20,13 @@ void func_000C32F0(void) {
     int func_0012F610(void *, void *);
     int func_000C2F80(void *, void *);
     int func_00137AB0(void);
-    __declspec(align(16)) C2FVec high[25];
-    __declspec(align(16)) C2FVec low[25];
+    __declspec(align(16)) float highs[100];
+    __declspec(align(16)) float lows[100];
     float matrix[16];
     unsigned desc[21];
     __declspec(align(16)) float mat[4][4];
+    C2FVec *high = (C2FVec *)highs;
+    C2FVec *low = (C2FVec *)lows;
     int pass, i;
 
     if (!D_00316178) {
