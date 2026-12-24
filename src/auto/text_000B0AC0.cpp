@@ -98,35 +98,40 @@ struct SaveSlot {
 };
 
 void func_000B0AC0(int *sum) {
- extern int D_00313B90; extern int D_00313BAC;
- int base, group, f, n, i;
- if (!sum) sum=&D_00313B90;
- *sum=0;
- for(base=0;base<0x3144;base+=0x106c) {
-  for(i=0;i<32;i++) { *sum = *(signed char*)(D_00313BAC+base+i)+*sum; if(!*(signed char*)(D_00313BAC+base+i)) break; }
-  f=base+0x24; group=base; n=6; do {
-   *sum += *(unsigned char*)(D_00313BAC+group+0x20);
-   { int p=f; for(i=100;i;i--,p+=4) { volatile __int64 v=(__int64)*(float*)(D_00313BAC+p); *sum += v; } }
-   for(i=0;i<64;i++) *sum += *(unsigned char*)(D_00313BAC+group+0x27c+i);
-   *sum += *(unsigned short*)(D_00313BAC+group+0x2bc);
-   *sum += *(unsigned short*)(D_00313BAC+group+0x2be);
-   *sum += *(int*)(D_00313BAC+group+0x2c0);
-   *sum += *(int*)(D_00313BAC+group+0x2c4);
-  group+=0x2b4;f+=0x2b4; }while(--n);
-*sum += *(unsigned short*)(D_00313BAC+base+4184);
-*sum += *(unsigned char*)(D_00313BAC+base+4186);
-*sum += *(unsigned char*)(D_00313BAC+base+4187);
-*sum += *(unsigned char*)(D_00313BAC+base+4188);
-*sum += *(signed char*)(D_00313BAC+base+4189);
-*sum += *(signed char*)(D_00313BAC+base+4190);
-*sum += *(unsigned short*)(D_00313BAC+base+4192);
-*sum += *(signed char*)(D_00313BAC+base+4194);
-*sum += *(signed char*)(D_00313BAC+base+4195);
-*sum += *(unsigned char*)(D_00313BAC+base+4196);
-*sum += *(unsigned char*)(D_00313BAC+base+4197);
-*sum += *(short*)(D_00313BAC+base+4198);
-*sum += *(int*)(D_00313BAC+base+4200);
-}}
+    extern int D_00313B90;
+    extern SaveSlot *D_00313BACs;
+    int s, i, j;
+    if (!sum) sum = &D_00313B90;
+    *sum = 0;
+    for (s = 0; s < 3; s++) {
+        for (i = 0; i < 32; i++) {
+            *sum += D_00313BACs[s].name[i];
+            if (!D_00313BACs[s].name[i]) break;
+        }
+        for (i = 0; i < 6; i++) {
+            *sum += D_00313BACs[s].levels[i].flag;
+            for (j = 0; j < 100; j++) *sum += (int)D_00313BACs[s].levels[i].times[j];
+            for (j = 0; j < 64; j++) *sum += D_00313BACs[s].levels[i].items[j];
+            *sum += D_00313BACs[s].levels[i].u29c;
+            *sum += D_00313BACs[s].levels[i].u29e;
+            *sum += D_00313BACs[s].levels[i].i2a0;
+            *sum += D_00313BACs[s].levels[i].i2a4;
+        }
+        *sum += D_00313BACs[s].u1058;
+        *sum += D_00313BACs[s].b105a;
+        *sum += D_00313BACs[s].b105b;
+        *sum += D_00313BACs[s].b105c;
+        *sum += D_00313BACs[s].c105d;
+        *sum += D_00313BACs[s].c105e;
+        *sum += D_00313BACs[s].u1060;
+        *sum += D_00313BACs[s].c1062;
+        *sum += D_00313BACs[s].c1063;
+        *sum += D_00313BACs[s].b1064;
+        *sum += D_00313BACs[s].b1065;
+        *sum += D_00313BACs[s].s1066;
+        *sum += D_00313BACs[s].i1068;
+    }
+}
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
