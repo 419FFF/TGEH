@@ -27,7 +27,14 @@
     __declspec(align(16)) float rot[16];
 #endif
 
+#if K & 32
+    if (D_00324914 < 0)
+        sel = 2 - (2 - D_00324914) % 3;
+    else
+        sel = D_00324914 % 3;
+#else
     sel = WRAP3(D_00324914);
+#endif
     switch (D_003248E0) {
     case 0:
         mode = 0;
