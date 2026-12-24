@@ -125,22 +125,20 @@ void func_00097740(void)
     void func_00096EB0(void);
     int func_00110370(void *);
     void func_00096E30(int);
-          void func_00097600(void);
-  #define func_000972F0(a, b) ((void)0)
+    void func_00097600(void);
     int __stdcall func_0014E270(int, int, int, int, int, int, int);
     int __stdcall func_001649C8(int, int, int, int, int, int, void *, int, int);
     struct { int a; void *c; int d; void *e; int f; int g; int h; } s;
+#undef func_000972F0
     if (D_00307C94 == 0) {
-        int n;
         s.f = 0;
         s.e = (void *)func_00096EB0;
         s.c = (void *)func_00097240;
         s.d = 0;
         D_00307C58 = func_00110370(&s);
         func_00096E30(0);
-        n = 0x100;
         D_00307C78 = 0;
-        func_000972F0(n, n);
+        func_000972F0(0x100, 0x100);
         func_00097600();
         func_00097690();
         D_00307C7C = (int *)func_0014E270(0x100, 0x100, 1, 1, 1, 6, 3);
