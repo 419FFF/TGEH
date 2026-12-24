@@ -15,6 +15,8 @@ extern "C" char *strcat(char *, const char *);
 struct Clip { char unk0[0x310]; char *name; int unk314; char unk318[4]; unsigned char unk31c; };
 struct Channel { Clip *clip; int unk4; int state; unsigned char unkC; char unkD[7]; int buffers[5]; char unk28[4]; char *name; int unk30; };
 
+inline void SwapChannels(Channel *&a, Channel *&b) { Channel *t = a; a = b; b = t; }
+
 void func_00068100(int param_1)
 {
   unsigned char func_000680B0(int);
@@ -175,32 +177,86 @@ void func_00068450(void)
 }
 
 #pragma optimize("y", off)
-void func_000684F0(void) {
- extern unsigned char D_002F7F00,D_002F7F02,D_002F7F03,D_002F7EF8;
- extern int D_002EED18,D_002F7EE8,D_002F7EFC,D_002F7B10,D_002F7B00;extern char D_002F77D0;
- extern float D_002F7EF4,D_001E461C,D_001D29F4,D_001D27EC,D_00324D30;
- int func_0013F2E9(int,int);void func_00067E60(int,int);void func_00067EF0(int,int);unsigned char func_000680B0(int);
- if(!D_002F7F00)D_002F7EE8=D_002EED18;
- if(D_002F7EE8==D_002F7EFC){*(int *)&D_002F7EF4=0;return;}
- if(!func_000680B0(D_002F7B10))return;
- if(!func_000680B0(D_002F7B00))return;
- if(D_002F7EFC==(int)&D_002F77D0 || D_002F7EE8==(int)&D_002F77D0 || !D_002F7EFC || !D_002F7EE8 || (D_002F7F02=0,D_002F7F00))D_002F7F02=1;
- int *s=(int *)(D_002F7EE8+0x310);int obj=D_002F7EE8;unsigned char same;
- if((*s && *(int *)(D_002F7B10+0x2c) && !func_0013F2E9(*s,*(int *)(D_002F7B10+0x2c))) || (!*s && !*(int *)(D_002F7B10+0x2c))) {same=1;D_002F7F03=same;}
- else {same=0;D_002F7F03=same;if(!D_002F7F02){D_002F7EF4=D_001E461C+(double)D_002F7EF4;if(D_002F7EF4<(double)D_001D29F4)return;}}
- D_002F7EFC=D_002F7EE8;*(int *)&D_002F7EF4=0;
- if(same){*(int *)D_002F7B00=obj;return;}
- int *old=(int *)D_002F7B00,*cur=(int *)D_002F7B10;int val=old[5];
- D_002F7B00=(int)cur;D_002F7B10=(int)old;*old=obj;old[1]=0;
- if(val){func_00067E60((int)old,0);func_00067EF0(D_002F7B10,0);}
- old=(int *)D_002F7B10;cur=(int *)D_002F7B00;
- if(D_002F7EF8 && old[6]){func_00067E60((int)old,1);func_00067EF0(D_002F7B10,1);old=(int *)D_002F7B10;cur=(int *)D_002F7B00;}
- old[2]=0;
- if(D_002F7EF8){unsigned index=0;if(D_00324D30>(double)D_001D27EC)index=1;
- if(cur[index+5]){func_00067E60((int)cur,index);func_00067EF0(D_002F7B00,index);old=(int *)D_002F7B10;cur=(int *)D_002F7B00;}}
- if(cur[2])cur[2]=4;
- int o=*old;old[11]=*(int *)(o+0x310);old[12]=*(int *)(o+0x314);
- if(old[11]){old[2]=1;*(unsigned char *)(old+3)=*(unsigned char *)(o+0x31c);}
+void func_000684F0(void)
+{
+  extern bool D_002F7F00, D_002F7F02, D_002F7F03, D_002F7EF8;
+  extern Clip *D_002EED18, *D_002F7EE8, *D_002F7EFC;
+  extern Channel *D_002F7B10, *D_002F7B00;
+  extern Clip D_002F77D0;
+  extern float D_002F7EF4, D_001E461C, D_00324D30;
+  int func_0013F2E9(const char *, const char *);
+  void func_00067E60(Channel *, int);
+  void func_00067EF0(Channel *, int);
+  bool func_000680B0(Channel *);
+
+  if (!D_002F7F00)
+    D_002F7EE8 = D_002EED18;
+  if (D_002F7EE8 == D_002F7EFC) {
+    D_002F7EF4 = 0.0f;
+    return;
+  }
+  if (!func_000680B0(D_002F7B10) || !func_000680B0(D_002F7B00))
+    return;
+  if (D_002F7EFC == &D_002F77D0 || D_002F7EE8 == &D_002F77D0 || !D_002F7EFC || !D_002F7EE8 || D_002F7F00)
+    D_002F7F02 = true;
+  else
+    D_002F7F02 = false;
+  char **name = &D_002F7EE8->name;
+  Clip *clip = D_002F7EE8;
+  D_002F7F03 = (D_002F7EE8->name && D_002F7B10->name && !func_0013F2E9(D_002F7EE8->name, D_002F7B10->name)) || (!*name && !D_002F7B10->name);
+  if (!D_002F7F03 && !D_002F7F02) {
+    D_002F7EF4 += D_001E461C;
+    if (D_002F7EF4 < 2.0f)
+      return;
+  }
+  D_002F7EFC = D_002F7EE8;
+  D_002F7EF4 = 0.0f;
+  if (D_002F7F03) {
+    D_002F7B00->clip = clip;
+    return;
+  }
+  Channel *old = D_002F7B00;
+  Channel *cur = D_002F7B10;
+  int playing = old->buffers[0];
+  Channel *tmp = old;
+  D_002F7B00 = cur;
+  D_002F7B10 = tmp;
+  old->clip = clip;
+  old->unk4 = 0;
+  if (playing) {
+    func_00067E60(old, 0);
+    func_00067EF0(D_002F7B10, 0);
+    tmp = D_002F7B10;
+    cur = D_002F7B00;
+  }
+  if (D_002F7EF8 && tmp->buffers[1]) {
+    func_00067E60(tmp, 1);
+    func_00067EF0(D_002F7B10, 1);
+    tmp = D_002F7B10;
+    cur = D_002F7B00;
+  }
+  bool stereo = D_002F7EF8;
+  tmp->state = 0;
+  if (stereo) {
+    int index = 0;
+    if (D_00324D30 > 0.5f)
+      index = 1;
+    if (cur->buffers[index]) {
+      func_00067E60(cur, index);
+      func_00067EF0(D_002F7B00, index);
+      tmp = D_002F7B10;
+      cur = D_002F7B00;
+    }
+  }
+  if (cur->state)
+    cur->state = 4;
+  Clip *o = tmp->clip;
+  tmp->name = o->name;
+  tmp->unk30 = o->unk314;
+  if (tmp->name) {
+    tmp->state = 1;
+    tmp->unkC = o->unk31c;
+  }
 }
 #pragma optimize("", on)
 void func_00068740(void){extern unsigned char D_001E5ECA,D_002F7F01,D_002F7EF8;extern int D_002F7B10,D_002F7B00;int func_000684F0(...),func_00068100(...),func_00067EF0(...);if(D_001E5ECA){if(D_002F7F01){func_00067EF0(D_002F7B10,0);func_00067EF0(D_002F7B00,0);if(D_002F7EF8){func_00067EF0(D_002F7B10,1);func_00067EF0(D_002F7B00,1);}}else{func_000684F0();func_00068100(D_002F7B10);func_00068100(D_002F7B00);}}}
