@@ -42,15 +42,6 @@ struct CamTrack_000A0780 {
     CamKey_000A0780 *keys;
 };
 
-/* The weight of the current key of the camera's track. */
-static __forceinline float func_000A0780_Weight()
-{
-    extern CamTrack_000A0780 *D_00307D08;
-    extern int D_00313B4C;
-
-    return D_00307D08->keys[D_00313B4C].weight;
-}
-
 struct Vec3_000A0780 {
     float x, y, z;
 };
