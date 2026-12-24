@@ -10,6 +10,7 @@ struct Icon {
     float matrix[16];
     int visible;
 };
+static Icon D_002EAEE0_icon; /* the merged icon */
 static Icon *D_002EAF64, *D_002EAF68, *D_002EAF6C, *D_002EAF70, *D_002EAF74;
 void func_000843B0(int, float *, float, float, float, float, float, float, float);
 static inline void draw_icon(Icon *icon, float dt, float depth)
@@ -42,15 +43,15 @@ extern float _D_001D2808;
 extern float _D_001D27B0;
 extern void __cdecl func_00011000(float);
 
-int func_00011190(float dt)
+int func_00011190(float dt, float drawTime)
 {
 #define START_MERGE D_002EAEE8 = 1.0f; D_002EAEEC = 1.0f; D_002EAEE0 = 320.0f; D_002EAEE4 = 240.0f; \
     D_002EAEC0 = 320.0f; D_002EAE6C = 240.0f; D_002EAEA8 = 0.0f; D_002EAEC8 = 5; D_002EAE64 = 1.0f; D_002EAE78 = D_002EAF64->w;
 #define DRAW_ICONS \
-    draw_icon(D_002EAF64, dt, D_002EAE8C); \
-    draw_icon(D_002EAF68, dt, D_002EAED0); \
-    draw_icon(D_002EAF6C, dt, D_002EAE94); \
-    draw_icon(D_002EAF70, dt, D_002EAEB4); \
-    if (D_002EAE64 != 0.0f) func_000843B0(D_002EAEF0, D_002EAF00, dt, 1.3333334f, 1000.0f, D_002EAEE0, D_002EAEE4, D_002EAEE8, D_002EAEEC);
+    draw_icon(D_002EAF64, drawTime, D_002EAE8C); \
+    draw_icon(D_002EAF68, drawTime, D_002EAED0); \
+    draw_icon(D_002EAF6C, drawTime, D_002EAE94); \
+    draw_icon(D_002EAF70, drawTime, D_002EAEB4); \
+    if (D_002EAE64 != 0.0f) func_000843B0(D_002EAEF0, D_002EAF00, drawTime, 1.3333334f, 1000.0f, D_002EAEE0, D_002EAEE4, D_002EAEE8, D_002EAEEC);
 #include "icons_body.h"
 }
