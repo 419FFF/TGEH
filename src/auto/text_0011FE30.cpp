@@ -47,9 +47,9 @@ void func_0011FF70(int a, int b)
     extern int D_003292E0, D_00329330, D_003292F0;
     extern Ent *D_00329338;
     void func_00011CB0(void *, int);
-    void func_0012F730(volatile unsigned *, int, int);
-    void func_0012F890(volatile unsigned *, int);
-    volatile unsigned v[4];
+    void func_0012F730(float *, int, int);
+    void func_0012F890(float *, int);
+    float v[4];
     unsigned t;
     Ent *e;
     D_00329338[D_003292E0].obj = a;
@@ -58,12 +58,14 @@ void func_0011FF70(int a, int b)
     func_0012F890(v, (int)&D_003292F0);
     D_00329338[D_003292E0].unk50 = D_00329330;
     e = &D_00329338[D_003292E0];
-    t = v[2];
-    v[2] = t;
-    if (t & 0x80000000) t = ~t; else t ^= 0x80000000;
+    {
+        union { float f; unsigned u; } k;
+        k.f = v[2];
+        t = k.u;
+        if (t & 0x80000000) t = ~t; else t ^= 0x80000000;
+    }
     e->key = t;
-    e = (Ent *)(D_003292E0 * 0x60 + (int)D_00329338);
-    e->next = (Ent *)((int)e + 0x60);
+    D_00329338[D_003292E0].next = &D_00329338[D_003292E0 + 1];
     D_003292E0++;
 }
 
