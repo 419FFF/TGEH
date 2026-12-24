@@ -33,6 +33,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   void func_0012FE20(float*, float, float, float);
   void func_0011C3E0(char*); void func_0011C3B0(unsigned, char*, char*); void func_00110550(int, int, int); extern int D_00328200;
   void func_0010FB70(int, int, int); void func_00088520(char*); void func_0012E750(char*); void func_0009BF40(char*);
+#define V 0
   __m128 dummy = _mm_setzero_ps();
   ObjDesc desc;
   float m[16];
