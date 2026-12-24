@@ -168,8 +168,8 @@ void _func_000DDB30(void) {
     *(float *)&D_0031EA88 = 0.0f;
     D_0031FC1C = 0;
     *(float *)&D_0031FC24 = 0.0f;
-    *(float *)&D_0031FB50 = 0.0f;
-    *(float *)&D_0031EA8C = 0.0f;
+    D_0031FB50 = 0;
+    D_0031EA8C = 0;
     *(float *)&D_0031EA94 = 0.0f;
     func_0002D7B0(g_player, 1);
     D_002EECA0 = 0;
