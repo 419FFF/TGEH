@@ -351,7 +351,7 @@
             int rightNode = func_00115100(object->model, D_001D3D84);
             func_00115170(object->model, leftNode, &left);
             func_00115170(object->model, rightNode, &right);
-            WalkVec start, end;
+            WalkVec4 start, end;
             WalkVec *box = &((WalkNode *)func_0009CC90(object, D_001D2B50))->size;
             COPY(start, *box);
             COPY(end, object->size);
