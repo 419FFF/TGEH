@@ -338,24 +338,20 @@ float _func_00121A30(int a0, ...)
   return (*(float*)&D_001E7D30**(float*)&D_001E7D34)*D_0032B6F4[1]*(float)n;
 }
 
-void _func_00121AD0(unsigned int p1, unsigned int p2, unsigned int p3, unsigned int p4)
+static __declspec(noinline) void _func_00121AD0(int a, int b, int c, unsigned int flag, int matrix)
 {
     extern unsigned char D_0032F720, D_0032F730;
     extern unsigned int D_0032F714, D_0032F718, D_0032F710, D_0032F71C, D_0032F724;
     void _func_0012F730(...);
-    extern float D_0032F740[];
-
     if (D_0032F720) {
-        if (D_0032F714 == D_0032F718)
-            return;
-        unsigned int base = D_0032F710 + D_0032F71C * D_0032F714;
+        if (D_0032F714 == D_0032F718) return;
+        unsigned int triangle = D_0032F710 + D_0032F71C * D_0032F714;
         D_0032F714++;
-        _func_0012F730(base, p1, D_0032F740);
-        _func_0012F730(base + 0x10, p2, D_0032F740);
-        _func_0012F730(base + 0x20, p3, D_0032F740);
-        *(unsigned int *)(base + 0x3c) = p4;
-        if (D_0032F714 != D_0032F724)
-            return;
+        _func_0012F730(triangle, a, matrix);
+        _func_0012F730(triangle + 0x10, b, matrix);
+        _func_0012F730(triangle + 0x20, c, matrix);
+        *(unsigned int *)(triangle + 0x3c) = flag;
+        if (D_0032F714 != D_0032F724) return;
     }
     D_0032F730 = 1;
 }
