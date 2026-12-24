@@ -396,42 +396,9 @@ void func_00133860(S33860 *p)
 #undef func_0014BB30
 #pragma optimize("", on)
 
-void __fastcall _func_001339F0(int stage, int type, int value)
+void _func_001339F0(S_00133F30 *p)
 {
-    extern int _D_00332458[], _D_00159EF0[], _D_001D5D08[];
-    extern int _D_00159EE8;
-    extern void __stdcall _func_00149F20(int, int);
-    extern void __stdcall _func_0014A0A0(int, int);
-    extern void __stdcall _func_0014A0E0(int, int);
-    extern void __stdcall _func_0014A030(int, int, int);
-
-    if (_D_00332458[stage * 32 + type] == value)
-        return;
-    if (type < 12) {
-        int bit = 1 << stage;
-        _D_00159EF0[stage * 32 + type] = value;
-        _D_00332458[stage * 32 + type] = value;
-        _D_00159EE8 |= bit;
-        return;
-    }
-    if (type < 22) {
-        int bits = _D_001D5D08[type];
-        int flags = _D_00159EE8;
-        flags |= bits;
-        _D_00159EF0[stage * 32 + type] = value;
-        _D_00332458[stage * 32 + type] = value;
-        _D_00159EE8 = flags;
-        return;
-    }
-    if (type == 28)
-        _func_00149F20(stage, value);
-    else if (type == 29)
-        _func_0014A0A0(stage, value);
-    else if (type == 30)
-        _func_0014A0E0(stage, value);
-    else if (type <= 27)
-        _func_0014A030(stage, type, value);
-    _D_00332458[stage * 32 + type] = value;
+    ApplyMaterial<0>(p);
 }
 
 void _func_00133AB0(unsigned char i)
