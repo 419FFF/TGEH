@@ -37,6 +37,7 @@ static __declspec(noinline) void func_00024580(char *object)
 }
 
 #pragma optimize("y", on)
+#pragma optimize("p", off)
 /* Move the object up or down by the distance its rise animation covers this frame. */
 static __forceinline void func_0001BFD0_slide(char *o, char *s, int up)
 {
