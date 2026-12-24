@@ -100,7 +100,10 @@
     case 9:
         func_00110060(I32(a, 0x2c), matC);
         if (!func_00011D20(g_player) && b->headBone) {
-            INNER
+            void *mp;
+            Vec4 vp;
+            Vec4 va;
+            Vec3 d;
             float ang, lim;
             b->headReset = 0;
             doTail = 0;
