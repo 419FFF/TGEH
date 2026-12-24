@@ -286,41 +286,35 @@ void func_00020CE0(int param_1)
   return;
 }
 
-void func_00020D20(int param_1)
+void func_00020D20(int p)
 {
   int func_00110420(...);
   int func_00110330(...);
   int func_00088A50(...);
-  byte *pbVar1;
-  unsigned char iVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  iVar3 = *((int *) (param_1 + 0x110));
-  if ((*((int *) (iVar3 + 0xc4))) != 0xff)
-  {
-    iVar2 = ((*((int *) (iVar3 + 0xc4))) * 0x40) + (*((int *) (iVar3 + 0xc0)));
-    puVar4 = *((undefined4 **) ((*((int *) (iVar2 + 0x30))) + 0x2c));
-    if (puVar4 != ((undefined4 *) 0x0))
-    {
-      func_00110420(*((int *) (iVar2 + 0x30)), *puVar4);
+  struct Slot { int unk_0x00[16]; };
+  struct Slots { Slot *base; int index; };
+  char *self = *(char **)(p + 0x110);
+  if (((Slots *)(self + 0xc0))->index != 0xff) {
+    Slots slots = *(Slots *)(self + 0xc0);
+    Slot *slot = &slots.base[slots.index];
+    int *object = (int *)slots.base[slots.index].unk_0x00[12];
+    int *entry = *(int **)((char *)object + 0x2c);
+    if (entry != 0) {
+      func_00110420(object, *entry);
     }
-    func_00110330(*((undefined4 *) (iVar2 + 0x30)), 0);
-    func_00088A50(*((undefined4 *) (iVar2 + 0x30)), 0x3f800000, 1);
-    *((undefined4 *) (iVar2 + 0x6c)) = 0;
-    *((undefined4 *) (iVar3 + 0xc4)) = 0xff;
-    if ((*((int *) (iVar3 + 200))) != 0)
-    {
-      *((int *) (param_1 + 0x2c)) = *((int *) (iVar3 + 200));
-      *((undefined4 *) (iVar3 + 200)) = 0;
+    func_00110330(slot->unk_0x00[12], 0);
+    func_00088A50(slot->unk_0x00[12], 0x3f800000, 1);
+    slot->unk_0x00[27] = 0;
+    *(int *)(self + 0xc4) = 0xff;
+    if (*(int *)(self + 0xc8) != 0) {
+      *(int *)(p + 0x2c) = *(int *)(self + 0xc8);
+      *(int *)(self + 0xc8) = 0;
     }
-    *((undefined4 *) (iVar3 + 4)) = 3;
-    if ((*((int *) (param_1 + 0x60))) != 0)
-    {
-      pbVar1 = (byte *) ((*((int *) (param_1 + 0x60))) + 0x38);
-      *pbVar1 = (*pbVar1) & 0xfe;
+    *(int *)(self + 4) = 3;
+    if (*(int *)(p + 0x60) != 0) {
+      *(unsigned char *)(*(int *)(p + 0x60) + 0x38) &= 0xfe;
     }
   }
-  return;
 }
 
 void func_00020DC0(int p)
