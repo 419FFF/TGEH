@@ -523,7 +523,11 @@
         if (self->vel.y < -2500.0f)
             self->state = 0xa;
         if (PRESSED(D_00313AA8) && !func_000B5650(4) && self->canGrab) {
+#if K & 32
+            JumpMatrix to, from;
+#else
             JumpMatrix from, to;
+#endif
             self->state = 0x1c;
             func_00110060(D_00313B60, &to);
             func_00110060(object->node, &from);
