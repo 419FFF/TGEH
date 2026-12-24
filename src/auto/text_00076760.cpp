@@ -54,8 +54,7 @@ void func_0006F410(void);
 void func_00076760(void) {
     float uv1[2];
     float uv0[2];
-    float t;
-    float x;
+    float t, x;
     float color[4];
     int desc[21];
     __declspec(align(16)) float m[16];
@@ -82,7 +81,7 @@ void func_00076760(void) {
     func_000688D0();
     func_00063F30(D_002FA55C, 2.0f, 2.65f);
     func_0012F120(m);
-    t = (1.0f - D_00329234) * D_002FA3F0 + D_00329234 * D_002FA3EC;
+    t = (1.0f - D_00329234) * D_002FA3F0 + D_002FA3EC * D_00329234;
     x = t * 100.0f;
     func_00116130(D_002FA5B0, x);
     func_00116130(D_002FA58C, x);
@@ -179,7 +178,8 @@ void func_00076760(void) {
         s = get_localized_string(D_001D6148);
     else
         s = get_localized_string(D_001D6154);
-    func_00120E50(570.0f - func_001219C0(s), 375.0f);
+    x = 570.0f - func_001219C0(s);
+    func_00120E50(x, 375.0f);
     func_00121990(s);
     if (D_002FA544 > 0) {
         func_00133F30(desc);
