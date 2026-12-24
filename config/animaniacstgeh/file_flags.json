@@ -738,9 +738,6 @@
   "src/auto/text_00120FA0.cpp": [
     "-/arch:SSE"
   ],
-  "src/auto/text_00121DB0.cpp": [
-    "-/arch:SSE"
-  ],
   "src/auto/text_00124700.cpp": [
     "-/arch:SSE"
   ],
