@@ -334,7 +334,7 @@
             end.x *= 0.4f;
             end.z *= 0.4f;
             jump_blend(self, &start, &end, 0.2f, 0);
-            jump_zero(&self->vel);
+            jump_zero(vel);
             return;
         }
     } else {
