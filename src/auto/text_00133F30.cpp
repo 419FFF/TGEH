@@ -118,7 +118,7 @@ void _func_00088F10(int idx, int value);
       break;
     case 4:
           case 15:
-        if ((SKIP >> 12) == 11) break;
+        if ((SKIP >> 12) == 11 || (SKIP >> 12) >= 30) break;
         stages = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
       _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
@@ -523,11 +523,13 @@ void _func_00133F30(S_00133F30 *p)
 {
   volatile unsigned int new_var6;
   volatile unsigned int n;
+  int new_var8;
   char new_var2;
   int new_var5;
   unsigned int k;
   unsigned long long new_var3;
   unsigned int m;
+  int new_var7;
   unsigned int i;
   int value;
   int new_var4;
@@ -548,6 +550,7 @@ void _func_00133F30(S_00133F30 *p)
       func_00133F30_SetState(2, 3, 0);
       func_00133F30_SetState(2, 0, 4);
       break;
+      new_var7 = p->unk_0x08[1];
 
     case 0:
       n = 1;
@@ -596,7 +599,7 @@ void _func_00133F30(S_00133F30 *p)
     case 15:
       n = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
+      _func_00133DD0(1, new_var7, p->unk_0x18[1]);
       func_00133F30_SetState(0, 2, 2);
       func_00133F30_SetState(0, 0, 2);
       func_00133F30_SetState(1, 2, 1);
@@ -654,6 +657,7 @@ void _func_00133F30(S_00133F30 *p)
       func_00133F30_SetState(1, 3, 2);
       func_00133F30_SetState(1, 0, 12);
       break;
+      new_var8 = p->unk_0x18[1];
 
     case 8:
       n = 1;
@@ -676,7 +680,7 @@ void _func_00133F30(S_00133F30 *p)
     case 11:
       n = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
+      _func_00133DD0(1, new_var3, new_var8);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 12, 2);
       _func_001339F0(1, 14, 1);
@@ -750,7 +754,7 @@ void _func_00133F30(S_00133F30 *p)
       n = 4;
       _func_00133DD0(value, p->unk_0x08[0], p->unk_0x18[0]);
       _func_00133DD0(1, new_var3, new_var5);
-      _func_00133DD0(2, k, p->unk_0x18[2]);
+      _func_00133DD0(2, p->unk_0x08[2], p->unk_0x18[2]);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 12, 2);
       _func_001339F0(1, 14, 1);
@@ -797,7 +801,6 @@ void _func_00133F30(S_00133F30 *p)
       _func_001339F0(1, 19, 2);
       _func_001339F0(1, 16, 2);
       _func_001339F0(2, 18, 1);
-      _func_001339F0(2, 19, 2);
       _func_001339F0(2, 16, 2);
       break;
 
@@ -827,7 +830,7 @@ void _func_00133F30(S_00133F30 *p)
       _func_001339F0(0, 18, 2);
       _func_001339F0(0, 19, 0);
       new_var2 = 16;
-      _func_001339F0(0, new_var2, 7);
+      _func_001339F0(0, 16, 7);
       break;
 
     case 4:
@@ -836,27 +839,27 @@ void _func_00133F30(S_00133F30 *p)
       _func_001339F0(0, new_var2, 2);
       _func_001339F0(1, 18, 1);
       _func_001339F0(1, 19, 2);
-      _func_001339F0(1, new_var2, 4);
+      _func_001339F0(1, 16, 4);
       break;
 
     case 5:
       m = 2;
       _func_001339F0(0, 18, 2);
       _func_001339F0(0, 19, 0);
-      _func_001339F0(0, new_var2, 4);
+      _func_001339F0(0, 16, 4);
       _func_001339F0(1, 18, 1);
       _func_001339F0(1, 19, 4);
-      _func_001339F0(1, new_var2, 7);
+      _func_001339F0(1, 16, 7);
       break;
 
     case 6:
       m = 2;
       _func_001339F0(0, 18, 2);
       _func_001339F0(0, 19, 0);
-      _func_001339F0(0, new_var2, 4);
+      _func_001339F0(0, 16, 4);
       _func_001339F0(1, 18, 1);
       _func_001339F0(1, 19, 2);
-      _func_001339F0(1, new_var2, 7);
+      _func_001339F0(1, 16, 7);
       break;
 
     case 7:
@@ -865,33 +868,33 @@ void _func_00133F30(S_00133F30 *p)
       m = 2;
       _func_001339F0(0, 18, 2);
       _func_001339F0(0, 19, 0);
-      _func_001339F0(0, new_var2, 4);
+      _func_001339F0(0, 16, 4);
       _func_001339F0(1, 18, 1);
       _func_001339F0(1, 19, 2);
-      _func_001339F0(1, new_var2, 4);
+      _func_001339F0(1, 16, 4);
       break;
 
     case 8:
       m = 1;
       _func_001339F0(0, 18, 2);
       _func_001339F0(0, 19, 0);
-      _func_001339F0(0, new_var2, 5);
+      _func_001339F0(0, 16, 5);
       break;
 
     case 9:
       m = 1;
       _func_001339F0(0, 18, 2);
       _func_001339F0(0, 19, 0);
-      _func_001339F0(0, new_var2, 6);
+      _func_001339F0(0, 16, 6);
       break;
 
     case 11:
       m = 2;
       _func_001339F0(0, 18, 2);
-      _func_001339F0(0, new_var2, 2);
+      _func_001339F0(0, 16, 2);
       _func_001339F0(1, 18, 1);
       _func_001339F0(1, 19, 2);
-      _func_001339F0(1, new_var2, 7);
+      _func_001339F0(1, 16, 7);
       break;
 
     default:
@@ -939,6 +942,7 @@ void _func_00133F30(S_00133F30 *p)
     case 2:
       value = 0x300;
       break;
+      _func_001339F0(2, 19, 2);
 
     case 3:
       value = 0x301;
@@ -1012,8 +1016,8 @@ void _func_00133F30(S_00133F30 *p)
     case 6:
       value = 0x306;
       break;
+      new_var6 = 0x8003;
 
-    new_var6 = 0x8003;
     case 7:
       value = 0x307;
       break;
@@ -1127,8 +1131,7 @@ void _func_00133F30(S_00133F30 *p)
   switch (p->unk_0x4C)
   {
     case 0:
-      new_var = 0x901;
-      value = new_var;
+      value = (new_var = 0x901);
       if (_D_00329330 != 0)
     {
       value = 0x900;
