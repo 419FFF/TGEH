@@ -52,22 +52,14 @@ int _func_00144AA5(unsigned int *bits, int index)
   int n = i + 1;
   int word = n / 32;
   int shift = 31 - (n % 32);
-  unsigned int mask = 1u << shift;
-  if (bits[word] & mask)
+  if (bits[word] & (1 << shift))
   {
-    result = 0;
-    if (_func_00144A26(bits, n) == result)
-    {
+    if (!_func_00144A26(bits, n))
       result = _func_00144A58(bits, i);
-    }
   }
   bits[word] &= (~0u) << shift;
-  word++;
-  while (word < 3)
-  {
-    bits[word++] = 0;
-  }
-
+  for (int j = word + 1; j < 3; j++)
+    bits[j] = 0;
   return result;
 }
 
