@@ -352,10 +352,13 @@ struct Input { char unk0[0x10]; short pressed; char unk12[6]; };
 struct InputState { char unk0[0x10]; Input *inputs; };
 
 /* 1 when button `index` of the current pad is down */
-static __forceinline char input_pressed(int state, int index)
+static __forceinline unsigned char input_pressed(int index)
 {
-  char result = 0;
-  if (*(short *)(*(char **)(state + 0x10) + 0x10 + index * 0x18) != 0) result = 1;
+  extern void *_D_00312D78;
+  unsigned char *base = *(unsigned char **)((char *)_D_00312D78 + 0x10);
+  unsigned char result = 0;
+  if (*(short *)(base + index * 0x18 + 0x10) != 0)
+    result = 1;
   return result;
 }
 
