@@ -215,9 +215,12 @@ static __forceinline void func_0001BFD0_update(char *o)
         *(int *)(s + 0x9c) = 0x32;
         return;
       }
-      func_0004F290(o);
-      if (o)
-        p = *(float **)(s + 0x4c);
+      while (1)
+      {
+        func_0004F290(o);
+        break;
+      }
+      p = *(float **)(s + 0x4c);
       anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
       *(int *)(s + 0x9c) = 0x33;
       return;
