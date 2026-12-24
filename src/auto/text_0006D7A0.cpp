@@ -218,8 +218,8 @@ extern int func_0011BDD0(int, int);
 
 /* 17 functions from 0x0006D7A0 to 0x0006E753, found by Ghidra. */
 
-static int D_002F9C00;
-static int D_002F9C04;
+extern int D_002F9C00;
+extern int D_002F9C04;
 
 extern int D_002FA004;
 extern int D_001D46D8;
