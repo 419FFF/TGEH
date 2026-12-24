@@ -302,11 +302,6 @@ void func_000D6B70(void)
   if (next != D_0031E4E0) func_000D5750(next);
 }
 
-static __forceinline int func_000D6C00_done(float t, unsigned int length)
-{
-  return t >= length;
-}
-
 void func_000D6C00(void)
 {
   extern undefined4 D_0031B8A0;
