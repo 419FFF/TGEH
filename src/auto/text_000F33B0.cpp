@@ -77,6 +77,20 @@ static __declspec(noinline) void func_000EE290(bool param_1)
   func_00110000(*(int *)(D_00324620[D_003246E8] + 0x2c));
 }
 
+/* The opening of func_000EFBE0 (text_000EFBE0.cpp), likewise one file with func_000F3890: enough of it to
+   take its argument in al. */
+static __declspec(noinline) void func_000EFBE0(bool a)
+{
+  extern short D_00313A78, D_00313A7A, D_00313A7C, D_00324810, D_00324814, D_00324818;
+  void func_000EDA30(void);
+  if (a) {
+    D_00324818 = D_00313A78;
+    D_00324814 = D_00313A7C;
+    D_00324810 = D_00313A7A;
+  }
+  func_000EDA30();
+}
+
 void func_000F33B0(int a0) {
     extern int D_001E59A4;
     D_001E59A4 = a0;
