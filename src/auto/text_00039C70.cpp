@@ -152,6 +152,10 @@ void func_0003A090(int a, int *p, int *s)
     char func_00011D20(int);
     int func_0013E469(char *, void *, int, void *);
     void func_00102E80(int);
+    struct MsgPos {
+        int x, y, z;
+        __forceinline void set(const float *v) { x = *(const int *)&v[0]; y = *(const int *)&v[1]; z = *(const int *)&v[2]; }
+    };
     float len;
     int w[4];
     float v[3];
@@ -179,10 +183,8 @@ void func_0003A090(int a, int *p, int *s)
             func_0002ED30(&D_002EDDE8 + i * 12, p + 0xcb, w, len, *(int *)(a + 0xf8), 3);
     }
     memset(s, 0, 0x58 * 4);
-    s[1] = *(int *)&v[0];
-    s[2] = *(int *)&v[1];
-    s[3] = *(int *)&v[2];
     s[0] = 0x15b;
+    ((MsgPos *)(s + 1))->set(v);
     s[4] = 0x41f00000;
     ((float *)s)[2] += D_001E461C * ((float *)p)[0x27];
     s[0x53] = (int)&D_002EDDE8;
