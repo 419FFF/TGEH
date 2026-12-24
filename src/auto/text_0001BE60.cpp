@@ -340,7 +340,8 @@ void _func_0001BFD0(char *o)
       float *world;
       __declspec(align(16)) float playerMatrix[16];
       __declspec(align(16)) float inverse[16];
-      func_001100A0(*(int *)(*(char **)(s + 0x25c) + 0x2c), &world);
+      func_001100A0(*(int *)(*(char **)(s + 0x25c) + 0x2c), &node);
+      world = node;
       size[0] = 30.0f;
       size[1] = 40.0f;
       size[2] = 60.0f;
