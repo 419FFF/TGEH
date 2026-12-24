@@ -312,123 +312,110 @@ int _func_00146A77(void) {
     return func_0013EF1F(-1);
 }
 #pragma optimize("", on)
+extern "C" char D_0000FFFF;
 void func_00146A8B(unsigned short *px, const unsigned short *py)
 {
   int func_00146348(unsigned int, unsigned int, unsigned int *);
   void func_001463C7(void *);
   void func_001463F5(void *);
-  unsigned int acc[3];
-  unsigned int *xi = (unsigned int *)px;
-  const unsigned int *yi = (const unsigned int *)py;
-  int sticky = 0;
-  int s;
-  int n;
   int i;
-  int k;
-  unsigned short xe, ye, sign;
-  unsigned short *pp;
-  unsigned short *xs;
-  const unsigned short *ys;
-  unsigned short e;
+  int j;
+  int poffs, qoffs, roffs;
+  int sticky = 0;
+  unsigned char man[12];
+  unsigned short xe, ye, sign, s;
 
-  acc[0] = 0;
-  acc[1] = 0;
-  acc[2] = 0;
-  xe = px[5] & 0x7fff;
-  ye = py[5] & 0x7fff;
-  sign = (py[5] ^ px[5]) & 0x8000;
+  *(unsigned int *)&man[0] = 0;
+  *(unsigned int *)&man[4] = 0;
+  *(unsigned int *)&man[8] = 0;
+  xe = px[5];
+  ye = py[5];
+  sign = (ye ^ xe) & 0x8000;
+  ye &= 0x7fff;
+  xe &= 0x7fff;
   s = ye + xe;
-  if (xe < 0x7fff && ye < 0x7fff && (unsigned short)s < 0xbffe) {
-    if ((unsigned short)s < 0x3fc0) goto zero;
-    e = xe;
-    if (xe == 0) {
-      s++;
-      e = 0;
-      if (!((xi[2] & 0x7fffffff) != 0 || xi[1] != 0 || xi[0] != 0)) goto store;
-    }
-    if (ye == 0) {
-      s++;
-      if ((yi[2] & 0x7fffffff) == 0 && yi[1] == 0 && yi[0] == 0) {
-zero:
-        xi[2] = 0;
-        xi[1] = 0;
-        xi[0] = 0;
-        return;
-      }
-    }
-    i = 0;
-    pp = (unsigned short *)acc + 2;
-    n = 5;
-    do {
-      if (0 < n) {
-        xs = px + i;
-        ys = py + 4;
-        k = n;
-        do {
-          if (func_00146348(*(unsigned int *)(pp - 2), (unsigned int)*ys * (unsigned int)*xs, (unsigned int *)(pp - 2)) != 0) {
-            (*pp)++;
-          }
-          xs++;
-          ys--;
-          k--;
-        } while (k != 0);
-      }
-      pp++;
-      i++;
-      n--;
-    } while (0 < n);
-    s += 0xc002;
-    if ((short)s > 0) {
-      do {
-        if (((unsigned char *)acc)[11] & 0x80) break;
-        func_001463C7(acc);
-        s += 0xffff;
-      } while ((short)s > 0);
-    }
-    if ((short)s <= 0) {
-      s += 0xffff;
-      if ((short)s < 0) {
-        n = (unsigned short)-s;
-        s += n;
-        do {
-          if (((unsigned char *)acc)[0] & 1) sticky++;
-          func_001463F5(acc);
-          n--;
-        } while (n != 0);
-        if (sticky != 0) ((unsigned char *)acc)[0] |= 1;
-      }
-    }
-    if (*(unsigned short *)acc > 0x8000 || (acc[0] & 0x1ffff) == 0x18000) {
-      if (*(unsigned int *)((char *)acc + 2) == 0xffffffff) {
-        *(unsigned int *)((char *)acc + 2) = 0;
-        if (*(unsigned int *)((char *)acc + 6) == 0xffffffff) {
-          *(unsigned int *)((char *)acc + 6) = 0;
-          if (*(unsigned short *)((char *)acc + 10) == 0xffff) {
-            s++;
-            *(unsigned short *)((char *)acc + 10) = 0x8000;
-          } else {
-            (*(unsigned short *)((char *)acc + 10))++;
-          }
-        } else {
-          (*(unsigned int *)((char *)acc + 6))++;
-        }
-      } else {
-        (*(unsigned int *)((char *)acc + 2))++;
-      }
-    }
-    if ((unsigned short)s < 0x7fff) {
-      px[0] = *(unsigned short *)((char *)acc + 2);
-      *(unsigned int *)((char *)px + 2) = *(unsigned int *)((char *)acc + 4);
-      *(unsigned int *)((char *)px + 6) = *(unsigned int *)((char *)acc + 8);
-      e = s;
-store:
-      px[5] = e | sign;
+  if (xe >= 0x7fff || ye >= 0x7fff || s > 0xbffd) goto overflow;
+  if (s <= 0x3fbf) {
+    ((unsigned int *)px)[2] = 0;
+    ((unsigned int *)px)[1] = 0;
+    ((unsigned int *)px)[0] = 0;
+    return;
+  }
+  if (xe == 0) {
+    s++;
+    if ((((unsigned int *)px)[2] & 0x7fffffff) == 0 && ((unsigned int *)px)[1] == 0 && ((unsigned int *)px)[0] == 0) {
+      px[5] = 0;
       return;
     }
   }
-  xi[1] = 0;
-  xi[0] = 0;
-  xi[2] = (-(unsigned int)(sign != 0) & 0x80000000) + 0x7fff8000;
+  if (ye == 0) {
+    s++;
+    if ((((const unsigned int *)py)[2] & 0x7fffffff) == 0 && ((const unsigned int *)py)[1] == 0 && ((const unsigned int *)py)[0] == 0) {
+      ((unsigned int *)px)[2] = 0;
+      ((unsigned int *)px)[1] = 0;
+      ((unsigned int *)px)[0] = 0;
+      return;
+    }
+  }
+  roffs = 0;
+  for (i = 0; i < 5; i++) {
+    poffs = i << 1;
+    qoffs = 8;
+    for (j = 5 - i; j > 0; j--) {
+      if (func_00146348(*(unsigned int *)&man[roffs],
+                        (unsigned int)*(const unsigned short *)((const char *)py + qoffs) * (unsigned int)*(unsigned short *)((char *)px + poffs),
+                        (unsigned int *)&man[roffs]))
+        (*(unsigned short *)&man[roffs + 4])++;
+      poffs += 2;
+      qoffs -= 2;
+    }
+    roffs += 2;
+  }
+  s += 0xc002;
+  while ((short)s > 0 && !(man[11] & 0x80)) {
+    func_001463C7(man);
+    s += 0xffff;
+  }
+  if ((short)s <= 0) {
+    s += 0xffff;
+    if ((short)s < 0) {
+      int n = (unsigned short)-(short)s;
+      s += n;
+      do {
+        if (man[0] & 1) sticky++;
+        func_001463F5(man);
+      } while (--n);
+      if (sticky) man[0] |= 1;
+    }
+  }
+  if (*(unsigned short *)man > 0x8000 || (*(unsigned int *)man & 0x1ffff) == 0x18000) {
+    if (*(unsigned int *)&man[2] == 0xffffffff) {
+      *(unsigned int *)&man[2] = 0;
+      if (*(unsigned int *)&man[6] == 0xffffffff) {
+        *(unsigned int *)&man[6] = 0;
+        if (*(unsigned short *)&man[10] == 0xffff) {
+          *(unsigned short *)&man[10] = 0x8000;
+          s++;
+        } else {
+          (*(unsigned short *)&man[10])++;
+        }
+      } else {
+        (*(unsigned int *)&man[6])++;
+      }
+    } else {
+      (*(unsigned int *)&man[2])++;
+    }
+  }
+  if (s >= 0x7fff) goto overflow;
+  px[0] = *(unsigned short *)&man[2];
+  *(unsigned int *)&px[1] = *(unsigned int *)&man[4];
+  *(unsigned int *)&px[3] = *(unsigned int *)&man[8];
+  px[5] = s | sign;
+  return;
+overflow:
+  ((unsigned int *)px)[2] = sign ? 0xffff8000 : 0x7fff8000;
+  ((unsigned int *)px)[1] = 0;
+  ((unsigned int *)px)[0] = 0;
 }
 
 extern void func_00146A8B(unsigned short *, const unsigned short *);
@@ -658,7 +645,31 @@ int _func_001470B1(void)
 #pragma optimize("", on)
 int func_001470CD(int fh){int _func_001467B0(...);int __stdcall _func_0010B7F8(int);int _func_0010AA7B(...);int _func_00146767(...);int _func_001460E8(...);int doserr;if(_func_001467B0(fh)==-1||((fh==1||fh==2)&&_func_001467B0(1)==_func_001467B0(2)))doserr=0;else if(_func_0010B7F8(_func_001467B0(fh))==0)doserr=_func_0010AA7B();else doserr=0;_func_00146767(fh);OSFILE_00146E4B(fh)=0;if(doserr){_func_001460E8(doserr);return -1;}return 0;}
 
-int func_0014714E(int fh){int _func_001467F1(...);int _func_001470CD(...);int _func_001460D6(...);int _func_001471C5(...);int r;if((unsigned int)fh<_D_0037C2E0&&(OSFILE_00146E4B(fh)&1)){_func_001467F1(fh);__try{if(OSFILE_00146E4B(fh)&1){r=_func_001470CD(fh);}else{*(int*)_func_001460D6()=9;r=-1;}}__finally{_func_001471C5();}return r;}return 0;}
+int _func_0014714E(int fh)
+{
+    int _func_001467F1(...);
+    int _func_00146891(...);
+    int func_001470CD(...);
+    int r;
+    if ((unsigned int)fh < _D_0037C2E0 && (OSFILE_00146E4B(fh) & 1)) {
+        _func_001467F1(fh);
+        __try {
+            if (OSFILE_00146E4B(fh) & 1) {
+                r = func_001470CD(fh);
+            } else {
+                *(int *)func_001460D6() = 9;
+                r = -1;
+            }
+        }
+        __finally {
+            _func_00146891(fh);
+        }
+        return r;
+    }
+    *(int *)func_001460D6() = 9;
+    *(int *)func_001460DF() = 0;
+    return -1;
+}
 
 void __fastcall func_001471C5(int fh)
 {
