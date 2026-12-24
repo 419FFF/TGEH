@@ -660,17 +660,11 @@ int _func_001435F1(int index)
             } else {
                 _func_001436BF(lock);
             }
-        } __finally {
-            _func_00143688();
-        }
+        } __finally { int func_001435DF(...); func_001435DF(10); }
     }
     return 1;
 }
 #pragma optimize("", on)
-void func_00143688(void) {
-    int func_001435DF(...);
-    func_001435DF(10);
-}
 
 extern int func_001435F1(int);
 extern void func_00141FD9(int);
