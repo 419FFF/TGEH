@@ -359,7 +359,12 @@
         break;
     case 1:
         func_00110330(D_00324948->node, 0);
+#if K & 32768
+        for (unsigned int i = 0; i < 3; i++) {
+            float *p;
+#else
         for (i = 0; i < 3; i++) {
+#endif
             p = D_0032494C[i];
             func_00110330(D_00324958[i], p && *p != 0.0f);
             func_0012F120(m2);
