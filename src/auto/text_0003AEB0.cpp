@@ -4,6 +4,10 @@
 
 struct Mtx44 { float m[16]; };
 struct HitInfo { int unk0; int unk4; Mtx44 mtx; int unk48; float unk4C; };
+struct LadderVec { float x, y, z; };
+struct AnimProp { int start; int end; float speed; };
+struct HitSurface { int unk0[15]; int type; };
+struct __declspec(align(16)) LadderHit { int unk0; int unk4; HitSurface surface; int unk48; float unk4C; int unk50; };
 struct PathBuf { int data[0x25B]; int count; };
 extern Mtx44 D_002EDDA8;
 
