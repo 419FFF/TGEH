@@ -4,6 +4,7 @@
 struct MoverVec {
   float x, y, z;
   void Set(float newX, float newY, float newZ) { x = newX; y = newY; z = newZ; }
+  void Copy(const MoverVec &v) { x = v.x; y = v.y; z = v.z; }
 };
 
 struct Mover {
@@ -110,7 +111,7 @@ void func_00015F30(char *a)
     v[2] = *(float *)(a + 0xf0);
     v[1] = 0.0f;
     func_0012F7A0(v, m);
-    s->position = *(MoverVec *)v;
+    s->position.Set(v[0], v[1], v[2]);
     w.x = m[8];
     w.z = m[10];
     w.y = 0.0f;
@@ -148,7 +149,7 @@ void func_00015F30(char *a)
     v[2] = *(float *)(a + 0xf0);
     v[1] = 0.0f;
     func_0012F7A0(v, m);
-    s->position = *(MoverVec *)v;
+    s->position.Set(v[0], v[1], v[2]);
   }
   case 4:
     s->state = 5;
