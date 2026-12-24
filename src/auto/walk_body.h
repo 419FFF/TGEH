@@ -477,6 +477,7 @@
                 func_0012F7A0(&end, &self->mtx);
                 if (func_00069E60(&start, &end, D_002EDDE8, &trace, 0))
                     grounded = 1;
+                }
             }
             if (!self->sliding && grounded) {
                 if (!self->inWater && query.ground > 0.0f) {
