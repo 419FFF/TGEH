@@ -10,7 +10,7 @@ struct PixelFormat127D60 {
  __forceinline unsigned Bytes() const {
   unsigned bits;
   if(flags&0x20)bits=8;else if(flags&0x40)bits=4;else {
-        unsigned value=g|b|r|a;
+        unsigned value=a|r|g|b;
    if(value&0xffff0000)bits=32;else bits=(value&0xff00)?16:8;
   }
   return bits>>3;
@@ -407,7 +407,7 @@ void func_00127D60(unsigned *p, PixelFormat127D60 format)
   p[12] = (unsigned)func_00116A90(size * count, 1, 1);
   unsigned char *dst = (unsigned char *)p[12];
   unsigned char *src = oldData;
-  unsigned pixel;
+  unsigned int pixel;
   for (unsigned i = 0; i < count; i++)
   {
     if (oldSize == 1)
