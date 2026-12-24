@@ -41,18 +41,86 @@ void __fastcall _func_0008C970(void *self, float rate, float threshold, char mod
   }
 }
 
+#pragma optimize("", on)
 void _func_0008D130(int unaff_EBX)
 {
-  int _func_00133F30(...);
-  int _func_001378E0(...);
-  int _func_00137AB0(...);
-  *(unsigned int *)(*(int *)(unaff_EBX + 0x28) + 0x30) = (unsigned int)*(unsigned char *)(unaff_EBX + 0x20);
-  _func_00133F30(*(int *)(unaff_EBX + 0x28));
-  _func_001378E0(4, 7);
-  _func_00137AB0();
-}
+  struct Vec { float x, y, z; };
+  struct Vec4 { float x, y, z, w; };
+  struct Part { short unk0; short life; signed char type; char unk5[3]; Vec pos; char unk14[0xc]; struct Part *node; Part *next; };
+  struct Emitter { short unk0; short count; float width; char unk8[0xc]; float threshold; char unk18[4]; Part *parts; unsigned char color; char unk21[3]; unsigned char mode; char unk25[3]; int *obj; };
+  extern float D_002FE030[16];
+  extern float D_002FE080[16];
+  void func_00133F30(int *);
+  void func_001378E0(int, int);
+  void func_00137AB0(void);
+  void func_0012F7A0(Vec4 *, float *);
+  float func_00131220(float);
+  void func_0012F610(Vec *, float *);
+  void func_0012ECA0(Vec *, float);
+  Emitter *self = (Emitter *)unaff_EBX;
+  float inv = 0.0f;
+  int i;
 
-#pragma optimize("", on)
+  self->obj[12] = self->color;
+  func_00133F30(self->obj);
+  func_001378E0(4, 7);
+  for (i = 0; i < self->count; i++) {
+    Part *p = &self->parts[i];
+    short life = p->life;
+    Part *next = p->next;
+    if (life >= 2) {
+      if (life > 0)
+        inv = _D_001D27B0 / (float)life;
+      Vec4 a, b;
+      Vec v;
+      a.x = p->pos.x;
+      a.y = p->pos.y;
+      a.z = p->pos.z;
+      float width = self->width;
+      if (next) {
+        b.x = next->pos.x;
+        b.y = next->pos.y;
+        b.z = next->pos.z;
+      } else {
+        b.x = p->node->pos.x;
+        b.y = p->node->pos.y;
+        b.z = p->node->pos.z;
+      }
+      switch (p->type) {
+      case 2:
+        v.x = 0.0f;
+        v.y = width;
+        v.z = 0.0f;
+        ((void (__fastcall *)(Part *, Vec *, float, float, int))_func_0008C970)(p, &v, inv, self->threshold, self->mode);
+        break;
+      case 1:
+        v.x = width;
+        v.y = 0.0f;
+        v.z = 0.0f;
+        ((void (__fastcall *)(Part *, Vec *, float, float, int))_func_0008C970)(p, &v, inv, self->threshold, self->mode);
+        break;
+      case 0:
+        a.w = 1.0f;
+        b.w = 1.0f;
+        func_0012F7A0(&a, D_002FE030);
+        func_0012F7A0(&b, D_002FE030);
+        v.x = -(a.y - b.y);
+        v.y = a.x - b.x;
+        v.z = 0.0f;
+        {
+          float s = _D_001D27B0 / func_00131220(v.y * v.y + v.x * v.x);
+          v.x *= s;
+          v.y *= s;
+        }
+        func_0012F610(&v, D_002FE080);
+        func_0012ECA0(&v, width);
+        ((void (__fastcall *)(Part *, Vec *, float, float, int))_func_0008C970)(p, &v, inv, self->threshold, self->mode);
+        break;
+      }
+    }
+  }
+  func_00137AB0();
+}
 void func_0008D340(void)
 {
     extern int* D_002FE0C4;
@@ -86,7 +154,6 @@ void func_0008D3A0(void)
     void func_0011FED0(int, float *);
     void func_001304A0(float *, float *);
     void func_00138440(int);
-    void func_0008D130(int *);
     int **node = D_002FE0C4;
 
     if (node != 0) {
@@ -99,7 +166,7 @@ void func_0008D3A0(void)
         D_002FE030[14] = -(D_002FE030[2] * D_002FE030[12]) - D_002FE030[6] * D_002FE030[13] - D_002FE030[10] * D_002FE030[14];
         func_00138440(0);
         do {
-            func_0008D130(node[0]);
+            _func_0008D130((int)node[0]);
             node = (int **)node[1];
         } while (node != 0);
         func_00138440(1);
