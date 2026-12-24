@@ -151,36 +151,23 @@ int func_000B06B0()
 
 void func_000B0730(int param_1)
 {
-  int func_0011FD80(...);
-  int func_000688D0(...);
-  int func_001103D0(...);
-  int func_00116150(...);
-  int func_00122A70(...);
-  int func_0011B080(...);
-  int func_0011CD00(...);
-  int func_00128E60(...);
-  int func_00122AD0(...);
-  int func_00128590(...);
-  int func_0011E990(...);
-  int func_00115B10(...);
-  int func_00125060(...);
-  int func_00125B00(...);
-  int func_0011F220(...);
-  int func_00127AC0(...);
-  int func_00122940(...);
-  int func_00065F00(...);
-  int func_000AFB80(...);
-  int func_001271C0(...);
-  int func_00139A70(...);
-  int func_000B0D90(...);
-  int func_00127190(...);
-  int func_001004F0(...);
-  extern int D_00313AD4, D_00313AD8, D_00313ADC, D_00313AE0, D_00313AE8;
-  int func_000AFE90(...);
-  int func_000B06B0(...);
-  int func_00131780(...);
-  extern char D_001D76C4, D_001D29C7;
-  extern short D_00313A78, D_00313A7A, D_00313A7C;
+  int func_0011FD80(...); int func_000688D0(...); int func_001103D0(...); int func_00116150(...);
+  int func_00122A70(...); int func_0011B080(...); int func_0011CD00(...); int func_00128E60(...);
+  int func_00122AD0(...); int func_00128590(...); int func_0011E990(...); int func_00115B10(...);
+  int func_00125060(...); int func_00125B00(...); int func_0011F220(...); int func_00127AC0(...);
+  int func_00122940(...); int func_00065F00(...); int func_000AFB80(...); int func_001271C0(...);
+  int func_00139A70(...); int func_000B0D90(...); int func_00127190(...); int func_001004F0(...);
+  extern int D_00313AD4;
+  extern int D_00313AD8;
+  extern int D_00313ADC;
+  extern int D_00313AE0;
+  extern int D_00313AE8;
+  int func_000AFE90(...); int func_000B06B0(...); int func_00131780(...);
+  extern char D_001D76C4;
+  extern char D_001D29C7;
+  extern short D_00313A78;
+  extern short D_00313A7A;
+  extern short D_00313A7C;
   int func_00100B90(...);
   int func_00100BC0(float);
   int func_00100BE0(float);
@@ -190,15 +177,19 @@ void func_000B0730(int param_1)
   int func_00116A90(...);
   extern char D_0000FA00;
   int func_00131990(...);
+  unsigned int new_var;
   extern char D_001D788C;
-  extern int D_00313A74, D_00313AB8;
+  extern int D_00313A74;
+  extern volatile int D_00313AB8;
   int func_00120BF0(...);
-  extern char D_001D8B38, D_001D8B2C;
+  extern char D_001D8B38;
+  extern char D_001D8B2C;
   int func_00120F80(...);
   extern int D_00313B60;
   int func_001229B0(...);
   extern char D_001D8B1C;
-  extern int D_002EEC50, D_002EECA8;
+  extern int D_002EEC50;
+  extern int D_002EECA8;
   int func_00063F30(...);
   extern unsigned int D_001E46B4;
   extern int D_00313B00;
@@ -206,22 +197,19 @@ void func_000B0730(int param_1)
   extern int D_00313A9C;
   int func_000AFB90(...);
   extern char D_001D76BC;
-  int func_000EC970(...);
-  int func_000AF0B0(...);
-  int func_000F9910(...);
-  int func_000FE410(...);
-  int func_001085D0(...);
-  int func_0009F010(...);
-  extern unsigned char D_00311518, D_00311515, D_00311516;
+  int func_000EC970(...); int func_000AF0B0(...); int func_000F9910(...); int func_000FE410(...);
+  int func_001085D0(...); int func_0009F010(...);
+  extern unsigned char D_00311518;
+  extern unsigned char D_00311515;
+  extern unsigned char D_00311516;
   extern int D_00313B54;
   int func_001317D0(...);
-
   func_0011FD80(param_1);
   func_000688D0();
   func_001103D0();
   func_00116150();
   func_00122A70();
-  func_0011B080(0);
+  func_0011B080(new_var = 0);
   func_0011CD00();
   func_00128E60();
   func_00122AD0();
@@ -255,9 +243,9 @@ void func_000B0730(int param_1)
   D_00313A7A = 10;
   D_00313A7C = 10;
   func_00100B90();
-  func_00100BC0((float)((long double)(int)D_00313A78 * D_001D29E0));
-  func_00100BE0((float)((long double)(int)D_00313A7A * D_001D29E0));
-  func_00100C10((float)((long double)(int)D_00313A7C * D_001D29E0));
+  func_00100BC0((float) (((double) ((int) D_00313A78)) * D_001D29E0));
+  func_00100BE0((float) (((double) ((int) D_00313A7A)) * D_001D29E0));
+  func_00100C10((float) (((double) ((int) D_00313A7C)) * D_001D29E0));
   D_00313B1C = func_00116A90(&D_0000FA00, 1, 1);
   func_000688D0();
   func_00131990(&D_001D788C);
@@ -270,7 +258,7 @@ void func_000B0730(int param_1)
   D_002EEC50 = 0x4019999a;
   D_002EECA8 = 0x404ccccd;
   func_00063F30(D_00313B60, 0x4019999a, 0x404ccccd);
-  D_00313B00 = func_0013B320((float)(double)D_001E46B4);
+  D_00313B00 = func_0013B320((float)D_001E46B4);
   func_000688D0();
   D_00313A9C = func_000AFB90(&D_001D76BC);
   func_000688D0();
@@ -331,6 +319,29 @@ void __cdecl _func_000B09A0(void)
 }
 
 #pragma optimize("t", on)
+struct SaveLevel {
+    unsigned char flag;
+    float times[100];
+    unsigned char pad194[0x25c - 0x194];
+    unsigned char items[64];
+    unsigned short u29c;
+    unsigned short u29e;
+    int i2a0;
+    int i2a4;
+    unsigned char pad2a8[0x2b4 - 0x2a8];
+};
+struct SaveSlot {
+    signed char name[32];
+    SaveLevel levels[6];
+    unsigned short u1058;
+    unsigned char b105a, b105b, b105c;
+    signed char c105d, c105e;
+    unsigned short u1060;
+    signed char c1062, c1063;
+    unsigned char b1064, b1065;
+    short s1066;
+    int i1068;
+};
 void func_000B0AC0(int *sum) {
  extern int D_00313B90; extern int D_00313BAC;
  int base, group, f, n, i;
