@@ -77,11 +77,24 @@
       Matrix inv;
       Matrix omtx;
       Vec3 opos;
+#if VECS == 0
       Vec4 opt;
       Vec4 pt;
       Matrix mtx;
       Vec3 box;
       int i;
+#elif VECS == 1
+      Vec4 pt;
+      Vec4 opt;
+      Matrix mtx;
+      Vec3 box;
+      int i;
+#elif VECS == 2
+      Vec3 box;
+      Matrix mtx;
+      int i;
+      Vec4 pt;
+#endif
 
       step = *(float *)(param_1 + 0xf8);
       func_00110060(*(int *)(param_1 + 0x2c), &mtx);
