@@ -13,6 +13,56 @@ struct Config1CE80 { union { double align; char bytes[244]; }; };
 
 extern "C" void* __cdecl memset(void*,int,unsigned);
 #pragma optimize("y", on)
+void func_0001CC10(char *obj)
+{
+  struct Vec { float x, y, z; };
+  struct Params { int flags; float scale[3]; Vec a, b; float f28, f2c, f30, f34; float color[3][4]; float f68, f6c, f70, f74, f78, f7c, f80; };
+  void *func_0009C7A0(char *, void *, int);
+  void func_0011EC30(int, void *);
+  void func_001160E0(int, int, int, int, int);
+  extern char D_001D2FFC, D_001D2FF0, D_001D2FDC, D_001D2FC4, D_001D2FB4, D_001D2FA0, D_001D2F98, D_001D2F8C, D_001D2F80, D_001D2F78, D_001D2F70, D_001D2F64, D_001D2F5C, D_001D2F54;
+  extern float D_001D27B8;
+  union { double align; Params p; } u;
+  float time;
+
+  memset(&u.p, 0, sizeof(u.p));
+  time = *(float *)func_0009C7A0(obj, &D_001D2FFC, 0);
+  u.p.scale[0] = u.p.scale[1] = u.p.scale[2] = *(float *)func_0009C7A0(obj, &D_001D2FF0, 0);
+  u.p.a = *(Vec *)func_0009C7A0(obj, &D_001D2FDC, 0);
+  u.p.b = *(Vec *)func_0009C7A0(obj, &D_001D2FC4, 0);
+  u.p.f28 = *(float *)func_0009C7A0(obj, &D_001D2FB4, 0);
+  u.p.f2c = *(float *)func_0009C7A0(obj, &D_001D2FA0, 0);
+  u.p.f30 = *(float *)func_0009C7A0(obj, &D_001D2F98, 0);
+  u.p.f34 = *(float *)func_0009C7A0(obj, &D_001D2F8C, 0);
+  u.p.color[0][0] = 1.0f;
+  u.p.color[0][1] = 1.0f;
+  u.p.color[0][2] = 1.0f;
+  u.p.color[0][3] = 1.0f;
+  u.p.color[1][0] = 1.0f;
+  u.p.color[1][1] = 1.0f;
+  u.p.color[1][2] = 1.0f;
+  u.p.color[1][3] = 1.0f;
+  u.p.color[2][0] = 1.0f;
+  u.p.color[2][1] = 1.0f;
+  u.p.color[2][2] = 1.0f;
+  u.p.color[2][3] = 1.0f;
+  u.p.color[0][3] = *(float *)func_0009C7A0(obj, &D_001D2F80, 0);
+  u.p.color[1][3] = *(float *)func_0009C7A0(obj, &D_001D2F78, 0);
+  u.p.color[2][3] = *(float *)func_0009C7A0(obj, &D_001D2F70, 0);
+  u.p.f68 = *(float *)func_0009C7A0(obj, &D_001D2F64, 0);
+  u.p.f6c = *(float *)func_0009C7A0(obj, &D_001D2F5C, 0);
+  u.p.f70 = *(float *)func_0009C7A0(obj, &D_001D2F54, 0);
+  u.p.f74 = 0.0f;
+  u.p.f78 = 0.0f;
+  u.p.f7c = 1.0f;
+  u.p.f80 = 1.0f;
+  func_0011EC30(*(int *)(obj + 0x110), &u.p);
+  if ((long double)D_001D27B8 == (long double)time)
+    func_001160E0(*(int *)(obj + 0x110), 1, 0, 1, 0);
+  else
+    func_001160E0(*(int *)(obj + 0x110), 1, 0, (int)time, 0);
+}
+
 char *func_0001CE80(char *input,int param) {
  int func_00116A90(...),object_get_property(...),func_001313C0(...),func_0011E840(...),func_0011B4F0(...),func_0011E7E0(...),func_00117100(...),func_0011E800(...),func_00117130(...),func_0011DD60(...),func_0011E830(...),func_0001D2D0(...),func_0011E3A0(...),func_0011E9E0(...),func_0001CC10(...);
  void __stdcall func_0001C990(char*);
