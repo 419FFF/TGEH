@@ -191,6 +191,7 @@
           FADE_DOOR(d5, D_0031FE14, D_0031FD44, D_0031FE08, D_0031FD38, on);
           func_000F9C00(D_00308158, D_001DBA9C);
         } else if (i == 10) {
+#endif
           LIGHT(D_0031FCF0, D_0031FD78, 1);
           LIGHT(D_0031FCF3, D_0031FD84, 1);
           LIGHT(D_0031FCF7, D_0031FD94, 0);
