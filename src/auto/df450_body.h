@@ -76,7 +76,7 @@
           func_000DED00(3);
         } else if (i == 1) {
           SHOW(2, 1);
-          func_000DED00(5);
+          func_000DEC50(5, 11, 8, 2);
         } else if (i == 2) {
           SHOW(1, 1);
           func_000DED00(4);
