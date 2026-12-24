@@ -4,6 +4,9 @@
 struct Wave139200 { unsigned short tag,channels; unsigned int rate,average; unsigned short block,bits,extra; };
 #pragma pack(pop)
 struct Desc139200 { unsigned int flags,size; void* format; unsigned int a,b,c; };
+struct SaveHeader138E80 { int size; unsigned char sig[20]; };
+struct SystemTime138E80 { unsigned short year, month, dayOfWeek, day, hour, minute, second, milliseconds; };
+struct FileAttr138E80 { unsigned long attributes; unsigned long created[2]; unsigned long accessed[2]; unsigned long written[2]; unsigned long sizeHigh, sizeLow; };
 extern "C" void *memset(void *, int, unsigned int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" char *strcat(char *, const char *);
