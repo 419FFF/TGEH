@@ -713,15 +713,90 @@ extern int D_0031FD90, D_0031FD94, D_0031FD98, D_0031FD9C, D_0031FDA0, D_0031FDA
   func_000DF3F0();
 }
 /* end */
+#include "common.h"
+#include "ghidra.h"
+#include <xmmintrin.h>
+#include "water_puzzle.h"
 void func_000DF450(void)
 {
-  extern int g_waterPipes[];
-  extern int g_waterPipeSounds[];
-  extern int g_waterMeshes[];
-  extern unsigned char g_waterMeshVisible[];
+  extern int D_0031FD00[6];
+  extern float D_0031FE1C[6];
+  extern int D_0031FD4C[6];
+  extern int D_0031FCB8[13];
+  extern int D_0031FDE8[13];
+  extern float D_0031FD18[13];
+  extern int D_0031FDB4[13];
+  extern int D_0031FD10;
+  extern int D_0031FD14;
+  extern int D_0031FE04;
+  unsigned char new_var7;
+  extern int D_0031FE08;
+  extern int D_0031FE10;
+  unsigned short pad;
+  extern int D_0031FE14;
+  extern float D_0031FD34;
+  extern float D_0031FD38;
+  extern float D_0031FD40;
+  extern float D_0031FD44;
+  int new_var12;
+  extern char D_0031FCEC;
+  extern char D_0031FCED;
+  extern char D_0031FCEE;
+  int new_var3;
+  int new_var8;
+  extern char D_0031FCEF;
+  extern char D_0031FCF0;
+  int new_var10;
+  extern char D_0031FCF1;
+  extern char D_0031FCF2;
+  extern char D_0031FCF4;
+  extern char D_0031FCF5;
+  extern char D_0031FCF6;
+  extern char D_0031FCF7;
+  extern char D_0031FCF8;
+  extern char D_0031FCF9;
+  extern char D_0031FCFA;
+  extern char D_0031FCFC;
+  extern char D_0031FCFD;
+  extern char D_0031FCFE;
+  extern int D_0031FD68;
+  extern int D_0031FD6C;
+  long new_var2;
+  extern int D_0031FD70;
+  extern int D_0031FD74;
+  extern int D_0031FD78;
+  unsigned int new_var5;
+  extern int D_0031FD7C;
+  extern int D_0031FD80;
+  extern int D_0031FD84;
+  extern int D_0031FD88;
+  extern int D_0031FD8C;
+  extern int D_0031FD90;
+  extern int D_0031FD94;
+  extern int D_0031FD98;
+  extern int D_0031FD9C;
+  extern int D_0031FDA0;
+  extern int D_0031FDA4;
+  extern int D_0031FDA8;
+  int new_var11;
+  extern int D_0031FDAC;
+  extern int D_0031FDB0;
   extern int D_00308158;
   extern char D_001DBA9C[];
+  extern const float D_001DBAB0;
+  extern const float D_001DB888;
+  int new_var4;
+  extern const float D_001DB884;
+  extern const float D_001DB3CC;
+  extern const float D_001D7B70;
+  int new_var9;
+  int new_var6;
+  extern const float D_001D27B0;
+  extern const float D_001D27FC;
+  volatile unsigned long new_var;
+  extern const float D_001D3ADC;
   int func_0011BDD0(int, int);
+  void func_000DED00(int);
   void func_0012F120(void *);
   void func_0012FE20(void *, float, float, float);
   void func_0012E650(void *, int);
@@ -729,36 +804,56 @@ void func_000DF450(void)
   void func_0012E590(void *, int);
   void func_001105E0(int, void *, int);
   void func_00110330(int, int);
+  void func_000DEC50(int, int, int, int);
   void func_000F9C00(int, char *);
   void func_00116130(int, float);
-  __declspec(align(16)) float rot[16];
-  __declspec(align(16)) float m[16];
+  void func_000DF3F0(void);
+  __m128 dummy = _mm_setzero_ps();
   unsigned int i;
   int obj;
   int node;
-
-  for (i = 0; i < 13; i++) {
-    obj = g_waterPipes[i];
-    node = func_0011BDD0(*(int *)(obj + 0xe0), 0);
-    if (node != 0) {
-      *(int *)(*(int *)(node + 8) + 8) = 0;
-      *(int *)(*(int *)(node + 8) + 0xc) = 0;
-      (*(short *)(*(int *)(obj + 0xe0) + 0x2a))--;
+  extern char D_0031FCF3;
+  int d4;
+  int d5;
+  char f2;
+  float f;
+  float rot[16];
+  float m[16];
+  int *objects = D_0031FCB8;
+  for (i = 13; i; --i, ++objects)
+  {
+    ;
+    new_var2 = obj;
+    node = func_0011BDD0(*((int *) (new_var2 + 0xe0)), 0);
+    if (node != 0)
+    {
+      *((int *) ((*((int *) (node + 8))) + 8)) = 0;
+      *((int *) ((*((int *) (node + 8))) - (-0xc))) = 0;
+      new_var6 = (*objects) + 0xe0;
+      (*((short *) ((*((int *) new_var6)) + 0x2a)))--;
     }
   }
 
-  // turn the rockers
-  for (i = 0; i < 6; i++) {
-    if (D_0031FD00[i] == 2) {
-      D_0031FE1C[i] -= 0.015f;
-      if (D_0031FE1C[i] < -0.15707964f) {
+  for (i = 0; i < 6; i++)
+  {
+    if (D_0031FD00[i] == 2)
+    {
+      D_0031FE1C[i] -= D_001DBAB0;
+      if (D_0031FE1C[i] < D_001DB888)
+      {
         D_0031FE1C[i] = -0.15707964f;
         D_0031FD00[i] = 0;
         func_000DED00(i);
       }
-    } else if (D_0031FD00[i] == 3) {
-      D_0031FE1C[i] += 0.015f;
-      if (D_0031FE1C[i] > 0.15707964f) {
+    }
+    else
+      if (D_0031FD00[i] == 3)
+    {
+      f = D_0031FE1C[i];
+      f = f + D_001DBAB0;
+      D_0031FE1C[i] = f;
+      if (f > D_001DB884)
+      {
         D_0031FE1C[i] = 0.15707964f;
         D_0031FD00[i] = 1;
         func_000DED00(i);
@@ -774,154 +869,259 @@ void func_000DF450(void)
   }
 
   func_0012F120(m);
-  for (i = 0; i < 13; i++) {
-    obj = g_waterPipes[i];
-    node = func_0011BDD0(*(int *)(obj + 0xe0), 0);
+  for (i = 0; i < 13; i++)
+  {
+    obj = D_0031FCB8[i];
+    new_var12 = 1;
+    node = func_0011BDD0(*((int *) (obj - (-0xe0))), 0);
+    new_var4 = obj + 0xe0;
     if (node == 0)
+    {
       continue;
-    switch (D_0031FDE8[i]) {
-    case 0:
-      D_0031FD18[i] = 0.0f;
-      break;
-    case 1:
-      D_0031FD18[i] += 0.005f;
-      if (D_0031FD18[i] > 0.48f) {
-        D_0031FD18[i] = 0.5f;
-        D_0031FDE8[i] = 2;
-        if (i == 0) {
-          g_waterMeshVisible[0] = 1;
-          func_00110330(g_waterMeshes[0], 1);
-          func_000DED00(3);
-        } else if (i == 1) {
-          g_waterMeshVisible[2] = 1;
-          func_00110330(g_waterMeshes[2], 1);
-          func_000DED00(5);
-        } else if (i == 2) {
-          g_waterMeshVisible[1] = 1;
-          func_00110330(g_waterMeshes[1], 1);
-          func_000DED00(4);
-        } else if (i == 3) {
-          g_waterMeshVisible[13] = 1;
-          func_00110330(g_waterMeshes[13], 1);
-        } else if (i == 4) {
-          g_waterMeshVisible[14] = 1;
-          func_00110330(g_waterMeshes[14], 1);
-        } else if (i == 5) {
-          g_waterMeshVisible[15] = 1;
-          func_00110330(g_waterMeshes[15], 1);
-        } else if (i == 6) {
-          g_waterMeshVisible[16] = 1;
-          func_00110330(g_waterMeshes[16], 1);
-        } else if (i == 7) {
-          g_waterMeshVisible[17] = 1;
-          func_00110330(g_waterMeshes[17], 1);
-        } else if (i == 8) {
-          g_waterMeshVisible[18] = 1;
-          func_00110330(g_waterMeshes[18], 1);
-        } else if (i == 9) {
-          g_waterMeshVisible[5] = 1;
-          func_00110330(g_waterMeshes[5], 1);
-          g_waterMeshVisible[8] = 1;
-          func_00110330(g_waterMeshes[8], 1);
-          g_waterMeshVisible[9] = 0;
-          func_00110330(g_waterMeshes[9], 0);
-          g_waterMeshVisible[10] = 1;
-          func_00110330(g_waterMeshes[10], 1);
-          func_000DED00(0);
-          func_000DED00(1);
-          func_000F9C00(D_00308158, D_001DBA9C);
-        } else if (i == 11) {
-          g_waterMeshVisible[3] = 1;
-          func_00110330(g_waterMeshes[3], 1);
-          g_waterMeshVisible[6] = 1;
-          func_00110330(g_waterMeshes[6], 1);
-          g_waterMeshVisible[10] = 0;
-          func_00110330(g_waterMeshes[10], 0);
-          g_waterMeshVisible[11] = 1;
-          func_00110330(g_waterMeshes[11], 1);
-          func_000DED00(1);
-          func_000DED00(2);
-          func_000F9C00(D_00308158, D_001DBA9C);
-        } else if (i == 10) {
-          g_waterMeshVisible[4] = 1;
-          func_00110330(g_waterMeshes[4], 1);
-          g_waterMeshVisible[7] = 1;
-          func_00110330(g_waterMeshes[7], 1);
-          g_waterMeshVisible[11] = 0;
-          func_00110330(g_waterMeshes[11], 0);
-          func_000DED00(2);
-          func_000F9C00(D_00308158, D_001DBA9C);
-        } else if (i == 12) {
-          g_waterMeshVisible[12] = 1;
-          func_00110330(g_waterMeshes[12], 1);
+    }
+    new_var7 = i;
+    switch (D_0031FDE8[new_var7] & 0xFFFFFFFFFFFFFFFFu)
+    {
+      case 0:
+        D_0031FD18[new_var7] = 0.0f;
+        break;
+
+      case 1:
+        f = D_0031FD18[new_var7];
+        f = 0.005f + f;
+        D_0031FD18[new_var7] = f;
+        if (f > D_001DB3CC)
+      {
+        D_0031FD18[new_var7] = 0.5f;
+        D_0031FDE8[new_var7] = 2;
+        if (new_var7 == 0)
+        {
+          LIGHT(D_0031FCEC, D_0031FD68, new_var12);
+          func_000DEC50(3, 6, 9, 0);
+          FADE_DOOR4();
+          FADE_DOOR5();
+        }
+        else
+          if (new_var7 == new_var12)
+        {
+          LIGHT(D_0031FCEE, D_0031FD70, new_var12);
+          FADE_DOOR5();
+        }
+        else
+        {
+          new_var = D_0031FDAC;
+          if (new_var7 == 2)
+          {
+            LIGHT(D_0031FCED, D_0031FD6C, new_var12);
+            FADE_DOOR4();
+            FADE_DOOR5();
+          }
+          else
+            if (new_var7 == 3)
+          {
+            LIGHT(D_0031FCF9, D_0031FD9C, new_var12);
+          }
+          else
+            if (new_var7 == 4)
+          {
+            LIGHT(D_0031FCFA, D_0031FDA0, 1);
+          }
+          else
+            if (new_var7 == 5)
+          {
+            LIGHT(D_0031FD40, D_0031FDA4, 1);
+          }
+          else
+            if (new_var7 == 6)
+          {
+            LIGHT(D_0031FCFC, D_0031FDA8, 1);
+          }
+          else
+            if (new_var7 == 7)
+          {
+            LIGHT(D_0031FCFD, new_var, 1);
+          }
+          else
+            if (new_var7 == 8)
+          {
+            LIGHT(D_0031FCFE, D_0031FDB0, 1);
+          }
+          else
+            if (new_var7 == 9)
+          {
+            LIGHT(D_0031FCF1, D_0031FD7C, 1);
+            LIGHT(D_0031FCF4, D_0031FD88, 1);
+            LIGHT(D_0031FCF5, D_0031FD8C, 0);
+            LIGHT(D_0031FCF6, D_0031FD90, 1);
+            func_000DEC50(0, 0, 3, 9);
+            func_000DEC50(1, 1, 4, 10);
+            func_000DEC50(2, 5, 2, 11);
+            func_000DEC50(3, 6, 9, 0);
+            d4 = D_0031FD10;
+            FADE_DOOR(d4, D_0031FE04, D_0031FD34, D_0031FE10, D_0031FD40, D_0031FCED);
+            d5 = D_0031FD14;
+            f2 = D_0031FCEE;
+            FADE_DOOR(d5, D_0031FE14, D_0031FD44, D_0031FE08, D_0031FD38, f2);
+            func_000DEC50(1, 1, 4, 10);
+            func_000DEC50(2, 5, 2, 11);
+            func_000DEC50(3, 6, 9, 0);
+            FADE_DOOR(d4, D_0031FE04, D_0031FD34, D_0031FE10, D_0031FD40, D_0031FCED);
+            FADE_DOOR(d5, D_0031FE14, D_0031FD44, D_0031FE08, D_0031FD38, f2);
+            func_000F9C00(D_00308158, D_001DBA9C);
+          }
+          else
+          {
+            new_var8 = new_var7 == (12 & 0xFFFFFFFFFFFFFFFFu);
+            if (new_var7 == 11)
+            {
+              LIGHT(D_0031FCEF, D_0031FD74, 1);
+              LIGHT(D_0031FCF2, D_0031FD80, 1);
+              LIGHT(D_0031FCF6, D_0031FD90, 0);
+              LIGHT(D_0031FCF7, D_0031FD94, 1);
+              func_000DEC50(1, 1, 4, 10);
+              func_000DEC50(2, 5, 2, 11);
+              func_000DEC50(3, 6, 9, 0);
+              d4 = D_0031FD10;
+              FADE_DOOR(d4, D_0031FE04, D_0031FD34, D_0031FE10, D_0031FD40, D_0031FCED);
+              d5 = D_0031FD14;
+              f2 = D_0031FCEE;
+              FADE_DOOR(d5, D_0031FE14, D_0031FD44, D_0031FE08, D_0031FD38, f2);
+              func_000DEC50(2, 5, 2, 11);
+              func_000DEC50(3, 6, 9, 0);
+              FADE_DOOR(d4, D_0031FE04, D_0031FD34, D_0031FE10, D_0031FD40, D_0031FCED);
+              FADE_DOOR(d5, D_0031FE14, D_0031FD44, D_0031FE08, D_0031FD38, f2);
+              func_000F9C00(D_00308158, D_001DBA9C);
+            }
+            else
+              if (new_var7 == 10)
+            {
+              LIGHT(D_0031FCF0, D_0031FD78, 1);
+              LIGHT(D_0031FCF3, D_0031FD84, 1);
+              LIGHT(D_0031FCF7, D_0031FD94, 0);
+              func_000DEC50(2, 5, 2, 11);
+              func_000DEC50(3, 6, 9, 0);
+              FADE_DOOR4();
+              FADE_DOOR5();
+              func_000F9C00(D_00308158, D_001DBA9C);
+            }
+            else
+              if (new_var8)
+            {
+              LIGHT(D_0031FCF8, D_0031FD98, 1);
+            }
+          }
         }
       }
-      break;
-    case 2:
-      D_0031FD18[i] = 0.5f;
-      break;
-    case 3:
-      D_0031FD18[i] += 0.005f;
-      if (D_0031FD18[i] > 0.98f) {
-        D_0031FD18[i] = 0.0f;
-        D_0031FDE8[i] = 0;
-        if (i == 0) {
-          g_waterMeshVisible[0] = 0;
-          func_00110330(g_waterMeshes[0], 0);
-          func_000DED00(3);
-        } else if (i == 1) {
-          g_waterMeshVisible[2] = 0;
-          func_00110330(g_waterMeshes[2], 0);
-          func_000DED00(5);
-        } else if (i == 2) {
-          g_waterMeshVisible[1] = 0;
-          func_00110330(g_waterMeshes[1], 0);
-          func_000DED00(4);
-        } else if (i == 3) {
-          g_waterMeshVisible[13] = 0;
-          func_00110330(g_waterMeshes[13], 0);
-        } else if (i == 4) {
-          g_waterMeshVisible[14] = 0;
-          func_00110330(g_waterMeshes[14], 0);
-        } else if (i == 5) {
-          g_waterMeshVisible[15] = 0;
-          func_00110330(g_waterMeshes[15], 0);
-        } else if (i == 6) {
-          g_waterMeshVisible[16] = 0;
-          func_00110330(g_waterMeshes[16], 0);
-        } else if (i == 7) {
-          g_waterMeshVisible[17] = 0;
-          func_00110330(g_waterMeshes[17], 0);
-        } else if (i == 8) {
-          g_waterMeshVisible[18] = 0;
-          func_00110330(g_waterMeshes[18], 0);
-        } else if (i == 9) {
-          g_waterMeshVisible[5] = 0;
-          func_00110330(g_waterMeshes[5], 0);
-          g_waterMeshVisible[8] = 0;
-          func_00110330(g_waterMeshes[8], 0);
-        } else if (i == 10) {
-          g_waterMeshVisible[4] = 0;
-          func_00110330(g_waterMeshes[4], 0);
-          g_waterMeshVisible[7] = 0;
-          func_00110330(g_waterMeshes[7], 0);
-        } else if (i == 11) {
-          g_waterMeshVisible[3] = 0;
-          func_00110330(g_waterMeshes[3], 0);
-          g_waterMeshVisible[6] = 0;
-          func_00110330(g_waterMeshes[6], 0);
-        } else if (i == 12) {
-          g_waterMeshVisible[12] = 0;
-          func_00110330(g_waterMeshes[12], 0);
+        break;
+
+      case 2:
+        D_0031FD18[new_var7] = 0.5f;
+        break;
+
+      case 3:
+        f = D_0031FD18[new_var7];
+        new_var11 = 0;
+        f = 0.005f + f;
+        new_var3 = new_var7 == 0;
+        D_0031FD18[new_var7] = f;
+        if (f > D_001D7B70)
+      {
+        new_var9 = 1;
+        D_0031FD18[new_var7] = 0.0f;
+        new_var4 = obj + 0xe0;
+        new_var10 = 4;
+        new_var5 = 8;
+        D_0031FDE8[new_var7] = 0;
+        if (new_var3)
+        {
+          LIGHT(D_0031FCEC, D_0031FD68, 0);
+          func_000DEC50(3, 6, 9, new_var11);
+          FADE_DOOR4();
+          FADE_DOOR5();
+        }
+        else
+          if (new_var7 == new_var9)
+        {
+          LIGHT(D_0031FCEE, D_0031FD70, 0);
+          func_000DEC50(5, 11, new_var5, 2);
+        }
+        else
+          if (new_var7 == 2)
+        {
+          LIGHT(D_0031FCED, D_0031FD6C, 0);
+          func_000DEC50(new_var10, 7, 10, new_var9);
+          func_000DEC50(5, 11, new_var5, 2);
+        }
+        else
+        {
+          D_0031FD44 = new_var7 == new_var10;
+          if (new_var9)
+          {
+          }
+          if (new_var7 == 3)
+          {
+            LIGHT(D_0031FCF9, D_0031FD9C, 0);
+          }
+          else
+            if (D_0031FD44)
+          {
+            LIGHT(D_0031FCFA, D_0031FDA0, 0);
+          }
+          else
+            if (new_var7 == 5)
+          {
+            LIGHT(D_0031FD40, D_0031FDA4, 0);
+          }
+          else
+            if (new_var7 == 6)
+          {
+            LIGHT(D_0031FCFC, D_0031FDA8, 0);
+          }
+          else
+          {
+            new_var3 = new_var7;
+            if (new_var3 == 7)
+            {
+              LIGHT(D_0031FCFD, new_var, 0);
+            }
+            else
+              if (new_var7 == new_var5)
+            {
+              LIGHT(D_0031FCFE, D_0031FDB0, 0);
+            }
+            else
+              if (new_var7 == 9)
+            {
+              LIGHT(D_0031FCF1, D_0031FD7C, 0);
+              LIGHT(D_0031FCF4, D_0031FD88, 0);
+            }
+            else
+              if (new_var7 == 10)
+            {
+              LIGHT(D_0031FCF0, D_0031FD78, 0);
+              LIGHT(D_0031FCF3, D_0031FD84, 0);
+            }
+            else
+              if (new_var7 == 11)
+            {
+              LIGHT(D_0031FCEF, D_0031FD74, 0);
+              LIGHT(D_0031FCF2, D_0031FD80, 0);
+            }
+            else
+              if (new_var7 == 12)
+            {
+              LIGHT(D_0031FCF8, D_0031FD98, 0);
+            }
+          }
         }
       }
-      break;
+        break;
+
     }
 
-    m[8] = 0.0f;
-    m[9] = 0.0f;
-    func_00116130(g_waterPipeSounds[i], (1.0f - D_0031FD18[i]) * 100.0f);
-    (*(short *)(*(int *)(obj + 0xe0) + 0x2a))--;
+    m[new_var5] = (m[9] = 0.0f);
+    func_00116130(D_0031FDB4[new_var7], (D_001D27B0 - D_0031FD18[new_var7]) * D_001D27FC);
+    (*((short *) ((*((int *) new_var4)) + 0x2a)))--;
   }
 
   func_000DF3F0();
