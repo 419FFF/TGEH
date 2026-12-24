@@ -65,6 +65,15 @@
             if (p && *p != 0.0f)
                 *p = 1.0f;
         }
+#if K & 16
+        if (func_0011B4F0(g_player->name, D_001D734C) == 0)
+            D_00324948 = D_00324884;
+        else if (func_0011B4F0(g_player->name, D_001D42F0) == 0)
+            D_00324948 = D_0032485C;
+        else
+            D_00324948 = D_00324888;
+        D_00324944 = *(char *)(D_00324948->node + 0x20) & 1;
+#else
         if (func_0011B4F0(g_player->name, D_001D734C) == 0)
             obj = D_00324884;
         else if (func_0011B4F0(g_player->name, D_001D42F0) == 0)
@@ -73,6 +82,7 @@
             obj = D_00324888;
         D_00324948 = obj;
         D_00324944 = *(char *)(obj->node + 0x20) & 1;
+#endif
         func_000F6210(D_003248E8[0]);
         func_00110060(D_00313B60, mtx);
         D_003248C8 = mtx[12];
