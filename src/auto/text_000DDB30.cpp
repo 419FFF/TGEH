@@ -59,7 +59,7 @@ void _func_000DDB30(void) {
     int func_0011F890(char *, void *);
     int func_0011FD30(int, int);
     int func_0012F120(float *);
-    int func_0012FE20(float *, int, int, int);
+    int func_0012FE20(float *, int, int, float);
     int func_001105E0(int, float *, int);
     int func_0010FB70(int, int, int);
     char *func_0009CC90(int, char *);
