@@ -983,10 +983,12 @@ void func_00074900(int param_1)
     func_00103430(D_002FA59C);
     func_000B0E80(D_002FA588, 1);
     {
-      unsigned char a = D_0031151B, b = D_00311516, c = D_00311515, d = D_0031151A;
+      unsigned char d = D_0031151A;
       int e = *(int *)&D_00311518;
-      int index = D_002FA588 * 0x106c + (int)D_00313BAC;
-      func_0009F0C0(index);
+      unsigned char a = D_0031151B;
+      unsigned char c = D_00311515;
+      unsigned char b = D_00311516;
+      func_0009F0C0(D_002FA588 * 0x106c + (int)D_00313BAC);
       *(unsigned short *)&D_00311518 = (unsigned short)e;
       D_0031151A = d;
       D_0031151B = a;
