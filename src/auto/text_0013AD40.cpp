@@ -52,6 +52,18 @@ longdouble func_0013ADC0(int param_1)
   return (longdouble)*(float *)(param_1 + 0x18);
 }
 
+static __forceinline void setName_0013AEC0(char *dst, volatile int *len, const char *src)
+{
+  int i = 0;
+  while (src[i])
+  {
+    dst[i] = src[i];
+    i++;
+  }
+  dst[i] = 0;
+  *len = i;
+}
+
 void func_0013ADD0(int param_1)
 {
   extern undefined4 D_001E8878;
