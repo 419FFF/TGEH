@@ -96,11 +96,11 @@ static __declspec(noinline) void _func_00140328(char *p, int offset)
     }
 }
 extern "C" void *memcpy(void *, const void *, unsigned int);
-#pragma optimize("y", off)
+extern "C" char *strcpy(char *, const char *);
+#pragma intrinsic(strcpy)
 static __declspec(noinline) char *_func_0014034B(STRFLT_0014054B *pflt, char *buf, int ndec, int caps, char g_fmt)
 {
   extern char D_002E8EE4;
-  extern char D_001E1B24[];
   char *p;
   int exp;
   if (g_fmt)
@@ -109,12 +109,10 @@ static __declspec(noinline) char *_func_0014034B(STRFLT_0014054B *pflt, char *bu
   if (pflt->sign == '-')
     *p++ = '-';
   if (ndec > 0) {
-    p[0] = p[1];
-    p++;
-    *p = D_002E8EE4;
+    *p = *(p + 1);
+    *(++p) = D_002E8EE4;
   }
-  p = p + ndec + (g_fmt == 0);
-  memcpy(p, D_001E1B24, 6);
+  p = strcpy(p + ndec + (!g_fmt), "e+000");
   if (caps)
     *p = 'E';
   p++;
@@ -138,7 +136,6 @@ static __declspec(noinline) char *_func_0014034B(STRFLT_0014054B *pflt, char *bu
   }
   return buf;
 }
-#pragma optimize("", on)
 int _func_001403F4(int *p, int width, int prec, int mode)
 {
     extern int _func_00144EDD(int, int, int *, char *);
