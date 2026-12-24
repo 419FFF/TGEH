@@ -8,18 +8,24 @@ extern "C" unsigned int __cdecl strlen(const char *);
 
 extern "C" void *memset(void *, int, unsigned int);
 
+struct Glyph105990 { char code; float x, y, w, h; char pad[3]; unsigned char alpha; };
+
 void func_00105990(void)
 {
-    struct Glyph { char code; float x, y, w, h; char pad[3]; unsigned char alpha; };
     extern int D_003250E8, D_003250F8;
     extern char D_00325098[];
     int func_0011BDD0(int, int);
     void func_00133F30(int *);
     void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
+    struct Glyph {
+        char code; float x, y, w, h; char pad[3]; unsigned char alpha;
+        void Draw(float *uv, float *col) { func_0011E4A0(x, y, w, h + 10.0f, uv, uv + 2, col, 1.0f); }
+    };
     float uv[4];
     float col[4];
     int cfg[21];
     int i;
+    Glyph *g;
 
     memset(cfg, 0, sizeof(cfg));
     col[0] = 1.0f; col[1] = 1.0f; col[2] = 1.0f; col[3] = 1.0f;
@@ -33,8 +39,7 @@ void func_00105990(void)
     cfg[18] = 6;
     cfg[17] = 0;
     cfg[19] = 2;
-    for (i = 0; i < D_003250F8; i++) {
-        Glyph *g = (Glyph *)D_00325098 + i;
+    for (i = 0, g = (Glyph *)D_00325098; i < D_003250F8; i++, g++) {
         func_00133F30(cfg);
         switch (g->code) {
         case 'A': case 'a':
@@ -57,7 +62,7 @@ void func_00105990(void)
             break;
         }
         col[3] = g->alpha * (1.0f / 255.0f);
-        func_0011E4A0(g->x, g->y, g->w, g->h + 10.0f, uv, uv + 2, col, 1.0f);
+        g->Draw(uv, col);
     }
     *(short *)(D_003250E8 + 0x2a) -= 1;
 }
