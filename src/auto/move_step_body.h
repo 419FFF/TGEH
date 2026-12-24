@@ -77,6 +77,9 @@
 #else
 #define DV d
 #endif
+#if B(18)
+  int speed;
+#endif
 #if B(9)
   V4 pt;
 #endif
