@@ -202,21 +202,20 @@ void _func_0005C6C0(void)
   int *head = (int *) D_002EEE50;
   D_002EEC50 = 0x4019999a;
   D_002EECA8 = 0x40533333;
-  if (head)
+  while (head)
   {
-    do
+    int *node = head;
+    int *link = head;
+    if (!head)
     {
-      int *q = head;
-      void *first = q;
-      if (!q)
-        q = 0;
-      D_002EEE50 = *head;
-      _func_0011C3E0(first);
-      _func_0011C3E0(q);
-      _func_00116FB0(q);
-      head = (int *) D_002EEE50;
+      node = 0;
+      link = 0;
     }
-    while (head);
+    D_002EEE50 = *head;
+    _func_0011C3E0(link);
+    _func_0011C3E0(node);
+    _func_00116FB0(node);
+    head = (int *) D_002EEE50;
   }
 }
 
