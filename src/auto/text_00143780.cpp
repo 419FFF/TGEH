@@ -182,11 +182,11 @@ int _func_00143A55(void* stream, const unsigned char* format, char* arglist)
     char floatstring[350];
     unsigned long number;
     unsigned __int64 num64;
-    void *pointer = 0;
+    void *pointer;
     void *start;
     unsigned short wch;
     char *scanptr;
-    int ch = 0;
+    int ch;
     int charcount;
     int comchr;
     int count;
