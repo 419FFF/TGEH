@@ -208,6 +208,7 @@ void _func_00051E50(int object, int q) {
             func_0004ECA0(object, q);
             QI(0x98) = 0x1b;
         } else {
+            int mat;
             w = *(Vec3_51E50 *)(q + 0x174);
             func_00045CC0(Q68, &w);
             func_00045D00(Q68, &w);
