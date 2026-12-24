@@ -34,10 +34,10 @@ static __declspec(noinline) void _func_0008C970(void *self, TrailVec *side, floa
     float dz = head->pos.z - n->pos.z;
     float dy = head->pos.y - n->pos.y;
     float dx = head->pos.x - n->pos.x;
-    *(int *)&d[2] = *(int *)&dz;
     d[0] = dx;
     d[1] = dy;
-    if (!(*(volatile float *)&_D_001D27B8 == *(volatile float *)&d[0] && *(volatile float *)&_D_001D27B8 == d[1] && *(volatile float *)&_D_001D27B8 == *(volatile float *)&d[2]))
+    d[2] = dz;
+    if (!(d[0] == _D_001D27B8 && d[1] == _D_001D27B8 && d[2] == _D_001D27B8))
       _func_0012EA60(d);
     t = 0.265625f;
     float x = d[0] * threshold + sx;
