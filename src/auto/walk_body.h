@@ -46,7 +46,7 @@
     void func_000120B0(char *, float, int, int);
     int func_00115100(int, char *);
     void func_00115170(int, int, WalkMatrix *);
-    WalkNode *func_0009CC90(WalkObject *, char *);
+    int func_0009CC90(WalkObject *, char *);
     float func_00131210(float);
     void func_0002E000(WalkState *, WalkVec *, WalkVec *, float, int);
     void func_000700B0(int *);
