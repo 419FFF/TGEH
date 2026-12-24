@@ -37,7 +37,7 @@
     extern float D_001E461C, D_002EE7CC;
     extern unsigned int D_001E4618;
     extern char D_001D3FE4[], D_001D3FD8[], D_001D3FC4[], D_001D2B50[], D_001D3FAC[], D_001D3F94[], D_001D3F60[], D_001D3F54[];
-    extern char D_001D3F40[], D_001D3F70[], D_001D3F7C[], D_002EDDE8[];
+    extern char D_001D3F40[], D_001D3F70[], D_001D3F7C[];
     extern JumpSurface D_003080B8;
     bool func_000A21A0(int);
     void func_000A1D10(int, int, int, int, int, int);
