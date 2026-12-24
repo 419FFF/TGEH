@@ -23,13 +23,7 @@ static __forceinline int find_node(const void *name)
  int func_0009C590(...);
  return *(int *)(func_0009C590(name) + 0x2c);
 }
-/* Moves an object to where a marker of the level is. */
-static __forceinline void place_at_marker(int marker, int obj)
-{
- __declspec(align(16)) float m[16];
- get_object_matrix(marker, m);
- set_object_matrix(obj, m, 1);
-}
+
 
 #pragma optimize("y", on)
 #pragma optimize("y", on)
