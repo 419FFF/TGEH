@@ -174,7 +174,7 @@ void func_000B9EE0(int param_1)
   D_00314338[param_1] = (float)tens * D_001D31C8 + (float)ones + frac;
 }
 
-static __forceinline bool better_000BA0F0(float w, float v) { return w > v; }
+static __forceinline float weight_000BA0F0(const float *w, int j) { float r = w[j]; return r; }
 
 int func_000BA0F0(void)
 {
