@@ -56,52 +56,41 @@ void __cdecl _func_00029BF0(int *object)
   }
 }
 
-struct Anim00029CB0 {
-    char pad00[0x2c];
-    int *unk2c;
-};
-struct Slot00029CB0 {
-    char pad00[0x30];
-    Anim00029CB0 *anim;
-    char pad34[8];
-    char pad3c[0x30];
-    int unk6c;
-    char pad70[0];
-};
-struct Queue00029CB0 {
-    char *slots;
-    int unk4;
-    int current;
-    int next;
-};
-
 void __cdecl _func_00029CB0(int *object)
 {
   extern void __cdecl _func_00110420(int, int);
   extern void __cdecl _func_00110330(int, int);
   extern void __cdecl _func_00088A50(int, unsigned int, int);
-  int *state = *(int **)((char *)object + 0x110);
-  int index = *(int *)((char *)state + 0xd0);
-  if (index != 0xff) {
-    int *base = (int *)((char *)state + 0xc8);
-    char *entry = (char *)base + (index << 6);
-    int *target = *(int **)(entry + 0x30);
-    int *ref = *(int **)((char *)target + 0x2c);
-    if (ref) _func_00110420((int)target, *ref);
-    target = *(int **)(entry + 0x30);
-    _func_00110330((int)target, 0);
-    target = *(int **)(entry + 0x30);
-    _func_00088A50((int)target, 0x3f800000, 1);
-    *(int *)(entry + 0x6c) = 0;
-    int next = *(int *)((char *)state + 0xd4);
-    *(int *)((char *)state + 0xd0) = 0xff;
-    if (next) {
-      *(int *)((char *)object + 0x2c) = next;
-      *(int *)((char *)state + 0xd4) = 0;
+  int *state = *((int **) (((char *) object) + 0x110));
+  unsigned short index = *((int *) (((char *) state) + 0xd0));
+  if ((*((int *) (((char *) state) + 0xd0))) != 0xff)
+  {
+    int *base = (int *) (((char *) state) + 0xc8);
+    char *entry = ((char *) base) + (index << 6);
+    int *target = *((int **) (entry + 0x30));
+    int *ref = *((int **) (((char *) target) + 0x2c));
+    if (ref)
+    {
+      _func_00110420((int) target, *ref);
     }
-    *(int *)((char *)state + 0x14) = 3;
-    int *other = *(int **)((char *)object + 0x60);
-    if (other) *((unsigned char *)other + 0x38) &= 0xfe;
+    target = *((int **) (entry + 0x30));
+    _func_00110330((int) target, 0);
+    target = *((int **) (entry + 0x30));
+    _func_00088A50((int) target, 0x3f800000, 1);
+    *((int *) (entry + 0x6c)) = 0;
+    int next = *((int *) (((char *) state) + 0xd4));
+    *((int *) (((char *) state) + 0xd0)) = 0xff;
+    if (next)
+    {
+      *((int *) (((char *) object) + 0x2c)) = next;
+      *((int *) (((char *) state) + 0xd4)) = 0;
+    }
+    *((int *) (((char *) state) + 0x14)) = 3;
+    int *other = *((int **) (((char *) object) + 0x60));
+    if (other)
+    {
+      *(((unsigned char *) other) + 0x38) &= 0xfe;
+    }
   }
 }
 
