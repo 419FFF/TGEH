@@ -49,16 +49,16 @@ void func_0005A790(void)
     int select, back;
     unsigned int v;
 
-    if (p->buttons[D_00313A6C].value != 0 || p->buttons[D_00313A64].value == 1)
+    if (PAD_VALUE(D_00313A6C) != 0 || PAD_VALUE(D_00313A64) == 1)
         up = upA = 1;
-    if (p->buttons[D_00313A80].value != 0 || p->buttons[D_00313A64].value == -1)
+    if (PAD_VALUE(D_00313A80) != 0 || PAD_VALUE(D_00313A64) == -1)
         down = downA = 1;
-    if (p->buttons[D_00313B38].value != 0 || p->buttons[D_00313B10].value == -1)
+    if (PAD_VALUE(D_00313B38) != 0 || PAD_VALUE(D_00313B10) == -1)
         up = 1;
-    if (p->buttons[D_00313AC0].value != 0 || p->buttons[D_00313B10].value == 1)
+    if (PAD_VALUE(D_00313AC0) != 0 || PAD_VALUE(D_00313B10) == 1)
         down = 1;
-    select = p->buttons[D_00313A94].value | p->buttons[D_00313ABC].value;
-    back = p->buttons[D_00313B58].value;
+    select = PAD_VALUE(D_00313A94) | PAD_VALUE(D_00313ABC);
+    back = PAD_VALUE(D_00313B58);
 
     if (D_002EEBC4 != 1) {
         switch (D_002EEBC4) {
