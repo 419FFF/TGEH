@@ -1,6 +1,6 @@
 struct FpuB_00142E65 { unsigned b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1; };
 struct FpuG_00142E65 { unsigned f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1; };
-struct FpValue_00142E65 { double value; int pad[2]; unsigned valid : 1, format : 4; int pad2; };
+struct FpValue_00142E65 { double value; int pad[2]; unsigned valid : 1, format : 4; int pad2[3]; };
 struct FpRecord_00142E65 {
     unsigned rounding : 2, precision : 3, operation : 12;
     FpuG_00142E65 cause, enable, status;
@@ -310,121 +310,73 @@ double _func_00142DB1(double x, int *pexp) {
     return man;
 }
 
-void __cdecl _func_00142E65(unsigned int *param_1, unsigned int *param_2, unsigned int param_3, int param_4, double *param_5, double *param_6)
+#pragma optimize("s", on)
+void __cdecl _func_00142E65(FpRecord_00142E65 *prec, unsigned int *pcw, int flags, int opcode, double *parg1, double *presult)
 {
-  unsigned char func_001434DC(...);
-  int func_001434E7(...);
-  int __stdcall func_0010B8A0(int, int, int, unsigned int **);
-  unsigned char bVar3;
-  unsigned int uVar4;
+    int func_001434DC(void);
+    int func_001434E7(...);
+    void __stdcall func_0010B8A0(int, int, int, FpRecord_00142E65 **);
+    int code;
+    int sw;
 
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  if ((param_3 & 0x10) != 0) {
-    param_1[1] = param_1[1] | 1;
-    param_3 = 0xc000008f;
-  }
-  if ((param_3 & 2) != 0) {
-    param_1[1] = param_1[1] | 2;
-    param_3 = 0xc0000093;
-  }
-  if ((param_3 & 1) != 0) {
-    param_1[1] = param_1[1] | 4;
-    param_3 = 0xc0000091;
-  }
-  if ((param_3 & 4) != 0) {
-    param_1[1] = param_1[1] | 8;
-    param_3 = 0xc000008e;
-  }
-  if ((param_3 & 8) != 0) {
-    param_1[1] = param_1[1] | 0x10;
-    param_3 = 0xc0000090;
-  }
-  param_1[2] = param_1[2] ^ (~(*param_2 << 4) ^ param_1[2]) & 0x10;
-  param_1[2] = param_1[2] ^ (~(*param_2 << 1) ^ param_1[2]) & 8;
-  param_1[2] = param_1[2] ^ (~(*param_2 >> 1) ^ param_1[2]) & 4;
-  param_1[2] = param_1[2] ^ (~(*param_2 >> 3) ^ param_1[2]) & 2;
-  param_1[2] = param_1[2] ^ (~(*param_2 >> 5) ^ param_1[2]) & 1;
-  bVar3 = func_001434DC();
-  if ((bVar3 & 1) != 0) {
-    param_1[3] = param_1[3] | 0x10;
-  }
-  if ((bVar3 & 4) != 0) {
-    param_1[3] = param_1[3] | 8;
-  }
-  if ((bVar3 & 8) != 0) {
-    param_1[3] = param_1[3] | 4;
-  }
-  if ((bVar3 & 0x10) != 0) {
-    param_1[3] = param_1[3] | 2;
-  }
-  if ((bVar3 & 0x20) != 0) {
-    param_1[3] = param_1[3] | 1;
-  }
-  uVar4 = *param_2 & 0xc00;
-  if (uVar4 == 0) {
-    *param_1 = *param_1 & 0xfffffffc;
-  } else if (uVar4 == 0x400) {
-    *param_1 = (*param_1 & 0xfffffffe) | 2;
-  } else if (uVar4 == 0x800) {
-    *param_1 = (*param_1 & 0xfffffffd) | 1;
-  } else if (uVar4 == 0xc00) {
-    *param_1 = *param_1 | 3;
-  }
-  uVar4 = *param_2 & 0x300;
-  if (uVar4 == 0) {
-    *param_1 = (*param_1 & 0xffffffe7) | 4;
-  } else if (uVar4 == 0x200) {
-    *param_1 = (*param_1 & 0xffffffeb) | 8;
-  } else if (uVar4 == 0x300) {
-    *param_1 = *param_1 & 0xffffffe3;
-  }
-  *param_1 = *param_1 ^ (((unsigned int)param_4 << 5) ^ *param_1) & 0x1ffe0;
-  param_1[8] = param_1[8] | 1;
-  param_1[8] = (param_1[8] & 0xffffffe3) | 2;
-  *(double *)(param_1 + 4) = *param_5;
-  param_1[0x18] = param_1[0x18] | 1;
-  param_1[0x18] = (param_1[0x18] & 0xffffffe3) | 2;
-  *(double *)(param_1 + 0x14) = *param_6;
-  func_001434E7();
-  func_0010B8A0(param_3, 0, 1, &param_1);
-  if ((param_1[2] & 0x10) != 0) {
-    *param_2 = *param_2 & 0xfffffffe;
-  }
-  if ((param_1[2] & 8) != 0) {
-    *param_2 = *param_2 & 0xfffffffb;
-  }
-  if ((param_1[2] & 4) != 0) {
-    *param_2 = *param_2 & 0xfffffff7;
-  }
-  if ((param_1[2] & 2) != 0) {
-    *param_2 = *param_2 & 0xffffffef;
-  }
-  if ((param_1[2] & 1) != 0) {
-    *param_2 = *param_2 & 0xffffffdf;
-  }
-  uVar4 = *param_1 & 3;
-  if (uVar4 == 0) {
-    *param_2 = *param_2 & 0xfffff3ff;
-  } else if (uVar4 == 1) {
-    *param_2 = (*param_2 & 0xfffff7ff) | 0x400;
-  } else if (uVar4 == 2) {
-    *param_2 = (*param_2 & 0xfffffbff) | 0x800;
-  } else if (uVar4 == 3) {
-    *(unsigned char *)((int)param_2 + 1) = *(unsigned char *)((int)param_2 + 1) | 0xc;
-  }
-  uVar4 = (*param_1 >> 2) & 7;
-  if (uVar4 == 0) {
-    *param_2 = (*param_2 & 0xfffff3ff) | 0x300;
-  } else if (uVar4 == 1) {
-    *param_2 = (*param_2 & 0xfffff3ff) | 0x200;
-  } else if (uVar4 == 2) {
-    *param_2 = *param_2 & 0xfffff3ff;
-  }
-  *param_6 = *(double *)(param_1 + 0x14);
+    *(int *)&prec->cause = 0;
+    *(int *)&prec->enable = 0;
+    *(int *)&prec->status = 0;
+    if (flags & 0x10) { prec->cause.f0 = 1; code = 0xc000008f; }
+    if (flags & 2) { prec->cause.f1 = 1; code = 0xc0000093; }
+    if (flags & 1) { prec->cause.f2 = 1; code = 0xc0000091; }
+    if (flags & 4) { prec->cause.f3 = 1; code = 0xc000008e; }
+    if (flags & 8) { prec->cause.f4 = 1; code = 0xc0000090; }
+    prec->enable.f4 = (*pcw & 1) ? 0 : 1;
+    prec->enable.f3 = (*pcw & 4) ? 0 : 1;
+    prec->enable.f2 = (*pcw & 8) ? 0 : 1;
+    prec->enable.f1 = (*pcw & 0x10) ? 0 : 1;
+    prec->enable.f0 = (*pcw & 0x20) ? 0 : 1;
+    sw = func_001434DC();
+    if (sw & 1) prec->status.f4 = 1;
+    if (sw & 4) prec->status.f3 = 1;
+    if (sw & 8) prec->status.f2 = 1;
+    if (sw & 0x10) prec->status.f1 = 1;
+    if (sw & 0x20) prec->status.f0 = 1;
+    switch (*pcw & 0xc00) {
+    case 0xc00: prec->rounding = 3; break;
+    case 0x800: prec->rounding = 2; break;
+    case 0x400: prec->rounding = 1; break;
+    case 0: prec->rounding = 0; break;
+    }
+    switch (*pcw & 0x300) {
+    case 0x300: prec->precision = 0; break;
+    case 0x200: prec->precision = 1; break;
+    case 0: prec->precision = 2; break;
+    }
+    prec->operation = opcode;
+    prec->operand1.valid = 1;
+    prec->operand1.format = 1;
+    prec->operand1.value = *parg1;
+    prec->result.valid = 1;
+    prec->result.format = 1;
+    prec->result.value = *presult;
+    func_001434E7();
+    func_0010B8A0(code, 0, 1, &prec);
+    if (prec->enable.f4) *pcw &= ~1;
+    if (prec->enable.f3) *pcw &= ~4;
+    if (prec->enable.f2) *pcw &= ~8;
+    if (prec->enable.f1) *pcw &= ~0x10;
+    if (prec->enable.f0) *pcw &= ~0x20;
+    switch (prec->rounding) {
+    case 3: *pcw |= 0xc00; break;
+    case 2: *pcw = (*pcw & ~0x400) | 0x800; break;
+    case 1: *pcw = (*pcw & ~0x800) | 0x400; break;
+    case 0: *pcw &= ~0xc00; break;
+    }
+    switch (prec->precision) {
+    case 2: *pcw &= ~0x300; break;
+    case 1: *pcw = (*pcw & ~0x300) | 0x200; break;
+    case 0: *pcw = (*pcw & ~0x300) | 0x300; break;
+    }
+    *presult = prec->result.value;
 }
-
+#pragma optimize("", on)
 int _func_00143109(unsigned int flags, double *value, unsigned int control)
 {
     extern double D_001DF1B0, D_002E8F20, D_002E8F10;
