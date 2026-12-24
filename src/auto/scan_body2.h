@@ -125,12 +125,8 @@
         if (tC.y < 0.97f)
             continue;
 #define EDGE(p, q) \
-        edges[edgeCount].a[0] = tri->p.x; \
-        edges[edgeCount].a[1] = tri->p.y; \
-        edges[edgeCount].a[2] = tri->p.z; \
-        edges[edgeCount].b[0] = tri->q.x; \
-        edges[edgeCount].b[1] = tri->q.y; \
-        edges[edgeCount].b[2] = tri->q.z; \
+        VC(edges[edgeCount].a, tri->p); \
+        VC(edges[edgeCount].b, tri->q); \
         edgeTri[edgeCount] = idx[i]; \
         if (_func_0012E870(&((TriP *) tris)[idx[i]].p.x, &((TriP *) tris)[idx[i]].q.x) > 100.0f) \
             edgeCount++
