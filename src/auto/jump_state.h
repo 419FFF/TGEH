@@ -300,7 +300,7 @@
     query.radius = 30.0f;
     query.context = D_002EDDE8;
     float oldY = self->mtx.m[13];
-    self->minZ = query.minZ = D_002EE848.z * 0.4f + 5.0f;
+    self->minZ = query.minZ = D_002EE850 * 0.4f + 5.0f;
     func_0006D7A0(object, &self->mtx, &query);
     float newY = self->mtx.m[13];
     D_003080FC = (int)query.hit;
