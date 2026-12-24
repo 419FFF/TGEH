@@ -119,18 +119,20 @@ char func_0002F2A0(int p1, int p2, int p3, int p4)
 extern float _D_002EEA98;
 int func_0002F380(int a, int b, int n, float f)
 {
-  volatile int lo[4] = {0x3c23d70a, 0x3f400000, 0x3f733333, 0};
-  volatile int hi[5] = {0, 0x3c23d70a, 0x3f400000, 0x3f733333, 0};
-  int thr[4];
+  float lo[5] = {0.0f, 0.01f, 0.75f, 0.95f};
+  float hi[5] = {0.0f, 0.01f, 0.75f, 0.95f};
+  float thr[5];
   int i;
-  float z = 0.0f;
-  thr[0] = (n >= 0) ? hi[0] : *(int*)&z;
-  thr[1] = (n >= 1) ? hi[1] : lo[0];
-  thr[2] = (n >= 2) ? hi[2] : lo[1];
-  thr[3] = (n >= 3) ? hi[3] : lo[2];
+  for (i = 0; i < 4; i++)
+  {
+    if (n >= i)
+      thr[i] = hi[i];
+    else
+      thr[i] = lo[i];
+  }
   for (i = 0; i < 3; i++)
   {
-    if (f >= *(float*)&thr[i] && f < *(float*)&thr[i + 1])
+    if (f >= thr[i] && f < thr[i + 1])
       break;
   }
   _D_002EEA98 = f;
