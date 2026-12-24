@@ -396,6 +396,14 @@ int func_0011E9E0(int *param_1)
   return iVar6;
 }
 
+/* power-basis coefficients of a quadratic Bezier */
+static __forceinline void QuadraticCoefficients(float *out, float p0, float p1, float p2)
+{
+  out[0] = (p0 + p2) * 2.0f - p1 * 4.0f;
+  out[1] = p1 * 4.0f - (p0 * 3.0f + p2);
+  out[2] = p0;
+}
+
 void func_0011EC30(int param_1, int param_2)
 {
   extern float D_001D2A2C;
