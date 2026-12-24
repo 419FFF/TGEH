@@ -87,7 +87,7 @@ void func_001402EA(int input, int *out, unsigned int arg)
 }
 
 #pragma optimize("s", on)
-void __fastcall _func_00140328(char *p, int offset)
+static __declspec(noinline) void _func_00140328(char *p, int offset)
 {
     int _func_0013EB10(...);
     if (offset) {
