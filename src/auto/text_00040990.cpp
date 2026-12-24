@@ -736,18 +736,17 @@ void _func_00040990(WalkObject *object, WalkState *self)
             }
         }
     } else {
-        WalkQuery query;
-        memset(&query, 0, sizeof(query));
-        query.type = 0x11;
-        query.minX = D_002EE848.x * 0.4f + 5.0f;
-        query.minZ = D_002EE848.z * 0.4f + 5.0f;
-        query.callback = func_0002E300;
-        query.context = D_002EDDE8;
-        query.radius = 30.0f;
-        query.move.y = -10.0f;
-        func_0006D7A0(object, &self->mtx, &query);
-        if (query.hit)
-            D_003080FC = query.hit;
+        memset(&probe, 0, sizeof(probe));
+        probe.minX = D_002EE848.x * 0.4f + 5.0f;
+        probe.minZ = D_002EE848.z * 0.4f + 5.0f;
+        probe.type = 0x11;
+        probe.callback = func_0002E300;
+        probe.context = D_002EDDE8;
+        probe.radius = 30.0f;
+        probe.move.y = -10.0f;
+        func_0006D7A0(object, &self->mtx, &probe);
+        if (probe.hit)
+            D_003080FC = probe.hit;
         self->gait = -1;
         if (!D_002ED710 && func_0012E870(&POS, D_002EE7D0) > 1.0f && !func_000B5650(12)) {
             func_0005CCC0(3);
