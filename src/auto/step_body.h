@@ -206,6 +206,7 @@
     param_2[4] = saved[4]; param_2[5] = saved[5]; param_2[6] = saved[6]; param_2[7] = saved[7];
     param_2[8] = saved[8]; param_2[9] = saved[9]; param_2[10] = saved[10]; param_2[11] = saved[11];
     *pos = saved[12]; param_2[13] = saved[13]; param_2[14] = saved[14]; param_2[15] = saved[15];
+#endif
     param_3[0x10] -= 0x40;
   } else {
     func_0012E6D0(param_3 + 0x27, pos, target);
