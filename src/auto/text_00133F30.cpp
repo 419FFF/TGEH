@@ -396,10 +396,9 @@ void _func_00088F10(int idx, int value);
       func_001339F0(1, 19, 2);
       func_001339F0(1, 16, 7);
       break;
-    default:
-      alphaStages = stages;
-      break;
-  }
+          default:
+        alphaStages = stages;
+    }
 
       if (SKIP & 1) ;
     else if (alphaStages > stages)
