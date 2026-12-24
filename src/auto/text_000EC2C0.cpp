@@ -323,8 +323,6 @@ void func_000ECB70(unsigned int param_1)
 
 bool func_000ECB90(void)
 {
-  struct Line { char name[0x20]; float start; float end; };
-  struct Slot { char pad[0x10]; short state; char pad2[6]; };
   unsigned int func_0013B380(...);
   extern int D_00313B00, D_00313A74;
   extern unsigned int D_001E46B4;
@@ -341,12 +339,12 @@ bool func_000ECB90(void)
   void func_00105D10(...);
   void func_00105D40(float, int);
   int func_0009A1E0(...);
-  int func_000B06B0(...);
+  Set_000ECB90 *func_000B06B0(...);
   extern int D_00313AF8, D_00313A94;
   float t;
   void *sound;
   char name[32];
-  Slot *slots;
+  Set_000ECB90 *set;
   unsigned int i;
 
   t = (float)func_0013B380(D_00313B00) / (float)D_001E46B4;
@@ -359,13 +357,18 @@ bool func_000ECB90(void)
     D_003245A0 = t;
   t -= D_003245A0;
   i = D_00324594;
-  while (((Line *)D_0032459C)[i + 1].start < t && i < D_00324598)
-    i++;
-  D_00324594 = i;
-  if (((Line *)D_0032459C)[D_00324594].end > t && D_00324594 < D_00324598) {
-    sound = func_000AFD10(((Line *)D_0032459C)[D_00324594].name);
-    if (sound == 0 || !func_000AFE70(((Line *)D_0032459C)[D_00324594].name)) {
-      strcpy(name, ((Line *)D_0032459C)[D_00324594].name);
+  if (((Line_000ECB90 *)D_0032459C)[i + 1].start < t) {
+    do {
+      if (i >= D_00324598)
+        break;
+      i++;
+    } while (((Line_000ECB90 *)D_0032459C)[i + 1].start < t);
+    D_00324594 = i;
+  }
+  if (((Line_000ECB90 *)D_0032459C)[D_00324594].end > t && D_00324594 < D_00324598) {
+    sound = func_000AFD10(((Line_000ECB90 *)D_0032459C)[D_00324594].name);
+    if (sound == 0 || !func_000AFE70(((Line_000ECB90 *)D_0032459C)[D_00324594].name)) {
+      strcpy(name, ((Line_000ECB90 *)D_0032459C)[D_00324594].name);
       strcat(name, "_XBOX");
       sound = func_000AFD10(name);
       if (sound == 0 || !func_000AFE70(name))
@@ -381,8 +384,8 @@ bool func_000ECB90(void)
   }
   func_00105D40(t, 1);
   func_0009A1E0();
-  slots = *(Slot **)(func_000B06B0() + 0x10);
-  if (slots[D_00313AF8].state == 0 && slots[D_00313A94].state == 0)
+  set = func_000B06B0();
+  if (set->slots[D_00313AF8].state == 0 && set->slots[D_00313A94].state == 0)
     return false;
   return true;
 }
