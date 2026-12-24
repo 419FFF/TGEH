@@ -226,17 +226,38 @@ static __forceinline void fade_inline(int i, unsigned char on)
   }
 }
 
-void turn_inline(int door, int b, int c, int d)
+static __forceinline void turn_inline(int door, int b, int c, int d)
 {
   extern unsigned char g_waterMeshVisible[];
 
   if (D_0031FD00[door] == 0) {
-    func_000DEBE0(b, g_waterMeshVisible[d]);
-    func_000DEBE0(c, 0);
+    fade_inline(b, g_waterMeshVisible[d]);
+    fade_inline(c, 0);
+  }
+  if (D_0031FD00[door] == 1) {
+    fade_inline(b, 0);
+    fade_inline(c, g_waterMeshVisible[d]);
   }
 }
 
-#define turn_from func_000DED00
+static __forceinline void turn_from(int door)
+{
+  switch (door) {
+  case 0:
+    func_000DEC50(0, 0, 3, 9);
+  case 1:
+    func_000DEC50(1, 1, 4, 10);
+  case 2:
+    func_000DEC50(2, 5, 2, 11);
+  case 3:
+    func_000DEC50(3, 6, 9, 0);
+  case 4:
+    turn_inline(4, 7, 10, 1);
+  case 5:
+    turn_inline(5, 11, 8, 2);
+  }
+}
+
 #define SHOW(n, on) \
   g_waterMeshVisible[n] = (on); \
   func_00110330(g_waterMeshes[n], (on))
