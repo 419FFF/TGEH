@@ -54,7 +54,6 @@ void func_00075620(int);
 void func_0006F4D0(int);
 void func_000727F0(void);
 void func_0006F410(void);
-#pragma optimize("y", on)
 void func_00076760(void) {
     float uv1[2];
     float uv0[2];
@@ -86,20 +85,17 @@ void func_00076760(void) {
     func_000688D0();
     func_00063F30(D_002FA55C, 2.0f, 2.65f);
     func_0012F120(m);
-    x = (1.0f - D_00329234) * D_002FA3F0 + D_00329234 * D_002FA3EC;
-    t = x;
-    x = t * 100.0f;
-    func_00116130(D_002FA5B0, x);
-    func_00116130(D_002FA58C, x);
-    func_00116130(D_002FA584, x);
+    t = menu_lerp(D_002FA3F0, D_002FA3EC, D_00329234);
+    func_00116130(D_002FA5B0, t * 100.0f);
+    func_00116130(D_002FA58C, t * 100.0f);
+    func_00116130(D_002FA584, t * 100.0f);
     func_000A2350(D_002FA500 + 100, t * -31.0f);
-    x = t * 31.0f;
-    func_000A2350(D_002FA530 + 100, x);
-    func_000A2350(D_002FA568 + 100, x);
-    func_000A2350(D_002FA580 + 100, x);
-    func_000A2350(D_002FA3CC + 100, x);
+    func_000A2350(D_002FA530 + 100, t * 31.0f);
+    func_000A2350(D_002FA568 + 100, t * 31.0f);
+    func_000A2350(D_002FA580 + 100, t * 31.0f);
+    func_000A2350(D_002FA3CC + 100, t * 31.0f);
     if (!D_002FA57C) {
-        func_000A2350(D_002FA3C8 + 100, ((1.0f - D_00329234) * D_002FA378 + D_002FA3E8 * D_00329234) * 12.0f);
+        func_000A2350(D_002FA3C8 + 100, menu_lerp(D_002FA378, D_002FA3E8, D_00329234) * 12.0f);
     }
     ((unsigned int *)m)[0] = 0xbf76412d; ((unsigned int *)m)[1] = 0xbc2d14a1; ((unsigned int *)m)[2] = 0x3e8bd189;
     ((unsigned int *)m)[4] = 0x3bdb8bac; ((unsigned int *)m)[5] = 0x3f7f7f9d; ((unsigned int *)m)[6] = 0x3d7ecdd1;
@@ -107,13 +103,13 @@ void func_00076760(void) {
     ((unsigned int *)m)[12] = 0x4436e4b4; ((unsigned int *)m)[13] = 0x4308fb56; ((unsigned int *)m)[14] = 0x4311f42c;
     func_001105E0(D_002FA55C, m, 0);
     func_00120B60(D_002FA55C, 0);
-    D_002FA520 = (1.0f - D_00329234) * D_002FA538 + D_002FA518 * D_00329234;
+    D_002FA520 = menu_lerp(D_002FA538, D_002FA518, D_00329234);
     func_001383B0();
 
     for (i = 0; i < 8; i++) {
         if (D_002FA380[D_002FA544][i].name && *D_002FA380[D_002FA544][i].name == '-')
             break;
-        x = (1.0f - t) * D_002FA3D8[i].b + t * D_002FA3D8[i].a;
+        x = menu_lerp(D_002FA3D8[i].b, D_002FA3D8[i].a, t);
         D_002FA3D8[i].t = x;
         if (D_002FA380[D_002FA544][i].name)
             func_000737F0(D_002FA380[D_002FA544][i].name, x, D_002FA3D8[i].unkC, i == D_002FA574);
