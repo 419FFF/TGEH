@@ -509,10 +509,11 @@
         if (self->idleTime + 5.0f < D_00307DB4 && (query.flags & 2) && !self->carrying)
             self->state = 0x14;
         if (PRESSED(D_00313A68) && (query.flags & 0x102) && !(query.flags & 0x10) && !(query.flags & 0x200)) {
-#if K & 4
-            float x = VALUE(D_00313B34);
-            float z = VALUE(D_00313AD0);
-            if ((float)fabs(x) < 0.5f && (float)fabs(z) < 0.5f) {
+#if !(K & 4)
+            WalkInput *inputs = D_00307D08->inputs;
+            float x = inputs[D_00313B34].value;
+            float z = inputs[D_00313AD0].value;
+            if (!((float)fabs(x) >= 0.5f || (float)fabs(z) >= 0.5f)) {
 #else
             start.x = VALUE(D_00313B34);
             start.z = VALUE(D_00313AD0);
