@@ -128,7 +128,8 @@
     "/Oy-"
   ],
   "src/auto/text_0003AEB0.cpp": [
-    "/GS"
+    "/GS",
+    "-/arch:SSE"
   ],
   "src/auto/text_0003BD10.cpp": [
     "/Oy-",
@@ -278,7 +279,8 @@
     "/GS"
   ],
   "src/auto/text_0006C850.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "-/arch:SSE"
   ],
   "src/auto/text_0006D7A0.cpp": [
     "-/arch:SSE"
@@ -884,7 +886,8 @@
     "/O1"
   ],
   "src/auto/text_00147306.cpp": [
-    "/O1"
+    "/O1",
+    "/Oa"
   ],
   "src/auto/text_001473F4.cpp": [
     "/Oy-",
