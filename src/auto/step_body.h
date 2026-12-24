@@ -94,7 +94,11 @@
   if (param_3[0] & 8) {
     func_0012E590(v, param_3 + 1);
   }
+#ifdef POSCSE
+#define pos (param_2 + 0xc)
+#else
   pos = param_2 + 0xc;
+#endif
   func_0012E5F0(target, v, pos);
   move.speed = param_3[0x54];
   if (move.speed == 0) move.speed = 5;
