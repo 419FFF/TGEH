@@ -282,9 +282,7 @@ done8:
     }
     case 9: {
         char *a; float d; Vec4 v; Vec4 w;
-        v.x = *(float*)(g_player + 0xe8);
-        v.y = *(float*)(g_player + 0xec);
-        v.z = *(float*)(g_player + 0xf0);
+        *(Vec3*)&v = *(Vec3*)(g_player + 0xe8);
         _func_001100A0(*(void**)(g_player + 0x2c), &a);
         _func_0012F7A0(&v, a);
         obj = *(char**)(p + 0x2c);
