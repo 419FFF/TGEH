@@ -313,7 +313,6 @@ extern "C" char *strcpy(char *, const char *);
 
 int func_00138E80(int a0, char *name, int size, int *out, char **a4)
 {
-
   int func_00138DC0(...);
   int __stdcall func_00147ADC(int, int, char *, int, int *, int);
   int __stdcall func_00147653(void *, int *, int, int, int *, int);
@@ -332,44 +331,53 @@ int func_00138E80(int a0, char *name, int size, int *out, char **a4)
   FileAttr138E80 info;
   SaveHead138E80 hdr;
   SystemTime138E80 st;
-  int total;
+  int total = size + 0x18;
   int written;
-  int err, h;
-  char *mem, *r;
 
-  total = size + 0x18;
   if (func_00138DC0(a0, size, a4, 0) == 10)
     return 10;
   func_00147ADC(0, 0, name, -1, wname, 0x104);
-  err = func_00147653(D_001D89C0, wname, 4, 0, path, 0x200);
+  int err = func_00147653(D_001D89C0, wname, 4, 0, path, 0x200);
   if (err != 0)
     return err == 0x52 ? 0xc : 1;
   strcpy((char *)full, (char *)path);
   strcat((char *)full, name);
-  h = func_0010BF49(full, 0xc0000000, 0, 0, 2, 0x80, 0);
+  int h = func_0010BF49(full, 0xc0000000, 0, 0, 2, 0x80, 0);
   if (h == -1)
     return func_00138560((char *)path) ? 0xc : 9;
   memset(&hdr, 0, sizeof(hdr));
-  if (func_0010BCE7(h, 0, 0, 0) == -1 ||
-      !func_0010BB8D(h, &hdr, sizeof(hdr), &written, 0))
+  if (func_0010BCE7(h, 0, 0, 0) == -1)
     return 1;
-  mem = func_00116A90(size, 1, 1);
+  if (!func_0010BB8D(h, &hdr, sizeof(hdr), &written, 0))
+    return 1;
+  char *mem = func_00116A90(size, 1, 1);
   memset(mem, 0, size);
   if (func_0010BCE7(h, sizeof(hdr), 0, 0) == -1) {
     func_00116FB0(mem);
     return 1;
   }
-  if (!func_0010BB8D(h, mem, size, &written, 0) ||
-      !func_00138510(mem, size, hdr.sig) ||
-      (hdr.size = total, func_0010BCE7(h, 0, 0, 0) == -1) ||
-      !func_0010BB8D(h, &hdr, sizeof(hdr), &written, 0)) {
+  if (!func_0010BB8D(h, mem, size, &written, 0)) {
+    func_00116FB0(mem);
+    return 1;
+  }
+  int ok = func_00138510(mem, size, hdr.sig);
+  hdr.size = total;
+  if (!ok) {
+    func_00116FB0(mem);
+    return 1;
+  }
+  if (func_0010BCE7(h, 0, 0, 0) == -1) {
+    func_00116FB0(mem);
+    return 1;
+  }
+  if (!func_0010BB8D(h, &hdr, sizeof(hdr), &written, 0)) {
     func_00116FB0(mem);
     return 1;
   }
   func_00116FB0(mem);
   if (*a4)
     func_00138650(path, *a4 + 0x20, *a4 + 0x48);
-  r = func_00116A90(0x204, 1, 1);
+  char *r = func_00116A90(0x204, 1, 1);
   strcpy(r, (char *)full);
   *(int *)(r + 0x1f4) = h;
   if (!func_0010F1F7(r, 0, &info))
