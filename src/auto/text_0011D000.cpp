@@ -12,6 +12,21 @@ int func_0011D1E0(int);
 extern float D_001D27B8;
 extern float D_001D27B0;
 
+struct Obj_0011D000 {
+  char name[0x20];
+  int hash;
+  int arg;
+  int unk28;
+  char unk2C[0x138 - 0x2C];
+  int unk138, unk13C, unk140, unk144, unk148;
+};
+static __forceinline int hash_0011D000(const char *s)
+{
+  int sum = 0;
+  while (*s)
+    sum += *s++;
+  return sum;
+}
 void func_0011D000(char *name, int arg)
 {
   extern unsigned int D_003281E0;
