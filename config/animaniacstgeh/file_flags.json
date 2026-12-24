@@ -750,6 +750,9 @@
     "/GS",
     "-/arch:SSE"
   ],
+  "src/auto/text_00107720.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_001095A0.cpp": [
     "-/arch:SSE"
   ],
