@@ -22,7 +22,7 @@
 #elif K & 8192
 #define FALL(limit) { float step; if (self->vel.y > 0.0f) step = D_001E461C; else { step = D_001E461C; if (!(t > limit)) step *= D_001E461C; } self->vel.y -= step * 4000.0f; }
 #else
-#define FALL(limit) self->vel.y -= (self->vel.y > 0.0f || t > limit ? D_001E461C : D_001E461C * D_001E461C) * 4000.0f
+#define FALL(limit) self->vel.y -= (self->vel.y > 0.0f ? D_001E461C : t > limit ? D_001E461C : D_001E461C * D_001E461C) * 4000.0f
 #endif
 #if K & 1
 #define VECS
