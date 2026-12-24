@@ -345,7 +345,9 @@ void func_001090B0(Buf1090B0 **param_1, int param_2)
 
 void func_001093A0(int param_1, int *param_2)
 {
-  float func_0012E7F0(...);
+  struct Point { float x, y, z, w; };
+  struct Path { int count; Point *points; };
+  float func_0012E7F0(Point *, Point *);
   extern int D_003252AC;
   extern int D_003252B0;
   int func_0013E469(...);
@@ -365,19 +367,20 @@ void func_001093A0(int param_1, int *param_2)
   extern int D_003252A8;
   int a[61];
   char buf[32];
-  float sum;
   unsigned int i;
+  float sum;
+  Path *path = (Path *)param_2;
 
-  if (param_1 != 0 && param_2 != 0) {
+  if (param_1 != 0 && path != 0) {
     i = 0;
     *(int *)&sum = 0;
-    for (; i < *param_2 - 1U; i++) {
-      float *points = *(float *volatile *)&param_2[1];
-      sum += func_0012E7F0(4*i + points, (4*i + points) + 4);
+    for (; i < path->count - 1U; i++) {
+      Point *next = &path->points[i + 1];
+      sum += func_0012E7F0(&path->points[i], next);
     }
-    D_003252AC = (int)param_2;
+    D_003252AC = (int)path;
     D_003252B0 = *(int *)&sum;
-    func_0013E469(buf, &D_001DEB98, param_2);
+    func_0013E469(buf, &D_001DEB98, path);
     func_0011D000(buf, func_001090B0);
     for (int k = 0; k < 61; k++) a[k] = 0;
     a[36] = 2;
