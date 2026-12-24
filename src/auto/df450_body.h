@@ -129,7 +129,7 @@
         D_0031FDE8[i] = 0;
         if (i == 0) {
           SHOW(0, 0);
-          func_000DED00(3);
+          turn_from(3);
         } else if (i == 1) {
           SHOW(2, 0);
           func_000DED00(5);
