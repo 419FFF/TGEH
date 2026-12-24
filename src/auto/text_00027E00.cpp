@@ -92,7 +92,6 @@ void _func_00027E00(void* arg)
             f = _func_0012E870(a + 0x30, b + 0x30);
         }
         if (f < r * r + 22500.0f) {
-            w.x = 0.0f;
             v.x = *(float*)(b + 0x30);
             v.y = *(float*)(g_player + 0x44) + *(float*)(b + 0x34) - r;
             v.z = *(float*)(b + 0x38);
