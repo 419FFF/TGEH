@@ -26,10 +26,6 @@ static __forceinline float dotV_00131060(const V3_00131060 &a, const V3_00131060
 {
   return a.x * b.x + a.y * b.y + a.z * b.z;
 }
-static __forceinline float dotR_00131060(V3_00131060 a, V3_00131060 b)
-{
-  return a.x * b.x + a.y * b.y + a.z * b.z;
-}
 static __forceinline void setV_00131060(V3_00131060 &out, const V3_00131060 &a)
 {
   out.x = a.x;
@@ -89,7 +85,7 @@ void func_00131060(float *p1, float *p2, float *out)
         return;
     }
     func_0012EA60(c);
-    dot = dot_00131060(&a.x, &b.x);
+    dot = dot_00131060(&b.x, &a.x);
     if (func_00131210(dot) > 1.0f) {
         out[0] = 0; out[1] = 0; out[2] = 0; out[3] = 0;
         return;
