@@ -56,8 +56,7 @@ void func_0005A790(void)
         up = 1;
     if (PAD_VALUE(D_00313AC0) != 0 || PAD_VALUE(D_00313B10) == 1)
         down = 1;
-    select = PAD_VALUE(D_00313A94);
-    select |= PAD_VALUE(D_00313ABC);
+    select = PAD_VALUE(D_00313A94) | PAD_VALUE(D_00313ABC);
     back = PAD_VALUE(D_00313B58);
 
     if (D_002EEBC4 != 1) {
@@ -121,10 +120,9 @@ void func_0005A790(void)
     }
 
     v = func_000B1AC0(1);
-    if (D_001E3A9C != v) {
-        D_001E3A9C = v;
+    if (D_001E3A9C != v)
         changed = 1;
-    }
+    D_001E3A9C = v;
     switch (v) {
     case 3:
         if (changed)
