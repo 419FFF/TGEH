@@ -635,7 +635,7 @@
         if (query.flags & 0x20)
             self->blocked = 1;
         if (query.flags & 0x40) {
-            WalkVec4 end;
+            VEC(end)
             func_0012F670(&end, &query.normal, &self->mtx);
             end.y = 0;
             float size = func_0012E940(&end);
