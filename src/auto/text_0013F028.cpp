@@ -593,8 +593,32 @@ void __stdcall func_0013FB7E(int a, int b)
   func_0010B8A0(local[0], local[1], local[4], (int) (&local[5]));
 }
 
-int func_0013FBB7(int f) { extern int *D_0037C404, *D_0037C400; extern unsigned int func_0014394F(...); extern int *func_00143780(...); unsigned int n=func_0014394F(D_0037C404); if(n < (unsigned int)((char*)D_0037C400-(char*)D_0037C404)+4) { unsigned int sz=0x800; int *p; if(n<sz) sz=n; p=func_00143780(D_0037C404,sz+n); if(!p) { p=func_00143780(D_0037C404,n+0x10); if(!p)return 0; } D_0037C400=p+(D_0037C400-D_0037C404); D_0037C404=p; } *D_0037C400=f; D_0037C400++; return f; }
-
+#pragma optimize("s", on)
+static __declspec(noinline) int func_0013FBB7(int f)
+{
+    extern int *D_0037C404, *D_0037C400;
+    extern unsigned int func_0014394F(...);
+    extern int *func_00143780(...);
+    int *p;
+    unsigned int n = func_0014394F(D_0037C404);
+    if (n < (unsigned int)((char *)D_0037C400 - (char *)D_0037C404) + 4) {
+        unsigned int sz = 0x800;
+        if (n < sz)
+            sz = n;
+        p = func_00143780(D_0037C404, sz + n);
+        if (!p) {
+            p = func_00143780(D_0037C404, n + 0x10);
+            if (!p)
+                return 0;
+        }
+        D_0037C400 = p + (D_0037C400 - D_0037C404);
+        D_0037C404 = p;
+    }
+    *D_0037C400 = f;
+    D_0037C400++;
+    return f;
+}
+#pragma optimize("", on)
 int func_0013FC37(void) { extern int D_0037C404,D_0037C400; extern int func_001439FB(...); int *p=(int*)func_001439FB(0x80); D_0037C404=(int)p; if(!p) return 0x18; *p=0; D_0037C400=D_0037C404; return 0; }
 
 #pragma optimize("s", on)
