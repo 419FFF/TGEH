@@ -6,63 +6,52 @@
 void func_00011E30(int param_1, int *param_2, int *param_3)
 {
   int func_0012F120(...);
-  float func_00131230(int);
-  float func_00131250(int);
-  int vec3_scale(...);
+  float func_00131230(float);
+  float func_00131250(float);
+  int vec3_scale(void *, void *, float);
   int func_0012F730(...);
-  float func_0012EA60(...);
+  float func_0012EA60(void *);
   int vec3_rotate(...);
-  float v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
-  float e[3], c[3], d[3], a[3], b[3];
-  char local_10[16];
+  struct Vec3 {
+    float x, y, z;
+    __forceinline void Set(float a, float b, float c) { x = a; y = b; z = c; }
+  };
+  struct Vec4 { float x, y, z, w; };
+  float *angles = (float *)param_3;
+  Vec3 e, c, d;
+  Vec4 a, b, t;
 
   func_0012F120(param_2);
-  v1 = func_00131230(param_3[1]);
-  v2 = func_00131250(param_3[2]);
-  a[0] = (float)((long double)v2 * v1);
-  v3 = func_00131250(param_3[1]);
-  a[1] = v3;
-  v4 = func_00131230(param_3[1]);
-  v5 = func_00131230(param_3[2]);
-  a[2] = (float)((long double)v5 * v4);
-  vec3_scale(local_10, a, *param_3);
-  func_0012F730(b, local_10, param_1);
-  param_2[0xc] = ((int *)b)[0];
-  param_2[0xd] = ((int *)b)[1];
-  param_2[0xe] = ((int *)b)[2];
-  v6 = func_00131250(param_3[1]);
-  v7 = func_00131230(param_3[2]);
-  v8 = (float)-((long double)v7 * v6);
-  v9 = func_00131230(param_3[1]);
-  v10 = func_00131250(param_3[1]);
-  v11 = func_00131250(param_3[2]);
-  c[0] = (float)-((long double)v11 * v10);
-  ((int *)c)[1] = *(int *)&v9;
-  ((int *)c)[2] = *(int *)&v8;
-  func_0012EA60(c);
-  vec3_scale(d, a, 0xbf800000);
-  vec3_rotate(d, param_1);
-  func_0012EA60(d);
-  v1 = func_00131230(param_3[1]);
-  v2 = func_00131250(param_3[2]);
-  v12 = (float)((long double)v2 * v1);
-  v4 = func_00131230(param_3[1]);
-  v5 = func_00131230(param_3[2]);
-  e[0] = (float)-((long double)v5 * v4);
-  ((int *)e)[1] = 0;
-  ((int *)e)[2] = *(int *)&v12;
-  func_0012EA60(e);
-  vec3_rotate(e, param_1);
-  vec3_rotate(c, param_1);
-  param_2[0] = ((int *)e)[0];
-  param_2[1] = ((int *)e)[1];
-  param_2[2] = ((int *)e)[2];
-  param_2[4] = ((int *)c)[0];
-  param_2[5] = ((int *)c)[1];
-  param_2[6] = ((int *)c)[2];
-  param_2[8] = ((int *)d)[0];
-  param_2[9] = ((int *)d)[1];
-  param_2[10] = ((int *)d)[2];
+  a.x = func_00131230(angles[1]) * func_00131250(angles[2]);
+  a.y = func_00131250(angles[1]);
+  a.z = func_00131230(angles[1]) * func_00131230(angles[2]);
+  vec3_scale(&t, &a, angles[0]);
+  func_0012F730(&b, &t, param_1);
+  param_2[0xc] = *(int *)&b.x;
+  param_2[0xd] = *(int *)&b.y;
+  param_2[0xe] = *(int *)&b.z;
+  c.Set(-func_00131250(angles[1]) * func_00131250(angles[2]),
+        func_00131230(angles[1]),
+        -func_00131250(angles[1]) * func_00131230(angles[2]));
+  func_0012EA60(&c);
+  vec3_scale(&d, &a, -1.0f);
+  vec3_rotate(&d, param_1);
+  func_0012EA60(&d);
+  e.Set(-(func_00131230(angles[1]) * func_00131230(angles[2])),
+        0.0f,
+        func_00131230(angles[1]) * func_00131250(angles[2]));
+  func_0012EA60(&e);
+  vec3_rotate(&e, param_1);
+  vec3_rotate(&c, param_1);
+  param_2[0] = *(int *)&e.x;
+  param_2[1] = *(int *)&e.y;
+  param_2[2] = *(int *)&e.z;
+  param_2[4] = *(int *)&c.x;
+  param_2[5] = *(int *)&c.y;
+  param_2[6] = *(int *)&c.z;
+  param_2[8] = *(int *)&d.x;
+  param_2[9] = *(int *)&d.y;
+  param_2[10] = *(int *)&d.z;
 }
 
 void func_00012040(int param_1, undefined4 param_2)
