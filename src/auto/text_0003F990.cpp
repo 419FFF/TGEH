@@ -452,6 +452,7 @@ struct WalkInput { float value; int unk04[3]; short pressed; char pad12[6]; };
 struct WalkPad { char pad00[0xc]; unsigned int count; WalkInput *inputs; };
 
 static __forceinline void walk_zero(WalkVec *v) { v->x = 0; v->y = 0; v->z = 0; }
+static __forceinline void walk_copy(WalkVec *to, const WalkVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 
 /* Turns the distance really moved back into a fall speed when something stopped the fall. */
 static __forceinline void walk_stop_fall(WalkState *self, float moved)
