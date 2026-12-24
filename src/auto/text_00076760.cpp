@@ -377,7 +377,7 @@ void func_00075810();
 void func_000758F0();
 void func_00075C60();
 void func_00075D70();
-#define SET(item, t, v, fn) item.text = (t); item.type = (v); item.func = (void *)(fn)
+#define SET(item, t, v, fn) item.Set((t), (v), (void *)(fn))
 int func_0013E469(char *, const char *, ...);
 #define sprintf func_0013E469
 void _func_00077190(void)
