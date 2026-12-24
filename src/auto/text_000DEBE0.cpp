@@ -40,7 +40,20 @@ void func_000DEBE0(int param_1, char param_2)
   }
 }
 
-void func_000DEC50(int a,int b,int c,int d) { extern undefined4 D_0031FD00; extern undefined g_waterMeshVisible; extern undefined D_0031FDE8; extern undefined D_0031FD18; extern undefined4 D_0031FD48; int state=*(int *)(((undefined *)&D_0031FD00)+a*4); if(state==0){func_000DEBE0(b,((undefined *)&g_waterMeshVisible)[d]);if(*(int *)(((undefined *)&D_0031FDE8)+d*4)==2){*(int *)(((undefined *)&D_0031FDE8)+d*4)=3;if(d==12)D_0031FD48=0x3f6b851f;else *(undefined4 *)(((undefined *)&D_0031FD18)+d*4)=0x3f000000;}}if(state==1){if(*(int *)(((undefined *)&D_0031FDE8)+c*4)==2){*(int *)(((undefined *)&D_0031FDE8)+c*4)=3;if(c==12)D_0031FD48=0x3f6b851f;else *(undefined4 *)(((undefined *)&D_0031FD18)+c*4)=0x3f000000;}func_000DEBE0(d,((undefined *)&g_waterMeshVisible)[b]);}}
+void func_000DEC50(int door, int b, int c, int d)
+{
+  extern int D_0031FD00[];
+  extern unsigned char g_waterMeshVisible[];
+
+  if (D_0031FD00[door] == 0) {
+    func_000DEBE0(b, g_waterMeshVisible[d]);
+    func_000DEBE0(c, 0);
+  }
+  if (D_0031FD00[door] == 1) {
+    func_000DEBE0(b, 0);
+    func_000DEBE0(c, g_waterMeshVisible[d]);
+  }
+}
 
 void func_000DED00(undefined4 param_1)
 {
