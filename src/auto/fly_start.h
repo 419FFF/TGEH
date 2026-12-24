@@ -83,12 +83,7 @@
 #endif
     int i;
 
-    func_0009D280(func_0009C590(D_001D7918));
-    Vec3 pos;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 100.0f;
-    func_00044C90(func_0009C590(D_001DA674), &pos);
+    START
     func_000A4010(D_0031151C);
     func_00091DE0();
     D_00314F14 = func_0009C590(D_001D7918);
