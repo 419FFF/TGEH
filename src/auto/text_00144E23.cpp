@@ -115,10 +115,11 @@ void func_00144F42(void) {
     func_00141FD9(2);
 }
 
-unsigned int _func_00144F4B(unsigned short cw) {
+static __declspec(noinline) unsigned int _func_00144F4B(unsigned short cw) {
  unsigned int r=0;
  if(cw&1)r=0x10; if(cw&4)r|=8; if(cw&8)r|=4; if(cw&0x10)r|=2; if(cw&0x20)r|=1; if(cw&2)r|=0x80000;
- if(cw&0xc00) switch(cw&0xc00){ case 0x400:r|=0x100;break; case 0x800:r|=0x200;break; case 0xc00:r|=0x300;break; }
+ int rc=cw&0xc00;
+ if(rc) switch(rc){ case 0x400:r|=0x100;break; case 0x800:r|=0x200;break; case 0xc00:r|=0x300;break; }
  switch(cw&0x300){ case 0:r|=0x20000;break; case 0x200:r|=0x10000;break; }
  if(cw&0x1000)r|=0x40000;
  return r;
