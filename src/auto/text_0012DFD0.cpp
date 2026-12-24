@@ -4,7 +4,7 @@
 struct V3 { float x, y, z; };
 struct S9_0012DFD0 { int a[9]; };
 struct BmpFile_0012DFD0 { unsigned char bfType[2]; unsigned int bfSize; unsigned short bfReserved1; unsigned short bfReserved2; unsigned int bfOffBits; };
-struct BmpInfo_0012DFD0 { unsigned int biSize; int biWidth; int biHeight; unsigned short biPlanes; unsigned short biBitCount; unsigned int biCompression; unsigned int biSizeImage; int biXPelsPerMeter; int biYPelsPerMeter; unsigned int biClrUsed; unsigned int biClrImportant; };
+struct BmpInfo_0012DFD0 { unsigned int biSize; int biWidth; int biHeight; int biPlanes; int biBitCount; unsigned int biCompression; unsigned int biSizeImage; int biXPelsPerMeter; int biYPelsPerMeter; unsigned int biClrUsed; unsigned int biClrImportant; };
 struct Tex_0012DFD0 { char pad[0x24]; unsigned int w; unsigned int h; int unk2c; unsigned char *data; };
 union U_0012E2E0 { unsigned int u; unsigned char b[4]; };
 
