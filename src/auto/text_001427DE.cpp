@@ -41,13 +41,16 @@ int _func_001427DE(unsigned int *pExcept, unsigned int pRN, unsigned int pContex
 #pragma optimize("s", on)
 void *_func_00142880(void) {
     extern int D_002E9360;
+    extern char D_0000000C[];
     int func_001455E1(...); int func_0010BA93(...); int func_00141FD9(...);
     int *slot, *p;
-    unsigned char irql = __readfsbyte(0x24);
-    if (irql >= 2) KeBugCheck(10);
-    if (*(int *)(__readfsdword(0x28) + 0x28) != 0) {
+    if (current_irql() >= 2)
+        KeBugCheck(10);
+    _ReadWriteBarrier();
+    if (*(int *)(current_thread() + 0x28) != 0) {
         int idx = D_003252D4;
-        slot = (int *)(((int *)__readfsdword(4))[idx] + 0xc);
+        _ReadWriteBarrier();
+        slot = (int *)(((int *)__readfsdword(4))[idx] + (int)D_0000000C);
     } else
         slot = &D_0037C40C;
     p = (int *)*slot;
@@ -492,23 +495,11 @@ void _func_001432F6(int n) {
 }
 int _func_0014331E(unsigned char flags)
 {
-  if (flags & 0x20)
-  {
-    return 5;
-  }
-  if (flags & 8)
-  {
-    return 1;
-  }
-  if (flags & 4)
-  {
-    return 2;
-  }
-  if (flags & 1)
-  {
-    return 3;
-  }
-  return (((unsigned int) flags) >> 1) * 4;
+  if (flags & 0x20) return 5;
+  if (flags & 8) return 1;
+  if (flags & 4) return 2;
+  if (flags & 1) return 3;
+  return (flags & 0x102) << 1;
 }
 
 double _func_0014334B(void *type, unsigned int opcode, double arg1, double arg2, double retval, unsigned int cw) {
