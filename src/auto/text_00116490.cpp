@@ -290,6 +290,17 @@ static __forceinline HNode *HTake(HHeap *h, unsigned int size, unsigned int alig
     }
     return found;
 }
+static __forceinline void HClear(HHeap *h, char *p, unsigned int size)
+{
+    if (!*(void **)((char *)h + 0xe0))
+        memset(p, 0, size);
+    else if (*(unsigned int *)((char *)h + 0xe4) < size)
+        memset(p + *(unsigned int *)((char *)h + 0xe4), 0, size - *(unsigned int *)((char *)h + 0xe4));
+}
+static __forceinline unsigned int HRound(unsigned int size, unsigned int align)
+{
+    return (size + align + 3) & ~(align - 1);
+}
 unsigned int *func_00116A90(unsigned int param_1, unsigned int param_2, char param_3)
 {
   struct Tls { char unk0[0x80]; unsigned int low; int top; HHeap *stack[1]; };
@@ -316,30 +327,19 @@ unsigned int *func_00116A90(unsigned int param_1, unsigned int param_2, char par
   total = (param_1 + a + 3) & ~(a - 1);
   if (param_2 < *(unsigned int *)((char *)h + 4))
     param_2 = *(unsigned int *)((char *)h + 4);
-  node = h->freeList;
-  h->freeList = node->next;
-  memset(node, 0, sizeof(HNode));
-  h->freeCount--;
+  node = HNewNode(h);
   node->size = total;
   *(unsigned short *)&node->unk10 = total - param_1;
   *((unsigned char *)node + 0x12) = D_0032687C;
   *((unsigned char *)node + 0x13) = *((unsigned char *)h + 0xe8);
-  if (tls->low > 0) {
-    found = _func_00116960(h, total, param_2, node);
-    if (!found)
-      found = func_00116830(h, total, param_2, node);
-  } else {
-    found = func_00116830(h, total, param_2, node);
-    if (!found)
-      found = _func_00116960(h, total, param_2, node);
-  }
+  found = HTake(h, total, param_2, node, tls->low);
   if (!found) {
     func_0013AF70(D_00326814);
     if (D_00326888)
       D_00326888();
     return 0;
   }
-  if (found->size == 0) {
+  if (!found->size) {
     _func_00116740((int *)h, (int *)found);
     HFree(h, found);
   }
