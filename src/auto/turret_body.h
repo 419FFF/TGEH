@@ -173,7 +173,12 @@
         } else {
             func_00110060(I32(a, 0x2c), matC);
             v = func_00012070(b->angle, 0.0f);
-            TURN2(0.0f)
+            if (v > b->turnSpeed)
+                F32(b, 0x178) += F32(b, 0x184);
+            else if (v < -b->turnSpeed)
+                b->angle -= b->turnSpeed;
+            else
+                b->angle = 0.0f;
             mesh = func_00115100(I32(a, 0x98), *b->headBone);
             func_0012F120(rot);
             {
