@@ -11,14 +11,6 @@ struct Icon {
     int visible;
 };
 extern Icon _D_002EAEE0; /* the merged icon */
-#define START_MERGE _D_002EAEE0.w = 1.0f; _D_002EAEE0.h = 1.0f; _D_002EAEE0.x = 320.0f; _D_002EAEE0.y = 240.0f; \
-    D_002EAEC0 = 320.0f; D_002EAE6C = 240.0f; D_002EAEA8 = 0.0f; D_002EAEC8 = 5; D_002EAE64 = 1.0f; D_002EAE78 = D_002EAF64->w;
-#define DRAW_ICONS \
-    draw_icon(D_002EAF64, drawTime, D_002EAE8C); \
-    draw_icon(D_002EAF68, drawTime, D_002EAED0); \
-    draw_icon(D_002EAF6C, drawTime, D_002EAE94); \
-    draw_icon(D_002EAF70, drawTime, D_002EAEB4); \
-    if (D_002EAE64 != 0.0f) draw_icon(&_D_002EAEE0, drawTime, 1000.0f);
 static Icon *D_002EAF64, *D_002EAF68, *D_002EAF6C, *D_002EAF70, *D_002EAF74;
 void func_000843B0(int, float *, float, float, float, float, float, float, float);
 static inline void draw_icon(Icon *icon, float dt, float depth)
