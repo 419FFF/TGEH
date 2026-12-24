@@ -468,18 +468,18 @@ struct WalkState;
 /* text_0002DF20.cpp's function: its body has to be visible here (the callers keep values in st across it). */
 static __declspec(noinline) void func_0002E000(WalkState *volatile p, WalkVec *volatile a, WalkVec *volatile b, float length, volatile int loop)
 {
-    char *self = (char *)p;
-    *(float *)(self + 0x1e4) = length;
-    *(float *)(self + 0x1e0) = 0;
-    *(float *)(self + 0x134) = a->x;
-    *(float *)(self + 0x138) = a->y;
-    *(float *)(self + 0x13c) = a->z;
-    *(float *)(self + 0x140) = b->x;
-    *(float *)(self + 0x144) = b->y;
-    *(float *)(self + 0x148) = b->z;
-    self[0x1ae] = loop;
+    /* volatile: all five arguments stay on the stack, as the original passes them. */
+    ((float *)p)[0x1e4 / 4] = length;
+    ((float *)p)[0x1e0 / 4] = 0;
+    ((WalkVec *)p)[0x134 / 12].y = a->x;
+    ((float *)p)[0x138 / 4] = a->y;
+    ((float *)p)[0x13c / 4] = a->z;
+    ((float *)p)[0x140 / 4] = b->x;
+    ((float *)p)[0x144 / 4] = b->y;
+    ((float *)p)[0x148 / 4] = b->z;
+    ((char *)p)[0x1ae] = loop;
     if (loop)
-        self[0x1ad] = 1;
+        ((char *)p)[0x1ad] = 1;
 }
 static __forceinline void walk_zero(WalkVec *v) { v->x = 0; v->y = 0; v->z = 0; }
 static __forceinline void walk_copy(WalkVec *to, const WalkVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
