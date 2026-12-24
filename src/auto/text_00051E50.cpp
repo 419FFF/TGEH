@@ -295,7 +295,8 @@ void _func_00051E50(int object, int q) {
         QF(0x15c) = **(float **)(q + 0x54) * *(float *)(Q68 + 0x600);
         func_00047040(Q68);
         *(int *)(Q68 + 0x600) = 0;
-    case 0x1f:
+    case 0x1f: {
+        int mat;
         func_001100A0(*(int *)(object + 0x2c), &mat);
         p = (float *)(q + 0x15c);
         vec3_scale(&a, mat + 0x20, D_001E461C * *p);
@@ -308,6 +309,7 @@ void _func_00051E50(int object, int q) {
             QI(0x98) = 0x17;
         }
         break;
+    }
     case 0x1c:
         if (anim_is_playing(object + 0x64))
             break;
