@@ -156,8 +156,8 @@
 #endif
     int voice = func_0011BDD0(*(int *)(pipe + 0xe0), 0);
     if (voice) {
-      *(int *)(*(int *)(voice + 8) + 8) = 0;
-      *(int *)(*(int *)(voice + 8) + 0xc) = 0;
+      *(Zero *)(*(int *)(voice + 8) + 8) = 0;
+      *(Zero *)(*(int *)(voice + 8) + 0xc) = 0;
 #if K & 1024
       *(int *)(*(int *)(voice + 8) + 0x10) = 1;
 #endif
