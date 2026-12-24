@@ -3,6 +3,9 @@
 struct V3f { int x, y, z; };
 #include "ghidra.h"
 
+struct Particle0011EE40 { char active; float birth; float life; float vel[3]; };
+struct Color0011EE40 { int c[4]; };
+
 #pragma optimize("p", on)
 int _func_0011EE40(int param_1, int param_2, int param_3)
 {
