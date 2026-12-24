@@ -31,11 +31,12 @@ void func_000C32F0(void) {
 
     if (!D_00316178) {
         float angle = 0.0f;
-        for (i = 0; i < 24; i++) {
+        int k = 0;
+        do {
             angle += 0.261799388f;
-            D_00316118[i] = func_00131230(angle) * 170.0f;
-            D_003160B8[i] = func_00131250(angle) * 170.0f;
-        }
+            D_00316118[k] = func_00131230(angle) * 170.0f;
+            D_003160B8[k] = func_00131250(angle) * 170.0f;
+        } while (++k < 24);
         D_00316178 = 1;
     }
     D_003160B0 += 0.1f;
