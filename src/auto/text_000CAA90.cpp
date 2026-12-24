@@ -58,33 +58,30 @@ void func_000CABE0(void)
 
 void func_000CAC40(void)
 {
-  int func_0013E469(...), func_00110300(...), func_00110330(...), func_00110060(...);
+  int func_0013E469(...);
+  int func_00110300(...);
+  int func_00110330(...);
+  int func_00110060(...);
   extern char D_001DAA04;
   extern int D_00318D10;
   extern int D_0031A96C[7];
-  extern volatile char D_0031A9A4[7];
-  extern int D_0031A9B0, D_0031A9C4, D_0031A9AC;
-  extern char D_0031A9B4, D_0031AC49, D_0031AC40;
+  extern int D_0031A9B0;
+  extern int D_0031A9C4;
+  extern int D_0031A9AC;
+  extern char D_0031A9B4;
+  extern char D_0031AC49;
+  struct Blocks { int obj[7]; int pos[7]; bool visible[7]; };
   char name[64];
-  int i, n;
-  int *o;
-  int m;
-  i = 0;
-  do {
-    n = i + 1;
-    func_0013E469(name, &D_001DAA04, n);
-    D_0031A96C[i] = func_00110300(*(int *)(D_00318D10 + 0x2c), name, 0);
-    func_00110330(D_0031A96C[i], 1);
-    D_0031A9A4[i] = 1;
-    i = n;
-  } while (i < 7);
-  o = D_0031A96C;
-  m = (int)D_0031AA80;
-  do {
-    func_00110060(*o, m);
-    m += 0x40;
-    o++;
-  } while (m < (int)&D_0031AC40);
+  int i;
+  for (i = 0; i < 7; i++) {
+    int k = i;
+    func_0013E469(name, &D_001DAA04, i + 1);
+    ((Blocks *)D_0031A96C)->obj[k] = func_00110300(*((int *) (D_00318D10 + 0x2c)), name, 0);
+    func_00110330(((Blocks *)D_0031A96C)->obj[k], 1);
+    ((Blocks *)D_0031A96C)->visible[k] = true;
+  }
+  for (i = 0; i < 7; i++)
+    func_00110060(D_0031A96C[i], &D_0031AA80[i]);
   D_0031A9B0 = 0;
   D_0031A9B4 = 0;
   D_0031A9C4 = 0;
