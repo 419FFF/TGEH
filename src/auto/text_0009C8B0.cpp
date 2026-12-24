@@ -110,17 +110,34 @@ void func_0009CDE0(int self)
   func_00110760(self);
 }
 
+static __forceinline bool name_matches(int obj, char *str, int n)
+{
+  int func_0011B530(...);
+  int func_0013E600(...);
+  extern char D_001D73E4;
+  if (func_0011B530(*((int *) (obj + 0xc)), str, n) != 0)
+  {
+    return false;
+  }
+  return !(bool)func_0013E600((*((int *) (obj + 0xc))) + n, &D_001D73E4);
+}
+
 bool func_0009CE20(char *str, int obj)
 {
-  int func_0011B530(...), func_0013E600(...);
+  int func_0011B530(...);
+  int func_0013E600(...);
   extern char D_001D73E4;
   int n = strlen(str);
   if (obj == 0)
+  {
     return false;
-  int c = func_0011B530(*(int *)(obj + 0xc), str, n);
+  }
+  int c = func_0011B530(*((int *) (obj + 0xc)), str, n);
   if (c == 0)
-    c = func_0013E600(*(int *)(obj + 0xc) + n, &D_001D73E4);
-  bool r = c == 0;
+  {
+    c = func_0013E600((*((int *) (obj + 0xc))) + n, &D_001D73E4);
+  }
+  bool r = ((((((((((c & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) == 0;
   return r;
 }
 
