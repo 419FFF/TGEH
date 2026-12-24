@@ -270,7 +270,12 @@
         self->vel.x = 0;
         self->vel.z = 0;
     }
-    func_0012ED20(&query.move, &self->vel, D_001E461C);
+#if K & 1024
+    JumpVec *vel = &self->vel;
+#else
+#define vel (&self->vel)
+#endif
+    func_0012ED20(&query.move, vel, D_001E461C);
     func_0012ECA0(&self->move, D_001E461C);
     func_0012E590(&query.move, &self->move);
     func_0012E590(&query.move, &self->push);
