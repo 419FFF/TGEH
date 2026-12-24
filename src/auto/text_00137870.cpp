@@ -17,7 +17,8 @@ extern "C" void *memcpy(void *, const void *, unsigned int);
 /* colour channel 0..1 to 0..255 */
 static __forceinline int ColorChannel(float f)
 {
-    volatile int i = (int)(f * 255.0f);
+    int i;
+    *(volatile int *)&i = (int)(f * 255.0f);
     return i;
 }
 
