@@ -161,6 +161,33 @@ void func_000C6810(void)
   } while ((int)&D_003159B0[i].h < (int)D_00315D00);
 }
 
+struct PieceObj { char pad0[0x2c]; int node; };
+struct Piece {
+    PieceObj *model;
+    char active, spiral, unk6, unk7;
+    float x, y, z;
+    float speed;
+    float phase;
+    int unk1c, unk20;
+    PieceObj *shadow;
+    PieceObj *body;
+    int unk2c;
+    int fx0, fx1;
+    float drop;
+    float dropSpeed;
+};
+struct PieceGame {
+    char pad0[0x58];
+    float x, y, z;
+    char pad64[0x80 - 0x64];
+    float top;
+    char pad84[0x808 - 0x84];
+    Piece pieces[10];
+    char padA88[0x108c - 0xa88];
+    float chance;
+};
+extern char D_00314F08[];
+
 #pragma optimize("a", off)
 void func_000C6A00(void)
 {
