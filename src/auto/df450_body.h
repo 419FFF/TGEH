@@ -97,8 +97,8 @@
           SHOW(8, 1);
           SHOW(9, 0);
           SHOW(10, 1);
-          func_000DED00(0);
-          func_000DED00(1);
+          turn_from(0);
+          turn_from(1);
           func_000F9C00(D_00308158, D_001DBA9C);
         } else if (i == 11) {
           SHOW(3, 1);
