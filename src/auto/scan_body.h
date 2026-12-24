@@ -186,14 +186,14 @@
         if (_func_0012E870(tris[idx[i]].v2, tris[idx[i]].v0) > 100.0f)
             edgeCount++;
     }
-    pA[0] = mid.x;
-    pA[1] = mid.y;
-    pA[2] = mid.z - 80.0f;
-    _func_0012F7A0(pA, a);
-    pB[0] = mid.x;
-    pB[1] = mid.y;
-    pB[2] = mid.z + 50.0f;
-    _func_0012F7A0(pB, a);
+    E0(pA) = mid.x;
+    E1(pA) = mid.y;
+    E2(pA) = mid.z - 80.0f;
+    _func_0012F7A0(P(pA), a);
+    E0(pB) = mid.x;
+    E1(pB) = mid.y;
+    E2(pB) = mid.z + 50.0f;
+    _func_0012F7A0(P(pB), a);
     found = false;
     best = 150.0f;
     bestA = 0;
