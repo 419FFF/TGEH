@@ -162,7 +162,12 @@
         return 0;
       }
     }
-#if V & 1
+#if V & 16384
+    {
+      char* none;
+      obj = none;
+    }
+#elif V & 1
     obj = 0;
 #endif
     break;
