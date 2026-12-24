@@ -49,8 +49,7 @@ int _func_0012DFD0(int path)
     if (bpp == 0x18) is32 = false;
     else if (bpp == 0x20) is32 = true;
     else return 0;
-    fmt = *func_00128050(out, 0xff000000, 0xff0000, (unsigned int)&D_0000FF00, 0xff, 0);
-    tex = (Tex_0012DFD0 *)func_00127B70(b, path, fmt);
+    tex = 0;
     src = (unsigned char *)(buf + a);
     if (!is32) {
         for (y = 0; y < tex->h; y++) {
