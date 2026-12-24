@@ -23,6 +23,7 @@ int func_00103210(char *);
 void sound_play(int, int);
 void func_00136F80(int, int);
 
+#define PAD_VALUE(button) (D_00307D08->buttons[button].value)
 #define MENU_SOUND(name) sound_play(func_00103210(name), 0)
 /* moves the cursor of a menu whose last line is `last` */
 #define MENU_MOVE(goUp, goDown, last) \
@@ -64,28 +65,21 @@ void func_0005A790(void)
         case 0x10:
             if (func_000B0E70() == -1)
                 D_002EEBC4 = 3;
-            if (up && D_002EEBC8 > 0) {
-                sound_play(func_00103210(D_001D52B0), 0);
-                D_002EEBC8--;
-            }
-            if (down && D_002EEBC8 < 1) {
-                sound_play(func_00103210(D_001D52B0), 0);
-                D_002EEBC8++;
-            }
+            MENU_MOVE(up, down, 1)
             if (select) {
                 switch (D_002EEBC8) {
                 case 0:
-                    sound_play(func_00103210(D_001D5280), 0);
+                    MENU_SOUND(D_001D5280);
                     D_002EEBC4 = 0;
                     break;
                 case 1:
-                    sound_play(func_00103210(D_001D5298), 0);
+                    MENU_SOUND(D_001D5298);
                     D_002EEBC4 = 3;
                     break;
                 }
             }
             if (back) {
-                sound_play(func_00103210(D_001D5298), 0);
+                MENU_SOUND(D_001D5298);
                 D_002EEBC4 = 0x12;
                 D_002EEBC0 = 0;
             }
@@ -118,7 +112,7 @@ void func_0005A790(void)
                 return;
             }
             if (func_000B1AC0(1) == 0xb && select) {
-                sound_play(func_00103210(D_001D5280), 0);
+                MENU_SOUND(D_001D5280);
                 D_002EEBC4 = 3;
             }
             return;
@@ -134,23 +128,14 @@ void func_0005A790(void)
     case 3:
         if (changed)
             D_002EEBC8 = 0;
-        if (up && D_002EEBC8 > 0) {
-            sound_play(func_00103210(D_001D52B0), 0);
-            D_002EEBC8--;
-        }
-        if (down && D_002EEBC8 < 1) {
-            sound_play(func_00103210(D_001D52B0), 0);
-            D_002EEBC8++;
-        }
+        MENU_MOVE(up, down, 1)
         if (select) {
             switch (D_002EEBC8) {
             case 0:
-                sound_play(func_00103210(D_001D5280), 0);
-                func_000B0FA0(0);
+                MENU_ANSWER(D_001D5280, 0);
                 break;
             case 1:
-                sound_play(func_00103210(D_001D5298), 0);
-                func_000B0FA0(1);
+                MENU_ANSWER(D_001D5298, 1);
                 break;
             }
         }
@@ -158,27 +143,17 @@ void func_0005A790(void)
     case 5:
         if (changed)
             D_002EEBC8 = 0;
-        if (up && D_002EEBC8 > 0) {
-            sound_play(func_00103210(D_001D52B0), 0);
-            D_002EEBC8--;
-        }
-        if (down && D_002EEBC8 < 2) {
-            sound_play(func_00103210(D_001D52B0), 0);
-            D_002EEBC8++;
-        }
+        MENU_MOVE(up, down, 2)
         if (select) {
             switch (D_002EEBC8) {
             case 0:
-                sound_play(func_00103210(D_001D5280), 0);
-                func_000B0FA0(0);
+                MENU_ANSWER(D_001D5280, 0);
                 break;
             case 1:
-                sound_play(func_00103210(D_001D5280), 0);
-                func_000B0FA0(2);
+                MENU_ANSWER(D_001D5280, 2);
                 break;
             case 2:
-                sound_play(func_00103210(D_001D5280), 0);
-                func_000B0FA0(1);
+                MENU_ANSWER(D_001D5280, 1);
                 break;
             }
         }
@@ -186,77 +161,63 @@ void func_0005A790(void)
     case 0x19:
         if (changed)
             D_002EEBC8 = 0;
-        goto confirm;
-    case 6:
-    case 0x1b:
-        if (changed)
-            D_002EEBC8 = 0;
-        if (select) {
-            sound_play(func_00103210(D_001D5280), 0);
-            func_000B0FA0(3);
-        }
-        break;
-    case 0x13:
-    case 0x1d:
-    case 0x27:
-    case 0x28:
-    case 0x29:
-        if (changed)
-            D_002EEBC8 = 0;
-        if (up && D_002EEBC8 > 0) {
-            sound_play(func_00103210(D_001D52B0), 0);
-            D_002EEBC8--;
-        }
-        if (down && D_002EEBC8 < 1) {
-            sound_play(func_00103210(D_001D52B0), 0);
-            D_002EEBC8++;
-        }
+        MENU_MOVE(up, down, 1)
         if (select) {
             switch (D_002EEBC8) {
             case 0:
-                sound_play(func_00103210(D_001D5280), 0);
-                func_000B0FA0(0);
+                MENU_ANSWER(D_001D5280, 3);
                 break;
             case 1:
-                sound_play(func_00103210(D_001D5298), 0);
-                func_000B0FA0(1);
+                MENU_ANSWER(D_001D5298, 1);
                 D_002EEBF0 = 0;
                 break;
             }
         }
         break;
+    case 6:
+    case 0x1b:
+        if (changed)
+            D_002EEBC8 = 0;
+        if (select) {
+            MENU_ANSWER(D_001D5280, 3);
+        }
+        break;
+    case 0x13:
+        MENU_YES_NO()
+        break;
+    case 0x1d:
+        MENU_YES_NO()
+        break;
+    case 0x27:
+        MENU_YES_NO()
+        break;
+    case 0x28:
+        MENU_YES_NO()
+        break;
+    case 0x29:
+        MENU_YES_NO()
+        break;
     case 0x14:
         if (changed)
             D_002EEBC8 = 0;
-        if (up && D_002EEBC8 > 0) {
-            sound_play(func_00103210(D_001D52B0), 0);
-            D_002EEBC8--;
-        }
-        if (down && D_002EEBC8 < 1) {
-            sound_play(func_00103210(D_001D52B0), 0);
-            D_002EEBC8++;
-        }
+        MENU_MOVE(up, down, 1)
         if (select) {
             if (D_00313B54 == 1) {
                 switch (D_002EEBC8) {
                 case 0:
-                    sound_play(func_00103210(D_001D5280), 0);
-                    func_000B0FA0(7);
+                    MENU_ANSWER(D_001D5280, 7);
                     break;
                 case 1:
-                    sound_play(func_00103210(D_001D5298), 0);
-                    func_000B0FA0(8);
+                    MENU_ANSWER(D_001D5298, 8);
                     break;
                 }
             } else {
                 switch (D_002EEBC8) {
                 case 0:
-                    sound_play(func_00103210(D_001D5280), 0);
-                    func_000B0FA0(0);
+                    MENU_ANSWER(D_001D5280, 0);
                     break;
                 case 1:
-                    sound_play(func_00103210(D_001D5298), 0);
-                    func_000B0FA0(1);
+                    MENU_ANSWER(D_001D5298, 1);
                     D_002EEBF0 = 0;
                     break;
                 }
@@ -267,13 +228,16 @@ void func_0005A790(void)
         if (changed)
             D_002EEBC8 = 0;
         if (select) {
-            sound_play(func_00103210(D_001D5280), 0);
-            func_000B0FA0(5);
+            MENU_ANSWER(D_001D5280, 5);
         }
+        break;
+    case 0xb:
+        D_002EEBA0 = func_000B0E70();
+        func_000B0E80(D_002EEBA0, 1);
+        D_002EEBF0 = 0;
         break;
     case 0x1c:
         if (D_002EEBF0) {
-    case 0xb:
             D_002EEBA0 = func_000B0E70();
             func_000B0E80(D_002EEBA0, 1);
             D_002EEBF0 = 0;
@@ -281,48 +245,19 @@ void func_0005A790(void)
         }
         if (changed)
             D_002EEBC8 = 0;
-        if (upA && D_002EEBC8 > 0) {
-            sound_play(func_00103210(D_001D52B0), 0);
-            D_002EEBC8--;
-        }
-        if (downA && D_002EEBC8 < 1) {
-            sound_play(func_00103210(D_001D52B0), 0);
-            D_002EEBC8++;
-        }
+        MENU_MOVE(upA, downA, 1)
         if (select) {
             if (D_002EEBC8 == 0) {
-                sound_play(func_00103210(D_001D5280), 0);
+                MENU_SOUND(D_001D5280);
                 func_000688D0(0);
             } else {
-                sound_play(func_00103210(D_001D5298), 0);
+                MENU_SOUND(D_001D5298);
                 D_002EEBC4 = 3;
             }
         }
         break;
     case 0x2a:
-        if (changed)
-            D_002EEBC8 = 0;
-        if (up && D_002EEBC8 > 0) {
-            sound_play(func_00103210(D_001D52B0), 0);
-            D_002EEBC8--;
-        }
-        if (down && D_002EEBC8 < 1) {
-            sound_play(func_00103210(D_001D52B0), 0);
-            D_002EEBC8++;
-        }
-        if (select) {
-            switch (D_002EEBC8) {
-            case 0:
-                sound_play(func_00103210(D_001D5280), 0);
-                func_000B0FA0(0);
-                break;
-            case 1:
-                sound_play(func_00103210(D_001D5298), 0);
-                func_000B0FA0(1);
-                D_002EEBF0 = 0;
-                break;
-            }
-        }
+        MENU_YES_NO()
         break;
     case 0x2f:
         func_000B0FA0(3);
@@ -330,24 +265,14 @@ void func_0005A790(void)
     case 0x2c:
         if (changed)
             D_002EEBC8 = 1;
-    confirm:
-        if (up && D_002EEBC8 > 0) {
-            sound_play(func_00103210(D_001D52B0), 0);
-            D_002EEBC8--;
-        }
-        if (down && D_002EEBC8 < 1) {
-            sound_play(func_00103210(D_001D52B0), 0);
-            D_002EEBC8++;
-        }
+        MENU_MOVE(up, down, 1)
         if (select) {
             switch (D_002EEBC8) {
             case 0:
-                sound_play(func_00103210(D_001D5280), 0);
-                func_000B0FA0(3);
+                MENU_ANSWER(D_001D5280, 3);
                 break;
             case 1:
-                sound_play(func_00103210(D_001D5298), 0);
-                func_000B0FA0(1);
+                MENU_ANSWER(D_001D5298, 1);
                 D_002EEBF0 = 0;
                 break;
             }
@@ -361,8 +286,7 @@ void func_0005A790(void)
         if (changed)
             D_002EEBC8 = 0;
         if (select) {
-            sound_play(func_00103210(D_001D5298), 0);
-            func_000B0FA0(3);
+            MENU_ANSWER(D_001D5298, 3);
         }
         break;
     }
