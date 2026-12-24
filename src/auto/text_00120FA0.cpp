@@ -413,25 +413,8 @@ static __declspec(noinline) void box_corners(float *src, float *dst)
   dst[21] = -x; dst[22] = y; dst[23] = z;
 }
 
-/* _func_00121AD0 (still listed in text_00120E20.cpp) was a static of this file: its callers
-   here pass the matrix in edi, which the compiler only does for a static it can see. */
-static __declspec(noinline) void add_hit_triangle(int a, int b, int c, unsigned int flag, int matrix)
-{
-  extern unsigned char D_0032F720, D_0032F730;
-  extern unsigned int D_0032F714, D_0032F718, D_0032F710, D_0032F71C, D_0032F724;
-  void _func_0012F730(...);
-  if (D_0032F720) {
-    if (D_0032F714 == D_0032F718) return;
-    unsigned int triangle = D_0032F710 + D_0032F71C * D_0032F714;
-    D_0032F714++;
-    _func_0012F730(triangle, a, matrix);
-    _func_0012F730(triangle + 0x10, b, matrix);
-    _func_0012F730(triangle + 0x20, c, matrix);
-    *(unsigned int *)(triangle + 0x3c) = flag;
-    if (D_0032F714 != D_0032F724) return;
-  }
-  D_0032F730 = 1;
-}
+/* The callers below pass _func_00121AD0 its matrix in edi, as the compiler does for a static. */
+#define add_hit_triangle _func_00121AD0
 
 unsigned char func_00121DB0(short*out,float bias,int *v,float scale){extern float D_001E7D70,D_001E7D74,D_001E7D78,D_001DF668,D_001DF664;int func_001313C0(float);float x=*(float*)((char*)v+0x30),y=*(float*)((char*)v+0x34),z=*(float*)((char*)v+0x38);for(unsigned i=0;i<0x138;i+=12){float q=(z*(*(float*)((char*)&D_001E7D78+i))+y*(*(float*)((char*)&D_001E7D74+i))+x*(*(float*)((char*)&D_001E7D70+i))-bias)*scale;if(q>D_001DF668)return 0;if(q<D_001DF664)q=-32767.0f;*out++=(short)func_001313C0(q);}return 1;}
 
