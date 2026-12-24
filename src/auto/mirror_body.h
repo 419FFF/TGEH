@@ -137,8 +137,7 @@
             D_00324918 = 0.0f;
             D_0032492C = 0.0f;
             D_003248E0 = 2;
-            k = sound_find(D_003248E8[0], D_001DCE98);
-            sound_play(k, 0);
+            SOUND(D_001DCE98);
         }
         break;
     case 2:
