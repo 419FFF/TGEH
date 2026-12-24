@@ -86,9 +86,14 @@
   V dir;
   int *pos;
   float v[3];
-#ifdef BOXLOCAL
+#ifdef PLAINSPEED
+  int speed;
+#define SPEED speed
+#elif defined(BOXLOCAL)
+#define SPEED move.speed
   struct { int speed; } move;
 #else
+#define SPEED move.speed
   struct { V box; int speed; } move;
 #endif
   float len;
