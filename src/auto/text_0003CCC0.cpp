@@ -106,7 +106,7 @@ void func_0003D6C0(int param_1, char *s)
   int snd;
   if (*(char *)(s + 0x31c) == 0) {
     if (*(float *)(s + 0x318) > D_001D27B8) {
-      *(float *)(s + 0x318) -= D_001E461C * D_001D2A1C;
+      *(float *)(s + 0x318) -= D_001D2A1C * D_001E461C;
       if (*(float *)(s + 0x318) < D_001D27B8) {
         *(float *)(s + 0x318) = 0.0f;
       }
