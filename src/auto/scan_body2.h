@@ -71,6 +71,15 @@
 #ifndef DBG2
 #define DBG2 CP3C(D_002EE860.ext, &box.x); MCPG(D_002EE860.m, M1)
 #endif
+#ifndef LD1
+#define LD1
+#endif
+#ifndef LD2
+#define LD2
+#endif
+#ifndef LD3
+#define LD3
+#endif
 #ifndef VARS
 #define VARS
 #endif
