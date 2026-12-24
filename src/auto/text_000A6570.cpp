@@ -496,7 +496,6 @@ extern int D_00312B08;
 extern int D_00312C80[];
 extern int D_00312CB0[];
 #define D_00312C34 (*(int *)&D_00312C34)
-#define D_00312B08 (*(void * *)&D_00312B08)
 #define D_00312C80 (*(undefined4 *)&D_00312C80)
 #define D_00312CB0 (*(undefined4 *)&D_00312CB0)
 /* 13 functions from 0x000A7270 to 0x000A81DF, found by Ghidra. */
