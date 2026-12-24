@@ -212,7 +212,7 @@
 #if B(12)
       p.mtx = param_2;
 #endif
-#if !B(13)
+#if !B(13) && !B(19) && !B(20)
       COPYB(p.d, DV);
 #endif
 #if B(27)
