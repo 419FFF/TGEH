@@ -105,13 +105,16 @@ void func_001429C2(void) {
 #pragma optimize("s", on)
 void __cdecl _func_001429CB(int h)
 {
+    // Stand-in, defined nowhere: really a __declspec(thread) variable's offset (0xc), which objdiff can't judge. Fix before linking.
+    extern char _tls_data_offset[];
     int *slot;
     if (current_irql() >= 2)
         KeBugCheck(10);
+    _ReadWriteBarrier();
     if (*(int *)(current_thread() + 0x28) != 0) {
         int idx = D_003252D4;
         _ReadWriteBarrier();
-        slot = (int *)(((int *)__readfsdword(4))[idx] + 0xc);
+        slot = (int *)(((int *)__readfsdword(4))[idx] + (int)_tls_data_offset);
     } else
         slot = &D_0037C40C;
     if (h == 0) h = *slot;
