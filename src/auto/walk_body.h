@@ -533,11 +533,11 @@
                 }
             }
         }
-        if (func_00040150(object))
+        if (func_00040150(self->gait, self, (char *)object))
             return;
         if (self->gait == 0) {
             func_0002D670(object);
-            func_0002D4F0();
+            func_0002D4F0(self);
         }
         WalkVec stick;
         stick.x = VALUE(D_00313B34);
