@@ -105,8 +105,8 @@
           SHOW(6, 1);
           SHOW(10, 0);
           SHOW(11, 1);
-          func_000DED00(1);
-          func_000DED00(2);
+          turn_from(1);
+          turn_from(2);
           func_000F9C00(D_00308158, D_001DBA9C);
         } else if (i == 10) {
           SHOW(4, 1);
