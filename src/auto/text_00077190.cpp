@@ -88,10 +88,6 @@ void _func_00077190(void)
     char *s5 = get_localized_string(D_001D60CC);
     char *s6 = get_localized_string(D_001D62B8);
     Text t0, t1, t2, t3;
-#define b0 t0.s
-#define b1 t1.s
-#define b2 t2.s
-#define b3 t3.s
     MenuItem a, b, c, d, e, f, g;
 
     sprintf(b0, D_001D5FF8, 0, get_localized_string(D_001D62B0));
