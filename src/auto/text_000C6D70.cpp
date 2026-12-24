@@ -158,7 +158,7 @@ void func_000C6D70(void)
     alive += D_00315AEC;
     alive += D_00315B7C;
     alive += D_00315C0C;
-    if ((long double)D_001D27B8 == (long double)alive) {
+    if (alive == (long double)D_001D27B8) {
       D_00314F00 = 10;
       D_00314F04 = 0.0f;
     }
