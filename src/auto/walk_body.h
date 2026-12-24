@@ -195,6 +195,12 @@
         WalkQuery query;
 #endif
         WalkVec vel;
+#if K & 4
+        WalkVec4 start, end;
+#define VEC(a)
+#else
+#define VEC(a) WalkVec4 a;
+#endif
         WalkVec2 dir;
         memset(&query, 0, sizeof(query));
         query.type = 0x17b;
