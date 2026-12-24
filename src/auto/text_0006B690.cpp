@@ -39,7 +39,6 @@ struct Vec6B690 {
         y = newY;
         z = newZ;
     }
-    operator float *() { return &x; }
 };
 
 extern Tri6B690 *D_0032F710, *D_00313B1C;
