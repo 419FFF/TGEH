@@ -8,8 +8,6 @@ extern "C" unsigned int __cdecl strlen(const char *);
 
 extern "C" void *memset(void *, int, unsigned int);
 
-struct Glyph105990 { char code; float x, y, w, h; char pad[3]; unsigned char alpha; };
-
 void func_00105990(void)
 {
     extern int D_003250E8, D_003250F8;
