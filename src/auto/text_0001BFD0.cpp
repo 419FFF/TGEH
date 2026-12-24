@@ -160,9 +160,7 @@ static __forceinline void func_0001BFD0_update(char *o)
     }
     else
     {
-      func_00110060(*(int *)(o + 0x2c), m);
-      m[13] -= *(float *)(s + 0x88) * (D_001E461C / *(float *)(s + 0x26c));
-      func_001105E0(*(int *)(o + 0x2c), m, 1);
+      func_0001BFD0_slide(o, s, 0);
     }
     break;
   case 3:
