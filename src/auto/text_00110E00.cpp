@@ -2,6 +2,15 @@
 #include "common.h"
 #include "sphere_triangle.h"
 
+unsigned char func_00110A20(float, float, float, float, float *);
+
+/* Whether a projected range reaches the sphere's [-radius, radius] on the same axis. */
+static __forceinline unsigned char range_hits_sphere(float min, float max, float radius)
+{
+    float depth;
+    return func_00110A20(min, max, -radius, radius, &depth);
+}
+
 
 #pragma optimize("", on)
 bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
