@@ -228,8 +228,8 @@ void func_0009ABD0(void)
     D_00307D14++;
     _func_0005C780();
     frames = _func_0013B380(D_00313B00);
-    if (D_001E4618 * frames > (D_001E4620 + D_00307D64) * D_001E46B4) {
-        frames = (D_001E4620 + D_00307D64) * D_001E46B4 / D_001E4618 - 1;
+    if (D_001E4618 * frames > (D_00307D64 + D_001E4620) * D_001E46B4) {
+        frames = (D_00307D64 + D_001E4620) * D_001E46B4 / D_001E4618 - 1;
         _func_0013B3F0(D_00313B00, frames);
     }
     _func_00100DA0();
