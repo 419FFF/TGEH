@@ -16,6 +16,13 @@ struct PixelFormat127D60 {
   return bits>>3;
  }
 };
+struct ChannelShift127D60 { unsigned short shift, loss; };
+__forceinline unsigned ConvertChannel127D60(unsigned pixel, unsigned mask, const unsigned &from, const unsigned &to)
+{
+  const ChannelShift127D60 &s = *(const ChannelShift127D60 *)&from;
+  const ChannelShift127D60 &d = *(const ChannelShift127D60 *)&to;
+  return ((((pixel & mask) >> s.shift) << s.loss) >> d.loss) << d.shift;
+}
 struct E38 { char pad[0x18]; int f18; char pad2[0x1c]; };
 struct E130 { char pad[0x18]; int n; E38 *a; char pad2[0x110]; };
 int _func_00116FB0(...);
@@ -407,7 +414,7 @@ void func_00127D60(unsigned *p, PixelFormat127D60 format)
   p[12] = (unsigned)func_00116A90(size * count, 1, 1);
   unsigned char *dst = (unsigned char *)p[12];
   unsigned char *src = oldData;
-  unsigned int pixel;
+  unsigned pixel;
   for (unsigned i = 0; i < count; i++)
   {
     if (oldSize == 1)
