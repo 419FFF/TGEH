@@ -286,7 +286,7 @@ done8:
         _func_001100A0(*(void**)(g_player + 0x2c), &a);
         _func_0012F7A0(&v, a);
         obj = *(char**)(p + 0x2c);
-        w.x = *(float*)(obj + 0); w.y = *(float*)(obj + 4); w.z = *(float*)(obj + 8);
+        *(Vec3*)&w = *(Vec3*)obj;
         _func_001100A0(obj, &b2);
         _func_0012F7A0(&w, b2);
         d = _func_0012E7B0(&v, &w);
