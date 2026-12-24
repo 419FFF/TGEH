@@ -249,101 +249,85 @@ int __stdcall func_00109D13(int path, unsigned long long *freeToCaller, unsigned
     return 1;
 }
 
-#pragma optimize("s", on)
+#pragma optimize("y", off)
 int __stdcall func_00109E07(int param_1, unsigned int *param_2, unsigned int *param_3)
 {
   extern int *D_00010118;
   extern char D_001DECF0[];
   extern unsigned int D_001E6258;
   void func_0013EB10(...);
-  unsigned int tmp;
-  int h;
-  int r;
+  struct CacheEntry { unsigned int titleId; unsigned int value; unsigned int flag; };
+  struct CacheSector { unsigned int sig; unsigned int version; CacheEntry entries[41]; unsigned int pad; unsigned int sig2; unsigned int pad2; };
   unsigned int id = D_00010118[2];
-  int off[2];
-  int io[2];
+  int h;
+  int offset[2];
+  int iosb[2];
   int oa[3];
-  unsigned int sec[128];
-  unsigned int uVar2, uVar3, uVar5, uVar7, uVar9;
-  unsigned int *p;
-  int i;
+  CacheSector sec;
+  unsigned int index, count, last, value, i, n;
+  int status;
 
   oa[0] = 0;
   oa[2] = 0x40;
   oa[1] = (int)D_001DECF0;
-  if ((r = NtOpenFile(&h, 0xc0100000, oa, io, 3, 0x10)) < 0) return r;
-  off[0] = 0x800;
-  off[1] = 0;
-  if ((r = NtReadFile(h, 0, 0, 0, io, sec, 0x200, off)) >= 0) {
-    uVar2 = *HalDiskCachePartitionCount - 1;
-    if (sec[0] != 0x97315286 || sec[126] != 0xaa550000 || sec[1] != 2) {
-      for (i = 0; i < 128; i++) sec[i] = 0;
-      sec[0] = 0x97315286;
-      sec[1] = 2;
-      sec[126] = 0xaa550000;
-    }
-    *param_3 = 1;
-    uVar5 = *HalDiskCachePartitionCount;
-    if (uVar5 > 0x29) uVar5 = 0x29;
-    uVar9 = uVar5 - 1;
-    uVar7 = 0;
-    uVar3 = 0;
-    tmp = uVar9;
-    if (uVar5 != 0) {
-      p = &sec[2];
-      do {
-        if (id == *p && p[2] != 0) {
-          uVar7 = sec[uVar3 * 3 + 3] + 3;
+  status = NtOpenFile(&h, 0xc0100000, oa, iosb, 3, 0x10);
+  if (status >= 0) {
+    offset[0] = 0x800;
+    offset[1] = 0;
+    status = NtReadFile(h, 0, 0, 0, iosb, &sec, 0x200, offset);
+    if (status >= 0) {
+      index = (unsigned int)HalDiskCachePartitionCount - 1;
+      if (sec.sig != 0x97315286 || sec.sig2 != 0xaa550000 || sec.version != 2) {
+        memset(&sec, 0, sizeof(sec));
+        sec.sig = 0x97315286;
+        sec.version = 2;
+        sec.sig2 = 0xaa550000;
+      }
+      *param_3 = 1;
+      count = (unsigned int)HalDiskCachePartitionCount;
+      if (count > 41) count = 41;
+      last = count - 1;
+      value = 0;
+      for (i = 0; i < count; i++) {
+        unsigned int *entry = &sec.entries[i].titleId;
+        if (id == entry[0] && entry[2] != 0) {
+          value = sec.entries[i].value + 3;
+          index = i;
           *param_3 = 0;
-          uVar2 = uVar3;
-          uVar9 = tmp;
-          if (uVar7 != 0) goto L1;
           break;
         }
-        uVar3++;
-        p += 3;
-        uVar9 = tmp;
-      } while (uVar3 < uVar5);
+      }
+      if (value == 0) {
+        for (n = 0; n < count; n++) {
+          for (i = 0; i < count; i++) {
+            if (sec.entries[i].flag != 0 && sec.entries[i].value == n) break;
+          }
+          if (i == count) value = n + 3;
+        }
+        if (value == 0) value = sec.entries[last].value + 3;
+      }
+      if (value >= count + 3) value = count + 2;
+      *param_2 = value;
+      unsigned int slot = param_1 ? last : 0;
+      D_001E6258 = slot;
+      if (slot < index) {
+        func_0013EB10(&sec.entries[1], &sec.entries[0], index * sizeof(CacheEntry));
+        slot = D_001E6258;
+      } else if (slot > index) {
+        CacheEntry *e = &sec.entries[index];
+        func_0013EB10(e, e + 1, (last - index) * sizeof(CacheEntry));
+        slot = D_001E6258;
+      }
+      sec.entries[slot].titleId = id;
+      sec.entries[*(volatile unsigned int *)&D_001E6258].value = value - 3;
+      sec.entries[*(volatile unsigned int *)&D_001E6258].flag = (param_1 == 0);
+      NtWriteFile(h, 0, 0, 0, iosb, &sec, 0x200, offset);
     }
-    uVar3 = uVar2;
-    param_3 = 0;
-    if (uVar5 == 0) {
-L0:
-      uVar7 = sec[uVar9 * 3 + 3] + 3;
-    } else {
-      do {
-        tmp = 0;
-        p = sec;
-        do {
-          p += 3;
-          if (p[1] != 0 && p[0] == (unsigned int)param_3) break;
-          tmp++;
-        } while (tmp < uVar5);
-        if (tmp == uVar5) uVar7 = (unsigned int)param_3 + 3;
-        param_3 = (unsigned int *)((int)param_3 + 1);
-      } while ((unsigned int)param_3 < uVar5);
-      if (uVar7 == 0) goto L0;
-    }
-L1:
-    if (uVar5 + 3 <= uVar7) uVar7 = uVar5 + 2;
-    *param_2 = uVar7;
-    D_001E6258 = -(param_1 != 0) & uVar9;
-    if (D_001E6258 < uVar3) {
-      func_0013EB10(&sec[2], &sec[5], uVar3 * 12);
-    } else if (uVar3 < D_001E6258) {
-      uVar9 = uVar9 - uVar3;
-      func_0013EB10(&sec[uVar3 * 3 + 2], &sec[uVar3 * 3 + 5], uVar9 * 12);
-    }
-    sec[D_001E6258 * 3 + 2] = id;
-    sec[D_001E6258 * 3 + 3] = uVar7 - 3;
-    sec[D_001E6258 * 3 + 4] = (param_1 == 0);
-    NtWriteFile(h, 0, 0, 0, io, sec, 0x200, off);
+    NtClose(h);
   }
-  NtClose(h);
-  return r;
+  return status;
 }
-#pragma optimize("s", on)
-#pragma optimize("y", off)
+#pragma optimize("", on)
 int __stdcall func_0010A052(int p)
 {
     int __stdcall func_00109E07(int, int*, int*);
