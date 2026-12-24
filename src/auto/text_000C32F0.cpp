@@ -7,8 +7,8 @@ void func_000C32F0(void) {
     extern char D_00316178;
     extern float D_003160B0, D_003160AC, D_003160A8, D_00316118[], D_003160B8[];
     extern int D_0031609C;
-    float func_00131230(float);
-    float func_00131250(float);
+    double func_00131230(float);
+    double func_00131250(float);
     float func_00131760(void);
     int func_0011BDD0(int, int);
     int func_00133F30(void *);
