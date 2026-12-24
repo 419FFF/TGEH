@@ -468,6 +468,9 @@
   "src/auto/text_0009D520.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_0009E450.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_0009F370.cpp": [
     "-/arch:SSE"
   ],
