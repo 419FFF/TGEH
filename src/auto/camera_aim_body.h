@@ -110,6 +110,16 @@
     float origin[4];
     float direction[3];
     float angles[2];
+#elif FRAME == 20
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float basis[16];
+    float origin[4];
+    float direction[3];
+#elif FRAME == 21
+    __declspec(align(16)) float m[16];
+    __declspec(align(16)) float basis[16];
+    __declspec(align(16)) float origin[4];
+    __declspec(align(16)) float direction[4];
 #elif FRAME == 9
     __declspec(align(16)) float m[16];
     __declspec(align(16)) float basis[16];
