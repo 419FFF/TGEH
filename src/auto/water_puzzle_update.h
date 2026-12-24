@@ -141,7 +141,7 @@
       }
     }
     func_0012F120(rot);
-    func_0012FE20(rot, D_0031FE1C[i], 0, 0);
+    func_0012FE20(rot, D_0031FE1C[i], ZERO1, ZARG);
     func_0012F120(m);
     func_0012E650(&m[12], D_0031FD4C[i]);
     func_0012F2E0(m, rot);
