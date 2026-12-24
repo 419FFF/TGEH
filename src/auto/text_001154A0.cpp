@@ -382,34 +382,30 @@ void func_00115F60(char *timer, char on)
 void func_00115FC0(int param_1, float param_2)
 {
   extern float D_0032923C;
-  extern float D_001D27B8;
-  extern float D_001D27B0;
-  int iVar1;
-  double fVar2;
-  double fVar3;
+  float base;
+  float len;
+  int start;
 
-  iVar1 = *(int *)(param_1 + 0x10);
-  if (iVar1 == 0) {
+  if (*(int *)(param_1 + 0x10) == 0) {
     *(int *)(param_1 + 0x20) = *(int *)&param_2;
     return;
   }
-  fVar2 = (*(float *)(param_1 + 0x24) > (double)D_001D27B8) ? (double)*(float *)(param_1 + 0x24) : (double)D_0032923C;
-  switch(iVar1) {
+  base = *(float *)(param_1 + 0x24) > 0.0f ? *(float *)(param_1 + 0x24) : D_0032923C;
+  switch (*(int *)(param_1 + 0x10)) {
   case 1:
   case 2:
   case 3:
     *(float *)(param_1 + 0x20) =
-         fVar2 - (param_2 - (double)(int)*(unsigned short *)(param_1 + 0x18)) / *(float *)(param_1 + 0x1c);
+        base - (param_2 - (float)*(unsigned short *)(param_1 + 0x18)) / *(float *)(param_1 + 0x1c);
     return;
   case 4:
   case 5:
-    fVar3 = (double)(int)((unsigned int)*(unsigned short *)(param_1 + 0x1a) - (unsigned int)*(unsigned short *)(param_1 + 0x18));
-    if (iVar1 == 5) {
-      fVar3 = fVar3 + D_001D27B0;
-    }
+    start = *(unsigned short *)(param_1 + 0x18);
+    len = (float)(*(unsigned short *)(param_1 + 0x1a) - start);
+    if (*(int *)(param_1 + 0x10) == 5)
+      len += 1.0f;
     *(float *)(param_1 + 0x20) =
-         fVar2 - (fVar3 - (param_2 - (double)(int)*(unsigned short *)(param_1 + 0x18))) /
-                 *(float *)(param_1 + 0x1c);
+        base - (len - (param_2 - (float)start)) / *(float *)(param_1 + 0x1c);
   }
 }
 
