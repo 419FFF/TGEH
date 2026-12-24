@@ -629,9 +629,9 @@ void _func_00040990(WalkObject *object, WalkState *self)
         if (self->idleTime + 5.0f < D_00307DB4 && (query.flags & 2) && !self->carrying)
             self->state = 0x14;
         if (PRESSED(D_00313A68) && (query.flags & 0x102) && !(query.flags & 0x10) && !(query.flags & 0x200)) {
-            float x = VALUE(D_00313B34);
-            float z = VALUE(D_00313AD0);
-            if (fabs(x) < 0.5f && fabs(z) < 0.5f) {
+            start.x = VALUE(D_00313B34);
+            start.z = VALUE(D_00313AD0);
+            if ((float)fabs(start.x) < 0.5f && (float)fabs(start.z) < 0.5f) {
                 self->state = 0x18;
                 func_00110330(self->shadow, 0);
             } else if (self->state == 3) {
