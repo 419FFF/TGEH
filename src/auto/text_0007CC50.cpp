@@ -234,10 +234,10 @@ void _func_0007D1F0(void)
       if (D_002FAC84 > D_001D2BF8) D_002FAC84 = 2.5f;
       c[0] = 1.0f; c[1] = 1.0f; c[2] = 0.0f; c[3] = 1.0f;
       func_001378E0(3, 3);
-      func_0007CFE0((int *)c, 1, D_001E3F5C * D_002FAC84 * D_001D35F8, 0x41000000);
+      func_0007CFE0((int *)c, 1, D_001E3F5C * D_002FAC84 * D_001D35F8, 8.0f);
       func_00137AB0();
       func_001378E0(3, 3);
-      func_0007CFE0((int *)c, 1, D_001E3F5C * D_002FAC84 * D_001D35F8, 0xc1000000);
+      func_0007CFE0((int *)c, 1, D_001E3F5C * D_002FAC84 * D_001D35F8, -8.0f);
       func_00137AB0();
     }
   }
