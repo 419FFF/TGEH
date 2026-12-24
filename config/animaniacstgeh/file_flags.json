@@ -41,10 +41,7 @@
   ],
   "src/auto/text_0001BFD0.cpp": [
     "/Op",
-    "/Oy-"
-  ],
-  "src/auto/text_0001C930.cpp": [
-    "/Op"
+    "-/arch:SSE"
   ],
   "src/auto/text_0001E550.cpp": [
     "/Ob1"
