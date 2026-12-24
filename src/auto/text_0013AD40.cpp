@@ -1,6 +1,7 @@
 /* 33 functions from 0x0013AD40 to 0x0013BB8D, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "render_state.h"
 
 extern "C" void *memset(void *, int, unsigned int);
 extern "C" char *strcpy(char *, const char *);
@@ -375,16 +376,17 @@ void _func_00136360(void);
 static __declspec(noinline) char _func_0013B570(int s, int surface, unsigned int w, unsigned int h, int (*cb)(void))
 {
     float rect[4];
-    float sz[2];
-    int z = 0;
-    rect[0] = rect[1] = rect[2] = rect[3] = 0;
-    sz[0] = 0; sz[1] = 0;
-    float fw = (float)w, fh = (float)h;
-    _func_001360A0(rect, z);
+    float uv0[2];
+    float uv1[2];
+    rect[0] = 0; rect[1] = 0; rect[2] = 0; rect[3] = 0;
+    uv0[0] = 0; uv0[1] = 0;
+    uv1[0] = (float)w;
+    uv1[1] = (float)h;
+    _func_001360A0(rect, 0);
     _func_00136510(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
     _func_001383B0();
     if (_func_00157EC0() == 0) _func_0014AF70();
-    if (_D_00332380 != s) { _func_0014BB30(z, s); _D_00332380 = s; }
+    if (_D_00332380 != s) { _func_0014BB30(0, s); _D_00332380 = s; }
     if (_D_00332458 != 3) { _D_00159EE8 |= 1; _D_00159EF0 = 3; _D_00332458 = 3; }
     if (_D_0033245C != 3) { _D_00159EE8 |= 1; _D_00159EF4 = 3; _D_0033245C = 3; }
     if (_D_00332490 != 2) { _D_00159EE8 |= 0x800; _D_00159F28 = 2; _D_00332490 = 2; }
@@ -395,17 +397,17 @@ static __declspec(noinline) char _func_0013B570(int s, int surface, unsigned int
     if (_D_003324A4 != 0) { _D_00159EE8 |= 0x800; _D_00159F3C = 0; _D_003324A4 = 0; }
     if (_D_00332498 != 2) { _D_00159EE8 |= 0x800; _D_00159F30 = 2; _D_00332498 = 2; }
     if (_D_00332518 != 1) { _D_00159EE8 |= 0x800; _D_00159FB0 = 1; _D_00332518 = 1; }
-    _func_00088F10(0xa0);
-    _func_00088F10(0x3e);
-    _func_00088F10(0x3f);
-    _func_00088F10(0x40);
-    _func_00088F10(0x39);
-    _func_00088F10(0x3b);
-    _func_00088F10(0x3c);
-    _func_00088F10(0x93);
-    _func_0011E4A0(z, z, 0x44200000, 0x43f00000, &fw, &fh, z, 0x3f800000);
-    _func_00088F10(0xa0);
-    if (cb && cb()) { _func_00136360(); return 1; }
+    func_00088F10(0xa0, 1);
+    func_00088F10(0x3e, 1);
+    func_00088F10(0x3f, 0);
+    func_00088F10(0x40, 0);
+    func_00088F10(0x39, 0x207);
+    func_00088F10(0x3b, 0);
+    func_00088F10(0x3c, 0);
+    func_00088F10(0x93, 0);
+    _func_0011E4A0(0, 0, 0x44200000, 0x43f00000, uv0, uv1, 0, 0x3f800000);
+    func_00088F10(0xa0, 0);
+    if (cb && ((bool (*)(void))cb)()) { _func_00136360(); return 1; }
     _func_00136360();
     return 0;
 }
