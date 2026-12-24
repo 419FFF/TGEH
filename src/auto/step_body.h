@@ -118,8 +118,13 @@
       work.pt.y += v[1] * 0.5f;
       func_0012F7A0(&work.pt, mtx);
       mtx[12] = *(int *)&work.pt.x; mtx[13] = *(int *)&work.pt.y; mtx[14] = *(int *)&work.pt.z;
-      COPYI(move.box, VEC(param_1 + 0xf4));
-      move.box.y += func_00131210(v[1] * 0.5f);
+#ifdef BOXLOCAL
+      V box;
+#else
+#define box move.box
+#endif
+      COPYI(box, VEC(param_1 + 0xf4));
+      box.y += func_00131210(v[1] * 0.5f);
       func_0012F310(inv, mtx);
       for (i = 0; i < list->count; i++) {
         Entry *e = &list->e[i];
