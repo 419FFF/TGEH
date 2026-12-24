@@ -463,7 +463,7 @@
         if (self->vel.y <= 0.0f) {
             if (self->jump.state == 8)
                 self->mtx.m[13] = query.water;
-            jump_zero(&self->vel);
+            jump_zero(vel);
             self->state = 2;
             return;
         }
