@@ -354,8 +354,8 @@ struct InputState { char unk0[0x10]; Input *inputs; };
 /* 1 when button `index` of the current pad is down */
 static __forceinline unsigned char input_pressed(int index)
 {
-  extern void *_D_00312D78;
-  unsigned char *base = *(unsigned char **)((char *)_D_00312D78 + 0x10);
+  extern int D_00312D78;
+  char *base = *(char **)(D_00312D78 + 0x10);
   unsigned char result = 0;
   if (*(short *)(base + index * 0x18 + 0x10) != 0)
     result = 1;
@@ -494,46 +494,32 @@ extern int D_00312CB0[];
 
 void _func_000A7270(void)
 {
- extern int D_00312C44;
- extern int D_00312C40;
- extern int D_00312D78;
- extern int D_00313A64;
- extern int D_00313AC0;
- extern int D_00313B10;
- extern int D_00313B38;
- extern int D_00313ABC;
- extern int D_00313A80;
- extern int D_00313A6C;
- extern int D_00313A94;
- extern int D_00313B6C;
- extern int D_00313A9C;
+ extern int D_00312C44, D_00312C40, D_00312D78, D_00313A64, D_00313AC0, D_00313B10, D_00313B38, D_00313ABC, D_00313A80, D_00313A6C, D_00313A94, D_00313B6C, D_00313A9C;
  unsigned char func_000A6910(void);
  char func_0006E880(void), func_0006E890(void), func_000A6990(int), func_000A69C0(void);
- extern char D_001D29C7;
- extern char D_001D76BC;
- extern char D_001D76C4;
+ extern char D_001D29C7, D_001D76BC, D_001D76C4;
  char __fastcall func_000A6970(int);
  void func_000A69E0(void), func_000A6A40(void), func_000688D0(void);
  int func_0006E870(void), func_0006E8C0(void), func_0006F410(void), func_00071140(void);
- int func_00131780(...), func_000AFB90(...), func_001317D0(...), func_00064B50(...);
- unsigned int cur; int r; short s; int *tab; int a, b; char c;
+ int func_00131780(...), func_000AFB90(...), func_001317D0(...);
+ void func_00064B50(unsigned char, int, int);
+ int r;
+ short s;
  if (func_0006E880() == 1) {
-  cur = D_00312C44;
-  func_000A6F80(cur);
+  func_000A6F80(D_00312C44);
  } else if (!func_0006E890()) {
-  cur = D_00312C44;
-  if (cur != D_00312C40) {
-   switch (cur) {
+  if (D_00312C44 != D_00312C40) {
+   switch (D_00312C44) {
    case 10: case 12: case 13: case 14: case 16:
-    func_000A6F80(cur);
+    func_000A6F80(D_00312C44);
     break;
    default:
     func_0006E870();
    }
   }
  }
- func_0006F410();
  func_0006E8C0();
+ func_0006F410();
  switch (D_00312C40) {
  case 0:
   if (func_000A6910() == 1 || func_000A6990(0x4e2) == 1) D_00312C44 = 1;
@@ -548,12 +534,13 @@ void _func_000A7270(void)
    func_000A6A40();
   } else if (func_000A6970(D_00313ABC) == 1) {
    switch (D_00312C34) {
-   case 0: D_00313B6C = 0; D_00312C44 = 0xb; break;
-   case 1: D_00313B6C = 1; D_00312C44 = 0xb; break;
-   case 2: D_00313B6C = 2; D_00312C44 = 0xb; break;
-   case 3: D_00313B6C = 3; D_00312C44 = 0xb; break;
-   case 4: D_00313B6C = 4; D_00312C44 = 0xb; break;
+   case 0: D_00313B6C = 0; break;
+   case 1: D_00313B6C = 1; break;
+   case 2: D_00313B6C = 2; break;
+   case 3: D_00313B6C = 3; break;
+   case 4: D_00313B6C = 4; break;
    }
+   D_00312C44 = 0xb;
   }
   break;
  case 0xb:
@@ -567,22 +554,28 @@ void _func_000A7270(void)
   break;
  case 10:
   r = func_00071140();
-  if (r == 0xb || r == 3) D_00312C44 = 5;
+  if (r != 0xb && r != 3) break;
+  D_00312C44 = 5;
   break;
  case 12:
-  if (func_000A69C0() == 1) D_00312C44 = 5;
+  if (func_000A69C0() != 1) break;
+  D_00312C44 = 5;
   break;
  case 13:
-  if (func_000A69C0() == 1) D_00312C44 = 5;
+  if (func_000A69C0() != 1) break;
+  D_00312C44 = 5;
   break;
  case 14:
-  if (func_000A69C0() == 1) D_00312C44 = 5;
+  if (func_000A69C0() != 1) break;
+  D_00312C44 = 5;
   break;
  case 16:
-  if (func_000A69C0() == 1) D_00312C44 = 5;
+  if (func_000A69C0() != 1) break;
+  D_00312C44 = 5;
   break;
  case 17:
-  if (func_000A69C0() == 1) D_00312C44 = 5;
+  if (func_000A69C0() != 1) break;
+  D_00312C44 = 5;
   break;
  case 6:
   if (func_000A6970(D_00313A94) == 1) D_00312C44 = 9;
@@ -598,12 +591,10 @@ void _func_000A7270(void)
  case 9: break;
  case 15: break;
  }
- tab = (int *)*(int *)(D_00312D78 + 0x10);
- a = (*(short *)((char *)tab + 0x10 + D_00313AC0 * 0x18) == 0 && *(short *)((char *)tab + 0x10 + D_00313B10 * 0x18) != 1) ? 0 : 1;
- b = (*(short *)((char *)tab + 0x10 + D_00313B38 * 0x18) == 0 && *(short *)((char *)tab + 0x10 + D_00313B10 * 0x18) != -1) ? 0 : 1;
- c = 0;
- if (*(short *)((char *)tab + 0x10 + D_00313ABC * 0x18) != 0) c = 1;
- func_00064B50(*(int *)&c, b, a);
+ char *tab = *(char **)(D_00312D78 + 0x10);
+ int a = *(short *)(tab + 0x10 + D_00313AC0 * 0x18) != 0 || *(short *)(tab + 0x10 + D_00313B10 * 0x18) == 1;
+ int b = *(short *)(tab + 0x10 + D_00313B38 * 0x18) != 0 || *(short *)(tab + 0x10 + D_00313B10 * 0x18) == -1;
+ func_00064B50(input_pressed(D_00313ABC), b, a);
 }
 
 extern "C" void _ReadWriteBarrier(void);
