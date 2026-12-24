@@ -92,7 +92,12 @@
             D_0032494C[i] = p;
             if (p && *p != 0.0f)
                 *p = 1.0f;
+#if K & 8192
+            i++;
+        } while (i < 3);
+#else
         }
+#endif
 #if K & 16
         if (func_0011B4F0(g_player->name, D_001D734C) == 0)
             D_00324948 = D_00324884;
