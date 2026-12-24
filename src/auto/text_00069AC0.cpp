@@ -163,61 +163,108 @@ char _func_00069E60(int a, int *b, int c, int *out, char flag){
  out[0x12]=cur[0]; out[0x13]=cur[1]; out[0x14]=cur[2];
  return found;
 }
-#pragma optimize("y", off)
 
 char _func_0006A1C0(int a, int b, float *c, int d, void (*cb)(int *)){
- int func_00110060(...); char func_0011AFD0(...); int func_0012F7A0(...); int func_00011CB0(...); char func_001127A0(...);
- float func_00131210(...); float func_00131220(...); float func_0012E910(...);
- extern float D_001D27B8;
- char found=0;
- int i=0;
- if(*(int*)(d+0x96c)!=0){
-  int *p=(int*)(d+8);
-  do{
-   if(!found && *p!=0){
-    if(*(char*)(*p+0x14)==3){
-     char m[0x4c];
-     int cbarg[2];
-     func_00110060(p[-1],m);
-     if(func_0011AFD0(p[-1],b,c,m)){
-      if(cb){ cbarg[0]=a; cbarg[1]=(int)(p-2); cb(cbarg); }
-      found=1;
-     }
+  struct V4 { float x, y, z, w; };
+  struct V3 { float x, y, z; };
+  struct V2 { float x, z; };
+  struct M { float m[4][4]; };
+  struct Box { M mtx; V4 size; V4 unk50; };
+  struct Item { char pad0[0x14]; char type; char pad15[0x17]; int node; char pad30[0xb4]; int shape; V3 center; V3 size; };
+  struct Entry { int unk0; int node; Item *item; };
+  struct Group { Entry entries[201]; int count; };
+  struct Ball { char pad0[0x30]; V3 pos; };
+  struct Hit { int owner; Entry *entry; };
+  struct Calc {
+    static __forceinline void report(void (*cb)(int *), Hit *info, int owner, Entry *e) {
+      info->entry = e;
+      info->owner = owner;
+      cb((int *)info);
     }
-    if(*(char*)(*p+0x14)==4){
-     if(*(int*)(*p+0xe4)==3){
-      __declspec(align(16)) char m2[0x40]; char m[0x30]; int v[3]; int cbarg[2]; int e[3];
-      func_00110060(*(int*)(*p+0x2c),m);
-      v[0]=*(int*)(*p+0xe8); v[1]=*(int*)(*p+0xec); v[2]=*(int*)(*p+0xf0);
-      func_0012F7A0(v,m);
-      func_00011CB0(m2,m);
-      e[0]=*(int*)(*p+0xf4); e[1]=*(int*)(*p+0xf8); e[2]=*(int*)(*p+0xfc);
-      if(func_001127A0(b,c,m2)){
-       if(cb){ cbarg[0]=a; cbarg[1]=(int)(p-2); cb(cbarg);}
-       found=1;
-      }
-     }
-     if(*(int*)(*p+0xe4)==4){
-      float pos[3]; float q[3]; float dl[3]; char m3[0x4c];
-      pos[0]=*(float*)(b+0x30); pos[1]=*(float*)(b+0x34); pos[2]=*(float*)(b+0x38);
-      q[0]=*(float*)(*p+0xe8); q[1]=*(float*)(*p+0xec); q[2]=*(float*)(*p+0xf0);
-      func_00110060(*(int*)(*p+0x2c),m3);
-      func_0012F7A0(q,m3);
-      dl[0]=q[0]-pos[0]; dl[2]=q[2]-pos[2];
-      float ly=func_00131210(q[1]-pos[1]);
-      float ln=func_00131220(c[2]*c[2]+c[0]*c[0]);
-      float r=*(float*)(*p+0xf4);
-      float dd=func_0012E910(dl);
-      if(((ly-c[1])-*(float*)(*p+0xf8)<D_001D27B8) && ((dd-ln)-r<D_001D27B8)){
-       found=1;
-       if(cb){ int cbarg[2]; cbarg[0]=a; cbarg[1]=(int)(p-2); cb(cbarg); }
-      }
-     }
+    static __forceinline float length(float x, float z) {
+      float func_00131220(float);
+      return func_00131220(x * x + z * z);
     }
-   }
-   i++; p+=3;
-  }while(i!=*(int*)(d+0x96c));
- }
- return found;
+    static __forceinline void copy(V4 *d, const V3 *s) {
+      d->x = s->x;
+      d->y = s->y;
+      d->z = s->z;
+    }
+  };
+  int func_00110060(...);
+  char func_0011AFD0(...);
+  int func_0012F7A0(...);
+  int func_00011CB0(...);
+  char func_001127A0(...);
+  float func_00131210(float);
+  float func_0012E910(...);
+  extern float D_001D27B8;
+  __declspec(align(16)) M mesh;
+  __declspec(align(16)) Box box;
+  __declspec(align(16)) M boxMtx;
+  __declspec(align(16)) M cylMtx;
+  Hit meshHit;
+  Hit boxHit;
+  Hit cylHit;
+  V4 center;
+  V4 q;
+  V2 diff;
+  V3 pos;
+  char found = 0;
+  int i;
+  Group *group = (Group *)d;
+
+  for (i = 0; i != group->count; i++) {
+    if (!found && group->entries[i].item != 0) {
+      if (group->entries[i].item->type == 3) {
+        func_00110060(group->entries[i].node, &mesh);
+        if (func_0011AFD0(group->entries[i].node, b, c, &mesh)) {
+          if (cb) {
+            Calc::report(cb, &meshHit, a, &group->entries[i]);
+          }
+          found = 1;
+        }
+      }
+      if (group->entries[i].item->type == 4) {
+        if (group->entries[i].item->shape == 3) {
+          func_00110060(group->entries[i].item->node, &boxMtx);
+          Calc::copy(&center, &group->entries[i].item->center);
+          func_0012F7A0(&center, &boxMtx);
+          boxMtx.m[3][0] = center.x;
+          boxMtx.m[3][1] = center.y;
+          boxMtx.m[3][2] = center.z;
+          func_00011CB0(&box.mtx, &boxMtx);
+          Calc::copy(&box.size, &group->entries[i].item->size);
+          if (func_001127A0(b, c, &box)) {
+            if (cb) {
+              Calc::report(cb, &boxHit, a, &group->entries[i]);
+            }
+            found = 1;
+          }
+        }
+        if (group->entries[i].item->shape == 4) {
+          pos.x = ((Ball *)b)->pos.x;
+          pos.y = ((Ball *)b)->pos.y;
+          pos.z = ((Ball *)b)->pos.z;
+          Calc::copy(&q, &group->entries[i].item->center);
+          func_00110060(group->entries[i].item->node, &cylMtx);
+          func_0012F7A0(&q, &cylMtx);
+          diff.x = q.x - pos.x;
+          diff.z = q.z - pos.z;
+          float ly = func_00131210(q.y - pos.y);
+          float ln = Calc::length(c[0], c[2]);
+          float r = group->entries[i].item->size.x;
+          float dd = func_0012E910(&diff);
+          if (ly - c[1] - group->entries[i].item->size.y < D_001D27B8 && dd - ln - r < D_001D27B8) {
+            found = 1;
+            if (cb) {
+              Calc::report(cb, &cylHit, a, &group->entries[i]);
+            }
+          }
+        }
+      }
+    }
+  }
+  return found;
 }
 
