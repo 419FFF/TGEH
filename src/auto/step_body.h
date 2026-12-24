@@ -70,7 +70,11 @@
   V dir;
   int *pos;
   float v[3];
+#ifdef BOXLOCAL
+  struct { int speed; } move;
+#else
   struct { V box; int speed; } move;
+#endif
   float len;
   float step;
   List *list;
