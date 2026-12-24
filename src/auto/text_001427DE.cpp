@@ -482,22 +482,9 @@ void _func_001432F6(int n) {
  }
  *_func_001460D6() = 0x21;
 }
-static __forceinline int lastBit_0014331E(unsigned int flags)
+static __forceinline unsigned int flagBits_0014331E(unsigned int flags, unsigned int bits)
 {
-  return (flags & 2) << 1;
-}
-
-static __forceinline int errCode_0014331E(unsigned char flags)
-{
-  if (flags & 0x20)
-    return 5;
-  if (flags & 8)
-    return 1;
-  if (flags & 4)
-    return 2;
-  if (flags & 1)
-    return 3;
-  return lastBit_0014331E(flags);
+  return flags & bits;
 }
 
 int _func_0014331E(unsigned char flags)
