@@ -142,8 +142,8 @@ char func_0002D170(int param_1, int param_2)
           float *pos = (float *)(param_2 + 0x440);
           pos[0] = hit.point.x;
           *(volatile float *)&pos[1] = hit.point.y;
-          pos[2] = hit.point.z;
-          pos[1] = *(volatile float *)(param_2 + 0x44);
+          *(int *)&pos[2] = *(int *)&hit.point.z;
+          pos[1] = *(float *)(param_2 + 0x44);
           func_0012F5B0(&tmp, (void *)(param_2 + 0xd4), mtx);
           pos[0] -= tmp.x;
           pos[2] -= tmp.z;
