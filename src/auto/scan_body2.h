@@ -137,6 +137,7 @@
     bestB = 0;
     for (i = 0; i != edgeCount; i++) {
         struct Flat { float x, y; } q1, q2, p1, out;
+        LD2;
         float dot;
         float dist;
         int valA = arrA[edgeTri[i]];
