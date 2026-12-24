@@ -253,5 +253,22 @@ void _func_00077190(void)
     D_002FA3B4 = func_00073260(&a, &b, &c, &d, &e, 0, 0, 0, 0);
 
     SET(a, 0, 0, func_00073EA0);
-    D_002FA3B8 = build_menu(&a, 0, 0, 0, 0, 0, 0, 0, 0);
+    {
+        MenuItem *base = (MenuItem *)func_00116A90(2 * sizeof(MenuItem), 1, 1);
+        MenuItem *out = base;
+        MenuItem *cur = &a;
+        do {
+            if (cur->text) {
+                out->text = func_00116A90(strlen(cur->text) + 1, 1, 1);
+                strcpy(out->text, cur->text);
+            }
+            out->type = cur->type;
+            out->func = cur->func;
+            if (cur == &a) cur = 0;
+            out++;
+        } while (cur != 0);
+        out->text = func_00116A90(2, 1, 1);
+        *out->text = 0x2d;
+        D_002FA3B8 = base;
+    }
 }
