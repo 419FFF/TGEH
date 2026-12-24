@@ -22,8 +22,8 @@ static __forceinline void trail_vertex(TrailNode *n, float x, float y, float z, 
   _func_00137A90(u, v);
 }
 
-#define TRAIL_DRAW(p, v) _func_0008C970(v, p, inv, self->threshold, self->mode)
-static __declspec(noinline) void _func_0008C970(TrailVec *side, TrailHead *head, float rate, float threshold, char mode)
+#define TRAIL_DRAW(p, v) _func_0008C970(inv, self->threshold, self->mode, v, p)
+static __declspec(noinline) void _func_0008C970(float rate, float threshold, char mode, TrailVec *side, TrailHead *head)
 {
   TrailNode *n = head->node;
   float t = 0.0f;
