@@ -366,7 +366,7 @@
             func_0002E000(self, &end, &start, 0.1f, 0);
             self->onGround = 0;
             self->minX = D_002EE848.x * 0.4f + 5.0f;
-            self->minZ = z;
+            self->minZ = depth;
         }
         if (query.flags & 0x100) {
             self->floor = query.surface;
