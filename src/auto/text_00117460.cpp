@@ -72,91 +72,46 @@ void _func_00117710(int a, unsigned int *o) {
 #pragma optimize("", on)
 void func_001177F0(uint *param_1)
 {
-  int vec3_add(...);
-  int func_0012ECA0(...);
-  int vec3_sub(...);
-  float func_0012E7B0(...);
-  uint *puVar1;
-  int iVar2;
-  int *piVar3;
-  uint uVar4;
-  int iVar5;
-  longdouble lVar6;
-  uint local_24;
-  float lo[4], hi[4];
-  
-  puVar1 = param_1;
-  local_24 = *param_1;
-  *(int *)&lo[0] = 0x7f7fffff;
-  *(int *)&lo[1] = 0x7f7fffff;
-  *(int *)&lo[2] = 0x7f7fffff;
-  *(int *)&hi[0] = 0xff7fffff;
-  *(int *)&hi[1] = 0xff7fffff;
-  *(int *)&hi[2] = 0xff7fffff;
-  if (0 < local_24) {
-    piVar3 = (int *)param_1[4];
-    param_1 = (uint *)0x0;
-    do {
-      uVar4 = 0;
-      if (0 < *(uint *)(*piVar3 + 0xc)) {
-        iVar2 = 0;
-        do {
-          if ((double)lo[0] > (double)*(float *)(*(int *)(*piVar3 + 0x10) + iVar2)) {
-            *(int *)&lo[0] = *(int *)(&*(float *)(*(int *)(*piVar3 + 0x10) + iVar2));
-          }
-          if ((double)lo[1] > (double)*(float *)(*(int *)(*piVar3 + 0x10) + 4 + iVar2)) {
-            *(int *)&lo[1] = *(int *)(&*(float *)(*(int *)(*piVar3 + 0x10) + 4 + iVar2));
-          }
-          if ((double)lo[2] > (double)*(float *)(*(int *)(*piVar3 + 0x10) + 8 + iVar2)) {
-            *(int *)&lo[2] = *(int *)(&*(float *)(*(int *)(*piVar3 + 0x10) + 8 + iVar2));
-          }
-          if ((double)hi[0] < (double)*(float *)(*(int *)(*piVar3 + 0x10) + iVar2)) {
-            *(int *)&hi[0] = *(int *)(&*(float *)(*(int *)(*piVar3 + 0x10) + iVar2));
-          }
-          if ((double)hi[1] < (double)*(float *)(*(int *)(*piVar3 + 0x10) + 4 + iVar2)) {
-            *(int *)&hi[1] = *(int *)(&*(float *)(*(int *)(*piVar3 + 0x10) + 4 + iVar2));
-          }
-          if ((double)hi[2] < (double)*(float *)(*(int *)(*piVar3 + 0x10) + 8 + iVar2)) {
-            *(int *)&hi[2] = *(int *)(&*(float *)(*(int *)(*piVar3 + 0x10) + 8 + iVar2));
-          }
-          uVar4 = uVar4 + 1;
-          iVar2 = iVar2 + 0xc;
-        } while (uVar4 < *(uint *)(*(int *)((int)param_1 + puVar1[4]) + 0xc));
-      }
-      param_1 = (uint *)((int)param_1 + 0xb8);
-      piVar3 = piVar3 + 0x2e;
-      local_24 = local_24 - 1;
-    } while (local_24 != 0);
+  struct Info { char pad[0xc]; unsigned int num; float (*verts)[3]; };
+  struct Mesh { Info *info; char pad[0xb4]; };
+  struct Model { unsigned int numMeshes; char pad4[0xc]; Mesh *meshes; char pad14[4]; float extent[3]; float center[3]; float radius; };
+  void func_0012E5F0(float *, float *, float *);
+  void func_0012ECA0(float *, float);
+  void func_0012E6D0(float *, float *, float *);
+  float func_0012E7B0(float *, float *);
+  Model *model = (Model *)param_1;
+  float lo[4];
+  float hi[4];
+
+  lo[0] = 3.402823466e+38F;
+  lo[1] = 3.402823466e+38F;
+  lo[2] = 3.402823466e+38F;
+  hi[0] = -3.402823466e+38F;
+  hi[1] = -3.402823466e+38F;
+  hi[2] = -3.402823466e+38F;
+  for (unsigned int i = 0; i < model->numMeshes; i++) {
+    for (unsigned int j = 0; j < model->meshes[i].info->num; j++) {
+      if (lo[0] > model->meshes[i].info->verts[j][0]) lo[0] = model->meshes[i].info->verts[j][0];
+      if (lo[1] > model->meshes[i].info->verts[j][1]) lo[1] = model->meshes[i].info->verts[j][1];
+      if (lo[2] > model->meshes[i].info->verts[j][2]) lo[2] = model->meshes[i].info->verts[j][2];
+      if (hi[0] < model->meshes[i].info->verts[j][0]) hi[0] = model->meshes[i].info->verts[j][0];
+      if (hi[1] < model->meshes[i].info->verts[j][1]) hi[1] = model->meshes[i].info->verts[j][1];
+      if (hi[2] < model->meshes[i].info->verts[j][2]) hi[2] = model->meshes[i].info->verts[j][2];
+    }
   }
-  vec3_add(puVar1 + 9,&lo[0],&hi[0]);
-  func_0012ECA0(puVar1 + 9,0x3f000000);
-  vec3_sub(puVar1 + 6,&hi[0],&lo[0]);
-  func_0012ECA0(puVar1 + 6,0x3f000000);
-  iVar2 = 0;
-  puVar1[0xc] = 0;
-  param_1 = (uint *)0x0;
-  if (0 < *puVar1) {
-    do {
-      uVar4 = 0;
-      if (*(int *)(*(int *)(iVar2 + puVar1[4]) + 0xc) != 0) {
-        iVar5 = 0;
-        do {
-          lVar6 = (longdouble)
-                  func_0012E7B0(puVar1 + 9,*(int *)(*(int *)(iVar2 + puVar1[4]) + 0x10) + iVar5);
-          if ((longdouble)*(float *)(puVar1+0xc) < lVar6) {
-            lVar6 = (longdouble)
-                    func_0012E7B0(puVar1 + 9,*(int *)(*(int *)(iVar2 + puVar1[4]) + 0x10) + iVar5);
-            *(float *)(puVar1+0xc) = (float)lVar6;
-          }
-          uVar4 = uVar4 + 1;
-          iVar5 = iVar5 + 0xc;
-        } while (uVar4 < *(uint *)(*(int *)(iVar2 + puVar1[4]) + 0xc));
+  func_0012E5F0(model->center, lo, hi);
+  func_0012ECA0(model->center, 0.5f);
+  func_0012E6D0(model->extent, hi, lo);
+  func_0012ECA0(model->extent, 0.5f);
+  model->radius = 0.0f;
+  for (unsigned int k = 0; k < model->numMeshes; k++) {
+    for (unsigned int l = 0; l < model->meshes[k].info->num; l++) {
+      float d = func_0012E7B0(model->center, model->meshes[k].info->verts[l]);
+      if (d > model->radius) {
+        model->radius = func_0012E7B0(model->center, model->meshes[k].info->verts[l]);
       }
-      param_1 = (uint *)((int)param_1 + 1);
-      iVar2 = iVar2 + 0xb8;
-    } while ((uint)param_1 < *puVar1);
+    }
   }
-  return;
 }
 
 #pragma optimize("p", on)
