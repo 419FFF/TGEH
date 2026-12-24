@@ -165,8 +165,8 @@ static __forceinline void func_0001BFD0_update(char *o)
     }
     break;
   case 3:
-    *(float *)(s + 0x258) = *(float *)(s + 0x258) - D_001E461C;
-    if (*(float *)(s + 0x258) <= D_001D27B8)
+    *(float *)(s + 0x258) -= D_001E461C;
+    if (*(float *)(s + 0x258) <= 0.0f)
     {
       func_000A1D10(*(int *)(s + 0x278), 1, 0, &D_0000FFFF, 24.0f, 0.2f);
       *(int *)s = 4;
