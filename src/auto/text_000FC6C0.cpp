@@ -526,6 +526,16 @@ unsigned char func_000FD510(int unused, int **msg)
   return 1;
 }
 
+unsigned char func_000FD5D0(int unused, int **msg)
+{
+  int func_001313C0(int);
+  void func_000F3250(int);
+  void func_0009A0D0(int);
+  func_000F3250(func_001313C0(*msg[1]));
+  func_0009A0D0(2);
+  return 1;
+}
+
     
 
 
