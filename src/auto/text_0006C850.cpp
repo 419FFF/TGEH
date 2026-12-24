@@ -9,6 +9,7 @@ typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef long double longdouble;
 
+#pragma optimize("y", on)
 void func_0006C850(uint *param_1, int *param_2)
 {
   int func_00011CB0(...);
@@ -142,6 +143,8 @@ void func_0006C850(uint *param_1, int *param_2)
   uint local_374;
   uint *local_370;
   uint local_36c;
+  __declspec(align(16)) float mtx[16];
+  char *hit;
   undefined4 local_350;
   undefined4 local_34c;
   undefined4 local_348;
@@ -171,18 +174,18 @@ void func_0006C850(uint *param_1, int *param_2)
   
   bVar10 = 0;
   iVar6 = *param_2;
-  func_00011CB0(&local_350,iVar6);
+  func_00011CB0(mtx,iVar6);
   func_0012E590(iVar6 + 0x30,param_2 + 1);
   if ((*param_1 & 4) != 0) {
     func_00011CB0(&local_400,*param_2);
-    cVar4 = func_0006B690(&local_400,&local_350,param_2[0xb],param_1 + 7,param_1 + 10,param_2[4],
-                           local_310,0x41a00000,&local_48c,&local_494);
-    if ((cVar4 != '\0') && ((local_494 == 0.0 || (*(char *)((int)local_494 + 0x13) != '\"')))) {
+    cVar4 = func_0006B690(&local_400,mtx,param_2[0xb],param_1 + 7,param_1 + 10,param_2[4],
+                           local_310,0x41a00000,&local_48c,&hit);
+    if ((cVar4 != '\0') && ((hit == 0 || (hit[0x13] != '\"')))) {
       func_00011CB0(param_1 + 0x14,local_310);
       func_00011CB0(*param_2,local_310);
       param_1[0x10] = param_1[0x10] | 1;
       param_1[0x4d] = local_48c;
-      param_1[0x4e] = (uint)local_494;
+      param_1[0x4e] = (uint)hit;
       return;
     }
   }
@@ -268,13 +271,7 @@ LAB_000021b7:
         }
         if (((*param_1 & 0x200) != 0) ||
            (lVar11 = (longdouble)func_00131250(local_498), lVar11 < (longdouble)local_494)) {
-          puVar7 = local_2b8;
-          puVar8 = param_1 + 0x2a;
-          for (iVar6 = 0x10; iVar6 != 0; iVar6 = iVar6 + -1) {
-            *puVar8 = *puVar7;
-            puVar7 = puVar7 + (uint)bVar10 * -2 + 1;
-            puVar8 = puVar8 + (uint)bVar10 * -2 + 1;
-          }
+          memcpy(param_1 + 0x2a, local_2b8, 0x40);
           param_1[0x3b] = local_2c0;
           param_1[0x3a] = local_2bc;
           *(float *)(*param_2 + 0x34) = (local_274 - (float)param_2[9]) + (float)param_2[6];
@@ -407,13 +404,7 @@ LAB_00002652:
       if (local_490 < D_001D37FC) {
         *(float *)(*param_2 + 0x34) = local_3a4;
         param_1[0x10] = param_1[0x10] | 0x100;
-        puVar7 = (uint *)(local_3a8 * 0x40 + (int)local_494);
-        puVar8 = param_1 + 0x2a;
-        for (iVar6 = 0x10; iVar6 != 0; iVar6 = iVar6 + -1) {
-          *puVar8 = *puVar7;
-          puVar7 = puVar7 + (uint)bVar10 * -2 + 1;
-          puVar8 = puVar8 + (uint)bVar10 * -2 + 1;
-        }
+        memcpy(param_1 + 0x2a, (void *)(local_3a8 * 0x40 + (int)local_494), 0x40);
         uVar5 = auStack_d8[local_41c];
         param_1[0x3b] = (uint)afStack_1a0[local_41c];
         param_1[0x3a] = uVar5;
@@ -463,11 +454,7 @@ LAB_00002652:
              (cVar4 = func_00112250(uVar5 + 0xf4,&local_3a0,&local_484), cVar4 != '\0')) {
             *(float *)(*param_2 + 0x34) = local_494;
             param_1[0x10] = param_1[0x10] | 0x100;
-            puVar7 = param_1 + 0x2a;
-            for (iVar6 = 0x10; iVar6 != 0; iVar6 = iVar6 + -1) {
-              *puVar7 = 0;
-              puVar7 = puVar7 + (uint)bVar10 * -2 + 1;
-            }
+            memset(param_1 + 0x2a, 0, 0x40);
             param_1[0x3b] = local_41c;
             param_1[0x3a] = 0;
           }
@@ -511,11 +498,7 @@ LAB_00002652:
     if ((*param_1 & 0x20) != 0) {
       local_378 = (float)param_1[0x50];
     }
-    piVar9 = &local_3a0;
-    for (iVar6 = 0x11; iVar6 != 0; iVar6 = iVar6 + -1) {
-      *piVar9 = 0;
-      piVar9 = piVar9 + (uint)bVar10 * -2 + 1;
-    }
+    memset(&local_3a0, 0, 0x44);
     local_3a0 = param_2[0xf];
     local_39c = &local_400;
     local_37c = param_2[0xd];
