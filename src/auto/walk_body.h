@@ -419,9 +419,7 @@
                 self->mtx.m[13] = y;
             if (query.water - object->size.y * 1.8f > self->mtx.m[13] && !func_00011D20(object)) {
                 func_000ECB20(0, 60.0f, 0.2f);
-                if (!(D_00311512 & 2))
-                    func_000A4010(D_0031151C - 1);
-                if (D_0031151C) {
+                if ((D_00311512 & 2) || (func_000A4010(D_0031151C - 1), D_0031151C)) {
                     func_000120B0(object->effect, 1.0f, 1, 1);
                 } else {
                     self->dead = 1;
