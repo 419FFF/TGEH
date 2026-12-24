@@ -56,9 +56,7 @@
         for (ITYPE i = ISTART; i < 3; i++) {
 #elif K & 8192
         i = 0;
-        D_00324914 = 0;
-        D_00324964 = 0;
-        for (; i < 3; i++) {
+        do {
 #elif K & 16384
         for (unsigned int i = 0; i < 3; i++) {
 #elif K & 4
