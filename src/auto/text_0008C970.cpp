@@ -42,6 +42,7 @@ static __forceinline void TrailPoint(float x, float y, float z, const TrailNode 
   *(TrailVec *)&_D_00332738 = p; \
   _func_00137A60(n->color); \
   _func_00137A90(u, v);
+static __forceinline int TrailSame(float a, float b) { return a == b; }
 #define TRAIL_SUB(a, b) TrailMake((a).x - (b)->x, (a).y - (b)->y, (a).z - (b)->z)
 #define TRAIL_ADD(a, b) TrailMake((a).x + (b)->x, (a).y + (b)->y, (a).z + (b)->z)
 
@@ -53,50 +54,51 @@ static __declspec(noinline) void _func_0008C970(void *self, TrailVec *side, floa
   float sx = _D_00329234 * head->pos.x + (_D_001D27B0 - _D_00329234) * n->pos.x;
   float sy = _D_00329234 * head->pos.y + (_D_001D27B0 - _D_00329234) * n->pos.y;
   float sz = _D_00329234 * head->pos.z + (_D_001D27B0 - _D_00329234) * n->pos.z;
+  TrailVec p;
   if (threshold > _D_001D27B8) {
     float dz = head->pos.z - n->pos.z;
     float dy = head->pos.y - n->pos.y;
     float dx = head->pos.x - n->pos.x;
     float d[3] = {dx, dy, dz};
-    if (d[0] != 0.0f || d[1] != 0.0f || d[2] != 0.0f)
+    if (!(d[0] == _D_001D27B8 && d[1] == _D_001D27B8 && d[2] == _D_001D27B8))
       _func_0012EA60(d);
     t = 0.265625f;
-    sx = d[0] * threshold + sx;
+    float x = d[0] * threshold + sx;
     float y = d[1] * threshold + sy;
     threshold = d[2] * threshold + sz;
     rate *= _D_001D6F38;
-    TrailPoint(sx - side->x, y - side->y, threshold - side->z, n, 0.0f, 0.0f);
-    TrailPoint(sx - side->x, y - side->y, threshold - side->z, n, 0.0f, 0.0f);
-    TrailPoint(sx - side->x, y - side->y, threshold - side->z, n, 0.0f, 0.0f);
-    TrailPoint(side->x + sx, side->y + y, side->z + threshold, n, 1.0f, 0.0f);
-    TrailPoint(sx - side->x, sy - side->y, sz - side->z, n, 0.0f, 0.265625f);
-    TrailPoint(side->x + sx, side->y + sy, side->z + sz, n, 1.0f, 0.265625f);
+    TRAIL_EMIT(x - side->x, y - side->y, threshold - side->z, 0.0f, 0.0f)
+    TRAIL_EMIT(x - side->x, y - side->y, threshold - side->z, 0.0f, 0.0f)
+    TRAIL_EMIT(x - side->x, y - side->y, threshold - side->z, 0.0f, 0.0f)
+    TRAIL_EMIT(side->x + x, side->y + y, side->z + threshold, 1.0f, 0.0f)
+    TRAIL_EMIT(sx - side->x, sy - side->y, sz - side->z, 0.0f, 0.265625f)
+    TRAIL_EMIT(side->x + sx, side->y + sy, side->z + sz, 1.0f, 0.265625f)
   } else {
-    TrailPoint(sx - side->x, sy - side->y, sz - side->z, n, 0.0f, 0.0f);
-    TrailPoint(sx - side->x, sy - side->y, sz - side->z, n, 1.0f, 0.0f);
-    TrailPoint(sx - side->x, sy - side->y, sz - side->z, n, 0.0f, 0.0f);
-    TrailPoint(side->x + sx, side->y + sy, side->z + sz, n, 1.0f, 0.0f);
+    TRAIL_EMIT(sx - side->x, sy - side->y, sz - side->z, 0.0f, 0.0f)
+    TRAIL_EMIT(sx - side->x, sy - side->y, sz - side->z, 1.0f, 0.0f)
+    TRAIL_EMIT(sx - side->x, sy - side->y, sz - side->z, 0.0f, 0.0f)
+    TRAIL_EMIT(side->x + sx, side->y + sy, side->z + sz, 1.0f, 0.0f)
   }
   t += rate;
   if (mode) {
     do {
-      TrailPoint(n->pos.x - side->x * n->width, n->pos.y - side->y * n->width, n->pos.z - side->z * n->width, n, 0.0f, t);
-      TrailPoint(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z, n, 1.0f, t);
+      TRAIL_EMIT(n->pos.x - side->x * n->width, n->pos.y - side->y * n->width, n->pos.z - side->z * n->width, 0.0f, t)
+      TRAIL_EMIT(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z, 1.0f, t)
       t += rate;
       if (!n->next) {
-        TrailPoint(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z, n, 1.0f, t);
-        TrailPoint(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z, n, 1.0f, t);
+        TRAIL_EMIT(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z, 1.0f, t)
+        TRAIL_EMIT(side->x * n->width + n->pos.x, side->y * n->width + n->pos.y, side->z * n->width + n->pos.z, 1.0f, t)
       }
       n = n->next;
     } while (n);
   } else {
     do {
-      TrailPoint(n->pos.x - side->x, n->pos.y - side->y, n->pos.z - side->z, n, 0.0f, t);
-      TrailPoint(side->x + n->pos.x, side->y + n->pos.y, side->z + n->pos.z, n, 1.0f, t);
+      TRAIL_EMIT(n->pos.x - side->x, n->pos.y - side->y, n->pos.z - side->z, 0.0f, t)
+      TRAIL_EMIT(side->x + n->pos.x, side->y + n->pos.y, side->z + n->pos.z, 1.0f, t)
       t += rate;
       if (!n->next) {
-        TrailPoint(side->x + n->pos.x, side->y + n->pos.y, side->z + n->pos.z, n, 1.0f, t);
-        TrailPoint(side->x + n->pos.x, side->y + n->pos.y, side->z + n->pos.z, n, 1.0f, t);
+        TRAIL_EMIT(side->x + n->pos.x, side->y + n->pos.y, side->z + n->pos.z, 1.0f, t)
+        TRAIL_EMIT(side->x + n->pos.x, side->y + n->pos.y, side->z + n->pos.z, 1.0f, t)
       }
       n = n->next;
     } while (n);
