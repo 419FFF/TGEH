@@ -46,6 +46,9 @@ struct Obj21C0 {
 };
 struct Obj21C0Copy { int d[0x44]; };
 struct Bit0Byte { unsigned char b0:1; unsigned char rest:7; };
+struct Bit4Byte { unsigned char low:4; unsigned char b4:1; };
+struct Bit6Byte { unsigned char low:6; unsigned char b6:1; };
+static __inline int FloatDiffers(float a, float b) { return a != b; }
 extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strlen)
 void func_00101A10(int a, int b, int c)
