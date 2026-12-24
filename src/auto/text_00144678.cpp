@@ -678,15 +678,14 @@ extern "C" int __stdcall _func_0010DA9F(int, int, int);
 extern "C" int __cdecl _func_001461CF(unsigned int);
 int _func_001455E1(unsigned int a, unsigned int b) {
     unsigned int n = a * b;
-    if (!n) n = 1;
-    int r = 0;
+    if (n == 0) n = 1;
     for (;;) {
+        int r = 0;
         if (n <= 0xffffffe0) {
             if (_D_0037C090 == 3) n = (n + 15) & 0xfffffff0;
             r = _func_0010DA9F(_func_0010C459(), 8, n);
-            if (r) return r;
         }
-        if (!_D_0037BCBC) return 0;
+        if (r || _D_0037BCBC == 0) return r;
         if (!_func_001461CF(n)) return 0;
     }
 }
