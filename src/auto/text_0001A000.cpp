@@ -262,7 +262,7 @@ void func_0001A000(int p)
   func_000475E0(mat, wpos, s + 0x29, ((float *)s)[0x2c], 0);
   func_001105E0(*(int *)(p + 0x2c), mat, 1);
   int actor = p + 0x150;
-  if (*(char *)(p + 0x174))
+  if (*(char *)(actor + 0x24))
   {
     *(char *)(actor + 0x24) = 0;
     float *health = (float *)object_get_property(p, &D_001D2AF8, 2);
