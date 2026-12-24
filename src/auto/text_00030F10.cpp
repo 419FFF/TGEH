@@ -58,18 +58,6 @@ struct Jump {
     int unk20[3];
     float fallTime;                 /* 0x2c */
     float poundTime;                /* 0x30 */
-    char landed;                    /* 0x34 */
-    char unk35;
-    char fromWater;                 /* 0x36 */
-    char moved;                     /* 0x37 */
-    int unk38[4];
-    float totalTime;                /* 0x48 */
-    int unk4C[3];
-    float airTime;                  /* 0x58 */
-    float unk5C;
-    float poundEnd;                 /* 0x60 */
-    float poundDelay;               /* 0x64 */
-    char again;                     /* 0x68 */
 };
 
 struct JumpState {
