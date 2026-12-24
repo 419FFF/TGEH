@@ -132,7 +132,7 @@ void func_0002FD50(int param_1)
   extern char D_001D3D50;
   int vec3_add(...);
   int func_0012ECA0(...);
-  extern const float D_001D31C8;
+  extern float D_001D31C8;
   extern char D_001D3D3C;
   extern char D_001D3D28;
   extern char D_001D3D0C;
