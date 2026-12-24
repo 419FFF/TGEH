@@ -1,5 +1,18 @@
 /* The body of func_000DF450 while it is worked on (K picks variants to measure). */
-#if K & 128
+#if K & 512
+#define DEC(x) x -= 1
+#else
+#define DEC(x) x--
+#endif
+#if K & 256
+#define DOOR5 D_0031FD14
+#else
+#define DOOR5 d5
+#endif
+#if K & 256
+#define LOAD5 d5 = D_0031FD14; on = D_0031FCEE
+#define FLAG5 D_0031FCEE
+#elif K & 128
 #define LOAD5 d5 = D_0031FD14; on = D_0031FCEE
 #define FLAG5 on
 #else
