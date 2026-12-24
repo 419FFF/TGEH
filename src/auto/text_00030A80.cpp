@@ -124,59 +124,37 @@ extern int vec3_scale(int *, int *, float);
 
 float func_00131220(float);
 
-void func_00030DD0(int p1, int p2, int *p3, float p4)
+void func_00030DD0(int object, int self, int *jump, float t)
 {
   extern char D_001E3A88;
-  extern int g_player;
+  extern int D_00307DF8;
   extern int D_002EE754;
   extern char D_002EDDE8[];
   extern int D_003251C4;
-  int func_00082CC0(...);
-  int func_00063F40(...);
-  int func_0002ED30(...);
-  int func_00107C40(...);
-  if (!func_000A1F50(*((int *) (p2 + 0x290))))
-  {
-    *p3 = 5;
+  void func_00082CC0(int);
+  void func_00063F40(void);
+  void func_0002ED30(char *, int *, int, float, float, int);
+  void func_00107C40(int, int, int);
+
+  if (!func_000A1F50(*(int *)(self + 0x290))) {
+    *jump = 5;
     return;
   }
-  if ((D_001E3A88 == 0) && (((double) (*((float *) (p2 + 0x370)))) < ((double) p4)))
-  {
-    if (p3[1] == 8)
-    {
-      func_00082CC0(g_player);
-    }
+  if (!D_001E3A88 && t > *(float *)(self + 0x370)) {
+    if (jump[1] == 8)
+      func_00082CC0(D_00307DF8);
     D_001E3A88 = 1;
     func_00063F40();
-    int *z = (int *) (p2 + 0x37c);
-    z[0] = 0;
-    z[1] = 0;
-    z[2] = 0;
-    z[3] = 0;
-    z[4] = 0;
-    z[5] = 0;
-    z[6] = 0;
-    z[7] = 0;
-    z[8] = 0;
-    z[9] = 0;
-    double x = *((float *) (g_player + 0xfc));
-    double y = *((float *) (g_player + 0xf4));
-    float d = func_00131220((float) ((y * y) + (x * x)));
-    int i = 0;
-    if (D_002EE754 != 0)
-    {
-      char *e;
-      do
-      {
-        e = D_002EDDE8;
-        func_0002ED30(e, z, p2 + 0x40, d, 200.0f, 4);
-        func_0002ED30(e, z, p2 + 0x40, 400.0f, 80.0f, 5);
-        i++;
-        e += 0xc;
-      }
-      while (i != D_002EE754);
+    int *hits = (int *)(self + 0x37c);
+    memset(hits, 0, 40);
+    float z = *(float *)(D_00307DF8 + 0xfc);
+    float x = *(float *)(D_00307DF8 + 0xf4);
+    float radius = func_00131220(z * z + x * x);
+    for (int i = 0; i != D_002EE754; i++) {
+      func_0002ED30(D_002EDDE8 + i * 0xc, hits, self + 0x40, radius, 200.0f, 4);
+      func_0002ED30(D_002EDDE8 + i * 0xc, hits, self + 0x40, 400.0f, 80.0f, 5);
     }
-    func_00107C40(D_003251C4, g_player, 0);
+    func_00107C40(D_003251C4, D_00307DF8, 0);
   }
 }
 
@@ -360,7 +338,8 @@ static __declspec(noinline) void func_000459C0(float (*tri)[4], float *normal)
 #pragma optimize("y", on)
 void _func_00030F10(JumpObject *object, JumpState *self)
 {
-#define K 4
+#define K (4 + 0x40000)
+#include "jump_state.h"
 }
 #pragma optimize("y", off)
 #pragma optimize("", on)
