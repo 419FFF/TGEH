@@ -116,16 +116,13 @@ bool func_0009CE20(char *str, int obj)
   int func_0013E600(...);
   extern char D_001D73E4;
   int n = strlen(str);
+  bool r;
   if (obj == 0)
-  {
-    return false;
-  }
-  int c = func_0011B530(*((int *) (obj + 0xc)), str, n);
-  if (c == 0)
-  {
-    c = func_0013E600((*((int *) (obj + 0xc))) + n, &D_001D73E4);
-  }
-  bool r = ((((((((((c & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) == 0;
+    r = false;
+  else if (func_0011B530(*((int *) (obj + 0xc)), str, n))
+    r = false;
+  else
+    r = !func_0013E600((*((int *) (obj + 0xc))) + n, &D_001D73E4);
   return r;
 }
 
