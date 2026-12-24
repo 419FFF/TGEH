@@ -365,16 +365,16 @@
         float *ext;
         unsigned int j;
         unsigned int k;
-        tA[0] = f[18];
-        tA[1] = f[19];
-        tA[2] = f[20];
-        tD[0] = 0.0f;
-        tD[1] = f[22] * -1.25f;
-        tD[2] = 0.0f;
-        _func_0012E590(tD, tA);
-        _func_0012F7A0(tA, g);
-        _func_0012F7A0(tD, g);
-        if (_func_00069E60(tA, tD, c, buf, 0))
+        E0(tA) = f[18];
+        E1(tA) = f[19];
+        E2(tA) = f[20];
+        E0(tD) = 0.0f;
+        E1(tD) = f[22] * -1.25f;
+        E2(tD) = 0.0f;
+        _func_0012E590(P(tD), P(tA));
+        _func_0012F7A0(P(tA), g);
+        _func_0012F7A0(P(tD), g);
+        if (_func_00069E60(P(tA), P(tD), c, buf, 0))
             found = false;
 #if K & 16
         ext = f + 21;
