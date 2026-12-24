@@ -4,7 +4,7 @@
 #define PRESSED(k) (D_00307D08->inputs[k].pressed)
 #define SIZE() (&((JumpNode *)func_0009CC90(object, D_001D2B50))->size)
 #if K & 2048
-#define GETSIZE() { JumpVec size = *SIZE(); jump_copy(&end, &size); }
+#define GETSIZE() { JumpVec *size = SIZE(); float ex = size->x, ey = size->y, ez = size->z; jump_set(&end, ex, ey, ez); }
 #elif K & 4096
 #define GETSIZE() end = jump_size(SIZE())
 #elif K & 64
