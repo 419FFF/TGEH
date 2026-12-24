@@ -401,12 +401,23 @@
 #else
     if (self->rope) {
         if (self->jump.state != 8) {
+#if K & 0x40000
+            query.grab = self->rope;
+            query.flags |= 1;
+#else
             query.flags |= 1;
             query.grab = self->rope;
+#endif
         }
         self->rope = 0;
     }
+#if K & 0x20000
+    unsigned int grab = *(unsigned int *)&query.grab;
+#elif K & 0x80000
+    const int &grab = query.grab;
+#else
     int grab = query.grab;
+#endif
 #endif
     if ((query.flags & 1) && !self->thrown) {
         switch (D_00313B54) {
