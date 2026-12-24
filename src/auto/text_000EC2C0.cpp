@@ -10,8 +10,7 @@ struct Set_000ECB90 { char pad[0x10]; Slot_000ECB90 *slots; };
 void func_000EC2C0(char *p, int *src)
 {
     float func_0013E9E0(...);
-    double func_0012FF00(...);
-    extern float D_001DC7F0;
+    float func_0012FF00(...);
     float *m = (float *)(p + 0x20);
     m[0] = func_0013E9E0(src[0]);
     *(float *)(p + 0x24) = func_0013E9E0(src[1]);
@@ -29,7 +28,7 @@ void func_000EC2C0(char *p, int *src)
     *(float *)(p + 0x54) = func_0013E9E0(src[13]);
     *(float *)(p + 0x58) = func_0013E9E0(src[14]);
     *(float *)(p + 0x5c) = func_0013E9E0(src[15]);
-    if (func_0012FF00(m) <= D_001DC7F0)
+    if (!(func_0012FF00(m) > 1.01f))
         func_0012FF00(m);
 }
 
