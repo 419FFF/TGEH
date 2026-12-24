@@ -33,6 +33,9 @@
   "src/auto/text_000195A0.cpp": [
     "/Oy-"
   ],
+  "src/auto/text_0001A000.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_0001AF40.cpp": [
     "-/arch:SSE"
   ],
