@@ -89,6 +89,67 @@ inline void Vec3Copy(float *dst, const float *src)
     dst[2] = src[2];
 }
 
+inline void MatrixCopy(float *dst, const float *src)
+{
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    dst[3] = src[3];
+    dst[4] = src[4];
+    dst[5] = src[5];
+    dst[6] = src[6];
+    dst[7] = src[7];
+    dst[8] = src[8];
+    dst[9] = src[9];
+    dst[10] = src[10];
+    dst[11] = src[11];
+    dst[12] = src[12];
+    dst[13] = src[13];
+    dst[14] = src[14];
+    dst[15] = src[15];
+}
+
+inline void Vec3Set(float *dst, float x, float y, float z)
+{
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+}
+
+inline void BeginQuery(int maxHits)
+{
+    D_0032F720 = 1;
+    D_0032F724 = maxHits;
+    D_0032F728 = 0;
+    D_0032F72C = 0;
+    D_0032F730 = 0;
+    D_0032F710 = D_00313B1C;
+    D_0032F718 = 1000;
+    D_0032F71C = 64;
+    D_0032F714 = 0;
+    D_0032F73C = 0.0f;
+    D_0032F738 = 0.0f;
+    D_0032F734 = 0.0f;
+    D_0032F740 = 0.0f;
+}
+
+inline void EndQuery()
+{
+    D_0032F720 = 0;
+    D_0032F724 = 0;
+    D_0032F728 = 0;
+    D_0032F72C = 0;
+    D_0032F730 = 0;
+    D_0032F710 = 0;
+    D_0032F718 = 0;
+    D_0032F71C = 0;
+    D_0032F714 = 0;
+    D_0032F73C = 0.0f;
+    D_0032F738 = 0.0f;
+    D_0032F734 = 0.0f;
+    D_0032F740 = 0.0f;
+}
+
 #pragma optimize("gty", on)
 bool _func_0006B690(float *a, float *b, List6B690 *c, float *d, float *e, float *f, float *g, float h, int *outA, int *outB)
 {
