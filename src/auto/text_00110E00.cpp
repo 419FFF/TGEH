@@ -11,10 +11,9 @@ static __forceinline unsigned char range_hits_sphere(float min, float max, float
     return func_00110A20(min, max, -radius, radius, &depth);
 }
 
-static __forceinline unsigned char point_hits_sphere(float distance, float radius)
+static __forceinline unsigned char point_hits_sphere(float distance, float radius, float *depth)
 {
-    float depth;
-    return func_00110A20(distance, distance, -radius, radius, &depth);
+    return func_00110A20(distance, distance, -radius, radius, depth);
 }
 
 
