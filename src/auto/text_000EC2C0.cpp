@@ -283,7 +283,8 @@ void func_000EC970(void)
   func_00125D20(uVar1,((undefined *)&D_001DC870),&func_000EC4E0);
   func_00125D20(uVar1,((undefined *)&D_001DC864),&func_000EC520);
   func_00125D20(uVar1,((undefined *)&D_001D8824),&func_000EC540);
-  func_00125D20(uVar1,((undefined *)&D_001DC858),0xec5b0);
+  int func_000EC5B0(...);
+  func_00125D20(uVar1,((undefined *)&D_001DC858),&func_000EC5B0);
   func_00125D20(uVar1,((undefined *)&D_001DC844),&func_000EC5C0);
   func_00125D20(uVar1,((undefined *)&D_001DC834),&func_000EC5C0);
   func_00125D20(uVar1,((undefined *)&D_001DC824),&func_000EC500);
