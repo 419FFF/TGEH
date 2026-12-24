@@ -238,7 +238,12 @@
 #undef C
 #define C f->child[i]
 #endif
+#if V & 1024
+      char* s;
+      if (obj == (char*)D_00308158 && *(s = C.str) != 0 && (t = func_000F91D0(s)) != 0)
+#else
       if (obj == (char*)D_00308158 && *C.str != 0 && (t = func_000F91D0(C.str)) != 0)
+#endif
         parent = *(int*)(t + 0xe0);
       else
         parent = *(int*)(obj + 0x2c);
