@@ -181,7 +181,13 @@
         break;
     }
     case 6: {
+#if K & 512
+        JumpVec input;
+#define x input.x
+#define y input.y
+#else
         float x, y;
+#endif
         x = D_00307D08->inputs[D_00313B34].value;
         y = D_00307D08->inputs[D_00313AD0].value;
         if (PRESSED(D_00313AF8) || self->thrown)
