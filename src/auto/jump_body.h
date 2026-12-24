@@ -158,7 +158,7 @@
         }
         if (PRESSED(D_00313AF8) || self->thrown)
             goto throw_off;
-        if (end.x == 0.0f && end.z == 0.0f) {
+        if (ZERO(end.x) && ZERO(end.z)) {
             if (jump->lastState == 8 && D_00307DF8 == D_00307CFC) {
                 if (func_000A21A0(self->anims[5])) {
                     PLAY(5, 4);
