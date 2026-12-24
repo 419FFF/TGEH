@@ -213,17 +213,17 @@
         int valA = arrA[edgeTri[i]];
         int valB = arrB[edgeTri[i]];
 #endif
-        p1[0] = pA[0];
-        p1[1] = pA[2];
-        tA[0] = pB[0];
-        tA[1] = pB[2];
-        q1[0] = edges[i].a[0];
-        q1[1] = edges[i].a[2];
-        q2[0] = edges[i].b[0];
-        q2[1] = edges[i].b[2];
-        if (!_func_00065F50(p1, tA, q1, q2, out))
+        E0(p1) = E0(pA);
+        E1(p1) = E2(pA);
+        E0(tA) = E0(pB);
+        E1(tA) = E2(pB);
+        E0(q1) = edges[i].a[0];
+        E1(q1) = edges[i].a[2];
+        E0(q2) = edges[i].b[0];
+        E1(q2) = edges[i].b[2];
+        if (!_func_00065F50(P(p1), P(tA), P(q1), P(q2), P(out)))
             continue;
-        dist = _func_0012E780(out, p1);
+        dist = _func_0012E780(P(out), P(p1));
         if (dist > best)
             continue;
         M2[0] = a[0]; M2[1] = a[1]; M2[2] = a[2]; M2[3] = a[3];
