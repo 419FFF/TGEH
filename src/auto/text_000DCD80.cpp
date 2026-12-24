@@ -2,8 +2,37 @@
 #include "common.h"
 #include "ghidra.h"
 
-void func_000DCD80(void) { extern int D_0031EA74,D_0031FC1C,D_0031EA90,D_0031FB50,D_0031EA8C,D_0031FC64,D_0031FC68; extern float D_0031EA78,D_001D5D00; extern char D_0031EC00,D_001DB610; int func_0012E780(...),func_00103210(...),sound_play(...); int idx=(signed char)D_0031FC1C; char *p=&D_0031EC00+idx*0x310; int a=*(int*)(p+0x254); float b=*(float*)(p+0x258); int local0=D_0031EA74; float local1=D_0031EA78; int args[2]={a,*(int*)&b}; float result=(float)func_0012E780(&args[0],&local0); if(result<D_001D5D00 && b<D_0031EA78 && D_0031EA90){D_0031FC64=D_0031EA74;D_0031FC68=0;D_0031FB50=(int)p;D_0031EA8C=(int)p;sound_play(func_00103210(&D_001DB610,0));} }
-
+#pragma optimize("p", on)
+void func_000DCD80(void)
+{
+  struct Obj { char unk0[0x254]; float x; float y; char unk25C[0xb4]; };
+  extern float D_0031EA74, D_0031EA78;
+  extern char D_0031FC1C, D_0031EA90, D_001DB610, D_0031EC00;
+  extern void *D_0031FB50, *D_0031EA8C;
+  extern float D_0031FC64, D_0031FC68;
+  float func_0012E780(float *, float *);
+  int func_00103210(void *);
+  void func_00103990(int, int);
+  float ax = D_0031EA74;
+  float ay = D_0031EA78;
+  Obj *p = &((Obj *) &D_0031EC00)[D_0031FC1C];
+  float bx = p->x;
+  double by = p->y;
+  float a[2], b[2];
+  b[0] = bx;
+  b[1] = by;
+  a[0] = ax;
+  a[1] = ay;
+  if (func_0012E780(b, a) < 70.0f && D_0031EA78 > p->y && D_0031EA90)
+  {
+    D_0031FB50 = p;
+    D_0031EA8C = p;
+    D_0031FC64 = D_0031EA74;
+    D_0031FC68 = 0.0f;
+    func_00103990(func_00103210(&D_001DB610), 0);
+  }
+}
+#pragma optimize("", on)
 void func_000DCE40(void)
 {
   struct Vec { float x, y, z; Vec() {} Vec(float a, float b, float c) : x(a), y(b), z(c) {} Vec &operator=(const Vec &o) { x = o.x; y = o.y; z = o.z; return *this; } };
@@ -233,7 +262,7 @@ void __cdecl _func_000DD390(void)
   } locals;
   if (!D_0031FC30) {
     _func_000D5450(D_0031E7A0, locals.temporary.b);
-    D_0031FC20 = (float)(((long double)locals.temporary.b[1] - D_001D504C) * D_001D27B4 + D_0031FC20);
+    D_0031FC20 = (locals.temporary.b[1] - 250.0f) * 0.33333334f + D_0031FC20;
   }
   _func_0012F120(locals.m70);
   _func_00011CB0(locals.temporary.storage.matrix, D_0031E6E0);
@@ -241,9 +270,9 @@ void __cdecl _func_000DD390(void)
   *(int *)&locals.v[1] = *(int *)&D_0031FC20;
   _func_0012F7A0(locals.v, locals.temporary.storage.matrix);
   locals.temporary.storage.matrix[12] = locals.v[0]; locals.temporary.storage.matrix[13] = locals.v[1]; locals.temporary.storage.matrix[14] = locals.v[2];
-  locals.a[0] = (float)((long double)*(float *)(D_0031E6D4 + 0x18) + D_001D2A1C);
-  *(int *)&locals.a[1] = 0x3f9c61aa;
-  *(int *)&locals.a[2] = 0x3fc90fdb;
+  locals.a[0] = *(float *)(D_0031E6D4 + 0x18) + 2000.0f;
+  locals.a[1] = 1.2217305f;
+  locals.a[2] = 1.5707964f;
   _func_00011E30(locals.temporary.storage.matrix, locals.m70, locals.a);
   _func_001105E0(D_00313B60, locals.m70, 1);
   if (D_0031FC30) {
@@ -267,11 +296,13 @@ void func_000DD510(void)
   }
 }
 
+extern "C" void *memcpy(void *, const void *, unsigned int);
+#pragma intrinsic(memcpy)
 void func_000DD560(int *self)
 {
     extern int D_0031E760, D_0031EA8C, D_0031EA6C;
     extern char D_001D70F8;
-    extern float D_001D9B68, D_001D31C8, D_001D27EC, D_001D35F8;
+    extern float D_001D9B68, D_001D31C8, D_001D35F8;
     void func_00110060(int, void *);
     void func_0012E590(void *, void *);
     void func_000DCB30(void);
@@ -285,58 +316,54 @@ void func_000DD560(int *self)
     char func_000DC610(int *, void *);
     void func_001105E0(int, void *, int);
     void func_000D5250(int, void *);
-    __declspec(align(16)) float matA[15];
-    __declspec(align(16)) float matB[16];
-    float v[3];
-    float hit[3];
-    float tmp[3];
-    float *pf;
+    struct Vec { float x, y, z; };
+    struct Obj { char unk0[0x308]; Vec vel; };
+    struct __declspec(align(16)) Matrix { float m[4][4]; };
+    Matrix matA;
+    Matrix matB;
+    Vec v;
+    Vec hit;
+    Vec tmp;
+    Obj *obj = (Obj *)self;
     int sub;
-    long double len;
 
-    func_00110060(self[1], matA);
-    pf = (float *)(self + 0xc2);
-    func_0012E590(matA + 12, pf);
+    func_00110060(self[1], &matA);
+    func_0012E590(matA.m[3], &obj->vel);
     func_000DCB30();
     sub = 0;
     if (self[0xcb] != 0)
         sub = *(int *)self[0xcb];
-    if (func_000DC740(*self, matA, v, sub, hit)) {
-        func_0012ED20(hit, pf, -1.0f);
-        func_00110060(self[0x75], matB);
-        matB[13] = (float)((long double)matB[13] - (long double)D_001D9B68);
-        func_00091F00(matB);
-        len = (long double)func_0012E940(pf);
-        if (len > (long double)D_001D31C8)
-            func_00091510(&D_001D70F8, D_0031E760, matB, 0, 0);
-        func_0012EA60(v);
-        func_0012ECA0(v, 10.0f);
-        matA[12] = (float)((long double)matA[12] + (long double)v[0]);
-        matA[14] = (float)((long double)matA[14] + (long double)v[2]);
-        func_0012EA60(v);
-        func_0012ECA0(v, 3.0f);
-        pf[0] = (float)((long double)pf[0] * (long double)D_001D27EC);
-        pf[1] = (float)((long double)pf[1] * (long double)D_001D27EC);
-        pf[2] = (float)((long double)pf[2] * (long double)D_001D27EC);
-        func_0012E590(pf, hit);
+    if (func_000DC740(*self, &matA, &v, sub, &hit)) {
+        func_0012ED20(&hit, &obj->vel, -1.0f);
+        func_00110060(self[0x75], &matB);
+        matB.m[3][1] -= D_001D9B68;
+        func_00091F00(&matB);
+        if (func_0012E940(&obj->vel) > D_001D31C8)
+            func_00091510(&D_001D70F8, D_0031E760, &matB, 0, 0);
+        func_0012EA60(&v);
+        func_0012ECA0(&v, 10.0f);
+        matA.m[3][0] += v.x;
+        matA.m[3][2] += v.z;
+        func_0012EA60(&v);
+        func_0012ECA0(&v, 3.0f);
+        obj->vel.x *= 0.5f;
+        obj->vel.y *= 0.5f;
+        obj->vel.z *= 0.5f;
+        func_0012E590(&obj->vel, &v);
     }
-    if (func_000DC610(self, matA)) {
+    if (func_000DC610(self, &matA)) {
         D_0031EA6C = 0;
         if (D_0031EA8C != 0)
             *(int *)(D_0031EA8C + 0x270) = 0;
     }
-    func_001105E0(self[1], matA, 0);
+    func_001105E0(self[1], &matA, 0);
     func_000D5250(self[1], self + 4);
-    len = (long double)func_0012E940(pf);
-    if (len > (long double)D_001D35F8) {
-        func_0012ED20(tmp, pf, (float)((long double)D_001D35F8 / len));
-        *(int *)&pf[0] = *(int *)&tmp[0];
-        *(int *)&pf[1] = *(int *)&tmp[1];
-        *(int *)&pf[2] = *(int *)&tmp[2];
+    float len = func_0012E940(&obj->vel);
+    if (len > D_001D35F8) {
+        func_0012ED20(&tmp, &obj->vel, D_001D35F8 / len);
+        obj->vel = tmp;
     }
 }
-
-#pragma optimize("y", on)
 void func_000DD770(int p,int q){int func_0012E6D0(...);int func_0012E5F0(...);int func_000D5170(...);int func_000DCB30(...);float v[9];v[1]=(float)(-((double)*(float*)(p+0x214)-(double)*(float*)(p+0x44)-(double)*(float*)(*(int*)(p+0x1d4)+0x14)));*(int*)&v[0]=0;v[2]=0.0f;func_0012E6D0(&v[3],q+0x254,q+0x40);func_0012E5F0(&v[6],q+0x40,&v[3]);func_0012E5F0(p+0x40,&v[6],v);func_000D5170(p+0x10,*(int*)(p+4));func_000DCB30();}
 
 void func_000DD800(void)
