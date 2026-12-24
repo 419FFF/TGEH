@@ -414,11 +414,44 @@ int __stdcall func_0010A157(const char *path)
     }
     return l.info[5] * l.info[4];
 }
-#pragma optimize("", on)
-int _func_0010A1F6(void) { extern void _func_0010B733(void);extern void _func_0010B1BB(void);extern void _func_0010B6A6(void);extern void _func_0010B64E(void);extern void _func_001099A0(int,int,int);extern int __stdcall _func_0010B145(int,int,int);extern unsigned int D_003252D4;extern char* __stdcall NtCurrentTeb(void);_func_0010B733();_func_0010B1BB();char*t=NtCurrentTeb();int* p=*(int**)(*(int*)(t+0x20)+0x250);char*q=p?*(char**)((char*)p+0x24):0;if(q){int d=*(int*)(*(int*)(t+4)+D_003252D4*4)-*(int*)(t+0x50);*q=1;*(int*)(q+4)=d+8;}_func_0010B6A6();_func_0010B64E();_func_001099A0(0,0,0);_func_0010B145(1,1,0);return 0;}
+extern "C" void _ReadWriteBarrier(void);
+#pragma optimize("sy", on)
+int __stdcall func_0010A1F6(int unused)
+{
+  extern void _func_0010B733(void);
+  extern void _func_0010B1BB(void);
+  extern void _func_0010B6A6(void);
+  extern void _func_0010B64E(void);
+  extern void _func_001099A0(int, int, int);
+  extern int __stdcall _func_0010B145(int, int, int);
+  extern unsigned int D_003252D4;
+  struct TlsInfo { char active; int offset; };
+  struct Thread { __forceinline static int Current() { int t = __readfsdword(0x28); _ReadWriteBarrier(); return t; } };
+  int block;
+  TlsInfo *info;
 
-#pragma optimize("s", on)
-#pragma optimize("y", on)
+  _func_0010B733();
+  _func_0010B1BB();
+  block = *(int *)(__readfsdword(0x20) + 0x250);
+  if (block)
+    info = *(TlsInfo **)(block + 0x24);
+  else
+    info = 0;
+  if (info) {
+    _ReadWriteBarrier();
+    int thread = Thread::Current();
+    char **slots = (char **)__readfsdword(4);
+    _ReadWriteBarrier();
+    char *data = slots[D_003252D4] - *(int *)(thread + 0x28);
+    info->active = 1;
+    info->offset = (int)(data + 8);
+  }
+  _func_0010B6A6();
+  _func_0010B64E();
+  _func_001099A0(0, 0, 0);
+  _func_0010B145(1, 1, 0);
+  return 0;
+}
 void func_0010A26A(void)
 {
   extern unsigned int *D_00010118;
@@ -519,17 +552,38 @@ int __stdcall func_0010A3F2(int *result, int *status, int *buffer)
     memcpy(buffer, (char *)p + 0x400, 0xc00);
   return active;
 }
-#pragma optimize("", on)
-int __stdcall func_0010A456(char *out,unsigned int capacity) {
- extern int __stdcall func_0010AA16(char*,char*,unsigned int);extern int D_001E62C8,D_001DED54;
- char *dst=out; struct US{unsigned short len,max;char*buf;} us; struct OA{int root;void*name;int attrs;} oa; char data[0x208]; int result; unsigned int n;
- oa.root=0;dst[0]=0;oa.attrs=0x40;oa.name=&D_001E62C8;
- result=NtOpenSymbolicLinkObject(&out,&oa);
- if(result>=0){us.len=0;us.buf=data;us.max=0x208;result=NtQuerySymbolicLinkObject((int)out,&us,0);NtClose((int)out);if(result>=0){n=us.len+1;if(capacity<n)n=capacity;return func_0010AA16(dst,data,n);}}
- return func_0010AA16(dst,(char*)&D_001DED54,capacity);
-}
-#pragma intrinsic(strlen, strcpy)
 #pragma optimize("s", on)
+int __stdcall func_0010A456(char *out, unsigned int capacity)
+{
+    extern int __stdcall func_0010AA16(char *, char *, unsigned int);
+    extern int D_001E62C8, D_001DED54;
+    struct US { unsigned short len, max; char *buf; } us;
+    struct OA { int root; void *name; int attrs; } oa;
+    char data[0x208];
+    char *link;
+    int result;
+    unsigned int n;
+
+    oa.root = 0;
+    *out = 0;
+    oa.attrs = 0x40;
+    oa.name = &D_001E62C8;
+    result = NtOpenSymbolicLinkObject(&link, &oa);
+    if (result >= 0) {
+        us.len = 0;
+        us.buf = data;
+        us.max = 0x208;
+        result = NtQuerySymbolicLinkObject((int)link, &us, 0);
+        NtClose((int)link);
+        if (result >= 0) {
+            n = us.len + 1;
+            if (capacity < n)
+                n = capacity;
+            return func_0010AA16(out, data, n);
+        }
+    }
+    return func_0010AA16(out, (char *)&D_001DED54, capacity);
+}
 void __stdcall func_0010A4E8(char *a,char *b) {
  int *page=(int*)LaunchDataPage; unsigned short *x;
  unsigned int n1=strlen(a)+1;
