@@ -428,7 +428,11 @@ void _func_00127FF0(unsigned short *p)
   s[0]=0;
   while(!(m&1) && m>0) { s[0]++; m>>=1; }
   s[1]=8;
-  while(m>0) { m>>=1; --s[1]; }
+  if(m>0) {
+   int b=8;
+   do { m>>=1; b += (int)&D_0000FFFF; } while(m>0);
+   s[1]=b;
+  }
  }
 }
 
