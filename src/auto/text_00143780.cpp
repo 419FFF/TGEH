@@ -211,7 +211,8 @@ int _func_00143A55(void* stream, const unsigned char* format, char* arglist)
 #define INC() (++charcount, READ_CHAR(stream))
 #define UNINC(c) do { --charcount; if ((c) != -1) _func_001462CB(c, stream); } while (0)
     match = 0;
-    charcount = count = 0;
+    charcount = 0;
+    count = 0;
     while (*format) {
         if (ISX(*format, 8)) {
             int skip;
