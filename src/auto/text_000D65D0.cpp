@@ -66,7 +66,7 @@ void func_000D65D0(void)
   extern int D_0031B9D0, D_0031BA60;
   extern Piece D_0031BAF0, D_0031BB80, D_0031BC10;
   extern Piece D_0031BCC0[3][2][7], D_0031D460[3][3], D_0031D980[20];
-  extern char D_0031D970[3];
+  extern char D_0031D96F[4];
   extern unsigned char D_0031BCB0[3];
   extern int D_0031B8A0, D_0031B864, D_00307DB4, g_player, D_002EECA0, D_0031BB30;
   extern char D_0031B870;
@@ -90,7 +90,7 @@ void func_000D65D0(void)
   int i, j;
   int count;
   int node;
-  int *from, *to;
+  unsigned char *digit;
   uint n;
   Vec pos;
   __declspec(align(16)) PieceMatrix matrix;
@@ -129,14 +129,14 @@ void func_000D65D0(void)
       func_000D52C0(&D_0031BA60, name, &D_0031BCC0[i][0][j]);
     }
   }
-  for (i = 1; i <= 3; i++) {
+  for (i = 1; i < 4; i++) {
     func_0013E469(name, &D_001DAF04, i);
     func_000D52C0(&D_0031BA60, name, &D_0031D460[0][i - 1]);
     func_0013E469(name, &D_001DAEF4, i);
     func_000D52C0(&D_0031BA60, name, &D_0031D460[1][i - 1]);
     func_0013E469(name, &D_001DAEE4, i);
     func_000D52C0(&D_0031BA60, name, &D_0031D460[2][i - 1]);
-    D_0031D970[i - 1] = 0;
+    D_0031D96F[i] = 0;
   }
   func_000D52C0(&D_0031BA60, &D_001DAED4, &D_0031BC10);
   D_0031E4D0 = func_0009CBF0(D_0031BA60, &D_001DAEC8);
@@ -146,31 +146,20 @@ void func_000D65D0(void)
     D_0031D980[i].node = node;
     func_00110060(node, &matrix);
     func_000D5250(node, &D_0031D980[i].world);
-    from = D_0031D980[i].world.m;
-    to = D_0031D980[i].home.m;
-    *to++ = *from++;
-    *to++ = *from++;
-    *to++ = *from++;
-    *to++ = *from++;
-    *to++ = *from++;
-    *to++ = *from++;
-    *to++ = *from++;
-    *to++ = *from++;
-    *to++ = *from++;
-    *to++ = *from++;
-    *to++ = *from++;
-    *to++ = *from++;
-    *to++ = *from++;
-    *to++ = *from++;
-    *to++ = *from++;
-    *to++ = *from++;
+    matrix_copy(D_0031D980[i].home.m, D_0031D980[i].world.m);
     func_00110330(D_0031D980[i].node, 1);
   }
   D_0031E4CC = 1000.0f;
   D_0031BB80.node = func_00110300(*(int *)(D_0031BA60 + 0x2c), &D_001DAEB0, 0x18);
   func_000D5250(D_0031BB80.node, &D_0031BB80.world);
-  for (i = 2; i >= 0; i--)
-    D_0031BCB0[i] = (uint)func_00131310() % 10;
+  i = 3;
+  digit = &D_0031BCB0[2];
+  do {
+    n = func_00131310();
+    i--;
+    *digit = n % 10;
+    digit--;
+  } while (i != 0);
   func_000D5A30();
   func_000D54E0(D_0031B9D0, 0x1a, 0x11);
   pos.x = -270.0f;
