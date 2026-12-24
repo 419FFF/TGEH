@@ -152,6 +152,53 @@
     origin[1] = basis[13];
     origin[2] = basis[14];
     origin[3] = 1.0f;
+#elif MOVE == 6
+    {
+        float x = basis[12] + basis[8] * D_001E4634;
+        float y = basis[13] + basis[9] * D_001E4634;
+        basis[14] += basis[10] * D_001E4634;
+        origin[0] = x;
+        origin[1] = y;
+        origin[2] = basis[14];
+    }
+#elif MOVE == 7
+    {
+        float x = basis[12] + basis[8] * D_001E4634;
+        float y = basis[13] + basis[9] * D_001E4634;
+        float z = basis[14] + basis[10] * D_001E4634;
+        origin[0] = x;
+        origin[1] = y;
+        origin[2] = z;
+    }
+#elif MOVE == 8
+    {
+        Vec3_000A0780 t;
+        t.x = basis[12] + basis[8] * D_001E4634;
+        t.y = basis[13] + basis[9] * D_001E4634;
+        t.z = basis[14] + basis[10] * D_001E4634;
+        *(Vec3_000A0780 *)origin = t;
+    }
+#elif MOVE == 9
+    {
+        float x = basis[12] + basis[8] * D_001E4634;
+        float y = basis[13] + basis[9] * D_001E4634;
+        float z = basis[14] + basis[10] * D_001E4634;
+        basis[12] = x;
+        basis[13] = y;
+        basis[14] = z;
+        origin[0] = basis[12];
+        origin[1] = basis[13];
+        origin[2] = basis[14];
+    }
+#elif MOVE == 10
+    {
+        float x = basis[12] + basis[8] * D_001E4634;
+        float y = basis[13] + basis[9] * D_001E4634;
+        basis[14] += basis[10] * D_001E4634;
+        origin[2] = basis[14];
+        origin[0] = x;
+        origin[1] = y;
+    }
 #endif
     if (D_002EF4AC) {
         direction[0] = D_002EF4B0[0];
