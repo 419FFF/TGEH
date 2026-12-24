@@ -97,7 +97,13 @@
     Tri6B690 *tris;
     int i;
     int edgeCount;
+#if K & 512
+    char found;
+#elif K & 1024
+    int found;
+#else
     bool found;
+#endif
 
     vec3_add(mid, d, e);
     _func_0012ECA0(mid, 0.5f);
