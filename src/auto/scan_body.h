@@ -190,7 +190,7 @@
         q1[1] = edges[i].a[2];
         q2[0] = edges[i].b[0];
         q2[1] = edges[i].b[2];
-        if (!_func_00065F50(p1, p2, q1, q2, out))
+        if (!_func_00065F50(p1, tA, q1, q2, out))
             continue;
         dist = _func_0012E780(out, p1);
         if (dist > best)
