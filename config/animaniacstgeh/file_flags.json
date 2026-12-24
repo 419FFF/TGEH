@@ -876,8 +876,7 @@
   "src/auto/text_00137EF0.cpp": [
     "-/arch:SSE"
   ],
-  "src/auto/text_00138E80.cpp": [
-    "/GS",
+  "src/auto/text_00138440.cpp": [
     "-/arch:SSE"
   ],
   "src/auto/text_00139C70.cpp": [
