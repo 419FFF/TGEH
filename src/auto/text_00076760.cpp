@@ -297,6 +297,7 @@ struct MenuItem {
     char *text;
     int type;
     void *func;
+    void Set(char *t, int v, void *f) { text = t; type = v; func = f; }
 };
 
 struct Text {
@@ -390,7 +391,6 @@ void _func_00077190(void)
     char *s6 = get_localized_string(D_001D62B8);
     Text t0, t1, t2, t3;
     MenuItem a, b, c, d, e, f, g;
-
 
     sprintf(b0, D_001D5FF8, 0, get_localized_string(D_001D62B0));
     sprintf(b1, D_001D4E88, get_localized_string(D_001D62A4));
