@@ -590,11 +590,8 @@ static __declspec(noinline) bool func_0002D4F0(WalkState *self)
 static __declspec(noinline) bool func_00040150(int gait, WalkState *self, char *object)
 {
     struct Entry { Entry *next; int unk4; char *object; };
-
-    extern int D_00313AF4;
-    extern int D_00324AFC;
-
-
+    struct Offset { float x, y, z, w; };
+    extern int D_00313AF4, D_00324AFC;
     unsigned int func_0009F820(void);
     void func_001100A0(int, WalkMatrix **);
     float func_0012E870(float *, float *);
@@ -602,7 +599,7 @@ static __declspec(noinline) bool func_00040150(int gait, WalkState *self, char *
     char *func_0009C590(char *);
     void func_00110060(int, void *);
     int func_00110300(int, char *, int);
-    void func_00100270(int, int, WalkVec *, float, int);
+    void func_00100270(int, int, Offset *, float, int);
     void func_00110330(int, int);
     bool func_0003C260(char *, WalkState *, char *);
 
@@ -615,7 +612,7 @@ static __declspec(noinline) bool func_00040150(int gait, WalkState *self, char *
                 if (target[0x13] == '-') {
                     func_001100A0(*(int *)(target + 0x2c), &other);
                     if (func_0012E870(&other->m[12], &mine->m[12]) < 150.0f) {
-                        WalkVec offset;
+                        Offset offset;
                         *(char **)((char *)self + 0x450) = target;
                         char *marker = func_0009C590(*func_0009C7A0(target, D_001D37C0, 0));
                         func_00110060(*(int *)(marker + 0x2c), &self->arg);
@@ -630,9 +627,10 @@ static __declspec(noinline) bool func_00040150(int gait, WalkState *self, char *
                         func_00110330(self->shadow, 0);
                         return true;
                     }
+                } else {
+                    self->state = 0x34;
+                    func_00110330(self->shadow, 0);
                 }
-                self->state = 0x34;
-                func_00110330(self->shadow, 0);
             }
         }
         if (object == D_003080B0 && (func_0009F820() & 1)) {
