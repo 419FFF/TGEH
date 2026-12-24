@@ -280,6 +280,10 @@ extern float D_001DB884;
 #define FADE_DOOR4() FADE_DOOR(D_0031FD10, D_0031FE04, D_0031FD34, D_0031FE10, D_0031FD40, D_0031FCED)
 #define FADE_DOOR5() FADE_DOOR(D_0031FD14, D_0031FE14, D_0031FD44, D_0031FE08, D_0031FD38, D_0031FCEE)
 
+#define SHOW(n, on) \
+  g_waterMeshVisible[n] = (on); \
+  func_00110330(g_waterMeshes[n], (on))
+
 #define LIGHT(flag, snd, on) \
   do { \
     flag = (on); \
