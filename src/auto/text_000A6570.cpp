@@ -348,6 +348,9 @@ void func_000A6DC0(void)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
+struct Input { char unk0[0x10]; short pressed; char unk12[6]; };
+struct InputState { char unk0[0x10]; Input *inputs; };
+
 static __declspec(noinline) void func_000A6F80(unsigned int state)
 {
   extern int D_00312C40;
