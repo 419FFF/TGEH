@@ -117,23 +117,22 @@ void * __stdcall func_0010C944(Heap *heap, void *block, unsigned long *size, cha
 
 void __stdcall func_0010CBE9(Heap *heap, HeapFreeEntry *block, unsigned long freeSize)
 {
-    unsigned char segIndex;
     unsigned short prevSize;
     unsigned long size;
-    unsigned char flags;
+    unsigned char flags, segIndex;
     HeapSegment *segment;
     HeapList *list;
 
-    segIndex = block->SegmentIndex;
     prevSize = block->PreviousSize;
+    segIndex = block->SegmentIndex;
     segment = heap->Segments[segIndex];
     flags = block->Flags;
     heap->TotalFreeSize += freeSize;
     while (freeSize != 0) {
-        if (freeSize > (unsigned long)&D_0000FF00) {
-            size = (unsigned long)&D_0000FF00;
-            if (freeSize == (unsigned long)&D_0000FF01)
-                size -= 16;
+        if (freeSize > 0xFF00) {
+            size = 0xFF00;
+            if (freeSize == 0xFF01)
+                size = 0xFF00 - 16;
             block->Flags = 0;
         } else {
             size = freeSize;
@@ -289,10 +288,10 @@ unsigned char __stdcall func_0010D12C(Heap *heap, char *segment, unsigned char i
     unsigned short prevSize;
     int pages;
     volatile int headerUnits;
-    register int pageSize = 0x1000;
+    int pageSize = 0x1000;
     char *seg;
     char *first;
-    register char *cmt;
+    char *cmt;
     int uncommitted;
 
     pages = ((int)reserveEnd - (int)base) / pageSize;
@@ -348,7 +347,6 @@ void * __stdcall func_0010D24A(Heap *heap, unsigned long size)
     unsigned long req;
     unsigned long commit;
     long status;
-    unsigned long lim;
     *(unsigned char *)&found = 0x40;
     i = 0;
     do {
@@ -371,11 +369,9 @@ void * __stdcall func_0010D24A(Heap *heap, unsigned long size)
         i++;
     } while (i < 0x40);
     if (*(unsigned char *)&found != 0x40 && (*(unsigned char *)((char *)heap + 0x14) & 2)) {
-        lim = *(unsigned long *)((char *)heap + 0x20);
         seg = 0;
-        size = (req = size + 0x1000);
-        if (size <= lim)
-            req = lim;
+        req = size + 0x1000 > *(unsigned long *)((char *)heap + 0x20) ? size + 0x1000 : *(unsigned long *)((char *)heap + 0x20);
+        size += 0x1000;
         status = NtAllocateVirtualMemory(&seg, 0, &req, 0x2000, 4);
         while (status < 0) {
             if (req == size) break;
