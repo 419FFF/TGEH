@@ -451,12 +451,6 @@ static float func_0004A210(Patrol *s, float *out)
     return func_0012E7B0(out, (void *)(obj + 0x68));
 }
 
-struct PatrolPos {
-    float x, y, z;
-    __forceinline float *nearest(Patrol *s) { func_0004A210(s, &x); return &x; }
-    __forceinline float *ptr() { return &x; }
-};
-
 /* Starts a jump or a walk towards the player; false when the player is in reach already. */
 extern float D_001D27B0;
 static __declspec(noinline) bool func_0004A2A0(int actor, Patrol *s)
