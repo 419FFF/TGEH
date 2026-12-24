@@ -119,12 +119,14 @@ void func_0009A0D0(int);
 void func_000450D0(void);
 void func_00104770(void);
 
-#define WRAP3(x) ((x) < 0 ? 2 - (2 - (x)) % 3 : (x) % 3)
+static inline int WRAP3(int x)
+{
+    return x < 0 ? 2 - (2 - x) % 3 : x % 3;
+}
 
 #pragma optimize("y", on)
 void _func_000F63F0(void)
 {
-    __m128 dummy = _mm_setzero_ps();
     int mode;
     int sel;
     int k;
@@ -136,10 +138,10 @@ void _func_000F63F0(void)
     float t[3];
     float pos[3];
     float ang;
-    float mtx[16];
-    float m2[16];
-    float rot[16];
-    float quat[4];
+    __declspec(align(16)) float mtx[16];
+    __declspec(align(16)) float m2[16];
+    __declspec(align(16)) float quat[4];
+    __declspec(align(16)) float rot[16];
 
     sel = WRAP3(D_00324914);
     switch (D_003248E0) {
