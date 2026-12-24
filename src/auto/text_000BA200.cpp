@@ -55,6 +55,49 @@ void func_000BA200(int param_1)
   *(unsigned int*)((char*)&D_00314368+iVar2)=0;
 }
 
+struct Vec3BA3A0 {
+    float x, y, z;
+};
+
+__declspec(align(16)) struct MtxBA3A0 {
+    float m[4][4];
+};
+
+struct KartBA3A0 {
+    float turn;                 // 0x000
+    float throttle;             // 0x004
+    int boost;                  // 0x008
+    float heading;              // 0x00c
+    float speed;                // 0x010
+    char pad014[0x34];
+    float facing;               // 0x048
+    char pad04c[4];
+    Vec3BA3A0 vel;              // 0x050
+    float maxSpeed;             // 0x05c
+    float baseSpeed;            // 0x060
+    char pad064[0x54];
+    void *model;                // 0x0b8
+    char pad0bc[0x64];
+    MtxBA3A0 leftAxle;          // 0x120
+    MtxBA3A0 rightAxle;         // 0x160
+    char pad1a0[0x3d];
+    unsigned char slowed;       // 0x1dd
+    char pad1de;
+    unsigned char dragged;      // 0x1df
+    unsigned char braking;      // 0x1e0
+    char pad1e1[0xf];
+};
+
+struct RaceBA3A0 {
+    float dist[10];             // 0x000
+    KartBA3A0 karts[4];         // 0x028
+    char pad7e8[0x14];
+    int boosts;                 // 0x7fc
+    char pad800[0x1c];
+    int current;                // 0x81c
+    float boostTimer;           // 0x820
+};
+
 #pragma optimize("y", on)
 void func_000BA3A0(int index)
 {
@@ -69,7 +112,7 @@ void func_000BA3A0(int index)
     extern float D_001D37AC, D_001D3340, D_001E461C, D_001D2888, D_001D341C, D_001D9198, D_001D27B0;
     extern char D_001D91A0, D_001D7034;
     int func_00103210(char*);
-    void sound_play(int, int);
+    void func_00103990(int, int);
     void func_00091510(char*, int, void*, int, int);
     void func_0012F0F0(float*);
     void func_0012FCF0(float*, float);
@@ -77,7 +120,7 @@ void func_000BA3A0(int index)
     float func_00131230(float);
     float func_00131250(float);
     float func_0012E8C0(const float*, const float*);
-    float vec3_length(const float*);
+    float func_0012E940(const float*);
     __m128 alignment = _mm_setzero_ps();
     int offset = index * 0x1f0;
     float damp;
@@ -86,7 +129,7 @@ void func_000BA3A0(int index)
     if (*(int*)((char*)&D_00314368 + offset) && D_00314B34) {
         --D_00314B34;
         *(int*)&D_00314B58 = 0x40200000;
-        sound_play(func_00103210(&D_001D91A0), 0);
+        func_00103990(func_00103210(&D_001D91A0), 0);
         func_00091510(&D_001D7034, *(int*)(&D_00314418 + offset), &D_00314480 + offset, 1, 1);
         func_00091510(&D_001D7034, *(int*)(&D_00314418 + offset), &D_003144C0 + offset, 1, 1);
     }
@@ -109,7 +152,7 @@ void func_000BA3A0(int index)
     (&D_0031453F)[D_00314B54 * 0x1f0] = 0;
     func_0012F0F0(matrix);
     func_0012FCF0(matrix, (float)-(double)*(float*)(&D_0031436C + offset));
-    float* const velocity = (float*)((char*)&D_003143B0 + offset);
+    float* velocity = (float*)((char*)&D_003143B0 + offset);
     func_0012F5B0(localVelocity, velocity, matrix);
     localVelocity[0] = (float)((double)localVelocity[0] * damp);
     double forwardVelocity = (double)localVelocity[2] * damp;
@@ -153,7 +196,7 @@ void func_000BA3A0(int index)
     ((int*)normalized)[0] = ((int*)velocity)[0];
     ((int*)normalized)[2] = *(int*)((char*)&D_003143B8 + offset);
     normalized[1] = 0.0f;
-    double len = vec3_length(normalized);
+    double len = func_0012E940(normalized);
     if (len != D_001D27B8) {
         double inverse = D_001D27B0 / len;
         normalized[0] = (float)(normalized[0] * inverse);
@@ -174,9 +217,9 @@ void func_000BA7E0(int param_1)
   extern float D_001D27EC, D_001D35FC;
   extern int D_00314B48, D_00314B54;
   float func_0012E7B0(...);
-  int sound_find(...);
+  int func_001031C0(...);
   extern char D_001D91C4, D_001D91B8, D_001D7040, D_001D7054;
-  int sound_play(...);
+  int func_00103990(...);
   int func_00091F00(...);
   int func_00091510(...);
   char cVar1;
@@ -231,7 +274,7 @@ void func_000BA7E0(int param_1)
   (&D_0031453D)[param_1] = 0;
   (&D_00314540)[param_1] = 0;
   if ((&D_0031453C)[param_1] != 0 && cVar1 == 0) {
-    sound_play(sound_find(*(int *)(&D_00314414 + param_1), &D_001D91C4, 0));
+    func_00103990(func_001031C0(*(int *)(&D_00314414 + param_1), &D_001D91C4, 0));
     (&D_0031453D)[param_1] = 1;
     func_00091F00(local_150);
     func_00091F00(local_110);
@@ -239,7 +282,7 @@ void func_000BA7E0(int param_1)
     func_00091510(&D_001D7040, *(int *)(&D_00314418 + param_1), local_110, 0, 0);
   }
   if ((&D_0031453E)[param_1] != 0 && cVar2 == 0) {
-    sound_play(sound_find(*(int *)(&D_00314414 + param_1), &D_001D91B8, 0));
+    func_00103990(func_001031C0(*(int *)(&D_00314414 + param_1), &D_001D91B8, 0));
     (&D_00314540)[param_1] = 1;
     func_00091F00(local_150);
     func_00091F00(local_110);
@@ -274,13 +317,14 @@ void func_000BAC30(int param_1)
   extern volatile int D_00314B2C, D_00314B54;
   extern volatile unsigned char D_0031453F[];
   extern volatile int D_00314414[], D_00314BD4[];
-  extern volatile BA200_Ent D_003143B0[], D_00314B70[];
+  extern volatile float D_003143B0[], D_00314B70[];
   extern volatile float D_001D27B8;
   extern int D_001D91D4;
-  int func_000BAAF0(...), func_000BAB70(...), sound_find(...), sound_play(...);
+  int func_000BAAF0(...), func_000BAB70(...), func_001031C0(...), func_00103990(...);
   int idx, i;
   volatile int *p;
-  volatile BA200_Ent *e;
+  volatile float *f;
+  float v;
   if (*(volatile int *)(*(int *)(param_1 + 4) + 8) == D_00314B2C)
     D_0031453F[D_00314B54 * 0x1f0] = 1;
   func_000BAAF0(D_00314B54, *(volatile int *)(*(int *)(param_1 + 4) + 8) != D_00314B2C);
@@ -295,16 +339,16 @@ void func_000BAC30(int param_1)
   } while ((int)p < (int)D_00314BD4);
   if (idx != -1)
     func_000BAB70(D_00314B54, idx);
-  e = D_003143B0;
+  f = D_003143B0;
   do {
-    if (*(volatile int *)(*(int *)(param_1 + 4) + 8) == e->id && D_001D27B8 == e->f150) {
-      e->f150 = 1.0f;
-      e->x = e->x * 0.9f;
-      e->z = e->z * 0.9f;
-      sound_play(sound_find(D_00314414[D_00314B54 * 0x7c], &D_001D91D4), 0);
+    if (*(volatile int *)(*(int *)(param_1 + 4) + 8) == *(volatile int *)(f + 0x19) && D_001D27B8 == f[0x54]) {
+      f[0x54] = 1.0f;
+      f[0] = f[0] * 0.9f;
+      f[2] = f[2] * 0.9f;
+      func_00103990(func_001031C0(D_00314414[D_00314B54 * 0x7c], &D_001D91D4), 0);
     }
-    e++;
-  } while ((int)e < (int)D_00314B70);
+    f += 0x7c;
+  } while ((int)f < (int)D_00314B70);
 }
 
 #pragma optimize("y", on)
@@ -316,11 +360,11 @@ void func_000BAD30(int index)
     extern volatile int D_00314520, D_00314524, D_00314528, D_0031452C, D_00314530, D_00314534, D_00314538;
     extern int D_00314378;
     void func_000BAC30(int);
-    void vec3_scale(float *, const float *, float);
+    void func_0012ED20(float *, const float *, float);
     void func_000475E0(void *, void *, void *, float, void *);
     void func_0006D7A0(int, void *, void *);
-    void vec3_sub(void *, const void *, const void *);
-    void vec3_add(void *, const void *, const void *);
+    void func_0012E6D0(void *, const void *, const void *);
+    void func_0012E5F0(void *, const void *, const void *);
     unsigned char func_00069E60(const void *, const void *, void *, void *, int);
     void func_0012EE00(void *, const void *, const void *);
     float func_0012EA60(void *);
@@ -371,14 +415,14 @@ void func_000BAD30(int index)
     query.kind = 0x39;
     query.callback = func_000BAC30;
     query.scale = 1.3962636f;
-    vec3_scale((float *)query.matrix, (float *)((char *)&D_003143B0 + offset), D_001E461C);
+    func_0012ED20((float *)query.matrix, (float *)((char *)&D_003143B0 + offset), D_001E461C);
     Vector *direction = (Vector *)(&D_00314398 + offset);
     func_000475E0(matrix, &origin, position, -angle, direction);
     translated = end;
     func_0006D7A0(*(int *)(&D_00314414 + offset), matrix, &query);
-    vec3_sub(&delta, &end, &translated);
+    func_0012E6D0(&delta, &end, &translated);
     delta.y = 0.0f;
-    vec3_add(position, &initial, &delta);
+    func_0012E5F0(position, &initial, &delta);
     float up = position->y;
     int x = ((int *)position)[0];
     int z = ((int *)position)[2];
@@ -391,8 +435,8 @@ void func_000BAD30(int index)
     ((int *)&below)[2] = z;
     if (func_00069E60(&above, &below, &options, &hit, 0) != 0) {
         *(int *)((char *)&D_00314378 + offset) = *(int *)(workspace + 0x104);
-        vec3_sub(&first, workspace + 0xd0, workspace + 0xc0);
-        vec3_sub(&second, workspace + 0xe0, workspace + 0xc0);
+        func_0012E6D0(&first, workspace + 0xd0, workspace + 0xc0);
+        func_0012E6D0(&second, workspace + 0xe0, workspace + 0xc0);
         func_0012EE00(&cross, &first, &second);
         func_0012EA60(&cross);
         func_00047E40(&cross, direction, 0.01f);
