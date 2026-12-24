@@ -12,6 +12,13 @@ static __forceinline void cross_00131060(float *out, const float *a, const float
   out[1] = a[2] * b[0] - a[0] * b[2];
   out[2] = a[0] * b[1] - a[1] * b[0];
 }
+static __forceinline void crossP_00131060(float *out, const float *a, const float *b)
+{
+    float ay = a[1], az = a[2];
+    out[0] = b[1] * az - b[2] * ay;
+    out[1] = b[2] * a[0] - b[0] * az;
+    out[2] = b[0] * ay - b[1] * a[0];
+}
 static __forceinline float dot_00131060(const float *a, const float *b)
 {
   return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -74,12 +81,10 @@ extern float func_00131210(float);
 extern float func_00131260(float);
 void func_00131060(float *p1, float *p2, float *out)
 {
-    int func_00130DD0(float *, float *, float *, float);
-    float a[3];
-    float b[3];
-    float c[3];
-    float d[3];
-    float dot, ang;
+    float func_0012EA60(float *); float func_00131210(float); float func_00131260(float); int func_00130DD0(float *, float *, float *, float);
+    float d[3], c[3];
+    float b[3], a[3];
+    float ang, dot;
     ((int *)b)[0] = ((int *)p2)[0]; ((int *)b)[1] = ((int *)p2)[1]; ((int *)b)[2] = ((int *)p2)[2];
     ((int *)a)[0] = ((int *)p1)[0]; ((int *)a)[1] = ((int *)p1)[1]; ((int *)a)[2] = ((int *)p1)[2];
     func_0012EA60(b);
