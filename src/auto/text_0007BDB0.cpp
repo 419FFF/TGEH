@@ -139,7 +139,6 @@ void func_0007BE40(void)
     func_0012FCF0(mB, t * 12.5663605f);
     func_0012FCF0(mC, (1.0f - t) * 12.5663605f);
     float t2 = t;
-    float scale = c + c + 1.0f;
     int flag = 0;
     for (int j = 0; j < 96; j += 12) {
       struct V3_7BE40 v0, v1, v2, v3;
@@ -154,15 +153,15 @@ void func_0007BE40(void)
         func_0012F5B0(&v2, D_002FA734 + j + 3, mC);
         func_0012F5B0(&v3, D_002FA734 + j + 6, mC);
       }
-      v0.x *= scale;
-      v0.z *= scale;
       flag ^= 1;
-      v1.x *= scale;
-      v1.z *= scale;
-      v2.x *= scale;
-      v2.z *= scale;
-      v3.x *= scale;
-      v3.z *= scale;
+      v0.x *= c + c + 1.0f;
+      v0.z *= c + c + 1.0f;
+      v1.x *= c + c + 1.0f;
+      v1.z *= c + c + 1.0f;
+      v2.x *= c + c + 1.0f;
+      v2.z *= c + c + 1.0f;
+      v3.x *= c + c + 1.0f;
+      v3.z *= c + c + 1.0f;
       func_0012E590(&v0, &mA[12]);
       func_0012E590(&v1, &mA[12]);
       func_0012E590(&v2, &mA[12]);
