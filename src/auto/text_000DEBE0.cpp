@@ -57,7 +57,6 @@ void func_000DEC50(int door, int b, int c, int d)
 
 void func_000DED00(undefined4 param_1)
 {
-  int func_000DEC50(...);
   switch(param_1) {
   case 0:
     func_000DEC50(0,0,3,9);
