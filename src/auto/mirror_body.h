@@ -52,7 +52,17 @@
         mode = 0;
         D_00324914 = 0;
         D_00324964 = 0;
-#if K & 4
+#if K & 4096
+        for (int i = 0; i < 3U; i++) {
+#elif K & 8192
+        i = 0;
+        D_00324914 = 0;
+        D_00324964 = 0;
+        for (; i < 3; i++) {
+#elif K & 16384
+        for (unsigned int i = 0; i < 3; i++) {
+            extern int D_0032492C_;
+#elif K & 4
         for (unsigned int i = 0; i < 3; i++) {
 #else
         for (i = 0; i < 3; i++) {
