@@ -21,6 +21,12 @@ struct SoundThread
   char unk98[0x80];
 };
 
+static __forceinline void clearName_0013AEC0(char *name, int *state, int zero)
+{
+  *name = (char) zero;
+  *state = zero;
+}
+
 void _func_0013AD40(char *p, char *arg)
 {
   void _func_0011C3E0(void *);
