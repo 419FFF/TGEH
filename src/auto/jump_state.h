@@ -27,7 +27,7 @@
 #if K & 1
 #define VECS
 #else
-#define VECS JumpVec end, start;
+#define VECS JumpVec start, end;
 #endif
 
     extern char D_002EEAA1, D_001E3A88, D_002EDC00;
