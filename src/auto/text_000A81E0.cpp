@@ -110,8 +110,8 @@ void _func_000A86D0(void)
   extern char D_001D7918, D_001D7AC8, D_001D7AB8, D_001D7AAC, D_001D7AA4, D_001D7318;
   extern int D_00312DA8, D_00312DAC, D_00308158, D_00312D8C;
   extern float D_001D27B8;
-  int func_0009C590(char *, ...);
-  int object_get_property(int, char *, int);
+  int func_0009C590(char *);
+  float *func_0009C7A0(int, char *, int);
   void func_0009D3E0(int);
   int func_00100540(char *);
   void func_000A7D80(void);
@@ -120,17 +120,14 @@ void _func_000A86D0(void)
   void func_000A81E0(void);
   void func_000A8340(void);
   void func_000A84D0(void);
-  int func_001100A0(int);
+  void func_001100A0(int, int *);
   void func_0011A600(int);
-  float *pfVar1;
-  int iVar3;
   int local_4;
 
   func_0009C590(&D_001D7918);
   D_00312DA8 = -1;
-  D_00312DAC = object_get_property(D_00308158, &D_001D7AC8, 0);
-  pfVar1 = (float *)object_get_property(D_00308158, &D_001D7AB8, 0);
-  if ((double)D_001D27B8 != (double)*pfVar1) {
+  D_00312DAC = (int)func_0009C7A0(D_00308158, &D_001D7AC8, 0);
+  if (D_001D27B8 != *func_0009C7A0(D_00308158, &D_001D7AB8, 0)) {
     func_0009D3E0(func_0009C590(&D_001D7AAC));
   }
   D_00312D8C = func_00100540(&D_001D7AA4);
@@ -140,8 +137,7 @@ void _func_000A86D0(void)
   func_000A81E0();
   func_000A8340();
   func_000A84D0();
-  iVar3 = func_0009C590(&D_001D7318, &local_4);
-  func_001100A0(*(int *)(iVar3 + 0x2c));
+  func_001100A0(*(int *)(func_0009C590(&D_001D7318) + 0x2c), &local_4);
   func_0011A600(local_4);
 }
 
@@ -277,144 +273,3 @@ void func_000A8A90(void)
   func_001031A0(D_00312DE0,0);
   return;
 }
-
-void func_000A8AC0(){
- extern int D_003080AC,D_00312E18,D_00312DE4,D_00312DE0,D_00308158,D_00313B60;
- extern unsigned char D_00313040;extern float D_00313044,D_001E461C,D_001D27F4,D_001D27B8,D_001D27B0,D_001D4508;extern unsigned int *D_00313048;
- extern char D_001D7B64;
- int func_00110330(...),sound_play(...),func_00048430(...),func_0012F120(...),func_0012ECA0(...),func_0012EE00(...),func_00110000(...),func_00110060(...),func_001105E0(...),func_00102E80(...),func_0009CB40(...),func_001100A0(...);
- float func_0012EA60(...);int func_001031A0(int,float);
- A8AC0Work work;
- __declspec(align(16)) float matrix[16];
- if(D_003080AC==2)return;
- switch(D_00313040){
- case 0:return;
- case 1:
-  D_00313044=D_001E461C+D_00313044;
-  if(D_00313044>D_001D27F4){
-   D_00313044=0;D_00313040=2;
-   func_00110330(*(int*)(D_00312E18+0x2c),1);sound_play(D_00312DE4,0);
-   work.basis.time=0;func_00048430(D_00313048,&work.basis.time,work.basis.position,work.basis.tangent,0,1);func_0012F120(matrix);
-   *(int*)&matrix[8]=*(int*)&work.basis.tangent[0];*(int*)&matrix[9]=*(int*)&work.basis.tangent[1];*(int*)&matrix[10]=*(int*)&work.basis.tangent[2];
-   func_0012ECA0(&matrix[8],0xbf800000);
-   *(int*)&work.basis.up[0]=0;*(int*)&work.basis.up[1]=0x3f800000;*(int*)&work.basis.up[2]=0;
-   func_0012EE00(work.basis.cross,work.basis.up,&matrix[8]);func_0012EA60(work.basis.cross);
-   func_0012EE00(&matrix[4],&matrix[8],work.basis.cross);func_0012EA60(&matrix[4]);
-   func_0012EE00(matrix,&matrix[4],&matrix[8]);func_0012EA60(matrix);
-   *(int*)&matrix[12]=*(int*)&work.basis.position[0];*(int*)&matrix[13]=*(int*)&work.basis.position[1];*(int*)&matrix[14]=*(int*)&work.basis.position[2];
-   func_001105E0(*(int*)(D_00312E18+0x2c),matrix,0);func_00110000(*(int*)(D_00312E18+0x2c));func_001031A0(D_00312DE0,1.0f);
-   goto moving;
-  }
-  func_001031A0(D_00312DE0,D_001D27B0-(D_001D27F4-D_00313044)*D_001D4508);break;
- case 2:
-moving:
-  if((float)*D_00313048<D_00313044){
-   func_00110330(*(int*)(D_00312E18+0x2c),0);D_00313040=3;D_00313044=D_001D27B8;goto ending;
-  }
-  func_00110060(*(int*)(D_00312E18+0x2c),matrix);
-  func_00048430(D_00313048,&D_00313044,&matrix[12],0,0x44960000,1);
-  func_001105E0(*(int*)(D_00312E18+0x2c),matrix,0);break;
- case 3:
-ending:
-  D_00313044+=D_001E461C;
-  if(D_00313044>D_001D27F4){
-   func_00102E80(D_00312DE0);*(short*)func_0009CB40(D_00308158,&D_001D7B64)=1;
-  }else func_001031A0(D_00312DE0,(D_001D27F4-D_00313044)*D_001D4508);
- }
- if(D_00313040>0){func_001100A0(D_00313B60,&work.pointer);func_001105E0(*(int*)(D_00312DE0+0x2c),work.pointer,0);func_001105E0(*(int*)(D_00312DE4+0x2c),work.pointer,0);}
-}
-
-void __cdecl _func_000A8E00(void)
-{
-    extern int _D_00312E0C;
-    extern int _D_00312E10;
-    extern int _D_00312E14;
-    extern int _D_00312E08;
-    extern int __cdecl _func_001160B0(int);
-    extern int __cdecl _func_00100730(int);
-    _func_001160B0(_D_00312E0C);
-    _func_001160B0(_D_00312E10);
-    _func_001160B0(_D_00312E14);
-    _func_00100730(_D_00312E08);
-}
-
-void _func_000A8E40(void)
-{
-  extern int D_00312E1C;
-  extern int D_00312E20[8][4][4];
-  extern int D_00312DE8[8];
-  extern float D_00313020[8], D_001E4680[8];
-  int func_00110060(...);
-  int func_0012F120(...);
-  int func_0012FE20(...);
-  int func_0012E650(...);
-  int func_0012F2E0(...);
-  int func_0012E590(...);
-  int func_001105E0(...);
-  unsigned int i;
-  int *src;
-  volatile float angle;
-  float sum;
-  __declspec(align(16)) int m[4][4];
-  char rot[64];
-
-  if (D_00312E1C == 0) {
-    for (i = 0; i < 8; i++) {
-      D_00313020[i] = 0.0f;
-      func_00110060(D_00312DE8[i], D_00312E20[i]);
-    }
-    D_00312E1C = 1;
-  }
-  for (i = 0; i < 8; i++) {
-    sum = D_001E4680[i] * 0.08f + D_00313020[i];
-    angle = sum;
-    D_00313020[i] = sum;
-    if (angle > 6.28318548f) {
-      D_00313020[i] = angle - 6.28318548f;
-    }
-    func_0012F120(rot);
-    func_0012FE20(rot, 0, *(int *)&D_00313020[i], 0);
-    src = D_00312E20[i][0];
-    m[0][0] = src[0];
-    m[0][1] = src[1];
-    m[0][2] = src[2];
-    m[0][3] = src[3];
-    m[1][0] = src[4];
-    m[1][1] = src[5];
-    m[1][2] = src[6];
-    m[1][3] = src[7];
-    m[2][0] = src[8];
-    m[2][1] = src[9];
-    m[2][2] = src[10];
-    m[2][3] = src[11];
-    m[3][0] = src[12];
-    m[3][1] = src[13];
-    m[3][2] = src[14];
-    m[3][3] = src[15];
-    func_0012E650(m[3], D_00312DE8[i]);
-    func_0012F2E0(m, rot);
-    func_0012E590(m[3], D_00312DE8[i]);
-    func_001105E0(D_00312DE8[i], m, 0);
-  }
-}
-
-void __cdecl _func_000A8FD0(unsigned int v)
-{
-    extern unsigned int _D_00312DDC;
-    extern float _D_001D29E0, _D_001D28C0;
-    extern int _D_00312E0C, _D_00312E10, _D_00312E14;
-    extern int __cdecl _func_00116610(int);
-    extern int __cdecl _func_00116130(int, float);
-    float f[3];
-    _D_00312DDC = v;
-    f[0] = (float)((v / 100) % 10) * _D_001D29E0 - _D_001D28C0;
-    f[1] = (float)((v / 10) % 10) * _D_001D29E0;
-    f[2] = (float)(v % 10) * _D_001D29E0;
-    _func_00116610(_D_00312E0C);
-    _func_00116610(_D_00312E10);
-    _func_00116610(_D_00312E14);
-    _func_00116130(_D_00312E0C, f[0] * 100.0f);
-    _func_00116130(_D_00312E10, f[1] * 100.0f);
-    _func_00116130(_D_00312E14, f[2] * 100.0f);
-}
-
