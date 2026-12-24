@@ -275,8 +275,8 @@ void func_0002A2C0(int obj)
     float *sf = (float *)s;
     int *p, *q;
     float v[3];
-    float mat[13];
-    __declspec(align(16)) float mat2[15];
+    float mat2[16];
+    __declspec(align(16)) float mat[16];
 
     p = (int *)object_get_property(obj, &D_001D2BD8, 0);
     if (p != 0) {
