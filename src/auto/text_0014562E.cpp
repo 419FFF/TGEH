@@ -450,10 +450,12 @@ void func_001463C7(uint *p){uint c0=p[0]>>31;uint c1=p[1]>>31;p[0]<<=1;p[1]=(p[1
 void _func_001463F5(unsigned *p){unsigned c2=p[2]<<31;unsigned c1=p[1]<<31;p[2]>>=1;p[1]=(p[1]>>1)|c2;p[0]=(p[0]>>1)|c1;}
 
 #pragma optimize("s", on)
+extern char D_0000FFF0[];
+extern char D_0000FFFF[];
 void func_00146422(char *manptr, unsigned int manlen, uint *ld12)
 {
     struct L12 { uint w[3]; } tmp;
-    unsigned short expn = 0x404e;
+    int expn = 0x404e;
     ld12[0] = 0;
     ld12[1] = 0;
     ld12[2] = 0;
@@ -472,13 +474,13 @@ void func_00146422(char *manptr, unsigned int manlen, uint *ld12)
         ld12[2] = ld12[1] >> 16;
         ld12[1] = (ld12[1] << 16) | (ld12[0] >> 16);
         ld12[0] <<= 16;
-        expn -= 16;
+        expn += (int)D_0000FFF0;
     }
     while ((ld12[2] & 0x8000) == 0) {
         func_001463C7(ld12);
-        expn--;
+        expn += (int)D_0000FFFF;
     }
-    *(unsigned short *)((char *)ld12 + 10) = expn;
+    *(unsigned short *)((char *)ld12 + 10) = (unsigned short)expn;
 }
 #pragma optimize("", on)
 extern void func_0014167E(unsigned short, unsigned short);
