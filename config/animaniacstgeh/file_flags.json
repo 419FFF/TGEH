@@ -583,11 +583,11 @@
     "-/arch:SSE"
   ],
   "src/auto/text_000DDB30.cpp": [
-    "/Ob1"
+    "/Ob1",
+    "-/arch:SSE"
   ],
   "src/auto/text_000DF450.cpp": [
-    "/Oy-",
-    "/Ob1"
+    "/Oy-"
   ],
   "src/auto/text_000E1330.cpp": [
     "/Oy-"
