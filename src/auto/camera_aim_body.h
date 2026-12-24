@@ -277,6 +277,10 @@
         direction[1] = D_002EF4B0[1];
         direction[2] = D_002EF4B0[2];
     } else {
+#if FRAME >= 20
+        float angles[2];
+
+#endif
         func_00063090(angles);
         func_0009F890(angles[0] + 320.0f, angles[1] + 240.0f, direction);
         func_0012ECA0(direction, 5000.0f);
