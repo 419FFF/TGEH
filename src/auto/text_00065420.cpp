@@ -121,7 +121,6 @@ float *_func_000655D0(unsigned int w, unsigned int h, float sx, float sy)
   int func_00116A90(...);
   extern float D_001D27B8;
   float *p;
-  int row;
   unsigned int y;
   if (w < 2) return 0;
   if (h < 2) return 0;
@@ -139,13 +138,13 @@ float *_func_000655D0(unsigned int w, unsigned int h, float sx, float sy)
   p[0x11] = 100.0f;
   float dx = sx / (float)(w - 1);
   float dy = sy / (float)(h - 1);
-  for (y = 0, row = 0; y < h; y++, row += w) {
+  for (y = 0; y < h; y++) {
     unsigned int x = 0;
     if ((int)w >= 4) {
       float hx = sx * 0.5f;
       float fy = (float)y * dy - sy * 0.5f;
       int j = 2;
-      int off = row * 0x58 + 0x58;
+      int off = y * w * 0x58 + 0x58;
       do {
         *(float *)(off - 0x50 + *(int *)(p + 0x14)) = (float)x * dx - hx;
         *(int *)(off - 0x4c + *(int *)(p + 0x14)) = 0;
@@ -167,7 +166,7 @@ float *_func_000655D0(unsigned int w, unsigned int h, float sx, float sy)
     if (x < w) {
       float hx = sx * 0.5f;
       float fy = (float)y * dy;
-      int off = (row + x) * 0x58;
+      int off = (y * w + x) * 0x58;
       do {
         *(float *)(off + 8 + *(int *)(p + 0x14)) = (float)x * dx - hx;
         *(int *)(off + 0xc + *(int *)(p + 0x14)) = 0;
