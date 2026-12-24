@@ -5,6 +5,9 @@
   "src/auto/text_00011190.cpp": [
     "/Ob1"
   ],
+  "src/auto/text_00011CB0.cpp": [
+    "/Ob1"
+  ],
   "src/auto/text_00012DC0.cpp": [
     "-/arch:SSE"
   ],
