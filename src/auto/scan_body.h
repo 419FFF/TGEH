@@ -495,6 +495,9 @@
         float *ext;
         unsigned int j;
         unsigned int k;
+#ifdef SCOPE3
+        SCOPE3
+#endif
         E0(tA) = f[18];
         E1(tA) = f[19];
         E2(tA) = f[20];
