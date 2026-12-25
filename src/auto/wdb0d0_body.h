@@ -108,10 +108,10 @@
         func_000696A0(s->pos, 5000.0f, buf, s->obj);
         if (s->vel[1] < 0.0f && func_00069E60(v1, v2, buf, hit, 0)) {
             ((V3 *)v3)->set(hit[18], hit[19] + 1.0f, hit[20]);
-            ((V3 *)pos)->set(*(V3 *)v3);
+            POS.set(*(V3 *)v3);
             s->pos[1] += *(float *)(s->node + 0x14);
             s->vel[1] *= -0.5f;
-            vec3_add_to(pos, s->vel);
+            vec3_add_to(s->pos, s->vel);
             if (!s->b4)
                 PLAY(D_001DB5A8);
             else
