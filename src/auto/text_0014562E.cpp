@@ -56,15 +56,11 @@ int func_0014573D(int mode)
                 } __finally { func_001414F4(i, D_0037C410[i]); }
             }
         }
-    } __finally { func_00145809(); }
+    } __finally { int func_001435DF(...); func_001435DF(1); }
     if (mode == 1) return count;
     return err;
 }
 
-void func_00145809(void) {
-    int func_001435DF(...);
-    func_001435DF(1);
-}
 
 void func_00145812(void) {
     int func_0014573D(...);
