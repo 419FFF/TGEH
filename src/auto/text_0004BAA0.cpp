@@ -94,11 +94,8 @@ void func_00048430(int, float *, void *, void *, float, int);
 void func_000484A0(int, float *, void *, void *, float, int);
 float func_0012EA60(void *);
 
-/* The path point the walker is heading for. */
-static __forceinline Vec3_4BAA0 *next_point(char *s)
-{
-    return &((Path_4BAA0 *)SI(4))->points[(int)(SC(0xa1) ? SF(0x90) : SF(0x90) + 0.99f)].pos;
-}
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 /* Moves the walker along its path; true when it reached the end, and then it stays where it was. */
 static __declspec(noinline) bool func_0004B990(char *s, float step)
@@ -163,7 +160,7 @@ void _func_0004BAA0(int o)
         SC(0xa0) = 0;
     }
     hit = (Hit_4BAA0 *)(o + 0x150);
-    if (*(char *)(o + 0x174)) {
+    if (hit->fired) {
         if (hit->kind == 4) {
             hit->fired = 0;
             STATE = 2;
@@ -191,17 +188,16 @@ void _func_0004BAA0(int o)
                 }
             }
         }
-        if (hit->fired)
-            goto regenerated;
     }
-    p = SP(0x2c);
-    if (*p > 0.0f && *p < SF(0x8c)) {
-        *p = D_001E461C * SF(0x8c) * 0.5f + *p;
+    if (!hit->fired) {
         p = SP(0x2c);
-        if (*p > SF(0x8c))
-            *p = SF(0x8c);
+        if (*p > 0.0f && *p < SF(0x8c)) {
+            *p = D_001E461C * SF(0x8c) * 0.5f + *p;
+            p = SP(0x2c);
+            if (*p > SF(0x8c))
+                *p = SF(0x8c);
+        }
     }
-regenerated:
 
     turned = 0;
     switch (STATE) {
@@ -221,7 +217,10 @@ regenerated:
             if ((flags & 8) && func_0004F1D0(o)) {
                 Vec3_4BAA0 step;
                 float reach;
-                vec3_sub(&step, &((Path_4BAA0 *)SI(4))->points[(int)(SC(0xa1) ? SF(0x90) : SF(0x90) + 0.99f)], s + 0x58);
+                if (SC(0xa1))
+                    vec3_sub(&step, &((Path_4BAA0 *)SI(4))->points[(int)SF(0x90)], s + 0x58);
+                else
+                    vec3_sub(&step, &((Path_4BAA0 *)SI(4))->points[(int)(SF(0x90) + 0.99f)], s + 0x58);
                 reach = *SP(0x24) * 1.25f + 50.0f;
                 if (func_0012E9D0(&step) >= reach * reach) {
                     STATE = 0xb;
@@ -262,12 +261,17 @@ regenerated:
         STATE = 3;
         break;
     case 3:
-        if (func_000A1F50(SI(0x3c)) == 0)
-            STATE = 5;
+        if (func_000A1F50(SI(0x3c)) != 0)
+            break;
+        STATE = 5;
         break;
     case 0:
         func_000A1D10(SI(0x38), 1, 0, LAST_FRAME, 24.0f, 0.1f);
         STATE = 1;
+        break;
+    case 1:
+        if (func_000A1F50(SI(0x38)) == 0)
+            STATE = 5;
         break;
     case 0xf: {
         Vec3_4BAA0 toPlayer;
@@ -298,7 +302,6 @@ regenerated:
             STATE = 0x12;
         break;
     }
-    case 1:
     case 0x11:
         if (func_000A1F50(SI(0x38)) == 0)
             STATE = 5;
@@ -374,7 +377,10 @@ regenerated:
             if ((flags & 8) && func_0004F1D0(o)) {
                 Vec3_4BAA0 step;
                 float reach;
-                vec3_sub(&step, &((Path_4BAA0 *)SI(4))->points[(int)(SC(0xa1) ? SF(0x90) : SF(0x90) + 0.99f)], s + 0x58);
+                if (SC(0xa1))
+                    vec3_sub(&step, &((Path_4BAA0 *)SI(4))->points[(int)SF(0x90)], s + 0x58);
+                else
+                    vec3_sub(&step, &((Path_4BAA0 *)SI(4))->points[(int)(SF(0x90) + 0.99f)], s + 0x58);
                 reach = *SP(0x24) * 1.25f + 50.0f;
                 if (func_0012E9D0(&step) >= reach * reach) {
                     STATE = 0xb;
@@ -415,7 +421,9 @@ regenerated:
             if (SI(0x9c) == -1)
                 SI(0x9c) = func_00115100(*(int *)(*(int *)(SI(0x44) + 0x18) + 0x34), D_001D4F74);
             func_00115170(*(int *)(*(int *)(SI(0x44) + 0x18) + 0x34), SI(0x9c), mtx);
-            *(Vec3_4BAA0 *)(s + 0x64) = *(Vec3_4BAA0 *)&mtx[12];
+            SI(0x64) = *(int *)&mtx[12];
+            SI(0x68) = *(int *)&mtx[13];
+            SI(0x6c) = *(int *)&mtx[14];
         } else {
             func_00110060(*(int *)(o + 0x2c), attack);
             func_000124E0(o, attack, *SP(0x1c), 15.0f);
@@ -432,8 +440,11 @@ regenerated:
             __declspec(align(16)) float mtx[16];
             Vec3_4BAA0 step;
             func_00115170(*(int *)(*(int *)(SI(0x44) + 0x18) + 0x34), SI(0x9c), mtx);
-            vec3_sub(&step, &mtx[12], s + 0x64);
-            *(Vec3_4BAA0 *)(s + 0x64) = *(Vec3_4BAA0 *)&mtx[12];
+            int *root = &SI(0x64);
+            vec3_sub(&step, &mtx[12], root);
+            root[0] = *(int *)&mtx[12];
+            root[1] = *(int *)&mtx[13];
+            root[2] = *(int *)&mtx[14];
             func_0004B990(s, vec3_length(&step) * 24.0f);
         }
         break;
@@ -523,7 +534,7 @@ regenerated:
         func_00110000(*(int *)(o + 0x2c));
 
     Hit_4BAA0 *taken = (Hit_4BAA0 *)(o + 0x150);
-    if (*(char *)(o + 0x174)) {
+    if (taken->fired) {
         float damage;
         taken->fired = 0;
         if (D_002EAF80) {
