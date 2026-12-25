@@ -22,84 +22,29 @@ static __forceinline void trail_vertex(TrailNode *n, float x, float y, float z, 
   _func_00137A90(u, v);
 }
 
+struct TrailDir {
+  float x, y, z;
+  TrailDir() {}
+  __forceinline TrailDir(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
+};
+
+static __forceinline TrailDir trail_sub(const TrailVec &a, const TrailVec &b)
+{
+  return TrailDir(a.x - b.x, a.y - b.y, a.z - b.z);
+}
+
+static __forceinline void trail_set(TrailDir &v, float x, float y, float z)
+{
+  v.x = x;
+  v.y = y;
+  v.z = z;
+}
+
 #define TRAIL_DRAW(p, v) _func_0008C970(inv, self->threshold, self->mode, v, p)
 static __declspec(noinline) void _func_0008C970(float rate, float threshold, char mode, TrailVec *side, TrailHead *head)
 {
-  TrailNode *n = head->node;
-  float t = 0.0f;
-  float sx = ((_D_001D27B0 - _D_00329234) * n->pos.x) + (_D_00329234 * head->pos.x);
-  float sy = (_D_00329234 * head->pos.y) + ((_D_001D27B0 - _D_00329234) * n->pos.y);
-  float *new_var;
-  float sz = (_D_00329234 * head->pos.z) + ((_D_001D27B0 - _D_00329234) * n->pos.z);
-  float *s = (float *) side;
-  if (threshold > _D_001D27B8)
-  {
-    float d[3];
-    volatile float dz = head->pos.z - n->pos.z;
-    float dy = head->pos.y - n->pos.y;
-    float dx = head->pos.x - n->pos.x;
-    d[0] = dx;
-    *((int *) (&d[2])) = *((volatile int *) (&dz));
-    n = n->next;
-    d[1] = dy;
-    if (!(((_D_001D27B8 == d[0]) && (_D_001D27B8 == dy)) && (_D_001D27B8 == dz)))
-    {
-      _func_0012EA60(d);
-    }
-    t = 0.265625f;
-    float x = (d[0] * threshold) + sx;
-    float y = (d[1] * threshold) + sy;
-    threshold = (d[2] * threshold) + sz;
-    rate *= 0.734375f;
-    trail_vertex(n, x - s[0], y - s[1], threshold - s[2], 0.0f, 0.0f);
-    trail_vertex(n, x - s[0], y - s[1], threshold - s[2], 0.0f, 0.0f);
-    trail_vertex(n, x - s[0], y - s[1], threshold - s[2], 0.0f, 0.0f);
-    trail_vertex(n, s[0] + x, s[1] + y, s[2] + threshold, 1.0f, 0.0f);
-    trail_vertex(n, sx - s[0], sy - s[1], sz - s[2], 0.0f, 0.265625f);
-    trail_vertex(n, s[0] + sx, s[1] + sy, s[2] + sz, 1.0f, 0.265625f);
-  }
-  else
-  {
-    trail_vertex(n, sx - s[0], sy - s[1], sz - s[2], 0.0f, 0.0f);
-    trail_vertex(n, sx - s[0], sy - s[1], sz - s[2], 1.0f, 0.0f);
-    trail_vertex(n, sx - s[0], sy - s[1], sz - s[2], 0.0f, 0);
-    trail_vertex(n, s[0] + sx, s[1] + sy, s[2] + sz, 1.0f, 0.0f);
-  }
-  t += rate;
-  if (mode)
-  {
- do { } while (0);
-    do
-    {
-      trail_vertex(n, n->pos.x - (s[0] * n->width), n->pos.y - (s[1] * n->width), n->pos.z - (s[2] * n->width), 0.0f, t);
-      trail_vertex(n, (s[0] * n->width) + n->pos.x, (s[1] * n->width) + n->pos.y, (s[2] * n->width) + n->pos.z, 1.0f, t);
-      t += rate;
-      if (!n->next)
-      {
-        trail_vertex(n, (s[0] * n->width) + n->pos.x, (s[1] * n->width) + n->pos.y, (s[2] * n->width) + n->pos.z, 1.0f, t);
-        trail_vertex(n, (s[0] * n->width) + n->pos.x, (s[1] * n->width) + n->pos.y, (s[2] * n->width) + n->pos.z, 1.0f, t);
-      }
-      n = n->next;
-    }
-    while (n);
-  }
-  else
-  {
-    do
-    {
-      trail_vertex(n, n->pos.x - s[0], n->pos.y - s[1], n->pos.z - s[2], 0.0f, t);
-      trail_vertex(n, n->pos.x + s[0], n->pos.y + s[1], n->pos.z + s[2], 1.0f, t);
-      t += rate;
-      if (!n->next)
-      {
-        new_var = s;
-        trail_vertex(n, n->pos.x + s[0], n->pos.y + s[1], n->pos.z + new_var[2], 1.0f, t);
-        trail_vertex(n, n->pos.x + new_var[0], n->pos.y + new_var[1], n->pos.z + new_var[2], 1.0f, t);
-      }
-      n = n->next;
-    }
-    while (n);
-  }
+#define K (4 | 8 | 64)
+#include "trail_body.h"
 }
 static __declspec(noinline) void _func_0008D130(int unaff_EBX)
 {
