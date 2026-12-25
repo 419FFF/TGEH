@@ -87,7 +87,6 @@ void func_000C9AE0(void)
   float *func_0009C7A0(int, char *, int);
   int func_0009D280(...);
   int func_000B6600(...);
-#define g D_00316940
   __declspec(align(16)) Mat16 rot;
   __declspec(align(16)) Mat16 m;
   float a;
