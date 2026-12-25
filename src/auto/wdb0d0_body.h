@@ -2,12 +2,6 @@
 #define HOME_X (*(float *)&D_0031E518)
 #define HOME_Y (*(float *)&D_0031E51C)
 #define HOME_Z (*(float *)&D_0031E520)
-    struct V3 {
-        float x, y, z;
-        void set(const V3 &o) { x = o.x; y = o.y; z = o.z; }
-        void set(float a, float b, float c) { x = a; y = b; z = c; }
-    };
-    struct V4 { float x, y, z, w; };
 #define POS (*(V3 *)s->pos)
 #define VEL (*(V3 *)s->vel)
 #define GO_HOME() POS.set(*(V3 *)&D_0031E518)
