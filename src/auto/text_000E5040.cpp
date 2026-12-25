@@ -6,13 +6,9 @@ struct EntE5 { int state; int obj; int arg; float f; Vec3E5 v; float timer; floa
 struct OwnerE5 { char unk0[0xb80]; float unkB80; char unkB84[0x20]; int unkBA4; char unkBA8[0x1ec]; EntE5 items[3]; char unkE0C[0xc]; float timer; };
 static __inline void scaleMatrixE5(MtxE5 *m, float s)
 {
-    Vec3E5 v;
-    v.x = s;
-    v.y = s;
-    v.z = s;
-    m->m[0] = v.x;
-    m->m[5] = v.y;
-    m->m[10] = v.z;
+    m->m[0] = s;
+    m->m[5] = s;
+    m->m[10] = s;
     m->m[1] = 0.0f;
     m->m[2] = 0.0f;
     m->m[4] = 0.0f;
