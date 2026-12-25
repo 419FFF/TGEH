@@ -90,6 +90,7 @@ void func_00014D90(int p) { int *x=*(int**)(p+0x110); if(*x==1)*x=0; }
 #pragma optimize("y", on)
 void func_00014DB0(int p) { int *x=*(int**)(p+0x110); int v=*(int*)((char*)x+0x50); int t=(v!=0)?4:2; *x=t;}
 
+#pragma optimize("t", on)
 void func_00014DD0(char *obj)
 {
   extern char *D_00307DF8;
