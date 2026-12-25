@@ -280,6 +280,8 @@ void func_000D19D0(void)
 #pragma optimize("", on)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+extern "C" void _WriteBarrier(void);
+#pragma intrinsic(_WriteBarrier)
 void func_000D1AF0(void)
 {
   struct Pair {
@@ -325,6 +327,7 @@ void func_000D1AF0(void)
     do {
       if (func_000CC4F0(p[-3]) && i != D_0031A944[0] && !*(char *)(p - 2)) {
         D_0031A9F5 = 1;
+        _ReadWriteBarrier();
         func_00110330(*p, 0);
       } else
         func_00110330(*p, 1);
@@ -359,6 +362,7 @@ void func_000D1AF0(void)
           a = (struct Pair *)&D_00318E40 + D_0031A944[0];
           b = (struct Pair *)&D_00318E40 + D_0031A948;
           D_0031A94C = 0.25f;
+          _ReadWriteBarrier();
           if (a->type == b->type) {
             func_00103990(func_001031C0(D_00318D14, &D_001DAB78), 0);
             a->flag = 1;
@@ -376,6 +380,7 @@ void func_000D1AF0(void)
           } else {
             func_00103990(func_001031C0(D_00318D14, &D_001DAB68), 0);
             ((struct Pair *)&D_00318E40)[D_0031A944[0]].state = 2;
+            _ReadWriteBarrier();
             ((struct Pair *)&D_00318E40)[D_0031A948].state = 2;
           }
         }
@@ -385,6 +390,7 @@ void func_000D1AF0(void)
           D_0031A94C -= D_001E461C;
           if (D_0031A94C <= D_001D27B8) {
             ((struct Pair *)&D_00318E40)[D_0031A944[0]].state = 3;
+            _ReadWriteBarrier();
             ((struct Pair *)&D_00318E40)[D_0031A948].state = 3;
           }
         }
