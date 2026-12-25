@@ -457,6 +457,8 @@
     } else {
         grab = *(volatile int *)&query.grab;
     }
+#elif defined(GRAB_BRANCH)
+    GRAB_BRANCH
 #else
     if (self->rope) {
         if (self->jump.state != 8) {
