@@ -15,6 +15,11 @@ extern "C" char *strcat(char *, const char *);
 struct Clip { char unk0[0x310]; char *name; int unk314; char unk318[4]; unsigned char unk31c; };
 struct Channel { Clip *clip; int unk4; int state; unsigned char unkC; char unkD[7]; int buffers[5]; char unk28[4]; char *name; int unk30; };
 
+static __forceinline bool FloatEq_00068100(float a, float b)
+{
+  return a == b;
+}
+
 void func_00068100(int param_1)
 {
   unsigned char func_000680B0(int);
@@ -23,8 +28,9 @@ void func_00068100(int param_1)
   void func_00067E60(int, int);
   void func_00067EF0(int, int);
   void func_00068050(int, int);
-  void func_001393E0(int, int);
+  void func_001393E0(int, unsigned char);
   extern unsigned char D_002F7EF8, D_002F7EF9;
+  extern const float D_001D27B8;
   struct Obj { int unk0; float t; int state; int unkC[2]; int h14; int h18; int unk1C[6]; unsigned char f34, f35; int m38; int m3c; };
   Obj *s = (Obj *)param_1;
 
@@ -34,8 +40,11 @@ void func_00068100(int param_1)
       s->t = 0.0f;
       func_00067F50(param_1, 0);
       if (D_002F7EF8) func_00067F50(param_1, 1);
-      s->f34 = 0;
-      if (D_002F7EF8) s->f35 = 0;
+      {
+        int two = D_002F7EF8;
+        s->f34 = 0;
+        if (two) s->f35 = 0;
+      }
       s->state = 2;
       break;
     case 2:
@@ -66,7 +75,7 @@ void func_00068100(int param_1)
       if (s->t <= 0.0f) s->t = 0.0f;
       func_00067E60(param_1, 0);
       if (D_002F7EF8) func_00067E60(param_1, 1);
-      if (s->t == 0.0f) {
+      if (D_001D27B8 == s->t) {
         func_00067EF0(param_1, 0);
         if (D_002F7EF8) func_00067EF0(param_1, 1);
         s->state = 0;
