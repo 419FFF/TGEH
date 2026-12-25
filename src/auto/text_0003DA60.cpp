@@ -72,6 +72,23 @@ struct MoveQuery {
   char pad150[0x160 - 0x150];
 };
 
+/* text_0002DF20.cpp's function: its body has to be visible here (the caller keeps a value in st across it). */
+static __declspec(noinline) void set_box(char *volatile p, Vec3f *volatile a, Vec3f *volatile b, float length, volatile int loop)
+{
+    /* volatile: all five arguments stay on the stack, as the original passes them. */
+    ((float *)p)[0x1e4 / 4] = length;
+    ((float *)p)[0x1e0 / 4] = 0;
+    ((float *)p)[0x134 / 4] = a->x;
+    ((float *)p)[0x138 / 4] = a->y;
+    ((float *)p)[0x13c / 4] = a->z;
+    ((float *)p)[0x140 / 4] = b->x;
+    ((float *)p)[0x144 / 4] = b->y;
+    ((float *)p)[0x148 / 4] = b->z;
+    ((char *)p)[0x1ae] = loop;
+    if (loop)
+        ((char *)p)[0x1ad] = 1;
+}
+
 void _func_0003DA60(char *a, char *b)
 {
     extern float _D_001E461C; extern unsigned char _D_002EDCD0, _D_00307CF8, _D_002EDC00;
@@ -104,7 +121,7 @@ void _func_0003DA60(char *a, char *b)
         *(int*)b = 2;
         return;
     }
-    if (_D_00307D08->buttons[_D_00313B34].value != 0.0f) {
+    if (*(float*)((char*)_D_00307D08->buttons + _D_00313B34 * 24) != 0.0f) {
         float c, s;
         _func_00131270(-(*(float*)((char*)_D_00307D08->buttons + _D_00313B34 * 24) * *(float*)(b + 0x1f0) * _D_001E461C), &s, &c);
         float nx = c * *(float*)(b + 0x368) - s * *(float*)(b + 0x36c);
@@ -250,9 +267,10 @@ void _func_0003DA60(char *a, char *b)
         if (d > m2.m[14]) d = m2.m[14];
         d -= *(float*)(a + 0xf0);
         double z = _func_00131210(d) + 5.0f;
-        d = _D_002EE850 * 0.4f + 5.0f;
-        if (z < d) z = d;
+        float least = _D_002EE850 * 0.4f + 5.0f;
+        z = z < least ? least : z;
         r[2] = z;
+
         r[0] = _D_002EE848 * 0.4f + 5.0f;
         _func_0002E000(b, (Vec3f*)v, (Vec3f*)r, 0.1f, 0);
         *(char*)(b + 0x310) = 0;
