@@ -411,9 +411,17 @@
     best = 150.0f;
     bestA = 0;
     bestB = 0;
+#ifdef SPLIT_I
+    int i2;
+#define i i2
+#endif
     for (i = 0; i != edgeCount; i++) {
+#ifdef VALS
+        VALS
+#else
         int valA = arrA[edgeTri[i]];
         int valB = arrB[edgeTri[i]];
+#endif
         Point6B690Flat q1, q2, p1, out;
         float dot, dist, t;
 #ifdef LOOPVARS
