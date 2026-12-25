@@ -64,7 +64,15 @@
 #elif V == 8
             ((V3 *)v3)->set(((V3 *)&D_0031E518)->x, lim + 1.0f, ((V3 *)&D_0031E518)->z);
 #endif
-#if V == 12
+#if V >= 15
+            v3[2] = HOME_Z;
+            v3[1] = lim + 1.0f;
+            v3[0] = HOME_X;
+            V3 &pos = POS;
+            pos.y = v3[1];
+            pos.z = v3[2];
+            pos.x = v3[0];
+#elif V == 12
             v3[2] = HOME_Z;
             v3[1] = lim + 1.0f;
             v3[0] = HOME_X;
