@@ -62,7 +62,7 @@ bool func_0011DF40(int param_1)
   return *(int *)(param_1 + 0x4c) != 0;
 }
 
-bool func_0011DF50(char* emitter, char* render, float* pose)
+bool func_0011DF50(void* instance, void* model, float* pose)
 {
     extern int D_00329330;
     extern char D_003281E8;
@@ -76,6 +76,8 @@ bool func_0011DF50(char* emitter, char* render, float* pose)
     typedef void (*UpdateCallback)(char*, char*, float*);
     struct Vec { float x, y, z; };
 
+    char* emitter = (char*)instance;
+    char* render = (char*)model;
     float remaining = 0.0f;
     if (D_00329330 != 0) return true;
     if (*(float*)(emitter + 0x168) < 0.0f) {
@@ -92,7 +94,7 @@ bool func_0011DF50(char* emitter, char* render, float* pose)
     }
     float delta = D_0032923C - *(float*)(emitter + 0x168);
     *(float*)(emitter + 0x168) = D_0032923C;
-    if (delta > 0.04f) delta = 0.04f;
+    if (delta > 0.04f) *(int*)&delta = 0x3d23d70a;
     if (!D_003281E8) {
         func_0011D450(*(void**)(emitter + 0x160), *(unsigned*)(emitter + 0x15c), delta, (float*)(emitter + 0x54), render);
         switch (*(int*)(emitter + 0x4c)) {
@@ -116,7 +118,8 @@ bool func_0011DF50(char* emitter, char* render, float* pose)
     for (unsigned i = 0; i < *(unsigned*)(emitter + 0x15c); i++) {
         float* particle = (float*)(*(char**)(emitter + 0x160) + i * 0x58);
         if (!D_003281E8 && remaining > 0.0f && particle[8] == 0.0f) {
-            Vec to, from;
+            Vec points[2];
+            Vec &to = points[0], &from = points[1];
             func_0011D310(particle, *(int*)(*(char**)(emitter + 0x50) + 0x2c), (float*)(emitter + 0x54));
             vec3_rotate(particle + 12, pose);
             vec3_rotate(particle, pose);
@@ -124,7 +127,7 @@ bool func_0011DF50(char* emitter, char* render, float* pose)
             vec3_scale(&from.x, (float*)(emitter + 0x16c), blend);
             vec3_scale(&to.x, pose + 12, 1.0f - blend);
             particle[0] += to.x + from.x;
-            particle[1] += to.y + from.y;
+            particle[1] = particle[1] + (from.y + to.y);
             particle[2] += to.z + from.z;
             func_0011D450(particle, 1, remaining, (float*)(emitter + 0x54), render);
             remaining -= *(float*)(emitter + 0x14c);
@@ -150,10 +153,11 @@ bool func_0011DF50(char* emitter, char* render, float* pose)
                 ((int*)dest)[11] = ((int*)particle)[21];
             }
         } else if (particle[8] != 0.0f) {
-            ((unsigned char*)particle)[12] = func_00131460(particle[17] * 255.0f);
-            ((unsigned char*)particle)[13] = func_00131460(particle[16] * 255.0f);
-            ((unsigned char*)particle)[14] = func_00131460(particle[15] * 255.0f);
-            ((unsigned char*)particle)[15] = func_00131460(particle[18] * 255.0f);
+            unsigned char* color = (unsigned char*)(particle + 3);
+            color[0] = func_00131460(particle[17] * 255.0f);
+            color[1] = func_00131460(particle[16] * 255.0f);
+            color[2] = func_00131460(particle[15] * 255.0f);
+            color[3] = func_00131460(particle[18] * 255.0f);
             *(int*)(*(char**)(render + 0x14c) + *(int*)(render + 0x150) * i + 0x2c) = ((int*)particle)[21];
         }
     }
