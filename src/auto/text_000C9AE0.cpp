@@ -352,7 +352,6 @@ void func_000C9AE0(void)
     }
     break;
   }
-#undef g
 }
 
 #pragma optimize("y", on)
