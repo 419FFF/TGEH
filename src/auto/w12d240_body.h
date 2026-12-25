@@ -109,9 +109,8 @@
                 notes = (XmNote *)func_00116A90(used * 6, 1, 1);
                 count = 0;
                 for (k = 0; k < pattern->rows; k++) {
-                    XmNote *note = B8;
-                    if (note->effect || note->param || note->note || note->instrument || note->volume) {
-                        notes[count] = *note;
+                    if (B8.effect || B8.param || B8.note || B8.instrument || B8.volume) {
+                        notes[count] = B8;
                         count++;
                     }
                 }
