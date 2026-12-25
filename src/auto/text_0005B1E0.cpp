@@ -57,7 +57,7 @@ static __forceinline void draw_message_box(void)
   extern char D_001D53D4, D_001D53CC, D_001D53C8, D_001D53B4, D_001D53A4, D_001D5390;
   extern char D_001D5378, D_001D5364, D_001D5350, D_001D533C, D_001D5328, D_001D5310;
   extern char D_001D5308, D_001D52FC, D_001D52E8, D_001D52D4, D_001D52C8, D_001D5270;
-  int id;
+  unsigned int id;
   int saved;
   char *a;
   char *b;
