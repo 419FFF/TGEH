@@ -157,72 +157,59 @@ void func_00123570(int p)
 }
 #pragma optimize("", on)
 
-__declspec(noinline) static void _func_001235F0(int *s)
+static __declspec(noinline) void _func_001235F0(int *s)
 {
-  extern int _D_00331368;
-  extern int _D_00331510;
-  extern int _D_00331170;
-  extern int _D_003292E4;
-  extern int _D_00331118;
-  extern void __cdecl _func_001100A0(int, float **);
-  extern void __cdecl _func_00011CB0(int *, float *);
-  extern void __cdecl _func_001360A0(float *, int);
-  extern void __cdecl _func_000688D0(int);
-  extern void __cdecl _func_0011FD20(void);
-  extern void __cdecl _func_001383B0(void);
-  extern void __cdecl _func_00136480(int, int *);
-  extern void __cdecl _func_00136510(float, float, float, float);
-  extern void __cdecl _func_00133F30(int *);
-  extern void __cdecl _func_00123570(int);
-  extern void __cdecl _func_00136360(void);
-  float *m;
-  float loc[4];
-  unsigned long new_var;
-  int e;
-  char *g = (char *) s[0x15];
-  *((float *) (&s[0x14])) = (*((float *) (g + 0x34))) * 2.3f;
-  loc[0] = 0.0f;
-  loc[1] = 0.0f;
-  loc[2] = 0.0f;
-  loc[3] = 0.0f;
-  _func_001100A0(s[0], &m);
-  e = *((int *) (s[0] + 0xe4));
-  if (((e == 1) || (e == 5)) || (e == 6))
-  {
-    _D_00331510 = _D_00331368;
-    *((float *) (_D_00331510 + 0xe4)) = 2.0f / (*((float *) (&s[0x14])));
-    *((float *) (_D_00331510 + 0xe8)) = 2.0f / (*((float *) (&s[0x14])));
-    _func_00011CB0(&s[4], m);
-    *((float *) (&s[0x10])) = (*((float *) (&s[0x16]))) - (2 * (m[8] * (*((float *) (g + 0x34)))));
-    *((float *) (&s[0x11])) = (*((float *) (&s[0x17]))) - (2 * (m[9] * (*((float *) (g + 0x34)))));
-    *((float *) (&s[0x12])) = (*((float *) (&s[0x18]))) - (2 * (m[10] * (*((float *) (g + 0x34)))));
-  }
-  _D_00331170 = 0;
-  ((char *) s)[0x6c] = 0;
-  if (g[0x13] & 1)
-  {
-    ((char *) s)[0x6c] = 0;
-    ((char *) s)[0x6d] = 0;
-    return;
-  }
-  _func_001360A0(loc, s[3]);
-  _func_000688D0(0);
-  _func_0011FD20();
-  _func_001383B0();
-  _D_003292E4 = _D_00331510;
-  _func_00136480(_D_00331510, &s[4]);
-  _func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
-  _func_00133F30(&_D_00331118);
-  _func_00123570(s[1]);
-  _func_000688D0(1);
-  new_var = _D_00331170;
-  _func_00136360();
-  if (new_var == 0)
-  {
-    ((char *) s)[0x6c] = 1;
-    return;
-  }
-  ((char *) s)[0x6d] = 0;
+    extern int _D_00331368, _D_00331510, _D_00331170, _D_003292E4, _D_00331118;
+    extern void __cdecl _func_001100A0(int, float **);
+    extern void __cdecl _func_00011CB0(int *, float *);
+    extern void __cdecl _func_001360A0(float *, int);
+    extern void __cdecl _func_000688D0(int);
+    extern void __cdecl _func_0011FD20(void);
+    extern void __cdecl _func_001383B0(void);
+    extern void __cdecl _func_00136480(int, int *);
+    extern void __cdecl _func_00136510(float, float, float, float);
+    extern void __cdecl _func_00133F30(int *);
+    extern void __cdecl _func_00123570(int);
+    extern void __cdecl _func_00136360(void);
+    float *m;
+    float loc[4];
+    int e;
+    char *g = (char *)s[0x15];
+    *(float *)&s[0x14] = *(float *)(g + 0x34) * 2.3f;
+    loc[0] = 0.0f; loc[1] = 0.0f; loc[2] = 0.0f; loc[3] = 0.0f;
+    _func_001100A0(s[0], &m);
+    e = *(int *)(s[0] + 0xe4);
+    if (e == 1 || e == 5 || e == 6) {
+        float *p;
+        _D_00331510 = _D_00331368;
+        *(float *)(_D_00331510 + 0xe4) = 2.0f / *(float *)&s[0x14];
+        *(float *)(_D_00331510 + 0xe8) = 2.0f / *(float *)&s[0x14];
+        p = m;
+        _func_00011CB0(&s[4], p);
+        *(float *)&s[0x10] = *(float *)&s[0x16] - 2 * (p[8] * *(float *)(g + 0x34));
+        *(float *)&s[0x11] = *(float *)&s[0x17] - 2 * (p[9] * *(float *)(g + 0x34));
+        *(float *)&s[0x12] = *(float *)&s[0x18] - 2 * (p[10] * *(float *)(g + 0x34));
+    }
+    _D_00331170 = 0;
+    ((char *)s)[0x6c] = 0;
+    if (g[0x13] & 1) {
+        ((char *)s)[0x6c] = 0;
+        ((char *)s)[0x6d] = 0;
+        return;
+    }
+    _func_001360A0(loc, s[3]);
+    _func_000688D0(0);
+    _func_0011FD20();
+    _func_001383B0();
+    _D_003292E4 = _D_00331510;
+    _func_00136480(_D_00331510, &s[4]);
+    _func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+    _func_00133F30(&_D_00331118);
+    _func_00123570(s[1]);
+    _func_000688D0(1);
+    _func_00136360();
+    if (_D_00331170 == 0) { ((char *)s)[0x6c] = 1; return; }
+    ((char *)s)[0x6d] = 0;
 }
 
 /* STAND-IN, not in the game: a static _func_001235F0 is only emitted, with the original's argument in esi, when a
