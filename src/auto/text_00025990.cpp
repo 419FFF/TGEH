@@ -9,6 +9,87 @@ struct S_00026510 {
 
 void _func_00025990(int a){extern int D_00307D10;int _func_000487A0(...);int _func_000A1C00(...);int _func_00116FB0(...);int*s=*(int**)(a+0x110);_func_000487A0(D_00307D10,s[0x6c/4]);_func_000A1C00(s[0x25c/4]);_func_00116FB0((int)s);}
 
+struct Vec25C00 { float x, y, z; };
+
+struct __declspec(align(16)) Mtx25C00 {
+    float m[12];
+    float pos[4];
+};
+
+struct Msg25C00 {
+    char unk0[0x10];
+    void *sender;
+    char unk14[8];
+    int unk1C;
+    char unk20[4];
+    char pending;
+    char unk25[3];
+    int type;
+};
+
+struct Obj25C00 {
+    char unk0[0x10];
+    unsigned short flags;
+    char unk12[0xe];
+    int unk20;
+    char unk24[8];
+    int frame;
+    char unk30[0x34];
+    char anim[0x34];
+    int unk98;
+    char unk9C[0x4c];
+    Vec25C00 pos;
+    char unkF4[0x1c];
+    int state;
+    char unk114[0x3c];
+    Msg25C00 msg;
+};
+
+struct Path25C00 {
+    char unk0[0x600];
+    int unk600;
+    char unk604[4];
+    int unk608;
+    char unk60C[4];
+    int unk610;
+};
+
+struct State25C00 {
+    int mode;
+    char unk4[0x50];
+    Vec25C00 *unk54;
+    int *unk58;
+    char unk5C[0x10];
+    Path25C00 *path;
+    char unk70[8];
+    float unk78;
+    char unk7C[0xc];
+    int unk88;
+    int unk8C;
+    char unk90[0xc];
+    int action;
+    char unkA0[0x91];
+    char unk131;
+    char unk132[2];
+    float unk134;
+    char unk138[4];
+    char unk13C[0xc];
+    char unk148[0xc];
+    float unk154;
+    float unk158;
+    int unk15C;
+    char unk160[0xf8];
+    int unk258;
+    int unk25C;
+    int unk260;
+    int unk264;
+    int unk268;
+    Obj25C00 *unk26C;
+    int unk270;
+    float timer;
+    int unk278;
+};
+
 static __declspec(noinline) void func_000259D0(int a)
 {
   int *p = (int *)(a + 0x17c);
