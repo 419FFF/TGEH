@@ -869,10 +869,6 @@
   "src/auto/text_00110370.cpp": [
     "-/arch:SSE"
   ],
-  "src/auto/text_001118C0.cpp": [
-    "/Oy-",
-    "-/arch:SSE"
-  ],
   "src/auto/text_001127A0.cpp": [
     "/Ob1",
     "-/arch:SSE"
