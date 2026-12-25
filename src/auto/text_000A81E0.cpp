@@ -109,7 +109,6 @@ void _func_000A86D0(void)
 {
   extern char D_001D7918, D_001D7AC8, D_001D7AB8, D_001D7AAC, D_001D7AA4, D_001D7318;
   extern int D_00312DA8, D_00312DAC, D_00308158, D_00312D8C;
-  extern float D_001D27B8;
   int func_0009C590(char *);
   float *func_0009C7A0(int, char *, int);
   void func_0009D3E0(int);
@@ -127,7 +126,7 @@ void _func_000A86D0(void)
   func_0009C590(&D_001D7918);
   D_00312DA8 = -1;
   D_00312DAC = (int)func_0009C7A0(D_00308158, &D_001D7AC8, 0);
-  if (D_001D27B8 != *func_0009C7A0(D_00308158, &D_001D7AB8, 0)) {
+  if (*func_0009C7A0(D_00308158, &D_001D7AB8, 0) != 0.0f) {
     func_0009D3E0(func_0009C590(&D_001D7AAC));
   }
   D_00312D8C = func_00100540(&D_001D7AA4);
