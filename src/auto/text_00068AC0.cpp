@@ -4,7 +4,52 @@
 
 struct Ent_000693E0 { int *o; float r2; float p[3]; int pad; };
 
-void func_00068AC0(int p,float t,int *out,int *out2){ extern float D_001D27B8; int func_000688E0(int); void func_0011F270(int,float,int*,int*); unsigned type=*(unsigned*)(p+4); if(type==0){if(out){out[0]=0;out[1]=0;out[2]=0;}}else if(type==1){if(out){out[0]=(*(int**)(p+8))[0];out[1]=(*(int**)(p+8))[1];out[2]=(*(int**)(p+8))[2];}}else{ int x=func_000688E0(p); if(t<D_001D27B8)t=0; if(t>(float)*(int*)(x+0xc))t=(float)*(int*)(x+0xc); func_0011F270(*(int*)x+4,t,out,out2); return;} if(out2){out2[0]=0;out2[1]=0x3f800000;out2[2]=0;} }
+void func_00068AC0(int p, float t, int *out, int *out2)
+{
+  extern float D_001D27B8;
+  int func_000688E0(int);
+  void func_0011F270(int, float, int *, int *);
+  unsigned type = *(unsigned *)(p + 4);
+  if (type == 0)
+  {
+    if (out)
+    {
+      out[0] = 0;
+      out[1] = 0;
+      out[2] = 0;
+    }
+    if (out2)
+    {
+      out2[0] = 0;
+      out2[1] = 0x3f800000;
+      out2[2] = 0;
+    }
+    return;
+  }
+  if (type == 1)
+  {
+    if (out)
+    {
+      out[0] = (*(int **)(p + 8))[0];
+      out[1] = (*(int **)(p + 8))[1];
+      out[2] = (*(int **)(p + 8))[2];
+    }
+    if (out2)
+    {
+      out2[0] = 0;
+      out2[1] = 0x3f800000;
+      out2[2] = 0;
+    }
+    return;
+  }
+  int *x = (int *)func_000688E0(p);
+  if (t < D_001D27B8)
+    t = 0;
+  float max = (float)x[3];
+  if (t > max)
+    t = max;
+  func_0011F270(x[0] + 4, t, out, out2);
+}
 
 float func_00068B80(int p) { extern float D_001D27B8; int func_000688E0(int); if ((unsigned)*(int*)(p+4)<2) return D_001D27B8; int x=func_000688E0(p); return *(float*)(x+8); }
 
@@ -380,8 +425,7 @@ void _func_000696A0(float *pos, float radius, int *out, int skip)
     void func_0012F7A0(int *, int);
     float func_0012E870(float *, int *);
     int *node, *list, *obj;
-    int count, i, mat, mat2;
-    float v[3], v2[5];
+    int count, i, mat, v[4], mat2, v2[4];
     float r2, r22;
 
     out[0x25b] = 0;
@@ -397,9 +441,9 @@ void _func_000696A0(float *pos, float radius, int *out, int skip)
                 if (*((char *)obj + 0x14) == 2 || *((char *)obj + 0x14) == 4) {
                     r2 = radius * radius + func_0012E9D0(obj + 0xc);
                     func_001100A0((int *)obj[0xb], &mat);
-                    v[0] = ((float *)obj)[0x10]; v[1] = ((float *)obj)[0x11]; v[2] = ((float *)obj)[0x12];
-                    func_0012F7A0((int *)v, mat);
-                    if (func_0012E870(pos, (int *)v) < r2) {
+                    v[0] = obj[0x10]; v[1] = obj[0x11]; v[2] = obj[0x12];
+                    func_0012F7A0(v, mat);
+                    if (func_0012E870(pos, v) < r2) {
                         out[count * 3] = 1;
                         out[count * 3 + 2] = (int)obj;
                         out[count * 3 + 1] = 0;
@@ -416,9 +460,9 @@ void _func_000696A0(float *pos, float radius, int *out, int skip)
                 if (*((char *)obj + 0x14) == 2 || *((char *)obj + 0x14) == 4) {
                     r22 = radius * radius + func_0012E9D0(obj + 0xc);
                     func_001100A0((int *)obj[0xb], &mat2);
-                    v2[0] = ((float *)obj)[0x10]; v2[1] = ((float *)obj)[0x11]; v2[2] = ((float *)obj)[0x12];
-                    func_0012F7A0((int *)v2, mat2);
-                    if (func_0012E870(pos, (int *)v2) < r22) {
+                    v2[0] = obj[0x10]; v2[1] = obj[0x11]; v2[2] = obj[0x12];
+                    func_0012F7A0(v2, mat2);
+                    if (func_0012E870(pos, v2) < r22) {
                         out[count * 3] = 0;
                         out[count * 3 + 2] = (int)obj;
                         out[count * 3 + 1] = 0;
