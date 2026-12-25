@@ -3,6 +3,189 @@
 #include <string.h>
 #include <xmmintrin.h>
 
+struct SlideVec { float x, y, z; };
+struct SlideMatrix { float m[16]; };
+struct SlideInput { float value; int unk04[3]; short pressed; char pad12[6]; };
+struct SlidePad { char pad00[0xc]; unsigned int count; SlideInput *inputs; };
+/* A range of frames and a speed. */
+struct SlideClip { unsigned int start, end; float speed; };
+struct SlideAnim { char pad00[0x18]; unsigned short start, end; float speed; };
+struct SlideModel { char pad00[0x10]; SlideAnim **anims; };
+struct SlideHit;
+
+struct SlideObject {
+    char pad00[0x2c];
+    int node;                       /* 0x2c */
+    char pad30[0x34];
+    char anim[0x20];                /* 0x64 */
+    SlideModel *model;              /* 0x84 */
+};
+
+/* The argument block of func_0006D7A0 (character movement and collision). */
+__declspec(align(16)) struct SlideQuery {
+    int type;
+    SlideVec move;
+    float radius;                   /* 0x10 */
+    float minX, minZ;
+    int unk1C[9];
+    unsigned int flags;             /* 0x40 */
+    int unk44[0x14];
+    int water;                      /* 0x94 */
+    int unk98[0x15];
+    int hit;                        /* 0xec */
+    int unkF0[0x16];
+    void (*callback)(void);         /* 0x148 */
+    void *context;                  /* 0x14c */
+    int unk150[4];
+};
+
+struct SlideState {
+    int state;
+    int unk04[3];
+    SlideMatrix mtx;                /* 0x10 */
+    int unk50[0x12];
+    SlideVec vel;                   /* 0x98 */
+    int unkA4[0x42];
+    char carrying;                  /* 0x1ac */
+    int unk1B0[0x11];
+    float timer;                    /* 0x1f4 */
+    int unk1F8[6];
+    int shadow;                     /* 0x210 */
+    int unk214[0x3f];
+    int sound;                      /* 0x310 */
+    int step;                       /* 0x314 */
+    union { SlideClip *clip; int next; };   /* 0x318 */
+    int unk31C[0xa];
+    char unk344[2], unk346, unk347;
+    int unk348[0x32];
+    union { int i; float f; char c; } arg;  /* 0x410 */
+    int arg2;                       /* 0x414 */
+};
+
+extern int *D_00307D08;
+#define SLIDE_INPUT(key) (((SlidePad *)D_00307D08)->inputs[key])
+
+/* The function in text_0002CF30.cpp: a static, its argument goes in a register. */
+static __declspec(noinline) bool func_0002D4F0(SlideState *self)
+{
+    extern int D_00313B20, D_00313AEC, D_00313B5C, D_003080FC, D_00307DF8;
+    extern char D_001D3BE4;
+    bool func_000B5850(void);
+    unsigned int func_0009F820(void);
+    bool func_00089430(void);
+    void func_00089320(int, int);
+    void func_0002D450(char *);
+    void func_00110330(int, int);
+
+    if (SLIDE_INPUT(D_00313B20).pressed && func_000B5850() && (func_0009F820() & 0x200)) {
+        if (func_00089430()) {
+            self->state = 0x50;
+            self->next = 2;
+            return true;
+        }
+        if (self->carrying) {
+            self->state = 0x54;
+            self->next = 0x4e;
+            return true;
+        }
+        self->state = 0x4e;
+        return true;
+    }
+    if (SLIDE_INPUT(D_00313AEC).pressed && func_000B5850() && (func_0009F820() & 8)) {
+        if (self->carrying) {
+            self->state = 0x54;
+            self->next = 2;
+            return true;
+        }
+        if (func_00089430()) {
+            self->state = 0x50;
+            self->next = 0x52;
+            return true;
+        }
+        self->state = 0x52;
+        return true;
+    }
+    if (SLIDE_INPUT(D_00313B5C).pressed && func_000B5850() && (func_0009F820() & 0x40)) {
+        char *hit = (char *)D_003080FC;
+        if (!hit || hit[0x13] == 0x30 || hit[0x13] == 0x35 || (hit[0x13] == 5 && hit[0x15] == 3)) {
+            self = *(SlideState **)(D_00307DF8 + 0x110);
+            func_00089320(0, 1);
+            func_0002D450(&D_001D3BE4);
+            func_00110330(self->shadow, 0);
+            self->carrying = 0;
+            self->state = 0x57;
+            return true;
+        }
+    }
+    return false;
+}
+
+/* The function in text_0003F990.cpp: a static too. */
+static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char *object)
+{
+    struct Entry { Entry *next; int unk4; char *object; };
+    struct Offset { float x, y, z, w; };
+    extern int D_00313AF4, D_00324AFC;
+    extern char *D_00307D00, *D_003080B0, *D_00307CFC;
+    extern char D_001D37C0, D_001D460C, D_001D46D8;
+    unsigned int func_0009F820(void);
+    void func_001100A0(int, SlideMatrix **);
+    float func_0012E870(float *, float *);
+    char **func_0009C7A0(char *, char *, int);
+    char *func_0009C590(char *);
+    void func_00110060(int, void *);
+    int func_00110300(int, char *, int);
+    void func_00100270(int, int, Offset *, float, int);
+    void func_00110330(int, int);
+    bool func_0003C260(char *, SlideState *, char *);
+
+    if (gait == 0 && SLIDE_INPUT(D_00313AF4).pressed) {
+        if (object == D_00307D00 && (func_0009F820() & 2)) {
+            SlideMatrix *mine, *other;
+            func_001100A0(*(int *)(object + 0x2c), &mine);
+            for (Entry *entry = *(Entry **)(D_00324AFC + 0x2ac); entry; entry = entry->next) {
+                char *target = entry->object;
+                if (target[0x13] == '-') {
+                    func_001100A0(*(int *)(target + 0x2c), &other);
+                    if (func_0012E870(&other->m[12], &mine->m[12]) < 150.0f) {
+                        Offset offset;
+                        *(char **)((char *)self + 0x450) = target;
+                        char *marker = func_0009C590(*func_0009C7A0(target, &D_001D37C0, 0));
+                        func_00110060(*(int *)(marker + 0x2c), &self->arg);
+                        *(int *)((char *)self + 0x454) = **(int **)(*(int *)(object + 0x2c) + 0x2c);
+                        if (marker[0x13] != 4)
+                            *(int *)((char *)self + 0x458) = **(int **)(*(int *)(marker + 0x2c) + 0x2c);
+                        self->state = 0x32;
+                        offset.x = 0;
+                        offset.y = -60.0f;
+                        offset.z = 0;
+                        func_00100270(func_00110300(*(int *)(target + 0x2c), &D_001D460C, 0x18), 0, &offset, 0.8f, 0);
+                        func_00110330(self->shadow, 0);
+                        return true;
+                    }
+                } else {
+                    self->state = 0x34;
+                    func_00110330(self->shadow, 0);
+                }
+            }
+        }
+        if (object == D_003080B0 && (func_0009F820() & 1)) {
+            char *target = func_0009C590(&D_001D46D8);
+            if ((*(char *)(*(int *)(target + 0x2c) + 0x20) & 1) && func_0003C260(object, self, target)) {
+                self->state = 0x39;
+                func_00110330(self->shadow, 0);
+                self->carrying = 0;
+            }
+        }
+    }
+    if (SLIDE_INPUT(D_00313AF4).pressed && (func_0009F820() & 4) && object == D_00307CFC) {
+        self->state = 0x40;
+        func_00110330(self->shadow, 0);
+        self->carrying = 0;
+    }
+    return false;
+}
+
 #pragma optimize("y", on)
 void func_00042150(int param_1, int *param_2)
 {
