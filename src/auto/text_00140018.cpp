@@ -50,65 +50,24 @@ void _func_0014022D(char *s)
     } while (*s++);
 }
 
-int _func_00140285(char *p)
+void _func_00140285(char *p)
 {
-  int new_var;
-  char new_var2;
-  extern unsigned char _D_002E8EE4;
-  extern double _D_001DF1B0;
-  char c;
+  extern char _D_002E8EE4;
   char *q;
-  while ((c = *p) != 0)
-  {
-    new_var2 = c;
-    if (new_var2 == ((char) _D_002E8EE4))
-    {
-      break;
-    }
+
+  while (*p && *p != _D_002E8EE4)
     p++;
-    if (0)
-    {
-      if (1)
-      {
-      }
-      if (1)
-      {
-      }
-      if (1)
-      {
-      }
-    }
-  }
-
-  if ((*(p++)) != 0)
-  {
-    while ((((c = *p) != 0) && (c != 'e')) && (c != 'E'))
-    {
+  if (*p++) {
+    while (*p && *p != 'e' && *p != 'E')
       p++;
-    }
-
     q = p--;
-    while ((*p) == '0')
-    {
+    while (*p == '0')
       p--;
-    }
-
-    if ((*p) == ((char) _D_002E8EE4))
-    {
+    if (*p == _D_002E8EE4)
       p--;
-    }
-    do
-    {
-      c = *q;
-      p++;
-      q++;
-      *p = c;
-    }
-    while (c);
+    while ((*++p = *q++) != 0)
+      ;
   }
-  _D_001DF1B0 = _D_001DF1B0;
-  new_var = (((*((double *) p)) + 1) + 1) <= (_D_001DF1B0 - -1);
-  return new_var;
 }
 
 extern double D_001DF1B0;
