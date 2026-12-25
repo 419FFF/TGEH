@@ -14,7 +14,7 @@ struct HudIcon {
     int unk64[3];
 };
 
-static __forceinline void hud_init(void)
+static __forceinline void hud_init(const int N = 0)
 {
     extern undefined4 D_00312480;
     extern float D_00312484, D_0031248C;
