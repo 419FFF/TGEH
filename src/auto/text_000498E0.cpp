@@ -456,7 +456,8 @@ static float func_0004A210(Patrol *s, PatrolVec &nearest)
 extern float D_001D27B0;
 static __declspec(noinline) bool func_0004A2A0(int actor, Patrol *s)
 {
-#define NEAREST PatrolVec pos; func_0004A210(s, OUT_POINT(&pos.x)); float d = ((float (*)(float *, PatrolVec &))func_00049E40)(&s->start[0], pos);
+#undef NEAREST
+#define NEAREST PatrolVec pos; float d = (func_0004A210(s, pos), ((float (*)(float *, ...))func_00049E40)(s->start, &pos));
 #include "patrol_start.h"
 }
 
@@ -466,10 +467,13 @@ static __forceinline float length_sq_xz(float *v)
     return x * x + z * z;
 }
 
+static inline int same_float(float x, float y) { return x == y; }
+
 void _func_0004A580(int a)
 {
     void func_00049ED0(void *, void *, void *, float);
     void func_0004A460(int, Patrol *, bool);
+    extern float D_001D27B8;
     float f;
     char *q = (char *)(a + 0x150);
     Patrol *s = *(Patrol **)(a + 0x110);
@@ -512,13 +516,13 @@ void _func_0004A580(int a)
     }
     switch (s->state) {
     case 0:
-        if (0.0f == s->backRate && func_000A21A0(s->animBack)) {
+        if (D_001D27B8 == *(volatile float *)&s->backRate && func_000A21A0(s->animBack)) {
             int n;
             func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
             n = *(unsigned short *)(**(int **)(s->animBack + 0x10) + 0x1a);
             s->backRate = *s->speed * (n * 0.041666668f);
         }
-        if (0.0f == s->forwardRate && func_000A21A0(s->animForward)) {
+        if (D_001D27B8 == *(volatile float *)&s->forwardRate && func_000A21A0(s->animForward)) {
             int n;
             func_000A1D10(s->animForward, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
             n = *(unsigned short *)(**(int **)(s->animForward + 0x10) + 0x1a);
@@ -545,14 +549,13 @@ void _func_0004A580(int a)
         break;
     case 2:
         if (func_000A1F50(s->animForward) == 0) {
-            if (!(enemy_sense_player(a, s->sense, 0, 0, 9, 0) & 1)) {
+            if (enemy_sense_player(a, s->sense, 0, 0, 9, 0) & 1) {
+                if (!func_0004A2A0(a, s)) {
+                    func_000A1D10(s->animAttack, 1, 0, 6, 24.0f, 0.1f);
+                    s->state = 10;
+                }
+            } else {
                 s->state = 0;
-                break;
-            }
-            if (!func_0004A2A0(a, s)) {
-                func_000A1D10(s->animAttack, 1, 0, 6, 24.0f, 0.1f);
-                s->state = 10;
-                break;
             }
             if (s->state != 2)
                 break;
@@ -561,14 +564,13 @@ void _func_0004A580(int a)
         break;
     case 3:
         if (func_000A1F50(s->animBack) == 0) {
-            if (!(enemy_sense_player(a, s->sense, 0, 0, 9, 0) & 1)) {
+            if (enemy_sense_player(a, s->sense, 0, 0, 9, 0) & 1) {
+                if (!func_0004A2A0(a, s)) {
+                    func_000A1D10(s->animAttack, 1, 0, 6, 24.0f, 0.1f);
+                    s->state = 10;
+                }
+            } else {
                 s->state = 0;
-                break;
-            }
-            if (!func_0004A2A0(a, s)) {
-                func_000A1D10(s->animAttack, 1, 0, 6, 24.0f, 0.1f);
-                s->state = 10;
-                break;
             }
             if (s->state != 3)
                 break;
@@ -590,7 +592,7 @@ void _func_0004A580(int a)
                 func_000A1F10(s->animJump, 6.0f);
                 func_000A1F80(s->animJump, 12.0f);
             }
-                          f = D_001E4618 * func_0004A210(s, OUT_POINT(target));
+            f = D_001E4618 * func_0004A210(s, OUT_POINT(target));
             if (f > s->unk9C)
                 f = s->unk9C;
             if (f > 10.0f) {
