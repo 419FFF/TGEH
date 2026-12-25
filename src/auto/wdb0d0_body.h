@@ -117,7 +117,7 @@
             else
                 PLAY(D_001DB59C);
         } else {
-            vec3_add_to(pos, s->vel);
+            vec3_add_to(s->pos, s->vel);
             if (s->pos[1] < *(float *)(g + 0xba4)) {
                 if (!s->b4)
                     PLAY(D_001DB58C);
