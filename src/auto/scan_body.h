@@ -60,6 +60,9 @@
 #define P(v) (v)
 #endif
     struct Point6B690Flat { float x, y; };
+#ifdef DECLS
+    DECLS
+#else
     int arrB[500];
     int arrA[500];
     Edge6B690 edges[60];
