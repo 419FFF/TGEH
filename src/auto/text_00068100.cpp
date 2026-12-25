@@ -213,28 +213,28 @@ void func_000684F0(void)
     D_002F7B00->clip = clip;
     return;
   }
-  Channel *old = D_002F7B00;
+  Channel *tmp = D_002F7B00;
   Channel *cur = D_002F7B10;
-  int playing = old->buffers[0];
-  Channel *tmp = old;
+  int playing = tmp->buffers[0];
+  Channel *old = tmp;
   D_002F7B00 = cur;
-  D_002F7B10 = tmp;
-  old->clip = clip;
-  old->unk4 = 0;
+  D_002F7B10 = old;
+  tmp->clip = clip;
+  tmp->unk4 = 0;
   if (playing) {
-    func_00067E60(old, 0);
+    func_00067E60(tmp, 0);
     func_00067EF0(D_002F7B10, 0);
-    tmp = D_002F7B10;
+    old = D_002F7B10;
     cur = D_002F7B00;
   }
-  if (D_002F7EF8 && tmp->buffers[1]) {
-    func_00067E60(tmp, 1);
+  if (D_002F7EF8 && old->buffers[1]) {
+    func_00067E60(old, 1);
     func_00067EF0(D_002F7B10, 1);
-    tmp = D_002F7B10;
+    old = D_002F7B10;
     cur = D_002F7B00;
   }
   bool stereo = D_002F7EF8;
-  tmp->state = 0;
+  old->state = 0;
   if (stereo) {
     int index = 0;
     if (D_00324D30 > 0.5f)
@@ -242,18 +242,18 @@ void func_000684F0(void)
     if (cur->buffers[index]) {
       func_00067E60(cur, index);
       func_00067EF0(D_002F7B00, index);
-      tmp = D_002F7B10;
+      old = D_002F7B10;
       cur = D_002F7B00;
     }
   }
   if (cur->state)
     cur->state = 4;
-  Clip *o = tmp->clip;
-  tmp->name = o->name;
-  tmp->unk30 = o->unk314;
-  if (tmp->name) {
-    tmp->state = 1;
-    tmp->unkC = o->unk31c;
+  Clip *o = old->clip;
+  old->name = o->name;
+  old->unk30 = o->unk314;
+  if (old->name) {
+    old->state = 1;
+    old->unkC = o->unk31c;
   }
 }
 #pragma optimize("", on)
@@ -309,12 +309,19 @@ undefined4 func_000688E0(int param_1)
   return 0;
 }
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 void func_00068920(int param)
 {
-    extern int D_002F82F0;
+    struct Path { int unk; int count; int unk2; char closed; };
+    struct Curve {
+        Path *path; float *lengths; float total; int count;
+        __forceinline float Measure(int i, int j) { return func_0011F5B0_(i, j); }
+        float func_0011F5B0_(int i, int j) { float func_0011F5B0(unsigned int *, unsigned int, unsigned int, unsigned int); return func_0011F5B0((unsigned int *)&path->count, 100, i, j); }
+    };
+    static int D_002F82F0;
     extern int *D_002F7F08[];
     int func_00116A90(...);
-    float func_0011F5B0(...);
     int n = D_002F82F0;
     int i = 0;
     if (n > 0) {
@@ -324,42 +331,37 @@ void func_00068920(int param)
             i++;
         } while (i < n);
     }
-    int *node = (int *)func_00116A90(0x10, 1, 1);
-    int idx = D_002F82F0;
-    D_002F7F08[idx] = node;
-    node[0] = param;
-    node[2] = 0;
-    node[1] = 0;
-    node[3] = 0;
-    int size = *(int *)(param + 4);
-    D_002F82F0 = idx + 1;
+    Curve *node = (Curve *)func_00116A90(0x10, 1, 1);
+    ((Curve **)D_002F7F08)[D_002F82F0] = node;
+    node->path = (Path *)param;
+    node->total = 0;
+    node->lengths = 0;
+    node->count = 0;
+    int size = ((Path *)param)->count;
+    D_002F82F0++;
     if (size > 1) {
-        int got;
-        if (*(char *)(param + 0xc) != 0) {
-            got = func_00116A90(size * 4, 1, 1);
-            node[3] = size;
+        if (((Path *)param)->closed) {
+            node->lengths = (float *)func_00116A90(sizeof(float) * size, 1, 1);
+            node->count = size;
         } else {
-            got = func_00116A90(size * 4 - 4, 1, 1);
-            node[3] = size - 1;
+            node->lengths = (float *)func_00116A90(sizeof(float) * (size - 1), 1, 1);
+            node->count = size - 1;
         }
-        node[1] = got;
         i = 0;
         if (size - 1 > 0) {
             do {
-                *(float *)(node[1] + i * 4) = func_0011F5B0(node[0] + 4, 100, i, i + 1);
-                float sum = (float)((double)*(float *)(node[1] + i * 4) + (double)*(float *)&node[2]);
+                node->lengths[i] = node->Measure(i, i + 1);
+                float sum = (float)((double)node->lengths[i] + (double)node->total);
                 ++i;
-                *(float *)&node[2] = sum;
+                node->total = sum;
             } while (i < size - 1);
         }
-        if (*(char *)(node[0] + 0xc) != 0) {
-            int c = node[3];
-            *(float *)(node[1] + c * 4 - 4) = func_0011F5B0(node[0] + 4, 100, c - 1, size);
-            *(float *)&node[2] = (float)((double)*(float *)(node[1] + c * 4 - 4) + (double)*(float *)&node[2]);
+        if (node->path->closed) {
+            node->lengths[size - 1] = node->Measure(size - 1, size);
+            node->total = (float)((double)node->lengths[size - 1] + (double)node->total);
         }
     }
 }
-
 void _func_00068A40(int param_1)
 {
   extern int D_002F82F0;
