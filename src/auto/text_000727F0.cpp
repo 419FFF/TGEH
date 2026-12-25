@@ -616,8 +616,7 @@ void _func_00073B40(unsigned char flags) {
 
 void func_00073DD0(void) {
  extern int D_002FA574;
- extern int D_002FA544; extern MenuMotion737 D_002FA3D8_m[];
- extern unsigned char D_002FA3D8[];
+ extern int D_002FA544; extern unsigned char D_002FA3D8[];
  extern float D_001D2E24;
  extern float D_001D2A24;
  extern float D_001D27B0;
@@ -627,9 +626,9 @@ void func_00073DD0(void) {
  int i;
  D_002FA574 = 0;
  for (i = 0; i < 8; i++) {
-   MenuEntry737 *entry = (MenuEntry737 *)D_002FA380[D_002FA544] + i;
    float t, u;
-   if (entry->text && entry->text[0] == '-') return;
+   _ReadWriteBarrier();
+   if (((MenuEntry737 *)D_002FA380[D_002FA544])[i].text && ((MenuEntry737 *)D_002FA380[D_002FA544])[i].text[0] == '-') return;
    ((MenuMotion737 *)D_002FA3D8)[i].y = 980.0f; ((MenuMotion737 *)D_002FA3D8)[i].x = 235.0f;
    ((MenuMotion737 *)D_002FA3D8)[i].d = 0.0f; ((MenuMotion737 *)D_002FA3D8)[i].active = 0; ((MenuMotion737 *)D_002FA3D8)[i].enabled = 0;
    ((MenuMotion737 *)D_002FA3D8)[i].a = i * D_001D2E24 + D_001D2A24;
@@ -638,7 +637,7 @@ void func_00073DD0(void) {
    ((MenuMotion737 *)D_002FA3D8)[i].b = t;
    u = D_001D27B0 - t;
    ((MenuMotion737 *)D_002FA3D8)[i].c = (D_001D27B0 - u * u) * D_001D3E00;
-   if (entry->callback) entry->callback(-1);
+   if (((MenuEntry737 *)D_002FA380[D_002FA544])[i].callback) ((MenuEntry737 *)D_002FA380[D_002FA544])[i].callback(-1);
  }
 }
 
