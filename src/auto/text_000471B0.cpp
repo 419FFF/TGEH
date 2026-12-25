@@ -237,59 +237,91 @@ bool func_00047840(int *param_1, float *m)
 #pragma float_control(precise, on)
 unsigned _func_00047960(int p1, float *p2, float p3, float p4, unsigned char flags, float *out)
 {
- extern char D_00307D6C, D_002EDCD0, D_00307CF8;
- extern float D_001D27B8, D_001D27B0, D_001D4DFC, D_001D3200, D_001D27D4, D_001D4DF8;
- extern int D_00307DF8;
- int func_00110060(...), func_0012F7A0(...), func_0012E6D0(...);
- int func_0012ECA0(char *, float);
- float func_00131210(float), func_0012E940(...), func_0012E8C0(...), func_00131610(float, float);
- char func_00011D20(...);
- float ex, ey, dist, dot, ang, z3, lim, y2;
- float va[3]; float vb[3]; char d[12]; char m90[32]; char m70[32]; char m50[76];
- unsigned r;
- if (D_00307D6C != 0 || D_002EDCD0 == 1) return 0;
- ex = p2[0]; ey = p2[1]; z3 = p2[2];
- lim = p3;
- if (p3 == D_001D27B8) lim = z3 + z3;
- r = 0;
- func_00110060(*(int *)(p1 + 0x2c), m90);
- func_00110060(*(int *)(D_00307DF8 + 0x2c), m50);
- ((int *)va)[0] = *(int *)(p1 + 0xe8); ((int *)va)[2] = *(int *)(p1 + 0xf0);
- ((int *)vb)[0] = *(int *)(D_00307DF8 + 0xe8); ((int *)vb)[1] = *(int *)(D_00307DF8 + 0xec); ((int *)vb)[2] = *(int *)(D_00307DF8 + 0xf0);
- ((int *)va)[1] = *(int *)(p1 + 0xec);
- va[1] = 0; 
- func_0012F7A0(va, m90);
- func_0012F7A0(vb, m50);
- ang = vb[1] - p4;
- y2 = func_00131210(ang - va[1]);
- func_0012E6D0(d, vb, va);
- dist = func_0012E940(d);
- func_0012ECA0(d, D_001D27B0 / dist);
- dot = func_0012E8C0(m70, d);
- if (**(int **)(D_00307DF8 + 0x110) == 5 && (flags & 1)) y2 = 0;
- if ((flags & 2) && va[1] < ang) y2 = 0;
- if ((flags & 4) && ang < va[1]) y2 = 0;
- va[1] = 0; vb[1] = 0;
- func_0012E6D0(d, vb, va);
- if (*(float *)(p1 + 0xf8) <= y2) {
-  float len = func_0012E940(d);
-  float q = func_00131610(y2, len);
-  if (q < D_001D4DFC) r = 0x20;
- } else r = 0x20;
- if ((flags & 8) || !func_00011D20(D_00307DF8)) {
-  if (r) {
-   if ((flags & 0x20) || D_001D3200 < dot) {
-    if (dist < z3) r |= 4;
-    if (dist < ex && z3 * D_001D27D4 < dist) r |= 0x40;
-    if (D_001D3200 < dot) r |= 0x10;
-   }
-   if (D_001D4DF8 < dot && dist < lim) r |= 8;
-   if (((flags & 0x10) || D_001D27B8 <= dot) && dist < ex) r |= 1;
+  struct Vec3 { float x, y, z; };
+  struct Vec4 { float x, y, z, w; };
+  __declspec(align(16)) struct Mat { float m[4][4]; };
+  struct Actor { char pad0[0x2c]; int node; char pad30[0xe8 - 0x30]; Vec3 pos; int padF4; float radius; char padFC[0x110 - 0xfc]; int *state; };
+  extern char D_00307D6C, D_002EDCD0, D_00307CF8;
+  extern int D_00307DF8;
+  void func_00110060(int, Mat *);
+  void func_0012F7A0(Vec3 *, Mat *);
+  float func_00131210(float);
+  void func_0012E6D0(Vec3 *, Vec3 *, Vec3 *);
+  float func_0012E940(Vec3 *);
+  void func_0012ECA0(Vec3 *, float);
+  float func_0012E8C0(float *, Vec3 *);
+  float func_00131610(float, float);
+  char func_00011D20(int);
+  float ex, ey, dist, dot, z3, lim, y2;
+  Vec4 a4, b4;
+  Vec3 &va = *(Vec3 *)&a4;
+  Vec3 &vb = *(Vec3 *)&b4;
+  Vec3 d;
+  Mat m1, m2;
+  unsigned r;
+  Actor *self = (Actor *)p1;
+
+  if (D_00307D6C != 0)
+    return 0;
+  if (D_002EDCD0 == 1)
+    return 0;
+  ex = p2[0];
+  ey = p2[1];
+  z3 = p2[2];
+  lim = p3;
+  if (p3 == 0.0f)
+    lim = z3 + z3;
+  r = 0;
+  func_00110060(self->node, &m1);
+  func_00110060(((Actor *)D_00307DF8)->node, &m2);
+  va.x = self->pos.x;
+  va.y = self->pos.y;
+  va.z = self->pos.z;
+  vb.x = ((Actor *)D_00307DF8)->pos.x;
+  vb.y = ((Actor *)D_00307DF8)->pos.y;
+  vb.z = ((Actor *)D_00307DF8)->pos.z;
+  va.y = 0;
+  vb.y = 0;
+  func_0012F7A0(&va, &m1);
+  func_0012F7A0(&vb, &m2);
+  va.y -= p4;
+  y2 = func_00131210(va.y - vb.y);
+  func_0012E6D0(&d, &vb, &va);
+  dist = func_0012E940(&d);
+  func_0012ECA0(&d, 1.0f / dist);
+  dot = func_0012E8C0(m1.m[2], &d);
+  if (*((Actor *)D_00307DF8)->state == 5 && (flags & 1))
+    y2 = 0;
+  if ((flags & 2) && va.y > vb.y)
+    y2 = 0;
+  if ((flags & 4) && va.y < vb.y)
+    y2 = 0;
+  va.y = 0;
+  vb.y = 0;
+  func_0012E6D0(&d, &vb, &va);
+  if (y2 < self->radius || func_00131610(y2, func_0012E940(&d)) <= 0.174533f)
+    r = 0x20;
+  if ((flags & 8) || !func_00011D20(D_00307DF8)) {
+    if (r & 0x20) {
+      if ((flags & 0x20) || dot > 0.707f) {
+        if (dist < z3)
+          r |= 4;
+        if (dist < ex && z3 * 6.0f < dist)
+          r |= 0x40;
+        if (dot > 0.707f)
+          r |= 0x10;
+      }
+      if (dot > 0.924f && dist < lim)
+        r |= 8;
+      if (((flags & 0x10) || dot >= 0.0f) && dist < ex)
+        r |= 1;
+    }
+    if (dist < ey && (D_00307CF8 || (flags & 0x40)))
+      r |= 2;
   }
-  if (dist < ey && (D_00307CF8 || (flags & 0x40))) r |= 2;
- }
- if (out) *out = dist;
- return r;
+  if (out)
+    *out = dist;
+  return r;
 }
 float __cdecl _func_00047C90(int a, float f, int *out)
 {
