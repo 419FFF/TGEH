@@ -88,7 +88,8 @@
     "-/arch:SSE"
   ],
   "src/auto/text_00027950.cpp": [
-    "/Op"
+    "/Op",
+    "-/arch:SSE"
   ],
   "src/auto/text_00027A20.cpp": [
     "/Op"
@@ -913,6 +914,9 @@
   ],
   "src/auto/text_00120FA0.cpp": [
     "-/arch:SSE"
+  ],
+  "src/auto/text_001238E0.cpp": [
+    "/G5"
   ],
   "src/auto/text_00124700.cpp": [
     "-/arch:SSE"
