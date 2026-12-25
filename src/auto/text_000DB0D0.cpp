@@ -110,7 +110,8 @@ void func_000DB0D0(Obj_DB0D0 *s)
         }
         break;
     case 3: {
-        s->a8 = s->a8 + 0.25f - *(float *)(g + 0x91c) * 5.0f;
+        float d = *(volatile float *)(g + 0x91c) * 5.0f;
+        s->a8 = s->a8 + 0.25f - d;
         a[0] = s->a8;
         a[1] = 0.0f;
         a[2] = 0.0f;
