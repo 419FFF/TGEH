@@ -99,7 +99,11 @@
     trail_vertex(first, sx + side->x, sy + side->y, sz + side->z, 1.0f, 0.0f);
   }
   t += rate;
+#if K & 2048
+  n = first;
+#else
   TrailNode *n = first;
+#endif
   if (mode) {
 #if K & 1024
     for (; n; n = n->next) {
