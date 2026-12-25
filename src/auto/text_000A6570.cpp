@@ -373,6 +373,35 @@ static __forceinline unsigned char input_pressed(int index)
   return result;
 }
 
+extern int D_00312C44;
+unsigned char __fastcall func_000A69C0(int unused, int unused2);
+/* the next screen once the confirm button is down */
+static __forceinline void confirm_to(int state)
+{
+  char func_000A69C0(void);
+  if (func_000A69C0() == 1)
+    D_00312C44 = state;
+}
+
+static __forceinline void leave_pause_menu(int state)
+{
+  int func_00071140(void);
+  int r = func_00071140();
+  if (r == 0xb || r == 3)
+    D_00312C44 = state;
+}
+
+static __forceinline void set_next_state(int state)
+{
+  D_00312C44 = state;
+}
+
+static __forceinline int input_axis(int button, int stick, int direction)
+{
+  extern int D_00312D78;
+  return PAD(button) != 0 || PAD(stick) == direction;
+}
+
 static __declspec(noinline) void func_000A6F80(unsigned int state)
 {
   extern int D_00312C40;
