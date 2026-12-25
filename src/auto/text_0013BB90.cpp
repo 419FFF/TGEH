@@ -64,7 +64,7 @@ void _func_0013BB90(unsigned int count, char **objs)
  unsigned int i, j;
  unsigned char ok;
  float *src;
- __imp__RtlEnterCriticalSection(&_D_003326AC);
+ RtlEnterCriticalSection(&_D_003326AC);
  for (i = 0; i < count; i++) {
   if (objs[i]) {
    int v;
