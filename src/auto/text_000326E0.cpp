@@ -23,46 +23,27 @@ static inline void set_path(char *s, PathVec from, const PathVec &to, float rate
   s[0x1ae] = 0;
 }
 
-void _func_000326E0(int a, int b)
+void _func_000326E0(char *a, char *b)
 {
-  float *new_var;
-  volatile int q[3];
-  func_00030B20(a, b);
   extern int D_002EE848;
-  double f = *((float *) (a + 0xf4));
-  new_var = (float *) (a + 0xf8);
-  q[2] = *((int *) (a + 0xfc));
-  double g = *new_var;
-  *((int *) (b + 0x1e4)) = 0x3f000000;
-  *((int *) (b + 0x1e0)) = 0;
-  *((float *) (b + 0x134)) = f;
-  *((int *) (b + 0x13c)) = q[2];
-  *((float *) (b + 0x138)) = g;
-  *((int *) (b + 0x140)) = D_002EE848;
-  *((int *) (b + 0x144)) = q[0];
-  *((int *) (b + 0x148)) = q[1];
-  *((char *) (b + 0x1ae)) = (*((int *) (b + 0x36c)) = 0);
-  if (*((char *) (b + 0x1a4)))
-  {
-    *((char *) (b + 0x1a4)) = 0;
-    *((char *) (b + 0x346)) = 1;
+  func_00030B20(a, b);
+  set_path(b, *(PathVec *)(a + 0xf4), *(PathVec *)&D_002EE848, 0.5f);
+  *(int *)(b + 0x36c) = 0;
+  if (b[0x1a4]) {
+    b[0x1a4] = 0;
+    b[0x346] = 1;
+  } else {
+    b[0x346] = 0;
   }
-  else
-  {
-    *((char *) (b + 0x346)) = 0;
-  }
-  if (*((char *) (b + 0x1a5)))
-  {
-    *((char *) (b + 0x347)) = 1;
-    *((char *) (b + (0x1a5 ^ 0))) = 0;
-  }
-  else
-  {
-    *((char *) (b + 0x347)) = 0;
+  if (b[0x1a5]) {
+    b[0x347] = 1;
+    b[0x1a5] = 0;
+  } else {
+    b[0x347] = 0;
   }
   func_0002D030(a);
-  *((char *) (b + 0x1a8)) = 1;
-  *((int *) (b + 0x1c4)) = -1;
+  b[0x1a8] = 1;
+  *(int *)(b + 0x1c4) = -1;
 }
 
 #pragma optimize("y", on)
