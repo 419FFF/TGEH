@@ -17,35 +17,37 @@ struct CameraTriangle {
     char unk_30[16];
 };
 
+__forceinline CameraPoint CameraMakePoint(float x, float y, float z)
+{
+    CameraPoint point;
+    point.x = x;
+    point.y = y;
+    point.z = z;
+    return point;
+}
+
 #pragma optimize("y", on)
-#pragma optimize("p", off)
-void func_0005C0F0(CameraMotion *motion, CameraBits *position, unsigned int rangeBits)
+void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
 {
     void func_0012F120(void *), func_00112FA0(CameraBits *, int), func_00110060(void *, void *);
-    void func_0011AF80(void *, void *, unsigned int, void *);
+    void func_0011AF80(void *, void *, float, void *);
     void vec3_sub(CameraPoint *, const void *, const void *);
     void func_0012EE00(CameraPoint *, CameraPoint *, CameraPoint *);
     void vec3_scale(CameraPoint *, CameraPoint *, float), vec3_add_to(CameraBits *, CameraPoint *);
     void func_0012ECA0(CameraPoint *, float), func_0012E650(CameraPoint *, CameraPoint *);
-    longdouble func_0012EA60(CameraPoint *), func_0012E8C0(CameraPoint *, CameraPoint *);
+    float func_0012EA60(CameraPoint *), func_0012E8C0(CameraPoint *, CameraPoint *);
     float func_00131210(float);
-    double func_0012E9D0(CameraPoint *);
+    float func_0012E9D0(CameraPoint *);
     extern unsigned char D_0032F720, D_0032F728, D_0032F730;
     extern unsigned int D_0032F724, D_0032F72C, D_0032F718, D_0032F71C, D_0032F714;
-    extern unsigned int D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
+    extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
     extern CameraTriangle *D_0032F710, *D_00313B1C;
-    extern float D_001D27B8, D_001D314C, D_001D28E0, D_001D27EC, D_001D27B0;
-    float &range = *(float *)&rangeBits;
-    __m128 aligned = _mm_setzero_ps();
-    char query[80];
-    CameraBits &origin = *(CameraBits *)(query + 48);
-    char matrix[64];
+    __declspec(align(16)) float query[16];
+    __declspec(align(16)) float matrix[16];
     CameraBits zero;
     CameraPoint normal, delta, edgeA, edgeB, bestEdgeA, bestEdgeB, correction;
     func_0012F120(query);
     CameraTriangle *buffer = D_00313B1C;
-    unsigned int i = 0;
-    unsigned int zeroValue = i;
     D_0032F720 = 1;
     D_0032F724 = 50;
     D_0032F728 = 0;
@@ -55,73 +57,67 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, unsigned int rang
     D_0032F718 = 1000;
     D_0032F71C = 64;
     D_0032F714 = 0;
-    D_0032F73C = 0;
-    D_0032F738 = 0;
-    D_0032F734 = 0;
-    D_0032F740 = 0;
-    zero.x = i;
-    zero.y = i;
-    zero.z = i;
-    func_00112FA0(&zero, zeroValue);
-    if (motion->objectCount > i) do {
+    D_0032F73C = 0.0f;
+    D_0032F738 = 0.0f;
+    D_0032F734 = 0.0f;
+    D_0032F740 = 0.0f;
+    zero.x = 0;
+    zero.y = 0;
+    zero.z = 0;
+    func_00112FA0(&zero, 0);
+    for (unsigned int i = 0; i < motion->objectCount; ++i) {
         func_00110060(motion->objects[i], matrix);
-        origin = *position;
-        func_0011AF80(motion->objects[i], query, rangeBits, matrix);
-    } while (++i < motion->objectCount);
+        *(CameraBits *)&query[12] = *position;
+        func_0011AF80(motion->objects[i], query, range, matrix);
+    }
 
     unsigned int count = D_0032F714;
     CameraTriangle *triangles = D_0032F710;
     if (count) {
         for (unsigned int pass = 0; pass < 10; ++pass) {
-            volatile float nearest = range;
-            volatile int index = -1;
+            float nearest = range;
+            int index = -1;
             CameraTriangle *triangle = triangles;
-            for (unsigned int i = 0; i < count; ++i, ++triangle) {
+            for (unsigned int j = 0; j < count; ++j, ++triangle) {
                 CameraVec *last = &triangle->vertices[2];
                 vec3_sub(&edgeA, last - 1, triangle);
                 vec3_sub(&edgeB, last, triangle);
                 func_0012EE00(&normal, &edgeA, &edgeB);
                 func_0012EA60(&normal);
                 vec3_sub(&delta, position, triangle);
-                longdouble distance = func_0012E8C0(&delta, &normal);
-                if (distance < nearest && distance > D_001D27B8) {
+                float distance = func_0012E8C0(&delta, &normal);
+                if (distance < nearest && distance > 0.0f) {
                     nearest = distance;
-                    index = i;
+                    index = j;
                 }
             }
-            int hit = index;
-            if (hit == -1)
+            if (index == -1)
                 break;
-            triangle = triangles + hit;
+            triangle = &triangles[index];
             vec3_sub(&bestEdgeA, &triangle->vertices[1], triangle);
             vec3_sub(&bestEdgeB, &triangle->vertices[2], triangle);
             func_0012EE00(&normal, &bestEdgeA, &bestEdgeB);
             func_0012EA60(&normal);
             vec3_sub(&delta, position, triangle);
             float distance = func_0012E8C0(&delta, &normal);
-            if (distance < range && distance > D_001D27B8) {
-                vec3_scale(&correction, &normal, (double)range + D_001D314C - (float)distance);
+            if (distance < range && distance > 0.0f) {
+                vec3_scale(&correction, &normal, range + 0.01f - distance);
                 vec3_add_to(position, &correction);
-                CameraPoint &velocity = motion->velocity;
-                float y = func_00131210(normal.y);
-                if (y > func_00131210(normal.x)) {
-                    y = func_00131210(normal.y);
-                    if (y > func_00131210(normal.z)) {
-                        normal.x = 0.0f;
-                        normal.y = 1.0f;
-                        normal.z = 0.0f;
-                        velocity.x *= (double)D_001D28E0;
-                        velocity.y *= (double)D_001D27EC;
-                        velocity.z *= (double)D_001D28E0;
-                    }
+                if (func_00131210(normal.y) > func_00131210(normal.x) &&
+                    func_00131210(normal.y) > func_00131210(normal.z)) {
+                    normal.x = 0.0f;
+                    normal.y = 1.0f;
+                    normal.z = 0.0f;
+                    motion->velocity.x *= 0.75f;
+                    motion->velocity.y *= 0.5f;
+                    motion->velocity.z *= 0.75f;
                 }
-                longdouble dot = func_0012E8C0(&velocity, &normal);
-                func_0012ECA0(&normal, dot + dot);
-                func_0012E650(&velocity, &normal);
-                if (func_0012E9D0(&velocity) < D_001D27B0) {
-                    velocity.x = 0.0f;
-                    velocity.y = 0.0f;
-                    velocity.z = 0.0f;
+                func_0012ECA0(&normal, func_0012E8C0(&motion->velocity, &normal) * 2.0f);
+                func_0012E650(&motion->velocity, &normal);
+                if (func_0012E9D0(&motion->velocity) < 0.1f) {
+                    motion->velocity.x = 0.0f;
+                    motion->velocity.y = 0.0f;
+                    motion->velocity.z = 0.0f;
                     motion->stopped = 1;
                 }
             }
@@ -136,10 +132,10 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, unsigned int rang
     D_0032F720 = 0;
     D_0032F728 = 0;
     D_0032F730 = 0;
-    D_0032F73C = 0;
-    D_0032F738 = 0;
-    D_0032F734 = 0;
-    D_0032F740 = 0;
+    D_0032F73C = 0.0f;
+    D_0032F738 = 0.0f;
+    D_0032F734 = 0.0f;
+    D_0032F740 = 0.0f;
 }
 #pragma optimize("", on)
 
