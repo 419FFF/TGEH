@@ -283,7 +283,8 @@ void func_0006DF80(void)
 {
     extern int D_002F9C04, D_002F9C00, D_002F9C08;
     extern unsigned int D_002F9C18[];
-    extern unsigned char D_00310780[7][0x2b4];
+    extern unsigned char D_00310781[];
+#define D_00310780 ((unsigned char (*)[0x2b4])(D_00310781 - 1))
     int i, j;
     D_002F9C04 = 0;
     for (i = 0, j = 0; i < 7 * 18; i += 18, j++) {
