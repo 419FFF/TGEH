@@ -7,14 +7,23 @@ struct S_00128050 { int v[9]; };
 struct S127310 { int *p0; char *p4; int p8; int pc; int u10; int u14; short s18; short s1a; int u1c; int n20; short s24; unsigned char b26; };
 struct PixelFormat127D60 {
  unsigned flags, r, rs, g, gs, b, bs, a, as;
- __forceinline unsigned Bytes() const {
-  unsigned bits;
-  if(flags&0x20)bits=8;else if(flags&0x40)bits=4;else {
-        unsigned value=b|g|r|a;
-   if(value&0xffff0000)bits=32;else bits=(value&0xff00)?16:8;
+   __forceinline unsigned Bytes() const {
+   unsigned bits;
+   if(flags&0x20)bits=8;else if(flags&0x40)bits=4;else {
+         unsigned value=b|g|r|a;
+    if(value&0xffff0000)bits=32;else bits=(value&0xff00)?16:8;
+   }
+   return bits>>3;
   }
-  return bits>>3;
- }
+  __forceinline unsigned Masks() const { return r|g|b|a; }
+  __forceinline unsigned Depth() const {
+   unsigned bits;
+   if(flags&0x20)bits=8;else if(flags&0x40)bits=4;else {
+    unsigned value=Masks();
+    if(value&0xffff0000)bits=32;else bits=(value&0xff00)?16:8;
+   }
+   return bits>>3;
+  }
 };
 #define CHANNEL127D60(c, cs) (((((pixel & old.c) >> ((unsigned short *)&old.cs)[0]) << ((unsigned short *)&old.cs)[1]) >> ((unsigned short *)&format.cs)[1]) << ((unsigned short *)&format.cs)[0])
 struct E38 { char pad[0x18]; int f18; char pad2[0x1c]; };
