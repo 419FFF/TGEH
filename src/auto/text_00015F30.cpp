@@ -83,7 +83,6 @@ void func_00015F30(char *a)
   void func_00015DA0(char *, Mover *);
   void func_000476A0(char *, float *, float *);
   __declspec(align(16)) float camMtx[16];
-  __declspec(align(16)) float m[16];
   __declspec(align(16)) float out[16];
   float cam[4];
   MoverVec here;
@@ -106,6 +105,7 @@ void func_00015F30(char *a)
   case 0: {
     float v[4];
     MoverVec w;
+    __declspec(align(16)) float m[16];
     anim = object_get_property(a, D_001D2968, 0);
     anim_play(a + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
     s->state = 1;
@@ -137,6 +137,7 @@ void func_00015F30(char *a)
   case 3: {
     float v[4];
     MoverVec w;
+    __declspec(align(16)) float m[16];
     if (anim_is_playing(a + 0x64))
       break;
     func_00110060(*(int *)(a + 0x2c), m);
@@ -176,6 +177,7 @@ void func_00015F30(char *a)
     target = s->unkA4;
     break;
   case 6: {
+    __declspec(align(16)) float m[16];
     __declspec(align(16)) float m2[16];
     MoverVec v;
     step = *s->speedA * 0.5f;
@@ -203,6 +205,7 @@ void func_00015F30(char *a)
     break;
   }
   case 7: {
+    __declspec(align(16)) float m[16];
     MoverVec v;
     unsigned int i;
     int best;
