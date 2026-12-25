@@ -66,6 +66,8 @@ int _func_00127A60(int p)
   return _func_00116FB0(*(int *)(p + 0x50));
 }
 
+int func_00127A70(int p) { return *(int *)(*(int *)(p + 0xc) + 0x4c) - 1; }
+
 unsigned char func_00127A80(int param1, int param2)
 {
   float func_001165C0(...);
