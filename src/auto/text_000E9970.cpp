@@ -80,8 +80,8 @@ static __declspec(noinline) void func_000E9970(Mover *s)
         D_00323E94 = func_00131250(d) * speed;
         speed = random_from(2000.0f, 1000.0f);
         D_00323E98 = func_00131230(d) * speed;
-        s->state = 4;
       }
+      s->state = 4;
     }
     return;
   case 4:
