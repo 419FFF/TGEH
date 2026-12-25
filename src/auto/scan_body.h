@@ -107,6 +107,7 @@
 #else
     bool found;
 #endif
+#endif
 
     vec3_add(mid, d, e);
     _func_0012ECA0(mid, 0.5f);
