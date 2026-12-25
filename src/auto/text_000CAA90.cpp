@@ -289,28 +289,28 @@ void func_000CB2F0(void)
 #pragma optimize("y", on)
 void func_000CB3E0(int a, int b)
 {
-    extern char D_00318E40[];
-    extern char D_00318E4C[];
+    struct S { int *obj; int u4, u8; int val; int pad[44]; };
+    extern int D_00318E40_[];
+    extern int D_00318E40[];
+    extern int D_00318E4C[];
+    S *t = (S *)D_00318E40;
     int func_00110060(...);
     int func_0012F7A0(...);
-    int vec3_sub(...);
-    int vec3_add_to(...);
+    int func_0012E6D0(...);
+    int func_0012E590(...);
     int func_0012E650(...);
     int func_001105E0(...);
     int func_00110000(...);
-    int *pa;
-    int *pb;
-    int tmp;
+    int tmp = D_00318E4C[a * 48];
+    int *pa = *(int **)((char *)D_00318E40 + a * 0xc0);
+    int *pb = t[b].obj;
+    D_00318E4C[a * 48] = D_00318E4C[b * 48];
+    D_00318E4C[b * 48] = tmp;
     __declspec(align(16)) char m1[64];
     __declspec(align(16)) char m2[64];
     int v1[4];
     int v2[4];
     int diff[3];
-    tmp = *(int *)(D_00318E4C + a * 0xc0);
-    pa = *(int **)(D_00318E40 + a * 0xc0);
-    pb = *(int **)(D_00318E40 + b * 0xc0);
-    *(int *)(D_00318E4C + a * 0xc0) = *(int *)(D_00318E4C + b * 0xc0);
-    *(int *)(D_00318E4C + b * 0xc0) = tmp;
     func_00110060(pa, m1);
     func_00110060(pb, m2);
     v1[0] = pa[0];
@@ -321,8 +321,8 @@ void func_000CB3E0(int a, int b)
     v2[1] = pb[1];
     v2[2] = pb[2];
     func_0012F7A0(v2, m2);
-    vec3_sub(diff, v1, v2);
-    vec3_add_to(m2 + 0x30, diff);
+    func_0012E6D0(diff, v1, v2);
+    func_0012E590(m2 + 0x30, diff);
     func_0012E650(m1 + 0x30, diff);
     func_001105E0(pa, m1, 0);
     func_001105E0(pb, m2, 0);
