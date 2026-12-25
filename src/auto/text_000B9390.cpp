@@ -269,6 +269,7 @@ void func_000B9EE0(int param_1)
 }
 
 extern "C" void * __cdecl memset(void *, int, unsigned int);
+extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 int func_000BA0F0(void)
 {

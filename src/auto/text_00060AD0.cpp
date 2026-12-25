@@ -66,6 +66,7 @@ unsigned char func_00060C20(int p1, Vec60 *p2, Vec60 *p3)
   int func_00110A80(...);
   bool result = false;
   Vec60 pos;
+  Vec60 *end;
   pos.x = p2->x; pos.y = p2->y; pos.z = p2->z; pos.w = p2->w;
   unsigned int i, j;
 
@@ -74,7 +75,8 @@ unsigned char func_00060C20(int p1, Vec60 *p2, Vec60 *p3)
     D_0032F710 = D_00313B1C; D_0032F718 = 1000; D_0032F71C = 0x40; D_0032F714 = 0;
     D_0032F73C = 0; D_0032F738 = 0; D_0032F734 = 0; D_0032F740 = 0;
     Vec60 hit = pos;
-    if (func_00060AD0(D_002EEF74[i], p1, &hit)) {
+    end = &hit;
+    if (func_00060AD0(D_002EEF74[i], p1, end)) {
       unsigned int count = D_0032F714;
       Ent60 *triangles = D_0032F710;
       for (j = 0; j < count; j++) {
@@ -86,7 +88,8 @@ unsigned char func_00060C20(int p1, Vec60 *p2, Vec60 *p3)
             return true;
           }
           Ent60 *tri = &triangles[j];
-          func_00110A80(p1, &pos, tri->a, tri->b, tri->c, &pos, 0);
+          end = &pos;
+          func_00110A80(p1, end, tri->a, tri->b, tri->c, end, 0);
           result = true;
         }
       }

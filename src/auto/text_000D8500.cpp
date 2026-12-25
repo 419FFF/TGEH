@@ -426,29 +426,32 @@ void func_000D8EC0(void)
   char func_000D8410(Cursor *, char);
   char func_000D79D0(Cursor *, Cursor *, int);
   void func_000D85F0(Cursor *, int);
+  struct C { static __forceinline void next(int &out, int &v) { out = v + 1; v = out; } };
   char dir = -1;
   Work *w = (Work *)D_0031E508;
   Cursor cur;
   short x, y;
   float fx, fy;
 
-  int count = w->unkDA94 + 1;
-  w->unkDA94 = count;
+  int count;
+  C::next(count, w->unkDA94);
   if (!w->unkDA98)
     return;
   cur = w->cur;
-  PadSys *sys = (PadSys *)D_00307D08;
-  Pad *a = &sys->pads[D_00313B34];
-  Pad *b = &sys->pads[D_00313AD0];
-  x = a->held;
-  fx = a->x;
-  y = -b->held;
-  fy = b->x;
-  if (!(x | y) && 0.0f == fx && 0.0f == fy) {
-    fx = sys->pads[13].x - sys->pads[12].x;
-    x = sys->pads[13].held - sys->pads[12].held;
-    y = sys->pads[11].held - sys->pads[10].held;
-    fy = sys->pads[10].x - sys->pads[11].x;
+  x = ((PadSys *)D_00307D08)->pads[D_00313B34].held;
+  fx = ((PadSys *)D_00307D08)->pads[D_00313B34].x;
+  y = -((PadSys *)D_00307D08)->pads[D_00313AD0].held;
+  fy = ((PadSys *)D_00307D08)->pads[D_00313AD0].x;
+  if (!(x | y) && fx == 0.0f && fy == 0.0f) {
+    Pad *pads = ((PadSys *)D_00307D08)->pads;
+    x = pads[13].held;
+    x = x - pads[12].held;
+    y = pads[11].held;
+    y = y - pads[10].held;
+    fx = pads[13].x;
+    fx -= pads[12].x;
+    fy = pads[10].x;
+    fy -= pads[11].x;
   }
   if (!(x | y)) {
     if (w->unkDA91 && count >= 4) {

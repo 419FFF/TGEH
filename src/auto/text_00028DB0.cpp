@@ -174,9 +174,9 @@ void func_00028F60(int param_1)
                     func_00028EF0(object->model, (unsigned int)&matrix, 1, 0);
                     if ((double)D_001D27B8 == (double)object->timer) {
                         if (object->minX < D_001D2888) {
-                            min.x = object->minX;
                             min.y = object->minY;
                             max.x = object->maxX;
+                            min.x = object->minX;
                             max.y = object->maxY;
                             func_0007E420(object->box, &max, &min, 50.0f);
                         }

@@ -176,7 +176,7 @@ int func_0012E460(void *f)
             if (tag[0] == 'd' && tag[1] == 'a' && tag[2] == 't' && tag[3] == tag[1]) {
                 obj[7] = func_00131FB0(f);
                 obj[8] = size.v;
-                size.v = *(volatile unsigned int *)&obj[8];
+                size.v = *(volatile unsigned int *)&size.v;
             }
 skip:
             func_00131EB0(f, size.v, 1);

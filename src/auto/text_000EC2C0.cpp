@@ -96,20 +96,7 @@ void func_000EC520(int param_1, int *param_2)
   return;
 }
 
-void func_000EC540(int p, unsigned int *a)
-{
-  float func_0013E9E0(unsigned int);
-  unsigned char *o = (unsigned char *)p;
-
-  *(float *)(o + 0x6c) = func_0013E9E0(a[0]);
-  *(float *)(o + 0x70) = func_0013E9E0(a[1]);
-  *(float *)(o + 0x74) = func_0013E9E0(a[2]);
-  *(float *)(o + 0x78) = func_0013E9E0(a[3]);
-  *(float *)(o + 0x7c) = func_0013E9E0(a[4]);
-  *(float *)(o + 0x80) = func_0013E9E0(a[5]);
-  *(float *)(o + 0x84) = func_0013E9E0(a[6]);
-  *(unsigned short *)(o + 0x9c) |= 0x400;
-}
+void func_000EC540(int p,unsigned int*a){float func_0013E9E0(unsigned int);unsigned char*o=(unsigned char*)p; *(float*)(o+0x6c)=func_0013E9E0(a[0]); *(float*)(o+0x70)=func_0013E9E0(a[1]); *(float*)(o+0x74)=func_0013E9E0(a[2]); *(float*)(o+0x78)=func_0013E9E0(a[3]); *(float*)(o+0x7c)=func_0013E9E0(a[4]); *(float*)(o+0x80)=func_0013E9E0(a[5]); *(float*)(o+0x84)=func_0013E9E0(a[6]); *(unsigned short*)(o+0x9c)|=0x400;}
 
 /* 0x000EC5B0: the analysis still counts it as the end of func_000EC540 */
 void func_000EC5B0(int p)

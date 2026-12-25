@@ -296,13 +296,14 @@ extern float __cdecl _func_0012EA60(void *);
 extern void __cdecl vec3_scale(void *, void *, int);
 extern int * __cdecl object_get_property(int, void *, int);
 #pragma optimize("y", on)
+extern void __cdecl _func_0012FE20(void *, int, float, int);
 void __cdecl _func_000BEE40(char param_1, float param_2)
 {
   __declspec(align(16)) ShotMatrix m;
   __declspec(align(16)) ShotMatrix playerMatrix;
   __declspec(align(16)) ShotMatrix rot;
   ShotVec4 a;
-  ShotVec b;
+  BeamVec b;
   ShotVec dir;
   ShotList **owner = &((ShotOwner *)D_00314D90)->list;
   ShotList *list = *owner;
@@ -320,7 +321,7 @@ void __cdecl _func_000BEE40(char param_1, float param_2)
         a.z = ((ShotOwner *)D_00314D90)->pos.z;
         a.z += ((ShotOwner *)D_00314D90)->radius * 2.0f;
         _func_0012F7A0(&a, &m);
-        b = list->objs[i]->pos;
+        b = *(BeamVec *)&list->objs[i]->pos;
         m.pos.x = a.x;
         m.pos.y = a.y;
         m.pos.z = a.z;
@@ -330,10 +331,11 @@ void __cdecl _func_000BEE40(char param_1, float param_2)
         m.pos.y -= 30.0f;
         playerMatrix.pos.y = m.pos.y;
         vec3_sub(&dir, &playerMatrix.pos, &m.pos);
-        if (dir.y != 0.0f)
-          _func_0012FE20(&m, 0.0f, _func_00131610(dir.x, dir.z) + ang, 0.0f);
+        float zero = 0.0f;
+        if (dir.z != zero)
+          _func_0012FE20(&m, zero, _func_00131610(dir.x, dir.z) + ang, zero);
         else
-          _func_0012FE20(&m, 0.0f, ang, 0.0f);
+          _func_0012FE20(&m, zero, ang, zero);
         _func_001105E0(list->objs[i]->node, &m, 0);
         _func_00110000(list->objs[i]->node);
         if (vec3_length(&dir) > 50.0f)

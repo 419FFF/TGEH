@@ -439,57 +439,97 @@ void _func_000210D0(char *a)
     }
 }
 
+extern "C" void *__cdecl memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
 void func_00021140(int o)
 {
- extern int D_00307D04; extern char D_001D32BC, D_001D32B4, D_001D32A0, D_001D3294, D_001D3288, D_001D327C, D_001D3270, D_001D3264, D_001D3258, D_001D3248, D_001D323C, D_001D2E3C;
- extern float D_001D27F8, D_001D27B8;
- int func_00116800(...); int func_00116A90(...); int func_00116820(...); int func_0009D110(...); int func_001105E0(...); int func_00110000(...);
- int *object_get_property(...); int vec3_rotate(...); float func_00131220(...); void func_0012ECA0(int, float); int vec3_sub(...); float func_00131760(...); int func_00020F20(...);
- int *s; float *f; float r; int *q; float *g; int *e; int i;
- func_00116800(D_00307D04);
- *(int *)(o + 0x110) = func_00116A90(0xd0, 1, 1);
- func_00116820();
- s = *(int **)(o + 0x110);
- f = (float *)s;
- for (i = 0; i < 0x34; i++) s[i] = 0;
- func_0009D110(o, s + 4);
- func_001105E0(*(int *)(o + 0x2c), s + 4, 0);
- func_00110000(*(int *)(o + 0x2c));
- q = object_get_property(o, &D_001D32BC, 0);
- r = 200.0f;
- if (q) r = *(float *)q;
- g = (float *)object_get_property(o, &D_001D32B4, 0);
- if (g) f[0x2d] = *g * D_001D27F8; else f[0x2d] = 1000.0f;
- g = (float *)object_get_property(o, &D_001D32A0, 0);
- if (g && g[0] == D_001D27B8 && g[1] == D_001D27B8 && g[2] == D_001D27B8) {
-  f[0x14] = 0; f[0x15] = 1.0f; f[0x16] = 0;
- } else {
-  f[0x14] = 0; f[0x15] = 0; f[0x16] = 1.0f;
-  vec3_rotate(s + 0x14, s + 4);
- }
- func_0012ECA0((int)(s + 0x14), func_00131220(r * f[0x2d] + r * f[0x2d]) / f[0x15]);
- q = object_get_property(o, &D_001D3294, 0);
- if (q) s[0x29] = *q;
- g = (float *)object_get_property(o, &D_001D3288, 0);
- if (g) f[0x2a] = *g - f[0x29];
- q = object_get_property(o, &D_001D327C, 0);
- if (q) { s[0x20] = q[0]; s[0x21] = q[1]; s[0x22] = q[2]; }
- q = object_get_property(o, &D_001D3270, 0);
- if (q) vec3_sub(s + 0x23, q, s + 0x20);
- g = (float *)object_get_property(o, &D_001D3264, 0);
- if (g) f[0x2c] = f[0x11] + *g; else s[0x2c] = s[0x11];
- g = (float *)object_get_property(o, &D_001D3258, 0);
- if (g && *g != D_001D27B8) *(char *)(s + 0x2f) = 1;
- s[0x2e] = (int)object_get_property(o, &D_001D3248, 0);
- s[0] = 1;
- g = (float *)object_get_property(o, &D_001D323C, 0);
- if (g) { f[0x2b] = func_00131760() * *g; s[0] = 0; }
- s[1] = 0;
- q = object_get_property(o, &D_001D2E3C, 0);
- if (q) s[0x30] = func_00020F20(*q);
- s[0x31] = 0xff;
-}
+  extern void *D_00307D04;
+  extern char D_001D32BC, D_001D32B4, D_001D32A0, D_001D3294, D_001D3288, D_001D327C, D_001D3270, D_001D3264, D_001D3258, D_001D3248, D_001D323C, D_001D2E3C;
+  int func_00116800(...); int func_00116A90(...); int func_00116820(...); int func_0009D110(...);
+  int func_001105E0(...); int func_00110000(...);
+  int *func_0009C7A0(...);
+  int func_0012F610(...);
+  float func_00131220(float);
+  void func_0012ECA0(float *, float);
+  int func_0012E6D0(...);
+  float func_00131760(...);
+  int func_00020F20(...);
+  int obj = o;
+  int *s;
+  float *f;
+  float r;
+  int *q;
+  float *g;
 
+  func_00116800(D_00307D04);
+  *(int *)(obj + 0x110) = func_00116A90(0xd0, 1, 1);
+  func_00116820();
+  s = *(int **)(obj + 0x110);
+  f = (float *)s;
+  memset(s, 0, 0xd0);
+  func_0009D110(obj, s + 4);
+  func_001105E0(*(int *)(obj + 0x2c), s + 4, 0);
+  func_00110000(*(int *)(obj + 0x2c));
+  q = func_0009C7A0(obj, &D_001D32BC, 0);
+  r = 200.0f;
+  if (q)
+    r = *(float *)q;
+  g = (float *)func_0009C7A0(obj, &D_001D32B4, 0);
+  if (g)
+    f[0x2d] = *g * 1000.0f;
+  else
+    f[0x2d] = 1000.0f;
+  g = (float *)func_0009C7A0(obj, &D_001D32A0, 0);
+  if (g && g[0] == 0.0f && g[1] == 0.0f && g[2] == 0.0f) {
+    float *v = f + 0x14;
+    v[0] = 0.0f;
+    v[1] = 1.0f;
+    v[2] = 0.0f;
+  } else {
+    float *v = f + 0x14;
+    v[0] = 0.0f;
+    v[1] = 0.0f;
+    v[2] = 1.0f;
+    func_0012F610(v, s + 4);
+  }
+  r = func_00131220(r * f[0x2d] * 2.0f) / f[0x15];
+  func_0012ECA0(f + 0x14, r);
+  q = func_0009C7A0(obj, &D_001D3294, 0);
+  if (q)
+    s[0x29] = *q;
+  g = (float *)func_0009C7A0(obj, &D_001D3288, 0);
+  if (g)
+    f[0x2a] = *g - f[0x29];
+  q = func_0009C7A0(obj, &D_001D327C, 0);
+  if (q) {
+    s[0x20] = q[0];
+    s[0x21] = q[1];
+    s[0x22] = q[2];
+  }
+  q = func_0009C7A0(obj, &D_001D3270, 0);
+  if (q)
+    func_0012E6D0(s + 0x23, q, s + 0x20);
+  g = (float *)func_0009C7A0(obj, &D_001D3264, 0);
+  if (g)
+    f[0x2c] = f[0x11] + *g;
+  else
+    s[0x2c] = s[0x11];
+  g = (float *)func_0009C7A0(obj, &D_001D3258, 0);
+  if (g && *g != 0.0f)
+    *(char *)(s + 0x2f) = 1;
+  s[0x2e] = (int)func_0009C7A0(obj, &D_001D3248, 0);
+  s[0] = 1;
+  g = (float *)func_0009C7A0(obj, &D_001D323C, 0);
+  if (g) {
+    f[0x2b] = func_00131760() * *g;
+    s[0] = 0;
+  }
+  s[1] = 0;
+  q = func_0009C7A0(obj, &D_001D2E3C, 0);
+  if (q)
+    s[0x30] = func_00020F20(*q);
+  s[0x31] = 0xff;
+}
 void func_00021410(int param_1)
 {
  int func_00020DC0(...);

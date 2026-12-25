@@ -286,7 +286,7 @@ int func_00145F63(int arg) {
         result = 0;
     }
     } __finally {
-        void (__cdecl *unlock)(void) = func_0014607B;
+        void (*unlock)(void) = func_0014607B;
         unlock();
     }
     return result;

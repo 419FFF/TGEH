@@ -52,10 +52,10 @@ char func_0005DE30(void)
   char changed;
   unsigned int i;
   unsigned int n, cnt;
-  int p;
+  CollisionTri *tris;
   float d;
   M5DE m120;
-  int d8[18];
+  CollisionTri *d8[18];
   char m90[0x40];
   char m50[0x40];
   V3 v144, v138, v12c, v154;
@@ -75,20 +75,20 @@ char func_0005DE30(void)
       }
     }
     cnt = D_0032F710.count;
-    p = D_0032F710.buffer;
-    for (n = 0; n < cnt; n++, p += 0x40) {
-      func_0012E6D0(&v12c, p + 0x10, p);
-      func_0012E6D0(&v138, p + 0x20, p);
+    tris = (CollisionTri *)D_0032F710.buffer;
+    for (n = 0; n < cnt; n++) {
+      func_0012E6D0(&v12c, &tris[n].b, &tris[n]);
+      func_0012E6D0(&v138, &tris[n].c, &tris[n]);
       func_0012EE00(&v144, &v12c, &v138);
       func_0012EA60(&v144);
-      func_0012E6D0(&v154, &g_cameraPosition, p);
+      func_0012E6D0(&v154, &g_cameraPosition, &tris[n]);
       d = func_0012E8C0(&v154, &v144);
       if (d < D_002EEE68 && d > D_001D27B8) {
         func_0012ECA0(&v144, (D_001D314C + D_002EEE68) - d);
-        d8[0] = p;
-        func_0012E650((V3 *)p, &g_cameraPosition);
-        func_0012E650((V3 *)(d8[0] + 0x10), &g_cameraPosition);
-        func_0012E650((V3 *)(d8[0] + 0x20), &g_cameraPosition);
+        d8[0] = &tris[n];
+        func_0012E650(&d8[0]->a, &g_cameraPosition);
+        func_0012E650(&d8[0]->b, &g_cameraPosition);
+        func_0012E650(&d8[0]->c, &g_cameraPosition);
         func_0005D780(d8, &v154);
         func_0012E590(&g_cameraPosition, &v154);
         func_0012EA60(&v154);

@@ -35,16 +35,36 @@ unsigned __int64 __emulu(unsigned int, unsigned int);
 #pragma intrinsic(__emulu)
 unsigned long long __stdcall func_0013EEB0(unsigned int a, unsigned int b, unsigned int c, unsigned int d)
 {
-    unsigned int lo = a * c;
-    if ((d | b) == 0)
-        return ((unsigned long long)a * c);
-    unsigned int hi = b * c + a * d;
-    return ((unsigned long long)hi << 32) | lo;
+  long long new_var3;
+  unsigned int lo = a * c;
+  unsigned int new_var2;
+  volatile unsigned char new_var;
+  new_var3 = 1;
+  lo = ((unsigned long long) a) * c;
+  new_var2 = d;
+  if (new_var3)
+  {
+    {
+      do
+      {
+      }
+      while (0);
+      b += 0;
+      new_var = lo;
+      return (unsigned int) new_var;
+    }
+    if (!(b | new_var2))
+    {
+    }
+  }
+  unsigned int hi = (b * c) + (((char) a) * new_var2);
+  new_var = (((unsigned long long) hi) << 32) | lo;
+  return new_var;
 }
 void __cdecl _func_0013EEE4(void)
 {
   __try {
-  } __except(1) {
+  } __finally {
   }
 }
 
@@ -56,15 +76,49 @@ extern int _D_002E8EE0;
 extern "C" void __writefsdword(unsigned long, unsigned long);
 #pragma intrinsic(__writefsdword)
 void __fastcall _func_0013EF1F(unsigned long *frame) { __writefsdword(0,frame[-4]); }
-#pragma optimize("y", off)
-void __stdcall func_0013F00A(int *param_1)
+
+extern "C" int func_0013EF30(int *record, int *frame, int context, int dispatcher)
 {
-  int func_0013F06A(...);
-  int x = *param_1;
-  int a = param_1[7];
-  int b = param_1[6];
-  func_0013F06A(b, a);
+    int pointers[2];
+    int level;
+    int *table;
+    int result;
+
+    if (record[1] & 6) {
+        ((void (__cdecl *)(int *, int))0x13F06A)(frame, -1);
+        return 1;
+    }
+    pointers[0] = (int)record;
+    pointers[1] = context;
+    frame[-1] = (int)pointers;
+    level = frame[3];
+    table = (int *)frame[2];
+    while (level != -1) {
+        if (table[level * 3 + 1] != 0) {
+            result = ((int (__cdecl *)(void))table[level * 3 + 1])();
+            if (result != 0) {
+                if (result < 0)
+                    return 0;
+                table = (int *)frame[2];
+                ((void (__cdecl *)(int *))0x13F028)(frame);
+                ((void (__cdecl *)(int *, int))0x13F06A)(frame, level);
+                ((void (__stdcall *)(int))0x13F0FE)(1);
+                frame[3] = table[level * 3];
+                ((void (__cdecl *)(void))table[level * 3 + 2])();
+            }
+        }
+        table = (int *)frame[2];
+        level = table[level * 3];
+    }
+    return 1;
 }
-#pragma optimize("y", on)
+
+#pragma optimize("ty", on)
+void __stdcall func_0013F00A(const volatile int *frame) {
+    void __cdecl func_0013F06A(int, int);
+    (void)frame[0];
+    func_0013F06A(frame[6], frame[7]);
+}
+#pragma optimize("", on)
 struct Wrapper_0013E4C4 { void func_0013E4C4(void); };
 

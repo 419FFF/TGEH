@@ -10,16 +10,16 @@ void func_000156D0(char* object)
     void func_0004FA80(...);
     void func_00056D50(...);
     void func_00056C00(...);
-    void enemy_sense_player(...);
+    void func_00047960(...);
     void func_000120B0(void*, float, int, int);
-    int* object_get_property(...);
-    void anim_play(...);
-    int anim_is_playing(...);
+    int* func_0009C7A0(...);
+    void func_000A22B0(...);
+    int func_000A2370(...);
     void func_00115170(...);
-    void vec3_sub(...);
+    void func_0012E6D0(...);
     void func_00110060(...);
-    void vec3_rotate(...);
-    void vec3_add_to(...);
+    void func_0012F610(...);
+    void func_0012E590(...);
     void func_001105E0(...);
     void func_00110000(...);
     float func_00047510(...);
@@ -41,7 +41,7 @@ void func_000156D0(char* object)
         func_00056D50(object, state + 2);
     case 1:
         func_00056C00(object, state + 2);
-        enemy_sense_player(object, state + 0x1d, state[0x26], 0, 0, 0);
+        func_00047960(object, state + 0x1d, state[0x26], 0, 0, 0);
         if (object[0x174]) {
             char* trigger = object + 0x150;
             state[0] = 3;
@@ -61,30 +61,30 @@ void func_000156D0(char* object)
         break;
     case 3:
     {
-        int* clip = object_get_property(object, &D_001D2A74, 0);
-        anim_play(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
+        int* clip = func_0009C7A0(object, &D_001D2A74, 0);
+        func_000A22B0(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
         state[0] = 4;
     }
     case 4:
-        if (!anim_is_playing(object + 0x64)) {
+        if (!func_000A2370(object + 0x64)) {
             int first[16], last[16], matrix[16], direction[3];
             int* position = matrix + 12;
-            int* clip = object_get_property(object, &D_001D2A74, 0);
+            int* clip = func_0009C7A0(object, &D_001D2A74, 0);
             state[0] = 5;
-            anim_play(object + 0x64, 1, clip[0], clip[0], clip[2], 0);
+            func_000A22B0(object + 0x64, 1, clip[0], clip[0], clip[2], 0);
             func_00115170(*(int*)(object + 0x98), 0, first);
-            anim_play(object + 0x64, 1, clip[1], clip[1], clip[2], 0);
+            func_000A22B0(object + 0x64, 1, clip[1], clip[1], clip[2], 0);
             func_00115170(*(int*)(object + 0x98), 0, last);
-            vec3_sub(direction, last + 12, first + 12);
+            func_0012E6D0(direction, last + 12, first + 12);
             func_00110060(*(int*)(object + 0x2c), matrix);
-            vec3_rotate(direction, matrix);
-            vec3_add_to(position, direction);
+            func_0012F610(direction, matrix);
+            func_0012E590(position, direction);
             func_001105E0(*(int*)(object + 0x2c), matrix, 0);
             func_00110000(*(int*)(object + 0x2c));
-            clip = object_get_property(object, &D_001D2A60, 0);
-            anim_play(object + 0x64, 2, clip[0], clip[1], clip[2], 0);
+            clip = func_0009C7A0(object, &D_001D2A60, 0);
+            func_000A22B0(object + 0x64, 2, clip[0], clip[1], clip[2], 0);
             *(float*)(state + 0xb3) = func_00047510(matrix[8], matrix[10]);
-            clip = object_get_property(object, &D_001D2A54, 0);
+            clip = func_0009C7A0(object, &D_001D2A54, 0);
             func_00047DA0(state + 0x97, state[1], (double)*(float*)(state + 0x24) * D_001D27F4, -2, clip[0], position);
             state[0xb4] = position[0];
             state[0xb5] = position[1];
@@ -125,9 +125,9 @@ void func_000156D0(char* object)
         matrix[13] = state[0xb5];
         func_001105E0(*(int*)(object + 0x2c), matrix, 0);
         if (object[0x174]) {
-            if (func_00011D40(object) != (float)(double)D_001D27B8) {
-                int* clip = object_get_property(object, &D_001D2A3C, 0);
-                anim_play(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
+            if (func_00011D40(object) != D_001D27B8) {
+                int* clip = func_0009C7A0(object, &D_001D2A3C, 0);
+                func_000A22B0(object + 0x64, 1, clip[0], clip[1], clip[2], 0x3e4ccccd);
                 unsigned int frames = clip[1] - clip[0];
                 float duration = (float)frames;
                 func_000120B0(object + 0x150, duration / *(float*)(clip + 2), 0, 0);
@@ -147,7 +147,7 @@ void func_000156D0(char* object)
         break;
     }
     case 6:
-        if (!anim_is_playing(object + 0x64))
+        if (!func_000A2370(object + 0x64))
             state[0] = 7;
         break;
     }

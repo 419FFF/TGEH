@@ -426,7 +426,6 @@ int __stdcall func_0010A1F6(int unused)
   extern int __stdcall _func_0010B145(int, int, int);
   extern unsigned int D_003252D4;
   struct TlsInfo { char active; int offset; };
-  struct Thread { __forceinline static int Current() { int t = __readfsdword(0x28); _ReadWriteBarrier(); return t; } };
   int block;
   TlsInfo *info;
 
@@ -438,13 +437,17 @@ int __stdcall func_0010A1F6(int unused)
   else
     info = 0;
   if (info) {
+    int *slots;
+    int offset;
+    int thread;
     _ReadWriteBarrier();
-    int thread = Thread::Current();
-    char **slots = (char **)__readfsdword(4);
+    thread = __readfsdword(0x28);
     _ReadWriteBarrier();
-    char *data = slots[D_003252D4] - *(int *)(thread + 0x28);
+    slots = (int *)__readfsdword(4);
+    _ReadWriteBarrier();
+    offset = slots[D_003252D4] - *(int *)(thread + 0x28);
     info->active = 1;
-    info->offset = (int)(data + 8);
+    info->offset = offset + 8;
   }
   _func_0010B6A6();
   _func_0010B64E();

@@ -477,6 +477,7 @@ void _func_0004A580(int a)
     void func_0004A460(int, Patrol *, bool);
     extern float D_001D27B8;
     float f;
+    float v[3];
     char *q = (char *)(a + 0x150);
     Patrol *s = *(Patrol **)(a + 0x110);
 
@@ -518,13 +519,13 @@ void _func_0004A580(int a)
     }
     switch (s->state) {
     case 0:
-        if (((double)s->backRate == (double)D_001D27B8) && func_000A21A0(s->animBack)) {
+        if (((double)D_001D27B8 == (double)s->backRate) && func_000A21A0(s->animBack)) {
             int n;
             func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
             n = *(unsigned short *)(**(int **)(s->animBack + 0x10) + 0x1a);
             s->backRate = *s->speed * (n * 0.041666668f);
         }
-        if (((double)s->forwardRate == (double)D_001D27B8) && func_000A21A0(s->animForward)) {
+        if (((double)D_001D27B8 == (double)s->forwardRate) && func_000A21A0(s->animForward)) {
             int n;
             func_000A1D10(s->animForward, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
             n = *(unsigned short *)(**(int **)(s->animForward + 0x10) + 0x1a);
@@ -551,13 +552,14 @@ void _func_0004A580(int a)
         break;
     case 2:
         if (func_000A1F50(s->animForward) == 0) {
-            if (enemy_sense_player(a, s->sense, 0, 0, 9, 0) & 1) {
-                if (!func_0004A2A0(a, s)) {
-                    func_000A1D10(s->animAttack, 1, 0, 6, 24.0f, 0.1f);
-                    s->state = 10;
-                }
-            } else {
+            if (!(enemy_sense_player(a, s->sense, 0, 0, 9, 0) & 1)) {
                 s->state = 0;
+                _ReadWriteBarrier();
+                break;
+            }
+            if (!func_0004A2A0(a, s)) {
+                func_000A1D10(s->animAttack, 1, 0, 6, 24.0f, 0.1f);
+                s->state = 10;
             }
             if (s->state != 2)
                 break;
@@ -566,13 +568,14 @@ void _func_0004A580(int a)
         break;
     case 3:
         if (func_000A1F50(s->animBack) == 0) {
-            if (enemy_sense_player(a, s->sense, 0, 0, 9, 0) & 1) {
-                if (!func_0004A2A0(a, s)) {
-                    func_000A1D10(s->animAttack, 1, 0, 6, 24.0f, 0.1f);
-                    s->state = 10;
-                }
-            } else {
+            if (!(enemy_sense_player(a, s->sense, 0, 0, 9, 0) & 1)) {
                 s->state = 0;
+                _ReadWriteBarrier();
+                break;
+            }
+            if (!func_0004A2A0(a, s)) {
+                func_000A1D10(s->animAttack, 1, 0, 6, 24.0f, 0.1f);
+                s->state = 10;
             }
             if (s->state != 3)
                 break;
@@ -626,8 +629,9 @@ void _func_0004A580(int a)
     case 8:
         if (!s->landed)
             func_0004A460(a, s, false);
-        if (func_000A1F50(s->animBlock) == 0)
+        if (func_000A1F50(s->animBlock) == 0) {
             s->state = 0;
+        }
         break;
     case 5:
         func_000A1D10(s->animAttack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
@@ -636,9 +640,10 @@ void _func_0004A580(int a)
     case 6:
         if (!s->landed)
             func_0004A460(a, s, false);
-        if (func_000A1F50(s->animAttack) == 0)
-            s->state = 0;
-        break;
+        if (func_000A1F50(s->animAttack) != 0)
+            goto done;
+        s->state = 0;
+        goto done;
     case 10:
         if (!func_0004A2A0(a, s)) {
             float frame = func_000A1EE0(s->animAttack);
@@ -650,8 +655,8 @@ void _func_0004A580(int a)
         }
         break;
     case 11: {
-        float reach = func_00047C90(a, 0, 0);
-        reach = func_00047C90(a, 0, 0) * reach;
+        struct H { static __forceinline float mul(float x, float y) { return x * y; } };
+        float reach = H::mul(func_00047C90(a, 0, 0), func_00047C90(a, 0, 0));
         float own = length_sq_xz((float *)(a + 0x30));
         if (reach <= length_sq_xz((float *)(g_player + 0x30)) + own) {
             if (reach < own) {
@@ -697,9 +702,10 @@ void _func_0004A580(int a)
         break;
     }
     case 12:
-        if (func_000A1F50(s->animAttack) == 0)
-            s->state = 0;
-        break;
+        if (func_000A1F50(s->animAttack) != 0)
+            goto done;
+        s->state = 0;
+        goto done;
     case 13:
         if (D_00307D6C) {
             func_0004F290(a);
@@ -814,17 +820,19 @@ void _func_0004A580(int a)
         }
         break;
     }
+done:
     {
         float d[3];
-        float v[3];
-        __declspec(align(16)) float m[16];
+        __declspec(align(16)) float mm[2][16];
+        float (&m2)[16] = mm[0];
+        float (&m)[16] = mm[1];
         func_0012F120(m);
         IN(v, 0) = IN(a, 0xe8);
         IN(v, 8) = IN(a, 0xf0);
+        _ReadWriteBarrier();
         v[1] = 0.0f;
         func_000475E0(m, v, s->pos, s->angle, 0);
         if (s->state != 4) {
-            __declspec(align(16)) float m2[16];
             func_00110060(IN(a, 0x2c), m2);
             vec3_sub(d, m + 12, m2 + 12);
             if (func_0012E9D0(d) > 1e-6f && !(CH(a, 0x10) & 0x20))

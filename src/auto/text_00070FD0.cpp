@@ -172,8 +172,6 @@ l536:
             return 3;
         }
         break;
-    case 0x2b: case 0x2d: case 0x30:
-        break;
     case 0x2f:
         NAV(1)
         if (ok) {

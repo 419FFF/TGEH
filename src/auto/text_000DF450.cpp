@@ -603,7 +603,7 @@ static __forceinline void light_inline(char &flag, int mesh, int on)
 #pragma optimize("y", on)
 void func_000DF450(void)
 {
-#define K 2
+#define K (2 | 128)
 #include "water_puzzle_update.h"
 }
 #undef D_0031FD00

@@ -9,7 +9,7 @@ extern void func_00120F60(float);
 extern void func_00120F70(float);
 extern float func_00121A30(const char *);
 extern float func_001219C0(const char *);
-extern float _D_001D527C; extern float _D_001D27B4; extern float _D_001D27EC; extern float _D_001D2E1C; extern void func_00120F60(float); extern void func_00120F70(float); extern float func_00121A30(const char *); extern float func_001219C0(const char *); void func_00071D50(int param_1, char *param_2, char *param_3, char *param_4, float param_5, float param_6) { char buffer[512]; volatile char state=10; float a,b,c,d,e,f; func_00120F60(0.9f);func_00120F70(0.9f);a=param_1?func_00121A30((char *)param_1):0.0f;b=param_2?func_00121A30(param_2):0.0f;c=((_D_001D527C-a)+b)*_D_001D27B4+b+a;d=param_1?func_001219C0((char *)param_1):0.0f;e=param_2?func_001219C0(param_2):0.0f;f=param_3?func_001219C0(param_3):0.0f;buffer[0]=state;}
+extern float _D_001D527C; extern float _D_001D27B4; extern float _D_001D27EC; extern float _D_001D2E1C; extern void func_00120F60(float); extern void func_00120F70(float); extern float func_00121A30(const char *); extern float func_001219C0(const char *); void func_00071D50(int param_1, char *param_2, char *param_3, char *param_4, float param_5, float param_6) { char buffer[512]; volatile char state=0; float a,b,c,d,e,f; func_00120F60(0.9f);func_00120F70(0.9f); a=param_1?func_00121A30((char *)param_1):0.0f; b=param_2?func_00121A30(param_2):0.0f; c=((_D_001D527C-a)+b)*_D_001D27B4+b+a; d=param_1?func_001219C0((char *)param_1):0.0f; e=param_2?func_001219C0(param_2):0.0f; f=param_3?func_001219C0(param_3):0.0f; buffer[0]=state;}
 
 void func_00072400(int a0, int a1, int a2, int a3, int a4) {
     extern int D_002FA318;

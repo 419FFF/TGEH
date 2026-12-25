@@ -436,13 +436,18 @@ fail:
         func_0010AAA3(0xd);
         return 0;
     }
+    if (0) {
+err:
+        func_0010AAA3(r);
+        return 0;
+    }
     if (size < 0x88)
         memset((char*)buf + size, 0, 0x88 - size);
     if (check != 0) {
         if (!func_0010C0F3(h, b, buf, tmp)) return 0;
         if (memcmp(tmp, buf, 20) != 0) {
-            func_0010AAA3(5);
-            return 0;
+            r = 5;
+            goto err;
         }
     }
     return 1;

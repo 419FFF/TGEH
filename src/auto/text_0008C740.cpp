@@ -14,121 +14,68 @@ extern "C" void _ReadWriteBarrier(void);
 
 #pragma auto_inline(off)
 
-int func_0008C740(unsigned char *param_1)
+bool func_0008C740(unsigned char *param_1)
 {
-  extern float D_001D2BB4;
-  extern float D_001D27B0;
-  extern float D_001D27B8;
-  extern float D_001D3E00;
-  extern float D_001D3330;
-  int func_00137870(...);
-  extern float D_001D6008;
-  short sVar1;
-  unsigned char *puVar2;
-  int iVar3;
-  float fVar4;
-  unsigned char *puVar5;
-  int uVar6;
-  unsigned char *puVar8;
-  unsigned char *puVar9;
-  unsigned char *puVar10;
-  int iVar11;
-  int local_14;
-  int local_10;
-  int local_c;
-  float local_scale;
+  int func_00137870(float, float, float, float);
+  struct Particle { unsigned char active; int color; int unk8[3]; float life; float decay; int unk1c; Particle *next; Particle *prev; };
+  struct Emitter { short unk0; short count; int unk4[4]; unsigned char r, g, b; int unk18; Particle *head; Particle *cur; Particle *mid; };
+  struct Group { short unk0; short count; int unk4[2]; float time; float prevTime; int unk14[2]; Emitter *emitters; unsigned char f20, f21, f22, f23, f24, f25, f26; };
+  Group *group = (Group *)param_1;
+  Particle *prev;
+  int i;
 
-  puVar5 = param_1;
-  iVar11 = *(int *)(param_1 + 0xc);
-  *(float *)(param_1 + 0xc) = *(float *)(param_1 + 0xc) - D_001D2BB4;
-  *(int *)(param_1 + 0x10) = iVar11;
-  local_c = 0;
-  puVar8 = param_1;
-  if (0 < *(short *)(param_1 + 2)) {
-    local_10 = 0;
-    do {
-      sVar1 = *(short *)(*(int *)(puVar5 + 0x1c) + 2 + local_10);
-      iVar11 = *(int *)(puVar5 + 0x1c) + local_10;
-      puVar2 = *(unsigned char **)(iVar11 + 0x1c);
-      puVar8 = 0;
-      local_14 = 0;
-      *(unsigned char **)(iVar11 + 0x20) = puVar2;
-      puVar9 = puVar8;
-      puVar10 = puVar2;
-      if (puVar2 != 0) {
-        do {
-          fVar4 = *(float *)(puVar10 + 0x14) - *(float *)(puVar10 + 0x18);
-          *(float *)(puVar10 + 0x14) = fVar4;
-          if (((puVar5[0x26] != 0) && (fVar4 < D_001D27B0)) && (D_001D27B8 < fVar4)) {
-            *(float *)(puVar10 + 0x14) = fVar4 * fVar4;
-          }
-          puVar8 = puVar10;
-          if (*(float *)(puVar10 + 0x14) < D_001D27B8) {
-            *(int *)(puVar10 + 0x14) = 0;
-            *puVar10 = 0;
-            *(short *)(iVar11 + 2) = *(short *)(iVar11 + 2) + -1;
-            puVar8 = puVar9;
-            if (puVar9 == 0) {
-              iVar3 = *(int *)(puVar10 + 0x20);
-              *(int *)(iVar11 + 0x1c) = iVar3;
-              if (iVar3 != 0) {
-                *(int *)(iVar3 + 0x24) = 0;
-              }
-            }
-            else {
-              *(int *)(puVar9 + 0x20) = *(int *)(puVar10 + 0x20);
-              if (*(int *)(puVar10 + 0x20) != 0) {
-                *(unsigned char **)(*(int *)(puVar10 + 0x20) + 0x24) = puVar9;
-              }
-            }
-          }
-          if (puVar5[0x20] == 0) {
-            if (puVar5[0x25] == 0) {
-              local_scale = *(float *)(puVar10 + 0x14);
-            }
-            else {
-              local_scale = *(float *)(puVar10 + 0x14);
-            }
-            if (D_001D27B0 < local_scale) {
-              local_scale = 1.0f;
-            }
-          }
-          else {
-            local_scale = *(float *)(puVar10 + 0x14) * D_001D3E00 + D_001D3330;
-          }
-          uVar6 = func_00137870((float)*(unsigned char *)(iVar11 + 0x14) * local_scale * D_001D6008,
-                                 (float)*(unsigned char *)(iVar11 + 0x15) * local_scale * D_001D6008,
-                                 (float)*(unsigned char *)(iVar11 + 0x16) * local_scale * D_001D6008,
-                                 local_scale);
-          *(int *)(puVar10 + 4) = uVar6;
-          if (puVar10 == *(unsigned char **)(puVar10 + 0x20)) {
-            *(int *)(puVar10 + 0x20) = 0;
-          }
-          if ((int)sVar1 / 2 == local_14) {
-            *(unsigned char **)(iVar11 + 0x24) = puVar10;
-          }
-          puVar10 = *(unsigned char **)(puVar10 + 0x20);
-          local_14 = local_14 + 1;
-          if (puVar10 == puVar2) {
-            *(int *)(puVar2 + 0x20) = 0;
-            break;
-          }
-          puVar9 = puVar8;
-        } while (puVar10 != 0);
-        if (puVar8 != 0) {
-          *(unsigned char **)(iVar11 + 0x20) = puVar8;
+  group->prevTime = group->time;
+  group->time -= 0.02f;
+  for (i = 0; i < group->count; i++) {
+    Emitter *e = &group->emitters[i];
+    int half = e->count / 2;
+    Particle *p = e->head;
+    Particle *head = p;
+    int n = 0;
+    prev = 0;
+    e->cur = p;
+    while (p) {
+      float scale;
+      float life = p->life - p->decay;
+      p->life = life;
+      if (group->f26 && life < 1.0f && life > 0.0f)
+        p->life = life * life;
+      if (p->life < 0.0f) {
+        p->life = 0.0f;
+        p->active = 0;
+        e->count--;
+        if (prev) {
+          prev->next = p->next;
+          if (p->next) p->next->prev = prev;
+        } else {
+          e->head = p->next;
+          if (p->next) p->next->prev = 0;
         }
+      } else {
+        prev = p;
       }
-      iVar11 = local_c + 1;
-      local_10 = local_10 + 0x28;
-      local_c = iVar11;
-    } while (iVar11 < *(short *)(puVar5 + 2));
+      if (group->f20) {
+        scale = p->life * 0.4f + 0.6f;
+      } else {
+        if (group->f25) scale = p->life;
+        else scale = p->life;
+        if (scale > 1.0f) scale = 1.0f;
+      }
+      p->color = func_00137870(e->r * scale * (1.0f / 255.0f), e->g * scale * (1.0f / 255.0f), e->b * scale * (1.0f / 255.0f), scale);
+      if (p == p->next) p->next = 0;
+      if (n == half) e->mid = p;
+      p = p->next;
+      n++;
+      if (p == head) {
+        head->next = 0;
+        break;
+      }
+    }
+    if (prev) e->cur = prev;
   }
-  if (((puVar5[0x23] == 0) && (puVar5[0x21] != 0)) && (puVar8 == 0)) {
-    puVar5[0x23] = 1;
-    puVar5[0x22] = 1;
-    return 0;
-  }
-  return 1;
+  if (group->f23 || !group->f21 || prev) return true;
+  group->f23 = 1;
+  group->f22 = 1;
+  return false;
 }
 

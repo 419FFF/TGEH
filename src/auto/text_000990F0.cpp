@@ -22,78 +22,117 @@ struct Precip {
   int buffer;
   char pad1420[0x39a0 - 0x1420];
 };
-void _func_000990F0(void){
- extern unsigned *D_00307CB0; extern int D_00313B54, D_00307CAC; extern char D_001D29C7[], D_001D7268[], D_001D7254[]; extern float D_001D66D8;
- int func_00116A90(...), func_0012F120(...), func_000688D0(...), func_00131990(...), func_0011BF40(...), func_0011BDD0(...), func_0013C000(...); char func_001313C0(float); float func_00131760(...);
- unsigned *s, *p; unsigned i; int j, k;
- if (D_00307CB0 == 0) {
-  if (D_00313B54 != 6 && D_00313B54 != 7 && D_00307CAC == 0) { D_00307CB0 = 0; return; }
-  D_00307CB0 = (unsigned *)func_00116A90(0x39a0, 1, 1);
-  func_0012F120(D_00307CB0 + 0x4e0);
-  func_000688D0();
-  func_00131990(D_001D29C7);
-  unsigned v;
-  if (D_00313B54 == 7) { v = func_0011BF40(D_001D7268, 0); s = D_00307CB0; *s = 0x50; }
-  else { v = func_0011BF40(D_001D7254, 0); s = D_00307CB0; *s = 200; }
-  s[0x505] = v;
-  func_00131990(D_001D29C7);
-  v = func_0011BDD0(D_00307CB0[0x505], 0);
-  D_00307CB0[0x506] = v;
-  func_000688D0();
-  s = D_00307CB0;
-  p = s + 0x4f0;
-  for (k = 0; k < 0x15; k++) p[k] = 0;
-  if (D_00313B54 == 7) { s[0x4fa] = 4; s[0x4fb] = 5; }
-  else { s[0x4fa] = 1; s[0x4fb] = 1; }
-  unsigned w = s[0x506]; unsigned n = *s;
-  *p = 2; s[0x4f1] = 2; s[0x4f2] = w; s[0x4f6] = 3; s[0x502] = 0; s[0x501] = 0; s[0x503] = 0;
-  v = func_0013C000(n);
-  s = D_00307CB0;
-  s[0x507] = v;
-  s[0x2b] = 0x43fa0000; s[0x2a] = 0x44fa0000;
-  i = 0;
-  if (i < *s) {
-   k = 0;
-   do {
-    float a1 = *(float *)&s[0x2a]; float lo = -*(float *)&s[0x2a];
-    float x1 = (a1 - lo) * func_00131760() + lo;
-    s = D_00307CB0;
-    *(float *)((char *)s + k + 0xb0) = x1;
-    float a2 = *(float *)&s[0x2b]; lo = -*(float *)&s[0x2b];
-    float x2 = (a2 - lo) * func_00131760() + lo;
-    s = D_00307CB0;
-    *(float *)((char *)s + k + 0xb4) = x2;
-    float a3 = *(float *)&s[0x2a]; lo = -*(float *)&s[0x2a];
-    float x3 = (a3 - lo) * func_00131760() + lo;
-    s = D_00307CB0;
-    *(unsigned *)((char *)s + k + 0xa1c) = 0;
-    *(unsigned *)((char *)s + k + 0xa20) = 0;
-    *(unsigned *)((char *)s + k + 0xa24) = 0;
-    i++;
-    *(float *)((char *)s + k + 0xb8) = x3;
-    k += 12;
-   } while (i < *s);
-  }
-  s[1] = 0x3f800000; s[2] = 0x3f800000; s[3] = 0x3f800000; s[4] = 0x3f800000; s[5] = 0x3f800000; s[6] = 0x3f800000;
-  s[7] = 0x3f000000; s[8] = 0x3f800000; s[9] = 0x3f800000; s[10] = 0x3f800000; s[11] = 0; s[12] = 0x3f800000;
-  s[13] = 0; s[14] = 0x3f800000; s[15] = 0; s[16] = 0x3f800000;
-  k = 0; i = 0x44;
-  do {
-   j = 0;
-   do {
-    float f = D_001D66D8 * *(float *)((char *)s + k + 4);
-    *(unsigned *)((char *)s + k + 0x54) = *(unsigned *)((char *)s + k + 4);
-    char c = func_001313C0(f);
-    s = D_00307CB0;
-    *((char *)s + i + j) = c;
-    j++; k += 4;
-   } while (j < 4);
-   i += 4;
-  } while (i < 0x54);
-  s[0x25] = 0x40a00000; s[0x26] = 0x41200000; s[0x27] = 0x40a00000; s[0x28] = 0x41200000; s[0x29] = 0;
- }
-}
+extern "C" void * __cdecl memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+void _func_000990F0(void)
+{
+  extern Precip *D_00307CB0;
+  extern int D_00313B54, D_00307CAC;
+  extern char D_001D29C7[], D_001D7268[], D_001D7254[];
+  int func_00116A90(int, int, int);
+  void func_0012F120(void *);
+  void func_000688D0(void);
+  void func_00131990(char *);
+  int func_0011BF40(char *, int);
+  int func_0011BDD0(int, int);
+  int func_0013C000(int);
+  unsigned char func_001313C0(float);
+  float func_00131760(void);
+  struct R { static __forceinline float range(float lo, float hi) { return (hi - lo) * func_00131760() + lo; } };
+  unsigned int i;
+  Precip *p;
 
+  if (D_00307CB0 != 0)
+    return;
+  if (D_00313B54 != 6 && D_00313B54 != 7 && D_00307CAC == 0) {
+    D_00307CB0 = 0;
+    return;
+  }
+  D_00307CB0 = (Precip *)func_00116A90(sizeof(Precip), 1, 1);
+  func_0012F120(D_00307CB0->matrix);
+  func_000688D0();
+  func_00131990(D_001D29C7);
+  int file;
+  if (D_00313B54 == 7) {
+    file = func_0011BF40(D_001D7268, 0);
+    p = D_00307CB0;
+    p->count = 80;
+  } else {
+    file = func_0011BF40(D_001D7254, 0);
+    p = D_00307CB0;
+    p->count = 200;
+  }
+  p->file = file;
+  func_00131990(D_001D29C7);
+  D_00307CB0->texture = func_0011BDD0(D_00307CB0->file, 0);
+  func_000688D0();
+  p = D_00307CB0;
+  memset(&p->material, 0, sizeof(PrecipMaterial));
+  if (D_00313B54 == 7) {
+    p->material.unk28 = 4;
+    p->material.unk2C = 5;
+  } else {
+    p->material.unk28 = 1;
+    p->material.unk2C = 1;
+  }
+  p->material.unk0 = 2;
+  p->material.unk4 = 2;
+  p->material.texture = p->texture;
+  p->material.unk18 = 3;
+  p->material.unk48 = 0;
+  p->material.unk44 = 0;
+  p->material.unk4C = 0;
+  int buffer = func_0013C000(p->count);
+  p = D_00307CB0;
+  p->buffer = buffer;
+  p->rangeY = 500.0f;
+  p->rangeX = 2000.0f;
+
+  for (i = 0; i < p->count; i++) {
+    float x = R::range(-p->rangeX, p->rangeX);
+    p = D_00307CB0;
+    p->pos[i].x = x;
+    float y = R::range(-p->rangeY, p->rangeY);
+    p = D_00307CB0;
+    p->pos[i].y = y;
+    float z = R::range(-p->rangeX, p->rangeX);
+    p = D_00307CB0;
+    p->vel[i].x = 0;
+    p->vel[i].y = 0;
+    p->vel[i].z = 0;
+    p->pos[i].z = z;
+  }
+
+  p->colors[0][0] = 1.0f;
+  p->colors[0][1] = 1.0f;
+  p->colors[0][2] = 1.0f;
+  p->colors[0][3] = 1.0f;
+  p->colors[1][0] = 1.0f;
+  p->colors[1][1] = 1.0f;
+  p->colors[1][2] = 0.5f;
+  p->colors[1][3] = 1.0f;
+  p->colors[2][0] = 1.0f;
+  p->colors[2][1] = 1.0f;
+  p->colors[2][2] = 0.0f;
+  p->colors[2][3] = 1.0f;
+  p->colors[3][0] = 0.0f;
+  p->colors[3][1] = 1.0f;
+  p->colors[3][2] = 0.0f;
+  p->colors[3][3] = 1.0f;
+
+  for (i = 0; i < 4; i++) {
+    for (int j = 0; j < 4; j++) {
+      p->colors2[i][j] = p->colors[i][j];
+      D_00307CB0->byteColors[i][j] = func_001313C0(p->colors[i][j] * 255.0f);
+      p = D_00307CB0;
+    }
+  }
+  p->unk94 = 5.0f;
+  p->unk98 = 10.0f;
+  p->unk9C = 5.0f;
+  p->unkA0 = 10.0f;
+  p->unkA4 = 0;
+}
 static int _D_00307CB0;
 void func_00099410(void)
 {

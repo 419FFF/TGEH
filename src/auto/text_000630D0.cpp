@@ -39,6 +39,6 @@ void func_000630D0(void)
     s[19] = 0;
     func_00133F30(s);
     func_001383B0();
-    func_0011E4A0((float)(((double)v[0] + D_001D54D8) - D_001D54D8), v[1], (float)(D_001D54D8 + ((double)v[0] + D_001D54D8)), (float)(D_001D54D4 + (double)v[1]), &b[0], &b[2], 0, 0x3f800000);
+    func_0011E4A0((float)(((double)v[0] + D_001D54D8) - D_001D54D8), v[1], (float)(((double)v[0] + D_001D54D8) + D_001D54D8), (float)((double)v[1] + D_001D54D4), &b[0], &b[2], 0, 0x3f800000);
   }
 }

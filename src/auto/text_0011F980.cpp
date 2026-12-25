@@ -9,6 +9,8 @@ struct Blk9 { int v[9]; };
 
 #pragma intrinsic(memcpy)
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
 {
   extern int D_00328208[];
@@ -20,10 +22,15 @@ unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
   int func_0012F2E0(...);
   int func_0012F730(...);
   float func_0012E7B0(...);
+  struct Entity {
+    char pad0[0x20]; unsigned char flags; char pad21[0xc3]; int type; char pad_e8[0x10];
+    unsigned kind; float range; char pad100[8]; unsigned mask;
+  };
   int d4;
-  int vec[4];
-  __declspec(align(16)) float mat[16];
-  Slot80 slots[9];
+  struct { __declspec(align(16)) float vec[4]; float mat[16]; Slot80 slots[9]; } s;
+  float *const vec = s.vec;
+  float *const mat = s.mat;
+  Slot80 *const slots = s.slots;
   float w;
   unsigned pri;
   unsigned count = 0;
@@ -31,16 +38,16 @@ unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
   unsigned i;
 
   for (i = 0; i < D_003291B8; i++) {
-    int e = D_00328208[i];
-    if (*(unsigned *)(e + 0x108) & mask)
+    Entity *e = (Entity *)D_00328208[i];
+    if (e->mask & mask)
       continue;
-    if (*(unsigned char *)(e + 0x20) & 1)
+    if (e->flags & 1)
       continue;
-    if (*(int *)(e + 0xe4) == 5 || *(int *)(e + 0xe4) == 6)
+    if (e->type == 5 || e->type == 6)
       continue;
     func_001100A0(e, &d4);
-    w = *(float *)(e + 0xfc);
-    switch (*(unsigned *)(e + 0xe4)) {
+    w = e->range;
+    switch (e->type) {
     case 0:
     case 4:
       pri = 3;
@@ -51,7 +58,7 @@ unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
     case 2:
     case 3:
       pri = 1;
-      if (*(unsigned *)(e + 0xf8) > 0 && *(unsigned *)(e + 0xf8) <= 2) {
+      if (e->kind > 0 && e->kind <= 2) {
         if (*(unsigned char *)(param_1 + 0x22) == D_003268B0) {
           if ((*(unsigned char *)(param_1 + 0x21) & 8) && *(int *)(param_1 + 0xe4)) {
             func_001151F0(*(int *)(param_1 + 0xe4), 0, mat);
@@ -65,7 +72,7 @@ unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
         }
         float dist = func_0012E7B0(vec, d4 + 0x30) - *(float *)(param_1 + 0xd8);
         if (dist > 1.0f) {
-          if (*(unsigned *)(e + 0xf8) == 1)
+          if (e->kind == 1)
             w = w / dist;
           else
             w = w / (dist * dist);
@@ -73,8 +80,10 @@ unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
       }
       break;
     }
-    if ((*(int *)(e + 0xe4) == 1 || *(int *)(e + 0xe4) == 2 || *(int *)(e + 0xe4) == 3) && w < 0.001953125f)
+    if ((e->type == 1 || e->type == 2 || e->type == 3) && w < 0.001953125f)
       continue;
+    if (pri) _ReadWriteBarrier(); else _ReadWriteBarrier();
+    if (pri) _ReadWriteBarrier(); else _ReadWriteBarrier();
     int sel = -1;
     if (pri > 2 && count < 9) {
       sel = count++;
@@ -94,10 +103,10 @@ unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
         ncls++;
     }
     if (sel != -1) {
-      slots[sel].ent = e;
+      slots[sel].ent = (int)e;
       slots[sel].w = w;
       slots[sel].pri = pri;
-      out[sel] = e;
+      out[sel] = (int)e;
     }
   }
   return count;

@@ -24,12 +24,14 @@ static __forceinline int ColorChannel(float f)
 
 unsigned int func_00137870(float r, float g, float b, float a)
 {
-    volatile int argb[4];
-    argb[1] = (int)(a * 255.0f);
-    argb[0] = (int)(r * 255.0f);
-    argb[2] = (int)(g * 255.0f);
-    argb[3] = (int)(b * 255.0f);
-    return (((((argb[0] & 0xff) | (argb[1] << 8)) << 8) | (argb[2] & 0xff)) << 8) | (argb[3] & 0xff);
+  volatile int argb[4];
+  int new_var;
+  argb[1] = (int) (a * 255.0f);
+  argb[2] = (int) (g * 255.0f);
+  argb[0] = ((int) (r * 255.0f)) & 0xFFFFu;
+  argb[3] = (int) (b * 255.0f);
+  new_var = ((((((char) (argb[0] & 0xff)) | (argb[1] << 8)) << 8) | (argb[2] & 0xff)) << 8) | (argb[3] & 0xff);
+  return new_var;
 }
 #pragma optimize("", on)
 extern "C" void *memset(void *, int, unsigned int);

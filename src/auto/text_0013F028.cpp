@@ -200,10 +200,20 @@ int func_0013F32C(char *param_1, int param_2, int param_3, int param_4)
   return result;
 }
 
-unsigned long long __stdcall func_0013F3A0(unsigned int a, int b, unsigned int c, int d) {
-    unsigned long long x = ((unsigned long long)(unsigned int)b << 32) | a;
-    unsigned long long y = ((unsigned long long)(unsigned int)d << 32) | c;
+unsigned long long __stdcall func_0013F3A0(unsigned int a, int b, unsigned int c, int d)
+{
+  int new_var;
+  unsigned long long x = a | (((unsigned long long) ((unsigned int) b)) << 32);
+  unsigned long long y = (((unsigned long long) ((unsigned int) d)) << 32) | c;
+  new_var = x / y;
+  if (b)
+  {
     return x / y;
+  }
+  else
+  {
+    return new_var;
+  }
 }
 
 int func_0013F44A(const unsigned short *src, const unsigned short *dst) {
@@ -277,7 +287,10 @@ void __stdcall func_0013F5A2(void *target, void *frame)
 #pragma optimize("y", off)
 extern void helper(void); void __stdcall func_0013F5CD(int a,int b) { register int x=a; helper(); if(x) return; }
 #pragma optimize("", on)
-void __stdcall _func_0013F5D2(void) {}
+void __stdcall func_0013F5D2(void *object, void (__fastcall *method)(void *))
+{
+  method(object);
+}
 
 extern "C" __declspec(dllimport) void __stdcall RtlUnwind(void *, void *, void *, void *);
 void __stdcall func_0013F5D9(void *a, int *b)
@@ -325,14 +338,28 @@ unsigned int func_0013F69C(unsigned int a, unsigned int *out, unsigned int c,
  return 0;
 }
 
-int _func_0013F763(int *a, int *b, int c) {
- if (*(int*)((char*)b+8) != _D_002E8F08) { *(int*)((char*)a+4) |= 8; return 1; }
- if (*(int*)((char*)a+4)&0x66) { *(int*)((char*)b+0x24)=1; return 1; }
- func_001427DE(a,*(int*)((char*)b+0x10),c,0,*(int*)((char*)b+0xc),*(int*)((char*)b+0x14),*(int*)((char*)b+0x18),1);
- if (!*(int*)((char*)b+0x24)) { extern void __stdcall func_0013F5D9(void*,void*); func_0013F5D9(b,a); extern int func_0013F69C(...); int x; func_0013F69C(0x123,&x,0,0,0,0,0); }
- return 1;
+#pragma optimize("", off)
+int _func_0013F763(int *record, int *guard, int context)
+{
+  extern void __stdcall func_0013F5D9(void *, void *);
+  extern int func_0013F69C(...);
+  int resume;
+  if (guard[2] != _D_002E8F08) {
+    record[1] |= 8;
+    return 1;
+  }
+  if (record[1] & 0x66) {
+    guard[9] = 1;
+    return 1;
+  }
+  func_001427DE(record, guard[4], context, 0, guard[3], guard[5], guard[6], 1);
+  if (guard[9] == 0)
+    func_0013F5D9(guard, record);
+  func_0013F69C(0x123, &resume, 0, 0, 0, 0, 0);
+  ((void (*)(void))resume)();
+  return 1;
 }
-
+#pragma optimize("", on)
 int *func_0013F815(int *pFuncInfo, int CatchDepth, int curState, unsigned *pStart, unsigned *pEnd)
 {
   extern void func_00142ACC(void);
@@ -430,7 +457,16 @@ void _func_00142C28(...); void _func_0013F9BD(void); void _func_0013F9A0(void) {
 extern __declspec(noreturn) void __fastcall func_00142BE5(void*, float*);
 void __fastcall _func_0013F9B4(void* self, float a0) { extern void __fastcall func_00142BE5(void*, float*); func_00142BE5(self, &a0); }
 
-void _func_0013F9BD(void) { }
+void _func_0013F9BD(void)
+{
+  volatile long long new_var2;
+  unsigned short new_var;
+  new_var = new_var2;
+  if (new_var)
+  {
+    new_var2 = 1;
+  }
+}
 
 #pragma optimize("s", on)
 int _func_0013FC97(int a) { extern int _func_0013FC5F(int); return (_func_0013FC5F(a) != 0) - 1; }

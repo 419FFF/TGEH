@@ -239,7 +239,6 @@ extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strcpy, strcat, strlen)
 void func_00108220(int param_1)
 {
-  extern float D_001D27B0;
   int func_0011B4F0(...);
   float func_00116480(...);
   int func_001313C0(float);
@@ -262,21 +261,22 @@ void func_00108220(int param_1)
       dir = 1.0f;
       if (*(int *)(anim + 0x10) == 4 || *(int *)(anim + 0x10) == 5)
         dir = -1.0f;
-      end = (float)func_001313C0(func_00116480(anim));
+      n = func_001313C0(func_00116480(anim));
+      end = (float)n;
       lo = (float)*(unsigned short *)(anim + 0x18);
       if (lo > *(float *)(param_1 + 0x14) ||
           (float)*(unsigned short *)(anim + 0x1a) < *(float *)(param_1 + 0x14)) {
-        if (dir == D_001D27B0)
-          *(float *)(param_1 + 0x14) = lo - D_001D27B0;
+        if (dir == 1.0f)
+          *(float *)(param_1 + 0x14) = lo - 1.0f;
         else
-          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x1a) + D_001D27B0;
+          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x1a) + 1.0f;
       }
       limit = dir * end;
       if (dir * *(float *)(param_1 + 0x14) > limit) {
-        if (dir == D_001D27B0)
-          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x18) - D_001D27B0;
+        if (dir == 1.0f)
+          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x18) - 1.0f;
         else
-          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x1a) + D_001D27B0;
+          *(float *)(param_1 + 0x14) = (float)*(unsigned short *)(anim + 0x1a) + 1.0f;
       }
       if (end != *(float *)(param_1 + 0x14)) {
         mark = dir * *(float *)(param_1 + 0x20);

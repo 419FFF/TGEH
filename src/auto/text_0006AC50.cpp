@@ -272,7 +272,7 @@ bool func_0006AC50(Motion6AC50 *p)
         D_0032F738 = 0.0f;
         D_0032F734 = 0.0f;
         D_0032F740 = 0.0f;
-        float square = p->extent[0] * p->extent[0] + p->extent[2] * p->extent[2];
+        square = p->extent[0] * p->extent[0] + p->extent[2] * p->extent[2];
         float radius = func_00131220(square);
         for (unsigned j = 0; j != D_00307DC4; ++j) {
             if (D_00307DC0[j].height > D_001D57A0) {

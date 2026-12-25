@@ -347,19 +347,30 @@ unsigned int *func_00116A90(unsigned int param_1, unsigned int param_2, char par
   total = (param_1 + a + 3) & ~(a - 1);
   if (param_2 < *(unsigned int *)((char *)h + 4))
     param_2 = *(unsigned int *)((char *)h + 4);
-  node = HNewNode(h);
+  node = h->freeList;
+  h->freeList = node->next;
+  memset(node, 0, sizeof(HNode));
+  h->freeCount--;
   node->size = total;
   *(unsigned short *)&node->unk10 = total - param_1;
   *((unsigned char *)node + 0x12) = D_0032687C;
   *((unsigned char *)node + 0x13) = *((unsigned char *)h + 0xe8);
-  found = HTake(h, total, param_2, node, tls->low);
+  if (tls->low > 0) {
+    found = _func_00116960(h, total, param_2, node);
+    if (!found)
+      found = func_00116830(h, total, param_2, node);
+  } else {
+    found = func_00116830(h, total, param_2, node);
+    if (!found)
+      found = _func_00116960(h, total, param_2, node);
+  }
   if (!found) {
     func_0013AF70(D_00326814);
     if (D_00326888)
       D_00326888();
     return 0;
   }
-  if (!found->size) {
+  if (found->size == 0) {
     _func_00116740((int *)h, (int *)found);
     HFree(h, found);
   }

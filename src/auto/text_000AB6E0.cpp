@@ -7,11 +7,11 @@ void func_000AB6E0() {
  extern int D_003135A0[],D_003137D4[]; extern char D_003134A0[],D_003137D0;
  extern float D_001D27B8;
  int func_00100540(...),func_00110300(...),func_0009C590(...),func_0009D3E0(...),func_000F9280(...),func_00110060(...),func_000F93A0(...),func_000AC150(...);
- unsigned char func_0009F820(...); float *object_get_property(...);
+ unsigned char func_0009F820(...); float *func_0009C7A0(...);
  float *value; char *p; int i,j; char *m;
  D_003137C8=func_00100540(&D_001D82D0);
  D_003137F4=func_00110300(*(int*)(D_00308158+44),&D_001D82C8,0);
- value=object_get_property(D_00308158,&D_001D7AB8,0);
+ value=func_0009C7A0(D_00308158,&D_001D7AB8,0);
  if((double)*value==(double)D_001D27B8) func_0009D3E0(func_0009C590(&D_001D2B20)); else func_0009D3E0(func_0009C590(&D_001D7AAC));
  if(func_0009F820()&1) func_0009D3E0(func_0009C590(&D_001D2B20));
 D_003135A0[0]=func_000F9280(&D_001D82C0);

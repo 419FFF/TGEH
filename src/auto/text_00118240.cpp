@@ -82,18 +82,20 @@ void _func_00118BA0(unsigned int *p)
       if (*(int*)(*e + 0x2c) == 0) (*(unsigned short*)(p + 1))++;
       i++;
       e += 0x2e;
-    } while (i < *p);
+    } while (i < *(volatile unsigned int *)p);
   }
   if (n != *(unsigned short*)(p + 1)) {
     Blk118 *buf;
-    unsigned int j = 0;
+    volatile unsigned int j;
     int a, b;
     Blk118 *s;
     func_00117100();
     buf = (Blk118*)func_00116A90(*p * 0xb8, 1, 1);
     func_00117130();
     memcpy(buf, (void*)p[4], *p * 0xb8);
-    if (j < *p) {
+    i = 0;
+    j = 0;
+    if (i < *p) {
       a = 0;
       b = *(unsigned short*)(p + 1) * 0xb8;
       s = buf;

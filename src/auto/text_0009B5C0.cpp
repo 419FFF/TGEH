@@ -74,54 +74,79 @@ void func_0009BDB0(int param_1, float *param_2, float *param_3, undefined4 param
 
 void func_0009BF40(int o)
 {
- int func_00110170(...); int func_00110060(...); int func_0009BDB0(...); int func_0012F7A0(...);
- int vec3_add(...); int vec3_sub(...); int func_0006B5A0(...);
- void func_0012ECA0(int, float);
- float vec3_length(...);
- extern char D_001D3CC4;
- char m[0x4c];
- float mn[3], mx[3], p[3], one;
- unsigned int i, k;
- int e, j;
- func_00110170(*(int *)(o + 0x2c));
- func_00110060(*(int *)(o + 0x2c), m);
- mn[0] = 3.4028235e+38f; mn[1] = 3.4028235e+38f; mn[2] = 3.4028235e+38f;
- mx[0] = -3.4028235e+38f; mx[1] = -3.4028235e+38f; mx[2] = -3.4028235e+38f;
- func_0009BDB0(*(int *)(o + 0x2c), mn, mx, m);
- if (*(unsigned char *)(o + 0x14) == 2 || *(unsigned char *)(o + 0x14) == 4) {
-  e = *(int *)(o + 0x1c);
-  j = 0;
-  for (i = 0; i < *(unsigned int *)(e + 0x24); i++) {
-   if (*(int *)(*(int *)(e + 0x28) + j + 0x44) == 3) {
-    one = 1.0f;
-    for (k = 0; k < 8; k++) {
-     if (k & 1) p[0] = *(float *)(*(int *)(e + 0x28) + j + 0x54) + *(float *)(*(int *)(e + 0x28) + j + 0x48);
-     else p[0] = *(float *)(*(int *)(e + 0x28) + j + 0x48) - *(float *)(*(int *)(e + 0x28) + j + 0x54);
-     if (k & 2) p[1] = *(float *)(*(int *)(e + 0x28) + j + 0x58) + *(float *)(*(int *)(e + 0x28) + j + 0x4c);
-     else p[1] = *(float *)(*(int *)(e + 0x28) + j + 0x4c) - *(float *)(*(int *)(e + 0x28) + j + 0x58);
-     if (k & 4) p[2] = *(float *)(*(int *)(e + 0x28) + j + 0x5c) + *(float *)(*(int *)(e + 0x28) + j + 0x50);
-     else p[2] = *(float *)(*(int *)(e + 0x28) + j + 0x50) - *(float *)(*(int *)(e + 0x28) + j + 0x5c);
-     func_0012F7A0(p, *(int *)(e + 0x28) + j);
-     if (mx[0] < p[0]) mx[0] = p[0];
-     if (mx[1] < p[1]) mx[1] = p[1];
-     if (mx[2] < p[2]) mx[2] = p[2];
-     if (p[0] < mn[0]) mn[0] = p[0];
-     if (p[1] < mn[1]) mn[1] = p[1];
-     if (p[2] < mn[2]) mn[2] = p[2];
+    int func_00110170(...); int func_00110060(...); int func_0012F7A0(...);
+    int vec3_add(...); int vec3_sub(...); int func_0006B5A0(...);
+    void func_0012ECA0(int, float);
+    float vec3_length(...);
+    extern char D_001D3CC4;
+    struct __declspec(align(16)) Vec4 { float x, y, z, w; };
+    struct __declspec(align(16)) Mat { float m[16]; };
+    struct Box { Mat matrix; int unk40; int type; float center[3]; float extent[3]; char unk60[0x10]; };
+    struct Model { char unk0[0x24]; unsigned int count; Box *boxes; };
+    Vec4 corner;
+    Vec4 lo;
+    Vec4 hi;
+    Mat matrix;
+    Model *model;
+    unsigned int i, k;
+
+    func_00110170(*(int *)(o + 0x2c));
+    func_00110060(*(int *)(o + 0x2c), &matrix);
+    lo.x = 3.402823466e+38f;
+    lo.y = 3.402823466e+38f;
+    lo.z = 3.402823466e+38f;
+    hi.x = -3.402823466e+38f;
+    hi.y = -3.402823466e+38f;
+    hi.z = -3.402823466e+38f;
+    func_0009BDB0(*(int *)(o + 0x2c), (float *)&lo, (float *)&hi, (undefined4)&matrix);
+    switch (*(unsigned char *)(o + 0x14)) {
+    case 2:
+    case 4:
+        model = *(Model **)(o + 0x1c);
+        for (i = 0; i < model->count; i++) {
+            if (model->boxes[i].type == 3) {
+                corner.w = 1.0f;
+                for (k = 0; k < 8; k++) {
+                    if (k & 1)
+                        corner.x = model->boxes[i].extent[0] + model->boxes[i].center[0];
+                    else
+                        corner.x = model->boxes[i].center[0] - model->boxes[i].extent[0];
+                    if (k & 2)
+                        corner.y = model->boxes[i].extent[1] + model->boxes[i].center[1];
+                    else
+                        corner.y = model->boxes[i].center[1] - model->boxes[i].extent[1];
+                    if (k & 4)
+                        corner.z = model->boxes[i].extent[2] + model->boxes[i].center[2];
+                    else
+                        corner.z = model->boxes[i].center[2] - model->boxes[i].extent[2];
+                    func_0012F7A0(&corner, &model->boxes[i]);
+                    if (hi.x < corner.x)
+                        hi.x = corner.x;
+                    if (hi.y < corner.y)
+                        hi.y = corner.y;
+                    if (hi.z < corner.z)
+                        hi.z = corner.z;
+                    if (lo.x > corner.x)
+                        lo.x = corner.x;
+                    if (lo.y > corner.y)
+                        lo.y = corner.y;
+                    if (lo.z > corner.z)
+                        lo.z = corner.z;
+                }
+            }
+        }
+        break;
     }
-   }
-   j += 0x70;
-  }
- }
- if (mx[0] < mn[0]) { mn[0] = 0; mx[0] = 0; }
- if (mx[1] < mn[1]) { mn[1] = 0; mx[1] = 0; }
- if (mx[2] < mn[2]) { mn[2] = 0; mx[2] = 0; }
- vec3_add(o + 0x40, mn, mx);
- func_0012ECA0(o + 0x40, 0.5f);
- vec3_sub(o + 0x30, mx, mn);
- func_0012ECA0(o + 0x30, 0.5f);
- if (*(char *)(o + 0x14) != 0) func_0006B5A0(o, &D_001D3CC4);
- *(float *)(o + 0x50) = vec3_length(o + 0x30);
+    if (lo.x > hi.x) { lo.x = 0.0f; hi.x = 0.0f; }
+    if (lo.y > hi.y) { lo.y = 0.0f; hi.y = 0.0f; }
+    if (lo.z > hi.z) { lo.z = 0.0f; hi.z = 0.0f; }
+    vec3_add(o + 0x40, &lo, &hi);
+    func_0012ECA0(o + 0x40, 0.5f);
+    vec3_sub(o + 0x30, &hi, &lo);
+    func_0012ECA0(o + 0x30, 0.5f);
+    if (*(char *)(o + 0x14) != 0)
+        func_0006B5A0(o, &D_001D3CC4);
+    *(float *)(o + 0x50) = vec3_length(o + 0x30);
 }
 
 void func_0009C1F0(int param_1, undefined4 param_2)
@@ -182,106 +207,68 @@ int func_0009C2E0(const void *a, const void *b)
 }
 void func_0009C300(void)
 {
-  extern undefined4 D_003104B4;
-  extern undefined D_0030C630;
+  extern unsigned int D_003104B4;
+  extern SoundObj *D_0030C630[];
+  extern SoundItem *D_0030BFE0;
+  extern int D_00307D18;
+  extern char D_001D73E4;
   int func_0013E600(...);
-  extern undefined D_001D73E4;
-  extern undefined4 D_0030BFE0;
   int func_00116A90(...);
   int func_001053E0(...);
-  extern undefined4 D_00307D18;
   int func_00116FB0(...);
-  undefined4 *puVar1;
-  short sVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  int iVar5;
-  undefined4 uVar6;
-  int iVar7;
-  uint uVar8;
-  undefined4 *puVar9;
-  int local_18;
-  int local_14;
-  uint local_10;
-  uint local_c;
-  
-  iVar7 = 0;
-  uVar8 = 1;
-  if (1 < D_003104B4) {
-    do {
-      iVar3 = *(int *)(*(int *)(((undefined *)&D_0030C630) + uVar8 * 4) + 0x20);
-      if (*(short *)(iVar3 + 0xc) == 0) {
-        *(undefined2 *)(iVar3 + 0xc) = 1;
-        if ((*(char *)(*(int *)(((undefined *)&D_0030C630) + uVar8 * 4) + 0x12) == '\x01') &&
-           (iVar5 = func_0013E600(*(undefined4 *)(*(int *)(((undefined *)&D_0030C630) + uVar8 * 4) + 0xc),
-                                   ((undefined *)&D_001D73E4)), iVar5 == 0)) {
-          *(undefined2 *)(iVar3 + 0xc) = 2;
-          iVar7 = iVar7 + (uint)*(ushort *)(iVar3 + 0xe);
-        }
+  unsigned int total;
+  unsigned int i, j, k, n;
+  struct Raw { int w0; short s4, s6; int w2, w3, w4, w5; };
+
+  total = 0;
+  for (i = 1; i < D_003104B4; i++) {
+    SoundState *s = D_0030C630[i]->state;
+    if (s->state == 0) {
+      s->state = 1;
+      if (D_0030C630[i]->type == 1 && func_0013E600(D_0030C630[i]->name, &D_001D73E4) == 0) {
+        s->state = 2;
+        total += s->count;
       }
-      uVar8 = uVar8 + 1;
-    } while (uVar8 < D_003104B4);
+    }
   }
   D_0030BFE0 = 0;
-  if (iVar7 != 0) {
-    D_0030BFE0 = func_00116A90(iVar7 * 0x18,1,1);
+  if (total > 0) {
+    D_0030BFE0 = (SoundItem *)func_00116A90(total * 0x18, 1, 1);
   }
-  iVar7 = 0;
-  local_18 = 0;
-  local_c = 0;
-  if (D_003104B4 != 0) {
-    do {
-      iVar3 = *(int *)(*(int *)(((undefined *)&D_0030C630) + local_c * 4) + 0x1c);
-      local_10 = 0;
-      if (*(int *)(iVar3 + 0x2c) != 0) {
-        local_14 = 0;
-        do {
-          sVar2 = *(short *)(*(int *)(iVar3 + 0x30) + 0xc + local_14);
-          iVar5 = *(int *)(iVar3 + 0x30) + local_14;
-          if (sVar2 != 3) {
-            puVar4 = *(undefined4 **)(iVar5 + 0x10);
-            if (puVar4 != (undefined4 *)0x0) {
-              *(undefined4 *)(iVar5 + 0x10) = 0;
-              if (sVar2 == 2) {
-                iVar7 = iVar7 * 0x18;
-                uVar8 = 0;
-                *(int *)(iVar5 + 0x10) = D_0030BFE0 + iVar7;
-                puVar9 = puVar4;
-                if (*(short *)(iVar5 + 0xe) != 0) {
-                  do {
-                    puVar1 = (undefined4 *)(D_0030BFE0 + iVar7);
-                    *puVar1 = *puVar9;
-                    puVar1[1] = puVar9[1];
-                    puVar1[2] = puVar9[2];
-                    puVar1[3] = puVar9[3];
-                    puVar1[4] = puVar9[4];
-                    puVar1[5] = puVar9[5];
-                    uVar6 = func_001053E0(D_00307D18,*puVar9);
-                    *(undefined4 *)(D_0030BFE0 + iVar7) = uVar6;
-                    if (*(short *)((int)puVar9 + 6) == 1) {
-                      uVar6 = func_001053E0(D_00307D18,puVar9[2]);
-                      *(undefined4 *)(D_0030BFE0 + 8 + iVar7) = uVar6;
-                    }
-                    local_18 = local_18 + 1;
-                    iVar7 = iVar7 + 0x18;
-                    uVar8 = uVar8 + 1;
-                    puVar9 = puVar9 + 6;
-                  } while (uVar8 < *(ushort *)(iVar5 + 0xe));
-                }
+  n = 0;
+  for (j = 0; j < D_003104B4; j++) {
+    SoundModel *m = D_0030C630[j]->model;
+    for (k = 0; k < m->entryCount; k++) {
+      SoundEntry *e = &m->entries[k];
+      short type = e->type;
+      if (type != 3) {
+        SoundItem *old = e->items;
+        if (old != 0) {
+          e->items = 0;
+          if (type == 2) {
+            e->items = &D_0030BFE0[n];
+            for (i = 0; i < e->count; i++) {
+              SoundItem *src = &old[i];
+              SoundItem *dst = &D_0030BFE0[n];
+              *(volatile int *)&dst->unk0 = src->unk0;
+              *(int *)&dst->unk4 = *(int *)&src->unk4;
+              dst->unk8 = src->unk8;
+              dst->unkC = src->unkC;
+              dst->unk10 = src->unk10;
+              dst->unk14 = src->unk14;
+              D_0030BFE0[n].unk0 = func_001053E0(D_00307D18, old[i].unk0);
+              if (old[i].unk6 == 1) {
+                D_0030BFE0[n].unk8 = func_001053E0(D_00307D18, old[i].unk8);
               }
-              func_00116FB0(puVar4);
-              iVar7 = local_18;
+              n++;
             }
-            *(undefined2 *)(iVar5 + 0xc) = 3;
           }
-          local_10 = local_10 + 1;
-          local_14 = local_14 + 0x14;
-        } while (local_10 < *(uint *)(iVar3 + 0x2c));
+          func_00116FB0(old);
+        }
+        e->type = 3;
       }
-      local_c = local_c + 1;
-    } while (local_c < D_003104B4);
+    }
   }
-  return;
 }
 
 extern "C" void *memcpy(void *, const void *, unsigned int);

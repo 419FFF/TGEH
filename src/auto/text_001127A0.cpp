@@ -224,7 +224,12 @@ void _func_00112FA0(unsigned int *p, float x)
 
 unsigned char _func_00113000(float *mat, float *p2, int obj)
 {
-  extern float D_00326150, D_00326138, D_0032613C, D_00326140, D_001D29F4, D_001D2D4C;
+  extern float D_00326150;
+  extern float D_00326138;
+  extern float D_0032613C;
+  extern float D_00326140;
+  extern float D_001D29F4;
+  extern float D_001D2D4C;
   extern char D_00326144;
   void __fastcall _func_00068D10(float *out, float *in);
   float _func_0012EA60(float *);
@@ -236,61 +241,111 @@ unsigned char _func_00113000(float *mat, float *p2, int obj)
   void _func_0012F890(float *, int);
   void _func_0012F610(float *, int);
   void _func_0012F6D0(float *, float *);
+  float new_var;
   unsigned char _func_00110940(float, float, float, float);
   int tri[18];
   float v[8][3];
   float e[9][3];
   float w[8][3];
-  float a[3], b[3], t[3], u[3], pt[4];
-  float zf = *(float *)(obj + 0x4c);
-  float mn, mx;
-  int i, j;
-
-  tri[0] = 0; tri[2] = 0; tri[4] = 5; tri[5] = 5; tri[14] = 5;
+  float a[3];
+  float b[3];
+  float t[3];
+  float u[3];
+  float pt[4];
+  float zf = *((float *) (obj + 0x4c));
+  float mn;
+  float mx;
+  int i;
+  int j;
+  tri[0] = 0;
+  tri[2] = 0;
+  tri[4] = 5;
+  tri[14] = 5;
   D_00326150 = 1000000.0f;
-  tri[17] = 3; tri[1] = 1; tri[6] = 1; tri[8] = 3; tri[11] = 3;
-  tri[3] = 4; tri[7] = 2; tri[9] = 7; tri[10] = 4; tri[12] = 2; tri[13] = 6; tri[15] = 6; tri[16] = 7;
+  tri[17] = 3;
+  tri[1] = 1;
+  tri[6] = 1;
+  tri[8] = 3;
+  tri[11] = 3;
+  tri[3] = 4;
+  tri[7] = 2;
+  tri[9] = 7;
+  tri[5] = 5;
+  tri[10] = 4;
+  tri[12] = 2;
+  tri[13] = 6;
+  tri[15] = 6;
+  tri[16] = 7;
   _func_00068D10(&v[0][0], p2);
-  for (i = 0; i < 8; i++) {
-    pt[0] = v[i][0]; pt[1] = v[i][1]; pt[2] = v[i][2]; pt[3] = 1.0f;
+  for (i = 0; i < 8; i++)
+  {
+    pt[0] = v[i][0];
+    pt[1] = v[i][1];
+    pt[2] = v[i][2];
+    pt[3] = 1.0f;
     _func_0012F7A0(pt, mat);
     _func_0012F890(pt, obj);
-    v[i][0] = pt[0]; v[i][1] = pt[1]; v[i][2] = pt[2];
+    v[i][0] = pt[0];
+    v[i][1] = pt[1];
+    v[i][2] = pt[2];
   }
-  for (i = 0; i < 6; i++) {
-    float *p0 = v[tri[i * 3 + 1]];
+
+  for (i = 0; i < 6; i++)
+  {
+    float *p0 = v[tri[(i * 3) + 1]];
     float *p1 = v[tri[i * 3]];
     _func_0012E6D0(a, p1, p0);
-    _func_0012E6D0(b, v[tri[i * 3 + 2]], p1);
+    _func_0012E6D0(b, v[tri[(i * 3) + 2]], p1);
     _func_0012EA60(a);
     _func_0012EA60(b);
     _func_0012EE00(&e[i * 3][0], a, b);
     _func_0012ED20(t, a, _func_0012E8C0(p0, a));
-    _func_0012E6D0(&e[i * 3 + 1][0], p0, t);
+    _func_0012E6D0(&e[(i * 3) + 1][0], p0, t);
     _func_0012ED20(u, b, _func_0012E8C0(p1, b));
-    _func_0012E6D0(&e[i * 3 + 2][0], p1, u);
+    _func_0012E6D0(&e[(i * 3) + 2][0], p1, u);
     _func_0012EA60(&e[i * 3][0]);
-    _func_0012EA60(&e[i * 3 + 1][0]);
-    _func_0012EA60(&e[i * 3 + 2][0]);
+    _func_0012EA60(&e[(i * 3) + 1][0]);
+    _func_0012EA60(&e[(i * 3) + 2][0]);
   }
-  for (i = 0; i < 8; i++) {
-    w[i][0] = v[i][0]; w[i][1] = v[i][1]; w[i][2] = v[i][2];
+
+  for (i = 0; i < 8; i++)
+  {
+    w[i][0] = v[i][0];
+    w[i][1] = v[i][1];
+    w[i][2] = v[i][2];
     _func_0012EA60(w[i]);
   }
-  for (i = 0; i < 26; i++) {
-    mn = mx = _func_0012E8C0(v[0], e[i]);
-    for (j = 1; j < 8; j++) {
+
+  for (i = 0; i < 26; i++)
+  {
+    mn = (mx = _func_0012E8C0(v[0], e[i]));
+    for (j = 1; j < 8; j++)
+    {
       float d = _func_0012E8C0(v[j], e[i]);
-      if (d > mx) mx = d;
-      else if (d < mn) mn = d;
+      if (d > mx)
+      {
+        mx = d;
+      }
+      else
+        if (d < mn)
+      {
+        mn = d;
+      }
     }
-    D_00326138 = e[i][0]; D_0032613C = e[i][1]; D_00326140 = e[i][2];
+
+    D_00326138 = e[i][0];
+    D_0032613C = e[i][1];
+    D_00326140 = e[i][2];
     if (_func_00110940(-zf, zf, mn, mx))
+    {
       return 0;
+    }
   }
-  _func_0012ED20((float *)(obj + 0x40), (float *)&D_00326144, (D_00326150 + D_001D29F4) * D_001D2D4C);
-  _func_0012F610((float *)(obj + 0x40), obj);
-  _func_0012F6D0((float *)(obj + 0x40), mat);
+
+  new_var = D_001D29F4;
+  _func_0012ED20((float *) (obj + 0x40), (float *) (&D_00326144), (D_00326150 + new_var) * D_001D2D4C);
+  _func_0012F610((float *) (obj + 0x40), obj);
+  _func_0012F6D0((float *) (obj + 0x40), mat);
   return 1;
 }
 
@@ -329,77 +384,54 @@ int func_00113400(undefined4 param_1)
   return iVar1;
 }
 
-void func_00113430(int *p) {
-int func_00116A90(...); int func_0011B4F0(...); int func_0012F2E0(...); int func_00116FB0(...);
-int r=func_00116A90(0x4c,1,1); *(int*)p[2]=r; *(int*)(r+4)=p[0]; *(int*)(r+8)=func_00116A90(p[0]*0xf0,1,1);
-unsigned i,j,k,n; int a,b;
-i=a=0; if(i<*(unsigned*)(r+4)) { b=a; do {
-char *src=(char*)(p[1]+a),*dst=(char*)(*(int*)(r+8)+b); char c; do {c=*src++; *dst++=c;}while(c);
-*(int*)(*(int*)(r+8)+b+0x2c)=-1;
-for(j=0;j<*(unsigned*)(r+4);++j) if(i!=j && !func_0011B4F0(p[1]+a+0x20,p[1]+j*0x110)){*(unsigned*)(*(int*)(r+8)+b+0x2c)=j;break;}
-++i;a+=0x110;b+=0xf0;}while(i<*(unsigned*)(r+4));}
-n=0; while(n<*(unsigned*)(r+4)) for(j=0;j<*(unsigned*)(r+4);++j){
-for(k=0;k<n;++k)if(*(unsigned char*)(r+12+k)==j)break;
-if(k<n)continue;
-unsigned parent=*(unsigned*)(*(int*)(r+8)+j*0xf0+0x2c);
-if(parent!=-1){for(k=0;k<n;++k)if(*(unsigned char*)(r+12+k)==parent)break;
-if(k>=n){j=parent-1;continue;}}
-*(unsigned char*)(r+12+n++)=(unsigned char)j;
-}
-for(i=0;i<*(unsigned*)(r+4);++i) {
-unsigned idx=*(unsigned char*)(r+12+i); int base=p[1]; int off=idx*0xf0;
-int parent=*(int*)(*(int*)(r+8)+off+0x2c);
-int out=*(int*)(r+8)+off; int in=idx*0x110; int *dst=(int*)out, *src=(int*)(base+in+0x40);
-dst[12]=src[0];
-dst[13]=src[1];
-dst[14]=src[2];
-dst[15]=src[3];
-dst[16]=src[4];
-dst[17]=src[5];
-dst[18]=src[6];
-dst[19]=src[7];
-dst[20]=src[8];
-dst[21]=src[9];
-dst[22]=src[10];
-dst[23]=src[11];
-dst[24]=src[12];
-dst[25]=src[13];
-dst[26]=src[14];
-dst[27]=src[15];
-dst=(int*)(*(int*)(r+8)+off+0x70);src=(int*)(p[1]+in+0x80);
-dst[0]=src[0];
-dst[1]=src[1];
-dst[2]=src[2];
-dst[3]=src[3];
-dst[4]=src[4];
-dst[5]=src[5];
-dst[6]=src[6];
-dst[7]=src[7];
-dst[8]=src[8];
-dst[9]=src[9];
-dst[10]=src[10];
-dst[11]=src[11];
-dst[12]=src[12];
-dst[13]=src[13];
-dst[14]=src[14];
-dst[15]=src[15];
-dst=(int*)(*(int*)(r+8)+off+0xb0);src=(int*)(p[1]+in+0x40);
-dst[0]=src[0];
-dst[1]=src[1];
-dst[2]=src[2];
-dst[3]=src[3];
-dst[4]=src[4];
-dst[5]=src[5];
-dst[6]=src[6];
-dst[7]=src[7];
-dst[8]=src[8];
-dst[9]=src[9];
-dst[10]=src[10];
-dst[11]=src[11];
-dst[12]=src[12];
-dst[13]=src[13];
-dst[14]=src[14];
-dst[15]=src[15];
-if(parent!=-1)func_0012F2E0(*(int*)(r+8)+off+0xb0,*(int*)(r+8)+parent*0xf0+0x70);
-}func_00116FB0(p[1]);func_00116FB0(p);
+void func_00113430(SkelSrc_00113430 *p)
+{
+  void *func_00116A90(int, int, int);
+  int func_0011B4F0(char *, char *);
+  int func_0012F2E0(...);
+  int func_00116FB0(...);
+  Skel_00113430 *s = (Skel_00113430 *)func_00116A90(0x4c, 1, 1);
+  unsigned int i, j, k, n;
+
+  *p->out = s;
+  s->count = p->count;
+  s->nodes = (SkelNode_00113430 *)func_00116A90(p->count * 0xf0, 1, 1);
+  for (i = 0; i < s->count; i++) {
+    strcpy(s->nodes[i].name, p->nodes[i].name);
+    s->nodes[i].parent = -1;
+    for (j = 0; j < s->count; j++) {
+      if (i != j && !func_0011B4F0(p->nodes[i].parentName, p->nodes[j].name)) {
+        s->nodes[i].parent = j;
+        break;
+      }
+    }
+  }
+  for (n = 0; n < s->count;) {
+    for (j = 0; j < s->count; j++) {
+      for (k = 0; k < n; k++)
+        if (s->order[k] == j) break;
+      if (k < n) continue;
+      int parent = s->nodes[j].parent;
+      if (parent != -1) {
+        for (k = 0; k < n; k++)
+          if (s->order[k] == parent) break;
+        if (k >= n) {
+          j = parent - 1;
+          continue;
+        }
+      }
+      s->order[n++] = j;
+    }
+  }
+  for (unsigned int m = 0; m < s->count; m++) {
+    int idx = s->order[m];
+    int parent = s->nodes[idx].parent;
+    s->nodes[idx].m30 = p->nodes[idx].m40;
+    s->nodes[idx].m70 = p->nodes[idx].m80;
+    s->nodes[idx].mb0 = p->nodes[idx].m40;
+    if (parent != -1)
+      func_0012F2E0(&s->nodes[idx].mb0, &s->nodes[parent].m70);
+  }
+  func_00116FB0(p->nodes);
+  func_00116FB0(p);
 }

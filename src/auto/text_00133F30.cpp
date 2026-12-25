@@ -527,7 +527,9 @@ void _func_00133F30(S_00133F30 *p)
   volatile unsigned int new_var6;
   volatile unsigned int n;
   int new_var8;
+  int new_var9;
   char new_var2;
+  int (*new_var10)[4];
   int new_var5;
   unsigned int k;
   unsigned long long new_var3;
@@ -640,7 +642,7 @@ void _func_00133F30(S_00133F30 *p)
     case 24:
       n = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
       func_00133F30_SetState(0, 2, 2);
       func_00133F30_SetState(0, 3, 0);
       func_00133F30_SetState(0, 0, 4);
@@ -652,7 +654,7 @@ void _func_00133F30(S_00133F30 *p)
     case 10:
       n = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
       func_00133F30_SetState(0, 2, 2);
       func_00133F30_SetState(0, 3, 0);
       func_00133F30_SetState(0, 0, 4);
@@ -670,6 +672,7 @@ void _func_00133F30(S_00133F30 *p)
       _func_001339F0(0, 15, 0);
       _func_001339F0(0, 12, 5);
       break;
+      new_var9 = 1;
 
     case 9:
       n = 1;
@@ -683,7 +686,7 @@ void _func_00133F30(S_00133F30 *p)
     case 11:
       n = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, new_var3, new_var8);
+      _func_00133DD0(1, p->unk_0x08[1], new_var8);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 12, 2);
       _func_001339F0(1, 14, 1);
@@ -694,7 +697,7 @@ void _func_00133F30(S_00133F30 *p)
     case 12:
       n = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 12, 2);
       _func_001339F0(1, 14, 1);
@@ -705,7 +708,7 @@ void _func_00133F30(S_00133F30 *p)
     case 23:
       n = 2;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 15, 0);
       _func_001339F0(0, 12, 7);
@@ -714,12 +717,13 @@ void _func_00133F30(S_00133F30 *p)
       _func_001339F0(1, 12, 5);
       break;
 
+    new_var10 = &p->unk_0x08;
     case 13:
       n = 4;
       _func_00133DD0(0, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
       _func_00133DD0(2, k = p->unk_0x08[2], p->unk_0x18[2]);
-      _func_00133DD0(3, p->unk_0x08[3], p->unk_0x18[3]);
+      _func_00133DD0(3, (*new_var10)[3], p->unk_0x18[3]);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 15, 0);
       _func_001339F0(0, 12, 4);
@@ -739,7 +743,7 @@ void _func_00133F30(S_00133F30 *p)
     case 14:
       n = 3;
       _func_00133DD0(value, p->unk_0x08[value], p->unk_0x18[value]);
-      _func_00133DD0(1, new_var3, p->unk_0x18[1]);
+      _func_00133DD0(1, p->unk_0x08[1], p->unk_0x18[1]);
       _func_00133DD0(2, k, p->unk_0x18[2]);
       _func_001339F0(value, 14, 2);
       _func_001339F0(value, 15, value);
@@ -756,7 +760,7 @@ void _func_00133F30(S_00133F30 *p)
       new_var5 = p->unk_0x18[1];
       n = 4;
       _func_00133DD0(value, p->unk_0x08[0], p->unk_0x18[0]);
-      _func_00133DD0(1, new_var3, new_var5);
+      _func_00133DD0(new_var9, new_var3, new_var5);
       _func_00133DD0(2, p->unk_0x08[2], p->unk_0x18[2]);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 12, 2);
@@ -774,7 +778,7 @@ void _func_00133F30(S_00133F30 *p)
     case 20:
       n = 2;
       _func_00133DD0(0, p->unk_0x08[0] & 0xFFFFu, p->unk_0x18[0]);
-      _func_00133DD0(1, new_var3, new_var5);
+      _func_00133DD0(1, p->unk_0x08[1], new_var5);
       _func_001339F0(0, 14, 2);
       _func_001339F0(0, 15, 0);
       _func_001339F0(0, 12, 5);
@@ -953,6 +957,7 @@ void _func_00133F30(S_00133F30 *p)
 
     case 4:
       value = 0x302;
+ do { } while (0);
       break;
 
     case 5:

@@ -37,7 +37,8 @@ void _func_001034C0(int* source, int queued)
     char* info = (char*)source[0x1e];
     int zero = 0;
     if (info) {
-        if (((SoundBits*)(info + 0x32))->b6 && (mode == 1 || mode == 2))
+        bool global = ((SoundBits*)(info + 0x32))->b6;
+        if (global && (mode == 1 || mode == 2))
             return;
     }
     if (D_00324EA8 && D_00324EA8(source))
@@ -138,7 +139,7 @@ void _func_001034C0(int* source, int queued)
     unsigned controller = source[0x21];
     if (controller) {
         if ((double)D_001D27B8 != *(float*)(controller + 0x320) &&
-            ((SoundBits*)(source[0x1e] + 0x32))->b2)
+            (*(unsigned char*)(source[0x1e] + 0x32) >> 2 & 1))
             _func_00128920(source[0x2e], 1);
         else
             _func_00128920(source[0x2e], 0);

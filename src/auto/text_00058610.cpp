@@ -112,66 +112,69 @@ void func_00058890(float *out,float *in)
  float func_0012EA00(float*);
  float func_0012E910(float*);
  float func_00131260(float),func_00131230(float),func_00131250(float),func_00131210(float);
- extern const float D_001D2A2C,D_001D314C,D_001D29E0,D_001D28E0,D_001D286C,D_001D27B0;
- float delta[2],radial[2],gap[2];
- double distance=func_0012E840(in,in+2);
- if(distance<=(double)in[4]*in[4]*D_001D2A2C){
-  if(distance<D_001D314C){
-   in[0]=(double)in[0]+D_001D29E0;in[1]=(double)in[1]+D_001D29E0;
-   in[2]=(double)in[2]-D_001D29E0;in[3]=(double)in[3]-D_001D29E0;
+ struct V { float x,y; __forceinline void add(const V &a) { x+=a.x; y+=a.y; } };
+ struct { CurveVec2 delta,radial,gap; } v;
+ float distance=func_0012E840(in,in+2);
+ float radius=in[4];
+ if(distance<=radius*radius*4.0f){
+  if(distance<0.01f){
+   in[0]+=0.1f;in[1]+=0.1f;
+   in[2]-=0.1f;in[3]-=0.1f;
   }
-  in[4]=(double)in[4]*D_001D28E0;
+  in[4]*=0.75f;
   func_00058890(out,in);return;
  }
- *(int*)(out+2)=*(int*)(in+4);
- delta[0]=(double)in[0]-in[2];delta[1]=(double)in[1]-in[3];
- *(int*)(out+0)=*(int*)(in+2);*(int*)(out+1)=*(int*)(in+3);
- *(int*)(out+17)=*(int*)(in+0);*(int*)(out+18)=*(int*)(in+1);
- func_0012EA00(delta);
+ out[2]=in[4];
+ v.delta.x=in[0]-in[2];v.delta.y=in[1]-in[3];
+ out[0]=in[2];out[1]=in[3];
+ out[17]=in[0];out[18]=in[1];
+ func_0012EA00(&v.delta.x);
  float *axis=in+5;
- double angle=func_000587D0(delta,axis);
+ float angle=func_000587D0(&v.delta.x,axis);
  float *dir;
- if(angle>=D_001D286C){
-  out[10]=-(double)axis[1];*(int*)(out+11)=*(int*)axis;
+ float inv;
+ if(angle>=3.14159274f){
+  out[10]=-axis[1];*(int*)(out+11)=*(int*)axis;
   dir=out+3;
-  out[10]=(double)out[10]*in[4];out[11]=(double)out[11]*in[4];
-  out[10]=(double)out[10]+in[0];out[11]=(double)in[1]+out[11];
-  dir[0]=(double)in[2]-out[10];out[4]=(double)in[3]-out[11];
-  double length=func_0012E910(dir);
-  float inv=(double)D_001D27B0/length;
-  dir[0]=(double)inv*dir[0];out[4]=(double)inv*out[4];
-  *(int*)(out+5)=*(int*)(dir+1);out[6]=-(double)dir[0];
-  out[9]=func_00131260((float)(inv*in[4]));
-  radial[0]=(double)in[0]-out[10];radial[1]=(double)in[1]-out[11];
-  func_0012EA00(radial);
-  out[8]=func_000587D0(dir,radial);
+  out[10]*=in[4];out[11]*=in[4];
+  ((V*)(out+10))->add(*(V*)in);
+  dir[0]=in[2]-out[10];out[4]=in[3]-out[11];
+  inv=1.0f/func_0012E910(dir);
+  dir[0]*=inv;out[4]*=inv;
+  *(int*)(out+5)=*(int*)(dir+1);
+  out[6]=-dir[0];
+  out[9]=func_00131260(inv*in[4]);
+  v.radial.x=in[0]-out[10];v.radial.y=in[1]-out[11];
+  func_0012EA00(&v.radial.x);
+  out[8]=func_000587D0(dir,&v.radial.x);
  }else{
-  *(int*)(out+10)=*(int*)(axis+1);out[11]=-(double)axis[0];
+  *(int*)(out+10)=*(int*)(axis+1);out[11]=-axis[0];
   dir=out+3;
-  out[10]=(double)out[10]*in[4];out[11]=(double)out[11]*in[4];
-  out[10]=(double)out[10]+in[0];out[11]=(double)in[1]+out[11];
-  dir[0]=(double)in[2]-out[10];out[4]=(double)in[3]-out[11];
-  double length=func_0012E910(dir);
-  float inv=(double)D_001D27B0/length;
-  dir[0]=(double)inv*dir[0];out[4]=(double)inv*out[4];
-  out[5]=-(double)dir[1];*(int*)(out+6)=*(int*)(dir+0);
-  out[9]=func_00131260((float)(inv*in[4]));
-  radial[0]=(double)in[0]-out[10];radial[1]=(double)in[1]-out[11];
-  func_0012EA00(radial);
-  out[8]=func_000587D0(radial,dir);
+  out[10]*=in[4];out[11]*=in[4];
+  ((V*)(out+10))->add(*(V*)in);
+  dir[0]=in[2]-out[10];out[4]=in[3]-out[11];
+  inv=1.0f/func_0012E910(dir);
+  dir[0]*=inv;out[4]*=inv;
+  out[5]=-dir[1];
+  *(int*)(out+6)=*(int*)dir;
+  out[9]=func_00131260(inv*in[4]);
+  v.radial.x=in[0]-out[10];v.radial.y=in[1]-out[11];
+  func_0012EA00(&v.radial.x);
+  out[8]=func_000587D0(&v.radial.x,dir);
  }
  float sine=func_00131230(out[9]);
  float cosine=func_00131250(out[9]);
- float x=((double)cosine*dir[0]+(double)sine*out[5])*out[2];
- float y=((double)cosine*out[4]+(double)sine*out[6])*out[2];
- out[12]=x+out[10];
- out[13]=y+out[11];
- out[14]=(double)cosine*out[5]-(double)sine*dir[0];
- out[15]=(double)cosine*out[6]-(double)sine*out[4];
- float arc=(double)func_00131210((float)((double)out[9]-out[8]))*out[2];
- gap[0]=(double)out[0]-out[12];gap[1]=(double)out[1]-out[13];
- double total=(double)func_0012E910(gap)+arc;
- out[7]=total;out[16]=(double)arc/total;
+ CurveVec2 p;
+ p.x=(cosine*dir[0]+sine*out[5])*out[2];
+ p.y=(cosine*out[4]+sine*out[6])*out[2];
+ out[12]=p.x+out[10];
+ out[13]=p.y+out[11];
+ out[14]=cosine*out[5]-sine*dir[0];
+ out[15]=cosine*out[6]-sine*out[4];
+ float arc=func_00131210(out[9]-out[8])*out[2];
+ v.gap.x=out[0]-out[12];v.gap.y=out[1]-out[13];
+ float total=func_0012E910(&v.gap.x)+arc;
+ out[7]=total;out[16]=arc/total;
 }
 
 void func_00058B80(float *p, float t, float *o)
@@ -419,108 +422,96 @@ void func_00059320(float *p, float t, float *q)
 #pragma optimize("", on)
 void func_00059390(char *param_1, float *param_2)
 {
-  extern double func_0012E780(float *, float *);
-  extern float D_001D2B64, D_001D37FC, D_001D2D4C, D_001D28E0;
+  extern float func_0012E780(float *, float *);
   void func_00059260(char *, float *);
   int func_00058C80(char *, float *);
-  float *pfVar1;
-  double fVar3;
-  float fVar5, fVar7, fm;
-  int iVar4, iVar6;
-  float local_40, local_3c, local_38, local_34, local_30, local_2c, local_28, local_24;
-  float local_20[4];
-  int aiStack_10[4];
+  struct Vec2 {
+    float x, y;
+    __forceinline void scale(float s, Vec2 v) { x = s * v.x; y = s * v.y; }
+  };
+  Vec2 a, b, c, e;
+  float dist[4];
+  int order[4];
+  int i, j;
+  Vec2 t, u;
 
-  pfVar1 = param_2 + 2;
-  if (func_0012E780(param_2, pfVar1) < D_001D2B64) {
+  if (func_0012E780(param_2, param_2 + 2) < 5.0f) {
     func_00059260(param_1, param_2);
     return;
   }
   *param_1 = 0;
-  fVar3 = param_2[8];
-  *(float *)(param_1 + 0x24) = fVar3;
-  local_28 = fVar3 * param_2[5];
-  local_24 = fVar3 * -param_2[4];
-  local_38 = -local_28;
-  local_34 = -local_24;
-  local_40 = fVar3 * param_2[7];
-  local_3c = fVar3 * -param_2[6];
-  local_30 = -local_40;
-  local_2c = -local_3c;
-  local_28 = (double)local_28 + *param_2;
-  local_24 = (double)local_24 + param_2[1];
-  local_38 = (double)local_38 + *param_2;
-  local_34 = (double)local_34 + param_2[1];
-  local_40 = (double)local_40 + *pfVar1;
-  local_3c = (double)local_3c + param_2[3];
-  local_30 = (double)local_30 + *pfVar1;
-  local_2c = (double)local_2c + param_2[3];
-  local_20[0] = func_0012E780(&local_28, &local_40);
-  local_20[1] = func_0012E780(&local_28, &local_30);
-  local_20[2] = func_0012E780(&local_38, &local_40);
-  local_20[3] = func_0012E780(&local_38, &local_30);
-  iVar6 = 0;
-  do {
-    double best;
-    iVar4 = 0;
-    best = D_001D37FC;
-    do {
-      if ((local_20[iVar4] < best) && (D_001D2D4C < local_20[iVar4])) {
-        aiStack_10[iVar6] = iVar4;
-        best = local_20[iVar4];
+  float f = param_2[8];
+  *(float *)(param_1 + 0x24) = f;
+  t.x = param_2[5];
+  t.y = -param_2[4];
+  a.scale(f, t);
+  b.x = -a.x;
+  b.y = -a.y;
+  u.x = param_2[7];
+  u.y = -param_2[6];
+  c.scale(f, u);
+  e.x = -c.x;
+  e.y = -c.y;
+  a.x += param_2[0];
+  a.y += param_2[1];
+  b.x += param_2[0];
+  b.y += param_2[1];
+  c.x += param_2[2];
+  c.y += param_2[3];
+  e.x += param_2[2];
+  e.y += param_2[3];
+  dist[0] = func_0012E780(&a.x, &c.x);
+  dist[1] = func_0012E780(&a.x, &e.x);
+  dist[2] = func_0012E780(&b.x, &c.x);
+  dist[3] = func_0012E780(&b.x, &e.x);
+  for (i = 0; i != 4; i++) {
+    float best = 3.402823466e+38f;
+    for (j = 0; j != 4; j++) {
+      if (best > dist[j] && dist[j] > -1.0f) {
+        order[i] = j;
+        best = dist[j];
       }
-      iVar4 = iVar4 + 1;
-    } while (iVar4 != 4);
-    local_20[aiStack_10[iVar6]] = -1.0f;
-    iVar6 = iVar6 + 1;
-  } while (iVar6 != 4);
-  iVar6 = 0;
-  do {
-    switch (aiStack_10[iVar6]) {
+    }
+    dist[order[i]] = -1.0f;
+  }
+  for (i = 0; i != 4; i++) {
+    switch (order[i]) {
     case 0:
-      *(float *)(param_1 + 0x14) = local_28;
-      fm = local_40;
-      fVar5 = local_3c;
-      fVar7 = local_24;
-      goto L2;
+      *(float *)(param_1 + 0x14) = a.x;
+      *(float *)(param_1 + 0x18) = a.y;
+      *(float *)(param_1 + 0x1c) = c.x;
+      *(float *)(param_1 + 0x20) = c.y;
+      break;
     case 1:
-      *(float *)(param_1 + 0x14) = local_28;
-      *(float *)(param_1 + 0x18) = local_24;
-      *(float *)(param_1 + 0x1c) = local_30;
-      *(float *)(param_1 + 0x20) = local_2c;
+      *(float *)(param_1 + 0x14) = a.x;
+      *(float *)(param_1 + 0x18) = a.y;
+      *(float *)(param_1 + 0x1c) = e.x;
+      *(float *)(param_1 + 0x20) = e.y;
       break;
     case 2:
-      *(float *)(param_1 + 0x14) = local_38;
-      *(float *)(param_1 + 0x18) = local_34;
-      *(float *)(param_1 + 0x1c) = local_40;
-      *(float *)(param_1 + 0x20) = local_3c;
+      *(float *)(param_1 + 0x14) = b.x;
+      *(float *)(param_1 + 0x18) = b.y;
+      *(float *)(param_1 + 0x1c) = c.x;
+      *(float *)(param_1 + 0x20) = c.y;
       break;
     case 3:
-      *(float *)(param_1 + 0x14) = local_38;
-      fm = local_30;
-      fVar5 = local_2c;
-      fVar7 = local_34;
-L2:
-      *(float *)(param_1 + 0x18) = fVar7;
-      *(float *)(param_1 + 0x1c) = fm;
-      *(float *)(param_1 + 0x20) = fVar5;
+      *(float *)(param_1 + 0x14) = b.x;
+      *(float *)(param_1 + 0x18) = b.y;
+      *(float *)(param_1 + 0x1c) = e.x;
+      *(float *)(param_1 + 0x20) = e.y;
+      break;
     }
-    iVar4 = func_00058C80(param_1, param_2);
-    if (iVar4 == 0) {
+    switch (func_00058C80(param_1, param_2)) {
+    case 0:
       return;
-    }
-    if (iVar4 == 2) {
-      param_2[8] = (double)param_2[8] * D_001D28E0;
+    case 2:
+      param_2[8] *= 0.75f;
       func_00059390(param_1, param_2);
       return;
     }
-    iVar6 = iVar6 + 1;
-    if (iVar6 == 4) {
-      param_1[0x4c] = 1;
-      func_00059390(param_1, param_2);
-      return;
-    }
-  } while (1);
+  }
+  param_1[0x4c] = 1;
+  func_00059390(param_1, param_2);
 }
 
 extern float D_001D27B0;

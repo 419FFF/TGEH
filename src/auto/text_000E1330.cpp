@@ -8,7 +8,7 @@ extern "C" double __cdecl fabs(double);
 #pragma optimize("y", on)
 void func_000E1330(void)
 {
-  float *object_get_property(int, char *, int);
+  float *func_0009C7A0(int, char *, int);
   int func_00110060(int, float *);
   int func_0009C590(char *);
   void func_000E1280(int, float, float);
@@ -26,7 +26,7 @@ void func_000E1330(void)
   int func_000E12E0(void);
   int func_00107C40(int, int, int);
   int func_000B6600(int);
-  extern int D_00308158, g_player;
+  extern int D_00308158, D_00307DF8;
   extern char D_001DBBE0[], D_001DBBD0[], D_001DBBC0[], D_001DBBB0[], D_001DBB94[], D_001DBB7C[];
   extern float D_001D27B8, D_001E461C, D_001D35F8, D_001D28E4, D_001D2A2C, D_001D27B0, D_001D342C, D_001D27EC, D_001DBB78;
   extern float D_0031FEBC, D_0031FE90;
@@ -45,10 +45,10 @@ void func_000E1330(void)
   __declspec(align(16)) float mB[16];
 
   found = 0;
-  if (!(*object_get_property(D_00308158, D_001DBBE0, 0) == (double)D_001D27B8))
+  if (!(*func_0009C7A0(D_00308158, D_001DBBE0, 0) == (double)D_001D27B8))
     return;
   D_0031FEBC = D_001E461C + D_0031FEBC;
-  func_00110060(*(int *)(g_player + 0x2c), mA);
+  func_00110060(*(int *)(D_00307DF8 + 0x2c), mA);
   func_00110060(*(int *)(func_0009C590(D_001DBBD0) + 0x2c), mB);
   if ((float)fabs(mA[12] - mB[12]) < D_001D35F8 && (float)fabs(mA[13] - mB[13]) < D_001D35F8 && (float)fabs(mA[14] - mB[14]) < D_001D35F8)
     found = 1;
@@ -128,9 +128,8 @@ void func_000E1330(void)
     switch (D_0031FEC8) {
     case 1:
       func_00103960(D_0031FEDC, D_0031FEEC, 0);
-      n = D_0031FECC;
       D_0031FE8C = 2;
-      func_00110330(D_0031FE94[n], 0);
+      func_00110330(D_0031FE94[D_0031FECC], 0);
       D_0031FECC++;
       func_000E12E0();
       if (D_0031FECC == 4) {

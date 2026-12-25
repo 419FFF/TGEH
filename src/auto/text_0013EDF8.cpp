@@ -10,4 +10,14 @@ static __inline void qs_swap(char *a, char *b, unsigned width)
 typedef int (__cdecl *cmpfn)(const void *, const void *);
 void _func_0013E690(char *hi, char *lo, unsigned width, cmpfn comp);
 
-void func_0013EDF8(void *dst, const void *src, unsigned n) { while(n--) ((char*)dst)[n]=((char*)src)[n]; }
+void func_0013EDF8(void *dst, const void *src, unsigned n)
+{
+  int new_var;
+  n = n--;
+  while (new_var = (new_var = n) & 0xFFFFFFFFFFFFFFFF)
+  {
+    n = ((char *) src)[n];
+    ((char *) dst)[(n & 0xFFFF) & 0xFFFF] = n;
+  }
+
+}

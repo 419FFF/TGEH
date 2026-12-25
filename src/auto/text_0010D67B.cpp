@@ -251,6 +251,7 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
     unsigned long heapFlags;
     void *heapLock;
     void *base;
+    Heap *newHeap;
     MemoryBasicInformation memory;
     HeapParameters temp;
 
@@ -289,7 +290,7 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
         int size = (commitSize + 0xfff) & ~0xfff;
         commitSize = size;
         if (reserveSize == 0) {
-            size += (int)D_0000FFFF;
+            size += (int)&D_0000FFFF;
             reserveSize = size & 0xffff0000;
         } else {
             reserveSize = (reserveSize + 0xfff) & ~0xfff;
@@ -381,7 +382,9 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
     heap->Size = (unsigned short)(headerSize >> 4);
     heap->EntryFlags = 1;
     heap->Signature = 0xeeffeeff;
-    (*(Heap *volatile *)&heap)->Flags = (heapFlags = *(volatile unsigned long *)&flags);
+    newHeap = heap;
+    heapFlags = *(volatile unsigned long *)&flags;
+    newHeap->Flags = heapFlags;
     heap->ForceFlags = heapFlags & 0x6001007d;
     heap->FreeListsInUseTerminate = 0xffff;
     heap->HeaderValidateLength = (unsigned short)(nextHeader - (char *)heap);
@@ -577,7 +580,7 @@ LookInNonDedicatedList:
             status = 0xc0000017;
         } else if (heap->Flags & 2) {
             virtualBlock = 0;
-            allocationSize = allocationSize + 0x20;
+            allocationSize += 0x20;
             status = NtAllocateVirtualMemory((void **)&virtualBlock, 0, &allocationSize,
                                              0x1000 | ((flags & 8) ? 0 : 0x800000), 4);
             if (status >= 0) {
@@ -606,8 +609,12 @@ LookInNonDedicatedList:
         if (lockAcquired)
             RtlLeaveCriticalSection(heap->LockVariable);
     }
-    if (returnValue != 0)
-        NotifyHeapEvent(10, returnValue, size);
+    if (returnValue != 0) {
+        HeapEvent event = { returnValue, size, 0 };
+        int *hook = *(int **)(__readfsdword(0x20) + 0x250);
+        if (hook != 0)
+            ((void (__stdcall *)(int, void *))hook[5])(10, &event);
+    }
     return returnValue;
 }
 unsigned char __stdcall func_0010E21A(void *heapHandle, unsigned long flags, void *mem)

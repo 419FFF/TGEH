@@ -33,6 +33,7 @@ void func_001280C0(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
   unsigned y;
   unsigned char *src;
   unsigned char *dst;
+  unsigned *new_var3;
   unsigned char *srcBase;
   if (maxLv == 1)
   {
@@ -69,7 +70,8 @@ void func_001280C0(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
       return;
     }
   }
-  func_00127D60(new_var2, func_00128050((new_var2[7]) ? (0xff000000) : (0), 0xff0000, (int) (&D_0000FF00), 0xff, new_var2[0] | 0x10000));
+  new_var3 = &new_var2[7];
+  func_00127D60(new_var2, func_00128050((*new_var3) ? (0xff000000) : (0), 0xff0000, (int) (&D_0000FF00), 0xff, new_var2[0] | 0x10000));
   img[0xb] = levels;
   int size = func_00127C50(new_var2);
   srcBase = (unsigned char *) new_var2[0xc];

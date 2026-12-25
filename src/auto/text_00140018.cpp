@@ -2,7 +2,11 @@
 #include "common.h"
 struct STRFLT_0014054B { int sign; int decpt; int flag; char *mantissa; };
 
-void func_00140018(void) { for (;;) {} }
+void func_00140018(void)
+{
+  volatile unsigned short new_var;
+ new_var = 0; do { for (;;) { } } while (new_var);
+}
 
 double __cdecl func_0014001E(double x, double y) {
     double __cdecl func_00140040(double, double);
@@ -49,18 +53,31 @@ void _func_0014022D(char *s)
 int _func_00140285(char *p)
 {
   int new_var;
+  char new_var2;
   extern unsigned char _D_002E8EE4;
   extern double _D_001DF1B0;
   char c;
   char *q;
   while ((c = *p) != 0)
   {
-    if (c == ((char) _D_002E8EE4))
+    new_var2 = c;
+    if (new_var2 == ((char) _D_002E8EE4))
     {
       break;
     }
     p++;
- if (0) { }
+    if (0)
+    {
+      if (1)
+      {
+      }
+      if (1)
+      {
+      }
+      if (1)
+      {
+      }
+    }
   }
 
   if ((*(p++)) != 0)
@@ -90,10 +107,13 @@ int _func_00140285(char *p)
     while (c);
   }
   _D_001DF1B0 = _D_001DF1B0;
-  new_var = ((*((double *) p)) + 1) <= _D_001DF1B0;
+  new_var = (((*((double *) p)) + 1) + 1) <= (_D_001DF1B0 - -1);
   return new_var;
 }
 
+extern double D_001DF1B0;
+#pragma optimize("p", on)
+int func_001402D0(double *p) { return !(*p < D_001DF1B0); }
 extern void func_00144D4A(void *, unsigned int);
 extern void func_00144D77(void *, unsigned int);
 void func_001402EA(int input, int *out, unsigned int arg)

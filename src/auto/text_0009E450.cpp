@@ -44,8 +44,11 @@ static __forceinline int attach_model_child(char* obj, CfgChild* c)
 #pragma optimize("t", on)
 unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, unsigned int e)
 {
+unsigned int j;
+#define J_INIT j = 0
 #define V 10
-#define BEFORE_PLACE memset(obj, 0, 0);
+#define BEFORE_PLACE if (obj == 0) _ReadWriteBarrier();
+#define LAST_INIT unsigned int& i = (j = 0, j)
 #include "actor_load_body.h"
 }
 #pragma optimize("", on)

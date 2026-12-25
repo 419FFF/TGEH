@@ -264,8 +264,6 @@ void func_00013FB0(int param_1)
     case 0x39:
       s->state = 0xb;
       break;
-    default:
-      break;
     }
   }
   if (HIT) {
