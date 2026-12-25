@@ -32,217 +32,242 @@ struct Track {
     void *rot;
     void *scale;
     void *trans;
-    unsigned char *rotIdx;
-    unsigned char *scaleIdx;
-    unsigned char *transIdx;
+    void *rotIdx;
+    void *scaleIdx;
+    void *transIdx;
 };
-Track *_func_00129CA0(unsigned int n, float *mats, char noScale)
+#define ALIGN32(x) (((x) + 0x1f) & ~0x1f)
+#pragma optimize("y", on)
+Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
 {
+#define ALIGN32(x) (((x) + 0x1f) & ~0x1f)
+    struct Data {
+        unsigned char bits, flags;
+        unsigned short numRot, numScale, numTrans;
+        float *consts;
+        void *rot, *scale, *trans;
+        void *rotIdx, *scaleIdx, *transIdx;
+    };
     unsigned int size2;
-    unsigned short *rotIdx, *scaleIdx, *transIdx;
-    void *rotBuf;
-    Key3 *scaleBuf;
-    Key3 *transBuf;
-    unsigned char bits, flags;
+    Data work;
     char hasScale, hasTrans;
-    unsigned short numRot, numScale, numTrans;
     unsigned int i, j, r, c;
-    float mx[9];
+    float mx[3][3];
     float tmax[3];
     float smax[3];
-    float inv[3];
-    float m[16];
-    float len[3];
+    __declspec(align(16)) float m[4][4];
+    Vec3 len;
     float e[3];
     Key9 rk;
     Key3 tk, sk, ek;
-    float *src;
-    Track *out;
+    Data *out;
     unsigned char *p;
-    unsigned int sz, extra;
+    unsigned int total, extra;
 
     func_00117100();
     size2 = n + n;
-    rotIdx = (unsigned short *)func_00116A90(size2, 1, 1);
-    scaleIdx = (unsigned short *)func_00116A90(size2, 1, 1);
-    transIdx = (unsigned short *)func_00116A90(size2, 1, 1);
+    work.rotIdx = func_00116A90(size2, 1, 1);
+    work.scaleIdx = func_00116A90(size2, 1, 1);
+    work.transIdx = func_00116A90(size2, 1, 1);
     if (!noScale) {
-        rotBuf = func_00116A90(n * 18, 1, 1);
-        flags = 1;
+        work.rot = func_00116A90(n * 18, 1, 1);
+        work.flags = 1;
     } else {
-        rotBuf = func_00116A90(n * 6, 1, 1);
-        flags = 0;
+        work.rot = func_00116A90(n * 6, 1, 1);
+        work.flags = 0;
     }
-    for (i = 0; i < 9; i++)
-        mx[i] = 0.0f;
-    for (i = 0; i < 3; i++) {
-        tmax[i] = 0.0f;
-        smax[i] = 0.0f;
-    }
-    src = mats;
-    for (i = 0; i < n; i++, src += 16) {
+    memset(mx, 0, sizeof(mx));
+    memset(tmax, 0, sizeof(tmax));
+    memset(smax, 0, sizeof(smax));
+    for (i = 0; i < n; i++) {
         if (!noScale) {
             for (r = 0; r < 3; r++)
                 for (c = 0; c < 3; c++)
-                    if (func_00131210(src[r * 4 + c]) > mx[r * 3 + c])
-                        mx[r * 3 + c] = func_00131210(src[r * 4 + c]);
+                    if (func_00131210(mats[i][r][c]) > mx[r][c])
+                        mx[r][c] = func_00131210(mats[i][r][c]);
         } else {
             for (r = 0; r < 3; r++)
-                if (vec3_length(src + r * 4) > smax[r])
-                    smax[r] = vec3_length(src + r * 4);
-            if (smax[0] > D_001DF668 || smax[1] > D_001DF668 || smax[2] > D_001DF668)
-                flags |= 2;
+                if (vec3_length(mats[i][r]) > smax[r])
+                    smax[r] = vec3_length(mats[i][r]);
+            if (smax[0] > 32767.0f || smax[1] > 32767.0f || smax[2] > 32767.0f)
+                work.flags |= 2;
         }
         for (r = 0; r < 3; r++)
-            if (func_00131210(src[12 + r]) > tmax[r])
-                tmax[r] = func_00131210(src[12 + r]);
-        if (tmax[0] > D_001DF71C || tmax[1] > D_001DF71C || tmax[2] > D_001DF71C)
-            flags |= 4;
+            if (func_00131210(mats[i][3][r]) > tmax[r])
+                tmax[r] = func_00131210(mats[i][3][r]);
+        if (tmax[0] > 3200.0f || tmax[1] > 3200.0f || tmax[2] > 3200.0f)
+            work.flags |= 4;
     }
     for (i = 0; i < 3; i++) {
-        mx[i * 3 + 0] *= D_001D72C0;
-        mx[i * 3 + 1] *= D_001D72C0;
-        mx[i * 3 + 2] *= D_001D72C0;
-        smax[i] *= D_001D72C0;
-        tmax[i] *= D_001D72C0;
+        for (c = 0; c < 3; c++)
+            mx[i][c] *= 1.0f / 32767.0f;
+        smax[i] *= 1.0f / 32767.0f;
+        tmax[i] *= 1.0f / 32767.0f;
     }
-    hasScale = flags & 2;
-    scaleBuf = (Key3 *)func_00116A90(hasScale ? n * 12 : n * 6, 1, 1);
-    hasTrans = flags & 4;
-    transBuf = (Key3 *)func_00116A90(hasTrans ? n * 12 : n * 6, 1, 1);
+    hasScale = work.flags & 2;
+    if (!hasScale)
+        work.scale = func_00116A90(n * 6, 1, 1);
+    else
+        work.scale = func_00116A90(n * 12, 1, 1);
+    hasTrans = work.flags & 4;
+    if (!hasTrans)
+        work.trans = func_00116A90(n * 6, 1, 1);
+    else
+        work.trans = func_00116A90(n * 12, 1, 1);
     func_00117130();
-    numRot = 0;
-    numScale = 0;
-    numTrans = 0;
+    work.numRot = 0;
+    work.numScale = 0;
+    work.numTrans = 0;
     for (i = 0; i < n; i++) {
-        if (i == 0) {
-            inv[0] = D_001D27B0 / tmax[0];
-            inv[1] = D_001D27B0 / tmax[1];
-            inv[2] = D_001D27B0 / tmax[2];
-        }
-        memcpy(m, mats + i * 16, sizeof(m));
-        tk.v[0] = func_00131460(inv[0] * m[12]);
-        tk.v[1] = func_00131460(inv[1] * m[13]);
-        tk.v[2] = func_00131460(inv[2] * m[14]);
+        m[0][0] = mats[i][0][0];
+        m[0][1] = mats[i][0][1];
+        m[0][2] = mats[i][0][2];
+        m[0][3] = mats[i][0][3];
+        m[1][0] = mats[i][1][0];
+        m[1][1] = mats[i][1][1];
+        m[1][2] = mats[i][1][2];
+        m[1][3] = mats[i][1][3];
+        m[2][0] = mats[i][2][0];
+        m[2][1] = mats[i][2][1];
+        m[2][2] = mats[i][2][2];
+        m[2][3] = mats[i][2][3];
+        m[3][0] = mats[i][3][0];
+        m[3][1] = mats[i][3][1];
+        m[3][2] = mats[i][3][2];
+        m[3][3] = mats[i][3][3];
+        tk.v[0] = func_00131460(m[3][0] * (1.0f / tmax[0]));
+        tk.v[1] = func_00131460(m[3][1] * (1.0f / tmax[1]));
+        tk.v[2] = func_00131460(m[3][2] * (1.0f / tmax[2]));
         if (!noScale) {
-            for (r = 0; r < 3; r++)
-                for (c = 0; c < 3; c++)
-                    rk.v[r * 3 + c] = func_00131460(m[r * 4 + c] / mx[r * 3 + c]);
-            for (j = 0; j < numRot; j++) {
-                Key9 *k = (Key9 *)rotBuf + j;
-                if (rk.v[0] == k->v[0] && rk.v[1] == k->v[1] && rk.v[2] == k->v[2] &&
-                    rk.v[3] == k->v[3] && rk.v[4] == k->v[4] && rk.v[5] == k->v[5] &&
-                    rk.v[6] == k->v[6] && rk.v[7] == k->v[7] && rk.v[8] == k->v[8])
+            Key9 *keys = (Key9 *)work.rot;
+            rk.v[0] = func_00131460(m[0][0] / mx[0][0]);
+            rk.v[1] = func_00131460(m[0][1] / mx[0][1]);
+            rk.v[2] = func_00131460(m[0][2] / mx[0][2]);
+            rk.v[3] = func_00131460(m[1][0] / mx[1][0]);
+            rk.v[4] = func_00131460(m[1][1] / mx[1][1]);
+            rk.v[5] = func_00131460(m[1][2] / mx[1][2]);
+            rk.v[6] = func_00131460(m[2][0] / mx[2][0]);
+            rk.v[7] = func_00131460(m[2][1] / mx[2][1]);
+            rk.v[8] = func_00131460(m[2][2] / mx[2][2]);
+            for (j = 0; j < work.numRot; j++)
+                if (rk.v[0] == keys[j].v[0] && rk.v[1] == keys[j].v[1] && rk.v[2] == keys[j].v[2] &&
+                    rk.v[3] == keys[j].v[3] && rk.v[4] == keys[j].v[4] && rk.v[5] == keys[j].v[5] &&
+                    rk.v[6] == keys[j].v[6] && rk.v[7] == keys[j].v[7] && rk.v[8] == keys[j].v[8])
                     break;
+            if (j >= work.numRot) {
+                j = work.numRot++;
+                keys[j] = rk;
             }
-            if (j >= numRot) {
-                numRot++;
-                j = numRot - 1;
-                ((Key9 *)rotBuf)[j] = rk;
-            }
-            rotIdx[i] = (unsigned short)j;
+            ((unsigned short *)work.rotIdx)[i] = (unsigned short)j;
         } else {
-            float cy;
-            len[0] = vec3_length(m);
-            len[1] = vec3_length(m + 4);
-            len[2] = vec3_length(m + 8);
-            sk.v[0] = func_00131460(len[0] / smax[0]);
-            sk.v[1] = func_00131460(len[1] / smax[1]);
-            sk.v[2] = func_00131460(len[2] / smax[2]);
-            func_0012EA60(m);
-            func_0012EA60(m + 4);
-            func_0012EA60(m + 8);
-            cy = (float)sqrt(m[0] * m[0] + m[4] * m[4]);
-            if (cy > D_001DF710) {
-                e[0] = (float)atan2(-m[9], m[10]);
-                e[1] = (float)atan2(m[8], cy);
-                e[2] = (float)atan2(-m[4], m[0]);
+            Key3 *keys = (Key3 *)work.rot;
+            double cy;
+            len.v[0] = vec3_length(m[0]);
+            len.v[1] = vec3_length(m[1]);
+            len.v[2] = vec3_length(m[2]);
+            sk.v[0] = func_00131460(len.v[0] / smax[0]);
+            sk.v[1] = func_00131460(len.v[1] / smax[1]);
+            sk.v[2] = func_00131460(len.v[2] / smax[2]);
+            func_0012EA60(m[0]);
+            func_0012EA60(m[1]);
+            func_0012EA60(m[2]);
+            cy = sqrt((double)(m[1][0] * m[1][0] + m[0][0] * m[0][0]));
+            if (cy > 1.6e-5f) {
+                e[0] = (float)atan2((double)-m[2][1], (double)m[2][2]);
+                e[1] = (float)atan2((double)m[2][0], cy);
+                e[2] = (float)atan2((double)-m[1][0], (double)m[0][0]);
             } else {
+                e[0] = (float)atan2((double)m[1][2], (double)m[1][1]);
+                e[1] = (float)atan2((double)m[2][0], cy);
                 e[2] = 0.0f;
-                e[0] = (float)atan2(m[6], m[5]);
-                e[1] = (float)atan2(m[8], cy);
             }
-            ek.v[0] = func_00131460(e[0] * D_001DF718);
-            ek.v[1] = func_00131460(e[1] * D_001DF718);
-            ek.v[2] = func_00131460(e[2] * D_001DF718);
-            for (j = 0; j < numRot; j++) {
-                Key3 *k = (Key3 *)rotBuf + j;
-                if (ek.v[0] == k->v[0] && ek.v[1] == k->v[1] && ek.v[2] == k->v[2])
+            ek.v[0] = func_00131460(e[0] * 10430.0596f);
+            ek.v[1] = func_00131460(e[1] * 10430.0596f);
+            ek.v[2] = func_00131460(e[2] * 10430.0596f);
+            for (j = 0; j < work.numRot; j++)
+                if (ek.v[0] == keys[j].v[0] && ek.v[1] == keys[j].v[1] && ek.v[2] == keys[j].v[2])
                     break;
+            if (j >= work.numRot) {
+                j = work.numRot++;
+                keys[j] = ek;
             }
-            if (j >= numRot) {
-                numRot++;
-                j = numRot - 1;
-                ((Key3 *)rotBuf)[j] = ek;
-            }
-            rotIdx[i] = (unsigned short)j;
+            ((unsigned short *)work.rotIdx)[i] = (unsigned short)j;
             if (!hasScale) {
-                for (j = 0; j < numScale; j++) {
-                    Key3 *k = scaleBuf + j;
-                    if (sk.v[0] == k->v[0] && sk.v[1] == k->v[1] && sk.v[2] == k->v[2])
+                Key3 *scales = (Key3 *)work.scale;
+                for (j = 0; j < work.numScale; j++)
+                    if (sk.v[0] == scales[j].v[0] && sk.v[1] == scales[j].v[1] && sk.v[2] == scales[j].v[2])
                         break;
+                if (j >= work.numScale) {
+                    j = work.numScale++;
+                    scales[j] = sk;
                 }
-                if (j >= numScale) {
-                    numScale++;
-                    j = numScale - 1;
-                    scaleBuf[j] = sk;
-                }
+                ((unsigned short *)work.scaleIdx)[i] = (unsigned short)j;
             } else {
-                Vec3 *sv = (Vec3 *)scaleBuf;
-                for (j = 0; j < numScale; j++)
-                    if (sv[j].v[0] == len[0] && sv[j].v[1] == len[1] && sv[j].v[2] == len[2])
+                Vec3 *scales = (Vec3 *)work.scale;
+                for (j = 0; j < work.numScale; j++)
+                    if (len.v[0] == scales[j].v[0] && len.v[1] == scales[j].v[1] && len.v[2] == scales[j].v[2])
                         break;
-                if (j >= numScale) {
-                    numScale++;
-                    j = numScale - 1;
-                    sv[j] = *(Vec3 *)len;
+                if (j >= work.numScale) {
+                    j = work.numScale++;
+                    scales[j] = len;
                 }
+                ((unsigned short *)work.scaleIdx)[i] = (unsigned short)j;
             }
-            scaleIdx[i] = (unsigned short)j;
         }
         if (!hasTrans) {
-            for (j = 0; j < numTrans; j++) {
-                Key3 *k = transBuf + j;
-                if (tk.v[0] == k->v[0] && tk.v[1] == k->v[1] && tk.v[2] == k->v[2])
+            Key3 *trans = (Key3 *)work.trans;
+            for (j = 0; j < work.numTrans; j++)
+                if (tk.v[0] == trans[j].v[0] && tk.v[1] == trans[j].v[1] && tk.v[2] == trans[j].v[2])
                     break;
+            if (j >= work.numTrans) {
+                j = work.numTrans++;
+                trans[j] = tk;
             }
-            if (j >= numTrans) {
-                numTrans++;
-                j = numTrans - 1;
-                transBuf[j] = tk;
-            }
+            ((unsigned short *)work.transIdx)[i] = (unsigned short)j;
         } else {
-            Vec3 *tv = (Vec3 *)transBuf;
-            for (j = 0; j < numTrans; j++)
-                if (tv[j].v[0] == m[12] && tv[j].v[1] == m[13] && tv[j].v[2] == m[14])
+            Vec3 *trans = (Vec3 *)work.trans;
+            for (j = 0; j < work.numTrans; j++)
+                if (m[3][0] == trans[j].v[0] && m[3][1] == trans[j].v[1] && m[3][2] == trans[j].v[2])
                     break;
-            if (j >= numTrans) {
-                numTrans++;
-                j = numTrans - 1;
-                tv[j] = *(Vec3 *)(m + 12);
+            if (j >= work.numTrans) {
+                j = work.numTrans++;
+                trans[j] = *(Vec3 *)m[3];
             }
+            ((unsigned short *)work.transIdx)[i] = (unsigned short)j;
         }
-        transIdx[i] = (unsigned short)j;
     }
-    if (numRot < 0x100 && numScale < 0x100 && numTrans < 0x100)
-        bits = 8;
+    if (work.numRot < 0x100 && work.numScale < 0x100 && work.numTrans < 0x100)
+        work.bits = 8;
     else
-        bits = 16;
+        work.bits = 16;
+    total = 0x40;
     if (!noScale) {
-        sz = ((numRot * 18 + 0x1f) & ~0x1f) + 0x40;
+        total += ALIGN32(work.numRot * 18);
     } else {
-        sz = ((numRot * 6 + 0x1f) & ~0x1f) + 0x40;
-        sz += hasScale ? (numScale * 12 + 0x1f) & ~0x1f : (numScale * 6 + 0x1f) & ~0x1f;
+        total += ALIGN32(work.numRot * 6);
+        if (!hasScale)
+            total += ALIGN32(work.numScale * 6);
+        else
+            total += ALIGN32(work.numScale * 12);
     }
-    sz += hasTrans ? (numTrans * 12 + 0x1f) & ~0x1f : (numTrans * 6 + 0x1f) & ~0x1f;
-    {
-        unsigned int isz = bits == 8 ? n : size2;
-        if (numRot > 1)
-            sz += isz;
-        if (numScale > 1)
-            sz += isz;
-        if (numTrans > 1)
-            sz += isz;
+    if (!hasTrans)
+        total += ALIGN32(work.numTrans * 6);
+    else
+        total += ALIGN32(work.numTrans * 12);
+    if (work.bits == 8) {
+        if (work.numRot > 1)
+            total += n;
+        if (work.numScale > 1)
+            total += n;
+        if (work.numTrans > 1)
+            total += n;
+    } else {
+        if (work.numRot > 1)
+            total += size2;
+        if (work.numScale > 1)
+            total += size2;
+        if (work.numTrans > 1)
+            total += size2;
     }
     extra = 0;
     if (!noScale)
@@ -251,26 +276,42 @@ Track *_func_00129CA0(unsigned int n, float *mats, char noScale)
         extra = 3;
     if (!hasTrans)
         extra += 3;
-    out = (Track *)func_00116A90(sz + extra * 4 + 4, 1, 1);
-    out->flags = flags;
-    out->bits = bits;
-    out->numRot = numRot;
-    out->numScale = numScale;
-    out->numTrans = numTrans;
-    p = (unsigned char *)out + 0x40;
-    out->rot = p;
-    sz = !noScale ? numRot * 18 : numRot * 6;
-    memcpy(p, rotBuf, sz);
-    p += (sz + 0x1f) & ~0x1f;
-    out->scale = p;
-    sz = hasScale ? out->numScale * 12 : out->numScale * 6;
-    memcpy(p, scaleBuf, sz);
-    p += (sz + 0x1f) & ~0x1f;
-    out->trans = p;
-    sz = hasTrans ? out->numTrans * 12 : out->numTrans * 6;
-    memcpy(p, transBuf, sz);
-    p += (sz + 0x1f) & ~0x1f;
-    if (bits == 8) {
+    p = (unsigned char *)func_00116A90(total + extra * 4 + 4, 1, 1);
+    out = (Data *)p;
+    out->flags = work.flags;
+    out->bits = work.bits;
+    out->numRot = work.numRot;
+    out->numScale = work.numScale;
+    out->numTrans = work.numTrans;
+    p += 0x40;
+    if (!noScale) {
+        out->rot = p;
+        memcpy(p, work.rot, work.numRot * 18);
+        p += ALIGN32(work.numRot * 18);
+    } else {
+        out->rot = p;
+        memcpy(p, work.rot, work.numRot * 6);
+        p += ALIGN32(work.numRot * 6);
+        if (!hasScale) {
+            out->scale = p;
+            memcpy(p, work.scale, work.numScale * 6);
+            p += ALIGN32(work.numScale * 6);
+        } else {
+            out->scale = p;
+            memcpy(p, work.scale, work.numScale * 12);
+            p += ALIGN32(work.numScale * 12);
+        }
+    }
+    if (!hasTrans) {
+        out->trans = p;
+        memcpy(p, work.trans, work.numTrans * 6);
+        p += ALIGN32(work.numTrans * 6);
+    } else {
+        out->trans = p;
+        memcpy(p, work.trans, work.numTrans * 12);
+        p += ALIGN32(work.numTrans * 12);
+    }
+    if (work.bits == 8) {
         if (out->numRot > 1) {
             out->rotIdx = p;
             p += n;
@@ -285,11 +326,11 @@ Track *_func_00129CA0(unsigned int n, float *mats, char noScale)
         }
         for (i = 0; i < n; i++) {
             if (out->rotIdx)
-                out->rotIdx[i] = (unsigned char)rotIdx[i];
+                ((unsigned char *)out->rotIdx)[i] = (unsigned char)((unsigned short *)work.rotIdx)[i];
             if (out->scaleIdx)
-                out->scaleIdx[i] = (unsigned char)scaleIdx[i];
+                ((unsigned char *)out->scaleIdx)[i] = (unsigned char)((unsigned short *)work.scaleIdx)[i];
             if (out->transIdx)
-                out->transIdx[i] = (unsigned char)transIdx[i];
+                ((unsigned char *)out->transIdx)[i] = (unsigned char)((unsigned short *)work.transIdx)[i];
         }
     } else {
         if (out->numRot > 1) {
@@ -305,36 +346,35 @@ Track *_func_00129CA0(unsigned int n, float *mats, char noScale)
             p += size2;
         }
         if (out->rotIdx)
-            memcpy(out->rotIdx, rotIdx, size2);
+            memcpy(out->rotIdx, work.rotIdx, size2);
         if (out->scaleIdx)
-            memcpy(out->scaleIdx, scaleIdx, size2);
+            memcpy(out->scaleIdx, work.scaleIdx, size2);
         if (out->transIdx)
-            memcpy(out->transIdx, transIdx, size2);
+            memcpy(out->transIdx, work.transIdx, size2);
     }
     out->consts = (float *)(((unsigned int)p + 3) & ~3);
     i = 0;
     if (!noScale) {
-        for (r = 0; r < 3; r++) {
-            out->consts[i++] = mx[r * 3 + 0];
-            out->consts[i++] = mx[r * 3 + 1];
-            out->consts[i++] = mx[r * 3 + 2];
-        }
+        for (r = 0; r < 3; r++)
+            for (c = 0; c < 3; c++)
+                out->consts[i++] = mx[r][c];
     } else if (!hasScale) {
-        out->consts[0] = smax[0];
-        out->consts[1] = smax[1];
-        out->consts[2] = smax[2];
-        i = 3;
+        out->consts[i++] = smax[0];
+        out->consts[i++] = smax[1];
+        out->consts[i++] = smax[2];
     }
     if (!hasTrans) {
-        out->consts[i] = tmax[0];
-        out->consts[i + 1] = tmax[1];
-        out->consts[i + 2] = tmax[2];
+        out->consts[i++] = tmax[0];
+        out->consts[i++] = tmax[1];
+        out->consts[i++] = tmax[2];
     }
-    func_00116FB0(rotIdx);
-    func_00116FB0(scaleIdx);
-    func_00116FB0(transIdx);
-    func_00116FB0(rotBuf);
-    func_00116FB0(transBuf);
-    func_00116FB0(scaleBuf);
-    return out;
+    func_00116FB0(work.rotIdx);
+    func_00116FB0(work.scaleIdx);
+    func_00116FB0(work.transIdx);
+    func_00116FB0(work.rot);
+    func_00116FB0(work.trans);
+    func_00116FB0(work.scale);
+    return (Track *)out;
+#undef ALIGN32
 }
+#pragma optimize("", on)
