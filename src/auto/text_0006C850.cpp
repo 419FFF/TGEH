@@ -62,55 +62,56 @@ inline void EndQuery()
   D_0032F740 = 0.0f;
 }
 
+struct V3 { float x, y, z; };
+struct V4 { float x, y, z, w; };
+struct M4
+{
+  __declspec(align(16)) float m[16];
+  void Copy(const M4 &s)
+  {
+    m[0] = s.m[0]; m[1] = s.m[1]; m[2] = s.m[2]; m[3] = s.m[3];
+    m[4] = s.m[4]; m[5] = s.m[5]; m[6] = s.m[6]; m[7] = s.m[7];
+    m[8] = s.m[8]; m[9] = s.m[9]; m[10] = s.m[10]; m[11] = s.m[11];
+    m[12] = s.m[12]; m[13] = s.m[13]; m[14] = s.m[14]; m[15] = s.m[15];
+  }
+};
+struct Query
+{
+  int a; M4 *mtx; V3 pos; int world; V3 contact; int b; float slope; int c; int *d; int e; int pad[3];
+};
+struct Ground { int tri; int obj; float tm[16]; V4 point; };
+void func_00011CB0(void *, void *);
+void func_0012E590(void *, void *);
+char func_0006B690(void *, void *, int, void *, void *, int, void *, float, void *, void *);
+void func_0012F7A0(void *, void *);
+char func_00069C00(void *, void *, int, void *);
+char func_00069AC0(void *, void *, int, void *);
+char func_00069E60(void *, void *, int, void *, bool);
+char func_00069D30(void *, void *, int, void *);
+float func_00131250(float);
+void func_00112FA0(void *, float);
+void func_00110060(int, void *);
+void func_000660C0(int, void *, void *, void *, int);
+void func_0012F610(void *, void *);
+void func_0012E6D0(void *, void *, void *);
+void func_0012EE00(void *, void *, void *);
+float func_0012EA60(void *);
+float func_00131210(float);
+float func_0012E8C0(void *, void *);
+void func_0012F420(void *);
+void func_0012F250(void *, void *, void *);
+char func_00112250(int, void *, void *);
+char func_0006AC50(void *);
+void func_0006A1C0(int, void *, void *, int, int);
+int func_00069990(void *, void *, int, void *);
+extern float D_002F82F4;
+extern float D_002EEA40[3];
+extern float D_002EEA00[16];
+
 #pragma optimize("y", on)
 #pragma optimize("p", off)
 void func_0006C850(uint *param_1, int *param_2)
 {
-  struct V3 { float x, y, z; };
-  struct V4 { float x, y, z, w; };
-  struct M4
-  {
-    __declspec(align(16)) float m[16];
-    void Copy(const M4 &s)
-    {
-      m[0] = s.m[0]; m[1] = s.m[1]; m[2] = s.m[2]; m[3] = s.m[3];
-      m[4] = s.m[4]; m[5] = s.m[5]; m[6] = s.m[6]; m[7] = s.m[7];
-      m[8] = s.m[8]; m[9] = s.m[9]; m[10] = s.m[10]; m[11] = s.m[11];
-      m[12] = s.m[12]; m[13] = s.m[13]; m[14] = s.m[14]; m[15] = s.m[15];
-    }
-  };
-  struct Query
-  {
-    int a; M4 *mtx; V3 pos; int world; V3 contact; int b; float slope; int c; int *d; int e; int pad[3];
-  };
-  struct Ground { int tri; int obj; float tm[16]; V4 point; };
-  void func_00011CB0(void *, void *);
-  void func_0012E590(void *, void *);
-  char func_0006B690(void *, void *, int, void *, void *, int, void *, float, void *, void *);
-  void func_0012F7A0(void *, void *);
-  char func_00069C00(void *, void *, int, void *);
-  char func_00069AC0(void *, void *, int, void *);
-  char func_00069E60(void *, void *, int, void *, int);
-  char func_00069D30(void *, void *, int, void *);
-  float func_00131250(float);
-  void func_00112FA0(void *, float);
-  void func_00110060(int, void *);
-  void func_000660C0(int, void *, void *, void *, int);
-  void func_0012F610(void *, void *);
-  void func_0012E6D0(void *, void *, void *);
-  void func_0012EE00(void *, void *, void *);
-  float func_0012EA60(void *);
-  float func_00131210(float);
-  float func_0012E8C0(void *, void *);
-  void func_0012F420(void *);
-  void func_0012F250(void *, void *, void *);
-  char func_00112250(int, void *, void *);
-  char func_0006AC50(void *);
-  void func_0006A1C0(int, void *, void *, int, int);
-  int func_00069990(void *, void *, int, void *);
-  extern float D_002F82F4;
-  extern float D_002EEA40[3];
-  extern float D_002EEA00[16];
   M4 world;
   float *o = (float *) param_1;
   int *node = (int *) (*param_2);
@@ -197,7 +198,7 @@ void func_0006C850(uint *param_1, int *param_2)
     down.z = 0;
     func_0012E590(&down, &p);
     p.y -= ctx[2];
-    if (func_00069E60(&p, &down, param_2[0xb], &g, 0))
+    if (func_00069E60(&p, &down, param_2[0xb], &g, false))
     {
       if (g.obj)
       {
@@ -217,7 +218,7 @@ void func_0006C850(uint *param_1, int *param_2)
       else
       {
         param_1[0x3b] = g.tri;
-        param_1[0x3a] = 0;
+        o[0x3a] = 0;
         float y = (g.point.y - ctx[9]) + ctx[6];
         if ((y - world.m[13]) < o[4])
         {
@@ -246,12 +247,23 @@ void func_0006C850(uint *param_1, int *param_2)
     {
       param_1[0x10] -= 0x100;
     }
-    BeginQuery();
+    D_0032F720 = 1;
+    *(float *) &D_0032F724 = 0;
+    D_0032F728 = 0;
+    *(float *) &D_0032F72C = 0;
+    D_0032F730 = 0;
+    D_0032F710 = D_00313B1C;
+    D_0032F718 = 1000;
+    D_0032F71C = 0x40;
+    *(float *) &D_0032F714 = 0;
+    D_0032F73C = 0;
+    D_0032F738 = 0;
+    D_0032F734 = 0;
+    D_0032F740 = 0;
     {
       V3 up;
-      up.x = 0;
+      memset(&up, 0, sizeof(up));
       up.y = -1.0f;
-      up.z = 0;
       unsigned count = 0;
       int sizes[50];
       func_00112FA0(&up, 3.14159265f - ((param_1[0] & 0x20) ? (o[0x50]) : (D_002F82F4)));
@@ -288,13 +300,13 @@ void func_0006C850(uint *param_1, int *param_2)
       a.y = center[1];
       a.z = center[2];
       func_0012F610(&a, (void *) (*param_2));
-      register V4 c;
+      V4 c;
       center = (float *) (param_2[4] + 0x48);
       c.x = center[0];
       c.y = center[1];
       c.z = center[2];
       func_0012F7A0(&c, (void *) (*param_2));
-      register int first = 0;
+      int first = 0;
       float bestY;
       unsigned long bestTri;
       u32 bestSet;
@@ -314,7 +326,7 @@ void func_0006C850(uint *param_1, int *param_2)
           if (func_00131210(n.y) > 0.01f)
           {
             n.w = func_0012E8C0(&n, v);
-            float y = ((((n.w - (c.x * n.x)) - (c.z * n.z)) / n.y) + (*((float *) (param_2[4] + 0x58)))) - a.y;
+            float y = ((((n.w - (n.x * c.x)) - (n.z * c.z)) / n.y) + (*((float *) (param_2[4] + 0x58)))) - a.y;
             float delta = func_00131210((*((float *) ((*param_2) + 0x34))) - y);
             if (best > delta)
             {
@@ -340,7 +352,7 @@ void func_0006C850(uint *param_1, int *param_2)
       {
         for (uint k = 0; k != (*((uint *) (param_2[0xb] + 0x96c))); k++)
         {
-          char *owner = *((char **) ((param_2[0xb] + (k * 0xc)) + 8));
+          char *owner = *((char **) (((k * 0xc) + param_2[0xb]) + 8));
           if (owner && (owner[0x14] == 2))
           {
             func_00110060(*((int *) (owner + 0x2c)), &world);
