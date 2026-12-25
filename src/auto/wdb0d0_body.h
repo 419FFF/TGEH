@@ -97,7 +97,7 @@
     case 0xc: {
         float *pos = s->pos;
         s->vel[1] -= 6.0f;
-        *(V4 *)v1 = *(V4 *)pos;
+        v14 = s->pos4;
         v1[1] -= *(float *)(s->node + 0x14);
         v2[0] = 0.0f;
         v2[1] = s->vel[1];
