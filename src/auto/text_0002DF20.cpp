@@ -217,7 +217,6 @@ bool _func_0002EC40(float *p, float r, float h, int obj, float *out) {
   float _func_00131220(int);
   float _func_00131210(float);
   struct V4 { float x, y, z, w; };
-  struct V3 { float x, y, z; };
   char *mat;
   _func_001100A0(*(int *)(obj + 0x2c), &mat);
   V4 v;
