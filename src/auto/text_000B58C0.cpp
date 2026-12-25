@@ -84,7 +84,7 @@ void func_000B58C0(int param_1, int param_2)
     else if (b1) func_000B9690();
     else if (b2) func_000B9E10();
     else if (b5) func_000B8CC0();
-    else if (b3) func_000688D0();
+    else if (b3) EmptyHandler<14, 3>::func_000688D0();
     else if (b11) func_000B8C50();
     break;
   case 2:
@@ -96,14 +96,14 @@ void func_000B58C0(int param_1, int param_2)
     else if (b6) func_000C7D70();
     else if (b4) func_000C7D90();
     else if (b3) func_000C76D0();
-    else if (b11) func_000688D0();
+    else if (b11) EmptyHandler<2, 11>::func_000688D0();
     break;
   case 21:
     if (b7) D_00313EF0 = (undefined4)&D_001D8DE4;
     else if (b0) func_000E1120();
     else if (b2) func_000E1330();
-    else if (b6) func_000688D0();
-    else if (b3) func_000688D0();
+    else if (b6) EmptyHandler<21, 6>::func_000688D0();
+    else if (b3) EmptyHandler<21, 3>::func_000688D0();
     break;
   case 7:
     if (b7) D_00313EF0 = (undefined4)&D_001D8DD8;
@@ -116,55 +116,55 @@ void func_000B58C0(int param_1, int param_2)
     break;
   case 3:
     if (b7) D_00313EF0 = (undefined4)&D_001D8DCC;
-    else if (b0) func_000688D0();
+    else if (b0) EmptyHandler<3, 0>::func_000688D0();
     else if (b1) func_000D3A60();
     else if (b2) func_000D4DC0();
     else if (b5) func_000D2A00();
-    else if (b6) func_000688D0();
+    else if (b6) EmptyHandler<3, 6>::func_000688D0();
     else if (b9 || b10) func_000D3A20();
     break;
   case 13:
     if (b7) D_00313EF0 = (undefined4)&D_001D8DC0;
-    else if (b0) func_000688D0();
+    else if (b0) EmptyHandler<13, 0>::func_000688D0();
     else if (b1) func_000D65D0();
     else if (b2) func_000D6E80();
     else if (b5) func_000D6AB0();
-    else if (b6) func_000688D0();
-    else if (b3) func_000688D0();
+    else if (b6) EmptyHandler<13, 6>::func_000688D0();
+    else if (b3) EmptyHandler<13, 3>::func_000688D0();
     else if (b11) func_000D65B0();
     break;
   case 6:
     if (b7) D_00313EF0 = (undefined4)&D_001D8DB8;
-    else if (b0) func_000688D0();
+    else if (b0) EmptyHandler<6, 0>::func_000688D0();
     else if (b1) func_000D9430();
     else if (b2) func_000D9B60();
     else if (b3) func_000D83B0();
     else if (b5) func_000D8090();
-    else if (b6) func_000688D0();
+    else if (b6) EmptyHandler<6, 6>::func_000688D0();
     break;
   case 1:
     if (b7) D_00313EF0 = (undefined4)&D_001D8DAC;
-    else if (b0) func_000688D0();
+    else if (b0) EmptyHandler<1, 0>::func_000688D0();
     else if (b1) func_000DDB30();
     else if (b2) func_000DEB50();
     else if (b3) func_000DD510();
     else if (b5) func_000DD240();
-    else if (b6) func_000688D0();
+    else if (b6) EmptyHandler<1, 6>::func_000688D0();
     break;
   case 10:
-    if (b7) D_00313EF0 = 0x3f00;
+    if (b7) D_00313EF0 = (undefined4)&D_001D8DA0;
     else if (b0) func_000DB0B0();
     else if (b1) func_000DA800();
     else if (b2) func_000DC4E0();
     else if (b3) func_000DB0C0();
     else if (b5) func_000DC430();
-    else if (b6) func_000688D0();
+    else if (b6) EmptyHandler<10, 6>::func_000688D0();
     break;
   case 19:
     if (b7) D_00313EF0 = (undefined4)&D_001D8D98;
     else if (b0) func_000C80F0();
-    else if (b2) func_000688D0();
-    else if (b6) func_000688D0();
+    else if (b2) EmptyHandler<19, 2>::func_000688D0();
+    else if (b6) EmptyHandler<19, 6>::func_000688D0();
     break;
   case 17:
     if (b7) D_00313EF0 = (undefined4)&D_001D8D88;
@@ -191,7 +191,7 @@ void func_000B58C0(int param_1, int param_2)
     else if (b1) func_000BC4A0();
     else if (b2) func_000BBA00();
     else if (b5) func_000BC800();
-    else if (b6) func_000688D0();
+    else if (b6) EmptyHandler<16, 6>::func_000688D0();
     else if (b3) func_000BC190();
     break;
   case 9:
@@ -210,7 +210,7 @@ void func_000B58C0(int param_1, int param_2)
     else if (b12) func_000EB340();
     else if (b2) func_000EB2C0();
     else if (b6) func_000EB330();
-    else if (b3) func_000688D0();
+    else if (b3) EmptyHandler<18, 3>::func_000688D0();
     break;
   case 12:
     if (b7) D_00313EF0 = (undefined4)&D_001D8D60;
@@ -231,20 +231,20 @@ void func_000B58C0(int param_1, int param_2)
     break;
   case 15:
     if (b7) D_00313EF0 = (undefined4)&D_001D8D4C;
-    else if (b0) func_000688D0();
+    else if (b0) EmptyHandler<15, 0>::func_000688D0();
     else if (b1) func_000C93F0(D_00313EE0);
     else if (b2) func_000C9AE0();
     else if (b5) func_000CA970();
-    else if (b6) func_000688D0();
-    else if (b3) func_000688D0();
+    else if (b6) EmptyHandler<15, 6>::func_000688D0();
+    else if (b3) EmptyHandler<15, 3>::func_000688D0();
     break;
   case 8:
     if (b7) D_00313EF0 = (undefined4)&D_001D8D40;
-    else if (b0) func_000688D0();
+    else if (b0) EmptyHandler<8, 0>::func_000688D0();
     else if (b1) func_000C8180(D_00313EE0);
     else if (b2) func_000C9000();
     else if (b5) func_000C91C0();
-    else if (b6) func_000688D0();
+    else if (b6) EmptyHandler<8, 6>::func_000688D0();
     else if (b3) func_000C9270();
     break;
   case 11:
@@ -253,17 +253,17 @@ void func_000B58C0(int param_1, int param_2)
     else if (b1) func_000BCDB0();
     else if (b2) func_000BD9D0();
     else if (b5) func_000BDCA0();
-    else if (b6) func_000688D0();
+    else if (b6) EmptyHandler<11, 6>::func_000688D0();
     else if (b3) func_000BDCF0();
     break;
   case 22:
     if (b7) D_00313EF0 = (undefined4)&D_001D8D2C;
-    else if (b0) func_000688D0();
+    else if (b0) EmptyHandler<22, 0>::func_000688D0();
     else if (b1) func_000E9740();
     else if (b2) func_000E9D90();
     else if (b5) func_000E2C40();
-    else if (b3) func_000688D0();
-    else if (b6) func_000688D0();
+    else if (b3) EmptyHandler<22, 3>::func_000688D0();
+    else if (b6) EmptyHandler<22, 6>::func_000688D0();
     break;
   case 20:
     if (b7) D_00313EF0 = (undefined4)&D_001D8D20;
