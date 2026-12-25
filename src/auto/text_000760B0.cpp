@@ -33,80 +33,178 @@ static __forceinline void MenuSkipUp(void)
   }
 }
 
+#pragma optimize("p", on)
 void func_000760B0(void)
 {
-  volatile int new_var13;
-  volatile int new_var12;
-  volatile int marker = 0 ^ 1;
-  volatile short new_var7;
-  volatile char new_var2;
-  volatile unsigned char new_var9;
-  int new_var15;
-  volatile int *new_var14;
-  volatile unsigned long long new_var5;
-  unsigned short new_var6;
-  volatile char new_var10;
-  volatile unsigned short new_var;
-  volatile unsigned char new_var11;
-  volatile char new_var4;
-  volatile long long new_var16;
-  volatile unsigned char new_var8;
-  unsigned long new_var3;
-  new_var14 = &marker;
-  new_var8 = *new_var14;
-  marker = new_var8;
-  new_var3 = marker;
-  new_var12 = marker;
-  new_var6 = new_var3;
-  new_var11 = (new_var10 = new_var15);
-  new_var5 = (new_var11, new_var6);
-  new_var = new_var5;
-  new_var2 = marker;
-  new_var13 = new_var;
-  new_var4 = new_var2;
-  new_var12 = (new_var13 = new_var13);
-  new_var7 = new_var12;
-  new_var16 = new_var7;
-  new_var6 = new_var16;
-  new_var10 = 0xFF;
-  marker = new_var12;
-  new_var13 = (new_var9 = (new_var8 = !(marker ^ 0)));
-  new_var11 = new_var13;
-  new_var9 = new_var11;
-  new_var3 = new_var10;
-  (void) new_var7;
-  new_var9 += 0;
-  if (new_var9 & new_var3)
-  {
-  }
-  new_var2 = new_var4;
-  if (new_var2)
-  {
-  }
-  if (new_var10 = new_var2)
-  {
-    new_var11 = new_var6;
-    if (new_var11)
-    {
-      marker++;
-      {
+  int func_000B0E60(void);
+  void func_00070180(int);
+  int func_00071140(void);
+  void func_00073B40(int);
+  int func_000707B0(int);
+  void func_000706B0(int);
+  void func_000A22B0(int, int, int, int, float, int);
+  void func_000A22F0(int, int);
+  void func_000A1D10(int, int, int, int, float, float);
+  void func_00103430(int);
+  void func_00075E50(void);
+  void func_00073DD0(void);
+  void func_00100790(int);
+  void func_001008C0(void);
+  extern char D_002FA618, D_002FA51C, D_002FA5B5, D_002FA57C, D_002FA5BC;
+  extern char *D_00313BAC;
+  extern float D_002FA5AC, D_002FA560, D_002FA5A4, D_002FA4F8, D_002FA518, D_002FA538, D_002FA378, D_001E3EF8;
+  extern int D_002FA4FC, D_002FA550, D_002FA3C8, D_002FA598, D_002FA548, D_002FA59C, D_002FA55C;
+  extern MenuAnim D_002FA3E8[8];
+  int i;
+
+  if (func_000B0E60() == 0x12f)
+    D_002FA618 = 1;
+  D_002FA560 = D_002FA5AC;
+  func_00070180(D_002FA544 == 0 && D_002FA4FC == 0);
+  if (D_002FA4FC != 0) {
+    if ((unsigned int)D_002FA4FC < 0x12) {
+      int r = func_00071140();
+      if (r == 3) {
+        func_00073B40(4);
+        D_002FA550 = 9;
+        D_002FA4FC = 0;
+      } else if (r == 4) {
+        D_002FA4FC = 0;
+      } else if (r == 0xb) {
+        if (D_002FA4FC == 0xa) {
+          func_00073B40(4);
+          D_002FA4FC = 0;
+        } else if (!(D_00313BAC[0] || D_00313BAC[0x106c] || D_00313BAC[0x20d8]) || D_002FA618) {
+          D_002FA4FC = 0;
+          D_002FA618 = 0;
+        } else {
+          func_00073B40(4);
+          D_002FA4FC = 0;
+          D_002FA550 = 8;
+        }
       }
-      marker--;
+    } else {
+      for (i = 0; i < 8; i++) {
+        MenuItem *item = &D_002FA380[D_002FA544][i];
+        if (item->text && item->text[0] == '-')
+          break;
+        if (item->func)
+          item->func(-3);
+      }
     }
+    return;
+  }
+
+  if (D_002FA5A4 > 0.0f) {
+    if (D_002FA51C) {
+      D_002FA5A4 -= 0.05f;
+      if (D_002FA5A4 < 0.0f) {
+        D_002FA5B5 = 0;
+        D_002FA5A4 = -1.0f;
+      }
+    }
+    if (func_000707B0(5))
+      D_002FA51C = 1;
+  } else {
+    if (D_002FA544 != D_002FA550) {
+      if (D_002FA57C) {
+        func_000A22B0(D_002FA3C8 + 0x64, 2, 0x27, 0x32, 18.0f, 0);
+        func_000A22F0(D_002FA3C8 + 0x64, 1);
+        D_002FA57C = 0;
+      }
+      if (D_002FA3E8[0].t != 1.0f)
+        goto animate;
+      D_002FA544 = D_002FA550;
+      func_00073DD0();
+    } else if (D_002FA3E8[0].t == 1.0f && !D_002FA57C) {
+      func_000A1D10(D_002FA598, 2, 0, 0xffff, 24.0f, 0.2f);
+      D_002FA57C = 1;
+      D_002FA560 = 0.0f;
+      D_002FA5AC = 0.0f;
+    }
+    if (D_002FA57C) {
+      D_002FA5AC += 0.05f;
+      if (D_002FA5AC > 1.0f) {
+        D_002FA5AC = 0.05f;
+        D_002FA560 = 0.0f;
+      }
+    }
+    if (D_002FA3E8[0].t == 1.0f) {
+      func_00103430(D_002FA548);
+      func_00103430(D_002FA59C);
+      func_00075E50();
+      if (!D_002FA5BC) {
+        if (func_000707B0(0x10)) {
+          D_002FA574--;
+          func_000706B0(3);
+          if (D_002FA574 < 0)
+            MenuSelectEnd(D_002FA380[D_002FA544]);
+          MenuSkipUp();
+          MenuItem *menu = D_002FA380[D_002FA544];
+          if (menu[D_002FA574].text && menu[D_002FA574].text[0] == '^' && menu[D_002FA574].text[1] == '5') {
+            D_002FA574--;
+            MenuSkipUp();
+          }
+        }
+      }
+      if (!D_002FA5BC) {
+        if (func_000707B0(0x20)) {
+          func_000706B0(3);
+          D_002FA574++;
+          MenuItem *menu = D_002FA380[D_002FA544];
+          if (menu[D_002FA574].text && menu[D_002FA574].text[0] == '^' && menu[D_002FA574].text[1] == '5')
+            D_002FA574++;
+          if (menu[D_002FA574].text && menu[D_002FA574].text[0] == '-')
+            D_002FA574 = 0;
+        }
+      }
+      if (D_002FA544 != 0xc && D_002FA544 != 6) {
+        MenuItem *menu = D_002FA380[D_002FA544];
+        while (menu[D_002FA574].enabled < 0 || !menu[D_002FA574].text || menu[D_002FA574].text[0] == '-') {
+          if (menu[D_002FA574].text && menu[D_002FA574].text[0] == '-') {
+            D_002FA574 = 0;
+          } else {
+            D_002FA574++;
+            if (D_002FA574 >= 8)
+              D_002FA574 = 0;
+          }
+        }
+      } else {
+        D_002FA574 = 1;
+      }
+    }
+  }
+
+animate:
+  D_002FA378 = D_002FA3E8[0].t;
+  for (i = 0; i < 8; i++) {
+    MenuItem *item = &D_002FA380[D_002FA544][i];
+    if (item->text && item->text[0] == '-')
+      break;
+    MenuAnim *anim = &D_002FA3E8[i];
+    float value;
+    anim->t += 1.0f / D_001E3EF8;
+    if (anim->t > 1.0f) {
+      if (item->func)
+        item->func(-3);
+      anim->t = 1.0f;
+    }
+    if (anim->mode == 1)
+      value = anim->t * anim->t;
     else
-    {
-      marker++;
-      marker--;
-    }
+      value = 1.0f - (1.0f - anim->t) * (1.0f - anim->t);
+    anim->prev = anim->value;
+    anim->value = value;
   }
-  else
-  {
-    marker++;
-    new_var15 = 0;
-    new_var6 = (!new_var12) && (!new_var12);
-    marker--;
-    if (new_var6 && (!new_var12))
-    {
-    }
+  D_002FA538 = D_002FA518;
+  D_002FA518 += D_002FA4F8;
+  if (D_002FA518 > 1.0f) {
+    D_002FA518 = 1.0f;
+    D_002FA4F8 = -D_002FA4F8;
+  } else if (D_002FA518 < 0.0f) {
+    D_002FA518 = 0.0f;
+    D_002FA4F8 = -D_002FA4F8;
   }
+  func_00100790(D_002FA55C);
+  func_001008C0();
 }
