@@ -150,8 +150,8 @@ unsigned char func_000A6910(void)
   return result;
 }
 
-#define PAD_PROTOS char __fastcall func_000A6970(int); char func_000A6990(int), func_000A69C0(void);
-unsigned char __fastcall func_000A6970(int index, int unused)
+#define PAD_PROTOS
+__declspec(noinline) unsigned char __fastcall func_000A6970(int index)
 {
   extern void *_D_00312D78;
   unsigned char *base = *(unsigned char **)((char *)_D_00312D78 + 0x10);
@@ -161,7 +161,7 @@ unsigned char __fastcall func_000A6970(int index, int unused)
   return result;
 }
 
-char func_000A6990(unsigned limit)
+__declspec(noinline) char func_000A6990(unsigned limit)
 {
   extern unsigned _D_00313B00, _D_00312C4C;
   extern int func_0013B380(unsigned);
@@ -170,7 +170,7 @@ char func_000A6990(unsigned limit)
   return result;
 }
 
-unsigned char __fastcall func_000A69C0(int unused, int unused2)
+__declspec(noinline) unsigned char func_000A69C0(void)
 {
   extern int _D_00313ABC;
   extern void *_D_00312D78;
