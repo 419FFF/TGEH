@@ -575,6 +575,9 @@
     "/Oy-",
     "/O1"
   ],
+  "src/auto/text_000B9390.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_000BA200.cpp": [
     "-/arch:SSE"
   ],
