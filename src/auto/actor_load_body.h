@@ -333,7 +333,8 @@ created:
       if (obj == (char*)D_00308158 && *C.str != 0 && (t = func_000F91D0(C.str)) != 0)
 #endif
                   parent = *(int*)(t + 0xe0);
-#if !(V & 262144)
+  #if !(V & (262144 | 524288 | 67108864 | 134217728 | 268435456))
+
         else
           parent = *(int*)(obj + 0x2c);
 #endif
