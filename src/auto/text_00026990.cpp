@@ -7,6 +7,7 @@ struct PathNode { unsigned char x, y; unsigned short idx; PathNode *next; PathNo
 struct PathGrid { unsigned char width; unsigned char pad1[3]; PathCell *cells; unsigned char pad8; unsigned char startX; unsigned char startY; unsigned char padB; unsigned short start; };
 static inline unsigned short PathIndex(unsigned char *grid, unsigned char x, unsigned char y) { return (unsigned short)grid[0] * (unsigned short)y + (unsigned short)x; }
 static inline PathCell *PathGetCell(unsigned char *grid, unsigned int i) { return &(*(PathCell **)(grid + 4))[i]; }
+static __forceinline void MatrixScaleRows(float *m, float x, float y, float z) { m[0] *= x; m[1] *= y; m[2] *= z; m[4] *= x; m[5] *= y; m[6] *= z; m[8] *= x; m[9] *= y; m[10] *= z; }
 static inline int PathTest(unsigned char *bits, unsigned int n) { return bits[n >> 3] & (1 << (n & 7)); }
 static inline void PathSet(unsigned char *bits, int n) { bits[n >> 3] |= 1 << (n & 7); }
 static inline void PathSetU(unsigned char *bits, unsigned int n) { bits[n >> 3] |= 1 << (n & 7); }
@@ -425,4 +426,26 @@ void func_00027600(int a0)
   func_0007E570(a0 + 0x160);
 }
 
-extern float D_001D27B0,D_001D37B4,D_001D2A28,D_001D37B0,D_001D37AC,D_001D2B64; extern int func_00131230(int); void func_00027620(int a,float *p){ if(*(char*)(a+0x124)){ long double angle=func_00131230(*(int*)(a+0x11c)); float sx=(float)(((long double)D_001D27B0-angle)*D_001D37B4+D_001D2A28); float sy=(float)(angle*D_001D37B0+D_001D37AC); p[0]*=sx;p[1]*=sy;p[2]*=sx;p[4]*=sx;p[5]*=sy;p[6]*=sx;p[8]*=sx;p[9]*=sy;p[10]*=sx;p[13]+=(float)(angle*D_001D2B64); } }
+extern float D_001D27B0,D_001D37B4,D_001D2A28,D_001D37B0,D_001D37AC,D_001D2B64;
+extern float func_00131230(int);
+void func_00027620(int a, float *p)
+{
+  if (*(char *)(a + 0x124))
+  {
+    float t = func_00131230(*(int *)(a + 0x11c));
+    float s[3];
+    s[0] = (1.0f - t) * 0.1f + 0.9f;
+    s[1] = t * 0.1f + 1.0f;
+    s[2] = s[0];
+    p[0] *= s[0];
+    p[1] *= s[1];
+    p[2] *= s[2];
+    p[4] *= s[0];
+    p[5] *= s[1];
+    p[6] *= s[2];
+    p[8] *= s[0];
+    p[9] *= s[1];
+    p[10] *= s[2];
+    p[13] += t * 5.0f;
+  }
+}
