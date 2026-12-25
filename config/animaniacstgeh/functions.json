@@ -399550,10 +399550,17 @@
     "name": "_func_000FC560",
     "addr": 1033568,
     "offset": 972128,
-    "size": 45,
+    "size": 16,
+    "relocs": []
+   },
+   {
+    "name": "_func_000FC570",
+    "addr": 1033584,
+    "offset": 972144,
+    "size": 29,
     "relocs": [
      [
-      28,
+      12,
       20,
       "_func_000F8F40",
       0
