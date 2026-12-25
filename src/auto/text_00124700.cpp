@@ -15,7 +15,6 @@ struct RNode { unsigned char k[4]; RNode *next; };
 extern unsigned int D_001DF6B8;
 extern unsigned char D_001DF6BC;
 
-#pragma optimize("y", off)
 void _func_00124700(void)
 {
   extern int D_00331504, D_00331508, D_00331520, D_00331518, D_00331120, D_001E7D64;
