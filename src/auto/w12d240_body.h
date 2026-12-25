@@ -48,8 +48,8 @@
     mod->patternCount = mod->usedPatterns > patterns ? mod->usedPatterns : patterns;
     mod->patterns = (XmPattern *)func_00116A90(mod->patternCount * 8, 1, 1);
     for (i = 0; i < patterns; i++) {
-        XmPattern *pattern = &mod->patterns[i];
         u8_xm packing = 0;
+        XmPattern *pattern = &mod->patterns[i];
         u8_xm size[4];
         u8_xm rows[2];
         u8_xm packed[2];
