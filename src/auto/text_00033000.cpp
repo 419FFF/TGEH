@@ -342,13 +342,13 @@ void _func_00033000(void *a, char *s)
     }
     break;
   case 6:
-    v[0] = func_000A2310((int)a + 0x64);
-    if (v[0] < FLD(s, 0x3a4))
+    now = func_000A2310((int)a + 0x64);
+    if (now < FLD(s, 0x3a4))
       t = 0.0f;
-    else if (v[0] > FLD(s, 0x3a8))
+    else if (now > FLD(s, 0x3a8))
       t = 1.0f;
     else
-      t = (v[0] - FLD(s, 0x3a4)) / (FLD(s, 0x3a8) - FLD(s, 0x3a4));
+      t = (now - FLD(s, 0x3a4)) / (FLD(s, 0x3a8) - FLD(s, 0x3a4));
     func_00011CB0(m, s + 0x360);
     func_0012F010(m, s + 0x310);
     func_0012F970(m, t);
