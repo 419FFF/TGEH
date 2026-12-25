@@ -88,11 +88,11 @@ void func_000E7460(char* actor, char track)
     float desired = func_00131550(-(frame.direction[0] / frame.direction[2]));
     if (!track) desired = D_001D27B8;
     if (D_00323E38 < desired) {
-        D_00323E38 += D_001E461C * D_001D27EC;
+        D_00323E38 += D_001D27EC * D_001E461C;
         if (D_00323E38 > desired) D_00323E38 = desired;
     }
     if (D_00323E38 > desired) {
-        D_00323E38 -= D_001E461C * D_001D27EC;
+        D_00323E38 -= D_001D27EC * D_001E461C;
         if (D_00323E38 < desired) D_00323E38 = desired;
     }
     if (D_00323E38 != desired) D_00323E40 = 0;
@@ -116,11 +116,11 @@ void func_000E7460(char* actor, char track)
     float desired = func_00131550(frame.direction[1] / frame.direction[2]);
     if (!track) desired = D_001D27B8;
     if (D_00323E3C < desired) {
-        D_00323E3C += D_001E461C * D_001D27EC;
+        D_00323E3C += D_001D27EC * D_001E461C;
         if (D_00323E3C > desired) D_00323E3C = desired;
     }
     if (D_00323E3C > desired) {
-        D_00323E3C -= D_001E461C * D_001D27EC;
+        D_00323E3C -= D_001D27EC * D_001E461C;
         if (D_00323E3C < desired) D_00323E3C = desired;
     }
     if (D_00323E3C != desired) D_00323E40 = 0;
