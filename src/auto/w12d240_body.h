@@ -6,15 +6,12 @@
     mod = (XmModule *)func_00116A90(0x26c, 1, 1);
     if (mod == 0)
         return 0;
-    {
-        u8_xm signature[0x100];
-        func_00131EB0(f, 0, 0);
-        func_00131D60(f, signature, 0x11);
-        for (i = 0; i < 0x11; i++) {
-            if (signature[i] != (u8_xm)D_001DF73C[i]) {
-                func_00116FB0(mod);
-                return 0;
-            }
+    func_00131EB0(f, 0, 0);
+    func_00131D60(f, buffer, 0x11);
+    for (i = 0; i < 0x11; i++) {
+        if (buffer[i] != D_001DF73C[i]) {
+            func_00116FB0(mod);
+            return 0;
         }
     }
     mod->globalVolume = 0x40;
