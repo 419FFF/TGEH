@@ -279,7 +279,8 @@ created:
             if (t != 0) parent = *(int*)(t + 0xe0);
             else parent = *(int*)(obj + 0x2c);
           } else parent = *(int*)(obj + 0x2c);
-        } else if (0) parent = 0;
+        } else parent = *(int*)(obj + 0x2c);
+        if (0)
 #elif V & 1024
         char* s;
       if (obj == (char*)D_00308158 && *(s = C.str) != 0 && (t = func_000F91D0(s)) != 0)
