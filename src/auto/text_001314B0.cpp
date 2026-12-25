@@ -82,16 +82,16 @@ void func_001314C0(void)
 #pragma optimize("p", on)
 float func_00131550(float x)
 {
-    int func_00131460(float);
-    extern float* D_00331B2C;
-    extern float D_001D27B8, D_001D27B0, D_001DF760, D_001D342C, D_001D2D4C, D_001DF75C;
-    if (x * 1.0f > D_001D27B8) {
-        if (x * 1.0f > D_001D27B0)
-            return D_001D342C - D_00331B2C[func_00131460((float)(D_001DF760 / (x * 1.0f)))];
-        return D_00331B2C[func_00131460((float)(x * 1.0f * D_001DF760))];
-    }
-    if (x * 1.0f < D_001D2D4C)
-        return D_00331B2C[func_00131460((float)(D_001DF75C / (x * 1.0f)))] - D_001D342C;
-    return -D_00331B2C[func_00131460((float)(x * 1.0f * D_001DF75C))];
+  int func_00131460(float);
+  extern float *D_00331B2C;
+  if (x > 0.0f)
+  {
+    if (x > 1.0f)
+      return 1.57079637f - D_00331B2C[func_00131460(4096.0f / x)];
+    return D_00331B2C[func_00131460(x * 4096.0f)];
+  }
+  if (x < -1.0f)
+    return D_00331B2C[func_00131460(-4096.0f / x)] - 1.57079637f;
+  return -D_00331B2C[func_00131460(x * -4096.0f)];
 }
 #pragma optimize("", on)
