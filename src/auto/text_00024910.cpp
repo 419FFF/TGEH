@@ -22,6 +22,8 @@ struct Guard_24910 {
   char pad260[4]; float turnAngle; float turnStep; float lookTime; float lookDelay; int node; int nextState;
 };
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #pragma optimize("y", on)
 static __declspec(noinline) void func_00024580(char *object)
 {
@@ -103,34 +105,37 @@ void _func_00024910(char *o)
   extern char *D_00307DF8;
   extern void (*D_002EAF80)(void *);
   Guard_24910 *s = *(Guard_24910 **)(o + 0x110);
+  Matrix_24910 world;
+  Matrix_24910 *playerMat;
+  struct __declspec(align(16)) { float x, y, z; } playerPos;
+  Vec3_24910 v;
+  extern float D_001D27B8;
 
   if (s->node == -1)
     s->node = func_00115100(*(int *)(o + 0x98), &D_001D35A8);
   if (s->init) {
-    Vec2_24910 v;
-    v.x = *(float *)(o + 0xf4);
-    v.y = *(float *)(o + 0xfc);
-    if ((s->step = func_0012E910(&v) * 2.0f) == 0.0f) {
-      v.x = *(float *)(o + 0x30);
-      v.y = *(float *)(o + 0x38);
-      s->step = func_0012E910(&v) * 2.0f;
+    Vec2_24910 size;
+    size.x = *(float *)(o + 0xf4);
+    size.y = *(float *)(o + 0xfc);
+    if ((s->step = func_0012E910(&size) * 2.0f) == 0.0f) {
+      size.x = *(float *)(o + 0x30);
+      size.y = *(float *)(o + 0x38);
+      s->step = func_0012E910(&size) * 2.0f;
     }
     s->init = 0;
   }
   if (*(int *)(o + 0x60) == 0)
     func_0007E470(o);
-  {
-    Matrix_24910 *mat;
-    Vec3_24910 playerPos;
-    func_001100A0(*(int *)(D_00307DF8 + 0x2c), &mat);
-    playerPos = *(Vec3_24910 *)(D_00307DF8 + 0xe8);
-    func_0012F7A0(&playerPos, mat);
-  }
+  func_001100A0(*(int *)(D_00307DF8 + 0x2c), &playerMat);
+  playerPos.x = *(float *)(D_00307DF8 + 0xe8);
+  playerPos.y = *(float *)(D_00307DF8 + 0xec);
+  playerPos.z = *(float *)(D_00307DF8 + 0xf0);
+  func_0012F7A0((Vec3_24910 *)&playerPos, playerMat);
   if (s->cooldown > 0.0f)
     s->cooldown -= D_001E461C;
   int flags = func_00047960(o, s->sense, s->senseFar, s->senseNear, 0x19, 0);
-  int seen = flags & 3;
-  if (seen || s->state == 8) {
+  volatile int seen;
+  if ((seen = flags & 3) || s->state == 8) {
     if (s->state != 10 && s->state != 12 && s->state != 13 && s->state != 14 && s->state != 11) {
       s->lookTime += D_001E461C;
       if (s->lookTime >= s->lookDelay && func_000471B0(s->mover, &s->pos, 0))
@@ -146,18 +151,22 @@ void _func_00024910(char *o)
     s->state = 1;
     s->timer = 0.0f;
     s->duration = func_00131760() * s->pauseRange + s->pauseBase;
-    if (seen) {
+    if ((seen & 3) != 0) {
       s->state = 7;
       s->timer = 0.0f;
     }
-  case 1:
+  case 1: {
     s->timer += D_001E461C;
     if (s->timer > s->duration && func_0004F9B0(o, s->patrol, flags))
       s->state = 2;
     s->nodeTo = s->nodeFrom;
     func_0004F6A0(o, s->patrol, &s->nodeFrom);
-    s->target = s->pos;
+    float *from = &s->pos.x;
+    s->target.x = from[0];
+    s->target.y = from[1];
+    s->target.z = from[2];
     break;
+  }
   case 2:
     if (!anim_is_playing((int)(o + 0x64))) {
       s->timer = 0.0f;
@@ -211,7 +220,11 @@ void _func_00024910(char *o)
         Vec3_24910 dir;
         Vec2_24910 heading;
         s->nodeTo = s->nodeFrom = (float)bestIndex;
-        s->target = *(Vec3_24910 *)&s->path->points[bestIndex];
+        float *goal = &s->target.x;
+        float *from = &s->path->points[bestIndex].x;
+        goal[0] = from[0];
+        goal[1] = from[1];
+        goal[2] = from[2];
         func_00048430(s->path, &s->nodeTo, &point, &dir, 0, 3);
         dir.y = 0.0f;
         func_0012EA60(&dir);
@@ -264,8 +277,8 @@ void _func_00024910(char *o)
   case 5: {
     int cell[2];
     Vec3_24910 where;
+    cell[0] = *(int *)(s->mover + 0x11c) % *(int *)(s->mover + 0xc);
     char *grid = (char *)(s->mover + 4);
-    cell[0] = *(int *)(grid + 0x118) % *(int *)(grid + 8);
     cell[1] = *(int *)(grid + 0x118) / *(int *)(grid + 8);
     func_00106210(grid, cell, &where);
     where.z = where.y;
@@ -445,15 +458,14 @@ void _func_00024910(char *o)
   }
 
   {
-    Matrix_24910 m;
-    Vec3_24910 v;
-    func_0012F120(&m);
+    func_0012F120(&world);
     v.x = *(float *)(o + 0xe8);
+    v.y = *(float *)(o + 0xec);
     v.z = *(float *)(o + 0xf0);
     v.y = 0.0f;
-    func_000475E0(&m, &v, &s->pos, s->angle, s->view);
-    func_0004F0F0(o, &m, s->patrol);
-    func_001105E0(*(int *)(o + 0x2c), &m, 1);
+    func_000475E0(&world, &v, &s->pos, s->angle, s->view);
+    func_0004F0F0(o, &world, s->patrol);
+    func_001105E0(*(int *)(o + 0x2c), &world, 1);
   }
   if (s->shadow)
     func_0004ED30(o, s->patrol, 0);
@@ -469,10 +481,12 @@ void _func_00024910(char *o)
       struct {
         int damage;
         char *actor;
-        Vec3_24910 pos;
+        int pos[3];
         Vec3_24910 push;
       } ev;
-      ev.pos = *(Vec3_24910 *)q;
+      ev.pos[0] = *(int *)q;
+      ev.pos[1] = *(int *)(q + 4);
+      ev.pos[2] = *(int *)(q + 8);
       ev.push.x = ev.push.y = ev.push.z = 0.0f;
       ev.damage = *(int *)(q + 0x10);
       ev.actor = o;
@@ -480,13 +494,11 @@ void _func_00024910(char *o)
     }
     float damage = func_00011D40(o);
     *(float *)(q + 0x10) = 0.0f;
-    if (*health > -0.5f && damage > 1e-6f) {
-      if ((*health -= damage) < 0.01f) {
-        func_00028B40(o);
-        s->state = 12;
-        func_000120B0(q, -1.0f, 0, 0);
-        *health = 0.0f;
-      }
+    if (*health > -0.5f && damage > 1e-6f && (*health -= damage) < 0.01f) {
+      func_00028B40(o);
+      s->state = 12;
+      func_000120B0(q, -1.0f, 0, 0);
+      *health = 0.0f;
     } else {
       float blend = s->fallBlend ? 0.2f : 0.0f;
       anim_play((int)(o + 0x64), 1, s->fallClip->start, s->fallClip->end, s->fallClip->rate, blend);
