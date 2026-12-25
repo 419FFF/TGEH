@@ -59,7 +59,6 @@
         }
         break;
     case 3: {
-#define pos s->pos
         float d = *(float *)(g + 0x91c) * 5.0f;
         s->a8 = s->a8 + 0.25f - d;
         a[0] = s->a8;
