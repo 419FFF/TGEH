@@ -185,142 +185,103 @@ void _func_000D8960(void)
   int func_000D73E0(...);
   int func_000D7450(...);
   int func_00127C30(...);
-  int func_000D85F0(...);
-  int tga;
-  int base;
-  int local_c, local_14, iVar3, iVar5;
-  int *local_8, *local_10, *local_18, *p;
-  int a, b, c, d;
-  int col;
-  unsigned char *src;
-  char k[4];
+  int func_000D85F0(DigPos *, int);
+  struct Pixel { static __forceinline int Rgb(const unsigned char *p) { return (p[0] << 16) | (p[1] << 8) | p[2]; } };
+  DigWorld *world = (DigWorld *)D_0031E508;
+  int image = func_00126EC0(D_001DB254);
+  DigPos pos;
+  int row, col, x, y;
 
-  base = D_0031E508;
-  tga = func_00126EC0(D_001DB254);
-  local_8 = (int *)(base + 8);
-  a = 0;
-  local_c = 0;
-  do {
-    b = 0;
-    k[1] = (char)a;
-    local_14 = local_c;
-    local_10 = local_8;
-    do {
-      c = 0;
-      k[0] = (char)b;
-      local_18 = local_10;
-      d = 0;
-      k[3] = 0;
-      iVar3 = local_14;
-      p = local_10;
-      iVar5 = local_14;
-L_top:
-      do {
-        *(char *)(p + 1) = 0;
-        src = (unsigned char *)(*(int *)(tga + 0x30) + iVar5);
-        col = (src[0] << 16) | (src[1] << 8) | src[2];
-        switch (col) {
-        case 0:
-          *p = 0;
-          p[-1] = 0;
-          break;
-        case 0xff:
-          *p = 0;
-          p[-1] = 2;
-          func_000D7450(b, a, d, c);
-          break;
-        case 0xf4f9:
-          *p = 0x14;
-          p[-1] = 1;
-          func_000D73E0(b, a, d, c);
-          break;
-        case 0x582ff:
-          *p = 0x15;
-          p[-1] = 0;
-          break;
-        case 0x6ea4c8:
-          *p = 0x14;
-          p[-1] = 0;
-          break;
-        case 0x7a7a7a:
-          *p = 0x13;
-          *(char *)(p + 1) = 1;
-          p[-1] = 0;
-          break;
-        case 0x7b7b7b:
-          *p = 0xd;
-          p[-1] = 0;
-          break;
-        case 0x7c7c7c:
-          *p = 9;
-          p[-1] = 0;
-          break;
-        case 0x7d7d7d:
-          *p = 0x12;
-          *(char *)(p + 1) = 2;
-          p[-1] = 0;
-          break;
-        case 0x7e7e7e:
-          *p = 0x11;
-          *(char *)(p + 1) = 2;
-          p[-1] = 0;
-          break;
-        case 0x7f7f7f:
-          *p = 0x10;
-          *(char *)(p + 1) = 3;
-          p[-1] = 0;
-          break;
-        case 0x808080:
-          *p = 0xf;
-          *(char *)(p + 1) = 1;
-          p[-1] = 0;
-          break;
-        case 0x818181:
-          *p = 8;
-          p[-1] = 0;
-          break;
-        case 0x828282:
-          *p = 7;
-          p[-1] = 0;
-          break;
-        case 0x838383:
-          *p = 0xb;
-          p[-1] = 0;
-          break;
-        case 0x848484:
-          *p = 0xc;
-          p[-1] = 0;
-          break;
-        case 0x858585:
-          *p = 0xa;
-          p[-1] = 0;
-          break;
+  for (col = 0; col < 6; col++) {
+    for (row = 0, pos.col = col; row < 4; row++) {
+      for (y = 0, pos.row = row; y < 12; y++) {
+        for (x = 0, pos.y = y; x < 16; x++) {
+          DigCell *cell = &world->rooms[row][col].cells[x][y];
+          cell->variant = 0;
+          switch (Pixel::Rgb((unsigned char *)(*(int *)(image + 0x30) + col * 0xc00 + y * 0x100 + row * 0x40 + x * 4))) {
+          case 0xff:
+            cell->tile = 0;
+            cell->kind = 2;
+            func_000D7450(row, col, x, y);
+            break;
+          case 0:
+            cell->tile = 0;
+            cell->kind = 0;
+            break;
+          case 0xf4f9:
+            cell->tile = 0x14;
+            cell->kind = 1;
+            func_000D73E0(row, col, x, y);
+            break;
+          case 0x582ff:
+            cell->tile = 0x15;
+            cell->kind = 0;
+            break;
+          case 0x6ea4c8:
+            cell->tile = 0x14;
+            cell->kind = 0;
+            break;
+          case 0x7c7c7c:
+            cell->tile = 9;
+            cell->kind = 0;
+            break;
+          case 0x7b7b7b:
+            cell->tile = 0xd;
+            cell->kind = 0;
+            break;
+          case 0x7a7a7a:
+            cell->tile = 0x13;
+            cell->variant = 1;
+            cell->kind = 0;
+            break;
+          case 0x7d7d7d:
+            cell->tile = 0x12;
+            cell->variant = 2;
+            cell->kind = 0;
+            break;
+          case 0x7f7f7f:
+            cell->tile = 0x10;
+            cell->variant = 3;
+            cell->kind = 0;
+            break;
+          case 0x7e7e7e:
+            cell->tile = 0x11;
+            cell->variant = 2;
+            cell->kind = 0;
+            break;
+          case 0x808080:
+            cell->tile = 0xf;
+            cell->variant = 1;
+            cell->kind = 0;
+            break;
+          case 0x818181:
+            cell->tile = 8;
+            cell->kind = 0;
+            break;
+          case 0x828282:
+            cell->tile = 7;
+            cell->kind = 0;
+            break;
+          case 0x858585:
+            cell->tile = 0xa;
+            cell->kind = 0;
+            break;
+          case 0x848484:
+            cell->tile = 0xc;
+            cell->kind = 0;
+            break;
+          case 0x838383:
+            cell->tile = 0xb;
+            cell->kind = 0;
+            break;
+          }
+          pos.x = x;
+          func_000D85F0(&pos, 0);
         }
-        k[2] = (char)d;
-        func_000D85F0(k, 0);
-        d++;
-        iVar5 += 4;
-        p += 0x24;
-      } while (d < 0x10);
-      c++;
-      p = local_18 + 3;
-      iVar3 += 0x100;
-      local_18 = p;
-      if (c < 0xc) {
-        d = 0;
-        k[3] = (char)c;
-        iVar5 = iVar3;
-        goto L_top;
       }
-      b++;
-      local_14 += 0x40;
-      local_10 += 0xd80;
-    } while (b < 4);
-    local_c += 0xc00;
-    a++;
-    local_8 += 0x240;
-  } while (local_c < 0x4800);
-  func_00127C30(tga);
+    }
+  }
+  func_00127C30(image);
 }
 
 void _func_000D8C60(void)
@@ -438,97 +399,129 @@ void func_000D8E30(undefined4 *param_1, undefined4 param_2)
 
 void func_000D8EC0(void)
 {
+  struct Cursor { signed char page, row, x, y; };
+  struct Item { int type; int id; int unk8; };
+  struct Work {
+    int unk0;
+    Item grid[4][6][16][12];
+    Cursor cur;
+    Cursor prev;
+    char padD80C[0xda8c - 0xd80c];
+    int unkDA8C;
+    char unkDA90;
+    char unkDA91;
+    int unkDA94;
+    char unkDA98;
+    char padDA99[0xefec - 0xda99];
+    int unkEFEC;
+  };
+  struct Pad { float x; char pad4[0xc]; short held; char pad12[6]; };
+  struct PadSys { char pad0[0x10]; Pad *pads; };
   extern int D_0031E508, D_00313B34, D_00313AD0, D_00307D08, D_00307DB4;
-  extern float D_001D27B8, D_001D288C, D_001D27EC;
+  extern float D_001D27B8;
   extern char D_001DB278[];
-  int sound_find(...); int sound_play(...); int func_000D74D0(...);
-  int func_000D8410(...); int func_000D79D0(...); int func_000D85F0(...);
-  int i = D_0031E508;
+  int func_001031C0(...);
+  void func_00103990(...);
+  char func_000D74D0(Item *);
+  char func_000D8410(Cursor *, char);
+  char func_000D79D0(Cursor *, Cursor *, int);
+  void func_000D85F0(Cursor *, int);
   char dir = -1;
-  int cnt = *(int *)(i + 0xda94) + 1;
-  int dirw = 0xff;
-  int packed;
-  char *p = (char *)&packed;
-  int iv[2];
-  float *fv = (float *)iv;
-  short dx, dy;
-  *(int *)(i + 0xda94) = cnt;
-  if (*(char *)(i + 0xda98) == 0) return;
-  packed = *(int *)(i + 0xd804);
-  {
-    char *a = (char *)(*(int *)(D_00307D08 + 0x10) + D_00313B34 * 0x18);
-    char *b = (char *)(*(int *)(D_00307D08 + 0x10) + D_00313AD0 * 0x18);
-    iv[0] = *(int *)a;
-    dx = *(short *)(a + 0x10);
-    iv[1] = *(int *)b;
-    dy = -*(short *)(b + 0x10);
+  Work *w = (Work *)D_0031E508;
+  Cursor cur;
+  short x, y;
+  float fx, fy;
+
+  int count = w->unkDA94 + 1;
+  w->unkDA94 = count;
+  if (!w->unkDA98)
+    return;
+  cur = w->cur;
+  PadSys *sys = (PadSys *)D_00307D08;
+  Pad *a = &sys->pads[D_00313B34];
+  Pad *b = &sys->pads[D_00313AD0];
+  x = a->held;
+  fx = a->x;
+  y = -b->held;
+  fy = b->x;
+  if (!(x | y) && 0.0f == fx && 0.0f == fy) {
+    fx = sys->pads[13].x - sys->pads[12].x;
+    x = sys->pads[13].held - sys->pads[12].held;
+    y = sys->pads[11].held - sys->pads[10].held;
+    fy = sys->pads[10].x - sys->pads[11].x;
   }
-  if (dy == 0 && dx == 0 && fv[0] == D_001D27B8 && fv[1] == D_001D27B8) {
-    char *q = (char *)*(int *)(D_00307D08 + 0x10);
-    fv[0] = *(float *)(q + 0x138) - *(float *)(q + 0x120);
-    dx = *(short *)(q + 0x148) - *(short *)(q + 0x130);
-    dy = *(short *)(q + 0x118) - *(short *)(q + 0x100);
-    fv[1] = *(float *)(q + 0xf0) - *(float *)(q + 0x108);
-  }
-  if (dy == 0 && dx == 0) {
-    if (*(char *)(i + 0xda91) == 0 || cnt < 4) goto common;
-    *(int *)(i + 0xda94) = 0;
-    if (fv[0] < D_001D288C) { dx = -1; goto common; }
-    if (fv[0] > D_001D27EC) { dx = 1; goto common; }
-    if (fv[1] < D_001D288C) { dy = 1; goto common; }
-    if (fv[1] > D_001D27EC) { dy = -1; goto common; }
-    *(char *)(i + 0xda91) = 0;
+  if (!(x | y)) {
+    if (w->unkDA91 && count >= 4) {
+      w->unkDA94 = 0;
+      if (fx < -0.5f)
+        x = -1;
+      else if (fx > 0.5f)
+        x = 1;
+      else if (fy < -0.5f)
+        y = 1;
+      else if (fy > 0.5f)
+        y = -1;
+      else
+        w->unkDA91 = 0;
+    }
   } else {
-    *(char *)(i + 0xda91) = 1;
-    *(int *)(i + 0xda94) = 0;
+    w->unkDA91 = 1;
+    w->unkDA94 = 0;
   }
-common:
-  if (dx != 0) {
-    int v = p[2] + dx;
-    if (v < 0) {
-      if (p[0] <= 0) goto end;
-      p[0]--; p[2] = 15; dir = 2;
-    } else if (v < 16) {
-      p[2] += (char)dx; dir = (dx >= 0) + 2;
+  if (x != 0) {
+    if (cur.x + x < 0) {
+      if (cur.page > 0) {
+        cur.page--;
+        cur.x = 15;
+        dir = 2;
+      }
+    } else if (cur.x + x >= 16) {
+      if (cur.page < 3) {
+        cur.page++;
+        cur.x = 0;
+        dir = 3;
+      }
     } else {
-      if (p[0] >= 3) goto end;
-      p[0]++; p[2] = 0; dir = 3;
+      cur.x += x;
+      dir = (x >= 0) + 2;
     }
-  } else if (dy != 0) {
-    int v = p[3] + dy;
-    if (v < 0) {
-      if (p[1] <= 0) goto end;
-      p[1]--; p[3] = 11; dir = 1;
-    } else if (v < 12) {
-      if (p[1] == 0 && v < 1) goto end;
-      p[3] += (char)dy; dir = dy < 0;
-    } else {
-      if (p[1] >= 5) goto end;
-      p[1]++; p[3] = 0; dir = 0;
+  } else if (y != 0) {
+    if (cur.y + y < 0) {
+      if (cur.row > 0) {
+        cur.row--;
+        cur.y = 11;
+        dir = 1;
+      }
+    } else if (cur.y + y >= 12) {
+      if (cur.row < 5) {
+        cur.row++;
+        cur.y = 0;
+        dir = 0;
+      }
+    } else if (cur.row != 0 || cur.y + y >= 1) {
+      cur.y += y;
+      dir = y < 0;
     }
-  } else goto end;
-  *(char *)&dirw = dir;
-end:
-  if (p[0] != *(char *)(i + 0xd804) || p[1] != *(char *)(i + 0xd805))
-    *(int *)(i + 0xd808) = packed;
+  }
+  if (cur.page != w->cur.page || cur.row != w->cur.row)
+    w->prev = cur;
   if (dir >= 0) {
-    int idx = p[3] + ((p[1] + p[0] * 6) * 16 + p[2]) * 12;
-    int *q = (int *)(i + 4 + idx * 12);
-    if (q[1] == 0x14)
-      sound_play(sound_find(*(int *)(i + 0xefec), D_001DB278, 0));
-    if ((char)func_000D74D0(q) == 0) {
-      switch (*q) {
-      case 0:
-        *(int *)(i + 0xda8c) = D_00307DB4;
-        *(char *)(i + 0xda90) = dir;
-        if ((char)func_000D79D0(i + 0xd804, &packed, 3) == 0)
-          func_000D85F0(&packed, 1);
-        break;
+    Item *item = &w->grid[cur.page][cur.row][cur.x][cur.y];
+    if (item->id == 0x14)
+      func_00103990(func_001031C0(w->unkEFEC, D_001DB278), 0);
+    if (!func_000D74D0(item)) {
+      switch (item->type) {
       case 1:
-        if ((char)func_000D8410(&packed, dirw) != 0) {
-          func_000D79D0(i + 0xd804, &packed, 3);
-          func_000D85F0(&packed, 1);
+        if (func_000D8410(&cur, dir)) {
+          func_000D79D0(&w->cur, &cur, 3);
+          func_000D85F0(&cur, 1);
         }
+        break;
+      case 0:
+        w->unkDA8C = D_00307DB4;
+        w->unkDA90 = dir;
+        if (!func_000D79D0(&w->cur, &cur, 3))
+          func_000D85F0(&cur, 1);
         break;
       }
     }
@@ -542,6 +535,7 @@ void func_000D92E0(void)
     extern int D_0031E508;
     int *func_000D72B0(int *, int *, int, int);
     char func_000D74D0(int *);
+    void func_000D8E30(undefined4 *, undefined4);
     int dir[4] = { 2, 3, 1, 0 };
     int scratch;
     struct Probe { int pos; int *cell; };
