@@ -51,12 +51,8 @@
         s->pos[1] += s->vel[1];
         lim = HOME_Y + lim;
         if (s->pos[1] < lim) {
-            v3[0] = HOME_X;
-            v3[1] = lim + 1.0f;
-            v3[2] = HOME_Z;
-            s->pos[0] = v3[0];
-            s->pos[1] = v3[1];
-            s->pos[2] = v3[2];
+            ((V3 *)v3)->set(HOME_X, lim + 1.0f, HOME_Z);
+            POS.set(*(V3 *)v3);
             s->vel[1] *= -0.35f;
             if (!s->b4)
                 PLAY(D_001DB5A8);
