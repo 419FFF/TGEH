@@ -40,27 +40,19 @@ struct Track {
 #pragma optimize("y", on)
 Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
 {
-#define ALIGN32(x) (((x) + 0x1f) & ~0x1f)
-    struct Data {
-        unsigned char bits, flags;
-        unsigned short numRot, numScale, numTrans;
-        float *consts;
-        void *rot, *scale, *trans;
-        void *rotIdx, *scaleIdx, *transIdx;
-    };
     unsigned int size2;
-    Data work;
+    Track work;
     char hasScale, hasTrans;
-    unsigned int i, j, r, c;
-    float mx[3][3];
-    float tmax[3];
-    float smax[3];
+    unsigned int i, j, k, r, c;
+    float mx[3][3] = {0};
+    float tmax[3] = {0};
+    float smax[3] = {0};
     __declspec(align(16)) float m[4][4];
     Vec3 len;
     float e[3];
     Key9 rk;
     Key3 tk, sk, ek;
-    Data *out;
+    Track *out;
     unsigned char *p;
     unsigned int total, extra;
 
@@ -98,11 +90,11 @@ Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
         if (tmax[0] > 3200.0f || tmax[1] > 3200.0f || tmax[2] > 3200.0f)
             work.flags |= 4;
     }
-    for (i = 0; i < 3; i++) {
+    for (r = 0; r < 3; r++) {
         for (c = 0; c < 3; c++)
-            mx[i][c] *= 1.0f / 32767.0f;
-        smax[i] *= 1.0f / 32767.0f;
-        tmax[i] *= 1.0f / 32767.0f;
+            mx[r][c] *= 1.0f / 32767.0f;
+        smax[r] *= 1.0f / 32767.0f;
+        tmax[r] *= 1.0f / 32767.0f;
     }
     hasScale = work.flags & 2;
     if (!hasScale)
@@ -277,7 +269,7 @@ Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
     if (!hasTrans)
         extra += 3;
     p = (unsigned char *)func_00116A90(total + extra * 4 + 4, 1, 1);
-    out = (Data *)p;
+    out = (Track *)p;
     out->flags = work.flags;
     out->bits = work.bits;
     out->numRot = work.numRot;
@@ -353,20 +345,20 @@ Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
             memcpy(out->transIdx, work.transIdx, size2);
     }
     out->consts = (float *)(((unsigned int)p + 3) & ~3);
-    i = 0;
+    k = 0;
     if (!noScale) {
         for (r = 0; r < 3; r++)
             for (c = 0; c < 3; c++)
-                out->consts[i++] = mx[r][c];
+                out->consts[k++] = mx[r][c];
     } else if (!hasScale) {
-        out->consts[i++] = smax[0];
-        out->consts[i++] = smax[1];
-        out->consts[i++] = smax[2];
+        out->consts[k++] = smax[0];
+        out->consts[k++] = smax[1];
+        out->consts[k++] = smax[2];
     }
     if (!hasTrans) {
-        out->consts[i++] = tmax[0];
-        out->consts[i++] = tmax[1];
-        out->consts[i++] = tmax[2];
+        out->consts[k++] = tmax[0];
+        out->consts[k++] = tmax[1];
+        out->consts[k++] = tmax[2];
     }
     func_00116FB0(work.rotIdx);
     func_00116FB0(work.scaleIdx);
@@ -374,7 +366,6 @@ Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
     func_00116FB0(work.rot);
     func_00116FB0(work.trans);
     func_00116FB0(work.scale);
-    return (Track *)out;
-#undef ALIGN32
+    return out;
 }
 #pragma optimize("", on)
