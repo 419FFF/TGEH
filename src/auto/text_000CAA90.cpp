@@ -106,7 +106,7 @@ unsigned char func_000CAD00(int id, int dx, int dz, int dy, unsigned char check)
                           k + dx < 0 || k + dx >= 11 ||
                           D_00317278[((dz + i) * 11 + j + dy) * 11 + k + dx]))
               return 0;
-            D_00317278[((dz + i) * 11 + j + dy) * 11 + k + dx] = v;
+            D_00317278[((dz + i) * 11 + j + dy) * 11 + k + dx] = id + 1;
           } else {
             D_00317278[i * 121 + j * 11 + k] = v;
           }
