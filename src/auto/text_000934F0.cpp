@@ -38,6 +38,8 @@ void func_00093570(void)
   return;
 }
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 void _func_000935A0(Buf **out, int obj)
 {
   extern float D_001D27B0, D_001D411C, D_001D2BF4, D_001D2B60;
@@ -63,12 +65,15 @@ void _func_000935A0(Buf **out, int obj)
     *(float *)((char *)(*out)->a + i + 8) = (float)(_func_00131760() * (double)*(float *)((char *)(*out)->a + i + 8) * D_001D411C);
   }
 #define NEG(n) (*out)->b[n] = (float)((double)(*out)->a[n] * D_001D2BF4);
+#define FF(n) { long double f = (*out)->a[n]; (*out)->b[n] = (float)(f * D_001D2BF4); }
+#define GG(n) { float f = (*out)->a[n]; (*out)->b[n] = (float)((long double)f * D_001D2BF4); }
 #define ONE(n) ((int *)(*out)->b)[n] = 0x3f800000;
-  NEG(0) ONE(1) NEG(2) NEG(3) ONE(4) NEG(5) NEG(6) ONE(7) NEG(8) NEG(9) ONE(10) NEG(11)
-  NEG(12) ONE(13) NEG(14) NEG(15) ONE(16) NEG(17) NEG(18) ONE(19) NEG(20) NEG(21) ONE(22) NEG(23)
-  NEG(24) ONE(25) NEG(26) NEG(27) ONE(28) NEG(29);
+  FF(0) ONE(1) NEG(2) NEG(3) ONE(4) FF(5) FF(6) ONE(7) FF(8) FF(9) ONE(10) GG(11)
+  GG(12) ONE(13) NEG(14) NEG(15) ONE(16) NEG(17) NEG(18) ONE(19) FF(20) FF(21) ONE(22) FF(23)
+  FF(24) ONE(25) GG(26) FF(27) ONE(28)
+  _ReadWriteBarrier(); i = 0; GG(29)
   ((int *)(*out)->c)[0] = 0x3f000000; ((int *)(*out)->c)[1] = 0x3f000000; ((int *)(*out)->c)[2] = 0x3f000000; ((int *)(*out)->c)[3] = 0x3f800000;
-  for (i = 0; i < 0x20; i += 8) {
+  for (; i < 0x20; i += 8) {
     *(float *)((char *)(*out)->d + i) = (_func_00131760() + D_001D27B0) * D_001D2B60;
     *(float *)((char *)(*out)->d + i + 4) = (_func_00131760() + D_001D27B0) * D_001D2B60;
   }
@@ -81,7 +86,6 @@ void _func_000935A0(Buf **out, int obj)
   _func_0011CF30(obj, 0xc1700000, 0xc1700000);
   _func_0011CFC0(obj, 0x42200000);
 }
-
 void _func_00093940(void)
 {
   extern int D_001D7174;
