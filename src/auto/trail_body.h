@@ -18,7 +18,14 @@
   float sz = (_D_001D27B0 - _D_00329234) * first->pos.z + _D_00329234 * head->pos.z;
 #endif
   if (threshold > _D_001D27B8) {
-#if K & 4096
+#if K & 32768
+    TrailVec dir = trail_diff(head->pos, first->pos);
+#define d (&dir.x)
+#elif K & 65536
+    TrailVec dir;
+    dir = trail_diff(head->pos, first->pos);
+#define d (&dir.x)
+#elif K & 4096
     TrailDir dir = trail_sub(head->pos, first->pos);
 #define d (&dir.x)
 #elif K & 8192
