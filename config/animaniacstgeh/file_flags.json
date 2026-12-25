@@ -915,9 +915,6 @@
   "src/auto/text_00120FA0.cpp": [
     "-/arch:SSE"
   ],
-  "src/auto/text_001238E0.cpp": [
-    "/G5"
-  ],
   "src/auto/text_00124700.cpp": [
     "-/arch:SSE"
   ],
@@ -965,6 +962,9 @@
     "-/arch:SSE"
   ],
   "src/auto/text_001313C0.cpp": [
+    "-/arch:SSE"
+  ],
+  "src/auto/text_001314B0.cpp": [
     "-/arch:SSE"
   ],
   "src/auto/text_00131760.cpp": [
