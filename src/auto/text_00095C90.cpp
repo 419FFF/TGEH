@@ -244,13 +244,14 @@ int *func_00096230(int *obj)
   struct Node { Ent *ent; int pad4[2]; Node *next; };
   struct Matrix { __declspec(align(16)) float m[16]; };
   struct Vec { float x, y, z; };
-  struct Part { float pos[3]; float center[3]; float radius; int vertexCount; unsigned short *indices; unsigned int count; int pad28[2]; };
+  struct Part { float pos[3]; float center[3]; float radius; int vertexCount[1]; unsigned short *indices[1]; unsigned int count[1]; int pad28[2]; };
   struct Mesh { Part *parts; unsigned int part_max; unsigned int part_count; unsigned int used; unsigned int total; Vec *vertices; Vec max; Vec min; };
   extern int D_003268B0;
   extern char D_0032F720, D_0032F728, D_0032F730;
   extern float *D_0032F710;
   extern unsigned int D_0032F714;
-  extern int D_0032F718, D_0032F71C, D_0032F724, D_0032F72C, D_0032F734, D_0032F738, D_0032F73C, D_0032F740;
+  extern int D_0032F718, D_0032F71C, D_0032F724, D_0032F72C;
+  extern float D_0032F734, D_0032F738, D_0032F73C, D_0032F740;
   int func_00116A90(int, int, int);
   void func_00117100(void);
   void func_00117130(void);
@@ -269,9 +270,9 @@ int *func_00096230(int *obj)
   float *tris;
   unsigned int i;
   unsigned int j;
+  int a, b;
   unsigned int k;
   Node *node;
-  Mesh *mesh;
 
   D_00307C0C = (int *)func_00116A90(0x30, 1, 1);
   func_00117100();
@@ -309,53 +310,63 @@ int *func_00096230(int *obj)
   unsigned int n = D_0032F714;
   float *data = D_0032F710;
   _func_00095CF0(data, n);
-  mesh = (Mesh *)D_00307C0C;
-  mesh->total = 0;
+  ((Mesh *)D_00307C0C)->total = 0;
   for (i = 0; i < n; i++) {
     float *q = data + i * 16;
     float t[3];
     t[0] = (q[0] + q[4] + q[8]) * 0.33333334f;
     t[1] = (q[1] + q[5] + q[9]) * 0.33333334f;
     t[2] = (q[2] + q[6] + q[10]) * 0.33333334f;
-    t[0] = t[0] - (float)fmod(t[0], 1000.0);
-    t[1] = t[1] - (float)fmod(t[1], 1000.0);
-    t[2] = t[2] - (float)fmod(t[2], 1000.0);
-    mesh->total += 3;
-    mesh->parts[_func_00095C90(t)].vertexCount += 3;
+    float mx = (float)fmod(t[0], 1000.0);
+    t[0] -= mx;
+    float my = (float)fmod(t[1], 1000.0);
+    t[1] -= my;
+    float m = (float)fmod(t[2], 1000.0);
+    t[2] -= m;
+    ((Mesh *)D_00307C0C)->total += 3;
+    ((Mesh *)D_00307C0C)->parts[_func_00095C90(t)].vertexCount[0] += 3;
   }
-  mesh->vertices = (Vec *)func_00116A90(mesh->total * sizeof(Vec), 1, 1);
-  mesh = (Mesh *)D_00307C0C;
-  for (i = 0; i < mesh->part_count; i++) {
-    mesh->parts[i].indices = (unsigned short *)func_00116A90(mesh->parts[i].vertexCount * 2, 1, 1);
-    mesh = (Mesh *)D_00307C0C;
+  ((Mesh *)D_00307C0C)->vertices = (Vec *)func_00116A90(((Mesh *)D_00307C0C)->total * sizeof(Vec), 1, 1);
+  for (i = 0; i < ((Mesh *)D_00307C0C)->part_count; i++) {
+    for (j = 0; j < 1; j++)
+      ((Mesh *)D_00307C0C)->parts[i].indices[j] = (unsigned short *)func_00116A90(((Mesh *)D_00307C0C)->parts[i].vertexCount[j] * 2, 1, 1);
   }
-  mesh->used = 0;
+  ((Mesh *)D_00307C0C)->used = 0;
   for (i = 0; i < n; i++) {
     float *q = data + i * 16;
     float t[3];
     t[0] = (q[0] + q[4] + q[8]) * 0.33333334f;
     t[1] = (q[1] + q[5] + q[9]) * 0.33333334f;
     t[2] = (q[2] + q[6] + q[10]) * 0.33333334f;
-    t[0] = t[0] - (float)fmod(t[0], 1000.0);
-    t[1] = t[1] - (float)fmod(t[1], 1000.0);
-    t[2] = t[2] - (float)fmod(t[2], 1000.0);
-    mesh->vertices[mesh->used].x = q[0];
-    mesh->vertices[mesh->used].y = q[1];
-    mesh->vertices[mesh->used].z = q[2];
-    unsigned int i0 = mesh->used++;
-    mesh->vertices[mesh->used].x = q[4];
-    mesh->vertices[mesh->used].y = q[5];
-    mesh->vertices[mesh->used].z = q[6];
-    unsigned int i1 = mesh->used++;
-    mesh->vertices[mesh->used].x = q[8];
-    mesh->vertices[mesh->used].y = q[9];
-    mesh->vertices[mesh->used].z = q[10];
-    unsigned int i2 = mesh->used++;
+    float mx = (float)fmod(t[0], 1000.0);
+    t[0] -= mx;
+    float my = (float)fmod(t[1], 1000.0);
+    t[1] -= my;
+    float m = (float)fmod(t[2], 1000.0);
+    t[2] -= m;
+    Vec *v0 = (Vec *)q;
+    ((Mesh *)D_00307C0C)->vertices[((Mesh *)D_00307C0C)->used].x = v0->x;
+    ((Mesh *)D_00307C0C)->vertices[((Mesh *)D_00307C0C)->used].y = v0->y;
+    ((Mesh *)D_00307C0C)->vertices[((Mesh *)D_00307C0C)->used].z = v0->z;
+    ((Mesh *)D_00307C0C)->used++;
+    unsigned int i0 = ((Mesh *)D_00307C0C)->used - 1;
+    Vec *v1 = (Vec *)(q + 4);
+    ((Mesh *)D_00307C0C)->vertices[((Mesh *)D_00307C0C)->used].x = v1->x;
+    ((Mesh *)D_00307C0C)->vertices[((Mesh *)D_00307C0C)->used].y = v1->y;
+    ((Mesh *)D_00307C0C)->vertices[((Mesh *)D_00307C0C)->used].z = v1->z;
+    ((Mesh *)D_00307C0C)->used++;
+    unsigned int i1 = ((Mesh *)D_00307C0C)->used - 1;
+    Vec *v2 = (Vec *)(q + 8);
+    ((Mesh *)D_00307C0C)->vertices[((Mesh *)D_00307C0C)->used].x = v2->x;
+    ((Mesh *)D_00307C0C)->vertices[((Mesh *)D_00307C0C)->used].y = v2->y;
+    ((Mesh *)D_00307C0C)->vertices[((Mesh *)D_00307C0C)->used].z = v2->z;
+    ((Mesh *)D_00307C0C)->used++;
+    unsigned int i2 = ((Mesh *)D_00307C0C)->used - 1;
     int p = _func_00095C90(t);
-    mesh->parts[p].indices[mesh->parts[p].count] = (unsigned short)i0;
-    mesh->parts[p].indices[mesh->parts[p].count + 1] = (unsigned short)i1;
-    mesh->parts[p].indices[mesh->parts[p].count + 2] = (unsigned short)i2;
-    mesh->parts[p].count += 3;
+    ((Mesh *)D_00307C0C)->parts[p].indices[0][((Mesh *)D_00307C0C)->parts[p].count[0]] = (unsigned short)i0;
+    ((Mesh *)D_00307C0C)->parts[p].indices[0][((Mesh *)D_00307C0C)->parts[p].count[0] + 1] = (unsigned short)i1;
+    ((Mesh *)D_00307C0C)->parts[p].indices[0][((Mesh *)D_00307C0C)->parts[p].count[0] + 2] = (unsigned short)i2;
+    ((Mesh *)D_00307C0C)->parts[p].count[0] += 3;
   }
   D_0032F724 = 0;
   D_0032F72C = 0;
@@ -372,34 +383,28 @@ int *func_00096230(int *obj)
   D_0032F740 = 0;
   func_00116FB0(tris);
   func_00095EF0();
-  mesh = (Mesh *)D_00307C0C;
-  for (i = 0; i < mesh->used; i++) {
-    for (j = i + 1; j < mesh->used; j++) {
-      if (func_00131210(mesh->vertices[i].x - mesh->vertices[j].x) < 0.001f) {
-        mesh = (Mesh *)D_00307C0C;
-        if (func_00131210(mesh->vertices[i].y - mesh->vertices[j].y) < 0.001f) {
-          mesh = (Mesh *)D_00307C0C;
-          if (func_00131210(mesh->vertices[i].z - mesh->vertices[j].z) < 0.001f) {
-            mesh = (Mesh *)D_00307C0C;
-            for (k = j + 1; k < mesh->used; k++) {
-              mesh->vertices[k - 1].x = mesh->vertices[k].x;
-              mesh->vertices[k - 1].y = mesh->vertices[k].y;
-              mesh->vertices[k - 1].z = mesh->vertices[k].z;
-            }
-            for (unsigned int p = 0; p < mesh->part_count; p++) {
-              for (unsigned int c = 0; c < mesh->parts[p].count; c++) {
-                if (mesh->parts[p].indices[c] == j)
-                  mesh->parts[p].indices[c] = (unsigned short)i;
-                else if (mesh->parts[p].indices[c] > j)
-                  mesh->parts[p].indices[c]--;
-              }
-            }
-            mesh->used--;
-            i--;
+  for (i = 0; i < ((Mesh *)D_00307C0C)->used; i++) {
+    for (j = i + 1; j < ((Mesh *)D_00307C0C)->used; j++) {
+      if (func_00131210(((Mesh *)D_00307C0C)->vertices[a = i].x - ((Mesh *)D_00307C0C)->vertices[b = j].x) < 0.001f &&
+          func_00131210(((Mesh *)D_00307C0C)->vertices[a].y - ((Mesh *)D_00307C0C)->vertices[b].y) < 0.001f &&
+          func_00131210(((Mesh *)D_00307C0C)->vertices[a].z - ((Mesh *)D_00307C0C)->vertices[b].z) < 0.001f) {
+        for (k = j + 1; k < ((Mesh *)D_00307C0C)->used; k++) {
+          ((Mesh *)D_00307C0C)->vertices[k - 1].x = ((Mesh *)D_00307C0C)->vertices[k].x;
+          ((Mesh *)D_00307C0C)->vertices[k - 1].y = ((Mesh *)D_00307C0C)->vertices[k].y;
+          ((Mesh *)D_00307C0C)->vertices[k - 1].z = ((Mesh *)D_00307C0C)->vertices[k].z;
+        }
+        for (unsigned int p = 0; p < ((Mesh *)D_00307C0C)->part_count; p++) {
+          for (int s = 0; s < 1; s++)
+          for (unsigned int c = 0; c < ((Mesh *)D_00307C0C)->parts[p].count[s]; c++) {
+            if (((Mesh *)D_00307C0C)->parts[p].indices[s][c] == j)
+              ((Mesh *)D_00307C0C)->parts[p].indices[s][c] = (unsigned short)i;
+            else if (((Mesh *)D_00307C0C)->parts[p].indices[s][c] > j)
+              ((Mesh *)D_00307C0C)->parts[p].indices[s][c]--;
           }
         }
+        ((Mesh *)D_00307C0C)->used--;
+        i--;
       }
-      mesh = (Mesh *)D_00307C0C;
     }
   }
   func_00096090();
