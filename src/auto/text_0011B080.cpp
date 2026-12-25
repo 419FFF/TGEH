@@ -90,22 +90,19 @@ void func_0011B080(int capacity)
         child = func_00125BC0(child, &D_001DF560, func_0011A470, 0);
         func_00125D20(child, &D_001D882C, func_0011A4A0);
 
-        union {
-            __m128 aligned[4];
-            unsigned int matrix[16];
-        } transform;
-        func_0012F120(transform.matrix);
-        transform.matrix[0] = 0x3f000000;
-        transform.matrix[5] = 0xbf000000;
-        transform.matrix[12] = 0x3f000000;
-        transform.matrix[13] = 0x3f000000;
-        transform.matrix[11] = 0x3f800000;
-        transform.matrix[2] = 0;
-        transform.matrix[6] = 0;
-        transform.matrix[10] = 0;
-        transform.matrix[14] = 0x3f800000;
+        __declspec(align(16)) float matrix[16];
+        func_0012F120(matrix);
+        matrix[0] = 0.5f;
+        matrix[5] = -0.5f;
+        matrix[12] = 0.5f;
+        matrix[13] = 0.5f;
+        matrix[11] = 1.0f;
+        matrix[2] = 0.0f;
+        matrix[6] = 0.0f;
+        matrix[10] = 0.0f;
+        matrix[14] = 1.0f;
         D_003268A8 = func_0013BB30(4);
-        func_0013BB50(D_003268A8, transform.matrix);
+        func_0013BB50(D_003268A8, matrix);
         D_003268BC = func_0013BB30(2);
         D_00326898 = func_0013BB30(0);
         D_0032689C = func_0013BB30(0);
