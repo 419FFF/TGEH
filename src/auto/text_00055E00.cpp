@@ -173,13 +173,16 @@ void func_00054D50(char*, char*);
 void func_00055E90(char*, char*);
 char func_00056C00(char* a, char* b)
 {
+    int func_00052D00(...);
     __declspec(align(8)) int v[2];
+    __declspec(align(16)) int unused;
+    unused = 0; // dead store; only its alignment reaches the frame
     if (b[0x172] && (a[0x11] & 2)) {
         v[0] = *(int*)(a + 0xf4);
         v[1] = *(int*)(a + 0xfc);
         double d = func_0012E910(v);
         *(float*)(b + 0x88) = d + d;
-        if (!(d + d != D_001D27B8)) {
+        if (d + d == D_001D27B8) {
             v[0] = *(int*)(a + 0x30);
             v[1] = *(int*)(a + 0x38);
             *(float*)(b + 0x88) = func_0012E910(v) * 2;
@@ -191,7 +194,7 @@ char func_00056C00(char* a, char* b)
     case 0: func_0004FFB0(a, b); break;
     case 1: func_00051230(a, b); break;
     case 2: func_00051E50(a, b); break;
-    case 3: npc_patrol_update(a, b); break;
+    case 3: func_00052D00(a, b); break;
     case 4: func_00050860(a, b); break;
     case 5: func_00053430(a, b); break;
     case 8: func_000546E0(a, b); break;
