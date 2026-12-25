@@ -44,9 +44,9 @@ Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
     Track work;
     char hasScale, hasTrans;
     unsigned int i, j, k, r, c;
-    float mx[3][3] = {0};
-    float tmax[3] = {0};
-    float smax[3] = {0};
+    float mx[3][3];
+    float tmax[3];
+    float smax[3];
     __declspec(align(16)) float m[4][4];
     Vec3 len;
     float e[3];
