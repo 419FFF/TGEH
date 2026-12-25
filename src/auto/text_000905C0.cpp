@@ -247,7 +247,8 @@ void func_00090F20(void)
   a[55] = 0;
   a[60] = 10;
   a[57] = 8;
-  strcpy((char *)a, "sprites/BigZ.tga");
+  extern int D_001D6FF8;
+  memcpy(a, &D_001D6FF8, 0x11); /* "sprites/BigZ.tga" */
   a[59] = 0x58;
   for (i = 0; i < 5; i++) {
     int r = func_0011E840(&D_001D6FEC, a);
