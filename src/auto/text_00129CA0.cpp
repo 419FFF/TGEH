@@ -39,6 +39,37 @@ struct Track {
 #define ALIGN32(x) (((x) + 0x1f) & ~0x1f)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+static __forceinline void AllocRot(Track *work, unsigned int n, bool noScale)
+{
+    if (!noScale) {
+        work->rot = func_00116A90(n * 18, 1, 1);
+        work->flags = 1;
+        return;
+    }
+    work->rot = func_00116A90(n * 6, 1, 1);
+    work->flags = 0;
+}
+static __forceinline void ClearBounds(float *mx, float *tmax, float *smax)
+{
+    for (unsigned int r = 0; r < 3; r++) {
+        for (unsigned int c = 0; c < 3; c++)
+            mx[r * 3 + c] = 0.0f;
+        tmax[r] = 0.0f;
+        smax[r] = 0.0f;
+    }
+}
+static __forceinline void AllocRotAndClear(Track *work, unsigned int n, bool noScale, float *mx, float *tmax, float *smax)
+{
+    if (!noScale) {
+        work->rot = func_00116A90(n * 18, 1, 1);
+        work->flags = 1;
+        ClearBounds(mx, tmax, smax);
+        return;
+    }
+    work->rot = func_00116A90(n * 6, 1, 1);
+    work->flags = 0;
+    ClearBounds(mx, tmax, smax);
+}
 #pragma optimize("y", on)
 Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
 {
