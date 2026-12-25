@@ -389,6 +389,31 @@ void func_000930B0(int *p, int q)
   D_00306E52 = 0;
 }
 
+void func_00093330(int obj, int arg)
+{
+    struct Target { char unk0[0x20]; float alive; char unk24[0x34]; };
+    extern signed char D_00306E52;
+    int func_0011CFC0(...);
+    int func_00110330(...);
+    unsigned int i;
+
+    func_0011CFC0(obj + 0x54, 0);
+    for (i = 0; i < *(unsigned int *)(obj + 0x15c); i++) {
+        if ((*(Target **)(obj + 0x160))[i].alive != 0.0f)
+            break;
+    }
+    if (i == *(unsigned int *)(obj + 0x15c)) {
+        if (D_00306E52 >= 20) {
+            func_00110330(arg, 0);
+            D_00306E52 = 0;
+        } else {
+            D_00306E52++;
+        }
+    } else {
+        D_00306E52 = 0;
+    }
+}
+
 void _func_00093430(void){extern int D_001D2F28;void _func_000930B0(void),_func_000927D0(void),_func_00079D10(void),_func_00092810(void),_func_00083D60(void);void _func_0011D000(...),_func_0011D270(...),_func_0011D290(...),_func_0011D2B0(...),_func_0011D2D0(...),_func_0011D2F0(...);_func_0011D000(_func_000930B0,&D_001D2F28);_func_0011D270(_func_000927D0,&D_001D2F28);_func_0011D290(_func_00079D10,&D_001D2F28);_func_0011D2B0(&D_001D2F28,0x93330);_func_0011D2D0(_func_00092810,&D_001D2F28);_func_0011D2F0(_func_00083D60,&D_001D2F28);}
 
 void func_00093490(void) {
