@@ -21,6 +21,15 @@ static inline void D9430_Copy2(D9430_Ent *d, D9430_Ent *s)
 {
   *d = *s;
 }
+/* The part of the game's state that holds its models. */
+struct D9430_State {
+  char unk0[0xd80c];
+  D9430_Ent sets[4][8];
+  char unkda8c[0xdaa4 - 0xda8c];
+  D9430_Ent icons[5];
+  D9430_Ent items[27];
+};
+struct D9430_Flags { unsigned char b0 : 6; unsigned char b6 : 1; unsigned char b7 : 1; };
 static __forceinline void D9430_Load(D9430_Ent *e, char *name)
 {
   func_000688D0();
@@ -55,6 +64,8 @@ extern "C" void func_000B5520(...);
 extern "C" void func_000D7500(void);
 void func_000D9430(void)
 {
+    int func_001031C0(...);
+    int func_00103990(...);
   extern char D_001DB330, D_001D7F04, D_001DB324, D_001DB318, D_001D7F1C, D_001DB30C;
   extern char *D_001E5394[];
   extern int D_001E53C0[][3];
@@ -62,7 +73,7 @@ void func_000D9430(void)
   extern char D_001DB2F0, D_001DB2E8, D_001DB2E0, D_001DB1D0, D_001DB2CC, D_001DB2BC, D_001DB2AC, D_001DB29C, D_001DB284;
   extern char D_001DB1E8, D_001DB228, D_001DB20C;
   extern char *D_0031E508;
-  extern int g_player, D_002EECA0;
+  extern int D_00307DF8, D_002EECA0;
   extern unsigned char D_0031151E;
   char *g;
   D9430_Ent *e;
@@ -153,12 +164,12 @@ void func_000D9430(void)
   g[0xd80b] = 3;
   *(int *)(g + 0xdaa0) = 3;
   func_000D9230();
-  func_0002D7B0(g_player, 1);
+  func_0002D7B0(D_00307DF8, 1);
   D_002EECA0 = 0;
   *g = 0;
   D_0031151E |= 0x40;
   func_000A2E30(1);
-  sound_play(sound_find(*(int *)(g + 0xefec), &D_001DB1E8), 1);
+  func_00103990(func_001031C0(*(int *)(g + 0xefec), &D_001DB1E8), 1);
   func_001031A0(func_00103210(&D_001DB228), 0);
   func_001031A0(func_00103210(&D_001DB20C), 0);
   func_001033A0(func_000D7500);
