@@ -170,12 +170,28 @@
 #else
         tri = &tris[idx[i]];
 #endif
+#if K & 0x40000
+        Vec6B690 up;
+        TriNormal(tri, up);
+        if (up.y < 0.97f)
+            continue;
+#elif K & 0x80000
+        TriNormal(tri, tC);
+        if (tC.y < 0.97f)
+            continue;
+#elif K & 0x100000
+        Vec6B690 up;
+        TriNormal2(&tris[idx[i]], up);
+        if (up.y < 0.97f)
+            continue;
+#else
         _func_0012E6D0(P(tA), tri->v1, tri->v0);
         _func_0012E6D0(tB, tri->v2, tri->v0);
         _func_0012EE00(tC, P(tA), tB);
         _func_0012EA60(tC);
         if (tC.y < 0.97f)
             continue;
+#endif
 #if K & 0x20000
 #undef ea
 #undef eb
