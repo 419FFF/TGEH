@@ -205,8 +205,18 @@ void func_00044350(FollowEntity *entity)
   float func_00012070(float, float);
   int func_001105E0(int, float *, int);
   extern float D_001E461C;
+  int vec3_add_to(FollowVec3 *, FollowVec3 *);
+  int vec3_rotate(FollowVec3 *, float *);
+  int func_0012ECA0(FollowVec3 *, float);
+  int func_0012E650(FollowVec3 *, FollowVec3 *);
+  int func_0012F0F0(float *);
+  int func_0012FCF0(float *, float);
+  int func_00106410(FollowGrid *, FollowVec3 *, int *);
+  int func_00106070(int, int *);
+  char func_00106150(FollowGrid *, FollowEntity *, int);
   FollowState *state;
-  float radius;
+  union { float radius; volatile int i; FollowVec3 forward; int coords[3]; } u;
+  float &radius = u.radius;
   FollowVec3 target;
   FollowVec3 look;
   __declspec(align(16)) float matrix[16];
@@ -281,7 +291,30 @@ void func_00044350(FollowEntity *entity)
       } else {
         state->jumpTravelled += D_001E461C * *state->speed;
         if (state->jumpTravelled > state->jumpLength) {
-          follow_change_grid(entity, state, position);
+          FollowGrid *grid = state->path->grid;
+          int count = grid->neighbourCount;
+          int next;
+          u.i = 0;
+          if (count > 0) {
+            do {
+              state->path->grid = grid->neighbours[u.i];
+              func_00045D00(state->path, position);
+              func_00045CC0(state->path, position);
+              func_00045C20(state->path, 1, 0);
+              if (func_000471B0(state->path, position, 0)) {
+                if (state->slot != -1) {
+                  grid->occupants[state->slot].entity = 0;
+                  state->slot = func_00106150(grid->neighbours[u.i], entity, 1);
+                }
+                grid = grid->neighbours[u.i];
+                break;
+              }
+              next = u.i + 1;
+              count = grid->neighbourCount;
+              u.i = next;
+            } while (next < count);
+          }
+          state->path->grid = grid;
         }
       }
     }
@@ -355,7 +388,18 @@ void func_00044350(FollowEntity *entity)
     } else {
       FollowVec3 *position = &state->position;
       if (func_000471B0(state->path, position, 0)) {
-        follow_step_forward(state, position);
+        float rotation[16];
+        u.forward.x = 0.0f;
+        u.forward.y = 0.0f;
+        u.forward.z = 1.0f;
+        func_0012F0F0(rotation);
+        func_0012FCF0(rotation, state->angle);
+        vec3_rotate(&u.forward, rotation);
+        func_0012ECA0(&u.forward, D_001E461C * *state->speed);
+        vec3_add_to(position, &u.forward);
+        if (!func_000471B0(state->path, position, 0)) {
+          func_0012E650(position, &u.forward);
+        }
       }
       state->path->unk_600 = 0;
       state->angle = state->goalAngle;
@@ -381,7 +425,13 @@ void func_00044350(FollowEntity *entity)
   func_0004F0F0(entity, matrix, &state->unk_4);
   func_001105E0(entity->node, matrix, 1);
   if (state->follower != 0) {
-    follow_leave_trail(state);
+    int cell;
+    func_00106410(state->path->grid, &state->position, u.coords);
+    cell = func_00106070(state->path->grid->width, u.coords);
+    if (state->trail[state->trailWrite] != cell) {
+      state->trailWrite = (state->trailWrite + 1) % 300;
+      state->trail[state->trailWrite] = cell;
+    }
   }
   entity->unk_174 = 0;
 }
