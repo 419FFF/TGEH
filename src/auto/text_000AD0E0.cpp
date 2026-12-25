@@ -93,85 +93,97 @@ char _func_000AD0E0(void)
   return 0;
 }
 
-void prompt_draw_text(const char *title, const char *leftArg, const char *middleArg, const char *right)
+void prompt_draw_text(const char *title, const char *first, const char *second, const char *third)
 {
-    extern float D_001D527C, D_001D27B4, D_001D27EC, D_001D27D0, D_001D5274;
-    extern unsigned int D_001D526C, D_00313914;
+    extern int D_00313914;
     extern char D_001D4E88;
     void func_00120F60(float), func_00120F70(float), func_00120EA0(int, int, int, int);
     void func_00120E50(float, float), func_00121990(const char *, ...), func_0006F4D0(int);
     float func_00121A30(const char *, ...), func_001219C0(const char *, ...);
-    const char *separator = (const char *)&D_001D526C;
     char line[512];
-    const char *left = *(const char *volatile *)&leftArg;
-    const char *middle = *(const char *volatile *)&middleArg;
+    float width[5];
+    float height[4];
+    first = *(const char *volatile *)&first;
+    second = *(const char *volatile *)&second;
+
     func_00120F60(0.9f);
     func_00120F70(0.9f);
-    float titleHeight = title ? func_00121A30(title) : 0.0f;
-    float itemHeight = left ? func_00121A30(left) : 0.0f;
-    float height = (((double)D_001D527C - titleHeight + itemHeight) * D_001D27B4 + itemHeight) + titleHeight;
-
     if (title)
-        func_001219C0(title);
-    float leftWidth = left ? func_001219C0(left) : 0.0f;
-    float middleWidth = middle ? func_001219C0(middle) : 0.0f;
-    if (right)
-        func_001219C0(right);
-    if (left) {
-        strcpy(line, left);
-    }
-    if (middle) {
-        *(unsigned int *)(line + strlen(line)) = D_001D526C;
-        strcat(line, middle);
-        middleWidth = func_001219C0(separator) + (double)middleWidth;
-    }
-    if (right) {
-        *(unsigned int *)(line + strlen(line)) = D_001D526C;
-        strcat(line, right);
-        func_001219C0(separator);
-    }
-
-    float width = func_001219C0(line);
-    func_00120EA0(1, 1, 1, 0);
-    if (left || middle || right)
-        func_00120E50(190.0f, ((double)height * -D_001D27EC + D_001D27D0) + (double)titleHeight * D_001D27EC);
+        height[0] = func_00121A30(title);
     else
+        height[0] = 0.0f;
+    if (first)
+        height[1] = func_00121A30(first);
+    else
+        height[1] = 0.0f;
+    height[2] = (260.0f - height[0] + height[1]) / 3.0f;
+    height[3] = height[0] + height[1] + height[2];
+    if (title)
+        width[0] = func_001219C0(title);
+    else
+        width[0] = 0.0f;
+    if (first)
+        width[1] = func_001219C0(first);
+    else
+        width[1] = 0.0f;
+    if (second)
+        width[2] = func_001219C0(second);
+    else
+        width[2] = 0.0f;
+    if (third)
+        width[3] = func_001219C0(third);
+    else
+        width[3] = 0.0f;
+
+    if (first)
+        strcpy(line, first);
+    if (second) {
+        strcat(line, " / ");
+        strcat(line, second);
+        width[2] += func_001219C0(" / ");
+    }
+    if (third) {
+        strcat(line, " / ");
+        strcat(line, third);
+        width[3] += func_001219C0(" / ");
+    }
+    width[4] = func_001219C0(line);
+
+    func_00120EA0(1, 1, 1, 0);
+    if (!first && !second && !third)
         func_00120E50(190.0f, 240.0f);
+    else
+        func_00120E50(190.0f, 240.0f - height[3] * 0.5f + height[0] * 0.5f);
     func_00121990(title);
 
-    if (left) {
+    if (first) {
         func_00120EA0(0, 1, 1, 0);
-        func_00120E50((double)width * -D_001D27EC + D_001D5274,
-                     ((double)height * D_001D27EC + D_001D27D0) - (double)itemHeight * D_001D27EC);
+        func_00120E50(190.0f - width[4] * 0.5f, 240.0f + height[3] * 0.5f - height[1] * 0.5f);
         if (D_00313914 == 0)
             func_0006F4D0(1);
-        func_00121990(&D_001D4E88, left);
+        func_00121990(&D_001D4E88, first);
         func_0006F4D0(0);
     }
-    if (middle) {
+    if (second) {
         func_00120EA0(0, 1, 1, 0);
-        float y = ((double)height * D_001D27EC + D_001D27D0) - (double)itemHeight * D_001D27EC;
-        float x = (double)width * -D_001D27EC + D_001D5274;
-        func_00120E50((double)x + leftWidth, y);
-        func_00121990(separator);
+        func_00120E50(190.0f - width[4] * 0.5f + width[1], 240.0f + height[3] * 0.5f - height[1] * 0.5f);
+        func_00121990(" / ");
         func_00120EA0(0, 1, 1, 0);
-        func_00120E50(func_001219C0(separator) + (double)x + leftWidth, y);
+        func_00120E50(190.0f - width[4] * 0.5f + width[1] + func_001219C0(" / "), 240.0f + height[3] * 0.5f - height[1] * 0.5f);
         if (D_00313914 == 1)
             func_0006F4D0(1);
-        func_00121990(&D_001D4E88, middle);
+        func_00121990(&D_001D4E88, second);
         func_0006F4D0(0);
     }
-    if (right) {
+    if (third) {
         func_00120EA0(0, 1, 1, 0);
-        float y = ((double)height * D_001D27EC + D_001D27D0) - (double)itemHeight * D_001D27EC;
-        float x = (double)width * -D_001D27EC + D_001D5274;
-        func_00120E50((double)x + middleWidth + leftWidth, y);
-        func_00121990(separator);
+        func_00120E50(190.0f - width[4] * 0.5f + width[1] + width[2], 240.0f + height[3] * 0.5f - height[1] * 0.5f);
+        func_00121990(" / ");
         func_00120EA0(0, 1, 1, 0);
-        func_00120E50(func_001219C0(separator) + (double)x + middleWidth + leftWidth, y);
+        func_00120E50(190.0f - width[4] * 0.5f + width[1] + func_001219C0(" / ") + width[2], 240.0f + height[3] * 0.5f - height[1] * 0.5f);
         if (D_00313914 == 2)
             func_0006F4D0(1);
-        func_00121990(&D_001D4E88, right);
+        func_00121990(&D_001D4E88, third);
         func_0006F4D0(0);
     }
     func_00120F60(0.9f);
