@@ -531,7 +531,37 @@ float _func_001161D0(int timer, int delta)
 
 extern unsigned char _D_00326194;
 extern float _D_001D314C;
-int _func_001163C0(int p) { int mode=*(int*)(p+0x10); switch(mode){ case 4: { if(*(unsigned short*)(p+0x18)==0xffff){unsigned short idx=**(unsigned short**)(p+0xc); void* f=*(void**)((char*)&_D_00326194+idx*24);if(f)*(unsigned short*)(p+0x18)=((unsigned short(*)(int))f)(p);} if((double)_func_001161D0(p,0)==(double)*(unsigned short*)(p+0x18))return 0; break; } case 1: { if(*(unsigned short*)(p+0x1a)==0xffff){unsigned short idx=**(unsigned short**)(p+0xc); void* f=*(void**)((char*)&_D_00326194+idx*24);if(f)*(unsigned short*)(p+0x1a)=((unsigned short(*)(int))f)(p);} if((double)_func_001161D0(p,0)>=(double)((float)*(unsigned short*)(p+0x1a)-_D_001D314C))return 0; break; } } return mode; }
+int _func_001163C0(int p)
+{
+  int mode = *(int *)(p + 0x10);
+  switch (mode) {
+  case 4: {
+    if (*(unsigned short *)(p + 0x18) == 0xffff) {
+      unsigned short idx = **(unsigned short **)(p + 0xc);
+      void *f = *(void **)((char *)&_D_00326194 + idx * 24);
+      if (f)
+        *(unsigned short *)(p + 0x18) = ((unsigned short (*)(int))f)(p);
+    }
+    float v = _func_001161D0(p, 0);
+    if (v == (float)*(unsigned short *)(p + 0x18))
+      return 0;
+    break;
+  }
+  case 1: {
+    if (*(unsigned short *)(p + 0x1a) == 0xffff) {
+      unsigned short idx = **(unsigned short **)(p + 0xc);
+      void *f = *(void **)((char *)&_D_00326194 + idx * 24);
+      if (f)
+        *(unsigned short *)(p + 0x1a) = ((unsigned short (*)(int))f)(p);
+    }
+    float v = _func_001161D0(p, 0);
+    if (v >= (float)*(unsigned short *)(p + 0x1a) - _D_001D314C)
+      return 0;
+    break;
+  }
+  }
+  return mode;
+}
 
 void func_00116480(int a0) {
     int func_001161D0(...);
