@@ -613,7 +613,11 @@
     }
     if (D_00307D08->inputs[D_00313A88].value != 0.0f && self->unk36C > 0.15f && self->state != 0x1b &&
         self->unk1F4 == 0.0f && self->jump.state != 8 && self->jump.state != 7) {
+#if K & 0x8000000
+        *(volatile int *)&self->state = 0x1a;
+#else
         self->state = 0x1a;
+#endif
 #if K & 256
         switch (self->jump.state) {
         case 6:
