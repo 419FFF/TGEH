@@ -120,11 +120,10 @@ static __forceinline void swing_die(SwingObject *object, Swing *self)
     void func_00029D50(SwingObject *);
     self->dying = 1;
     self->moving = 0;
-    if (self->turning == 1) {
+    if (self->turning == 1)
         self->turning = 0;
-        self->sinkState = 0;
-        self->bobbing = 0;
-    }
+    self->sinkState = 0;
+    self->bobbing = 0;
     object->solid = 0;
     func_00029D50(object);
 }
@@ -192,8 +191,8 @@ void func_0002AE60(SwingObject *object)
     Swing *self = (Swing *)object->data;
     SwingVec move, dir;
     SwingVec4 axis, turn, side;
-    SwingMtx *frame, *playerFrame;
-    SwingMtx mtx, base, world, hitMtx, rollMtx, tilt, yaw;
+    SwingMtx *frames[2];            /* the player's, the object's */
+    SwingMtx mtx, base, world, rollMtx, tilt, yaw;
     SwingHits hits;
     float spin;
 
@@ -239,12 +238,12 @@ void func_0002AE60(SwingObject *object)
         self->yaw += spin;
         func_000473B0(&self->yaw);
     }
-    func_001100A0(object->node, &frame);
-    func_001100A0(PLAYER->node, &playerFrame);
+    func_001100A0(object->node, &frames[1]);
+    func_001100A0(PLAYER->node, &frames[0]);
     if (self->tiltX > 0.0f || self->tiltZ > 0.0f) {
         float x = 0.0f, z = 0.0f;
         if (HIT == object) {
-            func_0012F810(&turn, &playerFrame->pos, frame);
+            func_0012F810(&turn, &frames[0]->pos, frames[1]);
             x = self->tiltX * (turn.z / object->size.z);
             z = -(self->tiltZ * (turn.x / object->size.x));
         }
@@ -276,9 +275,13 @@ void func_0002AE60(SwingObject *object)
                 break;
             self->sinkState = 4;
             self->sinkTime = 0;
-            dir.y += self->sink + self->sinkDepth;
+            {
+                float y = dir.y + self->sink;
+                dir.y = y + self->sinkDepth;
+            }
             self->sink = -self->sinkDepth;
             if (self->otherNode) {
+                SwingMtx hitMtx;
                 if (!self->otherNode->unk2C)
                     func_00110480(*object->node->unk2C, self->otherNode, 8);
                 func_00110060(object->node, &hitMtx);
@@ -300,6 +303,7 @@ void func_0002AE60(SwingObject *object)
                 break;
             self->sinkState = 5;
             if (self->otherNode) {
+                SwingMtx hitMtx;
                 func_00110060(object->node, &hitMtx);
                 func_001105E0(self->otherNode, &hitMtx, 0);
                 func_00110000(self->otherNode);
@@ -441,9 +445,9 @@ void func_0002AE60(SwingObject *object)
             bool alive = func_00011D20(PLAYER);
             bool hit;
             if (object->shape == 2) {
-                hit = func_00012360(object, &object->center, object->centerRadius, &world, (int)*self->damage);
+                hit = func_00012360(object, &object->center, object->centerRadius, &world, (unsigned char)*self->damage);
             } else {
-                hit = func_00012120(object, &object->pos, &object->size, &world, (int)*self->damage);
+                hit = func_00012120(object, &object->pos, &object->size, &world, (unsigned char)*self->damage);
             }
             if (hit && self->moving == 1) {
                 if (self->breaks == 2) {
@@ -494,9 +498,11 @@ void func_0002AE60(SwingObject *object)
             mtx.pos.y = axis.y;
             mtx.pos.z = axis.z;
             hits.count = func_00069540(&axis, self->hitMask, &hits, func_000F8F40(object->node));
-            for (int i = 0; i != hits.count; i++) {
+            int i = 0;
+            if (hits.count != 0) do {
                 if (hits.hits[i].node) {
                     bool touch;
+                    SwingMtx hitMtx;
                     func_00110060(hits.hits[i].node, &hitMtx);
                     if (object->shape == 2)
                         touch = func_0011AF80(hits.hits[i].node, &mtx, object->radius, &hitMtx);
@@ -507,7 +513,8 @@ void func_0002AE60(SwingObject *object)
                         break;
                     }
                 }
-            }
+                i++;
+            } while (i != *(volatile int *)&hits.count);
         }
     }
     func_001105E0(object->node, &world, 1);
@@ -547,7 +554,10 @@ void func_0002AE60(SwingObject *object)
             PLAYER->contact.active = 1;
             PLAYER->contact.from = object;
             PLAYER->contact.kind = 1;
-            PLAYER->contact.pos = mtx.pos;
+            int *to = (int *)&PLAYER->contact;
+            to[0] = *(int *)&mtx.pos.x;
+            to[1] = *(int *)&mtx.pos.y;
+            to[2] = *(int *)&mtx.pos.z;
             PLAYER->contact.damage = *(int *)self->damage;
             func_00107C40(D_003251B8, PLAYER, object);
             func_00107C40(D_00325200, PLAYER, object);
