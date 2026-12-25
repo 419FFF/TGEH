@@ -189,8 +189,8 @@ void _func_000C8180(int param_1)
   extern float D_003161C4, D_003161C8, D_0031621C, D_00316220, D_00316920;
   extern float D_0031625C[];
   extern char D_00316924;
-  extern GtGhost D_003163F0_g[] ;
-  extern GtSlot D_0031683C[];
+  struct SlotFlag { char set; char pad[0x1b]; };
+  extern char D_00316854[];
   extern int D_00307DF8;
   extern char D_001D8D40[], D_001DA848[], D_001DA83C[], D_001DA828[], D_001DA814[], D_001DA800[];
   extern char D_001DA7E8[], D_001DA7D0[], D_001DA7B8[], D_001DA7A4[], D_001DA794[], D_001DA774[], D_001DA768[];
@@ -269,7 +269,7 @@ void _func_000C8180(int param_1)
     }
   }
   for (i = 0; i < 8; i++)
-    D_0031683C[i].unk18 = 0;
+    ((SlotFlag *)D_00316854)[i].set = 0;
   D_0031691C = func_0009C590(D_001DA7A4);
   func_0009D3E0(D_0031691C);
   D_00316920 = 0.0f;
