@@ -54,69 +54,106 @@ void func_000188E0(int *param_1)
 
 void _func_00018A40(int a, int b, int idx)
 {
- int func_00110330(...), func_00110060(...), func_00115100(...), func_00115170(...), func_0012F2E0(...), func_001105E0(...), func_00110000(...);
- int vec3_scale(char *, char *, float); int vec3_add_to(...), func_0012F7A0(...), func_0012F420(...), func_0012F250(...);
- char func_00112250(...), func_00011D20(...);
- extern float D_001E461C, D_001D2B64, D_001D29D8, D_001D2CE0; extern char D_001D2CA0; extern int g_player;
- int *p = (int *)(b + 0x2e0 + idx * 0x14);
- float *f = (float *)p;
- __declspec(align(16)) char m90[32]; char md0[48]; char m70[16]; char m60[16]; char m50[76]; char mdc[16];
- float v[4]; float w[4]; float e[4]; int u;
- switch (p[1]) {
- case 0:
-  func_00110330(*(int *)(p[0] + 0x2c), 0);
-  return;
- case 1:
-  func_00110330(*(int *)(p[0] + 0x2c), 1);
-  p[1] = 2;
-  func_00110060(*(int *)(a + 0x2c), m90);
-  u = func_00115100(*(int *)(a + 0x98), &D_001D2CA0);
-  func_00115170(*(int *)(a + 0x98), u, md0);
-  func_0012F2E0(md0, m90);
-  func_001105E0(*(int *)(p[0] + 0x2c), md0, 0);
-  func_00110000(*(int *)(p[0] + 0x2c));
-  f[2] = 2000.0f; f[3] = -10.0f; f[4] = 0;
-  return;
- case 2: {
-  f[4] = D_001E461C + f[4];
-  if (f[4] > D_001D2B64) {
-   func_00110330(*(int *)(p[0] + 0x2c), 0);
-   p[1] = 0;
+  typedef struct { float x, y, z; } Vec3;
+  typedef struct { float x, y, z, w; } Vec4;
+  typedef struct { __declspec(align(16)) float m[4][4]; } Mtx;
+  typedef struct { int obj; int state; float speed; float vy; float timer; } Item;
+  int func_00110330(...);
+  int func_00110060(...);
+  int func_00115100(...);
+  int func_00115170(...);
+  int func_0012F2E0(...);
+  int func_001105E0(...);
+  int func_00110000(...);
+  int func_0012ED20(Vec3 *, float *, float);
+  int func_0012E590(...);
+  int func_0012F7A0(...);
+  int func_0012F420(...);
+  int func_0012F250(...);
+  char func_00112250(...);
+  char func_00011D20(...);
+  extern float D_001E461C;
+  extern char D_001D2CA0;
+  extern int D_00307DF8;
+  Item *item = (Item *)(b + 0x2e0 + idx * 0x14);
+  Mtx tmp;
+  Mtx mtx;
+
+  switch (item->state) {
+  case 0:
+    func_00110330(*(int *)(item->obj + 0x2c), 0);
+    break;
+  case 1: {
+    int node;
+    func_00110330(*(int *)(item->obj + 0x2c), 1);
+    item->state = 2;
+    func_00110060(*(int *)(a + 0x2c), &mtx);
+    node = func_00115100(*(int *)(a + 0x98), &D_001D2CA0);
+    func_00115170(*(int *)(a + 0x98), node, &tmp);
+    func_0012F2E0(&tmp, &mtx);
+    func_001105E0(*(int *)(item->obj + 0x2c), &tmp, 0);
+    func_00110000(*(int *)(item->obj + 0x2c));
+    item->speed = 2000.0f;
+    item->vy = -10.0f;
+    item->timer = 0.0f;
+    break;
   }
-  func_00110060(*(int *)(p[0] + 0x2c), m90);
-  f[2] = f[2] * D_001D29D8;
-  f[3] = D_001E461C * D_001D2CE0 + f[3];
-  vec3_scale(mdc, m70, f[2] * D_001E461C);
-  ((float *)mdc)[1] = D_001E461C * f[3] + ((float *)mdc)[1];
-  vec3_add_to(m60, mdc);
-  func_001105E0(*(int *)(p[0] + 0x2c), m90, 0);
-  e[0] = *(float *)(g_player + 0xe8); e[1] = *(float *)(g_player + 0xec);
-  e[2] = *(float *)(g_player + 0xf0) + *(float *)(g_player + 0xfc) + *(float *)(g_player + 0xfc);
-  func_00110060(*(int *)(g_player + 0x2c), md0);
-  func_0012F7A0(e, md0);
-  v[0] = e[0]; v[1] = e[1]; v[2] = e[2];
-  w[0] = 40.0f; w[1] = 40.0f; w[2] = 40.0f;
-  func_0012F420(m90);
-  func_0012F250(m50, md0, m90);
-  if (func_00112250(w, m50, g_player + 0xf4) && !func_00011D20(g_player)) {
-   *(char *)(g_player + 0x174) = 1;
-   *(int *)(g_player + 0x160) = p[0];
-   p[1] = 3;
+  case 2: {
+    Vec3 step;
+    Vec4 pos;
+    Vec3 ext;
+    Mtx world;
+
+    item->timer += D_001E461C;
+    if (item->timer > 5.0f) {
+      func_00110330(*(int *)(item->obj + 0x2c), 0);
+      item->state = 0;
+    }
+    func_00110060(*(int *)(item->obj + 0x2c), &mtx);
+    item->speed *= 0.8f;
+    item->vy += D_001E461C * 14.0f;
+    func_0012ED20(&step, mtx.m[2], D_001E461C * item->speed);
+    step.y += D_001E461C * item->vy;
+    func_0012E590(mtx.m[3], &step);
+    func_001105E0(*(int *)(item->obj + 0x2c), &mtx, 0);
+    pos.x = ((Vec3 *)(D_00307DF8 + 0xe8))->x;
+    pos.y = ((Vec3 *)(D_00307DF8 + 0xe8))->y;
+    pos.z = ((Vec3 *)(D_00307DF8 + 0xe8))->z;
+    pos.z += *(float *)(D_00307DF8 + 0xfc) * 2.0f;
+    func_00110060(*(int *)(D_00307DF8 + 0x2c), &tmp);
+    func_0012F7A0(&pos, &tmp);
+    *(Vec3 *)tmp.m[3] = *(Vec3 *)&pos;
+    ext.x = 40.0f;
+    ext.y = 40.0f;
+    ext.z = 40.0f;
+    func_0012F420(&mtx);
+    func_0012F250(&world, &tmp, &mtx);
+    if (func_00112250(&ext, &world, D_00307DF8 + 0xf4) && !func_00011D20(D_00307DF8)) {
+      char *hit = (char *)(D_00307DF8 + 0x150);
+      hit[0x24] = 1;
+      *(int *)(hit + 0x10) = item->obj;
+      item->state = 3;
+    }
+    break;
   }
-  return; }
- case 3:
-  f[4] = D_001E461C + f[4];
-  if (f[4] > D_001D2B64) {
-   func_00110330(*(int *)(p[0] + 0x2c), 0);
-   p[1] = 0;
+  case 3: {
+    Vec3 fall;
+
+    item->timer += D_001E461C;
+    if (item->timer > 5.0f) {
+      func_00110330(*(int *)(item->obj + 0x2c), 0);
+      item->state = 0;
+    }
+    func_00110060(*(int *)(item->obj + 0x2c), &tmp);
+    item->vy += D_001E461C * 14.0f;
+    fall.x = 0.0f;
+    fall.y = D_001E461C * item->vy;
+    fall.z = 0.0f;
+    func_0012E590(tmp.m[3], &fall);
+    func_001105E0(*(int *)(item->obj + 0x2c), &tmp, 0);
+    break;
   }
-  func_00110060(*(int *)(p[0] + 0x2c), md0);
-  f[3] = D_001E461C * D_001D2CE0 + f[3];
-  w[0] = 0; w[2] = 0; w[1] = f[3] * D_001E461C;
-  vec3_add_to(m60, w);
-  func_001105E0(*(int *)(p[0] + 0x2c), md0, 0);
-  return;
- }
+  }
 }
 
 float func_00018D90(int param_1)
