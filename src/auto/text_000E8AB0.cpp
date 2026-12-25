@@ -251,12 +251,12 @@ static __forceinline void whack_update(void)
    D_00323B00 = 0.0f;
    D_003234E8 = 0.0f;
    for (i = 0; i < 15; i++) {
-    if (D_00323500[i].state == 3) {
-     D_00323500[i].state = 8;
-     sound_play(sound_find(D_00323500[i].obj, &D_001DC5B4), 0);
-     D_00323500[i].unk8 = 0;
-     ((float *)D_00323500)[-6] = 0.0f;
-     func_0001B520(D_00323500[i].obj, 0xff, 1);
+    if (WHACK.ents[i].state == 3) {
+     WHACK.ents[i].state = 8;
+     sound_play(sound_find(WHACK.ents[i].obj, &D_001DC5B4), 0);
+     WHACK.ents[i].unk8 = 0;
+     WHACK.timer = 0.0f;
+     func_0001B520(WHACK.ents[i].obj, 0xff, 1);
     }
    }
    D_00323B50++;
