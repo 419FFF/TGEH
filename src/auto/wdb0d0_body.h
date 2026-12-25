@@ -65,7 +65,7 @@
         a[1] = 0.0f;
         a[2] = 0.0f;
         vec3_rotate(a, g + 0x20);
-        vec3_add(v2, pos, a);
+        vec3_add(v2, s->pos, a);
         v2[1] -= *(float *)(s->node + 0x14);
         v1[0] = 0.0f;
         v1[1] = 100.0f;
