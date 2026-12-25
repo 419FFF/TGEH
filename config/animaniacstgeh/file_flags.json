@@ -222,7 +222,8 @@
     "-/arch:SSE"
   ],
   "src/auto/text_00042150.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "-/arch:SSE"
   ],
   "src/auto/text_00042590.cpp": [
     "/Od",
