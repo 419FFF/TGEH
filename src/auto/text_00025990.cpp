@@ -161,324 +161,281 @@ void func_00025A70(int p)
   x[0x9e] = 0xffffffff;
 }
 
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+extern float D_001E461C;
+extern Obj25C00 *D_00307DF8;
+extern char D_001D3600[];
+extern char D_001D2878[];
+extern char D_0000FFFF[];
 void func_00025C00(int param_1)
 {
-  int func_00115100(...);
-  extern undefined D_001D3600;
-  extern undefined4 D_001D2BF8;
-  int enemy_sense_player(...);
-  int func_0011DEF0(...);
-  int func_000A1D10(...);
-  extern undefined D_0000FFFF;
-  int func_00056C00(...);
-  int func_0011DED0(...);
-  int func_000A1F50(...);
-  extern undefined4 D_001E461C;
-  int func_00011D20(...);
-  extern undefined4 g_player;
-  int func_00110060(...);
-  extern undefined4 D_001D27B0;
-  int func_0002EC40(...);
-  extern undefined4 D_001D35FC;
-  extern undefined4 D_001D35F8;
-  int func_0012F730(...);
-  int object_get_property(...);
-  extern undefined D_001D2878;
-  int func_0004F290(...);
-  int func_0004ECA0(...);
-  int func_000A1E60(...);
-  void func_00025A20(int);
-  int func_0007C3F0(...);
-  extern undefined4 D_001D27B8;
-  void func_000259D0(int);
-  int func_00045CC0(...);
-  int func_00045D00(...);
-  int func_00045C20(...);
-  int func_00045F80(...);
-  int func_00046F90(...);
-  int func_0004F1D0(...);
-  int anim_is_playing(...);
-  int anim_play(...);
-  int func_0004F910(...);
-  int func_0004ECC0(...);
-  int func_00047510(...);
-  int func_000120B0(...);
-  int func_0007A4D0(...);
-  int func_00110330(...);
-  int func_0007A5C0(...);
-  int func_000F91D0(...);
-  int func_00110420(...);
-  int func_00110480(...);
-  int func_0009D3E0(...);
-  int func_0012F120(...);
-  int func_000475E0(...);
-  int func_0004F0F0(...);
-  int func_001105E0(...);
-  int func_0004F310(...);
-  int func_0007C4C0(...);
-  int *piVar1;
-  float fVar2;
-  char cVar3;
-  int iVar4;
-  uint uVar5;
-  undefined4 *puVar6;
-  byte bVar7;
-  longdouble lVar8;
-  undefined4 local_a4;
-  undefined4 local_a0;
-  undefined4 local_9c;
-  int local_94;
-  undefined1 local_90 [48];
-  undefined1 local_60 [16];
-  undefined1 local_50 [48];
-  undefined1 local_20 [28];
-  
-  bVar7 = 0;
-  piVar1 = *(int **)(param_1 + 0x110);
-  if (piVar1[0x9e] == -1) {
-    iVar4 = func_00115100(*(undefined4 *)(param_1 + 0x98),((undefined *)&D_001D3600));
-    piVar1[0x9e] = iVar4;
-  }
-  if (*piVar1 == 0) {
-    iVar4 = piVar1[0x27];
-    if (iVar4 == 0x32) {
-      if (piVar1[0x9b] != 0) {
-        local_94 = piVar1[0x1e];
-        piVar1[0x1e] = (int)((float)piVar1[0x1e] * D_001D2BF8);
-        uVar5 = enemy_sense_player(param_1,piVar1 + 0x1c,0,piVar1[0x22],0x21,0);
-        piVar1[0x1e] = local_94;
-        if ((uVar5 & 4) != 0) {
-          *piVar1 = 1;
-        }
-      }
-    }
-    else if (iVar4 == 0x39) {
-      if (piVar1[0x9c] != 0) {
-        func_0011DEF0(piVar1[0x9c]);
-      }
-    }
-    else if (iVar4 == 0x81) {
-      if (piVar1[0x9c] != 0) {
-        func_0011DEF0(piVar1[0x9c]);
-      }
-      *piVar1 = 9;
-    }
-  }
-  if ((*(char *)(param_1 + 0x174) != '\0') && (*(int *)(param_1 + 0x178) == 5)) {
-    if ((*piVar1 == 3) || (*piVar1 == 4)) {
-      func_000A1D10(piVar1[0x99],1,0xf,((undefined *)&D_0000FFFF),0x41c00000,0x3e4ccccd);
-      *piVar1 = 5;
-    }
-    else {
-      *piVar1 = 3;
-    }
-    *(undefined1 *)(param_1 + 0x174) = 0;
-  }
-  switch(*piVar1) {
-  case 0:
-    func_00056C00(param_1,piVar1 + 1);
-    break;
-  case 1:
-    func_000A1D10(piVar1[0x96],1,0,((undefined *)&D_0000FFFF),0x41400000,0x3e4ccccd);
-    func_0011DED0(piVar1[0x9c]);
-    *piVar1 = 2;
-    piVar1[0x9d] = 0;
-    goto LAB_00002a09;
-  case 2:
-    iVar4 = func_000A1F50(piVar1[0x96]);
-    if (iVar4 != 0) {
-      piVar1[0x9d] = (int)(D_001E461C + (float)piVar1[0x9d]);
-      cVar3 = func_00011D20(g_player);
-      if (cVar3 == '\0') {
-        func_00110060(*(undefined4 *)(piVar1[0x9b] + 0x2c),local_90);
-        fVar2 = D_001D27B0;
-        if ((float)piVar1[0x9d] < D_001D27B0) {
-          fVar2 = (float)piVar1[0x9d];
-        }
-        cVar3 = func_0002EC40(local_60,fVar2 * D_001D35FC + D_001D35F8,0x42480000,g_player,
-                               0);
-        if (cVar3 != '\0') {
-          puVar6 = (undefined4 *)(g_player + 0x150);
-          for (iVar4 = 0xb; iVar4 != 0; iVar4 = iVar4 + -1) {
-            *puVar6 = 0;
-            puVar6 = puVar6 + (uint)bVar7 * -2 + 1;
-          }
-          *(undefined1 *)(g_player + 0x174) = 1;
-          *(int *)(g_player + 0x160) = param_1;
-          *(undefined4 *)(g_player + 0x178) = 10;
-          local_a4 = *(undefined4 *)(g_player + 0xe8);
-          local_a0 = *(undefined4 *)(g_player + 0xec);
-          local_9c = *(undefined4 *)(g_player + 0xf0);
-          func_00110060(*(undefined4 *)(g_player + 0x2c),local_50);
-          func_0012F730(g_player + 0x150,&local_a4,local_50);
-          puVar6 = (undefined4 *)object_get_property(param_1,((undefined *)&D_001D2878),0);
-          if (puVar6 != (undefined4 *)0x0) {
-            *(undefined4 *)(g_player + 0x16c) = *puVar6;
-          }
-        }
-      }
-      break;
-    }
-    func_0011DEF0(piVar1[0x9c]);
-    func_0004F290(param_1);
-    func_0004ECA0(param_1,piVar1 + 1);
-    *piVar1 = 7;
-    goto LAB_00002a09;
-  case 3:
-    if (piVar1[0x9c] != 0) {
-      func_0011DEF0(piVar1[0x9c]);
-    }
-    func_0004F290(param_1);
-    func_000A1D10(piVar1[0x97],1,0,((undefined *)&D_0000FFFF),0x41c00000,0x3e4ccccd);
-    func_000A1E60(piVar1[0x98]);
-    *piVar1 = 4;
-    piVar1[0x9d] = 0x40800000;
-    func_00025A20(param_1);
-    func_0007C3F0(piVar1[0x9d],0xff00ff00,param_1,piVar1[0x9e]);
-    break;
-  case 4:
-    fVar2 = (float)piVar1[0x9d] - D_001E461C;
-    piVar1[0x9d] = (int)fVar2;
-    if (fVar2 < D_001D27B8 == (fVar2 == D_001D27B8)) {
-      iVar4 = func_000A1F50(piVar1[0x97]);
-      if ((iVar4 == 0) && (iVar4 = func_000A1F50(piVar1[0x98]), iVar4 == 0)) {
-        func_000A1D10(piVar1[0x98],2,0,((undefined *)&D_0000FFFF),0x41c00000,0);
-      }
-      break;
-    }
-    func_000A1D10(piVar1[0x99],1,0,((undefined *)&D_0000FFFF),0x41c00000,0x3e4ccccd);
-    *piVar1 = 5;
-    goto LAB_00002a09;
-  case 5:
-    func_000259D0(param_1);
-    *piVar1 = 6;
-    goto LAB_00002a09;
-  case 6:
-    iVar4 = func_000A1F50(piVar1[0x99]);
-    if (iVar4 == 0) {
-      piVar1[0x27] = 0x33;
-      *piVar1 = 0;
-      return;
-    }
-    break;
-  case 7:
-    *(undefined4 *)(piVar1[0x1b] + 0x600) = 0;
-    piVar1[0x55] = 0;
-    piVar1[0x56] = 0x40400000;
-    func_00045CC0(piVar1[0x1b],piVar1 + 0x4f);
-    func_00045D00(piVar1[0x1b],piVar1 + 0x4f);
-    func_00045C20(piVar1[0x1b],1,0);
-    func_00110060(*(undefined4 *)(g_player + 0x2c),local_50);
-    iVar4 = func_00045F80(piVar1[0x1b],local_20);
-    if (iVar4 == 0) {
-      func_00046F90(piVar1[0x1b],*(undefined4 *)piVar1[0x16],D_001E461C,piVar1[0x23],0x41200000,0
-                    );
-      *piVar1 = 8;
-      goto _L000260EE;
-    }
-LAB_00002775:
-    func_0004ECA0(param_1,piVar1 + 1);
-    piVar1[0x27] = 0x33;
-LAB_00002784:
-    *piVar1 = 0;
-    func_00056C00(param_1,piVar1 + 1);
-    break;
-  case 8:
-_L000260EE:
-    fVar2 = D_001E461C + (float)piVar1[0x55];
-    piVar1[0x55] = (int)fVar2;
-    if ((float)piVar1[0x56] <= fVar2) {
-      cVar3 = func_0004F1D0(param_1);
-      if (cVar3 == '\0') goto LAB_00002775;
-      func_0004ECA0(param_1,piVar1 + 1);
-      piVar1[0x27] = 0x31;
-      goto LAB_00002784;
-    }
-    iVar4 = anim_is_playing(param_1 + 100);
-    if (iVar4 == 0) {
-      puVar6 = (undefined4 *)piVar1[0x15];
-      anim_play(param_1 + 100,2,*puVar6,puVar6[1],puVar6[2],0x3e4ccccd);
-    }
-    iVar4 = func_0004F910(param_1,piVar1 + 1,piVar1[0x1b]);
-    if (iVar4 == 2) {
-      func_00045CC0(piVar1[0x1b],piVar1 + 0x4f);
-      func_00045D00(piVar1[0x1b],piVar1 + 0x4f);
-      func_00045C20(piVar1[0x1b],1,0);
-      func_00110060(*(undefined4 *)(g_player + 0x2c),local_50);
-      iVar4 = func_00045F80(piVar1[0x1b],local_20);
-      if (iVar4 != 0) {
-        func_0004F290(param_1);
-        func_0004ECA0(param_1,piVar1 + 1);
-        piVar1[0x27] = 0x33;
-        *piVar1 = 0;
-        goto LAB_000028d4;
-      }
-      func_00046F90(piVar1[0x1b],*(undefined4 *)piVar1[0x16],D_001E461C,piVar1[0x23],0x41200000,0
-                    );
-      func_0004ECC0(param_1,piVar1 + 1);
-    }
-    else if (iVar4 == 3) {
-      piVar1[0x27] = 0x80;
-      *piVar1 = 0;
-      lVar8 = (longdouble)
-              func_00047510(*(undefined4 *)(piVar1[0x1b] + 0x608),
-                             *(undefined4 *)(piVar1[0x1b] + 0x610));
-      piVar1[0x4d] = (int)(float)lVar8;
-      *(undefined1 *)((int)piVar1 + 0x131) = 1;
-      func_0004ECC0(param_1,piVar1 + 1);
-    }
-    else {
-LAB_000028d4:
-      func_0004ECC0(param_1,piVar1 + 1);
-    }
-    break;
-  case 9:
-    *(byte *)(param_1 + 0x10) = *(byte *)(param_1 + 0x10) | 0x80;
-    func_000A1D10(piVar1[0x9a],1,0,((undefined *)&D_0000FFFF),0x41900000,0);
-    func_000120B0(param_1 + 0x150,0xbf800000,0,0);
-    *piVar1 = 10;
-    goto LAB_00002a09;
-  case 10:
-    iVar4 = func_000A1F50(piVar1[0x9a]);
-    if (iVar4 == 0) {
-      *piVar1 = 0xb;
-      func_0007A4D0(param_1,param_1);
-      func_00110330(*(undefined4 *)(param_1 + 0x2c),0);
-      piVar1[0x9d] = 0x40000000;
-    }
-    break;
-  case 0xb:
-    if (piVar1[0x9d] != -0x40800000) {
-      fVar2 = (float)piVar1[0x9d] - D_001E461C;
-      piVar1[0x9d] = (int)fVar2;
-      if (fVar2 < D_001D27B8 != (fVar2 == D_001D27B8)) {
-        func_0007A5C0(*(undefined4 *)(param_1 + 0x2c),param_1);
-        piVar1[0x9d] = -0x40800000;
-        iVar4 = func_000F91D0(*(undefined4 *)(*(int *)(param_1 + 0x20) + 8));
-        func_00110420(*(int *)(param_1 + 0x2c),**(undefined4 **)(*(int *)(param_1 + 0x2c) + 0x2c));
-        func_00110480(*(undefined4 *)(iVar4 + 0xe0),*(undefined4 *)(param_1 + 0x2c),8);
-        func_0009D3E0(param_1);
-        *(ushort *)(param_1 + 0x10) = *(ushort *)(param_1 + 0x10) & 0xff7f | 0x100;
-      }
-    }
-  }
-  if (*piVar1 != 0) {
-LAB_00002a09:
-    func_0012F120(local_90);
-    local_a4 = *(undefined4 *)(param_1 + 0xe8);
-    local_9c = *(undefined4 *)(param_1 + 0xf0);
-    local_a0 = 0;
-    func_000475E0(local_90,&local_a4,piVar1 + 0x4f,piVar1[0x57],piVar1 + 0x52);
-    func_0004F0F0(param_1,local_90,piVar1 + 1);
-    func_001105E0(*(undefined4 *)(param_1 + 0x2c),local_90,1);
-    if (*(char *)(param_1 + 0x174) != '\0') {
-      func_0004F310(param_1,piVar1 + 1);
-      func_000259D0(param_1);
-      func_0007C4C0(param_1);
-      *piVar1 = 0;
-    }
-  }
-  return;
-}
+    int func_00115100(...);
+    int func_00047960(...);
+    int func_0011DEF0(...);
+    int func_000A1D10(int, int, int, char *, float, float);
+    int func_0004F290(...);
+    int func_000A1E60(...);
+    int func_0007C3F0(float, unsigned int, Obj25C00 *, int);
+    int func_000A1F50(...);
+    int func_0011DED0(...);
+    int func_0004ECA0(...);
+    char func_00011D20(...);
+    int func_00110060(...);
+    char func_0002EC40(float *, float, float, Obj25C00 *, int);
+    int func_0012F730(...);
+    int *func_0009C7A0(...);
+    int func_00045CC0(...);
+    int func_00045D00(...);
+    int func_00045C20(...);
+    int func_00045F80(...);
+    int func_00046F90(Path25C00 *, int, float, int, float, int);
+    char func_0004F1D0(...);
+    int func_00056C00(...);
+    int func_000A2370(...);
+    int func_000A22B0(char *, int, float, float, float, float);
+    int func_0004F910(...);
+    float func_00047510(...);
+    int func_0004ECC0(...);
+    int func_000120B0(Msg25C00 *, float, int, int);
+    int func_0007A4D0(...);
+    int func_00110330(...);
+    int func_0007A5C0(...);
+    int func_000F91D0(...);
+    int func_00110420(...);
+    int func_00110480(...);
+    int func_0009D3E0(...);
+    int func_0012F120(...);
+    int func_000475E0(...);
+    int func_0004F0F0(...);
+    int func_001105E0(...);
+    int func_0004F310(...);
+    int func_0007C4C0(...);
 
+    Obj25C00 *obj = (Obj25C00 *)param_1;
+    State25C00 *s = (State25C00 *)obj->state;
+
+    if (s->unk278 == -1)
+        s->unk278 = func_00115100(obj->unk98, D_001D3600);
+
+    if (s->mode == 0) {
+        switch (s->action) {
+        case 0x81:
+            if (s->unk270)
+                func_0011DEF0(s->unk270);
+            s->mode = 9;
+            break;
+        case 0x39:
+            if (s->unk270)
+                func_0011DEF0(s->unk270);
+            break;
+        case 0x32:
+            if (s->unk26C) {
+                float old = s->unk78;
+                s->unk78 *= 2.5f;
+                int flags = func_00047960(obj, s->unk70, 0, s->unk88, 0x21, 0);
+                s->unk78 = old;
+                if (flags & 4)
+                    s->mode = 1;
+            }
+            break;
+        }
+    }
+
+    Msg25C00 *msg = &obj->msg;
+    if (msg->pending && msg->type == 5) {
+        if (s->mode != 3 && s->mode != 4) {
+            s->mode = 3;
+        } else {
+            func_000A1D10(s->unk264, 1, 0xf, D_0000FFFF, 24.0f, 0.2f);
+            s->mode = 5;
+        }
+        msg->pending = 0;
+    }
+
+    switch (s->mode) {
+    case 3:
+        if (s->unk270)
+            func_0011DEF0(s->unk270);
+        func_0004F290(obj);
+        func_000A1D10(s->unk25C, 1, 0, D_0000FFFF, 24.0f, 0.2f);
+        func_000A1E60(s->unk260);
+        s->mode = 4;
+        s->timer = 4.0f;
+        func_00025A20(param_1);
+        func_0007C3F0(s->timer, 0xff00ff00, obj, s->unk278);
+        break;
+    case 4:
+        s->timer -= D_001E461C;
+        if (s->timer <= 0.0f) {
+            func_000A1D10(s->unk264, 1, 0, D_0000FFFF, 24.0f, 0.2f);
+            s->mode = 5;
+        } else if (!func_000A1F50(s->unk25C) && !func_000A1F50(s->unk260)) {
+            func_000A1D10(s->unk260, 2, 0, D_0000FFFF, 24.0f, 0);
+        }
+        break;
+    case 5:
+        func_000259D0(param_1);
+        s->mode = 6;
+        break;
+    case 6:
+        if (!func_000A1F50(s->unk264)) {
+            s->action = 0x33;
+            s->mode = 0;
+        }
+        break;
+    case 1:
+        func_000A1D10(s->unk258, 1, 0, D_0000FFFF, 12.0f, 0.2f);
+        func_0011DED0(s->unk270);
+        s->mode = 2;
+        s->timer = 0.0f;
+        break;
+    case 2:
+        if (!func_000A1F50(s->unk258)) {
+            func_0011DEF0(s->unk270);
+            func_0004F290(obj);
+            func_0004ECA0(obj, s->unk4);
+            s->mode = 7;
+            break;
+        }
+        s->timer = D_001E461C + s->timer;
+        if (!func_00011D20(D_00307DF8)) {
+            Mtx25C00 m;
+            func_00110060(s->unk26C->frame, &m);
+            if (func_0002EC40(m.pos, (s->timer >= 1.0f ? 1.0f : s->timer) * 200.0f + 50.0f, 50.0f, D_00307DF8, 0)) {
+                memset(&D_00307DF8->msg, 0, sizeof(Msg25C00));
+                D_00307DF8->msg.pending = 1;
+                D_00307DF8->msg.sender = obj;
+                D_00307DF8->msg.type = 10;
+                float v_[4];
+                Vec25C00 &v = *(Vec25C00 *)v_;
+                v.x = D_00307DF8->pos.x;
+                v.y = D_00307DF8->pos.y;
+                v.z = D_00307DF8->pos.z;
+                Mtx25C00 pm;
+                func_00110060(D_00307DF8->frame, &pm);
+                func_0012F730(&D_00307DF8->msg, &v, &pm);
+                int *p = func_0009C7A0(obj, D_001D2878, 0);
+                if (p)
+                    D_00307DF8->msg.unk1C = *p;
+            }
+        }
+        break;
+    case 7: {
+        s->path->unk600 = 0;
+        s->unk154 = 0.0f;
+        s->unk158 = 3.0f;
+        func_00045CC0(s->path, s->unk13C);
+        func_00045D00(s->path, s->unk13C);
+        func_00045C20(s->path, 1, 0);
+        Mtx25C00 m;
+        func_00110060(D_00307DF8->frame, &m);
+        if (!func_00045F80(s->path, m.pos)) {
+            func_00046F90(s->path, *s->unk58, D_001E461C, s->unk8C, 10.0f, 0);
+            s->mode = 8;
+        } else {
+            func_0004ECA0(obj, s->unk4);
+            s->action = 0x33;
+            s->mode = 0;
+            func_00056C00(obj, s->unk4);
+            break;
+        }
+    }
+    case 8:
+        s->unk154 = D_001E461C + s->unk154;
+        if (s->unk154 >= s->unk158) {
+            if (func_0004F1D0(obj)) {
+                func_0004ECA0(obj, s->unk4);
+                s->action = 0x31;
+                s->mode = 0;
+                func_00056C00(obj, s->unk4);
+                break;
+            }
+            func_0004ECA0(obj, s->unk4);
+            s->action = 0x33;
+            s->mode = 0;
+            func_00056C00(obj, s->unk4);
+            break;
+        }
+        if (!func_000A2370(obj->anim)) {
+            Vec25C00 *v = s->unk54;
+            func_000A22B0(obj->anim, 2, v->x, v->y, v->z, 0.2f);
+        }
+        switch (func_0004F910(obj, s->unk4, s->path)) {
+        case 3:
+            s->action = 0x80;
+            s->mode = 0;
+            s->unk134 = func_00047510(s->path->unk608, s->path->unk610);
+            s->unk131 = 1;
+            break;
+        case 2: {
+            func_00045CC0(s->path, s->unk13C);
+            func_00045D00(s->path, s->unk13C);
+            func_00045C20(s->path, 1, 0);
+            Mtx25C00 m;
+            func_00110060(D_00307DF8->frame, &m);
+            if (!func_00045F80(s->path, m.pos)) {
+                func_00046F90(s->path, *s->unk58, D_001E461C, s->unk8C, 10.0f, 0);
+                break;
+            }
+            func_0004F290(obj);
+            func_0004ECA0(obj, s->unk4);
+            s->action = 0x33;
+            s->mode = 0;
+            break;
+        }
+        }
+        func_0004ECC0(obj, s->unk4);
+        break;
+    case 9:
+        obj->flags |= 0x80;
+        func_000A1D10(s->unk268, 1, 0, D_0000FFFF, 18.0f, 0);
+        func_000120B0(msg, -1.0f, 0, 0);
+        s->mode = 10;
+        break;
+    case 10:
+        if (!func_000A1F50(s->unk268)) {
+            s->mode = 0xb;
+            func_0007A4D0(obj, obj);
+            func_00110330(obj->frame, 0);
+            s->timer = 2.0f;
+        }
+        break;
+    case 11:
+        if (*(int *)&s->timer != 0xbf800000) {
+            s->timer -= D_001E461C;
+            if (s->timer <= 0.0f) {
+                func_0007A5C0(obj->frame, obj);
+                s->timer = -1.0f;
+                int q = func_000F91D0(*(int *)(obj->unk20 + 8));
+                func_00110420(obj->frame, **(int **)(obj->frame + 0x2c));
+                func_00110480(*(int *)(q + 0xe0), obj->frame, 8);
+                func_0009D3E0(obj);
+                obj->flags = (obj->flags & 0xff7f) | 0x100;
+            }
+        }
+        break;
+    case 0:
+        func_00056C00(obj, s->unk4);
+        break;
+    }
+
+    if (s->mode != 0) {
+        Mtx25C00 m;
+        Vec25C00 v;
+        func_0012F120(&m);
+        v.x = obj->pos.x;
+        v.y = 0.0f;
+        v.z = obj->pos.z;
+        func_000475E0(&m, &v, s->unk13C, s->unk15C, s->unk148);
+        func_0004F0F0(obj, &m, s->unk4);
+        func_001105E0(obj->frame, &m, 1);
+        if (obj->msg.pending) {
+            func_0004F310(obj, s->unk4);
+            func_000259D0(param_1);
+            func_0007C4C0(obj);
+            s->mode = 0;
+        }
+    }
+}
 void _func_000264A0(int a){extern int D_00307D10;int _func_000487A0(...);int _func_000A1C00(...);int _func_00116FB0(...);int*s=*(int**)(a+0x110);_func_000487A0(D_00307D10,s[0x6c/4]);_func_000A1C00(s[0x268/4]);_func_000A1C00(s[0x25c/4]);_func_000A1C00(s[0x264/4]);_func_000A1C00(s[0x260/4]);if(s[0x258/4])_func_000A1C00(s[0x258/4]);_func_00116FB0((int)s);}
