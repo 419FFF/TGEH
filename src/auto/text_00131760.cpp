@@ -275,17 +275,17 @@ int _func_00131D60(char *p, char *dst, int n)
   int func_00148800(int, char *, int);
   int __stdcall func_0010BCE7(int, int, int, int);
   int __stdcall func_0010BAA0(int, int, int, int *, int);
+  static volatile int busy;
   int got;
-  while (D_00331B70 != 0) {}
+  while (busy != 0) {}
   if (*p != 0) return 0;
   if (*(int *)(p + 8) != 0) return func_00148800(*(int *)(p + 8), dst, n);
   char *d = dst;
   int total = 0;
   while (n > 0) {
     if (*(short *)(p + 0x16) != *(int *)(p + 0x1c)) {
-      int base;
       *(int *)(p + 0x1c) = *(short *)(p + 0x16);
-      D_00331B70 = 0;
+      busy = 0;
       for (;;) {
         int off = *(int *)(p + 0x1c) << 16;
         if (*(int *)(p + 0x18) == off || func_0010BCE7(*(int *)(p + 4), off, 0, 0) != -1) {
@@ -293,13 +293,12 @@ int _func_00131D60(char *p, char *dst, int n)
             break;
           if (_func_0010AA7B() == 0x26) return total;
         }
-        D_00331B70 = 5;
+        busy = 5;
         _func_00137400(5);
       }
-      base = (*(int *)(p + 0x1c) << 16) + got;
-      D_00331B70 = 0;
-      *(int *)(p + 0x18) = base;
+      busy = 0;
       *(int *)(p + 0x20) = got;
+      *(int *)(p + 0x18) = (*(int *)(p + 0x1c) << 16) + got;
     }
     {
       int pos = *(int *)(p + 0x14) & 0xffff;
