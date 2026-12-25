@@ -66,6 +66,20 @@ struct __declspec(align(16)) LadderMtx { float m[12]; LadderVec pos; float w; };
 struct PathBuf { int data[0x25B]; int count; };
 extern Mtx44 D_002EDDA8;
 
+void vec3_rotate(LadderVec *, float *);
+void vec3_add_to(LadderVec *, LadderVec *);
+void func_001105E0(int, float *, int);
+void func_00110000(int);
+
+/* Moves the climber by the offset its last animation left. */
+static inline void ladder_apply_offset(LadderObj *obj, LadderState *s)
+{
+  vec3_rotate(&s->offset, s->mtx);
+  vec3_add_to(&s->pos, &s->offset);
+  func_001105E0(obj->node, s->mtx, 1);
+  func_00110000(obj->node);
+}
+
 void func_0003AEB0(int a, char *p)
 {
   void func_00110060(int, float *);
