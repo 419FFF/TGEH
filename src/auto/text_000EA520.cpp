@@ -42,6 +42,10 @@ static __inline void midpointEA(VecEA *out, VecEA *a, VecEA *b)
   func_0012ECA0(out, 0.5f);
 }
 struct MtxEA { VecEA row[4]; };
+static __inline VecEA *bonePosEA(MtxEA *m)
+{
+  return m ? &m->row[3] : 0;
+}
 static __inline void boneMidpointEA(VecEA *out, MtxEA *a, MtxEA *b)
 {
   func_0012E5F0(out, &a->row[3], &b->row[3]);
@@ -79,7 +83,6 @@ void func_000EAE90(void)
   void func_00103990(int, int);
   Vec4 pos;
   Matrix bone;
-  Matrix world;
   float dx, dz;
   char *s;
   int *q;
@@ -89,8 +92,8 @@ void func_000EAE90(void)
   func_00110060(*(int *)(s + 0x2c), &D_00324520);
   func_00115170(*(int *)(s + 0x98), D_003244CC, &bone);
   pos = bone.row[3];
-  func_00110060(*(int *)(s + 0x2c), &world);
-  func_0012F7A0(&pos, &world);
+  func_00110060(*(int *)(s + 0x2c), &bone);
+  func_0012F7A0(&pos, &bone);
   D_0032456C = func_00131610(D_00324540, D_00324548);
   D_00324570 = func_00131610(D_00323F10 - pos.x, D_00323F18 - pos.z);
   dx = D_00323F10 - D_00324550;
