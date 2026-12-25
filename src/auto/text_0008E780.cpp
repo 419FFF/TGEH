@@ -510,10 +510,10 @@ void func_0008F610(void) {
     D_001E7D64 = 10;
 }
 
-void func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9)
+int func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9)
 {
-    extern int g_player;
-    extern int D_00324AFC;
+    extern int D_00307DF8;
+    static int D_00324AFC;
     int func_00123830(...);
     int base;
     unsigned int off;
@@ -521,15 +521,16 @@ void func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, 
     int obj;
     unsigned char c;
     int cur;
-    cur = p5;
-    if (*(int *)(g_player + 0x60) != param_1) return;
-    {
+    if (param_1 != *(int *)(D_00307DF8 + 0x60)) {
+        return p5;
+    } else {
+        cur = p5;
         base = D_00324AFC;
         param_1 = 0;
         if (*(unsigned int *)(base + 0xe4) > 0) {
             do {
                 if (*(unsigned int *)(base + param_1 * 8 + 0xec) > 1)
-                    return;
+                    break;
                 for (off = 0x294; off < 0x2d0; off += 0xc) {
                     if (off != 0x2a0 && off != 0x2ac && off != 0x2c4) {
                         node = *(int **)(*(int *)(base + param_1 * 8 + 0xe8) + off);
@@ -539,7 +540,7 @@ void func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, 
                                 c = *(unsigned char *)(obj + 0x13);
                                 if ((c == 0x39 || c == 5 || c == 0xd || c == 0x2d || c == 0x30 ||
                                      c == 0x35 || c == 0x36 || c == 0x38 || c == 0x3e || c == 0x44 ||
-                                     c == 0x48) && obj != g_player)
+                                     c == 0x48) && obj != D_00307DF8)
                                     cur = func_00123830(*(int *)(obj + 0x2c), p4, cur, p7, p9);
                             }
                             node = (int *)*node;
@@ -551,6 +552,7 @@ void func_0008F620(int param_1, int p2, int p3, int p4, int p5, int p6, int p7, 
             } while ((unsigned int)param_1 < *(unsigned int *)(base + 0xe4));
         }
     }
+    return cur;
 }
 
 void _func_0008F740(int value)
