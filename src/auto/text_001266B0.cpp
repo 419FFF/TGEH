@@ -1,0 +1,426 @@
+/* 15 functions from 0x00126330 to 0x00127306, found by Ghidra. */
+#include "common.h"
+static inline int slen_00127200(const char* s) { const char* t = s + 1; char c; do { c = *s++; } while (c != 0); return (int)(s - t); }
+#include "ghidra.h"
+#include "string.h"
+struct S36_00126EC0 { int v[9]; };
+struct Hdr_00126EC0 { int idlen, f1, f2, f3, f4, depth, f6, f7, w, h, bpp, f11; };
+
+extern "C" unsigned int __cdecl strlen(const char *);
+extern "C" char *__cdecl strcpy(char *, const char *);
+extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
+#pragma intrinsic(strlen, strcpy, memcpy)
+
+void func_001266B0(int param_1)
+{
+  int func_0011C3E0(...);
+  int func_00116FB0(...);
+  func_0011C3E0(param_1);
+  func_00116FB0(*(undefined4 *)(param_1 + 0x18));
+  func_00116FB0(*(undefined4 *)(param_1 + 0x14));
+  func_00116FB0(*(undefined4 *)(param_1 + 0x10));
+  func_00116FB0(*(undefined4 *)(param_1 + 0x1c));
+  func_00116FB0(param_1);
+  return;
+}
+
+#pragma intrinsic(memset)
+int func_001266F0(int key) {
+ extern int *D_00331540; int func_0011B4F0(...);
+ int *list;
+ for(list=D_00331540;list!=0;list=(int *)list[0]) {
+  int *block=(int *)list[2];
+  unsigned int i;
+  for(i=0;i<*(unsigned int *)((char *)block+0xc);i++) {
+   if(func_0011B4F0(((int *)block[4])[i],key)==0)
+    return ((int *)block[5])[i];
+  }
+ }
+ return 0;
+}
+
+int func_00126750(unsigned char r, unsigned char g, unsigned char b, unsigned char *h, unsigned char *s, unsigned char *l)
+{
+  unsigned char low;
+  unsigned char high;
+  unsigned int sum;
+  float delta;
+  float hue;
+
+  r = (r > 0 ? r : 0) < 255 ? (r > 0 ? r : 0) : 255;
+  g = (g > 0 ? g : 0) < 255 ? (g > 0 ? g : 0) : 255;
+  b = (b > 0 ? b : 0) < 255 ? (b > 0 ? b : 0) : 255;
+  low = (r < g ? r : g) < b ? (r < g ? r : g) : b;
+  high = (r < g ? g : r) < b ? b : (r < g ? g : r);
+  sum = low + high;
+  *l = (unsigned char)(sum * 240 * (1.0 / 510.0) + 0.5);
+  if (high == low) {
+    *s = 0;
+    *h = 160;
+    return 0;
+  }
+  delta = (float)high - (float)low;
+  *s = (unsigned char)(delta / (float)(sum <= 255 ? sum : 510 - sum) * 240.0f + 0.5);
+  if (r == high)
+    hue = (g - b) / delta * 40.0f;
+  else if (g == high)
+    hue = ((b - r) / delta + 2.0f) * 40.0f;
+  else if (b == high)
+    hue = ((r - g) / delta + 4.0f) * 40.0f;
+  if (hue > 240.0f)
+    hue -= 240.0f;
+  *h = (unsigned char)(hue + 0.5);
+  return 1;
+}
+
+unsigned char func_00126960(float a, float b, float h)
+{
+  float v;
+  if (h > 360.0f) h -= 360.0f;
+  else if (h < 0.0f) h += 360.0f;
+  if (h < 60.0f) v = (b - a) * h * 0.016666668f + a;
+  else if (h < 180.0f) v = b;
+  else if (h < 240.0f) v = (b - a) * (240.0f - h) * 0.016666668f + a;
+  else v = a;
+  return (unsigned char)(v * 255.0f + 0.5);
+}
+
+extern float D_001D6014;
+extern float D_001D27B8;
+extern float D_001D27B0;
+extern float D_001D4524;
+extern float D_001D66D8;
+extern double D_001DF0B0;
+unsigned char func_00126960(float, float, float);
+unsigned char __ftol2(float);
+void __cdecl func_00126A40(unsigned char a, unsigned char c, unsigned char b, unsigned char *p4, unsigned char *p5, unsigned char * volatile blue)
+{
+  unsigned char *p6 = blue;
+  unsigned int new_var;
+  unsigned char r;
+  float saturation;
+  float hue;
+  float light;
+  if (a > 0)
+  {
+    int v = a;
+    if (v < 239)
+    {
+      a = (unsigned char) v;
+    }
+    else
+    {
+      a = 239;
+    }
+  }
+  else
+  {
+    a = 0;
+  }
+  new_var = 240;
+  if (c > 0)
+  {
+    int v = c;
+    if (v < 240)
+    {
+      c = (unsigned char) v;
+    }
+    else
+    {
+      c = 240;
+    }
+  }
+  else
+  {
+    c = 0;
+  }
+  if (b > 0)
+  {
+    int v = b;
+    if (v < new_var)
+    {
+      b = (unsigned char) v;
+    }
+    else
+    {
+      b = 240;
+    }
+  }
+  else
+  {
+    b = 0;
+  }
+  hue = ((int) (a * 360)) * (1.0f / 240.0f);
+  saturation = ((int) c) * (1.0f / 240.0f);
+  light = ((int) b) * (1.0f / 240.0f);
+  if (0.0f != saturation)
+  {
+    if (b <= 120)
+    {
+      saturation = (saturation + 1.0f) * light;
+    }
+    else
+    {
+      saturation = (saturation + light) - (light * saturation);
+    }
+    light = (light + light) - saturation;
+    float low = light;
+    *p4 = func_00126960(low, saturation, (float) (hue + 120.0f));
+    *p5 = func_00126960(low, saturation, hue);
+    *p6 = func_00126960(low, saturation, (float) (hue - 120.0f));
+    return;
+  }
+  r = (unsigned char) ((int) ((light * 255.0f) + 0.5));
+  *p6 = r;
+  *p5 = r;
+  *p4 = r;
+}
+
+void func_00126B90(unsigned char *dst,int info,unsigned char *src,int stride)
+{
+ extern float D_00331958,D_001E7D6C,D_00331550[],D_001D27D0;
+ unsigned int bytes=*(unsigned int*)(info+0x28)>>3;
+ if(*(int*)(info+4))src+=(*(unsigned int*)(info+0x14)>>3)**(int*)(info+0x10);
+ int rowStep;
+ if(*(unsigned int*)(info+0x2c)&0x20)rowStep=0;
+ else{
+  rowStep=-2**(int*)(info+0x20)*stride;
+  dst+=(*(int*)(info+0x24)-1)**(int*)(info+0x20)*stride;
+ }
+ if(*(unsigned int*)(info+0x2c)&0x10){
+  dst+=(*(int*)(info+0x20)-1)*stride;stride=-stride;
+ }
+ bool compressed;
+ int type=*(int*)(info+8);
+ compressed=type==9 || type==10 || type==11;
+ unsigned int width=*(unsigned int*)(info+0x20);
+ unsigned int run=width,advance=bytes;
+ for(unsigned int y=0;y<*(unsigned int*)(info+0x24);++y){
+  unsigned int x=0;
+  if(width)do{
+   if(compressed){
+    unsigned char packet=*src;
+    advance=packet&0x80?0:bytes;
+    run=(packet&0x7f)+1;
+    if(x+run>width)return;
+    ++src;
+   }
+   unsigned int count=run;
+   if(count)do{
+    dst[0]=src[0];dst[1]=src[1];dst[2]=src[2];
+    if(bytes!=3)dst[3]=src[3];
+    if((double)D_00331958!=D_001D27B8){
+     unsigned char r=dst[2],g=dst[1],b=dst[0];
+     unsigned char h,s,l;
+     if(func_00126750(r,g,b,&h,&s,&l)){
+      double saturation=(double)(unsigned int)s*D_001D6014+D_00331958;
+      if(saturation>D_001D27B0)saturation=D_001D27B0;
+      else if(saturation<D_001D27B8)saturation=D_001D27B8;
+      s=(unsigned char)(int)(saturation*D_001D27D0);
+      func_00126A40(h,s,l,&r,&g,&b);
+      dst[2]=r;dst[1]=g;dst[0]=b;
+     }
+    }
+    if((double)D_001E7D6C!=D_001D27B0){
+     dst[2]=(unsigned char)(int)((double)D_00331550[dst[2]]*D_001D66D8);
+     dst[1]=(unsigned char)(int)((double)D_00331550[dst[1]]*D_001D66D8);
+     dst[0]=(unsigned char)(int)((double)D_00331550[dst[0]]*D_001D66D8);
+    }
+    src+=advance;dst+=stride;
+   }while(--count);
+   if(!advance)src+=bytes;
+   x+=run;width=*(unsigned int*)(info+0x20);
+  }while(x<width);
+  dst+=rowStep;
+ }
+ *(int*)&D_00331958=0;
+ *(int*)&D_001E7D6C=0x3f800000;
+}
+
+int __cdecl _func_00126E80(int param_1)
+{
+    extern int _D_00331950;
+    int i;
+    int value = 0;
+    for (i = param_1 - 1; i >= 0; --i)
+        value = value * 0x100 + *(unsigned char *)(_D_00331950 + i);
+    _D_00331950 += param_1;
+    return value;
+}
+
+int _func_00126EC0(int param_1)
+{
+  extern int D_00331950;
+  extern char D_0000FF00;
+  int func_00117100(...);
+  int func_00132140(...);
+  int func_00117130(...);
+  int func_00126E80(...);
+  S36_00126EC0 func_00128050(...);
+  int func_00127B70(int, int, S36_00126EC0);
+  int func_00126B90(...);
+  int func_00116A90(...);
+  int func_00116FB0(...);
+  int iVar2;
+  int obj;
+  unsigned int uVar3;
+  unsigned char *src;
+  unsigned char *dst;
+  unsigned int uVar9;
+  int flag;
+  int depth, w, hgt, bpp;
+  int h[12];
+  S36_00126EC0 b4;
+
+  func_00117100();
+  iVar2 = func_00132140(param_1, 0);
+  D_00331950 = iVar2;
+  func_00117130();
+  if (iVar2 == 0) {
+    return 0;
+  }
+  h[0] = func_00126E80(1);
+  h[1] = func_00126E80(1);
+  h[2] = func_00126E80(1);
+  h[3] = func_00126E80(2);
+  uVar3 = h[4] = func_00126E80(2);
+  depth = h[5] = func_00126E80(1);
+  h[6] = func_00126E80(2);
+  h[7] = func_00126E80(2);
+  w = h[8] = func_00126E80(2);
+  hgt = h[9] = func_00126E80(2);
+  bpp = h[10] = func_00126E80(1);
+  h[11] = func_00126E80(1);
+  switch (bpp) {
+  case 8:
+    if (depth != 0x18) {
+      b4 = func_00128050(0xff000000, 0xff0000, &D_0000FF00, 0xff, 0x20);
+    } else {
+      b4 = func_00128050(0, 0xff0000, &D_0000FF00, 0xff, 0x20);
+    }
+    break;
+  case 0x18:
+    flag = 4;
+    b4 = func_00128050(0, 0xff0000, &D_0000FF00, 0xff, 0);
+    break;
+  case 0x20:
+    flag = 4;
+    b4 = func_00128050(0xff000000, 0xff0000, &D_0000FF00, 0xff, 0);
+    break;
+  }
+  obj = func_00127B70(w, hgt, b4);
+  if (bpp != 0x18 && bpp != 0x20) {
+    src = (unsigned char *)(h[0] + 0x12 + iVar2);
+    *(unsigned int *)(obj + 0x34) = uVar3;
+    if (depth == 0x20) {
+      *(int *)(obj + 0x38) = func_00116A90(0x400, 1, 1);
+      for (uVar9 = 0; uVar9 < uVar3; uVar9++) {
+        *(unsigned char *)(*(int *)(obj + 0x38) + uVar9 * 4) = src[0];
+        *(unsigned char *)(*(int *)(obj + 0x38) + 1 + uVar9 * 4) = src[1];
+        *(unsigned char *)(*(int *)(obj + 0x38) + 2 + uVar9 * 4) = src[2];
+        *(unsigned char *)(*(int *)(obj + 0x38) + 3 + uVar9 * 4) = src[3];
+        src += 4;
+      }
+    } else {
+      *(int *)(obj + 0x38) = func_00116A90(0x400, 1, 1);
+      for (uVar9 = 0; uVar9 < uVar3; uVar9++) {
+        *(unsigned char *)(*(int *)(obj + 0x38) + uVar9 * 4) = src[0];
+        *(unsigned char *)(*(int *)(obj + 0x38) + 1 + uVar9 * 4) = src[1];
+        *(unsigned char *)(*(int *)(obj + 0x38) + 2 + uVar9 * 4) = src[2];
+        src += 3;
+      }
+    }
+    dst = (unsigned char *)func_00116A90(hgt * w, 1, 1);
+    *(unsigned char **)(obj + 0x30) = dst;
+    memcpy(dst, src, hgt * w);
+  } else {
+    func_00126B90(*(int *)(obj + 0x30), h[0] + 0x12 + iVar2, h, flag);
+  }
+  func_00116FB0(iVar2);
+  return obj;
+}
+
+void func_00127170(void) {
+    int func_00126EC0(...);
+    func_00126EC0();
+}
+
+void func_00127180(int a0, int a1) {
+    int func_00127C30(...);
+    func_00127C30(a1);
+}
+
+void func_00127190(void)
+{
+  extern undefined4 D_00331954;
+  int func_0011B5C0(...);
+  extern undefined D_001DF6E4;
+  if (D_00331954 == 0) {
+    func_0011B5C0(((undefined *)&D_001DF6E4),&func_00127170,&func_00127180);
+  }
+  D_00331954 = D_00331954 + 1;
+  return;
+}
+
+void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+void func_001271C0(void) {
+ extern int D_00331960;
+ extern char D_00331964,D_003319A0;
+ int func_0013B320(...);
+ memset(&D_00331964,0,0x38);
+ memset(&D_003319A0,0,0x130);
+ D_00331960=func_0013B320(0x447a0000);
+}
+void func_001271F0(int param_1, undefined4 param_2)
+{
+  *(undefined4 *)(param_1 + 0x140) = param_2;
+  return;
+}
+
+extern "C" char* __cdecl strcpy(char*, const char*);
+extern "C" unsigned int __cdecl strlen(const char*);
+extern "C" char* __cdecl strcat(char*, const char*);
+#pragma intrinsic(strcpy, strlen, strcat)
+char* func_00127200(char* name)
+{
+    char func_00131A10(char*);
+    int func_00126120(char*);
+    int func_0012DE60(int);
+    void func_00126300(int);
+    int func_00131C80(char*, int);
+    int func_0012D240(int);
+    void func_00131D10(int);
+    int func_00116A90(int, int, int);
+    extern int D_001DF6E8;
+    char buf[256];
+    char c;
+    char* p;
+    int h;
+    char* r;
+
+    strcpy(buf, name);
+    buf[strlen(buf) - 2] = 0;
+    strcat(buf, "bxm");
+    if (func_00131A10(buf)) {
+        h = func_00126120(buf);
+        r = (char*)func_0012DE60(h);
+        func_00126300(h);
+    } else {
+        h = func_00131C80(name, 0);
+        if (h == 0)
+            return 0;
+        r = (char*)func_0012D240(h);
+        func_00131D10(h);
+    }
+    if (r == 0)
+        return 0;
+    *(int*)(r + 8) = func_00116A90(*(short*)(r + 0x18) * 200, 1, 1);
+    *(int*)(r + 0x264) = -1;
+    *(short*)(r + 0x160) = -1;
+    *(short*)(r + 0x162) = -1;
+    *(int*)(r + 0x15c) = 0x3f800000;
+    *(int*)(r + 0x268) = 0;
+    *(short*)(r + 0x1a) = 0;
+    return r;
+}
