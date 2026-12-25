@@ -132,7 +132,7 @@ void _func_0013BB90(unsigned int count, char **objs)
    i++; j++;
   } while (i < 4);
   }
- __imp__RtlLeaveCriticalSection(&_D_003326AC);
+ RtlLeaveCriticalSection(&_D_003326AC);
 }
 
 void _func_0013BF80(void) { extern unsigned char _D_00334F50; extern int _D_003326AC,_D_003324C8,_D_003324AC,_D_00159EE8,_D_00159F44; extern void (__stdcall * __imp__RtlEnterCriticalSection)(void*); extern void (__stdcall * __imp__RtlLeaveCriticalSection)(void*); extern void __stdcall _func_00149F20(int,int); int index; unsigned int offset; if(!_D_00334F50)return; __imp__RtlEnterCriticalSection(&_D_003326AC); for(index=0,offset=0;offset<0x200;index++,offset+=0x80){int *p=(int*)((char*)&_D_003324C8+offset);if(*p!=index){_func_00149F20(index,index);*p=index;} if(*(int*)((char*)&_D_003324AC+offset)){_D_00159EE8|=0x400;*(int*)((char*)&_D_00159F44+offset)=0;*(int*)((char*)&_D_003324AC+offset)=0;}} __imp__RtlLeaveCriticalSection(&_D_003326AC);_D_00334F50=0;}
