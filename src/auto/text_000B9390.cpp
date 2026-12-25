@@ -290,7 +290,7 @@ int func_000BA0F0(void)
     do {
         unsigned short pair = *(unsigned short *)used;
         best = -1;
-        v = -1.0f;
+        v = D_001D2D4C;
         if (!(char)pair && D_00314338[0] > D_001D2D4C) { best = 0; v = D_00314338[0]; }
         if (!(char)(pair >> 8) && D_0031433C > v) { best = 1; v = D_0031433C; }
         pair = *(unsigned short *)(used + 2);
