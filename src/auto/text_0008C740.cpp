@@ -14,6 +14,12 @@ extern "C" void _ReadWriteBarrier(void);
 
 #pragma auto_inline(off)
 
+static __forceinline void *listStart(void **cur, void *first)
+{
+  *cur = first;
+  return first;
+}
+
 bool func_0008C740(unsigned char *param_1)
 {
   int func_00137870(float, float, float, float);
@@ -28,13 +34,13 @@ bool func_0008C740(unsigned char *param_1)
   group->time -= 0.02f;
   for (i = 0; i < group->count; i++) {
     Emitter *e = &group->emitters[i];
-    int half = e->count / 2;
-    Particle *p = e->head;
-    Particle *head = p;
     int n = 0;
     prev = 0;
+    Particle *p = e->head;
+    Particle *head = p;
+    int half = e->count / 2;
     e->cur = p;
-    while (p) {
+    if (p) do {
       float scale;
       float life = p->life - p->decay;
       p->life = life;
@@ -63,14 +69,14 @@ bool func_0008C740(unsigned char *param_1)
       }
       p->color = func_00137870(e->r * scale * (1.0f / 255.0f), e->g * scale * (1.0f / 255.0f), e->b * scale * (1.0f / 255.0f), scale);
       if (p == p->next) p->next = 0;
-      if (n == half) e->mid = p;
+      if (half == n) e->mid = p;
       p = p->next;
       n++;
       if (p == head) {
         head->next = 0;
         break;
       }
-    }
+    } while (p);
     if (prev) e->cur = prev;
   }
   if (group->f23 || !group->f21 || prev) return true;
