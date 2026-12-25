@@ -465,7 +465,8 @@ void _func_0011BC10(int p, char arg)
 void func_0011BCA0(int param_1, char param_2)
 {
   extern int D_003278A8, D_003268D8, D_00326900[];
-  extern volatile int D_003278B0, D_003268E8, D_003278A4;
+  extern volatile int D_003278B0, D_003268E8;
+  static int D_003278A4;
   int func_0013AF50(...), func_0013AF70(...), func_0011B690(...), func_0013B050(...), func_0013B280(...);
   int func_001319B0(...), func_00131990(...), func_0011B760(...), func_0011C3E0(...);
   int v;
@@ -481,13 +482,19 @@ void func_0011BCA0(int param_1, char param_2)
     *(short *)(param_1 + 0x2c) = *(short *)(param_1 + 0x2c) - 1;
     v = func_0011B690(*(int *)(param_1 + 0x1c));
     if (func_0013B050() != D_003268D8 && param_2 != 0) {
-      int t;
-      D_003278B0 = D_003278B0 + 1;
-      t = D_003278A4;
-      *(unsigned char *)(param_1 + 0x18) = 1;
-      D_00326900[D_003268E8] = param_1;
-      D_003268E8 = D_003268E8 + 1;
-      func_0013B280(t, 1);
+      struct Q {
+        static __forceinline void push(int sem, int p) {
+          extern int D_00326900[];
+          extern volatile int D_003268E8;
+          int func_0013B280(...);
+          *(unsigned char *)(p + 0x18) = 1;
+          D_00326900[D_003268E8] = p;
+          D_003268E8++;
+          func_0013B280(sem, 1);
+        }
+      };
+      D_003278B0++;
+      Q::push(D_003278A4, param_1);
       break;
     }
     func_0013AF70(D_003278A8);
