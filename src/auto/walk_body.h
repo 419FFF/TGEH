@@ -348,6 +348,7 @@
             grounded = 1;
         } else {
             WalkMatrix left, right;
+            BOX2
             int leftNode = func_00115100(object->model, D_001D3D90);
             int rightNode = func_00115100(object->model, D_001D3D84);
             func_00115170(object->model, leftNode, &left);
