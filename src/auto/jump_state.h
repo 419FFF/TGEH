@@ -280,6 +280,8 @@
     memset(&query, 0, sizeof(query));
 #if K & 2
     *(float *)&self->rope = 0;
+#elif K & 0x10000000
+    *(volatile int *)&self->rope = 0;
 #elif !(K & 32)
     self->rope = 0;
 #endif
