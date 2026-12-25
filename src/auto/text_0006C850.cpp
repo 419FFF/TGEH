@@ -297,7 +297,19 @@ void func_0006C850(uint *param_1, int *param_2)
     {
       param_1[0x10] -= 0x100;
     }
-    BeginQuery();
+    D_0032F720 = 1;
+    *(float *) &D_0032F724 = 0;
+    D_0032F728 = 0;
+    *(float *) &D_0032F72C = 0;
+    D_0032F730 = 0;
+    D_0032F710 = D_00313B1C;
+    D_0032F718 = 1000;
+    D_0032F71C = 0x40;
+    *(float *) &D_0032F714 = 0;
+    D_0032F73C = 0;
+    D_0032F738 = 0;
+    D_0032F734 = 0;
+    D_0032F740 = 0;
     {
       V3 up;
       memset(&up, 0, sizeof(up));
