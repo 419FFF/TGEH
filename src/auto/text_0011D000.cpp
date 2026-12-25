@@ -33,16 +33,18 @@ void func_0011D000(char *name, int arg)
   extern char **D_003281D8;
   char *func_00116A90(int, int, int);
   char **func_00116E50(char **, int, int, int);
+  struct H {
+    static __forceinline void copy(char *dst, const char *src) { char c; do { c = *src++; *dst++ = c; } while (c != 0); }
+    static __forceinline int hash(const char *s) { int sum = 0; while (*s) sum += *s++; return sum; }
+  };
   unsigned int i;
   unsigned int slot;
   char **tbl;
-  char *p;
-  char *d;
-  char c;
   for (;;) {
+    char **t = D_003281D8;
     slot = (unsigned int)-1;
     for (i = 0; i < D_003281E0; i++) {
-      if (D_003281D8[i] == 0) {
+      if (t[i] == 0) {
         slot = i;
         break;
       }
@@ -50,31 +52,13 @@ void func_0011D000(char *name, int arg)
     if (slot != (unsigned int)-1)
       break;
     D_003281D8 = func_00116E50(D_003281D8, D_003281E0 * 4 + 0x28, 1, 1);
-    D_003281E0 += 10;
+    D_003281E0 = D_003281E0 + 10;
   }
-  p = func_00116A90(0x14c, 1, 1);
+  char *p = func_00116A90(0x14c, 1, 1);
   tbl = D_003281D8;
   tbl[slot] = p;
-  d = p;
-  do {
-    c = *name;
-    name++;
-    *d = c;
-    d++;
-  } while (c != 0);
-  {
-    int sum = 0;
-    char *q;
-    d = tbl[slot];
-    c = *d;
-    while (c != 0) {
-      sum += c;
-      q = d + 1;
-      d++;
-      c = *q;
-    }
-    *(int *)(tbl[slot] + 0x20) = sum;
-  }
+  H::copy(p, name);
+  *(int *)(tbl[slot] + 0x20) = H::hash(*(char *volatile *)&tbl[slot]);
   *(int *)(tbl[slot] + 0x24) = arg;
   *(int *)(tbl[slot] + 0x138) = 0;
   *(int *)(tbl[slot] + 0x13c) = 0;
