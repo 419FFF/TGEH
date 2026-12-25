@@ -70,40 +70,40 @@ bool _func_00127460(int p){unsigned int i;int *q;if(!p)return false;for(i=0;i<*(
 
 void func_00127500(int param_1, unsigned int param_2)
 {
-  extern float D_001D27FC;
-  int func_0013AB30(...);
-  int func_0013ADF0(...);
-  int func_0013AC00(...);
-  float fVar1;
-  unsigned int uVar2;
-  float *pfVar3;
-  unsigned int uVar4;
-
-  if (*(int *)(param_2 + 0xbc) != 0) {
-    uVar2 = 0;
-    pfVar3 = (float *)(param_1 + 0x1e4);
-    uVar4 = param_2;
-    fVar1 = D_001D27FC;
-    do {
-      if (((int*)pfVar3)[-0x20] == 0) {
-        *(int *)(param_1 + 0x164 + uVar2 * 4) = *(int *)(param_2 + 0xbc);
-        *(int *)(param_1 + 0x1e4 + uVar2 * 4) = *(int *)(param_2 + 0xc0);
-        if (uVar2 < 0x20) goto done;
+  struct Voices { char unk0[0x164]; int sound[32]; float volume[32]; };
+  struct Source { char unk0[0xbc]; int sound; float volume; };
+  void func_0013AB30(int);
+  void func_0013ADF0(int);
+  void func_0013AC00(int, float);
+  Voices *v = (Voices *) param_1;
+  Source *s = (Source *) param_2;
+  if (s->sound)
+  {
+    float quietest = 100.0f;
+    int victim;
+    unsigned int i;
+    for (i = 0; i < 32; i++)
+    {
+      if (!v->sound[i])
+      {
+        v->sound[i] = s->sound;
+        v->volume[i] = s->volume;
         break;
       }
-      if (*pfVar3 < fVar1) {
-        fVar1 = *pfVar3;
-        uVar4 = uVar2;
+      if (v->volume[i] < quietest)
+      {
+        quietest = v->volume[i];
+        victim = i;
       }
-      uVar2 = uVar2 + 1;
-      pfVar3 = pfVar3 + 1;
-    } while (uVar2 < 0x20);
-    func_0013AB30(*(int *)(param_1 + 0x164 + uVar4 * 4));
-    func_0013ADF0(*(int *)(param_1 + 0x164 + uVar4 * 4));
-    *(int *)(param_1 + 0x164 + uVar4 * 4) = *(int *)(param_2 + 0xbc);
-    *(int *)(param_1 + 0x1e4 + uVar4 * 4) = *(int *)(param_2 + 0xc0);
-done:
-    func_0013AC00(*(int *)(param_2 + 0xbc), *(int *)(param_2 + 0xc0));
-    *(int *)(param_2 + 0xbc) = 0;
+    }
+    if (i >= 32)
+    {
+      func_0013AB30(v->sound[victim]);
+      func_0013ADF0(v->sound[victim]);
+      v->sound[victim] = s->sound;
+      v->volume[victim] = s->volume;
+    }
+    func_0013AC00(s->sound, s->volume);
+    s->sound = 0;
   }
 }
