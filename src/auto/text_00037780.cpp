@@ -156,8 +156,10 @@ void func_00037780(SpinObject *hero, SpinState *state)
     void func_00082F00(SpinObject *);
     extern float D_002EE848, D_002EE84C, D_002EE850;
     extern char D_002EDDE8[], D_001D3F60[], D_001D4380[], D_001D43D4[], D_001D43B4[], D_001D29E4[], D_001D43AC[];
-    extern int D_002EE754, D_00307DD8, D_00313B54, D_00313B34, D_00313AD0, D_00313AF8, D_00313A88;
-    extern SpinObject *D_003080FC, *D_00307D00, *D_00307CFC;
+    extern int D_002EE754, D_00313B54, D_00313B34, D_00313AD0, D_00313AF8, D_00313A88;
+    extern volatile int D_00307DD8;
+    extern SpinObject *volatile D_003080FC;
+    extern SpinObject *D_00307D00, *D_00307CFC;
     extern SpinSurface D_003080B8;
     extern SpinPad *D_00307D08;
     extern float D_001E461C, D_002EE7CC;
