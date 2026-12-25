@@ -98,7 +98,6 @@
         break;
     }
     case 0xc: {
-        float *pos = s->pos;
         s->vel[1] -= 6.0f;
         v14 = s->pos4;
         v1[1] -= *(float *)(s->node + 0x14);
