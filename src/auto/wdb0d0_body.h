@@ -64,7 +64,23 @@
 #elif V == 8
             ((V3 *)v3)->set(((V3 *)&D_0031E518)->x, lim + 1.0f, ((V3 *)&D_0031E518)->z);
 #endif
-#if V == 9
+#if V == 12
+            v3[2] = HOME_Z;
+            v3[1] = lim + 1.0f;
+            v3[0] = HOME_X;
+            s->pos[1] = v3[1];
+            s->pos[2] = v3[2];
+            s->pos[0] = v3[0];
+#elif V == 13
+            POS.set(v3[0] = HOME_X, v3[1] = lim + 1.0f, v3[2] = HOME_Z);
+#elif V == 14
+            v3[2] = HOME_Z;
+            v3[1] = lim + 1.0f;
+            v3[0] = HOME_X;
+            s->pos[2] = v3[2];
+            s->pos[1] = v3[1];
+            s->pos[0] = v3[0];
+#elif V == 9
             v3[2] = HOME_Z;
             s->pos[0] = v3[0] = HOME_X;
             s->pos[1] = v3[1] = lim + 1.0f;
