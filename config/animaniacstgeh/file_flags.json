@@ -72,6 +72,9 @@
   "src/auto/text_00022020.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_00022650.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_00023CF0.cpp": [
     "/Oy-",
     "-/arch:SSE"
