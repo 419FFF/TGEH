@@ -130,7 +130,7 @@ bool func_0006AC50(Motion6AC50 *p)
                     }
                     __declspec(align(16)) float relative[16], corners[8][3];
                     func_0012F4C0(relative, p->matrix, model);
-                    func_00068D10(p->extent, corners[0]);
+                    box_corners(p->extent, corners[0]);
                     func_0012F890(contact, model);
                     func_0012F890(contact + 4, model);
                     func_0012F890(contact + 8, model);
