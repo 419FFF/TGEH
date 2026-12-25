@@ -48,6 +48,7 @@ struct CupGame {
   int level;
 };
 #define NODE(p) (*(int *)((p) + 0x2c))
+#define g D_00316940
 
 void func_000C9AE0(void)
 {
