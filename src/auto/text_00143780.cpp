@@ -126,7 +126,7 @@ int _func_0014394F(unsigned int size)
 {
   extern int _D_0037C090;
   extern int _func_00143691(int);
-  extern void _func_0014399F(void);
+  extern void _func_001435DF(int);
   extern int __stdcall _func_0010C459(void);
   extern int __stdcall _func_0010D0FD(int, int, unsigned int);
   volatile int result;
@@ -137,7 +137,7 @@ int _func_0014394F(unsigned int size)
     __try {
       found = 0;
     } __finally {
-      _func_0014399F();
+      _func_001435DF(4);
     }
     if (found) return result;
   }
@@ -145,10 +145,6 @@ int _func_0014394F(unsigned int size)
   return result;
 }
 #pragma optimize("", on)
-void func_0014399F(void) {
-    int func_001435DF(...);
-    func_001435DF(4);
-}
 
 int _func_001439A8(unsigned int n){extern int _D_0037C090;extern int __stdcall _func_0010C459(void);extern int __stdcall _func_0010DA9F(int,int,int);if(!n)n=1;if(_D_0037C090!=1)n=(n+15)&0xfffffff0;return _func_0010DA9F(_func_0010C459(),0,n);}
 
