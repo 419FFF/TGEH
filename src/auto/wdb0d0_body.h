@@ -236,7 +236,7 @@
     }
 
     if (s->b4 == 1) {
-        iv = func_001313C0((*(float *)(g + 0xbfc) - s->ac) * D_001D2B60);
+        iv = func_001313C0((*(float *)(g + 0xbfc) - s->ac) * 25.0f);
         k = 1;
         while (k < iv)
             k += k;
