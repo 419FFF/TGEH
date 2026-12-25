@@ -346,11 +346,12 @@ void func_0006C850(uint *param_1, int *param_2)
       float bestY;
       unsigned long bestTri;
       u32 bestSet;
-      int end;
-      for (int s = 0; s != count; s++, first = end)
+      int end = 0;
+      for (int s = 0; s != count; s++)
       {
-        end = first + sizes[s];
-        for (int j = first; j != end; j++)
+        int j = end;
+        end += sizes[s];
+        for (; j != end; j++)
         {
           V3 *v = (V3 *) (tris + (j * 0x40));
           V3 e1;
