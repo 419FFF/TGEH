@@ -77,10 +77,11 @@ static __forceinline int *Unlink_0010F7F0(int obj,int *node)
 }
 void func_0010F7F0(int obj,int *node)
 {
- int *other=Unlink_0010F7F0(obj,node);
- int *p=other;
- if(node<p) p=node;
- func_00116FB0((int)p);
+ Unlink_0010F7F0(obj, node);
+ if (node < (int *)node[2])
+  func_00116FB0(node);
+ else
+  func_00116FB0(node[2]);
 }
 
 bool func_0010F8A0(void)
