@@ -26,6 +26,10 @@
 #endif
 #if K & 1
 #define VECS
+#elif K & 0x1000000
+#define VECS JumpVec start;
+#elif K & 0x2000000
+#define VECS JumpVec end;
 #else
 #define VECS JumpVec start, end;
 #endif
