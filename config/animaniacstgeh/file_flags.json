@@ -884,7 +884,9 @@
     "/O1"
   ],
   "src/auto/text_0010B1BB.cpp": [
-    "/Oy-"
+    "/O1",
+    "/Oy-",
+    "/Ob1"
   ],
   "src/auto/text_0010B32A.cpp": [
     "/O1"
