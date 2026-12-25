@@ -1,6 +1,7 @@
 /* 1 function from 0x0002AE60 to 0x0002BFD8, found by Ghidra. */
 #include "common.h"
 #include <math.h>
+#define fmod(x, y) fmod((double)(x), (double)(y))
 #include <string.h>
 
 struct SwingVec { float x, y, z; };
@@ -198,62 +199,6 @@ extern int D_00313B54, g_player, D_003080FC, D_003251B8, D_00325200, D_00325150;
 extern char D_001D2E68;
 void func_0002AE60(SwingObject *object)
 {
-    extern float D_001E461C, D_00307DB4, D_002ED3F8, D_002ED3FC, D_002ED400, D_002ED404;
-    extern int D_00313B54, D_003251B8, D_00325200, D_00325150;
-#define PLAYER (*(SwingObject **)&g_player)
-#define HIT (*(SwingObject **)&D_003080FC)
-    int func_000F8F40(SwingNode *);
-    void vec3_scale(SwingVec *, SwingVec *, float);
-    void func_00048640(SwingPath **, float *, SwingVec *, SwingVec *, int, int);
-    void vec3_add_to(SwingVec *, SwingVec *);
-    float vec3_length(SwingVec *);
-    void func_000473B0(float *);
-    float func_00131760(void);
-    float func_00131210(float);
-    float func_00047510(float, float);
-    void func_001100A0(SwingNode *, SwingMtx **);
-    void func_0012F810(SwingVec *, SwingVec *, SwingMtx *);
-    void sound_play(int, int);
-    void func_00110480(int, SwingNode *, int);
-    void func_00110060(SwingNode *, SwingMtx *);
-    void func_001105E0(SwingNode *, SwingMtx *, int);
-    void func_00110000(SwingNode *);
-    void func_00110330(SwingNode *, int);
-    bool func_00103130(int);
-    float func_00131250(float);
-    int anim_is_playing(char *);
-    float func_000A2310(char *);
-    void func_00029CB0(SwingObject *);
-    void func_00088A50(int, float, int);
-    void func_0009D3E0(SwingObject *);
-    float *object_get_property(SwingObject *, char *, int);
-    void func_000ECB20(int, float, float);
-    void func_0012F120(SwingMtx *);
-    void func_0012F0F0(SwingMtx *);
-    void func_0012FCF0(SwingMtx *, float);
-    void func_0012FE20(SwingMtx *, float, float, float);
-    void func_0012F160(SwingMtx *, SwingMtx *, SwingMtx *);
-    void func_00130590(SwingMtx *);
-    float func_0012EA60(SwingVec *);
-    void func_0012EE00(SwingVec *, SwingVec *, SwingVec *);
-    void vec3_rotate(SwingVec *, SwingMtx *);
-    void func_00068DA0(SwingMtx *, SwingVec4 *, SwingVec *);
-    void func_0012F250(SwingMtx *, SwingMtx *, SwingMtx *);
-    float func_00131220(float);
-    float func_00131230(float);
-    bool func_00011D20(SwingObject *);
-    bool func_00012360(SwingObject *, SwingVec *, int, SwingMtx *, int);
-    bool func_00012120(SwingObject *, SwingVec *, SwingVec *, SwingMtx *, int);
-    void func_0012F7A0(SwingVec *, SwingMtx *);
-    void func_0003F820(SwingObject *, SwingPlayer *);
-    void func_00011CB0(SwingMtx *, SwingMtx *);
-    int func_00069540(SwingVec *, int, SwingHits *, int);
-    bool func_0011AF80(SwingNode *, SwingMtx *, int, SwingMtx *);
-    bool func_0011AFD0(SwingNode *, SwingMtx *, SwingVec *, SwingMtx *);
-    void func_00130DD0(SwingVec *, SwingVec *, SwingVec *, float);
-    void func_0012E650(SwingVec *, SwingVec *);
-    void func_00107C40(int, SwingObject *, SwingObject *);
-
     Swing *self = (Swing *)object->data;
     SwingVec move, dir;
     SwingVec4 axis, turn, side;
@@ -341,7 +286,7 @@ void func_0002AE60(SwingObject *object)
                 break;
             self->sinkState = 4;
             self->sinkTime = 0;
-            dir.y += self->sink + self->sinkDepth;
+            dir.y += self->sinkDepth + self->sink;
             self->sink = -self->sinkDepth;
             if (self->otherNode) {
                 if (!self->otherNode->unk2C)
@@ -396,7 +341,7 @@ void func_0002AE60(SwingObject *object)
     if (self->bobbing == 1) {
         self->bobTime += D_001E461C;
         float phase = self->bobTime / self->bobPeriod;
-        self->bob = func_00131250((float)fmod(phase, 1.0) * 6.2831855f) * self->bobSize;
+        self->bob = func_00131250((float)fmod((double)phase, 1.0) * 6.2831855f) * self->bobSize;
     }
     switch (self->dying) {
     case 3:
@@ -621,6 +566,4 @@ void func_0002AE60(SwingObject *object)
             func_00107C40(D_00325150, PLAYER, object);
         }
     }
-#undef PLAYER
-#undef HIT
 }
