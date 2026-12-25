@@ -151,9 +151,12 @@
   }
   if (flags & 3) desc.flags |= 9;
   if (flags & 4) desc.flags |= 0x40;
-#if !(V & 32)
-  char* obj;
-#endif
+  #ifdef MADE
+  #define obj made
+    MADE made;
+  #elif !(V & 32)
+    char* obj;
+  #endif
 #if V & 16
 #define FAIL return (unsigned int)obj
 #else
