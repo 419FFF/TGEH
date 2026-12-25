@@ -30,7 +30,6 @@ struct BossState {
 #define NODE(p) ILD(p, 0x2c)
 
 static __forceinline int object_node(int object) { return NODE(object); }
-#pragma optimize("w", on)
 static __forceinline float *vec4_set(float *v, float x, float y, float z, float w)
 {
   v[0] = x;
