@@ -2,12 +2,23 @@
 #include "common.h"
 #include "ghidra.h"
 
+static __forceinline unsigned int CountAnims(const int *anims)
+{
+  if (anims[1] != 0) {
+    if (anims[2] != 0)
+      return 3;
+    return 2;
+  }
+  return 1;
+}
+
 char func_0004F9B0(int param_1, int param_2, unsigned char param_3)
 {
   int func_00131310(...);
-  int anim_play(...);
+  int func_000A22B0(...);
   char alt = 0;
-  unsigned int n, r;
+  unsigned int n = 0;
+  unsigned int r;
   int *v;
   if (param_3 & 0x10) {
     alt = 1;
@@ -18,18 +29,18 @@ char func_0004F9B0(int param_1, int param_2, unsigned char param_3)
         if (*(int *)(param_2 + 0x40) != 0)
           n = 3;
       }
-      goto have;
     }
   }
-  if (*(int *)(param_2 + 8) == 0)
-    return 0;
-  n = 1;
-  if (*(int *)(param_2 + 0xc) != 0) {
-    n = 2;
-    if (*(int *)(param_2 + 0x10) != 0)
-      n = 3;
+  if (n == 0) {
+    if (*(int *)(param_2 + 8) == 0)
+      return 0;
+    n = 1;
+    if (*(int *)(param_2 + 0xc) != 0) {
+      n = 2;
+      if (*(int *)(param_2 + 0x10) != 0)
+        n = 3;
+    }
   }
-have:
   v = 0;
   r = (unsigned int)func_00131310() % n;
   if (alt) {
@@ -42,7 +53,7 @@ have:
     else if (r == 1) v = *(int **)(param_2 + 0xc);
     else if (r == 2) v = *(int **)(param_2 + 0x10);
   }
-  anim_play(param_1 + 100, 1, v[0], v[1], v[2], 0x3e4ccccd);
+  func_000A22B0(param_1 + 100, 1, v[0], v[1], v[2], 0x3e4ccccd);
   return 1;
 }
 
