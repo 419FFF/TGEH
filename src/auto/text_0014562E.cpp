@@ -1,6 +1,8 @@
 /* 35 functions from 0x0014562E to 0x001464F0, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#define IS_DIGIT(c) (_D_002E8EE0 > 1 ? _func_0014167E((unsigned char)(c), 4) : (_D_002E8ED8[(unsigned char)(c) * 2] & 4))
+#define IS_NZDIGIT(c) ((c) >= '1' && (c) <= '9')
 struct CPinfo92 { unsigned int cp; unsigned int w[6]; unsigned char range[32]; };
 struct F92 { char *_ptr; int _cnt; char *_base; int _flag; int _file; int _charbuf; int _bufsiz; };
 struct IO92 { int h; unsigned char osfile; char pad[35]; };
@@ -67,69 +69,351 @@ void func_00145812(void) {
     func_0014573D(1);
 }
 
-int _func_0014581B(undefined2 *param_1, int param_2, byte *param_3, uint param_4, int param_5, int param_6, int param_7)
+extern int _D_002E8EE0;
+extern unsigned char *_D_002E8ED8;
+extern char _D_002E8EE4;
+int _func_0014167E(int, int);
+void _func_00146422(char *, unsigned int, uint *);
+void _func_00146CAD(void *, int, int);
+#pragma optimize("s", on)
+unsigned int _func_0014581B(void *result, const char **endptr, const char *str, int mult12, int scale, int decpt, int implicit_E)
 {
-  extern unsigned char _D_002E8EE4;
-  
-  byte bVar3;
-  
-  while (true) {
-    bVar3 = *param_3;
-    param_3 = param_3 + 1;
-    if ((bVar3 != 0x20) && (bVar3 != 9)) {
-      if (bVar3 != 10) {
-        if (bVar3 != 13) {
-          if (bVar3 == 8) {
-            continue;
-          }
-          else if (bVar3 == 22) {
-            continue;
-          }
-          else if (bVar3 == 48) {
-            return 0x64;
-          }
+#define IS_DIGIT(c) (_D_002E8EE0 > 1 ? _func_0014167E((unsigned char)(c), 4) : (_D_002E8ED8[(unsigned char)(c) * 2] & 4))
+#define IS_NZDIGIT(c) ((c) >= '1' && (c) <= '9')
+  char buf[28];
+  char *manp = buf;
+  unsigned char tmp[12];
+  unsigned int sign = 0;
+  int expsign = 1;
+  unsigned int manlen = 0;
+  int found_digit = 0;
+  int found_decpoint = 0;
+  int found_exponent = 0;
+  int overflow = 0;
+  int underflow = 0;
+  int e = 0;
+  int exp_adj = 0;
+  unsigned int result_flags = 0;
+  const char *p;
+  const char *savedp;
+  char c;
+  int state = 0;
+  unsigned short manlo;
+  unsigned int manmid, manhi;
+  unsigned short expn;
+
+  for (p = savedp = str; *p == ' ' || *p == '\t' || *p == '\n' || *p == '\r'; p++)
+    ;
+  while (state != 10) {
+    c = *p++;
+    switch (state) {
+    case 0:
+      if (IS_NZDIGIT(c)) {
+        state = 3;
+        p--;
+      } else if (c == _D_002E8EE4) {
+        state = 5;
+      } else {
+        switch (c) {
+        case '0':
+          state = 1;
+          break;
+        case '+':
+          state = 2;
+          sign = 0;
+          break;
+        case '-':
+          state = 2;
+          sign = 0x8000;
+          break;
+        default:
+          state = 10;
+          p--;
           break;
         }
       }
-    }
-  }
-  
-  bVar3 = *param_3;
-  param_3 = param_3 + 1;
-  if (bVar3 == _D_002E8EE4) {
-    return 0x64;
-  }
-  
-  while (true) {
-    bVar3 = *param_3;
-    param_3 = param_3 + 1;
-    if (bVar3 == _D_002E8EE4) {
+      break;
+    case 1:
+      found_digit = 1;
+      if (IS_NZDIGIT(c)) {
+        state = 3;
+        p--;
+      } else if (c == _D_002E8EE4) {
+        state = 4;
+      } else {
+        switch (c) {
+        case '0':
+          state = 1;
+          break;
+        case 'E':
+        case 'D':
+        case 'e':
+        case 'd':
+          state = 6;
+          break;
+        case '+':
+        case '-':
+          state = 11;
+          p--;
+          break;
+        default:
+          state = 10;
+          p--;
+          break;
+        }
+      }
+      break;
+    case 2:
+      if (IS_NZDIGIT(c)) {
+        state = 3;
+        p--;
+      } else if (c == _D_002E8EE4) {
+        state = 5;
+      } else {
+        switch (c) {
+        case '0':
+          state = 1;
+          break;
+        default:
+          state = 10;
+          p = savedp;
+          break;
+        }
+      }
+      break;
+    case 3:
+      found_digit = 1;
+      for (; IS_DIGIT(c); c = *p++) {
+        if (manlen < 25) {
+          manlen++;
+          *manp++ = c - '0';
+        } else {
+          exp_adj++;
+        }
+      }
+      if (c == _D_002E8EE4) {
+        state = 4;
+      } else {
+        switch (c) {
+        case 'E':
+        case 'D':
+        case 'e':
+        case 'd':
+          state = 6;
+          break;
+        case '+':
+        case '-':
+          state = 11;
+          p--;
+          break;
+        default:
+          state = 10;
+          p--;
+          break;
+        }
+      }
+      break;
+    case 4:
+      found_digit = 1;
+      found_decpoint = 1;
+      if (manlen == 0) {
+        for (; c == '0'; c = *p++)
+          exp_adj--;
+      }
+      for (; IS_DIGIT(c); c = *p++) {
+        if (manlen < 25) {
+          manlen++;
+          *manp++ = c - '0';
+          exp_adj--;
+        }
+      }
+      switch (c) {
+      case 'E':
+      case 'D':
+      case 'e':
+      case 'd':
+        state = 6;
+        break;
+      case '+':
+      case '-':
+        state = 11;
+        p--;
+        break;
+      default:
+        state = 10;
+        p--;
+        break;
+      }
+      break;
+    case 5:
+      found_decpoint = 1;
+      if (IS_DIGIT(c)) {
+        state = 4;
+        p--;
+      } else {
+        state = 10;
+        p = savedp;
+      }
+      break;
+    case 6:
+      savedp = p - 2;
+      if (IS_NZDIGIT(c)) {
+        state = 9;
+        p--;
+      } else {
+        switch (c) {
+        case '0':
+          state = 8;
+          break;
+        case '-':
+          state = 7;
+          expsign = -1;
+          break;
+        case '+':
+          state = 7;
+          break;
+        default:
+          state = 10;
+          p = savedp;
+          break;
+        }
+      }
+      break;
+    case 8:
+      found_exponent = 1;
+      while (c == '0')
+        c = *p++;
+      if (IS_NZDIGIT(c)) {
+        state = 9;
+        p--;
+      } else {
+        state = 10;
+        p--;
+      }
+      break;
+    case 7:
+      if (IS_NZDIGIT(c)) {
+        state = 9;
+        p--;
+      } else {
+        switch (c) {
+        case '0':
+          state = 8;
+          break;
+        default:
+          state = 10;
+          p = savedp;
+          break;
+        }
+      }
+      break;
+    case 9:
+      found_exponent = 1;
+      {
+        int n = 0;
+        for (; IS_DIGIT(c); c = *p++) {
+          n = n * 10 + (c - '0');
+          if (n > 5200) {
+            n = 5201;
+            break;
+          }
+        }
+        e = n;
+      }
+      for (; IS_DIGIT(c); c = *p++)
+        ;
+      state = 10;
+      p--;
+      break;
+    case 11:
+      if (implicit_E) {
+        savedp = p - 1;
+        switch (c) {
+        case '-':
+          state = 7;
+          expsign = -1;
+          break;
+        case '+':
+          state = 7;
+          break;
+        default:
+          state = 10;
+          p = savedp;
+          break;
+        }
+      } else {
+        state = 10;
+        p--;
+      }
+      break;
+    case 10:
       break;
     }
-    
-    bVar3 = *param_3;
-    param_3 = param_3 + 1;
-    if (bVar3 == _D_002E8EE4) {
-      return 0x64;
-    }
-    
-    break;
   }
-  
-  while (true) {
-    bVar3 = *param_3;
-    param_3 = param_3 + 1;
-    if (bVar3 == _D_002E8EE4) {
-      return 0x64;
-    }
-    
-    break;
-  }
-  
-  return 0x5c;
-}
+  *endptr = p;
 
-#pragma optimize("s", on)
+  if (found_digit) {
+    if (manlen > 24) {
+      if (buf[23] >= 5)
+        buf[23]++;
+      manlen = 24;
+      manp--;
+      exp_adj++;
+    }
+    if (manlen > 0) {
+      for (manp--; *manp == 0; manp--) {
+        manlen--;
+        exp_adj++;
+      }
+      _func_00146422(buf, manlen, (uint *)tmp);
+      if (expsign < 0)
+        e = -e;
+      e += exp_adj;
+      if (!found_exponent)
+        e += scale;
+      if (!found_decpoint)
+        e -= decpt;
+      if (e > 5200) {
+        overflow = 1;
+      } else if (e < -5200) {
+        underflow = 1;
+      } else {
+        _func_00146CAD(tmp, e, mult12);
+        manlo = *(unsigned short *)tmp;
+        manmid = *(unsigned int *)(tmp + 2);
+        manhi = *(unsigned int *)(tmp + 6);
+        expn = *(unsigned short *)(tmp + 10);
+      }
+    } else {
+      manlo = 0;
+      expn = 0;
+      manhi = manmid = 0;
+    }
+  }
+  if (!found_digit) {
+    manlo = 0;
+    expn = 0;
+    manhi = manmid = 0;
+    result_flags = 4;
+  } else if (overflow) {
+    expn = 0x7fff;
+    manhi = 0x80000000;
+    manmid = 0;
+    manlo = 0;
+    result_flags = 2;
+  } else if (underflow) {
+    manlo = 0;
+    expn = 0;
+    manhi = manmid = 0;
+    result_flags = 1;
+  }
+  *(unsigned short *)result = manlo;
+  *(unsigned int *)((char *)result + 2) = manmid;
+  *(unsigned int *)((char *)result + 6) = manhi;
+  *(unsigned short *)((char *)result + 10) = expn | sign;
+  return result_flags;
+}
+#pragma optimize("", on)
 unsigned short func_00145C92(int ch, F92 *f) { int size, i; char mbc[8]; if(!(f->_flag&0x40) && ((f->_file!=-1?&D_0037C300[f->_file>>5][f->_file&0x1f]:(IO92*)&D_002E92A0)->osfile&0x80)){ if((size=func_001454D9(mbc,ch))==-1){ *(int*)func_001460D6()=0x2a; return 0xffff; } for(i=0;i<size;i++){ if((--f->_cnt>=0 ? 0xff & (*f->_ptr++=mbc[i]) : func_0014063B((int)mbc[i],f))==-1) return 0xffff; } return (unsigned short)ch; } if((f->_cnt-=2)>=0){ *(unsigned short*)f->_ptr=(unsigned short)ch; f->_ptr+=2; return (unsigned short)ch; } return (unsigned short)func_00146D23((unsigned short)ch,f); }
 #pragma optimize("", on)
 int _func_00145D57(unsigned short *out, unsigned char *s, int flag)
