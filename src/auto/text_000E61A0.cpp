@@ -107,6 +107,8 @@ skip:
 }
 #pragma optimize("", on)
 
+static __forceinline void SetTranslation(float *m, float x, float y, float z) { m[12] = x; m[13] = y; m[14] = z; }
+
 void func_000E6540(undefined4 a,int p){extern int D_001E5840;int func_0012F120(void*);int func_0012F2E0(void*,int);int func_001105E0(int,void*,int);int func_00110000(int);int func_00110330(int,int);int i=0;__declspec(align(16)) float tmp[16];int*item;int*out;if(D_001E5840){item=(int*)(p+0x44);out=(int*)(p+0x2c4);do{func_0012F120(tmp);tmp[12]=0;tmp[13]=0;tmp[14]=(float)i**(float*)(*(int*)(p+0x44)+0x38)*2.0f;*((char*)item+8)=1;*out=(int)item;func_0012F2E0(tmp,p);func_001105E0(*(int*)(*item+0x2c),tmp,0);func_00110000(*(int*)(*item+0x2c));func_00110330(*(int*)(*item+0x2c),1);i++;out++;item+=4;}while(i!=D_001E5840);}}
 
 void func_000E6600(undefined4 a,int p){int func_0009CBE0(...);int func_0013E469(...);Bit20 *func_00110300(...);extern char D_001DBD80,D_001DC1E8;char tmp[52];int i;Bit20 **out;Bit20 *x;*(int*)(p+0xba4)=func_0009CBE0(&D_001DBD80);i=0;out=(Bit20**)(p+0xb90);do{func_0013E469(tmp,&D_001DC1E8,i+1);x=func_00110300(*(int*)(*(int*)(p+0xba4)+0x2c),tmp,0x18);*out=x;x->b0=1;out++;i++;}while(i!=4);(*(short*)(*(char**)(p+0xb90)+0x20))--;*(int*)(p+0xb8c)=3;*(int*)(p+0xba0)=0xbf800000;}
