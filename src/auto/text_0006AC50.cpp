@@ -99,6 +99,7 @@ bool func_0006AC50(Motion6AC50 *p)
     start[1] = p->matrix[13];
     start[2] = p->matrix[14];
 
+    float square;
     unsigned char hit = 0;
     for (unsigned pass = 0; pass != p->iterations; ++pass) {
         D_0032F720 = 1;
