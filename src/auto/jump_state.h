@@ -438,9 +438,7 @@
         }
         self->rope = 0;
     }
-#if K & 0x20000
-    unsigned int grab = *(unsigned int *)&query.grab;
-#elif K & 0x80000
+#if K & 0x80000
     const int &grab = query.grab;
 #else
     int grab = query.grab;
