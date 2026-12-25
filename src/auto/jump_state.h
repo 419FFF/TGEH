@@ -546,7 +546,11 @@
             return;
         }
     } else {
+#if K & 16
+        *(float *)&self->inWater = 0.0f;
+#else
         self->inWater = 0;
+#endif
     }
 #if K & 8
 #define LAND() jump_land(self, &query)
