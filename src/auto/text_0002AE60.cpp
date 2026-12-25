@@ -2,6 +2,132 @@
 #include "common.h"
 #include <math.h>
 
+struct SwingVec { float x, y, z; };
+struct SwingVec4 : SwingVec { float w; };
+__declspec(align(16)) struct SwingMtx { float m[12]; SwingVec pos; float w; };
+struct SwingObject;
+struct SwingSound;
+struct SwingNode { int unk00[11]; int **unk2C; };
+/* What hurts the player: written over the player's contact block. */
+struct SwingContact {
+    SwingVec pos;
+    int unk0C;
+    SwingObject *from;              /* 0x10 */
+    int unk14;
+    int damage;                     /* 0x18 */
+    int unk1C[2];
+    char active;                    /* 0x24 */
+    char unk25[3];
+    int kind;                       /* 0x28 */
+};
+struct SwingPlayer {
+    int state;
+    int unk04[0x25];
+    SwingVec vel;                   /* 0x98 */
+    int unkA4[0x2a];
+    SwingVec throwVel;              /* 0x14c */
+    int unk158[0x13];
+    char unk1A4;
+    char thrown;                    /* 0x1a5 */
+    char unk1A6[2];
+    int unk1A8[0x5a];
+    int jump;                       /* 0x310 */
+    int unk314[12];
+    char unk344[3];
+    char moved;                     /* 0x347 */
+    int unk348[0x32];
+    float arg;                      /* 0x410 */
+};
+struct SwingPath { int count; int unk04; char loop; };
+struct SwingWalk { float t; SwingPath *path; char loop; char unk09[3]; int speed; };
+struct SwingAnim { int unk00[12]; int node; char anim[12]; };
+struct Swing {
+    int moving;
+    int turning;
+    int sinkState;
+    int unk0C;
+    int bobbing;                    /* 0x10 */
+    int dying;                      /* 0x14 */
+    int wobbleState;                /* 0x18 */
+    char flags;                     /* 0x1c */
+    char unk1D[3];
+    SwingVec pos;                   /* 0x20 */
+    float yaw;                      /* 0x2c */
+    float tiltX, tiltZ;             /* 0x30 */
+    float angleX, angleZ;           /* 0x38 */
+    float angleVelX, angleVelZ;     /* 0x40 */
+    float *damage;                  /* 0x48 */
+    int root;                       /* 0x4c */
+    SwingWalk walk;                 /* 0x50 */
+    float *turnSpeed;               /* 0x60 */
+    float roll;                     /* 0x64 */
+    float hopSpeed, hopWait;        /* 0x68 */
+    float hop, hopVel, hopTimer;    /* 0x70 */
+    float sinkTime;                 /* 0x7c */
+    float sink;                     /* 0x80 */
+    char sinkChanged;               /* 0x84 */
+    char unk85[3];
+    float sinkDelay, sinkSpeed;     /* 0x88 */
+    float riseDelay, riseSpeed;     /* 0x90 */
+    float sinkDepth;                /* 0x98 */
+    SwingNode *otherNode;           /* 0x9c */
+    int sinkSound, riseSound;       /* 0xa0 */
+    int unkA8[3];
+    float bobPeriod, bobSize;       /* 0xb4 */
+    float bobTime, bob;             /* 0xbc */
+    int breaks;                     /* 0xc4 */
+    SwingAnim *anims;               /* 0xc8 */
+    float dieTime;                  /* 0xcc */
+    int anim;                       /* 0xd0 */
+    int unkD4;
+    int hitMask;                    /* 0xd8 */
+    char fade;                      /* 0xdc */
+    char unkDD[3];
+    float wobble, wobbleMax;        /* 0xe0 */
+    float wobbleX, wobbleZ;         /* 0xe8 */
+    float wobbleRate;               /* 0xf0 */
+    char wobbleSide;                /* 0xf4 */
+};
+struct SwingObject {
+    int unk00[4];
+    char unk10;
+    char flags;                     /* 0x11 */
+    char unk12[2];
+    char solid;                     /* 0x14 */
+    char unk15[3];
+    int unk18[5];
+    SwingNode *node;                /* 0x2c */
+    SwingVec size;                  /* 0x30 */
+    int unk3C;
+    SwingVec pos;                   /* 0x40 */
+    int unk4C;
+    int radius;                     /* 0x50 */
+    int unk54[0x24];
+    int shape;                      /* 0xe4 */
+    SwingVec center;                /* 0xe8 */
+    int centerRadius;               /* 0xf4 */
+    int unkF8[6];
+    void *data;                     /* 0x110 */
+    int unk114[15];
+    SwingContact contact;           /* 0x150 */
+};
+struct SwingHit { int unk00; SwingNode *node; int unk08; };
+struct SwingHits { SwingHit hits[201]; int count; };
+
+static __forceinline void swing_die(SwingObject *object, Swing *self)
+{
+    void func_00029D50(SwingObject *);
+    self->dying = 1;
+    self->moving = 0;
+    if (self->turning == 1) {
+        self->turning = 0;
+        self->sinkState = 0;
+        self->bobbing = 0;
+    }
+    object->solid = 0;
+    func_00029D50(object);
+}
+
 int func_000F8F40(...);
 void vec3_scale(...);
 void func_00048640(...);
