@@ -196,9 +196,10 @@ void _func_000D8960(void)
     for (row = 0, pos.col = col; row < 4; row++) {
       for (y = 0, pos.row = row; y < 12; y++) {
         for (x = 0, pos.y = y; x < 16; x++) {
+          world->rooms[row][col].cells[x][y].variant = 0;
+          unsigned char *src = (unsigned char *)(*(int *)(image + 0x30) + col * 0xc00 + y * 0x100 + row * 0x40 + x * 4);
           DigCell *cell = &world->rooms[row][col].cells[x][y];
-          cell->variant = 0;
-          switch (Pixel::Rgb((unsigned char *)(*(int *)(image + 0x30) + col * 0xc00 + y * 0x100 + row * 0x40 + x * 4))) {
+          switch (Pixel::Rgb(src)) {
           case 0xff:
             cell->tile = 0;
             cell->kind = 2;
