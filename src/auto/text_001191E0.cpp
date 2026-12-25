@@ -35,16 +35,16 @@ void func_00119250(char *obj, char **list)
     char *s;
     char *next;
     *(unsigned int *)(obj + 4) &= 0x60000;
-    for (; *list != 0; list++) {
-        strcpy(buf, *list);
+    char **p = list;
+    if (*p != 0) do {
+        strcpy(buf, *p);
         s = buf;
         do {
-            while (*s == ' ') s++;
+            for (; *s == ' '; s++) ;
             next = func_0013E600(s, D_001DF36C);
             if (next != 0) {
-                while (*next == ' ' || *next == ',') next--;
-                next++;
-                *next = 0;
+                for (; *next == ' ' || *next == ','; next--) ;
+                *++next = 0;
             }
             if (func_0011B4F0(s, D_001DF368) == 0) *(unsigned int *)(obj + 4) |= 1;
             else if (func_0011B4F0(s, D_001DF364) == 0) *(unsigned int *)(obj + 4) |= 2;
@@ -79,7 +79,7 @@ void func_00119250(char *obj, char **list)
             else if (func_0011B4F0(s, D_001DF288) == 0) *(unsigned int *)(obj + 4) |= 0x10000004;
             else if (func_0011B4F0(s, D_001DF280) == 0) *(unsigned int *)(obj + 4) |= 0x10000008;
         } while (next != 0 && (s = next + 1) != 0);
-    }
+    } while (*++p != 0);
 }
 void func_00119750(int p,char **q) {
 int func_0011B4F0(...); char *func_0013E600(...);
@@ -279,14 +279,12 @@ void func_00119ED0(int *p, unsigned int *v)
 void func_00119F80(int *p, unsigned int *v)
 {
  int func_00117100(...); int func_00116A90(...); int func_00117130(...); float func_0013E9E0(...);
- extern float D_001D27B8, D_001D27B0;
  unsigned int i;
  if (p[0x2b]==0) { func_00117100(); *(int *)(*p+0x18)=func_00116A90(*(int *)(*p+0xc)<<4,1,1); func_00117130(); }
  for (i=0;i<4;i++) {
-  float a=func_0013E9E0(v[i]);
-  *(float *)(*(int *)(*p+0x18)+(i+p[0x2b]*4)*4)=a;
-  if ((long double)*(float *)(*(int *)(*p+0x18)+(i+p[0x2b]*4)*4) < (long double)D_001D27B8) *(float *)(*(int *)(*p+0x18)+(i+p[0x2b]*4)*4)=0.0f;
-  if ((long double)*(float *)(*(int *)(*p+0x18)+(i+p[0x2b]*4)*4) > (long double)D_001D27B0) *(float *)(*(int *)(*p+0x18)+(i+p[0x2b]*4)*4)=1.0f;
+  (*(float **)(*p+0x18))[p[0x2b]*4+i]=func_0013E9E0(v[i]);
+  if ((*(float **)(*p+0x18))[p[0x2b]*4+i] < 0.0f) (*(float **)(*p+0x18))[p[0x2b]*4+i]=0.0f;
+  if ((*(float **)(*p+0x18))[p[0x2b]*4+i] > 1.0f) (*(float **)(*p+0x18))[p[0x2b]*4+i]=1.0f;
  }
 }
 
