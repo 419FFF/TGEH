@@ -287,8 +287,9 @@ void func_000C4370(float param_1, float param_2, float param_3)
       *(volatile float *)(&D_003151A0 + i) = *(volatile float *)&D_00314F88;
       *(volatile float *)(&D_003151A4 + i) = (param_1 * 1600.0f - D_00314F80) * param_3;
       *(volatile float *)(&D_003151A8 + i) = ((param_2 * 1200.0f + 5000.0f) - D_00314F84) * param_3;
-      fv = 50000.0f - D_00314F88;
-      *(volatile float *)(&D_003151AC + i) = fv * ((&D_00315194)[i] = 1, param_3);
+      fv = 50000.0f - (&D_00314F80)[2];
+      ((char *)&D_00314F80)[i + 0x214] = 1;
+      *(volatile float *)(&D_003151AC + i) = fv * param_3;
       func_0012F120(m);
       func_0012FE20(m, 0, 0, 0);
       m[12] = *(float *)(&D_00315198 + i);
