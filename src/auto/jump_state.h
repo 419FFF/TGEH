@@ -280,7 +280,12 @@
         break;
     }
 
+#if K & 0x10000000
+    for (int word = 0; word < sizeof(query) / 4; word++)
+        ((int *)&query)[word] = 0;
+#else
     memset(&query, 0, sizeof(query));
+#endif
 #if K & 2
     *(float *)&self->rope = 0;
 #elif K & 0x10000000
