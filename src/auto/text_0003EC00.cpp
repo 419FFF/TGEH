@@ -57,6 +57,8 @@ extern void __cdecl func_0012F120(float *);
 extern void __cdecl func_0012FCF0(float *, float);
 extern void __cdecl func_0012F270(float *, float *);
 extern char __cdecl func_00062AB0(bool, int, float *, float *);
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 /* A blend weight, never above -0.01. */
 static __forceinline float blend_weight(float weight) { return weight > -0.01f ? -0.01f : weight; }
 extern void __cdecl func_000876D0(float *, float *);
@@ -76,7 +78,6 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
     float start;
     float rise;
     int q;
-    unsigned int flags;
 
     switch (PI(0x310)) {
     case 2:
@@ -115,17 +116,17 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             turn = func_00131210(turn) * D_001E461C * turn;
             tilt = func_00131210(tilt) * D_001E461C * tilt;
             PF(0x314) += turn;
-            if (PF(0x314) > 0.6108652f)
-                PF(0x314) = 0.6108652f;
-            else if (PF(0x314) < -0.6108652f)
-                PF(0x314) = -0.6108652f;
+            if (PF(0x314) > 0.61086524f)
+                PF(0x314) = 0.61086524f;
+            else if (PF(0x314) < -0.61086524f)
+                PF(0x314) = -0.61086524f;
             PF(0x318) -= tilt;
-            if (PF(0x318) > 0.6108652f)
-                PF(0x318) = 0.6108652f;
-            else if (PF(0x318) < -0.6108652f)
-                PF(0x318) = -0.6108652f;
-            if (PF(0x318) < D_001D484C)
-                D_002EEE80 = PF(0x318) + D_001D4848;
+            if (PF(0x318) > 0.61086524f)
+                PF(0x318) = 0.61086524f;
+            else if (PF(0x318) < -0.61086524f)
+                PF(0x318) = -0.61086524f;
+            if (PF(0x318) < -0.43633232f)
+                D_002EEE80 = PF(0x318) + 0.43633232f;
             else
                 D_002EEE80 = 0.0f;
             func_00115170(*(int *)(*(int *)(*(int *)(a + 0x84) + 0x18) + 0x34), PI(0x1d4), m1);
@@ -137,7 +138,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             to.x = 0.0f;
             to.y = 0.0f;
             to.z = 5000.0f;
-            func_0012FE20(m2, PF(0x318) - D_001D4844, PF(0x314), 0);
+            func_0012FE20(m2, PF(0x318) - 0.08726646f, PF(0x314), 0);
             vec3_rotate(&to.x, m2);
             vec3_add_to(&to.x, &from.x);
             to.w = 1.0f;
@@ -156,57 +157,33 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             } else if (!func_000A1F50(PI(0x2c0))) {
                 if (PF(0x314) < 0.0f) {
                     float frame = func_000A1EE0(PI(0x2c8));
-                    float side = PF(0x314) * D_001D4840;
-                    float up = (1.0f - PF(0x318) * D_001D483C) * 0.5f;
-                    float w1 = -(up * side);
-                    if (w1 > -0.01f)
-                        w1 = -0.01f;
-                    func_000A1D10(PI(0x2c8), 2, 0, &D_0000FFFF, 24.0f, w1);
+                    float side = PF(0x314) * -1.6370223f;
+                    float up = (1.0f - PF(0x318) * 1.6370223f) * 0.5f;
+                    func_000A1D10(PI(0x2c8), 2, 0, &D_0000FFFF, 24.0f, blend_weight(-(up * side)));
                     func_000A1F10(PI(0x2c8), frame);
                     float middle = 1.0f - side;
-                    float w2 = -(middle * up);
-                    if (w2 > -0.01f)
-                        w2 = -0.01f;
-                    func_000A1D10(PI(0x2d8), 2, 0, &D_0000FFFF, 24.0f, w2);
+                    func_000A1D10(PI(0x2d8), 2, 0, &D_0000FFFF, 24.0f, blend_weight(-(middle * up)));
                     func_000A1F10(PI(0x2d8), frame);
                     float down = 1.0f - up;
-                    float w3 = -(down * side);
-                    if (w3 > -0.01f)
-                        w3 = -0.01f;
-                    func_000A1D10(PI(0x2d0), 2, 0, &D_0000FFFF, 24.0f, w3);
+                    func_000A1D10(PI(0x2d0), 2, 0, &D_0000FFFF, 24.0f, blend_weight(-(down * side)));
                     func_000A1F10(PI(0x2d0), frame);
-                    float w4 = -(down * middle);
-                    if (w4 > -0.01f)
-                        w4 = -0.01f;
-                    func_000A1D10(PI(0x2dc), 2, 0, &D_0000FFFF, 24.0f, w4);
+                    func_000A1D10(PI(0x2dc), 2, 0, &D_0000FFFF, 24.0f, blend_weight(-(down * middle)));
                     func_000A1F10(PI(0x2dc), frame);
                     func_000A1E60(PI(0x2cc));
                     func_000A1E60(PI(0x2d4));
                 } else {
                     float frame = func_000A1EE0(PI(0x2cc));
-                    float side = PF(0x314) * D_001D483C;
-                    float up = (1.0f - PF(0x318) * D_001D483C) * 0.5f;
-                    float w1 = -(up * side);
-                    if (w1 > -0.01f)
-                        w1 = -0.01f;
-                    func_000A1D10(PI(0x2cc), 2, 0, &D_0000FFFF, 24.0f, w1);
+                    float side = PF(0x314) * 1.6370223f;
+                    float up = (1.0f - PF(0x318) * 1.6370223f) * 0.5f;
+                    func_000A1D10(PI(0x2cc), 2, 0, &D_0000FFFF, 24.0f, blend_weight(-(up * side)));
                     func_000A1F10(PI(0x2cc), frame);
                     float middle = 1.0f - side;
-                    float w2 = -(middle * up);
-                    if (w2 > -0.01f)
-                        w2 = -0.01f;
-                    func_000A1D10(PI(0x2d8), 2, 0, &D_0000FFFF, 24.0f, w2);
+                    func_000A1D10(PI(0x2d8), 2, 0, &D_0000FFFF, 24.0f, blend_weight(-(middle * up)));
                     func_000A1F10(PI(0x2d8), frame);
                     float down = 1.0f - up;
-                    float w3 = -(down * side);
-                    if (w3 > -0.01f)
-                        w3 = -0.01f;
-                    func_000A1D10(PI(0x2d4), 2, 0, &D_0000FFFF, 24.0f, w3);
+                    func_000A1D10(PI(0x2d4), 2, 0, &D_0000FFFF, 24.0f, blend_weight(-(down * side)));
                     func_000A1F10(PI(0x2d4), frame);
-                    float w4 = -(down * middle);
-                    if (w4 > -0.01f)
-                        w4 = -0.01f;
-                    func_000A1D10(PI(0x2dc), 2, 0, &D_0000FFFF, 24.0f, w4);
+                    func_000A1D10(PI(0x2dc), 2, 0, &D_0000FFFF, 24.0f, blend_weight(-(down * middle)));
                     func_000A1F10(PI(0x2dc), frame);
                     func_000A1E60(PI(0x2c8));
                     func_000A1E60(PI(0x2d0));
@@ -223,9 +200,9 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             } else if (!func_000A1F50(PI(0x2c4))) {
                 func_000A1D10(PI(0x2bc), 2, 0, &D_0000FFFF, 24.0f, 0.0f);
             }
-            if (INPUT->keys[D_00313B34].value != 0.0f) {
+            if ((*(Key_3EC00 *volatile *)&INPUT->keys)[D_00313B34].value != 0.0f) {
                 float turn = INPUT->keys[D_00313B34].value;
-                turn = func_00131210(turn) * D_001E461C * turn * 2.0f;
+                turn = turn * (D_001E461C * func_00131210(turn)) * 2.0f;
                 func_0012F120(m1);
                 func_0012FCF0(m1, turn);
                 func_0012F270(&PF(0x10), m1);
@@ -259,8 +236,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
     func_0006D7A0(a, &PF(0x10), move);
     if (move[0x3b])
         D_003080FC = move[0x3b];
-    flags = move[0x10];
-    if (flags & 2) {
+    if (move[0x10] & 2) {
         PF(0x9c) = 0.0f;
         if (p[0x1a0]) {
             _D_00311548 = 0;
@@ -284,7 +260,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
         PF(0x9c) = (float)D_001E4618 * rise;
     if (rise < -10.0f)
         *(int *)p = 2;
-    if ((flags & 0x480) && (D_00313B54 != 5 || !func_00011D20(a))) {
+    if ((move[0x10] & 0x480) && (D_00313B54 != 5 || !func_00011D20(a))) {
         _D_00311548 = 0;
         func_000860B0();
         func_00110330(PI(0x214), 0);
@@ -296,7 +272,7 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             if (q)
                 sound_play(q, 0);
         }
-        p[0x410] = (unsigned char)((flags >> 10) & 1);
+        p[0x410] = (unsigned char)(((unsigned int)move[0x10] >> 10) & 1);
         PI(0x414) = move[0x25];
         *(int *)p = 0x4c;
     }
