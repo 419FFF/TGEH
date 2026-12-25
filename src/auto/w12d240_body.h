@@ -240,8 +240,7 @@
                     func_00131D60(f, data, bytes);
                     if (sample->bits == 8) {
                         in = (u8_xm *)data;
-                        for (j = sample->length - 1; j >= 0; j--)
-                            data[j] = E8 << 8;
+                        ELOOP
                         sample->bits = 16;
                     }
                     sum = 0;
