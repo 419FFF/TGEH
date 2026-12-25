@@ -20,6 +20,20 @@ extern "C" void _ReadWriteBarrier(void);
             } \
         }
 
+/* the same with the entry's byte offset kept in `at` */
+#define SORT_VISIT_AT(k, s) \
+        p = verts + (k) * stride; \
+        if (!(*(float *)(p + 0x20) <= 0.0f)) { \
+            z = m12 * *(float *)(p + 4) + m02 * *(float *)p + m22 * *(float *)(p + 8) + m32; \
+            if (!(z < 0.0f) && !(z > D_001D2888)) { \
+                *(float *)(self[1] + at) = z; \
+                *(int *)(self[1] + at + 4) = self[1] + at + 12; \
+                *(int *)(self[1] + at + 8) = (s); \
+                cnt++; \
+                at += 12; \
+            } \
+        }
+
 #pragma pack(push, 2)
 struct PadState { int a, b, c, d, e; short f; };
 #pragma pack(pop)
@@ -196,7 +210,7 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
     __declspec(align(16)) float m[16];
     float m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32;
     float x, y, z, hw, hh;
-    int n, i, j, cnt, sorted, nolock, idx, t;
+    int n, i, cnt, sorted, nolock, idx, t;
     int *node;
     char *p;
 
