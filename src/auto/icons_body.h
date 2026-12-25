@@ -145,7 +145,7 @@
         D_002EAF70->w = size;
         D_002EAF70->h = size;
         _D_002EAEE0.x = D_002EAEC0;
-        _D_002EAEE0.y = D_002EAE6C;
+        _D_002EAEE0.y = ICON_Y;
         _D_002EAEE0.w = D_002EAEA8 * D_002EAF74->w;
         _D_002EAEE0.h = D_002EAEA8 * D_002EAF74->h;
         if (D_002EAEA8 == 1.0f) {
