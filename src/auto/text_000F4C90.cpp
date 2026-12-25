@@ -300,7 +300,8 @@ void _func_000F4C90(void)
             if (geom != NULL) {
                 geom->unk_0x06 = geom->unk_0x04;
                 for (j = 0; j < geom->unk_0x04; j++) {
-                    mat = geom->unk_0x08[j].unk_0x28;
+                    S_000F4C90_Mesh *mesh = &geom->unk_0x08[j];
+                    mat = mesh->unk_0x28;
                     if (mat != NULL) {
                         mat->unk_0x54 = 0;
                     }
@@ -352,6 +353,8 @@ void _func_000F4C90(void)
         _func_001105E0((S_000F4C90_Frame *)_D_00313B60, &m1, 1);
         if (_D_003248A4 == 1.0f) {
             _D_00324848 = 1;
+            _D_003248A4 = 0.0f;
+            _D_00324858 = 0.0f;
             PLAY_SOUND(_D_001DCE98);
         }
         mode = 0;
@@ -414,7 +417,7 @@ void _func_000F4C90(void)
             }
             switch (sel) {
             case 0:
-                _D_0032489C--;
+                --*(unsigned int *)&_D_0032489C;
                 PLAY_SOUND(_D_001D28E8);
                 break;
             case 1:
@@ -565,7 +568,8 @@ void _func_000F4C90(void)
             if (geom != NULL) {
                 geom->unk_0x06 = 0;
                 for (j = 0; j < geom->unk_0x04; j++) {
-                    mat = (j + geom->unk_0x08)->unk_0x28;
+                    S_000F4C90_Mesh *mesh = &geom->unk_0x08[j];
+                    mat = mesh->unk_0x28;
                     if (mat != NULL) {
                         mat->unk_0x54 = 1;
                     }
