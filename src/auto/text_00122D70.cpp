@@ -7,6 +7,26 @@ struct Chan122 { float value; int pad4; int target; float limit; short over; sho
 struct Trig122 { int pad0; char done; char pad5[3]; float weight; float start; float length; };
 struct Anim122 { unsigned char flags; char pad1[3]; int mode; int pad8; unsigned int count; Chan122 *chans; unsigned int ntrig; Trig122 *trigs; unsigned int cap; unsigned int pos; char *buf; };
 
+__declspec(noinline) float func_00122AF0(float a, float b)
+{
+  extern float D_001D27B8, D_001D27B0, D_001D2D4C;
+  float x;
+  if (a > D_001D27B8) {
+    x = (a - b) / (D_001D27B0 - b);
+    if (x < D_001D27B8)
+      return D_001D27B8;
+  } else {
+    x = (a + b) / (D_001D27B0 - b);
+    if (x > D_001D27B8)
+      return D_001D27B8;
+  }
+  if (x < D_001D2D4C)
+    return D_001D2D4C;
+  if (x > D_001D27B0)
+    return D_001D27B0;
+  return x;
+}
+
 void func_00122D70(Anim122 *p)
 {
   extern Chan122 D_0032F910[];
@@ -236,28 +256,27 @@ void func_00123570(int p)
 }
 #pragma optimize("", on)
 
-void __fastcall _func_001235F0(int *s)
+static __declspec(noinline) void _func_001235F0(int *s)
 {
     extern int _D_00331368, _D_00331510, _D_00331170, _D_003292E4, _D_00331118;
-    extern void __cdecl _func_001100A0(int, float *);
+    extern void __cdecl _func_001100A0(int, float **);
     extern void __cdecl _func_00011CB0(int *, float *);
     extern void __cdecl _func_001360A0(float *, int);
     extern void __cdecl _func_000688D0(int);
     extern void __cdecl _func_0011FD20(void);
     extern void __cdecl _func_001383B0(void);
     extern void __cdecl _func_00136480(int, int *);
-    extern void __cdecl _func_00136510(int, int, int, int);
+    extern void __cdecl _func_00136510(float, float, float, float);
     extern void __cdecl _func_00133F30(int *);
     extern void __cdecl _func_00123570(int);
     extern void __cdecl _func_00136360(void);
     float *m;
     float loc[4];
     int e;
-    char *p = (char *)s;
     char *g = (char *)s[0x15];
     *(float *)&s[0x14] = *(float *)(g + 0x34) * 2.3f;
     loc[0] = 0.0f; loc[1] = 0.0f; loc[2] = 0.0f; loc[3] = 0.0f;
-    _func_001100A0(s[0], loc);
+    _func_001100A0(s[0], &m);
     e = *(int *)(s[0] + 0xe4);
     if (e == 1 || e == 5 || e == 6) {
         _D_00331510 = _D_00331368;
@@ -269,10 +288,10 @@ void __fastcall _func_001235F0(int *s)
         *(float *)&s[0x12] = *(float *)&s[0x18] - 2 * (m[10] * *(float *)(g + 0x34));
     }
     _D_00331170 = 0;
-    p[0x6c] = 0;
+    ((char *)s)[0x6c] = 0;
     if (g[0x13] & 1) {
-        p[0x6c] = 0;
-        p[0x6d] = 0;
+        ((char *)s)[0x6c] = 0;
+        ((char *)s)[0x6d] = 0;
         return;
     }
     _func_001360A0(loc, s[3]);
@@ -281,13 +300,13 @@ void __fastcall _func_001235F0(int *s)
     _func_001383B0();
     _D_003292E4 = _D_00331510;
     _func_00136480(_D_00331510, &s[4]);
-    _func_00136510(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
+    _func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
     _func_00133F30(&_D_00331118);
     _func_00123570(s[1]);
     _func_000688D0(1);
     _func_00136360();
-    if (_D_00331170 == 0) { p[0x6c] = 1; return; }
-    p[0x6d] = 0;
+    if (_D_00331170 == 0) { ((char *)s)[0x6c] = 1; return; }
+    ((char *)s)[0x6d] = 0;
 }
 
 /* STAND-IN, not in the game: a static _func_001235F0 is only emitted, with the original's argument in esi, when a
