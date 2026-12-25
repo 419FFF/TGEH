@@ -517,13 +517,11 @@ double func_001433E9(int a, double x, int c) {
 double _func_0014343C(int flags, unsigned int opcode, double arg, double res, unsigned int cw) {
     extern int _func_00143109(int, double *, unsigned int);
     extern void _func_00142E65(void *, unsigned int *, int, unsigned int, double *, double *);
-    extern void *_func_0014331E(int);
     extern int _D_002E9688;
     extern unsigned int _D_0000FFFF;
     extern double _func_0014334B(void *, unsigned int, double, double, double, unsigned int);
-    extern int _func_001432F6(void *);
     extern int _func_001434F3(unsigned int, unsigned int *);
-    void *type;
+    int type;
     if (!_func_00143109(flags, &res, cw)) {
         __declspec(align(16)) struct { unsigned int pad[16]; unsigned int f40; unsigned int rest[11]; } rec;
         rec.f40 &= ~1u;
@@ -531,7 +529,7 @@ double _func_0014343C(int flags, unsigned int opcode, double arg, double res, un
     }
     type = _func_0014331E(flags);
     if (_D_002E9688 == 0 && type)
-        return _func_0014334B(type, opcode, arg, 0.0, res, cw);
+        return _func_0014334B((void *)type, opcode, arg, 0.0, res, cw);
     _func_001432F6(type);
     _func_001434F3(cw, &_D_0000FFFF);
     return res;
