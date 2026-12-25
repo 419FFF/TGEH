@@ -3,6 +3,7 @@
 #include "ghidra.h"
 #include <xmmintrin.h>
 struct V3 { float x, y, z; };
+extern float D_0033273C, D_00332740;
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
