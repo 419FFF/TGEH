@@ -10,26 +10,33 @@ extern int D_002FA574;
 
 static __forceinline void MenuSelectEnd(MenuItem *menu)
 {
+  int i = 0;
   D_002FA574 = 0;
-  while (!(menu[D_002FA574].text && menu[D_002FA574].text[0] == '-'))
-    D_002FA574++;
+  while (!(menu[i].text && menu[i].text[0] == '-'))
+    i++;
+  D_002FA574 = i;
 }
 
 static __forceinline void MenuSkipUp(void)
 {
   MenuItem *menu = D_002FA380[D_002FA544];
-  while (menu[D_002FA574].enabled < 0 || (menu[D_002FA574].text && menu[D_002FA574].text[0] == '-')) {
-    D_002FA574--;
-    if (D_002FA574 < 0)
+  int i = D_002FA574;
+  while (menu[i].enabled < 0 || (menu[i].text && menu[i].text[0] == '-')) {
+    i--;
+    if (i < 0)
       break;
   }
-  if (D_002FA574 < 0) {
+  D_002FA574 = i;
+  if (i < 0) {
     MenuSelectEnd(menu);
     if (D_002FA544 == 0xc || D_002FA544 == 6)
       D_002FA574 = 1;
-    else
-      while (!menu[D_002FA574].text || menu[D_002FA574].enabled < 0 || menu[D_002FA574].text[0] == '-')
-        D_002FA574--;
+    else {
+      int j = D_002FA574;
+      while (!menu[j].text || menu[j].enabled <= -1 || menu[j].text[0] == '-')
+        j--;
+      D_002FA574 = j;
+    }
   }
 }
 
@@ -55,6 +62,7 @@ void func_000760B0(void)
   extern int D_002FA4FC, D_002FA550, D_002FA3C8, D_002FA598, D_002FA548, D_002FA59C, D_002FA55C;
   extern MenuAnim D_002FA3E8[8];
   int i;
+  int page;
 
   if (func_000B0E60() == 0x12f)
     D_002FA618 = 1;
@@ -102,21 +110,27 @@ void func_000760B0(void)
         D_002FA5A4 = -1.0f;
       }
     }
-    if (func_000707B0(5))
+    int pressed = func_000707B0(5);
+    page = D_002FA544;
+    if (pressed)
       D_002FA51C = 1;
   } else {
-    if (D_002FA544 != D_002FA550) {
+    page = D_002FA544;
+    if (page != D_002FA550) {
       if (D_002FA57C) {
         func_000A22B0(D_002FA3C8 + 0x64, 2, 0x27, 0x32, 18.0f, 0);
         func_000A22F0(D_002FA3C8 + 0x64, 1);
+        page = D_002FA544;
         D_002FA57C = 0;
       }
       if (D_002FA3E8[0].t != 1.0f)
         goto animate;
       D_002FA544 = D_002FA550;
       func_00073DD0();
+      page = D_002FA544;
     } else if (D_002FA3E8[0].t == 1.0f && !D_002FA57C) {
       func_000A1D10(D_002FA598, 2, 0, 0xffff, 24.0f, 0.2f);
+      page = D_002FA544;
       D_002FA57C = 1;
       D_002FA560 = 0.0f;
       D_002FA5AC = 0.0f;
@@ -157,8 +171,9 @@ void func_000760B0(void)
             D_002FA574 = 0;
         }
       }
-      if (D_002FA544 != 0xc && D_002FA544 != 6) {
-        MenuItem *menu = D_002FA380[D_002FA544];
+      page = D_002FA544;
+      if (page != 0xc && page != 6) {
+        MenuItem *menu = D_002FA380[page];
         while (menu[D_002FA574].enabled <= -1 || !menu[D_002FA574].text || menu[D_002FA574].text[0] == '-') {
           if (menu[D_002FA574].text && menu[D_002FA574].text[0] == '-') {
             D_002FA574 = 0;
@@ -177,15 +192,17 @@ void func_000760B0(void)
 animate:
   D_002FA378 = D_002FA3E8[0].t;
   for (i = 0; i < 8; i++) {
-    MenuItem *item = &D_002FA380[D_002FA544][i];
+    MenuItem *item = &D_002FA380[page][i];
     if (item->text && item->text[0] == '-')
       break;
     MenuAnim *anim = &D_002FA3E8[i];
     float value;
     anim->t += 1.0f / D_001E3EF8;
     if (anim->t > 1.0f) {
-      if (item->func)
+      if (item->func) {
         item->func(-3);
+        page = D_002FA544;
+      }
       anim->t = 1.0f;
     }
     if (anim->mode == 1)
