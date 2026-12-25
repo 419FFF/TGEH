@@ -254,32 +254,27 @@ extern float D_001D27B8;
 extern float D_001D27B0;
 void func_0011D0E0(char *s)
 {
-  extern unsigned int D_003281E0;
-  extern char **D_003281D8;
+  static unsigned int D_003281E0;
+  static char **D_003281D8;
   void func_00116FB0(int);
+  char *p = s;
   int sum = 0;
-  char *p;
   unsigned int i;
-  unsigned int n;
-  for (p = s; *p; p++)
+  for (; *p; p++)
     sum += *p;
   for (i = 0; i < D_003281E0; i++) {
     char **tbl = D_003281D8;
     if (tbl[i] && sum == *(int *)(tbl[i] + 0x20) && strcmp(tbl[i], s) == 0) {
-      func_00116FB0((int)tbl[i]);
-      n = D_003281E0;
+      func_00116FB0((int)D_003281D8[i]);
       D_003281D8[i] = 0;
-      goto check;
+      break;
     }
   }
-  n = D_003281E0;
-check:
-  if (n != 0) {
-    char **tbl = D_003281D8;
-    for (i = 0; i < n; i++)
-      if (tbl[i] != 0) break;
-    if (i == n) {
-      func_00116FB0((int)tbl);
+  if (D_003281E0 != 0) {
+    for (i = 0; i < D_003281E0; i++)
+      if (D_003281D8[i] != 0) break;
+    if (i == D_003281E0) {
+      func_00116FB0((int)D_003281D8);
       D_003281D8 = 0;
       D_003281E0 = 0;
     }
