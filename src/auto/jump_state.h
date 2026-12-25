@@ -504,7 +504,7 @@
                 self->arg2.i = (int)D_002EAF84;
                 return;
             }
-            if (grab == *D_002EAF88) {
+            if (HELD == *D_002EAF88) {
                 self->state = 0x37;
                 self->arg.i = func_0009CBF0(D_00308158, D_001D3F70) + 4;
                 self->arg2.i = (int)D_002EAF88;
