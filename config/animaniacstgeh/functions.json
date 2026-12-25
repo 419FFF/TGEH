@@ -241507,7 +241507,7 @@
     "name": "_func_000AE080",
     "addr": 712832,
     "offset": 651392,
-    "size": 102,
+    "size": 80,
     "relocs": [
      [
       34,
@@ -241516,6 +241516,13 @@
       0
      ]
     ]
+   },
+   {
+    "name": "_func_000AE0D0",
+    "addr": 712912,
+    "offset": 651472,
+    "size": 22,
+    "relocs": []
    },
    {
     "name": "_func_000AE0F0",
