@@ -3,6 +3,25 @@
 struct Vec3E5 { float x, y, z; };
 struct __declspec(align(16)) MtxE5 { float m[16]; };
 struct EntE5 { int state; int obj; int arg; float f; Vec3E5 v; float timer; float speed; float scale; };
+struct OwnerE5 { char unk0[0xb80]; float unkB80; char unkB84[0x20]; int unkBA4; char unkBA8[0x1ec]; EntE5 items[3]; char unkE0C[0xc]; float timer; };
+static __inline void scaleMatrixE5(MtxE5 *m, float s)
+{
+    m->m[0] = s;
+    m->m[5] = s;
+    m->m[10] = s;
+    m->m[1] = 0.0f;
+    m->m[2] = 0.0f;
+    m->m[4] = 0.0f;
+    m->m[6] = 0.0f;
+    m->m[8] = 0.0f;
+    m->m[9] = 0.0f;
+}
+static __inline void copyVecE5(float *dst, const Vec3E5 *src)
+{
+    dst[0] = src->x;
+    dst[1] = src->y;
+    dst[2] = src->z;
+}
 
 #pragma optimize("y", on)
 
