@@ -464,38 +464,18 @@ static __forceinline void SetDeferredTextureState(int stage, int type, int value
 static __declspec(noinline) void func_00133AD0(unsigned char idx, unsigned char flags, int v)
 {
     extern int D_00332380[];
-    extern int D_00332458[], D_0033245C[], D_00159EF0[], D_00159EF4[];
-    extern unsigned int D_00159EE8;
     if (D_00332380[idx] != v) {
         func_0014BB30(idx, v);
         D_00332380[idx] = v;
     }
-    if (flags & 1) {
-        if (D_00332458[idx * 32] != 3) {
-            D_00159EF0[idx * 32] = 3;
-            D_00332458[idx * 32] = 3;
-            D_00159EE8 |= 1 << idx;
-        }
-    } else {
-        if (D_00332458[idx * 32] != 1) {
-            D_00159EF0[idx * 32] = 1;
-            D_00332458[idx * 32] = 1;
-            D_00159EE8 |= 1 << idx;
-        }
-    }
-    if (flags & 2) {
-        if (D_0033245C[idx * 32] != 3) {
-            D_00159EF4[idx * 32] = 3;
-            D_0033245C[idx * 32] = 3;
-            D_00159EE8 |= 1 << idx;
-        }
-    } else {
-        if (D_0033245C[idx * 32] != 1) {
-            D_00159EF4[idx * 32] = 1;
-            D_0033245C[idx * 32] = 1;
-            D_00159EE8 |= 1 << idx;
-        }
-    }
+    if (flags & 1)
+        SetDeferredTextureState(idx, 0, 3);
+    else
+        SetDeferredTextureState(idx, 0, 1);
+    if (flags & 2)
+        SetDeferredTextureState(idx, 1, 3);
+    else
+        SetDeferredTextureState(idx, 1, 1);
 }
 
 void _func_00133BB0(void *p) { extern int _D_00331DB4; extern int _D_00332380,_D_00332384,_D_00332388,_D_0033238C; extern void *_D_003326AC; extern void __stdcall _func_0014BCE0(int,int); extern void __stdcall _func_0014BB30(int,int); extern void __stdcall _func_0014E090(void*); extern void __stdcall _func_0014DF80(int); extern void _func_00116FB0(void*); _D_00331DB4--; RtlEnterCriticalSection(&_D_003326AC); _D_00332380=0; _func_0014BCE0(0,0); _func_0014BB30(0,0); _D_00332384=0; _func_0014BCE0(1,0); _func_0014BB30(1,0); _D_00332388=0; _func_0014BCE0(2,0); _func_0014BB30(2,0); _D_0033238C=0; _func_0014BCE0(3,0); _func_0014BB30(3,0); _func_0014E090((char*)p+0x48); _func_0014E090((char*)p+0x20); if(*(int*)((char*)p+0x54))_func_0014DF80(*(int*)((char*)p+0x54)); RtlLeaveCriticalSection(&_D_003326AC); _func_00116FB0(p); }
