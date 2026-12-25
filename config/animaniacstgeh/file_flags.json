@@ -419,6 +419,9 @@
   "src/auto/text_00078F40.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_0007D780.cpp": [
+    "/Oa"
+  ],
   "src/auto/text_0007DCE0.cpp": [
     "-/arch:SSE"
   ],
@@ -885,8 +888,7 @@
   ],
   "src/auto/text_0010B1BB.cpp": [
     "/O1",
-    "/Oy-",
-    "/Ob1"
+    "/Oy-"
   ],
   "src/auto/text_0010B32A.cpp": [
     "/O1"
