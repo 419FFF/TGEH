@@ -7,6 +7,23 @@ struct Row3 { float x, y, z; };
 struct Vec4W
 {
   float x, y, z, w;
+  __forceinline void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
+  __forceinline void SetCrossSet(const Vec4W &a, const Vec4W &b)
+  {
+    Set(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+  }
+  __forceinline void SetCrossP(const Vec4W *a, const Vec4W *b)
+  {
+    x = a->y * b->z - a->z * b->y;
+    y = a->z * b->x - a->x * b->z;
+    z = a->x * b->y - a->y * b->x;
+  }
+  __forceinline void Cross(const Vec4W &b, Vec4W &out) const
+  {
+    out.x = y * b.z - z * b.y;
+    out.y = z * b.x - x * b.z;
+    out.z = x * b.y - y * b.x;
+  }
   __forceinline void SetCross(const Vec4W &a, const Vec4W &b)
   {
     x = a.y * b.z - a.z * b.y;
@@ -149,8 +166,9 @@ void func_00130620(float *m, float *a, float *b, int p)
   ((int *)dir)[2] = *(int *)&d.z;
   dir[0] = d.x;
   dir[1] = d.y;
-  CrossAxis(rows[0], rows[1], rows[2]);
-  CrossAxis(rows[1], rows[2], rows[0]);
+  Vec4W *v = (Vec4W *)m;
+  v[0].SetCross(v[1], v[2]);
+  v[1].SetCross(v[2], v[0]);
   func_0012EA60(m);
   func_0012EA60(up);
   func_0012EA60(dir);
