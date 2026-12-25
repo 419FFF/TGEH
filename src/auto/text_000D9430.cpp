@@ -23,8 +23,7 @@ static inline void D9430_Copy(D9430_Ent *d, D9430_Ent *s)
 }
 static inline void D9430_Copy2(D9430_Ent *d, D9430_Ent *s)
 {
-  struct T { int a, b, c, d, e; T &operator=(const T &o) { a = o.a; b = o.b; c = o.c; int x = o.d, y = o.e; d = x; e = y; return *this; } };
-  *(T *)d = *(T *)s;
+  *d = *s;
 }
 static __forceinline void D9430_Load(D9430_Ent *e, char *name)
 {
