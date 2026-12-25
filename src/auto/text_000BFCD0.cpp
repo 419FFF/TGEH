@@ -2,6 +2,17 @@
 #include "common.h"
 #include "ghidra.h"
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
+struct BossVec3 { float x, y, z; };
+struct BossMtx { float m[16]; };
+#define FLD(p, o) (*(float *)((char *)(p) + (o)))
+#define ILD(p, o) (*(int *)((char *)(p) + (o)))
+#define BLD(p, o) (*(char *)((char *)(p) + (o)))
+#define VLD(p, o) (*(BossVec3 *)((char *)(p) + (o)))
+#define NODE(p) ILD(p, 0x2c)
+
 void _func_000BFCD0(void)
 {
   extern int D_001D9794;
