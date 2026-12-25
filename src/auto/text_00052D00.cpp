@@ -212,35 +212,31 @@ finishAlert:
 #pragma optimize("", on)
 void func_00053350(int a, int s)
 {
-  int func_001100A0(...); float func_0012E870(...);
+  int func_001100A0(...);
+  float func_0012E870(int, int);
+  struct Path { unsigned int count; char *points; };
+  struct Entry { int id; int value; };
+  struct List { char pad[0xd4]; unsigned int count; Entry *entries; };
+  struct Holder { int a, b; List *list; };
   int local;
-  unsigned int best = a;
-  unsigned int i;
-  unsigned int n;
-  float f;
-  int *obj;
-  *(int *)(s+0x98)=0x2c;
-  func_001100A0(*(int *)(a+0x2c),&local);
-  i = 0;
-  f = 3.4028235e+38F;
-  if (**(unsigned int **)(s+0x60) != 0) {
-    int off = 0;
-    do {
-      float d=func_0012E870(*(int *)(*(int *)(s+0x60)+4)+off,local+0x30);
-      if(f>d){f=d;best=i;}
-      i++; off += 0x10;
-    } while (i != **(unsigned int **)(s+0x60));
+  *(int *)(s + 0x98) = 0x2c;
+  func_001100A0(*(int *)(a + 0x2c), &local);
+  unsigned int best = *(volatile int *)&a;
+  float f = 3.402823466e+38f;
+  for (unsigned int i = 0; i != (*(Path **)(s + 0x60))->count; i++) {
+    float d = func_0012E870((int)(*(Path **)(s + 0x60))->points + i * 0x10, local + 0x30);
+    if (d < f) {
+      f = d;
+      best = i;
+    }
   }
-  *(float *)(s+0x184)=(float)best;
-  *(unsigned char *)(s+0x12c)=0xff;
-  obj=(int *)*(int *)(*(int *)(s+0x68)+8);
-  n=0;
-  if (obj[0xd4/4] != 0) {
-    int *e = (int *)obj[0xd8/4];
-    do {
-      if(*(volatile int *)&a==*e){*(unsigned char *)(s+0x12c)=(unsigned char)n;return;}
-      n++; e+=2;
-    } while (n != *(unsigned int *)(*(int *)(*(int *)(s+0x68)+8)+0xd4));
+  *(float *)(s + 0x184) = (float)best;
+  *(unsigned char *)(s + 0x12c) = 0xff;
+  for (unsigned int n = 0; n != (*(Holder **)(s + 0x68))->list->count; n++) {
+    if (*(volatile int *)&a == (*(Holder **)(s + 0x68))->list->entries[n].id) {
+      *(unsigned char *)(s + 0x12c) = (unsigned char)n;
+      return;
+    }
   }
 }
 #pragma optimize("", on)
