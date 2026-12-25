@@ -21,6 +21,8 @@ extern unsigned D_003104B4, D_00308158, D_0030C498;
 extern SortEnt* D_0030C630[];
 extern int D_00313B54; extern int D_001D74D4; extern float D_001D27B8;
 int* object_get_property(...); void func_00110330(int, int);
+int func_000F91D0(char*);
+static __forceinline int find_named(char* name) { return *name != 0 ? func_000F91D0(name) : 0; }
 #pragma optimize("t", on)
 unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, unsigned int e)
 {
