@@ -112,12 +112,8 @@
         func_0012E5C0(v2, v1);
         func_000696A0(pos, 5000.0f, buf, s->obj);
         if (s->vel[1] < 0.0f && func_00069E60(v1, v2, buf, hit, 0)) {
-            v3[0] = hit[18];
-            v3[1] = hit[19] + 1.0f;
-            v3[2] = hit[20];
-            pos[0] = v3[0];
-            pos[1] = v3[1];
-            pos[2] = v3[2];
+            ((V3 *)v3)->set(hit[18], hit[19] + 1.0f, hit[20]);
+            ((V3 *)pos)->set(*(V3 *)v3);
             s->pos[1] += *(float *)(s->node + 0x14);
             s->vel[1] *= -0.5f;
             vec3_add_to(pos, s->vel);
