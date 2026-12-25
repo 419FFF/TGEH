@@ -67,10 +67,11 @@ static __declspec(noinline) int func_0013DCE0(RenderKey *key, unsigned int stage
     case 1: case 4: return 4;
     case 2: case 6: return 5;
     case 3: case 5: return 3;
-    default: return texture != 0;
+    default: return 1;
     }
   }
-  return (key->flags & (1 << stage)) ? 1 : -1;
+  if (key->flags & (1 << stage)) return 1;
+  return -1;
 }
 int func_0013DCE0(unsigned int a, unsigned int *p, unsigned int n);
 
