@@ -204,7 +204,7 @@ void func_000684F0(void)
   D_002F7F03 = (D_002F7EE8->name && D_002F7B10->name && !func_0013F2E9(D_002F7EE8->name, D_002F7B10->name)) || (!*name && !D_002F7B10->name);
   if (!D_002F7F03 && !D_002F7F02) {
     D_002F7EF4 += D_001E461C;
-    if (D_002F7EF4 < 2.0f)
+    if (D_002F7EF4 < D_001D29F4)
       return;
   }
   D_002F7EFC = D_002F7EE8;
