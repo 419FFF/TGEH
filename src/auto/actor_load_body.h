@@ -283,8 +283,10 @@ created:
   #endif
       strcpy(buf, path);
       if (strlen(buf) != 0) strcat(buf, "/");
-#if V & 4096
-    strcat(buf, f->get_child(i)->name);
+  #ifdef CHILD_NAME
+      CHILD_NAME
+  #elif V & 4096
+      strcat(buf, f->get_child(i)->name);
 #elif V & 8192
     strcat(buf, (i + f->child)->name);
   #else
