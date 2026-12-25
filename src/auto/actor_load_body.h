@@ -24,7 +24,13 @@
 #define FOR for (i = 0;
 #endif
   CfgFile* f = func_0011BDD0(b, 1);
-  memset(&desc, 0, sizeof(desc));
+    #ifndef F
+  #define F f
+  #endif
+  #ifdef AFTER_FILE
+    AFTER_FILE
+  #endif
+    memset(&desc, 0, sizeof(desc));
   desc.key = b;
   desc.file = f;
   desc.parent = (CfgChild*)d;
