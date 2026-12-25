@@ -308,8 +308,8 @@ void func_0006C850(uint *param_1, int *param_2)
       int last = 0;
       for (int i = 0; i != (*((int *) (param_2[0xb] + 0x96c))); i++)
       {
-        char *owner = *((char **) ((param_2[0xb] + (i * 0xc)) + 8));
-        int *mesh = (int *) ((param_2[0xb] + (i * 0xc)) + 4);
+        char *owner = ((NearList **) param_2)[0xb]->entries[i].item;
+        int *mesh = &((NearList **) param_2)[0xb]->entries[i].model;
         if (*mesh)
         {
           if (owner && (owner[0x14] == 3 || owner[0x13] == 0xc || owner[0x13] == 0x42 || owner[0x13] == 0x21 || owner[0x13] == 0x24 || owner[0x13] == 0xd))
