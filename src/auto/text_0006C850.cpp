@@ -317,7 +317,7 @@ void func_0006C850(uint *param_1, int *param_2)
             continue;
           }
           func_00110060(*((int volatile *) mesh), &world);
-          func_000660C0(*((int *) ((param_2[0xb] + (i * 0xc)) + 4)), &inv, &scale, &world, 0);
+          func_000660C0(((NearList **) param_2)[0xb]->entries[i].model, &inv, &scale, &world, 0);
         }
         if (*((volatile int *) &D_0032F714) > last)
         {
