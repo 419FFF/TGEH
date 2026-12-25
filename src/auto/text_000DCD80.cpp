@@ -3,9 +3,6 @@
 #include "ghidra.h"
 
 #pragma optimize("p", on)
-static __forceinline float Get000DCD80(const float &v) { return v; }
-static __forceinline float Val000DCD80(float v) { return v; }
-
 void func_000DCD80(void)
 {
   struct Obj
