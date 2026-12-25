@@ -7,7 +7,7 @@ float _func_00131210(int); float _func_00131290(float, float, float); int *_func
 void _func_00116490(int, int, float *); void _func_0013AF50(int); void _func_0013AF70(int);
 void _func_0011C3E0(int); void _func_0011C3B0(int, int, int);
 void _func_00113F50(int, int, int, float *, float *, int, int, float *, int);
-extern int D_00329238; extern float D_00329234; extern float D_0032923C; extern int D_0032615C; extern int D_00326164; extern int D_00326178[];
+static int D_00329238; static float D_00329234; static float D_0032923C; static int D_0032615C; static int D_00326164; static int D_00326178[3];
 struct Pose;
 struct PoseLink { PoseLink *next; PoseLink *prev; Pose *obj; };
 struct PoseList { PoseLink *first; PoseLink *last; int count; };
