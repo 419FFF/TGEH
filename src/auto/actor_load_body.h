@@ -279,7 +279,7 @@ created:
 #define i n
   for (; n < f->nchild; n++) {
 #else
-      FOR i < F->nchild; i++) {
+      for (unsigned int i = 0; i < F->nchild; i++) {
   #endif
       strcpy(buf, path);
       if (strlen(buf) != 0) strcat(buf, "/");
