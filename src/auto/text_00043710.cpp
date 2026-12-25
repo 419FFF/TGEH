@@ -46,48 +46,66 @@ void func_00043710(int param_1)
 }
 void _func_000438D0(char *param)
 {
-    extern int _D_00307D10, _D_002EEAE0;
-    extern char _D_002EEAE4[];
-    extern int _func_00116A90(int, int, int);
-    extern void _func_0004FA80(char*, void*);
-    extern int _func_00048720(int, int, int, char*);
-    extern void _func_001100A0(int, char**);
-    extern void _func_00048820(int, void*);
-    extern void _func_00012890(char*);
-    char *obj = param;
-    int *s;
-    int i;
-    int ptr;
-    char none = -1;
-    V3 *src, *dst;
-    s = (int*)_func_00116A90(0x738, 1, 1);
-    *(int**)(obj + 0x110) = s;
-    for (i = 0; i < 0x1ce; i++) s[i] = 0;
-    _func_0004FA80(obj, s + 1);
-    ptr = *(int*)(obj + 0x134);
-    s[0x1b] = _func_00048720(_D_00307D10, (int)(*(float*)(obj + 0x138) * 2 / *(float*)(ptr + 0x74)), ptr, obj);
-    _func_001100A0(*(int*)(obj + 0x2c), &param);
-    src = (V3*)(param + 0x30);
-    dst = (V3*)(s + 0x4f);
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
-    _func_00048820(*(int*)(s[0x1b] + 8), dst);
-    s[0] = 0;
-    *(char*)(s + 0x4c) = none;
-    for (i = 0; i != *(int*)(*(int*)(s[0x1b] + 8) + 0xd4); i++) {
-        if (obj == *(char**)(*(int*)(*(int*)(s[0x1b] + 8) + 0xd8) + i * 8))
-            *(char*)(s + 0x4c) = (char)i;
+  extern int _D_00307D10;
+  static int _D_002EEAE0;
+  extern char _D_002EEAE4[];
+  extern int _func_00116A90(int, int, int);
+  extern void _func_0004FA80(char *, void *);
+  extern int _func_00048720(int, int, int, char *);
+  float new_var4;
+  extern void _func_001100A0(int, char **);
+  extern void _func_00048820(int, void *);
+  int new_var3;
+  extern void _func_00012890(char *);
+  char *obj = param;
+  int *s;
+  int i;
+  int *new_var;
+  int ptr;
+  char none = -1;
+  V3 *src;
+  V3 *dst;
+  V3 *new_var2;
+  s = (int *) _func_00116A90(0x738, 1, 1);
+  *((int **) (obj + 0x110)) = s;
+  for (i = 0; i < 0x1ce; i++)
+  {
+    s[i] = 0;
+  }
+
+  _func_0004FA80(obj, s + 1);
+  ptr = *((int *) (obj + 0x134));
+  new_var4 = *((float *) (obj + 0x138));
+  new_var3 = _func_00048720(_D_00307D10, (int) ((new_var4 * 2) / (*((float *) (ptr + 0x74)))), ptr, obj);
+  s[0x1b] = new_var3;
+  _func_001100A0(*((int *) (obj + 0x2c)), &param);
+  src = (V3 *) (param + 0x30);
+  dst = (V3 *) (s + 0x4f);
+  dst->x = src->x;
+  new_var2 = dst;
+  new_var2->y = src->y;
+  dst->z = src->z;
+  _func_00048820(*((int *) (s[0x1b] + 8)), dst);
+  s[0] = 0;
+  *((char *) (s + 0x4c)) = none;
+  for (i = 0; i != (*((int *) ((*((int *) (s[0x1b] + 8))) + 0xd4))); i++)
+  {
+    if (obj == (*((char **) ((*((int *) ((*((int *) (s[0x1b] + 8))) + 0xd8))) + (i * 8)))))
+    {
+      *((char *) (s + 0x4c)) = (char) i;
     }
-    *(char*)(s + 0x1cd) = none;
-    s[0x1c5] = 0;
-    s[0x1c4] = 0;
-    *(float*)(s + 0x1c6) = *(float*)(s + 0x1c) + *(float*)(s + 0x1c);
-    s[0x96] = 0;
-    s[0x97] = 0;
-    ((char**)_D_002EEAE4)[_D_002EEAE0] = obj;
-    _D_002EEAE0++;
-    _func_00012890(obj);
+  }
+
+  new_var = s;
+  *((char *) (new_var + 0x1cd)) = none;
+  s[0x1c5] = 0;
+  s[0x1c4] = 0;
+  *((float *) (new_var + 0x1c6)) = (*((float *) (new_var + 0x1c))) + (*((float *) (s + 0x1c)));
+  s[0x96] = 0;
+  s[0x97] = 0;
+  ((char **) _D_002EEAE4)[_D_002EEAE0] = obj;
+  _D_002EEAE0++;
+  _func_00012890(obj);
 }
 
 #pragma optimize("t", on)
@@ -288,100 +306,113 @@ int func_00043AB0(int param_1, int param_2, float *param_3, float *param_4)
   return ret;
 }
 
-unsigned char _func_00044020(int param_1, int param_2, float *param_3)
+unsigned char _func_00044020(int owner, int actorAddr, float *target)
 {
-  int func_000471B0(...); int func_00106070(...); int func_00106410(...); int vec3_sub(...); float func_00131210(int);
-  extern float D_001D27B8, D_001D27B0, D_001D2D4C;
-  int func_0012ECA0(...); int vec3_add_to(...); int func_00106080(...); int func_00106340(...); float vec3_length(...);
-  char func_00106150(...); int func_00047040(...);
-  float fVar1, local_c, local_10, local_18[2], f1;
-  bool bVar2;
-  int iVar5, iVar6, iVar7, local_20, local_1c;
-  char cVar3;
+  struct Vec3 { float x, y, z; };
+  struct Vec4 { float x, y, z, w; };
+  struct Cell { int x, y; };
+  struct Grid { char pad0[0x68]; int width; int height; char pad70[4]; float cellSize; char pad78[0xb0 - 0x78]; Vec3 origin; char padBC[0xc4 - 0xbc]; unsigned char *flags; char padC8[0xf4 - 0xc8]; int numLinks; Grid **links; };
+  struct Level { char pad0[8]; Grid *grid; char padC[0x110 - 0xc]; Cell cell; };
+  struct Actor { char pad0[0x6c]; Level *level; char pad70[0x130 - 0x70]; signed char anim; char pad131[0x13c - 0x131]; Vec3 pos; char pad148[0x25c - 0x148]; int follower; char pad260[0x71c - 0x260]; Vec4 dir; int unk72C; Grid *prevGrid; signed char prevAnim; };
+  char func_000471B0(Level *, Vec3 *, int);
+  int func_00106070(int, Cell *);
+  void func_00106410(Grid *, float *, Cell *);
+  void func_0012E6D0(void *, void *, Vec3 *);
+  float func_00131210(float);
+  void func_0012ECA0(void *, float);
+  void func_0012E590(float *, Vec3 *);
+  void func_00106080(int, int, Cell *);
+  void func_00106340(Grid *, Cell *, float *);
+  float func_0012E940(void *);
+  char func_00106150(Grid *, int, int);
+  void func_00047040(Level *);
+  Actor *actor = (Actor *)actorAddr;
+  Vec3 diff;
+  Vec3 step;
+  Cell cell;
+  Grid *grid;
+  int index;
+  int offset;
+  int i;
+  bool tried;
+  float length;
 
-  cVar3 = func_000471B0(*(int *)(param_2 + 0x6c), param_2 + 0x13c, 0);
-  if (cVar3 != 0) {
-    iVar7 = *(int *)(*(int *)(param_2 + 0x6c) + 8);
-    iVar5 = func_00106070(*(int *)(iVar7 + 0x68), *(int *)(param_2 + 0x6c) + 0x110);
-    if ((*(unsigned char *)(iVar5 + *(int *)(iVar7 + 0xc4)) & 0x40) != 0) {
-      func_00106410(iVar7, param_3, &local_20);
-      iVar5 = func_00106070(*(int *)(iVar7 + 0x68), &local_20);
-      if (((iVar5 < 0) || (iVar5 >= *(int *)(iVar7 + 0x6c) * *(int *)(iVar7 + 0x68))) ||
-          ((*(unsigned char *)(iVar5 + *(int *)(iVar7 + 0xc4)) & 3) != 3)) {
-        iVar5 = 0;
-        if (0 < *(int *)(iVar7 + 0xf4)) {
-          do {
-            func_00106410(*(int *)(*(int *)(iVar7 + 0xf8) + iVar5 * 4), param_3, &local_20);
-            if (((local_20 >= 0) &&
-                 (iVar6 = *(int *)(*(int *)(iVar7 + 0xf8) + iVar5 * 4), local_20 < *(int *)(iVar6 + 0x68))) &&
-                ((local_1c >= 0 && (local_1c < *(int *)(iVar6 + 0x6c))))) {
-              iVar7 = *(int *)(*(int *)(iVar7 + 0xf8) + iVar5 * 4);
-              break;
-            }
-            iVar5 = iVar5 + 1;
-          } while (iVar5 < *(int *)(iVar7 + 0xf4));
+  if (func_000471B0(actor->level, &actor->pos, 0)) {
+    grid = actor->level->grid;
+    if (grid->flags[func_00106070(grid->width, &actor->level->cell)] & 0x40) {
+      func_00106410(grid, target, &cell);
+      index = func_00106070(grid->width, &cell);
+      if (index < 0 || index >= grid->width * grid->height || (grid->flags[index] & 3) != 3) {
+        for (i = 0; i < grid->numLinks; i++) {
+          func_00106410(grid->links[i], target, &cell);
+          if (cell.x >= 0 && cell.x < grid->links[i]->width && cell.y >= 0 && cell.y < grid->links[i]->height) {
+            grid = grid->links[i];
+            break;
+          }
         }
-        iVar5 = *(int *)(*(int *)(param_2 + 0x6c) + 8);
-        if (iVar5 != iVar7) {
-          vec3_sub(local_18, iVar7 + 0xb0, iVar5 + 0xb0);
-          bVar2 = false;
+        if (actor->level->grid != grid) {
+          func_0012E6D0(&diff, &grid->origin, &actor->level->grid->origin);
+          tried = false;
           while (1) {
-            f1 = func_00131210(*(int *)&local_18[0]);
-            if (f1 <= func_00131210(*(int *)&local_10)) {
-              iVar5 = *(int *)(iVar7 + 0x68);
-              local_c = D_001D27B8;
-              fVar1 = D_001D27B0;
-              if (local_10 <= D_001D27B8) {
-                iVar5 = -iVar5;
-                fVar1 = D_001D2D4C;
+            if (func_00131210(diff.x) > func_00131210(diff.z)) {
+              if (diff.x > 0.0f) {
+                step.x = 1.0f;
+                step.y = 0.0f;
+                step.z = 0.0f;
+                offset = 1;
+              } else {
+                step.x = -1.0f;
+                step.y = 0.0f;
+                step.z = 0.0f;
+                offset = -1;
               }
             } else {
-              fVar1 = D_001D27B8;
-              if (local_18[0] <= D_001D27B8) {
-                iVar5 = -1;
-                local_c = D_001D2D4C;
+              step.x = 0.0f;
+              step.y = 0.0f;
+              offset = grid->width;
+              if (diff.z > 0.0f) {
+                step.z = 1.0f;
               } else {
-                iVar5 = 1;
-                local_c = D_001D27B0;
+                step.z = -1.0f;
+                offset = -offset;
               }
             }
-            param_3[1] = 0.0f;
-            *param_3 = local_c;
-            param_3[2] = fVar1;
-            func_0012ECA0(param_3, *(int *)(*(int *)(*(int *)(param_2 + 0x6c) + 8) + 0x74));
-            vec3_add_to(param_3, param_2 + 0x13c);
-            func_00106410(iVar7, param_3, &local_20);
-            iVar6 = func_00106070(*(int *)(iVar7 + 0x68), &local_20);
-            if (((iVar6 < 0) || (iVar6 >= *(int *)(iVar7 + 0x6c) * *(int *)(iVar7 + 0x68))) ||
-                ((*(unsigned char *)(iVar6 + *(int *)(iVar7 + 0xc4)) & 0x40) == 0)) {
-              iVar6 = iVar6 + iVar5;
-            }
-            if (((iVar6 >= 0) && (iVar6 < *(int *)(iVar7 + 0x6c) * *(int *)(iVar7 + 0x68))) &&
-                ((*(unsigned char *)(iVar6 + *(int *)(iVar7 + 0xc4)) & 0x40) != 0)) {
-              float len;
-              func_00106080(*(int *)(iVar7 + 0x68), iVar6, &local_20);
-              func_00106340(iVar7, &local_20, param_3);
-              iVar5 = param_2 + 0x71c;
-              vec3_sub(iVar5, param_3, param_2 + 0x13c);
-              *(int *)(param_2 + 0x720) = 0;
-              len = vec3_length(iVar5);
-              *(float *)(param_2 + 0x728) = len;
-              *(int *)(param_2 + 0x72c) = 0;
-              func_0012ECA0(iVar5, D_001D27B0 / len);
-              if (*(char *)(param_2 + 0x130) != -1) {
-                *(int *)(param_2 + 0x730) = *(int *)(*(int *)(param_2 + 0x6c) + 8);
-                *(char *)(param_2 + 0x734) = *(char *)(param_2 + 0x130);
-                *(char *)(param_2 + 0x130) = func_00106150(iVar7, param_3, 1);
+            target[0] = step.x;
+            target[1] = step.y;
+            target[2] = step.z;
+            func_0012ECA0(target, actor->level->grid->cellSize);
+            func_0012E590(target, &actor->pos);
+            func_00106410(grid, target, &cell);
+            index = func_00106070(grid->width, &cell);
+            if (index < 0 || index >= grid->width * grid->height || !(grid->flags[index] & 0x40))
+              index += offset;
+            if (index >= 0 && index < grid->width * grid->height && (grid->flags[index] & 0x40)) {
+              func_00106080(grid->width, index, &cell);
+              func_00106340(grid, &cell, target);
+              func_0012E6D0(&actor->dir, target, &actor->pos);
+              actor->dir.y = 0.0f;
+              length = func_0012E940(&actor->dir);
+              actor->dir.w = length;
+              actor->unk72C = 0;
+              func_0012ECA0(&actor->dir, 1.0f / length);
+              if (actor->anim != -1) {
+                actor->prevGrid = actor->level->grid;
+                actor->prevAnim = actor->anim;
+                actor->anim = func_00106150(grid, owner, 1);
               }
-              if (*(int *)(param_2 + 0x25c) != 0) func_00043A00((int)param_3, *(int *)(param_2 + 0x25c));
-              func_00047040(*(int *)(param_2 + 0x6c));
-              *(int *)(*(int *)(param_2 + 0x6c) + 8) = iVar7;
+              if (actor->follower != 0)
+                func_00043A00(owner, actor->follower);
+              func_00047040(actor->level);
+              actor->level->grid = grid;
               return 1;
             }
-            if (bVar2) break;
-            bVar2 = true;
-            if (local_c == D_001D27B8) local_10 = D_001D27B8;
-            else local_18[0] = D_001D27B8;
+            if (tried)
+              break;
+            tried = true;
+            if (step.x != 0.0f)
+              diff.x = 0.0f;
+            else
+              diff.z = 0.0f;
           }
         }
       }
