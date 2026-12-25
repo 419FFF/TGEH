@@ -330,9 +330,9 @@ void _func_00033000(void *a, char *s)
         anim = object_get_property(a, &D_001D40C8, 0);
       else
         anim = object_get_property(a, &D_001D40B4, 0);
-      FLD(s, 0x3a4) = (float)(unsigned long)anim[0];
-      FLD(s, 0x3a8) = (float)*(volatile unsigned int *)&anim[1];
-
+      volatile unsigned int *range = (volatile unsigned int *)anim;
+      FLD(s, 0x3a4) = (float)range[0];
+      FLD(s, 0x3a8) = (float)range[1];
     }
     else
     {
