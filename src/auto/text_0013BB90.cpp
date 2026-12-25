@@ -220,11 +220,17 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
         if (self[1] == 0) self[1] = func_00116A90(self[0] * 12, 1, 0);
         cnt = 0;
         i = self[0] - 1;
-        for (j = n - 3; i + 1 >= 4; i -= 4, j -= 4) {
-            SORT_VISIT(i, i)
-            SORT_VISIT(i - 1, j + 1)
-            SORT_VISIT(i - 2, j)
-            SORT_VISIT(i - 3, j - 1)
+        if (i + 1 >= 4) {
+            unsigned int index = (unsigned int)i - 2;
+            _ReadWriteBarrier();
+            do {
+                SORT_VISIT(i, i)
+                SORT_VISIT(i - 1, index + 1)
+                SORT_VISIT(i - 2, index)
+                SORT_VISIT(i - 3, index - 1)
+                i -= 4;
+                index -= 4;
+            } while (i >= 3);
         }
         for (; i >= 0; i--) {
             SORT_VISIT(i, i)
