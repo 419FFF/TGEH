@@ -120,65 +120,109 @@ static __declspec(noinline) void func_00126A40(unsigned char h, unsigned char s,
   }
 }
 
-void func_00126B90(unsigned char *dst,int info,unsigned char *src,int stride)
+void func_00126B90(unsigned char *dst, int info, unsigned char *src, int stride)
 {
- extern float D_00331958,D_001E7D6C,D_00331550[],D_001D27D0;
- unsigned int bytes=*(unsigned int*)(info+0x28)>>3;
- if(*(int*)(info+4))src+=(*(unsigned int*)(info+0x14)>>3)**(int*)(info+0x10);
- int rowStep;
- if(*(unsigned int*)(info+0x2c)&0x20)rowStep=0;
- else{
-  rowStep=-2**(int*)(info+0x20)*stride;
-  dst+=(*(int*)(info+0x24)-1)**(int*)(info+0x20)*stride;
- }
- if(*(unsigned int*)(info+0x2c)&0x10){
-  dst+=(*(int*)(info+0x20)-1)*stride;stride=-stride;
- }
- bool compressed;
- int type=*(int*)(info+8);
- compressed=type==9 || type==10 || type==11;
- unsigned int width=*(unsigned int*)(info+0x20);
- unsigned int run=width,advance=bytes;
- for(unsigned int y=0;y<*(unsigned int*)(info+0x24);++y){
-  unsigned int x=0;
-  if(width)do{
-   if(compressed){
-    unsigned char packet=*src;
-    advance=packet&0x80?0:bytes;
-    run=(packet&0x7f)+1;
-    if(x+run>width)return;
-    ++src;
-   }
-   unsigned int count=run;
-   if(count)do{
-    dst[0]=src[0];dst[1]=src[1];dst[2]=src[2];
-    if(bytes!=3)dst[3]=src[3];
-    if((double)D_00331958!=D_001D27B8){
-     unsigned char r=dst[2],g=dst[1],b=dst[0];
-     unsigned char h,s,l;
-     if(func_00126750(r,g,b,&h,&s,&l)){
-      double saturation=(double)(unsigned int)s*D_001D6014+D_00331958;
-      if(saturation>D_001D27B0)saturation=D_001D27B0;
-      else if(saturation<D_001D27B8)saturation=D_001D27B8;
-      s=(unsigned char)(int)(saturation*D_001D27D0);
-      func_00126A40(h,s,l,&r,&g,&b);
-      dst[2]=r;dst[1]=g;dst[0]=b;
-     }
+  extern float D_00331958, D_001E7D6C, D_00331550[];
+  unsigned int bytes = *(unsigned int *)(info + 0x28) >> 3;
+  int rowStep;
+  int step;
+  bool compressed;
+  unsigned int run, advance, x, y, count;
+
+  if (*(int *)(info + 4))
+    src += (*(unsigned int *)(info + 0x14) >> 3) * *(int *)(info + 0x10);
+  if (*(unsigned int *)(info + 0x2c) & 0x20)
+    rowStep = 0;
+  else
+  {
+    rowStep = -2 * (*(int *)(info + 0x20) * stride);
+    dst += (*(int *)(info + 0x24) - 1) * *(int *)(info + 0x20) * stride;
+  }
+  if (*(unsigned int *)(info + 0x2c) & 0x10)
+  {
+    step = -stride;
+    dst += (*(int *)(info + 0x20) - 1) * stride;
+  }
+  else
+    step = stride;
+  switch (*(int *)(info + 8))
+  {
+  case 9:
+    compressed = true;
+    break;
+  case 10:
+    compressed = true;
+    break;
+  case 11:
+    compressed = true;
+    break;
+  default:
+    compressed = false;
+    break;
+  }
+  advance = bytes;
+  run = *(unsigned int *)(info + 0x20);
+  for (y = 0; y < *(unsigned int *)(info + 0x24); y++)
+  {
+    for (x = 0; x < *(unsigned int *)(info + 0x20); x += run)
+    {
+      if (compressed)
+      {
+        advance = (*src & 0x80) ? 0 : bytes;
+        run = (*src & 0x7f) + 1;
+        if (x + run > *(unsigned int *)(info + 0x20))
+          return;
+        src++;
+      }
+      for (count = 0; count < run; count++)
+      {
+        if (bytes == 3)
+        {
+          dst[0] = src[0];
+          dst[1] = src[1];
+          dst[2] = src[2];
+        }
+        else
+        {
+          dst[0] = src[0];
+          dst[1] = src[1];
+          dst[2] = src[2];
+          dst[3] = src[3];
+        }
+        if (D_00331958 != 0.0f)
+        {
+          unsigned char r = dst[2], g = dst[1], b = dst[0];
+          unsigned char h, s, l;
+          if (func_00126750(r, g, b, &h, &s, &l))
+          {
+            float saturation = (float)s * (1.0f / 240.0f) + D_00331958;
+            if (saturation > 1.0f)
+              saturation = 1.0f;
+            else if (saturation < 0.0f)
+              saturation = 0.0f;
+            s = (unsigned char)(saturation * 240.0f);
+            func_00126A40(h, s, l, &r, &g, &b);
+            dst[2] = r;
+            dst[1] = g;
+            dst[0] = b;
+          }
+        }
+        if (D_001E7D6C != 1.0f)
+        {
+          dst[2] = (unsigned char)(D_00331550[dst[2]] * 255.0f);
+          dst[1] = (unsigned char)(D_00331550[dst[1]] * 255.0f);
+          dst[0] = (unsigned char)(D_00331550[dst[0]] * 255.0f);
+        }
+        src += advance;
+        dst += step;
+      }
+      if (!advance)
+        src += bytes;
     }
-    if((double)D_001E7D6C!=D_001D27B0){
-     dst[2]=(unsigned char)(int)((double)D_00331550[dst[2]]*D_001D66D8);
-     dst[1]=(unsigned char)(int)((double)D_00331550[dst[1]]*D_001D66D8);
-     dst[0]=(unsigned char)(int)((double)D_00331550[dst[0]]*D_001D66D8);
-    }
-    src+=advance;dst+=stride;
-   }while(--count);
-   if(!advance)src+=bytes;
-   x+=run;width=*(unsigned int*)(info+0x20);
-  }while(x<width);
-  dst+=rowStep;
- }
- *(int*)&D_00331958=0;
- *(int*)&D_001E7D6C=0x3f800000;
+    dst += rowStep;
+  }
+  D_00331958 = 0.0f;
+  D_001E7D6C = 1.0f;
 }
 
 int __cdecl _func_00126E80(int param_1)
