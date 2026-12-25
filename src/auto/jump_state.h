@@ -87,6 +87,10 @@
     float t;
 #if K & 1
     JumpVec end, start;
+#elif K & 0x1000000
+    JumpVec end;
+#elif K & 0x2000000
+    JumpVec start;
 #endif
     JumpQuery query;
 
