@@ -20,6 +20,19 @@ static __inline void scaleMatrixE5(MtxE5 *m, float s)
     m->m[8] = 0.0f;
     m->m[9] = 0.0f;
 }
+struct VecCtorE5 : Vec3E5 { VecCtorE5(float a, float b, float c) { x = a; y = b; z = c; } };
+static __inline void scaleMatrixVE5(MtxE5 *m, const Vec3E5 &v)
+{
+    m->m[0] = v.x;
+    m->m[5] = v.y;
+    m->m[10] = v.z;
+    m->m[1] = 0.0f;
+    m->m[2] = 0.0f;
+    m->m[4] = 0.0f;
+    m->m[6] = 0.0f;
+    m->m[8] = 0.0f;
+    m->m[9] = 0.0f;
+}
 static __inline void setVecE5(float *dst, Vec3E5 src)
 {
     dst[0] = src.x;
@@ -77,7 +90,7 @@ void func_000E5040(int a, int obj)
             scaleMatrixE5(&r, owner->items[i].scale);
             func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &mp);
             func_0012F7A0(&p, mp);
-            setVecE5(&r.m[12], p);
+            copyVecE5(&r.m[12], &p);
             func_001105E0(*(int *)(owner->items[i].obj + 0x2c), &r, 0);
             func_00110000(*(int *)(owner->items[i].obj + 0x2c));
             func_00110330(*(int *)(owner->items[i].obj + 0x2c), 1);
