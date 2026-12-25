@@ -11,108 +11,116 @@ struct IV3BD10 { int x, y, z; };
 
 void func_0003BED0(int p1, int p2)
 {
-  int anim_is_playing(...);
-  int *object_get_property(...);
-  extern char D_001D3D3C, D_001D466C;
-  int anim_play(...);
+  int func_000A2370(...);
+  int *func_0009C7A0(...);
+  extern char D_001D3D3C;
+  extern char D_001D466C;
+  int func_000A22B0(...);
   int func_001031A0(...);
   int func_00103960(...);
-  int vec3_sub(...);
+  int func_0012E6D0(...);
   int func_00100270(...);
   int func_00011CB0(...);
   int func_0012E750(...);
   int func_00110420(...);
   int func_00110480(...);
   extern float D_001D27B0, D_001D2BB4, D_001E461C, D_001D2E24, D_001D4270;
-  extern int g_player;
+  extern int D_00307DF8;
   float func_0012EA60(...);
-  int func_0012ECA0(...);
-  int vec3_add_to(...);
+  int func_0012ECA0(void *, float);
+  int func_0012E590(...);
   int func_00110060(...);
-  int vec3_add(...);
+  int func_0012E5F0(...);
   int func_001105E0(...);
   int func_0012F7A0(...);
   int func_0012F5B0(...);
   int func_0012E650(...);
   int func_00102E80(...);
   int func_001100A0(...);
-  int *s = (int *)p2;
-  float *sf = (float *)p2;
-  int *r;
-  int base;
-  int obj;
-  int loc[3];
-  int ret;
-  float f, f2;
-  int *pv;
-  float v60[3];
-  char v6c[12];
-  char m50[48];
-  char m20[28];
 
-  switch (s[200]) {
+  switch (*(int *)(p2 + 0x320))
+  {
   case 2:
-    if (anim_is_playing(p1 + 0x64) != 0) return;
-    s[0x27] = 0;
-    loc[0] = 0; loc[1] = 0; loc[2] = 0;
-    s[0] = 2;
-    base = *(int *)(s[0xc4] + 4);
-    vec3_sub(loc, base, base + 0x10);
-    r = (int *)func_00100270(*(int *)s[0xc9], s[0xc9], loc, 0x41200000, 0);
-    base = *(int *)(s[0xc4] + 4);
-    vec3_sub((int)r + 0x50, base + 0x10, base);
-    func_00011CB0((int)r + 0x10, s + 0xcc);
-    func_0012E750((int)r + 0x5c);
-    func_00110420(*(int *)s[0xc9], **(int **)(*(int *)s[0xc9] + 0x2c));
-    func_00110480(s[0xdf], *(int *)s[0xc9], 0);
+  {
+    V3BD10 loc;
+    int obj;
+    if (func_000A2370(p1 + 0x64) != 0)
+      return;
+    *(int *)(p2 + 0x9c) = 0;
+    loc.x = 0.0f;
+    loc.y = 0.0f;
+    loc.z = 0.0f;
+    *(int *)p2 = 2;
+    int base = *(int *)(*(int *)(p2 + 0x310) + 4);
+    func_0012E6D0(&loc, base, base + 0x10);
+    obj = func_00100270(**(int **)(p2 + 0x324), *(int *)(p2 + 0x324), &loc, 0x41200000, 0);
+    base = *(int *)(*(int *)(p2 + 0x310) + 4);
+    func_0012E6D0(obj + 0x50, base + 0x10, base);
+    func_00011CB0(obj + 0x10, p2 + 0x330);
+    func_0012E750(obj + 0x5c);
+    func_00110420(**(int **)(p2 + 0x324), **(int **)(**(int **)(p2 + 0x324) + 0x2c));
+    func_00110480(*(int *)(p2 + 0x37c), **(int **)(p2 + 0x324), 0);
     return;
+  }
+
   case 0:
-    if (anim_is_playing(p1 + 0x64) != 0) return;
-    s[200] = 1;
-    pv = object_get_property(p1, &D_001D3D3C, 0);
-    anim_play(p1 + 0x64, 2, pv[0], pv[1], pv[2], 0);
-    func_001031A0(s[0xe0], 0);
-    func_00103960(s[0xe0], p1, 1);
-    s[0xe1] = 0x3e4ccccd;
+  {
+    if (func_000A2370(p1 + 0x64) != 0)
+      return;
+    *(int *)(p2 + 0x320) = 1;
+    int *prop = func_0009C7A0(p1, &D_001D3D3C, 0);
+    func_000A22B0(p1 + 0x64, 2, prop[0], prop[1], prop[2], 0);
+    func_001031A0(*(int *)(p2 + 0x380), 0);
+    func_00103960(*(int *)(p2 + 0x380), p1, 1);
+    *(float *)(p2 + 0x384) = 0.2f;
+  }
+
   case 1:
-    break;
-  default:
-    return;
+  {
+    M3BD10 mtx;
+    union { V3BD10 v; int w[4]; } pos;
+    int angles[3];
+    V3BD10 dir;
+    int node;
+    float t, dist;
+
+    if (*(float *)(p2 + 0x384) < D_001D27B0)
+    {
+      *(float *)(p2 + 0x384) += 0.02f;
+      if (*(float *)(p2 + 0x384) > D_001D27B0)
+        *(float *)(p2 + 0x384) = 1.0f;
+      func_001031A0(*(int *)(p2 + 0x380), *(int *)(p2 + 0x384));
+    }
+    t = *(float *)(p2 + 0x314) += D_001E461C;
+    dist = t * *(float *)(p2 + 0x31c) * t;
+    func_0012E6D0(&dir, *(int *)(*(int *)(p2 + 0x310) + 4) + 0x10, *(int *)(*(int *)(p2 + 0x310) + 4));
+    func_0012EA60(&dir);
+    func_0012ECA0(&dir, dist);
+    func_0012E590(&dir, *(int *)(*(int *)(p2 + 0x310) + 4));
+    func_00110060(**(int **)(p2 + 0x324), &mtx);
+    func_0012E5F0((char *)&mtx + 0x30, &dir, p2 + 0x370);
+    func_001105E0(**(int **)(p2 + 0x324), &mtx, 0);
+    func_00110420(**(int **)(p2 + 0x324), **(int **)(**(int **)(p2 + 0x324) + 0x2c));
+    func_00110480(**(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c), **(int **)(p2 + 0x324), 0);
+    V3BD10 *src = **(V3BD10 ***)(p2 + 0x324);
+    pos.v = *src;
+    pos.v.y -= D_001D2E24;
+    func_0012F7A0(&pos, &mtx);
+    func_0012F5B0(angles, p2 + 0x104, p2 + 0x10);
+    func_0012E650(&pos, angles);
+    int *out = (int *)(p2 + 0x40);
+    out[0] = pos.w[0];
+    out[1] = pos.w[1];
+    out[2] = pos.w[2];
+    if (*(float *)(p2 + 0x318) - D_001D4270 < dist)
+    {
+      *(int *)(p2 + 0x320) = 2;
+      func_00102E80(*(int *)(p2 + 0x380));
+      int *prop = func_0009C7A0(p1, &D_001D466C, 0);
+      func_000A22B0(p1 + 0x64, 1, prop[0], prop[1], prop[2], 0x3e4ccccd);
+    }
+    func_001100A0(*(int *)(p1 + 0x2c), &node);
+    func_001105E0(*(int *)(*(int *)(p2 + 0x380) + 0x2c), node, 0);
   }
-  if (sf[0xe1] < D_001D27B0) {
-    sf[0xe1] = sf[0xe1] + D_001D2BB4;
-    if (D_001D27B0 < sf[0xe1]) s[0xe1] = 0x3f800000;
-    func_001031A0(s[0xe0], s[0xe1]);
   }
-  f = D_001E461C + sf[0xc5];
-  sf[0xc5] = f;
-  f2 = f * sf[199] * f;
-  base = *(int *)(s[0xc4] + 4);
-  vec3_sub(loc, base + 0x10, base);
-  func_0012EA60(loc);
-  func_0012ECA0(loc, f2);
-  vec3_add_to(loc, *(int *)(s[0xc4] + 4));
-  func_00110060(*(int *)s[0xc9], m50);
-  vec3_add(m20, loc, s + 0xdc);
-  func_001105E0(*(int *)s[0xc9], m50, 0);
-  func_00110420(*(int *)s[0xc9], **(int **)(*(int *)s[0xc9] + 0x2c));
-  func_00110480(**(int **)(*(int *)(g_player + 0x2c) + 0x2c), *(int *)s[0xc9], 0);
-  pv = *(int **)s[0xc9];
-  v60[0] = *(float *)&pv[0];
-  v60[1] = *(float *)&pv[1] - D_001D2E24;
-  v60[2] = *(float *)&pv[2];
-  func_0012F7A0(v60, m50);
-  func_0012F5B0(v6c, s + 0x41, s + 4);
-  func_0012E650(v60, v6c);
-  *(float *)&s[0x11] = v60[1];
-  *(float *)&s[0x10] = v60[0];
-  *(float *)&s[0x12] = v60[2];
-  if (sf[0xc6] - D_001D4270 < f2) {
-    s[200] = 2;
-    func_00102E80(s[0xe0]);
-    pv = object_get_property(p1, &D_001D466C, 0);
-    anim_play(p1 + 0x64, 1, pv[0], pv[1], pv[2], 0x3e4ccccd);
-  }
-  func_001100A0(*(int *)(p1 + 0x2c), &ret);
-  func_001105E0(*(int *)(s[0xe0] + 0x2c), ret, 0);
 }
