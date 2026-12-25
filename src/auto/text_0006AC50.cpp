@@ -86,7 +86,7 @@ bool func_0006AC50(Motion6AC50 *p)
     void func_0012E590(float *, float *);
 
     float up[3];
-    __declspec(align(16)) float start[3];
+    float start[4];
     up[0] = 0.0f;
     up[1] = 1.0f;
     up[2] = 0.0f;
