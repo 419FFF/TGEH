@@ -250,7 +250,7 @@ void func_00064460(char *player, float y)
 
 void func_00064B50(int a, char b, char c)
 {
- extern int D_002F769C; extern int D_002F76A0;
+ extern int D_002F769C; static int D_002F76A0;
  switch (D_002F769C) {
  case 4:
   if (b || c) D_002F76A0 = D_002F76A0 == 3 ? 7 : 3;
@@ -271,6 +271,8 @@ void func_00064B50(int a, char b, char c)
   } else if (c) {
    switch (D_002F76A0) { case 3: D_002F76A0 = 5; break; case 5: D_002F76A0 = 7; break; case 7: D_002F76A0 = 3; break; }
   }
+  break;
+ case 3:
   break;
  case 5:
   if (b || c) D_002F76A0 = D_002F76A0 == 4 ? 7 : 4;
@@ -298,60 +300,3 @@ void func_00064B50(int a, char b, char c)
   break;
  }
 }
-
-void _func_00064DF0(void)
-{
-  extern V3_00064DF0 D_001E3B48, D_001E3B54, D_001E3B60;
-  extern V3_00064DF0 D_002F7700, D_002F7724, D_002F76F0;
-  extern float D_002F76FC;
-  extern int D_002F770C;
-  extern int D_002F7718;
-  extern int D_002F7714, D_002F771C;
-  extern char D_001D5580;
-  extern int _func_001229B0(...);
-  extern int _func_00063F30(...);
-  D_002F7714 = 0;
-  D_002F771C = 0;
-  D_002F7700 = D_001E3B54;
-  D_002F7724 = D_001E3B48;
-  D_002F76F0 = D_001E3B60;
-  D_002F76FC = 0.0f;
-  D_002F770C = 5;
-  D_002F7718 = _func_001229B0(&D_001D5580);
-  _func_00063F30(D_002F7718, 0x4019999a, 0x404ccccd);
-}
-
-void func_00064EA0(void) {
-    extern int D_002F7718;
-    int func_00110760(...);
-    func_00110760(D_002F7718);
-}
-
-void func_00064EB0(int param_1)
-{
-  int func_00110300(...);
-  extern char D_001D5590;
-  void func_00110060(...);
-  extern char D_002F76B0;
-  int func_00110480(...);
-  extern int D_002F7718;
-  int func_00110330(...);
-  struct Local {
-    static void reparent(int frame) { int func_00110420(...); func_00110420(**(int **)(frame + 0x2c), frame); }
-  };
-  if (param_1 != 0) {
-    D_002F7720 = param_1;
-    D_002F7730 = func_00110300(*(int *)(param_1 + 0x2c), &D_001D5590, 0x18);
-    func_00110060(*(int *)(param_1 + 0x2c), &D_002F76B0);
-    Local::reparent(*(int *)(D_002F7720 + 0x2c));
-    func_00110480(D_002F7718, *(int *)(D_002F7720 + 0x2c), 8);
-    func_00110330(*(int *)(D_002F7720 + 0x2c), 0);
-  }
-}
-
-bool func_00064F30(void)
-{
-  extern undefined4 D_002F7714;
-  return D_002F7714 == 0;
-}
-
