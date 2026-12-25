@@ -716,7 +716,7 @@ HeapEntry * __stdcall func_0010C7B9(Heap *heap, HeapSegment *seg, unsigned int *
       if (heap->commit != 0)
         status = heap->commit(heap, &address, size);
       else
-        status = __imp__NtAllocateVirtualMemory(&address, 0, size, 0x1000, 4);
+        status = _imp__NtAllocateVirtualMemory(&address, 0, size, 0x1000, 4);
       if (status < 0)
         return 0;
       seg->uncommittedPages -= *size >> 12;
