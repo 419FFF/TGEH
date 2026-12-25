@@ -449,6 +449,18 @@ void func_001339F0_callers_stand_in(int stage, int type, int value)
 }
 
 extern "C" void __stdcall func_0014BB30(int, int);
+/* Sets one of a stage's deferred texture states through the game's cache of them. */
+static __forceinline void SetDeferredTextureState(int stage, int type, int value)
+{
+    extern int D_00332458[][32], D_00159EF0[][32];
+    extern int D_00159EE8;
+    if (D_00332458[stage][type] != value) {
+        D_00159EE8 |= 1 << stage;
+        D_00159EF0[stage][type] = value;
+        D_00332458[stage][type] = value;
+    }
+}
+
 static __declspec(noinline) void func_00133AD0(unsigned char idx, unsigned char flags, int v)
 {
     extern int D_00332380[];
