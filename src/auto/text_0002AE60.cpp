@@ -184,13 +184,13 @@ void func_00130DD0(SwingVec *, SwingVec *, SwingVec *, float);
 void func_0012E650(SwingVec *, SwingVec *);
 void func_00107C40(int, SwingObject *, SwingObject *);
 static __forceinline bool float_equal(float a, float b) { return a == b; }
-static __forceinline bool sphere_hits(SwingObject *object, SwingVec *center, int radius, SwingMtx *mtx, int damage)
+static __forceinline bool sphere_hits(SwingObject *object, SwingVec *center, int radius, SwingMtx *mtx, float damage)
 {
-    return func_00012360(object, center, radius, mtx, damage);
+    return func_00012360(object, center, radius, mtx, (int)damage);
 }
-static __forceinline bool box_hits(SwingObject *object, SwingVec *pos, SwingVec *size, SwingMtx *mtx, int damage)
+static __forceinline bool box_hits(SwingObject *object, SwingVec *pos, SwingVec *size, SwingMtx *mtx, float damage)
 {
-    return func_00012120(object, pos, size, mtx, damage);
+    return func_00012120(object, pos, size, mtx, (int)damage);
 }
 extern float D_001E461C, D_00307DB4;
 extern float D_002ED3F8, D_002ED3FC, D_002ED400, D_002ED404;
@@ -223,7 +223,7 @@ void func_0002AE60(SwingObject *object)
             float angle = vec3_length(&dir) / object->size.z;
             self->roll = D_00313B54 != 5 ? self->roll - angle : self->roll + angle;
             func_000473B0(&self->roll);
-            if (0.0f == self->hopTimer) {
+            if (self->hopTimer == 0.0f) {
                 self->hopVel -= D_001E461C * 2000.0f;
                 self->hop += self->hopVel * D_001E461C;
                 if (self->hop <= 0.0f) {
@@ -286,7 +286,7 @@ void func_0002AE60(SwingObject *object)
                 break;
             self->sinkState = 4;
             self->sinkTime = 0;
-            dir.y += self->sinkDepth + self->sink;
+            dir.y += self->sink + self->sinkDepth;
             self->sink = -self->sinkDepth;
             if (self->otherNode) {
                 if (!self->otherNode->unk2C)
@@ -395,7 +395,7 @@ void func_0002AE60(SwingObject *object)
     func_0012FE20(&tilt, self->angleX, 0.0f, self->angleZ);
     func_0012F160(&base, &tilt, &yaw);
     func_0012F120(&rollMtx);
-    if (0.0f != self->roll) {
+    if (self->roll != 0.0f) {
         func_00130590(&base);
         move.x = dir.x;
         move.y = dir.y;
@@ -451,11 +451,9 @@ void func_0002AE60(SwingObject *object)
             bool alive = func_00011D20(PLAYER);
             bool hit;
             if (object->shape == 2) {
-                int damage = (int)*self->damage;
-                hit = func_00012360(object, &object->center, object->centerRadius, &world, damage);
+                hit = func_00012360(object, &object->center, object->centerRadius, &world, (int)*self->damage);
             } else {
-                int damage = (int)*self->damage;
-                hit = func_00012120(object, &object->pos, &object->size, &world, damage);
+                hit = func_00012120(object, &object->pos, &object->size, &world, (int)*self->damage);
             }
             if (hit && self->moving == 1) {
                 if (self->breaks == 2) {
