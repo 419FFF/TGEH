@@ -331,7 +331,7 @@ void _func_00033000(void *a, char *s)
       else
         anim = object_get_property(a, &D_001D40B4, 0);
       FLD(s, 0x3a4) = (float)(unsigned long)anim[0];
-      FLD(s, 0x3a8) = (float)(unsigned long)anim[1];
+      FLD(s, 0x3a8) = (float)*(volatile unsigned int *)&anim[1];
 
     }
     else
