@@ -13,6 +13,9 @@ extern undefined D_001D8DAC, D_001D8DF0, D_001D8DCC, D_001D8D58, D_001D8D80, D_0
   D_001D8D40, D_001D8D70, D_001D8D34, D_001D8D60, D_001D8DC0, D_001D8DFC, D_001D8D4C,
   D_001D8D78, D_001D8D88, D_001D8D68, D_001D8D98, D_001D8D20, D_001D8DE4, D_001D8D2C;
 int func_000688D0(...);
+extern undefined D_001D8DA0;
+/* Each state has its own handler per event; the linker folded all the empty ones into func_000688D0. */
+template <int State, int Event> struct EmptyHandler { static void func_000688D0(); };
 int func_000DD510(...); int func_000DD240(...); int func_000DEB50(...); int func_000DDB30(...);
 int func_000C7D70(...); int func_000C7D90(...); int func_000C76D0(...); int func_000C39F0(...);
 int func_000C6D70(...); int func_000C5630(...); int func_000C7D20(...);
