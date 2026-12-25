@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Mtx44 { float m[16]; };
 struct HitInfo { int unk0; int unk4; Mtx44 mtx; int unk48; float unk4C; };
 struct LadderVec {
