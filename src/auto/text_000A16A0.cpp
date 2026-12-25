@@ -2,6 +2,10 @@
 #include "common.h"
 #include "ghidra.h"
 struct P8_000A1F10 { int a; int b; };
+struct AnimEntry { char pad_00[0xc]; char *name; int unk10; int type; };
+struct AnimArchive { char pad_00[0xc]; char *prefix; unsigned int count; AnimEntry *entries; };
+struct AnimItem { int *data; AnimEntry *entry; };
+struct AnimSet { char pad_00[0xc]; unsigned short num; AnimItem *items; int unk14; AnimArchive *arc; char suffix[0x20]; };
 struct S8_2070 { int a; int b; };
 struct AnimPlayback_2070 {
   char pad_00[0x20];
