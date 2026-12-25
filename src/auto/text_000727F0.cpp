@@ -305,7 +305,7 @@ char func_00073250(void) {
 #pragma intrinsic(strcpy)
 extern "C" unsigned int strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
-int *__fastcall func_00073260(int *a, int unused, int *b, int *c, int *d, int *e, int *f, int *g, int *h, int *i)
+static __declspec(noinline) int *func_00073260(int *a, int *b, int *c, int *d, int *e, int *f, int *g, int *h, int *i)
 {
   void *func_00116A90(int, int, int);
   int n = (a != 0) + (b != 0) + (c != 0) + (d != 0) + (e != 0) + (f != 0) + (g != 0) + (h != 0) + (i != 0) + 1;
@@ -334,6 +334,14 @@ int *__fastcall func_00073260(int *a, int unused, int *b, int *c, int *d, int *e
   *out = (int)dash;
   *dash = 0x2d;
   return base;
+}
+
+/* STAND-IN, not in the game: the static above is only emitted, with the original's argument in ebx, when a caller is
+   in the same file. Its real callers are in text_00076760.cpp and text_00077190.cpp. Remove this function when those
+   files are joined with this one. */
+int *func_00073260_callers_stand_in(int *a, int *b, int *c, int *d, int *e, int *f, int *g, int *h, int *i)
+{
+  return func_00073260(a, b, c, d, e, f, g, h, i);
 }
 
 void func_000733C0(void)
