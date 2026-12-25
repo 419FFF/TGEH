@@ -4,6 +4,16 @@
 #include <xmmintrin.h>
 struct Row4 { float v[4]; };
 struct Row3 { float x, y, z; };
+struct Vec4W
+{
+  float x, y, z, w;
+  __forceinline void SetCross(const Vec4W &a, const Vec4W &b)
+  {
+    x = a.y * b.z - a.z * b.y;
+    y = a.z * b.x - a.x * b.z;
+    z = a.x * b.y - a.y * b.x;
+  }
+};
 static __forceinline void CrossPtr(float *o, float *a, float *b)
 {
   o[0] = a[1] * b[2] - a[2] * b[1];
