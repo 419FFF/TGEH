@@ -69,7 +69,15 @@ static __declspec(noinline) float func_0001F630(int param_1)
   return func_0012E8C0(v, m1);
 }
 
-float standIn_0001F630(int param_1) { return func_0001F630(param_1); }
+float standIn_0001F630(int param_1)
+{
+  void standInUse(int);
+  float d = func_0001F630(param_1);
+  standInUse(param_1);
+  d += func_0001F630(param_1);
+  standInUse(param_1);
+  return d;
+}
 
 void func_0001F710(int param_1)
 {
