@@ -422,8 +422,7 @@ int __stdcall func_0010C1D8(int h, int b, int check, int *buf) {
     if (r < 0) goto fail;
     if (io[1] != 0x1c) goto bad;
     size = buf[6];
-    if (size > 0x88) goto clamp;
-read:
+    if (size > 0x88) size = 0x88;
     r = NtReadFile((void*)h, 0, 0, 0, io, buf + 7, size - 0x1c, 0);
     if (r < 0) goto fail;
     if (io[1] != size - 0x1c) {
@@ -447,9 +446,6 @@ fail:
         }
     }
     return 1;
-clamp:
-    size = 0x88;
-    goto read;
 }
 #pragma optimize("", on)
 int __stdcall func_0010C2B9(unsigned int flags, unsigned char *s1, int n1, unsigned char *s2, int n2)
@@ -779,3 +775,14 @@ HeapEntry * __stdcall func_0010C7B9(Heap *heap, HeapSegment *seg, unsigned int *
 }
 
 #pragma optimize("", on)
+static __forceinline unsigned char CurrentIrql0010BA25(void)
+{
+  return __readfsbyte(0x24);
+}
+
+static __forceinline void SetLastNtError0010BA25(long status)
+{
+  void __stdcall func_0010AAD1(long);
+  if (CurrentIrql0010BA25() < 2 && *(int *)(__readfsdword(0x28) + 0x28) != 0)
+    func_0010AAD1(status);
+}
