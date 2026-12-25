@@ -290,6 +290,13 @@ void __fastcall _func_001235F0(int *s)
     p[0x6d] = 0;
 }
 
+/* STAND-IN, not in the game: a static _func_001235F0 is only emitted, with the original's argument in esi, when a
+   caller is in the same file. Its real callers are elsewhere. */
+void _func_001235F0_callers_stand_in(int *s)
+{
+    _func_001235F0(s);
+}
+
 int _func_0011FED0(...);
 int _func_0012F730(...);
 float _func_0012E9D0(...);
