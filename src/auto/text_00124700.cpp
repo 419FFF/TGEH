@@ -8,6 +8,9 @@ extern "C" unsigned int strlen(const char *);
 extern "C" void * __cdecl memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
 struct S_125350 { short a; short pad; int b; int c; };
+struct SortInfo { int unk0; float nearZ; float farZ; char padC[7]; unsigned char flags; };
+struct SortItem { int unk0, unk4; int frame; void *data; char pad10[0x54 - 0x10]; SortInfo *info; char pad58[0x64 - 0x58]; float depth; float alpha; char pad6C[0x70 - 0x6C]; void *extra; };
+struct SortGroup { char pad0[0x2A]; short count; };
 struct RNode { unsigned char k[4]; RNode *next; };
 extern unsigned int D_001DF6B8;
 extern unsigned char D_001DF6BC;
