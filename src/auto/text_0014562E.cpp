@@ -251,19 +251,13 @@ static __forceinline int GetSystemCodePage(int codepage)
     return codepage;
 }
 int func_00145F63(int arg) {
-    extern int _D_001E26C0;
-    extern int D_0037BA0C;
     extern int D_0037C098;
     extern unsigned char D_0037C1E0[];
     int result = -1;
     int slot = 0;
     _func_00143691(0xd);
     __try {
-    D_0037BCB0 = 0;
-    if (arg == -4) {
-        D_0037BCB0 = 1;
-        arg = D_0037BA0C;
-    }
+    arg = GetSystemCodePage(arg);
     if (arg != D_0037C1A4) {
         slot = D_0037C098;
         if (slot == 0 || *(int *)slot != 0) {
@@ -295,18 +289,11 @@ int func_00145F63(int arg) {
     } else {
         result = 0;
     }
-    } __finally {
-        void (*unlock)(void) = func_0014607B;
-        unlock();
-    }
+    } __finally { int func_001435DF(...); func_001435DF(13); }
     return result;
 }
 
 #pragma optimize("", on)
-void func_0014607B(void) {
-    int func_001435DF(...);
-    func_001435DF(13);
-}
 
 int _func_00146084(int arg)
 {
