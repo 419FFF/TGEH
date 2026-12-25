@@ -439,14 +439,17 @@ static __declspec(noinline) void _func_00133AB0(unsigned char stage, int texture
    a caller is in the same file. Their real callers (_func_00133DD0 and _func_00133F30) were in this file in the
    original, but the analysis put them in text_00133DD0.cpp and text_00133F30.cpp. Remove this function when those
    files are joined with this one. */
+static __declspec(noinline) void func_00133AD0(unsigned char idx, unsigned char flags, int v);
+
 void func_001339F0_callers_stand_in(int stage, int type, int value)
 {
     _func_001339F0(stage, type, value);
     _func_00133AB0(stage, 0);
+    func_00133AD0(stage, type, value);
 }
 
 extern "C" void __stdcall func_0014BB30(int, int);
-void func_00133AD0(unsigned char idx, unsigned char flags, int v)
+static __declspec(noinline) void func_00133AD0(unsigned char idx, unsigned char flags, int v)
 {
     extern int D_00332380[];
     extern int D_00332458[], D_0033245C[], D_00159EF0[], D_00159EF4[];
