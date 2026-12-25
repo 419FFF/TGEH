@@ -621,6 +621,10 @@
         if (*(float **)&self->jump.state == (float *)6) {
             self->arg.i = 1;
         } else {
+#elif K & 0x8000000
+        if (*(volatile int *)&self->jump.state == 6) {
+            self->arg.i = 1;
+        } else {
 #elif K & 0x100000
         if (jump->state == 6) {
             self->arg.i = 1;
