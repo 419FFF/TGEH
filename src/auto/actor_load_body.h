@@ -71,8 +71,11 @@
     desc.rest[0] = D_0030C4A0[i] * 16 + D_0030BFE8[i];
     D_0030C4A0[i] += count;
     unsigned int out = 0;
-#if V & 4
-    for (unsigned int j = 0; j < f->n; j++) {
+  #if defined(J_INIT)
+      for (J_INIT; j < f->n; j++) {
+  #define J j
+  #elif V & 4
+      for (unsigned int j = 0; j < f->n; j++) {
 #define J j
 #else
     for (i = 0; i < f->n; i++) {
