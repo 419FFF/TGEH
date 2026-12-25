@@ -286,6 +286,20 @@ void func_00087AF0(int *param_1, undefined4 param_2)
   func_0011CFC0(param_2, 0x41200000);
 }
 
+void func_00087CC0(int param_1, int param_2)
+{
+  int func_00116A90(...);
+  int func_0011DED0(...);
+  undefined4 *puVar1;
+
+  puVar1 = (undefined4 *)func_00116A90(4,1,0);
+  *(undefined4 **)(param_1 + 0x17c) = puVar1;
+  *puVar1 = 0;
+  *(undefined4 *)(param_2 + 0x11c) = 4;
+  *(undefined4 *)(param_2 + 0x120) = 5;
+  func_0011DED0(param_1);
+}
+
 void func_00087D00(int param_1)
 {
   int func_0011E3D0(...);
