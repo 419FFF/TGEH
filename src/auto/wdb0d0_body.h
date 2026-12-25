@@ -42,7 +42,7 @@
         lim = -910.0f;
         if (!s->b4)
             lim = -885.0f;
-        s->pos[1] += s->vel[1];
+        s->pos[1] = s->vel[1] + s->pos[1];
         lim = HOME_Y + lim;
         if (s->pos[1] < lim) {
             ((V3 *)v3)->set(HOME_X, lim + 1.0f, HOME_Z);
