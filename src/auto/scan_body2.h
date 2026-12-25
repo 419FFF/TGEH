@@ -296,6 +296,67 @@
         }
     }
     return found;
+#endif
+#ifndef BEGIN
+#define BEGIN F_BEGIN
+#endif
+#ifndef END
+#define END F_END
+#endif
+#ifndef SET3
+#define SET3 F_SET3
+#endif
+#ifndef SET2
+#define SET2 F_SET2
+#endif
+#ifndef POS
+#define POS F_POS
+#endif
+#ifndef MCOPY
+#define MCOPY F_MCOPY
+#endif
+#ifndef NORMAL
+#define NORMAL F_NORMAL
+#endif
+#ifndef EDGE
+#define EDGE F_EDGE
+#endif
+#ifndef PA
+#define PA F_PA
+#endif
+#ifndef PB
+#define PB F_PB
+#endif
+#ifndef SIZE1
+#define SIZE1 F_SIZE1
+#endif
+#ifndef SIZE2
+#define SIZE2 F_SIZE2
+#endif
+#ifndef EXT2
+#define EXT2 F_EXT2
+#endif
+#ifndef TCALC
+#define TCALC F_TCALC
+#endif
+#ifndef SIDE
+#define SIDE F_SIDE
+#endif
+#ifndef UP
+#define UP F_UP
+#endif
+#ifndef V1D
+#define V1D F_V1D
+#endif
+#ifndef TESTBOX1
+#define TESTBOX1 F_TESTBOX1
+#endif
+#ifndef TESTBOX2
+#define TESTBOX2 F_TESTBOX2
+#endif
+#ifndef TESTBOX3
+#define TESTBOX3 F_TESTBOX3
+#endif
     int arrB[500];
     int arrA[500];
     Edge6B690 edges[60];
