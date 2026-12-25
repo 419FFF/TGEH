@@ -117,40 +117,6 @@ struct SwingHits { SwingHit hits[201]; int count; };
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-static __forceinline void swing_break(SwingObject *object, Swing *self)
-{
-    void func_00029D50(SwingObject *);
-    self->dying = 1;
-    self->moving = 0;
-    if (self->turning == 1) {
-        self->turning = 0;
-        _ReadWriteBarrier();
-        self->sinkState = 0;
-        self->bobbing = 0;
-    } else {
-        self->sinkState = 0;
-        self->bobbing = 0;
-    }
-    object->solid = 0;
-    func_00029D50(object);
-}
-static __forceinline void swing_break2(SwingObject *object, Swing *self)
-{
-    void func_00029D50(SwingObject *);
-    self->dying = 1;
-    self->moving = 0;
-    if (self->turning == 1) {
-        self->turning = 0;
-        self->sinkState = 0;
-        self->bobbing = 0;
-    } else {
-        _ReadWriteBarrier();
-        self->sinkState = 0;
-        self->bobbing = 0;
-    }
-    object->solid = 0;
-    func_00029D50(object);
-}
 static __forceinline void swing_die(SwingObject *object, Swing *self)
 {
     void func_00029D50(SwingObject *);
@@ -158,6 +124,7 @@ static __forceinline void swing_die(SwingObject *object, Swing *self)
     self->moving = 0;
     if (self->turning == 1) {
         self->turning = 0;
+        _ReadWriteBarrier(); /* keeps the shared stores from being hoisted above the branch */
         self->sinkState = 0;
         self->bobbing = 0;
     } else {
