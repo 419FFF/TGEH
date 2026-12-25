@@ -211,6 +211,9 @@ __forceinline void Set3(Vec6B690 &v, float x, float y, float z)
 #define F_TESTBOX2(D) F_EXT(D, size) F_MCOPY(D.m, M1);
 #define F_TESTBOX3(D) F_MCOPY(D.m, M2); D.ext[0] = ext[0]; D.ext[1] = ext[1]; D.ext[2] = ext[2];
 
+#define F_SIZE_BOX(v) F_SET3(v, 15.0f, 30.0f, 10.0f)
+#define F_TESTBOX_COPY(D, m_, e_) F_MCOPY(D.m, m_); D.ext[0] = e_[0]; D.ext[1] = e_[1]; D.ext[2] = e_[2]
+
 #pragma optimize("gty", on)
 /* Unit normal of a triangle. */
 __forceinline void TriNormal(Tri6B690 *tri, Vec6B690 &normal)
@@ -270,7 +273,7 @@ inline void EndQuery()
 #pragma optimize("gty", on)
 bool _func_0006B690(float *a, float *b, List6B690 *c, float *d, float *e, float *f, float *g, float h, int *outA, int *outB)
 {
-#define K (2 | 64 | 256 | 0x400000 | 4096)
+#define K (2 | 64 | 256 | 0x400000 | 4096 | 128)
 #include "scan_body.h"
     return found;
 }
