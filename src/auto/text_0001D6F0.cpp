@@ -2,6 +2,24 @@
 #include "common.h"
 #include "ghidra.h"
 
+/* The same code as the func_000204F0 of text_000204F0.cpp: this file has its own static copy (the pointer
+   arrives in eax), which the linker folded with that one. */
+static __declspec(noinline) void func_000204F0(int p)
+{
+  int *q = (int *)(p + 0x17c);
+  q[0] = 0;
+  q[1] = 0x3f800000;
+  q[2] = 0x3f800000;
+  q[3] = 0x3f800000;
+  q[4] = 0x3f800000;
+  q[5] = 0x3f800000;
+  q[6] = 0x3f800000;
+  q[7] = 0x3f800000;
+  q[8] = 0x3f800000;
+  q[9] = 0;
+}
+static __declspec(noinline) void func_0001E500(int p);
+
 void func_0001D6F0(void)
 {
   volatile unsigned int new_var7;
