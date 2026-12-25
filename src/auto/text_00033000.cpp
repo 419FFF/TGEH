@@ -333,6 +333,7 @@ void _func_00033000(void *a, char *s)
         anim = object_get_property(a, &D_001D40B4, 0);
       unsigned int *range = (unsigned int *)anim;
       FLD(s, 0x3a4) = (float)range[0];
+      _ReadWriteBarrier();
       FLD(s, 0x3a8) = (float)range[1];
     }
     else
