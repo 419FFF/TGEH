@@ -22,6 +22,7 @@ extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void*);
 struct PadState { int a, b, c, d, e; short f; };
 #pragma pack(pop)
 struct PadDev { int pad[0x1e]; int handle; int pad2[3]; };
+struct PadPort { char input[0x5c]; char caps[0x1c]; int handle; int flags[3]; };
 #include <string.h>
 struct Matrix16 { float m[16]; };
 extern float _D_00334E50[4][16];
@@ -217,27 +218,15 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
         if (self[1] == 0) self[1] = func_00116A90(self[0] * 12, 1, 0);
         cnt = 0;
         i = self[0] - 1;
-#define VISIT(k, s) \
-        p = verts + (k) * stride; \
-        if (!(*(float *)(p + 0x20) <= 0.0f)) { \
-            z = m12 * *(float *)(p + 4) + m02 * *(float *)p + m22 * *(float *)(p + 8) + m32; \
-            if (!(z < 0.0f) && !(z > D_001D2888)) { \
-                *(float *)(self[1] + cnt * 12) = z; \
-                *(int *)(self[1] + cnt * 12 + 4) = self[1] + cnt * 12 + 12; \
-                *(int *)(self[1] + cnt * 12 + 8) = (s); \
-                cnt++; \
-            } \
-        }
-        for (j = i - 2; i + 1 >= 4; i -= 4, j -= 4) {
-            VISIT(i, i)
-            VISIT(i - 1, j + 1)
-            VISIT(i - 2, j)
-            VISIT(i - 3, j - 1)
+        for (j = n - 3; i + 1 >= 4; i -= 4, j -= 4) {
+            SORT_VISIT(i, i)
+            SORT_VISIT(i - 1, j + 1)
+            SORT_VISIT(i - 2, j)
+            SORT_VISIT(i - 3, j - 1)
         }
         for (; i >= 0; i--) {
-            VISIT(i, i)
+            SORT_VISIT(i, i)
         }
-#undef VISIT
         if (cnt == 0) return;
         *(int *)(self[1] + cnt * 12 - 8) = 0;
         node = (int *)func_00124BF0(self[1]);
@@ -249,8 +238,8 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
     _func_0014DD40(8);
     for (i = n - 1; i >= 0; i--) {
         if (sorted) {
+            p = node[2] * stride + verts;
             idx = node[2];
-            p = verts + idx * stride;
             node = (int *)node[1];
         } else {
             p = verts + i * stride;
@@ -258,11 +247,10 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
         if (!(*(float *)(p + 0x20) <= 0.0f)) {
             z = m22 * *(float *)(p + 8) + m12 * *(float *)(p + 4) + m02 * *(float *)p + m32;
             if (!(z <= 0.0f)) {
-                unsigned char f = (unsigned char)flags;
                 x = m20 * *(float *)(p + 8) + m10 * *(float *)(p + 4) + m00 * *(float *)p + m30;
                 y = m21 * *(float *)(p + 8) + m11 * *(float *)(p + 4) + m01 * *(float *)p + m31;
                 t = *(int *)(p + 0x28);
-                if (f & 2) {
+                if (flags & 2) {
                     t = idx;
                     if (!sorted) t = *(int *)(p + 0x2c);
                     t &= 0x1f;
