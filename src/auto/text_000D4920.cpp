@@ -41,6 +41,10 @@ extern "C" char * __cdecl strcpy(char *,const char *);
 extern "C" char * __cdecl strcat(char *,const char *);
 extern "C" unsigned int __cdecl strlen(const char *);
 extern "C" void * __cdecl memcpy(void *,const void *,unsigned int);
+extern "C" double __cdecl fabs(double);
+struct Vec3 { float x, y, z; };
+struct Stick { float value; char pad04[0x14]; };
+struct Input { char pad00[0x10]; Stick *sticks; };
 extern short D_001DAE50,D_001DAE48;
 extern char D_001DAE52,D_001DAE4A;
 
