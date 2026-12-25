@@ -322,7 +322,7 @@ void func_0006C850(uint *param_1, int *param_2)
         if (*((volatile int *) &D_0032F714) > last)
         {
           owners[count] = (int) owner;
-          meshes[count] = *((int *) ((param_2[0xb] + (i * 0xc)) + 4));
+          meshes[count] = ((NearList **) param_2)[0xb]->entries[i].model;
           sizes[count] = D_0032F714 - last;
           last = D_0032F714;
           count += 1;
