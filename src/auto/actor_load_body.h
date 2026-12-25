@@ -281,9 +281,9 @@ created:
 #elif V & 128
     CfgChild* c = &f->child[i];
 #define C (*c)
-#else
-#define C f->child[i]
-#endif
+  #else
+  #define C F->child[i]
+  #endif
     char* sub = (char*)func_0009E450((unsigned int)obj, C.key, buf, (int)&C, flags & ~1u);
     if (sub) {
       func_0011C3E0(sub);
