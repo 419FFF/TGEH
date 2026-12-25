@@ -41,6 +41,47 @@ static __forceinline int attach_model_child(char* obj, CfgChild* c)
   }
   return *(int*)(obj + 0x2c);
 }
+CfgFile* func_0011BDD0(unsigned int, int);
+int func_001053E0(int, char*);
+int func_0013F2E9(char*, void*);
+int func_00116A90(int, int, int);
+int func_0011B4F0(char*, char*);
+void func_0009C8B0(ObjDesc*, char*, CfgVal);
+void func_0009C240(ObjDesc*);
+char* func_0009DD00(ObjDesc*);
+char* func_0009DD90(ObjDesc*);
+char* func_0009E050(ObjDesc*, unsigned int);
+char* func_0009E0D0(ObjDesc*);
+char* func_0009E190(ObjDesc*);
+char* func_0009E250(ObjDesc*);
+char* func_0009E3B0(ObjDesc*);
+char* func_00019480(ObjDesc*);
+char* func_0001A980(ObjDesc*);
+char* func_0001B2F0(ObjDesc*);
+char* func_0001B820(ObjDesc*);
+char* func_0001CE80(ObjDesc*, unsigned int);
+char* func_0001D160(ObjDesc*);
+char* func_00027580(ObjDesc*, char*);
+char* func_00101080(char*, ObjDesc*, unsigned int);
+char* func_001010A0(ObjDesc*, unsigned int);
+void func_0009DF20(ObjDesc*, unsigned int);
+void func_0009DFB0(ObjDesc*, unsigned int);
+void func_000F7AC0(int, ObjDesc*);
+void func_00110000(int);
+void func_00110060(int, float*);
+void func_001105E0(int, float*, int);
+void func_00110550(int, int, int);
+void func_0010FB70(int, int, int);
+void func_0012FE20(float*, float, float, float);
+void func_0011C3E0(char*);
+void func_0011C3B0(unsigned, char*, char*);
+void func_00088520(char*);
+void func_0012E750(char*);
+void func_0009BF40(char*);
+extern int D_00307D18, D_00328200;
+extern CfgVal D_0030C178[];
+extern int D_0030C4A0[], D_0030BFE8[];
+extern char D_001D7474[], D_001D32A0[], D_001D74C4[], D_001D74B4[], D_001D2BD8[], D_001D2BC4[], D_001D74A4[];
 #pragma optimize("t", on)
 unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, unsigned int e)
 {
