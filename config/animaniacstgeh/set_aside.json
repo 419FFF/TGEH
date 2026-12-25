@@ -1,0 +1,5 @@
+{
+  "_func_0013F5CD": "dead epilogue after `jmp eax` in the C runtime's _JumpToContinuation: hand-written assembly",
+  "_func_0010BA25@24": "an XDK inline-assembly function (KeGetCurrentIrql spilled through ecx): agents found no C form",
+  "_func_00147C30": "the tail of _func_00147C02 (a debug service call in assembly), not a function of its own"
+}
