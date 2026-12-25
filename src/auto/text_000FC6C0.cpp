@@ -440,7 +440,37 @@ unsigned char func_000FD3E0(int unused, float **msg)
   return 1;
 }
 
-unsigned char _func_000FD450(unsigned int a,int *p){int o=*p;if(*(unsigned char*)(o+0x11)&0x20){int *q=(int*)p[3];*(int*)(*(int*)(o+0x60)+0x30)=*q;}return 1;}
+unsigned char _func_000FD450(int unused, float **msg)
+{
+    extern unsigned char D_00311512;
+    extern int D_00313B54;
+    extern int D_00308158;
+    extern char D_001D3758;
+    extern unsigned int D_0031077C[];
+    float *func_0009C7A0(int, char *, int);
+    float sum;
+    unsigned int *p;
+    int i;
+    int n;
+    if (D_00311512 & 0x10) {
+        *msg[1] = 36.0f;
+        return 1;
+    }
+    sum = 0.0f;
+    i = 3;
+    p = D_0031077C;
+    n = 6;
+    do {
+        if (D_00313B54 == i)
+            sum += *func_0009C7A0(D_00308158, &D_001D3758, 0);
+        else
+            sum += (float)((*p >> 4) & 0xf);
+        i++;
+        p += 0xad;
+    } while (--n);
+    *msg[1] = sum;
+    return 1;
+}
 
 unsigned char func_000FD46F(int a, float **msg)
 {
