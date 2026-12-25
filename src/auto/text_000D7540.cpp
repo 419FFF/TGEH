@@ -58,31 +58,72 @@ L1:
 }
 
 extern "C" double __cdecl fabs(double);
+#pragma intrinsic(fabs)
+
+/* A place on the board: which side, then row and column. */
+struct BoardPos { char side, layer, x, y; };
+struct BoardBlock { BoardPos pos; int unk4; int active; char unkC[0x10]; };
+
+/* func_000D72B0's body (text_000D65D0.cpp): the compiler has to see that it leaves the x87 stack alone. */
+static __declspec(noinline) char *func_000D72B0(BoardPos *from, BoardPos *to, char dx, char dy)
+{
+  extern char D_0031E50C;
+  extern char D_001E5520;
+  int base = D_0031E508;
+  char side = from->side, layer = from->layer, x = from->x + dx, y = from->y + dy;
+  D_0031E50C = 0;
+  if (x >= 16 || x < 0 || y >= 12 || y < 0) {
+    D_0031E50C = 1;
+    return &D_001E5520;
+  }
+  to->layer = layer;
+  to->x = x;
+  to->side = side;
+  to->y = y;
+  return (char *)(base + 4 + ((int)y + (((int)layer + side * 6) * 16 + x) * 12) * 12);
+}
+
 void func_000D76B0(void)
 {
+  unsigned int new_var3;
   extern float D_001D27B8;
   extern float D_001D27B0;
   extern char D_001DB1E8[];
   int *func_000D72B0(char *, float *, int, int);
-  int sound_find(int, char *, float);
+  int func_001031C0(int, char *, float);
+  float new_var4;
   void func_001031A0(int);
-  char *g = (char *)D_0031E508;
-  float sum = D_001D27B8;
-  float tmp = sum;
+  char *g = (char *) D_0031E508;
+  char *new_var;
+  float new_var5;
+  float sum;
   char *p = g + 0xe955;
   int i = 0x32;
-  do {
-    if (*(int *)(p + 7) != 0) {
-      if (*func_000D72B0(p - 1, &tmp, 0, 0) == 2 && g[0xd804] == p[-1] && g[0xd805] == p[0]) {
-        sum += D_001D27B0 / (float)(fabs((float)(g[0xd807] - p[2])) + fabs((float)(g[0xd806] - p[1])));
+  float new_var2;
+  do
+  {
+    new_var = p - 1;
+    if ((*((int *) (p + 7))) != 0)
+    {
+      new_var3 = ((*func_000D72B0(new_var, &sum, 0, 0)) == 2) && (g[0xd804] == p[-1]);
+      if (new_var3 && (g[0xd805] == p[0]))
+      {
+        new_var2 = (float) (g[0xd806] - p[1]);
+        new_var5 = (float) (g[0xd807] - p[2]);
+        sum = D_001D27B8;
+        new_var4 = new_var5;
+        sum += D_001D27B0 / ((float) (fabs(new_var4) + fabs(new_var2)));
       }
     }
     p += 0x1c;
-  } while (--i);
-  tmp = sum;
+  }
+  while (--i);
+  sum = sum;
   if (sum > D_001D27B0)
-    tmp = 1.0f;
-  func_001031A0(sound_find(*(int *)(g + 0xefec), D_001DB1E8, tmp));
+  {
+    sum = 1.0f;
+  }
+  func_001031A0(func_001031C0(*((int *) (g + 0xefec)), D_001DB1E8, sum));
 }
 
 void func_000D7790(void)
