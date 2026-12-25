@@ -1,7 +1,9 @@
 /* 7 functions from 0x00021430 to 0x0002201B, found by Ghidra. */
 #include "common.h"
 struct Vector21500 { int x,y,z; };
-struct State21500 { int state, mode; char pad08[0x38]; Vector21500 initial; char pad4c[4]; Vector21500 velocity, speed, rotation, delta, base, range; Vector21500 position; };
+struct Voice21500 { int obj; char sound[0x3c]; };
+struct Bank21500 { char pad00[0x30]; Voice21500 voices[1]; };
+struct State21500 { int state, mode; char pad08[8]; char mtx[0x30]; Vector21500 initial; char pad4c[4]; Vector21500 velocity, speed, rotation; float spin[3], base[3], range[3]; Vector21500 position; char pada4[8]; float timer, floorY, gravity; float *radius; char loud; Bank21500 *bank; int voice; };
 
 void func_00021430(int param_1, char param_2)
 {
@@ -23,72 +25,152 @@ void func_00021430(int param_1, char param_2)
 
 void func_00021500(int o)
 {
- extern float D_001D27B8,D_001E461C,D_001D32C8,D_001D32C4,D_001D27B0;
- extern char D_001D32A0; extern int g_player;
- int func_00110330(...); int *object_get_property(...); float func_00131760(...);
- int vec3_scale(void *,void *,float); int vec3_add_to(...),func_0012F120(...),func_0012FE20(...),func_001105E0(...);
- char func_00012360(...); int func_00021410(...),func_00020D20(...),func_00110000(...),anim_is_playing(...); int func_00088A50(int,float,int);
- float func_000A2310(...);
- int *s=*(int **)(o+0x110); float *f=(float *)s; State21500 *state=(State21500*)s;
- float z,y,t; float timer; int v[3],w[3]; __declspec(align(16)) int m[16]; int *p;
- if(s[1]==0 && ((long double)D_001D27B8!=(long double)f[20] || (long double)D_001D27B8!=(long double)f[21] || (long double)D_001D27B8!=(long double)f[22])) {
- switch(s[0]) {
- case 0:
- timer=(double)f[43]-(double)D_001E461C; f[43]=(float)timer;
- if(!(timer<=(double)D_001D27B8)) break;
- if(*((char*)s+0xbc)) func_00110330(*(int*)(o+0x2c),1);
- s[0]=1;
- case 1:
- state->position.x=state->initial.x;state->position.y=state->initial.y;state->position.z=state->initial.z;
- state->speed.x=state->velocity.x;state->speed.y=state->velocity.y;state->speed.z=state->velocity.z;
- p=object_get_property(o,&D_001D32A0,0);
- state->rotation.x=p[0];state->rotation.y=p[1];state->rotation.z=p[2];
- z=(double)func_00131760()*(double)f[37]+(double)f[34];
- y=(double)func_00131760()*(double)f[36]+(double)f[33];
- f[29]=(double)func_00131760()*(double)f[35]+(double)f[32]; f[30]=y;f[31]=z;
- s[0]=2;
- case 2:
- vec3_scale(v,s+23,D_001E461C);
- vec3_add_to(s+38,v);
- f[24]=(float)((double)f[24]-(double)D_001E461C*(double)f[45]);
- func_0012F120(m);
- vec3_add_to(s+26,s+29);
- func_0012FE20(m,s[26],s[27],s[28]);
- *(Vector21500*)(m+12)=state->position;
- func_001105E0(*(int*)(o+0x2c),m,1);
- vec3_scale(w,(void*)(o+0x30),1.05f);
- if(func_00012360(o,o+0xe8,*(int*)(o+0xf4),m,(int)(long double)**(float**)(s+46))) {
- *(int*)(g_player+0x178)=1;
- if(s[48]) func_00021410(o);
- }
- if((double)f[39]<=(double)f[44]) func_00021430(o,0);
- break;
- }
- }
- switch(s[1]) {
- case 3:
- s[1]=0;
- func_00110330(*(int*)(o+0x2c),1);
- func_001105E0(*(int*)(o+0x2c),s+4,1);
- func_00110000(*(int*)(o+0x2c));s[0]=1;return;
- case 2:
- timer=(double)f[43]-(double)D_001E461C; f[43]=(float)timer;
- if(timer<=(double)D_001D27B8) func_00020D20(o);
- return;
- case 1:
- if(!anim_is_playing(s[48]+s[49]*64+0x34)) {
- s[1]=2;func_00021430(o,1);
- if(s[0]==1) {
- func_00020D20(o);s[1]=0;
- func_00110330(*(int*)(o+0x2c),1);
- func_001105E0(*(int*)(o+0x2c),s+4,1);
- func_00110000(*(int*)(o+0x2c));
- }
- } else if(*((char*)s+0xbc)) {
- t=(D_001D32C8-func_000A2310(s[48]+s[49]*64+0x34))*D_001D32C4;
- if((double)t>=(double)D_001D27B0) func_00088A50(*(int*)(s[48]+s[49]*64+0x30),t,1);
- }
- }
+  extern float D_001D27B8;
+  extern float D_001E461C;
+  extern float D_001D32C8;
+  extern float D_001D32C4;
+  extern float D_001D27B0;
+  extern volatile unsigned char D_001D32A0;
+  extern int D_00307DF8;
+  int func_00110330(...);
+  int *func_0009C7A0(...);
+  float func_00131760(...);
+  int func_0012ED20(void *, void *, float);
+  int func_0012E590(...);
+  int func_0012F120(...);
+  int func_0012FE20(...);
+  int func_001105E0(...);
+  char func_00012360(...);
+  int func_00021410(...);
+  int func_00020D20(...);
+  int func_00110000(...);
+  int func_000A2370(...);
+  int func_00088A50(int, float, int);
+  float func_000A2310(...);
+  int *s = *((int **) (o + 0x110));
+  float *f = (float *) s;
+  State21500 *state = (State21500 *) s;
+  int **new_var3;
+  float z;
+  float y;
+  float t;
+  float timer;
+  int v[3];
+  int new_var;
+  double new_var2;
+  int w[3];
+  __declspec(align(16)) int m[16];
+  int *p;
+  if ((s[1] == 0) && (((((long double) D_001D27B8) != ((long double) f[20])) || (((long double) D_001D27B8) != ((long double) f[21]))) || (((long double) D_001D27B8) != ((long double) f[22]))))
+  {
+    switch (s[0])
+    {
+      case 0:
+        timer = ((double) f[43]) - ((double) D_001E461C);
+        ((float *) s)[43] = (float) timer;
+        if (!(timer <= ((double) D_001D27B8)))
+      {
+        break;
+      }
+        if (*(((char *) s) + 0xbc))
+      {
+        func_00110330(*((int *) (o + 0x2c)), 1);
+      }
+        s[0] = 1;
+
+      case 1:
+        state->position.x = state->initial.x;
+        state->position.y = state->initial.y;
+        state->position.z = state->initial.z;
+        state->speed.x = state->velocity.x;
+        state->speed.y = state->velocity.y;
+        state->speed.z = state->velocity.z;
+        p = func_0009C7A0(o, &D_001D32A0, 0);
+        state->rotation.x = p[0];
+        state->rotation.y = p[1];
+        state->rotation.z = p[2];
+        z = (func_00131760() * f[37]) + f[34];
+        y = (func_00131760() * f[36]) + f[33];
+        ((float *) s)[29] = (func_00131760() * ((float *) s)[35]) + ((float *) s)[32];
+        ((float *) s)[30] = y;
+        ((float *) s)[31] = z;
+        s[0] = 2;
+
+      case 2:
+        func_0012ED20(v, s + 23, D_001E461C);
+        func_0012E590(s + 38, v);
+        ((float *) s)[24] = (float) (((double) ((float *) s)[24]) - (((double) D_001E461C) * ((double) ((float *) s)[45])));
+        func_0012F120(m);
+        func_0012E590(s + 26, s + 29);
+        func_0012FE20(m, s[26], s[27], s[28]);
+        *((Vector21500 *) (m + 12)) = state->position;
+        new_var2 = (double) f[39];
+        func_001105E0(*((int *) (o + 0x2c)), m, 1);
+        func_0012ED20(w, (void *) (o + 0x30), 1.05f);
+        if (func_00012360(o, o + 0xe8, *((int *) (o + 0xf4)), m, (int) ((long double) (*(*((float **) (s + 46)))))))
+      {
+        *((int *) (D_00307DF8 + 0x178)) = 1;
+        if (s[48])
+        {
+          func_00021410(o);
+        }
+      }
+        if (new_var2 <= ((double) ((float *) s)[44]))
+      {
+        func_00021430(o, 0);
+      }
+        break;
+
+    }
+
+  }
+  new_var3 = &s;
+  switch ((*new_var3)[1])
+  {
+    case 3:
+      s[1] = 0;
+      func_00110330(*((int *) (o + 0x2c)), 1);
+      func_001105E0(*((int *) (o + 0x2c)), s + 4, 1);
+      func_00110000(*((int *) (o + 0x2c)));
+      s[0] = 1;
+      return;
+
+    case 2:
+      timer = ((double) f[43]) - ((double) D_001E461C);
+      ((float *) s)[43] = (float) timer;
+      if (timer <= ((double) D_001D27B8))
+    {
+      func_00020D20(o);
+    }
+      return;
+
+    case 1:
+      if (!func_000A2370((s[48] + (s[49] * 64)) + 0x34))
+    {
+      s[1] = 2;
+      func_00021430(o, 1);
+      if (s[0] == 1)
+      {
+        func_00020D20(o);
+        s[1] = 0;
+        func_00110330(*((int *) (o + 0x2c)), 1);
+        new_var = o + 0x2c;
+        func_001105E0(*((int *) new_var), s + 4, 1);
+        func_00110000(*((int *) (o + 0x2c)));
+      }
+    }
+    else
+      if (*(((char *) s) + 0xbc))
+    {
+      t = (D_001D32C8 - func_000A2310((s[48] + (s[49] * 64)) + 0x34)) * D_001D32C4;
+      if (((double) t) >= ((double) D_001D27B0))
+      {
+        func_00088A50(*((int *) ((s[48] + (s[49] * 64)) + 0x30)), t, 1);
+      }
+    }
+
+  }
+
 }
 #pragma optimize("", on)
 void func_000218D0(int param_1)
