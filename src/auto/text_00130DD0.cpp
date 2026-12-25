@@ -69,9 +69,7 @@ static __forceinline void cross_00131060(float *out, const float *a, const float
 }
 static __forceinline void cross2_00131060(float *out, const float *a, const float *b)
 {
-  float t = a[1];
-  t *= b[2];
-  out[0] = t - b[1] * a[2];
+  out[0] = b[2] * a[1] - a[2] * b[1];
   out[1] = a[2] * b[0] - a[0] * b[2];
   out[2] = a[0] * b[1] - a[1] * b[0];
 }
