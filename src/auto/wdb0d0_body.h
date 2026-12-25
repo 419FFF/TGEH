@@ -125,6 +125,28 @@
         a[1] = 0.0f;
         a[2] = 0.0f;
         s->a8 = s->a8 + 0.25f - d;
+#elif V == 30
+        float d = *(float *)(g + 0x91c) * 5.0f;
+        _ReadWriteBarrier();
+        s->a8 = s->a8 + 0.25f - d;
+#elif V == 31
+        struct Step { static float by(float *t) { return *t * 5.0f; } };
+        s->a8 = s->a8 + 0.25f - Step::by((float *)(g + 0x91c));
+#elif V == 32
+        struct Step { static float by(float t, float r) { return t * r; } };
+        s->a8 = s->a8 + 0.25f - Step::by(*(float *)(g + 0x91c), 5.0f);
+#elif V == 33
+        s->a8 -= *(float *)(g + 0x91c) * 5.0f;
+        s->a8 += 0.25f;
+#elif V == 34
+        s->a8 = s->a8 + 0.25f - (float)(*(float *)(g + 0x91c) * 5.0f);
+#elif V == 35
+        s->a8 = s->a8 + 0.25f - (0.0f + *(float *)(g + 0x91c)) * 5.0f;
+#elif V == 36
+        s->a8 = s->a8 + 0.25f - *(float *)(g + 0x91c) * 10.0f * 0.5f;
+#elif V == 37
+        float d;
+        s->a8 = (d = *(float *)(g + 0x91c) * 5.0f, s->a8 + 0.25f - d);
 #elif V == 21
         a[0] = s->a8 + 0.25f;
         a[0] -= *(float *)(g + 0x91c) * 5.0f;
