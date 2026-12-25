@@ -117,8 +117,53 @@ extern float D_002EEA00[16];
 #pragma optimize("p", off)
 void func_0006C850(uint *param_1, int *param_2)
 {
+  struct V3 { float x, y, z; };
+  struct V4 { float x, y, z, w; };
+  struct M4
+  {
+    __declspec(align(16)) float m[16];
+    void Copy(const M4 &s)
+    {
+      m[0] = s.m[0]; m[1] = s.m[1]; m[2] = s.m[2]; m[3] = s.m[3];
+      m[4] = s.m[4]; m[5] = s.m[5]; m[6] = s.m[6]; m[7] = s.m[7];
+      m[8] = s.m[8]; m[9] = s.m[9]; m[10] = s.m[10]; m[11] = s.m[11];
+      m[12] = s.m[12]; m[13] = s.m[13]; m[14] = s.m[14]; m[15] = s.m[15];
+    }
+  };
+  struct Query
+  {
+    int a; M4 *mtx; V3 pos; int world; V3 contact; int b; float slope; int c; int *d; int e; int pad[3];
+  };
+  struct Ground { int tri; int obj; float tm[16]; V4 point; };
+  void func_00011CB0(void *, void *);
+  void func_0012E590(void *, void *);
+  char func_0006B690(void *, void *, int, void *, void *, int, void *, float, void *, void *);
+  void func_0012F7A0(void *, void *);
+  char func_00069C00(void *, void *, int, void *);
+  char func_00069AC0(void *, void *, int, void *);
+  char func_00069E60(void *, void *, int, void *, bool);
+  char func_00069D30(void *, void *, int, void *);
+  float func_00131250(float);
+  void func_00112FA0(void *, float);
+  void func_00110060(int, void *);
+  void func_000660C0(int, void *, void *, void *, int);
+  void func_0012F610(void *, void *);
+  void func_0012E6D0(void *, void *, void *);
+  void func_0012EE00(void *, void *, void *);
+  float func_0012EA60(void *);
+  float func_00131210(float);
+  float func_0012E8C0(void *, void *);
+  void func_0012F420(void *);
+  void func_0012F250(void *, void *, void *);
+  char func_00112250(int, void *, void *);
+  char func_0006AC50(void *);
+  void func_0006A1C0(int, void *, void *, int, int);
+  int func_00069990(void *, void *, int, void *);
+  extern float D_002F82F4;
+  extern float D_002EEA40[3];
   M4 world;
-  float *o = (float *) param_1;
+  extern float D_002EEA00[16];
+  register float *o = (float *) param_1;
   int *node = (int *) (*param_2);
   float *ctx = (float *) param_2;
   func_00011CB0(&world, node);
@@ -252,19 +297,7 @@ void func_0006C850(uint *param_1, int *param_2)
     {
       param_1[0x10] -= 0x100;
     }
-    D_0032F720 = 1;
-    *(float *) &D_0032F724 = 0;
-    D_0032F728 = 0;
-    *(float *) &D_0032F72C = 0;
-    D_0032F730 = 0;
-    D_0032F710 = D_00313B1C;
-    D_0032F718 = 1000;
-    D_0032F71C = 0x40;
-    *(float *) &D_0032F714 = 0;
-    D_0032F73C = 0;
-    D_0032F738 = 0;
-    D_0032F734 = 0;
-    D_0032F740 = 0;
+    BeginQuery();
     {
       V3 up;
       memset(&up, 0, sizeof(up));
@@ -281,7 +314,7 @@ void func_0006C850(uint *param_1, int *param_2)
         int *mesh = (int *) ((param_2[0xb] + (i * 0xc)) + 4);
         if (*mesh)
         {
-          if (owner && (owner[0x14] == 3 || owner[0x13] == 0xc || owner[0x13] == 0x42 || owner[0x13] == 0x21 || owner[0x13] == 0x24 || owner[0x13] == 0xd))
+          if ((short)owner && (owner[0x14] == 3 || owner[0x13] == 0xc || owner[0x13] == 0x42 || owner[0x13] == 0x21 || owner[0x13] == 0x24 || owner[0x13] == 0xd))
           {
             continue;
           }
@@ -422,7 +455,7 @@ void func_0006C850(uint *param_1, int *param_2)
     char ok = func_0006AC50(&q);
     V3 contact = q.contact;
     param_1[0x4c] = q.e;
-    if ((!ok) || ((q.contact.y < 0.0f) && (param_1[0x10] & 2)))
+    if ((ok == 0) || ((q.contact.y < 0.0f) && (param_1[0x10] & 2)))
     {
       *((char *) (param_2 + 0xe)) = 1;
     }
