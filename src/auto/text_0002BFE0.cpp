@@ -432,7 +432,7 @@ void func_0002C770(int object)
           if (distance <= D_001D27F8)
           {
             D_00307DF4 = 0.01f;
-            D_00307DB0 = D_001D28C0 + D_00307DB4;
+            D_00307DB0 = D_00307DB4 + D_001D28C0;
           }
           else if (distance < D_001D3AE4)
           {
