@@ -4,59 +4,49 @@
 #include <string.h>
 
 #pragma optimize("s", on)
-void * func_00143780(void *a, unsigned int n) { extern int _D_0037C090,_D_0037BCBC; extern void *_func_001439FB(unsigned int); extern void _func_001436BF(void*),_func_00143691(int),_func_00143827(void); extern int _func_001461CF(unsigned int); extern int _func_0010C459(void); extern void * __stdcall _func_0010E40E(int,int,void*,unsigned int);
-  void * volatile x; int found;
-  if(!a) return _func_001439FB(n);
-  if(!n){_func_001436BF(a);return 0;}
-  if(_D_0037C090==3){
-    for(;;){
-      x=0;
-      if(n<=0xffffffe0){
+void * func_00143780(void *a, unsigned int n)
+{
+  extern int _D_0037C090, _D_0037BCBC;
+  extern void *_func_001439FB(unsigned int);
+  extern void _func_001436BF(void *), _func_00143691(int);
+  int func_001435DF(...);
+  extern int _func_001461CF(unsigned int);
+  extern int _func_0010C459(void);
+  extern void * __stdcall _func_0010E40E(int, int, void *, unsigned int);
+  void *x;
+  void *header;
+
+  if (!a) return _func_001439FB(n);
+  if (!n) { _func_001436BF(a); return 0; }
+  if (_D_0037C090 == 3) {
+    for (;;) {
+      x = 0;
+      if (n <= 0xffffffe0) {
         _func_00143691(4);
-        __try{ found=0; } __finally { _func_00143827(); }
-        if(found) return x;
-        if(!n)n=1;
-        n=(n+15)&0xfffffff0;
-        x=_func_0010E40E(_func_0010C459(),0,a,n);
+        __try { header = 0; } __finally { func_001435DF(4); }
+        if (!header) {
+          if (!n) n = 1;
+          n = (n + 15) & 0xfffffff0;
+          x = _func_0010E40E(_func_0010C459(), 0, a, n);
+        }
       }
-      if(x||!_D_0037BCBC) return x;
-      if(!_func_001461CF(n)) return 0;
+      if (x || !_D_0037BCBC) return x;
+      if (!_func_001461CF(n)) return 0;
+    }
+  } else {
+    for (;;) {
+      void *block = 0;
+      if (n <= 0xffffffe0) {
+        if (!n) n = 1;
+        block = _func_0010E40E(_func_0010C459(), 0, a, n);
+      }
+      if (block || !_D_0037BCBC) return block;
+      if (!_func_001461CF(n)) return 0;
     }
   }
-  return 0;
 }
 #pragma optimize("", on)
-void func_00143827(void) {
-    int func_001435DF(...);
-    func_001435DF(4);
-}
 
-volatile unsigned short func_00143830(void *block, unsigned int size)
-{
-  extern int D_0037BCBC;
-  int func_0010C459(void);
-  int __stdcall func_0010E40E(int, int, void *, unsigned int);
-  int func_001461CF(unsigned int);
-  int result;
-  do
-  {
-    result = 0;
-    if (size <= 0xffffffe0)
-    {
-      if (size == 0)
-      {
-        size = 1;
-      }
-      result = func_0010E40E(func_0010C459(), 0, block, size);
-    }
-    if (((result & 0xFFu) != 0) || (D_0037BCBC == 0))
-    {
-      return result;
-    }
-  }
-  while (func_001461CF(size) != 0);
-  return 0;
-}
 
 void func_0014386D(void) {
     int func_00143691(...);
