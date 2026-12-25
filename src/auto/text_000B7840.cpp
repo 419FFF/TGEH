@@ -127,13 +127,18 @@ void func_000B7AE0(char *param)
 
 void func_000B7C50(int arg)
 {
-  extern int g_player, D_003142F0, D_00314240, D_003142E0, D_0031405C;
-  extern float D_001D313C, D_001D342C, D_001E461C, D_001D35F8, D_001D2BF8, D_001D35FC, D_001D27B8;
-  extern char D_001D8F64, D_001D8F58;
-  void vec3_sub(float *, char *, char *);
-  void vec3_rotate(float *, char *);
-  void vec3_add_to(float *, void *);
-  void part_update_transform(int, int);
+  extern int D_00307DF8;
+  extern int D_003142F0;
+  extern int D_00314240;
+  extern int D_003142E0;
+  extern float D_0031405C;
+  extern float D_001E461C;
+  extern char D_001D8F64;
+  extern char D_001D8F58;
+  void func_0012E6D0(float *, char *, char *);
+  void func_0012F610(float *, char *);
+  void func_0012E590(float *, void *);
+  void func_000D5170(float *, int);
   void func_0012FE20(void *, float, float, float);
   void func_0012F160(void *, void *, void *);
   float func_0012E7B0(void *, void *);
@@ -144,106 +149,112 @@ void func_000B7C50(int arg)
   void func_000F9C00(int, char *);
   int func_0009C590(...);
   void func_00110330(...);
-  void sound_play(...);
+  void func_00103990(...);
   void func_00110060(...);
   void func_001105E0(...);
   void func_00110000(int);
   void func_000B7AB0(void);
-  char *param = (char *)arg;
+  char *param = (char *) arg;
   int g;
   char *src;
   float *m;
-  int p;
   float oldy;
+  float dist;
   float d;
-  double t, a, b, c;
   float vec[3];
   float v2[3];
   __declspec(align(16)) float mat1[16];
   __declspec(align(16)) float rot[16];
   __declspec(align(16)) float mb[16];
   __declspec(align(16)) float ma[16];
-
   g = D_00314240;
-  vec3_sub(vec, param + 0xd0, param + 0x80);
+  func_0012E6D0(vec, param + 0xd0, param + 0x80);
   src = param + 0x10;
-  vec3_rotate(vec, src);
-  vec3_add_to(vec, param + 0x40);
-  t = vec[1];
-  vec[1] = (float)(t + D_001D313C);
-  m = (float *)(g + 0x1a00);
-  *(int *)(g + 0x1a30) = *(int *)&vec[0];
-  *(int *)(g + 0x1a34) = *(int *)&vec[1];
-  *(int *)(g + 0x1a38) = *(int *)&vec[2];
-  part_update_transform((int)m, *(int *)(*(int *)(g + 0x19f0) + 0x2c));
-  ((int *)m)[0] = *(int *)src;
-  ((int *)m)[1] = *(int *)(src + 4);
-  ((int *)m)[2] = *(int *)(src + 8);
-  ((int *)m)[4] = *(int *)(src + 0x10);
-  ((int *)m)[5] = *(int *)(src + 0x14);
-  ((int *)m)[6] = *(int *)(src + 0x18);
-  ((int *)m)[8] = *(int *)(src + 0x20);
-  ((int *)m)[9] = *(int *)(src + 0x24);
-  ((int *)m)[10] = *(int *)(src + 0x28);
-  func_0012FE20(m, 0.0f, (float)((double)*(float *)(param + 0x134) - D_001D342C), 0.0f);
+  func_0012F610(vec, src);
+  func_0012E590(vec, param + 0x40);
+  vec[1] += 40.0f;
+  {
+    int *pos = (int *) (g + 0x1a30);
+    pos[0] = *((int *) (&vec[0]));
+    pos[1] = *((int *) (&vec[1]));
+    pos[2] = *((int *) (&vec[2]));
+  }
+  m = (float *) (g + 0x1a00);
+  func_000D5170(m, *((int *) ((*((int *) (g + 0x19f0))) + 0x2c)));
+  ((int *) m)[0] = *((int *) src);
+  ((int *) m)[1] = *((int *) (src + 4));
+  ((int *) m)[2] = *((int *) (src + 8));
+  ((int *) m)[4] = *((int *) (src + 0x10));
+  ((int *) m)[5] = *((int *) (src + 0x14));
+  ((int *) m)[6] = *((int *) (src + 0x18));
+  ((int *) m)[8] = *((int *) (src + 0x20));
+  ((int *) m)[9] = *((int *) (src + 0x24));
+  ((int *) m)[10] = *((int *) (src + 0x28));
+  func_0012FE20(m, 0.0f, *((float *) (param + 0x134)) - 1.5707964f, 0.0f);
   func_0012FE20(ma, 1.5707964f, 0.0f, 0.0f);
-  func_0012FE20(mb, 0.0f, (float)((double)*(float *)(param + 0x134) - D_001D342C), 0.0f);
+  func_0012FE20(mb, 0.0f, *((float *) (param + 0x134)) - 1.5707964f, 0.0f);
   func_0012F160(m, ma, mb);
-  if (*(char *)(g + 0x1a81) == 0) {
-    t = (double)*(float *)(g + 0x1a84) - D_001E461C;
-    *(float *)(g + 0x1a84) = (float)t;
-    if (t < D_001D27B8) {
-      p = D_00314240;
-      *(char *)(p + 0x1a81) = 1;
-      func_00110330(*(int *)(p + 0x19f4), 1);
-      sound_play(D_003142E0, 1);
-      D_0031405C = 0;
+  if ((*((char *) (g + 0x1a81))) == 0)
+  {
+    *((float *) (g + 0x1a84)) -= D_001E461C;
+    if (*((float *) (g + 0x1a84)) < 0.0f)
+    {
+      int p = D_00314240;
+      *((char *) (p + 0x1a81)) = 1;
+      func_00110330(*((int *) (p + 0x19f4)), 1);
+      func_00103990(D_003142E0, 1);
+      D_0031405C = 0.0f;
     }
   }
-  func_00110060(*(int *)(g_player + 0x2c), mat1);
-  *(int *)&oldy = *(int *)&mat1[13];
-  *(int *)&mat1[13] = *(int *)&vec[1];
-  d = func_0012E7B0(&mat1[12], vec);
+  func_00110060(*((int *) (D_00307DF8 + 0x2c)), mat1);
+  oldy = mat1[13];
+  mat1[13] = vec[1];
+  dist = func_0012E7B0(&mat1[12], vec);
   func_0012F120(rot);
-  func_0012FCF0(rot, *(float *)(param + 0x134));
+  func_0012FCF0(rot, *((float *) (param + 0x134)));
   v2[0] = rot[8];
   v2[1] = rot[9];
   v2[2] = rot[10];
-  func_0012ECA0(v2, d);
-  vec3_add_to(v2, vec);
+  func_0012ECA0(v2, dist);
+  func_0012E590(v2, vec);
   d = func_0012E7B0(v2, &mat1[12]);
-  if (func_000400F0() == 0 && (double)oldy < vec[1] && (double)d < D_001D35F8 && *(char *)(g + 0x1a81) != 0) {
+  if (func_000400F0() == 0 && oldy < vec[1] && d < 50.0f && *((char *) (g + 0x1a81)) != 0)
+  {
     D_003142F0 = D_003142F0 + 1;
-    if (D_003142F0 > 5) {
-      int *e = (int *)(g_player + 0x150);
-      *(char *)(e + 9) = 1;
+    if (D_003142F0 > 5)
+    {
+      int *e = (int *) (D_00307DF8 + 0x150);
+      *((char *) (e + 9)) = 1;
       e[6] = 0x3f800000;
-      e[4] = *(int *)(g + 0x170);
+      e[4] = *((int *) (g + 0x170));
       e[10] = 0;
-      e[0] = *(int *)&mat1[12];
-      e[1] = *(int *)&mat1[13];
-      e[2] = *(int *)&mat1[14];
+      e[0] = *((int *) (&mat1[12]));
+      e[1] = *((int *) (&mat1[13]));
+      e[2] = *((int *) (&mat1[14]));
       func_000B7AB0();
-      if ((double)*(float *)&D_0031405C != D_001D27B8) {
-        func_000F9C00(func_0009C590(&D_001D8F64), &D_001D8F58);
-        D_0031405C = 0;
+      if (D_0031405C != 0.0f)
+      {
+        int r = func_0009C590(&D_001D8F64);
+        func_000F9C00(r, &D_001D8F58);
+        D_0031405C = 0.0f;
       }
-      *(int *)(g + 0x1a84) = 0x40200000;
+      *((float *) (g + 0x1a84)) = 2.5f;
     }
-  } else {
+  }
+  else
+  {
     D_003142F0 = 0;
   }
-  a = (double)m[0] * D_001D2BF8;
-  m[0] = (float)a;
-  b = (double)*(float *)(g + 0x1a04) * D_001D2BF8;
-  *(float *)(g + 0x1a04) = (float)b;
-  c = (double)*(float *)(g + 0x1a08) * D_001D2BF8;
-  *(float *)(g + 0x1a08) = (float)c;
-  *(float *)(g + 0x1a30) = (float)(a * D_001D35FC + *(float *)(g + 0x1a30));
-  *(float *)(g + 0x1a34) = (float)(b * D_001D35FC + *(float *)(g + 0x1a34));
-  *(float *)(g + 0x1a38) = (float)(c * D_001D35FC + *(float *)(g + 0x1a38));
-  func_001105E0(*(int *)(*(int *)(g + 0x19f0) + 0x2c), m, 0);
-  func_00110000(*(int *)(g + 0x19f4));
+  {
+    float sx = *((float *) (g + 0x1a00)) *= 2.5f;
+    float sy = *((float *) (g + 0x1a04)) *= 2.5f;
+    float sz = *((float *) (g + 0x1a08)) *= 2.5f;
+    *((float *) (g + 0x1a30)) += sx * 200.0f;
+    *((float *) (g + 0x1a34)) += sy * 200.0f;
+    *((float *) (g + 0x1a38)) += sz * 200.0f;
+  }
+  func_001105E0(*((int *) ((*((int *) (g + 0x19f0))) + 0x2c)), m, 0);
+  func_00110000(*((int *) (g + 0x19f4)));
 }
 
 extern int D_00314240,D_003142E0,D_0031405C;
