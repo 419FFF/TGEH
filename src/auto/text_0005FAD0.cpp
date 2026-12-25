@@ -56,74 +56,23 @@ unsigned int func_0005FBC0(float *a, unsigned int n)
 #pragma optimize("", on)
 int _func_0005FCE0(float *a, unsigned int count)
 {
-  unsigned int i = 1;
-  int n = 0;
-  unsigned int remaining = count - 1;
-  if ((int)remaining >= 4) {
-    int blocks = ((remaining - 4) >> 2) + 1;
-    i = blocks * 4 + 1;
-    float *cur = a + 1;
-    float *nx = a + 3;
-    do {
-      if (!(cur[0] >= nx[-1])) {
-        n++;
-        cur += 2;
-        ((int *)a)[n * 2] = ((int *)nx)[-1];
-      } else if (!(cur[0] < nx[0])) {
-        goto skip0;
-      }
-      *(int *)cur = ((int *)nx)[0];
-    skip0:;
-      if (!(cur[0] >= nx[1])) {
-        n++;
-        cur += 2;
-        ((int *)a)[n * 2] = ((int *)nx)[1];
-      } else if (!(cur[0] < nx[2])) {
-        goto skip1;
-      }
-      *(int *)cur = ((int *)nx)[2];
-    skip1:;
-      if (!(cur[0] >= nx[3])) {
-        n++;
-        cur += 2;
-        ((int *)a)[n * 2] = ((int *)nx)[3];
-      } else if (!(cur[0] < nx[4])) {
-        goto skip2;
-      }
-      *(int *)cur = ((int *)nx)[4];
-    skip2:;
-      if (!(cur[0] >= nx[5])) {
-        n++;
-        cur += 2;
-        ((int *)a)[n * 2] = ((int *)nx)[5];
-      } else if (!(cur[0] < nx[6])) {
-        goto skip3;
-      }
-      *(int *)cur = ((int *)nx)[6];
-    skip3:;
-      nx += 8;
-      blocks--;
-    } while (blocks != 0);
-  }
-  if (i < count) {
-    int rem = count - i;
-    float *cur = a + 1 + n * 2;
-    float *nx = a + 1 + i * 2;
-    do {
-      if (!(cur[0] >= nx[-1])) {
-        n++;
-        cur += 2;
-        ((int *)cur)[-1] = ((int *)nx)[-1];
-      } else if (!(cur[0] < nx[0])) {
-        goto skip4;
-      }
-      *(int *)cur = ((int *)nx)[0];
-    skip4:;
-      nx += 2;
-      rem--;
-    } while (rem != 0);
-  }
-  return n + 1;
+    struct Range { float lo, hi; };
+    Range *r = (Range *)a;
+    unsigned int i;
+    int n = 0;
+
+    for (i = 1; i < count; i++) {
+        if (r[n].hi >= r[i].lo) {
+            if (r[n].hi < r[i].hi) {
+                r[n].hi = r[i].hi;
+            }
+        } else {
+            n++;
+            r[n].lo = r[i].lo;
+            r[n].hi = r[i].hi;
+        }
+    }
+    return n + 1;
 }
 
 float func_0005FE10(float *p, int n)
