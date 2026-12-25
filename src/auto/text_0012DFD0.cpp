@@ -167,6 +167,7 @@ int func_0012E460(void *f)
         if (!func_00131D60(f, tag, 4)) break;
         if (!func_00131D60(f, &size, 4)) break;
         size.v = (((size.b[3] << 8 | size.b[2]) << 8 | size.b[1]) << 8) | size.b[0];
+        unsigned int skipSize = size.v;
         if (tag[0] == 'f') {
             if (tag[1] != 'm' || tag[2] != 't' || tag[3] != ' ') goto skip;
             func_00131D60(f, fmt, 16);
@@ -175,11 +176,11 @@ int func_0012E460(void *f)
         } else {
             if (tag[0] == 'd' && tag[1] == 'a' && tag[2] == 't' && tag[3] == tag[1]) {
                 obj[7] = func_00131FB0(f);
-                obj[8] = size.v;
-                size.v = *(volatile unsigned int *)&size.v;
+                skipSize = size.v;
+                obj[8] = skipSize;
             }
 skip:
-            func_00131EB0(f, size.v, 1);
+            func_00131EB0(f, skipSize, 1);
         }
     }
     return (int)obj;
