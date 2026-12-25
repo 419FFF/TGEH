@@ -196,10 +196,8 @@
         func_0012E750(g + 0x820);
         *(int *)(g + 0x830) = 1;
         func_0012F120(g + 0x7a0);
-        *(float *)(g + 0x7d0) = s->pos[0];
-        *(float *)(g + 0x7d4) = s->pos[1];
-        *(float *)(g + 0x7d8) = s->pos[2];
-        *(float *)(g + 0x7d4) -= D_001D4270;
+        ((V3 *)(g + 0x7d0))->set(POS);
+        *(float *)(g + 0x7d4) -= 20.0f;
         part_update_transform((int)(g + 0x7a0), (void *)*(int *)(g + 0x794));
         func_00110000(*(int *)(g + 0x794));
         s->state = 0xb;
