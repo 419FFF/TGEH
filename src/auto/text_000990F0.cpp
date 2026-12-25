@@ -171,7 +171,151 @@ void _func_000995E0(void){
  float *c=(float *)(p+0x98),*d=(float *)(p+0xa0);
  if((double)*c!=(double)*d){ if(*d-*c>0.0f){ if(*c>*d)*c=*d; } else if(*c<*d)*c=*d; }
 }
-void __cdecl _func_000996B0(void) { volatile int local; local = 0; }
+void __cdecl _func_000996B0(void)
+{
+  static Precip *D_00307CB0;
+  extern int D_00313B54, D_00307DC8;
+  static int D_001E4610;
+  extern unsigned int D_00307CA8;
+  extern char *D_00307DF8;
+  extern void *D_00313B60;
+  void func_001100A0(void *, float **);
+  unsigned char func_001313C0(float);
+  float func_00131760(void);
+  void func_001383B0(void);
+  void func_00138440(int);
+  void func_001364D0(void *);
+  void func_00133F30(void *);
+  void func_0013C980(int, void *, int);
+  struct R { static __forceinline float range(float lo, float hi) { return (hi - lo) * func_00131760() + lo; } };
+  struct L { static __forceinline void mix(float &v, float t) { v = v * 0.9f + t * 0.1f; } };
+  float *mtx;
+  PrecipVec delta;
+  Precip *p;
+
+  if (D_00307CB0 == 0 || **(int **)(D_00307DF8 + 0x110) == 0x13)
+    return;
+  func_001100A0(D_00313B60, &mtx);
+  p = D_00307CB0;
+  if (p->unkA4 != 0) {
+    delta.x = p->pos[200].x - mtx[12];
+    delta.y = p->pos[200].y - mtx[13];
+    delta.z = p->pos[200].z - mtx[14];
+  } else {
+    p->unkA4 = 1;
+    delta.x = 0;
+    delta.y = 0;
+    delta.z = 0;
+  }
+  p->pos[200].x = mtx[12];
+  p->pos[200].y = mtx[13];
+  p->pos[200].z = mtx[14];
+  if (D_00307DC8 != D_001E4610) {
+    D_001E4610 = D_00307DC8;
+    int changed = _func_00099470();
+    if (p->colors[0][3] == 0.0f && p->colors[1][3] == 0.0f && p->colors[2][3] == 0.0f && p->colors[3][3] == 0.0f)
+      return;
+    _func_000995E0();
+    if (changed) {
+      for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+          D_00307CB0->byteColors[i][j] = func_001313C0(p->colors[i][j] * 255.0f);
+          p = D_00307CB0;
+        }
+      }
+    }
+    if (++D_00307CA8 > 3)
+      D_00307CA8 = 0;
+    unsigned int tex = D_00307CA8;
+    for (unsigned int i = 0; i < p->count; i++) {
+      PrecipVert *v = &p->verts[i];
+      float c;
+      if (D_00313B54 == 7) {
+        float a = R::range(-10.0f, 10.0f);
+        p = D_00307CB0;
+        L::mix(p->vel[i].x, a);
+        float b = R::range(-4.0f, -0.5f);
+        p = D_00307CB0;
+        L::mix(p->vel[i].y, b);
+        c = R::range(-10.0f, 10.0f);
+      } else {
+        float a = R::range(-8.0f, 8.0f);
+        p = D_00307CB0;
+        L::mix(p->vel[i].x, a);
+        float b = R::range(-3.0f, 3.0f);
+        p = D_00307CB0;
+        L::mix(p->vel[i].y, b);
+        c = R::range(-8.0f, 8.0f);
+      }
+      p = D_00307CB0;
+      L::mix(p->vel[i].z, c);
+      float x = delta.x + p->vel[i].x;
+      p->pos[i].x = x + p->pos[i].x;
+      float y = delta.y + p->vel[i].y;
+      p->pos[i].y = y + p->pos[i].y;
+      float z = delta.z + p->vel[i].z;
+      p->pos[i].z = z + p->pos[i].z;
+      while (p->pos[i].x > p->rangeX)
+        p->pos[i].x -= p->rangeX * 2.0f;
+      while (p->pos[i].y > p->rangeY)
+        p->pos[i].y -= p->rangeY * 2.0f;
+      while (p->pos[i].z > p->rangeX)
+        p->pos[i].z -= p->rangeX * 2.0f;
+      while (p->pos[i].x < -p->rangeX)
+        p->pos[i].x += p->rangeX * 2.0f;
+      while (p->pos[i].y < -p->rangeY)
+        p->pos[i].y += p->rangeY * 2.0f;
+      while (p->pos[i].z < -p->rangeX)
+        p->pos[i].z += p->rangeX * 2.0f;
+      v->x = mtx[12] + p->pos[i].x;
+      v->y = mtx[13] + p->pos[i].y;
+      v->z = mtx[14] + p->pos[i].z;
+      int k = i & 3;
+      v->color[0] = p->byteColors[k][2];
+      v->color[1] = p->byteColors[k][1];
+      v->color[2] = p->byteColors[k][0];
+      v->color[3] = p->byteColors[k][3];
+      float t = (float)i / (float)p->count;
+      v->height = v->width = (p->unk98 - p->unk94) * t + p->unk94;
+      if (++tex > 3)
+        tex = 0;
+      switch (tex) {
+      case 0:
+        v->u0 = 0.0f;
+        v->v0 = 0.0f;
+        v->u1 = 0.5f;
+        v->v1 = 0.5f;
+        break;
+      case 1:
+        v->u0 = 0.5f;
+        v->v0 = 0.5f;
+        v->u1 = 1.0f;
+        v->v1 = 1.0f;
+        break;
+      case 2:
+        v->u0 = 0.5f;
+        v->v0 = 0.0f;
+        v->u1 = 1.0f;
+        v->v1 = 0.5f;
+        break;
+      case 3:
+        v->u0 = 0.0f;
+        v->v0 = 0.5f;
+        v->u1 = 0.5f;
+        v->v1 = 1.0f;
+        break;
+      }
+    }
+  } else {
+    if (p->colors[0][3] == 0.0f && p->colors[1][3] == 0.0f && p->colors[2][3] == 0.0f && p->colors[3][3] == 0.0f)
+      return;
+  }
+  func_001383B0();
+  func_00138440(0);
+  func_001364D0(D_00307CB0->matrix);
+  func_00133F30(&D_00307CB0->material);
+  func_0013C980(D_00307CB0->buffer, D_00307CB0->verts, 0);
+}
 
 void func_00099D40(int a,int b,int c,int d){extern int D_00307CB0;register int x=D_00307CB0;if(x){*(int*)(x+0x54)=a;*(int*)(x+0x58)=b;*(int*)(x+0x5c)=c;*(int*)(x+0x60)=d;}}
 
