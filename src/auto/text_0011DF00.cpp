@@ -62,7 +62,6 @@ bool func_0011DF40(int param_1)
   return *(int *)(param_1 + 0x4c) != 0;
 }
 
-#pragma optimize("y", on)
 bool func_0011DF50(char* emitter, char* render, float* pose)
 {
     extern int D_00329330;
@@ -98,7 +97,8 @@ bool func_0011DF50(char* emitter, char* render, float* pose)
         func_0011D450(*(void**)(emitter + 0x160), *(unsigned*)(emitter + 0x15c), delta, (float*)(emitter + 0x54), render);
         switch (*(int*)(emitter + 0x4c)) {
         case 1:
-            if (*(float*)(emitter + 0x148) > 0.0f) {
+            if (*(float*)(emitter + 0x148) <= 0.0f) break;
+            {
                 if (*(float*)(emitter + 0x178) > delta) {
                     *(float*)(emitter + 0x178) -= delta;
                 } else {
