@@ -177,6 +177,20 @@ int sound_find(S_000F4C90_Obj *, char *);
 void sound_play(int, int);
 /* Looks the sound up before pushing the arguments of the call that plays it. */
 #define PLAY_SOUND(name) { int sound = sound_find(_D_00324840, name); sound_play(sound, 0); }
+static __forceinline void play_menu_sound(char *name)
+{
+    sound_play(sound_find(_D_00324840, name), 0);
+}
+
+/* Wraps a turn count to one of the three characters. */
+static __forceinline int wrap_choice(int x)
+{
+    if (x < 0) {
+        return 2 - (2 - x) % 3;
+    }
+    return x % 3;
+}
+
 struct S_000F4C90_Vec4 : S_000F4C90_Vec3 {
     float w;
 };
@@ -208,7 +222,7 @@ void _func_000F4C90(void)
     S_000F4C90_Obj *objs[3];
     S_000F4C90_Vec3 pos;
     __declspec(align(16)) S_000F4C90_Mtx m1;
-    S_000F4C90_Vec3 v0;
+    S_000F4C90_Vec4 v0;
     int mode;
     unsigned int count;
     unsigned int i;
@@ -338,7 +352,7 @@ void _func_000F4C90(void)
         _func_001105E0((S_000F4C90_Frame *)_D_00313B60, &m1, 1);
         if (_D_003248A4 == 1.0f) {
             _D_00324848 = 1;
-            sound_play(sound_find(_D_00324840, _D_001DCE98), 0);
+            PLAY_SOUND(_D_001DCE98);
         }
         mode = 0;
         break;
@@ -371,7 +385,7 @@ void _func_000F4C90(void)
             _D_00324848 = 2;
             _D_003248A4 = 0.0f;
             _D_00324858 = 0.0f;
-            sound_play(sound_find(_D_00324840, _D_001DCE88), 0);
+            PLAY_SOUND(_D_001DCE88);
         }
         mode = 0;
         break;
@@ -401,18 +415,18 @@ void _func_000F4C90(void)
             switch (sel) {
             case 0:
                 _D_0032489C--;
-                sound_play(sound_find(_D_00324840, _D_001D28E8), 0);
+                PLAY_SOUND(_D_001D28E8);
                 break;
             case 1:
                 if (_func_0009F820() & 0x20) {
                     _D_0032489C--;
-                    sound_play(sound_find(_D_00324840, _D_001D28E8), 0);
+                    PLAY_SOUND(_D_001D28E8);
                 }
                 break;
             case 2:
                 if (_func_0009F820() & 0x10) {
                     _D_0032489C--;
-                    sound_play(sound_find(_D_00324840, _D_001D28E8), 0);
+                    PLAY_SOUND(_D_001D28E8);
                 }
                 break;
             }
@@ -428,17 +442,17 @@ void _func_000F4C90(void)
             switch (sel) {
             case 0:
                 _D_0032489C++;
-                sound_play(sound_find(_D_00324840, _D_001D28E8), 0);
+                PLAY_SOUND(_D_001D28E8);
                 break;
             case 1:
                 if (_func_0009F820() & 0x20) {
                     _D_0032489C++;
-                    sound_play(sound_find(_D_00324840, _D_001D28E8), 0);
+                    PLAY_SOUND(_D_001D28E8);
                 }
                 break;
             case 2:
                 if (_func_0009F820() & 0x10) {
-                    sound_play(sound_find(_D_00324840, _D_001D28E8), 0);
+                    PLAY_SOUND(_D_001D28E8);
                     _D_0032489C++;
                 }
                 break;
@@ -456,20 +470,19 @@ void _func_000F4C90(void)
                 _D_00324870[sel] = id;
                 if (sel == 0) {
                     _func_0013E469(buf, _D_001DCE78, id + 1);
-                    obj = _D_00324884;
+                    _func_00104380(_D_00324884, buf);
                 } else if (sel == 1) {
                     _func_0013E469(buf, _D_001DCE68, id + 7);
-                    obj = _D_00324888;
+                    _func_00104380(_D_00324888, buf);
                 } else {
                     _func_0013E469(buf, _D_001DCE58, id + 4);
-                    obj = _D_0032485C;
+                    _func_00104380(_D_0032485C, buf);
                 }
-                _func_00104380(obj, buf);
                 _D_00324854 = sel;
             }
         }
         if (_D_00307D08->unk_0x10[_D_00313ABC].unk_0x10 != 0) {
-            sound_play(sound_find(_D_00324840, _D_001DCE88), 0);
+            PLAY_SOUND(_D_001DCE88);
             x = _D_0032489C;
             if (x < 0) {
                 sel = 2 - (2 - x) % 3;
@@ -552,7 +565,7 @@ void _func_000F4C90(void)
             if (geom != NULL) {
                 geom->unk_0x06 = 0;
                 for (j = 0; j < geom->unk_0x04; j++) {
-                    mat = geom->unk_0x08[j].unk_0x28;
+                    mat = (j + geom->unk_0x08)->unk_0x28;
                     if (mat != NULL) {
                         mat->unk_0x54 = 1;
                     }
