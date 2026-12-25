@@ -356,6 +356,7 @@ void func_000DBCB0(void)
       {
         sound_play(sound_find(*((int *) (D_0031E514 + 0x10)), D_001DB5B8), 0);
         *((float *) (s + 0xbf0)) += 1.0f;
+        _ReadWriteBarrier();
         *((int *) (s + 0x830)) = 0;
         func_000DA570();
       }
