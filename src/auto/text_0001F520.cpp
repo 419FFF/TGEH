@@ -48,25 +48,25 @@ static __declspec(noinline) float func_0001F630(int param_1)
   float func_0012EA60(...), func_0012E8C0(...);
   extern int g_player;
   float v[3];
-  int a[4], b[4];
-  __declspec(align(16)) char m1[64];
-  __declspec(align(16)) char m2[56];
+  float p[2][4];
+  __declspec(align(16)) float m[2][16];
+  float *a = p[0], *b = p[1];
 
-  func_00110060(*(int *)(param_1 + 0x2c), m1);
-  func_00110060(*(int *)(g_player + 0x2c), m2);
-  a[0] = *(int *)(param_1 + 0xe8);
-  a[1] = *(int *)(param_1 + 0xec);
-  a[2] = *(int *)(param_1 + 0xf0);
-  b[0] = *(int *)(g_player + 0xe8);
-  b[1] = *(int *)(g_player + 0xec);
-  b[2] = *(int *)(g_player + 0xf0);
-  a[3] = 0;
-  func_0012F7A0(a, m1);
-  b[3] = 0;
-  func_0012F7A0(b, m2);
-  vec3_sub(v, b, a);
+  func_00110060(*(int *)(param_1 + 0x2c), m[1]);
+  func_00110060(*(int *)(g_player + 0x2c), m[0]);
+  a[0] = *(float *)(param_1 + 0xe8);
+  a[1] = *(float *)(param_1 + 0xec);
+  a[2] = *(float *)(param_1 + 0xf0);
+  b[0] = *(float *)(g_player + 0xe8);
+  b[1] = *(float *)(g_player + 0xec);
+  b[2] = *(float *)(g_player + 0xf0);
+  a[1] = 0.0f;
+  b[1] = 0.0f;
+  func_0012F7A0(a, m[1]);
+  func_0012F7A0(b, m[0]);
+  vec3_sub(v, a, b);
   func_0012EA60(v);
-  return func_0012E8C0(v, m1);
+  return func_0012E8C0(&m[0][8], v);
 }
 
 float standIn_0001F630(int param_1)
