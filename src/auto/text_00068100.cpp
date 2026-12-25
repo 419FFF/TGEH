@@ -237,7 +237,7 @@ void func_000684F0(void)
   old->state = 0;
   if (stereo) {
     int index = 0;
-    if (D_00324D30 > 0.5f)
+    if (D_00324D30 > D_001D27EC)
       index = 1;
     if (cur->buffers[index]) {
       func_00067E60(cur, index);
