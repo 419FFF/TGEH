@@ -323,3 +323,16 @@ extern void func_00107C40(int,int,int);
 extern void func_000B6BE0(void);
 extern char func_000400D0(void);
 extern void func_000B6C80(void);
+struct UsedFlags { bool b[4]; };
+extern float D_001D2D4C;
+extern float D_00314338[4];
+static __forceinline int pick_best(UsedFlags used)
+{
+    int best = -1;
+    float v = -1.0f;
+    if (!used.b[0] && D_00314338[0] > D_001D2D4C) { best = 0; v = D_00314338[0]; }
+    if (!used.b[1] && D_00314338[1] > v) { best = 1; v = D_00314338[1]; }
+    if (!used.b[2] && D_00314338[2] > v) { best = 2; v = D_00314338[2]; }
+    if (!used.b[3] && D_00314338[3] > v) { best = 3; }
+    return best;
+}
