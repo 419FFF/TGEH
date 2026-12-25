@@ -276,7 +276,7 @@ int _func_00131D60(char *p, char *dst, int n)
   int func_00148800(int, char *, int);
   int __stdcall func_0010BCE7(int, int, int, int);
   int __stdcall func_0010BAA0(int, int, int, int *, int);
-  static volatile int busy;
+#define busy D_00331B70
   int got;
   while (busy != 0) {}
   if (*p != 0) return 0;
