@@ -5,8 +5,8 @@ struct MenuItem { char *text; int enabled; void (*func)(int); };
 struct MenuAnim { float t; float value; float prev; int unkC; int mode; char pad14[0x10]; };
 
 extern MenuItem *D_002FA380[];
-static int D_002FA544;
-static int D_002FA574;
+extern int D_002FA544;
+extern int D_002FA574;
 
 static __forceinline void MenuSelectEnd(MenuItem *menu)
 {
