@@ -72,7 +72,7 @@ void func_00067500(void) {
             func_00120F70(1.0f);
             func_00120F80(2.0f, 2.0f);
             height = func_00121A30("A") + 5.0f;
-            base = (1.0f - D_00329234) * D_002F77A4 + D_00329234 * D_002F7780;
+            base = (1.0f - D_00329234) * D_002F77A4 + (double)D_00329234 * D_002F7780;
             for (i = 0; i < D_002F77A0; i++) {
                 float y = i * height + base;
                 if (y > 0.0f) {
