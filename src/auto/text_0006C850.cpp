@@ -2,6 +2,8 @@
 #include "common.h"
 #include <string.h>
 #include "tri_normal.h"
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 typedef unsigned int uint;
 typedef unsigned int undefined4;
@@ -365,7 +367,7 @@ void func_0006C850(uint *param_1, int *param_2)
           if (func_00131210(n.y) > 0.01f)
           {
             n.w = func_0012E8C0(&n, v);
-            float y = ((((n.w - (c.x * n.x)) - (c.z * n.z)) / n.y) + (*((float *) (param_2[4] + 0x58)))) - a.y;
+            float y = ((((n.w - (*(float volatile *)&c.x * n.x)) - (*(float volatile *)&c.z * n.z)) / n.y) + (*((float *) (param_2[4] + 0x58)))) - a.y;
             float delta = func_00131210((*((float *) ((*param_2) + 0x34))) - y);
             if (best > delta)
             {
@@ -406,7 +408,7 @@ void func_0006C850(uint *param_1, int *param_2)
             func_0012F250(&planes, &inv, &box);
             if (((top - (*((float *) ((*param_2) + 0x34)))) < (scale.y + scale.y)) && func_00112250(((int) owner) + 0xf4, &planes, &scale))
             {
-              *((float *) ((*param_2) + (short)0x34)) = top;
+              *((float *) ((*param_2) + 0x34)) = top;
               param_1[0x10] |= 0x100;
               memset(param_1 + 0x2a, 0, 0x40);
               param_1[0x3b] = (uint) owner;
