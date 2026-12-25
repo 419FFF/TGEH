@@ -281,7 +281,9 @@ created:
 #undef C
 #define C f->child[i]
 #endif
-#if V & 524288
+#if V & 2097152
+        if (obj == (char*)D_00308158 && (t = find_named(C.str)) != 0)
+#elif V & 524288
         if (obj == (char*)D_00308158 && *C.str != 0) {
           t = func_000F91D0(C.str);
           if (t != 0) parent = *(int*)(t + 0xe0);
