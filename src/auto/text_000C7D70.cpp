@@ -4,6 +4,21 @@
 
 struct S_000C8530 { float a, b, c, d; unsigned int y; float e; unsigned char active; };
 struct Ent_C8180 { int obj; char c; char pad[0x1b]; int a; int b; int d; };
+struct GtObj { char pad0[0x14]; char unk14; char pad15[7]; char **info; char pad20[0xc]; void *unk2C; };
+struct GtPath { int unk0; int count; };
+struct GtGhost { GtObj *obj; char unk4; char pad5[0x1b]; int points; int type; float value; };
+struct GtSlot { char pad0[0x18]; char unk18; char pad19[3]; };
+struct GtState {
+  int state; float unk4; float speed; GtObj *train;
+  float mtx[16];
+  GtPath *path; int count; float total; float unk5C; float unk60;
+  char pad64[0x34];
+  int unk98;
+  float lengths[101];
+  GtGhost ghosts[25];
+  GtSlot slots[8];
+  GtObj *unk75C; float unk760; char unk764; GtObj *unk768; GtObj *unk76C; int unk770;
+};
 struct Mtx_C85E0 { float m[16]; };
 struct Pt_C84C0 { float x, y, vx, vy; int score; float timer; char active; };
 struct Board_C84C0 { int total; char pad[0x5e0]; Pt_C84C0 popups[8]; };
