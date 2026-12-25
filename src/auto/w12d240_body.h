@@ -217,11 +217,11 @@
                 sample->volume = c;
                 func_00131D60(f, &c, 1);
                 sample->relativeNote = c;
-                func_00131D60(f, &label, 0x17);
-                end = func_0013E600(label.name.s, D_001D73E4);
+                func_00131D60(f, buffer, 0x17);
+                end = func_0013E600(buffer + 1, D_001D73E4);
                 if (end)
                     *end = 0;
-                sample->name = label.name;
+                memcpy(&sample->name, buffer + 1, 22);
                 sample->nameEnd = 0;
             }
             for (s = 0; s < count; s++) {
