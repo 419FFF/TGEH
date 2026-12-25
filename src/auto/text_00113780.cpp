@@ -4,6 +4,27 @@
 #include <xmmintrin.h>
 extern float D_001D3340; extern float D_001D27B0;
 void func_0012AE40(...); void func_0012FA20(...); void func_0012F160(...); void func_0012F730(...); void func_0012F270(...); void vec3_add_to(...); void func_0012F250(...);
+void func_0012E590(...);
+struct __declspec(align(16)) AnimMatrix { float m[4][4]; };
+struct AnimBone { char unk0[0x2C]; int parent; char unk30[0x40]; float inverse[16]; float local[16]; char unkF0[1]; };
+struct AnimBoneF0 { char unk0[0x2C]; int parent; char unk30[0x40]; float inverse[16]; float local[16]; };
+struct AnimModel { int unk0; unsigned int boneCount; AnimBoneF0 *bones; unsigned char boneOrder[1]; };
+struct AnimLayer { int frame; int nextFrame; float weight; float nextWeight; };
+struct AnimMatrix34 { float m[3][4]; };
+static inline void setMtx34(float (*m)[4], float m00, float m01, float m02, float m10, float m11, float m12,
+                            float m20, float m21, float m22, float x, float y, float z)
+{
+    m[0][0] = m00; m[0][1] = m01; m[0][2] = m02;
+    m[1][0] = m10; m[1][1] = m11; m[1][2] = m12;
+    m[2][0] = m20; m[2][1] = m21; m[2][2] = m22;
+    m[0][3] = x; m[1][3] = y; m[2][3] = z;
+}
+static inline void copyRow3(float *dst, float *src)
+{
+    ((int *)dst)[0] = ((int *)src)[0];
+    ((int *)dst)[1] = ((int *)src)[1];
+    ((int *)dst)[2] = ((int *)src)[2];
+}
 
 void func_00113780(int *out,int *in) { int func_0013E9DB(...),func_00117100(...),func_00116A90(...),func_00117130(...); int x=func_0013E9DB(*in); func_00117100(); out[1]=func_00116A90(x*0x110,1,1); func_00117130(); out[0]=0; }
 
