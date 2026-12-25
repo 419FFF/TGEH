@@ -375,11 +375,10 @@ static __forceinline unsigned char input_pressed(int index)
 }
 
 extern int D_00312C44;
-unsigned char __fastcall func_000A69C0(int unused, int unused2);
 /* the next screen once the confirm button is down */
 static __forceinline void confirm_to(int state)
 {
-  char func_000A69C0(void);
+  PAD_PROTOS
   if (func_000A69C0() == 1)
     D_00312C44 = state;
 }
