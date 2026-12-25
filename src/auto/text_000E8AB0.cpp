@@ -31,18 +31,19 @@ void func_000E8AB0(void)
  int func_000B6600(...); int func_000E72A0(...); int func_0009C590(...); int func_000E8A70(...);
  int func_000E7E40(...); int func_000E7460(...);
  extern float D_003234E8, D_001E461C;
- extern float D_00323B00, D_00323B54, D_00323B58;
- extern float D_00323E44, D_00323AF0, D_00323AF4;
+ extern float D_001D27B8, D_00323B00, D_00323B54, D_00323B58;
+ extern float D_00323AA8, D_00323E44, D_00323AF0, D_00323AF4;
  extern int D_003234F0, D_003234E0, D_003234EC, D_003234E4, D_00323B50, D_00323B60, D_00323E34;
- extern int g_player, D_00323E4C, D_00323E50, D_00323E54, D_00323E58, D_00323AA4, D_00323AA8;
+ extern int g_player, D_00323E4C, D_00323E50, D_00323E54, D_00323E58, D_00323AA4;
  extern int D_00325168, D_00308158, D_001E5938[], D_001E5944[], D_001E592C[];
- extern char D_00323E40, D_00323B5C, D_00323E41, D_00323E60, D_00323E48, D_00323E49;
+ extern char D_00323E40, D_00323B5C, D_00323E41, D_00323E60, D_00323E49;
+ extern ByteFlag D_00323E48;
  extern char D_0000FFFF, D_001DC644, D_001D70B4, D_001DC518, D_001DC62C, D_001DC620, D_001DC55C;
  extern char D_001DC61C, D_001DC604, D_001DC5F8, D_001DC5E4, D_001DC5D8, D_001DC5C8, D_001D2C4C;
  extern char D_001DC4D8, D_001DC5B4, D_001D5448;
  extern Ent_00323500 D_00323500[], D_00323AA0;
  extern Mat_00323AB0 D_00323AB0;
- int i;
+ int i, last;
  int *v;
  float t;
  __declspec(align(16)) float a[16];
@@ -67,7 +68,8 @@ void func_000E8AB0(void)
    func_0001B3F0(D_00323AA0.obj);
    *(char *)(D_00323AA0.obj + 0x14) = 1;
    D_00323AF4 = 0.0f;
-   for (i = D_001E5938[D_00323B50]; i < D_001E5944[D_00323B50]; i++) {
+   last = D_001E5944[D_00323B50];
+   for (i = D_001E5938[D_00323B50]; i < last; i++) {
     D_00323500[i].state = 0;
     func_001105E0(object_node(D_00323500[i].obj), D_00323500[i].m, 0);
     func_0009D280(D_00323500[i].obj);
@@ -87,7 +89,8 @@ void func_000E8AB0(void)
    func_00063F60(0, 10.0f, 1.0f);
    D_003234E0 = 3;
    D_003234E8 = 0.0f;
-   for (i = D_001E5938[D_00323B50]; i < D_001E5944[D_00323B50]; i++) {
+   last = D_001E5944[D_00323B50];
+   for (i = D_001E5938[D_00323B50]; i < last; i++) {
     D_00323500[i].state = 2;
     func_001031A0(sound_find(D_00323500[i].obj, &D_001DC518), 0.5f);
     sound_play(sound_find(D_00323500[i].obj, &D_001DC518), 1);
@@ -113,7 +116,7 @@ void func_000E8AB0(void)
  case 4:
   t = func_000A2310(D_003234E4 + 100);
   if (t >= D_00323B54) {
-   if (D_00323B00 == 0.0f)
+   if (D_00323B00 == D_001D27B8)
     sound_play(func_00103210(&D_001DC55C), 1);
    D_00323B00 += D_001E461C * 125.0f;
    if (D_00323B00 > 250.0f) {
@@ -130,7 +133,8 @@ void func_000E8AB0(void)
    D_00323E41 = 1;
    if (!D_00323B5C) {
     D_00323B5C = 1;
-    sound_play(sound_find(D_003234E4, &D_001DC61C), 1);
+    int sound = sound_find(D_003234E4, &D_001DC61C);
+    sound_play(sound, 1);
    }
    if (D_00323B5C)
     func_000E7E00(D_003234E4, 1, (t - D_00323B54) / (D_00323B58 - D_00323B54));
@@ -198,16 +202,16 @@ void func_000E8AB0(void)
    anim_play(D_003234E4 + 100, 2, v[0], v[1], v[2], 0.2f);
    D_003234E0 = 0xb;
    D_003234E8 = 0.0f;
-  } else if (D_00323E48) {
+  } else if (D_00323E48.on) {
    if (D_00323AA4 != 6) {
     D_00323E44 += D_001E461C;
     if (D_00323E44 > 3.0f) {
      func_0005CCC0(0x16);
-     D_00323E48 = 0;
+     D_00323E48.on = 0;
      sound_play(sound_find(D_003234E4, &D_001DC5D8), 0);
      sound_play(sound_find(D_00323AA0.obj, &D_001DC518), 1);
      D_00323AA4 = 6;
-     D_00323AA8 = 0;
+     D_00323AA8 = 0.0f;
      D_00323AF0 = 500.0f;
      D_00323AF4 = 0.0f;
     }
@@ -215,11 +219,11 @@ void func_000E8AB0(void)
   } else {
    D_00323E44 = 0.0f;
   }
-  func_00103F20(sound_find(D_003234E4, &D_001DC5C8), (unsigned char)D_00323E48);
+  func_00103F20(sound_find(D_003234E4, &D_001DC5C8), D_00323E48);
   break;
  case 9:
   func_000A05D0(0);
-  D_00323E48 = 0;
+  D_00323E48.on = 0;
   func_00103F20(sound_find(D_003234E4, &D_001DC5C8), 0);
   D_00323B00 -= D_001E461C * 125.0f;
   if (func_000A2310(D_003234E4 + 100) >= 375.0f && D_00323AA4 != 4) {
@@ -241,9 +245,10 @@ void func_000E8AB0(void)
     if (D_00323500[i].state == 3) {
      D_00323500[i].state = 8;
      sound_play(sound_find(D_00323500[i].obj, &D_001DC5B4), 0);
-     D_00323500[i].unk8 = 0;
+     Ent *e = &D_00323500[i];
+     e->unk8 = 0;
      D_003234E8 = 0.0f;
-     func_0001B520(D_00323500[i].obj, 0xff, 1);
+     func_0001B520(e->obj, 0xff, 1);
     }
    }
    D_00323B50++;
@@ -262,7 +267,7 @@ void func_000E8AB0(void)
   }
  case 11:
   func_000A05D0(0);
-  D_00323E48 = 0;
+  D_00323E48.on = 0;
   func_00103F20(sound_find(D_003234E4, &D_001DC5C8), 0);
   D_00323B00 -= D_001E461C * 125.0f;
   if (D_00323B00 < 0.0f) {
