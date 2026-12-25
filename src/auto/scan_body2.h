@@ -481,6 +481,9 @@
     if (found) {
         float *ext;
         unsigned int j, k;
+#ifdef TAILVARS
+        TAILVARS
+#endif
 
         SET3(tA, f[18], f[19], f[20]);
         SET3(tD, 0.0f, f[22] * -1.25f, 0.0f);
