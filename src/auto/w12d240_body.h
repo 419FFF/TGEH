@@ -259,16 +259,7 @@
                     }
                     {
                         XmSound sound;
-                        sound.unk0 = 0;
-                        sound.unk4 = 0;
-                        sound.rate = 0;
-                        sound.unkC = 0;
-                        sound.bits = 0;
-                        sound.loopStart = 0;
-                        sound.loopEnd = 0;
-                        sound.unk1C = 0;
-                        sound.size = 0;
-                        sound.data = 0;
+                        memset(&sound, 0, sizeof(sound));
                         sound.bits = sample->bits;
                         sound.data = data;
                         sound.size = sample->length * sound.bits >> 3;
