@@ -112,8 +112,12 @@ struct SpinMove {
 __forceinline void spin_copy(SpinVec *to, const SpinVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 __forceinline void spin_point(SpinPoint *to, const SpinVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 float func_00131220(float);
-__forceinline float spin_sqrt(const float &value) { return func_00131220(value); }
-__forceinline float spin_length(float x, float z) { return spin_sqrt(x * x + z * z); }
+__forceinline float spin_length(float x, float z)
+{
+    float func_00131220(int);       /* the float is passed as its bits */
+    float squared = x * x + z * z;
+    return func_00131220(*(int *)&squared);
+}
 __forceinline void spin_set(SpinVec *to, float x, float y, float z) { to->x = x; to->y = y; to->z = z; }
 
 void func_00037780(SpinObject *hero, SpinState *state)
@@ -148,7 +152,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
     void func_000475E0(SpinMatrix *, void *, void *, float, void *);
     char func_0002F2A0(SpinObject *, SpinMatrix *, int, char *);
     void func_00082F00(SpinObject *);
-    extern SpinVec D_002EE848;
+    extern float D_002EE848, D_002EE84C, D_002EE850;
     extern char D_002EDDE8[], D_001D3F60[], D_001D4380[], D_001D43D4[], D_001D43B4[], D_001D29E4[], D_001D43AC[];
     extern int D_002EE754, D_00307DD8, D_00313B54, D_00313B34, D_00313AD0, D_00313AF8, D_00313A88;
     extern SpinObject *D_003080FC, *D_00307D00, *D_00307CFC;
@@ -185,11 +189,11 @@ void func_00037780(SpinObject *hero, SpinState *state)
         }
         if (state->delay > 0.0f)
             move.delta.x = move.delta.z = 0;
-        move.slopeX = D_002EE848.x * 0.4f + 5.0f;
-        move.slopeZ = D_002EE848.z * 0.4f + 5.0f;
-        move.radius = 30.0f;
         move.callback = func_0002E300;
         move.list = D_002EDDE8;
+        move.slopeX = D_002EE848 * 0.4f + 5.0f;
+        move.slopeZ = D_002EE850 * 0.4f + 5.0f;
+        move.radius = 30.0f;
         func_0006D7A0(hero, &state->matrix, &move);
         D_003080FC = move.hit;
         D_00307DD8 = move.unke8;
@@ -223,8 +227,8 @@ void func_00037780(SpinObject *hero, SpinState *state)
             }
         }
         if ((move.result & 0x10) && state->velocity.y < 0.0f && hero->size.y * 1.5f < move.ground) {
-            state->state = 0x10;
             state->ledgeHeight = move.ledge;
+            state->state = 0x10;
             func_00110330(state->prop, 0);
             return;
         }
@@ -257,9 +261,9 @@ void func_00037780(SpinObject *hero, SpinState *state)
             func_0012EA60(&move.normal);
             if (move.normal.y > 0.9f && state->velocity.y < -0.5f) {
                 SpinVec start, end;
-                end.x = D_002EE848.x;
-                end.y = D_002EE848.y;
-                end.z = D_002EE848.z;
+                end.x = D_002EE848;
+                end.y = D_002EE84C;
+                end.z = D_002EE850;
                 start.x = end.x * 0.4f;
                 start.y = end.y;
                 start.z = end.z * 0.4f;
@@ -373,18 +377,18 @@ void func_00037780(SpinObject *hero, SpinState *state)
         break;
     }
     case 2: {
+        SpinVec delta, up, position;
+        SpinPoint origin, a, b;
         state->time += D_001E461C;
         if (state->time < 0.2f) {
             if (state->targetPos) {
                 SpinMatrix m;
-                SpinPoint to, from;
-                SpinVec delta;
                 func_00110060((int)state->targetPos, &m);
-                spin_point(&to, state->targetPos);
-                func_0012F7A0(&to, &m);
-                spin_point(&from, &hero->center);
-                func_0012F7A0(&from, &state->matrix);
-                func_0012E6D0(&delta, &to, &from);
+                spin_point(&a, state->targetPos);
+                func_0012F7A0(&a, &m);
+                spin_point(&b, &hero->center);
+                func_0012F7A0(&b, &state->matrix);
+                func_0012E6D0(&delta, &a, &b);
                 delta.y = 0;
                 float angle = func_00047510(delta.x, delta.z);
                 float turn = func_00012070(angle, state->facing);
@@ -401,14 +405,12 @@ void func_00037780(SpinObject *hero, SpinState *state)
                 }
             } else if (state->target) {
                 SpinMatrix m;
-                SpinPoint to, from;
-                SpinVec delta;
                 func_00110060(state->target->frame, &m);
-                spin_point(&to, &state->target->center);
-                func_0012F7A0(&to, &m);
-                spin_point(&from, &hero->center);
-                func_0012F7A0(&from, &state->matrix);
-                func_0012E6D0(&delta, &to, &from);
+                spin_point(&b, &state->target->center);
+                func_0012F7A0(&b, &m);
+                spin_point(&a, &hero->center);
+                func_0012F7A0(&a, &state->matrix);
+                func_0012E6D0(&delta, &b, &a);
                 delta.y = 0;
                 float angle = func_00047510(delta.x, delta.z);
                 float turn = func_00012070(angle, state->facing);
@@ -426,8 +428,6 @@ void func_00037780(SpinObject *hero, SpinState *state)
             }
         }
         {
-            SpinVec position, up;
-            SpinPoint origin;
             spin_copy(&position, (SpinVec *)&state->matrix.m[12]);
             origin.x = 0.0f;
             origin.y = 0.0f;
@@ -446,8 +446,8 @@ void func_00037780(SpinObject *hero, SpinState *state)
         state->velocity.y = 0.0f;
         memset(&move, 0, sizeof(move));
         move.flags = 0x15b;
-        move.slopeX = D_002EE848.x * 0.4f + 5.0f;
-        move.slopeZ = D_002EE848.z * 0.4f + 5.0f;
+        move.slopeX = D_002EE848 * 0.4f + 5.0f;
+        move.slopeZ = D_002EE850 * 0.4f + 5.0f;
         move.radius = 30.0f;
         move.delta.y = -10.0f;
         func_0006D7A0(hero, &state->matrix, &move);
@@ -455,8 +455,8 @@ void func_00037780(SpinObject *hero, SpinState *state)
         D_00307DD8 = move.unke8;
         D_003080B8 = move.surface;
         if ((move.result & 0x10) && hero->size.y * 1.5f < move.ground) {
-            state->state = 0x10;
             state->ledgeHeight = move.ledge;
+            state->state = 0x10;
             func_00110330(state->prop, 0);
             return;
         }
