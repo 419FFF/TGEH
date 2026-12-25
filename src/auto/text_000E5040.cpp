@@ -33,6 +33,7 @@ static __inline void scaleMatrixVE5(MtxE5 *m, const Vec3E5 &v)
     m->m[8] = 0.0f;
     m->m[9] = 0.0f;
 }
+struct VecD3E5 { float x, y, z; VecD3E5() {} VecD3E5(const VecD3E5 &o) : x(o.x), y(o.y), z(o.z) {} VecD3E5(float a, float b, float c) : x(a), y(b), z(c) {} };
 static __inline void setVecE5(float *dst, Vec3E5 src)
 {
     dst[0] = src.x;
