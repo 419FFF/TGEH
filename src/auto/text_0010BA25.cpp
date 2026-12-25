@@ -727,7 +727,10 @@ HeapEntry * __stdcall func_0010C7B9(Heap *heap, HeapSegment *seg, unsigned int *
         if (prev == 0)
           entry = seg->firstEntry;
         else
-          entry = (HeapEntry *)(prev->address + prev->size);
+        {
+          entry = (HeapEntry *)prev->size;
+          entry = (HeapEntry *)((char *)entry + (*(HeapRange * volatile *)&prev)->address);
+        }
         while (!(entry->flags & 0x10)) {
           before = entry;
           entry += entry->size;
