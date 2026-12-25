@@ -7,6 +7,7 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
 struct GuardVec { float x, y, z; };
+__forceinline void guard_copy(GuardVec *to, const GuardVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 struct GuardPoint { float x, y, z, w; };
 struct __declspec(align(16)) GuardMatrix { float m[16]; };
 struct GuardClip { int start, end; float speed; };
@@ -81,6 +82,425 @@ struct GuardState {
 
 void _func_00054D50(GuardObject *self, GuardState *st)
 {
+    void func_001100A0(int, void *);
+    void func_0012F7A0(void *, int);
+    int func_00047960(GuardObject *, GuardVec *, int, int, int, int);
+    float func_00131760(void);
+    int func_00131310(void);
+    void func_000A22B0(char *, int, int, int, float, float);
+    int func_000A2370(char *);
+    void func_000A22D0(char *);
+    void func_00045CC0(GuardPath *, GuardVec *);
+    void func_00045D00(GuardPath *, GuardVec *);
+    void func_00045C20(GuardPath *, int, int);
+    char func_0004F1D0(GuardObject *);
+    void func_0004F290(GuardObject *);
+    void func_0004ECA0(GuardObject *, GuardState *);
+    void func_0004ECC0(GuardObject *, GuardState *);
+    int func_000463C0(GuardPath *, void *, float);
+    char func_0004F9B0(GuardObject *, GuardState *, int);
+    char func_00047260(GuardObject *, int, void *, void *);
+    int func_00046730(GuardPath *, GuardVec *);
+    void func_00046F90(GuardPath *, float, float, float, float, int);
+    void func_00046EB0(GuardPath *, float, float, float, float, void *);
+    char func_000471B0(GuardPath *, void *, int);
+    void func_00047040(GuardPath *);
+    int func_0004F910(GuardObject *, GuardState *, GuardPath *);
+    float func_00047510(float, float);
+    float func_00012070(float, float);
+    char func_00011D20(GuardObject *);
+    float func_0004EF90(GuardObject *);
+    void func_000124E0(GuardObject *, int, float, float);
+    void func_0012ED20(void *, void *, float);
+    void func_0012E5F0(void *, void *, void *);
+    char func_00045E00(GuardPath *, void *, GuardVec *, int, float, float, float, int);
+    void func_0004FE30(GuardObject *, GuardState *);
+    void func_0004FEC0(GuardObject *, GuardState *);
+    void func_0004FF10(GuardObject *, GuardState *);
+    char func_0004F750(GuardObject *, GuardState *);
+    void func_0012F120(GuardMatrix *);
+    void func_000475E0(GuardMatrix *, GuardVec *, GuardVec *, float, GuardVec *);
+    void func_0004F0F0(GuardObject *, GuardMatrix *, GuardState *);
+    void func_001105E0(int, GuardMatrix *, int);
+    void func_0004ED30(GuardObject *, GuardState *, char);
+    void func_0004F310(GuardObject *, GuardState *);
+    extern GuardObject *D_00307DF8;
+    extern float D_001E461C;
+    int flags;
+    char running;
+    int playerNode;
+    GuardPoint player;
+    GuardVec hit;
+    GuardVec center;
+    GuardMatrix matrix;
+    GuardClip *clip;
+
+    func_001100A0(D_00307DF8->frame, &playerNode);
+    player.x = D_00307DF8->center.x;
+    player.y = D_00307DF8->center.y;
+    player.z = D_00307DF8->center.z;
+    player.y = 0;
+    func_0012F7A0(&player, playerNode);
+    flags = func_00047960(self, &st->eye, st->angle, st->range, 0, 0);
+    st->noticeTime += D_001E461C;
+    if (st->throwDelay > 0.0f)
+        st->throwDelay -= D_001E461C;
+    running = 0;
+    switch (st->state) {
+    case 0x5e:
+        st->path->travelled = 0;
+        st->idleTime = 0;
+        st->idleLimit = func_00131760() * st->idleScale + st->idleBase;
+        clip = st->idleClip;
+        if (clip) {
+            st->state = 0x5f;
+            func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
+            st->idleLimit *= 0.5f;
+            func_00045CC0(st->path, &st->position);
+            func_00045D00(st->path, &st->position);
+        } else {
+            clip = st->walkClip;
+            st->state = 0x63;
+            func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
+            break;
+        }
+    case 0x5f:
+        if ((flags & 3) && func_0004F1D0(self)) {
+            func_00045C20(st->path, 1, 0);
+            if (func_000463C0(st->path, &player, st->eye.z) == 0) {
+                if (st->noticeClip && st->noticeTime > st->noticeLimit) {
+                    func_0004ECA0(self, st);
+                    st->state = 0x61;
+                    break;
+                }
+                func_000A22D0(self->anim);
+                st->state = 0x65;
+                st->path->travelled = 0.0f;
+                break;
+            }
+            func_0004F290(self);
+        }
+        if (!(self->flags & 0x20))
+            st->idleTime += D_001E461C;
+        if (st->idleTime >= st->idleLimit) {
+            if (!(func_00131310() & 1) && func_0004F9B0(self, st, flags)) {
+                st->state = 0x60;
+                break;
+            }
+            clip = st->walkClip;
+            st->state = 0x63;
+            func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
+            st->idleTime = 0.0f;
+            st->idleLimit = func_00131760() * st->idleScale + st->idleBase;
+        }
+        break;
+    case 0x60:
+        if ((flags & 3) && func_0004F1D0(self)) {
+            if (!func_00047260(self, st->path->grid, &st->position, &hit)) {
+                func_00045C20(st->path, 1, 0);
+                if (func_000463C0(st->path, &player, st->eye.z) == 0) {
+                    if (st->noticeClip && st->noticeTime > st->noticeLimit) {
+                        func_0004ECA0(self, st);
+                        st->state = 0x61;
+                        break;
+                    }
+                    func_000A22D0(self->anim);
+                    st->state = 0x65;
+                    st->path->travelled = 0.0f;
+                    break;
+                }
+            }
+            func_0004F290(self);
+        }
+        if (!func_000A2370(self->anim)) {
+            if (((unsigned int)func_00131310() % 3 == 0 || (self->flags & 0x20)) && st->idleClip) {
+                st->state = 0x5e;
+            } else {
+                clip = st->walkClip;
+                st->state = 0x63;
+                func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
+                st->path->travelled = 0.0f;
+            }
+        }
+        break;
+    case 0x63:
+        st->path->travelled = 0;
+        st->idleTime = 0;
+        st->idleLimit = func_00131760() * st->idleScale + st->idleBase;
+        func_00045CC0(st->path, &st->position);
+        func_00045D00(st->path, &st->position);
+        func_00045C20(st->path, 1, 0);
+        if (func_00046730(st->path, &st->position) != 0) {
+            st->state = 0x81;
+            break;
+        }
+        func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate * 0.5f, 10.0f, 0);
+        st->state = 0x64;
+    case 0x64:
+        if ((flags & 3) && func_0004F1D0(self)) {
+            if (!func_00047260(self, st->path->grid, &st->position, &hit) && func_000471B0(st->path, &st->position, 0)) {
+                func_00045D00(st->path, &st->position);
+                func_00045C20(st->path, 1, 0);
+                if (func_000463C0(st->path, &player, st->eye.z) == 0) {
+                    if (st->noticeClip && st->noticeTime > st->noticeLimit) {
+                        func_0004ECA0(self, st);
+                        st->state = 0x61;
+                        break;
+                    }
+                    func_0004ECA0(self, st);
+                    st->state = 0x65;
+                    break;
+                }
+            }
+            func_0004F290(self);
+        }
+        if ((self->flags & 0x20) && st->idleClip) {
+            func_00047040(st->path);
+            st->state = 0x5e;
+            break;
+        }
+        st->idleTime += D_001E461C;
+        if (st->idleTime >= st->idleLimit && func_000471B0(st->path, &st->position, 0) && func_0004F9B0(self, st, flags)) {
+            st->state = 0x60;
+            return;
+        }
+        if (!func_000A2370(self->anim)) {
+            clip = st->walkClip;
+            func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
+        }
+        switch (func_0004F910(self, st, st->path)) {
+        case 3:
+            st->state = 0x80;
+            st->targetFacing = func_00047510(st->path->direction.x, st->path->direction.z);
+            st->chasing = 0;
+            func_0004ECC0(self, st);
+            break;
+        case 2:
+            func_00045CC0(st->path, &st->position);
+            func_00045D00(st->path, &st->position);
+            func_00045C20(st->path, 1, 0);
+            if (func_00046730(st->path, &st->position) == 0) {
+                func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate * 0.5f, 10.0f, 0);
+                func_0004ECC0(self, st);
+                break;
+            }
+            st->state = 0x5e;
+        default:
+            func_0004ECC0(self, st);
+            break;
+        }
+        break;
+    case 0x61:
+        if (func_000A2370(self->anim))
+            break;
+        clip = st->noticeClip;
+        func_000A22B0(self->anim, 1, clip->start, clip->end, clip->speed, 0.2f);
+        st->state = 0x62;
+    case 0x62:
+        if (!func_000A2370(self->anim))
+            st->state = 0x65;
+        break;
+    case 0x65:
+        st->path->travelled = 0.0f;
+        func_00045C20(st->path, 1, 0);
+        if (func_000463C0(st->path, &player, st->eye.z) != 0) {
+            func_0004F290(self);
+            st->state = 0x63;
+            break;
+        }
+        st->state = 0x66;
+        func_00046EB0(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, &player);
+    case 0x66:
+        flags = func_00047960(self, &st->eye, st->angle, st->range, 1, 0);
+        running = 1;
+        if (!func_000A2370(self->anim)) {
+            clip = st->runClip;
+            func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
+        }
+        if (func_000471B0(st->path, &st->position, 0)) {
+            if (st->canThrow && st->throwDelay <= 0.0f && (flags & 0x40)) {
+                st->state = 0x6b;
+                break;
+            }
+            if ((flags & 8) && st->lungeClip && st->path->travelled >= 0.75f)
+                st->state = 0x69;
+            if ((flags & 4) && st->attackClip) {
+                st->state = 0x67;
+                break;
+            }
+            if (func_00011D20(D_00307DF8) || !(flags & 0x20)) {
+                func_0004F290(self);
+                func_0004ECA0(self, st);
+                st->state = 0x63;
+                st->noticeTime = 0.0f;
+            }
+        }
+        {
+            int moved = func_0004F910(self, st, st->path);
+            if (moved > 0) {
+                if (moved > 2) {
+                    if (moved == 3) {
+                        st->state = 0x80;
+                        st->targetFacing = func_00047510(st->path->direction.x, st->path->direction.z);
+                        st->chasing = 1;
+                        func_0004ECC0(self, st);
+                        break;
+                    }
+                } else {
+                    func_00045CC0(st->path, &st->position);
+                    func_00045D00(st->path, &st->position);
+                    func_00045C20(st->path, 1, 0);
+                    if (func_000463C0(st->path, &player, st->eye.z) == 0) {
+                        st->state = 0x66;
+                        func_00046EB0(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, &player);
+                        func_0004ECC0(self, st);
+                        break;
+                    }
+                    func_0004F290(self);
+                    func_0004ECA0(self, st);
+                    st->state = 0x63;
+                    st->noticeTime = 0.0f;
+                }
+            }
+            func_0004ECC0(self, st);
+        }
+        break;
+    case 0x80: {
+        float turn = func_00012070(st->facing, st->targetFacing);
+        if (!st->chasing)
+            turn *= 0.5f;
+        if (turn > 0.16f) {
+            st->facing += 0.16f;
+        } else if (turn < -0.16f) {
+            st->facing -= 0.16f;
+        } else {
+            st->path->travelled = 0.0f;
+            st->facing = st->targetFacing;
+            st->state = st->chasing ? 0x65 : 0x63;
+        }
+        break;
+    }
+    case 0x67:
+        clip = st->attackClip;
+        func_000A22B0(self->anim, 1, clip->start, clip->end, clip->speed, 0.2f);
+        st->state = 0x68;
+        st->attackFacing = func_0004EF90(self);
+    case 0x68: {
+        int node;
+        func_001100A0(self->frame, &node);
+        func_000124E0(self, node, *st->attackDamage, 15.0f);
+        float turn = func_00012070(st->facing, st->attackFacing);
+        if (turn > 0.1f)
+            st->facing += 0.1f;
+        else if (turn < -0.1f)
+            st->facing -= 0.1f;
+        else
+            st->facing = st->attackFacing;
+        if (!func_000A2370(self->anim)) {
+            if (flags & 4) {
+                clip = st->attackClip;
+                func_000A22B0(self->anim, 1, clip->start, clip->end, clip->speed, 0.2f);
+                st->attackFacing = func_0004EF90(self);
+            } else {
+                func_0004F290(self);
+                st->state = 0x63;
+                st->path->travelled = 0;
+                st->noticeTime = 0;
+            }
+        }
+        break;
+    }
+    case 0x69:
+        st->state = 0x6a;
+        st->lungeSpeed = st->path->travelled * *st->runSpeed;
+        clip = st->lungeClip;
+        func_000A22B0(self->anim, 1, clip->start, clip->end, clip->speed, 0.2f);
+    case 0x6a: {
+        int lungeNode;
+        GuardVec step;
+        GuardVec next;
+        func_001100A0(self->frame, &lungeNode);
+        func_0012ED20(&step, (void *)(lungeNode + 0x20), D_001E461C * st->lungeSpeed);
+        func_0012E5F0(&next, &step, &st->position);
+        if (func_000471B0(st->path, &next, 0) && !func_00047260(self, st->path->grid, &next, &hit)) {
+            st->position.x = next.x;
+            st->position.y = next.y;
+            st->position.z = next.z;
+        }
+        if (!func_000A2370(self->anim)) {
+            clip = st->runClip;
+            func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
+            st->state = 0x66;
+            func_00047040(st->path);
+        }
+        break;
+    }
+    case 0x6d:
+        if (func_000A2370(self->anim))
+            break;
+        st->path->travelled = 0;
+        func_00045CC0(st->path, &st->position);
+        func_00045D00(st->path, &st->position);
+        func_00045C20(st->path, 1, 0);
+        if ((flags & 3) && func_0004F1D0(self)) {
+            if (func_000463C0(st->path, &player, st->eye.z) == 0) {
+                clip = st->runClip;
+                func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
+                func_00046EB0(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, &player);
+                st->state = 0x66;
+                break;
+            }
+            func_0004F290(self);
+        }
+        if (func_00046730(st->path, &hit) == 0) {
+            st->path->travelled = 0;
+            st->idleTime = 0;
+            st->idleLimit = func_00131760() * st->idleScale + st->idleBase;
+            func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate * 0.5f, 10.0f, 0);
+            clip = st->walkClip;
+            func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
+            st->state = 0x64;
+        } else {
+            int node;
+            func_001100A0(self->frame, &node);
+            if (func_00045E00(st->path, st->unk9c, &st->position, node + 0x20, *st->walkSpeed, 0.0f, st->turnRate, 0)) {
+                st->state = 0x81;
+                break;
+            }
+            clip = st->walkClip;
+            st->state = 0x6e;
+            func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
+        }
+        break;
+    case 0x81:
+        func_0004FE30(self, st);
+        break;
+    case 0x82:
+        func_0004FEC0(self, st);
+        break;
+    case 0x83:
+        func_0004FF10(self, st);
+        break;
+    case 0x6e:
+        if (!func_000A2370(self->anim)) {
+            clip = st->walkClip;
+            func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.1f);
+        }
+        if (func_0004F750(self, st))
+            st->state = 0x1a;
+        break;
+    }
+    func_0012F120(&matrix);
+    center.x = self->center.x;
+    center.z = self->center.z;
+    center.y = 0;
+    func_000475E0(&matrix, &center, &st->position, st->facing, &st->up);
+    func_0004F0F0(self, &matrix, st);
+    func_001105E0(self->frame, &matrix, 1);
+    if (st->effect)
+        func_0004ED30(self, st, running);
+    if (self->hit)
+        func_0004F310(self, st);
 }
 
 /* 5 functions from 0x00055E00 to 0x00056D4C, found by Ghidra. */
