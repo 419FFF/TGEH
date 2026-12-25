@@ -93,7 +93,11 @@
 #endif
         case 1:
           if (d != 0) {
-            unsigned int k;
+              #ifndef K_DECL
+  #define K_DECL unsigned int k;
+  #endif
+              K_DECL
+
             for (k = 0; k < ((CfgChild*)d)->n; k++) {
               if (func_0011B4F0(((CfgChild*)d)->e[k].name, f->e[J].name) == 0) break;
             }
