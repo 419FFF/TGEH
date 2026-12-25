@@ -2,7 +2,10 @@
 #include "common.h"
 #include "ghidra.h"
 
-#pragma optimize("p", on)
+extern "C" void _WriteBarrier(void);
+#pragma intrinsic(_WriteBarrier)
+struct Vec2_DCD80 { float x, y; Vec2_DCD80() {} Vec2_DCD80(float a, float b) : x(a), y(b) {} };
+#pragma optimize("p", off)
 void func_000DCD80(void)
 {
   struct Obj
