@@ -368,9 +368,18 @@ int func_00046900(char *param_1, int *param_2, int *param_3, float param_4)
 #pragma optimize("y", on)
 int __cdecl func_00046C10(char *self, float *from, float *to)
 {
+  struct Point { float x, y; };
+  struct Grid {
+    int unk0[2], size, unkC[2], x, z;
+    __forceinline void ToWorld(int *cell, int *world) { world[0] = cell[0] + x; world[1] = cell[1] + z; }
+    __forceinline void Locate(float *point, int *cell) { func_00106AC0(this, point, cell); }
+    __forceinline void Center(int *cell, float *point) { int func_00106210(...); func_00106210(this, cell, point); }
+  };
+  struct Path { char active; Grid grid; int unk20[2]; int map; };
   float func_0012EA00(Point *);
-  void func_000139C0(Point *, float);
+  void func_000139C0(float *, float);
   char func_00045A10(...);
+#define path ((Path *)self)
   Point dirs[15];
   int start[2], cell[2], world[2];
   float target[3], pos[3];
@@ -384,13 +393,13 @@ int __cdecl func_00046C10(char *self, float *from, float *to)
     dirs[0].y = to[2] - from[2];
     func_0012EA00(dirs);
     for (int i = 0; i != 3; i++) {
-      float angle = (i + 1) * 0.5235988f;
-      dirs[i * 2 + 1].x = dirs[0].x;
-      dirs[i * 2 + 1].y = dirs[0].y;
+      float angle = (float)(i + 1);
+      angle *= 0.5235988f;
+      dirs[i * 2 + 1] = dirs[0];
       *(int *)&dirs[i * 2 + 2].x = *(int *)&dirs[0].x;
       *(int *)&dirs[i * 2 + 2].y = *(int *)&dirs[0].y;
-      func_000139C0(&dirs[i * 2 + 1], -angle);
-      func_000139C0(&dirs[i * 2 + 2], angle);
+      func_000139C0(&dirs[i * 2 + 1].x, -angle);
+      func_000139C0(&dirs[i * 2 + 2].x, angle);
     }
     for (int k = 0; k != 15; k++) {
       for (int j = 4; j != -1; j--) {
@@ -421,7 +430,7 @@ int __cdecl func_00046C10(char *self, float *from, float *to)
     }
     return 2;
 found:
-    int count = func_00026F50(path->map, index, self + 0x118, 300);
+    u32 count = func_00026F50(path->map, index, self + 0x118, 300);
     *(int *)(self + 0x5c8) = func_00026EA0(path->map, self + 0x118, count);
     *(float *)(self + 0x5d4) = pos[0];
     *(float *)(self + 0x5dc) = pos[2];
