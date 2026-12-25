@@ -4,6 +4,12 @@
 #include <string.h>
 #pragma intrinsic(memset)
 struct Vec3_3EC00 { float x, y, z; };
+struct __declspec(align(16)) Vec4_3EC00 { float x, y, z, w; };
+struct Key_3EC00 { float value; char pad_0x4[0xc]; short pressed; char pad_0x12[6]; };
+struct Input_3EC00 { char pad_0x0[0x10]; Key_3EC00 *keys; };
+#define INPUT ((Input_3EC00 *)D_00307D08)
+#define PI(o) (*(int *)(p + (o)))
+#define PF(o) (*(float *)(p + (o)))
 
 #pragma optimize("y", off)
 extern int _D_00311548;
