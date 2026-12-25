@@ -115,6 +115,7 @@ extern float D_002EEA00[16];
 
 #pragma optimize("y", on)
 #pragma optimize("p", off)
+#pragma optimize("gty", on)
 void func_0006C850(uint *param_1, int *param_2)
 {
   struct V3 { float x, y, z; };
@@ -306,7 +307,8 @@ void func_0006C850(uint *param_1, int *param_2)
       int owners[50];
       int meshes[50];
       int last = 0;
-      for (int i = 0; i != (*((int *) (param_2[0xb] + 0x96c))); i++)
+      int i;
+      for (i = 0; i != (*((int *) (param_2[0xb] + 0x96c))); i++)
       {
         char *owner = ((NearList **) param_2)[0xb]->entries[i].item;
         int *mesh = &((NearList **) param_2)[0xb]->entries[i].model;
@@ -329,10 +331,10 @@ void func_0006C850(uint *param_1, int *param_2)
         }
       }
       float *center = (float *) (param_2[4] + 0x48);
-      V3 a;
-      a.x = center[0];
       unsigned tris = D_0032F710;
       float best = 3.4028235e+38f;
+      V3 a;
+      a.x = center[0];
       a.y = center[1];
       a.z = center[2];
       func_0012F610(&a, (void *) (*param_2));
@@ -350,9 +352,9 @@ void func_0006C850(uint *param_1, int *param_2)
       for (int s = 0; s != count; s++, first = end)
       {
         end = first + sizes[s];
-        for (int j = first; j != end; j++)
+        for (i = first; i != end; i++)
         {
-          V3 *v = (V3 *) (tris + (j * 0x40));
+          V3 *v = (V3 *) (tris + (i * 0x40));
           V3 e1;
           V3 e2;
           V4 n;
@@ -369,7 +371,7 @@ void func_0006C850(uint *param_1, int *param_2)
             {
               best = delta;
               bestY = y;
-              bestTri = j;
+              bestTri = i;
               bestSet = s;
             }
           }
