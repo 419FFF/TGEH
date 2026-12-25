@@ -36,6 +36,20 @@ struct Obstacle6AC50 {
     float height;
 };
 
+/* The eight corners of a box from its half extents. Static, so its arguments travel in registers. */
+static __declspec(noinline) void box_corners(float *src, float *dst)
+{
+    float x = src[0], y = src[1], z = src[2];
+    dst[0] = -x; dst[1] = -y; dst[2] = -z;
+    dst[3] = x; dst[4] = -y; dst[5] = -z;
+    dst[6] = x; dst[7] = y; dst[8] = -z;
+    dst[9] = -x; dst[10] = y; dst[11] = -z;
+    dst[12] = -x; dst[13] = -y; dst[14] = z;
+    dst[15] = x; dst[16] = -y; dst[17] = z;
+    dst[18] = x; dst[19] = y; dst[20] = z;
+    dst[21] = -x; dst[22] = y; dst[23] = z;
+}
+
 #pragma optimize("", on)
 #pragma optimize("y", on)
 #pragma optimize("p", off)
@@ -52,9 +66,9 @@ bool func_0006AC50(Motion6AC50 *p)
     void func_000660C0(float *, float *, float *, float *, int);
     void func_0012F7A0(float *, float *);
     bool func_001127A0(float *, float *, float *);
-    float vec3_length(float *);
-    void vec3_scale(float *, float *, float);
-    void vec3_rotate(float *, float *);
+    float func_0012E940(float *);
+    void func_0012ED20(float *, float *, float);
+    void func_0012F610(float *, float *);
     void func_0012E650(float *, float *);
     float func_00131210(float);
     float func_00131220(float);
@@ -65,9 +79,9 @@ bool func_0006AC50(Motion6AC50 *p)
     void __fastcall func_00068D10(float *, float *);
     void func_0012F890(float *, float *);
     void func_00111380(float *, float *, float *);
-    void vec3_sub(float *, float *, float *);
+    void func_0012E6D0(float *, float *, float *);
     void func_0012ECA0(float *, float);
-    void vec3_add_to(float *, float *);
+    void func_0012E590(float *, float *);
 
     float up[3];
     __declspec(align(16)) float start[3];
@@ -124,7 +138,7 @@ bool func_0006AC50(Motion6AC50 *p)
                     func_0012F7A0(contact, model);
                     func_0012F7A0(contact + 4, model);
                     func_0012F7A0(contact + 8, model);
-                    vec3_rotate(contact + 12, p->matrix);
+                    func_0012F610(contact + 12, p->matrix);
                     func_0012E650(p->matrix + 12, contact + 12);
                     memcpy(p->contact, contact, 64);
                     hit = 1;
@@ -167,12 +181,12 @@ bool func_0006AC50(Motion6AC50 *p)
                         pose[18] = extent[2];
                         if (func_001127A0(p->matrix, p->extent, pose)) {
                             float *response = pose + 20;
-                            float length = vec3_length(response);
+                            float length = func_0012E940(response);
                             if (length > D_001D579C) {
                                 float limited[3];
-                                vec3_scale(limited, response, D_001D579C / length);
+                                func_0012ED20(limited, response, D_001D579C / length);
                             }
-                            vec3_rotate(response, p->matrix);
+                            func_0012F610(response, p->matrix);
                             func_0012E650(p->matrix + 12, response);
                             if (p->notify) {
                                 ContactEvent6AC50 event;
@@ -259,12 +273,12 @@ bool func_0006AC50(Motion6AC50 *p)
                 if (type == 3 || type == 4) {
                     float delta[3], shift[3];
                     float size = *(float *)(obj + 0x54);
-                    vec3_sub(delta, p->matrix + 12, (float *)(obj + 0x48));
-                    float distance = vec3_length(delta);
+                    func_0012E6D0(delta, p->matrix + 12, (float *)(obj + 0x48));
+                    float distance = func_0012E940(delta);
                     if (size + radius > distance) {
                         func_0012ECA0(delta, 1.0f / distance);
-                        vec3_scale(shift, delta, size + radius - distance);
-                        vec3_add_to(p->matrix + 12, shift);
+                        func_0012ED20(shift, delta, size + radius - distance);
+                        func_0012E590(p->matrix + 12, shift);
                         hit = 1;
                     }
                 }
