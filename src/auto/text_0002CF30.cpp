@@ -194,8 +194,23 @@ void func_0002D4A0(void)
   return;
 }
 
-unsigned char __fastcall func_0002D4F0(int *param_1)
+struct MoveInput { float value; int unk04[3]; short pressed; char pad12[6]; };
+#define MOVE_INPUT(key) (((MoveInput *)*(int *)(D_00307D08 + 0x10))[key])
+
+/* The character's state block. */
+struct MoveState {
+  int state;
+  int unk04[0x6a];
+  char carrying;                  /* 0x1ac */
+  int unk1B0[0x18];
+  int shadow;                     /* 0x210 */
+  int unk214[0x41];
+  int next;                       /* 0x318 */
+};
+
+static __declspec(noinline) bool func_0002D4F0(MoveState *param)
 {
+  int *param_1 = (int *)param;
   extern int D_00307D08;
   extern int D_00313B20;
   extern int D_00313AEC;
