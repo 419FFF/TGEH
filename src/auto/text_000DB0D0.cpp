@@ -44,6 +44,13 @@ void func_001105E0(int, float *, int);
 void func_00110000(int);
 int sound_find(int, const void *);
 void sound_play(int, int);
+#define HOME_X (*(float *)&D_0031E518)
+#define HOME_Y (*(float *)&D_0031E51C)
+#define HOME_Z (*(float *)&D_0031E520)
+#define POS (*(V3 *)s->pos)
+#define VEL (*(V3 *)s->vel)
+#define GO_HOME() POS.set(*(V3 *)&D_0031E518)
+#define PLAY(name) sound_play(sound_find(*(int *)(D_0031E514 + 0x10), name), 0)
 #pragma optimize("y", on)
 void func_000DB0D0(Obj_DB0D0 *s)
 {
