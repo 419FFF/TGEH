@@ -214,7 +214,7 @@
                 GO_HOME();
                 func_000DA570();
             }
-        } else if (HOME_Y - D_001D27F8 > s->pos[1]) {
+        } else if (HOME_Y - 1000.0f > s->pos[1]) {
             func_000D9BF0(s->node);
             func_000DA0A0();
             if (*(float *)(g + 0xbf0) != 0.0f) {
