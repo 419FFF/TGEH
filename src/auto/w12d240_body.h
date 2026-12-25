@@ -265,7 +265,6 @@
                         sound.data = data;
                         sound.loopStart = sample->loopStart;
                         sound.loopEnd = sample->loopLength + sample->loopStart;
-                        sound.unk4 = 1;
                         sound.unk0 = 0;
                         sound.rate = 44100;
                         sample->sound = func_00139F00((int *)&sound);
