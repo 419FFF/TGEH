@@ -22,7 +22,7 @@ void func_0004EA60(void)
 {
   extern int D_002EEB80;
   extern int *D_002EEB84;
-  char __fastcall func_00089430(int);
+  char func_00089430(void);
   int func_001100A0(...);
   int func_0012F250(...);
   int func_0012F7A0(...);
@@ -43,32 +43,32 @@ void func_0004EA60(void)
   local_c = 0;
   if (D_002EEB80 != 0) {
     i = 0;
-    q = &B[0][10];
+    q = &B[0][0];
     do {
       obj = (int *)D_002EEB84[i];
       if (obj != 0) {
         piVar2 = *(int **)((char *)obj + 0x110);
         if (*piVar2 == 2) {
           iVar1 = *(int *)((char *)obj + 0x2c);
-          if (func_00089430(0) != 0 || (*(unsigned char *)(iVar1 + 0x124) & 1) == 0) {
-            q[-2] = 0x3f000000;
-            q[-1] = 0x3f000000;
-            q[0] = 0x3f000000;
-            q[1] = 0x3f000000;
-            q[0x16] = 0x3f000000;
-            q[0x17] = 0x3f000000;
-            q[0x18] = 0x3f000000;
-            q[0x19] = 0x3f000000;
+          if (func_00089430() != 0 || (*(unsigned char *)(iVar1 + 0x124) & 1) == 0) {
+            q[8] = 0x3f000000;
+            q[9] = 0x3f000000;
+            q[10] = 0x3f000000;
+            q[11] = 0x3f000000;
+            q[0x20] = 0x3f000000;
+            q[0x21] = 0x3f000000;
+            q[0x22] = 0x3f000000;
+            q[0x23] = 0x3f000000;
             func_001100A0(*(int *)(D_002EEB84[i] + 0x2c), &local_8);
             func_0012F250(A, piVar2 + 0xac, local_8);
-            q[-10] = A[12];
-            q[-9] = A[13];
-            q[-8] = A[14];
+            q[0] = A[12];
+            q[1] = A[13];
+            q[2] = A[14];
             p = (int *)(D_002EEB84[i] + 0xe8);
-            q[0xe] = p[0];
-            q[0xf] = p[1];
-            q[0x10] = p[2];
-            func_0012F7A0(&q[0xe], local_8);
+            q[0x18] = p[0];
+            q[0x19] = p[1];
+            q[0x1a] = p[2];
+            func_0012F7A0(&q[0x18], local_8);
             local_c = local_c + 1;
             q += 0x30;
           }
@@ -94,10 +94,29 @@ void func_0004EA60(void)
   }
 }
 
-#pragma optimize("t", off)
-#pragma optimize("y", on)
-void func_0004EBF0(int p){ int *s=(int*)(p+0x110); int *o=(int*)_func_00116A90(0x254,1,1); *s=(int)o; p=(int)(s-0x44); o[0x18]=*(int*)(p+0x134); _func_0004FA80(p,o); float d=*(float*)(p+0x138); int b=*(int*)(p+0x130); d/=*(float*)(b+0x74); o[0x1a]=_func_00048720(*(volatile int*)&_D_00307D10,(int)d<<1,b,p); *o=5; _func_00056D50(p,o); int *f=(int*)(p+0x17c); f[0]=0; f[1]=0x3f800000; f[2]=0;f[3]=0;f[4]=0;f[5]=0;f[6]=0;f[7]=0;f[8]=0x3f800000;f[9]=0;*(unsigned char*)(p+0x10)|=0x80;}
 #pragma optimize("", on)
+void func_0004EBF0(int p)
+{
+  int *&slot = *(int **)(p + 0x110);
+  int *o = slot = (int *) _func_00116A90(0x254, 1, 1);
+  o[0x18] = *(int *)(p + 0x134);
+  _func_0004FA80(p, o);
+  o[0x1a] = _func_00048720(_D_00307D10, (int)(*(float *)(p + 0x138) / *(float *)(*(int *)(p + 0x130) + 0x74)) * 2, *(int *)(p + 0x130), p);
+  *o = 5;
+  _func_00056D50(p, o);
+  int *f = (int *)(p + 0x17c);
+  f[0] = 0;
+  f[1] = 0x3f800000;
+  f[2] = 0;
+  f[3] = 0;
+  f[4] = 0;
+  f[5] = 0;
+  f[6] = 0;
+  f[7] = 0;
+  f[8] = 0x3f800000;
+  f[9] = 0;
+  *(unsigned short *)(p + 0x10) |= 0x80;
+}
 void _func_0004ECA0(int a, int b)
 {
     if (*(int *)(b + 0x58))
@@ -262,7 +281,7 @@ void func_0004F310(int obj, int *st)
   float func_00011D40(...);
   int func_00028B40(...);
   int func_000120B0(...);
-  int anim_play(...);
+  int func_000A22B0(...);
   int func_000A22D0(...);
   int lo, hi;
   int loc[8];
@@ -273,7 +292,7 @@ void func_0004F310(int obj, int *st)
   unsigned x;
   int diff;
 
-  if (st[0x1a]) {
+  if (st[0x1a] != 0) {
     func_000471B0(st[0x1a], st + 0x4e, 1);
     func_00047040(st[0x1a]);
   }
@@ -302,8 +321,8 @@ void func_0004F310(int obj, int *st)
   case 11: hi = 0x76; lo = 0x72; break;
   case 12: hi = 0x7e; lo = 0x7c; break;
   }
-  if (st[0x4d]) {
-    if (D_002EAF80) {
+  if (st[0x4d] != 0) {
+    if (D_002EAF80 != 0) {
       loc[2] = *(int *)(obj + 0x150);
       loc[3] = *(int *)(obj + 0x154);
       loc[4] = *(int *)(obj + 0x158);
@@ -331,11 +350,11 @@ void func_0004F310(int obj, int *st)
       }
     }
     q = (int *)st[7];
-    if (q) {
+    if (q != 0) {
       x = 0x3e4ccccd;
-      if (!*(char *)((int)st + 0x96))
+      if (*(char *)((int)st + 0x96) == 0)
         x = 0;
-      anim_play(obj + 0x64, 1, q[0], q[1], q[2], x);
+      func_000A22B0(obj + 0x64, 1, q[0], q[1], q[2], x);
       st[0x26] = hi;
       diff = q[1] - q[0];
       f = (float)diff;
