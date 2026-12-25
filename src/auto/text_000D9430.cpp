@@ -13,14 +13,6 @@ extern "C" void func_00131990(...);
 extern "C" void func_000688D0(...);
 extern int D_00326110;
 extern char D_001DB1DC, D_001D29C7;
-static inline void D9430_Copy(D9430_Ent *d, D9430_Ent *s)
-{
-  *d = *s;
-}
-static inline void D9430_Copy2(D9430_Ent *d, D9430_Ent *s)
-{
-  *d = *s;
-}
 /* The part of the game's state that holds its models. */
 struct D9430_State {
   char unk0[0xd80c];
