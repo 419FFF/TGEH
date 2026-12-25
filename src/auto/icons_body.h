@@ -106,7 +106,10 @@
             _D_002EAEE0.x = 320.0f;
             _D_002EAEE0.y = 240.0f;
             D_002EAEC0 = 320.0f;
-            D_002EAE6C = 240.0f;
+#ifndef ICON_Y
+#define ICON_Y D_002EAE6C
+#endif
+            ICON_Y = 240.0f;
             D_002EAEA8 = 0.0f;
             D_002EAEC8 = 5;
             D_002EAE64 = 1.0f;
