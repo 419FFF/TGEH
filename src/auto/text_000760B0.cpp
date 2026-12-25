@@ -1,6 +1,38 @@
 /* 1 function from 0x000760B0 to 0x0007675E, found by Ghidra. */
 #include "common.h"
 
+struct MenuItem { char *text; int enabled; void (*func)(int); };
+struct MenuAnim { float t; float value; float prev; int unkC; int mode; char pad14[0x10]; };
+
+extern MenuItem *D_002FA380[];
+extern int D_002FA544;
+extern int D_002FA574;
+
+static __forceinline void MenuSelectEnd(MenuItem *menu)
+{
+  D_002FA574 = 0;
+  while (!(menu[D_002FA574].text && menu[D_002FA574].text[0] == '-'))
+    D_002FA574++;
+}
+
+static __forceinline void MenuSkipUp(void)
+{
+  MenuItem *menu = D_002FA380[D_002FA544];
+  while (menu[D_002FA574].enabled < 0 || (menu[D_002FA574].text && menu[D_002FA574].text[0] == '-')) {
+    D_002FA574--;
+    if (D_002FA574 < 0)
+      break;
+  }
+  if (D_002FA574 < 0) {
+    MenuSelectEnd(menu);
+    if (D_002FA544 == 0xc || D_002FA544 == 6)
+      D_002FA574 = 1;
+    else
+      while (!menu[D_002FA574].text || menu[D_002FA574].enabled < 0 || menu[D_002FA574].text[0] == '-')
+        D_002FA574--;
+  }
+}
+
 void func_000760B0(void)
 {
   volatile int new_var13;
