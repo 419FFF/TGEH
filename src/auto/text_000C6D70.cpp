@@ -153,13 +153,10 @@ void func_000C6D70(void)
       D_00314F00 = 8;
     }
     func_000C5040();
-    float alive = (float)D_003159CC;
-    alive += D_00315A5C;
-    alive += D_00315AEC;
-    alive += D_00315B7C;
-    alive += D_00315C0C;
-    long double none = D_001D27B8;
-    if ((long double)alive == none) {
+    float alive = 0.0f;
+    for (i = 0; i < 5; i++)
+      alive += *(int *)((char *)&D_003159CC + i * 0x90);
+    if (alive == 0.0f) {
       D_00314F00 = 10;
       D_00314F04 = 0.0f;
     }
