@@ -1,0 +1,71 @@
+/* 10 functions from 0x000BBB90 to 0x000BCAA4, found by Ghidra. */
+#include "common.h"
+#include <xmmintrin.h>
+
+struct Plr { int d[0x7c]; };
+struct BC360Params { int kind; float color[3]; int flags0; float flags1; float scale; float tail[2]; };
+extern int* D_00314414;
+extern int D_001D9210;
+extern int D_003251A8;
+extern int D_00314BD4;
+extern int D_001D918C;
+extern int D_001D8484;
+extern int D_001D84D4;
+extern int D_00313B60;
+extern int D_00314300;
+extern int D_00324AFC;
+extern int D_0033116C;
+extern int D_00314B38;
+extern int g_player;
+extern int D_00314B28;
+extern int D_00314B24;
+extern int D_00308158;
+extern int D_003251A8;
+
+#define SLOT(sym, i) (*(int *)((char *)&(sym) + (i) * 0x1f0))
+
+#pragma optimize("y", on)
+
+int sound_find(int a, int b);
+int func_00102E80(int);
+int func_0009C590(int);
+void func_000687F0();
+void func_00068800(int);
+void func_00136450();
+int func_000F91D0(int);
+int func_000F86E0(int);
+void func_00110420(int, int*);
+void func_00110480(int*, int, int);
+void func_00124AD0();
+void func_00110760(int);
+int func_0008F610(int);
+int func_0008F740(int);
+int func_0005CCC0(int);
+void func_0002DF20(int);
+int func_0009D3E0(int);
+int func_0009D640(int);
+void func_0010F8A0();
+void func_0011BE30();
+int func_000F8B60(int, int);
+void func_000F9700();
+void func_000F9610(int*);
+void func_00107C40(int, int, int);
+
+void func_000BC360(void) {
+    int func_0011F890(...); int func_0012F120(...); int func_0012FE20(...); int func_001105E0(...);
+    int func_0009C1F0(...); extern char D_001D68E4; extern int D_00314B30; extern int D_0033116C;
+    func_0008F610(0);
+    func_0008F740(0);
+    int d[10] = {0};
+    __declspec(align(16)) char m[64];
+    d[0] = 1; d[1] = 0x3f800000; d[2] = 0x3f800000; d[3] = 0x3f800000;
+    d[6] = 0x3f800000;
+    D_00314B38 = func_0011F890(&D_001D68E4, d);
+    func_0012F120(m);
+    func_0012FE20(m, 0x3fc90fd0, 0, 0);
+    func_001105E0(D_00314B38, m, 0);
+    func_00124AD0();
+    D_00314300 = D_0033116C;
+    D_0033116C = 0;
+    func_0009C1F0(D_00314B30, -1);
+}
