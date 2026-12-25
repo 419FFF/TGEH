@@ -271,10 +271,16 @@ void __stdcall func_0010AAA3(int value)
     else
       _ReadWriteBarrier();
   }
-  struct Tls { int a, b, last; };
-  Tls **slots = (Tls **)__readfsdword(4);
+  extern int D_00000008;
+  int *slots = (int *)__readfsdword(4);
   _ReadWriteBarrier();
-  slots[D_003252D4]->last = value;
+  int index = D_003252D4;
+  if (index)
+    _ReadWriteBarrier();
+  else
+    _ReadWriteBarrier();
+  slots = (int *)slots[index];
+  *(int *)((int)slots + (int)&D_00000008) = value;
 }
 extern "C" __declspec(dllimport) int __stdcall RtlNtStatusToDosError(int);
 extern "C" __declspec(dllimport) void __stdcall RtlInitAnsiString(void*, const char*);
