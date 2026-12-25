@@ -97,9 +97,8 @@
             unsigned int used = 0;
             XmNote *notes;
             for (k = 0; k < pattern->rows; k++) {
-                XmNote *note = A8;
-                if (note->effect || note->param || note->note || note->instrument || note->volume) {
-                    note->row = k;
+                if (A8.effect || A8.param || A8.note || A8.instrument || A8.volume) {
+                    A8.row = k;
                     used++;
                 }
             }
