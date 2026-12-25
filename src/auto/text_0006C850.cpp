@@ -388,7 +388,7 @@ void func_0006C850(uint *param_1, int *param_2)
       {
         for (uint k = 0; k != (*((uint *) (param_2[0xb] + 0x96c))); k++)
         {
-          char *owner = *((char **) ((param_2[0xb] + (k * 0xc)) + 8));
+          char *owner = ((NearList **) param_2)[0xb]->entries[k].item;
           if (owner && (owner[0x14] == 2))
           {
             func_00110060(*((int *) (owner + 0x2c)), &world);
