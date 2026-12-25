@@ -11,7 +11,6 @@ extern void _func_00117130(void);
 #pragma optimize("y", on)
 extern "C" char *strcpy(char *, const char *);
 #pragma intrinsic(strcpy)
-static __forceinline void draw_message_box(void);
 void func_0005B1E0(void)
 {
   int func_000B0E60(void);
