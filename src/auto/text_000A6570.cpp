@@ -404,7 +404,6 @@ void func_000A7030(void)
 {
   extern int D_00312C40, D_00312C44, D_00312B08;
   extern char D_001D76B0[], D_001D76A8[], D_001D76A4[], D_001D7698[], D_001D7688[], D_001D7678[], D_001D7668[], D_001D7660[], D_001D572C[];
-  extern float D_001D2BF8, D_001D7600;
   void func_000ECF20(char *);
   void func_00120B80(float *, int);
   int get_localized_string(char *);
@@ -464,9 +463,8 @@ void func_000A7030(void)
     func_000A6C20((int)text);
     {
       float width = func_00121A30(D_001D572C);
-      int font = D_00312B08;
-      _ReadWriteBarrier();
-      func_00064460(font, width * 2.5f + 200.0f);
+      width *= 2.5f;
+      func_00064460(D_00312B08, width + 200.0f);
     }
     break;
   case 10:
