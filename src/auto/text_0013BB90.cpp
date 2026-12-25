@@ -5,6 +5,8 @@ extern "C" void (__stdcall * __imp__RtlLeaveCriticalSection)(void*);
 #include "ghidra.h"
 extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void*);
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 /* func_0013C0F0: append one vertex to the depth-sort list when it is visible */
 #define SORT_VISIT(k, s) \
         p = verts + (k) * stride; \
