@@ -381,7 +381,13 @@ created:
   } else {
 #endif
     func_0009BF40(obj);
-    *(unsigned short*)(obj + 0x10) |= 0x200;
+      #if V & 536870912
+      ((ActorFlags*)(obj + 0x10))->ready = 1;
+  #elif V & 1073741824
+      *(unsigned short*)(obj + 0x10) = *(unsigned short*)(obj + 0x10) | 0x200;
+  #else
+      *(unsigned short*)(obj + 0x10) |= 0x200;
+  #endif
   }
   return (unsigned int)obj;
 #undef FOR
