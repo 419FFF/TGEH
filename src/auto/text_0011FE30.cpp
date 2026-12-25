@@ -1,5 +1,12 @@
 /* 16 functions from 0x0011FE30 to 0x00120E15, found by Ghidra. */
 #include "common.h"
+static __inline void SetBounds(float* p, float a, float b, float c, float d)
+{
+    p[0] = a;
+    p[1] = b;
+    p[2] = c;
+    p[3] = d;
+}
 static __inline void SetPlane(float* p, float x, float y, float z, float d)
 {
     p[0] = x;
