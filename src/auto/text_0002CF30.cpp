@@ -208,68 +208,53 @@ struct MoveState {
   int next;                       /* 0x318 */
 };
 
-static __declspec(noinline) bool func_0002D4F0(MoveState *param)
+static __declspec(noinline) bool func_0002D4F0(MoveState *self)
 {
-  int *param_1 = (int *)param;
-  extern int D_00307D08;
-  extern int D_00313B20;
-  extern int D_00313AEC;
-  extern int D_00313B5C;
-  extern int D_003080FC;
-  extern int g_player;
+  extern int D_00307D08, D_00313B20, D_00313AEC, D_00313B5C, D_003080FC, D_00307DF8;
   extern char D_001D3BE4;
-  char func_000B5850(void);
+  bool func_000B5850(void);
   unsigned int func_0009F820(void);
-  char func_00089430(void);
-  void func_00089320(char, char);
-  void func_0002D450(int);
-  void func_00110330(int, unsigned char);
-  char *p;
+  bool func_00089430(void);
+  void func_00089320(int, int);
+  void func_00110330(int, int);
 
-  if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313B20 * 0x18) != 0 &&
-      func_000B5850() != 0 && (func_0009F820() & 0x200) != 0) {
-    if (func_00089430() != 0) {
-      *param_1 = 0x50;
-      param_1[0xc6] = 2;
-      return 1;
+  if (MOVE_INPUT(D_00313B20).pressed && func_000B5850() && (func_0009F820() & 0x200)) {
+    if (func_00089430()) {
+      self->state = 0x50;
+      self->next = 2;
+    } else if (self->carrying) {
+      self->state = 0x54;
+      self->next = 0x4e;
+    } else {
+      self->state = 0x4e;
     }
-    if (*(char *)((char *)param_1 + 0x1ac) != 0) {
-      *param_1 = 0x54;
-      param_1[0xc6] = 0x4e;
-      return 1;
-    }
-    *param_1 = 0x4e;
-    return 1;
+    return true;
   }
-  if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313AEC * 0x18) != 0 &&
-      func_000B5850() != 0 && (func_0009F820() & 8) != 0) {
-    if (*(char *)((char *)param_1 + 0x1ac) != 0) {
-      *param_1 = 0x54;
-      param_1[0xc6] = 2;
-      return 1;
+  if (MOVE_INPUT(D_00313AEC).pressed && func_000B5850() && (func_0009F820() & 8)) {
+    if (self->carrying) {
+      self->state = 0x54;
+      self->next = 2;
+    } else if (func_00089430()) {
+      self->state = 0x50;
+      self->next = 0x52;
+    } else {
+      self->state = 0x52;
     }
-    if (func_00089430() != 0) {
-      *param_1 = 0x50;
-      param_1[0xc6] = 0x52;
-      return 1;
-    }
-    *param_1 = 0x52;
-    return 1;
+    return true;
   }
-  if (*(short *)(*(int *)(D_00307D08 + 0x10) + 0x10 + D_00313B5C * 0x18) != 0 &&
-      func_000B5850() != 0 && (func_0009F820() & 0x40) != 0) {
-    p = (char *)D_003080FC;
-    if (p == 0 || p[0x13] == 0x30 || p[0x13] == 0x35 || (p[0x13] == 5 && p[0x15] == 3)) {
-      param_1 = *(int **)(g_player + 0x110);
+  if (MOVE_INPUT(D_00313B5C).pressed && func_000B5850() && (func_0009F820() & 0x40)) {
+    char *hit = (char *)D_003080FC;
+    if (!hit || hit[0x13] == 0x30 || hit[0x13] == 0x35 || (hit[0x13] == 5 && hit[0x15] == 3)) {
+      self = *(MoveState **)(D_00307DF8 + 0x110);
       func_00089320(0, 1);
       func_0002D450((int)&D_001D3BE4);
-      func_00110330(param_1[0x84], 0);
-      *(unsigned char *)((char *)param_1 + 0x1ac) = 0;
-      *param_1 = 0x57;
-      return 1;
+      func_00110330(self->shadow, 0);
+      self->carrying = 0;
+      self->state = 0x57;
+      return true;
     }
   }
-  return 0;
+  return false;
 }
 
 /* STAND-IN, not in the game: the static above is only emitted, with the original's argument in eax, when a caller is
