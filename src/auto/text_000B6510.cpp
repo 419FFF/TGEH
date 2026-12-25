@@ -56,7 +56,8 @@ static inline bool IsStateActive(int id)
   if (id == 0x14) return *(bool *)&D_00313F17;
   if (id == 0x15) return *(bool *)&D_00313F16;
   if (id == 0x12) return *(bool *)&D_00313F18;
-  return D_00313ED8 == id ? true : false;
+  if (D_00313ED8 == id) return true;
+  return false;
 }
 
 extern unsigned int D_00313EF4, D_00313EF8, D_00313EFC, D_00313F00, D_00313F04, D_00313F08, D_00313EDC, D_00313EE0, D_00313ED8;
