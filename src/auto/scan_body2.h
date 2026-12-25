@@ -296,3 +296,165 @@
         }
     }
     return found;
+    int arrB[500];
+    int arrA[500];
+    Edge6B690 edges[60];
+    int idx[500];
+    int buf[22];
+    int edgeTri[60];
+    Vec6B690 ext2;
+    Point6B690 pA, pB, tD, tA;
+    unsigned int count;
+    int bestA, bestB;
+    Vec6B690 mid, side, normal, size;
+    __declspec(align(16)) float M1[16];
+    __declspec(align(16)) float M2[16];
+    int n, i, edgeCount;
+    float best;
+    Point6B690 v1;
+    Tri6B690 *tris;
+    bool found;
+
+    vec3_add(mid, d, e);
+    _func_0012ECA0(mid, 0.5f);
+    a[13] = (b[13] + a[13]) * 0.5f;
+    SIZE1
+    _func_00011CB0(M1, a);
+    POS(M1, mid);
+    _func_0012F7A0(M1 + 12, a);
+    BEGIN(500);
+    EXT2
+    _func_00069340(M1, ext2, c, arrA, arrB);
+    tris = D_0032F710;
+    count = D_0032F714;
+    n = _func_000692C0(M1, size, idx, 500, tris, count);
+    edgeCount = 0;
+    for (i = 0; i != n; i++) {
+        Tri6B690 *tri;
+
+        if (edgeCount > 50)
+            break;
+        tri = &tris[idx[i]];
+        NORMAL
+        EDGE(v0, v1)
+        EDGE(v1, v2)
+        EDGE(v2, v0)
+    }
+    PA
+    _func_0012F7A0(&pA.x, a);
+    PB
+    _func_0012F7A0(&pB.x, a);
+    found = false;
+    best = 150.0f;
+    bestA = 0;
+    bestB = 0;
+    for (i = 0; i != edgeCount; i++) {
+        int valA = arrA[edgeTri[i]];
+        int valB = arrB[edgeTri[i]];
+        Point6B690Flat q1, q2, p1, out;
+        float dot, dist, t;
+
+        SET2(p1, pA.x, pA.z);
+        SET2(tA, pB.x, pB.z);
+        SET2(q1, edges[i].a[0], edges[i].a[2]);
+        SET2(q2, edges[i].b[0], edges[i].b[2]);
+        if (!_func_00065F50(&p1.x, &tA.x, &q1.x, &q2.x, &out.x))
+            continue;
+        dist = _func_0012E780(&out.x, &p1.x);
+        if (dist > best)
+            continue;
+        MCOPY(M2, a);
+        _func_0012F5B0(&tD.x, mid, a);
+        TCALC
+        SIDE
+        _func_0012E650(side, &tD.x);
+        POS(M2, side);
+        _func_0012E6D0(M2, edges[i].a, edges[i].b);
+        g[1] = 0.0f;
+        _func_0012EA60(M2);
+        if ((dot = _func_0012E8C0(M2, a)) < 0.0f)
+            _func_0012ECA0(M2, -1.0f);
+        if (_func_00131210(dot) < 0.8f)
+            continue;
+        UP(M2);
+        M2[1] = 0.0f;
+        _func_0012EA60(M2);
+        _func_0012EE00(M2 + 8, M2, M2 + 4);
+        _func_0012EA60(M2 + 8);
+        SET3(normal, 0.0f, 0.0f, -4.0f);
+        _func_0012F610(normal, M2);
+        _func_0012E590(M2 + 12, normal);
+
+        V1D(d)
+        MCOPY(M1, M2);
+        _func_0012F7A0(v1, M2);
+        POS(M1, v1);
+        SIZE2
+        TESTBOX1(D_002EDC10)
+        if (_func_00069250(M1, size, count, tris)) {
+            found = false;
+            continue;
+        }
+        V1D(e)
+        MCOPY(M1, M2);
+        _func_0012F7A0(v1, M2);
+        POS(M1, v1);
+        SIZE2
+        TESTBOX2(D_002EE860)
+        if (_func_00069250(M1, size, count, tris)) {
+            found = false;
+            continue;
+        }
+        _func_00011CB0(g, M2);
+        best = dist;
+        found = true;
+        bestA = valA;
+        bestB = valB;
+    }
+    END();
+    if (found) {
+        float *ext;
+        unsigned int j, k;
+
+        SET3(tA, f[18], f[19], f[20]);
+        SET3(tD, 0.0f, f[22] * -1.25f, 0.0f);
+        _func_0012E590(&tD.x, &tA.x);
+        _func_0012F7A0(&tA.x, g);
+        _func_0012F7A0(&tD.x, g);
+        if (_func_00069E60(&tA.x, &tD.x, c, buf, 0))
+            found = false;
+        SET3(side, f[21] * 0.75f, f[22], f[23]);
+        ext = f + 21;
+        MCOPY(M2, g);
+        SET3(v1, f[18], f[19], f[20] - 10.0f);
+        _func_0012F7A0(v1, M2);
+        POS(M2, v1);
+        BEGIN(1);
+        _func_000691E0(M2, side, c);
+        if (D_0032F714 != 0)
+            found = false;
+        END();
+        SET3(normal, 0.0f, 0.0f, f[23]);
+        _func_0012F610(normal, M2);
+        _func_0012E590(M2 + 12, normal);
+        TESTBOX3(D_002ED720)
+        BEGIN(0);
+        for (j = 0; j != c->count; j++) {
+            if (c->entries[j].model) {
+                int node;
+
+                _func_001100A0(c->entries[j].model, &node);
+                _func_0011AFD0(c->entries[j].model, M2, ext, node);
+            }
+        }
+        for (k = 0; k != D_0032F714; k++) {
+            if (D_0032F710[k].flags & 0x80)
+                found = false;
+        }
+        END();
+        if (found) {
+            *outA = bestA;
+            *outB = bestB;
+        }
+    }
+    return found;
