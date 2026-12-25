@@ -15,13 +15,6 @@ struct PixelFormat127D60 {
    }
    return bits>>3;
   }
-#define DEPTH127D60(name, expr) __forceinline unsigned name() const { unsigned bits; if(flags&0x20)bits=8;else if(flags&0x40)bits=4;else { unsigned value=expr; if(value&0xffff0000)bits=32;else bits=(value&0xff00)?16:8; } return bits>>3; }
-  DEPTH127D60(D1, a|b|g|r)
-  DEPTH127D60(D2, a|r|g|b)
-  DEPTH127D60(D3, g|b|r|a)
-  DEPTH127D60(D4, r|b|g|a)
-  DEPTH127D60(D5, b|a|g|r)
-  DEPTH127D60(D6, g|r|b|a)
 };
 #define CHANNEL127D60(c, cs) (((((pixel & old.c) >> ((unsigned short *)&old.cs)[0]) << ((unsigned short *)&old.cs)[1]) >> ((unsigned short *)&format.cs)[1]) << ((unsigned short *)&format.cs)[0])
 struct E38 { char pad[0x18]; int f18; char pad2[0x1c]; };
