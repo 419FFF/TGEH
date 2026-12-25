@@ -263,10 +263,10 @@ created:
 #define i n
   for (; n < f->nchild; n++) {
 #else
-  FOR i < f->nchild; i++) {
-#endif
-    strcpy(buf, path);
-    if (strlen(buf) != 0) strcat(buf, "/");
+      FOR i < F->nchild; i++) {
+  #endif
+      strcpy(buf, path);
+      if (strlen(buf) != 0) strcat(buf, "/");
 #if V & 4096
     strcat(buf, f->get_child(i)->name);
 #elif V & 8192
