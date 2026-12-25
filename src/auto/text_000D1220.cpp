@@ -278,6 +278,8 @@ void func_000D19D0(void)
     }
 }
 #pragma optimize("", on)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 void func_000D1AF0(void)
 {
   struct Pair {
@@ -285,7 +287,7 @@ void func_000D1AF0(void)
     unsigned vec[7]; unsigned m1[16]; unsigned m2[16];
     float f; int pad2; unsigned char state; char pad3[7];
   };
-  extern char D_00318E30, D_0031AC48, D_0031A954, D_0031A9F5, D_00318E44, D_00318EF8;
+  extern char D_00318E30, D_0031AC48, D_0031A954, D_0031A9F5, D_00318E44;
   extern int D_00318E40, D_00318E4C, D_0031A940, D_0031A944[], D_0031A948, D_00313AF8, D_00307D08, D_00318D10, D_00318D14;
   extern float D_0031A94C, D_001D4C68, D_001D3334, D_001D27B8, D_001E461C;
   extern char D_001DAA3C, D_001DAB78, D_001DAB68;
@@ -340,15 +342,15 @@ void func_000D1AF0(void)
       p += 0x30;
       i++;
     } while (p != &D_0031A940);
-    for (k = 0; k < 2; k++) {
+    for (k = 0; k != 2; k++) {
       idx = D_0031A944[k];
       if (idx == -1) continue;
       e = (struct Pair *)&D_00318E40 + idx;
       switch (e->state) {
       case 0:
-        e->f = (long double)e->f + D_001D4C68;
-        if (!(e->f < (long double)D_001D3334)) {
-          *(int *)&e->f = 0x40490fdc;
+        e->f = e->f + 0.35f;
+        if (e->f >= D_001D3334) {
+          e->f = 3.14159298f;
           e->state = 1;
         }
         break;
@@ -356,7 +358,7 @@ void func_000D1AF0(void)
         if (k == 1) {
           a = (struct Pair *)&D_00318E40 + D_0031A944[0];
           b = (struct Pair *)&D_00318E40 + D_0031A948;
-          *(int *)&D_0031A94C = 0x3e800000;
+          D_0031A94C = 0.25f;
           if (a->type == b->type) {
             func_00103990(func_001031C0(D_00318D14, &D_001DAB78), 0);
             a->flag = 1;
@@ -370,27 +372,27 @@ void func_000D1AF0(void)
             D_00318E30 = done;
             D_0031A944[0] = -1;
             D_0031A948 = -1;
-            *(int *)&D_0031A94C = 0;
+            D_0031A94C = 0.0f;
           } else {
             func_00103990(func_001031C0(D_00318D14, &D_001DAB68), 0);
-            (&D_00318EF8)[D_0031A944[0] * 0xc0] = 2;
-            (&D_00318EF8)[D_0031A948 * 0xc0] = 2;
+            ((struct Pair *)&D_00318E40)[D_0031A944[0]].state = 2;
+            ((struct Pair *)&D_00318E40)[D_0031A948].state = 2;
           }
         }
         break;
       case 2:
         if (k == 1) {
-          D_0031A94C = (long double)D_0031A94C - D_001E461C;
-          if (!(D_0031A94C > (long double)D_001D27B8)) {
-            (&D_00318EF8)[D_0031A944[0] * 0xc0] = 3;
-            (&D_00318EF8)[D_0031A948 * 0xc0] = 3;
+          D_0031A94C -= D_001E461C;
+          if (D_0031A94C <= D_001D27B8) {
+            ((struct Pair *)&D_00318E40)[D_0031A944[0]].state = 3;
+            ((struct Pair *)&D_00318E40)[D_0031A948].state = 3;
           }
         }
         break;
       case 3:
-        e->f = (long double)e->f - D_001D4C68;
-        if (!(e->f > (long double)D_001D27B8)) {
-          *(int *)&e->f = 0;
+        e->f = e->f - 0.35f;
+        if (e->f <= D_001D27B8) {
+          e->f = 0.0f;
           e->state = 4;
         }
         break;
