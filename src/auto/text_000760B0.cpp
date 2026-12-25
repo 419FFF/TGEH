@@ -10,33 +10,26 @@ extern int D_002FA574;
 
 static __forceinline void MenuSelectEnd(MenuItem *menu)
 {
-  int i = 0;
   D_002FA574 = 0;
-  while (!(menu[i].text && menu[i].text[0] == '-'))
-    i++;
-  D_002FA574 = i;
+  while (!(menu[D_002FA574].text && menu[D_002FA574].text[0] == '-'))
+    D_002FA574++;
 }
 
 static __forceinline void MenuSkipUp(void)
 {
   MenuItem *menu = D_002FA380[D_002FA544];
-  int i = D_002FA574;
-  while (menu[i].enabled < 0 || (menu[i].text && menu[i].text[0] == '-')) {
-    i--;
-    if (i < 0)
+  while (menu[D_002FA574].enabled < 0 || (menu[D_002FA574].text && menu[D_002FA574].text[0] == '-')) {
+    D_002FA574--;
+    if (D_002FA574 < 0)
       break;
   }
-  D_002FA574 = i;
-  if (i < 0) {
+  if (D_002FA574 < 0) {
     MenuSelectEnd(menu);
     if (D_002FA544 == 0xc || D_002FA544 == 6)
       D_002FA574 = 1;
-    else {
-      int j = D_002FA574;
-      while (!menu[j].text || menu[j].enabled <= -1 || menu[j].text[0] == '-')
-        j--;
-      D_002FA574 = j;
-    }
+    else
+      while (!menu[D_002FA574].text || menu[D_002FA574].enabled < 0 || menu[D_002FA574].text[0] == '-')
+        D_002FA574--;
   }
 }
 
