@@ -1,5 +1,6 @@
 /* 19 functions from 0x00068AC0 to 0x00069AB4, found by Ghidra. */
 #include "common.h"
+#include <string.h>
 
 struct Ent_000693E0 { int *o; float r2; float p[3]; int pad; };
 
@@ -379,7 +380,8 @@ void _func_000696A0(float *pos, float radius, int *out, int skip)
     void func_0012F7A0(int *, int);
     float func_0012E870(float *, int *);
     int *node, *list, *obj;
-    int count, i, mat, v[3], mat2, v2[5];
+    int count, i, mat, mat2;
+    float v[3], v2[5];
     float r2, r22;
 
     out[0x25b] = 0;
@@ -395,9 +397,9 @@ void _func_000696A0(float *pos, float radius, int *out, int skip)
                 if (*((char *)obj + 0x14) == 2 || *((char *)obj + 0x14) == 4) {
                     r2 = radius * radius + func_0012E9D0(obj + 0xc);
                     func_001100A0((int *)obj[0xb], &mat);
-                    v[0] = obj[0x10]; v[1] = obj[0x11]; v[2] = obj[0x12];
-                    func_0012F7A0(v, mat);
-                    if (func_0012E870(pos, v) < r2) {
+                    v[0] = ((float *)obj)[0x10]; v[1] = ((float *)obj)[0x11]; v[2] = ((float *)obj)[0x12];
+                    func_0012F7A0((int *)v, mat);
+                    if (func_0012E870(pos, (int *)v) < r2) {
                         out[count * 3] = 1;
                         out[count * 3 + 2] = (int)obj;
                         out[count * 3 + 1] = 0;
@@ -414,9 +416,9 @@ void _func_000696A0(float *pos, float radius, int *out, int skip)
                 if (*((char *)obj + 0x14) == 2 || *((char *)obj + 0x14) == 4) {
                     r22 = radius * radius + func_0012E9D0(obj + 0xc);
                     func_001100A0((int *)obj[0xb], &mat2);
-                    v2[0] = obj[0x10]; v2[1] = obj[0x11]; v2[2] = obj[0x12];
-                    func_0012F7A0(v2, mat2);
-                    if (func_0012E870(pos, v2) < r22) {
+                    v2[0] = ((float *)obj)[0x10]; v2[1] = ((float *)obj)[0x11]; v2[2] = ((float *)obj)[0x12];
+                    func_0012F7A0((int *)v2, mat2);
+                    if (func_0012E870(pos, (int *)v2) < r22) {
                         out[count * 3] = 0;
                         out[count * 3 + 2] = (int)obj;
                         out[count * 3 + 1] = 0;
