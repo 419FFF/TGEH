@@ -216,6 +216,58 @@ static __forceinline void hud_init(const int N = 0)
             for (int k = 2; k < 4; k++)
                 _D_003116B0[i][k] = 800.0f;
             *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 36) {
+            _D_003116B0[i][0] = 592.0f;
+            long double dy = (long double)(float)i * 50.0f;
+            *(volatile float *)&_D_003116B0[i][1] = (float)((long double)425.0f - dy);
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 37) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            _ReadWriteBarrier();
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 38) {
+            _D_003116B0[i][0] = 592.0f;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            _ReadWriteBarrier();
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 39) {
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            _D_003116B0[i][0] = 592.0f;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 40) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 41) {
+            _D_003116B0[i][0] = 592.0f;
+            _D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            *(volatile float *)&_D_003116B0[i][2] = 800.0f;
+            *(volatile float *)&_D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 42) {
+            _D_003116B0[i][0] = 592.0f;
+            _D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            *(volatile float *)&_D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 43) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            *(double *)&_D_003116B0[i][2] = *(double *)&_D_003116B0[i][2];
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
         } else if (N == 20) {
             _D_003116B0[i][0] = 592.0f;
             float dy = (float)i * 50.0f;
