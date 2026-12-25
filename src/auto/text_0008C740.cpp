@@ -12,12 +12,6 @@ static int D_002FE0C4;
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
-static __forceinline void *listStart(void **cur, void *first)
-{
-  *cur = first;
-  return first;
-}
-
 #pragma auto_inline(off)
 
 bool func_0008C740(unsigned char *param_1)
