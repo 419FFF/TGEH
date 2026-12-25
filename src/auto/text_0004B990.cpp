@@ -110,37 +110,36 @@ extern "C" void _ReadWriteBarrier(void);
 static __declspec(noinline) bool func_0004B990(char *s, float step)
 {
     float old[3];
-    float *pos = (float *)(s + 0x58);
-    float *t = &SF(0x90);
     float oldT;
-    float *dir = (float *)(s + 0x70);
 
-    old[0] = pos[0];
-    old[1] = pos[1];
-    old[2] = pos[2];
-    oldT = *t;
+    old[0] = SF(0x58);
+    old[1] = SF(0x5c);
+    old[2] = SF(0x60);
+    oldT = SF(0x90);
     if (!SC(0xa1)) {
-        func_00048430(SI(4), t, pos, dir, step, 3);
-        if ((float)(unsigned int)(*(int *)SI(4) - 1) <= *t) {
+        func_00048430(SI(4), &SF(0x90), s + 0x58, s + 0x70, step, 3);
+        if ((float)(unsigned int)(*(int *)SI(4) - 1) <= SF(0x90)) {
+            float *pos = &SF(0x58);
             pos[0] = old[0];
             pos[1] = old[1];
             pos[2] = old[2];
-            *t = oldT;
+            SF(0x90) = oldT;
             return true;
         }
     } else {
-        func_000484A0(SI(4), t, pos, dir, step, 3);
-        if (*t <= 0.0f) {
+        func_000484A0(SI(4), &SF(0x90), s + 0x58, s + 0x70, step, 3);
+        if (SF(0x90) <= 0.0f) {
+            float *pos = &SF(0x58);
             pos[0] = old[0];
             pos[1] = old[1];
             pos[2] = old[2];
-            *t = oldT;
+            SF(0x90) = oldT;
             return true;
         }
     }
     SF(0x74) = 0.0f;
-    func_0012EA60(dir);
-    func_00048A60(s + 0x94, dir, 0.25f);
+    func_0012EA60(s + 0x70);
+    func_00048A60(s + 0x94, s + 0x70, 0.25f);
     return false;
 }
 
