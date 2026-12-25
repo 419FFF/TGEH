@@ -93,87 +93,31 @@ extern float D_001D66D8;
 extern double D_001DF0B0;
 unsigned char func_00126960(float, float, float);
 unsigned char __ftol2(float);
-void __cdecl func_00126A40(unsigned char a, unsigned char c, unsigned char b, unsigned char *p4, unsigned char *p5, unsigned char * volatile blue)
+static __declspec(noinline) void func_00126A40(unsigned char h, unsigned char s, unsigned char l, unsigned char *r, unsigned char *g, unsigned char *b)
 {
-  unsigned char *p6 = blue;
-  unsigned int new_var;
-  unsigned char r;
-  float saturation;
-  float hue;
-  float light;
-  if (a > 0)
+  float hue, saturation, light;
+  h = (h > 0 ? h : 0) < 239 ? (h > 0 ? h : 0) : 239;
+  s = (s > 0 ? s : 0) < 240 ? (s > 0 ? s : 0) : 240;
+  l = (l > 0 ? l : 0) < 240 ? (l > 0 ? l : 0) : 240;
+  hue = (float)(h * 360) * (1.0f / 240.0f);
+  saturation = (float)s * (1.0f / 240.0f);
+  light = (float)l * (1.0f / 240.0f);
+  if (saturation != 0.0f)
   {
-    int v = a;
-    if (v < 239)
-    {
-      a = (unsigned char) v;
-    }
+    float high, low;
+    if (l <= 120)
+      high = (saturation + 1.0f) * light;
     else
-    {
-      a = 239;
-    }
+      high = saturation + light - light * saturation;
+    low = light + light - high;
+    *r = func_00126960(low, high, hue + 120.0f);
+    *g = func_00126960(low, high, hue);
+    *b = func_00126960(low, high, hue - 120.0f);
   }
   else
   {
-    a = 0;
+    *r = *g = *b = (unsigned char)(light * 255.0f + 0.5);
   }
-  new_var = 240;
-  if (c > 0)
-  {
-    int v = c;
-    if (v < 240)
-    {
-      c = (unsigned char) v;
-    }
-    else
-    {
-      c = 240;
-    }
-  }
-  else
-  {
-    c = 0;
-  }
-  if (b > 0)
-  {
-    int v = b;
-    if (v < new_var)
-    {
-      b = (unsigned char) v;
-    }
-    else
-    {
-      b = 240;
-    }
-  }
-  else
-  {
-    b = 0;
-  }
-  hue = ((int) (a * 360)) * (1.0f / 240.0f);
-  saturation = ((int) c) * (1.0f / 240.0f);
-  light = ((int) b) * (1.0f / 240.0f);
-  if (0.0f != saturation)
-  {
-    if (b <= 120)
-    {
-      saturation = (saturation + 1.0f) * light;
-    }
-    else
-    {
-      saturation = (saturation + light) - (light * saturation);
-    }
-    light = (light + light) - saturation;
-    float low = light;
-    *p4 = func_00126960(low, saturation, (float) (hue + 120.0f));
-    *p5 = func_00126960(low, saturation, hue);
-    *p6 = func_00126960(low, saturation, (float) (hue - 120.0f));
-    return;
-  }
-  r = (unsigned char) ((int) ((light * 255.0f) + 0.5));
-  *p6 = r;
-  *p5 = r;
-  *p4 = r;
 }
 
 void func_00126B90(unsigned char *dst,int info,unsigned char *src,int stride)
