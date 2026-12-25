@@ -54,6 +54,7 @@ void func_00075620(int);
 void func_0006F4D0(int);
 void func_000727F0(void);
 void func_0006F410(void);
+#pragma optimize("y", on)
 void func_00076760(void) {
     float uv1[2];
     float uv0[2];
