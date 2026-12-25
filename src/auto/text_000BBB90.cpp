@@ -261,8 +261,40 @@ unsigned char func_000BC460(int *out)
   return 0;
 }
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 void func_000BC4A0(void)
 {
+  struct Vec4 { float x, y, z, w; };
+  struct Player {
+    int f0, f4, f8;
+    float yaw;
+    int f10;
+    Vec4 pos;
+    char pad24[0x10];
+    int f34;
+    float f38, f3c, f40;
+    char pad44[8];
+    float angle;
+    int f50;
+    char pad54[0x1c];
+    float mtx[16];
+    char padb0[4];
+    int obj;
+    char padb8[0xe8];
+    int f1a0;
+    char pad1a4[0xc];
+    int f1b0;
+    char pad1b4[8];
+    float f1bc;
+    char pad1c0[0x1c];
+    char b1dc, b1dd, b1de, b1df, b1e0;
+    char pad1e1[3];
+    int f1e4;
+    char pad1e8[8];
+  };
+  struct Set { static __forceinline void Vec(Vec4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; } };
+  extern int D_00307DF8;
   extern unsigned short D_0031151F;
   int func_00136450(...);
   extern int D_00314B2C;
@@ -282,7 +314,7 @@ void func_000BC4A0(void)
   int func_0009D780(...);
   int func_0011BED0(...);
   int func_0009D9E0(...);
-  extern int D_00314418, D_00314604, D_003147F4, D_003149E4, D_00314B3C;
+  extern int D_00314418, D_00314604, D_003147F4, D_003149E4;
   int func_001105E0(...);
   int func_00110000(...);
   int func_0006B5A0(...);
@@ -290,32 +322,30 @@ void func_000BC4A0(void)
   int func_0002D7B0(...);
   int func_000BBAD0(...);
   int func_000BC360(...);
-  extern int D_0031437C, D_00314B5C, D_0031436C, D_00314360, D_00314B34, D_00314358;
-  extern float D_00314338;
+  extern int D_00314B5C, D_0031436C, D_00314360, D_00314B34, D_00314358;
+  extern int D_00314338[];
   extern unsigned char D_00314B60;
-  int sound_find(...);
-  int sound_play(...);
+  int func_001031C0(...);
+  int func_00103990(...);
   int func_001031A0(...);
   int func_0012E750(...);
   int func_00110060(...);
-  float func_00131610(...);
+  float func_00131610(float, float);
   int func_000BB8E0(...);
   int func_000A1D10(...);
   int func_000BA0F0(...);
   int func_000687C0(...);
   int func_000B5520(...);
   int uVar1;
-  int *piVar3;
-  int *puVar4;
-  int iVar2;
-  __declspec(align(16)) int local_50[16];
+  int i;
+  __declspec(align(16)) float m[4][4];
 
   D_0031151F |= 2;
   func_00136450();
   uVar1 = **(int **)(*(int *)(D_00314B2C + 0x2c) + 0x2c);
   func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
   func_00110480(uVar1, D_00313B60, 0);
-  func_00012040(g_player, uVar1);
+  func_00012040(D_00307DF8, uVar1);
   D_00324AFC = func_000F8F40(*(int *)(D_00314B2C + 0x2c));
   uVar1 = func_000F91D0(&D_001D84D4);
   func_000F86E0(uVar1);
@@ -334,12 +364,10 @@ void func_000BC4A0(void)
   func_0011BED0();
   func_0009D9E0(uVar1);
   func_000688D0();
-  piVar3 = (int *)&D_00314414;
-  do {
-    func_001105E0(*(int *)(*piVar3 + 0x2c), piVar3 - 0x11, 0);
-    func_00110000(*(int *)(*piVar3 + 0x2c));
-    piVar3 = piVar3 + 0x7c;
-  } while ((int)piVar3 < (int)&D_00314BD4);
+  for (i = 0; i < 4; i++) {
+    func_001105E0(*(int *)(((Player *)&D_00314360)[i].obj + 0x2c), ((Player *)&D_00314360)[i].mtx, 0);
+    func_00110000(*(int *)(((Player *)&D_00314360)[i].obj + 0x2c));
+  }
   func_0006B5A0(D_00314414, &D_001D2B50);
   func_0006B5A0(D_00314418, &D_001D2B50);
   func_0006B5A0(D_00314604, &D_001D2B50);
@@ -348,60 +376,51 @@ void func_000BC4A0(void)
   func_00110420(D_00313B60, **(int **)(D_00313B60 + 0x2c));
   func_00110480(*(int *)(func_0009C590(&D_001D918C) + 0x2c), D_00313B60, 8);
   func_0005CCC0(7);
-  func_0002D7B0(g_player, 1);
+  func_0002D7B0(D_00307DF8, 1);
   func_000BBAD0();
   func_00110000(D_00313B60);
   func_000BC360();
-  puVar4 = &D_0031437C;
-  do {
-    sound_play(sound_find(puVar4[0x26], &D_001D9210), 1);
-    func_001031A0(sound_find(puVar4[0x26], &D_001D9210), 0);
-    puVar4[-3] = 0;
-    puVar4[-4] = 0;
-    func_0012E750(puVar4 + 0xd);
-    func_00110060(*(int *)(puVar4[0x26] + 0x2c), local_50);
-    puVar4[-1] = local_50[7];
-    *puVar4 = local_50[8];
-    puVar4[-2] = local_50[6];
-    puVar4[1] = local_50[9];
-    ((float *)puVar4)[-4] = ((float *)puVar4)[0xc] = func_00131610(local_50[0], local_50[2]);
-    puVar4[7] = 0;
-    puVar4[8] = 0x3f800000;
-    puVar4[9] = 0;
-    puVar4[0x68] = 0x3dcccccd;
-    puVar4[6] = 0;
-    puVar4[0x61] = 0;
-    *(char *)(puVar4 + 0x70) = 0;
-    *((char *)puVar4 + 0x1c1) = 0;
-    *((char *)puVar4 + 0x1c2) = 0;
-    *(char *)(puVar4 + 0x71) = 0;
-    *((char *)puVar4 + 0x1c3) = 0;
-    puVar4[0x72] = 0;
-    puVar4 = puVar4 + 0x7c;
-  } while ((int)puVar4 < (int)&D_00314B3C);
+  for (i = 0; i < 4; i++) {
+    func_00103990(func_001031C0(((Player *)&D_00314360)[i].obj, &D_001D9210), 1);
+    func_001031A0(func_001031C0(((Player *)&D_00314360)[i].obj, &D_001D9210), 0);
+    ((Player *)&D_00314360)[i].f10 = 0;
+    *(int *)&((Player *)&D_00314360)[i].yaw = 0;
+    func_0012E750(&((Player *)&D_00314360)[i].f50);
+    func_00110060(*(int *)(((Player *)&D_00314360)[i].obj + 0x2c), m);
+    Set::Vec(&((Player *)&D_00314360)[i].pos, m[3][0], m[3][1], m[3][2], m[3][3]);
+    ((Player *)&D_00314360)[i].angle = ((Player *)&D_00314360)[i].yaw = func_00131610(m[2][0], m[2][2]);
+    ((Player *)&D_00314360)[i].f38 = 0.0f;
+    ((Player *)&D_00314360)[i].f3c = 1.0f;
+    ((Player *)&D_00314360)[i].f40 = 0.0f;
+    ((Player *)&D_00314360)[i].f1bc = 0.1f;
+    ((Player *)&D_00314360)[i].f34 = 0;
+    ((Player *)&D_00314360)[i].f1a0 = 0;
+    ((Player *)&D_00314360)[i].b1dc = 0;
+    ((Player *)&D_00314360)[i].b1dd = 0;
+    ((Player *)&D_00314360)[i].b1de = 0;
+    ((Player *)&D_00314360)[i].b1e0 = 0;
+    ((Player *)&D_00314360)[i].b1df = 0;
+    ((Player *)&D_00314360)[i].f1e4 = 0;
+  }
   D_00314B5C = D_0031436C;
   D_00314B60 = 1;
-  iVar2 = 0;
-  puVar4 = &D_00314360;
-  do {
-    ((int *)&D_00314338)[iVar2] = 0;
-    puVar4[1] = 0;
-    *puVar4 = 0;
-    func_000BB8E0(iVar2);
-    func_000A1D10(puVar4[0x6c], 2, 0, &D_0000FFFF, 0x41c00000, 0);
-    iVar2 = iVar2 + 1;
-    puVar4 = puVar4 + 0x7c;
-  } while (iVar2 < 4);
+  for (i = 0; i < 4; i++) {
+    D_00314338[i] = 0;
+    _ReadWriteBarrier();
+    ((Player *)&D_00314360)[i].f4 = 0;
+    ((Player *)&D_00314360)[i].f0 = 0;
+    func_000BB8E0(i);
+    func_000A1D10(((Player *)&D_00314360)[i].f1b0, 2, 0, &D_0000FFFF, 0x41c00000, 0);
+  }
   func_000BA0F0();
   D_00314B60 = 0;
   func_000687C0(&D_001D93F8);
   D_00314B34 = 3;
   D_00314B24 = 0xffffffff;
   D_00314B28 = 1;
-  D_00314358 = 0;
+  *(float *)&D_00314358 = 0.0f;
   func_000B5520(1);
 }
-
 void func_000BC800(void)
 {
   extern int D_00324884, D_0032485C, D_00324888;
