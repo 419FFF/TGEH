@@ -20,13 +20,7 @@ static __forceinline int find_node(const void *name)
 
 #pragma optimize("y", on)
 #pragma optimize("y", on)
-static __forceinline void whack_update(void);
 void func_000E8AB0(void)
-{
- whack_update();
-}
-
-static __forceinline void whack_update(void)
 {
  typedef Ent_00323500 Ent;
  typedef Mat_00323AB0 Mat;
