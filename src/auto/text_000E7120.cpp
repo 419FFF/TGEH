@@ -128,8 +128,19 @@ void func_000E7300(void)
   D_00323E41 = 0;
   D_00323E48 = 0;
 }
-static __forceinline bool floatDiffers(float a, float b) { return a != b; }
-static __forceinline bool floatSame(float a, float b) { return a == b; }
+extern "C" float D_001E461C, D_001D27EC;
+static __forceinline void approachAngle(float& angle, float desired, char& done)
+{
+    if (angle < desired) {
+        angle += D_001E461C * D_001D27EC;
+        if (angle > desired) angle = desired;
+    }
+    if (angle > desired) {
+        angle -= D_001E461C * D_001D27EC;
+        if (angle < desired) angle = desired;
+    }
+    if (angle != desired) done = 0;
+}
 void func_000E7460(char* actor, char track)
 {
     extern char D_00323E40, D_001DC4A8;
