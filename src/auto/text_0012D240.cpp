@@ -158,7 +158,7 @@ unsigned char *__cdecl _func_0012D240(int f)
                 notes = (XmNote *)func_00116A90(used * 6, 1, 1);
                 count = 0;
                 for (k = 0; k < pattern->rows; k++) {
-                    XmNote *source = &pattern->tracks[j].notes[k];
+                    XmNote *source = ((XmNote **)pattern->tracks)[j * 2 + 1] + k;
                     if (source->effect || source->param || source->note || source->instrument || source->volume) {
                         notes[count] = *source;
                         count++;
