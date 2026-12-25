@@ -51,21 +51,37 @@ void func_000F9700();
 void func_000F9610(int*);
 void func_00107C40(int, int, int);
 
-void func_000BC360(void) {
-    int func_0011F890(...); int func_0012F120(...); int func_0012FE20(...); int func_001105E0(...);
-    int func_0009C1F0(...); extern char D_001D68E4; extern int D_00314B30; extern int D_0033116C;
-    func_0008F610(0);
-    func_0008F740(0);
-    int d[10] = {0};
-    __declspec(align(16)) char m[64];
-    d[0] = 1; d[1] = 0x3f800000; d[2] = 0x3f800000; d[3] = 0x3f800000;
-    d[6] = 0x3f800000;
-    D_00314B38 = func_0011F890(&D_001D68E4, d);
-    func_0012F120(m);
-    func_0012FE20(m, 0x3fc90fd0, 0, 0);
-    func_001105E0(D_00314B38, m, 0);
-    func_00124AD0();
-    D_00314300 = D_0033116C;
-    D_0033116C = 0;
-    func_0009C1F0(D_00314B30, -1);
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+void func_000BC360(void)
+{
+  int func_0011F890(...);
+  int func_0012F120(...);
+  int func_0012FE20(...);
+  int func_001105E0(...);
+  int func_0009C1F0(...);
+  extern char D_001D68E4;
+  extern int D_00314B30;
+  extern int D_0033116C;
+  __declspec(align(16)) char m[64];
+  func_0008F610(0);
+  func_0008F740(0);
+  BC360Params a;
+  memset(&a, 0, sizeof(a));
+  a.kind = 1;
+  a.flags1 = 0.0f;
+  a.scale = 1.0f;
+  a.tail[0] = 0.0f;
+  a.tail[1] = 0.0f;
+  a.color[0] = 1.0f;
+  a.color[1] = 1.0f;
+  a.color[2] = 1.0f;
+  D_00314B38 = func_0011F890(&D_001D68E4, &a);
+  func_0012F120(m);
+  func_0012FE20(m, 0x3fc90fd0, 0, 0);
+  func_001105E0(D_00314B38, m, 0);
+  func_00124AD0();
+  D_00314300 = D_0033116C;
+  D_0033116C = 0;
+  func_0009C1F0(D_00314B30, -1);
 }
