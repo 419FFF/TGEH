@@ -3,6 +3,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 struct Row4 { float v[4]; };
+struct Row3 { float x, y, z; };
 struct Axis
 {
   float v[3];
