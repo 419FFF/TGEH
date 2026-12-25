@@ -121,6 +121,7 @@ inline void Vec3Sub(Vec6B690 &out, const Vec6B690 &a, const Vec6B690 &b)
     _func_0012E6D0(&out.x, (float *) &a.x, (float *) &b.x);
 }
 
+#pragma optimize("gty", on)
 /* Unit normal of a triangle. */
 __forceinline void TriNormal(Tri6B690 *tri, Vec6B690 &normal)
 {
