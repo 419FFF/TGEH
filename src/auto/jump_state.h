@@ -485,9 +485,12 @@
 #ifdef GRAB_LATE
         int grab = query.grab;
 #endif
+#ifndef HELD
+#define HELD grab
+#endif
         switch (D_00313B54) {
         case 7:
-            if (grab == *D_002EAF84) {
+            if (HELD == *D_002EAF84) {
                 self->state = 0x37;
                 self->arg.i = func_0009CBF0(D_00308158, D_001D3F7C) + 4;
                 self->arg2.i = (int)D_002EAF84;
