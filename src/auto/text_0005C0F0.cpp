@@ -17,15 +17,6 @@ struct CameraTriangle {
     char unk_30[16];
 };
 
-__forceinline CameraPoint CameraMakePoint(float x, float y, float z)
-{
-    CameraPoint point;
-    point.x = x;
-    point.y = y;
-    point.z = z;
-    return point;
-}
-
 #pragma optimize("y", on)
 void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
 {
@@ -61,11 +52,12 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
     D_0032F738 = 0.0f;
     D_0032F734 = 0.0f;
     D_0032F740 = 0.0f;
-    zero.x = 0;
-    zero.y = 0;
-    zero.z = 0;
-    func_00112FA0(&zero, 0);
-    for (unsigned int i = 0; i < motion->objectCount; ++i) {
+    unsigned int i = 0;
+    zero.x = i;
+    zero.y = i;
+    zero.z = i;
+    func_00112FA0(&zero, i);
+    for (; i < motion->objectCount; ++i) {
         func_00110060(motion->objects[i], matrix);
         *(CameraBits *)&query[12] = *position;
         func_0011AF80(motion->objects[i], query, range, matrix);
@@ -114,7 +106,7 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
                 }
                 func_0012ECA0(&normal, func_0012E8C0(&motion->velocity, &normal) * 2.0f);
                 func_0012E650(&motion->velocity, &normal);
-                if (func_0012E9D0(&motion->velocity) < 0.1f) {
+                if (func_0012E9D0(&motion->velocity) < 1.0f) {
                     motion->velocity.x = 0.0f;
                     motion->velocity.y = 0.0f;
                     motion->velocity.z = 0.0f;
