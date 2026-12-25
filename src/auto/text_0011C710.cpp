@@ -203,22 +203,20 @@ void func_0011CE30(int p, float a, float b) { double x = *(volatile float *)&a; 
 void _func_0011CE50(int p, float a, float b, float c, float d)
 {
     extern float D_001D27B8;
-    double x = a;
-    *(float *)(p + 0x18) = (float)x;
-    *(int *)(p + 0x1c) = *(int *)&b;
-    *(int *)(p + 0x20) = *(int *)&c;
-    *(int *)(p + 0x24) = *(int *)&d;
+    *(float *)(p + 0x18) = a;
+    *(float *)(p + 0x1c) = b;
+    *(float *)(p + 0x20) = c;
+    *(float *)(p + 0x24) = d;
     *(unsigned int *)(p + 0x14) &= ~0x1f;
-    if ((double)a > (double)D_001D27B8)
+    if (a > 0.0f)
         *(unsigned int *)(p + 0x14) |= 1;
-    if ((double)b > (double)D_001D27B8)
+    if (b > 0.0f)
         *(unsigned int *)(p + 0x14) |= 2;
-    if ((double)c > (double)D_001D27B8)
+    if (c > 0.0f)
         *(unsigned int *)(p + 0x14) |= 4;
-    if ((double)d > (double)D_001D27B8)
+    if (d > 0.0f)
         *(unsigned int *)(p + 0x14) |= 8;
-    if ((double)D_001D27B8 != (double)a || (double)D_001D27B8 != (double)b ||
-        (double)D_001D27B8 != (double)c || (double)D_001D27B8 != (double)d)
+    if (a != 0.0f || b != 0.0f || c != 0.0f || d != 0.0f)
         *(unsigned int *)(p + 0x14) |= 0x10;
 }
 #pragma optimize("", on)
