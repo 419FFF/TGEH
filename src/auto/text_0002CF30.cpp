@@ -272,6 +272,14 @@ static __declspec(noinline) bool func_0002D4F0(MoveState *param)
   return 0;
 }
 
+/* STAND-IN, not in the game: the static above is only emitted, with the original's argument in eax, when a caller is
+   in the same file. Its real callers (_func_00040990, _func_00042150) are in text_0003F990.cpp and text_00042150.cpp.
+   Remove this function when those files are joined with this one. */
+bool func_0002D4F0_caller_stand_in(MoveState *self)
+{
+  return func_0002D4F0(self);
+}
+
 void func_0002D670(int param_1)
 {
   extern int D_00313AA8;
