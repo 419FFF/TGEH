@@ -1,6 +1,7 @@
 /* 23 functions from 0x00105380 to 0x00106339, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+struct TextMark { char c; float x0, y0, x1, y1; int color; };
 
 void func_00105380(undefined4 param_1)
 {
