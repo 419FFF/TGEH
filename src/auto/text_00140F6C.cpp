@@ -60,8 +60,29 @@ void func_0014102F(void) { }
 
 void func_00141036(void)
 {
+  volatile short new_var4;
+  int new_var;
+  volatile int new_var2;
+  int *new_var3;
   extern int D_0037B9DC;
-  if (D_0037B9DC != 0) return;
+  new_var3 = &D_0037B9DC;
+  new_var4 = (*new_var3) != 0;
+  new_var = new_var4;
+  if (new_var)
+  {
+    new_var2 = new_var || D_0037B9DC;
+    if (new_var2)
+    {
+      return;
+    }
+    else
+    {
+      return;
+      if ((new_var3 && new_var3) && new_var3)
+      {
+      }
+    }
+  }
 }
 
 void __cdecl _func_0014117D(unsigned a, unsigned b)
@@ -134,19 +155,50 @@ int func_001412DF(void)
   D_0037C410 = (int *)func_001455E1(D_0037C414, 4);
   if (D_0037C410 == 0) {
     D_0037C414 = 20;
-    D_0037C410 = (int *)func_001455E1(D_0037C414, 4);
+    D_0037C410 = (int *)func_001455E1(20, 4);
     if (D_0037C410 == 0)
       return 26;
   }
   for (i = 0; i < 20; i++)
     D_0037C410[i] = (int)&D_002E8C58[i * 8];
   for (i = 0; i < 3; i++) {
-    int h = D_0037C300[i >> 5][(i & 31) * 10];
-    if (h == -1 || h == 0)
+    int handle = D_0037C300[i >> 5][(i & 31) * 10];
+    if (handle == -1 || handle == 0)
       D_002E8C58[i * 8 + 4] = -1;
   }
   return 0;
 }
+
+#pragma optimize("s", on)
+int _func_001413B6(void)
+{
+  extern int D_0037C414;
+  extern int *D_0037C410;
+  extern int D_002E8C58[];
+  extern int *D_0037C300[];
+  int func_001455E1(int, int);
+  int i;
+  if (D_0037C414 == 0)
+    D_0037C414 = 512;
+  else if (D_0037C414 < 20)
+    D_0037C414 = 20;
+  D_0037C410 = (int *)func_001455E1(D_0037C414, 4);
+  if (D_0037C410 == 0) {
+    D_0037C414 = 20;
+    D_0037C410 = (int *)func_001455E1(20, 4);
+    if (D_0037C410 == 0)
+      return 26;
+  }
+  for (i = 0; i < 20; i++)
+    D_0037C410[i] = (int)&D_002E8C58[i * 8];
+  for (i = 0; i < 3; i++) {
+    int handle = D_0037C300[i >> 5][(i & 31) * 10];
+    if (handle == -1 || handle == 0)
+      D_002E8C58[i * 8 + 4] = -1;
+  }
+  return 0;
+}
+
 #pragma optimize("", on)
 void func_0014145F(void)
 {
