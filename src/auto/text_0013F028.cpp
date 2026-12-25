@@ -647,10 +647,4 @@ int _func_0013FC5F(int arg)
 #pragma optimize("", on)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-void func_0013FC91()
-{
-    extern void func_00143876();
-    func_00143876();
-    _ReadWriteBarrier();
-}
 struct S_0013F69C { unsigned int a,b,c,d,e,f,g; };
