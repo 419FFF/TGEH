@@ -42,15 +42,15 @@ void func_0001F520(int p)
     func_00131990(&D_001D29C7);
 }
 
-void func_0001F630(int param_1)
+static __declspec(noinline) float func_0001F630(int param_1)
 {
-  int func_00110060(...), func_0012F7A0(...), vec3_sub(...), func_0012E8C0(...);
-  float func_0012EA60(...);
+  int func_00110060(...), func_0012F7A0(...), vec3_sub(...);
+  float func_0012EA60(...), func_0012E8C0(...);
   extern int g_player;
   float v[3];
   int a[4], b[4];
-  __declspec(align(16)) char m2[56];
   __declspec(align(16)) char m1[64];
+  __declspec(align(16)) char m2[56];
 
   func_00110060(*(int *)(param_1 + 0x2c), m1);
   func_00110060(*(int *)(g_player + 0x2c), m2);
@@ -61,13 +61,15 @@ void func_0001F630(int param_1)
   b[1] = *(int *)(g_player + 0xec);
   b[2] = *(int *)(g_player + 0xf0);
   a[3] = 0;
-  b[3] = 0;
   func_0012F7A0(a, m1);
+  b[3] = 0;
   func_0012F7A0(b, m2);
   vec3_sub(v, b, a);
   func_0012EA60(v);
-  func_0012E8C0(v, m1);
+  return func_0012E8C0(v, m1);
 }
+
+float standIn_0001F630(int param_1) { return func_0001F630(param_1); }
 
 void func_0001F710(int param_1)
 {
