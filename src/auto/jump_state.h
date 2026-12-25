@@ -250,6 +250,9 @@
         int anim = self->anims[0];
         D_001E3A88 = 0;
         t = func_000A1EE0(anim);
+#elif K & 0x4000000
+        *(volatile char *)&D_001E3A88 = 0;
+        t = func_000A1EE0(*(volatile int *)&self->anims[0]);
 #else
         D_001E3A88 = 0;
         t = func_000A1EE0(self->anims[0]);
