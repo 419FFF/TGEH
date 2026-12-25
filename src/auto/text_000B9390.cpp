@@ -271,6 +271,19 @@ void func_000B9EE0(int param_1)
 extern "C" void * __cdecl memset(void *, int, unsigned int);
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
+struct UsedFlags { bool b[4]; };
+extern float D_001D2D4C;
+extern float D_00314338[4];
+static __forceinline int pick_best(UsedFlags used)
+{
+    int best = -1;
+    float v = -1.0f;
+    if (!used.b[0] && D_00314338[0] > D_001D2D4C) { best = 0; v = D_00314338[0]; }
+    if (!used.b[1] && D_00314338[1] > v) { best = 1; v = D_00314338[1]; }
+    if (!used.b[2] && D_00314338[2] > v) { best = 2; v = D_00314338[2]; }
+    if (!used.b[3] && D_00314338[3] > v) { best = 3; }
+    return best;
+}
 int func_000BA0F0(void)
 {
     extern int D_00314348[];
