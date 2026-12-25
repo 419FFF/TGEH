@@ -35,6 +35,13 @@ struct __declspec(align(16)) AlignedMtx {
   float m[16];
 };
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
+struct PadButton { float value; char pad04[0x14]; };
+struct PadState { char pad00[0x10]; PadButton *buttons; };
+__forceinline void vec_copy(Vec3f *to, const Vec3f *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
+
 /* The argument block of _func_0006D7A0 (character movement and collision). */
 struct MoveQuery {
   int flags;
