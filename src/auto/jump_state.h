@@ -471,6 +471,8 @@
     }
 #if K & 0x80000
     const int &grab = query.grab;
+#elif defined(GRAB_FORM)
+    GRAB_FORM
 #elif !defined(GRAB_LATE)
     int grab = query.grab;
 #endif
