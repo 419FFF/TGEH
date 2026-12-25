@@ -5,19 +5,19 @@
 void _func_00086B10(void){extern int D_002FDDC0,D_002FDDBC,D_002FDDB8;int _func_000860F0(...);int _func_000863E0(...);int _func_00110370(...);int _func_00096E30(...);int local[7];D_002FDDBC=0;if(!D_002FDDC0){local[4]=0;local[3]=(int)_func_000860F0;local[1]=(int)_func_000863E0;local[2]=0;D_002FDDB8=_func_00110370(local);_func_00096E30(0);}D_002FDDC0++;}
 
 void _func_00086B70(int param_1){
- struct G { int pad0[0x3a]; int e8; int ec; int pad1[8]; int tex[1]; int view; };
- int func_00096230(...); int func_00116A90(...); int func_00096E40(...); int func_000861A0(...); int func_0009C7A0(...); int func_000688D0(...); int func_00131990(...); int func_0011BF40(...); int func_0011BDD0(...);
- extern int D_002FDDBC,D_002FDDD8,D_002FDDDC; extern undefined D_001D6BFC,D_001D29C7,D_001D6BC4,D_001D6BDC;
- D_002FDDBC=*(int *)(param_1+0x2c);
- int v=func_00096230(D_002FDDBC); *(int *)(D_002FDDBC+0xf8)=v;
- *(int *)(D_002FDDBC+0x108)=func_00116A90(*(int *)(v+0x10)<<2,1,0);
+ struct T { int a; };
+ struct S { char pad0[0xe8]; int e8; int ec; char padf0[8]; int *f8; char padfc[0xc]; int buf; char pad10c[4]; int tex; int handle; };
+ static S *D_002FDDBC;
+ extern int D_002FDDD8,D_002FDDDC; extern undefined D_001D6BFC,D_001D29C7,D_001D6BC4,D_001D6BDC;
+ int *func_00096230(...); int func_00116A90(...); int func_00096E40(...); int func_000861A0(...); int func_0009C7A0(...); int func_000688D0(...); int func_00131990(...); int func_0011BF40(...); int func_0011BDD0(...);
+ D_002FDDBC=*(S **)(param_1+0x2c);
+ int *v=func_00096230(D_002FDDBC); D_002FDDBC->f8=v;
+ D_002FDDBC->buf=func_00116A90(v[4]<<2,1,0);
  func_00096E40(param_1);func_000861A0();func_0009C7A0(param_1,&D_001D6BFC,0);func_000688D0();func_00131990(&D_001D29C7);
- G *g=(G *)D_002FDDBC;
- int *field=g->tex;
- if(*field==0){
-   if(g->e8!=0)*field=func_0011BF40(&D_001D6BDC,0);
-   else if(g->ec!=0){field=g->tex;*field=func_0011BF40(&D_001D6BC4,0);}
-   *(int *)(D_002FDDBC+0x114)=func_0011BDD0(*field,0);
+ if(D_002FDDBC->tex==0){
+   if(D_002FDDBC->e8!=0) D_002FDDBC->tex=func_0011BF40(&D_001D6BDC,0);
+   else if(D_002FDDBC->ec!=0) D_002FDDBC->tex=func_0011BF40(&D_001D6BC4,0);
+   D_002FDDBC->handle=func_0011BDD0(D_002FDDBC->tex,0);
  }
  func_00131990(&D_001D29C7);func_000688D0();D_002FDDD8=0;D_002FDDDC=0;
 }
