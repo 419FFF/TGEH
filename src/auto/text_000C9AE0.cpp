@@ -130,8 +130,9 @@ void func_000C9AE0(void)
     break;
 
   case 4:
+    a = g.timer * 2.5f;
     m = g.saved;
-    func_000C9A80(&m, 1.0f - g.timer * 2.5f);
+    func_000C9A80(&m, 1.0f - a);
     func_001105E0(NODE(g.cups[g.selected]), &m, 0);
     if (g.timer > 0.4f)
     {
@@ -155,28 +156,28 @@ void func_000C9AE0(void)
     a = g.timer / g.duration * 3.14159274f;
     rot.m[12] += func_00131230(a) * g.side[0] * 40.0f;
     rot.m[14] += func_00131230(a) * g.side[2] * 40.0f;
-    rot.m[12] += (func_00131250(a) - 1.0f) * 0.5f * g.deltaAB[0];
-    rot.m[14] += (func_00131250(a) - 1.0f) * 0.5f * g.deltaAB[2];
+    rot.m[12] += g.deltaAB[0] * ((func_00131250(a) - 1.0f) * 0.5f);
+    rot.m[14] += g.deltaAB[2] * ((func_00131250(a) - 1.0f) * 0.5f);
     func_001105E0(NODE(g.cups[g.swapA]), &rot, 0);
     rot = g.matB;
     rot.m[12] -= func_00131230(a) * g.side[0] * 40.0f;
     rot.m[14] -= func_00131230(a) * g.side[2] * 40.0f;
-    rot.m[12] -= (func_00131250(a) - 1.0f) * 0.5f * g.deltaAB[0];
-    rot.m[14] -= (func_00131250(a) - 1.0f) * 0.5f * g.deltaAB[2];
+    rot.m[12] -= g.deltaAB[0] * ((func_00131250(a) - 1.0f) * 0.5f);
+    rot.m[14] -= g.deltaAB[2] * ((func_00131250(a) - 1.0f) * 0.5f);
     func_001105E0(NODE(g.cups[g.swapB]), &rot, 0);
     if (g.doubleSwap)
     {
       rot = g.matC;
       rot.m[12] += func_00131230(a) * g.side[0] * 40.0f;
       rot.m[14] += func_00131230(a) * g.side[2] * 40.0f;
-      rot.m[12] += (func_00131250(a) - 1.0f) * 0.5f * g.deltaCD[0];
-      rot.m[14] += (func_00131250(a) - 1.0f) * 0.5f * g.deltaCD[2];
+      rot.m[12] += g.deltaCD[0] * ((func_00131250(a) - 1.0f) * 0.5f);
+      rot.m[14] += g.deltaCD[2] * ((func_00131250(a) - 1.0f) * 0.5f);
       func_001105E0(NODE(g.cups[g.swapC]), &rot, 0);
       rot = g.matD;
       rot.m[12] -= func_00131230(a) * g.side[0] * 40.0f;
       rot.m[14] -= func_00131230(a) * g.side[2] * 40.0f;
-      rot.m[12] -= (func_00131250(a) - 1.0f) * 0.5f * g.deltaCD[0];
-      rot.m[14] -= (func_00131250(a) - 1.0f) * 0.5f * g.deltaCD[2];
+      rot.m[12] -= g.deltaCD[0] * ((func_00131250(a) - 1.0f) * 0.5f);
+      rot.m[14] -= g.deltaCD[2] * ((func_00131250(a) - 1.0f) * 0.5f);
       func_001105E0(NODE(g.cups[g.swapD]), &rot, 0);
     }
     if (g.timer > g.duration)
