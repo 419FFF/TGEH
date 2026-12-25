@@ -12,7 +12,8 @@ void _func_001100A0(int, void*);
 float _func_0012E870(void*, void*);
 float _func_0012E8C0(void*, void*);
 extern "C" void *memset(void *, int, unsigned int);
-#pragma intrinsic(memset)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(memset, _ReadWriteBarrier)
 void _func_00033000(void *a, char *s)
 {
   extern float D_001D3340;
