@@ -129,487 +129,498 @@ static __forceinline void swing_die(SwingObject *object, Swing *self)
     func_00029D50(object);
 }
 
-int func_000F8F40(...);
-void vec3_scale(...);
-void func_00048640(...);
-void vec3_add_to(...);
-float vec3_length(...);
-void func_000473B0(...);
-float func_00131760(...);
+#define PLAYER (*(SwingObject **)&g_player)
+#define HIT (*(SwingObject **)&D_003080FC)
+int func_000F8F40(SwingNode *);
+void vec3_scale(SwingVec *, SwingVec *, float);
+void func_00048640(SwingPath **, float *, SwingVec *, SwingVec *, int, int);
+void vec3_add_to(SwingVec *, SwingVec *);
+float vec3_length(SwingVec *);
+void func_000473B0(float *);
+float func_00131760(void);
 float func_00131210(float);
 float func_00047510(float, float);
-void func_001100A0(...);
-void func_0012F810(...);
-void sound_play(...);
-void func_00110480(...);
-void func_00110060(...);
-void func_001105E0(...);
-void func_00110000(...);
-void func_00110330(...);
-char func_00103130(...);
+void func_001100A0(SwingNode *, SwingMtx **);
+void func_0012F810(SwingVec *, SwingVec *, SwingMtx *);
+void sound_play(int, int);
+void func_00110480(int, SwingNode *, int);
+void func_00110060(SwingNode *, SwingMtx *);
+void func_001105E0(SwingNode *, SwingMtx *, int);
+void func_00110000(SwingNode *);
+void func_00110330(SwingNode *, int);
+bool func_00103130(int);
 float func_00131250(float);
-int anim_is_playing(...);
-float func_000A2310(...);
-void func_00029CB0(...);
-void func_00088A50(...);
-void func_0009D3E0(...);
-float *object_get_property(...);
-void func_000ECB20(...);
-void func_00029D50(...);
-void func_0012F120(...);
-void func_0012F0F0(...);
-void func_0012FCF0(...);
-void func_0012FE20(...);
-void func_0012F160(...);
-void func_00130590(...);
-float func_0012EA60(...);
-void func_0012EE00(...);
-void vec3_rotate(...);
-void func_00068DA0(...);
-void func_0012F250(...);
+int anim_is_playing(char *);
+float func_000A2310(char *);
+void func_00029CB0(SwingObject *);
+void func_00088A50(int, float, int);
+void func_0009D3E0(SwingObject *);
+float *object_get_property(SwingObject *, char *, int);
+void func_000ECB20(int, float, float);
+void func_0012F120(SwingMtx *);
+void func_0012F0F0(SwingMtx *);
+void func_0012FCF0(SwingMtx *, float);
+void func_0012FE20(SwingMtx *, float, float, float);
+void func_0012F160(SwingMtx *, SwingMtx *, SwingMtx *);
+void func_00130590(SwingMtx *);
+float func_0012EA60(SwingVec *);
+void func_0012EE00(SwingVec *, SwingVec *, SwingVec *);
+void vec3_rotate(SwingVec *, SwingMtx *);
+void func_00068DA0(SwingMtx *, SwingVec4 *, SwingVec *);
+void func_0012F250(SwingMtx *, SwingMtx *, SwingMtx *);
 float func_00131220(float);
 float func_00131230(float);
-char func_00011D20(...);
-char func_00012360(...);
-char func_00012120(...);
-void func_0012F7A0(...);
-void func_0003F820(...);
-void func_00011CB0(...);
-int func_00069540(...);
-char func_0011AF80(...);
-char func_0011AFD0(...);
-void func_00130DD0(...);
-void func_0012E650(...);
-void func_00107C40(...);
-extern float D_001D290C, D_001D27B8, D_001E461C, D_001D2A1C, D_001D2A28, D_001D3A3C, D_001D29E0, D_001D29D8, D_001D3A38, D_001D27B0, D_001D2868, D_00307DB4, D_001D32C8, D_001D32C4, D_001D2A2C;
+bool func_00011D20(SwingObject *);
+bool func_00012360(SwingObject *, SwingVec *, int, SwingMtx *, int);
+bool func_00012120(SwingObject *, SwingVec *, SwingVec *, SwingMtx *, int);
+void func_0012F7A0(SwingVec *, SwingMtx *);
+void func_0003F820(SwingObject *, SwingPlayer *);
+void func_00011CB0(SwingMtx *, SwingMtx *);
+int func_00069540(SwingVec *, int, SwingHits *, int);
+bool func_0011AF80(SwingNode *, SwingMtx *, int, SwingMtx *);
+bool func_0011AFD0(SwingNode *, SwingMtx *, SwingVec *, SwingMtx *);
+void func_00130DD0(SwingVec *, SwingVec *, SwingVec *, float);
+void func_0012E650(SwingVec *, SwingVec *);
+void func_00107C40(int, SwingObject *, SwingObject *);
+static __forceinline bool float_equal(float a, float b) { return a == b; }
+static __forceinline bool sphere_hits(SwingObject *object, SwingVec *center, int radius, SwingMtx *mtx, int damage)
+{
+    return func_00012360(object, center, radius, mtx, damage);
+}
+static __forceinline bool box_hits(SwingObject *object, SwingVec *pos, SwingVec *size, SwingMtx *mtx, int damage)
+{
+    return func_00012120(object, pos, size, mtx, damage);
+}
+extern float D_001E461C, D_00307DB4;
 extern float D_002ED3F8, D_002ED3FC, D_002ED400, D_002ED404;
 extern double D_001D3A30;
 extern int D_00313B54, g_player, D_003080FC, D_003251B8, D_00325200, D_00325150;
 extern char D_001D2E68;
-void func_0002AE60(int obj)
+void func_0002AE60(SwingObject *object)
 {
-    int *s = *(int **)(obj + 0x110);
-    float t;
-    float dir[3];
-    float pos[3];
-    float mtxA[16];
-    float mtxB[16];
-    float mtxC[16];
-    float mtxD[16];
-    float mtxE[16];
-    float mtxF[16];
-    float mtxG[16];
-    float v1[3];
-    float v2[3];
-    float v3[3];
-    float v4[3];
-    int h1, h2;
-    float k;
-    int old;
-    char flag;
-    int hits[602];
-    int n, i;
-    int *e;
+    extern float D_001E461C, D_00307DB4, D_002ED3F8, D_002ED3FC, D_002ED400, D_002ED404;
+    extern int D_00313B54, D_003251B8, D_00325200, D_00325150;
+#define PLAYER (*(SwingObject **)&g_player)
+#define HIT (*(SwingObject **)&D_003080FC)
+    int func_000F8F40(SwingNode *);
+    void vec3_scale(SwingVec *, SwingVec *, float);
+    void func_00048640(SwingPath **, float *, SwingVec *, SwingVec *, int, int);
+    void vec3_add_to(SwingVec *, SwingVec *);
+    float vec3_length(SwingVec *);
+    void func_000473B0(float *);
+    float func_00131760(void);
+    float func_00131210(float);
+    float func_00047510(float, float);
+    void func_001100A0(SwingNode *, SwingMtx **);
+    void func_0012F810(SwingVec *, SwingVec *, SwingMtx *);
+    void sound_play(int, int);
+    void func_00110480(int, SwingNode *, int);
+    void func_00110060(SwingNode *, SwingMtx *);
+    void func_001105E0(SwingNode *, SwingMtx *, int);
+    void func_00110000(SwingNode *);
+    void func_00110330(SwingNode *, int);
+    bool func_00103130(int);
+    float func_00131250(float);
+    int anim_is_playing(char *);
+    float func_000A2310(char *);
+    void func_00029CB0(SwingObject *);
+    void func_00088A50(int, float, int);
+    void func_0009D3E0(SwingObject *);
+    float *object_get_property(SwingObject *, char *, int);
+    void func_000ECB20(int, float, float);
+    void func_0012F120(SwingMtx *);
+    void func_0012F0F0(SwingMtx *);
+    void func_0012FCF0(SwingMtx *, float);
+    void func_0012FE20(SwingMtx *, float, float, float);
+    void func_0012F160(SwingMtx *, SwingMtx *, SwingMtx *);
+    void func_00130590(SwingMtx *);
+    float func_0012EA60(SwingVec *);
+    void func_0012EE00(SwingVec *, SwingVec *, SwingVec *);
+    void vec3_rotate(SwingVec *, SwingMtx *);
+    void func_00068DA0(SwingMtx *, SwingVec4 *, SwingVec *);
+    void func_0012F250(SwingMtx *, SwingMtx *, SwingMtx *);
+    float func_00131220(float);
+    float func_00131230(float);
+    bool func_00011D20(SwingObject *);
+    bool func_00012360(SwingObject *, SwingVec *, int, SwingMtx *, int);
+    bool func_00012120(SwingObject *, SwingVec *, SwingVec *, SwingMtx *, int);
+    void func_0012F7A0(SwingVec *, SwingMtx *);
+    void func_0003F820(SwingObject *, SwingPlayer *);
+    void func_00011CB0(SwingMtx *, SwingMtx *);
+    int func_00069540(SwingVec *, int, SwingHits *, int);
+    bool func_0011AF80(SwingNode *, SwingMtx *, int, SwingMtx *);
+    bool func_0011AFD0(SwingNode *, SwingMtx *, SwingVec *, SwingMtx *);
+    void func_00130DD0(SwingVec *, SwingVec *, SwingVec *, float);
+    void func_0012E650(SwingVec *, SwingVec *);
+    void func_00107C40(int, SwingObject *, SwingObject *);
 
-    if (s[0x13] == 0)
-        s[0x13] = func_000F8F40(*(int *)(obj + 0x2c));
-    dir[0] = 0.0f;
-    dir[1] = 0.0f;
-    dir[2] = 0.0f;
-    if (s[0] == 1) {
-        float *path = (float *)(s + 0x14);
-        vec3_scale(dir, s + 8, -1.0f);
-        func_00048640(s + 0x15, path, s + 8, pos, s[0x17], 0x14);
-        vec3_add_to(v1, s + 8);
-        if (*(char *)(s + 0x16) == 0 && *(char *)(s[0x15] + 8) == 0) {
-            unsigned int last = *(int *)s[0x15] - 1;
-            if ((float)last <= *path)
-                s[0] = 0;
-        }
-        if (*(unsigned char *)(s + 7) & 0x40) {
-            float d = vec3_length(dir) / *(float *)(obj + 0x38);
-            float *a = (float *)(s + 0x19);
-            if (D_00313B54 == 5)
-                *a = d + *a;
-            else
-                *a = *a - d;
-            func_000473B0(a);
-            if (((float *)s)[0x1e] == D_001D27B8) {
-                ((float *)s)[0x1d] = ((float *)s)[0x1d] - D_001E461C * D_001D2A1C;
-                ((float *)s)[0x1c] = ((float *)s)[0x1d] * D_001E461C + ((float *)s)[0x1c];
-                if (((float *)s)[0x1c] <= D_001D27B8) {
-                    ((float *)s)[0x1c] = 0.0f;
-                    ((float *)s)[0x1e] = func_00131760() * ((float *)s)[0x1b];
+    Swing *self = (Swing *)object->data;
+    SwingVec move, dir;
+    SwingVec4 axis, turn, side;
+    SwingMtx *frame, *playerFrame;
+    SwingMtx mtx, base, world, hitMtx, rollMtx, tilt, yaw;
+    SwingHits hits;
+    float spin;
+
+    if (self->root == 0)
+        self->root = func_000F8F40(object->node);
+    dir.x = 0.0f;
+    dir.y = 0.0f;
+    dir.z = 0.0f;
+    if (self->moving == 1) {
+        SwingWalk *walk = &self->walk;
+        vec3_scale(&dir, &self->pos, -1.0f);
+        func_00048640(&walk->path, &walk->t, &self->pos, &move, walk->speed, 0x14);
+        vec3_add_to(&dir, &self->pos);
+        if (!walk->loop && !walk->path->loop && (float)(unsigned int)(walk->path->count - 1) <= walk->t)
+            self->moving = 0;
+        if (self->flags & 0x40) {
+            float angle = vec3_length(&dir) / object->size.z;
+            self->roll = D_00313B54 != 5 ? self->roll - angle : self->roll + angle;
+            func_000473B0(&self->roll);
+            if (0.0f == self->hopTimer) {
+                self->hopVel -= D_001E461C * 2000.0f;
+                self->hop += self->hopVel * D_001E461C;
+                if (self->hop <= 0.0f) {
+                    self->hop = 0.0f;
+                    self->hopTimer = func_00131760() * self->hopWait;
                 }
             } else {
-                ((float *)s)[0x1e] = ((float *)s)[0x1e] - D_001E461C;
-                if (((float *)s)[0x1e] <= D_001D27B8) {
-                    ((float *)s)[0x1d] = ((float *)s)[0x1a];
-                    ((float *)s)[0x1e] = 0.0f;
-                    ((float *)s)[0x1c] = ((float *)s)[0x1a] * D_001E461C + ((float *)s)[0x1c];
+                self->hopTimer -= D_001E461C;
+                if (self->hopTimer <= 0.0f) {
+                    self->hopVel = self->hopSpeed;
+                    self->hop += self->hopVel * D_001E461C;
+                    self->hopTimer = 0.0f;
                 }
             }
-            if (D_00313B54 != 5 && func_00131210(pos[1]) < D_001D2A28)
-                ((float *)s)[0xb] = func_00047510(pos[0], pos[2]);
-        } else if (s[1] == 2) {
-            ((float *)s)[0xb] = func_00047510(pos[0], pos[2]);
+            if (D_00313B54 != 5 && func_00131210(move.y) < 0.95f)
+                self->yaw = func_00047510(move.x, move.z);
+        } else if (self->turning == 2) {
+            self->yaw = func_00047510(move.x, move.z);
         }
     }
-    if (s[1] == 1) {
-        float *a = (float *)(s + 0xb);
-        k = D_001E461C * *(float *)s[0x18] * D_001D3A3C;
-        *a = k + *a;
-        func_000473B0(a);
+    if (self->turning == 1) {
+        spin = D_001E461C * *self->turnSpeed * 6.2831855f;
+        self->yaw += spin;
+        func_000473B0(&self->yaw);
     }
-    func_001100A0(*(int *)(obj + 0x2c), &h1);
-    func_001100A0(*(int *)(g_player + 0x2c), &h2);
-    if (((float *)s)[0xc] > D_001D27B8 || ((float *)s)[0xd] > D_001D27B8) {
-        float tx = D_001D27B8;
-        float tz = 0.0f;
-        float x, z;
-        if (D_003080FC == obj) {
-            func_0012F810(v2, h2 + 0x30, h1);
-            tx = v2[2] / *(float *)(obj + 0x38) * ((float *)s)[0xc];
-            tz = -(v2[0] / *(float *)(obj + 0x30) * ((float *)s)[0xd]);
+    func_001100A0(object->node, &frame);
+    func_001100A0(PLAYER->node, &playerFrame);
+    if (self->tiltX > 0.0f || self->tiltZ > 0.0f) {
+        float x = 0.0f, z = 0.0f;
+        if (HIT == object) {
+            func_0012F810(&turn, &playerFrame->pos, frame);
+            x = self->tiltX * (turn.z / object->size.z);
+            z = -(self->tiltZ * (turn.x / object->size.x));
         }
-        x = ((float *)s)[0x10] * D_001D29E0 + ((float *)s)[0xe];
-        ((float *)s)[0xe] = x;
-        z = ((float *)s)[0x11] * D_001D29E0 + ((float *)s)[0xf];
-        t = z;
-        ((float *)s)[0xf] = z;
-        ((float *)s)[0x10] = (tx - x) * D_001D3A38 + ((float *)s)[0x10] * D_001D29D8;
-        ((float *)s)[0x11] = (tz - t) * D_001D3A38 + ((float *)s)[0x11] * D_001D29D8;
+        self->angleX += self->angleVelX * 0.1f;
+        self->angleZ += self->angleVelZ * 0.1f;
+        self->angleVelX = (x - self->angleX) * 0.08f + self->angleVelX * 0.8f;
+        self->angleVelZ = (z - self->angleZ) * 0.08f + self->angleVelZ * 0.8f;
     }
-    old = s[2];
-    if (old != 0) {
-        ((float *)s)[0x1f] = D_001E461C + ((float *)s)[0x1f];
-        *(char *)(s + 0x21) = 0;
-        switch (old) {
+    int state = self->sinkState;
+    if (state != 0) {
+        self->sinkTime += D_001E461C;
+        self->sinkChanged = 0;
+        switch (state) {
         case 1:
-            if (D_003080FC != obj)
+            if (HIT != object)
                 break;
-            s[2] = 2;
-            s[0x1f] = 0;
+            self->sinkState = 2;
+            self->sinkTime = 0;
         case 2:
-            if (((float *)s)[0x1f] < ((float *)s)[0x22])
+            if (!(self->sinkTime >= self->sinkDelay))
                 break;
-            s[2] = 3;
-            if (s[0x28] != 0)
-                sound_play(s[0x28], 0);
+            self->sinkState = 3;
+            if (self->sinkSound)
+                sound_play(self->sinkSound, 0);
         case 3:
-            ((float *)s)[0x20] = ((float *)s)[0x20] - D_001E461C * ((float *)s)[0x23];
-            dir[1] = dir[1] - D_001E461C * ((float *)s)[0x23];
-            if (-((float *)s)[0x26] < ((float *)s)[0x20])
+            self->sink -= D_001E461C * self->sinkSpeed;
+            dir.y -= D_001E461C * self->sinkSpeed;
+            if (!(-self->sinkDepth >= self->sink))
                 break;
-            s[2] = 4;
-            s[0x1f] = 0;
-            dir[1] = dir[1] + ((float *)s)[0x20] + ((float *)s)[0x26];
-            ((float *)s)[0x20] = -((float *)s)[0x26];
-            if (s[0x27] != 0) {
-                int tmp;
-                if (*(int *)(s[0x27] + 0x2c) == 0)
-                    func_00110480(**(int **)(*(int *)(obj + 0x2c) + 0x2c), s[0x27], 8);
-                func_00110060(*(int *)(obj + 0x2c), mtxA);
-                func_001105E0(s[0x27], mtxA, 0);
-                func_00110000(s[0x27]);
-                tmp = *(int *)(obj + 0x2c);
-                *(int *)(obj + 0x2c) = s[0x27];
-                s[0x27] = tmp;
-                func_00110330(*(int *)(obj + 0x2c), 1);
-                func_00110330(s[0x27], 0);
+            self->sinkState = 4;
+            self->sinkTime = 0;
+            dir.y += self->sink + self->sinkDepth;
+            self->sink = -self->sinkDepth;
+            if (self->otherNode) {
+                if (!self->otherNode->unk2C)
+                    func_00110480(*object->node->unk2C, self->otherNode, 8);
+                func_00110060(object->node, &hitMtx);
+                func_001105E0(self->otherNode, &hitMtx, 0);
+                func_00110000(self->otherNode);
+                SwingNode *node = object->node;
+                object->node = self->otherNode;
+                self->otherNode = node;
+                func_00110330(object->node, 1);
+                func_00110330(self->otherNode, 0);
             }
             break;
         case 4:
-            if (s[0x24] == (int)0xbf800000) {
-                s[2] = 0;
+            if (*(int *)&self->riseDelay == 0xbf800000) {
+                self->sinkState = 0;
                 break;
             }
-            if (((float *)s)[0x1f] < ((float *)s)[0x24])
+            if (!(self->sinkTime >= self->riseDelay))
                 break;
-            s[2] = 5;
-            if (s[0x27] != 0) {
-                int tmp;
-                func_00110060(*(int *)(obj + 0x2c), mtxA);
-                func_001105E0(s[0x27], mtxA, 0);
-                func_00110000(s[0x27]);
-                tmp = *(int *)(obj + 0x2c);
-                *(int *)(obj + 0x2c) = s[0x27];
-                s[0x27] = tmp;
-                func_00110330(*(int *)(obj + 0x2c), 1);
-                func_00110330(s[0x27], 0);
+            self->sinkState = 5;
+            if (self->otherNode) {
+                func_00110060(object->node, &hitMtx);
+                func_001105E0(self->otherNode, &hitMtx, 0);
+                func_00110000(self->otherNode);
+                SwingNode *node = object->node;
+                object->node = self->otherNode;
+                self->otherNode = node;
+                func_00110330(object->node, 1);
+                func_00110330(self->otherNode, 0);
             }
         case 5:
-            ((float *)s)[0x20] = D_001E461C * ((float *)s)[0x25] + ((float *)s)[0x20];
-            dir[1] = D_001E461C * ((float *)s)[0x25] + dir[1];
-            if (s[0x29] != 0 && func_00103130(s[0x29]) &&
-                -(((float *)s)[0x20] / ((float *)s)[0x25]) < D_001D27B0)
-                sound_play(s[0x29], 0);
-            if (((float *)s)[0x20] < D_001D27B8)
+            self->sink += D_001E461C * self->riseSpeed;
+            dir.y += D_001E461C * self->riseSpeed;
+            if (self->riseSound && func_00103130(self->riseSound) && -(self->sink / self->riseSpeed) < 1.0f)
+                sound_play(self->riseSound, 0);
+            if (!(self->sink >= 0.0f))
                 break;
-            s[2] = 6;
-            dir[1] = dir[1] - ((float *)s)[0x20];
-            s[0x20] = 0;
+            self->sinkState = 6;
+            dir.y -= self->sink;
+            self->sink = 0;
             break;
         case 6:
-            if (D_003080FC != obj)
-                s[2] = 1;
+            if (HIT != object)
+                self->sinkState = 1;
             break;
         }
-        if (s[2] != old)
-            *(char *)(s + 0x21) = 1;
+        if (self->sinkState != state)
+            self->sinkChanged = 1;
     }
-    if (s[4] == 1) {
-        ((float *)s)[0x2f] = D_001E461C + ((float *)s)[0x2f];
-        t = ((float *)s)[0x2f] / ((float *)s)[0x2d];
-        ((float *)s)[0x30] = func_00131250((float)pow(D_001D3A30, (double)t) * D_001D2868) * ((float *)s)[0x2e];
+    if (self->bobbing == 1) {
+        self->bobTime += D_001E461C;
+        float phase = self->bobTime / self->bobPeriod;
+        self->bob = func_00131250((float)fmod(phase, 1.0) * 6.2831855f) * self->bobSize;
     }
-    switch (s[5]) {
-    case 1:
-        if (anim_is_playing(s[0x34] * 0x40 + s[0x32] + 0x34) == 0) {
-            if (*(char *)(s + 0x37)) {
-                func_00029CB0(obj);
-            } else {
-                s[5] = 2;
-                ((float *)s)[0x33] = D_00307DB4 + D_001D27B0;
-            }
-        } else if (*(char *)(s + 0x37)) {
-            t = (D_001D32C8 - func_000A2310(s[0x34] * 0x40 + s[0x32] + 0x34)) * D_001D32C4;
-            if (t < D_001D27B0)
-                func_00088A50(*(int *)(s[0x34] * 0x40 + s[0x32] + 0x30), t, 1);
-        }
-        break;
-    case 2:
-        if (((float *)s)[0x33] < D_00307DB4) {
-            func_00029CB0(obj);
-        } else {
-            t = (((float *)s)[0x33] - D_00307DB4) * D_001D2A2C;
-            if (t < D_001D27B0)
-                func_00088A50(*(int *)(s[0x34] * 0x40 + s[0x32] + 0x30), t, 1);
-        }
-        break;
+    switch (self->dying) {
     case 3:
-        func_0009D3E0(obj);
+        func_0009D3E0(object);
         return;
+    case 2:
+        if (self->dieTime < D_00307DB4) {
+            func_00029CB0(object);
+        } else {
+            float alpha = (self->dieTime - D_00307DB4) * 4.0f;
+            if (alpha < 1.0f)
+                func_00088A50(self->anims[self->anim].node, alpha, 1);
+        }
+        break;
+    case 1:
+        if (!anim_is_playing(self->anims[self->anim].anim)) {
+            if (self->fade) {
+                func_00029CB0(object);
+            } else {
+                self->dying = 2;
+                self->dieTime = D_00307DB4 + 1.0f;
+            }
+        } else if (self->fade) {
+            float alpha = (24.0f - func_000A2310(self->anims[self->anim].anim)) * 0.16666667f;
+            if (alpha < 1.0f)
+                func_00088A50(self->anims[self->anim].node, alpha, 1);
+        }
+        break;
     }
-    if (*(char *)(obj + 0x174) && s[0x31] != 0 && s[5] == 0) {
-        if (*(int *)(obj + 0x168) == 0x3f800000) {
-            float *r = object_get_property(obj, &D_001D2E68, 0);
-            if (r != 0 && *r > *(float *)(obj + 0x168))
+    if (object->contact.active && self->breaks && !self->dying) {
+        if (object->contact.damage == 0x3f800000) {
+            float *limit = object_get_property(object, &D_001D2E68, 0);
+            if (limit && *limit > *(float *)&object->contact.damage)
                 return;
         }
         func_000ECB20(0, 60.0f, 0.2f);
-        s[5] = 1;
-        s[0] = 0;
-        if (s[1] == 1) {
-            s[1] = 0;
-            s[2] = 0;
-            s[4] = 0;
-        }
-        *(char *)(obj + 0x14) = 0;
-        func_00029D50(obj);
+        swing_die(object, self);
     }
-    func_0012F120(mtxB);
-    mtxB[12] = ((float *)s)[8];
-    mtxB[13] = ((float *)s)[9];
-    mtxB[14] = ((float *)s)[10];
-    mtxB[13] = mtxB[13] + ((float *)s)[0x20];
-    mtxB[13] = mtxB[13] + ((float *)s)[0x30];
-    if (*(unsigned char *)(s + 7) & 0x40)
-        mtxB[13] = mtxB[13] + ((float *)s)[0x1c];
-    func_0012F0F0(mtxC);
-    if (D_00313B54 != 5 || !(*(unsigned char *)(s + 7) & 0x40))
-        func_0012FCF0(mtxC, -((float *)s)[0xb]);
-    func_0012F0F0(mtxD);
-    func_0012FE20(mtxD, s[0xe], 0, s[0xf]);
-    func_0012F160(mtxB, mtxD, mtxC);
-    func_0012F120(mtxE);
-    if (((float *)s)[0x19] != D_001D27B8) {
-        func_00130590(mtxB);
-        v1[0] = dir[0];
-        v1[1] = dir[1];
-        v1[2] = dir[2];
-        func_0012EA60(v1);
-        func_0012EE00(v3, v1, mtxB + 4);
-        func_0012EA60(v3);
-        func_0012EE00(v2, v3, v1);
+    func_0012F120(&base);
+    base.pos.x = self->pos.x;
+    base.pos.y = self->pos.y;
+    base.pos.z = self->pos.z;
+    base.pos.y += self->sink;
+    base.pos.y += self->bob;
+    if (self->flags & 0x40)
+        base.pos.y += self->hop;
+    func_0012F0F0(&yaw);
+    if (D_00313B54 != 5 || !(self->flags & 0x40))
+        func_0012FCF0(&yaw, -self->yaw);
+    func_0012F0F0(&tilt);
+    func_0012FE20(&tilt, self->angleX, 0.0f, self->angleZ);
+    func_0012F160(&base, &tilt, &yaw);
+    func_0012F120(&rollMtx);
+    if (0.0f != self->roll) {
+        func_00130590(&base);
+        move.x = dir.x;
+        move.y = dir.y;
+        move.z = dir.z;
+        func_0012EA60(&move);
+        func_0012EE00(&side, &move, (SwingVec *)&base);
+        func_0012EA60(&side);
+        func_0012EE00(&turn, &side, &move);
         if (D_00313B54 != 5) {
-            func_0012F120(mtxF);
-            func_0012FCF0(mtxF, s[0xb]);
-            vec3_rotate(v2, mtxF);
+            func_0012F120(&mtx);
+            func_0012FCF0(&mtx, self->yaw);
+            vec3_rotate(&turn, &mtx);
         }
-        v3[2] = ((float *)s)[0x19];
-        func_00068DA0(mtxE, v2, obj + 0x40);
+        turn.w = self->roll;
+        func_00068DA0(&rollMtx, &turn, &object->pos);
     }
-    func_0012F250(mtxG, mtxE, mtxB);
-    func_00130590(mtxG);
-    if (s[1] != 1 && (*(char *)(s + 7) < 0)) {
-        switch (s[6]) {
-        case 0:
-            ((float *)s)[0x38] = D_001E461C + ((float *)s)[0x38];
-            if (((float *)s)[0x38] >= ((float *)s)[0x39])
-                s[0x38] = s[0x39];
-            if (*(char *)(s + 0x3d)) {
-                D_002ED3FC = D_002ED3FC + D_001E461C;
-                func_0012FE20(mtxG, func_00131230(func_00131220(((float *)s)[0x3c] * *(float *)(obj + 0x34)) * D_002ED3FC) * ((float *)s)[0x38] + ((float *)s)[0x3a], 0.0f, 0.0f);
-            } else {
-                D_002ED3F8 = D_002ED3F8 + D_001E461C;
-                func_0012FE20(mtxG, 0.0f, 0.0f, func_00131230(func_00131220(((float *)s)[0x3c] * *(float *)(obj + 0x34)) * D_002ED3F8) * ((float *)s)[0x38] + ((float *)s)[0x3b]);
-            }
-            break;
+    func_0012F250(&world, &rollMtx, &base);
+    func_00130590(&world);
+    if (self->turning != 1 && (self->flags & 0x80)) {
+        switch (self->wobbleState) {
         case 1:
-            ((float *)s)[0x38] = ((float *)s)[0x38] - D_001E461C * D_001E461C;
-            if (((float *)s)[0x38] <= D_001D27B8)
-                s[0x38] = 0;
-            if (*(char *)(s + 0x3d)) {
-                D_002ED404 = D_002ED404 + D_001E461C;
-                func_0012FE20(mtxG, func_00131230(func_00131220(((float *)s)[0x3c] * *(float *)(obj + 0x34)) * D_002ED404) * ((float *)s)[0x38] + ((float *)s)[0x3a], 0.0f, 0.0f);
+            self->wobble -= D_001E461C * D_001E461C;
+            if (self->wobble <= 0.0f)
+                self->wobble = 0.0f;
+            if (self->wobbleSide) {
+                D_002ED404 += D_001E461C;
+                float angle = func_00131230(func_00131220(self->wobbleRate * object->size.y) * D_002ED404) * self->wobble;
+                func_0012FE20(&world, angle + self->wobbleX, 0.0f, 0.0f);
             } else {
-                D_002ED400 = D_002ED400 + D_001E461C;
-                func_0012FE20(mtxG, 0.0f, -((float *)s)[0xb], func_00131230(func_00131220(((float *)s)[0x3c] * *(float *)(obj + 0x34)) * D_002ED400) * ((float *)s)[0x38] + ((float *)s)[0x3b]);
+                D_002ED400 += D_001E461C;
+                float angle = func_00131230(func_00131220(self->wobbleRate * object->size.y) * D_002ED400) * self->wobble;
+                func_0012FE20(&world, 0.0f, -self->yaw, angle + self->wobbleZ);
+            }
+            break;
+        case 0:
+            self->wobble += D_001E461C;
+            if (self->wobble >= self->wobbleMax)
+                self->wobble = self->wobbleMax;
+            if (self->wobbleSide) {
+                D_002ED3FC += D_001E461C;
+                float angle = func_00131230(func_00131220(self->wobbleRate * object->size.y) * D_002ED3FC) * self->wobble;
+                func_0012FE20(&world, angle + self->wobbleX, 0.0f, 0.0f);
+            } else {
+                D_002ED3F8 += D_001E461C;
+                float angle = func_00131230(func_00131220(self->wobbleRate * object->size.y) * D_002ED3F8) * self->wobble;
+                func_0012FE20(&world, 0.0f, 0.0f, angle + self->wobbleZ);
             }
             break;
         }
     }
-    if (s[5] == 0 && (*(unsigned char *)(obj + 0x11) & 2)) {
-        if (s[0x12] != 0) {
-            char r;
-            flag = func_00011D20(g_player);
-            if (*(int *)(obj + 0xe4) == 2)
-                r = func_00012360(obj, obj + 0xe8, *(int *)(obj + 0xf4), mtxG, (unsigned int)*(float *)s[0x12]);
-            else
-                r = func_00012120(obj, obj + 0x40, obj + 0x30, mtxG, (unsigned int)*(float *)s[0x12]);
-            if (r && s[0] == 1) {
-                if (s[0x31] == 2) {
+    if (!self->dying && (object->flags & 2)) {
+        if (self->damage) {
+            bool alive = func_00011D20(PLAYER);
+            bool hit;
+            if (object->shape == 2) {
+                int damage = (int)*self->damage;
+                hit = func_00012360(object, &object->center, object->centerRadius, &world, damage);
+            } else {
+                int damage = (int)*self->damage;
+                hit = func_00012120(object, &object->pos, &object->size, &world, damage);
+            }
+            if (hit && self->moving == 1) {
+                if (self->breaks == 2) {
                     func_000ECB20(0, 60.0f, 0.2f);
-                    s[5] = 1;
-                    s[0] = 0;
-                    if (s[1] == 1) {
-                        s[1] = 0;
-                        s[2] = 0;
-                        s[4] = 0;
-                    }
-                    *(char *)(obj + 0x14) = 0;
-                    func_00029D50(obj);
-                } else if (flag) {
-                    int *q = *(int **)(g_player + 0x110);
-                    if (*q != 0x56) {
-                        int hm;
-                        func_001100A0(*(int *)(g_player + 0x2c), &hm);
-                        v4[0] = *(float *)(g_player + 0xe8);
-                        v4[1] = *(float *)(g_player + 0xec);
-                        v4[2] = *(float *)(g_player + 0xf0);
-                        func_0012F7A0(v4, hm);
-                        v3[0] = *(float *)(obj + 0xe8);
-                        v3[1] = *(float *)(obj + 0xec);
-                        v3[2] = *(float *)(obj + 0xf0);
-                        func_0012F7A0(v3, mtxG);
-                        v1[0] = v4[0] - v3[0];
-                        v1[1] = 0.0f;
-                        v1[2] = v4[2] - v3[2];
-                        func_0012EA60(v1);
-                        vec3_scale(q + 0x53, v1, 500.0f);
-                        if (*q == 5) {
-                            if (q[0xc4] < 5)
-                                *((char *)q + 0x347) = 1;
+                    swing_die(object, self);
+                } else if (alive) {
+                    SwingPlayer *player = (SwingPlayer *)PLAYER->data;
+                    if (player->state != 0x56) {
+                        SwingMtx *mover;
+                        func_001100A0(PLAYER->node, &mover);
+                        axis.x = PLAYER->center.x;
+                        axis.y = PLAYER->center.y;
+                        axis.z = PLAYER->center.z;
+                        func_0012F7A0(&axis, mover);
+                        side.x = object->center.x;
+                        side.y = object->center.y;
+                        side.z = object->center.z;
+                        func_0012F7A0(&side, &world);
+                        move.x = axis.x - side.x;
+                        move.y = 0.0f;
+                        move.z = axis.z - side.z;
+                        func_0012EA60(&move);
+                        vec3_scale(&player->throwVel, &move, 500.0f);
+                        if (player->state != 5) {
+                            func_0003F820(PLAYER, player);
+                            player->state = 4;
+                            player->arg = 1.0f;
+                            player->thrown = 1;
+                        } else if (player->jump < 5) {
+                            player->moved = 1;
                         } else {
-                            func_0003F820(g_player, q);
-                            *q = 4;
-                            q[0x104] = 0x3f800000;
+                            player->thrown = 1;
                         }
-                        *((char *)q + 0x1a5) = 1;
-                        q[0x26] = 0;
-                        q[0x27] = 0;
-                        q[0x28] = 0;
+                        player->vel.x = 0;
+                        player->vel.y = 0;
+                        player->vel.z = 0;
                     }
                 }
             }
         }
-        if (s[0x31] == 2 && s[0] == 1) {
-            v4[0] = *(float *)(obj + 0x40);
-            v4[1] = *(float *)(obj + 0x44);
-            v4[2] = *(float *)(obj + 0x48);
-            func_00011CB0(mtxF, mtxG);
-            func_0012F7A0(v4, mtxF);
-            pos[0] = v4[0];
-            pos[1] = v4[1];
-            pos[2] = v4[2];
-            n = func_00069540(v4, s[0x36], hits, func_000F8F40(*(int *)(obj + 0x2c)));
-            if (n != 0) {
-                e = hits + 1;
-                for (i = 0; i != n; i++, e += 3) {
-                    char r;
-                    if (*e == 0)
-                        continue;
-                    func_00110060(*e, mtxA);
-                    if (*(int *)(obj + 0xe4) == 2)
-                        r = func_0011AF80(*e, mtxF, *(int *)(obj + 0x50), mtxA);
+        if (self->breaks == 2 && self->moving == 1) {
+            axis.x = object->pos.x;
+            axis.y = object->pos.y;
+            axis.z = object->pos.z;
+            func_00011CB0(&mtx, &world);
+            func_0012F7A0(&axis, &mtx);
+            mtx.pos.x = axis.x;
+            mtx.pos.y = axis.y;
+            mtx.pos.z = axis.z;
+            hits.count = func_00069540(&axis, self->hitMask, &hits, func_000F8F40(object->node));
+            for (int i = 0; i != hits.count; i++) {
+                if (hits.hits[i].node) {
+                    bool touch;
+                    func_00110060(hits.hits[i].node, &hitMtx);
+                    if (object->shape == 2)
+                        touch = func_0011AF80(hits.hits[i].node, &mtx, object->radius, &hitMtx);
                     else
-                        r = func_0011AFD0(*e, mtxF, obj + 0x30, mtxA);
-                    if (r) {
-                        s[5] = 1;
-                        s[0] = 0;
-                        if (s[1] == 1) {
-                            s[1] = 0;
-                            s[2] = 0;
-                            s[4] = 0;
-                        }
-                        *(char *)(obj + 0x14) = 0;
-                        func_00029D50(obj);
+                        touch = func_0011AFD0(hits.hits[i].node, &mtx, &object->size, &hitMtx);
+                    if (touch) {
+                        swing_die(object, self);
                         break;
                     }
                 }
             }
         }
     }
-    func_001105E0(*(int *)(obj + 0x2c), mtxG, 1);
-    if (D_003080FC != obj)
-        return;
-    func_00110060(*(int *)(g_player + 0x2c), mtxF);
-    if (s[0x12] == 0) {
-        if (s[1] == 1) {
-            v2[0] = *(float *)(g_player + 0xe8);
-            v2[1] = *(float *)(g_player + 0xec);
-            v2[2] = *(float *)(g_player + 0xf0);
-            func_0012F7A0(v2, mtxF);
-            v1[0] = v2[0] - ((float *)s)[8];
-            v1[2] = v2[2] - ((float *)s)[10];
-            v1[1] = 0.0f;
-            v3[0] = 0.0f;
-            v3[1] = 1.0f;
-            v3[2] = 0.0f;
-            func_00130DD0(v4, v1, v3, k);
-            func_0012E650(v4, v1);
-            vec3_add_to(mtxF + 12, v4);
+    func_001105E0(object->node, &world, 1);
+    if (HIT == object) {
+        func_00110060(PLAYER->node, &mtx);
+        if (!self->damage) {
+            if (self->turning == 1) {
+                turn.x = PLAYER->center.x;
+                turn.y = PLAYER->center.y;
+                turn.z = PLAYER->center.z;
+                func_0012F7A0(&turn, &mtx);
+                move.x = turn.x - self->pos.x;
+                move.z = turn.z - self->pos.z;
+                move.y = 0.0f;
+                side.x = 0.0f;
+                side.y = 1.0f;
+                side.z = 0.0f;
+                func_00130DD0(&axis, &move, &side, spin);
+                func_0012E650(&axis, &move);
+                vec3_add_to(&mtx.pos, &axis);
+            }
+            vec3_add_to(&mtx.pos, &dir);
+            if (self->turning == 1) {
+                axis.w = spin;
+                axis.x = 0.0f;
+                axis.y = 1.0f;
+                axis.z = 0.0f;
+                turn.x = PLAYER->center.x;
+                turn.y = PLAYER->center.y;
+                turn.z = PLAYER->center.z;
+                func_0012F7A0(&turn, &mtx);
+                func_00068DA0(&mtx, &axis, &turn);
+            }
+            func_001105E0(PLAYER->node, &mtx, 1);
+        } else if (!func_00011D20(PLAYER)) {
+            memset(&PLAYER->contact, 0, sizeof(SwingContact));
+            PLAYER->contact.active = 1;
+            PLAYER->contact.from = object;
+            PLAYER->contact.kind = 1;
+            PLAYER->contact.pos = mtx.pos;
+            PLAYER->contact.damage = *(int *)self->damage;
+            func_00107C40(D_003251B8, PLAYER, object);
+            func_00107C40(D_00325200, PLAYER, object);
+            func_00107C40(D_00325150, PLAYER, object);
         }
-        vec3_add_to(mtxF + 12, dir);
-        if (s[1] == 1) {
-            v4[0] = 0.0f;
-            v4[1] = 1.0f;
-            v4[2] = 0.0f;
-            v2[0] = *(float *)(g_player + 0xe8);
-            v2[1] = *(float *)(g_player + 0xec);
-            v2[2] = *(float *)(g_player + 0xf0);
-            func_0012F7A0(v2, mtxF);
-            func_00068DA0(mtxF, v4, v2);
-        }
-        func_001105E0(*(int *)(g_player + 0x2c), mtxF, 1);
-        return;
     }
-    if (func_00011D20(g_player))
-        return;
-    {
-        int *d = (int *)(g_player + 0x150);
-        for (i = 0; i < 11; i++)
-            d[i] = 0;
-    }
-    *(char *)(g_player + 0x174) = 1;
-    *(int *)(g_player + 0x160) = obj;
-    *(int *)(g_player + 0x178) = 1;
-    ((float *)(g_player + 0x150))[0] = mtxF[12];
-    ((float *)(g_player + 0x150))[1] = mtxF[13];
-    ((float *)(g_player + 0x150))[2] = mtxF[14];
-    *(int *)(g_player + 0x168) = *(int *)s[0x12];
-    func_00107C40(D_003251B8, g_player, obj);
-    func_00107C40(D_00325200, g_player, obj);
-    func_00107C40(D_00325150, g_player, obj);
+#undef PLAYER
+#undef HIT
 }
