@@ -155,29 +155,39 @@ extern float D_001D314C;
 float func_0012E8C0(char *a, char *b);
 float func_00131210(float x);
 int func_00129CA0(unsigned int n, int p, unsigned char f);
+static __forceinline void UploadChunks(int *p)
+{
+    unsigned int k;
+    for (k = 0; k < (unsigned int)p[2]; k++) {
+        unsigned int n = (k + 1) * 0x100;
+        if (n > (unsigned int)p[1]) n = p[1];
+        *(int *)(p[5] + (*p + k * 0x40) * 4) =
+            func_00129CA0(n - k * 0x100, p[4] + k * 0x4000, *(unsigned char *)(p + 3));
+    }
+}
 void func_00113B20(int *p)
 {
-    unsigned int i;
-    unsigned int k;
-    if (*(char *)((int)p + 0xd) == 0) {
-        if (*(char *)(p + 3) == 0) {
-            for (i = 0; i < (unsigned int)p[1]; i++) {
-                if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40, (char *)p[4] + i * 0x40 + 0x10)) > D_001D314C) break;
-                if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x10, (char *)p[4] + i * 0x40 + 0x20)) > D_001D314C) break;
-                if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x20, (char *)p[4] + i * 0x40)) > D_001D314C) break;
-            }
-            if (i >= (unsigned int)p[1]) *(char *)(p + 3) = 1;
-        }
-        for (k = 0; k < (unsigned int)p[2]; k++) {
-            unsigned int n = (k + 1) * 0x100;
-            if (n > (unsigned int)p[1]) n = p[1];
-            *(int *)(p[5] + (*p + k * 0x40) * 4) =
-                func_00129CA0(n - k * 0x100, p[4] + k * 0x4000, *(unsigned char *)(p + 3));
-        }
-        *p = *p + 1;
-    } else {
+    if (*(char *)((int)p + 0xd) != 0) {
         (*p)++;
+        return;
     }
+    if (*(char *)(p + 3) == 0) {
+        unsigned int i;
+        for (i = 0; i < (unsigned int)p[1]; i++) {
+            if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40, (char *)p[4] + i * 0x40 + 0x10)) > D_001D314C) break;
+            if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x10, (char *)p[4] + i * 0x40 + 0x20)) > D_001D314C) break;
+            if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x20, (char *)p[4] + i * 0x40)) > D_001D314C) break;
+        }
+        if (i >= (unsigned int)p[1]) *(char *)(p + 3) = 1;
+    }
+    for (unsigned int k = 0; k < (unsigned int)p[2]; k++) {
+        unsigned int n = (k + 1) * 0x100;
+        if (n > (unsigned int)p[1]) n = p[1];
+        unsigned int count = n - k * 0x100;
+        int result = func_00129CA0(count, p[4] + k * 0x4000, *(unsigned char *)(p + 3));
+        ((int *)p[5])[*p + k * 0x40] = result;
+    }
+    (*p)++;
 }
 
 int func_0013E9DB(int);
