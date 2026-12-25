@@ -46,9 +46,9 @@
         POS.y += VEL.y;
         lim = HOME_Y + lim;
         if (s->pos[1] < lim) {
+            v3[2] = HOME_Z;
             v3[0] = HOME_X;
             v3[1] = lim + 1.0f;
-            v3[2] = HOME_Z;
             POS.set(*(V3 *)v3);
             s->vel[1] *= -0.35f;
             if (!s->b4)
