@@ -1,4 +1,4 @@
-/* _func_001127A0: the closest attempt so far, 86.4% match, by deep-permuter; it belongs in src/auto/text_001127A0.cpp */
+/* _func_001127A0: the closest attempt so far, 86.9% match, by deep-permuter; it belongs in src/auto/text_001127A0.cpp */
 
 bool func_001127A0(float *inverse, float *extents, float *pose)
 {
@@ -73,7 +73,6 @@ bool func_001127A0(float *inverse, float *extents, float *pose)
     while (--remaining);
     float sweptMin;
     float sweptMax = sweptMin = func_0012E8C0(swept[0], axis);
-    vertex = swept + 1;
     remaining = 7;
     do
     {
@@ -90,6 +89,7 @@ bool func_001127A0(float *inverse, float *extents, float *pose)
       ++vertex;
     }
     while (--remaining);
+    vertex = swept + 1;
     *((int *) (&D_00326138)) = ((int *) axis)[0];
     *((int *) (&D_0032613C)) = *((int *) D_001E7CB4[i]);
     *((int *) (&D_00326140)) = *((int *) D_001E7CB8[i]);
@@ -153,7 +153,7 @@ bool func_001127A0(float *inverse, float *extents, float *pose)
       do
       {
         double distance = func_0012E8C0(*vertex, &D_00326138);
-        if (distance > fixedMax)
+        if (fixedMax < distance)
         {
           fixedMax = (float) distance;
         }

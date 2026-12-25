@@ -1,4 +1,4 @@
-/* _func_001039C0: the closest attempt so far, 85.4% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_001034C0.cpp */
+/* _func_001039C0: the closest attempt so far, 86.4% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_001034C0.cpp */
 
 void func_001039C0(void)
 {

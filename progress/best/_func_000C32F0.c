@@ -1,4 +1,4 @@
-/* _func_000C32F0: the closest attempt so far, 77.9% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_000C2DA0.cpp */
+/* _func_000C32F0: the closest attempt so far, 77.9% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_000C32F0.cpp */
 
 void func_000C32F0(void) {
  extern char D_00316178; extern float D_001D9C1C,D_001D9C18,D_001D29E0,D_001D2C00,D_001D314C,D_001D27EC,D_001D313C;

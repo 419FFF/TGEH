@@ -1,3 +1,0 @@
-/* _func_000E6540: the closest attempt so far, 90.0% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_000E61A0.cpp */
-
-void func_000E6540(undefined4 a,int p){extern int D_001E5840;int func_0012F120(void*);int func_0012F2E0(void*,int);int func_001105E0(int,void*,int);int func_00110000(int);int func_00110330(int,int);int i=0;__declspec(align(16)) float tmp[16];int*item;int*out;if(D_001E5840){item=(int*)(p+0x44);out=(int*)(p+0x2c4);do{func_0012F120(tmp);tmp[12]=0;tmp[13]=0;tmp[14]=(float)i**(float*)(*(int*)(p+0x44)+0x38)*2.0f;*((char*)item+8)=1;*out=(int)item;func_0012F2E0(tmp,p);func_001105E0(*(int*)(*item+0x2c),tmp,0);func_00110000(*(int*)(*item+0x2c));func_00110330(*(int*)(*item+0x2c),1);i++;out++;item+=4;}while(i!=D_001E5840);}}

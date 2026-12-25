@@ -1,11 +1,11 @@
-/* _func_00117C70: the closest attempt so far, 72.2% match, by deep-permuter; it belongs in src/auto/text_00117460.cpp */
+/* _func_00117C70: the closest attempt so far, 73.7% match, by deep-permuter; it belongs in src/auto/text_00117460.cpp */
 
 unsigned int func_00117C70(unsigned int *param_1)
 {
   int func_00117100(...);
   int func_00116A90(...);
-  int func_00117130(...);
   int func_00117A10(...);
+  int func_00117130(...);
   int func_00116FB0(...);
   unsigned int func_001298E0(...);
   unsigned int *puVar1;
@@ -22,6 +22,7 @@ unsigned int func_00117C70(unsigned int *param_1)
   int *pfVar13;
   int *pfVar14;
   int iVar15;
+  int new_var;
   short sVar16;
   int iVar17;
   unsigned int uVar18;
@@ -178,11 +179,7 @@ unsigned int func_00117C70(unsigned int *param_1)
         func_00117A10(local_24, pfVar5, iVar17, local_c, local_14);
         func_00116FB0(local_c);
       }
-      if (uVar4 == 0)
-      {
-        uVar9 = 0;
-      }
-      else
+      if (!(uVar4 == 0))
       {
         func_00117100();
         psVar7 = (short *) func_00116A90(uVar4 * 2, 1, 1);
@@ -289,10 +286,11 @@ unsigned int func_00117C70(unsigned int *param_1)
           }
           while (iVar15 != 0);
         }
-        if (local_24 != 0)
+        new_var = 0;
+        if (local_24 != new_var)
         {
           puVar8 = (unsigned short *) (iVar17 + 4);
-          iVar15 = local_24;
+          ;
           do
           {
             puVar8[-2] = psVar7[puVar8[-2]];
@@ -301,11 +299,15 @@ unsigned int func_00117C70(unsigned int *param_1)
             puVar8 = puVar8 + 4;
             iVar15 = iVar15 + (-1);
           }
-          while (iVar15 != 0);
+          while (local_24 != new_var);
         }
         func_00116FB0(psVar7);
         puVar3[0xd] = 1;
         uVar9 = func_001298E0(pfVar5, iVar17, iVar12, local_24, (-((unsigned int) bVar19)) & local_14);
+      }
+      else
+      {
+        uVar9 = new_var;
       }
       if (bVar19)
       {
@@ -316,5 +318,5 @@ unsigned int func_00117C70(unsigned int *param_1)
       return uVar9;
     }
   }
-  return 0;
+  return new_var;
 }

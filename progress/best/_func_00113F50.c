@@ -2,6 +2,7 @@
 
 void _func_00113F50(unsigned int *p1, int *p2, unsigned int p3, int **p4, int *p5, float p6, char *p7, char *p8, float *p9)
 {
+    int func_0012E590(...);
   void func_0012FA20(float *, float *, float, float *, float);
   __declspec(align(16)) float res[16];
   __declspec(align(16)) float mats[64][16];

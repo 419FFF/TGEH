@@ -1,8 +1,9 @@
-/* _func_00147653@24: the closest attempt so far, 91.6% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_001473F4.cpp */
+/* _func_00147653@24: the closest attempt so far, 94.6% match, by claude-sonnet-5-6-medium-3; it belongs in src/auto/text_001473F4.cpp */
 
 unsigned int __stdcall func_00147653(char *name, int arg2, int mode, unsigned int flags, char *outbuf, unsigned int outlen)
 {
   extern char D_001E282C[], D_001DEEFC[], D_001E280C[], D_001E2804[], D_001E27B4[], D_001E274C[];
+  extern void __cdecl D_0000FEFF(void);
   int __stdcall func_0014731A(int, char *, int);
   int __stdcall func_00147D18(void *, void *);
   int __stdcall func_00147D84(void *);
@@ -20,7 +21,6 @@ unsigned int __stdcall func_00147653(char *name, int arg2, int mode, unsigned in
   char c;
   unsigned int len;
   int status, n;
-  int r;
 
   s = name;
   do { c = *s; s[buf - name] = c; s++; } while (c);
@@ -31,24 +31,25 @@ unsigned int __stdcall func_00147653(char *name, int arg2, int mode, unsigned in
     d = buf + len;
     s = D_001E274C;
     do { c = *s; s[d - D_001E274C] = c; s++; } while (c);
-    r = func_00147577((int)buf, arg2);
+    int r = func_00147577((int)buf, arg2);
     *d = 0;
     if (r != 0) return r;
   } else {
     if (func_00147D18(buf, 0) == 0) {
-      flags = func_0010AA7B();
-      r = 0x491;
-      if (flags == 0xb7) {
+      int err = func_0010AA7B();
+      int exists = 0x491;
+      if (err == 0xb7) {
         d = buf + len;
         s = D_001E274C;
         do { c = *s; s[d - D_001E274C] = c; s++; } while (c);
-        r = func_00147577((int)buf, arg2);
+        exists = func_00147577((int)buf, arg2);
         *d = 0;
-        if (r != 0) return 0x52;
-        func_001475F7((int)buf);
+        if (exists == 0)
+          func_001475F7((int)buf);
+        else
+          return 0x52;
       }
-      if (mode == 1) return flags;
-      if (r != 0) return flags;
+      if (mode == 1 || exists != 0) return err;
     } else {
       d = buf + len;
       s = D_001E274C;
@@ -66,7 +67,7 @@ unsigned int __stdcall func_00147653(char *name, int arg2, int mode, unsigned in
         func_00147D84(buf);
         return flags;
       }
-      func_0013F32C(wbuf, 0x98, 0xFEFF, (flags & 1) ? D_001E282C : D_001DEEFC, D_001E27B4, 0x3d, arg2, D_001E2804, D_001E280C);
+      func_0013F32C(wbuf, 0x98, (flags & 1) ? D_001E282C : D_001DEEFC, D_0000FEFF, D_001E27B4, 0x3d, arg2, D_001E2804, D_001E280C);
       n = func_0013F47C(wbuf) * 2;
       if (n != 0) {
         do {

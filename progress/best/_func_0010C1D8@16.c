@@ -1,4 +1,4 @@
-/* _func_0010C1D8@16: the closest attempt so far, 92.6% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_0010BA25.cpp */
+/* _func_0010C1D8@16: the closest attempt so far, 96.2% match, by claude-sonnet-5-6-medium-4; it belongs in src/auto/text_0010BA25.cpp */
 
 int __stdcall func_0010C1D8(int h, int b, int check, int *buf) {
     int tmp[5];
@@ -25,13 +25,18 @@ fail:
         func_0010AAA3(0xd);
         return 0;
     }
+    if (0) {
+err:
+        func_0010AAA3(r);
+        return 0;
+    }
     if (size < 0x88)
         memset((char*)buf + size, 0, 0x88 - size);
     if (check != 0) {
         if (!func_0010C0F3(h, b, buf, tmp)) return 0;
         if (memcmp(tmp, buf, 20) != 0) {
-            func_0010AAA3(5);
-            return 0;
+            r = 5;
+            goto err;
         }
     }
     return 1;

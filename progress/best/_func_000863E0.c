@@ -1,4 +1,4 @@
-/* _func_000863E0: the closest attempt so far, 57.9% match, by deep-permuter; it belongs in src/auto/text_000863E0.cpp */
+/* _func_000863E0: the closest attempt so far, 62.1% match, by deep-permuter; it belongs in src/auto/text_000863E0.cpp */
 
 void func_000863E0(int param_1)
 {
@@ -6,6 +6,7 @@ void func_000863E0(int param_1)
   extern int D_002FDDBC;
   extern undefined4 D_002FDDC4;
   int func_001383B0(...);
+  int new_var3;
   int func_0012F120(...);
   int func_001364D0(...);
   int func_001100A0(...);
@@ -51,6 +52,7 @@ void func_000863E0(int param_1)
   uint local_e0;
   int local_dc;
   int local_d4;
+  long new_var2;
   int local_b0;
   float local_ac;
   undefined4 local_a8;
@@ -77,7 +79,6 @@ void func_000863E0(int param_1)
   func_001100A0(D_00313B60, &local_b0);
   uVar14 = func_00137870(0, 0, 0, 0x3f800000);
   iVar2 = *((int *) ((*((int *) (D_002FDDBC + 0xf8))) + 0x14));
-  puVar19 = &local_a8;
   for (iVar15 = 0x15; iVar15 != 0; iVar15 = iVar15 + (-1))
   {
     *puVar19 = 0;
@@ -87,8 +88,10 @@ void func_000863E0(int param_1)
   local_a8 = 1;
   local_a4 = 0;
   local_a0 = *((undefined4 *) (D_002FDDBC + 0x114));
+  puVar19 = &local_a8;
   local_9c = 0;
   local_90 = 0;
+  new_var3 = 0xf8;
   local_8c = 0;
   local_80 = 1;
   local_7c = 0;
@@ -109,30 +112,40 @@ void func_000863E0(int param_1)
       iVar13 = new_var;
       iVar15 = local_dc + iVar15;
       local_e4 = 0;
-      if ((*((int *) (((*(*((int **) (D_002FDDBC + 0xf8)))) + 0x2c) + (iVar15 * 4)))) != 0)
+      if ((*((int *) (((*(*((int **) (D_002FDDBC + new_var3)))) + 0x2c) + (iVar15 * 4)))) != 0)
       {
         do
         {
-          uVar17 = (uint) (*((ushort *) ((*((int *) (((*(*((int **) (iVar13 + 0xf8)))) + 0x28) + (iVar15 * 4)))) + (local_e4 * 2))));
-          *((undefined4 *) ((*((int *) (iVar13 + 0x108))) + (uVar17 * 4))) = *((undefined4 *) (((*((int **) (iVar13 + 0xf8)))[5] + 4) + (uVar17 * 0xc)));
-          local_e4 = local_e4 + 1;
+          if (new_var)
+          {
+            uVar17 = (uint) (*((ushort *) ((*((int *) (((*(*((int **) (iVar13 + 0xf8)))) + 0x28) + (iVar15 * 4)))) + (local_e4 * 2))));
+            *((undefined4 *) ((*((int *) (iVar13 + 0x108))) + (uVar17 * 4))) = *((undefined4 *) (((*((int **) (iVar13 + 0xf8)))[5] + 4) + (uVar17 * 0xc)));
+            local_e4 = local_e4 + 1;
+          }
+          else
+          {
+            uVar17 = (uint) (*((ushort *) ((*((int *) (((*(*((int **) (iVar13 + new_var3)))) + 0x28) + (iVar15 * 4)))) + (local_e4 * 2))));
+            *((undefined4 *) ((*((int *) (iVar13 + 0x108))) + (uVar17 * 4))) = *((undefined4 *) (((*((int **) (iVar13 + new_var3)))[5] + 4) + (uVar17 * 0xc)));
+            local_e4 = local_e4 + 1;
+          }
         }
-        while (local_e4 < (*((uint *) (((*(*((int **) (iVar13 + 0xf8)))) + 0x2c) + (iVar15 * 4)))));
+        while (local_e4 < (*((uint *) (((*(*((int **) (iVar13 + new_var3)))) + 0x2c) + (iVar15 * 4)))));
       }
-      puVar18 = *((ushort **) (((*(*((int **) (iVar13 + 0xf8)))) + 0x20) + (iVar15 * 4)));
-      uVar17 = (*((uint *) (((*(*((int **) (iVar13 + 0xf8)))) + 0x24) + (iVar15 * 4)))) / 3;
+      puVar18 = *((ushort **) (((*(*((int **) (iVar13 + new_var3)))) + 0x20) + (iVar15 * 4)));
+      uVar17 = (*((uint *) (((*(*((int **) (iVar13 + new_var3)))) + 0x24) + (iVar15 * 4)))) / 3;
       for (; uVar17 != 0; uVar17 = uVar17 - 1)
       {
         puVar1 = puVar18 + 2;
-        uVar20 = (uint) (*puVar18);
+        new_var2 = *puVar1;
         iVar15 = *((int *) (iVar13 + 0x10c));
         uVar16 = (uint) puVar18[1];
+        uVar20 = (uint) (*puVar18);
         fVar5 = D_002FDDD0 + (*((float *) (iVar15 + (uVar20 * 8))));
         puVar18 = puVar18 + 3;
         fVar6 = D_002FDDD4 + (*((float *) ((iVar15 + 4) + (uVar20 * 8))));
         fVar7 = D_002FDDD0 + (*((float *) (iVar15 + (uVar16 * 8))));
         fVar8 = D_002FDDD4 + (*((float *) ((iVar15 + 4) + (uVar16 * 8))));
-        uVar9 = (uint) (*puVar1);
+        uVar9 = (uint) new_var2;
         fVar10 = D_002FDDD0 + (*((float *) (iVar15 + (uVar9 * 8))));
         fVar11 = D_002FDDD4 + (*((float *) ((iVar15 + 4) + (uVar9 * 8))));
         iVar15 = func_001313C0(fVar5);
@@ -153,6 +166,9 @@ void func_000863E0(int param_1)
         D_00332740 = puVar19[2];
         func_00137A60(uVar14);
         func_00137A90(fVar7 - fVar3, fVar8 - fVar4);
+        if (0)
+        {
+        }
         puVar19 = (undefined4 *) (iVar2 + (uVar9 * 0xc));
         func_00137A20();
         D_00332738 = *puVar19;
@@ -166,7 +182,7 @@ void func_000863E0(int param_1)
       local_dc = local_dc + 0xc;
       local_e0 = local_e0 + 1;
     }
-    while (local_e0 < (*((uint *) ((*((int *) (iVar13 + 0xf8))) + 8))));
+    while ((local_e0 - 1) < ((*((uint *) ((*((int *) (iVar13 + 0xf8))) + 8))) - 1));
   }
   func_00137AB0();
   local_80 = 1;
@@ -174,7 +190,7 @@ void func_000863E0(int param_1)
   func_00133F30(&local_a8);
   func_001378E0(3, 7);
   local_e0 = 0;
-  if ((*((int *) ((*((int *) (new_var + 0xf8))) + 8))) != 0)
+  if ((*((int *) ((*((int *) (new_var + new_var3))) + 8))) != 0)
   {
     local_d4 = 0;
     do
@@ -183,12 +199,12 @@ void func_000863E0(int param_1)
       iVar13 = new_var;
       iVar15 = local_d4 + iVar15;
       local_e4 = 0;
-      if ((*((int *) (((*(*((int **) (new_var + 0xf8)))) + 0x2c) + (iVar15 * 4)))) != 0)
+      if ((*((int *) (((*(*((int **) (new_var + new_var3)))) + 0x2c) + (iVar15 * 4)))) != 0)
       {
         do
         {
-          uVar17 = (uint) (*((ushort *) ((*((int *) (((*(*((int **) (iVar13 + 0xf8)))) + 0x28) + (iVar15 * 4)))) + (local_e4 * 2))));
-          *((undefined4 *) ((*((int *) (iVar13 + 0x108))) + (uVar17 * 4))) = *((undefined4 *) (((*((int **) (iVar13 + 0xf8)))[5] + 4) + (uVar17 * 0xc)));
+          uVar17 = (uint) (*((ushort *) ((*((int *) (((*(*((int **) (iVar13 + new_var3)))) + 0x28) + (iVar15 * 4)))) + (local_e4 * 2))));
+          *((undefined4 *) ((*((int *) (iVar13 + 0x108))) + (uVar17 * 4))) = *((undefined4 *) (((*((int **) (iVar13 + new_var3)))[5] + 4) + (uVar17 * 0xc)));
           local_e4 = local_e4 + 1;
         }
         while (local_e4 < (*((uint *) (((*(*((int **) (iVar13 + 0xf8)))) + 0x2c) + (iVar15 * 4)))));

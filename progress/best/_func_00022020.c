@@ -1,7 +1,10 @@
-/* _func_00022020: the closest attempt so far, 92.2% match, by deep-permuter; it belongs in src/auto/text_00022020.cpp */
+/* _func_00022020: the closest attempt so far, 93.6% match, by decompdecomp; it belongs in src/auto/text_00022020.cpp */
 
 void func_00022020(int param_1)
 {
+    int func_0012E6D0(...);
+    int func_00047960(...);
+    extern int D_00307DF8;
   int *s;
   unsigned int new_var;
   __declspec(align(16)) int mat[16];

@@ -1,125 +1,78 @@
-/* _func_0009BF40: the closest attempt so far, 87.0% match, by autopilot; it belongs in src/auto/text_0009B5C0.cpp */
+/* _func_0009BF40: the closest attempt so far, 98.5% match, by claude-sonnet-5-6-medium-3; it belongs in src/auto/text_0009B5C0.cpp */
 
-void func_0009BF40(int param_1)
+void func_0009BF40(int o)
 {
-  int func_00110170(...);
-  int func_00110060(...);
-  void func_0009BDB0(int param_1, volatile float *param_2, volatile float *param_3, undefined4 param_4);
-  int func_0012F7A0(...);
-  int func_0012E5F0(...);
-  void func_0012ECA0(int, float);
-  int func_0012E6D0(...);
-  int func_0006B5A0(...);
-  extern char D_001D3CC4;
-  float func_0012E940(...);
-  int iVar1;
-  uint uVar2;
-  int iVar3;
-  longdouble lVar4;
-  uint local_84;
-  float local_80;
-  float local_7c;
-  float local_78;
-  undefined4 local_74;
-  float local_70;
-  float local_6c;
-  float local_68;
-  float local_60;
-  float local_5c;
-  float local_58;
-  undefined1 local_50 [76];
-  
-  func_00110170(*(undefined4 *)(param_1 + 0x2c));
-  func_00110060(*(undefined4 *)(param_1 + 0x2c),local_50);
-  local_70 = 3.4028235e+38;
-  local_6c = 3.4028235e+38;
-  local_68 = 3.4028235e+38;
-  local_60 = -3.4028235e+38;
-  local_5c = -3.4028235e+38;
-  local_58 = -3.4028235e+38;
-  func_0009BDB0((int)(*(undefined4 *)(param_1 + 0x2c)), (volatile float *)(&local_70), (volatile float *)(&local_60), (undefined4)(local_50));
-  if ((*(char *)(param_1 + 0x14) == '\x02') || (*(char *)(param_1 + 0x14) == '\x04')) {
-    iVar1 = *(int *)(param_1 + 0x1c);
-    iVar3 = 0;
-    local_84 = 0;
-    if (*(int *)(iVar1 + 0x24) != 0) {
-      do {
-        if (*(int *)(iVar3 + 0x44 + *(int *)(iVar1 + 0x28)) == 3) {
-          local_74 = 0x3f800000;
-          uVar2 = 0;
-          do {
-            if ((uVar2 & 1) == 0) {
-              local_80 = *(float *)(*(int *)(iVar1 + 0x28) + 0x48 + iVar3) -
-                         *(float *)(*(int *)(iVar1 + 0x28) + iVar3 + 0x54);
+    int func_00110170(...); int func_00110060(...); int func_0012F7A0(...);
+    int vec3_add(...); int vec3_sub(...); int func_0006B5A0(...);
+    void func_0012ECA0(int, float);
+    float vec3_length(...);
+    extern char D_001D3CC4;
+    struct __declspec(align(16)) Vec4 { float x, y, z, w; };
+    struct __declspec(align(16)) Mat { float m[16]; };
+    struct Box { Mat matrix; int unk40; int type; float center[3]; float extent[3]; char unk60[0x10]; };
+    struct Model { char unk0[0x24]; unsigned int count; Box *boxes; };
+    Vec4 corner;
+    Vec4 lo;
+    Vec4 hi;
+    Mat matrix;
+    Model *model;
+    unsigned int i, k;
+
+    func_00110170(*(int *)(o + 0x2c));
+    func_00110060(*(int *)(o + 0x2c), &matrix);
+    lo.x = 3.402823466e+38f;
+    lo.y = 3.402823466e+38f;
+    lo.z = 3.402823466e+38f;
+    hi.x = -3.402823466e+38f;
+    hi.y = -3.402823466e+38f;
+    hi.z = -3.402823466e+38f;
+    func_0009BDB0(*(int *)(o + 0x2c), (float *)&lo, (float *)&hi, (undefined4)&matrix);
+    switch (*(unsigned char *)(o + 0x14)) {
+    case 2:
+    case 4:
+        model = *(Model **)(o + 0x1c);
+        for (i = 0; i < model->count; i++) {
+            if (model->boxes[i].type == 3) {
+                corner.w = 1.0f;
+                for (k = 0; k < 8; k++) {
+                    if (k & 1)
+                        corner.x = model->boxes[i].extent[0] + model->boxes[i].center[0];
+                    else
+                        corner.x = model->boxes[i].center[0] - model->boxes[i].extent[0];
+                    if (k & 2)
+                        corner.y = model->boxes[i].extent[1] + model->boxes[i].center[1];
+                    else
+                        corner.y = model->boxes[i].center[1] - model->boxes[i].extent[1];
+                    if (k & 4)
+                        corner.z = model->boxes[i].extent[2] + model->boxes[i].center[2];
+                    else
+                        corner.z = model->boxes[i].center[2] - model->boxes[i].extent[2];
+                    func_0012F7A0(&corner, &model->boxes[i]);
+                    if (hi.x < corner.x)
+                        hi.x = corner.x;
+                    if (hi.y < corner.y)
+                        hi.y = corner.y;
+                    if (hi.z < corner.z)
+                        hi.z = corner.z;
+                    if (lo.x > corner.x)
+                        lo.x = corner.x;
+                    if (lo.y > corner.y)
+                        lo.y = corner.y;
+                    if (lo.z > corner.z)
+                        lo.z = corner.z;
+                }
             }
-            else {
-              local_80 = *(float *)(iVar3 + 0x54 + *(int *)(iVar1 + 0x28)) +
-                         *(float *)(iVar3 + *(int *)(iVar1 + 0x28) + 0x48);
-            }
-            if ((uVar2 & 2) == 0) {
-              local_7c = *(float *)(iVar3 + 0x4c + *(int *)(iVar1 + 0x28)) -
-                         *(float *)(iVar3 + *(int *)(iVar1 + 0x28) + 0x58);
-            }
-            else {
-              local_7c = *(float *)(iVar3 + 0x58 + *(int *)(iVar1 + 0x28)) +
-                         *(float *)(iVar3 + *(int *)(iVar1 + 0x28) + 0x4c);
-            }
-            if ((uVar2 & 4) == 0) {
-              local_78 = *(float *)(iVar3 + 0x50 + *(int *)(iVar1 + 0x28)) -
-                         *(float *)(iVar3 + *(int *)(iVar1 + 0x28) + 0x5c);
-            }
-            else {
-              local_78 = *(float *)(*(int *)(iVar1 + 0x28) + 0x5c + iVar3) +
-                         *(float *)(*(int *)(iVar1 + 0x28) + iVar3 + 0x50);
-            }
-            func_0012F7A0(&local_80,*(int *)(iVar1 + 0x28) + iVar3);
-            if (local_60 < local_80) {
-              local_60 = local_80;
-            }
-            if (local_5c < local_7c) {
-              local_5c = local_7c;
-            }
-            if (local_58 < local_78) {
-              local_58 = local_78;
-            }
-            if (local_80 < local_70) {
-              local_70 = local_80;
-            }
-            if (local_7c < local_6c) {
-              local_6c = local_7c;
-            }
-            if (local_78 < local_68) {
-              local_68 = local_78;
-            }
-            uVar2 = uVar2 + 1;
-          } while (uVar2 < 8);
         }
-        local_84 = local_84 + 1;
-        iVar3 = iVar3 + 0x70;
-      } while (local_84 < *(uint *)(iVar1 + 0x24));
+        break;
     }
-  }
-  if (local_60 < local_70) {
-    local_70 = 0.0;
-    local_60 = 0.0;
-  }
-  if (local_5c < local_6c) {
-    local_6c = 0.0;
-    local_5c = 0.0;
-  }
-  if (local_58 < local_68) {
-    local_68 = 0.0;
-    local_58 = 0.0;
-  }
-  func_0012E5F0(param_1 + 0x40,&local_70,&local_60);
-  func_0012ECA0((int)(param_1 + 0x40), 0x3f000000);
-  iVar1 = param_1 + 0x30;
-  func_0012E6D0(iVar1,&local_60,&local_70);
-  func_0012ECA0((int)(iVar1), 0x3f000000);
-  if (*(char *)(param_1 + 0x14) != '\0') {
-    func_0006B5A0(param_1,((undefined *)&D_001D3CC4));
-  }
-  lVar4 = (longdouble)func_0012E940(iVar1);
-  *(float *)(param_1 + 0x50) = (float)lVar4;
-  return;
+    if (lo.x > hi.x) { lo.x = 0.0f; hi.x = 0.0f; }
+    if (lo.y > hi.y) { lo.y = 0.0f; hi.y = 0.0f; }
+    if (lo.z > hi.z) { lo.z = 0.0f; hi.z = 0.0f; }
+    vec3_add(o + 0x40, &lo, &hi);
+    func_0012ECA0(o + 0x40, 0.5f);
+    vec3_sub(o + 0x30, &hi, &lo);
+    func_0012ECA0(o + 0x30, 0.5f);
+    if (*(char *)(o + 0x14) != 0)
+        func_0006B5A0(o, &D_001D3CC4);
+    *(float *)(o + 0x50) = vec3_length(o + 0x30);
 }

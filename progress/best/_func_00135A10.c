@@ -1,18 +1,19 @@
-/* _func_00135A10: the closest attempt so far, 92.1% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_00135260.cpp */
+/* _func_00135A10: the closest attempt so far, 97.9% match, by claude-opus-5-6-low-2; it belongs in src/auto/text_00135260.cpp */
 
 void _func_00135A10(P_00135A10 *param_1)
 {
   extern int D_003323E8[17];
   extern int D_00332404, D_003323FC, D_003323EC, D_00332408, D_00332410, D_00332414, D_003323F0, D_0033240C, D_003323F4, D_00332418, D_003323F8;
-  extern int D_00332330, D_00332324, D_003326C8, D_003326A4, D_00332430, D_003323E0, D_0033232C, D_0033228C;
+  extern int D_00332330, D_00332324, D_003326C8, D_003326A4, D_00332430, D_003323E0;
   extern unsigned func_0014726E(void);
   extern int func_00147245(void);
   extern int __stdcall func_00157D70(int, int, int, int, int);
+  struct Flags { unsigned interlaced : 1; };
   unsigned uVar1;
   int iVar2;
 
   memset(D_003323E8, 0, 0x44);
-  D_00332404 = param_1->flag & 1;
+  D_00332404 = ((Flags *)param_1)->interlaced;
   uVar1 = func_0014726E();
   D_003323FC = 2;
   D_003323E8[0] = param_1->w;

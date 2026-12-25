@@ -1,4 +1,4 @@
-/* _func_00026D90: the closest attempt so far, 88.2% match, by deep-permuter; it belongs in src/auto/text_00026990.cpp */
+/* _func_00026D90: the closest attempt so far, 89.5% match, by deep-permuter; it belongs in src/auto/text_00026990.cpp */
 
 unsigned char func_00026D90(unsigned char *m, int a, int b)
 {

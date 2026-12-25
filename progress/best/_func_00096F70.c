@@ -1,4 +1,4 @@
-/* _func_00096F70: the closest attempt so far, 98.0% match, by permuter; it belongs in src/auto/text_00096F70.cpp */
+/* _func_00096F70: the closest attempt so far, 98.2% match, by deep-permuter; it belongs in src/auto/text_00096F70.cpp */
 
 void _func_00096F70(int param_1)
 {
@@ -25,42 +25,44 @@ void _func_00096F70(int param_1)
   int *v;
   int **q;
   int h;
+  int new_var4;
   unsigned short *dst;
   __declspec(align(16)) int buf[15];
   *((int *) (s + 0xf4)) = func_00096230(s);
   func_00096E40(param_1);
   __imp__RtlEnterCriticalSection(&D_003326AC);
-  h = func_0014E3D0((*((MeshData **) (s + 0xf4)))->vertCount << 4);
+  new_var4 = s;
+  h = func_0014E3D0((*((MeshData **) (new_var4 + 0xf4)))->vertCount << 4);
   D_001D6BFC = 0xf8;
-  *((int *) (s + D_001D6BFC)) = h;
+  *((int *) (new_var4 + D_001D6BFC)) = h;
   v = func_0014E420(h, 0);
-  new_var3 = s;
-  for (i = 0; i < (*((MeshData **) (s + 0xf4)))->vertCount; i++)
+  new_var3 = new_var4;
+  for (i = 0; i < (*((MeshData **) (new_var4 + 0xf4)))->vertCount; i++)
   {
-    v[0] = (*((MeshData **) (s + 0xf4)))->verts[i * 3];
-    v[1] = (*((MeshData **) (s + 0xf4)))->verts[(i * 3) + 1];
+    v[0] = (*((MeshData **) (new_var4 + 0xf4)))->verts[i * 3];
+    v[1] = (*((MeshData **) (new_var4 + 0xf4)))->verts[(i * 3) + 1];
     v[2] = (*((MeshData **) (new_var3 + 0xf4)))->verts[(i * 3) + 2];
     v[3] = -1;
     v += 4;
   }
 
-  for (k = 0; k < (*((MeshData **) (s + 0xf4)))->entryCount; k++)
+  for (k = 0; k < (*((MeshData **) (new_var4 + 0xf4)))->entryCount; k++)
   {
-    *((int *) (s + 0x108)) += (*((MeshData **) (s + 0xf4)))->entries[k].count;
+    *((int *) (new_var4 + 0x108)) += (*((MeshData **) (new_var4 + 0xf4)))->entries[k].count;
   }
 
-  *((int **) (s + 0xfc)) = func_0014E390((*((int *) (s + 0x108))) << 1);
-  *((int *) (s + 0x108)) = 0;
-  for (j = 0; j < (*((MeshData **) (s + 0xf4)))->entryCount; j++)
+  *((int **) (new_var4 + 0xfc)) = func_0014E390((*((int *) (new_var4 + 0x108))) << 1);
+  *((int *) (new_var4 + 0x108)) = 0;
+  for (j = 0; j < (*((MeshData **) (new_var4 + 0xf4)))->entryCount; j++)
   {
-    dst = (unsigned short *) ((*((int *) ((*((int *) (s + 0xfc))) + 4))) + ((*((int *) (s + 0x108))) * 2));
-    for (i = 0; i < (*((MeshData **) (s + 0xf4)))->entries[j].count; i++)
+    dst = (unsigned short *) ((*((int *) ((*((int *) (new_var4 + 0xfc))) + 4))) + ((*((int *) (new_var4 + 0x108))) * 2));
+    for (i = 0; i < (*((MeshData **) (new_var4 + 0xf4)))->entries[j].count; i++)
     {
-      *dst = (*((MeshData **) (s + 0xf4)))->entries[j].indices[i];
+      *dst = (*((MeshData **) (new_var4 + 0xf4)))->entries[j].indices[i];
       dst++;
     }
 
-    *((int *) (s + 0x108)) += (*((MeshData **) (s + 0xf4)))->entries[j].count;
+    *((int *) (new_var4 + 0x108)) += (*((MeshData **) (new_var4 + 0xf4)))->entries[j].count;
   }
 
   q = func_0009C7A0(param_1, &D_001D6BFC, 0);
@@ -75,10 +77,10 @@ void _func_00096F70(int param_1)
   func_00131990(&D_001D29C7);
   new_var2 = *q;
   new_var = new_var2;
-  *((int *) (s + 0x100)) = func_0011BF40((int) new_var, 0);
-  *((int *) (s + 0x104)) = func_0011BDD0(*((int *) (s + 0x100)), 0);
+  *((int *) (new_var4 + 0x100)) = func_0011BF40((int) new_var, 0);
+  *((int *) (new_var4 + 0x104)) = func_0011BDD0(*((int *) (new_var4 + 0x100)), 0);
   func_00131990(&D_001D29C7);
   __imp__RtlLeaveCriticalSection(&D_003326AC);
   func_00110060(*((int *) (param_1 + 0x2c)), buf);
-  *((int *) (s + 0x118)) = buf[14];
+  *((int *) (new_var4 + 0x118)) = buf[14];
 }

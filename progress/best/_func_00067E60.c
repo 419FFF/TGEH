@@ -1,3 +1,0 @@
-/* _func_00067E60: the closest attempt so far, 99.8% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_00067B40.cpp */
-
-void func_00067E60(int p,int i){extern unsigned char D_001E5ECA,D_002F7EF8;extern float D_00324D04,D_00324D14,D_00324D30,D_001D27B0;extern int func_00139460(...);extern long double func_00139440(...);if(!D_001E5ECA)return;int h=*(int*)(p+0x14+i*4);if(!h)return;float *f=(float*)(p+0x1c+i*4);if(D_002F7EF8){if(i==0){*(float*)(p+0x1c)=D_00324D04**(float*)(p+4)*D_00324D14*D_00324D30;}else{*f=(D_001D27B0-D_00324D30)**(float*)(p+4)*D_00324D04;}}else{*f=(long double)(D_00324D04**(float*)(p+4))*D_00324D14;}func_00139460(h,*(int*)(p+0x1c+i*4));*(float*)(p+0x24+i*4)=(float)func_00139440(*(int*)(p+0x14+i*4));}

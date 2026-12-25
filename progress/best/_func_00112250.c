@@ -1,6 +1,6 @@
-/* _func_00112250: the closest attempt so far, 99.2% match, by permuter; it belongs in src/auto/text_001118C0.cpp */
+/* _func_00112250: the closest attempt so far, 99.6% match, by deep-permuter; it belongs in src/auto/text_001118C0.cpp */
 
-bool _func_00112250(float *p, int src, float *b)
+bool _func_00112250(float *p, volatile short src, float *b)
 {
   __declspec(align(16)) float m[16];
   float *new_var4;

@@ -1,4 +1,4 @@
-/* _func_0003CB30: the closest attempt so far, 94.2% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_0003BD10.cpp */
+/* _func_0003CB30: the closest attempt so far, 94.2% match, by codex-gpt-6.2-sol-low-2; it belongs in src/auto/text_0003C710.cpp */
 
 void func_0003CB30(int param_1, int *param_2)
 {

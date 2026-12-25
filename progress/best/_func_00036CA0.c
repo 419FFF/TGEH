@@ -1,4 +1,4 @@
-/* _func_00036CA0: the closest attempt so far, 95.1% match, by permuter; it belongs in src/auto/text_00036370.cpp */
+/* _func_00036CA0: the closest attempt so far, 95.3% match, by deep-permuter; it belongs in src/auto/text_00036370.cpp */
 
 void func_00036CA0(int param_1, int param_2)
 {
@@ -31,8 +31,8 @@ void func_00036CA0(int param_1, int param_2)
   *((int *) (param_2 + new_var)) = v[1];
   new_var2 = param_2 + 0x324;
   *((int *) new_var2) = v[2];
-  *((int *) (param_2 + 0x328)) = uVar2;
   *((int *) (param_2 + 0x32c)) = *((int *) (param_2 + new_var));
+  *((int *) (param_2 + 0x328)) = uVar2;
   *((int *) (param_2 + 0x330)) = (((*((int *) new_var2)) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF;
   *((float *) (param_2 + new_var)) = ((long double) (*((float *) (param_2 + new_var)))) * D_001D432C;
   *((float *) (param_2 + 0x340)) = (long double) piVar3[0];

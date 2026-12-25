@@ -1,9 +1,11 @@
-/* _func_00042590: the closest attempt so far, 74.5% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_00042590.cpp */
+/* _func_00042590: the closest attempt so far, 85.1% match, by claude-opus-5-6-low-2; it belongs in src/auto/text_00042590.cpp */
 
 void _func_00042590(int a)
 {
+    struct Vec3 { float x, y, z; };
+    struct Vec4 { float x, y, z, w; };
+    struct Message { int who; int obj; Vec3 pos; float zero[3]; };
     float *p;
-
     int *s;
     int old;
     int *b;
@@ -11,10 +13,8 @@ void _func_00042590(int a)
     char bl;
     unsigned char n;
     int h;
-    float v[3];
-    float d[3];
-    float w[3];
-    struct { int who; int obj; float pos[3]; float zero[3]; } msg;
+    Vec3 d;
+    Vec4 center;
 
     p = func_0009CC90(a, &D_001D2B50) + 0x15;
     float x, y;
@@ -27,7 +27,7 @@ void _func_00042590(int a)
     memset(D_003080B8, 0, sizeof(D_003080B8));
     D_002EEA8C = y;
     D_002EEA90 = y;
-    s = *(int **)(D_00307DF8 + 0x110);
+    s = *(int **)(g_player + 0x110);
     s[0x2c] = 0;
     s[0x2d] = 0;
     s[0x2e] = 0;
@@ -40,7 +40,7 @@ void _func_00042590(int a)
     }
     func_000696A0(s + 0x10, 500.0f, &D_002EDDE8, a);
     if (func_0008F2E0())
-        func_0008F200(D_00307DF8, &D_002EDDE8);
+        func_0008F200(g_player, &D_002EDDE8);
     old = s[0];
     switch (old) {
     case 2: func_000303F0(a, s);
@@ -134,12 +134,12 @@ void _func_00042590(int a)
     case 88: func_0003EC00(a, s); break;
     case 66: return;
     }
-    b = (int *)(a + 0x150);
+    b = (int *)a + 0x54;
     if (D_002EE758)
         func_0006F820();
     if (s[0] != old && old != 0x1a && s[0xc8] == 6)
         func_00092300();
-    if (D_0031151C) {
+    if (D_0031151C > 0) {
         if (s[0] == 0x43 || D_002EEAAC) {
             func_00088A50(*(int *)(a + 0x2c), 1.0f, 1);
             memset(b, 0, 0x2c);
@@ -148,18 +148,24 @@ void _func_00042590(int a)
             goto clear_timer;
         if (b[10] != 10) {
             s[0x81] = 0;
-            if (b[4] != 0 && (((float *)b)[7] != D_001D27B8 || ((float *)b)[6] != D_001D27B8))
-                func_00103990(func_001031C0(D_00307DF8, &D_001D4D0C), 0);
+            if (b[4] != 0 && (((float *)b)[7] != 0.0f || ((float *)b)[6] != 0.0f))
+{
+                int sound = sound_find(g_player, &D_001D4D0C);
+                sound_play(sound, 0);
+            }
         }
         o = b[4];
-        switch (o ? *(unsigned char *)(o + 0x13) : 0) {
+        int kind = 0;
+        if (o != 0)
+            kind = *(unsigned char *)(o + 0x13);
+        switch (kind) {
         case 0x27:
             *((char *)s + 0x1a1) = 1;
             break;
         case 0x21:
-            if (((float *)b)[7] != D_001D27B8) {
+            if (((float *)b)[7] != 0.0f) {
                 if (!(D_00311512 & 2))
-                    func_000A4010(D_0031151C - (unsigned char)(unsigned int)((float *)b)[7]);
+                    func_000A4010(D_0031151C - (unsigned char)((float *)b)[7]);
                 func_000ECB20(0, 60.0f, 0.2f);
             }
             if (!D_0031151C)
@@ -168,7 +174,7 @@ void _func_00042590(int a)
                 func_000120B0(b, 0.5f, 1, 1);
             goto callback;
         case 0x3f:
-            n = (unsigned char)(unsigned int)func_00011D80(a);
+            n = (unsigned char)func_00011D80(a);
             if (!n)
                 break;
             if (!(D_00311512 & 2))
@@ -180,9 +186,10 @@ void _func_00042590(int a)
                 func_000120B0((void *)(a + 0x150), 0.5f, 1, 1);
         callback:
             if (D_002EAF80) {
-                msg.pos[0] = *(float *)(a + 0x150);
-                msg.pos[1] = *(float *)(a + 0x154);
-                msg.pos[2] = *(float *)(a + 0x158);
+                Message msg;
+                msg.pos.x = *(float *)(a + 0x150);
+                msg.pos.y = *(float *)(a + 0x154);
+                msg.pos.z = *(float *)(a + 0x158);
                 msg.zero[2] = 0.0f;
                 msg.zero[1] = 0.0f;
                 msg.zero[0] = 0.0f;
@@ -202,16 +209,35 @@ void _func_00042590(int a)
             func_000ECB20(0, 60.0f, 0.2f);
             break;
         default:
-            if (b[10] != 10) {
+            if (b[10] == 10) {
+                ((float *)s)[0x81] = ((float *)s)[0x81] + 1.0f;
+                if (!(((float *)s)[0x81] >= 5.0f))
+                    break;
+                if (s[0] == 5 && s[0xc4] != 6)
+                    break;
+                func_0003F820(a, s);
+                if (!(D_00311512 & 2)) {
+                    func_000A4010(D_0031151C - (unsigned char)func_00011D80(a));
+                    if (!D_0031151C)
+                        *((char *)s + 0x1a0) = 1;
+                }
+                func_000ECB20(0, 60.0f, 0.2f);
+                s[0] = 0x23;
+            clear_timer:
+                s[0x81] = 0;
+                *(char *)(a + 0x174) = 0;
+                *(int *)(a + 0x160) = 0;
+                goto done;
+            } else {
                 bl = 0;
-                n = (unsigned char)(unsigned int)func_00011D80(a);
+                n = (unsigned char)func_00011D80(a);
                 if (n) {
                     if (!(D_00311512 & 2))
                         func_000A4010(D_0031151C - n);
                     func_000ECB20(0, 60.0f, 0.2f);
                     bl = 1;
                 }
-                n = (unsigned char)(unsigned int)func_00011D40(a);
+                n = (unsigned char)func_00011D40(a);
                 if (n) {
                     if (!(D_00311512 & 2))
                         func_000A4010(D_0031151C - n);
@@ -221,55 +247,57 @@ void _func_00042590(int a)
                 if (!D_0031151C)
                     *((char *)s + 0x1a0) = 1;
                 o = *(int *)(a + 0x160);
-                if (o != 0) {
-                    if (*(char *)(o + 0x13) == 0x4e || *(char *)(o + 0x13) == 0x30) {
-                        s[0] = 3;
-                        goto touched;
-                    }
-                    if (*(char *)(o + 0x15) == 0x47) {
+                if (o == 0)
+                    goto damage;
+                if (*(char *)(o + 0x13) == 0x4e || *(char *)(o + 0x13) == 0x30) {
+                    s[0] = 3;
+                } else {
+                    if (*(char *)(o + 0x15) != 0x47)
+                        goto damage;
+                    {
+                        Vec4 local;
                         func_001100A0(*(int *)(o + 0x2c), &h);
-                        func_0012F730(w, *(int *)(a + 0x160) + 0xe8, h);
-                        if (((float *)s)[0x11] > w[1]) {
-                        touched:
-                            func_00099EB0(a + 0x170);
-                            goto check_state;
-                        }
+                        func_0012F730(&local.x, *(int *)(a + 0x160) + 0xe8, h);
+                        if (!(((float *)s)[0x11] > local.y))
+                            goto damage;
                     }
                 }
+                func_00099EB0(a + 0x170);
+                goto check_state;
+            damage:
                 if (!bl)
                     break;
+                b = (int *)(a + 0x150);
                 if (!*((char *)s + 0x1a0))
-                    func_000120B0((void *)(a + 0x150), 2.0f, 1, 1);
+                    func_000120B0(b, 2.0f, 1, 1);
                 else
-                    func_000120B0((void *)(a + 0x150), 2.0f, 0, 0);
+                    func_000120B0(b, 2.0f, 0, 0);
                 if (D_002EAF80) {
-                    int *q = (int *)(a + 0x150);
-                    msg.pos[0] = ((float *)q)[0];
-                    msg.pos[1] = ((float *)q)[1];
-                    msg.pos[2] = ((float *)q)[2];
+                    Message msg;
+                    msg.pos.x = ((float *)b)[0];
+                    msg.pos.y = ((float *)b)[1];
+                    msg.pos.z = ((float *)b)[2];
                     msg.zero[2] = 0.0f;
                     msg.zero[1] = 0.0f;
                     msg.zero[0] = 0.0f;
-                    msg.who = q[4];
+                    msg.who = b[4];
                     msg.obj = a;
                     D_002EAF80(&msg);
                 }
             check_state:
-                old = s[0];
-                if (old == 3 || old == 0x2a || old == 0x29 || old == 5 || old == 0x15 || old == 0x17 ||
-                    old == 0x28 || old == 0x19 || old == 0x11 || old == 0x3a || old == 0x31 || old == 0x58 || old == 0x3f) {
-                    if ((old == 0x11 || old == 0x17) &&
-                        !(((float *)s)[0xcd] - ((float *)s)[0x11] <= *(float *)(a + 0xf8)))
+                if (s[0] == 3 || s[0] == 0x2a || s[0] == 0x29 || s[0] == 5 || s[0] == 0x15 || s[0] == 0x17 ||
+                    s[0] == 0x28 || s[0] == 0x19 || s[0] == 0x11 || s[0] == 0x3a || s[0] == 0x31 || s[0] == 0x58 || s[0] == 0x3f) {
+                    if ((s[0] == 0x11 || s[0] == 0x17) &&
+                        ((float *)s)[0xcd] - ((float *)s)[0x11] > *(float *)(a + 0xf8))
                         break;
                     func_0003F820(a, s);
                     o = *(int *)(a + 0x160);
                     if (o != 0) {
                         if (*((char *)s + 0x1a0))
                             break;
-                        old = s[0];
-                        if (old == 3 || old == 0x2a || old == 0x29 || old == 0x15 || old == 0x19 ||
-                            old == 0x3a || old == 0x58 || old == 0x3f) {
-                            float *r = func_0009C7A0(o, &D_001D4D00, 0);
+                        if (s[0] == 3 || s[0] == 0x2a || s[0] == 0x29 || s[0] == 0x15 || s[0] == 0x19 ||
+                            s[0] == 0x3a || s[0] == 0x58 || s[0] == 0x3f) {
+                            float *r = object_get_property(o, &D_001D4D00, 0);
                             if (r != 0 && *(int *)r == 0x3f800000) {
                                 func_000454B0(*(int *)(a + 0x160));
                                 break;
@@ -279,35 +307,36 @@ void _func_00042590(int a)
                     if (*((char *)s + 0x1a0))
                         break;
                     o = *(int *)(a + 0x160);
-                    if (o != 0 && *(char *)(o + 0x15) == 0x41 && *(float *)(a + 0x168) != D_001D27B8)
+                    if (o != 0 && *(char *)(o + 0x15) == 0x41 && *(float *)(a + 0x168) != 0.0f)
                         break;
-                    func_0012ED20(s + 0x53, s + 0xc, -300.0f);
+                    vec3_scale(s + 0x53, s + 0xc, -300.0f);
                     o = *(int *)(a + 0x160);
                     if (o != 0) {
                         if (*(char *)(o + 0x15) == 0x25) {
                             int *os = *(int **)(o + 0x110);
-                            s[0x54] = 0;
                             ((float *)s)[0x53] = -((float *)os)[7];
+                            s[0x54] = 0;
                             ((float *)s)[0x55] = -((float *)os)[8];
                             func_0012ECA0(s + 0x53, 500.0f);
                         } else {
                             int h2;
+                            Vec4 mine, his;
                             func_001100A0(*(int *)(a + 0x2c), &h);
-                            v[0] = *(float *)(a + 0xe8);
-                            v[1] = *(float *)(a + 0xec);
-                            v[2] = *(float *)(a + 0xf0);
-                            func_0012F7A0(v, h);
+                            mine.x = *(float *)(a + 0xe8);
+                            mine.y = *(float *)(a + 0xec);
+                            mine.z = *(float *)(a + 0xf0);
+                            func_0012F7A0(&mine.x, h);
                             o = *(int *)(a + 0x160);
-                            w[0] = *(float *)(o + 0xe8);
-                            w[1] = *(float *)(o + 0xec);
-                            w[2] = *(float *)(o + 0xf0);
+                            his.x = *(float *)(o + 0xe8);
+                            his.y = *(float *)(o + 0xec);
+                            his.z = *(float *)(o + 0xf0);
                             func_001100A0(*(int *)(o + 0x2c), &h2);
-                            func_0012F7A0(w, h2);
-                            d[0] = v[0] - w[0];
-                            d[1] = 0.0f;
-                            d[2] = v[2] - w[2];
-                            func_0012EA60(d);
-                            func_0012ED20(s + 0x53, d, 500.0f);
+                            func_0012F7A0(&his.x, h2);
+                            d.x = mine.x - his.x;
+                            d.y = 0.0f;
+                            d.z = mine.z - his.z;
+                            func_0012EA60(&d.x);
+                            vec3_scale(s + 0x53, &d, 500.0f);
                         }
                     }
                     if (s[0] != 5) {
@@ -325,51 +354,37 @@ void _func_00042590(int a)
                         s[0x28] = 0;
                     }
                 }
-                break;
+                *(char *)(a + 0x174) = 0;
+                *(int *)(a + 0x160) = 0;
+                goto done;
             }
-            ((float *)s)[0x81] = ((float *)s)[0x81] + D_001D27B0;
-            if (((float *)s)[0x81] < D_001D2B64)
-                break;
-            if (s[0] == 5 && s[0xc4] != 6)
-                break;
-            func_0003F820(a, s);
-            if (!(D_00311512 & 2)) {
-                func_000A4010(D_0031151C - (unsigned char)(unsigned int)func_00011D80(a));
-                if (!D_0031151C)
-                    *((char *)s + 0x1a0) = 1;
-            }
-            func_000ECB20(0, 60.0f, 0.2f);
-            s[0] = 0x23;
-        clear_timer:
-            s[0x81] = 0;
-            break;
         }
         *(char *)(a + 0x174) = 0;
         *(int *)(a + 0x160) = 0;
     }
+done:
     if (func_000B5650(5)) {
         int *ps = *(int **)(D_003227D0 + 0x110);
-        float f;
+        Vec4 local;
         int r;
-        v[0] = *(float *)(a + 0xe8);
-        v[1] = *(float *)(a + 0xec);
-        v[2] = *(float *)(a + 0xf0);
-        func_0012F7A0(v, (int)(s + 4));
+        local.x = *(float *)(a + 0xe8);
+        local.y = *(float *)(a + 0xec);
+        local.z = *(float *)(a + 0xf0);
+        func_0012F7A0(&local.x, (int)(s + 4));
         r = func_000E3BB0(ps, D_003080FC);
-        f = v[1] - ((float *)ps)[0x38d];
         if (r != 0) {
-            d[0] = f;
-            d[1] = 0.0f;
-            d[2] = 0.0f;
+            d.x = local.x - ((float *)ps)[0x38d];
+            d.y = 0.0f;
+            d.z = 0.0f;
             func_001100A0(*(int *)(*(int *)(r + 0x10) + 0x2c), &h);
-            func_0012F610(d, h);
-            func_0012E590(s + 0x10, d);
+            vec3_rotate(&d.x, h);
+            vec3_add_to(s + 0x10, &d.x);
         } else {
-            ((float *)s)[0x10] = ((float *)s)[0x10] - f;
+            ((float *)s)[0x10] = ((float *)s)[0x10] - (local.x - ((float *)ps)[0x38d]);
         }
         ((float *)s)[0x12] = func_000E6D80(((float *)s)[0x12]);
     }
-    func_0012E6D0(s + 0x29, s + 0x10, s + 0x20);
+    vec3_sub(s + 0x29, s + 0x10, s + 0x20);
     func_0012ECA0(s + 0x29, (float)D_001E4618);
     func_001105E0(*(int *)(a + 0x2c), s + 4, 1);
     s[0x4a] = 0;
@@ -379,30 +394,29 @@ void _func_00042590(int a)
     D_002EDCB0 = *(int *)(a + 0xf4);
     D_002EDCB4 = *(int *)(a + 0xf8);
     D_002EDCB8 = *(int *)(a + 0xfc);
-    v[0] = *(float *)(a + 0xe8);
-    v[1] = *(float *)(a + 0xec);
-    v[2] = *(float *)(a + 0xf0);
-    func_0012F7A0(v, (int)(s + 4));
-    D_002EDCA8 = v[2];
-    D_002EDCA0 = v[0];
-    D_002EDCA4 = v[1];
+    center.x = *(float *)(a + 0xe8);
+    center.y = *(float *)(a + 0xec);
+    center.z = *(float *)(a + 0xf0);
+    func_0012F7A0(&center.x, (int)(s + 4));
+    D_002EDCA0 = center.x;
+    D_002EDCA4 = center.y;
+    D_002EDCA8 = center.z;
     if (D_002EDDA0) {
         func_0002E070(a, s);
         D_002EDDA0 = 1;
     }
-    old = s[0];
-    if (old != 5 && old != 4 && old != 0x1d && old != 0x1c && old != 0xb && old != 0xa)
+    if (s[0] != 5 && s[0] != 4 && s[0] != 0x1d && s[0] != 0x1c && s[0] != 0xb && s[0] != 0xa)
         *((char *)s + 0x1aa) = 1;
-    if (D_002EEA9C + D_001D27B0 <= D_00307DB4 && ((float *)s)[0x27] <= D_001D3B18) {
-        if ((old == 0xb && D_001E3A48 + D_001D2808 < D_00307DB4) ||
-            (old == 5 && s[0xc4] == 8 && D_001E3A48 + D_001D29F4 < D_00307DB4)) {
+    if (D_002EEA9C + 1.0f <= D_00307DB4 && ((float *)s)[0x27] <= D_001D3B18) {
+        if ((s[0] == 0xb && D_001E3A48 + D_001D2808 < D_00307DB4) ||
+            (s[0] == 5 && s[0xc4] == 8 && D_001E3A48 + D_001D29F4 < D_00307DB4)) {
             if (!func_000B5650(4) || !func_000C2BF0())
                 func_00044E50();
             D_002EEA9C = D_00307DB4;
         }
     }
     ((float *)s)[0x7d] = ((float *)s)[0x7d] - D_001E461C;
-    if (((float *)s)[0x7d] < D_001D27B8)
+    if (((float *)s)[0x7d] < 0.0f)
         s[0x7d] = 0;
     if (func_000B5650(5))
         func_000E6CD0();

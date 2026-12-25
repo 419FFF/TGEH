@@ -1,4 +1,4 @@
-/* _func_000BC9D0: the closest attempt so far, 81.6% match, by deep-permuter; it belongs in src/auto/text_000BBB90.cpp */
+/* _func_000BC9D0: the closest attempt so far, 85.9% match, by deep-permuter; it belongs in src/auto/text_000BBB90.cpp */
 
 void func_000BC9D0(float mode)
 {
@@ -12,6 +12,7 @@ void func_000BC9D0(float mode)
   extern int D_00314CD4;
   extern int D_00314CD8;
   extern int D_00314CDC;
+  float new_var6;
   int new_var4;
   extern int D_00314CF0;
   extern int D_00314CF4;
@@ -28,6 +29,7 @@ void func_000BC9D0(float mode)
   new_var2 = 0;
   D_002EEC48 = (long) new_var2;
   new_var5 = 1.0f;
+  new_var6 = D_001D27B0;
   if (mode == D_001D27B8)
   {
     D_00314CD4 = 0;
@@ -42,10 +44,10 @@ void func_000BC9D0(float mode)
     D_002EEC4C++;
     D_002EEC4C--;
   }
-  new_var3 = mode == (D_001D27B0 * new_var5);
+  new_var3 = mode == (new_var6 * new_var5);
   if (new_var3)
   {
-    D_00314CD4 = (2 * 0, 0x3f800000);
+    D_00314CD4 = (2 * 0, 0x3f800000 ^ 0);
     D_00314CD8 = D_002EEC48;
     D_00314CDC = D_002EEC48;
     D_00314CDC = 0x3cf5c28f;

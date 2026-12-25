@@ -1,4 +1,4 @@
-/* _func_00064460: the closest attempt so far, 45.6% match, by deep-permuter; it belongs in src/auto/text_00064090.cpp */
+/* _func_00064460: the closest attempt so far, 45.7% match, by deep-permuter; it belongs in src/auto/text_00064090.cpp */
 
 void func_00064460(int param_1, undefined4 param_2)
 {
@@ -138,8 +138,8 @@ void func_00064460(int param_1, undefined4 param_2)
       lVar10 = (float) func_001219C0(uVar7);
       func_00120E50((float) (((float) ((float) (lVar11 - (lVar9 * lVar12)))) - lVar10));
       func_0006F4D0(D_002F76A0 == 3);
-      func_00121990(uVar1);
       lVar12 = (float) func_001219C0(uVar7, param_2);
+      func_00121990(uVar1);
       func_0006F4D0(D_002F76A0 == 7);
       func_00121990(uVar7);
       lVar12 = (float) func_001219C0(uVar6, param_2);
@@ -157,9 +157,9 @@ void func_00064460(int param_1, undefined4 param_2)
     case 8:
       lVar9 = (float) func_001219C0(uVar1, param_2);
       lVar12 = (float) D_001D27EC;
-      lVar11 = (float) D_001D2800;
+      ;
       lVar10 = (float) func_001219C0(uVar6);
-      func_00120E50((float) (((float) ((float) (lVar11 - (lVar9 * lVar12)))) - lVar10));
+      func_00120E50((float) (((float) ((float) (((float) D_001D2800) - (lVar9 * lVar12)))) - lVar10));
       func_0006F4D0(D_002F76A0 == 3);
       func_00121990(uVar1);
       lVar12 = (float) func_001219C0(uVar6, param_2);

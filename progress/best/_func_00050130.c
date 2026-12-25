@@ -1,7 +1,8 @@
-/* _func_00050130: the closest attempt so far, 68.2% match, by deep-permuter; it belongs in src/auto/text_0004F9B0.cpp */
+/* _func_00050130: the closest attempt so far, 71.0% match, by deep-permuter; it belongs in src/auto/text_0004F9B0.cpp */
 
 void func_00050130(int param_1, int param_2)
 {
+  undefined4 *new_var2;
   int new_var;
   param_1 = (param_1 + 9) - 9;
   float func_00131760(...);
@@ -10,8 +11,8 @@ void func_00050130(int param_1, int param_2)
   int func_00045CC0(...);
   int func_00045D00(...);
   extern float D_001E461C;
-  int func_00131310(...);
   int func_0004F9B0(...);
+  int func_00131310(...);
   int func_000A2370(...);
   int func_00045C20(...);
   int func_00046730(...);
@@ -59,13 +60,15 @@ void func_00050130(int param_1, int param_2)
     {
       puVar1 = *((undefined4 **) (param_2 + 0x48));
       *((undefined4 *) (param_2 + 0x98)) = 0x7c;
-      func_000A22B0(param_1 + 100, 2, *puVar1, puVar1[1], puVar1[2], 0x3e4ccccd);
+      local_68 = *puVar1;
+      func_000A22B0(param_1 + 100, 2, local_68, puVar1[1], puVar1[2], 0x3e4ccccd);
     }
     else
     {
       *((undefined4 *) (param_2 + 0x98)) = 0x7a;
       func_000A22B0(param_1 + 100, 2, *puVar1, puVar1[1], puVar1[2], 0x3e4ccccd);
-      *((float *) (param_2 + 0x154)) = (*((float *) (param_2 + 0x154))) * D_001D27EC;
+      *((float *) (param_2 + 0x154)) = D_001D27EC;
+      *((float *) (param_2 + 0x154)) = (*((float *) (param_2 + 0x154))) * (*((float *) (param_2 + 0x154)));
       func_00045CC0(*((undefined4 *) (param_2 + 0x68)), param_2 + 0x138);
       func_00045D00(*((undefined4 *) (param_2 + 0x68)), param_2 + 0x138);
     }
@@ -114,9 +117,10 @@ void func_00050130(int param_1, int param_2)
       }
     }
       break;
+      new_var2 = (undefined4 *) ((*((int *) ((param_2 + 0x68) & 0xFFFFFFFFu))) + 0x600);
 
     case 0x7c:
-      *((undefined4 *) ((*((int *) (param_2 + 0x68))) + 0x600)) = 0;
+      *new_var2 = 0;
       iVar6 = param_2 + 0x138;
       func_00045CC0(*((undefined4 *) (param_2 + 0x68)), iVar6);
       func_00045D00(*((undefined4 *) (param_2 + 0x68)), iVar6);
@@ -189,15 +193,28 @@ void func_00050130(int param_1, int param_2)
       iVar6 = func_000A2370(param_1 + 100);
       if (iVar6 == 0)
     {
-      *((undefined4 *) ((*((int *) (param_2 + 0x68))) + 0x600)) = 0;
-      iVar6 = param_2 + 0x138;
-      func_00045CC0(*((undefined4 *) (param_2 + 0x68)), iVar6);
-      func_00045C20(*((undefined4 *) (param_2 + 0x68)), 1, 0);
-      func_00045D00(*((undefined4 *) (param_2 + 0x68)), iVar6);
-      iVar5 = func_00046730(*((undefined4 *) (param_2 + 0x68)), local_5c);
+      if (param_1 || param_2)
+      {
+        *new_var2 = 0;
+        iVar6 = param_2;
+        iVar6 = iVar6 + 0x138;
+        func_00045CC0(*((undefined4 *) (param_2 + 0x68)), iVar6);
+        func_00045C20(*((undefined4 *) (param_2 + 0x68)), 1, 0);
+        func_00045D00(*((undefined4 *) (param_2 + 0x68)), iVar6);
+        iVar5 = func_00046730(*((undefined4 *) (param_2 + 0x68)), local_5c);
+      }
+      else
+      {
+        *new_var2 = 0;
+        iVar6 = param_2 + 0x138;
+        func_00045CC0(*((undefined4 *) (param_2 + 0x68)), iVar6);
+        func_00045C20(*((undefined4 *) (param_2 + 0x68)), 1, 0);
+        func_00045D00(*((undefined4 *) (param_2 + 0x68)), iVar6);
+        iVar5 = func_00046730(*((undefined4 *) (param_2 + 0x68)), local_5c);
+      }
       if (iVar5 == 0)
       {
-        *((undefined4 *) ((*((int *) (param_2 + 0x68))) + 0x600)) = 0;
+        *new_var2 = 0;
         *((undefined4 *) (param_2 + 0x150)) = 0;
         lVar7 = (float) func_00131760();
         *((float *) (param_2 + 0x154)) = (float) ((lVar7 * ((float) (*((float *) (param_2 + 0x78))))) + ((float) (*((float *) (param_2 + 0x7c)))));
@@ -222,9 +239,9 @@ void func_00050130(int param_1, int param_2)
         }
       }
     }
-      break;
 
     case 0x7f:
+      break;
       iVar6 = func_000A2370(param_1 + 100);
       if (iVar6 == 0)
     {
@@ -254,7 +271,7 @@ void func_00050130(int param_1, int param_2)
       *((float *) (param_2 + 0x158)) = (*((float *) (param_2 + 0x158))) - D_001D35A0;
       break;
     }
-      *((undefined4 *) ((*((int *) (param_2 + 0x68))) + 0x600)) = 0;
+      *new_var2 = 0;
       *((undefined4 *) (param_2 + 0x158)) = *((undefined4 *) (param_2 + 0x130));
       LAB_00002dbe:
     *((undefined4 *) (param_2 + 0x98)) = 0x7c;

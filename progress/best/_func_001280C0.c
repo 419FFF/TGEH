@@ -1,27 +1,25 @@
-/* _func_001280C0: the closest attempt so far, 66.4% match, by deep-permuter; it belongs in src/auto/text_001280C0.cpp */
+/* _func_001280C0: the closest attempt so far, 99.6% match, by deep-permuter; it belongs in src/auto/text_001280C0.cpp */
 
 void func_001280C0(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
 {
   extern char D_0000FF00;
   Desc36 func_00128050(...);
+  int new_var;
   int func_00127D60(...);
   int func_00127C50(...);
-  int func_00116A90(...);
+  unsigned char *func_00116A90(...);
   int func_00116FB0(...);
   unsigned w;
   unsigned h;
   unsigned levels;
   unsigned lvl;
-  unsigned n0;
   unsigned x;
+  unsigned *new_var2;
   unsigned y;
-  unsigned char *s;
-  unsigned char *d;
   unsigned char *src;
   unsigned char *dst;
-  unsigned char *buf;
+  unsigned *new_var3;
   unsigned char *srcBase;
-  int rs;
   if (maxLv == 1)
   {
     img[0] &= 0xfffeffff;
@@ -29,13 +27,14 @@ void func_001280C0(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
     return;
   }
   w = img[9];
-  h = img[10];
-  if (((((((((((w != 2) && (w != 4)) && (w != 8)) && (w != 0x10)) && (w != 0x20)) && (w != 0x40)) && (w != 0x80)) && (w != 0x100)) && (w != 0x200)) && (w != 0x400)) || ((((((((((h != 2) && (h != 4)) && (h != 8)) && (h != 0x10)) && (h != 0x20)) && (h != 0x40)) && (h != 0x80)) && (h != 0x100)) && (h != 0x200)) && (h != 0x400)))
+  new_var2 = img;
+  if (((((((((((w != 2) && (w != 4)) && (w != 8)) && (w != 0x10)) && (w != 0x20)) && (w != 0x40)) && (w != 0x80)) && (w != 0x100)) && (w != 0x200)) && (w != 0x400)) || ((((((((((new_var2[10] != 2) && (new_var2[10] != 4)) && (new_var2[10] != 8)) && (new_var2[10] != 0x10)) && (new_var2[10] != 0x20)) && (new_var2[10] != 0x40)) && (new_var2[10] != 0x80)) && (new_var2[10] != 0x100)) && (new_var2[10] != 0x200)) && (new_var2[10] != 0x400)))
   {
     img[0] &= 0xfffeffff;
     img[0xb] = 1;
     return;
   }
+  h = new_var2[10];
   levels = 0;
   if (w >= minW)
   {
@@ -56,45 +55,43 @@ void func_001280C0(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
       return;
     }
   }
-  func_00127D60(func_00128050(((img[7]) ? (0xffffffff) : (0)) & 0xff000000, 0xff0000, (int) (&D_0000FF00), 0xff, img[0] | 0x10000), img);
+  new_var3 = &new_var2[7];
+  func_00127D60(new_var2, func_00128050((*new_var3) ? (0xff000000) : (0), 0xff0000, (int) (&D_0000FF00), 0xff, new_var2[0] | 0x10000));
   img[0xb] = levels;
-  n0 = func_00127C50(img);
-  srcBase = (unsigned char *) img[0xc];
-  buf = (unsigned char *) func_00116A90(n0 << 2, 1, 1);
-  h = img[10];
-  img[0xc] = (unsigned) buf;
-  w = img[9];
-  memcpy(buf, srcBase, (h * w) * 4);
-  src = buf;
-  for (lvl = 0; lvl < (img[0xb] - 1); lvl++)
+  int size = func_00127C50(new_var2);
+  srcBase = (unsigned char *) new_var2[0xc];
+  img[0xc] = (unsigned) func_00116A90(size << 2, 1, 1);
+  dst = (unsigned char *) new_var2[0xc];
+  memcpy(dst, srcBase, ((h = new_var2[10]) * (w = new_var2[9])) * 4);
+  for (lvl = 0; lvl < (new_var2[0xb] - 1); lvl++)
   {
-    n0 = h * w;
-    h >>= 1;
+    src = dst;
+    size = 2;
+    dst += (h * w) * 4;
     w >>= 1;
-    dst = src + (n0 * 4);
-    if (h != 0)
+    h >>= 1;
+    for (y = 0; y < h; y++)
     {
-      s = src;
-      d = dst;
-      rs = w * 8;
-      for (y = h; y != 0; y--)
+      unsigned char *r0 = src + ((y * w) * 16);
+      unsigned char *g0 = r0 + 1;
+      unsigned char *b0 = r0 + 2;
+      unsigned char *a0 = r0 + 3;
+      unsigned char *r1 = src + ((((y * size) + 1) * w) * 8);
+      unsigned char *g1 = r1 + 1;
+      unsigned char *b1 = r1 + 2;
+      unsigned char *a1 = r1 + 3;
+      unsigned char *d = dst + ((y * w) * 4);
+      for (x = 0; x < w; x++)
       {
-        for (x = w; x != 0; x--)
-        {
-          d[0] = s[4];
-          d[0] = (((s[0] + d[0]) + s[rs]) + s[rs + 4]) >> 2;
-          d[1] = (((s[1] + s[5]) + s[rs + 1]) + s[rs + 5]) >> 2;
-          d[2] = (((s[2] + s[6]) + s[rs + 2]) + s[rs + 6]) >> 2;
-          d[3] = (((s[3] + s[7]) + s[rs + 3]) + s[rs + 7]) >> 2;
-          d += 4;
-          s += 8;
-        }
-
-        s += rs;
+        d[(x * 4) + 0] = ((unsigned) (((r0[x * 8] + r0[(x * 8) + 4]) + r1[x * 8]) + r1[(x * 8) + 4])) >> size;
+        new_var = (x * 8) + 4;
+        d[(x * 4) + 1] = ((unsigned) (((g0[x * 8] + g0[(x * 8) + 4]) + g1[x * 8]) + g1[(x * 8) + 4])) >> size;
+        d[(x * 4) + size] = ((unsigned) (((b0[x * 8] + b0[new_var]) + b1[x * 8]) + b1[(x * 8) + 4])) >> size;
+        d[(x * 4) + 3] = ((unsigned) (((a0[x * 8] + a0[(x * 8) + 4]) + a1[x * 8]) + a1[(x * 8) + 4])) >> size;
       }
 
     }
-    src = dst;
+
   }
 
   func_00116FB0(srcBase);

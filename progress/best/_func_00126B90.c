@@ -1,4 +1,4 @@
-/* _func_00126B90: the closest attempt so far, 76.1% match, by deep-permuter; it belongs in src/auto/text_00126330.cpp */
+/* _func_00126B90: the closest attempt so far, 77.2% match, by deep-permuter; it belongs in src/auto/text_001266B0.cpp */
 
 void func_00126B90(unsigned char *dst, int info, unsigned char *src, int stride)
 {
@@ -7,6 +7,7 @@ void func_00126B90(unsigned char *dst, int info, unsigned char *src, int stride)
   extern float D_00331550[];
   extern float D_001D27D0;
   unsigned int bytes = (*((unsigned int *) (info + 0x28))) >> 3;
+  unsigned char packet = *src;
   if (*((int *) (info + 4)))
   {
     src += ((*((unsigned int *) (info + 0x14))) >> 3) * (*((int *) (info + 0x10)));
@@ -21,7 +22,7 @@ void func_00126B90(unsigned char *dst, int info, unsigned char *src, int stride)
     rowStep = ((-2) * (*((int *) (info + 0x20)))) * stride;
     dst += (((*((int *) (info + 0x24))) - 1) * (*((int *) (info + 0x20)))) * stride;
   }
-  if ((*((unsigned int *) (info + 0x2c))) & 0x10)
+  if ((*((unsigned int *) (info - -0x2c))) & 0x10)
   {
     dst += ((*((int *) (info + 0x20))) - 1) * stride;
     stride = -stride;
@@ -41,7 +42,6 @@ void func_00126B90(unsigned char *dst, int info, unsigned char *src, int stride)
       {
         if (compressed)
         {
-          unsigned char packet = *src;
           advance = (packet & 0x80) ? (0) : (bytes);
           run = (packet & 0x7f) + 1;
           if ((x + run) > width)

@@ -1,3 +1,0 @@
-/* _func_00093BC0: the closest attempt so far, 92.0% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_000934F0.cpp */
-
-void _func_00093BC0(void){extern int _D_00306E68;extern float _D_001D333C;int _func_00116A90(...);int _func_00093990(...);struct V3{float x,y,z;};float **out=(float**)(_D_00306E68+0x104);float *r=(float*)_func_00116A90(*(int*)(*(int*)(_D_00306E68+0xf8)+0xc)<<3,1,0);int g=_D_00306E68;*out=r;for(unsigned int i=0;i<*(unsigned int*)(*(int*)(g+0xf8)+0xc);i++){(*out)[i*2]=(float)((double)(*(V3**)(*(int*)(g+0xf8)+0x14))[i].x*_D_001D333C);(*out)[i*2+1]=(float)((double)(*(V3**)(*(int*)(g+0xf8)+0x14))[i].z*_D_001D333C);}_func_00093990();}

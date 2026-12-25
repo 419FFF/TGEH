@@ -1,105 +1,67 @@
-/* _func_0009C300: the closest attempt so far, 86.5% match, by autopilot; it belongs in src/auto/text_0009B5C0.cpp */
+/* _func_0009C300: the closest attempt so far, 93.3% match, by claude-sonnet-5-6-medium-4; it belongs in src/auto/text_0009B5C0.cpp */
 
 void func_0009C300(void)
 {
-  extern undefined4 D_003104B4;
-  extern undefined D_0030C630;
+  extern unsigned int D_003104B4;
+  extern SoundObj *D_0030C630[];
+  extern SoundItem *D_0030BFE0;
+  extern int D_00307D18;
+  extern char D_001D73E4;
   int func_0013E600(...);
-  extern undefined D_001D73E4;
-  extern undefined4 D_0030BFE0;
   int func_00116A90(...);
   int func_001053E0(...);
-  extern undefined4 D_00307D18;
   int func_00116FB0(...);
-  undefined4 *puVar1;
-  short sVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  int iVar5;
-  undefined4 uVar6;
-  int iVar7;
-  uint uVar8;
-  undefined4 *puVar9;
-  int local_18;
-  int local_14;
-  uint local_10;
-  uint local_c;
-  
-  iVar7 = 0;
-  uVar8 = 1;
-  if (1 < D_003104B4) {
-    do {
-      iVar3 = *(int *)(*(int *)(((undefined *)&D_0030C630) + uVar8 * 4) + 0x20);
-      if (*(short *)(iVar3 + 0xc) == 0) {
-        *(undefined2 *)(iVar3 + 0xc) = 1;
-        if ((*(char *)(*(int *)(((undefined *)&D_0030C630) + uVar8 * 4) + 0x12) == '\x01') &&
-           (iVar5 = func_0013E600(*(undefined4 *)(*(int *)(((undefined *)&D_0030C630) + uVar8 * 4) + 0xc),
-                                   ((undefined *)&D_001D73E4)), iVar5 == 0)) {
-          *(undefined2 *)(iVar3 + 0xc) = 2;
-          iVar7 = iVar7 + (uint)*(ushort *)(iVar3 + 0xe);
-        }
+  unsigned int total;
+  unsigned int i, j, k, n;
+
+  total = 0;
+  for (i = 1; i < D_003104B4; i++) {
+    SoundState *s = D_0030C630[i]->state;
+    if (s->state == 0) {
+      s->state = 1;
+      if (D_0030C630[i]->type == 1 && func_0013E600(D_0030C630[i]->name, &D_001D73E4) == 0) {
+        s->state = 2;
+        total += s->count;
       }
-      uVar8 = uVar8 + 1;
-    } while (uVar8 < D_003104B4);
+    }
   }
   D_0030BFE0 = 0;
-  if (iVar7 != 0) {
-    D_0030BFE0 = func_00116A90(iVar7 * 0x18,1,1);
+  if (total > 0) {
+    D_0030BFE0 = (SoundItem *)func_00116A90(total * 0x18, 1, 1);
   }
-  iVar7 = 0;
-  local_18 = 0;
-  local_c = 0;
-  if (D_003104B4 != 0) {
-    do {
-      iVar3 = *(int *)(*(int *)(((undefined *)&D_0030C630) + local_c * 4) + 0x1c);
-      local_10 = 0;
-      if (*(int *)(iVar3 + 0x2c) != 0) {
-        local_14 = 0;
-        do {
-          sVar2 = *(short *)(*(int *)(iVar3 + 0x30) + 0xc + local_14);
-          iVar5 = *(int *)(iVar3 + 0x30) + local_14;
-          if (sVar2 != 3) {
-            puVar4 = *(undefined4 **)(iVar5 + 0x10);
-            if (puVar4 != (undefined4 *)0x0) {
-              *(undefined4 *)(iVar5 + 0x10) = 0;
-              if (sVar2 == 2) {
-                iVar7 = iVar7 * 0x18;
-                uVar8 = 0;
-                *(int *)(iVar5 + 0x10) = D_0030BFE0 + iVar7;
-                puVar9 = puVar4;
-                if (*(short *)(iVar5 + 0xe) != 0) {
-                  do {
-                    puVar1 = (undefined4 *)(D_0030BFE0 + iVar7);
-                    *puVar1 = *puVar9;
-                    puVar1[1] = puVar9[1];
-                    puVar1[2] = puVar9[2];
-                    puVar1[3] = puVar9[3];
-                    puVar1[4] = puVar9[4];
-                    puVar1[5] = puVar9[5];
-                    uVar6 = func_001053E0(D_00307D18,*puVar9);
-                    *(undefined4 *)(D_0030BFE0 + iVar7) = uVar6;
-                    if (*(short *)((int)puVar9 + 6) == 1) {
-                      uVar6 = func_001053E0(D_00307D18,puVar9[2]);
-                      *(undefined4 *)(D_0030BFE0 + 8 + iVar7) = uVar6;
-                    }
-                    local_18 = local_18 + 1;
-                    iVar7 = iVar7 + 0x18;
-                    uVar8 = uVar8 + 1;
-                    puVar9 = puVar9 + 6;
-                  } while (uVar8 < *(ushort *)(iVar5 + 0xe));
-                }
+  n = 0;
+  for (j = 0; j < D_003104B4; j++) {
+    SoundModel *m = D_0030C630[j]->model;
+    for (k = 0; k < m->entryCount; k++) {
+      SoundEntry *e = &m->entries[k];
+      short type = e->type;
+      if (type != 3) {
+        SoundItem *old = e->items;
+        if (old != 0) {
+          e->items = 0;
+          if (type == 2) {
+            SoundItem *p = old;
+            e->items = &D_0030BFE0[n];
+            for (i = 0; i < e->count; i++, p++) {
+              int *dst = (int *)&D_0030BFE0[n];
+              int *src = (int *)p;
+              dst[0] = src[0];
+              dst[1] = src[1];
+              dst[2] = src[2];
+              dst[3] = src[3];
+              dst[4] = src[4];
+              dst[5] = src[5];
+              D_0030BFE0[n].unk0 = func_001053E0(D_00307D18, p->unk0);
+              if (p->unk6 == 1) {
+                D_0030BFE0[n].unk8 = func_001053E0(D_00307D18, p->unk8);
               }
-              func_00116FB0(puVar4);
-              iVar7 = local_18;
+              n++;
             }
-            *(undefined2 *)(iVar5 + 0xc) = 3;
           }
-          local_10 = local_10 + 1;
-          local_14 = local_14 + 0x14;
-        } while (local_10 < *(uint *)(iVar3 + 0x2c));
+          func_00116FB0(old);
+        }
+        e->type = 3;
       }
-      local_c = local_c + 1;
-    } while (local_c < D_003104B4);
+    }
   }
-  return;
 }

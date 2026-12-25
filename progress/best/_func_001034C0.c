@@ -1,4 +1,4 @@
-/* _func_001034C0: the closest attempt so far, 95.5% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_001034C0.cpp */
+/* _func_001034C0: the closest attempt so far, 97.0% match, by decompdecomp; it belongs in src/auto/text_001034C0.cpp */
 
 void _func_001034C0(int* source, int queued)
 {

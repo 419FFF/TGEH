@@ -1,8 +1,9 @@
-/* _func_000AD2F0: the closest attempt so far, 91.9% match, by deep-permuter; it belongs in src/auto/text_000AD0E0.cpp */
+/* _func_000AD2F0: the closest attempt so far, 92.0% match, by deep-permuter; it belongs in src/auto/text_000AD0E0.cpp */
 
 void func_000AD2F0(const char *title, const char *leftArg, const char *middleArg, const char *right)
 {
   extern float D_001D527C;
+  double new_var2;
   extern float D_001D27B4;
   extern float D_001D27EC;
   extern float D_001D27D0;
@@ -26,6 +27,7 @@ void func_000AD2F0(const char *title, const char *leftArg, const char *middleArg
   func_00120F60(0.9f);
   func_00120F70(0.9f);
   float titleHeight = (title) ? (func_00121A30(title)) : (0.0f);
+  new_var2 = (double) D_001D5274;
   new_var = 1;
   float itemHeight = (left) ? (func_00121A30(left)) : (0.0f);
   float height = ((((((double) D_001D527C) - titleHeight) + itemHeight) * D_001D27B4) + itemHeight) + titleHeight;
@@ -69,7 +71,7 @@ void func_000AD2F0(const char *title, const char *leftArg, const char *middleArg
   if (left)
   {
     func_00120EA0(0, 1, new_var, 0);
-    func_00120E50(((double) D_001D5274) - (((double) width) * D_001D27EC), ((((double) height) * D_001D27EC) + D_001D27D0) - (((double) itemHeight) * D_001D27EC));
+    func_00120E50(new_var2 - (((double) width) * D_001D27EC), ((((double) height) * D_001D27EC) + D_001D27D0) - (((double) itemHeight) * D_001D27EC));
     if (D_00313914 == 0)
     {
       func_0006F4D0(1);
@@ -81,7 +83,7 @@ void func_000AD2F0(const char *title, const char *leftArg, const char *middleArg
   {
     func_00120EA0(0, 1, 1, 0);
     float y = ((((double) height) * D_001D27EC) + D_001D27D0) - (((double) itemHeight) * D_001D27EC);
-    float x = ((double) D_001D5274) - (((double) width) * D_001D27EC);
+    float x = new_var2 - (((double) width) * D_001D27EC);
     func_00120E50(((double) x) + leftWidth, y);
     func_00121990(separator);
     func_00120EA0(0, 1, 1, 0);
@@ -97,11 +99,11 @@ void func_000AD2F0(const char *title, const char *leftArg, const char *middleArg
   {
     func_00120EA0(0, 1, 1, 0);
     float y = ((((double) height) * D_001D27EC) + D_001D27D0) - (((double) itemHeight) * D_001D27EC);
-    float x = ((double) D_001D5274) - (((double) width) * D_001D27EC);
+    float x = new_var2 - (((double) width) * D_001D27EC);
     func_00120E50((((double) x) + middleWidth) + leftWidth, y);
     func_00121990(separator);
     func_00120EA0(0, 1, 1, 0);
-    func_00120E50(((func_001219C0(separator) + ((double) x)) + middleWidth) + leftWidth, y);
+    func_00120E50(((func_001219C0(separator) + ((double) x)) + (D_001D5274 = middleWidth)) + leftWidth, y);
     if (D_00313914 == 2)
     {
       func_0006F4D0(1);

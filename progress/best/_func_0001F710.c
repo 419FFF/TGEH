@@ -1,4 +1,4 @@
-/* _func_0001F710: the closest attempt so far, 71.1% match, by deep-permuter; it belongs in src/auto/text_0001F520.cpp */
+/* _func_0001F710: the closest attempt so far, 71.4% match, by deep-permuter; it belongs in src/auto/text_0001F520.cpp */
 
 void func_0001F710(int param_1)
 {
@@ -36,11 +36,13 @@ void func_0001F710(int param_1)
   int func_00046F90(...);
   int func_000120B0(...);
   extern int D_001D2F24;
+  undefined4 new_var4;
   int func_0012F120(...);
   int func_000475E0(...);
   int func_0004F0F0(...);
   int func_001105E0(...);
   int func_0004ED30(...);
+  longdouble lVar8;
   int func_00011D40(...);
   extern undefined4 D_001D31F8;
   int func_0004F310(...);
@@ -49,10 +51,10 @@ void func_0001F710(int param_1)
   bool bVar3;
   char cVar4;
   uint uVar5;
+  char *new_var3;
   int new_var;
   int iVar6;
   longdouble lVar7;
-  longdouble lVar8;
   bool local_79;
   int new_var2;
   undefined4 local_74;
@@ -112,6 +114,7 @@ void func_0001F710(int param_1)
     {
       uVar5 = func_00047960(param_1, new_var2 + 0x6c, *((undefined4 *) (new_var2 + 0x90)), *((undefined4 *) (new_var2 + 0x84)), 1, 0);
       local_74 = 1;
+      new_var3 = (char *) (D_00307DF8 + 0x175);
       iVar6 = func_000A2370(param_1 + 100);
       if (iVar6 == 0)
       {
@@ -126,7 +129,7 @@ void func_0001F710(int param_1)
           *((undefined4 *) (new_var2 + 0x98)) = 0x67;
           goto LAB_00002802;
         }
-        if (((*((char *) (D_00307DF8 + 0x175))) != '\0') || ((uVar5 & 0x20) == 0))
+        if (((*new_var3) != '\0') || ((uVar5 & 0x20) == 0))
         {
           func_0004F290(param_1);
           *((undefined4 *) (new_var2 + 0x98)) = 99;
@@ -173,6 +176,7 @@ void func_0001F710(int param_1)
       goto LAB_00002802;
     }
       break;
+      new_var4 = *((undefined4 *) (new_var2 + 0x84));
 
     case 0x68:
       if (D_00307D6C == '\0')
@@ -189,6 +193,9 @@ void func_0001F710(int param_1)
           ;
 
           ;
+          ;
+          ;
+          ;
         }
         else
         {
@@ -202,11 +209,11 @@ void func_0001F710(int param_1)
       iVar6 = func_000A1F50(*((undefined4 *) (new_var2 + 600)));
       if (iVar6 == 0)
       {
-        uVar5 = func_00047960(param_1, new_var2 + 0x6c, *((undefined4 *) (new_var2 + 0x90)), *((undefined4 *) (new_var2 + 0x84)), 1, 0);
+        uVar5 = func_00047960(param_1, new_var2 + 0x6c, *((undefined4 *) (new_var2 + 0x90)), new_var4, 1, 0);
         if (((uVar5 & 4) == 0) || bVar3)
         {
-          puVar2 = *((undefined4 **) (new_var2 + 0x50));
           func_000A22B0(param_1 + 100, 2, *puVar2, puVar2[1], puVar2[2], 0x3e4ccccd);
+          puVar2 = *((undefined4 **) (new_var2 + 0x50));
           func_00047040(*((undefined4 *) (new_var2 + 0x68)));
           *((undefined4 *) (new_var2 + 0x98)) = 0x66;
         }

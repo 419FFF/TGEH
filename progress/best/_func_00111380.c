@@ -1,4 +1,4 @@
-/* _func_00111380: the closest attempt so far, 62.1% match, by deep-permuter; it belongs in src/auto/text_00110E00.cpp */
+/* _func_00111380: the closest attempt so far, 89.9% match, by deep-permuter; it belongs in src/auto/text_00110370.cpp */
 
 bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
 {
@@ -12,6 +12,7 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   extern undefined4 D_00326138;
   extern undefined4 D_0032613C;
   extern undefined4 D_00326140;
+  volatile short new_var5;
   char func_00110940(float, float, float, float);
   void func_0012ED20(void *, void *, float);
   extern unsigned char D_00326144;
@@ -26,6 +27,7 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   undefined4 *puVar7;
   float lVar8;
   float local_ac;
+  undefined4 *new_var3;
   float local_a8;
   float local_a4;
   float local_a0;
@@ -37,12 +39,15 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   undefined4 normal[4];
   undefined4 c[4];
   undefined4 a[4];
+  undefined4 *new_var6;
   undefined4 b[4];
   undefined4 vertices[9];
+  unsigned char *new_var4;
   unsigned char edges[3][12];
   D_00326150 = 1e+06;
   a[0] = *param_3;
   a[1] = param_3[1];
+  new_var6 = b;
   a[2] = param_3[2];
   b[0] = param_3[4];
   b[1] = param_3[5];
@@ -60,15 +65,17 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   vertices[D_00326144] = a[D_00326144];
   vertices[1] = a[1];
   vertices[2] = a[2];
-  vertices[3] = b[D_00326144];
-  vertices[4] = b[1];
+  vertices[3] = new_var6[D_00326144];
+  vertices[4] = new_var6[1];
   vertices[5] = b[2];
   vertices[6] = c[D_00326144];
   vertices[7] = c[1];
   vertices[8] = c[2];
+  new_var3 = &c[D_00326144];
   func_0012E6D0(edges[D_00326144], &b[D_00326144], &a[D_00326144]);
-  func_0012E6D0(edges[1], &c[D_00326144], &b[D_00326144]);
-  func_0012E6D0(edges[2], &a[D_00326144], &c[D_00326144]);
+  new_var4 = &D_00326144;
+  func_0012E6D0(edges[1], new_var3, &b[*new_var4]);
+  func_0012E6D0(edges[2], &a[D_00326144], new_var3);
   func_0012EE00(&normal[D_00326144], edges[1], edges[D_00326144]);
   new_var2 = D_00326144;
   func_0012EA60(&normal[new_var2]);
@@ -187,12 +194,14 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
     do
     {
       func_0012EE00(&axis[new_var2], local_9c, puVar3);
+      local_88 = func_0012E8C0(&vertices[new_var2], &axis[new_var2]);
       func_0012EA60(&axis[new_var2]);
       lVar8 = func_0012E8C0(param_2, &axis[new_var2]);
       local_a0 = lVar8;
       ;
       iVar6 = 7;
       iVar4 = param_2;
+      new_var5 = iVar6;
       do
       {
         iVar4 = iVar4 + 0xc;
@@ -208,13 +217,13 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
         }
         iVar6 = iVar6 + (-1);
       }
-      while (iVar6 != new_var2);
-      lVar8 = func_0012E8C0(&vertices[new_var2], &axis[new_var2]);
+      while (new_var5 != new_var2);
+      lVar8 = local_88;
       local_ac = lVar8;
       local_a8 = lVar8;
       puVar5 = &vertices[3];
       iVar4 = 2;
-      new_var2 = iVar4 != new_var2;
+      new_var2 = ((0, iVar4)) != new_var2;
       do
       {
         lVar8 = func_0012E8C0(puVar5, &axis[new_var2]);

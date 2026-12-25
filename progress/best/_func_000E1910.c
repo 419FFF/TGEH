@@ -1,4 +1,4 @@
-/* _func_000E1910: the closest attempt so far, 98.1% match, by claude-opus-5-5-xhigh-1; it belongs in src/auto/text_000E1330.cpp */
+/* _func_000E1910: the closest attempt so far, 98.6% match, by claude-opus-5-5-xhigh-1; it belongs in src/auto/text_000E1330.cpp */
 
 void func_000E1910(float *a, float *b, float r1, float r2, int n, float t0, float t1, int color)
 {

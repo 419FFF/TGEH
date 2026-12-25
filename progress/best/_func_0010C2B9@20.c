@@ -1,135 +1,143 @@
-/* _func_0010C2B9@20: the closest attempt so far, 57.0% match, by deep-permuter; it belongs in src/auto/text_0010BA25.cpp */
+/* _func_0010C2B9@20: the closest attempt so far, 98.6% match, by permuter; it belongs in src/auto/text_0010BA25.cpp */
 
 int __stdcall func_0010C2B9(unsigned int flags, unsigned char *s1, int n1, unsigned char *s2, int n2)
 {
   extern unsigned int _D_001E6330[];
+  int new_var2;
   extern int _D_001E6730[];
-  unsigned char new_var[2];
-  unsigned char c2;
-  unsigned int u2;
-  unsigned int r = 0;
-  unsigned int k = (~(flags >> 12)) & 1;
-  unsigned int f1 = flags & 1;
-  flags &= 4;
+  unsigned long long new_var3;
+  unsigned int result = 0;
+  unsigned short new_var;
+  int wordSort = !(flags & 0x1000);
+  int ignoreCase = flags & 1;
+  int ignoreSymbols = flags & 4;
   if ((((s1 == 0) || (s2 == 0)) || (n1 < (-1))) || (n2 < (-1)))
   {
     func_0010AAA3(0x57);
     return 0;
   }
-  while (n1 != 0)
+  while ((n1 != 0) && (n2 != 0))
   {
-    if (n2 == 0)
+    unsigned char c1;
+    unsigned char c2;
+    unsigned short w1;
+    unsigned short w2;
+    unsigned int t1;
+    unsigned int t2;
+    c1 = *s1;
+    new_var3 = c1 == 0;
+    if (new_var3)
     {
       if ((*s2) == 0)
       {
-        goto l_b;
+        return _D_001E6730[result];
       }
-      return 1;
+      return (float) 1;
     }
-    new_var[0] = *s1;
-    if (new_var[0] == 0)
-    {
-      if ((*s2) != 0)
-      {
-        return 1;
-      }
-      return _D_001E6730[r];
-    }
-    c2 = *s2;
+    c2 = (w2 = *s2);
     if (c2 == 0)
     {
       return 3;
     }
-    new_var[1] = _D_001E6330[new_var[0]];
-    u2 = _D_001E6330[c2];
-    if (k != 0)
+    w1 = c1;
+    t1 = _D_001E6330[w1];
+    t2 = _D_001E6330[w2];
+    new_var2 = 0x100000;
+    if (wordSort)
     {
-      if ((new_var[1] & 0x10000) != 0)
+      if (t1 & 0x10000)
       {
-        if ((u2 & 0x10000) == 0)
+        if (t2 & 0x10000)
         {
-          if (r == 0)
+          if (t1 < t2)
           {
-            r = 4;
+            result = 7;
           }
-          r |= 1;
-          goto l_64;
-        }
-        if (new_var[1] < u2)
-        {
-          r = 7;
+          else
+            if (t1 > t2)
+          {
+            result = 0xb;
+          }
+          s1++;
+          n1--;
+          s2++;
+          n2--;
         }
         else
-          if (u2 < new_var[1])
         {
-          r = 0xb;
+          if (result == 0)
+          {
+            result = 4;
+          }
+          result |= 1;
+          s1++;
+          n1--;
         }
-        goto l_c1;
+        if (w2)
+        {
+          continue;
+        }
+        else
+        {
+          continue;
+        }
       }
-      if ((u2 & 0x10000) == 0)
+      if ((t2 & 0x10000) != 0)
       {
-        goto l_83;
+        if (result == 0)
+        {
+          result = 8;
+        }
+        result |= 2;
+        s2++;
+        n2--;
+        continue;
       }
-      if (r == 0)
-      {
-        r = 8;
-      }
-      r |= 2;
-      goto l_c7;
     }
-    l_83:
-    if (flags != 0)
+    if (ignoreSymbols)
     {
-      if ((new_var[1] & 0x20000) != 0)
+      if (t1 & 0x20000)
       {
-        goto l_64;
+        s1++;
+        n1--;
+        continue;
       }
-      if ((u2 & 0x20000) != 0)
+      if (t2 & 0x20000)
       {
-        goto l_c7;
+        s2++;
+        n2--;
+        continue;
       }
     }
-
-    if (f1 != 0)
+    new_var = w1;
+    if (ignoreCase)
     {
-      if ((new_var[1] & 0x100000) != 0)
+      if (t1 & new_var2)
       {
-        new_var[1] = (new_var[0] + 0x20) | 0x80000;
+        t1 = (new_var + 0x20) | 0x80000;
       }
-      if ((u2 & 0x100000) != 0)
+      if (t2 & 0x100000)
       {
-        u2 = (c2 + 0x20) | 0x80000;
+        t2 = (w2 + 0x20) | 0x80000;
       }
     }
-    if (new_var[1] < u2)
+    if (t1 < t2)
     {
       return 1;
     }
-    if (u2 < new_var[1])
+    if (t1 > t2)
     {
       return 3;
     }
-    l_c1:
     s1++;
-
     n1--;
-    goto l_c7;
-    l_64:
-    s1++;
-
-    n1--;
-    continue;
-    l_c7:
     s2++;
-
     n2--;
   }
 
-  if (n2 == 0)
+  if ((n1 == 0) && (n2 == 0))
   {
-    l_b:
-    return _D_001E6730[r];
-
+    return _D_001E6730[result];
   }
-  return ((((unsigned long long) n1) == 0) * 2) + 1;
+  return (n1 == 0) ? (3) : (1);
 }

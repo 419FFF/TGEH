@@ -2,6 +2,8 @@
 
 void func_000D9430(void)
 {
+    int func_001031C0(...);
+    int func_00103990(...);
   extern char D_001DB330, D_001D7F04, D_001DB324, D_001DB318, D_001D7F1C, D_001DB30C;
   extern char *D_001E5394[];
   extern int D_001E53C0[][3];

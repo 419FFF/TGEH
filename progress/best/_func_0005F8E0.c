@@ -1,46 +1,54 @@
-/* _func_0005F8E0: the closest attempt so far, 55.9% match, by deep-permuter; it belongs in src/auto/text_0005EB20.cpp */
+/* _func_0005F8E0: the closest attempt so far, 88.9% match, by deep-permuter; it belongs in src/auto/text_0005F8E0.cpp */
 
-unsigned char __cdecl _func_0005F8E0(int p, int q, float *out, int axis)
+bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
 {
-  float v[12];
-  double t;
-  double d;
-  int n = 0;
-  func_0012F810(v, p, q);
-  func_0012F810(v + 4, p + 0x10, q);
-  func_0012F810(v + 8, p + 0x20, q);
-  d = v[5 - axis] - v[1 - axis];
- goto dummy_label_450445; dummy_label_450445: ;
+  extern float D_001D27B8;
+  float *new_var2;
+  int func_0012F810(...);
+  float v[3][4];
+  float d;
+  float (*new_var)[4];
+  float t;
+  int n;
+  int other;
+  func_0012F810(v[0], tri[0], matrix);
+  func_0012F810(v[1], tri[1], matrix);
+  func_0012F810(v[2], tri[2], matrix);
+  n = 0;
+  new_var = v;
+  other = 1 - axis;
+  new_var2 = new_var[1];
+  d = new_var2[1 - axis] - new_var[0][other];
   if (d != D_001D27B8)
   {
-    t = v[5 - axis] / d;
-    if ((t >= D_001D27B8) && (t <= D_001D27B0))
+    t = new_var2[1 - axis] / d;
+    if ((t >= D_001D27B8) && (t <= 1.0f))
     {
-      out[0] = (t * v[axis]) + ((D_001D27B0 - t) * v[axis + 4]);
-      out[1] = (t * v[2]) + ((D_001D27B0 - t) * v[6]);
-      ++n;
+      out[n][0] = ((1.0f - t) * new_var[1][axis]) + (t * new_var[0][axis]);
+      out[n][1] = ((1.0f - t) * new_var2[2]) + (t * new_var[0][2]);
+      n++;
     }
   }
-  d = v[9 - axis] - v[5 - axis];
+  d = new_var[2][1 - axis] - new_var[1][other];
   if (d != D_001D27B8)
   {
-    t = v[9 - axis] / d;
-    if ((t >= D_001D27B8) && (t <= D_001D27B0))
+    t = new_var[2][1 - axis] / d;
+    if ((t >= D_001D27B8) && (t <= 1.0f))
     {
-      out[n * 2] = ((D_001D27B0 - t) * v[axis + 8]) + (t * v[axis + 4]);
-      out[(n * 2) + 1] = ((D_001D27B0 - t) * v[10]) + (t * v[6]);
-      ++n;
+      out[n][0] = ((1.0f - t) * new_var[2][axis]) + (t * new_var[1][axis]);
+      out[n][1] = ((1.0f - t) * new_var[2][2]) + (t * new_var2[2]);
+      n++;
     }
   }
-  d = v[1 - axis] - v[9 - axis];
-  if (d != D_001D27B8)
+  d = new_var[0][1 - axis] - new_var[2][other];
+  if (((double) d) != D_001D27B8)
   {
-    t = v[1 - axis] / d;
-    if ((t >= D_001D27B8) && (t <= D_001D27B0))
+    t = new_var[0][1 - axis] / d;
+    if ((t >= D_001D27B8) && (t <= 1.0f))
     {
-      out[n * 2] = ((D_001D27B0 - t) * v[axis]) + (t * v[axis + 8]);
-      out[(n * 2) + 1] = ((D_001D27B0 - t) * v[2]) + (t * v[10]);
-      ++n;
+      out[n][0] = ((1.0f - t) * new_var[0][axis]) + (t * new_var[2][axis]);
+      out[n][1] = ((1.0f - t) * new_var[0][2]) + (t * new_var[2][2]);
+      n++;
     }
   }
   return n == 2;

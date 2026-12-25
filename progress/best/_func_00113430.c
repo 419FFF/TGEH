@@ -1,161 +1,53 @@
-/* _func_00113430: the closest attempt so far, 90.9% match, by deep-permuter; it belongs in src/auto/text_001127A0.cpp */
+/* _func_00113430: the closest attempt so far, 99.5% match, by claude-sonnet-5-6-medium-5; it belongs in src/auto/text_001127A0.cpp */
 
-void func_00113430(int *p)
+void func_00113430(SkelSrc_00113430 *p)
 {
-  int *new_var;
-  int func_00116A90(...);
-  int func_0011B4F0(...);
+  void *func_00116A90(int, int, int);
+  int func_0011B4F0(char *, char *);
   int func_0012F2E0(...);
   int func_00116FB0(...);
-  int r = func_00116A90(0x4c, 1, 1);
-  new_var = (int *) (r + 8);
-  *((int *) p[2]) = r;
-  *((int *) (r + 4)) = p[0];
-  *((int *) (r + 8)) = func_00116A90(p[0] * 0xf0, 1, 1);
-  unsigned i;
-  unsigned j;
-  unsigned k;
-  unsigned n;
-  int a = 0;
-  int b;
-  i = 0;
-  if (i < (*((unsigned *) (r + 4))))
-  {
-    b = 0;
-    do
-    {
-      char *src = (char *) (p[1] + a);
-      char *dst = (char *) ((*new_var) + b);
-      char c;
-      do
-      {
-        c = *(src++);
-        *(dst++) = c;
-      }
-      while (c);
-      *((int *) (((*((int *) (r + 8))) + b) + 0x2c)) = -1;
-      for (j = 0; 0, j < (*((unsigned *) (r + 4))); ++j)
-      {
-        if ((i != j) && (!func_0011B4F0((p[1] + a) + 0x20, p[1] + (j * 0x110))))
-        {
-          *((unsigned *) (((*new_var) + b) + 0x2c)) = j;
-          break;
-        }
-      }
+  Skel_00113430 *s = (Skel_00113430 *)func_00116A90(0x4c, 1, 1);
+  unsigned int i, j, k, n;
 
-      ++i;
-      a += 0x110;
-      b += 0xf0;
+  *p->out = s;
+  s->count = p->count;
+  s->nodes = (SkelNode_00113430 *)func_00116A90(p->count * 0xf0, 1, 1);
+  for (i = 0; i < s->count; i++) {
+    strcpy(s->nodes[i].name, p->nodes[i].name);
+    s->nodes[i].parent = -1;
+    for (j = 0; j < s->count; j++) {
+      if (i != j && !func_0011B4F0(p->nodes[i].parentName, p->nodes[j].name)) {
+        s->nodes[i].parent = j;
+        break;
+      }
     }
-    while (i < (*((unsigned *) (r + 4))));
   }
-  n = 0;
-  while (n < (*((unsigned *) (r + 4))))
-  {
-    for (j = 0; j < (*((unsigned *) (r + 4))); ++j)
-    {
-      for (k = 0; k < n; ++k)
-      {
-        if ((*((unsigned char *) ((r + 12) + k))) == j)
-        {
-          break;
-        }
-      }
-
-      if (k < n)
-      {
-        continue;
-      }
-      unsigned parent = *((unsigned *) (((*new_var) + (j * 0xf0)) + 0x2c));
-      if (parent != (-1))
-      {
-        for (k = 0; k < n; ++k)
-        {
-          if ((*((unsigned char *) ((r + 12) + k))) == parent)
-          {
-            break;
-          }
-        }
-
-        if (k >= n)
-        {
+  for (n = 0; n < s->count;) {
+    for (j = 0; j < s->count; j++) {
+      for (k = 0; k < n; k++)
+        if (s->order[k] == j) break;
+      if (k < n) continue;
+      int parent = s->nodes[j].parent;
+      if (parent != -1) {
+        for (k = 0; k < n; k++)
+          if (s->order[k] == parent) break;
+        if (k >= n) {
           j = parent - 1;
           continue;
         }
       }
-      *((unsigned char *) ((r + 12) + (n++))) = (unsigned char) j;
-    }
-
-  }
-
-  for (i = 0; i < (*((unsigned *) (r + 4))); ++i)
-  {
-    unsigned idx = *((unsigned char *) ((r + 12) + i));
-    int base = p[1];
-    int off = idx * 0xf0;
-    int parent = *((int *) (((*((int *) (r + 8))) + off) + 0x2c));
-    int out = (*((int *) (r + 8))) + off;
-    int in = idx * 0x110;
-    int *dst = (int *) out;
-    int *src = (int *) ((base + in) + 0x40);
-    dst[12] = src[0];
-    dst[13] = src[1];
-    dst[14] = src[2];
-    dst[15] = src[3];
-    dst[16] = src[4];
-    dst[17] = src[5];
-    dst[18] = src[6];
-    dst[19] = src[7];
-    dst[20] = src[8];
-    dst[21] = src[9];
-    dst[22] = src[10];
-    dst[23] = src[11];
-    dst[24] = src[12];
-    dst[25] = src[13];
-    dst[26] = src[14];
-    dst[27] = src[15];
-    dst = (int *) (((*((int *) (r + 8))) + off) + 0x70);
-    src = (int *) ((p[1] + in) + 0x80);
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
-    dst[3] = src[3];
-    dst[4] = src[4];
-    dst[5] = src[5];
-    dst[6] = src[6];
-    dst[7] = src[7];
-    dst[8] = src[8];
-    dst[9] = src[9];
-    dst[10] = src[10];
-    dst[11] = src[11];
-    dst[12] = src[12];
-    dst[13] = src[13];
-    dst[14] = src[14];
-    dst[15] = src[15];
-    dst = (int *) (((*new_var) + off) + 0xb0);
-    src = (int *) ((p[1] + in) + 0x40);
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
-    dst[3] = src[3];
-    dst[4] = src[4];
-    dst[5] = src[5];
-    dst[6] = src[6];
-    dst[7] = src[7];
-    dst[8] = src[8];
-    dst[9] = src[9];
-    dst[10] = src[10];
-    dst[11] = src[11];
-    dst[12] = src[12];
-    dst[13] = src[13];
-    dst[14] = src[14];
-    dst[15] = src[15];
-    if (parent != (-1))
-    {
-      func_0012F2E0(((*((int *) (r + 8))) + off) + 0xb0, ((*((int *) (r + 8))) + (parent * 0xf0)) + 0x70);
+      s->order[n++] = j;
     }
   }
-
-  func_00116FB0(p[1]);
+  for (unsigned int m = 0; m < s->count; m++) {
+    int idx = s->order[m];
+    int parent = s->nodes[idx].parent;
+    s->nodes[idx].m30 = p->nodes[idx].m40;
+    s->nodes[idx].m70 = p->nodes[idx].m80;
+    s->nodes[idx].mb0 = p->nodes[idx].m40;
+    if (parent != -1)
+      func_0012F2E0(&s->nodes[idx].mb0, &s->nodes[parent].m70);
+  }
+  func_00116FB0(p->nodes);
   func_00116FB0(p);
 }

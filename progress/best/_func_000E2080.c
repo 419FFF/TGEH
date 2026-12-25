@@ -1,4 +1,4 @@
-/* _func_000E2080: the closest attempt so far, 84.7% match, by deep-permuter; it belongs in src/auto/text_000E2080.cpp */
+/* _func_000E2080: the closest attempt so far, 85.0% match, by deep-permuter; it belongs in src/auto/text_000E2080.cpp */
 
 void func_000E2080(void *pv, int flag)
 {
@@ -196,7 +196,8 @@ void func_000E2080(void *pv, int flag)
       f += 24;
       col += 24;
       pf += 24;
-      *pf = (*pf) + 200.0f;
+      *pf = 200.0f;
+      *pf = (*pf) + (*pf);
       type = e[0x120 + e[0x126]];
     }
     else

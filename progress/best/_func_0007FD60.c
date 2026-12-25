@@ -1,4 +1,4 @@
-/* _func_0007FD60: the closest attempt so far, 98.5% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_0007F4C0.cpp */
+/* _func_0007FD60: the closest attempt so far, 99.9% match, by claude-sonnet-5-6-medium-5; it belongs in src/auto/text_0007F4C0.cpp */
 
 void func_0007FD60(int *p,unsigned int q){
  int func_0011CD40(...),func_0011CDF0(...),func_0011CE10(...),func_0011CE20(...),func_0011CE30(...),func_0011CE50(...),func_0011CF30(...),func_0011CFC0(...);
@@ -27,7 +27,7 @@ void func_0007FD60(int *p,unsigned int q){
  {float f=*(float*)(*(int*)(*p+4)+44);*(float*)(*(int*)(*p+12)+44)=(long double)f*D_001D2BB4;}
  {float f=*(float*)(*(int*)(*p+4)+48);*(float*)(*(int*)(*p+12)+48)=(long double)f*D_001D2BB4;}
  *(int*)(*(int*)(*p+12)+52)=0x3f800000;
- {float f=*(float*)(*(int*)(*p+4)+56);*(float*)(*(int*)(*p+12)+56)=(long double)f*D_001D2BB4;}
+ {int s=*(int*)(*p+4);int d=*(int*)(*p+12);float f=*(float*)(s+56);_ReadWriteBarrier();*(float*)(d+56)=(long double)f*D_001D2BB4;}
  {float f=*(float*)(*(int*)(*p+4)+60);*(float*)(*(int*)(*p+12)+60)=(long double)f*D_001D2BB4;}
  *(int*)(*(int*)(*p+12)+64)=0x3f800000;
  {float f=*(float*)(*(int*)(*p+4)+68);*(float*)(*(int*)(*p+12)+68)=(long double)f*D_001D2BB4;}
@@ -42,9 +42,11 @@ void func_0007FD60(int *p,unsigned int q){
  {float f=*(float*)(*(int*)(*p+4)+104);*(float*)(*(int*)(*p+12)+104)=(long double)f*D_001D2BB4;}
  {float f=*(float*)(*(int*)(*p+4)+108);*(float*)(*(int*)(*p+12)+108)=(long double)f*D_001D2BB4;}
  *(int*)(*(int*)(*p+12)+112)=0x3f800000;
+ _ReadWriteBarrier();
+ i=0;
  {float f=*(float*)(*(int*)(*p+4)+116);*(float*)(*(int*)(*p+12)+116)=(long double)f*D_001D2BB4;}
  *(int*)(*(int*)(*p+20))=0x3f800000;*(int*)(*(int*)(*p+20)+4)=0x3f800000;*(int*)(*(int*)(*p+20)+8)=0x3f800000;*(int*)(*(int*)(*p+20)+12)=0x3f800000;
- i=0;do{
+ do{
  *(float*)(*(int*)(*p+28)+i)=(func_00131760()+D_001D27B0)*D_001D313C;
  int *a=(int*)(*(int*)(*p+28)+i);int *b=(int*)(*(int*)(*p+28)+i);i+=8;b[1]=*a;
  }while(i<32);

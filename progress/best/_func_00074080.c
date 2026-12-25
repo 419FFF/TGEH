@@ -1,4 +1,4 @@
-/* _func_00074080: the closest attempt so far, 33.5% match, by deep-permuter; it belongs in src/auto/text_000727F0.cpp */
+/* _func_00074080: the closest attempt so far, 35.2% match, by deep-permuter; it belongs in src/auto/text_000727F0.cpp */
 
 void _func_00074080(int param_1)
 {
@@ -33,8 +33,8 @@ void _func_00074080(int param_1)
   extern unsigned int D_001D6060;
   extern unsigned int D_001D6050;
   extern unsigned int D_001D6024;
-  extern unsigned int D_001D601C;
   extern unsigned int D_001D6038;
+  extern unsigned int D_001D601C;
   extern unsigned int D_001D6030;
   extern float D_001D2804;
   extern float D_001D605C;
@@ -42,8 +42,8 @@ void _func_00074080(int param_1)
   unsigned char local[75];
   unsigned char *p;
   int i;
-  int state;
-  unsigned int sel;
+  s32 state;
+  int sel;
   float y;
   memcpy(local, &D_001D6080, 75);
   if (param_1 == 0xffffffff)
@@ -105,7 +105,7 @@ void _func_00074080(int param_1)
       case 2:
         _func_000737F0(&D_001D6060, D_002FA3E0, 295.0f, sel);
         sel = (D_002FA5D0 == 1) && (D_002FA5CC == 3);
-        y = D_002FA3E0 + D_001D605C;
+        y = (u32)D_002FA3E0 + D_001D605C;
         _func_000737F0(&D_001D6050, y, 295.0f, sel);
         break;
 
@@ -194,7 +194,7 @@ void _func_00074080(int param_1)
           return;
         }
           ((unsigned char *) (&D_002FA5D4))[D_002FA5C8] = (unsigned char) (D_002FA5D0 + 'J');
-          D_002FA5C8++;
+          D_002FA5C8 += 1;
           return;
 
         case 2:
@@ -207,7 +207,7 @@ void _func_00074080(int param_1)
         case 3:
           if (D_002FA5D0 == 0)
         {
-          if (D_002FA5C8 > 0)
+          if (0 < D_002FA5C8)
           {
             --D_002FA5C8;
           }

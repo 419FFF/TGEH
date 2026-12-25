@@ -1,92 +1,90 @@
-/* _func_00096090: the closest attempt so far, 98.2% match, by codex-gpt-6-sol-medium-1; it belongs in src/auto/text_00096090.cpp */
+/* _func_00096090: the closest attempt so far, 98.4% match, by claude-opus-5-6-low-1; it belongs in src/auto/text_00096090.cpp */
 
 void func_00096090(void)
 {
-  extern int *D_00307C0C;
   int func_00117100(...);
   int func_00116A90(...);
   int func_00117130(...);
   int func_00124BF0(...);
   int func_00116FB0(...);
-  int *piVar1;
-  int iVar2;
-  uint uVar3;
-  int iVar4;
-  undefined4 uVar5;
-  int iVar6;
-  int *piVar7;
-  float fVar8;
-  int iVar9;
-  int iVar10;
-  uint local_10;
-  short local_4;
-  
-  local_10 = 0;
+  int *model;
+  int nodes;
+  uint i;
+  int sorted;
+  int palette;
+  int groups;
+  int *link;
+  float value;
+  int unique;
+  int offset;
+  int used;
+  uint g;
+  short last;
+
+  g = 0;
   if ((uint)D_00307C0C[2] > 0) {
-    iVar10 = 0x24;
+    offset = 0x24;
     do {
       func_00117100();
-      iVar2 = func_00116A90(*(int *)(iVar10 + *D_00307C0C) * 0xc,1,0);
+      nodes = func_00116A90(*(int *)(offset + *D_00307C0C) * 0xc, 1, 0);
       func_00117130();
-      piVar1 = D_00307C0C;
-      iVar6 = *D_00307C0C;
-      uVar3 = 0;
-      if (*(uint *)(iVar10 + iVar6) > 0) {
-        piVar7 = (int *)(iVar2 + 4);
+      model = D_00307C0C;
+      groups = *model;
+      i = 0;
+      if (*(uint *)(groups + offset) > 0) {
+        link = (int *)(nodes + 4);
         do {
-          int sample = *(ushort *)(*(int *)(iVar10 + -4 + iVar6) + uVar3 * 2);
-          fVar8 = (float)sample;
-          int bits = *(int *)&fVar8;
+          int sample = *(ushort *)(*(int *)(offset + -4 + groups) + i * 2);
+          value = (float)sample;
+          int bits = *(int *)&value;
           if ((bits & 0x80000000) != 0) bits = ~bits; else bits ^= 0x80000000;
-          piVar7[-1] = bits;
-          *piVar7 = (int)(piVar7 + 2);
-          *(undefined2 *)(piVar7 + 1) = *(undefined2 *)(*(int *)(iVar10 + -4 + *piVar1) + uVar3 * 2)
-          ;
-          iVar6 = *piVar1;
-          uVar3 = uVar3 + 1;
-          piVar7 = piVar7 + 3;
-        } while (uVar3 < *(uint *)(iVar10 + iVar6));
+          link[-1] = bits;
+          *link = (int)(link + 2);
+          *(ushort *)(link + 1) = *(ushort *)(*(int *)(*model + offset + -4) + i * 2);
+          groups = *model;
+          i = i + 1;
+          link = link + 3;
+        } while (i < *(uint *)(groups + offset));
       }
-      *(undefined4 *)(iVar2 + -8 + uVar3 * 0xc) = 0;
-      iVar4 = func_00124BF0(iVar2);
-      iVar9 = 0;
-      uVar3 = 0;
-      iVar6 = iVar4;
-      if (*(uint *)(iVar10 + *D_00307C0C) > 0) {
+      *(int *)(nodes + -8 + i * 0xc) = 0;
+      sorted = func_00124BF0(nodes);
+      unique = 0;
+      i = 0;
+      groups = sorted;
+      if (*(uint *)(offset + *D_00307C0C) > 0) {
         do {
-          if (iVar6 == 0) break;
-          if ((uVar3 == 0) || (*(short *)(iVar6 + 8) != local_4)) {
-            iVar9 = iVar9 + 1;
+          if (groups == 0) break;
+          if ((i == 0) || (*(short *)(groups + 8) != last)) {
+            unique = unique + 1;
           }
-          local_4 = *(short *)(iVar6 + 8);
-          iVar6 = *(int *)(iVar6 + 4);
-          uVar3 = uVar3 + 1;
-        } while (uVar3 < *(uint *)(iVar10 + *D_00307C0C));
+          last = *(short *)(groups + 8);
+          groups = *(int *)(groups + 4);
+          i = i + 1;
+        } while (i < *(uint *)(offset + *D_00307C0C));
       }
-      uVar5 = func_00116A90(iVar9 * 2,1,0);
-      piVar1 = D_00307C0C;
-      *(undefined4 *)(iVar10 + 4 + *D_00307C0C) = uVar5;
-      uVar3 = 0;
-      *(undefined4 *)(iVar10 + 8 + *piVar1) = 0;
-      iVar6 = *piVar1;
-      if (*(uint *)(iVar10 + iVar6) > 0) {
+      palette = func_00116A90(unique * 2, 1, 0);
+      model = D_00307C0C;
+      *(int *)(offset + 4 + *D_00307C0C) = palette;
+      i = 0;
+      *(int *)(*model + offset + 8) = 0;
+      groups = *model;
+      if (*(uint *)(groups + offset) > 0) {
         do {
-          if (iVar4 == 0) break;
-          if ((uVar3 == 0) || (*(short *)(iVar4 + 8) != local_4)) {
-            *(undefined2 *)(*(int *)(iVar10 + 4 + iVar6) + *(int *)(iVar10 + 8 + iVar6) * 2) =
-                 *(undefined2 *)(iVar4 + 8);
-            *(int *)(iVar10 + 8 + *piVar1) = *(int *)(iVar10 + 8 + *piVar1) + 1;
+          if (sorted == 0) break;
+          if ((i == 0) || (*(short *)(sorted + 8) != last)) {
+            *(ushort *)(*(int *)(offset + 4 + groups) + *(int *)(offset + 8 + groups) * 2) = *(ushort *)(sorted + 8);
+            used = *(int *)(*model + offset + 8);
+            *(int *)(*model + offset + 8) = used + 1;
           }
-          iVar6 = *piVar1;
-          local_4 = *(short *)(iVar4 + 8);
-          iVar4 = *(int *)(iVar4 + 4);
-          uVar3 = uVar3 + 1;
-        } while (uVar3 < *(uint *)(iVar10 + iVar6));
+          groups = *model;
+          last = *(short *)(sorted + 8);
+          sorted = *(int *)(sorted + 4);
+          i = i + 1;
+        } while (i < *(uint *)(groups + offset));
       }
-      func_00116FB0(iVar2);
-      local_10 = local_10 + 1;
-      iVar10 = iVar10 + 0x30;
-    } while (local_10 < (uint)D_00307C0C[2]);
+      func_00116FB0(nodes);
+      g = g + 1;
+      offset = offset + 0x30;
+    } while (g < (uint)D_00307C0C[2]);
   }
-  return;
 }

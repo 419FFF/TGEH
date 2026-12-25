@@ -1,4 +1,4 @@
-/* _func_0011DF50: the closest attempt so far, 77.4% match, by deep-permuter; it belongs in src/auto/text_0011DF00.cpp */
+/* _func_0011DF50: the closest attempt so far, 85.6% match, by deep-permuter; it belongs in src/auto/text_0011DF00.cpp */
 
 bool func_0011DF50(char *emitter, char *render, float *pose)
 {
@@ -81,7 +81,7 @@ bool func_0011DF50(char *emitter, char *render, float *pose)
 
     }
     unsigned i = 0;
-    if (i < (*((unsigned *) (emitter + 0x15c))))
+    if ((i + 1) <= (*((unsigned *) (emitter + 0x15c))))
     {
       unsigned offset = 0;
       do

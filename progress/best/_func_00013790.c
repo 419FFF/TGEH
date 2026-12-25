@@ -1,125 +1,58 @@
-/* _func_00013790: the closest attempt so far, 91.9% match, by deep-permuter; it belongs in src/auto/text_00013140.cpp */
+/* _func_00013790: the closest attempt so far, 99.4% match, by claude-opus-5-6-low-2; it belongs in src/auto/text_000131E0.cpp */
 
-void func_00013790(int param_1)
+void func_00013790(Actor13790 *actor)
 {
-  int func_0009C8B0(...);
-  int func_0009D110(...);
+  void func_0009C8B0(Actor13790 *, int, V4_13790);
+  char func_0009D110(Actor13790 *, float *);
   int func_001105E0(...);
   int func_00110000(...);
   int func_00088A50(...);
   int func_0009D280(...);
-  int func_000F8FA0(...);
-  extern int D_00307DF8;
-  extern int D_00308158;
+  extern Slots13790 *D_00308158;
   extern int D_003251D4;
-  extern char D_001E3628;
-  extern char D_001E3620;
-  unsigned int uVar7;
-  unsigned int local_54;
-  int iVar3;
-  int iVar5;
-  int iVar6;
-  int *new_var;
-  int *puVar8;
-  unsigned short *puVar4;
-  __declspec(align(16)) char local_50[64];
-  int new_var2;
-  unsigned int bVar9;
-  iVar3 = 0;
-  new_var = (int *) (param_1 + 0x24);
-  new_var2 = param_1 + 0x24;
-  iVar5 = 0;
-  for (uVar7 = 0; uVar7 < (*((unsigned short *) ((*((int *) (param_1 + 0x1c))) + 4))); uVar7++, iVar5 += 0x18)
-  {
-    if (1)
-    {
-      iVar6 = (*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + iVar5;
-      if ((*((short *) (iVar6 + 4))) == 2)
-      {
-        switch (*((unsigned short *) (iVar6 + 6)))
-        {
-          case 0:
-            *((int *) (iVar3 + (*((int *) (param_1 + 0x24))))) = *((int *) (iVar6 + 8));
-            break;
+  __declspec(align(16)) float matrix[13];
+  unsigned int i;
+  int n;
 
-          case 2:
-            *((int *) (iVar3 + (*((int *) (param_1 + 0x24))))) = *((int *) (iVar6 + 8));
-            *((int *) ((iVar3 + 4) + (*((int *) (param_1 + 0x24))))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0xc) + iVar5));
-            *((int *) ((iVar3 + 8) + (*((int *) new_var2)))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0x10) + iVar5));
-            *((int *) ((iVar3 + 0xc) + (*((int *) (param_1 + 0x24))))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0x14) + iVar5));
-            break;
-
-          case 3:
-            *((int *) (iVar3 + (*((int *) (param_1 + 0x24))))) = *((int *) (iVar6 + 8));
-            *((int *) ((iVar3 + 4) + (*((int *) (param_1 + 0x24))))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0xc) + iVar5));
-            *((int *) ((iVar3 + 8) + (*((int *) (param_1 + 0x24))))) = *((int *) (((*((int *) ((*((int *) (param_1 + 0x1c))) + 8))) + 0x10) + iVar5));
-            break;
-
-        }
-
-        iVar3 += 0x10;
+  n = 0;
+  for (i = 0; i < actor->defaults->count; i++) {
+    if (actor->defaults->params[i].kind == 2) {
+      switch (actor->defaults->params[i].type) {
+      case 0:
+        actor->values[n].a = actor->defaults->params[i].value.a;
+        break;
+      case 2:
+        actor->values[n].a = actor->defaults->params[i].value.a;
+        actor->values[n].b = actor->defaults->params[i].value.b;
+        actor->values[n].c = actor->defaults->params[i].value.c;
+        actor->values[n].d = actor->defaults->params[i].value.d;
+        break;
+      case 3:
+        actor->values[n].a = actor->defaults->params[i].value.a;
+        actor->values[n].b = actor->defaults->params[i].value.b;
+        actor->values[n].c = actor->defaults->params[i].value.c;
+        break;
       }
+      n++;
     }
   }
-
-  iVar3 = 0;
-  if (((*((int *) (param_1 + 0x20))) != 0) && ((local_54 = 0, (*((unsigned short *) ((*((int *) (param_1 + 0x20))) + 0xe))) > 0)))
-  {
-    do
-    {
-      iVar5 = *((int *) ((*((int *) (param_1 + 0x20))) + 0x10));
-      puVar8 = (int *) (iVar5 + iVar3);
-      if ((*((short *) ((iVar5 + 6) + iVar3))) != 1)
-      {
-        func_0009C8B0(param_1, *puVar8, *((V4_13790 *) (puVar8 + 2)));
-      }
-      local_54++;
-      iVar3 += 0x18;
+  if (actor->overrides) {
+    for (i = 0; i < actor->overrides->count; i++) {
+      if (actor->overrides->params[i].type != 1)
+        func_0009C8B0(actor, actor->overrides->params[i].id, actor->overrides->params[i].value);
     }
-    while (local_54 < (*((unsigned short *) ((*((int *) (param_1 + 0x20))) + 0xe))));
   }
-  if (func_0009D110(param_1, local_50) != 0)
-  {
-    func_001105E0(*((int *) (param_1 + 0x2c)), local_50, 1);
-    func_00110000(*((int *) (param_1 + 0x2c)));
+  if (func_0009D110(actor, matrix)) {
+    func_001105E0(actor->model, matrix, 1);
+    func_00110000(actor->model);
   }
-  memset((void *) (param_1 + 0x150), 0, 0x2c);
-  func_00088A50(*((int *) (param_1 + 0x2c)), 0x3f800000, 1);
-  bVar9 = *((unsigned char *) (param_1 + 0x15));
-  func_0009D280(param_1);
-  uVar7 = bVar9;
-  if (((param_1 != D_00307DF8) || (uVar7 == 0x15)) || (uVar7 == 0))
-  {
-    int f = *((int *) ((&D_001E3628) + ((*((unsigned char *) (param_1 + 0x15))) * 0xc)));
-    if (f)
-    {
-      ((void (*)(int)) f)(param_1);
-    }
-    *((unsigned char *) (param_1 + 0x15)) = (unsigned char) bVar9;
-    f = *((int *) ((&D_001E3620) + (uVar7 * 0xc)));
-    if (f != 0)
-    {
-      ((void (*)(int)) f)(param_1);
-    }
-    func_000F8FA0(param_1);
-  }
-  *((unsigned char *) (param_1 + 0x11)) &= 0xfe;
-  uVar7 = 0;
-  if ((*((int *) ((*((int *) (D_00308158 + 0x1c))) + 0x14))) != 0)
-  {
-    iVar5 = 0;
-    iVar3 = D_00308158;
-    do
-    {
-      puVar4 = (unsigned short *) ((*((int *) (iVar3 + 0x28))) + iVar5);
-      if (((*((unsigned short *) (((*((int *) (iVar3 + 0x28))) + 2) + iVar5))) == D_003251D4) && ((*((int *) (puVar4 + 2))) == param_1))
-      {
-        *puVar4 = 1;
-        iVar3 = D_00308158;
-      }
-      uVar7++;
-      iVar5 += 0x40;
-    }
-    while (uVar7 < (*((unsigned int *) ((*((int *) (iVar3 + 0x1c))) + 0x14))));
+  memset(actor->unk150, 0, sizeof(actor->unk150));
+  func_00088A50(actor->model, 0x3f800000, 1);
+  func_0009D280(actor);
+  set_state_13790(actor, actor->state);
+  actor->flags &= ~1;
+  for (i = 0; i < D_00308158->info->count; i++) {
+    if (D_00308158->slots[i].id == D_003251D4 && D_00308158->slots[i].actor == actor)
+      D_00308158->slots[i].used = 1;
   }
 }

@@ -1,4 +1,4 @@
-/* _func_001293C0: the closest attempt so far, 81.6% match, by deep-permuter; it belongs in src/auto/text_00129090.cpp */
+/* _func_001293C0: the closest attempt so far, 82.7% match, by deep-permuter; it belongs in src/auto/text_00129090.cpp */
 
 void func_001293C0(int param_1, int param_2, int param_3, volatile unsigned char param_4)
 {
@@ -10,7 +10,7 @@ void func_001293C0(int param_1, int param_2, int param_3, volatile unsigned char
   int func_00116A90(...);
   unsigned int n;
   char buf[256];
-  unsigned int i;
+  long i;
   int off;
   short *src;
   short *a;
@@ -37,7 +37,7 @@ void func_001293C0(int param_1, int param_2, int param_3, volatile unsigned char
     }
     n = *(*((unsigned char **) (param_1 + 0x38)));
     *((int *) (param_1 + 0x3c)) = func_00116A90(n << 5, 1, 1);
-    if (n > ((unsigned int) off))
+    if ((n + 1) > (((unsigned int) off) + 1))
     {
       a = src + 2;
       do

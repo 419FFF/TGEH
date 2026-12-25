@@ -1,4 +1,4 @@
-/* _func_00116830: the closest attempt so far, 87.8% match, by deep-permuter; it belongs in src/auto/text_00116490.cpp */
+/* _func_00116830: the closest attempt so far, 91.4% match, by deep-permuter; it belongs in src/auto/text_00116490.cpp */
 
 HNode *func_00116830(HHeap *h, unsigned int size, unsigned int align, HNode *out)
 {
@@ -6,6 +6,7 @@ HNode *func_00116830(HHeap *h, unsigned int size, unsigned int align, HNode *out
   short new_var;
   HNode *found = 0;
   HNode *blk;
+  HNode *new_var2;
   for (blk = h->head; blk; blk = blk->next)
   {
     unsigned int rem;
@@ -13,10 +14,11 @@ HNode *func_00116830(HHeap *h, unsigned int size, unsigned int align, HNode *out
     {
       break;
     }
-    rem = (blk->size - (((blk->addr + align) - 1) & (~(align - 1)))) + blk->addr;
+    new_var2 = blk;
+    rem = (new_var2->size - (((new_var2->addr + align) - 1) & (~(align - 1)))) + new_var2->addr;
     if ((rem >= size) && (rem < best))
     {
-      if (blk->next && (blk->next->addr < h->mark))
+      if (new_var2->next && (new_var2->next->addr < h->mark))
       {
         found = blk;
         best = rem;
@@ -28,7 +30,10 @@ HNode *func_00116830(HHeap *h, unsigned int size, unsigned int align, HNode *out
       if (!found)
       {
         found = blk;
-        best = rem;
+        if (1)
+        {
+          best = rem;
+        }
       }
     }
   }
@@ -58,6 +63,7 @@ HNode *func_00116830(HHeap *h, unsigned int size, unsigned int align, HNode *out
   }
   h->tail2 = out;
   found->size += (found->addr - out->size) - out->addr;
-  found->addr = out->size + out->addr;
+  found->addr = out->addr;
+  found->addr = out->size + found->addr;
   return found;
 }

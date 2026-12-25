@@ -1,4 +1,4 @@
-/* _func_00091510: the closest attempt so far, 90.2% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_00091510.cpp */
+/* _func_00091510: the closest attempt so far, 89.8% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_00091510.cpp */
 
 void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned char e)
 {

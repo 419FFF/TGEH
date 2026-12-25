@@ -1,4 +1,4 @@
-/* _func_000A9660: the closest attempt so far, 83.3% match, by autopilot; it belongs in src/auto/text_000A90F0.cpp */
+/* _func_000A9660: the closest attempt so far, 89.3% match, by deep-permuter; it belongs in src/auto/text_000A90F0.cpp */
 
 void func_000A9660(void)
 {
@@ -35,6 +35,7 @@ void func_000A9660(void)
   extern undefined D_001D7ED8;
   extern undefined D_001D7ECC;
   extern undefined D_001D7EC4;
+  undefined4 *new_var;
   extern undefined D_001D7EB8;
   extern undefined D_001D7EAC;
   extern undefined D_001D7EA0;
@@ -137,140 +138,154 @@ void func_000A9660(void)
   undefined *puVar6;
   int local_8;
   undefined4 local_4;
-  
-  D_00313158 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7F74),0);
+  D_00313158 = func_00110300(*((undefined4 *) (D_00308158 + 0x2c)), (undefined *) (&D_001D7F74), 0);
   func_000F8810(D_00313158);
-  func_00110420(D_00313158,**(undefined4 **)(D_00313158 + 0x2c));
-  iVar1 = func_000F91D0(((undefined *)&D_001D7F70),D_00313158,8);
-  func_00110480(*(undefined4 *)(iVar1 + 0xe0));
-  iVar1 = func_000F91D0(((undefined *)&D_001D289C),D_00313158,8);
-  func_00110480(*(undefined4 *)(iVar1 + 0xe0));
-  func_0009C1F0(D_00313158,0xfffffffb);
-  uVar2 = func_0009C590(((undefined *)&D_001D7F58));
-  iVar1 = func_0009C590(((undefined *)&D_001D7F58));
-  func_0010FB70(D_00313158,*(undefined4 *)(iVar1 + 0x2c),3);
+  func_00110420(D_00313158, *(*((undefined4 **) (D_00313158 + 0x2c))));
+  iVar1 = func_000F91D0((undefined *) (&D_001D7F70), D_00313158, 8);
+  func_00110480(*((undefined4 *) (iVar1 + 0xe0)));
+  iVar1 = func_000F91D0((undefined *) (&D_001D289C), D_00313158, 8);
+  func_00110480(*((undefined4 *) (iVar1 + 0xe0)));
+  func_0009C1F0(D_00313158, 0xfffffffb);
+  uVar2 = func_0009C590((undefined *) (&D_001D7F58));
+  iVar1 = func_0009C590((undefined *) (&D_001D7F58));
+  func_0010FB70((unsigned short) D_00313158, *((undefined4 *) (iVar1 + 0x2c)), 3);
   func_0009D3E0(uVar2);
   uVar3 = 0;
-  if (D_00324AF8 != 0) {
-    do {
-      *(undefined4 *)(*(int *)(((undefined *)&D_00324968) + uVar3 * 4) + 0x290) = 1;
-      uVar3 = uVar3 + 1;
-    } while (uVar3 < D_00324AF8);
+  if (D_00324AF8 != 0)
+  {
+    do
+    {
+      if (local_8 || local_4)
+      {
+        *((undefined4 *) ((*((int *) (((undefined *) (&D_00324968)) + (uVar3 * 4)))) + 0x290)) = 1;
+        uVar3 = uVar3 + 1;
+      }
+      else
+      {
+        D_001D7D64 = 4;
+        *((undefined4 *) ((*((int *) (((undefined *) (&D_00324968)) + (uVar3 * D_001D7D64)))) + 0x290)) = 1;
+        uVar3 = uVar3 + 1;
+      }
+    }
+    while (uVar3 < D_00324AF8);
   }
-  iVar1 = func_000F91D0(((undefined *)&D_001D7F70));
-  *(undefined4 *)(iVar1 + 0x290) = 0;
-  iVar1 = func_000F91D0(((undefined *)&D_001D289C));
-  *(undefined4 *)(iVar1 + 0x290) = 0;
-  func_000F93A0(((undefined *)&D_001D7F54),((undefined *)&D_001D7F70));
-  func_000F93A0(((undefined *)&D_001D7F70),((undefined *)&D_001D7F54));
-  func_000F93A0(((undefined *)&D_001D7F40),((undefined *)&D_001D7F48));
-  func_000F93A0(((undefined *)&D_001D7F40),((undefined *)&D_001D7F34));
-  func_000F93A0(((undefined *)&D_001D7F48),((undefined *)&D_001D7F40));
-  func_000F93A0(((undefined *)&D_001D7F48),((undefined *)&D_001D7F24));
-  func_000F93A0(((undefined *)&D_001D7F10),((undefined *)&D_001D7F1C));
-  func_000F93A0(((undefined *)&D_001D7F10),((undefined *)&D_001D7F24));
-  func_000F93A0(((undefined *)&D_001D7EF8),((undefined *)&D_001D7F04));
-  func_000F93A0(((undefined *)&D_001D7EF8),((undefined *)&D_001D7F24));
-  func_000F93A0(((undefined *)&D_001D7F1C),((undefined *)&D_001D7F10));
-  func_000F93A0(((undefined *)&D_001D7F1C),((undefined *)&D_001D7F24));
-  func_000F93A0(((undefined *)&D_001D7EE8),((undefined *)&D_001D7EF0));
-  func_000F93A0(((undefined *)&D_001D7EE8),((undefined *)&D_001D7EE0));
-  func_000F93A0(((undefined *)&D_001D7ED8),((undefined *)&D_001D7EF0));
-  func_000F93A0(((undefined *)&D_001D7ED8),((undefined *)&D_001D7EE0));
-  func_000F93A0(((undefined *)&D_001D7EF0),((undefined *)&D_001D7EE8));
-  func_000F93A0(((undefined *)&D_001D7EF0),((undefined *)&D_001D7ED8));
-  func_000F93A0(((undefined *)&D_001D7EF0),((undefined *)&D_001D7ECC));
-  func_000F93A0(((undefined *)&D_001D7EE0),((undefined *)&D_001D7EE8));
-  func_000F93A0(((undefined *)&D_001D7EE0),((undefined *)&D_001D7ED8));
-  func_000F93A0(((undefined *)&D_001D7EE0),((undefined *)&D_001D7ECC));
-  func_000F93A0(((undefined *)&D_001D7F54),((undefined *)&D_001D7EC4));
-  func_000F93A0(((undefined *)&D_001D7F54),((undefined *)&D_001D7EB8));
-  func_000F93A0(((undefined *)&D_001D7F54),((undefined *)&D_001D7EAC));
-  uVar2 = func_000F91D0(((undefined *)&D_001D7EA0));
-  uVar2 = func_000F91D0(((undefined *)&D_001D7E9C),uVar2);
+  iVar1 = func_000F91D0((undefined *) (&D_001D7F70));
+  *((undefined4 *) (iVar1 + 0x290)) = 0;
+  iVar1 = func_000F91D0((undefined *) (&D_001D289C));
+  *((undefined4 *) (iVar1 + 0x290)) = 0;
+  func_000F93A0((undefined *) (&D_001D7F54), (undefined *) (&D_001D7F70));
+  func_000F93A0((undefined *) (&D_001D7F70), (undefined *) (&D_001D7F54));
+  func_000F93A0((undefined *) (&D_001D7F40), (undefined *) (&D_001D7F48));
+  func_000F93A0((undefined *) (&D_001D7F40), (undefined *) (&D_001D7F34));
+  func_000F93A0((undefined *) (&D_001D7F48), (undefined *) (&D_001D7F40));
+  func_000F93A0((undefined *) (&D_001D7F48), (undefined *) (&D_001D7F24));
+  func_000F93A0((undefined *) (&D_001D7F10), (undefined *) (&D_001D7F1C));
+  func_000F93A0((undefined *) (&D_001D7F10), (undefined *) (&D_001D7F24));
+  func_000F93A0((undefined *) (&D_001D7EF8), (undefined *) (&D_001D7F04));
+  func_000F93A0((undefined *) (&D_001D7EF8), (undefined *) (&D_001D7F24));
+  func_000F93A0((undefined *) (&D_001D7F1C), (undefined *) (&D_001D7F10));
+  func_000F93A0((undefined *) (&D_001D7F1C), (undefined *) (&D_001D7F24));
+  func_000F93A0((undefined *) (&D_001D7EE8), (undefined *) (&D_001D7EF0));
+  func_000F93A0((undefined *) (&D_001D7EE8), (undefined *) (&D_001D7EE0));
+  func_000F93A0((undefined *) (&D_001D7ED8), (undefined *) (&D_001D7EF0));
+  func_000F93A0((undefined *) (&D_001D7ED8), (undefined *) (&D_001D7EE0));
+  func_000F93A0((undefined *) (&D_001D7EF0), (undefined *) (&D_001D7EE8));
+  func_000F93A0((undefined *) (&D_001D7EF0), (undefined *) (&D_001D7ED8));
+  func_000F93A0((undefined *) (&D_001D7EF0), (undefined *) (&D_001D7ECC));
+  func_000F93A0((undefined *) (&D_001D7EE0), (undefined *) (&D_001D7EE8));
+  func_000F93A0((undefined *) (&D_001D7EE0), (undefined *) (&D_001D7ED8));
+  func_000F93A0((undefined *) (&D_001D7EE0), (undefined *) (&D_001D7ECC));
+  func_000F93A0((undefined *) (&D_001D7F54), (undefined *) (&D_001D7EC4));
+  func_000F93A0((undefined *) (&D_001D7F54), (undefined *) (&D_001D7EB8));
+  func_000F93A0((undefined *) (&D_001D7F54), (undefined *) (&D_001D7EAC));
+  uVar2 = func_000F91D0((undefined *) (&D_001D7EA0));
+  uVar2 = func_000F91D0((undefined *) (&D_001D7E9C), uVar2);
   func_000F7EF0(uVar2);
-  uVar2 = func_000F91D0(((undefined *)&D_001D7E90));
-  uVar2 = func_000F91D0(((undefined *)&D_001D7E88),uVar2);
+  uVar2 = func_000F91D0((undefined *) (&D_001D7E90));
+  uVar2 = func_000F91D0((undefined *) (&D_001D7E88), uVar2);
   func_000F7EF0(uVar2);
-  uVar2 = func_000F91D0(((undefined *)&D_001D7E7C));
-  uVar2 = func_000F91D0(((undefined *)&D_001D7E70),uVar2);
+  uVar2 = func_000F91D0((undefined *) (&D_001D7E7C));
+  uVar2 = func_000F91D0((undefined *) (&D_001D7E70), uVar2);
   func_000F7EF0(uVar2);
-  uVar2 = func_000F91D0(((undefined *)&D_001D7E7C));
-  uVar2 = func_000F91D0(((undefined *)&D_001D7EA0),uVar2);
+  uVar2 = func_000F91D0((undefined *) (&D_001D7E7C));
+  uVar2 = func_000F91D0((undefined *) (&D_001D7EA0), uVar2);
   func_000F7EF0(uVar2);
-  uVar2 = func_000F91D0(((undefined *)&D_001D7E5C));
-  uVar2 = func_000F91D0(((undefined *)&D_001D7E50),uVar2);
+  uVar2 = func_000F91D0((undefined *) (&D_001D7E5C));
+  uVar2 = func_000F91D0((undefined *) (&D_001D7E50), uVar2);
   func_000F7EF0(uVar2);
-  iVar1 = func_0009C590(((undefined *)&D_001D7E44));
-  func_00110330(*(undefined4 *)(iVar1 + 0x2c),0);
-  iVar1 = func_0009C590(((undefined *)&D_001D7E2C),((undefined *)&D_001D7E38),0x18);
-  D_003130A4 = func_00110300(*(undefined4 *)(iVar1 + 0x2c));
-  iVar1 = func_0009C590(((undefined *)&D_001D7E14),((undefined *)&D_001D7E20),0x18);
-  D_00313164 = func_00110300(*(undefined4 *)(iVar1 + 0x2c));
-  func_001100A0(D_003130A4,&local_8);
-  D_00313168 = *(undefined4 *)(local_8 + 0x30);
-  D_0031316C = *(undefined4 *)(local_8 + 0x34);
-  D_00313170 = *(undefined4 *)(local_8 + 0x38);
-  D_00313174 = *(undefined4 *)(local_8 + 0x3c);
-  func_001100A0(D_00313164,&local_8);
-  D_003130B8 = *(undefined4 *)(local_8 + 0x30);
-  D_003130BC = *(undefined4 *)(local_8 + 0x34);
-  D_003130C0 = *(undefined4 *)(local_8 + 0x38);
-  D_003130C4 = *(undefined4 *)(local_8 + 0x3c);
+  iVar1 = func_0009C590((undefined *) (&D_001D7E44));
+  func_00110330(*((undefined4 *) (iVar1 + 0x2c)), 0);
+  iVar1 = func_0009C590((undefined *) (&D_001D7E2C), (undefined *) (&D_001D7E38), 0x18);
+  D_003130A4 = func_00110300(*((undefined4 *) (iVar1 + 0x2c)));
+  iVar1 = func_0009C590((undefined *) (&D_001D7E14), (undefined *) (&D_001D7E20), 0x18);
+  D_00313164 = func_00110300(*((undefined4 *) (iVar1 + 0x2c)));
+  func_001100A0(D_003130A4, &local_8);
+  D_00313168 = *((undefined4 *) (local_8 + 0x30));
+  D_0031316C = *((undefined4 *) (local_8 + 0x34));
+  D_00313170 = *((undefined4 *) (local_8 + 0x38));
+  D_00313174 = *((undefined4 *) (local_8 + 0x3c));
+  func_001100A0(D_00313164, &local_8);
+  D_003130B8 = *((undefined4 *) (local_8 + 0x30));
+  D_003130BC = *((undefined4 *) (local_8 + 0x34));
+  D_003130C0 = *((undefined4 *) (local_8 + 0x38));
+  D_003130C4 = *((undefined4 *) (local_8 + 0x3c));
   D_00313088 = 0;
   D_003130F8 = 1;
   D_0031309C = 0x42700000;
-  D_003130A8 = func_000F91D0(((undefined *)&D_001D7EC4));
-  D_0031308C = func_000F91D0(((undefined *)&D_001D7E04));
-  D_003130D4 = func_0009CC90(D_00308158,((undefined *)&D_001D7DF8));
-  D_003130D0 = func_0009CC90(D_00308158,((undefined *)&D_001D7DEC));
-  D_003130F4 = func_0009C590(((undefined *)&D_001D7DE0));
-  D_003130A0 = func_0009C590(((undefined *)&D_001D7DD4));
-  D_00313428 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7DC4),0);
-  D_003130C8 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7DB4),0);
-  func_001100A0(D_00313428,&local_8);
-  D_003130D8 = *(undefined4 *)(local_8 + 0x30);
-  D_003130DC = *(undefined4 *)(local_8 + 0x34);
-  D_003130E0 = *(undefined4 *)(local_8 + 0x38);
-  D_003130E4 = *(undefined4 *)(local_8 + 0x3c);
-  func_001100A0(D_003130C8,&local_8);
-  D_00313430 = *(undefined4 *)(local_8 + 0x30);
-  D_00313434 = *(undefined4 *)(local_8 + 0x34);
-  D_00313438 = *(undefined4 *)(local_8 + 0x38);
-  D_0031343C = *(undefined4 *)(local_8 + 0x3c);
+  D_003130A8 = func_000F91D0((undefined *) (&D_001D7EC4));
+  D_0031308C = func_000F91D0((undefined *) (&D_001D7E04));
+  D_003130D4 = func_0009CC90(D_00308158, (undefined *) (&D_001D7DF8));
+  D_003130D0 = func_0009CC90(D_00308158, (undefined *) (&D_001D7DEC));
+  D_003130F4 = func_0009C590((undefined *) (&D_001D7DE0));
+  D_003130A0 = func_0009C590((undefined *) (&D_001D7DD4));
+  D_00313428 = func_00110300(*((undefined4 *) (D_00308158 + 0x2c)), (undefined *) (&D_001D7DC4), 0);
+  D_003130C8 = func_00110300(*((undefined4 *) (D_00308158 + 0x2c)), (undefined *) (&D_001D7DB4), 0);
+  func_001100A0(D_00313428, &local_8);
+  D_003130D8 = *((undefined4 *) (local_8 + 0x30));
+  D_003130DC = *((undefined4 *) (local_8 + 0x34));
+  D_003130E0 = *((undefined4 *) (local_8 + 0x38));
+  D_003130E4 = *((undefined4 *) (local_8 + 0x3c));
+  func_001100A0(D_003130C8, &local_8);
+  D_00313430 = *((undefined4 *) (local_8 + 0x30));
+  D_00313434 = *((undefined4 *) (local_8 + 0x34));
+  D_00313438 = *((undefined4 *) (local_8 + 0x38));
+  D_0031343C = *((undefined4 *) (local_8 + 0x3c));
   D_00313160 = 1;
   D_003130AC = 0xbf96cbe4;
-  D_00313130 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7DA4),0);
-  D_00313134 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7D94),0);
-  D_00313138 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7D84),0);
-  D_0031313C = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7D74),0);
-  D_00313140 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7D64),0);
-  D_00313144 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7D54),0);
-  D_00313148 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7D44),0);
-  D_0031314C = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7D34),0);
-  D_00313150 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7D24),0);
-  D_00313154 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7D14),0);
-  puVar6 = ((undefined *)&D_00313180);
+  D_00313130 = func_00110300(*((undefined4 *) (D_00308158 + 0x2c)), (undefined *) (&D_001D7DA4), 0);
+  D_00313134 = func_00110300(*((undefined4 *) (D_00308158 + 0x2c)), (undefined *) (&D_001D7D94), 0);
+  D_00313138 = func_00110300(*((undefined4 *) (D_00308158 + 0x2c)), (undefined *) (&D_001D7D84), 0);
+  D_0031313C = func_00110300(*((undefined4 *) (D_00308158 + 0x2c)), (undefined *) (&D_001D7D74), 0);
+  D_00313140 = func_00110300(*((undefined4 *) (D_00308158 + 0x2c)), (undefined *) (&D_001D7D64), 0);
+  D_00313144 = func_00110300(*((undefined4 *) (D_00308158 + 0x2c)), (undefined *) (&D_001D7D54), 0);
+  D_00313148 = func_00110300(*((undefined4 *) (D_00308158 + 0x2c)), (undefined *) (&D_001D7D44), 0);
+  D_0031314C = func_00110300(*((undefined4 *) (D_00308158 + 0x2c)), (undefined *) (&D_001D7D34), 0);
+  D_00313150 = func_00110300(*((undefined4 *) (D_00308158 + 0x2c)), (undefined *) (&D_001D7D24), 0);
+  D_00313154 = func_00110300(*((undefined4 *) (D_00308158 + 0x2c)), (undefined *) (&D_001D7D14), 0);
+  puVar6 = (undefined *) (&D_00313180);
   iVar5 = 0;
   iVar1 = 10;
-  do {
-    func_00110060(*(undefined4 *)(((undefined *)&D_00313130) + iVar5),puVar6);
-    *(undefined4 *)(((undefined *)&D_003130FC) + iVar5) = 0;
-    *(undefined4 *)(((undefined *)&D_00313400) + iVar5) = 0;
-    *(undefined4 *)(((undefined *)&D_00313060) + iVar5) = 0;
-    puVar6 = puVar6 + 0x40;
-    iVar5 = iVar5 + 4;
-    iVar1 = iVar1 + -1;
-  } while (iVar1 != 0);
-  iVar1 = func_0009C590(((undefined *)&D_001D7318),&local_4);
-  func_001100A0(*(undefined4 *)(iVar1 + 0x2c));
+  do
+  {
+    func_00110060(*((undefined4 *) (((undefined *) (&D_00313130)) + iVar5)), puVar6);
+    *((undefined4 *) (((undefined *) (&D_003130FC)) + iVar5)) = 0;
+    *((undefined4 *) (((undefined *) (&D_00313400)) + iVar5)) = 0;
+    *((undefined4 *) (((undefined *) (&D_00313060)) + (iVar5 & 0xFFFFFFFF))) = 0;
+    puVar6 = puVar6 - (-0x40);
+    iVar5 = iVar5 + D_001D7D64;
+    iVar1 = iVar1 + (-1);
+  }
+  while (iVar1 != 0);
+  iVar1 = func_0009C590((undefined *) (&D_001D7318), &local_4);
+  new_var = (undefined4 *) (iVar1 + 0x2c);
+  func_001100A0(*new_var);
   func_0011A600(local_4);
-  uVar2 = func_00110300(*(undefined4 *)(D_00308158 + 0x2c),((undefined *)&D_001D7D08),0);
-  func_00110330(uVar2,0);
-  puVar4 = (undefined4 *)func_000F9280(((undefined *)&D_001D7CF8));
+  uVar2 = func_00110300(*((undefined4 *) (D_00308158 + 0x2c)), (undefined *) (&D_001D7D08), 0);
+  func_00110330(uVar2, 0);
+  puVar4 = (undefined4 *) func_000F9280((undefined *) (&D_001D7CF8));
   D_003130EC = *puVar4;
-  D_0031312C = func_000F91D0(((undefined *)&D_001D7CF0));
-  D_003130E8 = func_000F91D0(((undefined *)&D_001D7CE8));
-  D_00313098 = func_000F91D0(((undefined *)&D_001D7CE4));
+  D_0031312C = func_000F91D0((undefined *) (&D_001D7CF0));
+  D_003130E8 = func_000F91D0((undefined *) (&D_001D7CE8));
+  D_00313098 = func_000F91D0((undefined *) (&D_001D7CE4));
   return;
 }

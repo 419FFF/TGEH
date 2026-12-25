@@ -1,13 +1,70 @@
-/* _func_000EF5D0: the closest attempt so far, 82.7% match, by claude-opus-medium-1; it belongs in src/auto/text_000EEDB0.cpp */
+/* _func_000EF5D0: the closest attempt so far, 83.8% match, by deep-permuter; it belongs in src/auto/text_000EDF00.cpp */
 
 void func_000EF5D0(void)
 {
-  extern int D_003246E0, D_00324610, D_00324650, D_00324620, D_00324624, D_00324628, D_0032462C, D_00324630, D_00324634, D_00324638, D_0032463C;
-  extern int D_003246C0, D_003246C4, D_003246C8, D_00326110, D_00324600, D_00324604, D_003246BC, D_0032460C, D_003246FC, D_00324700;
-  extern undefined4 D_003246F0, D_003246D0;
-  extern int D_003246A8, D_003246AC, D_003246B0, D_003245F4, D_003245F8, D_003245FC, D_003246A0, D_0032469C, D_00324698, D_0032461C, D_003246A4, D_003246B4, D_00324694, D_003246B8;
-  extern char D_001DCBD4, D_001DCBC8, D_001DCBBC, D_001DCBB0, D_001DCBA4, D_001DCB98, D_001DCB8C, D_001DCB80, D_001D581C, D_001D5814, D_001D68E4;
-  extern char D_001DCB78, D_001DCB70, D_001DCB68, D_001DCB60, D_001DCB58, D_001DCB50, D_001DCB40, D_001DCB30, D_001DCB20, D_001D5694, D_001DCB08, D_001DCAF0;
+  extern int D_003246E0;
+  extern int D_00324610;
+  extern int D_00324650;
+  extern int D_00324620;
+  extern int D_00324624;
+  extern int D_00324628;
+  extern int D_0032462C;
+  extern int D_00324630;
+  extern int D_00324634;
+  extern int D_00324638;
+  extern int D_0032463C;
+  extern int D_003246C0;
+  extern int D_003246C4;
+  extern int D_003246C8;
+  extern int D_00326110;
+  extern int D_00324600;
+  extern int D_00324604;
+  extern int D_003246BC;
+  extern int D_0032460C;
+  extern int D_003246FC;
+  extern int D_00324700;
+  extern undefined4 D_003246F0;
+  extern undefined4 D_003246D0;
+  extern int D_003246A8;
+  int new_var2;
+  extern int D_003246AC;
+  extern int D_003246B0;
+  extern int D_003245F4;
+  extern int D_003245F8;
+  extern int D_003245FC;
+  extern int D_003246A0;
+  extern int D_0032469C;
+  extern int D_00324698;
+  int new_var3;
+  extern int D_0032461C;
+  extern int D_003246A4;
+  extern int D_003246B4;
+  extern int D_00324694;
+  extern int D_003246B8;
+  extern char D_001DCBD4;
+  extern char D_001DCBC8;
+  extern char D_001DCBBC;
+  extern char D_001DCBB0;
+  int new_var;
+  extern char D_001DCBA4;
+  extern char D_001DCB98;
+  extern char D_001DCB8C;
+  extern char D_001DCB80;
+  extern char D_001D581C;
+  extern char D_001D5814;
+  extern char D_001D68E4;
+  extern char D_001DCB78;
+  extern char D_001DCB70;
+  extern char D_001DCB68;
+  extern char D_001DCB60;
+  extern char D_001DCB58;
+  extern char D_001DCB50;
+  extern char D_001DCB40;
+  extern char D_001DCB30;
+  extern char D_001DCB20;
+  extern char D_001D5694;
+  extern char D_001DCB08;
+  extern char D_001DCAF0;
   int func_0009C590(void *);
   void func_0009D3E0(int);
   int func_001229B0(void *);
@@ -22,7 +79,6 @@ void func_000EF5D0(void)
   int func_0011BF40(void *, int);
   unsigned int i;
   int L[9];
-
   D_003246E0 = 0;
   D_00324610 = 0xbdcccccd;
   D_00324650 = 0;
@@ -32,10 +88,14 @@ void func_000EF5D0(void)
   D_00324628 = func_0009C590(&D_001DCBB0);
   D_0032462C = func_0009C590(&D_001DCBA4);
   D_00324630 = func_0009C590(&D_001DCB98);
-  D_00324634 = func_0009C590(&D_001DCB8C);
+  new_var2 = func_0009C590(&D_001DCB8C);
+  D_00324634 = new_var2;
   D_0032463C = func_0009C590(&D_001DCB80);
-  for (i = 0; i < 8; i++)
+  for (i = 0; ((i + 1) - 1) <= (8 - 1); i++)
+  {
     func_0009D3E0((&D_00324620)[i]);
+  }
+
   D_003246F0 = func_001229B0(&D_001D581C);
   func_00063F30(D_003246F0, 1.2f, 1.6f);
   D_003246C0 = 0;
@@ -44,8 +104,8 @@ void func_000EF5D0(void)
   D_003246D0 = func_0010F750(&D_001D5814, D_00326110, 0xe0);
   func_00110480(D_003246D0, D_003246F0, 8);
   memset(L, 0, sizeof(L));
-  L[0] = 1;
   L[5] = 0;
+  L[0] = 1;
   L[6] = 0x3f800000;
   L[7] = 0;
   L[8] = 0;
@@ -55,15 +115,15 @@ void func_000EF5D0(void)
   L[4] = 0;
   D_00324600 = func_0011F890(&D_001D68E4, L);
   memset(L, 0, sizeof(L));
-  L[5] = 0;
+  L[0] = (L[5] = 0);
   L[7] = 0;
   L[8] = 0;
-  L[0] = 0;
   L[6] = 0x3f800000;
+  D_003246BC = 4;
   L[1] = 0x3e99999a;
   L[2] = 0x3e99999a;
   L[3] = 0x3e99999a;
-  L[4] = 0x3f800000;
+  L[D_003246BC] = 0x3f800000;
   D_00324604 = func_0011F890(&D_001D68E4, L);
   func_0010FB70(D_003246D0, D_00324600, 3);
   func_0010FB70(D_003246D0, D_00324604, 3);
@@ -71,15 +131,16 @@ void func_000EF5D0(void)
   D_0032460C = 0x40266666;
   D_003246FC = 0;
   D_00324700 = 0;
-  D_003246A8 = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCB78, 0);
-  D_003246AC = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCB70, 0);
-  D_003246B0 = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCB68, 0);
-  D_003245F4 = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCB60, 0);
-  D_003245F8 = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCB58, 0);
-  D_003245FC = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCB50, 0);
-  D_003246A0 = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCB40, 0);
-  D_0032469C = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCB30, 0);
-  D_00324698 = func_00110300(*(int *)(D_00324638 + 0x2c), &D_001DCB20, 0);
+  D_003246A8 = func_00110300(*((int *) (D_00324638 + 0x2c)), &D_001DCB78, 0);
+  D_003246AC = func_00110300(*((int *) (D_00324638 + 0x2c)), &D_001DCB70, 0);
+  D_003246B0 = func_00110300(*((int *) (D_00324638 + 0x2c)), &D_001DCB68, 0);
+  D_003245F4 = func_00110300(*((int *) (D_00324638 + 0x2c)), &D_001DCB60, 0);
+  D_003245F8 = func_00110300(*((int *) (D_00324638 + 0x2c)), &D_001DCB58, 0);
+  D_003245FC = func_00110300(*((int *) (D_00324638 + 0x2c)), &D_001DCB50, 0);
+  D_003246A0 = func_00110300(*((int *) (D_00324638 + 0x2c)), &D_001DCB40, 0);
+  new_var3 = D_003246A0;
+  D_0032469C = func_00110300(*((int *) (D_00324638 + 0x2c)), &D_001DCB30, 0);
+  D_00324698 = func_00110300(*((int *) (D_00324638 + 0x2c)), &D_001DCB20, 0);
   func_00110330(D_003246A8, D_003246FC == 0);
   func_00110330(D_003246AC, D_003246FC == 1);
   func_00110330(D_003246B0, D_003246FC == 2);
@@ -88,11 +149,11 @@ void func_000EF5D0(void)
   func_00110330(D_003245FC, D_00324700 == 2);
   func_00110330(D_00324698, 1);
   func_00110330(D_0032469C, 1);
-  func_00110330(D_003246A0, 1);
+  func_00110330(new_var3, 1);
   func_000688D0();
   D_0032461C = func_0011BF40(&D_001D5694, 0);
   D_003246A4 = func_0011BF40(&D_001DCB08, 0);
-  D_003246B4 = func_0011BF40(&D_001DCAF0, 0);
+  D_003246B4 = (new_var = func_0011BF40(&D_001DCAF0, 0));
   func_000688D0();
   D_00324694 = 0;
   D_003246B8 = 0;

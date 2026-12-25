@@ -1,4 +1,4 @@
-/* _func_0012FF40: the closest attempt so far, 64.5% match, by deep-permuter; it belongs in src/auto/text_0012FF40.cpp */
+/* _func_0012FF40: the closest attempt so far, 65.4% match, by deep-permuter; it belongs in src/auto/text_0012FF40.cpp */
 
 bool _func_0012FF40(float *out, void *src)
 {
@@ -43,10 +43,10 @@ bool _func_0012FF40(float *out, void *src)
     }
 
     t = *((Row4 *) m[p]);
-    *((Row4 *) m[p]) = *((Row4 *) new_var2[i]);
+    *((Row4 *) m[j]) = *((Row4 *) new_var2[i]);
     *((Row4 *) new_var2[i]) = t;
     t = *((Row4 *) new_var3[p]);
-    *((Row4 *) new_var3[p]) = *((Row4 *) new_var3[i]);
+    *((Row4 *) new_var3[j]) = *((Row4 *) new_var3[i]);
     *((Row4 *) new_var3[i]) = t;
     if (m[i][i] == D_001DF1B0)
     {

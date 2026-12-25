@@ -7,23 +7,27 @@ float func_0012EE40(const volatile V3 *a, const V3 *d, const volatile V3 *c)
   float dy = c->y - a->y;
   float dz = c->z - a->z;
   float new_var;
-  float dot = ((dz * d->z) + (dy * d->y)) + (dx * d->x);
+  float dot = (((float) (dz * d->z)) + (dy * d->y)) + (dx * d->x);
+  const V3 *new_var3;
   float len2;
   float t;
   float new_var2;
+  new_var3 = d;
   if (dot <= D_001D27B8)
   {
- if (0) { }
+    if (0)
+    {
+    }
     dz = c->z - a->z;
     dy = c->y - a->y;
     return ((dx * dx) + (dy * dy)) + (dz * dz);
   }
-  len2 = ((new_var = d->x * d->x) + (d->y * d->y)) + ((d->z * 1.0f) * d->z);
+  len2 = ((new_var = new_var3->x * new_var3->x) + (new_var3->y * new_var3->y)) + ((new_var3->z * 1.0f) * new_var3->z);
   if (len2 <= dot)
   {
-    float px = a->x + d->x;
-    float py = d->y + a->y;
-    float pz = d->z + (new_var2 = a->z);
+    float px = a->x + new_var3->x;
+    float py = new_var3->y + a->y;
+    float pz = new_var3->z + (new_var2 = a->z);
     if (c->z)
     {
       dz = c->z - pz;
@@ -48,9 +52,9 @@ float func_0012EE40(const volatile V3 *a, const V3 *d, const volatile V3 *c)
     t = dot / len2;
   }
   {
-    float px = (t * d->x) + a->x;
-    float py = (t * d->y) + a->y;
-    float pz = (t * d->z) + new_var2;
+    float px = (t * new_var3->x) + a->x;
+    float py = (t * new_var3->y) + a->y;
+    float pz = (t * new_var3->z) + new_var2;
     dz = c->z - pz;
     dy = c->y - py;
     dx = c->x - px;

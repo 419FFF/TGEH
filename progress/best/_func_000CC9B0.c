@@ -1,4 +1,4 @@
-/* _func_000CC9B0: the closest attempt so far, 80.3% match, by deep-permuter; it belongs in src/auto/text_000CC9B0.cpp */
+/* _func_000CC9B0: the closest attempt so far, 89.5% match, by deep-permuter; it belongs in src/auto/text_000CC9B0.cpp */
 
 void _func_000CC9B0(void)
 {
@@ -15,12 +15,13 @@ void _func_000CC9B0(void)
   extern int D_00307DF8;
   extern char D_001DAA94;
   extern char D_00318D1C;
-  extern char D_00318E30;
+  char *new_var2;
+  extern volatile char D_00318E30;
   extern char D_0031A9B4;
-  extern char D_0031AA18;
   extern char D_0031AA40;
-  extern char D_001DAA80;
+  volatile unsigned int new_var;
   extern float *func_0009C7A0(int, void *, int);
+  extern char D_001DAA80;
   extern void func_00110330(int, int);
   extern void func_00116FB0(int);
   extern void func_0005CCC0(int);
@@ -30,6 +31,7 @@ void _func_000CC9B0(void)
   extern void func_001033A0(int);
   extern void func_00100C30(int);
   extern int func_00103210(void *, int);
+  int new_var3;
   extern void func_00103990(int);
   D_0031AC58 = 0;
   float *p = func_0009C7A0(D_00308158, &D_001DAA94, 0);
@@ -38,11 +40,11 @@ void _func_000CC9B0(void)
     unsigned f = (unsigned) (*p);
     if (D_00318D1C)
     {
-      f |= 1;
+      f = f | 1;
     }
     if (D_00318E30 != 0)
     {
-      f |= 2;
+      f |= (short) 2;
     }
     if (D_0031A9B4)
     {
@@ -61,17 +63,18 @@ void _func_000CC9B0(void)
   {
     func_00116FB0(D_0031A9CC);
   }
-  D_0031A9CC = 0;
-  D_0031A9D0 = 0;
-  D_0031A9D8 = 0;
-  D_0031A9C8 = 0;
+  new_var3 = (D_0031A9D8 = new_var);
+  D_0031A9CC = (new_var = 0);
+  D_0031A9D0 = new_var3;
+  D_0031A9C8 = new_var;
   func_0005CCC0(1);
+  new_var2 = &D_00318D1C;
   func_0002DF20(D_00307DF8);
-  func_000A2EE0(&D_0031AA18);
+  func_000A2EE0(new_var2);
   func_000A2EE0(&D_0031AA40);
   func_0009D280(D_00307DF8);
   func_00110330(*((int *) (D_00307DF8 + 0x2c)), 1);
-  func_001033A0(0);
+  func_001033A0(new_var);
   func_00100C30(0x3f800000);
   func_00103990(func_00103210(&D_001DAA80, 1));
 }

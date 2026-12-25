@@ -1,4 +1,4 @@
-/* _func_000EEFD0: the closest attempt so far, 80.0% match, by deep-permuter; it belongs in src/auto/text_000EEDB0.cpp */
+/* _func_000EEFD0: the closest attempt so far, 82.0% match, by deep-permuter; it belongs in src/auto/text_000EDF00.cpp */
 
 void func_000EEFD0(void)
 {
@@ -13,10 +13,11 @@ void func_000EEFD0(void)
   extern char D_00324673;
   extern char D_00324674;
   extern char D_00324675;
+  int **new_var3;
   extern char D_00324676;
   extern char D_00324677;
   extern char D_00324678;
-  extern char D_00324679;
+  extern volatile unsigned int D_00324679;
   extern char D_0032467A;
   extern char D_0032467B;
   extern char D_0032467C;
@@ -81,7 +82,7 @@ void func_000EEFD0(void)
   }
   if (!(func_0009F820() & 0x2))
   {
-    m[4] = -1;
+    m[4] = (-1) & 0xFFFF;
   }
   if (!(func_0009F820() & 0x4))
   {
@@ -106,7 +107,7 @@ void func_000EEFD0(void)
   D_00324676 = (m[7] > (-1)) ? (m[7]) : (2);
   D_00324677 = (m[7] > (-1)) ? (m[7]) : (2);
   D_00324678 = (m[6] > (-1)) ? (m[6]) : ((m[2] > (-1)) ? (m[2]) : ((m[4] > (-1)) ? (m[4]) : (2)));
-  D_00324679 = (m[4] > (-1)) ? (m[4]) : ((m[5] > (-1)) ? (m[5]) : ((m[2] > (-1)) ? (m[2]) : (2)));
+  D_00324679 = (m[4] > (-1)) ? (m[4]) : (((m[5] - 1) >= (-1)) ? (m[5]) : ((m[2] > (-1)) ? (m[2]) : (2)));
   D_0032467F = 0x16;
   D_0032467B = (m[5] > (-1)) ? (m[5]) : ((m[4] > (-1)) ? (m[4]) : (3));
   new_var2 = m;
@@ -121,7 +122,7 @@ void func_000EEFD0(void)
   D_00324683 = (new_var2[5] > (-1)) ? (m[5]) : ((m[1] > (-1)) ? (new_var2[1]) : ((m[6] > (-1)) ? (m[6]) : (4)));
   D_00324689 = 0x12;
   D_00324685 = (m[1] > (-1)) ? (new_var2[1]) : ((m[0] > (-1)) ? (m[0]) : (5));
-  D_00324686 = (new_var2[2] > (-1)) ? (m[2]) : ((new_var) ? (new_var2[3]) : (5));
+  D_00324686 = ((*(new_var3 = &new_var2))[2] > (-1)) ? (m[2]) : ((new_var) ? (new_var2[3]) : (5));
   D_00324687 = (new_var2[1] > (-1)) ? (new_var2[1]) : ((m[2] > (-1)) ? (m[2]) : ((new_var2[5] > (-1)) ? (m[5]) : (5)));
   D_00324688 = (new_var2[0] > (-1)) ? (new_var2[0]) : ((m[5] > (-1)) ? (new_var2[5]) : ((m[1] > (-1)) ? (m[1]) : (5)));
   D_0032468E = 0xc;
@@ -129,9 +130,12 @@ void func_000EEFD0(void)
   D_0032468B = (new_var2[2] > (-1)) ? (new_var2[2]) : (6);
   D_0032468C = (new_var2[5] > (-1)) ? (new_var2[5]) : ((m[0] > (-1)) ? (new_var2[0]) : ((m[6] > (-1)) ? (new_var2[6]) : (6)));
   D_0032468D = (new_var2[6] > (-1)) ? (new_var2[6]) : ((new_var2[0] > (-1)) ? (m[0]) : ((m[5] > (-1)) ? (m[5]) : (6)));
+  if (0)
+  {
+  }
   D_00324693 = 0x11;
   D_0032468F = (new_var) ? (new_var2[3]) : ((m[4] > (-1)) ? (m[4]) : (7));
   D_00324690 = (new_var2[4] > (-1)) ? (new_var2[4]) : ((new_var) ? (new_var2[3]) : (7));
-  D_00324691 = (m[0] > (-1)) ? (m[0]) : ((m[6] > (-1)) ? (new_var2[6]) : ((m[7] > (-1)) ? (m[7]) : (7)));
+  D_00324691 = (m[0] > (-((((((((((((1 & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu))) ? (m[0]) : ((m[6] > (-1)) ? (new_var2[6]) : ((m[7] > (-1)) ? (m[7]) : (7)));
   D_00324692 = (new_var2[1] > (-1)) ? (new_var2[1]) : ((m[6] > (-1)) ? (new_var2[6]) : ((new_var2[2] > (-1)) ? (new_var2[2]) : (7)));
 }

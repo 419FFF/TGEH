@@ -1,4 +1,4 @@
-/* _func_0006E760: the closest attempt so far, 90.4% match, by deep-permuter; it belongs in src/auto/text_0006E760.cpp */
+/* _func_0006E760: the closest attempt so far, 92.5% match, by deep-permuter; it belongs in src/auto/text_0006E760.cpp */
 
 void func_0006E760(void)
 {

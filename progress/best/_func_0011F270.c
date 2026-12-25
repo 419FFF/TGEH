@@ -1,4 +1,4 @@
-/* _func_0011F270: the closest attempt so far, 89.4% match, by codex-gpt-6.1-sol-medium-1; it belongs in src/auto/text_0011F270.cpp */
+/* _func_0011F270: the closest attempt so far, 89.6% match, by claude-sonnet-5-6-medium-5; it belongs in src/auto/text_0011F270.cpp */
 
 void func_0011F270(int *s, float t, float *pos, float *dir)
 {
@@ -9,15 +9,18 @@ void func_0011F270(int *s, float t, float *pos, float *dir)
    if(t<0.0f) t=0;
    if(t>(float)(count-1)) t=(float)(count-1);
  }
- int i=func_001313C0(t);
- t=t-(float)i;
- int a=i-1,c=i+2,b=i+1;
+ int n=func_001313C0(t);
+ if(n) _ReadWriteBarrier(); else _ReadWriteBarrier();
+ if(n) _ReadWriteBarrier(); else _ReadWriteBarrier();
+ t=t-(float)n;
+ int i;
+ int a=n-1,b=n+1,c=n+2;
  if(!*(char*)(s+2)) {
  if(a<0)a=0;
  if(b>count-1)b=count-1;
  if(c>count-1)c=count-1;
  }else{
- a%=count;i%=count;b%=count;c%=count;
+ a%=count;i=n%count;b%=count;c%=count;
  if(a<0)a+=count;if(i<0)i+=count;if(b<0)b+=count;if(c<0)c+=count;
  }
  if(pos){

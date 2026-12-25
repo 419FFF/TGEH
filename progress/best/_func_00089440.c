@@ -1,4 +1,4 @@
-/* _func_00089440: the closest attempt so far, 78.2% match, by deep-permuter; it belongs in src/auto/text_00089220.cpp */
+/* _func_00089440: the closest attempt so far, 87.0% match, by deep-permuter; it belongs in src/auto/text_00089220.cpp */
 
 void func_00089440(void)
 {
@@ -11,6 +11,7 @@ void func_00089440(void)
   extern int D_002FDF50;
   extern int D_002FDF54;
   extern char D_002FDF64;
+  float new_var3;
   extern float D_002FDF5C;
   int new_var;
   extern float D_001D28C0;
@@ -69,6 +70,7 @@ void func_00089440(void)
   int rt1;
   unsigned int size[2];
   int a;
+  int new_var2;
   int b;
   int c;
   float r;
@@ -124,11 +126,11 @@ void func_00089440(void)
     if (D_00332458 != 3)
     {
       D_00159EE8 |= 1;
-      D_00159EF0 = 3;
-      D_00332458 = 3;
+      D_00159EF0 = (D_00332458 = 3);
     }
     if (D_0033245C != 3)
     {
+      func_0014DC50(10, r1 + r1, nr + nr);
       D_00159EE8 |= 1;
       D_00159EF4 = 3;
       D_0033245C = 3;
@@ -170,9 +172,10 @@ void func_00089440(void)
     func_001359E0(tex, size);
     r = ((float) size[1]) / D_001E3FA8;
     one = 1.0f;
+    new_var3 = func_00131760();
     nr = -r;
     r0 = func_00131760();
-    r1 = func_00131760();
+    r1 = new_var3;
     u0 = r0 + D_001D27B0;
     new_var = rt1;
     u1 = r1 + D_001D27B0;
@@ -182,6 +185,7 @@ void func_00089440(void)
       D_00332200 = 0;
       func_0014CD60(0, 0, 0);
     }
+    new_var2 = 10;
     if (D_001E82E0 != 0x404)
     {
       D_001E82E0 = 0x404;
@@ -189,7 +193,6 @@ void func_00089440(void)
     }
     func_0014DD40(5);
     func_0014DC50(9, 0.0f, 0.0f);
-    func_0014DC50(10, r1 + r1, nr + nr);
     t1 = r1;
     t1 = r1 + t1;
     t0 = r0 + r0;
@@ -202,13 +205,13 @@ void func_00089440(void)
     func_0014DC50(12, 2.0f, 0.0f);
     func_0014DC90(-1, 0.0f, 960.0f, 0.0f, 1.0f);
     func_0014DC50(9, 1280.0f, 0.0f);
-    func_0014DC50(10, one + one, nr + nr);
+    func_0014DC50(new_var2, one + one, nr + nr);
     func_0014DC50(11, u0 + u0, t1);
     func_0014DC50(12, 0.0f, 2.0f);
     func_0014DC90(-1, 1280.0f, 0.0f, 0.0f * 1.0f, 1.0f);
     func_0014DD80();
     func_0014D320(0);
-    if (D_00332468 != 2)
+    if ((D_00332468 & 0xFFFFu) != 2)
     {
       D_00159EE8 |= 1;
       D_00159F00 = 2;
@@ -236,10 +239,9 @@ void func_00089440(void)
     D_00332200 = func_0011BDD0(D_002FDF54, 0);
     s[3] = D_00332200;
     s[7] = 0;
-    s[11] = 0;
+    s[13] = (s[11] = 0);
     s[12] = 5;
     D_00159F00 = 1;
-    s[13] = 0;
     s[19] = 6;
     s[18] = 0;
     s[20] = 0;
@@ -252,7 +254,7 @@ void func_00089440(void)
     s[1] = 0.0f;
     uv1[0] = 1.0f;
     uv1[1] = 1.0f;
-    func_0011E4A0(0, 0, 640.0f, 480.0f, s, uv1, col, 1.0f);
+    func_0011E4A0(0, 0, 640.0f, 480, s, uv1, col, 1.0f);
     func_000688D0();
     (*((short *) (D_002FDF54 + 0x2a)))--;
   }

@@ -1,3 +1,0 @@
-/* _func_0013FBB7: the closest attempt so far, 94.2% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_0013F028.cpp */
-
-int func_0013FBB7(int f) { extern int *D_0037C404, *D_0037C400; extern unsigned int func_0014394F(...); extern int *func_00143780(...); unsigned int n=func_0014394F(D_0037C404); if(n < (unsigned int)((char*)D_0037C400-(char*)D_0037C404)+4) { unsigned int sz=0x800; int *p; if(n<sz) sz=n; p=func_00143780(D_0037C404,sz+n); if(!p) { p=func_00143780(D_0037C404,n+0x10); if(!p)return 0; } D_0037C400=p+(D_0037C400-D_0037C404); D_0037C404=p; } *D_0037C400=f; D_0037C400++; return f; }

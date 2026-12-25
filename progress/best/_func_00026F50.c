@@ -1,81 +1,67 @@
-/* _func_00026F50: the closest attempt so far, 70.6% match, by deep-permuter; it belongs in src/auto/text_00026990.cpp */
+/* _func_00026F50: the closest attempt so far, 97.0% match, by deep-permuter; it belongs in src/auto/text_00026990.cpp */
 
-int func_00026F50(unsigned char *obj, int start, unsigned *out, unsigned short limit)
+int func_00026F50(PathGrid *grid, int start, unsigned int *out, volatile long limit)
 {
-  unsigned char width = *obj;
-  int w = width;
-  volatile unsigned char x = start % w;
-  unsigned char y;
-  unsigned path[501];
-  unsigned n = 0;
-  unsigned short dest;
-  unsigned char *new_var2;
-  unsigned short new_var;
-  int pos = start;
-  if (limit)
+  unsigned char x = start % grid->width;
+  unsigned char y = start / grid->width;
+  unsigned short pos = start;
+  unsigned int path[500];
+  unsigned int n = 0;
+  while (n != limit)
   {
-    dest = *((unsigned short *) (obj + 12));
-    y = start / w;
-    do
+    unsigned short cost;
+    if (pos == grid->start)
     {
-      if (((unsigned short) pos) == ((unsigned short) dest))
+      if ((n == 0) || ((n == 1) && (out[0] == grid->start)))
       {
-        if (n && ((n != 1) || ((*out) != ((unsigned short) dest))))
-        {
-          unsigned i = 0;
-          unsigned *p = (path + n) - 1;
-          do
-          {
-            out[i++] = *(p--);
-          }
-          while (--n);
-          return i;
-        }
-        out[0] = (unsigned short) dest;
+        out[0] = grid->start;
         out[1] = start;
         return 2;
       }
-      unsigned short value = (*((unsigned short *) ((*((unsigned char **) (obj + 4))) + (((unsigned short) pos) * 4)))) - ((*((unsigned char **) (obj + 4)))[(((unsigned short) pos) * 4) + 2] & 15);
-      if (x && ((*((unsigned short *) (((*((unsigned char **) (obj + 4))) + ((new_var = (unsigned short) pos) * 4)) - 4))) == value))
-      {
-        pos += (int) (&D_0000FFFF);
-        --x;
-        goto horizontal;
-      }
       else
       {
-        new_var2 = obj;
-        if ((((unsigned) x) != (w - 1)) && ((*((unsigned short *) (((*((unsigned char **) (new_var2 + 4))) + (((unsigned short) pos) * 4)) + 4))) == value))
+        unsigned int i;
+        for (i = 0; n != 0; i++, n--)
         {
-          ++pos;
-          ++x;
-          horizontal:
-          path[n] = (((unsigned) y) * w) + x;
+          out[i] = path[n - 1];
+        }
 
-        }
-        else
-        {
-          if (y && ((*((unsigned short *) ((*((unsigned char **) (obj + 4))) + ((((unsigned short) pos) - w) * 4)))) == value))
-          {
-            pos -= width;
-            --y;
-          }
-          else
-            if (((w - 1) != ((unsigned) y)) && ((*((unsigned short *) ((*((unsigned char **) (obj + 4))) + ((((unsigned short) pos) + w) * 4)))) == value))
-          {
-            pos += width;
-            ++y;
-          }
-          else
-          {
-            return 0;
-          }
-          path[n] = (((unsigned) y) * w) + x;
-        }
+        return i;
       }
-      ++n;
     }
-    while (n != limit);
+    cost = grid->cells[pos].cost - grid->cells[pos].weight;
+    if ((x != 0) && (grid->cells[pos - 1].cost == cost))
+    {
+      pos--;
+      x--;
+      path[n++] = (y * grid->width) + x;
+    }
+    else
+      if ((x != (grid->width - 1)) && (grid->cells[pos + 1].cost == cost))
+    {
+      pos++;
+      x++;
+      path[n++] = (y * grid->width) + x;
+    }
+    else
+      if ((y != 0) && (grid->cells[pos - grid->width].cost == cost))
+    {
+      pos -= grid->width;
+      y--;
+      path[n++] = (y * grid->width) + x;
+    }
+    else
+      if ((y != (grid->width - 1)) && (grid->cells[pos + grid->width].cost == cost))
+    {
+      pos += grid->width;
+      y++;
+      path[n++] = (y * grid->width) + x;
+    }
+    else
+    {
+      return 0;
+    }
   }
+
   return 0;
 }

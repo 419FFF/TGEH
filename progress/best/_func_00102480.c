@@ -1,17 +1,21 @@
-/* _func_00102480: the closest attempt so far, 85.3% match, by deep-permuter; it belongs in src/auto/text_00101A10.cpp */
+/* _func_00102480: the closest attempt so far, 89.4% match, by deep-permuter; it belongs in src/auto/text_001021C0.cpp */
 
 void func_00102480(int a, int b)
 {
   int t;
+  unsigned short *new_var2;
+  int new_var4;
   unsigned short fa;
   unsigned short fb;
   unsigned short saved;
+  int new_var3;
   int *new_var;
   unsigned char ba;
   unsigned char bb;
   t = *((int *) (a + 0xb8));
   *((int *) (a + 0xb8)) = *((int *) (b + 0xb8));
   *((int *) (b + 0xb8)) = t;
+  new_var2 = &(*((unsigned short *) (b + 0xb6)));
   t = *((int *) (a + 0xbc));
   new_var = &(*((int *) (b + 0xbc)));
   *((int *) (a + 0xbc)) = *new_var;
@@ -22,10 +26,11 @@ void func_00102480(int a, int b)
   t = *((int *) (a + 0xc4));
   *((int *) (a + 0xc4)) = *((int *) (b + 0xc4));
   *((int *) (b + 0xc4)) = t;
+  new_var3 = 0;
   t = *((int *) (a + 0xc8));
   *((int *) (a + 0xc8)) = *((int *) (b + 0xc8));
   *((int *) (b + 0xc8)) = t;
-  fa = *((unsigned short *) (b + 0xb6));
+  fa = *new_var2;
   fb = *((unsigned short *) (a + 0xb6));
   saved = fb;
   ba = (unsigned char) (fa >> 4);
@@ -38,6 +43,7 @@ void func_00102480(int a, int b)
   {
     saved = (unsigned short) (saved & 0xffef);
   }
+  new_var = &(*((int *) (b + 0xbc)));
   *((unsigned short *) (a + 0xb6)) = saved;
   if (bb)
   {
@@ -45,7 +51,7 @@ void func_00102480(int a, int b)
   }
   else
   {
-    *((unsigned char *) (((0, b)) + 0xb6)) &= 0xef;
+    *((unsigned char *) (((new_var3, b)) + 0xb6)) &= 0xef;
   }
   fb = *((unsigned short *) (a + 0xb6));
   fa = *((unsigned short *) (b + 0xb6));
@@ -63,10 +69,11 @@ void func_00102480(int a, int b)
   *((unsigned short *) (a + 0xb6)) = saved;
   if (bb)
   {
-    *((unsigned char *) (b + 0xb6)) |= 0x20;
+    new_var4 = b;
+    *((unsigned char *) (new_var4 + 0xb6)) |= 0x20;
   }
   else
   {
-    *((unsigned char *) (b + 0xb6)) &= 0xdf;
+    *((unsigned char *) (new_var4 + 0xb6)) &= 0xdf;
   }
 }

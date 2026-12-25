@@ -1,122 +1,61 @@
-/* _func_0008C970: the closest attempt so far, 30.7% match, by deep-permuter; it belongs in src/auto/text_0008C970.cpp */
+/* _func_0008C970: the closest attempt so far, 99.4% match, by claude-opus-5-6-low-3; it belongs in src/auto/text_0008C970.cpp */
 
-void __fastcall _func_0008C970(void *self, float rate, float threshold, char mode)
+static __declspec(noinline) void _func_0008C970(float rate, float threshold, char mode, TrailVec *side, TrailHead *head)
 {
-  struct R
-  {
-    char pad[8];
-    float x;
-    float y;
-    float z;
-    char p[8];
-    void *node;
-  };
-  struct N
-  {
-    char pad[4];
-    int type;
-    float x;
-    float y;
-    float z;
-    float w;
-    char p[8];
-    void *next;
-  };
-  struct R *r = (struct R *) self;
-  struct N *n = (struct N *) r->node;
-  float z = r->z;
-  float y = r->y;
-  float x = r->x;
-  float t = rate;
-  if (threshold > _D_001D27B8)
-  {
-    float dz = r->z - n->z;
-    float dy = r->y - n->y;
-    float dx = r->x - n->x;
-    float d[3] = {dx, dy, dz};
-    if (((d[0] != _D_001D27B8) || (d[1] != _D_001D27B8)) || (d[2] != _D_001D27B8))
-    {
+  TrailNode *first = head->node;
+  float t = 0.0f;
+  float sx = (_D_001D27B0 - _D_00329234) * first->pos.x + _D_00329234 * head->pos.x;
+  float sy = (_D_001D27B0 - _D_00329234) * first->pos.y + _D_00329234 * head->pos.y;
+  float sz = (_D_001D27B0 - _D_00329234) * first->pos.z + _D_00329234 * head->pos.z;
+  if (threshold > _D_001D27B8) {
+    float d[3];
+    float dz = head->pos.z - first->pos.z;
+    float dy = head->pos.y - first->pos.y;
+    d[0] = head->pos.x - first->pos.x;
+    d[1] = dy;
+    *(int *)&d[2] = *(int *)&dz;
+    if (!(d[0] == _D_001D27B8 && dy == _D_001D27B8 && dz == _D_001D27B8))
       _func_0012EA60(d);
-    }
     t = 0.265625f;
-    x = (d[0] * threshold) + x;
-    y = (d[1] * threshold) + y;
-    if ((!y) && (!y))
-    {
-    }
-    z = (d[2] * threshold) + z;
-    _func_00137A20();
-    _D_00332738 = x;
-    _D_0033273C = y;
-    _D_00332740 = z;
-    _func_00137A60(n->type);
-    _func_00137A90(0, 0);
-    _func_00137A20();
-    _D_00332738 = x;
-    _D_0033273C = y;
-    _D_00332740 = z;
-    _func_00137A60(n->type);
-    _func_00137A90(1, 0);
-    _func_00137A20();
-    _D_00332738 = x;
-    _D_0033273C = y;
-    _D_00332740 = z;
-    _func_00137A60(n->type);
-    _func_00137A90(0, 1);
-    _func_00137A20();
-    _D_00332738 = x;
-    _D_0033273C = y;
-    _D_00332740 = z;
-    _func_00137A60(n->type);
-    _func_00137A90(1, 1);
-  }
-  else
-  {
-    _func_00137A20();
-    _D_00332738 = x;
-    _D_0033273C = y;
-    _D_00332740 = z;
-    _func_00137A60(n->type);
-    _func_00137A90(0, 0);
-    _func_00137A20();
-    _D_00332738 = x;
-    _D_0033273C = y;
-    _D_00332740 = z;
-    _func_00137A60(n->type);
-    _func_00137A90(1, 0);
-    _func_00137A20();
-    _D_00332738 = x;
-    _D_0033273C = y;
-    _D_00332740 = z;
-    _func_00137A60(n->type);
-    _func_00137A90(0, 1);
-    _func_00137A20();
-    _D_00332738 = x;
-    _D_0033273C = y;
-    _D_00332740 = z;
-    _func_00137A60(n->type);
-    _func_00137A90(1, 1);
+    float x = d[0] * threshold + sx;
+    float y = d[1] * threshold + sy;
+    threshold = d[2] * threshold + sz;
+    rate *= 0.734375f;
+    trail_vertex(first, x - side->x, y - side->y, threshold - side->z, 0.0f, 0.0f);
+    trail_vertex(first, x - side->x, y - side->y, threshold - side->z, 0.0f, 0.0f);
+    trail_vertex(first, x - side->x, y - side->y, threshold - side->z, 0.0f, 0.0f);
+    trail_vertex(first, x + side->x, y + side->y, threshold + side->z, 1.0f, 0.0f);
+    trail_vertex(first, sx - side->x, sy - side->y, sz - side->z, 0.0f, 0.265625f);
+    trail_vertex(first, sx + side->x, sy + side->y, sz + side->z, 1.0f, 0.265625f);
+  } else {
+    trail_vertex(first, sx - side->x, sy - side->y, sz - side->z, 0.0f, 0.0f);
+    trail_vertex(first, sx - side->x, sy - side->y, sz - side->z, 1.0f, 0.0f);
+    trail_vertex(first, sx - side->x, sy - side->y, sz - side->z, 0.0f, 0.0f);
+    trail_vertex(first, sx + side->x, sy + side->y, sz + side->z, 1.0f, 0.0f);
   }
   t += rate;
-  while (n)
-  {
-    float z1 = (n->z * 1.0f) - r->z;
-    float y1 = n->y - r->y;
-    float x1 = n->x - r->x;
-    _func_00137A20();
-    _D_00332738 = x1;
-    _D_0033273C = y1;
-    _D_00332740 = z1;
-    _func_00137A60(n->type);
-    _func_00137A90(0, t);
-    _func_00137A20();
-    _D_00332738 = x1;
-    _D_0033273C = y1;
-    _D_00332740 = z1;
-    _func_00137A60(n->type);
-    _func_00137A90(1, t);
-    t += rate;
-    n = (struct N *) n->next;
+  TrailNode *n = first;
+  if (mode) {
+    do {
+      trail_vertex(n, n->pos.x - side->x * n->width, n->pos.y - side->y * n->width, n->pos.z - side->z * n->width, 0.0f, t);
+      trail_vertex(n, n->pos.x + side->x * n->width, n->pos.y + side->y * n->width, n->pos.z + side->z * n->width, 1.0f, t);
+      t += rate;
+      if (!n->next) {
+        trail_vertex(n, n->pos.x + side->x * n->width, n->pos.y + side->y * n->width, n->pos.z + side->z * n->width, 1.0f, t);
+        trail_vertex(n, n->pos.x + side->x * n->width, n->pos.y + side->y * n->width, n->pos.z + side->z * n->width, 1.0f, t);
+      }
+      n = n->next;
+    } while (n);
+  } else {
+    do {
+      trail_vertex(n, n->pos.x - side->x, n->pos.y - side->y, n->pos.z - side->z, 0.0f, t);
+      trail_vertex(n, n->pos.x + side->x, n->pos.y + side->y, n->pos.z + side->z, 1.0f, t);
+      t += rate;
+      if (!n->next) {
+        trail_vertex(n, n->pos.x + side->x, n->pos.y + side->y, n->pos.z + side->z, 1.0f, t);
+        trail_vertex(n, n->pos.x + side->x, n->pos.y + side->y, n->pos.z + side->z, 1.0f, t);
+      }
+      n = n->next;
+    } while (n);
   }
-
 }

@@ -1,4 +1,4 @@
-/* _func_0002FAB0: the closest attempt so far, 89.1% match, by deep-permuter; it belongs in src/auto/text_0002FAB0.cpp */
+/* _func_0002FAB0: the closest attempt so far, 89.6% match, by deep-permuter; it belongs in src/auto/text_0002ED30.cpp */
 
 void func_0002FAB0(char *obj)
 {
@@ -14,12 +14,12 @@ void func_0002FAB0(char *obj)
   extern float D_002EEA60;
   int func_000A22B0(...);
   extern float D_002EEA64;
-  extern float D_002EEA68;
   extern float D_002EEA6C;
+  extern float D_002EEA68;
   extern float D_002EEA70;
   extern float D_002EEA74;
-  extern float D_002EEA78;
   extern float D_002EEA7C;
+  extern float D_002EEA78;
   char *new_var2;
   extern float D_002EEA80;
   extern float D_002EEA84;
@@ -97,8 +97,8 @@ void func_0002FAB0(char *obj)
   *((unsigned *) (data + 296)) = 0;
   *((unsigned *) (data + 300)) = 0;
   *((unsigned *) (data + 304)) = 0;
-  *((unsigned *) (data + 0x1dc)) = 0xbf800000;
   *((unsigned *) (data + 0x1b8)) = -1;
+  *((unsigned *) (data + 0x1dc)) = 0xbf800000;
   data[0x1a2] = 0;
   data[0x1a5] = 0;
   *((unsigned *) (data + 0x1e0)) = 0xbf800000;
@@ -118,11 +118,11 @@ void func_0002FAB0(char *obj)
   D_002EDCD0 = 0;
   func_00089320(0, 1);
   func_0009D3E0(*((unsigned *) (data + 0x1b4)));
-  data[0x1ac] = 0;
   func_00110330(*((unsigned *) (data + 0x210)), 0);
+  data[0x1ac] = 0;
   D_002EE758 = 0;
   memset(obj + 0x150, 0, 44);
-  if (D_0031151C <= 0)
+  if (0 >= D_0031151C)
   {
     func_000A4010(9);
   }

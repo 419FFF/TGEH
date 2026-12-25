@@ -1,4 +1,4 @@
-/* _func_00040390: the closest attempt so far, 95.9% match, by permuter; it belongs in src/auto/text_0003F990.cpp */
+/* _func_00040390: the closest attempt so far, 96.0% match, by deep-permuter; it belongs in src/auto/text_0003F990.cpp */
 
 void func_00040390(int param_1)
 {
@@ -60,6 +60,7 @@ void func_00040390(int param_1)
   extern char D_001D4C18;
   extern char D_001D4BFC;
   extern char D_001D4BDC;
+  char *new_var2;
   extern char D_001D4BBC;
   extern char D_001D4B9C;
   extern char D_001D31B8;
@@ -100,7 +101,7 @@ void func_00040390(int param_1)
   *((int *) (param_1 + 0x18c)) = 0;
   *((int *) (param_1 + 0x190)) = 0;
   D_002EEA80 = 0x2d;
-  *((int *) (param_1 - -0x194)) = 0;
+  *((int *) (param_1 - (-0x194))) = 0;
   *((int *) (param_1 + 0x198)) = 0;
   *((int *) (param_1 + 0x1a0)) = 0;
   *((int *) (param_1 + 0x17c)) = 0x3f800000;
@@ -127,8 +128,9 @@ void func_00040390(int param_1)
   o[t] = 0;
   o[0x4c] = 0;
   o[0x77] = 0xbf800000;
+  new_var2 = ((char *) o) + 0x1a2;
   o[0x6e] = -1;
-  *(((char *) o) + 0x1a2) = 0;
+  *new_var2 = 0;
   *(((char *) o) + 0x1a5) = 0;
   o[0x78] = 0xbf800000;
   func_0006B5A0(param_1, &D_001D3CC4);

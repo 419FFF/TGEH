@@ -1,7 +1,8 @@
-/* _func_0003CDA0: the closest attempt so far, 45.7% match, by deep-permuter; it belongs in src/auto/text_0003CCC0.cpp */
+/* _func_0003CDA0: the closest attempt so far, 46.6% match, by deep-permuter; it belongs in src/auto/text_0003CCC0.cpp */
 
 void func_0003CDA0(int param_1, undefined4 *param_2)
 {
+  undefined4 new_var2;
   int func_0009C7A0(...);
   int func_000A1D10(...);
   extern undefined4 D_002EEAD8;
@@ -23,6 +24,7 @@ void func_0003CDA0(int param_1, undefined4 *param_2)
   int func_000A1EE0(...);
   extern undefined4 D_001D27B8;
   extern undefined4 D_001D2A2C;
+  int new_var;
   int func_0012F670(...);
   int func_0012E940(...);
   extern undefined4 D_001D2BF4;
@@ -104,7 +106,8 @@ void func_0003CDA0(int param_1, undefined4 *param_2)
       for (iVar4 = 0x58; iVar4 != 0; iVar4 = iVar4 + (-1))
     {
       *puVar3 = 0;
-      puVar3 = (puVar3 + (((uint) bVar5) * (-2))) + 1;
+      new_var = -2;
+      puVar3 = (puVar3 + (((uint) bVar5) * new_var)) + 1;
     }
 
       local_16c = local_17c;
@@ -165,8 +168,8 @@ void func_0003CDA0(int param_1, undefined4 *param_2)
       local_16c = local_17c;
       local_164 = local_174;
       local_160 = 0x41f00000;
-      local_24 = (undefined *) (&D_002EDDE8);
       local_168 = local_178 - (D_001E461C * D_001D35FC);
+      local_24 = (undefined *) (&D_002EDDE8);
       func_0006D7A0(param_1, param_2 + 4, &local_170);
       if ((local_130 & 2) == 0)
     {
@@ -190,6 +193,7 @@ void func_0003CDA0(int param_1, undefined4 *param_2)
       lVar6 = (longdouble) func_00131210(*((undefined4 *) ((*((int *) (D_00307D08 + 0x10))) + (D_00313B34 * 0x18))));
       param_2[199] = (fVar1 * D_001D28E4) + ((float) param_2[199]);
       fVar1 = D_001E461C;
+      new_var2 = param_2[0xc4];
       if (((longdouble) D_001D3330) <= lVar6)
     {
       fVar1 = -(D_001E461C * (*((float *) ((*((int *) (D_00307D08 + 0x10))) + (D_00313B34 * 0x18)))));
@@ -209,7 +213,7 @@ void func_0003CDA0(int param_1, undefined4 *param_2)
               puVar3 = (undefined4 *) func_0009C7A0(param_1, (undefined *) (&D_001D476C), 0);
               if (puVar3 != ((undefined4 *) 0x0))
               {
-                func_000A1D10(param_2[0xc4], 2, *puVar3, puVar3[1], puVar3[2], 0x3e4ccccd);
+                func_000A1D10(new_var2, 2, *puVar3, puVar3[1], puVar3[2], 0x3e4ccccd);
                 func_00101970(2);
               }
             }
@@ -242,7 +246,7 @@ void func_0003CDA0(int param_1, undefined4 *param_2)
         puVar3 = (undefined4 *) func_0009C7A0(param_1, (undefined *) (&D_001D4738), 0);
         if (puVar3 != ((undefined4 *) 0x0))
         {
-          func_000A1D10(param_2[0xc4], 2, *puVar3, puVar3[1], puVar3[2], 0x3e4ccccd);
+          func_000A1D10(new_var2, 2, *puVar3, puVar3[1], puVar3[2], 0x3e4ccccd);
           func_00101970(3);
         }
         D_002EE840 = 0;
@@ -260,7 +264,7 @@ void func_0003CDA0(int param_1, undefined4 *param_2)
       puVar3 = (undefined4 *) func_0009C7A0(param_1, (undefined *) (&D_001D4750), 0);
       if (puVar3 != ((undefined4 *) 0x0))
       {
-        func_000A1D10(param_2[0xc4], 1, *puVar3, puVar3[1], puVar3[2], 0x3e4ccccd);
+        func_000A1D10(new_var2, 1, *puVar3, puVar3[1], puVar3[2], 0x3e4ccccd);
         func_00101970(4);
       }
       param_2[0xc5] = 4;
@@ -284,14 +288,14 @@ void func_0003CDA0(int param_1, undefined4 *param_2)
       return;
 
     case 4:
-      iVar4 = func_000A1F50(param_2[0xc4]);
+      iVar4 = func_000A1F50(new_var2);
       if (iVar4 == 0)
     {
       param_2[0xc4] = param_2[0x96];
       puVar3 = (undefined4 *) func_0009C7A0(param_1, (undefined *) (&D_001D4700), 0);
       if (puVar3 != ((undefined4 *) 0x0))
       {
-        func_000A1D10(param_2[0xc4], 1, *puVar3, puVar3[1], puVar3[2], 0);
+        func_000A1D10(new_var2, 1, *puVar3, puVar3[1], puVar3[2], 0);
         param_2[0xc5] = 5;
         return;
       }
@@ -299,8 +303,7 @@ void func_0003CDA0(int param_1, undefined4 *param_2)
       break;
 
     case 5:
-      iVar4 = func_000A1F50(param_2[0xc4]);
-      if (iVar4 == 0)
+      iVar4 = func_000A1F50(new_var2);
     {
       func_00101970(0);
       func_0002D720(param_1);

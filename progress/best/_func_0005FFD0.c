@@ -1,4 +1,4 @@
-/* _func_0005FFD0: the closest attempt so far, 84.6% match, by deep-permuter; it belongs in src/auto/text_0005FAD0.cpp */
+/* _func_0005FFD0: the closest attempt so far, 88.4% match, by deep-permuter; it belongs in src/auto/text_0005FAD0.cpp */
 
 float func_0005FFD0(float *p1, float *p2, float *p3, int p4)
 {
@@ -8,7 +8,6 @@ float func_0005FFD0(float *p1, float *p2, float *p3, int p4)
   extern float D_001D2D4C;
   extern float D_001D27B8;
   extern unsigned char D_0032F720;
-  extern unsigned char D_0032F728;
   extern unsigned char D_0032F730;
   extern unsigned int D_0032F724;
   extern unsigned int D_0032F72C;
@@ -28,11 +27,14 @@ float func_0005FFD0(float *p1, float *p2, float *p3, int p4)
   void func_00130620(void *, float *, float *, int);
   void func_0012E5F0(float *, float *, float *);
   void func_0012ECA0(float *, float);
+  float new_var2;
   void func_001100A0(unsigned int, unsigned int *);
   void func_0011AFD0(unsigned int, void *, float *, unsigned int);
   float func_0012EA00(float *);
   char func_0005F8E0(void *, void *, float *, int);
+  float new_var3;
   char func_0005FAD0(float *, float *, float *);
+  float *new_var;
   unsigned int func_0005FBC0(float *, unsigned int);
   unsigned int func_0005FCE0(float *, unsigned int);
   float func_0005FE10(float *, unsigned int);
@@ -45,6 +47,7 @@ float func_0005FFD0(float *p1, float *p2, float *p3, int p4)
   float vec[3];
   unsigned char mat[48];
   unsigned int tmp;
+  extern unsigned char D_0032F728;
   float f1;
   float f2;
   float f3;
@@ -63,14 +66,15 @@ float func_0005FFD0(float *p1, float *p2, float *p3, int p4)
   D_0032F72C = 0;
   D_0032F730 = 0;
   D_0032F710 = D_00313B1C;
+  D_0032F714 = 0;
   D_0032F718 = 1000;
   D_0032F71C = 0x40;
-  D_0032F714 = 0;
   D_0032F73C = 0;
   D_0032F738 = 0;
   D_0032F734 = 0;
   D_0032F740 = 0;
-  f3 = (f2 * f1) / (f1 - D_001D2E24);
+  f3 = D_001D2E24;
+  f3 = (f2 * f1) / (f1 - f3);
   func_0012F120(mat);
   func_00130620(mat, p2, p1, 0);
   func_0012E5F0(vec, p1, p2);
@@ -89,6 +93,7 @@ float func_0005FFD0(float *p1, float *p2, float *p3, int p4)
   }
 
   cnt = D_0032F714;
+  new_var2 = a[0];
   ent = (char *) D_0032F710;
   if (cnt == 0)
   {
@@ -112,14 +117,16 @@ float func_0005FFD0(float *p1, float *p2, float *p3, int p4)
   U(z[1]) = 0;
   U(pl[3]) = 0;
   U(pl[4]) = 0x3f800000;
-  U(a[0]) = 0x3f000000;
+  U(new_var2) = 0x3f000000;
   U(a[1]) = 0xbf800000;
   func_0012EA00(a);
   U(b[0]) = 0x3f000000;
   U(b[1]) = 0xbf800000;
   func_0012EA00(b);
   U(vec[0]) = U(p2[0]);
-  U(vec[1]) = U(p2[1]);
+  new_var = &q[0];
+  new_var3 = vec[1];
+  U(new_var3) = U(p2[1]);
   U(vec[2]) = U(p2[2]);
   n = 0;
   for (k = 0; k < cnt; k++, ent += 0x40)
@@ -131,7 +138,7 @@ float func_0005FFD0(float *p1, float *p2, float *p3, int p4)
     if ((((((*((int *) (ent + 0x3c))) != 0x11) && func_0005F8E0(ent, mat, q, p4)) && func_0005FAD0(q, pl + 5, pl + 3)) && func_0005FAD0(q, z, a)) && func_0005FAD0(q, z, b))
     {
       float s = D_001D27B0 / f3;
-      t = q[0] / (((f3 - q[1]) * s) * f1);
+      t = (*new_var) / (((f3 - q[1]) * s) * f1);
       if (t < D_001D2D4C)
       {
         t = -1.0f;

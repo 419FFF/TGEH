@@ -1,3 +1,0 @@
-/* _func_00067D90: the closest attempt so far, 98.7% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_00067B40.cpp */
-
-void func_00067D90(void){extern int D_00313B60; extern unsigned int D_002F77B4; extern int *D_002F77B0; int func_001100A0(int,int*); unsigned char func_000679D0(int,int); int local=0; unsigned int i; int *base; if(D_00313B60){func_001100A0(D_00313B60,&local); if(D_002F77B4>0){ base=D_002F77B0; i=0; do{ switch(base[i*3+2]){ case 1: { unsigned char r=func_000679D0(base[i*3+1],local+0x30); base=D_002F77B0; if(r)*(unsigned char*)(base[i*3]+6)|=0x10;} break; } i++;}while(i<D_002F77B4);}}}

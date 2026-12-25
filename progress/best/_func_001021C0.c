@@ -1,4 +1,4 @@
-/* _func_001021C0: the closest attempt so far, 92.0% match, by deep-permuter; it belongs in src/auto/text_00101A10.cpp */
+/* _func_001021C0: the closest attempt so far, 92.3% match, by deep-permuter; it belongs in src/auto/text_001021C0.cpp */
 
 Obj21C0 *__cdecl _func_001021C0(char *param_1, Obj21C0 *param_2, unsigned int param_3)
 {
@@ -74,7 +74,8 @@ Obj21C0 *__cdecl _func_001021C0(char *param_1, Obj21C0 *param_2, unsigned int pa
     }
     else
     {
-      p->fb4 = p->fb4 & D_001E6230;
+      p->fb4 = D_001E6230;
+      p->fb4 = p->fb4 & p->fb4;
     }
   }
   else

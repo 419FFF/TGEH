@@ -1,4 +1,4 @@
-/* _func_00090180: the closest attempt so far, 91.0% match, by claude-sonnet-5-5-medium-1; it belongs in src/auto/text_0008F780.cpp */
+/* _func_00090180: the closest attempt so far, 96.3% match, by claude-sonnet-5-6-medium-3; it belongs in src/auto/text_0008F780.cpp */
 
 void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6)
 {
@@ -12,8 +12,9 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
   float func_00131230(float);
   float func_0012EA60(float *);
   void func_0012EE00(float *, float *, float *);
+  struct V { int x, y, z; };
   float a[3];
-  int b[3];
+  V b;
   float c[3];
   float ang, t1;
   int *q;
@@ -27,8 +28,8 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
     ((float *)q)[3] = D_001D27B0 / ((float)D_001E4618 * p4);
     if (func_00131210(p1[1]) > D_001D3200) {
       ang = func_00131760() * D_001D27AC;
-      b[0] = p1[0]; b[1] = p1[1]; b[2] = p1[2];
-      if (b[1] == 0x3f800000) {
+      b = *(V *)p1;
+      if (b.y == 0x3f800000) {
         t1 = func_00131250(ang);
         a[0] = func_00131230(ang);
         a[2] = t1;
@@ -37,27 +38,27 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
         a[2] = 0.0f;
       }
       a[1] = 0.0f;
-      func_0012EE00(c, (float *)b, a);
+      func_0012EE00(c, (float *)&b, a);
       func_0012EA60(c);
-      func_0012EE00(a, c, (float *)b);
+      func_0012EE00(a, c, (float *)&b);
       func_0012EA60(a);
     } else {
-      b[0] = p1[0]; b[1] = p1[1]; b[2] = p1[2];
+      b = *(V *)p1;
       c[0] = 0.0f; ((int *)c)[1] = 0x3f800000; c[2] = 0.0f;
-      func_0012EE00(a, (float *)b, c);
+      func_0012EE00(a, (float *)&b, c);
       func_0012EA60(a);
-      func_0012EE00(c, a, (float *)b);
+      func_0012EE00(c, a, (float *)&b);
       func_0012EA60(c);
     }
     q[9] = ((int *)a)[1];
     q[13] = ((int *)c)[1];
     q[8] = ((int *)a)[0];
-    q[17] = b[1];
+    q[17] = b.y;
     q[10] = ((int *)a)[2];
     q[14] = ((int *)c)[2];
-    q[16] = b[0];
+    q[16] = b.x;
     q[12] = ((int *)c)[0];
-    q[18] = b[2];
+    q[18] = b.z;
     q[20] = p2[0];
     q[21] = p2[1];
     q[22] = p2[2];

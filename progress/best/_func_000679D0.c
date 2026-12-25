@@ -1,7 +1,8 @@
-/* _func_000679D0: the closest attempt so far, 65.1% match, by deep-permuter; it belongs in src/auto/text_00067800.cpp */
+/* _func_000679D0: the closest attempt so far, 65.6% match, by deep-permuter; it belongs in src/auto/text_00067800.cpp */
 
 unsigned char func_000679D0(char *a, void *b)
 {
+  float *new_var2;
   volatile unsigned short new_var;
   float v[3];
   char tmp[16];
@@ -17,10 +18,11 @@ unsigned char func_000679D0(char *a, void *b)
     while (0);
       new_var = *((float *) (a + 0x54));
       new_var = func_00131210(v[1]) < (*((float *) (a + 0x58)));
+      new_var2 = (float *) (0x54 + a);
 
     case 2:
     {
-      float r = *((float *) (0x54 + a));
+      float r = *new_var2;
       return func_0012E910(v) < (r * r);
     }
 

@@ -1,4 +1,4 @@
-/* _func_00135280: the closest attempt so far, 91.3% match, by deep-permuter; it belongs in src/auto/text_00135260.cpp */
+/* _func_00135280: the closest attempt so far, 92.0% match, by deep-permuter; it belongs in src/auto/text_00135260.cpp */
 
 int *func_00135280(unsigned *desc)
 {
@@ -65,6 +65,7 @@ int *func_00135280(unsigned *desc)
       if ((((((((height != 1024) && (height != 512)) && (height != 256)) && (height != 128)) && (height != 64)) && (height != 32)) && (height != 16)) && (height != 8))
       {
         convert = false;
+        bits = 32;
       }
       switch (func_00127B10(*((TextureFormatHeader *) desc)))
       {
@@ -76,7 +77,6 @@ int *func_00135280(unsigned *desc)
         }
         else
         {
-          bits = 32;
           texture[3] = (convert) ? (7) : (30);
         }
           break;
@@ -147,6 +147,7 @@ int *func_00135280(unsigned *desc)
     unsigned rowSize;
     if (compressed)
     {
+      bits = 4;
       pitch = locked[0] / 4;
       rowSize = (width < 4) ? (1) : ((width * bits) >> 3);
     }

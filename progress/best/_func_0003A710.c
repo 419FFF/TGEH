@@ -1,4 +1,4 @@
-/* _func_0003A710: the closest attempt so far, 16.1% match, by autopilot; it belongs in src/auto/text_0003A710.cpp */
+/* _func_0003A710: the closest attempt so far, 27.3% match, by autopilot; it belongs in src/auto/text_0003A710.cpp */
 
 void func_0003A710(int param_1, undefined4 *param_2)
 {
@@ -6,7 +6,7 @@ void func_0003A710(int param_1, undefined4 *param_2)
   extern undefined4 D_001D3E00;
   extern undefined4 D_001D2B64;
   extern undefined4 D_002EE850;
-  extern undefined4 D_001E461C;
+  extern float D_001E461C;
   int func_0006D7A0(...);
   extern undefined4 D_00313B54;
   int func_00011D20(...);

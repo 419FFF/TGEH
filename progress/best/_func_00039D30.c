@@ -1,4 +1,4 @@
-/* _func_00039D30: the closest attempt so far, 95.3% match, by x87-sweep; it belongs in src/auto/text_000397C0.cpp */
+/* _func_00039D30: the closest attempt so far, 95.3% match, by x87-sweep; it belongs in src/auto/text_00039C70.cpp */
 
 void func_00039D30(int a,int *p) {
  extern int *D_00307D08; extern int D_00313AF8,D_00313A68,D_00313B34,D_00313AD0;

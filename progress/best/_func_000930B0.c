@@ -1,8 +1,11 @@
-/* _func_000930B0: the closest attempt so far, 68.2% match, by deep-permuter; it belongs in src/auto/text_00092500.cpp */
+/* _func_000930B0: the closest attempt so far, 70.6% match, by claude-opus-5-6-low-2; it belongs in src/auto/text_00092500.cpp */
 
-void _func_000930B0(int *p, int q)
+void func_000930B0(int *p, int q)
 {
-  int func_0011CD40(...);
+  struct Vec3 { float x, y, z; };
+  struct Vec4 { float x, y, z, w; };
+  struct Particles { int unk_0x00; Vec3 *pos; int unk_0x08; Vec3 *vel; int unk_0x10; Vec4 *color; int unk_0x18; float *size; int unk_0x20; float *uv; };
+  Particles *func_0011CD40(...);
   int func_0011CDF0(...);
   int func_0011CE10(...);
   int func_0011CE20(...);
@@ -13,70 +16,42 @@ void _func_000930B0(int *p, int q)
   int func_0011CF90(...);
   float func_00131760(...);
   float func_0012EA60(...);
-  extern float D_001D27B0;
-  extern float D_001D2B60;
-  extern float D_001D28C0;
-  extern float D_001D2C00;
-  extern float D_001D29D8;
-  extern float D_001D29E0;
-  extern float D_001D37AC;
   extern char D_00306E52;
-  int new_var;
+  Particles **data = (Particles **)p;
   unsigned int i;
-  *p = func_0011CD40(0x32, 0x32, 4, 4, 1);
-  for (i = 0; i < 600; i += 12)
-  {
-    *((float *) ((*((int *) ((*p) + 4))) + i)) = (func_00131760() * 2) - D_001D27B0;
-    *((float *) (((*((int *) ((*p) + 4))) + i) + 4)) = (func_00131760() * 2) - D_001D27B0;
-    *((float *) (((*((int *) ((*p) + 4))) + i) + 8)) = (func_00131760() * 2) - D_001D27B0;
-    func_0012EA60((void *) ((*((int *) ((*p) + 4))) + i));
-    *((int *) ((*((int *) ((*p) + 12))) + i)) = *((int *) ((*((int *) ((*p) + 4))) + i));
-    new_var = (*p) + 4;
-    *((int *) (((*((int *) ((*p) + 12))) + i) + 4)) = *((int *) ((*((int *) ((*p) + 4))) + i));
-    *((int *) (((*((int *) ((*p) + 12))) + i) + 8)) = *((int *) (((*((int *) new_var)) + i) + 8));
-    {
-      float *a = (float *) ((*((int *) ((*p) + 4))) + i);
-      *a = (func_00131760() * (*a)) * D_001D2B60;
-    }
-    {
-      float *a = (float *) (((*((int *) ((*p) + 4))) + i) + 4);
-      *a = (func_00131760() * (*a)) * D_001D2B60;
-    }
-    {
-      float *a = (float *) (((*((int *) ((*p) + 4))) + i) + 8);
-      *a = (func_00131760() * (*a)) * D_001D2B60;
-    }
-    *((float *) ((*((int *) ((*p) + 12))) + i)) = (float) (((long double) (*((float *) ((*((int *) ((*p) + 12))) + i)))) * D_001D28C0);
-    {
-      float *a = (float *) (((*((int *) ((*p) + 12))) + 8) + i);
-      float *b = (float *) (((*((int *) ((*p) + 12))) + 8) + i);
-      *b = (float) (((long double) (*a)) * D_001D28C0);
-    }
+  *data = func_0011CD40(50, 50, 4, 4, 1);
+  for (i = 0; i < 50; i++) {
+    (*data)->pos[i].x = func_00131760() * 2.0f - 1.0f;
+    (*data)->pos[i].y = func_00131760() * 2.0f - 1.0f;
+    (*data)->pos[i].z = func_00131760() * 2.0f - 1.0f;
+    func_0012EA60(&(*data)->pos[i]);
+    (*data)->vel[i].x = (*data)->pos[i].x;
+    (*data)->vel[i].y = (*data)->pos[i].x;
+    (*data)->vel[i].z = (*data)->pos[i].z;
+    (*data)->pos[i].x *= func_00131760() * 25.0f;
+    (*data)->pos[i].y *= func_00131760() * 25.0f;
+    (*data)->pos[i].z *= func_00131760() * 25.0f;
+    (*data)->vel[i].x *= 0.3f;
+    (*data)->vel[i].z *= 0.3f;
   }
-
-  i = 0;
-  do
-  {
-    *((float *) ((*((int *) ((*p) + 20))) + i)) = (func_00131760() * D_001D2C00) + D_001D29D8;
-    *((float *) (((*((int *) ((*p) + 20))) + i) + 4)) = (func_00131760() * D_001D2C00) + D_001D29D8;
-    float f = (func_00131760() * D_001D29E0) + D_001D37AC;
-    i += 16;
-    *((float *) (((*((int *) ((*p) + 20))) + i) - 8)) = f;
-    *((int *) (((*((int *) ((*p) + 20))) + i) - 4)) = 0x3f800000;
+  for (i = 0; i < 4; i++) {
+    (*data)->color[i].x = func_00131760() * 0.2f + 0.8f;
+    (*data)->color[i].y = func_00131760() * 0.2f + 0.8f;
+    (*data)->color[i].z = func_00131760() * 0.1f + 0.9f;
+    (*data)->color[i].w = 1.0f;
   }
-  while (i < 0x40);
-  *((int *) (*((int *) ((*p) + 28)))) = 0x40200000;
-  *((int *) ((*((int *) ((*p) + 28))) + 4)) = 0x40200000;
-  *((int *) ((*((int *) ((*p) + 28))) + 8)) = 0x40a00000;
-  *((int *) ((*((int *) ((*p) + 28))) + 12)) = 0x40a00000;
-  *((int *) ((*((int *) ((*p) + 28))) + 16)) = 0x40f00000;
-  *((int *) ((*((int *) ((*p) + 28))) + 20)) = 0x40f00000;
-  *((int *) ((*((int *) ((*p) + 28))) + 24)) = 0x41200000;
-  *((int *) ((*((int *) ((*p) + 28))) + 28)) = 0x41200000;
-  *((int *) (*((int *) ((*p) + 36)))) = 0;
-  *((int *) ((*((int *) ((*p) + 36))) + 4)) = 0;
-  *((int *) ((*((int *) ((*p) + 36))) + 8)) = 0x3f800000;
-  *((int *) ((*((int *) ((*p) + 36))) + 12)) = 0x3f800000;
+  (*data)->size[0] = 2.5f;
+  (*data)->size[1] = 2.5f;
+  (*data)->size[2] = 5.0f;
+  (*data)->size[3] = 5.0f;
+  (*data)->size[4] = 7.5f;
+  (*data)->size[5] = 7.5f;
+  (*data)->size[6] = 10.0f;
+  (*data)->size[7] = 10.0f;
+  (*data)->uv[0] = 0.0f;
+  (*data)->uv[1] = 0.0f;
+  (*data)->uv[2] = 1.0f;
+  (*data)->uv[3] = 1.0f;
   func_0011CDF0(q);
   func_0011CE20(q, 0);
   func_0011CE10(q, 0);

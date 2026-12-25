@@ -1,4 +1,4 @@
-/* _func_000E5040: the closest attempt so far, 91.5% match, by deep-permuter; it belongs in src/auto/text_000E5040.cpp */
+/* _func_000E5040: the closest attempt so far, 93.9% match, by deep-permuter; it belongs in src/auto/text_000E5040.cpp */
 
 void func_000E5040(int a, int obj)
 {
@@ -17,7 +17,9 @@ void func_000E5040(int a, int obj)
   void func_0012F7A0(void *, int);
   void func_0012F610(void *, int);
   void func_001105E0(int, void *, int);
+  int new_var;
   void func_00110000(int);
+  float new_var2;
   void func_00110330(int, int);
   void func_00110060(int, void *);
   float func_0012EB70(void *, void *);
@@ -33,19 +35,20 @@ void func_000E5040(int a, int obj)
   Vec3E5 p;
   Vec3E5 q;
   MtxE5 s;
-  MtxE5 r;
   MtxE5 m;
+  new_var = obj + 0xd94;
   *((float *) (obj + 0xe18)) -= D_001E461C;
   if (((*((float *) (obj + 0xe18))) < D_001D27B8) && _func_000E4FD0(a, (int *) obj))
   {
     *((float *) (obj + 0xe18)) = func_00131760() + D_001DBF48;
   }
-  e = (EntE5 *) (obj + 0xd94);
+  e = (EntE5 *) new_var;
   i = 3;
   do
   {
     switch (e->state)
     {
+      new_var2 = D_001D7B70;
       case 1:
         e->f = 0.0f;
         e->timer = 3.0f;
@@ -53,22 +56,22 @@ void func_000E5040(int a, int obj)
         e->scale = 0.02f;
         e->state = 2;
         func_00048430(e->arg, &e->f, &p, &q, 0.0f, 3);
-        func_0012F120(&r);
-        r.m[0] = e->scale;
-        r.m[1] = 0.0f;
-        r.m[2] = 0.0f;
-        r.m[4] = 0.0f;
-        r.m[5] = e->scale;
-        r.m[6] = 0.0f;
-        r.m[8] = 0.0f;
-        r.m[9] = 0.0f;
-        r.m[10] = e->scale;
+        func_0012F120(&m);
+        m.m[0] = e->scale;
+        m.m[1] = 0.0f;
+        m.m[2] = 0.0f;
+        m.m[4] = 0.0f;
+        m.m[5] = e->scale;
+        m.m[6] = 0.0f;
+        m.m[8] = 0.0f;
+        m.m[9] = 0.0f;
+        m.m[10] = e->scale;
         func_001100A0(*((int *) ((*((int *) (obj + 0xba4))) + 0x2c)), &mp);
         func_0012F7A0(&p, mp);
-        r.m[12] = p.x;
-        r.m[13] = p.y;
-        r.m[14] = p.z;
-        func_001105E0(*((int *) (e->obj + 0x2c)), &r, 0);
+        m.m[12] = p.x;
+        m.m[13] = p.y;
+        m.m[14] = p.z;
+        func_001105E0(*((int *) (e->obj + 0x2c)), &m, 0);
         func_00110000(*((int *) (e->obj + 0x2c)));
         func_00110330(*((int *) (e->obj + 0x2c)), 1);
 
@@ -114,7 +117,7 @@ void func_000E5040(int a, int obj)
         break;
 
       case 3:
-        e->speed *= D_001D7B70;
+        e->speed *= new_var2;
         e->timer -= D_001E461C;
         if (!D_001D29E0)
       {
@@ -122,7 +125,7 @@ void func_000E5040(int a, int obj)
         if (e->timer < D_001D27B8)
       {
         e->state = 0;
-        func_00110330(*((int *) (e->obj + 0x2c)), 0);
+        func_00110330(*((int *) (e->obj + 0x2c)), (0, 0));
       }
         func_00110060(*((int *) (e->obj + 0x2c)), &m);
         func_0012ED20(&tmp, &e->v, D_001E461C * e->speed);
@@ -136,4 +139,7 @@ void func_000E5040(int a, int obj)
     e++;
   }
   while (--i);
+  if (1)
+  {
+  }
 }

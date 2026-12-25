@@ -1,322 +1,185 @@
-/* _func_001144B0: the closest attempt so far, 65.2% match, by deep-permuter; it belongs in src/auto/text_001144B0.cpp */
+/* _func_001144B0: the closest attempt so far, 87.4% match, by deep-permuter; it belongs in src/auto/text_001144B0.cpp */
 
-void func_001144B0(int self, int b, struct BlendOut *out)
+void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
 {
-  float scale;
-  float total;
-  float lw;
-  float w;
+  float remain = 1.0f;
+  char *flags = 0;
   unsigned int i;
+  unsigned int n = 0;
   unsigned int k;
-  int cnt;
-  char *flags;
-  int *layer;
-  int o;
-  int e;
-  int r;
-  int node;
-  int anim;
-  unsigned int n;
-  float inv;
-  float v[4];
-  float x;
-  float t;
-  unsigned int j;
-  int id;
-  unsigned char new_var;
-  int slot;
-  int c;
+  float blend;
+  float total;
   float sum;
-  float a40[2];
-  int *new_var2;
-  float a38[2];
-  int res[2];
-  int rr[2];
-  float lv[2][4];
-  char fl[64];
-  __declspec(align(16)) float mats[64][16];
-  scale = 1.0f;
-  cnt = 0;
-  flags = 0;
-  if ((*((int *) (self + 0x20))) && ((*((unsigned int *) (b + 4))) > 0))
+  int data[2];
+  float fadeOut[2];
+  float fadeIn[2];
+  FramePair pair;
+  struct 
   {
-    for (i = 0; i < (*((unsigned int *) (b + 4))); i++)
+    AnimClip *clip[2];
+    FramePair pair[2];
+  } layer;
+  char set[64];
+  __declspec(align(16)) float mats[64][16];
+  if (self->overrides)
+  {
+    for (i = 0; i < skel->count; i++)
     {
-      e = (*((int *) (self + 0x20))) + (i * 0x90);
-      fl[i] = 0;
-      if ((*((char *) e)) == 0)
+      BoneOverride *bone = &self->overrides[i];
+      char disabled = bone->disabled;
+      set[i] = 0;
+      if (!disabled)
       {
-        if ((*((int *) (e + 4))) != D_00329238)
+        if (bone->stamp != D_00329238)
         {
-          _func_00011CB0(mats[i], (float *) ((e + 0x10) + ((*((int *) (e + 8))) * 64)));
+          _func_00011CB0(mats[i], bone->mats[bone->current]);
         }
         else
         {
-          _func_0012FA20(mats[i], (float *) ((e + 0x50) - ((*((int *) (e + 8))) * 64)), 1.0f - D_00329234, (float *) ((e + 0x10) + ((*((int *) (e + 8))) * 64)), D_00329234);
+          _func_0012FA20(mats[i], bone->mats[1 - bone->current], 1.0f - D_00329234, bone->mats[bone->current], D_00329234);
         }
-        fl[i] = 1;
-        flags = fl;
+        set[i] = 1;
+        flags = set;
       }
     }
 
   }
-  lw = 0.0f;
-  a40[0] = 0.0f;
-  a40[1] = 0.0f;
-  a38[0] = 0.0f;
-  a38[1] = 0.0f;
-  layer = (int *) (self + 0x24);
-  for (k = 0; k < 2; k++, layer++)
+  fadeOut[0] = (blend = 0.0f);
+  fadeOut[1] = (fadeIn[0] = 0.0f);
+  fadeIn[1] = 0.0f;
+  for (k = 0; k < 2; k++)
   {
-    o = *layer;
-    if (!o)
+    Anim *anim = self->layers[k];
+    if (anim)
     {
-      res[k] = 0;
-      continue;
-    }
-    a40[k] = D_0032923C - (*((float *) (o + 0x28)));
-    if (a40[k] < 0.0f)
-    {
-      a40[k] = 0.0f;
-    }
-    else
-    {
-      a40[k] = a40[k] / _func_00131210(*((int *) (o + 0x2c)));
-      a40[k] = _func_00131290(a40[k], 0.0f, 1.0f);
-    }
-    if (((*((int *) (o + 0x10))) != 2) && ((*((int *) (o + 0x10))) != 5))
-    {
-      a38[k] = ((((float) ((int) ((*((unsigned short *) (o + 0x1a))) - (*((unsigned short *) (o + 0x18)))))) * (1.0f / (*((float *) (o + 0x1c))))) + (*((float *) (o + 0x20)))) - D_0032923C;
-      if (a38[k] < 0.0f)
+      fadeIn[k] = D_0032923C - anim->fadeStart;
+      if (fadeIn[k] < 0.0f)
       {
-        a38[k] = 0.0f;
+        fadeIn[k] = 0.0f;
       }
       else
       {
-        a38[k] = a38[k] / _func_00131210(*((int *) (o + 0x2c)));
-        a38[k] = _func_00131290(a38[k], 0.0f, 1.0f);
+        fadeIn[k] /= _func_00131210(anim->fadeLength);
+        fadeIn[k] = _func_00131290(fadeIn[k], 0.0f, 1.0f);
       }
-    }
-    else
-    {
-      a38[k] = 1.0f;
-    }
-    if ((*((int *) (self + 0x24))) && (*((int *) (self + 0x28))))
-    {
-      lw = D_0032923C - (*((float *) (self + 0x2c)));
-      if (lw > 0.0f)
+      if ((anim->mode != 2) && (anim->mode != 5))
       {
-        lw = lw / _func_00131210(*((int *) (o + 0x2c)));
-        lw = _func_00131290(lw, 0.0f, 1.0f);
-        if (lw == 1.0f)
+        fadeOut[k] = ((((float) (anim->end - anim->start)) * (1.0f / anim->rate)) + anim->startTime) - D_0032923C;
+        if (fadeOut[k] < 0.0f)
         {
-          *((int *) (self + 0x28)) = 0;
-          a40[1] = 0.0f;
-          a38[1] = 0.0f;
+          fadeOut[k] = 0.0f;
+          fadeIn[0] = 0.0f;
+        }
+        else
+        {
+          fadeOut[k] /= _func_00131210(anim->fadeLength);
+          fadeOut[k] = _func_00131290(fadeOut[k], 0.0f, 1.0f);
         }
       }
       else
       {
-        lw = 0.0f;
+        fadeOut[k] = 1.0f;
       }
-    }
-    w = a40[k] * a38[k];
-    if (w > 0.0f)
-    {
-      r = (int) _func_0011BDD0(*((int *) (o + 0x30)), 0);
-      rr[k] = r;
-      res[k] = *((int *) (r + 0xc));
-      _func_00116490(o, 10000000, lv[k]);
-      lv[k][2] *= w;
-      lv[k][3] *= w;
+      if (self->layers[0] && self->layers[1])
+      {
+        blend = D_0032923C - self->fadeStart;
+        if (blend > 0.0f)
+        {
+          blend /= _func_00131210(anim->fadeLength);
+          blend = _func_00131290(blend, 0.0f, 1.0f);
+          if (blend == 1.0f)
+          {
+            self->layers[1] = 0;
+            fadeIn[1] = 0.0f;
+            fadeOut[1] = 0.0f;
+          }
+        }
+        else
+        {
+          blend = 0.0f;
+        }
+      }
+      float weight = fadeIn[k] * fadeOut[k];
+      if (((weight - 1) - 1) >= (0.0f - 1))
+      {
+        AnimClip *clip = _func_0011BDD0(anim->handle, 0);
+        data[k] = clip->data;
+        layer.clip[k] = clip;
+        _func_00116490(anim, 10000000, &layer.pair[k]);
+        self->layers[1] = 0;
+        layer.pair[k].weight[0] *= weight;
+        layer.pair[k].weight[1] *= weight;
+      }
+      else
+      {
+        data[k] = 0;
+      }
     }
     else
     {
-      res[k] = 0;
+      data[k] = 0;
     }
   }
 
   total = 0.0f;
-  n = 0;
-  for (node = *((int *) (self + 4)); node != (self + 0x10); node = *((int *) node))
+  for (AnimLink *link = self->first; link != ((AnimLink *) (&self->end)); link = link->next)
   {
     if (n >= 8)
     {
       break;
     }
-    anim = *((int *) (node + 8));
-    r = (int) _func_0011BDD0(*((int *) (anim + 0x30)), 0);
-    if (!r)
+    Anim *anim = link->obj;
+    AnimClip *clip = _func_0011BDD0(anim->handle, 0);
+    if (!clip)
     {
       continue;
     }
-    if ((*((unsigned char *) r)) & 2)
+    if (clip->flags & 2)
     {
-      --(*((short *) ((*((int *) (anim + 0x30))) + 0x2a)));
+      anim->handle->refs--;
       continue;
     }
-    _func_00116490(anim, *((unsigned short *) (r + 6)), v);
+    _func_00116490(anim, clip->frames, &pair);
     _func_0013AF50(D_0032615C);
-    id = *((int *) (&v[0]));
-    slot = 0;
-    if (((!res[0]) && (!res[1])) && (!flags))
-    {
-      for (c = *((int *) (r + 0x10)); c; c = *((int *) c))
-      {
-        slot = *((int *) (c + 8));
-        if ((*((int *) (slot + 0x30))) == id)
-        {
-          goto found0;
-        }
-      }
-
-    }
-    else
-    {
-      for (c = *((int *) (anim + 0x34)); c; c = *((int *) c))
-      {
-        slot = *((int *) (c + 8));
-        if (((*((int *) (slot + 0x30))) == id) && ((*((float *) (slot + 0x34))) == D_0032923C))
-        {
-          goto found0;
-        }
-      }
-
-    }
-    t = D_0032923C;
-    slot = *((int *) (D_00326164 + 8));
-    if (*((int *) (slot + 0x18)))
-    {
-      _func_0011C3E0(slot + 0xc);
-    }
-    if (*((int *) (slot + 0x28)))
-    {
-      _func_0011C3E0(slot + 0x1c);
-    }
-    new_var = anim;
-    if (((!res[0]) && (!res[1])) && (!flags))
-    {
-      *((int *) (slot + 0x18)) = r;
-      *((int *) (slot + 0x28)) = 0;
-      *((int *) (slot + 0x30)) = id;
-      *((float *) (slot + 0x34)) = t;
-      _func_0011C3B0(r + 0x10, slot + 0xc, slot);
-    }
-    else
-    {
-      *((int *) (slot + 0x28)) = anim;
-      *((int *) (slot + 0x18)) = 0;
-      *((int *) (slot + 0x30)) = id;
-      *((float *) (slot + 0x34)) = t;
-      _func_0011C3B0(anim + 0x34, slot + 0x1c, slot);
-    }
+    (&out->ofs[0])[n] = GetPose(skel, anim, clip, pair.frame[0], data, layer.pair, blend, flags, mats);
+    (&out->ofs[1])[n] = GetPose(skel, anim, clip, pair.frame[1], data, layer.pair, blend, flags, mats);
     _func_0013AF70(D_0032615C);
-    _func_00113F50(b, *((int *) (r + 0xc)), id, (float *) res, lv[0], *((int *) (&lw)), (int) flags, mats[0], *((int *) (slot + 0x2c)));
-    _func_0013AF50(D_0032615C);
-    found0:
-    _func_0011C3E0(slot);
-
-    _func_0011C3B0((int) D_00326178, slot, slot);
-    new_var2 = &res[1];
-    out->ofs[n] = *((int *) (slot + 0x2c));
+    (&out->w[0])[n] = pair.weight[0];
+    (&out->w[1])[n] = pair.weight[1];
+    if (anim->fadeLength < 0.0f)
     {
-      j = 1;
-      id = *((int *) (&v[1]));
-      slot = 0;
-      if (((!res[0]) && (!(*new_var2))) && (!flags))
+      float f = -anim->fadeLength;
+      if (f > remain)
       {
-        for (c = *((int *) (r + 0x10)); c; c = *((int *) c))
-        {
-          slot = *((int *) (c + 8));
-          if ((*((int *) (slot + 0x30))) == id)
-          {
-            goto found;
-          }
-        }
-
+        f = remain;
       }
-      else
-      {
-        for (c = *((int *) (new_var + 0x34)); c; c = *((int *) c))
-        {
-          slot = *((int *) (c + 8));
-          if (((*((int *) (slot + 0x30))) == id) && ((*((float *) (slot + 0x34))) == D_0032923C))
-          {
-            goto found;
-          }
-        }
-
-      }
-      t = D_0032923C;
-      slot = *((int *) (D_00326164 + 8));
-      if (*((int *) (slot + 0x18)))
-      {
-        _func_0011C3E0(slot + 0xc);
-      }
-      if (*((int *) (slot + 0x28)))
-      {
-        _func_0011C3E0(slot + 0x1c);
-      }
-      if (((!res[0]) && (!(*new_var2))) && (!flags))
-      {
-        *((int *) (slot + 0x18)) = r;
-        *((int *) (slot + 0x28)) = 0;
-        *((int *) (slot + 0x30)) = id;
-        *((float *) (slot + 0x34)) = t;
-        _func_0011C3B0(r + 0x10, slot + 0xc, slot);
-      }
-      else
-      {
-        *((int *) (slot + 0x28)) = anim;
-        *((int *) (slot + 0x18)) = 0;
-        *((int *) (slot + 0x30)) = id;
-        *((float *) (slot + 0x34)) = t;
-        _func_0011C3B0(anim + 0x34, slot + 0x1c, slot);
-      }
-      _func_0013AF70(D_0032615C);
-      _func_00113F50(b, *((int *) (r + 0xc)), id, (float *) res, lv[0], *((int *) (&lw)), (int) flags, mats[0], *((int *) (slot + 0x2c)));
-      _func_0013AF50(D_0032615C);
-      found:
-      _func_0011C3E0(slot);
-
-      _func_0011C3B0((int) D_00326178, slot, slot);
-      out->ofs[n + j] = *((int *) (slot + 0x2c));
-    }
-    _func_0013AF70(D_0032615C);
-    out->w[n] = v[2];
-    out->w[n + 1] = v[3];
-    if ((*((float *) (anim + 0x2c))) < 0.0f)
-    {
-      x = -(*((float *) (anim + 0x2c)));
-      if (x > scale)
-      {
-        x = scale;
-      }
-      out->w[n] = v[2] * x;
-      out->w[n + 1] = v[3] * x;
-      total += out->w[n + 1] + out->w[n];
-      scale = scale - x;
+      (&out->w[0])[n] = pair.weight[0] * f;
+      (&out->w[1])[n] = pair.weight[1] * f;
+      total += (&out->w[0])[n] + (&out->w[1])[n];
+      remain -= f;
     }
     else
     {
-      x = D_0032923C - (*((float *) (anim + 0x28)));
-      if (!(x < (*((float *) (anim + 0x2c)))))
+      float f = D_0032923C - anim->fadeStart;
+      if (f >= anim->fadeLength)
       {
         n += 2;
-        out->w[n - 2] *= scale;
-        out->w[n - 1] *= scale;
-        --(*((short *) ((*((int *) (anim + 0x30))) + 0x2a)));
+        out->w[n - 2] *= remain;
+        out->w[n - 1] *= remain;
         total += out->w[n - 1] + out->w[n - 2];
+        anim->handle->refs--;
         break;
       }
-      x = x / (*((float *) (anim + 0x2c)));
-      out->w[n] = (v[2] * x) * scale;
-      out->w[n + 1] = (v[3] * x) * scale;
-      total += out->w[n + 1] + out->w[n];
-      scale = (1.0f - x) * scale;
+      f /= anim->fadeLength;
+      (&out->w[0])[n] = pair.weight[0] * f;
+      (&out->w[0])[n] = (&out->w[0])[n] * remain;
+      (&out->w[1])[n] = pair.weight[1] * f;
+      (&out->w[1])[n] = (&out->w[1])[n] * remain;
+      total += (&out->w[0])[n] + (&out->w[1])[n];
+      remain *= 1.0f - f;
     }
     n += 2;
-    --(*((short *) ((*((int *) (anim + 0x30))) + 0x2a)));
+    anim->handle->refs--;
   }
 
   if (total == 0.0f)
@@ -325,38 +188,37 @@ void func_001144B0(int self, int b, struct BlendOut *out)
   }
   else
   {
-    inv = 1.0f / total;
-    for (i = 0; i < n; i++)
+    for (int j = 0; j < n; j++)
     {
-      out->w[i] *= inv;
+      out->w[j] *= 1.0f / total;
     }
 
   }
-  if (res[0])
+  if (data[0])
   {
-    --(*((short *) ((*((int *) ((*((int *) (self + 0x24))) + 0x30))) + 0x2a)));
+    self->layers[0]->handle->refs--;
   }
-  if (*new_var2)
+  if (data[1])
   {
-    --(*((short *) ((*((int *) ((*((int *) (self + 0x28))) + 0x30))) + 0x2a)));
+    self->layers[1]->handle->refs--;
   }
   sum = 0.0f;
-  for (i = 0; i < ((int) n); i++)
+  for (int j = 0; j < n; j++)
   {
-    sum += out->w[i];
+    sum += out->w[j];
   }
 
   if (sum != 0.0f)
   {
-    inv = 1.0f / sum;
-    for (i = 0; i < ((int) n); i++)
+    for (int j = 0; j < n; j++)
     {
-      out->w[i] *= inv;
+      out->w[j] *= 1.0f / sum;
     }
 
-    out->n = n;
-    return;
   }
-  out->w[0] = 1.0f;
+  else
+  {
+    out->w[0] = 1.0f;
+  }
   out->n = n;
 }

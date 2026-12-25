@@ -45,7 +45,6 @@ int _func_00058C80(int param_1, float *p)
   S *s = (S *) param_1;
   int flags;
   CurveVec2 v1;
-  CurveVec2 v3;
   CurveVec2 v2;
   float *n;
   float f;
@@ -109,9 +108,9 @@ int _func_00058C80(int param_1, float *p)
       break;
 
     case 3:
-      v3.x = -n[0];
-      v3.y = -s->n.y;
-      f = func_000587D0(&v1.x, &v3.x);
+      v2.x = -n[0];
+      v2.y = -s->n.y;
+      f = func_000587D0(&v1.x, &v2.x);
       if ((!(f <= D_001D286C)) && ((!(f < D_001D5234)) || (!s->flag)))
     {
       return 1;
@@ -126,7 +125,7 @@ int _func_00058C80(int param_1, float *p)
       s->f2c = s->y0 - new_var[0];
       s->f30 = s->x1 - t;
       s->f34 = s->y1 - new_var[0];
-      f2 = func_000587D0(&v3.x, &v2.x);
+      f2 = func_000587D0(&v2.x, &v2.x);
       if ((!(f2 <= D_001D286C)) && (!s->flag))
     {
       return 1;
@@ -145,9 +144,9 @@ int _func_00058C80(int param_1, float *p)
       a = func_00131260(s->r / h);
       c = func_00131250(a);
       sn = func_00131230(a);
-      v3.x = (c * s->d.x) - (sn * n[0]);
-      v3.y = (c * s->d.y) - (sn * s->n.y);
-      f = func_000587D0(&v1.x, &v3.x);
+      v2.x = (c * s->d.x) - (sn * n[0]);
+      v2.y = (c * s->d.y) - (sn * s->n.y);
+      f = func_000587D0(&v1.x, &v2.x);
       if ((!(f <= D_001D286C)) && ((!(f < D_001D5234)) || (!s->flag)))
     {
       return 1;
@@ -156,21 +155,21 @@ int _func_00058C80(int param_1, float *p)
       s->p58.x = s->p50.y;
       s->p58.y = -s->p50.x;
       s->f70 = f;
-      t = v3.x * s->r;
+      t = v2.x * s->r;
       s->f28 = t;
       s->f28 = s->f28 + s->x0;
-      new_var[0] = v3.y * s->r;
+      new_var[0] = v2.y * s->r;
       s->f2c = new_var[0] + s->y0;
       s->f30 = s->x1 - t;
       s->f34 = s->y1 - new_var[0];
-      v3.y = -v3.y;
-      v3.x = -v3.x;
-      f2 = func_000587D0(&v2.x, &v3.x);
+      v2.y = -v2.y;
+      v2.x = -v2.x;
+      f2 = func_000587D0(&v2.x, &v2.x);
       if ((!(f2 <= D_001D286C)) && (!s->flag))
     {
       return 1;
     }
-      s->p60 = v3;
+      s->p60 = v2;
       s->p68.x = -s->p60.y;
       s->p68.y = s->p60.x;
       break;
@@ -184,9 +183,9 @@ int _func_00058C80(int param_1, float *p)
       a = func_00131260(s->r / h);
       c = func_00131250(a);
       sn = func_00131230(a);
-      v3.x = (c * s->d.x) + (sn * n[0]);
-      v3.y = (sn * s->n.y) + (c * s->d.y);
-      f = func_000587D0(&v3.x, &v1.x);
+      v2.x = (c * s->d.x) + (sn * n[0]);
+      v2.y = (sn * s->n.y) + (c * s->d.y);
+      f = func_000587D0(&v2.x, &v1.x);
       if ((!(f <= D_001D286C)) && ((!(f < D_001D286C)) || (!s->flag)))
     {
       return 1;
@@ -195,20 +194,20 @@ int _func_00058C80(int param_1, float *p)
       s->p50 = v1;
       s->p58.y = s->p50.x;
       s->f70 = f;
-      t = v3.x * s->r;
+      t = v2.x * s->r;
       s->f28 = t + s->x0;
-      new_var[0] = v3.y * s->r;
+      new_var[0] = v2.y * s->r;
       s->f2c = new_var[0] + s->y0;
       s->f30 = s->x1 - t;
       s->f34 = s->y1 - new_var[0];
-      v3.x = -v3.x;
-      v3.y = -v3.y;
-      f2 = func_000587D0(&v3.x, &v2.x);
+      v2.x = -v2.x;
+      v2.y = -v2.y;
+      f2 = func_000587D0(&v2.x, &v2.x);
       if ((!(f2 <= D_001D286C)) && (!s->flag))
     {
       return 1;
     }
-      s->p60 = v3;
+      s->p60 = v2;
       s->p68.x = s->p60.y;
       s->p68.y = -s->p60.x;
       break;
@@ -219,6 +218,7 @@ int _func_00058C80(int param_1, float *p)
   dummy_label_955938:
   ;
 
+  ;
   ;
   ;
   k = s->f70 * s->r;

@@ -1,4 +1,4 @@
-/* _func_0006AC50: the closest attempt so far, 98.7% match, by codex-gpt-6.3-astra-high-1; it belongs in src/auto/text_0006AC50.cpp */
+/* _func_0006AC50: the closest attempt so far, 99.8% match, by claude-opus-5-6-low-1; it belongs in src/auto/text_0006AC50.cpp */
 
 bool func_0006AC50(Motion6AC50 *p)
 {
@@ -23,7 +23,6 @@ bool func_0006AC50(Motion6AC50 *p)
     float func_0012EA00(float *);
     void func_0012EC80(float *, float);
     void func_0012F4C0(float *, float *, float *);
-    void __fastcall func_00068D10(float *, float *);
     void func_0012F890(float *, float *);
     void func_00111380(float *, float *, float *);
     void func_0012E6D0(float *, float *, float *);
@@ -31,7 +30,7 @@ bool func_0006AC50(Motion6AC50 *p)
     void func_0012E590(float *, float *);
 
     float up[3];
-    __declspec(align(16)) float start[3];
+    float start[3];
     up[0] = 0.0f;
     up[1] = 1.0f;
     up[2] = 0.0f;
@@ -39,6 +38,7 @@ bool func_0006AC50(Motion6AC50 *p)
     start[1] = p->matrix[13];
     start[2] = p->matrix[14];
 
+    float square;
     unsigned char hit = 0;
     for (unsigned pass = 0; pass != p->iterations; ++pass) {
         D_0032F720 = 1;
@@ -77,7 +77,7 @@ bool func_0006AC50(Motion6AC50 *p)
                     }
                     __declspec(align(16)) float relative[16], corners[8][3];
                     func_0012F4C0(relative, p->matrix, model);
-                    func_00068D10(p->extent, corners[0]);
+                    box_corners(p->extent, corners[0]);
                     func_0012F890(contact, model);
                     func_0012F890(contact + 4, model);
                     func_0012F890(contact + 8, model);
@@ -96,7 +96,7 @@ bool func_0006AC50(Motion6AC50 *p)
                 case 2:
                     if (*(int *)(entry->item + 0xe4) == 3) {
                         __declspec(align(16)) float matrix[16], pose[24];
-                        float center[3];
+                        float center[4];
                         func_00110060(*(float **)(*(unsigned char *volatile *)&entry->item + 0x2c), matrix);
                         float *offset = (float *)(p->list->entries[i].item + 0xe8);
                         center[0] = offset[0];
@@ -146,8 +146,8 @@ bool func_0006AC50(Motion6AC50 *p)
                         }
                     }
                     if (*(int *)(p->list->entries[i].item + 0xe4) == 4) {
-                        float position[3], center[3];
-                        __declspec(align(8)) float dir[2];
+                        float position[4], center[4];
+                        float dir[2];
                         __declspec(align(16)) float matrix[16];
                         float *translation = p->matrix + 12;
                         position[0] = translation[0];
@@ -163,7 +163,7 @@ bool func_0006AC50(Motion6AC50 *p)
                         dir[1] = center[2] - position[2];
                         float dy = center[1] - position[1];
                         float vertical = func_00131210(center[1] - position[1]);
-                        float square = p->extent[0] * p->extent[0] + p->extent[2] * p->extent[2];
+                        square = p->extent[0] * p->extent[0] + p->extent[2] * p->extent[2];
                         float radius = func_00131220(square);
                         float other = *(float *)(p->list->entries[i].item + 0xf4);
                         float horizontal = func_0012E910(dir) - radius - other;
@@ -211,13 +211,16 @@ bool func_0006AC50(Motion6AC50 *p)
         D_0032F738 = 0.0f;
         D_0032F734 = 0.0f;
         D_0032F740 = 0.0f;
-        float square = p->extent[0] * p->extent[0] + p->extent[2] * p->extent[2];
+        square = p->extent[0] * p->extent[0] + p->extent[2] * p->extent[2];
         float radius = func_00131220(square);
         for (unsigned j = 0; j != D_00307DC4; ++j) {
             if (D_00307DC0[j].height > D_001D57A0) {
                 unsigned char *obj = D_00307DC0[j].object;
                 int type = *(int *)(obj + 0x44);
-                if (type == 3 || type == 4) {
+                switch (type) {
+                case 4:
+                    _ReadWriteBarrier();
+                case 3: {
                     float delta[3], shift[3];
                     float size = *(float *)(obj + 0x54);
                     func_0012E6D0(delta, p->matrix + 12, (float *)(obj + 0x48));
@@ -228,6 +231,8 @@ bool func_0006AC50(Motion6AC50 *p)
                         func_0012E590(p->matrix + 12, shift);
                         hit = 1;
                     }
+                    break;
+                }
                 }
             }
             if (hit) break;

@@ -1,4 +1,4 @@
-/* _func_0005C0F0: the closest attempt so far, 81.7% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_0005C0F0.cpp */
+/* _func_0005C0F0: the closest attempt so far, 85.0% match, by codex-gpt-6.2-sol-medium-1; it belongs in src/auto/text_0005C0F0.cpp */
 
 void func_0005C0F0(CameraMotion *motion, CameraBits *position, unsigned int rangeBits)
 {

@@ -1,4 +1,4 @@
-/* _func_0007D780: the closest attempt so far, 85.6% match, by deep-permuter; it belongs in src/auto/text_0007D780.cpp */
+/* _func_0007D780: the closest attempt so far, 85.7% match, by deep-permuter; it belongs in src/auto/text_0007D780.cpp */
 
 void func_0007D780(int obj, int param_2, char draw)
 {
@@ -83,16 +83,16 @@ void func_0007D780(int obj, int param_2, char draw)
   m[10] = src[10];
   func_001364D0(m);
   func_00131270(*((float *) (obj + 0xe0)), &s, &c);
-  s = s * (*((float *) (obj + 0xe8)));
+  ;
   c = c * (*((float *) (obj + 0xe8)));
-  p[0] = (-s) - c;
-  p[1] = c - s;
-  p[2] = c - s;
-  p[3] = s + c;
-  p[4] = c + s;
-  p[5] = s - c;
-  p[6] = s - c;
-  p[7] = (-s) - c;
+  p[0] = (-(s * (*((float *) (obj + 0xe8))))) - c;
+  p[1] = c - (s * (*((float *) (obj + 0xe8))));
+  p[2] = c - (s * (*((float *) (obj + 0xe8))));
+  p[3] = (s * (*((float *) (obj + 0xe8)))) + c;
+  p[4] = c + (s * (*((float *) (obj + 0xe8))));
+  p[5] = (s * (*((float *) (obj + 0xe8)))) - c;
+  p[6] = (s * (*((float *) (obj + 0xe8)))) - c;
+  p[7] = (-(s * (*((float *) (obj + 0xe8))))) - c;
   func_001378E0(3, 5);
   func_00137A20();
   D_00332738.x = p[0];

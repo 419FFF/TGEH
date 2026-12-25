@@ -1,12 +1,13 @@
-/* _func_0013EA50: the closest attempt so far, 35.5% match, by deep-permuter; it belongs in src/auto/text_0013EA50.cpp */
+/* _func_0013EA50: the closest attempt so far, 45.6% match, by deep-permuter; it belongs in src/auto/text_0013EA50.cpp */
 
 char *_func_0013EA50(char *p, char ch)
 {
   unsigned int word;
+  volatile int new_var;
   unsigned int t;
-  unsigned int s;
   char *q;
-  while ((((unsigned) p) & 3) != 0)
+  unsigned int s;
+  while (((((unsigned) p) & 3) != 0) & 0xFFFFFFFFFFFFFFFFu)
   {
     if ((*p) == ch)
     {
@@ -14,9 +15,12 @@ char *_func_0013EA50(char *p, char ch)
     }
     if (!(*p))
     {
+      if (1)
+      {
+      }
       return 0;
+      ++p;
     }
-    ++p;
   }
 
   ch = (unsigned char) ch;
@@ -25,9 +29,11 @@ char *_func_0013EA50(char *p, char ch)
   for (;;)
   {
     word = *((unsigned int *) p);
-    t = word ^ ch;
+    t = ch;
+    t = word ^ t;
     s = word ^ 0xffffffff;
-    if (((((t + 0x7efefeff) ^ t) ^ 0xffffffff) & 0x81010100) != 0)
+    new_var = (((t + 0x7efefeff) ^ t) ^ 0xffffffff) & 0x81010100;
+    if (new_var != 0)
     {
       if (((char) word) == ch)
       {
@@ -41,7 +47,7 @@ char *_func_0013EA50(char *p, char ch)
       {
         return p + 1;
       }
-      if (!((char) (word >> 8)))
+      if (((char) (word >> 8)) == 0)
       {
         return 0;
       }
@@ -57,7 +63,7 @@ char *_func_0013EA50(char *p, char ch)
       {
         return p + 3;
       }
-      if (!((char) (word >> 24)))
+      if (!((char) ((word >> 24) & 0xFFFFFFFFFFFFFFFFu)))
       {
         return 0;
       }

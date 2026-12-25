@@ -1,4 +1,4 @@
-/* _func_000DE4F0: the closest attempt so far, 98.0% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_000DDB30.cpp */
+/* _func_000DE4F0: the closest attempt so far, 98.4% match, by claude-opus-5-5-low-2; it belongs in src/auto/text_000DDB30.cpp */
 
 void func_000DE4F0(int *param_1)
 {

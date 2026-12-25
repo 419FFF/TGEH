@@ -1,39 +1,19 @@
-/* _func_000B0730: the closest attempt so far, 98.3% match, by deep-permuter; it belongs in src/auto/text_000AFE90.cpp */
+/* _func_000B0730: the closest attempt so far, 98.4% match, by claude-sonnet-5-6-medium-3; it belongs in src/auto/text_000AFE90.cpp */
 
 void func_000B0730(int param_1)
 {
-  int func_0011FD80(...);
-  int func_000688D0(...);
-  int func_001103D0(...);
-  int func_00116150(...);
-  int func_00122A70(...);
-  int func_0011B080(...);
-  int func_0011CD00(...);
-  int func_00128E60(...);
-  int func_00122AD0(...);
-  int func_00128590(...);
-  int func_0011E990(...);
-  int func_00115B10(...);
-  int func_00125060(...);
-  int func_00125B00(...);
-  int func_0011F220(...);
-  int func_00127AC0(...);
-  int func_00122940(...);
-  int func_00065F00(...);
-  int func_000AFB80(...);
-  int func_001271C0(...);
-  int func_00139A70(...);
-  int func_000B0D90(...);
-  int func_00127190(...);
-  int func_001004F0(...);
+  int func_0011FD80(...); int func_000688D0(...); int func_001103D0(...); int func_00116150(...);
+  int func_00122A70(...); int func_0011B080(...); int func_0011CD00(...); int func_00128E60(...);
+  int func_00122AD0(...); int func_00128590(...); int func_0011E990(...); int func_00115B10(...);
+  int func_00125060(...); int func_00125B00(...); int func_0011F220(...); int func_00127AC0(...);
+  int func_00122940(...); int func_00065F00(...); int func_000AFB80(...); int func_001271C0(...);
+  int func_00139A70(...); int func_000B0D90(...); int func_00127190(...); int func_001004F0(...);
   extern int D_00313AD4;
   extern int D_00313AD8;
   extern int D_00313ADC;
   extern int D_00313AE0;
   extern int D_00313AE8;
-  int func_000AFE90(...);
-  int func_000B06B0(...);
-  int func_00131780(...);
+  int func_000AFE90(...); int func_000B06B0(...); int func_00131780(...);
   extern char D_001D76C4;
   extern char D_001D29C7;
   extern short D_00313A78;
@@ -51,7 +31,7 @@ void func_000B0730(int param_1)
   unsigned int new_var;
   extern char D_001D788C;
   extern int D_00313A74;
-  extern int D_00313AB8;
+  extern volatile int D_00313AB8;
   int func_00120BF0(...);
   extern char D_001D8B38;
   extern char D_001D8B2C;
@@ -68,12 +48,8 @@ void func_000B0730(int param_1)
   extern int D_00313A9C;
   int func_000AFB90(...);
   extern char D_001D76BC;
-  int func_000EC970(...);
-  int func_000AF0B0(...);
-  int func_000F9910(...);
-  int func_000FE410(...);
-  int func_001085D0(...);
-  int func_0009F010(...);
+  int func_000EC970(...); int func_000AF0B0(...); int func_000F9910(...); int func_000FE410(...);
+  int func_001085D0(...); int func_0009F010(...);
   extern unsigned char D_00311518;
   extern unsigned char D_00311515;
   extern unsigned char D_00311516;
@@ -133,7 +109,7 @@ void func_000B0730(int param_1)
   D_002EEC50 = 0x4019999a;
   D_002EECA8 = 0x404ccccd;
   func_00063F30(D_00313B60, 0x4019999a, 0x404ccccd);
-  D_00313B00 = func_0013B320((float) ((double) D_001E46B4));
+  D_00313B00 = func_0013B320((float)D_001E46B4);
   func_000688D0();
   D_00313A9C = func_000AFB90(&D_001D76BC);
   func_000688D0();

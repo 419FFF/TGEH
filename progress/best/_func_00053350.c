@@ -1,7 +1,8 @@
-/* _func_00053350: the closest attempt so far, 84.4% match, by deep-permuter; it belongs in src/auto/text_00052D00.cpp */
+/* _func_00053350: the closest attempt so far, 85.0% match, by deep-permuter; it belongs in src/auto/text_00052D00.cpp */
 
 void func_00053350(int a, int s)
 {
+  unsigned long new_var2;
   int func_001100A0(...);
   float func_0012E870(...);
   int local;
@@ -18,9 +19,10 @@ void func_00053350(int a, int s)
   if ((*(*((unsigned int **) (s + 0x60)))) != 0)
   {
     int off = 0;
+    new_var2 = (*((int *) ((*((int *) (s + 0x60))) + 4))) + off;
     do
     {
-      float d = func_0012E870((*((int *) ((*((int *) (s + 0x60))) + 4))) + off, local + 0x30);
+      float d = func_0012E870(new_var2, local + 0x30);
       if (f > d)
       {
         f = d;

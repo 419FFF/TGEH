@@ -2,6 +2,7 @@
 
 void func_0005F310(char param_1)
 {
+    int func_0005EB20(...);
   extern float D_002EEEE0;
   extern float D_002EEEDC;
   extern undefined4 D_002EED18;

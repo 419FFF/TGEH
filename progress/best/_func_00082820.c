@@ -1,4 +1,4 @@
-/* _func_00082820: the closest attempt so far, 79.2% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_00081DC0.cpp */
+/* _func_00082820: the closest attempt so far, 79.2% match, by claude-opus-5-5-low-1; it belongs in src/auto/text_000824A0.cpp */
 
 void func_00082820(int param_1, int param_2)
 {

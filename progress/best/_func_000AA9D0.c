@@ -1,4 +1,4 @@
-/* _func_000AA9D0: the closest attempt so far, 91.6% match, by deep-permuter; it belongs in src/auto/text_000AA9D0.cpp */
+/* _func_000AA9D0: the closest attempt so far, 92.5% match, by deep-permuter; it belongs in src/auto/text_000AA9D0.cpp */
 
 void _func_000AA9D0(void)
 {
@@ -10,12 +10,14 @@ void _func_000AA9D0(void)
   extern int D_00307DF8;
   extern int D_00313B60;
   extern int D_00313098;
+  volatile short new_var6;
   extern int D_00329330;
   extern float *D_003130EC;
   extern float D_001D27B0;
   extern float D_001D7134;
   extern float D_001D2D4C;
   int new_var4;
+  float new_var7;
   extern char D_00329340[];
   extern float D_00332738;
   extern float D_0033273C;
@@ -56,7 +58,7 @@ void _func_000AA9D0(void)
     {
       func_00110330(*((int *) (D_00307DF8 + 0x2c)), 1);
     }
-    new_var5 = 0;
+    new_var5 = (D_00313B60 + 0xe8) * 0;
     n[new_var5] = new_var5;
     n[1] = new_var5;
     n[2] = 1.0f;
@@ -114,6 +116,7 @@ void _func_000AA9D0(void)
     v[1][new_var5] = a;
     v[1][1] = v[new_var5][1];
     v[2][new_var4] = ((-1.0f) / (*((float *) (D_00313B60 + 0xe4)))) * 100000.0f;
+    new_var6 = new_var5;
     v[2][1] = 100000.0f / (*((float *) (D_00313B60 + 0xe8)));
     col[1] = 0.5f;
     goto dummy_label_901572;
@@ -121,13 +124,15 @@ void _func_000AA9D0(void)
     ;
 
     ;
+    ;
+    ;
     col[2] = 1.0f;
     col[3] = 1.0f;
     v[3][new_var4] = a;
     v[3][1] = v[2][1];
     func_001378E0(3, 3);
     func_00137A20();
-    D_00332738 = v[1][new_var5];
+    D_00332738 = v[1][new_var6];
     D_0033273C = v[1][1];
     D_00332740 = 100000.0f;
     func_00137A70(col);
@@ -160,6 +165,7 @@ void _func_000AA9D0(void)
     func_000688D0();
     D_00329330 = new_var5;
     func_0011FED0(D_00313B60, mat);
+    new_var7 = v[2][1];
     func_00136480(D_00313B60, mat);
     func_0012F120(mat);
     func_001364D0(mat);
@@ -168,7 +174,7 @@ void _func_000AA9D0(void)
     v[1][2] = z;
     v[2][2] = z;
     v[3][2] = z;
- ;
+    ;
     v[new_var5][1] = p[1] - D_003130EC[5];
     v[new_var5][new_var4] = p[new_var4] - D_003130EC[4];
     v[4][1] = p[1] + D_003130EC[5];
@@ -201,7 +207,7 @@ void _func_000AA9D0(void)
     func_00137A70(col);
     func_00137A20();
     D_00332738 = v[2][new_var4];
-    D_0033273C = v[2][1];
+    D_0033273C = new_var7;
     D_00332740 = v[2][2];
     func_00137A70(col);
     func_00137A20();

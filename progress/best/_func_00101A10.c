@@ -1,4 +1,4 @@
-/* _func_00101A10: the closest attempt so far, 95.7% match, by deep-permuter; it belongs in src/auto/text_00101A10.cpp */
+/* _func_00101A10: the closest attempt so far, 96.7% match, by decompdecomp; it belongs in src/auto/text_00101A10.cpp */
 
 void func_00101A10(int a, int b, int c)
 {

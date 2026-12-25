@@ -1,4 +1,4 @@
-/* _func_000CC5F0: the closest attempt so far, 97.0% match, by claude-opus-5-6-low-2; it belongs in src/auto/text_000CBA10.cpp */
+/* _func_000CC5F0: the closest attempt so far, 97.0% match, by claude-opus-5-6-low-2; it belongs in src/auto/text_000CBAB0.cpp */
 
 char _func_000CC5F0(float *out)
 {
