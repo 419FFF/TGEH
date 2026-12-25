@@ -505,7 +505,11 @@
         }
         self->state = 0xe;
         jump_zero(vel);
+#ifdef KNOWN_COPY
+        jump_known_copy((int *)&self->arg, (int *)&query.rope);
+#else
         func_00011CB0(&self->arg, &query.rope);
+#endif
         D_00307D0C = grab;
         D_003080F8 = query.grabNode;
         return;
