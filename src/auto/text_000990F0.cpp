@@ -21,7 +21,7 @@ struct Precip {
   int file;
   int texture;
   int buffer;
-  char pad1420[0x39a0 - 0x1420];
+  PrecipVert verts[200];
 };
 extern "C" void * __cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
