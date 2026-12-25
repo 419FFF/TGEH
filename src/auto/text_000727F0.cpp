@@ -1350,22 +1350,16 @@ void func_000758F0(int param_1)
   extern char D_001D60EC;
   extern char * D_002FA394;
   char buf[128];
-  if (param_1 == (-2))
+  if (param_1 == -2 || param_1 == -3)
   {
     return;
   }
-  if (param_1 == (-3))
-  {
-    return;
-  }
-  D_001D60FC = param_1;
-  if (D_001D60FC == (-1))
+  if (param_1 == -1)
   {
     D_002FA604 = (*((unsigned int *) (&D_00311518))) & 1;
     D_002FA600 = D_002FA604;
   }
-  else
-    if (D_001D60FC & 0xc0)
+  else if (param_1 & 0xc0)
   {
     D_002FA600 ^= 1;
     D_002FA5BA = 1;
@@ -1374,8 +1368,7 @@ void func_000758F0(int param_1)
       func_000708B0();
     }
   }
-  else
-    if (D_001D60FC & 4)
+  else if (param_1 & 4)
   {
     if (D_002FA600)
     {
@@ -1387,8 +1380,7 @@ void func_000758F0(int param_1)
     }
     func_00073B40(4);
   }
-  else
-    if (D_001D60FC & 2)
+  else if (param_1 & 2)
   {
     if (D_002FA604)
     {
