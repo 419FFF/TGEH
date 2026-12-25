@@ -201,8 +201,8 @@ bool func_0006AC50(Motion6AC50 *p)
                         }
                     }
                     if (*(int *)(p->list->entries[i].item + 0xe4) == 4) {
-                        float position[3], center[3];
-                        __declspec(align(8)) float dir[2];
+                        float position[4], center[4];
+                        float dir[2];
                         __declspec(align(16)) float matrix[16];
                         float *translation = p->matrix + 12;
                         position[0] = translation[0];
