@@ -128,7 +128,8 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     extern float D_001E461C;
     int flags;
     char running;
-    int playerNode;
+    int nodes[2];
+    int &playerNode = nodes[0], &lungeNode = nodes[1];
     GuardPoint player;
     GuardVec hit;
     GuardVec center;
@@ -146,6 +147,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     if (st->throwDelay > 0.0f)
         st->throwDelay -= D_001E461C;
     running = 0;
+    do {
     switch (st->state) {
     case 0x5e:
         st->path->travelled = 0;
@@ -230,12 +232,13 @@ void _func_00054D50(GuardObject *self, GuardState *st)
         func_00045CC0(st->path, &st->position);
         func_00045D00(st->path, &st->position);
         func_00045C20(st->path, 1, 0);
-        if (func_00046730(st->path, &st->position) != 0) {
+        if (func_00046730(st->path, &st->position) == 0) {
+            func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate * 0.5f, 10.0f, 0);
+            st->state = 0x64;
+        } else {
             st->state = 0x81;
             break;
         }
-        func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate * 0.5f, 10.0f, 0);
-        st->state = 0x64;
     case 0x64:
         if ((flags & 3) && func_0004F1D0(self)) {
             if (!func_00047260(self, st->path->grid, &st->position, &hit) && func_000471B0(st->path, &st->position, 0)) {
@@ -299,13 +302,14 @@ void _func_00054D50(GuardObject *self, GuardState *st)
     case 0x65:
         st->path->travelled = 0.0f;
         func_00045C20(st->path, 1, 0);
-        if (func_000463C0(st->path, &player, st->eye.z) != 0) {
+        if (func_000463C0(st->path, &player, st->eye.z) == 0) {
+            st->state = 0x66;
+            func_00046EB0(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, &player);
+        } else {
             func_0004F290(self);
             st->state = 0x63;
             break;
         }
-        st->state = 0x66;
-        func_00046EB0(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, &player);
     case 0x66:
         flags = func_00047960(self, &st->eye, st->angle, st->range, 1, 0);
         running = 1;
@@ -339,8 +343,6 @@ void _func_00054D50(GuardObject *self, GuardState *st)
                         st->state = 0x80;
                         st->targetFacing = func_00047510(st->path->direction.x, st->path->direction.z);
                         st->chasing = 1;
-                        func_0004ECC0(self, st);
-                        break;
                     }
                 } else {
                     func_00045CC0(st->path, &st->position);
@@ -349,13 +351,12 @@ void _func_00054D50(GuardObject *self, GuardState *st)
                     if (func_000463C0(st->path, &player, st->eye.z) == 0) {
                         st->state = 0x66;
                         func_00046EB0(st->path, *st->runSpeed, D_001E461C, st->turnRate, 0.5f, &player);
-                        func_0004ECC0(self, st);
-                        break;
+                    } else {
+                        func_0004F290(self);
+                        func_0004ECA0(self, st);
+                        st->state = 0x63;
+                        st->noticeTime = 0.0f;
                     }
-                    func_0004F290(self);
-                    func_0004ECA0(self, st);
-                    st->state = 0x63;
-                    st->noticeTime = 0.0f;
                 }
             }
             func_0004ECC0(self, st);
@@ -412,16 +413,13 @@ void _func_00054D50(GuardObject *self, GuardState *st)
         clip = st->lungeClip;
         func_000A22B0(self->anim, 1, clip->start, clip->end, clip->speed, 0.2f);
     case 0x6a: {
-        int lungeNode;
         GuardVec step;
         GuardVec next;
         func_001100A0(self->frame, &lungeNode);
         func_0012ED20(&step, (void *)(lungeNode + 0x20), D_001E461C * st->lungeSpeed);
         func_0012E5F0(&next, &step, &st->position);
         if (func_000471B0(st->path, &next, 0) && !func_00047260(self, st->path->grid, &next, &hit)) {
-            st->position.x = next.x;
-            st->position.y = next.y;
-            st->position.z = next.z;
+            guard_copy(&st->position, &next);
         }
         if (!func_000A2370(self->anim)) {
             clip = st->runClip;
@@ -459,13 +457,14 @@ void _func_00054D50(GuardObject *self, GuardState *st)
         } else {
             int node;
             func_001100A0(self->frame, &node);
-            if (func_00045E00(st->path, st->unk9c, &st->position, node + 0x20, *st->walkSpeed, 0.0f, st->turnRate, 0)) {
-                st->state = 0x81;
-                break;
+            if (!func_00045E00(st->path, st->unk9c, &st->position, node + 0x20, *st->walkSpeed, 0.0f, st->turnRate, 0)) {
+                clip = st->walkClip;
+                st->state = 0x6e;
+                func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
+                continue;
             }
-            clip = st->walkClip;
-            st->state = 0x6e;
-            func_000A22B0(self->anim, 2, clip->start, clip->end, clip->speed, 0.2f);
+            st->state = 0x81;
+            continue;
         }
         break;
     case 0x81:
@@ -486,6 +485,7 @@ void _func_00054D50(GuardObject *self, GuardState *st)
             st->state = 0x1a;
         break;
     }
+    } while (0);
     func_0012F120(&matrix);
     center.x = self->center.x;
     center.z = self->center.z;
