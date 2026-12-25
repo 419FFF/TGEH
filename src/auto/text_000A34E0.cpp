@@ -113,7 +113,56 @@ static __forceinline void hud_init(const int N = 0)
     D_00311A34 = 1.0f;
     D_00311A3C = 400.0f;
     for (i = 0; i < 7; i++) {
-        if (N == 0) {
+        if (N == 12) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            *(float *)&D_003116B8[i * 112] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 13) {
+            *(float *)&D_003116B0[i * 112] = 592.0f;
+            *(float *)&D_003116B4[i * 112] = 425.0f - (float)i * 50.0f;
+            *(float *)&D_003116B8[i * 112] = 800.0f;
+            *(float *)&D_003116BC[i * 112] = 800.0f;
+            *(int *)&D_003116C0[i * 112] = 0;
+        } else if (N == 14) {
+            float *m = &_D_003116B0[i][8];
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&m[-7] = 425.0f - (float)i * 50.0f;
+            m[-6] = 800.0f;
+            m[-5] = 800.0f;
+            *(volatile int *)&m[-4] = 0;
+        } else if (N == 15) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = -((float)i * 50.0f - 425.0f);
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 16) {
+            _D_003116B0[i][0] = 592.0f;
+            _D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 17) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            float w = 800.0f;
+            _D_003116B0[i][3] = _D_003116B0[i][2] = w;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 18) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            struct Size { float w, h; } size = { 800.0f, 800.0f };
+            *(Size *)&_D_003116B0[i][2] = size;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 19) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)(int)i * 50.0f;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 0) {
             _D_003116B0[i][0] = 592.0f;
             *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
             _D_003116B0[i][2] = 800.0f;
