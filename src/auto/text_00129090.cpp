@@ -118,43 +118,42 @@ int func_001292B0(int *list, int arg)
 void func_001293C0(int param_1, int param_2, int param_3, unsigned int param_4)
 {
   struct Blk { int v[8]; };
+  struct Key { short x, y, z, w; };
+  struct Group { unsigned char count; char packed; Key keys[1]; };
+  struct Node { char unk0[0x34]; char leaf; char unk35[3]; Group *group; Blk *blocks; };
   int func_0012B1F0(...);
   int func_00116A90(...);
-  unsigned int n;
-  char buf[256];
+  Node *node = (Node *)param_1;
+  Key buf[32];
+  Key *keys;
   unsigned int i;
-  int off;
-  short *src;
-  short *a;
-  short *b;
-  off = 0;
-  *(int *)(param_1 + 0x3c) = 0;
-  while (*(char *)(param_1 + 0x34) == 0) {
-    func_001293C0(*(int *)(param_1 + 0x38), param_2, param_3, param_4);
-    param_1 = *(int *)(param_1 + 0x38) + 0x40;
-    *(int *)(param_1 + 0x3c) = 0;
+  unsigned int j;
+
+top:
+  node->blocks = 0;
+  if (!node->leaf) {
+    func_001293C0((int)node->group, param_2, param_3, param_4);
+    node = (Node *)((char *)node->group + 0x40);
+    goto top;
   }
   if (param_2 != 0) {
-    int p = *(int *)(param_1 + 0x38);
-    if (*(char *)(p + 1) != 0) {
-      func_0012B1F0(p, buf);
-      src = (short *)buf;
+    Group *g = node->group;
+    if (g->packed) {
+      func_0012B1F0(g, buf);
+      keys = buf;
     } else {
-      src = (short *)(p + 2);
+      keys = g->keys;
     }
-    n = **(unsigned char **)(param_1 + 0x38);
-    *(int *)(param_1 + 0x3c) = func_00116A90(n << 5, 1, 1);
-    if (n > (unsigned int)off) {
-      a = src + 2;
-      do {
-        for (i = 0; i < param_4; i++) {
-          b = (short *)(param_3 + i * 8);
-          if (b[0] == a[-2] && b[1] == a[-1] && b[2] == a[0] && b[3] == a[1]) break;
-        }
-        *(struct Blk *)(*(int *)(param_1 + 0x3c) + off) = ((struct Blk *)param_2)[i];
-        a += 4;
-        off += 0x20;
-      } while (--n != 0);
+    unsigned int n = node->group->count;
+    node->blocks = (Blk *)func_00116A90(n * sizeof(Blk), 1, 1);
+    for (j = 0; j < n; j++) {
+      short *a = &keys[j].z;
+      Key *t = (Key *)param_3;
+      for (i = 0; i < param_4; t++, i++) {
+        if (t->x == a[-2] && t->y == a[-1] && t->z == a[0] && t->w == a[1])
+          break;
+      }
+      node->blocks[j] = ((Blk *)param_2)[i];
     }
   }
 }
