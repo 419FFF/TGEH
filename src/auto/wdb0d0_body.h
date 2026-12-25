@@ -81,6 +81,16 @@
         s->a8 = s->a8 - (*(float *)(g + 0x91c) * 5.0f - 0.25f);
 #elif V == 8
         s->a8 -= *(float *)(g + 0x91c) * 5.0f - 0.25f;
+#elif V == 9
+        s->a8 = s->a8 + 0.25f - *(float *)(D_0031E514 + 0x91c) * 5.0f;
+#elif V == 10
+        float offset = s->a8 + 0.25f;
+        s->a8 = offset - *(float *)(g + 0x91c) * 5.0f;
+#elif V == 11
+        float offset = s->a8;
+        offset += 0.25f;
+        offset -= *(float *)(g + 0x91c) * 5.0f;
+        s->a8 = offset;
 #endif
         a[0] = s->a8;
         a[1] = 0.0f;
