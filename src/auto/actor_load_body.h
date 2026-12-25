@@ -43,7 +43,12 @@
         count--;
       }
     }
-    if (f->e[i].type == 3) D_0030C178[i] = ((CfgEnt*)f->e)[i].val;
+#if V & 4194304
+      CfgEnt* en = &((CfgEnt*)f->e)[i];
+      if (en->type == 3) D_0030C178[i] = en->val;
+#else
+      if (f->e[i].type == 3) D_0030C178[i] = ((CfgEnt*)f->e)[i].val;
+#endif
   }
   if (count > 0) {
 #if V & 8
