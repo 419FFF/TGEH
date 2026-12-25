@@ -86,6 +86,8 @@ __forceinline void SetFade6F990(int state, float value, float time)
 
 void func_0006F990(void)
 {
+    struct Player { char pad[0x210]; unsigned char *obj; };
+    struct World { char pad[0x110]; Player *player; };
     extern int D_00307DF8, D_001E3CD8, D_002FA058, D_002FA068, D_002FA078, D_002FA064, D_002FA07C, D_00313B60, D_00324AFC;
     extern float D_002FA080, D_002FA060, D_002FA06C, D_002FA070, D_002FA074;
     extern char D_002FA05C, D_0000FFFF;
@@ -96,14 +98,14 @@ void func_0006F990(void)
     __declspec(align(16)) float mtx[16];
     __declspec(align(16)) float view[16];
     unsigned int i;
-    int obj = *(int *)(*(int *)(D_00307DF8 + 0x110) + 0x210);
+    int obj = (int)(*(World **)&D_00307DF8)->player->obj;
 
     if (obj != 0) {
         if (D_002FA05C != 0) {
             if ((*(unsigned char *)(obj + 0x20) & 1) != 0)
                 SetFade6F990(2, 1.0f, 0.15f);
         } else {
-            unsigned short flag = *(volatile unsigned short *)(obj + 0x20) & 1;
+            unsigned short flag = Active6F990(obj);
             if (flag == 0 && D_001E3CD8 != 1) {
                 D_002FA080 = 0.0f;
                 D_001E3CD8 = 1;
