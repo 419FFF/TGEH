@@ -9,8 +9,8 @@ struct P_000C49A0 { float x, y, z, w; char on; char pad[3]; };
 struct S_000C44A0 { int obj; char on; char pad[3]; float x, y, z, vx, vy; int w; float h; };
 struct Q_000C44A0 { float x, y, z, w; };
 struct P_000C48B0 { float w; char on; char pad[3]; float x, y, z; };
-struct Flake_000C49A0 { float x, y, z, w; char on; char pad[3]; };
-extern Flake_000C49A0 D_00315CF0[32];
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 /* the flying level's state: one big struct at D_00314F08 */
 struct FlyVec { float x, y, z; };
