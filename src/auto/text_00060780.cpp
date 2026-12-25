@@ -61,7 +61,7 @@ void func_00060780(int param_2, int param_3, float param_4)
 
 void func_00060880(char *p, int pos, float r)
 {
-    double func_0012E870(...);
+    float func_0012E870(...);
     int func_0011BDD0(...);
     extern unsigned int D_002EEF78;
     void func_00117100(...);
