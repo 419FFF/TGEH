@@ -208,73 +208,79 @@ void func_000E2080(void *pv, int flag)
     (*(short *)(D_0031FEF0 + 0x2a))--;
 }
 
-void func_000E25A0(void) {
- extern char *D_00322478; extern int D_00308158; extern char D_001DBC18;
- int func_0013E469(...);int func_00110060(...);float* object_get_property(...);int func_000E1F20(...);
- extern char D_001DBC84,D_001D5814,D_001DBC78,D_001DBC50,D_001DBC30,D_001DBBF4,D_001DBBF0;
- extern int D_001E5600[];
- extern float D_001D27B8;
- int func_0009CBE0(...);int func_00110300(...);
- __declspec(align(16)) unsigned temp[16];
- char buf[256],suffix[256];
- char *game=D_00322478;
- game[0x20b8]=0;
- signed char n=0;
- do {
- int index=n;
- func_0013E469(buf,&D_001DBC84,index+1);
- int obj=func_0009CBE0(buf);
- if(!obj)break;
- ++game[0x20b8];
- func_00110060(func_00110300(*(int*)(obj+0x2c),&D_001D5814,24),temp);
- unsigned *out=(unsigned*)(game+(index*3+0x7f2)*4);
- out[0]=temp[12];out[1]=temp[13];out[2]=temp[14];
- ++n;
- }while(n<20);
- signed char number=0;
- int row=0; int table=0;
- char *entry=game+0x135;
- do{
- ++number;
- char *record=entry-0x125;
- entry[2]=0;*entry=number;
- signed char slot=0;volatile int index=0;
- do {
- func_0013E469(buf,&D_001DBC78,index+1);
- float *value=object_get_property(*(int*)record,buf,0);
- if(slot<3){
- volatile float v=(float)D_001E5600[table+index];*value=v;
- if(v>=D_001D27B8){
- signed char link=(signed char)(int)v;
- signed char own=*entry;
- const char *format;
- if(own==link)format=&D_001DBC30;
- else{
- record[(signed char)entry[2]+0x120]=link;++entry[2];
- signed char dest=(signed char)(int)*value;
- if(dest!=30 && (int)dest<=(signed char)game[0x20b8]+30)goto next_slot;
- own=*entry;format=&D_001DBC50;
- }
- func_0013E469(buf,format,(int)own);
- }
- }else *value=-1.0f;
- next_slot:
- ++slot;++index;
- }while(slot<5);
- func_0013E469(buf,&D_001DBC18,row);
- int times=(int)*object_get_property(D_00308158,buf,0);
- if(times>0){int repeat=times;do{func_000E1F20(record);}while(--repeat);}
- record[0x126]=(char)times;
- func_0013E469(buf,&D_001DBBF4,row+1,(int)(signed char)entry[2]);
- slot=0;
- while(slot<(signed char)entry[2]){
- func_0013E469(suffix,&D_001DBBF0,(int)(signed char)entry[slot-5]);
- strcat(buf,suffix);++slot;
- }
- ++row;table+=3;entry+=0x130;
- }while(number<26);
-}
+extern "C" char *__cdecl strcat(char *, const char *);
+#pragma intrinsic(strcat)
+#pragma optimize("p", on)
+void func_000E25A0(void)
+{
+  struct Record { int actor; char unk4[0x11c]; signed char links[5]; signed char number; signed char times; signed char count; char unk128[8]; };
+  struct Vec { int x, y, z; };
+  struct Game { char unk0[0x10]; Record records[26]; char unk1EF0[0xd8]; Vec pos[20]; signed char found; };
+  struct __declspec(align(16)) Mat { int m[16]; };
+  extern char *D_00322478;
+  extern int D_00308158;
+  extern char D_001DBC84, D_001D5814, D_001DBC78, D_001DBC50, D_001DBC30, D_001DBC18, D_001DBBF4, D_001DBBF0;
+  extern int D_001E5600[];
+  int func_0013E469(char *, const char *, ...);
+  int func_0009CBE0(char *);
+  int func_00110300(int, char *, int);
+  void func_00110060(int, Mat *);
+  float *func_0009C7A0(int, char *, int);
+  void func_000E1F20(Record *);
+  Mat mat;
+  char buf[256];
+  char suffix[256];
+  Game *game = (Game *)D_00322478;
 
+  game->found = 0;
+  for (signed char n = 0; n < 20; n++) {
+    func_0013E469(buf, &D_001DBC84, n + 1);
+    int obj = func_0009CBE0(buf);
+    if (!obj)
+      break;
+    ++game->found;
+    func_00110060(func_00110300(*(int *)(obj + 0x2c), &D_001D5814, 24), &mat);
+    game->pos[n] = *(Vec *)&mat.m[12];
+  }
+  for (signed char c = 0; c < 26; c++) {
+    Record *rec = &game->records[c];
+    rec->count = 0;
+    rec->number = c + 1;
+    for (signed char i = 0; i < 5; i++) {
+      func_0013E469(buf, &D_001DBC78, i + 1);
+      float *value = func_0009C7A0(rec->actor, buf, 0);
+      if (i < 3) {
+        float v = (float)D_001E5600[c * 3 + i];
+        *value = v * 1.0f;
+        if (v >= 0.0f) {
+          signed char link = (signed char)(int)v;
+          if (rec->number != link) {
+            rec->links[rec->count] = link;
+            rec->count++;
+            signed char dest = (signed char)(int)*value;
+            if (dest == 30 || dest > game->found + 30)
+              func_0013E469(buf, &D_001DBC50, rec->number);
+          } else {
+            func_0013E469(buf, &D_001DBC30, rec->number);
+          }
+        }
+      } else {
+        *value = -1.0f;
+      }
+    }
+    func_0013E469(buf, &D_001DBC18, c);
+    int times = (int)*func_0009C7A0(D_00308158, buf, 0);
+    for (int k = 0; k < times; k++)
+      func_000E1F20(rec);
+    rec->times = (signed char)times;
+    func_0013E469(buf, &D_001DBBF4, c + 1, rec->count);
+    for (signed char j = 0; j < rec->count; j++) {
+      func_0013E469(suffix, &D_001DBBF0, rec->links[j]);
+      strcat(buf, suffix);
+    }
+  }
+}
+#pragma optimize("", on)
 void func_000E2870(){
  extern int D_00322478,D_00308158;
  extern char D_001DBD20,D_001DBD10,D_001DBCFC,D_001DBCEC,D_001DBCE0,D_001D5814,D_001DBCD8,D_001DBCD4,D_001DBCCC,D_001DBCC4,D_001DBCBC,D_001DBCB4,D_001DBCAC,D_001DBCA0,D_001DBC94;
@@ -333,25 +339,46 @@ void func_000E2C40(void)
   return;
 }
 
-void _func_000E2C60(void){
- int func_0013E469(...); int object_get_property(...); extern int D_00308158;
- int func_00131310(...); int func_00116A90(...); int func_000E2870(...); int func_000688D0(...); int func_0011BF40(...);
- extern undefined D_001DBC18; extern undefined D_001DBD60;
- extern unsigned char D_00322488; extern void *D_00322478; extern int D_0031FEF0,D_0032247C,D_00322480;
- float *pf; int v; unsigned char *p; int i; unsigned char local[0x100];
- i=0; do {
-  func_0013E469(local,&D_001DBC18,i);
-  pf=(float *)object_get_property(D_00308158,local,0);
-  if(*pf==-1.0f){v=(func_00131310()&0x7fff);*pf=(float)(v%3);}
-  i++;
- }while(i<0x1a);
- D_00322488=0; p=(unsigned char *)func_00116A90(0x20d0,1,1); D_00322478=p;
- func_000E2870();p[1]=0;p[0]=0;func_000688D0();
- D_0031FEF0=func_0011BF40(&D_001DBD60,0);
- D_0032247C=0;D_00322480=0;
- {volatile int keep=func_000688D0(); (void)keep;}
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+void _func_000E2C60(void)
+{
+  int func_0013E469(char *, const char *, ...);
+  float *func_0009C7A0(int, const char *, int);
+  extern int D_00308158;
+  int func_00131310(void);
+  void *func_00116A90(int, int, int);
+  void func_000E2870(void);
+  void func_000688D0(void);
+  int func_0011BF40(const char *, int);
+  extern char D_001DBC18[];
+  extern char D_001DBD60[];
+  extern bool D_00322488;
+  extern char *D_00322478;
+  extern int D_0031FEF0;
+  extern int *D_0032247C;
+  extern float D_00322480;
+  char local[0x100];
+  for (int i = 0; i < 0x1a; i++)
+  {
+    func_0013E469(local, D_001DBC18, i);
+    float *pf = func_0009C7A0(D_00308158, local, 0);
+    if (*pf == -1.0f)
+      *pf = (float)((func_00131310() & 0x7fff) % 3);
+  }
+  D_00322488 = false;
+  char *p = (char *)func_00116A90(0x20d0, 1, 1);
+  D_00322478 = p;
+  func_000E2870();
+  p[1] = 0;
+  p[0] = 0;
+  func_000688D0();
+  D_0031FEF0 = func_0011BF40(D_001DBD60, 0);
+  D_0032247C = 0;
+  D_00322480 = 0.0f;
+  func_000688D0();
+  _ReadWriteBarrier();
 }
-
 void func_000E2D30(void)
 {
   int func_0011B990(...);
