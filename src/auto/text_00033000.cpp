@@ -424,7 +424,7 @@ void _func_00033000(void *a, char *s)
     break;
   case 9:
     if (anim_is_playing((int)a + 0x64) == 0 &&
-        D_001D27B8 == *(float *)((char *)ILD(D_00307D08, 0x10) + D_00313AAC * 0x18))
+        *(float *)((char *)ILD(D_00307D08, 0x10) + D_00313AAC * 0x18) == 0.0f)
     {
       anim = object_get_property(a, &D_001D4058, 0);
       anim2 = object_get_property(a, &D_001D4040, 0);
