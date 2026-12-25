@@ -80,6 +80,8 @@ struct Enemy_53430 {
     Vec3_53430 goal;
 };
 #define ENEMY ((Enemy_53430 *)s)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 void func_000475E0(void *, float *, void *, int, void *);
 void func_0004F0F0(int, void *, char *);
 void func_001105E0(int, void *, int);
@@ -133,13 +135,15 @@ void _func_00053430(int a, char *s)
             }
             func_0004F290(a);
         }
-        p = (float *)(s + 0x150);
-        *p += D_001E461C;
-        if (*p > SF(0x154) && func_0004F9B0(a, s, flags))
+        ENEMY->timer = D_001E461C + ENEMY->timer;
+        if (ENEMY->timer > ENEMY->limit && func_0004F9B0(a, s, flags))
             SI(0x98) = 0x2e;
         SI(0x188) = SI(0x184);
         func_0004F6A0(a, s, s + 0x184);
-        *(Vec3_53430 *)(s + 0x178) = *(Vec3_53430 *)(s + 0x138);
+        p = (float *)(s + 0x138);
+        SF(0x178) = p[0];
+        SF(0x17c) = p[1];
+        SF(0x180) = p[2];
         break;
     }
     case 0x2e:
@@ -278,7 +282,7 @@ void _func_00053430(int a, char *s)
         } else {
             int mat;
             unsigned int i;
-            unsigned int idx;
+            int idx;
             float best;
             float W[3];
             func_001100A0(*(int *)(a + 0x2c), &mat);
@@ -300,8 +304,11 @@ void _func_00053430(int a, char *s)
             func_00045C20(S68, 0, 0);
             if (func_00045E00(S68, s + 0x9c, s + 0x138, mat + 0x20, *SP(0x4c), 0, SI(0x88), 0)) {
                 func_0004ECA0(a, s);
-                SF(0x188) = SF(0x184) = (float)idx;
-                *(Vec3_53430 *)(s + 0x178) = *(Vec3_53430 *)(*(int *)(SI(0x60) + 4) + idx * 16);
+                SF(0x188) = SF(0x184) = (float)(unsigned int)idx;
+                p = (float *)(*(int *)(SI(0x60) + 4) + idx * 16);
+                SF(0x178) = p[0];
+                SF(0x17c) = p[1];
+                SF(0x180) = p[2];
                 func_00045CC0(S68, (float *)(*(int *)(SI(0x60) + 4) + idx * 16));
                 SI(0x98) = 0x3e;
             } else {
@@ -408,10 +415,12 @@ void _func_00053430(int a, char *s)
             func_0004F290(a);
             goto to33;
         }
-        p = SP(0x30);
-        if (SI(0x34) != 0 && (func_00131310() & 1))
-            p = SP(0x34);
-        anim_play(a + 0x64, 1, p[0], p[1], *(float *)(S68 + 0x600) * p[2], 0.1f);
+        {
+            float *anim = SP(0x30);
+            if (SI(0x34) != 0 && (func_00131310() & 1))
+                anim = SP(0x34);
+            anim_play(a + 0x64, 1, anim[0], anim[1], anim[2] * *(float *)(S68 + 0x600), 0.1f);
+        }
         SF(0x15c) = *SP(0x54) * *(float *)(S68 + 0x600);
         *(int *)(S68 + 0x600) = 0;
         SI(0x98) = 0x3d;
