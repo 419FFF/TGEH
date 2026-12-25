@@ -2,6 +2,7 @@
     XmModule *mod;
     int i, j, k;
     u16_xm patterns;
+    char buffer[0x100];
 
     mod = (XmModule *)func_00116A90(0x26c, 1, 1);
     if (mod == 0)
