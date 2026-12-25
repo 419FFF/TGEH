@@ -94,7 +94,7 @@ void func_00014DD0(char *obj)
 {
   extern char *D_00307DF8;
   extern int D_0030809C;
-  extern float D_001E461C;
+  extern float D_001E461C, D_001D27B8;
   void func_00110060(int, void *);
   void func_001105E0(int, void *, int);
   void func_00110000(int);
@@ -168,7 +168,7 @@ void func_00014DD0(char *obj)
       func_0012ED20(&dstep, &step, 1.0f / (float)n);
       for (int i = 0; i < n; i++) {
         func_0012E590(m3.m[3], &dstep);
-        if (func_00014C40((int)obj, (int)&m3, s->flag) != 0.0f) {
+        if (D_001D27B8 != func_00014C40((int)obj, (int)&m3, s->flag)) {
           func_00078BC0(obj);
           if (s->sound != 0) func_00103990(s->sound, 0);
           func_00110420(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
@@ -272,7 +272,7 @@ void func_00014DD0(char *obj)
       func_0012ED20(&dstep, &step, 1.0f / (float)n);
       for (int i = 0; i < n; i++) {
         func_0012E590(m4.m[3], &dstep);
-        if (func_00014C40((int)obj, (int)&m4, s->flag) != 0.0f) {
+        if (D_001D27B8 != func_00014C40((int)obj, (int)&m4, s->flag)) {
           func_00078BC0(obj);
           if (s->sound != 0) func_00103990(s->sound, 0);
           func_00110420(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
@@ -300,4 +300,3 @@ void func_00014DD0(char *obj)
 
 void func_00015680(int p) { int func_00116A90(...); int func_0004FA80(...); int object_get_property(...); extern char D_001D2A30; int **s = (int **)(p + 0x110); int *x = (int *)func_00116A90(0x2dc, 1, 1); *s = x; p = (int)(s - 0x44); x[1] = *(int *)(p + 0x130); x[0] = 0; func_0004FA80(p, x + 2); x[0xb2] = *(int *)object_get_property(p, &D_001D2A30, 0); }
 #pragma optimize("s", on)
-#pragma optimize("t", on)
