@@ -7,6 +7,8 @@ struct S91DE0_E { char pad[0x20]; int a; int b; char pad2[0x58-0x28]; };
 struct S91DE0_O { char pad[0x15c]; int n; S91DE0_E *e; };
 struct S91DE0_R { S91DE0_O *o; char pad[0x64]; char f68; char pad2[0x90-0x69]; };
 int func_0013F2E9(...);
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 static __forceinline int find_91510(char *name)
 {
     extern char D_001E4068[], D_001E45FC[];
@@ -99,7 +101,16 @@ void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned
     float vec[3];
     __declspec(align(16)) float mat[16];
 
-    idx = find_91510(name);
+    {
+        extern char D_001E4068[];
+        idx = -1;
+        for (i = 0; i < 17; i++) {
+            if (func_0013F2E9(*(char **)(D_001E4068 + i * 0x54), name) == 0) {
+                idx = i;
+                break;
+            }
+        }
+    }
     if (idx == -1) return;
     min = D_001D7134;
     best = -1;
@@ -118,8 +129,8 @@ void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned
     for (i = 0; i < 0x50; i += 8) {
         *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x1c) + i) = func_00131760() * range + lo;
         {
-            int a = *(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x1c) + i;
-            *(int *)(a + 4) = *(int *)a;
+            EffectSlot *s = (EffectSlot *)o;
+            *(float *)((char *)s->model->body->geo->sizes + i + 4) = *(float *)((char *)s->model->body->geo->sizes + i);
         }
     }
     *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 4)) = 0;
@@ -129,15 +140,22 @@ void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned
     c1 = (float)*(unsigned char *)(D_001E4094 + off);
     c2 = (float)*(unsigned char *)(D_001E409C + off);
     c3 = (float)*(unsigned char *)(D_001E40A4 + off);
-    d0 = (float)*(unsigned char *)(D_001E408D + off) - c0;
-    d1 = (float)*(unsigned char *)(D_001E4095 + off) - c1;
-    d2 = (float)*(unsigned char *)(D_001E409D + off) - c2;
-    d3 = (float)*(unsigned char *)(D_001E40A5 + off) - c3;
+    {
+        struct { float a, b, r, g; } hi;
+        hi.r = (float)*(unsigned char *)(D_001E408D + off);
+        hi.g = (float)*(unsigned char *)(D_001E4095 + off);
+        hi.b = (float)*(unsigned char *)(D_001E409D + off);
+        hi.a = (float)*(unsigned char *)(D_001E40A5 + off);
+        hi.r -= c0;
+        hi.g -= c1;
+        hi.b -= c2;
+        hi.a -= c3;
     for (i = 0; i < 0xa0; i += 0x10) {
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i) = (func_00131760() * d0 + c0) * D_001D6008;
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 4) = (func_00131760() * d1 + c1) * D_001D6008;
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 8) = (func_00131760() * d2 + c2) * D_001D6008;
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 0xc) = (func_00131760() * d3 + c3) * D_001D6008;
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i) = (func_00131760() * hi.r + c0) * D_001D6008;
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 4) = (func_00131760() * hi.g + c1) * D_001D6008;
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 8) = (func_00131760() * hi.b + c2) * D_001D6008;
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 0xc) = (func_00131760() * hi.a + c3) * D_001D6008;
+    }
     }
     *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x24)) = 0.0f;
     *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x24) + 4) = 0.0f;
