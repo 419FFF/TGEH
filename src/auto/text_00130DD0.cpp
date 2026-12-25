@@ -63,9 +63,10 @@ extern "C" unsigned int __cdecl _rotl(unsigned int, int);
 struct V3_00131060 { float x, y, z; };
 static __forceinline void cross_00131060(float *out, const float *a, const float *b)
 {
-    out[0] = a[1] * b[2] - b[1] * a[2];
+    // the order of the operands is the original's load order (the * 1.0f is part of it)
+    out[0] = b[2] * a[1] - (b[1] * 1.0f) * a[2];
   out[1] = a[2] * b[0] - a[0] * b[2];
-  out[2] = a[0] * b[1] - a[1] * b[0];
+  out[2] = a[0] * b[1] - b[0] * a[1];
 }
 static __forceinline float dot_00131060(const float *a, const float *b)
 {
