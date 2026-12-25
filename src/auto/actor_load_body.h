@@ -73,10 +73,18 @@
 #define J i
 #endif
       if (f->e[J].type == 2) {
+#if V & 8388608
+        CfgEntry* en = &f->e[J];
+        switch ((unsigned short)en->sub) {
+        case 0:
+          ((CfgVal*)desc.rest[0])[out].v[0] = en->v[0];
+          break;
+#else
         switch ((unsigned short)f->e[J].sub) {
         case 0:
           ((CfgVal*)desc.rest[0])[out].v[0] = f->e[J].v[0];
           break;
+#endif
         case 1:
           if (d != 0) {
             unsigned int k;
