@@ -117,7 +117,11 @@
   else {
     mode = 0;
     if (D_003104B4 > 0 && D_00313B54 != 2 && desc.type != 0xc && desc.type != 0x42 &&
+#if V & 1048576
+        find_named(((CfgChild*)d)->str) != 0)
+#else
         *((CfgChild*)d)->str != 0 && func_000F91D0(((CfgChild*)d)->str) != 0)
+#endif
       mode = 3;
   }
   unsigned int flags = e;
