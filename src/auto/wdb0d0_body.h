@@ -43,7 +43,7 @@
         lim = -910.0f;
         if (!s->b4)
             lim = -885.0f;
-        s->pos[1] = s->vel[1] + s->pos[1];
+        POS.y += VEL.y;
         lim = HOME_Y + lim;
         if (s->pos[1] < lim) {
             v3[0] = HOME_X;
