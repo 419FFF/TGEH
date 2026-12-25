@@ -289,6 +289,16 @@ void func_0003A570(int a, int *p)
   func_0003A090(a, p, s);
 }
 
+static __forceinline void InitMotion_3A630(int q, float sx, float sy, float sz, V3_397C0 v)
+{
+  *(int *)(q + 0x1e0) = 0;
+  *(float *)(q + 0x1e4) = 0.5f;
+  ((V3_397C0 *)(q + 0x134))->x = sx;
+  ((V3_397C0 *)(q + 0x134))->y = sy;
+  ((V3_397C0 *)(q + 0x134))->z = sz;
+  *(V3_397C0 *)(q + 0x140) = v;
+}
+
 void func_0003A630(int p, int q)
 {
   extern float *object_get_property(int, void *, int);
