@@ -4,7 +4,7 @@
 
 static float D_002EEE44;
 
-struct FadeVec { float x, y, z, w; };
+struct __declspec(align(16)) FadeVec { float x, y, z, w; };
 struct FadeMat { FadeVec right, up, at, pos; };
 struct FadeModel { char pad00[0x2a]; short refs; };
 struct FadeSkin { char pad00[0x38]; int srcBlend, dstBlend; char pad40[0x14]; int zwrite; char pad58[8]; float alpha; };
@@ -42,7 +42,111 @@ inline FadeNode *FadeCreate(FadeObj *obj)
   return node;
 }
 
-void func_0005CFA0(void) { }
+void func_0005CFA0(void)
+{
+  extern char D_002EEE54;
+  extern int D_002EED64, D_002EEC00;
+  extern FadeObj *D_00313B60;
+  extern FadeObj **D_002EEF74;
+  extern unsigned int D_002EEF78;
+  extern float D_001D2E1C, D_001D27EC, D_001D2BB4, D_001D27B0;
+  void func_00110060(FadeObj *, FadeMat *);
+  void func_001100A0(FadeObj *, FadeMat **);
+  void func_0012F810(FadeVec *, FadeVec *, FadeMat *);
+  void func_0012E650(FadeVec *, FadeObj *);
+  int func_0011BDD0(FadeModel *, int);
+  bool func_0011B020(FadeObj *, FadeVec *, FadeVec *, FadeVec *, int, int);
+  bool func_00112BF0(FadeVec *, FadeVec *, float *, FadeVec *);
+  void func_00088840(FadeObj *);
+  void func_00088900(FadeObj *);
+  int func_00116FB0(...);
+  FadeMat m;
+  FadeNode *faded = 0;
+  unsigned int i, j;
+
+  if (D_002EEE54) {
+    if (D_002EED64 && D_002EEC00 == 1) {
+      FadeVec cam, target;
+      func_00110060(D_00313B60, &m);
+      cam = m.pos;
+      func_00110060(*(FadeObj **)(D_002EED64 + 0x2c), &m);
+      target.x = m.pos.x;
+      target.y = m.pos.y + D_001D2E1C;
+      target.z = m.pos.z;
+      target.w = m.pos.w;
+      for (i = 0; i < D_002EEF78; i++) {
+        FadeObj *obj = D_002EEF74[i];
+        if (func_0011BDD0(obj->model, 0)) {
+          if (D_002EEF74[i]->flags & 2) {
+            FadeMat *mat;
+            FadeVec from, to, hit;
+            bool r;
+            func_001100A0(D_002EEF74[i], &mat);
+            func_0012F810(&from, &cam, mat);
+            func_0012F810(&to, &target, mat);
+            bool tree = *(int *)(func_0011BDD0(obj->model, 0) + 0xc) != 0;
+            obj->model->refs--;
+            if (tree) {
+              r = func_0011B020(D_002EEF74[i], &from, &to, &hit, 0, 0);
+            } else {
+              func_0012E650(&from, D_002EEF74[i]);
+              func_0012E650(&to, D_002EEF74[i]);
+              r = func_00112BF0(&from, &to, D_002EEF74[i]->box, &hit);
+            }
+            if (r) {
+              FadeNode *node;
+              for (node = D_002EEE50; node; node = node->next) {
+                if (node->obj == D_002EEF74[i] && obj->skinCount) {
+                  float alpha = obj->skins[0].alpha;
+                  if (alpha > D_001D27EC)
+                    alpha -= D_001D2BB4;
+                  for (j = 0; j < obj->skinCount; j++)
+                    obj->skins[j].alpha = alpha;
+                  FadeRemove(D_002EEE50, node);
+                  FadePush(faded, node);
+                  break;
+                }
+              }
+              if (!node && !obj->skinCount) {
+                func_00088840(D_002EEF74[i]);
+                if (obj->skinCount) {
+                  FadePush(faded, FadeCreate(D_002EEF74[i]));
+                  for (j = 0; j < obj->skinCount; j++) {
+                    if (obj->skins[j].dstBlend == 0) {
+                      obj->skins[j].srcBlend = 10;
+                      obj->skins[j].dstBlend = 11;
+                      obj->skins[j].alpha = 0.98f;
+                      obj->skins[j].zwrite = 0;
+                    }
+                  }
+                }
+              }
+            }
+          }
+          obj->model->refs--;
+        }
+      }
+    }
+    while (D_002EEE50) {
+      FadeNode *node = D_002EEE50;
+      FadeRemove(D_002EEE50, node);
+      FadeObj *obj = node->obj;
+      if (obj->skinCount) {
+        if (obj->skins[0].alpha >= D_001D27B0) {
+          func_00088900(obj);
+          func_0011C3E0(node);
+          func_00116FB0(node);
+        } else {
+          float alpha = obj->skins[0].alpha + D_001D2BB4;
+          for (j = 0; j < obj->skinCount; j++)
+            obj->skins[j].alpha = alpha;
+          FadePush(faded, node);
+        }
+      }
+    }
+    D_002EEE50 = faded;
+  }
+}
 
 void func_0005D3F0(void) {
     int func_00063780(...);
