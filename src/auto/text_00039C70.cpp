@@ -2,6 +2,35 @@
 #include "common.h"
 
 struct V3_397C0 { float x, y, z; };
+
+struct BoxVec
+{
+  float x, y, z;
+  BoxVec() {}
+  BoxVec(float a, float b, float c) : x(a), y(b), z(c) {}
+};
+
+/* func_0002E000's body, inlined: moves the state's collision box from one size to another. */
+__forceinline void set_box(int state, const BoxVec *from, const BoxVec *to, float length, char loop)
+{
+  *(float *) (state + 0x1e4) = length;
+  *(float *) (state + 0x1e0) = 0;
+  *(BoxVec *) (state + 0x134) = *from;
+  *(BoxVec *) (state + 0x140) = *to;
+  *(char *) (state + 0x1ae) = loop;
+}
+__forceinline void set_box_xyz(int state, const BoxVec *from, const BoxVec *to, float length, char loop)
+{
+  *(float *) (state + 0x1e4) = length;
+  *(float *) (state + 0x1e0) = 0;
+  *(float *) (state + 0x134) = from->x;
+  *(float *) (state + 0x138) = from->y;
+  *(float *) (state + 0x13c) = from->z;
+  *(float *) (state + 0x140) = to->x;
+  *(float *) (state + 0x144) = to->y;
+  *(float *) (state + 0x148) = to->z;
+  *(char *) (state + 0x1ae) = loop;
+}
 #include <string.h>
 extern unsigned int D_0000FFFF;
 extern float D_001E461C;
@@ -291,30 +320,35 @@ void func_0003A570(int a, int *p)
 
 void func_0003A630(int p, int q)
 {
-  extern float *object_get_property(int, void *, int);
+  int func_000A22B0(...);
+  extern float *func_0009C7A0(int, void *, int);
   extern unsigned char D_001D450C;
-  extern float D_002EE848, D_002EE84C, D_002EE850;
-  int *r = (int *) object_get_property(p, &D_001D450C, 0);
-  anim_play(p + 0x64, 2, r[0], r[1], r[2], 0x3e4ccccd);
-  *(int *)(q + 0x314) = 0;
-  float x = D_002EE848;
-  float x2 = D_002EE848;
-  float y = D_002EE84C;
+  int new_var2;
+  short new_var;
+  extern float D_002EE848;
+  int *r = (int *) func_0009C7A0(p, &D_001D450C, 0);
+  func_000A22B0(p + 0x64, 2, r[0], r[1], r[2], 0x3e4ccccd);
+  *((int *) (q + 0x314)) = 0;
+  float x2 = ((V3_397C0 *) (&D_002EE848))->x;
+  float x = ((V3_397C0 *) (&D_002EE848))->x;
+  float y = ((V3_397C0 *) (&D_002EE848))->y;
   volatile V3_397C0 t;
-  t.x = D_002EE848;
-  t.y = D_002EE84C;
-  t.z = D_002EE850;
-  *(int *)(q + 0x1e0) = 0;
-  *(unsigned int *)(q + 0x1e4) = 0x3f000000;
-  ((V3_397C0 *)(q + 0x134))->x = x;
-  ((V3_397C0 *)(q + 0x134))->y = y;
-  ((V3_397C0 *)(q + 0x134))->z = x2;
-  ((V3_397C0 *)(q + 0x140))->x = t.x;
-  ((V3_397C0 *)(q + 0x140))->y = t.y;
-  ((V3_397C0 *)(q + 0x140))->z = t.z;
-  *(char *)(q + 0x1ae) = 0;
-  *(unsigned int *)(q + 0x31c) = 0x41900000;
-  *(int *)(q + 0x1b8) = -1;
+  t.x = ((V3_397C0 *) (&D_002EE848))->x;
+  t.y = ((V3_397C0 *) (&D_002EE848))->y;
+  t.z = ((V3_397C0 *) (&D_002EE848))->z;
+  *((int *) (q + 0x1e0)) = 0;
+  *((unsigned int *) (q + 0x1e4)) = 0x3f000000;
+  new_var2 = q + 0x134;
+  ((V3_397C0 *) new_var2)->x = x;
+  ((V3_397C0 *) (q + 0x134))->y = y;
+  new_var = 0x140;
+  ((V3_397C0 *) (q + 0x134))->z = x2;
+  ((V3_397C0 *) (q + 0x140))->z = t.z;
+  ((V3_397C0 *) ((q & 0xFFFFFFFFFFFFFFFFu) + 0x140))->x = t.x;
+  ((V3_397C0 *) (q + new_var))->y = t.y;
+  *((char *) (q + 0x1ae)) = 0;
+  *((unsigned int *) (q + 0x31c)) = 0x41900000;
+  *((int *) (q + 0x1b8)) = -1;
 }
 
 #pragma optimize("", on)
