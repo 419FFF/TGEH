@@ -383,73 +383,64 @@ void func_00088A50(int p, float f, char c)
 
 void _func_00088BB0(int *param_1, int param_2)
 {
-  int func_0011CD40(...), func_0011CDF0(...), func_0011CE10(...), func_0011CE20(...), func_0011CE30(...), func_0011CE50(...), func_0011CF30(...), func_0011CFC0(...);
-  void func_00131270(float, float *, float *); float func_00131760(...);
-  extern float D_001D290C, D_001D6D20, D_001D2B60, D_001D4F8C, D_001D2BB4, D_001D27EC, D_001D2BF4, D_001D2868, D_001D4270, D_001D411C;
-  int iVar4;
-  unsigned int iVar5, uVar7;
-  float local_8, sc;
+  struct Vec3 { float x, y, z; };
+  struct Uv { float u, v; };
+  struct Mesh { int unk0; Vec3 *a; int unk8; Vec3 *b; int unk10; float *c; int unk18; Uv *d; int unk20; float *e; };
+  int func_0011CD40(int, int, int, int, int);
+  void func_0011CDF0(int), func_0011CE10(int, float), func_0011CE20(int, float), func_0011CE30(int, float, float);
+  void func_0011CE50(int, float, float, float, float), func_0011CF30(int, float, float), func_0011CFC0(int, float);
+  void func_00131270(float, float *, float *); float func_00131760();
+  unsigned int i;
+  
 
-  iVar4 = func_0011CD40(0x14, 0x3c, 1, 4, 1);
-  iVar5 = 0;
-  *param_1 = iVar4;
-  uVar7 = 0;
-  do {
-    func_00131270((float)iVar5 * D_001D6D20, &sc, &local_8);
-    uVar7 += 12;
-    *(float *)(*(int *)(*param_1 + 4) + uVar7 - 12) = sc * D_001D2B60;
-    *(int *)(*(int *)(*param_1 + 4) + uVar7 - 8) = 0;
-    iVar5++;
-    *(float *)(*(int *)(*param_1 + 4) + uVar7 - 4) = local_8 * D_001D2B60;
-  } while (uVar7 < 0xf0);
-  iVar5 = 0; uVar7 = 0;
-  do {
-    func_00131270((float)iVar5 * D_001D6D20, &sc, &local_8);
-    *(float *)(*(int *)(*param_1 + 12) + uVar7) = sc;
-    uVar7 += 12;
-    iVar5++;
-    *(float *)(*(int *)(*param_1 + 12) + uVar7 - 8) = (float)((long double)func_00131760() * D_001D4F8C - D_001D2BB4);
-    *(float *)(*(int *)(*param_1 + 12) + uVar7 - 4) = local_8;
-  } while (uVar7 < 0xf0);
-  iVar5 = 0; uVar7 = 0;
-  do {
-    func_00131270(((float)iVar5 + D_001D27EC) * D_001D2BF4 * D_001D2868, &sc, &local_8);
-    *(float *)(*(int *)(*param_1 + 12) + 0xf0 + uVar7) = sc;
-    uVar7 += 12;
-    iVar5++;
-    *(float *)(*(int *)(*param_1 + 12) + 0xe8 + uVar7) = (float)((long double)func_00131760() * D_001D4F8C - D_001D2BB4);
-    *(float *)(*(int *)(*param_1 + 12) + 0xec + uVar7) = local_8;
-  } while (uVar7 < 0xf0);
-  iVar5 = 0; uVar7 = 0;
-  do {
-    func_00131270(((float)iVar5 - D_001D27EC) * D_001D2BF4 * D_001D2868, &sc, &local_8);
-    *(float *)(*(int *)(*param_1 + 12) + 0x1e0 + uVar7) = sc;
-    uVar7 += 12;
-    iVar5++;
-    *(float *)(*(int *)(*param_1 + 12) + 0x1d8 + uVar7) = (float)((long double)func_00131760() * D_001D4F8C - D_001D2BB4);
-    *(float *)(*(int *)(*param_1 + 12) + 0x1dc + uVar7) = local_8;
-  } while (uVar7 < 0xf0);
-  **(int **)(*param_1 + 0x14) = 0x3f4ccccd;
-  *(int *)(*(int *)(*param_1 + 0x14) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 0x14) + 8) = 0;
-  *(int *)(*(int *)(*param_1 + 0x14) + 0xc) = 0x3f400000;
-  uVar7 = 0;
-  do {
-    *(float *)(*(int *)(*param_1 + 0x1c) + uVar7) = (float)((long double)func_00131760() * D_001D4270 + D_001D411C);
-    uVar7 += 8;
-    *(float *)(*(int *)(*param_1 + 0x1c) + uVar7 - 4) = (float)((long double)func_00131760() * D_001D4270 + D_001D411C);
-  } while (uVar7 < 0x20);
-  **(int **)(*param_1 + 0x24) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 4) = 0;
-  *(int *)(*(int *)(*param_1 + 0x24) + 8) = 0x3f800000;
-  *(int *)(*(int *)(*param_1 + 0x24) + 12) = 0x3f800000;
+  *param_1 = func_0011CD40(0x14, 0x3c, 1, 4, 1);
+  for (i = 0; i < 20; i++) {
+    float s, c;
+    func_00131270((float)i * 0.314159274f, &s, &c);
+    (*(Mesh **)param_1)->a[i].x = s * 25.0f;
+    (*(Mesh **)param_1)->a[i].y = 0.0f;
+    (*(Mesh **)param_1)->a[i].z = c * 25.0f;
+  }
+  for (i = 0; i < 20; i++) {
+    float s, c;
+    func_00131270((float)i * 0.314159274f, &s, &c);
+    (*(Mesh **)param_1)->b[i].x = s;
+    (*(Mesh **)param_1)->b[i].y = func_00131760() * 0.04f - 0.02f;
+    (*(Mesh **)param_1)->b[i].z = c;
+  }
+  for (i = 0; i < 20; i++) {
+    float s, c;
+    func_00131270((float)(((float)i + 0.5f) * 0.05f) * 6.2831855f, &s, &c);
+    (*(Mesh **)param_1)->b[i + 20].x = s;
+    (*(Mesh **)param_1)->b[i + 20].y = func_00131760() * 0.04f - 0.02f;
+    (*(Mesh **)param_1)->b[i + 20].z = c;
+  }
+  for (i = 0; i < 20; i++) {
+    float s, c;
+    func_00131270((float)(((float)i - 0.5f) * 0.05f) * 6.2831855f, &s, &c);
+    (*(Mesh **)param_1)->b[i + 40].x = s;
+    (*(Mesh **)param_1)->b[i + 40].y = func_00131760() * 0.04f - 0.02f;
+    (*(Mesh **)param_1)->b[i + 40].z = c;
+  }
+  (*(Mesh **)param_1)->c[0] = 0.8f;
+  (*(Mesh **)param_1)->c[1] = 0.0f;
+  (*(Mesh **)param_1)->c[2] = 0.0f;
+  (*(Mesh **)param_1)->c[3] = 0.75f;
+  for (i = 0; i < 4; i++) {
+    (*(Mesh **)param_1)->d[i].u = func_00131760() * 20.0f + 15.0f;
+    (*(Mesh **)param_1)->d[i].v = func_00131760() * 20.0f + 15.0f;
+  }
+  (*(Mesh **)param_1)->e[0] = 0.0f;
+  (*(Mesh **)param_1)->e[1] = 0.0f;
+  (*(Mesh **)param_1)->e[2] = 1.0f;
+  (*(Mesh **)param_1)->e[3] = 1.0f;
   func_0011CDF0(param_2);
-  func_0011CE10(param_2, 0x3f800000);
-  func_0011CE20(param_2, 0);
-  func_0011CE30(param_2, 0x437a0000, 0x43960000);
-  func_0011CE50(param_2, 0, 0, 0, -*(float *)(*(int *)(*param_1 + 0x14) + 0xc));
-  func_0011CF30(param_2, 0x40000000, 0x41200000);
-  func_0011CFC0(param_2, 0x42f00000);
+  func_0011CE10(param_2, 1.0f);
+  func_0011CE20(param_2, 0.0f);
+  func_0011CE30(param_2, 250.0f, 300.0f);
+  func_0011CE50(param_2, 0.0f, 0.0f, 0.0f, -(*(Mesh **)param_1)->c[3]);
+  func_0011CF30(param_2, 2.0f, 10.0f);
+  func_0011CFC0(param_2, 120.0f);
 }
 
 void _func_00088EC0(void)
