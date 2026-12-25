@@ -90,6 +90,9 @@
   "src/auto/text_00027950.cpp": [
     "/Op"
   ],
+  "src/auto/text_00027A20.cpp": [
+    "/Op"
+  ],
   "src/auto/text_00027E00.cpp": [
     "/Oy-",
     "-/arch:SSE"
