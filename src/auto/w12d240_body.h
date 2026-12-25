@@ -238,8 +238,9 @@
                     func_00117130();
                     func_00131D60(f, data, bytes);
                     if (sample->bits == 8) {
+                        in = (u8_xm *)data;
                         for (j = sample->length - 1; j >= 0; j--)
-                            data[j] = ((u8_xm *)data)[j] << 8;
+                            data[j] = in[j] << 8;
                         sample->bits = 16;
                     }
                     sum = 0;
