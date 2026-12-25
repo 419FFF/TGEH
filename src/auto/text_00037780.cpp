@@ -157,16 +157,16 @@ void func_00037780(SpinObject *hero, SpinState *state)
     extern float D_002EE848, D_002EE84C, D_002EE850;
     extern char D_002EDDE8[], D_001D3F60[], D_001D4380[], D_001D43D4[], D_001D43B4[], D_001D29E4[], D_001D43AC[];
     extern int D_002EE754, D_00313B54, D_00313B34, D_00313AD0, D_00313AF8, D_00313A88;
-    extern volatile int D_00307DD8;
-    extern SpinObject *volatile D_003080FC;
-    extern SpinObject *D_00307D00, *D_00307CFC;
+    extern int D_00307DD8;
+    extern SpinObject *D_003080FC, *D_00307D00, *D_00307CFC;
     extern SpinSurface D_003080B8;
     extern SpinPad *D_00307D08;
     extern float D_001E461C, D_002EE7CC;
     SpinMatrix world;
     SpinMove move;
     SpinVec delta, up, position;
-    SpinPoint origin, a, b;
+    SpinPoint origin, points[2];
+    SpinPoint &b = points[0], &a = points[1];
 
     func_00110060(hero->frame, &world);
     switch (state->step) {
@@ -204,12 +204,14 @@ void func_00037780(SpinObject *hero, SpinState *state)
         move.radius = 30.0f;
         move.list = D_002EDDE8;
         func_0006D7A0(hero, &state->matrix, &move);
-        D_003080FC = move.hit;
-        D_00307DD8 = move.unke8;
-        unsigned int result = *(volatile unsigned int *)&move.result;
+        *(SpinObject *volatile *)&D_003080FC = move.hit;
+        *(volatile int *)&D_00307DD8 = move.unke8;
+        unsigned int result;
+        unsigned int first = *(volatile unsigned int *)&move.result;
         D_003080B8 = move.surface;
+        result = first;
         state->surface = move.surface;
-        if (result & 0x20) {
+        if (first & 0x20) {
             func_00011CB0(&state->matrix, &state->previous);
             if (state->bounced) {
                 state->bounced = 0;
@@ -218,6 +220,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
                 state->velocity.x = 0;
                 state->velocity.y = 0;
                 state->velocity.z = 0;
+                _ReadWriteBarrier();
                 func_00110330(state->prop, 0);
             }
             result = move.result;
@@ -462,11 +465,12 @@ void func_00037780(SpinObject *hero, SpinState *state)
         if (!func_000A2370(hero->anim)) {
             state->state = 2;
             func_00110330(state->prop, 0);
+            state->velocity.y = 0.0f;
         }
-        state->velocity.y = 0.0f;
+        float x = D_002EE848;
         memset(&move, 0, sizeof(move));
+        move.slopeX = x * 0.4f + 5.0f;
         move.flags = 0x15b;
-        move.slopeX = D_002EE848 * 0.4f + 5.0f;
         move.slopeZ = D_002EE850 * 0.4f + 5.0f;
         move.radius = 30.0f;
         move.delta.y = -10.0f;
