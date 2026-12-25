@@ -119,16 +119,45 @@ extern int __cdecl _func_00116A90(int, int, int);
 void __cdecl _func_00118CB0(int *param_1, unsigned int *param_2)
 {
   unsigned int n = _func_0013E9DB(*param_2);
+  int off = 0;
   *(short *)((char *)param_1 + 6) = 0;
   *param_1 = n;
   _func_00117100();
   param_1[4] = _func_00116A90(n * 0xb8, 1, 1);
-  struct Entry { int data; int flags; char rest[0xb0]; };
-  for (unsigned int i = 0; i < n; i++) {
-    ((Entry *) param_1[4])[i].data = _func_00116A90(0x4c, 1, 1);
-    ((Entry *) param_1[4])[i].flags = 0x11;
+  for (; n > 0; n--) {
+    *(int *)(param_1[4] + off) = _func_00116A90(0x4c, 1, 1);
+    *(int *)(param_1[4] + off + 4) = 0x11;
+    off += 0xb8;
   }
   _func_00117130();
+}
+
+void func_00118D20(uint *param_1, undefined4 *param_2)
+{
+  int func_0013E9DB(...);
+  struct Entry {
+    char *obj;
+    uint flags;
+    char unk8[0xae];
+    unsigned short b6;
+  };
+  struct List {
+    uint count;
+    int unk4[3];
+    Entry *items;
+  };
+  List *list = (List *)param_1;
+  uint iVar2;
+  uint i;
+
+  iVar2 = func_0013E9DB(*param_2);
+  if (iVar2 > 0) {
+    for (i = 0; i < list->count; i++) {
+      list->items[i].flags |= 0x20000;
+      list->items[i].b6 |= 1;
+      *(int *)(list->items[i].obj + 0x2c) = iVar2;
+    }
+  }
 }
 
 int func_00118D90(int param_1) {
