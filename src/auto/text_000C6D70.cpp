@@ -10,20 +10,6 @@ struct StageAnim { char pad0[0x10]; short done; char pad12[6]; };
 struct StageAnimSet { char pad0[0x10]; StageAnim *anims; };
 struct StageModel { char pad0[0x14c]; StageFrame *frames; };
 
-static __forceinline void StageVecCombine(StageVec *out, const StageVec *a, float s, const StageVec *b, float t)
-{
-  out->x = a->x * s + b->x * t;
-  out->y = a->y * s + b->y * t;
-  out->z = a->z * s + b->z * t;
-}
-
-static __forceinline void StageVecExtend(StageVec *out, const StageVec *dir, float len, const float *base)
-{
-  out->x = dir->x * len + base[0];
-  out->y = dir->y * len + base[1];
-  out->z = dir->z * len + base[2];
-}
-
 void func_000C6D70(void)
 {
   extern float D_001E461C, D_001D27B8;
