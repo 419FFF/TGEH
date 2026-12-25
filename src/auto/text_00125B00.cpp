@@ -116,70 +116,66 @@ void func_00125E80(char *path, int root)
     int func_00125CA0(...), func_00125CE0(...);
     volatile int len;
     int *cur, node, file;
-    struct { char line[2048]; int stack[100]; char *args[512]; } s;
-    int i, paren, entry, n, l;
+    struct { char line[2048]; int stack[100]; } s;
+    char *args[512];
+    int i, paren, entry, n, l, child;
     char *p, *q;
-    char c, c2;
-#define line s.line
-#define stack s.stack
-#define args s.args
+    char c;
 
     file = func_00131C80(path, 0);
     node = D_0033153C;
-    stack[0] = root;
+    s.stack[0] = root;
     if ((char)func_00131FD0(file) == 0) {
-        cur = &stack[1];
+        cur = &s.stack[1];
         do {
             i = 0;
             paren = -1;
             while ((char)func_00131FD0(file) == 0) {
-                func_00131D60(file, &line[i], 1);
-                c = line[i];
-                if (c == '(' && paren == -1)
+                func_00131D60(file, &s.line[i], 1);
+                if (s.line[i] == '(' && paren == -1)
                     paren = i;
-                if (c == '\r') {
-                    line[i] = 0;
+                if (s.line[i] == '\r') {
+                    s.line[i] = 0;
                     break;
                 }
-                if (c != '\n' && (c != '\t' || paren != -1) && (c != ' ' || paren != -1))
-                    i++;
-                line[i] = 0;
+                if (s.line[i] != '\n') {
+                    if (s.line[i] != '\t' || paren != -1) {
+                        if (s.line[i] != ' ' || paren != -1)
+                            i++;
+                    }
+                }
+                s.line[i] = 0;
             }
-            l = strlen(line);
+            l = strlen(s.line);
             len = l;
-            if (l == 0 || line[0] == '{')
+            if (l == 0 || s.line[0] == '{')
                 continue;
-            if (line[0] == '}') {
+            if (s.line[0] == '}') {
                 if (*(int *)(node + 0x44) != 0)
                     (*(void (**)(int))(node + 0x44))(cur[-1]);
                 node = *(int *)(node + 0x58);
-                cur--;
-            } else if (line[0] == '/' && line[1] == '/') {
+                cur = cur - 1;
+            } else if (s.line[0] == '/' && s.line[1] == '/') {
             } else if (paren >= 0) {
-                line[paren] = 0;
-                entry = func_00125CE0(node, line);
+                s.line[paren] = 0;
+                entry = func_00125CE0(node, s.line);
                 if (entry != 0) {
-                    p = &line[paren + 1];
-                    line[paren + strlen(p)] = 0;
+                    p = &s.line[paren + 1];
+                    s.line[paren + strlen(p)] = 0;
                     n = 0;
                     for (;;) {
-                        c2 = *p;
-                        while (c2 == ' ') {
-                            q = p + 1;
+                        while (*p == ' ')
                             p++;
-                            c2 = *q;
-                        }
                         c = *p;
                         if (c == '{') {
-                            c2 = p[1];
                             p++;
                             args[n++] = p;
-                            for (; c2 != 0 && *p != '}'; p++)
-                                c2 = p[1];
+                            while (*p != 0 && *p != '}')
+                                p++;
                             *p = 0;
-                            c2 = p[1];
-                            while (p++, c2 == ' ')
-                                c2 = p[1];
+                            p++;
+                            while (*p == ' ')
+                                p++;
                             if (*p == ')' || *p == 0)
                                 goto done;
                             p++;
@@ -191,10 +187,12 @@ void func_00125E80(char *path, int root)
                                     goto term;
                                 if (c == 0)
                                     break;
-                                if (c != ' ')
+                                if (c == ' ') {
+                                    c = *++p;
+                                } else {
                                     q = p;
-                                c = p[1];
-                                p++;
+                                    c = *++p;
+                                }
                             }
                             if (*p == ')' || *p == 0)
                                 goto term;
@@ -210,12 +208,13 @@ done:
                         (*(void (**)(int, char **))(entry + 0x40))(cur[-1], args);
                 }
             } else {
-                node = func_00125CA0(node, line);
-                if (*(int *)(node + 0x40) != 0)
-                    *cur = (*(int (**)(int))(node + 0x40))(cur[-1]);
+                child = func_00125CA0(node, s.line);
+                if (*(int *)(child + 0x40) != 0)
+                    *cur = (*(int (**)(int))(child + 0x40))(cur[-1]);
                 else
                     *cur = 0;
                 cur++;
+                node = child;
             }
         } while ((char)func_00131FD0(file) == 0);
     }
