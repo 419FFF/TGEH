@@ -4,6 +4,44 @@
 
 static float D_002EEE44;
 
+struct FadeVec { float x, y, z, w; };
+struct FadeMat { FadeVec right, up, at, pos; };
+struct FadeModel { char pad00[0x2a]; short refs; };
+struct FadeSkin { char pad00[0x38]; int srcBlend, dstBlend; char pad40[0x14]; int zwrite; char pad58[8]; float alpha; };
+struct FadeObj {
+  FadeVec pos; float box[4]; char pad20[0xb0]; unsigned char flags; char padD1[0xf];
+  FadeModel *model; char padE4[0x44]; unsigned int skinCount; FadeSkin *skins;
+};
+struct FadeNode { FadeNode *next, *prev; FadeObj *obj; };
+extern FadeNode *D_002EEE50;
+int func_0011C3E0(...);
+int func_00116A90(...);
+
+inline void FadeRemove(FadeNode *&head, FadeNode *node)
+{
+  if (!node) node = head;
+  if (node == head) head = node->next;
+  func_0011C3E0(node);
+}
+
+inline void FadePush(FadeNode *&head, FadeNode *node)
+{
+  if (head) {
+    head->prev = node;
+    node->next = head;
+  }
+  head = node;
+}
+
+inline FadeNode *FadeCreate(FadeObj *obj)
+{
+  FadeNode *node = (FadeNode *)func_00116A90(0xc, 1, 0);
+  node->obj = obj;
+  node->prev = 0;
+  node->next = 0;
+  return node;
+}
+
 void func_0005CFA0(void) { }
 
 void func_0005D3F0(void) {
