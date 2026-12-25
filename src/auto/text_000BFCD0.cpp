@@ -30,6 +30,24 @@ struct BossState {
 #define NODE(p) ILD(p, 0x2c)
 
 static __forceinline int object_node(int object) { return NODE(object); }
+struct BossVec4 {
+  float x, y, z, w;
+  BossVec4() {}
+  __forceinline BossVec4(float x_, float y_, float z_, float w_) : x(x_), y(y_), z(z_), w(w_) {}
+};
+void func_00110060(int, void *);
+static __forceinline void boss_matrix(int node, BossMtx *m, float *up)
+{
+  up[0] = 0.0f;
+  up[1] = 1.0f;
+  up[2] = 0.0f;
+  up[3] = 1.0f;
+  func_00110060(node, m);
+}
+static __forceinline void boss_matrix_of(int object, BossMtx *m, float *up)
+{
+  boss_matrix(NODE(object), m, up);
+}
 static __forceinline float *vec4_set(float *v, float x, float y, float z, float w)
 {
   v[0] = x;
