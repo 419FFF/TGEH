@@ -36,7 +36,7 @@
     trail_set(dir, head->pos.x - first->pos.x, head->pos.y - first->pos.y, head->pos.z - first->pos.z);
 #define d (&dir.x)
 #endif
-#if K & (4096 | 8192 | 16384)
+#if K & (4096 | 8192 | 16384 | 32768 | 65536)
     if (!(d[0] == _D_001D27B8 && d[1] == _D_001D27B8 && d[2] == _D_001D27B8))
       _func_0012EA60(d);
 #else
