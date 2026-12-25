@@ -16,6 +16,12 @@ static __inline void scaleMatrixE5(MtxE5 *m, float s)
     m->m[8] = 0.0f;
     m->m[9] = 0.0f;
 }
+static __inline void setVecE5(float *dst, Vec3E5 src)
+{
+    dst[0] = src.x;
+    dst[1] = src.y;
+    dst[2] = src.z;
+}
 static __inline void copyVecE5(float *dst, const Vec3E5 *src)
 {
     dst[0] = src->x;
@@ -29,110 +35,101 @@ static __inline void copyVecE5(float *dst, const Vec3E5 *src)
 
 void func_000E5040(int a, int obj)
 {
-    extern float D_001E461C, D_001D27B8, D_001DBF48, D_001D7B70, D_001D35FC, D_001D29E0, D_001D4D34;
-    char _func_000E4FD0(int, int *);
+    extern float D_001E461C;
+    char _func_000E4FD0(int, int);
     float func_00131760(void);
     void func_00048430(int, float *, void *, void *, float, int);
     void func_0012F120(void *);
     void func_001100A0(int, int *);
     void func_0012F7A0(void *, int);
-    void vec3_rotate(void *, int);
+    void func_0012F610(void *, int);
     void func_001105E0(int, void *, int);
     void func_00110000(int);
     void func_00110330(int, int);
     void func_00110060(int, void *);
     float func_0012EB70(void *, void *);
-    void vec3_scale(void *, void *, float);
-    void vec3_add_to(void *, void *);
-    EntE5 *e;
+    void func_0012ED20(void *, void *, float);
+    void func_0012E590(void *, void *);
+    OwnerE5 *owner = (OwnerE5 *)obj;
     int i;
-    int mp, mp2, mp3;
-    Vec3E5 w, tmp, p, u, q;
-    MtxE5 s, r, m;
 
-    *(float *)(obj + 0xe18) -= D_001E461C;
-    if (*(float *)(obj + 0xe18) < D_001D27B8 && _func_000E4FD0(a, (int *)obj))
-        *(float *)(obj + 0xe18) = func_00131760() + D_001DBF48;
-    e = (EntE5 *)(obj + 0xd94);
-    i = 3;
-    do {
-        switch (e->state) {
-        case 1:
-            e->f = 0.0f;
-            e->timer = 3.0f;
-            e->speed = 300.0f;
-            e->scale = 0.02f;
-            e->state = 2;
-            func_00048430(e->arg, &e->f, &p, &q, 0.0f, 3);
+    owner->timer -= D_001E461C;
+    if (owner->timer < 0.0f && _func_000E4FD0(a, obj))
+        owner->timer = func_00131760() + 0.25f;
+
+    for (i = 0; i != 3; i++) {
+        switch (owner->items[i].state) {
+        case 1: {
+            Vec3E5 p, q;
+            MtxE5 r;
+            int mp;
+            owner->items[i].f = 0.0f;
+            owner->items[i].timer = 3.0f;
+            owner->items[i].speed = 300.0f;
+            owner->items[i].scale = 0.02f;
+            owner->items[i].state = 2;
+            func_00048430(owner->items[i].arg, &owner->items[i].f, &p, &q, 0.0f, 3);
             func_0012F120(&r);
-            r.m[0] = e->scale;
-            r.m[1] = 0.0f;
-            r.m[2] = 0.0f;
-            r.m[4] = 0.0f;
-            r.m[5] = e->scale;
-            r.m[6] = 0.0f;
-            r.m[8] = 0.0f;
-            r.m[9] = 0.0f;
-            r.m[10] = e->scale;
-            func_001100A0(*(int *)(*(int *)(obj + 0xba4) + 0x2c), &mp);
+            scaleMatrixE5(&r, owner->items[i].scale);
+            func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &mp);
             func_0012F7A0(&p, mp);
-            r.m[12] = p.x;
-            r.m[13] = p.y;
-            r.m[14] = p.z;
-            func_001105E0(*(int *)(e->obj + 0x2c), &r, 0);
-            func_00110000(*(int *)(e->obj + 0x2c));
-            func_00110330(*(int *)(e->obj + 0x2c), 1);
-        case 2:
-            e->speed += D_001E461C * D_001D35FC;
-            e->scale += D_001E461C * D_001D29E0;
-            if (e->scale > D_001D29E0) e->scale = 0.1f;
-            func_00110060(*(int *)(e->obj + 0x2c), &s);
-            s.m[0] = e->scale;
-            s.m[1] = 0.0f;
-            s.m[2] = 0.0f;
-            s.m[4] = 0.0f;
-            s.m[5] = e->scale;
-            s.m[6] = 0.0f;
-            s.m[8] = 0.0f;
-            s.m[9] = 0.0f;
-            s.m[10] = e->scale;
-            func_00048430(e->arg, &e->f, &s.m[12], &u, e->speed, 3);
-            func_001100A0(*(int *)(*(int *)(obj + 0xba4) + 0x2c), &mp2);
+            copyVecE5(&r.m[12], &p);
+            func_001105E0(*(int *)(owner->items[i].obj + 0x2c), &r, 0);
+            func_00110000(*(int *)(owner->items[i].obj + 0x2c));
+            func_00110330(*(int *)(owner->items[i].obj + 0x2c), 1);
+        }
+        case 2: {
+            MtxE5 s;
+            Vec3E5 u;
+            int mp2;
+            owner->items[i].speed += D_001E461C * 200.0f;
+            owner->items[i].scale += D_001E461C * 0.1f;
+            if (owner->items[i].scale > 0.1f)
+                owner->items[i].scale = 0.1f;
+            func_00110060(*(int *)(owner->items[i].obj + 0x2c), &s);
+            scaleMatrixE5(&s, owner->items[i].scale);
+            func_00048430(owner->items[i].arg, &owner->items[i].f, &s.m[12], &u, owner->items[i].speed, 3);
+            func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &mp2);
             func_0012F7A0(&s.m[12], mp2);
-            vec3_rotate(&u, mp2);
-            func_001105E0(*(int *)(e->obj + 0x2c), &s, 0);
-            if (e->f > D_001D4D34) {
-                func_00048430(e->arg, &e->f, &s.m[12], &w, 0.0f, 3);
-                func_001100A0(*(int *)(*(int *)(obj + 0xba4) + 0x2c), &mp3);
+            func_0012F610(&u, mp2);
+            func_001105E0(*(int *)(owner->items[i].obj + 0x2c), &s, 0);
+            if (owner->items[i].f > 1.7f) {
+                Vec3E5 w;
+                int mp3;
+                func_00048430(owner->items[i].arg, &owner->items[i].f, &s.m[12], &w, 0.0f, 3);
+                func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &mp3);
                 func_0012F7A0(&s.m[12], mp3);
-                vec3_rotate(&w, mp3);
+                func_0012F610(&w, mp3);
                 w.y = 0.0f;
-                func_0012EB70(&e->v, &w);
-                e->state = 3;
-                e->speed += *(float *)(obj + 0xb80);
+                func_0012EB70(&owner->items[i].v, &w);
+                owner->items[i].state = 3;
+                owner->items[i].speed += owner->unkB80;
             }
-            e->timer -= D_001E461C;
-            if (e->timer < D_001D27B8) {
-                e->state = 0;
-                func_00110330(*(int *)(e->obj + 0x2c), 0);
+            owner->items[i].timer -= D_001E461C;
+            if (owner->items[i].timer < 0.0f) {
+                owner->items[i].state = 0;
+                func_00110330(*(int *)(owner->items[i].obj + 0x2c), 0);
             }
-            break;
-        case 3:
-            e->speed *= D_001D7B70;
-            e->timer -= D_001E461C;
-            if (e->timer < D_001D27B8) {
-                e->state = 0;
-                func_00110330(*(int *)(e->obj + 0x2c), 0);
-            }
-            func_00110060(*(int *)(e->obj + 0x2c), &m);
-            vec3_scale(&tmp, &e->v, D_001E461C * e->speed);
-            tmp.y += D_001DBF48;
-            vec3_add_to(&m.m[12], &tmp);
-            func_001105E0(*(int *)(e->obj + 0x2c), &m, 0);
             break;
         }
-        e++;
-    } while (--i);
+        case 3: {
+            MtxE5 m;
+            Vec3E5 tmp;
+            owner->items[i].speed *= 0.98f;
+            owner->items[i].timer -= D_001E461C;
+            if (owner->items[i].timer < 0.0f) {
+                owner->items[i].state = 0;
+                func_00110330(*(int *)(owner->items[i].obj + 0x2c), 0);
+            }
+            func_00110060(*(int *)(owner->items[i].obj + 0x2c), &m);
+            func_0012ED20(&tmp, &owner->items[i].v, D_001E461C * owner->items[i].speed);
+            tmp.y += 0.25f;
+            func_0012E590(&m.m[12], &tmp);
+            func_001105E0(*(int *)(owner->items[i].obj + 0x2c), &m, 0);
+            break;
+        }
+        }
+    }
 }
 
 #pragma optimize("", off)
