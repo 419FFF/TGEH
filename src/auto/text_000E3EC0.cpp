@@ -1,6 +1,7 @@
 /* 4 functions from 0x000E3EC0 to 0x000E45BC, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <xmmintrin.h>
 
 struct Mat16 { float m[16]; };
 
