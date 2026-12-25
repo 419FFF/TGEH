@@ -287,10 +287,12 @@ created:
 #else
       if (obj == (char*)D_00308158 && *C.str != 0 && (t = func_000F91D0(C.str)) != 0)
 #endif
-        parent = *(int*)(t + 0xe0);
-      else
-        parent = *(int*)(obj + 0x2c);
-      char ty = sub[0x13];
+                  parent = *(int*)(t + 0xe0);
+#if !(V & 262144)
+        else
+          parent = *(int*)(obj + 0x2c);
+#endif
+        char ty = sub[0x13];
       if (ty != 8 && ty != 4 && ty != 0x34) func_00110550(parent, *(int*)(sub + 0x2c), 8);
       if (*(unsigned char*)(*(int*)(sub + 0x2c) + 0x22) == D_00328200) func_0010FB70(parent, *(int*)(sub + 0x2c), 3);
       func_00088520(sub);
