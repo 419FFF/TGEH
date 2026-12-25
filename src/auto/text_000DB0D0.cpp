@@ -1,6 +1,8 @@
 /* 2 functions from 0x000DB0D0 to 0x000DBDFB, found by Ghidra. */
 #include "common.h"
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern int D_0031E514, D_0031E518, D_0031E51C, D_0031E520;
 struct V3 {
   float x, y, z;
@@ -45,7 +47,7 @@ void sound_play(int, int);
 #pragma optimize("y", on)
 void func_000DB0D0(Obj_DB0D0 *s)
 {
-#define V 2
+#define V 15
 #include "wdb0d0_body.h"
 }
 
