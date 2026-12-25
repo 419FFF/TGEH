@@ -224,7 +224,7 @@ bool func_0006AC50(Motion6AC50 *p)
                         dir[1] = center[2] - position[2];
                         float dy = center[1] - position[1];
                         float vertical = func_00131210(center[1] - position[1]);
-                        float square = p->extent[0] * p->extent[0] + p->extent[2] * p->extent[2];
+                        square = p->extent[0] * p->extent[0] + p->extent[2] * p->extent[2];
                         float radius = func_00131220(square);
                         float other = *(float *)(p->list->entries[i].item + 0xf4);
                         float horizontal = func_0012E910(dir) - radius - other;
