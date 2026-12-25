@@ -37,6 +37,8 @@ struct Track {
     void *transIdx;
 };
 #define ALIGN32(x) (((x) + 0x1f) & ~0x1f)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #pragma optimize("y", on)
 Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
 {
@@ -57,7 +59,7 @@ Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
     unsigned int total, extra;
 
     func_00117100();
-    size2 = n + n;
+    size2 = n * 2;
     work.rotIdx = func_00116A90(size2, 1, 1);
     work.scaleIdx = func_00116A90(size2, 1, 1);
     work.transIdx = func_00116A90(size2, 1, 1);
@@ -68,23 +70,26 @@ Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
         work.rot = func_00116A90(n * 6, 1, 1);
         work.flags = 0;
     }
-    memset(mx, 0, sizeof(mx));
-    memset(tmax, 0, sizeof(tmax));
-    memset(smax, 0, sizeof(smax));
-    for (i = 0; i < n; i++) {
+    for (r = 0; r < 3; r++) {
+        for (c = 0; c < 3; c++)
+            mx[r][c] = 0.0f;
+        tmax[r] = 0.0f;
+        smax[r] = 0.0f;
+    }
+    for (unsigned int i = 0; i < n; i++) {
         if (!noScale) {
-            for (r = 0; r < 3; r++)
-                for (c = 0; c < 3; c++)
+            for (unsigned int r = 0; r < 3; r++)
+                for (unsigned int c = 0; c < 3; c++)
                     if (func_00131210(mats[i][r][c]) > mx[r][c])
                         mx[r][c] = func_00131210(mats[i][r][c]);
         } else {
-            for (r = 0; r < 3; r++)
+            for (unsigned int r = 0; r < 3; r++)
                 if (vec3_length(mats[i][r]) > smax[r])
                     smax[r] = vec3_length(mats[i][r]);
             if (smax[0] > 32767.0f || smax[1] > 32767.0f || smax[2] > 32767.0f)
                 work.flags |= 2;
         }
-        for (r = 0; r < 3; r++)
+        for (unsigned int r = 0; r < 3; r++)
             if (func_00131210(mats[i][3][r]) > tmax[r])
                 tmax[r] = func_00131210(mats[i][3][r]);
         if (tmax[0] > 3200.0f || tmax[1] > 3200.0f || tmax[2] > 3200.0f)
