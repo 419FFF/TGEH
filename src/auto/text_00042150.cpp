@@ -187,140 +187,126 @@ static __declspec(noinline) bool func_00040150(int gait, SlideState *self, char 
 }
 
 #pragma optimize("y", on)
-void func_00042150(int param_1, int *param_2)
+void _func_00042150(SlideObject *object, SlideState *self)
 {
-  extern char D_0000FFFF;
-  extern int *D_00307D08;
-  extern int D_00313AF8, D_00313A88, D_00313A68, D_00313B54, D_003080FC;
-  extern unsigned int D_001E4618;
-  extern float D_001D27B8, D_001E461C, D_001D39B4, D_001D3B18, D_002EE848, D_002EE850;
-  extern float D_001D3E00, D_001D2B64, D_001D3F90, D_001D290C;
-  extern char D_001D2968, D_002EDDE8;
-  char func_000A21A0(int);
-  float func_000A2310(int);
-  void func_000A22B0(int, int, int, int, int, int);
-  void func_000A2350(int, float);
-  int func_000A2370(int);
-  void func_000A1D10(int, int, int, void *, float, int);
-  int func_000A1F50(int);
-  void func_00036970(int, int *);
-  char func_00040150(int);
-  char func_0002D4F0(void);
-  void func_000A1C00(int);
-  int *func_0009C7A0(int, void *, int);
-  void func_0002D670(int);
-  void func_0002E300(void);
-  void func_0006D7A0(int, int *, int *);
-  char func_00011D20(int);
-  void func_00110330(int, int);
-  __m128 dummy = _mm_setzero_ps();
-  float old;
-  float f;
-  int local[0x58];
-  char flag;
-  int *q;
-  int r;
-  unsigned int i;
-  double u;
+    extern int D_00313AF8, D_00313A88, D_00313A68, D_00313B54, D_003080FC;
+    extern unsigned int D_001E4618;
+    extern float D_001E461C, D_002EE848, D_002EE850;
+    extern char D_001D2968, D_002EDDE8;
+    bool func_000A21A0(int);
+    float func_000A2310(char *);
+    void func_000A22B0(char *, int, int, int, float, float);
+    void func_000A2350(char *, float);
+    int func_000A2370(char *);
+    void func_000A1D10(int, int, int, int, float, float);
+    int func_000A1F50(int);
+    void func_00036970(SlideObject *, SlideState *);
+    void func_000A1C00(int);
+    SlideClip *func_0009C7A0(SlideObject *, char *, int);
+    void func_0002D670(SlideObject *);
+    void func_0002E300(void);
+    void func_0006D7A0(SlideObject *, SlideMatrix *, SlideQuery *);
+    bool func_00011D20(SlideObject *);
+    void func_00110330(int, int);
 
-  switch (param_2[0xc5]) {
-  case 0:
-    if (func_000A21A0(param_2[0xc4])) {
-      f = func_000A2310(param_1 + 0x64);
-      r = **(int **)(*(int *)(param_1 + 0x84) + 0x10);
-      func_000A22B0(param_1 + 0x64, 1, *(unsigned short *)(r + 0x18), *(unsigned short *)(r + 0x1a), *(int *)(r + 0x1c), 0);
-      func_000A2350(param_1 + 0x64, f);
-      param_2[0xc5] = 1;
+    switch (self->step) {
+    case 0:
+        if (func_000A21A0(self->sound)) {
+            float frame = func_000A2310(object->anim);
+            SlideAnim *anim = object->model->anims[0];
+            func_000A22B0(object->anim, 1, anim->start, anim->end, anim->speed, 0);
+            func_000A2350(object->anim, frame);
+            self->step = 1;
+        }
+        break;
+    case 1:
+        if (!func_000A2370(object->anim)) {
+            SlideClip *clip = self->clip;
+            if (clip)
+                func_000A1D10(self->sound, 1, clip->start, clip->end, clip->speed, 0);
+            else
+                func_000A1D10(self->sound, 1, 0, 0xffff, 24.0f, 0);
+            self->step = 2;
+        }
+        break;
+    case 2:
+        if (!func_000A1F50(self->sound)) {
+            func_00036970(object, self);
+            self->state = 2;
+            self->vel.y = 0;
+            return;
+        }
+        break;
     }
-    break;
-  case 1:
-    if (func_000A2370(param_1 + 0x64) == 0) {
-      q = (int *)param_2[0xc6];
-      if (q != 0)
-        func_000A1D10(param_2[0xc4], 1, q[0], (void *)q[1], *(float *)&q[2], 0);
-      else
-        func_000A1D10(param_2[0xc4], 1, 0, &D_0000FFFF, 24.0f, 0);
-      param_2[0xc5] = 2;
+
+    bool changed = false;
+    if (SLIDE_INPUT(D_00313AF8).pressed) {
+        self->state = 4;
+        self->arg.f = 1.0f;
+        self->unk347 = 0;
+        self->unk346 = 0;
+        changed = true;
     }
-    break;
-  case 2:
-    if (func_000A1F50(param_2[0xc4]) == 0) {
-      func_00036970(param_1, param_2);
-      param_2[0] = 2;
-      param_2[0x27] = 0;
-      return;
+    if (SLIDE_INPUT(D_00313A88).pressed && self->state != 0x1b && self->timer == 0.0f) {
+        self->state = 0x1a;
+        self->arg.i = 1;
+        changed = true;
     }
-    break;
-  }
-  flag = 0;
-  if (*(short *)(D_00307D08[4] + D_00313AF8 * 0x18 + 0x10) != 0) {
-    param_2[0] = 4;
-    param_2[0x104] = 0x3f800000;
-    *((char *)param_2 + 0x347) = 0;
-    *((char *)param_2 + 0x346) = 0;
-    flag = 1;
-  }
-  if (*(short *)(D_00307D08[4] + D_00313A88 * 0x18 + 0x10) != 0 && param_2[0] != 0x1b &&
-      (double)D_001D27B8 == (double)*(float *)&param_2[0x7d]) {
-    param_2[0] = 0x1a;
-    param_2[0x104] = 1;
-    flag = 1;
-  }
-  if (*(short *)(D_00307D08[4] + D_00313A68 * 0x18 + 0x10) != 0) {
-    param_2[0] = 0x18;
-    flag = 1;
-  }
-  if (func_00040150(param_1))
-    flag = 1;
-  if (func_0002D4F0() || flag) {
-    func_000A1C00(param_2[0xc4]);
-    q = func_0009C7A0(param_1, &D_001D2968, 0);
-    func_000A22B0(param_1 + 0x64, 1, q[0], q[1], q[2], 0);
-    return;
-  }
-  func_0002D670(param_1);
-  for (i = 0; i < (unsigned int)D_00307D08[3]; i++) {
-    if ((double)D_001D27B8 != (double)*(float *)(D_00307D08[4] + i * 0x18)) {
-      func_0009C7A0(param_1, &D_001D2968, 0);
-      func_000A1C00(param_2[0xc4]);
-      q = func_0009C7A0(param_1, &D_001D2968, 0);
-      func_000A22B0(param_1 + 0x64, 1, q[0], q[1], q[2], 0);
-      param_2[0] = 2;
-      param_2[0x27] = 0;
-      return;
+    if (SLIDE_INPUT(D_00313A68).pressed) {
+        self->state = 0x18;
+        changed = true;
     }
-  }
-  *(float *)&param_2[0x27] = (float)((double)*(float *)&param_2[0x27] - (double)D_001E461C * (double)D_001D39B4);
-  if ((double)*(float *)&param_2[0x27] < (double)D_001D3B18)
-    param_2[0x27] = 0xc53b8000;
-  *(int *)&old = param_2[0x11];
-  memset(local, 0, sizeof(local));
-  *(float *)&local[2] = (float)((double)D_001E461C * (double)*(float *)&param_2[0x27]);
-  *(float *)&local[5] = (float)((double)D_002EE848 * (double)D_001D3E00 + (double)D_001D2B64);
-  local[0] = 0x59;
-  local[0x52] = (int)func_0002E300;
-  local[0x53] = (int)&D_002EDDE8;
-  local[4] = 0x41f00000;
-  *(float *)&local[6] = (float)((double)D_002EE850 * (double)D_001D3E00 + (double)D_001D2B64);
-  func_0006D7A0(param_1, param_2 + 4, local);
-  if (local[0x3b] != 0)
-    D_003080FC = local[0x3b];
-  if (local[0x10] & 2)
-    param_2[0x27] = 0;
-  if ((local[0x10] & 0x480) && (D_00313B54 != 5 || !func_00011D20(param_1))) {
-    *(char *)&param_2[0x104] = (local[0x10] >> 10) & 1;
-    param_2[0x105] = local[0x25];
-    param_2[0] = 0x4c;
-    func_00110330(param_2[0x84], 0);
-    *(char *)&param_2[0x6b] = 0;
-  }
-  old = (float)((double)*(float *)&param_2[0x11] - (double)old);
-  if ((double)*(float *)&param_2[0x27] < (double)D_001E461C * (double)D_001D3F90 &&
-      (double)D_001E461C * (double)*(float *)&param_2[0x27] < (double)old) {
-    u = (double)(int)D_001E4618;
-    if ((int)D_001E4618 < 0)
-      u = u + (double)D_001D290C;
-    *(float *)&param_2[0x27] = (float)(u * (double)old);
-  }
+    if (func_00040150(0, self, (char *)object))
+        changed = true;
+    if (func_0002D4F0(self))
+        changed = true;
+    if (changed) {
+        func_000A1C00(self->sound);
+        SlideClip *clip = func_0009C7A0(object, &D_001D2968, 0);
+        func_000A22B0(object->anim, 1, clip->start, clip->end, clip->speed, 0);
+        return;
+    }
+
+    func_0002D670(object);
+    for (unsigned int i = 0; i < ((SlidePad *)D_00307D08)->count; i++) {
+        if (SLIDE_INPUT(i).value != 0.0f) {
+            func_0009C7A0(object, &D_001D2968, 0);
+            func_000A1C00(self->sound);
+            SlideClip *clip = func_0009C7A0(object, &D_001D2968, 0);
+            func_000A22B0(object->anim, 1, clip->start, clip->end, clip->speed, 0);
+            self->state = 2;
+            self->vel.y = 0;
+            return;
+        }
+    }
+
+    self->vel.y -= D_001E461C * 4000.0f;
+    if (self->vel.y < -3000.0f)
+        self->vel.y = -3000.0f;
+    float moved = self->mtx.m[13];
+    SlideQuery query;
+    memset(&query, 0, sizeof(query));
+    query.type = 0x59;
+    query.move.y = D_001E461C * self->vel.y;
+    query.callback = func_0002E300;
+    query.context = &D_002EDDE8;
+    query.radius = 30.0f;
+    query.minX = D_002EE848 * 0.4f + 5.0f;
+    query.minZ = D_002EE850 * 0.4f + 5.0f;
+    func_0006D7A0(object, &self->mtx, &query);
+    if (query.hit)
+        D_003080FC = query.hit;
+    if (query.flags & 2)
+        self->vel.y = 0;
+    if ((query.flags & 0x480) && (D_00313B54 != 5 || !func_00011D20(object))) {
+        self->arg.c = (query.flags >> 10) & 1;
+        self->arg2 = query.water;
+        self->state = 0x4c;
+        func_00110330(self->shadow, 0);
+        self->carrying = 0;
+    }
+    moved = self->mtx.m[13] - moved;
+    if (D_001E461C * -40000.0f > self->vel.y && D_001E461C * self->vel.y < moved)
+        self->vel.y = D_001E4618 * moved;
 }
 #pragma optimize("", on)
