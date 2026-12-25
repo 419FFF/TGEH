@@ -88,7 +88,7 @@
             s->vel[2] = 0.0f;
             s->state = 5;
             s->bc = 3;
-        } else if (pos[0] > *(float *)(g + 0x170)) {
+        } else if (s->pos[0] > *(float *)(g + 0x170)) {
             s->vel[0] = 10.0f;
             s->vel[1] = 10.0f;
             s->vel[2] = 0.0f;
