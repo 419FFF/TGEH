@@ -369,7 +369,7 @@ void func_0006F410(void)
   }
   else
   {
-    float f = (D_0032923C - D_002FA048) * 30.0f;
+    float f = (D_0032923C - D_002FA048) * 10.0f;
     if (f > 1.0f)
     {
       f = 1.0f;
