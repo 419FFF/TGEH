@@ -470,9 +470,6 @@
     "/Oy-",
     "-/arch:SSE"
   ],
-  "src/auto/text_0008E780.cpp": [
-    "-/arch:SSE"
-  ],
   "src/auto/text_000905C0.cpp": [
     "-/arch:SSE"
   ],
