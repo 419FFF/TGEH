@@ -247,44 +247,30 @@ void func_0002C170(int object)
 #pragma optimize("y", on)
 void func_0002C640(int param_1)
 {
-  int func_00116A90(...);
-  int object_get_property(...);
+  int func_00116A90(int, int, int);
+  int *object_get_property(int, void *, int);
+  void func_00110060(int, int);
   extern char D_001D3AD4, D_001D3ACC, D_001D3A70, D_001D3A68, D_001D3AC4, D_001D3A60, D_001D3A58, D_001D3ABC, D_001D3AB4, D_001D3A40;
-  int func_00110060(...);
-  int iVar2;
-  int *puVar3;
-  float *pfVar4;
-  int flag;
-
-  iVar2 = func_00116A90(0x80, 1, 1);
-  *(int *)(param_1 + 0x110) = iVar2;
-  puVar3 = (int *)object_get_property(param_1, &D_001D3AD4, 1);
-  *(int *)(iVar2 + 0x68) = *puVar3;
-  puVar3 = (int *)object_get_property(param_1, &D_001D3ACC, 1);
-  *(int *)(iVar2 + 0x6c) = *puVar3;
-  puVar3 = (int *)object_get_property(param_1, &D_001D3A70, 1);
-  *(int *)(iVar2 + 0x50) = *puVar3;
-  puVar3 = (int *)object_get_property(param_1, &D_001D3A68, 1);
-  *(int *)(iVar2 + 0x58) = *puVar3;
-  puVar3 = (int *)object_get_property(param_1, &D_001D3AC4, 1);
-  *(int *)(iVar2 + 0x60) = *puVar3;
-  puVar3 = (int *)object_get_property(param_1, &D_001D3A60, 1);
-  *(int *)(iVar2 + 0x54) = *puVar3;
-  puVar3 = (int *)object_get_property(param_1, &D_001D3A58, 1);
-  *(int *)(iVar2 + 0x5c) = *puVar3;
-  puVar3 = (int *)object_get_property(param_1, &D_001D3ABC, 1);
-  *(int *)(iVar2 + 100) = *puVar3;
-  pfVar4 = (float *)object_get_property(param_1, &D_001D3AB4, 0);
-  flag = (pfVar4 != 0 && (double)*pfVar4 != 0.0);
-  *(char *)(iVar2 + 0x78) = flag;
-  puVar3 = (int *)object_get_property(param_1, &D_001D3A40, 0);
-  if (puVar3 != 0) {
-    *(int *)(iVar2 + 0x74) = *puVar3;
-    func_00110060(*(int *)(param_1 + 0x2c), iVar2 + 0x10);
-    return;
+  extern float D_001D27B8;
+  int *slot = (int *)param_1 + 0x44;
+  int state = *slot = func_00116A90(0x80, 1, 1);
+  *(int *)(state + 0x68) = *object_get_property(param_1, &D_001D3AD4, 1);
+  *(int *)(state + 0x6c) = *object_get_property(param_1, &D_001D3ACC, 1);
+  *(int *)(state + 0x50) = *object_get_property(param_1, &D_001D3A70, 1);
+  *(int *)(state + 0x58) = *object_get_property(param_1, &D_001D3A68, 1);
+  *(int *)(state + 0x60) = *object_get_property(param_1, &D_001D3AC4, 1);
+  *(int *)(state + 0x54) = *object_get_property(param_1, &D_001D3A60, 1);
+  *(int *)(state + 0x5c) = *object_get_property(param_1, &D_001D3A58, 1);
+  *(int *)(state + 0x64) = *object_get_property(param_1, &D_001D3ABC, 1);
+  float *flip = (float *)object_get_property(param_1, &D_001D3AB4, 0);
+  *(char *)(state + 0x78) = (flip != 0 && *flip != D_001D27B8) ? 1 : 0;
+  int *delay = object_get_property(param_1, &D_001D3A40, 0);
+  if (delay != 0) {
+    *(int *)(state + 0x74) = *delay;
+  } else {
+    *(int *)(state + 0x74) = 0;
   }
-  *(int *)(iVar2 + 0x74) = 0;
-  func_00110060(*(int *)(param_1 + 0x2c), iVar2 + 0x10);
+  func_00110060(*(int *)(param_1 + 0x2c), state + 0x10);
 }
 #pragma optimize("", on)
 void func_0002C770(int object)
@@ -432,11 +418,11 @@ void func_0002C770(int object)
           if (distance <= D_001D27F8)
           {
             D_00307DF4 = 0.01f;
-            D_00307DB0 = D_00307DB4 + D_001D28C0;
+            D_00307DB0 = D_001D28C0 + D_00307DB4;
           }
           else if (distance < D_001D3AE4)
           {
-            D_00307DB0 = D_001D28C0 + D_00307DB4;
+            D_00307DB0 = D_00307DB4 + D_001D28C0;
             D_00307DF4 = (D_001D27B0 - (distance - D_001D27F8) * D_001D3AE0) * D_001D314C;
           }
         }
