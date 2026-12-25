@@ -10,8 +10,8 @@ extern int D_002FA574;
 
 static __forceinline void MenuSelectEnd(MenuItem *menu)
 {
-  int i = 0;
-  D_002FA574 = 0;
+  int i;
+  D_002FA574 = i = 0;
   while (!(menu[i].text && menu[i].text[0] == '-'))
     i++;
   D_002FA574 = i;
