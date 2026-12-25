@@ -517,6 +517,7 @@ __declspec(noreturn) void func_00142A90(void);
 #pragma optimize("s", on)
 void __stdcall func_0013FE5B(void *ptr, unsigned size, int count, void (__fastcall *dtor)(void *))
 {
+    typedef __declspec(noreturn) void (*NoReturnFn)(void);
     extern void func_00142A90(void);
     unsigned long **ep;
     unsigned long *rec;
@@ -526,7 +527,7 @@ void __stdcall func_0013FE5B(void *ptr, unsigned size, int count, void (__fastca
             ptr = (char *)ptr - size;
             dtor(ptr);
         }
-    } __except (ep = (unsigned long **)_exception_info(), rec = *ep, (*rec != 0xe06d7363 ? 0 : (func_00142A90(), 0)), r = 0, r) {
+    } __except (ep = (unsigned long **)_exception_info(), rec = *ep, (*rec != 0xe06d7363 ? 0 : (((NoReturnFn)func_00142A90)(), 0)), r = 0, r) {
     }
 }
 #pragma optimize("", on)
@@ -580,10 +581,6 @@ void __fastcall func_0013FB1C(int *a, int b)
     }
 }
 #pragma optimize("", on)
-void func_0013FB59(void) {
-    int func_001435DF(...);
-    func_001435DF(14);
-}
 
 void* __fastcall func_0013FB62(void* self,int edx,int flags) { extern void __fastcall func_0013FB1C(void*,int); extern void func_00143717(void*); func_0013FB1C(self,edx); if(flags&1) { func_00143717(self); } return self; }
 
