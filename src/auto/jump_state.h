@@ -448,13 +448,10 @@
     if (self->rope) {
         if (self->jump.state != 8) {
             query.grab = self->rope;
-            *(volatile unsigned int *)&query.flags |= 1;
-            grab = query.grab;
-            *(volatile float *)&self->rope = 0.0f;
-        } else {
-            grab = *(volatile int *)&query.grab;
-            *(volatile float *)&self->rope = 0.0f;
+            query.flags |= 1;
         }
+        self->rope = 0;
+        grab = query.grab;
     } else {
         grab = *(volatile int *)&query.grab;
     }
