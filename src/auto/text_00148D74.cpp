@@ -92,14 +92,28 @@ int __fastcall func_00148DF0(unsigned short a)
 extern "C" unsigned long __cdecl _exception_code(void);
 extern "C" int __stdcall func_00148DFA(int *p)
 {
-    int result;
+    s32 result;
     __try {
         int v = *(volatile int *)p;
         result = 1;
     }
-    __except (_exception_code() == 0xc0000005) {
-        result = 0;
+    __except (_exception_code() == (s32)0xc0000005) {
+        register result = 0;
     }
     return result;
 }
 
+extern "C" void * __cdecl _exception_info(void);
+#pragma optimize("s", on)
+int __stdcall _func_00148E20(int *p)
+{
+  int r;
+  __try {
+    *(volatile int *)p;
+    r = 1;
+  } __except (_exception_code() == 0xc0000005) {
+    r = 0;
+  }
+  return r;
+}
+#pragma optimize("", on)
