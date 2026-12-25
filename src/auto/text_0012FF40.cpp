@@ -4,6 +4,12 @@
 #include <xmmintrin.h>
 struct Row4 { float v[4]; };
 struct Row3 { float x, y, z; };
+static __forceinline void CrossRow(Row3 *out, const Row3 *a, const Row3 *b)
+{
+  out->x = a->y * b->z - a->z * b->y;
+  out->y = a->z * b->x - a->x * b->z;
+  out->z = a->x * b->y - a->y * b->x;
+}
 struct Axis
 {
   float v[3];
