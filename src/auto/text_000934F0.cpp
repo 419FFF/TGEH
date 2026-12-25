@@ -164,7 +164,7 @@ void func_00093C50(undefined4 param_1, int param_2)
 
 void func_00093CA0(int p)
 {
-    extern S_00306E68 *D_00306E68;
+    static S_00306E68 *D_00306E68;
     extern float D_001D27B0;
     extern char D_001D6BFC[];
     extern char D_001D29C7[];
@@ -183,13 +183,9 @@ void func_00093CA0(int p)
     int r;
     D_00306E68 = *(S_00306E68 **)(p + 0x2c);
     in = func_00096230(D_00306E68);
-    g = D_00306E68;
-    g->in = in;
-    for (i = 0; i < in->count; ) {
-        float *f = (float *)&g->in->rows[i].b;
-        *f = (float)(*f - (double)D_001D27B0);
-        i++;
-        in = g->in;
+    D_00306E68->in = in;
+    for (i = 0; i < D_00306E68->in->count; i++) {
+        *(float *)&D_00306E68->in->rows[i].b -= (double)D_001D27B0;
     }
     func_00096E40(p);
     func_00093BC0();
