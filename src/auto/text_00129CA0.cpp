@@ -96,16 +96,18 @@ Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
     work.transIdx = func_00116A90(size2, 1, 1);
     if (!noScale) {
         work.rot = func_00116A90(n * 18, 1, 1);
-        work.flags = 1;
     } else {
         work.rot = func_00116A90(n * 6, 1, 1);
-        work.flags = 0;
     }
+    if (noScale)
+        work.flags = 0;
+    else
+        work.flags = 1;
     for (r = 0; r < 3; r++) {
         for (c = 0; c < 3; c++)
             mx[r][c] = 0.0f;
-        tmax[r] = 0.0f;
         smax[r] = 0.0f;
+        tmax[r] = 0.0f;
     }
     for (unsigned int i = 0; i < n; i++) {
         if (!noScale) {
@@ -147,22 +149,24 @@ Track *_func_00129CA0(unsigned int n, float (*mats)[4][4], bool noScale)
     work.numScale = 0;
     work.numTrans = 0;
     for (i = 0; i < n; i++) {
-        m[0][0] = mats[i][0][0];
-        m[0][1] = mats[i][0][1];
-        m[0][2] = mats[i][0][2];
-        m[0][3] = mats[i][0][3];
-        m[1][0] = mats[i][1][0];
-        m[1][1] = mats[i][1][1];
-        m[1][2] = mats[i][1][2];
-        m[1][3] = mats[i][1][3];
-        m[2][0] = mats[i][2][0];
-        m[2][1] = mats[i][2][1];
-        m[2][2] = mats[i][2][2];
-        m[2][3] = mats[i][2][3];
-        m[3][0] = mats[i][3][0];
-        m[3][1] = mats[i][3][1];
-        m[3][2] = mats[i][3][2];
-        m[3][3] = mats[i][3][3];
+        float *dst = m[0];
+        float *src = mats[i][0];
+        dst[0] = src[0];
+        dst[1] = src[1];
+        dst[2] = src[2];
+        dst[3] = src[3];
+        dst[4] = src[4];
+        dst[5] = src[5];
+        dst[6] = src[6];
+        dst[7] = src[7];
+        dst[8] = src[8];
+        dst[9] = src[9];
+        dst[10] = src[10];
+        dst[11] = src[11];
+        dst[12] = src[12];
+        dst[13] = src[13];
+        dst[14] = src[14];
+        dst[15] = src[15];
         tk.v[0] = func_00131460(m[3][0] * (1.0f / tmax[0]));
         tk.v[1] = func_00131460(m[3][1] * (1.0f / tmax[1]));
         tk.v[2] = func_00131460(m[3][2] * (1.0f / tmax[2]));
