@@ -558,6 +558,12 @@ int __stdcall func_00147D84(const char *name)
 }
 
 #pragma optimize("s", on)
+static __forceinline void GetFormatKind_147E12(const unsigned int *format, unsigned int *dimension, unsigned char *cube)
+{
+  *dimension = (*format >> 4) & 0xf;
+  *cube = (unsigned char)(*format >> 2) & 1;
+}
+
 int __stdcall func_00147E12(unsigned int *param_1, char *param_2, int param_3)
 {
   unsigned int *new_var2;
