@@ -514,7 +514,7 @@
         }
         if (self->idleTime + 5.0f < D_00307DB4 && (query.flags & 2) && !self->carrying)
             self->state = 0x14;
-        VEC(input)
+        Input input;
         if (PRESSED(D_00313A68) && (query.flags & 0x102) && !(query.flags & 0x10) && !(query.flags & 0x200)) {
 #if !(K & 4)
             input.x = VALUE(D_00313B34);
