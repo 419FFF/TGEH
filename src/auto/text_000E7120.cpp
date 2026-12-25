@@ -128,6 +128,8 @@ void func_000E7300(void)
   D_00323E41 = 0;
   D_00323E48 = 0;
 }
+static __forceinline bool floatDiffers(float a, float b) { return a != b; }
+static __forceinline bool floatSame(float a, float b) { return a == b; }
 void func_000E7460(char* actor, char track)
 {
     extern char D_00323E40, D_001DC4A8;
@@ -173,31 +175,27 @@ void func_000E7460(char* actor, char track)
     vec3_sub(frame.direction, frame.playerPos, frame.jointPos);
     func_0012EA60(frame.direction);
     func_0012F6D0(frame.direction, frame.actorMatrix);
-    ((int*)frame.direction)[1] = 0;
+    frame.direction[1] = 0.0f;
     func_0012EA60(frame.direction);
     {
-    double desired = func_00131550((float)(-((double)frame.direction[0] / frame.direction[2])));
-    desired = track ? desired : D_001D27B8;
+    float desired = func_00131550(-(frame.direction[0] / frame.direction[2]));
+    if (!track) desired = D_001D27B8;
     if (D_00323E38 < desired) {
-        double next = (double)D_001E461C * D_001D27EC + D_00323E38;
-        D_00323E38 = (float)next;
-        if (next > desired) D_00323E38 = (float)desired;
-        else goto check38;
+        D_00323E38 += D_001E461C * D_001D27EC;
+        if (D_00323E38 > desired) D_00323E38 = desired;
     }
     if (D_00323E38 > desired) {
-        double next = D_00323E38 - (double)D_001E461C * D_001D27EC;
-        D_00323E38 = (float)next;
-        if (next < desired) D_00323E38 = (float)desired;
+        D_00323E38 -= D_001E461C * D_001D27EC;
+        if (D_00323E38 < desired) D_00323E38 = desired;
     }
-check38:
-    if (D_00323E38 != desired) D_00323E40 = 0;
-    if ((double)D_00323E38 > D_001DC4A4) *(unsigned*)&D_00323E38 = 0x3f9c61ab;
-    else if ((double)D_00323E38 < D_001DC4A0) *(unsigned*)&D_00323E38 = 0xbf9c61ab;
+    if (desired != D_00323E38) D_00323E40 = 0;
+    if (D_00323E38 > D_001DC4A4) D_00323E38 = 1.22173059f;
+    else if (D_00323E38 < D_001DC4A0) D_00323E38 = -1.22173059f;
     }
-    ((int*)frame.axis)[0] = 0;
-    ((int*)frame.axis)[1] = 0x3f800000;
-    ((int*)frame.axis)[2] = 0;
-    ((int*)frame.axis)[3] = *(int*)&D_00323E38;
+    frame.axis[0] = 0.0f;
+    frame.axis[1] = 1.0f;
+    frame.axis[2] = 0.0f;
+    frame.axis[3] = D_00323E38;
     func_00068DA0(frame.rotation, frame.axis, 0);
     func_00116800(D_00307D04);
     func_001155F0(*(int*)(actor + 0x98), joint, frame.rotation);
@@ -205,31 +203,27 @@ check38:
     vec3_sub(frame.direction, frame.playerPos, frame.jointPos);
     func_0012EA60(frame.direction);
     func_0012F6D0(frame.direction, frame.actorMatrix);
-    ((int*)frame.direction)[0] = 0;
+    frame.direction[0] = 0.0f;
     func_0012EA60(frame.direction);
     {
-    double desired = func_00131550((float)((double)frame.direction[1] / frame.direction[2]));
-    desired = track ? desired : D_001D27B8;
+    float desired = func_00131550(frame.direction[1] / frame.direction[2]);
+    if (!track) desired = D_001D27B8;
     if (D_00323E3C < desired) {
-        double next = (double)D_001E461C * D_001D27EC + D_00323E3C;
-        D_00323E3C = (float)next;
-        if (next > desired) D_00323E3C = (float)desired;
-        else goto check3C;
+        D_00323E3C += D_001E461C * D_001D27EC;
+        if (D_00323E3C > desired) D_00323E3C = desired;
     }
     if (D_00323E3C > desired) {
-        double next = D_00323E3C - (double)D_001E461C * D_001D27EC;
-        D_00323E3C = (float)next;
-        if (next < desired) D_00323E3C = (float)desired;
+        D_00323E3C -= D_001E461C * D_001D27EC;
+        if (D_00323E3C < desired) D_00323E3C = desired;
     }
-check3C:
-    if (D_00323E3C != desired) D_00323E40 = 0;
-    if ((double)D_00323E3C > D_001DC4A4) *(unsigned*)&D_00323E3C = 0x3f9c61ab;
-    else if ((double)D_00323E3C < D_001DC4A0) *(unsigned*)&D_00323E3C = 0xbf9c61ab;
+    if (desired != D_00323E3C) D_00323E40 = 0;
+    if (D_00323E3C > D_001DC4A4) D_00323E3C = 1.22173059f;
+    else if (D_00323E3C < D_001DC4A0) D_00323E3C = -1.22173059f;
     }
-    ((int*)frame.axis)[0] = 0x3f800000;
-    ((int*)frame.axis)[1] = 0;
-    ((int*)frame.axis)[2] = 0;
-    ((int*)frame.axis)[3] = *(int*)&D_00323E3C;
+    frame.axis[0] = 1.0f;
+    frame.axis[1] = 0.0f;
+    frame.axis[2] = 0.0f;
+    frame.axis[3] = D_00323E3C;
     vec3_rotate(frame.axis, frame.rotation);
     func_00068DA0(frame.rotation, frame.axis, 0);
     func_00116800(D_00307D04);
