@@ -4,6 +4,8 @@
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 struct S80570 { char pad[0xe0]; float e0, e4, e8, ec, f0, f4; unsigned int count; float *items; int *obj; };
+struct Vec80570 { float x, y, z; };
+struct Particle80570 { float pos[3]; float vel[3]; float prev[3]; float t; };
 struct V3_80570 { float x, y, z; };
 struct C80A70 { float x, y, z, w; };
 struct S80A70 { int p[3]; char r, g, b, a; int u[2]; int v[2]; int t[2]; int pad[2]; };
