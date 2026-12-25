@@ -150,6 +150,7 @@ unsigned char func_000A6910(void)
   return result;
 }
 
+#define PAD_PROTOS char __fastcall func_000A6970(int); char func_000A6990(int), func_000A69C0(void);
 unsigned char __fastcall func_000A6970(int index, int unused)
 {
   extern void *_D_00312D78;
