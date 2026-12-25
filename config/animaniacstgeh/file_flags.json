@@ -305,6 +305,9 @@
   "src/auto/text_0005EB20.cpp": [
     "/Oy-"
   ],
+  "src/auto/text_0005F8E0.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_0005FAD0.cpp": [
     "-/arch:SSE"
   ],
