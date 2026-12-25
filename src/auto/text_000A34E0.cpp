@@ -1,6 +1,8 @@
 /* 9 functions from 0x000A34E0 to 0x000A42D3, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 /* One 3D icon of the HUD: its place on the screen, model number, matrix and angle. */
 struct HudIcon {
