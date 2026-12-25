@@ -177,20 +177,6 @@ int sound_find(S_000F4C90_Obj *, char *);
 void sound_play(int, int);
 /* Looks the sound up before pushing the arguments of the call that plays it. */
 #define PLAY_SOUND(name) { int sound = sound_find(_D_00324840, name); sound_play(sound, 0); }
-static __forceinline void play_menu_sound(char *name)
-{
-    sound_play(sound_find(_D_00324840, name), 0);
-}
-
-/* Wraps a turn count to one of the three characters. */
-static __forceinline int wrap_choice(int x)
-{
-    if (x < 0) {
-        return 2 - (2 - x) % 3;
-    }
-    return x % 3;
-}
-
 struct S_000F4C90_Vec4 : S_000F4C90_Vec3 {
     float w;
 };
