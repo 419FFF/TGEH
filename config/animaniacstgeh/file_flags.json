@@ -78,7 +78,8 @@
   ],
   "src/auto/text_00024910.cpp": [
     "/Oy-",
-    "/Op"
+    "/Op",
+    "-/arch:SSE"
   ],
   "src/auto/text_00026990.cpp": [
     "-/arch:SSE"
