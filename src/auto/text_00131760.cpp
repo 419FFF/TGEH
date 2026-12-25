@@ -147,7 +147,8 @@ void _func_001319B0(char *out, unsigned int size) {
 }
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
-extern volatile int D_00331B70;
+/* busy flag of the file code */
+static volatile int D_00331B70;
 extern char *D_00331B74;
 extern void _func_001318D0(unsigned int, char *);
 extern int _func_00131850(char *);
