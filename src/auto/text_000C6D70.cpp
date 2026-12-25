@@ -10,6 +10,20 @@ struct StageAnim { char pad0[0x10]; short done; char pad12[6]; };
 struct StageAnimSet { char pad0[0x10]; StageAnim *anims; };
 struct StageModel { char pad0[0x14c]; StageFrame *frames; };
 
+static __forceinline void StageVecCombine(StageVec *out, const StageVec *a, float s, const StageVec *b, float t)
+{
+  out->x = a->x * s + b->x * t;
+  out->y = a->y * s + b->y * t;
+  out->z = a->z * s + b->z * t;
+}
+
+static __forceinline void StageVecExtend(StageVec *out, const StageVec *dir, float len, const float *base)
+{
+  out->x = dir->x * len + base[0];
+  out->y = dir->y * len + base[1];
+  out->z = dir->z * len + base[2];
+}
+
 void func_000C6D70(void)
 {
   extern float D_001E461C, D_001D27B8;
@@ -318,165 +332,103 @@ void _func_000C76E0(void)
 #pragma optimize("y", on)
 void func_000C7790(float *param_1, float *param_2, float param_3, float param_4, int param_5, float param_6, float param_7, undefined4 param_8)
 {
-  int func_0012E7B0(...);
-  extern float D_001D27B8;
-  extern float D_001D27B0;
-  void func_0012EE00(float *, const float *, const float *);
-  float func_0012EA60(float *);
-  int func_001378E0(...);
-  extern undefined4 D_001D6784;
+  float func_0012E7B0(float *, float *);
+  void func_0012EE00(StageVec *, StageVec *, StageVec *);
+  float func_0012EA60(StageVec *);
+  void func_001378E0(int, int);
   float func_00131230(float);
   float func_00131250(float);
-  int func_00137A20(...);
-  extern undefined4 D_00332738;
-  extern undefined4 D_0033273C;
-  extern undefined4 D_00332740;
-  int func_00137A70(...);
-  extern float D_001D2C00;
-  int func_00137A90(...);
-  extern undefined4 D_003160A0;
-  extern undefined4 D_003160A4;
-  int func_00137AB0(...);
-  float fVar1;
-  float fVar2;
-  longdouble lVar3;
-  int local_90;
-  float local_8c;
-  float local_88;
-  float local_84;
-  float local_80;
-  float local_7c;
-  float local_78;
-  float local_74;
-  float local_70;
-  float local_6c;
-  float local_68;
-  float local_64;
-  float local_60;
-  float local_5c;
-  float local_58;
-  float local_54;
-  float local_50;
-  float local_4c;
-  float local_48;
-  float local_44;
-  float local_40;
-  float local_3c;
-  float local_38;
-  float local_34;
-  float local_30;
-  float local_2c;
-  float local_28;
-  float local_24;
-  float local_20;
-  float local_1c;
-  float local_18;
-  float local_14;
-  float local_10;
-  float local_c;
-  float local_8;
-  float local_4;
-  
-  lVar3 = (longdouble)func_0012E7B0(param_1,param_2);
-  local_5c = *param_1 - *param_2;
-  local_88 = param_1[1] - param_2[1];
-  local_54 = param_1[2] - param_2[2];
-  if ((local_5c == D_001D27B8) && (local_54 == D_001D27B8)) {
-    local_8c = local_5c + D_001D27B0;
-    local_84 = local_54;
+  void func_00137A20(void);
+  void func_00137A70(undefined4);
+  void func_00137A90(float, float);
+  void func_00137AB0(void);
+  extern float D_003160A0, D_003160A4;
+  extern StageVec D_00332738;
+  int i;
+  StageVec dir, side;
+  float len;
+  len = func_0012E7B0(param_1, param_2);
+  {
+  StageVec up;
+  up.x = param_1[0] - param_2[0];
+  float dy = param_1[1] - param_2[1];
+  up.y = dy;
+  up.z = param_1[2] - param_2[2];
+  dir.x = up.x;
+  dir.z = up.z;
+  dir.y = dy;
+  if (up.x == 0.0f && up.z == 0.0f)
+    up.x += 1.0f;
+  else
+    up.z += 1.0f;
+  func_0012EE00(&side, &dir, &up);
+  func_0012EE00(&dir, &up, &side);
   }
-  else {
-    local_84 = local_54 + D_001D27B0;
-    local_8c = local_5c;
-  }
-  local_58 = local_88;
-  func_0012EE00((float *)(&local_44), (const float *)(&local_5c), (const float *)(&local_8c));
-  func_0012EE00((float *)(&local_5c), (const float *)(&local_8c), (const float *)(&local_44));
-  func_0012EA60((float *)(&local_5c));
-  func_0012EA60((float *)(&local_44));
-  func_001378E0(3,7);
-  local_90 = 0;
-  if (0 < param_5) {
-    local_50 = param_7 - param_6;
-    local_74 = (float)param_5;
-    local_60 = (float)lVar3 * D_001D6784;
-    do {
-      fVar1 = (float)local_90;
-      local_90 = local_90 + 1;
-      local_4c = (fVar1 * local_50) / local_74 + param_6;
-      local_48 = ((float)local_90 * local_50) / local_74 + param_6;
-      lVar3 = (longdouble)func_00131230(local_4c);
-      local_68 = (float)lVar3;
-      lVar3 = (longdouble)func_00131250(local_4c);
-      local_70 = (float)lVar3;
-      lVar3 = (longdouble)func_00131230(local_48);
-      local_64 = (float)lVar3;
-      lVar3 = (longdouble)func_00131250(local_48);
-      local_6c = (float)lVar3;
-      local_8c = local_70 * local_5c + local_44 * local_68;
-      local_88 = local_70 * local_58 + local_40 * local_68;
-      local_84 = local_70 * local_54 + local_3c * local_68;
-      func_0012EA60((float *)(&local_8c));
-      local_80 = local_6c * local_5c + local_44 * local_64;
-      local_7c = local_6c * local_58 + local_40 * local_64;
-      local_78 = local_6c * local_54 + local_3c * local_64;
-      func_0012EA60((float *)(&local_80));
-      local_38 = local_8c * param_4 + *param_2;
-      local_34 = local_88 * param_4 + param_2[1];
-      local_30 = local_84 * param_4 + param_2[2];
-      local_2c = local_8c * param_3 + *param_1;
-      local_28 = local_88 * param_3 + param_1[1];
-      local_24 = local_84 * param_3 + param_1[2];
-      local_20 = local_80 * param_4 + *param_2;
-      local_1c = local_7c * param_4 + param_2[1];
-      local_18 = local_78 * param_4 + param_2[2];
-      local_14 = local_80 * param_3 + *param_1;
-      local_10 = local_7c * param_3 + param_1[1];
-      local_c = local_78 * param_3 + param_1[2];
-      local_8 = fVar1 / local_74;
-      local_4 = (float)local_90 / local_74;
+  func_0012EA60(&dir);
+  func_0012EA60(&side);
+  func_001378E0(3, 7);
+  {
+    for (i = 0; i < param_5; i++) {
+      float a0 = (float)i * (param_7 - param_6) / (float)param_5 + param_6;
+      float a1 = (float)(i + 1) * (param_7 - param_6) / (float)param_5 + param_6;
+      float s0 = func_00131230(a0);
+      float c0 = func_00131250(a0);
+      float s1 = func_00131230(a1);
+      float c1 = func_00131250(a1);
+      StageVec n0, n1;
+      StageVec quad[4];
+      n0.x = dir.x * c0 + side.x * s0;
+      n0.y = dir.y * c0 + side.y * s0;
+      n0.z = dir.z * c0 + side.z * s0;
+      func_0012EA60(&n0);
+      n1.x = dir.x * c1 + side.x * s1;
+      n1.y = dir.y * c1 + side.y * s1;
+      n1.z = dir.z * c1 + side.z * s1;
+      func_0012EA60(&n1);
+      quad[0].x = n0.x * param_4 + param_2[0];
+      quad[0].y = n0.y * param_4 + param_2[1];
+      quad[0].z = n0.z * param_4 + param_2[2];
+      quad[1].x = n0.x * param_3 + param_1[0];
+      quad[1].y = n0.y * param_3 + param_1[1];
+      quad[1].z = n0.z * param_3 + param_1[2];
+      quad[2].x = n1.x * param_4 + param_2[0];
+      quad[2].y = n1.y * param_4 + param_2[1];
+      quad[2].z = n1.z * param_4 + param_2[2];
+      quad[3].x = n1.x * param_3 + param_1[0];
+      quad[3].y = n1.y * param_3 + param_1[1];
+      quad[3].z = n1.z * param_3 + param_1[2];
+      float t[2];
+      t[0] = (float)i / (float)param_5;
+      t[1] = (float)(i + 1) / (float)param_5;
       func_00137A20();
-      D_00332738 = local_38;
-      D_0033273C = local_34;
-      D_00332740 = local_30;
+      D_00332738 = quad[0];
       func_00137A70(param_8);
-      fVar1 = local_8 * D_001D2C00;
-      func_00137A90(fVar1 + D_003160A0,local_60 + D_003160A4);
+      float u0 = t[0] * 0.2f;
+      func_00137A90(u0 + D_003160A0, len * 0.004f + D_003160A4);
       func_00137A20();
-      D_00332738 = local_2c;
-      D_0033273C = local_28;
-      D_00332740 = local_24;
+      D_00332738 = quad[1];
       func_00137A70(param_8);
-      func_00137A90(fVar1 + D_003160A0,D_003160A4);
+      func_00137A90(u0 + D_003160A0, D_003160A4);
       func_00137A20();
-      D_00332738 = local_20;
-      D_0033273C = local_1c;
-      D_00332740 = local_18;
+      D_00332738 = quad[2];
       func_00137A70(param_8);
-      fVar2 = local_4 * D_001D2C00;
-      func_00137A90(fVar2 + D_003160A0,local_60 + D_003160A4);
+      float u1 = t[1] * 0.2f;
+      func_00137A90(u1 + D_003160A0, len * 0.004f + D_003160A4);
       func_00137A20();
-      D_00332738 = local_20;
-      D_0033273C = local_1c;
-      D_00332740 = local_18;
+      D_00332738 = quad[2];
       func_00137A70(param_8);
-      func_00137A90(fVar2 + D_003160A0,local_60 + D_003160A4);
+      func_00137A90(u1 + D_003160A0, len * 0.004f + D_003160A4);
       func_00137A20();
-      D_00332738 = local_2c;
-      D_0033273C = local_28;
-      D_00332740 = local_24;
+      D_00332738 = quad[1];
       func_00137A70(param_8);
-      func_00137A90(fVar1 + D_003160A0,D_003160A4);
+      func_00137A90(u0 + D_003160A0, D_003160A4);
       func_00137A20();
-      D_00332738 = local_14;
-      D_0033273C = local_10;
-      D_00332740 = local_c;
+      D_00332738 = quad[3];
       func_00137A70(param_8);
-      func_00137A90(fVar2 + D_003160A0,D_003160A4);
-    } while (local_90 < param_5);
+      func_00137A90(u1 + D_003160A0, D_003160A4);
+    }
   }
   func_00137AB0();
-  return;
 }
 
 void func_000C7D20(void)
