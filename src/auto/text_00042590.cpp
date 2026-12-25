@@ -87,8 +87,6 @@ void _func_00042590(int a)
     int o;
     char bl;
     unsigned char n;
-    int h;
-    Vec3 d;
     Vec4 center;
 
     p = func_0009CC90(a, &D_001D2B50) + 0x15;
@@ -219,8 +217,7 @@ void _func_00042590(int a)
             func_00088A50(*(int *)(a + 0x2c), 1.0f, 1);
             memset(b, 0, 0x2c);
         }
-        if (!*(char *)(b + 9))
-            goto clear_timer;
+        if (*(char *)(b + 9)) {
         if (b[10] != 10) {
             s[0x81] = 0;
             if (b[4] != 0 && (((float *)b)[7] != 0.0f || ((float *)b)[6] != 0.0f))
@@ -247,7 +244,19 @@ void _func_00042590(int a)
                 *((char *)s + 0x1a0) = 1;
             if (!*((char *)s + 0x1a0))
                 func_000120B0(b, 0.5f, 1, 1);
-            goto callback;
+            if (D_002EAF80) {
+                Message msg;
+                msg.pos.x = *(float *)(a + 0x150);
+                msg.pos.y = *(float *)(a + 0x154);
+                msg.pos.z = *(float *)(a + 0x158);
+                msg.zero[2] = 0.0f;
+                msg.zero[1] = 0.0f;
+                msg.zero[0] = 0.0f;
+                msg.who = *(int *)(a + 0x160);
+                msg.obj = a;
+                D_002EAF80(&msg);
+            }
+            break;
         case 0x3f:
             n = (unsigned char)func_00011D80(a);
             if (!n)
@@ -259,7 +268,6 @@ void _func_00042590(int a)
                 *((char *)s + 0x1a0) = 1;
             if (!*((char *)s + 0x1a0))
                 func_000120B0((void *)(a + 0x150), 0.5f, 1, 1);
-        callback:
             if (D_002EAF80) {
                 Message msg;
                 msg.pos.x = *(float *)(a + 0x150);
@@ -292,17 +300,14 @@ void _func_00042590(int a)
                     break;
                 func_0003F820(a, s);
                 if (!(D_00311512 & 2)) {
-                    func_000A4010(D_0031151C - (unsigned char)func_00011D80(a));
+                    n = (unsigned char)func_00011D80(a);
+                    func_000A4010(D_0031151C - n);
                     if (!D_0031151C)
                         *((char *)s + 0x1a0) = 1;
                 }
                 func_000ECB20(0, 60.0f, 0.2f);
                 s[0] = 0x23;
-            clear_timer:
-                s[0x81] = 0;
-                *(char *)(a + 0x174) = 0;
-                *(int *)(a + 0x160) = 0;
-                goto done;
+                ((float *)s)[0x81] = 0.0f;
             } else {
                 bl = 0;
                 n = (unsigned char)func_00011D80(a);
@@ -322,24 +327,21 @@ void _func_00042590(int a)
                 if (!D_0031151C)
                     *((char *)s + 0x1a0) = 1;
                 o = *(int *)(a + 0x160);
-                if (o == 0)
-                    goto damage;
+                int touched = 0;
+                if (o != 0) {
                 if (*(char *)(o + 0x13) == 0x4e || *(char *)(o + 0x13) == 0x30) {
                     s[0] = 3;
-                } else {
-                    if (*(char *)(o + 0x15) != 0x47)
-                        goto damage;
-                    {
-                        Vec4 local;
-                        func_001100A0(*(int *)(o + 0x2c), &h);
-                        func_0012F730(&local.x, *(int *)(a + 0x160) + 0xe8, h);
-                        if (!(((float *)s)[0x11] > local.y))
-                            goto damage;
-                    }
+                    touched = 1;
+                } else if (*(char *)(o + 0x15) == 0x47) {
+                    Vec4 local;
+                    int h;
+                    func_001100A0(*(int *)(o + 0x2c), &h);
+                    func_0012F730(&local.x, *(int *)(a + 0x160) + 0xe8, h);
+                    if (((float *)s)[0x11] > local.y)
+                        touched = 1;
                 }
-                func_00099EB0(a + 0x170);
-                goto check_state;
-            damage:
+                }
+                if (!touched) {
                 if (!bl)
                     break;
                 b = (int *)(a + 0x150);
@@ -359,7 +361,9 @@ void _func_00042590(int a)
                     msg.obj = a;
                     D_002EAF80(&msg);
                 }
-            check_state:
+                } else {
+                    func_00099EB0(a + 0x170);
+                }
                 if (s[0] == 3 || s[0] == 0x2a || s[0] == 0x29 || s[0] == 5 || s[0] == 0x15 || s[0] == 0x17 ||
                     s[0] == 0x28 || s[0] == 0x19 || s[0] == 0x11 || s[0] == 0x3a || s[0] == 0x31 || s[0] == 0x58 || s[0] == 0x3f) {
                     if ((s[0] == 0x11 || s[0] == 0x17) &&
@@ -394,8 +398,9 @@ void _func_00042590(int a)
                             ((float *)s)[0x55] = -((float *)os)[8];
                             func_0012ECA0(s + 0x53, 500.0f);
                         } else {
-                            int h2;
+                            int h, h2;
                             Vec4 mine, his;
+                            Vec3 d;
                             func_001100A0(*(int *)(a + 0x2c), &h);
                             mine.x = *(float *)(a + 0xe8);
                             mine.y = *(float *)(a + 0xec);
@@ -429,15 +434,14 @@ void _func_00042590(int a)
                         s[0x28] = 0;
                     }
                 }
-                *(char *)(a + 0x174) = 0;
-                *(int *)(a + 0x160) = 0;
-                goto done;
             }
+        }
+        } else {
+            ((float *)s)[0x81] = 0.0f;
         }
         *(char *)(a + 0x174) = 0;
         *(int *)(a + 0x160) = 0;
     }
-done:
     if (func_000B5650(5)) {
         int *ps = *(int **)(D_003227D0 + 0x110);
         Vec4 local;
@@ -448,12 +452,15 @@ done:
         func_0012F7A0(&local.x, (int)(s + 4));
         r = func_000E3BB0(ps, D_003080FC);
         if (r != 0) {
-            d.x = local.x - ((float *)ps)[0x38d];
-            d.y = 0.0f;
-            d.z = 0.0f;
-            func_001100A0(*(int *)(*(int *)(r + 0x10) + 0x2c), &h);
-            vec3_rotate(&d.x, h);
-            vec3_add_to(s + 0x10, &d.x);
+            Vec3 step;
+            int h;
+            o = *(int *)(r + 0x10);
+            step.x = local.x - ((float *)ps)[0x38d];
+            step.y = 0.0f;
+            step.z = 0.0f;
+            func_001100A0(*(int *)(o + 0x2c), &h);
+            vec3_rotate(&step.x, h);
+            vec3_add_to(s + 0x10, &step.x);
         } else {
             ((float *)s)[0x10] = ((float *)s)[0x10] - (local.x - ((float *)ps)[0x38d]);
         }
@@ -476,10 +483,9 @@ done:
     D_002EDCA0 = center.x;
     D_002EDCA4 = center.y;
     D_002EDCA8 = center.z;
-    if (D_002EDDA0) {
+    if (D_002EDDA0)
         func_0002E070(a, s);
-        D_002EDDA0 = 1;
-    }
+    D_002EDDA0 = 1;
     if (s[0] != 5 && s[0] != 4 && s[0] != 0x1d && s[0] != 0x1c && s[0] != 0xb && s[0] != 0xa)
         *((char *)s + 0x1aa) = 1;
     if (D_002EEA9C + 1.0f <= D_00307DB4 && ((float *)s)[0x27] <= D_001D3B18) {
