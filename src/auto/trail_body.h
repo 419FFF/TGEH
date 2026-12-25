@@ -1,6 +1,10 @@
 /* Body of _func_0008C970 while it is worked on (K picks variants to measure). */
 #define SUB(v, a, b) float v = a; v -= b
 #define ROW(n_, op, W, u, v) trail_vertex(n_, n_->pos.x op side->x W, n_->pos.y op side->y W, n_->pos.z op side->z W, u, v)
+#undef d
+#if K & 2048
+  TrailNode *n;
+#endif
   TrailNode *first = head->node;
   float t = 0.0f;
 #if K & 1
