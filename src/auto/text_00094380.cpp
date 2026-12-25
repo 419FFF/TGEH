@@ -112,7 +112,7 @@ void func_000947D0(void) {
 
 void _func_000947E0(Buf **out, int obj)
 {
-  extern float D_001D27B0, D_001D2B64, D_001D2BF4, D_001D411C;
+  extern float D_001D27B0, D_001D2BF4, D_001D411C;
   Buf *_func_0011CD40(int,int,int,int,int);
   float _func_00131760();
   float _func_0012EA60(...);
@@ -123,26 +123,39 @@ void _func_000947E0(Buf **out, int obj)
   void _func_0011CE50(...);
   void _func_0011CF30(...);
   void _func_0011CFC0(...);
-  unsigned int i, j;
+  unsigned int i;
+  float f;
   *out = _func_0011CD40(10,10,1,4,1);
   for (i = 0; i < 0x78; i += 0xc) {
-    *(float *)((char *)(*out)->a + i) = _func_00131760() * 2 - D_001D27B0;
-    *(float *)((char *)(*out)->a + i + 4) = _func_00131760() * 2 - D_001D27B0;
-    *(float *)((char *)(*out)->a + i + 8) = _func_00131760() * 2 - D_001D27B0;
-    _func_0012EA60((char *)(*out)->a + i);
-    *(float *)((char *)(*out)->a + i) = (float)(_func_00131760() * (double)*(float *)((char *)(*out)->a + i) * D_001D2B64);
-    *(float *)((char *)(*out)->a + i + 4) = (float)(_func_00131760() * (double)*(float *)((char *)(*out)->a + i + 4) * D_001D2B64);
-    *(float *)((char *)(*out)->a + i + 8) = (float)(_func_00131760() * (double)*(float *)((char *)(*out)->a + i + 8) * D_001D2B64);
+    f = _func_00131760();
+    *(float *)(i + (char *)(*out)->a) = f + f - D_001D27B0;
+    f = _func_00131760();
+    *(float *)((char *)(*out)->a + 4 + i) = f + f - D_001D27B0;
+    f = _func_00131760();
+    *(float *)((char *)(*out)->a + 8 + i) = f + f - D_001D27B0;
+    _func_0012EA60((float *)((char *)(*out)->a + i));
+    *(float *)((char *)(*out)->a + i) = _func_00131760() * *(float *)((char *)(*out)->a + i) * 5.0f;
+    *(float *)((char *)(*out)->a + 4 + i) = _func_00131760() * *(float *)((char *)(*out)->a + 4 + i) * 5.0f;
+    *(float *)((char *)(*out)->a + 8 + i) = _func_00131760() * *(float *)((char *)(*out)->a + 8 + i) * 5.0f;
   }
-#define NEG(n) (*out)->b[n] = (float)(-((double)(*out)->a[n] * D_001D2BF4));
-#define ONE(n) ((int *)(*out)->b)[n] = 0x3f800000;
-  NEG(0) ONE(1) NEG(2) NEG(3) ONE(4) NEG(5) NEG(6) ONE(7) NEG(8) NEG(9) ONE(10) NEG(11)
-  NEG(12) ONE(13) NEG(14) NEG(15) ONE(16) NEG(17) NEG(18) ONE(19) NEG(20) NEG(21) ONE(22) NEG(23)
-  NEG(24) ONE(25) NEG(26) NEG(27) ONE(28) NEG(29);
+#define NEG(o) *(float *)((char *)(*out)->b + (o)) = (float)-((double)*(float *)((char *)(*out)->a + (o)) * D_001D2BF4)
+#define ONE(o) *(int *)((char *)(*out)->b + (o)) = 0x3f800000
+  NEG(0); ONE(4); NEG(8);
+  NEG(0xc); ONE(0x10); NEG(0x14);
+  NEG(0x18); ONE(0x1c); NEG(0x20);
+  NEG(0x24); ONE(0x28); NEG(0x2c);
+  NEG(0x30); ONE(0x34); NEG(0x38);
+  NEG(0x3c); ONE(0x40); NEG(0x44);
+  NEG(0x48); ONE(0x4c); NEG(0x50);
+  NEG(0x54); ONE(0x58); NEG(0x5c);
+  NEG(0x60); ONE(0x64); NEG(0x68);
+  NEG(0x6c); ONE(0x70); NEG(0x74);
+#undef NEG
+#undef ONE
   ((int *)(*out)->c)[0] = 0x3f000000; ((int *)(*out)->c)[1] = 0x3f000000; ((int *)(*out)->c)[2] = 0x3f000000; ((int *)(*out)->c)[3] = 0x3f800000;
-  for (j = 0; j < 0x20; j += 8) {
-    *(float *)((char *)(*out)->d + j) = (_func_00131760() + D_001D27B0) * D_001D411C;
-    *(float *)((char *)(*out)->d + j + 4) = (_func_00131760() + D_001D27B0) * D_001D411C;
+  for (i = 0; i < 0x20; i += 8) {
+    *(float *)(i + (char *)(*out)->d) = (_func_00131760() + D_001D27B0) * D_001D411C;
+    *(float *)((char *)(*out)->d + 4 + i) = (_func_00131760() + D_001D27B0) * D_001D411C;
   }
   ((int *)(*out)->e)[0] = 0; ((int *)(*out)->e)[1] = 0; ((int *)(*out)->e)[2] = 0x3f800000; ((int *)(*out)->e)[3] = 0x3f800000;
   _func_0011CDF0(obj);
