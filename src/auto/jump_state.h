@@ -467,11 +467,14 @@
     }
 #if K & 0x80000
     const int &grab = query.grab;
-#else
+#elif !defined(GRAB_LATE)
     int grab = query.grab;
 #endif
 #endif
     if ((query.flags & 1) && !self->thrown) {
+#ifdef GRAB_LATE
+        int grab = query.grab;
+#endif
         switch (D_00313B54) {
         case 7:
             if (grab == *D_002EAF84) {
