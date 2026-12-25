@@ -119,9 +119,9 @@ void _func_0003DA60(char *a, char *b)
         *(int*)b = 2;
         return;
     }
-    if (*(float*)((char*)_D_00307D08->buttons + _D_00313B34 * 24) != 0.0f) {
+    if (pad_value(_D_00307D08, _D_00313B34) != 0.0f) {
         float c, s;
-        _func_00131270(-(*(float*)((char*)_D_00307D08->buttons + _D_00313B34 * 24) * *(float*)(b + 0x1f0) * _D_001E461C), &s, &c);
+        _func_00131270(-(pad_value(_D_00307D08, _D_00313B34) * *(float*)(b + 0x1f0) * _D_001E461C), &s, &c);
         float nx = c * *(float*)(b + 0x368) - s * *(float*)(b + 0x36c);
         _ReadWriteBarrier();
         float nz = s * *(float*)(b + 0x368) + c * *(float*)(b + 0x36c);
@@ -157,11 +157,11 @@ void _func_0003DA60(char *a, char *b)
         m.m[13] = *(float*)(b + 0x44);
         m.m[14] = *(float*)(b + 0x48);
         _func_00011CB0(b + 0x10, &m);
-        _ReadWriteBarrier();
-        _D_00307CF8 = 1;
-        *(int*)(b + 0x174) = 3;
-        *(int*)(b + 0x170) = 0;
     }
+    _D_00307CF8 = 1;
+    *(int*)(b + 0x174) = 3;
+    *(int*)(b + 0x170) = 0;
+    _ReadWriteBarrier();
     if (!_func_000A1F50(*(int*)(b + 0x26c)) && !_func_000A1F50(*(int*)(b + 0x270)))
         _func_000A1D10(*(int*)(b + 0x270), 2, 0, &_D_0000FFFF, 24.0f, 0);
     if (_D_002EEC00 == 6 || _D_002EECA0 == 6) return;
