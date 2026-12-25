@@ -4,6 +4,9 @@ static int D_00323EA8;
 struct Ent_00323500 { int obj; int state; int unk8; int unkC; float m[16]; float f50; int f54; int unk58; int unk5C; };
 struct Mat_00323AB0 { float m[16]; };
 struct ByteFlag { bool on; };
+/* The minigame's globals from D_003234E0 on, as one object. */
+struct WhackGame { int state; int actor; float timer; int unkC; int frame; int pad14[3]; Ent_00323500 ents[15]; };
+#define WHACK (*(WhackGame *)&D_003234E0)
 static __forceinline int object_node(int obj)
 {
  return *(int *)(obj + 0x2c);
