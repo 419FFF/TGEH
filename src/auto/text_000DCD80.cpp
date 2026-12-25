@@ -1,8 +1,6 @@
 /* 15 functions from 0x000DCD80 to 0x000DDB21, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 
 #pragma optimize("p", on)
 void func_000DCD80(void)
