@@ -180,6 +180,10 @@
     "/Oy-",
     "-/arch:SSE"
   ],
+  "src/auto/text_0003BED0.cpp": [
+    "/Oy-",
+    "-/arch:SSE"
+  ],
   "src/auto/text_0003C360.cpp": [
     "/Oy-",
     "-/arch:SSE"
