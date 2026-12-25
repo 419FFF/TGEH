@@ -121,6 +121,95 @@ inline void Vec3Sub(Vec6B690 &out, const Vec6B690 &a, const Vec6B690 &b)
     _func_0012E6D0(&out.x, (float *) &a.x, (float *) &b.x);
 }
 
+struct Point6B690Flat {
+    float x, y;
+};
+
+__forceinline void Begin2(int maxHits)
+{
+    D_0032F720 = 1;
+    D_0032F724 = maxHits;
+    D_0032F728 = 0;
+    D_0032F72C = 0;
+    D_0032F730 = 0;
+    D_0032F710 = D_00313B1C;
+    D_0032F718 = 1000;
+    D_0032F71C = 64;
+    D_0032F714 = 0;
+    D_0032F73C = 0.0f;
+    D_0032F738 = 0.0f;
+    D_0032F734 = 0.0f;
+    D_0032F740 = 0.0f;
+}
+
+__forceinline void End2()
+{
+    D_0032F720 = 0;
+    D_0032F724 = 0;
+    D_0032F728 = 0;
+    D_0032F72C = 0;
+    D_0032F730 = 0;
+    D_0032F710 = 0;
+    D_0032F718 = 0;
+    D_0032F71C = 0;
+    D_0032F714 = 0;
+    D_0032F73C = 0.0f;
+    D_0032F738 = 0.0f;
+    D_0032F734 = 0.0f;
+    D_0032F740 = 0.0f;
+}
+
+__forceinline void Copy16(float *dst, const float *src)
+{
+    dst[0] = src[0]; dst[1] = src[1]; dst[2] = src[2]; dst[3] = src[3];
+    dst[4] = src[4]; dst[5] = src[5]; dst[6] = src[6]; dst[7] = src[7];
+    dst[8] = src[8]; dst[9] = src[9]; dst[10] = src[10]; dst[11] = src[11];
+    dst[12] = src[12]; dst[13] = src[13]; dst[14] = src[14]; dst[15] = src[15];
+}
+
+__forceinline void Set3(Vec6B690 &v, float x, float y, float z)
+{
+    v.x = x;
+    v.y = y;
+    v.z = z;
+}
+
+/* Macro forms of the same steps, for comparing how they compile. */
+#define F_BEGIN(count_) D_0032F720 = 1; D_0032F724 = count_; D_0032F728 = 0; D_0032F72C = 0; D_0032F730 = 0; \
+    D_0032F710 = D_00313B1C; D_0032F718 = 1000; D_0032F71C = 64; D_0032F714 = 0; \
+    D_0032F73C = 0.0f; D_0032F738 = 0.0f; D_0032F734 = 0.0f; D_0032F740 = 0.0f
+#define F_END() D_0032F720 = 0; D_0032F724 = 0; D_0032F728 = 0; D_0032F72C = 0; D_0032F730 = 0; \
+    D_0032F710 = 0; D_0032F718 = 0; D_0032F71C = 0; D_0032F714 = 0; \
+    D_0032F73C = 0.0f; D_0032F738 = 0.0f; D_0032F734 = 0.0f; D_0032F740 = 0.0f
+#define F_SET3(v, x_, y_, z_) v.x = x_; v.y = y_; v.z = z_
+#define F_SET2(v, x_, y_) v.x = x_; v.y = y_
+#define F_POS(m, v) m[12] = v.x; m[13] = v.y; m[14] = v.z
+#define F_MCOPY(m, s) m[0] = s[0]; m[1] = s[1]; m[2] = s[2]; m[3] = s[3]; m[4] = s[4]; m[5] = s[5]; m[6] = s[6]; m[7] = s[7]; \
+    m[8] = s[8]; m[9] = s[9]; m[10] = s[10]; m[11] = s[11]; m[12] = s[12]; m[13] = s[13]; m[14] = s[14]; m[15] = s[15]
+#define F_NORMAL { Tri6B690 *const &corner = &tris[idx[i]]; \
+    _func_0012E6D0(&tA.x, corner->v1, corner->v0); _func_0012E6D0(side, corner->v2, corner->v0); \
+    _func_0012EE00(normal, &tA.x, side); _func_0012EA60(normal); } \
+    if (normal.y < 0.97f) continue;
+#define F_EDGE(p, q) edges[edgeCount].a[0] = tri->p[0]; edges[edgeCount].a[1] = tri->p[1]; edges[edgeCount].a[2] = tri->p[2]; \
+    edges[edgeCount].b[0] = tri->q[0]; edges[edgeCount].b[1] = tri->q[1]; edges[edgeCount].b[2] = tri->q[2]; \
+    edgeTri[edgeCount] = idx[i]; \
+    if (_func_0012E870(tris[idx[i]].p, tris[idx[i]].q) > 100.0f) edgeCount++;
+#define F_PA pA.x = mid.x; pA.y = mid.y; pA.z = mid.z - 80.0f;
+#define F_PB pB.x = mid.x; pB.y = mid.y; pB.z = mid.z + 50.0f;
+#define F_SIZE1 size.x = 50.0f; size.z = 200.0f; size.y = h;
+#define F_SIZE2 F_SET3(size, 15.0f, 30.0f, 10.0f);
+#define F_EXT2 ext2.x = size.x; ext2.y = size.y * 3.0f; ext2.z = size.z;
+#define F_TCALC if (edges[i].b[0] - edges[i].a[0] != 0.0f) \
+    t = (out.x - edges[i].a[0]) / (edges[i].b[0] - edges[i].a[0]); \
+    else t = (out.y - edges[i].a[2]) / (edges[i].b[2] - edges[i].a[2]);
+#define F_SIDE side.x = out.x; side.y = (edges[i].b[1] - edges[i].a[1]) * t + edges[i].a[1]; side.z = out.y;
+#define F_UP(m) m[4] = 0.0f; m[5] = 1.0f; m[6] = 0.0f
+#define F_V1D(p) v1.x = p[0]; v1.y = p[1]; v1.z = p[2]; v1.z -= 16.0f; v1.y -= 15.0f;
+#define F_EXT(D, v) D.ext[0] = v.x; D.ext[1] = v.y; D.ext[2] = v.z;
+#define F_TESTBOX1(D) F_MCOPY(D.m, M1); F_EXT(D, size)
+#define F_TESTBOX2(D) F_EXT(D, size) F_MCOPY(D.m, M1);
+#define F_TESTBOX3(D) F_MCOPY(D.m, M2); D.ext[0] = ext[0]; D.ext[1] = ext[1]; D.ext[2] = ext[2];
+
 #pragma optimize("gty", on)
 /* Unit normal of a triangle. */
 __forceinline void TriNormal(Tri6B690 *tri, Vec6B690 &normal)
@@ -180,18 +269,7 @@ inline void EndQuery()
 #pragma optimize("gty", on)
 bool _func_0006B690(float *a, float *b, List6B690 *c, float *d, float *e, float *f, float *g, float h, int *outA, int *outB)
 {
-#define K (2 | 64 | 256 | 65536 | 4096)
-#define tB side
-#define tC normal
-#define pA from
-#define pB to
-#define q1 start
-#define q2 end
-#define out hit
-#define valA vertA
-#define bestA nearA
-#define box size
-#define n triCount
+#define K (2 | 64 | 256 | 0x400000 | 4096)
 #include "scan_body.h"
     return found;
 }
