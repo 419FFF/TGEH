@@ -60,7 +60,8 @@ static inline bool IsStateActive(int id)
   return false;
 }
 
-extern unsigned int D_00313EF4, D_00313EF8, D_00313EFC, D_00313F00, D_00313F04, D_00313F08, D_00313EDC, D_00313EE0, D_00313ED8;
+extern float D_00313EF8, D_00313EFC, D_00313F00, D_00313F04, D_00313F08;
+extern unsigned int D_00313EF4, D_00313EDC, D_00313EE0, D_00313ED8;
 extern unsigned char D_00313F0C, D_00313F15, D_00313F16, D_00313F17, D_00313F18;
 void func_000B58C0(int, int);
 void func_000B5860(void);
