@@ -8,8 +8,13 @@ struct ContactEntry6AC50 {
     unsigned char *item;
 };
 
+struct ContactArray6AC50 {
+    ContactEntry6AC50 items[201];
+    __forceinline ContactEntry6AC50 &operator[](unsigned i) { return *(ContactEntry6AC50 *)(i * sizeof(ContactEntry6AC50) + (char *)items); }
+};
+
 struct ContactList6AC50 {
-    ContactEntry6AC50 entries[201];
+    ContactArray6AC50 entries;
     unsigned count;
 };
 
@@ -86,7 +91,7 @@ bool func_0006AC50(Motion6AC50 *p)
     void func_0012E590(float *, float *);
 
     float up[3];
-    float start[4];
+    float start[3];
     up[0] = 0.0f;
     up[1] = 1.0f;
     up[2] = 0.0f;
@@ -272,7 +277,10 @@ bool func_0006AC50(Motion6AC50 *p)
             if (D_00307DC0[j].height > D_001D57A0) {
                 unsigned char *obj = D_00307DC0[j].object;
                 int type = *(int *)(obj + 0x44);
-                if (type == 3 || type == 4) {
+                switch (type) {
+                case 4:
+                    _ReadWriteBarrier();
+                case 3: {
                     float delta[3], shift[3];
                     float size = *(float *)(obj + 0x54);
                     func_0012E6D0(delta, p->matrix + 12, (float *)(obj + 0x48));
@@ -283,6 +291,8 @@ bool func_0006AC50(Motion6AC50 *p)
                         func_0012E590(p->matrix + 12, shift);
                         hit = 1;
                     }
+                    break;
+                }
                 }
             }
             if (hit) break;
