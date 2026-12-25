@@ -352,8 +352,7 @@ static __declspec(noinline) unsigned char func_00012900(int esi){extern int D_00
 void _func_000129B0(void)
 {
   extern char _D_002EB02C, _D_002EB02D, _D_002EAF8C, _D_002EB02E;
-  extern int g_player, _D_00307CE8, _D_00307DC0, _D_00307DC4, _D_00324AFC;
-  extern volatile int _D_00307DB8;
+  extern int g_player, _D_00307CE8, _D_00307DB8, _D_00307DC0, _D_00307DC4, _D_00324AFC;
   extern float _D_002EB020, _D_001D288C;
   extern void *_D_001E3624[];
   int func_001100A0(int, int *);
@@ -361,113 +360,84 @@ void _func_000129B0(void)
   int vec3_add(void *, void *, int);
   int func_001060F0(void);
   int func_000F8F40(int);
-  char func_000F8580(int);
+  unsigned char func_000F8580(int);
   int func_00049D90(void);
   int func_000F8FA0(int);
-  unsigned int *puVar1, *puVar2;
-  int iVar3, iVar6, iVar7, local_330, local_334;
-  bool bVar4;
-  unsigned int uVar8, uVar9, local_338;
-  float local_32c[3];
-  int aiStack_320[200];
+  struct Node { Node *next; int unk4; int obj; };
+  int matrix;
+  float offset[3];
+  int objects[200];
 
-  if (_D_002EB02C == 0) {
-    func_001100A0(*(int *)(g_player + 0x2c), &local_334);
-    func_0012F5B0(local_32c, g_player + 0xe8, local_334);
-    local_32c[2] = local_32c[2] - *(float *)(g_player + 0xf8);
-    vec3_add(&_D_00307CE8, local_32c, local_334 + 0x30);
-    _D_00307DB8 = 0;
-    _D_002EB02D = 0;
-    if (_D_002EAF8C != 0) {
-      _D_002EAF8C = 0;
-      func_000127A0();
-    }
-    _D_002EB020 = _D_001E461C + _D_002EB020;
-    func_001060F0();
-    for (iVar6 = 0; iVar6 != _D_00307DC4; iVar6++) {
-        iVar7 = _D_00307DC0;
-        if (*(float *)(iVar7 + 4 + iVar6 * 8) > _D_001D288C) {
-          *(float *)(iVar7 + 4 + iVar6 * 8) = *(float *)(iVar7 + 4 + iVar6 * 8) - _D_001E461C;
-          if (*(float *)(_D_00307DC0 + 4 + iVar6 * 8) < _D_001D27B8) {
-            *(unsigned int *)(_D_00307DC0 + 4 + iVar6 * 8) = 0xc0000000;
-          }
-        }
-    }
-    _D_002EB02E = 0;
-    bVar4 = false;
-    local_330 = func_000F8F40(*(int *)(g_player + 0x2c));
-    local_338 = 0;
-    iVar7 = _D_00324AFC;
-    if (*(unsigned int *)(_D_00324AFC + 0xe4) != 0) {
-      do {
-        if (1 < *(unsigned int *)(iVar7 + 0xec + local_338 * 8)) break;
-        iVar6 = *(int *)(iVar7 + 0xe8 + local_338 * 8);
-        char cVar5 = func_000F8580(*(int *)(iVar6 + 0xe0));
-        iVar7 = _D_00324AFC;
-        if ((cVar5 != 0) && (*(char *)(iVar6 + 0x28c) != 0)) {
-          uVar8 = 0;
-          for (puVar1 = *(unsigned int **)(iVar6 + 0x294); puVar1 != 0; puVar1 = (unsigned int *)*puVar1) {
-            if ((*(unsigned char *)(puVar1[2] + 0x11) & 0x10) == 0) {
-              aiStack_320[uVar8] = puVar1[2];
-              uVar8 = uVar8 + 1;
-            }
-          }
-          uVar9 = 0;
-          if (uVar8 != 0) {
-            do {
-              if (func_00012900(aiStack_320[uVar9]) != 0) bVar4 = true;
-              uVar9 = uVar9 + 1;
-            } while (uVar9 < uVar8);
-          }
-          puVar1 = *(unsigned int **)(iVar6 + 0x2a0);
-          iVar7 = _D_00324AFC;
-          while (puVar1 != 0) {
-            puVar2 = (unsigned int *)*puVar1;
-            iVar3 = puVar1[2];
-            if ((((iVar6 == iVar7) && (*(char *)(iVar3 + 0x13) == 4)) &&
-                (*(int *)(iVar3 + 0x118) == 1)) &&
-               ((*(int *)(iVar3 + 0x114) == 0 || (*(int *)(iVar3 + 0x114) == 6)))) {
-              _D_002EB02E = 1;
-            }
-            puVar1 = puVar2;
-            if (*(void (**)(int))((char *)_D_001E3624 + *(unsigned char *)(iVar3 + 0x15) * 0xc) != 0) {
-              (*(void (**)(int))((char *)_D_001E3624 + *(unsigned char *)(iVar3 + 0x15) * 0xc))(iVar3);
-              iVar7 = _D_00324AFC;
-            }
-          }
-        }
-        local_338 = local_338 + 1;
-      } while (local_338 < *(unsigned int *)(iVar7 + 0xe4));
-    }
-    uVar8 = 0;
-    do {
-      if (uVar8 == 0) puVar1 = *(unsigned int **)(iVar7 + 0x2a0);
-      else puVar1 = *(unsigned int **)(iVar7 + 0x2d0);
-      while (puVar1 != 0 && _D_002EB02E == 0) {
-        iVar6 = puVar1[2];
-        if (((*(char *)(iVar6 + 0x13) == 4) && (*(int *)(iVar6 + 0x118) == 1)) &&
-            ((*(int *)(iVar6 + 0x114) == 0 || (*(int *)(iVar6 + 0x114) == 6)))) {
-          _D_002EB02E = 1;
-        }
-        puVar1 = (unsigned int *)*puVar1;
-      }
-      uVar8 = uVar8 + 1;
-    } while (uVar8 < 2);
-    uVar8 = 0;
-    do {
-      if ((*(int *)((char *)_D_002EAF90 + uVar8) != 0) && func_00012900(*(int *)((char *)_D_002EAF90 + uVar8)) != 0) bVar4 = true;
-      uVar8 = uVar8 + 4;
-    } while (uVar8 < 0x28);
-    func_00049D90();
-    iVar7 = g_player;
-    if (bVar4) {
-      func_000F8F40(*(int *)(g_player + 0x2c));
-      if (*(void (**)(int))((char *)_D_001E3624 + *(unsigned char *)(iVar7 + 0x15) * 0xc) != 0)
-        (*(void (**)(int))((char *)_D_001E3624 + *(unsigned char *)(iVar7 + 0x15) * 0xc))(iVar7);
-    }
-    if (**(int **)(*(int *)(g_player + 0x2c) + 0x2c) != *(int *)(local_330 + 0xe0))
-      func_000F8FA0(g_player);
+  if (_D_002EB02C != 0) return;
+  func_001100A0(*(int *)(g_player + 0x2c), &matrix);
+  func_0012F5B0(offset, g_player + 0xe8, matrix);
+  offset[1] -= *(float *)(g_player + 0xf8);
+  vec3_add(&_D_00307CE8, offset, matrix + 0x30);
+  _D_00307DB8 = 0;
+  _D_002EB02D = 0;
+  if (_D_002EAF8C != 0) {
+    _D_002EAF8C = 0;
+    func_000127A0();
   }
+  _D_002EB020 += _D_001E461C;
+  func_001060F0();
+  for (int j = 0; j != _D_00307DC4; j++) {
+    if (*(float *)(_D_00307DC0 + j * 8 + 4) > _D_001D288C) {
+      *(float *)(_D_00307DC0 + j * 8 + 4) -= _D_001E461C;
+      if (*(float *)(_D_00307DC0 + j * 8 + 4) < _D_001D27B8)
+        *(unsigned int *)(_D_00307DC0 + j * 8 + 4) = 0xc0000000;
+    }
+  }
+  _D_002EB02E = 0;
+  unsigned char found = 0;
+  int target = func_000F8F40(*(int *)(g_player + 0x2c));
+  for (unsigned int i = 0; i < *(unsigned int *)(_D_00324AFC + 0xe4); i++) {
+    if (*(unsigned int *)(_D_00324AFC + i * 8 + 0xec) > 1) break;
+    int obj = *(int *)(_D_00324AFC + i * 8 + 0xe8);
+    if (func_000F8580(*(int *)(obj + 0xe0)) && *(unsigned char *)(obj + 0x28c)) {
+      unsigned int count = 0;
+      for (Node *n = *(Node **)(obj + 0x294); n; n = n->next) {
+        if (!(*(unsigned char *)(n->obj + 0x11) & 0x10))
+          objects[count++] = n->obj;
+      }
+      for (unsigned int k = 0; k < count; k++) {
+        if (func_00012900(objects[k])) found = 1;
+      }
+      Node *p = *(Node **)(obj + 0x2a0);
+      while (p) {
+        Node *next = p->next;
+        int o = p->obj;
+        if (obj == _D_00324AFC && *(char *)(o + 0x13) == 4 && *(int *)(o + 0x118) == 1 &&
+            (*(int *)(o + 0x114) == 0 || *(int *)(o + 0x114) == 6))
+          _D_002EB02E = 1;
+        void (*f)(int) = (void (*)(int))_D_001E3624[*(unsigned char *)(o + 0x15) * 3];
+        if (f) f(o);
+        p = next;
+      }
+    }
+  }
+  for (unsigned int l = 0; l < 2; l++) {
+    Node *q = l == 0 ? *(Node **)(_D_00324AFC + 0x2a0) : *(Node **)(_D_00324AFC + 0x2d0);
+    while (q && !_D_002EB02E) {
+      int o = q->obj;
+      if (*(char *)(o + 0x13) == 4 && *(int *)(o + 0x118) == 1 &&
+          (*(int *)(o + 0x114) == 0 || *(int *)(o + 0x114) == 6))
+        _D_002EB02E = 1;
+      q = q->next;
+    }
+  }
+  for (unsigned int m = 0; m < 10; m++) {
+    if (_D_002EAF90[m] && func_00012900(_D_002EAF90[m])) found = 1;
+  }
+  func_00049D90();
+  if (found) {
+    int o = g_player;
+    func_000F8F40(*(int *)(o + 0x2c));
+    void (*f)(int) = (void (*)(int))_D_001E3624[*(unsigned char *)(o + 0x15) * 3];
+    if (f) f(o);
+  }
+  if (**(int **)(*(int *)(g_player + 0x2c) + 0x2c) != *(int *)(target + 0xe0))
+    func_000F8FA0(g_player);
 }
 
 unsigned char func_00012CF0(int self){extern float D_001D289C,D_001D2890;int func_0013F2E9(...),object_get_property(...);unsigned char c=*(unsigned char*)(self+0x15);if(c==0x3d||c==0x3e){int *q=(int*)*(int*)(*(int*)(self+0x2c)+0x2c);int d=*q;int v=*(int*)(d+0x38);if(!func_0013F2E9(v,&D_001D289C))return 0;}else if(c==0x43)return 0;int *r=(int*)object_get_property(self,&D_001D2890,0);if(r&&*r==0x3f800000)return 0;return (*(unsigned short*)(self+0x10)&0x100)>>8;}
