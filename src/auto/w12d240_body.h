@@ -93,7 +93,7 @@
                 }
             }
         }
-        for (j = 0; j < mod->channels; j++) {
+        CLOOP {
             unsigned int used = 0;
             XmNote *notes;
             for (k = 0; k < pattern->rows; k++) {
