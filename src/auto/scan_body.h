@@ -191,6 +191,16 @@
         }
         if (up.y < 0.97f)
             continue;
+#elif K & 0x400000
+        {
+            Tri6B690 *const &corner = &tris[idx[i]];
+            _func_0012E6D0(P(tA), corner->v1, corner->v0);
+            _func_0012E6D0(tB, corner->v2, corner->v0);
+            _func_0012EE00(tC, P(tA), tB);
+            _func_0012EA60(tC);
+        }
+        if (tC.y < 0.97f)
+            continue;
 #elif K & 0x100000
         Vec6B690 up;
         TriNormal2(&tris[idx[i]], up);
