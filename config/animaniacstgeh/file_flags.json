@@ -983,6 +983,9 @@
   "src/auto/text_0013AD40.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_0013BB90.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_0013CB60.cpp": [
     "/Ob1",
     "-/arch:SSE"
