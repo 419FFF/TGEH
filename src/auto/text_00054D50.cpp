@@ -533,6 +533,9 @@ void _func_00055E30(int value, char *object)
 }
 
 #pragma optimize("y", on)
+extern "C" void* memcpy(void*, const void*, unsigned);
+#pragma intrinsic(memcpy)
+
 void func_000567A0(char* actor)
 {
     extern float D_001E461C, D_001D5164, D_001D5160, D_001D515C, D_001D4F88, D_001D27EC;
@@ -554,8 +557,6 @@ void func_000567A0(char* actor)
     __m128 alignment = _mm_setzero_ps();
     char* state = *(char**)(actor + 0x110);
     float position[3], direction[3], up[3], matrix[16];
-    float pathTime;
-    char* transform;
     switch (*(int*)(state + 0x98)) {
     case 14:
         if (anim_is_playing(actor + 0x64) == 0) {
@@ -568,37 +569,35 @@ void func_000567A0(char* actor)
         break;
     case 13: {
         float frame = func_000A2310(actor + 0x64);
-        double elapsed = (double)D_001E461C;
-        elapsed += *(float*)(state + 0x150);
-        *(float*)(state + 0x150) = (float)elapsed;
-        unsigned* anim = *(unsigned**)(state + 0x48);
-        if ((double)(anim[0] + 1) > frame && *(float*)(state + 0x154) < elapsed) {
+        float elapsed = D_001E461C + *(float*)(state + 0x150);
+        *(float*)(state + 0x150) = elapsed;
+        if ((float)(**(unsigned**)(state + 0x48) + 1) > frame && elapsed > *(float*)(state + 0x154)) {
             if (func_0004F9B0(actor, state, 0)) {
                 *(int*)(state + 0x98) = 14;
                 break;
             }
             *(int*)(state + 0x150) = 0;
         }
-        anim = *(unsigned**)(state + 0x48);
-        unsigned start = anim[0];
-        if ((double)(start + 5) < frame && frame < (double)(start + 13)) {
-            start = anim[0];
-            double step;
-            if (frame < (double)(start + 9)) {
-                step = (frame - (double)(start + 5)) * D_001D5164;
+        unsigned* anim = *(unsigned**)(state + 0x48);
+        if ((float)(anim[0] + 5) < frame && (float)(anim[0] + 13) > frame) {
+            float step;
+            unsigned start = *(volatile unsigned*)anim;
+            if (frame < (float)(start + 9)) {
+                step = (frame - (float)(start + 5)) * D_001D5164;
             } else {
-                step = (frame - (double)(start + 9)) * D_001D5160 + D_001D515C;
+                step = (frame - (float)(start + 9)) * D_001D5160 + D_001D515C;
             }
             if (step > D_001D4F88) step = D_001D4F88;
             float* time = (float*)(state + 0x1f4);
-            *time = (double)(int)(double)*time + step;
+            *time = (float)(int)*time + step;
             func_00048430(*(char**)(state + 0x60), time, position, direction, 0, 3);
             ((int*)direction)[1] = 0;
             func_0012EA60(direction);
             *(float*)(state + 0x158) = func_00047510(direction[0], direction[2]);
-            ((int*)(state + 0x138))[0] = ((int*)position)[0];
-            ((int*)(state + 0x138))[1] = ((int*)position)[1];
-            ((int*)(state + 0x138))[2] = ((int*)position)[2];
+            int pz = ((int*)position)[2], px = ((int*)position)[0], py = ((int*)position)[1];
+            ((int*)(state + 0x138))[0] = px;
+            ((int*)(state + 0x138))[1] = py;
+            ((int*)(state + 0x138))[2] = pz;
             state[0x1fc] = 0;
         } else if (!state[0x1fc]) {
             state[0x1fc] = 1;
@@ -607,30 +606,24 @@ void func_000567A0(char* actor)
         break;
     }
     case 11: {
+        char* transform;
         func_001100A0(*(int*)(actor + 0x2c), &transform);
         int nearest = -1;
         float best;
         *(int*)&best = 0x7f7fffff;
-        float radius;
-        *(int*)&radius = 0x40000000;
+        float radius = 2.0f;
         do {
-            int i = 0;
-            if (**(int**)(state + 0x60)) {
-                int offset = 0;
-                do {
-                    double distance = func_0012E7B0(*(char**)(*(char**)(state + 0x60) + 4) + offset, transform + 0x30);
-                    if (distance < best && radius * *(float*)(state + 0x88) < distance) {
-                        best = distance;
-                        nearest = i;
-                    }
-                    ++i;
-                    offset += 0x10;
-                } while (i != **(int**)(state + 0x60));
+            for (int i = 0; i != **(int**)(state + 0x60); i++) {
+                float distance = func_0012E7B0(*(char**)(*(char**)(state + 0x60) + 4) + i * 0x10, transform + 0x30);
+                if (distance < best && distance > radius * *(float*)(state + 0x88)) {
+                    best = distance;
+                    nearest = i;
+                }
             }
             if (nearest != -1) break;
-            radius = (float)((double)D_001D27EC * radius);
+            radius *= 0.5f;
         } while (true);
-        pathTime = (float)nearest;
+        float pathTime = (float)nearest;
         *(float*)(state + 0x1f4) = pathTime;
         func_00048430(*(char**)(state + 0x60), &pathTime, position, direction, 0, 3);
         *(int*)(state + 0x98) = 13;
@@ -641,8 +634,7 @@ void func_000567A0(char* actor)
         *(int*)(state + 0x150) = 0;
         *(float*)(state + 0x154) = func_00131760() * *(float*)(state + 0x78) + *(float*)(state + 0x7c);
         unsigned* anim = *(unsigned**)(state + 0x48);
-        unsigned end = anim[2], repeat = anim[1], start = anim[0];
-        anim_play(actor + 0x64, 2, start, repeat, end, 0.1f);
+        anim_play(actor + 0x64, 2, anim[0], anim[1], anim[2], 0.1f);
         break;
     }
     }
