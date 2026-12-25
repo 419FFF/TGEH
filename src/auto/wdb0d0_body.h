@@ -7,7 +7,8 @@
 #define GO_HOME() POS.set(*(V3 *)&D_0031E518)
 #define PLAY(name) sound_play(sound_find(*(int *)(D_0031E514 + 0x10), name), 0)
     char *g = (char *)D_0031E514;
-    union { float v1[4]; V4 v14; };
+    float v1[4];
+#define v14 (*(V4 *)v1)
     float v2[4];
     float lim;
     float v3[3];
