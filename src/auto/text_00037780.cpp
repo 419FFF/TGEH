@@ -6,6 +6,8 @@
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 struct SpinVec { float x, y, z; };
 struct SpinPoint { float x, y, z, w; };
@@ -189,11 +191,11 @@ void func_00037780(SpinObject *hero, SpinState *state)
         }
         if (state->delay > 0.0f)
             move.delta.x = move.delta.z = 0;
-        move.callback = func_0002E300;
-        move.list = D_002EDDE8;
         move.slopeX = D_002EE848 * 0.4f + 5.0f;
         move.slopeZ = D_002EE850 * 0.4f + 5.0f;
+        move.callback = func_0002E300;
         move.radius = 30.0f;
+        move.list = D_002EDDE8;
         func_0006D7A0(hero, &state->matrix, &move);
         D_003080FC = move.hit;
         D_00307DD8 = move.unke8;
