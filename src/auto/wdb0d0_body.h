@@ -64,7 +64,28 @@
 #elif V == 8
             ((V3 *)v3)->set(((V3 *)&D_0031E518)->x, lim + 1.0f, ((V3 *)&D_0031E518)->z);
 #endif
+#if V == 9
+            v3[2] = HOME_Z;
+            s->pos[0] = v3[0] = HOME_X;
+            s->pos[1] = v3[1] = lim + 1.0f;
+            s->pos[2] = v3[2];
+#elif V == 10
+            v3[2] = HOME_Z;
+            v3[0] = HOME_X;
+            s->pos[0] = v3[0];
+            v3[1] = lim + 1.0f;
+            s->pos[1] = v3[1];
+            s->pos[2] = v3[2];
+#elif V == 11
+            {
+                V3 &home = *(V3 *)&D_0031E518;
+                float z = home.z;
+                ((V3 *)v3)->set(home.x, lim + 1.0f, z);
+                POS.set(*(V3 *)v3);
+            }
+#else
             POS.set(*(V3 *)v3);
+#endif
             s->vel[1] *= -0.35f;
             if (!s->b4)
                 PLAY(D_001DB5A8);
