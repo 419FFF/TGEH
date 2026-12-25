@@ -7,6 +7,7 @@ struct HitInfo { int unk0; int unk4; Mtx44 mtx; int unk48; float unk4C; };
 struct LadderVec {
   float x, y, z;
   void operator=(const LadderVec &o) { x = o.x; y = o.y; z = o.z; }
+  void Set(float newX, float newY, float newZ) { x = newX; y = newY; z = newZ; }
 };
 struct LadderPoint : LadderVec {
   float w;
@@ -177,20 +178,23 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
       delta.z = 0.0f;
       if ((func_00069E60(&end, &up, D_002EDDE8, &hit, 0) && hit.surface.type == 0x10) ||
           (dir == 'u' && p->climbDir == 'd') || (dir == 'd' && p->climbDir == 'u')) {
+        LadderVec *offset = &p->offset;
         p->climbDir = dir;
-        ladder_apply_offset(a, p);
+        vec3_rotate(offset, p->mtx);
+        vec3_add_to(&p->pos, offset);
+        func_001105E0(a->node, p->mtx, 1);
+        func_00110000(a->node);
         *(HitSurface *)&D_002EDDA8 = hit.surface;
-        p->offset = delta;
+        *offset = delta;
         if (!flip) {
           anim_play(obj, 1, anim->start, anim->end, anim->speed, 0);
-          p->phase = 3;
-          return;
+        } else {
+          ladder_apply_offset(a, p);
+          offset->x = 0.0f;
+          offset->y = 0.0f;
+          offset->z = 0.0f;
+          anim_play(obj, 4, anim->start, anim->end, anim->speed, 0);
         }
-        ladder_apply_offset(a, p);
-        p->offset.x = 0.0f;
-        p->offset.y = 0.0f;
-        p->offset.z = 0.0f;
-        anim_play(obj, 4, anim->start, anim->end, anim->speed, 0);
         p->phase = 3;
         return;
       }
@@ -294,11 +298,14 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
     vec3_add_to(&p->pos, &vel);
     if (anim_is_playing(obj) == 0) {
       LadderVec size;
-      LadderPoint pos;
+      LadderVec pos;
       LadderBox *box = func_0009CC90(a, D_001D2B50);
-      size.y = box->size.y;
-      pos = box->size;
+      pos.x = box->size.x;
+      int height = *(int *)&box->size.y;
+      *(int *)&pos.y = height;
+      pos.z = box->size.z;
       size.x = 0.1f;
+      *(int *)&size.y = height;
       size.z = 0.1f;
       func_0002E000(p, &size, &pos, 2.0f, 0);
       p->state = 2;
