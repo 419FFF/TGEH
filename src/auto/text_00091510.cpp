@@ -20,6 +20,47 @@ static __forceinline int find_91510(char *name)
     return -1;
 }
 
+struct EffectColor { unsigned char lo, hi, pad[2]; int blend; };
+struct EffectDef {
+    char *name; int pad4;
+    float time;                 /* 0x08 */
+    int texture;                /* 0x0c */
+    float angleMin, angleMax;   /* 0x10 */
+    float sizeMin, sizeMax;     /* 0x18 */
+    int life;                   /* 0x20 */
+    EffectColor color[4];       /* 0x24 */
+    int unk44, unk48, unk4c;    /* 0x44 */
+    int type;                   /* 0x50 */
+};
+struct EffectGeo { int pad0; float *origin; int pad8; float *dirs; int pad10; float *colors; int pad18; float *sizes; int pad20; float *tail; };
+struct EffectEmitter { int v[0x42]; };
+struct EffectBody { char pad[0x2c]; EffectGeo *geo; EffectEmitter emitter; };
+struct EffectModel { char pad[0x50]; EffectBody *body; EffectEmitter emitter; };
+struct EffectSlot {
+    int pad0; EffectModel *model; int pad8; char *attach; char *unk10; char *unk14; int unk18; int pad1c;
+    float mtx[16];              /* 0x20 */
+    float time;                 /* 0x60 */
+    int def;                    /* 0x64 */
+    float *parent;              /* 0x68 */
+    char active, hasParent, unk6e, pad6f;
+    int type;                   /* 0x70 */
+    char pad74[0x1c];
+};
+static __forceinline int find_effect_slot(int def)
+{
+    extern char D_001E4068[], D_00304200[];
+    extern int D_00305E20;
+    float best = 100000.0f;
+    int slot = -1;
+    for (int i = 0; i < D_00305E20; i++) {
+        if (((EffectSlot *)D_00304200)[i].type == ((EffectDef *)D_001E4068)[def].type && ((EffectSlot *)D_00304200)[i].time < best) {
+            slot = i;
+            best = ((EffectSlot *)D_00304200)[i].time;
+        }
+    }
+    return slot;
+}
+
 void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned char e)
 {
     extern char D_001E4070[], D_001E4074[], D_001E4078[], D_001E407C[], D_001E4080[], D_001E4084[];
