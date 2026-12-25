@@ -491,72 +491,138 @@ extern unsigned char D_001D3E04;
 extern unsigned char D_00307CF8;
 
 extern "C" void* __cdecl memset(void*,int,unsigned);
-void func_0002FAB0(char *obj) {
- extern char D_002EEAAC;
- extern char D_002EEAA2;
- extern char D_002EEAA3;
- extern char D_002EEAA4;
- extern char D_00307D6C;
- extern char D_002EDCD0;
- extern char D_002EE758;
- extern unsigned char D_0031151C;
- extern float D_002EE7CC;
- extern float D_002EEA60;
- extern float D_002EEA64;
- extern float D_002EEA68;
- extern float D_002EEA6C;
- extern float D_002EEA70;
- extern float D_002EEA74;
- extern float D_002EEA78;
- extern float D_002EEA7C;
- extern float D_002EEA80;
- extern float D_002EEA84;extern unsigned D_002F82F4,D_00307D0C;
- extern char D_001D3CB8;
- extern char D_001D2968;
- int func_00012D60(...),func_0006B5A0(...),func_0013E469(...),func_0009C590(...),func_0009D3E0(...),func_0002D030(...),object_get_property(...),anim_play(...),func_00089320(...),func_00110330(...),func_000A4010(...),func_000120B0(...),func_00088A50(...),func_0009C1F0(...),func_0006EC00(...),func_00110060(...),func_00011CB0(...);
- float func_00131250(...);
- char name[64];
- char state=obj[0x15];D_002EEAAC=0;
- if(state!=21){func_00012D60(obj,21);return;}
- D_002EE7CC=func_00131250(0x3f44980a);
- D_002EEA60=0;D_002EEA64=0;D_002EEA68=0;D_002EEA6C=0;D_002EEA70=0;D_002EEA74=0;D_002EEA78=0;D_002EEA7C=0;D_002EEA80=0;D_002EEA84=0;
- D_002F82F4=0x3f44980a;D_002EEAA2=0;D_002EEAA3=0;D_002EEAA4=0;
-*(float*)(obj+388)=0.0f;
-*(float*)(obj+392)=0.0f;
-*(float*)(obj+396)=0.0f;
-*(float*)(obj+400)=0.0f;
-*(float*)(obj+404)=0.0f;
-*(float*)(obj+408)=0.0f;
-*(float*)(obj+416)=0.0f;
-*(float*)(obj+380)=1.0f;
-*(float*)(obj+384)=1.0f;
-*(float*)(obj+412)=1.0f;
-*(float*)(obj+420)=1.0f;
-volatile char *data=*(char**)(obj+0x110);*(unsigned*)data=2;
-*(unsigned*)(data+152)=0;
-*(unsigned*)(data+156)=0;
-*(unsigned*)(data+160)=0;
-*(unsigned*)(data+176)=0;
-*(unsigned*)(data+180)=0;
-*(unsigned*)(data+184)=0;
-data[0x1a0]=0;data[0x1a1]=0;*(unsigned*)(data+0x11c)=0;*(unsigned*)(data+0x120)=0x49742400;
-*(unsigned*)(data+292)=0;
-*(unsigned*)(data+296)=0;
-*(unsigned*)(data+300)=0;
-*(unsigned*)(data+304)=0;
-*(unsigned*)(data+0x1dc)=0xbf800000;*(unsigned*)(data+0x1b8)=-1;data[0x1a2]=0;data[0x1a5]=0;*(unsigned*)(data+0x1e0)=0xbf800000;
- func_0006B5A0(obj,&D_001D3CC4);*(unsigned*)(data+0x1bc)=0;
- func_0013E469(name,&D_001D3CB8,*(unsigned*)(obj+12));
- func_0009D3E0(func_0009C590(name));func_0002D030(obj);
- data[0x1a7]=0;D_00307D0C=0;*(unsigned*)(data+0x1e8)=0;*(unsigned*)(data+0x1c4)=-1;data[0x1aa]=1;
- unsigned *pos=(unsigned*)object_get_property(obj,&D_001D2968,0);
- anim_play(obj+0x64,1,pos[0],pos[1],pos[2],0);
- D_00307D6C=0;D_002EDCD0=0;func_00089320(0,1);
- func_0009D3E0(*(unsigned*)(data+0x1b4));data[0x1ac]=0;func_00110330(*(unsigned*)(data+0x210),0);
- D_002EE758=0;memset(obj+0x150,0,44);
- if(D_0031151C<=0)func_000A4010(9);
- func_000120B0(obj+0x150,0x3f800000,0,0);func_00088A50(*(unsigned*)(obj+0x2c),0x3f800000,1);func_0009C1F0(*(unsigned*)(obj+0x2c),0);func_0006EC00(0x40000000);
- func_00110060(*(unsigned*)(obj+0x2c),data+0x10);func_00011CB0(data+0x50,data+0x10);
+void func_0002FAB0(char *obj)
+{
+  extern char D_002EEAAC;
+  extern char D_002EEAA2;
+  extern char D_002EEAA3;
+  extern char D_002EEAA4;
+  extern char D_00307D6C;
+  extern char D_002EDCD0;
+  extern char D_002EE758;
+  extern unsigned char D_0031151C;
+  extern float D_002EE7CC;
+  extern float D_002EEA60;
+  int func_000A22B0(...);
+  extern float D_002EEA64;
+  extern float D_002EEA68;
+  extern float D_002EEA6C;
+  extern float D_002EEA70;
+  extern float D_002EEA74;
+  extern float D_002EEA78;
+  extern float D_002EEA7C;
+  char *new_var2;
+  extern float D_002EEA80;
+  extern float D_002EEA84;
+  extern unsigned D_002F82F4;
+  extern unsigned D_00307D0C;
+  extern char D_001D3CB8;
+  extern char D_001D2968;
+  int func_00012D60(...);
+  int func_0006B5A0(...);
+  int func_0013E469(...);
+  int func_0009C590(...);
+  int func_0009D3E0(...);
+  int func_0002D030(...);
+  int func_0009C7A0(...);
+  int func_00089320(...);
+  int func_00110330(...);
+  int func_000A4010(...);
+  int func_000120B0(...);
+  int func_00088A50(...);
+  int func_0009C1F0(...);
+  int func_0006EC00(...);
+  int func_00110060(...);
+  int func_00011CB0(...);
+  float func_00131250(...);
+  volatile char **new_var;
+  char name[64];
+  char state = obj[0x15];
+  D_002EEAAC = 0;
+  if (state != 21)
+  {
+    func_00012D60(obj, 21);
+    return;
+  }
+  D_002EE7CC = func_00131250(0x3f44980a);
+  D_002EEA60 = 0;
+  D_002EEA64 = 0;
+  D_002EEA68 = 0;
+  D_002EEA6C = 0;
+  D_002EEA70 = 0;
+  D_002EEA74 = 0;
+  D_002EEA78 = 0;
+  D_002EEA7C = 0;
+  D_002EEA80 = 0;
+  D_002EEA84 = 0;
+  D_002F82F4 = 0x3f44980a;
+  D_002EEAA2 = 0;
+  D_002EEAA3 = 0;
+  D_002EEAA4 = 0;
+  *((float *) (obj + 388)) = 0.0f;
+  *((float *) (obj + 392)) = 0.0f;
+  *((float *) (obj + 396)) = 0.0f;
+  *((float *) (obj + 400)) = 0.0f;
+  *((float *) (obj + 404)) = 0.0f;
+  *((float *) (obj + 408)) = 0.0f;
+  *((float *) (obj + 416)) = 0.0f;
+  *((float *) (obj + 380)) = 1.0f;
+  *((float *) (obj + 384)) = 1.0f;
+  *((float *) (obj + 412)) = 1.0f;
+  new_var2 = obj + 0x110;
+  *((float *) (obj + 420)) = 1.0f;
+  volatile char *data = *((char **) new_var2);
+  *((unsigned *) data) = 2;
+  *((unsigned *) (data + 152)) = 0;
+  *((unsigned *) ((*(new_var = &data)) + 156)) = 0;
+  *((unsigned *) (data + 160)) = 0;
+  *((unsigned *) (data + 176)) = 0;
+  *((unsigned *) (data + 180)) = 0;
+  *((unsigned *) (data + 184)) = 0;
+  data[0x1a0] = 0;
+ dummy_label_561738: ;
+  data[0x1a1] = 0;
+  *((unsigned *) (data + 0x11c)) = 0;
+  *((unsigned *) (data + 0x120)) = 0x49742400;
+  *((unsigned *) (data + 292)) = 0;
+  *((unsigned *) (data + 296)) = 0;
+  *((unsigned *) (data + 300)) = 0;
+  *((unsigned *) (data + 304)) = 0;
+  *((unsigned *) (data + 0x1dc)) = 0xbf800000;
+  *((unsigned *) (data + 0x1b8)) = -1;
+  data[0x1a2] = 0;
+  data[0x1a5] = 0;
+  *((unsigned *) (data + 0x1e0)) = 0xbf800000;
+  func_0006B5A0(obj, &D_001D3CC4);
+  *((unsigned *) (data + 0x1bc)) = 0;
+  func_0013E469(name, &D_001D3CB8, *((unsigned *) (obj + 12)));
+  func_0009D3E0(func_0009C590(name));
+  func_0002D030(obj);
+  data[0x1a7] = 0;
+  D_00307D0C = 0;
+  *((unsigned *) (data + 0x1e8)) = 0;
+  *((unsigned *) (data + 0x1c4)) = -1;
+  data[0x1aa] = 1;
+  unsigned *pos = (unsigned *) func_0009C7A0(obj, &D_001D2968, 0);
+  func_000A22B0(obj + 0x64, 1, pos[0], pos[1], pos[2], 0);
+  D_00307D6C = 0;
+  D_002EDCD0 = 0;
+  func_00089320(0, 1);
+  func_0009D3E0(*((unsigned *) (data + 0x1b4)));
+  data[0x1ac] = 0;
+  func_00110330(*((unsigned *) (data + 0x210)), 0);
+  D_002EE758 = 0;
+  memset(obj + 0x150, 0, 44);
+  if (D_0031151C <= 0)
+  {
+    func_000A4010(9);
+  }
+  func_000120B0(obj + 0x150, 0x3f800000, 0, 0);
+  func_00088A50(*((unsigned *) (obj + 0x2c)), 0x3f800000, 1);
+  func_0009C1F0(*((unsigned *) (obj + 0x2c)), 0);
+  func_0006EC00(0x40000000);
+  func_00110060(*((unsigned *) (obj + 0x2c)), data + 0x10);
+  func_00011CB0(data + 0x50, data + 0x10);
 }
 
 #pragma optimize("y", on)
@@ -1234,6 +1300,16 @@ static __declspec(noinline) void func_0002E000(JumpState *volatile self, JumpVec
     if (loop) self->looping = 1;
 }
 
+/* text_00011CB0.cpp's matrix copy: visible here too, so the caller knows it leaves the rest of the query alone. */
+static __declspec(noinline) void jump_known_copy(int *volatile to, int *volatile from)
+{
+    int *d = to, *s = from;
+    d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3];
+    d[4] = s[4]; d[5] = s[5]; d[6] = s[6]; d[7] = s[7];
+    d[8] = s[8]; d[9] = s[9]; d[10] = s[10]; d[11] = s[11];
+    d[12] = s[12]; d[13] = s[13]; d[14] = s[14]; d[15] = s[15];
+}
+
 /* Turns the distance really moved back into a fall speed when something stopped the fall. */
 static __forceinline void jump_stop_fall(JumpState *self, float moved)
 {
@@ -1261,7 +1337,11 @@ static __declspec(noinline) void func_000459C0(float (*tri)[4], float *normal)
 #pragma optimize("y", on)
 void _func_00030F10(JumpObject *object, JumpState *self)
 {
-#define K (4 + 0x40000)
+#define K (4 + 0x40000 + 0x8000000 + 0x20000)
+#define S1 static
+#define S2 static
+#define ROPE_FIRST
+#define LAND_COPY
 #include "jump_state.h"
 }
 #pragma optimize("y", off)
