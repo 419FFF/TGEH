@@ -500,8 +500,7 @@
     "-/arch:SSE"
   ],
   "src/auto/text_0009E450.cpp": [
-    "-/arch:SSE",
-    "/G6"
+    "-/arch:SSE"
   ],
   "src/auto/text_0009F370.cpp": [
     "-/arch:SSE"
@@ -886,6 +885,9 @@
   ],
   "src/auto/text_00118240.cpp": [
     "/GS"
+  ],
+  "src/auto/text_001191E0.cpp": [
+    "-/arch:SSE"
   ],
   "src/auto/text_0011A190.cpp": [
     "-/arch:SSE"
