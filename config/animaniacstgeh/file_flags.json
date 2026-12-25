@@ -947,6 +947,9 @@
   "src/auto/text_0011A6A0.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_0011B080.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_0011C710.cpp": [
     "-/arch:SSE"
   ],
