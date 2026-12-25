@@ -4,12 +4,13 @@
 
 static __forceinline unsigned int CountAnims(const int *anims)
 {
+  unsigned int n = 1;
   if (anims[1] != 0) {
+    n = 2;
     if (anims[2] != 0)
-      return 3;
-    return 2;
+      n = 3;
   }
-  return 1;
+  return n;
 }
 
 char func_0004F9B0(int param_1, int param_2, unsigned char param_3)
