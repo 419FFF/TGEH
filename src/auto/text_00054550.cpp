@@ -18,20 +18,39 @@ void func_00054550(int a,int b){
   t=*(int*)(b+0x74);
   if(r>*(float*)&t)*(float*)(b+0x188)=(float)r;else *(int*)(b+0x188)=t;
 }
-#pragma optimize("", on)
-void _func_00054620(int param_1,int param_2)
+void _func_00054620(int p1, int p2)
 {
- int _func_00110060(...); int _func_0012F7A0(...);
- int local[32]; int trip[3]; int count, i; int *p;
- *(int *)(param_2+0x98)=0x57;
- trip[0]=*(int *)(param_1+0xe8); trip[2]=*(int *)(param_1+0xf0); trip[1]=0;
- _func_00110060(*(int *)(param_1+0x2c),local);
- _func_0012F7A0(trip,local);
- *(int *)(param_2+0x138)=trip[0]; *(int *)(param_2+0x13c)=trip[1]; *(int *)(param_2+0x140)=trip[2];
- *(unsigned char *)(param_2+0x12c)=0xff;
- p=*(int **)(*(int *)(param_2+0x68)+8); count=p[0xd4/4]; i=0;
- while(i<count) { if(param_1==*(int *)(*(int *)(p[0xd8/4])+i*8)) *(unsigned char *)(param_2+0x12c)=(unsigned char)i; ++i; }
+  int _func_00110060(...);
+  int _func_0012F7A0(...);
+  __declspec(align(16)) float local[16];
+  int trip[4];
+  int i;
+  int q;
+  int *out;
+  *(int *)(p2 + 0x98) = 0x57;
+  trip[0] = *(int *)(p1 + 0xe8);
+  trip[2] = *(int *)(p1 + 0xf0);
+  trip[1] = 0;
+  _func_00110060(*(int *)(p1 + 0x2c), local);
+  _func_0012F7A0(trip, local);
+  {
+    int x = trip[0];
+    int y = trip[1];
+    int z = trip[2];
+    out = (int *)(p2 + 0x138);
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
+  }
+  q = *(int *)(p2 + 0x68);
+  *(unsigned char *)(p2 + 0x12c) = 0xff;
+  for (i = 0; i != *(int *)(*(int *)(*(int *)(p2 + 0x68) + 8) + 0xd4); i++) {
+    if (p1 == *(int *)(*(int *)(*(int *)(q + 8) + 0xd8) + i * 8)) {
+      *(unsigned char *)(p2 + 0x12c) = (unsigned char)i;
+    }
+  }
 }
+#pragma optimize("", on)
 
 #pragma optimize("y", on)
 void func_000546E0(char *a, char *s)
