@@ -171,11 +171,14 @@ unsigned char func_00123190(float *p, float *lo, float *hi, int arg)
   return 1;
 }
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 void _func_00123370(int *p, int q)
 {
-  extern float D_001D27B8, D_001DF674, D_001D27EC;
+  extern float D_001D27B8, D_001DF674;
+  static float D_001D27EC;
   char func_00123190(...);
-  float vec3_length(...);
+  float func_0012E940(...);
   float *f = (float *)p;
   float a[4], b[4];
   if (f[13] < D_001D27B8) {
@@ -188,19 +191,17 @@ void _func_00123370(int *p, int q)
     b[2] = -3.4028235e+38f;
     *(int *)&b[3] = 0x3f800000;
     if (func_00123190(*p, a, b, q) && !(a[0] > D_001DF674)) {
-      float *v = f + 5;
       f[9] = (b[0] + a[0]) * D_001D27EC;
+      *(int *)&f[12] = 0x3f800000;
       f[10] = (b[1] + a[1]) * D_001D27EC;
       f[11] = (b[2] + a[2]) * D_001D27EC;
-      *(int *)&f[12] = 0x3f800000;
-      v[0] = (b[0] - a[0]) * D_001D27EC;
+      f[5] = (b[0] - a[0]) * D_001D27EC;
       f[6] = (b[1] - a[1]) * D_001D27EC;
       f[7] = (b[2] - a[2]) * D_001D27EC;
-      f[13] = vec3_length(v);
+      f[13] = func_0012E940(f + 5);
     }
   }
 }
-
 extern int D_00325314;
 void func_00123480(int,int);
 void func_00123480(int p,int flag){int idx;int x;int child;idx=*(unsigned char*)(p+0x22);x=*(int*)((char*)&D_00325314+idx*0x1c);if(x){if(flag)*(unsigned short*)(p+0x20)|=0x80;else *(unsigned short*)(p+0x20)&=~0x80;}child=*(int*)(p+0x28);while(child){func_00123480(*(int*)child,flag);child=*(int*)(child+0xc);}}
