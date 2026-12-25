@@ -65,7 +65,7 @@ struct BoardPos { char side, layer, x, y; };
 struct BoardBlock { BoardPos pos; int unk4; int active; char unkC[0x10]; };
 
 /* func_000D72B0's body (text_000D65D0.cpp): the compiler has to see that it leaves the x87 stack alone. */
-static __declspec(noinline) char *func_000D72B0(BoardPos *from, BoardPos *to, char dx, char dy)
+__declspec(noinline) char *func_000D72B0(BoardPos *from, BoardPos *to, char dx, char dy)
 {
   extern char D_0031E50C;
   extern char D_001E5520;
