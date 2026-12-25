@@ -197,6 +197,10 @@
         JumpVec input;
 #define x input.x
 #define y input.y
+#elif K & 0x20000
+        float input[2];
+#define x input[0]
+#define y input[1]
 #else
         float x, y;
 #endif
