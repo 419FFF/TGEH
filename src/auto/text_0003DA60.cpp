@@ -73,7 +73,7 @@ struct MoveQuery {
 };
 
 /* text_0002DF20.cpp's function: its body has to be visible here (the caller keeps a value in st across it). */
-static __declspec(noinline) void set_box(char *volatile p, Vec3f *volatile a, Vec3f *volatile b, float length, volatile int loop)
+static __declspec(noinline) void func_0002E000(char *volatile p, Vec3f *volatile a, Vec3f *volatile b, float length, volatile int loop)
 {
     /* volatile: all five arguments stay on the stack, as the original passes them. */
     ((float *)p)[0x1e4 / 4] = length;
