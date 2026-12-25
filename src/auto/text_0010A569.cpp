@@ -8,7 +8,7 @@ extern "C" int **__imp__LaunchDataPage;
 struct XSTR_0010A86C { unsigned short Length, MaximumLength; char *Buffer; };
 extern "C" XSTR_0010A86C *__imp__XeImageFileName;
 extern "C" __declspec(dllimport) int __stdcall RtlNtStatusToDosError(int);
-extern "C" __declspec(dllimport) void __stdcall HalReturnToFirmware(unsigned long);
+extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall HalReturnToFirmware(unsigned long);
 extern "C" int (__stdcall *__imp__IoDeleteSymbolicLink)(void *);
 extern "C" int (__stdcall *__imp__IoCreateSymbolicLink)(void *, void *);
 extern "C" void *memset(void *, int, unsigned int);
