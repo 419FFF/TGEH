@@ -294,8 +294,22 @@ created:
 #undef C
 #define C f->child[i]
 #endif
-#if V & 2097152
-        if (obj == (char*)D_00308158 && (t = find_named(C.str)) != 0)
+  #if V & 67108864
+          parent = attach_model(obj, C.str);
+          if (0)
+  #elif V & 134217728
+          parent = attach_model_child(obj, &C);
+          if (0)
+  #elif V & 268435456
+          if (obj == (char*)D_00308158 && *C.str != 0) {
+            t = func_000F91D0(C.str);
+            if (t == 0) goto own;
+            parent = *(int*)(t + 0xe0);
+          } else
+  own:      parent = *(int*)(obj + 0x2c);
+          if (0)
+  #elif V & 2097152
+          if (obj == (char*)D_00308158 && (t = find_named(C.str)) != 0)
 #elif V & 524288
         if (obj == (char*)D_00308158 && *C.str != 0) {
           t = func_000F91D0(C.str);
