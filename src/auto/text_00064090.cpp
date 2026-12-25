@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
+struct V3_00064DF0 { float x, y, z; };
 struct Ent_00064210 { int obj; float f; char flag; char pad[3]; };
 extern float D_002F7340;
 extern float D_001E461C;
@@ -327,10 +328,10 @@ void func_00064B50(int a, char b, char c)
  extern int D_002F769C; extern int D_002F76A0;
  switch (D_002F769C) {
  case 4:
-  if (b || c) D_002F76A0 = 3 + (D_002F76A0 == 3) * 4;
+  if (b || c) D_002F76A0 = D_002F76A0 == 3 ? 7 : 3;
   break;
  case 1:
-  if (b || c) D_002F76A0 = 1 + (D_002F76A0 == 1);
+  if (b || c) D_002F76A0 = D_002F76A0 == 1 ? 2 : 1;
   break;
  case 2:
   if (b) {
@@ -347,7 +348,7 @@ void func_00064B50(int a, char b, char c)
   }
   break;
  case 5:
-  if (b || c) D_002F76A0 = 4 + (((D_002F76A0 != 4) - 1) & 3);
+  if (b || c) D_002F76A0 = D_002F76A0 == 4 ? 7 : 4;
   break;
  case 6:
   if (b) {
@@ -356,18 +357,18 @@ void func_00064B50(int a, char b, char c)
    switch (D_002F76A0) { case 4: D_002F76A0 = 7; break; case 7: D_002F76A0 = 8; break; case 8: D_002F76A0 = 4; break; }
   }
   break;
- case 7:
-  if (b) {
-   switch (D_002F76A0) { case 3: D_002F76A0 = 4; break; case 4: D_002F76A0 = 5; break; case 5: D_002F76A0 = 7; break; case 7: D_002F76A0 = 3; break; }
-  } else if (c) {
-   switch (D_002F76A0) { case 3: D_002F76A0 = 7; break; case 4: D_002F76A0 = 3; break; case 5: D_002F76A0 = 4; break; case 7: D_002F76A0 = 5; break; }
-  }
-  break;
  case 8:
   if (b) {
    switch (D_002F76A0) { case 3: D_002F76A0 = 7; break; case 4: D_002F76A0 = 5; break; case 5: D_002F76A0 = 3; break; case 7: D_002F76A0 = 4; break; }
   } else if (c) {
    switch (D_002F76A0) { case 3: D_002F76A0 = 5; break; case 4: D_002F76A0 = 7; break; case 5: D_002F76A0 = 4; break; case 7: D_002F76A0 = 3; break; }
+  }
+  break;
+ case 7:
+  if (b) {
+   switch (D_002F76A0) { case 3: D_002F76A0 = 4; break; case 4: D_002F76A0 = 5; break; case 5: D_002F76A0 = 7; break; case 7: D_002F76A0 = 3; break; }
+  } else if (c) {
+   switch (D_002F76A0) { case 3: D_002F76A0 = 7; break; case 4: D_002F76A0 = 3; break; case 5: D_002F76A0 = 4; break; case 7: D_002F76A0 = 5; break; }
   }
   break;
  }
