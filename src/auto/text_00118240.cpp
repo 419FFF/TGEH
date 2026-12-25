@@ -119,15 +119,14 @@ extern int __cdecl _func_00116A90(int, int, int);
 void __cdecl _func_00118CB0(int *param_1, unsigned int *param_2)
 {
   unsigned int n = _func_0013E9DB(*param_2);
-  char *off = 0;
   *(short *)((char *)param_1 + 6) = 0;
   *param_1 = n;
   _func_00117100();
   param_1[4] = _func_00116A90(n * 0xb8, 1, 1);
-  for (; n > 0; n--) {
-    *(int *)(off + param_1[4]) = _func_00116A90(0x4c, 1, 1);
-    *(int *)(off + param_1[4] + 4) = 0x11;
-    off += 0xb8;
+  struct Entry { int data; int flags; char rest[0xb0]; };
+  for (unsigned int i = 0; i < n; i++) {
+    ((Entry *) param_1[4])[i].data = _func_00116A90(0x4c, 1, 1);
+    ((Entry *) param_1[4])[i].flags = 0x11;
   }
   _func_00117130();
 }

@@ -290,7 +290,7 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
         int size = (commitSize + 0xfff) & ~0xfff;
         commitSize = size;
         if (reserveSize == 0) {
-            size += (int)&D_0000FFFF;
+            size += (int)0xFFFF;
             reserveSize = size & 0xffff0000;
         } else {
             reserveSize = (reserveSize + 0xfff) & ~0xfff;
@@ -525,7 +525,7 @@ SplitFreeBlock:
                                 RemoveFreeBlock(heap, splitBlock2);
                                 heap->TotalFreeSize -= splitBlock2->Size;
                                 freeSize += splitBlock2->Size;
-                                if (freeSize <= (unsigned long)&D_0000FF00) {
+                                if (freeSize <= (unsigned long)0xFF00) {
                                     splitBlock->Size = (unsigned short)freeSize;
                                     if (!(splitBlock->Flags & 0x10))
                                         (splitBlock + freeSize)->PreviousSize = (unsigned short)freeSize;

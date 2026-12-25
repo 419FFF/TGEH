@@ -302,14 +302,15 @@ void func_00120750(char* camera, int* viewport)
     void func_00136480(char*, void*);
     void func_00136510(int, int, int, int);
 
-    unsigned int planeCount = 6;
-    float bounds[4];
+    unsigned int planeCount;
+    volatile float bounds[4];
     D_003292E4 = camera;
     bounds[0] = *(volatile float*)&D_001D2D4C / *(volatile float*)(camera + 0xe4);
+    planeCount = 6;
     bounds[1] = *(volatile float*)&D_001D2D4C / *(volatile float*)(camera + 0xe8);
     bounds[2] = *(volatile float*)&D_001D27B0 / *(volatile float*)(camera + 0xe4);
     bounds[3] = *(volatile float*)&D_001D27B0 / *(volatile float*)(camera + 0xe8);
-    if (camera[0xe0] & 1) {
+    if (*(volatile unsigned char*)(camera + 0xe0) & 1) {
         float x = (*(float*)(camera + 0x104) / *(float*)(camera + 0xe4)) * D_001D2D4C;
         D_00329280 = -1.0f;
         D_00329284 = 0.0f;
@@ -381,14 +382,12 @@ void func_00120750(char* camera, int* viewport)
     else func_00136510(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
 
     char** parent = *(char***)(camera + 0x2c);
-    if (parent && !TestFlags(camera, 8)) {
-        do {
-            camera = *parent;
-            parent = *(char***)(camera + 0x2c);
-        } while (parent);
+    while (parent && !(*(unsigned char*)(camera + 0x20) & 8)) {
+        camera = *parent;
+        parent = *(char***)(camera + 0x2c);
     }
     D_00329380 = 0;
-    _func_00120300(camera, 1, &planeCount, &D_00329280, bounds);
+    _func_00120300(camera, 1, &planeCount, &D_00329280, (float*)bounds);
     ++D_003291C0;
 }
 #pragma optimize("", on)

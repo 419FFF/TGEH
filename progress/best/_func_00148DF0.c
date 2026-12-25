@@ -1,4 +1,4 @@
-/* _func_00148DF0: the closest attempt so far, 49.6% match, by deep-permuter; it belongs in src/auto/text_00148D74.cpp */
+/* _func_00148DF0: the closest attempt so far, 0.0% match, by decompdecomp; it belongs in src/auto/text_00148D74.cpp */
 
 int __fastcall func_00148DF0(unsigned short a)
 {

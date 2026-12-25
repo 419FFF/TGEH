@@ -67,9 +67,10 @@ int __stdcall func_0010B32A(void *name, unsigned long clusterSize)
   unsigned long fatSize;
   unsigned char fat16;
   extern char D_0000FFF0[];
-  struct Layout { static __forceinline int fits(const unsigned __int64 &length, unsigned long superSize, unsigned long clusterSize, unsigned long pageSize, unsigned long &fatSize, unsigned char &fat16) {
-    int ok = 0;
-    if (superSize < length) {
+  struct Layout { static __forceinline int fits(unsigned __int64 length, unsigned long superSize, unsigned long clusterSize, unsigned long pageSize, unsigned long &fatSize, unsigned char &fat16) {
+    if (!(superSize < length))
+      return 0;
+    {
     unsigned long clusters = (unsigned long)(length / clusterSize) + 1;
     extern char D_0000FFF0[];
     if (clusters < (unsigned long)D_0000FFF0) {
@@ -81,13 +82,10 @@ int __stdcall func_0010B32A(void *name, unsigned long clusterSize)
     }
     fatSize = (fatSize + pageSize - 1) & ~(pageSize - 1);
     unsigned __int64 remaining = length - superSize;
-    if (fatSize <= remaining) {
-      remaining -= fatSize;
-      if (clusterSize <= remaining)
-        ok = 1;
+    if (fatSize <= remaining && clusterSize <= (remaining -= fatSize))
+      return 1;
     }
-    }
-    return ok;
+    return 0;
   } };
   if (!Layout::fits(partition.length, superSize, clusterSize, pageSize, fatSize, fat16)) {
     NtClose(file);

@@ -115,7 +115,6 @@ void func_00028F60(int param_1)
     int func_001364D0(...);
     int func_0007E420(char *, Vec2 *, Vec2 *, float);
     int func_0007E5C0(...);
-    void func_00028EF0(int, unsigned int, unsigned int, unsigned int);
     Node *node;
     Object *object;
     int *child;
@@ -135,7 +134,7 @@ void func_00028F60(int param_1)
             dt = D_0032923C - object->lastTime;
             object->lastTime = D_0032923C;
         }
-        if (object->type != (int)&D_0000FFFF) {
+        if (object->type != (int)0xFFFF) {
             func_0011FED0(object->model, &matrix);
             switch (object->type) {
             case 0:
@@ -174,9 +173,9 @@ void func_00028F60(int param_1)
                     func_00028EF0(object->model, (unsigned int)&matrix, 1, 0);
                     if ((double)D_001D27B8 == (double)object->timer) {
                         if (object->minX < D_001D2888) {
+                            min.x = object->minX;
                             min.y = object->minY;
                             max.x = object->maxX;
-                            min.x = object->minX;
                             max.y = object->maxY;
                             func_0007E420(object->box, &max, &min, 50.0f);
                         }

@@ -1,4 +1,4 @@
-/* _func_00042150: the closest attempt so far, 73.2% match, by claude-opus-medium-2; it belongs in src/auto/text_00042150.cpp */
+/* _func_00042150: the closest attempt so far, 73.6% match, by decompdecomp; it belongs in src/auto/text_00042150.cpp */
 
 void func_00042150(int param_1, int *param_2)
 {

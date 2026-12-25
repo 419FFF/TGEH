@@ -15,16 +15,16 @@ void func_00042150(int param_1, int *param_2)
   extern char D_001D2968, D_002EDDE8;
   char func_000A21A0(int);
   float func_000A2310(int);
-  void anim_play(int, int, int, int, int, int);
+  void func_000A22B0(int, int, int, int, int, int);
   void func_000A2350(int, float);
-  int anim_is_playing(int);
+  int func_000A2370(int);
   void func_000A1D10(int, int, int, void *, float, int);
   int func_000A1F50(int);
   void func_00036970(int, int *);
   char func_00040150(int);
   char func_0002D4F0(void);
   void func_000A1C00(int);
-  int *object_get_property(int, void *, int);
+  int *func_0009C7A0(int, void *, int);
   void func_0002D670(int);
   void func_0002E300(void);
   void func_0006D7A0(int, int *, int *);
@@ -45,13 +45,13 @@ void func_00042150(int param_1, int *param_2)
     if (func_000A21A0(param_2[0xc4])) {
       f = func_000A2310(param_1 + 0x64);
       r = **(int **)(*(int *)(param_1 + 0x84) + 0x10);
-      anim_play(param_1 + 0x64, 1, *(unsigned short *)(r + 0x18), *(unsigned short *)(r + 0x1a), *(int *)(r + 0x1c), 0);
+      func_000A22B0(param_1 + 0x64, 1, *(unsigned short *)(r + 0x18), *(unsigned short *)(r + 0x1a), *(int *)(r + 0x1c), 0);
       func_000A2350(param_1 + 0x64, f);
       param_2[0xc5] = 1;
     }
     break;
   case 1:
-    if (anim_is_playing(param_1 + 0x64) == 0) {
+    if (func_000A2370(param_1 + 0x64) == 0) {
       q = (int *)param_2[0xc6];
       if (q != 0)
         func_000A1D10(param_2[0xc4], 1, q[0], (void *)q[1], *(float *)&q[2], 0);
@@ -91,17 +91,17 @@ void func_00042150(int param_1, int *param_2)
     flag = 1;
   if (func_0002D4F0() || flag) {
     func_000A1C00(param_2[0xc4]);
-    q = object_get_property(param_1, &D_001D2968, 0);
-    anim_play(param_1 + 0x64, 1, q[0], q[1], q[2], 0);
+    q = func_0009C7A0(param_1, &D_001D2968, 0);
+    func_000A22B0(param_1 + 0x64, 1, q[0], q[1], q[2], 0);
     return;
   }
   func_0002D670(param_1);
   for (i = 0; i < (unsigned int)D_00307D08[3]; i++) {
     if ((double)D_001D27B8 != (double)*(float *)(D_00307D08[4] + i * 0x18)) {
-      object_get_property(param_1, &D_001D2968, 0);
+      func_0009C7A0(param_1, &D_001D2968, 0);
       func_000A1C00(param_2[0xc4]);
-      q = object_get_property(param_1, &D_001D2968, 0);
-      anim_play(param_1 + 0x64, 1, q[0], q[1], q[2], 0);
+      q = func_0009C7A0(param_1, &D_001D2968, 0);
+      func_000A22B0(param_1 + 0x64, 1, q[0], q[1], q[2], 0);
       param_2[0] = 2;
       param_2[0x27] = 0;
       return;

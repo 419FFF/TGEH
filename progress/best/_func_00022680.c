@@ -1,4 +1,4 @@
-/* _func_00022680: the closest attempt so far, 78.1% match, by deep-permuter; it belongs in src/auto/text_00022650.cpp */
+/* _func_00022680: the closest attempt so far, 83.0% match, by decompdecomp; it belongs in src/auto/text_00022650.cpp */
 
 void _func_00022680(unsigned int *out, unsigned int *src, int param3, unsigned int param4)
 {

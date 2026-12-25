@@ -184,6 +184,7 @@ void func_0006C850(uint *param_1, int *param_2)
     if (func_0006B690(&cur, &world, param_2[0xb], param_1 + 7, param_1 + 10, param_2[4], &out, 20.0f, &tri, &found) && ((found == 0) || (found[0x13] != 0x22)))
     {
       char *hit = found;
+
       func_00011CB0(param_1 + 0x14, &out);
       func_00011CB0((void *) (*param_2), &out);
       param_1[0x10] |= 1;
@@ -354,9 +355,10 @@ void func_0006C850(uint *param_1, int *param_2)
       u32 bestSet;
       int first = 0;
       int end;
-      for (int s = 0; s != count; s++, first = end)
+      for (int s = 0; s != count; ++s, first = end)
       {
-        end = first + sizes[s];
+        int *size = &sizes[s];
+        end = first + *size;
         for (i = first; i != end; i++)
         {
           V3 *v = (V3 *) (tris + (i * 0x40));

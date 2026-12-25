@@ -1,4 +1,4 @@
-/* _func_0005F8E0: the closest attempt so far, 88.9% match, by deep-permuter; it belongs in src/auto/text_0005F8E0.cpp */
+/* _func_0005F8E0: the closest attempt so far, 92.0% match, by decompdecomp; it belongs in src/auto/text_0005F8E0.cpp */
 
 bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
 {

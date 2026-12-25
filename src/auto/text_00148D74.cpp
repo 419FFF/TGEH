@@ -78,8 +78,9 @@ int __fastcall func_00148DF0(unsigned short a)
     new_var6 = (new_var2 = new_var7);
     new_var3 = new_var3 ^ (new_var8 = (new_var5 = new_var6));
     new_var6 = new_var3;
+    new_var2 = (new_var9 = new_var6) & 0xFFFFFFFF;
     new_var6 = (new_var11 = (((((((new_var12 & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF);
-    new_var12 = (new_var9 = new_var6) & 0xFFFFFFFF;
+    new_var12 = new_var2;
     new_var = new_var6;
   }
   if (new_var)
@@ -87,3 +88,18 @@ int __fastcall func_00148DF0(unsigned short a)
   }
   return new_var;
 }
+
+extern "C" unsigned long __cdecl _exception_code(void);
+extern "C" int __stdcall func_00148DFA(int *p)
+{
+    int result;
+    __try {
+        int v = *(volatile int *)p;
+        result = 1;
+    }
+    __except (_exception_code() == 0xc0000005) {
+        result = 0;
+    }
+    return result;
+}
+

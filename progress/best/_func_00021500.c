@@ -1,4 +1,4 @@
-/* _func_00021500: the closest attempt so far, 96.7% match, by claude-sonnet-5-6-medium-5; it belongs in src/auto/text_00021430.cpp */
+/* _func_00021500: the closest attempt so far, 99.3% match, by claude-sonnet-5-6-medium-5; it belongs in src/auto/text_00021430.cpp */
 
 void func_00021500(int o)
 {
@@ -40,21 +40,10 @@ void func_00021500(int o)
         s->state = 1;
       case 1:
       {
-        s->position.x = s->initial.x;
-        s->position.y = s->initial.y;
-        s->position.z = s->initial.z;
-        s->speed.x = s->velocity.x;
-        s->speed.y = s->velocity.y;
-        s->speed.z = s->velocity.z;
-        int *p = func_0009C7A0(o, &D_001D32A0, 0);
-        s->rotation.x = p[0];
-        s->rotation.y = p[1];
-        s->rotation.z = p[2];
-        float z = func_00131760() * s->range[2] + s->base[2];
-        float y = func_00131760() * s->range[1] + s->base[1];
-        s->spin[0] = func_00131760() * s->range[0] + s->base[0];
-        s->spin[1] = y;
-        s->spin[2] = z;
+        copy21500(&s->position, &s->initial);
+        copy21500(&s->speed, &s->velocity);
+        copy21500(&s->rotation, (Vector21500 *) func_0009C7A0(o, &D_001D32A0, 0));
+        set21500(s->spin, func_00131760() * s->range[0] + s->base[0], func_00131760() * s->range[1] + s->base[1], func_00131760() * s->range[2] + s->base[2]);
         s->state = 2;
       }
       case 2:

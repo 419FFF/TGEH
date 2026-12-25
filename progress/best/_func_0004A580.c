@@ -1,4 +1,4 @@
-/* _func_0004A580: the closest attempt so far, 99.8% match, by claude-sonnet-5-6-medium-3; it belongs in src/auto/text_000498E0.cpp */
+/* _func_0004A580: the closest attempt so far, 99.8% match, by claude-opus-5-6-low-2; it belongs in src/auto/text_000498E0.cpp */
 
 void _func_0004A580(int a)
 {
@@ -185,7 +185,8 @@ void _func_0004A580(int a)
         break;
     case 11: {
         struct H { static __forceinline float mul(float x, float y) { return x * y; } };
-        float reach = H::mul(func_00047C90(a, 0, 0), func_00047C90(a, 0, 0));
+        v[1] = func_00047C90(a, 0, 0);
+        float reach = H::mul(func_00047C90(a, 0, 0), v[1]);
         float own = length_sq_xz((float *)(a + 0x30));
         if (reach <= length_sq_xz((float *)(g_player + 0x30)) + own) {
             if (reach < own) {

@@ -68,10 +68,11 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
     if (count) {
         for (unsigned int pass = 0; pass < 10; ++pass) {
             float nearest = range;
-            int index = -1;
+            volatile int index = -1;
             CameraTriangle *triangle = triangles;
-            for (unsigned int j = 0; j < count; ++j, ++triangle) {
-                CameraVec *last = &triangle->vertices[2];
+            for (unsigned int j = 0; j < count; ++j) {
+                CameraVec *last = &triangles[j].vertices[2];
+                triangle = &triangles[j];
                 vec3_sub(&edgeA, last - 1, triangle);
                 vec3_sub(&edgeB, last, triangle);
                 func_0012EE00(&normal, &edgeA, &edgeB);
@@ -83,9 +84,10 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
                     index = j;
                 }
             }
-            if (index == -1)
+            int hit = index;
+            if (hit == -1)
                 break;
-            triangle = &triangles[index];
+            triangle = triangles + hit;
             vec3_sub(&bestEdgeA, &triangle->vertices[1], triangle);
             vec3_sub(&bestEdgeB, &triangle->vertices[2], triangle);
             func_0012EE00(&normal, &bestEdgeA, &bestEdgeB);

@@ -1,4 +1,4 @@
-/* _func_00122D70: the closest attempt so far, 94.4% match, by permuter; it belongs in src/auto/text_00122D70.cpp */
+/* _func_00122D70: the closest attempt so far, 97.4% match, by deep-permuter; it belongs in src/auto/text_00122D70.cpp */
 
 void func_00122D70(Anim122 *p)
 {
@@ -8,7 +8,6 @@ void func_00122D70(Anim122 *p)
   extern float D_001E7D4C;
   void func_0013CDE0(Anim122 *);
   float func_00131220(float);
-  float new_var;
   float func_00122AF0(float, float);
   char *func_00116E50(char *, unsigned int, int, int);
   void func_0013D070(Anim122 *, unsigned int);
@@ -54,7 +53,7 @@ void func_00122D70(Anim122 *p)
       if (len > D_001D27B8)
       {
         r = func_00131220(len);
-        s = func_00122AF0(r, *((float *) (&p->chans[0].target))) / r;
+        s = func_00122AF0(r, *(&p->chans[0].target)) / r;
         p->chans[0].value = s * p->chans[0].value;
         p->chans[1].value = s * p->chans[1].value;
       }
@@ -70,8 +69,7 @@ void func_00122D70(Anim122 *p)
       {
         if ((((i != 0) && (i != 1)) && (i != 2)) && (i != 3))
         {
-          new_var = p->chans[i].value;
-          p->chans[i].value = func_00122AF0(new_var, *((float *) (&p->chans[i].target)));
+          p->chans[i].value = func_00122AF0(p->chans[i].value, *((float *) (&p->chans[i].target)));
         }
       }
 
@@ -133,8 +131,7 @@ void func_00122D70(Anim122 *p)
 
   for (i = 0; i < p->ntrig; i++)
   {
-    t = &p->trigs[i];
-    if ((((t->weight > D_001D27B8) && (!t->done)) && (((&p->trigs[i])->length + (&p->trigs[i])->start) < D_0032923C)) && (i < p->ntrig))
+    if ((((p->trigs[i].weight > D_001D27B8) && (!p->trigs[i].done)) && ((p->trigs[i].length + p->trigs[i].start) < D_0032923C)) && (i < p->ntrig))
     {
       func_0013D070(p, i);
       *((int *) (&p->trigs[i].weight)) = 0;

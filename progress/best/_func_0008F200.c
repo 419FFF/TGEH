@@ -1,4 +1,4 @@
-/* _func_0008F200: the closest attempt so far, 83.3% match, by deep-permuter; it belongs in src/auto/text_0008E780.cpp */
+/* _func_0008F200: the closest attempt so far, 83.3% match, by deep-permuter; it belongs in src/auto/text_0008D870.cpp */
 
 void func_0008F200(int obj, int arg)
 {

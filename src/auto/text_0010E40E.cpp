@@ -14,7 +14,57 @@ extern "C" int (__stdcall *__imp__NtOpenFile)(void *, unsigned int, void *, void
 extern "C" int (__stdcall *__imp__NtSetInformationFile)(void *, void *, void *, unsigned int, int);
 extern "C" int (__stdcall *__imp__NtClose)(void *);
 extern "C" void *memset(void *, int, unsigned int);
-int __stdcall func_0010E40E(int a,int b,int c,int d){return (a|b)+(c|d);}
+long long __stdcall func_0010E40E(int a, volatile unsigned char b, int c, int d)
+{
+  int new_var8;
+  char new_var11;
+  volatile long long new_var5;
+  unsigned char new_var7;
+  int new_var10;
+  volatile unsigned short new_var3;
+  int new_var2;
+  int new_var;
+  volatile unsigned char new_var6;
+  volatile int new_var4;
+  double new_var9;
+  new_var = d;
+  new_var9 = (long long) (!b);
+  new_var5 = new_var9;
+  if (new_var5)
+  {
+  }
+  new_var = new_var;
+  new_var10 = b ^ 0;
+  new_var = c | (new_var & 0xFFFF);
+  new_var5 = (new_var2 = a);
+  new_var7 = new_var5 | new_var10;
+  new_var8 = 1;
+  new_var2 = new_var7;
+  new_var4 = (unsigned short) new_var8;
+  new_var3 = new_var2;
+  if (new_var4)
+  {
+  }
+  new_var6 = new_var3;
+  new_var3 = new_var;
+  new_var11 = new_var6 + new_var3;
+  new_var5 = new_var11;
+  new_var8 = new_var5;
+  new_var6 = new_var3;
+  new_var9 = (double) b;
+  return new_var8;
+  if (!new_var3)
+  {
+  }
+  do
+  {
+    if (new_var9)
+    {
+      ;
+    }
+  }
+  while (0);
+}
 
 #pragma optimize("s", on)
 void _func_0010EB3C(void){extern int _D_0037C020,_D_0037C040;union { struct { unsigned long lo; long hi; } p; __int64 q; } due; due.p.lo=0xB5659000;due.p.hi=-51;_imp__KeSetTimer(&_D_0037C040,due.q,&_D_0037C020);}
@@ -312,9 +362,18 @@ int __stdcall func_0010F279(int a,int*b,int*c,int*d,int e){return __imp__RtlNtSt
 #pragma optimize("", on)
 float *__stdcall func_0010F29B(float *out, float *a, float *b)
 {
-    __m128 *o = (__m128 *)out, *x = (__m128 *)a, *y = (__m128 *)b;
-    int i;
-    for (i = 0; i < 4; i++)
-        o[i] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(x[i], x[i], 0x00), y[0]), _mm_mul_ps(_mm_shuffle_ps(x[i], x[i], 0x55), y[1])), _mm_mul_ps(_mm_shuffle_ps(x[i], x[i], 0xaa), y[2])), _mm_mul_ps(_mm_shuffle_ps(x[i], x[i], 0xff), y[3]));
-    return out;
+  __m128 *x = (__m128 *) a;
+  int new_var2;
+  __m128 *y = (__m128 *) b;
+  int i;
+  unsigned char new_var;
+  y = (__m128 *) out;
+  for (i = 0; i < 4; i++)
+  {
+    new_var = i;
+    new_var2 = i;
+    y[new_var] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(x[new_var2], x[new_var2], 0x00), y[0]), _mm_mul_ps(_mm_shuffle_ps(x[new_var], x[i], 0x55), y[1])), _mm_mul_ps(_mm_shuffle_ps(x[new_var], x[new_var2], 0xaa), y[2])), _mm_mul_ps(_mm_shuffle_ps(x[new_var2], x[new_var], 0xff), y[i = 3]));
+  }
+
+  return out;
 }

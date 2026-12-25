@@ -1,134 +1,85 @@
-/* _func_00113F50: the closest attempt so far, 93.7% match, by deep-permuter; it belongs in src/auto/text_00113780.cpp */
+/* _func_00113F50: the closest attempt so far, 97.9% match, by claude-sonnet-5-6-medium-1; it belongs in src/auto/text_00113780.cpp */
 
 void _func_00113F50(unsigned int *p1, int *p2, unsigned int p3, int **p4, int *p5, float p6, char *p7, char *p8, float *p9)
 {
-    int func_0012E590(...);
-  void func_0012FA20(float *, float *, float, float *, float);
-  __declspec(align(16)) float res[16];
-  __declspec(align(16)) float mats[64][16];
-  unsigned int i;
-  float new_var;
-  unsigned int hi = (p3 >> 8) * p1[1];
-  p3 &= 0xff;
-  for (i = 0; i < p1[1]; i++)
-  {
-    unsigned int idx = *((((unsigned char *) p1) + 0xc) + i);
-    char *e = ((char *) p1[2]) + (idx * 0xf0);
-    int parent = *((int *) (e + 0x2c));
-    unsigned char m = 0;
-    if ((p4[0] != 0) && ((*((int *) (((char *) p4[0]) + (idx * 4)))) != 0))
-    {
-      m = 1;
-    }
-    if ((p4[1] != 0) && ((*((int *) (((char *) p4[1]) + (idx * 4)))) != 0))
-    {
-      m |= 2;
-    }
-    switch (m)
-    {
-      case 0:
-        func_0012AE40(p2[idx + hi], p3, res);
-        break;
-
-      new_var = D_001D27B0;
-      case 1:
-
-      case 2:
-      {
-        __declspec(align(16)) __declspec(align(16)) float A[16];
-        __declspec(align(16)) __declspec(align(16)) float B[16];
-        __declspec(align(16)) float tmp[16];
-        int k = (unsigned char) (m - 1);
-        int *q = p5 + (k * 4);
-        func_0012AE40(((int **) p4)[k][idx], q[0], A);
-        func_0012AE40(((int **) p4)[k][idx], q[1], B);
-        if ((((float *) q)[2] + ((float *) q)[3]) > D_001D3340)
-        {
-          func_0012FA20(res, A, ((float *) q)[2], B, ((float *) q)[3]);
+    void func_0012FA20(float *, float *, float, float *, float);
+    AnimModel *model = (AnimModel *)p1;
+    AnimLayer *layers = (AnimLayer *)p5;
+    AnimMatrix result;
+    AnimMatrix local;
+    AnimMatrix world[64];
+    AnimMatrix pose;
+    AnimMatrix nextPose;
+    AnimMatrix temp;
+    AnimMatrix poseA;
+    AnimMatrix poseB;
+    AnimMatrix temp2;
+    AnimMatrix blendA;
+    AnimMatrix blendB;
+    unsigned int i;
+    unsigned int set = (p3 >> 8) * model->boneCount;
+    p3 &= 0xff;
+    for (i = 0; i < model->boneCount; i++) {
+        unsigned char bone = model->boneOrder[i];
+        int parent = model->bones[bone].parent;
+        unsigned char mask = 0;
+        if (p4[0] != 0 && ((int *)p4[0])[bone] != 0) mask = 1;
+        if (p4[1] != 0 && ((int *)p4[1])[bone] != 0) mask |= 2;
+        switch (mask) {
+        case 0:
+            func_0012AE40(p2[set + bone], p3, &result);
+            break;
+        case 1:
+        case 2:
+            mask--;
+            func_0012AE40(((int **)p4)[mask][bone], layers[mask].frame, &pose);
+            func_0012AE40(((int **)p4)[mask][bone], layers[mask].nextFrame, &nextPose);
+            if (layers[mask].weight + layers[mask].nextWeight > D_001D3340) {
+                func_0012FA20(result.m[0], pose.m[0], layers[mask].weight, nextPose.m[0], layers[mask].nextWeight);
+            } else {
+                func_0012FA20(temp.m[0], pose.m[0], layers[mask].weight, nextPose.m[0], layers[mask].nextWeight);
+                func_0012AE40(p2[set + bone], p3, &pose);
+                func_0012FA20(result.m[0], temp.m[0], 1.0f, pose.m[0], D_001D27B0 - (layers[mask].weight + layers[mask].nextWeight));
+            }
+            break;
+        case 3:
+            func_0012AE40(((int **)p4)[0][bone], layers[0].frame, &poseA);
+            func_0012AE40(((int **)p4)[0][bone], layers[0].nextFrame, &poseB);
+            if (layers[0].weight + layers[0].nextWeight > D_001D3340) {
+                func_0012FA20(blendA.m[0], poseA.m[0], layers[0].weight, poseB.m[0], layers[0].nextWeight);
+            } else {
+                func_0012FA20(temp2.m[0], poseA.m[0], layers[0].weight, poseB.m[0], layers[0].nextWeight);
+                func_0012AE40(p2[set + bone], p3, &poseA);
+                func_0012FA20(blendA.m[0], temp2.m[0], 1.0f, poseA.m[0], D_001D27B0 - (layers[0].weight + layers[0].nextWeight));
+            }
+            func_0012AE40(((int **)p4)[1][bone], layers[1].frame, &poseA);
+            func_0012AE40(((int **)p4)[1][bone], layers[1].nextFrame, &poseB);
+            if (layers[1].weight + layers[1].nextWeight > D_001D3340) {
+                func_0012FA20(blendB.m[0], poseA.m[0], layers[1].weight, poseB.m[0], layers[1].nextWeight);
+            } else {
+                func_0012FA20(temp2.m[0], poseA.m[0], layers[1].weight, poseB.m[0], layers[1].nextWeight);
+                func_0012AE40(p2[set + bone], p3, &poseA);
+                func_0012FA20(blendB.m[0], temp2.m[0], 1.0f, poseA.m[0], D_001D27B0 - (layers[1].weight + layers[1].nextWeight));
+            }
+            func_0012FA20(result.m[0], blendA.m[0], p6, blendB.m[0], D_001D27B0 - p6);
+            break;
         }
-        else
-        {
-          func_0012FA20(tmp, A, ((float *) q)[2], B, ((float *) q)[3]);
-          func_0012AE40(p2[idx + hi], p3, A);
-          func_0012FA20(res, tmp, 1.0f, A, D_001D27B0 - (((float *) q)[3] + ((float *) q)[2]));
+        if (parent == -1) {
+            func_0012F160(&world[bone], &result, model->bones[bone].local);
+            copyRow3(world[bone].m[3], result.m[3]);
+        } else {
+            func_0012F160(&local, &result, model->bones[bone].local);
+            func_0012F160(&world[bone], &local, &world[parent]);
+            func_0012F730(world[bone].m[3], result.m[3], &world[parent]);
         }
-        break;
-      }
-
-      case 3:
-      {
-        float A[16];
-        float B[16];
-        __declspec(align(16)) float base[16];
-        __declspec(align(16)) float R1[16];
-        __declspec(align(16)) float R2[16];
-        func_0012AE40(((int **) p4)[0][idx], p5[0], A);
-        func_0012AE40(((int **) p4)[0][idx], p5[1], B);
-        if ((((float *) p5)[2] + ((float *) p5)[3]) > D_001D3340)
-        {
-          func_0012FA20(R1, A, ((float *) p5)[2], B, ((float *) p5)[3]);
+        if (p7 != 0 && p7[bone] != 0) {
+            func_0012F270(&world[bone], p8 + bone * 0x40);
+            func_0012E590(world[bone].m[3], p8 + bone * 0x40 + 0x30);
         }
-        else
-        {
-          func_0012FA20(R1, A, ((float *) p5)[2], B, ((float *) p5)[3]);
-          func_0012AE40(p2[idx + hi], p3, base);
-          func_0012FA20(R1, R1, 1.0f, base, D_001D27B0 - (((float *) p5)[3] + ((float *) p5)[2]));
-        }
-        func_0012AE40(((int **) p4)[1][idx], p5[4], A);
-        func_0012AE40(((int **) p4)[1][idx], p5[5], B);
-        if ((((float *) p5)[6] + ((float *) p5)[7]) > D_001D3340)
-        {
-          func_0012FA20(R2, A, ((float *) p5)[6], B, ((float *) p5)[7]);
-        }
-        else
-        {
-          func_0012FA20(R2, A, ((float *) p5)[6], B, ((float *) p5)[7]);
-          func_0012AE40(p2[idx + hi], p3, base);
-          func_0012FA20(R2, R2, 1.0f, base, D_001D27B0 - (((float *) p5)[7] + ((float *) p5)[6]));
-        }
-        func_0012FA20(res, R1, p6, R2, new_var - p6);
-        break;
-      }
-
     }
-
-    if (parent == (-1))
-    {
-      func_0012F160(mats[idx], res, e + 0xb0);
-      ((int *) mats[idx])[12] = ((int *) res)[12];
-      ((int *) mats[idx])[13] = ((int *) res)[13];
-      ((int *) mats[idx])[14] = ((int *) res)[14];
+    for (i = 0; i < model->boneCount; i++) {
+        func_0012F250(&result, model->bones[i].inverse, &world[i]);
+        setMtx34(((AnimMatrix34 *)p9)[i].m, result.m[0][0], result.m[0][1], result.m[0][2], result.m[1][0], result.m[1][1], result.m[1][2],
+                 result.m[2][0], result.m[2][1], result.m[2][2], result.m[3][0], result.m[3][1], result.m[3][2]);
     }
-    else
-    {
-      __declspec(align(16)) float pm[16];
-      func_0012F160(pm, res, e + 0xb0);
-      func_0012F160(mats[idx], pm, mats[parent]);
-      func_0012F730(&mats[idx][12], &res[12], mats[parent]);
-    }
-    if ((p7 != 0) && (p7[idx] != 0))
-    {
-      func_0012F270(mats[idx], p8 + (idx * 0x40));
-      func_0012E590(&mats[idx][12], (p8 + (idx * 0x40)) + 0x30);
-    }
-  }
-
-  for (i = 0; i < p1[1]; i++)
-  {
-    float *o = p9 + (i * 12);
-    func_0012F250(res, (((char *) p1[2]) + (i * 0xf0)) + 0x70, mats[i]);
-    o[0] = res[0];
-    o[1] = res[1];
-    o[2] = res[2];
-    o[3] = res[12];
-    o[4] = res[4];
-    o[5] = res[5];
-    o[6] = res[6];
-    o[7] = res[13];
-    o[8] = res[8];
-    o[9] = res[9];
-    o[10] = res[10];
-    o[11] = res[14];
-  }
-
 }

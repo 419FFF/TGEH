@@ -7,10 +7,10 @@ copy of its program and compared with what `src/` compiles to, function by funct
 
 | | Functions | Bytes of code |
 |---|---|---|
-| Matched | 3,812 of 4,215 (90.4%) | 886,569 of 1,247,595 (71.06%) |
-| Still open | 403 | 361,026 |
+| Matched | 3,855 of 4,209 (91.6%) | 925,718 of 1,246,534 (74.26%) |
+| Still open | 354 | 320,816 |
 
-The totals are the game's own code. 1,836 more functions (545,761 bytes), nearly all from Microsoft's XDK libraries, are set
+The totals are the game's own code. 1,844 more functions (546,822 bytes), nearly all from Microsoft's XDK libraries, are set
 aside. More functions than bytes are done because the small ones tend to match first.
 
 ![Decompilation progress map](progress/decompdecomp-progress.svg)

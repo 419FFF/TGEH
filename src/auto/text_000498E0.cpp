@@ -521,26 +521,26 @@ void _func_0004A580(int a)
     case 0:
         if (((double)D_001D27B8 == (double)s->backRate) && func_000A21A0(s->animBack)) {
             int n;
-            func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+            func_000A1D10(s->animBack, 1, 0, (int)0xFFFF, 24.0f, 0.1f);
             n = *(unsigned short *)(**(int **)(s->animBack + 0x10) + 0x1a);
             s->backRate = *s->speed * (n * 0.041666668f);
         }
         if (((double)D_001D27B8 == (double)s->forwardRate) && func_000A21A0(s->animForward)) {
             int n;
-            func_000A1D10(s->animForward, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+            func_000A1D10(s->animForward, 1, 0, (int)0xFFFF, 24.0f, 0.1f);
             n = *(unsigned short *)(**(int **)(s->animForward + 0x10) + 0x1a);
             s->forwardRate = *s->speed * (n * 0.041666668f);
         }
         if (s->t < 0.2f) {
             s->curSpeed = *s->speed;
-            func_000A1D10(s->animForward, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+            func_000A1D10(s->animForward, 1, 0, (int)0xFFFF, 24.0f, 0.1f);
             s->state = 2;
         } else if (s->t > 0.8f) {
             s->curSpeed = *s->speed;
-            func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+            func_000A1D10(s->animBack, 1, 0, (int)0xFFFF, 24.0f, 0.1f);
             s->state = 3;
         } else {
-            func_000A1D10(s->animIdle, 2, 0, (int)&D_0000FFFF, 24.0f, 0.2f);
+            func_000A1D10(s->animIdle, 2, 0, (int)0xFFFF, 24.0f, 0.2f);
             s->state = 1;
         }
         break;
@@ -623,7 +623,7 @@ void _func_0004A580(int a)
         }
         break;
     case 7:
-        func_000A1D10(s->animBlock, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+        func_000A1D10(s->animBlock, 1, 0, (int)0xFFFF, 24.0f, 0.1f);
         s->state = 8;
         break;
     case 8:
@@ -634,7 +634,7 @@ void _func_0004A580(int a)
         }
         break;
     case 5:
-        func_000A1D10(s->animAttack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+        func_000A1D10(s->animAttack, 1, 0, (int)0xFFFF, 24.0f, 0.1f);
         s->state = 6;
         break;
     case 6:
@@ -656,19 +656,20 @@ void _func_0004A580(int a)
         break;
     case 11: {
         struct H { static __forceinline float mul(float x, float y) { return x * y; } };
-        float reach = H::mul(func_00047C90(a, 0, 0), func_00047C90(a, 0, 0));
+        v[1] = func_00047C90(a, 0, 0);
+        float reach = H::mul(func_00047C90(a, 0, 0), v[1]);
         float own = length_sq_xz((float *)(a + 0x30));
         if (reach <= length_sq_xz((float *)(g_player + 0x30)) + own) {
             if (reach < own) {
                 if (s->t < 0.1f) {
                     s->curSpeed = *s->speed;
-                    func_000A1D10(s->animForward, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+                    func_000A1D10(s->animForward, 1, 0, (int)0xFFFF, 24.0f, 0.1f);
                     s->state = 2;
                     return;
                 }
                 if (s->t > 0.9f) {
                     s->curSpeed = *s->speed;
-                    func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+                    func_000A1D10(s->animBack, 1, 0, (int)0xFFFF, 24.0f, 0.1f);
                     s->state = 3;
                     return;
                 }
@@ -677,12 +678,12 @@ void _func_0004A580(int a)
                 float turn = func_00012070(s->angle, toward);
                 if (turn > 0.78539816f) {
                     if (s->t > 0.9f) {
-                        func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+                        func_000A1D10(s->animBack, 1, 0, (int)0xFFFF, 24.0f, 0.1f);
                         s->state = 3;
                         return;
                     }
                 } else if (turn < -0.78539816f && s->t < 0.1f) {
-                    func_000A1D10(s->animForward, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+                    func_000A1D10(s->animForward, 1, 0, (int)0xFFFF, 24.0f, 0.1f);
                     s->state = 2;
                     return;
                 }
@@ -692,7 +693,7 @@ void _func_0004A580(int a)
             int sensed = enemy_sense_player(a, s->sense, 0, 0, 9, 0);
             float frame = func_000A1EE0(s->animAttack);
             if (frame > 9.5f && !(sensed & 1)) {
-                func_000A1D10(s->animAttack, 1, 9, (int)&D_0000FFFF, 24.0f, 0.0f);
+                func_000A1D10(s->animAttack, 1, 9, (int)0xFFFF, 24.0f, 0.0f);
                 func_000A1F10(s->animAttack, frame);
                 s->state = 12;
             }
@@ -788,7 +789,7 @@ void _func_0004A580(int a)
         break;
     case 16: {
         int n;
-        func_000A1D10(s->animDie, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
+        func_000A1D10(s->animDie, 1, 0, (int)0xFFFF, 24.0f, 0.1f);
         n = *(unsigned short *)(**(int **)(s->animDie + 0x10) + 0x1a);
         func_000120B0(q, n * 0.041666668f, 0, 0);
         *(unsigned short *)(a + 0x10) |= 0x80;
@@ -871,7 +872,7 @@ done:
                 s->state = 9;
                 q[0x25] = 0;
                 s->timer = 0.4f;
-                func_000A1D10(s->animHit, 2, 0, (int)&D_0000FFFF, 24.0f, 0.2f);
+                func_000A1D10(s->animHit, 2, 0, (int)0xFFFF, 24.0f, 0.2f);
             } else {
                 int *v = (int *)s->unk28[0];
                 anim_play(a + 0x64, 1, v[0], v[1], v[2], 0.2f);

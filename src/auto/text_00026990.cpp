@@ -35,11 +35,12 @@ unsigned char func_00026990(PathGrid *obj, unsigned char x, unsigned char y)
   obj->cells[start].done = 1;
   obj->cells[start].cost = 0;
   obj->start = start;
+  unsigned char wd = obj->width;
   obj->startX = x;
   obj->startY = y;
   D_002EB608[0].x = x;
   D_002EB609 = y;
-  D_002EB60A = (unsigned short)obj->width * (unsigned short)y + (unsigned short)x;
+  D_002EB60A = (unsigned short)wd * (unsigned short)y + (unsigned short)x;
   D_002EB610 = 0;
   D_002EB60C = 0;
   memset(vis, 0, sizeof(vis));

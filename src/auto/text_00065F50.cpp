@@ -25,7 +25,7 @@ bool func_00065F50(float *a0, float *a1, float *b0, float *b1, float *out)
     if (d1[1] * nx - ny * d1[0] == D_001D27B8)
       return false;
     t = (dy * d1[0] - d1[1] * dx) / (d1[1] * nx - ny * d1[0]);
-    u = (nx * t + dx) / d1[0];
+    u = -((nx * t + dx) / d1[0]);
   } else {
     if (nx == D_001D27B8)
       return false;

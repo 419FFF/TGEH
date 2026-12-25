@@ -1,4 +1,4 @@
-/* _func_00131610: the closest attempt so far, 69.0% match, by deep-permuter; it belongs in src/auto/text_00131610.cpp */
+/* _func_00131610: the closest attempt so far, 73.2% match, by decompdecomp; it belongs in src/auto/text_00131610.cpp */
 
 float func_00131610(float a, float b)
 {

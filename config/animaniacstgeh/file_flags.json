@@ -670,9 +670,6 @@
   "src/auto/text_000C9AE0.cpp": [
     "-/arch:SSE"
   ],
-  "src/auto/text_000CAA90.cpp": [
-    "/O1"
-  ],
   "src/auto/text_000CBA10.cpp": [
     "/Oy-",
     "-/arch:SSE"
