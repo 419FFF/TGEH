@@ -509,7 +509,7 @@
 #if K & 8
 #define LAND() jump_land(self, &query)
 #elif K & 0x20000000
-#define LAND() (*(volatile char *)&self->landed = 1, D_003080B8 = query.surface)
+#define LAND() (self->landed = 1, memcpy(&D_003080B8, &query.surface, sizeof(JumpSurface)))
 #else
 #define LAND() (self->landed = 1, D_003080B8 = query.surface)
 #endif
