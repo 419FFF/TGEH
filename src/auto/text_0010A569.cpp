@@ -32,17 +32,7 @@ extern "C" void (__stdcall *__imp__RtlInitAnsiString)(void *, const char *);
 struct XOBA_0010ADBC { void *root; void *name; unsigned int attr; };
 extern "C" unsigned int __cdecl strlen(const char *);
 extern "C" unsigned long __readfsdword(unsigned long);
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(memset, memcmp, _ReadWriteBarrier, __readfsdword)
-
-/* The profiler hook of the current processor's control block. */
-static __forceinline int *current_profiler(void) { int *v = *(int **)(__readfsdword(0x20) + 0x250); _ReadWriteBarrier(); return v; }
-static __forceinline char *current_prcb(void) { char *v = (char *)__readfsdword(0x20); _ReadWriteBarrier(); return v; }
-static __forceinline void notify_profiler(int event, int arg)
-{
-  int *hook = *(int **)(current_prcb() + 0x250);
-  if (hook) ((void (__stdcall *)(int, int))hook[5])(event, arg);
-}
+#pragma intrinsic(memset, memcmp)
 int __stdcall func_0010A569(char *name, int tid, int id, int unused)
 {
   extern char D_001DED64[];
