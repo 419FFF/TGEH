@@ -72,6 +72,13 @@ void vec3_add_to(LadderVec *, LadderVec *);
 void func_001105E0(int, float *, int);
 void func_00110000(int);
 
+/* One input of the pad: how far it's pressed, and whether it was just pressed. */
+struct PadInput { float value; float unk4[3]; short pressed; short unk12[3]; };
+struct Pad { char unk0[0x10]; PadInput *inputs; };
+
+static __forceinline float pad_value(Pad *pad, int input) { return pad->inputs[input].value; }
+static __forceinline short pad_pressed(Pad *pad, int input) { return pad->inputs[input].pressed; }
+
 /* Moves the climber by the offset its last animation left. */
 static __forceinline void ladder_apply_offset(LadderObj *obj, LadderState *s)
 {
@@ -170,9 +177,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
       end = pos;
       func_0012F5B0(&fwd, &delta, p->mtx);
       vec3_add_to(&end, &fwd);
-      up.x = 0.0f;
-      up.y = 0.0f;
-      up.z = 50.0f;
+      up.Set(0.0f, 0.0f, 50.0f);
       vec3_rotate(&up, p->mtx);
       vec3_add_to(&up, &end);
       delta.z = 0.0f;
@@ -190,9 +195,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
           anim_play(obj, 1, anim->start, anim->end, anim->speed, 0);
         } else {
           ladder_apply_offset(a, p);
-          offset->x = 0.0f;
-          offset->y = 0.0f;
-          offset->z = 0.0f;
+          offset->Set(0.0f, 0.0f, 0.0f);
           anim_play(obj, 4, anim->start, anim->end, anim->speed, 0);
         }
         p->phase = 3;
@@ -222,9 +225,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
       if (func_0006B690(&src, &dst, &buf, &p->foot0, &p->foot1, a->unkA0, &out, 80.0f, &r0, &r1)) {
         func_0003AC60(a);
         p->state = 0xe;
-        p->vel.x = 0.0f;
-        p->vel.y = 0.0f;
-        p->vel.z = 0.0f;
+        p->vel.Set(0.0f, 0.0f, 0.0f);
         func_00011CB0(p->exitMtx, &out);
         D_00307D0C = r0;
         D_003080F8 = r1;
@@ -300,13 +301,15 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
       LadderVec size;
       LadderVec pos;
       LadderBox *box = func_0009CC90(a, D_001D2B50);
-      pos.x = box->size.x;
+      int width = *(int *)&box->size.x;
       int height = *(int *)&box->size.y;
-      *(int *)&pos.y = height;
-      pos.z = box->size.z;
+      int depth = *(int *)&box->size.z;
       size.x = 0.1f;
       *(int *)&size.y = height;
       size.z = 0.1f;
+      *(int *)&pos.x = width;
+      *(int *)&pos.y = height;
+      *(int *)&pos.z = depth;
       func_0002E000(p, &size, &pos, 2.0f, 0);
       p->state = 2;
       AnimProp *prop = object_get_property(a, D_001D2C4C, 0);
