@@ -24,17 +24,20 @@ struct Table_000AE080 {
   unsigned short pad6;
   Entry_000AE080 *entries;
 };
-void func_000AE080(int param_1, int *param_2)
+void func_000AE080(Table_000AE080 *table, int *name)
 {
   int func_0011B4F0(...);
-  unsigned int i;
-  for (i = 0; i < *(unsigned short *)(param_1 + 4); i++) {
-    if (!func_0011B4F0(*(int *)(*(int *)(param_1 + 8) + i * 0x18), *param_2)) {
-      *(short *)(*(int *)(param_1 + 8) + 4 + i * 0x18) = 3;
+  unsigned int i = 0;
+  for (; i < table->count; ++i) {
+    const Table_000AE080 *t = table;
+    if (!func_0011B4F0(t->entries[i].name, *name)) {
+      table->entries[i].state = 3;
       return;
     }
   }
 }
+
+int func_000AE0D0(int *p) { int x = ++p[3]; return x * 0x34 + p[4] - 0x34; }
 
 void func_000AE0F0(Obj_AE0F0 *o)
 {
