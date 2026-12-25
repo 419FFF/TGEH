@@ -120,7 +120,7 @@ extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcpy, strcat)
 void func_00067F50(int p, int i)
 {
-    extern unsigned char D_001E5ECA; extern int D_002F7EEC, D_002F7B04;
+    extern unsigned char D_001E5ECA; static int D_002F7EEC; extern int D_002F7B04;
     extern int func_00131990(...);
     extern int func_00131A10(...); extern int func_001392E0(...);
     void func_00067E60(int, int);
@@ -137,8 +137,8 @@ void func_00067F50(int p, int i)
                 h = func_001392E0(buf, (&D_002F7B04)[*(int *)(p + 0x40 + i * 4)], 0x22, 0, 0);
             else
                 h = func_001392E0(buf, (&D_002F7B04)[*(int *)(p + 0x40 + i * 4)], 0x20, 0, 0);
-            D_002F7EEC++;
             *(int *)(p + 0x14 + i * 4) = h;
+            D_002F7EEC++;
             *(float *)(p + 0x24 + i * 4) = 1.0f;
             func_00067E60(p, i);
         }
