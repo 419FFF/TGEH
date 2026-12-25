@@ -58,7 +58,31 @@ void func_000B88B0(void)
 #pragma optimize("", on)
 
 #pragma optimize("y", on)
-int _func_000B8A40(int param){extern char *_D_00314240;extern float _D_001D27B8;int _func_00110060(int,void*);int _func_0012FE20(void*,int,int,int);int _func_001105E0(int,void*,int);char local[76];char *p=_D_00314240+0x18a0;float a=*(float*)(p+0x94),b=*(float*)(p+0x90),c,d;if(b==a)return 1;c=*(float*)(p+0x98);d=*(float*)(p+0x9c);d=c+d;*(float*)(p+0x9c)=d;b=d+b;*(float*)(p+0x90)=b;if(c<=_D_001D27B8){if(c<_D_001D27B8&&b<a)*(int*)(p+0x90)=*(int*)(p+0x94);}else if(a<b)*(int*)(p+0x90)=*(int*)(p+0x94);_func_00110060(*(int*)p,local);_func_0012FE20(local,0,0,*(int*)(p+0x90));int r=_func_001105E0(*(int*)p,local,0);return r&0xffffff00;}
+bool _func_000B8A40(void)
+{
+  extern char *_D_00314240;
+  void _func_00110060(int, void *);
+  void _func_0012FE20(void *, int, int, float);
+  void _func_001105E0(int, void *, int);
+  struct Slide { int a; int handle; char pad[0x88]; float value, limit, speed, velocity; };
+  __declspec(align(16)) float m[16];
+  Slide *s = (Slide *)(_D_00314240 + 0x18a0);
+  if (s->value == s->limit)
+    return true;
+  s->velocity += s->speed;
+  s->value += s->velocity;
+  if (s->speed > 0.0f) {
+    if (s->value > s->limit)
+      s->value = s->limit;
+  } else if (s->speed < 0.0f) {
+    if (s->value < s->limit)
+      s->value = s->limit;
+  }
+  _func_00110060(s->handle, m);
+  _func_0012FE20(m, 0, 0, s->value);
+  _func_001105E0(s->handle, m, 0);
+  return false;
+}
 #pragma optimize("y", on)
 void func_000B8B30(void)
 {
