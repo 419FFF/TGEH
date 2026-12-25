@@ -273,22 +273,18 @@ void _func_00054D50(GuardObject *self, GuardState *st)
             st->state = 0x80;
             st->targetFacing = func_00047510(st->path->direction.x, st->path->direction.z);
             st->chasing = 0;
-            func_0004ECC0(self, st);
             break;
         case 2:
             func_00045CC0(st->path, &st->position);
             func_00045D00(st->path, &st->position);
             func_00045C20(st->path, 1, 0);
-            if (func_00046730(st->path, &st->position) == 0) {
+            if (func_00046730(st->path, &st->position) == 0)
                 func_00046F90(st->path, *st->walkSpeed, D_001E461C, st->turnRate * 0.5f, 10.0f, 0);
-                func_0004ECC0(self, st);
-                break;
-            }
-            st->state = 0x5e;
-        default:
-            func_0004ECC0(self, st);
+            else
+                st->state = 0x5e;
             break;
         }
+        func_0004ECC0(self, st);
         break;
     case 0x61:
         if (func_000A2370(self->anim))
