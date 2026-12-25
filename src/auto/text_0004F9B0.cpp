@@ -46,6 +46,122 @@ have:
   return 1;
 }
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+void func_0004FA80(int param_1, int param_2)
+{
+  int *func_0009C7A0(int, char *, int);
+  char *func_0009CD40(int, char *);
+  int func_00115100(int, int);
+  extern char D_001D2A3C[], D_001D5124[], D_001D381C[], D_001D4DDC[], D_001D4DC4[], D_001D4DAC[];
+  extern char D_001D2ACC[], D_001D2968[], D_001D2A60[], D_001D383C[], D_001D3830[], D_001D2950[];
+  extern char D_001D3314[], D_001D2A30[], D_001D5114[], D_001D5108[], D_001D50F0[], D_001D50D8[];
+  extern char D_001D50C0[], D_001D2940[], D_001D2AA4[], D_001D3304[], D_001D32F4[], D_001D50B4[];
+  extern char D_001D5098[], D_001D507C[], D_001D4F48[], D_001D5074[], D_001D5060[], D_001D28FC[];
+  int *v;
+  char *o;
+
+  *(int **)(param_2 + 0x24) = func_0009C7A0(param_1, D_001D2A3C, 0);
+  *(int **)(param_2 + 0x20) = func_0009C7A0(param_1, D_001D5124, 0);
+  *(int **)(param_2 + 0x1c) = func_0009C7A0(param_1, D_001D381C, 0);
+  *(int **)(param_2 + 0x8) = func_0009C7A0(param_1, D_001D4DDC, 0);
+  *(int **)(param_2 + 0xc) = func_0009C7A0(param_1, D_001D4DC4, 0);
+  *(int **)(param_2 + 0x10) = func_0009C7A0(param_1, D_001D4DAC, 0);
+  *(int **)(param_2 + 0x50) = func_0009C7A0(param_1, D_001D2ACC, 0);
+  *(int **)(param_2 + 0x4) = func_0009C7A0(param_1, D_001D2968, 0);
+  *(int **)(param_2 + 0x48) = func_0009C7A0(param_1, D_001D2A60, 0);
+  *(int **)(param_2 + 0x14) = func_0009C7A0(param_1, D_001D383C, 0);
+  *(int **)(param_2 + 0x2c) = func_0009C7A0(param_1, D_001D3830, 0);
+  *(int **)(param_2 + 0x18) = func_0009C7A0(param_1, D_001D2950, 0);
+  *(int **)(param_2 + 0x54) = func_0009C7A0(param_1, D_001D3314, 0);
+  *(int **)(param_2 + 0x4c) = func_0009C7A0(param_1, D_001D2A30, 0);
+  *(int **)(param_2 + 0x5c) = func_0009C7A0(param_1, D_001D5114, 0);
+  *(int **)(param_2 + 0x58) = func_0009C7A0(param_1, D_001D5108, 0);
+  *(int **)(param_2 + 0x38) = func_0009C7A0(param_1, D_001D50F0, 0);
+  *(int **)(param_2 + 0x3c) = func_0009C7A0(param_1, D_001D50D8, 0);
+  *(int **)(param_2 + 0x40) = func_0009C7A0(param_1, D_001D50C0, 0);
+
+  o = func_0009CD40(param_1, D_001D2940);
+  if (o != 0) {
+    *(int *)(param_2 + 0x6c) = *(int *)(o + 0x54);
+    *(int *)(param_2 + 0x70) = *(int *)(o + 0x58);
+    *(int *)(param_2 + 0x74) = *(int *)(o + 0x5c);
+  } else {
+    *(float *)(param_2 + 0x6c) = 800.0f;
+    *(float *)(param_2 + 0x70) = 600.0f;
+    *(float *)(param_2 + 0x74) = 200.0f;
+  }
+  v = func_0009C7A0(param_1, D_001D2940, 0);
+  if (v != 0) {
+    *(int *)(param_2 + 0x6c) = v[0];
+    *(int *)(param_2 + 0x70) = v[1];
+    *(int *)(param_2 + 0x74) = v[2];
+  }
+
+  v = func_0009C7A0(param_1, D_001D2AA4, 0);
+  if (v != 0)
+    *(int *)(param_2 + 0x84) = *v;
+  else
+    *(int *)(param_2 + 0x84) = 0;
+
+  *(char *)(param_2 + 0x94) = 0;
+  v = func_0009C7A0(param_1, D_001D3304, 0);
+  if (v != 0) {
+    *(char *)(param_2 + 0x94) = 1;
+    *(int *)(param_2 + 0x8c) = *v;
+  }
+
+  v = func_0009C7A0(param_1, D_001D32F4, 0);
+  if (v != 0)
+    *(int *)(param_2 + 0x88) = *v;
+  else
+    *(char *)(param_2 + 0x172) = 1;
+
+  v = func_0009C7A0(param_1, D_001D50B4, 0);
+  if (v != 0) {
+    *(float *)(param_2 + 0x78) = (float)((unsigned int)v[1] - (unsigned int)v[0]);
+    _ReadWriteBarrier();
+    *(float *)(param_2 + 0x7c) = (float)(unsigned int)v[0];
+  } else {
+    *(float *)(param_2 + 0x7c) = *(float *)(param_2 + 0x78) = 10.0f;
+  }
+
+  *(int **)(param_2 + 0x30) = func_0009C7A0(param_1, D_001D5098, 0);
+  *(int **)(param_2 + 0x34) = func_0009C7A0(param_1, D_001D507C, 0);
+
+  v = func_0009C7A0(param_1, D_001D4F48, 0);
+  if (v != 0)
+    *(int *)(param_2 + 0x90) = *v;
+  else
+    *(int *)(param_2 + 0x90) = 0;
+
+  v = func_0009C7A0(param_1, D_001D5074, 0);
+  if (v != 0)
+    *(int *)(param_2 + 0x16c) = func_00115100(*(int *)(param_1 + 0x98), *v);
+  else
+    *(int *)(param_2 + 0x16c) = 0;
+
+  *(char *)(param_2 + 0x173) = 0;
+  v = func_0009C7A0(param_1, D_001D5060, 0);
+  if (v != 0 && *v == 0x3f800000)
+    *(char *)(param_2 + 0x173) = 1;
+
+  *(int **)(param_2 + 0x134) = func_0009C7A0(param_1, D_001D28FC, 2);
+  *(char *)(param_2 + 0x95) = 0;
+  *(int *)(param_2 + 0x164) = 0;
+  *(char *)(param_2 + 0x96) = 1;
+
+  *(float *)(param_1 + 0x17c) = 0;
+  *(float *)(param_1 + 0x180) = 1.0f;
+  *(float *)(param_1 + 0x184) = 1.0f;
+  *(float *)(param_1 + 0x188) = 1.0f;
+  *(float *)(param_1 + 0x18c) = 1.0f;
+  *(float *)(param_1 + 0x190) = 0;
+  *(float *)(param_1 + 0x194) = 1.0f;
+  *(float *)(param_1 + 0x198) = 1.0f;
+  *(float *)(param_1 + 0x19c) = 1.0f;
+  *(float *)(param_1 + 0x1a0) = 1.0f;
+}
 void func_0004FDE0(int *param_1)
 {
   extern int g_player;
