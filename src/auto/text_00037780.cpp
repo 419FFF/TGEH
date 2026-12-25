@@ -5,6 +5,8 @@
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 
+#pragma optimize("gty", on)
+
 struct SpinVec { float x, y, z; };
 struct SpinPoint { float x, y, z, w; };
 struct __declspec(align(16)) SpinMatrix { float m[16]; };
