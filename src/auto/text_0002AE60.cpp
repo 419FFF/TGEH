@@ -1,6 +1,7 @@
 /* 1 function from 0x0002AE60 to 0x0002BFD8, found by Ghidra. */
 #include "common.h"
 #include <math.h>
+#include <string.h>
 
 struct SwingVec { float x, y, z; };
 struct SwingVec4 : SwingVec { float w; };
