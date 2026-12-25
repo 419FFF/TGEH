@@ -301,12 +301,14 @@ int func_000BA0F0(void)
     *(int *)used = 0;
     out = D_00314348;
     do {
+        unsigned short pair = *(unsigned short *)used;
         best = -1;
         v = -1.0f;
-        if (!used[0] && D_00314338[0] > D_001D2D4C) { best = 0; v = D_00314338[0]; }
-        if (!used[1] && D_0031433C > v) { best = 1; v = D_0031433C; }
-        if (!used[2] && D_00314340 > v) { best = 2; v = D_00314340; }
-        if (!used[3] && D_00314344 > v) { best = 3; }
+        if (!(char)pair && D_00314338[0] > D_001D2D4C) { best = 0; v = D_00314338[0]; }
+        if (!(char)(pair >> 8) && D_0031433C > v) { best = 1; v = D_0031433C; }
+        pair = *(unsigned short *)(used + 2);
+        if (!(char)pair && D_00314340 > v) { best = 2; v = D_00314340; }
+        if (!(char)(pair >> 8) && D_00314344 > v) { best = 3; }
         *out++ = best;
         used[best] = 1;
     } while ((int)out < (int)&D_00314358);
