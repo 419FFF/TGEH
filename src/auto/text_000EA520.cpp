@@ -41,6 +41,12 @@ static __inline void midpointEA(VecEA *out, VecEA *a, VecEA *b)
   func_0012E5F0(out, a, b);
   func_0012ECA0(out, 0.5f);
 }
+struct MtxEA { VecEA row[4]; };
+static __inline void boneMidpointEA(VecEA *out, MtxEA *a, MtxEA *b)
+{
+  func_0012E5F0(out, &a->row[3], &b->row[3]);
+  func_0012ECA0(out, 0.5f);
+}
 
 void func_000EAE90(void)
 {
