@@ -246,10 +246,20 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 static __forceinline unsigned char current_irql(void) { unsigned long v = __readfsbyte(0x24); _ReadWriteBarrier(); return (unsigned char)v; }
 static __forceinline unsigned long current_thread(void) { unsigned long v = __readfsdword(0x28); _ReadWriteBarrier(); return v; }
-int func_0010AA7B(void) {
-    int index = D_003252D4;
-    int *slots = *(int **)4;
-    return *(int *)(slots[index] + 8);
+int func_0010AA7B(void)
+{
+  if (current_irql() < 2)
+  {
+    if (current_thread())
+      _ReadWriteBarrier();
+    else
+      _ReadWriteBarrier();
+  }
+  extern int D_00000008;
+  int index = D_003252D4;
+  int *slots = (int *)__readfsdword(4);
+  _ReadWriteBarrier();
+  return *(int *)(slots[index] + (int)&D_00000008);
 }
 
 void __stdcall func_0010AAA3(int value)
@@ -261,12 +271,10 @@ void __stdcall func_0010AAA3(int value)
     else
       _ReadWriteBarrier();
   }
-  int slots = __readfsdword(4);
+  struct Tls { int a, b, last; };
+  Tls **slots = (Tls **)__readfsdword(4);
   _ReadWriteBarrier();
-  int index = D_003252D4;
-  _ReadWriteBarrier();
-  index = *(int *)(slots + index * 4);
-  *(int *)(index + 8) = value;
+  slots[D_003252D4]->last = value;
 }
 extern "C" __declspec(dllimport) int __stdcall RtlNtStatusToDosError(int);
 extern "C" __declspec(dllimport) void __stdcall RtlInitAnsiString(void*, const char*);
