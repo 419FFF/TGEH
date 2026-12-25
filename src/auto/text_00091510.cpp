@@ -78,7 +78,7 @@ void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned
     int func_0011CE10(...);
     int func_0011CE30(...);
     int func_0011CE50(...);
-    int func_0011CF30(...);
+    int func_0011CF30(int, float, float);
     int func_0011CFC0(...);
     int func_0012F0F0(...);
     int func_0012FC50(...);
@@ -120,10 +120,10 @@ void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned
             min = *(float *)(D_00304260 + i * 0x90);
         }
     }
-    off = idx * 0x54;
     o = D_00304200 + best * 0x90;
     *(int *)(o + 0x64) = idx;
-    *(int *)(o + 0x60) = *(int *)(D_001E4070 + off);
+    *(int *)(o + 0x60) = *(int *)(D_001E4070 + idx * 0x54);
+    off = idx * 0x54;
     lo = *(float *)(D_001E4080 + off);
     range = *(float *)(D_001E4084 + off) - lo;
     for (i = 0; i < 0x50; i += 8) {
@@ -141,20 +141,21 @@ void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned
     c2 = (float)*(unsigned char *)(D_001E409C + off);
     c3 = (float)*(unsigned char *)(D_001E40A4 + off);
     {
-        struct { float a, b, r, g; } hi;
-        hi.r = (float)*(unsigned char *)(D_001E408D + off);
-        hi.g = (float)*(unsigned char *)(D_001E4095 + off);
-        hi.b = (float)*(unsigned char *)(D_001E409D + off);
-        hi.a = (float)*(unsigned char *)(D_001E40A5 + off);
-        hi.r -= c0;
-        hi.g -= c1;
-        hi.b -= c2;
-        hi.a -= c3;
+        float h0, h1, h2, h3;
+        h0 = (float)*(unsigned char *)(D_001E408D + off);
+        h1 = (float)*(unsigned char *)(D_001E4095 + off);
+        h2 = (float)*(unsigned char *)(D_001E409D + off);
+        h3 = (float)*(unsigned char *)(D_001E40A5 + off);
+        _ReadWriteBarrier();
+        d0 = h0 - c0;
+        d1 = h1 - c1;
+        d2 = h2 - c2;
+        d3 = h3 - c3;
     for (i = 0; i < 0xa0; i += 0x10) {
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i) = (func_00131760() * hi.r + c0) * D_001D6008;
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 4) = (func_00131760() * hi.g + c1) * D_001D6008;
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 8) = (func_00131760() * hi.b + c2) * D_001D6008;
-        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 0xc) = (func_00131760() * hi.a + c3) * D_001D6008;
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i) = (func_00131760() * d0 + c0) * D_001D6008;
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 4) = (func_00131760() * d1 + c1) * D_001D6008;
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 8) = (func_00131760() * d2 + c2) * D_001D6008;
+        *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x14) + i + 0xc) = (func_00131760() * d3 + c3) * D_001D6008;
     }
     }
     *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(o + 4) + 0x50) + 0x2c) + 0x24)) = 0.0f;
@@ -166,7 +167,7 @@ void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned
     func_0011CE10(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, 0x40a00000);
     func_0011CE30(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(D_001E40AC + off), *(int *)(D_001E40B0 + off));
     func_0011CE50(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(D_001E4090 + off), *(int *)(D_001E4098 + off), *(int *)(D_001E40A0 + off), *(int *)(D_001E40A8 + off));
-    func_0011CF30(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(D_001E4088 + off), *(int *)(D_001E4088 + off));
+    func_0011CF30(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(float *)(D_001E4088 + off), *(float *)(D_001E4088 + off));
     func_0011CFC0(*(int *)(*(int *)(o + 4) + 0x50) + 0x30, *(int *)(D_001E4074 + off));
     {
         struct S108 { int v[0x42]; };
@@ -185,10 +186,10 @@ void __cdecl _func_00091510(char *name, int b, int *c, unsigned char d, unsigned
     } else {
         *(char **)(o + 0x68) = o + 0x20;
     }
-    lo = *(float *)(D_001E4078 + off);
-    range = *(float *)(D_001E407C + off) - lo;
+    float lo2 = *(float *)(D_001E4078 + off);
+    float range2 = *(float *)(D_001E407C + off) - lo2;
     for (i = 0; i < 0x258; i += 0xc) {
-        ang = (func_00131760() * range + lo) * D_001D286C;
+        ang = (func_00131760() * range2 + lo2) * D_001D286C;
         rot = func_00131760() * D_001D2868;
         vec[0] = 0.0f;
         vec[1] = 0.0f;
