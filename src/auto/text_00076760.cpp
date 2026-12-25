@@ -86,7 +86,7 @@ void func_00076760(void) {
     func_000688D0();
     func_00063F30(D_002FA55C, 2.0f, 2.65f);
     func_0012F120(m);
-    x = menu_lerp(D_002FA3F0, D_002FA3EC, D_00329234);
+    x = (1.0f - D_00329234) * D_002FA3F0 + D_00329234 * D_002FA3EC;
     t = x;
     x *= 100.0f;
     func_00116130(D_002FA5B0, x);
