@@ -434,19 +434,17 @@ void func_00027620(int a, float *p)
   if (*(char *)(a + 0x124))
   {
     float t = func_00131230(*(int *)(a + 0x11c));
-    float s[3];
-    s[0] = (1.0f - t) * 0.1f + 0.9f;
-    s[1] = t * 0.1f + 1.0f;
-    s[2] = s[0];
-    p[0] *= s[0];
-    p[1] *= s[1];
-    p[2] *= s[2];
-    p[4] *= s[0];
-    p[5] *= s[1];
-    p[6] *= s[2];
-    p[8] *= s[0];
-    p[9] *= s[1];
-    p[10] *= s[2];
+    struct Vec3 { float x; volatile float y, z; Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
+    Vec3 s((1.0f - t) * 0.1f + 0.9f, t * 0.1f + 1.0f, (1.0f - t) * 0.1f + 0.9f);
+    p[0] *= s.x;
+    p[1] *= s.y;
+    p[2] *= s.z;
+    p[4] *= s.x;
+    p[5] *= s.y;
+    p[6] *= s.z;
+    p[8] *= s.x;
+    p[9] *= s.y;
+    p[10] *= s.z;
     p[13] += t * 5.0f;
   }
 }
