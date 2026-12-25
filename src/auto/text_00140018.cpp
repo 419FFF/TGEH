@@ -72,7 +72,7 @@ void _func_00140285(char *p)
 
 extern double D_001DF1B0;
 #pragma optimize("p", on)
-int func_001402D0(double *p) { return !(*p < D_001DF1B0); }
+int func_001402D0(double *p) { return *p >= D_001DF1B0; }
 extern void func_00144D4A(void *, unsigned int);
 extern void func_00144D77(void *, unsigned int);
 void func_001402EA(int input, int *out, unsigned int arg)
