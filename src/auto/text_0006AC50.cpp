@@ -76,7 +76,6 @@ bool func_0006AC50(Motion6AC50 *p)
     float func_0012EA00(float *);
     void func_0012EC80(float *, float);
     void func_0012F4C0(float *, float *, float *);
-    void __fastcall func_00068D10(float *, float *);
     void func_0012F890(float *, float *);
     void func_00111380(float *, float *, float *);
     void func_0012E6D0(float *, float *, float *);
