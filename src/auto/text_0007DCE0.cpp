@@ -154,28 +154,24 @@ void *_func_0007E220(int a,int *b){int _func_00110420(...);int _func_0012F120(..
 
 void _func_0007E330(int *param)
 {
-  extern int g_player; extern float D_001D290C, D_001D27B8, D_001D66D8, D_001D6008;
-  void *_func_0007E220(int, int*);
-  int t = **(int**)(*(int*)(g_player + 0x2c) + 0x2c);
-  int r = *(int*)((int)_func_0007E220(t, param) + 4);
-  unsigned int i = 0;
-  if (i < *(unsigned int*)(*(int*)(*(int*)(r + 0x50) + 0x2c) + 0x10)) {
-    int off = 0;
-    do {
-      int g = *(int*)(*(int*)(r + 0x50) + 0x2c);
-      float f = (float)i / (float)*(unsigned int*)(g + 0x10) * D_001D27B8 + D_001D66D8;
-      *(float*)(off + *(int*)(g + 0x14)) = f;
-      *(float*)(*(int*)(*(int*)(*(int*)(r + 0x50) + 0x2c) + 0x14) + 4 + off) = f;
-      *(float*)(*(int*)(*(int*)(*(int*)(r + 0x50) + 0x2c) + 0x14) + 8 + off) = f;
-      float *q = (float*)(*(int*)(*(int*)(*(int*)(r + 0x50) + 0x2c) + 0x14) + off);
-      i++;
-      *q = (float)((double)*q * (double)(float)(1.0 / 255.0));
-      q = (float*)(*(int*)(*(int*)(*(int*)(r + 0x50) + 0x2c) + 0x14) + 4 + off);
-      *q = (float)((double)*q * (double)(float)(1.0 / 255.0));
-      q = (float*)(*(int*)(*(int*)(*(int*)(r + 0x50) + 0x2c) + 0x14) + 8 + off);
-      *q = (float)((double)*q * (double)(float)(1.0 / 255.0));
-      off += 0x10;
-    } while (i < *(unsigned int*)(*(int*)(*(int*)(r + 0x50) + 0x2c) + 0x10));
+  extern int D_00307DF8;
+  extern float D_001D27B8, D_001D66D8;
+  void *_func_0007E220(int, int *);
+  struct Color { float r, g, b, a; };
+  struct Colors { char pad[0x10]; unsigned int count; Color *color; };
+  struct Mesh { char pad[0x2c]; Colors *colors; };
+  struct Model { char pad[0x50]; Mesh *mesh; };
+  int t = *(*((int **) ((*((int *) (D_00307DF8 + 0x2c))) + 0x2c)));
+  Model *m = *(Model **)((char *)_func_0007E220(t, param) + 4);
+  for (unsigned int i = 0; i < m->mesh->colors->count; i++) {
+    Colors *c = m->mesh->colors;
+    float f = (float)i / (float)c->count * D_001D27B8 + D_001D66D8;
+    c->color[i].r = f;
+    m->mesh->colors->color[i].g = f;
+    m->mesh->colors->color[i].b = f;
+    m->mesh->colors->color[i].r *= 1.0f / 255.0f;
+    m->mesh->colors->color[i].g *= 1.0f / 255.0f;
+    m->mesh->colors->color[i].b *= 1.0f / 255.0f;
   }
 }
 
