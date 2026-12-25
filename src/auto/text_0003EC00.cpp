@@ -200,8 +200,11 @@ void func_0003EC00(unsigned char *a, unsigned char *p)
             } else if (!func_000A1F50(PI(0x2c4))) {
                 func_000A1D10(PI(0x2bc), 2, 0, &D_0000FFFF, 24.0f, 0.0f);
             }
-            if ((*(Key_3EC00 *volatile *)&INPUT->keys)[D_00313B34].value != 0.0f) {
-                float turn = INPUT->keys[D_00313B34].value;
+            int key = D_00313B34;
+            Input_3EC00 *input = INPUT;
+            if (input->keys[key].value != 0.0f) {
+                _ReadWriteBarrier();
+                float turn = input->keys[key].value;
                 turn = turn * (D_001E461C * func_00131210(turn)) * 2.0f;
                 func_0012F120(m1);
                 func_0012FCF0(m1, turn);
