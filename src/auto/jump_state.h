@@ -34,7 +34,30 @@
 #define VECS JumpVec start, end;
 #endif
 
-    extern char D_002EEAA1, D_001E3A88, D_002EDC00;
+#ifndef S1
+#define S1 extern
+#endif
+#ifndef S2
+#define S2 extern
+#endif
+#ifndef S3
+#define S3 extern
+#endif
+#ifndef S4
+#define S4 extern
+#endif
+#ifndef S5
+#define S5 extern
+#endif
+#ifndef S6
+#define S6 extern
+#endif
+    S1 char D_001E3A88;
+    S2 int D_001E3A94;
+    S3 JumpSurface D_003080B8;
+    S4 char D_002EEAA1;
+    S5 char D_002EDC00;
+    S6 int D_001E3A48;
     extern JumpPad *D_00307D08;
     extern int D_00313AF8, D_00313A68, D_00313B34, D_00313AD0, D_00313AA8, D_00313A88;
     extern int D_00307DF8, D_00307CFC, D_001E3A48, D_00307DB4, D_001E3A94, D_00307DD8, D_00313B54, D_00313B60;
