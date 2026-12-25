@@ -235,13 +235,13 @@ void func_0013C0F0(int *self, char *verts, int flags, int stride)
         cnt = 0;
         i = self[0] - 1;
         if (i + 1 >= 4) {
+            int at = cnt;
             unsigned int index = (unsigned int)i - 2;
-            _ReadWriteBarrier();
             do {
-                SORT_VISIT(i, i)
-                SORT_VISIT(i - 1, index + 1)
-                SORT_VISIT(i - 2, index)
-                SORT_VISIT(i - 3, index - 1)
+                SORT_VISIT_AT(i, i)
+                SORT_VISIT_AT(i - 1, index + 1)
+                SORT_VISIT_AT(i - 2, index)
+                SORT_VISIT_AT(i - 3, index - 1)
                 i -= 4;
                 index -= 4;
             } while (i >= 3);
