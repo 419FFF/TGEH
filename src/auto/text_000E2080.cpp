@@ -281,40 +281,81 @@ void func_000E25A0(void)
   }
 }
 #pragma optimize("", on)
-void func_000E2870(){
- extern int D_00322478,D_00308158;
- extern char D_001DBD20,D_001DBD10,D_001DBCFC,D_001DBCEC,D_001DBCE0,D_001D5814,D_001DBCD8,D_001DBCD4,D_001DBCCC,D_001DBCC4,D_001DBCBC,D_001DBCB4,D_001DBCAC,D_001DBCA0,D_001DBC94;
- int func_0013E469(...),func_0009CBE0(...),func_000D5360(...),func_00110300(...),func_00110060(...),func_00110330(...);void func_000E25A0();char func_000D53E0(...);
- __declspec(align(16)) int matrix[16];char name[256];
- int s=D_00322478;int i=0;int *p=(int*)(s+0x10);
- do{
-  func_0013E469(name,&D_001DBD20,++i);*p=func_0009CBE0(name);
-  if(func_000D53E0(p,&D_001DBD10,p)){func_000D5360(p,&D_001DBD10,p+0x24);p[0x4a]=0;}
-  else if(func_000D53E0(p,&D_001DBCFC,p)){func_000D5360(p,&D_001DBCFC,p+0x24);p[0x4a]=1;}
-  else if(func_000D53E0(p,&D_001DBCEC,p)){func_000D5360(p,&D_001DBCEC,p+0x24);p[0x4a]=2;}
-  p+=0x4c;
- }while(i<26);
- int object=func_0009CBE0(&D_001DBCE0);
- func_00110060(func_00110300(*(int*)(object+0x2c),&D_001D5814,0x18),matrix);
- *(int*)(s+0x20bc)=matrix[12];*(int*)(s+0x20c0)=matrix[13];*(int*)(s+0x20c4)=matrix[14];*(int*)(s+0x20c8)=matrix[15];
- object=func_0009CBE0(&D_001DBCD8);func_00110060(func_00110300(*(int*)(object+0x2c),&D_001D5814,0x18),matrix);
- *(int*)(s+0x1ef8)=0;*(int*)(s+0x1efc)=0;*(int*)(s+0x1ef4)=0x3f800000;*(int*)(s+0x1f00)=0x3f800000;
- *(int*)(s+0x1f04)=matrix[12];*(int*)(s+0x1f08)=matrix[13];*(int*)(s+0x1f0c)=matrix[14];*(char*)(s+0x1f10)=27;
- func_0013E469(s+0x1f18,&D_001DBCD4);
- object=func_0009CBE0(&D_001DBCCC);func_00110060(func_00110300(*(int*)(object+0x2c),&D_001D5814,0x18),matrix);
- *(int*)(s+0x1f3c)=0;*(int*)(s+0x1f40)=0x3f800000;*(int*)(s+0x1f44)=0;*(int*)(s+0x1f48)=0x3f800000;
- *(int*)(s+0x1f4c)=matrix[12];*(int*)(s+0x1f50)=matrix[13];*(int*)(s+0x1f54)=matrix[14];*(char*)(s+0x1f58)=28;
- func_0013E469(s+0x1f60,&D_001DBCC4);
- object=func_0009CBE0(&D_001DBCBC);func_00110060(func_00110300(*(int*)(object+0x2c),&D_001D5814,0x18),matrix);
- *(int*)(s+0x1f84)=0;*(int*)(s+0x1f88)=0;*(int*)(s+0x1f8c)=0x3f800000;*(int*)(s+0x1f90)=0x3f800000;
- *(int*)(s+0x1f94)=matrix[12];*(int*)(s+0x1f98)=matrix[13];*(int*)(s+0x1f9c)=matrix[14];*(char*)(s+0x1fa0)=29;
- func_0013E469(s+0x1fa8,&D_001DBCB4);func_000E25A0();
- int current=D_00322478;*(char*)(current+0x1f80)=20;*(char*)(current+0x1f38)=12;*(char*)(current+0x1ef0)=5;
- *(char*)(s+0x1f12)=0;*(char*)(s+0x1f5a)=0;*(char*)(s+0x1fa2)=0;
- *(int*)(s+0x1f14)=func_00110300(*(int*)(D_00308158+0x2c),&D_001DBCAC,0);
- *(int*)(s+0x1f5c)=func_00110300(*(int*)(D_00308158+0x2c),&D_001DBCA0,0);
- *(int*)(s+0x1fa4)=func_00110300(*(int*)(D_00308158+0x2c),&D_001DBC94,0);
- func_00110330(*(int*)(s+0x1f14),0);func_00110330(*(int*)(s+0x1f5c),0);func_00110330(*(int*)(s+0x1fa4),0);
+void func_000E2870()
+{
+  struct Color { float r, g, b, a; };
+  struct Vec { float x, y, z; };
+  struct Quad { float x, y, z, w; };
+  struct Pole { int obj; char pad4[0x8c]; char param[0x98]; int type; char pad12c[4]; };
+  struct Light { char unk0; Color color; Vec pos; char type; char unk21; char active; int glow; char name[0x20]; };
+  struct Level { char pad0[0x10]; Pole poles[26]; char pad1ef0[1]; };
+  struct Set {
+    static __forceinline void color(Color *c, float r, float g, float b, float a) { c->r = r; c->g = g; c->b = b; c->a = a; }
+    static __forceinline void vec(Vec *d, const float *s) { d->x = s[0]; d->y = s[1]; d->z = s[2]; }
+    static __forceinline void quad(Quad *d, const float *s) { d->x = s[0]; d->y = s[1]; d->z = s[2]; d->w = s[3]; }
+  };
+  extern int D_00322478, D_00308158;
+  extern char D_001DBD20, D_001DBD10, D_001DBCFC, D_001DBCEC, D_001DBCE0, D_001D5814, D_001DBCD8, D_001DBCD4, D_001DBCCC, D_001DBCC4, D_001DBCBC, D_001DBCB4, D_001DBCAC, D_001DBCA0, D_001DBC94;
+  int func_0013E469(...), func_0009CBE0(...), func_000D5360(...), func_00110300(...), func_00110060(...), func_00110330(...);
+  void func_000E25A0();
+  char func_000D53E0(...);
+  __declspec(align(16)) float matrix[4][4];
+  char name[256];
+  int s = D_00322478;
+  Level *level = (Level *)s;
+  Light *lights = (Light *)(s + 0x1ef0);
+  int object;
+  int i;
+  for (i = 0; i < 26; i++) {
+    func_0013E469(name, &D_001DBD20, i + 1);
+    level->poles[i].obj = func_0009CBE0(name);
+    Pole *p = &level->poles[i];
+    if (func_000D53E0(p, &D_001DBD10, p)) {
+      func_000D5360(p, &D_001DBD10, p->param);
+      p->type = 0;
+    } else if (func_000D53E0(p, &D_001DBCFC, p)) {
+      func_000D5360(p, &D_001DBCFC, p->param);
+      p->type = 1;
+    } else if (func_000D53E0(p, &D_001DBCEC, p)) {
+      func_000D5360(p, &D_001DBCEC, p->param);
+      p->type = 2;
+    }
+  }
+  object = func_0009CBE0(&D_001DBCE0);
+  func_00110060(func_00110300(*(int *)(object + 0x2c), &D_001D5814, 0x18), matrix);
+  Set::quad((Quad *)(s + 0x20bc), matrix[3]);
+  object = func_0009CBE0(&D_001DBCD8);
+  func_00110060(func_00110300(*(int *)(object + 0x2c), &D_001D5814, 0x18), matrix);
+  Set::color(&lights[0].color, 1.0f, 0.0f, 0.0f, 1.0f);
+  Set::vec(&lights[0].pos, matrix[3]);
+  lights[0].type = 27;
+  func_0013E469(lights[0].name, &D_001DBCD4);
+  object = func_0009CBE0(&D_001DBCCC);
+  func_00110060(func_00110300(*(int *)(object + 0x2c), &D_001D5814, 0x18), matrix);
+  Set::color(&lights[1].color, 0.0f, 1.0f, 0.0f, 1.0f);
+  Set::vec(&lights[1].pos, matrix[3]);
+  lights[1].type = 28;
+  func_0013E469(lights[1].name, &D_001DBCC4);
+  object = func_0009CBE0(&D_001DBCBC);
+  func_00110060(func_00110300(*(int *)(object + 0x2c), &D_001D5814, 0x18), matrix);
+  Set::color(&lights[2].color, 0.0f, 0.0f, 1.0f, 1.0f);
+  Set::vec(&lights[2].pos, matrix[3]);
+  lights[2].type = 29;
+  func_0013E469(lights[2].name, &D_001DBCB4);
+  func_000E25A0();
+  int current = D_00322478;
+  *(char *)(current + 0x1f80) = 20;
+  *(char *)(current + 0x1f38) = 12;
+  *(char *)(current + 0x1ef0) = 5;
+  lights[0].active = 0;
+  lights[1].active = 0;
+  lights[2].active = 0;
+  lights[0].glow = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBCAC, 0);
+  lights[1].glow = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBCA0, 0);
+  lights[2].glow = func_00110300(*(int *)(D_00308158 + 0x2c), &D_001DBC94, 0);
+  func_00110330(lights[0].glow, 0);
+  func_00110330(lights[1].glow, 0);
+  func_00110330(lights[2].glow, 0);
 }
 
 void func_000E2BD0(void)
