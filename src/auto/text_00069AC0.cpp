@@ -103,65 +103,103 @@ char _func_00069D30(int a, int *b, int c, float *out){
  return hit;
 }
 #pragma optimize("", on)
-char _func_00069E60(int a, int *b, int c, int *out, char flag){
- int func_00110060(...); int func_0012F810(...); char func_0011B020(...); int func_0012F7A0(...); char func_00112BF0(...); long double func_0012E870(...);
- __m128 dummy = _mm_setzero_ps();
- int cur[4]; int v[4]; int r[4]; int r2[4]; char n2[16]; char n1[16]; char mtx2[0x30]; int tmp[4]; char m2[16]; char m1[16]; char mtx[0x40]; int r50[19];
- char found=0;
- int i=0;
- cur[0]=b[0]; cur[1]=b[1]; cur[2]=b[2]; cur[3]=b[3];
- if(*(int*)(c+0x96c)!=0){
-  int *p=(int*)(c+8);
-  do{
-   int e=p[-1];
-   if(e!=0){
-    if(e!=D_002F82F8){
-     int o=p[0];
-     if(o==0 || (*(char*)(o+0x14)==1 && *(char*)(o+0x13)!=0xc && *(char*)(o+0x13)!=0x42 && *(char*)(o+0x13)!=0x21 && *(char*)(o+0x13)!=0x24 && *(char*)(o+0x13)!=0xd)){
-      func_00110060(e,mtx);
-      func_0012F810(m1,a,mtx);
-      func_0012F810(m2,cur,mtx);
-      if(func_0011B020(p[-1],m1,m2,r,0,r50)){
-       func_0012F7A0(r,mtx);
-       func_0012F7A0(r50,mtx);
-       func_0012F7A0(r50+4,mtx);
-       func_0012F7A0(r50+8,mtx);
-       cur[0]=r[0]; cur[1]=r[1]; cur[2]=r[2];
-       *(Blk64*)(out+2)=*(Blk64*)r50;
-       out[0]=p[0]; out[1]=p[-1];
-       found=1;
+char _func_00069E60(int a, int *b, int c, int *out, char flag)
+{
+  typedef struct { float x, y, z, w; } V4u;
+  typedef struct { __declspec(align(16)) float x; float y, z, w; } V4;
+  typedef union { __m128 r[4]; float m[4][4]; } Mtx;
+  typedef struct { V4 v[4]; } Tri;
+  typedef struct { int obj; int actor; int unk8; } Entry;
+  int func_00110060(int, Mtx *);
+  int func_0012F810(V4 *, int, Mtx *);
+  char func_0011B020(int, V4 *, V4 *, V4 *, int, Tri *);
+  int func_0012F7A0(V4 *, Mtx *);
+  char func_00112BF0(V4 *, V4 *, int, V4 *);
+  float func_0012E870(V4 *, V4 *);
+  V4u cur;
+  char found;
+  int i;
+
+  cur.x = ((V4u *)b)->x;
+  cur.y = ((V4u *)b)->y;
+  cur.z = ((V4u *)b)->z;
+  cur.w = ((V4u *)b)->w;
+  found = 0;
+  for (i = 0; i != *(int *)(c + 0x96c); i++) {
+    Entry *p = (Entry *)(c + 4) + i;
+    if (p->obj != 0) {
+      if (p->obj != D_002F82F8) {
+        int actor = p->actor;
+        if (actor == 0 || (*(char *)(actor + 0x14) == 1 && *(char *)(actor + 0x13) != 0xc && *(char *)(actor + 0x13) != 0x42 && *(char *)(actor + 0x13) != 0x21 && *(char *)(actor + 0x13) != 0x24 && *(char *)(actor + 0x13) != 0xd)) {
+          Mtx mtx;
+          V4 start;
+          V4 end;
+          V4 hit;
+          Tri tri;
+
+          func_00110060(p->obj, &mtx);
+          func_0012F810(&start, a, &mtx);
+          func_0012F810(&end, (int)&cur, &mtx);
+          if (func_0011B020(p->obj, &start, &end, &hit, 0, &tri)) {
+            func_0012F7A0(&hit, &mtx);
+            func_0012F7A0(&tri.v[0], &mtx);
+            func_0012F7A0(&tri.v[1], &mtx);
+            func_0012F7A0(&tri.v[2], &mtx);
+            cur.x = hit.x;
+            cur.y = hit.y;
+            cur.z = hit.z;
+            *(Tri *)(out + 2) = tri;
+            out[0] = p->actor;
+            out[1] = p->obj;
+            found = 1;
+          }
+        }
       }
-     }
-    }
-   } else {
-    int o=p[0];
-    char t=*(char*)(o+0x14);
-    if(t==2 || (flag && t==4)){
-     func_00110060(*(int*)(o+0x2c),mtx2);
-     v[0]=*(int*)(o+0xe8); v[1]=*(int*)(o+0xec); v[2]=*(int*)(o+0xf0);
-     func_0012F7A0(v,mtx2);
-     tmp[0]=v[0]; tmp[1]=v[1]; tmp[2]=v[2]; tmp[3]=v[3];
-     func_0012F810(n1,a,mtx2);
-     func_0012F810(n2,cur,mtx2);
-     int k=*(int*)(p[0]+0xe4);
-     if(k>=3 && k<=4){
-      if(func_00112BF0(n1,n2,p[0]+0xf4,r2)){
-       if(D_001D28E4<=func_0012E870(n1,n2)){
-        func_0012F7A0(r2,mtx2);
-        cur[0]=r2[0]; cur[1]=r2[1]; cur[2]=r2[2];
-        memset(out+2,0,0x40);
-        out[0]=p[0]; out[1]=0;
-        found=1;
-       }
+    } else {
+      int actor = p->actor;
+      char type = *(char *)(actor + 0x14);
+      bool moving = false;
+      if (type == 2)
+        moving = true;
+      if ((flag && type == 4) || moving) {
+        Mtx mtx2;
+        V4 center;
+        V4 start2;
+        V4 end2;
+        V4 hit2;
+        int shape;
+
+        func_00110060(*(int *)(actor + 0x2c), &mtx2);
+        V4u *src = (V4u *)(p->actor + 0xe8);
+        center.x = src->x;
+        center.y = src->y;
+        center.z = src->z;
+        func_0012F7A0(&center, &mtx2);
+        *(V4 *)mtx2.m[3] = center;
+        func_0012F810(&start2, a, &mtx2);
+        func_0012F810(&end2, (int)&cur, &mtx2);
+        shape = *(int *)(p->actor + 0xe4);
+        if (shape >= 3 && shape <= 4) {
+          if (func_00112BF0(&start2, &end2, p->actor + 0xf4, &hit2)) {
+            if (!(func_0012E870(&start2, &end2) < D_001D28E4)) {
+              func_0012F7A0(&hit2, &mtx2);
+              cur.x = hit2.x;
+              cur.y = hit2.y;
+              cur.z = hit2.z;
+              memset(out + 2, 0, 0x40);
+              out[0] = p->actor;
+              out[1] = 0;
+              found = 1;
+            }
+          }
+        }
       }
-     }
     }
-   }
-   i++; p+=3;
-  }while(i!=*(int*)(c+0x96c));
- }
- out[0x12]=cur[0]; out[0x13]=cur[1]; out[0x14]=cur[2];
- return found;
+  }
+  ((V4u *)(out + 0x12))->x = cur.x;
+  ((V4u *)(out + 0x12))->y = cur.y;
+  ((V4u *)(out + 0x12))->z = cur.z;
+  return found;
 }
 
 char _func_0006A1C0(int a, int b, float *c, int d, void (*cb)(int *)){
