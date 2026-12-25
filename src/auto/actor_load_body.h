@@ -164,9 +164,14 @@
     if (obj == 0) FAIL;
     DONE;
   case 0x5d:
-    if (*((CfgChild*)d)->str != 0) {
-      int t = func_000F91D0(((CfgChild*)d)->str);
-      if (t != 0) {
+    #if V & 1048576
+      {
+        int t = find_named(((CfgChild*)d)->str);
+#else
+      if (*((CfgChild*)d)->str != 0) {
+        int t = func_000F91D0(((CfgChild*)d)->str);
+#endif
+        if (t != 0) {
         func_000F7AC0(t, &desc);
         func_0009C240(&desc);
         return 0;
