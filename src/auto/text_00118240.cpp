@@ -118,16 +118,30 @@ extern void __cdecl _func_00117130(void);
 extern int __cdecl _func_00116A90(int, int, int);
 void __cdecl _func_00118CB0(int *param_1, unsigned int *param_2)
 {
+  struct Elem
+  {
+    int ptr;
+    int type;
+    int unk8[44];
+  };
+  struct Obj
+  {
+    unsigned int count;
+    short unk4;
+    short unk6;
+    int unk8[2];
+    Elem *elems;
+  };
+  Obj *obj = (Obj *)param_1;
   unsigned int n = _func_0013E9DB(*param_2);
-  int off = 0;
-  *(short *)((char *)param_1 + 6) = 0;
-  *param_1 = n;
+  unsigned int i;
+  obj->unk6 = 0;
+  obj->count = n;
   _func_00117100();
-  param_1[4] = _func_00116A90(n * 0xb8, 1, 1);
-  for (; n > 0; n--) {
-    *(int *)(param_1[4] + off) = _func_00116A90(0x4c, 1, 1);
-    *(int *)(param_1[4] + off + 4) = 0x11;
-    off += 0xb8;
+  obj->elems = (Elem *)_func_00116A90(n * sizeof(Elem), 1, 1);
+  for (i = 0; i < n; i++) {
+    obj->elems[i].ptr = _func_00116A90(0x4c, 1, 1);
+    obj->elems[i].type = 0x11;
   }
   _func_00117130();
 }
