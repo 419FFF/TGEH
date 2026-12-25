@@ -558,11 +558,6 @@ int __stdcall func_00147D84(const char *name)
 }
 
 #pragma optimize("s", on)
-static __forceinline unsigned int FormatDimension_147E12(const unsigned int *format)
-{
-  return (*format >> 4) & 0xf;
-}
-
 int __stdcall func_00147E12(unsigned int *param_1, char *param_2, int param_3)
 {
   unsigned int *new_var2;
