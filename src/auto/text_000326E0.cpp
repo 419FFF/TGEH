@@ -5,27 +5,43 @@
 
 void func_00030B20(...);
 void func_0002D030(...);
+
+struct PathVec {
+  float x, y, z;
+  PathVec() {}
+  PathVec(const PathVec &o) { x = o.x; y = o.y; z = o.z; }
+  void operator=(const PathVec &o) { x = o.x; y = o.y; z = o.z; }
+};
+
+/* Starts a path at `from`, heading to `to`. */
+static inline void set_path(char *s, PathVec from, const PathVec &to, float rate)
+{
+  *(float *)(s + 0x1e0) = 0.0f;
+  *(float *)(s + 0x1e4) = rate;
+  *(PathVec *)(s + 0x134) = from;
+  *(PathVec *)(s + 0x140) = to;
+  s[0x1ae] = 0;
+}
+
 void _func_000326E0(int a, int b)
 {
-  extern int D_002EE848;
-  extern int D_002EE84C;
-  extern int D_002EE850;
+  float *new_var;
   volatile int q[3];
   func_00030B20(a, b);
+  extern int D_002EE848;
   double f = *((float *) (a + 0xf4));
-  int t = *((int *) (a + 0xfc));
-  double g = *((float *) (a + 0xf8));
+  new_var = (float *) (a + 0xf8);
+  q[2] = *((int *) (a + 0xfc));
+  double g = *new_var;
   *((int *) (b + 0x1e4)) = 0x3f000000;
-  q[2] = t;
   *((int *) (b + 0x1e0)) = 0;
   *((float *) (b + 0x134)) = f;
   *((int *) (b + 0x13c)) = q[2];
   *((float *) (b + 0x138)) = g;
   *((int *) (b + 0x140)) = D_002EE848;
-  *((int *) (b + 0x144)) = D_002EE84C;
-  *((int *) (b + 0x148)) = D_002EE850;
-  *((char *) (b + 0x1ae)) = 0;
-  *((int *) (b + 0x36c)) = 0;
+  *((int *) (b + 0x144)) = q[0];
+  *((int *) (b + 0x148)) = q[1];
+  *((char *) (b + 0x1ae)) = (*((int *) (b + 0x36c)) = 0);
   if (*((char *) (b + 0x1a4)))
   {
     *((char *) (b + 0x1a4)) = 0;
@@ -38,7 +54,7 @@ void _func_000326E0(int a, int b)
   if (*((char *) (b + 0x1a5)))
   {
     *((char *) (b + 0x347)) = 1;
-    *((char *) (b + 0x1a5)) = 0;
+    *((char *) (b + (0x1a5 ^ 0))) = 0;
   }
   else
   {
