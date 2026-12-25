@@ -184,8 +184,9 @@ void _func_0009D1A0(int p)
 {
     char buf[256];
     unsigned int i;
-    *(unsigned int *)(p + 0x10) &= ~4;
-    if ((*(unsigned int *)(p + 0x10) & 2) == 0) {
+    *(unsigned char *)(p + 0x10) &= 0xfb;
+    _ReadWriteBarrier();
+    if ((*(unsigned char *)(p + 0x10) & 2) == 0) {
         strcpy(buf, *(char **)(p + 0xc));
         strcat(buf, ".");
         for (i = *(unsigned short *)(p + 0x54) + 1; i < (unsigned int)_D_003104B4; i++) {
