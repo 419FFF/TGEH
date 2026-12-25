@@ -288,7 +288,7 @@ unsigned char *__cdecl _func_0012D240(int f)
                     func_00131D60(f, data, bytes);
                     if (sample->bits == 8) {
                         for (j = sample->length - 1; j >= 0; j--)
-                            data[j] = ((u8_xm *)data)[j] << 8;
+                            data[j] = *(j + (u8_xm *)data) << 8;
                         sample->bits = 16;
                     }
                     sum = 0;
