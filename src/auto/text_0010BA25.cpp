@@ -775,14 +775,3 @@ HeapEntry * __stdcall func_0010C7B9(Heap *heap, HeapSegment *seg, unsigned int *
 }
 
 #pragma optimize("", on)
-static __forceinline unsigned char CurrentIrql0010BA25(void)
-{
-  return __readfsbyte(0x24);
-}
-
-static __forceinline void SetLastNtError0010BA25(long status)
-{
-  void __stdcall func_0010AAD1(long);
-  if (CurrentIrql0010BA25() < 2 && *(int *)(__readfsdword(0x28) + 0x28) != 0)
-    func_0010AAD1(status);
-}
