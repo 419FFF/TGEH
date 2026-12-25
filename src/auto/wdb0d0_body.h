@@ -59,8 +59,9 @@
         }
         break;
     case 3: {
-        float *pos = s->pos;
-        s->a8 = (s->a8 + 0.25f) - *(float *)(g + 0x91c) * 5.0f;
+#define pos s->pos
+        float d = *(float *)(g + 0x91c) * 5.0f;
+        s->a8 = s->a8 + 0.25f - d;
         a[0] = s->a8;
         a[1] = 0.0f;
         a[2] = 0.0f;
