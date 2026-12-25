@@ -305,10 +305,11 @@ void _func_00053430(int a, char *s)
             if (func_00045E00(S68, s + 0x9c, s + 0x138, mat + 0x20, *SP(0x4c), 0, SI(0x88), 0)) {
                 func_0004ECA0(a, s);
                 SF(0x188) = SF(0x184) = (float)(unsigned int)idx;
+                float *goal = (float *)(s + 0x178);
                 p = (float *)(*(int *)(SI(0x60) + 4) + idx * 16);
-                SF(0x178) = p[0];
-                SF(0x17c) = p[1];
-                SF(0x180) = p[2];
+                goal[0] = p[0];
+                goal[1] = p[1];
+                goal[2] = p[2];
                 func_00045CC0(S68, (float *)(*(int *)(SI(0x60) + 4) + idx * 16));
                 SI(0x98) = 0x3e;
             } else {
