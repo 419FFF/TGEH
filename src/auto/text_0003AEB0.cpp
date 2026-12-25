@@ -72,7 +72,7 @@ void func_001105E0(int, float *, int);
 void func_00110000(int);
 
 /* Moves the climber by the offset its last animation left. */
-static inline void ladder_apply_offset(LadderObj *obj, LadderState *s)
+static __forceinline void ladder_apply_offset(LadderObj *obj, LadderState *s)
 {
   vec3_rotate(&s->offset, s->mtx);
   vec3_add_to(&s->pos, &s->offset);
