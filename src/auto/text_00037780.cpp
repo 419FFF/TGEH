@@ -163,17 +163,22 @@ void func_00037780(SpinObject *hero, SpinState *state)
     extern float D_001E461C, D_002EE7CC;
     SpinMatrix world;
     SpinMove move;
+    SpinVec delta, up, position;
+    SpinPoint origin, a, b;
 
     func_00110060(hero->frame, &world);
     switch (state->step) {
     case 6: {
         if (!state->dizzy && !state->stopping) {
-            SpinPoint center;
-            spin_point(&center, &hero->center);
-            func_0012F7A0(&center, &state->matrix);
-            float radius = spin_length(hero->size.x, hero->size.z) * 1.5f;
+            spin_point(&origin, &hero->center);
+            func_0012F7A0(&origin, &state->matrix);
+            float func_00131220(int);
+            float z = hero->size.z;
+            float x = hero->size.x;
+            float squared = z * z + x * x;
+            float radius = func_00131220(*(int *)&squared) * 1.5f;
             for (int i = 0; i != D_002EE754; i++)
-                func_0002ED30(D_002EDDE8 + i * 12, state->trail, &center, radius, hero->reach * 1.5f, state->sounding ? 7 : 6);
+                func_0002ED30(D_002EDDE8 + i * 12, state->trail, &origin, radius, hero->reach * 1.5f, state->sounding ? 7 : 6);
         }
         memset(&move, 0, sizeof(move));
         move.flags = 0x15b;
@@ -199,9 +204,10 @@ void func_00037780(SpinObject *hero, SpinState *state)
         func_0006D7A0(hero, &state->matrix, &move);
         D_003080FC = move.hit;
         D_00307DD8 = move.unke8;
+        unsigned int result = *(volatile unsigned int *)&move.result;
         D_003080B8 = move.surface;
         state->surface = move.surface;
-        if (move.result & 0x20) {
+        if (result & 0x20) {
             func_00011CB0(&state->matrix, &state->previous);
             if (state->bounced) {
                 state->bounced = 0;
@@ -212,12 +218,14 @@ void func_00037780(SpinObject *hero, SpinState *state)
                 state->velocity.z = 0;
                 func_00110330(state->prop, 0);
             }
+            result = move.result;
         }
         if (move.hit && move.hit->kind == 1 && move.hit->subKind == 0x17) {
             int *data = move.hit->data;
             if (*data == 0) {
                 *data = 1;
                 func_000120B0(move.hit->effect, 0.25f, 0, 0);
+                result = move.result;
             } else if (*data == 4) {
                 state->pushed = 1;
                 func_0012ED20(&state->push, (SpinVec *)&state->matrix.m[8], 600.0f);
@@ -228,16 +236,17 @@ void func_00037780(SpinObject *hero, SpinState *state)
                 return;
             }
         }
-        if ((move.result & 0x10) && state->velocity.y < 0.0f && hero->size.y * 1.5f < move.ground) {
+        if ((result & 0x10) && state->velocity.y < 0.0f && hero->size.y * 1.5f < move.ground) {
             state->ledgeHeight = move.ledge;
             state->state = 0x10;
             func_00110330(state->prop, 0);
             return;
         }
-        if ((move.result & 0x200) && move.water - state->matrix.m[13] > 0.0f) {
+        if ((result & 0x200) && move.water - state->matrix.m[13] > 0.0f) {
             if (!state->landed) {
                 int sound = func_00103210(D_001D3F60);
                 func_00103960(sound, hero, 0);
+                result = move.result;
                 state->velocity.x = 0;
                 state->velocity.y = 0;
                 state->velocity.z = 0;
@@ -246,30 +255,40 @@ void func_00037780(SpinObject *hero, SpinState *state)
         } else {
             state->landed = 0;
         }
-        if ((move.result & 0x480) && (D_00313B54 != 5 || !func_00011D20(hero))) {
-            state->side = (move.result >> 10) & 1;
+        if (result & 0x480) {
+            if (D_00313B54 == 5) {
+                char dead = func_00011D20(hero);
+                result = move.result;
+                if (dead)
+                    goto dry;
+            }
+            state->side = (result >> 10) & 1;
+            _ReadWriteBarrier();
             state->waterHeight = move.water;
             state->state = 0x4c;
             return;
         }
-        if (move.result & 0x100) {
+    dry:
+        if (result & 0x100) {
             state->velocity.y = 0;
             if (state->sounding) {
                 func_000700B0(state->sound);
+                result = move.result;
                 state->sounding = 0;
             }
         }
-        if (move.result & 0x40) {
+        if (result & 0x40) {
             func_0012EA60(&move.normal);
             if (move.normal.y > 0.9f && state->velocity.y < -0.5f) {
-                SpinVec start, end;
-                end.x = D_002EE848;
-                end.y = D_002EE84C;
-                end.z = D_002EE850;
-                start.x = end.x * 0.4f;
-                start.y = end.y;
-                start.z = end.z * 0.4f;
-                func_0002E000(state, &start, &end, 0.2f, 0);
+                up.x = D_002EE848;
+                up.y = D_002EE84C;
+                up.z = D_002EE850;
+                delta.x = up.x;
+                delta.y = up.y;
+                delta.z = up.z;
+                delta.x *= 0.4f;
+                delta.z *= 0.4f;
+                func_0002E000(state, &delta, &up, 0.2f, 0);
             }
             state->velocity.y = 0;
         }
@@ -353,9 +372,8 @@ void func_00037780(SpinObject *hero, SpinState *state)
             if (move.surface.type == 0x13)
                 state->state = 0x48;
             if (D_00307D08->buttons[D_00313AF8].pressed && state->delay == 0.0f) {
-                SpinPoint normal;
-                func_000459C0(move.surface.tri, &normal.x);
-                if (normal.y > D_002EE7CC) {
+                func_000459C0(move.surface.tri, &origin.x);
+                if (origin.y > D_002EE7CC) {
                     state->state = 4;
                     state->power = 1.0f;
                     if (move.ground > 0.1f) {
@@ -379,18 +397,16 @@ void func_00037780(SpinObject *hero, SpinState *state)
         break;
     }
     case 2: {
-        SpinVec delta, up, position;
-        SpinPoint origin, a, b;
         state->time += D_001E461C;
         if (state->time < 0.2f) {
             if (state->targetPos) {
                 SpinMatrix m;
                 func_00110060((int)state->targetPos, &m);
-                spin_point(&a, state->targetPos);
-                func_0012F7A0(&a, &m);
-                spin_point(&b, &hero->center);
-                func_0012F7A0(&b, &state->matrix);
-                func_0012E6D0(&delta, &a, &b);
+                spin_point(&b, state->targetPos);
+                func_0012F7A0(&b, &m);
+                spin_point(&a, &hero->center);
+                func_0012F7A0(&a, &state->matrix);
+                func_0012E6D0(&delta, &b, &a);
                 delta.y = 0;
                 float angle = func_00047510(delta.x, delta.z);
                 float turn = func_00012070(angle, state->facing);
@@ -408,11 +424,11 @@ void func_00037780(SpinObject *hero, SpinState *state)
             } else if (state->target) {
                 SpinMatrix m;
                 func_00110060(state->target->frame, &m);
-                spin_point(&b, &state->target->center);
-                func_0012F7A0(&b, &m);
-                spin_point(&a, &hero->center);
-                func_0012F7A0(&a, &state->matrix);
-                func_0012E6D0(&delta, &b, &a);
+                spin_point(&a, &state->target->center);
+                func_0012F7A0(&a, &m);
+                spin_point(&b, &hero->center);
+                func_0012F7A0(&b, &state->matrix);
+                func_0012E6D0(&delta, &a, &b);
                 delta.y = 0;
                 float angle = func_00047510(delta.x, delta.z);
                 float turn = func_00012070(angle, state->facing);
@@ -476,6 +492,7 @@ void func_00037780(SpinObject *hero, SpinState *state)
         }
         if ((move.result & 0x480) && (D_00313B54 != 5 || !func_00011D20(hero))) {
             state->side = (move.result >> 10) & 1;
+            _ReadWriteBarrier();
             state->waterHeight = move.water;
             state->state = 0x4c;
             return;
