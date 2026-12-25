@@ -250,12 +250,12 @@ void func_00136B80(float *out, float **mats, unsigned int count, float *weights,
 {
   void func_0012F120(float *);
   unsigned int i;
-  int j;
+  unsigned int j;
   float w;
   float *m;
 
-  if (nw) {
-    for (i = 0; i < count; i++) {
+  if (nw > 0) {
+    for (i = 0; i < count; i++, out += 16) {
       m = mats[0] + i * 12;
       w = weights[0];
       out[0] = w * m[0];
@@ -274,7 +274,7 @@ void func_00136B80(float *out, float **mats, unsigned int count, float *weights,
       out[7] = 0;
       out[11] = 0;
       out[15] = 1;
-      for (j = 1; j < (int)nw; j++) {
+      for (j = 1; j < nw; j++) {
         m = mats[j] + i * 12;
         w = weights[j];
         out[0] += w * m[0];
@@ -290,7 +290,6 @@ void func_00136B80(float *out, float **mats, unsigned int count, float *weights,
         out[13] += w * m[7];
         out[14] += w * m[11];
       }
-      out += 16;
     }
   } else {
     for (i = 0; i < count; i++) {
