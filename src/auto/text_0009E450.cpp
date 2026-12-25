@@ -217,7 +217,7 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
     obj = func_0001A980(&desc);
     break;
   case 4: case 0x34:
-    obj = func_00027580(&desc, ((CfgChild*)d)->str);
+    obj = func_00027580(&desc, (*(CfgChild* volatile*)&d)->str);
     break;
   case 0xb:
     func_0009DF20(&desc, a);
@@ -257,9 +257,14 @@ unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, un
   }
   D_0030C630[D_003104B4] = (SortEnt*)obj;
   D_003104B4++;
-  if (D_003104B4 == 1) D_00308158 = (unsigned)obj;
-  if (obj == 0) _ReadWriteBarrier();
-  int* v = (int*)object_get_property(obj, D_001D2BD8, 0);
+  int* v;
+  if (D_003104B4 == 1) {
+    D_00308158 = (unsigned)obj;
+    _ReadWriteBarrier();
+    v = (int*)object_get_property(obj, D_001D2BD8, 0);
+  } else {
+    v = (int*)object_get_property(obj, D_001D2BD8, 0);
+  }
   if (v) {
     func_00110060(*(int*)(obj + 0x2c), m);
     ((int*)m)[12] = v[0];
