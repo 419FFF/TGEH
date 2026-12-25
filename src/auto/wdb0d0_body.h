@@ -38,10 +38,7 @@
         break;
     case 2:
         s->vel[1] -= 6.0f;
-        v1[0] = s->pos[0];
-        v1[1] = s->pos[1];
-        v1[2] = s->pos[2];
-        v1[3] = s->pos[3];
+        *(V4 *)v1 = *(V4 *)s->pos;
         v1[1] -= *(float *)(s->node + 0x14);
         v2[0] = 0.0f;
         v2[1] = s->vel[1];
