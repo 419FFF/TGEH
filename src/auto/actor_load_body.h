@@ -257,11 +257,17 @@ created:
   #endif
     D_0030C630[D_003104B4] = (SortEnt*)obj;
   D_003104B4++;
-  if (D_003104B4 == 1) D_00308158 = (unsigned)obj;
-    #ifdef BEFORE_PLACE
-    BEFORE_PLACE
+    #ifdef PLACE_BODY
+    int* v;
+    PLACE_BODY
+  #else
+    if (D_003104B4 == 1) D_00308158 = (unsigned)obj;
+      #ifdef BEFORE_PLACE
+      BEFORE_PLACE
+    #endif
+      int* v = (int*)object_get_property(obj, D_001D2BD8, 0);
   #endif
-    int* v = (int*)object_get_property(obj, D_001D2BD8, 0);
+
   if (v) {
     func_00110060(*(int*)(obj + 0x2c), m);
     ((int*)m)[12] = v[0];
