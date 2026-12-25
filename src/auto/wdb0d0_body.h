@@ -159,7 +159,7 @@
                     GO_HOME();
                     func_000DA570();
                 }
-            } else if (*(int *)(g + 0x49c) != 2 && HOME_Y - 700.0f < s->pos[1]) {
+            } else if (*(int *)(g + 0x49c) != 2 && HOME_Y - 800.0f < s->pos[1]) {
                 if (*(int *)(g + 0x49c) != 3 && *(int *)(g + 0x49c) != 4) {
                     s->state = 8;
                     PLAY(D_001DB580);
