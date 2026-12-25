@@ -45,6 +45,8 @@ extern float D_001E461C;
 extern int g_player;
 extern char D_00307D6C;
 extern char D_001D4F74[];
+extern char D_0000FFFF[];
+#define LAST_FRAME ((int)D_0000FFFF)
 extern void (*D_002EAF80)(Event_4BAA0 *);
 float func_0012E910(Vec2_4BAA0 *);
 void func_001100A0(int, int *);
@@ -146,8 +148,7 @@ void _func_0004BAA0(int o)
         Vec2_4BAA0 size;
         size.x = *(float *)(o + 0xf4);
         size.z = *(float *)(o + 0xfc);
-        SF(0x84) = func_0012E910(&size) * 2.0f;
-        if (SF(0x84) == 0.0f) {
+        if ((SF(0x84) = func_0012E910(&size) * 2.0f) == 0.0f) {
             size.x = *(float *)(o + 0x30);
             size.z = *(float *)(o + 0x38);
             SF(0x84) = func_0012E910(&size) * 2.0f;
