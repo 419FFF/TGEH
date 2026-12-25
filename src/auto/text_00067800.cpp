@@ -86,28 +86,25 @@ float func_00131210(float);
 float func_0012E910(void*);
 unsigned char func_000679D0(char *a, void *b)
 {
-  float v[3];
-  char tmp[16];
-  func_0012E700(tmp, b, a + 0x48);
-  func_0012F810(v, tmp, a);
-  switch (*((int *) (a + 0x44)))
-  {
-    case 1:
-      return (func_00131210(v[0]) < (*((float *) (a + 0x54)))) && (func_00131210(v[2]) < (*((float *) (a + 0x58))));
-
-    case 2:
-    {
-      float r = *((float *) (a + 0x54));
-      return func_0012E910(v) < (r * r);
-    }
-
-    case 3:
-      return ((func_00131210(v[0]) < (*((float *) (a + 0x54)))) && (func_00131210(v[1]) < (*((float *) (a + 0x58))))) && (func_00131210(v[2]) < (*((float *) (a + 0x5c))));
-
-    case 4:
-      return (((v[0] * v[0]) + (v[2] * v[2])) < ((*((float *) (a + 0x54))) * (*(a + 0x54)))) && (func_00131210(v[1]) < (*((float *) (a + 0x58))));
-
+  float v[4];
+  float m[4];
+  func_0012E700(m, b, a + 0x48);
+  func_0012F810(v, m, a);
+  switch (*(int*)(a + 0x44)) {
+  case 2: {
+    float rad = *(float*)(a + 0x54);
+    if (func_0012E910(v) < rad * rad) return 1;
+    break; }
+  case 3:
+    if (func_00131210(v[0]) < *(float*)(a + 0x54) && func_00131210(v[1]) < *(float*)(a + 0x58) && func_00131210(v[2]) < *(float*)(a + 0x5c)) return 1;
+    break;
+  case 4: {
+    float rad = *(float*)(a + 0x54);
+    if (v[0]*v[0] + v[2]*v[2] < rad * rad && func_00131210(v[1]) < *(float*)(a + 0x58)) return 1;
+    break; }
+  case 1:
+    if (func_00131210(v[0]) < *(float*)(a + 0x54) && func_00131210(v[2]) < *(float*)(a + 0x58)) return 1;
+    break;
   }
-
   return 0;
 }
