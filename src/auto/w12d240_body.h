@@ -260,6 +260,7 @@
                     {
                         XmSound sound;
                         memset(&sound, 0, sizeof(sound));
+                        sound.unk4 = 1;
                         sound.bits = sample->bits;
                         sound.size = sample->length * sound.bits >> 3;
                         sound.data = data;
