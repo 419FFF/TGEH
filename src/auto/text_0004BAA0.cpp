@@ -94,6 +94,12 @@ void func_00048430(int, float *, void *, void *, float, int);
 void func_000484A0(int, float *, void *, void *, float, int);
 float func_0012EA60(void *);
 
+/* The path point the walker is heading for. */
+static __forceinline Vec3_4BAA0 *next_point(char *s)
+{
+    return &((Path_4BAA0 *)SI(4))->points[(int)(SC(0xa1) ? SF(0x90) : SF(0x90) + 0.99f)].pos;
+}
+
 /* Moves the walker along its path; true when it reached the end, and then it stays where it was. */
 static __declspec(noinline) bool func_0004B990(char *s, float step)
 {
@@ -140,8 +146,9 @@ void _func_0004BAA0(int o)
     int flags;
     float *p;
     float pos[3];
-    __declspec(align(16)) float mtx[16];
     __declspec(align(16)) float world[16];
+    __declspec(align(16)) float attack[16];
+    __declspec(align(16)) float old[16];
     Vec3_4BAA0 moved;
 
     if (SC(0xa0)) {
@@ -169,8 +176,9 @@ void _func_0004BAA0(int o)
             vec3_sub(&delta, (void *)(player + 0x30), (void *)(mine + 0x30));
             delta.y = 0.0f;
             if (func_0012E8C0(&delta, (void *)(mine + 0x20)) > 0.0f) {
-                int next = 0;
+                int next;
                 hit->fired = 0;
+                next = 0;
                 if (hit->kind == 7)
                     next = 2;
                 if (STATE != next + 1) {
@@ -183,16 +191,17 @@ void _func_0004BAA0(int o)
                 }
             }
         }
+        if (hit->fired)
+            goto regenerated;
     }
-    if (!*(char *)(o + 0x174) || !hit->fired) {
+    p = SP(0x2c);
+    if (*p > 0.0f && *p < SF(0x8c)) {
+        *p = D_001E461C * SF(0x8c) * 0.5f + *p;
         p = SP(0x2c);
-        if (*p > 0.0f && *p < SF(0x8c)) {
-            *p = D_001E461C * SF(0x8c) * 0.5f + *p;
-            p = SP(0x2c);
-            if (*p > SF(0x8c))
-                *p = SF(0x8c);
-        }
+        if (*p > SF(0x8c))
+            *p = SF(0x8c);
     }
+regenerated:
 
     turned = 0;
     switch (STATE) {
@@ -212,7 +221,7 @@ void _func_0004BAA0(int o)
             if ((flags & 8) && func_0004F1D0(o)) {
                 Vec3_4BAA0 step;
                 float reach;
-                vec3_sub(&step, &((Path_4BAA0 *)SI(4))->points[SC(0xa1) ? (int)SF(0x90) : (int)(SF(0x90) + 0.99f)], s + 0x58);
+                vec3_sub(&step, &((Path_4BAA0 *)SI(4))->points[(int)(SC(0xa1) ? SF(0x90) : SF(0x90) + 0.99f)], s + 0x58);
                 reach = *SP(0x24) * 1.25f + 50.0f;
                 if (func_0012E9D0(&step) >= reach * reach) {
                     STATE = 0xb;
@@ -227,11 +236,11 @@ void _func_0004BAA0(int o)
                 anim_play(o + 0x64, 1, p[0], p[1], p[2], 0.1f);
                 STATE = 9;
             } else {
-                func_000A1D10(SI(0x48), 1, 0, 0xffff, 24.0f, 0.1f);
+                func_000A1D10(SI(0x48), 1, 0, LAST_FRAME, 24.0f, 0.1f);
                 STATE = 8;
             }
         } else if (func_0004B990(s, *SP(0x28))) {
-            func_000A1D10(SI(0x48), 1, 0, 0xffff, SP(0x14)[2], 0.1f);
+            func_000A1D10(SI(0x48), 1, 0, LAST_FRAME, SP(0x14)[2], 0.1f);
             STATE = 7;
         }
         break;
@@ -240,7 +249,7 @@ void _func_0004BAA0(int o)
             p = &SF(0x94);
             *p += 3.1415927f;
             func_000473B0(p);
-            SC(0xa1) = !SC(0xa1);
+            *(bool *)(s + 0xa1) = !*(bool *)(s + 0xa1);
             p = SP(0x14);
             anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.0f);
             func_000A2350(o + 0x64, (float)*(unsigned int *)SI(0x14) + 6.0f);
@@ -249,7 +258,7 @@ void _func_0004BAA0(int o)
         }
         break;
     case 2:
-        func_000A1D10(SI(0x3c), 1, 0, 0xffff, 24.0f, 0.1f);
+        func_000A1D10(SI(0x3c), 1, 0, LAST_FRAME, 24.0f, 0.1f);
         STATE = 3;
         break;
     case 3:
@@ -257,7 +266,7 @@ void _func_0004BAA0(int o)
             STATE = 5;
         break;
     case 0:
-        func_000A1D10(SI(0x38), 1, 0, 0xffff, 24.0f, 0.1f);
+        func_000A1D10(SI(0x38), 1, 0, LAST_FRAME, 24.0f, 0.1f);
         STATE = 1;
         break;
     case 0xf: {
@@ -281,7 +290,7 @@ void _func_0004BAA0(int o)
         func_00048A60(s + 0x94, &toPlayer, 0.15f);
         frame = func_000A1EE0(SI(0x38));
         if (frame > 9.5f && SF(0x88) * 1.05f < distance) {
-            func_000A1D10(SI(0x38), 1, 9, 0xffff, 24.0f, 0.0f);
+            func_000A1D10(SI(0x38), 1, 9, LAST_FRAME, 24.0f, 0.0f);
             func_000A1F10(SI(0x38), frame);
             STATE = 0x11;
         }
@@ -305,6 +314,7 @@ void _func_0004BAA0(int o)
         STATE = 0x13;
         break;
     case 0x13: {
+        __declspec(align(16)) float mtx[16];
         float target;
         float turn;
         if (D_00307D6C) {
@@ -340,7 +350,7 @@ void _func_0004BAA0(int o)
             p = &SF(0x94);
             *p += 3.1415927f;
             func_000473B0(p);
-            SC(0xa1) = !SC(0xa1);
+            *(bool *)(s + 0xa1) = !*(bool *)(s + 0xa1);
             p = SP(0x18);
             anim_play(o + 0x64, 1, p[0], p[1], p[2], 0.1f);
             STATE = 9;
@@ -364,7 +374,7 @@ void _func_0004BAA0(int o)
             if ((flags & 8) && func_0004F1D0(o)) {
                 Vec3_4BAA0 step;
                 float reach;
-                vec3_sub(&step, &((Path_4BAA0 *)SI(4))->points[SC(0xa1) ? (int)SF(0x90) : (int)(SF(0x90) + 0.99f)], s + 0x58);
+                vec3_sub(&step, &((Path_4BAA0 *)SI(4))->points[(int)(SC(0xa1) ? SF(0x90) : SF(0x90) + 0.99f)], s + 0x58);
                 reach = *SP(0x24) * 1.25f + 50.0f;
                 if (func_0012E9D0(&step) >= reach * reach) {
                     STATE = 0xb;
@@ -376,7 +386,7 @@ void _func_0004BAA0(int o)
             STATE = 5;
         }
         if (func_0004B990(s, *SP(0x24))) {
-            func_000A1D10(SI(0x48), 1, 0, 0xffff, SP(0x14)[2], 0.1f);
+            func_000A1D10(SI(0x48), 1, 0, LAST_FRAME, SP(0x14)[2], 0.1f);
             STATE = 7;
         }
         break;
@@ -386,7 +396,7 @@ void _func_0004BAA0(int o)
             STATE = 5;
             break;
         }
-        func_000A1D10(SI(0x40), 1, 0, 0xffff, 24.0f, 0.1f);
+        func_000A1D10(SI(0x40), 1, 0, LAST_FRAME, 24.0f, 0.1f);
         STATE = 0xc;
     case 0xc: {
         float frame = func_000A1EE0(SI(0x40));
@@ -395,21 +405,18 @@ void _func_0004BAA0(int o)
         else if (frame <= 8.0f)
             SF(0x98) = *SP(0x24) * 2.0f;
         else
-            SF(0x98) = (18.0f - frame) * 0.2f * *SP(0x24);
+            SF(0x98) = *SP(0x24) * ((18.0f - frame) * 0.2f);
         func_0004B990(s, SF(0x98));
         if (func_000A1F50(SI(0x40)) == 0) {
+            __declspec(align(16)) float mtx[16];
             func_0004F290(o);
-            func_000A1D10(SI(0x44), 1, 0, 0xffff, 24.0f, 0.0f);
+            func_000A1D10(SI(0x44), 1, 0, LAST_FRAME, 24.0f, 0.0f);
             STATE = 0xd;
             if (SI(0x9c) == -1)
                 SI(0x9c) = func_00115100(*(int *)(*(int *)(SI(0x44) + 0x18) + 0x34), D_001D4F74);
             func_00115170(*(int *)(*(int *)(SI(0x44) + 0x18) + 0x34), SI(0x9c), mtx);
-            p = &SF(0x64);
-            p[0] = mtx[12];
-            p[1] = mtx[13];
-            p[2] = mtx[14];
+            *(Vec3_4BAA0 *)(s + 0x64) = *(Vec3_4BAA0 *)&mtx[12];
         } else {
-            __declspec(align(16)) float attack[16];
             func_00110060(*(int *)(o + 0x2c), attack);
             func_000124E0(o, attack, *SP(0x1c), 15.0f);
             hit->fired = 0;
@@ -422,13 +429,11 @@ void _func_0004BAA0(int o)
             anim_play(o + 0x64, 1, p[0], p[1], p[2], 0.1f);
             STATE = 0xe;
         } else {
+            __declspec(align(16)) float mtx[16];
             Vec3_4BAA0 step;
             func_00115170(*(int *)(*(int *)(SI(0x44) + 0x18) + 0x34), SI(0x9c), mtx);
-            p = &SF(0x64);
-            vec3_sub(&step, &mtx[12], p);
-            p[0] = mtx[12];
-            p[1] = mtx[13];
-            p[2] = mtx[14];
+            vec3_sub(&step, &mtx[12], s + 0x64);
+            *(Vec3_4BAA0 *)(s + 0x64) = *(Vec3_4BAA0 *)&mtx[12];
             func_0004B990(s, vec3_length(&step) * 24.0f);
         }
         break;
@@ -472,7 +477,7 @@ void _func_0004BAA0(int o)
         }
         break;
     case 0x15:
-        func_000A1D10(SI(0x30), 1, 0, 0xffff, 24.0f, 0.1f);
+        func_000A1D10(SI(0x30), 1, 0, LAST_FRAME, 24.0f, 0.1f);
         func_000120B0(hit, *(unsigned short *)(**(int **)(SI(0x30) + 0x10) + 0x1a) * (1.0f / 24.0f), 0, 0);
         *(unsigned short *)(o + 0x10) |= 0x80;
         STATE = 0x16;
@@ -503,42 +508,39 @@ void _func_0004BAA0(int o)
         break;
     }
 
-    {
-        __declspec(align(16)) float old[16];
-        func_0012F120(world);
-        pos[0] = *(float *)(o + 0xe8);
-        pos[1] = *(float *)(o + 0xec);
-        pos[2] = *(float *)(o + 0xf0);
-        pos[1] = 0.0f;
-        func_000475E0(world, pos, s + 0x58, SI(0x94), 0);
-        func_00110060(*(int *)(o + 0x2c), old);
-        vec3_sub(&moved, &world[12], &old[12]);
-        if (func_0012E9D0(&moved) > 0.000001f && !(*(unsigned char *)(o + 0x10) & 0x20))
-            func_00047F00(o, world, s + 0x58, 0, 0, 0, 0);
-    }
+    func_0012F120(world);
+    pos[0] = *(float *)(o + 0xe8);
+    pos[1] = *(float *)(o + 0xec);
+    pos[2] = *(float *)(o + 0xf0);
+    pos[1] = 0.0f;
+    func_000475E0(world, pos, s + 0x58, SI(0x94), 0);
+    func_00110060(*(int *)(o + 0x2c), old);
+    vec3_sub(&moved, &world[12], &old[12]);
+    if (func_0012E9D0(&moved) > 0.000001f && !(*(unsigned char *)(o + 0x10) & 0x20))
+        func_00047F00(o, world, s + 0x58, 0, 0, 0, 0);
     func_001105E0(*(int *)(o + 0x2c), world, 1);
     if (turned)
         func_00110000(*(int *)(o + 0x2c));
 
-    hit = (Hit_4BAA0 *)(o + 0x150);
+    Hit_4BAA0 *taken = (Hit_4BAA0 *)(o + 0x150);
     if (*(char *)(o + 0x174)) {
         float damage;
-        hit->fired = 0;
+        taken->fired = 0;
         if (D_002EAF80) {
             Event_4BAA0 event;
-            event.pos[0] = hit->pos[0];
-            event.pos[1] = hit->pos[1];
-            event.pos[2] = hit->pos[2];
+            event.pos[0] = taken->pos[0];
+            event.pos[1] = taken->pos[1];
+            event.pos[2] = taken->pos[2];
             event.unk_0x1C = 0.0f;
             event.unk_0x18 = 0.0f;
             event.unk_0x14 = 0.0f;
-            event.damage = hit->damage;
+            event.damage = taken->damage;
             event.object = o;
             D_002EAF80(&event);
         }
         func_0004F290(o);
         damage = func_00011D40(o);
-        hit->damage = 0.0f;
+        taken->damage = 0.0f;
         p = SP(0x2c);
         if (*p > -0.5f && damage > 0.000001f) {
             SF(0x8c) = *p;
@@ -546,21 +548,21 @@ void _func_0004BAA0(int o)
             if (*SP(0x2c) < 0.01f) {
                 func_00028B40(o);
                 STATE = 0x15;
-                func_000120B0(hit, -1.0f, 0, 0);
+                func_000120B0(taken, -1.0f, 0, 0);
                 *SP(0x2c) = 0.0f;
             }
         }
         if (STATE != 0x15) {
-            if (hit->kind == 9) {
+            if (taken->kind == 9) {
                 STATE = 4;
-                hit->unk_0x25 = 0;
+                taken->unk_0x25 = 0;
                 SF(0x7c) = 0.4f;
-                func_000A1D10(SI(0x34), 2, 0, 0xffff, 24.0f, 0.2f);
+                func_000A1D10(SI(0x34), 2, 0, LAST_FRAME, 24.0f, 0.2f);
             } else {
                 p = SP(8);
                 anim_play(o + 0x64, 1, p[0], p[1], p[2], 0.2f);
                 STATE = 0x14;
-                func_000120B0(hit, -1.0f, 1, 1);
+                func_000120B0(taken, -1.0f, 1, 1);
             }
         }
     }
