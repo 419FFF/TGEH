@@ -298,25 +298,24 @@ void func_000BC990(int a, int b) {
 
 void func_000BC9D0(float mode)
 {
-  extern float D_001D27B8, D_001D27B0, D_001D29F4;
   extern int D_00314CD4, D_00314CD8, D_00314CDC, D_00314CF0, D_00314CF4, D_00314CF8;
   extern int D_00314C74, D_00314CE0, D_00314CE4, D_00314CE8, D_00314CEC;
   extern int D_002EEC40, D_002EEC44, D_002EEC48, D_002EEC4C;
-  if (mode == D_001D27B8) {
+  if (mode == 0.0f) {
     D_00314CD4 = 0;
     D_00314CD8 = 0;
     D_00314CDC = 0;
     D_00314CF0 = 0;
     D_00314CF4 = 0;
   }
-  if (mode == D_001D27B0) {
-    D_00314CD4 = 0x3f800000;
-    D_00314CD8 = 0;
-    D_00314CDC = 0x3cf5c28f;
+  if (mode == 1.0f) {
+    *(float *)&D_00314CD4 = 1.0f;
+    *(float *)&D_00314CD8 = 0.0f;
+    *(float *)&D_00314CDC = 0.03f;
     D_00314CF0 = 0;
     D_00314CF4 = 1;
   }
-  if (mode == D_001D29F4) {
+  if (mode == 2.0f) {
     D_00314CF0 = D_00314C74;
     D_00314CE0 = D_002EEC40;
     D_00314CF4 = 2;
