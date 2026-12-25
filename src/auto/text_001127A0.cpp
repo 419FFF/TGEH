@@ -3,7 +3,14 @@
 #include "ghidra.h"
 #include <string.h>
 
-struct SkelMtx_00113430 { float _11, _12, _13, _14, _21, _22, _23, _24, _31, _32, _33, _34, _41, _42, _43, _44; };
+struct SkelMtx_00113430 { float _11, _12, _13, _14, _21, _22, _23, _24, _31, _32, _33, _34, _41, _42, _43, _44;
+  __forceinline void operator=(const SkelMtx_00113430 &o) {
+    _11 = o._11; _12 = o._12; _13 = o._13; _14 = o._14;
+    _21 = o._21; _22 = o._22; _23 = o._23; _24 = o._24;
+    _31 = o._31; _32 = o._32; _33 = o._33; _34 = o._34;
+    _41 = o._41; _42 = o._42; _43 = o._43; _44 = o._44;
+  }
+};
 struct SkelSrcNode_00113430 { char name[0x20]; char parentName[0x20]; SkelMtx_00113430 m40; SkelMtx_00113430 m80; char padc0[0x50]; };
 struct SkelNode_00113430 { char name[0x2c]; int parent; SkelMtx_00113430 m30; SkelMtx_00113430 m70; SkelMtx_00113430 mb0; };
 struct Skel_00113430 { int unk0; unsigned int count; SkelNode_00113430 *nodes; unsigned char order[0x40]; };
