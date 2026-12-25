@@ -533,9 +533,9 @@ void _func_000A7270(void)
 {
  extern int D_00312C44, D_00312C40, D_00312D78, D_00313A64, D_00313AC0, D_00313B10, D_00313B38, D_00313ABC, D_00313A80, D_00313A6C, D_00313A94, D_00313B6C, D_00313A9C;
  unsigned char func_000A6910(void);
- char func_0006E880(void), func_0006E890(void), func_000A6990(int), func_000A69C0(void);
+ char func_0006E880(void), func_0006E890(void);
+ PAD_PROTOS
  extern char D_001D29C7, D_001D76BC, D_001D76C4;
- char __fastcall func_000A6970(int);
  void func_000A69E0(void), func_000A6A40(void), func_000688D0(void);
  int func_0006E870(void), func_0006E8C0(void), func_0006F410(void), func_00071140(void);
  int func_00131780(...), func_000AFB90(...), func_001317D0(...);
