@@ -5,19 +5,6 @@ extern "C" __declspec(dllimport) int __stdcall XeUnloadSection(int);
 extern "C" __declspec(dllimport) unsigned char XboxHDKey[];
 
 #include <string.h>
-extern "C" unsigned char __readfsbyte(unsigned long);
-extern "C" unsigned long __readfsdword(unsigned long);
-#pragma intrinsic(__readfsbyte, __readfsdword)
-static __forceinline unsigned char CurrentIrql0010BA25(void)
-{
-  return __readfsbyte(0x24);
-}
-static __forceinline void SetLastNtError0010BA25(long status)
-{
-  void __stdcall func_0010AAD1(long);
-  if (CurrentIrql0010BA25() < 2 && *(int *)(__readfsdword(0x28) + 0x28) != 0)
-    func_0010AAD1(status);
-}
 union LI64 { struct { unsigned long lo; long hi; } p; long long q; };
 typedef long (__stdcall *NtQueryFn)(void*, void*, unsigned long, unsigned long, unsigned long);
 typedef long (__stdcall *NtSetFn)(void*, void*, unsigned long, unsigned long, unsigned long);
