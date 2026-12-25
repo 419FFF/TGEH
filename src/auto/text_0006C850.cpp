@@ -342,7 +342,6 @@ void func_0006C850(uint *param_1, int *param_2)
       c.y = center[1];
       c.z = center[2];
       func_0012F7A0(&c, (void *) (*param_2));
-      int first = 0;
       float bestY;
       unsigned long bestTri;
       u32 bestSet;
