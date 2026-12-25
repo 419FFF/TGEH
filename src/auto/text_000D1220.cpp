@@ -379,9 +379,8 @@ void func_000D1AF0(void)
             D_0031A94C = 0.0f;
           } else {
             func_00103990(func_001031C0(D_00318D14, &D_001DAB68), 0);
-            ((struct Pair *)&D_00318E40)[D_0031A944[0]].state = 2;
-            _ReadWriteBarrier();
-            ((struct Pair *)&D_00318E40)[D_0031A948].state = 2;
+            *(volatile unsigned char *)&((struct Pair *)&D_00318E40)[D_0031A944[0]].state = 2;
+            ((struct Pair *)&D_00318E40)[*(volatile int *)&D_0031A948].state = 2;
           }
         }
         break;
