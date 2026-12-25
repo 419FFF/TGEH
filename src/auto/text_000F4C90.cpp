@@ -175,6 +175,11 @@ float _func_00131250(float);
 float _func_00131210(float);
 int sound_find(S_000F4C90_Obj *, char *);
 void sound_play(int, int);
+/* Looks the sound up before pushing the arguments of the call that plays it. */
+#define PLAY_SOUND(name) { int sound = sound_find(_D_00324840, name); sound_play(sound, 0); }
+struct S_000F4C90_Vec4 : S_000F4C90_Vec3 {
+    float w;
+};
 bool _func_000F8580(S_000F4C90_Frame *);
 bool _func_000A24B0(int *);
 int _func_0009F820(void);
@@ -220,7 +225,7 @@ void _func_000F4C90(void)
     int sel;
     int x;
     int id;
-    double t;
+    float t;
     float angle;
 
     objs[0] = _D_00324884;
@@ -296,41 +301,42 @@ void _func_000F4C90(void)
         _func_00130F00(_D_00324860, &m1);
         _func_00110060(_D_00324840->unk_0x2C, &m1);
         _func_0012F5B0(&_D_003248B8, &_D_00324840->unk_0x40, &m1);
-        _D_003248B8.x = (float)((double)m1.m[8] * 200.0f + _D_003248B8.x + m1.pos.x);
-        _D_003248B8.y = (float)((double)m1.m[9] * 200.0f + _D_003248B8.y + m1.pos.y);
-        _D_003248B8.z = (float)((double)m1.m[10] * 200.0f + _D_003248B8.z + m1.pos.z);
+        _D_003248B8.x = m1.m[8] * 200.0f + _D_003248B8.x + m1.pos.x;
+        _D_003248B8.y = m1.m[9] * 200.0f + _D_003248B8.y + m1.pos.y;
+        _D_003248B8.z = m1.m[10] * 200.0f + _D_003248B8.z + m1.pos.z;
         _func_0012F120(&m2);
         _func_0012FE20(&m2, 0.0f, 3.14159f, 0.0f);
         _func_0012F2E0(&m2, &m1);
         _func_00130F00(_D_0032488C, &m2);
-        if ((double)_D_0032488C[3] * _D_00324860[3] + (double)_D_0032488C[2] * _D_00324860[2] + (double)_D_0032488C[1] * _D_00324860[1] + (double)_D_0032488C[0] * _D_00324860[0] < 0.0f) {
-            _D_00324860[0] = (float)-(double)_D_00324860[0];
-            _D_00324860[1] = (float)-(double)_D_00324860[1];
-            _D_00324860[2] = (float)-(double)_D_00324860[2];
-            _D_00324860[3] = (float)-(double)_D_00324860[3];
+        if (_D_0032488C[3] * _D_00324860[3] + _D_0032488C[2] * _D_00324860[2] + _D_0032488C[1] * _D_00324860[1] + _D_0032488C[0] * _D_00324860[0] < 0.0f) {
+            _D_00324860[0] = -_D_00324860[0];
+            _D_00324860[1] = -_D_00324860[1];
+            _D_00324860[2] = -_D_00324860[2];
+            _D_00324860[3] = -_D_00324860[3];
         }
         _func_0009D3E0(g_player);
         _func_000B5860();
         _D_00324848 = 6;
-        SET_FLOAT_BITS(_D_00324858, 0);
-        SET_FLOAT_BITS(_D_003248A4, 0);
+        _D_00324858 = 0.0f;
+        _D_003248A4 = 0.0f;
         mode = 0;
         break;
 
     case 6:
-        if ((double)(_D_003248A4 = (float)((double)_D_003248A4 + 0.05f)) > 1.0f) {
-            SET_FLOAT_BITS(_D_003248A4, 0x3F800000);
+        _D_003248A4 += 0.05f;
+        if (_D_003248A4 > 1.0f) {
+            _D_003248A4 = 1.0f;
         }
-        _D_00324858 = (float)(((double)_func_00131230((float)((double)_D_003248A4 * 3.14159f - 1.5707951f)) + 1.0f) * 0.5f);
-        pos.x = (float)(((double)_D_003248B8.x - _D_003248A8.x) * _D_00324858 + _D_003248A8.x);
-        pos.y = (float)(((double)_D_003248B8.y - _D_003248A8.y) * _D_00324858 + _D_003248A8.y);
-        pos.z = (float)(((double)_D_003248B8.z - _D_003248A8.z) * _D_00324858 + _D_003248A8.z);
+        _D_00324858 = (_func_00131230(_D_003248A4 * 3.14159f - 1.5707951f) + 1.0f) * 0.5f;
+        pos.x = (_D_003248B8.x - _D_003248A8.x) * _D_00324858 + _D_003248A8.x;
+        pos.y = (_D_003248B8.y - _D_003248A8.y) * _D_00324858 + _D_003248A8.y;
+        pos.z = (_D_003248B8.z - _D_003248A8.z) * _D_00324858 + _D_003248A8.z;
         _func_001307B0(q, _D_00324860, _D_0032488C, _D_00324858);
         _func_0012F120(&m1);
         _func_001308D0(q, &m1);
         m1.pos = pos;
         _func_001105E0((S_000F4C90_Frame *)_D_00313B60, &m1, 1);
-        if ((double)_D_003248A4 == 1.0f) {
+        if (_D_003248A4 == 1.0f) {
             _D_00324848 = 1;
             sound_play(sound_find(_D_00324840, _D_001DCE98), 0);
         }
@@ -338,50 +344,52 @@ void _func_000F4C90(void)
         break;
 
     case 1:
-        if ((double)(_D_003248A4 = (float)((double)_D_003248A4 + 0.02f)) > 1.0f) {
-            SET_FLOAT_BITS(_D_003248A4, 0x3F800000);
+        _D_003248A4 += 0.02f;
+        if (_D_003248A4 > 1.0f) {
+            _D_003248A4 = 1.0f;
         }
         _func_00110140(_D_003248A0, &v0);
         _func_0012F120(&m1);
-        m1.pos.x = (float)-(double)v0.x;
-        m1.pos.y = (float)-(double)v0.y;
-        m1.pos.z = (float)-(double)v0.z;
+        m1.pos.x = -v0.x;
+        m1.pos.y = -v0.y;
+        m1.pos.z = -v0.z;
         _func_0012F120(&m2);
-        _func_0012FE20(&m2, 0.0f, (float)((double)_D_003248A4 * -1.8849541f), 0.0f);
+        _func_0012FE20(&m2, 0.0f, _D_003248A4 * -1.8849541f, 0.0f);
         _func_0012F2E0(&m1, &m2);
-        m1.pos.x = (float)((double)v0.x + m1.pos.x);
-        m1.pos.y = (float)((double)v0.y + m1.pos.y);
-        m1.pos.z = (float)((double)v0.z + m1.pos.z);
+        m1.pos.x = v0.x + m1.pos.x;
+        m1.pos.y = v0.y + m1.pos.y;
+        m1.pos.z = v0.z + m1.pos.z;
         _func_0010FF70(_D_003248A0, &m1);
         _func_001307B0(q, _D_00324860, _D_0032488C, 1.0f);
         _func_0012F120(&m1);
         _func_001308D0(q, &m1);
-        m1.pos.x = (float)((double)_D_003248A4 * m1.m[8] * 165.0f + _D_003248B8.x);
-        m1.pos.y = (float)((double)_D_003248A4 * m1.m[9] * 165.0f + _D_003248B8.y);
-        m1.pos.z = (float)((double)_D_003248A4 * m1.m[10] * 165.0f + _D_003248B8.z);
+        m1.pos.x = _D_003248A4 * m1.m[8] * 165.0f + _D_003248B8.x;
+        m1.pos.y = _D_003248A4 * m1.m[9] * 165.0f + _D_003248B8.y;
+        m1.pos.z = _D_003248A4 * m1.m[10] * 165.0f + _D_003248B8.z;
         _func_001105E0((S_000F4C90_Frame *)_D_00313B60, &m1, 1);
-        if (_func_000F8580(_D_00324884->unk_0x2C) && _func_000F8580(_D_0032485C->unk_0x2C) && _func_000F8580(_D_00324888->unk_0x2C) && (double)_D_003248A4 >= 1.0f) {
+        if (_func_000F8580(_D_00324884->unk_0x2C) && _func_000F8580(_D_0032485C->unk_0x2C) && _func_000F8580(_D_00324888->unk_0x2C) && _D_003248A4 >= 1.0f) {
             _D_00324848 = 2;
-            SET_FLOAT_BITS(_D_003248A4, 0);
-            SET_FLOAT_BITS(_D_00324858, 0);
+            _D_003248A4 = 0.0f;
+            _D_00324858 = 0.0f;
             sound_play(sound_find(_D_00324840, _D_001DCE88), 0);
         }
         mode = 0;
         break;
 
     case 2:
-        t = 1.0f - (double)_D_00324858;
-        _D_0032484C = (float)(t * t * 50.0f);
-        if ((double)(_D_00324858 = (float)((double)_D_00324858 + 0.02f)) >= 1.0f) {
-            SET_FLOAT_BITS(_D_0032484C, 0);
-            SET_FLOAT_BITS(_D_00324858, 0x3F800000);
+        t = 1.0f - _D_00324858;
+        _D_0032484C = t * t * 50.0f;
+        _D_00324858 += 0.02f;
+        if (_D_00324858 >= 1.0f) {
+            _D_0032484C = 0.0f;
+            _D_00324858 = 1.0f;
             _D_00324848 = 3;
         }
         mode = 1;
         break;
 
     case 3:
-        _D_0032484C = (float)(((double)_D_0032489C * 6.2831853f + (double)_D_0032484C * 4.0f) * 0.2f);
+        _D_0032484C = (_D_0032489C * 6.2831853f + _D_0032484C * 4.0f) * 0.2f;
         keys = _D_00307D08->unk_0x10;
         if (keys[_D_00313AC0].unk_0x10 != 0 || keys[_D_00313B10].unk_0x10 == 1) {
             x = _D_0032489C - 1;
@@ -436,7 +444,7 @@ void _func_000F4C90(void)
                 break;
             }
         }
-        if ((double)_func_00131210((float)(_D_0032484C - (double)_D_0032489C * 6.2831853f)) < 0.02f && !_func_00104600()) {
+        if (_func_00131210(_D_0032484C - _D_0032489C * 6.2831853f) < 0.02f && !_func_00104600()) {
             x = _D_0032489C;
             if (x < 0) {
                 sel = 2 - (2 - x) % 3;
@@ -475,21 +483,22 @@ void _func_000F4C90(void)
             } else {
                 _func_000F49D0(_D_001D42F0, 0);
             }
-            SET_FLOAT_BITS(_D_00324858, 0x3F800000);
+            _D_00324858 = 1.0f;
             _D_00324848 = 4;
         }
         if (_D_00307D08->unk_0x10[_D_00313B58].unk_0x10 != 0) {
-            SET_FLOAT_BITS(_D_00324858, 0x3F800000);
+            _D_00324858 = 1.0f;
             _D_00324848 = 4;
         }
         mode = 1;
         break;
 
     case 4:
-        t = 1.0f - (double)_D_00324858;
-        _D_0032484C = (float)(t * t * 50.0f + (double)_D_0032489C * 6.2831853f);
-        if ((double)(_D_00324858 = (float)((double)_D_00324858 - 0.02f)) < 0.0f) {
-            SET_FLOAT_BITS(_D_00324858, 0);
+        t = 1.0f - _D_00324858;
+        _D_0032484C = t * t * 50.0f + _D_0032489C * 6.2831853f;
+        _D_00324858 -= 0.02f;
+        if (_D_00324858 < 0.0f) {
+            _D_00324858 = 0.0f;
             if (_func_000F8580(g_player->unk_0x2C) && _func_000A24B0(&g_player->unk_0x64)) {
                 _D_00324848 = 7;
                 _func_00110330(g_player->unk_0x2C, 1);
@@ -503,7 +512,7 @@ void _func_000F4C90(void)
         break;
 
     case 7:
-        SET_FLOAT_BITS(_D_00324858, 0);
+        _D_00324858 = 0.0f;
         if (_func_000F8580(g_player->unk_0x2C) && _func_000A24B0(&g_player->unk_0x64)) {
             _func_0002FD50(g_player);
             _D_00324848 = 5;
@@ -512,21 +521,22 @@ void _func_000F4C90(void)
         break;
 
     case 5:
-        if ((double)(_D_003248A4 = (float)((double)_D_003248A4 - 0.1f)) < 0.0f) {
-            SET_FLOAT_BITS(_D_003248A4, 0);
+        _D_003248A4 -= 0.1f;
+        if (_D_003248A4 < 0.0f) {
+            _D_003248A4 = 0.0f;
             _D_00324848 = 0x63;
         }
         _func_00110140(_D_003248A0, &v0);
         _func_0012F120(&m1);
-        m1.pos.x = (float)-(double)v0.x;
-        m1.pos.y = (float)-(double)v0.y;
-        m1.pos.z = (float)-(double)v0.z;
+        m1.pos.x = -v0.x;
+        m1.pos.y = -v0.y;
+        m1.pos.z = -v0.z;
         _func_0012F120(&m2);
-        _func_0012FE20(&m2, 0.0f, (float)((double)_D_003248A4 * -1.256636f), 0.0f);
+        _func_0012FE20(&m2, 0.0f, _D_003248A4 * -1.256636f, 0.0f);
         _func_0012F2E0(&m1, &m2);
-        m1.pos.x = (float)((double)v0.x + m1.pos.x);
-        m1.pos.y = (float)((double)v0.y + m1.pos.y);
-        m1.pos.z = (float)((double)v0.z + m1.pos.z);
+        m1.pos.x = v0.x + m1.pos.x;
+        m1.pos.y = v0.y + m1.pos.y;
+        m1.pos.z = v0.z + m1.pos.z;
         _func_0010FF70(_D_003248A0, &m1);
         mode = 0;
         break;
@@ -576,10 +586,10 @@ void _func_000F4C90(void)
             _func_0012F120(&m4);
             _func_0012FCF0(&m4, 3.1415927f);
             _func_0012F970(&m4, _D_00324858);
-            angle = (float)((double)i * 6.2831853f);
-            m4.pos.x = (float)((double)_func_00131230((float)(((double)angle + _D_0032484C) * (1.0f / 3.0f))) * _D_00324858 * 200.0f);
-            m4.pos.y = (float)((double)_D_00324858 * -80.0f);
-            m4.pos.z = (float)(400.0f - (double)_func_00131250((float)(((double)angle + _D_0032484C) * (1.0f / 3.0f))) * _D_00324858 * 200.0f);
+            angle = i * 6.2831853f;
+            m4.pos.x = _func_00131230((angle + _D_0032484C) * (1.0f / 3.0f)) * _D_00324858 * 200.0f;
+            m4.pos.y = _D_00324858 * -80.0f;
+            m4.pos.z = 400.0f - _func_00131250((angle + _D_0032484C) * (1.0f / 3.0f)) * _D_00324858 * 200.0f;
             _func_001105E0(obj->unk_0x2C, &m4, 0);
             if (_D_00324848 == 1) {
                 _func_00110000(obj->unk_0x2C);
