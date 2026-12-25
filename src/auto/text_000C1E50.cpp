@@ -104,7 +104,6 @@ void func_000C1E50(void)
     int x;
     int *o;
     char done;
-    float k;
     int *g;
     int *src;
     int *dst;
@@ -161,9 +160,10 @@ void func_000C1E50(void)
         if (SF(0x2e8) < D_00307DB4)
             s[0] = 0x11;
         break;
-    case 4:
-        k = ((float)s[1] + 7.0f) * D_001D9788 * 0.2f + 0.7f;
+    case 4: {
+        float k;
         s[0] = 5;
+        k = ((float)s[1] + 7.0f) * D_001D9788 * 0.2f + 0.7f;
         if (D_00314ED8 == 0)
             SF(0x2c8) = func_00131760() + D_00307DB4 + 1.0f;
         else
@@ -187,8 +187,9 @@ void func_000C1E50(void)
         g = object_get_property(obj, D_001D3314, 0);
         func_00047DA0(s + 0x97, s[0xb3], 300.0f, 0, k * ((float *)g)[0], &m[12]);
         break;
-    case 5:
-        k = ((float)s[1] + 7.0f) * D_001D9788 * 0.2f + 0.7f;
+    }
+    case 5: {
+        float k = ((float)s[1] + 7.0f) * D_001D9788 * 0.2f + 0.7f;
         if (func_00047840(s + 0x97, m)) {
             if (SF(0x2c8) < D_00307DB4) {
                 s[0] = (func_00131310() & 1) ? 6 : 8;
@@ -215,6 +216,7 @@ void func_000C1E50(void)
         func_00110060(OI(0x2c), m);
         func_001105E0(*(int *)(g_player + 0x2c), m, 0);
         break;
+    }
     case 6:
         g = object_get_property(obj, D_001D4DDC, 0);
         anim_play(obj + 0x64, 1, g[0], g[1], ((float *)g)[2], 0.2f);
@@ -337,10 +339,13 @@ void func_000C1E50(void)
                 s[0] = 0xc;
                 break;
             }
-            if (SU(0x2e4) < D_001E48BC[D_00314ED8]) {
+            if (SU(0x2e4) >= D_001E48BC[D_00314ED8]) {
+                SI(0x2e4) = 0;
+                s[0] = 4;
+            } else {
                 s[0] = 8;
-                break;
             }
+            break;
         }
         SI(0x2e4) = 0;
         s[0] = 4;
@@ -383,7 +388,6 @@ void func_000C1E50(void)
         if (!(SF(0x2c8) + 1.0f < D_00307DB4))
             break;
         s[0] = 0xe;
-    case 0x10:
         if (D_00314E70)
             D_00314E70 = 0;
         break;
@@ -403,10 +407,9 @@ void func_000C1E50(void)
         m[12] -= 3000.0f;
         func_001105E0(*(int *)(g_player + 0x2c), m, 0);
         func_00110000(*(int *)(g_player + 0x2c));
-        if (s[0xb1]) {
+        if (s[0xb1])
             func_000A1C00(s[0xb1]);
-            s[0xb1] = 0;
-        }
+        s[0xb1] = 0;
         func_0002DF20(D_00307D00);
         o[0] = 0xa;
         *(float *)((char *)o + 0x98) = 2500.0f;
@@ -425,6 +428,10 @@ void func_000C1E50(void)
         }
         if (SF(0x2c8) + 5.0f < D_00307DB4)
             func_000B6600(4);
+        break;
+    case 0x10:
+        if (D_00314E70)
+            D_00314E70 = 0;
         break;
     }
 }
