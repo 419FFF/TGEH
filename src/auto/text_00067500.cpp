@@ -11,7 +11,7 @@ void func_00067500(void) {
     struct Vec2 { float x, y; };
     struct Vec4 { float x, y, z, w; };
     struct Line { char *text; unsigned char highlight; };
-    extern float D_00329234, D_002F77A4, D_002F7780, D_002F7794;
+    extern float D_002F7780, D_002F77A4, D_00329234, D_002F7794;
     extern char *D_002F77AC;
     extern int D_002F77A8, D_00313A74, D_002F77A0;
     extern char *D_002F779C;
