@@ -393,6 +393,7 @@
     edgeCount = 0;
     for (i = 0; i != n; i++) {
         Tri6B690 *tri;
+        float *ea, *eb;
 
         if (edgeCount > 50)
             break;
