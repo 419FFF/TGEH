@@ -306,9 +306,10 @@
             COPY(end, *box);
             func_0002E000(self, &start, &end, 0.5f, 0);
             if (self->onGround && self->pushTime > 15) {
-                start.x = VALUE(D_00313B34);
-                start.z = VALUE(D_00313AD0);
-                if (start.x == 0.0f && start.z == 0.0f && func_000302F0(object, self)) {
+                Stick stick;
+                stick.x = VALUE(D_00313B34);
+                stick.z = VALUE(D_00313AD0);
+                if (stick.x == 0.0f && stick.z == 0.0f && func_000302F0(object, self)) {
                     self->state = 8;
                     func_00110330(self->shadow, 0);
                     self->mtx = self->home;
