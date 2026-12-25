@@ -14,7 +14,7 @@ static __inline void SetPlane(float* p, float x, float y, float z, float d)
     p[2] = z;
     p[3] = d;
 }
-static __inline bool TestFlags(const char* p, unsigned char mask)
+static __inline bool TestFlags(const char* p, const unsigned char& mask)
 {
     return (*(const unsigned char*)(p + 0x20) & mask) != 0;
 }
