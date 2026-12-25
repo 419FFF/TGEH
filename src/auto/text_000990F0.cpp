@@ -4,6 +4,7 @@
 
 struct PrecipVec { float x, y, z; };
 struct PrecipMaterial { int unk0, unk4, texture, unkC, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50; };
+struct PrecipVert { float x, y, z; unsigned char color[4]; float u0, v0, u1, v1; float width, height; int unk28, unk2C; };
 struct Precip {
   unsigned int count;
   float colors[4][4];
