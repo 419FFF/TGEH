@@ -97,6 +97,100 @@ extern void func_000B54A0(int);
 extern void func_000B54B0(int);
 extern void func_000687C0(char *);
 
+void func_000B9390(void)
+{
+  struct LidVec { float x, y, z; };
+  struct Lid { int unk0; int model; char pad[0x88]; float angle; float unk94; float unk98; float speed; int state; };
+  int func_0012F120(...);
+  int func_00011E30(...);
+  int func_00103990(...);
+  char func_000B8A40(void);
+  float func_00131210(float);
+  int func_000B7320(...);
+  extern char D_002EECC0[];
+  extern float D_001E461C;
+  LidVec view;
+  __declspec(align(16)) float mat[4][4];
+  __declspec(align(16)) float turn[4][4];
+  Lid *lid = (Lid *)(D_00314240 + 0x18a0);
+  float step;
+
+  switch (lid->state) {
+  case 0:
+    func_00110330(lid->model, 1);
+    lid->unk94 = 0.0f;
+    lid->speed = 0.0f;
+    lid->unk98 = 0.05235988f;
+    lid->state = 1;
+    func_0005CCC0(0xe);
+    func_0012F120(mat);
+    *(LidVec *)mat[3] = *(LidVec *)D_00313F70;
+    view.x = 1000.0f;
+    view.y = 1.0471976f;
+    view.z = -1.5707964f;
+    func_00011E30(mat, D_002EECC0, &view);
+    func_00103990(D_00314050, 0);
+    D_00313F80 = 0.0f;
+    if (D_003142E4 == 1) {
+      func_000B54A0(1);
+      func_000B54B0(1);
+      D_003142E4 = 2;
+      D_00314054 = -5.0f;
+    } else if (D_003142E4 == 4) {
+      func_000B54A0(1);
+      func_000B54B0(1);
+      D_003142E4 = 5;
+      D_00314054 = -5.0f;
+    }
+    break;
+  case 1:
+    if (D_00313F80 > 0.5f) {
+      if (func_000B8A40()) {
+        lid->state = 2;
+        lid->speed = -0.034906585f;
+        func_000B88B0();
+      }
+    } else {
+      D_00313F80 += D_001E461C;
+    }
+    break;
+  case 2:
+    step = lid->speed;
+    lid->angle = step + lid->angle;
+    lid->speed = lid->speed < 0.0f ? -lid->speed : lid->speed * -0.8f;
+    func_00110060(lid->model, turn);
+    func_0012FE20(&turn[0][0], 0.0f, 0.0f, lid->angle);
+    func_001105E0(lid->model, turn, 0);
+    if (func_00131210(lid->speed) < 0.01f) {
+      lid->state = 3;
+    }
+    break;
+  case 3:
+    lid->angle = 0.0f;
+    lid->unk94 = -1.5707964f;
+    lid->speed = 0.0f;
+    lid->unk98 = -0.05235988f;
+    lid->state = 4;
+    break;
+  case 4:
+    if (func_000B8A40()) {
+      D_00313F80 = 0.0f;
+      lid->state = 5;
+      func_00110330(lid->model, 0);
+    }
+    break;
+  case 5:
+    if (D_00313F80 > 1.0f) {
+      D_00314054 = 0.0f;
+      D_00313F80 = -1.0f;
+      func_000B7320();
+    } else if (D_00313F80 > -0.5f) {
+      D_00313F80 += D_001E461C;
+    }
+    break;
+  }
+}
+
 void func_000B9690(void){ volatile char buffer[0x234]; for(int i=0;i<0x234;i++)buffer[i]=0; int x=func_0009CBE0(D_001D904C); func_001105E0(*(int*)((char*)x+0x2c),D_003142A0,0); x=func_0009CBE0(D_001D9040); func_001105E0(*(int*)((char*)x+0x2c),D_00313F30,0); x=func_0009CBE0(D_001D9034); func_001105E0(*(int*)((char*)x+0x2c),D_00314130,0); int*a=(int*)buffer; for(int i=0;i<3;i++){ func_0013E469(a,D_001D9024,1); x=func_0009CBE0((int)&a[2]); func_001105E0(*(int*)((char*)x+0x2c),D_003142A0,0); func_0009D280(x); func_0001B3F0(x); func_0013E469(a,D_001D9014,1); x=func_0009CBE0((int)&a[2]); func_001105E0(*(int*)((char*)x+0x2c),D_00313F90,0); func_0009D280(x); func_0001B3F0(x); func_0013E469(a,D_001D9004,1); x=func_0009CBE0((int)&a[2]); func_001105E0(*(int*)((char*)x+0x2c),D_00314180,0); func_0009D280(x); func_0001B3F0(x);} if(i==10) buffer[0]=10; }
 
 void func_000B9E10(void) {
