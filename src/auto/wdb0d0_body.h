@@ -125,6 +125,16 @@
         a[1] = 0.0f;
         a[2] = 0.0f;
         s->a8 = s->a8 + 0.25f - d;
+#elif V == 21
+        a[0] = s->a8 + 0.25f;
+        a[0] -= *(float *)(g + 0x91c) * 5.0f;
+        s->a8 = a[0];
+#elif V == 22
+        s->a8 = s->a8 + 0.25f - *(float *)(g + 0x91c) * 5.0;
+#elif V == 23
+        s->a8 = s->a8 + 0.25 - *(float *)(g + 0x91c) * 5.0f;
+#elif V == 24
+        s->a8 = (float)(s->a8 + 0.25f) - *(float *)(g + 0x91c) / 0.2f;
 #elif V == 18
         s->a8 = (s->a8 + 0.25f) + -(*(float *)(g + 0x91c) * 5.0f);
 #elif V == 19
