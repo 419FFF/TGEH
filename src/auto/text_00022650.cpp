@@ -34,20 +34,24 @@ void _func_00022680(unsigned int *out, unsigned int *src, int param3, unsigned i
   int _func_0012E8C0(unsigned int *, int);
   void _func_0012EE00(float *, float *, int);
   extern float _D_001D27B8;
+  float *new_var2;
   float *pf;
   int i;
   int j;
   long double scale;
   long double t;
+  long double new_var4;
   float a;
   int new_var;
   float b;
   float local[9];
+  char *new_var3;
   _func_0012EA60(param3);
   _func_00131270(param4, &a, &b);
   scale = (long double) _func_0012E8C0(src, param3);
   i = 0;
   new_var = *src;
+  new_var4 = (long double) local[0];
   do
   {
     pf = (float *) ((((char *) local) + i) + 12);
@@ -57,8 +61,9 @@ void _func_00022680(unsigned int *out, unsigned int *src, int param3, unsigned i
     *((float *) ((((char *) local) + i) + 24)) = (float) (((long double) (*((float *) ((((char *) src) + i) + 12)))) - t);
   }
   while (j != 12);
+  new_var3 = (char *) out;
   _func_0012EE00(local, local + 6, param3);
-  if (((((long double) _D_001D27B8) == ((long double) local[0])) && (((long double) _D_001D27B8) == ((long double) local[1]))) && (((long double) _D_001D27B8) == ((long double) local[2])))
+  if (((((long double) _D_001D27B8) == new_var4) && (((long double) _D_001D27B8) == ((long double) local[1]))) && (((long double) _D_001D27B8) == ((long double) local[2])))
   {
     *out = new_var;
     out[1] = src[1];
@@ -68,9 +73,9 @@ void _func_00022680(unsigned int *out, unsigned int *src, int param3, unsigned i
   i = 0;
   do
   {
-    j = i + 4;
-    *((float *) (((char *) out) + i)) = (float) (((((long double) b) * ((long double) (*((float *) ((((char *) local) + i) + 24))))) + (((long double) a) * ((long double) (*((float *) (((char *) local) + i)))))) + ((long double) (*((float *) ((((char *) local) + i) + 12)))));
-    i = j;
+    i = (j = i + 4);
+    new_var2 = (float *) (((char *) local) + i);
+    *((float *) (new_var3 + i)) = (float) (((((long double) b) * ((long double) (*((float *) ((((char *) local) + i) + 24))))) + (((long double) a) * ((long double) (*new_var2)))) + ((long double) (*((float *) ((((char *) local) + i) + 12)))));
   }
   while (j != 12);
 }
@@ -207,78 +212,48 @@ undefined4 func_00022BD0(void)
   return 0;
 }
 
-float func_00022C10(int p, int q)
+float func_00022C10(int a, int p)
 {
   float angle_to_player(int);
-  long double func_00012070(float, float);
-  int func_0012F120(...);
-  int *new_var2;
-  int func_00115100(...);
-  int func_00115170(...);
-  int func_0012F2E0(...);
-  int func_00068DA0(...);
-  int new_var;
-  int func_001105E0(...);
-  extern float D_001D27B8;
-  extern float D_001D2BF4;
+  float func_00012070(float, float);
+  int func_0012F120(...), func_00115100(...), func_00115170(...), func_0012F2E0(...), func_00068DA0(...), func_001105E0(...);
   extern char D_001D3408;
-  float f = angle_to_player(p);
-  volatile int new_var4;
-  long double d = func_00012070(f, *((float *) (q + 0x2dc)));
-  float r;
-  double new_var3;
-  __declspec(align(16)) char m[48];
-  int v[4];
-  int a[3];
-  int b[3];
-  int *new_var5;
-  int t[19];
-  new_var3 = d + ((long double) D_001D2BF4);
-  if (d <= ((long double) D_001D27B8))
-  {
-    long double e = new_var3;
-    if ((e + 1) < (((long double) D_001D27B8) + 1))
-    {
-      *((float *) (q + 0x2dc)) = D_001D2BF4 + (*((float *) (q + 0x2dc)));
-      r = (float) e;
+  float t, d;
+  __declspec(align(16)) float dir[4];
+  __declspec(align(16)) float m[16];
+  __declspec(align(16)) float rot[16];
+  t = angle_to_player(a);
+  d = func_00012070(t, *(float *)(p + 0x2dc));
+  if (d > 0.0f) {
+    d -= 0.05f;
+    if (d > 0.0f) {
+      *(float *)(p + 0x2dc) = *(float *)(p + 0x2dc) - 0.05f;
+      t = d;
+    } else {
+      *(float *)(p + 0x2dc) = t;
+      t = 0;
     }
-    else
-    {
-      *((float *) (q + 0x2dc)) = f;
-      r = 0.0f;
-    }
-  }
-  else
-  {
-    long double e = d - ((long double) D_001D2BF4);
-    if (((long double) D_001D27B8) < e)
-    {
-      *((float *) (q + 0x2dc)) = (*((float *) (q + 0x2dc))) - D_001D2BF4;
-      r = (float) e;
-    }
-    else
-    {
-      *((float *) (q + 0x2dc)) = f;
-      r = 0.0f;
+  } else {
+    d += 0.05f;
+    if (d < 0.0f) {
+      *(float *)(p + 0x2dc) = *(float *)(p + 0x2dc) + 0.05f;
+      t = d;
+    } else {
+      *(float *)(p + 0x2dc) = t;
+      t = 0;
     }
   }
   func_0012F120(m);
-  a[0] = *((int *) (q + 0x290));
-  new_var = q;
-  new_var4 = p + 0x98;
-  a[1] = *((int *) (q + 0x294));
-  a[2] = *((int *) (new_var + 0x298));
-  v[0] = *((int *) (q + 0x2dc));
-  b[0] = 0;
-  new_var5 = (int *) new_var4;
-  b[1] = 0x3f800000;
-  b[2] = 0;
-  func_00115170(*new_var5, func_00115100(*((int *) new_var4), &D_001D3408), t);
- do { } while (0);
-  new_var2 = t;
-  func_0012F2E0(new_var2, m);
-  func_00068DA0(m, b, 0);
-  func_001105E0(*((int *) (p + 0x2c)), m, 0);
-  return r;
+  m[12] = *(float *)(p + 0x290);
+  m[13] = *(float *)(p + 0x294);
+  m[14] = *(float *)(p + 0x298);
+  dir[0] = 0; dir[1] = 1.0f; dir[2] = 0;
+  dir[3] = *(float *)(p + 0x2dc);
+  int h = func_00115100(*(int *)(a + 0x98), &D_001D3408);
+  func_00115170(*(int *)(a + 0x98), h, rot);
+  func_0012F2E0(rot, m);
+  func_00068DA0(m, dir, 0);
+  func_001105E0(*(int *)(a + 0x2c), m, 0);
+  return t;
 }
 
