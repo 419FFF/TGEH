@@ -121,6 +121,27 @@ inline void Vec3Sub(Vec6B690 &out, const Vec6B690 &a, const Vec6B690 &b)
     _func_0012E6D0(&out.x, (float *) &a.x, (float *) &b.x);
 }
 
+/* Unit normal of a triangle. */
+__forceinline void TriNormal(Tri6B690 *tri, Vec6B690 &normal)
+{
+    Vec6B690 a, b;
+
+    _func_0012E6D0(a, tri->v1, tri->v0);
+    _func_0012E6D0(b, tri->v2, tri->v0);
+    _func_0012EE00(normal, &a.x, b);
+    _func_0012EA60(normal);
+}
+
+__forceinline void TriNormal2(const Tri6B690 *const &tri, Vec6B690 &normal)
+{
+    Vec6B690 a, b;
+
+    _func_0012E6D0(a, (float *) tri->v1, (float *) tri->v0);
+    _func_0012E6D0(b, (float *) tri->v2, (float *) tri->v0);
+    _func_0012EE00(normal, &a.x, b);
+    _func_0012EA60(normal);
+}
+
 inline void BeginQuery(int maxHits)
 {
     D_0032F720 = 1;
@@ -158,7 +179,7 @@ inline void EndQuery()
 #pragma optimize("gty", on)
 bool _func_0006B690(float *a, float *b, List6B690 *c, float *d, float *e, float *f, float *g, float h, int *outA, int *outB)
 {
-#define K (2 | 64 | 256 | 8192 | 4096)
+#define K (2 | 64 | 256 | 65536 | 4096)
 #define tB side
 #define tC normal
 #define pA from
