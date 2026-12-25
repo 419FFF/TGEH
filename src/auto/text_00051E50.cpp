@@ -367,25 +367,34 @@ void _func_00051E50(int object, int q) {
 }
 
 #pragma optimize("y", on)
-void func_00052C10(int p,int q) {
-    extern void func_00110060(int,void*);
-    extern void func_0012F7A0(void*,void*);
-    extern void func_00048820(int,void*);
-    extern void func_00045CC0(int,void*);
-    extern float func_0012EA60(void*);
-    unsigned int m[16];
-    unsigned int b[3];
-    __declspec(align(16)) unsigned int a[3];
-    unsigned int *src=(unsigned int*)(p+0xe8);
-    *(unsigned int*)(q+0x98)=0x23;
-    b[0]=src[0]; b[2]=src[2]; b[1]=0;
-    func_00110060(*(int*)(p+0x2c),m);
-    func_0012F7A0(b,m);
-    func_00048820(*(int*)(*(int*)(q+0x68)+8),b);
-    *(unsigned int*)(q+0x138)=b[0]; *(unsigned int*)(q+0x13c)=b[1]; *(unsigned int*)(q+0x140)=b[2];
-    *(unsigned int*)(q+0x174)=b[0]; *(unsigned int*)(q+0x178)=b[1]; *(unsigned int*)(q+0x17c)=b[2];
-    func_00045CC0(*(int*)(q+0x68),b);
-    a[0]=m[8]; a[1]=0; a[2]=m[10];
-    (void)func_0012EA60(a);
-    *(unsigned int*)(q+0x180)=a[0]; *(unsigned int*)(q+0x184)=a[2];
+void func_00052C10(int p, int q)
+{
+  extern void func_00110060(int, void *);
+  extern void func_0012F7A0(void *, void *);
+  extern void func_00048820(int, void *);
+  extern void func_00045CC0(int, void *);
+  extern float func_0012EA60(void *);
+  struct Vec3_52C10 { float x, y, z; __forceinline void Set(const Vec3_52C10 &o) { x = o.x; y = o.y; z = o.z; } };
+  struct Locals_52C10 { Vec3_52C10 dir; Vec3_52C10 pos; int unused; };
+  struct Obj_52C10 { char pad0[0x68]; int unk68; char pad6C[0x2c]; int unk98; char pad9C[0x9c]; Vec3_52C10 unk138; char pad144[0x30]; Vec3_52C10 unk174; float unk180; float unk184; };
+  Obj_52C10 *o = (Obj_52C10 *) q;
+  __declspec(align(16)) float m[16];
+  Locals_52C10 v;
+  Vec3_52C10 *src = (Vec3_52C10 *) (p + 0xe8);
+  o->unk98 = 0x23;
+  v.pos.x = src->x;
+  v.pos.z = src->z;
+  v.pos.y = 0.0f;
+  func_00110060(*(int *) (p + 0x2c), m);
+  func_0012F7A0(&v.pos, m);
+  func_00048820(*(int *) (o->unk68 + 8), &v.pos);
+  o->unk138.Set(v.pos);
+  o->unk174.Set(v.pos);
+  func_00045CC0(o->unk68, &v.pos);
+  v.dir.x = m[8];
+  v.dir.y = 0.0f;
+  v.dir.z = m[10];
+  func_0012EA60(&v.dir);
+  o->unk180 = v.dir.x;
+  o->unk184 = v.dir.z;
 }
