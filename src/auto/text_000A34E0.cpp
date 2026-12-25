@@ -241,6 +241,7 @@ static __forceinline void hud_init(const int N = 0)
             *(int *)&_D_003116B0[i][4] = 0;
         }
         func_0012F120(&_D_003116B0[i][8]);
+    called:
         _D_003116B0[i][24] = func_00131760();
         D_003119DC[i] = 0;
         D_003119F8[i] = 0;
