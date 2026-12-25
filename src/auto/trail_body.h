@@ -57,6 +57,7 @@
 #endif
     if (!(d[0] == _D_001D27B8 && dy == _D_001D27B8 && dz == _D_001D27B8))
       _func_0012EA60(d);
+#endif
     t = 0.265625f;
 #if K & 64
     float x = d[0]; x *= threshold; x += sx;
