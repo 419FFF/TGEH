@@ -110,7 +110,7 @@
                 notes = (XmNote *)func_00116A90(used * 6, 1, 1);
                 count = 0;
                 for (k = 0; k < pattern->rows; k++) {
-                    XmNote *note = &pattern->tracks[j].notes[k];
+                    XmNote *note = B8;
                     if (note->effect || note->param || note->note || note->instrument || note->volume) {
                         notes[count] = *note;
                         count++;
