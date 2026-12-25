@@ -105,7 +105,7 @@
         v2[2] = 0.0f;
         v2[3] = 1.0f;
         func_0012E5C0(v2, v1);
-        func_000696A0(pos, 5000.0f, buf, s->obj);
+        func_000696A0(s->pos, 5000.0f, buf, s->obj);
         if (s->vel[1] < 0.0f && func_00069E60(v1, v2, buf, hit, 0)) {
             ((V3 *)v3)->set(hit[18], hit[19] + 1.0f, hit[20]);
             ((V3 *)pos)->set(*(V3 *)v3);
