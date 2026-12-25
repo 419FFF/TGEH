@@ -323,9 +323,8 @@ unsigned int* func_0001A980(unsigned int *source)
     func_00065D90(cloth, 0.0f, -980.0f, 0.0f);
     for (y = 0; y < h; y++) {
         for (x = 0; x < w; x++) {
+            cloth->points[y * w + x].x = (float)x * crimp / (float)(w - 1) - crimp * 0.5f;
             int i = y * w + x;
-
-            cloth->points[i].x = (float)x * crimp / (float)(w - 1) - crimp * 0.5f;
             cloth->points[i].y = (float)y * ysize / (float)(h - 1);
             cloth->points[i].z = 0.0f;
             if (y == 0 && !(x & 3))
