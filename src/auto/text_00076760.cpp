@@ -86,10 +86,12 @@ void func_00076760(void) {
     func_000688D0();
     func_00063F30(D_002FA55C, 2.0f, 2.65f);
     func_0012F120(m);
-    t = menu_lerp(D_002FA3F0, D_002FA3EC, D_00329234);
-    func_00116130(D_002FA5B0, t * 100.0f);
-    func_00116130(D_002FA58C, t * 100.0f);
-    func_00116130(D_002FA584, t * 100.0f);
+    x = menu_lerp(D_002FA3F0, D_002FA3EC, D_00329234);
+    t = x;
+    x *= 100.0f;
+    func_00116130(D_002FA5B0, x);
+    func_00116130(D_002FA58C, x);
+    func_00116130(D_002FA584, x);
     func_000A2350(D_002FA500 + 100, t * -31.0f);
     func_000A2350(D_002FA530 + 100, t * 31.0f);
     func_000A2350(D_002FA568 + 100, t * 31.0f);
