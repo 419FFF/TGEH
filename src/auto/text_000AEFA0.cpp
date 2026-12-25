@@ -384,17 +384,17 @@ int func_00116FB0(...); int func_0013B280(...); int func_0013B380(...); void fun
   }
   D_0030C498 = 0;
   matrix[0] = 0xbf75d5d4;
-  matrix[1] = 0;
+  *(float *)&matrix[1] = 0.0f;
   matrix[2] = 0x3e8ed7e9;
-  matrix[3] = 0;
+  *(float *)&matrix[3] = 0.0f;
   matrix[4] = 0xbc5a61e1;
   matrix[5] = 0x3f7fb528;
   matrix[6] = 0xbd3bea92;
-  matrix[7] = 0;
+  *(float *)&matrix[7] = 0.0f;
   matrix[8] = 0xbe8eae3a;
   matrix[9] = 0xbd43afb8;
   matrix[10] = 0xbf758def;
-  matrix[11] = 0;
+  *(float *)&matrix[11] = 0.0f;
   matrix[12] = 0x43c7b004;
   matrix[13] = 0x42f82bf4;
   matrix[14] = 0x449f675a;
