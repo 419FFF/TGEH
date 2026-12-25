@@ -312,7 +312,9 @@ created:
 #undef C
 #define C f->child[i]
 #endif
-  #if V & 67108864
+  #ifdef CHILD_PARENT
+          CHILD_PARENT
+  #elif V & 67108864
           parent = attach_model(obj, C.str);
           if (0)
   #elif V & 134217728
