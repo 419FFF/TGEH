@@ -542,7 +542,10 @@
 #elif K & 0x20000000
 #define LAND() { self->landed = 1; for (int i = 0; i < sizeof(JumpSurface) / 4; i++) ((int *)&D_003080B8)[i] = ((int *)&query.surface)[i]; }
 #else
-#define LAND() (self->landed = 1, D_003080B8 = query.surface)
+#ifndef LANDED
+#define LANDED self->landed
+#endif
+#define LAND() (LANDED = 1, D_003080B8 = query.surface)
 #endif
     if (query.flags & 2) {
         if (self->vel.y < 0.0f || self->jump.state == 8) {
