@@ -423,116 +423,26 @@ void func_000D5FF0(void)
   extern char D_0031BB40;
   extern char D_0031BB00;
   extern char D_0031BBD0;
-  extern int D_0031D4B4[];
-  extern int D_0031C104[];
-  int *puVar1;
-  int *puVar2;
-  int iVar3;
-  int iVar4;
+  extern char D_0031BB90;
+  extern BodyLimbs D_0031BCD0[3];
+  extern BodyEnds D_0031D470;
+  signed char i, j;
 
   func_00011CB0(&D_0031B8B0, &D_0031B870);
   func_00011CB0(&D_0031BAB0, &D_0031BA70);
   func_00011CB0(&D_0031BB40, &D_0031BB00);
   func_00011CB0(&D_0031BBD0, &D_0031BB90);
-  puVar1 = D_0031D4B4;
-  iVar3 = 3;
-  do {
-    int t = puVar1[-0x11];
-    puVar1[-1] = t;
-    *puVar1 = puVar1[-0x10];
-    puVar1[1] = puVar1[-0xf];
-    puVar1[2] = puVar1[-0xe];
-    puVar1[3] = puVar1[-0xd];
-    puVar1[4] = puVar1[-0xc];
-    puVar1[5] = puVar1[-0xb];
-    puVar1[6] = puVar1[-10];
-    puVar1[7] = puVar1[-9];
-    puVar1[8] = puVar1[-8];
-    puVar1[9] = puVar1[-7];
-    puVar1[10] = puVar1[-6];
-    puVar1[0xb] = puVar1[-5];
-    puVar1[0xc] = puVar1[-4];
-    puVar1[0xd] = puVar1[-3];
-    puVar1[0xe] = puVar1[-2];
-    puVar1[0x6b] = puVar1[0x5b];
-    puVar1[0x6c] = puVar1[0x5c];
-    puVar1[0x6d] = puVar1[0x5d];
-    puVar1[0x6e] = puVar1[0x5e];
-    puVar1[0x6f] = puVar1[0x5f];
-    puVar1[0x70] = puVar1[0x60];
-    puVar1[0x71] = puVar1[0x61];
-    puVar1[0x72] = puVar1[0x62];
-    puVar1[0x73] = puVar1[99];
-    puVar1[0x74] = puVar1[100];
-    puVar1[0x75] = puVar1[0x65];
-    puVar1[0x76] = puVar1[0x66];
-    puVar1[0x77] = puVar1[0x67];
-    puVar1[0x78] = puVar1[0x68];
-    puVar1[0x79] = puVar1[0x69];
-    puVar1[0x7a] = puVar1[0x6a];
-    puVar1[0xd7] = puVar1[199];
-    puVar1[0xd8] = puVar1[200];
-    puVar1[0xd9] = puVar1[0xc9];
-    puVar1[0xda] = puVar1[0xca];
-    puVar1[0xdb] = puVar1[0xcb];
-    puVar1[0xdc] = puVar1[0xcc];
-    puVar1[0xdd] = puVar1[0xcd];
-    puVar1[0xde] = puVar1[0xce];
-    puVar1[0xdf] = puVar1[0xcf];
-    puVar1[0xe0] = puVar1[0xd0];
-    puVar1[0xe1] = puVar1[0xd1];
-    puVar1[0xe2] = puVar1[0xd2];
-    puVar1[0xe3] = puVar1[0xd3];
-    puVar1[0xe4] = puVar1[0xd4];
-    puVar1[0xe5] = puVar1[0xd5];
-    puVar1[0xe6] = puVar1[0xd6];
-    puVar1 = puVar1 + 0x24;
-    iVar3 = iVar3 + -1;
-  } while (iVar3 != 0);
-  puVar1 = D_0031C104;
-  iVar3 = 3;
-  do {
-    iVar4 = 7;
-    puVar2 = puVar1;
-    do {
-      puVar2[-1] = puVar2[-0x11];
-      *puVar2 = puVar2[-0x10];
-      puVar2[1] = puVar2[-0xf];
-      puVar2[2] = puVar2[-0xe];
-      puVar2[3] = puVar2[-0xd];
-      puVar2[4] = puVar2[-0xc];
-      puVar2[5] = puVar2[-0xb];
-      puVar2[6] = puVar2[-10];
-      puVar2[7] = puVar2[-9];
-      puVar2[8] = puVar2[-8];
-      puVar2[9] = puVar2[-7];
-      puVar2[10] = puVar2[-6];
-      puVar2[0xb] = puVar2[-5];
-      puVar2[0xc] = puVar2[-4];
-      puVar2[0xd] = puVar2[-3];
-      puVar2[0xe] = puVar2[-2];
-      puVar2[-0xfd] = puVar2[-0x10d];
-      puVar2[-0xfc] = puVar2[-0x10c];
-      puVar2[-0xfb] = puVar2[-0x10b];
-      puVar2[-0xfa] = puVar2[-0x10a];
-      puVar2[-0xf9] = puVar2[-0x109];
-      puVar2[-0xf8] = puVar2[-0x108];
-      puVar2[-0xf7] = puVar2[-0x107];
-      puVar2[-0xf6] = puVar2[-0x106];
-      puVar2[-0xf5] = puVar2[-0x105];
-      puVar2[-0xf4] = puVar2[-0x104];
-      puVar2[-0xf3] = puVar2[-0x103];
-      puVar2[-0xf2] = puVar2[-0x102];
-      puVar2[-0xf1] = puVar2[-0x101];
-      puVar2[-0xf0] = puVar2[-0x100];
-      puVar2[-0xef] = puVar2[-0xff];
-      puVar2[-0xee] = puVar2[-0xfe];
-      puVar2 = puVar2 + 0x24;
-      iVar4 = iVar4 + -1;
-    } while (iVar4 != 0);
-    puVar1 = puVar1 + 0x1f8;
-    iVar3 = iVar3 + -1;
-  } while (iVar3 != 0);
+  for (i = 0; i < 3; i++) {
+    BodyMtxCopy(D_0031D470.head[i].previous, D_0031D470.head[i].current);
+    BodyMtxCopy(D_0031D470.hands[i].previous, D_0031D470.hands[i].current);
+    BodyMtxCopy(D_0031D470.feet[i].previous, D_0031D470.feet[i].current);
+  }
+  for (i = 0; i < 3; i++) {
+    for (j = 0; j < 7; j++) {
+      BodyMtxCopy(D_0031BCD0[i].lower[j].previous, D_0031BCD0[i].lower[j].current);
+      BodyMtxCopy(D_0031BCD0[i].upper[j].previous, D_0031BCD0[i].upper[j].current);
+    }
+  }
 }
 
 void func_000D6390(void)
