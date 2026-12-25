@@ -29,6 +29,16 @@ struct BossState {
 #define VLD(p, o) (*(BossVec3 *)((char *)(p) + (o)))
 #define NODE(p) ILD(p, 0x2c)
 
+static __forceinline int object_node(int object) { return NODE(object); }
+static __forceinline float *vec4_set(float *v, float x, float y, float z, float w)
+{
+  v[0] = x;
+  v[1] = y;
+  v[2] = z;
+  v[3] = w;
+  return v;
+}
+
 void _func_000BFCD0(void)
 {
   extern char D_001D9794, D_001D9A04, D_0000FFFF, D_001D99E4, D_001D99D0, D_001D99AC, D_001D998C;
@@ -39,7 +49,8 @@ void _func_000BFCD0(void)
   extern char D_00314E48;
   extern int *D_00314D40;
   extern BossVec3 D_00314DE8;
-  extern float D_001E461C, D_00314E50, D_00314E60, D_00314E5C, D_00307DB4;
+  static float D_00314E50, D_00314E60;
+  extern float D_001E461C, D_00314E5C, D_00307DB4;
   int func_0009C590(char *);
   void func_00088A50(int, float, int);
   void func_000BEC50(void);
@@ -77,10 +88,17 @@ void _func_000BFCD0(void)
   void func_000BFB40(int);
   void func_000BF730(int *);
   void func_000BF860(int *);
+  void *node;
   int object;
   int *s;
   int *anim;
   int i;
+  __declspec(align(16)) float pos[4];
+  __declspec(align(16)) float up[4];
+  __declspec(align(16)) BossMtx m;
+  __declspec(align(16)) BossMtx pm;
+  __declspec(align(16)) BossMtx m2;
+  __declspec(align(16)) BossMtx pm2;
 
   object = func_0009C590(&D_001D9794);
   s = (int *)ILD(D_00314D90, 0x110);
@@ -111,14 +129,20 @@ void _func_000BFCD0(void)
     func_00056D50(object, &ILD(s, 0x104));
     ILD(s, 0x19c) = 0x1a;
     *s = 0x12;
-    VLD(s, 0x278) = D_00314DE8;
+    ILD(s, 0x278) = ILD(&D_00314DE8, 0);
+    ILD(s, 0x27c) = ILD(&D_00314DE8, 4);
+    ILD(s, 0x280) = ILD(&D_00314DE8, 8);
+    _ReadWriteBarrier();
     func_00045CC0(ILD(s, 0x16c), &D_00314DE8);
     D_00314E50 = 0.0f;
     break;
 
   case 0x12:
   {
-    BossVec3 speed = VLD(s, 0x170);
+    float speed[3];
+    speed[0] = FLD(s, 0x170);
+    speed[1] = FLD(s, 0x174);
+    speed[2] = FLD(s, 0x178);
     D_00314E50 += D_001E461C;
     FLD(s, 0x170) = 0.0f;
     FLD(s, 0x174) = 0.0f;
@@ -126,8 +150,10 @@ void _func_000BFCD0(void)
     BLD(object, 0x174) = 0;
     ILD(object, 0x160) = 0;
     func_00056C00(object, &ILD(s, 0x104));
-    VLD(s, 0x170) = speed;
-    if (ILD(s, 0x19c) == 0x11)
+    *(volatile float *)&FLD(s, 0x170) = speed[0];
+    *(volatile float *)&FLD(s, 0x174) = speed[1];
+    *(volatile float *)&FLD(s, 0x178) = speed[2];
+    if (*(volatile int *)&ILD(s, 0x19c) == 0x11)
     {
       *s = 2;
       FLD(s, 0xf4) = 0.0f;
@@ -171,6 +197,7 @@ void _func_000BFCD0(void)
 
   case 6:
     func_000A1D10(D_00314DE0, 1, 0, &D_0000FFFF, 24.0f, 0.0f);
+    _ReadWriteBarrier();
     *s = 7;
     D_00314E60 = -0.5f;
     D_00314E48 = 0;
@@ -179,11 +206,13 @@ void _func_000BFCD0(void)
 
   case 7:
   {
-    __declspec(align(16)) float up[4] = { 0.0f, 1.0f, 0.0f, 1.0f };
-    __declspec(align(16)) BossMtx m;
-    __declspec(align(16)) BossMtx pm;
+    int bossNode = NODE(D_00314D90);
     D_00314E60 += D_001E461C;
-    func_00110060(NODE(D_00314D90), &m);
+    up[0] = 0.0f;
+    up[1] = 1.0f;
+    up[2] = 0.0f;
+    up[3] = 1.0f;
+    func_00110060(bossNode, &m);
     func_00110060(NODE(g_player), &pm);
     if (D_00314E60 > 0.0f)
     {
@@ -220,7 +249,7 @@ void _func_000BFCD0(void)
       else
       {
         func_00102E80(func_00103210(&D_001D99E4));
-        *s = BLD(s, 0x480) >= 2 ? 8 : 11;
+        *s = BLD(s, 0x480) < 2 ? 11 : 8;
       }
     }
     break;
@@ -256,12 +285,14 @@ void _func_000BFCD0(void)
     break;
 
   case 11:
-    anim = object_get_property(object, &D_001D99D0, 0);
-    anim_play(object + 0x64, 2, anim[0], anim[1], anim[2], 0.2f);
+  {
+    int *clip = object_get_property(object, &D_001D99D0, 0);
+    anim_play(object + 0x64, 2, clip[0], clip[1], clip[2], 0.2f);
     *s = 12;
     BLD(object, 0x174) = 0;
-    FLD(s, 0xf4) = (float)(unsigned int)(anim[1] - anim[0]) / FLD(anim, 8) * -3.0f;
+    FLD(s, 0xf4) = (float)(unsigned int)(clip[1] - clip[0]) / FLD(clip, 8) * -3.0f;
     break;
+  }
 
   case 12:
     FLD(s, 0xf4) += D_001E461C;
@@ -275,6 +306,7 @@ void _func_000BFCD0(void)
       BLD(object, 0x174) = 0;
       ILD(object, 0x160) = 0;
       func_000120B0(object + 0x150, 1.5f, 1, 1);
+      _ReadWriteBarrier();
       D_00314E44 = 0x20;
       *s = 13;
     }
@@ -282,17 +314,17 @@ void _func_000BFCD0(void)
 
   case 0:
   {
-    __declspec(align(16)) float pos[4];
-    void *pm;
     BLD(object, 0x174) = 0;
     ILD(object, 0x160) = 0;
     func_00047040(ILD(s, 0x16c));
     ILD(s, 0x104) = 2;
     func_00056D50(object, &ILD(s, 0x104));
-    *(BossVec3 *)pos = VLD(g_player, 0xe8);
+    ILD(pos, 0) = ILD(g_player, 0xe8);
+    ILD(pos, 4) = ILD(g_player, 0xec);
+    ILD(pos, 8) = ILD(g_player, 0xf0);
     pos[1] = 0.0f;
-    func_001100A0(NODE(g_player), &pm);
-    func_0012F7A0(pos, pm);
+    func_001100A0(NODE(g_player), &node);
+    func_0012F7A0(pos, node);
     func_00045D00(ILD(s, 0x16c), (int)s + 0x23c);
     func_00045C20(ILD(s, 0x16c), 1, 0);
     func_000463C0(ILD(s, 0x16c), pos, ILD(s, 0x28c));
@@ -372,6 +404,7 @@ void _func_000BFCD0(void)
         int second = func_0009CBE0(&D_001D9860);
         int third = func_0009CBE0(&D_001D984C);
         int from = 0;
+        int *clip;
         int to;
         int other;
         switch (ILD(s, 0xfc))
@@ -379,35 +412,34 @@ void _func_000BFCD0(void)
         case 6:
           from = func_00110300(NODE(object), &D_001D69C8, 0x18);
           to = func_00110300(NODE(third), &D_001D69C8, 0x18);
-          anim = object_get_property(object, &D_001D9958, 0);
+          clip = object_get_property(object, &D_001D9958, 0);
           other = third;
           break;
         case 4:
           from = func_00110300(NODE(object), &D_001D9894, 0x18);
           to = func_00110300(NODE(second), &D_001D9894, 0x18);
-          anim = object_get_property(object, &D_001D993C, 0);
+          clip = object_get_property(object, &D_001D993C, 0);
           other = second;
           break;
         case 2:
           from = func_00110300(NODE(object), &D_001D9888, 0x18);
           to = func_00110300(NODE(first), &D_001D9888, 0x18);
-          anim = object_get_property(object, &D_001D9920, 0);
+          clip = object_get_property(object, &D_001D9920, 0);
           other = first;
           break;
         }
         if (from)
         {
-          __declspec(align(16)) BossMtx m;
           if (BLD(s, 0x480) < 3)
             BLD(s, 0x480)++;
           float now = func_000A2310(object + 0x64);
           if (other)
             func_000A2350(other + 0x64, now);
-          func_00110060(from, &m);
-          func_001105E0(to, &m, 0);
+          func_00110060(from, &pm);
+          func_001105E0(to, &pm, 0);
           func_00110000(to);
           func_000BEB80(from);
-          D_00314D40 = anim;
+          D_00314D40 = clip;
           *s = 15;
           FLD(s, 0xf4) = 0.0f;
         }
@@ -482,11 +514,9 @@ void _func_000BFCD0(void)
 
   case 0x17:
   {
-    __declspec(align(16)) BossMtx m;
-    __declspec(align(16)) BossMtx pm;
     func_000BF580(s, 0.5f);
-    func_00110060(NODE(D_00314D90), &m);
-    func_00110060(NODE(g_player), &pm);
+    func_00110060(NODE(D_00314D90), &m2);
+    func_00110060(NODE(g_player), &pm2);
     D_00314E5C += D_001E461C;
     if (D_00314E5C < 3.0f)
     {
