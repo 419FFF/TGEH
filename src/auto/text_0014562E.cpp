@@ -240,6 +240,16 @@ found:
 
 void func_0014607B(void);
 extern int _func_001439FB(int);
+extern int D_0037BA0C;
+static __forceinline int GetSystemCodePage(int codepage)
+{
+    D_0037BCB0 = 0;
+    if (codepage == -4) {
+        D_0037BCB0 = 1;
+        return D_0037BA0C;
+    }
+    return codepage;
+}
 int func_00145F63(int arg) {
     extern int _D_001E26C0;
     extern int D_0037BA0C;
