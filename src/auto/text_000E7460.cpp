@@ -95,7 +95,7 @@ void func_000E7460(char* actor, char track)
         D_00323E38 -= D_001E461C * D_001D27EC;
         if (D_00323E38 < desired) D_00323E38 = desired;
     }
-    if (desired != D_00323E38) D_00323E40 = 0;
+    if (D_00323E38 != desired) D_00323E40 = 0;
     if (D_00323E38 > D_001DC4A4) D_00323E38 = 1.22173059f;
     else if (D_00323E38 < D_001DC4A0) D_00323E38 = -1.22173059f;
     }
@@ -123,7 +123,7 @@ void func_000E7460(char* actor, char track)
         D_00323E3C -= D_001E461C * D_001D27EC;
         if (D_00323E3C < desired) D_00323E3C = desired;
     }
-    if (desired != D_00323E3C) D_00323E40 = 0;
+    if (D_00323E3C != desired) D_00323E40 = 0;
     if (D_00323E3C > D_001DC4A4) D_00323E3C = 1.22173059f;
     else if (D_00323E3C < D_001DC4A0) D_00323E3C = -1.22173059f;
     }
