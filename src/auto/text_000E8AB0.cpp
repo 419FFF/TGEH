@@ -251,10 +251,9 @@ static __forceinline void whack_update(void)
     if (D_00323500[i].state == 3) {
      D_00323500[i].state = 8;
      sound_play(sound_find(D_00323500[i].obj, &D_001DC5B4), 0);
-     Ent *e = &D_00323500[i];
-     e->unk8 = 0;
      D_003234E8 = 0.0f;
-     func_0001B520(e->obj, 0xff, 1);
+     D_00323500[i].unk8 = 0;
+     func_0001B520(D_00323500[i].obj, 0xff, 1);
     }
    }
    D_00323B50++;
