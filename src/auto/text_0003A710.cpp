@@ -54,10 +54,10 @@ void func_0003A710(SweepObject *owner, AirState *p)
 
   memset(&query, 0, sizeof(query));
   query.flags = 0x15b;
+  query.mask = *(int *)&p->slope;
   query.delta.x = p->velocity.x;
   query.delta.y = D_001E461C * p->velocity.y;
   query.delta.z = p->velocity.z;
-  query.mask = *(int *)&p->slope;
   query.unk14 = D_002EE848 * 0.4f + 5.0f;
   query.unk18 = D_002EE850 * 0.4f + 5.0f;
   startHeight = p->mtx.pos.y;
