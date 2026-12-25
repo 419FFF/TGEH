@@ -334,6 +334,14 @@ created:
     *(int*)(obj + 0x30) = 0x49742400;
     *(int*)(obj + 0x34) = 0x49742400;
     *(int*)(obj + 0x38) = 0x49742400;
+#if V & 16777216
+    if (b) return (unsigned int)obj;
+#endif
+#if V & 33554432
+    if (b == 1) return (unsigned int)obj;
+    if (b == 2) return (unsigned int)obj;
+    if (b == 3) return (unsigned int)obj;
+#endif
 #if !(V & 256)
     return (unsigned int)obj;
   }
