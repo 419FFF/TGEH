@@ -463,6 +463,9 @@
 #if K & 0x40000
             query.grab = self->rope;
             query.flags |= 1;
+#elif defined(FLAGS_FIRST)
+            *(volatile unsigned int *)&query.flags |= 1;
+            query.grab = self->rope;
 #else
             query.flags |= 1;
             query.grab = self->rope;
