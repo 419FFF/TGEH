@@ -17,7 +17,7 @@ struct LadderPoint : LadderVec {
 struct LadderBox { char unk0[0x54]; LadderVec size; };
 struct AnimProp { int start; int end; float speed; };
 struct HitSurface { int unk0[15]; int type; };
-struct __declspec(align(16)) LadderHit { int unk0; int unk4; HitSurface surface; int unk48; float unk4C; int unk50; };
+struct LadderHit { int unk0; int unk4; HitSurface surface; int unk48; float unk4C; int unk50; };
 struct LadderObj {
   char unk0[0x2c];
   int node;
@@ -133,14 +133,14 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
     return;
   case 1: {
     char *tbl;
-    float speed;
+    LadderVec stick;
     if (*(short *)(*(char **)(D_00307D08 + 0x10) + D_00313A68 * 24 + 0x10) != 0) {
       func_0003AC60(a);
       p->state = 2;
       p->vel.y = 0.0f;
     }
     tbl = *(char **)(D_00307D08 + 0x10);
-    speed = *(float *)(tbl + D_00313AD0 * 24);
+    stick.z = *(float *)(tbl + D_00313AD0 * 24);
     if (*(short *)(tbl + D_00313AE4 * 24 + 0x10) != 0) {
       ladder_apply_offset(a, p);
       AnimProp *prop = object_get_property(a, D_001D45C8, 0);
@@ -149,7 +149,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
       func_0003AC60(a);
       return;
     }
-    if (speed > 0.5f) {
+    if (stick.z > 0.5f) {
       anim = object_get_property(a, D_001D45B0, 0);
       anim_play(obj, 1, anim->start, anim->start, 0, 0);
       func_00115170(a->skeleton, 0, &start);
@@ -158,7 +158,7 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
       vec3_sub(&delta, &finish.pos, &start.pos);
       dir = 'u';
     }
-    if (speed < -0.5f) {
+    if (stick.z < -0.5f) {
       anim = object_get_property(a, D_001D45B0, 0);
       anim_play(obj, 1, anim->start, anim->start, 0, 0);
       func_00115170(a->skeleton, 0, &start);
