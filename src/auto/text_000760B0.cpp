@@ -8,6 +8,11 @@ extern MenuItem *D_002FA380[];
 extern int D_002FA544;
 extern int D_002FA574;
 
+static __forceinline int MenuIsTag(const char *s, char tag)
+{
+  return s && s[0] == '^' && s[1] == tag;
+}
+
 static __forceinline void MenuSelectEnd(MenuItem *menu)
 {
   int i;
