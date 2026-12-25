@@ -152,6 +152,9 @@
         Tri6B690 *tri;
         float *ea;
         float *eb;
+#ifdef SCOPE1
+        SCOPE1
+#endif
         if (edgeCount > 50)
             break;
 #if K & 16
