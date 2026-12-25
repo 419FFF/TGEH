@@ -271,7 +271,7 @@ void func_000B9EE0(int param_1)
 extern "C" void * __cdecl memset(void *, int, unsigned int);
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-struct UsedFlags { bool b[4]; };
+union UsedFlags { int all; char b[4]; };
 extern float D_001D2D4C;
 extern float D_00314338[4];
 static __forceinline int pick_best(UsedFlags used)
