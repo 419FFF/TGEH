@@ -553,14 +553,76 @@ extern int D_00312CB0[];
 
 void _func_000A7270(void)
 {
-#define TAIL func_00064B50(confirm_down(), input_axis(D_00313B38, D_00313B10, -1), input_axis(D_00313AC0, D_00313B10, 1));
-#define BODY case 10: TEN case 17: TWELVE case 16: if (func_000A69C0() == 1) D_00312C44 = 5; break; case 14: confirm_to(5); break; case 13: TWELVE case 12: TWELVE
-#include "menu_update_body.h"
-#undef TAIL
-#undef BODY
-#undef TEN
-#undef TWELVE
-#undef LAST
+ extern int D_00312C40, D_00313A64, D_00313A80, D_00313A6C, D_00313A94, D_00313B6C, D_00313A9C;
+ extern char D_001D29C7, D_001D76BC, D_001D76C4;
+ char func_0006E880(void), func_0006E890(void);
+ void func_000688D0(void), func_00064B50(unsigned char, int, int);
+ int func_0006E870(void), func_0006E8C0(void), func_0006F410(void);
+ int func_00131780(...), func_000AFB90(...), func_001317D0(...);
+ short stick;
+
+ if (func_0006E880() == 1) {
+  func_000A6F80(D_00312C44);
+ } else if (!func_0006E890()) {
+  if (D_00312C44 != D_00312C40) {
+   switch (D_00312C44) {
+   case 10: case 12: case 13: case 14: case 16:
+    func_000A6F80(D_00312C44);
+    break;
+   default:
+    func_0006E870();
+   }
+  }
+ }
+ func_0006E8C0();
+ func_0006F410();
+ switch (D_00312C40) {
+ case 0:
+  if (func_000A6910() == 1 || func_000A6990(1250) == 1) D_00312C44 = 1;
+  break;
+ case 3:
+  if (func_000A6990(1250) == 1) D_00312C44 = 10;
+  break;
+ case 4:
+  if (func_000A6970(D_00313A80) == 1 || (stick = PAD(D_00313A64)) == -1) {
+   func_000A69E0();
+  } else if (func_000A6970(D_00313A6C) == 1 || stick == 1) {
+   func_000A6A40();
+  } else if (func_000A6970(D_00313ABC) == 1) {
+   switch (D_00312C34) {
+   case 0: D_00313B6C = 0; break;
+   case 1: D_00313B6C = 1; break;
+   case 2: D_00313B6C = 2; break;
+   case 3: D_00313B6C = 3; break;
+   case 4: D_00313B6C = 4; break;
+   }
+   D_00312C44 = 11;
+  }
+  break;
+ case 11:
+  func_000688D0();
+  func_00131780(&D_001D76C4, &D_001D29C7);
+  D_00313A9C = func_000AFB90(&D_001D76BC);
+  func_001317D0(&D_001D29C7);
+  func_000688D0();
+  D_00312C40 = 10;
+  D_00312C44 = 10;
+  break;
+ case 10: leave_pause_menu(5); break;
+ case 12: confirm_to(5); break;
+ case 13: confirm_to(5); break;
+ case 14: confirm_to(5); break;
+ case 16: confirm_to(5); break;
+ case 17: confirm_to(5); break;
+ case 6:
+  if (func_000A6970(D_00313A94) == 1) D_00312C44 = 9;
+  else if (func_000A6990(7500) == 1) D_00312C44 = 7;
+  break;
+ case 7:
+  if (func_000A6910() == 1) D_00312C44 = 6;
+  break;
+ }
+ func_00064B50(confirm_down(), input_axis(D_00313B38, D_00313B10, -1), input_axis(D_00313AC0, D_00313B10, 1));
 }
 
 extern "C" void _ReadWriteBarrier(void);
