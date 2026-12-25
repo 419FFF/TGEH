@@ -66,9 +66,9 @@ static __declspec(noinline) void _func_0008C970(float rate, float threshold, cha
     float d[3];
     float dz = head->pos.z - first->pos.z;
     float dy = head->pos.y - first->pos.y;
-    d[0] = head->pos.x - first->pos.x;
+    d[0] = *(volatile float *)&head->pos.x - *(volatile float *)&first->pos.x;
+    *(volatile int *)&d[2] = *(int *)&dz;
     d[1] = dy;
-    *(int *)&d[2] = *(int *)&dz;
     if (!(d[0] == _D_001D27B8 && dy == _D_001D27B8 && dz == _D_001D27B8))
       _func_0012EA60(d);
     t = 0.265625f;
@@ -104,11 +104,11 @@ static __declspec(noinline) void _func_0008C970(float rate, float threshold, cha
   } else {
     do {
       trail_vertex(n, n->pos.x - side->x, n->pos.y - side->y, n->pos.z - side->z, 0.0f, t);
-      trail_vertex(n, n->pos.x + side->x, n->pos.y + side->y, n->pos.z + side->z, 1.0f, t);
+      trail_vertex(n, side->x + n->pos.x, *(volatile float *)&side->y + n->pos.y, *(volatile float *)&side->z + n->pos.z, 1.0f, t);
       t += rate;
       if (!n->next) {
-        trail_vertex(n, n->pos.x + side->x, n->pos.y + side->y, n->pos.z + side->z, 1.0f, t);
-        trail_vertex(n, n->pos.x + side->x, n->pos.y + side->y, n->pos.z + side->z, 1.0f, t);
+        trail_vertex(n, side->x + n->pos.x, *(volatile float *)&side->y + n->pos.y, *(volatile float *)&side->z + n->pos.z, 1.0f, t);
+        trail_vertex(n, side->x + n->pos.x, *(volatile float *)&side->y + n->pos.y, *(volatile float *)&side->z + n->pos.z, 1.0f, t);
       }
       n = n->next;
     } while (n);
