@@ -582,6 +582,7 @@ extern "C" __declspec(dllimport) long __stdcall NtFreeVirtualMemory(char **base,
 extern char D_00010000;
 typedef long (__stdcall *NtAllocFn)(void*, unsigned long, void*, unsigned long, unsigned long);
 extern "C" NtAllocFn __imp__NtAllocateVirtualMemory;
+extern "C" NtAllocFn _imp__NtAllocateVirtualMemory;
 void *__stdcall func_0010C5E5(void *arg)
 {
     unsigned int **head = (unsigned int **)((char *)arg + 0x18);
