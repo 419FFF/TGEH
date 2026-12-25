@@ -46,9 +46,24 @@
         POS.y += VEL.y;
         lim = HOME_Y + lim;
         if (s->pos[1] < lim) {
-            v3[2] = HOME_Z;
-            v3[0] = HOME_X;
+#if V == 4
+            ((V3 *)v3)->set(*(V3 *)&D_0031E518);
             v3[1] = lim + 1.0f;
+#elif V == 5
+            v3[0] = HOME_X;
+            v3[2] = HOME_Z;
+            v3[1] = lim + 1.0f;
+#elif V == 6
+            v3[2] = HOME_Z;
+            v3[1] = lim + 1.0f;
+            v3[0] = HOME_X;
+#elif V == 7
+            v3[1] = lim + 1.0f;
+            v3[0] = HOME_X;
+            v3[2] = HOME_Z;
+#elif V == 8
+            ((V3 *)v3)->set(((V3 *)&D_0031E518)->x, lim + 1.0f, ((V3 *)&D_0031E518)->z);
+#endif
             POS.set(*(V3 *)v3);
             s->vel[1] *= -0.35f;
             if (!s->b4)
