@@ -118,6 +118,9 @@
   "src/auto/text_00032DB0.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_00033000.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_00033EB0.cpp": [
     "/Oy-",
     "-/arch:SSE"
