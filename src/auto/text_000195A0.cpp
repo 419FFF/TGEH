@@ -72,11 +72,11 @@ void _func_000195A0(int param_1)
     float t = (D_00307DB4 - s->start) / s->duration;
     if (t > 1.0f)
         t = 1.0f;
-    float twist = 0.0f;
     float sway = 0.0f;
-    if (D_001D27B8 == s->swayTime)
+    float twist = 0.0f;
+    if (s->swayTime == D_001D27B8)
         sway = 1.0f;
-    if (D_001D27B8 == s->twistTime)
+    if (s->twistTime == D_001D27B8)
         twist = 1.0f;
     if (s->state != s->lastState) {
         s->soundTimer = 0.0f;
@@ -107,7 +107,7 @@ void _func_000195A0(int param_1)
         break;
     case 2:
         if (s->duration + s->start < D_00307DB4) {
-            if (D_001D27B8 == s->twistTime) {
+            if (s->twistTime == D_001D27B8) {
                 s->state = 4;
                 s->duration = s->swayTime;
                 s->start = D_00307DB4;
@@ -145,7 +145,7 @@ void _func_000195A0(int param_1)
         break;
     case 6:
         if (s->duration + s->start < D_00307DB4) {
-            if (D_001D27B8 == s->swayTime) {
+            if (s->swayTime == D_001D27B8) {
                 s->duration = s->twistTime * 2.0f;
                 s->start = D_00307DB4;
                 s->state = 8;
@@ -201,7 +201,7 @@ void _func_000195A0(int param_1)
     func_0010FF70((int)s->body, bone.m[0]);
 
     func_0012F120(rotation.m[0]);
-    if (D_001D27B8 != sway)
+    if (sway != D_001D27B8)
         func_0012FC50(rotation.m[0], -(sway / s->swayAmount));
 
     func_0012F120(bone.m[0]);
