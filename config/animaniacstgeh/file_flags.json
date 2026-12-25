@@ -226,12 +226,7 @@
     "-/arch:SSE"
   ],
   "src/auto/text_0004EA60.cpp": [
-    "-/arch:SSE",
-    "/G5",
-    "/Os",
-    "/Oa",
-    "/Op",
-    "/Og-"
+    "-/arch:SSE"
   ],
   "src/auto/text_00051230.cpp": [
     "-/arch:SSE"
@@ -487,6 +482,9 @@
     "-/arch:SSE"
   ],
   "src/auto/text_000A6570.cpp": [
+    "-/arch:SSE"
+  ],
+  "src/auto/text_000A81E0.cpp": [
     "-/arch:SSE"
   ],
   "src/auto/text_000A90F0.cpp": [
