@@ -22,126 +22,112 @@ void func_0004B5E0(int param_1)
   return;
 }
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 void func_0004B640(int param_1)
 {
-  int func_00116A90(...);
-  int object_get_property(...);
+  struct Vec3 {
+    float x, y, z;
+    __forceinline void Set(float a, float b, float c) { x = a; y = b; z = c; }
+    __forceinline void Copy(const Vec3 *s) { x = s->x; y = s->y; z = s->z; }
+  };
+  struct Point { Vec3 pos; int pad; };
+  struct Path { unsigned int count; Point *points; char unk8; };
+  struct Mtx { float m[4][4]; };
+  struct Data {
+    int state; Path *path; int anims[9]; int health; int sounds[7];
+    Vec3 attack; Vec3 pos; char pad64[0x20];
+    float turningRadius; float chaseRange; int pad8c; float pathIndex; float angle; int pad98;
+    int unk9c; char noTurningRadius; char atEnd;
+  };
+  struct Colors {
+    float v[10];
+    __forceinline void Init(float zero, float one, float half) {
+      v[0] = zero; v[1] = one; v[2] = one; v[3] = one; v[4] = zero;
+      v[5] = one; v[6] = one; v[7] = one; v[8] = one; v[9] = half;
+    }
+  };
+  struct Obj {
+    char pad0[0x2c]; int node; char pad30[0xe0]; Data *data; char pad114[0x1c]; Path *path;
+  };
+  Data *func_00116A90(int, int, int);
+  int func_0009C7A0(int, char *, int);
+  char *func_0009CD40(int, char *);
+  int func_001100A0(int, Mtx **);
+  float func_0012E870(Vec3 *, float *);
+  float func_0012EA60(Vec3 *);
+  float func_00047510(float, float);
+  int func_00045A60(int);
+  int func_000A1BB0(int, char *);
+  int func_00131990(char *);
   extern char D_001D381C[], D_001D4F5C[], D_001D2ACC[], D_001D2A60[], D_001D383C[], D_001D3830[], D_001D2950[], D_001D3314[], D_001D2A30[], D_001D2940[], D_001D32F4[], D_001D4F48[], D_001D28FC[];
-  int func_0009CD40(...);
-  int func_001100A0(...);
-  double func_0012E870(...);
-  extern float D_001D290C;
-  int func_0012EA60(...);
-  float func_00047510(...);
-  int func_00045A60(...);
-  int func_000A1BB0(...);
   extern char D_001D4F14[], D_001D4F00[], D_001D4EF0[], D_001D4EE4[], D_001D4F3C[], D_001D4F30[], D_001D3530[], D_001D29C7[];
-  int func_00131990(...);
-  int iVar2;
-  int *puVar3;
-  int *puVar5;
-  int iVar6, iVar7;
-  double lVar9;
-  float local_14;
-  int local_10;
-  int local_c, local_8, local_4;
+  Data *data;
+  Mtx *mtx;
+  char *prop;
+  float best;
+  unsigned int bestIndex, i;
+  Vec3 dir;
+  Obj *obj = (Obj *)param_1;
+  Colors *colors = (Colors *)(param_1 + 0x17c);
 
-  iVar2 = param_1;
-  puVar3 = (int *)func_00116A90(0xa4, 1, 1);
-  *(int **)(param_1 + 0x110) = puVar3;
-  puVar5 = puVar3;
-  for (iVar6 = 0x29; iVar6 != 0; iVar6--) {
-    *puVar5 = 0;
-    puVar5++;
-  }
-  iVar7 = 0;
-  iVar6 = *(int *)(param_1 + 0x130);
-  puVar3[1] = iVar6;
-  *(char *)(iVar6 + 8) = 0;
-  puVar3[2] = object_get_property(param_1, D_001D381C, iVar7);
-  puVar3[3] = object_get_property(param_1, D_001D4F5C, 1);
-  puVar3[4] = object_get_property(param_1, D_001D2ACC, 1);
-  puVar3[5] = object_get_property(param_1, D_001D2A60, 1);
-  puVar3[6] = object_get_property(param_1, D_001D383C, 1);
-  puVar3[7] = object_get_property(param_1, D_001D3830, 1);
-  puVar3[8] = object_get_property(param_1, D_001D2950, 1);
-  puVar3[9] = object_get_property(param_1, D_001D3314, 1);
-  puVar3[10] = object_get_property(param_1, D_001D2A30, 1);
-  iVar6 = func_0009CD40(param_1, D_001D2940);
-  if (iVar6 != iVar7) {
-    puVar3[0x13] = *(int *)(iVar6 + 0x54);
-    puVar3[0x14] = *(int *)(iVar6 + 0x58);
-    puVar3[0x15] = *(int *)(iVar6 + 0x5c);
+  data = func_00116A90(0xa4, 1, 1);
+  obj->data = data;
+  memset(data, 0, 0xa4);
+  data->path = obj->path;
+  data->path->unk8 = 0;
+  data->anims[0] = func_0009C7A0(param_1, D_001D381C, 0);
+  data->anims[1] = func_0009C7A0(param_1, D_001D4F5C, 1);
+  data->anims[2] = func_0009C7A0(param_1, D_001D2ACC, 1);
+  data->anims[3] = func_0009C7A0(param_1, D_001D2A60, 1);
+  data->anims[4] = func_0009C7A0(param_1, D_001D383C, 1);
+  data->anims[5] = func_0009C7A0(param_1, D_001D3830, 1);
+  data->anims[6] = func_0009C7A0(param_1, D_001D2950, 1);
+  data->anims[7] = func_0009C7A0(param_1, D_001D3314, 1);
+  data->anims[8] = func_0009C7A0(param_1, D_001D2A30, 1);
+  prop = func_0009CD40(param_1, D_001D2940);
+  if (prop) {
+    data->attack.Copy((Vec3 *)(prop + 0x54));
   } else {
-    puVar3[0x13] = 0x44480000;
-    puVar3[0x14] = 0x44160000;
-    puVar3[0x15] = 0x43480000;
+    data->attack.Set(800.0f, 600.0f, 200.0f);
   }
-  puVar5 = (int *)object_get_property(param_1, D_001D2940, iVar7);
-  if ((int)puVar5 != iVar7) {
-    puVar3[0x13] = *puVar5;
-    puVar3[0x14] = puVar5[1];
-    puVar3[0x15] = puVar5[2];
+  Vec3 *v = (Vec3 *)func_0009C7A0(param_1, D_001D2940, 0);
+  if (v) data->attack.Copy(v);
+  float *f = (float *)func_0009C7A0(param_1, D_001D32F4, 0);
+  if (f) data->turningRadius = *f;
+  else data->noTurningRadius = 1;
+  data->chaseRange = *(float *)func_0009C7A0(param_1, D_001D4F48, 1);
+  data->health = func_0009C7A0(param_1, D_001D28FC, 3);
+  func_001100A0(obj->node, &mtx);
+  best = 3.402823466e+38f;
+  for (i = 0; i != data->path->count; i++) {
+    float d = func_0012E870(&data->path->points[i].pos, mtx->m[3]);
+    if (d < best) {
+      best = d;
+      bestIndex = i;
+    }
   }
-  puVar5 = (int *)object_get_property(param_1, D_001D32F4, iVar7);
-  if ((int)puVar5 != iVar7) {
-    puVar3[0x21] = *puVar5;
-  } else {
-    *(char *)(puVar3 + 0x28) = 1;
-  }
-  puVar5 = (int *)object_get_property(param_1, D_001D4F48, 1);
-  puVar3[0x22] = *puVar5;
-  puVar3[0xb] = object_get_property(param_1, D_001D28FC, 3);
-  func_001100A0(*(int *)(param_1 + 0x2c), &local_10);
-  *(int *)&local_14 = 0x7f7fffff;
-  iVar6 = param_1;
-  if (*(int *)puVar3[1] != iVar7) {
-    param_1 = 0;
-    iVar6 = 0;
-    do {
-      lVar9 = func_0012E870(*(int *)(puVar3[1] + 4) + param_1, local_10 + 0x30);
-      if (lVar9 < (double)local_14) {
-        local_14 = (float)lVar9;
-        iVar6 = iVar7;
-      }
-      iVar7 = iVar7 + 1;
-      param_1 = param_1 + 0x10;
-    } while (iVar7 != *(int *)puVar3[1]);
-  }
-  *(float *)&puVar3[0x24] = (float)iVar6 + ((iVar6 < 0) ? (double)D_001D290C : 0.0);
-  *(char *)((int)puVar3 + 0xa1) = iVar6 == *(int *)puVar3[1] - 1;
-  puVar5 = (int *)(iVar6 * 0x10 + ((int *)puVar3[1])[1]);
-  puVar3[0x16] = *puVar5;
-  puVar3[0x17] = puVar5[1];
-  puVar3[0x18] = puVar5[2];
-  local_c = *(int *)(local_10 + 0x20);
-  local_4 = *(int *)(local_10 + 0x28);
-  local_8 = 0;
-  func_0012EA60(&local_c);
-  *(float *)&puVar3[0x25] = func_00047510(local_c, local_4);
-  puVar3[0x27] = -1;
-  *(int *)(iVar2 + 0x17c) = 0;
-  *(int *)(iVar2 + 0x180) = 0x3f800000;
-  *(int *)(iVar2 + 0x184) = 0x3f800000;
-  *(int *)(iVar2 + 0x188) = 0x3f800000;
-  *(int *)(iVar2 + 0x18c) = 0;
-  *(int *)(iVar2 + 0x190) = 0x3f800000;
-  *(int *)(iVar2 + 0x194) = 0x3f800000;
-  *(int *)(iVar2 + 0x198) = 0x3f800000;
-  *(int *)(iVar2 + 0x19c) = 0x3f800000;
-  *(int *)(iVar2 + 0x1a0) = 0x3f000000;
-  *puVar3 = 5;
-  func_00045A60(iVar2);
-  puVar3[0xc] = func_000A1BB0(iVar2, D_001D4F14);
-  puVar3[0xd] = func_000A1BB0(iVar2, D_001D4F00);
-  puVar3[0xe] = func_000A1BB0(iVar2, D_001D4EF0);
-  puVar3[0xf] = func_000A1BB0(iVar2, D_001D4EE4);
-  puVar3[0x10] = func_000A1BB0(iVar2, D_001D4F3C);
-  puVar3[0x11] = func_000A1BB0(iVar2, D_001D4F30);
-  puVar3[0x12] = func_000A1BB0(iVar2, D_001D3530);
+  data->pathIndex = (float)bestIndex;
+  data->atEnd = bestIndex == data->path->count - 1;
+  data->pos.Copy(&data->path->points[bestIndex].pos);
+  dir.Copy((Vec3 *)mtx->m[2]);
+  dir.y = 0.0f;
+  func_0012EA60(&dir);
+  data->angle = func_00047510(dir.x, dir.z);
+  data->unk9c = -1;
+  colors->Init(0.0f, 1.0f, 0.5f);
+  data->state = 5;
+  func_00045A60(param_1);
+  data->sounds[0] = func_000A1BB0(param_1, D_001D4F14);
+  data->sounds[1] = func_000A1BB0(param_1, D_001D4F00);
+  data->sounds[2] = func_000A1BB0(param_1, D_001D4EF0);
+  data->sounds[3] = func_000A1BB0(param_1, D_001D4EE4);
+  data->sounds[4] = func_000A1BB0(param_1, D_001D4F3C);
+  data->sounds[5] = func_000A1BB0(param_1, D_001D4F30);
+  data->sounds[6] = func_000A1BB0(param_1, D_001D3530);
+  _ReadWriteBarrier();
   func_00131990(D_001D29C7);
 }
-
 unsigned char __cdecl _func_0004B990(int p, int a)
 {
   void _func_00048430(...);
