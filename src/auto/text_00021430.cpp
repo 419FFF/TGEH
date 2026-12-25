@@ -25,6 +25,9 @@ void func_00021430(int param_1, char param_2)
 }
 
 
+char func_00012360(int, int, int, float *, unsigned int);
+static __inline char hit21500(int o, float *m, float radius) { return func_00012360(o, o + 0xe8, *(int *) (o + 0xf4), m, (unsigned int) radius); }
+
 void func_00021500(int o)
 {
   extern float D_001D27B8;
@@ -42,7 +45,6 @@ void func_00021500(int o)
   int func_0012F120(...);
   int func_0012FE20(...);
   int func_001105E0(...);
-  char func_00012360(...);
   void func_00021410(int);
   void func_00020D20(int);
   int func_00110000(...);
@@ -65,21 +67,10 @@ void func_00021500(int o)
         s->state = 1;
       case 1:
       {
-        s->position.x = s->initial.x;
-        s->position.y = s->initial.y;
-        s->position.z = s->initial.z;
-        s->speed.x = s->velocity.x;
-        s->speed.y = s->velocity.y;
-        s->speed.z = s->velocity.z;
-        int *p = func_0009C7A0(o, &D_001D32A0, 0);
-        s->rotation.x = p[0];
-        s->rotation.y = p[1];
-        s->rotation.z = p[2];
-        float z = func_00131760() * s->range[2] + s->base[2];
-        float y = func_00131760() * s->range[1] + s->base[1];
-        s->spin[0] = func_00131760() * s->range[0] + s->base[0];
-        s->spin[1] = y;
-        s->spin[2] = z;
+        copy21500(&s->position, &s->initial);
+        copy21500(&s->speed, &s->velocity);
+        copy21500(&s->rotation, (Vector21500 *) func_0009C7A0(o, &D_001D32A0, 0));
+        set21500(s->spin, func_00131760() * s->range[0] + s->base[0], func_00131760() * s->range[1] + s->base[1], func_00131760() * s->range[2] + s->base[2]);
         s->state = 2;
       }
       case 2:
@@ -92,7 +83,7 @@ void func_00021500(int o)
         *(Vector21500 *) (m + 12) = s->position;
         func_001105E0(*(int *) (o + 0x2c), m, 1);
         func_0012ED20(w, (void *) (o + 0x30), 1.05f);
-        if (func_00012360(o, o + 0xe8, *(int *) (o + 0xf4), m, (unsigned int) *s->radius))
+        if (hit21500(o, m, (unsigned int) *s->radius))
         {
           *(int *) (D_00307DF8 + 0x178) = 1;
           if (s->bank)
