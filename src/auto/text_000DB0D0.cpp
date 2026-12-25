@@ -7,7 +7,10 @@ struct V3 {
   void set(const V3 &o) { x = o.x; y = o.y; z = o.z; }
   void set(float a, float b, float c) { x = a; y = b; z = c; }
 };
-struct V4 { float x, y, z, w; };
+struct V4 {
+  float x, y, z, w;
+  void set(const V4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; }
+};
 struct Obj_DB0D0 {
   int obj; int node; int pad8[2]; float m10[12]; union { float pos[4]; V4 pos4; };
   char pad50[0x4c]; float vel[3]; float a8; float ac; int state;
@@ -42,7 +45,7 @@ void sound_play(int, int);
 #pragma optimize("y", on)
 void func_000DB0D0(Obj_DB0D0 *s)
 {
-#define V 1
+#define V 2
 #include "wdb0d0_body.h"
 }
 
