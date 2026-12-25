@@ -75,8 +75,13 @@
         }
         break;
     case 3: {
-        s->a8 += 0.25f;
-        s->a8 -= *(float *)(g + 0x91c) * 5.0f;
+#if V == 6
+        s->a8 = -(*(float *)(g + 0x91c) * 5.0f) + (s->a8 + 0.25f);
+#elif V == 7
+        s->a8 = s->a8 - (*(float *)(g + 0x91c) * 5.0f - 0.25f);
+#elif V == 8
+        s->a8 -= *(float *)(g + 0x91c) * 5.0f - 0.25f;
+#endif
         a[0] = s->a8;
         a[1] = 0.0f;
         a[2] = 0.0f;
