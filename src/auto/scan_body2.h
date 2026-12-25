@@ -416,6 +416,9 @@
         int valB = arrB[edgeTri[i]];
         Point6B690Flat q1, q2, p1, out;
         float dot, dist, t;
+#ifdef LOOPVARS
+        LOOPVARS
+#endif
 
         SET2(p1, pA.x, pA.z);
         SET2(tA, pB.x, pB.z);
