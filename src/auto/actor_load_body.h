@@ -271,8 +271,8 @@ created:
     strcat(buf, f->get_child(i)->name);
 #elif V & 8192
     strcat(buf, (i + f->child)->name);
-#else
-    strcat(buf, f->child[i].name);
+  #else
+      strcat(buf, F->child[i].name);
 #endif
 #if V & 4096
 #define C (*f->get_child(i))
