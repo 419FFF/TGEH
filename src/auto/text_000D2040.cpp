@@ -441,21 +441,17 @@ void func_000D2A00(void)
 }
 
 #pragma optimize("y", on)
-char func_000D2AF0(void* o) { extern float _D_001DABA0,_D_001DAB9C; extern char _D_0031B094[],_D_0031B3C4[]; float _func_0009A8A0(); void _func_00110060(int, float*); float _func_00131210(float);
- struct E { int id; char* obj; char pad[0xcc]; char flag; char pad2[7]; float z; char pad3[0x30]; };
+char func_000D2AF0(void* o) { extern float _D_001DABA0,_D_001DAB9C; float _func_0009A8A0(); void _func_00110060(int, float*); float _func_00131210(float);
  char done=0; int count=10; float f; char found;
  do {
   if(count-- <= 0) goto out;
   f=_D_001DAB9C-_func_0009A8A0()*_D_001DABA0; found=0;
-  char** p=(char**)_D_0031B094;
-  do {
-   E* e=(E*)(p-1);
-   if(e->flag) { __declspec(align(16)) float v[16]; _func_00110060(e->id, v);
-    float d=e->z-v[0]; v[0]=*(float*)(e->obj+0x30);
-    float r=_func_00131210(d);
-    if(v[0]*4.0f > r) found=1; }
-   p+=0x44;
-  } while((int)p<(int)_D_0031B3C4);
+  for(int i=0;i<3;i++) {
+   Mover_D2BC0 *m = &D_0031B090[i];
+   if(m->active) { __declspec(align(16)) float v[16]; _func_00110060(m->obj, v);
+    float x=*(float*)(*(char**)((char*)m+4)+0x30);
+    if(_func_00131210(*(float*)((char*)m+0xdc)-f) < x*4.0f) found=1; }
+  }
  } while(found);
  done=1;
 out:
