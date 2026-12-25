@@ -112,7 +112,9 @@ struct SpinMove {
 __forceinline void spin_copy(SpinVec *to, const SpinVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 __forceinline void spin_point(SpinPoint *to, const SpinVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 float func_00131220(float);
-__forceinline float spin_length(float x, float z) { return func_00131220(x * x + z * z); }
+__forceinline float spin_sqrt(const float &value) { return func_00131220(value); }
+__forceinline float spin_length(float x, float z) { return spin_sqrt(x * x + z * z); }
+__forceinline void spin_set(SpinVec *to, float x, float y, float z) { to->x = x; to->y = y; to->z = z; }
 
 void func_00037780(SpinObject *hero, SpinState *state)
 {
@@ -198,10 +200,10 @@ void func_00037780(SpinObject *hero, SpinState *state)
             if (state->bounced) {
                 state->bounced = 0;
             } else {
+                state->state = 2;
                 state->velocity.x = 0;
                 state->velocity.y = 0;
                 state->velocity.z = 0;
-                state->state = 2;
                 func_00110330(state->prop, 0);
             }
         }
