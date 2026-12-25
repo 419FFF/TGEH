@@ -313,6 +313,9 @@
         float dist;
         float t;
 #endif
+#ifdef SCOPE2
+        SCOPE2
+#endif
 #ifdef INNER
 #elif K & 1
         int valB = arrB[edgeTri[i]];
