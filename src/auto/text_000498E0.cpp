@@ -457,7 +457,7 @@ extern float D_001D27B0;
 static __declspec(noinline) bool func_0004A2A0(int actor, Patrol *s)
 {
 #undef NEAREST
-#define NEAREST PatrolVec pos; float d = (func_0004A210(s, pos), ((float (*)(float *, ...))func_00049E40)(s->start, &pos));
+#define NEAREST union { PatrolVec v; float a[3]; } pos; float *where = pos.a; func_0004A210(s, *(PatrolVec *)where); float d = ((float (*)(float *, float *))func_00049E40)(s->start, where);
 #include "patrol_start.h"
 }
 
@@ -468,6 +468,8 @@ static __forceinline float length_sq_xz(float *v)
 }
 
 static __forceinline int same_float(float x, float y) { return x == y; }
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 
 void _func_0004A580(int a)
 {
@@ -516,13 +518,13 @@ void _func_0004A580(int a)
     }
     switch (s->state) {
     case 0:
-        if (D_001D27B8 == *(volatile float *)&s->backRate && func_000A21A0(s->animBack)) {
+        if (((double)s->backRate == (double)D_001D27B8) && func_000A21A0(s->animBack)) {
             int n;
             func_000A1D10(s->animBack, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
             n = *(unsigned short *)(**(int **)(s->animBack + 0x10) + 0x1a);
             s->backRate = *s->speed * (n * 0.041666668f);
         }
-        if (D_001D27B8 == *(volatile float *)&s->forwardRate && func_000A21A0(s->animForward)) {
+        if (((double)s->forwardRate == (double)D_001D27B8) && func_000A21A0(s->animForward)) {
             int n;
             func_000A1D10(s->animForward, 1, 0, (int)&D_0000FFFF, 24.0f, 0.1f);
             n = *(unsigned short *)(**(int **)(s->animForward + 0x10) + 0x1a);
