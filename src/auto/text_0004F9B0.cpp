@@ -2,20 +2,6 @@
 #include "common.h"
 #include "ghidra.h"
 
-static __forceinline unsigned int CountAnims(const int *anims)
-{
-  unsigned int n = 0;
-  if (anims[0] != 0) {
-    n = 1;
-    if (anims[1] != 0) {
-      n = 2;
-      if (anims[2] != 0)
-        n = 3;
-    }
-  }
-  return n;
-}
-
 char func_0004F9B0(int param_1, int param_2, unsigned char param_3)
 {
   int func_00131310(...);
