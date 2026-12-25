@@ -35,13 +35,11 @@ void func_000F8A10(int p)
     func_000F80F0(0);
     func_000688D0(p);
     *(char *)(p + 0x28c) = 1;
-    unsigned i = 0;
-    while (i < *(unsigned *)(p + 0x27c)) {
+    for (unsigned i = 0; i < *(unsigned *)(p + 0x27c); i++) {
       func_001100A0((*(Ent **)(p + 0x280))[i].obj, &t);
       func_0012F730((*(Ent **)(p + 0x280))[i].v, (*(Ent **)(p + 0x280))[i].obj, t);
-      Ent *e = &(*(Ent **)(p + 0x280))[i++];
-      float f = *(float *)(e->obj + 0xd8);
-      e->sq = (float)((double)f * f);
+      float f = *(float *)((*(Ent **)(p + 0x280))[i].obj + 0xd8);
+      (*(Ent **)(p + 0x280))[i].sq = f * f;
     }
   }
 }
