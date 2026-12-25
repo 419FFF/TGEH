@@ -57,7 +57,7 @@ void func_000B88B0(void)
 }
 #pragma optimize("", on)
 
-#pragma optimize("y", off)
+#pragma optimize("y", on)
 int _func_000B8A40(int param){extern char *_D_00314240;extern float _D_001D27B8;int _func_00110060(int,void*);int _func_0012FE20(void*,int,int,int);int _func_001105E0(int,void*,int);char local[76];char *p=_D_00314240+0x18a0;float a=*(float*)(p+0x94),b=*(float*)(p+0x90),c,d;if(b==a)return 1;c=*(float*)(p+0x98);d=*(float*)(p+0x9c);d=c+d;*(float*)(p+0x9c)=d;b=d+b;*(float*)(p+0x90)=b;if(c<=_D_001D27B8){if(c<_D_001D27B8&&b<a)*(int*)(p+0x90)=*(int*)(p+0x94);}else if(a<b)*(int*)(p+0x90)=*(int*)(p+0x94);_func_00110060(*(int*)p,local);_func_0012FE20(local,0,0,*(int*)(p+0x90));int r=_func_001105E0(*(int*)p,local,0);return r&0xffffff00;}
 #pragma optimize("y", on)
 void func_000B8B30(void)
