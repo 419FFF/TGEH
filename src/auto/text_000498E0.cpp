@@ -467,7 +467,7 @@ static __forceinline float length_sq_xz(float *v)
     return x * x + z * z;
 }
 
-static inline int same_float(float x, float y) { return x == y; }
+static __forceinline int same_float(float x, float y) { return x == y; }
 
 void _func_0004A580(int a)
 {
