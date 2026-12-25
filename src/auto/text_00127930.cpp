@@ -215,6 +215,7 @@ void func_00127D60(unsigned *p, PixelFormat127D60 format)
   unsigned char *dst = (unsigned char *)p[12];
   unsigned char *src = oldData;
   unsigned pixel;
+  if (0) pixel = old.r | old.g | old.b | old.a;
   for (unsigned i = 0; i < count; i++)
   {
     if (oldSize == 1)
