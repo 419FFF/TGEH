@@ -34,7 +34,7 @@ static __forceinline void approachAngle(float& angle, float desired, char& done)
         angle -= D_001E461C * D_001D27EC;
         if (angle < desired) angle = desired;
     }
-    if (angle != desired) done = 0;
+    if (desired != angle) done = 0;
 }
 
 void func_000E7460(char* actor, char track)
@@ -87,7 +87,15 @@ void func_000E7460(char* actor, char track)
     {
     float desired = func_00131550(-(frame.direction[0] / frame.direction[2]));
     if (!track) desired = D_001D27B8;
-    approachAngle(D_00323E38, desired, D_00323E40);
+    if (D_00323E38 < desired) {
+        D_00323E38 += D_001E461C * D_001D27EC;
+        if (D_00323E38 > desired) D_00323E38 = desired;
+    }
+    if (D_00323E38 > desired) {
+        D_00323E38 -= D_001E461C * D_001D27EC;
+        if (D_00323E38 < desired) D_00323E38 = desired;
+    }
+    if (desired != D_00323E38) D_00323E40 = 0;
     if (D_00323E38 > D_001DC4A4) D_00323E38 = 1.22173059f;
     else if (D_00323E38 < D_001DC4A0) D_00323E38 = -1.22173059f;
     }
@@ -107,7 +115,15 @@ void func_000E7460(char* actor, char track)
     {
     float desired = func_00131550(frame.direction[1] / frame.direction[2]);
     if (!track) desired = D_001D27B8;
-    approachAngle(D_00323E3C, desired, D_00323E40);
+    if (D_00323E3C < desired) {
+        D_00323E3C += D_001E461C * D_001D27EC;
+        if (D_00323E3C > desired) D_00323E3C = desired;
+    }
+    if (D_00323E3C > desired) {
+        D_00323E3C -= D_001E461C * D_001D27EC;
+        if (D_00323E3C < desired) D_00323E3C = desired;
+    }
+    if (desired != D_00323E3C) D_00323E40 = 0;
     if (D_00323E3C > D_001DC4A4) D_00323E3C = 1.22173059f;
     else if (D_00323E3C < D_001DC4A0) D_00323E3C = -1.22173059f;
     }
