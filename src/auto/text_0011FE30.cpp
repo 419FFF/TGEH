@@ -7,9 +7,9 @@ static __inline void SetPlane(float* p, float x, float y, float z, float d)
     p[2] = z;
     p[3] = d;
 }
-static __inline int TestFlags(const char* p, unsigned char mask)
+static __inline bool TestFlags(const char* p, unsigned char mask)
 {
-    return p[0x20] & mask;
+    return (*(const unsigned char*)(p + 0x20) & mask) != 0;
 }
 #include "ghidra.h"
 
@@ -327,10 +327,7 @@ void func_00120750(char* camera, int* viewport)
         D_003292BC = 0.0f;
         D_003292B8 = y;
         func_0012EA60(&D_003292B0);
-        D_003292CC = *(float*)(D_003292E4 + 0xec);
-        D_003292C0 = 0.0f;
-        D_003292C4 = 0.0f;
-        D_003292C8 = -1.0f;
+        SetPlane(&D_003292C0, 0.0f, 0.0f, -1.0f, *(float*)(D_003292E4 + 0xec));
         func_0012EA60(&D_003292C0);
         D_003292DC = -*(float*)(D_003292E4 + 0xf0);
         D_003292D0 = 0.0f;
@@ -377,7 +374,7 @@ void func_00120750(char* camera, int* viewport)
     else func_00136510(0xbf800000, 0x3f800000, 0xbf800000, 0x3f800000);
 
     char** parent = *(char***)(camera + 0x2c);
-    if (parent && !(*(volatile char*)(camera + 0x20) & 8)) {
+    if (parent && !TestFlags(camera, 8)) {
         do {
             camera = *parent;
             parent = *(char***)(camera + 0x2c);
