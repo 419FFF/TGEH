@@ -179,7 +179,7 @@ void func_000684F0(void)
 {
   extern bool D_002F7F00, D_002F7F02, D_002F7F03, D_002F7EF8;
   extern Clip *D_002EED18, *D_002F7EE8, *D_002F7EFC;
-  extern Channel *D_002F7B10, *D_002F7B00;
+  static Channel *D_002F7B10, *D_002F7B00;
   extern Clip D_002F77D0;
   extern float D_002F7EF4, D_001E461C, D_00324D30;
   int func_0013F2E9(const char *, const char *);
