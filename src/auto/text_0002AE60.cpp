@@ -7,7 +7,7 @@ struct SwingVec4 : SwingVec { float w; };
 __declspec(align(16)) struct SwingMtx { float m[12]; SwingVec pos; float w; };
 struct SwingObject;
 struct SwingSound;
-struct SwingNode { int unk00[11]; int **unk2C; };
+struct SwingNode { int unk00[11]; int *unk2C; };
 /* What hurts the player: written over the player's contact block. */
 struct SwingContact {
     SwingVec pos;
