@@ -23,6 +23,22 @@ extern int D_00313B54; extern int D_001D74D4; extern float D_001D27B8;
 int* object_get_property(...); void func_00110330(int, int);
 int func_000F91D0(char*);
 static __forceinline int find_named(char* name) { return *name != 0 ? func_000F91D0(name) : 0; }
+static __forceinline int attach_model(char* obj, char* name)
+{
+  if (obj == (char*)D_00308158 && *name != 0) {
+    int t = func_000F91D0(name);
+    if (t != 0) return *(int*)(t + 0xe0);
+  }
+  return *(int*)(obj + 0x2c);
+}
+static __forceinline int attach_model_child(char* obj, CfgChild* c)
+{
+  if (obj == (char*)D_00308158 && *c->str != 0) {
+    int t = func_000F91D0(c->str);
+    if (t != 0) return *(int*)(t + 0xe0);
+  }
+  return *(int*)(obj + 0x2c);
+}
 #pragma optimize("t", on)
 unsigned int func_0009E450(unsigned int a, unsigned int b, char* path, int d, unsigned int e)
 {
