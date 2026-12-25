@@ -33,6 +33,15 @@ static __forceinline TrailDir trail_sub(const TrailVec &a, const TrailVec &b)
   return TrailDir(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
+static __forceinline TrailVec trail_diff(const TrailVec &a, const TrailVec &b)
+{
+  TrailVec r;
+  r.z = a.z - b.z;
+  r.y = a.y - b.y;
+  r.x = a.x - b.x;
+  return r;
+}
+
 static __forceinline void trail_set(TrailDir &v, float x, float y, float z)
 {
   v.x = x;
