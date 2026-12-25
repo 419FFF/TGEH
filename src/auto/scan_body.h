@@ -297,6 +297,11 @@
     bestB = 0;
 #endif
     for (i = 0; i != edgeCount; i++) {
+#ifdef INNER
+        INNER
+        valA = arrA[edgeTri[i]];
+        valB = arrB[edgeTri[i]];
+#else
         VEC2 q1 DIM2;
         VEC2 q2 DIM2;
         VEC2 p1 DIM2;
@@ -304,7 +309,9 @@
         float dot;
         float dist;
         float t;
-#if K & 1
+#endif
+#ifdef INNER
+#elif K & 1
         int valB = arrB[edgeTri[i]];
         int valA = arrA[edgeTri[i]];
 #else
