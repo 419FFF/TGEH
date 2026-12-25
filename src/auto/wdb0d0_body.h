@@ -82,7 +82,7 @@
             POS.set(*(V3 *)v2);
         }
         s->pos[1] += *(float *)(s->node + 0x14);
-        if (pos[0] < *(float *)(g + 0x3b0)) {
+        if (s->pos[0] < *(float *)(g + 0x3b0)) {
             s->vel[0] = -15.0f;
             s->vel[1] = 40.0f;
             s->vel[2] = 0.0f;
