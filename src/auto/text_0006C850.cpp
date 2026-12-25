@@ -26,6 +26,9 @@ struct NearList
   unsigned int count;
 };
 
+__forceinline int NearModel(NearList *list, int i) { return list->entries[i].model; }
+__forceinline char *NearItem(NearList *list, int i) { return list->entries[i].item; }
+
 extern bool D_0032F720, D_0032F728, D_0032F730;
 extern int D_0032F724, D_0032F72C, D_0032F710, D_00313B1C, D_0032F718, D_0032F71C, D_0032F714;
 extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
