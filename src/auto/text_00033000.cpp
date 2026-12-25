@@ -83,6 +83,7 @@ void _func_00033000(void *a, char *s)
   int q2[88];
   int *anim;
   int *anim2;
+  float now;
   float t;
   char *pad;
   float *stick;
@@ -329,9 +330,9 @@ void _func_00033000(void *a, char *s)
         anim = object_get_property(a, &D_001D40C8, 0);
       else
         anim = object_get_property(a, &D_001D40B4, 0);
-      unsigned int *range = (unsigned int *)anim;
-      FLD(s, 0x3a4) = range[0];
-      FLD(s, 0x3a8) = range[1];
+      FLD(s, 0x3a4) = (float)(unsigned long)anim[0];
+      FLD(s, 0x3a8) = (float)(unsigned long)anim[1];
+
     }
     else
     {
@@ -341,13 +342,13 @@ void _func_00033000(void *a, char *s)
     }
     break;
   case 6:
-    t = func_000A2310((int)a + 0x64);
-    if (t < FLD(s, 0x3a4))
+    v[0] = func_000A2310((int)a + 0x64);
+    if (v[0] < FLD(s, 0x3a4))
       t = 0.0f;
-    else if (t > FLD(s, 0x3a8))
+    else if (v[0] > FLD(s, 0x3a8))
       t = 1.0f;
     else
-      t = (t - FLD(s, 0x3a4)) / (FLD(s, 0x3a8) - FLD(s, 0x3a4));
+      t = (v[0] - FLD(s, 0x3a4)) / (FLD(s, 0x3a8) - FLD(s, 0x3a4));
     func_00011CB0(m, s + 0x360);
     func_0012F010(m, s + 0x310);
     func_0012F970(m, t);
