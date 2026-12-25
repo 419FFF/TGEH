@@ -54,6 +54,32 @@ void func_0012F120(void *);
 struct Vec3_53430 {
     float x, y, z;
 };
+struct Point_53430 {
+    Vec3_53430 pos;
+    int unk_0xC;
+};
+struct Path_53430 {
+    int count;
+    Point_53430 *points;
+};
+struct Nav_53430 {
+    char pad_0x0[0x600];
+    float speed;
+};
+struct Enemy_53430 {
+    char pad_0x0[0x60];
+    Path_53430 *path;
+    char pad_0x64[4];
+    Nav_53430 *nav;
+    char pad_0x6C[0x138 - 0x6C];
+    Vec3_53430 pos;
+    char pad_0x144[0x150 - 0x144];
+    float timer;
+    float limit;
+    char pad_0x158[0x178 - 0x158];
+    Vec3_53430 goal;
+};
+#define ENEMY ((Enemy_53430 *)s)
 void func_000475E0(void *, float *, void *, int, void *);
 void func_0004F0F0(int, void *, char *);
 void func_001105E0(int, void *, int);
@@ -69,7 +95,7 @@ void _func_00053430(int a, char *s)
     char busy;
     char sent;
     float *p;
-    float v[3];
+    float v[4];
     float pos[3];
     int h;
     __declspec(align(16)) float mtx[16];
@@ -107,14 +133,13 @@ void _func_00053430(int a, char *s)
             }
             func_0004F290(a);
         }
-        SF(0x150) += D_001E461C;
-        if (SF(0x150) > SF(0x154) && func_0004F9B0(a, s, flags))
+        p = (float *)(s + 0x150);
+        *p += D_001E461C;
+        if (*p > SF(0x154) && func_0004F9B0(a, s, flags))
             SI(0x98) = 0x2e;
         SI(0x188) = SI(0x184);
         func_0004F6A0(a, s, s + 0x184);
-        SI(0x178) = SI(0x138);
-        SI(0x17c) = SI(0x13c);
-        SI(0x180) = SI(0x140);
+        *(Vec3_53430 *)(s + 0x178) = *(Vec3_53430 *)(s + 0x138);
         break;
     }
     case 0x2e:
@@ -181,7 +206,7 @@ void _func_00053430(int a, char *s)
         *(int *)(S68 + 0x600) = 0;
         SI(0x158) = SI(0x130);
         func_00047040(S68);
-        SI(0x98) = (SC(0x12d) == 0) * 2 + 0x31;
+        SI(0x98) = SC(0x12d) ? 0x31 : 0x33;
         break;
     }
     case 0x32: {
@@ -209,7 +234,7 @@ void _func_00053430(int a, char *s)
                 SI(0x98) = 0x35;
                 break;
             }
-            if (busy || (flags2 & 0x20)) {
+            if (busy || !(flags2 & 0x20)) {
                 func_0004F290(a);
                 SI(0x98) = 0x33;
             }
@@ -276,10 +301,7 @@ void _func_00053430(int a, char *s)
             if (func_00045E00(S68, s + 0x9c, s + 0x138, mat + 0x20, *SP(0x4c), 0, SI(0x88), 0)) {
                 func_0004ECA0(a, s);
                 SF(0x188) = SF(0x184) = (float)idx;
-                p = (float *)(*(int *)(SI(0x60) + 4) + idx * 16);
-                SF(0x178) = p[0];
-                SF(0x17c) = p[1];
-                SF(0x180) = p[2];
+                *(Vec3_53430 *)(s + 0x178) = *(Vec3_53430 *)(*(int *)(SI(0x60) + 4) + idx * 16);
                 func_00045CC0(S68, (float *)(*(int *)(SI(0x60) + 4) + idx * 16));
                 SI(0x98) = 0x3e;
             } else {
@@ -389,7 +411,7 @@ void _func_00053430(int a, char *s)
         p = SP(0x30);
         if (SI(0x34) != 0 && (func_00131310() & 1))
             p = SP(0x34);
-        anim_play(a + 0x64, 1, p[0], p[1], p[2] * *(float *)(S68 + 0x600), 0.1f);
+        anim_play(a + 0x64, 1, p[0], p[1], *(float *)(S68 + 0x600) * p[2], 0.1f);
         SF(0x15c) = *SP(0x54) * *(float *)(S68 + 0x600);
         *(int *)(S68 + 0x600) = 0;
         SI(0x98) = 0x3d;
@@ -404,7 +426,8 @@ void _func_00053430(int a, char *s)
             goto to33;
         }
         func_001100A0(*(int *)(a + 0x2c), &mat);
-        vec3_scale(step, mat + 0x20, D_001E461C * SF(0x15c));
+        p = (float *)(s + 0x15c);
+        vec3_scale(step, mat + 0x20, D_001E461C * *p);
         vec3_add(W, s + 0x138, step);
         if (!func_00047260(a, *(int *)(S68 + 8), W, hit) && func_000471B0(S68, W, 0)) {
             p = (float *)(s + 0x138);
@@ -469,9 +492,9 @@ void _func_00053430(int a, char *s)
     pos[2] = *(float *)(a + 0xf0);
     pos[1] = 0.0f;
     if (SC(0x94))
-        func_000475E0(mtx, pos, s + 0x138, SF(0x158), s + 0x144);
+        func_000475E0(mtx, pos, s + 0x138, SI(0x158), s + 0x144);
     else
-        func_000475E0(mtx, pos, s + 0x138, SF(0x158), 0);
+        func_000475E0(mtx, pos, s + 0x138, SI(0x158), 0);
     func_0004F0F0(a, mtx, s);
     func_001105E0(*(int *)(a + 0x2c), mtx, 1);
     if (SI(0x16c) != 0)
