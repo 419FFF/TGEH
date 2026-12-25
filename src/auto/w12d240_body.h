@@ -103,6 +103,7 @@
                     used++;
                 }
             }
+#undef TRACK
             notes = 0;
             if (used > 0) {
                 int count;
