@@ -74,15 +74,13 @@ void func_000D9430(void)
   extern char D_001DB1E8, D_001DB228, D_001DB20C;
   extern char *D_0031E508;
   extern int D_00307DF8, D_002EECA0;
-  extern unsigned char D_0031151E;
+  extern unsigned short D_0031151E;
   char *g;
   D9430_Ent *e;
-  D9430_Ent *s;
-  D9430_Ent *row;
-  char **names;
+  D9430_State *st;
   char *name;
   unsigned int i;
-  int k;
+  unsigned int k;
   char buf[256];
 
   func_000F86E0(func_000F91D0(&D_001DB330));
@@ -113,29 +111,23 @@ void func_000D9430(void)
     e->d = D_001E53C0[i][1];
     e->e = D_001E53C0[i][2];
   }
-  s = (D9430_Ent *)(g + 0xdba8);
-  { D9430_Ent *ss = s; D9430_Copy2((D9430_Ent *)(g + 0xdc34), ss); }
-  { D9430_Ent *ss = s; D9430_Copy2((D9430_Ent *)(g + 0xdc48), ss); }
-  D9430_Copy2((D9430_Ent *)(g + 0xdc5c), s);
-  D9430_Copy2((D9430_Ent *)(g + 0xdc70), (D9430_Ent *)(g + 0xdbbc));
-  D9430_Copy2((D9430_Ent *)(g + 0xdc84), (D9430_Ent *)(g + 0xdc0c));
+  st = (D9430_State *)g;
+  st->items[15] = st->items[8];
+  st->items[16] = st->items[8];
+  st->items[17] = st->items[8];
+  st->items[18] = st->items[9];
+  st->items[19] = st->items[13];
   e = (D9430_Ent *)(g + 0xd8ac);
   D9430_Load(e, &D_001DB2F0);
-  D9430_Copy2((D9430_Ent *)(g + 0xd80c), e);
-  D9430_Copy2((D9430_Ent *)(g + 0xd94c), e);
-  D9430_Copy((D9430_Ent *)(g + 0xd9ec), e);
-  names = D_001E54B0;
-  row = (D9430_Ent *)(g + 0xd820);
-  k = 4;
-  do {
-    e = row;
-    for (i = 1; i < 8; i++, e++) {
-      func_0013E469(buf, &D_001DB2E0, *names, i + 1, &D_001DB2E8);
-      D9430_Load(e, buf);
+  st->sets[0][0] = st->sets[1][0];
+  st->sets[2][0] = st->sets[1][0];
+  st->sets[3][0] = st->sets[1][0];
+  for (k = 0; k < 4; k++) {
+    for (i = 1; i < 8; i++) {
+      func_0013E469(buf, &D_001DB2E0, D_001E54B0[k], i + 1, &D_001DB2E8);
+      D9430_Load(&st->sets[k][i], buf);
     }
-    row += 8;
-    names++;
-  } while (--k);
+  }
   func_000688D0();
   *(int *)(g + 0xefec) = func_0009C590(&D_001DB1D0);
   func_0009D280(*(int *)(g + 0xefec));
@@ -143,8 +135,9 @@ void func_000D9430(void)
   func_0009D8D0(*(int *)(g + 0xefec));
   func_0009D9E0(*(int *)(g + 0xefec));
   func_000688D0();
+  i = 0;
   e = (D9430_Ent *)(g + 0xef44);
-  for (i = 0; i < 8; i++, e++) {
+  for (; i < 8; i++, e++) {
     func_0013E469(buf, &D_001DB2CC, i + 1);
     D9430_Load(e, buf);
   }
@@ -153,8 +146,9 @@ void func_000D9430(void)
   D9430_Load((D9430_Ent *)(g + 0xdcc0), &D_001DB2BC);
   D9430_Load((D9430_Ent *)(g + 0xe8a0), &D_001DB2AC);
   D9430_Load((D9430_Ent *)(g + 0xdcd4), &D_001DB29C);
+  i = 0;
   e = (D9430_Ent *)(g + 0xe8b4);
-  for (i = 0; i < 8; i++, e++) {
+  for (; i < 8; i++, e++) {
     func_0013E469(buf, &D_001DB284, i + 1);
     D9430_Load(e, buf);
   }
