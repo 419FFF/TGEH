@@ -8,6 +8,12 @@ struct LadderVec {
   float x, y, z;
   void operator=(const LadderVec &o) { x = o.x; y = o.y; z = o.z; }
 };
+struct LadderPoint : LadderVec {
+  float w;
+  void operator=(const LadderVec &o) { x = o.x; y = o.y; z = o.z; }
+  void operator=(const LadderPoint &o) { x = o.x; y = o.y; z = o.z; }
+};
+struct LadderBox { char unk0[0x54]; LadderVec size; };
 struct AnimProp { int start; int end; float speed; };
 struct HitSurface { int unk0[15]; int type; };
 struct __declspec(align(16)) LadderHit { int unk0; int unk4; HitSurface surface; int unk48; float unk4C; int unk50; };
