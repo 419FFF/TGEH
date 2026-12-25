@@ -47,9 +47,8 @@ void func_0005CFA0(void)
   extern char D_002EEE54;
   extern int D_002EED64, D_002EEC00;
   extern FadeObj *D_00313B60;
-  extern FadeObj **D_002EEF74;
+  static FadeObj **D_002EEF74;
   extern unsigned int D_002EEF78;
-  extern float D_001D2E1C, D_001D27EC, D_001D2BB4, D_001D27B0;
   void func_00110060(FadeObj *, FadeMat *);
   void func_001100A0(FadeObj *, FadeMat **);
   void func_0012F810(FadeVec *, FadeVec *, FadeMat *);
@@ -60,9 +59,11 @@ void func_0005CFA0(void)
   void func_00088840(FadeObj *);
   void func_00088900(FadeObj *);
   int func_00116FB0(...);
+  static FadeNode *D_002EEE50;
   FadeMat m;
   FadeNode *faded = 0;
   unsigned int i, j;
+  FadeNode *node;
 
   if (D_002EEE54) {
     if (D_002EED64 && D_002EEC00 == 1) {
@@ -71,7 +72,7 @@ void func_0005CFA0(void)
       cam = m.pos;
       func_00110060(*(FadeObj **)(D_002EED64 + 0x2c), &m);
       target.x = m.pos.x;
-      target.y = m.pos.y + D_001D2E1C;
+      target.y = m.pos.y + 130.0f;
       target.z = m.pos.z;
       target.w = m.pos.w;
       for (i = 0; i < D_002EEF78; i++) {
@@ -94,12 +95,11 @@ void func_0005CFA0(void)
               r = func_00112BF0(&from, &to, D_002EEF74[i]->box, &hit);
             }
             if (r) {
-              FadeNode *node;
               for (node = D_002EEE50; node; node = node->next) {
-                if (node->obj == D_002EEF74[i] && obj->skinCount) {
+                if (D_002EEF74[i] == node->obj && obj->skinCount) {
                   float alpha = obj->skins[0].alpha;
-                  if (alpha > D_001D27EC)
-                    alpha -= D_001D2BB4;
+                  if (alpha > 0.5f)
+                    alpha -= 0.02f;
                   for (j = 0; j < obj->skinCount; j++)
                     obj->skins[j].alpha = alpha;
                   FadeRemove(D_002EEE50, node);
@@ -128,16 +128,16 @@ void func_0005CFA0(void)
       }
     }
     while (D_002EEE50) {
-      FadeNode *node = D_002EEE50;
+      node = D_002EEE50;
       FadeRemove(D_002EEE50, node);
       FadeObj *obj = node->obj;
       if (obj->skinCount) {
-        if (obj->skins[0].alpha >= D_001D27B0) {
+        if (obj->skins[0].alpha >= 1.0f) {
           func_00088900(obj);
           func_0011C3E0(node);
           func_00116FB0(node);
         } else {
-          float alpha = obj->skins[0].alpha + D_001D2BB4;
+          float alpha = obj->skins[0].alpha + 0.02f;
           for (j = 0; j < obj->skinCount; j++)
             obj->skins[j].alpha = alpha;
           FadePush(faded, node);
