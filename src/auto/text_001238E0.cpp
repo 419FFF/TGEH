@@ -50,6 +50,14 @@ void _func_00123E40(int a, int b, float *c, float *d)
   d[2] = D_001E7D68 + d[2];
 }
 
+struct V3i123 { float x, y, z; };
+struct M123 { int d[16]; };
+struct CollisionList123 {
+  int buffer; unsigned int count; int capacity; int stride;
+  char active; int used; char f18; int f1c; char f20; int normal[3]; int depth;
+  void Begin(int b, int c) { buffer = b; capacity = c; active = 1; used = 0; f18 = 0; f1c = 0; f20 = 0; stride = 0x40; count = 0; normal[0] = normal[1] = normal[2] = 0; depth = 0; }
+};
+
 #pragma optimize("y", on)
 void _func_00123F90(int param_1)
 {
@@ -212,9 +220,6 @@ void func_00124330(int param_1, int param_2)
   extern int D_00331508, D_00331518;
   extern float D_001E7D50, D_001E7D54, D_001E7D58, D_001E7D60;
   extern int D_0033116C, D_00331504, D_00331140, D_00331144, D_0033111C, D_0033115C, D_00331148, D_00331160, D_00331164;
-  extern ShadowCamera *D_00331368;
-  extern ShadowCamera *D_0033150C;
-  extern ShadowCamera *D_00331510;
   extern int D_0033136C, D_00331514, D_00331174;
   extern int D_003311A8, D_003311C8, D_003311CC, D_00331184, D_00331198, D_003311AC;
   extern float D_003311D0;
@@ -223,6 +228,8 @@ void func_00124330(int param_1, int param_2)
   int func_0013BB30(...);
   int func_00116A90(...);
   void func_00040000(void);
+  ShadowCamera *a;
+  ShadowCamera *b;
 
   memset(D_00331118, 0, 0x54);
   D_00331508 = 0;
@@ -242,16 +249,18 @@ void func_00124330(int param_1, int param_2)
   D_00331160 = 6;
   D_00331164 = 0;
   D_00331368 = (ShadowCamera *)func_001229B0(&D_001DF694);
-  D_0033150C = (ShadowCamera *)func_001229B0(&D_001DF67C);
-  D_00331368->type = 1;
-  D_00331368->nearDist = 10.0f;
-  D_00331368->farDist = 1000000.0f;
-  D_00331368->scale = 1.0f;
-  D_0033150C->type = 0;
-  D_0033150C->nearDist = 10.0f;
-  D_0033150C->farDist = 1000000.0f;
-  D_0033150C->scale = 1.0f;
-  D_00331510 = D_00331368;
+  b = (ShadowCamera *)func_001229B0(&D_001DF67C);
+  a = D_00331368;
+  a->type = 1;
+  a->nearDist = 10.0f;
+  a->farDist = 1000000.0f;
+  a->scale = 1.0f;
+  b->type = 0;
+  b->nearDist = 10.0f;
+  b->farDist = 1000000.0f;
+  b->scale = 1.0f;
+  D_0033150C = b;
+  D_00331510 = a;
   D_0033136C = func_0013BB30(3);
   if (param_1 == 0) {
     D_00331174 = 0x1000;
