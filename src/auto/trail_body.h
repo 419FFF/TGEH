@@ -14,6 +14,21 @@
   float sz = (_D_001D27B0 - _D_00329234) * first->pos.z + _D_00329234 * head->pos.z;
 #endif
   if (threshold > _D_001D27B8) {
+#if K & 4096
+    TrailDir dir = trail_sub(head->pos, first->pos);
+#define d (&dir.x)
+#elif K & 8192
+    TrailDir dir(head->pos.x - first->pos.x, head->pos.y - first->pos.y, head->pos.z - first->pos.z);
+#define d (&dir.x)
+#elif K & 16384
+    TrailDir dir;
+    trail_set(dir, head->pos.x - first->pos.x, head->pos.y - first->pos.y, head->pos.z - first->pos.z);
+#define d (&dir.x)
+#endif
+#if K & (4096 | 8192 | 16384)
+    if (!(d[0] == _D_001D27B8 && d[1] == _D_001D27B8 && d[2] == _D_001D27B8))
+      _func_0012EA60(d);
+#else
     float d[3];
 #if K & 2
     SUB(dz, head->pos.z, first->pos.z);
