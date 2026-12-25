@@ -297,24 +297,10 @@ void func_0006C850(uint *param_1, int *param_2)
     {
       param_1[0x10] -= 0x100;
     }
-    D_0032F720 = 1;
-    *(float *) &D_0032F724 = 0;
-    D_0032F728 = 0;
-    *(float *) &D_0032F72C = 0;
-    D_0032F730 = 0;
-    D_0032F710 = D_00313B1C;
-    D_0032F718 = 1000;
-    D_0032F71C = 0x40;
-    *(float *) &D_0032F714 = 0;
-    D_0032F73C = 0;
-    D_0032F738 = 0;
-    D_0032F734 = 0;
-    D_0032F740 = 0;
     {
-      V3 up;
-      memset(&up, 0, sizeof(up));
-      up.y = -1.0f;
       unsigned count = 0;
+      BeginQuery();
+      V3 up = {0.0f, -1.0f, 0.0f};
       int sizes[50];
       func_00112FA0(&up, 3.14159265f - ((param_1[0] & 0x20) ? (o[0x50]) : (D_002F82F4)));
       int owners[50];
@@ -326,7 +312,7 @@ void func_0006C850(uint *param_1, int *param_2)
         int *mesh = (int *) ((param_2[0xb] + (i * 0xc)) + 4);
         if (*mesh)
         {
-          if ((short)owner && (owner[0x14] == 3 || owner[0x13] == 0xc || owner[0x13] == 0x42 || owner[0x13] == 0x21 || owner[0x13] == 0x24 || owner[0x13] == 0xd))
+          if (owner && (owner[0x14] == 3 || owner[0x13] == 0xc || owner[0x13] == 0x42 || owner[0x13] == 0x21 || owner[0x13] == 0x24 || owner[0x13] == 0xd))
           {
             continue;
           }
@@ -360,9 +346,10 @@ void func_0006C850(uint *param_1, int *param_2)
       float bestY;
       unsigned long bestTri;
       u32 bestSet;
-      for (int s = 0; s != count; s++)
+      int end;
+      for (int s = 0; s != count; s++, first = end)
       {
-        int end = first + sizes[s];
+        end = first + sizes[s];
         for (int j = first; j != end; j++)
         {
           V3 *v = (V3 *) (tris + (j * 0x40));
@@ -376,7 +363,7 @@ void func_0006C850(uint *param_1, int *param_2)
           if (func_00131210(n.y) > 0.01f)
           {
             n.w = func_0012E8C0(&n, v);
-            float y = ((((n.w - (n.x * c.x)) - (n.z * c.z)) / n.y) + (*((float *) (param_2[4] + 0x58)))) - a.y;
+            float y = ((((n.w - (c.x * n.x)) - (c.z * n.z)) / n.y) + (*((float *) (param_2[4] + 0x58)))) - a.y;
             float delta = func_00131210((*((float *) ((*param_2) + 0x34))) - y);
             if (best > delta)
             {
@@ -387,7 +374,6 @@ void func_0006C850(uint *param_1, int *param_2)
             }
           }
         }
-        first = end;
       }
       if (best < 3.4028235e+38f)
       {
@@ -402,7 +388,7 @@ void func_0006C850(uint *param_1, int *param_2)
       {
         for (uint k = 0; k != (*((uint *) (param_2[0xb] + 0x96c))); k++)
         {
-          char *owner = *((char **) (((k * 0xc) + param_2[0xb]) + 8));
+          char *owner = *((char **) ((param_2[0xb] + (k * 0xc)) + 8));
           if (owner && (owner[0x14] == 2))
           {
             func_00110060(*((int *) (owner + 0x2c)), &world);
