@@ -30,7 +30,7 @@ extern "C" double __cdecl fmod(double, double);
 double _func_0013E4D8(double dividend, double divisor) {
     return dividend - divisor * (double)(long)(dividend / divisor);
 }
-void _func_0013E4F0(unsigned int n)
+void __chkstk(unsigned int n)
 {
     volatile char *p = (volatile char *)((char *)&n - n);
     while (n >= 0x1000) { p -= 0x1000; n -= 0x1000; *p = *p; }
@@ -43,7 +43,6 @@ int __cdecl _func_0013E531(const char *fmt, ...)
   extern int D_002E8C78;
   int func_001414A2(int, void *), func_00141517(void *), func_001407E2(void *, const char *, void *), func_0014159F(int, void *), func_001414F4(int, void *);
   int buffing, ret;
-
   func_001414A2(1, &D_002E8C78);
   __try {
     buffing = func_00141517(&D_002E8C78);
@@ -57,12 +56,6 @@ int __cdecl _func_0013E531(const char *fmt, ...)
 #pragma optimize("", on)
 void __fastcall func_0013E587(int a,int b) { extern int _D_002E8C78; int x=_D_002E8C78; (void)a;(void)b;(void)x; }
 
-void func_0013E58C(void)
-{
- extern int _D_002E8C78;
- int func_001414F4(...);
- func_001414F4(_D_002E8C78);
-}
 
 __int64 __fastcall func_0013E5A0(unsigned int low,unsigned int high,unsigned char count){if(count>=0x40)return 0;if(count<0x20)return ((__int64)((high<<count)|(low>>(32-count)))<<32)|(unsigned int)(low<<count);return (__int64)((unsigned long long)(low<<(count&31))<<32);}
 
@@ -82,37 +75,50 @@ int func_0013E5C0(const unsigned char *left, const unsigned char *right, unsigne
 
 char *_func_0013E600(char *hay, char *needle)
 {
-  char *new_var2;
-  extern int _func_0013EA56(char);
-  volatile int new_var;
-  char *start;
-  if (!needle[0])
-  {
+  extern char *_func_0013EA56(char *, int);
+  char first = needle[0];
+  char second;
+  if (!first)
     return hay;
-  }
-  if (!needle[1])
+  second = needle[1];
+  if (!second)
+    return _func_0013EA56(hay, first);
+  for (;;)
   {
-    return (char *) _func_0013EA56(needle[0]);
-  }
-  for (start = hay; *start; start++)
-  {
-    char *h = start;
+    char *s = hay;
     char *n = needle;
-    new_var2 = &(*h);
-    while ((*n) && ((*new_var2) == (*n)))
+    char c = *s++;
+    for (;;)
     {
-      n++;
-      h++;
+      while (c != first)
+      {
+        if (!c)
+          return 0;
+        c = *s++;
+      }
+      c = *s++;
+      if (c == second)
+        break;
     }
-
-    new_var = !(*n);
-    if (new_var)
+    hay = s - 1;
+    for (;;)
     {
-      return start;
+      char a = n[2];
+      if (!a)
+        return hay - 1;
+      c = *s;
+      s += 2;
+      if (c != a)
+        break;
+      c = n[3];
+      if (!c)
+        return hay - 1;
+      a = s[-1];
+      n += 2;
+      if (c != a)
+        break;
     }
   }
-
-  return 0;
 }
 
 static void _func_0013E690(unsigned char *hi, unsigned char *lo, unsigned int width, int (__cdecl *comp)(void *, void *))
