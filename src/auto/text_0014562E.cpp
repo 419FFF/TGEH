@@ -78,8 +78,6 @@ void _func_00146CAD(void *, int, int);
 #pragma optimize("s", on)
 unsigned int _func_0014581B(void *result, const char **endptr, const char *str, int mult12, int scale, int decpt, int implicit_E)
 {
-#define IS_DIGIT(c) (_D_002E8EE0 > 1 ? _func_0014167E((unsigned char)(c), 4) : (_D_002E8ED8[(unsigned char)(c) * 2] & 4))
-#define IS_NZDIGIT(c) ((c) >= '1' && (c) <= '9')
   char buf[28];
   char *manp = buf;
   unsigned char tmp[12];
