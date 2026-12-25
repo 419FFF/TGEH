@@ -112,7 +112,16 @@
         }
         break;
     case 3: {
-#if V == 6
+#if V == 12
+        s->a8 = 0.25f - *(float *)(g + 0x91c) * 5.0f + s->a8;
+#elif V == 13
+        struct Sub { static float of(float a, float b) { return a - b; } };
+        s->a8 = Sub::of(s->a8 + 0.25f, *(float *)(g + 0x91c) * 5.0f);
+#elif V == 14
+        float drop = 5.0f;
+        drop *= *(float *)(g + 0x91c);
+        s->a8 = s->a8 + 0.25f - drop;
+#elif V == 6
         s->a8 = -(*(float *)(g + 0x91c) * 5.0f) + (s->a8 + 0.25f);
 #elif V == 7
         s->a8 = s->a8 - (*(float *)(g + 0x91c) * 5.0f - 0.25f);
