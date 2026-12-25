@@ -79,6 +79,11 @@ struct Query
 {
   int a; M4 *mtx; V3 pos; int world; V3 contact; int b; float slope; int c; int *d; int e; int pad[3];
 };
+/* What the collision update works on: the node it moves, its actor and the objects near it. */
+struct MoveArgs
+{
+  int node; V3 velocity; int actor; int unk14[6]; NearList *nearby;
+};
 struct Ground { int tri; int obj; float tm[16]; V4 point; };
 void func_00011CB0(void *, void *);
 void func_0012E590(void *, void *);
