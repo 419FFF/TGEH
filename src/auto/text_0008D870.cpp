@@ -453,71 +453,70 @@ void func_0008E780(void)
   ShadowVec corners[3];
   ShadowMatrix camera;
   ShadowVec delta;
-  float best;
-  unsigned int hits;
-  unsigned int count;
-  unsigned int i;
-  unsigned int j;
-  ShadowEntry *selected;
 
-  if (D_001E3FB8 == 0)
-    return;
-  best = 0.0f;
-  func_0012F120(&identity);
-  func_0011FED0(D_00313B60, &camera);
-  func_00136480(D_00313B60, &camera);
-  func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
-  func_0008F1F0(0);
-  selected = 0;
-  hits = 0;
-  count = 0;
-  for (i = 0; i < 8; i++) {
-    ShadowEntry *entry = &D_003028D8[i];
-    if (entry->active && entry->object != 0) {
-      if (entry->handle != -1)
-        func_0008D800(entry->handle);
-      if (entry->actor != 0 && *(char *)(entry->actor + 0x28e) != 0 && *(char *)(entry->actor + 0x284) != 0) {
-        if (_func_0008DD60(entry->object, (int)&camera.row[3], 100.0f)) {
-          for (j = i; j < 8; j++) {
-            if (D_003028D8[j].handle != -1)
-              func_0008D800(D_003028D8[j].handle);
+  if (D_001E3FB8 != 0) {
+    float best = 0.0f;
+    ShadowEntry *selected;
+    unsigned int hits;
+    unsigned int count;
+    unsigned int i;
+
+    func_0012F120(&identity);
+    func_0011FED0(D_00313B60, &camera);
+    func_00136480(D_00313B60, &camera);
+    func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+    func_0008F1F0(0);
+    selected = 0;
+    hits = 0;
+    count = 0;
+    for (i = 0; i < 8; i++) {
+      if (D_003028D8[i].active && D_003028D8[i].object != 0) {
+        if (D_003028D8[i].handle != -1)
+          func_0008D800(D_003028D8[i].handle);
+        if (D_003028D8[i].actor != 0 && *(char *)(D_003028D8[i].actor + 0x28e) != 0 && *(char *)(D_003028D8[i].actor + 0x284) != 0) {
+          if (_func_0008DD60(D_003028D8[i].object, (int)&camera.row[3], 100.0f)) {
+            for (unsigned int j = i; j < 8; j++) {
+              if (D_003028D8[j].handle != -1)
+                func_0008D800(D_003028D8[j].handle);
+            }
+            if (hits == 0) {
+              func_0008F1F0(1);
+              selected = &D_003028D8[i];
+            }
+            hits++;
+          } else if (D_003028D8[i].radius >= 0.0f) {
+            candidates[count++] = &D_003028D8[i];
           }
-          if (hits == 0) {
-            func_0008F1F0(1);
-            selected = entry;
-          }
-          hits++;
-        } else if (entry->radius >= 0.0f) {
-          candidates[count++] = entry;
         }
       }
     }
-  }
-  if (selected != 0) {
-    void func_0008E140(int *entry, float *camera, char force);
-    func_0008E140((int *)selected, (float *)&camera, hits != 0);
-    func_00101650(1.0f);
-    return;
-  }
-  for (i = 0; i < count; i++) {
-    ShadowEntry *entry = candidates[i];
-    if (entry->radius != 0.0f) {
-      func_0008DEC0((char *)entry->object, (float *)corners, (int)&camera.row[3]);
-      func_0008E590(entry, &camera.row[3], &corners[0], &corners[1], 0);
-      func_0008E590(entry, &camera.row[3], &corners[1], &corners[2], 1);
-      func_0011FED0(*(int *)(g_player + 0x2c), &player);
-      if (_func_0008DD60(entry->object, (int)&player.row[3], 100.0f))
-        func_0008F1F0(1);
-      func_0012E700(&delta, &camera.row[3], entry->object + 0x48);
-      func_0012F890(&delta, entry->object);
-      delta.x = func_00131210(delta.x) - func_00131210(*(float *)(entry->object + 0x54));
-      delta.y = func_00131210(delta.z) - func_00131210(*(float *)(entry->object + 0x5c));
-      float fade = func_001312C0(1.0f, 1.0f - func_0012E910(&delta) / entry->radius);
-      if (fade > best)
-        best = fade;
+    if (selected != 0) {
+      void func_0008E140(int *entry, float *camera, char force);
+      func_0008E140((int *)selected, (float *)&camera, hits != 0);
+      func_00101650(1.0f);
+    } else {
+      for (i = 0; i < count; i++) {
+        ShadowEntry *entry = candidates[i];
+        if (entry->radius != 0.0f) {
+          func_0008DEC0((char *)entry->object, (float *)corners, (int)&camera.row[3]);
+          func_0008E590(entry, &camera.row[3], &corners[0], &corners[1], 0);
+          func_0008E590(entry, &camera.row[3], &corners[1], &corners[2], 1);
+          func_0011FED0(*(int *)(g_player + 0x2c), &player);
+          if (_func_0008DD60(entry->object, (int)&player.row[3], 100.0f))
+            func_0008F1F0(1);
+          func_0012E700(&delta, &camera.row[3], entry->object + 0x48);
+          func_0012F890(&delta, entry->object);
+          delta.x = func_00131210(delta.x) - func_00131210(*(float *)(entry->object + 0x54));
+          delta.y = func_00131210(delta.z) - func_00131210(*(float *)(entry->object + 0x5c));
+          float ratio = 1.0f - func_0012E910(&delta) / entry->radius;
+          float fade = func_001312C0(1.0f, ratio);
+          if (fade > best)
+            best = fade;
+        }
+      }
+      func_00101650(best);
     }
   }
-  func_00101650(best);
 }
 #pragma optimize("", on)
 #pragma optimize("", on)
