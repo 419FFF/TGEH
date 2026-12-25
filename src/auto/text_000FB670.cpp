@@ -350,17 +350,10 @@ unsigned char func_000FC530(unsigned int a,int *p)
     return 1;
 }
 
-unsigned char func_000FC560(unsigned short a, int *p)
+unsigned char func_000FC560(void *unused, float **args)
 {
-  int new_var;
-  int func_000F8F40(...);
-  *(*((unsigned int **) (((char *) p) + 4))) = 0x40400000;
-  *(*((unsigned int **) (((char *) p) + 4))) = 0x40400000;
-  int *q;
-  int obj = func_000F8F40((*((int **) (a + 0xc)))[0xb]);
-  new_var = 1;
-  *((unsigned char *) (obj + 0x308)) = 1;
-  return new_var;
+    *args[1] = 3.0f;
+    return 1;
 }
 
 bool func_000FC570(int p) { int func_000F8F40(int); int r = func_000F8F40(*(int *)(*(int *)(p + 0xc) + 0x2c)); *(unsigned char *)(r + 0x308) = 1; return 1; }
