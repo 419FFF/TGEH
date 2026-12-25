@@ -1,6 +1,8 @@
 /* 4 functions from 0x000E1330 to 0x000E207F, found by Ghidra. */
 #include "common.h"
 struct __declspec(align(16)) V4_E1F20 { int x, y, z, w; };
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 #pragma optimize("y", on)
 extern "C" double __cdecl fabs(double);
@@ -169,37 +171,45 @@ void func_000E1910(float *a, float *b, float r1, float r2, int n, float t0, floa
     extern float D_00332738, D_0033273C, D_00332740;
     extern float D_0032247C, D_00322480;
     float dist;
-    float dir[3];
+    float p[2][3];
     float up[3];
     float side[3];
-    float p0[3];
-    float p1[3];
-    float q0[3];
-    float q1[3];
-    float q2[3];
-    float q3[3];
-    float u0, u1;
-    float a0, a1;
-    float s0, c0, s1, c1;
     int i;
 
     dist = func_0012E7B0(a, b);
+    {
+    float (&dir)[3] = p[0];
     dir[0] = a[0] - b[0];
     dir[1] = a[1] - b[1];
     dir[2] = a[2] - b[2];
     up[0] = dir[0];
     up[1] = dir[1];
     up[2] = dir[2];
-    if (0.0f == dir[0] && 0.0f == dir[2])
+    if (dir[0] == 0.0f && dir[2] == 0.0f)
         dir[0] += 1.0f;
     else
         dir[2] += 1.0f;
     func_0012EE00(side, up, dir);
     func_0012EE00(up, dir, side);
+    }
     func_0012EA60(up);
     func_0012EA60(side);
     func_001378E0(3, 7);
     for (i = 0; i < n; i++) {
+        float (&p0)[3] = p[0];
+        float (&p1)[3] = p[1];
+        struct { float quad[4][3]; float u[2]; } v;
+        float (&quad)[4][3] = v.quad;
+        float (&q0)[3] = quad[0];
+        float (&q1)[3] = quad[1];
+        float (&q2)[3] = quad[2];
+        float (&q3)[3] = quad[3];
+        float (&u)[2] = v.u;
+        float &u0 = u[0];
+        float &u1 = u[1];
+        float a0, a1;
+        float as0[1], ac0[1], as1[1], ac1[1];
+        float &s0 = as0[0], &s1 = as1[0], &c0 = ac0[0], &c1 = ac1[0];
         a0 = i * (t1 - t0) / n + t0;
         a1 = (i + 1) * (t1 - t0) / n + t0;
         s0 = func_00131230(a0);
