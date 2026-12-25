@@ -327,10 +327,10 @@
     "-/arch:SSE"
   ],
   "src/auto/text_0006B690.cpp": [
-    "/Oy-",
     "/Od",
     "/GS",
-    "-/arch:SSE"
+    "-/arch:SSE",
+    "/Oy"
   ],
   "src/auto/text_0006C850.cpp": [
     "/Oy-",
@@ -637,7 +637,8 @@
   ],
   "src/auto/text_000DB0D0.cpp": [
     "/Oy-",
-    "/GS"
+    "/GS",
+    "-/arch:SSE"
   ],
   "src/auto/text_000DBE00.cpp": [
     "-/arch:SSE"
