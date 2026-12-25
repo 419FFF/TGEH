@@ -60,8 +60,8 @@
         }
         break;
     case 3: {
-        float d = *(float *)(g + 0x91c) * 5.0f;
-        s->a8 = s->a8 + 0.25f - d;
+        s->a8 += 0.25f;
+        s->a8 -= *(float *)(g + 0x91c) * 5.0f;
         a[0] = s->a8;
         a[1] = 0.0f;
         a[2] = 0.0f;
