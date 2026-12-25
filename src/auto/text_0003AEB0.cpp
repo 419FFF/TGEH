@@ -53,6 +53,7 @@ struct LadderState {
   char unk37C[0x94];
   float exitMtx[16];
 };
+struct __declspec(align(16)) LadderMtx { float m[12]; LadderVec pos; float w; };
 struct PathBuf { int data[0x25B]; int count; };
 extern Mtx44 D_002EDDA8;
 
