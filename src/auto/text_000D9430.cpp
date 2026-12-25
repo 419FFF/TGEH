@@ -21,7 +21,6 @@ struct D9430_State {
   D9430_Ent icons[5];
   D9430_Ent items[27];
 };
-struct D9430_Flags { unsigned char b0 : 6; unsigned char b6 : 1; unsigned char b7 : 1; };
 static __forceinline void D9430_Load(D9430_Ent *e, char *name)
 {
   func_000688D0();
