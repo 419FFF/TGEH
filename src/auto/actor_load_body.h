@@ -243,8 +243,12 @@
   obj = none;
 created:
 #endif
-#undef DONE
-  D_0030C630[D_003104B4] = (SortEnt*)obj;
+  #undef DONE
+  #ifdef MADE
+  #undef obj
+    char* obj = (char*)made;
+  #endif
+    D_0030C630[D_003104B4] = (SortEnt*)obj;
   D_003104B4++;
   if (D_003104B4 == 1) D_00308158 = (unsigned)obj;
     #ifdef BEFORE_PLACE
