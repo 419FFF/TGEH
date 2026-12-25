@@ -181,7 +181,6 @@
                 u8_xm loopStart[4];
                 u8_xm loopLength[4];
                 u8_xm type;
-                struct { u8_xm reserved; XmName name; } label;
                 char *end;
                 func_00131D60(f, length, 4);
                 sample->length = XM_LE32(length);
