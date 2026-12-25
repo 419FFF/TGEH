@@ -19,7 +19,23 @@ void* func_00116A90(unsigned, int, int);
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
 
-void func_0011C710(int i, int a, int b) { extern float D_003280D0[], D_001DF648, D_001D27B8, D_001D27B0; extern float D_003278B8[][4]; float d=D_003280D0[a]-D_003280D0[b]; float t=D_001D27B8; if(D_001DF648<=d){ float r=D_003280D0[a]/d; if(D_001D27B8<=r){ t=r; if(D_001D27B0<r)t=D_001D27B0; } } D_003280D0[i]=0; D_003278B8[i][0]=(D_003278B8[b][0]-D_003278B8[a][0])*t+D_003278B8[a][0]; D_003278B8[i][1]=(D_003278B8[b][1]-D_003278B8[a][1])*t+D_003278B8[a][1]; D_003278B8[i][2]=(D_003278B8[b][2]-D_003278B8[a][2])*t+D_003278B8[a][2]; }
+void func_0011C710(int i, int a, int b)
+{
+  extern float D_003280D0[];
+  extern char D_003278B8[], D_003278BC[], D_003278C0[];
+  float va = D_003280D0[a];
+  float d = va - D_003280D0[b];
+  float t = d < 1.0e-8f ? 0.0f : va / d;
+  if (t < 0.0f)
+    t = 0.0f;
+  else if (t > 1.0f)
+    t = 1.0f;
+  int pb = b * 16, pa = a * 16, out = i * 16;
+  D_003280D0[i] = 0;
+  *(float *)(D_003278B8 + out) = (*(float *)(D_003278B8 + pb) - *(float *)(D_003278B8 + pa)) * t + *(float *)(D_003278B8 + pa);
+  *(float *)(D_003278BC + out) = (*(float *)(D_003278BC + pb) - *(float *)(D_003278BC + pa)) * t + *(float *)(D_003278BC + pa);
+  *(float *)(D_003278C0 + out) = (*(float *)(D_003278C0 + pb) - *(float *)(D_003278C0 + pa)) * t + *(float *)(D_003278C0 + pa);
+}
 
 char func_0011C7E0(int param_1)
 {
