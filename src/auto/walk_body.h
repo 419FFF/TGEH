@@ -457,11 +457,11 @@
             grounded = 1;
             if (!self->onGround) {
                 WalkTrace trace;
-                VEC(start)
+                RayStart start;
                 COPY(start, object->feet);
                 grounded = 0;
                 {
-                VEC(end)
+                RayEnd end;
                 end.x = start.x;
                 end.y = start.y - object->size.y - 50.0f;
                 end.z = start.z - 50.0f;
