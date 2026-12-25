@@ -396,10 +396,32 @@ static __forceinline void set_next_state(int state)
   D_00312C44 = state;
 }
 
+extern int D_00312D78;
+extern int D_00313ABC, D_00313B38, D_00313B10, D_00313AC0;
+static __forceinline unsigned char button_down(int index)
+{
+  Input *inputs = ((InputState *)D_00312D78)->inputs;
+  unsigned char result = 0;
+  if (inputs[index].pressed != 0)
+    result = 1;
+  return result;
+}
+static __forceinline unsigned char confirm_down(void)
+{
+  Input *inputs = ((InputState *)D_00312D78)->inputs;
+  unsigned char result = 0;
+  if (inputs[D_00313ABC].pressed != 0)
+    result = 1;
+  return result;
+}
+static __forceinline short button_value(int index)
+{
+  Input *inputs = ((InputState *)D_00312D78)->inputs;
+  return inputs[index].pressed;
+}
 static __forceinline int input_axis(int button, int stick, int direction)
 {
-  extern int D_00312D78;
-  return PAD(button) != 0 || PAD(stick) == direction;
+  return button_value(button) != 0 || button_value(stick) == direction;
 }
 
 static __declspec(noinline) void func_000A6F80(unsigned int state)
