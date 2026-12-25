@@ -61,8 +61,8 @@ void func_00057760(void *self)
     if (func_00047960(p, s + 0x1c, 0, 0, 0x30, 0) & 2) {
       float frame = D_001D3F8C;
       if (*((char *)s + 0x98))
-        frame = func_000A1EE0(s[5]) + D_001D27EC;
-      func_000A1D10(s[5], 1, (int)frame, 0xffff, 24.0f, 0.0f);
+        frame = func_000A1EE0(s[5]);
+      func_000A1D10(s[5], 1, (int)(frame + 0.5f), 0xffff, 24.0f, 0.0f);
       s[0] = 2;
       func_000912B0(p);
     }
@@ -78,8 +78,8 @@ void func_00057760(void *self)
       int *a = (int *)s[1];
       func_000A22B0(p + 0x64, 2, a[0], a[1], a[2], 0.0f);
       s[0] = 3;
-      *(float *)&s[0x21] = 4.0f;
     }
+    *(float *)&s[0x21] = 4.0f;
     break;
   case 3: {
     func_00057610(p, s);
@@ -126,7 +126,6 @@ void func_00057760(void *self)
     func_000A1D10(s[6], 1, 0, 3, 24.0f, 0.0f);
     s[0] = 7;
     s[0x21] = *(int *)s[8];
-    *(char *)(p + 0x174) = 0;
     break;
   case 7: {
     __declspec(align(16)) float matrix[16];
@@ -183,9 +182,8 @@ void func_00057760(void *self)
     break;
   }
 
-  if (s[0] == 7) {
-    *(char *)(p + 0x174) = 0;
-  } else if (*(char *)(p + 0x174)) {
+  if (s[0] != 7) {
+  if (*(char *)(p + 0x174)) {
     *(char *)(p + 0x174) = 0;
     *(int *)(p + 0x160) = 0;
     func_0004F290(p);
@@ -220,5 +218,8 @@ void func_00057760(void *self)
       s[0] = 8;
       func_000120B0(p + 0x150, -1.0f, 0, 0);
     }
+  }
+  } else {
+    *(char *)(p + 0x174) = 0;
   }
 }
