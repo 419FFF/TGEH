@@ -4,6 +4,18 @@
 #include <xmmintrin.h>
 struct Row4 { float v[4]; };
 struct Row3 { float x, y, z; };
+static __forceinline void CrossPtr(float *o, float *a, float *b)
+{
+  o[0] = a[1] * b[2] - a[2] * b[1];
+  o[1] = a[2] * b[0] - a[0] * b[2];
+  o[2] = a[0] * b[1] - a[1] * b[0];
+}
+static __forceinline void CrossRef(Row3 &o, const Row3 &a, const Row3 &b)
+{
+  o.x = a.y * b.z - a.z * b.y;
+  o.y = a.z * b.x - a.x * b.z;
+  o.z = a.x * b.y - a.y * b.x;
+}
 static __forceinline void CrossRow(Row3 *out, const Row3 *a, const Row3 *b)
 {
   out->x = a->y * b->z - a->z * b->y;
@@ -114,24 +126,21 @@ void func_00130620(float *m, float *a, float *b, int p)
 {
   float func_0012EA60(float *);
   int func_0012FD80(float *, int);
+  Axis *rows = (Axis *)m;
   float *dir = m + 8;
   float *up = m + 4;
-  float x = b[0] - a[0];
-  float y = b[1] - a[1];
-  float z = b[2] - a[2];
+  Row3 d;
+  d.x = b[0] - a[0];
+  d.y = b[1] - a[1];
+  d.z = b[2] - a[2];
   up[0] = 0.0f;
   up[1] = 1.0f;
-  up[2] = (m[1] * (m + 8)[0]) - ((m + 8)[1] * m[0]);
   up[2] = 0.0f;
-  (m + 8)[2] = z;
-  (m + 8)[0] = x;
-  dir[1] = y;
-  m[0] = (up[1] * dir[2]) - (up[2] * dir[1]);
-  m[1] = (up[2] * dir[0]) - (dir[2] * up[0]);
-  m[2] = (dir[1] * up[0]) - (up[1] * dir[0]);
-  up[0] = (m[2] * dir[1]) - (m[1] * dir[2]);
-  up[1] = (m[0] * dir[2]) - (dir[0] * m[2]);
-  up[2] = (m[1] * dir[0]) - (dir[1] * m[0]);
+  ((int *)dir)[2] = *(int *)&d.z;
+  dir[0] = d.x;
+  dir[1] = d.y;
+  CrossAxis(rows[0], rows[1], rows[2]);
+  CrossAxis(rows[1], rows[2], rows[0]);
   func_0012EA60(m);
   func_0012EA60(up);
   func_0012EA60(dir);
