@@ -120,7 +120,20 @@
         }
         break;
     case 3: {
-#if V == 12
+#if V == 15
+        float d = *(float *)(g + 0x91c) * 5.0f;
+        a[1] = 0.0f;
+        a[2] = 0.0f;
+        s->a8 = s->a8 + 0.25f - d;
+#elif V == 16
+        a[0] = *(float *)(g + 0x91c) * 5.0f;
+        s->a8 = s->a8 + 0.25f - a[0];
+#elif V == 17
+        a[0] = *(float *)(g + 0x91c) * 5.0f;
+        a[1] = 0.0f;
+        a[2] = 0.0f;
+        s->a8 = s->a8 + 0.25f - a[0];
+#elif V == 12
         s->a8 = 0.25f - *(float *)(g + 0x91c) * 5.0f + s->a8;
 #elif V == 13
         struct Sub { static float of(float a, float b) { return a - b; } };
