@@ -287,7 +287,7 @@ void func_0002C640(int param_1)
   func_00110060(*(int *)(param_1 + 0x2c), iVar2 + 0x10);
 }
 #pragma optimize("", on)
-static __inline int FloatDiffers(float a, float b) { return a != b; }
+static __forceinline int FloatDiffers(float a, float b) { return a != b; }
 
 void func_0002C770(int object)
 {
