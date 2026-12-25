@@ -10,6 +10,8 @@ struct SpPart { float f[5]; float pad[6]; };
 struct SpEmit { SpNode *a; SpNode *b; SpPart p[16]; float f2c8; float f2cc; };
 extern SpEmit D_002FB3E8[];
 extern unsigned int func_00131310(void);
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 /* A burst of 16 sprites: two objects that hold them, how each one moves, and the time left. */
 struct BurstSprite {
