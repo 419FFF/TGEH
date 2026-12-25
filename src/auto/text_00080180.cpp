@@ -111,66 +111,46 @@ void func_00080540(void *p){void func_00110760(...); void func_00116FB0(...); fu
 void __cdecl _func_00080570(unsigned int param_1)
 {
   extern unsigned int D_002FBA88, D_002FBA84;
-  extern char D_002FB988[];
-  extern float D_001D31C8, D_001D2B64, D_001D386C, D_001D37D0, D_001D65B4, D_001D6784, D_001D27B0;
+  extern Vec80570 D_002FB988[];
   float func_00131760(void);
   int func_0011E690(...);
-  float t;
-  unsigned int uVar7, local_4, off;
-  float *pfVar5, *pfVar8, *p;
-  int iVar6, local_8;
   S80570 *self = (S80570 *)param_1;
+  unsigned int i;
+  unsigned int j;
 
-  D_002FBA88 = D_002FBA88 + 1;
-  uVar7 = param_1;
-  if (D_002FBA88 >= D_002FBA84) {
-    uVar7 = 0;
-    do {
-      p = (float *)(D_002FB988 + uVar7);
-      p[0] = (float)(((double)func_00131760() * D_001D31C8 - D_001D2B64) * D_001D386C + (double)p[0] * D_001D37D0);
-      p[1] = (func_00131760() * D_001D31C8 - D_001D2B64) * D_001D386C + p[1] * D_001D37D0;
-      t = (float)(((double)func_00131760() * D_001D31C8 - D_001D2B64) * D_001D386C + (double)p[2] * D_001D37D0);
-      p[2] = t;
-      if (p[0] < D_001D65B4) *(unsigned int *)&p[0] = 0xc0a00000;
-      if (p[1] < D_001D65B4) *(unsigned int *)&p[1] = 0xc0a00000;
-      if (t < D_001D65B4) *(unsigned int *)&p[2] = 0xc0a00000;
-      if (p[0] > D_001D2B64) *(unsigned int *)&p[0] = 0x40a00000;
-      if (p[1] > D_001D2B64) *(unsigned int *)&p[1] = 0x40a00000;
-      if (p[2] > D_001D2B64) *(unsigned int *)&p[2] = 0x40a00000;
-      uVar7 = uVar7 + 0xc;
-    } while (uVar7 < 0x78);
+  if (++D_002FBA88 >= D_002FBA84) {
+    for (i = 0; i < 10; i++) {
+      D_002FB988[i].x = (func_00131760() * 10.0f - 5.0f) * 0.15f + D_002FB988[i].x * 0.85f;
+      D_002FB988[i].y = (func_00131760() * 10.0f - 5.0f) * 0.15f + D_002FB988[i].y * 0.85f;
+      D_002FB988[i].z = (func_00131760() * 10.0f - 5.0f) * 0.15f + D_002FB988[i].z * 0.85f;
+      if (D_002FB988[i].x < -5.0f) D_002FB988[i].x = -5.0f;
+      if (D_002FB988[i].y < -5.0f) D_002FB988[i].y = -5.0f;
+      if (D_002FB988[i].z < -5.0f) D_002FB988[i].z = -5.0f;
+      if (D_002FB988[i].x > 5.0f) D_002FB988[i].x = 5.0f;
+      if (D_002FB988[i].y > 5.0f) D_002FB988[i].y = 5.0f;
+      if (D_002FB988[i].z > 5.0f) D_002FB988[i].z = 5.0f;
+    }
     D_002FBA88 = 0;
-    uVar7 = 10;
   }
-  local_4 = 0;
-  if (self->count != 0) {
-    iVar6 = (uVar7 % 10) * 0xc;
-    local_8 = 0;
-    off = 0;
-    do {
-      float fVar1 = *(float *)((char *)self->items + 0x24 + off) + D_001D6784;
-      pfVar8 = (float *)((char *)self->items + off);
-      pfVar5 = (float *)(self->obj[0x14c / 4] + local_8);
-      pfVar8[9] = fVar1;
-      if (fVar1 >= D_001D27B0) {
-        pfVar8[0] = pfVar8[0] - pfVar8[6];
-        pfVar8[1] = pfVar8[1] - pfVar8[7];
-        pfVar8[2] = pfVar8[2] - pfVar8[8];
-        pfVar8[3] = func_00131760() * self->ec * 2 + (self->e0 - self->ec);
-        pfVar8[4] = func_00131760() * self->f0 * 2 + (self->e4 - self->f0);
-        pfVar8[5] = func_00131760() * self->f4 * 2 + (self->e8 - self->f4);
-        pfVar8[9] = 0.0f;
-        pfVar8[6] = pfVar8[0] - pfVar8[3];
-        pfVar8[7] = pfVar8[1] - pfVar8[4];
-        pfVar8[8] = pfVar8[2] - pfVar8[5];
-      }
-      local_4 = local_4 + 1;
-      local_8 = local_8 + 0x30;
-      *pfVar5 = (*pfVar8 - pfVar8[6] * pfVar8[9]) + *(float *)(D_002FB988 + iVar6);
-      pfVar5[1] = (pfVar8[1] - pfVar8[7] * pfVar8[9]) + *(float *)(D_002FB988 + iVar6 + 4);
-      off = off + 0x28;
-      pfVar5[2] = (pfVar8[2] - pfVar8[8] * pfVar8[9]) + *(float *)(D_002FB988 + iVar6 + 8);
-    } while (local_4 < self->count);
+  for (j = 0; j < self->count; j++) {
+    Particle80570 *p = &((Particle80570 *)self->items)[j];
+    Vec80570 *out = (Vec80570 *)(self->obj[0x14c / 4] + j * 0x30);
+    p->t += 0.004f;
+    if (p->t >= 1.0f) {
+      p->pos[0] -= p->prev[0];
+      p->pos[1] -= p->prev[1];
+      p->pos[2] -= p->prev[2];
+      p->vel[0] = func_00131760() * self->ec * 2.0f + (self->e0 - self->ec);
+      p->vel[1] = func_00131760() * self->f0 * 2.0f + (self->e4 - self->f0);
+      p->vel[2] = func_00131760() * self->f4 * 2.0f + (self->e8 - self->f4);
+      p->t = 0.0f;
+      p->prev[0] = p->pos[0] - p->vel[0];
+      p->prev[1] = p->pos[1] - p->vel[1];
+      p->prev[2] = p->pos[2] - p->vel[2];
+    }
+    out->x = p->pos[0] - p->prev[0] * p->t + D_002FB988[i % 10].x;
+    out->y = p->pos[1] - p->prev[1] * p->t + D_002FB988[i % 10].y;
+    out->z = p->pos[2] - p->prev[2] * p->t + D_002FB988[i % 10].z;
   }
   func_0011E690(self->obj, 0, 1);
 }
