@@ -61,12 +61,9 @@ char func_00127930(int param_1)
 int _func_00127A10(unsigned int n,void *src){int b=_func_00116070(_D_00331AD0,0x54);*(unsigned int*)(b+0x4c)=n;void *d=(void*)_func_00116A90(n,1,1);*(void**)(b+0x50)=d;memcpy(d,src,n);return b;}
 
 int func_00116FB0(int);
-int _func_00127A60(volatile long long p)
+int _func_00127A60(int p)
 {
-  volatile int new_var2;
-  int *new_var;
-  new_var = (int *) (p + 0x50);
-  return _func_00116FB0(new_var2 = *new_var);
+  return _func_00116FB0(*(int *)(p + 0x50));
 }
 
 unsigned char func_00127A80(int param1, int param2)
