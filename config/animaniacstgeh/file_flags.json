@@ -249,6 +249,9 @@
     "/Oy-",
     "/Od"
   ],
+  "src/auto/text_00055E00.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_00057760.cpp": [
     "-/arch:SSE"
   ],
