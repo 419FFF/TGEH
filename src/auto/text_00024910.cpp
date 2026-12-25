@@ -133,7 +133,8 @@ void _func_00024910(char *o)
   func_0012F7A0((Vec3_24910 *)&playerPos, playerMat);
   if (s->cooldown > 0.0f)
     s->cooldown -= D_001E461C;
-  int flags = func_00047960(o, s->sense, s->senseFar, s->senseNear, 0x19, 0);
+  char *sense = s->sense;
+  int flags = func_00047960(o, sense, s->senseFar, s->senseNear, 0x19, 0);
   volatile int seen;
   if ((seen = flags & 3) || s->state == 8) {
     if (s->state != 10 && s->state != 12 && s->state != 13 && s->state != 14 && s->state != 11) {
@@ -151,7 +152,8 @@ void _func_00024910(char *o)
     s->state = 1;
     s->timer = 0.0f;
     s->duration = func_00131760() * s->pauseRange + s->pauseBase;
-    if ((seen & 3) != 0) {
+    if (sense) _ReadWriteBarrier(); else _ReadWriteBarrier();
+    if (seen) {
       s->state = 7;
       s->timer = 0.0f;
     }
@@ -173,9 +175,9 @@ void _func_00024910(char *o)
       s->duration = func_00131760() * s->pauseRange + s->pauseBase;
       anim_play((int)(o + 0x64), 2, s->walkClip->start, s->walkClip->end, s->walkClip->rate, 0.1f);
       s->state = 1;
-      if (seen)
-        s->state = 7;
     }
+    if (seen)
+      s->state = 7;
     break;
   case 3: {
     func_00045CC0(s->mover, &s->pos);
@@ -350,7 +352,7 @@ void _func_00024910(char *o)
   }
   case 8:
     s->timer += D_001E461C;
-    if (s->timer > s->duration && !(func_00047960(o, s->sense, s->senseFar, s->senseNear, 0x19, 0) & 3)) {
+    if (s->timer > s->duration && !(func_00047960(o, sense, s->senseFar, s->senseNear, 0x19, 0) & 3)) {
       s->duration = 0.5f;
       func_0004ECA0(o, s->patrol);
       s->state = 3;
