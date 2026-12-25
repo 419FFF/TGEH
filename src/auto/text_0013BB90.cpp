@@ -114,24 +114,24 @@ void _func_0013BB90(unsigned int count, char **objs)
    if ((&_D_003324AC)[i * 32] != 0) { _D_00159EE8 |= 0x400; (&_D_00159F44)[i * 32] = 0; (&_D_003324AC)[i * 32] = 0; }
   }
  }
- if (i < 4) {
+  if (i < 4) {
   j = i + 2;
   do {
    if (_func_00133C60(m60, i)) {
     _D_00334F50 = 1;
     if ((&_D_003324AC)[i * 32] != 2) { _D_00159EE8 |= 0x400; (&_D_00159F44)[i * 32] = 2; (&_D_003324AC)[i * 32] = 2; }
-    src = m60;
+    memcpy(_D_00334E50[i], m60, 64);
+    _func_0014ADB0(j, m60);
    } else {
     _func_0012F120(mA0);
     if ((&_D_003324C8)[i * 32] != (int)i) { _func_00149F20(i, i); (&_D_003324C8)[i * 32] = i; }
     if ((&_D_003324AC)[i * 32] != 0) { _D_00159EE8 |= 0x400; (&_D_00159F44)[i * 32] = 0; (&_D_003324AC)[i * 32] = 0; }
-    src = mA0;
+    memcpy(_D_00334E50[i], mA0, 64);
+    _func_0014ADB0(j, mA0);
    }
-   memcpy(_D_00334E50[i], src, 64);
-   _func_0014ADB0(j, src);
    i++; j++;
   } while (i < 4);
- }
+  }
  __imp__RtlLeaveCriticalSection(&_D_003326AC);
 }
 
