@@ -115,21 +115,26 @@ void func_000E6540(undefined4 a, int p)
   int func_001105E0(int, void *, int);
   int func_00110000(int);
   int func_00110330(int, int);
-  struct Item { int *obj; int pad; char flag; char pad2[7]; };
+  struct Item
+  {
+    int *obj;
+    int pad;
+    char flag;
+    char pad2[7];
+  };
   __declspec(align(16)) float tmp[4][4];
   int i;
-
   for (i = 0; i != D_001E5840; i++)
   {
     func_0012F120(tmp);
-    tmp[3][1] = 0;
-    tmp[3][2] = (float)i * *(float *)((char *)((Item *)(p + 0x44))->obj + 0x38) * 2.0f;
+    tmp[3][2] = ((float) i) * (*((float *) (((char *) ((Item *) (p + 0x44))->obj) + 0x38))) * 2.0f;
     tmp[3][0] = 0;
-    ((Item **)(p + 0x2c4))[i] = &((Item *)(p + 0x44))[i];
-    ((Item *)(p + 0x44))[i].flag = 1;
+    tmp[3][1] = 0;
+    ((Item *) (p + 0x44))[i].flag = 1;
+    ((Item **) (p + 0x2c4))[i] = &((Item *) (p + 0x44))[i];
     func_0012F2E0(tmp, p);
-    func_001105E0(*(int *)((char *)((Item *)(p + 0x44))[i].obj + 0x2c), tmp, 0);
-    func_00110000(*(int *)((char *)((Item *)(p + 0x44))[i].obj + 0x2c));
-    func_00110330(*(int *)((char *)((Item *)(p + 0x44))[i].obj + 0x2c), 1);
+    func_001105E0(*((int *) (((char *) ((Item *) (p + 0x44))[i].obj) + 0x2c)), tmp, 0);
+    func_00110000(*((int *) (((char *) ((Item *) (p + 0x44))[i].obj) + 0x2c)));
+    func_00110330(*((int *) (((char *) ((Item *) (p + 0x44))[i].obj) + 0x2c)), 1);
   }
 }
