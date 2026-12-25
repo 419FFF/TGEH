@@ -154,11 +154,6 @@
     "/Oy-"
   ],
   "src/auto/text_00037780.cpp": [
-    "/Oy-",
-    "/Od",
-    "-/arch:SSE"
-  ],
-  "src/auto/text_00038830.cpp": [
     "-/arch:SSE"
   ],
   "src/auto/text_000397C0.cpp": [
