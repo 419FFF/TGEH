@@ -151,7 +151,7 @@ bool func_0006AC50(Motion6AC50 *p)
                 case 2:
                     if (*(int *)(entry->item + 0xe4) == 3) {
                         __declspec(align(16)) float matrix[16], pose[24];
-                        float center[3];
+                        float center[4];
                         func_00110060(*(float **)(*(unsigned char *volatile *)&entry->item + 0x2c), matrix);
                         float *offset = (float *)(p->list->entries[i].item + 0xe8);
                         center[0] = offset[0];
