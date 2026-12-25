@@ -81,7 +81,7 @@ unsigned int _func_0014581B(void *result, const char **endptr, const char *str, 
   char buf[28];
   char *manp = buf;
   unsigned char tmp[12];
-  unsigned int sign = 0;
+  unsigned short sign = 0;
   int expsign = 1;
   unsigned int manlen = 0;
   int found_digit = 0;
@@ -151,8 +151,8 @@ unsigned int _func_0014581B(void *result, const char **endptr, const char *str, 
           break;
         case '+':
         case '-':
-          state = 11;
           p--;
+          state = 11;
           break;
         default:
           state = 10;
@@ -201,8 +201,8 @@ unsigned int _func_0014581B(void *result, const char **endptr, const char *str, 
           break;
         case '+':
         case '-':
-          state = 11;
           p--;
+          state = 11;
           break;
         default:
           state = 10;
@@ -234,8 +234,8 @@ unsigned int _func_0014581B(void *result, const char **endptr, const char *str, 
         break;
       case '+':
       case '-':
-        state = 11;
         p--;
+        state = 11;
         break;
       default:
         state = 10;
@@ -385,13 +385,13 @@ unsigned int _func_0014581B(void *result, const char **endptr, const char *str, 
     } else {
       manlo = 0;
       expn = 0;
-      manhi = manmid = 0;
+      manmid = manhi = 0;
     }
   }
   if (!found_digit) {
     manlo = 0;
     expn = 0;
-    manhi = manmid = 0;
+    manmid = manhi = 0;
     result_flags = 4;
   } else if (overflow) {
     expn = 0x7fff;
@@ -402,7 +402,7 @@ unsigned int _func_0014581B(void *result, const char **endptr, const char *str, 
   } else if (underflow) {
     manlo = 0;
     expn = 0;
-    manhi = manmid = 0;
+    manmid = manhi = 0;
     result_flags = 1;
   }
   *(unsigned short *)result = manlo;
