@@ -37,6 +37,9 @@ struct Obstacle6AC50 {
 };
 
 /* The eight corners of a box from its half extents. Static, so its arguments travel in registers. */
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define box_corners func_00068D10
 static __declspec(noinline) void box_corners(float *src, float *dst)
 {
     float x = src[0], y = src[1], z = src[2];
