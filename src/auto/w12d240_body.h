@@ -118,8 +118,8 @@
                 }
                 pattern->tracks[j].count = count;
             }
-            func_00116FB0((pattern->tracks + j)->notes);
-            (pattern->tracks + j)->notes = notes;
+            func_00116FB0(C8);
+            D8 = notes;
         }
     }
     mod->instruments = (XmInstrument *)func_00116A90(mod->instrumentCount * 0x130, 1, 1);
