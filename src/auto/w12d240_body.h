@@ -116,7 +116,7 @@
                         count++;
                     }
                 }
-                pattern->tracks[j].count = count;
+                F8 = count;
             }
             func_00116FB0(C8);
             D8 = notes;
