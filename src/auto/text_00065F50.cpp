@@ -12,7 +12,9 @@ bool func_00065F50(float *a0, float *a1, float *b0, float *b1, float *out)
 {
   float d1[2];
   float d2[2];
-  float nx, ny, dx, dy;
+  float nx, dx;
+  float nn[1], dd[1];
+  float &ny = nn[0], &dy = dd[0];
   float t, u;
 
   func_0012E6B0(d1, a1, a0);
