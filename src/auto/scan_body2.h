@@ -1,3 +1,4 @@
+#if 0
     struct TriP { Point6B690 v0, v1, v2; float normal[3]; unsigned int flags; };
     struct Flat { float x, y; };
     int arrB[500];
