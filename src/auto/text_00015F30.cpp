@@ -1,6 +1,9 @@
 /* 4 functions from 0x00015F30 to 0x00016B6B, found by Ghidra. */
 #include "common.h"
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 struct MoverVec {
   float x, y, z;
   void Set(float newX, float newY, float newZ) { x = newX; y = newY; z = newZ; }
@@ -112,7 +115,7 @@ void func_00015F30(char *a)
     v[1] = 0.0f;
     func_0012F7A0(v, m);
     s->position.Set(v[0], v[1], v[2]);
-    w.Set(m[8], m[9], m[10]);
+    w.Copy(*(MoverVec *)&m[8]);
     w.y = 0.0f;
     func_0012EA60(&w.x);
     s->dist = func_00047510(w.x, w.z);
