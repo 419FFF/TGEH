@@ -4,11 +4,14 @@
 
 static __forceinline unsigned int CountAnims(const int *anims)
 {
-  unsigned int n = 1;
-  if (anims[1] != 0) {
-    n = 2;
-    if (anims[2] != 0)
-      n = 3;
+  unsigned int n = 0;
+  if (anims[0] != 0) {
+    n = 1;
+    if (anims[1] != 0) {
+      n = 2;
+      if (anims[2] != 0)
+        n = 3;
+    }
   }
   return n;
 }
