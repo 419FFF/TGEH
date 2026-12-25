@@ -190,8 +190,9 @@ __forceinline void Set3(Vec6B690 &v, float x, float y, float z)
     _func_0012E6D0(&tA.x, corner->v1, corner->v0); _func_0012E6D0(side, corner->v2, corner->v0); \
     _func_0012EE00(normal, &tA.x, side); _func_0012EA60(normal); } \
     if (normal.y < 0.97f) continue;
-#define F_EDGE(p, q) edges[edgeCount].a[0] = tri->p[0]; edges[edgeCount].a[1] = tri->p[1]; edges[edgeCount].a[2] = tri->p[2]; \
-    edges[edgeCount].b[0] = tri->q[0]; edges[edgeCount].b[1] = tri->q[1]; edges[edgeCount].b[2] = tri->q[2]; \
+#define F_EDGE(p, q) ea = edges[edgeCount].a; eb = edges[edgeCount].b; \
+    ea[0] = tri->p[0]; ea[1] = tri->p[1]; ea[2] = tri->p[2]; \
+    eb[0] = tri->q[0]; eb[1] = tri->q[1]; eb[2] = tri->q[2]; \
     edgeTri[edgeCount] = idx[i]; \
     if (_func_0012E870(tris[idx[i]].p, tris[idx[i]].q) > 100.0f) edgeCount++;
 #define F_PA pA.x = mid.x; pA.y = mid.y; pA.z = mid.z - 80.0f;
