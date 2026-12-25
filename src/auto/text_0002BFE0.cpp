@@ -370,8 +370,8 @@ void func_0002C770(int object)
       int movement[3];
       int newPosition[3];
       int offset[3];
-      int modelPoint[3];
-      int playerPoint[3];
+      int modelPoint[4];
+      int playerPoint[4];
       int inverse[16];
       int playerPose[16];
       int combined[16];
@@ -407,7 +407,10 @@ void func_0002C770(int object)
             D_00307DF4 = (D_001D27B0 - (distance - D_001D27F8) * D_001D3AE0) * D_001D3ADC;
           }
         }
-        vec3_scale(movement, *((char *) (state + 0x1e)) ? state + 0xc : state + 4, fraction * time[0x1a]);
+        if (*((char *) (state + 0x1e)))
+          vec3_scale(movement, state + 0xc, fraction * time[0x1a]);
+        else
+          vec3_scale(movement, state + 4, fraction * time[0x1a]);
       }
       else
       {
@@ -439,7 +442,10 @@ void func_0002C770(int object)
             D_00307DF4 = (D_001D27B0 - (distance - D_001D27F8) * D_001D3AE0) * D_001D314C;
           }
         }
-        vec3_scale(movement, *((char *) (state + 0x1e)) ? state + 0xc : state + 4, fraction * time[0x1b] + time[0x1a]);
+        if (*((char *) (state + 0x1e)))
+          vec3_scale(movement, state + 0xc, fraction * time[0x1b] + time[0x1a]);
+        else
+          vec3_scale(movement, state + 4, fraction * time[0x1b] + time[0x1a]);
       }
       func_00011CB0(pose, state + 4);
       vec3_add_to(pose + 12, movement);
@@ -454,8 +460,8 @@ void func_0002C770(int object)
       modelPoint[2] = point[2];
       func_0012F7A0(modelPoint, pose);
       pose[12] = modelPoint[0];
-      pose[14] = modelPoint[2];
       pose[13] = modelPoint[1];
+      pose[14] = modelPoint[2];
       playerPoint[0] = *((int *) (g_player + 0xe8));
       playerPoint[1] = *((int *) (g_player + 0xec));
       playerPoint[2] = *((int *) (g_player + 0xf0));
@@ -524,20 +530,24 @@ void func_0002C770(int object)
       if (fraction < D_001D27B8)
       {
         fraction = 0.0f;
-        state[0x1c] = 0;
         if (time[0x14] != D_001D27B8)
         {
+          state[0x1c] = 0;
           state[0] = 0;
           sound_play(sound_find(object, &D_001D3A90), 0);
           func_00102E80(sound_find(object, &D_001D3AA8));
         }
         else
         {
+          state[0x1c] = 0;
           state[0] = 1;
           sound_play(sound_find(object, &D_001D3AA8), 1);
         }
       }
-      vec3_scale(returnMovement, *((char *) (state + 0x1e)) ? state + 0xc : state + 4, (time[0x1b] + time[0x1a]) * fraction);
+      if (*((char *) (state + 0x1e)))
+        vec3_scale(returnMovement, state + 0xc, (time[0x1b] + time[0x1a]) * fraction);
+      else
+        vec3_scale(returnMovement, state + 4, (time[0x1b] + time[0x1a]) * fraction);
       func_00011CB0(playerPose, state + 4);
       vec3_add_to(playerPose + 12, returnMovement);
       func_001105E0(*(int *) (object + 0x2c), playerPose, 0);
