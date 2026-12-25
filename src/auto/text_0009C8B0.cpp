@@ -1,6 +1,8 @@
 /* 21 functions from 0x0009C590 to 0x0009D51A, found by Ghidra. */
 #include "common.h"
 #include <string.h>
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct S_9D1A0_flags { unsigned char b0 : 1, b1 : 1, b2 : 1; };
 
 extern char D_0030C178[];
