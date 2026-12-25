@@ -2,6 +2,8 @@
 #include "common.h"
 
 struct V3_397C0 { float x, y, z; };
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 struct BoxVec
 {
