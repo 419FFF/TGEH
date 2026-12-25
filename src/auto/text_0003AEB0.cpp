@@ -4,6 +4,8 @@
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+extern "C" void _WriteBarrier(void);
+#pragma intrinsic(_WriteBarrier)
 struct Mtx44 { float m[16]; };
 struct HitInfo { int unk0; int unk4; Mtx44 mtx; int unk48; float unk4C; };
 struct LadderVec {
