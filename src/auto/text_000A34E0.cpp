@@ -162,6 +162,67 @@ static __forceinline void hud_init(const int N = 0)
             _D_003116B0[i][2] = 800.0f;
             _D_003116B0[i][3] = 800.0f;
             *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 20) {
+            _D_003116B0[i][0] = 592.0f;
+            float dy = (float)i * 50.0f;
+            _ReadWriteBarrier();
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - dy;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 21) {
+            _D_003116B0[i][0] = 592.0f;
+            float dy = (float)i * 50.0f;
+            _ReadWriteBarrier();
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - dy;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 22) {
+            _D_003116B0[i][0] = 592.0f;
+            long double y = 425.0f - (float)i * 50.0f;
+            _ReadWriteBarrier();
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile float *)&_D_003116B0[i][1] = (float)y;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 23) {
+            _D_003116B0[i][0] = 592.0f;
+            _ReadWriteBarrier();
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 24) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            _ReadWriteBarrier();
+            *(int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 25) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = (float)(425.0 - (double)i * 50.0);
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 26) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = (float)i * -50.0f + 425.0f;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 27) {
+            float *m = &_D_003116B0[i][8];
+            _D_003116B0[i][0] = 592.0f;
+            float dy = (float)i * 50.0f;
+            _ReadWriteBarrier();
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - dy;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+            func_0012F120(m);
+            goto called;
         } else if (N == 0) {
             _D_003116B0[i][0] = 592.0f;
             *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
