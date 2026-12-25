@@ -249,8 +249,8 @@
                         in += 2;
                     }
                     if (sample->loop == 4) {
-                        k = sample->loopLength + sample->loopStart;
-                        data[k] = data[k - 1];
+                        u16_xm *last = &data[sample->loopLength + sample->loopStart];
+                        last[0] = last[-1];
                     } else if (sample->loop == 2) {
                         data[sample->loopLength + sample->loopStart] = data[sample->loopStart];
                     }
