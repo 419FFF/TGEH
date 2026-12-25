@@ -33,7 +33,6 @@ static __forceinline void MenuSkipUp(void)
   }
 }
 
-#pragma optimize("p", on)
 void func_000760B0(void)
 {
   int func_000B0E60(void);
