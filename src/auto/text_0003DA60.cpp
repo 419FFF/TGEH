@@ -42,6 +42,10 @@ struct PadButton { float value; char pad04[0x14]; };
 struct PadState { char pad00[0x10]; PadButton *buttons; };
 __forceinline void vec_copy(Vec3f *to, const Vec3f *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 
+__forceinline void vec_set(Vec3f *to, float x, float y, float z) { to->x = x; to->y = y; to->z = z; }
+__forceinline float max_f(float a, float b) { return a < b ? b : a; }
+template <class T> __forceinline const T &max_ref(const T &a, const T &b) { return a < b ? b : a; }
+
 /* The argument block of _func_0006D7A0 (character movement and collision). */
 struct MoveQuery {
   int flags;
@@ -71,7 +75,7 @@ struct MoveQuery {
 void _func_0003DA60(char *a, char *b)
 {
     extern float _D_001E461C; extern unsigned char _D_002EDCD0, _D_00307CF8, _D_002EDC00;
-    extern int _D_00313B34; extern char *_D_00307D08; extern char _D_001D3314[]; extern int _D_0000FFFF; extern int _D_002EEC00, _D_002EECA0;
+    extern int _D_00313B34; extern PadState *_D_00307D08; extern char _D_001D3314[]; extern int _D_0000FFFF; extern int _D_002EEC00, _D_002EECA0;
     extern int _D_001E3A90, _D_002EDDE8, _D_003080FC, _D_00307DD8, _D_00313B54; extern unsigned int _D_001E4618;
     extern SurfaceMtx _D_00307D70, _D_003080B8;
     extern char _D_001D2B50[], _D_001D3F54[], _D_001D3F60[], _D_001D3D90[], _D_001D3D84[];
@@ -100,12 +104,12 @@ void _func_0003DA60(char *a, char *b)
         *(int*)b = 2;
         return;
     }
-    if ((double)_D_001D27B8 != (double)*(float*)(*(char**)(_D_00307D08 + 0x10) + _D_00313B34 * 24)) {
-        float s, c;
-        _func_00131270(-(*(float*)(*(char**)(_D_00307D08 + 0x10) + _D_00313B34 * 24) * *(float*)(b + 0x1f0) * _D_001E461C), &s, &c);
-        float ox = *(float*)(b + 0x368);
-        float nx = c * ox - s * *(float*)(b + 0x36c);
-        float nz = s * ox + c * *(float*)(b + 0x36c);
+    if (_D_00307D08->buttons[_D_00313B34].value != 0.0f) {
+        float c, s;
+        _func_00131270(-(*(float*)((char*)_D_00307D08->buttons + _D_00313B34 * 24) * *(float*)(b + 0x1f0) * _D_001E461C), &s, &c);
+        float nx = c * *(float*)(b + 0x368) - s * *(float*)(b + 0x36c);
+        _ReadWriteBarrier();
+        float nz = s * *(float*)(b + 0x368) + c * *(float*)(b + 0x36c);
         *(float*)(b + 0x368) = nx;
         *(float*)(b + 0x36c) = nz;
     }
@@ -113,7 +117,7 @@ void _func_0003DA60(char *a, char *b)
         *(float*)(b + 0x178) = 0.0f;
     else
         *(float*)(b + 0x178) = *_func_0009C7A0(a, _D_001D3314, 0);
-    if ((double)_D_001D27B8 != (double)*(float*)(b + 0x178)) {
+    if (*(float*)(b + 0x178) != 0.0f) {
         float sign, ang;
         v[0] = *(float*)(b + 0x368); v[1] = 0.0f; v[2] = *(float*)(b + 0x36c);
         _func_0012F670(r, v, b + 0x10);
@@ -137,6 +141,7 @@ void _func_0003DA60(char *a, char *b)
         m.m[13] = *(float*)(b + 0x44);
         m.m[14] = *(float*)(b + 0x48);
         _func_00011CB0(b + 0x10, &m);
+        _ReadWriteBarrier();
         _D_00307CF8 = 1;
         *(int*)(b + 0x174) = 3;
         *(int*)(b + 0x170) = 0;
@@ -152,9 +157,8 @@ void _func_0003DA60(char *a, char *b)
         _func_0012ECA0((float*)(b + 0xb0), 0.35f);
         *(float*)(b + 0x1e8) = _func_0012E940((float*)(b + 0xb0));
     }
-    float y;
     {
-        y = _D_001E461C * 1500.0f;
+        float y = _D_001E461C * 1500.0f;
         if (*(int*)(b + 0x1c4) > -1) {
             if (++*(int*)(b + 0x1c4) == 1) *(int*)(b + 0x1c4) = -1;
             y = 0.0f;
@@ -178,24 +182,24 @@ void _func_0003DA60(char *a, char *b)
         _func_00068F90(b + 0x314, v3, b + 0x354);
         _func_0012ED20(st.move, v3, _D_001E461C);
     }
-    st.unk18 = *(float*)(b + 0x94);
     st.height = 30.0f;
     st.callback = _func_0002E300;
     st.callbackArg = &_D_002EDDE8;
-    y = *(float*)(b + 0x44);
+    float oldY = *(float*)(b + 0x44);
     st.unk14 = *(float*)(b + 0x90);
+    st.unk18 = *(float*)(b + 0x94);
     *(float*)(b + 0x9c) -= _D_001E461C * 4000.0f;
     if (*(float*)(b + 0x9c) < -3000.0f) *(float*)(b + 0x9c) = -3000.0f;
     st.move[1] += _D_001E461C * *(float*)(b + 0x9c);
     _func_0006D7A0(a, b + 0x10, &st);
-    if ((double)_D_001D27B8 != (double)st.platform.m[0]) _D_00307D70 = st.platform;
+    if (st.platform.m[0] != 0.0f) _D_00307D70 = st.platform;
     if (st.hit & 0x20) {
         _func_00011CB0(b + 0x10, b + 0x50);
         *(float*)(b + 0x9c) = 0.0f;
     }
-    y = *(float*)(b + 0x44) - y;
-    if (_D_001E461C * -40000.0f > *(float*)(b + 0x9c) && _D_001E461C * *(float*)(b + 0x9c) < y)
-        *(float*)(b + 0x9c) = _D_001E4618 * y;
+    float moved = *(float*)(b + 0x44) - oldY;
+    if (_D_001E461C * -40000.0f > *(float*)(b + 0x9c) && _D_001E461C * *(float*)(b + 0x9c) < moved)
+        *(float*)(b + 0x9c) = _D_001E4618 * moved;
     _D_003080FC = st.unkEC;
     if (st.ground != 0) {
         _D_003080B8 = st.surface;
@@ -206,8 +210,8 @@ void _func_0003DA60(char *a, char *b)
         v[1] = *(float*)(a + 0xf8);
         v[2] = *(float*)(a + 0xfc);
         float *box = (float*)(_func_0009CC90(a, _D_001D2B50) + 0x54);
-        r[0] = box[0];
         r[1] = box[1];
+        r[0] = box[0];
         r[2] = box[2];
         _func_0002E000(b, (Vec3f*)v, (Vec3f*)r, 0.5f, 0);
         if (!*(char*)(b + 0x310)) {
@@ -218,10 +222,10 @@ void _func_0003DA60(char *a, char *b)
                 if (*(int*)(b + 0x1bc) == 0) {
                     int sound = _func_00103210(_D_001D3F60);
                     _func_00103960(sound, a, 0);
+                    *(float*)(b + 0x98) = 0.0f;
+                    *(float*)(b + 0x9c) = 0.0f;
+                    *(float*)(b + 0xa0) = 0.0f;
                 }
-                *(float*)(b + 0x98) = 0.0f;
-                *(float*)(b + 0x9c) = 0.0f;
-                *(float*)(b + 0xa0) = 0.0f;
                 *(int*)(b + 0x1bc) = 1;
             } else {
                 *(int*)(b + 0x1bc) = 0;
