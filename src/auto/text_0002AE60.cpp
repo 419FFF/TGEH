@@ -183,15 +183,6 @@ bool func_0011AFD0(SwingNode *, SwingMtx *, SwingVec *, SwingMtx *);
 void func_00130DD0(SwingVec *, SwingVec *, SwingVec *, float);
 void func_0012E650(SwingVec *, SwingVec *);
 void func_00107C40(int, SwingObject *, SwingObject *);
-static __forceinline bool float_equal(float a, float b) { return a == b; }
-static __forceinline bool sphere_hits(SwingObject *object, SwingVec *center, int radius, SwingMtx *mtx, float damage)
-{
-    return func_00012360(object, center, radius, mtx, (int)damage);
-}
-static __forceinline bool box_hits(SwingObject *object, SwingVec *pos, SwingVec *size, SwingMtx *mtx, float damage)
-{
-    return func_00012120(object, pos, size, mtx, (int)damage);
-}
 extern float D_001E461C, D_00307DB4;
 extern float D_002ED3F8, D_002ED3FC, D_002ED400, D_002ED404;
 extern double D_001D3A30;
