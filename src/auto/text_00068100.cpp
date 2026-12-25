@@ -15,11 +15,6 @@ extern "C" char *strcat(char *, const char *);
 struct Clip { char unk0[0x310]; char *name; int unk314; char unk318[4]; unsigned char unk31c; };
 struct Channel { Clip *clip; int unk4; int state; unsigned char unkC; char unkD[7]; int buffers[5]; char unk28[4]; char *name; int unk30; };
 
-static __forceinline bool FloatEq_00068100(float a, float b)
-{
-  return a == b;
-}
-
 void func_00068100(int param_1)
 {
   unsigned char func_000680B0(int);
