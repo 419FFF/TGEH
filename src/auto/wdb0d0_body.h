@@ -81,13 +81,9 @@
         vec3_add_to(b, v2);
         func_000696A0(v1, 5000.0f, buf, s->obj);
         if (func_00069E60(v1, b, buf, hit, 0)) {
-            pos[0] = hit[18];
-            pos[1] = hit[19];
-            pos[2] = hit[20];
+            ((V3 *)pos)->set(*(V3 *)&hit[18]);
         } else {
-            pos[0] = v2[0];
-            pos[1] = v2[1];
-            pos[2] = v2[2];
+            ((V3 *)pos)->set(*(V3 *)v2);
         }
         s->pos[1] += *(float *)(s->node + 0x14);
         if (pos[0] < *(float *)(g + 0x3b0)) {
