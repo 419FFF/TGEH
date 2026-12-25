@@ -157,7 +157,7 @@ void func_00131060(float *p1, float *p2, float *out)
     }
     ang = func_00131260(dot);
     func_00130DD0(d, b, c, ang);
-    if (dot_00131060(a, d) < 0.9995f)
+    if (dot_00131060(d, a) < 0.9995f)
         ang = -ang;
     out[0] = c[0]; out[1] = c[1]; out[2] = c[2]; out[3] = ang;
 }
