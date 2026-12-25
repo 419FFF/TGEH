@@ -1,5 +1,16 @@
 /* 16 functions from 0x0011FE30 to 0x00120E15, found by Ghidra. */
 #include "common.h"
+static __inline void SetPlane(float* p, float x, float y, float z, float d)
+{
+    p[0] = x;
+    p[1] = y;
+    p[2] = z;
+    p[3] = d;
+}
+static __inline int TestFlags(const char* p, unsigned char mask)
+{
+    return p[0x20] & mask;
+}
 #include "ghidra.h"
 
 struct Ent { unsigned key; Ent *next; int obj; int pad; char m[0x40]; int unk50; char pad2[12]; };
