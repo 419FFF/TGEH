@@ -599,6 +599,9 @@
   "src/auto/text_000BBB90.cpp": [
     "/Oy-"
   ],
+  "src/auto/text_000BC450.cpp": [
+    "/Oy-"
+  ],
   "src/auto/text_000BCAB0.cpp": [
     "/Oy-",
     "-/arch:SSE"
