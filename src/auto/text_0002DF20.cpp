@@ -212,26 +212,34 @@ bool func_0002EBB0(int a, int b, int *p)
 }
 
 bool _func_0002EC40(float *p, float r, float h, int obj, float *out) {
-  int _func_001100A0(...); void _func_0012F7A0(...); double _func_00131220(float); double _func_00131210(float);
-  float m[4];
-  float v[3];
-  float s;
-  double d, e;
-  _func_001100A0(*(int *)(obj + 0x2c), m);
-  v[0] = *(float *)(obj + 0x40);
-  v[1] = *(float *)(obj + 0x44);
-  v[2] = *(float *)(obj + 0x48);
-  _func_0012F7A0(v, *(int *)&m[2]);
-  m[0] = *(float *)(obj + 0x34);
-  d = _func_00131220(*(float *)(obj + 0x38) * *(float *)(obj + 0x38) + *(float *)(obj + 0x30) * *(float *)(obj + 0x30));
-  e = _func_00131210(p[1] - v[1]);
-  if (e <= (double)m[0] + (double)h) {
-    s = (p[2] - v[2]) * (p[2] - v[2]) + (p[0] - v[0]) * (p[0] - v[0]);
-    if (s <= ((float)d + r) * ((float)d + r)) {
-      if (out) *out = s;
-      return true;
-    }
-  }
-  return false;
+  int _func_001100A0(...);
+  void _func_0012F7A0(...);
+  float _func_00131220(int);
+  float _func_00131210(float);
+  struct V4 { float x, y, z, w; };
+  struct V3 { float x, y, z; };
+  char *mat;
+  _func_001100A0(*(int *)(obj + 0x2c), &mat);
+  V4 v;
+  v.x = *(float *)(obj + 0x40);
+  v.y = *(float *)(obj + 0x44);
+  v.z = *(float *)(obj + 0x48);
+  _func_0012F7A0(&v, mat);
+  float ez = *(float *)(obj + 0x38);
+  float ex = *(float *)(obj + 0x30);
+  float ey = *(float *)(obj + 0x34);
+  float len = ex * ex + ez * ez;
+  len = _func_00131220(*(int *)&len);
+  if (_func_00131210(p[1] - v.y) > ey + h)
+    return false;
+  float dz = p[2] - v.z;
+  float dx = p[0] - v.x;
+  float s = dx * dx + dz * dz;
+  float t = len + r;
+  if (s > t * t)
+    return false;
+  if (out)
+    *out = s;
+  return true;
 }
 
