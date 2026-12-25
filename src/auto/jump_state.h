@@ -553,7 +553,9 @@
 #ifndef LANDED
 #define LANDED self->landed
 #endif
-#ifdef LAND_COPY
+#ifdef LAND_FORM
+#define LAND() LAND_FORM
+#elif defined(LAND_COPY)
 #define LAND() (LANDED = 1, memcpy(&D_003080B8, &query.surface, sizeof(query.surface)))
 #else
 #define LAND() (LANDED = 1, D_003080B8 = query.surface)
