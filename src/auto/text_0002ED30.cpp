@@ -1334,20 +1334,20 @@ static __declspec(noinline) void func_000459C0(float (*tri)[4], float *normal)
 }
 #define func_000459C0(normal, tri) func_000459C0(tri, normal)
 
-#pragma optimize("y", on)
+extern "C" void _WriteBarrier(void);
+#pragma intrinsic(_WriteBarrier)
 void _func_00030F10(JumpObject *object, JumpState *self)
 {
-#define K (4 + 0x40000 + 0x8000000 + 0x20000)
+#define K (4 + 0x8000000 + 0x20000)
 #define S1 static
 #define S2 static
 #define ROPE_FIRST
-#define LAND_COPY
+#define LAND_FORM (self->landed = 1, _WriteBarrier(), D_003080B8 = query.surface)
+#define HELD query.grab
+#define GRAB_FORM
+#define GRAB_HOLD2 int grab = query.grab;
 #include "jump_state.h"
 }
-#pragma optimize("y", off)
-#pragma optimize("", on)
-#pragma optimize("", on)
-#pragma optimize("", on)
 #undef D_003080FC
 #undef D_002EDDE8
 #pragma optimize("", on)
