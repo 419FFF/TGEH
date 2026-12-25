@@ -204,23 +204,18 @@ static __forceinline void func_0001BFD0_update(char *o)
       func_00045D00(*(int *)(s + 0x6c), s + 0x13c);
       func_00045C20(*(int *)(s + 0x6c), 1, 0);
       *(int *)(s + 0x178) = *(int *)(s + 0x15c);
-      char walking = func_0004F1D0(o);
-      if (walking)
-      {
-        if (func_000463C0(*(int *)(s + 0x6c), v, *(float *)(s + 0x78)) == 0)
+              if (func_0004F1D0(o))
         {
-          p = *(float **)(s + 0x54);
-          anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
-          func_00046F90(*(int *)(s + 0x6c), **(int **)(s + 0x58), D_001E461C, *(int *)(s + 0x8c), 0, 0);
+          if (func_000463C0(*(int *)(s + 0x6c), v, *(float *)(s + 0x78)) == 0)
+          {
+            p = *(float **)(s + 0x54);
+            anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
+            func_00046F90(*(int *)(s + 0x6c), **(int **)(s + 0x58), D_001E461C, *(int *)(s + 0x8c), 0, 0);
+            *(int *)(s + 0x9c) = 0x32;
+            return;
+          }
+          func_0004F290(o);
         }
-      }
-      else
-        func_0004F290(o);
-      if (walking)
-      {
-        *(int *)(s + 0x9c) = 0x32;
-        return;
-      }
       p = *(float **)(s + 0x4c);
       anim_play(o + 0x64, 2, p[0], p[1], p[2], 0.2f);
       *(int *)(s + 0x9c) = 0x33;
@@ -383,9 +378,9 @@ static __forceinline void func_0001BFD0_update(char *o)
   }
 }
 
-void _func_0001BFD0(char *object)
+void _func_0001BFD0(char *o)
 {
-  func_0001BFD0_update(object);
+  func_0001BFD0_update(o);
 }
 #pragma optimize("", on)
 #if 0
