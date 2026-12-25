@@ -6,7 +6,7 @@ struct Bitmap6EA30 { unsigned int *data; unsigned int size; };
 
 void func_0006E760(void)
 {
-    extern float D_002FA008, D_001D27B8, D_001D27B0;
+    extern float D_002FA008;
     void func_001383B0(void);
     void func_00133F30(int *);
     void func_0011E4A0(int, int, float, float, float *, float *, float *, float);
@@ -14,8 +14,8 @@ void func_0006E760(void)
     float scale[2];
     float pos[2];
     float color[4];
-    int state[20];
-    double f;
+    int state[21];
+    float f;
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     scale[0] = 1.0f;
@@ -33,14 +33,13 @@ void func_0006E760(void)
     state[19] = 2;
     func_00133F30(state);
     f = D_002FA008;
-    if (f < D_001D27B8)
-        f = D_001D27B8;
-    f = D_001D27B0 - f;
+    if (D_002FA008 < 0.0f)
+        f = 0.0f;
     color[0] = 0.0f;
     color[1] = 0.0f;
     color[2] = 0.0f;
-    color[3] = (float)f;
-    if (f < D_001D27B8)
+    color[3] = 1.0f - f;
+    if (color[3] < 0.0f)
         color[3] = 0.0f;
     func_0011E4A0(0, 0, 640.0f, 480.0f, pos, scale, color, 1.0f);
     func_000688D0();
