@@ -261,9 +261,8 @@ void _func_0004BAA0(int o)
         STATE = 3;
         break;
     case 3:
-        if (func_000A1F50(SI(0x3c)) != 0)
-            break;
-        STATE = 5;
+        if (func_000A1F50(SI(0x3c)) == 0)
+            STATE = 5;
         break;
     case 0:
         func_000A1D10(SI(0x38), 1, 0, LAST_FRAME, 24.0f, 0.1f);
@@ -272,7 +271,7 @@ void _func_0004BAA0(int o)
     case 1:
         if (func_000A1F50(SI(0x38)) == 0)
             STATE = 5;
-        break;
+        goto update;
     case 0xf: {
         Vec3_4BAA0 toPlayer;
         float frame;
@@ -305,7 +304,7 @@ void _func_0004BAA0(int o)
     case 0x11:
         if (func_000A1F50(SI(0x38)) == 0)
             STATE = 5;
-        break;
+        goto update;
     case 0x12:
         if (D_00307D6C) {
             func_0004F290(o);
@@ -519,6 +518,7 @@ void _func_0004BAA0(int o)
         break;
     }
 
+update:
     func_0012F120(world);
     pos[0] = *(float *)(o + 0xe8);
     pos[1] = *(float *)(o + 0xec);
