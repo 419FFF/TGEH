@@ -393,137 +393,146 @@ void func_0001FF10(int p)
 }
 
 #pragma optimize("y", on)
-void func_000200C0(int param_1)
+void func_000200C0(int self)
 {
-  __m128 dummy=_mm_setzero_ps();
-  int matrix[16],first[3],second[2];
+    struct Vec3 { float x, y, z; };
+    struct Vec2 { float x, y; };
+    struct Event { int id; int obj; Vec3 pos; Vec3 dir; };
+    struct Anim { int start, end, speed; };
+    struct Path { int count; float *pts; };
+    struct Msg { Vec3 pos; int pad0; int id; int pad1[4]; char flag; };
+    struct Brain {
+        int unk0;
+        int state;
+        int move;
+        char pad0C[0x18];
+        Anim *hitAnim;
+        char pad28[0x2c];
+        int *unk54;
+        float *unk58;
+        float *unk5C;
+        char pad60[0x10];
+        int unk70;
+        Vec3 unk74;
+    };
 
-  int iVar1;
-  undefined4 *puVar2;
-  bool bVar3;
-  float fVar4;
-  undefined1 uVar5;
-  char cVar6;
-  uint uVar7;
-  int iVar8;
-  longdouble lVar9;
-  
-  iVar1 = *(int *)(param_1 + 0x110);
-  cVar6 = _func_0007D5B0(param_1);
-  bVar3 = false;
-  if ((cVar6 != '\0') && (*(char *)(iVar1 + 0x321) == '\0')) {
-    bVar3 = true;
-  }
-  *(char *)(iVar1 + 0x321) = cVar6;
-  if (bVar3) {
-    uVar7 = _func_00131310();
-    sound_play(*(undefined4 *)(iVar1 + 0x324 + (uVar7 % 3) * 4),0);
-  }
-  int* damage=(int*)(param_1+0x150);
-  if ((*(char *)(param_1 + 0x174) != '\0') &&
-     ((*(int *)(*(int *)(iVar1 + 0x70) + 0x604) != 0 ||
-      (cVar6 = _func_000471B0(*(int *)(iVar1 + 0x70),iVar1 + 0x140,1), cVar6 != '\0')))) {
-    _func_000120B0(damage,0x3f800000,0,0);
-    if (_D_002EAF80 != 0) {
-      matrix[2] = *damage;
-      matrix[3] = damage[1];
-      matrix[4] = damage[2];
-      matrix[0] = *(undefined4 *)(param_1 + 0x160);
-      matrix[7] = 0;
-      matrix[6] = 0;
-      matrix[5] = 0;
-      matrix[1] = param_1;
-      (*_D_002EAF80)(&matrix[0]);
+    Brain *brain = *(Brain **)(self + 0x110);
+    char hit = _func_0007D5B0(self);
+    bool started = false;
+    if (hit && !*((char *)brain + 0x321))
+        started = true;
+    *((char *)brain + 0x321) = hit;
+    if (started)
+    {
+        unsigned int r = _func_00131310();
+        sound_play(*(int *)((char *)brain + 0x324 + (r % 3) * 4), 0);
     }
-    puVar2 = *(undefined4 **)(iVar1 + 0x24);
-    if (puVar2 != (undefined4 *)0x0) {
-      *(undefined4 *)(iVar1 + 4) = 2;
-      anim_play(param_1 + 100,1,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
+    Msg *msg = (Msg *)(self + 0x150);
+    if (*(char *)(self + 0x174)) {
+        if (*(int *)(brain->unk70 + 0x604) != 0 || _func_000471B0(brain->unk70, (char *)brain + 0x140, 1)) {
+            _func_000120B0(msg, 0x3f800000, 0, 0);
+            if (_D_002EAF80) {
+                Event ev;
+                ev.pos.x = msg->pos.x;
+                ev.pos.y = msg->pos.y;
+                ev.pos.z = msg->pos.z;
+                ev.dir.x = ev.dir.y = ev.dir.z = 0.0f;
+                ev.id = *(int *)(self + 0x160);
+                ev.obj = self;
+                _D_002EAF80(&ev);
+            }
+            Anim *a = brain->hitAnim;
+            if (a) {
+                brain->state = 2;
+                anim_play(self + 0x64, 1, a->start, a->end, a->speed, 0x3e4ccccd);
+            }
+        }
     }
-  }
-  *((char*)damage+0x24) = 0;
-  switch(*(undefined4 *)(iVar1 + 4)) {
-  case 2:
-    iVar8 = anim_is_playing(param_1 + 100);
-    if (iVar8 == 0) {
-      iVar8 = _func_0009CC90(param_1,((undefined *)&_D_001D2940))+0x54;
-      *(undefined4 *)(iVar1 + 0x74) = *(undefined4 *)(iVar8);
-      *(undefined4 *)(iVar1 + 0x78) = *(undefined4 *)(iVar8 + 4);
-      *(undefined4 *)(iVar1 + 0x7c) = *(undefined4 *)(iVar8 + 8);
-      *(undefined4 *)(iVar1 + 0x260) = 0;
-      *(undefined4 *)(iVar1 + 0x270) = 0;
-      *(undefined4 *)(iVar1 + 8) = 8;
-      _func_00056D50(param_1,(undefined4 *)(iVar1 + 8));
-      *(int *)(iVar1 + 0x58) = iVar1 + 0x274;
-      *(int *)(iVar1 + 0x5c) = iVar1 + 0x284;
-      *(undefined4 *)(iVar1 + 4) = 1;
-      return;
+    msg->flag = 0;
+    switch ((unsigned int)brain->state) {
+    case 2:
+        if (!anim_is_playing(self + 0x64)) {
+            int *v = (int *)(_func_0009CC90(self, &_D_001D2940) + 0x54);
+            ((int *)&brain->unk74)[0] = v[0];
+            ((int *)&brain->unk74)[1] = v[1];
+            ((int *)&brain->unk74)[2] = v[2];
+            *(int *)((char *)brain + 0x260) = 0;
+            *(int *)((char *)brain + 0x270) = 0;
+            brain->move = 8;
+            _func_00056D50(self, &brain->move);
+            brain->unk58 = (float *)((char *)brain + 0x274);
+            brain->unk5C = (float *)((char *)brain + 0x284);
+            brain->state = 1;
+            return;
+        }
+        break;
+    case 0:
+        brain->move = 8;
+        _func_00056D50(self, &brain->move);
+        if (_D_00313B54 == 8) {
+            brain->unk58 = (float *)((char *)brain + 0x274);
+            brain->unk5C = (float *)((char *)brain + 0x284);
+        } else {
+            brain->unk58 = (float *)((char *)brain + 0x294);
+            brain->unk5C = (float *)((char *)brain + 0x2a4);
+        }
+        brain->state = 1;
+    case 1: {
+        if (*(int *)((char *)brain + 0x270) != (int)0xbf800000) {
+            if ((*(float *)((char *)brain + 0x270) = _D_001E461C + *(float *)((char *)brain + 0x270)) > _D_001D2808) {
+                *(int *)((char *)brain + 0x270) = 0xbf800000;
+                *(int *)((char *)brain + 0x260) = 0x3f800000;
+                if (_D_00313B54 != 8) {
+                    brain->unk58 = (float *)((char *)brain + 0x294);
+                    brain->unk5C = (float *)((char *)brain + 0x2a4);
+                }
+            }
+        }
+        char old = _D_00307CF8;
+        _D_00307CF8 = 1;
+        _func_00056C00(self, &brain->move);
+        _D_00307CF8 = old;
+        Vec2 p;
+        Vec2 q;
+        p.x = *(float *)((char *)brain + 0x140);
+        p.y = *(float *)((char *)brain + 0x148);
+        Path *path = *(Path **)((char *)brain + 0x25c);
+        q.x = path->pts[0];
+        q.y = path->pts[2];
+        if (_func_0012E840(&p, &q) < _D_001D322C) {
+            brain->state = 3;
+            return;
+        }
+        break;
     }
-    break;
-  case 0:
-    *(undefined4 *)(iVar1 + 8) = 8;
-    _func_00056D50(param_1,(undefined4 *)(iVar1 + 8));
-    if (_D_00313B54 == 8) {
-      *(int *)(iVar1 + 0x58) = iVar1 + 0x274;
-      *(int *)(iVar1 + 0x5c) = iVar1 + 0x284;
+    case 3: {
+        brain->state = 4;
+        Path *path = *(Path **)((char *)brain + 0x25c);
+        _func_00047DA0((char *)brain + 0x2b4, path, 0x42480000, path->count - 1, *brain->unk54, (char *)brain + 0x140);
+        Anim *a = (Anim *)((char *)brain + 0x294);
+        anim_play(self + 0x64, 2, a->start, a->end, a->speed, 0x3e4ccccd);
     }
-    else {
-      *(int *)(iVar1 + 0x58) = iVar1 + 0x294;
-      *(int *)(iVar1 + 0x5c) = iVar1 + 0x2a4;
+    case 4: {
+        if (_func_0004F7D0(self, &brain->move, (char *)brain + 0x2b4)) {
+            brain->state = 5;
+            brain->move = 0;
+            _func_00056D50(self, &brain->move);
+            *((char *)brain + 0x320) = 1;
+        }
+        __declspec(align(16)) float m[16];
+        _func_0012F120(m);
+        Vec3 pos;
+        pos.x = *(float *)(self + 0xe8);
+        pos.z = *(float *)(self + 0xf0);
+        pos.y = 0.0f;
+        _func_000475E0(m, &pos, (char *)brain + 0x140, *(int *)((char *)brain + 0x160), (char *)brain + 0x14c);
+        _func_0004F0F0(self, m, &brain->move);
+        _func_001105E0(*(int *)(self + 0x2c), m, 1);
+        return;
     }
-    *(undefined4 *)(iVar1 + 4) = 1;
-  case 1:
-    if ((*(int *)(iVar1 + 0x270) != -0x40800000) &&
-       (fVar4 = (double)_D_001E461C + *(float *)(iVar1 + 0x270), *(float *)(iVar1 + 0x270) = fVar4,
-       _D_001D2808 < fVar4)) {
-      *(undefined4 *)(iVar1 + 0x270) = 0xbf800000;
-      *(undefined4 *)(iVar1 + 0x260) = 0x3f800000;
-      if (_D_00313B54 != 8) {
-        *(int *)(iVar1 + 0x58) = iVar1 + 0x294;
-        *(int *)(iVar1 + 0x5c) = iVar1 + 0x2a4;
-      }
+    case 5:
+        _func_00056C00(self, &brain->move);
     }
-    uVar5 = _D_00307CF8;
-    _D_00307CF8 = 1;
-    _func_00056C00(param_1,iVar1 + 8);
-    _D_00307CF8 = uVar5;
-    first[0] = *(undefined4 *)(iVar1 + 0x140);
-    first[1] = *(undefined4 *)(iVar1 + 0x148);
-    second[0] = **(undefined4 **)(*(int *)(iVar1 + 0x25c) + 4);
-    second[1] = *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x25c) + 4) + 8);
-    lVar9 = (longdouble)_func_0012E840(&first[0],&second[0]);
-    if (lVar9 < (longdouble)_D_001D322C) {
-      *(undefined4 *)(iVar1 + 4) = 3;
-      return;
-    }
-    break;
-  case 3:
-    *(undefined4 *)(iVar1 + 4) = 4;
-    _func_00047DA0(iVar1 + 0x2b4,*(int **)(iVar1 + 0x25c),0x42480000,**(int **)(iVar1 + 0x25c) + -1,
-                   **(undefined4 **)(iVar1 + 0x54),iVar1 + 0x140);
-    anim_play(param_1 + 100,2,*(undefined4 *)(iVar1 + 0x294),*(undefined4 *)(iVar1 + 0x298),
-                   *(undefined4 *)(iVar1 + 0x29c),0x3e4ccccd);
-  case 4:
-    puVar2 = (undefined4 *)(iVar1 + 8);
-    cVar6 = _func_0004F7D0(param_1,puVar2,iVar1 + 0x2b4);
-    if (cVar6 != '\0') {
-      *(undefined4 *)(iVar1 + 4) = 5;
-      *puVar2 = 0;
-      _func_00056D50(param_1,puVar2);
-      *(undefined1 *)(iVar1 + 800) = 1;
-    }
-    _func_0012F120(&matrix[0]);
-    first[0] = *(undefined4 *)(param_1 + 0xe8);
-    first[2] = *(undefined4 *)(param_1 + 0xf0);
-    first[1] = 0;
-    _func_000475E0(&matrix[0],&first[0],iVar1 + 0x140,*(undefined4 *)(iVar1 + 0x160),iVar1 + 0x14c);
-    _func_0004F0F0(param_1,&matrix[0],puVar2);
-    _func_001105E0(*(undefined4 *)(param_1 + 0x2c),&matrix[0],1);
-    return;
-  case 5:
-    _func_00056C00(param_1,iVar1 + 8);
-  }
-  return;
 }
 #pragma optimize("", on)
 
