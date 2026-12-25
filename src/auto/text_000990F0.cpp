@@ -2,6 +2,26 @@
 #include "common.h"
 #include "ghidra.h"
 
+struct PrecipVec { float x, y, z; };
+struct PrecipMaterial { int unk0, unk4, texture, unkC, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50; };
+struct Precip {
+  unsigned int count;
+  float colors[4][4];
+  unsigned char byteColors[4][4];
+  float colors2[4][4];
+  float unk94, unk98, unk9C, unkA0;
+  int unkA4;
+  float rangeX, rangeY;
+  PrecipVec pos[201];
+  PrecipVec vel[200];
+  char pad137C[4];
+  char matrix[0x40];
+  PrecipMaterial material;
+  int file;
+  int texture;
+  int buffer;
+  char pad1420[0x39a0 - 0x1420];
+};
 void _func_000990F0(void){
  extern unsigned *D_00307CB0; extern int D_00313B54, D_00307CAC; extern char D_001D29C7[], D_001D7268[], D_001D7254[]; extern float D_001D66D8;
  int func_00116A90(...), func_0012F120(...), func_000688D0(...), func_00131990(...), func_0011BF40(...), func_0011BDD0(...), func_0013C000(...); char func_001313C0(float); float func_00131760(...);
