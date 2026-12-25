@@ -537,33 +537,38 @@ extern "C" float D_002FA010;
 extern "C" float D_001D27B0;
 void func_0006E680(void)
 {
-    int a[2];
-    int b[2];
-    int c[4];
-    int s[21];
-    b[0] = 0;
-    b[1] = 0;
-    a[0] = 0x3f800000;
-    a[1] = 0x3f800000;
+    extern float D_002FA010;
+    void func_001383B0(void);
+    void func_00133F30(int *);
+    void func_0011E4A0(int, int, float, float, float *, float *, float *, float);
+    void func_000688D0(void);
+    float scale[2];
+    float pos[2];
+    float color[4];
+    int state[21];
+    pos[0] = 0.0f;
+    pos[1] = 0.0f;
+    scale[0] = 1.0f;
+    scale[1] = 1.0f;
     func_001383B0();
-    s[0] = 0;
-    s[1] = 0;
-    s[2] = 0;
-    s[6] = 0;
-    s[10] = 4;
-    s[11] = 5;
-    s[12] = 0;
-    s[18] = 6;
-    s[17] = 0;
-    s[19] = 2;
-    func_00133F30(s);
-    c[0] = 0;
-    c[1] = 0;
-    c[2] = 0;
-    c[3] = *(int *)&D_002FA010;
-    if (!((double)D_002FA010 <= D_001D27B0))
-        c[3] = 0x3f800000;
-    func_0011E4A0(0, 0, 640.0f, 480.0f, (float *)b, (float *)a, (float *)c, 1.0f);
+    state[0] = 0;
+    state[1] = 0;
+    state[2] = 0;
+    state[6] = 0;
+    state[10] = 4;
+    state[11] = 5;
+    state[12] = 0;
+    state[18] = 6;
+    state[17] = 0;
+    state[19] = 2;
+    func_00133F30(state);
+    color[0] = 0.0f;
+    color[1] = 0.0f;
+    color[2] = 0.0f;
+    color[3] = D_002FA010;
+    if (D_002FA010 > 1.0f)
+        color[3] = 1.0f;
+    func_0011E4A0(0, 0, 640.0f, 480.0f, pos, scale, color, 1.0f);
     func_000688D0();
 }
 
