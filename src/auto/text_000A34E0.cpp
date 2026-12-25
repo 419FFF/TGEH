@@ -113,11 +113,84 @@ static __forceinline void hud_init(const int N = 0)
     D_00311A34 = 1.0f;
     D_00311A3C = 400.0f;
     for (i = 0; i < 7; i++) {
-        _D_003116B0[i][0] = 592.0f;
-        *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
-        _D_003116B0[i][2] = 800.0f;
-        _D_003116B0[i][3] = 800.0f;
-        *(volatile int *)&_D_003116B0[i][4] = 0;
+        if (N == 0) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 1) {
+            _D_003116B0[i][0] = 592.0f;
+            float y = 425.0f - (float)i * 50.0f;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile float *)&_D_003116B0[i][1] = y;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 2) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            *(volatile float *)&_D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 3) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            _D_003116B0[i][2] = 800.0f;
+            *(volatile float *)&_D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 4) {
+            _D_003116B0[i][0] = 592.0f;
+            _D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 5) {
+            *(volatile float *)&_D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 6) {
+            HudIcon *icon = (HudIcon *)_D_003116B0;
+            icon[i].x = 592.0f;
+            icon[i].y = 425.0f - (float)i * 50.0f;
+            icon[i].w = 800.0f;
+            icon[i].h = 800.0f;
+            icon[i].model = 0;
+        } else if (N == 7) {
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+        } else if (N == 8) {
+            _D_003116B0[i][0] = 592.0f;
+            _D_003116B0[i][2] = 800.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 9) {
+            float s = 800.0f;
+            _D_003116B0[i][0] = 592.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - (float)i * 50.0f;
+            *(int *)&_D_003116B0[i][2] = *(int *)&s;
+            *(int *)&_D_003116B0[i][3] = *(int *)&s;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 10) {
+            float dy = (float)i * 50.0f;
+            _D_003116B0[i][0] = 592.0f;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            *(volatile float *)&_D_003116B0[i][1] = 425.0f - dy;
+            *(volatile int *)&_D_003116B0[i][4] = 0;
+        } else if (N == 11) {
+            _D_003116B0[i][0] = 592.0f;
+            float y = 425.0f - (float)i * 50.0f;
+            _D_003116B0[i][2] = 800.0f;
+            _D_003116B0[i][3] = 800.0f;
+            _D_003116B0[i][1] = y;
+            *(int *)&_D_003116B0[i][4] = 0;
+        }
         func_0012F120(&_D_003116B0[i][8]);
         _D_003116B0[i][24] = func_00131760();
         D_003119DC[i] = 0;
