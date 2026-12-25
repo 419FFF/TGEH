@@ -48,10 +48,130 @@ struct Input { char pad00[0x10]; Stick *sticks; };
 extern short D_001DAE50,D_001DAE48;
 extern char D_001DAE52,D_001DAE4A;
 
-void func_000D4920(int param_1) {
-    __m128 aligned = _mm_setzero_ps();
-    float local_a0, local_8c;
-    int i = 0;
+void func_000D4920(int param_1)
+{
+    extern int D_0031ACB0, D_0031ACB4, D_0031ADBC, D_00313AF8, D_0031AE80, D_0031AD00, D_0031ADF0;
+    extern float D_0031ACAC, D_0031ADA0, D_0031ADA4;
+    extern int D_0031ADCC;
+    extern float D_0031ADD0, D_0031ADD4, D_0031AE30;
+    extern Input *D_00307D08;
+    extern signed char D_0031ADB8;
+    extern bool D_0031AD9C;
+    extern float D_0031AD40, D_0031AD44;
+    extern Vec3 D_0031ADAC, D_0031AD80, D_0031AF00, D_0031B820;
+    extern float D_0031AD10[16], D_0031AE00[16], D_0031AE90[16];
+    extern SceneObject *D_0031B7E8;
+    int func_00110330(int, bool);
+    void func_0012E590(float *, Vec3 *);
+    void func_0012ECA0(Vec3 *, float);
+    void func_000ECB20(int, float, float);
+    int func_0009C6A0(int, const char *);
+    float func_00131210(float);
+    void func_001031A0(int, float);
+    void func_000D35B0(float *, float *, float *);
+    void func_000D5170(float *, int);
+    void func_0012E6D0(float *, float *, Vec3 *);
+    void func_0012E5F0(float *, void *, void *);
+    void func_001105E0(int, float *, int);
+    void func_000D5250(int, float *);
+    void func_000D31E0(float *, float);
+
+    __declspec(align(16)) float base[16];
+    __declspec(align(16)) float matrices[2][16];
+    float *const world = matrices[0], *const view = matrices[1];
+    float offset[3];
+
+    D_0031ADBC = param_1;
+    func_00110060(D_0031ACB0, base);
+    float limits[4];
+    float &minY = limits[0], &minX = limits[1], &maxX = limits[2], &maxY = limits[3];
+    minX = base[12] - 380.0f;
+    maxX = base[12] + 380.0f;
+    minY = base[13] + 160.0f;
+    maxY = base[13] + 610.0f;
+    float midY = base[13] + 200.0f;
+    D_0031AD9C = D_00307D08->sticks[D_00313AF8].value > 0.0f && D_0031AD44 >= midY && D_0031ADB8 <= 4;
+    func_00110330(D_0031AE80, D_0031AD9C);
+
+    switch (param_1) {
+    case 0:
+        D_0031ADA0 += D_00307D08->sticks[0].value * 4.5f;
+        D_0031ADA4 += D_00307D08->sticks[1].value * 4.5f;
+        break;
+    case 3:
+        func_0012E590(&D_0031AD40, &D_0031ADAC);
+        func_0012ECA0(&D_0031ADAC, -0.7f);
+        func_000ECB20(D_0031ADCC, D_0031ADD0, D_0031ADD4);
+        D_0031ACAC = D_0031ADD4;
+        break;
+    case 2:
+        D_0031ADA0 += 4.5f;
+        break;
+    }
+
+    int pulley = func_0009C6A0(D_0031ACB4, "shoepulley");
+    float speed = func_00131210(D_0031ADA4 * 0.1f) - 0.1f;
+    if (speed < 0.0f)
+        speed = 0.0f;
+    else if (speed > 1.0f)
+        speed = 1.0f;
+    func_001031A0(pulley, speed);
+
+    D_0031ADA0 *= 0.75f;
+    D_0031ADA4 *= 0.75f;
+    if ((float)fabs(D_0031ADA0) < 0.01f) D_0031ADA0 = 0.0f;
+    if ((float)fabs(D_0031ADA4) < 0.01f) D_0031ADA4 = 0.0f;
+
+    D_0031AD40 -= D_0031ADA0;
+    D_0031AD44 += D_0031ADA4;
+    if (D_0031AD40 < minX) {
+        D_0031AD40 = minX;
+        D_0031ADA0 = 0.0f;
+        *(float *)&D_0031B8F4 = *(float *)&D_0031B8A0;
+        *(float *)&D_0031B8F8 = *(float *)&D_0031B8A4;
+        *(float *)&D_0031B8FC = *(float *)&D_0031B8A8;
+    } else if (D_0031AD40 > maxX) {
+        D_0031AD40 = maxX;
+        D_0031ADA0 = 0.0f;
+        *(float *)&D_0031B8F4 = *(float *)&D_0031B8A0;
+        *(float *)&D_0031B8F8 = *(float *)&D_0031B8A4;
+        *(float *)&D_0031B8FC = *(float *)&D_0031B8A8;
+    }
+    D_0031AE30 = D_0031AD40;
+    if (D_0031AD44 < minY) {
+        D_0031AD44 = minY;
+        D_0031ADA4 = 0.0f;
+        *(float *)&D_0031B8F4 = *(float *)&D_0031B8A0;
+        *(float *)&D_0031B8F8 = *(float *)&D_0031B8A4;
+        *(float *)&D_0031B8FC = *(float *)&D_0031B8A8;
+    } else if (D_0031AD44 < midY) {
+        D_0031AD44 = midY;
+        D_0031ADA4 = 0.0f;
+        *(float *)&D_0031B8F4 = *(float *)&D_0031B8A0;
+        *(float *)&D_0031B8F8 = *(float *)&D_0031B8A4;
+        *(float *)&D_0031B8FC = *(float *)&D_0031B8A8;
+    } else if (D_0031AD44 > maxY) {
+        D_0031AD44 = maxY;
+        D_0031ADA4 = 0.0f;
+        *(float *)&D_0031B8F4 = *(float *)&D_0031B8A0;
+        *(float *)&D_0031B8F8 = *(float *)&D_0031B8A4;
+        *(float *)&D_0031B8FC = *(float *)&D_0031B8A8;
+    }
+
+    func_000D35B0(D_0031AD10, D_0031AE00, view);
+    func_000D5170(D_0031AD10, D_0031AD00);
+    func_000D5170(D_0031AE00, D_0031ADF0);
+    func_00110060(D_0031AD00, world);
+    func_00110060(D_0031AE80, view);
+    func_0012E6D0(offset, &world[12], &D_0031AD80);
+    func_0012E5F0(&view[12], offset, &D_0031AF00);
+    func_001105E0(D_0031AE80, view, 0);
+    func_000D5250(D_0031AE80, D_0031AE90);
+    if (param_1 != 1)
+        func_000D31E0(view, midY);
+    func_00110060(D_0031B7E8->root, world);
+    func_0012E5F0(&world[12], &D_0031B820, offset);
+    func_001105E0(D_0031B7E8->root, world, 0);
 }
 
 void func_000D4D90(void)
