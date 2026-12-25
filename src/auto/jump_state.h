@@ -549,7 +549,11 @@
 #ifndef LANDED
 #define LANDED self->landed
 #endif
+#ifdef LAND_COPY
+#define LAND() (LANDED = 1, memcpy(&D_003080B8, &query.surface, sizeof(query.surface)))
+#else
 #define LAND() (LANDED = 1, D_003080B8 = query.surface)
+#endif
 #endif
     if (query.flags & 2) {
         if (self->vel.y < 0.0f || self->jump.state == 8) {
