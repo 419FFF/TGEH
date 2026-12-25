@@ -182,7 +182,15 @@ float func_000C8100(float x)
 
 void _func_000C8180(int param_1)
 {
-  extern GtState D_003161C0;
+  extern int D_00316930, D_00316214, D_00316258, D_003161C0, D_00316218;
+  extern GtObj *D_003161CC, *D_0031691C, *D_00316928, *D_0031692C;
+  extern GtPath *D_00316210;
+  extern float D_003161D0[16];
+  extern float D_003161C4, D_003161C8, D_0031621C, D_00316220, D_00316920;
+  extern float D_0031625C[];
+  extern char D_00316924;
+  extern GtGhost D_003163F0_g[] ;
+  extern GtSlot D_0031683C[];
   extern int D_00307DF8;
   extern char D_001D8D40[], D_001DA848[], D_001DA83C[], D_001DA828[], D_001DA814[], D_001DA800[];
   extern char D_001DA7E8[], D_001DA7D0[], D_001DA7B8[], D_001DA7A4[], D_001DA794[], D_001DA774[], D_001DA768[];
@@ -203,79 +211,80 @@ void _func_000C8180(int param_1)
   int func_001031C0(GtObj *, char *);
   int func_00103990(int, int);
   int func_000B5520(...);
+  extern GtGhost D_003163F0[];
   float a[4];
   float b[4];
   char name[64];
   float total;
   int i;
 
-  D_003161C0.unk770 = param_1;
-  D_003161C0.train = func_0009C590(D_001D8D40);
-  func_00110060(D_003161C0.train->unk2C, D_003161C0.mtx);
-  D_003161C0.path = func_0009CBF0(D_003161C0.train, D_001DA848);
-  D_003161C0.count = D_003161C0.path->count;
+  D_00316930 = param_1;
+  D_003161CC = func_0009C590(D_001D8D40);
+  func_00110060(D_003161CC->unk2C, D_003161D0);
+  D_00316210 = func_0009CBF0(D_003161CC, D_001DA848);
+  D_00316214 = D_00316210->count;
   func_0009D3E0(D_00307DF8);
   func_0005CCC0(4);
   func_0005CCE0(1);
-  D_003161C0.unk60 = 0.0f;
-  D_003161C0.unk5C = 0.0f;
+  D_00316220 = 0.0f;
+  D_0031621C = 0.0f;
   total = 0.0f;
-  for (i = 0; i < D_003161C0.count; i++) {
-    func_0011F270(&D_003161C0.path->count, (float)i, a, 0);
-    func_0011F270(&D_003161C0.path->count, (float)((i + 1) % D_003161C0.count), b, 0);
-    D_003161C0.lengths[i] = total;
+  for (i = 0; i < D_00316214; i++) {
+    func_0011F270(&D_00316210->count, (float)i, a, 0);
+    func_0011F270(&D_00316210->count, (float)((i + 1) % D_00316214), b, 0);
+    D_0031625C[i] = total;
     total += func_0012E7B0(a, b);
   }
-  D_003161C0.lengths[i] = total;
-  D_003161C0.total = total;
-  D_003161C0.unk98 = 0;
-  D_003161C0.speed = 75.0f;
+  D_0031625C[i] = total;
+  *(float *)&D_00316218 = total;
+  D_00316258 = 0;
+  D_003161C8 = 75.0f;
   for (i = 0; i < 25; i++) {
     func_0013E469(name, D_001DA83C, i + 1);
-    D_003161C0.ghosts[i].obj = func_0009C6A0(D_003161C0.train, name);
-    D_003161C0.ghosts[i].unk4 = 0;
-    func_0009D3E0(D_003161C0.ghosts[i].obj);
-    D_003161C0.ghosts[i].points = 0;
-    if (func_0013F2E9(*D_003161C0.ghosts[i].obj->info, D_001DA828) == 0) {
-      D_003161C0.ghosts[i].type = 0;
-      D_003161C0.ghosts[i].points = 5;
-      D_003161C0.ghosts[i].value = -50.0f;
+    D_003163F0[i].obj = func_0009C6A0(D_003161CC, name);
+    D_003163F0[i].unk4 = 0;
+    func_0009D3E0(D_003163F0[i].obj);
+    D_003163F0[i].points = 0;
+    if (func_0013F2E9(*D_003163F0[i].obj->info, D_001DA828) == 0) {
+      D_003163F0[i].type = 0;
+      D_003163F0[i].points = 5;
+      D_003163F0[i].value = -50.0f;
     }
-    if (func_0013F2E9(*D_003161C0.ghosts[i].obj->info, D_001DA814) == 0) {
-      D_003161C0.ghosts[i].type = 1;
-      D_003161C0.ghosts[i].points = 10;
-      D_003161C0.ghosts[i].value = -30.0f;
+    if (func_0013F2E9(*D_003163F0[i].obj->info, D_001DA814) == 0) {
+      D_003163F0[i].type = 1;
+      D_003163F0[i].points = 10;
+      D_003163F0[i].value = -30.0f;
     }
-    if (func_0013F2E9(*D_003161C0.ghosts[i].obj->info, D_001DA800) == 0) {
-      D_003161C0.ghosts[i].type = 2;
-      D_003161C0.ghosts[i].points = 25;
-      D_003161C0.ghosts[i].value = 0.0f;
+    if (func_0013F2E9(*D_003163F0[i].obj->info, D_001DA800) == 0) {
+      D_003163F0[i].type = 2;
+      D_003163F0[i].points = 25;
+      D_003163F0[i].value = 0.0f;
     }
-    if (func_0013F2E9(*D_003161C0.ghosts[i].obj->info, D_001DA7E8) == 0 ||
-        func_0013F2E9(*D_003161C0.ghosts[i].obj->info, D_001DA7D0) == 0 ||
-        func_0013F2E9(*D_003161C0.ghosts[i].obj->info, D_001DA7B8) == 0) {
-      D_003161C0.ghosts[i].type = 3;
-      D_003161C0.ghosts[i].points = -20;
-      D_003161C0.ghosts[i].value = 15.0f;
+    if (func_0013F2E9(*D_003163F0[i].obj->info, D_001DA7E8) == 0 ||
+        func_0013F2E9(*D_003163F0[i].obj->info, D_001DA7D0) == 0 ||
+        func_0013F2E9(*D_003163F0[i].obj->info, D_001DA7B8) == 0) {
+      D_003163F0[i].type = 3;
+      D_003163F0[i].points = -20;
+      D_003163F0[i].value = 15.0f;
     }
   }
   for (i = 0; i < 8; i++)
-    D_003161C0.slots[i].unk18 = 0;
-  D_003161C0.unk75C = func_0009C590(D_001DA7A4);
-  func_0009D3E0(D_003161C0.unk75C);
-  D_003161C0.unk760 = 0.0f;
-  D_003161C0.unk764 = 0;
-  D_003161C0.unk768 = func_0009C590(D_001DA794);
-  D_003161C0.unk768->unk14 = 0;
-  D_003161C0.unk76C = func_0009C590(D_001DA774);
-  D_003161C0.unk76C->unk14 = 0;
-  func_00088990(D_003161C0.unk76C->unk2C, 0, 0, 1);
-  func_0009D3E0(D_003161C0.unk76C);
-  D_003161C0.state = 0;
-  D_003161C0.unk4 = 0.0f;
+    D_0031683C[i].unk18 = 0;
+  D_0031691C = func_0009C590(D_001DA7A4);
+  func_0009D3E0(D_0031691C);
+  D_00316920 = 0.0f;
+  D_00316924 = 0;
+  D_00316928 = func_0009C590(D_001DA794);
+  D_00316928->unk14 = 0;
+  D_0031692C = func_0009C590(D_001DA774);
+  D_0031692C->unk14 = 0;
+  func_00088990(D_0031692C->unk2C, 0, 0, 1);
+  func_0009D3E0(D_0031692C);
+  D_003161C0 = 0;
+  D_003161C4 = 0.0f;
   func_000A29C0(1);
   func_000A2810();
-  func_00103990(func_001031C0(D_003161C0.unk768, D_001DA768), 1);
+  func_00103990(func_001031C0(D_00316928, D_001DA768), 1);
   func_000B5520(0);
 }
 
