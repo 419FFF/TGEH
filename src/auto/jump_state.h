@@ -509,8 +509,16 @@
             }
             break;
         }
+#ifdef GRAB_HOLD
+#undef HELD
+        GRAB_HOLD
+#endif
         self->state = 0xe;
         jump_zero(vel);
+#ifdef GRAB_HOLD2
+#undef HELD
+        GRAB_HOLD2
+#endif
 #ifdef KNOWN_COPY
         jump_known_copy((int *)&self->arg, (int *)&query.rope);
 #else
