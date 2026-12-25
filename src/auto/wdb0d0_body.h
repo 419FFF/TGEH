@@ -139,6 +139,17 @@
         s->a8 = s->a8 - *(float *)(g + 0x91c) * 5.0f + 0.25f;
 #elif V == 26
         s->a8 = s->a8 + (0.25f - *(float *)(g + 0x91c) * 5.0f);
+#elif V == 27
+        struct Step { static void back(float &v, float d) { v -= d; } };
+        float off = s->a8 + 0.25f;
+        Step::back(off, *(float *)(g + 0x91c) * 5.0f);
+        s->a8 = off;
+#elif V == 28
+        struct Step { float v; void operator-=(float d) { v -= d; } };
+        Step off;
+        off.v = s->a8 + 0.25f;
+        off -= *(float *)(g + 0x91c) * 5.0f;
+        s->a8 = off.v;
 #elif V == 18
         s->a8 = (s->a8 + 0.25f) + -(*(float *)(g + 0x91c) * 5.0f);
 #elif V == 19
