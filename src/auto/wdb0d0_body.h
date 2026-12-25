@@ -209,7 +209,7 @@
         s->vel[1] -= 6.0f;
         vec3_add_to(s->pos, s->vel);
         if (!s->b4) {
-            if (HOME_Y - D_001D3AE4 > s->pos[1]) {
+            if (HOME_Y - 1500.0f > s->pos[1]) {
                 PLAY(D_001DB58C);
                 GO_HOME();
                 func_000DA570();
