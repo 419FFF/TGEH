@@ -110,48 +110,62 @@ void _func_000D58C0(unsigned char *p,char count,char enable){extern unsigned cha
 
 char func_000D5950(int *out)
 {
-    extern unsigned char D_0031BCA0;
-    extern unsigned char D_0031BCB0[];
-    extern undefined D_0031BCA4;
-    extern int D_0031BCB4[];
-    char count = 0;
-    int *p;
-    unsigned char *c;
-    int n;
-    char j, k;
-    p = (int *)&D_0031BCA4;
-    c = &D_0031BCA0;
-    n = 3;
-    do {
-        if (*c == c[0x10]) {
-            p[4] = 3;
-            *p = 3;
-            *(int *)((char *)p + ((char *)out - (char *)&D_0031BCA4)) = 3;
-            count++;
-        }
-        c++;
-        p++;
-    } while (--n);
-    for (j = 0; j < 3; j++) {
-        for (k = 0; k < 3; k++) {
-            if (j != k && (&D_0031BCA0)[k] == D_0031BCB0[j] && ((int *)&D_0031BCA4)[k] == 0 && D_0031BCB4[j] == 0) {
-                D_0031BCB4[j] = 2;
-                ((int *)&D_0031BCA4)[(int)k] = 2;
-                out[(int)k] = 2;
-                break;
-            }
-        }
+  extern unsigned char D_0031BCA0;
+  extern unsigned char D_0031BCB0[];
+  extern volatile unsigned short D_0031BCA4;
+  extern int D_0031BCB4[];
+  char count = 0;
+  int *p;
+  unsigned char *c;
+  int n;
+  char j;
+  char k;
+  int *used;
+  unsigned char *digit;
+  p = (int *) (&D_0031BCA4);
+  c = &D_0031BCA0;
+  n = 3;
+  do
+  {
+    if ((*c) == c[0x10])
+    {
+      p[4] = 3;
+      *p = 3;
+      *((int *) (((char *) p) + (((char *) out) - ((char *) (&D_0031BCA4))))) = 3;
+      count++;
     }
-    p = (int *)&D_0031BCA4;
-    n = 3;
-    do {
-        if (*p == 0) {
-            *p = 1;
-            *(int *)((char *)p + ((char *)out - (char *)&D_0031BCA4)) = 1;
-        }
-        p++;
-    } while (--n);
-    return count;
+    c++;
+    p++;
+  }
+  while (--n);
+  for (j = 0, digit = D_0031BCB0, used = D_0031BCB4; j < 3; j++, used++, digit++)
+  {
+    for (k = 0; k < 3; k++)
+    {
+      if ((((j != k) && ((&D_0031BCA0)[k] == *digit)) && (((int *) (&D_0031BCA4))[k] == 0)) && (*used == 0))
+      {
+        *used = 2;
+        ((int *)&D_0031BCB4 - 4)[k] = 2;
+        out[k] = 2;
+        break;
+      }
+    }
+
+  }
+
+  p = (int *) (&D_0031BCA4);
+  n = 3;
+  do
+  {
+    if ((*p) == 0)
+    {
+      *p = 1;
+      *((int *) (((char *) p) + (((char *) ((0, out))) - ((char *) (&D_0031BCA4))))) = 1;
+    }
+    p++;
+  }
+  while (--n);
+  return count;
 }
 
 undefined1 func_000D5A30(void)
