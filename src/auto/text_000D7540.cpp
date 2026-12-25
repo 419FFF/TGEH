@@ -85,45 +85,29 @@ __declspec(noinline) char *func_000D72B0(BoardPos *from, BoardPos *to, char dx, 
 
 void func_000D76B0(void)
 {
-  unsigned int new_var3;
-  extern float D_001D27B8;
-  extern float D_001D27B0;
   extern char D_001DB1E8[];
-  int *func_000D72B0(char *, float *, int, int);
-  int func_001031C0(int, char *, float);
-  float new_var4;
-  void func_001031A0(int);
-  char *g = (char *) D_0031E508;
-  char *new_var;
-  float new_var5;
-  float sum;
-  char *p = g + 0xe955;
-  int i = 0x32;
-  float new_var2;
-  do
-  {
-    new_var = p - 1;
-    if ((*((int *) (p + 7))) != 0)
-    {
-      new_var3 = ((*func_000D72B0(new_var, &sum, 0, 0)) == 2) && (g[0xd804] == p[-1]);
-      if (new_var3 && (g[0xd805] == p[0]))
-      {
-        new_var2 = (float) (g[0xd806] - p[1]);
-        new_var5 = (float) (g[0xd807] - p[2]);
-        sum = D_001D27B8;
-        new_var4 = new_var5;
-        sum += D_001D27B0 / ((float) (fabs(new_var4) + fabs(new_var2)));
+  int func_001031C0(int, char *);
+  void func_001031A0(int, float);
+  char *g = (char *)D_0031E508;
+  char *block = g + 0xe955;
+  float volume = 0.0f;
+  int i = 50;
+  do {
+    if (*(int *)(block + 7)) {
+      BoardPos to;
+      BoardPos *pos = (BoardPos *)(block - 1);
+      if (*(int *)func_000D72B0(pos, &to, 0, 0) == 2 &&
+          g[0xd804] == pos->side && g[0xd805] == block[0]) {
+        float dy = (float)fabs((float)(g[0xd807] - block[2]));
+        float dx = (float)fabs((float)(g[0xd806] - block[1]));
+        volume += 1.0f / (dx + dy);
       }
     }
-    p += 0x1c;
-  }
-  while (--i);
-  sum = sum;
-  if (sum > D_001D27B0)
-  {
-    sum = 1.0f;
-  }
-  func_001031A0(func_001031C0(*((int *) (g + 0xefec)), D_001DB1E8, sum));
+    block += 0x1c;
+  } while (--i);
+  if (volume > 1.0f)
+    volume = 1.0f;
+  func_001031A0(func_001031C0(*(int *)(g + 0xefec), D_001DB1E8), volume);
 }
 
 void func_000D7790(void)
