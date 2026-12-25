@@ -192,15 +192,15 @@ char func_00056C00(char* a, char* b)
     if (*(int*)(a + 0x60) == 0) func_0007E470(a);
     switch (*(int*)b) {
     case 0: func_0004FFB0(a, b); break;
+    case 12: func_00050130(a, b); break;
     case 1: func_00051230(a, b); break;
+    case 4: func_00050860(a, b); break;
     case 2: func_00051E50(a, b); break;
     case 3: func_00052D00(a, b); break;
-    case 4: func_00050860(a, b); break;
     case 5: func_00053430(a, b); break;
     case 8: func_000546E0(a, b); break;
     case 10: func_00054D50(a, b); break;
     case 11: func_00055E90(a, b); break;
-    case 12: func_00050130(a, b); break;
     }
     if (a[0x174]) a[0x174] = 0;
     return 0;
