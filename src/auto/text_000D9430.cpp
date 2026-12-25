@@ -15,11 +15,7 @@ extern int D_00326110;
 extern char D_001DB1DC, D_001D29C7;
 static inline void D9430_Copy(D9430_Ent *d, D9430_Ent *s)
 {
-  d->a = s->a;
-  d->b = s->b;
-  d->c = s->c;
-  d->d = s->d;
-  d->e = s->e;
+  *d = *s;
 }
 static inline void D9430_Copy2(D9430_Ent *d, D9430_Ent *s)
 {
