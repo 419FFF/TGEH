@@ -417,7 +417,7 @@ int __stdcall func_00147ADC(unsigned int cp, int flags, char *src, int len, unsi
   {
     return _func_00147986(src, len, dst, dlen);
   }
-  m = (unsigned short) ((len == (-1)) ? (strlen(src) + 1) : (len));
+  m = (unsigned short) ((len == -1 ? strlen(src) : len) + 1);
   if (dlen == 0)
   {
     return m;
@@ -427,16 +427,20 @@ int __stdcall func_00147ADC(unsigned int cp, int flags, char *src, int len, unsi
     _func_0010AAA3(0x7a);
     return 0;
   }
-  a.Length = m - 1;
+  if (m) _ReadWriteBarrier(); else _ReadWriteBarrier();
+  if (m) _ReadWriteBarrier(); else _ReadWriteBarrier();
+  if (m) _ReadWriteBarrier(); else _ReadWriteBarrier();
+  unsigned short last = m - 1;
   a.MaximumLength = m;
-  a.Buffer = src;
-  u.Length = (m - 1) * 2;
+  u.Buffer = dst;
+  u.Length = last * 2;
   u.MaximumLength = (unsigned short) (dlen * 2);
+  a.Buffer = src;
+  a.Length = last;
   status = __imp__RtlAnsiStringToUnicodeString(&u, &a, 0);
   if (status >= 0)
   {
     return m;
-    u.Buffer = dst;
   }
   _func_0010AAA3(__imp__RtlNtStatusToDosError(status));
   return 0;
