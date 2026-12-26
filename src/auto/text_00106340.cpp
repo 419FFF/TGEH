@@ -145,10 +145,9 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
     for (int y = miny; y != maxy + 1; y++) {
       if (mapSet && map->GridContains(x, y)) {
         unsigned char bits = mapClear;
-        int index = (int)map->grid;
-        Grid *grid;
-        if (x + y == 0) grid = (Grid *)index; else grid = (Grid *)index;
-        index = grid->width * y + x;
+        Map *shared = (Map *)((int)map + (int)&matrix - (int)&matrix);
+        Grid *grid = shared->grid;
+        int index = grid->width * y + x;
         if ((grid->flags[index] & bits) == bits) {
           *map->GridFlags(index) -= mapClear;
           *map->GridFlags(index) |= mapSet;
