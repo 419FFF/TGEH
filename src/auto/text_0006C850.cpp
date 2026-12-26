@@ -325,12 +325,12 @@ void func_0006C850(uint *param_1, int *param_2)
             continue;
           }
           func_00110060(*((int volatile *) mesh), &world);
-          func_000660C0(((NearList **) param_2)[0xb]->entries[i].model, &inv, &scale, &world, 0);
+          func_000660C0((*(NearList *volatile *)&param_2[0xb])->entries[i].model, &inv, &scale, &world, 0);
         }
         if (*((volatile int *) &D_0032F714) > last)
         {
           owners[count] = (int) owner;
-          meshes[count] = ((NearList **) param_2)[0xb]->entries[i].model;
+          meshes[count] = (*(NearList *volatile *)&param_2[0xb])->entries[i].model;
           sizes[count] = D_0032F714 - last;
           last = D_0032F714;
           count += 1;
@@ -355,11 +355,21 @@ void func_0006C850(uint *param_1, int *param_2)
       u32 bestSet;
       int first = 0;
       int end;
-      for (int s = 0; s != count; ++s, first = end)
+      int s;
+      int cur;
+      int zero;
+      memset(&zero, 0, sizeof(zero));
+      cur = zero;
+      *(volatile int *)&s = cur;
+      if (count != first) do
       {
-        int *size = &sizes[s];
-        end = first + *size;
-        for (i = first; i != end; i++)
+        if (cur & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
+        int *size = &sizes[cur];
+        int begin = first;
+        first = *size;
+        if (first & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
+        first += begin;
+        for (i = begin; i != first; i++)
         {
           V3 *v = (V3 *) (tris + (i * 0x40));
           V3 e1;
@@ -383,7 +393,9 @@ void func_0006C850(uint *param_1, int *param_2)
             }
           }
         }
-      }
+        cur = s + 1;
+        *(volatile int *)&s = cur;
+      } while (cur != count);
       if (best < 3.4028235e+38f)
       {
         *((float *) ((*param_2) + 0x34)) = bestY;
@@ -397,7 +409,7 @@ void func_0006C850(uint *param_1, int *param_2)
       {
         for (uint k = 0; k != (*((uint *) (param_2[0xb] + 0x96c))); k++)
         {
-          char *owner = ((NearList **) param_2)[0xb]->entries[k].item;
+          char *owner = (*(NearList *volatile *)&param_2[0xb])->entries[k].item;
           if (owner && (owner[0x14] == 2))
           {
             func_00110060(*((int *) (owner + 0x2c)), &world);
