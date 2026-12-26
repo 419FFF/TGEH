@@ -75,16 +75,18 @@ void func_000863E0(Model_000863E0 *model)
     opts[19] = 2;
     _func_00133F30(opts);
     _func_001378E0(3, 7);
-    unsigned int i;
+    unsigned int i, j;
+    int n;
+    unsigned int k;
     for (i = 0; i < _D_002FDDBC->mesh->count; i++) {
-        int k = i * 12 + _func_00136F80(node + 0x30, i);
-        for (unsigned int j = 0; j < (unsigned int)_D_002FDDBC->mesh->data[k + 11]; j++) {
-            int n = ((unsigned short *)_D_002FDDBC->mesh->data[k + 10])[j];
+        int lod = _func_00136F80(node + 0x30, i);
+        for (j = 0; j < (unsigned int)_D_002FDDBC->mesh->data[i * 12 + lod + 11]; j++) {
+            n = ((unsigned short *)_D_002FDDBC->mesh->data[i * 12 + lod + 10])[j];
             _D_002FDDBC->heights[n] = _D_002FDDBC->mesh->verts[n].y;
         }
-        unsigned short *p = (unsigned short *)_D_002FDDBC->mesh->data[k + 8];
-        unsigned int tris = (unsigned int)_D_002FDDBC->mesh->data[k + 9] / 3;
-        for (unsigned int t = 0; t < tris; t++) {
+        unsigned int tris = (unsigned int)_D_002FDDBC->mesh->data[i * 12 + lod + 9] / 3;
+        unsigned short *p = (unsigned short *)_D_002FDDBC->mesh->data[i * 12 + lod + 8];
+        for (k = 0; k < tris; k++) {
             unsigned short a = *p++;
             unsigned short b = *p++;
             unsigned short c = *p++;
@@ -107,14 +109,14 @@ void func_000863E0(Model_000863E0 *model)
     _func_00133F30(opts);
     _func_001378E0(3, 7);
     for (i = 0; i < _D_002FDDBC->mesh->count; i++) {
-        int k = i * 12 + _func_00136F80(node + 0x30, i);
-        for (unsigned int j = 0; j < (unsigned int)_D_002FDDBC->mesh->data[k + 11]; j++) {
-            int n = ((unsigned short *)_D_002FDDBC->mesh->data[k + 10])[j];
+        k = _func_00136F80(node + 0x30, i);
+        for (j = 0; j < (unsigned int)_D_002FDDBC->mesh->data[i * 12 + k + 11]; j++) {
+            n = ((unsigned short *)_D_002FDDBC->mesh->data[i * 12 + k + 10])[j];
             _D_002FDDBC->heights[n] = _D_002FDDBC->mesh->verts[n].y;
         }
-        unsigned short *p = (unsigned short *)_D_002FDDBC->mesh->data[k + 8];
-        unsigned int tris = (unsigned int)_D_002FDDBC->mesh->data[k + 9] / 3;
-        for (unsigned int t = 0; t < tris; t++) {
+        unsigned int tris = (unsigned int)_D_002FDDBC->mesh->data[i * 12 + k + 9] / 3;
+        unsigned short *p = (unsigned short *)_D_002FDDBC->mesh->data[i * 12 + k + 8];
+        for (k = 0; k < tris; k++) {
             unsigned short a = *p++;
             unsigned short b = *p++;
             unsigned short c = *p++;
