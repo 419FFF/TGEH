@@ -23,7 +23,7 @@ int func_0012F4C0(...);
 int func_0011C3E0(...);
 int func_0011C3B0(...);
 int func_0012E650(...);
-int func_0012FE20(...);
+int func_0012FE20(void *, float, float, float);
 int func_0012F2E0(...);
 int vec3_add_to(...);
 int func_0010FF70(...);
@@ -74,72 +74,94 @@ extern int* D_00307DD8;
 extern int* D_00324AFC;
 void func_000FFAE0(void)
 {
-    float matrix[16];
-    float a[16];
-    float b[16];
-    int* node = D_00324BA4;
-    func_0012F120(matrix);
+    SweepMatrix rot;
+    func_0012F120(&rot);
+    int *node = D_00324BA4;
     while (node != 0) {
-        int* state = (int*)node[2];
-        int* obj = (int*)state[3];
-        node = (int*)node[0];
-        float out1[15], out2[4];
-        func_001100A0(obj, out1);
-        func_001100A0((int*)g_player[11], out2);
-        func_0012F4C0(a, out2, out1);
-        int done = 1;
-        float* v=(float*)state;
-        if (v[26] != D_001D27B8 || v[27] != D_001D27B8 || v[28] != D_001D27B8) {
-            v[20] += v[26];
-            if (v[26] <= D_001D27B8) {
-                if (v[20] < v[23] || v[20] == v[23]) done=0;
-                else v[20]=v[23];
-            } else if (v[20] < v[23]) done=0;
-            else v[20]=v[23];
-            v[21] += v[27];
-            if (v[27] <= D_001D27B8) {
-                if (v[21] < v[24] || v[21] == v[24]) done=0;
-                else v[21]=v[24];
-            } else if (v[21] < v[24]) done=0;
-            else v[21]=v[24];
-            v[22] += v[28];
-            if (v[28] <= D_001D27B8) {
-                if (v[22] < v[25] || v[22] == v[25]) done=0;
-                else v[22]=v[25];
-            } else if (v[22] < v[25]) done=0;
-            else v[22]=v[25];
+        Glide *glide = (Glide *)node[2];
+        int *frame = glide->frame;
+        node = (int *)node[0];
+        SweepMatrix *world, *playerWorld;
+        SweepMatrix relative;
+        func_001100A0(frame, &world);
+        func_001100A0(g_player[11], &playerWorld);
+        func_0012F4C0(&relative, playerWorld, world);
+        bool done = true;
+        if (glide->offsetSpeed.x != D_001D27B8 || glide->offsetSpeed.y != D_001D27B8 || glide->offsetSpeed.z != D_001D27B8) {
+            GLIDE_OFFSET(x)
+            GLIDE_OFFSET(y)
+            GLIDE_OFFSET(z)
         }
-        if (D_001D27B8 < v[35]) {
-            for (int i=0;i<3;i++) {
-                int x=29+i, y=32+i;
-                if (v[x] <= v[y]) {
-                    v[x] += v[35];
-                    if (v[x] > v[y]) v[x]=v[y];
-                    else done=0;
-                } else {
-                    v[x] -= v[35];
-                    if (v[x] < v[y]) v[x]=v[y];
-                    else done=0;
-                }
-            }
-            *((unsigned char*)obj+0xd0) |= 4;
+        if (glide->angleSpeed > D_001D27B8) {
+            GLIDE_ANGLE(x)
+            GLIDE_ANGLE(y)
+            GLIDE_ANGLE(z)
+            *((unsigned char *)glide->frame + 0xd0) |= 4;
         }
         if (done) {
-            func_0011C3E0(state);
-            func_0011C3B0(D_00324BB0,state,state);
+            func_0011C3E0(glide);
+            func_0011C3B0(&D_00324BB0, glide, glide);
         }
-        float mat2[16];
-        func_0012E650(mat2, obj+0xc0);
-        func_0012FE20(matrix,v[29],v[30],v[31]);
-        func_0012F2E0(b,matrix);
-        vec3_add_to(mat2,obj+0xc0);
-        vec3_add_to(mat2,v+20);
-        func_0010FF70(obj,mat2);
-        if (*(int*)(state+37)) {
-            func_00110060(obj,a);
-            func_0012F730(*(int*)(state+37)+8,obj,a);
+        SweepMatrix mtx;
+        mtx = glide->base;
+        func_0012E650(&mtx.pos, (char *)frame + 0xc0);
+        func_0012FE20(&rot, glide->angle.x, glide->angle.y, glide->angle.z);
+        func_0012F2E0(&mtx, &rot);
+        vec3_add_to(&mtx.pos, (char *)frame + 0xc0);
+        vec3_add_to(&mtx.pos, &glide->offset);
+        func_0010FF70(frame, &mtx);
+        if (glide->parent) {
+            SweepMatrix local;
+            func_00110060(frame, &local);
+            func_0012F730(glide->parent + 8, frame, &local);
         }
-        if (((unsigned char*)state)[0x90]) break;
+        if (glide->solid) {
+            if (glide->frame != D_00307DD8) {
+                SweepMatrix a, b, c;
+                SweepVec4 from, to;
+                func_00110060(glide->frame, &a);
+                func_00110060(g_player[11], &b);
+                from = *(SweepVec *)glide->frame;
+                to = *(SweepVec *)((char *)g_player + 0xe8);
+                func_0012F7A0(&from, &a);
+                func_0012F7A0(&to, &b);
+                a.SetPos(from);
+                b.SetPos(to);
+                func_0012F420(&b);
+                func_0012F250(&c, &a, &b);
+                if (!func_00112250((char *)g_player + 0xf4, &c, (char *)glide->frame + 0x10))
+                    continue;
+            }
+            SweepMatrix *old, *now;
+            SweepMatrix moved;
+            SweepList list;
+            func_001100A0(g_player[11], &old);
+            func_001100A0(glide->frame, &now);
+            func_0012F250(&moved, &relative, now);
+            list.count = 0;
+            list.count = func_00069540(&moved.pos, 250.0f, &list, D_00324AFC);
+            bool blocked = false;
+            for (int i = 0; i != list.count; i++) {
+                if (list.entries[i].b && list.entries[i].b != (int)glide->frame) {
+                    SweepVec size;
+                    SweepMatrix test;
+                    SweepMatrix *other;
+                    size = *(SweepVec *)((char *)g_player + 0xf4);
+                    test = moved;
+                    test.pos = *(SweepVec *)((char *)g_player + 0xe8);
+                    func_0012F7A0(&test.pos, &moved);
+                    func_001100A0(list.entries[i].b, &other);
+                    if (func_0011AFD0(list.entries[i].b, &test, &size, other)) {
+                        blocked = true;
+                        break;
+                    }
+                }
+            }
+            if (blocked)
+                func_001105E0(g_player[11], old, 0);
+            else
+                func_001105E0(g_player[11], &moved, 1);
+        }
     }
 }
 
