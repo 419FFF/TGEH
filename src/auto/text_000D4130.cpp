@@ -63,6 +63,7 @@ static __forceinline void place_model_000D3A60(int model)
 
 #pragma optimize("", on)
 
+#pragma optimize("y", on)
 void func_000D4130(int index)
 {
     extern char D_0031B090[];
@@ -106,23 +107,23 @@ void func_000D4130(int index)
     if (!func_000D2AF0(s))
         return;
     float r = func_0009A8A0();
-    float *p = (float *)(s + 0xc0);
+    V4 *velocity = (V4 *)(s + 0xc0);
     pos.w = 1.0f;
     pos.y = 0.0f;
     if (r < 0.5f) {
         *(int *)(s + 0xd8) = 0;
         pos.x = 1200.0f;
         pos.z = *(float *)(s + 0xdc);
-        p[0] = -100.0f;
+        velocity->x = -100.0f;
     } else {
         *(int *)(s + 0xd8) = 1;
         pos.x = -1200.0f;
         pos.z = *(float *)(s + 0xdc);
-        p[0] = 100.0f;
+        velocity->x = 100.0f;
     }
-    p[1] = 0.0f;
-    p[2] = 0.0f;
-    p[3] = 1.0f;
+    velocity->y = 0.0f;
+    velocity->z = 0.0f;
+    velocity->w = 1.0f;
     func_0012F7A0(&pos, &m.world);
     m.start.x = pos.x;
     m.start.y = pos.y + 1000.0f;
@@ -141,9 +142,9 @@ void func_000D4130(int index)
     }
     ((V4 *)(s + 0xb0))->Set(pos);
     ((V4 *)(s + 0x94))->Set(pos);
-    func_0012F7A0(p, &m.world);
-    func_0012E700(&m.cross, p, m.world.f[3]);
-    func_0012EBF0(p, &m.cross);
+    func_0012F7A0(velocity, &m.world);
+    func_0012E700(&m.cross, velocity, m.world.f[3]);
+    func_0012EBF0(velocity, &m.cross);
     t = func_00131610(m.cross.x, m.cross.z);
     func_0012FE20(&m.matrix, 0, t, 0);
     func_00130590(&m.matrix);
@@ -151,7 +152,7 @@ void func_000D4130(int index)
     func_00110000(*(int *)s);
     t = D_0031B7E0;
     Slot *slots = (Slot *)(s + 0xe4);
-    p = &slots[0].value;
+    float *p = &slots[0].value;
     int i;
     for (i = 0; i < 4; i++) {
         *p = t;
@@ -172,7 +173,6 @@ void func_000D4130(int index)
     s[0x105] = func_0009A880() % 15;
     s[0xd4] = 1;
 }
-#pragma optimize("", on)
 void func_000D44A0(void)
 {
   extern int D_0031ACB0, D_0031ACB4, D_00307DC8, D_0031B7C4, D_0031ADB4;
