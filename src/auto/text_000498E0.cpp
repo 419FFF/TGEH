@@ -644,8 +644,8 @@ void _func_0004A580(int a)
         break;
     case 11: {
         struct H { static __forceinline float mul(float x, float y) { return x * y; } };
-        v[1] = func_00047C90(a, 0, 0);
-        float reach = H::mul(func_00047C90(a, 0, 0), v[1]);
+        float range = (float)((float)((float)(func_00047C90(a, 0, 0) / 1.0f) / 1.0f) / 1.0f);
+        float reach = H::mul(func_00047C90(a, 0, 0), range);
         float own = length_sq_xz((float *)(a + 0x30));
         if (reach <= length_sq_xz((float *)(g_player + 0x30)) + own) {
             if (reach < own) {
