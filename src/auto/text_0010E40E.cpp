@@ -66,6 +66,7 @@ long long __stdcall func_0010E40E(int a, volatile unsigned char b, int c, int d)
   while (0);
 }
 
+#pragma optimize("", on)
 #pragma optimize("s", on)
 void _func_0010EB3C(void){extern int _D_0037C020,_D_0037C040;union { struct { unsigned long lo; long hi; } p; __int64 q; } due; due.p.lo=0xB5659000;due.p.hi=-51;_imp__KeSetTimer(&_D_0037C040,due.q,&_D_0037C020);}
 
