@@ -165,6 +165,7 @@
       FADE(D_0031FE08, D_0031FD38, FLAGB); \
     } \
   } while (0)
+#endif
 #else
 #define FADE_FIRST FADE_DOOR(DOOR5, D_0031FE14, D_0031FD44, D_0031FE08, D_0031FD38, FLAG5)
 #endif
