@@ -9,9 +9,13 @@ struct V4_2E300 { float x, y, z, w; };
     *(char *)(D_00307DF8 + 0x174) = 1; \
     *(int *)(D_00307DF8 + 0x160) = obj; \
     *(int *)(D_00307DF8 + 0x178) = kind; \
-    COPY_XYZ(v, D_00307DF8) \
-    _func_00110060(*(int *)(D_00307DF8 + 0x2c), m); \
-    _func_0012F730(D_00307DF8 + 0x150, &v.x, m);
+    { \
+        __declspec(align(16)) float m[16]; \
+        V4_2E300 v; \
+        COPY_XYZ(v, D_00307DF8) \
+        _func_00110060(*(int *)(D_00307DF8 + 0x2c), m); \
+        _func_0012F730(D_00307DF8 + 0x150, &v.x, m); \
+    }
 #define COPY_XYZ(d, s) d.x = *(float *)((s) + 0xe8); d.y = *(float *)((s) + 0xec); d.z = *(float *)((s) + 0xf0);
 struct Blk2DF20 { int d[0x118]; };
 extern Blk2DF20 _D_002ED780;
