@@ -96,16 +96,17 @@ extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 void func_00116490(int obj, unsigned int n, unsigned int *out)
 {
-  struct H {
-    static __forceinline void split(int obj, unsigned int *out, float a, float b) {
-      float f;
-      out[0] = func_001313C0(a);
-      out[1] = func_001313C0(b);
-      f = D_001D27B0 - (a - (float)out[0]);
-      *(float *)&out[2] = f;
+  struct Blend {
+    unsigned int i, j;
+    float f, g;
+    __forceinline void Set(int obj, float a, float b)
+    {
+      i = func_001313C0(a);
+      j = func_001313C0(b);
+      f = D_001D27B0 - (a - (float)i);
       if (*(int *)(obj + 0x10) == 4 || *(int *)(obj + 0x10) == 5 || (*(int *)(obj + 0x10) == 3 && a > b))
-        *(float *)&out[2] = D_001D27B0 - f;
-      *(float *)&out[3] = D_001D27B0 - *(float *)&out[2];
+        f = D_001D27B0 - f;
+      g = D_001D27B0 - f;
     }
   };
   float a;
@@ -116,7 +117,7 @@ void func_00116490(int obj, unsigned int n, unsigned int *out)
     out[1] = 0xffffffff;
     return;
   }
-  H::split(obj, out, a, func_001161D0(obj, 1));
+  ((Blend *)out)->Set(obj, a, func_001161D0(obj, 1));
   if (out[0] >= n) out[0] = n - 1;
   if (out[1] >= n) out[1] = n - 1;
 }
@@ -336,8 +337,9 @@ unsigned int *func_00116A90(unsigned int param_1, unsigned int param_2, char par
 {
   struct Tls { char unk0[0x80]; unsigned int low; int top; HHeap *stack[1]; };
   void _func_00116640(int);
+  void func_00116740(HHeap *, HNode *);
   extern int D_00326880;
-  extern unsigned char D_0032687C;
+  static unsigned char D_0032687C;
   extern void (*D_00326888)(void);
   void func_0013EB10(...);
   Tls *func_0013B1E0(...);
@@ -382,17 +384,18 @@ unsigned int *func_00116A90(unsigned int param_1, unsigned int param_2, char par
     return 0;
   }
   if (found->size == 0) {
-    _func_00116740((int *)h, (int *)found);
+    func_00116740(h, found);
     HFree(h, found);
   }
   ptr = (char *)(node->addr + *(unsigned int *)((char *)h + 0x10));
   if (*(void **)((char *)h + 0xe0))
     func_0013EB10(ptr + 4, *(void **)((char *)h + 0xe0), *(unsigned int *)((char *)h + 0xe4));
   if (param_3) {
-    if (!*(void **)((char *)h + 0xe0))
+    if (*(void **)((char *)h + 0xe0)) {
+      if (*(unsigned int *)((char *)h + 0xe4) < param_1)
+        memset(ptr + 4 + *(unsigned int *)((char *)h + 0xe4), 0, param_1 - *(unsigned int *)((char *)h + 0xe4));
+    } else
       memset(ptr + 4, 0, param_1);
-    else if (*(unsigned int *)((char *)h + 0xe4) < param_1)
-      memset(ptr + 4 + *(unsigned int *)((char *)h + 0xe4), 0, param_1 - *(unsigned int *)((char *)h + 0xe4));
   }
   *(HNode **)ptr = node;
   h->count++;
