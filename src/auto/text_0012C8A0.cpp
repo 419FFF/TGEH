@@ -219,6 +219,20 @@ static __forceinline int XmArpeggio2(int offset, XmChannel *chan, XmSample *smp)
   int finetune = smp->finetune;
   return func_0012BC90(offset + note, finetune) - func_0012BC90(note, finetune);
 }
+static __forceinline int XmArpeggio3(int offset, int finetune, int note)
+{
+  return func_0012BC90(offset + note, finetune) - func_0012BC90(note, finetune);
+}
+static __forceinline int XmArpeggio4(XmChannel *chan, XmSample *smp, int offset)
+{
+  int finetune = smp->finetune;
+  int note = chan->realNote;
+  return func_0012BC90(note + offset, finetune) - func_0012BC90(note, finetune);
+}
+static __forceinline int XmArpeggio5(int note, int offset, int finetune)
+{
+  return func_0012BC90(note + offset, finetune) - func_0012BC90(note, finetune);
+}
 static __forceinline int XmArpeggio(int offset, int note, int finetune)
 {
   return func_0012BC90(offset + note, finetune) - func_0012BC90(note, finetune);
