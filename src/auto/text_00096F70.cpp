@@ -38,87 +38,67 @@ struct MeshRender { char pad0[0xf4]; MeshData *mesh; VertexBuffer *vbuf; IndexBu
 struct MeshModel { char pad0[0x2c]; MeshRender *render; };
 struct __declspec(align(16)) MeshMatrix { float m[4][4]; };
 
-void _func_00096F70(int param_1)
+void _func_00096F70(MeshModel *model)
 {
-  int func_00096230(int);
-  int *new_var2;
-  void func_00096E40(int);
-  int __stdcall func_0014E3D0(int);
-  int *__stdcall func_0014E420(int, int);
-  int *__stdcall func_0014E390(int);
-  int **func_0009C7A0(int, void *, int);
+  MeshData *func_00096230(MeshRender *);
+  void func_00096E40(MeshModel *);
+  char **func_0009C7A0(MeshModel *, void *, int);
   void func_00131990(void *);
-  int func_0011BF40(int, int);
-  int *new_var;
+  int func_0011BF40(char *, int);
   int func_0011BDD0(int, int);
-  int new_var3;
-  void func_00110060(int, void *);
+  void func_00110060(MeshRender *, MeshMatrix *);
   extern char D_003326AC;
   extern char D_001D6BFC;
   extern char D_001D29C7;
-  int s = *((int *) (param_1 + 0x2c));
+  MeshRender *s = model->render;
   unsigned int i;
   unsigned int j;
-  unsigned int k;
   int *v;
-  int **q;
-  int h;
-  int new_var4;
+  char **name;
   unsigned short *dst;
-  __declspec(align(16)) int buf[15];
-  *((int *) (s + 0xf4)) = func_00096230(s);
-  func_00096E40(param_1);
+  MeshMatrix matrix;
+
+  s->mesh = func_00096230(s);
+  func_00096E40(model);
   __imp__RtlEnterCriticalSection(&D_003326AC);
-  new_var4 = s;
-  h = func_0014E3D0((*((MeshData **) (new_var4 + 0xf4)))->vertCount << 4);
-  D_001D6BFC = 0xf8;
-  *((int *) (new_var4 + D_001D6BFC)) = h;
-  v = func_0014E420(h, 0);
-  new_var3 = new_var4;
-  for (i = 0; i < (*((MeshData **) (new_var4 + 0xf4)))->vertCount; i++)
+  CreateVertexBuffer(s->mesh->vertCount * 16, 0, 0, 0, &s->vbuf);
+  s->vbuf->Lock(0, 0, (unsigned char **)&v, 0);
+  for (i = 0; i < s->mesh->vertCount; i++)
   {
-    v[0] = (*((MeshData **) (new_var4 + 0xf4)))->verts[i * 3];
-    v[1] = (*((MeshData **) (new_var4 + 0xf4)))->verts[(i * 3) + 1];
-    v[2] = (*((MeshData **) (new_var3 + 0xf4)))->verts[(i * 3) + 2];
+    v[0] = s->mesh->verts[i * 3];
+    v[1] = s->mesh->verts[i * 3 + 1];
+    v[2] = s->mesh->verts[i * 3 + 2];
     v[3] = -1;
     v += 4;
   }
-
-  for (k = 0; k < (*((MeshData **) (new_var4 + 0xf4)))->entryCount; k++)
+  for (i = 0; i < s->mesh->entryCount; i++)
   {
-    *((int *) (new_var4 + 0x108)) += (*((MeshData **) (new_var4 + 0xf4)))->entries[k].count;
+    s->total += s->mesh->entries[i].count;
   }
-
-  *((int **) (new_var4 + 0xfc)) = func_0014E390((*((int *) (new_var4 + 0x108))) << 1);
-  *((int *) (new_var4 + 0x108)) = 0;
-  for (j = 0; j < (*((MeshData **) (new_var4 + 0xf4)))->entryCount; j++)
+  CreateIndexBuffer(s->total * 2, 0, 0, 0, &s->ibuf);
+  s->total = 0;
+  for (j = 0; j < s->mesh->entryCount; j++)
   {
-    dst = (unsigned short *) ((*((int *) ((*((int *) (new_var4 + 0xfc))) + 4))) + ((*((int *) (new_var4 + 0x108))) * 2));
-    for (i = 0; i < (*((MeshData **) (new_var4 + 0xf4)))->entries[j].count; i++)
+    dst = s->ibuf->data + s->total;
+    for (i = 0; i < s->mesh->entries[j].count; i++)
     {
-      *dst = (*((MeshData **) (new_var4 + 0xf4)))->entries[j].indices[i];
+      *dst = s->mesh->entries[j].indices[i];
       dst++;
     }
-
-    *((int *) (new_var4 + 0x108)) += (*((MeshData **) (new_var4 + 0xf4)))->entries[j].count;
+    s->total += s->mesh->entries[j].count;
   }
-
-  q = func_0009C7A0(param_1, &D_001D6BFC, 0);
-  if (q == 0)
+  name = func_0009C7A0(model, &D_001D6BFC, 0);
+  if (name == 0)
   {
     for (;;)
     {
-      ;
     }
-
   }
   func_00131990(&D_001D29C7);
-  new_var2 = *q;
-  new_var = new_var2;
-  *((int *) (new_var4 + 0x100)) = func_0011BF40((int) new_var, 0);
-  *((int *) (new_var4 + 0x104)) = func_0011BDD0(*((int *) (new_var4 + 0x100)), 0);
+  s->image = func_0011BF40(*name, 0);
+  s->texture = func_0011BDD0(s->image, 0);
   func_00131990(&D_001D29C7);
   __imp__RtlLeaveCriticalSection(&D_003326AC);
-  func_00110060(*((int *) (param_1 + 0x2c)), buf);
-  *((int *) (new_var4 + 0x118)) = buf[14];
+  func_00110060(model->render, &matrix);
+  s->height = matrix.m[3][1];
 }
