@@ -176,7 +176,8 @@ void func_000D4130(int index)
 }
 void func_000D44A0(void)
 {
-  extern int D_0031ACB4, D_00307DC8, D_0031B7C4;
+  extern volatile int D_0031ACB4;
+  extern int D_00307DC8, D_0031B7C4;
   extern char D_0031B7C8, D_0031ADB8, D_0031AD9C;
   extern Piece_000D44A0 D_0031B3C0[16];
   extern Vec3_000D44A0 D_0031AD40;
@@ -208,13 +209,14 @@ void func_000D44A0(void)
   floorY = camera[13] - 200.0f;
   for (i = 0; i < 16; i++) {
     Piece_000D44A0 *p = &D_0031B3C0[i];
+    Vec3_000D44A0 &vel = p->vel;
     func_00110060(p->handle, world);
     vec3_add(&target, &D_0031AD40, &p->pos);
     switch (p->state) {
     case 0:
-      p->vel.x = 0.0f;
-      p->vel.y = 0.0f;
-      p->vel.z = 0.0f;
+      vel.x = 0.0f;
+      vel.y = 0.0f;
+      vel.z = 0.0f;
       break;
     case 1: {
       Vec3_000D44A0 diff, dir;
@@ -234,7 +236,8 @@ void func_000D44A0(void)
       if (vec3_length(&diff) < len) {
         int j;
         D_0031ADB8++;
-        p->state = 2;
+        _ReadWriteBarrier();
+        *(volatile char *)&p->state = 2;
         sound_play(sound_find(D_0031ACB4, D_001DADD4), 0);
         for (j = 0; j < 2; j++) {
           if (func_0009A880() & 1)
@@ -267,7 +270,7 @@ void func_000D44A0(void)
     case 7: {
       Vec3_000D44A0 drop;
       if (world[13] < floorY) {
-        p->state = 0;
+        *(volatile char *)&p->state = 0;
         sound_play(sound_find(D_0031ACB4, D_001DADB4), 0);
         break;
       }
