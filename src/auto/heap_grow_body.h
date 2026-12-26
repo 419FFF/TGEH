@@ -151,7 +151,7 @@
       heap->Segments[split->SegmentIndex]->LastEntry = split;
       split->Flags = freeFlags;
       split->Size = (unsigned short)freeSize;
-      InsertHeapFreeBlock(heap, split, freeSize);
+      InsertHeapFreeBlockBit(heap, split, freeSize);
       heap->TotalFreeSize += freeSize;
     }
     else
