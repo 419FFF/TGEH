@@ -19,5 +19,6 @@ struct Thrown {
 };
 
 float func_00014A30(int origin, int basis, float *direction, float angle, float *output, float gravity);
+float func_00014C40(int p, int q, int r);
 
 #endif
