@@ -23,37 +23,6 @@ extern int D_00308158;
 extern int D_003251A8;
 
 #define SLOT(sym, i) (*(int *)((char *)&(sym) + (i) * 0x1f0))
-#define DECLS \
-  extern int D_00307D04, D_00314410, D_00314600, D_003147F0, D_003149E0, D_0031441C, D_00314418, D_00314420, D_00314424; \
-  extern int D_00314428, D_00314430, D_00314434, D_0031442C, D_00314438, D_00314440, D_00314444, D_0031443C; \
-  extern int D_00314448, D_00314460, D_0031444C, D_00314464, D_00314504, D_00314508, D_00314510, D_00314514, D_00314518; \
-  extern float D_0031450C; \
-  extern int D_0031460C, D_003147FC, D_00314B20, D_00314B30, D_00314B2C; \
-  extern float D_003143C0, D_003145B0, D_003147A0, D_00314990; \
-  extern int D_00314B3C[3], D_00314B48[3], D_00314310[10]; \
-  extern char D_003143D0; \
-  extern char D_001D93B0, D_001D9398, D_001D9380, D_001D9368, D_001D9360, D_001D9358, D_001D9350, D_001D9348; \
-  extern char D_001D9338, D_001D9328, D_001D9318, D_001D9304, D_001D92F0, D_001D92DC, D_001D92C8, D_001D92B4; \
-  extern char D_001D92A4, D_001D9294, D_001D9284, D_001D29C7, D_001D3BB0, D_001D3BC4, D_001D3BBC, D_001D3BA4, D_001D3B94; \
-  extern char D_001D3B84, D_001D2B20, D_001D3B8C, D_001D3B74, D_001D3B64, D_001D3B54, D_001D3B44, D_001D3B3C; \
-  extern char D_001D9278, D_001D926C, D_001D9264, D_001D925C, D_001D9254, D_001D9240, D_001D922C, D_001D9220; \
-  int func_00116800(int); \
-  int func_0009C590(void *); \
-  int func_0009C6A0(int, void *); \
-  int func_00110060(int, void *); \
-  int func_001100D0(int, void *); \
-  int func_00110300(...); \
-  int func_00110330(int, int); \
-  int vec3_sub(void *, void *, void *); \
-  float func_00131220(float); \
-  int func_00131990(...); \
-  int func_000A1BB0(int, void *); \
-  int func_0009D3E0(int); \
-  int func_0009CBF0(int, void *); \
-  int func_0013E469(...); \
-  int func_0009CBE0(void *); \
-  int func_0009CC90(int, void *); \
-  int func_00116820(void);
 #define FIRST \
   DECLS \
   int root, n, i, *p; \
