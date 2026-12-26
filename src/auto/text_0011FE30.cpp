@@ -306,9 +306,12 @@ void func_00120750(char* camera, int* viewport)
 
     unsigned int planeCount;
     volatile float bounds[4];
+    float left = *(volatile float*)&D_001D2D4C;
+    *(volatile unsigned int*)&planeCount = 6;
+    _ReadWriteBarrier();
     D_003292E4 = camera;
-    bounds[0] = *(volatile float*)&D_001D2D4C / *(volatile float*)(camera + 0xe4);
-    planeCount = 6;
+    left /= *(volatile float*)(camera + 0xe4);
+    bounds[0] = left;
     bounds[1] = *(volatile float*)&D_001D2D4C / *(volatile float*)(camera + 0xe8);
     bounds[2] = *(volatile float*)&D_001D27B0 / *(volatile float*)(camera + 0xe4);
     bounds[3] = *(volatile float*)&D_001D27B0 / *(volatile float*)(camera + 0xe8);
