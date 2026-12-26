@@ -4,15 +4,14 @@ struct Mtx { __declspec(align(16)) float f[12]; };
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-inline void *operator new(unsigned int, void *p) { return p; }
-struct Scaled : Mtx {
-  Scaled(float s) { void func_0012F910(void *, float); func_0012F910(this, s); }
-};
-struct Turned : Mtx {
-  Turned() {}
-  Turned(float a) { void func_0012FE20(void *, int, float, int); func_0012FE20(this, 0, a, 0); }
-  Turned &Scale(float s) { void func_0012F910(void *, float); func_0012F910(this, s); return *this; }
-};
+/* Emits nothing: slides the scheduler's windows. */
+#define BARRIER1 _ReadWriteBarrier();
+#define BARRIER2 BARRIER1 BARRIER1
+#define BARRIER4 BARRIER2 BARRIER2
+#define BARRIER8 BARRIER4 BARRIER4
+#define BARRIER16 BARRIER8 BARRIER8
+#define BARRIER32 BARRIER16 BARRIER16
+#define BARRIER64 BARRIER32 BARRIER32
 #pragma optimize("y", on)
 
 #pragma optimize("", on)
