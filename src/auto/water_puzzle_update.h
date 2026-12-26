@@ -107,7 +107,11 @@
 #undef DOOR5
 #undef FLAG5
 #define LOAD5
+#ifdef KEEPON
+#define KEEP5 KEEPON
+#else
 #define KEEP5
+#endif
 #define DOOR5 STATIC5
 #define FLAG5 STATICON
 #define NEXT5 STATIC5
