@@ -25,6 +25,20 @@ static __forceinline float ClampVal(float x) { if (x > 1.0f) x = 1.0f; else if (
 #define EASE_6(k) CLAMP_T(k) t[k] = (1.0f - t[k]) * (1.0f - t[k]); t[k] = 1.0f - t[k];
 #define EASE_7(k) { CLAMP_T(k) float u = 1.0f - t[k]; t[k] = u * u; t[k] = 1.0f - t[k]; }
 #define EASE_8(k) t[k] = EaseOut(ClampVal(t[k]));
+static __forceinline void ClampEase(float &v) { if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; v = 1.0f - v; v *= v; v = 1.0f - v; }
+static __forceinline void ClampEaseP(float *v) { if (*v > 1.0f) *v = 1.0f; else if (*v < 0.0f) *v = 0.0f; *v = 1.0f - *v; *v *= *v; *v = 1.0f - *v; }
+struct LevelSave_66C20 { unsigned short flags; char pad[0x2b2]; };
+static __forceinline void CountStars(const LevelSave_66C20 *level, int &count) {
+  for (int bit = 0; bit < 8; bit++)
+    if (level->flags & (1 << bit))
+      count++;
+}
+static __forceinline void CountStarsAt(int level, int &count) {
+  extern LevelSave_66C20 D_00310776[];
+  for (int bit = 0; bit < 8; bit++)
+    if (D_00310776[level].flags & (1 << bit))
+      count++;
+}
 #pragma optimize("y", on)
 extern float D_001D27B0, D_00329234, D_002F7790, D_002F7788, D_001D4210, D_002F77A4, D_002F7780, D_001D5724, D_001D29E0, D_001D27B8;
 void func_00066C20(void)
