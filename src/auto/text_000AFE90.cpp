@@ -476,6 +476,7 @@ void func_000B0730(int param_1)
   func_00131990(&D_001D788C);
   D_00313A74 = func_00120BF0(&D_001D8B38);
   D_00313AB8 = func_00120BF0(&D_001D8B2C);
+  _ReadWriteBarrier();
   func_00131990(&D_001D29C7);
   func_000688D0();
   func_00120F80(0x40000000, 0x40000000);
