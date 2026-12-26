@@ -237,6 +237,13 @@ void *func_0013EB10(void *, const void *, unsigned int);
 #pragma optimize("s", on)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+/* Emits nothing: slides the scheduler's windows. */
+#define BARRIER1 _ReadWriteBarrier();
+#define BARRIER2 BARRIER1 BARRIER1
+#define BARRIER4 BARRIER2 BARRIER2
+#define BARRIER8 BARRIER4 BARRIER4
+#define BARRIER16 BARRIER8 BARRIER8
+#define BARRIER32 BARRIER16 BARRIER16
 Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned long reserveSize, unsigned long commitSize, void *lock, HeapParameters *parameters)
 {
     unsigned long headerSize;
