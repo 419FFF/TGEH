@@ -71,26 +71,41 @@ int __stdcall func_00147E12(unsigned int *hdr, char *name, int asTexture)
   unsigned int *format = &hdr[3];
   {
     int w, h, d, levels;
-    unsigned int dim = (*format & 0xf0) >> 4;
-    unsigned char cube = (*format & 4) != 0;
-    unsigned char volume = dim == 3 && !cube;
+    unsigned int fmt = *(volatile unsigned int *)format;
+    unsigned int dim = (fmt & 0xf0) >> 4;
+    unsigned char cube = ((unsigned char)fmt >> 2) & 1;
+    unsigned char volume;
+    switch (dim)
+    {
+    case 2:
+      d = 1;
+      break;
+    case 3:
+      d = 2;
+      break;
+    }
+    if (dim == 3 && !cube)
+      volume = 1;
+    else
+      volume = 0;
     if (hdr[4] == 0)
     {
-      levels = (*format & 0xf0000) >> 16;
-      w = 1 << ((*format & 0xf00000) >> 20);
-      h = 1 << ((*format & 0xf000000) >> 24);
+      fmt = *format;
+      levels = (fmt & 0xf0000) >> 16;
+      w = 1 << ((fmt & 0xf00000) >> 20);
+      h = 1 << ((fmt & 0xf000000) >> 24);
       d = 1 << ((*format & 0xf0000000) >> 28);
     }
     else
     {
+      levels = 1;
       w = (hdr[4] & 0xfff) + 1;
       h = ((hdr[4] & 0xfff000) >> 12) + 1;
       d = 1;
-      levels = 1;
     }
     {
       unsigned int junk;
-      size = func_001647DD(w, h, d, levels, (*format & 0xff00) >> 8, 0, cube, volume, &junk, &junk);
+      size = func_001647DD(w, h, d, levels, ((unsigned char *)format)[1], 0, cube, volume, &junk, &junk);
     }
   }
   unsigned int written;
@@ -115,7 +130,7 @@ int __stdcall func_00147E12(unsigned int *hdr, char *name, int asTexture)
   func_0010BB8D(file, &zero, 4, &written, 0);
   zero = 0;
   func_0010BB8D(file, &zero, 4, &written, 0);
-  func_0010BB8D(file, format, 8, &written, 0);
+  func_0010BB8D(file, &hdr[3], 8, &written, 0);
   char *data = (char *)(hdr[1] | 0x80000000);
   char pad[0x800];
   if (type != 0x40000 && !asTexture)
