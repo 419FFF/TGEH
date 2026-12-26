@@ -65,7 +65,7 @@ void func_00105990(void)
             break;
         }
         col[3] = g->alpha * (1.0f / 255.0f);
-        func_0011E4A0(g->x, g->y, g->w, g->h + 10.0f, uv, uv + 2, col, 1.0f);
+        func_0011E4A0(((Glyph *)D_00325098)[i].x, ((Glyph *)D_00325098)[i].y, ((Glyph *)D_00325098)[i].w, ((Glyph *)D_00325098)[i].h + 10.0f, uv, uv + 2, col, 1.0f);
     }
     *(short *)(D_003250E8 + 0x2a) -= 1;
 }
