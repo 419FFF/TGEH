@@ -1020,8 +1020,7 @@
     "-/arch:SSE"
   ],
   "src/auto/text_00118240.cpp": [
-    "/GS",
-    "/GR"
+    "/GS"
   ],
   "src/auto/text_001191B0.cpp": [
     "/GS"
@@ -1059,6 +1058,9 @@
     "/Ox"
   ],
   "src/auto/text_0011FCC0.cpp": [
+    "-/arch:SSE"
+  ],
+  "src/auto/text_0011FE30.cpp": [
     "-/arch:SSE"
   ],
   "src/auto/text_00120FA0.cpp": [
