@@ -466,6 +466,7 @@ void func_000C85E0(void)
         D_003163F0[i].f1C *= -1.0f;
       D_003163F0[i].active = 1;
       D_003163EC = 0.0f;
+      _ReadWriteBarrier();
       int obj = D_003163F0[i].obj;
       int anim = func_001031C0(obj, D_001D9444);
       func_00103990(anim, 0);
