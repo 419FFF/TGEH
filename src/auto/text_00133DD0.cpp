@@ -1,5 +1,7 @@
 #include "common.h"
 #include "render_state.h"
+/* This file has its own func_001339F0 (below): here the compiler inlines it where its budget allows. */
+#define func_001339F0 func_001339F0_noinline
 #include "texture_stage.h"
 
 /* 1 function from 0x00133DD0 to 0x00133F22, found by Ghidra. */
