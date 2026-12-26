@@ -42,7 +42,9 @@ extern "C++" void func_0009D8D0(int);
 extern "C++" void func_0009D9E0(int);
 extern "C++" void func_000D3550(void);
 extern "C++" void func_00110060(int, void *);
-extern "C++" void func_001105E0(int, void *, float);
+extern "C++" void func_001105E0(int, void *, int);
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C++" void func_00110000(int);
 
 /* Moves a model to the root's position, lowered to the floor (func_000D3780 inlined). */
