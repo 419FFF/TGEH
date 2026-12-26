@@ -331,6 +331,7 @@ static __forceinline void LinkAfterHeapEntryUnits(Heap *heap, HeapFreeEntry *ent
 #pragma optimize("s", on)
 unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeEntry *busy, unsigned long size, unsigned long index)
 {
+  unsigned char unused;
   unsigned char entryFlags;
   unsigned char freeFlags;
   unsigned long freeSize;
@@ -381,21 +382,23 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   }
   if (entryFlags & 2)
     *(busy + index - 1) = *(busy + busy->Size - 1);
+  WEIGH(index & 2)
+  unused = (unsigned char)((index << 4) - size);
+  WEIGH(index)
+  busy->Size = (unsigned short)index;
+  busy->unk6[0] = unused;
   if (freeSize == 0)
   {
     unsigned char last = freeFlags & 0x10;
-    busy->Size = (unsigned short)index;
-    busy->unk6[0] = (unsigned char)((index << 4) - size);
     busy->Flags |= last;
     if (!last)
-      (busy + busy->Size)->PreviousSize = busy->Size;
+      (busy + busy->Size)->PreviousSize = (unsigned short)index;
     else
       heap->Segments[busy->SegmentIndex]->LastEntry = busy;
   }
   else
   {
-    busy->Size = (unsigned short)index;
-    busy->unk6[0] = (unsigned char)((index << 4) - size);
+    WEIGH(index)
     split = busy + index;
     split->PreviousSize = (unsigned short)index;
     split->SegmentIndex = busy->SegmentIndex;
@@ -421,7 +424,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
       else
       {
         freeFlags = split2->Flags;
-        RemoveHeapFreeBlock(heap, split2);
+        RemoveHeapFreeEntry(heap, split2);
         heap->TotalFreeSize -= split2->Size;
         freeSize += split2->Size;
         split->Flags = freeFlags;
