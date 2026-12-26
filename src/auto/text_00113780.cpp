@@ -292,12 +292,12 @@ void _func_00113F50(unsigned int *p1, int *p2, unsigned int p3, int **p4, int *p
             mask--;
             func_0012AE40(((int **)p4)[mask][bone], layers[mask].frame, &pose);
             func_0012AE40(((int **)p4)[mask][bone], layers[mask].nextFrame, &nextPose);
-            if (layers[mask].weight + layers[mask].nextWeight > D_001D3340) {
+            if (animWeight(layers[mask]) > D_001D3340) {
                 func_0012FA20(result.m[0], pose.m[0], layers[mask].weight, nextPose.m[0], layers[mask].nextWeight);
             } else {
                 func_0012FA20(temp.m[0], pose.m[0], layers[mask].weight, nextPose.m[0], layers[mask].nextWeight);
                 func_0012AE40(p2[set + bone], p3, &pose);
-                func_0012FA20(result.m[0], temp.m[0], 1.0f, pose.m[0], D_001D27B0 - (layers[mask].weight + layers[mask].nextWeight));
+                func_0012FA20(result.m[0], temp.m[0], 1.0f, pose.m[0], D_001D27B0 - animWeight(layers[mask]));
             }
             break;
         case 3:
@@ -312,12 +312,12 @@ void _func_00113F50(unsigned int *p1, int *p2, unsigned int p3, int **p4, int *p
             }
             func_0012AE40(((int **)p4)[1][bone], layers[1].frame, &poseA);
             func_0012AE40(((int **)p4)[1][bone], layers[1].nextFrame, &poseB);
-            if (layers[1].weight + layers[1].nextWeight > D_001D3340) {
+            if (animWeight(layers[1]) > D_001D3340) {
                 func_0012FA20(blendB.m[0], poseA.m[0], layers[1].weight, poseB.m[0], layers[1].nextWeight);
             } else {
                 func_0012FA20(temp2.m[0], poseA.m[0], layers[1].weight, poseB.m[0], layers[1].nextWeight);
                 func_0012AE40(p2[set + bone], p3, &poseA);
-                func_0012FA20(blendB.m[0], temp2.m[0], 1.0f, poseA.m[0], D_001D27B0 - (layers[1].weight + layers[1].nextWeight));
+                func_0012FA20(blendB.m[0], temp2.m[0], 1.0f, poseA.m[0], D_001D27B0 - animWeight(layers[1]));
             }
             func_0012FA20(result.m[0], blendA.m[0], p6, blendB.m[0], D_001D27B0 - p6);
             break;
@@ -336,9 +336,12 @@ void _func_00113F50(unsigned int *p1, int *p2, unsigned int p3, int **p4, int *p
         }
     }
     for (i = 0; i < model->boneCount; i++) {
+        float *out = &p9[i * 12];
         func_0012F250(&result, model->bones[i].inverse, &world[i]);
-        setMtx34(((AnimMatrix34 *)p9)[i].m, result.m[0][0], result.m[0][1], result.m[0][2], result.m[1][0], result.m[1][1], result.m[1][2],
-                 result.m[2][0], result.m[2][1], result.m[2][2], result.m[3][0], result.m[3][1], result.m[3][2]);
+        out[0] = result.m[0][0]; out[1] = result.m[0][1]; out[2] = result.m[0][2];
+        out[4] = result.m[1][0]; out[5] = result.m[1][1]; out[6] = result.m[1][2];
+        out[8] = result.m[2][0]; out[9] = result.m[2][1]; out[10] = result.m[2][2];
+        out[3] = result.m[3][0]; out[7] = result.m[3][1]; out[11] = result.m[3][2];
     }
 }
 #pragma optimize("y", off)
