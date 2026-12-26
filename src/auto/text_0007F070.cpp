@@ -1,5 +1,8 @@
 /* 9 functions from 0x0007E720 to 0x0007F4B4, found by Ghidra. */
 #include "common.h"
+
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include "ghidra.h"
 
 struct V3_7ED60 { float x, y, z; };
