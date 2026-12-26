@@ -231,7 +231,6 @@ unsigned short *__stdcall func_0010CCE3(unsigned short *p) { if(*((unsigned char
 unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeEntry *busy, unsigned long size, unsigned long index)
 {
   unsigned char entryFlags;
-  unsigned char new_var;
   unsigned char freeFlags;
   unsigned long freeSize;
   unsigned long oldSize;
