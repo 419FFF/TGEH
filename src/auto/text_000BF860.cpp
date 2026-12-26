@@ -4,6 +4,7 @@ struct Mtx { __declspec(align(16)) float f[12]; };
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+#define BARRIER4 _ReadWriteBarrier(); _ReadWriteBarrier(); _ReadWriteBarrier(); _ReadWriteBarrier();
 #pragma optimize("y", on)
 
 #pragma optimize("", on)
