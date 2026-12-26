@@ -24,6 +24,12 @@ static __forceinline float Clamp01(float v)
     return v;
 }
 
+#define EASE_M(k) { float v = t[k]; if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; v = 1.0f - v; v = v * v; t[k] = 1.0f - v; }
+#define EASE_S(k) { float v = t[k]; if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; t[k] = 1.0f - (1.0f - v) * (1.0f - v); }
+#define EASE_V(k) v = t[k]; if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; v = 1.0f - v; v = v * v; v = 1.0f - v; t[k] = v;
+#define EASE_C(k) { float v = 1.0f - Clamp01(t[k]); v *= v; t[k] = 1.0f - v; }
+#define EASE_D(k) { float v = t[k]; if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; float u = 1.0f - v; u = u * u; t[k] = 1.0f - u; }
+
 static __forceinline int LevelFlags(int level)
 {
     extern unsigned char D_00310776[];
