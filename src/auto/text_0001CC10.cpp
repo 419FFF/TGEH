@@ -155,42 +155,79 @@ Obj1D160 *func_0001D160(Obj1D160 *param_1)
   func_000688D0(obj->f2c);
   return obj;
 }
-void func_0001D2D0(unsigned param){
- int object_get_property(...),func_0013E469(...);
- void func_0011CE20(void*,float);void func_0011CE10(void*,float);void func_0011CE30(void*,float,float);void func_0011CE50(void*,float,float,float,float);void func_0011CF30(void*,float,float);void func_0011CF80(void*,float);void func_0011CF90(void*,unsigned,float,float,float);void func_0011CFC0(void*,float);
- unsigned object=param;char *data=*(char**)(object+0x110);unsigned *p;float b;float c,d;char name[32];
- extern char D_001D30A4,D_001D3098,D_001D308C,D_001D3080,D_001D307C,D_001D3078,D_001D3074,D_001D3070,D_001D306C,D_001D3068,D_001D3064,D_001D305C,D_001D3054,D_001D304C,D_001D3044,D_001D303C;
- p=(unsigned*)object_get_property(object,&D_001D30A4,0);if(p){unsigned bits=*p;*(volatile unsigned*)&param=bits;func_0011CE20(data+0x54,*(float*)&bits);}
- p=(unsigned*)object_get_property(object,&D_001D3098,0);if(p){unsigned bits=*p;*(volatile unsigned*)&param=bits;func_0011CE10(data+0x54,*(float*)&bits);}
- *(float*)&param=*(float*)(data+0x60);b=*(float*)(data+0x64)+*(float*)(data+0x60);
- p=(unsigned*)object_get_property((short)object,&D_001D308C,0);if(p)*(volatile unsigned*)&param=*p;
- p=(unsigned*)object_get_property(object,&D_001D3080,0);if(p)b=*(float*)p;
- register void *handle=data+0x54;
- func_0011CE30(handle,*(float*)&param,b);
- *(float*)&param=*(float*)(data+0x6c);b=*(float*)(data+0x70);c=*(float*)(data+0x74);d=*(float*)(data+0x78);
- p=(unsigned*)object_get_property(object,&D_001D307C,0);if(p)*(volatile unsigned*)&param=*p;
- p=(unsigned*)object_get_property(object,&D_001D3078,0);if(p)b=*(float*)p;
- p=(unsigned*)object_get_property(object,&D_001D3074,0);if(p)c=*(float*)p;
- p=(unsigned*)object_get_property(object,&D_001D3070,0);if(p)d=*(float*)p;
- func_0011CE50(handle,*(float*)&param,b,c,d);
- *(float*)&param=*(float*)(data+0x7c);b=*(float*)(data+0x80);
- p=(unsigned*)object_get_property(object,&D_001D306C,0);if(p)*(volatile unsigned*)&param=*p;
- p=(unsigned*)object_get_property(object,&D_001D3068,0);if(p)b=*(float*)p;
- func_0011CF30(handle,*(float*)&param,b);
- p=(unsigned*)object_get_property(object,&D_001D3064,0);if(p){unsigned bits=*p;*(volatile unsigned*)&param=bits;func_0011CF80(handle,*(float*)&bits);}
- unsigned index=0;unsigned *current=(unsigned*)(data+0x90);
- do{
- func_0013E469(name,&D_001D305C,index);p=(unsigned*)object_get_property(object,name,0);
- if(p){
- *(float*)&param=((float*)current)[-1];b=((float*)current)[0];c=((float*)current)[1];
- func_0013E469(name,&D_001D3054,index);p=(unsigned*)object_get_property(object,name,0);if(p)*(volatile unsigned*)&param=*p;
- func_0013E469(name,&D_001D304C,index);p=(unsigned*)object_get_property(object,name,0);if(p)b=*(float*)p;
- func_0013E469(name,&D_001D3044,index);p=(unsigned*)object_get_property(object,name,0);if(p)c=*(float*)p;
- func_0011CF90(handle,index,*(float*)&param,b,c);
- }
- index++;current+=12;
- }while(index<4);
- p=(unsigned*)object_get_property(object,&D_001D303C,0);if(p){unsigned bits=*p;*(volatile unsigned*)&param=bits;func_0011CFC0(handle,*(float*)&bits);}
+void func_0001D2D0(int object)
+{
+  float *func_0009C7A0(...);
+  int func_0013E469(...);
+  void func_0011CE20(void *, float);
+  void func_0011CE10(void *, float);
+  void func_0011CE30(void *, float, float);
+  void func_0011CE50(void *, float, float, float, float);
+  void func_0011CF30(void *, float, float);
+  void func_0011CF80(void *, float);
+  void func_0011CF90(void *, unsigned, float, float, float);
+  void func_0011CFC0(void *, float);
+  extern char D_001D30A4, D_001D3098, D_001D308C, D_001D3080, D_001D307C, D_001D3078, D_001D3074, D_001D3070;
+  extern char D_001D306C, D_001D3068, D_001D3064, D_001D305C, D_001D3054, D_001D304C, D_001D3044, D_001D303C;
+  struct Prop {
+    static __forceinline bool Get(int object, const char *name, float *out)
+    {
+      float *func_0009C7A0(...);
+      float *p = func_0009C7A0(object, name, 0);
+      if (p) {
+        *out = *p;
+        return true;
+      }
+      return false;
+    }
+  };
+  char *data = *(char **)(object + 0x110);
+  float a, b, c, d;
+  char name[32];
+  unsigned i;
+
+  if (Prop::Get(object, &D_001D30A4, &a))
+    func_0011CE20(data + 0x54, a);
+  if (Prop::Get(object, &D_001D3098, &a))
+    func_0011CE10(data + 0x54, a);
+  a = *(float *)(data + 0x60);
+  b = *(float *)(data + 0x64) + *(float *)(data + 0x60);
+  Prop::Get(object, &D_001D308C, &a);
+  Prop::Get(object, &D_001D3080, &b);
+  func_0011CE30(data + 0x54, a, b);
+  a = *(float *)(data + 0x6c);
+  b = *(float *)(data + 0x70);
+  c = *(float *)(data + 0x74);
+  d = *(float *)(data + 0x78);
+  Prop::Get(object, &D_001D307C, &a);
+  Prop::Get(object, &D_001D3078, &b);
+  Prop::Get(object, &D_001D3074, &c);
+  Prop::Get(object, &D_001D3070, &d);
+  func_0011CE50(data + 0x54, a, b, c, d);
+  a = *(float *)(data + 0x7c);
+  b = *(float *)(data + 0x80);
+  Prop::Get(object, &D_001D306C, &a);
+  Prop::Get(object, &D_001D3068, &b);
+  func_0011CF30(data + 0x54, a, b);
+  if (Prop::Get(object, &D_001D3064, &a))
+    func_0011CF80(data + 0x54, a);
+  for (i = 0; i < 4; i++) {
+    func_0013E469(name, &D_001D305C, i);
+    if (func_0009C7A0(object, name, 0)) {
+      a = *(float *)(data + 0x8c + i * 0x30);
+      b = *(float *)(data + 0x90 + i * 0x30);
+      c = *(float *)(data + 0x94 + i * 0x30);
+      func_0013E469(name, &D_001D3054, i);
+      Prop::Get(object, name, &a);
+      func_0013E469(name, &D_001D304C, i);
+      Prop::Get(object, name, &b);
+      func_0013E469(name, &D_001D3044, i);
+      Prop::Get(object, name, &c);
+      func_0011CF90(data + 0x54, i, a, b, c);
+    }
+  }
+  if (Prop::Get(object, &D_001D303C, &a))
+    func_0011CFC0(data + 0x54, a);
 }
 #pragma optimize("", on)
 
