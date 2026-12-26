@@ -2,21 +2,214 @@
 #include "common.h"
 
 extern "C" void* __cdecl memset(void*,int,unsigned int);
+
+/* Clamps to 0..1 and eases out. */
+static inline float EaseOut(float v)
+{
+    if (v > 1.0f)
+        v = 1.0f;
+    else if (v < 0.0f)
+        v = 0.0f;
+    v = 1.0f - v;
+    v = v * v;
+    return 1.0f - v;
+}
+
+static inline double EaseOutD(double v)
+{
+    if (v > 1.0f)
+        v = 1.0f;
+    else if (v < 0.0f)
+        v = 0.0f;
+    v = 1.0f - v;
+    v = v * v;
+    return 1.0f - v;
+}
+
+struct NameBuffer { char text[32]; };
+
 extern float D_001D27B0, D_00329234, D_002F7790, D_002F7788, D_001D4210, D_002F77A4, D_002F7780, D_001D5724, D_001D29E0, D_001D27B8;
-void func_00066C20(void) {
-    volatile char frame[257];
-    volatile double mix = (D_002F7788 * D_00329234 + D_002F7790 * (D_001D27B0 - D_00329234)) * D_001D4210;
-    double f = (D_002F7780 * D_00329234 + D_002F77A4 * (D_001D27B0 - D_00329234)) * D_001D5724;
-    volatile float out[6];
-    double v=f;
-#define CLAMP(vv) if ((vv)>D_001D27B0) (vv)=D_001D27B0; else if ((vv)<D_001D27B8) (vv)=D_001D27B8
-    CLAMP(v); out[0]=(float)(D_001D27B0-(D_001D27B0-v)*(D_001D27B0-v));
-    v=f-D_001D29E0; CLAMP(v); out[1]=(float)(D_001D27B0-(D_001D27B0-v)*(D_001D27B0-v));
-    v=f-D_001D29E0-D_001D29E0; CLAMP(v); out[2]=(float)(D_001D27B0-(D_001D27B0-v)*(D_001D27B0-v));
-    v=f-D_001D29E0-D_001D29E0-D_001D29E0; CLAMP(v); out[3]=(float)(D_001D27B0-(D_001D27B0-v)*(D_001D27B0-v));
-    v=f-D_001D29E0-D_001D29E0-D_001D29E0-D_001D29E0; CLAMP(v); out[4]=(float)(D_001D27B0-(D_001D27B0-v)*(D_001D27B0-v));
-    v=f-D_001D29E0-D_001D29E0-D_001D29E0-D_001D29E0-D_001D29E0; CLAMP(v); out[5]=(float)(D_001D27B0-(D_001D27B0-v)*(D_001D27B0-v));
-    frame[0]=(char)mix;
+void func_00066C20(void)
+{
+  int func_0011BDD0(int, int);
+  void func_00133F30(int *);
+  void func_001378E0(int, int);
+  void func_00066A50(float *, float *, float *, float *);
+  void func_00137AB0(void);
+  void func_00120E70(float, float, float, float);
+  void func_00120E20(float, float, float, float);
+  void func_00120E00(int);
+  void func_00120EA0(int, int, int, int);
+  void func_00120ED0(int, int);
+  void func_00120F60(float);
+  void func_00120F70(float);
+  void func_00120F80(float, float);
+  void func_00120E50(float, float);
+  int func_0013E469(char *, const char *, ...);
+  void func_00121990(const char *, ...);
+  char *func_000AFD10(const char *);
+  float func_001219C0(const char *, ...);
+  int func_00131410(float);
+  extern int D_002F7784, D_002F7798, D_00313A74;
+  extern unsigned char D_002F778C;
+  extern unsigned char D_00310776[];
+  char name[32];
+  int state[21];
+  int state2[21];
+  float rect[4];
+  float uv1[2];
+  float uv0[2];
+  float t[6];
+  float color[4];
+  float mix, w, glow, fade;
+  int i, count, total, time;
+
+  mix = (D_002F7790 * (1.0f - D_00329234) + D_002F7788 * D_00329234) * 0.025f;
+  t[0] = (D_002F77A4 * (1.0f - D_00329234) + D_002F7780 * D_00329234) * D_001D5724;
+  for (i = 1; i < 6; i++)
+    t[i] = t[i - 1] - 0.1f;
+  for (i = 0; i < 6; i++) {
+    float v = t[i];
+    if (v > 1.0f)
+      v = 1.0f;
+    else if (v < 0.0f)
+      v = 0.0f;
+    v = 1.0f - v;
+    v = v * v;
+    t[i] = 1.0f - v;
+  }
+  memset(state, 0, sizeof(state));
+  state[0] = 1;
+  state[1] = 1;
+  state[2] = func_0011BDD0(D_002F7784, 0);
+  state[6] = 3;
+  state[10] = 4;
+  state[11] = 5;
+  state[12] = 0;
+  state[18] = 6;
+  state[17] = 0;
+  state[19] = 2;
+  func_00133F30(state);
+  color[0] = 1.0f;
+  color[1] = 1.0f;
+  color[2] = 1.0f;
+  color[3] = 1.0f;
+  uv0[0] = 180.0f / 255.0f;
+  uv0[1] = 0.0f;
+  uv1[0] = 216.0f / 255.0f;
+  uv1[1] = 63.0f / 255.0f;
+  for (i = 0; i < 6; i++) {
+    func_001378E0(8, 3);
+    rect[0] = 60.0f - (1.0f - t[i]) * 120.0f;
+    rect[1] = i * 60.0f + 50.0f;
+    rect[2] = rect[0] + 30.0f;
+    rect[3] = rect[1] + 40.0f;
+    func_00066A50(color, rect, uv0, uv1);
+    func_00137AB0();
+  }
+  --*(short *)(D_002F7784 + 0x2a);
+  fade = mix;
+  if (mix > 1.0f)
+    fade = 1.0f;
+  color[3] = 0.0f;
+  if (mix > 1.0f) {
+    float v = mix - 1.0f;
+    color[3] = v - 1.5f;
+    if (color[3] < 0.0f)
+      color[3] = 0.0f;
+    else if (color[3] > 1.0f) {
+      D_002F778C = 1;
+      color[3] = 1.0f;
+    }
+    if (v > 1.0f)
+      v = 1.0f;
+    mix = 0.4f;
+    glow = v * v;
+    fade = 1.0f - glow;
+  } else {
+    float v = (mix - 0.5f) * 2.0f;
+    glow = 0.0f;
+    if (v < 0.0f)
+      mix = v + 1.0f;
+    else
+      mix = (1.0f - v) * 0.6f + 0.4f;
+  }
+  w = (1.0f - fade) * 0.6f + 0.4f;
+  func_00120E70(1.0f, 1.0f, 1.0f, w);
+  func_00120E20(0.0f, 0.0f, 640.0f, 480.0f);
+  func_00120E00(D_00313A74);
+  func_00120EA0(0, 0, 1, 0);
+  func_00120ED0(4, 5);
+  func_00120F60(1.0f);
+  func_00120F70(1.0f);
+  func_00120F80(2.0f, 2.0f);
+  count = 1;
+  total = 0;
+  for (i = 0; i < 6; i++) {
+    int flags = *(unsigned short *)(D_00310776 + i * 0x2b4);
+    if (flags & 1) count++;
+    if (flags & 2) count++;
+    if (flags & 4) count++;
+    if (flags & 8) count++;
+    if (flags & 0x10) count++;
+    if (flags & 0x20) count++;
+    if (flags & 0x40) count++;
+    if (flags & 0x80) count++;
+    int max = i != 0 ? 8 : 5;
+    float frac = (float)count / (float)max;
+    func_00120E70((1.0f - frac) * 0.8f + 0.2f, frac * 0.8f + 0.2f, 0.2f, w * w * t[i]);
+    func_0013E469(name, "%d/%d", count, max);
+    float y = i * 60.0f + 50.0f;
+    float slide = 1.0f - t[i];
+    func_00120E50(slide * 120.0f + 540.0f, y);
+    func_00121990(name);
+    func_0013E469(name, "LEVEL%d_NAME", i);
+    func_00120E50(120.0f, y - slide * 180.0f);
+    func_00121990(func_000AFD10(name));
+    total += count;
+    count = 0;
+  }
+  time = func_00131410((float)total * (1.0f / 45.0f) * 100.0f);
+  func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
+  func_00120EA0(1, 1, 1, 0);
+  float size = mix * 5.0f;
+  func_00120F60(size);
+  func_00120F70(size);
+  func_00120E50(320.0f, glow * 180.0f + 240.0f);
+  func_00121990("%d%%", time);
+  memset(state2, 0, sizeof(state2));
+  state2[0] = 2;
+  state2[1] = 2;
+  state2[2] = func_0011BDD0(D_002F7798, 0);
+  state2[6] = 3;
+  state2[10] = 4;
+  state2[11] = 5;
+  state2[12] = 0;
+  state2[18] = 6;
+  state2[17] = 0;
+  state2[19] = 2;
+  func_00133F30(state2);
+  func_001378E0(8, 7);
+  color[0] = 1.0f;
+  color[1] = 1.0f;
+  color[2] = 1.0f;
+  uv0[0] = 0.0f;
+  uv0[1] = 0.0f;
+  uv1[0] = 0.25f;
+  uv1[1] = 0.25f;
+  rect[0] = 570.0f;
+  rect[1] = 420.0f;
+  rect[2] = 600.0f;
+  rect[3] = 450.0f;
+  func_00066A50(color, rect, uv0, uv1);
+  func_00137AB0();
+  --*(short *)(D_002F7798 + 0x2a);
+  func_00120E70(1.0f, 1.0f, 1.0f, color[3]);
+  func_00120EA0(0, 1, 1, 0);
+  func_00120F60(0.7f);
+  func_00120F70(0.7f);
+  func_00120E50(560.0f - func_001219C0(func_000AFD10("CONTINUE")), 435.0f);
+  func_00121990(func_000AFD10("CONTINUE"));
 }
 
 extern "C" void* __cdecl memset(void*,int,unsigned int);
