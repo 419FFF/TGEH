@@ -329,6 +329,7 @@ void __cdecl _func_000BEE40(char param_1, float param_2)
         m.pos.z = a.z;
         vec3_rotate(&b, &m);
         _func_0012E650(&m.pos, &b);
+        _ReadWriteBarrier();_ReadWriteBarrier();_ReadWriteBarrier();_ReadWriteBarrier();
         _func_00110060(((ShotOwner *)g_player)->node, &playerMatrix);
         m.pos.y -= 30.0f;
         playerMatrix.pos.y = m.pos.y;
