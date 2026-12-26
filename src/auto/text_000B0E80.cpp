@@ -55,6 +55,18 @@ static __declspec(noinline) int _func_000B0F40(int input, int *out)
     return 0;
 }
 
+/* The check _func_000B1AC0 (the only caller of _func_000B0F40) makes each time: both were in one original
+   file, where _func_000B0F40 is static and so takes its arguments in registers. */
+int _func_000B1AC0_state_check(int obj)
+{
+    extern int D_00313DAC;
+    int differs;
+    int r = _func_000B0F40(obj, &differs);
+    if (r == 0 && differs != 0)
+        D_00313DAC = 300;
+    return r;
+}
+
 extern int D_00313DAC, D_00313D88, D_00313B90, D_00313B54, D_00313B88, D_00313BA8;
 int _func_00077180(...);
 extern int D_00313DAC, D_00313BA8, D_00313B90, D_00313D88, D_00313B54, D_00313B88;
