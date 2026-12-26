@@ -143,6 +143,7 @@ struct RowV { float v[4]; char pad[0x1f0 - 16]; };
 #define LB(sym) { float *d = (float *)&SLOT(sym, i); float *s = &m1[12]; for (k = 0; k < 4; k++) d[k] = s[k]; }
 #define LC(sym) { float *d = (float *)&SLOT(sym, i); for (k = 0; k < 4; k++) d[k] = m1[12 + k]; }
 #define LD(sym) for (k = 0; k < 4; k++) *(float *)((char *)&sym + i * 0x1f0 + k * 4) = m1[12 + k];
+#define VF(x) (*(volatile float *)&(x))
 #define X4 B B B B
 #define FLT(x) (*(float *)&(x))
 #define S1 C1(VOL, INT, VOL, INT, VOL, INT, VOL, INT, VOL)
