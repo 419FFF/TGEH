@@ -50,7 +50,6 @@ void func_00028F60(int param_1)
     int *child;
     int model;
     float dt;
-    Vec2 min, max;
     Vec3 offset;
     Matrix matrix;
 
@@ -64,7 +63,7 @@ void func_00028F60(int param_1)
             dt = D_0032923C - object->lastTime;
             object->lastTime = D_0032923C;
         }
-        if (object->type != (int)0xFFFF) {
+        if (object->type != (int)&D_0000FFFF) {
             func_0011FED0(object->model, &matrix);
             switch (object->type) {
             case 0:
@@ -103,6 +102,7 @@ void func_00028F60(int param_1)
                     func_00028EF0(object->model, (unsigned int)&matrix, 1, 0);
                     if ((double)D_001D27B8 == (double)object->timer) {
                         if (object->minX < D_001D2888) {
+                            Vec2 min, max;
                             min.x = object->minX;
                             min.y = object->minY;
                             max.x = object->maxX;
