@@ -9,6 +9,8 @@ struct S_00318E40 { int h0; unsigned char active; char pad5[7]; int hC; int pad1
 struct __declspec(align(16)) MtxCC5F0 { float m[16]; };
 extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcat)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 #pragma optimize("y", on)
 
