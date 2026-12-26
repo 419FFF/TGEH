@@ -133,34 +133,37 @@ static __forceinline void Vertex_8FC60(float x, float y, float z)
   D_00332738.z = z;
 }
 
+static __forceinline void VertexV_8FC60(V3 pos)
+{
+  extern V3 D_00332738;
+  int func_00137A20(...);
+  func_00137A20();
+  D_00332738 = pos;
+}
+
 void func_0008FC60(void)
 {
   extern int D_00304144;
   extern char D_00303C28;
   extern unsigned char D_00302E80[];
-  extern V3 D_00332738;
   int func_0012F120(...);
   int func_001364D0(...);
   int func_00138440(...);
   int func_00133F30(...);
   int func_001378E0(...);
   int func_00137870(float, float, float, float);
-  int vec3_rotate(...);
-  int func_00137A20(...);
+  int func_0012F610(...);
   int func_00137A60(...);
   int func_00137A90(float, float);
   int func_00137AB0(...);
-  __m128 dummy = _mm_setzero_ps();
+  __declspec(align(16)) float mtx[16];
   unsigned char *p;
   float a, b;
-  int uVar6, n;
+  int colour, n;
   unsigned char last;
-  float c1, c2, c3, c4;
-  V4 v0, v1, v2, v3;
-  float ox, oy;
-  V3 off;
-  V3 t;
-  char mtx[76];
+  float u0, v0, u1, v1;
+  V4 q0, q1, q2, q3;
+  float ox, oy, oz;
 
   last = 8;
   if (D_00304144 != 0) {
@@ -169,53 +172,47 @@ void func_0008FC60(void)
     func_00138440(0);
     func_00133F30(&D_00303C28);
     func_001378E0(3, 7);
-    n = 0;
-    if (0 < D_00304144) {
-      p = D_00302E80;
-      do {
-        if (last != *p) {
-          switch (*p) {
-          case 0: c3 = 0.0f; c2 = 0.0f; c1 = 0.5f; c4 = 0.5f; break;
-          case 1: c2 = 0.0f; c4 = 0.5f; goto L;
-          case 2: c3 = 0.0f; c2 = 0.5f; c1 = 0.5f; c4 = 1.0f; break;
-          case 3: c2 = 0.5f; c4 = 1.0f;
-          L: c3 = 0.5f; c1 = 1.0f;
-          }
-          last = *p;
+    for (n = 0, p = D_00302E80; n < D_00304144; n++, p += 0x70) {
+      if (last != *p) {
+        switch (*p) {
+        case 0: u0 = 0.0f; v0 = 0.0f; u1 = 0.5f; v1 = 0.5f; break;
+        case 1: v0 = 0.0f; v1 = 0.5f; goto right;
+        case 2: u0 = 0.0f; v0 = 0.5f; u1 = 0.5f; v1 = 1.0f; break;
+        case 3: v0 = 0.5f; v1 = 1.0f;
+        right: u0 = 0.5f; u1 = 1.0f;
         }
-        a = *(float *)(p - 0x4c) * *(float *)(p - 0x4c);
-        b = *(float *)(p - 0x50) - a * *(float *)(p - 0x50);
-        uVar6 = func_00137870(a * *(float *)(p - 0x60), a * *(float *)(p - 0x5c), a * *(float *)(p - 0x58), 1.0f);
-        v0.x = v0.y = v2.x = v3.y = -b;
-        v1.x = v1.y = v2.y = v3.x = b;
-        v0.z = v1.z = v2.z = v3.z = 0.0f;
-        v0.w = v1.w = v2.w = v3.w = 0.0f;
-        vec3_rotate(&v0, p - 0x40);
-        vec3_rotate(&v1, p - 0x40);
-        vec3_rotate(&v2, p - 0x40);
-        vec3_rotate(&v3, p - 0x40);
-        ox = *(float *)(p - 0x10);
-        oy = *(float *)(p - 0xc);
-        off.z = *(float *)(p - 0x8);
-        v0.x += ox; v0.y += oy; v0.z += off.z;
-        v1.x += ox; v1.y += oy; v1.z += off.z;
-        v2.x += ox; v2.y += oy; v2.z += off.z;
-        v3.x += ox; v3.y += oy; v3.z += off.z;
-        t = *(V3 *)&v0; func_00137A20(); D_00332738 = t;
-        func_00137A60(uVar6); func_00137A90(c3, c2);
-        t = *(V3 *)&v1; func_00137A20(); D_00332738 = t;
-        func_00137A60(uVar6); func_00137A90(c1, c2);
-        t = *(V3 *)&v2; func_00137A20(); D_00332738 = t;
-        func_00137A60(uVar6); func_00137A90(c3, c4);
-        t = *(V3 *)&v1; func_00137A20(); D_00332738 = t;
-        func_00137A60(uVar6); func_00137A90(c1, c2);
-        t = *(V3 *)&v3; func_00137A20(); D_00332738 = t;
-        func_00137A60(uVar6); func_00137A90(c1, c4);
-        t = *(V3 *)&v2; func_00137A20(); D_00332738 = t;
-        func_00137A60(uVar6); func_00137A90(c3, c4);
-        n++;
-        p += 0x70;
-      } while (n < D_00304144);
+        last = *p;
+      }
+      a = *(float *)(p - 0x4c) * *(float *)(p - 0x4c);
+      b = *(float *)(p - 0x50) - a * *(float *)(p - 0x50);
+      colour = func_00137870(a * *(float *)(p - 0x60), a * *(float *)(p - 0x5c), a * *(float *)(p - 0x58), 1.0f);
+      q0.x = -b; q0.y = -b; q0.z = 0.0f;
+      q1.x = b; q1.y = -b; q1.z = 0.0f;
+      q2.x = -b; q2.y = b; q2.z = 0.0f;
+      q3.x = b; q3.y = b; q3.z = 0.0f;
+      func_0012F610(&q0, p - 0x40);
+      func_0012F610(&q1, p - 0x40);
+      func_0012F610(&q2, p - 0x40);
+      func_0012F610(&q3, p - 0x40);
+      ox = *(float *)(p - 0x10);
+      oy = *(float *)(p - 0xc);
+      oz = *(float *)(p - 0x8);
+      q0.x += ox; q0.y += oy; q0.z += oz;
+      q1.x += ox; q1.y += oy; q1.z += oz;
+      q2.x += ox; q2.y += oy; q2.z += oz;
+      q3.x += ox; q3.y += oy; q3.z += oz;
+      Vertex_8FC60(q0.x, q0.y, q0.z);
+      func_00137A60(colour); func_00137A90(u0, v0);
+      Vertex_8FC60(q1.x, q1.y, q1.z);
+      func_00137A60(colour); func_00137A90(u1, v0);
+      Vertex_8FC60(q2.x, q2.y, q2.z);
+      func_00137A60(colour); func_00137A90(u0, v1);
+      Vertex_8FC60(q1.x, q1.y, q1.z);
+      func_00137A60(colour); func_00137A90(u1, v0);
+      Vertex_8FC60(q3.x, q3.y, q3.z);
+      func_00137A60(colour); func_00137A90(u1, v1);
+      Vertex_8FC60(q2.x, q2.y, q2.z);
+      func_00137A60(colour); func_00137A90(u0, v1);
     }
     func_00137AB0();
     func_00138440(1);
