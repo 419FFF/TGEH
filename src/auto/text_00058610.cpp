@@ -134,15 +134,16 @@ void func_00058890(float *out,float *in)
  float *axis=in+5;
  float angle=func_000587D0(&v.delta.x,axis);
  float *dir;
- float inv;
+ double inv; float s;
  if(angle>=3.14159274f){
   out[10]=-axis[1];*(int*)(out+11)=*(int*)axis;
+  _ReadWriteBarrier();
   dir=out+3;
   out[10]*=in[4];out[11]*=in[4];
   ((V*)(out+10))->add(*(V*)in);
   dir[0]=in[2]-out[10];out[4]=in[3]-out[11];
   inv=1.0f/func_0012E910(dir);
-  dir[0]*=inv;out[4]*=inv;
+  s=inv;dir[0]*=s;out[4]*=s;
   *(int*)(out+5)=*(int*)(dir+1);
   out[6]=-dir[0];
   out[9]=func_00131260(inv*in[4]);
@@ -156,7 +157,7 @@ void func_00058890(float *out,float *in)
   ((V*)(out+10))->add(*(V*)in);
   dir[0]=in[2]-out[10];out[4]=in[3]-out[11];
   inv=1.0f/func_0012E910(dir);
-  dir[0]*=inv;out[4]*=inv;
+  s=inv;dir[0]*=s;out[4]*=s;
   out[5]=-dir[1];
   *(int*)(out+6)=*(int*)dir;
   out[9]=func_00131260(inv*in[4]);
@@ -167,7 +168,7 @@ void func_00058890(float *out,float *in)
  float sine=func_00131230(out[9]);
  float cosine=func_00131250(out[9]);
  CurveVec2 p;
- p.x=(cosine*dir[0]+sine*out[5])*out[2];
+ p.x=sine*out[5];p.x=(p.x+cosine*dir[0])*out[2];
  p.y=(cosine*out[4]+sine*out[6])*out[2];
  out[12]=p.x+out[10];
  out[13]=p.y+out[11];
