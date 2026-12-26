@@ -100,7 +100,24 @@
 #define FADE_DOOR4() turn_inline(4, 7, 10, 1)
 #define FADE_DOOR5() turn_inline(5, 11, 8, 2)
 #endif
-#if K & 33554432
+#ifdef HOIST5
+#undef LOAD5
+#define LOAD5 d5 = D_0031FD14
+#define FADE_FIRST \
+  do { \
+    if (d5 == 0) { \
+      on = D_0031FCEE; \
+      FADE(D_0031FE14, D_0031FD44, on); \
+      FADE(D_0031FE08, D_0031FD38, 0); \
+    } else { \
+      on = D_0031FCEE; \
+      if (d5 == 1) { \
+        FADE(D_0031FE14, D_0031FD44, 0); \
+        FADE(D_0031FE08, D_0031FD38, on); \
+      } \
+    } \
+  } while (0)
+#elif K & 33554432
 #ifndef FIRST_ZERO
 #define FIRST_ZERO(l) l = 0.0f
 #endif
