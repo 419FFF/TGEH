@@ -98,6 +98,7 @@ static __forceinline void DetachFollower(PathObject *a, PathObject *b)
   follower->leader = 0;
   func_00047040(follower->level);
 }
+inline float Square(float x) { return x * x; }
 inline void SwapObjects(PathObject *&a, PathObject *&b) { PathObject *t = a; a = b; b = t; }
 inline void MapToLocal(PathMap *map, PathCell *cell, PathCell *out)
 {
