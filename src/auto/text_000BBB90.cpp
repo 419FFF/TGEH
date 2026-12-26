@@ -116,6 +116,15 @@ extern int D_003251A8;
 #define N2 C2(INT, INT, INT, INT, INT, INT, INT, INT, INT, B)
 #define N3 C2(INT, INT, INT, INT, INT, INT, INT, INT, VOL, B)
 #define V1 C1(INT, INT, INT, INT, INT, INT, VOL, INT, VOL)
+extern "C" void _WriteBarrier(void);
+#pragma intrinsic(_WriteBarrier)
+#define W _WriteBarrier();
+#define C2S(a, b, c, d, e, f, g, h, l, s0, s1, s2, s3) \
+    a(SLOT(D_00314438, i)) = b(m1[12]); s0 \
+    c(SLOT(D_0031443C, i)) = d(m1[13]); s1 \
+    e(SLOT(D_00314440, i)) = f(m1[14]); s2 \
+    g(SLOT(D_00314444, i)) = h(m1[15]); s3 \
+    SLOT(D_00314448, i) = func_00110300(*(int *)(l(SLOT(D_00314418, i)) + 0x2c), &D_001D9338, 0x18);
 #define X4 B B B B
 #define FLT(x) (*(float *)&(x))
 #define S1 C1(VOL, INT, VOL, INT, VOL, INT, VOL, INT, VOL)
