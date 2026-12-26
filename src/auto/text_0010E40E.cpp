@@ -163,6 +163,25 @@ static __forceinline void NotifyHeapEvent(int type, void *mem, unsigned long siz
     if (hook != 0)
         ((void (__stdcall *)(int, void *))hook[5])(type, &event);
 }
+/* the same; both arms are equal, the compiler merges them after it has chosen registers */
+static __forceinline void ReportHeapEvent(int type, void *mem, unsigned long size)
+{
+    HeapEvent event;
+    int *hook;
+    event.mem = mem;
+    event.flags = size;
+    if (event.size & 1) {
+        event.size = 0;
+        _ReadWriteBarrier();
+        hook = *(int **)(__readfsdword(0x20) + 0x250);
+    } else {
+        event.size = 0;
+        _ReadWriteBarrier();
+        hook = *(int **)(__readfsdword(0x20) + 0x250);
+    }
+    if (hook != 0)
+        ((void (__stdcall *)(int, void *))hook[5])(type, &event);
+}
 static __forceinline unsigned long HeapMin(unsigned long a, unsigned long b)
 {
     return a < b ? a : b;
