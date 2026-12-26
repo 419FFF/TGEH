@@ -15,6 +15,40 @@ static __forceinline void MenuSelectEnd(MenuItem *menu)
     D_002FA574++;
 }
 
+/* First separator ("-") of a page. */
+static __forceinline void MenuSelectSeparator(MenuItem *menu)
+{
+  int i;
+  D_002FA574 = 0;
+  for (i = 0; !(menu[i].text && menu[i].text[0] == '-'); i++)
+    ;
+  D_002FA574 = i;
+}
+
+/* Moves the selection up to an entry that can be chosen, wrapping to the last one. */
+static __forceinline void MenuSelectUp(void)
+{
+  MenuItem *menu = D_002FA380[D_002FA544];
+  int i = D_002FA574;
+  while (menu[i].enabled < 0 || (menu[i].text && menu[i].text[0] == '-')) {
+    i--;
+    if (i < 0)
+      break;
+  }
+  D_002FA574 = i;
+  if (D_002FA574 < 0) {
+    MenuSelectSeparator(menu);
+    if (D_002FA544 == 0xc || D_002FA544 == 6) {
+      D_002FA574 = 1;
+    } else {
+      i = D_002FA574;
+      while (!menu[i].text || menu[i].enabled <= -1 || menu[i].text[0] == '-')
+        i--;
+      D_002FA574 = i;
+    }
+  }
+}
+
 static __forceinline void MenuSkipUp(void)
 {
   MenuItem *menu = D_002FA380[D_002FA544];
