@@ -1,20 +1,6 @@
 /* 7 functions from 0x00014A30 to 0x000156D0, found by Ghidra. */
 #include "common.h"
-struct V3 { int x, y, z; };
-struct Vec3f {
-  float x, y, z;
-  void Set(float a, float b, float c) { x = a; y = b; z = c; }
-};
-struct __declspec(align(16)) Mat44 { float m[4][4]; };
-struct Thrown {
-  int state;
-  Vec3f vel, pos, rot, spin;
-  float life, timer, gravity, angle, scale, maxScale, scaleStep;
-  char *other;
-  int type;
-  int sound;
-  bool flag;
-};
+#include "thrown.h"
 
 #pragma optimize("y", on)
 float func_00014A30(int origin,int basis,float* direction,float angle,float* output,float gravity)
@@ -187,7 +173,7 @@ void func_00014DD0(char *obj)
     func_0012F120(&m4);
     func_0012ED20(m4.m[3], *(void **)(obj + 0x2c), -1.0f);
     func_0012F120(&m5);
-    func_0012E590(&s->rot, &s->spin);
+    func_0012E590((void *)&s->rot, &s->spin);
     func_0012FE20(&m5, s->rot.x, s->rot.y, s->rot.z);
     func_0012F120(&m2);
     *(V3 *)m2.m[3] = *(V3 *)&s->pos;
