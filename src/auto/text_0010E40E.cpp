@@ -147,370 +147,201 @@ void *func_0013EB10(void *, const void *, unsigned int);
         cbEqual = RtlCompareMemoryUlong((char *)(block) + 0x18, cb, 0xfeeefeee); \
     } \
 }
-#pragma optimize("", on)
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-long long __stdcall func_0010E40E(int a, volatile unsigned char b, int c, int d)
+#pragma intrinsic(memset)
+void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, unsigned long size)
 {
-  int new_var8;
-  char new_var11;
-  volatile long long new_var5;
-  unsigned char new_var7;
-  int new_var10;
-  volatile unsigned short new_var3;
-  int new_var2;
-  int new_var;
-  volatile unsigned char new_var6;
-  volatile int new_var4;
-  double new_var9;
-  new_var = d;
-  new_var9 = (long long) (!b);
-  new_var5 = new_var9;
-  if (new_var5)
-  {
-  }
-  new_var = new_var;
-  new_var10 = b ^ 0;
-  new_var = c | (new_var & 0xFFFF);
-  new_var5 = (new_var2 = a);
-  new_var7 = new_var5 | new_var10;
-  new_var8 = 1;
-  new_var2 = new_var7;
-  new_var4 = (unsigned short) new_var8;
-  new_var3 = new_var2;
-  if (new_var4)
-  {
-  }
-  new_var6 = new_var3;
-  new_var3 = new_var;
-  new_var11 = new_var6 + new_var3;
-  new_var5 = new_var11;
-  new_var8 = new_var5;
-  new_var6 = new_var3;
-  new_var9 = (double) b;
-  return new_var8;
-  if (!new_var3)
-  {
-  }
-  do
-  {
-    if (new_var9)
-    {
-      ;
-    }
-  }
-  while (0);
-}
+    Heap *heap = (Heap *)heapHandle;
+    unsigned long allocationSize;
+    HeapFreeEntry *busyBlock;
+    HeapFreeEntry *newBusyBlock;
+    unsigned long allocationIndex;
+    unsigned long oldAllocationIndex;
+    unsigned long oldSize;
+    HeapFreeEntry *splitBlock;
+    HeapFreeEntry *splitBlock2;
+    HeapEntryExtra *oldExtra;
+    HeapEntryExtra *newExtra;
+    unsigned long freeSize;
+    unsigned char lockAcquired = 0;
+    unsigned char freeFlags;
+    long status;
+    void *newMem;
+    void *oldMem;
+    void *decommitBase;
+    unsigned long decommitSize;
+    HeapExceptionRecord exceptionRecord;
 
-#pragma optimize("", on)
-#pragma optimize("s", on)
-void _func_0010EB3C(void){extern int _D_0037C020,_D_0037C040;union { struct { unsigned long lo; long hi; } p; __int64 q; } due; due.p.lo=0xB5659000;due.p.hi=-51;_imp__KeSetTimer(&_D_0037C040,due.q,&_D_0037C020);}
-
-#pragma optimize("s", on)
-void __stdcall _func_0010EB57(int a,int b,int c,int d){extern int _D_0037C068;if(_D_0037C068!=0)HalInitiateShutdown();}
-
-void _func_0010EB69(void){extern int _D_0037C020,_D_0037C040,_D_0037C068,_D_0037C06C;extern int __stdcall func_0010F279(int,int*,int*,int,int*);int a,b,c;_imp__KeInitializeDpc(&_D_0037C020,_func_0010EB57,0);_imp__KeInitializeTimerEx(&_D_0037C040,0);_D_0037C068=0;_D_0037C06C=0;if(!(*_imp__XboxHardwareInfo&8)){if(!func_0010F279(0x11,&c,&a,4,&b))_D_0037C068=a&1;else _D_0037C06C=1;}_func_0010EB3C();}
-
-extern "C" unsigned char *_imp__IdexChannelObject;
-extern "C" long (__stdcall *_imp__KeSetEvent)(void*,long,unsigned char);
-extern void *__imp__IdexChannelObject;
-extern void (__stdcall *__imp__KeSetEvent)(void*,int,int);
-extern int _D_001E6780;
-void _func_0010EBDD(void)
-{
-  int *new_var;
-  extern void *__imp__IdexChannelObject;
-  char *new_var2;
-  extern void (__stdcall *__imp__KeSetEvent)(void *, int, int);
-  extern int _D_001E6780;
-  if (__imp__IdexChannelObject)
-  {
-    new_var2 = (char *) __imp__IdexChannelObject;
-    *((int *) (((char *) __imp__IdexChannelObject) + 0x20)) = 0;
-    *((int *) (new_var2 + 0x20)) = 0;
-    __imp__IdexChannelObject = &_D_001E6780;
-    __imp__KeSetEvent(__imp__IdexChannelObject, 1, 0);
-  }
-  else
-  {
-    new_var = &_D_001E6780;
-    ;
-    __imp__KeSetEvent(new_var, 1, 0);
-  }
-}
-
-int __fastcall _func_0010EC50(unsigned int x,void *unused){return 0;}
-
-extern "C" long _InterlockedExchange(long volatile *, long);
-#pragma intrinsic(_InterlockedExchange)
-long __stdcall func_0010EC54(long low, long high)
-{
-    long _InterlockedExchange(long volatile *, long);
-    long *GetGdtBase();
-    long *table = GetGdtBase();
-    long old = _InterlockedExchange(table + 2, low);
-    _InterlockedExchange(table + 3, high);
-    return old;
-}
-extern "C" void * __cdecl memset(void*,int,unsigned int);
-extern "C" void * __cdecl memcpy(void*,const void*,unsigned int);
-#pragma intrinsic(memset, memcpy)
-extern void __stdcall XcSHAInit(void*);
-extern void __stdcall XcSHAUpdate(void*,const void*,unsigned int);
-void __stdcall func_0010EC79(unsigned char *data,unsigned int len,void *ctx){
-    unsigned int block[16];
-    unsigned int i;
-    if (len > 64) len = 64;
-    memset(block, 0, 64);
-    memcpy(block, data, len);
-    for (i = 0; i < 16; i++) block[i] ^= 0x36363636;
-    XcSHAInit(ctx);
-    XcSHAUpdate(ctx, block, 64);
-}
-void func_0010ECDB(void)
-{
-  extern void XcSHAUpdate(void);
-  XcSHAUpdate();
-}
-
-void __stdcall func_0010ECE0(void *ctx,unsigned char *data,unsigned int len,void *out){
-    extern void __stdcall XcSHAFinal(void*,void*);
-    unsigned int block[21];
-    unsigned int i;
-    if (len > 64) len = 64;
-    memset(block, 0, 64);
-    memcpy(block, data, len);
-    for (i = 0; i < 16; i++) block[i] ^= 0x5c5c5c5c;
-    XcSHAFinal(ctx, block + 16);
-    XcSHAInit(ctx);
-    XcSHAUpdate(ctx, block, 0x54);
-    XcSHAFinal(ctx, out);
-}
-
-int __stdcall func_0010ED52(unsigned char*ctx,unsigned char*data,void*out){extern unsigned char _D_0000FFFF;extern int __stdcall func_0010F279(const void*,unsigned int*,unsigned char*,unsigned int,unsigned int*);extern void __stdcall func_0010EC79(unsigned char*,unsigned int,void*);extern void __stdcall func_0010ECE0(void*,unsigned char*,unsigned int,void*);extern void __stdcall XcSHAUpdate(void*,void*,unsigned int);unsigned char tmp[256];unsigned int a,b;unsigned char *key=XboxHDKey;int i;unsigned char any=0;for(i=0;i<16;i++)any|=key[i];if(!any){func_0010F279(&_D_0000FFFF,&a,tmp,256,&b);key=tmp+54;}func_0010EC79(key,16,ctx+8);XcSHAUpdate(ctx+8,data,20);func_0010ECE0(ctx+8,key,16,out);return 1;}
-
-#pragma auto_inline(off)
-extern "C" unsigned char *_imp__XboxSignatureKey;
-extern "C" unsigned char *_imp__XboxAlternateSignatureKeys;
-extern "C" void *__stdcall func_0010ABA3(unsigned int, unsigned int);
-extern "C" void __stdcall func_0010AAA3(int);
-void __stdcall func_0010EC79(unsigned char *data,unsigned int len,void *ctx);
-void *__stdcall func_0010EDC7(unsigned int a,unsigned int b){
-    extern unsigned char *_D_00010118;
-    unsigned char *cert = _D_00010118;
-    unsigned int *h;
-    unsigned int i;
-    h = (unsigned int *)func_0010ABA3(0x7c, 0x24830000);
-    if (h == 0) {
-        func_0010AAA3(8);
-        goto fail;
-    }
-    h[0] = a;
-    if (*(unsigned int *)(cert + 8) != b) {
-        for (i = 0; i < 16; i++) {
-            unsigned int t = ((unsigned int *)(cert + 0x5c))[i];
-            if (t == 0) goto bad;
-            if (b == t) break;
+    if (mem == 0)
+        return 0;
+    oldMem = mem;
+    flags |= heap->ForceFlags;
+    if (size > 0x7fffffff)
+        return 0;
+    allocationSize = ((size ? size : 1) + heap->AlignRound) & heap->AlignMask;
+    if ((flags & 0x3c000100) || heap->PseudoTagEntries != 0 || (((HeapFreeEntry *)((char *)mem - 16))->Flags & 2))
+        allocationSize += sizeof(HeapEntryExtra);
+    __try {
+        if (!(flags & 1)) {
+            RtlEnterCriticalSection(heap->LockVariable);
+            lockAcquired = 1;
+            flags ^= 1;
         }
-        if (i >= 0x40) {
-bad:
-            func_0010AAA3(5);
-fail:
-            return (void *)-1;
+        __try {
+            busyBlock = (HeapFreeEntry *)((char *)mem - 16);
+            if (busyBlock->Flags & 1) {
+                if (busyBlock->Flags & 8) {
+                    HeapVirtualAllocEntry *virtualBlock;
+                    virtualBlock = (HeapVirtualAllocEntry *)((char *)busyBlock - 0x20);
+                    oldSize = virtualBlock->CommitSize - busyBlock->Size;
+                    oldAllocationIndex = (oldSize + busyBlock->Size) >> 4;
+                    allocationSize += 0x20;
+                    allocationSize = (allocationSize + 0xfff) & ~0xfff;
+                } else {
+                    oldAllocationIndex = busyBlock->Size;
+                    oldSize = (oldAllocationIndex << 4) - busyBlock->UnusedBytes;
+                }
+                allocationIndex = allocationSize >> 4;
+                if (allocationIndex <= oldAllocationIndex) {
+                    if (allocationIndex + 1 == oldAllocationIndex) {
+                        allocationIndex += 1;
+                        allocationSize += 16;
+                    }
+                    if (busyBlock->Flags & 8) {
+                        busyBlock->Size = (unsigned short)(allocationSize - size);
+                    } else if (busyBlock->Flags & 2) {
+                        oldExtra = (HeapEntryExtra *)((char *)busyBlock + (busyBlock->Size << 4) - 16);
+                        newExtra = (HeapEntryExtra *)((char *)busyBlock + (allocationIndex << 4) - 16);
+                        *newExtra = *oldExtra;
+                        busyBlock->UnusedBytes = (unsigned char)(allocationSize - size);
+                    } else {
+                        busyBlock->UnusedBytes = (unsigned char)(allocationSize - size);
+                    }
+                    if (size > oldSize && (flags & 8))
+                        memset((char *)mem + oldSize, 0, size - oldSize);
+                    if (allocationIndex != oldAllocationIndex) {
+                        freeFlags = busyBlock->Flags & ~1;
+                        if (freeFlags & 8) {
+                            HeapVirtualAllocEntry *virtualBlock;
+                            virtualBlock = (HeapVirtualAllocEntry *)((char *)busyBlock - 0x20);
+                            decommitBase = (char *)virtualBlock + allocationSize;
+                            decommitSize = (oldAllocationIndex << 4) - allocationSize;
+                            status = NtFreeVirtualMemory(&decommitBase, &decommitSize, 0x8000);
+                            if (status >= 0)
+                                virtualBlock->CommitSize -= decommitSize;
+                        } else {
+                            splitBlock = (HeapFreeEntry *)((char *)busyBlock + (allocationIndex << 4));
+                            splitBlock->Flags = freeFlags;
+                            splitBlock->PreviousSize = (unsigned short)allocationIndex;
+                            splitBlock->SegmentIndex = busyBlock->SegmentIndex;
+                            freeSize = busyBlock->Size - allocationIndex;
+                            busyBlock->Size = (unsigned short)allocationIndex;
+                            busyBlock->Flags &= ~0x10;
+                            if (freeFlags & 0x10) {
+                                HeapSegment *segment;
+                                segment = heap->Segments[splitBlock->SegmentIndex];
+                                segment->LastEntry = splitBlock;
+                                splitBlock->Size = (unsigned short)freeSize;
+                                InsertFreeBlock(heap, splitBlock, (unsigned short)freeSize);
+                                heap->TotalFreeSize += freeSize;
+                            } else {
+                                splitBlock2 = (HeapFreeEntry *)((char *)splitBlock + (freeSize << 4));
+                                if (splitBlock2->Flags & 1) {
+                                    splitBlock->Size = (unsigned short)freeSize;
+                                    splitBlock2->PreviousSize = (unsigned short)freeSize;
+                                    InsertFreeBlock(heap, splitBlock, (unsigned short)freeSize);
+                                    heap->TotalFreeSize += freeSize;
+                                } else {
+                                    splitBlock->Flags = splitBlock2->Flags;
+                                    RemoveFreeBlock(heap, splitBlock2);
+                                    heap->TotalFreeSize -= splitBlock2->Size;
+                                    freeSize += splitBlock2->Size;
+                                    if (freeSize <= 0xff00) {
+                                        splitBlock->Size = (unsigned short)freeSize;
+                                        if (!(splitBlock->Flags & 0x10)) {
+                                            ((HeapFreeEntry *)((char *)splitBlock + (freeSize << 4)))->PreviousSize = (unsigned short)freeSize;
+                                        } else {
+                                            HeapSegment *segment;
+                                            segment = heap->Segments[splitBlock->SegmentIndex];
+                                            segment->LastEntry = splitBlock;
+                                        }
+                                        InsertFreeBlock(heap, splitBlock, (unsigned short)freeSize);
+                                        heap->TotalFreeSize += freeSize;
+                                    } else {
+                                        func_0010CBE9(heap, splitBlock, freeSize);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if ((busyBlock->Flags & 8) || !func_0010CCFF(heap, flags, busyBlock, size, allocationIndex)) {
+                        if (flags & 0x10) {
+                            mem = 0;
+                        } else {
+                            flags &= 0xc003ffff;
+                            if (busyBlock->Flags & 2) {
+                                flags &= ~0xe00;
+                                flags |= ((busyBlock->Flags & 0xe0) | 0x10) << 4;
+                                oldExtra = func_0010CCE3(busyBlock);
+                                __try {
+                                    if (oldExtra->TagIndex != 0 && !(oldExtra->TagIndex & 0x8000))
+                                        flags |= oldExtra->TagIndex << 18;
+                                } __except (1) {
+                                    busyBlock->Flags &= ~2;
+                                }
+                            } else if (busyBlock->SmallTagIndex != 0) {
+                                flags |= busyBlock->SmallTagIndex << 18;
+                            }
+                            newMem = func_0010DA9F(heap, flags & ~8, size);
+                            if (newMem != 0) {
+                                newBusyBlock = (HeapFreeEntry *)((char *)newMem - 16);
+                                if (newBusyBlock->Flags & 2) {
+                                    newExtra = func_0010CCE3(newBusyBlock);
+                                    if (busyBlock->Flags & 2) {
+                                        oldExtra = func_0010CCE3(busyBlock);
+                                        newExtra->Settable = oldExtra->Settable;
+                                    } else {
+                                        memset(newExtra, 0, sizeof(*newExtra));
+                                    }
+                                }
+                                func_0013EB10(newMem, mem, size < oldSize ? size : oldSize);
+                                if (size > oldSize && (flags & 8))
+                                    memset((char *)newMem + oldSize, 0, size - oldSize);
+                                func_0010E21A(heap, flags, mem);
+                            }
+                            mem = newMem;
+                        }
+                    }
+                }
+                if (mem == 0 && (flags & 4)) {
+                    exceptionRecord.ExceptionCode = 0xc0000017;
+                    exceptionRecord.ExceptionRecord = 0;
+                    exceptionRecord.NumberParameters = 1;
+                    exceptionRecord.ExceptionFlags = 0;
+                    exceptionRecord.ExceptionInformation[0] = allocationSize;
+                    RtlRaiseException(&exceptionRecord);
+                }
+            }
+        } __except (_exception_code() == 0xc0000017 ? 0 : 1) {
+            mem = 0;
         }
-        h[1] = (unsigned int)(_imp__XboxAlternateSignatureKeys + i * 16);
-    } else {
-        h[1] = (unsigned int)_imp__XboxSignatureKey;
+    } __finally {
+        if (lockAcquired)
+            RtlLeaveCriticalSection(heap->LockVariable);
     }
-    func_0010EC79((unsigned char *)h[1], 0x10, h + 2);
-    return h;
-}
-#pragma auto_inline(on)
-
-extern "C" int __stdcall func_0010ECE0(void*,int,int,void*);
-extern "C" int __stdcall func_0010ED52(unsigned int*,unsigned char*,unsigned char*);
-extern "C" void __stdcall func_0010AC43(void*,int);
-extern "C" int func_0010AA7B();
-#pragma optimize("s", on)
-int __stdcall func_0010EE47(unsigned int*p,unsigned char*out){
-    unsigned char buf[20];
-    int r = 1;
-    unsigned int f = p[0] & 1;
-    if (out) {
-        func_0010ECE0(p + 2, p[1], 0x10, f ? buf : out);
-        if (f) r = func_0010ED52(p, buf, out);
+    if (oldMem == mem) {
+        {
+            HeapEvent event = { mem, 0, 0 };
+            int *hook = *(int **)(__readfsdword(0x20) + 0x250);
+            if (hook != 0)
+                ((void (__stdcall *)(int, void *))hook[5])(11, &event);
+        }
+        {
+            HeapEvent event = { mem, size, 0 };
+            int *hook = *(int **)(__readfsdword(0x20) + 0x250);
+            if (hook != 0)
+                ((void (__stdcall *)(int, void *))hook[5])(10, &event);
+        }
     }
-    func_0010AC43(p, 0x24830000);
-    if (r) return 0;
-    return func_0010AA7B();
-}
-#pragma optimize("", on)
-
-#pragma optimize("s", on)
-unsigned int *func_0010EEA9(void){extern void *__stdcall func_0010ABA3(unsigned int,unsigned int);extern void __stdcall func_0010AAA3(unsigned int);extern void __stdcall XcSHAInit(void*);unsigned int *p=(unsigned int*)func_0010ABA3(0x7c,0x24830000);if(!p){func_0010AAA3(8);return (unsigned int*)-1;}p[1]=0;p[0]=2;XcSHAInit(p+2);return p;}
-#pragma optimize("", on)
-#pragma auto_inline(off)
-int __stdcall func_0010EEDF_md(int *ctx,int data,int n){extern void __stdcall XcSHAUpdate(int,int,unsigned int);XcSHAUpdate((int)(ctx+2),data,n);return 0;}
-#pragma auto_inline(on)
-int __stdcall func_0010EEDF(int *ctx,int data,int n){extern void __stdcall XcSHAUpdate(int,int,unsigned int);XcSHAUpdate((int)(ctx+2),data,n);return 0;}
-#pragma optimize("", on)
-int __stdcall func_0010EEF9(void*a,void*b){extern void __stdcall XcSHAFinal(void*,void*);extern int __stdcall func_0010AC43(void*,unsigned int);if(b)XcSHAFinal((char*)a+8,b);func_0010AC43(a,0x24830000);return 0;}
-
-#pragma optimize("s", on)
-int __stdcall func_0010EF23(unsigned int a, unsigned int b){extern void __stdcall func_0010AAA3(unsigned int);extern int D_003252D8;
-int r;
-switch(a){
-case 0: case 1: r=(int)func_0010EDC7(a,b); break;
-case 2: case 4: r=(int)func_0010EEA9(); break;
-case 8: r=((int (__stdcall *)(unsigned int))D_003252D8)(a); break;
-default: func_0010AAA3(0x32); r=-1;}
-return r;}
-#pragma optimize("", on)
-
-#pragma optimize("y", on)
-extern unsigned int *D_00010118;
-extern int D_003252D8, D_003252DC, D_003252E0;
-int __stdcall func_0010EF23(unsigned int, unsigned int);
-#pragma optimize("sy", on)
-void __stdcall func_0010EF64(unsigned int a)
-{
-    extern unsigned int *D_00010118;
-    extern int __stdcall func_0010EF23(unsigned int, unsigned int);
-    func_0010EF23(a, D_00010118[2]);
-}
-#pragma optimize("s", on)
-#pragma optimize("y", off)
-int __stdcall func_0010EF78(unsigned int *p, int a, int b)
-{
-    int r;
-    switch (*p) {
-    case 0: case 1: r = func_0010EEDF_md((int *)p, a, b); break;
-    case 2: case 4: r = func_0010EEDF((int *)p, a, b); break;
-    case 8: r = ((int (__stdcall *)(void *, int, int))D_003252DC)(p, a, b); break;
-    default: r = 0x32;
-    }
-    return r;
-}
-#pragma optimize("", on)
-int __stdcall func_0010EFC6(unsigned int *p, unsigned char *a)
-{
-    int r;
-    switch (*p) {
-    case 0: case 1: r = func_0010EE47(p, a); break;
-    case 2: case 4: r = func_0010EEF9(p, a); break;
-    case 8: r = ((int (__stdcall *)(void *, void *))D_003252E0)(p, a); break;
-    default: r = 0x32;
-    }
-    return r;
-}
-#pragma optimize("", on)
-int __stdcall func_0010F00B(void *dir, char *buf)
-{
-  struct
-  {
-    void *root;
-    void *name;
-    int attr;
-  } oa;
-  struct
-  {
-    short len;
-    short max;
-    char *buf;
-  } as;
-  int iosb[2];
-  char restart;
-  void *h2;
-  int info[10];
-  int status;
-  unsigned char isDir;
-  char flag;
-  restart = 1;
-  do
-  {
-    status = __imp__NtQueryDirectoryFile(dir, 0, 0, 0, iosb, buf, 0x146, 1, 0, *((int *) (&restart)));
-    restart = 0;
-    if (status < 0)
-    {
-      break;
-    }
-    isDir = (unsigned char)((*(unsigned int *)(buf + 0x38) & 0x10) != 0);
-    buf[*(int *)(buf + 0x3c) + 0x40] = 0;
-    __imp__RtlInitAnsiString(&as, buf + 0x40);
-    oa.root = dir;
-    oa.attr = 0x40;
-    oa.name = &as;
-    status = __imp__NtOpenFile(&h2, (isDir ? 1 : 0) | 0x110100, &oa, iosb, 7, (isDir ? 1 : 0x40) | 0x4000);
-    if (status < 0)
-    {
-      break;
-    }
-    if (isDir)
-    {
-      func_0010F00B(h2, buf);
-    }
-    else
-    {
-      unsigned int a = *((unsigned int *) (buf + 0x38));
-      if (a & 1)
-      {
-        memset(info, 0, 0x28);
-        info[8] = (a & 0x3126) | 0x80;
-        status = __imp__NtSetInformationFile(h2, iosb, info, 0x28, 4);
-      }
-      if (status >= 0)
-      {
-        flag = 1;
-        status = __imp__NtSetInformationFile(h2, iosb, &flag, 1, 0xd);
-      }
-    }
-    __imp__NtClose(h2);
-  }
-  while (status >= 0);
-  if ((status == ((int) 0x80000006)) || (status == ((int) 0xc000000f)))
-  {
-    int (__stdcall *pSet)(void *, void *, void *, unsigned int, int);
-    memset(info, 0, 0x28);
-    info[8] = ((*((unsigned int *) (buf + 0x38))) & 0x3126) | 0x80;
-    pSet = __imp__NtSetInformationFile;
-    pSet(dir, iosb, info, 0x28, 4);
-    flag = 1;
-    status = pSet(dir, iosb, &flag, 1, 0xd);
-  }
-  return status;
-}
-#pragma optimize("", on)
-int __stdcall func_0010F188(const char *name,unsigned int value){struct L{unsigned char buffer[328];unsigned char io[8];unsigned char ansi[8];unsigned int access;void*ansiPtr;unsigned int attr;} l;extern void (__stdcall *__imp__RtlInitAnsiString)(void*,const char*);extern int (__stdcall *__imp__NtOpenFile)(void*,unsigned int,void*,void*,unsigned int,unsigned int);extern int (__stdcall *__imp__NtClose)(void*);extern int __stdcall _func_0010F00B(void*,void*);int status;__imp__RtlInitAnsiString(l.ansi,name);l.access=value;l.ansiPtr=l.ansi;l.attr=0x40;status=__imp__NtOpenFile((void*)&name,0x110101,&l.access,l.io,3,0x4021);if(status>=0){status=_func_0010F00B((void*)name,l.buffer);__imp__NtClose((void*)name);}return status;}
-int __stdcall func_0010F1F7(const char*name,unsigned int unused,unsigned int*out){extern void (__stdcall *__imp__RtlInitAnsiString)(void*,const char*);extern int (__stdcall *__imp__NtQueryFullAttributesFile)(void*,void*);extern void __stdcall _func_0010AAD1(int);struct L{unsigned int info[14];unsigned int oa[3];unsigned int str[2];} l;int status;__imp__RtlInitAnsiString(l.str,name);l.oa[1]=(unsigned int)l.str;l.oa[0]=0xfffffffd;l.oa[2]=0x40;status=__imp__NtQueryFullAttributesFile(l.oa,l.info);if(status>=0){out[0]=l.info[12];out[1]=l.info[0];out[2]=l.info[1];out[3]=l.info[2];out[4]=l.info[3];out[5]=l.info[4];out[6]=l.info[5];out[7]=l.info[11];out[8]=l.info[10];return 1;}_func_0010AAD1(status);return 0;}
-#pragma optimize("", on)
-
-#pragma optimize("", on)
-extern "C" int __stdcall ExQueryNonVolatileSetting(int,int*,int*,int*,int);
-extern "C" int (__stdcall *__imp__RtlNtStatusToDosError)(int);
-extern "C" void (__stdcall *__imp__RtlInitAnsiString)(void*,const char*);
-extern "C" int (__stdcall *__imp__NtOpenFile)(void*,unsigned int,void*,void*,unsigned int,unsigned int);
-extern "C" int (__stdcall *__imp__NtClose)(void*);
-extern "C" int __stdcall _func_0010F00B(void*,void*);
-extern "C" int (__stdcall *__imp__NtQueryFullAttributesFile)(void*,void*);
-extern "C" void __stdcall _func_0010AAD1(int);
-#pragma optimize("g", off)
-int __stdcall func_0010F279(int a,int*b,int*c,int*d,int e){return __imp__RtlNtStatusToDosError(ExQueryNonVolatileSetting(a,b,c,d,e));}
-
-#pragma optimize("", on)
-float *__stdcall func_0010F29B(float *out, float *a, float *b)
-{
-  __m128 *x = (__m128 *) a;
-  int new_var2;
-  __m128 *y = (__m128 *) b;
-  int i;
-  unsigned char new_var;
-  y = (__m128 *) out;
-  for (i = 0; i < 4; i++)
-  {
-    new_var = i;
-    new_var2 = i;
-    y[new_var] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(x[new_var2], x[new_var2], 0x00), y[0]), _mm_mul_ps(_mm_shuffle_ps(x[new_var], x[i], 0x55), y[1])), _mm_mul_ps(_mm_shuffle_ps(x[new_var], x[new_var2], 0xaa), y[2])), _mm_mul_ps(_mm_shuffle_ps(x[new_var2], x[new_var], 0xff), y[i = 3]));
-  }
-
-  return out;
+    return mem;
 }

@@ -985,6 +985,9 @@
   "src/auto/text_0010E40E.cpp": [
     "/O1"
   ],
+  "src/auto/text_0010EB3C.cpp": [
+    "/O1"
+  ],
   "src/auto/text_0010F399.cpp": [
     "-/arch:SSE"
   ],
