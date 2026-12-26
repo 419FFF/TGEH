@@ -6,6 +6,8 @@
 /* 15 functions from 0x000DCD80 to 0x000DDB21, found by Ghidra. */
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+/* Emits nothing: keeps what the test reads alive up to this point. */
+#define WEIGH(test) if (test) _ReadWriteBarrier(); else _ReadWriteBarrier();
 
 extern "C" void _WriteBarrier(void);
 #pragma intrinsic(_WriteBarrier)
@@ -1185,7 +1187,6 @@ void func_000DEB50(void)
   int func_000D5120(...);
 
   int func_000DD0D0(...);
-  volatile unsigned short new_var;
   int func_000B6C80(...);
   int func_000B6BE0(...);
   char cVar1;
@@ -1198,14 +1199,13 @@ void func_000DEB50(void)
   func_000DD050();
   puVar2 = (undefined *) (&D_0031EC00);
   iVar3 = 5;
-  new_var = iVar3;
   do
   {
     func_000DCFC0(puVar2, puVar2 + 0x10);
     puVar2 = puVar2 + 0x310;
     iVar3 = iVar3 + (-1);
   }
-  while (new_var != 0);
+  while (iVar3 != 0);
   func_000DCE40();
   func_000DD390();
   cVar1 = func_000D5120();
@@ -1218,7 +1218,7 @@ void func_000DEB50(void)
       if ((iVar3 && iVar3) && iVar3)
       {
       }
-      func_000B6C80();
+      if (puVar2) func_000B6C80(); else func_000B6C80();
       return;
     }
     return;
