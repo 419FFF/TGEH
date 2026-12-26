@@ -188,6 +188,26 @@ extern "C" void __stdcall func_0010EBF6(int param_1, int param_2)
 {
 }
 
+extern "C" unsigned char (__stdcall *_imp__KeRaiseIrqlToDpcLevel)(void);
+extern "C" void (__fastcall *_imp__KfLowerIrql)(unsigned char);
+extern "C" long (__stdcall *_imp__KeWaitForSingleObject)(void *, int, int, int, void *);
+extern unsigned __int64 D_0037C080;
+void __stdcall func_0010EC54(unsigned __int64 entry);
+#pragma optimize("s", on)
+void __stdcall func_0010EBF9(int reboot)
+{
+    unsigned char *channel = _imp__IdexChannelObject;
+    unsigned char irql = _imp__KeRaiseIrqlToDpcLevel();
+    *(void **)(channel + 0x10) = (void *)func_0010EBF6;
+    *(void **)(channel + 0x14) = (void *)_func_0010EBDD;
+    _imp__KfLowerIrql(irql);
+    if (*(int *)(channel + 0x20) != 0)
+        _imp__KeWaitForSingleObject(&_D_001E6780, 0, 1, 0, 0);
+    if (D_0037C080 != 0)
+        func_0010EC54(D_0037C080);
+}
+#pragma optimize("", on)
+
 int __fastcall _func_0010EC50(unsigned int x,void *unused){return 0;}
 
 extern "C" long _InterlockedExchange(long volatile *, long);
