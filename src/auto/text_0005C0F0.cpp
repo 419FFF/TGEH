@@ -6,6 +6,10 @@
 struct CameraVec { float x,y,z,w; };
 struct CameraPoint { float x,y,z; };
 struct CameraBits { unsigned int x,y,z; };
+struct CameraVelocity {
+    float x,y,z;
+    CameraVelocity(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
 struct CameraMotion {
     CameraPoint velocity;
     int unk_0c;
