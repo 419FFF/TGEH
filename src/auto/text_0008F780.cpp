@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 #include <xmmintrin.h>
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct V3 { float x, y, z; };
 struct V4 { float x, y, z, w; };
 struct Burst { V3 pos[25]; V3 vel[25]; int life; int handle; };
