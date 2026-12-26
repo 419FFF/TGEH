@@ -20,6 +20,103 @@ extern int D_00307DB4, D_00313F28;
 extern int D_001D8F64,D_001D8F58,D_001D8FB8,D_001D8FD4,D_00314240,D_003142E0;
 extern int func_0009C590(...),func_000F9C00(...),func_00110330(...),func_00102E80(...),func_000400C0(...),func_000687F0(...),func_00116FB0(...),func_001007B0(...);
 
+typedef __declspec(align(16)) struct { float m[12]; float x, y, z, w; } SlideMtx;
+
+/* One of the three figures the machine moves up and down. */
+struct SlideSlot {
+  int object;        /* 0x000 */
+  int node;          /* 0x004 */
+  char pad8[8];
+  char body[0x124];  /* 0x010 */
+  float angle;       /* 0x134 */
+  float y;           /* 0x138 */
+  float limit;       /* 0x13c */
+  char pad140[4];
+  int state;         /* 0x144 */
+  char pad148[0xc];
+  char active;       /* 0x154 */
+  char pad155[0xb];
+};
+
+struct SlideRow {
+  char pad0[4];
+  int first;         /* 0x04 */
+  char pad8[0x10];
+  int second;        /* 0x18 */
+  char pad1c[0x10];
+  int third;         /* 0x2c */
+  char pad30[0xc];
+};
+
+struct SlideMenu {
+  char pad0[0x10];
+  SlideSlot slots[3];     /* 0x0010 */
+  char pad430[0x1130];
+  SlideRow rows[3];       /* 0x1560 */
+  char pad1614[0x32c];
+  float unk1940;
+  char pad1944[0x9c];
+  char unk19e0;
+  char pad19e1[3];
+  float unk19e4;
+  char pad19e8[0x98];
+  char unk1a80;
+  char unk1a81;
+  char pad1a82[0x9e];
+  char unk1b20;
+  char unk1b21;
+  char unk1b22;
+  char pad1b23;
+  float unk1b24;
+  char pad1b28[0xc88];
+  int current;            /* 0x27b0 */
+  char pad27b4[0xc];
+  SlideMtx unk27c0;
+};
+
+struct SlideAnim { int state; char pad4[0x40c]; float unk410; int unk414; };
+
+extern int D_003080FC;
+extern char *D_00307DF8;
+extern float D_00314298, D_001E461C, D_003142EC;
+extern int D_003142E4;
+extern char D_001D8EB8, D_001D8FA4, D_001D9034;
+extern "C" {
+void func_001100A0(int, int *);
+void func_00110060(int, SlideMtx *);
+void func_001105E0(int, SlideMtx *, int);
+void func_0012F4C0(SlideMtx *, int, int);
+void func_0012F250(SlideMtx *, SlideMtx *, int);
+void func_0012FE20(SlideMtx *, float, float, float);
+void func_000D5250(int, char *);
+void func_0005F310(int);
+void func_0005CCC0(int);
+bool func_000B7950(SlideSlot *);
+void func_000B7AE0(SlideSlot *);
+void func_000B7C50(SlideSlot *);
+void func_000B8010(SlideSlot *);
+void func_000B8C70(SlideSlot *);
+bool func_00011D20(char *);
+}
+
+static inline void slide_anim_set(char *player, int target)
+{
+  SlideAnim *anim = *(SlideAnim **)(player + 0x110);
+  if (anim->state != 0x25 && anim->state != 0x26) {
+    anim->state = 0x25;
+    anim->unk410 = 1.0f;
+    anim->unk414 = target;
+  }
+}
+
+static inline void slide_menu_start(void)
+{
+  SlideMenu *menu = (SlideMenu *)D_00314240;
+  menu->unk1b20 = 1;
+  menu->unk1b21 = 1;
+  menu->unk1b22 = 0;
+}
+
 void func_000B8D50(void)
 {
   volatile int marker = 0;
