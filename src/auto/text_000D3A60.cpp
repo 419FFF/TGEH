@@ -52,7 +52,7 @@ static __forceinline void place_model_000D3A60(int model)
 {
   __declspec(align(16)) float world[16];
   __declspec(align(16)) float root[16];
-  func_00110060(D_0031ACB0, root);
+  func_00110060(*(volatile int *)&D_0031ACB0, root);
   func_00110060(model, world);
   world[12] = root[12];
   world[13] = root[13] - D_001D3418;
@@ -181,12 +181,16 @@ void func_000D3A60(void)
   D_0031B7E0 = *func_0009C7A0(D_0031ACB4, "HorseshoeAdhesionBase", 0);
   D_0031B7E4 = *func_0009C7A0(D_0031ACB4, "HorseshoeAdhesionRange", 0);
 
-  for (i = 0; i < 3; i++) {
-    func_0013E469(name, "magnetroom.horse%d", i + 1);
+  int number = 0;
+  for (Horse_000D3A60 *horse = D_0031B090; (int)horse < (int)&D_0031B090[3]; horse++) {
+    number++;
+    func_0013E469(name, "magnetroom.horse%d", number);
     int actor = func_0009CBE0(name);
-    D_0031B090[i].actor = actor;
-    D_0031B090[i].model = *(int *)(actor + 0x2c);
-    place_model_000D3A60(D_0031B090[i].model);
+    horse->actor = actor;
+    int model = *(int *)(actor + 0x2c);
+    horse->model = model;
+    _ReadWriteBarrier();
+    place_model_000D3A60(model);
   }
 
   D_0031B7E8 = func_0009C590("magnetroom.edgar");
@@ -198,10 +202,10 @@ void func_000D3A60(void)
   func_000A2810();
   *(float *)&D_0031B7DC = 0.0f;
   *(float *)&D_0031B7D8 = 0.0f;
-  *(float *)&D_0031B7C4 = 0.0f;
+  D_0031B7C4 = 0;
   D_0031ADB8 = 0;
-  D_0031ADDC = 0;
-  D_0031ADD8 = 0;
+  *(float *)&D_0031ADDC = 0.0f;
+  *(float *)&D_0031ADD8 = 0.0f;
   D_0031ADE4 = 0;
   D_0031ADE0 = 0;
   D_0031AD9C = 0;
