@@ -451,9 +451,9 @@ void func_00013FB0(int param_1)
     case 11:
       if (anim_is_playing(ANIM))
     {
-      *((char *) (param_1 + 0x175)) = 0;
       break;
     }
+      *((char *) (param_1 + 0x175)) = 0;
       func_00045AF0(param_1, s->anim54, 1);
       s->state = 6;
       break;
