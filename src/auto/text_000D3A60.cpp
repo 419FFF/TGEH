@@ -70,8 +70,8 @@ static __forceinline void place_model_000D3A60(int model)
     func_00110000(model);
 }
 
-/* func_000D3780's body as it is in text_000D2FF0.cpp. */
-static inline void place_plain_000D3A60(int model)
+/* A copy of text_000D2FF0.cpp's function, which was in this function's file: the compiler sees what it leaves alone. */
+inline __declspec(noinline) void func_000D3780(int model)
 {
   __declspec(align(16)) float world[16];
   __declspec(align(16)) float root[16];
