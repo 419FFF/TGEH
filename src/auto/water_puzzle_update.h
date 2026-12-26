@@ -258,7 +258,7 @@
     int pipe = g_waterPipes[i];
     int d4, d5;
     char on;
-    if (!func_0011BDD0(*(int *)(pipe + 0xe0), 0))
+    if (!func_0011BDD0(*(int *)(pipe + 0xe0), L3Z))
       continue;
     switch (D_0031FDE8[i]) {
     case 0:
