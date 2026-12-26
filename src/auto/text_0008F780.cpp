@@ -189,10 +189,10 @@ void func_0008FC60(void)
       func_0012F610(&q2, D_00302E20[n].m);
       func_0012F610(&q3, D_00302E20[n].m);
       ox = D_00302E20[n].pos.x; oy = D_00302E20[n].pos.y; oz = D_00302E20[n].pos.z;
-      q0.x += ox; q0.y += oy; q0.z += oz;
-      q1.x += ox; q1.y += oy; q1.z += oz;
-      q2.x += ox; q2.y += oy; q2.z += oz;
-      q3.x += ox; q3.y += oy; q3.z += oz;
+      q0.x = *(volatile float *)&q0.x + ox; q0.y += oy; q0.z = *(volatile float *)&q0.z + oz;
+      q1.x = *(volatile float *)&q1.x + ox; q1.y += oy; q1.z = *(volatile float *)&q1.z + oz;
+      q2.x = *(volatile float *)&q2.x + ox; q2.y += oy; q2.z = *(volatile float *)&q2.z + oz;
+      q3.x = *(volatile float *)&q3.x + ox; q3.y = *(volatile float *)&q3.y + oy; q3.z = *(volatile float *)&q3.z + oz;
       Vertex_8FC60(q0.x, q0.y, q0.z);
       func_00137A60(colour); func_00137A90(u0, v0);
       Vertex_8FC60(q1.x, q1.y, q1.z);
