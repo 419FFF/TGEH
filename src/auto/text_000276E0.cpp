@@ -102,7 +102,8 @@ void func_000276E0(int *p)
     break;
   }
   ((float *)p)[0x128 / 4] = ((v[0] + v[0]) * D_001D3328 - D_001D27B0) / *(float *)(s + 0xe4) * ((float *)p)[0x134 / 4];
-  p[0x130 / 4] = p[0x134 / 4];
-  ((float *)p)[0x12c / 4] = (v[1] * (&D_001D3320)[1] * (&D_001D3320)[0] + D_001D27B0) / *(float *)(s + 0xe8) * ((float *)p)[0x134 / 4];
+  float scale = ((float *)p)[0x134 / 4];
+  ((float *)p)[0x12c / 4] = (*(volatile float *)&v[1] * D_001D3324 * D_001D3320 + D_001D27B0) / *(float *)(s + 0xe8) * ((float *)p)[0x134 / 4];
+  ((float *)p)[0x130 / 4] = scale;
 }
 
