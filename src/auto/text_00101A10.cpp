@@ -77,7 +77,13 @@ void func_00101A10(SoundSource *source, SoundUser *user, SoundBank *bank)
   SoundDef *sound;
   float *value;
   int i;
-  char *name = FindSuffix(source->name);
+  char *name = 0;
+  int len = strlen(source->name);
+  while (--len > 0)
+    if (source->name[len] == '.') {
+      name = source->name + len + 1;
+      break;
+    }
   if (!name)
     name = source->name;
 
@@ -168,10 +174,8 @@ void func_00101A10(SoundSource *source, SoundUser *user, SoundBank *bank)
   for (int offset = 0x50; offset < 0x60; offset += 4)
     *(int *)((char *)user->sound + offset) = 0;
   user->unkCC = 0;
-  user->rect.x = 0.0f;
-  user->rect.y = 0.0f;
-  user->rect.z = 0.0f;
-  user->rect.w = 0.0f;
+  for (i = 0; i < 16; i++)
+    ((char *)&user->rect)[i] = 0;
   user->sound->unk31 = (char)*func_0009C7A0(source, D_001DE5BC, 0);
   value = func_0009C7A0(source, D_001D2BD8, 0);
   if (value) {
