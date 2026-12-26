@@ -79,15 +79,13 @@ void func_001280C0(unsigned *img, unsigned minW, unsigned minH, unsigned maxLv)
     {
       unsigned char *r0 = src + y * w * 16;
       unsigned char *r1 = src + (y * 2 + 1) * w * 8;
+      unsigned row = y * 2 + 1;
       for (x = 0; x < w; x++)
       {
-        unsigned char *p = dst + (y * w + x) * 4;
         unsigned i = x * 8;
         unsigned j = i + 4;
-        p[0] = (unsigned)(r0[i] + r0[j] + r1[i] + r1[j]) >> 2;
-        p[1] = (unsigned)(r0[i + 1] + r0[j + 1] + r1[i + 1] + r1[j + 1]) >> 2;
-        p[2] = (unsigned)(r0[i + 2] + r0[j + 2] + r1[i + 2] + r1[j + 2]) >> 2;
-        p[3] = (unsigned)(r0[i + 3] + r0[j + 3] + r1[i + 3] + r1[j + 3]) >> 2;
+        for (unsigned c = 0; c < 4; c++)
+          dst[(y * w + x) * 4 + c] = (unsigned)(r0[i + c] + r0[j + c] + src[row * w * 8 + i + c] + r1[j + c]) >> 2;
       }
     }
   }
