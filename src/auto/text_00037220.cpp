@@ -39,6 +39,24 @@ float func_00131210(float);
 inline float absolute(float x) { return func_00131210(x); }
 inline float angle_distance(float from, float to) { return absolute(func_00012070(from, to)); }
 inline float angle_distance2(float from, float to) { float d = func_00012070(from, to); return func_00131210(d); }
+struct __declspec(align(16)) Matrix { char bytes[64]; };
+struct __declspec(align(16)) Point { int x, y, z, w; };
+inline void copy_point(void* to, const void* from)
+{
+    ((V3*)to)->x = ((const V3*)from)->x;
+    ((V3*)to)->y = ((const V3*)from)->y;
+    ((V3*)to)->z = ((const V3*)from)->z;
+}
+/* Distance from `from` to a point of a node, both in the world. */
+inline float node_distance(Point* from, int node, void* point)
+{
+    Matrix world;
+    Point position;
+    func_00110060(node, &world);
+    copy_point(&position, point);
+    func_0012F7A0(&position, &world);
+    return func_0012E870(from, &position);
+}
 
 #pragma optimize("y", on)
 void func_00037220(int a, int* s)
