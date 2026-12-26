@@ -1374,6 +1374,21 @@ void func_00074EE0(int param_1)
   }
   if (param_1 & 2) func_00073B40(2);
 }
+
+void func_000755D0(void)
+{
+  extern unsigned int D_002FA550;
+  extern unsigned char *D_00313BAC;
+  void func_00073DD0(void);
+  if (D_002FA550 != 0xf && D_002FA550 != 8) {
+    if (D_00313BAC[0] == 0 && D_00313BAC[0x106c] == 0 && D_00313BAC[0x20d8] == 0)
+      D_002FA550 = 0xf;
+    else
+      D_002FA550 = 8;
+    func_00073DD0();
+  }
+}
+
 #undef D_002FA548
 #undef D_002FA59C
 #undef D_002FA4FC
