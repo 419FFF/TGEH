@@ -236,10 +236,16 @@ int __cdecl _func_00126E80(int param_1)
     return value;
 }
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 int _func_00126EC0(int param_1)
 {
+  struct Header {
+    int idLength, mapType, imageType, mapStart;
+    unsigned int mapCount;
+    int mapDepth, x, y, w, h, bpp, desc;
+  };
   extern int D_00331950;
-  extern char D_0000FF00;
   int func_00117100(...);
   int func_00132140(...);
   int func_00117130(...);
@@ -249,82 +255,83 @@ int _func_00126EC0(int param_1)
   int func_00126B90(...);
   int func_00116A90(...);
   int func_00116FB0(...);
-  int iVar2;
+  int file;
   int obj;
-  unsigned int uVar3;
   unsigned char *src;
-  unsigned char *dst;
-  unsigned int uVar9;
+  unsigned int i;
   int flag;
-  int depth, w, hgt, bpp;
-  int h[12];
+  Header h;
   S36_00126EC0 b4;
 
   func_00117100();
-  iVar2 = func_00132140(param_1, 0);
-  D_00331950 = iVar2;
+  file = func_00132140(param_1, 0);
+  D_00331950 = file;
   func_00117130();
-  if (iVar2 == 0) {
+  if (file == 0) {
     return 0;
   }
-  h[0] = func_00126E80(1);
-  h[1] = func_00126E80(1);
-  h[2] = func_00126E80(1);
-  h[3] = func_00126E80(2);
-  uVar3 = h[4] = func_00126E80(2);
-  depth = h[5] = func_00126E80(1);
-  h[6] = func_00126E80(2);
-  h[7] = func_00126E80(2);
-  w = h[8] = func_00126E80(2);
-  hgt = h[9] = func_00126E80(2);
-  bpp = h[10] = func_00126E80(1);
-  h[11] = func_00126E80(1);
+  h.idLength = func_00126E80(1);
+  h.mapType = func_00126E80(1);
+  h.imageType = func_00126E80(1);
+  h.mapStart = func_00126E80(2);
+  unsigned int count = func_00126E80(2);
+  h.mapCount = count;
+  int depth = func_00126E80(1);
+  h.mapDepth = depth;
+  h.x = func_00126E80(2);
+  h.y = func_00126E80(2);
+  int w = func_00126E80(2);
+  h.w = w;
+  h.h = func_00126E80(2);
+  int bpp = func_00126E80(1);
+  h.bpp = bpp;
+  h.desc = func_00126E80(1);
   switch (bpp) {
-  case 8:
-    if (depth != 0x18) {
-      b4 = func_00128050(0xff000000, 0xff0000, &D_0000FF00, 0xff, 0x20);
-    } else {
-      b4 = func_00128050(0, 0xff0000, &D_0000FF00, 0xff, 0x20);
-    }
+  case 0x20:
+    flag = 4;
+    b4 = func_00128050(0xff000000, 0xff0000, 0xff00, 0xff, 0);
     break;
   case 0x18:
     flag = 4;
-    b4 = func_00128050(0, 0xff0000, &D_0000FF00, 0xff, 0);
+    b4 = func_00128050(0, 0xff0000, 0xff00, 0xff, 0);
     break;
-  case 0x20:
-    flag = 4;
-    b4 = func_00128050(0xff000000, 0xff0000, &D_0000FF00, 0xff, 0);
+  case 8:
+    if (depth == 0x18)
+      b4 = func_00128050(0, 0xff0000, 0xff00, 0xff, 0x20);
+    else
+      b4 = func_00128050(0xff000000, 0xff0000, 0xff00, 0xff, 0x20);
     break;
   }
-  obj = func_00127B70(w, hgt, b4);
-  if (bpp != 0x18 && bpp != 0x20) {
-    src = (unsigned char *)(h[0] + 0x12 + iVar2);
-    *(unsigned int *)(obj + 0x34) = uVar3;
-    if (depth == 0x20) {
+  obj = func_00127B70(w, h.h, b4);
+  if (h.bpp != 0x18 && h.bpp != 0x20) {
+    src = (unsigned char *)(h.idLength + file + 0x12);
+    if (h.mapDepth == 0x20) {
+      *(unsigned int *)(obj + 0x34) = count;
       *(int *)(obj + 0x38) = func_00116A90(0x400, 1, 1);
-      for (uVar9 = 0; uVar9 < uVar3; uVar9++) {
-        *(unsigned char *)(*(int *)(obj + 0x38) + uVar9 * 4) = src[0];
-        *(unsigned char *)(*(int *)(obj + 0x38) + 1 + uVar9 * 4) = src[1];
-        *(unsigned char *)(*(int *)(obj + 0x38) + 2 + uVar9 * 4) = src[2];
-        *(unsigned char *)(*(int *)(obj + 0x38) + 3 + uVar9 * 4) = src[3];
+      for (i = 0; i < count; i++) {
+        *(unsigned char *)(*(int *)(obj + 0x38) + i * 4) = src[0];
+        *(unsigned char *)(*(int *)(obj + 0x38) + 1 + i * 4) = src[1];
+        *(unsigned char *)(*(int *)(obj + 0x38) + 2 + i * 4) = src[2];
+        *(unsigned char *)(*(int *)(obj + 0x38) + 3 + i * 4) = src[3];
         src += 4;
       }
     } else {
+      *(unsigned int *)(obj + 0x34) = count;
       *(int *)(obj + 0x38) = func_00116A90(0x400, 1, 1);
-      for (uVar9 = 0; uVar9 < uVar3; uVar9++) {
-        *(unsigned char *)(*(int *)(obj + 0x38) + uVar9 * 4) = src[0];
-        *(unsigned char *)(*(int *)(obj + 0x38) + 1 + uVar9 * 4) = src[1];
-        *(unsigned char *)(*(int *)(obj + 0x38) + 2 + uVar9 * 4) = src[2];
+      for (i = 0; i < count; i++) {
+        *(unsigned char *)(*(int *)(obj + 0x38) + i * 4) = src[0];
+        *(unsigned char *)(*(int *)(obj + 0x38) + 1 + i * 4) = src[1];
+        *(unsigned char *)(*(int *)(obj + 0x38) + 2 + i * 4) = src[2];
         src += 3;
       }
     }
-    dst = (unsigned char *)func_00116A90(hgt * w, 1, 1);
-    *(unsigned char **)(obj + 0x30) = dst;
-    memcpy(dst, src, hgt * w);
+    int size = h.h * h.w;
+    *(int *)(obj + 0x30) = func_00116A90(size, 1, 1);
+    memcpy(*(void **)(obj + 0x30), src, size);
   } else {
-    func_00126B90(*(int *)(obj + 0x30), h[0] + 0x12 + iVar2, h, flag);
+    func_00126B90(*(int *)(obj + 0x30), &h, h.idLength + file + 0x12, flag);
   }
-  func_00116FB0(iVar2);
+  func_00116FB0(file);
   return obj;
 }
 
