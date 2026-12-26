@@ -63,6 +63,8 @@ inline void EmitVertex(float x, float y, float z, int color)
 }
 
 static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned int n, float *b, char c);
+/* Inline wrapper: Visual C++ 7.0 only passes the slot in ebx when the call isn't written directly in a function with
+   16-byte aligned locals (_func_00123F90 has some). */
 static __forceinline void func_001238E0(float *a, unsigned int n, float *b, char c, ShadowSlot *s) { func_001238E0(s, a, n, b, c); }
 static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned int n, float *b, char c)
 {
