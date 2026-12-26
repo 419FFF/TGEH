@@ -3,7 +3,6 @@
 #include "thrown.h"
 
 #pragma optimize("y", on)
-#pragma optimize("a", on)
 
 void func_00014DD0(char *obj)
 {
