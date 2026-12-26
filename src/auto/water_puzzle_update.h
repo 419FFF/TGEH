@@ -127,10 +127,16 @@
 #ifndef IS1
 #define IS1(d) (d == 1)
 #endif
+#ifndef FLAGA
+#define FLAGA FLAG5
+#endif
+#ifndef FLAGB
+#define FLAGB FLAG5
+#endif
 #define FADE_FIRST \
   do { \
     if (IS0(DOOR5)) { \
-      if (FLAG5) { \
+      if (FLAGA) { \
         if (D_0031FE14 == 0) { \
           D_0031FE14 = 1; \
           FIRST_ZERO(D_0031FD44); \
