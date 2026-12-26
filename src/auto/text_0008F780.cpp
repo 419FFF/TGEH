@@ -123,9 +123,6 @@ void func_0008FBD0(void)
 void func_0008FBF0(void) { struct S { int a[3]; float c; int d; float t; int r[22]; }; extern int D_00304144; extern int D_00302E20[0x380]; extern float D_001D27B8; int func_0008F9E0(...); S *p=(S*)D_00302E20; if(D_00304144){ int i=0; int n=D_00304144; if(n>0){ S *q=p; S *end=p+n; do { if((p->t-=p->c)<D_001D27B8){ D_00304144=--n; end--; *q=*end; i--; n=*(volatile int*)&D_00304144; q--; p=q; } i++; q++; p++; } while(i<n); } } func_0008F9E0(); }
 
 struct Mark { float r, g, b, fade, size, life; int pad[2]; float m[12]; V3 pos; int w; unsigned char type; int q[3]; };
-static __forceinline void Move(V4 &v, float x, float y, float z) { v.x += x; v.y += y; v.z += z; }
-static __forceinline void MoveBy(V4 *v, const V3 *o) { float x = o->x, y = o->y, z = o->z; v->x += x; v->y += y; v->z += z; }
-static __forceinline void MoveRef(V4 &v, const float &x, const float &y, const float &z) { v.x += x; v.y += y; v.z += z; }
 #pragma optimize("y", on)
 static __forceinline void Vertex_8FC60(float x, float y, float z)
 {
