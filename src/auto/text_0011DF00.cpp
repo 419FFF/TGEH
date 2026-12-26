@@ -80,6 +80,7 @@ template <int P> static __forceinline void SetCurvesPinned(int param_1, int para
   if (P & 512) *(volatile int *)(param_1 + 0x58) = 0; else *(int *)(param_1 + 0x58) = 0;
   if (P & 1024) *(volatile int *)(param_1 + 0x5c) = 0; else *(int *)(param_1 + 0x5c) = 0;
   PIN(128)
+  if (P & 4096) { if (param_2) *(char *)(param_1 + 0x54) = 1; else *(char *)(param_1 + 0x54) = 1; return; }
   if (P & 2048) *(volatile char *)(param_1 + 0x54) = 1; else *(char *)(param_1 + 0x54) = 1;
   PIN(256)
 }
