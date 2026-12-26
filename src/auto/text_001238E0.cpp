@@ -44,6 +44,15 @@ extern float D_00332738, D_0033273C, D_00332740;
 extern "C" void *memset(void *, int, unsigned int);
 void func_00137A20(void);
 void func_00137A60(int);
+struct ShadowTri { float v[4][4]; };
+inline void EmitVertexAt(const float *v, int color)
+{
+  func_00137A20();
+  D_00332738 = v[0];
+  D_0033273C = v[1];
+  D_00332740 = v[2];
+  func_00137A60(color);
+}
 inline void EmitVertex(float x, float y, float z, int color)
 {
   func_00137A20();
@@ -55,9 +64,127 @@ inline void EmitVertex(float x, float y, float z, int color)
 
 static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned int n, float *b, char c)
 {
+  float func_0012E7B0(float *, float *);
+  float func_00131550(float);
+  void func_0012FBD0(float *, float, float, float, float);
+  void func_0012FB60(float *, float, float, float, float);
+  int func_0012F310(...);
+  int func_0012F250(...);
+  int func_0012F2E0(...);
+  int func_0013BB50(...);
+  int func_0013BB90(...);
+  int func_00137870(float, float, float, float);
+  int func_00133F30(...);
+  int func_001378E0(...);
+  float *func_00116A90(...);
+  void func_0012EE00(float *, const float *, const float *);
+  float func_0012EA60(...);
+  float func_0012E8C0(const float *, const float *);
   void func_00137AB0(void);
   void func_0013BF80(void);
-  func_00137AB0();
+  extern int D_0033136C, D_00331188;
+  extern char D_00331180;
+  extern float D_001E7D50, D_001E7D54, D_001E7D58;
+  __declspec(align(16)) float scale[16];
+  __declspec(align(16)) float proj[16];
+  __declspec(align(16)) float wvp[16];
+  __declspec(align(16)) float view[16];
+  Caster *caster = s->caster;
+  int record = 0;
+  if (caster->flags & 4) record = 1;
+  float *m;
+  func_001100A0(s->owner, (float *)&m);
+  int type = *(int *)(s->owner + 0xe4);
+  if (type != 1 && type != 5 && type != 6) {
+    float size = s->radius * 0.5f;
+    float angle = func_00131550(size / func_0012E7B0(m + 12, s->pos)) * 2.0f;
+    func_0012FBD0(proj, angle, 1.0f, 10.0f, 1000000.0f);
+  } else {
+    func_0012FB60(proj, s->radius, 1.0f, 10.0f, 1000000.0f);
+  }
+  func_0012F310(view, s->matrix);
+  memset(scale, 0, sizeof(scale));
+  scale[0] = 0.5f;
+  scale[5] = -0.5f;
+  scale[12] = 0.5f;
+  scale[13] = 0.5f;
+  scale[14] = 1.0f;
+  scale[15] = 1.0f;
+  func_0012F250(wvp, view, proj);
+  func_0012F2E0(wvp, scale);
+  func_0013BB50(D_0033136C, wvp);
+  int handle = D_0033136C;
+  func_0013BB90(1, &handle);
+  D_00331188 = s->texture;
+  D_00331188 = s->texture;
+  float k = 1.0f - s->fade;
+  float red = 1.0f - D_001E7D50;
+  red = red - k * red;
+  float green = 1.0f - D_001E7D54;
+  green = green - k * green;
+  float blue = 1.0f - D_001E7D58;
+  blue = blue - k * blue;
+  int color = func_00137870(red, green, blue, 1.0f);
+  func_00133F30(&D_00331180);
+  if (!s->unk_0x6D) func_001378E0(3, 3);
+  if (c) {
+    if (!s->unk_0x6D) {
+      float *v = s->verts;
+      for (unsigned int i = 0; i < s->triCount; i++) {
+        EmitVertex(v[0], v[1], v[2], color);
+        v += 3;
+        EmitVertex(v[0], v[1], v[2], color);
+        v += 3;
+        EmitVertex(v[0], v[1], v[2], color);
+        v += 3;
+      }
+    }
+  } else {
+    if (record) {
+      if (s->verts) func_00116FB0((int)s->verts);
+      s->verts = func_00116A90(n * 36, 1, 0);
+      s->triCount = 0;
+      s->savedPos[0] = s->matrix[12];
+      s->savedPos[1] = s->matrix[13];
+      s->savedPos[2] = s->matrix[14];
+    }
+    float *v = s->verts;
+    for (unsigned int i = 0; i < n; i++, a += 16) {
+      float x0 = a[0], y0 = a[1], z0 = a[2];
+      float x1 = a[4], y1 = a[5], z1 = a[6];
+      float x2 = a[8], y2 = a[9], z2 = a[10];
+      float e2[3], e1[3], normal[3];
+      if ((caster->flags & 8) && y0 > s->pos[1] && y1 > s->pos[1] && y2 > s->pos[1]) continue;
+      e1[0] = x1 - x0;
+      e1[1] = y1 - y0;
+      e1[2] = z1 - z0;
+      e2[0] = x2 - x1;
+      e2[1] = y2 - y1;
+      e2[2] = z2 - z1;
+      func_0012EE00(normal, e1, e2);
+      func_0012EA60(normal);
+      if (func_0012E8C0(b, normal) <= -0.1f) {
+        if (!s->unk_0x6D) {
+          EmitVertex(x0, y0, z0, color);
+          EmitVertex(x1, y1, z1, color);
+          EmitVertex(x2, y2, z2, color);
+        }
+        if (record) {
+          *v++ = x0;
+          *v++ = y0;
+          *v++ = z0;
+          *v++ = x1;
+          *v++ = y1;
+          *v++ = z1;
+          *v++ = x2;
+          *v++ = y2;
+          *v++ = z2;
+          s->triCount++;
+        }
+      }
+    }
+  }
+  if (!s->unk_0x6D) func_00137AB0();
   func_0013BF80();
 }
 
