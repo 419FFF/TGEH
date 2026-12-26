@@ -56,6 +56,25 @@ struct Glide {
         if (glide->offset.axis <= glide->offsetTarget.axis) glide->offset.axis = glide->offsetTarget.axis; \
         else done = false; \
     }
+#define GLIDE_OFFSET2(axis, sum, zero) \
+    glide->offset.axis = sum; \
+    if (glide->offsetSpeed.axis > zero) { \
+        if (glide->offset.axis >= glide->offsetTarget.axis) glide->offset.axis = glide->offsetTarget.axis; \
+        else done = false; \
+    } else { \
+        if (glide->offset.axis <= glide->offsetTarget.axis) glide->offset.axis = glide->offsetTarget.axis; \
+        else done = false; \
+    }
+#define GLIDE_ANGLE2(axis, sum) \
+    if (glide->angle.axis > glide->angleTarget.axis) { \
+        glide->angle.axis -= glide->angleSpeed; \
+        if (glide->angle.axis < glide->angleTarget.axis) glide->angle.axis = glide->angleTarget.axis; \
+        else done = false; \
+    } else { \
+        glide->angle.axis = sum; \
+        if (glide->angle.axis > glide->angleTarget.axis) glide->angle.axis = glide->angleTarget.axis; \
+        else done = false; \
+    }
 #define GLIDE_ANGLE(axis) \
     if (glide->angle.axis > glide->angleTarget.axis) { \
         glide->angle.axis -= glide->angleSpeed; \
@@ -77,10 +96,11 @@ void func_000FFAE0(void)
     SweepMatrix rot;
     func_0012F120(&rot);
     int *node = D_00324BA4;
-    while (node != 0) {
+    int *next;
+    for (; node != 0; node = next) {
         Glide *glide = (Glide *)node[2];
         int *frame = glide->frame;
-        node = (int *)node[0];
+        next = (int *)node[0];
         SweepMatrix *world, *playerWorld;
         SweepMatrix relative;
         func_001100A0(frame, &world);
