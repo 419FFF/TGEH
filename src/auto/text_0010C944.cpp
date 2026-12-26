@@ -367,7 +367,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
       heap->Segments[split->SegmentIndex]->LastEntry = split;
       split->Flags = freeFlags;
       split->Size = (unsigned short)freeSize;
-      InsertHeapFreeBlock(heap, split, freeSize);
+      InsertHeapFreeEntry(heap, split, (unsigned short)freeSize);
       heap->TotalFreeSize += freeSize;
     }
     else
