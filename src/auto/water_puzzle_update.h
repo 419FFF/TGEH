@@ -576,7 +576,10 @@
           LIGHT(D_0031FCEC, D_0031FD68, 0);
           func_000DEC50(3, 6, 9, 0);
           FADE_DOOR4();
-          FADE_DOOR5();
+#ifndef A5
+#define A5 FADE_DOOR5();
+#endif
+          A5
         } else if (i == 1) {
           LIGHT(D_0031FCEE, D_0031FD70, 0);
           func_000DEC50(5, 11, 8, 2);
