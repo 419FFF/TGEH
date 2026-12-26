@@ -1001,6 +1001,10 @@
     "/Ob1",
     "-/arch:SSE"
   ],
+  "src/auto/text_00112BF0.cpp": [
+    "/Ob1",
+    "-/arch:SSE"
+  ],
   "src/auto/text_001144B0.cpp": [
     "-/arch:SSE"
   ],
