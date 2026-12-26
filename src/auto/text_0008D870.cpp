@@ -848,7 +848,14 @@ static __declspec(noinline) void func_0008EDF0(float *p)
   a = D_003029A0 * size;
   Emit::Vertex(p[4] + c, p[5] + b, p[6] + a, color, 1.0f, 0.0f);
   Emit::Vertex(p[4] - c, p[5] + b, p[6] - a, color, 0.0f, 0.0f);
-  Emit::Vertex(p[4] - c, p[5], p[6] - a, color, 0.0f, 1.0f);
+  {
+    float z = p[6] - a;
+    goto next;
+  next:
+    float y = p[5];
+    float x = p[4] - c;
+    Emit::Vertex(x, y, z, color, 0.0f, 1.0f);
+  }
   Emit::Vertex(p[4] - c, p[5], p[6] - a, color, 0.0f, 1.0f);
   Emit::Vertex(p[4] + c, p[5], p[6] + a, color, 1.0f, 1.0f);
   Emit::Vertex(p[4] + c, p[5] + b, p[6] + a, color, 1.0f, 0.0f);
