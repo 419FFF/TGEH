@@ -18,6 +18,9 @@ extern float D_001D27B8,D_001D27B0;
 extern void __cdecl func_0012F810(float*,int,int);
 #pragma optimize("y", on)
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
 {
   extern float D_001D27B8;
@@ -34,9 +37,9 @@ bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
   func_0012F810(v[2], tri[2], matrix);
   n = 0;
   new_var = v;
-  other = 1 - axis;
+  other = -axis; float *p0 = &v[0][1] + other;
   new_var2 = new_var[1];
-  d = new_var2[1 - axis] - new_var[0][other];
+  d = new_var2[1 - axis] - *p0;
   if (d != D_001D27B8)
   {
     t = new_var2[1 - axis] / d;
@@ -47,7 +50,7 @@ bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
       n++;
     }
   }
-  d = new_var[2][1 - axis] - new_var[1][other];
+  d = new_var[2][1 - axis] - (&v[1][1])[other];
   if (d != D_001D27B8)
   {
     t = new_var[2][1 - axis] / d;
@@ -58,17 +61,17 @@ bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
       n++;
     }
   }
-  d = new_var[0][1 - axis] - new_var[2][other];
-  if (((double) d) != D_001D27B8)
+  d = *(volatile float *)p0 - (&v[2][1])[other];
+  if (d != D_001D27B8)
   {
-    t = new_var[0][1 - axis] / d;
+    t = *(volatile float *)p0 / d;
     if ((t >= D_001D27B8) && (t <= 1.0f))
     {
-      out[n][0] = ((1.0f - t) * new_var[0][axis]) + (t * new_var[2][axis]);
+      out[n][0] = (t * new_var[2][axis]) + ((1.0f - t) * new_var[0][axis]);
       out[n][1] = ((1.0f - t) * new_var[0][2]) + (t * new_var[2][2]);
       n++;
     }
   }
-  return n == 2;
+  return n == 2 ? true : false;
 }
 #pragma optimize("", on)
