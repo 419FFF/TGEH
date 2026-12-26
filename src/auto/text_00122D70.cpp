@@ -65,7 +65,7 @@ void func_00122D70(Anim122 *p)
   memcpy(D_0032F910, p->chans, p->count * (sizeof(Chan122)));
   for (i = 0; i < p->count; i++)
   {
-    *((int *) (&p->chans[i].value)) = 0;
+    p->chans[i].value = 0.0f;
     p->chans[i].over = 0;
     p->chans[i].hit = 0;
   }
@@ -93,7 +93,7 @@ void func_00122D70(Anim122 *p)
     if (p->mode == 0)
     {
       len = (p->chans[0].value * p->chans[0].value) + (p->chans[1].value * p->chans[1].value);
-      if (len > D_001D27B8)
+      if (len > 0.0f)
       {
         r = func_00131220(len);
         s = func_00122AF0(r, *(float *)&p->chans[0].target) / r;
@@ -101,7 +101,7 @@ void func_00122D70(Anim122 *p)
         p->chans[1].value = s * p->chans[1].value;
       }
       len = (p->chans[2].value * p->chans[2].value) + (p->chans[3].value * p->chans[3].value);
-      if (len > D_001D27B8)
+      if (len > 0.0f)
       {
         r = func_00131220(len);
         s = func_00122AF0(r, *((float *) (&p->chans[2].target))) / r;
@@ -131,7 +131,7 @@ void func_00122D70(Anim122 *p)
       n = 0;
       for (i = 0; i < p->count; i++)
       {
-        if (p->chans[i].value != D_001D27B8)
+        if (p->chans[i].value != 0.0f)
         {
           mask |= 1 << i;
           tmp[n++] = p->chans[i].value;
@@ -174,10 +174,10 @@ void func_00122D70(Anim122 *p)
 
   for (i = 0; i < p->ntrig; i++)
   {
-    if ((((p->trigs[i].weight > D_001D27B8) && (!p->trigs[i].done)) && ((p->trigs[i].length + p->trigs[i].start) < D_0032923C)) && (i < p->ntrig))
+    if ((((p->trigs[i].weight > 0.0f) && (!p->trigs[i].done)) && ((p->trigs[i].length + p->trigs[i].start) < D_0032923C)) && (i < p->ntrig))
     {
       func_0013D070(p, i);
-      *((int *) (&p->trigs[i].weight)) = 0;
+      p->trigs[i].weight = 0.0f;
     }
   }
 
