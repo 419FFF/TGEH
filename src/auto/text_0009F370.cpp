@@ -2,6 +2,8 @@
 #include "ghidra.h"
 #include <string.h>
 #include "xmmintrin.h"
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 /* 9 functions from 0x0009F370 to 0x0009FB57, found by Ghidra. */
 
@@ -661,6 +663,207 @@ void _func_000A0780(void)
     if (D_0031154C < D_00307DB4)
         D_00311548 = 0;
 }
+
+void func_000A0BA0(void)
+{
+    extern int D_00307DF8, D_00311554, D_002EEC00, D_002EF478, D_00313B60, D_00311548;
+    extern unsigned char D_002EF4AC;
+    extern Vec3 D_002EF4B0;
+    extern float D_003115E8, D_003115E4, D_003115E0, D_001E4650, D_001E464C, D_001E4648, D_001E4644, D_001E4640, D_001E463C;
+    extern float D_003115B0, D_003115C4, D_003115D4, D_0032923C;
+    extern unsigned char func_0009F820();
+    extern int func_00083200(int), func_00083210(int, void *), func_00110060(int, void *), func_001100A0(int, float *);
+    extern int func_0011FED0(int, void *), func_00136480(int, void *), func_00136510(float, float, float, float);
+    extern int func_00063090(void *), func_0009F890(float, float, void *);
+    extern int func_0012F250(void *, void *, void *), func_0012F7A0(void *, void *), func_0012F6D0(void *, float);
+    extern int func_0012FE20(void *, float, float, float), func_0012E6D0(void *, void *, void *), func_0012ECA0(void *, float);
+    extern float func_0012EA60(void *), func_00131550(float);
+    extern int func_000876D0(void *, void *);
+    __declspec(align(16)) float world[16];
+    __declspec(align(16)) float camera[16];
+    __declspec(align(16)) float turn[16];
+    __declspec(align(16)) float view[16];
+    __declspec(align(16)) float dir[4];
+    __declspec(align(16)) float to[4];
+    __declspec(align(16)) float from[4];
+    float step[3];
+    float point[4];
+    float mouse[2];
+    float pitch;
+
+    if (!(func_0009F820() & 0x40))
+        return;
+    if (**(int **)(D_00307DF8 + 0x110) == 0x58) {
+        func_0009FB60();
+        return;
+    }
+    if (!func_00083200(D_00311554))
+        return;
+    if (D_002EEC00 != 4)
+        return;
+    if (D_002EF478 != 1)
+        return;
+
+    func_00063090(mouse);
+    mouse[0] += 320.0f;
+    mouse[1] += 240.0f;
+    func_0009F890(mouse[0], mouse[1], dir);
+    mouse[0] -= 320.0f;
+    mouse[1] -= 240.0f;
+    func_00110060(D_00313B60, view);
+    view[12] += view[0] * D_003115E8;
+    view[13] += view[1] * D_003115E8;
+    view[14] += view[2] * D_003115E8;
+    view[12] += view[4] * D_001E4650;
+    view[13] += view[5] * D_001E4650;
+    view[14] += view[6] * D_001E4650;
+    view[12] += view[8] * D_001E464C;
+    view[13] += view[9] * D_001E464C;
+    view[14] += view[10] * D_001E464C;
+    func_0011FED0(D_00313B60, camera);
+    func_00136480(D_00313B60, camera);
+    func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+    func_0012F120(turn);
+    turn[0] = D_001E4648;
+    turn[5] = D_001E4648;
+    turn[10] = D_001E4648;
+    func_0012F250(view, turn, view);
+    func_00063090(mouse);
+    if (!D_002EF4AC || func_000B5650(8)) {
+        point[0] = mouse[0];
+        point[1] = -mouse[1];
+        point[2] = D_001E4644;
+        point[3] = 1.0f;
+        func_00110060(D_00313B60, world);
+        func_0012F7A0(point, world);
+        D_002EF4B0.x = point[0];
+        D_002EF4B0.y = point[1];
+        D_002EF4B0.z = point[2];
+    }
+    from[0] = view[12];
+    from[1] = view[13];
+    from[2] = view[14];
+    to[0] = D_002EF4B0.x;
+    to[1] = D_002EF4B0.y;
+    to[2] = D_002EF4B0.z;
+    {
+        float fov;
+        func_001100A0(D_00313B60, &fov);
+        func_0012E6D0(point, to, from);
+        func_0012EA60(point);
+        func_0012F6D0(point, fov);
+        float inv = 1.0f / point[2];
+        float y = -(point[1] * inv);
+        float x = point[0] * inv;
+        pitch = func_00131550(y);
+        D_003115B0 = func_00131550(x);
+        D_003115C4 = pitch;
+    }
+    func_0012F120(turn);
+    func_0012FE20(turn, D_003115C4, D_003115B0, 0.0f);
+    func_0012F250(view, turn, view);
+    func_00083210(D_00311554, view);
+
+    func_0011FED0(D_00313B60, view);
+    view[12] += view[0] * D_003115E8;
+    view[13] += view[1] * D_003115E8;
+    view[14] += view[2] * D_003115E8;
+    view[12] += view[4] * D_001E4650;
+    view[13] += view[5] * D_001E4650;
+    view[14] += view[6] * D_001E4650;
+    view[12] += view[8] * D_001E464C;
+    view[13] += view[9] * D_001E464C;
+    view[14] += view[10] * D_001E464C;
+    func_0011FED0(D_00313B60, camera);
+    func_00136480(D_00313B60, camera);
+    func_00136510(-1.0f, 1.0f, -1.0f, 1.0f);
+    func_0012F120(turn);
+    turn[0] = D_001E4648;
+    turn[5] = D_001E4648;
+    turn[10] = D_001E4648;
+    func_0012F250(view, turn, view);
+    func_00063090(mouse);
+    if (!D_002EF4AC) {
+        point[0] = mouse[0];
+        point[1] = -mouse[1];
+        point[2] = D_001E4640;
+        point[3] = 1.0f;
+        func_00110060(D_00313B60, world);
+        func_0012F7A0(point, world);
+        D_002EF4B0.x = point[0];
+        D_002EF4B0.y = point[1];
+        D_002EF4B0.z = point[2];
+    }
+    from[0] = view[12];
+    from[1] = view[13];
+    from[2] = view[14];
+    to[0] = D_002EF4B0.x;
+    to[1] = D_002EF4B0.y;
+    to[2] = D_002EF4B0.z;
+    {
+        float fov;
+        func_001100A0(D_00313B60, &fov);
+        func_0012E6D0(point, to, from);
+        func_0012EA60(point);
+        func_0012F6D0(point, fov);
+        float inv = 1.0f / point[2];
+        float y = -(point[1] * inv);
+        float x = point[0] * inv;
+        pitch = func_00131550(y);
+        D_003115B0 = func_00131550(x);
+        D_003115C4 = pitch;
+    }
+    func_0012F120(turn);
+    func_0012FE20(turn, D_003115C4, D_003115B0, 0.0f);
+    func_0012F250(view, turn, view);
+
+    if (D_00311548) {
+        if (D_003115D4 < 0.0f) {
+            D_003115D4 = D_0032923C;
+            return;
+        }
+        from[3] = 1.0f;
+        from[0] = view[12] + view[0] * D_003115E4;
+        from[1] = view[13] + view[1] * D_003115E4;
+        from[2] = view[14] + view[2] * D_003115E4;
+        from[0] += view[4] * D_003115E0;
+        from[1] += view[5] * D_003115E0;
+        from[2] += view[6] * D_003115E0;
+        from[0] += view[8] * D_001E463C;
+        from[1] += view[9] * D_001E463C;
+        from[2] += view[10] * D_001E463C;
+        func_0012ECA0(dir, 3000.0f);
+        func_0012F7A0(dir, camera);
+        point[0] = dir[0];
+        point[1] = dir[1];
+        point[2] = dir[2];
+        if (D_002EF4AC) {
+            point[0] = D_002EF4B0.x;
+            point[1] = D_002EF4B0.y;
+            point[2] = D_002EF4B0.z;
+        }
+        func_0012E6D0(to, point, from);
+        func_0012EA60(to);
+        func_0012ECA0(to, 100.0f);
+        D_003115B4[0] = from[0];
+        D_003115B4[1] = from[1];
+        D_003115B4[2] = from[2];
+        D_003115A0[0] = point[0];
+        D_003115A0[1] = point[1];
+        D_003115A0[2] = point[2];
+    }
+    func_0012E6D0(step, D_003115A0, D_003115B4);
+    func_0012EA60(step);
+    func_0012ECA0(step, 10.0f);
+    D_003115B4[0] += step[0];
+    D_003115B4[1] += step[1];
+    D_003115B4[2] += step[2];
+    func_0009FB60();
+    if (!func_000B5650(8) && D_00311548)
+        func_000876D0(D_003115A0, D_003115B4);
+    func_0009F9C0();
+}
+
 #pragma optimize("y", on)
 void _func_000A1480(int param_1, int param_2)
 {
