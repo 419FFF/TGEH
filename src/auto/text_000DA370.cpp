@@ -234,6 +234,7 @@ void func_000DA800(void)
   void func_000687C0(const char *);
   void func_000B5520(int);
   void func_000A2E30(int);
+  void _func_000DA570(void);
 
   D_0031E510 = 0;
   func_0009D280(func_0009C590("patbglassroom"));
