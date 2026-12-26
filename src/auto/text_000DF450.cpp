@@ -614,46 +614,27 @@ static __forceinline void weigh(int x)
 #pragma optimize("y", on)
 void func_000DF450(void)
 {
-  struct Rocker {
-    static __declspec(noinline) void fade(int i, unsigned char on)
-    {
-      if (on) {
-        if (D_0031FDE8[i] == 0) {
-          D_0031FDE8[i] = 1;
-          D_0031FE04 = D_0031FE08 = D_0031FE10 = D_0031FE14 = 1;
-          if (i != 12)
-            D_0031FD18[i] = 0.0f;
-          else
-            D_0031FD18[12] = 0.42f;
-        }
-      } else if (D_0031FDE8[i] == 2) {
-        D_0031FDE8[i] = 3;
-        if (i != 12)
-          D_0031FD18[i] = 0.5f;
-        else
-          D_0031FD18[12] = 0.92f;
-      }
-    }
-    static __declspec(noinline) void turn(int door, int b, int c, int d)
-    {
-      if (D_0031FD00[door] == 0) {
-        fade(b, g_waterMeshVisible[d]);
-        fade(c, 0);
-      }
-      if (D_0031FD00[door] == 1) {
-        fade(b, 0);
-        fade(c, g_waterMeshVisible[d]);
-      }
-    }
-  };
-#define func_000DEC50 Rocker::turn
-#define STATIC5 D_0031FD14
-#define STATICON D_0031FCEE
+#define D_0031FD10 D_0031FD00[4]
+#define D_0031FD14 D_0031FD00[5]
+#define D_0031FE04 D_0031FDE8[7]
+#define D_0031FE08 D_0031FDE8[8]
+#define D_0031FE10 D_0031FDE8[10]
+#define D_0031FE14 D_0031FDE8[11]
+#define D_0031FD34 D_0031FD18[7]
+#define D_0031FD38 D_0031FD18[8]
+#define D_0031FD40 D_0031FD18[10]
+#define D_0031FD44 D_0031FD18[11]
+#define D_0031FCED g_waterMeshVisible[1]
+#define D_0031FCEE g_waterMeshVisible[2]
 #define K 33554432
+#define STATIC5 D_0031FD14
+#define STATICON on
+#define KEEPON on = D_0031FCEE
+#define FLAGA D_0031FCEE
+#define FLAGB D_0031FCEE
 #define L2START weigh(i == 1);
 #define L2ADD f = D_0031FE1C[i]; _ReadWriteBarrier(); f += D_001DBAB0;
 #define L3TEST if (!func_0011BDD0(*(int *)(pipe + 0xe0), 0)) continue; weigh(i == 1);
 #define A5 if (D_0031FD14 == 0) { FADE(D_0031FE14, D_0031FD44, D_0031FCEE); if (D_0031FE08 == 2) { D_0031FE08 = 3; _ReadWriteBarrier(); D_0031FD38 = 0.5f; } } else if (D_0031FD14 == 1) { FADE(D_0031FE14, D_0031FD44, 0); if (D_0031FCEE) { if (D_0031FE08 == 0) { D_0031FE08 = 1; _ReadWriteBarrier(); D_0031FD38 = 0.0f; } } else if (D_0031FE08 == 2) { D_0031FE08 = 3; D_0031FD38 = 0.5f; } }
-#define OFF3 D_0031FD18[i] = 0.0f; D_0031FDE8[i] = 0; if (i == 0) { LIGHT(D_0031FCEC, D_0031FD68, 0); func_000DEC50(3, 6, 9, 0); FADE_DOOR4(); A5; } else if (0) {
 #include "water_puzzle_update.h"
 }
