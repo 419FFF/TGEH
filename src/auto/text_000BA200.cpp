@@ -81,7 +81,8 @@ struct KartBA3A0 {
     char pad0bc[0x64];
     MtxBA3A0 leftAxle;          // 0x120
     MtxBA3A0 rightAxle;         // 0x160
-    char pad1a0[0x3d];
+    float hitTimer;             // 0x1a0
+    char pad1a4[0x39];
     unsigned char slowed;       // 0x1dd
     char pad1de;
     unsigned char dragged;      // 0x1df
