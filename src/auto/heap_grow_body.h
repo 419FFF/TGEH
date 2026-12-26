@@ -203,7 +203,21 @@
 #ifndef TAIL_TEST
 #define TAIL_TEST size > oldSize
 #endif
+#ifndef W_JOIN
+#define W_JOIN
+#endif
+#ifndef W_CLEAR
+#define W_CLEAR
+#endif
+#ifndef W_END
+#define W_END
+#endif
+  W_JOIN
   if ((flags & 8) && TAIL_TEST)
+  {
     memset((char *)(busy + 1) + oldSize, 0, size - oldSize);
+    W_CLEAR
+  }
+  W_END
   busy->Flags = (busy->Flags & 0x1f) | ((unsigned char)(flags >> 4) & 0xe0);
   return 1;
