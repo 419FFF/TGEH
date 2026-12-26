@@ -244,7 +244,13 @@
     func_0012E650(&m[12], D_0031FD4C[i]);
     func_0012F2E0(m, rot);
     func_0012E590(&m[12], D_0031FD4C[i]);
-    func_001105E0(D_0031FD4C[i], m, 0);
+#ifndef L2Z
+#define L2Z 0
+#endif
+#ifndef L3Z
+#define L3Z 0
+#endif
+    func_001105E0(D_0031FD4C[i], m, L2Z);
   }
 
   func_0012F120(m);
