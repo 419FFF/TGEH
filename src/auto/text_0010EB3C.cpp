@@ -163,25 +163,9 @@ extern void (__stdcall *__imp__KeSetEvent)(void*,int,int);
 extern int _D_001E6780;
 void _func_0010EBDD(void)
 {
-  int *new_var;
-  extern void *__imp__IdexChannelObject;
-  char *new_var2;
-  extern void (__stdcall *__imp__KeSetEvent)(void *, int, int);
   extern int _D_001E6780;
-  if (__imp__IdexChannelObject)
-  {
-    new_var2 = (char *) __imp__IdexChannelObject;
-    *((int *) (((char *) __imp__IdexChannelObject) + 0x20)) = 0;
-    *((int *) (new_var2 + 0x20)) = 0;
-    __imp__IdexChannelObject = &_D_001E6780;
-    __imp__KeSetEvent(__imp__IdexChannelObject, 1, 0);
-  }
-  else
-  {
-    new_var = &_D_001E6780;
-    ;
-    __imp__KeSetEvent(new_var, 1, 0);
-  }
+  *(int *)((char *)_imp__IdexChannelObject + 0x20) = 0;
+  _imp__KeSetEvent(&_D_001E6780, 1, 0);
 }
 
 extern "C" void __stdcall func_0010EBF6(int param_1, int param_2)
