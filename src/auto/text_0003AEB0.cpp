@@ -304,16 +304,11 @@ void func_0003AEB0(LadderObj *a, LadderState *p)
     if (anim_is_playing(obj) == 0) {
       LadderVec size;
       LadderVec pos;
-      LadderBox *box = func_0009CC90(a, D_001D2B50);
-      int depth = *(int *)&box->size.z;
-      int height = *(int *)&box->size.y;
-      int width = *(int *)&box->size.x;
+      LadderBox *box = (LadderBox *)((int)func_0009CC90(a, D_001D2B50) + (int)D_001D2B50 - (int)D_001D2B50);
       size.x = 0.1f;
-      *(int *)&size.y = height;
+      size.y = box->size.y;
       size.z = 0.1f;
-      *(int *)&pos.z = depth;
-      *(int *)&pos.y = height;
-      *(int *)&pos.x = width;
+      pos = box->size;
       func_0002E000(p, &size, &pos, 2.0f, 0);
       p->state = 2;
       AnimProp *prop = object_get_property(a, D_001D2C4C, 0);
