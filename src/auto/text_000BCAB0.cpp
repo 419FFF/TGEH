@@ -84,8 +84,10 @@ struct GoatGame {
 static inline void place_goat_object(GoatObject *obj, char *name)
 {
     __declspec(align(16)) float m[16];
-    func_00110060(((GoatObject *)func_0009C590(name))->node, m);
-    func_001105E0(obj->node, m, 1);
+    int node = ((GoatObject *)func_0009C590(name))->node;
+    func_00110060(node, m);
+    node = obj->node;
+    func_001105E0(node, m, 1);
 }
 static inline void goat_vec3_set(GoatVec3 *v, float x, float y, float z)
 {
