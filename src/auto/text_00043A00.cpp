@@ -131,6 +131,7 @@ int stand_in_00044350(int entity)
 /* NOT IN THE GAME: a stand-in for _func_00044020 (text_00044020.cpp), the caller of func_00043A00. */
 void stand_in_00044020(int leader, int follower)
 {
+  void func_00043A00(int, int);
   if (follower != 0)
     func_00043A00(leader, follower);
 }
