@@ -114,7 +114,6 @@ bool func_001127A0(float* inverse, float* extents, float* pose)
     bool func_00110940(float, float, float, float);
     void func_0012EE00(void*, const void*, const void*);
     void func_0012ED20(void*, const void*, float);
-#define ROW(rows) (*(float (*)[3])((int)(rows) + step[0]))
     int tmp[4];
     float bounds[4];
     int step[2];
