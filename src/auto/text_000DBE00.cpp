@@ -290,7 +290,7 @@ char func_000DC740(int param_1, int param_2, float *param_3, int param_4, float 
     struct Vec3 { float x, y, z; };
     struct Half { float y0, y1; };
     extern char D_0031EC00[];
-    extern int D_0031FCAC;
+    static int D_0031FCAC;
     int func_001100A0(...), vec3_sub(...);
     char hit;
     float sumY, sumX, absY, absX;
@@ -331,9 +331,9 @@ char func_000DC740(int param_1, int param_2, float *param_3, int param_4, float 
                 sumX = hx1 + hx0;
                 if (sumX > absX) {
                     if (i != 3 || !(sumY - hx1 < d.y) || !(d.y < sumY) || !(sumY - d.y + hx0 < absX)) {
+                        hit = 1;
                         D_0031FCAC = *(int *)(obj + 0xc);
                         param_3[0] = d.x;
-                        hit = 1;
                         param_3[1] = d.y;
                         param_3[2] = 0.0f;
                         if (d.x == 0.0f && d.y == 0.0f)
