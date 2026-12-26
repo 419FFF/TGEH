@@ -540,6 +540,9 @@
     "/Oy-",
     "/Od"
   ],
+  "src/auto/text_0009B5C0.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_0009C8B0.cpp": [
     "-/arch:SSE"
   ],
