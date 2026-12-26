@@ -22,12 +22,9 @@ extern int D_00314B24;
 extern int D_00308158;
 extern int D_003251A8;
 
-typedef int T_D_0031441C, T_D_00314410, T_D_00314414, T_D_00314418, T_D_00314420, T_D_00314424, T_D_00314428;
-typedef int T_D_0031442C, T_D_00314430, T_D_00314434, T_D_00314440, T_D_00314444, T_D_00314448;
-typedef int T_D_00314460, T_D_0031444C, T_D_00314464, T_D_00314508, T_D_00314510, T_D_00314514, T_D_00314518;
-typedef float T_D_0031443C;
-typedef int T_D_00314438;
-#define SLOT(sym, i) (*(T_##sym *)((char *)&(sym) + (i) * 0x1f0))
+#define SLOT(sym, i) (*(int *)((char *)&(sym) + (i) * 0x1f0))
+#define COPY_DONE1() _ReadWriteBarrier()
+#define COPY_DONE2() _ReadWriteBarrier()
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
