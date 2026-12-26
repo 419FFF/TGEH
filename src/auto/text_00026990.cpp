@@ -215,11 +215,11 @@ done:
 extern unsigned char D_0000FFFF;
 int func_00026F50(PathGrid *grid, int start, unsigned int *out, unsigned short limit)
 {
-  unsigned char x = start % grid->width;
-  unsigned char y = start / grid->width;
-  unsigned short pos = start;
   unsigned int path[500];
   unsigned int n = 0;
+  unsigned short pos = start;
+  unsigned char x = start % grid->width;
+  unsigned char y = start / grid->width;
 
   while (n != limit) {
     unsigned short cost;
