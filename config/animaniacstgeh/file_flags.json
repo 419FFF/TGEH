@@ -820,6 +820,9 @@
   "src/auto/text_000D9430.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_000DA800.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_000DB0D0.cpp": [
     "/Oy-",
     "/GS",
