@@ -133,7 +133,11 @@
 #ifndef FLAGB
 #define FLAGB FLAG5
 #endif
-#ifdef CLOSED5
+#ifdef FIRST_BODY
+#define JOIN2(a, b) a##b
+#define JOIN(a, b) JOIN2(a, b)
+#define FADE_FIRST FIRST_BODY(JOIN(other, __LINE__), JOIN(done, __LINE__))
+#elif defined(CLOSED5)
 #define JOIN2(a, b) a##b
 #define JOIN(a, b) JOIN2(a, b)
 #define FADE_FIRST \
