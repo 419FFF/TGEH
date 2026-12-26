@@ -1,9 +1,208 @@
 /* 5 functions from 0x000EA520 to 0x000EB33C, found by Ghidra. */
 #include "common.h"
 #include <xmmintrin.h>
+#include "math.h"
+#include "string.h"
 
-void func_000EA520(void) {}
+#pragma optimize("y", on)
+void func_000EA520(char *p)
+{
+  struct __declspec(align(16)) Matrix { float m[4][4]; };
+  struct Vec3 { float x, y, z; };
+  struct Params { int type; float x, y, z; float t; char rest[0x14c]; };
+  extern int D_00324190, D_00324514, D_0032417C, D_00313B34, D_00313AD0, D_00313B60, D_00308158;
+  extern char *D_00324198, *D_00324194, *D_00324560, *D_00307DF8, *D_00307D08;
+  extern char D_003241A0, D_003241E0, D_003241E8, D_003241EC, D_001D2A60, D_001D2AB4, D_00324204, D_00324458, D_001DC6FC;
+  extern float D_003241E4, D_001E461C, D_001D27F4, D_001D2808, D_001D41D4, D_001D5444, D_001D4524, D_001D5700;
+  extern float D_001D28E4, D_003241F8, D_001D2B64, D_003241FC, D_0032435C, D_00324180, D_001D288C, D_001D29F4, D_001D27B8;
+  extern float D_0032433C;
+  extern unsigned int *D_00324200;
+  extern int *D_0032424C;
+  void func_00110330(int, int);
+  void func_0009D280(char *);
+  void func_001105E0(int, void *, int);
+  void func_00110000(int);
+  void func_0009D3E0(char *);
+  void func_00110060(int, void *);
+  void func_0012ED20(Vec3 *, void *, float);
+  void func_0012E590(void *, Vec3 *);
+  void func_0012FCF0(void *, float);
+  char func_000400F0(void);
+  void func_000EA1C0(char *);
+  void func_000EA0D0(char *);
+  void func_0006D7A0(char *, void *, Params *);
+  void func_000EA330(char *);
+  void func_0012F610(Vec3 *, void *);
+  float func_0012EB70(void *, Vec3 *);
+  int *func_0009C7A0(char *, void *, int);
+  void func_000A22B0(char *, int, int, int, int, float);
+  void func_00011CB0(void *, void *);
+  int func_000A2370(char *);
+  void func_00048950(void *, void *, float);
+  float func_000A2310(char *);
+  void func_0004FA80(char *, void *);
+  void func_00047DA0(void *, int, float, int, int, Vec3 *);
+  float func_00047510(float, float);
+  int func_0009CB40(int, void *);
+  void func_00107BF0(int, int);
+  void func_000475E0(void *, Vec3 *, Vec3 *, float, int);
+  void func_00047F00(char *, void *, Vec3 *, int, int, int, int);
+  void func_0012F7A0(Vec3 *, void *);
+  char *s = D_00324198;
+  Matrix f;
+  Params q;
+  Params r;
+  struct Work { Vec3 w, v; float t; } work;
+  Vec3 &w = work.w, &v = work.v;
 
+  switch (D_00324190) {
+  case 1:
+    func_00110330(*(int *)(s + 0x2c), 1);
+    func_0009D280(s);
+    func_001105E0(*(int *)(s + 0x2c), &D_003241A0, 0);
+    func_00110000(*(int *)(s + 0x2c));
+    D_00324190 = 2;
+    D_003241E4 = 0.0f;
+    break;
+  case 2: {
+    D_003241E4 += D_001E461C;
+    float limit = D_001D27F4;
+    if (D_003241E0)
+      limit = D_001D2808;
+    if (D_003241E4 > limit) {
+      func_0009D3E0(s);
+      D_00324190 = 0;
+      return;
+    }
+    Matrix a;
+    Matrix b;
+    Matrix c;
+    Matrix d;
+    Matrix e;
+    func_00110060(*(int *)(s + 0x2c), &a);
+    func_0012ED20(&v, a.m[2], D_001D41D4 * D_001E461C);
+    func_0012E590(a.m[3], &v);
+    func_001105E0(*(int *)(s + 0x2c), &a, 0);
+    func_00110060(*(int *)(s + 0x2c), &b);
+    func_00110060(*(int *)(D_00324560 + 0x2c), &c);
+    func_00110060(*(int *)(D_00307DF8 + 0x2c), &d);
+    func_00110060(*(int *)(p + 0x2c), &e);
+    if ((float)fabs(c.m[3][0] - b.m[3][0]) < D_001D5444 && (float)fabs(c.m[3][2] - b.m[3][2]) < D_001D5444 && !D_003241E0) {
+      func_0012FCF0(&a, 3.1415927f);
+      func_001105E0(*(int *)(s + 0x2c), &a, 0);
+      D_003241E0 = 1;
+    }
+    float dx = d.m[3][0] - b.m[3][0];
+    float dy = d.m[3][1] - b.m[3][1] + D_001D4524;
+    float dz = d.m[3][2] - b.m[3][2];
+    if (!func_000400F0() && (float)fabs(dy) < D_001D5700 && (float)fabs(dx) < D_001D5444 && (float)fabs(dz) < D_001D5444 && !D_003241E0)
+      func_000EA1C0(p);
+    if ((float)fabs(e.m[3][0] - b.m[3][0]) < D_001D5444 && (float)fabs(e.m[3][2] - b.m[3][2]) < D_001D5444 && D_003241E0)
+      func_000EA0D0(p);
+    break;
+  }
+  case 5: {
+    func_00110060(*(int *)(D_00324194 + 0x2c), &f);
+    memset(&q, 0, sizeof(q));
+    float speed = *(float *)(p + 0xf8);
+    q.t = speed * 0.25f;
+    q.x = 0.0f;
+    q.z = 0.0f;
+    q.type = 0x19;
+    q.y = -10.0f;
+    func_0006D7A0(D_00324194, &f, &q);
+    func_001105E0(*(int *)(D_00324194 + 0x2c), &f, 1);
+    func_001105E0(*(int *)(D_00307DF8 + 0x2c), &f, 1);
+    D_003241F8 += D_001E461C;
+    if (D_003241F8 > D_001D2B64) {
+      func_000EA330(p);
+      return;
+    }
+    if (!D_003241E8) {
+      w.x = *(float *)(*(char **)(D_00307D08 + 0x10) + D_00313B34 * 0x18);
+      w.z = *(float *)(*(char **)(D_00307D08 + 0x10) + D_00313AD0 * 0x18);
+      if (w.x != D_001D27B8 || w.z != D_001D27B8) {
+        Matrix g;
+        func_00110060(D_00313B60, &g);
+        w.y = 0.0f;
+        func_0012F610(&w, &g);
+        w.y = 0.0f;
+        func_0012EB70(&D_003241EC, &w);
+        D_003241E8 = 1;
+        int *anim = func_0009C7A0(D_00324194, &D_001D2A60, 0);
+        func_000A22B0(D_00324194 + 0x64, 1, anim[0], anim[1], anim[2], 0.2f);
+      }
+    } else {
+      Matrix b;
+      Matrix g;
+      func_00110060(*(int *)(D_00324194 + 0x2c), &b);
+      func_00011CB0(&g, &b);
+      if (!func_000A2370(D_00324194 + 0x64))
+        D_003241E8 = 0;
+      else
+        func_00048950(&b, &D_003241EC, 0.5f);
+      float frame = func_000A2310(D_00324194 + 0x64);
+      if (frame >= D_00324200[0] && frame <= D_00324200[1]) {
+        func_0012ED20(&v, b.m[2], D_003241FC * D_001E461C);
+        memset(&r, 0, sizeof(r));
+        float speed2 = *(float *)(p + 0xf8);
+        r.t = speed2 * 0.25f;
+        r.x = v.x;
+        r.z = v.z;
+        r.type = 0x19;
+        r.y = -10.0f;
+        func_0006D7A0(D_00324194, &b, &r);
+        func_001105E0(*(int *)(D_00324194 + 0x2c), &b, 1);
+        func_001105E0(*(int *)(D_00307DF8 + 0x2c), &b, 1);
+        if (**(int **)(*(int *)(D_00307DF8 + 0x2c) + 0x2c) != D_00324514) {
+          func_001105E0(*(int *)(D_00324194 + 0x2c), &g, 1);
+          func_001105E0(*(int *)(D_00307DF8 + 0x2c), &g, 1);
+        }
+      }
+    }
+    break;
+  }
+  case 6: {
+    int *x = func_0009C7A0(D_00324194, &D_001D2AB4, 0);
+    D_00324190 = 7;
+    func_0004FA80(D_00324194, &D_00324204);
+    Matrix h;
+    func_00110060(*(int *)(p + 0x2c), &h);
+    struct Obj { char pad[0xe8]; Vec3 pos; };
+    v.x = ((Obj *)D_00324194)->pos.x;
+    v.y = ((Obj *)D_00324194)->pos.y;
+    v.z = ((Obj *)D_00324194)->pos.z;
+    func_0012F7A0(&v, &h);
+    *(Vec3 *)&D_0032433C = v;
+    func_00047DA0(&D_00324458, D_0032417C, 70.0f, -2, x[0], &v);
+    D_0032435C = func_00047510(h.m[2][0], h.m[2][2]);
+    func_000A22B0(D_00324194 + 0x64, 2, D_0032424C[0], D_0032424C[1], D_0032424C[2], 0.2f);
+    D_00324180 = 0.0f;
+    break;
+  }
+  case 7: {
+    if (D_00324180 > D_001D288C) {
+      D_00324180 += D_001E461C;
+      if (D_00324180 > D_001D29F4) {
+        D_00324180 = -1.0f;
+        int sound = func_0009CB40(D_00308158, &D_001DC6FC);
+        func_00107BF0(sound, 0);
+      }
+    }
+    struct Obj { char pad[0xe8]; Vec3 pos; };
+    v.x = ((Obj *)D_00324194)->pos.x;
+    v.y = ((Obj *)D_00324194)->pos.y;
+    v.z = ((Obj *)D_00324194)->pos.z;
+    w = *(Vec3 *)&D_0032433C;
+    Matrix g;
+    func_000475E0(&g, &v, &w, D_0032435C, 0);
+    func_00047F00(D_00324194, &g, &w, 0, 0, 0, 0);
+    func_001105E0(*(int *)(D_00324194 + 0x2c), &g, 0);
+    break;
+  }
+  }
+}
+#pragma optimize("", on)
 void __cdecl _func_000EAD80(void)
 {
   extern int _D_00323F20[], _D_00323F24, _D_00323F28, _D_0032417C, _D_00324194, _D_00324198, _D_00324190, _D_00324560, _D_00324510, _D_003241FC, _D_00324200, _D_00324514, _D_00308158;
