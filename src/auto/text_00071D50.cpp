@@ -1,5 +1,21 @@
 /* 3 functions from 0x00071D50 to 0x000727EC, found by Ghidra. */
 #include "common.h"
+#include "string.h"
+
+extern float func_001219C0(const char *);
+
+/* This file's own static copy of func_000598D0 (text_00059610.cpp), folded by the linker. */
+static __declspec(noinline) void func_000598D0(const char *a, const char *b, const char *c, const char *d,
+                                               const char *all, float *out)
+{
+    out[0] = a ? func_001219C0(a) : 0.0f;
+    out[1] = b ? func_001219C0(b) : 0.0f;
+    out[2] = c ? func_001219C0(c) : 0.0f;
+    out[3] = d ? func_001219C0(d) : 0.0f;
+    if (c) out[2] = func_001219C0(" / ") + out[2];
+    if (d) out[3] = func_001219C0(" / ") + out[3];
+    out[4] = func_001219C0(all);
+}
 
 extern float _D_001D527C;
 extern float _D_001D27B4;
