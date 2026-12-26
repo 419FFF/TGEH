@@ -235,6 +235,8 @@ void *func_0013EB10(void *, const void *, unsigned int);
 #pragma optimize("", on)
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned long reserveSize, unsigned long commitSize, void *lock, HeapParameters *parameters)
 {
     unsigned long headerSize;
