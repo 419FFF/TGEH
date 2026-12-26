@@ -87,15 +87,18 @@
       if (next == prev && freeBlock->Size < 0x80)
       {
         unsigned long bitIndex = freeBlock->Size;
+        unsigned char *map = &heap->FreeListsInUseBytes[bitIndex >> 3];
+        unsigned char bit = (unsigned char)(1 << (bitIndex & 7));
         R1
-        heap->FreeListsInUseBytes[bitIndex >> 3] ^= (unsigned char)(1 << (bitIndex & 7));
+        *map ^= bit;
         R2
       }
       R3
-      if (freeBlock->Flags & 4)
+      unsigned char blockFlags = freeBlock->Flags;
+      if (blockFlags & 4)
       {
         unsigned long bytes = (freeBlock->Size << 4) - 0x18;
-        if ((freeBlock->Flags & 2) && bytes > 4)
+        if ((blockFlags & 2) && bytes > 4)
           bytes -= 4;
         R4
         RtlCompareMemoryUlong((char *)freeBlock + 0x18, bytes, 0xfeeefeee);
