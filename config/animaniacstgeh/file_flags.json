@@ -24,6 +24,9 @@
   "src/auto/text_00014A30.cpp": [
     "/Oy-"
   ],
+  "src/auto/text_00014C40.cpp": [
+    "/Oy-"
+  ],
   "src/auto/text_000156D0.cpp": [
     "/Oy-",
     "-/arch:SSE"
