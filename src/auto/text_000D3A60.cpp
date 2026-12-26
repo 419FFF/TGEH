@@ -47,6 +47,8 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 extern "C++" void func_00110000(int);
 
+static __forceinline void set_float_000D3A60(float *value, float to) { *value = to; }
+
 /* Moves a model to the root's position, lowered to the floor (func_000D3780 inlined). */
 static __forceinline void place_model_000D3A60(int model)
 {
