@@ -173,6 +173,8 @@ struct ShadowCamera {
   int unk_0xF4[4];
   float scale;
 };
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 static ShadowCamera *D_00331368;
 static ShadowCamera *D_0033150C;
 static ShadowCamera *D_00331510;
@@ -224,6 +226,7 @@ void func_00124330(int param_1, int param_2)
   b->nearDist = 10.0f;
   b->farDist = 1000000.0f;
   b->scale = 1.0f;
+  D_0033116C = 0;
   D_0033150C = b;
   D_00331510 = a;
   D_0033136C = func_0013BB30(3);
