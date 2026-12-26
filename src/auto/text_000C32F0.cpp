@@ -65,12 +65,12 @@ void func_000C32F0(void) {
     func_0012FE20(&mat, D_003160B0, D_003160AC, D_003160A8);
     for (pass = 0; pass < 2; pass++) {
         if (pass == 1) {
-            float t = mat.m[0][2];
-            mat.m[0][2] = mat.m[0][0];
-            mat.m[0][0] = t;
-            t = mat.m[2][2];
-            mat.m[2][2] = mat.m[2][0];
-            mat.m[2][0] = t;
+            float t = mat.m[0][0];
+            mat.m[0][0] = mat.m[0][2];
+            mat.m[0][2] = t;
+            t = mat.m[2][0];
+            mat.m[2][0] = mat.m[2][2];
+            mat.m[2][2] = t;
         }
         high[0].x = 0.0f;
         high[0].y = 40.0f;
@@ -81,9 +81,11 @@ void func_000C32F0(void) {
         low[0].z = 170.0f;
         func_0012F610(&low[0], &mat);
         for (i = 0; i < 24; i++) {
-            float noise = (func_00131760() - 0.5f) * 2.0f * 40.0f;
+            float r = func_00131760() - 0.5f;
+            r += r;
+            float noise;
             high[i + 1].x = D_00316118[i];
-            high[i + 1].y = noise + 40.0f;
+            high[i + 1].y = (noise = r * 40.0f) + 40.0f;
             high[i + 1].z = D_003160B8[i];
             func_0012F610(&high[i + 1], &mat);
             low[i + 1].x = D_00316118[i];
