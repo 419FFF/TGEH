@@ -182,6 +182,8 @@ void sound_play(int *p) { extern char D_001E5EC9; extern void _func_001034C0(int
 void func_001039C0(void)
 {
   struct Flags { unsigned short b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1, b8 : 1, b9 : 1; };
+  struct Vec { float x, y, z; };
+  struct Obj { char pad[0xe4]; Vec pos; };
   int func_00102A80(int);
   int func_00102870(int);
   int func_001100A0(int, int *);
@@ -221,9 +223,7 @@ void func_001039C0(void)
   int o, d, t;
   bool on;
   float prod;
-  int mp;
   float diff[4];
-  __declspec(align(16)) float mtx[16];
 
   for (node = (int *)D_00324BF4; node != 0; node = (int *)*node) {
     Flags *f;
@@ -232,23 +232,29 @@ void func_001039C0(void)
     func_00102A80(o);
     f->b2 = 0;
     if (*(int *)(o + 0x7c) != 0) {
-      if (~*(unsigned char *)(*(int *)(*(int *)(o + 0x7c) + 0x2c) + 0x20) & 1)
+      unsigned char off = ~*(unsigned char *)(*(int *)(*(int *)(o + 0x7c) + 0x2c) + 0x20);
+      if (off & 1)
         f->b2 = 1;
       else
         f->b2 = 0;
     }
     {
-      struct BF { bool b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1; };
-      if (((BF *)(o + 0xb6))->b4 || ((BF *)(o + 0xb6))->b5) continue;
+      unsigned short state = *(unsigned short *)(o + 0xb6);
+      unsigned char paused = (unsigned char)(state >> 4) & 1;
+      if (paused) continue;
+      unsigned char busy = (unsigned char)(state >> 5) & 1;
+      if (busy) continue;
     }
     func_00102870(o);
     f->b0 = 1;
+    int mp;
     func_001100A0(D_00324BD4, &mp);
     vec3_sub(diff, o + 0xe4, mp + 0x30);
     if (vec3_length(diff) >= *(float *)(*(int *)(o + 0x78) + 0x38))
       f->b0 = 0;
-    unsigned char v;
-    if (f->b0 && ((v = (unsigned char)*(unsigned short *)(o + 0xb6), v >> 2 & 1) || (v >> 3 & 1)))
+    unsigned char ready, playing;
+    if (f->b0 && ((ready = (unsigned char)(*(unsigned short *)(o + 0xb6) >> 2) & 1, ready) ||
+                  (playing = (unsigned char)(*(unsigned short *)(o + 0xb6) >> 3) & 1, playing)))
       on = true;
     else
       on = false;
@@ -264,18 +270,18 @@ void func_001039C0(void)
     func_00102CB0(o);
     func_00102C50(o);
     {
-      int g = *(int *)(o + 0x78);
-      unsigned char b1 = *(unsigned char *)(g + 0x32) >> 1 & 1;
-      if (b1 == 0 && (*(unsigned char *)(g + 0x32) & 1))
+      struct Sound { char pad[0x32]; SoundBits bits; } *g = *(Sound **)(o + 0x78);
+      if (!g->bits.b1 && ((volatile Sound *)g)->bits.b0)
         *(float *)(o + 0xa4) = D_00324D30;
-      else if (b1 != 0 && !(*(unsigned char *)(g + 0x32) & 1))
+      else if (g->bits.b1 && !((volatile Sound *)g)->bits.b0)
         *(float *)(o + 0xa4) = D_001D27B0 - D_00324D30;
       else
         *(float *)(o + 0xa4) = 1.0f;
     }
     if (on) {
       if (*(int *)(o + 0xb8) != 0) {
-        if (f->b1) {
+        unsigned char started = (unsigned char)(*(unsigned short *)(o + 0xb6) >> 1) & 1;
+        if (started) {
           func_00102A20(o);
           func_00102020(o, 0, *(float *)(o + 0xac) * *(float *)(o + 0xa8) * *(float *)(o + 0xa0) * *(float *)(o + 0x94) * *(float *)(o + 0xa4) * D_00324D18);
           func_00128870(*(int *)(o + 0xb8), (unsigned int)(*(float *)(o + 0xb0) * *(float *)(o + 0x9c) * *(float *)(o + 0x98)));
@@ -289,46 +295,55 @@ void func_001039C0(void)
           f->b1 = 1;
         }
       }
-    } else if (f->b1 && *(int *)(o + 0xb8) != 0) {
-      func_00128C00(*(int *)(o + 0xb8));
-      f->b1 = 0;
+    } else {
+      unsigned char started = (unsigned char)(*(unsigned short *)(o + 0xb6) >> 1) & 1;
+      if (started && *(int *)(o + 0xb8) != 0) {
+        func_00128C00(*(int *)(o + 0xb8));
+        f->b1 = 0;
+      }
     }
   }
   for (node = (int *)D_00324BDC; node != 0; node = (int *)*node) {
     Flags *f;
     o = node[2];
     f = (Flags *)(o + 0xb6);
-    if (!((Flags *)(*(int *)(o + 0x78) + 0x32))->b9) func_00102870(o);
-    if (!f->b4) {
-      int g = *(int *)(o + 0x78);
-      unsigned char b1;
+    unsigned char fixed = (unsigned char)(*(unsigned short *)(*(int *)(o + 0x78) + 0x32) >> 9) & 1;
+    if (!fixed) func_00102870(o);
+    unsigned char paused = (unsigned char)(*(unsigned short *)(o + 0xb6) >> 4) & 1;
+    if (!paused) {
+      struct Sound { char pad[0x32]; SoundBits bits; } *g = *(Sound **)(o + 0x78);
       *(float *)(o + 0xa0) = 1.0f;
-      b1 = *(unsigned char *)(g + 0x32) >> 1 & 1;
-      if (b1 == 0 && (*(unsigned char *)(g + 0x32) & 1))
+      if (!g->bits.b1 && ((volatile Sound *)g)->bits.b0)
         *(float *)(o + 0xa4) = D_00324D30;
-      else if (b1 != 0 && !(*(unsigned char *)(g + 0x32) & 1))
+      else if (g->bits.b1 && !((volatile Sound *)g)->bits.b0)
         *(float *)(o + 0xa4) = D_001D27B0 - D_00324D30;
       else
         *(float *)(o + 0xa4) = 1.0f;
       func_00102CB0(o);
       {
-        int dt = D_00324D2C - *(int *)(o + 0xe0);
+        int dt = *(volatile int *)&D_00324D2C - *(int *)(o + 0xe0);
         float s = func_00131230((float)dt * *(float *)(*(int *)(o + 0x78) + 0x7c) * D_001DE730);
         *(float *)(o + 0xac) = s * *(float *)(*(int *)(o + 0x78) + 0x84) + D_001D27B0;
         *(float *)(o + 0x9c) = s * *(float *)(*(int *)(o + 0x78) + 0x80) + D_001D27B0;
       }
       if (*(int *)(o + 0xb8) != 0) {
+        __declspec(align(16)) float mtx[16];
         func_00110060(*(int *)(o + 0xb8), mtx);
-        ((int *)mtx)[12] = *(int *)(o + 0xe4);
-        ((int *)mtx)[13] = *(int *)(o + 0xe8);
-        ((int *)mtx)[14] = *(int *)(o + 0xec);
+        mtx[12] = *(float *)(o + 0xe4);
+        mtx[13] = *(float *)(o + 0xe8);
+        mtx[14] = *(float *)(o + 0xec);
         func_001105E0(*(int *)(o + 0xb8), mtx, 0);
       }
       if (*(int *)(o + 0xb8) != 0) {
-        Flags *g2 = (Flags *)(*(int *)(o + 0x78) + 0x32);
-        prod = *(float *)(o + 0x94) * *(float *)(o + 0xa0) * *(float *)(o + 0xac) * *(float *)(o + 0xa8) * *(float *)(o + 0xa8) * *(float *)(o + 0xa4);
-        if (!g2->b7)
-          prod = (g2->b8 ? D_00324D08 : D_00324D0C) * prod;
+        unsigned short bits = *(unsigned short *)(*(int *)(o + 0x78) + 0x32);
+        unsigned char flat = (unsigned char)(bits >> 7) & 1;
+        prod = *(float *)(o + 0x94) * *(float *)(o + 0xa0);
+        prod = prod * *(float *)(o + 0xac);
+        prod = prod * *(float *)(o + 0xa8);
+        prod = prod * *(float *)(o + 0xa8);
+        prod = prod * *(float *)(o + 0xa4);
+        if (!flat)
+          prod = ((bits >> 8 & 1) ? D_00324D08 : D_00324D0C) * prod;
         func_00128840(*(int *)(o + 0xb8), prod);
         func_00128870(*(int *)(o + 0xb8), (unsigned int)(*(float *)(o + 0xb0) * *(float *)(o + 0x98) * *(float *)(o + 0x9c)));
       }
