@@ -833,6 +833,7 @@ void _func_00055E90(GuardObject *self, GuardState *st)
 extern "C" void* memcpy(void*, const void*, unsigned);
 #pragma intrinsic(memcpy)
 
+#pragma optimize("w", on)
 void func_000567A0(char* actor)
 {
     extern float D_001E461C, D_001D5164, D_001D5160, D_001D515C, D_001D4F88, D_001D27EC;
