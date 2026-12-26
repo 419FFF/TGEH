@@ -434,8 +434,10 @@
       }
       break;
     }
-    m[8] = 0.0f;
-    m[9] = 0.0f;
+#ifndef M89
+#define M89 m[8] = 0.0f; m[9] = 0.0f;
+#endif
+    M89
     func_00116130(g_waterPipeSounds[i], (D_001D27B0 - D_0031FD18[i]) * D_001D27FC);
     (*(short *)(*(int *)(pipe + 0xe0) + 0x2a))--;
   }
