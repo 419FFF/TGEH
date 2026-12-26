@@ -203,7 +203,8 @@ void func_000EB340(void)
     from.y += 100.0f;
     to.y -= 5000.0f;
     if (func_00069E60(&from, &to, buf, &hit, 0)) {
-      *(Pos *)&((List *)D_0032417C)->data[i].pos = *(Pos *)hit.pos;
+      Pos &d = *(Pos *)&((List *)D_0032417C)->data[i].pos;
+      d.x = hit.pos[0]; d.y = hit.pos[1]; d.z = hit.pos[2];
     }
   }
   func_00012040(obj, D_00324514);
