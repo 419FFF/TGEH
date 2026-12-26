@@ -13,6 +13,10 @@ struct WalkPath { unsigned int count; WalkVec4 *nodes; char closed; };
 struct WalkAnim { float start, end, rate; };
 struct CurveEnds { WalkVec2 from, to, fromDir, toDir; float radius; };
 struct CurvePoint { WalkVec3 side, dir; WalkVec2 pos; };
+struct WalkFrame {
+  WalkVec3 drift;
+  union { CurveEnds ends; CurvePoint point; };
+};
 struct PathWalker {
   char pad0[0x10];
   char matrix[0x20];
@@ -445,142 +449,141 @@ void func_0002D9B0(int param_1, int param_2)
   return;
 }
 
-void func_0002DA10(int a, char *s)
+void func_0002DA10(int a, PathWalker *s)
 {
-  extern float D_001D290C, D_001D2B60, D_001D27EC, D_001E461C, D_001D27B0, D_001D27B8;
-  float func_0012E910(float *);
-  void func_00048430(int, float *, float *, float *, float, int);
-  float func_0012EA60(float *);
+  extern float D_001E461C;
+  float func_0012E910(WalkVec2 *);
+  void func_00048430(WalkPath *, float *, WalkVec3 *, WalkVec3 *, float, int);
+  float func_0012EA60(WalkVec3 *);
   float func_00047510(float, float);
-  float func_0012E7B0(char *, char *);
-  float func_0012E840(float *, float *);
-  void anim_play(int, int, float, float, float, float);
-  void func_00059610(char *, float *);
-  void func_00059630(char *, float, float *);
-  void func_0011F270(int, float, float *, float *);
-  int _ftol2(void);
-  float func_0011F5B0(int, int, int, int);
-  void func_0012E750(float *);
-  void func_000475E0(char *, float *, char *, float, int);
-  void func_00047F00(int, char *, char *, int, int, int, int);
-  float v1[3], v2[3], v3[3], v4[3], m[3];
-  float rem, fi;
-  float best, mult, f;
-  int idx, i;
-  float *p324;
+  float func_0012E7B0(WalkVec4 *, WalkVec3 *);
+  float func_0012E840(WalkVec2 *, WalkVec2 *);
+  void func_000A22B0(int, int, float, float, float, float);
+  void func_00059610(char *, CurveEnds *);
+  void func_00059630(char *, float, CurvePoint *);
+  void func_0011F270(WalkPath *, float, WalkVec3 *, WalkVec3 *);
+  float func_0011F5B0(WalkPath *, int, int, int);
+  void func_0012E750(WalkVec3 *);
+  void func_000475E0(char *, WalkVec3 *, WalkVec3 *, float, int);
+  void func_00047F00(int, char *, WalkVec3 *, int, int, int, int);
 
-  if (*(int *)(s + 0x318) == 0)
+  WalkVec3 up;
+
+  if (s->state == 0)
     return;
-  switch (*(int *)(s + 0x318)) {
-  case 3:
-    p324 = (float *)(s + 0x324);
-    func_00048430(*(int *)(s + 0x31c), p324, v2, v3, *(float *)(s + 0x334), 3);
-    v3[1] = 0;
-    func_0012EA60(v3);
-    *(float *)(s + 0x32c) = func_00047510(v3[0], v3[2]);
-    *(float *)(s + 0x338) = v2[0];
-    *(float *)(s + 0x33c) = v2[1];
-    *(float *)(s + 0x340) = v2[2];
-    if ((float)(unsigned)**(int **)(s + 0x31c) < *p324)
-      *(int *)(s + 0x318) = 0;
+  switch (s->state) {
+  case 3: {
+    WalkVec4 pos, dir;
+    func_00048430(s->path, &s->node, &pos, &dir, s->speed, 3);
+    dir.y = 0;
+    func_0012EA60(&dir);
+    s->heading = func_00047510(dir.x, dir.z);
+    s->target.x = pos.x;
+    s->target.y = pos.y;
+    s->target.z = pos.z;
+    if ((float)s->path->count < s->node)
+      s->state = 0;
     break;
-  case 1:
-    v1[0] = *(float *)(a + 0xf4);
-    v1[2] = *(float *)(a + 0xfc);
-    *(float *)(s + 0x328) = func_0012E910(v1) * 2.0f;
-    idx = -1;
-    if (*(char *)(*(int *)(s + 0x31c) + 8) == 0)
-      idx = 0;
-    else {
-      best = 3.4028235e+38f;
-      mult = 2.0f;
+  }
+  case 1: {
+    WalkVec4 dir, pos;
+    WalkVec2 facing;
+    CurveEnds ends;
+    float node;
+    int nearest;
+    facing.x = *(float *)(a + 0xf4);
+    facing.y = *(float *)(a + 0xfc);
+    s->radius = func_0012E910(&facing) * 2.0f;
+    nearest = -1;
+    if (!s->path->closed) {
+      nearest = 0;
+    } else {
+      float best = 3.4028235e+38f;
+      float scale = 2.0f;
       for (;;) {
-        for (i = 0; i != **(int **)(s + 0x31c); i++) {
-          f = func_0012E7B0((char *)(*(int *)(*(int *)(s + 0x31c) + 4) + i * 16), s + 0x40);
-          if (f < best && f > mult * *(float *)(s + 0x328)) {
-            best = f;
-            idx = i;
+        for (int i = 0; i != s->path->count; i++) {
+          float dist = func_0012E7B0(&s->path->nodes[i], &s->position);
+          if (dist < best && dist > scale * s->radius) {
+            best = dist;
+            nearest = i;
           }
         }
-        if (idx != -1)
+        if (nearest != -1)
           break;
-        mult = mult * 0.5f;
+        scale = scale * 0.5f;
       }
     }
-    fi = (float)idx;
-    *(float *)(s + 0x324) = fi;
-    func_00048430(*(int *)(s + 0x31c), &fi, v2, v3, 0, 3);
-    {
-    float d2[2], q2[2], p2[2];
-    v3[1] = 0;
-    func_0012EA60(v3);
-    d2[0] = v3[0];
-    d2[1] = v3[2];
-    q2[0] = v2[0];
-    q2[1] = v2[2];
-    p2[0] = *(float *)(s + 0x40);
-    p2[1] = *(float *)(s + 0x48);
-    if (func_0012E840(p2, q2) <= D_001D2B60) {
-      *(int *)(s + 0x318) = 3;
-      *(float *)(s + 0x32c) = func_00047510(v3[0], v3[2]);
-      *(float *)(s + 0x338) = v2[0];
-      *(float *)(s + 0x33c) = v2[1];
-      *(float *)(s + 0x340) = v2[2];
+    node = (float)nearest;
+    s->node = node;
+    func_00048430(s->path, &node, &pos, &dir, 0, 3);
+    dir.y = 0;
+    func_0012EA60(&dir);
+    ends.toDir.x = dir.x;
+    ends.toDir.y = dir.z;
+    ends.to.x = pos.x;
+    ends.to.y = pos.z;
+    ends.from.x = s->position.x;
+    ends.from.y = s->position.z;
+    if (func_0012E840(&ends.from, &ends.to) <= 0.01f) {
+      s->state = 3;
+      s->heading = func_00047510(dir.x, dir.z);
+      s->target.x = pos.x;
+      s->target.y = pos.y;
+      s->target.z = pos.z;
       if (a + 100)
-        anim_play(a + 100, 2, **(float **)(s + 0x320), (*(float **)(s + 0x320))[1], (*(float **)(s + 0x320))[2], 0.1f);
+        func_000A22B0(a + 100, 2, s->anim->start, s->anim->end, s->anim->rate, 0.1f);
       break;
     }
-    }
-    {
-    float path[9];
-    v3[0] = *(float *)(s + 0x30);
-    v3[2] = *(float *)(s + 0x38);
-    v3[1] = 0;
-    func_0012EA60(v3);
-    path[2] = v3[0];
-    path[3] = v3[2];
-    path[8] = *(float *)(s + 0x328);
-    *(float *)(s + 0x32c) = func_00047510(v3[0], v3[2]);
-    func_00059610(s + 0x344, path);
-    *(int *)(s + 0x330) = 0;
-    *(int *)(s + 0x318) = 2;
+    dir.x = s->forward.x;
+    dir.z = s->forward.z;
+    dir.y = 0;
+    func_0012EA60(&dir);
+    ends.fromDir.x = dir.x;
+    ends.fromDir.y = dir.z;
+    ends.radius = s->radius;
+    s->heading = func_00047510(dir.x, dir.z);
+    func_00059610(s->curve, &ends);
+    s->blend = 0;
+    s->state = 2;
     if (a + 100)
-      anim_play(a + 100, 2, **(float **)(s + 0x320), (*(float **)(s + 0x320))[1], (*(float **)(s + 0x320))[2], 0.1f);
+      func_000A22B0(a + 100, 2, s->anim->start, s->anim->end, s->anim->rate, 0.1f);
+  }
+  case 2: {
+    CurvePoint point;
+    float rest;
+    float done = 0;
+    float t = D_001E461C * s->speed;
+    t /= s->curveLength;
+    t += s->blend += t;
+    if (t >= 1.0f) {
+      done = 1.0f;
+      s->blend = 1.0f;
+      rest = (t - 1.0f) * s->curveLength;
     }
-  case 2:
-    {
-      float done = 0;
-      float step = D_001E461C * *(float *)(s + 0x334) / *(float *)(s + 0x384);
-      float t = (*(float *)(s + 0x330) += step) + step;
-      if (t >= D_001D27B0) {
-        done = 1.0f;
-        *(float *)(s + 0x330) = 1.0f;
-        rem = (t - D_001D27B0) * *(float *)(s + 0x384);
-      }
-      func_00059630(s + 0x344, *(float *)(s + 0x330), v4);
-      *(float *)(s + 0x32c) = func_00047510(v4[0], v4[2]);
-      *(float *)(s + 0x338) = v4[0];
-      *(float *)(s + 0x33c) = *(float *)(s + 0x44);
-      *(float *)(s + 0x340) = v4[2];
-      if (D_001D27B8 != done) {
-        p324 = (float *)(s + 0x324);
-        *(int *)(s + 0x318) = 3;
-        func_0011F270(*(int *)(s + 0x31c), *p324, v2, v3);
-        i = _ftol2();
-        *p324 = rem / func_0011F5B0(*(int *)(s + 0x31c), 5, i, i + 1) + *p324;
-        func_00048430(*(int *)(s + 0x31c), p324, v2, v3, 0, 3);
-        v3[1] = 0;
-        func_0012EA60(v3);
-        *(float *)(s + 0x32c) = func_00047510(v3[0], v3[2]);
-        *(float *)(s + 0x338) = v2[0];
-        *(float *)(s + 0x33c) = v2[1];
-        *(float *)(s + 0x340) = v2[2];
-      }
+    func_00059630(s->curve, s->blend, &point);
+    s->heading = func_00047510(point.dir.x, point.dir.y);
+    s->target.x = point.pos.x;
+    s->target.y = s->position.y;
+    s->target.z = point.pos.y;
+    if (done != 0.0f) {
+      WalkVec4 pos, dir;
+      s->state = 3;
+      func_0011F270(s->path, s->node, &pos, &dir);
+      int i = (int)s->node;
+      s->node += rest / func_0011F5B0(s->path, 5, i, i + 1);
+      func_00048430(s->path, &s->node, &pos, &dir, 0, 3);
+      dir.y = 0;
+      func_0012EA60(&dir);
+      s->heading = func_00047510(dir.x, dir.z);
+      s->target.x = pos.x;
+      s->target.y = pos.y;
+      s->target.z = pos.z;
     }
     break;
   }
-  func_0012E750(m);
-  func_000475E0(s + 0x10, m, s + 0x338, *(float *)(s + 0x32c), 0);
-  func_00047F00(a, s + 0x10, s + 0x338, 0, 0, 0, 0);
+  }
+  func_0012E750(&up);
+  func_000475E0(s->matrix, &up, &s->target, s->heading, 0);
+  func_00047F00(a, s->matrix, &s->target, 0, 0, 0, 0);
 }
 
