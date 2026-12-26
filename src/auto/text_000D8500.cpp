@@ -74,6 +74,9 @@ static __forceinline bool dig_open_at(DigRoom *room, char x, char y)
     return false;
 }
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 void _func_000D85F0(char *param_1, char param_2)
 {
     extern int D_0031E508;
