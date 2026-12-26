@@ -95,6 +95,8 @@ static __forceinline bool AxisSeparatesOn(float x, float y, float z, float aMin,
     return func_00110940(aMin, aMax, bMin, bMax);
 }
 
+/* the row at byte offset step[0] */
+#define ROW(rows) (*(float (*)[3])((int)(rows) + step[0]))
 /* the same test, with some of the bounds passed as their bits */
 #define SEPARATES(T1, T2, T3, T4, a, b, c, d) \
     ((bool (*)(T1, T2, T3, T4))func_00110940)(*(T1*)&a, *(T2*)&b, *(T3*)&c, *(T4*)&d)
@@ -112,7 +114,10 @@ bool func_001127A0(float* inverse, float* extents, float* pose)
     bool func_00110940(float, float, float, float);
     void func_0012EE00(void*, const void*, const void*);
     void func_0012ED20(void*, const void*, float);
+#define ROW(rows) (*(float (*)[3])((int)(rows) + step[0]))
     int tmp[4];
+    float bounds[4];
+    int step[2];
     float axes[3][3], swept[8][3], fixed[8][3];
     *(int*)&D_00326150 = 0x49742400;
     func_00068D10(extents, fixed[0]);
@@ -134,26 +139,27 @@ bool func_001127A0(float* inverse, float* extents, float* pose)
         func_0012F6D0(axes[i], inverse);
         func_0012EA60(axes[i]);
     }
-    for (int k = 0, offset = 0; offset != 0x24; offset += 0xc, ++k) {
+    for (step[0] = 0, step[1] = 0; step[1] != 0x24; step[1] += 0xc, step[0] += 0xc) {
         {
-            float fixedMin, fixedMax, sweptMin, sweptMax;
-            ProjectBox(fixed, D_001E7CB0[k], fixedMin, fixedMax);
-            ProjectBox(swept, D_001E7CB0[k], sweptMin, sweptMax);
-            *(int*)&D_00326138 = *(int*)D_001E7CB0[k];
-            *(int*)&D_0032613C = *(int*)D_001E7CB4[k];
-            *(int*)&D_00326140 = *(int*)D_001E7CB8[k];
+            float &fixedMin = bounds[0], &sweptMin = bounds[1], &fixedMax = bounds[2], &sweptMax = bounds[3];
+            ProjectBox(fixed, ROW(D_001E7CB0), fixedMin, fixedMax);
+            ProjectBox(swept, ROW(D_001E7CB0), sweptMin, sweptMax);
+            *(int*)&D_00326138 = *(int*)ROW(D_001E7CB0);
+            *(int*)&D_0032613C = *(int*)ROW(D_001E7CB4);
+            *(int*)&D_00326140 = *(int*)ROW(D_001E7CB8);
             if (func_00110940(fixedMin, fixedMax, sweptMin, sweptMax)) return false;
         }
-        float fixedMin, fixedMax, sweptMin, sweptMax;
-        ProjectBox(fixed, axes[k], fixedMin, fixedMax);
-        ProjectBox(swept, axes[k], sweptMin, sweptMax);
-        *(int*)&D_00326138 = *(int*)&axes[k][0];
-        D_0032613C = axes[k][1];
-        D_00326140 = axes[k][2];
-        if (func_00110940(fixedMin, fixedMax, sweptMin, sweptMax)) return false;
+        float &sweptMax = bounds[0], &fixedMax = bounds[1], &sweptMin = bounds[2], &fixedMin = bounds[3];
+        ProjectBox(fixed, ROW(axes), fixedMin, fixedMax);
+        ProjectBox(swept, ROW(axes), sweptMin, sweptMax);
+        int m = *(volatile int*)&sweptMax;
+        *(int*)&D_00326138 = *(int*)&ROW(axes)[0];
+        int lo = *(volatile int*)&sweptMin, hi = *(volatile int*)&fixedMax;
+        D_0032613C = ROW(axes)[1];
+        D_00326140 = ROW(axes)[2];
+        if (SEPARATES(int, int, int, int, fixedMin, hi, lo, m)) return false;
         for (int j = 0; j != 3; ++j) {
-            float fixedMin, fixedMax, sweptMin, sweptMax;
-            func_0012EE00(&D_00326138, D_001E7CB0[k], axes[j]);
+            func_0012EE00(&D_00326138, ROW(D_001E7CB0), axes[j]);
             func_0012EA60(&D_00326138);
             ProjectBox(fixed, &D_00326138, fixedMin, fixedMax);
             ProjectBox(swept, &D_00326138, sweptMin, sweptMax);
