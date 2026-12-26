@@ -66,10 +66,12 @@ void func_0007F220(void)
     do {
         if (e->time != 0.0f) {
             float t = e->time - 1.0f;
-            Particle *a = *(Particle **)(e->entA + 0x14c);
+            Particle *a = *(Particle *volatile *)(e->entA + 0x14c);
             Spark *v;
+            _ReadWriteBarrier();
             Particle *b = *(Particle **)(e->entB + 0x14c);
             float w;
+            _ReadWriteBarrier();
             v = e->spark;
             if (t <= 1.0f) {
                 w = 1.0f - (1.0f - t) * (1.0f - t);
@@ -79,9 +81,9 @@ void func_0007F220(void)
             }
             float r = 1.0f - t;
             for (int n = 0; n < 16; n++, a++, v++, b++) {
-                a->x += v->x;
-                a->y += v->y;
-                a->z += v->z;
+                a->x = *(volatile float *)&a->x + v->x;
+                a->y = *(volatile float *)&a->y + v->y;
+                a->z = *(volatile float *)&v->z + a->z;
                 float size = r * v->size0 + t * v->size1;
                 a->width = size;
                 a->height = size;
