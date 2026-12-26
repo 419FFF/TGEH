@@ -4,7 +4,15 @@ struct Mtx { __declspec(align(16)) float f[12]; };
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-#define BARRIER4 _ReadWriteBarrier(); _ReadWriteBarrier(); _ReadWriteBarrier(); _ReadWriteBarrier();
+inline void *operator new(unsigned int, void *p) { return p; }
+struct Scaled : Mtx {
+  Scaled(float s) { void func_0012F910(void *, float); func_0012F910(this, s); }
+};
+struct Turned : Mtx {
+  Turned() {}
+  Turned(float a) { void func_0012FE20(void *, int, float, int); func_0012FE20(this, 0, a, 0); }
+  Turned &Scale(float s) { void func_0012F910(void *, float); func_0012F910(this, s); return *this; }
+};
 #pragma optimize("y", on)
 
 #pragma optimize("", on)
