@@ -33,6 +33,8 @@ struct CollisionList {
     void Begin(int b) { active = 1; used = 0; f18 = 0; f1c = 0; f20 = 0; buffer = b; capacity = 1000; stride = 0x40; count = 0; normal.x = normal.y = normal.z = 0.0f; depth = 0.0f; }
     void End() { active = 0; used = 0; f18 = 0; f1c = 0; f20 = 0; buffer = 0; capacity = 0; stride = 0; count = 0; normal.x = normal.y = normal.z = 0.0f; depth = 0.0f; }
 };
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct V4i { int x, y, z, w; };
 struct CollisionTri { V3 a; float pad0; V3 b; float pad1; V3 c; float pad2; float pad3[4]; };
 
