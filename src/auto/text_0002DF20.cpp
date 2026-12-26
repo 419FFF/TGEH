@@ -4,6 +4,14 @@
 
 struct V3_2E070 { float x, y, z; };
 struct V4_2E300 { float x, y, z, w; };
+#define HIT_START_V(kind) \
+    memset((void *)(D_00307DF8 + 0x150), 0, 0x2c); \
+    *(char *)(D_00307DF8 + 0x174) = 1; \
+    *(int *)(D_00307DF8 + 0x160) = obj; \
+    *(int *)(D_00307DF8 + 0x178) = kind; \
+    COPY_XYZ(v, D_00307DF8) \
+    _func_00110060(*(int *)(D_00307DF8 + 0x2c), m); \
+    _func_0012F730(D_00307DF8 + 0x150, &v.x, m);
 #define COPY_XYZ(d, s) d.x = *(float *)((s) + 0xe8); d.y = *(float *)((s) + 0xec); d.z = *(float *)((s) + 0xf0);
 struct Blk2DF20 { int d[0x118]; };
 extern Blk2DF20 _D_002ED780;
