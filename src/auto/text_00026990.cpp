@@ -149,10 +149,12 @@ unsigned char func_00026D90(unsigned char *m, int a, int b)
 {
   float func_00131220(float);
   PathVec2 p, d;
-  p.x = (float)(a % *m);
+  double px = a % *m;
+  p.x = (float)px;
   p.y = (float)(a / *m);
   PathVec2 e;
   e.x = (float)(b % *m);
+  goto next; next:
   e.y = (float)(b / *m);
   d.x = e.x - p.x;
   d.y = e.y - p.y;
