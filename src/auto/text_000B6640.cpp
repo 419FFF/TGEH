@@ -6,25 +6,6 @@ struct InputAxis { float value; char pad[0x14]; };
 struct InputState { char pad[0x10]; InputAxis *axes; };
 struct LevelVec { float x, y, z; };
 
-static __forceinline void finishLevel(void)
-{
-  extern int D_00313ED8;
-  extern volatile bool D_00313F14;
-  void func_000B54D0(int);
-  void func_000B65E0(int);
-  void func_000B6600(int);
-  func_000B54D0(0);
-  func_000B65E0(D_00313ED8);
-  D_00313F14 = false;
-  func_000B6600(D_00313ED8);
-}
-
-static __forceinline bool isLevelLost(void)
-{
-  extern bool D_00313F0D;
-  return D_00313F0D;
-}
-
 void func_000B6640(void)
 {
   extern int D_00313EE8, D_00313EF4, D_00313ED8, D_00313EE0, D_00313EEC, D_00313AD0, D_00313AF8;
