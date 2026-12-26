@@ -369,7 +369,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
     freeSize = busy->Size + freeBlock->Size;
     if (freeSize < index)
       return 0;
-    RemoveHeapFreeBlock(heap, freeBlock);
+    RemoveHeapFreeBlockArms(heap, freeBlock, index);
     heap->TotalFreeSize -= freeBlock->Size;
   }
   freeSize -= index;
