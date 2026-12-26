@@ -3,6 +3,20 @@
 struct Entity27A70 { char pad0[0x13]; char kind; char pad14[0x18]; int node; char pad30[0x24]; short id; char pad56[0xba]; int owner; int state; int type; float timer; char pad120[0x14]; float value; };
 #include "ghidra.h"
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
+struct Vec4 { float x, y, z, w; };
+
+/* A shape an entity can hit: only its id is known. */
+struct GroundItem { int id; int unk_0x4[5]; };
+
+struct GroundGroup {
+  char unk_0x0[0x27c];
+  unsigned int count;
+  GroundItem *items;
+};
+
 #pragma optimize("p", off)
 
 #pragma optimize("", on)
