@@ -331,11 +331,14 @@ void func_000C7790(float *param_1, float *param_2, float param_3, float param_4,
   extern float D_003160A0, D_003160A4;
   extern StageVec D_00332738;
   int i;
-  StageVec dir, side;
   float len;
+  StageVec n[2];
+  StageVec &n0 = n[0], &n1 = n[1], &up = n[0];
+  StageVec dir;
+  StageVec sq[1];
+  StageVec &side = sq[0];
   len = func_0012E7B0(param_1, param_2);
   {
-  StageVec up;
   up.x = param_1[0] - param_2[0];
   float dy = param_1[1] - param_2[1];
   up.y = dy;
@@ -355,13 +358,15 @@ void func_000C7790(float *param_1, float *param_2, float param_3, float param_4,
   func_001378E0(3, 7);
   {
     for (i = 0; i < param_5; i++) {
-      float a0 = (float)i * (param_7 - param_6) / (float)param_5 + param_6;
-      float a1 = (float)(i + 1) * (param_7 - param_6) / (float)param_5 + param_6;
-      float s0 = func_00131230(a0);
-      float c0 = func_00131250(a0);
-      float s1 = func_00131230(a1);
-      float c1 = func_00131250(a1);
-      StageVec n0, n1;
+      float a[2];
+      a[0] = (float)i * (param_7 - param_6) / (float)param_5 + param_6;
+      a[1] = (float)(i + 1) * (param_7 - param_6) / (float)param_5 + param_6;
+      float cs[2], sn[2];
+      float &c0 = cs[0], &c1 = cs[1], &s0 = sn[0], &s1 = sn[1];
+      s0 = func_00131230(a[0]);
+      c0 = func_00131250(a[0]);
+      s1 = func_00131230(a[1]);
+      c1 = func_00131250(a[1]);
       StageVec quad[4];
       n0.x = dir.x * c0 + side.x * s0;
       n0.y = dir.y * c0 + side.y * s0;
