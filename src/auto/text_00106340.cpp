@@ -55,6 +55,8 @@ struct NavMap {
   int unk0; NavGrid *grid; int size; int x; int y; int x0; int y0; int x1; int y1; NavCells *cells;
   void ToCell(int cx, int cy, NavPoint *out) { out->x = cx - x0; out->y = cy - y0; }
   bool Contains(const NavPoint &p) { return nav_in_range(p.x, size) && nav_in_range(p.y, size); }
+  void ToCell(int cx, int cy, int *out) { out[0] = cx - x0; out[1] = cy - y0; }
+  bool Contains(const int *p) { return nav_in_range(p[0], size) && nav_in_range(p[1], size); }
 };
 
 extern "C" void _ReadWriteBarrier(void);
