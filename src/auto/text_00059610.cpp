@@ -1,6 +1,7 @@
 /* 6 functions from 0x00059610 to 0x0005A03A, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <string.h>
 
 int _func_00059610(void *arg)
 {
