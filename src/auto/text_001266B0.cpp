@@ -325,9 +325,9 @@ int _func_00126EC0(int param_1)
         src += 3;
       }
     }
-    int size = h.h * h.w;
-    *(int *)(obj + 0x30) = func_00116A90(size, 1, 1);
-    memcpy(*(void **)(obj + 0x30), src, size);
+    unsigned char *end = src + h.h * h.w;
+    *(int *)(obj + 0x30) = func_00116A90(end - src, 1, 1);
+    memcpy(*(void **)(obj + 0x30), src, end - src);
   } else {
     func_00126B90(*(int *)(obj + 0x30), &h, h.idLength + file + 0x12, flag);
   }
