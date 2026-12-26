@@ -4,6 +4,8 @@
 #include <math.h>
 #include <string.h>
 #include <xmmintrin.h>
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 struct __declspec(align(16)) Mat16 { int a[16]; };
 extern int g_player;
