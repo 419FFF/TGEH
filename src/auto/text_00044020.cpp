@@ -2,6 +2,9 @@
 #include "common.h"
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+extern "C" void _WriteBarrier(void);
+extern "C" void _ReadBarrier(void);
+#pragma intrinsic(_WriteBarrier, _ReadBarrier)
 
 /* Copy of _func_00043A00 (text_00043A00.cpp): the original file held both, and the static callee's
    register convention only comes out when its caller sees the body. */
