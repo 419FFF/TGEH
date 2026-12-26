@@ -18,13 +18,40 @@ struct Piece_000D44A0 {
   float spinSpeed;
 };
 
-extern int func_0009C590(int);
-extern void func_0009D280(int);
-extern void func_0009D780(int);
-extern void func_0009D8D0(int);
-extern void func_0009D9E0(int);
-extern void func_000D3550(void);
-extern int _D_001D7BD4;
+struct Vec3_000D3A60 { float x, y, z; };
+struct Light_000D3A60 {
+  int type;
+  float r, g, b;
+  int unk_0x10;
+  int unk_0x14;
+  float unk_0x18;
+  int unk_0x1c;
+  int unk_0x20;
+};
+struct Peg_000D3A60 { int handle; Vec3_000D3A60 pos; int unk_0x10[2]; };
+struct Shoe_000D3A60 { int handle; int unk_0x04[15]; };
+struct Horse_000D3A60 { int model; int actor; int unk_0x08[66]; };
+
+extern int D_0031ACB0;
+extern float D_001D3418;
+extern "C++" void func_00110060(int, void *);
+extern "C++" void func_001105E0(int, void *, int);
+extern "C++" void func_00110000(int);
+
+/* Moves a model to the root's position, lowered to the floor (func_000D3780 inlined). */
+static __forceinline void place_model_000D3A60(int model)
+{
+  __declspec(align(16)) float world[16];
+  __declspec(align(16)) float root[16];
+  func_00110060(D_0031ACB0, root);
+  func_00110060(model, world);
+  world[12] = root[12];
+  world[13] = root[13] - D_001D3418;
+  world[14] = root[14];
+  func_001105E0(model, world, 0);
+  func_00110000(model);
+}
+
 extern int func_0009C590(int); extern void func_0009D280(int); extern void func_0009D780(int); extern void func_0009D8D0(int); extern void func_0009D9E0(int); extern void func_000D3550(void); extern int _D_001D7BD4; void func_000D3A60(void) { volatile int marker=10; func_0009D280(func_0009C590(_D_001D7BD4)); func_0009D780(func_0009C590(_D_001D7BD4)); func_0009D8D0(func_0009C590(_D_001D7BD4)); func_0009D9E0(func_0009C590(_D_001D7BD4)); func_000D3550(); }
 
 #pragma optimize("y", on)
