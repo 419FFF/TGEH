@@ -41,6 +41,25 @@ static __forceinline void ProjectBox(float (*verts)[3], const void* axis, float&
     } while (--remaining);
 }
 
+/* ProjectBox, with the first interval bound(s) written once per arm (Max/Min: which) */
+template <int Max, int Min> static __forceinline void ProjectBoxArms(float (*verts)[3], const void* axis, float& mn, float& mx)
+{
+    float func_0012E8C0(const void*, const void*);
+    float first = func_0012E8C0(verts[0], axis);
+    if (Min) { if ((int)axis & 1) mn = first; else mn = first; }
+    else mn = first;
+    if (Max) { if ((int)axis & 1) mx = first; else mx = first; }
+    else mx = first;
+    float (*vertex)[3] = verts + 1;
+    int remaining = 7;
+    do {
+        float distance = func_0012E8C0(*vertex, axis);
+        if (distance > mx) mx = distance;
+        else if (distance < mn) mn = distance;
+        ++vertex;
+    } while (--remaining);
+}
+
 struct TriVec { float x, y, z; };
 struct TriVec4 { float x, y, z, w; };
 /* Interval covered by a point set when projected on an axis. */
