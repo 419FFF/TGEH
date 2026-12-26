@@ -686,10 +686,11 @@ void func_000A0BA0(void)
     __declspec(align(16)) float dir[4];
     __declspec(align(16)) float to[4];
     __declspec(align(16)) float from[4];
-    float step[3];
+    float step[4];
     float point[4];
     float mouse[2];
     float pitch;
+    float lens[2];
 
     if (!(func_0009F820() & 0x40))
         return;
@@ -747,14 +748,14 @@ void func_000A0BA0(void)
     to[1] = D_002EF4B0.y;
     to[2] = D_002EF4B0.z;
     {
-        float fov;
+        float &x = lens[0], &fov = lens[1];
         func_001100A0(D_00313B60, &fov);
         func_0012E6D0(point, to, from);
         func_0012EA60(point);
         func_0012F6D0(point, fov);
         float inv = 1.0f / point[2];
         float y = -(point[1] * inv);
-        float x = point[0] * inv;
+        x = point[0] * inv;
         pitch = func_00131550(y);
         D_003115B0 = func_00131550(x);
         D_003115C4 = pitch;
@@ -765,6 +766,7 @@ void func_000A0BA0(void)
     func_00083210(D_00311554, view);
 
     func_0011FED0(D_00313B60, view);
+    _ReadWriteBarrier();
     view[12] += view[0] * D_003115E8;
     view[13] += view[1] * D_003115E8;
     view[14] += view[2] * D_003115E8;
@@ -801,14 +803,14 @@ void func_000A0BA0(void)
     to[1] = D_002EF4B0.y;
     to[2] = D_002EF4B0.z;
     {
-        float fov;
+        float &fov = lens[0], &y = lens[1], &x = step[3];
         func_001100A0(D_00313B60, &fov);
         func_0012E6D0(point, to, from);
         func_0012EA60(point);
         func_0012F6D0(point, fov);
         float inv = 1.0f / point[2];
-        float y = -(point[1] * inv);
-        float x = point[0] * inv;
+        y = -(point[1] * inv);
+        x = point[0] * inv;
         pitch = func_00131550(y);
         D_003115B0 = func_00131550(x);
         D_003115C4 = pitch;
