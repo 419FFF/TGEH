@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 #include "actor_colour.h"
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct CurveVec2 { float x,y; };
 static __forceinline CurveVec2 CurveScale(CurveVec2 v, float k) { CurveVec2 r; r.x=(double)k*v.x; r.y=(double)k*v.y; return r; }
 static __forceinline CurveVec2 CurveAdd(CurveVec2 a, CurveVec2 b) { CurveVec2 r; r.x=(double)a.x+b.x; r.y=(double)a.y+b.y; return r; }
