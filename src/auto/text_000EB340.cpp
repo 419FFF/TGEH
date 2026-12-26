@@ -54,8 +54,104 @@ struct Set_000EB6A0 {
     int pad10;
     char flag;
 };
+/* Scene loading: the parsed .skb set, its nodes and the loaded result. */
+struct Vec3_000EBB10 { float x, y, z; };
+struct Vec4_000EBB10 { Vec3_000EBB10 v; float w; };
+struct Resource_000EBB10 { char pad0[0xc]; int data; char pad10[0x2a - 0x10]; short refs; };
+struct Node_000EBB10 {
+    Vec4_000EBB10 unk0;
+    Vec4_000EBB10 unk10;
+    unsigned short flags;
+    char pad22[0xc0 - 0x22];
+    Vec4_000EBB10 unkC0;
+    unsigned short unkD0;
+    char padD2[0xd8 - 0xd2];
+    int unkD8;
+    char padDC[0xe0 - 0xdc];
+    Resource_000EBB10 *res;
+};
+struct NodeDesc_000EBB10 {
+    char *name;
+    char *str;
+    char *ref;
+    int idx;
+    int anim;
+    char pad14[0x20 - 0x14];
+    float matrix[16];
+    Vec3_000EBB10 unk60;
+    Vec3_000EBB10 unk6C;
+    Vec3_000EBB10 unk78;
+    int unk84;
+    unsigned char boneCount;
+    unsigned char bones[0x98 - 0x89];
+    Node_000EBB10 *node;
+    unsigned short unk9C;
+    unsigned short unk9E;
+    char padA0[0xa4 - 0xa0];
+    char flagA4;
+    char flagA5;
+    char padA6[0xb0 - 0xa6];
+};
+struct LinkDesc_000EBB10 {
+    int unk0;
+    char pad4[0x10 - 0x4];
+    float matrix[16];
+    char done;
+    char pad51[0x58 - 0x51];
+    int idx1;
+    int pad5C;
+    int idx2;
+    char unk64[0x7c - 0x64];
+    Node_000EBB10 *node;
+};
+struct Scene_000EBB10 {
+    unsigned int count;
+    NodeDesc_000EBB10 *nodes;
+    unsigned int linkCount;
+    LinkDesc_000EBB10 *links;
+    unsigned int animCount;
+    char flag;
+};
+struct AnimSet_000EBB10 { char pad0[0xc]; int unkC; unsigned int count; char pad14[0x34 - 0x14]; int unk34; };
+struct AnimItem_000EBB10 { char pad0[0x10]; int unk10; };
+struct Loaded_000EBB10 {
+    Node_000EBB10 *root;
+    unsigned int animCount;
+    int *anims;
+    AnimSet_000EBB10 *set;
+    char unk10;
+    char unk11;
+};
+void _func_000A1480(AnimSet_000EBB10 *, int);
+AnimItem_000EBB10 *_func_000A14A0(AnimSet_000EBB10 *, char *, int, int, int);
+void _func_000A1C50(AnimSet_000EBB10 *, int);
+Node_000EBB10 *_func_0011A4F0(char *, char *, int);
+void _func_001296A0(int);
+void _func_001105E0(Node_000EBB10 *, float *, int);
+void _func_00110000(Node_000EBB10 *);
+void _func_0011AF30(Node_000EBB10 *, int);
+void _func_0011AF40(Node_000EBB10 *, int);
+void _func_0011AF50(Node_000EBB10 *, int);
+void _func_00110480(Node_000EBB10 *, Node_000EBB10 *, int);
+void _func_0010FBA0(Node_000EBB10 *, int);
+void _func_0010FB70(Node_000EBB10 *, Node_000EBB10 *, int);
+int _func_00127A10(int, unsigned char *);
+Node_000EBB10 *_func_0011C430(int, char **, int);
+void _func_0011B990(Resource_000EBB10 *);
+int _func_00105380(int);
 void func_000EB340(void)
 {
+  struct Vec {
+    float x, y, z;
+    Vec() {}
+    Vec(const Vec &o) { x = o.x; y = o.y; z = o.z; }
+  };
+  struct Vec4 { int x, y, z, w; };
+  struct Matrix { Vec4 r[3]; Vec4 pos; };
+  struct Hit { char unk0[0x48]; int pos[3]; char unk54[4]; };
+  struct Entry { Vec pos; int w; };
+  struct Pos { int x, y, z; };
+  struct List { unsigned int count; Entry *data; };
   extern char D_001DC750;
   extern char D_001D31B8;
   extern char D_001D3448;
@@ -71,8 +167,6 @@ void func_000EB340(void)
   extern int D_00324564;
   extern int D_00324504;
   extern List_000EB340 *D_0032417C;
-  extern float D_001D27FC;
-  extern float D_001D5050;
   int func_0009C590(...);
   void func_00110060(int, void *);
   void func_0012F120(void *);
@@ -83,60 +177,39 @@ void func_000EB340(void)
   void func_00012040(int, int);
   void func_0009D3E0(int);
   void func_0009D280(int);
-  int *func_0009C7A0(int, void *, int);
-  int obj;
-  int i;
-  __declspec(align(16)) int matA[16];
-  __declspec(align(16)) int matB[16];
-  int a[3];
-  int b[3];
-  int hit[21];
-  char buf[2428];
-  int *p;
-  int *q;
-  obj = func_0009C590(&D_001DC750);
-  func_00110060(*((int *) (obj + 0x2c)), matA);
-  func_0012F120(matB);
-  matB[12] = matA[12];
-  matB[13] = matA[13];
-  D_003244CC = 14;
-  matB[D_003244CC] = matA[D_003244CC];
-  matB[15] = matA[15];
-  func_001105E0(*((int *) (obj + 0x2c)), matB, 1);
-  D_003244CC = func_00115100(*((int *) (obj + 0x98)), &D_001D31B8);
-  D_003244C8 = func_00115100(*((int *) (obj + 0x98)), &D_001D3448);
+  float *func_0009C7A0(int, void *, int);
+  __declspec(align(16)) Matrix matA;
+  __declspec(align(16)) Matrix matB;
+  Hit hit;
+  __declspec(align(16)) char buf[0x970];
+  unsigned int i;
+
+  int obj = func_0009C590(&D_001DC750);
+  func_00110060(*(int *)(obj + 0x2c), &matA);
+  func_0012F120(&matB);
+  matB.pos = matA.pos;
+  func_001105E0(*(int *)(obj + 0x2c), &matB, 1);
+  D_003244CC = func_00115100(*(int *)(obj + 0x98), &D_001D31B8);
+  D_003244C8 = func_00115100(*(int *)(obj + 0x98), &D_001D3448);
   D_00323F20 = 1;
-  func_00110060(*((int *) (obj + 0x2c)), matA);
-  func_000696A0(&matA[12], 5000.0f, buf, obj);
-  for (i = 0; i < D_0032417C->count; i++)
-  {
-    p = (int *) (D_0032417C->data + (i * 16));
-    a[0] = p[0];
-    *((float *) (&a[1])) = (*((float *) (&p[1]))) + D_001D27FC;
-    a[2] = p[2];
-    q = (int *) (D_0032417C->data + (i * 16));
-    b[0] = q[0];
-    *((float *) (&b[1])) = D_001D5050;
-    *((float *) (&b[1])) = (*((float *) (&q[1]))) - (*((float *) (&b[1])));
-    b[2] = q[2] & 0xFFFFu;
-    if (func_00069E60(a, b, buf, hit, 0))
-    {
-      p = (int *) (D_0032417C->data + (i * 16));
-      p[0] = hit[18];
-      p[1] = hit[19];
-      p[2] = hit[20];
+  func_00110060(*(int *)(obj + 0x2c), &matA);
+  func_000696A0(&matA.pos, 5000.0f, buf, obj);
+  for (i = 0; i != ((List *)D_0032417C)->count; i++) {
+    __declspec(align(16)) Vec from = ((List *)D_0032417C)->data[i].pos;
+    __declspec(align(16)) Vec to = ((List *)D_0032417C)->data[i].pos;
+    from.y += 100.0f;
+    to.y -= 5000.0f;
+    if (func_00069E60(&from, &to, buf, &hit, 0)) {
+      *(Pos *)&((List *)D_0032417C)->data[i].pos = *(Pos *)hit.pos;
     }
   }
-
-  ;
   func_00012040(obj, D_00324514);
   func_00012040(D_00324194, D_00324514);
   func_0009D3E0(D_00324194);
   func_0009D280(D_00307DF8);
   D_00324190 = 0;
-  q = func_0009C7A0(obj, &D_001D2AF8, 0);
-  *q = 0x3f800000;
-  func_00110060(*((int *) (obj + 0x2c)), &D_003244D0);
+  *func_0009C7A0(obj, &D_001D2AF8, 0) = 1.0f;
+  func_00110060(*(int *)(obj + 0x2c), &D_003244D0);
   D_00324564 = D_00324504;
 }
 
