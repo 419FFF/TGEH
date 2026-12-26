@@ -3,6 +3,39 @@
 #include "ghidra.h"
 struct ExitLinks { signed char number, mode, count; };
 struct E2080Vec4 { float x, y, z, w; };
+struct E2080Vec3 { float x, y, z; };
+/* a point of the line drawn between the map's nodes */
+struct PathPoint {
+  E2080Vec4 pos;
+  int pad10[4];
+  E2080Vec4 color;
+  int pad30[12];
+};
+struct PathNode {
+  char pad00[0x30];
+  E2080Vec4 pos;
+  char pad40[0xd0];
+  signed char links[6];
+  signed char choice;
+  char pad117[0x19];
+};
+struct PathHub {
+  signed char target;
+  char pad01[3];
+  E2080Vec4 color;
+  E2080Vec3 pos;
+  signed char id;
+  signed char reached;
+  char pad22[0x26];
+};
+struct PathMap {
+  char pad00[0x10];
+  PathNode nodes[26];
+  PathHub hubs[3];
+};
+struct PathState {
+  int v00, v04, v08, v0C, v10, v14, v18, v1C, v20, v24, v28, v2C, v30, v34, v38, v3C, v40, v44, v48, v4C, v50;
+};
 
 void func_0005CCC0(int);
 void func_000B56D0(void*,void*,void*,float);
@@ -16,6 +49,7 @@ extern "C" char* __cdecl strcat(char*,const char*);
 void func_000E2080(void *pv, int flag)
 {
   extern char *D_00322478;
+  int new_var;
   extern int D_0031FEF0;
   extern int D_0031FEF8[];
   extern float D_001D35FC;
@@ -27,7 +61,7 @@ void func_000E2080(void *pv, int flag)
   int func_0011BDD0(int, int);
   void func_00133F30(void *);
   void func_000E1910(void *, void *, int, int, int, int, float, void *);
-  char *param_1 = (char *)pv;
+  char *param_1 = (char *) pv;
   char *g;
   volatile char done;
   int zero[4];
@@ -43,17 +77,21 @@ void func_000E2080(void *pv, int flag)
   int *col;
   float *f;
   float *pf;
-
   g = D_00322478;
   done = 0;
-  *(float *)&zero[0] = 0.0f;
-  *(float *)&zero[1] = 0.0f;
-  *(float *)&zero[2] = 0.0f;
-  *(float *)&zero[3] = 0.0f;
+  *((float *) (&zero[0])) = 0.0f;
+  *((float *) (&zero[1])) = 0.0f;
+  *((float *) (&zero[2])) = 0.0f;
+  *((float *) (&zero[3])) = 0.0f;
   func_001383B0();
-  for (i = 0; i < 21; i++) cfg[i] = 0;
+  for (i = 0; i < 21; i++)
+  {
+    cfg[i] = 0;
+  }
+
   cfg[10] = 1;
-  if ((char)flag == 0) {
+  if (((char) flag) == 0)
+  {
     cfg[0] = 0;
     cfg[1] = 0;
     cfg[11] = 1;
@@ -64,7 +102,9 @@ void func_000E2080(void *pv, int flag)
     cfg[2] = func_0011BDD0(D_0031FEF0, 0);
     cfg[6] = 0;
     func_00133F30(cfg);
-  } else {
+  }
+  else
+  {
     cfg[0] = 0;
     cfg[1] = 0;
     cfg[11] = 0;
@@ -77,102 +117,183 @@ void func_000E2080(void *pv, int flag)
   type = *param_1;
   param_1[0x21] = 0;
   src = zero;
-  if ((char)flag == 0) src = (int *)(param_1 + 4);
+  if (((char) flag) == 0)
+  {
+    src = (int *) (param_1 + 4);
+  }
   D_0031FEF8[8] = src[0];
   D_0031FEF8[9] = src[1];
   D_0031FEF8[10] = src[2];
   D_0031FEF8[11] = src[3];
-  D_0031FEF8[0] = *(int *)(g + 0x20bc);
-  D_0031FEF8[1] = *(int *)(g + 0x20c0);
-  D_0031FEF8[2] = *(int *)(g + 0x20c4);
-  D_0031FEF8[3] = *(int *)(g + 0x20c8);
+  D_0031FEF8[0] = *((int *) (g + 0x20bc));
+  D_0031FEF8[1] = *((int *) (g + 0x20c0));
+  D_0031FEF8[2] = *((int *) (g + 0x20c4));
+  D_0031FEF8[3] = *((int *) (g + 0x20c8));
   pos = &D_0031FEF8[32];
   n = 1;
   count = 99;
   col = &D_0031FEF8[24];
-  f = (float *)&D_0031FEF8[25];
-  pf = (float *)&D_0031FEF8[1];
-  do {
+  f = (float *) (&D_0031FEF8[25]);
+  pf = (float *) (&D_0031FEF8[1]);
+  do
+  {
     count--;
-    if (done) break;
+    if (done)
+    {
+      break;
+    }
     src = zero;
-    if ((char)flag == 0) src = (int *)(param_1 + 4);
+    if (((char) flag) == 0)
+    {
+      src = (int *) (param_1 + 4);
+    }
     pos[0] = src[0];
     pos[1] = src[1];
     pos[2] = src[2];
     pos[3] = src[3];
-    *f = *f + 200.0f;
-    if (type > 0 && type < 0x1b) {
-      if (param_1 == g + 0x1ef0 || param_1 == g + 0x1f38) {
-        if (D_001E5598[0] == type) done = 1;
-        if (D_001E5598[1] == type) done = 1;
-        if (D_001E5598[2] == type) done = 1;
-        if (D_001E5598[3] == type) done = 1;
-        if (D_001E5598[4] == type) done = 1;
-        if (D_001E5598[5] == type) done = 1;
-        if (D_001E5598[6] == type) done = 1;
+    *f = (*f) + 200.0f;
+    if ((type > 0) && (type < 0x1b))
+    {
+      if ((param_1 == (g + 0x1ef0)) || (param_1 == (g + 0x1f38)))
+      {
+        if (D_001E5598[0] == type)
+        {
+          done = 1;
+        }
+        if (D_001E5598[1] == type)
+        {
+          done = 1;
+        }
+        if (D_001E5598[2] == type)
+        {
+          done = 1;
+        }
+        if (D_001E5598[3] == type)
+        {
+          done = 1;
+        }
+        if (D_001E5598[4] == type)
+        {
+          done = 1;
+        }
+        if (D_001E5598[5] == type)
+        {
+          done = 1;
+        }
+        if (D_001E5598[6] == type)
+        {
+          done = 1;
+        }
       }
-      if (param_1 == g + 0x1ef0 || param_1 == g + 0x1f80) {
-        if (D_001E55B4[0] == type) done = 1;
-        if (D_001E55B4[1] == type) done = 1;
-        if (D_001E55B4[2] == type) done = 1;
-        if (D_001E55B4[3] == type) done = 1;
-        if (D_001E55B4[4] == type) done = 1;
-        if (D_001E55B4[5] == type) done = 1;
-        if (D_001E55B4[6] == type) done = 1;
-        if (D_001E55B4[7] == type) done = 1;
+      if ((param_1 == (g + 0x1ef0)) || (param_1 == (g + 0x1f80)))
+      {
+        if (D_001E55B4[0] == type)
+        {
+          done = 1;
+        }
+        if (D_001E55B4[1] == type)
+        {
+          done = 1;
+        }
+        if (D_001E55B4[2] == type)
+        {
+          done = 1;
+        }
+        if (D_001E55B4[3] == type)
+        {
+          done = 1;
+        }
+        if (D_001E55B4[4] == type)
+        {
+          done = 1;
+        }
+        if (D_001E55B4[5] == type)
+        {
+          done = 1;
+        }
+        if (D_001E55B4[6] == type)
+        {
+          done = 1;
+        }
+        if (D_001E55B4[7] == type)
+        {
+          done = 1;
+        }
       }
-      if (param_1 == g + 0x1f38 || param_1 == g + 0x1f80) {
-        for (t = D_001E55D4; t < D_001E55D4 + 11; t++)
-          if (*t == type) done = 1;
+      if ((param_1 == (g + 0x1f38)) || (param_1 == (g + 0x1f80)))
+      {
+        for (t = D_001E55D4; t < (D_001E55D4 + 11); t++)
+        {
+          if ((*t) == type)
+          {
+            done = 1;
+          }
+        }
+
       }
-      e = g + type * 0x130 - 0x120;
-      col[0] = *(int *)(e + 0x40);
-      col[1] = *(int *)(e + 0x44);
-      col[2] = *(int *)(e + 0x48);
-      col[3] = *(int *)(e + 0x4c);
+      new_var = 2;
+      e = (g + (type * 0x130)) - 0x120;
+      col[0] = *((int *) (e + 0x40));
+      col[1] = *((int *) (e + 0x44));
+      col[new_var] = *((int *) (e + 0x48));
+      col[3] = *((int *) (e + 0x4c));
       n++;
       pos += 24;
       f += 24;
       col += 24;
       pf += 24;
-      *pf = *pf + 200.0f;
+      *pf = 200.0f;
+      *pf = (*pf) + (*pf);
       type = e[0x120 + e[0x126]];
-    } else if (type >= 0x1b && type <= 0x1d) {
-      if (param_1[0x20] == type) {
-        switch (type) {
-        case 0x1b:
-          col[0] = *(int *)(g + 0x1f04);
-          col[1] = *(int *)(g + 0x1f08);
-          col[2] = *(int *)(g + 0x1f0c);
-          col[3] = *(int *)(g + 0x1f10);
-          break;
-        case 0x1c:
-          col[0] = *(int *)(g + 0x1f4c);
-          col[1] = *(int *)(g + 0x1f50);
-          col[2] = *(int *)(g + 0x1f54);
-          col[3] = *(int *)(g + 0x1f58);
-          break;
-        case 0x1d:
-          col[0] = *(int *)(g + 0x1f94);
-          col[1] = *(int *)(g + 0x1f98);
-          col[2] = *(int *)(g + 0x1f9c);
-          col[3] = *(int *)(g + 0x1fa0);
-          break;
-        default:
-          goto skip;
+    }
+    else
+      if ((type >= 0x1b) && (type <= 0x1d))
+    {
+      if (param_1[0x20] == type)
+      {
+        switch (type)
+        {
+          case 0x1b:
+            col[0] = *((int *) (g + 0x1f04));
+            col[1] = *((int *) (g + 0x1f08));
+            col[2] = *((int *) (g + 0x1f0c));
+            col[3] = *((int *) (g + 0x1f10));
+            break;
+
+          case 0x1c:
+            col[0] = *((int *) (g + 0x1f4c));
+            col[1] = *((int *) (g + 0x1f50));
+            col[2] = *((int *) (g + 0x1f54));
+            col[3] = *((int *) (g + 0x1f58));
+            break;
+
+          case 0x1d:
+            col[0] = *((int *) (g + 0x1f94));
+            col[1] = *((int *) (g + 0x1f98));
+            col[2] = *((int *) (g + 0x1f9c));
+            col[3] = *((int *) (g + 0x1fa0));
+            break;
+
+          default:
+            goto skip;
+
         }
+
         n++;
         pos += 24;
         f += 24;
         col += 24;
         pf += 24;
-      skip:
+        skip:
         param_1[0x21] = 1;
+
       }
       done = 1;
-    } else if (type >= 0x1f) {
-      t = (int *)(g + (type * 3 + 0x795) * 4);
+    }
+    else
+      if (type >= 0x1f)
+    {
+      t = (int *) (g + (((type * 3) + 0x795) * 4));
       col[0] = t[0];
       col[1] = t[1];
       col[2] = t[2];
@@ -183,30 +304,39 @@ void func_000E2080(void *pv, int flag)
       col += 24;
       pf += 24;
       done = 1;
-    } else if (type == 0) {
-      col[0] = *(int *)(g + 0x20bc);
-      col[1] = *(int *)(g + 0x20c0);
-      col[2] = *(int *)(g + 0x20c4);
-      col[3] = *(int *)(g + 0x20c8);
+    }
+    else
+      if (type == 0)
+    {
+      col[0] = *((int *) (g + 0x20bc));
+      col[1] = *((int *) (g + 0x20c0));
+      col[2] = *((int *) (g + 0x20c4));
+      col[3] = *((int *) (g + 0x20c8));
       pf[24] = pf[24] + 200.0f;
       pos += 24;
-      n++;
       f += 24;
+      n++;
       col += 24;
       pf += 24;
       done = 1;
     }
-  } while (count > 0);
+  }
+  while (count > 0);
   n--;
-  if (n > 0) {
+  if (n > 0)
+  {
     col = &D_0031FEF8[24];
-    do {
+    do
+    {
       func_000E1910(col - 24, col, D_001E5594, D_001E5594, 6, 0, 6.2831855f, col - 16);
       col += 24;
-    } while (--n);
+    }
+    while (--n);
   }
-  if ((char)flag == 0)
-    (*(short *)(D_0031FEF0 + 0x2a))--;
+  if (((char) flag) == 0)
+  {
+    (*((short *) (D_0031FEF0 + 0x2a)))--;
+  }
 }
 
 extern "C" char *__cdecl strcat(char *, const char *);
