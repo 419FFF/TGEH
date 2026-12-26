@@ -48,17 +48,18 @@ static __inline float Absf(float f) { return (float)fabs((double)f); }
 static __inline void AbsInPlace(float &f) { f = (float)fabs(f); }
 static __inline float AbsParam(float f) { f = (float)fabs(f); return f; }
 extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 #pragma optimize("p", on)
 float func_00131610(float a, float b)
 {
   extern float *D_00331B2C;
   int func_00131460(float);
-  volatile float y = b;
-  y = (float) fabs(y);
-  volatile float x = a;
-  x = (float) fabs(x);
-  if (y > x)
+  float y = b;
+  y = (float) fabs(*(volatile float *)&y);
+  _ReadWriteBarrier();
+  float x = a;
+  x = (float) fabs(*(volatile float *)&x);
+  _ReadWriteBarrier();
+  if (y > (_ReadWriteBarrier(), x))
   {
     int i = func_00131460(a * 4096.0f / b);
     if (i >= 0)
