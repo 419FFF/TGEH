@@ -204,10 +204,6 @@ void func_00058B80(float *p, float t, float *o)
   o[1] = -o[3];
 }
 
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-static __forceinline float CurveMulAdd(float a, float b, float c) { return a * b + c; }
-static __forceinline float CurveInverse(const float &x) { return 1.0f / x; }
 static __forceinline void CurvePerpRight(CurveVec2 *out, CurveVec2 *in) { out->x = in->y; out->y = -in->x; }
 static __forceinline void CurvePerpLeft(CurveVec2 *out, CurveVec2 *in) { out->x = -in->y; out->y = in->x; }
 static __forceinline void CurveNegate(CurveVec2 *out, CurveVec2 *in) { out->x = -in->x; out->y = -in->y; }
