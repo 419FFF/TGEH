@@ -7,7 +7,10 @@ extern "C" void _ReadWriteBarrier(void);
 struct __declspec(align(16)) BoxMat { float m[16]; };
 struct Box { BoxMat matrix; int unk40; int type; float center[3]; float extent[3]; char unk60[0x10]; };
 struct BoxModel { char unk0[0x24]; unsigned int count; Box *boxes; };
-struct __declspec(align(16)) BoundsVec { float x, y, z, w; };
+struct __declspec(align(16)) BoundsVec {
+    float x, y, z, w;
+    void __cdecl func_0012F7A0(const BoxMat &);
+};
 struct BoundsObj {
     char unk0[0x14]; unsigned char type; char unk15[7]; BoxModel *model; char unk20[0xc]; int node;
     BoundsVec size; BoundsVec center; float radius;
