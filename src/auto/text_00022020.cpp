@@ -56,6 +56,10 @@ extern "C" float D_001D280C;
 extern "C" float *D_002ED37C[];
 extern "C" int D_00325164;
 extern "C" int D_00308158;
+extern "C" void func_0012E6D0(void *, void *, void *);
+struct WalkVec2 { float x, z; };
+struct WalkVec3 { float x, y, z; };
+struct WalkMatrix { float m[12]; WalkVec3 pos; float w; };
 void func_00022020(int param_1)
 {
     int func_0012E6D0(...);
