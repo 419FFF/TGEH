@@ -308,6 +308,7 @@ void func_000B16E0(void)
     extern unsigned int D_00313D64;
     extern char *D_00313BAC;
     extern char D_002FA5B7;
+    extern char D_00313B7C;
     int _func_001387D0(...);
     int _func_001387F0(...);
     int _func_00138950(...);
