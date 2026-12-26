@@ -52,74 +52,76 @@ void func_000E5040(int a, int obj)
         owner->timer = func_00131760() + 0.25f;
 
     for (i = 0; i != 3; i++) {
-        switch (owner->items[i].state) {
+        EntE5 *item = &owner->items[i];
+        switch (item->state) {
         case 1: {
-            Vec3E5 p, q;
+            struct Vec4E5 : Vec3E5 { float w; } p;
+            Vec3E5 q;
             MtxE5 r;
             int mp;
-            owner->items[i].f = 0.0f;
-            owner->items[i].timer = 3.0f;
-            owner->items[i].speed = 300.0f;
-            owner->items[i].scale = 0.02f;
-            owner->items[i].state = 2;
-            func_00048430(owner->items[i].arg, &owner->items[i].f, &p, &q, 0.0f, 3);
+            item->f = 0.0f;
+            item->timer = 3.0f;
+            item->speed = 300.0f;
+            item->scale = 0.02f;
+            item->state = 2;
+            func_00048430(item->arg, &item->f, &p, &q, 0.0f, 3);
             func_0012F120(&r);
-            scaleMatrixE5(&r, owner->items[i].scale);
+            scaleMatrixE5(&r, item->scale);
             func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &mp);
             func_0012F7A0(&p, mp);
             copyVecE5(&r.m[12], &p);
-            func_001105E0(*(int *)(owner->items[i].obj + 0x2c), &r, 0);
-            func_00110000(*(int *)(owner->items[i].obj + 0x2c));
-            func_00110330(*(int *)(owner->items[i].obj + 0x2c), 1);
+            func_001105E0(*(int *)(item->obj + 0x2c), &r, 0);
+            func_00110000(*(int *)(item->obj + 0x2c));
+            func_00110330(*(int *)(item->obj + 0x2c), 1);
         }
         case 2: {
             MtxE5 s;
             Vec3E5 u;
             int mp2;
-            owner->items[i].speed += D_001E461C * 200.0f;
-            owner->items[i].scale += D_001E461C * 0.1f;
-            if (owner->items[i].scale > 0.1f)
-                owner->items[i].scale = 0.1f;
-            func_00110060(*(int *)(owner->items[i].obj + 0x2c), &s);
-            scaleMatrixE5(&s, owner->items[i].scale);
-            func_00048430(owner->items[i].arg, &owner->items[i].f, &s.m[12], &u, owner->items[i].speed, 3);
+            item->speed += D_001E461C * 200.0f;
+            item->scale += D_001E461C * 0.1f;
+            if (item->scale > 0.1f)
+                item->scale = 0.1f;
+            func_00110060(*(int *)(item->obj + 0x2c), &s);
+            scaleMatrixE5(&s, item->scale);
+            func_00048430(item->arg, &item->f, &s.m[12], &u, item->speed, 3);
             func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &mp2);
             func_0012F7A0(&s.m[12], mp2);
             func_0012F610(&u, mp2);
-            func_001105E0(*(int *)(owner->items[i].obj + 0x2c), &s, 0);
-            if (owner->items[i].f > 1.7f) {
+            func_001105E0(*(int *)(item->obj + 0x2c), &s, 0);
+            if (item->f > 1.7f) {
                 Vec3E5 w;
                 int mp3;
-                func_00048430(owner->items[i].arg, &owner->items[i].f, &s.m[12], &w, 0.0f, 3);
+                func_00048430(item->arg, &item->f, &s.m[12], &w, 0.0f, 3);
                 func_001100A0(*(int *)(owner->unkBA4 + 0x2c), &mp3);
                 func_0012F7A0(&s.m[12], mp3);
                 func_0012F610(&w, mp3);
                 w.y = 0.0f;
-                func_0012EB70(&owner->items[i].v, &w);
-                owner->items[i].state = 3;
-                owner->items[i].speed += owner->unkB80;
+                func_0012EB70(&item->v, &w);
+                item->state = 3;
+                item->speed += owner->unkB80;
             }
-            owner->items[i].timer -= D_001E461C;
-            if (owner->items[i].timer < 0.0f) {
-                owner->items[i].state = 0;
-                func_00110330(*(int *)(owner->items[i].obj + 0x2c), 0);
+            item->timer -= D_001E461C;
+            if (item->timer < 0.0f) {
+                item->state = 0;
+                func_00110330(*(int *)(item->obj + 0x2c), 0);
             }
             break;
         }
         case 3: {
             MtxE5 m;
             Vec3E5 tmp;
-            owner->items[i].speed *= 0.98f;
-            owner->items[i].timer -= D_001E461C;
-            if (owner->items[i].timer < 0.0f) {
-                owner->items[i].state = 0;
-                func_00110330(*(int *)(owner->items[i].obj + 0x2c), 0);
+            item->speed *= 0.98f;
+            item->timer -= D_001E461C;
+            if (item->timer < 0.0f) {
+                item->state = 0;
+                func_00110330(*(int *)(item->obj + 0x2c), 0);
             }
-            func_00110060(*(int *)(owner->items[i].obj + 0x2c), &m);
-            func_0012ED20(&tmp, &owner->items[i].v, D_001E461C * owner->items[i].speed);
+            func_00110060(*(int *)(item->obj + 0x2c), &m);
+            func_0012ED20(&tmp, &item->v, D_001E461C * item->speed);
             tmp.y += 0.25f;
             func_0012E590(&m.m[12], &tmp);
-            func_001105E0(*(int *)(owner->items[i].obj + 0x2c), &m, 0);
+            func_001105E0(*(int *)(item->obj + 0x2c), &m, 0);
             break;
         }
         }
