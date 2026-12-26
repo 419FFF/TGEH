@@ -154,6 +154,28 @@ static __forceinline Pose *UsePose(Skeleton *skel, Anim *anim, AnimClip *clip, c
     return pose;
 }
 
+static __forceinline Pose *UsePose(Skeleton *skel, Anim *anim, AnimClip *clip, const int &frame, volatile int *data,
+                                   FramePair *layers, float blend, char *flags, float (*mats)[16])
+{
+    Pose *pose;
+    if (!data[0] && !data[1] && !flags)
+        pose = FindClipPose(clip, frame);
+    else
+        pose = FindAnimPose(anim, frame);
+    if (!pose) {
+        if (!data[0] && !data[1] && !flags)
+            pose = NewClipPose(clip, frame, D_0032923C);
+        else
+            pose = NewAnimPose(anim, frame, D_0032923C);
+        _func_0013AF70(D_0032615C);
+        _func_00113F50(skel, clip->data, frame, (int *)data, layers, blend, flags, mats, pose->buffer);
+        _func_0013AF50(D_0032615C);
+    }
+    _func_0011C3E0(pose);
+    _func_0011C3B0(D_00326178, pose, pose);
+    return pose;
+}
+
 static __forceinline int GetPose(Skeleton *skel, Anim *anim, AnimClip *clip, const FramePair &pair, int which, int *data,
                                  FramePair *layers, float blend, char *flags, float (*mats)[16])
 {
@@ -266,8 +288,8 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
                 float weight = fadeIn[k] * fadeOut[k];
                 if (weight > 0.0f) {
                     AnimClip *clip = _func_0011BDD0(anim->handle, 0);
-                    data[k] = clip->data;
                     clips[k] = clip;
+                    data[k] = clip->data;
                     _func_00116490(anim, 10000000, &layers[k]);
                     layers[k].weight[0] *= weight;
                     layers[k].weight[1] *= weight;
@@ -295,8 +317,9 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
         _func_00116490(anim, clip->frames, &pair);
         _func_0013AF50(D_0032615C);
         out->ofs[n] = GetPose(skel, anim, clip, pair.frame[0], data, layers, blend, flags, mats);
-        out->ofs[n + 1] = GetPose(skel, anim, clip, pair.frame[1], data, layers, blend, flags, mats);
+        Pose *pose = UsePose(skel, anim, clip, pair.frame[1], data, layers, blend, flags, mats);
         _func_0013AF70(D_0032615C);
+        out->ofs[n + 1] = pose->buffer;
         *(int *)&out->w[n] = *(int *)&pair.weight[0];
         *(int *)&out->w[n + 1] = *(int *)&pair.weight[1];
         if (anim->fadeLength < 0.0f) {
