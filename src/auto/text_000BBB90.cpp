@@ -56,6 +56,31 @@ extern int D_003251A8;
   int func_00116820(void);
 #define VOL(x) (*(volatile int *)&(x))
 #define INT(x) (*(int *)&(x))
+#define B _ReadWriteBarrier();
+#define ALL(b0, b1, b2, b3, b4) \
+{ \
+  FIRST \
+  for (i = 0; i < 4; i++) { \
+    HEAD \
+    b0 \
+    SLOT(D_00314428, i) = INT(m1[12]); \
+    SLOT(D_0031442C, i) = INT(m1[13]); \
+    SLOT(D_00314430, i) = INT(m1[14]); \
+    SLOT(D_00314434, i) = INT(m1[15]); \
+    b1 \
+    func_001100D0(*(int *)(SLOT(D_00314424, i) + 0x2c), m1); \
+    b2 \
+    SLOT(D_00314438, i) = INT(m1[12]); \
+    SLOT(D_0031443C, i) = INT(m1[13]); \
+    SLOT(D_00314440, i) = INT(m1[14]); \
+    SLOT(D_00314444, i) = INT(m1[15]); \
+    b3 \
+    SLOT(D_00314448, i) = func_00110300(*(int *)(SLOT(D_00314418, i) + 0x2c), &D_001D9338, 0x18); \
+    b4 \
+    MIDDLE \
+  } \
+  TAIL \
+}
 #define ONE \
     SLOT(D_00314428, i) = INT(m1[12]); \
     SLOT(D_0031442C, i) = INT(m1[13]); \
