@@ -279,12 +279,12 @@ extern "C" void _func_000B0FA0(int param_1)
 
 void func_000B15D0(void)
 {
-  extern undefined4 D_00313DB4;
+  extern int D_00313DB4;
   int func_0013B380(...);
-  extern undefined4 D_00313B00;
-  extern undefined4 D_00313D80;
+  extern int D_00313B00;
+  extern int D_00313D80;
   int func_001387C0(...);
-  extern undefined4 D_00313D7C;
+  extern int D_00313D7C;
   int func_00136F80(...);
   int func_000688D0(...);
   int iVar1;
