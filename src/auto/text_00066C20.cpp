@@ -3,30 +3,7 @@
 
 extern "C" void* __cdecl memset(void*,int,unsigned int);
 
-static __forceinline void EaseA(float &r)
-{
-    float v = r;
-    if (v > 1.0f)
-        v = 1.0f;
-    else if (v < 0.0f)
-        v = 0.0f;
-    v = 1.0f - v;
-    v = v * v;
-    r = 1.0f - v;
-}
-
-static __forceinline float Clamp01(float v)
-{
-    if (v > 1.0f)
-        return 1.0f;
-    if (v < 0.0f)
-        return 0.0f;
-    return v;
-}
-
-#define EASE_M(k) { float v = t[k]; if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; v = 1.0f - v; v = v * v; t[k] = 1.0f - v; }
-#define EASE_S(k) { float v = t[k]; if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; t[k] = 1.0f - (1.0f - v) * (1.0f - v); }
-#define EASE_V(k) v = t[k]; if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; v = 1.0f - v; v = v * v; v = 1.0f - v; t[k] = v;
+/* Clamps t[k] to 0..1 and eases it out. */
 #define EASE_C(k) if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; t[k] = 1.0f - (1.0f - t[k]) * (1.0f - t[k]);
 static __forceinline float Square(float x) { return x * x; }
 static __forceinline void Clamp(float &x) { if (x > 1.0f) x = 1.0f; else if (x < 0.0f) x = 0.0f; }
