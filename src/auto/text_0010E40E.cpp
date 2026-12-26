@@ -1,21 +1,23 @@
 /* 25 functions from 0x0010E40E to 0x0010F399, found by Ghidra. */
 #include "common.h"
-#include <xmmintrin.h>
 
-extern "C" __declspec(dllimport) void __cdecl HalInitiateShutdown(void);
-extern "C" __declspec(dllimport) unsigned char XboxHDKey[];
-extern "C" unsigned char (__stdcall *_imp__KeSetTimer)(void *timer, __int64 dueTime, void *dpc);
-extern "C" void (__stdcall *_imp__KeInitializeDpc)(void *dpc, void *routine, void *context);
-extern "C" void (__stdcall *_imp__KeInitializeTimerEx)(void *timer, int type);
-extern "C" unsigned char *_imp__XboxHardwareInfo;
-extern "C" int (__stdcall *__imp__NtQueryDirectoryFile)(void *, void *, void *, void *, void *, void *, unsigned int, int, void *, int);
-extern "C" void (__stdcall *__imp__RtlInitAnsiString)(void *, const char *);
-extern "C" int (__stdcall *__imp__NtOpenFile)(void *, unsigned int, void *, void *, unsigned int, unsigned int);
-extern "C" int (__stdcall *__imp__NtSetInformationFile)(void *, void *, void *, unsigned int, int);
-extern "C" int (__stdcall *__imp__NtClose)(void *);
-extern "C" void *memset(void *, int, unsigned int);
+/* written so it compiles as C too: the original was C */
+#ifdef __cplusplus
+#define EXTERN_C extern "C"
+#else
+#define EXTERN_C extern
+#endif
+EXTERN_C void *memset(void *, int, unsigned int);
 
 /* The heap, as text_0010D67B.cpp (the allocate and free half) has it */
+typedef struct HeapList HeapList;
+typedef struct HeapFreeEntry HeapFreeEntry;
+typedef struct HeapEntryExtra HeapEntryExtra;
+typedef struct HeapVirtualAllocEntry HeapVirtualAllocEntry;
+typedef struct HeapSegment HeapSegment;
+typedef struct Heap Heap;
+typedef struct HeapEvent HeapEvent;
+typedef struct HeapExceptionRecord HeapExceptionRecord;
 struct HeapList { HeapList *Flink; HeapList *Blink; };
 struct HeapFreeEntry {
     unsigned short Size;
