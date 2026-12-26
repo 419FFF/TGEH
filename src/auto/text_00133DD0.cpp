@@ -564,25 +564,6 @@ void _func_00088F10(int idx, int value);
   RtlLeaveCriticalSection(&_D_003326AC);
 }
 
-/* func_001339F0 as the compiler inlines it: `type` is a constant at every use. */
-static const int textureStageDirtyFlags[32] = {
-  0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f,
-  0x800, 0x800, 0x800, 0x800, 0x800, 0x800, 0x800, 0x800, 0x800, 0x400,
-  0x2000, 0x2000, 0x2000, 0x2000, 0x2000, 0x2000, 0x0f, 0x0f, 0x0f, 0x0f
-};
-
-struct VariantA
-{
-  static __forceinline void Set(int stage, int type, int value)
-  {
-    if (_D_00332488[stage][type - 12] != value)
-    {
-      _D_00159EE8 |= 0x800;
-      _D_00159F20[stage][type - 12] = value;
-      _D_00332488[stage][type - 12] = value;
-    }
-  }
-};
 
 /* ApplyMaterial above is an earlier draft of this function and isn't used. A mode neither switch lists leaves
    its count unset, as in the original. */
