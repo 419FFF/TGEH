@@ -159,25 +159,28 @@ void func_00113B20(int *p)
 {
     unsigned int i;
     unsigned int k;
-    if (*(char *)((int)p + 0xd) != 0) {
-        (*p)++;
-        return;
-    }
-    if (*(char *)(p + 3) == 0) {
-        for (i = 0; i < (unsigned int)p[1]; i++) {
-            if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40, (char *)p[4] + i * 0x40 + 0x10)) > D_001D314C) break;
-            if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x10, (char *)p[4] + i * 0x40 + 0x20)) > D_001D314C) break;
-            if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x20, (char *)p[4] + i * 0x40)) > D_001D314C) break;
+    if (*(char *)((int)p + 0xd) == 0) {
+        if (*(char *)(p + 3) == 0) {
+            for (i = 0; i < (unsigned int)p[1]; i++) {
+                if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40, (char *)p[4] + i * 0x40 + 0x10)) > D_001D314C) break;
+                if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x10, (char *)p[4] + i * 0x40 + 0x20)) > D_001D314C) break;
+                if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x20, (char *)p[4] + i * 0x40)) > D_001D314C) break;
+            }
+            if (i >= (unsigned int)p[1]) *(char *)(p + 3) = 1;
         }
-        if (i >= (unsigned int)p[1]) *(char *)(p + 3) = 1;
+        unsigned int count;
+        for (k = 0; count = p[2], k < count; k++) {
+            unsigned int start = k * 0x100;
+            unsigned int n = start + 0x100;
+            if (n > (unsigned int)p[1]) n = p[1];
+            *(int *)(p[5] + (*p + k * 0x40) * 4) =
+                func_00129CA0(n - start, p[4] + start * 0x40, *(unsigned char *)(p + 3));
+        }
+        volatile int *cur = p;
+        *cur = *cur + 1;
+    } else {
+        (*p)++;
     }
-    for (k = 0; k < (unsigned int)p[2]; k++) {
-        unsigned int n = (k + 1) * 0x100;
-        if (n > (unsigned int)p[1]) n = p[1];
-        *(int *)(p[5] + (*p + k * 0x40) * 4) =
-            func_00129CA0(n - k * 0x100, p[4] + k * 0x4000, *(unsigned char *)(p + 3));
-    }
-    (*p)++;
 }
 
 int func_0013E9DB(int);
@@ -240,7 +243,7 @@ unsigned char *func_00113D30(char *path)
     map->grid = (Cell **)func_00126180(file);
     map->cells = (Cell *)func_0012ADA0(file, map->h * map->w);
     for (y = 0; y < map->h; y++) {
-      for (x = 0; x < map->w; x++) {
+      for (x = 0; x < *(volatile unsigned short *)&map->w; x++) {
         if (map->cells[x].used != 0) {
           map->grid[map->w * y + x] = &map->cells[map->w * y + x];
         }
