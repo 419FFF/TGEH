@@ -5,6 +5,12 @@
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 #include "box_corners.h"
+#define BARRIER1 _ReadWriteBarrier();
+#define BARRIER2 BARRIER1 BARRIER1
+#define BARRIER4 BARRIER2 BARRIER2
+#define BARRIER8 BARRIER4 BARRIER4
+#define BARRIER16 BARRIER8 BARRIER8
+#define BARRIER32 BARRIER16 BARRIER16
 template <int N> struct Fence { static __forceinline void Run() { _ReadWriteBarrier(); Fence<N - 1>::Run(); } };
 template <> struct Fence<0> { static __forceinline void Run() {} };
 
