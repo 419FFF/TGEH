@@ -756,146 +756,194 @@ void _func_00073F90(int param_1)
 
 void *memcpy(void *, const void *, unsigned int);
 #pragma intrinsic(memcpy)
-                         void _func_00074080(int param_1)
-                         {
-                           extern unsigned int D_001D6080;
-                           int _func_000B0E60(...);
-                           extern unsigned int D_002FA5D8;
-                           extern unsigned int D_002FA558;
-          extern unsigned char D_002FA5D4[];
-                 extern volatile unsigned int D_002FA5D0;
-                 extern volatile unsigned int D_002FA5CC;
-      extern unsigned int D_002FA5C8;
-               extern unsigned int D_002FA5C4;
-                           extern unsigned char D_002FA5DC;
-                           extern unsigned char D_003104B8;
-                           extern unsigned char D_002FA5D5;
-                           extern unsigned char D_002FA5BB;
-                           void _func_000B0E80(unsigned int, int);
-   int _func_000B0FA0(...);
-              unsigned char _func_000B50B0(...);
-                           int _func_00073EC0(...), _func_00071140(...), _func_00073B40(...);
-                           extern unsigned int D_002FA4FC;
-                           extern unsigned int D_002FA550;
-                           extern unsigned int D_00313A70;
-                   extern float D_002FA3E0;
-                           void _func_000737F0(void *, float, float, int);
-                           extern unsigned int D_001D6074;
-                           extern unsigned int D_001D606C;
-                           extern unsigned int D_001D6044;
-                           extern unsigned int D_001D6060;
-                           extern unsigned int D_001D6050;
-                           extern unsigned int D_001D6024;
-                           extern unsigned int D_001D601C;
-                           extern unsigned int D_001D6038;
-                           extern unsigned int D_001D6030;
-                           extern float D_001D2804;
-                           extern float D_001D605C;
-                           extern float D_001D4270;
-                           unsigned char local[76];
-                           unsigned char *p;
-                           int i, state; unsigned int sel;
-                           float y;
-                           memcpy(local, &D_001D6080, 75);
-                           if (param_1 == 0xffffffff) {
-                             if (_func_000B0E60()!=0x259) {
-                               *(unsigned int *)&D_002FA5D4[0]=0x5f5f5f5f;
-                               D_002FA5D8=0x5f5f5f5f;
-                               D_002FA5DC=0x5f;
-                               D_002FA5D0=0;
-                               D_002FA5CC=0;
-                               D_002FA5C8=0;
-                               D_002FA5DC=0;
-                             }
-                             D_002FA5C4=0; _func_000B0E80(D_002FA558,1); return;
-                           }
-                           if (param_1 == 0xfffffffe) {
-                           switch(D_002FA5CC){case 0:D_002FA5BB=D_002FA5D0+'A';break;case 1:D_002FA5BB=D_002FA5D0+'J';break;case 2:D_002FA5BB=D_002FA5D0+'S';break;default:D_002FA5BB=0;}
-                           _func_000737F0(local,D_002FA3E0,220.0f,0);
-                           state=D_00313B6C;
-                           sel=(D_002FA5D0==0&&D_002FA5CC==3);
-                           switch(state){
-                           case 0:
-                             _func_000737F0(&D_001D6074,D_002FA3E0,295.0f,sel);
-                             sel=(D_002FA5D0==1&&D_002FA5CC==3); y=D_002FA3E0+D_001D2804;
-                             _func_000737F0(&D_001D606C,y,295.0f,sel); break;
-                           case 1:
-                             _func_000737F0(&D_001D6044,D_002FA3E0,295.0f,sel);
-                             sel=(D_002FA5D0==1&&D_002FA5CC==3); y=D_002FA3E0+D_001D605C;
-                             _func_000737F0(&D_001D601C,y,295.0f,sel); break;
-                           case 2:
-                             _func_000737F0(&D_001D6060,D_002FA3E0,295.0f,sel);
-                             sel=(D_002FA5D0==1&&D_002FA5CC==3); y=D_002FA3E0+D_001D605C;
-                             _func_000737F0(&D_001D6050,y,295.0f,sel); break;
-                           case 3:
-                             _func_000737F0(&D_001D6024,D_002FA3E0,295.0f,sel);
-                             sel=(D_002FA5D0==1&&D_002FA5CC==3); y=D_002FA3E0+D_001D605C;
-                             _func_000737F0(&D_001D601C,y,295.0f,sel); break;
-                           case 4:
-                             _func_000737F0(&D_001D6038,D_002FA3E0,295.0f,sel);
-                             sel=(D_002FA5D0==1&&D_002FA5CC==3); y=D_002FA3E0+D_001D605C;
-                             _func_000737F0(&D_001D6030,y,295.0f,sel); break;
-                           }
-                           _func_000737F0(&D_002FA5D4,D_002FA3E0+D_001D4270,345.0f,0);
-                      } else {
-                           if (param_1 == 0xfffffffd) {
-                             if (D_002FA5C4==1) {
-                               D_002FA5C4=2; p=(unsigned char *)&D_003104B8; p[0]=D_002FA5D4[0];
-                               for(i=1; ((unsigned char *)&D_002FA5D5)[i-1] && ((unsigned char *)&D_002FA5D5)[i-1]!='_';i++) p[i]=((unsigned char *)&D_002FA5D5)[i-1];
-                               p[i]=0;
-                               if (_func_000B50B0(&D_003104B8,D_002FA558)) { _func_00073EC0(); D_002FA4FC=0x12; _func_000B0FA0(3); }
-                               else { D_002FA4FC=0x12; _func_000B0FA0(9); } return;
-                             }
-                             if (D_002FA5C4!=2) return;
-                             state=_func_00071140();
-                             if(state==0xb) { D_00313A70=3; return; }
-                             if(state!=3 && state!=4) return;
-                             _func_00073B40(2); D_002FA4FC=0; D_002FA5C4=0; D_002FA550=0xe; return;
-                           }
-                           if(param_1&4) {
-                             switch(D_002FA5CC) {
-                             case 0:
-                        if(D_002FA5C8>=8)return;
-                        ((unsigned char *)&D_002FA5D4)[D_002FA5C8]=(unsigned char)(D_002FA5D0+'A');
-                        D_002FA5C8++;
-                        return;
-                      case 1:
-                        if(D_002FA5C8>=8)return;
-                        ((unsigned char *)&D_002FA5D4)[D_002FA5C8]=(unsigned char)(D_002FA5D0+'J');
-                        D_002FA5C8++;
-                        return;
-                             case 2:
-                               if(D_002FA5C8<8)((unsigned char *)&D_002FA5D4)[D_002FA5C8++]=(unsigned char)(D_002FA5D0+'S');
-                               goto clamp;
-                             case 3:
-                               if(D_002FA5D0==0){if(D_002FA5C8>0)--D_002FA5C8; ((unsigned char *)&D_002FA5D4)[D_002FA5C8]='_'; return;}
-                               if(D_002FA5D0!=1 || ((unsigned char *)&D_002FA5D4)[0]=='_')return;
-                               D_002FA5C4=D_002FA5D0; return;
-                             }
-                           } else if(param_1&2) { _func_00073B40(2); D_002FA550=0xe; }
-                           else if((signed char)param_1<0) {
-                             D_002FA5D0++;
-                             if((D_002FA5CC==2 && D_002FA5D0==8) || (D_002FA5CC==3 && D_002FA5D0>1)) {D_002FA5D0=0;return;}
-                             if(D_002FA5D0>8)D_002FA5D0=0;
-                           } else if(param_1&0x40) {
-                             D_002FA5D0--;
-                             if((int)D_002FA5D0<0){D_002FA5D0=8;if(D_002FA5CC==2){D_002FA5D0=7;return;}if(D_002FA5CC==3){D_002FA5D0=1;return;}}
-                           } else if(param_1&0x10) {
-                             D_002FA5CC--;
-                             if(D_002FA5CC==2){if(D_002FA5D0==1){D_002FA5D0=3;return;}goto clamp;}
-                             if((int)D_002FA5CC<0)D_002FA5CC=3;
-                             if(D_002FA5CC==3)D_002FA5D0=(D_002FA5D0>2);
-                           } else if(param_1&0x20) {
-                             D_002FA5CC++;
-                             if(D_002FA5CC>3){D_002FA5CC=0;if(D_002FA5D0!=1)return;D_002FA5D0=3;return;}
-                             if(D_002FA5CC==3)D_002FA5D0=(D_002FA5D0>2);
-                           }
-                         clamp:
-                           if(D_002FA5CC==2 && D_002FA5D0>=8)D_002FA5D0=7;
-                           return;
-                         
-                      }
+void _func_00074080(int input)
+{
+    static int D_002FA5C4, D_002FA5C8, D_002FA5CC, D_002FA5D0;
+    extern char D_002FA5D4[], D_003104B8[];
+    extern unsigned int D_002FA4FC, D_002FA550, D_00313A70;
+    extern int D_002FA558;
+    extern float D_002FA3E0;
+    int _func_000B0E60(void);
+    void _func_000B0E80(int, int);
+    void _func_000B0FA0(int);
+    bool _func_000B50B0(char *, int);
+    void _func_00073EC0(void);
+    int _func_00071140(void);
+    void _func_00073B40(int);
+    void _func_000737F0(void *, float, float, int);
+    char letters[] = "A  B  C  D  E  F  G  H  I\nJ  K  L  M  N  O  P  Q  R\nS  T  U  V  W  X  Y  Z";
+
+    if (input == -1) {
+        if (_func_000B0E60() != 0x259) {
+            memset(D_002FA5D4, '_', 9);
+            D_002FA5D0 = 0;
+            D_002FA5CC = 0;
+            D_002FA5C8 = 0;
+            D_002FA5D4[8] = 0;
+        }
+        D_002FA5C4 = 0;
+        _func_000B0E80(D_002FA558, 1);
+    } else if (input != -2 && input != -3) {
+        if (input & 4) {
+            switch (D_002FA5CC) {
+            case 0:
+                if (D_002FA5C8 < 8) {
+                    D_002FA5D4[D_002FA5C8++] = D_002FA5D0 + 'A';
+                }
+                break;
+            case 1:
+                if (D_002FA5C8 < 8) {
+                    D_002FA5D4[D_002FA5C8++] = D_002FA5D0 + 'J';
+                }
+                break;
+            case 2:
+                if (D_002FA5C8 < 8) {
+                    D_002FA5D4[D_002FA5C8++] = D_002FA5D0 + 'S';
+                }
+                break;
+            case 3:
+                if (D_002FA5D0 == 0) {
+                    if (D_002FA5C8 > 0) {
+                        D_002FA5C8--;
                     }
+                    D_002FA5D4[D_002FA5C8] = '_';
+                }
+                break;
+            }
+            if (D_002FA5CC == 3 && D_002FA5D0 == 1 && D_002FA5D4[0] != '_') {
+                D_002FA5C4 = 1;
+            }
+        } else if (input & 2) {
+            _func_00073B40(2);
+            D_002FA550 = 0xe;
+        } else if (input & 0x80) {
+            D_002FA5D0++;
+            if (D_002FA5CC == 2 && D_002FA5D0 == 8) {
+                D_002FA5D0 = 0;
+            } else if (D_002FA5CC == 3 && D_002FA5D0 > 1) {
+                D_002FA5D0 = 0;
+            }
+            if (D_002FA5D0 > 8) {
+                D_002FA5D0 = 0;
+            }
+        } else if (input & 0x40) {
+            int col = --D_002FA5D0;
+            int row = *(volatile int *)&D_002FA5CC;
+            if (col < 0) {
+                D_002FA5D0 = 8;
+                if (row == 2) {
+                    D_002FA5D0 = 7;
+                    return;
+                } else if (row == 3) {
+                    D_002FA5D0 = 1;
+                    return;
+                }
+            }
+            if (row == 2 && D_002FA5D0 > 7) {
+                D_002FA5D0 = 7;
+            }
+            return;
+        } else if (input & 0x10) {
+            D_002FA5CC--;
+            if (D_002FA5CC == 2 && D_002FA5D0 == 1) {
+                D_002FA5D0 = 3;
+            }
+            if (D_002FA5CC < 0) {
+                D_002FA5CC = 3;
+            }
+            if (D_002FA5CC == 3) {
+                D_002FA5D0 = D_002FA5D0 > 2 ? 1 : 0;
+            }
+        } else if (input & 0x20) {
+            _ReadWriteBarrier();
+            D_002FA5CC++;
+            if (D_002FA5CC > 3) {
+                D_002FA5CC = 0;
+                if (D_002FA5D0 == 1) {
+                    D_002FA5D0 = 3;
+                }
+            }
+            if (D_002FA5CC == 3) {
+                D_002FA5D0 = D_002FA5D0 > 2 ? 1 : 0;
+            }
+        }
+        if (D_002FA5CC == 2 && D_002FA5D0 > 7) {
+            D_002FA5D0 = 7;
+        }
+    } else if (input == -3) {
+        if (D_002FA5C4 == 1) {
+            int i;
+
+            D_002FA5C4 = 2;
+            D_003104B8[0] = D_002FA5D4[0];
+            for (i = 1; D_002FA5D4[i] != 0 && D_002FA5D4[i] != '_'; i++) {
+                D_003104B8[i] = D_002FA5D4[i];
+            }
+            D_003104B8[i] = 0;
+            if (_func_000B50B0(D_003104B8, D_002FA558)) {
+                _func_00073EC0();
+                D_002FA4FC = 0x12;
+                _func_000B0FA0(3);
+            } else {
+                D_002FA4FC = 0x12;
+                _func_000B0FA0(9);
+            }
+        } else if (D_002FA5C4 == 2) {
+            int result = _func_00071140();
+
+            if (result == 0xb) {
+                D_00313A70 = 3;
+            } else if (result == 3 || result == 4) {
+                _func_00073B40(2);
+                D_002FA5C4 = 0;
+                D_002FA550 = 0xe;
+                D_002FA4FC = 0;
+            }
+        }
+    } else if (input == -2) {
+        char letter;
+
+        switch (D_002FA5CC) {
+        case 0:
+            letter = D_002FA5D0 + 'A';
+            break;
+        case 1:
+            letter = D_002FA5D0 + 'J';
+            break;
+        case 2:
+            letter = D_002FA5D0 + 'S';
+            break;
+        default:
+            letter = 0;
+            break;
+        }
+        D_002FA5BB = letter;
+        _func_000737F0(letters, D_002FA3E0, 220.0f, 0);
+        switch (D_00313B6C) {
+        case 0:
+            _func_000737F0("[Del]", D_002FA3E0, 295.0f, D_002FA5D0 == 0 && D_002FA5CC == 3);
+            _func_000737F0("[End]", D_002FA3E0 + 80.0f, 295.0f, D_002FA5D0 == 1 && D_002FA5CC == 3);
+            break;
+        case 2:
+            _func_000737F0("[L\366schen]", D_002FA3E0, 295.0f, D_002FA5D0 == 0 && D_002FA5CC == 3);
+            _func_000737F0("[Beenden]", D_002FA3E0 + 110.0f, 295.0f, D_002FA5D0 == 1 && D_002FA5CC == 3);
+            break;
+        case 1:
+            _func_000737F0("[Effacer]", D_002FA3E0, 295.0f, D_002FA5D0 == 0 && D_002FA5CC == 3);
+            _func_000737F0("[Fin]", D_002FA3E0 + 110.0f, 295.0f, D_002FA5D0 == 1 && D_002FA5CC == 3);
+            break;
+        case 4:
+            _func_000737F0("[Indietro]", D_002FA3E0, 295.0f, D_002FA5D0 == 0 && D_002FA5CC == 3);
+            _func_000737F0("[Fine]", D_002FA3E0 + 110.0f, 295.0f, D_002FA5D0 == 1 && D_002FA5CC == 3);
+            break;
+        case 3:
+            _func_000737F0("[Eliminar]", D_002FA3E0, 295.0f, D_002FA5D0 == 0 && D_002FA5CC == 3);
+            _func_000737F0("[Fin]", D_002FA3E0 + 110.0f, 295.0f, D_002FA5D0 == 1 && D_002FA5CC == 3);
+            break;
+        }
+        _func_000737F0(D_002FA5D4, D_002FA3E0 + 20.0f, 345.0f, 0);
+    }
+}
 #undef D_002FA380
 #undef D_00313B6C
 
