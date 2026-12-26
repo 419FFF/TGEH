@@ -394,14 +394,4 @@ void func_000B16E0(void)
     _func_00138D60(handle);
     _func_000B1650(r);
 }
-/* The check _func_000B1AC0 (the only caller of _func_000B0F40) makes each time: both were in one original
-   file, where _func_000B0F40 is static and so takes its arguments in registers. */
-int _func_000B1AC0_check(int obj)
-{
-    extern int D_00313DAC;
-    int differs;
-    int r = _func_000B0F40(obj, &differs);
-    if (r == 0 && differs != 0)
-        D_00313DAC = 300;
-    return r;
-}
+
