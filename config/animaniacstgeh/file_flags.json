@@ -1154,6 +1154,9 @@
   "src/auto/text_00132E10.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_00133DD0.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_001360A0.cpp": [
     "/Op",
     "-/arch:SSE"
