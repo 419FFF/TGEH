@@ -676,7 +676,9 @@ void func_00116490(int obj, unsigned int n, unsigned int *out)
   out[0] = func_001313C0(a);
   out[1] = func_001313C0(b);
   *(float *)&out[2] = D_001D27B0 - (a - (float)out[0]);
-  if (*(int *)(obj + 0x10) == 4 || *(int *)(obj + 0x10) == 5 || (*(int *)(obj + 0x10) == 3 && a > b))
+  if (*(int *)(obj + 0x10) == 4 || *(int *)(obj + 0x10) == 5)
+    *(float *)&out[2] = D_001D27B0 - *(float *)&out[2];
+  else if (*(int *)(obj + 0x10) == 3 && a > b)
     *(float *)&out[2] = D_001D27B0 - *(float *)&out[2];
   *(float *)&out[3] = D_001D27B0 - *(float *)&out[2];
   if (out[0] >= n) out[0] = n - 1;
