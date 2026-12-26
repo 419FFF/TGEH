@@ -71,7 +71,8 @@ void func_0005A040(const char *title, const char *a, const char *b, const char *
     if (w[4] > limit) {
         func_00120F60(0.75f);
         func_00120F70(0.75f);
-        flag = w[4] > limit + 40.0f ? true : false;
+        float wide = limit + 40.0f;
+        flag = w[4] > wide ? true : false;
         func_000598D0(title, a, b, c, line, w);
         if (flag) {
             h0 -= h1;
