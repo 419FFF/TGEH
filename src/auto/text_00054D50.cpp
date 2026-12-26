@@ -121,7 +121,11 @@ struct GuardState {
     int unk168;
     int effect;                     /* 0x16c */
     int unk170;
-    float noticeTime, noticeLimit;  /* 0x174 */
+    union {
+        float noticeTime;           /* 0x174 */
+        char alerted;               /* func_00055E90's guards */
+    };
+    float noticeLimit;
     float attackFacing;             /* 0x17c */
 };
 
