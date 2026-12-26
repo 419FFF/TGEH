@@ -180,7 +180,7 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
                         position[0] = translation[0];
                         position[1] = translation[1];
                         position[2] = translation[2];
-                        float *offset = (float *)(body + 0xe8);
+                        float *offset = (float *)(list->entries[i].item + 0xe8);
                         center[0] = offset[0];
                         center[1] = offset[1];
                         center[2] = offset[2];
