@@ -200,7 +200,6 @@ void func_0001B3F0(int param_1)
 void _func_0001B400(int param_1)
 {
   int _func_000A2370(...);
-  extern float _D_001D27B0;
   extern float _D_00307DB4;
   extern int _D_0030C630[];
   void _func_00088A50(int, float, ...);
@@ -224,7 +223,7 @@ void _func_0001B400(int param_1)
   case 1:
     if (_func_000A2370(*(int *)(param_1 + 0x118) * 0x40 + 0x34 + *(int *)(param_1 + 0x114)) == 0) {
       *(short *)(param_1 + 0x110) = 2;
-      *(float *)(param_1 + 0x11c) = _D_00307DB4 + _D_001D27B0;
+      *(float *)(param_1 + 0x11c) = _D_00307DB4 + 1.0f;
       for (i = 0; i < *(unsigned int *)(param_1 + 0x140); i++) {
         short id = ((short *)(param_1 + 0x144))[i];
         if (id != -1) {
