@@ -86,6 +86,7 @@ int func_00141815(OutStream *stream, const unsigned short *format, char *args)
     union { char sz[512]; unsigned short wz[512]; } buffer;
     int bufferiswide;
     char *heapbuf;
+    unsigned short wchar;
 
     textlen = 0;
     charsout = 0;
@@ -166,7 +167,6 @@ int func_00141815(OutStream *stream, const unsigned short *format, char *args)
                 if (!(flags & (FL_SHORT | FL_LONG | FL_WIDECHAR)))
                     flags |= FL_SHORT;
             case 'c': {
-                unsigned short wchar;
                 bufferiswide = 1;
                 wchar = *(unsigned short *)((args += 4) - 4);
                 if (flags & FL_SHORT) {
@@ -373,7 +373,6 @@ int func_00141815(OutStream *stream, const unsigned short *format, char *args)
                 if (!bufferiswide && textlen > 0) {
                     char *p;
                     int retval, count;
-                    unsigned short wchar;
                     p = text.sz;
                     count = textlen;
                     while (count-- > 0) {
