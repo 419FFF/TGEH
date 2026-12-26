@@ -230,48 +230,33 @@ void func_00128C00(int);
 void func_00128800(int, int);
 void func_001025A0(Obj21C0 *p)
 {
-  if (((D_001E5EC9 && p->fb4) && (!(((unsigned char) ((*((unsigned char *) (&p->fb6))) >> 4)) & 1))) != 0U)
-  {
-    if (p->fb8)
-    {
-      int *n;
-      int i;
-      int *q;
-      func_00128C00(p->fb8);
-      if (!p)
-      {
-      }
-      i = p->f78;
-      for (n = *((int **) (i + 8)); n; n = (int *) (*n))
-      {
-        Obj21C0 *o = (Obj21C0 *) n[1];
-        if ((!(((unsigned char) ((*((unsigned char *) (&o->fb6))) >> 4)) & 1)) && (o->fb8 == 0))
-        {
-          func_00102480((int) o, (int) p);
-          p->fb6 = (p->fb6 & 0xffdf) | 0x10;
-          if (!p->fb8)
-          {
-          }
-          return;
+    struct Fl { unsigned short pad:4, b4:1, b5:1; bool B4() const { return b4; } };
+    if (D_001E5EC9 && p->fb4 && !((Fl *)&p->fb6)->B4()) {
+        if (p->fb8) {
+            int *n;
+            int i;
+            int *q;
+            func_00128C00(p->fb8);
+            for (n = *(int **)(p->f78 + 8); n; n = (int *)*n) {
+                Obj21C0 *o = (Obj21C0 *)n[1];
+                if (!((Fl *)&o->fb6)->B4() && o->fb8 == 0) {
+                    func_00102480((int)o, (int)p);
+                    p->fb6 = p->fb6 & 0xffdf | 0x10;
+                    return;
+                }
+            }
+            func_00128800(p->fb8, 0);
+            i = 0;
+            q = p->fbc;
+            do {
+                if (*(unsigned char *)(p->f78 + 0x30) > (unsigned char)(i + 1))
+                    func_00128800(*q, 0);
+                i++;
+                q++;
+            } while (i < 4);
         }
-      }
-
-      func_00128800(p->fb8, 0);
-      i = 0;
-      q = p->fbc;
-      do
-      {
-        if ((*((unsigned char *) (p->f78 + 0x30))) > ((unsigned char) (i + 1)))
-        {
-          func_00128800(*q, 0);
-        }
-        i++;
-        q++;
-      }
-      while (i < 4);
+        p->fb6 = p->fb6 & 0xffdf | 0x10;
     }
-    p->fb6 = (p->fb6 & 0xffdf) | 0x10;
-  }
 }
 
 void func_001026A0(int param_1)
