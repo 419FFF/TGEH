@@ -34,6 +34,11 @@ struct Horse_000D3A60 { int model; int actor; int unk_0x08[66]; };
 
 extern int D_0031ACB0;
 extern float D_001D3418;
+extern "C++" void func_0009D280(int);
+extern "C++" void func_0009D780(int);
+extern "C++" void func_0009D8D0(int);
+extern "C++" void func_0009D9E0(int);
+extern "C++" void func_000D3550(void);
 extern "C++" void func_00110060(int, void *);
 extern "C++" void func_001105E0(int, void *, int);
 extern "C++" void func_00110000(int);
