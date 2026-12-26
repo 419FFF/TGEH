@@ -232,25 +232,6 @@ void __cdecl _func_000EAD80(void)
 }
 
 #pragma optimize("y", on)
-struct VecEA { float x, y, z, w; };
-void func_0012E5F0(VecEA *, VecEA *, VecEA *);
-void func_0012ECA0(VecEA *, float);
-static __inline void midpointEA(VecEA *out, VecEA *a, VecEA *b)
-{
-  func_0012E5F0(out, a, b);
-  func_0012ECA0(out, 0.5f);
-}
-struct MtxEA { VecEA row[4]; };
-static __inline VecEA *bonePosEA(MtxEA *m)
-{
-  return m ? &m->row[3] : 0;
-}
-static __inline void boneMidpointEA(VecEA *out, MtxEA *a, MtxEA *b)
-{
-  func_0012E5F0(out, &a->row[3], &b->row[3]);
-  func_0012ECA0(out, 0.5f);
-}
-
 void func_000EAE90(void)
 {
   struct Vec4 { float x, y, z, w; };
