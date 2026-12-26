@@ -833,8 +833,7 @@
     "-/arch:SSE"
   ],
   "src/auto/text_000DF450.cpp": [
-    "/Oy-",
-    "/GB"
+    "/Oy-"
   ],
   "src/auto/text_000E0C10.cpp": [
     "-/arch:SSE"

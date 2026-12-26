@@ -134,13 +134,13 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
     if (xy[1] < miny) miny = xy[1];
     if (xy[1] > maxy) maxy = xy[1];
   }
-  maxx++;
-  for (int x = minx; x != maxx; x++) {
+  for (int x = minx; x != maxx + 1; x++) {
     for (int y = miny; y != maxy + 1; y++) {
       if (mapSet && map->GridContains(x, y)) {
-        Grid *grid = map->grid;
+        unsigned char bits = mapClear;
+        Grid *grid = *(Grid *volatile *)&map->grid;
         int index = grid->width * y + x;
-        if ((grid->flags[index] & mapClear) == mapClear) {
+        if ((grid->flags[index] & bits) == bits) {
           *map->GridFlags(index) -= mapClear;
           *map->GridFlags(index) |= mapSet;
         }
@@ -148,13 +148,12 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
       int cell[2];
       map->ToCell(x, y, cell);
       if (map->Contains(cell[0], cell[1])) {
-        int index = map->size * cell[1] + cell[0];
+        int row = cell[1];
+        if (row == 0) row = cell[1];
+        int index = map->size * row + cell[0];
         Cells *cells = map->cells;
         if ((cells->data[index].flags & clear) == clear) {
-          int data = *(int *)(*(volatile int *)&map->cells + 4);
-          unsigned char value = *(volatile unsigned char *)(data + index * 4 + 2);
-          value -= clear;
-          *(unsigned char *)(data + index * 4 + 2) = value;
+          *map->CellFlags(index) -= clear;
           *map->CellFlags(index) |= set;
         }
       }

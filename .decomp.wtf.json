@@ -4,7 +4,7 @@
   "version": "animaniacstgeh",
   "compiler": "MSVC/7.1",
   "analysis": 9,
-  "tools": "923255f984be",
+  "tools": "1187e01418f4",
   "game": {
     "what": "the PE view of your copy of the game's program (default.xbe), which decompdecomp makes from it",
     "path": "orig/animaniacstgeh.exe",

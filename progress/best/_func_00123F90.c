@@ -1,4 +1,4 @@
-/* _func_00123F90: the closest attempt so far, 97.8% match, by claude-opus-5-6-low-5; it belongs in src/auto/text_001238E0.cpp */
+/* _func_00123F90: the closest attempt so far, 99.8% match, by claude-opus-5-6-low-6; it belongs in src/auto/text_001238E0.cpp */
 
 void _func_00123F90(ShadowSlot *s)
 {
@@ -63,24 +63,27 @@ void _func_00123F90(ShadowSlot *s)
       extern char D_0032F720, D_0032F728, D_0032F730;
       extern int D_0032F718, D_0032F724, D_0032F72C, D_0032F71C, D_0032F714;
       extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
-      items[num] = 0;
+      int none;
+      memset(&none, 0, 4);
       D_0032F710.buffer = D_00331514;
       D_0032F718 = D_00331174;
       D_0032F720 = 1;
-      D_0032F724 = 0;
-      D_0032F728 = 0;
-      *(float *)&D_0032F72C = 0;
-      D_0032F730 = 0;
+      D_0032F724 = none;
+      D_0032F728 = (char)none;
+      D_0032F72C = none;
+      D_0032F730 = (char)none;
       D_0032F71C = 0x40;
-      D_0032F714 = 0;
-      D_0032F73C = 0;
-      D_0032F738 = 0;
-      D_0032F734 = 0;
-      D_0032F740 = 0;
+      D_0032F714 = none;
+      *(int *)&D_0032F73C = none;
+      *(int *)&D_0032F738 = none;
+      *(int *)&D_0032F734 = none;
+      *(int *)&D_0032F740 = none;
       mtx = *src;
       *(float *)&mtx.d[12] = pos.x;
+      int pz = *(volatile int *)&pos.z;
+      items[num] = none;
       *(float *)&mtx.d[13] = pos.y;
-      *(float *)&mtx.d[14] = pos.z;
+      mtx.d[14] = pz;
       for (unsigned int j = 0; j < num; j++) {
         if (items[j]) {
           func_0011FED0(items[j], hit);
@@ -89,7 +92,7 @@ void _func_00123F90(ShadowSlot *s)
           if (r) {
             if (*(int *)(r + 0xc))
               func_00110930(&mtx, ext, *(int *)(r + 0xc), hit);
-            --*(short *)(*(int *)(item + 0xe0) + 0x2a);
+            --(*(short **)(item + 0xe0))[0x15];
           }
         }
       }

@@ -96,6 +96,9 @@ AnimSet *_func_000A18A0(AnimArchive *arc, char *suffix, int type)
     extern void func_0011C3B0(AnimArchive *, AnimSet *, AnimSet *);
     extern char *D_003080B0, *D_00307D00, *D_00307CFC;
     extern int D_00307CF4;
+    struct Check {
+        static __forceinline bool missing(bool found) { return found <= 0; }
+    };
     bool valid[500];
     char path[128];
     char file[128];
@@ -110,20 +113,20 @@ AnimSet *_func_000A18A0(AnimArchive *arc, char *suffix, int type)
         case 1:
             strcpy(file, path);
             strcat(file, ".banb");
-            if (func_00131A10(file) <= 0)
+            if (Check::missing(func_00131A10(file)))
                 valid[i] = 0;
             break;
         case 2:
         case 3:
             strcpy(file, path);
             strcat(file, ".banr");
-            if (func_00131A10(file) <= 0)
+            if (Check::missing(func_00131A10(file)))
                 valid[i] = 0;
             break;
         case 5:
             strcpy(file, path);
             strcat(file, ".anm");
-            if (func_00131A10(file) <= 0)
+            if (Check::missing(func_00131A10(file)))
                 valid[i] = 0;
             break;
         }

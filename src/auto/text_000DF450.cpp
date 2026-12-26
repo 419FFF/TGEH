@@ -603,16 +603,10 @@ static __forceinline void light_inline(char &flag, int mesh, int on)
 #pragma optimize("y", on)
 void func_000DF450(void)
 {
-#define K (2 | 128)
+#define K 33554432
+#define IS0(d) (d == 0 || (on = D_0031FCEE, 0))
+#define FLAGB on
+#define A5 FADE_DOOR(D_0031FD00[5], D_0031FDE8[11], D_0031FD18[11], D_0031FDE8[8], D_0031FD18[8], g_waterMeshVisible[2])
+#define OFF3 D_0031FD18[i] = 0.0f; D_0031FDE8[i] = 0; if (i == 0) { LIGHT(D_0031FCEC, D_0031FD68, 0); func_000DEC50(3, 6, 9, 0); FADE_DOOR4(); A5; } else if (0) {
 #include "water_puzzle_update.h"
 }
-#undef D_0031FD00
-#undef D_0031FE1C
-#undef D_0031FD4C
-#undef D_0031FDE8
-#undef D_0031FD18
-#undef D_0031FCFC
-#undef D_0031FCFD
-#undef D_0031FCFE
-#undef D_001DB888
-#undef D_001DB884

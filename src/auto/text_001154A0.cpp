@@ -663,20 +663,8 @@ extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 void func_00116490(int obj, unsigned int n, unsigned int *out)
 {
-  struct Blend {
-    unsigned int i, j;
-    float f, g;
-    __forceinline void Set(int obj, float a, float b)
-    {
-      i = func_001313C0(a);
-      j = func_001313C0(b);
-      f = D_001D27B0 - (a - (float)i);
-      if (*(int *)(obj + 0x10) == 4 || *(int *)(obj + 0x10) == 5 || (*(int *)(obj + 0x10) == 3 && a > b))
-        f = D_001D27B0 - f;
-      g = D_001D27B0 - f;
-    }
-  };
   float a;
+  float b;
   memset(out, 0, 16);
   a = _func_001161D0(obj, 0);
   if (a == D_001D2D4C) {
@@ -684,7 +672,13 @@ void func_00116490(int obj, unsigned int n, unsigned int *out)
     out[1] = 0xffffffff;
     return;
   }
-  ((Blend *)out)->Set(obj, a, _func_001161D0(obj, 1));
+  b = _func_001161D0(obj, 1);
+  out[0] = func_001313C0(a);
+  out[1] = func_001313C0(b);
+  *(float *)&out[2] = D_001D27B0 - (a - (float)out[0]);
+  if (*(int *)(obj + 0x10) == 4 || *(int *)(obj + 0x10) == 5 || (*(int *)(obj + 0x10) == 3 && a > b))
+    *(float *)&out[2] = D_001D27B0 - *(float *)&out[2];
+  *(float *)&out[3] = D_001D27B0 - *(float *)&out[2];
   if (out[0] >= n) out[0] = n - 1;
   if (out[1] >= n) out[1] = n - 1;
 }
