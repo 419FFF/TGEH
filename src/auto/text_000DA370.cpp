@@ -11,6 +11,21 @@ struct S_000DA370 {
 };
 
 struct M_000DA570 { int v[16]; };
+/* the stick's speed history: a ring of 16 samples and the next one's index */
+struct SampleRing { float samples[16]; char idx; };
+struct ClearedRing {
+  float samples[16]; char idx;
+  __forceinline ClearedRing() : samples(), idx(0) {}
+};
+struct ClearedRingHolder {
+  SampleRing ring;
+  __forceinline ClearedRingHolder() : ring() {}
+};
+struct ClearedIntRing {
+  int samples[16]; char idx;
+  __forceinline ClearedIntRing() : samples(), idx() {}
+};
+__forceinline void *operator new(unsigned int, void *place) { return place; }
 extern "C" void * __cdecl memset(void *, int, unsigned int);
 extern "C" void _WriteBarrier(void);
 #pragma intrinsic(_WriteBarrier)
