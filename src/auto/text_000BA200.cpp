@@ -55,8 +55,6 @@ void func_000BA200(int param_1)
   *(unsigned int*)((char*)&D_00314368+iVar2)=0;
 }
 
-extern "C" int race_split_marker;
-
 struct Vec3BA3A0 {
     float x, y, z;
 };
