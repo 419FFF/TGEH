@@ -1125,17 +1125,14 @@ void func_000749F0(int param_1)
     func_0013E469(local_280,&D_001D60D4,D_002FA588 * 0x106c + D_00313BAC);
     func_00073410((char **)(D_002FA3C0 + 0xc), (const char *)local_280);
     const unsigned char *saves = D_00313BAC;
-    int nameType = (signed char)saves[0x1062];
-    int activeNameType = (unsigned char)D_00313A78;
+    int nameType = *(char *)(saves + 0x1062);
     D_002FA5E8 = 0;
     D_002FA5B4 = 1;
-    if ((((nameType != activeNameType) ||
-         ((int)*(char *)(D_00313BAC + 0x1063) != (unsigned char)D_00313A7A)) ||
-        (*(const unsigned short *)(saves + 0x1060) != D_00311518)) ||
-       ((D_00313BAC[0x105d] != D_00311515 ||
-        (D_002FA5E5 = 0, D_00313BAC[0x105e] != D_00311516)))) {
-      D_002FA5E5 = 1;
-    }
+    D_002FA5E5 = nameType != (unsigned char)D_00313A78 ||
+        *(char *)(saves + 0x1063) != (unsigned char)D_00313A7A ||
+        *(const unsigned short *)(saves + 0x1060) != D_00311518 ||
+        saves[0x105d] != D_00311515 ||
+        saves[0x105e] != D_00311516;
     D_002FA5E4 = 0;
     D_002FA5E0 = 0;
     return;
@@ -1220,17 +1217,17 @@ void func_000749F0(int param_1)
             }
             else {
               func_000B0E80(D_002FA588,1);
-              signed char cVar1 = D_0031151B;
-              signed char cVar2 = D_00311516;
-              signed char cVar3 = D_00311515;
-              signed char cVar4 = D_0031151A;
+              char cVar4 = D_0031151A;
+              char cVar1 = D_0031151B;
+              char cVar2 = D_00311516;
+              char cVar3 = D_00311515;
               uVar7 = *(int *)&D_00311518;
               func_0009F0C0(D_002FA588 * 0x106c + (int)D_00313BAC);
-              D_00311515 = cVar3;
-              D_00311516 = cVar2;
               D_0031151A = cVar4;
               D_0031151B = cVar1;
               D_00311518 = (unsigned short)uVar7;
+              D_00311516 = cVar2;
+              D_00311515 = cVar3;
               D_002FA4FC = 0x12;
               D_00313A78 = (short)cVar4;
               D_00313A7A = (short)cVar1;
@@ -1254,11 +1251,39 @@ void func_000749F0(int param_1)
         D_002FA5E0 = selection - 1;
         return;
       }
-      if (((char)param_1 < '\0') && (selection == 0)) {
+      if ((param_1 & 0x80) && (selection == 0)) {
         D_002FA5E0 = 1;
       }
     }
   return;
+}
+
+struct SaveLevel { char pad0[0x28a]; unsigned short found; char pad28C[0x28]; };
+struct SaveSlot { char name[0x34]; SaveLevel levels[6]; };
+
+/* func_00073410's body, where the original inlined it. */
+static __forceinline void setMenuText(char **dst, const char *src)
+{
+  void *func_00116A90(int, int, int);
+  void func_00116FB0(void *);
+  if (*dst) func_00116FB0(*dst);
+  *dst = (char *)func_00116A90(strlen(src) + 1, 1, 1);
+  strcpy(*dst, src);
+}
+
+/* How many of a level's eight items a save has found. */
+static __forceinline int countFound(int found)
+{
+  int n = 0;
+  if (found & 1) n++;
+  if (found & 2) n++;
+  if (found & 4) n++;
+  if (found & 8) n++;
+  if (found & 0x10) n++;
+  if (found & 0x20) n++;
+  if (found & 0x40) n++;
+  if (found & 0x80) n++;
+  return n;
 }
 
 void func_00074EE0(unsigned int param_1) { if (param_1 == 0xffffffff) { int a=0,b=0,c=0; unsigned short *p=(unsigned short *)(D_00313BAC+0x2be); for (int n=0;n<6;n++,p+=0x15a) { unsigned char v=(unsigned char)*p; if(v&1)a++; if(v&2)a++; if(v&4)a++; if(v&8)a++; if(v&0x10)a++; if(v&0x20)a++; if(v&0x40)a++; if((signed char)v<0)a++; } p=(unsigned short *)(D_00313BAC+0x132a); for(int n=0;n<6;n++,p+=0x15a) { unsigned char v=(unsigned char)*p; if(v&1)b++; if(v&2)b++; if(v&4)b++; if(v&8)b++; if(v&0x10)b++; if(v&0x20)b++; if(v&0x40)b++; if((signed char)v<0)b++; } p=(unsigned short *)(D_00313BAC+0x2396); for(int n=0;n<6;n++,p+=0x15a) { unsigned char v=(unsigned char)*p; if(v&1)c++; if(v&2)c++; if(v&4)c++; if(v&8)c++; if(v&0x10)c++; if(v&0x20)c++; if(v&0x40)c++; if((signed char)v<0)c++; } int fa=func_00131410((float)a*D_001D5704*D_001D27FC); int fb=func_00131410((float)b*D_001D5704*D_001D27FC); int fc=func_00131410((float)c*D_001D5704*D_001D27FC); (void)fa;(void)fb;(void)fc; } }
