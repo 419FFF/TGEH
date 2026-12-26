@@ -1,5 +1,7 @@
 /* 6 functions from 0x00043710 to 0x00044350, found by Ghidra. */
 #include "common.h"
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 /* Copy of _func_00043A00 (text_00043A00.cpp): the original file held both, and the static callee's
    register convention only comes out when its caller sees the body. */
@@ -35,7 +37,6 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
   float func_0012E940(void *);
   char func_00106150(Grid *, int, int);
   void func_00047040(Level *);
-  void func_00043A00(int, int);
   Actor *actor = (Actor *)actorAddr;
   Vec3 diff;
   Vec3 step;
@@ -77,12 +78,14 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
                 offset = -1;
               }
             } else {
-              step.x = 0.0f;
-              step.y = 0.0f;
               offset = grid->width;
               if (diff.z > 0.0f) {
+                step.x = 0.0f;
+                step.y = 0.0f;
                 step.z = 1.0f;
               } else {
+                step.x = 0.0f;
+                step.y = 0.0f;
                 step.z = -1.0f;
                 offset = -offset;
               }
