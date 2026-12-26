@@ -327,7 +327,8 @@ int __stdcall func_00109E07(int param_1, unsigned int *param_2, unsigned int *pa
   }
   return status;
 }
-#pragma optimize("", on)
+#pragma optimize("s", on)
+#pragma optimize("y", off)
 int __stdcall func_0010A052(int p)
 {
     int __stdcall func_00109E07(int, int*, int*);
@@ -339,42 +340,38 @@ int __stdcall func_0010A052(int p)
     extern char D_001DECD0[], D_001DECC0[];
     char buf[0x104];
     int blk[4];
-    int r, size, ok, error;
-    int initial, zero = 0;
+    int r, ok;
+    int size;
 
-    initial = func_00109E07(p, &blk[3], &blk[1]);
-    if (initial < zero) goto initial_error;
-    if (p != 0 || blk[1] != 0)
-        p = 1;
-    else
-        p = 0;
-    size = 0x4000 << (D_00010124 >> 30);
-    func_0013F116(buf, 0x104, D_001DECD0, blk[3]);
-    RtlInitAnsiString(&blk[0], buf);
-    RtlInitAnsiString(&blk[2], buf);
-    --*(short*)&blk[2];
-    if (p != zero) {
-        ok = func_0010B32A(&blk[2], size);
-        if (ok == zero) goto done;
-    }
-    r = func_0010AC5D(&blk[0], size);
-    if (r < 0) {
-        if (!p && func_0010B32A(&blk[2], size))
-            r = func_0010AC5D(&blk[0], size);
-    }
+    r = func_00109E07(p, &blk[3], &blk[1]);
     if (r >= 0) {
-        r = IoCreateSymbolicLink(D_001DECC0, &blk[2]);
+        if (p != 0 || blk[1] != 0)
+            p = 1;
+        else
+            p = 0;
+        size = 0x4000 << (D_00010124 >> 30);
+        func_0013F116(buf, 0x104, D_001DECD0, blk[3]);
+        RtlInitAnsiString(&blk[0], buf);
+        RtlInitAnsiString(&blk[2], buf);
+        --*(short*)&blk[2];
+        if (p != 0) {
+            ok = func_0010B32A(&blk[2], size);
+            if (ok == 0) goto done;
+        }
+        r = func_0010AC5D(&blk[0], size);
+        if (r < 0) {
+            if (!p && func_0010B32A(&blk[2], size))
+                r = func_0010AC5D(&blk[0], size);
+        }
+        if (r >= 0)
+            r = IoCreateSymbolicLink(D_001DECC0, &blk[2]);
         ok = r >= 0;
-        if (ok) goto done;
+        if (!ok)
+            func_0010AAD1(r);
+    } else {
+        ok = 0;
+        func_0010AAD1(r);
     }
-    error = r;
-    ok = 0;
-    goto report;
-initial_error:
-    error = initial;
-    ok = 0;
-report:
-    func_0010AAD1(error);
 done:
     return ok;
 }
@@ -425,15 +422,18 @@ int __stdcall func_0010A1F6(int unused)
   extern void _func_001099A0(int, int, int);
   extern int __stdcall _func_0010B145(int, int, int);
   extern unsigned int D_003252D4;
-  struct TlsInfo { char active; int offset; };
-  struct Tls {
-    static __forceinline char *thread() { return (char *)__readfsdword(0x28); }
-    static __forceinline int offset() {
-      char *t = thread();
+  struct TlsInfo {
+    char active;
+    int offset;
+    __forceinline void set() {
+      _ReadWriteBarrier();
+      int thread = __readfsdword(0x28);
       _ReadWriteBarrier();
       int *slots = (int *)__readfsdword(4);
       _ReadWriteBarrier();
-      return slots[D_003252D4] - *(int *)(t + 0x28) + 8;
+      int value = slots[D_003252D4] - *(int *)(thread + 0x28);
+      active = 1;
+      offset = value + 8;
     }
   };
   int block;
@@ -446,12 +446,8 @@ int __stdcall func_0010A1F6(int unused)
     info = *(TlsInfo **)(block + 0x24);
   else
     info = 0;
-  if (info) {
-    _ReadWriteBarrier();
-    int offset = Tls::offset();
-    info->active = 1;
-    info->offset = offset;
-  }
+  if (info)
+    info->set();
   _func_0010B6A6();
   _func_0010B64E();
   _func_001099A0(0, 0, 0);
