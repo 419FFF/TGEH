@@ -815,7 +815,7 @@ extern void func_0013E469(int, int);
 extern volatile int _D_00324700;
 extern volatile int _D_00324708;
 extern volatile int _D_0032470C;
-void func_000EFBE0(char a, int b, int c) { if (a) { _D_00324818 = _D_00313A78; _D_00324814 = _D_00313A7C; _D_00324810 = _D_00313A7A; switch (_D_00313B6C) { case 0: func_0013E469(_D_00324790, 0x1DCCB0); func_0013E469(_D_00324710, 0x1DCC94); break; case 1: func_0013E469(_D_00324790, 0x1DCC78); func_0013E469(_D_00324710, 0x1DCC5C); break; case 2: func_0013E469(_D_00324790, 0x1DCC40); func_0013E469(_D_00324710, 0x1DCC24); break; case 3: case 4: func_0013E469(_D_00324790, 0x1DCCB0); func_0013E469(_D_00324790, 0x1DCC94); break; } } if (_D_00324708 == 1) { if (_D_00324700 == 0 && _D_00313A78 > 0) { --_D_00313A78; func_00100BC0((float)_D_00313A78 * _D_001D29E0); } if (_D_00324700 == 1 && _D_00313A7A > 0) { --_D_00313A7A; func_00100BE0((float)_D_00313A7A * _D_001D29E0); } if (_D_00324700 == 2 && _D_00313A7C > 0) { --_D_00313A7C; func_00100C10((float)_D_00313A7C * _D_001D29E0); } } if (_D_00324708 == 1) { if (_D_00324700 == 0 && _D_00313A78 < 10) { ++_D_00313A78; func_00100BC0((float)_D_00313A78 * _D_001D29E0); } if (_D_00324700 == 1 && _D_00313A7A < 10) { ++_D_00313A7A; func_00100BE0((float)_D_00313A7A * _D_001D29E0); } if (_D_00324700 == 2 && _D_00313A7C < 10) { ++_D_00313A7C; func_00100C10((float)_D_00313A7C * _D_001D29E0); } } }
+
 
 extern char D_0031125C, D_00310FA8, D_00310CF4;
 void func_000F0240(int *a, int *b, int c)
