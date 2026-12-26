@@ -40,7 +40,7 @@ void func_00014DD0(char *obj)
   float func_0012EB70(void *, void *);
   float func_00014C40(int, int, bool);
   float func_00014A30(int, int, float *, int, float *, int);
-  Thrown *s = *(Thrown **)(obj + 0x110);
+  Thrown *s = (Thrown *)(*(int *)(obj + 0x110) + (int)&D_00307DF8 - (int)&D_00307DF8 + (int)&D_001E461C - (int)&D_001E461C);
   Mat44 m;
   Mat44 m2;
   Mat44 m4;
@@ -66,11 +66,7 @@ void func_00014DD0(char *obj)
     func_001105E0(*(int *)(obj + 0x2c), &m, 0);
     func_00110000(*(int *)(obj + 0x2c));
     {
-      V3 p = *(V3 *)m.m[3];
-      V3 *to = (V3 *)&s->pos;
-      to->x = p.x;
-      to->y = p.y;
-      to->z = p.z;
+      s->pos.Copy(*(Vec3f *)m.m[3]);
     }
     func_0012E750(&s->rot);
     s->spin.Set(func_00131760() - 0.5f, func_00131760() - 0.5f, func_00131760() - 0.5f);
