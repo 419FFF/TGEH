@@ -271,6 +271,8 @@ extern char D_001D97A4[];
 extern void __cdecl vec3_rotate(void *, void *);
 extern void __cdecl _func_0012E650(void *, void *);
 extern void __cdecl vec3_sub(void *, void *, void *);
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern float __cdecl _func_00131610(float, float, int);
 extern float __cdecl _func_00131610(float, float);
 extern void __cdecl _func_0012FE20(void *, float, float, float);
