@@ -162,22 +162,6 @@ static __forceinline void NotifyHeapEvent(int type, void *mem, unsigned long siz
     if (hook != 0)
         ((void (__stdcall *)(int, void *))hook[5])(type, &event);
 }
-static __forceinline long FreePages(void **base, unsigned long *size, unsigned long type)
-{
-    return NtFreeVirtualMemory(base, size, type);
-}
-static __forceinline long DecommitPages(void *base, unsigned long size, unsigned long *freed)
-{
-    long status = NtFreeVirtualMemory(&base, &size, 0x8000);
-    *freed = size;
-    return status;
-}
-static __forceinline void CallHeapHook(int type, HeapEvent *event)
-{
-    int *hook = *(int **)(__readfsdword(0x20) + 0x250);
-    if (hook != 0)
-        ((void (__stdcall *)(int, void *))hook[5])(type, event);
-}
 static __forceinline unsigned long HeapMin(unsigned long a, unsigned long b)
 {
     return a < b ? a : b;
