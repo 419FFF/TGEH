@@ -58,6 +58,7 @@ int func_00048BF0(Walker_48BF0 *w, float *pos, float *ang)
     float target;
     float v;
     int i;
+    float rec[9];
 
     if (w->state != 0)
         return w->state;
@@ -75,7 +76,6 @@ int func_00048BF0(Walker_48BF0 *w, float *pos, float *ang)
             return 2;
         }
         if (w->index == w->count - 1 && w->turnAtEnd) {
-            float rec[9];
             rec[0] = pos[0];
             rec[1] = pos[2];
             rec[2] = w->endX;
@@ -104,21 +104,21 @@ int func_00048BF0(Walker_48BF0 *w, float *pos, float *ang)
 found:
             w->onLast = 1;
         } else {
-            float rec[9];
             int cell[2];
             int sum[2];
             float pt[2];
+            int node;
             rec[0] = pos[0];
             rec[1] = pos[2];
             func_00106080(w->map, w->nodes[w->index], cell);
             sum[0] = w->ox + cell[0];
             sum[1] = w->oy + cell[1];
-            func_00105F20(w->obj, func_00106070(*(int *)(w->obj + 0x68), sum), pt);
-            float *m = (float *)(w->obj + 0x80);
-            rec[2] = pt[0] * m[0] + pt[1] * m[8];
-            rec[3] = pt[0] * m[2] + pt[1] * m[10];
-            rec[2] += m[12];
-            rec[3] += m[14];
+            node = func_00106070(*(int *)(w->obj + 0x68), sum);
+            func_00105F20(w->obj, node, pt);
+            rec[2] = pt[0] * *(float *)(w->obj + 0x80) + pt[1] * *(float *)(w->obj + 0xa0);
+            rec[3] = pt[0] * *(float *)(w->obj + 0x88) + pt[1] * *(float *)(w->obj + 0xa8);
+            rec[2] += *(float *)(w->obj + 0xb0);
+            rec[3] += *(float *)(w->obj + 0xb8);
             if (w->index == w->count - 1) {
                 rec[2] = w->endX;
                 rec[3] = w->endZ;
@@ -133,16 +133,19 @@ found:
             }
             rec[4] = w->rate;
             i = 10;
+            char ok = 0;
             do {
                 func_00058890(&w->path, rec);
-                if (func_00047050(w->obj, &w->path))
-                    goto found2;
-                i--;
-                rec[4] = i * w->rate * 0.1f;
-            } while (i);
-            rec[4] = 5.0f;
-            func_00058890(&w->path, rec);
-found2:;
+                ok = func_00047050(w->obj, &w->path);
+                if (!ok) {
+                    i--;
+                    rec[4] = i * w->rate * 0.1f;
+                }
+            } while (!ok && i);
+            if (!ok) {
+                rec[4] = 5.0f;
+                func_00058890(&w->path, rec);
+            }
         }
         w->t = 0.0f;
     }
@@ -163,12 +166,12 @@ found2:;
                 w->cur = v;
             else
                 w->cur = target;
+            w->cur = target;
         }
         if (target < 0.25f)
             w->cur = w->last.len / w->speed * 6.2831855f;
         w->t += w->speed / w->last.total * w->cur * D_001E461C;
         if (w->t > 1.0f) {
-            float rec[9];
             w->t = 1.0f;
             w->index = -1;
             w->state = 2;
@@ -178,20 +181,18 @@ found2:;
             *ang = func_00047510(rec[3], rec[4]);
             return 2;
         } else {
-            float rec[9];
-            func_00059630(&w->last, w->t, rec);
-            pos[0] = rec[6];
-            pos[2] = rec[7];
-            *ang = func_00047510(rec[3], rec[4]);
+            float rec2[9];
+            func_00059630(&w->last, w->t, rec2);
+            pos[0] = rec2[6];
+            pos[2] = rec2[7];
+            *ang = func_00047510(rec2[3], rec2[4]);
         }
     } else {
-        float rec[9];
         if (w->t < w->path.slow)
             target = w->path.len / w->rate;
         else
             target = 1.0f;
-        v = w->cur + 0.1f;
-        if (target >= w->cur && target > v)
+        if (!(target < w->cur) && target > (v = w->cur + 0.1f))
             w->cur = v;
         else
             w->cur = target;
