@@ -256,11 +256,14 @@ void func_00108220(int param_1)
     if (tag != 0) {
       strcpy(name, *(char **)(obj + 0x70));
       strcat(name, (char *)(*(int *)(obj + 0x84) + 0x1c));
-      n = func_0011B4F0(name, tag);
+      if (func_0011B4F0(name, tag) != 0)
+        return;
     } else {
       n = strlen((char *)(data + 0x1c));
+      if (n != 0)
+        return;
     }
-    if (n == 0 && (anim = **(int **)(*(int *)(*(int *)(param_1 + 4) + 0x84) + 0x10)) != 0) {
+    if ((anim = **(int **)(*(int *)(*(int *)(param_1 + 4) + 0x84) + 0x10)) != 0) {
       dir = 1.0f;
       if (*(int *)(anim + 0x10) == 4 || *(int *)(anim + 0x10) == 5)
         dir = -1.0f;
