@@ -23,6 +23,8 @@ extern int _D_001E27B4;
 extern "C" void (__stdcall * __imp__KeQuerySystemTime)(void*);
 extern "C" unsigned int __cdecl strlen(const char *);
 #pragma intrinsic(strlen)
+extern "C" char *__cdecl strcpy(char *, const char *);
+#pragma intrinsic(strcpy)
 extern "C" int (__stdcall * __imp__RtlNtStatusToDosError)(int);
 #pragma optimize("s", on)
 int __stdcall func_001473F4(int h, unsigned short *name, unsigned short *out, int outlen)
