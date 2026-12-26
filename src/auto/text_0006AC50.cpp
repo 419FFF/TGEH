@@ -13,8 +13,46 @@ struct ContactArray6AC50 {
     __forceinline ContactEntry6AC50 &operator[](unsigned i) { return *(ContactEntry6AC50 *)(i * sizeof(ContactEntry6AC50) + (char *)items); }
 };
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+struct ContactArrayB6AC50 {
+    ContactEntry6AC50 items[201];
+    __forceinline ContactEntry6AC50 &operator[](unsigned i) { ContactEntry6AC50 *base = items; __assume(base != 0); return base[i]; }
+};
+struct ContactArrayC6AC50 {
+    ContactEntry6AC50 items[201];
+    __forceinline ContactEntry6AC50 &operator[](unsigned i) { ContactEntry6AC50 *base = items; _ReadWriteBarrier(); return base[i]; }
+};
+struct ContactArrayD6AC50 {
+    ContactEntry6AC50 items[201];
+    __forceinline ContactEntry6AC50 &operator[](unsigned i) { ContactEntry6AC50 *base = items; if (base == 0) base = items; return base[i]; }
+};
+struct ContactArrayE6AC50 {
+    ContactEntry6AC50 items[201];
+    __forceinline ContactEntry6AC50 &operator[](unsigned i) { ContactEntry6AC50 *base = items; if (i >= 201) _ReadWriteBarrier(); return base[i]; }
+};
+struct ContactArrayF6AC50 {
+    ContactEntry6AC50 items[201];
+    __forceinline ContactEntry6AC50 &operator[](unsigned i) { ContactEntry6AC50 *base = items; if (base) _ReadWriteBarrier(); else _ReadWriteBarrier(); return base[i]; }
+};
+struct ContactArrayG6AC50 {
+    ContactEntry6AC50 items[201];
+    __forceinline ContactEntry6AC50 &operator[](unsigned i) { struct { ContactEntry6AC50 *base; } s; s.base = items; return s.base[i]; }
+};
+
 struct ContactList6AC50 {
-    ContactArray6AC50 entries;
+    union {
+        struct { ContactEntry6AC50 plain[201]; };
+        char arrays[sizeof(ContactArray6AC50)];
+    };
+    __forceinline ContactArray6AC50 &entriesA() { return *(ContactArray6AC50 *)this; }
+    __forceinline ContactArrayB6AC50 &entriesB() { return *(ContactArrayB6AC50 *)this; }
+    __forceinline ContactArrayC6AC50 &entriesC() { return *(ContactArrayC6AC50 *)this; }
+    __forceinline ContactArrayD6AC50 &entriesD() { return *(ContactArrayD6AC50 *)this; }
+    __forceinline ContactArrayE6AC50 &entriesE() { return *(ContactArrayE6AC50 *)this; }
+    __forceinline ContactArrayF6AC50 &entriesF() { return *(ContactArrayF6AC50 *)this; }
+    __forceinline ContactArrayG6AC50 &entriesG() { return *(ContactArrayG6AC50 *)this; }
+#define entries entriesA()
     unsigned count;
 };
 
