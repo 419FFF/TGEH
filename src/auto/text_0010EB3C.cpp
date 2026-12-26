@@ -184,6 +184,10 @@ void _func_0010EBDD(void)
   }
 }
 
+extern "C" void __stdcall func_0010EBF6(int param_1, int param_2)
+{
+}
+
 int __fastcall _func_0010EC50(unsigned int x,void *unused){return 0;}
 
 extern "C" long _InterlockedExchange(long volatile *, long);
