@@ -16,33 +16,6 @@ struct ContactArray6AC50 {
     __forceinline ContactEntry6AC50 &at(unsigned i) { ContactEntry6AC50 *base = items; if (base == 0) base = items; return base[i]; }
 };
 
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-struct ContactArrayB6AC50 {
-    ContactEntry6AC50 items[201];
-    __forceinline ContactEntry6AC50 &operator[](unsigned i) { ContactEntry6AC50 *base = items; __assume(base != 0); return base[i]; }
-};
-struct ContactArrayC6AC50 {
-    ContactEntry6AC50 items[201];
-    __forceinline ContactEntry6AC50 &operator[](unsigned i) { ContactEntry6AC50 *base = items; _ReadWriteBarrier(); return base[i]; }
-};
-struct ContactArrayD6AC50 {
-    ContactEntry6AC50 items[201];
-    __forceinline ContactEntry6AC50 &operator[](unsigned i) { ContactEntry6AC50 *base = items; if (base == 0) base = items; return base[i]; }
-};
-struct ContactArrayE6AC50 {
-    ContactEntry6AC50 items[201];
-    __forceinline ContactEntry6AC50 &operator[](unsigned i) { ContactEntry6AC50 *base = items; if (i >= 201) _ReadWriteBarrier(); return base[i]; }
-};
-struct ContactArrayF6AC50 {
-    ContactEntry6AC50 items[201];
-    __forceinline ContactEntry6AC50 &operator[](unsigned i) { ContactEntry6AC50 *base = items; if (base) _ReadWriteBarrier(); else _ReadWriteBarrier(); return base[i]; }
-};
-struct ContactArrayG6AC50 {
-    ContactEntry6AC50 items[201];
-    __forceinline ContactEntry6AC50 &operator[](unsigned i) { struct { ContactEntry6AC50 *base; } s; s.base = items; return s.base[i]; }
-};
-
 struct ContactList6AC50 {
     ContactArray6AC50 entries;
     unsigned count;
