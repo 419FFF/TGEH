@@ -46,9 +46,9 @@ template <int Max, int Min> static __forceinline void ProjectBoxArms(float (*ver
 {
     float func_0012E8C0(const void*, const void*);
     float first = func_0012E8C0(verts[0], axis);
-    if (Min) { if ((int)axis < 0) mn = first; else mn = first; }
+    if (Min) { if ((int)axis < Min) mn = first; else mn = first; }
     else mn = first;
-    if (Max) { if ((int)axis & 1) mx = first; else mx = first; }
+    if (Max) { if ((int)axis < Max) mx = first; else mx = first; }
     else mx = first;
     float (*vertex)[3] = verts + 1;
     int remaining = 7;
