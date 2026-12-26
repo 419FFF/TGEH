@@ -983,7 +983,8 @@
     "/O1"
   ],
   "src/auto/text_0010E40E.cpp": [
-    "/O1"
+    "/O1",
+    "-/arch:SSE"
   ],
   "src/auto/text_0010EB3C.cpp": [
     "/O1"
@@ -999,7 +1000,8 @@
   ],
   "src/auto/text_001127A0.cpp": [
     "/Ob1",
-    "-/arch:SSE"
+    "-/arch:SSE",
+    "/arch:SSE"
   ],
   "src/auto/text_00112BF0.cpp": [
     "/Ob1",
