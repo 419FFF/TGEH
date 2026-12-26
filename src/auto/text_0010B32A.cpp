@@ -66,28 +66,29 @@ int __stdcall func_0010B32A(void *name, unsigned long clusterSize)
 
   unsigned long fatSize;
   unsigned char fat16;
-  extern char D_0000FFF0[];
-  struct Layout { static __forceinline int fits(unsigned __int64 length, unsigned long superSize, unsigned long clusterSize, unsigned long pageSize, unsigned long &fatSize, unsigned char &fat16) {
-    if (!(superSize < length))
-      return 0;
-    {
-    unsigned long clusters = (unsigned long)(length / clusterSize) + 1;
-    extern char D_0000FFF0[];
-    if (clusters < (unsigned long)D_0000FFF0) {
-      fatSize = clusters * 2;
-      fat16 = 1;
-    } else {
-      fatSize = clusters * 4;
-      fat16 = 0;
-    }
-    fatSize = (fatSize + pageSize - 1) & ~(pageSize - 1);
-    unsigned __int64 remaining = length - superSize;
-    if (fatSize <= remaining && clusterSize <= (remaining -= fatSize))
-      return 1;
-    }
+  unsigned __int64 length = partition.length;
+  if (superSize >= length) {
+    NtClose(file);
+    _func_0010AAA3(0x70);
     return 0;
-  } };
-  if (!Layout::fits(partition.length, superSize, clusterSize, pageSize, fatSize, fat16)) {
+  }
+  unsigned long clusters = (unsigned long)(length / clusterSize) + 1;
+  if (clusters < 0xfff0) {
+    fatSize = clusters * 2;
+    fat16 = 1;
+  } else {
+    fatSize = clusters * 4;
+    fat16 = 0;
+  }
+  fatSize = (fatSize + pageSize - 1) & ~(pageSize - 1);
+  unsigned __int64 remaining = length - superSize;
+  if (fatSize > remaining) {
+    NtClose(file);
+    _func_0010AAA3(0x70);
+    return 0;
+  }
+  remaining -= fatSize;
+  if (clusterSize > remaining) {
     NtClose(file);
     _func_0010AAA3(0x70);
     return 0;
@@ -336,5 +337,14 @@ void __stdcall func_0010B908(void *node, int insert)
   _imp__RtlLeaveCriticalSection(&D_001E6300);
 }
 
-int _func_0010B951(int arg) { return 0; }
+int __stdcall _func_0010B951(int arg)
+{
+    extern int (__stdcall *D_0037C078)(int);
+    unsigned long __readfsdword(unsigned long);
+    char *thread = *(char **)(__readfsdword(0x20) + 0x250);
+    int handled = thread ? (*(int (__stdcall **)(int, int))(thread + 0x14))(0xc, 0) : 0;
+    if (!handled && D_0037C078 && D_0037C078(arg) == -1)
+        return -1;
+    return 0;
+}
 
