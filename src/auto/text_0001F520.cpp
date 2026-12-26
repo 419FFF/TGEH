@@ -14,6 +14,62 @@ int sound_play(...),_func_000120B0(...),anim_play(...),_func_00056D50(...),_func
 
 struct V4_1FF10 { unsigned int a, b, c, d; };
 struct Vec3_200C0 { int x,y,z; };
+struct EnemyVec { float x, y, z; };
+struct EnemyMatrix { float m[16]; };
+struct EnemyAnim { int start, end; float rate; };
+struct EnemyPath { char pad0[0x608]; EnemyVec dir; };
+struct EnemyClip { char pad0[0x1a]; unsigned short frames; };
+struct EnemyAction { char pad0[0x10]; EnemyClip **clip; };
+struct EnemyState {
+  char pad0[0x2c];
+  float *reach;
+  char pad30[0x18];
+  EnemyAnim *walkAnim;
+  int pad4C;
+  EnemyAnim *runAnim;
+  float *runSpeed;
+  char pad58[0x10];
+  EnemyPath *path;
+  char senses[8];
+  float radius;
+  char pad78[0xc];
+  float hearing;
+  float turnRate;
+  int pad8C;
+  float sight;
+  int pad94;
+  int state;
+  char pad9C[0x91];
+  char fastTurn;
+  char pad12E[2];
+  float targetHeading;
+  int pad134;
+  EnemyVec goal;
+  EnemyVec offset;
+  float timer, wait;
+  float heading;
+  char pad15C[0x10];
+  int weapon;
+  int pad170;
+  float lastHeading;
+  char pad178[0xdc];
+  EnemyAction *fade, *attack, *vanish;
+};
+struct EnemyObject {
+  char pad0[0x10];
+  unsigned char flags;
+  char pad11[0x1b];
+  int model;
+  char pad30[0x34];
+  char anim[0x84];
+  EnemyVec pos;
+  char padF4[0x1c];
+  EnemyState *state;
+  char pad114[0x3c];
+  char fader[0x24];
+  char shadow;
+  char hidden;
+};
 
 void func_0001F520(int p)
 {
