@@ -133,7 +133,26 @@
 #ifndef FLAGB
 #define FLAGB FLAG5
 #endif
-#ifdef FIRST_FADE
+#ifdef SWITCH5
+#define FADE_FIRST \
+  do { \
+    switch (d5) { \
+    case 0: \
+      on = D_0031FCEE; \
+      FADE(D_0031FE14, D_0031FD44, on); \
+      FADE(D_0031FE08, D_0031FD38, 0); \
+      break; \
+    case 1: \
+      on = D_0031FCEE; \
+      FADE(D_0031FE14, D_0031FD44, 0); \
+      FADE(D_0031FE08, D_0031FD38, on); \
+      break; \
+    default: \
+      on = D_0031FCEE; \
+      break; \
+    } \
+  } while (0)
+#elif defined(FIRST_FADE)
 #define FADE_FIRST \
   do { \
     if (IS0(DOOR5)) { \
