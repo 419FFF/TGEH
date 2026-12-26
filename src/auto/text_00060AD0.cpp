@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include "xmmintrin.h"
+#include "crt_memcpy.h"
 struct Vec60 { float x,y,z,w; };
 struct Pos60 { float x,y,z; void set(const Pos60 &o) { x = o.x; y = o.y; z = o.z; } };
 struct ListSwap60 {
