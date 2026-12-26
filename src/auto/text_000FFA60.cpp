@@ -47,54 +47,6 @@ struct Glide {
     bool solid;
     int parent;
 };
-struct GlideNode {
-    char unk0[0xc];
-    int *frame;
-    SweepMatrix base;
-    float offset[3], offsetTarget[3], offsetSpeed[3];
-    float angle[3], angleTarget[3];
-    float angleSpeed;
-    bool solid;
-    int parent;
-};
-#define GLIDE_OFFSET(axis) \
-    glide->offset.axis += glide->offsetSpeed.axis; \
-    if (glide->offsetSpeed.axis > D_001D27B8) { \
-        if (glide->offset.axis >= glide->offsetTarget.axis) glide->offset.axis = glide->offsetTarget.axis; \
-        else done = false; \
-    } else { \
-        if (glide->offset.axis <= glide->offsetTarget.axis) glide->offset.axis = glide->offsetTarget.axis; \
-        else done = false; \
-    }
-#define GLIDE_OFFSET2(axis, sum, zero) \
-    glide->offset.axis = sum; \
-    if (glide->offsetSpeed.axis > zero) { \
-        if (glide->offset.axis >= glide->offsetTarget.axis) glide->offset.axis = glide->offsetTarget.axis; \
-        else done = false; \
-    } else { \
-        if (glide->offset.axis <= glide->offsetTarget.axis) glide->offset.axis = glide->offsetTarget.axis; \
-        else done = false; \
-    }
-#define GLIDE_ANGLE2(axis, sum) \
-    if (glide->angle.axis > glide->angleTarget.axis) { \
-        glide->angle.axis -= glide->angleSpeed; \
-        if (glide->angle.axis < glide->angleTarget.axis) glide->angle.axis = glide->angleTarget.axis; \
-        else done = false; \
-    } else { \
-        glide->angle.axis = sum; \
-        if (glide->angle.axis > glide->angleTarget.axis) glide->angle.axis = glide->angleTarget.axis; \
-        else done = false; \
-    }
-#define GLIDE_ANGLE(axis) \
-    if (glide->angle.axis > glide->angleTarget.axis) { \
-        glide->angle.axis -= glide->angleSpeed; \
-        if (glide->angle.axis < glide->angleTarget.axis) glide->angle.axis = glide->angleTarget.axis; \
-        else done = false; \
-    } else { \
-        glide->angle.axis += glide->angleSpeed; \
-        if (glide->angle.axis > glide->angleTarget.axis) glide->angle.axis = glide->angleTarget.axis; \
-        else done = false; \
-    }
 extern int* D_00324BA4;
 extern int* g_player;
 extern float D_001D27B8;
