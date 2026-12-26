@@ -34,6 +34,7 @@ void func_00106410(int p, float *in, int *out) { float v[4]; extern float D_001D
 
 struct NavPoint { int x, y; };
 static inline bool nav_in_range(int value, int count) { return value >= 0 && value < count; }
+static inline bool nav_index_ok(const int &value, int count) { return value >= 0 && value < count; }
 struct NavVec {
   float x, y, z;
   void operator*=(float s) { x *= s; y *= s; z *= s; }
