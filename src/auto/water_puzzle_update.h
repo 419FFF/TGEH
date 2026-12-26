@@ -298,8 +298,10 @@
         func_000DED00(i);
       }
     } else if (D_0031FD00[i] == 3) {
-      f = D_0031FE1C[i];
-      f += D_001DBAB0;
+#ifndef L2ADD
+#define L2ADD f = D_0031FE1C[i]; f += D_001DBAB0;
+#endif
+      L2ADD
       D_0031FE1C[i] = f;
       if (f > D_001DB884) {
         D_0031FE1C[i] = 0.15707964f;
