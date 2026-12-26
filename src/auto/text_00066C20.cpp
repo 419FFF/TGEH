@@ -50,6 +50,14 @@ static __forceinline void ReleaseAndFade(int texture, float alpha) {
   --*(short *)(texture + 0x2a);
   func_00120E70(1.0f, 1.0f, 1.0f, alpha);
 }
+struct Alpha_66C20 { float a; };
+static __forceinline void ReleaseTexture(int texture) { --*(short *)(texture + 0x2a); }
+static __forceinline void FadeBits(int alpha) { void func_00120E70(float, float, float, float);
+  ((void (*)(float, float, float, int))func_00120E70)(1.0f, 1.0f, 1.0f, alpha); }
+static __forceinline void ReleaseFadeBits(int texture, int alpha) { ReleaseTexture(texture); FadeBits(alpha); }
+static __forceinline void FadeBitsRelease(int alpha, int texture) { ReleaseTexture(texture); FadeBits(alpha); }
+static __forceinline void ReleaseFadeStruct(int texture, Alpha_66C20 alpha) { ReleaseTexture(texture); void func_00120E70(float, float, float, float);
+  ((void (*)(float, float, float, Alpha_66C20))func_00120E70)(1.0f, 1.0f, 1.0f, alpha); }
 static __forceinline float ReleaseAlpha(int texture, float alpha) {
   --*(short *)(texture + 0x2a);
   return alpha;
