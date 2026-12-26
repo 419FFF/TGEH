@@ -58,6 +58,8 @@ struct NavMap {
   bool Contains(const NavPoint &p) { return nav_in_range(p.x, size) && nav_in_range(p.y, size); }
   void ToCell(int cx, int cy, int *out) { out[0] = cx - x0; out[1] = cy - y0; }
   bool Contains(const int *p) { return nav_in_range(p[0], size) && nav_in_range(p[1], size); }
+  bool ContainsPoint(NavPoint p) { return nav_in_range(p.x, size) && nav_in_range(p.y, size); }
+  NavPoint Cell(int cx, int cy) { NavPoint p; p.x = cx - x0; p.y = cy - y0; return p; }
   bool ContainsRef(const int *p) { return nav_index_ok(p[0], size) && nav_index_ok(p[1], size); }
   bool ContainsXY(int cx, int cy) { return cx >= 0 && cx < size && cy >= 0 && cy < size; }
   bool ContainsRefXY(const int &cx, const int &cy) { return cx >= 0 && cx < size && cy >= 0 && cy < size; }
