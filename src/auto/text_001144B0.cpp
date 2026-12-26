@@ -51,6 +51,8 @@ struct Animator {
     float fadeStart;
 };
 struct FramePair { int frame[2]; float weight[2]; };
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 float _func_00131210(float);
 AnimClip *_func_0011BDD0(AnimHandle *, int);
 void _func_00116490(Anim *, int, FramePair *);
@@ -235,9 +237,11 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
 
     if (self->overrides) {
         for (i = 0; i < skel->count; i++) {
-            BoneOverride *bone = (BoneOverride *)((int)&self->overrides[i] + (int)&D_00329238 - (int)&D_00329238);
-            set[i] = 0;
-            if (!bone->disabled) {
+            BoneOverride *bone = &self->overrides[i];
+            if (bone->disabled) {
+                set[i] = 0;
+            } else {
+                set[i] = 0;
                 if (bone->stamp != D_00329238)
                     _func_00011CB0(mats[i], bone->mats[bone->current]);
                 else
@@ -339,8 +343,8 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
             float b = pair.weight[1] * f;
             out->w[n + 1] = b;
             total += a + b;
-            remain -= f;
             n += 2;
+            remain -= f;
         } else {
             float f = D_0032923C - anim->fadeStart;
             if (f >= anim->fadeLength) {
@@ -354,11 +358,11 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
             f /= anim->fadeLength;
             float a = pair.weight[0] * f * remain;
             out->w[n] = a;
-            float b = pair.weight[1] * f * remain;
+            float b = *(volatile float *)&pair.weight[1] * f * remain;
             out->w[n + 1] = b;
             total += a + b;
-            remain *= 1.0f - f;
             n += 2;
+            remain *= 1.0f - f;
         }
         anim->handle->refs--;
     }
