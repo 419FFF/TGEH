@@ -1,6 +1,7 @@
 /* 7 functions from 0x0005EB20 to 0x0005FAD0, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+void camera_update(char smooth);
 #include <xmmintrin.h>
 
 #pragma optimize("y", on)
