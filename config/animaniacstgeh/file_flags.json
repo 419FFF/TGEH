@@ -260,6 +260,9 @@
     "/Od",
     "-/arch:SSE"
   ],
+  "src/auto/text_00044020.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_00044350.cpp": [
     "-/arch:SSE"
   ],
