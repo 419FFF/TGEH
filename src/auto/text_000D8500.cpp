@@ -462,14 +462,13 @@ void func_000D8EC0(void)
   short x, y;
   float fx, fy;
 
-  int count;
-  C::next(count, w->unkDA94);
+  int count = ++w->unkDA94;
   if (!w->unkDA98)
     return;
   cur = w->cur;
   x = ((PadSys *)D_00307D08)->pads[D_00313B34].held;
-  fx = ((PadSys *)D_00307D08)->pads[D_00313B34].x;
   y = -((PadSys *)D_00307D08)->pads[D_00313AD0].held;
+  fx = ((PadSys *)D_00307D08)->pads[D_00313B34].x;
   fy = ((PadSys *)D_00307D08)->pads[D_00313AD0].x;
   if (!(x | y) && fx == 0.0f && fy == 0.0f) {
     Pad *pads = ((PadSys *)D_00307D08)->pads;
@@ -535,10 +534,11 @@ void func_000D8EC0(void)
       dir = y < 0;
     }
   }
-  if (cur.page != w->cur.page || cur.row != w->cur.row)
+  signed char page = cur.page;
+  if (page != w->cur.page || cur.row != w->cur.row)
     w->prev = cur;
   if (dir >= 0) {
-    Item *item = &w->grid[cur.page][cur.row][cur.x][cur.y];
+    Item *item = &w->grid[page][cur.row][cur.x][cur.y];
     if (item->id == 0x14)
       func_00103990(func_001031C0(w->unkEFEC, D_001DB278), 0);
     if (!func_000D74D0(item)) {
