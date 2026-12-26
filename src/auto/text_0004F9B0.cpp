@@ -377,261 +377,199 @@ void func_000500D0(int param_1, int param_2)
   return;
 }
 
-#pragma optimize("y", off)
-    void func_00050130(int param_1, int param_2)
-    {
-      param_1 = param_1 + 9 - 9;
-      float func_00131760(...);
-      int anim_play(...);
-      extern float D_001D27EC;
-      int func_00045CC0(...);
-      int func_00045D00(...);
-      extern float D_001E461C;
-      int func_00131310(...);
-      int func_0004F9B0(...);
-      int anim_is_playing(...);
-      int func_00045C20(...);
-      int func_00046730(...);
-      int func_00046F90(...);
-      int func_000471B0(...);
-      int func_0004F910(...);
-      int func_0004ECC0(...);
-      int func_00047510(...);
-      int func_00047040(...);
-      int func_001100A0(...);
-      int func_00045E00(...);
-      int func_0004F750(...);
-      int func_00012070(...);
-      extern float D_001D35A0;
-      extern float D_001D359C;
-             void func_0004FE30(int, int);
-       int func_0004FF10(...);
-      int func_0012F120(...);
-      int func_000475E0(...);
-      int func_0004F0F0(...);
-      int func_001105E0(...);
-      int func_0004F310(...);
-      undefined4 *puVar1;
-      double fVar2;
-      char cVar3;
-      uint uVar4;
-      int iVar5;
-      int iVar6;
-      float lVar7;
-      int local_6c;
-      undefined4 local_68;
-      undefined4 local_64;
-      undefined4 local_60;
-      undefined1 local_5c [12];
-      undefined1 local_50 [76];
-      
-      switch(*(undefined4 *)(param_2 + 0x98)) {
-      case 0x79:
-        *(undefined4 *)(*(int *)(param_2 + 0x68) + 0x600) = 0;
-        *(undefined4 *)(param_2 + 0x150) = 0;
-        lVar7 = (float)func_00131760();
-        puVar1 = *(undefined4 **)(param_2 + 4);
-        *(float *)(param_2 + 0x154) =
-             (float)(lVar7 * (float)*(float *)(param_2 + 0x78) +
-                    (float)*(float *)(param_2 + 0x7c));
-        if (puVar1 == (undefined4 *)0x0) {
-          puVar1 = *(undefined4 **)(param_2 + 0x48);
-          *(undefined4 *)(param_2 + 0x98) = 0x7c;
-          anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
-        }
-        else {
-          *(undefined4 *)(param_2 + 0x98) = 0x7a;
-          anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
-          *(float *)(param_2 + 0x154) = *(float *)(param_2 + 0x154) * D_001D27EC;
-          func_00045CC0(*(undefined4 *)(param_2 + 0x68),param_2 + 0x138);
-          func_00045D00(*(undefined4 *)(param_2 + 0x68),param_2 + 0x138);
-        }
-        break;
-      case 0x7a:
-        if ((*(byte *)(param_1 + 0x10) & 0x20) == 0) {
-          *(float *)(param_2 + 0x150) = D_001E461C + *(float *)(param_2 + 0x150);
-        }
-        if (*(float *)(param_2 + 0x150) >= *(float *)(param_2 + 0x154)) {
-          uVar4 = func_00131310();
-          if (((uVar4 & 1) == 0) && (cVar3 = func_0004F9B0(param_1,param_2,0), cVar3 != '\0')) {
-            *(undefined4 *)(param_2 + 0x98) = 0x7b;
-          }
-          else {
-            puVar1 = *(undefined4 **)(param_2 + 0x48);
-            *(undefined4 *)(param_2 + 0x98) = 0x7c;
-            anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
-            *(undefined4 *)(param_2 + 0x150) = 0;
-            lVar7 = (float)func_00131760();
-            *(float *)(param_2 + 0x154) =
-                 (float)(lVar7 * (float)*(float *)(param_2 + 0x78) +
-                        (float)*(float *)(param_2 + 0x7c));
-          }
-        }
-        break;
-      case 0x7b:
-        iVar6 = anim_is_playing(param_1 + 100);
-        if (iVar6 == 0) {
-          uVar4 = func_00131310();
-          if ((uVar4 % 3 == 0) && (*(int *)(param_2 + 4) != 0)) {
-            *(undefined4 *)(param_2 + 0x98) = 0x79;
-          }
-          else {
-            puVar1 = *(undefined4 **)(param_2 + 0x48);
-            *(undefined4 *)(param_2 + 0x98) = 0x7c;
-            anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
-            *(undefined4 *)(*(int *)(param_2 + 0x68) + 0x600) = 0;
-          }
-        }
-        break;
-      case 0x7c:
-        *(undefined4 *)(*(int *)(param_2 + 0x68) + 0x600) = 0;
-        iVar6 = param_2 + 0x138;
-        func_00045CC0(*(undefined4 *)(param_2 + 0x68),iVar6);
-        func_00045D00(*(undefined4 *)(param_2 + 0x68),iVar6);
-        func_00045C20(*(undefined4 *)(param_2 + 0x68),1,0);
-        iVar6 = func_00046730(*(undefined4 *)(param_2 + 0x68),iVar6);
-        if (iVar6 != 0) break;
-        *(undefined4 *)(param_2 + 0x98) = 0x7d;
-        *(undefined4 *)(param_2 + 0x150) = 0;
-        lVar7 = (float)func_00131760();
-        puVar1 = *(undefined4 **)(param_2 + 0x48);
-        *(float *)(param_2 + 0x154) =
-             (float)(lVar7 * (float)*(float *)(param_2 + 0x78) +
-                    (float)*(float *)(param_2 + 0x7c));
-        anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
-        func_00046F90(*(undefined4 *)(param_2 + 0x68),**(undefined4 **)(param_2 + 0x4c),D_001E461C,
-                       *(undefined4 *)(param_2 + 0x88),0x41200000,0);
-      case 0x7d:
-        fVar2 = D_001E461C + *(float *)(param_2 + 0x150);
-        *(float *)(param_2 + 0x150) = fVar2;
-        if (((*(float *)(param_2 + 0x154) <= fVar2) &&
-            (cVar3 = func_000471B0(*(undefined4 *)(param_2 + 0x68),param_2 + 0x138,0), cVar3 != '\0'))
-           && (cVar3 = func_0004F9B0(param_1,param_2,0), cVar3 != '\0')) {
-          *(undefined4 *)(param_2 + 0x98) = 0x7b;
-          return;
-        }
-        if (((*(byte *)(param_1 + 0x10) & 0x20) == 0) || (*(int *)(param_2 + 4) == 0)) {
-          iVar6 = anim_is_playing(param_1 + 100);
-          if (iVar6 == 0) {
-            puVar1 = *(undefined4 **)(param_2 + 0x48);
-            anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
-          }
-          iVar6 = func_0004F910(param_1,param_2,*(undefined4 *)(param_2 + 0x68));
-          if (iVar6 == 2) {
-            iVar6 = param_2 + 0x138;
-            func_00045CC0(*(undefined4 *)(param_2 + 0x68),iVar6);
-            func_00045D00(*(undefined4 *)(param_2 + 0x68),iVar6);
-            func_00045C20(*(undefined4 *)(param_2 + 0x68),1,0);
-            iVar6 = func_00046730(*(undefined4 *)(param_2 + 0x68),iVar6);
-            if (iVar6 == 0) {
-              func_00046F90(*(undefined4 *)(param_2 + 0x68),**(undefined4 **)(param_2 + 0x4c),
-                             D_001E461C,*(float *)(param_2 + 0x88) * D_001D27EC,0x41200000,0);
-              func_0004ECC0(param_1,param_2);
-              break;
-            }
-            *(undefined4 *)(param_2 + 0x98) = 0x79;
-          }
-          else if (iVar6 == 3) {
-            *(undefined4 *)(param_2 + 0x98) = 0x80;
-            lVar7 = (float)
-                    func_00047510(*(undefined4 *)(*(int *)(param_2 + 0x68) + 0x608),
-                                   *(undefined4 *)(*(int *)(param_2 + 0x68) + 0x610));
-            *(float *)(param_2 + 0x130) = (float)lVar7;
-            func_0004ECC0(param_1,param_2);
-            break;
-          }
-          func_0004ECC0(param_1,param_2);
-        }
-        else {
-          func_00047040(*(undefined4 *)(param_2 + 0x68));
-          *(undefined4 *)(param_2 + 0x98) = 0x79;
-        }
-        break;
-      case 0x7e:
-        iVar6 = anim_is_playing(param_1 + 100);
-        if (iVar6 == 0) {
-          *(undefined4 *)(*(int *)(param_2 + 0x68) + 0x600) = 0;
-          iVar6 = param_2 + 0x138;
-          func_00045CC0(*(undefined4 *)(param_2 + 0x68),iVar6);
-          func_00045D00(*(undefined4 *)(param_2 + 0x68),iVar6);
-          func_00045C20(*(undefined4 *)(param_2 + 0x68),1,0);
-          iVar5 = func_00046730(*(undefined4 *)(param_2 + 0x68),local_5c);
-          if (iVar5 == 0) {
-            *(undefined4 *)(*(int *)(param_2 + 0x68) + 0x600) = 0;
-            *(undefined4 *)(param_2 + 0x150) = 0;
-            lVar7 = (float)func_00131760();
-            *(float *)(param_2 + 0x154) =
-                 (float)(lVar7 * (float)*(float *)(param_2 + 0x78) +
-                        (float)*(float *)(param_2 + 0x7c));
-            func_00046F90(*(undefined4 *)(param_2 + 0x68),**(undefined4 **)(param_2 + 0x4c),
-                           D_001E461C,*(float *)(param_2 + 0x88) * D_001D27EC,0x41200000,0);
-            puVar1 = *(undefined4 **)(param_2 + 0x48);
-            anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
-            *(undefined4 *)(param_2 + 0x98) = 0x7d;
-          }
-          else {
-            func_001100A0(*(undefined4 *)(param_1 + 0x2c),&local_6c);
-            cVar3 = func_00045E00(*(undefined4 *)(param_2 + 0x68),param_2 + 0x9c,iVar6,local_6c + 0x20,
-                                   **(undefined4 **)(param_2 + 0x4c),0,*(undefined4 *)(param_2 + 0x88),0
-                                  );
-            if (cVar3 == '\0') {
-              puVar1 = *(undefined4 **)(param_2 + 0x48);
-              *(undefined4 *)(param_2 + 0x98) = 0x7f;
-              anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3e4ccccd);
-            }
-            else {
-              *(undefined4 *)(param_2 + 0x98) = 0x81;
-            }
-          }
-        }
-        break;
-      case 0x7f:
-        iVar6 = anim_is_playing(param_1 + 100);
-        if (iVar6 == 0) {
-          puVar1 = *(undefined4 **)(param_2 + 0x48);
-          anim_play(param_1 + 100,2,*puVar1,puVar1[1],puVar1[2],0x3dcccccd);
-        }
-        cVar3 = func_0004F750(param_1,param_2);
-        if (cVar3 == '\0') break;
-        goto LAB_00002dbe;
-      case 0x80:
-        lVar7 = (float)
-                func_00012070(*(undefined4 *)(param_2 + 0x158),*(undefined4 *)(param_2 + 0x130));
-        if (*(char *)(param_2 + 0x12d) == '\0') {
-          lVar7 = lVar7 * (float)D_001D27EC;
-        }
-        if ((float)D_001D35A0 < lVar7) {
-          *(float *)(param_2 + 0x158) = *(float *)(param_2 + 0x158) + D_001D35A0;
-          break;
-        }
-        if (lVar7 < (float)D_001D359C) {
-          *(float *)(param_2 + 0x158) = *(float *)(param_2 + 0x158) - D_001D35A0;
-          break;
-        }
-        *(undefined4 *)(*(int *)(param_2 + 0x68) + 0x600) = 0;
-        *(undefined4 *)(param_2 + 0x158) = *(undefined4 *)(param_2 + 0x130);
-    LAB_00002dbe:
-        *(undefined4 *)(param_2 + 0x98) = 0x7c;
-        break;
-      case 0x81:
-        func_0004FE30(param_1,param_2);
-        break;
-      case 0x82:
-        func_0004FEC0(param_1,param_2);
-        break;
-      case 0x83:
-        func_0004FF10(param_1,param_2);
+void func_00050130(GuardObject *obj, GuardState *s)
+{
+  extern float D_001E461C;
+  float func_00131760(void);
+  unsigned int func_00131310(void);
+  void func_000A22B0(char *, int, int, int, float, float);
+  int func_000A2370(char *);
+  void func_00045CC0(GuardPath *, GuardVec *);
+  void func_00045D00(GuardPath *, GuardVec *);
+  void func_00045C20(GuardPath *, int, int);
+  int func_00046730(GuardPath *, GuardVec *);
+  void func_00046F90(GuardPath *, float, float, float, float, int);
+  bool func_000471B0(GuardPath *, GuardVec *, int);
+  void func_00047040(GuardPath *);
+  float func_00047510(float, float);
+  float func_00012070(float, float);
+  bool func_00045E00(GuardPath *, char *, GuardVec *, char *, float, int, float, int);
+  bool func_0004F9B0(GuardObject *, GuardState *, int);
+  int func_0004F910(GuardObject *, GuardState *, GuardPath *);
+  void func_0004ECC0(GuardObject *, GuardState *);
+  void func_0004FE30(GuardObject *, GuardState *);
+  void func_0004FEC0(GuardObject *, GuardState *);
+  void func_0004FF10(GuardObject *, GuardState *);
+  bool func_0004F750(GuardObject *, GuardState *);
+  void func_001100A0(int, char **);
+  void func_0012F120(GuardMatrix *);
+  void func_000475E0(GuardMatrix *, GuardVec *, GuardVec *, float, GuardVec *);
+  void func_0004F0F0(GuardObject *, GuardMatrix *, GuardState *);
+  void func_001105E0(int, GuardMatrix *, int);
+  void func_0004F310(GuardObject *, GuardState *);
+  __declspec(align(16)) GuardMatrix matrix;
+  GuardAnim *anim;
+
+  switch (s->state) {
+  case 0x79:
+    s->path->step = 0;
+    s->timer = 0;
+    s->wait = func_00131760() * s->waitRange + s->waitMin;
+    anim = s->idleAnim;
+    if (anim) {
+      s->state = 0x7a;
+      func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+      s->wait *= 0.5f;
+      func_00045CC0(s->path, &s->goal);
+      func_00045D00(s->path, &s->goal);
+    } else {
+      anim = s->walkAnim;
+      s->state = 0x7c;
+      func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+    }
+    break;
+  case 0x7a:
+    if (!(obj->flags & 0x20))
+      s->timer = D_001E461C + s->timer;
+    if (s->timer >= s->wait) {
+      if (!(func_00131310() & 1) && func_0004F9B0(obj, s, 0)) {
+        s->state = 0x7b;
+      } else {
+        anim = s->walkAnim;
+        s->state = 0x7c;
+        func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+        s->timer = 0;
+        s->wait = func_00131760() * s->waitRange + s->waitMin;
       }
-      func_0012F120(local_50);
-      local_68 = *(undefined4 *)(param_1 + 0xe8);
-      local_60 = *(undefined4 *)(param_1 + 0xf0);
-      local_64 = 0;
-      func_000475E0(local_50,&local_68,param_2 + 0x138,*(undefined4 *)(param_2 + 0x158),param_2 + 0x144
-                    );
-      func_0004F0F0(param_1,local_50,param_2);
-      func_001105E0(*(undefined4 *)(param_1 + 0x2c),local_50,1);
-      if (*(char *)(param_1 + 0x174) != '\0') {
-        func_0004F310(param_1,param_2);
+    }
+    break;
+  case 0x7b:
+    if (!func_000A2370(obj->anim)) {
+      if (func_00131310() % 3 == 0 && s->idleAnim) {
+        s->state = 0x79;
+      } else {
+        anim = s->walkAnim;
+        s->state = 0x7c;
+        func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+        s->path->step = 0;
       }
+    }
+    break;
+  case 0x7c:
+    s->path->step = 0;
+    func_00045CC0(s->path, &s->goal);
+    func_00045D00(s->path, &s->goal);
+    func_00045C20(s->path, 1, 0);
+    if (func_00046730(s->path, &s->goal))
+      break;
+    s->state = 0x7d;
+    s->timer = 0;
+    s->wait = func_00131760() * s->waitRange + s->waitMin;
+    anim = s->walkAnim;
+    func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+    func_00046F90(s->path, *s->speed, D_001E461C, s->turnRate, 10.0f, 0);
+  case 0x7d:
+    s->timer = D_001E461C + s->timer;
+    if (s->timer >= s->wait && func_000471B0(s->path, &s->goal, 0) && func_0004F9B0(obj, s, 0)) {
+      s->state = 0x7b;
       return;
     }
+    if ((obj->flags & 0x20) && s->idleAnim) {
+      func_00047040(s->path);
+      s->state = 0x79;
+      break;
+    }
+    if (!func_000A2370(obj->anim)) {
+      anim = s->walkAnim;
+      func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+    }
+    switch (func_0004F910(obj, s, s->path)) {
+    case 3:
+      s->state = 0x80;
+      s->targetHeading = func_00047510(s->path->dir.x, s->path->dir.z);
+      break;
+    case 2:
+      func_00045CC0(s->path, &s->goal);
+      func_00045D00(s->path, &s->goal);
+      func_00045C20(s->path, 1, 0);
+      if (!func_00046730(s->path, &s->goal))
+        func_00046F90(s->path, *s->speed, D_001E461C, s->turnRate * 0.5f, 10.0f, 0);
+      else
+        s->state = 0x79;
+      break;
+    }
+    func_0004ECC0(obj, s);
+    break;
+  case 0x80: {
+    float turn = func_00012070(s->heading, s->targetHeading);
+    if (!s->fastTurn)
+      turn *= 0.5f;
+    if (turn > 0.16f) {
+      s->heading += 0.16f;
+    } else if (turn < -0.16f) {
+      s->heading -= 0.16f;
+    } else {
+      s->path->step = 0;
+      s->heading = s->targetHeading;
+      s->state = 0x7c;
+    }
+    break;
+  }
+  case 0x7e:
+    if (!func_000A2370(obj->anim)) {
+      GuardVec next;
+      s->path->step = 0;
+      func_00045CC0(s->path, &s->goal);
+      func_00045D00(s->path, &s->goal);
+      func_00045C20(s->path, 1, 0);
+      if (!func_00046730(s->path, &next)) {
+        s->path->step = 0;
+        s->timer = 0;
+        s->wait = func_00131760() * s->waitRange + s->waitMin;
+        func_00046F90(s->path, *s->speed, D_001E461C, s->turnRate * 0.5f, 10.0f, 0);
+        anim = s->walkAnim;
+        func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+        s->state = 0x7d;
+      } else {
+        char *node;
+        func_001100A0(obj->model, &node);
+        if (!func_00045E00(s->path, s->pad9C, &s->goal, node + 0x20, *s->speed, 0, s->turnRate, 0)) {
+          anim = s->walkAnim;
+          s->state = 0x7f;
+          func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+        } else {
+          s->state = 0x81;
+        }
+      }
+    }
+    break;
+  case 0x81:
+    func_0004FE30(obj, s);
+    break;
+  case 0x82:
+    func_0004FEC0(obj, s);
+    break;
+  case 0x83:
+    func_0004FF10(obj, s);
+    break;
+  case 0x7f:
+    if (!func_000A2370(obj->anim)) {
+      anim = s->walkAnim;
+      func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.1f);
+    }
+    if (func_0004F750(obj, s))
+      s->state = 0x7c;
+    break;
+  }
+
+  func_0012F120(&matrix);
+  GuardVec pos;
+  pos.x = obj->pos.x;
+  pos.z = obj->pos.z;
+  pos.y = 0.0f;
+  func_000475E0(&matrix, &pos, &s->goal, s->heading, &s->offset);
+  func_0004F0F0(obj, &matrix, s);
+  func_001105E0(obj->model, &matrix, 1);
+  if (obj->shadow)
+    func_0004F310(obj, s);
+}
