@@ -32,10 +32,40 @@ int func_0012F730(...);
 int func_0012F7A0(...);
 int func_0012F420(...);
 int func_0012F250(...);
-int func_00112250(...);
-int func_00069540(...);
-int func_0011AFD0(...);
+bool func_00112250(...);
+int func_00069540(SweepVec *, float, SweepList *, int *);
+bool func_0011AFD0(...);
 int func_001105E0(...);
+/* A model gliding towards its target position, rotation (degrees) and parent. */
+struct Glide {
+    char unk0[0xc];
+    int *frame;
+    SweepMatrix base;
+    SweepVec offset, offsetTarget, offsetSpeed;
+    SweepVec angle, angleTarget;
+    float angleSpeed;
+    bool solid;
+    int parent;
+};
+#define GLIDE_OFFSET(axis) \
+    glide->offset.axis += glide->offsetSpeed.axis; \
+    if (glide->offsetSpeed.axis > D_001D27B8) { \
+        if (glide->offset.axis >= glide->offsetTarget.axis) glide->offset.axis = glide->offsetTarget.axis; \
+        else done = false; \
+    } else { \
+        if (glide->offset.axis <= glide->offsetTarget.axis) glide->offset.axis = glide->offsetTarget.axis; \
+        else done = false; \
+    }
+#define GLIDE_ANGLE(axis) \
+    if (glide->angle.axis > glide->angleTarget.axis) { \
+        glide->angle.axis -= glide->angleSpeed; \
+        if (glide->angle.axis < glide->angleTarget.axis) glide->angle.axis = glide->angleTarget.axis; \
+        else done = false; \
+    } else { \
+        glide->angle.axis += glide->angleSpeed; \
+        if (glide->angle.axis > glide->angleTarget.axis) glide->angle.axis = glide->angleTarget.axis; \
+        else done = false; \
+    }
 extern int* D_00324BA4;
 extern int* g_player;
 extern float D_001D27B8;
