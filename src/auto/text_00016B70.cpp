@@ -1,5 +1,6 @@
 #include "common.h"
 #include <xmmintrin.h>
+#include <string.h>
 #include "ghidra.h"
 #include "spawner_18200.h"
 
