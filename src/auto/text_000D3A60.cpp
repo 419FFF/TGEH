@@ -70,6 +70,20 @@ static __forceinline void place_model_000D3A60(int model)
     func_00110000(model);
 }
 
+/* func_000D3780's body as it is in text_000D2FF0.cpp. */
+static inline void place_plain_000D3A60(int model)
+{
+  __declspec(align(16)) float world[16];
+  __declspec(align(16)) float root[16];
+  func_00110060(D_0031ACB0, root);
+  func_00110060(model, world);
+  world[12] = root[12];
+  world[13] = root[13] - D_001D3418;
+  world[14] = root[14];
+  func_001105E0(model, world, 0);
+  func_00110000(model);
+}
+
 #pragma optimize("y", on)
 void func_000D3A60(void)
 {
