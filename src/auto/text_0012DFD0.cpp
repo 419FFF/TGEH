@@ -1079,21 +1079,20 @@ bool _func_0012FF40(float *out, void *src)
   __declspec(align(16)) float m[4][4];
   __declspec(align(16)) float inv[4][4];
   Row4 t;
-  int i, j, k, p;
+  unsigned int i, j, k, p;
   func_00011CB0((float *)m, src);
-  inv[0][0] = 1.0f; inv[0][1] = 0.0f; inv[0][2] = 0.0f; inv[0][3] = 0.0f;
-  inv[1][0] = 0.0f; inv[1][1] = 1.0f; inv[1][2] = 0.0f; inv[1][3] = 0.0f;
-  inv[2][0] = 0.0f; inv[2][1] = 0.0f; inv[2][2] = 1.0f; inv[2][3] = 0.0f;
-  inv[3][0] = 0.0f; inv[3][1] = 0.0f; inv[3][2] = 0.0f; inv[3][3] = 1.0f;
+  inv[0][1] = inv[0][2] = inv[0][3] = inv[1][0] = inv[1][2] = inv[1][3] =
+    inv[2][0] = inv[2][1] = inv[2][3] = inv[3][0] = inv[3][1] = inv[3][2] = 0.0f;
+  inv[0][0] = inv[1][1] = inv[2][2] = inv[3][3] = 1.0f;
   for (i = 0; i < 4; i++) {
     p = i;
     for (j = i + 1; j < 4; j++) {
-      if (fabs(m[p][i]) < fabs(m[j][i])) p = j;
+      if (fabs(m[j][i]) > fabs(m[p][i])) p = j;
     }
     t = *(Row4 *)m[p]; *(Row4 *)m[p] = *(Row4 *)m[i]; *(Row4 *)m[i] = t;
     t = *(Row4 *)inv[p]; *(Row4 *)inv[p] = *(Row4 *)inv[i]; *(Row4 *)inv[i] = t;
     if (m[i][i] == D_001DF1B0) return false;
-    float s = D_001D27B0 / m[i][i];
+    float s = 1.0f / *(volatile float *)&m[i][i];
     for (k = 0; k < 4; k++) { inv[i][k] *= s; m[i][k] *= s; }
     for (j = 0; j < 4; j++) {
       if (j != i) {
@@ -1109,7 +1108,22 @@ bool _func_0012FF40(float *out, void *src)
       }
     }
   }
-  for (i = 0; i < 16; i++) out[i] = ((float *)inv)[i];
+  out[0] = inv[0][0];
+  out[1] = inv[0][1];
+  out[2] = inv[0][2];
+  out[3] = inv[0][3];
+  out[4] = inv[1][0];
+  out[5] = inv[1][1];
+  out[6] = inv[1][2];
+  out[7] = inv[1][3];
+  out[8] = inv[2][0];
+  out[9] = inv[2][1];
+  out[10] = inv[2][2];
+  out[11] = inv[2][3];
+  out[12] = inv[3][0];
+  out[13] = inv[3][1];
+  out[14] = inv[3][2];
+  out[15] = inv[3][3];
   return true;
 }
 void func_001304A0(float *a, float *m)
