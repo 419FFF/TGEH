@@ -25,7 +25,10 @@ void func_00021430(int param_1, char param_2)
 }
 
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 char func_00012360(int, int, int, float *, unsigned int);
+bool func_00012360(int, Vector21500 *, int, float *, unsigned char);
 static __inline char hit21500(int o, float *m, float radius) { return func_00012360(o, o + 0xe8, *(int *) (o + 0xf4), m, (unsigned int) radius); }
 
 void func_00021500(int o)
