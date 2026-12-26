@@ -91,7 +91,14 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
   char func_00106150(Grid *, int, int);
   void func_00047040(Level *);
   Actor *actor = (Actor *) actorAddr;
-  Vec3 diff;
+  struct Delta : Vec3
+  {
+    Delta(const Vec3 &a, const Vec3 &b)
+    {
+      void func_0012E6D0(void *, const void *, const Vec3 *);
+      func_0012E6D0(this, &a, &b);
+    }
+  };
   Vec3 step;
   Cell cell;
   Grid *grid;
@@ -116,13 +123,13 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
           {
             grid = grid->links[i];
             break;
-            tried = false;
           }
         }
 
         if (actor->level->grid != grid)
         {
-          func_0012E6D0(&diff, &grid->origin, &actor->level->grid->origin);
+          Delta diff(grid->origin, actor->level->grid->origin);
+          tried = false;
           while (1)
           {
             if (func_00131210(diff.x) > func_00131210(diff.z))
