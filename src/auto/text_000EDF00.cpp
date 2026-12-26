@@ -825,68 +825,59 @@ void func_000F0240(int *a, int *b, int c)
     case 2:
       *a = 3;
       if (D_0031125C)
-    {
-      *b = 8;
-      return;
-    }
-      if (D_00310FA8)
-    {
-      *b = 7;
-      *a = 3;
-      return;
-    }
-      *b = (D_00310CF4 != 0) + 5;
-      return;
-
+        *b = 8;
+      else if (D_00310FA8)
+        *b = 7;
+      else if (D_00310CF4)
+        *b = 6;
+      else
+        *b = 5;
+      break;
     case 3:
       *a = 4;
-      if (!D_0031125C)
-    {
-      if (!D_00310FA8)
-      {
-        *b = (D_00310CF4 != 0) + 5;
-        return;
-      }
-      goto l7;
-    }
-      goto l8;
-
+      if (D_0031125C)
+        *b = 8;
+      else if (D_00310FA8)
+        *b = 7;
+      else if (D_00310CF4)
+        *b = 6;
+      else
+        *b = 5;
+      break;
     case 4:
       *a = 5;
       *b = 3;
-      return;
-
+      break;
     case 5:
-      *a = (D_00310CF4) ? (6) : (3);
+      if (D_00310CF4)
+        *a = 6;
+      else
+        *a = 3;
       *b = 4;
-      return;
-
+      break;
     case 6:
-      *a = ((D_00310FA8 != 0) * 4) + 3;
+      if (D_00310FA8)
+        *a = 7;
+      else
+        *a = 3;
       *b = 5;
-      return;
-
+      break;
     case 7:
-      *a = (D_0031125C) ? (8) : (3);
+      if (D_0031125C)
+        *a = 8;
+      else
+        *a = 3;
       *b = 6;
-      return;
-
+      break;
     case 8:
       *a = 3;
-      l7:
-    *b = 7;
-
-      return;
-
+      *b = 7;
+      break;
     case 9:
       *a = 2;
-      l8:
-    *b = 8;
-
-      return;
-
+      *b = 8;
+      break;
   }
-
 }
 
 extern int D_003246E0;
@@ -1526,7 +1517,7 @@ static __declspec(noinline) void func_000EFBE0(bool a)
     D_00324668 = 0xc;
     D_003246D8 = 2;
     D_00324694 = 0xd;
-    *(float *)&D_003246D4 = 0.0f;
+    D_003246D4 = 0.0f;
     func_00100BC0(D_00313A78 * 0.1f);
     func_00100C10(D_00313A7C * 0.1f);
     func_00100BE0(D_00313A7A * 0.1f);
@@ -1535,7 +1526,7 @@ static __declspec(noinline) void func_000EFBE0(bool a)
     D_00324668 = 0xc;
     D_003246D8 = 2;
     D_00324694 = 0xd;
-    *(float *)&D_003246D4 = 0.0f;
+    D_003246D4 = 0.0f;
   } else {
     short w;
     if (D_00307D08->btn[D_00313A6C].w != 0 || (w = D_00307D08->btn[D_00313A64].w) == 1) {
@@ -1545,8 +1536,8 @@ static __declspec(noinline) void func_000EFBE0(bool a)
       if (++D_00324700 > 2)
         D_00324700 = 0;
     } else {
-      int up = 0;
-      int down = 0;
+      int up = false;
+      bool down = false;
       if (D_00307D08->btn[D_00313B38].x != 0.0f || -D_00307D08->btn[D_00313B10].z > D_00307D08->btn[D_00313B10].x)
         up = 1;
       if (D_00307D08->btn[D_00313AC0].x != 0.0f || D_00307D08->btn[D_00313B10].x > D_00307D08->btn[D_00313B10].z)
