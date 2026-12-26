@@ -412,9 +412,10 @@
       f = 0.005f + f;
       D_0031FD18[i] = f;
       if (f > D_001D7B70) {
-        D_0031FD18[i] = 0.0f;
-        D_0031FDE8[i] = 0;
-        if (i == 0) {
+#ifndef OFF3
+#define OFF3 D_0031FD18[i] = 0.0f; D_0031FDE8[i] = 0; if (i == 0) {
+#endif
+        OFF3
           LIGHT(D_0031FCEC, D_0031FD68, 0);
           func_000DEC50(3, 6, 9, 0);
           FADE_DOOR4();
