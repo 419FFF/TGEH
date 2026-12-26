@@ -7,6 +7,14 @@ extern "C" unsigned int __cdecl strlen(const char *);
 #pragma intrinsic(memcpy, strlen)
 
 extern "C" void *memset(void *, int, unsigned int);
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+struct Glyph_105990 { char code; float x, y, w, h; char pad[3]; unsigned char alpha; };
+static __forceinline void PlaceGlyph(Glyph_105990 *g, float *uv, float *col)
+{
+    void func_0011E4A0(float, float, float, float, float *, float *, float *, float);
+    func_0011E4A0(g->x, g->y, g->w, g->h + 10.0f, uv, uv + 2, col, 1.0f);
+}
 
 void func_00105990(void)
 {
