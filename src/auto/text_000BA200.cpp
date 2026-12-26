@@ -93,7 +93,9 @@ struct KartBA3A0 {
 struct RaceBA3A0 {
     float dist[10];             // 0x000
     KartBA3A0 karts[4];         // 0x028
-    char pad7e8[0x14];
+    char pad7e8[0xc];
+    int player;                 // 0x7f4
+    int pad7f8;
     int boosts;                 // 0x7fc
     char pad800[0x1c];
     int current;                // 0x81c
