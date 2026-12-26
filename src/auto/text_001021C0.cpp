@@ -177,53 +177,36 @@ void func_00102470(void) {
 }
 
 void func_00102480(int a, int b) {
+    struct Obj {
+        char pad[0xb6];
+        unsigned short flags;
+        int handle;
+        int extra[4];
+        bool get4() { return (flags >> 4) & 1; }
+        bool get5() { return (flags >> 5) & 1; }
+        void set4(bool on) { if (on) flags |= 0x10; else flags &= ~0x10; }
+        void set5(bool on) { if (on) flags |= 0x20; else flags &= ~0x20; }
+    };
+    Obj *p = (Obj *)a;
+    Obj *q = (Obj *)b;
     int t;
-    unsigned short fa, fb, saved;
-    unsigned char ba, bb;
+    int i;
+    bool on;
 
-    t = *(int *)(a + 0xb8);
-    *(int *)(a + 0xb8) = *(int *)(b + 0xb8);
-    *(int *)(b + 0xb8) = t;
-    t = *(int *)(a + 0xbc);
-    *(int *)(a + 0xbc) = *(int *)(b + 0xbc);
-    *(int *)(b + 0xbc) = t;
-    t = *(int *)(a + 0xc0);
-    *(int *)(a + 0xc0) = *(int *)(b + 0xc0);
-    *(int *)(b + 0xc0) = t;
-    t = *(int *)(a + 0xc4);
-    *(int *)(a + 0xc4) = *(int *)(b + 0xc4);
-    *(int *)(b + 0xc4) = t;
-    t = *(int *)(a + 0xc8);
-    *(int *)(a + 0xc8) = *(int *)(b + 0xc8);
-    *(int *)(b + 0xc8) = t;
-    fa = *(unsigned short *)(b + 0xb6);
-    fb = *(unsigned short *)(a + 0xb6);
-    saved = fb;
-    ba = (unsigned char)(fa >> 4);
-    bb = (unsigned char)(((unsigned char)fb >> 4) & 1);
-    if (ba & 1)
-        saved = (unsigned short)(saved | 0x10);
-    else
-        saved = (unsigned short)(saved & 0xffef);
-    *(unsigned short *)(a + 0xb6) = saved;
-    if (bb)
-        *(unsigned char *)(b + 0xb6) |= 0x10;
-    else
-        *(unsigned char *)(b + 0xb6) &= 0xef;
-    fb = *(unsigned short *)(a + 0xb6);
-    fa = *(unsigned short *)(b + 0xb6);
-    saved = fb;
-    ba = (unsigned char)(fa >> 5);
-    bb = (unsigned char)(((unsigned char)fb >> 5) & 1);
-    if (ba & 1)
-        saved = (unsigned short)(saved | 0x20);
-    else
-        saved = (unsigned short)(saved & 0xffdf);
-    *(unsigned short *)(a + 0xb6) = saved;
-    if (bb)
-        *(unsigned char *)(b + 0xb6) |= 0x20;
-    else
-        *(unsigned char *)(b + 0xb6) &= 0xdf;
+    t = p->handle;
+    p->handle = q->handle;
+    q->handle = t;
+    for (i = 0; i < 4; i++) {
+        t = p->extra[i];
+        p->extra[i] = q->extra[i];
+        q->extra[i] = t;
+    }
+    on = q->get4();
+    q->set4(p->get4());
+    p->set4(on);
+    on = q->get5();
+    q->set5(p->get5());
+    p->set5(on);
 }
 
 void func_00128C00(int);
