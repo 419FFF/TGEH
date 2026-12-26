@@ -2,7 +2,8 @@
 #include "common.h"
 #include <xmmintrin.h>
 extern "C" void *memcpy(void *, const void *, unsigned int);
-#pragma intrinsic(memcpy)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(memcpy, _ReadWriteBarrier)
 struct Chan122 { float value; int pad4; int target; float limit; short over; short hit; float timer; };
 struct Trig122 { int pad0; char done; char pad5[3]; float weight; float start; float length; };
 struct Anim122 { unsigned char flags; char pad1[3]; int mode; int pad8; unsigned int count; Chan122 *chans; unsigned int ntrig; Trig122 *trigs; unsigned int cap; unsigned int pos; char *buf; };
