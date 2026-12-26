@@ -94,14 +94,15 @@ extern int D_003251A8;
     *(float *)((char *)&D_00314504 + i * 0x1f0) = 0.0f; \
     SLOT(D_00314508, i) = *(int *)&v[1]; \
     *(float *)((char *)&D_0031450C + i * 0x1f0) = -func_00131220(v[0] * v[0] + v[2] * v[2]); \
-    if (i == 0) \
+    if (i == 0) { \
       func_00131990(&D_001D92F0); \
-    else if (i == 1) \
+    } else if (i == 1) { \
       func_00131990(&D_001D92DC); \
-    else if (i == 2) \
+    } else if (i == 2) { \
       func_00131990(&D_001D92C8); \
-    else if (i == 3) \
+    } else if (i == 3) { \
       func_00131990(&D_001D92B4); \
+    } \
     SLOT(D_00314510, i) = func_000A1BB0(SLOT(D_0031441C, i), &D_001D92A4); \
     SLOT(D_00314514, i) = func_000A1BB0(SLOT(D_0031441C, i), &D_001D9294); \
     SLOT(D_00314518, i) = func_000A1BB0(SLOT(D_0031441C, i), &D_001D9284); \
