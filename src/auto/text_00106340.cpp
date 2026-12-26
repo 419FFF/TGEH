@@ -69,27 +69,12 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma optimize("y", on)
 void func_001064C0(int self, int object, unsigned char clear, unsigned char set, unsigned char mapClear, unsigned char mapSet, float scale, int transform)
 {
-  struct Vec {
-    float x, y, z;
-    void operator*=(float s) { x *= s; y *= s; z *= s; }
-  };
-  struct Vec4 { float x, y, z, w; };
-  struct Grid { char unk0[0x68]; int width; int height; char unk70[0x54]; unsigned char *flags; };
-  struct Cell { unsigned short id; unsigned char flags; unsigned char pad; };
-  struct Cells { int unk0; Cell *data; };
-  struct Map {
-    int unk0; Grid *grid; int size; int x; int y; int x0; int y0; int x1; int y1; Cells *cells;
-    void ToCell(int cx, int cy, int *out) { out[0] = cx - x0; out[1] = cy - y0; }
-    bool GridContains(int cx, int cy) { return cx >= 0 && cx < grid->width && cy >= 0 && cy < grid->height; }
-    bool Contains(int cx, int cy) { return cx >= 0 && cx < size && cy >= 0 && cy < size; }
-    unsigned char *GridFlags(int index) { return &grid->flags[index]; }
-    unsigned char *CellFlags(int index) { return &cells->data[index].flags; }
-  };
+  typedef NavVec Vec;
   int func_00110060(...), func_00011CB0(...);
   __declspec(align(16)) float matrix[16];
-  Vec corners[4];
-  Vec4 position;
-  Map *map = (Map *)self;
+  NavVec corners[4];
+  NavVec4 position;
+  NavMap *map = (NavMap *)self;
 
   if (!transform)
     func_00110060(*(int *)(object + 0x2c), matrix);
