@@ -27,9 +27,19 @@ __declspec(noinline) float func_00122AF0(float a, float b)
   return x;
 }
 
-static __forceinline float LengthSq122(float x, float y)
+static __forceinline void ShapeStick122(Chan122 *x, Chan122 *y)
 {
-  return x * x + y * y;
+  extern float D_001D27B8;
+  float func_00131220(float);
+  float func_00122AF0(float, float);
+  float len = x->value * x->value + y->value * y->value;
+  if (len > D_001D27B8)
+  {
+    float r = func_00131220(len);
+    float s = func_00122AF0(r, *(float *)&x->target) / r;
+    x->value = s * x->value;
+    y->value = s * y->value;
+  }
 }
 
 void func_00122D70(Anim122 *p)
