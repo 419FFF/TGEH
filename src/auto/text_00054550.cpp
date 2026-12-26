@@ -56,9 +56,9 @@ void _func_00054620(int p1, int p2)
 void func_000546E0(char *a, char *s)
 {
   int func_00110060(...);
-  extern char *g_player;
-  unsigned int enemy_sense_player(...);
-  int anim_play(...);
+  extern char *D_00307DF8;
+  unsigned int func_00047960(...);
+  int func_000A22B0(char *, int, int, int, int, float);
   float func_00131760(...);
   char func_00047260(...);
   int func_00045D00(...);
@@ -67,15 +67,13 @@ void func_000546E0(char *a, char *s)
   int func_0004F660(...);
   extern float D_001E461C;
   char func_0004F9B0(...);
-  int anim_is_playing(...);
+  int func_000A2370(...);
   int func_00046F90(...);
   int func_0004F910(...);
   int func_0004ECC0(...);
   float func_00047510(...);
   float func_00012070(...);
-  extern float D_001D35A0;
-  extern float D_001D359C;
-  float func_00131210(...);
+  float func_00131210(float);
   int func_0004FE30(...);
   int func_0004FEC0(...);
   int func_0004FF10(...);
@@ -85,22 +83,20 @@ void func_000546E0(char *a, char *s)
   int func_001105E0(...);
   int func_0004F310(...);
   __declspec(align(16)) float mat[16];
-  char out[16];
-  char buf[48];
+  __declspec(align(16)) float cam[16];
   char tmp[12];
   int vec[3];
   unsigned int flags;
   int *v;
-  int r;
   char *p;
   float f;
 
-  func_00110060(*(int *)(g_player + 0x2c), buf);
-  flags = enemy_sense_player(a, s + 0x6c, *(int *)(s + 0x90), *(int *)(s + 0x84), 0, 0);
+  func_00110060(*(int *)(D_00307DF8 + 0x2c), cam);
+  flags = func_00047960(a, s + 0x6c, *(int *)(s + 0x90), *(int *)(s + 0x84), 0, 0);
   switch (*(int *)(s + 0x98)) {
   case 0x57:
     v = *(int **)(s + 4);
-    anim_play(a + 100, 2, v[0], v[1], v[2], 0x3e4ccccd);
+    func_000A22B0(a + 100, 2, v[0], v[1], v[2], 0.2f);
     *(int *)(s + 0x98) = 0x58;
     *(int *)(s + 0x150) = 0;
     *(float *)(s + 0x154) = func_00131760() * *(float *)(s + 0x78) + *(float *)(s + 0x7c);
@@ -113,7 +109,7 @@ void func_000546E0(char *a, char *s)
         func_00045D00(*(int *)(s + 0x68), p);
         func_00045CC0(*(int *)(s + 0x68), p);
         func_00045C20(*(int *)(s + 0x68), 1, 0);
-        if (func_0004F660(a, s, p, out) == 0) {
+        if (func_0004F660(a, s, p, &cam[12]) == 0) {
           *(int *)(s + 0x98) = 0x5a;
           break;
         }
@@ -130,7 +126,7 @@ void func_000546E0(char *a, char *s)
     }
     break;
   case 0x59:
-    if (anim_is_playing(a + 100) == 0) {
+    if (func_000A2370(a + 100) == 0) {
       *(int *)(s + 0x98) = 0x57;
     }
     if (flags & 3) {
@@ -139,7 +135,7 @@ void func_000546E0(char *a, char *s)
         func_00045D00(*(int *)(s + 0x68), p);
         func_00045CC0(*(int *)(s + 0x68), p);
         func_00045C20(*(int *)(s + 0x68), 1, 0);
-        if (func_0004F660(a, s, p, out) == 0) {
+        if (func_0004F660(a, s, p, &cam[12]) == 0) {
           *(int *)(s + 0x98) = 0x5a;
         }
       }
@@ -150,9 +146,9 @@ void func_000546E0(char *a, char *s)
     func_00045D00(*(int *)(s + 0x68), p);
     func_00045CC0(*(int *)(s + 0x68), p);
     func_00045C20(*(int *)(s + 0x68), 1, 0);
-    if (func_0004F660(a, s, p, out) == 0) {
+    if (func_0004F660(a, s, p, &cam[12]) == 0) {
       v = *(int **)(s + 0x50);
-      anim_play(a + 100, 2, v[0], v[1], v[2], 0x3e4ccccd);
+      func_000A22B0(a + 100, 2, v[0], v[1], v[2], 0.2f);
       *(int *)(s + 0x98) = 0x5b;
       func_00046F90(*(int *)(s + 0x68), **(int **)(s + 0x54), *(int *)&D_001E461C, *(int *)(s + 0x88), 0x3f000000, 0);
     } else {
@@ -160,38 +156,35 @@ void func_000546E0(char *a, char *s)
     }
     break;
   case 0x5b:
-    r = func_0004F910(a, s, *(int *)(s + 0x68));
-    if (r > 0) {
-      if (r > 2) {
-        if (r == 3) {
-          *(int *)(s + 0x98) = 0x80;
-          *(float *)(s + 0x130) = func_00047510(*(int *)(*(char **)(s + 0x68) + 0x608), *(int *)(*(char **)(s + 0x68) + 0x610));
-          *(char *)(s + 0x12d) = 1;
-          func_0004ECC0(a, s);
-          break;
-        }
+    switch (func_0004F910(a, s, *(int *)(s + 0x68))) {
+    case 1:
+    case 2: {
+      p = s + 0x138;
+      func_00045D00(*(int *)(s + 0x68), p);
+      func_00045CC0(*(int *)(s + 0x68), p);
+      func_00045C20(*(int *)(s + 0x68), 1, 0);
+      int r = func_0004F660(a, s, p, &cam[12]);
+      if (r == 0) {
+        func_00046F90(*(int *)(s + 0x68), **(int **)(s + 0x54), *(int *)&D_001E461C, *(int *)(s + 0x88), 0x3f000000, r);
       } else {
-        p = s + 0x138;
-        func_00045D00(*(int *)(s + 0x68), p);
-        func_00045CC0(*(int *)(s + 0x68), p);
-        func_00045C20(*(int *)(s + 0x68), 1, 0);
-        r = func_0004F660(a, s, p, out);
-        if (r == 0) {
-          func_00046F90(*(int *)(s + 0x68), **(int **)(s + 0x54), *(int *)&D_001E461C, *(int *)(s + 0x88), 0x3f000000, r);
-          func_0004ECC0(a, s);
-          break;
-        }
+        *(int *)(s + 0x98) = 0x57;
       }
+      break;
     }
-    *(int *)(s + 0x98) = 0x57;
+    case 3:
+      *(int *)(s + 0x98) = 0x80;
+      *(float *)(s + 0x130) = func_00047510(*(int *)(*(char **)(s + 0x68) + 0x608), *(int *)(*(char **)(s + 0x68) + 0x610));
+      *(char *)(s + 0x12d) = 1;
+      break;
+    }
     func_0004ECC0(a, s);
     break;
   case 0x80:
     f = func_00012070(*(int *)(s + 0x158), *(int *)(s + 0x130));
-    if (f > D_001D35A0) {
-      *(float *)(s + 0x158) += D_001D35A0;
-    } else if (f < D_001D359C) {
-      *(float *)(s + 0x158) -= D_001D35A0;
+    if (f > 0.16f) {
+      *(float *)(s + 0x158) += 0.16f;
+    } else if (f < -0.16f) {
+      *(float *)(s + 0x158) -= 0.16f;
     } else {
       *(int *)(*(char **)(s + 0x68) + 0x600) = 0;
       func_00131210(*(float *)(s + 0x158) - *(float *)(s + 0x130));
@@ -200,19 +193,22 @@ void func_000546E0(char *a, char *s)
     }
     break;
   case 0x5c:
-    if (anim_is_playing(a + 100) != 0) break;
+    if (func_000A2370(a + 100) != 0) break;
     v = *(int **)(s + 0x20);
     if (v != 0) {
-      anim_play(a + 100, 1, v[0], v[1], v[2], 0x3e4ccccd);
+      func_000A22B0(a + 100, 1, v[0], v[1], v[2], 0.2f);
       *(int *)(s + 0x98) = 0x5d;
-      break;
+    } else {
+      v = *(int **)(s + 4);
+      func_000A22B0(a + 100, 1, v[0], v[1], v[2], 0.2f);
+      *(int *)(s + 0x98) = 0x5a;
+      *(char *)(a + 0x175) = 0;
     }
-    goto def;
+    break;
   case 0x5d:
-    if (anim_is_playing(a + 100) != 0) break;
-  def:
+    if (func_000A2370(a + 100) != 0) break;
     v = *(int **)(s + 4);
-    anim_play(a + 100, 1, v[0], v[1], v[2], 0x3e4ccccd);
+    func_000A22B0(a + 100, 1, v[0], v[1], v[2], 0.2f);
     *(int *)(s + 0x98) = 0x5a;
     *(char *)(a + 0x175) = 0;
     break;
@@ -224,7 +220,6 @@ void func_000546E0(char *a, char *s)
     break;
   case 0x83:
     func_0004FF10(a, s);
-    break;
   }
   func_0012F120(mat);
   vec[0] = *(int *)(a + 0xe8);
@@ -237,25 +232,3 @@ void func_000546E0(char *a, char *s)
     func_0004F310(a, s);
   }
 }
-void _func_00054CB0(int param_1)
-{
- int _func_000487A0(...); int _func_00116FB0(...); extern int _D_00307D10;
- int *p=*(int **)(param_1+0x110);
- _func_000487A0(_D_00307D10,*(int *)(p+0x68/4));
- _func_00116FB0(p);
-}
-
-void _func_00054CE0(int item,char *object)
-{
- int i; char *p;
- p=*(char **)(object+0x68);
- *(int *)(object+0x98)=0x5e; *(int *)(object+0x174)=0x41200000; *(int *)(object+0x178)=0x40f00000;
- *(unsigned char *)(object+0x12c)=0xff;
- i=0;
- if (*(int *)(*(char **)(p+8)+0xd4)) do {
-   if (item==*(int *)(*(char **)(*(char **)(p+8)+0xd8)+i*8)) *(unsigned char *)(object+0x12c)=i;
-   ++i;
- } while(i!=*(int *)(*(char **)(*(char * volatile *)(object+0x68)+8)+0xd4));
-}
-#pragma optimize("", off)
-
