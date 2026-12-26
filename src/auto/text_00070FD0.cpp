@@ -1,5 +1,6 @@
 /* 5 functions from 0x00070FD0 to 0x00071D46, found by Ghidra. */
 #include "common.h"
+#include "string.h"
 
 #define NAV(m) if (up && D_002FA318 > 0) D_002FA318--; if (dn && D_002FA318 < (m)) D_002FA318++;
 int func_000707B0(int);
@@ -302,5 +303,130 @@ void func_000716C0(void) {
     D_002FA324 = -1;
 }
 
-void __cdecl _func_000716D0(int a, char *b, char *c, char *d) { volatile char buf[0x220]; buf[10]=10; }
+void func_000716D0(const char *title, const char *a, const char *b, const char *c)
+{
+    void func_00120F60(float);
+    void func_00120F70(float);
+    void func_00120F80(int, int);
+    float func_00121A30(const char *);
+    void func_00120E50(float, float);
+    void func_00120EA0(int, int, int, int);
+    void func_00121990(const char *, ...);
+    void func_00070D70(void);
+    void func_0006F4D0(int);
+    extern int D_002FA320;
+    extern void (*D_0032B70C)(void);
+    bool flag = false;
+    float h[4];
+    float &h0 = h[0], &h1 = h[1], &y = h[3];
+    float w[5];
+    int buffer[0x80];
+    char *line = (char *)buffer;
+
+    a = *(const char *volatile *)&a;
+    func_00120F60(0.9f);
+    func_00120F70(0.9f);
+    if (title) h0 = func_00121A30(title); else h0 = 0.0f;
+    if (a) h1 = func_00121A30(a); else h1 = 0.0f;
+    y = (260.0f - h0 + h1) * (1.0f / 3.0f) + h1 + h0;
+    w[0] = title ? func_001219C0(title) : 0.0f;
+    w[1] = a ? func_001219C0(a) : 0.0f;
+    w[2] = b ? func_001219C0(b) : 0.0f;
+    w[3] = c ? func_001219C0(c) : 0.0f;
+    line[0] = 0;
+    if (a) strcpy(line, a);
+    if (b) {
+        strcat(line, " / ");
+        strcat(line, b);
+        w[2] += func_001219C0(" / ");
+    }
+    if (c) {
+        strcat(line, " / ");
+        strcat(line, c);
+        w[3] += func_001219C0(" / ");
+    }
+    w[4] = func_001219C0(line);
+    if (!a && !b && !c)
+        func_00120E50(190.0f, 130.0f);
+    else
+        func_00120E50(190.0f, 130.0f - y * 0.5f + h0 * 0.5f);
+    func_00120EA0(1, 1, 1, 0);
+    if (w[4] > 250.0f) {
+        func_00120F60(0.75f);
+        func_00120F70(0.75f);
+        flag = w[4] > 290.0f ? true : false;
+        func_000598D0(title, a, b, c, line, w);
+        if (flag) {
+            h0 -= h1;
+            func_00120E50(190.0f, 130.0f - y * 0.5f + h0 * 0.5f);
+        }
+    }
+    func_00120F80(0, 0);
+    D_002FA320 = 0;
+    D_0032B70C = func_00070D70;
+    func_00121990(title);
+    D_0032B70C = 0;
+    if (D_002FA320)
+        func_00070FD0();
+    if (flag)
+        y -= h1 + h1;
+    if (a) {
+        if (flag) {
+            func_00120EA0(1, 1, 1, 0);
+            func_00120E50(190.0f, y * 0.5f + 130.0f - h1 * 0.5f);
+        } else {
+            func_00120EA0(0, 1, 1, 0);
+            func_00120E50(190.0f - w[4] * 0.5f, y * 0.5f + 130.0f - h1 * 0.5f);
+        }
+        if (!b && !c) {
+            D_002FA320 = 0;
+            D_0032B70C = func_00070D70;
+            func_00121990(a);
+            D_0032B70C = 0;
+            if (D_002FA320)
+                func_00070FD0();
+        } else {
+            if (D_002FA318 == 0)
+                func_0006F4D0(1);
+            func_00121990("%s", a);
+        }
+        func_0006F4D0(0);
+    }
+    if (b) {
+        if (flag) {
+            func_00120EA0(1, 1, 1, 0);
+            func_00120E50(190.0f, y * 0.5f + 130.0f - h1 * 0.5f + h1);
+        } else {
+            func_00120EA0(0, 1, 1, 0);
+            float yy = y * 0.5f + 130.0f - h1 * 0.5f;
+            float x = 190.0f - w[4] * 0.5f;
+            func_00120E50(x + w[1], yy);
+            func_00121990(" / ");
+            func_00120EA0(0, 1, 1, 0);
+            func_00120E50(func_001219C0(" / ") + x + w[1], yy);
+        }
+        if (D_002FA318 == 1)
+            func_0006F4D0(1);
+        func_00121990("%s", b);
+        func_0006F4D0(0);
+    }
+    if (c) {
+        if (flag) {
+            func_00120EA0(1, 1, 1, 0);
+            func_00120E50(190.0f, y * 0.5f + 130.0f - h1 * 0.5f + (h1 + h1));
+        } else {
+            func_00120EA0(0, 1, 1, 0);
+            float yy = y * 0.5f + 130.0f - h1 * 0.5f;
+            float x = 190.0f - w[4] * 0.5f;
+            func_00120E50(func_001219C0(" ") + x + w[2] + w[1], yy);
+            func_00121990(" / ");
+            func_00120EA0(0, 1, 1, 0);
+            func_00120E50(func_001219C0(" / ") + x + w[2] + w[1], yy);
+        }
+        if (D_002FA318 == 2)
+            func_0006F4D0(1);
+        func_00121990("%s", c);
+        func_0006F4D0(0);
+    }
+}
 
