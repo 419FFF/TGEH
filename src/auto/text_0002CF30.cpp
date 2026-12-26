@@ -6,6 +6,9 @@
 struct S_0002D170_hit { int d[16]; };
 struct ObjectHandle { int object; };
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 struct WalkVec2 { float x, y; };
 struct WalkVec3 { float x, y, z; };
 struct WalkVec4 : WalkVec3 { float w; };
@@ -466,8 +469,7 @@ void func_0002DA10(int a, PathWalker *s)
   void func_0012E750(WalkVec3 *);
   void func_000475E0(char *, WalkVec3 *, WalkVec3 *, float, int);
   void func_00047F00(int, char *, WalkVec3 *, int, int, int, int);
-
-  WalkVec3 up;
+  WalkFrame frame;
 
   if (s->state == 0)
     return;
@@ -488,13 +490,13 @@ void func_0002DA10(int a, PathWalker *s)
   case 1: {
     WalkVec4 dir, pos;
     WalkVec2 facing;
-    CurveEnds ends;
     float node;
     int nearest;
     facing.x = *(float *)(a + 0xf4);
     facing.y = *(float *)(a + 0xfc);
-    s->radius = func_0012E910(&facing) * 2.0f;
+    float radius = func_0012E910(&facing);
     nearest = -1;
+    s->radius = radius * 2.0f;
     if (!s->path->closed) {
       nearest = 0;
     } else {
@@ -514,17 +516,18 @@ void func_0002DA10(int a, PathWalker *s)
       }
     }
     node = (float)nearest;
+    WalkPath *path = s->path;
     s->node = node;
-    func_00048430(s->path, &node, &pos, &dir, 0, 3);
+    func_00048430(path, &node, &pos, &dir, 0, 3);
     dir.y = 0;
     func_0012EA60(&dir);
-    ends.toDir.x = dir.x;
-    ends.toDir.y = dir.z;
-    ends.to.x = pos.x;
-    ends.to.y = pos.z;
-    ends.from.x = s->position.x;
-    ends.from.y = s->position.z;
-    if (func_0012E840(&ends.from, &ends.to) <= 0.01f) {
+    frame.ends.toDir.x = dir.x;
+    frame.ends.toDir.y = dir.z;
+    frame.ends.to.x = pos.x;
+    frame.ends.to.y = pos.z;
+    frame.ends.from.x = s->position.x;
+    frame.ends.from.y = s->position.z;
+    if (func_0012E840(&frame.ends.from, &frame.ends.to) <= 0.01f) {
       s->state = 3;
       s->heading = func_00047510(dir.x, dir.z);
       s->target.x = pos.x;
@@ -538,18 +541,17 @@ void func_0002DA10(int a, PathWalker *s)
     dir.z = s->forward.z;
     dir.y = 0;
     func_0012EA60(&dir);
-    ends.fromDir.x = dir.x;
-    ends.fromDir.y = dir.z;
-    ends.radius = s->radius;
+    frame.ends.fromDir.x = dir.x;
+    frame.ends.fromDir.y = dir.z;
+    frame.ends.radius = s->radius;
     s->heading = func_00047510(dir.x, dir.z);
-    func_00059610(s->curve, &ends);
+    func_00059610(s->curve, &frame.ends);
     s->blend = 0;
     s->state = 2;
     if (a + 100)
       func_000A22B0(a + 100, 2, s->anim->start, s->anim->end, s->anim->rate, 0.1f);
   }
   case 2: {
-    CurvePoint point;
     float rest;
     float done = 0;
     float t = D_001E461C * s->speed;
@@ -560,11 +562,11 @@ void func_0002DA10(int a, PathWalker *s)
       s->blend = 1.0f;
       rest = (t - 1.0f) * s->curveLength;
     }
-    func_00059630(s->curve, s->blend, &point);
-    s->heading = func_00047510(point.dir.x, point.dir.y);
-    s->target.x = point.pos.x;
+    func_00059630(s->curve, s->blend, &frame.point);
+    s->heading = func_00047510(frame.point.dir.x, frame.point.dir.y);
+    s->target.x = frame.point.pos.x;
     s->target.y = s->position.y;
-    s->target.z = point.pos.y;
+    s->target.z = frame.point.pos.y;
     if (done != 0.0f) {
       WalkVec4 pos, dir;
       s->state = 3;
@@ -582,8 +584,8 @@ void func_0002DA10(int a, PathWalker *s)
     break;
   }
   }
-  func_0012E750(&up);
-  func_000475E0(s->matrix, &up, &s->target, s->heading, 0);
+  func_0012E750(&frame.drift);
+  func_000475E0(s->matrix, &frame.drift, &s->target, s->heading, 0);
   func_00047F00(a, s->matrix, &s->target, 0, 0, 0, 0);
 }
 
