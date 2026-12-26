@@ -1,6 +1,7 @@
 /* 11 functions from 0x000E2080 to 0x000E2F48, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <string.h>
 struct ExitLinks { signed char number, mode, count; };
 struct E2080Vec4 { float x, y, z, w; };
 struct E2080Vec3 { float x, y, z; };
