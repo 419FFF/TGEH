@@ -7,6 +7,8 @@ static __inline void SetBounds(float* p, float a, float b, float c, float d)
     p[2] = c;
     p[3] = d;
 }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 static __inline void SetPlane(float* p, float x, float y, float z, float d)
 {
     p[0] = x;
