@@ -602,7 +602,6 @@ static void SetTextureStageStateAuto(int stage, int type, int value)
     func_0014A030(stage, type, value);
   _D_00332458[stage * 32 + type] = value;
 }
-#define func_001339F0 SetTextureStageStateAuto
 
 static __forceinline void SetTextureStageState(int stage, int type, int value)
 {
