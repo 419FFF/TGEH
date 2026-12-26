@@ -1,6 +1,7 @@
 /* 13 functions from 0x00080180 to 0x00080F1F, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include "crt_memcpy.h"
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 extern "C" void _ReadWriteBarrier(void);
