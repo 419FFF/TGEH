@@ -122,6 +122,7 @@ void func_0008FBD0(void)
 
 void func_0008FBF0(void) { struct S { int a[3]; float c; int d; float t; int r[22]; }; extern int D_00304144; extern int D_00302E20[0x380]; extern float D_001D27B8; int func_0008F9E0(...); S *p=(S*)D_00302E20; if(D_00304144){ int i=0; int n=D_00304144; if(n>0){ S *q=p; S *end=p+n; do { if((p->t-=p->c)<D_001D27B8){ D_00304144=--n; end--; *q=*end; i--; n=*(volatile int*)&D_00304144; q--; p=q; } i++; q++; p++; } while(i<n); } } func_0008F9E0(); }
 
+struct Mark { float r, g, b, fade, size, life; int pad[2]; float m[12]; V3 pos; int w; unsigned char type; int q[3]; };
 #pragma optimize("y", on)
 static __forceinline void Vertex_8FC60(float x, float y, float z)
 {
@@ -178,10 +179,10 @@ void func_0008FC60(void)
       a = *(float *)(p - 0x4c) * *(float *)(p - 0x4c);
       b = *(float *)(p - 0x50) - a * *(float *)(p - 0x50);
       colour = func_00137870(a * *(float *)(p - 0x60), a * *(float *)(p - 0x5c), a * *(float *)(p - 0x58), 1.0f);
-      q0.x = -b; q0.y = -b; q0.z = 0.0f;
-      q1.x = b; q1.y = -b; q1.z = 0.0f;
-      q2.x = -b; q2.y = b; q2.z = 0.0f;
-      q3.x = b; q3.y = b; q3.z = 0.0f;
+      q0.x = -b; q0.y = b; q0.z = 0.0f;
+      q1.x = b; q1.y = b; q1.z = 0.0f;
+      q2.x = -b; q2.y = -b; q2.z = 0.0f;
+      q3.x = b; q3.y = -b; q3.z = 0.0f;
       func_0012F610(&q0, p - 0x40);
       func_0012F610(&q1, p - 0x40);
       func_0012F610(&q2, p - 0x40);
