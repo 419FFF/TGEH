@@ -383,10 +383,8 @@ void func_000E87E0(void)
     } while (--n);
     if (**(int **)(D_00313B60 + 0x2c) != 0)
         func_00110420(**(int **)(D_00313B60 + 0x2c), D_00313B60);
-    int mesh = *(int *)(func_0009C590(&D_001D5448) + 0x2c);
-    int *sub = *(int *volatile *)(mesh + 0x2c);
-    int dst = *(volatile int *)&D_00313B60;
-    func_00110480(*sub, dst, 8);
+    int node = **(int **)(*(int *)(func_0009C590(&D_001D5448) + 0x2c) + 0x2c);
+    func_00110480(node, D_00313B60, 8);
     func_0005CCC0(0x14);
     func_000E83C0();
     D_00323E49 = 0;
