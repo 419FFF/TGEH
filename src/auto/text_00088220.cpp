@@ -694,7 +694,7 @@ void func_00089440(void)
   void __stdcall func_0014B060(int *, int *);
   void __stdcall func_0014C250(int, int);
   void __stdcall func_0014B4E0(ScreenViewport *);
-  void func_001359E0(ScreenTexture *, unsigned int *);
+  void func_001359E0(unsigned int *, unsigned int *);
   float func_00131760(void);
   void __stdcall func_0014CD60(int, int, int);
   void __stdcall func_0014D160(int);
@@ -707,6 +707,15 @@ void func_00089440(void)
   void func_00133F30(ScreenState *);
   void func_0011E4A0(int, int, float, float, ScreenVec2 *, ScreenVec2 *, ScreenColor *, float);
   ScreenVec2 uv0, uv1;
+  ScreenColor color;
+  ScreenState state;
+  ScreenSurfaceDesc desc;
+  ScreenHeader tex;
+  ScreenViewport view;
+  unsigned int width, height;
+  ScreenVec2 noise0, noise1;
+  int targets[2];
+  int &bufferCount = targets[0], &stencil = targets[1];
 
   float now = (float)func_0013B380(D_00313B00) / (float)(unsigned int)D_001E46B4;
   if (D_002FDF5C + D_001D28C0 >= now)
@@ -717,12 +726,6 @@ void func_00089440(void)
   if (D_002FDF6C == 2 || D_002FDF6C == 1)
     func_000688D0();
   if (D_002FDF6C == 2) {
-    ScreenSurfaceDesc desc;
-    ScreenTexture tex;
-    ScreenViewport view;
-    unsigned int width;
-    ScreenVec2 noise0, noise1;
-    int bufferCount, stencil;
     int target = func_0014B4A0();
     func_0014E230(target, &desc);
     func_0014D320(D_002FDF60);
@@ -783,9 +786,9 @@ void func_00089440(void)
     view.minZ = 0.0f;
     view.maxZ = 1.0f;
     func_0014B4E0(&view);
-    func_001359E0(&tex, &width);
+    func_001359E0(&width, &height);
     uv0.x = 0.0f;
-    float v = (float)width / D_001E3FA8;
+    float v = (float)height / D_001E3FA8;
     uv0.y = -v;
     uv1.x = 1.0f;
     uv1.y = v;
@@ -838,8 +841,6 @@ void func_00089440(void)
     func_0014DF80(target);
     func_00136510(-1.0f, -1.0f, -1.0f, -1.0f);
   } else if (D_002FDF6C == 1) {
-    ScreenState state;
-    ScreenColor color;
     int tex = func_0011BDD0(D_002FDF54, 0);
     state.v00 = 2;
     state.v04 = 2;
