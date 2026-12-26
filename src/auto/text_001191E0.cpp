@@ -176,7 +176,46 @@ void _func_00119A80(int a, int *b)
 
 void _func_00119B00(int a, int *b) { if (*(int *)(a+0xb0)) { unsigned int i=0; float *p=(float *)(a+0x8c); do { if (!b[i*2]) return; p[-1]=_func_0013E9E0(b[i*2]); p[0]=_func_0013E9E0(b[i*2+1]); ++i; p+=2; } while(i<4); } }
 
-void func_00119B50(int param_1,int param_2){int func_0011B4F0(...),func_0013E9DB(...);extern undefined D_001DF508,D_001DF504,D_001DF4F8,D_001DF4E8,D_001DF4DC,D_001DF4D0,D_001DF4C4,D_001DF4B4;int iVar1;int iVar2=param_1;uint uVar3=0;if(*(int*)(param_1+0xb0)!=0){do{if(!func_0011B4F0(*(undefined4*)(param_2+uVar3*4),&D_001DF508))iVar2=0;else if(!func_0011B4F0(*(undefined4*)(param_2+uVar3*4),&D_001DF504))iVar2=1;else if(!func_0011B4F0(*(undefined4*)(param_2+uVar3*4),&D_001DF4F8))iVar2=2;else if(!func_0011B4F0(*(undefined4*)(param_2+uVar3*4),&D_001DF4E8))iVar2=3;else if(!func_0011B4F0(*(undefined4*)(param_2+uVar3*4),&D_001DF4DC))iVar2=4;else if(!func_0011B4F0(*(undefined4*)(param_2+uVar3*4),&D_001DF4D0))iVar2=5;else if(!func_0011B4F0(*(undefined4*)(param_2+uVar3*4),&D_001DF4C4))iVar2=6;else if(!func_0011B4F0(*(undefined4*)(param_2+uVar3*4),&D_001DF4B4))iVar2=7;if(!uVar3){if(iVar2!=1){*(int*)(*(int*)(param_1+0xb0)+0x44)=0;*(int*)(*(int*)(param_1+0xb0)+0x28)=iVar2;}else{*(int*)(*(int*)(param_1+0xb0)+0x44)=1;*(int*)(*(int*)(param_1+0xb0)+0x28)=iVar2;}}else{*(int*)(*(int*)(param_1+0xb0)+0x2c)=iVar2;iVar1=*(int*)(param_1+0xb0);if(*(int*)(iVar1+0x28)==1&&*(int*)(iVar1+0x2c)!=0)*(int*)(iVar1+0x44)=0;}++uVar3;}while(uVar3<2);if(*(int*)(param_2+8)){iVar2=func_0013E9DB(*(int*)(param_2+8));if(iVar2==0){*(int*)(*(int*)(param_1+0xb0)+0x30)=iVar2;return;}*(int*)(*(int*)(param_1+0xb0)+0x30)=1;}}}
+void func_00119B50(int self, int *args)
+{
+  int func_0011B4F0(...);
+  int func_0013E9DB(...);
+  extern undefined D_001DF508, D_001DF504, D_001DF4F8, D_001DF4E8, D_001DF4DC, D_001DF4D0, D_001DF4C4, D_001DF4B4;
+  int mode;
+  uint i;
+
+  if (*(int *)(self + 0xb0) != 0) {
+    for (i = 0; i < 2; i++) {
+      if (func_0011B4F0(args[i], &D_001DF508) == 0) mode = 0;
+      else if (func_0011B4F0(args[i], &D_001DF504) == 0) mode = 1;
+      else if (func_0011B4F0(args[i], &D_001DF4F8) == 0) mode = 2;
+      else if (func_0011B4F0(args[i], &D_001DF4E8) == 0) mode = 3;
+      else if (func_0011B4F0(args[i], &D_001DF4DC) == 0) mode = 4;
+      else if (func_0011B4F0(args[i], &D_001DF4D0) == 0) mode = 5;
+      else if (func_0011B4F0(args[i], &D_001DF4C4) == 0) mode = 6;
+      else if (func_0011B4F0(args[i], &D_001DF4B4) == 0) mode = 7;
+      if (i == 0) {
+        if (mode != 1) {
+          *(int *)(*(int *)(self + 0xb0) + 0x44) = 0;
+        } else {
+          *(int *)(*(int *)(self + 0xb0) + 0x44) = 1;
+        }
+        *(int *)(*(int *)(self + 0xb0) + 0x28) = mode;
+      } else {
+        *(int *)(*(int *)(self + 0xb0) + 0x2c) = mode;
+        if (*(int *)(*(int *)(self + 0xb0) + 0x28) == 1 && *(int *)(*(int *)(self + 0xb0) + 0x2c) != 0) *(int *)(*(int *)(self + 0xb0) + 0x44) = 0;
+      }
+    }
+    if (args[2] != 0) {
+      int value = func_0013E9DB(args[2]);
+      if (value == 0) {
+        *(int *)(*(int *)(self + 0xb0) + 0x30) = value;
+        return;
+      }
+      *(int *)(*(int *)(self + 0xb0) + 0x30) = 1;
+    }
+  }
+}
 
 void _func_00119CF0(int a, int *b) { if (_func_0013E9DB(*b)) *(unsigned char *)(a + 0xb6) |= 1; }
 
