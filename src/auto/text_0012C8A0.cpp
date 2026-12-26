@@ -146,7 +146,58 @@ static __forceinline void XmRetrigVolume(XmChannel *chan)
   chan->volume = volume;
 }
 
+static __forceinline int XmRetrig(int kind, int volume)
+{
+  switch (kind)
+  {
+    case 1: return volume - 1;
+    case 2: return volume - 2;
+    case 3: return volume - 4;
+    case 4: return volume - 8;
+    case 5: return volume - 16;
+    case 6: return volume * 2 / 3;
+    case 7: return volume >> 1;
+    case 9: return volume + 1;
+    case 10: return volume + 2;
+    case 11: return volume + 4;
+    case 12: return volume + 8;
+    case 13: return volume + 16;
+    case 14: return volume * 3 / 2;
+    case 15: return volume * 2;
+  }
+  return volume;
+}
+static __forceinline void XmRetrigU(XmChannel *chan)
+{
+  unsigned int volume;
+  switch (chan->retrigVolume)
+  {
+    case 1: volume = chan->volume - 1u; break;
+    case 2: volume = chan->volume - 2u; break;
+    case 3: volume = chan->volume - 4u; break;
+    case 4: volume = chan->volume - 8u; break;
+    case 5: volume = chan->volume - 16u; break;
+    case 6: volume = chan->volume * 2 / 3; break;
+    case 7: volume = chan->volume >> 1; break;
+    case 9: volume = chan->volume + 1; break;
+    case 10: volume = chan->volume + 2; break;
+    case 11: volume = chan->volume + 4; break;
+    case 12: volume = chan->volume + 8; break;
+    case 13: volume = chan->volume + 16; break;
+    case 14: volume = chan->volume * 3 / 2; break;
+    case 15: volume = chan->volume * 2; break;
+    default: return;
+  }
+  chan->volume = volume;
+}
+
 /* How far a note's period moves when it's raised by some semitones. */
+static __forceinline int XmArpeggio2(int offset, XmChannel *chan, XmSample *smp)
+{
+  int finetune = smp->finetune;
+  int note = chan->realNote;
+  return func_0012BC90(offset + note, finetune) - func_0012BC90(note, finetune);
+}
 static __forceinline int XmArpeggio(int offset, int note, int finetune)
 {
   return func_0012BC90(offset + note, finetune) - func_0012BC90(note, finetune);
@@ -188,20 +239,16 @@ void func_0012C8A0(XmModule *mod)
     if (chan->instrument >= mod->instrumentCount)
     {
       ins = &D_003319A0;
-      smp = 0;
+      smp = &D_00331964;
     }
     else
     {
       int k;
       ins = &mod->instruments[chan->instrument];
       k = ins->keymap[chan->note];
-      if (k < ins->sampleCount)
-        smp = &ins->samples[k];
-      else
-        smp = 0;
+      if (k >= ins->sampleCount || (smp = &ins->samples[k]) == 0)
+        smp = &D_00331964;
     }
-    if (smp == 0)
-      smp = &D_00331964;
     effect = note->effect;
     hi = note->param >> 4;
     lo = note->param & 0xf;
@@ -403,27 +450,7 @@ void func_0012C8A0(XmModule *mod)
         {
           if (chan->retrigVolume)
           {
-            int volume;
-            switch (chan->retrigVolume)
-            {
-              case 1: volume = chan->volume - 1; break;
-              case 2: volume = chan->volume - 2; break;
-              case 3: volume = chan->volume - 4; break;
-              case 4: volume = chan->volume - 8; break;
-              case 5: volume = chan->volume - 16; break;
-              case 6: volume = chan->volume * 2 / 3; break;
-              case 7: volume = chan->volume >> 1; break;
-              case 8: volume = chan->volume; break;
-              case 9: volume = chan->volume + 1; break;
-              case 10: volume = chan->volume + 2; break;
-              case 11: volume = chan->volume + 4; break;
-              case 12: volume = chan->volume + 8; break;
-              case 13: volume = chan->volume + 16; break;
-              case 14: volume = chan->volume * 3 / 2; break;
-              case 15: volume = chan->volume * 2; break;
-              default: volume = chan->volume; break;
-            }
-            chan->volume = volume;
+            XmRetrigVolume(chan);
             if (chan->volume > 0x40)
               chan->volume = 0x40;
             if (chan->volume < 0)
