@@ -33,12 +33,13 @@ static __forceinline void InsertHeapFreeEntry(Heap *heap,HeapFreeEntry *entry,un
      heap->FreeListsInUseBytes[index]|=(unsigned char)bit;
     }
  } else {
-  HeapList *head=&heap->FreeLists[0];
-  list=head->Flink;
-  while(head!=list){
-   if(size<=((HeapFreeEntry*)((char*)list-8))->Size)break;
-   list=list->Flink;
+  list=&heap->FreeLists[0];
+  HeapList *next=list->Flink;
+  while(list!=next){
+   if(size<=((HeapFreeEntry*)((char*)next-8))->Size)break;
+   next=next->Flink;
   }
+  list=next;
  }
  HeapList *prev=list->Blink;
  entry->FreeList.Flink=list;
