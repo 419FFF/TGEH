@@ -274,6 +274,8 @@ void _func_00123E40(int a, int b, float *c, float *d)
   d[2] = D_001E7D68 + d[2];
 }
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct V3i123 { float x, y, z; };
 struct M123 { int d[16]; };
 struct CollisionList123 {
