@@ -345,7 +345,8 @@ void func_00036CA0(int param_1, int param_2)
   *(Vec3 *)(param_2 + 0x328) = *(Vec3 *)(param_2 + 0x31c);
   *(float *)(param_2 + 0x320) *= 0.45f;
   *(float *)(param_2 + 0x340) = size[0];
-  *(float *)(param_2 + 0x344) = (*(unsigned int **)(param_2 + 0x314))[1];
+  _ReadWriteBarrier();
+  *(float *)(param_2 + 0x344) = size[1];
   *(int *)(param_2 + 0x348) = *(int *)(param_1 + 0xec);
 }
 
