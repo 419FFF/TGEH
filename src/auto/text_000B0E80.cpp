@@ -270,7 +270,7 @@ extern "C" void _func_000B0FA0(int param_1)
     break;
   case 601:
     if (param_1 == 3) {
-      func_00077180();
+      _func_00077180();
       D_00313DAC = 0x2f;
     }
     break;
