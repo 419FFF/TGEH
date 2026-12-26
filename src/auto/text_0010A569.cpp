@@ -404,11 +404,11 @@ int __stdcall func_0010ADBC(void *dev, XSTR_0010A86C *sp, char *sub, int share, 
     __imp__NtSetInformationFile(h, iosb, bi, 0x28, 4);
   }
   if (p4) {
-    int a, b;
-    a = func_0010C510(D_001DEF34);
+    int b;
+    sub = (char *)func_0010C510(D_001DEF34);
     b = func_0010C510(D_001DEF28);
     c = func_0010C510(D_001DEF1C);
-    if (a != -1 || *p4 != 0) {
+    if ((int)sub != -1 || *p4 != 0) {
       int len = strlen(buf);
       char *e = buf + len;
       func_0010AA16(e, D_001DEE30, 0x104 - len);
@@ -423,9 +423,9 @@ int __stdcall func_0010ADBC(void *dev, XSTR_0010A86C *sp, char *sub, int share, 
         status = __imp__NtQueryInformationFile((void *)share, iosb, info, 0x38, 0x22);
         if (status >= 0 && info[10] == 0 && info[11] == 0) {
           void *m;
-          if (a != -1 && (m = func_0010C577(a)) != 0) {
-            status = __imp__NtWriteFile((void *)share, 0, 0, 0, iosb, m, func_0010C5B6(a), 0);
-            func_0010C598(a);
+          if ((int)sub != -1 && (m = func_0010C577((int)sub)) != 0) {
+            status = __imp__NtWriteFile((void *)share, 0, 0, 0, iosb, m, func_0010C5B6((int)sub), 0);
+            func_0010C598((int)sub);
           } else {
             char wbuf[0x11c];
             len = func_0013F32C(wbuf, 0x8e, (int)D_001DEEFC, 0xfeff, (int)D_001DEE90, 0x3d, p4, (int)D_001DEED4);
@@ -443,7 +443,9 @@ int __stdcall func_0010ADBC(void *dev, XSTR_0010A86C *sp, char *sub, int share, 
   __imp__NtClose(h);
   if (status >= 0) status = __imp__IoCreateSymbolicLink(dev, &as1);
 out:
-  return *(volatile int *)&status;
+  /* Emits nothing: both have their address taken, so they live in memory. */
+  if (0) func_0013F32C(&status, &sub);
+  return status;
 }
 extern "C" char D_001DED38, D_001E62E0, D_001E62E8, D_001E62F0, D_001E62F8;
 extern "C" void func_0013E469(void*, void*, unsigned int);
