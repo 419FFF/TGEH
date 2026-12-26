@@ -35,22 +35,26 @@ bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
   func_0012F810(v[0], tri[0], matrix);
   func_0012F810(v[1], tri[1], matrix);
   func_0012F810(v[2], tri[2], matrix);
-  n = 0;
   new_var = v;
-  other = -axis; float *p0 = &v[0][1] + other;
+  
   new_var2 = new_var[1];
-  d = new_var2[1 - axis] - *p0;
+  out = *(float (*volatile *)[2])&out;
+  d = *(volatile float *)&new_var2[1 - axis];
+  other = -axis * 4;
+  float *p0 = (float *)((char *)&v[0][1] + other);
+  d = d - *p0;
+  n = 0;
   if (d != D_001D27B8)
   {
     t = new_var2[1 - axis] / d;
     if ((t >= D_001D27B8) && (t <= 1.0f))
     {
-      out[n][0] = ((1.0f - t) * new_var[1][axis]) + (t * new_var[0][axis]);
+      out[n][0] = ((1.0f - t) * new_var[1][axis]) + (t * *(new_var2 + axis - 4));
       out[n][1] = ((1.0f - t) * new_var2[2]) + (t * new_var[0][2]);
       n++;
     }
   }
-  d = new_var[2][1 - axis] - (&v[1][1])[other];
+  d = new_var[2][1 - axis] - *(float *)((char *)&v[1][1] + other);
   if (d != D_001D27B8)
   {
     t = new_var[2][1 - axis] / d;
@@ -61,13 +65,13 @@ bool func_0005F8E0(float (*tri)[4], int matrix, float (*out)[2], int axis)
       n++;
     }
   }
-  d = *(volatile float *)p0 - (&v[2][1])[other];
+  d = *(volatile float *)p0 - *(float *)((char *)&v[2][1] + other);
   if (d != D_001D27B8)
   {
     t = *(volatile float *)p0 / d;
     if ((t >= D_001D27B8) && (t <= 1.0f))
     {
-      out[n][0] = (t * new_var[2][axis]) + ((1.0f - t) * new_var[0][axis]);
+      out[n][0] = (*(volatile float *)&t * new_var[2][axis]) + ((1.0f - t) * *(new_var2 + axis - 4));
       out[n][1] = ((1.0f - t) * new_var[0][2]) + (t * new_var[2][2]);
       n++;
     }
