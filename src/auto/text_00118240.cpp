@@ -13,7 +13,10 @@ extern "C" char *strcpy(char *, const char *);
 #pragma intrinsic(strlen, strcpy)
 extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcat)
-struct MeshVec2 { float x, y; };
+struct MeshVec2 {
+  float x, y;
+  void operator=(const MeshVec2 &v) { x = v.x; y = v.y; }
+};
 struct MeshVec3 {
   float x, y, z;
   void operator=(const MeshVec3 &v) { x = v.x; y = v.y; z = v.z; }
@@ -64,13 +67,14 @@ Model *func_00118240(char *name)
   void func_00117460(MeshModel *);
   MeshModel *mesh;
   Model *model;
-  unsigned int i, j, k;
-  char path[256];
+  int pathbuf[64];
+  char *path = (char *)pathbuf;
 
   strcpy(path, name);
   path[strlen(path) - 3] = 0;
   strcat(path, "bmsh");
   if (func_00131A10(path)) {
+    unsigned int i, j;
     func_00117100();
     int file = func_00126120(path);
     MeshModel *data = (MeshModel *)func_00126180(file);
@@ -112,6 +116,7 @@ Model *func_00118240(char *name)
     return model;
   }
 
+  unsigned int i, j, k;
   func_00125E80(name, &mesh);
   for (i = 0; i < mesh->partCount; i++) {
     if (mesh->parts[i].geom->indexCount == 0) {
