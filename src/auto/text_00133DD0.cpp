@@ -573,7 +573,8 @@ static const int textureStageDirtyFlags[32] = {
   0x2000, 0x2000, 0x2000, 0x2000, 0x2000, 0x2000, 0x0f, 0x0f, 0x0f, 0x0f
 };
 
-static void SetTextureStageStateAuto(int stage, int type, int value)
+#undef func_001339F0
+static void func_001339F0(int stage, int type, int value)
 {
   extern int _D_00332458[];
   extern int _D_00159EF0[];
