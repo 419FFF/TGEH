@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 struct V3 { float x, y, z; };
+static __inline float LenSq3(float x, float y, float z) { return x * x + y * y + z * z; }
+static __inline float Dot3(float ax, float ay, float az, float bx, float by, float bz) { return ax * bx + ay * by + az * bz; }
 struct Vec3e {
     float x, y, z;
     Vec3e() {}
