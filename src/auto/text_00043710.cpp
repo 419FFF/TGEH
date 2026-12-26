@@ -108,6 +108,8 @@ void _func_000438D0(char *param)
   _func_00012890(obj);
 }
 
+extern "C" void * __cdecl memcpy(void *, const void *, unsigned int);
+#pragma intrinsic(memcpy)
 #pragma optimize("t", on)
 static __declspec(noinline) void func_00043A00(int a, int b)
 {
