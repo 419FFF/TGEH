@@ -57,7 +57,7 @@ static __declspec(noinline) int _func_000B0F40(int input, int *out)
 
 /* The check _func_000B1AC0 (the only caller of _func_000B0F40) makes each time: both were in one original
    file, where _func_000B0F40 is static and so takes its arguments in registers. */
-int _func_000B1AC0_state_check(int obj)
+int check_input_changed(int obj)
 {
     extern int D_00313DAC;
     int differs;
