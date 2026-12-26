@@ -112,6 +112,7 @@ inline void MapToLocal(PathMap *map, PathCell *cell, PathCell *out)
 int stand_in_00044350(int entity)
 {
   int func_0012F120(...);
+  void func_00043A40(float *, int, float *);
   __declspec(align(16)) float m[16];
   float target[4];
   float radius;
