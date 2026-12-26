@@ -3,6 +3,7 @@
 
 /* 18 functions from 0x0011DF00 to 0x0011EE3D, found by Ghidra. */
 
+extern "C" void *__cdecl memset(void *, int, unsigned int);
 extern float D_001D2A2C;
 extern float D_001D2808;
 struct FBox { float v; FBox(float x) : v(x) {} };
