@@ -113,7 +113,6 @@ void _func_00123F90(int param_1)
   int func_0011FED0(...);
   int func_0011BDD0(...);
   int func_00110930(...);
-  int func_001238E0(...);
   __m128 dummy = _mm_setzero_ps();
 
   if (*(int *)(*(int *)(param_1 + 4) + 0x2c) != 0 && *(char *)(param_1 + 0x6c) == 0) {
