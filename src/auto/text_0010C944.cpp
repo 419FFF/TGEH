@@ -351,16 +351,13 @@ static __forceinline void LinkAfterHeapEntryUnits(Heap *heap, HeapFreeEntry *ent
 #pragma optimize("s", on)
 unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeEntry *busy, unsigned long size, unsigned long index)
 {
-  unsigned char entryFlags;
-  unsigned char freeFlags;
-  unsigned char last;
   unsigned long freeSize;
   unsigned long oldSize;
   HeapFreeEntry *freeBlock;
   HeapFreeEntry *split;
   HeapFreeEntry *split2;
-  HeapFreeEntry *oldExtra;
-  HeapFreeEntry *newExtra;
+  unsigned char entryFlags;
+  unsigned char freeFlags;
   if (index > *(unsigned long *)((char *)heap + 0x1c))
     return 0;
   entryFlags = busy->Flags;
@@ -391,7 +388,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
     freeSize = busy->Size + freeBlock->Size;
     if (freeSize < index)
       return 0;
-    RemoveHeapFreeBlockArms(heap, freeBlock, index);
+    RemoveHeapFreeEntry(heap, freeBlock);
     heap->TotalFreeSize -= freeBlock->Size;
   }
   freeSize -= index;
@@ -403,18 +400,16 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   }
   if (entryFlags & 2)
   {
-    oldExtra = busy + *(volatile unsigned short *)&busy->Size - 1;
-    newExtra = busy + index - 1;
+    HeapFreeEntry *oldExtra = busy + *(volatile unsigned short *)&busy->Size - 1;
+    HeapFreeEntry *newExtra = busy + index - 1;
     *newExtra = *oldExtra;
   }
-  WEIGH(index & 2)
   busy->Size = (unsigned short)index;
   busy->unk6[0] = (unsigned char)((index << 4) - size);
   if (freeSize == 0)
   {
-    last = freeFlags & 0x10;
-    busy->Flags |= last;
-    if (!last)
+    busy->Flags |= (freeFlags & 0x10);
+    if (!(freeFlags & 0x10))
       (busy + busy->Size)->PreviousSize = busy->Size;
     else
       heap->Segments[busy->SegmentIndex]->LastEntry = busy;
@@ -466,9 +461,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
     }
   }
   if ((flags & 8) && size > oldSize)
-  {
     memset((char *)(busy + 1) + oldSize, 0, size - oldSize);
-  }
   busy->Flags = (busy->Flags & 0x1f) | ((unsigned char)(flags >> 4) & 0xe0);
   return 1;
 }
