@@ -81,6 +81,8 @@ void func_000A16A0(int param_1, int *param_2, int param_3)
     }
 }
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 AnimSet *_func_000A18A0(AnimArchive *arc, char *suffix, int type)
 {
     extern char *func_00116A90(int, int, int);
@@ -105,20 +107,20 @@ AnimSet *_func_000A18A0(AnimArchive *arc, char *suffix, int type)
         case 1:
             strcpy(file, path);
             strcat(file, ".banb");
-            if (!func_00131A10(file))
+            if (func_00131A10(file) <= 0)
                 valid[i] = 0;
             break;
         case 2:
         case 3:
             strcpy(file, path);
             strcat(file, ".banr");
-            if (!func_00131A10(file))
+            if (func_00131A10(file) <= 0)
                 valid[i] = 0;
             break;
         case 5:
             strcpy(file, path);
             strcat(file, ".anm");
-            if (!func_00131A10(file))
+            if (func_00131A10(file) <= 0)
                 valid[i] = 0;
             break;
         }
