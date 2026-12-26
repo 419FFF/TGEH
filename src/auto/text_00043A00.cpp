@@ -127,6 +127,13 @@ int stand_in_00044350(int entity)
   return radius > m[0];
 }
 
+/* NOT IN THE GAME: a stand-in for _func_00044020 (text_00044020.cpp), the caller of func_00043A00. */
+void stand_in_00044020(int leader, int follower)
+{
+  if (follower != 0)
+    func_00043A00(leader, follower);
+}
+
 int func_00043AB0(PathObject *object, Path *path, PathVec4 *pos, float *radius)
 {
   int func_0004FDE0(...);
@@ -141,22 +148,22 @@ int func_00043AB0(PathObject *object, Path *path, PathVec4 *pos, float *radius)
   void func_00106AC0(PathMap *, PathVec4 *, PathCell *);
   int func_00026EA0(...);
   int func_000463C0(Path *, PathVec4 *, float);
-  void func_0012ECA0(PathVec4 *, float);
+  void func_0012ECA0(PathVec3 *, float);
   int vec3_add(...);
   PathVec4 target;
-  union { PathObject *list[4]; PathVec4 diff; } u;
 
   func_0004FDE0(&target);
   if (D_002EEADC + 5 <= D_00307DC8 && D_002EEAE0 > 1) {
+    PathObject *list[3];
     PathActor *actor = 0;
-    memcpy(u.list, D_002EEAE4, D_002EEAE0 * 4);
+    memcpy(list, D_002EEAE4, D_002EEAE0 * 4);
     D_002EEADC = D_00307DC8;
     for (unsigned int i = 0; i < D_002EEAE0; i++) {
-      PathVec4 d;
-      float min = 3.40282347e+38f;
       unsigned int best = i;
+      float min = 3.40282347e+38f;
       for (unsigned int j = i; j < D_002EEAE0; j++) {
-        PathVec4 *p = &u.list[j]->actor->pos;
+        PathVec3 d;
+        PathVec4 *p = &list[j]->actor->pos;
         if (i == 0) vec3_sub(&d, &target, p);
         else vec3_sub(&d, &actor->pos, p);
         float dist = func_0012E9D0(&d);
@@ -165,15 +172,16 @@ int func_00043AB0(PathObject *object, Path *path, PathVec4 *pos, float *radius)
           best = j;
         }
       }
-      if (i != best) SwapObjects(u.list[i], u.list[best]);
-      PathObject *o = u.list[i];
+      if (i != best) SwapObjects(list[i], list[best]);
+      PathObject *o = list[i];
       PathActor *prev = actor;
       actor = o->actor;
       if (prev != 0 && actor->level->grid == prev->level->grid) {
-        PathObject *q = u.list[i - 1];
+        PathObject *q = list[i - 1];
         if (actor->leader != q) {
-          vec3_sub(&d, &actor->pos, &prev->pos);
-          if (func_0012E9D0(&d) <= 250000.0f) {
+          PathVec3 gap;
+          vec3_sub(&gap, &actor->pos, &prev->pos);
+          if (func_0012E9D0(&gap) <= 250000.0f) {
             PathCell cell;
             if (actor->leader != 0) DetachFollower(actor->leader, o);
             else func_00047040(actor->level);
@@ -200,11 +208,11 @@ int func_00043AB0(PathObject *object, Path *path, PathVec4 *pos, float *radius)
   }
   PathActor *self = object->actor;
   if (self->leader != 0) {
-    PathCell cell;
     func_00043A40(radius, (int)self, (float *)pos);
     PathActor *leader = self->leader->actor;
     path->count = 0;
     while (leader->head != leader->tail) {
+      PathCell cell;
       PathCell local;
       func_00106080(leader->level->grid->width, leader->cells[leader->head], &cell);
       MapToLocal(&path->map, &cell, &local);
@@ -212,8 +220,8 @@ int func_00043AB0(PathObject *object, Path *path, PathVec4 *pos, float *radius)
       path->count++;
       leader->head = (leader->head + 1) % 300;
     }
-    if (path->count == 0) return 2;
-    {
+    if (path->count != 0) {
+      PathCell cell;
       PathPoint point;
       PathCell here;
       func_00106080(path->map.width, path->cells[path->count - 1], &cell);
@@ -224,7 +232,10 @@ int func_00043AB0(PathObject *object, Path *path, PathVec4 *pos, float *radius)
       func_00106AC0(&path->map, &self->pos, &here);
       return path->cells[path->count - 1] == here.y * path->map.width + here.x ? 4 : 0;
     }
+    return 2;
   }
+  PathVec3 diff;
+  PathCell here;
   pos->x = target.x;
   pos->y = target.y;
   pos->z = target.z;
@@ -232,18 +243,15 @@ int func_00043AB0(PathObject *object, Path *path, PathVec4 *pos, float *radius)
   *radius = r;
   int ret = func_000463C0(path, pos, r);
   while (ret == 2) {
-    vec3_sub(&u.diff, pos, &self->pos);
+    vec3_sub(&diff, pos, &self->pos);
     r = *radius;
-    if (!(func_0012E9D0(&u.diff) > r * r)) return ret;
-    func_0012ECA0(&u.diff, 0.75f);
-    vec3_add(pos, &self->pos, &u.diff);
+    if (func_0012E9D0(&diff) <= r * r) return ret;
+    func_0012ECA0(&diff, 0.75f);
+    vec3_add(pos, &self->pos, &diff);
     ret = func_000463C0(path, pos, *radius);
   }
-  {
-    PathCell here;
-    func_00106AC0(&path->map, &self->pos, &here);
-    if (path->cells[path->count - 1] == here.y * path->map.width + here.x) return 4;
-  }
+  func_00106AC0(&path->map, &self->pos, &here);
+  if (path->cells[path->count - 1] == here.y * path->map.width + here.x) return 4;
   return ret;
 }
 
