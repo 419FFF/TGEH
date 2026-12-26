@@ -499,11 +499,17 @@
           func_000DEC50(3, 6, 9, 0);
           FADE_DOOR4();
           FADE_DOOR5();
-          func_000DEC50(2, 5, 2, 11);
+#ifndef TURN11
+#define TURN11 func_000DEC50(2, 5, 2, 11);
+#endif
+#ifndef DONE11
+#define DONE11 func_000F9C00(D_00308158, D_001DBA9C);
+#endif
+          TURN11
           func_000DEC50(3, 6, 9, 0);
           FADE_DOOR4();
           FADE_DOOR5();
-          func_000F9C00(D_00308158, D_001DBA9C);
+          DONE11
         } else if (i == 10) {
 #else
 #if K & 16777216
