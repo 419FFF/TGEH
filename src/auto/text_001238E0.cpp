@@ -314,7 +314,7 @@ void _func_00123F90(int param_1)
         }
       }
       if (D_0032F710.count > 0)
-        func_001238E0((ShadowSlot *)param_1, (float *)D_0032F710.buffer, D_0032F710.count, (float *)dir, 0);
+        func_001238E0((float *)D_0032F710.buffer, D_0032F710.count, (float *)dir, 0, (ShadowSlot *)param_1);
       D_0032F710.active = 0;
     }
     if (*(int *)(param_1 + 0x70) != 0) {
