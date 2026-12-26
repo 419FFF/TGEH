@@ -66,14 +66,14 @@ void func_00064B50(int a, char b, char c)
   if (b) {
    switch (D_002F76A0) { case 3: D_002F76A0 = 7; break; case 4: D_002F76A0 = 5; break; case 5: D_002F76A0 = 3; break; case 7: D_002F76A0 = 4; break; }
   } else if (c) {
-   switch (D_002F76A0) { case 3: D_002F76A0 = 5; break; case 4: D_002F76A0 = 7; break; case 5: D_002F76A0 = 4; break; case 7: D_002F76A0 = 3; break; }
+   switch (D_002F76A0) { case 5: D_002F76A0 = 4; break; case 4: D_002F76A0 = 7; break; case 3: D_002F76A0 = 5; break; case 7: D_002F76A0 = 3; break; }
   }
   break;
  case 7:
   if (b) {
-   switch (D_002F76A0) { case 3: D_002F76A0 = 4; break; case 4: D_002F76A0 = 5; break; case 5: D_002F76A0 = 7; break; case 7: D_002F76A0 = 3; break; }
+   switch (D_002F76A0) { case 5: D_002F76A0 = 7; break; case 4: D_002F76A0 = 5; break; case 3: D_002F76A0 = 4; break; case 7: D_002F76A0 = 3; break; }
   } else if (c) {
-   switch (D_002F76A0) { case 3: D_002F76A0 = 7; break; case 4: D_002F76A0 = 3; break; case 5: D_002F76A0 = 4; break; case 7: D_002F76A0 = 5; break; }
+   switch (D_002F76A0) { case 3: D_002F76A0 = 7; break; case 5: D_002F76A0 = 4; break; case 7: D_002F76A0 = 5; break; case 4: D_002F76A0 = 3; break; }
   }
   break;
  }
