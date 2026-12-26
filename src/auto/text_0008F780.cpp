@@ -129,12 +129,12 @@ static __forceinline void MoveRef(V4 &v, const float &x, const float &y, const f
 #pragma optimize("y", on)
 static __forceinline void Vertex_8FC60(float x, float y, float z)
 {
-  extern V3 D_00332738;
+  extern float D_00332738, D_0033273C, D_00332740;
   int func_00137A20(...);
   func_00137A20();
-  D_00332738.x = x;
-  D_00332738.y = y;
-  D_00332738.z = z;
+  D_00332738 = x;
+  D_0033273C = y;
+  D_00332740 = z;
 }
 
 void func_0008FC60(void)
