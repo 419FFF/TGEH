@@ -2,6 +2,16 @@
 #include "common.h"
 #include "ghidra.h"
 struct V3 { float x, y, z; };
+struct Vec3e {
+    float x, y, z;
+    Vec3e() {}
+    Vec3e(float X, float Y, float Z) : x(X), y(Y), z(Z) {}
+    Vec3e operator-(const Vec3e &o) const { return Vec3e(x - o.x, y - o.y, z - o.z); }
+    Vec3e operator+(const Vec3e &o) const { return Vec3e(x + o.x, y + o.y, z + o.z); }
+    Vec3e operator*(float s) const { return Vec3e(x * s, y * s, z * s); }
+    float Dot(const Vec3e &o) const { return x * o.x + y * o.y + z * o.z; }
+    float LengthSq() const { return x * x + y * y + z * z; }
+};
 struct S9_0012DFD0 { int a[9]; };
 struct BmpFile_0012DFD0 { unsigned char bfType[2]; unsigned int bfSize; unsigned short bfReserved1; unsigned short bfReserved2; unsigned int bfOffBits; };
 struct BmpInfo_0012DFD0 { unsigned int biSize; int biWidth; int biHeight; int biPlanes; int biBitCount; unsigned int biCompression; unsigned int biSizeImage; int biXPelsPerMeter; int biYPelsPerMeter; unsigned int biClrUsed; unsigned int biClrImportant; };
