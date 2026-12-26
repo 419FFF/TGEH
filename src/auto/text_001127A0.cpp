@@ -205,128 +205,89 @@ void _func_00112FA0(unsigned int *p, float x)
 
 unsigned char _func_00113000(float *mat, float *p2, int obj)
 {
-  extern float D_00326150;
-  extern float D_00326138;
-  extern float D_0032613C;
-  extern float D_00326140;
-  extern float D_001D29F4;
-  extern float D_001D2D4C;
+  extern float D_00326150, D_001D29F4, D_001D2D4C;
+  struct Vec3 { float x, y, z; };
+  struct Vec4 { float x, y, z, w; };
+  extern float D_00326138, D_0032613C, D_00326140;
   extern char D_00326144;
-  void __fastcall _func_00068D10(float *out, float *in);
-  float _func_0012EA60(float *);
-  float _func_0012E8C0(float *, float *);
-  void _func_0012E6D0(float *, float *, float *);
-  void _func_0012ED20(float *, float *, float);
-  void _func_0012EE00(float *, float *, float *);
-  void _func_0012F7A0(float *, float *);
-  void _func_0012F890(float *, int);
+  float _func_0012EA60(Vec3 *);
+  float _func_0012E8C0(Vec3 *, Vec3 *);
+  void _func_0012E6D0(Vec3 *, Vec3 *, Vec3 *);
+  void _func_0012ED20(void *, void *, float);
+  void _func_0012EE00(Vec3 *, Vec3 *, Vec3 *);
+  void _func_0012F7A0(Vec4 *, float *);
+  void _func_0012F890(Vec4 *, int);
   void _func_0012F610(float *, int);
   void _func_0012F6D0(float *, float *);
-  float new_var;
   unsigned char _func_00110940(float, float, float, float);
-  int tri[18];
-  float v[8][3];
-  float e[9][3];
-  float w[8][3];
-  float a[3];
-  float b[3];
-  float t[3];
-  float u[3];
-  float pt[4];
-  float zf = *((float *) (obj + 0x4c));
-  float mn;
-  float mx;
-  int i;
-  int j;
-  tri[0] = 0;
-  tri[2] = 0;
-  tri[4] = 5;
-  tri[14] = 5;
+  int tri[6][3] = { { 3, 0, 1 }, { 0, 4, 5 }, { 5, 1, 2 }, { 3, 7, 4 }, { 3, 2, 6 }, { 5, 6, 7 } };
+  Vec3 v[8];
+  Vec3 axes[26];
+  float mn, mx;
+  int i, j;
+
   D_00326150 = 1000000.0f;
-  tri[17] = 3;
-  tri[1] = 1;
-  tri[6] = 1;
-  tri[8] = 3;
-  tri[11] = 3;
-  tri[3] = 4;
-  tri[7] = 2;
-  tri[9] = 7;
-  tri[5] = 5;
-  tri[10] = 4;
-  tri[12] = 2;
-  tri[13] = 6;
-  tri[15] = 6;
-  tri[16] = 7;
-  _func_00068D10(&v[0][0], p2);
-  for (i = 0; i < 8; i++)
-  {
-    pt[0] = v[i][0];
-    pt[1] = v[i][1];
-    pt[2] = v[i][2];
-    pt[3] = 1.0f;
-    _func_0012F7A0(pt, mat);
-    _func_0012F890(pt, obj);
-    v[i][0] = pt[0];
-    v[i][1] = pt[1];
-    v[i][2] = pt[2];
+  float zf = *(float *)(obj + 0x4c);
+  box_corners(p2, &v[0].x);
+  for (i = 0; i != 8; i++) {
+    Vec4 pt;
+    float *p = &v[i].x;
+    pt.x = p[0];
+    pt.y = p[1];
+    pt.z = p[2];
+    pt.w = 1.0f;
+    _func_0012F7A0(&pt, mat);
+    _func_0012F890(&pt, obj);
+    p[0] = pt.x;
+    p[1] = pt.y;
+    p[2] = pt.z;
   }
 
-  for (i = 0; i < 6; i++)
-  {
-    float *p0 = v[tri[(i * 3) + 1]];
-    float *p1 = v[tri[i * 3]];
-    _func_0012E6D0(a, p1, p0);
-    _func_0012E6D0(b, v[tri[(i * 3) + 2]], p1);
-    _func_0012EA60(a);
-    _func_0012EA60(b);
-    _func_0012EE00(&e[i * 3][0], a, b);
-    _func_0012ED20(t, a, _func_0012E8C0(p0, a));
-    _func_0012E6D0(&e[(i * 3) + 1][0], p0, t);
-    _func_0012ED20(u, b, _func_0012E8C0(p1, b));
-    _func_0012E6D0(&e[(i * 3) + 2][0], p1, u);
-    _func_0012EA60(&e[i * 3][0]);
-    _func_0012EA60(&e[(i * 3) + 1][0]);
-    _func_0012EA60(&e[(i * 3) + 2][0]);
+  for (i = 0; i != 6; i++) {
+    Vec3 a, b, t, u;
+    Vec3 *p0 = &v[tri[i][0]];
+    Vec3 *p1 = &v[tri[i][1]];
+    _func_0012E6D0(&a, p1, p0);
+    _func_0012E6D0(&b, &v[tri[i][2]], p1);
+    _func_0012EA60(&a);
+    _func_0012EA60(&b);
+    _func_0012EE00(&axes[i * 3], &a, &b);
+    _func_0012ED20(&t, &a, _func_0012E8C0(p0, &a));
+    _func_0012E6D0(&axes[i * 3 + 1], p0, &t);
+    _func_0012ED20(&u, &b, _func_0012E8C0(p1, &b));
+    _func_0012E6D0(&axes[i * 3 + 2], p1, &u);
+    _func_0012EA60(&axes[i * 3]);
+    _func_0012EA60(&axes[i * 3 + 1]);
+    _func_0012EA60(&axes[i * 3 + 2]);
   }
 
-  for (i = 0; i < 8; i++)
-  {
-    w[i][0] = v[i][0];
-    w[i][1] = v[i][1];
-    w[i][2] = v[i][2];
-    _func_0012EA60(w[i]);
+  i = 0;
+  for (int n = 8; n != 0; n--, i++) {
+    axes[18 + i].x = v[i].x;
+    axes[18 + i].y = v[i].y;
+    axes[18 + i].z = v[i].z;
+    _func_0012EA60(&axes[18 + i]);
   }
 
-  for (i = 0; i < 26; i++)
-  {
-    mn = (mx = _func_0012E8C0(v[0], e[i]));
-    for (j = 1; j < 8; j++)
-    {
-      float d = _func_0012E8C0(v[j], e[i]);
+  for (i = 0; i != 26; i++) {
+    mx = mn = _func_0012E8C0(&v[0], &axes[i]);
+    for (j = 1; j != 8; j++) {
+      float d = _func_0012E8C0(&v[j], &axes[i]);
       if (d > mx)
-      {
         mx = d;
-      }
-      else
-        if (d < mn)
-      {
+      else if (d < mn)
         mn = d;
-      }
     }
-
-    D_00326138 = e[i][0];
-    D_0032613C = e[i][1];
-    D_00326140 = e[i][2];
+    D_00326138 = axes[i].x;
+    D_0032613C = axes[i].y;
+    D_00326140 = axes[i].z;
     if (_func_00110940(-zf, zf, mn, mx))
-    {
       return 0;
-    }
   }
 
-  new_var = D_001D29F4;
-  _func_0012ED20((float *) (obj + 0x40), (float *) (&D_00326144), (D_00326150 + new_var) * D_001D2D4C);
-  _func_0012F610((float *) (obj + 0x40), obj);
-  _func_0012F6D0((float *) (obj + 0x40), mat);
+  _func_0012ED20((float *)(obj + 0x40), &D_00326144, (D_00326150 + 2.0f) * -1.0f);
+  _func_0012F610((float *)(obj + 0x40), obj);
+  _func_0012F6D0((float *)(obj + 0x40), mat);
   return 1;
 }
 
