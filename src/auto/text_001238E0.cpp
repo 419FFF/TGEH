@@ -119,7 +119,7 @@ static __declspec(noinline) void func_001238E0(float *a, unsigned int n, float *
   D_00331188 = s->texture;
   float k = 1.0f - s->fade;
   float red = 1.0f - D_001E7D50;
-  red = red - k * red;
+  red = red - (float)(1.0 * k) * red;
   float green = 1.0f - D_001E7D54;
   green = green - k * green;
   float blue = 1.0f - D_001E7D58;
@@ -149,11 +149,12 @@ static __declspec(noinline) void func_001238E0(float *a, unsigned int n, float *
       s->savedPos[2] = s->matrix[14];
     }
     float *v = s->verts;
-    ShadowTri *tri = (ShadowTri *)a;
+    ShadowTri *tri = *(ShadowTri *volatile *)&a;
     for (unsigned int i = 0; i < n; i++, tri++) {
-      float x0 = tri->v[0][0], y0 = tri->v[0][1], z0 = tri->v[0][2];
-      float x1 = tri->v[1][0], y1 = tri->v[1][1], z1 = tri->v[1][2];
-      float x2 = tri->v[2][0], y2 = tri->v[2][1], z2 = tri->v[2][2];
+      ShadowTri *t = tri;
+      float x0 = t->v[0][0], y0 = t->v[0][1], z0 = t->v[0][2];
+      float x1 = t->v[1][0], y1 = t->v[1][1], z1 = t->v[1][2];
+      float x2 = t->v[2][0], y2 = t->v[2][1], z2 = t->v[2][2];
       float e1[3], e2[3], normal[3];
       if ((caster->flags & 8) && y0 > s->pos[1] && y1 > s->pos[1] && y2 > s->pos[1]) continue;
       e1[0] = x1 - x0;
@@ -242,6 +243,7 @@ void _func_00123F90(int param_1)
   int func_0011FED0(...);
   int func_0011BDD0(...);
   int func_00110930(...);
+  int func_001238E0(...);
   __m128 dummy = _mm_setzero_ps();
 
   if (*(int *)(*(int *)(param_1 + 4) + 0x2c) != 0 && *(char *)(param_1 + 0x6c) == 0) {
