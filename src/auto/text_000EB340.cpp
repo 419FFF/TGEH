@@ -55,7 +55,10 @@ struct Set_000EB6A0 {
     char flag;
 };
 /* Scene loading: the parsed .skb set, its nodes and the loaded result. */
-struct Vec3_000EBB10 { float x, y, z; };
+struct Vec3_000EBB10 {
+    float x, y, z;
+    void set(const Vec3_000EBB10 &o) { x = o.x; y = o.y; z = o.z; }
+};
 struct Vec4_000EBB10 { Vec3_000EBB10 v; float w; };
 struct Resource_000EBB10 { char pad0[0xc]; int data; char pad10[0x2a - 0x10]; short refs; };
 struct Node_000EBB10 {
@@ -351,7 +354,166 @@ void func_000EBAE0(void) {
   _func_00116FB0(_D_00324578);
 }
 
-void __cdecl _func_000EBB10(char *name,int *out) { int *p; int t; int n; int i; char b[0x1e4]; _D_0032458C=0; if(out[3]) { _D_0032458C=1; _func_00117100(); t=_func_0011BF40(name,0); p=(int*)_func_0011BDD0(t,0); _func_00117130(); n=p[4]; out[1]=n; if((unsigned)n>0) out[2]=_func_00116A90(n<<2,1,1); for(i=0;(b[i]=name[i])!=0;++i){} if((i=_func_0013E600(b,_D_001D73E4))) *(char*)i=0; if(out[3]) *(int*)(out[3]+12)=_func_001053E0(_D_00307D18,b); if(out[0]==0) { if(n<2 && !*(char*)(p[1]+0xa4)) return; out[0]=_func_0010F750(n<2?name:_D_001D748C,_D_00326110,0xe0); } } else { out[0]=out[1]=0; } }
+void __cdecl _func_000EBB10(char *name, Loaded_000EBB10 *out)
+{
+    unsigned int i;
+
+    _D_0032458C = 0;
+    if (out->set)
+        _D_0032458C = 1;
+    _func_00117100();
+    int file = _func_0011BF40(name, 0);
+    Scene_000EBB10 *scene = (Scene_000EBB10 *)_func_0011BDD0(file, 0);
+    _func_00117130();
+    out->animCount = scene->animCount;
+    if (out->animCount > 0)
+        out->anims = (int *)_func_00116A90(out->animCount * 4, 1, 1);
+
+    char base[64];
+    strcpy(base, name);
+    char *dot = (char *)_func_0013E600(base, ".");
+    if (dot)
+        *dot = 0;
+    if (out->set)
+        out->set->unkC = _func_001053E0(_D_00307D18, base);
+    if (!out->root) {
+        if (scene->count > 1)
+            out->root = (Node_000EBB10 *)_func_0010F750("root", _D_00326110, 0xe0);
+        else if (scene->nodes->flagA4)
+            out->root = (Node_000EBB10 *)_func_0010F750(name, _D_00326110, 0xe0);
+    }
+
+    if (out->set) {
+        unsigned int n = 0;
+        if (scene->flag)
+            n = 1;
+        for (i = 0; i < scene->count; i++) {
+            if (scene->nodes[i].anim || scene->nodes[i].flagA4)
+                n++;
+            if (scene->nodes[i].flagA5)
+                n++;
+        }
+        if (n > 0)
+            _func_000A1480(out->set, n);
+        if (scene->flag) {
+            char path[128];
+            strcpy(path, name);
+            char *ext = (char *)_func_0013E600(path, ".");
+            if (ext)
+                *ext = 0;
+            strcat(path, ".skl");
+            if (out->unk11)
+                _func_000A14A0(out->set, path, 0, 1, 3);
+            else
+                _func_000A14A0(out->set, path, 0, 1, 1);
+        }
+    }
+
+    for (i = 0; i < scene->count; i++) {
+        NodeDesc_000EBB10 *desc = &scene->nodes[i];
+        if (out->unk11) {
+            desc->node = _func_0011A4F0(desc->str, desc->name, 3);
+        } else {
+            Node_000EBB10 *node = desc->node = _func_0011A4F0(desc->str, desc->name, 1);
+            if (out->unk10) {
+                Resource_000EBB10 *res = (Resource_000EBB10 *)_func_0011BDD0((int)node->res, 0);
+                if (res) {
+                    if (res->data) {
+                        _func_001296A0(res->data);
+                        res->data = 0;
+                    }
+                    node->res->refs--;
+                }
+            }
+        }
+        _func_001105E0(desc->node, desc->matrix, 0);
+        _func_00110000(desc->node);
+        desc->node->unkC0.v = desc->unk60;
+        desc->node->unkC0.w = 1.0f;
+        desc->node->unk0.v = desc->unk6C;
+        desc->node->unk0.w = 1.0f;
+        desc->node->unk10.v = desc->unk78;
+        desc->node->unk10.w = 1.0f;
+        desc->node->unkD8 = desc->unk84;
+        desc->node->flags |= desc->unk9C | 4;
+        desc->node->unkD0 = desc->unk9E;
+        if (out->set && out->set->unk34)
+            _func_0011AF30(desc->node, out->set->unk34);
+    }
+
+    int anim = 0;
+    for (i = 0; i < scene->count; i++) {
+        NodeDesc_000EBB10 *nodes = scene->nodes;
+        if (nodes[i].idx == -1) {
+            if (out->root)
+                _func_00110480(out->root, nodes[i].node, 0);
+            else
+                out->root = nodes[i].node;
+        } else {
+            _func_00110480(nodes[nodes[i].idx].node, nodes[i].node, 0);
+        }
+        if (out->set) {
+            if (nodes[i].anim) {
+                _func_0010FBA0(nodes[i].node, (out->unk11
+                    ? _func_000A14A0(out->set, nodes[i].name, nodes[i].anim, nodes[i].flagA4 ? 3 : 4, 3)
+                    : _func_000A14A0(out->set, nodes[i].name, nodes[i].anim, nodes[i].flagA4 ? 3 : 4, 1))->unk10);
+            } else if (nodes[i].flagA4) {
+                _func_0010FBA0(nodes[i].node, (out->unk11
+                    ? _func_000A14A0(out->set, nodes[i].name, 0, 2, 3)
+                    : _func_000A14A0(out->set, nodes[i].name, 0, 2, 1))->unk10);
+            }
+            if (nodes[i].flagA5)
+                _func_0011AF40(nodes[i].node, _func_000A14A0(out->set, nodes[i].name, 0, 5, 3)->unk10);
+        }
+        if (nodes[i].boneCount > 0) {
+            out->anims[anim] = _func_00127A10(nodes[i].boneCount, nodes[i].bones);
+            _func_0011AF50(nodes[i].node, out->anims[anim]);
+            anim++;
+        }
+    }
+
+    for (i = 0; i < scene->linkCount; i++) {
+        LinkDesc_000EBB10 *link = &scene->links[i];
+        if (!link->done) {
+            char *list[100];
+            Node_000EBB10 *a = scene->nodes[link->idx1].node;
+            Node_000EBB10 *b = scene->nodes[link->idx2].node;
+            int n = 0;
+            for (unsigned int j = i; j < scene->linkCount; j++) {
+                LinkDesc_000EBB10 *other = &scene->links[j];
+                if (link->idx1 == other->idx1 && link->idx2 == other->idx2) {
+                    list[n++] = other->unk64;
+                    other->done = 1;
+                }
+            }
+            link->node = _func_0011C430(n, list, link->unk0);
+            _func_0010FB70(a, link->node, 2);
+            _func_0010FB70(link->node, b, 2);
+            _func_001105E0(link->node, link->matrix, 0);
+            _func_00110000(link->node);
+            _func_00110480(a, link->node, 0);
+            if (!(a->flags & 8))
+                a->flags |= 8;
+            if (!(b->flags & 8))
+                b->flags |= 8;
+        }
+    }
+
+    ((Resource_000EBB10 *)file)->refs--;
+    if (scene->linkCount > 0) {
+        _func_0011B990((Resource_000EBB10 *)file);
+        _func_001053A0(_D_00324588);
+        _func_00117100();
+        _D_00324588 = _func_00105380(0x800);
+        _func_00117130();
+    }
+    if (out->set && out->set->count > 0) {
+        if (out->unk11)
+            _func_000A1C50(out->set, 3);
+        else
+            _func_000A1C50(out->set, 1);
+    }
+}
 
 extern "C" void * __cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
