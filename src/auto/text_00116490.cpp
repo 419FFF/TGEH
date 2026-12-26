@@ -211,9 +211,14 @@ HNode *func_00116830(HHeap *h, unsigned int size, unsigned int align, HNode *out
     HNode *found = HFindLow(h, size, align);
     if (!found)
         return 0;
-    out->addr = (found->addr + align - 1) & ~(align - 1);
-    if (out->addr != found->addr) {
-        HNode *n = HAlloc(h);
+    unsigned int start = (found->addr + align - 1) & ~(align - 1);
+    HNode *n;
+    out->addr = start;
+    if (start != found->addr) {
+        n = h->freeList;
+        h->freeList = n->next;
+        memset(n, 0, sizeof(HNode));
+        h->freeCount--;
         _func_001166D0((int *)h, (int *)n, (int)found);
         n->addr = found->addr;
         n->size = out->addr - found->addr;
