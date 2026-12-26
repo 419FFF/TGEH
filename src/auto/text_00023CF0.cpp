@@ -292,7 +292,6 @@ void func_00023F00(int param_1)
   }
   func_000480E0(self, 0);
 }
-#pragma optimize("a", off)
 void func_00024550(void *p)
 {
     void func_000A1C00(...);
