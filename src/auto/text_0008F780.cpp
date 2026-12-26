@@ -222,7 +222,7 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
   float func_00131230(float);
   float func_0012EA60(float *);
   void func_0012EE00(float *, float *, float *);
-  struct V { int x, y, z; };
+  struct V { float x, y, z; };
   float a[3];
   V b;
   float c[3];
@@ -234,12 +234,14 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
     ((float *)q)[1] = (float)((col >> 8) & 0xff) * D_001D6008;
     ((float *)q)[2] = (float)(col & 0xff) * D_001D6008;
     q[4] = p3;
-    q[5] = 0x3f800000;
+    ((float *)q)[5] = 1.0f;
     ((float *)q)[3] = D_001D27B0 / ((float)D_001E4618 * p4);
     if (func_00131210(p1[1]) > D_001D3200) {
       ang = func_00131760() * D_001D27AC;
-      b = *(V *)p1;
-      if (b.y == 0x3f800000) {
+      b.x = ((V *)p1)->x;
+      b.y = ((V *)p1)->y;
+      b.z = ((V *)p1)->z;
+      if (*(int *)&b.y == 0x3f800000) {
         t1 = func_00131250(ang);
         a[0] = func_00131230(ang);
         a[2] = t1;
@@ -254,27 +256,27 @@ void func_00090180(int *p1, int *p2, int p3, float p4, unsigned int col, char p6
       func_0012EA60(a);
     } else {
       b = *(V *)p1;
-      c[0] = 0.0f; ((int *)c)[1] = 0x3f800000; c[2] = 0.0f;
+      c[0] = 0.0f; c[1] = 1.0f; c[2] = 0.0f;
       func_0012EE00(a, (float *)&b, c);
       func_0012EA60(a);
       func_0012EE00(c, a, (float *)&b);
       func_0012EA60(c);
     }
-    q[9] = ((int *)a)[1];
-    q[13] = ((int *)c)[1];
     q[8] = ((int *)a)[0];
-    q[17] = b.y;
+    q[9] = ((int *)a)[1];
     q[10] = ((int *)a)[2];
-    q[14] = ((int *)c)[2];
-    q[16] = b.x;
     q[12] = ((int *)c)[0];
-    q[18] = b.z;
+    q[13] = ((int *)c)[1];
+    q[14] = ((int *)c)[2];
+    q[16] = ((int *)&b)[0];
+    q[17] = ((int *)&b)[1];
+    q[18] = ((int *)&b)[2];
     q[20] = p2[0];
     q[21] = p2[1];
     q[22] = p2[2];
     ((char *)q)[0x60] = p6;
+    ((float *)q)[23] = 1.0f;
     D_00304144++;
-    q[23] = 0x3f800000;
   }
 }
 void func_000903F0(int *param_1, undefined4 param_2)
