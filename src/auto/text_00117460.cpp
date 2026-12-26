@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 struct S21 { int d[21]; };
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 /* a model's parts, welded into one triangle and vertex list by func_00117C70 */
 struct WeldPos { float x, y, z; };
@@ -171,54 +173,61 @@ void func_001177F0(uint *param_1)
 #pragma optimize("p", on)
 void func_00117A10(unsigned int count, int vertices, unsigned short *indices, int uv, int output)
 {
- int func_0012F120(...),vec3_sub(...),func_0012EE00(...),func_0012FF40(...),func_0012F250(...);
- __declspec(align(16)) int tex[12], pos[12], tm[16], pm[16], result[16], inv[16];
- int *out;
- unsigned int left;
- int n, offset;
- unsigned short *idx;
- if(count>0) {
- out=(int *)(output+24);
- left=count;
- do {
- idx=indices;
- offset=0;
- n=3;
- do {
- unsigned int v=*idx;
- int *p=(int *)(vertices+v*16);
- *(int *)((char *)pos+0+offset)=p[0];
- *(int *)((char *)pos+4+offset)=p[1];
- *(int *)((char *)pos+8+offset)=p[2];
- *(int *)((char *)pos+12+offset)=0x3f800000;
- int a=*(int *)(uv+v*8);
- int b=*(int *)(uv+v*8+4);
- *(int *)((char *)tex+offset)=a;
- *(int *)((char *)tex+offset+4)=b;
- *(int *)((char *)tex+offset+12)=0x3f800000;
- *(int *)((char *)tex+offset+8)=0;
- ++idx;
- offset+=16;
- }while(--n);
- func_0012F120(pm+0);
- vec3_sub(pm+0,pos+4,pos+0);
- vec3_sub(pm+4,pos+8,pos+0);
- func_0012EE00(pm+8,pm+0,pm+4);
- pm[12]=pos[0]; pm[13]=pos[1]; pm[14]=pos[2]; pm[15]=pos[3];
- func_0012FF40(inv+0,pm+0);
- func_0012F120(tm+0);
- *(float *)(tm+0)=(float)((double)*(float *)(tex+4)-*(float *)(tex+0));
- *(float *)(tm+1)=(float)((double)*(float *)(tex+5)-*(float *)(tex+1));
- *(float *)(tm+4)=(float)((double)*(float *)(tex+8)-*(float *)(tex+0));
- *(float *)(tm+5)=(float)((double)*(float *)(tex+9)-*(float *)(tex+1));
- func_0012EE00(tm+8,tm+0,tm+4);
- tm[12]=tex[0];tm[13]=tex[1];
- func_0012F250(result+0,inv+0,tm+0);
- out[-6]=result[0];out[-5]=result[4];out[-4]=result[8];out[-3]=result[12];
- out[-2]=result[1];out[-1]=result[5];out[0]=result[9];out[1]=result[13];
- out+=8; indices+=4;
- }while(--left);
- }
+    int func_0012F120(...), vec3_sub(...), func_0012EE00(...), func_0012FF40(...), func_0012F250(...);
+    __declspec(align(16)) WeldVertex tex[3], pos[3], tm[4], pm[4], result[4], inv[4];
+    unsigned int left;
+    float *out;
+
+    if (count > 0) {
+        out = (float *)(output + 24);
+        left = count;
+        do {
+            unsigned short *index = indices;
+            int offset = 0;
+            int n = 3;
+            do {
+                unsigned int v = *index;
+                WeldVertex *p = &((WeldVertex *)vertices)[v];
+                WeldVertex *vp = (WeldVertex *)((char *)pos + offset);
+                WeldVertex *vt = (WeldVertex *)((char *)tex + offset);
+                vp->x = p->x;
+                vp->y = p->y;
+                vp->z = p->z;
+                vp->w = 1.0f;
+                vt->x = ((WeldUV *)uv)[v].u;
+                vt->y = ((WeldUV *)uv)[v].v;
+                vt->w = 1.0f;
+                vt->z = 0.0f;
+                index++;
+                offset += 16;
+            } while (--n);
+            func_0012F120(pm);
+            vec3_sub(&pm[0], &pos[1], &pos[0]);
+            vec3_sub(&pm[1], &pos[2], &pos[0]);
+            func_0012EE00(&pm[2], &pm[0], &pm[1]);
+            pm[3] = pos[0];
+            func_0012FF40(inv, pm);
+            func_0012F120(tm);
+            tm[0].x = tex[1].x - tex[0].x;
+            tm[0].y = tex[1].y - tex[0].y;
+            tm[1].x = tex[2].x - tex[0].x;
+            tm[1].y = tex[2].y - tex[0].y;
+            func_0012EE00(&tm[2], &tm[0], &tm[1]);
+            tm[3].x = tex[0].x;
+            tm[3].y = tex[0].y;
+            func_0012F250(result, inv, tm);
+            out[-6] = result[0].x;
+            out[-5] = result[1].x;
+            out[-4] = result[2].x;
+            out[-3] = result[3].x;
+            out[-2] = result[0].y;
+            out[-1] = result[1].y;
+            out[0] = result[2].y;
+            out[1] = result[3].y;
+            out += 8;
+            indices += 4;
+        } while (--left);
+    }
 }
 
 unsigned int func_00117C70(WeldModel *model)
