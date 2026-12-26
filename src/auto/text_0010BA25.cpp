@@ -428,13 +428,7 @@ int __stdcall func_0010C1D8(int h, int b, int check, int *buf) {
     if (io[1] != size - 0x1c) {
 bad:
         r = 0xc0000010;
-fail:
-        func_0010AAD1(r);
-        goto zero;
-err:
-        func_0010AAA3(r);
-zero:
-        return 0;
+        goto fail;
     }
     if (buf[5] != 0x46534358) {
         func_0010AAA3(0xd);
@@ -443,13 +437,16 @@ zero:
     if (size < 0x88)
         memset((char*)buf + size, 0, 0x88 - size);
     if (check != 0) {
-        if (!func_0010C0F3(h, b, buf, tmp)) goto zero;
+        if (!func_0010C0F3(h, b, buf, tmp)) return 0;
         if (memcmp(tmp, buf, 20) != 0) {
-            r = 5;
-            goto err;
+            func_0010AAA3(5);
+            return 0;
         }
     }
     return 1;
+fail:
+    func_0010AAD1(r);
+    return 0;
 }
 #pragma optimize("", on)
 int __stdcall func_0010C2B9(unsigned int flags, unsigned char *s1, int n1, unsigned char *s2, int n2)
