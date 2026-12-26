@@ -196,6 +196,7 @@ void func_00117A10(unsigned int count, int vertices, unsigned short *indices, in
                 vp->w = 1.0f;
                 vt->x = ((WeldUV *)uv)[v].u;
                 vt->y = ((WeldUV *)uv)[v].v;
+                _ReadWriteBarrier();
                 vt->w = 1.0f;
                 vt->z = 0.0f;
                 index++;
