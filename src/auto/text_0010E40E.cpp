@@ -149,7 +149,8 @@ void *func_0013EB10(void *, const void *, unsigned int);
         cbEqual = RtlCompareMemoryUlong((char *)(block) + 0x18, cb, 0xfeeefeee); \
     } \
 }
-#pragma intrinsic(memset)
+EXTERN_C void _ReadWriteBarrier(void);
+#pragma intrinsic(memset, _ReadWriteBarrier)
 /* tells the profiler's hook, when there is one, about an allocation (10) or a free (11) */
 static __forceinline void NotifyHeapEvent(int type, void *mem, unsigned long size)
 {
