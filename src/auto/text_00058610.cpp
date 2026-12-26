@@ -233,23 +233,19 @@ int _func_00058C80(int param_1, float *p)
   float func_00131230(float);
   extern float D_001D27B8, D_001D286C, D_001D5234, D_001D27EC, D_001D27B0;
   S *s = (S *)param_1;
-  int flags;
-  CurveVec2 v1;
-  CurveVec2 v3;
-  CurveVec2 v2;
-  float *d;
-  float *n;
-  float f, f2, h, a, c, sn, t, t2, k, len, inv;
+  CurveVec2 v[3];
+  CurveVec2 &v1 = v[0];
+  CurveVec2 &v3 = v[1];
+  CurveVec2 &v2 = v[2];
 
-  d = &s->d.x;
-  d[0] = s->x1 - s->x0;
+  CurveVec2 *d = &s->d;
+  d->x = s->x1 - s->x0;
   s->d.y = s->y1 - s->y0;
-  func_0012EA00(d);
-  s->n.x = d[1];
-  n = &s->n.x;
-  n[1] = -d[0];
+  func_0012EA00(&d->x);
+  CurveVec2 *n = &s->n;
+  CurvePerpRight(n, d);
+  int flags = 0;
   v1.x = p[0] - s->x0;
-  flags = 0;
   v1.y = p[1] - s->y0;
   func_0012EA00(&v1.x);
   if (v1.y * p[4] - v1.x * p[5] > D_001D27B8)
@@ -260,122 +256,126 @@ int _func_00058C80(int param_1, float *p)
   if (v2.y * p[6] - v2.x * p[7] > D_001D27B8)
     flags |= 2;
   switch (flags) {
-  case 0:
-    f = func_000587D0(n, &v1.x);
+  case 0: {
+    float f = func_000587D0(&n->x, &v1.x);
     if (!(f <= D_001D286C) && (!(f < D_001D5234) || !s->flag))
       return 1;
     s->p50 = v1;
-    s->p58.x = -s->p50.y;
-    s->p58.y = s->p50.x;
+    CurvePerpLeft(&s->p58, &s->p50);
     s->f70 = f;
-    t = s->r * n[0];
+    float t = s->r * n->x;
     s->f28 = t + s->x0;
-    t2 = s->n.y * s->r;
+    float t2 = s->n.y * s->r;
     s->f2c = t2 + s->y0;
     s->f30 = t + s->x1;
     s->f34 = t2 + s->y1;
-    f2 = func_000587D0(&v2.x, n);
+    float f2 = func_000587D0(&v2.x, &n->x);
     if (!(f2 < D_001D286C) && !s->flag)
       return 1;
-    s->p60 = *(CurveVec2 *)n;
-    s->p68 = s->d;
+    s->p60.x = n->x;
+    s->p60.y = s->n.y;
+    s->p68.x = s->d.x;
+    s->p68.y = s->d.y;
+    s->f74 = f2;
     break;
-  case 3:
-    v3.x = -n[0];
+  }
+  case 3: {
+    v3.x = -n->x;
     v3.y = -s->n.y;
-    f = func_000587D0(&v1.x, &v3.x);
+    float f = func_000587D0(&v1.x, &v3.x);
     if (!(f <= D_001D286C) && (!(f < D_001D5234) || !s->flag))
       return 1;
     s->p50 = v1;
-    s->p58.x = s->p50.y;
-    s->p58.y = -s->p50.x;
+    CurvePerpRight(&s->p58, &s->p50);
     s->f70 = f;
-    t = s->r * n[0];
+    float t = s->r * n->x;
     s->f28 = s->x0 - t;
-    t2 = s->n.y * s->r;
+    float t2 = s->n.y * s->r;
     s->f2c = s->y0 - t2;
     s->f30 = s->x1 - t;
     s->f34 = s->y1 - t2;
-    f2 = func_000587D0(&v3.x, &v2.x);
+    float f2 = func_000587D0(&v3.x, &v2.x);
     if (!(f2 <= D_001D286C) && !s->flag)
       return 1;
-    s->p60.x = -n[0];
-    s->p68 = s->d;
+    s->p60.x = -n->x;
     s->p60.y = -s->n.y;
+    s->p68.x = s->d.x;
+    s->p68.y = s->d.y;
+    s->f74 = f2;
     break;
-  case 1:
-    h = func_0012E780(&s->x0, &s->x1) * D_001D27EC;
+  }
+  case 1: {
+    float h = func_0012E780(&s->x0, &s->x1) * D_001D27EC;
     if (func_00131210(h) < s->r)
       return 2;
-    a = func_00131260(s->r / h);
-    c = func_00131250(a);
-    sn = func_00131230(a);
-    v3.x = c * s->d.x - sn * n[0];
+    float a = func_00131260(s->r / h);
+    float c = func_00131250(a);
+    float sn = func_00131230(a);
+    v3.x = c * s->d.x - sn * n->x;
     v3.y = c * s->d.y - sn * s->n.y;
-    f = func_000587D0(&v1.x, &v3.x);
+    float f = func_000587D0(&v1.x, &v3.x);
     if (!(f <= D_001D286C) && (!(f < D_001D5234) || !s->flag))
       return 1;
     s->p50 = v1;
-    s->p58.x = s->p50.y;
-    s->p58.y = -s->p50.x;
+    CurvePerpRight(&s->p58, &s->p50);
     s->f70 = f;
-    t = v3.x * s->r;
+    float t = v3.x * s->r;
     s->f28 = t + s->x0;
-    t2 = v3.y * s->r;
+    float t2 = v3.y * s->r;
     s->f2c = t2 + s->y0;
     s->f30 = s->x1 - t;
     s->f34 = s->y1 - t2;
     v3.y = -v3.y;
     v3.x = -v3.x;
-    f2 = func_000587D0(&v2.x, &v3.x);
+    float f2 = func_000587D0(&v2.x, &v3.x);
     if (!(f2 <= D_001D286C) && !s->flag)
       return 1;
     s->p60 = v3;
-    s->p68.x = -s->p60.y;
-    s->p68.y = s->p60.x;
+    CurvePerpLeft(&s->p68, &s->p60);
+    s->f74 = f2;
     break;
-  case 2:
-    h = func_0012E780(&s->x0, &s->x1) * D_001D27EC;
+  }
+  case 2: {
+    float h = func_0012E780(&s->x0, &s->x1) * D_001D27EC;
     if (func_00131210(h) < s->r)
       return 2;
-    a = func_00131260(s->r / h);
-    c = func_00131250(a);
-    sn = func_00131230(a);
-    v3.x = c * s->d.x + sn * n[0];
+    float a = func_00131260(s->r / h);
+    float c = func_00131250(a);
+    float sn = func_00131230(a);
+    v3.x = c * s->d.x + n->x * sn;
     v3.y = sn * s->n.y + c * s->d.y;
-    f = func_000587D0(&v3.x, &v1.x);
+    float f = func_000587D0(&v3.x, &v1.x);
     if (!(f <= D_001D286C) && (!(f < D_001D286C) || !s->flag))
       return 1;
     s->p50 = v1;
-    s->p58.x = -s->p50.y;
-    s->p58.y = s->p50.x;
+    CurvePerpLeft(&s->p58, &s->p50);
     s->f70 = f;
-    t = v3.x * s->r;
+    float t = v3.x * s->r;
     s->f28 = t + s->x0;
-    t2 = v3.y * s->r;
+    float t2 = v3.y * s->r;
     s->f2c = t2 + s->y0;
     s->f30 = s->x1 - t;
     s->f34 = s->y1 - t2;
     v3.x = -v3.x;
     v3.y = -v3.y;
-    f2 = func_000587D0(&v3.x, &v2.x);
+    float f2 = func_000587D0(&v3.x, &v2.x);
     if (!(f2 <= D_001D286C) && !s->flag)
       return 1;
     s->p60 = v3;
-    s->p68.x = s->p60.y;
-    s->p68.y = -s->p60.x;
+    CurvePerpRight(&s->p68, &s->p60);
+    s->f74 = f2;
     break;
   }
-  s->f74 = f2;
-  k = s->f70 * s->r;
-  len = func_0012E780(&s->f28, &s->f30);
-  inv = D_001D27B0 / len;
+  }
+  float k = s->f70 * s->r;
+  float len = func_0012E780(&s->f28, &s->f30);
+  float inv = D_001D27B0 / len;
   s->f38 = (s->f30 - s->f28) * inv;
   s->f3c = (s->f34 - s->f2c) * inv;
   s->f40 = s->f74 * s->r + len + k;
-  inv = D_001D27B0 / s->f40;
-  s->f44 = k * inv;
-  s->f48 = len * inv + k * inv;
+  float inv2 = D_001D27B0 / s->f40;
+  s->f44 = k * inv2;
+  s->f48 = len * inv2 + s->f44;
   return 0;
 }
 
@@ -431,7 +431,7 @@ void func_00059390(char *param_1, float *param_2)
   int func_00058C80(char *, float *);
   struct Vec2 {
     float x, y;
-    __forceinline void scale(float s, Vec2 v) { x = s * v.x; y = s * v.y; }
+    __forceinline void scale(float s, float s2, Vec2 v) { x = s * v.x; y = s2 * v.y; }
   };
   Vec2 a, b, c, e;
   float dist[4];
@@ -448,12 +448,12 @@ void func_00059390(char *param_1, float *param_2)
   *(float *)(param_1 + 0x24) = f;
   t.x = param_2[5];
   t.y = -param_2[4];
-  a.scale(f, t);
+  a.scale(*(float *)(param_1 + 0x24), *(float *)(param_1 + 0x24), t);
   b.x = -a.x;
   b.y = -a.y;
   u.x = param_2[7];
   u.y = -param_2[6];
-  c.scale(f, u);
+  c.scale(*(float *)(param_1 + 0x24), *(float *)(param_1 + 0x24), u);
   e.x = -c.x;
   e.y = -c.y;
   a.x += param_2[0];
