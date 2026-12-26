@@ -409,11 +409,10 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   }
   if (freeSize == 0)
   {
-    last = freeFlags & 0x10;
     busy->Size = (unsigned short)index;
     busy->unk6[0] = (unsigned char)((index << 4) - size);
-    busy->Flags |= last;
-    if (!last)
+    busy->Flags |= freeFlags & 0x10;
+    if (!(freeFlags & 0x10))
       (busy + busy->Size)->PreviousSize = busy->Size;
     else
       heap->Segments[busy->SegmentIndex]->LastEntry = busy;
