@@ -206,13 +206,13 @@ void _func_000BFCD0(void)
 
   case 7:
   {
-    int bossNode = NODE(D_00314D90);
+    int *boss = (int *)(D_00314D90 + (int)&D_00314DE0 - (int)&D_00314DE0 + (int)&D_00314E40 - (int)&D_00314E40);
     D_00314E60 += D_001E461C;
     up[0] = 0.0f;
     up[1] = 1.0f;
     up[2] = 0.0f;
     up[3] = 1.0f;
-    func_00110060(bossNode, &m);
+    func_00110060(boss[11], &m);
     func_00110060(NODE(g_player), &pm);
     if (D_00314E60 > 0.0f)
     {
