@@ -1,6 +1,8 @@
 /* 31 functions from 0x000A16A0 to 0x000A2617, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct P8_000A1F10 { int a; int b; };
 struct AnimEntry { char pad_00[0xc]; char *name; int unk10; int type; };
 struct AnimArchive { char pad_00[0xc]; char *prefix; unsigned int count; AnimEntry *entries; };
