@@ -6,6 +6,7 @@ struct V3 { int x, y, z; };
 struct Vec3f {
   float x, y, z;
   void Set(float a, float b, float c) { x = a; y = b; z = c; }
+  void Copy(const Vec3f &v) { x = v.x; y = v.y; z = v.z; }
 };
 struct __declspec(align(16)) Mat44 { float m[4][4]; };
 struct Thrown {
