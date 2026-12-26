@@ -49,7 +49,20 @@ template<int K> struct CurveSetterB {
   static __forceinline void Curve(int k, float *out, float p0, float p1, float p2)
   {
     out[0] = (p0 + p2) * 2.0f - p1 * 4.0f;
-    if (k == K) _ReadWriteBarrier();
+    if (k == 4) {
+      if (K > 0) _ReadWriteBarrier();
+      if (K > 1) _ReadWriteBarrier();
+      if (K > 2) _ReadWriteBarrier();
+      if (K > 3) _ReadWriteBarrier();
+      if (K > 4) _ReadWriteBarrier();
+      if (K > 5) _ReadWriteBarrier();
+      if (K > 6) _ReadWriteBarrier();
+      if (K > 7) _ReadWriteBarrier();
+      if (K > 8) _ReadWriteBarrier();
+      if (K > 9) _ReadWriteBarrier();
+      if (K > 10) _ReadWriteBarrier();
+      if (K > 11) _ReadWriteBarrier();
+    }
     out[1] = p1 * 4.0f - (p0 * 3.0f + p2);
     if (k + 1 == K) _ReadWriteBarrier();
     out[2] = p0;
