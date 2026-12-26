@@ -3,6 +3,41 @@
 
 static int D_002EEB7C;
 
+struct PathA_48BF0 { char p0[8]; float len; char p1[0x10]; float total; char p2[0x20]; float slow; char p3[8]; };
+struct PathB_48BF0 { char p0[0x24]; float len; char p1[0x18]; float total; float t0; float t1; char p2[0x54]; };
+struct Walker_48BF0 {
+    int unk0;
+    int grid;
+    int obj;
+    int map;
+    char p10[8];
+    int ox;
+    int oy;
+    char p20[8];
+    int tiles;
+    PathA_48BF0 path;
+    PathB_48BF0 last;
+    int nodes[300];
+    int count;
+    int index;
+    float t;
+    float endX;
+    float p5d8;
+    float endZ;
+    float dirX;
+    float dirZ;
+    char turnAtEnd;
+    char onLast;
+    char p5ea[2];
+    float speed;
+    float p5f0;
+    float rate;
+    float delay;
+    float timer;
+    float cur;
+    int state;
+};
+
 int func_000492F0(int param_1, unsigned int *param_2, unsigned int *param_3) {
     int func_00048BF0(...);
     char func_00047260(...);
