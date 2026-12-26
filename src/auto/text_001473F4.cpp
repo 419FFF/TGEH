@@ -1,6 +1,8 @@
 /* 20 functions from 0x001473F4 to 0x00148211, found by Ghidra. */
 #include "common.h"
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #pragma optimize("y", off)
 extern int __stdcall func_0010BF49(int,int,int,int,int,int,int);
 extern int __stdcall func_001473AC(int,int);
@@ -577,10 +579,14 @@ int __stdcall func_00147E12(unsigned int *param_1, char *param_2, int param_3)
   char pad[0x800];
   unsigned int *pf;
   unsigned int fmt;
-  unsigned int sel;
+  unsigned short sel;
   int w;
   int d;
- goto dummy_label_845724; dummy_label_845724: ;
+  goto dummy_label_845724;
+  dummy_label_845724:
+  ;
+
+  ;
   type = (*hdr) & 0x70000;
   if ((type != 0x40000) && (type != 0x50000))
   {
@@ -653,7 +659,10 @@ int __stdcall func_00147E12(unsigned int *param_1, char *param_2, int param_3)
   {
     zero = -1;
     func_0010BB8D(tmp, &zero, 4, new_var, 0);
- dummy_label_772950: ;
+    dummy_label_772950:
+    ;
+
+    ;
     func_0010BB8D(tmp, pad, 0x7dc, &param_1, 0);
   }
   while (size > 0)
