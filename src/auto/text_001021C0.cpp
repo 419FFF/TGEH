@@ -230,32 +230,48 @@ void func_00128C00(int);
 void func_00128800(int, int);
 void func_001025A0(Obj21C0 *p)
 {
-    if (D_001E5EC9 && p->fb4 && !((FlagBits *)&p->fb6)->b4) {
-        if (p->fb8) {
-            int *n;
-            int i;
-            int *q;
-            func_00128C00(p->fb8);
-            for (n = *(int **)(p->f78 + 8); n; n = (int *)*n) {
-                Obj21C0 *o = (Obj21C0 *)n[1];
-                if (!((FlagBits *)&o->fb6)->b4 && o->fb8 == 0) {
-                    func_00102480((int)o, (int)p);
-                    p->fb6 = p->fb6 & 0xffdf | 0x10;
-                    return;
-                }
-            }
-            func_00128800(p->fb8, 0);
-            i = 0;
-            q = p->fbc;
-            do {
-                if (*(unsigned char *)(p->f78 + 0x30) > (unsigned char)(i + 1))
-                    func_00128800(*q, 0);
-                i++;
-                q++;
-            } while (i < 4);
+  if (((D_001E5EC9 && p->fb4) && (!(((unsigned char) ((*((unsigned char *) (&p->fb6))) >> 4)) & 1))) != 0U)
+  {
+    if (p->fb8)
+    {
+      int *n;
+      int i;
+      int *q;
+      func_00128C00(p->fb8);
+      if (!p)
+      {
+      }
+      i = p->f78;
+      for (n = *((int **) (i + 8)); n; n = (int *) (*n))
+      {
+        Obj21C0 *o = (Obj21C0 *) n[1];
+        if ((!(((unsigned char) ((*((unsigned char *) (&o->fb6))) >> 4)) & 1)) && (o->fb8 == 0))
+        {
+          func_00102480((int) o, (int) p);
+          p->fb6 = (p->fb6 & 0xffdf) | 0x10;
+          if (!p->fb8)
+          {
+          }
+          return;
         }
-        p->fb6 = p->fb6 & 0xffdf | 0x10;
+      }
+
+      func_00128800(p->fb8, 0);
+      i = 0;
+      q = p->fbc;
+      do
+      {
+        if ((*((unsigned char *) (p->f78 + 0x30))) > ((unsigned char) (i + 1)))
+        {
+          func_00128800(*q, 0);
+        }
+        i++;
+        q++;
+      }
+      while (i < 4);
     }
+    p->fb6 = (p->fb6 & 0xffdf) | 0x10;
+  }
 }
 
 void func_001026A0(int param_1)
@@ -264,42 +280,42 @@ void func_001026A0(int param_1)
   int func_00102480(...);
   int func_001287D0(int, int, unsigned char);
   int func_0011BED0(...);
-  struct Fl { unsigned short pad:4, b4:1, b5:1; };
+  struct Fl { unsigned short pad:4, b4:1, b5:1; bool B4() const { return b4; } bool B5() const { return b5; } };
   int iVar2;
   int *puVar3;
 
-  if (D_001E5EC9 != 0 && *(char *)(param_1 + 0xb4) != 0 &&
-      ((Fl *)(param_1 + 0xb6))->b5 == 0 &&
-      ((Fl *)(param_1 + 0xb6))->b4 != 0) {
-    if (*(int *)(param_1 + 0xb8) == 0) {
-      puVar3 = *(int **)(*(int *)(param_1 + 0x78) + 8);
-      if (puVar3) do {
-        iVar2 = puVar3[1];
-        if (((Fl *)(iVar2 + 0xb6))->b4 != 0 && (*(int *)(iVar2 + 0xb8) != 0)) {
-          func_00102480(param_1, iVar2);
+  if (D_001E5EC9 != 0 && *(char *)(param_1 + 0xb4) != 0) {
+    Fl *f = (Fl *)(param_1 + 0xb6);
+    if (!f->B5() && f->B4()) {
+      if (*(int *)(param_1 + 0xb8) == 0) {
+        for (puVar3 = *(int **)(*(int *)(param_1 + 0x78) + 8); puVar3 != 0; puVar3 = (int *)*puVar3) {
+          iVar2 = puVar3[1];
+          Fl *g = (Fl *)(iVar2 + 0xb6);
+          if (g->B4() && (*(int *)(iVar2 + 0xb8) != 0)) {
+            func_00102480(param_1, iVar2);
+          }
         }
-        puVar3 = (int *)*puVar3;
-      } while (puVar3);
-    }
-    if (int handle = *(int *)(param_1 + 0xb8)) {
-      func_001287D0(handle, 0, D_00324D44);
-      int index = 0;
-      puVar3 = (int *)(param_1 + 0xbc);
-      do {
-        if (*(unsigned char *)(*(int *)(param_1 + 0x78) + 0x30) > (unsigned char)(index + 1)) {
-          func_001287D0(*puVar3, 0, D_00324D44);
-        }
-        index++;
-        puVar3++;
-      } while (index < 4);
-      ((Fl *)(param_1 + 0xb6))->b5 = 1;
-    } else {
-      ((Fl *)(param_1 + 0xb6))->b5 = 0;
-    }
-    ((Fl *)(param_1 + 0xb6))->b4 = 0;
-    if (D_00324D24 != 0) {
-      func_0011BED0();
-      return;
+      }
+      if (int handle = *(int *)(param_1 + 0xb8)) {
+        func_001287D0(handle, 0, D_00324D44);
+        iVar2 = 0;
+        puVar3 = (int *)(param_1 + 0xbc);
+        do {
+          if (*(unsigned char *)(*(int *)(param_1 + 0x78) + 0x30) > (unsigned char)(iVar2 + 1)) {
+            func_001287D0(*puVar3, 0, D_00324D44);
+          }
+          iVar2++;
+          puVar3++;
+        } while (iVar2 < 4);
+        ((Fl *)(param_1 + 0xb6))->b5 = 1;
+      } else {
+        ((Fl *)(param_1 + 0xb6))->b5 = 0;
+      }
+      ((Fl *)(param_1 + 0xb6))->b4 = 0;
+      if (D_00324D24 != 0) {
+        func_0011BED0();
+        return;
+      }
     }
   }
 }
