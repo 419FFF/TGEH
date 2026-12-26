@@ -5,6 +5,9 @@
 
 /* 17 functions from 0x0006D7A0 to 0x0006E753, found by Ghidra. */
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 extern int D_002FA004;
 extern int D_001D46D8;
 extern int D_001D57D4;
