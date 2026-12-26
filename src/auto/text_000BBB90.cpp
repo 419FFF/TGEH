@@ -113,6 +113,10 @@ extern int D_003251A8;
     c(SLOT(D_00314440, i)) = l2(m1[14]); \
     d(SLOT(D_00314444, i)) = l3(m1[15]); \
     SLOT(D_00314448, i) = func_00110300(*(int *)(l(SLOT(D_00314418, i)) + 0x2c), &D_001D9338, 0x18);
+#define N2 C2(INT, INT, INT, INT, INT, INT, INT, INT, INT, B)
+#define N3 C2(INT, INT, INT, INT, INT, INT, INT, INT, VOL, B)
+#define V1 C1(INT, INT, INT, INT, INT, INT, VOL, INT, VOL)
+#define X4 B B B B
 #define FLT(x) (*(float *)&(x))
 #define S1 C1(VOL, INT, VOL, INT, VOL, INT, VOL, INT, VOL)
 #define S2 C2(VOL, INT, VOL, INT, VOL, INT, VOL, INT, VOL, )
