@@ -67,6 +67,8 @@ struct NavMap {
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+int func_0012F7A0(...);
+void func_00106410(int p, float *in, int *out);
 
 #pragma optimize("y", on)
 void func_001064C0(int self, int object, unsigned char clear, unsigned char set, unsigned char mapClear, unsigned char mapSet, float scale, int transform)
