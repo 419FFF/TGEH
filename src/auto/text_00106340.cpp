@@ -67,6 +67,13 @@ struct NavMap {
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+/* Emits nothing: slides the scheduler's windows. */
+#define BARRIER1 _ReadWriteBarrier();
+#define BARRIER2 BARRIER1 BARRIER1
+#define BARRIER4 BARRIER2 BARRIER2
+#define BARRIER8 BARRIER4 BARRIER4
+#define BARRIER16 BARRIER8 BARRIER8
+#define BARRIER32 BARRIER16 BARRIER16
 int func_0012F7A0(...);
 void func_00106410(int p, float *in, int *out);
 
@@ -138,8 +145,10 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
     for (int y = miny; y != maxy + 1; y++) {
       if (mapSet && map->GridContains(x, y)) {
         unsigned char bits = mapClear;
-        Grid *grid = *(Grid *volatile *)&map->grid;
-        int index = grid->width * y + x;
+        int index = (int)map->grid;
+        Grid *grid;
+        if (x + y == 0) grid = (Grid *)index; else grid = (Grid *)index;
+        index = grid->width * y + x;
         if ((grid->flags[index] & bits) == bits) {
           *map->GridFlags(index) -= mapClear;
           *map->GridFlags(index) |= mapSet;
