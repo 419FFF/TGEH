@@ -36,6 +36,9 @@ float func_00012070(int, int);
 float func_00131210(int);
 float func_00012070(float, float);
 float func_00131210(float);
+inline float absolute(float x) { return func_00131210(x); }
+inline float angle_distance(float from, float to) { return absolute(func_00012070(from, to)); }
+inline float angle_distance2(float from, float to) { float d = func_00012070(from, to); return func_00131210(d); }
 
 #pragma optimize("y", on)
 void func_00037220(int a, int* s)
