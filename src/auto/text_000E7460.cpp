@@ -6,7 +6,12 @@ extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 /* A thing in flight (24 bytes at D_00323B64) and the targets it can hit (0x60 bytes each at D_00323500). */
 struct HitTarget { int obj; int state; float t; int rest[21]; };
-struct __declspec(align(16)) Vec16 { float x, y, z, w; };
+struct __declspec(align(16)) Vec16 {
+    float x, y, z, w;
+    void Set(float x_, float y_, float z_, float w_) { x = x_; y = y_; z = z_; w = w_; }
+};
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Mat16 { Vec16 row[4]; };
 struct PlayerThrow { float x, y, z, w; int actor; int unk_0x14; int property; int unk_0x1C[2]; char active; int unk_0x28; };
 
@@ -147,10 +152,10 @@ void func_000E7460(char* actor, char track)
 void func_000E78A0(int param_1, int param_2, int param_3)
 {
   extern Slot D_00323B64[];
-  extern Slot D_00323500[];
+  extern HitTarget D_00323500[], D_00323AA0[];
   extern int g_player, D_003234E0;
-  extern float D_001E461C, D_001D42A0, D_001D27EC, D_001DC4D4, D_001D27FC, D_001D2B64;
-  extern float D_00323E4C, D_00323E50, D_00323E54, D_00323E58;
+  extern Vec16 D_00323E4C;
+  extern float D_001E461C;
   extern char D_001D29E4[], D_001DC4C8[], D_001DC4BC[], D_001DC4B0[];
   int func_00115100(...);
   float func_00131760(...);
@@ -167,7 +172,7 @@ void func_000E78A0(int param_1, int param_2, int param_3)
   int func_001105E0(...);
   int func_00110000(...);
   int func_00110330(...);
-  int vec3_scale(...);
+  void vec3_scale(Vec16 *, Vec16 *, float);
   int vec3_add_to(...);
   int func_0012F420(...);
   int func_0012F250(...);
@@ -175,90 +180,105 @@ void func_000E78A0(int param_1, int param_2, int param_3)
   char func_00011D20(...);
   int *object_get_property(...);
   int func_0001B520(...);
-  __m128 dummy = _mm_setzero_ps();
   Slot *s = &D_00323B64[param_3];
-  float a[4], v0[4], v1[4], m[16], m2[16], m3[16], m4[16], mA[16], mB[16], f4[4];
-  float q[4];
+  Vec16 a, v0;
+  Mat16 rot, m, m2, m3;
 
   switch (s->state) {
   case 1: {
+    Vec16 v1, up;
     int h = func_00115100(*(int *)(param_1 + 0x98), D_001D29E4);
-    ((int *)a)[0] = 0x3f800000; ((int *)a)[1] = 0; ((int *)a)[2] = 0;
-    a[3] = (func_00131760() - D_001D27EC) * D_001DC4D4;
-    func_00115170(*(int *)(param_1 + 0x98), h, m);
-    func_0012F2E0(m, param_2);
-    vec3_rotate(a, m);
-    func_00068DA0(m, a, 0);
-    ((int *)a)[0] = 0; ((int *)a)[1] = 0x3f800000; ((int *)a)[2] = 0;
-    vec3_rotate(a, m);
-    a[3] = (func_00131760() - D_001D27EC) * D_001DC4D4;
-    func_00068DA0(m, a, 0);
+    float r = func_00131760();
+    a.w = (r - 0.5f) * 0.349066f;
+    a.x = 1.0f;
+    a.y = 0.0f;
+    a.z = 0.0f;
+    func_00115170(*(int *)(param_1 + 0x98), h, &m);
+    func_0012F2E0(&m, param_2);
+    vec3_rotate(&a, &m);
+    func_00068DA0(&m, &a, 0);
+    a.x = 0.0f;
+    a.y = 1.0f;
+    a.z = 0.0f;
+    vec3_rotate(&a, &m);
+    a.w = (func_00131760() - 0.5f) * 0.349066f;
+    func_00068DA0(&m, &a, 0);
+    v1 = m.row[3];
     if (D_003234E0 == 6) {
-      v0[0] = D_00323E4C; v0[1] = D_00323E50; v0[2] = D_00323E54; v0[3] = D_00323E58;
+      v0 = D_00323E4C;
     } else {
-      func_00110060(*(int *)(func_0009C590(D_001DC4C8, m2) + 0x2c));
-      func_00110060(*(int *)(func_0009C590(D_001DC4BC, m3) + 0x2c));
-      v0[0] = (m3[12] - m2[12]) * s->f + m2[12];
-      v0[1] = (m3[13] - m2[13]) * s->f + m2[13];
-      v0[2] = (m3[14] - m2[14]) * s->f + m2[14];
+      func_00110060(*(int *)(func_0009C590(D_001DC4C8) + 0x2c), &m2);
+      func_00110060(*(int *)(func_0009C590(D_001DC4BC) + 0x2c), &m3);
+      v0.x = (m3.row[3].x - m2.row[3].x) * s->f + m2.row[3].x;
+      v0.y = (m3.row[3].y - m2.row[3].y) * s->f + m2.row[3].y;
+      v0.z = (m3.row[3].z - m2.row[3].z) * s->f + m2.row[3].z;
     }
-    func_0012F120(m4);
-    vec3_sub(mA, v0, v1);
-    func_0012EA60(mA);
-    func_0012EE00(m4, q, mA);
-    func_0012EA60(m4);
-    func_0012EE00(mB, mA, m4);
-    func_0012EA60(mB);
-    func_001105E0(*(int *)(s->obj + 0x2c), m4, 0);
+    up.x = 0.0f;
+    up.y = 1.0f;
+    up.z = 0.0f;
+    up.w = 0.0f;
+    func_0012F120(&rot);
+    vec3_sub(&rot.row[2], &v0, &v1);
+    func_0012EA60(&rot.row[2]);
+    func_0012EE00(&rot.row[0], &up, &rot.row[2]);
+    func_0012EA60(&rot.row[0]);
+    func_0012EE00(&rot.row[1], &rot.row[2], &rot.row[0]);
+    func_0012EA60(&rot.row[1]);
+    rot.row[3].x = v1.x;
+    rot.row[3].y = v1.y;
+    rot.row[3].z = v1.z;
+    m = rot;
+    func_001105E0(*(int *)(s->obj + 0x2c), &m, 0);
     func_00110000(*(int *)(s->obj + 0x2c));
     func_00110330(*(int *)(s->obj + 0x2c), 1);
-    s->t = 0;
+    s->t = 0.0f;
     s->state = 2;
-    break;
   }
   case 2:
+    s->t = D_001E461C + s->t;
+    func_00110060(*(int *)(s->obj + 0x2c), &m2);
+    vec3_scale(&a, &m2.row[2], D_001E461C * 600.0f);
+    vec3_add_to(&m2.row[3], &a);
+    func_001105E0(*(int *)(s->obj + 0x2c), &m2, 0);
+    if (s->a == 0) {
+      v0.x = 15.0f;
+      v0.y = 15.0f;
+      v0.z = 15.0f;
+      func_00110060(*(int *)(g_player + 0x2c), &m3);
+      func_0012F420(&m3);
+      func_0012F250(&rot, &m2, &m3);
+      if (func_00112250(&v0, &rot, g_player + 0xf4)) s->state = 3;
+      HitTarget *r = D_00323500;
+      do {
+        func_00110060(*(int *)(r->obj + 0x2c), &m);
+        if ((float)fabs(m2.row[3].x - m.row[3].x) < 100.0f && (float)fabs(m2.row[3].z - m.row[3].z) < 100.0f && r->state == 3) {
+          r->state = 8;
+          func_0001B520(r->obj, 0xff, 1);
+          r->t = 0.0f;
+        }
+        r++;
+      } while ((int)r < (int)D_00323AA0);
+    }
+    if (s->t > 5.0f) s->state = 4;
     break;
   case 3: {
-    char *e = (char *)g_player;
-    func_00110060(*(int *)(s->obj + 0x2c), m3);
-    if (func_00011D20(e) == 0) {
-      e[0x174] = 1;
-      *(int *)(e + 0x160) = param_1;
-      *(int *)(e + 0x168) = *object_get_property(param_1, D_001DC4B0, 0);
-      *(int *)(e + 0x178) = 1;
-      *(float *)(e + 0x150) = m3[12];
-      *(float *)(e + 0x154) = m3[13];
-      *(float *)(e + 0x158) = m3[14];
+    func_00110060(*(int *)(s->obj + 0x2c), &m3);
+    PlayerThrow *p = (PlayerThrow *)(g_player + 0x150);
+    if (!func_00011D20(g_player)) {
+      p->active = 1;
+      p->actor = param_1;
+      p->property = *object_get_property(param_1, D_001DC4B0, 0);
+      p->unk_0x28 = 1;
+      p->x = m3.row[3].x;
+      p->y = m3.row[3].y;
+      p->z = m3.row[3].z;
     }
   }
   case 4:
     func_00110330(*(int *)(s->obj + 0x2c), 0);
     s->state = 0;
-    return;
-  default:
-    return;
+    break;
   }
-  s->t = D_001E461C + s->t;
-  func_00110060(*(int *)(s->obj + 0x2c), m2);
-  vec3_scale(f4, m4, D_001E461C * D_001D42A0);
-  vec3_add_to(m, f4);
-  func_001105E0(*(int *)(s->obj + 0x2c), m2, 0);
-  if (s->a == 0) {
-    v0[0] = v0[1] = v0[2] = 15.0f;
-    func_00110060(*(int *)(g_player + 0x2c), m3);
-    func_0012F420(m3);
-    func_0012F250(m4, m2, m3);
-    if (func_00112250(v0, m4, g_player + 0xf4)) s->state = 3;
-    for (Slot *r = D_00323500; (int)r < 0x323AA0; r++) {
-      func_00110060(*(int *)(r->obj + 0x2c), m);
-      if (fabs(m[12] - m3[12]) < D_001D27FC && fabs(m[14] - m3[14]) < D_001D27FC && r->state == 3) {
-        r->state = 8;
-        func_0001B520(r->obj, 0xff, 1);
-        r->t = 0;
-      }
-    }
-  }
-  if (D_001D2B64 < s->t) s->state = 4;
 }
 
 #pragma optimize("", on)
