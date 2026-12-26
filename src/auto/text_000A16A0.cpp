@@ -21,6 +21,11 @@ extern "C" char *strcat(char *, const char *);
 extern "C" unsigned int strlen(const char *);
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
+extern "C" int memcmp(const void *, const void *, unsigned int);
+extern "C" void *memcpy(void *, const void *, unsigned int);
+extern "C" int abs(int);
+extern "C" int strcmp(const char *, const char *);
+#pragma intrinsic(memcmp, memcpy, abs, strcmp)
 struct FileFound { bool found; };
 
 void func_000A1BB0(int param_1,int param_2) { int func_000A18A0(...);extern int _D_003080AC; unsigned char *p=(unsigned char*)param_1; int v; if(p[0x10]&8){ v=3; } else { v=(_D_003080AC!=0)+1; } func_000A18A0(p+0x64,param_2,v); }
@@ -96,9 +101,6 @@ AnimSet *_func_000A18A0(AnimArchive *arc, char *suffix, int type)
     extern void func_0011C3B0(AnimArchive *, AnimSet *, AnimSet *);
     extern char *D_003080B0, *D_00307D00, *D_00307CFC;
     extern int D_00307CF4;
-    struct Check {
-        static __forceinline bool missing(bool found) { return found <= 0; }
-    };
     bool valid[500];
     char path[128];
     char file[128];
@@ -113,20 +115,20 @@ AnimSet *_func_000A18A0(AnimArchive *arc, char *suffix, int type)
         case 1:
             strcpy(file, path);
             strcat(file, ".banb");
-            if (Check::missing(func_00131A10(file)))
+            if (func_00131A10(file) <= 0)
                 valid[i] = 0;
             break;
         case 2:
         case 3:
             strcpy(file, path);
             strcat(file, ".banr");
-            if (Check::missing(func_00131A10(file)))
+            if (func_00131A10(file) <= 0)
                 valid[i] = 0;
             break;
         case 5:
             strcpy(file, path);
             strcat(file, ".anm");
-            if (Check::missing(func_00131A10(file)))
+            if (func_00131A10(file) <= 0)
                 valid[i] = 0;
             break;
         }
