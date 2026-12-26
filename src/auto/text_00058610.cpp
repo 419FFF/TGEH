@@ -376,10 +376,9 @@ int _func_00058C80(int param_1, float *p)
   float inv = D_001D27B0 / len;
   s->f38 = (s->f30 - s->f28) * inv;
   s->f3c = (s->f34 - s->f2c) * inv;
-  s->f40 = s->f74 * s->r + len + k;
-  float inv2 = D_001D27B0 / s->f40;
+  float inv2 = D_001D27B0 / (s->f40 = s->f74 * s->r + len + k);
   s->f44 = k * inv2;
-  s->f48 = len * inv2 + s->f44;
+  s->f48 = (float)(1.0 * len) * inv2 + s->f44;
   return 0;
 }
 
