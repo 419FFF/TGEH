@@ -3,72 +3,18 @@
 
 extern "C" void* __cdecl memset(void*,int,unsigned int);
 
-/* Clamps t[k] to 0..1 and eases it out. */
-#define EASE_C(k) if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; t[k] = 1.0f - (1.0f - t[k]) * (1.0f - t[k]);
-static __forceinline float Square(float x) { return x * x; }
-static __forceinline void Clamp(float &x) { if (x > 1.0f) x = 1.0f; else if (x < 0.0f) x = 0.0f; }
-#define EASE_T(k) { if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; float u = Square(1.0f - t[k]); t[k] = 1.0f - u; }
-static __forceinline double SquareD(double x) { return x * x; }
-#define EASE_Q(k) { Clamp(t[k]); float u = (float)SquareD(1.0f - t[k]); t[k] = 1.0f - u; }
-#define EASE_R(k) { Clamp(t[k]); double d = 1.0f - t[k]; d *= d; float u = (float)d; t[k] = 1.0f - u; }
+/* Clamps v to 0..1 and eases it out. */
+static __forceinline void ClampEase(float &v) {
+  if (v > 1.0f)
+    v = 1.0f;
+  else if (v < 0.0f)
+    v = 0.0f;
+  v = 1.0f - v;
+  v *= v;
+  v = 1.0f - v;
+}
 
-#define CLAMP_T(k) if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f;
-static __forceinline float EaseOut(float v) { v = 1.0f - v; v *= v; return 1.0f - v; }
-static __forceinline void EaseRef(float &v) { v = 1.0f - v; v *= v; v = 1.0f - v; }
-static __forceinline float Clamped(float x) { if (x > 1.0f) return 1.0f; if (x < 0.0f) return 0.0f; return x; }
-static __forceinline float ClampVal(float x) { if (x > 1.0f) x = 1.0f; else if (x < 0.0f) x = 0.0f; return x; }
-#define EASE_1(k) CLAMP_T(k) t[k] = 1.0f - t[k]; t[k] *= t[k]; t[k] = 1.0f - t[k];
-#define EASE_2(k) { CLAMP_T(k) float u = 1.0f - t[k]; float s = u * u; t[k] = 1.0f - s; }
-#define EASE_3(k) CLAMP_T(k) t[k] = EaseOut(t[k]);
-#define EASE_4(k) CLAMP_T(k) EaseRef(t[k]);
-#define EASE_5(k) t[k] = EaseOut(Clamped(t[k]));
-#define EASE_6(k) CLAMP_T(k) t[k] = (1.0f - t[k]) * (1.0f - t[k]); t[k] = 1.0f - t[k];
-#define EASE_7(k) { CLAMP_T(k) float u = 1.0f - t[k]; t[k] = u * u; t[k] = 1.0f - t[k]; }
-#define EASE_8(k) t[k] = EaseOut(ClampVal(t[k]));
-static __forceinline void ClampEase(float &v) { if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; v = 1.0f - v; v *= v; v = 1.0f - v; }
-static __forceinline void ClampEaseP(float *v) { if (*v > 1.0f) *v = 1.0f; else if (*v < 0.0f) *v = 0.0f; *v = 1.0f - *v; *v *= *v; *v = 1.0f - *v; }
-struct LevelSave_66C20 { unsigned short flags; char pad[0x2b2]; };
-static __forceinline void CountStars(const LevelSave_66C20 *level, int &count) {
-  for (int bit = 0; bit < 8; bit++)
-    if (level->flags & (1 << bit))
-      count++;
-}
-static __forceinline void CountStarsRef(const int &level, int &count) {
-  extern unsigned char D_00310776[];
-  unsigned short flags = *(unsigned short *)(D_00310776 + level * 0x2b4);
-  for (int bit = 0; bit < 8; bit++)
-    if (flags & (1 << bit))
-      count++;
-}
-static __forceinline unsigned short &LevelFlags(const int *level) {
-  extern unsigned char D_00310776[];
-  return *(unsigned short *)(D_00310776 + *level * 0x2b4);
-}
-/* Drops the texture's reference and sets the draw color's alpha. */
-static __forceinline void ReleaseAndFade(int texture, float alpha) {
-  void func_00120E70(float, float, float, float);
-  --*(short *)(texture + 0x2a);
-  func_00120E70(1.0f, 1.0f, 1.0f, alpha);
-}
-struct Alpha_66C20 { float a; };
-static __forceinline void ReleaseTexture(int texture) { --*(short *)(texture + 0x2a); }
-static __forceinline void FadeBits(int alpha) { void func_00120E70(float, float, float, float);
-  ((void (*)(float, float, float, int))func_00120E70)(1.0f, 1.0f, 1.0f, alpha); }
-static __forceinline void ReleaseFadeBits(int texture, int alpha) { ReleaseTexture(texture); FadeBits(alpha); }
-static __forceinline void FadeBitsRelease(int alpha, int texture) { ReleaseTexture(texture); FadeBits(alpha); }
-static __forceinline void ReleaseFadeStruct(int texture, Alpha_66C20 alpha) { ReleaseTexture(texture); void func_00120E70(float, float, float, float);
-  ((void (*)(float, float, float, Alpha_66C20))func_00120E70)(1.0f, 1.0f, 1.0f, alpha); }
-static __forceinline float ReleaseAlpha(int texture, float alpha) {
-  --*(short *)(texture + 0x2a);
-  return alpha;
-}
-static __forceinline void CountStarsAt(int level, int &count) {
-  extern LevelSave_66C20 D_00310776[];
-  for (int bit = 0; bit < 8; bit++)
-    if (D_00310776[level].flags & (1 << bit))
-      count++;
-}
-#pragma optimize("ya", on)
+#pragma optimize("y", on)
 extern float D_001D27B0, D_00329234, D_002F7790, D_002F7788, D_001D4210, D_002F77A4, D_002F7780, D_001D5724, D_001D29E0, D_001D27B8;
 void func_00066C20(void)
 {
