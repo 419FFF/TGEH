@@ -5,11 +5,13 @@
 #pragma optimize("y", on)
 void func_000A9E10(void)
 {
-  extern int D_0031315C, g_player, D_003130D4, D_003130D0, D_00313090, D_0031308C, D_0031342C;
+  static int D_0031315C;
+  extern int g_player, D_003130D4, D_003130D0, D_00313090, D_0031308C, D_0031342C;
   extern int D_003130A8, D_00313094, D_003130A0, D_00313124, D_003130F4, D_00325194, D_0032518C;
   extern int D_00313428, D_003130C8;
   extern char D_00313160, D_001D7F8C, D_001D7F7C, D_003130D8, D_00313430;
-  extern float D_003130B0, D_00307DB4, D_001D27F4, D_001D29F4, D_001D27EC, D_001D27B0, D_003130AC, D_001D7F9C;
+  static float D_003130B0;
+  extern float D_00307DB4, D_001D27F4, D_001D29F4, D_001D27EC, D_001D27B0, D_003130AC, D_001D7F9C;
   int func_001100A0(...); int func_00107C40(...); int func_0009D3E0(...); int func_0005CCC0(...);
   int func_00110420(...); int vec3_add(...); int vec3_sub(...); int vec3_add_to(...);
   int func_00110480(...); int func_0005F7D0(...); int func_000F8FA0(...); int func_0002D7B0(...);
@@ -18,8 +20,7 @@ void func_000A9E10(void)
   int func_001105E0(...);
   float fVar1;
   float *c4;
-  __declspec(align(16)) char local_b0[48];
-  char local_80[16];
+  __declspec(align(16)) char local_b0[64];
   __declspec(align(16)) char local_50[64];
 
   switch (D_0031315C) {
@@ -30,16 +31,16 @@ void func_000A9E10(void)
       float *b;
       if (a[0x12] - a[0x15] < c4[0xc] && a[0x15] + a[0x12] > c4[0xc] &&
           a[0x13] - a[0x16] < c4[0xd] && a[0x16] + a[0x13] > c4[0xd] &&
-          a[0x14] - a[0x17] < c4[0xe] && a[0x17] + a[0x14] > c4[0xe]) {
+          a[0x14] - a[0x17] < c4[0xe] && (float)(1.0 * a[0x14]) + a[0x17] > c4[0xe]) {
         if (D_00313160 == 0) break;
         D_00313090 = D_003130A8;
         D_0031342C = D_0031308C;
         D_00313094 = D_003130F4;
         D_00313124 = D_003130A0;
       } else if (b = (float *)D_003130D0,
-                 b[0x12] - b[0x15] < c4[0xc] && b[0x15] + b[0x12] > c4[0xc] &&
+                 b[0x12] - b[0x15] < c4[0xc] && (float)(1.0 * b[0x15]) + b[0x12] > c4[0xc] &&
                  b[0x13] - b[0x16] < c4[0xd] && b[0x16] + b[0x13] > c4[0xd] &&
-                 b[0x14] - b[0x17] < c4[0xe] && b[0x17] + b[0x14] > c4[0xe]) {
+                 b[0x14] - b[0x17] < c4[0xe] && (float)(1.0 * b[0x17]) + b[0x14] > c4[0xe]) {
         if (D_00313160 == 0) break;
         D_00313090 = D_0031308C;
         D_0031342C = D_003130A8;
@@ -65,7 +66,7 @@ void func_000A9E10(void)
   case 2:
     if (D_00307DB4 > D_003130B0) {
       int p = *(int *)(g_player + 0x2c);
-      float local_c0[4], local_70[4], local_60[4];
+      __declspec(align(16)) float local_c0[4], local_70[4], local_60[4];
       D_003130B0 = D_00307DB4 + 2.0f;
       D_0031315C = 3;
       func_00110420(p, **(int **)(p + 0x2c));
@@ -110,13 +111,13 @@ void func_000A9E10(void)
   func_0012F120(local_50);
   func_0012FD80(local_50, D_003130AC);
   func_0012F120(local_b0);
-  func_0012E650(local_80, D_00313428 + 0xc0);
+  func_0012E650(local_b0 + 48, D_00313428 + 0xc0);
   func_0012F2E0(local_b0, local_50);
-  vec3_add_to(local_80, D_00313428 + 0xc0);
-  vec3_add_to(local_80, &D_003130D8);
+  vec3_add_to(local_b0 + 48, D_00313428 + 0xc0);
+  vec3_add_to(local_b0 + 48, &D_003130D8);
   func_001105E0(D_00313428, local_b0, 0);
-  vec3_add_to(local_80, &D_00313430);
-  func_0012E650(local_80, &D_003130D8);
+  vec3_add_to(local_b0 + 48, &D_00313430);
+  func_0012E650(local_b0 + 48, &D_003130D8);
   func_001105E0(D_003130C8, local_b0, 0);
 }
 
