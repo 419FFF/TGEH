@@ -122,7 +122,10 @@ void func_000294F0(int param_1)
     if (!func_000A2370(p + 0x64))
     {
       signed char flags = func_00047960(p, s + 0x18, 0, 0, 0x31, 0);
-      s[0] = flags & 4 | 2;
+      if (flags & 4)
+        s[0] = 6;
+      else
+        s[0] = 2;
     }
     break;
   }
@@ -176,12 +179,12 @@ void func_000294F0(int param_1)
       *(int *)(p + 0x160) = 0;
       if (D_002EAF80) {
         Event e;
-        e.pos[0] = *(int *)(p + 0x150);
-        e.pos[1] = *(int *)(p + 0x154);
-        e.pos[2] = *(int *)(p + 0x158);
         e.vel[2] = 0;
         e.vel[1] = 0;
         e.vel[0] = 0;
+        e.pos[0] = *(int *)(p + 0x150);
+        e.pos[1] = *(int *)(p + 0x154);
+        e.pos[2] = *(int *)(p + 0x158);
         e.msg = *(int *)(p + 0x160);
         e.obj = p;
         D_002EAF80(&e);
