@@ -6,6 +6,32 @@
 struct S_0002D170_hit { int d[16]; };
 struct ObjectHandle { int object; };
 
+struct WalkVec2 { float x, y; };
+struct WalkVec3 { float x, y, z; };
+struct WalkVec4 : WalkVec3 { float w; };
+struct WalkPath { unsigned int count; WalkVec4 *nodes; char closed; };
+struct WalkAnim { float start, end, rate; };
+struct CurveEnds { WalkVec2 from, to, fromDir, toDir; float radius; };
+struct CurvePoint { WalkVec3 side, dir; WalkVec2 pos; };
+struct PathWalker {
+  char pad0[0x10];
+  char matrix[0x20];
+  WalkVec4 forward;
+  WalkVec3 position;
+  char pad4C[0x318 - 0x4C];
+  int state;
+  WalkPath *path;
+  WalkAnim *anim;
+  float node;
+  float radius;
+  float heading;
+  float blend;
+  float speed;
+  WalkVec3 target;
+  char curve[0x40];
+  float curveLength;
+};
+
 void func_0002CF30(undefined4 param_1)
 {
   int func_0009C6A0(...);
