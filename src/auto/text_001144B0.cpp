@@ -228,6 +228,7 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
     unsigned int i;
     unsigned int k;
     float blend;
+    Anim *anim;
     float total;
     float sum;
     volatile int data[2];
@@ -262,7 +263,7 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
         fadeOut[0] = 0.0f;
         fadeOut[1] = 0.0f;
         for (k = 0; k < 2; k++) {
-            Anim *anim = self->layers[k];
+            anim = self->layers[k];
             if (anim) {
                 fadeIn[k] = D_0032923C - anim->fadeStart;
                 if (fadeIn[k] < 0.0f) {
@@ -318,7 +319,7 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
         if (n >= 8)
             break;
         FramePair pair;
-        Anim *anim = link->obj;
+        anim = link->obj;
         AnimClip *clip = _func_0011BDD0(anim->handle, 0);
         if (!clip)
             continue;
