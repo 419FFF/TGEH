@@ -15,6 +15,7 @@ int sound_play(...),_func_000120B0(...),anim_play(...),_func_00056D50(...),_func
 struct V4_1FF10 { unsigned int a, b, c, d; };
 struct Vec3_200C0 { int x,y,z; };
 struct EnemyVec { float x, y, z; };
+struct EnemyVec4 : EnemyVec { float w; };
 struct EnemyMatrix { float m[16]; };
 struct EnemyAnim { int start, end; float rate; };
 struct EnemyPath { char pad0[0x608]; EnemyVec dir; };
