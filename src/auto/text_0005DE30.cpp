@@ -137,9 +137,8 @@ char func_0005E1C0()
 
     if (D_002EEE84)
         return 1;
-    Axis *axes = ((Input*)D_00307D08)->axes;
-    a = D_00313A90[axes].value;
-    b = D_00313AC4[axes].value;
+    a = ((Input*)D_00307D08)->axes[D_00313A90].value;
+    b = ((Input*)D_00307D08)->axes[D_00313AC4].value;
     if (func_0012E870(&D_002EEE94, &D_002EEEBC) > D_001D27B0) {
         D_002EEE8C = 0.0f;
         D_002EEE90 = 0.0f;
@@ -159,9 +158,10 @@ char func_0005E1C0()
     if (**(int**)(D_00307DF8 + 0x110) == 0x58)
         th = D_001D27EC;
     if (D_002EEE8C > th) {
-        func_001100A0(*(int*)(D_002EED64 + 0x2c), &a);
+        float mat;
+        func_001100A0(*(int*)(D_002EED64 + 0x2c), &mat);
         func_0012E6D0(v, &D_002EEF08, &D_002EEE94);
-        func_0012F6D0(v, a);
+        func_0012F6D0(v, mat);
         a = func_00131610(v->x, -v->z) * D_001D3FA8;
         if (a < D_001D3324)
             a = -2.0f;
