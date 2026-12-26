@@ -4,8 +4,9 @@
 extern "C" void* __cdecl memset(void*,int,unsigned int);
 
 /* Clamps to 0..1 and eases out. */
-static __forceinline float EaseOut(float v)
+static __forceinline float EaseOut(const float &x)
 {
+    float v = x;
     if (v > 1.0f)
         v = 1.0f;
     else if (v < 0.0f)
@@ -54,18 +55,17 @@ void func_00066C20(void)
 
   mix = (D_002F7790 * (1.0f - D_00329234) + D_002F7788 * D_00329234) * 0.025f;
   t[0] = (D_002F77A4 * (1.0f - D_00329234) + D_002F7780 * D_00329234) * D_001D5724;
-  for (i = 1; i < 6; i++)
-    t[i] = t[i - 1] - 0.1f;
-  for (i = 0; i < 6; i++) {
-    float v = t[i];
-    if (v > 1.0f)
-      v = 1.0f;
-    else if (v < 0.0f)
-      v = 0.0f;
-    v = 1.0f - v;
-    v = v * v;
-    t[i] = 1.0f - v;
-  }
+  t[1] = t[0] - 0.1f;
+  t[2] = t[1] - 0.1f;
+  t[3] = t[2] - 0.1f;
+  t[4] = t[3] - 0.1f;
+  t[5] = t[4] - 0.1f;
+  t[0] = EaseOut(t[0]);
+  t[1] = EaseOut(t[1]);
+  t[2] = EaseOut(t[2]);
+  t[3] = EaseOut(t[3]);
+  t[4] = EaseOut(t[4]);
+  t[5] = EaseOut(t[5]);
   memset(state, 0, sizeof(state));
   state[0] = 1;
   state[1] = 1;
@@ -131,6 +131,7 @@ void func_00066C20(void)
   func_00120F60(1.0f);
   func_00120F70(1.0f);
   func_00120F80(2.0f, 2.0f);
+  float w2 = w * w;
   count = 1;
   total = 0;
   for (i = 0; i < 6; i++) {
@@ -145,7 +146,7 @@ void func_00066C20(void)
     if (flags & 0x80) count++;
     int max = i != 0 ? 8 : 5;
     float frac = (float)count / (float)max;
-    func_00120E70((1.0f - frac) * 0.8f + 0.2f, frac * 0.8f + 0.2f, 0.2f, w * w * t[i]);
+    func_00120E70((1.0f - frac) * 0.8f + 0.2f, frac * 0.8f + 0.2f, 0.2f, w2 * t[i]);
     func_0013E469(name, "%d/%d", count, max);
     float y = i * 60.0f + 50.0f;
     float slide = 1.0f - t[i];
@@ -157,7 +158,8 @@ void func_00066C20(void)
     total += count;
     count = 0;
   }
-  time = func_00131410((float)total * (1.0f / 45.0f) * 100.0f);
+  float done = (float)total * (1.0f / 45.0f);
+  time = func_00131410(done * 100.0f);
   func_00120E70(1.0f, 1.0f, 1.0f, 1.0f);
   func_00120EA0(1, 1, 1, 0);
   float size = mix * 5.0f;
