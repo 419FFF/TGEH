@@ -34,17 +34,18 @@ void _func_000498E0(int param_1)
   int m3[16];
   int m2[16];
   int m1[16];
-  int local_10c[3];
-  int local_e0[3];
-  int local_f0[3];
-  int local_f4[3];
-  int local_104[3];
-  int local_11c[3];
-  int local_12c[3];
+  int local_e0[4];
+  int local_f0[4];
+  int local_f4;
+  int work[6];
+  int *local_10c = &work[0];
+  int *local_104 = &work[2];
+  int local_11c[4];
+  int local_12c[4];
   int *edi;
   int *puVar4;
   int ebx, iVar5;
-  float fv, ft;
+  float ft;
   __m128 dummy = _mm_setzero_ps();
 
   edi = *(int **)(param_1 + 0x110);
@@ -101,17 +102,17 @@ void _func_000498E0(int param_1)
       local_f0[0] = puVar4[0];
       local_f0[1] = puVar4[1];
       local_f0[2] = puVar4[2];
-      func_001100A0(*(int *)(obj + 4), local_f4);
+      func_001100A0(*(int *)(obj + 4), &local_f4);
     }
-    func_0012F7A0(local_f0, local_f4[0]);
+    func_0012F7A0(local_f0, local_f4);
     vec3_sub(local_104, local_f0, local_11c);
     *(float *)&local_104[1] = 0.0f;
     func_0012EA60(local_104);
-    fv = func_00047510(local_104[0], local_104[2]);
+    *(float *)&local_10c[0] = func_00047510(local_104[0], local_104[2]);
     local_12c[0] = *(int *)(param_1 + 0xe8);
     local_12c[2] = *(int *)(param_1 + 0xf0);
     *(float *)&local_12c[1] = 0.0f;
-    func_000475E0((int)m1, local_12c, local_11c, fv, 0);
+    func_000475E0((int)m1, local_12c, local_11c, *(float *)&local_10c[0], 0);
     func_001105E0(*(int *)(param_1 + 0x2c), m1, 0);
     *(float *)&edi[0x97] = 0.0f;
     puVar4 = object_get_property(param_1, D_001D2DB4, 0);
