@@ -37,6 +37,9 @@ static __forceinline void tintPlain82CC0(Tint82CC0 &t)
   t.set(2, func_00131760() * D_001D2C00 + D_001D27EC);
   t.set(3, func_00131760() * D_001D2C00 + D_001D29E0);
 }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 void func_00082CC0(int param_1)
 {
   int func_00110060(...);
@@ -81,9 +84,11 @@ void func_00082CC0(int param_1)
   color[3] = 0x3f800000;
   *(int *)&pos[2] = *(int *)&local_50[14];
   func_00090180(color, pos, 0x43c80000, 0x3f19999a, 0xffaae7ee, 1);
-  switch (D_003080F4) {
+  int state = D_003080F4;
+  x = (volatile int *)D_002FBB1C;
+  switch (state) {
   case 1:
-    x = (volatile int *)(D_002FBB1C+0x50);
+    x += 0x14;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+0)=func_00131760()*D_001D29E0+D_001D2C00;
     *(int *)(*(int *)(*(int *)(*x+0x2c)+0x14)+4)=0x3f800000;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+8)=func_00131760()*D_001D29E0+D_001D28C0;
@@ -91,14 +96,14 @@ void func_00082CC0(int param_1)
     break;
   case 2:
   case 10:
-    x = (volatile int *)(D_002FBB1C+0x50);
+    x += 0x14;
     *(int *)(*(int *)(*(int *)(*x+0x2c)+0x14)+0)=0x3f800000;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+4)=func_00131760()*D_001D29E0+D_001D29D8;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+8)=func_00131760()*D_001D29E0+D_001D27EC;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+12)=func_00131760()*D_001D2C00+D_001D29E0;
     break;
   default:
-    x = (volatile int *)(D_002FBB1C+0x50);
+    x += 0x14;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+0)=func_00131760()*D_001D2C00+D_001D27EC;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+4)=func_00131760()*D_001D2C00+D_001D27EC;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+8)=func_00131760()*D_001D2C00+D_001D27EC;
