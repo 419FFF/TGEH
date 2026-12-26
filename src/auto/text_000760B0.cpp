@@ -62,7 +62,7 @@ static __forceinline void MenuSkipUp(void)
     if (D_002FA544 == 0xc || D_002FA544 == 6)
       D_002FA574 = 1;
     else
-      while (!menu[D_002FA574].text || menu[D_002FA574].enabled < 0 || menu[D_002FA574].text[0] == '-')
+      while (!menu[D_002FA574].text || menu[D_002FA574].enabled <= -1 || menu[D_002FA574].text[0] == '-')
         D_002FA574--;
   }
 }
