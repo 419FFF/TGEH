@@ -481,7 +481,7 @@ int func_00045F80(char *param_1, int param_2)
       Cell2 &ref = dst;
       func_00106080(*(int *)(*(int *)(param_1 + 8) + 0x68), tile, &ref);
       pt.x = ref.x - *(int *)(param_1 + 0x18);
-      *(volatile int *)&pt.y = ref.y - *(int *)(param_1 + 0x1c);
+      (&pt.x)[1] = ref.y - *(int *)(param_1 + 0x1c);
     }
     int v;
     if (pt.x >= 0 && pt.x < *(int *)(param_1 + 0xc) && (v = pt.y, v >= 0) && v < *(int *)(param_1 + 0xc)) {
