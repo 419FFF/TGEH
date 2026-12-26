@@ -308,7 +308,7 @@ void func_00013790(Actor13790 *actor)
   memset(actor->unk150, 0, sizeof(actor->unk150));
   func_00088A50(actor->model, 0x3f800000, 1);
   func_0009D280(actor);
-  set_state_13790(actor, actor->state);
+  set_state_13790(actor, *(volatile unsigned char *)&actor->state);
   actor->flags &= ~1;
   for (i = 0; i < D_00308158->info->count; i++) {
     if (D_00308158->slots[i].id == D_003251D4 && D_00308158->slots[i].actor == actor)
