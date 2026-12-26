@@ -69,14 +69,14 @@ struct HeapExceptionRecord {
     unsigned long NumberParameters;
     unsigned long ExceptionInformation[15];
 };
-extern "C" unsigned long __cdecl _exception_code(void);
-extern "C" unsigned long __readfsdword(unsigned long);
+EXTERN_C unsigned long __cdecl _exception_code(void);
+EXTERN_C unsigned long __readfsdword(unsigned long);
 #pragma intrinsic(__readfsdword)
-extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void *);
-extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
-extern "C" __declspec(dllimport) long __stdcall NtFreeVirtualMemory(void **base, unsigned long *size, unsigned long type);
-extern "C" __declspec(dllimport) unsigned long __stdcall RtlCompareMemoryUlong(void *, unsigned long, unsigned long);
-extern "C" __declspec(dllimport) void __stdcall RtlRaiseException(HeapExceptionRecord *);
+EXTERN_C __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void *);
+EXTERN_C __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
+EXTERN_C __declspec(dllimport) long __stdcall NtFreeVirtualMemory(void **base, unsigned long *size, unsigned long type);
+EXTERN_C __declspec(dllimport) unsigned long __stdcall RtlCompareMemoryUlong(void *, unsigned long, unsigned long);
+EXTERN_C __declspec(dllimport) void __stdcall RtlRaiseException(HeapExceptionRecord *);
 void __stdcall func_0010CBE9(Heap *heap, HeapFreeEntry *block, unsigned long freeSize);
 HeapEntryExtra *__stdcall func_0010CCE3(HeapFreeEntry *busy);
 unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeEntry *busy, unsigned long size, unsigned long index);
