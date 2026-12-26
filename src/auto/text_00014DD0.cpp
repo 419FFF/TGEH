@@ -6,7 +6,7 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
 #pragma optimize("y", on)
-#pragma optimize("w", on)
+#pragma optimize("a", on)
 
 void func_00014DD0(char *obj)
 {
