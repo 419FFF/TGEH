@@ -54,6 +54,27 @@ extern int D_003251A8;
   int func_0009CBE0(void *); \
   int func_0009CC90(int, void *); \
   int func_00116820(void);
+#define VOL(x) (*(volatile int *)&(x))
+#define INT(x) (*(int *)&(x))
+#define ONE \
+    SLOT(D_00314428, i) = INT(m1[12]); \
+    SLOT(D_0031442C, i) = INT(m1[13]); \
+    SLOT(D_00314430, i) = INT(m1[14]); \
+    VOL(SLOT(D_00314434, i)) = INT(m1[15]); \
+    func_001100D0(*(int *)(VOL(SLOT(D_00314424, i)) + 0x2c), m1);
+#define FIRST \
+  DECLS \
+  int root, n, i, *p; \
+  __declspec(align(16)) float v[4]; \
+  float m1[16], m2[16], m3[16]; \
+  char buf[256]; \
+  func_00116800(D_00307D04); \
+  root = func_0009C590(&D_001D918C); \
+  D_00314B2C = root; \
+  D_00314410 = func_0009C590(&D_001D93B0); \
+  D_00314600 = func_0009C590(&D_001D9398); \
+  D_003147F0 = func_0009C590(&D_001D9380); \
+  D_003149E0 = func_0009C590(&D_001D9368);
 #define HEAD \
     SLOT(D_0031441C, i) = func_0009C6A0(SLOT(D_00314410, i), &D_001D9360); \
     SLOT(D_00314414, i) = func_0009C6A0(SLOT(D_00314410, i), &D_001D9358); \
