@@ -64,8 +64,10 @@ static __declspec(noinline) void box_corners(float *src, float *dst)
 #pragma optimize("", on)
 #pragma optimize("y", on)
 #pragma optimize("p", off)
-bool func_0006AC50(Motion6AC50 *p)
+bool func_0006AC50(Motion6AC50 *motion)
 {
+    Motion6AC50 *p = motion;
+    if (p == 0) p = motion;
     extern int D_00313B1C, D_0032F724, D_0032F72C, D_0032F710, D_0032F718, D_0032F71C, D_0032F714;
     extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
     extern unsigned char D_0032F720, D_0032F728, D_0032F730;
