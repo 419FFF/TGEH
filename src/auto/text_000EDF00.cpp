@@ -1463,6 +1463,7 @@ char *get_localized_string(const char *);
    argument in al. */
 
 
+#undef D_003246D4
 struct PadButton_EFBE0 { float x; float y; float z; float pad; short w; char pad2[6]; };
 struct PadState_EFBE0 { char pad[0x10]; PadButton_EFBE0 *btn; };
 
