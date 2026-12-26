@@ -152,6 +152,24 @@
       break; \
     } \
   } while (0)
+#elif defined(SWITCH0)
+#define FADE_FIRST \
+  do { \
+    switch (d5) { \
+    case 0: \
+      on = D_0031FCEE; \
+      FADE(D_0031FE14, D_0031FD44, on); \
+      FADE(D_0031FE08, D_0031FD38, 0); \
+      break; \
+    default: \
+      on = D_0031FCEE; \
+      if (d5 == 1) { \
+        FADE(D_0031FE14, D_0031FD44, 0); \
+        FADE(D_0031FE08, D_0031FD38, on); \
+      } \
+      break; \
+    } \
+  } while (0)
 #elif defined(FIRST_FADE)
 #define FADE_FIRST \
   do { \
