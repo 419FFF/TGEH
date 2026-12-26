@@ -226,6 +226,13 @@ void __stdcall func_0010CBE9(Heap *heap, HeapFreeEntry *block, unsigned long fre
 unsigned short *__stdcall func_0010CCE3(unsigned short *p) { if(*((unsigned char *)p+5)&8) return (unsigned short *)((char *)p-24); return (unsigned short *)((char *)p+(*p*16)-16); }
 #pragma optimize("y", off)
 
+/* Records a busy block's new size in units and how many bytes of it are unused. */
+static __forceinline void SetHeapBlockSize(HeapFreeEntry *entry, unsigned long units, unsigned long bytes)
+{
+  entry->Size = (unsigned short)units;
+  entry->unk6[0] = (unsigned char)((units << 4) - bytes);
+}
+
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeEntry *busy, unsigned long size, unsigned long index)
@@ -289,6 +296,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   busy->unk6[0] = (unsigned char)((index << 4) - size);
   if (freeSize == 0)
   {
+    busy->Size = (unsigned short)index;
     freeFlags &= 0x10;
     busy->Flags |= freeFlags;
     if (!freeFlags)
