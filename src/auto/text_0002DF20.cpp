@@ -166,11 +166,11 @@ void _func_00107C40(int, int, int);
     _func_00107C40(D_00325200, D_00307DF8, obj); \
     _func_00107C40(D_00325150, D_00307DF8, obj);
 #pragma optimize("p", on)
-void __cdecl _func_0002E300(int param_1)
-{
 #define VEC COPY_POS
 #define HIT_BEGIN HIT_START
 #define HIT_SEND HIT_NOTIFY
+void __cdecl _func_0002E300(int param_1)
+{
     extern float D_001D27B8;
     __declspec(align(16)) float m[16];
     __declspec(align(16)) float v[4];
