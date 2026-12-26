@@ -47,6 +47,32 @@ static __forceinline void InsertHeapFreeEntry(Heap *heap,HeapFreeEntry *entry,un
  prev->Flink=&entry->FreeList;
  list->Blink=&entry->FreeList;
 }
+ static __forceinline void InsertHeapFreeBlock(Heap *heap,HeapFreeEntry *entry,unsigned long &freeSize)
+{
+ HeapList *list;
+ HeapList *prev;
+ entry->Flags &= 0xf8;
+ unsigned short size=(unsigned short)freeSize;
+ if(size<0x80){
+  list=&heap->FreeLists[size];
+  if(list->Flink==list){
+   unsigned long index=entry->Size;
+   heap->FreeListsInUseBytes[index>>3]|=(unsigned char)(1<<(index&7));
+  }
+ } else {
+  HeapList *head=&heap->FreeLists[0];
+  list=head->Flink;
+  while(head!=list){
+   if(size<=((HeapFreeEntry*)((char*)list-8))->Size)break;
+   list=list->Flink;
+  }
+ }
+ prev=list->Blink;
+ entry->FreeList.Flink=list;
+ entry->FreeList.Blink=prev;
+ prev->Flink=&entry->FreeList;
+ list->Blink=&entry->FreeList;
+}
  void __cdecl D_0000FF00(void);
  void __cdecl D_0000FF01(void);
 extern "C" __declspec(dllimport) long __stdcall NtAllocateVirtualMemory(char **base, unsigned long zeroBits, unsigned long *size, unsigned long type, unsigned long protect);
