@@ -154,8 +154,9 @@
 #define FADE_FIRST \
   do { \
     on = D_0031FCEE; \
-    switch (d5) { \
-    case 0: \
+    if (d5 != 0) { \
+      FALL5 \
+    } else { \
       FADE(D_0031FE14, D_0031FD44, on); \
       FADE(D_0031FE08, D_0031FD38, 0); \
     } \
