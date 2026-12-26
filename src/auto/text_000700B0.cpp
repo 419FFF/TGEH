@@ -224,11 +224,11 @@ void func_000706B0(int p) { extern int D_002FA30C,D_002FA2F8,D_002FA300,D_002FA2
 
 void func_00070720(void) { extern int D_002FA2EC,D_002FA2E4,D_002FA300,D_002FA2D8,D_002FA2DC,D_002FA2E0,D_002FA30C; extern int D_001E3F04; extern char D_001D29C7,D_001D5CDC; int (*callback)(void); func_00136450(); callback=*(int (**)(void))((char*)&D_001E3F04+D_002FA2EC*16); if(callback)callback();func_00103400(D_002FA2E4);func_00103400(D_002FA300);func_00103400(D_002FA2D8);func_00103400(D_002FA2DC);func_00103400(D_002FA2E0);func_00100E50();D_002FA30C=0;func_001317D0(&D_001D29C7);func_000688D0(1,&D_001D5CDC,0x19c);func_001167C0(); }
 
+extern int D_002FA310;
 int func_000707B0(unsigned char flags)
 {
     struct Axis { char pad[0x10]; short value; char pad2[6]; };
     struct Pad { char pad[0x10]; Axis *axes; };
-    extern int D_002FA310;
     extern int D_00313B54, D_00313A94, D_00313ABC, D_00313B58, D_00313A6C, D_00313A80, D_00313B38, D_00313AC0;
     int func_000A6900(void);
     int n = 0;
@@ -291,7 +291,7 @@ void func_000708D0()
   extern int D_00313A80;
   extern int D_00313B38;
   extern int D_00313AC0;
-  extern short **D_002FA310;
+  extern int D_002FA310;
   extern float D_002FA2E8;
   extern float D_002FA2FC;
   extern float D_002FA308;
@@ -317,8 +317,7 @@ void func_000708D0()
   void func_0013B3F0(int, unsigned int);
   void func_0011FE30(unsigned int);
   void func_0011FE60(float);
-  short **func_000B06B0();
-  short **func_000A6900();
+  int func_000B06B0(void);
   __m128 matrix[4];
   float clear[4];
   clear[0] = 0;
@@ -353,41 +352,8 @@ void func_000708D0()
     {
       func_0011FE30(D_00307D64);
       func_0011FE60(0.0f);
-      short **input = func_000B06B0();
-      D_002FA310 = input;
-      if ((!input) || (D_00313B54 == 1))
-      {
-        input = func_000A6900();
-        D_002FA310 = input;
-      }
-      short * volatile *device = input;
-      short *buttons = device[4];
-      int active = (device[4][(D_00313ABC * 12) + 8] + buttons[(D_00313B58 * 12) + 8]) + buttons[(D_00313A6C * 12) + 8];
-      int axis = D_00313A94 * 24;
-      active += *((volatile short *) ((((char *) buttons) + axis) + 16));
-      active += *((volatile short *) ((((char *) buttons) + axis) + 16));
-      if (buttons[20] == 1)
-      {
-        ++active;
-      }
-      buttons = device[4];
-      active += buttons[(D_00313A80 * 12) + 8];
-      if (buttons[20] == (-1))
-      {
-        ++active;
-      }
-      buttons = device[4];
-      active += buttons[(D_00313B38 * 12) + 8];
-      if (buttons[8] == (-1))
-      {
-        ++active;
-      }
-      buttons = device[4];
-      active += buttons[(D_00313AC0 * 12) + 8];
-      if (buttons[8] == 1)
-      {
-        ++active;
-      }
+      D_002FA310 = func_000B06B0();
+      int active = func_000707B0(0xff);
       int mode = D_002FA2EC;
       if (active == 0)
       {
@@ -464,7 +430,6 @@ void func_000708D0()
           D_002FA2E8 = 0.0f;
         }
       }
-      lastTick = *((volatile unsigned int *) (&lastTick));
     }
     while ((D_001E46B4 * (++D_00307D64)) <= (D_001E4618 * lastTick));
   }
