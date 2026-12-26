@@ -165,6 +165,6 @@ bool func_001127A0(float* inverse, float* extents, float* pose)
             if (func_00110940(fixedMin, fixedMax, sweptMin, sweptMax)) return false;
         }
     }
-    func_0012ED20(pose + 20, &D_00326144, D_00326150 + D_001D29F4);
+    func_0012ED20(pose + 20, &D_00326144, D_001D29F4 + D_00326150);
     return true;
 }
