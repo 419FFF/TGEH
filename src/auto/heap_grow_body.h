@@ -1,4 +1,20 @@
 /* The body of func_0010CCFF while it is worked on: the macros pick variants to measure. */
+#if defined(FORM_BOTH) || defined(FORM_ONCE)
+  unsigned char last;
+#define LAST_FLAG last
+#ifndef INSERT_FIRST
+#define INSERT_FIRST InsertHeapFreeEntry(heap, split, (unsigned short)freeSize);
+#endif
+#endif
+#ifdef FORM_BOTH
+#define MASK_LAST
+#define STORE_LAST last = freeFlags & 0x10; SET_SIZE SET_UNUSED
+#define STORE_SPLIT SET_SIZE SET_UNUSED
+#endif
+#ifdef FORM_ONCE
+#define MASK_LAST last = freeFlags & 0x10;
+#define STORE_ONCE SET_SIZE SET_UNUSED
+#endif
 #ifndef STORE_ONCE
 #define STORE_ONCE
 #endif
