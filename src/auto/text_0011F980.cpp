@@ -27,12 +27,12 @@ unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
     unsigned kind; float range; char pad100[8]; unsigned mask;
   };
   int d4;
-  struct { __declspec(align(16)) float vec[4]; float mat[16]; Slot80 slots[9]; } s;
-  float *const vec = s.vec;
-  float *const mat = s.mat;
-  Slot80 *const slots = s.slots;
-  float w;
-  unsigned pri;
+  __declspec(align(16)) float vec[4];
+  __declspec(align(16)) float mat[16];
+  Slot80 slots[9];
+  Slot80 cur;
+  float &w = cur.w;
+  unsigned &pri = cur.pri;
   unsigned count = 0;
   unsigned ncls = 0;
   unsigned i;
@@ -82,8 +82,6 @@ unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
     }
     if ((e->type == 1 || e->type == 2 || e->type == 3) && w < 0.001953125f)
       continue;
-    if (pri) _ReadWriteBarrier(); else _ReadWriteBarrier();
-    if (pri) _ReadWriteBarrier(); else _ReadWriteBarrier();
     int sel = -1;
     if (pri > 2 && count < 9) {
       sel = count++;
@@ -92,7 +90,9 @@ unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
       ncls++;
     } else {
       for (unsigned j = 0; j < count; j++) {
-        if (slots[j].pri < pri || (slots[j].pri == pri && slots[j].w < w))
+        if (slots[j].pri < pri)
+          sel = j;
+        else if (slots[j].pri == pri && slots[j].w < w)
           sel = j;
       }
       if (sel == -1)
@@ -103,9 +103,8 @@ unsigned func_0011F980(int param_1, int param_2, unsigned mask, int *out)
         ncls++;
     }
     if (sel != -1) {
-      slots[sel].ent = (int)e;
-      slots[sel].w = w;
-      slots[sel].pri = pri;
+      cur.ent = (int)e;
+      slots[sel] = cur;
       out[sel] = (int)e;
     }
   }
