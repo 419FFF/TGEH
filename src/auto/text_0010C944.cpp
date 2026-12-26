@@ -367,11 +367,12 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   }
   if (freeSize == 0)
   {
+    unsigned char last;
     busy->Size = (unsigned short)index;
     busy->unk6[0] = (unsigned char)((index << 4) - size);
-    freeFlags &= 0x10;
-    busy->Flags |= freeFlags;
-    if (!freeFlags)
+    last = freeFlags & 0x10;
+    busy->Flags |= last;
+    if (!last)
       (busy + busy->Size)->PreviousSize = busy->Size;
     else
       heap->Segments[busy->SegmentIndex]->LastEntry = busy;
