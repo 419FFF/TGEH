@@ -467,6 +467,24 @@ void func_000EEDB0(void)
   }
 }
 
+extern int func_00103210(char *);
+extern void func_00103990(int, int);
+
+static inline void PlayMenuSound(char *name)
+{
+  func_00103990(func_00103210(name), 0);
+}
+
+static inline bool TickRepeat(int held, int &count)
+{
+  if (held) {
+    if (++count == 5)
+      count = 0;
+  } else
+    count = 0;
+  return count == 1;
+}
+
 static inline int PickButton(int a, int b, int c, int def)
 {
   if (a > -1) return a;
@@ -1512,12 +1530,12 @@ static __declspec(noinline) void func_000EFBE0(bool a)
   if (D_00307D08->btn[D_00313B58].w != 0) {
     func_00103990(func_00103210(D_001D5298), 0);
     D_00313A78 = D_00324818;
-    D_00313A7C = D_00324814;
-    D_00313A7A = D_00324810;
     D_00324668 = 0xc;
     D_003246D8 = 2;
     D_00324694 = 0xd;
     D_003246D4 = 0.0f;
+    D_00313A7C = D_00324814;
+    D_00313A7A = D_00324810;
     func_00100BC0(D_00313A78 * 0.1f);
     func_00100C10(D_00313A7C * 0.1f);
     func_00100BE0(D_00313A7A * 0.1f);
