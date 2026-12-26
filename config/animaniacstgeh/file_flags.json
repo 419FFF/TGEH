@@ -618,6 +618,10 @@
   "src/auto/text_000BA200.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_000BAC30.cpp": [
+    "-/arch:SSE",
+    "/Oy-"
+  ],
   "src/auto/text_000BBB90.cpp": [
     "/Oy-"
   ],
