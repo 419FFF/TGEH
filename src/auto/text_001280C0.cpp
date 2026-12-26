@@ -5,6 +5,16 @@
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 struct Desc36 { int d[9]; };
+
+static __forceinline bool is_texture_size(unsigned n)
+{
+  return n == 2 || n == 4 || n == 8 || n == 0x10 || n == 0x20 || n == 0x40 || n == 0x80 || n == 0x100 || n == 0x200 || n == 0x400;
+}
+
+static __forceinline unsigned char average4(unsigned a, unsigned b, unsigned c, unsigned d)
+{
+  return (unsigned char)((a + b + c + d) >> 2);
+}
 struct F108_00128A80 { char pad[0x108]; bool b0 : 1; unsigned char b1 : 1; };
 
 static inline int inl_strlen(const char *s)
