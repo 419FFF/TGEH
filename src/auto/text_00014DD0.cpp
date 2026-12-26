@@ -3,7 +3,7 @@
 #include "thrown.h"
 
 #pragma optimize("y", on)
-#pragma optimize("w", on)
+#pragma optimize("a", on)
 
 void func_00014DD0(char *obj)
 {
@@ -37,6 +37,7 @@ void func_00014DD0(char *obj)
   void func_0012F610(void *, void *);
   float func_0012EB70(void *, void *);
   float func_00014C40(int, int, bool);
+  float func_00014A30(int, int, float *, int, float *, int);
   Thrown *s = *(Thrown **)(obj + 0x110);
   Mat44 m;
   Mat44 m2;
@@ -51,7 +52,11 @@ void func_00014DD0(char *obj)
     s->state = 3;
     func_00110060(*(int *)(D_00307DF8 + 0x2c), &m2);
     {
-      float t = func_00014A30((int)m.m[3], (m2.m[3][1] += 100.0f, (int)m2.m[3]), (float *)(*(char **)(D_00307DF8 + 0x110) + 0xa4), s->angle, (float *)&s->vel, s->gravity);
+      char *player = *(char **)(D_00307DF8 + 0x110);
+      int gravity = *(int *)&s->gravity;
+      int angle = *(int *)&s->angle;
+      m2.m[3][1] += 100.0f;
+      float t = func_00014A30((int)m.m[3], (int)m2.m[3], (float *)(player + 0xa4), angle, (float *)&s->vel, gravity);
       s->timer = t * 0.33333334f;
       s->life = t * 2;
       s->scale = 1.0f;
