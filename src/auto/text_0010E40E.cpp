@@ -150,6 +150,19 @@ void *func_0013EB10(void *, const void *, unsigned int);
     } \
 }
 #pragma intrinsic(memset)
+/* tells the profiler's hook, when there is one, about an allocation (10) or a free (11) */
+static __forceinline void NotifyHeapEvent(int type, void *mem, unsigned long size)
+{
+    HeapEvent event;
+    int *hook;
+    event.mem = mem;
+    event.flags = size;
+    event.size = 0;
+    hook = *(int **)(__readfsdword(0x20) + 0x250);
+    if (hook != 0)
+        ((void (__stdcall *)(int, void *))hook[5])(type, &event);
+}
+struct HeapDecommit { void *base; unsigned long size; };
 void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, unsigned long size)
 {
     Heap *heap = (Heap *)heapHandle;
