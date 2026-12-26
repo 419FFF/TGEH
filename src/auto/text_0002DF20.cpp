@@ -176,16 +176,6 @@ extern void __cdecl _func_000A2350(int, int);
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-static __forceinline float hit_amount_2E300(int obj)
-{
-    if (*(char *)(obj + 0x15) == 0x1a) {
-        int n = *(int *)(*(int *)(obj + 0x110) + 0x31c);
-        if (n != 0)
-            return (float)n;
-        return 0.0f;
-    }
-    return 1.0f;
-}
 extern int D_00307DF8, D_00313B54, D_002EEC00, D_003251B8, D_00325200, D_00325150;
 extern int *D_002EAF84, *D_002EAF88;
 extern char D_001D3BF4;
