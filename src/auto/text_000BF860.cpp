@@ -17,7 +17,10 @@ extern "C" double fabs(double);
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 template <int N> struct Barriers {
-  static __forceinline void run() { _ReadWriteBarrier(); Barriers<N - 1>::run(); }
+  static __forceinline void run() { Barriers<N / 2>::run(); Barriers<N - N / 2>::run(); }
+};
+template <> struct Barriers<1> {
+  static __forceinline void run() { _ReadWriteBarrier(); }
 };
 template <> struct Barriers<0> {
   static __forceinline void run() {}
@@ -32,6 +35,8 @@ void _func_000BF860(int *param_1)
   void func_00103990(int, int);
   void func_000BE0C0(void);
   int func_0009C590(...);
+  void func_0012FE20(void *, int, float, int);
+  void func_0012F910(void *, float);
   void func_000BDF50(void *, void *);
   extern float D_00314E68, D_00314D30, D_00314D80, D_00314D38, D_00314D88;
   extern float D_00314E30, D_00314E38;
@@ -42,25 +47,7 @@ void _func_000BF860(int *param_1)
   extern int D_00314D90;
   struct Vec3 { float x, y, z; };
   struct Vec4 { float x, y, z, w; };
-  struct Make {
-    static __forceinline void run(Mtx &t, float angle) {
-      void func_0012FE20(void *, int, float, int);
-      void func_0012F910(void *, float);
-      func_0012FE20(&t, 0, angle, 0);
-    }
-  };
-  struct Rot : Mtx {
-    __forceinline void rotate(float a) {
-      void func_0012FE20(void *, int, float, int);
-      func_0012FE20(this, 0, a, 0);
-    }
-    __forceinline void scale(float k) {
-      float v = k;
-      void func_0012F910(void *, const float);
-      func_0012F910((float *)this, v);
-    }
-  };
-  struct { Rot m; Vec4 b; __declspec(align(16)) float mtx[16]; } s;
+  struct { Mtx m; Vec4 b; __declspec(align(16)) float mtx[16]; } s;
 
   if (*param_1 != 0xc) {
     D_00314E68 = 0.0f;
@@ -107,11 +94,15 @@ void _func_000BF860(int *param_1)
   func_000BE0C0();
   if (D_00314E65 != 0) {
     Vec3 a;
+    float f;
     int obj = func_0009C590(&D_001D9794);
     func_00110060(*(int *)(obj + 0x2c), &D_00314D00);
     func_00110060(*(int *)(D_00307DF8 + 0x2c), &D_00314D50);
-    s.m.rotate(func_00131760() * 6.2831855f);
-    s.m.scale(0.6f);
+    f = func_00131760() * 6.2831855f;
+    func_0012FE20(&s.m, 0, f, 0);
+    Barriers<18>::run();
+    func_0012F910(&s.m, 0.6f);
+    Barriers<2>::run();
     s.b.x = D_00314E30;
     s.b.y = D_00314D34 + 972.0f;
     s.b.z = D_00314E38;
