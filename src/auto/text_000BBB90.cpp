@@ -136,6 +136,13 @@ struct VC { float x, y, z, w; VC &operator=(const VC &o) { x = o.x; y = o.y; z =
     func_001100D0(*(int *)(SLOT(D_00314424, i) + 0x2c), m1);
 #define F2 vec4_copy((float *)&SLOT(D_00314438, i), &m1[12]); \
     SLOT(D_00314448, i) = func_00110300(*(int *)(SLOT(D_00314418, i) + 0x2c), &D_001D9338, 0x18);
+struct RowV { float v[4]; char pad[0x1f0 - 16]; };
+#define CALL1 func_001100D0(*(int *)(SLOT(D_00314424, i) + 0x2c), m1);
+#define CALL2 SLOT(D_00314448, i) = func_00110300(*(int *)(SLOT(D_00314418, i) + 0x2c), &D_001D9338, 0x18);
+#define LA(sym) for (k = 0; k < 4; k++) ((RowV *)&sym)[i].v[k] = m1[12 + k];
+#define LB(sym) { float *d = (float *)&SLOT(sym, i); float *s = &m1[12]; for (k = 0; k < 4; k++) d[k] = s[k]; }
+#define LC(sym) { float *d = (float *)&SLOT(sym, i); for (k = 0; k < 4; k++) d[k] = m1[12 + k]; }
+#define LD(sym) for (k = 0; k < 4; k++) *(float *)((char *)&sym + i * 0x1f0 + k * 4) = m1[12 + k];
 #define X4 B B B B
 #define FLT(x) (*(float *)&(x))
 #define S1 C1(VOL, INT, VOL, INT, VOL, INT, VOL, INT, VOL)
