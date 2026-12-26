@@ -497,25 +497,33 @@ bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
   func_0012EE00(&normal, &edges[1], &edges[0]);
   func_0012EA60(&normal);
   for (i = 0; i != 3; i++) {
+    float min1, max1, min2, max2;
     tri_project(8, box, &boxAxes[i], &min1, &max1);
     tri_project(3, verts, &boxAxes[i], &min2, &max2);
-    *(TriVec *)&D_00326138 = boxAxes[i];
+    *(float *)&D_00326138 = boxAxes[i].x;
+    *(float *)&D_0032613C = boxAxes[i].y;
+    *(float *)&D_00326140 = boxAxes[i].z;
     if (func_00110940(min1, max1, min2, max2))
       return false;
   }
   tri_project(8, box, &normal, &min1, &max1);
   tri_project(3, verts, &normal, &min2, &max2);
-  *(TriVec *)&D_00326138 = normal;
+  *(float *)&D_00326138 = normal.x;
+  *(float *)&D_0032613C = normal.y;
+  *(float *)&D_00326140 = normal.z;
   if (func_00110940(min1, max1, min2, max2))
     return false;
   for (i = 0; i != 3; i++) {
     for (j = 0; j != 3; j++) {
+      float min1, max1, min2, max2;
       func_0012EE00(&axis, &edges[i], &boxAxes[j]);
       func_0012EA60(&axis);
       tri_project(8, box, &axis, &min1, &max1);
       tri_project(3, verts, &axis, &min2, &max2);
       func_0012EA60(&axis);
-      *(TriVec *)&D_00326138 = axis;
+      *(float *)&D_00326138 = axis.x;
+      *(float *)&D_0032613C = axis.y;
+      *(float *)&D_00326140 = axis.z;
       if (func_00110940(min1, max1, min2, max2))
         return false;
     }
