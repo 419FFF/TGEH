@@ -143,7 +143,8 @@ void __stdcall func_001475F7(int name)
 unsigned int __stdcall func_00147653(char *name, int arg2, int mode, unsigned int flags, char *outbuf, unsigned int outlen)
 {
   extern char D_001E282C[], D_001DEEFC[], D_001E280C[], D_001E2804[], D_001E27B4[], D_001E274C[];
-  extern void __cdecl D_0000FEFF(void);
+  int __stdcall func_00147577(int, int);
+  void __stdcall func_001475F7(int);
   int __stdcall func_0014731A(int, char *, int);
   int __stdcall func_00147D18(void *, void *);
   int __stdcall func_00147D84(void *);
@@ -207,7 +208,7 @@ unsigned int __stdcall func_00147653(char *name, int arg2, int mode, unsigned in
         func_00147D84(buf);
         return flags;
       }
-      func_0013F32C(wbuf, 0x98, (flags & 1) ? D_001E282C : D_001DEEFC, D_0000FEFF, D_001E27B4, 0x3d, arg2, D_001E2804, D_001E280C);
+      func_0013F32C(wbuf, 0x98, (flags & 1) ? D_001E282C : D_001DEEFC, 0xfeff, D_001E27B4, 0x3d, arg2, D_001E2804, D_001E280C);
       n = func_0013F47C(wbuf) * 2;
       if (n != 0) {
         do {
@@ -236,6 +237,7 @@ unsigned int __stdcall func_00147653(char *name, int arg2, int mode, unsigned in
 int __stdcall func_001478B6(char *name, int arg2)
 {
   extern char D_001E2854[], D_001E274C[];
+  int __stdcall func_00147577(int, int);
   int __stdcall func_0014731A(int, char *, int);
   int __stdcall func_0010F188(const char *, unsigned int);
   char buf[0x144];
