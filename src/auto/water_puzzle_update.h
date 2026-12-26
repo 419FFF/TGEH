@@ -521,11 +521,11 @@
           func_000DEC50(2, 5, 2, 11);
           func_000DEC50(3, 6, 9, 0);
           d4 = D_0031FD10;
-          FADE_DOOR(d4, D_0031FE04, D_0031FD34, D_0031FE10, D_0031FD40, D_0031FCED);
-          LOAD5;
-          FADE_FIRST;
-          KEEP5;
-          func_000DEC50(2, 5, 2, 11);
+                      FIRST_DOOR4;
+            LOAD5;
+            FADE_FIRST;
+            KEEP5;
+            func_000DEC50(2, 5, 2, 11);
           func_000DEC50(3, 6, 9, 0);
           FADE_DOOR(d4, D_0031FE04, D_0031FD34, D_0031FE10, D_0031FD40, D_0031FCED);
           FADE_DOOR(d5, D_0031FE14, D_0031FD44, D_0031FE08, D_0031FD38, on);
