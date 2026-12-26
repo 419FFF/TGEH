@@ -2,6 +2,9 @@
 #include "common.h"
 #include "ghidra.h"
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 void func_0008C120(int param_1)
 {
   int func_00116FB0(...);
