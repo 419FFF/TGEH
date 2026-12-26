@@ -28,6 +28,21 @@ __declspec(noinline) float func_00122AF0(float a, float b)
   return x;
 }
 
+/* Applies the dead zone to a stick's two axes together. */
+static __forceinline void limit_stick(Anim122 *p, int x, int y)
+{
+  extern float D_001D27B8;
+  float func_00131220(float);
+  float len = p->chans[x].value * p->chans[x].value + p->chans[y].value * p->chans[y].value;
+  if (len > D_001D27B8)
+  {
+    float r = func_00131220(len);
+    float s = func_00122AF0(r, *(float *)&p->chans[x].target) / r;
+    p->chans[x].value = s * p->chans[x].value;
+    p->chans[y].value = s * p->chans[y].value;
+  }
+}
+
 void func_00122D70(Anim122 *p)
 {
   extern Chan122 D_0032F910[];
