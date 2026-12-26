@@ -179,7 +179,8 @@ void func_000BDE10(void)
         float x = (func_00131230(b) * s) * 120.0f;
         ((V *) D_00314E54)[i * 20 + j - 10].x = x;
         V *p = &((V *) D_00314E54)[i * 20 + j];
-        float y = (func_00131250(b) * s) * 180.0f;
+        extern float D_001D5700;
+        float y = (func_00131250(b) * s) * D_001D5700;
         *(volatile int *)&p[-10].z = *(int *)&c;
         *(volatile float *)&p[-10].y = y;
         j++;
