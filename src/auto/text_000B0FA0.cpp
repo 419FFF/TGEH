@@ -35,7 +35,7 @@ extern "C" void func_00077180(void);
 
 extern "C" void _func_000B0FA0(int param_1)
 {
-  extern int D_00313DAC, D_00313D88, D_00313B90, D_00313B54, D_00313B88, D_00313BA8;
+  static int D_00313DAC, D_00313D88, D_00313B90, D_00313B54, D_00313B88, D_00313BA8;
   int _func_00077180(...);
   switch ((unsigned int)D_00313DAC) {
   case 3: case 29: case 40: case 41:
@@ -61,10 +61,10 @@ extern "C" void _func_000B0FA0(int param_1)
     break;
   case 12:
     switch (param_1) {
-    case 1: D_00313DAC = 0x26; break;
     case 4: D_00313DAC = 0xd; break;
     case 5: D_00313DAC = 0x2d; break;
     case 6: D_00313DAC = D_00313D88; break;
+    case 1: D_00313DAC = 0x26; break;
     }
     break;
   case 13:
@@ -110,8 +110,8 @@ extern "C" void _func_000B0FA0(int param_1)
       if (param_1 == 7) D_00313DAC = 0x1c;
     } else {
       switch (param_1) {
-      case 0: D_00313DAC = D_00313B88; break;
       case 1: D_00313DAC = 0x1c; break;
+      case 0:
       case 3: D_00313DAC = D_00313B88; break;
       }
     }
@@ -128,10 +128,10 @@ extern "C" void _func_000B0FA0(int param_1)
     break;
   case 24:
     switch (param_1) {
-    case 0: D_00313DAC = D_00313B88; break;
     case 1: D_00313DAC = 0x1c; break;
     case 3: D_00313DAC = 0x1c; break;
     case 5: D_00313DAC = 0x19; break;
+    case 0: D_00313DAC = D_00313B88; break;
     }
     break;
   case 25:
@@ -147,7 +147,7 @@ extern "C" void _func_000B0FA0(int param_1)
     }
     break;
   case 46:
-    if (param_1 == 3) D_00313DAC = D_00313B54 == 2 ? 0x1c : 0x32;
+    if (param_1 == 3) D_00313DAC = D_00313B54 != 2 ? 0x32 : 0x1c;
     break;
   case 39:
     switch (param_1) {
@@ -171,6 +171,9 @@ extern "C" void _func_000B0FA0(int param_1)
     D_00313DAC = 0x12f;
     break;
   case 15: case 23:
+    switch (param_1) {
+    case 0: break;
+    }
     break;
   case 300:
     switch (param_1) {
