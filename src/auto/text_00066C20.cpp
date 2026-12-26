@@ -44,8 +44,16 @@ static __forceinline unsigned short &LevelFlags(const int *level) {
   extern unsigned char D_00310776[];
   return *(unsigned short *)(D_00310776 + *level * 0x2b4);
 }
-static __forceinline void AddTo(int &total, const int &count) { total += count; }
-static __forceinline void Next(int &i) { i++; }
+/* Drops the texture's reference and sets the draw color's alpha. */
+static __forceinline void ReleaseAndFade(int texture, float alpha) {
+  void func_00120E70(float, float, float, float);
+  --*(short *)(texture + 0x2a);
+  func_00120E70(1.0f, 1.0f, 1.0f, alpha);
+}
+static __forceinline float ReleaseAlpha(int texture, float alpha) {
+  --*(short *)(texture + 0x2a);
+  return alpha;
+}
 static __forceinline void CountStarsAt(int level, int &count) {
   extern LevelSave_66C20 D_00310776[];
   for (int bit = 0; bit < 8; bit++)
@@ -85,8 +93,9 @@ void func_00066C20(void)
   float rect[4];
   float uv1[2];
   float uv0[2];
-  float t[6];
-  float color[4];
+  struct { float color[4]; float t[6]; } fades;
+  float (&t)[6] = fades.t;
+  float (&color)[4] = fades.color;
   int count, total, time;
   float mix, w, glow, fade;
   int i;
@@ -172,7 +181,7 @@ void func_00066C20(void)
   count = 1;
   total = 0;
   for (int i = 0; i < 6; ++i) {
-    unsigned short flags = *(unsigned short *)(D_00310776 + i * 0x2b4);
+    int flags = *(unsigned short *)&D_00310776[(unsigned int)(unsigned short)i * 0x2b4];
     if (flags & 1) count++;
     if (flags & 2) count++;
     if (flags & 4) count++;
@@ -230,8 +239,9 @@ void func_00066C20(void)
   rect[3] = 450.0f;
   func_00066A50(color, rect, uv0, uv1);
   func_00137AB0();
+  float alpha = color[3];
   --*(short *)(D_002F7798 + 0x2a);
-  func_00120E70(1.0f, 1.0f, 1.0f, color[3]);
+  func_00120E70(1.0f, 1.0f, 1.0f, alpha);
   func_00120EA0(0, 1, 1, 0);
   func_00120F60(0.7f);
   func_00120F70(0.7f);
