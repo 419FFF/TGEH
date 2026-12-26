@@ -226,8 +226,7 @@ void func_00124330(int param_1, int param_2)
   b->nearDist = 10.0f;
   b->farDist = 1000000.0f;
   b->scale = 1.0f;
-  D_0033116C = 0;
-  D_0033150C = b;
+  *(ShadowCamera *volatile *)&D_0033150C = b;
   D_00331510 = a;
   D_0033136C = func_0013BB30(3);
   if (param_1 == 0) {
