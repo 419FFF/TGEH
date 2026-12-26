@@ -129,5 +129,162 @@ extern void func_00120F60(float);
 extern void func_00120F70(float);
 extern float func_00121A30(const char *);
 extern float func_001219C0(const char *);
-extern int _D_002EEBC8; extern float _D_002FA028; extern float _D_001D27B0; extern float _D_001D27EC; extern float _D_001D37AC; extern float _D_001D527C; extern float _D_001D27B4; extern void func_00120F60(float); extern void func_00120F70(float); extern float func_00121A30(const char *); extern float func_001219C0(const char *); void func_00059980(int param_1, const char *param_2, const char *param_3, const char *param_4) { volatile int marker=10; float a,b,c,d,e; int mode=_D_002EEBC8; if(mode==-1){func_00120F60(0.9f);func_00120F70((_D_002FA028+_D_001D27B0+_D_001D27EC)*_D_001D37AC);}else{func_00120F60(0.9f);func_00120F70(0.9f);} a=param_1?func_00121A30((const char*)param_1):0.0f;b=param_2?func_00121A30(param_2):0.0f;c=((_D_001D527C-a)+b)*_D_001D27B4+b+a;d=param_1?func_001219C0((const char*)param_1):0.0f;e=param_2?func_001219C0(param_2):0.0f; {char buf[512]; float m[5]; _func_000598D0(param_1,(int)param_2,(int)param_3,(int)param_4,(int)buf,m); func_00120F60(m[0]+m[1]+m[2]+m[3]+m[4]);}}
+void func_00059980(const char *title, const char *first, const char *second, const char *third)
+{
+    extern int D_002EEBC8;
+    extern float D_002FA028;
+    extern int D_002FA320;
+    extern void *D_0032B70C;
+    extern char D_001D4E88;
+    void func_00070D70(void);
+    void func_00070FD0(void);
+    void func_00120F60(float), func_00120F70(float), func_00120EA0(int, int, int, int);
+    void func_00120F80(float, float);
+    void func_00120E50(float, float), func_00121990(const char *, ...), func_0006F4D0(int);
+    float func_00121A30(const char *, ...), func_001219C0(const char *, ...);
+    char line[512];
+    float width[5];
+    float height[4];
+    bool shrunk = false;
+    first = *(const char *volatile *)&first;
+
+    if (D_002EEBC8 == -1) {
+        func_00120F60(0.9f);
+        float pulse = D_002FA028 + 1.0f;
+        func_00120F70((pulse + 0.5f) * 0.9f);
+    } else {
+        func_00120F60(0.9f);
+        func_00120F70(0.9f);
+    }
+    if (title)
+        height[0] = func_00121A30(title);
+    else
+        height[0] = 0.0f;
+    if (first)
+        height[1] = func_00121A30(first);
+    else
+        height[1] = 0.0f;
+    height[2] = (260.0f - height[0] + height[1]) / 3.0f;
+    height[3] = height[0] + height[1] + height[2];
+    if (title)
+        width[0] = func_001219C0(title);
+    else
+        width[0] = 0.0f;
+    if (first)
+        width[1] = func_001219C0(first);
+    else
+        width[1] = 0.0f;
+    if (second)
+        width[2] = func_001219C0(second);
+    else
+        width[2] = 0.0f;
+    if (third)
+        width[3] = func_001219C0(third);
+    else
+        width[3] = 0.0f;
+
+    line[0] = 0;
+    if (first)
+        strcpy(line, first);
+    if (second) {
+        strcat(line, " / ");
+        strcat(line, second);
+        width[2] += func_001219C0(" / ");
+    }
+    if (third) {
+        strcat(line, " / ");
+        strcat(line, third);
+        width[3] += func_001219C0(" / ");
+    }
+    width[4] = func_001219C0(line);
+
+    if (!first && !second && !third)
+        func_00120E50(190.0f, 130.0f);
+    else
+        func_00120E50(190.0f, 130.0f - height[3] * 0.5f + height[0] * 0.5f);
+    func_00120F60(0.9f);
+    func_00120F70(0.9f);
+    func_00120EA0(1, 1, 1, 0);
+
+    if (width[4] > 250.0f) {
+        func_00120F60(0.75f);
+        func_00120F70(0.75f);
+        shrunk = width[4] > 290.0f ? true : false;
+        _func_000598D0((int)title, (int)first, (int)second, (int)third, (int)line, width);
+        if (shrunk) {
+            height[0] -= height[1];
+            func_00120E50(190.0f, 130.0f - height[3] * 0.5f + height[0] * 0.5f);
+        }
+    }
+
+    func_00120F80(0.0f, 0.0f);
+    D_002FA320 = 0;
+    D_0032B70C = func_00070D70;
+    func_00121990(title);
+    D_0032B70C = 0;
+    if (D_002FA320)
+        func_00070FD0();
+
+    if (shrunk)
+        height[3] -= height[1] * 2.0f;
+
+    if (first) {
+        if (shrunk) {
+            func_00120EA0(1, 1, 1, 0);
+            func_00120E50(190.0f, 130.0f + height[3] * 0.5f - height[1] * 0.5f);
+        } else {
+            func_00120EA0(0, 1, 1, 0);
+            func_00120E50(190.0f - width[4] * 0.5f, 130.0f + height[3] * 0.5f - height[1] * 0.5f);
+        }
+        if (!second && !third) {
+            D_002FA320 = 0;
+            D_0032B70C = func_00070D70;
+            func_00121990(first);
+            D_0032B70C = 0;
+            if (D_002FA320)
+                func_00070FD0();
+        } else {
+            if (D_002EEBC8 == 0)
+                func_0006F4D0(1);
+            func_00121990(&D_001D4E88, first);
+        }
+        func_0006F4D0(0);
+    }
+    if (second) {
+        if (shrunk) {
+            func_00120EA0(1, 1, 1, 0);
+            func_00120E50(190.0f, 130.0f + height[3] * 0.5f - height[1] * 0.5f + height[1]);
+        } else {
+            func_00120EA0(0, 1, 1, 0);
+            float y = 130.0f + height[3] * 0.5f - height[1] * 0.5f;
+            float x = 190.0f - width[4] * 0.5f;
+            func_00120E50(x + width[1], y);
+            func_00121990(" / ");
+            func_00120EA0(0, 1, 1, 0);
+            func_00120E50(x + width[1] + func_001219C0(" / "), y);
+        }
+        if (D_002EEBC8 == 1)
+            func_0006F4D0(1);
+        func_00121990(&D_001D4E88, second);
+        func_0006F4D0(0);
+    }
+    if (third) {
+        if (shrunk) {
+            func_00120EA0(1, 1, 1, 0);
+            func_00120E50(190.0f, 130.0f + height[3] * 0.5f - height[1] * 0.5f + height[1] * 2.0f);
+        } else {
+            func_00120EA0(0, 1, 1, 0);
+            float y = 130.0f + height[3] * 0.5f - height[1] * 0.5f;
+            float x = 190.0f - width[4] * 0.5f;
+            func_00120E50(x + width[1] + width[2] + func_001219C0(" "), y);
+            func_00121990(" / ");
+            func_00120EA0(0, 1, 1, 0);
+            func_00120E50(x + width[1] + width[2] + func_001219C0(" / "), y);
+        }
+        if (D_002EEBC8 == 2)
+            func_0006F4D0(1);
+        func_00121990(&D_001D4E88, third);
+        func_0006F4D0(0);
+    }
+}
 
