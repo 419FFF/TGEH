@@ -2,6 +2,9 @@
 #include "common.h"
 #include "thrown.h"
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 #pragma optimize("y", on)
 
 void func_00014DD0(char *obj)
@@ -51,11 +54,9 @@ void func_00014DD0(char *obj)
     s->state = 3;
     func_00110060(*(int *)(D_00307DF8 + 0x2c), &m2);
     {
-      char *player = *(char **)(D_00307DF8 + 0x110);
-      int gravity = *(int *)&s->gravity;
-      int angle = *(int *)&s->angle;
       m2.m[3][1] += 100.0f;
-      float t = func_00014A30((int)m.m[3], (int)m2.m[3], (float *)(player + 0xa4), angle, (float *)&s->vel, gravity);
+      char *player = *(char **)(D_00307DF8 + 0x110);
+      float t = func_00014A30((int)m.m[3], (int)m2.m[3], (float *)(player + 0xa4), *(int *)&s->angle, (float *)&s->vel, *(int *)&s->gravity);
       s->timer = t * 0.33333334f;
       s->life = t * 2;
       s->scale = 1.0f;
