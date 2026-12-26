@@ -112,8 +112,7 @@ extern int D_003251A8;
     *(char *)(SLOT(D_0031441C, i) + 0x14) = 0; \
     func_001100D0(*(int *)(SLOT(D_00314420, i) + 0x2c), m1);
 #define MIDDLE \
-    SLOT(D_00314460, i) = func_00110300(*(int *)(SLOT(D_00314418, i) + 0x2c), &D_001D9328, 0x18); \
-    SLOT(D_0031444C, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9318); \
+    P460 \
     SLOT(D_00314464, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9304); \
     func_00110060(*(int *)(SLOT(D_00314424, i) + 0x2c), m2); \
     func_00110060(*(int *)(SLOT(D_0031441C, i) + 0x2c), m3); \
