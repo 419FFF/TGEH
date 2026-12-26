@@ -252,10 +252,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
     freeSize = (freeSize + 0xfff) & (~0xfff);
     freeBlock = (HeapFreeEntry *) func_0010C7B9(heap, heap->Segments[busy->SegmentIndex], &freeSize, (int) freeBlock);
     if (freeBlock == 0)
-    {
       return 0;
-      freeSize = 0;
-    }
     freeSize >>= 4;
     freeBlock = (HeapFreeEntry *) func_0010C944(heap, freeBlock, &freeSize, 0);
     freeFlags = freeBlock->Flags;
