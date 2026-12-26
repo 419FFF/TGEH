@@ -67,6 +67,247 @@ struct PathWalker_50860 {
   float curvePos, curveRate, pathPos, pathRate;
 };
 
+void func_00050860(Actor_50860 *actor, PathWalker_50860 *walker)
+{
+  extern float D_001E461C;
+  extern int D_001D2B50, g_player;
+  extern Actor_50860 *D_003080FC;
+  void func_0009D9E0(Actor_50860 *);
+  void func_0006B5A0(Actor_50860 *, void *);
+  float func_0012E910(void *);
+  void func_001100A0(int, float **);
+  float func_0012E7B0(void *, void *);
+  void func_00048430(Path_50860 *, float *, void *, void *, float, int);
+  float func_0012EA60(void *);
+  float func_0012E840(void *, void *);
+  float func_00047510(float, float);
+  float func_00131760(void);
+  void func_000A22B0(int *, int, int, int, float, float);
+  void func_00059610(void *, void *);
+  void func_00059630(void *, float, void *);
+  void func_0011F270(Path_50860 *, float, void *, void *);
+  float func_0011F5B0(Path_50860 *, int, int, int);
+  char func_0004F9B0(Actor_50860 *, PathWalker_50860 *, int);
+  int func_000A2370(int *);
+  void func_0004FE30(Actor_50860 *, PathWalker_50860 *);
+  void func_0004FEC0(Actor_50860 *, PathWalker_50860 *);
+  void func_0004FF10(Actor_50860 *, PathWalker_50860 *);
+  void func_00110060(int, void *);
+  void func_0012F4C0(void *, void *, void *);
+  void func_0012E750(void *);
+  void func_000475E0(void *, void *, void *, float, void *);
+  void func_0004F0F0(Actor_50860 *, void *, PathWalker_50860 *);
+  void func_001105E0(int, void *, int);
+  void func_0004F310(Actor_50860 *, PathWalker_50860 *);
+  int object_get_property(Actor_50860 *, const char *, int);
+  void func_0012F250(void *, void *, void *);
+  void func_0012EE00(void *, void *, void *);
+
+  Matrix_50860 playerMatrix, actorMatrix, playerLocal, matrix;
+  Vec3_50860 scale;
+
+  switch (walker->state) {
+  case 0xb: {
+    Vec2_50860 size;
+    float *model;
+    int nearest;
+    float t;
+    Vec4_50860 pos;
+    Vec4_50860 dir;
+    Curve_50860 curve;
+
+    func_0009D9E0(actor);
+    func_0006B5A0(actor, &D_001D2B50);
+    size.x = actor->unk_0xF4;
+    size.z = actor->unk_0xFC;
+    walker->turnSize = 2.0f * func_0012E910(&size);
+    if (walker->turnSize == 0.0f) {
+      size.x = actor->unk_0x30;
+      size.z = actor->unk_0x38;
+      walker->turnSize = 2.0f * func_0012E910(&size);
+    }
+    func_001100A0(actor->node, &model);
+    nearest = -1;
+    if (!walker->path->closed) {
+      nearest = 0;
+    } else {
+      float best = 3.4028235e+38f;
+      float scaleMin = 2.0f;
+      while (1) {
+        for (unsigned int i = 0; i != walker->path->count; i++) {
+          float distance = func_0012E7B0(&walker->path->points[i], model + 12);
+          if (distance < best && distance > scaleMin * walker->turnSize) {
+            best = distance;
+            nearest = i;
+          }
+        }
+        if (nearest != -1)
+          break;
+        scaleMin *= 0.5f;
+      }
+    }
+    double start = nearest;
+    walker->pathPos = t = (float)start;
+    func_00048430(walker->path, &t, &pos, &dir, 0.0f, 3);
+    dir.y = 0.0f;
+    func_0012EA60(&dir);
+    curve.toDir.x = dir.x;
+    curve.toDir.z = dir.z;
+    curve.to.x = pos.x;
+    curve.to.z = pos.z;
+    walker->pos.x = model[12];
+    walker->pos.y = model[13];
+    walker->pos.z = model[14];
+    curve.from.x = model[12];
+    curve.from.z = model[14];
+    if (func_0012E840(&curve.from, &curve.to) <= 25.0f) {
+      walker->state = 0xd;
+      walker->heading = func_00047510(dir.x, dir.z);
+      walker->pos.x = pos.x;
+      walker->pos.y = pos.y;
+      walker->pos.z = pos.z;
+      walker->timer = 0.0f;
+      walker->wait = func_00131760() * walker->waitRange + walker->waitMin;
+      int *anim = &actor->anim;
+      if (anim)
+        func_000A22B0(anim, 2, walker->walkAnim->start, walker->walkAnim->end, walker->walkAnim->rate, 0.1f);
+      break;
+    }
+    dir.x = model[8];
+    dir.z = model[10];
+    dir.y = 0.0f;
+    func_0012EA60(&dir);
+    curve.fromDir.x = dir.x;
+    curve.fromDir.z = dir.z;
+    curve.speed = walker->turnSize;
+    walker->heading = func_00047510(dir.x, dir.z);
+    walker->pos.x = model[12];
+    walker->pos.y = model[13];
+    walker->pos.z = model[14];
+    func_00059610(walker->curve, &curve);
+    walker->curvePos = 0.0f;
+    walker->state = 0xc;
+    walker->timer = 0.0f;
+    walker->wait = func_00131760() * walker->waitRange + walker->waitMin;
+    walker->curveRate = walker->curveLength / walker->turnSize;
+    float rate = walker->curveRate;
+    if (rate < 0.75f)
+      rate = 0.75f;
+    int *anim = &actor->anim;
+    if (anim)
+      func_000A22B0(anim, 2, walker->walkAnim->start, walker->walkAnim->end, rate * walker->walkAnim->rate, 0.1f);
+  }
+  case 0xc: {
+    CurvePoint_50860 point;
+    float done = 0.0f;
+    float excess;
+    float step = walker->pathRate * walker->curveRate * D_001E461C;
+    step /= walker->curveTime;
+    walker->curvePos += step;
+    step = walker->curvePos + step;
+    if (step >= 1.0f) {
+      step -= 1.0f;
+      done = 1.0f;
+      walker->curvePos = 1.0f;
+      excess = step * walker->curveTime;
+    }
+    func_00059630(walker->curve, walker->curvePos, &point);
+    walker->heading = func_00047510(point.dir.x, point.dir.z);
+    walker->pos.x = point.pos.x;
+    walker->pos.z = point.pos.z;
+    if (done != 0.0f) {
+      Vec4_50860 pos;
+      Vec4_50860 dir;
+      walker->state = 0xd;
+      func_0011F270(walker->path, walker->pathPos, &pos, &dir);
+      int index = (int)walker->pathPos;
+      walker->pathPos += excess / func_0011F5B0(walker->path, 5, index, index + 1);
+      func_00048430(walker->path, &walker->pathPos, &pos, &dir, 0.0f, 3);
+      dir.y = 0.0f;
+      func_0012EA60(&dir);
+      walker->heading = func_00047510(dir.x, dir.z);
+      walker->pos.x = pos.x;
+      walker->pos.y = pos.y;
+      walker->pos.z = pos.z;
+      walker->timer = 0.0f;
+      walker->wait = func_00131760() * walker->waitRange + walker->waitMin;
+    }
+    break;
+  }
+  case 0xd: {
+    Vec4_50860 pos;
+    Vec4_50860 dir;
+    walker->timer += D_001E461C;
+    if (walker->timer > walker->wait) {
+      if (func_0004F9B0(actor, walker, 0)) {
+        walker->state = 0xe;
+        break;
+      }
+      walker->timer = 0.0f;
+    }
+    func_00048430(walker->path, &walker->pathPos, &pos, &dir, walker->pathRate, 3);
+    dir.y = 0.0f;
+    func_0012EA60(&dir);
+    walker->heading = func_00047510(dir.x, dir.z);
+    walker->pos.x = pos.x;
+    walker->pos.y = pos.y;
+    walker->pos.z = pos.z;
+    if ((float)walker->path->count < walker->pathPos)
+      walker->state = 0x10;
+    break;
+  }
+  case 0xe:
+    if (!func_000A2370(&actor->anim)) {
+      func_000A22B0(&actor->anim, 2, walker->walkAnim->start, walker->walkAnim->end, walker->walkAnim->rate, 0.1f);
+      walker->state = 0xd;
+      walker->timer = 0.0f;
+      walker->wait = func_00131760() * walker->waitRange + walker->waitMin;
+    }
+    break;
+  case 0xf:
+    if (!func_000A2370(&actor->anim)) {
+      walker->state = 0xd;
+      func_000A22B0(&actor->anim, 2, walker->walkAnim->start, walker->walkAnim->end, walker->walkAnim->rate, 0.1f);
+      walker->timer = 0.0f;
+    }
+    break;
+  case 0x81:
+    func_0004FE30(actor, walker);
+    break;
+  case 0x82:
+    func_0004FEC0(actor, walker);
+    break;
+  case 0x83:
+    func_0004FF10(actor, walker);
+    break;
+  }
+
+  func_00110060(*(int *)(g_player + 0x2c), &playerMatrix);
+  func_00110060(actor->node, &actorMatrix);
+  func_0012F4C0(&playerLocal, &playerMatrix, &actorMatrix);
+  func_0012E750(&scale);
+  if (walker->tilted)
+    func_000475E0(&matrix, &scale, &walker->pos, walker->heading, &walker->tilt);
+  else
+    func_000475E0(&matrix, &scale, &walker->pos, walker->heading, 0);
+  func_0004F0F0(actor, &matrix, walker);
+  func_001105E0(actor->node, &matrix, 1);
+  if (actor->hit)
+    func_0004F310(actor, walker);
+  if (D_003080FC == actor && object_get_property(actor, "playerstandon", 0)) {
+    Matrix_50860 stand;
+    func_0012F250(&stand, &playerLocal, &matrix);
+    stand.m[4] = 0.0f;
+    stand.m[5] = 1.0f;
+    stand.m[6] = 0.0f;
+    stand.m[9] = 0.0f;
+    func_0012EA60(&stand.m[8]);
+    func_0012EE00(&stand.m[0], &stand.m[4], &stand.m[8]);
+    func_0012EA60(&stand.m[0]);
+    func_001105E0(*(int *)(g_player + 0x2c), &stand, 1);
+  }
+}
+
 void _func_00051170(int arg0, int *s)
 {
   extern int D_001D514C;
