@@ -98,70 +98,44 @@ struct SaveSlot {
 
 void func_000B0AC0(int *sum)
 {
-  extern int D_00313B90;
-  extern int D_00313BAC;
-  int new_var;
-  int base;
-  int group;
-  int f;
-  int n;
-  int i;
-  if (!sum)
-  {
-    sum = &D_00313B90;
-  }
-  *sum = 0;
-  for (base = 0; (base + 1) <= 0x3144; base += 0x106c)
-  {
-    for (i = 0; i < 32; i++)
-    {
-      *sum += *((signed char *) ((D_00313BAC + base) + i));
-      if (!(*((signed char *) ((D_00313BAC + base) + i))))
-      {
-        break;
-      }
-    }
+    extern int D_00313B90;
+    extern SaveSlot *D_00313BAC;
+    int s, w, i;
 
-    new_var = D_00313BAC;
-    for (group = base, f = base + 0x24, n = 6; n; n--, group += 0x2b4, f += 0x2b4)
-    {
-      *sum += *((unsigned char *) ((new_var + group) + 0x20));
-      {
-        int p = f;
-        for (i = 100; i; i--, p += 4)
-        {
-          volatile __int64 v = (__int64) (*((float *) (D_00313BAC + p)));
-          *sum += v;
+    if (!sum)
+        sum = &D_00313B90;
+    *sum = 0;
+    for (s = 0; s < 3; s++) {
+        for (i = 0; i < 32; i++) {
+            *sum += D_00313BAC[s].name[i];
+            if (D_00313BAC[s].name[i] == 0)
+                break;
         }
-
-      }
-      for (i = 0; i < 64; i++)
-      {
-        n = ((D_00313BAC + group) + 0x27c) + i;
-        *sum += *((unsigned char *) n);
-      }
-
-      *sum += *((unsigned short *) ((D_00313BAC + group) + 0x2bc));
-      *sum += *((unsigned short *) ((D_00313BAC + group) + 0x2be));
-      *sum += *((int *) ((D_00313BAC + group) + 0x2c0));
-      *sum += *((int *) ((D_00313BAC + group) + 0x2c4));
+        for (w = 0; w < 6; w++) {
+            *sum += D_00313BAC[s].levels[w].flag;
+            for (i = 0; i < 100; i++)
+                *sum += (int)D_00313BAC[s].levels[w].times[i];
+            for (i = 0; i < 64; i++)
+                *sum += D_00313BAC[s].levels[w].items[i];
+            *sum += D_00313BAC[s].levels[w].u29c;
+            *sum += D_00313BAC[s].levels[w].u29e;
+            *sum += D_00313BAC[s].levels[w].i2a0;
+            *sum += D_00313BAC[s].levels[w].i2a4;
+        }
+        *sum += D_00313BAC[s].u1058;
+        *sum += D_00313BAC[s].b105a;
+        *sum += D_00313BAC[s].b105b;
+        *sum += D_00313BAC[s].b105c;
+        *sum += D_00313BAC[s].c105d;
+        *sum += D_00313BAC[s].c105e;
+        *sum += D_00313BAC[s].u1060;
+        *sum += D_00313BAC[s].c1062;
+        *sum += D_00313BAC[s].c1063;
+        *sum += D_00313BAC[s].b1064;
+        *sum += D_00313BAC[s].b1065;
+        *sum += D_00313BAC[s].s1066;
+        *sum += D_00313BAC[s].i1068;
     }
-
-    *sum += *((unsigned short *) ((D_00313BAC + base) + 4184));
-    *sum += *((unsigned char *) ((D_00313BAC + base) + 4186));
-    *sum += *((unsigned char *) ((D_00313BAC + base) + 4187));
-    *sum += *((unsigned char *) ((D_00313BAC + base) + 4188));
-    *sum += *((signed char *) ((D_00313BAC + base) + 4189));
-    *sum += *((signed char *) ((D_00313BAC + base) + 4190));
-    *sum += *((unsigned short *) ((D_00313BAC + base) + 4192));
-    *sum += *((signed char *) ((D_00313BAC + base) + 4194));
-    *sum += *((signed char *) ((D_00313BAC + base) + 4195));
-    *sum += *((unsigned char *) ((D_00313BAC + base) + 4196));
-    *sum += *((unsigned char *) ((D_00313BAC + base) + 4197));
-    *sum += *((short *) ((D_00313BAC + base) + 4198));
-    *sum += *((int *) ((D_00313BAC + base) + 4200));
-  }
-
 }
 
 extern "C" void *memset(void *, int, unsigned int);
