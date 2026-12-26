@@ -174,11 +174,9 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
       {
         CameraPoint normal;
         CameraPoint delta;
-        CameraPoint correction;
+        CameraVec correction;
         float nearest = range;
-        struct { CameraPoint point; union { int index; float distance; }; } nearestHit;
-        int &hit = nearestHit.index;
-        hit = -1;
+        int hit = -1;
 
         for (i = 0; i < count; i++)
         {
@@ -197,12 +195,11 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
 
         triangle_normal(&normal, &triangles[hit].vertices[0], &triangles[hit].vertices[1], &triangles[hit].vertices[2]);
         vec3_sub(&delta, position, triangles[hit].vertices);
-        float &distance = nearestHit.distance;
-        distance = func_0012E8C0(&delta, &normal);
+        float distance = func_0012E8C0(&delta, &normal);
         if (distance < range && distance > 0.0f)
         {
-          vec3_scale(&correction, &normal, range + 0.01f - distance);
-          vec3_add_to(position, &correction);
+          vec3_scale((CameraPoint *)&correction, &normal, range + 0.01f - distance);
+          vec3_add_to(position, (CameraPoint *)&correction);
           if (func_00131210(normal.y) > func_00131210(normal.x) && func_00131210(normal.y) > func_00131210(normal.z))
           {
             point_set(&normal, 0.0f, 1.0f, 0.0f);
