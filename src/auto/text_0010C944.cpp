@@ -298,6 +298,8 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   HeapFreeEntry *freeBlock;
   HeapFreeEntry *split;
   HeapFreeEntry *split2;
+  HeapFreeEntry *oldExtra;
+  HeapFreeEntry *newExtra;
   if (index > *(unsigned long *)((char *)heap + 0x1c))
     return 0;
   entryFlags = busy->Flags;
@@ -340,14 +342,14 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   }
   if (entryFlags & 2)
   {
-    HeapFreeEntry *oldExtra = busy + *(volatile unsigned short *)&busy->Size - 1;
-    HeapFreeEntry *newExtra = busy + index - 1;
+    oldExtra = busy + *(volatile unsigned short *)&busy->Size - 1;
+    newExtra = busy + index - 1;
     *newExtra = *oldExtra;
   }
+  busy->Size = (unsigned short)index;
+  busy->unk6[0] = (unsigned char)((index << 4) - size);
   if (freeSize == 0)
   {
-    busy->Size = (unsigned short)index;
-    busy->unk6[0] = (unsigned char)((index << 4) - size);
     freeFlags &= 0x10;
     busy->Flags |= freeFlags;
     if (!freeFlags)
@@ -357,8 +359,6 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   }
   else
   {
-    busy->Size = (unsigned short)index;
-    busy->unk6[0] = (unsigned char)((index << 4) - size);
     split = busy + index;
     split->PreviousSize = (unsigned short)index;
     split->SegmentIndex = busy->SegmentIndex;
