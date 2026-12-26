@@ -164,7 +164,7 @@ void func_000567A0(char* actor)
     void func_001105E0(int, void*, int);
     void func_0004F310(char*, char*);
     __m128 alignment = _mm_setzero_ps();
-    char* state = *(char**)(actor + 0x110);
+    char* state = (char*)(*(int*)(actor + 0x110) + (int)&D_001E461C - (int)&D_001E461C);
     float position[3], direction[3], up[3], matrix[16];
     switch (*(int*)(state + 0x98)) {
     case 14:
@@ -232,16 +232,12 @@ void func_000567A0(char* actor)
             if (nearest != -1) break;
             radius *= 0.5f;
         } while (true);
-        float pathTime = (float)nearest;
+        float pathTime = (float)(nearest / 1.0);
         *(float*)(state + 0x1f4) = pathTime;
         func_00048430(*(char**)(state + 0x60), &pathTime, position, direction, 0, 3);
         *(int*)(state + 0x98) = 13;
         *(float*)(state + 0x158) = func_00047510(direction[0], direction[2]);
-        int px = ((int*)position)[0], py = ((int*)position)[1], pz = ((int*)position)[2];
-        _ReadWriteBarrier();
-        ((int*)(state + 0x138))[0] = px;
-        ((int*)(state + 0x138))[1] = py;
-        ((int*)(state + 0x138))[2] = pz;
+        guard_copy((GuardVec*)(state + 0x138), (GuardVec*)position);
         *(int*)(state + 0x150) = 0;
         *(float*)(state + 0x154) = func_00131760() * *(float*)(state + 0x78) + *(float*)(state + 0x7c);
         unsigned* anim = *(unsigned**)(state + 0x48);
