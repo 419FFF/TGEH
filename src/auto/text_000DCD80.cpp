@@ -3,6 +3,11 @@
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 #include "ghidra.h"
+#define RWB1 _ReadWriteBarrier();
+#define RWB2 RWB1 RWB1
+#define RWB4 RWB2 RWB2
+#define RWB8 RWB4 RWB4
+#define RWB16 RWB8 RWB8
 
 extern "C" void _WriteBarrier(void);
 #pragma intrinsic(_WriteBarrier)
