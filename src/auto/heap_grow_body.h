@@ -78,12 +78,18 @@
     freeSize = 0;
   }
   W2
+#ifndef EXTRA_TAIL
+#define EXTRA_TAIL
+#define EXTRA_ELSE
+#endif
   if (entryFlags & 2)
   {
     oldExtra = busy + *(volatile unsigned short *)&busy->Size - 1;
     newExtra = busy + index - 1;
     *newExtra = *oldExtra;
+    EXTRA_TAIL
   }
+  EXTRA_ELSE
   STORE_ONCE
   if (freeSize == 0)
   {
