@@ -1,5 +1,7 @@
 /* 18 functions from 0x000F7790 to 0x000F86DA, found by Ghidra. */
 #include "common.h"
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include "ghidra.h"
 
 struct VarFlags_000F80F0 { char pad[0x20]; unsigned char on : 1; };
