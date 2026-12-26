@@ -565,6 +565,45 @@ void _func_00088F10(int idx, int value);
 }
 
 /* func_001339F0 as the compiler inlines it: `type` is a constant at every use. */
+static const int textureStageDirtyFlags[32] = {
+  0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f, 0x0f,
+  0x800, 0x800, 0x800, 0x800, 0x800, 0x800, 0x800, 0x800, 0x800, 0x400,
+  0x2000, 0x2000, 0x2000, 0x2000, 0x2000, 0x2000, 0x0f, 0x0f, 0x0f, 0x0f
+};
+
+static void SetTextureStageStateAuto(int stage, int type, int value)
+{
+  extern int _D_00332458[];
+  extern int _D_00159EF0[];
+  void __stdcall func_00149F20(int, int);
+  void __stdcall func_0014A0A0(int, int);
+  void __stdcall func_0014A0E0(int, int);
+  void __stdcall func_0014A030(int, int, int);
+
+  if (_D_00332458[stage * 32 + type] == value)
+    return;
+  if (type < 12)
+  {
+    _D_00159EE8 |= 1 << stage;
+    _D_00159EF0[stage * 32 + type] = value;
+  }
+  else if (type < 22)
+  {
+    _D_00159EE8 |= textureStageDirtyFlags[type];
+    _D_00159EF0[stage * 32 + type] = value;
+  }
+  else if (type == 28)
+    func_00149F20(stage, value);
+  else if (type == 29)
+    func_0014A0A0(stage, value);
+  else if (type == 30)
+    func_0014A0E0(stage, value);
+  else if (type <= 27)
+    func_0014A030(stage, type, value);
+  _D_00332458[stage * 32 + type] = value;
+}
+#define func_001339F0 SetTextureStageStateAuto
+
 static __forceinline void SetTextureStageState(int stage, int type, int value)
 {
   extern int _D_00332458[];
