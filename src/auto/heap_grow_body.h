@@ -152,8 +152,10 @@
   else
   {
     STORE_SPLIT
-    split = busy + index;
-    split->PreviousSize = (unsigned short)index;
+#ifndef SPLIT_INIT
+#define SPLIT_INIT split = busy + index; split->PreviousSize = (unsigned short)index;
+#endif
+    SPLIT_INIT
     split->SegmentIndex = busy->SegmentIndex;
     if (freeFlags & 0x10)
     {
