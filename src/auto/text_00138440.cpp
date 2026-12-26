@@ -204,21 +204,45 @@ int func_00138AD0(int p, void *buf, unsigned int got)
   unsigned int size = got;
   int ok;
 
-  if (size + 0x18 != func_0010BF0E(*(int *)(p + 0x1f4), 0))
-    return 0xc;
-  if (func_0010BCE7(*(int *)(p + 0x1f4), 0, 0, 0) != -1) {
-    ok = func_0010BAA0(*(int *)(p + 0x1f4), hdr, 0x18, &got, 0);
-    if (got != 0x18 || !ok || size + 0x18 != hdr[0])
+  do
+  {
+    if (size + 0x18 != func_0010BF0E(*(int *)(p + 0x1f4), 0))
       return 0xc;
-    if (func_0010BCE7(*(int *)(p + 0x1f4), 0x18, 0, 0) != -1) {
-      ok = func_0010BAA0(*(int *)(p + 0x1f4), buf, size, &got, 0);
-      if (got != size || !ok)
-        return 0xc;
-      if (func_00138510(buf, size, digest))
-        return memcmp(digest, &hdr[1], 0x14) == 0 ? 0 : 0xc;
-    }
-  }
-  return 1;
+  } while (0);
+  do
+  {
+    if (func_0010BCE7(*(int *)(p + 0x1f4), 0, 0, 0) == -1)
+      return 1;
+  } while (0);
+  do
+  {
+    ok = func_0010BAA0(*(int *)(p + 0x1f4), hdr, 0x18, &got, 0);
+    if (got != 0x18)
+      return 0xc;
+    if (!ok)
+      return 0xc;
+    if (size + 0x18 != hdr[0])
+      return 0xc;
+  } while (0);
+  do
+  {
+    if (func_0010BCE7(*(int *)(p + 0x1f4), 0x18, 0, 0) == -1)
+      return 1;
+  } while (0);
+  do
+  {
+    ok = func_0010BAA0(*(int *)(p + 0x1f4), buf, size, &got, 0);
+    if (got != size)
+      return 0xc;
+    if (!ok)
+      return 0xc;
+  } while (0);
+  do
+  {
+    if (!func_00138510(buf, size, digest))
+      return 1;
+    return memcmp(&hdr[1], digest, 0x14) == 0 ? 0 : 0xc;
+  } while (0);
 }
 
 int _func_00138BD0(int a1, int a2, int a3)
