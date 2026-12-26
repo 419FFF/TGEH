@@ -124,7 +124,7 @@ void _func_00123F90(int param_1)
     dir[2] = *(int *)(param_1 + 0x38);
     func_0012EA60(dir);
     if ((*(unsigned char *)(obj + 0x13) & 4) && *(int *)(param_1 + 0x70) != 0) {
-      func_001238E0(0, 0, dir, 1);
+      func_001238E0((ShadowSlot *)param_1, 0, 0, (float *)dir, 1);
     } else {
       M123 *src = (M123 *)(param_1 + 0x10);
       int pos[3];
