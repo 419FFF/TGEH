@@ -6,6 +6,9 @@
 
 /* 6 functions from 0x0002ED30 to 0x0002FAA1, found by Ghidra. */
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 struct V3 { int x, y, z; };
 
 void _func_0002ED30(int o, int *arr, int from, int range, int height, int type)
