@@ -122,22 +122,26 @@ extern int _func_000F8F40(int);
 extern void _func_00110420(int, int);
 extern void _func_00110480(int, int, int);
 #pragma optimize("p", on)
-void _func_0007AC20(int obj, int arg1, int arg2) {
-    if (*(int *)(obj + 0x4c) == 0) {
-        unsigned int n = *(int *)(obj + 0x15c);
-        unsigned int i;
-        for (i = 0; i < n; i++) {
-            float *e = (float *)(*(int *)(obj + 0x160) + i * 0x58 + 0x20);
-            if (D_001D27B8 != *e) {
-                break;
-            }
-        }
-        if (i == n) {
-            int r = _func_000F8F40(arg1);
-            _func_00110420(*(int *)(r + 0xe0), D_002FA6D8);
-            _func_00110480(D_0030809C, D_002FA6D8, 8);
-        }
+void _func_0007AC20(int param_1, int param_2, int param_3)
+{
+  extern int D_002FA6D8, D_0030809C;
+  int func_000F8F40(...);
+  int func_00110420(...);
+  int func_00110480(...);
+  struct Target { char unk0[0x20]; float alive; char unk24[0x34]; };
+  unsigned int i;
+
+  if (*(int *)(param_1 + 0x4c) == 0) {
+    for (i = 0; i < *(unsigned int *)(param_1 + 0x15c); i++) {
+      if ((*(Target **)(param_1 + 0x160))[i].alive != D_001D27B8)
+        break;
     }
+    if (i == *(unsigned int *)(param_1 + 0x15c)) {
+      int obj = func_000F8F40(param_2);
+      func_00110420(*(int *)(obj + 0xe0), D_002FA6D8);
+      func_00110480(D_0030809C, D_002FA6D8, 8);
+    }
+  }
 }
 #pragma optimize("", on)
 void func_0007AD30(int param_1) {
