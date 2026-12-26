@@ -6,12 +6,6 @@
 struct CameraVec { float x,y,z,w; };
 struct CameraPoint { float x,y,z; };
 struct CameraBits { unsigned int x,y,z; };
-struct CameraVelocity {
-    int x,y,z;
-    CameraVelocity() { x = 0; y = 0; z = 0; }
-};
-static inline CameraBits camera_zero() { CameraBits v; v.x = 0; v.y = 0; v.z = 0; return v; }
-static inline CameraBits camera_clear() { CameraBits v = {0, 0, 0}; return v; }
 struct CameraMotion {
     CameraPoint velocity;
     int unk_0c;
@@ -23,6 +17,24 @@ struct CameraTriangle {
     CameraVec vertices[3];
     char unk_30[16];
 };
+
+void vec3_sub(CameraPoint *, const void *, const void *);
+void func_0012EE00(CameraPoint *, CameraPoint *, CameraPoint *);
+float func_0012EA60(CameraPoint *);
+static inline void triangle_normal(CameraPoint *normal, const CameraVec *a, const CameraVec *b, const CameraVec *c)
+{
+    CameraPoint edgeA, edgeB;
+    vec3_sub(&edgeA, b, a);
+    vec3_sub(&edgeB, c, a);
+    func_0012EE00(normal, &edgeA, &edgeB);
+    func_0012EA60(normal);
+}
+static inline void point_set(CameraPoint *p, float x, float y, float z)
+{
+    p->x = x;
+    p->y = y;
+    p->z = z;
+}
 
 #pragma optimize("y", on)
 void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
