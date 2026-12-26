@@ -177,7 +177,16 @@
   float f;
   unsigned int i;
 
-#if K & 2
+#ifdef OWN_LOOP1
+  unsigned int n;
+  OWN_LOOP1
+#define Z1 0
+#define Z2 0
+#endif
+#ifdef OWN_LOOP1
+  if (0) {
+    int pipe = 0;
+#elif K & 2
   int *pipes = g_waterPipes;
   for (i = 13; i; --i, ++pipes) {
     int pipe = *pipes;
