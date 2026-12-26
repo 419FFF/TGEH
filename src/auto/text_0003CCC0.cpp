@@ -77,6 +77,204 @@ int func_00107BF0(...);
 int func_00101360(...);
 void func_0003CCC0(undefined4 param_1, undefined4 *param_2) { if(g_player==D_00307CFC) { param_2[199]=0x3e800000; func_000A2BE0(0x3e800000); *param_2=0x3f; param_2[0xc5]=0; if(!func_00104600()) func_00101270(0,0,&D_001E3A74); func_000A2990(1); D_002EDCD0=1; D_002EE840=1; for(unsigned u=0; u<D_00325160; ++u) { int x=*(int*)(D_00325218+u*4); if(*(unsigned short*)(x+2)==D_00325184) { if(*(int*)(x+0x14)) { if(func_001074C0(param_1,x)) func_00107BF0(*(int*)(D_00325218+u*4),0); } else func_00107BF0(x,0); } } } func_00101360(); }
 
+void func_0003CDA0(char *obj, LimboState *s)
+{
+  extern float D_002EE848, D_002EE850, D_001E461C;
+  static float D_002EEAD0, D_002EEAD4, D_002EEAD8;
+  static int D_002EE840;
+  extern int D_00313B34, D_00313AF4;
+  extern char D_002EDDE8;
+  extern LimboInput *D_00307D08;
+  LimboAnim *func_0009C7A0(char *, const char *, int);
+  void func_000A1D10(int, int, int, int, float, float);
+  void func_0002E000(LimboState *, char *, LimboVec *, float, int);
+  void func_0012ED20(LimboVec *, LimboVec *, float);
+  void func_0006D7A0(char *, char *, LimboQuery *);
+  int func_000A1F50(int);
+  float func_000A1EE0(int);
+  void func_00101970(int);
+  void func_0012F670(LimboVec *, LimboVec *, char *);
+  float func_0012E940(LimboVec *);
+  void func_0012ECA0(LimboVec *, float);
+  float func_00131210(float);
+  void func_0002D720(char *);
+  void func_00131990(const char *);
+  __declspec(align(16)) LimboQuery query;
+  LimboVec velocity = { 0.0f, 0.0f, 0.0f };
+  LimboAnim *anim;
+
+  switch (s->phase) {
+  case 0:
+    anim = func_0009C7A0(obj, "AnimationFramesLimboStart", 0);
+    if (anim) {
+      s->anim = s->animStart;
+      func_000A1D10(s->anim, 1, anim->start, anim->end, anim->rate, 0.2f);
+      D_002EEAD8 = anim->rate;
+      s->phase = 1;
+      LimboVec to;
+      to.x = D_002EE848;
+      to.y = 31.0f;
+      to.z = D_002EE850;
+      func_0002E000(s, obj + 0xf4, &to, (float)(anim->end - anim->start) / anim->rate, 1);
+    }
+    break;
+  case 1:
+    func_0012ED20(&velocity, &s->forward, D_001E461C * D_002EEAD8 * 7.5f);
+    memset(&query, 0, sizeof(query));
+    query.type = 0x19;
+    query.move.x = velocity.x;
+    query.move.y = velocity.y - D_001E461C * 200.0f;
+    query.move.z = velocity.z;
+    query.radius = 30.0f;
+    query.ignored = &D_002EDDE8;
+    func_0006D7A0(obj, s->matrix, &query);
+    if (query.hits & 2) {
+      if (func_000A1F50(s->animStart))
+        return;
+      anim = func_0009C7A0(obj, "AnimationFramesLimboCycle", 0);
+      if (anim) {
+        s->anim = s->animCycle;
+        func_000A1D10(s->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+        func_00101970(2);
+        D_002EEAD4 = anim->rate;
+        D_002EEAD0 = (float)anim->end;
+        s->phase = 2;
+      }
+    } else {
+      func_00101970(0);
+      func_0002D720(obj);
+    }
+    break;
+  case 2: {
+    LimboVec to;
+    float time = func_000A1EE0(s->anim);
+    for (int i = 0; i != 7; i++) {
+      if (time >= 0.0f && D_002EEAD0 - 4.0f >= time) {
+        func_0012ED20(&velocity, &s->forward, D_002EEAD4 * D_001E461C * 7.5f);
+        break;
+      }
+    }
+    memset(&query, 0, sizeof(query));
+    query.type = 0x19;
+    query.move.x = velocity.x;
+    query.move.y = velocity.y - D_001E461C * 200.0f;
+    query.move.z = velocity.z;
+    query.radius = 30.0f;
+    query.ignored = &D_002EDDE8;
+    func_0006D7A0(obj, s->matrix, &query);
+    if (query.hits & 2) {
+      if (query.hits & 0x40) {
+        func_0012F670(&to, &query.normal, s->matrix);
+        to.y = 0.0f;
+        float length = func_0012E940(&to);
+        if (length > 0.05f) {
+          func_0012ECA0(&to, 1.0f / length);
+          if (to.z < -0.5f) {
+            s->anim = s->animFall;
+            anim = func_0009C7A0(obj, "AnimationFramesLimboFall", 0);
+            func_000A1D10(s->anim, 1, anim->start, anim->end, anim->rate, 0.2f);
+            func_00101970(4);
+            s->phase = 4;
+            return;
+          }
+        }
+      }
+      float lean;
+      if (func_00131210(D_00307D08->axes[D_00313B34].value) >= 0.6f)
+        lean = -(D_001E461C * D_00307D08->axes[D_00313B34].value);
+      else
+        lean = D_001E461C;
+      s->balance += lean * 0.25f;
+      func_000A2BE0(*(int *)&s->balance);
+      if (s->balance >= 1.0f) {
+        s->anim = s->animFall;
+        anim = func_0009C7A0(obj, "AnimationFramesLimboFall", 0);
+        if (anim) {
+          func_000A1D10(s->anim, 1, anim->start, anim->end, anim->rate, 0.2f);
+          func_00101970(4);
+        }
+        s->phase = 4;
+      } else if (s->balance > 0.8f) {
+        if (D_002EE840 != 0) {
+          s->anim = s->animLow;
+          anim = func_0009C7A0(obj, "AnimationFramesLimboLow", 0);
+          if (anim) {
+            func_000A1D10(s->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+            func_00101970(3);
+          }
+          D_002EE840 = 0;
+          to.x = D_002EE848;
+          to.z = D_002EE850;
+          to.y = 22.0f;
+          func_0002E000(s, obj + 0xf4, &to, 0.2f, 1);
+        }
+      } else if (s->balance <= 0.0f) {
+        s->phase = 3;
+      } else if (s->balance <= 0.5f) {
+        if (D_002EE840 != 2) {
+          s->anim = s->animHigh;
+          anim = func_0009C7A0(obj, "AnimationFramesLimboHigh", 0);
+          if (anim) {
+            func_000A1D10(s->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+            func_00101970(1);
+          }
+        }
+        D_002EE840 = 2;
+        to.x = D_002EE848;
+        to.y = 35.0f;
+        to.z = D_002EE850;
+        func_0002E000(s, obj + 0xf4, &to, 0.2f, 1);
+      } else {
+        if (D_002EE840 != 1) {
+          s->anim = s->animCycle;
+          anim = func_0009C7A0(obj, "AnimationFramesLimboCycle", 0);
+          if (anim) {
+            func_000A1D10(s->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+            func_00101970(2);
+          }
+        }
+        D_002EE840 = 1;
+        to.x = D_002EE848;
+        to.y = 31.0f;
+        to.z = D_002EE850;
+        func_0002E000(s, obj + 0xf4, &to, 0.2f, 1);
+      }
+      if (D_00307D08->axes[D_00313AF4].pressed) {
+        func_00101970(0);
+        func_0002D720(obj);
+      }
+    } else {
+      func_00101970(0);
+      func_0002D720(obj);
+    }
+    break;
+  }
+  case 3:
+    s->mode = 2;
+    func_000A2990(0);
+    D_002EDCD0 = 0;
+    func_00101970(0);
+    func_00131990("");
+    break;
+  case 4:
+    if (!func_000A1F50(s->anim)) {
+      s->anim = s->animGetUp;
+      anim = func_0009C7A0(obj, "AnimationFramesLimboGetUp", 0);
+      if (anim) {
+        func_000A1D10(s->anim, 1, anim->start, anim->end, anim->rate, 0.0f);
+        s->phase = 5;
+      }
+    }
+    break;
+  case 5:
+    if (!func_000A1F50(s->anim)) {
+      func_00101970(0);
+      func_0002D720(obj);
+    }
+    break;
+  }
+}
+
 void _func_0003D4F0(char *obj, char *s)
 {
   int object_get_property(...); void anim_play(...);
