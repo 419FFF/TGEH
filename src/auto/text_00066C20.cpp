@@ -60,7 +60,7 @@ static __forceinline void CountStarsAt(int level, int &count) {
     if (D_00310776[level].flags & (1 << bit))
       count++;
 }
-#pragma optimize("y", on)
+#pragma optimize("ya", on)
 extern float D_001D27B0, D_00329234, D_002F7790, D_002F7788, D_001D4210, D_002F77A4, D_002F7780, D_001D5724, D_001D29E0, D_001D27B8;
 void func_00066C20(void)
 {
@@ -93,9 +93,9 @@ void func_00066C20(void)
   float rect[4];
   float uv1[2];
   float uv0[2];
-  struct { float color[4]; float t[6]; } fades;
+  struct { float t[6]; int level; } fades;
   float (&t)[6] = fades.t;
-  float (&color)[4] = fades.color;
+  float color[4];
   int count, total, time;
   float mix, w, glow, fade;
   int i;
@@ -180,8 +180,9 @@ void func_00066C20(void)
   func_00120F80(2.0f, 2.0f);
   count = 1;
   total = 0;
-  for (int i = 0; i < 6; ++i) {
-    int flags = *(unsigned short *)&D_00310776[(unsigned int)(unsigned short)i * 0x2b4];
+  for (fades.level = 0; fades.level < 6; fades.level++) {
+    int &i = fades.level;
+    int flags = *(unsigned short *)&D_00310776[i * 0x2b4];
     if (flags & 1) count++;
     if (flags & 2) count++;
     if (flags & 4) count++;
@@ -239,9 +240,10 @@ void func_00066C20(void)
   rect[3] = 450.0f;
   func_00066A50(color, rect, uv0, uv1);
   func_00137AB0();
-  float alpha = color[3];
-  --*(short *)(D_002F7798 + 0x2a);
-  func_00120E70(1.0f, 1.0f, 1.0f, alpha);
+  int texture = D_002F7798;
+  int alpha = *(int *)&color[3];
+  --*(short *)(texture + 0x2a);
+  ((void (*)(float, float, float, int))func_00120E70)(1.0f, 1.0f, 1.0f, alpha);
   func_00120EA0(0, 1, 1, 0);
   func_00120F60(0.7f);
   func_00120F70(0.7f);
