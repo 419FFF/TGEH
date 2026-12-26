@@ -7,13 +7,23 @@
 #pragma optimize("y", on)
 void func_0008D870()
 {
+    struct Point { float x, y; };
+    struct Cell { unsigned char unk0, frame; unsigned short scale; };
+    struct Grid {
+        float matrix[16];
+        float red, green, blue, alpha;
+        int active;
+        int unk54, unk58;
+        float base, step;
+        unsigned int count;
+        int unk68, unk6c;
+        Point points[128];
+        Cell cells[100];
+    };
     extern int D_003028D4, D_00313B60;
     extern unsigned char D_00334F50;
     extern float D_001D29F4, D_001D2CE0, D_001D66D8, D_001D6138, D_001D6F54, D_001D605C;
-    extern char D_002FE0D0, D_003323A0, D_002FE542;
-    extern float D_002FE110, D_002FE114, D_002FE118, D_002FE11C, D_002FE12C, D_002FE130, D_002FE144;
-    extern int D_002FE120;
-    extern unsigned int D_002FE134;
+    extern char D_002FE0D0, D_003323A0;
     extern int D_00329240, D_00329244;
     void func_00133F30(int *);
     void func_0011FED0(int, float *);
@@ -31,11 +41,10 @@ void func_0008D870()
     void __stdcall func_0014DC90(int, float, float, float, float);
     void func_0014DD80();
 
-    __m128 alignment = _mm_setzero_ps();
-    float rotation[17];
+    __declspec(align(16)) float view[16];
+    __declspec(align(16)) float rotation[16];
     int format[22];
-    float view[16];
-    float yaw;
+    float cosine, sine;
     format[0] = 2;
     format[1] = 2;
     format[10] = 4;
@@ -49,87 +58,58 @@ void func_0008D870()
     func_00133F30(format);
     func_0011FED0(D_00313B60, view);
     float heading = func_00131610(view[5], view[9]);
-    func_00131270(heading, &yaw, rotation);
-    float halfWidth = func_00131210(yaw) + D_001D29F4;
-    float halfHeight = func_00131210(yaw * 14.0f) + D_001D29F4;
+    func_00131270(heading, &sine, &cosine);
+    float halfWidth = func_00131210(sine) + D_001D29F4;
+    float halfHeight = func_00131210(sine * 14.0f) + D_001D29F4;
     if (!D_00334F50)
         func_0013BB90(0, 0);
     func_0013C050();
 
-    unsigned int offset = 0;
-    do {
-        if (*(int *)((char *)&D_002FE120 + offset)) {
-            unsigned int color = func_00131460(*(float *)((char *)&D_002FE11C + offset) * (double)D_001D66D8);
-            color <<= 8;
-            color |= (func_00131460(*(float *)((char *)&D_002FE110 + offset) * (double)D_001D66D8) & 0xff);
-            color = (color << 8) | (func_00131460(*(float *)((char *)&D_002FE114 + offset) * (double)D_001D66D8) & 0xff);
-            color = (color << 8) | (func_00131460(*(float *)((char *)&D_002FE118 + offset) * (double)D_001D66D8) & 0xff);
-            func_0012F250(rotation, &D_002FE0D0 + offset, &D_003323A0);
-            int xxBits = ((int *)rotation)[0], xyBits = ((int *)rotation)[1], xzBits = ((int *)rotation)[2];
-            float &xx = *(float *)&xxBits, &xy = *(float *)&xyBits, &xz = *(float *)&xzBits;
-            int hxBits = ((int *)rotation)[4], hyBits = ((int *)rotation)[5], hzBits = ((int *)rotation)[6];
-            float &hx = *(float *)&hxBits, &hy = *(float *)&hyBits, &hz = *(float *)&hzBits;
-            int yxBits = ((int *)rotation)[8], yyBits = ((int *)rotation)[9], yzBits = ((int *)rotation)[10];
-            float &yx = *(float *)&yxBits, &yy = *(float *)&yyBits, &yz = *(float *)&yzBits;
-            int txBits = ((int *)rotation)[12], tyBits = ((int *)rotation)[13], tzBits = ((int *)rotation)[14];
-            float &tx = *(float *)&txBits, &ty = *(float *)&tyBits, &tz = *(float *)&tzBits;
+    for (unsigned int i = 0; i < 12; i++) {
+        if (((Grid *)&D_002FE0D0)[i].active) {
+            unsigned int color = (((((func_00131460(((Grid *)&D_002FE0D0)[i].alpha * 255.0f) << 8) | (func_00131460(((Grid *)&D_002FE0D0)[i].red * 255.0f) & 0xff)) << 8) | (func_00131460(((Grid *)&D_002FE0D0)[i].green * 255.0f) & 0xff)) << 8) | (func_00131460(((Grid *)&D_002FE0D0)[i].blue * 255.0f) & 0xff);
+            func_0012F250(rotation, ((Grid *)&D_002FE0D0)[i].matrix, &D_003323A0);
+            float xx = rotation[0], xy = rotation[1], xz = rotation[2];
+            float hx = rotation[4], hy = rotation[5], hz = rotation[6];
+            float yx = rotation[8], yy = rotation[9], yz = rotation[10];
+            float tx = rotation[12], ty = rotation[13], tz = rotation[14];
 
             func_0014DD40(8);
             func_0014DCF0(3, color);
-            unsigned int count = *(unsigned int *)((char *)&D_002FE134 + offset);
-            unsigned char *scale = (unsigned char *)&D_002FE542 + offset;
-            int gridXBits = 0xc2dc0000;
-            int gridYBits = 0xc2dc0000;
-            float &gridX = *(float *)&gridXBits;
-            float &gridY = *(float *)&gridYBits;
-            int cells = 100;
-            do {
-                int scaleIndex = scale[-1];
-                int scaleValue = *(unsigned short *)scale;
-                double height = ((double)scaleIndex * *(float *)((char *)&D_002FE130 + offset) + *(float *)((char *)&D_002FE12C + offset)) * scaleValue * D_001D6138;
-                if (count > 0) {
-                    float *position = (float *)((char *)&D_002FE144 + offset);
-                    float dz = hz * height;
-                    float dx = hx * height;
-                    float dy = height * hy;
-                    unsigned int index = 0;
-                    do {
-                        double x = (double)gridX + position[-1];
-                        double y = (double)gridY + position[0];
-                        float zPos = (yz * y - dz) + x * xz + tz;
-                        float xPos = (yx * y - dx) + x * xx + tx;
-                        float yPos = (yy * y - dy) + x * xy + ty;
-                        func_0014DC50(9, 0.0f, 1.0f);
-                        float bottom = yPos - halfHeight;
-                        float left = xPos - halfWidth;
-                        func_0014DC90(-1, left, bottom, zPos, 1.0f);
-                        func_0014DC50(9, 0.0f, 0.0f);
-                        float top = yPos + halfHeight;
-                        func_0014DC90(-1, left, top, zPos, 1.0f);
-                        func_0014DC50(9, 1.0f, 0.0f);
-                        float right = xPos + halfWidth;
-                        func_0014DC90(-1, right, top, zPos, 1.0f);
-                        func_0014DC50(9, 1.0f, 1.0f);
-                        func_0014DC90(-1, right, bottom, zPos, 1.0f);
-                        ++index;
-                        count = *(unsigned int *)((char *)&D_002FE134 + offset);
-                        position += 2;
-                    } while (index < count);
+            float gridX = -110.0f;
+            float gridY = -110.0f;
+            for (int j = 0; j < 100; j++) {
+                float height = (((Grid *)&D_002FE0D0)[i].cells[j].frame * ((Grid *)&D_002FE0D0)[i].step + ((Grid *)&D_002FE0D0)[i].base) * ((Grid *)&D_002FE0D0)[i].cells[j].scale * D_001D6138;
+                for (unsigned int k = 0; k < ((Grid *)&D_002FE0D0)[i].count; k++) {
+                    float x = gridX + ((Grid *)&D_002FE0D0)[i].points[k].x;
+                    float y = gridY + ((Grid *)&D_002FE0D0)[i].points[k].y;
+                    float zPos = yz * y - hz * height + x * xz + tz;
+                    float xPos = yx * y - hx * height + x * xx + tx;
+                    float yPos = yy * y - hy * height + x * xy + ty;
+                    func_0014DC50(9, 0.0f, 1.0f);
+                    float bottom = yPos - halfHeight;
+                    float left = xPos - halfWidth;
+                    func_0014DC90(-1, left, bottom, zPos, 1.0f);
+                    func_0014DC50(9, 0.0f, 0.0f);
+                    float top = yPos + halfHeight;
+                    func_0014DC90(-1, left, top, zPos, 1.0f);
+                    func_0014DC50(9, 1.0f, 0.0f);
+                    float right = xPos + halfWidth;
+                    func_0014DC90(-1, right, top, zPos, 1.0f);
+                    func_0014DC50(9, 1.0f, 1.0f);
+                    func_0014DC90(-1, right, bottom, zPos, 1.0f);
                 }
-                gridY = (double)gridY + D_001D6F54;
-                if ((double)gridY > D_001D605C) {
-                    gridYBits = 0xc2dc0000;
-                    gridX = (double)gridX + D_001D6F54;
+                gridY += D_001D6F54;
+                if (gridY > D_001D605C) {
+                    gridY = -110.0f;
+                    gridX += D_001D6F54;
                 }
-                scale += 4;
-            } while (--cells);
+            }
             func_0014DD80();
-            unsigned int instances = *(unsigned int *)((char *)&D_002FE134 + offset);
-            D_00329240 += instances * 200;
-            D_00329244 += instances * 400;
+            D_00329240 += ((Grid *)&D_002FE0D0)[i].count * 200;
+            D_00329244 += ((Grid *)&D_002FE0D0)[i].count * 400;
         }
-        offset += 0x600;
-    } while (offset < 0x4800);
+    }
     func_0013C0C0();
 }
 #pragma optimize("y", off)
