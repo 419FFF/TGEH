@@ -14,17 +14,6 @@ extern "C" void _ReadWriteBarrier(void);
 extern "C" double fabs(double);
 #pragma optimize("y", on)
 
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-template <int N> struct Barriers {
-  static __forceinline void run() { Barriers<N / 2>::run(); Barriers<N - N / 2>::run(); }
-};
-template <> struct Barriers<1> {
-  static __forceinline void run() { _ReadWriteBarrier(); }
-};
-template <> struct Barriers<0> {
-  static __forceinline void run() {}
-};
 
 void _func_000BF860(int *param_1)
 {
