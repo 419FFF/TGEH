@@ -127,10 +127,9 @@
   if (freeSize == 0)
   {
     STORE_LAST
-    freeFlags &= 0x10;
-    busy->Flags |= freeFlags;
+    busy->Flags |= freeFlags & 0x10;
     W3
-    if (!freeFlags)
+    if (!(freeFlags & 0x10))
     {
       LAST_LINK
     }
