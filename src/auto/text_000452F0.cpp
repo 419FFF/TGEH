@@ -1,6 +1,7 @@
 /* 17 functions from 0x000452F0 to 0x000461C1, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+#include <string.h>
 
 struct V3 { int x, y, z; };
 
@@ -476,14 +477,15 @@ int func_00045F80(char *param_1, int param_2)
       Cell2 &ref = dst;
       func_00106080(*(int *)(*(int *)(param_1 + 8) + 0x68), tile, &ref);
       pt.x = ref.x - *(int *)(param_1 + 0x18);
-      pt.y = ref.y - *(int *)(param_1 + 0x1c);
+      *(volatile int *)&pt.y = ref.y - *(int *)(param_1 + 0x1c);
     }
-    if (pt.x >= 0 && pt.x < *(int *)(param_1 + 0xc) && (dst.y - *(int *)(param_1 + 0x1c)) >= 0 && (dst.y - *(int *)(param_1 + 0x1c)) < *(int *)(param_1 + 0xc)) {
+    int v;
+    if (pt.x >= 0 && pt.x < *(int *)(param_1 + 0xc) && (v = pt.y, v >= 0) && v < *(int *)(param_1 + 0xc)) {
       func_00106070(*(int *)(param_1 + 0xc), &pt);
-      p = *(unsigned char **)(*(int *)(param_1 + 0x28) + 4);
       i = 0;
-      idx = -1;
       bestd = 0.0f;
+      idx = -1;
+      p = *(unsigned char **)(*(int *)(param_1 + 0x28) + 4);
       for (row = 0; row != *(int *)(param_1 + 0xc); row++) {
         for (col = 0; col != *(int *)(param_1 + 0xc); col++) {
           if ((p[2] & 0x50) == 0x50) {
@@ -511,7 +513,7 @@ int func_00045F80(char *param_1, int param_2)
       dst.y = *(int *)(param_1 + 0x1c) + best.y;
       func_00105F20(*(int *)(param_1 + 8), func_00106070(*(int *)(*(int *)(param_1 + 8) + 0x68), &dst), &out);
       out.x += *(float *)(*(int *)(param_1 + 8) + 0xb0);
-      out.z += *(float *)(*(int *)(param_1 + 8) + 0xb8);
+      out.z = out.y + *(float *)(*(int *)(param_1 + 8) + 0xb8);
       out.y = 0.0f;
       Flt3 *pos = (Flt3 *)(param_1 + 0x5d4);
       pos->x = out.x;
