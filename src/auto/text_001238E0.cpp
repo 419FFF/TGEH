@@ -190,6 +190,11 @@ static __declspec(noinline) void func_001238E0(float *a, unsigned int n, float *
   func_0013BF80();
 }
 
+void caller_test(float *a, unsigned int n, float *b, char c, ShadowSlot *s)
+{
+  func_001238E0(a, n, b, c, s);
+}
+
 void _func_00123E40(int a, int b, float *c, float *d)
 {
   int *p = *(int**)(a + 0x54);
