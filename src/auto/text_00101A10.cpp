@@ -8,6 +8,57 @@ struct Bit6Byte { unsigned char low:6; unsigned char b6:1; };
 static __inline int FloatDiffers(float a, float b) { return a != b; }
 extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strlen)
+/* a sound's settings, shared by everything that names it; func_00101A10 reads them from its attributes */
+struct SoundRect { float x, y, z, w; };
+struct SoundDef {
+  void *next;
+  int unk04;
+  void *users;
+  int unk0C;
+  char *owner;
+  char *name;
+  short refs;
+  char unk1A;
+  char unk1B;
+  float unk1C[3];
+  char *wavFile;
+  int unk2C;
+  char wavCount;
+  char unk31;
+  unsigned short flag0 : 1;
+  unsigned short flag1 : 1;
+  unsigned short flag2 : 1;
+  unsigned short flag3 : 1;
+  unsigned short flag4 : 1;
+  unsigned short flag5 : 1;
+  unsigned short flag6 : 1;
+  unsigned short flag7 : 1;
+  unsigned short flag8 : 1;
+  unsigned short flag9 : 1;
+  float unk34, unk38, unk3C;
+  char *moreWavFiles[4];
+  int unk50[4];
+  float unk60, unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, unk88;
+};
+struct SoundNode { SoundNode *next; SoundDef *sound; };
+struct SoundSource { int pad00[3]; char *name; };
+struct SoundBank { int pad00[7]; char **owner; };
+struct SoundUser {
+  int pad00[28];
+  void *link;
+  int unk74;
+  SoundDef *sound;
+  int pad7C[20];
+  int unkCC;
+  SoundRect rect;
+};
+static __forceinline char *FindSuffix(char *name)
+{
+  for (int i = strlen(name) - 1; i > 0; i--)
+    if (name[i] == '.')
+      return &name[i + 1];
+  return 0;
+}
 void func_00101A10(int a, int b, int c)
 {
   extern char *D_00324BEC;
