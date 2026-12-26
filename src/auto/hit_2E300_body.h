@@ -118,7 +118,6 @@
         if (*(float *)(state + 0xa8) < 0.0f) {
             float *m1, *m2;
             float diff[3];
-            float v2[4];
             _func_001100A0(*(int *)(D_00307DF8 + 0x2c), &m1);
             VEC(v, D_00307DF8)
             _func_0012F7A0(v, m1);
