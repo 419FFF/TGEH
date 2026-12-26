@@ -80,6 +80,24 @@ static __forceinline void HitKart(int index, unsigned char sound)
       func_00103990(func_001031C0(D_00314338.karts[D_00314338.current].id, &D_001D91D4), 0);
   }
 }
+static __forceinline void HitKartPtr(KartBA3A0 *kart, unsigned char sound)
+{
+  extern RaceBA3A0 D_00314338;
+  extern int D_001D91D4;
+  int func_001031C0(...), func_00103990(...);
+  if (!kart->hitTimer) {
+    kart->vel.x *= 0.9f;
+    kart->hitTimer = 1.0f;
+    kart->vel.z *= 0.9f;
+    if (sound)
+      func_00103990(func_001031C0(D_00314338.karts[D_00314338.current].id, &D_001D91D4), 0);
+  }
+}
+static __forceinline KartBA3A0 *KartAt(int index)
+{
+  extern RaceBA3A0 D_00314338;
+  return &D_00314338.karts[index];
+}
 struct EventBA3A0 { int type; struct { int a, b; int id; } *source; };
 
 #pragma optimize("y", on)
@@ -92,43 +110,25 @@ struct EventBA3A0 { int type; struct { int a, b; int id; } *source; };
 
 #pragma optimize("y", on)
 
-void func_000BAC30(int param_1)
+void func_000BAC30(EventBA3A0 *event)
 {
-  extern volatile int D_00314B2C, D_00314B54;
-  extern volatile unsigned char D_0031453F[];
-  extern volatile int D_00314414[], D_00314BD4[];
-  extern volatile float D_003143B0[], D_00314B70[];
-  extern volatile float D_001D27B8;
-  extern int D_001D91D4;
-  int func_000BAAF0(...), func_000BAB70(...), func_001031C0(...), func_00103990(...);
-  int idx, i;
-  volatile int *p;
-  volatile float *f;
-  float v;
-  if (*(volatile int *)(*(int *)(param_1 + 4) + 8) == D_00314B2C)
-    D_0031453F[D_00314B54 * 0x1f0] = 1;
-  func_000BAAF0(D_00314B54, *(volatile int *)(*(int *)(param_1 + 4) + 8) != D_00314B2C);
-  idx = -1;
-  i = 0;
-  p = D_00314414;
-  do {
-    if (*(int *)(*(int *)(param_1 + 4) + 8) == *p)
-      idx = i;
-    p += 0x7c;
-    i++;
-  } while ((int)p < (int)D_00314BD4);
-  if (idx != -1)
-    func_000BAB70(D_00314B54, idx);
-  f = D_003143B0;
-  do {
-    if (*(volatile int *)(*(int *)(param_1 + 4) + 8) == *(volatile int *)(f + 0x19) && D_001D27B8 == f[0x54]) {
-      f[0x54] = 1.0f;
-      f[0] = f[0] * 0.9f;
-      f[2] = f[2] * 0.9f;
-      func_00103990(func_001031C0(D_00314414[D_00314B54 * 0x7c], &D_001D91D4), 0);
-    }
-    f += 0x7c;
-  } while ((int)f < (int)D_00314B70);
+  extern RaceBA3A0 D_00314338;
+  int func_000BAAF0(int, unsigned char), func_000BAB70(...);
+  int hit, i;
+  if (event->source->id == D_00314338.player)
+    D_00314338.karts[D_00314338.current].dragged = 1;
+  func_000BAAF0(D_00314338.current, event->source->id != D_00314338.player);
+  hit = -1;
+  for (i = 0; i < 4; i++) {
+    if (event->source->id == D_00314338.karts[i].id)
+      hit = i;
+  }
+  if (hit != -1)
+    func_000BAB70(D_00314338.current, hit);
+  for (i = 0; i < 4; i++) {
+    if (event->source->id == D_00314338.karts[i].id)
+      HitKart(i, 1);
+  }
 }
 
 #pragma optimize("y", on)
