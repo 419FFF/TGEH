@@ -60,7 +60,7 @@ static __forceinline void place_model_000D3A60(int model)
 {
   __declspec(align(16)) float world[16];
   __declspec(align(16)) float root[16];
-  func_00110060((_ReadWriteBarrier(), D_0031ACB0), root);
+  func_00110060(D_0031ACB0, root);
   func_00110060(model, world);
   world[12] = root[12];
   world[13] = root[13] - D_001D3418;
