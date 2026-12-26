@@ -1,38 +1,21 @@
 /* 20 functions from 0x001473F4 to 0x00148211, found by Ghidra. */
 #include "common.h"
 
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
+#ifdef __cplusplus
+extern "C" {
+#endif
+unsigned int __cdecl strlen(const char *);
+char *__cdecl strcpy(char *, const char *);
+extern void (__stdcall * __imp__RtlInitAnsiString)(void*, const char*);
+extern int (__stdcall * __imp__NtCreateFile)(void*, unsigned int, void*, void*, void*, unsigned int, unsigned int, unsigned int, void*);
+extern int (__stdcall * __imp__RtlNtStatusToDosError)(int);
+#ifdef __cplusplus
+}
+#endif
+#pragma intrinsic(strlen, strcpy)
 #pragma optimize("y", off)
-extern int __stdcall func_0010BF49(int,int,int,int,int,int,int);
-extern int __stdcall func_001473AC(int,int);
-extern int __stdcall func_001473F4(int,int,void*,int);
-extern int __stdcall func_0013F44A(void*,int);
-extern int __stdcall func_0010B7F8(int);
-extern int __stdcall func_0010AA7B(void);
-extern int __stdcall func_001647DD(int, int, int, int, int, int, int, int, void*, void*);
-extern int __stdcall func_0010BB8D(int, void*, int, void*, int);
-extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
-#pragma intrinsic(memcpy)
-extern "C" void (__stdcall * __imp__RtlInitAnsiString)(void*, const char*);
-extern "C" int (__stdcall * __imp__NtCreateFile)(void*, unsigned int, void*, void*, void*, unsigned int, unsigned int, unsigned int, void*);
-extern "C" int (__stdcall * __imp__NtClose)(void*);
-extern "C" int (__stdcall * __imp__NtOpenFile)(void*, unsigned int, void*, void*, unsigned int, void*);
-extern "C" int (__stdcall * __imp__NtSetInformationFile)(void*, void*, void*, unsigned int, unsigned int);
-extern int _D_001E27B4;
-extern "C" void (__stdcall * __imp__KeQuerySystemTime)(void*);
-extern "C" unsigned int __cdecl strlen(const char *);
-#pragma intrinsic(strlen)
-extern "C" char *__cdecl strcpy(char *, const char *);
-#pragma intrinsic(strcpy)
-extern "C" int (__stdcall * __imp__RtlNtStatusToDosError)(int);
-#pragma optimize("s", on)
-
-#pragma optimize("", on)
-
-extern "C" void *__cdecl memset(void *, int, unsigned int);
-#pragma intrinsic(memset)
-
+int __stdcall func_0010B7F8(int);
+int __stdcall func_0010AA7B(void);
 #pragma optimize("s", on)
 
 unsigned int __stdcall func_00147653(char *name, int arg2, int mode, unsigned int flags, char *outbuf, unsigned int outlen)
