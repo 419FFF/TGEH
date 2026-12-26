@@ -35,9 +35,8 @@ void func_00119250(char *obj, char **list)
     char *s;
     char *next;
     *(unsigned int *)(obj + 4) &= 0x60000;
-    char **p = list;
-    if (*p != 0) do {
-        strcpy(buf, *p);
+    for (int i = 0; list[i] != 0; i++) {
+        strcpy(buf, list[i]);
         s = buf;
         do {
             for (; *s == ' '; s++) ;
@@ -78,8 +77,10 @@ void func_00119250(char *obj, char **list)
             else if (func_0011B4F0(s, D_001DF290) == 0) *(unsigned int *)(obj + 4) |= 0x10000002;
             else if (func_0011B4F0(s, D_001DF288) == 0) *(unsigned int *)(obj + 4) |= 0x10000004;
             else if (func_0011B4F0(s, D_001DF280) == 0) *(unsigned int *)(obj + 4) |= 0x10000008;
-        } while (next != 0 && (s = next + 1) != 0);
-    } while (*++p != 0);
+            if (next == 0) break;
+            s = next + 1;
+        } while (s != 0);
+    }
 }
 void func_00119750(int p,char **q) {
 int func_0011B4F0(...); char *func_0013E600(...);
