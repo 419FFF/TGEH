@@ -160,7 +160,10 @@
       heap->Segments[split->SegmentIndex]->LastEntry = split;
       split->Flags = freeFlags;
       split->Size = (unsigned short)freeSize;
-      InsertHeapFreeBlockBit(heap, split, freeSize);
+#ifndef INSERT_FIRST
+#define INSERT_FIRST InsertHeapFreeBlockBit(heap, split, freeSize);
+#endif
+      INSERT_FIRST
       heap->TotalFreeSize += freeSize;
     }
     else
