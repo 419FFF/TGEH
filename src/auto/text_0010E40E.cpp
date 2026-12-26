@@ -14,6 +14,142 @@ extern "C" int (__stdcall *__imp__NtOpenFile)(void *, unsigned int, void *, void
 extern "C" int (__stdcall *__imp__NtSetInformationFile)(void *, void *, void *, unsigned int, int);
 extern "C" int (__stdcall *__imp__NtClose)(void *);
 extern "C" void *memset(void *, int, unsigned int);
+
+/* The heap, as text_0010D67B.cpp (the allocate and free half) has it */
+struct HeapList { HeapList *Flink; HeapList *Blink; };
+struct HeapFreeEntry {
+    unsigned short Size;
+    unsigned short PreviousSize;
+    unsigned char SegmentIndex;
+    unsigned char Flags;
+    unsigned char UnusedBytes;
+    unsigned char SmallTagIndex;
+    HeapList FreeList;
+};
+struct HeapEntryExtra {
+    unsigned short unk0;
+    unsigned short TagIndex;
+    unsigned long Settable;
+    unsigned long unk8[2];
+};
+struct HeapVirtualAllocEntry {
+    HeapList Entry;
+    unsigned char ExtraStuff[16];
+    unsigned long CommitSize;
+    unsigned long ReserveSize;
+};
+struct HeapSegment {
+    unsigned char unk0[0x40];
+    HeapFreeEntry *LastEntry;
+};
+struct Heap {
+    unsigned char unk0[0x18];
+    unsigned long ForceFlags;
+    unsigned char unk1C[0x14];
+    unsigned long TotalFreeSize;
+    unsigned char unk34[0x1c];
+    unsigned long AlignRound;
+    unsigned long AlignMask;
+    HeapList VirtualAllocdBlocks;
+    HeapSegment *Segments[64];
+    unsigned char FreeListsInUseBytes[16];
+    unsigned char unk170[0xc];
+    void *PseudoTagEntries;
+    HeapList FreeLists[128];
+    void *LockVariable;
+};
+struct HeapEvent { void *mem; unsigned long flags; unsigned long size; };
+struct HeapExceptionRecord {
+    unsigned long ExceptionCode;
+    unsigned long ExceptionFlags;
+    HeapExceptionRecord *ExceptionRecord;
+    void *ExceptionAddress;
+    unsigned long NumberParameters;
+    unsigned long ExceptionInformation[15];
+};
+extern "C" unsigned long __cdecl _exception_code(void);
+extern "C" unsigned long __readfsdword(unsigned long);
+#pragma intrinsic(__readfsdword)
+extern "C" __declspec(dllimport) void __stdcall RtlEnterCriticalSection(void *);
+extern "C" __declspec(dllimport) void __stdcall RtlLeaveCriticalSection(void *);
+extern "C" __declspec(dllimport) long __stdcall NtFreeVirtualMemory(void **base, unsigned long *size, unsigned long type);
+extern "C" __declspec(dllimport) unsigned long __stdcall RtlCompareMemoryUlong(void *, unsigned long, unsigned long);
+extern "C" __declspec(dllimport) void __stdcall RtlRaiseException(HeapExceptionRecord *);
+void __stdcall func_0010CBE9(Heap *heap, HeapFreeEntry *block, unsigned long freeSize);
+HeapEntryExtra *__stdcall func_0010CCE3(HeapFreeEntry *busy);
+unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeEntry *busy, unsigned long size, unsigned long index);
+void *__stdcall func_0010DA9F(void *heapHandle, unsigned long flags, unsigned long size);
+unsigned char __stdcall func_0010E21A(void *heapHandle, unsigned long flags, void *mem);
+void *func_0013EB10(void *, const void *, unsigned int);
+
+#define InsertTailList(head, entry) { \
+    HeapList *_EX_Blink; \
+    HeapList *_EX_ListHead; \
+    _EX_ListHead = (head); \
+    _EX_Blink = _EX_ListHead->Blink; \
+    (entry)->Flink = _EX_ListHead; \
+    (entry)->Blink = _EX_Blink; \
+    _EX_Blink->Flink = (entry); \
+    _EX_ListHead->Blink = (entry); \
+}
+#define SetFreeListBit(heap, block) { \
+    unsigned long _Index_; \
+    unsigned long _Bit_; \
+    _Index_ = (block)->Size >> 3; \
+    _Bit_ = 1 << ((block)->Size & 7); \
+    (heap)->FreeListsInUseBytes[_Index_] |= _Bit_; \
+}
+#define ClearFreeListBit(heap, block) { \
+    unsigned long _Index_; \
+    unsigned long _Bit_; \
+    _Index_ = (block)->Size >> 3; \
+    _Bit_ = 1 << ((block)->Size & 7); \
+    (heap)->FreeListsInUseBytes[_Index_] ^= _Bit_; \
+}
+#define InsertFreeBlock(heap, block, size) { \
+    HeapList *_HEAD; \
+    HeapList *_NEXT; \
+    HeapFreeEntry *_FB1; \
+    (block)->Flags &= 0xf8; \
+    if ((size) < 0x80) { \
+        _HEAD = &(heap)->FreeLists[(size)]; \
+        if (_HEAD->Flink == _HEAD) { \
+            SetFreeListBit(heap, block); \
+        } \
+    } else { \
+        _HEAD = &(heap)->FreeLists[0]; \
+        _NEXT = _HEAD->Flink; \
+        while (_HEAD != _NEXT) { \
+            _FB1 = (HeapFreeEntry *)((char *)_NEXT - 8); \
+            if ((size) <= _FB1->Size) break; \
+            _NEXT = _NEXT->Flink; \
+        } \
+        _HEAD = _NEXT; \
+    } \
+    InsertTailList(_HEAD, &(block)->FreeList); \
+}
+#define RemoveFreeBlock(heap, block) { \
+    HeapList *_EX_Blink; \
+    HeapList *_EX_Flink; \
+    _EX_Flink = (block)->FreeList.Flink; \
+    _EX_Blink = (block)->FreeList.Blink; \
+    _EX_Blink->Flink = _EX_Flink; \
+    _EX_Flink->Blink = _EX_Blink; \
+    if (_EX_Flink == _EX_Blink && (block)->Size < 0x80) { \
+        ClearFreeListBit(heap, block); \
+    } \
+    if ((block)->Flags & 4) { \
+        unsigned long cb; \
+        unsigned long cbEqual; \
+        cb = ((block)->Size << 4) - 0x18; \
+        if (((block)->Flags & 2) && cb > 4) \
+            cb -= 4; \
+        cbEqual = RtlCompareMemoryUlong((char *)(block) + 0x18, cb, 0xfeeefeee); \
+    } \
+}
+#pragma optimize("", on)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 long long __stdcall func_0010E40E(int a, volatile unsigned char b, int c, int d)
 {
   int new_var8;
