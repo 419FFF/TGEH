@@ -190,7 +190,9 @@ static __declspec(noinline) void func_001238E0(float *a, unsigned int n, float *
   func_0013BF80();
 }
 
-void caller_test(float *a, unsigned int n, float *b, char c, ShadowSlot *s)
+/* STAND-IN, not in the game: the static above only takes its slot in ebx, as in the original, with a caller that passes
+   it straight through. Its real caller is _func_00123F90 below; remove this function once that one matches. */
+void func_001238E0_callers_stand_in(float *a, unsigned int n, float *b, char c, ShadowSlot *s)
 {
   func_001238E0(a, n, b, c, s);
 }
