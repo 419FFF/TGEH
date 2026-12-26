@@ -3,6 +3,10 @@
 #include <xmmintrin.h>
 struct V3 { int x, y, z; };
 struct Best { int obj; float dist; int* vec; };
+struct Vec4i { int x, y, z, w; };
+/* What the hammer can hit: an actor, or a point of an item. */
+struct HitEntry { int type; Vec4i* item; int actor; };
+extern HitEntry D_002EDDE8[];
 static const unsigned int kFar = 0x47742400;
 extern char D_001D3BC4, D_001D439C, D_001D4380, D_001D4364, D_001D4354;
 extern int D_002EE754;
