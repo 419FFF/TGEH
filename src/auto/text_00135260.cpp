@@ -14,6 +14,8 @@ static undefined4 D_0033228C;
 
 extern "C" void (__stdcall *_imp__RtlEnterCriticalSection)(void*);
 extern "C" void (__stdcall *_imp__RtlLeaveCriticalSection)(void*);
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #define RtlEnterCriticalSection (*_imp__RtlEnterCriticalSection)
 #define RtlLeaveCriticalSection (*_imp__RtlLeaveCriticalSection)
 
