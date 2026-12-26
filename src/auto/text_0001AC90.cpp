@@ -34,22 +34,25 @@ void _func_0001ACC0(int a)
   {
     for (unsigned int x = 0; x < s->w; x++)
     {
-      int off = s->w * y + x;
+      unsigned int w = *(volatile unsigned int *)&s->w;
+      int off = w * y + x;
       V2 d;
-      d.x = (float)x / ((float)s->w - 1.0f);
+      d.x = (float)x / ((float)w - 1.0f);
       d.y = (float)y / ((float)s->h - 1.0f);
-      d.x -= 0.5f;
       d.y -= 0.5f;
-      float dy2 = d.y * d.y;
-      _func_00131220(d.x * d.x + dy2);
-      s->verts[off].n.x = d.x * amp * 30.0f;
+      float dy2 = Square_0001ACC0(d.y);
+      float v = d.x - 0.5f;
+      volatile float dx = v;
+      _func_00131220(v * v + dy2);
+      s->verts[off].n.x = dx * amp * 30.0f;
       s->verts[off].n.y = 0.0f;
       s->verts[off].n.z = (1.0f - dy2 * 4.0f) * amp * -60.0f;
     }
   }
   Mtx *l18;
   Mtx *l14;
-  Pos pos;
+  struct Pos4 { float x, y, z, w; };
+  Pos4 pos;
   _func_001100A0(*(int *)(D_00307DF8 + 0x2c), &l18);
   _func_001100A0(*(int *)(a + 0x2c), &l14);
   pos.x = l18->pos.x;
