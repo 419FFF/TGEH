@@ -70,7 +70,7 @@ void func_000E2080(PathHub *hub, char flag)
   E2080Vec4 clear = { 0.0f, 0.0f, 0.0f, 0.0f };
   PathState state;
   int type, count, n, i;
-  PathPoint *y = D_0031FEF8;
+  int last = 0;
 
   func_001383B0();
   memset(&state, 0, sizeof(state));
@@ -108,7 +108,7 @@ void func_000E2080(PathHub *hub, char flag)
   while (count-- > 0 && !done) {
     const E2080Vec4 &color = flag ? clear : hub->color;
     D_0031FEF8[n].color.Set(color);
-    y[1].pos.y += 200.0f;
+    D_0031FEF8[n].pos.y += 200.0f;
     if (type > 0 && type < 0x1b) {
       if (hub == &((PathMap *)map)->hubs[0] || hub == &((PathMap *)map)->hubs[1]) {
         if (D_001E5598[0] == type) done = true;
@@ -137,8 +137,8 @@ void func_000E2080(PathHub *hub, char flag)
       PathNode *node = &((PathMap *)map)->nodes[type - 1];
       D_0031FEF8[n].pos.Set(node->pos);
       n++;
-      y++;
-      y->pos.y += 200.0f;
+      last = n - 1;
+      D_0031FEF8[last].pos.y += 200.0f;
       type = node->links[node->choice];
     } else if (type >= 0x1b && type <= 0x1d) {
       if (hub->id == type) {
@@ -146,17 +146,14 @@ void func_000E2080(PathHub *hub, char flag)
         case 0x1b:
           D_0031FEF8[n].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[0].pos);
           n++;
-          y++;
           break;
         case 0x1c:
           D_0031FEF8[n].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[1].pos);
           n++;
-          y++;
           break;
         case 0x1d:
           D_0031FEF8[n].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[2].pos);
           n++;
-          y++;
           break;
         }
         hub->reached = 1;
@@ -165,13 +162,12 @@ void func_000E2080(PathHub *hub, char flag)
     } else if (type >= 0x1f) {
       D_0031FEF8[n].pos.Set(*(E2080Vec4 *)&((E2080Vec3 *)(map + 0x1fc8))[type - 0x1f]);
       n++;
-      y++;
       done = true;
     } else if (type == 0) {
       D_0031FEF8[n].pos.Set(*(E2080Vec4 *)(map + 0x20bc));
       n++;
-      y++;
-      y->pos.y += 200.0f;
+      last = n - 1;
+      D_0031FEF8[last].pos.y += 200.0f;
       done = true;
     }
   }
