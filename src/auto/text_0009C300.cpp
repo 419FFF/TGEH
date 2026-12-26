@@ -92,23 +92,3 @@ void func_0009C300(void)
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" char *strcpy(char *, const char *);
 #pragma intrinsic(memcpy, strcpy)
-void func_0009C510(char *path, char *base, char *ext)
-{
-  int last = 0;
-  int i = 0;
-  while (path[i] != 0) {
-    if (path[i] == '.')
-      last = i;
-    i++;
-  }
-  if (base) {
-    memcpy(base, path, last);
-    base[last] = 0;
-  }
-  if (ext) {
-    if (last == 0)
-      strcpy(ext, path);
-    else
-      strcpy(ext, path + last + 1);
-  }
-}
