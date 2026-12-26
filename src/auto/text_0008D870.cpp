@@ -862,6 +862,8 @@ void func_0008F070(void)
  }
 }
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 void _func_0008F120(unsigned int *param) {
  extern int D_00302A0C; extern unsigned int D_00302A08;
  float _func_00131760(...); int _func_00090180(float *, float *, float, float, unsigned int, float);
