@@ -7,6 +7,8 @@ struct Vec4i { int x, y, z, w; };
 /* What the hammer can hit: an actor, or a point of an item. */
 struct HitEntry { int type; Vec4i* item; int actor; };
 extern HitEntry D_002EDDE8[];
+extern "C" void* memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
 /* func_00037220's vectors and matrices. */
 struct __declspec(align(16)) HitFrame {
     Vec4i local, target, pos, self, itemPos, otherPos;
