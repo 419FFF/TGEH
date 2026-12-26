@@ -29,6 +29,15 @@ static inline void triangle_normal(CameraPoint *normal, const CameraVec *a, cons
     func_0012EE00(normal, &edgeA, &edgeB);
     func_0012EA60(normal);
 }
+static inline CameraPoint triangle_plane_normal(const CameraVec *a, const CameraVec *b, const CameraVec *c)
+{
+    CameraPoint edgeA, edgeB, normal;
+    vec3_sub(&edgeA, b, a);
+    vec3_sub(&edgeB, c, a);
+    func_0012EE00(&normal, &edgeA, &edgeB);
+    func_0012EA60(&normal);
+    return normal;
+}
 static inline void point_set(CameraPoint *p, float x, float y, float z)
 {
     p->x = x;
