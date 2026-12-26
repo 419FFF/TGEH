@@ -133,6 +133,19 @@
 #ifndef FLAGB
 #define FLAGB FLAG5
 #endif
+#ifdef FIRST_FADE
+#define FADE_FIRST \
+  do { \
+    if (IS0(DOOR5)) { \
+      FIRST_FADE \
+      FADE(D_0031FE08, D_0031FD38, 0); \
+    } \
+    if (IS1(DOOR5)) { \
+      FADE(D_0031FE14, D_0031FD44, 0); \
+      FADE(D_0031FE08, D_0031FD38, FLAGB); \
+    } \
+  } while (0)
+#else
 #define FADE_FIRST \
   do { \
     if (IS0(DOOR5)) { \
