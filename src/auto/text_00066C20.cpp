@@ -4,7 +4,7 @@
 extern "C" void* __cdecl memset(void*,int,unsigned int);
 
 /* Clamps to 0..1 and eases out. */
-static inline float EaseOut(float v)
+static __forceinline float EaseOut(float v)
 {
     if (v > 1.0f)
         v = 1.0f;
