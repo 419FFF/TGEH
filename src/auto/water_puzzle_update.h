@@ -171,16 +171,18 @@
   do { \
     if (door == 0) { \
       FADE(sb, lb, flag); \
-      FADE(D_0031FE08, D_0031FD38, 0); \
+      FADE(sc, lc, 0); \
     } \
     if (door == 1) { \
       FADE(sb, lb, 0); \
       if (flag) { \
-        if (D_0031FE08 == 0) { \
-          D_0031FE08 = 1; \
-          D_0031FD38 = 0.0f; \
+        s8 = D_0031FE08; \
+        if (s8 == 0) { \
+          sc = 1; \
+          lc = 0.0f; \
         } \
       } else { \
+        s8 = D_0031FE08; \
         tail; \
       } \
     } \
