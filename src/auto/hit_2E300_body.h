@@ -58,6 +58,40 @@
             if (n != 0)
                 scale = (float)n;
         }
+#elif (V & 7) == 5
+        float scale;
+        if (*(char *)(obj + 0x15) == 0x1a) {
+            int *info = *(int **)(obj + 0x110);
+            if (info[0x31c / 4] == 0)
+                scale = 0.0f;
+            else
+                scale = (float)info[0x31c / 4];
+        } else
+            scale = 1.0f;
+#elif (V & 7) == 6
+        float scale;
+        switch (*(char *)(obj + 0x15)) {
+        case 0x1a: {
+            int *info = *(int **)(obj + 0x110);
+            int n = info[0x31c / 4];
+            scale = n ? n : 0.0f;
+            break;
+        }
+        default:
+            scale = 1.0f;
+            break;
+        }
+#elif (V & 7) == 7
+        float scale;
+        int *info;
+        if (*(char *)(obj + 0x15) == 0x1a) {
+            info = *(int **)(obj + 0x110);
+            info = (int *)info[0x31c / 4];
+            if (info == 0)
+                break;
+            scale = (float)(int)info;
+        } else
+            scale = 1.0f;
 #endif
 #if V & 8
         if (0.0f == scale || !_func_0007D5B0(obj))
