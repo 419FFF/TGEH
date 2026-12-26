@@ -421,19 +421,16 @@ int __stdcall func_0010A1F6(int unused)
   extern void _func_0010B64E(void);
   extern void _func_001099A0(int, int, int);
   extern int __stdcall _func_0010B145(int, int, int);
-  extern unsigned int D_003252D4;
+  extern __declspec(thread) char D_00000008;
   struct TlsInfo {
     char active;
     int offset;
-    __forceinline void set() {
+    __forceinline void set(int &thread) {
       _ReadWriteBarrier();
-      int thread = __readfsdword(0x28);
+      thread = __readfsdword(0x28);
       _ReadWriteBarrier();
-      int *slots = (int *)__readfsdword(4);
-      _ReadWriteBarrier();
-      int value = slots[D_003252D4] - *(int *)(thread + 0x28);
+      offset = (int)&D_00000008 - *(int *)(thread + 0x28);
       active = 1;
-      offset = value + 8;
     }
   };
   int block;
@@ -447,7 +444,8 @@ int __stdcall func_0010A1F6(int unused)
   else
     info = 0;
   if (info)
-    info->set();
+    info->set(block);
+  if (block & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
   _func_0010B6A6();
   _func_0010B64E();
   _func_001099A0(0, 0, 0);
