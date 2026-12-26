@@ -95,8 +95,11 @@ template<int K, int T = 0> struct CurveSetterB {
     Curve(6, (float *)(param_1 + 0xb8), *(float *)(param_2 + 0x40), *(float *)(param_2 + 0x50), *(float *)(param_2 + 0x60));
     Curve(8, (float *)(param_1 + 0xc4), *(float *)(param_2 + 0x44), *(float *)(param_2 + 0x54), *(float *)(param_2 + 0x64));
     Curve(10, (float *)(param_1 + 0xd0), *(float *)(param_2 + 0x68), *(float *)(param_2 + 0x6c), *(float *)(param_2 + 0x70));
+    if (T & 1) _ReadWriteBarrier();
     *(int *)(param_1 + 0x58) = 0;
+    if (T & 2) _ReadWriteBarrier();
     *(int *)(param_1 + 0x5c) = 0;
+    if (T & 4) _ReadWriteBarrier();
     *(char *)(param_1 + 0x54) = 1;
   }
 };
