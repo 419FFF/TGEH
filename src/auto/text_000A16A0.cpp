@@ -116,20 +116,23 @@ AnimSet *_func_000A18A0(AnimArchive *arc, char *suffix, int type)
         case 1:
             strcpy(file, path);
             strcat(file, ".banb");
-            if (func_00131A10(file) <= 0)
+            if (!func_00131A10(file))
                 valid[i] = 0;
             break;
         case 2:
         case 3:
             strcpy(file, path);
             strcat(file, ".banr");
-            if (func_00131A10(file) <= 0)
+            if (!func_00131A10(file))
                 valid[i] = 0;
+            break;
+        case 4:
+            valid[i] = 0;
             break;
         case 5:
             strcpy(file, path);
             strcat(file, ".anm");
-            if (func_00131A10(file) <= 0)
+            if (!func_00131A10(file))
                 valid[i] = 0;
             break;
         }
