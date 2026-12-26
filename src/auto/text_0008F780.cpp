@@ -123,6 +123,9 @@ void func_0008FBD0(void)
 void func_0008FBF0(void) { struct S { int a[3]; float c; int d; float t; int r[22]; }; extern int D_00304144; extern int D_00302E20[0x380]; extern float D_001D27B8; int func_0008F9E0(...); S *p=(S*)D_00302E20; if(D_00304144){ int i=0; int n=D_00304144; if(n>0){ S *q=p; S *end=p+n; do { if((p->t-=p->c)<D_001D27B8){ D_00304144=--n; end--; *q=*end; i--; n=*(volatile int*)&D_00304144; q--; p=q; } i++; q++; p++; } while(i<n); } } func_0008F9E0(); }
 
 struct Mark { float r, g, b, fade, size, life; int pad[2]; float m[12]; V3 pos; int w; unsigned char type; int q[3]; };
+static __forceinline void Move(V4 &v, float x, float y, float z) { v.x += x; v.y += y; v.z += z; }
+static __forceinline void MoveBy(V4 *v, const V3 *o) { float x = o->x, y = o->y, z = o->z; v->x += x; v->y += y; v->z += z; }
+static __forceinline void MoveRef(V4 &v, const float &x, const float &y, const float &z) { v.x += x; v.y += y; v.z += z; }
 #pragma optimize("y", on)
 static __forceinline void Vertex_8FC60(float x, float y, float z)
 {
@@ -138,7 +141,7 @@ void func_0008FC60(void)
 {
   extern int D_00304144;
   extern char D_00303C28;
-  extern unsigned char D_00302E80[];
+  extern Mark D_00302E20[];
   int func_0012F120(...);
   int func_001364D0(...);
   int func_00138440(...);
@@ -150,7 +153,6 @@ void func_0008FC60(void)
   int func_00137A90(float, float);
   int func_00137AB0(...);
   __declspec(align(16)) float mtx[16];
-  unsigned char *p;
   float a, b;
   int colour, n;
   unsigned char last;
@@ -165,31 +167,28 @@ void func_0008FC60(void)
     func_00138440(0);
     func_00133F30(&D_00303C28);
     func_001378E0(3, 7);
-    for (n = 0, p = D_00302E80; n < D_00304144; n++, p += 0x70) {
-      if (last != *p) {
-        switch (*p) {
-        case 0: u0 = 0.0f; v0 = 0.0f; v1 = 0.5f; u1 = 0.5f; break;
-        case 1: v0 = 0.0f; v1 = 0.5f; goto right;
+    for (n = 0; n < D_00304144; n++) {
+      if (last != D_00302E20[n].type) {
+        switch (D_00302E20[n].type) {
+        case 0: u0 = 0.0f; v0 = 0.0f; u1 = 0.5f; v1 = 0.5f; break;
+        case 1: u0 = 0.5f; v0 = 0.0f; u1 = 1.0f; v1 = 0.5f; break;
         case 2: u0 = 0.0f; v0 = 0.5f; u1 = 0.5f; v1 = 1.0f; break;
-        case 3: v0 = 0.5f; v1 = 1.0f;
-        right: u0 = 0.5f; u1 = 1.0f;
+        case 3: u0 = 0.5f; v0 = 0.5f; u1 = 1.0f; v1 = 1.0f; break;
         }
-        last = *p;
+        last = D_00302E20[n].type;
       }
-      a = *(float *)(p - 0x4c) * *(float *)(p - 0x4c);
-      b = *(float *)(p - 0x50) - a * *(float *)(p - 0x50);
-      colour = func_00137870(a * *(float *)(p - 0x60), a * *(float *)(p - 0x5c), a * *(float *)(p - 0x58), 1.0f);
+      a = D_00302E20[n].life * D_00302E20[n].life;
+      b = D_00302E20[n].size - a * D_00302E20[n].size;
+      colour = func_00137870(a * D_00302E20[n].r, a * D_00302E20[n].g, a * D_00302E20[n].b, 1.0f);
       q0.x = -b; q0.y = b; q0.z = 0.0f;
       q1.x = b; q1.y = b; q1.z = 0.0f;
       q2.x = -b; q2.y = -b; q2.z = 0.0f;
       q3.x = b; q3.y = -b; q3.z = 0.0f;
-      func_0012F610(&q0, p - 0x40);
-      func_0012F610(&q1, p - 0x40);
-      func_0012F610(&q2, p - 0x40);
-      func_0012F610(&q3, p - 0x40);
-      ox = *(float *)(p - 0x10);
-      oy = *(float *)(p - 0xc);
-      oz = *(float *)(p - 0x8);
+      func_0012F610(&q0, D_00302E20[n].m);
+      func_0012F610(&q1, D_00302E20[n].m);
+      func_0012F610(&q2, D_00302E20[n].m);
+      func_0012F610(&q3, D_00302E20[n].m);
+      ox = D_00302E20[n].pos.x; oy = D_00302E20[n].pos.y; oz = D_00302E20[n].pos.z;
       q0.x += ox; q0.y += oy; q0.z += oz;
       q1.x += ox; q1.y += oy; q1.z += oz;
       q2.x += ox; q2.y += oy; q2.z += oz;
