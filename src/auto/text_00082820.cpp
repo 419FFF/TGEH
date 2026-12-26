@@ -17,16 +17,17 @@ void func_00082820(int param_1, int param_2)
   int func_000F8F40(...);
   int func_00110420(...);
   int func_00110480(...);
-  unsigned int n, i;
+  struct Target { char unk0[0x20]; float alive; char unk24[0x34]; };
+  unsigned int i;
 
   if (*(int *)(param_1 + 0x4c) == 0) {
-    n = *(int *)(param_1 + 0x15c);
-    for (i = 0; i < n; i++) {
-      if (D_001D27B8 != *(float *)(*(int *)(param_1 + 0x160) + i * 0x58 + 0x20)) break;
+    for (i = 0; i < *(unsigned int *)(param_1 + 0x15c); i++) {
+      if ((*(Target **)(param_1 + 0x160))[i].alive != D_001D27B8)
+        break;
     }
-    if (i == n) {
-      int r = func_000F8F40(param_2);
-      func_00110420(*(int *)(r + 0xe0), D_002FBB18);
+    if (i == *(unsigned int *)(param_1 + 0x15c)) {
+      int obj = func_000F8F40(param_2);
+      func_00110420(*(int *)(obj + 0xe0), D_002FBB18);
       func_00110480(D_0030809C, D_002FBB18, 8);
       D_002FBB14 = 0;
     }
