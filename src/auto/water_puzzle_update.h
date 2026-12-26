@@ -167,7 +167,8 @@
 #ifndef FLAG3
 #define FLAG3 D_0031FCEE
 #endif
-#define DOOR5_OFF(door, sb, lb, flag, tail) \
+  int s8;
+#define DOOR5_OFF(door, sb, lb, sc, lc, flag, tail) \
   do { \
     if (door == 0) { \
       FADE(sb, lb, flag); \
