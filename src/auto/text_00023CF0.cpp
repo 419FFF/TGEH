@@ -73,10 +73,224 @@ void func_00023CF0(int param_1)
   obj[7] = func_000A1BB0(param_1, "turn180");
   func_00131990("");
 }
-#pragma optimize("", on)
-void func_00023F00(int param_1) { volatile int marker=10; }
-
 #pragma optimize("y", on)
+void func_00023F00(int param_1)
+{
+  int func_00110060(...);
+  float func_0012E870(...);
+  float func_0012EA60(...);
+  float func_0012E7B0(...);
+  int func_0012E6D0(...);
+  int func_0012E5F0(...);
+  int func_0012F7A0(...);
+  int func_0012F4C0(...);
+  bool func_00112250(...);
+  int func_0001B7F0(...);
+  int func_000480E0(...);
+  int func_001105E0(...);
+  int func_00110000(...);
+  int func_0006B640(...);
+  int *func_0009C7A0(...);
+  int func_000A1F50(...);
+  void func_0012ECA0(void *, float);
+  void func_0012ED20(void *, void *, int);
+  void func_000A22B0(void *, int, float, float, float, float);
+  void func_000A1D10(int, int, int, int, float, float);
+  void func_000484A0(void *, float *, void *, void *, float, int);
+  void func_00048430(void *, float *, void *, void *, float, int);
+  extern int D_00307DF8;
+  extern int D_00324AFC;
+  extern float D_001E461C;
+  extern char D_001D2ACC[];
+  extern char D_001D3550[];
+  extern char D_001D2968[];
+  struct Vec3 { float x, y, z; };
+  struct __declspec(align(16)) Vec4 {
+    float x, y, z;
+    void set(const Vec3 &v) { x = v.x; y = v.y; z = v.z; }
+  };
+  struct __declspec(align(16)) Matrix { float m[4][4]; };
+  struct Point : Vec3 { float w; };
+  struct Path { unsigned int count; Point *points; };
+  struct State {
+    int state;
+    Path *path;
+    int objs[4];
+    int unk18;
+    int anim;
+    float time;
+    float duration;
+    float pos;
+    float speed;
+    float length;
+    float accel;
+    Vec3 start;
+    Vec3 end;
+    bool reverse;
+  };
+  struct Obj {
+    char pad0[0x13];
+    char type;
+    char pad14[0x18];
+    int node;
+    char pad30[0x34];
+    int anim;
+    char pad68[0x80];
+    Vec3 position;
+    Vec3 size;
+    char pad100[0x10];
+    State *state;
+  };
+  struct Node { Node *next; int unk4; Obj *obj; };
+  Obj *self = (Obj *)param_1;
+  State *state = self->state;
+  int i;
+  Matrix playerMatrix;
+  Matrix mat;
+  Vec4 dir;
+  Vec4 offset;
+
+  func_00110060(*(int *)(D_00307DF8 + 0x2c), &playerMatrix);
+  for (i = 0; i < 4; i++) {
+    if (state->objs[i]) {
+      Matrix other;
+      func_00110060(*(int *)(state->objs[i] + 0x2c), &other);
+      func_0012E870(playerMatrix.m[3], other.m[3]);
+    }
+  }
+  func_00110060(self->node, &mat);
+
+  switch (state->state) {
+  case 0: {
+    if (state->reverse)
+      state->pos = (float)(state->path->count - 1);
+    else
+      state->pos = 0.0f;
+    float *frames = (float *)func_0009C7A0(self, D_001D2ACC, 0);
+    func_000A22B0(&self->anim, 2, frames[0], frames[1], frames[2], 0.0f);
+    state->time = 0.0f;
+    state->state = 1;
+    state->duration = state->length / state->speed;
+  }
+  case 1: {
+    state->time += D_001E461C;
+    if (state->duration - state->time < D_001E461C) {
+      state->state = 2;
+    } else {
+      float k = 1.0f - state->time / state->duration;
+      func_0012E6D0(&dir, &state->end, &state->start);
+      func_0012ECA0(&dir, k);
+      func_0012E5F0(mat.m[3], &dir, &state->start);
+      func_001105E0(self->node, &mat, 1);
+    }
+    break;
+  }
+  case 2: {
+    Vec3 target;
+    if (state->reverse) {
+      func_000484A0(state->path, &state->pos, &target, &dir, state->speed, 3);
+      if (func_0012E7B0(state->path->points, &target) < state->speed * D_001E461C) {
+        state->state = 3;
+        Vec3 *end = state->path->points;
+        target = *end;
+      }
+    } else {
+      func_00048430(state->path, &state->pos, &target, &dir, state->speed, 3);
+      if (func_0012E7B0(&state->path->points[state->path->count - 1], &target) < state->speed * D_001E461C) {
+        state->state = 3;
+        Vec3 *end = &state->path->points[state->path->count - 1];
+        target = *end;
+      }
+    }
+    dir.y = 0.0f;
+    func_0012EA60(&dir);
+    mat.m[3][0] = target.x;
+    mat.m[3][1] = target.y;
+    mat.m[3][2] = target.z;
+    mat.m[3][3] = 1.0f;
+    func_0006B640(&mat, &dir);
+    func_001105E0(self->node, &mat, 1);
+    break;
+  }
+  case 3: {
+    float *frames = (float *)func_0009C7A0(self, D_001D3550, 0);
+    func_000A22B0(&self->anim, 2, frames[0], frames[1], frames[2], 0.2f);
+    state->state = 4;
+    state->time = 0.0f;
+    state->duration = 0.5f;
+    state->accel = state->speed * -2.0f;
+    Vec3 *start = &state->start;
+    state->length = (state->accel * 0.25f + state->speed) * 0.5f;
+    start->x = mat.m[3][0];
+    start->y = mat.m[3][1];
+    start->z = mat.m[3][2];
+    func_0012ED20(&offset, mat.m[2], *(int *)&state->length);
+    func_0012E5F0(&state->end, &offset, start);
+  }
+  case 4: {
+    state->time += D_001E461C;
+    Vec3 *start = &state->start;
+    Vec3 *end = &state->end;
+    float k = (state->time * state->accel * 0.5f + state->speed) * state->time;
+    Vec3 from;
+    from.x = start->x;
+    from.y = start->y;
+    from.z = start->z;
+    func_0012E6D0(&dir, end, start);
+    func_0012EA60(&dir);
+    func_0012ECA0(&dir, k);
+    func_0012E5F0(mat.m[3], &from, &dir);
+    if (state->duration - state->time < D_001E461C) {
+      *(Vec3 *)mat.m[3] = *end;
+      state->state = 5;
+    }
+    func_001105E0(self->node, &mat, 1);
+    break;
+  }
+  case 5:
+    func_000A1D10(state->anim, 1, 0, 0xffff, 24.0f, 0.2f);
+    state->state = 6;
+  case 6:
+    if (!func_000A1F50(state->anim)) {
+      state->state = 0;
+      state->reverse = !state->reverse;
+      func_00110060(self->node, &mat);
+      func_0012ECA0(mat.m[0], -1.0f);
+      func_0012ECA0(mat.m[2], -1.0f);
+      func_001105E0(self->node, &mat, 1);
+      func_00110000(self->node);
+      float *frames = (float *)func_0009C7A0(self, D_001D2968, 0);
+      func_000A22B0(&self->anim, 2, frames[0], frames[1], frames[2], 0.0f);
+    }
+    break;
+  }
+
+  for (Node *node = *(Node **)(*(int *)(D_00324AFC + 0xe8) + 0x294); node; node = node->next) {
+    Obj *obj = node->obj;
+    if (obj->type == 0x30) {
+      Matrix mine;
+      Matrix theirs;
+      func_00110060(self->node, &mine);
+      func_00110060(obj->node, &theirs);
+      dir.x = obj->position.x;
+      dir.y = obj->position.y;
+      dir.z = obj->position.z;
+      offset.x = self->position.x;
+      offset.y = self->position.y;
+      offset.z = self->position.z;
+      func_0012F7A0(&offset, &mine);
+      func_0012F7A0(&dir, &theirs);
+      *(Vec3 *)mine.m[3] = *(Vec3 *)&offset;
+      *(Vec3 *)theirs.m[3] = *(Vec3 *)&dir;
+      Matrix result;
+      func_0012F4C0(&result, &theirs, &mine);
+      if (func_00112250(&obj->size, &result, &self->size))
+        func_0001B7F0(obj, 0xff, 0);
+    }
+  }
+  func_000480E0(self, 0);
+}
+#pragma optimize("a", off)
 void func_00024550(void *p)
 {
     void func_000A1C00(...);
@@ -120,26 +334,105 @@ static __declspec(noinline) void func_000245D0(int *p)
 #pragma optimize("y", on)
 void _func_00024620(int param_1)
 {
-  struct V3 { float x, y, z; };
-  struct V4 { float x, y, z, w; };
-  struct M { float m[4][4]; };
-  struct Ref { int obj; int unk4; };
-  struct Model { char pad0[0xd4]; int count; Ref *refs; };
-  struct Anim { int unk0; int unk4; Model *model; };
-  struct Path { int count; V4 *points; };
-  struct Info { char pad0[0x74]; float rate; };
-  struct State {
-    int unk0; char pad4[0x60]; Path *path; Info *info; Anim *anim; char pad70[0x14]; int frames;
-    char pad88[0x11]; char unk99; char pad9a[0x96]; char index; char pad131[0xb]; V3 pos; V3 up;
-    char pad154[8]; float angle; char pad160[0x28]; float nearest; char pad18c[0xcc]; int unk258; int unk25c; float unk260;
-    char pad264[0xc]; float unk270; int unk274; int unk278;
+  struct V3
+  {
+    float x;
+    float y;
+    float z;
   };
-  struct Obj {
-    char pad0[0x2c]; int node; char pad30[0xb8]; V3 start; char padf4[0x1c]; State *state;
-    char pad114[0x1c]; Path *path; Info *info; float duration; char pad13c[0x38]; char unk174;
-    char pad175[7]; float v17c, v180, v184, v188, v18c, v190, v194, v198, v19c, v1a0;
+  struct V4
+  {
+    float x;
+    float y;
+    float z;
+    float w;
   };
-  long __cdecl _ftol2(float);
+  struct M
+  {
+    __declspec(align(16)) float m[4][4];
+  };
+  struct Ref
+  {
+    int obj;
+    int unk4;
+  };
+  struct Model
+  {
+    char pad0[0xd4];
+    int count;
+    Ref *refs;
+  };
+  struct Anim
+  {
+    int unk0;
+    int unk4;
+    Model *model;
+  };
+  struct Path
+  {
+    int count;
+    V4 *points;
+  };
+  struct Info
+  {
+    char pad0[0x74];
+    float rate;
+  };
+  struct State
+  {
+    int unk0;
+    char pad4[0x60];
+    Path *path;
+    Info *info;
+    Anim *anim;
+    char pad70[0x14];
+    int frames;
+    char pad88[0x11];
+    char unk99;
+    char pad9a[0x96];
+    char index;
+    char pad131[0xb];
+    V3 pos;
+    V3 up;
+    char pad154[8];
+    float angle;
+    char pad160[0x28];
+    float nearest;
+    char pad18c[0xcc];
+    int unk258;
+    int unk25c;
+    float unk260;
+    char pad264[0xc];
+    float unk270;
+    int unk274;
+    int unk278;
+  };
+  struct Obj
+  {
+    char pad0[0x2c];
+    int node;
+    char pad30[0xb8];
+    V3 start;
+    char padf4[0x1c];
+    State *state;
+    char pad114[0x1c];
+    Path *path;
+    Info *info;
+    float duration;
+    char pad13c[0x38];
+    char unk174;
+    char pad175[7];
+    float v17c;
+    float v180;
+    float v184;
+    float v188;
+    float v18c;
+    float v190;
+    float v194;
+    float v198;
+    float v19c;
+    float v1a0;
+  };
   int func_00116A90(...);
   int func_0004FA80(...);
   int func_0009C7A0(...);
@@ -153,18 +446,22 @@ void _func_00024620(int param_1)
   float func_00047510(float, float);
   int func_0012F7A0(...);
   float func_0012E870(...);
-  extern char D_001D3584, D_001D3578, D_001D3570, D_001D29C7, D_001D3344, D_001D3564;
+  extern char D_001D3584;
+  extern char D_001D3578;
+  extern char D_001D3570;
+  extern char D_001D29C7;
+  extern char D_001D3344;
+  extern char D_001D3564;
   extern int D_00307D10;
-  __declspec(align(16)) M m;
+  M m;
   V4 v;
   float best;
   unsigned int bestIndex;
   unsigned int i;
   float *p;
-  Obj *const obj = (Obj *)param_1;
+  Obj *obj = (Obj *) param_1;
   State *state;
-
-  obj->state = state = (State *)func_00116A90(0x27c, 1, 1);
+  obj->state = (state = (State *) func_00116A90(0x27c, 1, 1));
   memset(state, 0, sizeof(State));
   func_0004FA80(obj, &state->pad4);
   obj->v17c = 0.0f;
@@ -180,23 +477,25 @@ void _func_00024620(int param_1)
   state->unk258 = func_0009C7A0(obj, &D_001D3584, 0);
   state->unk99 = 0;
   state->info = obj->info;
-  float ratio = obj->duration / state->info->rate;
-  __int64 wide = (__int64)ratio;
-  state->frames = (int)wide << 1;
-  state->anim = (Anim *)func_00048720(D_00307D10, state->frames, state->info, obj);
+  state->frames = ((int) (obj->duration / state->info->rate)) << 1;
+  state->anim = (Anim *) func_00048720(D_00307D10, state->frames, state->info, obj);
   state->path = obj->path;
   func_00110330(func_00110300(obj->node, &D_001D3578, 0x18), 0);
   func_00045A60(obj);
   state->unk25c = func_000A1BB0(obj, &D_001D3570);
   func_00131990(&D_001D29C7);
-  p = (float *)func_0009C7A0(obj, &D_001D3344, 0);
-  if (p) {
+  p = (float *) func_0009C7A0(obj, &D_001D3344, 0);
+  if (p)
+  {
     state->unk260 = *p;
   }
-  p = (float *)func_0009C7A0(obj, &D_001D3564, 0);
-  if (p) {
+  p = (float *) func_0009C7A0(obj, &D_001D3564, 0);
+  if (p)
+  {
     state->unk270 = *p;
-  } else {
+  }
+  else
+  {
     state->unk270 = 3.0f;
   }
   func_00110060(obj->node, &m);
@@ -213,21 +512,27 @@ void _func_00024620(int param_1)
   state->pos.z = v.z;
   obj->unk174 = 0;
   best = 3.4028235e+38f;
-  for (i = 0; i != state->path->count; i++) {
+  for (i = 0; i != state->path->count; i++)
+  {
     float d = func_0012E870(&state->path->points[i], &m.m[3][0]);
-    if (d < best) {
+    if (d < best)
+    {
       best = d;
       bestIndex = i;
     }
   }
-  state->nearest = (float)bestIndex;
+
+  state->nearest = (float) ((float) bestIndex);
   state->index = -1;
-  for (i = 0; i != state->anim->model->count; i++) {
-    if ((int)obj == state->anim->model->refs[i].obj) {
+  for (i = 0; i != state->anim->model->count; i++)
+  {
+    if (((int) obj) == state->anim->model->refs[i].obj)
+    {
       state->index = i;
       break;
     }
   }
+
   state->unk274 = -1;
   state->unk0 = 0;
 }
