@@ -1463,8 +1463,11 @@ char *get_localized_string(const char *);
    argument in al. */
 
 
-/* The opening of func_000EFBE0 (text_000EFBE0.cpp), likewise one file with func_000F3890: enough of it to
-   take its argument in al. */
+struct PadButton_EFBE0 { float x; float y; float z; float pad; short w; char pad2[6]; };
+struct PadState_EFBE0 { char pad[0x10]; PadButton_EFBE0 *btn; };
+
+/* The options screen's input. One original file with its caller func_000F3890, so it takes its argument
+   in al. */
 static __declspec(noinline) void func_000EFBE0(bool a)
 {
   extern short D_00313A78;
