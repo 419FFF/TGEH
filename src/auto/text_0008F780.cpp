@@ -133,14 +133,6 @@ static __forceinline void Vertex_8FC60(float x, float y, float z)
   D_00332738.z = z;
 }
 
-static __forceinline void VertexV_8FC60(V3 pos)
-{
-  extern V3 D_00332738;
-  int func_00137A20(...);
-  func_00137A20();
-  D_00332738 = pos;
-}
-
 void func_0008FC60(void)
 {
   extern int D_00304144;
@@ -175,7 +167,7 @@ void func_0008FC60(void)
     for (n = 0, p = D_00302E80; n < D_00304144; n++, p += 0x70) {
       if (last != *p) {
         switch (*p) {
-        case 0: u0 = 0.0f; v0 = 0.0f; u1 = 0.5f; v1 = 0.5f; break;
+        case 0: u0 = 0.0f; v0 = 0.0f; v1 = 0.5f; u1 = 0.5f; break;
         case 1: v0 = 0.0f; v1 = 0.5f; goto right;
         case 2: u0 = 0.0f; v0 = 0.5f; u1 = 0.5f; v1 = 1.0f; break;
         case 3: v0 = 0.5f; v1 = 1.0f;
