@@ -100,9 +100,7 @@ void _func_000BF860(int *param_1)
     func_00110060(*(int *)(D_00307DF8 + 0x2c), &D_00314D50);
     f = func_00131760() * 6.2831855f;
     func_0012FE20(&s.m, 0, f, 0);
-    Barriers<18>::run();
     func_0012F910(&s.m, 0.6f);
-    Barriers<2>::run();
     s.b.x = D_00314E30;
     s.b.y = D_00314D34 + 972.0f;
     s.b.z = D_00314E38;
