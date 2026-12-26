@@ -451,7 +451,7 @@ void func_00081A90(int obj, int key, int ent, float *pos)
   if (r == 0)
    *(int *)&m->d[i] = 0x43020000;
   e = m->b[i];
-  m->e[i] = (int)PENode_Root((PENode *)e);
+  { PENode *r_ = (PENode *)m->b[i]; PENode **p = r_->parent; while (p && !(r_->flags & 8)) { r_ = *p; p = r_->parent; } m->e[i] = (int)r_; }
   ((PEMgr *)D_002FBB00)->f[i] = func_000F8F40(e);
  }
 }
