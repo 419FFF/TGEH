@@ -123,6 +123,16 @@ void func_0008FBD0(void)
 void func_0008FBF0(void) { struct S { int a[3]; float c; int d; float t; int r[22]; }; extern int D_00304144; extern int D_00302E20[0x380]; extern float D_001D27B8; int func_0008F9E0(...); S *p=(S*)D_00302E20; if(D_00304144){ int i=0; int n=D_00304144; if(n>0){ S *q=p; S *end=p+n; do { if((p->t-=p->c)<D_001D27B8){ D_00304144=--n; end--; *q=*end; i--; n=*(volatile int*)&D_00304144; q--; p=q; } i++; q++; p++; } while(i<n); } } func_0008F9E0(); }
 
 #pragma optimize("y", on)
+static __forceinline void Vertex_8FC60(float x, float y, float z)
+{
+  extern V3 D_00332738;
+  int func_00137A20(...);
+  func_00137A20();
+  D_00332738.x = x;
+  D_00332738.y = y;
+  D_00332738.z = z;
+}
+
 void func_0008FC60(void)
 {
   extern int D_00304144;
