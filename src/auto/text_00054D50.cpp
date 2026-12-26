@@ -27,6 +27,32 @@ static __forceinline void sample_path(char* path, float* saved, float time, floa
 struct GuardVec { float x, y, z; };
 __forceinline void guard_copy(GuardVec *to, const GuardVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 struct GuardPoint { float x, y, z, w; };
+/* func_000567A0's state (actor + 0x110). */
+struct PathWalker {
+    char pad000[0x48];
+    unsigned* anim;                 /* 0x048 */
+    char pad04c[0x14];
+    char* path;                     /* 0x060 */
+    char pad064[0x14];
+    float waitRange;                /* 0x078 */
+    float waitMin;                  /* 0x07c */
+    char pad080[8];
+    float minDistance;              /* 0x088 */
+    char pad08c[8];
+    char tilted;                    /* 0x094 */
+    char pad095[3];
+    int mode;                       /* 0x098 */
+    char pad09c[0x9c];
+    GuardVec position;              /* 0x138 */
+    GuardVec normal;                /* 0x144 */
+    float elapsed;                  /* 0x150 */
+    float wait;                     /* 0x154 */
+    float heading;                  /* 0x158 */
+    char pad15c[0x98];
+    float pathTime;                 /* 0x1f4 */
+    int unk1f8;
+    char rounded;                   /* 0x1fc */
+};
 struct __declspec(align(16)) GuardMatrix { float m[16]; };
 struct GuardClip { int start, end; float speed; };
 
