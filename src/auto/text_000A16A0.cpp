@@ -19,6 +19,9 @@ struct AnimPlayback_2070 {
 };
 extern "C" char *strcat(char *, const char *);
 extern "C" unsigned int strlen(const char *);
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+struct FileFound { bool found; };
 
 void func_000A1BB0(int param_1,int param_2) { int func_000A18A0(...);extern int _D_003080AC; unsigned char *p=(unsigned char*)param_1; int v; if(p[0x10]&8){ v=3; } else { v=(_D_003080AC!=0)+1; } func_000A18A0(p+0x64,param_2,v); }
 
