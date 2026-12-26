@@ -28,7 +28,13 @@ static __forceinline float Clamp01(float v)
 #define EASE_S(k) { float v = t[k]; if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; t[k] = 1.0f - (1.0f - v) * (1.0f - v); }
 #define EASE_V(k) v = t[k]; if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; v = 1.0f - v; v = v * v; v = 1.0f - v; t[k] = v;
 #define EASE_C(k) if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; t[k] = 1.0f - (1.0f - t[k]) * (1.0f - t[k]);
-#define EASE_T(k) { if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; float u = 1.0f - t[k]; u = u * u; t[k] = 1.0f - u; }
+static __forceinline float Square(float x) { return x * x; }
+static __forceinline void Clamp(float &x) { if (x > 1.0f) x = 1.0f; else if (x < 0.0f) x = 0.0f; }
+#define EASE_T(k) { if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; float u = Square(1.0f - t[k]); t[k] = 1.0f - u; }
+#define EASE_Q(k) { if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; t[k] = Square(1.0f - t[k]); t[k] = 1.0f - t[k]; }
+#define EASE_P(k) { if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; t[k] = 1.0f - t[k]; } 
+#define EASE_P2(k) t[k] = t[k] * t[k];
+#define EASE_P3(k) t[k] = 1.0f - t[k];
 struct LevelProgress {
     unsigned short b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1, rest : 8;
     char pad[0x2b2];
