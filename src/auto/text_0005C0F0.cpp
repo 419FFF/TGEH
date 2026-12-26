@@ -174,7 +174,7 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
     for (unsigned int pass = 0; pass < 10; ++pass)
     {
       CameraTriangle *triangle;
-      int hit = find_nearest(triangles, count, position, range, &normal, &delta, &edgeA, &edgeB).index;
+      int hit = find_nearest_index(triangles, count, position, range, &normal, &delta, &edgeA, &edgeB);
       if (hit == (-1))
       {
         break;
