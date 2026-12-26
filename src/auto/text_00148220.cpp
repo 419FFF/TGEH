@@ -4,7 +4,8 @@
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
 extern "C" unsigned int strlen(const char *);
-#pragma intrinsic(strcpy, strcat, strlen)
+extern "C" void *memcpy(void *, const void *, unsigned int);
+#pragma intrinsic(strcpy, strcat, strlen, memcpy)
 
 /* A file inside a pack: its directory and name point into the pack's string tables. */
 struct PackEntry {
