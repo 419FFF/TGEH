@@ -75,30 +75,28 @@ void __cdecl _func_0002E070(int param_1, int param_2)
     float savedT;
     V3_2E070 oldp, newp;
     float ratio, len, m;
-    int i, best;
-#define pos ((float *)(param_1 + 0xf4))
-#define T (*(float *)(param_2 + 0x1e0))
+    int i, j;
 
-    if (T > D_001D2D4C) {
-        savedT = T;
-        oldp.x = pos[0];
-        oldp.y = pos[1];
-        oldp.z = pos[2];
-        T += D_001E461C;
-        if (T > *(float *)(param_2 + 0x1e4)) {
-            T = -1.0f;
+    if (*(float *)(param_2 + 0x1e0) > D_001D2D4C) {
+        savedT = *(float *)(param_2 + 0x1e0);
+        oldp.x = *(float *)(param_1 + 0xf4);
+        oldp.y = *(float *)(param_1 + 0xf8);
+        oldp.z = *(float *)(param_1 + 0xfc);
+        *(float *)(param_2 + 0x1e0) += D_001E461C;
+        if (*(float *)(param_2 + 0x1e0) > *(float *)(param_2 + 0x1e4)) {
+            *(float *)(param_2 + 0x1e0) = -1.0f;
             ratio = 1.0f;
         } else {
-            ratio = T / *(float *)(param_2 + 0x1e4);
+            ratio = *(float *)(param_2 + 0x1e0) / *(float *)(param_2 + 0x1e4);
         }
         func_0012E6D0(&mid, param_2 + 0x140, param_2 + 0x134);
         func_0012ECA0(&mid, ratio);
         func_0012E5F0(&newp, &mid, param_2 + 0x134);
-        pos[0] = newp.x;
-        pos[1] = newp.y;
-        pos[2] = newp.z;
+        *(float *)(param_1 + 0xf4) = newp.x;
+        *(float *)(param_1 + 0xf8) = newp.y;
+        *(float *)(param_1 + 0xfc) = newp.z;
         if (*(char *)(param_2 + 0x1ad))
-            *(float *)(param_1 + 0xec) = pos[1];
+            *(float *)(param_1 + 0xec) = *(float *)(param_1 + 0xf8);
         memset(S, 0, sizeof(S));
         S[0] = 0x11;
         *(float *)&S[4] = 30.0f;
@@ -106,21 +104,22 @@ void __cdecl _func_0002E070(int param_1, int param_2)
         S[6] = *(int *)(param_2 + 0x94);
         S[0x54] = 2;
         {
-            float z = *(volatile float *)&pos[2];
-            float x = *(volatile float *)&pos[0];
+            float z = *(volatile float *)(param_1 + 0xfc);
+            float x = *(volatile float *)(param_1 + 0xf4);
             ratio = x * x + z * z;
             len = func_00131220(*(int *)&ratio);
         }
-        m = pos[0];
-        best = 0;
-        for (i = 1; i != 3; i++) {
-            if (m > *(float *)(param_1 + 0xf4 + i * 4)) {
-                m = *(float *)(param_1 + 0xf4 + i * 4);
-                best = i;
-            }
-        }
-        pos[2] = len;
-        pos[0] = len;
+        m = *(float *)(param_1 + 0xf4);
+        i = 1;
+    next:
+        if (m > *(float *)(param_1 + 0xf4 + i * 4))
+            m = *(float *)(param_1 + 0xf4 + i * 4);
+        j = i + 1;
+        i = j;
+        if (j != 3)
+            goto next;
+        *(float *)(param_1 + 0xfc) = len;
+        *(float *)(param_1 + 0xf4) = len;
         S[0x53] = (int)&D_002EDDE8;
         V3_2E070 *d = (V3_2E070 *)(param_2 + 0x40);
         dir.x = d->x;
@@ -130,25 +129,23 @@ void __cdecl _func_0002E070(int param_1, int param_2)
         func_0012E7B0(d, &dir);
         if (*((unsigned char *)S + 0x40) & 0x20) {
             if (newp.x > oldp.x || newp.z > oldp.z || newp.y > oldp.y) {
-                pos[0] = oldp.x;
-                pos[1] = oldp.y;
-                pos[2] = oldp.z;
-                T = savedT;
+                *(float *)(param_1 + 0xf4) = oldp.x;
+                *(float *)(param_1 + 0xf8) = oldp.y;
+                *(float *)(param_1 + 0xfc) = oldp.z;
+                *(float *)(param_2 + 0x1e0) = savedT;
             } else {
-                pos[0] = oldp.x;
-                pos[1] = oldp.y;
-                pos[2] = oldp.z;
+                *(float *)(param_1 + 0xf4) = oldp.x;
+                *(float *)(param_1 + 0xf8) = oldp.y;
+                *(float *)(param_1 + 0xfc) = oldp.z;
             }
         } else {
-            pos[0] = newp.x;
-            pos[1] = newp.y;
-            pos[2] = newp.z;
+            *(float *)(param_1 + 0xf4) = newp.x;
+            *(float *)(param_1 + 0xf8) = newp.y;
+            *(float *)(param_1 + 0xfc) = newp.z;
         }
-        if (*(int *)&T == 0xbf800000)
+        if (*(int *)(param_2 + 0x1e0) == 0xbf800000)
             *(char *)(param_2 + 0x1ad) = *(char *)(param_2 + 0x1ae);
     }
-#undef T
-#undef pos
 }
 
 extern "C" void *memset(void *, int, unsigned int);
