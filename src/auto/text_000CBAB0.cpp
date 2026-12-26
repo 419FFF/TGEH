@@ -371,7 +371,7 @@ char _func_000CC5F0(float *out)
     extern int _func_0012F890(void *, void *);
     extern char _func_0011B020(int, void *, void *, void *, int, void *);
     int obj = _func_00110300(*(int *)(D_00318D10 + 0x2c), &D_001DA9F8, 0x18);
-    int cam = D_00313B60;
+    int cam = D_00313B60 + (int)&D_00313B60 - (int)&D_00313B60;
     MtxCC5F0 m1, m2, m3;
     float p[4], q[4];
     float hit[3];
@@ -380,12 +380,10 @@ char _func_000CC5F0(float *out)
     for (lo = 0, hi = 1; hi < 10; lo -= 3, hi += 3) {
         for (i = lo; i < hi; i += 3) {
             for (j = lo; j < hi; j += 3) {
-                float sx = (i + D_0031AA0C) * 0.003125f;
+                float x = ((i + D_0031AA0C) * 0.003125f - 1.0f) / *(float *)(cam + 0xe4);
+                float y = (1.0f - (j + D_0031AA10) * 0.004166667f) / *(float *)(cam + 0xe8);
                 p[2] = 1.0f;
                 q[2] = 10000.0f;
-                p[0] = sx;
-                float x = (sx - 1.0f) / *(float *)(cam + 0xe4);
-                float y = (1.0f - (j + D_0031AA10) * 0.004166667f) / *(float *)(cam + 0xe8);
                 p[0] = x;
                 p[1] = y;
                 q[0] = x * 10000.0f;
