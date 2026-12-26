@@ -10,24 +10,9 @@ struct Vec3f {
   void Set(float a, float b, float c) { x = a; y = b; z = c; }
   void Copy(const Vec3f &v) { x = v.x; y = v.y; z = v.z; }
 };
-struct __declspec(align(16)) Mat44 {
+union Mat44 {
+  __m128 r[4];
   float m[4][4];
-  Vec3f GetPos() const {
-    Vec3f v;
-    v.x = m[3][0];
-    v.y = m[3][1];
-    v.z = m[3][2];
-    return v;
-  }
-  void SetPos(Vec3f v) {
-    m[3][0] = v.x;
-    m[3][1] = v.y;
-    m[3][2] = v.z;
-  }
-  float *Raise(float height) {
-    m[3][1] += height;
-    return m[3];
-  }
 };
 struct Thrown {
   int state;
