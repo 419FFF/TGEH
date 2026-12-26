@@ -3,6 +3,14 @@
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+
+struct __declspec(align(16)) BoxMat { float m[16]; };
+struct Box { BoxMat matrix; int unk40; int type; float center[3]; float extent[3]; char unk60[0x10]; };
+struct BoxesA { int p; Box &operator[](unsigned int i) { return *(Box *)(i * sizeof(Box) + p); } };
+struct BoxesB { int p; Box &operator[](unsigned int i) { return ((Box *)(i * sizeof(Box)))[p / 1]; } };
+struct BoxesC { int p; Box &operator[](unsigned int i) { char *off = (char *)(i * sizeof(Box)); return *(Box *)&off[p]; } };
+struct BoxesD { Box *p; Box &operator[](unsigned int i) { return p[i]; } };
+struct BoxesE { Box *p; Box &operator[](unsigned int i) { Box *q = (Box *)0 + i; return *(Box *)((int)q + (int)p); } };
 #include "ghidra.h"
 extern "C" void _WriteBarrier(void);
 #pragma intrinsic(_WriteBarrier)
