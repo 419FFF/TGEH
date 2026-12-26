@@ -187,7 +187,7 @@
   } while (0)
 #define ON1 D_0031FD18[i] = 0.5f; D_0031FDE8[i] = 2; if (i == 0) { \
           LIGHT(D_0031FCEC, D_0031FD68, 1); func_000DEC50(3, 6, 9, 0); FADE_DOOR4(); \
-          DOOR5_OFF(fade8: if (D_0031FE08 == 2) { D_0031FE08 = 3; D_0031FD38 = 0.5f; }); \
+          DOOR5_OFF(D_0031FD14, D_0031FE14, D_0031FD44, D_0031FCEE, fade8: if (D_0031FE08 == 2) { D_0031FE08 = 3; D_0031FD38 = 0.5f; }); \
         } else if (i == 1) {
 #define OFF3 D_0031FD18[i] = 0.0f; D_0031FDE8[i] = 0; if (i == 0) { \
           LIGHT(D_0031FCEC, D_0031FD68, 0); func_000DEC50(3, 6, 9, 0); FADE_DOOR4(); \
