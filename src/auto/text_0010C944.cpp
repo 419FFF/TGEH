@@ -317,8 +317,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   HeapFreeEntry *freeBlock;
   HeapFreeEntry *split;
   HeapFreeEntry *split2;
-  HeapFreeEntry *oldExtra;
-  HeapFreeEntry *newExtra;
+
   if (index > *(unsigned long *)((char *)heap + 0x1c))
     return 0;
   entryFlags = busy->Flags;
@@ -360,17 +359,12 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
     freeSize = 0;
   }
   if (entryFlags & 2)
-  {
-    oldExtra = busy + *(volatile unsigned short *)&busy->Size - 1;
-    newExtra = busy + index - 1;
-    *newExtra = *oldExtra;
-  }
+    *(busy + index - 1) = *(busy + busy->Size - 1);
   if (freeSize == 0)
   {
-    unsigned char last;
+    unsigned char last = freeFlags & 0x10;
     busy->Size = (unsigned short)index;
     busy->unk6[0] = (unsigned char)((index << 4) - size);
-    last = freeFlags & 0x10;
     busy->Flags |= last;
     if (!last)
       (busy + busy->Size)->PreviousSize = busy->Size;
@@ -406,7 +400,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
       else
       {
         freeFlags = split2->Flags;
-        RemoveHeapFreeEntry(heap, split2);
+        RemoveHeapFreeBlock(heap, split2);
         heap->TotalFreeSize -= split2->Size;
         freeSize += split2->Size;
         split->Flags = freeFlags;
@@ -427,7 +421,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   }
   if ((flags & 8) && size > oldSize)
     memset((char *)(busy + 1) + oldSize, 0, size - oldSize);
-  busy->Flags = (busy->Flags & 0x1f) | ((unsigned char)(flags >> 4) & 0xe0);
+  busy->Flags = (busy->Flags & 0x1f) | (((unsigned char)(flags >> 4)) & 0xe0);
   return 1;
 }
 static unsigned char __stdcall heap_grow_draft(Heap *heap, unsigned long flags, HeapFreeEntry *busy, unsigned long size, unsigned long index)
