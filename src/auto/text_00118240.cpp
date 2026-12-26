@@ -67,6 +67,7 @@ Model *func_00118240(char *name)
   void func_00117460(MeshModel *);
   MeshModel *mesh;
   Model *model;
+  unsigned int i, j, k;
   int pathbuf[64];
   char *path = (char *)pathbuf;
 
@@ -74,7 +75,6 @@ Model *func_00118240(char *name)
   path[strlen(path) - 3] = 0;
   strcat(path, "bmsh");
   if (func_00131A10(path)) {
-    unsigned int i, j, k;
     func_00117100();
     int file = func_00126120(path);
     MeshModel *data = (MeshModel *)func_00126180(file);
@@ -104,7 +104,7 @@ Model *func_00118240(char *name)
     for (i = 0; i < model->count; i++) {
       model->ents[i].texture = func_00117650(&mesh->parts[i]);
       for (k = 0; k < 4; k++)
-        (&model->ents[i].x8)[k] = (&mesh->parts[i].x88)[k];
+        copyVec2((&model->ents[i].x8)[k], (&mesh->parts[i].x88)[k]);
       model->ents[i].x2c = func_00132B80(file, model->ents[i].texture);
     }
     func_00126300(file);
@@ -114,7 +114,6 @@ Model *func_00118240(char *name)
     return model;
   }
 
-  unsigned int i, j, k;
   func_00125E80(name, &mesh);
   for (i = 0; i < mesh->partCount; i++) {
     if (mesh->parts[i].geom->indexCount == 0) {
@@ -173,7 +172,7 @@ Model *func_00118240(char *name)
       model->ents[i].texture = func_00117650(&mesh->parts[i]);
       mesh->parts[i].geom->texture = model->ents[i].texture;
       for (k = 0; k < 4; k++)
-        (&model->ents[i].x8)[k] = (&mesh->parts[i].x88)[k];
+        copyVec2((&model->ents[i].x8)[k], (&mesh->parts[i].x88)[k]);
     }
     for (i = 0; i < model->count; i++)
       model->ents[i].x2c = func_001329E0(&mesh->parts[i]);
