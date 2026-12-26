@@ -27,6 +27,22 @@ extern int D_003251A8;
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
+static __inline void vec4_copy(float *dst, const float *src)
+{
+  dst[0] = src[0];
+  dst[1] = src[1];
+  dst[2] = src[2];
+  dst[3] = src[3];
+}
+static __inline void vec4_set(float *dst, float x, float y, float z, float w)
+{
+  dst[0] = x;
+  dst[1] = y;
+  dst[2] = z;
+  dst[3] = w;
+}
+static __inline float vec_length_xz(const float *v) { float func_00131220(float); return func_00131220(v[0] * v[0] + v[2] * v[2]); }
+
 /* one of the four racers func_000BBB90 sets up */
 struct RacerObject { char pad00[0x14]; char unk14; char pad15[0x17]; int node; };
 struct Racer {
@@ -79,7 +95,7 @@ void func_000BBB90(void)
   int func_0009CC90(int, void *);
   int func_00116820(void);
   int root;
-  int scene;
+  int n;
   int i;
   int *p;
   __declspec(align(16)) float v[4];
@@ -89,32 +105,32 @@ void func_000BBB90(void)
   char buf[256];
 
   func_00116800(D_00307D04);
-  scene = func_0009C590(&D_001D918C);
-  root = scene;
-  D_00314B2C = scene;
+  root = func_0009C590(&D_001D918C);
+  D_00314B2C = root;
   D_00314410 = func_0009C590(&D_001D93B0);
   D_00314600 = func_0009C590(&D_001D9398);
   D_003147F0 = func_0009C590(&D_001D9380);
   D_003149E0 = func_0009C590(&D_001D9368);
   for (i = 0; i < 4; i++) {
-    int zero = 0;
     SLOT(D_0031441C, i) = func_0009C6A0(SLOT(D_00314410, i), &D_001D9360);
     SLOT(D_00314414, i) = func_0009C6A0(SLOT(D_00314410, i), &D_001D9358);
     SLOT(D_00314418, i) = func_0009C6A0(SLOT(D_00314410, i), &D_001D9350);
     SLOT(D_00314420, i) = func_0009C6A0(SLOT(D_00314414, i), &D_001D9348);
     SLOT(D_00314424, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9348);
     func_00110060(*(int *)(SLOT(D_00314414, i) + 0x2c), &D_003143D0 + i * 0x1f0);
-    *(char *)(SLOT(D_0031441C, i) + 0x14) = (char)zero;
+    *(char *)(SLOT(D_0031441C, i) + 0x14) = 0;
     func_001100D0(*(int *)(SLOT(D_00314420, i) + 0x2c), m1);
     SLOT(D_00314428, i) = *(int *)&m1[12];
     SLOT(D_0031442C, i) = *(int *)&m1[13];
     SLOT(D_00314430, i) = *(int *)&m1[14];
     SLOT(D_00314434, i) = *(int *)&m1[15];
+    _ReadWriteBarrier();
     func_001100D0(*(int *)(SLOT(D_00314424, i) + 0x2c), m1);
     SLOT(D_00314438, i) = *(int *)&m1[12];
     SLOT(D_0031443C, i) = *(int *)&m1[13];
     SLOT(D_00314440, i) = *(int *)&m1[14];
     SLOT(D_00314444, i) = *(int *)&m1[15];
+    _ReadWriteBarrier();
     SLOT(D_00314448, i) = func_00110300(*(int *)(SLOT(D_00314418, i) + 0x2c), &D_001D9338, 0x18);
     SLOT(D_00314460, i) = func_00110300(*(int *)(SLOT(D_00314418, i) + 0x2c), &D_001D9328, 0x18);
     SLOT(D_0031444C, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9318);
@@ -154,18 +170,20 @@ void func_000BBB90(void)
   func_00110330(func_00110300(*(int *)(D_0031460C + 0x2c), &D_001D9278, 0), 0);
   func_00110330(func_00110300(*(int *)(D_0031460C + 0x2c), &D_001D926C, 0), 0);
   func_00110330(func_00110300(*(int *)(D_003147FC + 0x2c), &D_001D9264, 0), 0);
-  D_00314B20 = func_0009CBF0(scene, &D_001D925C) + 4;
+  D_00314B20 = func_0009CBF0(root, &D_001D925C) + 4;
   D_003143C0 = 1500.0f;
   D_003145B0 = 1400.0f;
   D_003147A0 = 1300.0f;
   D_00314990 = 1200.0f;
   D_00314B30 = func_00110300(*(int *)(D_00314B2C + 0x2c), &D_001D9254, 0x18);
+  i = 1;
   p = D_00314B48;
-  for (i = 1; i < 4; i++) {
+  for (n = 3; n != 0; n--) {
     func_0013E469(buf, &D_001D9240, i);
     p[-3] = func_0009CBE0(buf);
     func_0013E469(buf, &D_001D922C, i);
     *p = func_0009CBE0(buf);
+    i++;
     p++;
   }
   for (i = 0; i < 10; i++) {
