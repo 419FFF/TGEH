@@ -96,18 +96,7 @@ void func_0002C170(int object)
   char func_00112250(int, const int *, int);
   char func_00011D20(int);
   float fraction;
-  int playerPoint[3];
-  int *model;
-  int modelPoint[3];
-  int movement[3];
-  int oldPosition[3];
-  int newPosition[3];
-  int returnMovement[3];
   __declspec(align(16)) int pose[16];
-  int offset[3];
-  int inverse[16];
-  int playerPose[16];
-  int combined[16];
   int *state = *((int **) (object + 0x110));
   float *time = (float *) state;
   if (time[0x1d] > D_001D27B8)
@@ -134,11 +123,21 @@ void func_0002C170(int object)
 
     case 1:
     {
+      int *model;
+      int oldPosition[3];
+      int movement[3];
+      int newPosition[3];
+      int offset[3];
+      int modelPoint[4];
+      int playerPoint[4];
+      int inverse[16];
+      int playerPose[16];
+      int combined[16];
       func_001100A0(item, &model);
-      fraction = D_001D27B0 - (time[0x18] - time[0x1c]) / time[0x18];
       oldPosition[0] = model[12];
       oldPosition[1] = model[13];
       oldPosition[2] = model[14];
+      fraction = D_001D27B0 - (time[0x18] - time[0x1c]) / time[0x18];
       if (fraction > D_001D27B0)
       {
         fraction = 1.0f;
@@ -161,8 +160,8 @@ void func_0002C170(int object)
       modelPoint[2] = point[2];
       func_0012F7A0(modelPoint, pose);
       pose[12] = modelPoint[0];
-      pose[14] = modelPoint[2];
       pose[13] = modelPoint[1];
+      pose[14] = modelPoint[2];
       playerPoint[0] = *((int *) (g_player + 0xe8));
       playerPoint[1] = *((int *) (g_player + 0xec));
       playerPoint[2] = *((int *) (g_player + 0xf0));
@@ -224,6 +223,9 @@ void func_0002C170(int object)
       return;
 
     case 3:
+    {
+      int returnMovement[3];
+      int returnPose[16];
       fraction = (time[0x1a] - elapsed) / time[0x1a];
       if (fraction < D_001D27B8)
     {
@@ -234,10 +236,11 @@ void func_0002C170(int object)
       func_00102E80(sound_find(object, &D_001D3AA8));
     }
       vec3_scale(returnMovement, state + 0x14, fraction * time[0x1b]);
-      func_00011CB0(playerPose, state + 4);
-      vec3_add_to(playerPose + 12, returnMovement);
-      func_001105E0(state[1], playerPose, 0);
+      func_00011CB0(returnPose, state + 4);
+      vec3_add_to(returnPose + 12, returnMovement);
+      func_001105E0(state[1], returnPose, 0);
       return;
+    }
 
   }
 
