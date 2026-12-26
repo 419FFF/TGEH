@@ -189,8 +189,9 @@ void func_000E78A0(int param_1, int param_2, int param_3)
     Vec16 v1, up;
     int h = func_00115100(*(int *)(param_1 + 0x98), D_001D29E4);
     float r = func_00131760();
-    a.w = (r - 0.5f) * 0.349066f;
+    r = r - 0.5f;
     a.x = 1.0f;
+    a.w = r * 0.349066f;
     a.y = 0.0f;
     a.z = 0.0f;
     func_00115170(*(int *)(param_1 + 0x98), h, &m);
