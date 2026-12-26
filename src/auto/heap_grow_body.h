@@ -90,7 +90,11 @@
         unsigned char *map = &heap->FreeListsInUseBytes[bitIndex >> 3];
         unsigned char bit = (unsigned char)(1 << (bitIndex & 7));
         R1
-        *map ^= bit;
+  #ifdef REMOVE_ARMS
+      if (index & 1) *map ^= bit; else *map ^= bit;
+#else
+      *map ^= bit;
+#endif
         R2
       }
       R3
