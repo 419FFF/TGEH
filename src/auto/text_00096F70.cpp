@@ -8,6 +8,36 @@ extern "C" void (__stdcall *__imp__RtlLeaveCriticalSection)(void *);
 struct MeshEntry { int pad0[8]; unsigned short *indices; unsigned int count; int pad1[2]; };
 struct MeshData { MeshEntry *entries; int pad0; unsigned int entryCount; unsigned int vertCount; int pad1; int *verts; };
 
+/* The XDK's inline Direct3D wrappers. */
+struct VertexBuffer;
+struct IndexBuffer { int common; unsigned short *data; };
+VertexBuffer *__stdcall func_0014E3D0(unsigned int length);
+unsigned char *__stdcall func_0014E420(VertexBuffer *buffer, unsigned int flags);
+IndexBuffer *__stdcall func_0014E390(unsigned int length);
+__forceinline long __stdcall CreateVertexBuffer(unsigned int length, unsigned int usage, unsigned int fvf, unsigned int pool, VertexBuffer **out)
+{
+  *out = func_0014E3D0(length);
+  return *out ? 0 : 0x8007000e;
+}
+__forceinline long __stdcall LockVertexBuffer(VertexBuffer *buffer, unsigned int offset, unsigned int size, unsigned char **out, unsigned int flags)
+{
+  *out = func_0014E420(buffer, flags) + offset;
+  return 0;
+}
+__forceinline long __stdcall CreateIndexBuffer(unsigned int length, unsigned int usage, unsigned int format, unsigned int pool, IndexBuffer **out)
+{
+  *out = func_0014E390(length);
+  return *out ? 0 : 0x8007000e;
+}
+struct VertexBuffer
+{
+  int common; int data; int lock;
+  __forceinline long __stdcall Lock(unsigned int offset, unsigned int size, unsigned char **out, unsigned int flags) { return LockVertexBuffer(this, offset, size, out, flags); }
+};
+struct MeshRender { char pad0[0xf4]; MeshData *mesh; VertexBuffer *vbuf; IndexBuffer *ibuf; int image; int texture; unsigned int total; char pad1[0xc]; float height; };
+struct MeshModel { char pad0[0x2c]; MeshRender *render; };
+struct __declspec(align(16)) MeshMatrix { float m[4][4]; };
+
 void _func_00096F70(int param_1)
 {
   int func_00096230(int);
