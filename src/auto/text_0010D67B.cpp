@@ -276,7 +276,7 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
             return 0;
     }
     if (D_0037C072 & 0x20)
-        *(volatile unsigned long *)&flags |= 0x80;
+        *(unsigned char *)&flags |= 0x80;
     if (temp.SegmentReserve == 0)
         temp.SegmentReserve = D_001E6760;
     if (temp.SegmentCommit == 0)
@@ -308,7 +308,7 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
     headerSize = sizeof(Heap);
     if (!(*(volatile unsigned long *)&flags & 1)) {
         if (lock) {
-            *(volatile unsigned long *)&flags |= 0x80000000;
+            ((unsigned char *)&flags)[3] |= 0x80;
         } else {
             headerSize += 0x1c;
             lock = (void *)-1;
@@ -391,7 +391,7 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
     heap->Size = (unsigned short)(headerSize >> 4);
     heap->EntryFlags = 1;
     heap->Signature = 0xeeffeeff;
-    heap->Flags = flags;
+    (*(Heap *volatile *)&heap)->Flags = flags;
     heap->ForceFlags = flags & 0x6001007d;
     heap->FreeListsInUseTerminate = 0xffff;
     heap->HeaderValidateLength = (unsigned short)(nextHeader - (char *)heap);
