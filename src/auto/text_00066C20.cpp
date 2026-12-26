@@ -12,6 +12,19 @@ static __forceinline double SquareD(double x) { return x * x; }
 #define EASE_Q(k) { Clamp(t[k]); float u = (float)SquareD(1.0f - t[k]); t[k] = 1.0f - u; }
 #define EASE_R(k) { Clamp(t[k]); double d = 1.0f - t[k]; d *= d; float u = (float)d; t[k] = 1.0f - u; }
 
+#define CLAMP_T(k) if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f;
+static __forceinline float EaseOut(float v) { v = 1.0f - v; v *= v; return 1.0f - v; }
+static __forceinline void EaseRef(float &v) { v = 1.0f - v; v *= v; v = 1.0f - v; }
+static __forceinline float Clamped(float x) { if (x > 1.0f) return 1.0f; if (x < 0.0f) return 0.0f; return x; }
+static __forceinline float ClampVal(float x) { if (x > 1.0f) x = 1.0f; else if (x < 0.0f) x = 0.0f; return x; }
+#define EASE_1(k) CLAMP_T(k) t[k] = 1.0f - t[k]; t[k] *= t[k]; t[k] = 1.0f - t[k];
+#define EASE_2(k) { CLAMP_T(k) float u = 1.0f - t[k]; float s = u * u; t[k] = 1.0f - s; }
+#define EASE_3(k) CLAMP_T(k) t[k] = EaseOut(t[k]);
+#define EASE_4(k) CLAMP_T(k) EaseRef(t[k]);
+#define EASE_5(k) t[k] = EaseOut(Clamped(t[k]));
+#define EASE_6(k) CLAMP_T(k) t[k] = (1.0f - t[k]) * (1.0f - t[k]); t[k] = 1.0f - t[k];
+#define EASE_7(k) { CLAMP_T(k) float u = 1.0f - t[k]; t[k] = u * u; t[k] = 1.0f - t[k]; }
+#define EASE_8(k) t[k] = EaseOut(ClampVal(t[k]));
 #pragma optimize("y", on)
 extern float D_001D27B0, D_00329234, D_002F7790, D_002F7788, D_001D4210, D_002F77A4, D_002F7780, D_001D5724, D_001D29E0, D_001D27B8;
 void func_00066C20(void)
