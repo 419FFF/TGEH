@@ -18,4 +18,6 @@ struct Thrown {
   bool flag;
 };
 
+float func_00014A30(int origin, int basis, float *direction, float angle, float *output, float gravity);
+
 #endif
