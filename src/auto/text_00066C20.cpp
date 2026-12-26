@@ -3,6 +3,14 @@
 
 extern "C" void* __cdecl memset(void*,int,unsigned int);
 
+/* A loaded texture; refs counts its users. */
+struct Texture {
+  char unk_0x0[0x2a];
+  short refs;
+
+  void Release() { --refs; }
+};
+
 /* Clamps v to 0..1 and eases it out. */
 static __forceinline void ClampEase(float &v) {
   if (v > 1.0f)
