@@ -109,8 +109,9 @@ void _func_001275D0(char *p)
         func_0013ADF0(*q);
         *q = 0;
       } else {
-        float v = *(float *)(q + 0x20) * 0.5f;
-        *(float *)(q + 0x20) = v;
+        double d = *(float *)(q + 0x20) * 0.5f;
+        float v = (float)d;
+        *(float *)(q + 0x20) = (float)d;
         if (v < D_001D27B8) {
           func_0013AC00(*q, 0.0f);
         } else {
