@@ -42,7 +42,7 @@ extern "C++" void func_0009D8D0(int);
 extern "C++" void func_0009D9E0(int);
 extern "C++" void func_000D3550(void);
 extern "C++" void func_00110060(int, void *);
-extern "C++" void func_001105E0(int, void *, int);
+extern "C++" void func_001105E0(int, void *, float);
 extern "C++" void func_00110000(int);
 
 /* Moves a model to the root's position, lowered to the floor (func_000D3780 inlined). */
@@ -100,7 +100,7 @@ void func_000D3A60(void)
   int func_0011F890(const char *, void *);
   void func_0011FD30(int, int);
   int func_001031C0(int, const char *);
-  void func_001031A0(int, int);
+  void func_001031A0(int, float);
   void func_00103990(int, int);
   void func_00105280(void);
   void func_001052C0(void);
@@ -194,9 +194,9 @@ void func_000D3A60(void)
   D_0031B7CC = *func_0009C7A0(D_0031ACB4, "HorseshoeAccel", 0);
   func_000A29C0(1);
   func_000A2810();
-  D_0031B7DC = 0;
-  D_0031B7D8 = 0;
-  D_0031B7C4 = 0;
+  *(float *)&D_0031B7DC = 0.0f;
+  *(float *)&D_0031B7D8 = 0.0f;
+  *(float *)&D_0031B7C4 = 0.0f;
   D_0031ADB8 = 0;
   D_0031ADDC = 0;
   D_0031ADD8 = 0;
@@ -206,7 +206,7 @@ void func_000D3A60(void)
   D_0031ACA0 = 0;
   func_0012E750(D_0031ADA0);
   func_0002D7B0(D_00307DF8, 1);
-  D_0031151E |= 2;
+  *(unsigned short *)&D_0031151E |= 2;
   D_002EECA0 = 0;
   func_0009C1F0(D_0031ACB0, -1);
 
@@ -216,8 +216,8 @@ void func_000D3A60(void)
   light.type = 1;
   light.unk_0x14 = 0;
   light.unk_0x18 = 1.0f;
-  light.unk_0x1c = 0;
-  light.unk_0x20 = 0;
+  *(float *)&light.unk_0x1c = 0.0f;
+  *(float *)&light.unk_0x20 = 0.0f;
   light.r = 1.0f;
   light.g = 1.0f;
   light.b = 1.0f;
