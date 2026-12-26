@@ -24,6 +24,24 @@ extern int D_003251A8;
 
 #define SLOT(sym, i) (*(int *)((char *)&(sym) + (i) * 0x1f0))
 
+/* one of the four racers func_000BBB90 sets up */
+struct RacerObject { char pad00[0x14]; char unk14; char pad15[0x17]; int node; };
+struct Racer {
+  float speed;
+  int pad04[3];
+  float matrix[16];
+  RacerObject *root, *unk54, *unk58, *unk5C, *unk60, *unk64;
+  float unk68[4];
+  float unk78[4];
+  int unk88, unk8C;
+  int pad90[4];
+  int unkA0, unkA4;
+  int padA8[39];
+  float unk144, unk148, unk14C;
+  int unk150, unk154, unk158;
+  int pad15C[37];
+};
+
 #pragma optimize("y", on)
 void func_000BBB90(void)
 {
