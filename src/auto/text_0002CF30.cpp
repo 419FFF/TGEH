@@ -16,6 +16,11 @@ struct WalkPath { unsigned int count; WalkVec4 *nodes; char closed; };
 struct WalkAnim { float start, end, rate; };
 struct CurveEnds { WalkVec2 from, to, fromDir, toDir; float radius; };
 struct CurvePoint { WalkVec3 side, dir; WalkVec2 pos; };
+static __forceinline void evalWalkPath(WalkPath *path, float node, WalkVec3 *pos, WalkVec3 *dir)
+{
+  void func_00048430(WalkPath *, float *, WalkVec3 *, WalkVec3 *, float, int);
+  func_00048430(path, &node, pos, dir, 0, 3);
+}
 struct WalkFrame {
   WalkVec3 drift;
   union { CurveEnds ends; CurvePoint point; };
