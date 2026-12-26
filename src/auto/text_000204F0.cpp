@@ -455,6 +455,7 @@ void func_00021140(int o)
   float func_00131760(...);
   int func_00020F20(...);
   int obj = o;
+  int **slot = (int **)(o + 0x110);
   int *s;
   float *f;
   float r;
@@ -462,9 +463,9 @@ void func_00021140(int o)
   float *g;
 
   func_00116800(D_00307D04);
-  *(int *)(obj + 0x110) = func_00116A90(0xd0, 1, 1);
+  *slot = (int *)func_00116A90(0xd0, 1, 1);
   func_00116820();
-  s = *(int **)(obj + 0x110);
+  s = *slot;
   f = (float *)s;
   memset(s, 0, 0xd0);
   func_0009D110(obj, s + 4);
