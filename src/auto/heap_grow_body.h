@@ -201,7 +201,10 @@
       }
     }
   }
-  if ((flags & 8) && size > oldSize)
+#ifndef TAIL_TEST
+#define TAIL_TEST size > oldSize
+#endif
+  if ((flags & 8) && TAIL_TEST)
     memset((char *)(busy + 1) + oldSize, 0, size - oldSize);
   busy->Flags = (busy->Flags & 0x1f) | ((unsigned char)(flags >> 4) & 0xe0);
   return 1;
