@@ -96,21 +96,15 @@ void func_0006F990(void)
     __declspec(align(16)) float mtx[16];
     __declspec(align(16)) float view[16];
     unsigned int i;
-    int obj = *(int *)(*(int *)(D_00307DF8 + 0x110) + 0x210);
+    int s = *(int *)(D_00307DF8 + 0x110);
 
-    if (obj != 0) {
-        if (D_002FA05C != 0) {
-            if ((*(unsigned char *)(obj + 0x20) & 1) != 0)
-                SetFade6F990(2, 1.0f, 0.15f);
-        } else {
-            unsigned short flag = *(volatile unsigned short *)(obj + 0x20) & 1;
-            if (flag == 0 && D_001E3CD8 != 1) {
-                D_002FA080 = 0.0f;
-                D_001E3CD8 = 1;
-                D_002FA060 = 0.15f;
-            }
-            if (flag) return;
-        }
+    if (*(int *)(s + 0x210) != 0) {
+        if (D_002FA05C != 0 && (*(unsigned short *)(*(int *)(s + 0x210) + 0x20) & 1) != 0)
+            SetFade6F990(2, 1.0f, 0.15f);
+        else if (D_002FA05C == 0 && (*(unsigned short *)(*(int *)(s + 0x210) + 0x20) & 1) == 0)
+            SetFade6F990(1, 0.0f, 0.15f);
+        else if (D_002FA05C == 0 && (*(unsigned short *)(*(int *)(s + 0x210) + 0x20) & 1) != 0)
+            return;
         func_000688D0();
         if (D_002FA058 != 0) {
             func_00110330(D_002FA068, 0);
