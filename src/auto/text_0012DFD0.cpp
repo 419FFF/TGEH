@@ -1170,15 +1170,14 @@ void func_00130620(float *m, float *a, float *b, int p)
   d.z = b[2] - a[2];
   up[0] = 0.0f;
   up[1] = 1.0f;
+  int *pz = (int *)&d.z;
   up[2] = 0.0f;
-  ((int *)dir)[2] = *(int *)&d.z;
+  ((int *)dir)[2] = *pz;
   dir[0] = d.x;
   dir[1] = d.y;
   Vec4W *v = (Vec4W *)m;
   volatile float *vm = m, *vu = up, *vd = dir;
-  m[0] = vu[1] * dir[2] - vu[2] * ((Vec4W *)m)[2].y;
-  m[1] = vu[2] * dir[0] - vd[2] * up[0];
-  m[2] = vd[1] * up[0] - vu[1] * dir[0];
+  v[0].SetCrossV(v[1], v[2]);
   up[0] = m[2] * dir[1] - vm[1] * dir[2];
   up[1] = vm[0] * dir[2] - vd[0] * m[2];
   up[2] = vm[1] * dir[0] - vd[1] * m[0];
