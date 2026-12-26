@@ -36,7 +36,6 @@ void func_0009C300(void)
   int func_00116FB0(...);
   unsigned int total;
   unsigned int i, j, k, n;
-  struct Raw { int w0; short s4, s6; int w2, w3, w4, w5; };
 
   total = 0;
   for (i = 1; i < D_003104B4; i++) {
@@ -66,14 +65,7 @@ void func_0009C300(void)
           if (type == 2) {
             e->items = &D_0030BFE0[n];
             for (i = 0; i < e->count; i++) {
-              SoundItem *src = &old[i];
-              SoundItem *dst = &D_0030BFE0[n];
-              *(volatile int *)&dst->unk0 = src->unk0;
-              *(int *)&dst->unk4 = *(int *)&src->unk4;
-              dst->unk8 = src->unk8;
-              dst->unkC = src->unkC;
-              dst->unk10 = src->unk10;
-              dst->unk14 = src->unk14;
+              D_0030BFE0[n] = old[i];
               D_0030BFE0[n].unk0 = func_001053E0(D_00307D18, old[i].unk0);
               if (old[i].unk6 == 1) {
                 D_0030BFE0[n].unk8 = func_001053E0(D_00307D18, old[i].unk8);
