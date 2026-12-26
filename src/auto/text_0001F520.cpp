@@ -57,8 +57,8 @@ struct EnemyState {
 };
 struct EnemyObject {
   char pad0[0x10];
-  unsigned char flags;
-  char pad11[0x1b];
+  unsigned int flags;
+  char pad14[0x18];
   int model;
   char pad30[0x34];
   char anim[0x84];
@@ -135,271 +135,221 @@ float standIn_0001F630(int param_1)
   return d;
 }
 
-void func_0001F710(int param_1)
+void func_0001F710(EnemyObject *obj)
 {
-int func_001100A0(...);
-extern undefined4 g_player;
-int func_0001F630(...);
-extern undefined4 D_001D3200;
-int func_0012F7A0(...);
-extern undefined D_00307D6C;
-int func_00045D00(...);
-int func_00045C20(...);
-int func_000463C0(...);
-int anim_play(...);
-int func_00046EB0(...);
-extern undefined4 D_001E461C;
-int func_0004F290(...);
-int enemy_sense_player(...);
-int anim_is_playing(...);
-int func_000471B0(...);
-int func_0004F910(...);
-int func_0004ECC0(...);
-int func_00047510(...);
-int func_000A1D10(...);
-extern undefined D_0000FFFF;
-int angle_to_player(...);
-int func_00012070(...);
-extern undefined4 D_001D29E0;
-extern undefined4 D_001D29DC;
-int func_000A1F50(...);
-int func_00047040(...);
-int func_00110060(...);
-int func_000124E0(...);
-int func_00056C00(...);
-int func_0004F1D0(...);
-int func_00046F90(...);
-int func_000120B0(...);
-extern undefined4 D_001D2F24;
-int func_0012F120(...);
-int func_000475E0(...);
-int func_0004F0F0(...);
-int func_001105E0(...);
-int func_0004ED30(...);
-int func_00011D40(...);
-extern undefined4 D_001D31F8;
-int func_0004F310(...);
-int iVar1;
-undefined4 *puVar2;
-bool bVar3;
-char cVar4;
-uint uVar5;
-int iVar6;
-longdouble lVar7;
-longdouble lVar8;
-bool local_79;
-undefined4 local_74;
-undefined4 local_70;
-undefined4 local_6c;
-undefined4 local_68;
-undefined4 local_64;
-undefined4 local_60;
-undefined4 local_5c;
-float local_58;
-undefined1 local_50 [76];
+  extern EnemyObject *D_00307DF8;
+  extern char D_00307D6C;
+  extern float D_001E461C;
+  void func_001100A0(int, EnemyMatrix **);
+  void func_00110060(int, EnemyMatrix *);
+  void func_0012F7A0(EnemyVec *, EnemyMatrix *);
+  void func_00045D00(EnemyPath *, EnemyVec *);
+  void func_00045C20(EnemyPath *, int, bool);
+  int func_000463C0(EnemyPath *, EnemyVec *, float);
+  void func_00046EB0(EnemyPath *, float, float, float, float, EnemyVec *);
+  void func_00046F90(EnemyPath *, float, float, float, float, int);
+  bool func_000471B0(EnemyPath *, EnemyVec *, int);
+  void func_00047040(EnemyPath *);
+  float func_00047510(float, float);
+  unsigned int func_00047960(EnemyObject *, char *, float, float, int, int);
+  void func_000A22B0(char *, int, int, int, float, float);
+  int func_000A2370(char *);
+  void func_000A1D10(EnemyAction *, int, int, int, float, float);
+  int func_000A1F50(EnemyAction *);
+  void func_0004F290(EnemyObject *);
+  int func_0004F910(EnemyObject *, EnemyState *, EnemyPath *);
+  void func_0004ECC0(EnemyObject *, EnemyState *);
+  float func_0004EF90(EnemyObject *);
+  float func_00012070(float, float);
+  void func_000124E0(EnemyObject *, EnemyMatrix *, float, float);
+  bool func_0004F1D0(EnemyObject *);
+  void func_000120B0(char *, float, int, int);
+  void func_00056C00(EnemyObject *, EnemyState *);
+  void func_0012F120(EnemyMatrix *);
+  void func_000475E0(EnemyMatrix *, EnemyVec *, EnemyVec *, float, EnemyVec *);
+  void func_0004F0F0(EnemyObject *, EnemyMatrix *, EnemyState *);
+  void func_001105E0(int, EnemyMatrix *, int);
+  void func_0004ED30(EnemyObject *, EnemyState *, bool);
+  float func_00011D40(EnemyObject *);
+  void func_0004F310(EnemyObject *, EnemyState *);
+  __declspec(align(16)) EnemyMatrix matrix;
+  EnemyState *s = obj->state;
+  EnemyMatrix *node;
+  EnemyVec target;
+  EnemyAnim *anim;
+  bool behind;
+  bool sensed;
 
-iVar1 = *(int *)(param_1 + 0x110);
-func_001100A0(*(undefined4 *)(g_player + 0x2c),&local_70);
-local_60 = *(undefined4 *)(g_player + 0xe8);
-local_5c = *(undefined4 *)(g_player + 0xec);
-local_58 = *(float *)(g_player + 0xf0);
-lVar7 = (longdouble)func_0001F630();
-bVar3 = lVar7 < (longdouble)D_001D3200;
-if (bVar3) {
-local_58 = *(float *)(iVar1 + 0x74) + *(float *)(iVar1 + 0x74) + local_58;
-}
-local_79 = !bVar3;
-func_0012F7A0(&local_60,local_70);
-local_74 = 0;
-switch(*(undefined4 *)(iVar1 + 0x98)) {
-case 0x65:
-if (D_00307D6C == '\0') {
-func_00045D00(*(undefined4 *)(iVar1 + 0x68),iVar1 + 0x138);
-func_00045C20(*(undefined4 *)(iVar1 + 0x68),1,bVar3);
-*(undefined4 *)(iVar1 + 0x174) = *(undefined4 *)(iVar1 + 0x158);
-iVar6 = func_000463C0(*(undefined4 *)(iVar1 + 0x68),&local_60,*(undefined4 *)(iVar1 + 0x74));
-if (iVar6 == 0) {
-puVar2 = *(undefined4 **)(iVar1 + 0x50);
-anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
-func_00046EB0(*(undefined4 *)(iVar1 + 0x68),**(undefined4 **)(iVar1 + 0x54),D_001E461C,
-*(undefined4 *)(iVar1 + 0x88),0x3f000000,&local_60);
-*(undefined4 *)(iVar1 + 0x98) = 0x66;
-}
-else {
-func_0004F290(param_1);
-puVar2 = *(undefined4 **)(iVar1 + 0x48);
-anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
-*(undefined4 *)(iVar1 + 0x98) = 100;
-}
-goto LAB_00002802;
-}
-break;
-case 0x66:
-if (D_00307D6C == '\0') {
-uVar5 = enemy_sense_player(param_1,iVar1 + 0x6c,*(undefined4 *)(iVar1 + 0x90),
-*(undefined4 *)(iVar1 + 0x84),1,0);
-local_74 = 1;
-iVar6 = anim_is_playing(param_1 + 100);
-if (iVar6 == 0) {
-puVar2 = *(undefined4 **)(iVar1 + 0x50);
-anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
-}
-cVar4 = func_000471B0(*(undefined4 *)(iVar1 + 0x68),iVar1 + 0x138,0);
-if (cVar4 != '\0') {
-if (((uVar5 & 4) != 0) && (local_79)) {
-*(undefined4 *)(iVar1 + 0x98) = 0x67;
-goto LAB_00002802;
-}
-if ((*(char *)(g_player + 0x175) != '\0') || ((uVar5 & 0x20) == 0)) {
-func_0004F290(param_1);
-*(undefined4 *)(iVar1 + 0x98) = 99;
-}
-}
-iVar6 = func_0004F910(param_1,iVar1,*(undefined4 *)(iVar1 + 0x68));
-if (0 < iVar6) {
-if (iVar6 < 3) {
-func_00045D00(*(undefined4 *)(iVar1 + 0x68),iVar1 + 0x138);
-func_00045C20(*(undefined4 *)(iVar1 + 0x68),1,!local_79);
-iVar6 = func_000463C0(*(undefined4 *)(iVar1 + 0x68),&local_60,
-*(undefined4 *)(iVar1 + 0x74));
-if (iVar6 == 0) {
-func_00046EB0(*(undefined4 *)(iVar1 + 0x68),**(undefined4 **)(iVar1 + 0x54),
-D_001E461C,*(undefined4 *)(iVar1 + 0x88),0x3f000000,&local_60);
-func_0004ECC0(param_1,iVar1);
-goto LAB_00002802;
-}
-func_0004F290(param_1);
-*(undefined4 *)(iVar1 + 0x98) = 99;
-}
-else if (iVar6 == 3) {
-lVar7 = (longdouble)
-func_00047510(*(undefined4 *)(*(int *)(iVar1 + 0x68) + 0x608),
-*(undefined4 *)(*(int *)(iVar1 + 0x68) + 0x610));
-*(float *)(iVar1 + 0x130) = (float)lVar7;
-*(undefined1 *)(iVar1 + 0x12d) = 1;
-*(undefined4 *)(iVar1 + 0x98) = 0x80;
-func_0004ECC0(param_1,iVar1);
-goto LAB_00002802;
-}
-}
-func_0004ECC0(param_1,iVar1);
-goto LAB_00002802;
-}
-break;
-case 0x67:
-if (D_00307D6C == '\0') {
-func_000A1D10(*(undefined4 *)(iVar1 + 600),1,10,((undefined *)&D_0000FFFF),0x42200000,0x3e4ccccd);
-*(undefined4 *)(iVar1 + 0x98) = 0x68;
-goto LAB_00002802;
-}
-break;
-case 0x68:
-if (D_00307D6C == '\0') {
-lVar7 = (longdouble)angle_to_player(param_1);
-lVar8 = (longdouble)func_00012070(*(undefined4 *)(iVar1 + 0x158),(float)lVar7);
-if (lVar8 <= (longdouble)D_001D29E0) {
-if ((longdouble)D_001D29DC <= lVar8) {
-*(float *)(iVar1 + 0x158) = (float)lVar7;
-}
-else {
-*(float *)(iVar1 + 0x158) = *(float *)(iVar1 + 0x158) - D_001D29E0;
-}
-}
-else {
-*(float *)(iVar1 + 0x158) = *(float *)(iVar1 + 0x158) + D_001D29E0;
-}
-iVar6 = func_000A1F50(*(undefined4 *)(iVar1 + 600));
-if (iVar6 == 0) {
-uVar5 = enemy_sense_player(param_1,iVar1 + 0x6c,*(undefined4 *)(iVar1 + 0x90),
-*(undefined4 *)(iVar1 + 0x84),1,0);
-if (((uVar5 & 4) == 0) || (bVar3)) {
-puVar2 = *(undefined4 **)(iVar1 + 0x50);
-anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
-func_00047040(*(undefined4 *)(iVar1 + 0x68));
-*(undefined4 *)(iVar1 + 0x98) = 0x66;
-}
-else {
-*(undefined4 *)(iVar1 + 0x98) = 0x67;
-}
-}
-else {
-func_00110060(*(undefined4 *)(param_1 + 0x2c),local_50);
-func_000124E0(param_1,local_50,**(undefined4 **)(iVar1 + 0x2c),0x41700000);
-}
-goto LAB_00002802;
-}
-break;
-default:
-func_00056C00(param_1,iVar1);
-goto LAB_00002802;
-case 0x6d:
-iVar6 = func_000A1F50(*(undefined4 *)(iVar1 + 0x254));
-if (iVar6 == 0) {
-*(undefined1 *)(param_1 + 0x175) = 0;
-func_00045D00(*(undefined4 *)(iVar1 + 0x68),iVar1 + 0x138);
-func_00045C20(*(undefined4 *)(iVar1 + 0x68),1,bVar3);
-*(undefined4 *)(iVar1 + 0x174) = *(undefined4 *)(iVar1 + 0x158);
-cVar4 = func_0004F1D0(param_1);
-if (cVar4 != '\0') {
-iVar6 = func_000463C0(*(undefined4 *)(iVar1 + 0x68),&local_60,*(undefined4 *)(iVar1 + 0x74)
-);
-if (iVar6 == 0) {
-puVar2 = *(undefined4 **)(iVar1 + 0x50);
-anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
-func_00046F90(*(undefined4 *)(iVar1 + 0x68),**(undefined4 **)(iVar1 + 0x54),D_001E461C,
-*(undefined4 *)(iVar1 + 0x88),0,0);
-*(undefined4 *)(iVar1 + 0x98) = 0x66;
-goto LAB_00002802;
-}
-func_0004F290(param_1);
-}
-puVar2 = *(undefined4 **)(iVar1 + 0x48);
-anim_play(param_1 + 100,2,*puVar2,puVar2[1],puVar2[2],0x3e4ccccd);
-*(undefined4 *)(iVar1 + 0x98) = 99;
-}
-goto LAB_00002802;
-case 0x81:
-*(byte *)(param_1 + 0x10) = *(byte *)(param_1 + 0x10) | 0x80;
-func_000A1D10(*(undefined4 *)(iVar1 + 0x25c),1,0,((undefined *)&D_0000FFFF),0x41c00000,0x3e4ccccd);
-func_000120B0(param_1 + 0x150,
-(float)*(ushort *)(**(int **)(*(int *)(iVar1 + 0x25c) + 0x10) + 0x1a) *
-D_001D2F24,0,0);
-*(undefined4 *)(iVar1 + 0x98) = 0x82;
-goto LAB_00002802;
-}
-func_0004F290(param_1);
-*(undefined4 *)(iVar1 + 0x98) = 99;
-LAB_00002802:
-iVar6 = *(int *)(iVar1 + 0x98);
-if ((((iVar6 == 0x65) || (iVar6 == 0x66)) || (iVar6 == 0x67)) || (iVar6 == 0x68)) {
-func_0012F120(local_50);
-local_6c = *(undefined4 *)(param_1 + 0xe8);
-local_64 = *(undefined4 *)(param_1 + 0xf0);
-local_68 = 0;
-func_000475E0(local_50,&local_6c,iVar1 + 0x138,*(undefined4 *)(iVar1 + 0x158),iVar1 + 0x144);
-func_0004F0F0(param_1,local_50,iVar1);
-func_001105E0(*(undefined4 *)(param_1 + 0x2c),local_50,1);
-if (*(int *)(iVar1 + 0x16c) != 0) {
-func_0004ED30(param_1,iVar1,local_74);
-}
-if (*(char *)(param_1 + 0x174) != '\0') {
-lVar7 = (longdouble)func_00011D40(param_1);
-if (lVar7 < (longdouble)D_001D31F8) {
-*(undefined1 *)(param_1 + 0x174) = 0;
-}
-else {
-func_0004F310(param_1,iVar1);
-}
-if (*(int *)(iVar1 + 0x98) != 0x81) {
-*(undefined4 *)(iVar1 + 0x98) = 0x6d;
-func_000A1D10(*(undefined4 *)(iVar1 + 0x254),1,0,((undefined *)&D_0000FFFF),0x41c00000,0);
-func_000120B0(param_1 + 0x150,
-(float)*(ushort *)(**(int **)(*(int *)(iVar1 + 0x254) + 0x10) + 0x1a) *
-D_001D2F24,1,1);
-}
-}
-}
-return;
+  func_001100A0(D_00307DF8->model, &node);
+  target.x = D_00307DF8->pos.x;
+  target.y = D_00307DF8->pos.y;
+  target.z = D_00307DF8->pos.z;
+  if (func_0001F630((int)obj) >= 0.707f) {
+    behind = true;
+  } else {
+    behind = false;
+    target.z += s->radius * 2.0f;
+  }
+  func_0012F7A0(&target, node);
+  sensed = false;
+  switch (s->state) {
+  case 0x65:
+    if (D_00307D6C) {
+      func_0004F290(obj);
+      s->state = 0x63;
+      break;
+    }
+    func_00045D00(s->path, &s->goal);
+    func_00045C20(s->path, 1, !behind);
+    s->lastHeading = s->heading;
+    if (!func_000463C0(s->path, &target, s->radius)) {
+      anim = s->runAnim;
+      func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+      func_00046EB0(s->path, *s->runSpeed, D_001E461C, s->turnRate, 0.5f, &target);
+      s->state = 0x66;
+    } else {
+      func_0004F290(obj);
+      anim = s->walkAnim;
+      func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+      s->state = 0x64;
+    }
+    break;
+  case 0x66: {
+    if (D_00307D6C) {
+      func_0004F290(obj);
+      s->state = 0x63;
+      break;
+    }
+    unsigned int senses = func_00047960(obj, s->senses, s->sight, s->hearing, 1, 0);
+    sensed = true;
+    if (!func_000A2370(obj->anim)) {
+      anim = s->runAnim;
+      func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+    }
+    if (func_000471B0(s->path, &s->goal, 0)) {
+      if ((senses & 4) && behind) {
+        s->state = 0x67;
+        break;
+      }
+      if (D_00307DF8->hidden || !(senses & 0x20)) {
+        func_0004F290(obj);
+        s->state = 0x63;
+      }
+    }
+    switch (func_0004F910(obj, s, s->path)) {
+    case 3:
+      s->targetHeading = func_00047510(s->path->dir.x, s->path->dir.z);
+      s->fastTurn = 1;
+      s->state = 0x80;
+      break;
+    case 1:
+    case 2:
+      func_00045D00(s->path, &s->goal);
+      func_00045C20(s->path, 1, !behind);
+      if (!func_000463C0(s->path, &target, s->radius)) {
+        func_00046EB0(s->path, *s->runSpeed, D_001E461C, s->turnRate, 0.5f, &target);
+      } else {
+        func_0004F290(obj);
+        s->state = 0x63;
+      }
+      break;
+    }
+    func_0004ECC0(obj, s);
+    break;
+  }
+  case 0x67:
+    if (D_00307D6C) {
+      func_0004F290(obj);
+      s->state = 0x63;
+      break;
+    }
+    func_000A1D10(s->attack, 1, 10, 0xffff, 40.0f, 0.2f);
+    s->state = 0x68;
+    break;
+  case 0x68: {
+    if (D_00307D6C) {
+      func_0004F290(obj);
+      s->state = 0x63;
+      break;
+    }
+    float heading = func_0004EF90(obj);
+    float turn = func_00012070(s->heading, heading);
+    if (turn > 0.1f)
+      s->heading += 0.1f;
+    else if (turn < -0.1f)
+      s->heading -= 0.1f;
+    else
+      s->heading = heading;
+    if (!func_000A1F50(s->attack)) {
+      if ((func_00047960(obj, s->senses, s->sight, s->hearing, 1, 0) & 4) && behind) {
+        s->state = 0x67;
+      } else {
+        anim = s->runAnim;
+        func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+        func_00047040(s->path);
+        s->state = 0x66;
+      }
+    } else {
+      func_00110060(obj->model, &matrix);
+      func_000124E0(obj, &matrix, *s->reach, 15.0f);
+    }
+    break;
+  }
+  case 0x6d:
+    if (!func_000A1F50(s->fade)) {
+      obj->hidden = 0;
+      func_00045D00(s->path, &s->goal);
+      func_00045C20(s->path, 1, !behind);
+      s->lastHeading = s->heading;
+      if (func_0004F1D0(obj)) {
+        if (!func_000463C0(s->path, &target, s->radius)) {
+          anim = s->runAnim;
+          func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+          func_00046F90(s->path, *s->runSpeed, D_001E461C, s->turnRate, 0.0f, 0);
+          s->state = 0x66;
+          break;
+        }
+        func_0004F290(obj);
+      }
+      anim = s->walkAnim;
+      func_000A22B0(obj->anim, 2, anim->start, anim->end, anim->rate, 0.2f);
+      s->state = 0x63;
+    }
+    break;
+  case 0x81:
+    obj->flags |= 0x80;
+    func_000A1D10(s->vanish, 1, 0, 0xffff, 24.0f, 0.2f);
+    func_000120B0(obj->fader, (float)(*s->vanish->clip)->frames * (1.0f / 24.0f), 0, 0);
+    s->state = 0x82;
+    break;
+  default:
+    func_00056C00(obj, s);
+    break;
+  }
+
+  if (s->state == 0x65 || s->state == 0x66 || s->state == 0x67 || s->state == 0x68) {
+    func_0012F120(&matrix);
+    EnemyVec pos;
+    pos.x = obj->pos.x;
+    pos.z = obj->pos.z;
+    pos.y = 0.0f;
+    func_000475E0(&matrix, &pos, &s->goal, s->heading, &s->offset);
+    func_0004F0F0(obj, &matrix, s);
+    func_001105E0(obj->model, &matrix, 1);
+    if (s->weapon)
+      func_0004ED30(obj, s, sensed);
+    if (obj->shadow) {
+      if (func_00011D40(obj) >= 0.00001)
+        func_0004F310(obj, s);
+      else
+        obj->shadow = 0;
+      if (s->state != 0x81) {
+        s->state = 0x6d;
+        func_000A1D10(s->fade, 1, 0, 0xffff, 24.0f, 0.0f);
+        func_000120B0(obj->fader, (float)(*s->fade->clip)->frames * (1.0f / 24.0f), 1, 1);
+      }
+    }
+  }
 }
 
 void func_0001FEC0(int param_1)
