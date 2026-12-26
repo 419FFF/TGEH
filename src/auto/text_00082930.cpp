@@ -38,9 +38,10 @@ void func_00082930(int *p, int *q)
     for (i = 0; i < 20; i++) {
       angle = (float)k * D_001D29E0 * D_001D27AC;
       speed = (func_00131760() * D_001D29D8 + D_001D2C00) * D_001D31C8;
-      particles->points[i].x = func_00131230(angle) * speed;
-      particles->points[i].y = (func_00131760() + D_001D27B0) * 2.0f;
-      particles->points[i].z = func_00131250(angle) * speed;
+      Point *&points = particles->points;
+      points[i].x = func_00131230(angle) * speed;
+      points[i].y = (func_00131760() + D_001D27B0) * 2.0f;
+      points[i].z = func_00131250(angle) * speed;
       k++;
       if (k == 10)
         k = 0;
@@ -52,12 +53,13 @@ void func_00082930(int *p, int *q)
     func_0011CF30((char *)p + 0x54, 0x42b40000, 0x42b40000);
     return;
   }
+  Point *&points = particles->points;
   for (i = 0; i < 20; i++) {
     angle = (float)k * D_001D29E0 * D_001D27AC;
     speed = (func_00131760() * D_001D29D8 + D_001D2C00) * D_001D2A2C;
-    particles->points[i].x = func_00131230(angle) * speed;
-    particles->points[i].y = func_00131760() + D_001D27B0;
-    particles->points[i].z = func_00131250(angle) * speed;
+    points[i].x = func_00131230(angle) * speed;
+    points[i].y = func_00131760() + D_001D27B0;
+    points[i].z = func_00131250(angle) * speed;
     k++;
     if (k == 10)
       k = 0;
