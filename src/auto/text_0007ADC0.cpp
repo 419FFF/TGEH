@@ -64,46 +64,29 @@ void _func_0007ADC0(int *param_1, int param_2)
 
 void _func_0007AF50(int s, int arg)
 {
-  extern int D_001E4618;
-  extern float D_001D290C, D_001D27B0, D_001D65B0, D_001D27B8;
+  struct Elem { char pad_0[0x20]; float unk_0x20; char pad_24[0x10]; float unk_0x34; char pad_38[0x20]; };
+  struct Obj { char pad_0[0x4c]; int unk_0x4c; char pad_50[0x10c]; unsigned int count; Elem *items; };
+  extern unsigned int D_001E4618;
   extern char D_002FA6D4;
   extern int D_002FA6C8, D_0030809C;
   int func_000F8F40(...); int func_00110420(...); int func_00110480(...);
+  Obj *o = (Obj *)s;
   bool b = false;
-  unsigned int u;
-  int o;
-  if (*(int *)(s + 0x4c) == 0) {
-    u = 0;
-    if (*(unsigned int *)(s + 0x15c) > 0) {
-      o = 0;
-      do {
-        if (D_001D27B8 != *(float *)(*(int *)(s + 0x160) + 0x20 + o)) b = true;
-        float d = (float)D_001E4618;
-        if (D_001E4618 < 0) d = d + D_001D290C;
-        float *p = (float *)(*(int *)(s + 0x160) + 0x34 + o);
-        u++;
-        o += 0x58;
-        *p = *p - (float)((double)D_001D27B0 / d) * D_001D65B0;
-      } while (u < *(unsigned int *)(s + 0x15c));
-      if (b) return;
+  unsigned int i;
+  if (o->unk_0x4c == 0) {
+    for (i = 0; i < o->count; i++) {
+      if (o->items[i].unk_0x20 != 0.0f) b = true;
+      o->items[i].unk_0x34 -= (1.0f / D_001E4618) * 980.0f;
     }
-    int r = func_000F8F40(arg);
-    func_00110420(*(int *)(r + 0xe0), D_002FA6C8);
-    func_00110480(D_0030809C, D_002FA6C8, 8);
-    D_002FA6D4 = 0;
-    return;
-  }
-  u = 0;
-  if (*(unsigned int *)(s + 0x15c) > 0) {
-    o = 0;
-    do {
-      float d = (float)D_001E4618;
-      float *p = (float *)(*(int *)(s + 0x160) + 0x34 + o);
-      if (D_001E4618 < 0) d = d + D_001D290C;
-      u++;
-      o += 0x58;
-      *p = *p - (float)((double)D_001D27B0 / d) * D_001D65B0;
-    } while (u < *(unsigned int *)(s + 0x15c));
+    if (!b) {
+      int r = func_000F8F40(arg);
+      func_00110420(*(int *)(r + 0xe0), D_002FA6C8);
+      func_00110480(D_0030809C, D_002FA6C8, 8);
+      D_002FA6D4 = 0;
+    }
+  } else {
+    for (i = 0; i < o->count; i++)
+      o->items[i].unk_0x34 -= (1.0f / D_001E4618) * 980.0f;
   }
 }
 
