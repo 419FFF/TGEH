@@ -1024,7 +1024,15 @@ struct Vec4W
     out.y = z * b.x - x * b.z;
     out.z = x * b.y - y * b.x;
   }
-  __forceinline void SetCross(const Vec4W &a, const Vec4W &b)
+      /* operands read through volatile keep the x87 load order */
+    __forceinline void SetCrossV(const Vec4W &a, const Vec4W &b)
+    {
+        volatile const Vec4W &va = a, &vb = b;
+        x = va.y * b.z - va.z * b.y;
+        y = va.z * b.x - vb.z * a.x;
+        z = vb.y * a.x - va.y * b.x;
+    }
+    __forceinline void SetCross(const Vec4W &a, const Vec4W &b)
   {
     x = a.y * b.z - a.z * b.y;
     y = a.z * b.x - a.x * b.z;
@@ -1167,8 +1175,13 @@ void func_00130620(float *m, float *a, float *b, int p)
   dir[0] = d.x;
   dir[1] = d.y;
   Vec4W *v = (Vec4W *)m;
-  v[0].SetCross(v[1], v[2]);
-  v[1].SetCross(v[2], v[0]);
+  volatile float *vm = m, *vu = up, *vd = dir;
+  m[0] = vu[1] * dir[2] - vu[2] * ((Vec4W *)m)[2].y;
+  m[1] = vu[2] * dir[0] - vd[2] * up[0];
+  m[2] = vd[1] * up[0] - vu[1] * dir[0];
+  up[0] = m[2] * dir[1] - vm[1] * dir[2];
+  up[1] = vm[0] * dir[2] - vd[0] * m[2];
+  up[2] = vm[1] * dir[0] - vd[1] * m[0];
   func_0012EA60(m);
   func_0012EA60(up);
   func_0012EA60(dir);
