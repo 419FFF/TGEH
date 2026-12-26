@@ -421,8 +421,6 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   }
   else
   {
-    busy->Size = (unsigned short)index;
-    busy->unk6[0] = (unsigned char)((index << 4) - size);
     split = busy + index;
     split->PreviousSize = (unsigned short)index;
     split->SegmentIndex = busy->SegmentIndex;
