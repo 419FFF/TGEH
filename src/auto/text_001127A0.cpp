@@ -5,6 +5,8 @@
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 #include "box_corners.h"
+template <int N> struct Fence { static __forceinline void Run() { _ReadWriteBarrier(); Fence<N - 1>::Run(); } };
+template <> struct Fence<0> { static __forceinline void Run() {} };
 
 struct SkelMtx_00113430 { float _11, _12, _13, _14, _21, _22, _23, _24, _31, _32, _33, _34, _41, _42, _43, _44;
   __forceinline void operator=(const SkelMtx_00113430 &o) {
