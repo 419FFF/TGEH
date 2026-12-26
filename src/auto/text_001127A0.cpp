@@ -368,9 +368,11 @@ void func_00113430(SkelSrc_00113430 *p)
   for (unsigned int m = 0; m < s->count; m++) {
     int idx = s->order[m];
     int parent = s->nodes[idx].parent;
-    s->nodes[idx].m30 = p->nodes[idx].m40;
-    s->nodes[idx].m70 = p->nodes[idx].m80;
-    s->nodes[idx].mb0 = p->nodes[idx].m40;
+    int off = idx * 0x110, off2;
+    s->nodes[idx].m30 = *(SkelMtx_00113430 *)((char *)p->nodes + off + 0x40);
+    s->nodes[idx].m70 = *(SkelMtx_00113430 *)((char *)p->nodes + off + 0x80);
+    off2 = parent != -1 ? idx * 0x110 : idx * 0x110;
+    s->nodes[idx].mb0 = *(SkelMtx_00113430 *)((char *)p->nodes + off2 + 0x40);
     if (parent != -1)
       func_0012F2E0(&s->nodes[idx].mb0, &s->nodes[parent].m70);
   }
