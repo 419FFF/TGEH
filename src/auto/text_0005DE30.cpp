@@ -98,9 +98,10 @@ char func_0005DE30(void)
         func_0012EA60(&v154);
         func_0012ECA0(&v154, D_001D314C + D_002EEE68);
         func_0012E650(&g_cameraPosition, &v154);
-        changed |= 1;
+        changed = 1;
         moved = changed;
       }
+      if (changed) _ReadWriteBarrier(); else _ReadWriteBarrier();
     }
     D_0032F710.End();
   } while (cnt != 0 && ++pass <= 10 && changed);
