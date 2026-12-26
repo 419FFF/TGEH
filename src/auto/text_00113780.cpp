@@ -178,6 +178,27 @@ static __forceinline bool isFlat(int *p)
     }
     return i >= (unsigned int)p[1];
 }
+static __forceinline void BuildStripBatches(int *p)
+{
+    unsigned int k;
+    for (k = 0; k < (unsigned int)p[2]; k++) {
+        unsigned int start = k * 0x100;
+        unsigned int n = start + 0x100;
+        if (n > (unsigned int)p[1]) n = p[1];
+        *(int *)(p[5] + (*p + k * 0x40) * 4) =
+            func_00129CA0(n - start, p[4] + start * 0x40, *(unsigned char *)(p + 3));
+    }
+}
+static __forceinline bool CheckStripTriangles(int *p)
+{
+    unsigned int i;
+    for (i = 0; i < (unsigned int)p[1]; i++) {
+        if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40, (char *)p[4] + i * 0x40 + 0x10)) > D_001D314C) break;
+        if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x10, (char *)p[4] + i * 0x40 + 0x20)) > D_001D314C) break;
+        if (func_00131210(func_0012E8C0((char *)p[4] + i * 0x40 + 0x20, (char *)p[4] + i * 0x40)) > D_001D314C) break;
+    }
+    return i >= (unsigned int)p[1];
+}
 void func_00113B20(int *p)
 {
     unsigned int i;
@@ -192,7 +213,8 @@ void func_00113B20(int *p)
             if (i >= (unsigned int)p[1]) *(char *)(p + 3) = 1;
         }
         unsigned int count;
-        for (k = 0; count = p[2], k < count; k++) {
+        if (*(char *)(p + 3)) count = p[2]; else count = p[2];
+        for (k = 0; k < count; k++, count = p[2]) {
             unsigned int start = k * 0x100;
             unsigned int n = start + 0x100;
             if (n > (unsigned int)p[1]) n = p[1];
