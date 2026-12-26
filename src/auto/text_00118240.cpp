@@ -11,13 +11,39 @@ extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" unsigned int strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
 #pragma intrinsic(strlen, strcpy)
-extern int D_001DF278;
-extern char D_001DF27C;
-extern int func_00131A10(char*);
+extern "C" char *strcat(char *, const char *);
+#pragma intrinsic(strcat)
+struct MeshVec2 { float x, y; };
+struct MeshVec3 { float x, y, z; };
+struct MeshLayer { void *tex[4]; char pad10[0x54]; };
+struct MeshShader { int type; int alpha; char pad8[0x24]; int blend; char pad30[0x24]; MeshLayer layers[1]; };
+struct MeshGeom {
+  int unk0; int texture; int unk8; unsigned int vertexCount;
+  void *vertices, *x14, *x18, *x1c, *x20, *x24, *x28;
+  int x2c; void *x30; unsigned int indexCount; void *indices;
+  int x3c, x40; unsigned int stripCount; void **strips;
+};
+struct MeshPart {
+  MeshGeom *geom; int flags; char pad8[0x80];
+  MeshVec2 x88, x90, x98, xa0;
+  unsigned int layerCount; int xac; MeshShader *shader; int xb4;
+};
+struct MeshModel {
+  unsigned int partCount; unsigned short opaqueCount; unsigned short pad6; int x8, xc;
+  MeshPart *parts; unsigned int flags; MeshVec3 x18, x24; int x30; unsigned int welded;
+};
+struct ModelEnt {
+  int x0; int texture; MeshVec2 x8, x10, x18, x20; int x28; int x2c;
+};
+struct Model {
+  unsigned int flags; unsigned short count; unsigned short opaqueCount; ModelEnt *ents; int collision;
+  MeshVec3 x10; int x1c; int x20; MeshVec3 x24; int x30;
+};
+extern char D_003268D4;
+extern bool func_00131A10(char*);
 extern void func_00117100(void);
 extern int func_00126120(char*);
-extern int func_00126180(int);
-#pragma optimize("y", off)
+extern void *func_00126180(int);
 char* func_00118240(char *arg) {
     char local[267];
     char *d=local;
