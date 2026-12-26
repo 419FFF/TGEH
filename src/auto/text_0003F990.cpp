@@ -176,44 +176,38 @@ void func_00040390(int param_1)
 
   D_002EEAAC = 0;
   D_002EE7CC = func_00131250(0x3f44980a);
-  D_002EEA84 = D_002EEA80 = D_002EEA7C = D_002EEA78 = D_002EEA74 = D_002EEA70 = D_002EEA6C = D_002EEA68 = D_002EEA64 = D_002EEA60 = 0;
+  int self = *(volatile int *)&param_1;
   D_002F82F4 = 0x3f44980a;
+  memset(&D_002EEA60, 0, 40);
   func_00116800(D_00307D04);
-  *(int *)(param_1 + 0x110) = func_00116A90(0x460, 1, 1);
+  *(int *)(self + 0x110) = func_00116A90(0x460, 1, 1);
+  param_1 = self;
   func_00116820();
   D_002EEAA2 = 0;
   D_002EEAA3 = 0;
   D_002EEAA4 = 0;
-  *(int *)(param_1 + 0x184) = 0;
-  *(int *)(param_1 + 0x188) = 0;
-  *(int *)(param_1 + 0x18c) = 0;
-  *(int *)(param_1 + 0x190) = 0;
-  *(int *)(param_1 + 0x194) = 0;
-  *(int *)(param_1 + 0x198) = 0;
+  for (t = 0; t < 6; t++)
+    ((int *)(param_1 + 0x184))[t] = 0;
   *(int *)(param_1 + 0x1a0) = 0;
   *(int *)(param_1 + 0x17c) = 0x3f800000;
   *(int *)(param_1 + 0x180) = 0x3f800000;
-  *(int *)(param_1 + 0x19c) = 0x3f800000;
-  *(int *)(param_1 + 0x1a4) = 0x3f800000;
+  for (t = 0; t < 2; t++)
+    ((int *)(param_1 + 0x19c))[t * 2] = 0x3f800000;
   o = *(int **)(param_1 + 0x110);
   memset(o, 0, 0x460);
   o[0] = 2;
-  o[0x26] = 0;
-  o[0x27] = 0;
-  o[0x28] = 0;
-  o[0x2c] = 0;
-  o[0x2d] = 0;
-  o[0x2e] = 0;
+  for (t = 0; t < 3; t++)
+    o[0x26 + t] = 0;
+  for (t = 0; t < 3; t++)
+    o[0x2c + t] = 0;
   *(char *)((char *)o + 0x1a0) = 0;
   *(char *)((char *)o + 0x1a1) = 0;
   func_0003FC90(param_1, o);
   func_0002FD50(param_1);
   o[0x47] = 0;
   o[0x48] = 0x49742400;
-  o[0x49] = 0;
-  o[0x4a] = 0;
-  o[0x4b] = 0;
-  o[0x4c] = 0;
+  for (t = 0; t < 4; t++)
+    o[0x49 + t] = 0;
   o[0x77] = 0xbf800000;
   o[0x6e] = -1;
   *((char *)o + 0x1a2) = 0;
