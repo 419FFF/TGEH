@@ -190,7 +190,7 @@ void func_000E3430(void)
     }
 }
 
-#pragma optimize("y", off)
+#pragma optimize("y", on)
 void _func_000E34A0(int param_1, float *param_2)
 {
   int func_0012F120(...);
@@ -200,20 +200,18 @@ void _func_000E34A0(int param_1, float *param_2)
   int func_0012F7A0(...);
   int func_00068DA0(...);
   int func_001105E0(...);
-  float mat[16];
-  float v2[4];
-  float v1[4];
-  volatile float pos[3];
-  float rot[4];
+  __declspec(align(16)) float mat[16];
+  __declspec(align(16)) float rot[4];
+  __declspec(align(16)) float v1[3];
   float *obj;
   float t;
 
   func_0012F120(mat);
-  pos[0] = param_2[5];
-  pos[1] = param_2[6];
-  pos[2] = param_2[7];
-  func_0012ECD0(v1, 0xbf800000);
-  func_0012ECD0(v2, 0xbf800000);
+  ((int *)mat)[12] = ((int *)param_2)[5];
+  ((int *)mat)[13] = ((int *)param_2)[6];
+  ((int *)mat)[14] = ((int *)param_2)[7];
+  func_0012ECD0(&mat[8], 0xbf800000);
+  func_0012ECD0(&mat[0], 0xbf800000);
   *param_2 = D_001E461C + *param_2;
   t = (float)(func_00131230((*param_2 / param_2[2]) * D_001DC030) * param_2[1]);
   t = param_2[0xb] / *(float *)(param_1 + 0xb7c) * t;
@@ -232,12 +230,10 @@ void _func_000E34A0(int param_1, float *param_2)
     v1[0] = v1[0] + obj[0xc];
   }
   rot[3] = t;
-  func_0012F7A0(v1, rot);
+  func_0012F7A0(v1, mat);
   func_00068DA0(mat, rot, v1);
   func_001105E0(*(int *)((char *)*(float **)&param_2[4] + 0x2c), mat, 0);
 }
-
-#pragma optimize("y", on)
 void func_000E35C0(char *base, E35C0Node *target)
 {
   int func_00110000(...);
