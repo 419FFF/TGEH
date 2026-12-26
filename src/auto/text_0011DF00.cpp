@@ -64,7 +64,6 @@ template<int K> struct CurveSetterB {
       if (K > 11) _ReadWriteBarrier();
     }
     out[1] = p1 * 4.0f - (p0 * 3.0f + p2);
-    if (k + 1 == K) _ReadWriteBarrier();
     out[2] = p0;
   }
   static __forceinline void Set(int param_1, int param_2)
