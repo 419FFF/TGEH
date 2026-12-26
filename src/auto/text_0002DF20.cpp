@@ -3,6 +3,8 @@
 /* 8 functions from 0x0002DF20 to 0x0002ED28, found by Ghidra. */
 
 struct V3_2E070 { float x, y, z; };
+struct V4_2E300 { float x, y, z, w; };
+#define COPY_XYZ(d, s) d.x = *(float *)((s) + 0xe8); d.y = *(float *)((s) + 0xec); d.z = *(float *)((s) + 0xf0);
 struct Blk2DF20 { int d[0x118]; };
 extern Blk2DF20 _D_002ED780;
 extern char _D_002EDBF4, _D_002EDBF5, _D_00307D6C;
@@ -319,7 +321,6 @@ static __forceinline bool float_differs(const float &a, const float &b) { return
 
 void __cdecl _func_0002E300(int param_1)
 {
-    extern float D_001D27B8;
     __declspec(align(16)) float m[16];
     __declspec(align(16)) float v[4];
     int state = *(int *)(D_00307DF8 + 0x110);
@@ -347,8 +348,16 @@ void __cdecl _func_0002E300(int param_1)
     case 0x4b: {
         if (_func_00011D20(D_00307DF8) || _func_00011D20(obj))
             break;
-        float scale = hit_amount_2E300(obj);
-        if (D_001D27B8 != scale && _func_0007D5B0(obj)) {
+        float scale;
+        if (*(char *)(obj + 0x15) == 0x1a) {
+            int *info = *(int **)(obj + 0x110);
+            if (info[0x31c / 4] == 0)
+                scale = 0.0f;
+            else
+                scale = (float)info[0x31c / 4];
+        } else
+            scale = 1.0f;
+        if (scale != 0.0f && _func_0007D5B0(obj)) {
             HIT_BEGIN(0)
             *(float *)(D_00307DF8 + 0x16c) = scale;
             HIT_SEND()
