@@ -138,7 +138,7 @@ bool func_001127A0(float* inverse, float* extents, float* pose)
         func_0012F6D0(axes[i], inverse);
         func_0012EA60(axes[i]);
     }
-    for (step[0] = 0, step[1] = 0; step[1] != 0x24; step[1] += 0xc, step[0] += 0xc) {
+    for (memset(&step[0], 0, sizeof(step[0])), step[1] = 0; step[1] != 0x24; step[1] += 0xc, step[0] += 0xc) {
         {
             float &fixedMin = bounds[0], &sweptMin = bounds[1], &fixedMax = bounds[2], &sweptMax = bounds[3];
             ProjectBox(fixed, ROW(D_001E7CB0), fixedMin, fixedMax);
