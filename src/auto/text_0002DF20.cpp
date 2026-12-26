@@ -256,10 +256,10 @@ void __cdecl _func_0002E300(int param_1)
         HIT_SEND()
         break;
     }
+}
 #undef VEC
 #undef HIT_BEGIN
 #undef HIT_SEND
-}
 #pragma optimize("p", off)
 void func_0002E990(int param_1, char param_2)
 {
