@@ -285,7 +285,11 @@
     }
   }
 
+#ifndef L2START
+#define L2START
+#endif
   for (i = 0; i < 6; i++) {
+    L2START
     if (D_0031FD00[i] == 2) {
       D_0031FE1C[i] -= D_001DBAB0;
       if (D_0031FE1C[i] < D_001DB888) {
