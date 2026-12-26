@@ -155,6 +155,35 @@
 #else
 #define FADE_FIRST FADE_DOOR(DOOR5, D_0031FE14, D_0031FD44, D_0031FE08, D_0031FD38, FLAG5)
 #endif
+#ifdef SHARE8
+#undef OFF3
+#define DOOR5_OFF(tail) \
+  do { \
+    if (D_0031FD14 == 0) { \
+      FADE(D_0031FE14, D_0031FD44, D_0031FCEE); \
+      FADE(D_0031FE08, D_0031FD38, 0); \
+    } \
+    if (D_0031FD14 == 1) { \
+      FADE(D_0031FE14, D_0031FD44, 0); \
+      if (D_0031FCEE) { \
+        if (D_0031FE08 == 0) { \
+          D_0031FE08 = 1; \
+          D_0031FD38 = 0.0f; \
+        } \
+      } else { \
+        tail; \
+      } \
+    } \
+  } while (0)
+#define ON1 D_0031FD18[i] = 0.5f; D_0031FDE8[i] = 2; if (i == 0) { \
+          LIGHT(D_0031FCEC, D_0031FD68, 1); func_000DEC50(3, 6, 9, 0); FADE_DOOR4(); \
+          DOOR5_OFF(fade8: if (D_0031FE08 == 2) { D_0031FE08 = 3; D_0031FD38 = 0.5f; }); \
+        } else if (i == 1) {
+#define OFF3 D_0031FD18[i] = 0.0f; D_0031FDE8[i] = 0; if (i == 0) { \
+          LIGHT(D_0031FCEC, D_0031FD68, 0); func_000DEC50(3, 6, 9, 0); FADE_DOOR4(); \
+          DOOR5_OFF(goto fade8); \
+        } else if (0) {
+#endif
   extern int D_00308158;
   extern char D_001DBA9C[];
   extern const float D_001DBAB0, D_001DB888, D_001DB884, D_001DB3CC, D_001D7B70, D_001D27B0, D_001D27FC;
