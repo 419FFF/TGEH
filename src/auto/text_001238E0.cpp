@@ -62,7 +62,8 @@ inline void EmitVertex(float x, float y, float z, int color)
   func_00137A60(color);
 }
 
-static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned int n, float *b, char c)
+int func_001238E0(...);
+static __declspec(noinline) void func_001238E0(float *a, unsigned int n, float *b, char c, ShadowSlot *s)
 {
   float func_0012E7B0(float *, float *);
   float func_00131550(float);
@@ -73,7 +74,7 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   int func_0012F2E0(...);
   int func_0013BB50(...);
   int func_0013BB90(...);
-  int func_00137870(float, float, float, float);
+  int func_00137870(int, int, int, float);
   int func_00133F30(...);
   int func_001378E0(...);
   float *func_00116A90(...);
@@ -86,8 +87,8 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   extern char D_00331180;
   extern float D_001E7D50, D_001E7D54, D_001E7D58;
   __declspec(align(16)) float scale[16];
-  __declspec(align(16)) float proj[16];
   __declspec(align(16)) float wvp[16];
+  __declspec(align(16)) float proj[16];
   __declspec(align(16)) float view[16];
   Caster *caster = s->caster;
   int record = 0;
@@ -124,18 +125,18 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   green = green - k * green;
   float blue = 1.0f - D_001E7D58;
   blue = blue - k * blue;
-  int color = func_00137870(red, green, blue, 1.0f);
+  int color = func_00137870(*(int *)&red, *(int *)&green, *(int *)&blue, 1.0f);
   func_00133F30(&D_00331180);
   if (!s->unk_0x6D) func_001378E0(3, 3);
   if (c) {
     if (!s->unk_0x6D) {
       float *v = s->verts;
       for (unsigned int i = 0; i < s->triCount; i++) {
-        EmitVertex(v[0], v[1], v[2], color);
+        EmitVertexAt(v, color);
         v += 3;
-        EmitVertex(v[0], v[1], v[2], color);
+        EmitVertexAt(v, color);
         v += 3;
-        EmitVertex(v[0], v[1], v[2], color);
+        EmitVertexAt(v, color);
         v += 3;
       }
     }
@@ -149,11 +150,12 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
       s->savedPos[2] = s->matrix[14];
     }
     float *v = s->verts;
-    for (unsigned int i = 0; i < n; i++, a += 16) {
-      float x0 = a[0], y0 = a[1], z0 = a[2];
-      float x1 = a[4], y1 = a[5], z1 = a[6];
-      float x2 = a[8], y2 = a[9], z2 = a[10];
-      float e2[3], e1[3], normal[3];
+    ShadowTri *tri = (ShadowTri *)a;
+    for (unsigned int i = 0; i < n; i++, tri++) {
+      float x0 = tri->v[0][0], y0 = tri->v[0][1], z0 = tri->v[0][2];
+      float x1 = tri->v[1][0], y1 = tri->v[1][1], z1 = tri->v[1][2];
+      float x2 = tri->v[2][0], y2 = tri->v[2][1], z2 = tri->v[2][2];
+      float e1[3], e2[3], normal[3];
       if ((caster->flags & 8) && y0 > s->pos[1] && y1 > s->pos[1] && y2 > s->pos[1]) continue;
       e1[0] = x1 - x0;
       e1[1] = y1 - y0;
