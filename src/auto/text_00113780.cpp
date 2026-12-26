@@ -155,6 +155,8 @@ extern float D_001D314C;
 float func_0012E8C0(char *a, char *b);
 float func_00131210(float x);
 int func_00129CA0(unsigned int n, int p, unsigned char f);
+extern "C" void *__cdecl memset(void *, int, unsigned int);
+extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 /* Builds one mesh per 256 triangles of the frame being loaded. */
