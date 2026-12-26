@@ -38,7 +38,7 @@ extern "C" double fmod(double, double);
 #pragma intrinsic(fmod)
 static __declspec(noinline) void _func_00095CF0(float *tris, unsigned int n)
 {
-  struct Part { float pos[3]; float center[3]; float radius; int unk1c; unsigned short *indices; unsigned int count; int pad28[2]; };
+  struct Part { float pos[3]; float center[3]; float radius; int vertexCount[1]; unsigned short *indices[1]; unsigned int count[1]; int pad28[2]; };
   struct Mesh { Part *parts; unsigned int part_max; unsigned int part_count; };
   extern int *D_00307C0C;
   int func_00117100(void);
@@ -79,9 +79,11 @@ static __declspec(noinline) void _func_00095CF0(float *tris, unsigned int n)
     parts[i].pos[0] = ((Mesh *)D_00307C0C)->parts[i].pos[0];
     parts[i].pos[1] = ((Mesh *)D_00307C0C)->parts[i].pos[1];
     parts[i].pos[2] = ((Mesh *)D_00307C0C)->parts[i].pos[2];
-    parts[i].indices = 0;
-    parts[i].unk1c = 0;
-    parts[i].count = 0;
+    for (int s = 0; s < 1; s++) {
+      parts[i].indices[s] = 0;
+      parts[i].vertexCount[s] = 0;
+      parts[i].count[s] = 0;
+    }
   }
   func_00116FB0(((Mesh *)D_00307C0C)->parts);
   ((Mesh *)D_00307C0C)->parts = parts;
