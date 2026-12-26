@@ -27,7 +27,7 @@ extern "C" void * __cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 void _func_000990F0(void)
 {
-  extern Precip *D_00307CB0;
+  static Precip *D_00307CB0;
   extern int D_00313B54, D_00307CAC;
   extern char D_001D29C7[], D_001D7268[], D_001D7254[];
   int func_00116A90(int, int, int);
