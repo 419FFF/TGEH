@@ -28,6 +28,7 @@ static inline double EaseOutD(double v)
 
 struct NameBuffer { char text[32]; };
 
+#pragma optimize("y", on)
 extern float D_001D27B0, D_00329234, D_002F7790, D_002F7788, D_001D4210, D_002F77A4, D_002F7780, D_001D5724, D_001D29E0, D_001D27B8;
 void func_00066C20(void)
 {
