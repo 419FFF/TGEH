@@ -317,14 +317,17 @@ int func_00046900(char *param_1, int *param_2, int *param_3, float param_4)
   if (n != -1) {
     IVec2 cell;
     IVec2 local;
-    func_00106080(path->map.grid->width, n, &cell);
-    Set::toLocal(&path->map, &cell, &local);
-    if (Set::inside(&local, path->map.width)) {
+    IVec2 &ref = cell;
+    func_00106080(path->map.grid->width, n, &ref);
+    local.x = ref.x - path->map.origin.x;
+    *(volatile int *)&local.y = ref.y - path->map.origin.y;
+    int v;
+    if (local.x >= 0 && local.x < path->map.width && (v = local.y, v >= 0) && v < path->map.width) {
       int index = func_00106070(path->map.width, &local);
-      Cell *c = path->nav->cells;
       float min = 1000000.0f;
       int i = 0;
       int best = -1;
+      Cell *c = path->nav->cells;
       IVec2 bestCell;
 
       for (int y = 0; y != path->map.width; y++) {
@@ -373,8 +376,10 @@ int func_00046900(char *param_1, int *param_2, int *param_3, float param_4)
         func_0012E940(&diff);
         Set::copy(&path->target, &t);
       }
-      int count;
-      if (index == -1 || (count = func_00026F50(path->nav, index, path->cells, 300)) == 0)
+      if (index == -1)
+        return 2;
+      int count = func_00026F50(path->nav, index, path->cells, 300);
+      if (count == 0)
         return 2;
       path->count = func_00026EA0(path->nav, path->cells, count);
       return 0;
