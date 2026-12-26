@@ -100,6 +100,22 @@
 #define FADE_DOOR4() turn_inline(4, 7, 10, 1)
 #define FADE_DOOR5() turn_inline(5, 11, 8, 2)
 #endif
+/* STATIC5 / STATICON: rocker 5 and its flag read straight from the file's statics in all four fades of i == 9 and 11. */
+#ifdef STATIC5
+#undef LOAD5
+#undef KEEP5
+#undef DOOR5
+#undef FLAG5
+#define LOAD5
+#define KEEP5
+#define DOOR5 STATIC5
+#define FLAG5 STATICON
+#define NEXT5 STATIC5
+#define NEXTON STATICON
+#else
+#define NEXT5 d5
+#define NEXTON on
+#endif
 #ifdef HOIST5
 #undef LOAD5
 #define LOAD5 d5 = D_0031FD14
