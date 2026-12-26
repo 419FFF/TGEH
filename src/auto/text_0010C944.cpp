@@ -420,6 +420,8 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   }
   else
   {
+    busy->Size = (unsigned short)index;
+    busy->unk6[0] = (unsigned char)((index << 4) - size);
     split = busy + index;
     split->PreviousSize = (unsigned short)index;
     split->SegmentIndex = busy->SegmentIndex;
@@ -428,7 +430,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
       heap->Segments[split->SegmentIndex]->LastEntry = split;
       split->Flags = freeFlags;
       split->Size = (unsigned short)freeSize;
-      InsertHeapFreeEntry(heap, split, (unsigned short)freeSize);
+      InsertHeapFreeBlockBit(heap, split, freeSize);
       heap->TotalFreeSize += freeSize;
     }
     else
