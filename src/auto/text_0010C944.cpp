@@ -136,7 +136,7 @@ static __forceinline void RemoveHeapFreeBlockKeep(Heap *heap, HeapFreeEntry *ent
   unsigned long size=entry->Size;
   unsigned char *map=&heap->FreeListsInUseBytes[size>>3];
   unsigned char bit=(unsigned char)(1<<(size&7));
-  *map^=bit;
+  if(live&1)*map^=bit; else *map^=bit;
  }
  unsigned char flags=entry->Flags;
  if(flags&4){
