@@ -47,6 +47,16 @@ struct Glide {
     bool solid;
     int parent;
 };
+struct GlideNode {
+    char unk0[0xc];
+    int *frame;
+    SweepMatrix base;
+    float offset[3], offsetTarget[3], offsetSpeed[3];
+    float angle[3], angleTarget[3];
+    float angleSpeed;
+    bool solid;
+    int parent;
+};
 #define GLIDE_OFFSET(axis) \
     glide->offset.axis += glide->offsetSpeed.axis; \
     if (glide->offsetSpeed.axis > D_001D27B8) { \
@@ -107,15 +117,32 @@ void func_000FFAE0(void)
         func_001100A0(g_player[11], &playerWorld);
         func_0012F4C0(&relative, playerWorld, world);
         bool done = true;
-        if (glide->offsetSpeed.x != D_001D27B8 || glide->offsetSpeed.y != D_001D27B8 || glide->offsetSpeed.z != D_001D27B8) {
-            GLIDE_OFFSET(x)
-            GLIDE_OFFSET(y)
-            GLIDE_OFFSET(z)
+        if ((&glide->offsetSpeed.x)[0] != D_001D27B8 || (&glide->offsetSpeed.x)[1] != D_001D27B8 || (&glide->offsetSpeed.x)[2] != D_001D27B8) {
+            float *goal = &glide->offsetTarget.x, *speed = &glide->offsetSpeed.x, *offset = &glide->offset.x;
+            for (int i = 0; i < 3; i++) {
+                offset[i] += speed[i];
+                if (speed[i] > D_001D27B8) {
+                    if (offset[i] >= goal[i]) offset[i] = goal[i];
+                    else done = false;
+                } else {
+                    if (offset[i] <= goal[i]) offset[i] = goal[i];
+                    else done = false;
+                }
+            }
         }
         if (glide->angleSpeed > D_001D27B8) {
-            GLIDE_ANGLE(x)
-            GLIDE_ANGLE(y)
-            GLIDE_ANGLE(z)
+            float *angle = &glide->angle.x, *target = &glide->angleTarget.x;
+            for (int i = 0; i < 3; i++) {
+                if (angle[i] > target[i]) {
+                    angle[i] -= glide->angleSpeed;
+                    if (angle[i] < target[i]) angle[i] = target[i];
+                    else done = false;
+                } else {
+                    angle[i] += glide->angleSpeed;
+                    if (angle[i] > target[i]) angle[i] = target[i];
+                    else done = false;
+                }
+            }
             *((unsigned char *)glide->frame + 0xd0) |= 4;
         }
         if (done) {
@@ -136,7 +163,7 @@ void func_000FFAE0(void)
             func_0012F730(glide->parent + 8, frame, &local);
         }
         if (glide->solid) {
-            if (glide->frame != D_00307DD8) {
+            if (D_00307DD8 != glide->frame) {
                 SweepMatrix a, b, c;
                 SweepVec4 from, to;
                 func_00110060(glide->frame, &a);
