@@ -1,5 +1,7 @@
 /* 4 functions from 0x000E1330 to 0x000E207F, found by Ghidra. */
 #include "common.h"
+struct StageVec { float x, y, z; };
+
 struct __declspec(align(16)) V4_E1F20 { int x, y, z, w; };
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -156,114 +158,110 @@ void func_000E1330(void)
 }
 #pragma function(fabs)
 
-void func_000E1910(float *a, float *b, float r1, float r2, int n, float t0, float t1, int color)
+void func_000E1910(float *param_1, float *param_2, float param_3, float param_4, int param_5, float param_6, float param_7, undefined4 param_8)
 {
-    float func_0012E7B0(float *, float *);
-    void func_0012EE00(float *, float *, float *);
-    float func_0012EA60(float *);
-    void func_001378E0(int, int);
-    float func_00131230(float);
-    float func_00131250(float);
-    void func_00137A20(void);
-    void func_00137A70(int);
-    void func_00137A90(float, float);
-    void func_00137AB0(void);
-    extern float D_00332738, D_0033273C, D_00332740;
-    extern float D_0032247C, D_00322480;
-    float dist;
-    float p[2][3];
-    float up[3];
-    float side[3];
-    int i;
-
-    dist = func_0012E7B0(a, b);
-    {
-    float (&dir)[3] = p[0];
-    dir[0] = a[0] - b[0];
-    dir[1] = a[1] - b[1];
-    dir[2] = a[2] - b[2];
-    up[0] = dir[0];
-    up[1] = dir[1];
-    up[2] = dir[2];
-    if (dir[0] == 0.0f && dir[2] == 0.0f)
-        dir[0] += 1.0f;
-    else
-        dir[2] += 1.0f;
-    func_0012EE00(side, up, dir);
-    func_0012EE00(up, dir, side);
+  float func_0012E7B0(float *, float *);
+  void func_0012EE00(StageVec *, StageVec *, StageVec *);
+  float func_0012EA60(StageVec *);
+  void func_001378E0(int, int);
+  float func_00131230(float);
+  float func_00131250(float);
+  void func_00137A20(void);
+  void func_00137A70(undefined4);
+  void func_00137A90(float, float);
+  void func_00137AB0(void);
+  extern float D_0032247C, D_00322480;
+  extern StageVec D_00332738;
+  int i;
+  float len;
+  StageVec n[2];
+  StageVec &n0 = n[0], &n1 = n[1], &up = n[0];
+  StageVec dir;
+  StageVec sq[1];
+  StageVec &side = sq[0];
+  len = func_0012E7B0(param_1, param_2);
+  {
+  up.x = param_1[0] - param_2[0];
+  float dy = param_1[1] - param_2[1];
+  up.y = dy;
+  up.z = param_1[2] - param_2[2];
+  dir.x = up.x;
+  dir.z = up.z;
+  dir.y = dy;
+  if (up.x == 0.0f && up.z == 0.0f)
+    up.x += 1.0f;
+  else
+    up.z += 1.0f;
+  func_0012EE00(&side, &dir, &up);
+  func_0012EE00(&dir, &up, &side);
+  }
+  func_0012EA60(&dir);
+  func_0012EA60(&side);
+  func_001378E0(3, 7);
+  {
+    for (i = 0; i < param_5; i++) {
+      float a[2];
+      a[0] = (float)i * (param_7 - param_6) / (float)param_5 + param_6;
+      a[1] = (float)(i + 1) * (param_7 - param_6) / (float)param_5 + param_6;
+      float cs[2], sn[2];
+      float &c0 = cs[0], &c1 = cs[1], &s0 = sn[0], &s1 = sn[1];
+      s0 = func_00131230(a[0]);
+      c0 = func_00131250(a[0]);
+      s1 = func_00131230(a[1]);
+      c1 = func_00131250(a[1]);
+      StageVec quad[4];
+      n0.x = dir.x * c0 + side.x * s0;
+      n0.y = dir.y * c0 + side.y * s0;
+      n0.z = dir.z * c0 + side.z * s0;
+      func_0012EA60(&n0);
+      n1.x = dir.x * c1 + side.x * s1;
+      n1.y = dir.y * c1 + side.y * s1;
+      n1.z = dir.z * c1 + side.z * s1;
+      func_0012EA60(&n1);
+      quad[0].x = n0.x * param_4 + param_2[0];
+      quad[0].y = n0.y * param_4 + param_2[1];
+      quad[0].z = n0.z * param_4 + param_2[2];
+      quad[1].x = n0.x * param_3 + param_1[0];
+      quad[1].y = n0.y * param_3 + param_1[1];
+      quad[1].z = n0.z * param_3 + param_1[2];
+      quad[2].x = n1.x * param_4 + param_2[0];
+      quad[2].y = n1.y * param_4 + param_2[1];
+      quad[2].z = n1.z * param_4 + param_2[2];
+      quad[3].x = n1.x * param_3 + param_1[0];
+      quad[3].y = n1.y * param_3 + param_1[1];
+      quad[3].z = n1.z * param_3 + param_1[2];
+      float t[2];
+      t[0] = (float)i / (float)param_5;
+      t[1] = (float)(i + 1) / (float)param_5;
+      func_00137A20();
+      D_00332738 = quad[0];
+      func_00137A70(param_8);
+      float u0 = t[0] * 0.2f;
+      func_00137A90(u0 + D_0032247C, len * 0.004f + D_00322480);
+      func_00137A20();
+      D_00332738 = quad[1];
+      func_00137A70(param_8);
+      func_00137A90(u0 + D_0032247C, D_00322480);
+      func_00137A20();
+      D_00332738 = quad[2];
+      func_00137A70(param_8);
+      float u1 = t[1] * 0.2f;
+      func_00137A90(u1 + D_0032247C, len * 0.004f + D_00322480);
+      func_00137A20();
+      D_00332738 = quad[2];
+      func_00137A70(param_8);
+      func_00137A90(u1 + D_0032247C, len * 0.004f + D_00322480);
+      func_00137A20();
+      D_00332738 = quad[1];
+      func_00137A70(param_8);
+      func_00137A90(u0 + D_0032247C, D_00322480);
+      func_00137A20();
+      D_00332738 = quad[3];
+      func_00137A70(param_8);
+      func_00137A90(u1 + D_0032247C, D_00322480);
     }
-    func_0012EA60(up);
-    func_0012EA60(side);
-    func_001378E0(3, 7);
-    for (i = 0; i < n; i++) {
-        float (&p0)[3] = p[0];
-        float (&p1)[3] = p[1];
-        struct { float quad[4][3]; float u[2]; } v;
-        float (&quad)[4][3] = v.quad;
-        float (&q0)[3] = quad[0];
-        float (&q1)[3] = quad[1];
-        float (&q2)[3] = quad[2];
-        float (&q3)[3] = quad[3];
-        float (&u)[2] = v.u;
-        float &u0 = u[0];
-        float &u1 = u[1];
-        float a0, a1;
-        float as0[1], ac0[1], as1[1], ac1[1];
-        float &s0 = as0[0], &s1 = as1[0], &c0 = ac0[0], &c1 = ac1[0];
-        a0 = i * (t1 - t0) / n + t0;
-        a1 = (i + 1) * (t1 - t0) / n + t0;
-        s0 = func_00131230(a0);
-        c0 = func_00131250(a0);
-        s1 = func_00131230(a1);
-        c1 = func_00131250(a1);
-        p0[0] = side[0] * s0 + c0 * up[0];
-        p0[1] = side[1] * s0 + c0 * up[1];
-        p0[2] = side[2] * s0 + c0 * up[2];
-        func_0012EA60(p0);
-        p1[0] = side[0] * s1 + c1 * up[0];
-        p1[1] = side[1] * s1 + c1 * up[1];
-        p1[2] = side[2] * s1 + c1 * up[2];
-        func_0012EA60(p1);
-        q0[0] = p0[0] * r2 + b[0];
-        q0[1] = p0[1] * r2 + b[1];
-        q0[2] = p0[2] * r2 + b[2];
-        q1[0] = p0[0] * r1 + a[0];
-        q1[1] = p0[1] * r1 + a[1];
-        q1[2] = p0[2] * r1 + a[2];
-        q2[0] = p1[0] * r2 + b[0];
-        q2[1] = p1[1] * r2 + b[1];
-        q2[2] = p1[2] * r2 + b[2];
-        q3[0] = p1[0] * r1 + a[0];
-        q3[1] = p1[1] * r1 + a[1];
-        q3[2] = p1[2] * r1 + a[2];
-        u0 = (float)i / n;
-        u1 = (float)(i + 1) / n;
-        func_00137A20();
-        D_00332738 = q0[0]; D_0033273C = q0[1]; D_00332740 = q0[2];
-        func_00137A70(color);
-        func_00137A90(u0 * 0.2f + D_0032247C, dist * 0.004f + D_00322480);
-        func_00137A20();
-        D_00332738 = q1[0]; D_0033273C = q1[1]; D_00332740 = q1[2];
-        func_00137A70(color);
-        func_00137A90(u0 * 0.2f + D_0032247C, D_00322480);
-        func_00137A20();
-        D_00332738 = q2[0]; D_0033273C = q2[1]; D_00332740 = q2[2];
-        func_00137A70(color);
-        func_00137A90(u1 * 0.2f + D_0032247C, dist * 0.004f + D_00322480);
-        func_00137A20();
-        D_00332738 = q2[0]; D_0033273C = q2[1]; D_00332740 = q2[2];
-        func_00137A70(color);
-        func_00137A90(u1 * 0.2f + D_0032247C, dist * 0.004f + D_00322480);
-        func_00137A20();
-        D_00332738 = q1[0]; D_0033273C = q1[1]; D_00332740 = q1[2];
-        func_00137A70(color);
-        func_00137A90(u0 * 0.2f + D_0032247C, D_00322480);
-        func_00137A20();
-        D_00332738 = q3[0]; D_0033273C = q3[1]; D_00332740 = q3[2];
-        func_00137A70(color);
-        func_00137A90(u1 * 0.2f + D_0032247C, D_00322480);
-    }
-    func_00137AB0();
+  }
+  func_00137AB0();
 }
 
 bool _func_000E1EA0(int value)
