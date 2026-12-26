@@ -47,6 +47,7 @@ static __declspec(noinline) void func_00043A40(float *radius, int state, float *
   }
 }
 
+struct PathVec3 { float x, y, z; };
 struct PathVec4 { float x, y, z, w; };
 struct PathCell { int x, y; };
 struct PathPoint { float x, y; };
