@@ -20,6 +20,64 @@ int func_0012EB70(...);
 int func_001105E0(...);
 int func_0009D3E0(...);
 float func_00131230(...);
+
+struct GhostVec3 {
+    float x, y, z;
+    GhostVec3() {}
+    GhostVec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+struct GhostColor { float r, g, b, a; };
+struct __declspec(align(16)) GhostMtx {
+    float m[3][4];
+    GhostVec3 pos;
+    float w;
+};
+struct GhostTimer { int data[9]; char done; char pad[7]; };
+struct Ghost {
+    char unk_0x0[0x2c];
+    int model;                  /* 0x2C */
+    char unk_0x30[0xb8];
+    GhostVec3 center;           /* 0xE8 */
+    char unk_0xF4[0x1c];
+    int state;                  /* 0x110 */
+    float timer;                /* 0x114 */
+    GhostVec3 velocity;         /* 0x118 */
+    float speed;                /* 0x124 */
+    char ready;                 /* 0x128 */
+    char unk_0x129[3];
+    float bobHeight;            /* 0x12C */
+    float bobPhase;             /* 0x130 */
+    GhostVec3 drift;            /* 0x134 */
+    char unk_0x140[0x10];
+    int anim[11];               /* 0x150 */
+};
+struct GhostPlayer {
+    char unk_0x0[0x2c];
+    int model;                  /* 0x2C */
+    char unk_0x30[0xb8];
+    GhostVec3 center;           /* 0xE8 */
+    char unk_0xF4[0x1c];
+    char *info;                 /* 0x110 */
+};
+extern GhostPlayer *D_00307DF8;
+void func_00110060(int, GhostMtx *);
+void func_001105E0(int, GhostMtx *, int);
+void func_0012E590(GhostVec3 *, const GhostVec3 *);
+void func_0012ED20(GhostVec3 *, const GhostVec3 *, float);
+void func_0012E6D0(GhostVec3 *, const GhostVec3 *, const GhostVec3 *);
+void func_0012ECA0(GhostVec3 *, float);
+void func_0012F7A0(GhostVec3 *, const GhostMtx *);
+float func_0012EA60(GhostVec3 *);
+float func_0012E940(const GhostVec3 *);
+float func_0012EB70(GhostVec3 *, const GhostVec3 *);
+void func_00068DA0(GhostMtx *, GhostColor *, int);
+void func_000120B0(int *, float, int, int);
+void func_0009D280(Ghost *);
+void func_0009D3E0(Ghost *);
+void func_000696A0(GhostVec3 *, float, void *, Ghost *);
+void func_0006A4A0(Ghost *, GhostMtx *, void *, void *, void *, int, int, void *);
+int func_000C0AB0(...);
+
 void func_000C0B90(int p) {
     volatile char frame[0xad4]; frame[0]=0;
     int state=*(int *)(p+0x110);
