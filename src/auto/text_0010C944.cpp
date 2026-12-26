@@ -287,10 +287,11 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   if (freeSize <= 2)
   {
     index += freeSize;
+    freeSize = 0;
   }
   if (entryFlags & 2)
   {
-    oldExtra = (busy + (*((volatile unsigned short *) (&busy->Size)))) - 1;
+    oldExtra = (busy + busy->Size) - 1;
     newExtra = (busy + index) - 1;
     *newExtra = *oldExtra;
   }
