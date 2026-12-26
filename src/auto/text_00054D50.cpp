@@ -29,6 +29,8 @@ static __forceinline void sample_path(char* path, float* saved, float time, floa
 
 struct GuardVec { float x, y, z; };
 __forceinline void guard_copy(GuardVec *to, const GuardVec *from) { to->x = from->x; to->y = from->y; to->z = from->z; }
+struct GuardIntVec { int x, y, z; };
+static __forceinline void copy_words(GuardIntVec* to, const GuardIntVec* from) { to->x = from->x; to->y = from->y; to->z = from->z; }
 struct GuardPoint { float x, y, z, w; };
 /* func_000567A0's state (actor + 0x110). */
 struct PathWalker {
