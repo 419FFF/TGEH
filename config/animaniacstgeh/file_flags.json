@@ -342,8 +342,7 @@
     "-/arch:SSE"
   ],
   "src/auto/text_0005C0F0.cpp": [
-    "-/arch:SSE",
-    "/GR"
+    "-/arch:SSE"
   ],
   "src/auto/text_0005CFA0.cpp": [
     "-/arch:SSE"
