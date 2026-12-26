@@ -35,7 +35,8 @@ struct Horse_000D3A60 { int model; int actor; int unk_0x08[66]; };
 extern int D_0031ACB0;
 extern float D_001D3418;
 extern "C" void *__cdecl memset(void *, int, unsigned int);
-#pragma intrinsic(memset)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(memset, _ReadWriteBarrier)
 extern "C++" void func_0009D280(int);
 extern "C++" void func_0009D780(int);
 extern "C++" void func_0009D8D0(int);
@@ -175,14 +176,13 @@ void func_000D4130(int index)
 }
 void func_000D44A0(void)
 {
-  extern int D_0031ACB0, D_0031ACB4, D_00307DC8, D_0031B7C4, D_0031ADB4;
+  extern int D_0031ACB4, D_00307DC8, D_0031B7C4;
   extern char D_0031B7C8, D_0031ADB8, D_0031AD9C;
-  extern char D_0031B3DC[], D_0031B7DC[];
-  extern float D_001D35FC, D_0031AD40, D_001D2C00, D_0031B7CC, D_0031ADAC[], D_001DADD0, D_001D31C8, D_001D411C;
-  extern float D_001DADB0, D_001D35F8, D_0031ADA0, D_001DADAC, D_001D27B8, D_001D2BB4;
+  extern Piece_000D44A0 D_0031B3C0[16];
+  extern Vec3_000D44A0 D_0031AD40;
+  extern float D_0031B7CC, D_0031ADAC[3], D_0031ADA0;
   extern char D_0031AD10[], D_001DADD4[], D_001DADC0[], D_001DADB4[];
-  int func_00110060(int, float *);
-  void vec3_add(Vec3_000D44A0 *, float *, Vec3_000D44A0 *);
+  void vec3_add(Vec3_000D44A0 *, Vec3_000D44A0 *, Vec3_000D44A0 *);
   void func_0012FE20(float *, float, float, float);
   void vec3_add_to(Vec3_000D44A0 *, Vec3_000D44A0 *);
   void vec3_sub(Vec3_000D44A0 *, Vec3_000D44A0 *, Vec3_000D44A0 *);
@@ -196,66 +196,65 @@ void func_000D44A0(void)
   float func_00131210(float);
   void vec3_rotate(Vec3_000D44A0 *, char *);
   void func_000D2ED0(Piece_000D44A0 *, float *);
-  void func_001105E0(int, float *, int);
-  void func_00110000(int);
-  __m128 aligned = _mm_setzero_ps();
-  float camera[16];
-  float world[16];
-  Vec3_000D44A0 local, last, diff, dir, push;
-  float limit, len, t;
-  float *r;
-  char moved;
-  char *q;
-  Piece_000D44A0 *p;
+  __declspec(align(16)) float camera[16];
+  __declspec(align(16)) float world[16];
+  Vec3_000D44A0 target, push;
+  float floorY;
+  bool settled = false;
+  int i;
 
   D_0031B7C8 = 0;
-  moved = 0;
   func_00110060(D_0031ACB0, camera);
-  limit = camera[13] - D_001D35FC;
-  for (q = D_0031B3DC; q < D_0031B3DC + 0x400; q += sizeof(Piece_000D44A0)) {
-    p = (Piece_000D44A0 *)(q - 0x1c);
+  floorY = camera[13] - 200.0f;
+  for (i = 0; i < 16; i++) {
+    Piece_000D44A0 *p = &D_0031B3C0[i];
     func_00110060(p->handle, world);
-    vec3_add(&local, &D_0031AD40, &p->pos);
+    vec3_add(&target, &D_0031AD40, &p->pos);
     switch (p->state) {
     case 0:
-      p->vel.x = p->vel.y = p->vel.z = 0.0f;
+      p->vel.x = 0.0f;
+      p->vel.y = 0.0f;
+      p->vel.z = 0.0f;
       break;
-    case 1:
-      t = (p->targetAngle - p->angle) * D_001D2C00 + p->angle;
-      p->angle = t;
-      func_0012FE20(world, t, p->axisY, p->axisZ);
+    case 1: {
+      Vec3_000D44A0 diff, dir;
+      float len;
+      p->angle += (p->targetAngle - p->angle) * 0.2f;
+      func_0012FE20(world, p->angle, p->axisY, p->axisZ);
       push.x = 0.0f;
       push.y = 0.0f;
       push.z = D_0031B7CC;
       vec3_add_to(&p->vel, &push);
-      vec3_sub(&diff, &local, &last);
+      vec3_sub(&diff, &target, (Vec3_000D44A0 *)&world[12]);
       func_0012EB70(&dir, &diff);
       func_0012ECA0(&dir, vec3_length(&p->vel));
-      vec3_add_to(&last, &dir);
-      vec3_sub(&dir, &local, &last);
+      vec3_add_to((Vec3_000D44A0 *)&world[12], &dir);
+      vec3_sub(&dir, &target, (Vec3_000D44A0 *)&world[12]);
       len = vec3_length(&dir);
       if (vec3_length(&diff) < len) {
+        int j;
         D_0031ADB8++;
         p->state = 2;
         sound_play(sound_find(D_0031ACB4, D_001DADD4), 0);
-        for (r = D_0031ADAC; r < (float *)&D_0031ADB4; r++) {
+        for (j = 0; j < 2; j++) {
           if (func_0009A880() & 1)
-            *r = func_0009A8A0() * D_001D411C + D_001D31C8;
+            D_0031ADAC[j] = func_0009A8A0() * 15.0f + 10.0f;
           else
-            *r = func_0009A8A0() * D_001DADD0 - D_001D31C8;
+            D_0031ADAC[j] = func_0009A8A0() * -15.0f - 10.0f;
         }
-        D_0031ADB4 = 0;
-        last = local;
-        moved = 1;
+        D_0031ADAC[2] = 0.0f;
+        *(Vec3_000D44A0 *)&world[12] = target;
+        settled = true;
       }
       break;
+    }
     case 2:
       p->state = 3;
       break;
     case 6:
-      if (last.y < limit) {
+      if (world[13] < floorY) {
         func_000D2ED0(p, world);
-        moved = 1;
+        settled = true;
         sound_play(sound_find(D_0031ACB4, D_001DADC0), 0);
         break;
       }
@@ -263,34 +262,38 @@ void func_000D44A0(void)
       push.y = -4.0f;
       push.z = 0.0f;
       vec3_add_to(&p->vel, &push);
-      vec3_add_to(&last, &p->vel);
+      vec3_add_to((Vec3_000D44A0 *)&world[12], &p->vel);
       break;
-    case 7:
-      if (last.y < limit) {
+    case 7: {
+      Vec3_000D44A0 drop;
+      if (world[13] < floorY) {
         p->state = 0;
         sound_play(sound_find(D_0031ACB4, D_001DADB4), 0);
         break;
       }
-      dir.x = 0.0f;
-      dir.y = -12.0f;
-      dir.z = 0.0f;
-      vec3_add_to(&p->vel, &dir);
-      vec3_add_to(&last, &p->vel);
+      drop.x = 0.0f;
+      drop.y = -12.0f;
+      drop.z = 0.0f;
+      vec3_add_to(&p->vel, &drop);
+      vec3_add_to((Vec3_000D44A0 *)&world[12], &p->vel);
       break;
+    }
     case 3:
       if (D_0031AD9C) {
-        last = local;
-      } else if (D_00307DC8 != D_0031B7C4) {
-        t = camera[12] - D_001DADB0;
-        D_0031ADB8--;
+        *(Vec3_000D44A0 *)&world[12] = target;
+      } else if (D_00307DC8 - D_0031B7C4) {
+        float edge = camera[12] - 380.0f;
         D_0031B7C4 = D_00307DC8;
-        if (func_00131210(D_0031AD40 - t) < D_001D35F8) {
-          p->vel.x = p->vel.y = p->vel.z = 0.0f;
+        D_0031ADB8--;
+        if (func_00131210(D_0031AD40.x - edge) < 50.0f) {
+          p->vel.x = 0.0f;
+          p->vel.y = 0.0f;
+          p->vel.z = 0.0f;
           p->state = 6;
         } else {
           p->vel.x = -D_0031ADA0;
-          *(int *)&p->vel.y = 0;
-          *(int *)&p->vel.z = 0xc2c80000;
+          p->vel.y = 0.0f;
+          p->vel.z = -100.0f;
           vec3_rotate(&p->vel, D_0031AD10);
           p->state = 7;
         }
@@ -299,8 +302,8 @@ void func_000D44A0(void)
     case 4:
       break;
     case 5:
-      p->spinSpeed = (p->spin < D_001D27B8 ? D_001D2BB4 : D_001DADAC) + p->spinSpeed;
-      p->spin = p->spinSpeed + p->spin;
+      p->spinSpeed += p->spin < 0.0f ? 0.02f : -0.02f;
+      p->spin += p->spinSpeed;
       func_0012FE20(world, 0.0f, 0.0f, p->spin);
       D_0031B7C8++;
       break;
@@ -308,7 +311,7 @@ void func_000D44A0(void)
       return;
     }
     func_001105E0(p->handle, world, 0);
-    if (moved)
+    if (settled)
       func_00110000(p->handle);
   }
 }
