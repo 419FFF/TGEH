@@ -1014,9 +1014,6 @@ void _func_00133F30(S_00133F30 *p)
       func_001339F0(1, 19, 2);
       func_001339F0(1, 16, 7);
       break;
-    default:
-      alphaStages = stages;
-      break;
   }
 
   if (alphaStages > stages)
