@@ -192,56 +192,6 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   func_0013BF80();
 }
 
-void func_001238E0_callers_stand_in7(ShadowSlot *s)
-{
-  __declspec(align(16)) float dir[16];
-  func_0012F6D0(dir, 1);
-  func_00116FB0((int)s->verts);
-}
-/* STAND-IN, not in the game: the static above only takes its slot in ebx, as in the original, with a caller that passes
-   it straight through. Its real caller is _func_00123F90 below; remove this function once that one matches. */
-void func_001238E0_callers_stand_in(float *a, unsigned int n, float *b, char c, ShadowSlot *s)
-{
-  func_001238E0(a, n, b, c, s);
-}
-void func_001238E0_callers_stand_in3(ShadowSlot *s)
-{
-  float dir[3];
-  dir[0] = s->matrix[8];
-  dir[1] = s->matrix[9];
-  dir[2] = s->matrix[10];
-  func_001238E0(0, 0, dir, 1, s);
-  func_00116FB0((int)s->verts);
-}
-void func_001238E0_callers_stand_in4(ShadowSlot *s)
-{
-  float dir[16];
-  func_0012F6D0(dir, 1);
-  func_001238E0(0, 0, dir, 1, s);
-  func_00116FB0((int)s->verts);
-}
-void func_001238E0_callers_stand_in5(ShadowSlot *s)
-{
-  int func_00123760(int, int *, unsigned, float *, float *, float);
-  int items[258];
-  float dir[3];
-  unsigned int num = 0;
-  for (unsigned int i = 0; i < 6; i++)
-    num = func_00123760(items[i], items, num, dir, dir, D_001E7D68);
-  if (num > 0) {
-    func_001238E0((float *)items[0], num, dir, 0, s);
-  }
-  func_00116FB0((int)s->verts);
-}
-void func_001238E0_callers_stand_in2(ShadowSlot *s)
-{
-  float dir[3];
-  dir[0] = s->matrix[8];
-  dir[1] = s->matrix[9];
-  dir[2] = s->matrix[10];
-  if (s->verts) func_001238E0(0, 0, dir, 1, s);
-  else func_001238E0(0, 5, dir, 0, s);
-}
 
 void _func_00123E40(int a, int b, float *c, float *d)
 {
