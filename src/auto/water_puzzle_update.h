@@ -133,7 +133,24 @@
 #ifndef FLAGB
 #define FLAGB FLAG5
 #endif
-#ifdef SWITCH5
+#ifdef CLOSED5
+#define JOIN2(a, b) a##b
+#define JOIN(a, b) JOIN2(a, b)
+#define FADE_FIRST \
+  do { \
+    CLOSED5(JOIN(other, __LINE__)) \
+    on = D_0031FCEE; \
+    FADE(D_0031FE14, D_0031FD44, on); \
+    FADE(D_0031FE08, D_0031FD38, 0); \
+    break; \
+    JOIN(other, __LINE__): \
+    on = D_0031FCEE; \
+    if (d5 == 1) { \
+      FADE(D_0031FE14, D_0031FD44, 0); \
+      FADE(D_0031FE08, D_0031FD38, on); \
+    } \
+  } while (0)
+#elif defined(SWITCH5)
 #define FADE_FIRST \
   do { \
     switch (d5) { \
