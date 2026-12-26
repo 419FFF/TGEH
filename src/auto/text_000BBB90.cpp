@@ -123,15 +123,13 @@ void func_000BBB90(void)
     SLOT(D_00314428, i) = *(int *)&m1[12];
     SLOT(D_0031442C, i) = *(int *)&m1[13];
     SLOT(D_00314430, i) = *(int *)&m1[14];
-    SLOT(D_00314434, i) = *(int *)&m1[15];
-    _ReadWriteBarrier();
-    func_001100D0(*(int *)(SLOT(D_00314424, i) + 0x2c), m1);
+    *(volatile int *)&SLOT(D_00314434, i) = *(int *)&m1[15];
+    func_001100D0(*(int *)(*(volatile int *)&SLOT(D_00314424, i) + 0x2c), m1);
     SLOT(D_00314438, i) = *(int *)&m1[12];
-    SLOT(D_0031443C, i) = *(int *)&m1[13];
-    SLOT(D_00314440, i) = *(int *)&m1[14];
-    SLOT(D_00314444, i) = *(int *)&m1[15];
-    _ReadWriteBarrier();
-    SLOT(D_00314448, i) = func_00110300(*(int *)(SLOT(D_00314418, i) + 0x2c), &D_001D9338, 0x18);
+    SLOT(D_0031443C, i) = *(volatile int *)&m1[13];
+    *(volatile int *)&SLOT(D_00314440, i) = *(volatile int *)&m1[14];
+    *(volatile int *)&SLOT(D_00314444, i) = *(int *)&m1[15];
+    SLOT(D_00314448, i) = func_00110300(*(int *)(*(volatile int *)&SLOT(D_00314418, i) + 0x2c), &D_001D9338, 0x18);
     SLOT(D_00314460, i) = func_00110300(*(int *)(SLOT(D_00314418, i) + 0x2c), &D_001D9328, 0x18);
     SLOT(D_0031444C, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9318);
     SLOT(D_00314464, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9304);
@@ -193,67 +191,3 @@ void func_000BBB90(void)
   func_00116820();
   *(float *)&D_00314B28 = 0.0f;
 }
-
-void func_000BC190(void)
-{
-  extern int D_00314B2C, D_00313B54, D_003080AC, D_00314B34, D_00314348, D_0031434C, D_00314350, D_00314354;
-  extern float D_00314338, D_001D29E0;
-  extern char D_001D93F4, D_001D93E8, D_001D93E0, D_001D93D8, D_001D93D4, D_001D93D0, D_001D93CC, D_001D93C8;
-  int func_000A2560(...), func_0013E469(...);
-  int func_001313C0(float);
-  int get_localized_string(...);
-  int func_00120E50(...), func_00120EA0(...), func_00121990(...), func_000A2E40(...);
-  int level;
-  char buf[256];
-  if (D_00314B2C != 0 && D_00313B54 == 8 && D_003080AC != 2) {
-    func_000A2560(0x3f99999a);
-    level = func_001313C0((float)((double)D_001D29E0 * D_00314338)) + 1;
-    if (level > 7)
-      level = 7;
-    func_0013E469(buf, &D_001D93E8, get_localized_string(&D_001D93F4), level, 7);
-    func_00120E50(0x41c00000, 0x42700000);
-    func_00120EA0(0, 1, 0, 0);
-    func_00121990(buf);
-    func_0013E469(buf, &D_001D93D8, get_localized_string(&D_001D93E0), D_00314B34);
-    func_00120E50(0x441a0000, 0x42700000);
-    func_00120EA0(2, 1, 0, 0);
-    func_00121990(buf);
-    func_00120EA0(1, 1, 0, 0);
-    func_00120E50(0x44020000, 0x43660000);
-    func_00121990(&D_001D93D4, D_00314348);
-    func_00120E50(0x44020000, 0x43910000);
-    func_00121990(&D_001D93D0, D_0031434C);
-    func_00120E50(0x44020000, 0x43af0000);
-    func_00121990(&D_001D93CC, D_00314350);
-    func_00120E50(0x44020000, 0x43cd0000);
-    func_00121990(&D_001D93C8, D_00314354);
-    func_000A2E40(D_00314348, D_0031434C, D_00314350, D_00314354);
-  }
-}
-
-int sound_find(int a, int b);
-int func_00102E80(int);
-int func_0009C590(int);
-void func_000687F0();
-void func_00068800(int);
-void func_00136450();
-int func_000F91D0(int);
-int func_000F86E0(int);
-void func_00110420(int, int*);
-void func_00110480(int*, int, int);
-void func_00124AD0();
-void func_00110760(int);
-int func_0008F610(int);
-int func_0008F740(int);
-int func_0005CCC0(int);
-void func_0002DF20(int);
-int func_0009D3E0(int);
-int func_0009D640(int);
-void func_0010F8A0();
-void func_0011BE30();
-int func_000F8B60(int, int);
-void func_000F9700();
-void func_000F9610(int*);
-void func_00107C40(int, int, int);
-
-int _func_000BC340(int a, int b, int c, int *p) { extern int D_00314B30; *p = D_00314B30; return 1; }
