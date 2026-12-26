@@ -130,25 +130,22 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
     if (xy[1] < miny) miny = xy[1];
     if (xy[1] > maxy) maxy = xy[1];
   }
-  maxx++;
-  for (int x = minx; x != maxx; x++) {
+  for (int x = minx; x != maxx + 1; x++) {
     for (int y = miny; y != maxy + 1; y++) {
-      if (mapSet && map->GridContains(x, y)) {
-        Grid *grid = map->grid;
-        int index = grid->width * y + x;
-        if ((grid->flags[index] & mapClear) == mapClear) {
-          *map->GridFlags(index) -= mapClear;
-          *map->GridFlags(index) |= mapSet;
+      if (mapSet && ((NavMap *)map)->grid->Contains(x, y)) {
+        int index = ((NavMap *)map)->grid->width * y + x;
+        if (((NavMap *)map)->grid->Has(index, mapClear)) {
+          (*(NavGrid *volatile *)&map->grid)->Flags(index) -= mapClear;
+          (*(NavGrid *volatile *)&map->grid)->Flags(index) |= mapSet;
         }
       }
       int cell[2];
-      map->ToCell(x, y, cell);
-      if (map->Contains(cell[0], cell[1])) {
+      ((NavMap *)map)->ToCell(x, y, cell);
+      if (((NavMap *)map)->Contains(cell)) {
         int index = map->size * cell[1] + cell[0];
-        Cells *cells = map->cells;
-        if ((cells->data[index].flags & clear) == clear) {
-          *map->CellFlags(index) -= clear;
-          *map->CellFlags(index) |= set;
+        if (((NavMap *)map)->cells->Has(index, clear)) {
+          (*(NavCells *volatile *)&map->cells)->Flags(index) -= clear;
+          (*(NavCells *volatile *)&map->cells)->Flags(index) |= set;
         }
       }
     }
