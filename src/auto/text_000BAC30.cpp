@@ -23,6 +23,27 @@ struct Vec3BA3A0 {
     float x, y, z;
 };
 
+extern "C" void *memset(void *, int, unsigned int);
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
+struct ShotBAD30 {
+    float angle;                // 0x000
+    int unk4;
+    Vec3BA3A0 pos;              // 0x008
+    char pad14[0x2c - 0x14];
+    Vec3BA3A0 dir;              // 0x02c
+    char pad38[0x44 - 0x38];
+    float matrix[16];           // 0x044
+    char pad84[0xa8 - 0x84];
+    int object;                 // 0x0a8
+    char padAC[0x1b4 - 0xac];
+    Vec3BA3A0 savedPos;         // 0x1b4
+    Vec3BA3A0 savedDir;         // 0x1c0
+    float savedAngle;           // 0x1cc
+    char pad1D0[0x1f0 - 0x1d0];
+};
+
 __declspec(align(16)) struct MtxBA3A0 {
     float m[4][4];
 };
