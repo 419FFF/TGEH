@@ -587,16 +587,16 @@ static __declspec(noinline) void func_00088F10(unsigned char idx, int value)
     D_00331DC0[n] = value;
 }
 #pragma optimize("", on)
-/* Part of func_00089220, a caller of func_00088F10: both were in one original file, where func_00088F10
-   is static and so takes its value in a register. */
-void func_00089220_states(void)
-{
-    func_00088F10(0x3e, 0);
-    func_00088F10(0x3f, 1);
-    func_00088F10(0x3b, 0);
-    func_00088F10(0x8f, 0);
-    func_00088F10(0x39, 0x207);
-}
+struct ScreenVec2 { float x, y; };
+struct ScreenColor { float r, g, b, a; };
+struct ScreenSize { unsigned int width, height; };
+struct ScreenViewport { int x, y, width, height; float minZ, maxZ; };
+struct ScreenSurfaceDesc { int format, type, usage, size, samples, width, height; };
+/* the back buffer seen as a texture; its Direct3D header starts at common */
+struct ScreenTexture { int unk00; int common, data, lock, format, size; };
+struct ScreenState {
+  int v00, v04, v08, v0C, v10, v14, v18, v1C, v20, v24, v28, v2C, v30, v34, v38, v3C, v40, v44, v48, v4C, v50;
+};
 #pragma optimize("", on)
 
 /* 16 functions from 0x00089220 to 0x0008A18B, found by Ghidra. */
