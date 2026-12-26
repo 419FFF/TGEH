@@ -7,6 +7,10 @@ struct V3 { int x, y, z; };
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+extern "C" void _WriteBarrier(void);
+extern "C" void _ReadBarrier(void);
+extern "C" unsigned int __cdecl _rotl(unsigned int, int);
+#pragma intrinsic(_WriteBarrier, _ReadBarrier, _rotl)
 
 void _func_000452F0(void)
 {
