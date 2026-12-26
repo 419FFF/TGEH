@@ -204,9 +204,6 @@ void _func_00107C40(int, int, int);
     _func_00107C40(D_003251B8, D_00307DF8, obj); \
     _func_00107C40(D_00325200, D_00307DF8, obj); \
     _func_00107C40(D_00325150, D_00307DF8, obj);
-static __forceinline bool float_equal(float a, float b) { return a == b; }
-static __forceinline bool is_zero(float a) { return a == 0.0f; }
-static __forceinline bool float_differs(const float &a, const float &b) { return a != b; }
 #define VEC COPY_POS
 #define HIT_BEGIN HIT_START
 #define HIT_SEND HIT_NOTIFY
