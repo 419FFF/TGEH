@@ -12,6 +12,8 @@ struct S_000DA370 {
 
 struct M_000DA570 { int v[16]; };
 extern "C" void * __cdecl memset(void *, int, unsigned int);
+extern "C" void _WriteBarrier(void);
+#pragma intrinsic(_WriteBarrier)
 
 void func_000DA370(void)
 {
