@@ -3,7 +3,10 @@
 #include "ghidra.h"
 #include <string.h>
 struct ExitLinks { signed char number, mode, count; };
-struct E2080Vec4 { float x, y, z, w; };
+struct E2080Vec4 {
+  float x, y, z, w;
+  __forceinline void Set(const E2080Vec4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+};
 struct E2080Vec3 { float x, y, z; };
 /* a point of the line drawn between the map's nodes */
 struct PathPoint {
