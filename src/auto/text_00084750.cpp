@@ -3,362 +3,85 @@
 
 static inline int FloatNotEqual(float a, float b) { return a != b; }
 
-int func_00084750(char *param_1)
+int func_00084750(char *node)
 {
-  int func_0011B4F0(...);
-  extern char D_001D6B7C;
-  extern char D_001D6B74;
-  extern char D_001D6B6C;
-  extern char D_001D6B64;
-  extern char D_001D6B54;
-  extern char D_001D6B4C;
-  extern char D_001D6B44;
-  extern char D_001D6B3C;
-  extern char D_001D6B34;
-  extern char D_001D6B2C;
-  extern char D_001D6B24;
-  extern char D_001D6B14;
-  extern char D_001D6B0C;
-  extern char D_001D3B3C;
-  extern char D_001D6AFC;
-  extern char D_001D6AD0;
-  extern char D_001D6AC8;
-  extern char D_001D6AC0;
-  extern char D_001D6AB8;
-  extern char D_001D6AB0;
-  extern char D_001D6AA8;
-  extern char D_001D6AA0;
-  extern char D_001D6A98;
-  extern char D_001D6A8C;
-  extern char D_001D6A84;
-  extern char D_001D6A7C;
-  extern char D_001D6A74;
-  extern char D_001D6A6C;
-  extern char D_001D6A64;
-  extern char D_001D6A5C;
-  extern char D_001D6A54;
-  extern char D_001D6A4C;
-  extern char D_001D6A44;
-  extern char D_001D6A3C;
-  extern char D_001D6A34;
-  extern char D_001D6A30;
-  extern char D_001D6A28;
-  extern char D_001D6A1C;
-  extern char D_001D6A14;
-  extern char D_001D6A10;
-  extern char D_001D6A08;
-  extern char D_001D69FC;
-  extern char D_001D69F4;
-  extern char D_001D69E8;
-  extern char D_001D69E0;
-  extern char D_001D69D4;
-  extern char D_001D69C8;
-  extern char D_001D69BC;
-  extern char D_001D69B0;
-  extern char D_001D69A4;
-  extern char D_001D6994;
-  extern char D_001D6984;
-  extern char D_001D697C;
-  extern char D_001D6974;
-  extern char D_001D696C;
-  extern char D_001D6964;
-  extern char D_001D695C;
-  extern char D_001D6950;
-  extern char D_001D6944;
-  extern char D_001D6938;
-  extern char D_001D692C;
-  extern char D_001D6920;
-  extern char D_001D6914;
-  extern char D_001D6908;
-  extern char D_001D68FC;
-  int iVar1;
-  
-  if ((((*param_1 != 'h') && (*param_1 != 'H')) || ((param_1[1] != 'u' && (param_1[1] != 'U')))) ||
-     (((param_1[2] != 'd' && (param_1[2] != 'D')) || (param_1[3] != '_')))) {
-    return 0xffffffff;
-  }
-  param_1 = param_1 + 4;
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6B7C));
-  if (iVar1 == 0) {
-    return 0;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6B74));
-  if (iVar1 == 0) {
-    return 1;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6B6C));
-  if (iVar1 == 0) {
-    return 2;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6B64));
-  if (iVar1 == 0) {
-    return 3;
-  }
-  iVar1 = func_0011B4F0(param_1,0x3f80);
-  if (iVar1 == 0) {
-    return 4;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6B54));
-  if (iVar1 == 0) {
-    return 5;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6B4C));
-  if (iVar1 == 0) {
-    return 6;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6B44));
-  if (iVar1 == 0) {
-    return 7;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6B3C));
-  if (iVar1 == 0) {
-    return 8;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6B34));
-  if (iVar1 == 0) {
-    return 9;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6B2C));
-  if (iVar1 == 0) {
-    return 10;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6B24));
-  if (iVar1 == 0) {
-    return 0xb;
-  }
-  iVar1 = func_0011B4F0(param_1,0x3fc0);
-  if (iVar1 == 0) {
-    return 0xc;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6B14));
-  if (iVar1 == 0) {
-    return 0xd;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6B0C));
-  if (iVar1 == 0) {
-    return 0xe;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D3B3C));
-  if (iVar1 == 0) {
-    return 0xf;
-  }
-  iVar1 = func_0011B4F0(param_1,0x3fe0);
-  if (iVar1 == 0) {
-    return 0x10;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6AFC));
-  if (iVar1 == 0) {
-    return 0x11;
-  }
-  iVar1 = func_0011B4F0(param_1,0x3ff0);
-  if (iVar1 == 0) {
-    return 0x12;
-  }
-  iVar1 = func_0011B4F0(param_1,0x3ff8);
-  if (iVar1 == 0) {
-    return 0x13;
-  }
-  iVar1 = func_0011B4F0(param_1,0x4000);
-  if (iVar1 == 0) {
-    return 0x14;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6AD0));
-  if (iVar1 == 0) {
-    return 0x15;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6AC8));
-  if (iVar1 == 0) {
-    return 0x16;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6AC0));
-  if (iVar1 == 0) {
-    return 0x17;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6AB8));
-  if ((iVar1 == 0) || (iVar1 = func_0011B4F0(param_1,((char *)&D_001D6AB0)), iVar1 == 0)) {
-    return 0x18;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6AA8));
-  if (iVar1 == 0) {
-    return 0x19;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6AA0));
-  if (iVar1 == 0) {
-    return 0x1a;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A98));
-  if (iVar1 == 0) {
-    return 0x1b;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A8C));
-  if (iVar1 == 0) {
-    return 0x1c;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A84));
-  if (iVar1 == 0) {
-    return 0x1d;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A7C));
-  if (iVar1 == 0) {
-    return 0x1e;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A74));
-  if (iVar1 == 0) {
-    return 0x1f;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A6C));
-  if (iVar1 == 0) {
-    return 0x20;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A64));
-  if (iVar1 == 0) {
-    return 0x2d;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A5C));
-  if (iVar1 == 0) {
-    return 0x21;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A54));
-  if (iVar1 == 0) {
-    return 0x22;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A4C));
-  if (iVar1 == 0) {
-    return 0x23;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A44));
-  if (iVar1 == 0) {
-    return 0x24;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A3C));
-  if (iVar1 == 0) {
-    return 0x25;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A34));
-  if (iVar1 == 0) {
-    return 0x26;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A30));
-  if (iVar1 == 0) {
-    return 0x27;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A28));
-  if (iVar1 == 0) {
-    return 0x28;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A1C));
-  if (iVar1 == 0) {
-    return 0x29;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A14));
-  if (iVar1 == 0) {
-    return 0x2a;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A10));
-  if (iVar1 == 0) {
-    return 0x2b;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6A08));
-  if (iVar1 == 0) {
-    return 0x2c;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D69FC));
-  if (iVar1 == 0) {
-    return 0x2e;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D69F4));
-  if (iVar1 == 0) {
-    return 0x2f;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D69E8));
-  if (iVar1 == 0) {
-    return 0x30;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D69E0));
-  if (iVar1 == 0) {
-    return 0x31;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D69D4));
-  if (iVar1 == 0) {
-    return 0x32;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D69C8));
-  if (iVar1 == 0) {
-    return 0x33;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D69BC));
-  if (iVar1 == 0) {
-    return 0x34;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D69B0));
-  if (iVar1 == 0) {
-    return 0x35;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D69A4));
-  if (iVar1 == 0) {
-    return 0x38;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6994));
-  if (iVar1 == 0) {
-    return 0x37;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6984));
-  if (iVar1 == 0) {
-    return 0x36;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D697C));
-  if (iVar1 == 0) {
-    return 0x39;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6974));
-  if (iVar1 == 0) {
-    return 0x3a;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D696C));
-  if (iVar1 == 0) {
-    return 0x3b;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6964));
-  if (iVar1 == 0) {
-    return 0x3c;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D695C));
-  if (iVar1 == 0) {
-    return 0x3d;
-  }
-  iVar1 = func_0011B4F0(param_1,((char *)&D_001D6950));
-  if (iVar1 != 0) {
-    iVar1 = func_0011B4F0(param_1,((char *)&D_001D6944));
-    if (iVar1 == 0) {
-      return 0x3f;
-    }
-    iVar1 = func_0011B4F0(param_1,((char *)&D_001D6938));
-    if (iVar1 == 0) {
-      return 0x40;
-    }
-    iVar1 = func_0011B4F0(param_1,((char *)&D_001D692C));
-    if (iVar1 == 0) {
-      return 0x41;
-    }
-    iVar1 = func_0011B4F0(param_1,((char *)&D_001D6920));
-    if (iVar1 != 0) {
-      iVar1 = func_0011B4F0(param_1,((char *)&D_001D6914));
-      if (iVar1 == 0) {
-        return 0x43;
-      }
-      iVar1 = func_0011B4F0(param_1,((char *)&D_001D6908));
-      if (iVar1 != 0) {
-        iVar1 = func_0011B4F0(param_1,((char *)&D_001D68FC));
-        if (iVar1 != 0) {
-          return 0xffffffff;
-        }
-        return 0x45;
-      }
-      return 0x44;
-    }
-    return 0x42;
-  }
-  return 0x3e;
+  int func_0011B4F0(const char *, const char *);
+
+  if ((node[0] == 'h' || node[0] == 'H') && (node[1] == 'u' || node[1] == 'U') &&
+      (node[2] == 'd' || node[2] == 'D') && node[3] == '_') {
+    char *name = node + 4;
+    if (func_0011B4F0(name, "pumpkin") == 0) return 0;
+    if (func_0011B4F0(name, "apple1") == 0) return 1;
+    if (func_0011B4F0(name, "apple2") == 0) return 2;
+    if (func_0011B4F0(name, "apple3") == 0) return 3;
+    if (func_0011B4F0(name, "apple4") == 0) return 4;
+    if (func_0011B4F0(name, "bubble1") == 0) return 5;
+    if (func_0011B4F0(name, "moody1") == 0) return 6;
+    if (func_0011B4F0(name, "moody2") == 0) return 7;
+    if (func_0011B4F0(name, "moody3") == 0) return 8;
+    if (func_0011B4F0(name, "moodypa") == 0) return 9;
+    if (func_0011B4F0(name, "nuggets") == 0) return 10;
+    if (func_0011B4F0(name, "acmea") == 0) return 11;
+    if (func_0011B4F0(name, "acmec") == 0) return 12;
+    if (func_0011B4F0(name, "acmem") == 0) return 13;
+    if (func_0011B4F0(name, "acmee") == 0) return 14;
+    if (func_0011B4F0(name, "edgar") == 0) return 15;
+    if (func_0011B4F0(name, "script") == 0) return 16;
+    if (func_0011B4F0(name, "timer") == 0) return 17;
+    if (func_0011B4F0(name, "horseangry") == 0) return 18;
+    if (func_0011B4F0(name, "horseball") == 0) return 19;
+    if (func_0011B4F0(name, "horsehappy") == 0) return 20;
+    if (func_0011B4F0(name, "burst") == 0) return 21;
+    if (func_0011B4F0(name, "ripple1") == 0) return 22;
+    if (func_0011B4F0(name, "ripple2") == 0) return 23;
+    if (func_0011B4F0(name, "textbox") == 0 || func_0011B4F0(name, "texbox") == 0) return 24;
+    if (func_0011B4F0(name, "fuse") == 0) return 25;
+    if (func_0011B4F0(name, "splash1") == 0) return 26;
+    if (func_0011B4F0(name, "splash2") == 0) return 27;
+    if (func_0011B4F0(name, "skelbone") == 0) return 28;
+    if (func_0011B4F0(name, "ghost") == 0) return 29;
+    if (func_0011B4F0(name, "crown") == 0) return 30;
+    if (func_0011B4F0(name, "sheep") == 0) return 31;
+    if (func_0011B4F0(name, "bean") == 0) return 32;
+    if (func_0011B4F0(name, "timber") == 0) return 45;
+    if (func_0011B4F0(name, "emerald") == 0) return 33;
+    if (func_0011B4F0(name, "key1") == 0) return 34;
+    if (func_0011B4F0(name, "key2") == 0) return 35;
+    if (func_0011B4F0(name, "key3") == 0) return 36;
+    if (func_0011B4F0(name, "scarab") == 0) return 37;
+    if (func_0011B4F0(name, "feather") == 0) return 38;
+    if (func_0011B4F0(name, "wax") == 0) return 39;
+    if (func_0011B4F0(name, "stick") == 0) return 40;
+    if (func_0011B4F0(name, "blueprint") == 0) return 41;
+    if (func_0011B4F0(name, "slave") == 0) return 42;
+    if (func_0011B4F0(name, "ass") == 0) return 43;
+    if (func_0011B4F0(name, "wakhead") == 0) return 44;
+    if (func_0011B4F0(name, "filmreels") == 0) return 46;
+    if (func_0011B4F0(name, "datebox") == 0) return 47;
+    if (func_0011B4F0(name, "cameralock") == 0) return 48;
+    if (func_0011B4F0(name, "limbo") == 0) return 49;
+    if (func_0011B4F0(name, "ticketinsp") == 0) return 50;
+    if (func_0011B4F0(name, "bridehead") == 0) return 51;
+    if (func_0011B4F0(name, "wagrothhead") == 0) return 52;
+    if (func_0011B4F0(name, "yakkohead") == 0) return 53;
+    if (func_0011B4F0(name, "benhimhead") == 0) return 56;
+    if (func_0011B4F0(name, "romburleyhead") == 0) return 55;
+    if (func_0011B4F0(name, "romskinnyhead") == 0) return 54;
+    if (func_0011B4F0(name, "magnet") == 0) return 57;
+    if (func_0011B4F0(name, "wheel") == 0) return 58;
+    if (func_0011B4F0(name, "ccboost") == 0) return 59;
+    if (func_0011B4F0(name, "Cheeky") == 0) return 60;
+    if (func_0011B4F0(name, "goat") == 0) return 61;
+    if (func_0011B4F0(name, "pausearrow1") == 0) return 62;
+    if (func_0011B4F0(name, "pausearrow2") == 0) return 63;
+    if (func_0011B4F0(name, "pausearrow3") == 0) return 64;
+    if (func_0011B4F0(name, "pausearrow4") == 0) return 65;
+    if (func_0011B4F0(name, "pausearrow5") == 0) return 66;
+    if (func_0011B4F0(name, "pausearrow6") == 0) return 67;
+    if (func_0011B4F0(name, "pausearrow7") == 0) return 68;
+    if (func_0011B4F0(name, "pausearrow8") == 0) return 69;
+  }
+  return -1;
 }
 
 #pragma optimize("r", off)
