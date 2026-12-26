@@ -125,6 +125,36 @@ static __forceinline void RemoveHeapFreeBlock(Heap *heap, HeapFreeEntry *entry)
  }
 }
 
+/* InsertHeapFreeBlock with the bitmap's byte and bit as locals */
+static __forceinline void InsertHeapFreeBlockBit(Heap *heap,HeapFreeEntry *entry,unsigned long &freeSize)
+{
+ HeapList *list;
+ HeapList *prev;
+ entry->Flags &= 0xf8;
+ unsigned short size=(unsigned short)freeSize;
+ if(size<0x80){
+  list=&heap->FreeLists[size];
+  if(list->Flink==list){
+   unsigned long units=entry->Size;
+   unsigned char *map=&heap->FreeListsInUseBytes[units>>3];
+   unsigned char bit=(unsigned char)(1<<(units&7));
+   *map|=bit;
+  }
+ } else {
+  HeapList *head=&heap->FreeLists[0];
+  list=head->Flink;
+  while(head!=list){
+   if(size<=((HeapFreeEntry*)((char*)list-8))->Size)break;
+   list=list->Flink;
+  }
+ }
+ prev=list->Blink;
+ entry->FreeList.Flink=list;
+ entry->FreeList.Blink=prev;
+ prev->Flink=&entry->FreeList;
+ list->Blink=&entry->FreeList;
+}
+
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 void * __stdcall func_0010C944(Heap *heap, void *block, unsigned long *size, char flags)
