@@ -154,8 +154,7 @@ void func_0009B5C0(int param_1)
   D_00308151 = 0;
   D_00308152 = 0;
   func_0006FD40();
-  memset(D_002ED358, 0, 0x18);
-  memset(D_002ED358 + 0x18, 0, 0xb);
+  memset(D_002ED358, 0, 7 * 5);
   D_00307DC4 = 0;
   D_00307DC0 = 0;
   func_000688D0();
