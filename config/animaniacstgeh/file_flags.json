@@ -708,6 +708,9 @@
   "src/auto/text_000BF860.cpp": [
     "/Oy-"
   ],
+  "src/auto/text_000BFB40.cpp": [
+    "/Oy-"
+  ],
   "src/auto/text_000BFCD0.cpp": [
     "/GS",
     "-/arch:SSE"

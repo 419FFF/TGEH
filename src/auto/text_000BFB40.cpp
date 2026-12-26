@@ -1,0 +1,78 @@
+/* 6 functions from 0x000BF200 to 0x000BFCCA, found by Ghidra. */
+#include "common.h"
+struct Mtx { __declspec(align(16)) float f[12]; };
+
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#pragma optimize("y", on)
+
+#pragma optimize("", on)
+
+#pragma optimize("y", on)
+
+#pragma optimize("", on)
+extern "C" double fabs(double);
+#pragma optimize("y", on)
+
+void func_000BFB40(char param_1)
+{
+  int func_0009C590(...);
+  extern char D_001D9794;
+  int func_00110060(...);
+  int vec3_sub(...);
+  double func_0012EA60(...);
+  int func_0012EE00(...);
+  extern unsigned int *D_00314E54;
+  extern int D_00314D90, g_player;
+  extern float D_001D541C;
+  int func_00103210(...);
+  extern char D_001D9904;
+  int func_00102E80(...);
+  unsigned int *puVar1;
+  unsigned int uVar2;
+  __declspec(align(16)) float m2[16];
+  __declspec(align(16)) float m1[16];
+  float c[3];
+  unsigned int a[3];
+  unsigned int b[3];
+  double d, e;
+
+  func_0009C590(&D_001D9794);
+  puVar1 = *(unsigned int **)(D_00314D90 + 0x110);
+  func_00110060(*(int *)(D_00314D90 + 0x2c), m1);
+  func_00110060(*(int *)(g_player + 0x2c), m2);
+  if (param_1 != 0) {
+    vec3_sub(a, &m2[12], &m1[12]);
+    a[1] = 0;
+    func_0012EA60(a);
+    b[0] = 0;
+    b[1] = 0x3f800000;
+    b[2] = 0;
+    func_0012EE00(c, b, a);
+    func_0012EA60(c);
+    func_0012EE00(b, a, c);
+    func_0012EA60(b);
+    puVar1 = D_00314E54;
+    d = c[0];
+    *(float *)&D_00314E54[0x368] = (float)d;
+    puVar1[0x369] = ((unsigned int *)c)[1];
+    puVar1[0x36a] = ((unsigned int *)c)[2];
+    puVar1[0x36c] = b[0];
+    puVar1[0x36d] = b[1];
+    puVar1[0x36e] = b[2];
+    puVar1[0x370] = a[0];
+    puVar1[0x371] = a[1];
+    puVar1[0x372] = a[2];
+    puVar1[0x374] = ((unsigned int *)m1)[12];
+    e = m1[13];
+    e = e + D_001D541C;
+    *(float *)&puVar1[0x375] = (float)e;
+    puVar1[0x376] = ((unsigned int *)m1)[14];
+    *puVar1 = 0x3f800000;
+    return;
+  }
+  uVar2 = func_00103210(&D_001D9904);
+  func_00102E80(uVar2);
+  *puVar1 = 0x11;
+}
+#pragma optimize("", on)
