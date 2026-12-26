@@ -62,7 +62,6 @@ inline void EmitVertex(float x, float y, float z, int color)
   func_00137A60(color);
 }
 
-int func_001238E0(...);
 static __declspec(noinline) void func_001238E0(float *a, unsigned int n, float *b, char c, ShadowSlot *s)
 {
   float func_0012E7B0(float *, float *);
