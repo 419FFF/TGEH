@@ -20,6 +20,7 @@ inline void *operator new(unsigned int, void *place) { return place; }
 /* The part of S_000DA370 that is cleared together. */
 struct Samples_000DA370 { float samples[16]; char idx; };
 
+extern void _func_000DA570(void);
 extern int _D_001D8018;
 extern int _D_0031E510;
 extern int func_0009C590(int);
