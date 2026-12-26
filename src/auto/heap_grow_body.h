@@ -2,9 +2,20 @@
 #if defined(FORM_BOTH) || defined(FORM_ONCE)
   unsigned char last;
 #define LAST_FLAG last
-#ifndef INSERT_FIRST
-#define INSERT_FIRST InsertHeapFreeEntry(heap, split, (unsigned short)freeSize);
+#undef REMOVE_ARMS
+#undef EXTRA_TAIL
+#undef EXTRA_ELSE
+#undef STORE_LAST
+#undef STORE_SPLIT
+#undef LAST_LINK
+#undef INSERT_FIRST
+#ifndef MY_INSERT
+#define MY_INSERT InsertHeapFreeEntry(heap, split, (unsigned short)freeSize);
 #endif
+#ifdef MY_LINK
+#define LAST_LINK MY_LINK
+#endif
+#define INSERT_FIRST MY_INSERT
 #endif
 #ifdef FORM_BOTH
 #define MASK_LAST
