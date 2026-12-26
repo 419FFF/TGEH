@@ -347,6 +347,34 @@ static __forceinline void LinkAfterHeapEntryUnits(Heap *heap, HeapFreeEntry *ent
   else
     heap->Segments[entry->SegmentIndex]->LastEntry = entry;
 }
+/* InsertHeapFreeEntry, with the size read after the flags are cleared */
+static __forceinline void InsertHeapFreeSplit(Heap *heap, HeapFreeEntry *entry, unsigned long &freeSize)
+{
+  HeapList *list;
+  entry->Flags &= 0xf8;
+  unsigned short size = (unsigned short)freeSize;
+  if (size < 0x80) {
+    list = &heap->FreeLists[size];
+    if (list->Flink == list) {
+      unsigned long index = entry->Size;
+      heap->FreeListsInUseBytes[index >> 3] |= (unsigned char)(1 << (index & 7));
+    }
+  } else {
+    list = &heap->FreeLists[0];
+    HeapList *next = list->Flink;
+    while (list != next) {
+      if (size <= ((HeapFreeEntry *)((char *)next - 8))->Size)
+        break;
+      next = next->Flink;
+    }
+    list = next;
+  }
+  HeapList *prev = list->Blink;
+  entry->FreeList.Flink = list;
+  entry->FreeList.Blink = prev;
+  prev->Flink = &entry->FreeList;
+  list->Blink = &entry->FreeList;
+}
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeEntry *busy, unsigned long size, unsigned long index)
@@ -406,11 +434,11 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   }
   if (freeSize == 0)
   {
+    unsigned char last = freeFlags & 0x10;
     busy->Size = (unsigned short)index;
     busy->unk6[0] = (unsigned char)((index << 4) - size);
-    WEIGH(index)
-    busy->Flags |= (freeFlags & 0x10);
-    if (!(freeFlags & 0x10))
+    busy->Flags |= last;
+    if (!last)
       (busy + index)->PreviousSize = (unsigned short)index;
     else
       heap->Segments[busy->SegmentIndex]->LastEntry = busy;
@@ -428,7 +456,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
       heap->Segments[split->SegmentIndex]->LastEntry = split;
       split->Flags = freeFlags;
       split->Size = (unsigned short)freeSize;
-      InsertHeapFreeEntry(heap, split, (unsigned short)freeSize);
+      InsertHeapFreeBlock(heap, split, freeSize);
       heap->TotalFreeSize += freeSize;
     }
     else
