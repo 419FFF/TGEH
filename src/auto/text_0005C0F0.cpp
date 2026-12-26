@@ -128,7 +128,6 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
         triangle = &triangles[j];
         vec3_sub(&edgeA, last - 1, triangle);
         vec3_sub(&edgeB, last, triangle);
-        triangle = triangles;
         func_0012EE00(&normal, &edgeA, &edgeB);
         func_0012EA60(&normal);
         vec3_sub(&delta, position, triangle);
