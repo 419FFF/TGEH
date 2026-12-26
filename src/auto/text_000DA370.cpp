@@ -14,6 +14,11 @@ struct M_000DA570 { int v[16]; };
 extern "C" void * __cdecl memset(void *, int, unsigned int);
 extern "C" void _WriteBarrier(void);
 #pragma intrinsic(_WriteBarrier)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+inline void *operator new(unsigned int, void *place) { return place; }
+/* The part of S_000DA370 that is cleared together. */
+struct Samples_000DA370 { float samples[16]; char idx; };
 
 void func_000DA370(void)
 {
