@@ -67,7 +67,28 @@
     if (freeSize < index)
       return 0;
     W1
-    RemoveHeapFreeEntry(heap, freeBlock);
+    {
+      HeapList *next = freeBlock->FreeList.Flink;
+      HeapList *prev = freeBlock->FreeList.Blink;
+      prev->Flink = next;
+      next->Blink = prev;
+      if (next == prev && freeBlock->Size < 0x80)
+      {
+        unsigned long bitIndex = freeBlock->Size;
+        R1
+        heap->FreeListsInUseBytes[bitIndex >> 3] ^= (unsigned char)(1 << (bitIndex & 7));
+        R2
+      }
+      R3
+      if (freeBlock->Flags & 4)
+      {
+        unsigned long bytes = (freeBlock->Size << 4) - 0x18;
+        if ((freeBlock->Flags & 2) && bytes > 4)
+          bytes -= 4;
+        R4
+        RtlCompareMemoryUlong((char *)freeBlock + 0x18, bytes, 0xfeeefeee);
+      }
+    }
     heap->TotalFreeSize -= freeBlock->Size;
   }
   freeSize -= index;
