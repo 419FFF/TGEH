@@ -3,6 +3,8 @@
 #include "ghidra.h"
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct S80570 { char pad[0xe0]; float e0, e4, e8, ec, f0, f4; unsigned int count; float *items; int *obj; };
 struct Vec80570 { float x, y, z; };
 struct Particle80570 { float pos[3]; float vel[3]; float prev[3]; float t; };
@@ -168,10 +170,10 @@ void __cdecl _func_00080860(void)
     if (D_002FBA84 == 0) {
         int s[7];
         unsigned int i;
+        s[4] = 0;
+        s[3] = (int)func_00080540;
         s[1] = (int)func_00080570;
         s[2] = 0;
-        s[3] = (int)func_00080540;
-        s[4] = 0;
         D_002FBA80 = func_00110370(s);
         i = 0;
         do {
@@ -180,7 +182,7 @@ void __cdecl _func_00080860(void)
             *(float *)(D_002FB984 + 12 + i) = (float)((double)func_00131760() * D_001D31C8 - D_001D2B64);
             i += 0xc;
         } while (i < 0x78);
-        Clear80860(&D_002FBA00, 0);
+        int *t = &D_002FBA00; memset(t, 0, 16); memset(t + 4, 0, 16); memset(t + 8, 0, 16); memset(t + 12, 0, 16); memset(t + 16, 0, 16); memset(t + 20, 0, 16); memset(t + 24, 0, 16); memset(t + 28, 0, 16);
     }
     D_002FBA84 = D_002FBA84 + 1;
 }
