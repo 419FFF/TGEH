@@ -438,6 +438,14 @@ bool func_00045E00(int param_1, undefined4 param_2, int param_3, undefined4 para
   return true;
 }
 
+/* The call to func_000459C0 in func_000621F0: func_000459C0 takes its arguments in registers, which this
+   compiler only does for a static function with a caller in the same file. Not a function of the game. */
+void func_000621F0_standin(float *normal)
+{
+    extern float D_002EF464[3][4];
+    func_000459C0(normal, D_002EF464);
+}
+
 int func_00045F80(char *param_1, int param_2)
 {
   int func_00106830(...);
