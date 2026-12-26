@@ -174,27 +174,8 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
   {
     for (unsigned int pass = 0; pass < 10; ++pass)
     {
-      float nearest = range;
-      int index = -1;
       CameraTriangle *triangle;
-      for (unsigned int j = 0; j < count; ++j)
-      {
-        CameraVec *last = &triangles[j].vertices[2];
-        triangle = &triangles[j];
-        vec3_sub(&edgeA, last - 1, triangle);
-        vec3_sub(&edgeB, last, triangle);
-        func_0012EE00(&normal, &edgeA, &edgeB);
-        func_0012EA60(&normal);
-        vec3_sub(&delta, position, triangle);
-        float distance = func_0012E8C0(&delta, &normal);
-        if ((distance < nearest) && (distance > 0.0f))
-        {
-          nearest = distance;
-          index = j;
-        }
-      }
-
-      int hit = index;
+      int hit = find_nearest(triangles, count, position, range, &normal, &delta, &edgeA, &edgeB).index;
       if (hit == (-1))
       {
         break;
