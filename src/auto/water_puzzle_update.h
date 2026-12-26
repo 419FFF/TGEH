@@ -458,7 +458,10 @@
 #endif
     M89
     func_00116130(g_waterPipeSounds[i], (D_001D27B0 - D_0031FD18[i]) * D_001D27FC);
-    (*(short *)(*(int *)(pipe + 0xe0) + 0x2a))--;
+#ifndef L3DEC
+#define L3DEC (*(short *)(*(int *)(pipe + 0xe0) + 0x2a))--;
+#endif
+    L3DEC
   }
   func_000DF3F0();
 #undef K
