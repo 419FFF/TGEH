@@ -39,10 +39,10 @@ unsigned char func_00026990(PathGrid *obj, unsigned char x, unsigned char y)
     return 0;
   obj->cells[start].done = 1;
   obj->cells[start].cost = 0;
-  obj->start = start;
-  unsigned char wd = obj->width;
   obj->startX = x;
   obj->startY = y;
+  obj->start = start;
+  unsigned char wd = obj->width;
   D_002EB608[0].x = x;
   D_002EB609 = y;
   D_002EB60A = (unsigned short)wd * (unsigned short)y + (unsigned short)x;
@@ -53,12 +53,12 @@ unsigned char func_00026990(PathGrid *obj, unsigned char x, unsigned char y)
   D_002EB600 = 1;
   D_002ED354 = D_002EB608;
   do {
-    count = 0;
     best = 0xffff;
+    count = 0;
     for (node = D_002ED354; node; node = node->next) {
-      unsigned int w = obj->width;
       unsigned int idx = node->idx;
       unsigned int hi = (unsigned int)obj->cells[idx].cost << 16;
+      unsigned int w = obj->width;
       unsigned int n;
       if (node->x != 0) {
         n = idx - 1;
@@ -102,9 +102,8 @@ unsigned char func_00026990(PathGrid *obj, unsigned char x, unsigned char y)
         PathNode *nn, *head;
         p->done = 1;
         wb = obj->width;
-        nn = &D_002EB608[D_002EB600];
         head = D_002ED354;
-        D_002EB600++;
+        nn = &D_002EB608[D_002EB600++];
         head->prev = nn;
         nn->next = head;
         nn->idx = (unsigned short)c;
