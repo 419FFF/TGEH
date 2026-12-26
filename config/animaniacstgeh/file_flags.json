@@ -828,10 +828,6 @@
   "src/auto/text_000DCD80.cpp": [
     "-/arch:SSE"
   ],
-  "src/auto/text_000DDB30.cpp": [
-    "/Ob1",
-    "-/arch:SSE"
-  ],
   "src/auto/text_000DF450.cpp": [
     "/Oy-"
   ],
