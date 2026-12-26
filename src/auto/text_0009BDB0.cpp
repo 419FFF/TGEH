@@ -6,15 +6,18 @@ extern "C" void _ReadWriteBarrier(void);
 
 struct __declspec(align(16)) BoxMat { float m[16]; };
 struct Box { BoxMat matrix; int unk40; int type; float center[3]; float extent[3]; char unk60[0x10]; };
-struct BoxesA { Box *p; Box &operator[](unsigned int i) { Box *b = p; return b[i]; } };
-struct BoxesB { Box *p; Box &operator[](unsigned int i) { unsigned int off = i * sizeof(Box); char *b = (char *)p; return *(Box *)(off + b); } };
-struct BoxesC { float *p; Box &operator[](unsigned int i) { return *(Box *)(p + i * 28); } };
-struct BoxesD { int *p; Box &operator[](unsigned int i) { int b = *(volatile int *)&p; return *(Box *)(i * sizeof(Box) + b); } };
-struct BoxesE { Box *p; Box &operator[](unsigned int &i) { return p[i]; } };
-struct BoxModel {
-    char unk0[0x24]; unsigned int count; Box *boxes;
-    Box *box(unsigned int i) { return &boxes[i]; }
+struct BoxModel { char unk0[0x24]; unsigned int count; Box *boxes; };
+struct __declspec(align(16)) BoundsVec { float x, y, z, w; };
+struct BoundsObj {
+    char unk0[0x14]; unsigned char type; char unk15[7]; BoxModel *model; char unk20[0xc]; int node;
+    BoundsVec size; BoundsVec center; float radius;
 };
+void func_0012F7A0(BoundsVec &, const BoxMat &);
+void func_00110060(int, BoxMat &);
+void vec3_add(BoundsVec &, const BoundsVec &, const BoundsVec &);
+void vec3_sub(BoundsVec &, const BoundsVec &, const BoundsVec &);
+void func_0012ECA0(BoundsVec &, float);
+float vec3_length(const BoundsVec &);
 #include "ghidra.h"
 extern "C" void _WriteBarrier(void);
 #pragma intrinsic(_WriteBarrier)
