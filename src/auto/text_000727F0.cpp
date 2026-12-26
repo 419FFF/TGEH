@@ -1271,22 +1271,109 @@ static __forceinline void setMenuText(char **dst, const char *src)
   strcpy(*dst, src);
 }
 
-/* How many of a level's eight items a save has found. */
-static __forceinline int countFound(int found)
+void func_00074EE0(int param_1)
 {
-  int n = 0;
-  if (found & 1) n++;
-  if (found & 2) n++;
-  if (found & 4) n++;
-  if (found & 8) n++;
-  if (found & 0x10) n++;
-  if (found & 0x20) n++;
-  if (found & 0x40) n++;
-  if (found & 0x80) n++;
-  return n;
-}
+  char *func_000AFD10(char *);
+  int func_0013E469(char *, const char *, ...);
+  int func_00073B40(int);
+  extern MenuItem *D_002FA3A0;
+  extern int D_002FA574;
+  char empty[0x80];
+  char text[0x80];
+  char name[0x80];
+  int i, bit;
 
-void func_00074EE0(unsigned int param_1) { if (param_1 == 0xffffffff) { int a=0,b=0,c=0; unsigned short *p=(unsigned short *)(D_00313BAC+0x2be); for (int n=0;n<6;n++,p+=0x15a) { unsigned char v=(unsigned char)*p; if(v&1)a++; if(v&2)a++; if(v&4)a++; if(v&8)a++; if(v&0x10)a++; if(v&0x20)a++; if(v&0x40)a++; if((signed char)v<0)a++; } p=(unsigned short *)(D_00313BAC+0x132a); for(int n=0;n<6;n++,p+=0x15a) { unsigned char v=(unsigned char)*p; if(v&1)b++; if(v&2)b++; if(v&4)b++; if(v&8)b++; if(v&0x10)b++; if(v&0x20)b++; if(v&0x40)b++; if((signed char)v<0)b++; } p=(unsigned short *)(D_00313BAC+0x2396); for(int n=0;n<6;n++,p+=0x15a) { unsigned char v=(unsigned char)*p; if(v&1)c++; if(v&2)c++; if(v&4)c++; if(v&8)c++; if(v&0x10)c++; if(v&0x20)c++; if(v&0x40)c++; if((signed char)v<0)c++; } int fa=func_00131410((float)a*D_001D5704*D_001D27FC); int fb=func_00131410((float)b*D_001D5704*D_001D27FC); int fc=func_00131410((float)c*D_001D5704*D_001D27FC); (void)fa;(void)fb;(void)fc; } }
+  if (param_1 == -1) {
+    SaveSlot *slots = (SaveSlot *)D_00313BAC;
+    int found0 = 0, found1 = 0, found2 = 0;
+    for (i = 0; i < 6; i++)
+      for (bit = 0; bit < 8; bit++)
+        if (slots[0].levels[i].found & (1 << bit)) found0++;
+    for (i = 0; i < 6; i++)
+      for (bit = 0; bit < 8; bit++)
+        if (slots[1].levels[i].found & (1 << bit)) found1++;
+    for (i = 0; i < 6; i++)
+      for (bit = 0; bit < 8; bit++)
+        if (slots[2].levels[i].found & (1 << bit)) found2++;
+    float share = (float)found0 * D_001D5704;
+    int percent0 = func_00131410(share * 100.0f);
+    share = (float)found1 * D_001D5704;
+    int percent1 = func_00131410(share * 100.0f);
+    share = (float)found2 * D_001D5704;
+    int percent2 = func_00131410(share * 100.0f);
+    func_0013E469(empty, "^5%s", func_000AFD10("EMPTY"));
+
+    if (D_00313BAC[0]) {
+      D_002FA3A0[2].action = 0x10;
+      if (percent0) {
+        int n = 0;
+        do {
+          name[n] = D_00313BAC[n];
+          n++;
+        } while (D_00313BAC[n]);
+        for (; n < 15; n++) name[n] = ' ';
+        name[n] = 0;
+        func_0013E469(text, "%s%d%%", name, percent0);
+        setMenuText(&D_002FA3A0[2].text, text);
+      } else {
+        setMenuText(&D_002FA3A0[2].text, (char *)D_00313BAC);
+      }
+    } else {
+      D_002FA3A0[2].action = -1;
+      setMenuText(&D_002FA3A0[2].text, empty);
+    }
+
+    if (D_00313BAC[0x106c]) {
+      D_002FA3A0[3].action = 0x10;
+      if (percent1) {
+        int n = 0;
+        do {
+          name[n] = D_00313BAC[0x106c + n];
+          n++;
+        } while (D_00313BAC[0x106c + n]);
+        for (; n < 15; n++) name[n] = ' ';
+        name[n] = 0;
+        func_0013E469(text, "%s%d%%", name, percent1);
+        setMenuText(&D_002FA3A0[3].text, text);
+      } else {
+        setMenuText(&D_002FA3A0[3].text, (char *)D_00313BAC + 0x106c);
+      }
+    } else {
+      D_002FA3A0[3].action = -1;
+      setMenuText(&D_002FA3A0[3].text, empty);
+    }
+
+    if (D_00313BAC[0x20d8]) {
+      D_002FA3A0[4].action = 0x10;
+      if (percent2) {
+        int n = 0;
+        do {
+          name[n] = D_00313BAC[0x20d8 + n];
+          n++;
+        } while (D_00313BAC[0x20d8 + n]);
+        for (; n < 15; n++) name[n] = ' ';
+        name[n] = 0;
+        func_0013E469(text, "%s%d%%", name, percent2);
+        setMenuText(&D_002FA3A0[4].text, text);
+      } else {
+        setMenuText(&D_002FA3A0[4].text, (char *)D_00313BAC + 0x20d8);
+      }
+    } else {
+      D_002FA3A0[4].action = -1;
+      setMenuText(&D_002FA3A0[4].text, empty);
+    }
+    return;
+  }
+  if (param_1 == -2 || param_1 == -3) return;
+  if (param_1 & 4) {
+    if (strcmp(func_000AFD10("EMPTY"), D_002FA3A0[D_002FA574].text) != 0) {
+      D_002FA588 = D_002FA574 - 2;
+      func_00073B40(4);
+    }
+    return;
+  }
+  if (param_1 & 2) func_00073B40(2);
+}
 #undef D_002FA548
 #undef D_002FA59C
 #undef D_002FA4FC
