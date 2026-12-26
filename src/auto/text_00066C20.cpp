@@ -1,6 +1,7 @@
 /* 7 functions from 0x00066C20 to 0x00067B3B, found by Ghidra. */
 #include "common.h"
 
+extern "C" void* __cdecl memset(void*,int,unsigned int);
 extern float D_001D27B0, D_00329234, D_002F7790, D_002F7788, D_001D4210, D_002F77A4, D_002F7780, D_001D5724, D_001D29E0, D_001D27B8;
 void func_00066C20(void) {
     volatile char frame[257];
