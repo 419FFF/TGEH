@@ -270,21 +270,19 @@ unsigned char func_00048AE0(char* a, float* b, float* c)
         if (*(float*)(a + 0x7c) <= *(float*)(a + 0x40))
             t = *(float*)(a + 8) / *(float*)(a + 0x80);
         else
-            t = D_001D27B0;
-        if (t - D_001D29E0 > *(float*)(a + 0x88)) {
+            t = 1.0f;
+        if (t - 0.1f > *(float*)(a + 0x88))
             *(float*)(a + 0x88) += 0.1f;
-        } else {
+        else
             *(float*)(a + 0x88) = t;
-            if (t < D_001D28E4)
-                *(float*)(a + 0x88) = *(float*)(a + 8) / *(float*)(a + 0x84) * D_001D2868;
-        }
-        t = *(float*)(a + 0x84) / *(float*)(a + 0x1c) * *(float*)(a + 0x88) * 0.04f + *(float*)(a + 0x7c);
-        *(float*)(a + 0x7c) = t;
-        if (t >= D_001D27B0) {
-            t = t - D_001D27B0;
+        if (t < D_001D28E4)
+            *(float*)(a + 0x88) = *(float*)(a + 8) / *(float*)(a + 0x84) * D_001D2868;
+        *(float*)(a + 0x7c) += *(float*)(a + 0x84) / *(float*)(a + 0x1c) * *(float*)(a + 0x88) * 0.04f;
+        if (*(float*)(a + 0x7c) >= 1.0f) {
+            float over = *(float*)(a + 0x7c) - 1.0f;
             *(float*)(a + 0x7c) = 1.0f;
             r = 1;
-            *(float*)(a + 0x8c) = t * *(float*)(a + 0x1c);
+            *(float*)(a + 0x8c) = over * *(float*)(a + 0x1c);
         }
         func_00058B80(a, *(float*)(a + 0x7c), f);
         b[0] = f[6];
