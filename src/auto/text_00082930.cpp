@@ -55,7 +55,7 @@ void func_00082930(int *p, int *q)
   }
   Point *&points = particles->points;
   for (i = 0; i < 20; i++) {
-    angle = (float)k * D_001D29E0 * D_001D27AC;
+    angle = (float)k * D_001D27AC * D_001D29E0;
     speed = (func_00131760() * D_001D29D8 + D_001D2C00) * D_001D2A2C;
     points[i].x = func_00131230(angle) * speed;
     points[i].y = func_00131760() + D_001D27B0;
