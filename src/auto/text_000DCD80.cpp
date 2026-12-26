@@ -1,5 +1,7 @@
 /* 15 functions from 0x000DCD80 to 0x000DDB21, found by Ghidra. */
 #include "common.h"
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include "ghidra.h"
 
 extern "C" void _WriteBarrier(void);
@@ -34,10 +36,11 @@ void func_000DCD80(void)
   float bx = p->x;
   float ax = D_0031EA74;
   float ay = D_0031EA78;
-  b[0] = bx;
-  a[0] = ax;
-  b[1] = (float) ((double) p->y * 1.0);
-  a[1] = ay;
+  float by = *(volatile float *) &p->y;
+  *(volatile float *) &b[0] = bx;
+  b[1] = by;
+  *(volatile float *) &a[0] = ax;
+  *(volatile float *) &a[1] = ay;
   if (((func_0012E780(b, a) < 70.0f) && (D_0031EA78 > p->y)) && D_0031EA90)
   {
     D_0031FB50 = p;
