@@ -149,7 +149,7 @@ void func_000B8D50(void)
             done = false;
         }
         if (done) {
-          D_00314298 = D_00314298 + D_001E461C;
+          D_00314298 += D_001E461C;
           if (D_00314298 > 2.0f) {
             SlideMtx target;
             func_00110060(*(int *)(func_0009C590(&D_001D8EB8) + 0x2c), &target);
@@ -221,7 +221,7 @@ void func_000B8D50(void)
             done = false;
         }
         if (done) {
-          D_00314298 = D_00314298 + D_001E461C;
+          D_00314298 += D_001E461C;
           if (D_00314298 > 2.0f) {
             menu->unk1940 = 0;
             slot->state = 9;
@@ -237,7 +237,7 @@ void func_000B8D50(void)
             done = false;
         }
         if (done) {
-          D_00314298 = D_00314298 + D_001E461C;
+          D_00314298 += D_001E461C;
           if (D_00314298 > 2.0f) {
             menu->unk1940 = 0;
             slot->state = 9;
