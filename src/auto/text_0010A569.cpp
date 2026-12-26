@@ -366,6 +366,8 @@ int __stdcall func_0010ACD5(int a0, char *path, int n, int a3)
 }
 extern "C" char * __cdecl strcpy(char *, const char *);
 #pragma intrinsic(strlen, strcpy)
+/* Emits nothing: raises the register priority of what the test reads. */
+#define WEIGH(test) if (test) _ReadWriteBarrier(); else _ReadWriteBarrier();
 int __stdcall func_0010ADBC(void *dev, XSTR_0010A86C *sp, char *sub, int share, short *p4, int stamp)
 {
   extern char D_001DEF34[], D_001DEF28[], D_001DEF1C[], D_001DEE30[], D_001DEED4[], D_001DEEFC[], D_001DEE90[], D_001DEE44[], D_001DEE58[];
