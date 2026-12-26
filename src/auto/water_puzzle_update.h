@@ -275,8 +275,10 @@
     int pipe = g_waterPipes[i];
     int d4, d5;
     char on;
-    if (!func_0011BDD0(*(int *)(pipe + 0xe0), L3Z))
-      continue;
+#ifndef L3TEST
+#define L3TEST if (!func_0011BDD0(*(int *)(pipe + 0xe0), L3Z)) continue;
+#endif
+    L3TEST
     switch (D_0031FDE8[i]) {
     case 0:
       D_0031FD18[i] = 0.0f;
