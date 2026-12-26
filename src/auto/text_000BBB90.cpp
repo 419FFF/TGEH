@@ -194,10 +194,11 @@ void func_000BBB90(void)
     *((volatile int *) (&SLOT(D_00314434, i))) = *((int *) (&m1[15]));
     func_001100D0(*((int *) ((*((volatile int *) (&SLOT(D_00314424, i)))) + 0x2c)), m1);
     SLOT(D_00314438, i) = *((int *) (&m1[12]));
-    SLOT(D_0031443C, i) = *((volatile int *) (&m1[13]));
-    *((volatile int *) (&SLOT(D_00314440, i))) = *((volatile int *) (&m1[14]));
-    *((volatile int *) (&SLOT(D_00314444, i))) = *((int *) (&m1[15]));
-    SLOT(D_00314448, i) = func_00110300(*((int *) ((*((volatile int *) (&SLOT(D_00314418, i)))) + 0x2c)), &D_001D9338, 0x18);
+    SLOT(D_0031443C, i) = *((int *) (&m1[13]));
+    SLOT(D_00314440, i) = *((int *) (&m1[14]));
+    SLOT(D_00314444, i) = *((int *) (&m1[15]));
+    /* the added and removed addresses only tell the compiler this load may alias the stores above */
+    SLOT(D_00314448, i) = func_00110300(*((int *) (*(int *)((int)&SLOT(D_00314418, i) + (int)&D_0031443C - (int)&D_0031443C + (int)&D_00314440 - (int)&D_00314440 + (int)&D_00314444 - (int)&D_00314444) + 0x2c)), &D_001D9338, 0x18);
     SLOT(D_00314460, i) = func_00110300(*((int *) (SLOT(D_00314418, i) + 0x2c)), &D_001D9328, 0x18);
     SLOT(D_0031444C, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9318);
     SLOT(D_00314464, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9304);
