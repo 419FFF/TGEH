@@ -1047,14 +1047,7 @@
   "src/auto/text_0012DFD0.cpp": [
     "-/arch:SSE"
   ],
-  "src/auto/text_0012FC50.cpp": [
-    "-/arch:SSE"
-  ],
-  "src/auto/text_0012FD80.cpp": [
-    "-/arch:SSE"
-  ],
-  "src/auto/text_0012FF40.cpp": [
-    "/Oi-",
+  "src/auto/text_0012F970.cpp": [
     "-/arch:SSE"
   ],
   "src/auto/text_00130DD0.cpp": [
