@@ -58,7 +58,10 @@ struct EnemyState {
 };
 struct EnemyObject {
   char pad0[0x10];
-  unsigned int flags;
+  union {
+    unsigned int flags;
+    struct { unsigned int lowFlags : 7; unsigned int vanishing : 1; };
+  };
   char pad14[0x18];
   int model;
   char pad30[0x34];
@@ -178,8 +181,7 @@ void func_0001F710(EnemyObject *obj)
   EnemyMatrix *node;
   EnemyVec4 target;
   EnemyAnim *anim;
-  bool behind;
-  bool sensed;
+  bool behind, sensed;
 
   func_001100A0(D_00307DF8->model, &node);
   target.x = D_00307DF8->pos.x;
