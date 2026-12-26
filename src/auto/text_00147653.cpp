@@ -6,6 +6,8 @@ extern "C" {
 #endif
 unsigned int __cdecl strlen(const char *);
 char *__cdecl strcpy(char *, const char *);
+void __cdecl _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern void (__stdcall * __imp__RtlInitAnsiString)(void*, const char*);
 extern int (__stdcall * __imp__NtCreateFile)(void*, unsigned int, void*, void*, void*, unsigned int, unsigned int, unsigned int, void*);
 extern int (__stdcall * __imp__RtlNtStatusToDosError)(int);
