@@ -178,26 +178,10 @@ void func_000DA800(void)
   S_000DA370 *stick = (S_000DA370 *)(game + 0x910);
   func_0012E730(&stick->x10);
   *(int *)&stick->t18 = 0;
-  int zero;
-  int *samples = (int *)stick->samples;
-  memset(&zero, 0, 4);
-  samples[0] = zero;
-  samples[1] = zero;
-  samples[2] = zero;
-  samples[3] = zero;
-  samples[4] = zero;
-  samples[5] = zero;
-  samples[6] = zero;
-  samples[7] = zero;
-  samples[8] = zero;
-  samples[9] = zero;
-  samples[10] = zero;
-  samples[11] = zero;
-  samples[12] = zero;
-  samples[13] = zero;
-  samples[14] = zero;
-  samples[15] = zero;
-  stick->idx = (char)zero;
+  for (unsigned int row = 0; row < 4; row++)
+    for (unsigned int col = 0; col < 4; col++)
+      stick->samples[row * 4 + col] = 0.0f;
+  stick->idx = 0;
   *(int *)(game + 0x830) = 0;
   *(int *)(game + 0xbf4) = 0;
   *(int *)(game + 0xbf0) = 0;
