@@ -19,6 +19,13 @@ struct Vec3e {
 };
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+/* Emits nothing: slides the scheduler's windows (Barriers<N> stops being inlined past 16). */
+#define BARRIER1 _ReadWriteBarrier();
+#define BARRIER2 BARRIER1 BARRIER1
+#define BARRIER4 BARRIER2 BARRIER2
+#define BARRIER8 BARRIER4 BARRIER4
+#define BARRIER16 BARRIER8 BARRIER8
+#define BARRIER32 BARRIER16 BARRIER16
 template<int N> struct Barriers { static __forceinline void Put() { _ReadWriteBarrier(); Barriers<N - 1>::Put(); } };
 template<> struct Barriers<0> { static __forceinline void Put() {} };
 struct S9_0012DFD0 { int a[9]; };
@@ -1322,7 +1329,7 @@ void func_00130AC0(float *m, float *axis, float *pivot, float angle)
   func_0012F970((float *)u, c);
   func_0012EF70((float *)t, (float *)u);
   func_0012F970((float *)r, s);
-  func_0012EF70((float *)t, (float *)r);
+  { _ReadWriteBarrier(); struct P { float *a, *b; P(float *x, float *y) { b = y; _ReadWriteBarrier(); a = x; } }; ((void (*)(P))func_0012EF70)(P((float *)t, (float *)r)); }
   m[12] -= pivot[0]; m[13] -= pivot[1]; m[14] -= pivot[2];
   func_0010F29B((float *)r, m, (float *)t);
   func_00011CB0(m, (float *)r);
