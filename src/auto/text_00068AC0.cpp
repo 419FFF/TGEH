@@ -425,7 +425,7 @@ void _func_000696A0(float *pos, float radius, int *out, int skip)
     void func_0012F7A0(int *, int);
     float func_0012E870(float *, int *);
     int *node, *list, *obj;
-    int count, i, mat, v[4], mat2, v2[4];
+    int count, i; struct V { float x, y, z, w; };
     float r2, r22;
 
     out[0x25b] = 0;
@@ -439,11 +439,12 @@ void _func_000696A0(float *pos, float radius, int *out, int skip)
                 if (*((char *)obj + 0x14) == 1 || *((char *)obj + 0x14) == 3)
                     func_000695A0(pos, radius, (int *)obj[0xb], (int)obj, 1, out, &count);
                 if (*((char *)obj + 0x14) == 2 || *((char *)obj + 0x14) == 4) {
+                    int mat; V v;
                     r2 = radius * radius + func_0012E9D0(obj + 0xc);
                     func_001100A0((int *)obj[0xb], &mat);
-                    v[0] = obj[0x10]; v[1] = obj[0x11]; v[2] = obj[0x12];
-                    func_0012F7A0(v, mat);
-                    if (func_0012E870(pos, v) < r2) {
+                    float *s = (float *)(obj + 0x10); v.x = s[0]; v.y = s[1]; v.z = s[2];
+                    func_0012F7A0((int *)&v, mat);
+                    if (func_0012E870(pos, (int *)&v) < r2) {
                         out[count * 3] = 1;
                         out[count * 3 + 2] = (int)obj;
                         out[count * 3 + 1] = 0;
@@ -458,11 +459,12 @@ void _func_000696A0(float *pos, float radius, int *out, int skip)
                 if (*((char *)obj + 0x14) == 1 || *((char *)obj + 0x14) == 3)
                     func_000695A0(pos, radius, (int *)obj[0xb], (int)obj, 1, out, &count);
                 if (*((char *)obj + 0x14) == 2 || *((char *)obj + 0x14) == 4) {
+                    int mat2; V v2;
                     r22 = radius * radius + func_0012E9D0(obj + 0xc);
                     func_001100A0((int *)obj[0xb], &mat2);
-                    v2[0] = obj[0x10]; v2[1] = obj[0x11]; v2[2] = obj[0x12];
-                    func_0012F7A0(v2, mat2);
-                    if (func_0012E870(pos, v2) < r22) {
+                    float *s = (float *)(obj + 0x10); v2.x = s[0]; v2.y = s[1]; v2.z = s[2];
+                    func_0012F7A0((int *)&v2, mat2);
+                    if (func_0012E870(pos, (int *)&v2) < r22) {
                         out[count * 3] = 0;
                         out[count * 3 + 2] = (int)obj;
                         out[count * 3 + 1] = 0;
