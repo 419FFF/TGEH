@@ -138,6 +138,18 @@ void __stdcall func_001475F7(int name)
     }
 }
 #pragma optimize("s", on)
+static __forceinline unsigned int finish_00147653(char *outbuf, char *buf, unsigned int len, unsigned int outlen)
+{
+  int __stdcall func_0010AA16(char *, char *, unsigned int);
+  if (outbuf) {
+    func_0010AA16(outbuf, buf, outlen);
+    if (len < outlen - 1) {
+      outbuf[len] = '\\';
+      outbuf[len + 1] = 0;
+    }
+  }
+  return 0;
+}
 unsigned int __stdcall func_00147653(char *name, int arg2, int mode, unsigned int flags, char *outbuf, unsigned int outlen)
 {
   extern char D_001E282C[], D_001DEEFC[], D_001E280C[], D_001E2804[], D_001E27B4[], D_001E274C[];
