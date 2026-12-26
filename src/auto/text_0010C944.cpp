@@ -234,6 +234,11 @@ unsigned short *__stdcall func_0010CCE3(unsigned short *p) { if(*((unsigned char
 #pragma optimize("s", on)
 unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeEntry *busy, unsigned long size, unsigned long index)
 {
+#define STORE_ONCE SET_SIZE SET_UNUSED
+#include "heap_grow_body.h"
+}
+static unsigned char __stdcall heap_grow_draft(Heap *heap, unsigned long flags, HeapFreeEntry *busy, unsigned long size, unsigned long index)
+{
   unsigned char entryFlags;
   unsigned char new_var;
   unsigned char freeFlags;
