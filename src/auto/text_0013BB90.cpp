@@ -38,6 +38,21 @@ extern "C" void _ReadWriteBarrier(void);
 struct PadState { int a, b, c, d, e; short f; };
 #pragma pack(pop)
 struct PadDev { int pad[0x1e]; int handle; int pad2[3]; };
+struct PadInput { unsigned short buttons; unsigned char analog[8]; short sticks[4]; };
+#pragma pack(push, 2)
+struct PadPacket { unsigned int number; PadInput input; };
+#pragma pack(pop)
+/* PadPort with its input, rumble and hot-plug fields named */
+struct PadSlot {
+    PadInput input;
+    char unk12[0x46];
+    unsigned short rumble[2];
+    char caps[0x1c];
+    int handle;
+    int inserted;
+    int removed;
+    int unk84;
+};
 struct PadPort { char input[0x5c]; char caps[0x1c]; int handle; int flags[3]; };
 #include <string.h>
 struct Matrix16 { float m[16]; };
