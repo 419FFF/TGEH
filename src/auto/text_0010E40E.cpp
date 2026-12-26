@@ -162,6 +162,22 @@ static __forceinline void NotifyHeapEvent(int type, void *mem, unsigned long siz
     if (hook != 0)
         ((void (__stdcall *)(int, void *))hook[5])(type, &event);
 }
+static __forceinline long FreePages(void **base, unsigned long *size, unsigned long type)
+{
+    return NtFreeVirtualMemory(base, size, type);
+}
+static __forceinline long DecommitPages(void *base, unsigned long size, unsigned long *freed)
+{
+    long status = NtFreeVirtualMemory(&base, &size, 0x8000);
+    *freed = size;
+    return status;
+}
+static __forceinline void CallHeapHook(int type, HeapEvent *event)
+{
+    int *hook = *(int **)(__readfsdword(0x20) + 0x250);
+    if (hook != 0)
+        ((void (__stdcall *)(int, void *))hook[5])(type, event);
+}
 static __forceinline unsigned long HeapMin(unsigned long a, unsigned long b)
 {
     return a < b ? a : b;
@@ -196,7 +212,7 @@ void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, 
     if (size > 0x7fffffff)
         return 0;
     allocationSize = ((size ? size : 1) + heap->AlignRound) & heap->AlignMask;
-    if ((flags & 0x3c000100) || heap->PseudoTagEntries != 0 || (((HeapFreeEntry *)((char *)mem - 16))->Flags & 2))
+    if ((flags & 0x3c000100) || heap->PseudoTagEntries != 0 || (((HeapFreeEntry *)mem - 1)->Flags & 2))
         allocationSize += sizeof(HeapEntryExtra);
     __try {
         if (!(flags & 1)) {
@@ -205,7 +221,7 @@ void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, 
             flags ^= 1;
         }
         __try {
-            busyBlock = (HeapFreeEntry *)((char *)mem - 16);
+            busyBlock = (HeapFreeEntry *)mem - 1;
             if (busyBlock->Flags & 1) {
                 if (busyBlock->Flags & 8) {
                     HeapVirtualAllocEntry *virtualBlock;
@@ -227,8 +243,8 @@ void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, 
                     if (busyBlock->Flags & 8) {
                         busyBlock->Size = (unsigned short)(allocationSize - size);
                     } else if (busyBlock->Flags & 2) {
-                        oldExtra = (HeapEntryExtra *)((char *)busyBlock + (busyBlock->Size << 4) - 16);
-                        newExtra = (HeapEntryExtra *)((char *)busyBlock + (allocationIndex << 4) - 16);
+                        oldExtra = (HeapEntryExtra *)(busyBlock + busyBlock->Size - 1);
+                        newExtra = (HeapEntryExtra *)(busyBlock + allocationIndex - 1);
                         *newExtra = *oldExtra;
                         busyBlock->UnusedBytes = (unsigned char)(allocationSize - size);
                     } else {
@@ -247,7 +263,7 @@ void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, 
                             if (status >= 0)
                                 virtualBlock->CommitSize -= decommitSize;
                         } else {
-                            splitBlock = (HeapFreeEntry *)((char *)busyBlock + (allocationIndex << 4));
+                            splitBlock = busyBlock + allocationIndex;
                             splitBlock->Flags = freeFlags;
                             splitBlock->PreviousSize = (unsigned short)allocationIndex;
                             splitBlock->SegmentIndex = busyBlock->SegmentIndex;
@@ -262,10 +278,10 @@ void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, 
                                 InsertFreeBlock(heap, splitBlock, (unsigned short)freeSize);
                                 heap->TotalFreeSize += freeSize;
                             } else {
-                                splitBlock2 = (HeapFreeEntry *)((char *)splitBlock + (freeSize << 4));
+                                splitBlock2 = splitBlock + freeSize;
                                 if (splitBlock2->Flags & 1) {
                                     splitBlock->Size = (unsigned short)freeSize;
-                                    splitBlock2->PreviousSize = (unsigned short)freeSize;
+                                    (splitBlock + freeSize)->PreviousSize = (unsigned short)freeSize;
                                     InsertFreeBlock(heap, splitBlock, (unsigned short)freeSize);
                                     heap->TotalFreeSize += freeSize;
                                 } else {
@@ -276,7 +292,7 @@ void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, 
                                     if (freeSize <= 0xff00) {
                                         splitBlock->Size = (unsigned short)freeSize;
                                         if (!(splitBlock->Flags & 0x10)) {
-                                            ((HeapFreeEntry *)((char *)splitBlock + (freeSize << 4)))->PreviousSize = (unsigned short)freeSize;
+                                            (splitBlock + freeSize)->PreviousSize = (unsigned short)freeSize;
                                         } else {
                                             HeapSegment *segment;
                                             segment = heap->Segments[splitBlock->SegmentIndex];
@@ -312,7 +328,7 @@ void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, 
                             }
                             newMem = func_0010DA9F(heap, flags & ~8, size);
                             if (newMem != 0) {
-                                newBusyBlock = (HeapFreeEntry *)((char *)newMem - 16);
+                                newBusyBlock = (HeapFreeEntry *)newMem - 1;
                                 if (newBusyBlock->Flags & 2) {
                                     newExtra = func_0010CCE3(newBusyBlock);
                                     if (busyBlock->Flags & 2) {
@@ -322,7 +338,7 @@ void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, 
                                         memset(newExtra, 0, sizeof(*newExtra));
                                     }
                                 }
-                                func_0013EB10(newMem, mem, size < oldSize ? size : oldSize);
+                                func_0013EB10(newMem, mem, HeapMin(*(volatile unsigned long *)&size, oldSize));
                                 if (size > oldSize && (flags & 8))
                                     memset((char *)newMem + oldSize, 0, size - oldSize);
                                 func_0010E21A(heap, flags, mem);
@@ -348,18 +364,8 @@ void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, 
             RtlLeaveCriticalSection(heap->LockVariable);
     }
     if (oldMem == mem) {
-        {
-            HeapEvent event = { mem, 0, 0 };
-            int *hook = *(int **)(__readfsdword(0x20) + 0x250);
-            if (hook != 0)
-                ((void (__stdcall *)(int, void *))hook[5])(11, &event);
-        }
-        {
-            HeapEvent event = { mem, size, 0 };
-            int *hook = *(int **)(__readfsdword(0x20) + 0x250);
-            if (hook != 0)
-                ((void (__stdcall *)(int, void *))hook[5])(10, &event);
-        }
+        NotifyHeapEvent(11, mem, 0);
+        NotifyHeapEvent(10, *(void *volatile *)&mem, size);
     }
     return mem;
 }
