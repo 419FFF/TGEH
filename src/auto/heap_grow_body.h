@@ -134,9 +134,14 @@
   if (freeSize == 0)
   {
     STORE_LAST
-    busy->Flags |= freeFlags & 0x10;
+#ifndef MASK_LAST
+#define MASK_LAST
+#define LAST_FLAG (freeFlags & 0x10)
+#endif
+    MASK_LAST
+    busy->Flags |= LAST_FLAG;
     W3
-    if (!(freeFlags & 0x10))
+    if (!LAST_FLAG)
     {
       LAST_LINK
     }
