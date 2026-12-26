@@ -267,14 +267,9 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   else
   {
     freeFlags = freeBlock->Flags;
-    if (1)
-    {
-      if (freeFlags & 1)
-      {
-        return 0;
-      }
-      freeSize = busy->Size + freeBlock->Size;
-    }
+    if (freeFlags & 1)
+      return 0;
+    freeSize = busy->Size + freeBlock->Size;
     if (freeSize < index)
     {
       return 0;
