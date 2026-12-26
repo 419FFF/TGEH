@@ -151,90 +151,57 @@ struct PObj { int u0; PV3 *a; int u8; PV3 *b; int u10; float (*c)[4]; int u18; f
 
 void func_00096090(void)
 {
+  struct Part { char pad0[0x20]; unsigned short *indices[1]; unsigned int count[1]; unsigned short *palette[1]; unsigned int paletteCount[1]; };
+  struct Mesh { Part *parts; unsigned int part_max; unsigned int part_count; };
+  struct SortNode { unsigned int key; SortNode *next; unsigned short value; };
   int func_00117100(...);
   int func_00116A90(...);
   int func_00117130(...);
   int func_00124BF0(...);
   int func_00116FB0(...);
-  int *model;
-  int nodes;
-  uint i;
-  int sorted;
-  int palette;
-  int groups;
-  int *link;
-  float value;
-  int unique;
-  int offset;
-  int used;
-  uint g;
-  short last;
+  unsigned int g;
+  unsigned int i;
+  int s;
+  unsigned short last;
 
-  g = 0;
-  if ((uint)D_00307C0C[2] > 0) {
-    offset = 0x24;
-    do {
+  for (g = 0; g < ((Mesh *)D_00307C0C)->part_count; g++) {
+    for (s = 0; s < 1; s++) {
       func_00117100();
-      nodes = func_00116A90(*(int *)(offset + *D_00307C0C) * 0xc, 1, 0);
+      SortNode *nodes = (SortNode *)func_00116A90(((Mesh *)D_00307C0C)->parts[g].count[s] * sizeof(SortNode), 1, 0);
       func_00117130();
-      model = D_00307C0C;
-      groups = *model;
-      i = 0;
-      if (*(uint *)(groups + offset) > 0) {
-        link = (int *)(nodes + 4);
-        do {
-          int sample = *(ushort *)(*(int *)(offset + -4 + groups) + i * 2);
-          value = (float)sample;
-          int bits = *(int *)&value;
-          if ((bits & 0x80000000) != 0) bits = ~bits; else bits ^= 0x80000000;
-          link[-1] = bits;
-          *link = (int)(link + 2);
-          *(ushort *)(link + 1) = *(ushort *)(*(int *)(*model + offset + -4) + i * 2);
-          groups = *model;
-          i = i + 1;
-          link = link + 3;
-        } while (i < *(uint *)(groups + offset));
+      for (i = 0; i < ((Mesh *)D_00307C0C)->parts[g].count[s]; i++) {
+        float value = (float)((Mesh *)D_00307C0C)->parts[g].indices[s][i];
+        int bits = *(int *)&value;
+        if (bits & 0x80000000)
+          bits = ~bits;
+        else
+          bits ^= 0x80000000;
+        nodes[i].key = bits;
+        nodes[i].next = &nodes[i + 1];
+        nodes[i].value = ((Mesh *)D_00307C0C)->parts[g].indices[s][i];
       }
-      *(int *)(nodes + -8 + i * 0xc) = 0;
-      sorted = func_00124BF0(nodes);
-      unique = 0;
-      i = 0;
-      groups = sorted;
-      if (*(uint *)(offset + *D_00307C0C) > 0) {
-        do {
-          if (groups == 0) break;
-          if ((i == 0) || (*(short *)(groups + 8) != last)) {
-            unique = unique + 1;
-          }
-          last = *(short *)(groups + 8);
-          groups = *(int *)(groups + 4);
-          i = i + 1;
-        } while (i < *(uint *)(offset + *D_00307C0C));
+      nodes[i - 1].next = 0;
+      SortNode *sorted = (SortNode *)func_00124BF0(nodes);
+      SortNode *node = sorted;
+      int unique = 0;
+      for (i = 0; i < ((Mesh *)D_00307C0C)->parts[g].count[s] && node; i++) {
+        if (i == 0 || node->value != last)
+          unique++;
+        last = node->value;
+        node = node->next;
       }
-      palette = func_00116A90(unique * 2, 1, 0);
-      model = D_00307C0C;
-      *(int *)(offset + 4 + *D_00307C0C) = palette;
-      i = 0;
-      *(int *)(*model + offset + 8) = 0;
-      groups = *model;
-      if (*(uint *)(groups + offset) > 0) {
-        do {
-          if (sorted == 0) break;
-          if ((i == 0) || (*(short *)(sorted + 8) != last)) {
-            *(ushort *)(*(int *)(offset + 4 + groups) + *(int *)(offset + 8 + groups) * 2) = *(ushort *)(sorted + 8);
-            used = *(int *)(*model + offset + 8);
-            *(int *)(*model + offset + 8) = used + 1;
-          }
-          groups = *model;
-          last = *(short *)(sorted + 8);
-          sorted = *(int *)(sorted + 4);
-          i = i + 1;
-        } while (i < *(uint *)(groups + offset));
+      ((Mesh *)D_00307C0C)->parts[g].palette[s] = (unsigned short *)func_00116A90(unique * 2, 1, 0);
+      ((Mesh *)D_00307C0C)->parts[g].paletteCount[s] = 0;
+      for (i = 0; i < ((Mesh *)D_00307C0C)->parts[g].count[s] && sorted; i++) {
+        if (i == 0 || sorted->value != last) {
+          ((Mesh *)D_00307C0C)->parts[g].palette[s][((Mesh *)D_00307C0C)->parts[g].paletteCount[s]] = sorted->value;
+          ((Mesh *)D_00307C0C)->parts[g].paletteCount[s]++;
+        }
+        last = sorted->value;
+        sorted = sorted->next;
       }
       func_00116FB0(nodes);
-      g = g + 1;
-      offset = offset + 0x30;
-    } while (g < (uint)D_00307C0C[2]);
+    }
   }
 }
 
