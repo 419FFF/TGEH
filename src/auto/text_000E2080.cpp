@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 #include <string.h>
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct ExitLinks { signed char number, mode, count; };
 struct E2080Vec4 {
   float x, y, z, w;
@@ -50,7 +52,7 @@ void func_00110480(int,int,int);
 extern int D_00313B60;
 extern char D_002EED20,D_001DBD3C,D_001DBD4C,D_001DBD28;
 extern "C" char* __cdecl strcat(char*,const char*);
-void func_000E2080(PathHub *hub, volatile char flag)
+void func_000E2080(PathHub *hub, char flag)
 {
   extern char *D_00322478;
   extern int D_0031FEF0;
@@ -64,11 +66,11 @@ void func_000E2080(PathHub *hub, volatile char flag)
   void func_00133F30(void *);
   void func_000E1910(void *, void *, float, float, int, float, float, void *);
   char *map = D_00322478;
-  volatile bool done = false;
+  bool done = false;
   E2080Vec4 clear = { 0.0f, 0.0f, 0.0f, 0.0f };
   PathState state;
   int type, count, n, i;
-  float *y;
+  PathPoint *y = D_0031FEF8;
 
   func_001383B0();
   memset(&state, 0, sizeof(state));
@@ -97,19 +99,16 @@ void func_000E2080(PathHub *hub, volatile char flag)
   type = hub->target;
   hub->reached = 0;
   {
-    E2080Vec4 *color = &clear;
-    if (!flag)
-      color = &hub->color;
-    D_0031FEF8[0].color.Set(*color);
+    const E2080Vec4 &color = flag ? clear : hub->color;
+    D_0031FEF8[0].color.Set(color);
   }
   D_0031FEF8[0].pos.Set(*(E2080Vec4 *)(map + 0x20bc));
   n = 1;
-  y = &D_0031FEF8[0].pos.y;
   count = 99;
   while (count-- > 0 && !done) {
     const E2080Vec4 &color = flag ? clear : hub->color;
     D_0031FEF8[n].color.Set(color);
-    D_0031FEF8[n].pos.y += 200.0f;
+    y[1].pos.y += 200.0f;
     if (type > 0 && type < 0x1b) {
       if (hub == &((PathMap *)map)->hubs[0] || hub == &((PathMap *)map)->hubs[1]) {
         if (D_001E5598[0] == type) done = true;
@@ -137,9 +136,9 @@ void func_000E2080(PathHub *hub, volatile char flag)
       }
       PathNode *node = &((PathMap *)map)->nodes[type - 1];
       D_0031FEF8[n].pos.Set(node->pos);
-      y += 24;
-      *y += 200.0f;
       n++;
+      y++;
+      y->pos.y += 200.0f;
       type = node->links[node->choice];
     } else if (type >= 0x1b && type <= 0x1d) {
       if (hub->id == type) {
@@ -147,17 +146,17 @@ void func_000E2080(PathHub *hub, volatile char flag)
         case 0x1b:
           D_0031FEF8[n].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[0].pos);
           n++;
-          y += 24;
+          y++;
           break;
         case 0x1c:
           D_0031FEF8[n].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[1].pos);
           n++;
-          y += 24;
+          y++;
           break;
         case 0x1d:
           D_0031FEF8[n].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[2].pos);
           n++;
-          y += 24;
+          y++;
           break;
         }
         hub->reached = 1;
@@ -166,13 +165,13 @@ void func_000E2080(PathHub *hub, volatile char flag)
     } else if (type >= 0x1f) {
       D_0031FEF8[n].pos.Set(*(E2080Vec4 *)&((E2080Vec3 *)(map + 0x1fc8))[type - 0x1f]);
       n++;
-      y += 24;
+      y++;
       done = true;
     } else if (type == 0) {
       D_0031FEF8[n].pos.Set(*(E2080Vec4 *)(map + 0x20bc));
-      y[24] += 200.0f;
       n++;
-      y += 24;
+      y++;
+      y->pos.y += 200.0f;
       done = true;
     }
   }
