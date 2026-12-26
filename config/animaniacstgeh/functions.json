@@ -427861,64 +427861,71 @@
     "name": "_func_0010EBF6",
     "addr": 1108982,
     "offset": 1047542,
-    "size": 89,
+    "size": 3,
+    "relocs": []
+   },
+   {
+    "name": "_func_0010EBF9",
+    "addr": 1108985,
+    "offset": 1047545,
+    "size": 86,
     "relocs": [
      [
-      6,
+      3,
       6,
       "__imp__IdexChannelObject",
       0
      ],
      [
-      12,
+      9,
       6,
       "__imp__KeRaiseIrqlToDpcLevel",
       0
      ],
      [
-      21,
+      18,
       6,
-      null,
+      "_func_0010EBF6",
       0
      ],
      [
-      28,
+      25,
       6,
       "_func_0010EBDD",
       0
      ],
      [
-      34,
+      31,
       6,
       "__imp__KfLowerIrql",
       0
      ],
      [
-      52,
+      49,
       6,
       "_D_001E6780",
       0
      ],
      [
-      58,
+      55,
       6,
       "__imp__KeWaitForSingleObject",
       0
      ],
      [
-      63,
+      60,
       6,
       "_D_0037C080",
       0
      ],
      [
-      69,
+      66,
       6,
       "_D_0037C084",
       0
      ],
      [
-      82,
+      79,
       20,
       "_func_0010EC54@8",
       0
