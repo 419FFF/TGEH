@@ -330,10 +330,16 @@ void _func_0005D780(int *p, int *out)
             la = vec3_length((void *)*p);
             lb = vec3_length((void *)(*p + 0x10));
             lc = vec3_length((void *)(*p + 0x10));
-            if (la < lb && la < lc) src = (int *)*p;
-            else if (lb < lc) src = (int *)(*p + 0x10);
-            else src = (int *)(*p + 0x20);
-            out[0] = src[0]; out[1] = src[1]; out[2] = src[2];
+            if (la < lb && la < lc) {
+                src = (int *)*p;
+                out[0] = src[0]; out[1] = src[1]; out[2] = src[2];
+            } else if (lb < lc) {
+                src = (int *)(*p + 0x10);
+                out[0] = src[0]; out[1] = src[1]; out[2] = src[2];
+            } else {
+                src = (int *)(*p + 0x20);
+                out[0] = src[0]; out[1] = src[1]; out[2] = src[2];
+            }
         }
     }
 }
