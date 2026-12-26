@@ -37,10 +37,12 @@ void _func_001034C0(int* source, int queued)
     char* info = (char*)source[0x1e];
     int zero = 0;
     if (info) {
-        bool global = ((SoundBits*)(info + 0x32))->b6;
-        if (global && (mode == 1 || mode == 2))
+        unsigned char global = (unsigned char)(*(unsigned short*)(info + 0x32) >> 6) & 1;
+        if (global && mode == 1)
             return;
     }
+    if (mode == 2)
+        return;
     if (D_00324EA8 && D_00324EA8(source))
         return;
     int one = 0x3f800000;
@@ -74,9 +76,10 @@ void _func_001034C0(int* source, int queued)
     if (!_func_00102810(source))
         return;
     info = (char*)source[0x1e];
-    if (!((SoundBits*)(info + 0x32))->b1 && !((double)D_001D27B8 != D_00324D30))
+    unsigned char streamed = (unsigned char)(*(unsigned short*)(info + 0x32) >> 1) & 1;
+    if (!streamed && !((double)D_001D27B8 != D_00324D30))
         return;
-    if (!((SoundBits*)(info + 0x32))->b0 && !((double)D_001D27B0 != D_00324D30))
+    if (!((volatile SoundBits*)(info + 0x32))->b0 && !((double)D_001D27B0 != D_00324D30))
         return;
     _func_00102870(source);
     if (_func_001019D0(source) >= *(float*)(source[0x1e] + 0x38))
@@ -138,8 +141,9 @@ void _func_001034C0(int* source, int queued)
     _func_00102A20(source);
     unsigned controller = source[0x21];
     if (controller) {
+        unsigned char tracked;
         if ((double)D_001D27B8 != *(float*)(controller + 0x320) &&
-            (*(unsigned char*)(source[0x1e] + 0x32) >> 2 & 1))
+            (tracked = (unsigned char)(*(unsigned short*)(source[0x1e] + 0x32) >> 2) & 1, tracked))
             _func_00128920(source[0x2e], 1);
         else
             _func_00128920(source[0x2e], 0);
