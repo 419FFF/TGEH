@@ -9,6 +9,7 @@ static inline unsigned short PathIndex(unsigned char *grid, unsigned char x, uns
 static inline PathCell *PathGetCell(unsigned char *grid, unsigned int i) { return &(*(PathCell **)(grid + 4))[i]; }
 struct ScaleVec { float x, y, z; };
 static __forceinline void MatrixScaleRows(float *m, const ScaleVec &v) { m[0] *= v.x; m[1] *= v.y; m[2] *= v.z; m[4] *= v.x; m[5] *= v.y; m[6] *= v.z; m[8] *= v.x; m[9] *= v.y; m[10] *= v.z; }
+struct PathVec2 { float x, y; };
 static inline int PathTest(unsigned char *bits, unsigned int n) { return bits[n >> 3] & (1 << (n & 7)); }
 static inline void PathSet(unsigned char *bits, int n) { bits[n >> 3] |= 1 << (n & 7); }
 static inline void PathSetU(unsigned char *bits, unsigned int n) { bits[n >> 3] |= 1 << (n & 7); }
