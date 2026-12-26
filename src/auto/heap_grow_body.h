@@ -11,6 +11,18 @@
 #ifndef W1
 #define W1
 #endif
+#ifndef R1
+#define R1
+#endif
+#ifndef R2
+#define R2
+#endif
+#ifndef R3
+#define R3
+#endif
+#ifndef R4
+#define R4
+#endif
 #ifndef W2
 #define W2
 #endif
