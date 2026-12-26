@@ -41,18 +41,7 @@ struct ContactArrayG6AC50 {
 };
 
 struct ContactList6AC50 {
-    union {
-        struct { ContactEntry6AC50 plain[201]; };
-        char arrays[sizeof(ContactArray6AC50)];
-    };
-    __forceinline ContactArray6AC50 &entriesA() { return *(ContactArray6AC50 *)this; }
-    __forceinline ContactArrayB6AC50 &entriesB() { return *(ContactArrayB6AC50 *)this; }
-    __forceinline ContactArrayC6AC50 &entriesC() { return *(ContactArrayC6AC50 *)this; }
-    __forceinline ContactArrayD6AC50 &entriesD() { return *(ContactArrayD6AC50 *)this; }
-    __forceinline ContactArrayE6AC50 &entriesE() { return *(ContactArrayE6AC50 *)this; }
-    __forceinline ContactArrayF6AC50 &entriesF() { return *(ContactArrayF6AC50 *)this; }
-    __forceinline ContactArrayG6AC50 &entriesG() { return *(ContactArrayG6AC50 *)this; }
-#define entries entriesA()
+    ContactArray6AC50 entries;
     unsigned count;
 };
 
