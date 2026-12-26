@@ -1083,7 +1083,8 @@ void func_000749F0(int param_1)
   int func_0013E469(...);
   extern char D_001D60D4;
   extern int D_002FA3C0;
-  extern int D_002FA5E8;
+  static int D_002FA5E8;
+  static unsigned char _D_002FA5B4;
 
 
 
@@ -1125,10 +1126,9 @@ void func_000749F0(int param_1)
     func_0013E469(local_280,&D_001D60D4,D_002FA588 * 0x106c + D_00313BAC);
     func_00073410((char **)(D_002FA3C0 + 0xc), (const char *)local_280);
     const unsigned char *saves = D_00313BAC;
-    int nameType = *(char *)(saves + 0x1062);
     D_002FA5E8 = 0;
-    D_002FA5B4 = 1;
-    D_002FA5E5 = nameType != (unsigned char)D_00313A78 ||
+    _D_002FA5B4 = 1;
+    D_002FA5E5 = *(char *)(saves + 0x1062) != (unsigned char)D_00313A78 ||
         *(char *)(saves + 0x1063) != (unsigned char)D_00313A7A ||
         *(const unsigned short *)(saves + 0x1060) != D_00311518 ||
         saves[0x105d] != D_00311515 ||
