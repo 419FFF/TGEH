@@ -8,6 +8,47 @@ extern "C" void _ReadWriteBarrier(void);
 
 struct Quad_00107720 { int v[4]; };
 
+/* 0x34 bytes: a property as the group's definition describes it */
+struct PropertyDef {
+  int unk_0x00;
+  unsigned short type;
+  char *name;
+  int unk_0x0C;
+  int unk_0x10;
+  union { Quad_00107720 value; char *valueName; };
+  Quad_00107720 unk_0x24;
+};
+
+struct PropertyGroupDef {
+  int unk_0x00[5];
+  unsigned int count;
+  PropertyDef *properties;
+};
+
+struct PropertyGroup {
+  int unk_0x00[3];
+  char *name;
+  int unk_0x10[3];
+  PropertyGroupDef *def;
+  int unk_0x20[2];
+  struct Property *properties;
+};
+
+/* 0x40 bytes: the property at run time */
+struct Property {
+  short unk_0x00;
+  unsigned short type;
+  int name;
+  int target;
+  PropertyGroup *group;
+  int unk_0x10;
+  union { int value; float time; };
+  char unk_0x18;
+  int unk_0x1C;
+  Quad_00107720 unk_0x20;
+  Quad_00107720 unk_0x30;
+};
+
 void func_00107720(void)
 {
   extern unsigned int D_003104B4, D_003251CC, D_00325160, D_0032519C;
