@@ -204,6 +204,10 @@ void func_00058B80(float *p, float t, float *o)
   o[1] = -o[3];
 }
 
+static __forceinline void CurvePerpRight(CurveVec2 *out, CurveVec2 *in) { out->x = in->y; out->y = -in->x; }
+static __forceinline void CurvePerpLeft(CurveVec2 *out, CurveVec2 *in) { out->x = -in->y; out->y = in->x; }
+static __forceinline void CurveNegate(CurveVec2 *out, CurveVec2 *in) { out->x = -in->x; out->y = -in->y; }
+
 int _func_00058C80(int param_1, float *p)
 {
   struct S {
