@@ -718,7 +718,7 @@ void func_00089440(void)
   int &bufferCount = targets[0], &stencil = targets[1];
 
   float now = (float)func_0013B380(D_00313B00) / (float)(unsigned int)D_001E46B4;
-  if (D_002FDF5C + D_001D28C0 >= now)
+  if (D_001D28C0 + D_002FDF5C >= now)
     D_002FDF6C = (D_002FDF6C != 2) + 1;
   else
     D_002FDF6C = D_002FDF64 ? 2 : 0;
