@@ -215,8 +215,8 @@ static __forceinline void XmRetrigU(XmChannel *chan)
 /* How far a note's period moves when it's raised by some semitones. */
 static __forceinline int XmArpeggio2(int offset, XmChannel *chan, XmSample *smp)
 {
-  int finetune = smp->finetune;
   int note = chan->realNote;
+  int finetune = smp->finetune;
   return func_0012BC90(offset + note, finetune) - func_0012BC90(note, finetune);
 }
 static __forceinline int XmArpeggio(int offset, int note, int finetune)
