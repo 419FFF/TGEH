@@ -11,13 +11,6 @@ struct Particle80570 { float pos[3]; float vel[3]; float prev[3]; float t; };
 struct V3_80570 { float x, y, z; };
 struct C80A70 { float x, y, z, w; };
 struct S80A70 { int p[3]; char r, g, b, a; int u[2]; int v[2]; int t[2]; int pad[2]; };
-static __forceinline void Clear80860(int *t, int v)
-{
-  t[0] = v; t[1] = v; t[2] = v; t[3] = v; t[4] = v; t[5] = v; t[6] = v; t[7] = v;
-  t[8] = v; t[9] = v; t[10] = v; t[11] = v; t[12] = v; t[13] = v; t[14] = v; t[15] = v;
-  t[16] = v; t[17] = v; t[18] = v; t[19] = v; t[20] = v; t[21] = v; t[22] = v; t[23] = v;
-  t[24] = v; t[25] = v; t[26] = v; t[27] = v; t[28] = v; t[29] = v; t[30] = v; t[31] = v;
-}
 
 int func_00080180(int param_1, int *pos, int *range)
 {
@@ -167,22 +160,26 @@ void __cdecl _func_00080860(void)
     float func_00131760(void);
     void func_00080540(void);
     void func_00080570(void);
-    if (D_002FBA84 == 0) {
+    int i;
+    memset(&i, 0, 4);
+    if (D_002FBA84 == i) {
         int s[7];
-        unsigned int i;
-        s[4] = 0;
+        s[4] = i;
         s[3] = (int)func_00080540;
         s[1] = (int)func_00080570;
-        s[2] = 0;
+        s[2] = i;
         D_002FBA80 = func_00110370(s);
-        i = 0;
         do {
             *(float *)(D_002FB984 + 4 + i) = (float)((double)func_00131760() * D_001D31C8 - D_001D2B64);
             *(float *)(D_002FB984 + 8 + i) = (float)((double)func_00131760() * D_001D31C8 - D_001D2B64);
             *(float *)(D_002FB984 + 12 + i) = (float)((double)func_00131760() * D_001D31C8 - D_001D2B64);
             i += 0xc;
-        } while (i < 0x78);
-        int *t = &D_002FBA00; memset(t, 0, 16); memset(t + 4, 0, 16); memset(t + 8, 0, 16); memset(t + 12, 0, 16); memset(t + 16, 0, 16); memset(t + 20, 0, 16); memset(t + 24, 0, 16); memset(t + 28, 0, 16);
+        } while ((unsigned int)i < 0x78);
+        int *t = &D_002FBA00; int z; memset(&z, 0, 4);
+        t[0] = z; t[1] = z; t[2] = z; t[3] = z; t[4] = z; t[5] = z; t[6] = z; t[7] = z;
+        t[8] = z; t[9] = z; t[10] = z; t[11] = z; t[12] = z; t[13] = z; t[14] = z; t[15] = z;
+        t[16] = z; t[17] = z; t[18] = z; t[19] = z; t[20] = z; t[21] = z; t[22] = z; t[23] = z;
+        t[24] = z; t[25] = z; t[26] = z; t[27] = z; t[28] = z; t[29] = z; t[30] = z; t[31] = z;
     }
     D_002FBA84 = D_002FBA84 + 1;
 }
