@@ -52,6 +52,48 @@ static inline void copy_node_matrix(int *obj, char *name)
     func_001105E0(obj[0x2c / 4], t, 1);
 }
 
+/* the goat minigame's state, set up by func_000BCDB0 */
+struct GoatVec3 { float x, y, z; };
+struct GoatObject { char pad00[0x2c]; int node; };
+struct Goat {
+    GoatObject *object;
+    int model;
+    int state;
+    float timer;
+    float unk10;
+    int speed;
+    int animStand, animPawing, animIdle, animRun, animTakenAway, animGrabbed;
+};
+struct GoatTroll {
+    GoatObject *object;
+    int state;
+    float timer;
+    int animAppear, animAttack, animGetHit, animIdle, animRetreat;
+    int animGrabGoat, animRetreatWithGoat, animStand;
+};
+struct GoatGame {
+    float timer;
+    int state;
+    Goat goats[3];
+    GoatTroll troll;
+    int savedCount;
+    char unkC8;
+    GoatVec3 cameraFocus, cameraStart, daddyPos;
+    float unkF0[3], unkFC[3], unk108[3];
+};
+static inline void place_goat_object(GoatObject *obj, char *name)
+{
+    __declspec(align(16)) float m[16];
+    func_00110060(((GoatObject *)func_0009C590(name))->node, m);
+    func_001105E0(obj->node, m, 1);
+}
+static inline void goat_vec3_set(GoatVec3 *v, float x, float y, float z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
 static inline bool float_equal(float a, float b) { return a == b; }
 
 struct S_BD6E0 {
