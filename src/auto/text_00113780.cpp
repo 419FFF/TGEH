@@ -216,7 +216,8 @@ void func_00113B20(int *p)
             if (i >= (unsigned int)p[1]) *(char *)(p + 3) = 1;
         }
         unsigned int count;
-        if (*(char *)(p + 3)) count = p[2]; else count = p[2];
+        count = p[2];
+        if ((count & 0x80000000) && !(count >> 31)) goto done;
         for (k = 0; k < count; k++, count = p[2]) {
             unsigned int start = k * 0x100;
             unsigned int n = start + 0x100;
@@ -224,6 +225,7 @@ void func_00113B20(int *p)
             *(int *)(p[5] + (*p + k * 0x40) * 4) =
                 func_00129CA0(n - start, p[4] + start * 0x40, *(unsigned char *)(p + 3));
         }
+done:
         volatile int *cur = p;
         *cur = *cur + 1;
     } else {
