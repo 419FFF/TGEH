@@ -126,9 +126,10 @@ static __declspec(noinline) void func_00043A40(float *radius, int state, float *
   int func_0004FDE0(...);
   int leader = *(int *)(state + 0x258);
   if (leader == 0) {
+    struct Point { int x, y, z; };
     float target[4];
     func_0004FDE0(target);
-    *(V3 *)out = *(V3 *)target;
+    *(Point *)out = *(Point *)target;
     *radius = *(float *)(state + 0x78);
   } else {
     int *from = (int *)(*(int *)(leader + 0x110) + 0x13c);
