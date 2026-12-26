@@ -73,8 +73,9 @@ void func_00023CF0(int param_1)
   obj[7] = func_000A1BB0(param_1, "turn180");
   func_00131990("");
 }
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #pragma optimize("y", on)
-#pragma optimize("a", on)
 void func_00023F00(int param_1)
 {
   int func_00110060(...);
