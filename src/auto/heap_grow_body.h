@@ -112,11 +112,10 @@
   }
   freeSize -= index;
   oldSize = (busy->Size << 4) - busy->unk6[0];
-  if (freeSize <= 2)
-  {
-    index += freeSize;
-    freeSize = 0;
-  }
+#ifndef TAKE_REST
+#define TAKE_REST if (freeSize <= 2) { index += freeSize; freeSize = 0; }
+#endif
+  TAKE_REST
   W2
 #ifndef EXTRA_TAIL
 #define EXTRA_TAIL
