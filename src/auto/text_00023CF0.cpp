@@ -149,8 +149,6 @@ void func_00023F00(int param_1)
   int i;
   Matrix playerMatrix;
   Matrix mat;
-  Vec4 dir;
-  Vec4 offset;
 
   func_00110060(*(int *)(D_00307DF8 + 0x2c), &playerMatrix);
   for (i = 0; i < 4; i++) {
@@ -162,6 +160,10 @@ void func_00023F00(int param_1)
   }
   func_00110060(self->node, &mat);
 
+  {
+  Vec4 vecs[2];
+  Vec4 &dir = vecs[0];
+  Vec4 &offset = vecs[1];
   switch (state->state) {
   case 0: {
     if (state->reverse)
@@ -266,20 +268,24 @@ void func_00023F00(int param_1)
     }
     break;
   }
+  }
 
   for (Node *node = *(Node **)(*(int *)(D_00324AFC + 0xe8) + 0x294); node; node = node->next) {
     Obj *obj = node->obj;
     if (obj->type == 0x30) {
       Matrix mine;
       Matrix theirs;
+      Vec4 vecs[2];
+      Vec4 &dir = vecs[0];
+      Vec4 &offset = vecs[1];
       func_00110060(self->node, &mine);
       func_00110060(obj->node, &theirs);
-      dir.x = obj->position.x;
-      dir.y = obj->position.y;
-      dir.z = obj->position.z;
       offset.x = self->position.x;
       offset.y = self->position.y;
       offset.z = self->position.z;
+      dir.x = obj->position.x;
+      dir.y = obj->position.y;
+      dir.z = obj->position.z;
       func_0012F7A0(&offset, &mine);
       func_0012F7A0(&dir, &theirs);
       *(Vec3 *)mine.m[3] = *(Vec3 *)&offset;
