@@ -17,6 +17,8 @@ struct ContactEvent6A4A0 {
     ContactEntry6A4A0 *entry;
 };
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #pragma optimize("gty", on)
 /* The eight corners of a box from its half extents. Static, so its arguments travel in registers. */
 #define box_corners func_00068D10
@@ -68,6 +70,7 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
 
     unsigned char hit = 0;
     for (unsigned pass = 0; pass != iterations; ++pass) {
+        hit = 0;
         D_0032F720 = 1;
         D_0032F724 = 0;
         D_0032F728 = 1;
@@ -81,7 +84,6 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
         D_0032F738 = 0.0f;
         D_0032F734 = 0.0f;
         D_0032F740 = 0.0f;
-        hit = 0;
         if (angle != 0.0f)
             func_00112FA0(up, angle);
 
@@ -155,7 +157,7 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
                             float *response = pose + 20;
                             float length = func_0012E940(response);
                             if (length > 10.0f) {
-                                float limited[4];
+                                float limited[3];
                                 func_0012ED20(limited, response, 10.0f / length);
                             }
                             func_0012F610(response, matrix);
@@ -169,7 +171,8 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
                             hit = 1;
                         }
                     }
-                    if (*(int *)(list->entries[i].item + 0xe4) == 4) {
+                    unsigned char *body = list->entries[i].item;
+                    if (*(int *)(body + 0xe4) == 4) {
                         float position[4], center[4];
                         float dir[2];
                         __declspec(align(16)) float world[16];
@@ -177,17 +180,18 @@ bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *li
                         position[0] = translation[0];
                         position[1] = translation[1];
                         position[2] = translation[2];
-                        float *offset = (float *)(list->entries[i].item + 0xe8);
+                        float *offset = (float *)(body + 0xe8);
                         center[0] = offset[0];
                         center[1] = offset[1];
                         center[2] = offset[2];
-                        func_00110060(*(float **)(list->entries[i].item + 0x2c), world);
+                        func_00110060(*(float **)(body + 0x2c), world);
                         func_0012F7A0(center, world);
                         dir[0] = center[0] - position[0];
                         dir[1] = center[2] - position[2];
                         float dy = center[1] - position[1];
-                        float vertical = func_00131210(dy);
-                        float radius = func_00131220(extent[0] * extent[0] + extent[2] * extent[2]);
+                        float vertical = func_00131210(center[1] - position[1]);
+                        float square = extent[0] * extent[0] + extent[2] * extent[2];
+                        float radius = func_00131220(square);
                         float other = *(float *)(list->entries[i].item + 0xf4);
                         float horizontal = func_0012E910(dir) - radius - other;
                         vertical = vertical - extent[1] - *(float *)(list->entries[i].item + 0xf8);
