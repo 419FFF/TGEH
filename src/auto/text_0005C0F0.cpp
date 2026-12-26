@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <xmmintrin.h>
+#include <string.h>
 struct CameraVec { float x,y,z,w; };
 struct CameraPoint { float x,y,z; };
 struct CameraBits { unsigned int x,y,z; };
@@ -30,7 +31,8 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
     float func_00131210(float);
     float func_0012E9D0(CameraPoint *);
     extern unsigned char D_0032F720, D_0032F728, D_0032F730;
-    extern unsigned int D_0032F724, D_0032F72C, D_0032F718, D_0032F71C, D_0032F714;
+    extern unsigned int D_0032F724, D_0032F718, D_0032F71C, D_0032F714;
+    extern unsigned short D_0032F72C;
     extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
     extern CameraTriangle *D_0032F710, *D_00313B1C;
     __declspec(align(16)) float query[16];
@@ -68,7 +70,7 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
     if (count) {
         for (unsigned int pass = 0; pass < 10; ++pass) {
             float nearest = range;
-            volatile int index = -1;
+            int index = -1;
             CameraTriangle *triangle = triangles;
             for (unsigned int j = 0; j < count; ++j) {
                 CameraVec *last = &triangles[j].vertices[2];
