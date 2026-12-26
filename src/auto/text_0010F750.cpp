@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ghidra.h"
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct CopyBlock { unsigned int word[16]; };
 
 #pragma optimize("y", off)
@@ -115,19 +117,22 @@ void func_0010F970(int p0, int p1, int t0, int f0, int t1, int f1, int *m0, int 
     struct Node { int obj; short type; unsigned short flags; Node *other; int next; int x; int time; int cur; int pad; float m[4][4]; float m2[4][4]; };
     int type[2], flags[2], objects[2], owners[2];
     Node *result[2];
-    type[0] = t0;
     owners[0] = p0;
     objects[0] = p1;
-    flags[0] = f0;
-    type[1] = t1;
+    type[0] = t0;
+    int a = *(volatile int *)&f0;
     owners[1] = p1;
     objects[1] = p0;
+    type[1] = t1;
     flags[1] = f1;
     int size = t0 == 1 ? 0xa0 : 0x10;
-    if (t1 == 1)
+    if (t1 == 1) {
+        flags[0] = a;
         size += 0xa0;
-    else
+    } else {
+        flags[0] = a;
         size += 0x10;
+    }
     char *next = (char *)func_00116A90(size, 1, 1);
     for (unsigned int i = 0; i < 2; i++) {
         Node *node = (Node *)next;
