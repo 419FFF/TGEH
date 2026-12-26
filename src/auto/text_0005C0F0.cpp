@@ -70,29 +70,28 @@ static __forceinline CameraHit find_nearest(CameraTriangle *triangles, unsigned 
     }
     return hit;
 }
-struct CameraNearest {
-    CameraPoint point;
-    int index;
-    __forceinline CameraNearest(CameraTriangle *triangles, unsigned int count, CameraBits *position, float range,
-                                CameraPoint *normal, CameraPoint *delta, CameraPoint *edgeA, CameraPoint *edgeB)
-    {
-        float nearest = range;
-        index = -1;
-        for (unsigned int j = 0; j < count; ++j) {
-            CameraVec *last = &triangles[j].vertices[2];
-            vec3_sub(edgeA, last - 1, &triangles[j]);
-            vec3_sub(edgeB, last, &triangles[j]);
-            func_0012EE00(normal, edgeA, edgeB);
-            func_0012EA60(normal);
-            vec3_sub(delta, position, &triangles[j]);
-            float distance = func_0012E8C0(delta, normal);
-            if (distance < nearest && distance > 0.0f) {
-                nearest = distance;
-                index = j;
-            }
+struct CameraNearest { CameraPoint point; volatile int index; };
+static __forceinline int find_nearest_index(CameraTriangle *triangles, unsigned int count, CameraBits *position, float range,
+                                            CameraPoint *normal, CameraPoint *delta, CameraPoint *edgeA, CameraPoint *edgeB)
+{
+    CameraNearest hit;
+    float nearest = range;
+    hit.index = -1;
+    for (unsigned int j = 0; j < count; ++j) {
+        CameraVec *last = &triangles[j].vertices[2];
+        vec3_sub(edgeA, last - 1, &triangles[j]);
+        vec3_sub(edgeB, last, &triangles[j]);
+        func_0012EE00(normal, edgeA, edgeB);
+        func_0012EA60(normal);
+        vec3_sub(delta, position, &triangles[j]);
+        float distance = func_0012E8C0(delta, normal);
+        if (distance < nearest && distance > 0.0f) {
+            nearest = distance;
+            hit.index = j;
         }
     }
-};
+    return hit.index;
+}
 static inline void point_set(CameraPoint *p, float x, float y, float z)
 {
     p->x = x;
