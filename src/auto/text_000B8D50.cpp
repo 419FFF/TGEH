@@ -123,7 +123,8 @@ void func_000B8D50(void)
 {
   SlideMenu *menu = (SlideMenu *)D_00314240;
   bool done = true;
-  int i, j;
+  char i, j;
+  int obj;
 
   for (i = 0; i < 3; i++) {
     SlideSlot *slot = &menu->slots[i];
@@ -140,30 +141,6 @@ void func_000B8D50(void)
       continue;
 
     switch (slot->state) {
-    case 4:
-      slot->y = 0;
-      slot->state = 5;
-      break;
-    case 5:
-      slot->y += 2.0f;
-      func_00110060(slot->node, &m);
-      m.y += slot->y;
-      if (m.y > slot->limit) {
-        m.y = slot->limit;
-        slot->state = 6;
-      }
-      func_001105E0(slot->node, &m, 0);
-      break;
-    case 6:
-      if (menu->current == i) {
-        func_000B8C70(slot);
-        slot->state = 8;
-      } else {
-        slot->state = 0;
-      }
-      break;
-    case 7:
-      break;
     case 8:
       switch (menu->current) {
       case 2:
@@ -172,7 +149,7 @@ void func_000B8D50(void)
             done = false;
         }
         if (done) {
-          D_00314298 += D_001E461C;
+          D_00314298 = D_00314298 + D_001E461C;
           if (D_00314298 > 2.0f) {
             SlideMtx target;
             func_00110060(*(int *)(func_0009C590(&D_001D8EB8) + 0x2c), &target);
@@ -184,18 +161,22 @@ void func_000B8D50(void)
           if (menu->unk1b20) {
             if (menu->unk1b21 && func_000B7950(slot)) {
               if (!menu->unk1b22) {
-                func_000F9C00(func_0009C590(&D_001D8FB8), &D_001D8FA4);
+                obj = func_0009C590(&D_001D8FB8);
+                func_000F9C00(obj, &D_001D8FA4);
                 menu->unk1b22 = 1;
                 menu->unk1b24 = 0;
               }
               if (menu->unk1b22 && menu->unk1b24 > 0.2f && !func_00011D20(D_00307DF8)) {
                 SlideMtx a, b;
-                func_00110060(*(int *)(func_0009C590(&D_001D8FB8) + 0x2c), &a);
+                obj = func_0009C590(&D_001D8FB8);
+                func_00110060(*(int *)(obj + 0x2c), &a);
                 func_00110060(*(int *)(D_00307DF8 + 0x2c), &b);
                 if (a.y - b.y > 20.0f && !D_00307DF8[0x175]) {
-                  func_000F9C00(func_0009C590(&D_001D8FB8), &D_001D8F58);
+                  obj = func_0009C590(&D_001D8FB8);
+                  func_000F9C00(obj, &D_001D8F58);
                   D_003142EC = 0;
-                  func_000F9C00(func_0009C590(&D_001D8FD4), &D_001D8F58);
+                  obj = func_0009C590(&D_001D8FD4);
+                  func_000F9C00(obj, &D_001D8F58);
                   slide_anim_set(D_00307DF8, func_0009C590(&D_001D9034));
                   menu->unk1b24 = 0;
                   menu->unk1b22 = 0;
@@ -206,9 +187,11 @@ void func_000B8D50(void)
             menu->unk1b24 += D_001E461C;
             if (menu->unk1b22) {
               if (menu->unk1b24 > 2.0f) {
-                func_000F9C00(func_0009C590(&D_001D8FB8), &D_001D8F58);
+                obj = func_0009C590(&D_001D8FB8);
+                func_000F9C00(obj, &D_001D8F58);
                 D_003142EC = 0;
-                func_000F9C00(func_0009C590(&D_001D8FD4), &D_001D8F58);
+                obj = func_0009C590(&D_001D8FD4);
+                func_000F9C00(obj, &D_001D8F58);
               }
               if (menu->unk1b24 > 2.2f) {
                 menu->unk1b24 = 0;
@@ -238,7 +221,7 @@ void func_000B8D50(void)
             done = false;
         }
         if (done) {
-          D_00314298 += D_001E461C;
+          D_00314298 = D_00314298 + D_001E461C;
           if (D_00314298 > 2.0f) {
             menu->unk1940 = 0;
             slot->state = 9;
@@ -254,7 +237,7 @@ void func_000B8D50(void)
             done = false;
         }
         if (done) {
-          D_00314298 += D_001E461C;
+          D_00314298 = D_00314298 + D_001E461C;
           if (D_00314298 > 2.0f) {
             menu->unk1940 = 0;
             slot->state = 9;
@@ -269,6 +252,30 @@ void func_000B8D50(void)
         break;
       }
       func_00110060(slot->node, &menu->unk27c0);
+      break;
+    case 4:
+      slot->y = 0;
+      slot->state = 5;
+      break;
+    case 5:
+      slot->y += 2.0f;
+      func_00110060(slot->node, &m);
+      m.y += slot->y;
+      if (m.y > slot->limit) {
+        m.y = slot->limit;
+        slot->state = 6;
+      }
+      func_001105E0(slot->node, &m, 0);
+      break;
+    case 6:
+      if (menu->current == i) {
+        func_000B8C70(slot);
+        slot->state = 8;
+      } else {
+        slot->state = 0;
+      }
+      break;
+    case 7:
       break;
     }
 
