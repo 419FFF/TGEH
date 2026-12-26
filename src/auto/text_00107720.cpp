@@ -150,10 +150,11 @@ void func_00107C40(unsigned int param_1, int param_2, int param_3)
     }
     func_001100A0(*(int *)(param_2 + 0x2c), &mtx);
     vec3_sub(d, mtx + 0x30, *(int *)(((short **)D_00325218)[i] + 10) + 0x48);
-    type = *(int *)(*(int *)(((short **)D_00325218)[i] + 10) + 0x44);
+    type = *(int *)(*(int *)(((short *volatile *)D_00325218)[i] + 10) + 0x44);
     if (type == 2) {
-      pp = &((short **)D_00325218)[i];
-      *(int *)&r = *(int *)(*(int *)(*pp + 10) + 0x54);
+      short *volatile *base = (short *volatile *)D_00325218;
+      r = *(float *)(*(int *)(base[i] + 10) + 0x54);
+      pp = (short **)&base[i];
       if (func_0012E9D0(d) < r * r)
         func_00107BF0(*pp, param_3);
     } else if (type == 3) {
