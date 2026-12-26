@@ -163,6 +163,8 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
 }
 #pragma optimize("", on)
 
+int func_001064C0(...);
+void func_00106410(int p, float *in, int *out);
 void func_00106730(int *p) {
  int bit=1;
  func_001064C0(p,*p,0x10,0x20,0,0,0x3f800000,0);
