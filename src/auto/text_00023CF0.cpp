@@ -74,6 +74,7 @@ void func_00023CF0(int param_1)
   func_00131990("");
 }
 #pragma optimize("y", on)
+#pragma optimize("a", on)
 void func_00023F00(int param_1)
 {
   int func_00110060(...);
