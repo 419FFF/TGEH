@@ -3,6 +3,9 @@
 #include "ghidra.h"
 #include <string.h>
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 struct Quad_00107720 { int v[4]; };
 
 void func_00107720(void)
