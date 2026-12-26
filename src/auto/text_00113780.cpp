@@ -260,6 +260,38 @@ unsigned char *func_00113D30(char *path)
   return 0;
 }
 
+void func_00113EA0(int unused, unsigned char *map)
+{
+  int func_0013AF50(...);
+  extern int D_0032615C;
+  int func_0011C3E0(...);
+  int func_0013AF70(...);
+  int func_00129C90(...);
+  int func_00116FB0(...);
+  unsigned int i;
+
+  func_0013AF50(D_0032615C);
+  if (map != 0) {
+    while (*(int *)(map + 0x10) != 0) {
+      int obj = *(int *)(*(int *)(map + 0x10) + 8);
+      if (*(int *)(obj + 0x18) != 0) {
+        func_0011C3E0(obj + 0xc);
+        *(int *)(obj + 0x18) = 0;
+      }
+    }
+  }
+  func_0013AF70(D_0032615C);
+  if (map != 0) {
+    if ((*map & 1) == 0) {
+      for (i = 0; i < (unsigned int)(*(unsigned short *)(map + 4) * *(unsigned short *)(map + 2)); i++) {
+        func_00129C90((*(int **)(map + 0xc))[i]);
+      }
+      func_00116FB0(*(int *)(map + 0xc));
+    }
+    func_00116FB0(map);
+  }
+}
+
 #pragma optimize("y", on)
 void _func_00113F50(unsigned int *p1, int *p2, unsigned int p3, int **p4, int *p5, float p6, char *p7, char *p8, float *p9)
 {
