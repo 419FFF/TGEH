@@ -52,15 +52,12 @@ int *func_00135280(unsigned *desc)
   ++D_00331DB4;
   int payload = func_00127CA0(desc);
   bool palette = (desc[0] >> 5) & 1;
+  unsigned height, width;
+  int *texture;
   if (palette)
-  {
-    payload += 0x480;
-  }
+    texture = func_00116A90(payload + 0x480, 0x80, 1);
   else
-  {
-    payload += 0x80;
-  }
-  int *texture = func_00116A90(payload, 0x80, 1);
+    texture = func_00116A90(payload + 0x80, 0x80, 1);
   memset(texture, 0, 0x80);
   unsigned bits;
   if (desc[0] & 1)
@@ -69,8 +66,7 @@ int *func_00135280(unsigned *desc)
     bits = 4;
     compressed = true;
   }
-  else
-    if (desc[0] & 4)
+  else if (desc[0] & 4)
   {
     texture[3] = 0xe;
     bits = 8;
@@ -86,58 +82,53 @@ int *func_00135280(unsigned *desc)
     }
     else
     {
-      unsigned width = desc[9];
-      if ((((((((width != 1024) && (width != 512)) && (width != 256)) && (width != 128)) && (width != 64)) && (width != 32)) && (width != 16)) && (width != 8))
+      width = desc[9];
+      if (width != 1024 && width != 512 && width != 256 && width != 128 && width != 64 && width != 32 && width != 16 && width != 8)
       {
         convert = false;
       }
-      unsigned height = desc[10];
-      if ((((((((height != 1024) && (height != 512)) && (height != 256)) && (height != 128)) && (height != 64)) && (height != 32)) && (height != 16)) && (height != 8))
+      height = desc[10];
+      if (height != 1024 && height != 512 && height != 256 && height != 128 && height != 64 && height != 32 && height != 16 && height != 8)
       {
         convert = false;
-        bits = 32;
       }
       switch (func_00127B10(*((TextureFormatHeader *) desc)))
       {
         case 4:
           if (desc[7])
-        {
-          bits = 32;
-          texture[3] = (convert) ? (6) : (18);
-        }
-        else
-        {
-          texture[3] = (convert) ? (7) : (30);
-        }
+          {
+            _ReadWriteBarrier();
+            texture[3] = convert ? 6 : 18;
+            bits = 32;
+            _ReadWriteBarrier();
+          }
+          else
+          {
+            texture[3] = convert ? 7 : 30;
+            bits = 32;
+          }
           break;
 
         case 2:
           bits = 16;
           if (desc[7])
-        {
-          texture[3] = (convert) ? (4) : (29);
-        }
-        else
-        {
-          texture[3] = (convert) ? (5) : (17);
-        }
+            texture[3] = convert ? 4 : 29;
+          else
+            texture[3] = convert ? 5 : 17;
           break;
-
       }
-
     }
   }
   RtlEnterCriticalSection(&D_003326AC);
-  unsigned char mipCount = 1;
+  unsigned char mipCount;
   if (convert || compressed)
-  {
     mipCount = (unsigned char) desc[11];
-  }
-  unsigned levels = mipCount;
+  else
+    mipCount = 1;
   if (palette)
   {
     int memory = ((int) texture) + 0x80;
-    func_00133CF0(desc[9], desc[10], levels, texture[3], texture, memory + 0x400);
+    func_00133CF0(desc[9], desc[10], mipCount, texture[3], texture, memory + 0x400);
     int *object = texture + 18;
     if (!memory)
     {
@@ -148,17 +139,17 @@ int *func_00135280(unsigned *desc)
   }
   else
   {
-    func_00133CF0(desc[9], desc[10], levels, texture[3], texture, ((int) texture) + 0x80);
+    func_00133CF0(desc[9], desc[10], mipCount, texture[3], texture, ((int) texture) + 0x80);
   }
-  unsigned width = desc[9];
-  unsigned height = desc[10];
+  width = desc[9];
+  height = desc[10];
   char *pixels = (char *) desc[12];
   char *scratch;
   if (convert)
   {
     scratch = (char *) func_00116A90(((height * width) * bits) >> 3, 0x10, 1);
   }
-  for (unsigned level = 0; level < levels; ++level)
+  for (unsigned level = 0; level < mipCount; ++level)
   {
     char *source;
     if (convert)
@@ -172,26 +163,22 @@ int *func_00135280(unsigned *desc)
     }
     int surface = func_0014E340(texture + 8, level);
     int locked[2];
-    func_0014E250(surface, 0, locked, 0);
+    func_0014E250(surface, (int) locked, 0, 0);
     int pitch;
     unsigned rowSize;
     if (compressed)
     {
-      bits = 4;
       pitch = locked[0] / 4;
-      rowSize = (width < 4) ? (1) : ((width * bits) >> 3);
+      rowSize = (width < 4) ? 1 : ((width * bits) >> 3);
     }
     else
     {
       pitch = locked[0];
       rowSize = (width * bits) >> 3;
     }
-    char *dest = (char *) locked[1];
     for (unsigned row = 0; row < height; ++row)
     {
-      memcpy(dest, source, rowSize);
-      source += rowSize;
-      dest += pitch;
+      memcpy((char *) locked[1] + row * pitch, source + row * rowSize, rowSize);
     }
 
     func_0014DF80(surface);
