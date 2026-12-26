@@ -2,6 +2,9 @@
 #include "common.h"
 #include <string.h>
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 /* The tracked music player's records (extended module format). */
 struct XmNote
 {
@@ -357,13 +360,13 @@ void func_0012C8A0(XmModule *mod)
               if (mod->flags & 1)
                 chan->periodDelta = hi * 64;
               else
-                chan->periodDelta = XmArpeggio(hi, chan->realNote, smp->finetune);
+                chan->periodDelta = XmArpeggio5(chan->realNote, hi, smp->finetune);
               break;
             case 2:
               if (mod->flags & 1)
                 chan->periodDelta = lo * 64;
               else
-                chan->periodDelta = XmArpeggio(lo, chan->realNote, smp->finetune);
+                chan->periodDelta = XmArpeggio5(chan->realNote, lo, smp->finetune);
               break;
           }
           chan->flags |= 1;
@@ -485,7 +488,23 @@ void func_0012C8A0(XmModule *mod)
         {
           if (chan->retrigVolume)
           {
-            XmRetrigVolume(chan);
+            switch (chan->retrigVolume)
+            {
+              case 1: chan->volume = chan->volume - 1; break;
+              case 2: chan->volume = chan->volume - 2; break;
+              case 3: chan->volume = chan->volume - 4; break;
+              case 4: chan->volume = chan->volume - 8; break;
+              case 5: chan->volume = chan->volume - 16; break;
+              case 6: chan->volume = (chan->volume << 1) / 3; break;
+              case 7: chan->volume = chan->volume >> 1; break;
+              case 9: chan->volume = chan->volume + 1; break;
+              case 10: chan->volume = chan->volume + 2; break;
+              case 11: chan->volume = chan->volume + 4; break;
+              case 12: chan->volume = chan->volume + 8; break;
+              case 13: chan->volume = chan->volume + 16; break;
+              case 14: chan->volume = (chan->volume * 3) / 2; break;
+              case 15: chan->volume = chan->volume << 1; break;
+            }
             if (chan->volume > 0x40)
               chan->volume = 0x40;
             if (chan->volume < 0)
