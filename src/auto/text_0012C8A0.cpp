@@ -360,13 +360,21 @@ void func_0012C8A0(XmModule *mod)
               if (mod->flags & 1)
                 chan->periodDelta = hi * 64;
               else
-                chan->periodDelta = XmArpeggio5(chan->realNote, hi, smp->finetune);
+                {
+                int finetune = *(volatile signed char *)&smp->finetune;
+                int realNote = *(volatile unsigned char *)&chan->realNote;
+                chan->periodDelta = func_0012BC90(hi + realNote, finetune) - func_0012BC90(realNote, finetune);
+              }
               break;
             case 2:
               if (mod->flags & 1)
                 chan->periodDelta = lo * 64;
               else
-                chan->periodDelta = XmArpeggio5(chan->realNote, lo, smp->finetune);
+                {
+                int finetune = *(volatile signed char *)&smp->finetune;
+                int realNote = *(volatile unsigned char *)&chan->realNote;
+                chan->periodDelta = func_0012BC90(lo + realNote, finetune) - func_0012BC90(realNote, finetune);
+              }
               break;
           }
           chan->flags |= 1;
