@@ -224,35 +224,39 @@ void func_000D4DC0(void) {
  } else {D_0031ACA0=1;func_000B6BE0();}
 }
 
-unsigned char func_000D4FB0(int param_1, int param_2, float param_3, float param_4, int param_5, int param_6) {
-    extern float D_001D27B8;
-    int object_get_property(int, int, int);
-    void anim_play(int, int, unsigned int, unsigned int, int, int);
-    double func_000A2310(int);
-    int _ftol2(...);
-    unsigned int *p = (unsigned int *)object_get_property(*(int *)(param_1 + 4), param_2, 0);
-    if (p != *(unsigned int **)(param_1 + 0x90) && param_3 > D_001D27B8) {
-        *(unsigned int **)(param_1 + 0x90) = p;
-        anim_play(*(int *)(param_1 + 4) + 0x64, 1, p[0], p[0], p[2], param_6);
-        return 1;
+unsigned char func_000D4FB0(int param_1, int param_2, float param_3, float param_4, char param_5, int param_6)
+{
+  extern float D_001D27B8;
+  int func_0009C7A0(int, int, int);
+  void func_000A22B0(int, int, unsigned int, unsigned int, int, int);
+  float func_000A2310(int);
+  unsigned int *p = (unsigned int *)func_0009C7A0(*(int *)(param_1 + 4), param_2, 0);
+  if (p != *(unsigned int **)(param_1 + 0x90) && param_3 > D_001D27B8)
+  {
+    *(unsigned int **)(param_1 + 0x90) = p;
+    func_000A22B0(*(int *)(param_1 + 4) + 0x64, 1, p[0], p[0], p[2], param_6);
+    return 1;
+  }
+  if (param_3 >= param_4)
+  {
+    float v = func_000A2310(*(int *)(param_1 + 4) + 0x64) + param_5;
+    if (param_5 > 0)
+    {
+      unsigned int *c = *(unsigned int **)(param_1 + 0x90);
+      if (v > (float)c[1])
+        v = (float)c[0];
     }
-    if (param_3 >= param_4) {
-        double v = func_000A2310(*(int *)(param_1 + 4) + 0x64) + (char)param_6;
-        unsigned int *c;
-        if ((char)param_6 > 0) {
-            c = *(unsigned int **)(param_1 + 0x90);
-            if (v > (double)c[1])
-                v = (double)c[0];
-        } else {
-            c = *(unsigned int **)(param_1 + 0x90);
-            if (v < (double)c[0])
-                v = (double)c[1];
-        }
-        unsigned int r = (unsigned int)v;
-        anim_play(*(int *)(param_1 + 4) + 0x64, 1, r, r, p[2], param_6);
-        return 1;
+    else if (param_5 < 0)
+    {
+      unsigned int *c = *(unsigned int **)(param_1 + 0x90);
+      if (v < (float)c[0])
+        v = (float)c[1];
     }
-    return 0;
+    unsigned int r = (unsigned int)v;
+    func_000A22B0(*(int *)(param_1 + 4) + 0x64, 1, r, r, p[2], param_6);
+    return 1;
+  }
+  return 0;
 }
 
 void func_000D50D0(int self, int arg1, int arg2)
