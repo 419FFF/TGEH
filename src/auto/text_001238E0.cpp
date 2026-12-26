@@ -41,6 +41,7 @@ struct ShadowSlot {
   float savedPos[3];
 };
 extern float D_00332738, D_0033273C, D_00332740;
+extern "C" void *memset(void *, int, unsigned int);
 void func_00137A20(void);
 void func_00137A60(int);
 inline void EmitVertex(float x, float y, float z, int color)
