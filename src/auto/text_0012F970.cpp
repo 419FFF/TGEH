@@ -301,6 +301,8 @@ longdouble func_0012FF00(float *param_1)
 #pragma optimize("", on)
 
 /* 10 functions from 0x0012FF40 to 0x00130EFE, found by Ghidra. */
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Row4 { float v[4]; };
 struct Row3 { float x, y, z; };
 struct Vec4W
@@ -567,8 +569,9 @@ void func_00130AC0(float *m, float *axis, float *pivot, float angle)
   float c = func_00131250(angle);
   float s = func_00131230(angle);
   __declspec(align(16)) float r[4][4];
-  __declspec(align(16)) float a[4][4];
-  __declspec(align(16)) float u[4][4];
+  __declspec(align(16)) float au[2][4][4];
+  float (&a)[4][4] = au[0];
+  float (&u)[4][4] = au[1];
   __declspec(align(16)) float t[4][4];
   float n[3];
   a[3][2] = 0.0f; a[3][1] = 0.0f; a[3][0] = 0.0f; a[2][3] = 0.0f; a[1][3] = 0.0f; a[0][3] = 0.0f; a[3][3] = 1.0f;
