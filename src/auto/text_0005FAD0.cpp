@@ -14,6 +14,41 @@ int func_00110060(int,void *);
 unsigned char func_000604D0(void *,void *);
 void func_0005F310(int);
 #define U(x) (*(unsigned int *)&(x))
+struct SpanVec2 { float x, y; };
+struct SpanVec3 { float x, y, z; };
+struct SpanSeg { SpanVec2 a, b, c; };
+struct __declspec(align(16)) SpanMtx { float m[12]; };
+struct SpanEntry { char pad0[0x3c]; int type; };
+struct SpanObj { char pad0[0xd0]; unsigned char flags; };
+struct SpanList {
+    SpanEntry *entries;
+    unsigned int count;
+    int max;
+    int stride;
+    unsigned char active;
+    int unk14;
+    unsigned char unk18;
+    int unk1C;
+    unsigned char unk20;
+    float unk24, unk28, unk2C, unk30;
+};
+static __forceinline void span_list_init(SpanEntry *entries, int stride, int max, unsigned char active)
+{
+    extern SpanList D_0032F710;
+    D_0032F710.active = active;
+    D_0032F710.unk14 = 0;
+    D_0032F710.unk18 = 0;
+    D_0032F710.unk1C = 0;
+    D_0032F710.unk20 = 0;
+    D_0032F710.entries = entries;
+    D_0032F710.max = max;
+    D_0032F710.stride = stride;
+    D_0032F710.count = 0;
+    D_0032F710.unk2C = 0.0f;
+    D_0032F710.unk28 = 0.0f;
+    D_0032F710.unk24 = 0.0f;
+    D_0032F710.unk30 = 0.0f;
+}
 #pragma optimize("y", on)
 char func_0005FAD0(float *p, float *q, float *r) {
     float func_0012E8A0(float*, float*);
