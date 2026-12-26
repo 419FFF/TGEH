@@ -5,8 +5,9 @@
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-static __forceinline void set_vector(int* out, int x, int y, int z)
+static __forceinline void set_vector(int* out, int z, int y, int x)
 {
+    _ReadWriteBarrier();
     out[0] = x;
     out[1] = y;
     out[2] = z;
