@@ -66,6 +66,22 @@ struct RaceBA3A0 {
     float boostTimer;           // 0x820
 };
 
+/* func_000BAAF0 as the original inlined it */
+static __forceinline void HitKart(int index, unsigned char sound)
+{
+  extern RaceBA3A0 D_00314338;
+  extern int D_001D91D4;
+  int func_001031C0(...), func_00103990(...);
+  if (!D_00314338.karts[index].hitTimer) {
+    D_00314338.karts[index].vel.x *= 0.9f;
+    D_00314338.karts[index].hitTimer = 1.0f;
+    D_00314338.karts[index].vel.z *= 0.9f;
+    if (sound)
+      func_00103990(func_001031C0(D_00314338.karts[D_00314338.current].id, &D_001D91D4), 0);
+  }
+}
+struct EventBA3A0 { int type; struct { int a, b; int id; } *source; };
+
 #pragma optimize("y", on)
 
 #pragma optimize("", on)
