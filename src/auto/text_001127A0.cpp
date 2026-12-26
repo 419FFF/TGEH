@@ -35,6 +35,23 @@ static __forceinline void ProjectBox(float (*verts)[3], const void* axis, float&
     } while (--remaining);
 }
 
+/* true when the two projections don't overlap on the current axis */
+static __forceinline bool AxisSeparates(float aMin, float aMax, float bMin, float bMax)
+{
+    bool func_00110940(float, float, float, float);
+    return func_00110940(aMin, aMax, bMin, bMax);
+}
+/* makes x, y, z the current axis, then tests it */
+static __forceinline bool AxisSeparatesOn(float x, float y, float z, float aMin, float aMax, float bMin, float bMax)
+{
+    extern float D_00326138, D_0032613C, D_00326140;
+    bool func_00110940(float, float, float, float);
+    D_00326138 = x;
+    D_0032613C = y;
+    D_00326140 = z;
+    return func_00110940(aMin, aMax, bMin, bMax);
+}
+
 bool func_001127A0(float* inverse, float* extents, float* pose)
 {
     extern float D_00326150, D_001D29F4;
