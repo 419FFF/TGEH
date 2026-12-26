@@ -20,6 +20,7 @@ struct MeshVec3 {
   float x, y, z;
   void operator=(const MeshVec3 &v) { x = v.x; y = v.y; z = v.z; }
 };
+static inline void copyVec2(MeshVec2 &d, const MeshVec2 &s) { d.x = s.x; d.y = s.y; }
 struct MeshLayer { void *tex[4]; char pad10[0x54]; };
 struct MeshShader { int type; int alpha; char pad8[0x24]; int blend; char pad30[0x24]; MeshLayer layers[1]; };
 struct MeshGeom {
