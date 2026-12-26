@@ -157,15 +157,25 @@
 #endif
 #ifdef SHARE8
 #undef OFF3
-#define DOOR5_OFF(tail) \
+#ifndef SB3
+#define SB3 D_0031FDE8[11]
+#define LB3 D_0031FD18[11]
+#endif
+#ifndef DOOR3
+#define DOOR3 D_0031FD00[5]
+#endif
+#ifndef FLAG3
+#define FLAG3 D_0031FCEE
+#endif
+#define DOOR5_OFF(door, sb, lb, flag, tail) \
   do { \
-    if (D_0031FD14 == 0) { \
-      FADE(D_0031FE14, D_0031FD44, D_0031FCEE); \
+    if (door == 0) { \
+      FADE(sb, lb, flag); \
       FADE(D_0031FE08, D_0031FD38, 0); \
     } \
-    if (D_0031FD14 == 1) { \
-      FADE(D_0031FE14, D_0031FD44, 0); \
-      if (D_0031FCEE) { \
+    if (door == 1) { \
+      FADE(sb, lb, 0); \
+      if (flag) { \
         if (D_0031FE08 == 0) { \
           D_0031FE08 = 1; \
           D_0031FD38 = 0.0f; \
