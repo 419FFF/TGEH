@@ -573,44 +573,96 @@ static const int textureStageDirtyFlags[32] = {
   0x2000, 0x2000, 0x2000, 0x2000, 0x2000, 0x2000, 0x0f, 0x0f, 0x0f, 0x0f
 };
 
-#undef func_001339F0
-static void func_001339F0(int stage, int type, int value)
+struct VariantA
 {
-  extern int _D_00332458[];
-  extern int _D_00159EF0[];
-  void __stdcall func_00149F20(int, int);
-  void __stdcall func_0014A0A0(int, int);
-  void __stdcall func_0014A0E0(int, int);
-  void __stdcall func_0014A030(int, int, int);
-
-  if (_D_00332458[stage * 32 + type] == value)
-    return;
-  if (type < 12)
+  static __forceinline void Set(int stage, int type, int value)
   {
-    int flags = _D_00159EE8 | (1 << stage);
-    _D_00159EF0[stage * 32 + type] = value;
-    _D_00332458[stage * 32 + type] = value;
-    _D_00159EE8 = flags;
-    return;
+    if (_D_00332488[stage][type - 12] != value)
+    {
+      _D_00159EE8 |= 0x800;
+      _D_00159F20[stage][type - 12] = value;
+      _D_00332488[stage][type - 12] = value;
+    }
   }
-  if (type < 22)
+};
+struct VariantB
+{
+  static __forceinline void Device(int stage, int type, int value)
   {
-    int flags = _D_00159EE8 | textureStageDirtyFlags[type];
-    _D_00159EF0[stage * 32 + type] = value;
-    _D_00332458[stage * 32 + type] = value;
-    _D_00159EE8 = flags;
-    return;
+    extern int _D_00159EF0[];
+    void __stdcall func_00149F20(int, int);
+    void __stdcall func_0014A0A0(int, int);
+    void __stdcall func_0014A0E0(int, int);
+    void __stdcall func_0014A030(int, int, int);
+    if (type < 12)
+    {
+      _D_00159EF0[stage * 32 + type] = value;
+      _D_00159EE8 |= 1 << stage;
+    }
+    else if (type < 22)
+    {
+      _D_00159EF0[stage * 32 + type] = value;
+      _D_00159EE8 |= textureStageDirtyFlags[type];
+    }
+    else if (type == 28)
+      func_00149F20(stage, value);
+    else if (type == 29)
+      func_0014A0A0(stage, value);
+    else if (type == 30)
+      func_0014A0E0(stage, value);
+    else if (type <= 27)
+      func_0014A030(stage, type, value);
   }
-  if (type == 28)
-    func_00149F20(stage, value);
-  else if (type == 29)
-    func_0014A0A0(stage, value);
-  else if (type == 30)
-    func_0014A0E0(stage, value);
-  else if (type <= 27)
-    func_0014A030(stage, type, value);
-  _D_00332458[stage * 32 + type] = value;
-}
+  static __forceinline void Set(int stage, int type, int value)
+  {
+    extern int _D_00332458[];
+    if (_D_00332458[stage * 32 + type] != value)
+    {
+      Device(stage, type, value);
+      _D_00332458[stage * 32 + type] = value;
+    }
+  }
+};
+struct VariantC
+{
+  static __forceinline void Set(int stage, int type, int value)
+  {
+    if (_D_00332488[stage][type - 12] == value)
+      return;
+    _D_00159F20[stage][type - 12] = value;
+    _D_00159EE8 |= 0x800;
+    _D_00332488[stage][type - 12] = value;
+  }
+};
+struct VariantD
+{
+  static inline void Set(int stage, int type, int value)
+  {
+    if (_D_00332488[stage][type - 12] == value)
+      return;
+    _D_00159F20[stage][type - 12] = value;
+    _D_00159EE8 |= 0x800;
+    _D_00332488[stage][type - 12] = value;
+  }
+};
+struct VariantE
+{
+  static inline void Set(int stage, int type, int value) { VariantB::Set(stage, type, value); }
+};
+struct VariantF
+{
+  static __forceinline void Set(int stage, int type, int value)
+  {
+    do {
+      if (_D_00332488[stage][type - 12] != value)
+      {
+        _D_00159EE8 |= 0x800;
+        _D_00332488[stage][type - 12] = _D_00159F20[stage][type - 12] = value;
+      }
+    } while (0);
+  }
+};
+typedef VariantA Variant;
 
 static __forceinline void SetTextureStageState(int stage, int type, int value)
 {
