@@ -155,13 +155,13 @@
 #elif defined(SWITCH0)
 #define FADE_FIRST \
   do { \
-    switch (d5) { \
-    case 0: \
+    switch (SWITCH0) { \
+    default: \
       on = D_0031FCEE; \
       FADE(D_0031FE14, D_0031FD44, on); \
       FADE(D_0031FE08, D_0031FD38, 0); \
       break; \
-    default: \
+    case 0: \
       on = D_0031FCEE; \
       if (d5 == 1) { \
         FADE(D_0031FE14, D_0031FD44, 0); \
