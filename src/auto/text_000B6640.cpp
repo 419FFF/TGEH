@@ -2,6 +2,10 @@
 #include "common.h"
 #include "ghidra.h"
 
+struct InputAxis { float value; char pad[0x14]; };
+struct InputState { char pad[0x10]; InputAxis *axes; };
+struct LevelVec { float x, y, z; };
+
 void __cdecl _func_000B6640(void)
 {
     extern int D_00313EE8;
