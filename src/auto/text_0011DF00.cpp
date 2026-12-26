@@ -41,10 +41,7 @@ static __forceinline void SetCurves(int param_1, int param_2)
   QuadraticCoefficients((float *)(param_1 + 0xb8), *(float *)(param_2 + 0x40), *(float *)(param_2 + 0x50), *(float *)(param_2 + 0x60));
   QuadraticCoefficients((float *)(param_1 + 0xc4), *(float *)(param_2 + 0x44), *(float *)(param_2 + 0x54), *(float *)(param_2 + 0x64));
   QuadraticCoefficients((float *)(param_1 + 0xd0), *(float *)(param_2 + 0x68), *(float *)(param_2 + 0x6c), *(float *)(param_2 + 0x70));
-  *(int *)(param_1 + 0x58) = 0;
-  *(int *)(param_1 + 0x5c) = 0;
-  *(char *)(param_1 + 0x54) = 1;
-}
+  }
 struct Blk100 { int d[25]; };
 struct Blk30 { int d[12]; };
 
