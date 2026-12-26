@@ -39,11 +39,11 @@ void func_000156D0(char* object)
         func_0004FA80(object, state + 2);
         state[2] = 0;
         func_00056D50(object, state + 2);
-    case 1:
+    case 1: {
         func_00056C00(object, state + 2);
         func_00047960(object, state + 0x1d, state[0x26], 0, 0, 0);
-        if (object[0x174]) {
-            char* trigger = object + 0x150;
+        char* trigger = object + 0x150;
+        if (trigger[0x24]) {
             state[0] = 3;
             func_000120B0(trigger, 2.0f, 1, 1);
             trigger[0x24] = 0;
@@ -59,6 +59,7 @@ void func_000156D0(char* object)
             }
         }
         break;
+    }
     case 3:
     {
         int* clip = func_0009C7A0(object, &D_001D2A74, 0);
