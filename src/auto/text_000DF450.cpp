@@ -600,6 +600,17 @@ static __forceinline void light_inline(char &flag, int mesh, int on)
 }
 /* end */
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+/* Emits nothing: one more use of `x` for the register allocator, and a block boundary. */
+static __forceinline void weigh(int x)
+{
+  if (x)
+    _ReadWriteBarrier();
+  else
+    _ReadWriteBarrier();
+}
+
 #pragma optimize("y", on)
 void func_000DF450(void)
 {
