@@ -31,7 +31,9 @@ static __forceinline float Clamp01(float v)
 static __forceinline float Square(float x) { return x * x; }
 static __forceinline void Clamp(float &x) { if (x > 1.0f) x = 1.0f; else if (x < 0.0f) x = 0.0f; }
 #define EASE_T(k) { if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; float u = Square(1.0f - t[k]); t[k] = 1.0f - u; }
-#define EASE_Q(k) { if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; t[k] = Square(1.0f - t[k]); t[k] = 1.0f - t[k]; }
+static __forceinline double SquareD(double x) { return x * x; }
+#define EASE_Q(k) { Clamp(t[k]); float u = (float)SquareD(1.0f - t[k]); t[k] = 1.0f - u; }
+#define EASE_R(k) { Clamp(t[k]); double d = 1.0f - t[k]; d *= d; float u = (float)d; t[k] = 1.0f - u; }
 #define EASE_P(k) { if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; t[k] = 1.0f - t[k]; } 
 #define EASE_P2(k) t[k] = t[k] * t[k];
 #define EASE_P3(k) t[k] = 1.0f - t[k];
@@ -93,8 +95,9 @@ void func_00066C20(void)
   float uv0[2];
   float t[6];
   float color[4];
+  int count, total, time;
   float mix, w, glow, fade;
-  int i, count, total, time;
+  int i;
 
   mix = (D_002F7790 * (1.0f - D_00329234) + D_002F7788 * D_00329234) * 0.025f;
   t[0] = (D_002F77A4 * (1.0f - D_00329234) + D_002F7780 * D_00329234) * D_001D5724;
@@ -169,7 +172,6 @@ void func_00066C20(void)
   func_00120F60(1.0f);
   func_00120F70(1.0f);
   func_00120F80(2.0f, 2.0f);
-  float w2 = w * w;
   count = 1;
   total = 0;
   for (i = 0; i < 6; i++) {
@@ -182,9 +184,9 @@ void func_00066C20(void)
     if (flags & 0x20) count++;
     if (flags & 0x40) count++;
     if (flags & 0x80) count++;
-    int max = i != 0 ? 8 : 5;
-    float frac = (float)count / (float)max;
-    func_00120E70((1.0f - frac) * 0.8f + 0.2f, frac * 0.8f + 0.2f, 0.2f, w2 * t[i]);
+    int max = i ? 8 : 5;
+    float frac = (float)count / max;
+    func_00120E70((1.0f - frac) * 0.8f + 0.2f, frac * 0.8f + 0.2f, 0.2f, t[i] * (w * w));
     func_0013E469(name, "%d/%d", count, max);
     float y = i * 60.0f + 50.0f;
     float slide = 1.0f - t[i];
