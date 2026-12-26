@@ -9,47 +9,40 @@ extern int func_00116FB0(int);
 extern void *func_00116A90(int, int, int);
 extern void func_0009DAF0(void *);
 extern void func_00012D60(void *, int);
-void func_000188E0(int *param_1)
+void func_000188E0(int param_1)
 {
-  int func_00116A90(...), func_0004FA80(...), func_00048720(...), object_get_property(...);
+  struct Part { int object; int state; int pad[3]; };
+  struct Data { int state; char pad_4[0x7c]; char body[0x18]; int prop; char pad_9c[0x4c]; int unk_0xe8; char pad_ec[0x1e8]; int kind; int unk_0x2d8; int pad_2dc; Part parts[3]; int unk_0x31c; int unk_0x320; int anim[2]; char unk_0x32c; };
+  int func_00116A90(...), func_0004FA80(...), func_00048720(...), func_0009C7A0(...);
   int func_0013E469(...), func_0009C6A0(...), func_00110330(...), func_00110420(...);
   int func_00110480(...), func_00115100(...);
   extern int D_00307D10;
   extern char D_001D2CC4, D_001D2CB0, D_001D2CA8, D_001D2CA0, D_001D2C98;
-  int iVar4;
-  char local_34[52];
-  int *puVar1;
-  int uVar2;
-  int *puVar3;
-  int iVar5;
-
-  puVar1 = (int *)func_00116A90(0x330, 1, 1);
-  param_1[0x44] = (int)puVar1;
-  puVar1[0xb5] = param_1[0x4c];
-  func_0004FA80(param_1, puVar1 + 0x20);
-  puVar1[0x3a] = func_00048720(D_00307D10, 0x11, puVar1[0xb5], param_1);
-  puVar1[0x26] = object_get_property(param_1, &D_001D2CC4, 0);
-  *puVar1 = 0;
-  puVar1[0xb6] = *(int *)object_get_property(param_1, &D_001D2CB0, 0);
-  uVar2 = **(int **)(param_1[0xb] + 0x2c);
-  iVar4 = 0;
-  puVar3 = puVar1 + 0xb9;
-  do {
-    iVar4++;
-    func_0013E469(local_34, &D_001D2CA8, iVar4);
-    iVar5 = func_0009C6A0(param_1, local_34);
-    func_00110330(*(int *)(iVar5 + 0x2c), 0);
-    puVar3[-1] = iVar5;
-    *puVar3 = 0;
-    func_00110420(*(int *)(iVar5 + 0x2c), **(int **)(*(int *)(iVar5 + 0x2c) + 0x2c));
-    func_00110480(uVar2, *(int *)(iVar5 + 0x2c), 8);
-    puVar3 += 5;
-  } while (iVar4 < 3);
-  puVar1[0xc9] = func_00115100(param_1[0x26], &D_001D2CA0);
-  puVar1[0xca] = func_00115100(param_1[0x26], &D_001D2C98);
-  puVar1[200] = 0;
-  *(char *)(puVar1 + 0xcb) = 1;
-  puVar1[0x26] = 0;
+  char *self = (char *)param_1;
+  char name[52];
+  Data **slot = (Data **)(self + 0x110);
+  Data *d = *slot = (Data *)func_00116A90(0x330, 1, 1);
+  d->kind = *(int *)(self + 0x130);
+  func_0004FA80(self, d->body);
+  d->unk_0xe8 = func_00048720(D_00307D10, 0x11, d->kind, self);
+  d->prop = func_0009C7A0(self, &D_001D2CC4, 0);
+  d->state = 0;
+  d->unk_0x2d8 = *(int *)func_0009C7A0(self, &D_001D2CB0, 0);
+  int parent = **(int **)(*(int *)(self + 0x2c) + 0x2c);
+  for (int i = 0; i < 3; i++) {
+    func_0013E469(name, &D_001D2CA8, i + 1);
+    int obj = func_0009C6A0(self, name);
+    func_00110330(*(int *)(obj + 0x2c), 0);
+    d->parts[i].object = obj;
+    d->parts[i].state = 0;
+    func_00110420(*(int *)(obj + 0x2c), **(int **)(*(int *)(obj + 0x2c) + 0x2c));
+    func_00110480(parent, *(int *)(obj + 0x2c), 8);
+  }
+  d->anim[0] = func_00115100(*(int *)(self + 0x98), &D_001D2CA0);
+  d->anim[1] = func_00115100(*(int *)(self + 0x98), &D_001D2C98);
+  d->unk_0x320 = 0;
+  d->unk_0x32c = 1;
+  d->prop = 0;
 }
 
 void _func_00018A40(int a, int b, int idx)
