@@ -178,13 +178,12 @@ char *func_0008C380(char *s)
         if (0 < *(short *)d) {
           ip = (int *)(g + 0x10);
           do {
-            *(volatile int *)&ip[-2] = 0;
-            *(volatile int *)&ip[-1] = 0;
-            *(volatile int *)&ip[0] = 0;
+            for (k = 0; k < 3; k++) ip[k - 2] = 0;
             ip[1] = 0;
             ip[2] = 0;
             *g = 0;
             j++;
+            _ReadWriteBarrier();
             g += 0x28;
             ip += 10;
           } while (j < *(short *)d);
