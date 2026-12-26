@@ -113,8 +113,11 @@ void func_000B6640(void)
         func_000B6600(D_00313ED8);
         return;
       }
-      if (D_00313ED8 == 5)
+      if (D_00313ED8 == 5) {
         func_000E70F0();
+        func_000B6600(D_00313ED8);
+        return;
+      }
       func_000B6600(D_00313ED8);
       return;
     }
