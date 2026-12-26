@@ -117,8 +117,9 @@ void func_000FFAE0(void)
         func_001100A0(g_player[11], &playerWorld);
         func_0012F4C0(&relative, playerWorld, world);
         bool done = true;
-        if ((&glide->offsetSpeed.x)[0] != D_001D27B8 || (&glide->offsetSpeed.x)[1] != D_001D27B8 || (&glide->offsetSpeed.x)[2] != D_001D27B8) {
-            float *goal = &glide->offsetTarget.x, *speed = &glide->offsetSpeed.x, *offset = &glide->offset.x;
+        float *speed = &glide->offsetSpeed.x;
+        if (speed[0] != D_001D27B8 || speed[1] != D_001D27B8 || speed[2] != D_001D27B8) {
+            float *offset = &glide->offset.x, *goal = &glide->offsetTarget.x;
             for (int i = 0; i < 3; i++) {
                 offset[i] += speed[i];
                 if (speed[i] > D_001D27B8) {
@@ -139,7 +140,7 @@ void func_000FFAE0(void)
                     else done = false;
                 } else {
                     angle[i] += glide->angleSpeed;
-                    if (angle[i] > target[i]) angle[i] = target[i];
+                    if (angle[i] > target[i]) angle[i] = (&glide->angleTarget.x)[i];
                     else done = false;
                 }
             }
