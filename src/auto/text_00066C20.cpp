@@ -202,10 +202,9 @@ void func_00066C20(void)
   rect[3] = 450.0f;
   func_00066A50(color, rect, uv0, uv1);
   func_00137AB0();
-  int texture = D_002F7798;
-  int alpha = *(int *)&color[3];
+  int texture = D_002F7798 + (int)&D_00313A74 - (int)&D_00313A74 + (int)&D_002F778C - (int)&D_002F778C;
   --*(short *)(texture + 0x2a);
-  ((void (*)(float, float, float, int))func_00120E70)(1.0f, 1.0f, 1.0f, alpha);
+  func_00120E70(1.0f, 1.0f, 1.0f, color[3]);
   func_00120EA0(0, 1, 1, 0);
   func_00120F60(0.7f);
   func_00120F70(0.7f);
