@@ -29,6 +29,7 @@ struct GhostVec3 {
     void set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
 };
 float func_00131230(float);
+struct GhostVec4 : GhostVec3 { float w; };
 struct GhostColor { float r, g, b, a; };
 struct __declspec(align(16)) GhostMtx {
     float m[3][4];
@@ -87,26 +88,27 @@ void func_000C0B90(Ghost *ghost)
     GhostMtx m;
     GhostMtx playerMtx;
     GhostMtx targetMtx;
+    GhostMtx root;
+    GhostVec3 dir, step;
     func_00110060(ghost->model, &m);
     func_00110060(D_00307DF8->model, &playerMtx);
     func_00110060(((GhostPlayer *)D_00314D90)->model, &targetMtx);
     switch (ghost->state) {
     case 13:
         func_0012E590(&m.pos, &ghost->drift);
-        m.pos.y = func_00131230(D_00307DB4 * D_001D9A24 + ghost->bobPhase) * D_001D5D00 + ghost->bobHeight + D_001D35F8;
+        m.pos.y = func_00131230(D_00307DB4 * 12.5f + ghost->bobPhase) * 70.0f + ghost->bobHeight + 50.0f;
         func_001105E0(ghost->model, &m, 0);
         break;
     case 1:
         func_0009D280(ghost);
         ghost->state = 2;
-        ghost->timer = D_00307DB4 + D_001D27B0;
-        ghost->velocity = *(GhostVec3 *)m.m[2];
+        ghost->timer = D_00307DB4 + 1.0f;
+        ghost->velocity.set(m.m[2][0], m.m[2][1], m.m[2][2]);
         func_0012EA60(&ghost->velocity);
         memset(ghost->anim, 0, sizeof(ghost->anim));
         break;
     case 2: {
-        GhostVec3 dir, step;
-        func_0012ED20(&dir, &ghost->velocity, (ghost->timer - D_00307DB4) * D_001D27F8 + D_001D35F8);
+        func_0012ED20(&dir, &ghost->velocity, (ghost->timer - D_00307DB4) * D_001D27F8 + 50.0f);
         func_0012ED20(&step, &dir, D_001E461C);
         func_0012E590(&m.pos, &step);
         if (ghost->timer < D_00307DB4)
@@ -117,7 +119,7 @@ void func_000C0B90(Ghost *ghost)
     }
     case 3:
         ghost->state = 4;
-        ghost->timer = D_00307DB4 + D_001D2B64;
+        ghost->timer = D_00307DB4 + 5.0f;
         func_0012EA60(&ghost->velocity);
         func_0012ECA0(&ghost->velocity, 50.0f);
         break;
@@ -130,18 +132,20 @@ void func_000C0B90(Ghost *ghost)
         }
         GhostColor up = { 0.0f, 1.0f, 0.0f, 0.1f };
         func_00068DA0(&m, &up, 0);
-        GhostMtx root;
         func_00110060(D_00307DF8->model, &root);
-        GhostVec3 center = D_00307DF8->center;
+        GhostVec3 center;
+        center.x = D_00307DF8->center.x;
+        center.y = D_00307DF8->center.y;
+        center.z = D_00307DF8->center.z;
         func_0012F7A0(&center, &root);
-        GhostVec3 dir, accel, step;
+        GhostVec3 accel;
         func_0012E6D0(&dir, &center, &m.pos);
         func_0012EA60(&dir);
         func_0012ED20(&accel, &dir, 20.0f);
         func_0012E590(&ghost->velocity, &accel);
         float speed = func_0012E940(&ghost->velocity);
-        if (speed > D_001D35FC)
-            func_0012ECA0(&ghost->velocity, D_001D35FC / speed);
+        if (speed > 200.0f)
+            func_0012ECA0(&ghost->velocity, 200.0f / speed);
         func_0012ED20(&step, &ghost->velocity, D_001E461C);
         func_0012E590(&m.pos, &step);
         if (ghost->timer < D_00307DB4)
@@ -155,18 +159,20 @@ void func_000C0B90(Ghost *ghost)
     case 6: {
         GhostColor up = { 0.0f, 1.0f, 0.0f, 0.3f };
         func_00068DA0(&m, &up, 0);
-        GhostMtx root;
         func_00110060(((GhostPlayer *)D_00314D90)->model, &root);
-        GhostVec3 center = ((GhostPlayer *)D_00314D90)->center;
+        GhostVec3 center;
+        center.x = ((GhostPlayer *)D_00314D90)->center.x;
+        center.y = ((GhostPlayer *)D_00314D90)->center.y;
+        center.z = ((GhostPlayer *)D_00314D90)->center.z;
         func_0012F7A0(&center, &root);
-        GhostVec3 dir, accel, step;
+        GhostVec3 accel;
         func_0012E6D0(&dir, &center, &m.pos);
         func_0012EA60(&dir);
         func_0012ED20(&accel, &dir, 30.0f);
         func_0012E590(&ghost->velocity, &accel);
         float speed = func_0012E940(&ghost->velocity);
-        if (speed > D_001D4EB0)
-            func_0012ECA0(&ghost->velocity, D_001D4EB0 / speed);
+        if (speed > 400.0f)
+            func_0012ECA0(&ghost->velocity, 400.0f / speed);
         func_0012ED20(&step, &ghost->velocity, D_001E461C);
         func_0012E590(&m.pos, &step);
         if (ghost->timer < D_00307DB4)
@@ -175,18 +181,16 @@ void func_000C0B90(Ghost *ghost)
     }
     case 7:
         ghost->state = 8;
-        ghost->timer = D_00307DB4 + D_001D2B64;
+        ghost->timer = D_00307DB4 + 5.0f;
         ghost->speed = func_0012E940(&ghost->velocity);
         func_0012EA60(&ghost->velocity);
         break;
-    case 8: {
-        GhostVec3 step;
-        func_0012ED20(&step, &ghost->velocity, (ghost->timer - D_00307DB4) * ghost->speed * D_001D2C00 * D_001E461C);
+    case 8:
+        func_0012ED20(&step, &ghost->velocity, (ghost->timer - D_00307DB4) * ghost->speed * 0.2f * D_001E461C);
         func_0012E590(&m.pos, &step);
         if (ghost->timer < D_00307DB4)
             ghost->state = 10;
         break;
-    }
     case 9:
         ghost->state = 10;
         break;
@@ -197,9 +201,9 @@ void func_000C0B90(Ghost *ghost)
     case 11: {
         float func_00131760();
         func_0009D280(ghost);
-        ghost->velocity = GhostVec3(func_00131760() - D_001D27EC, 1.0f, func_00131760() - D_001D27EC);
+        ghost->velocity.set(func_00131760() - 0.5f, 1.0f, func_00131760() - 0.5f);
         ghost->state = 12;
-        ghost->timer = D_00307DB4 + D_001D27B0;
+        ghost->timer = D_00307DB4 + 1.0f;
         break;
     }
     case 12:
@@ -219,15 +223,13 @@ void func_000C0B90(Ghost *ghost)
     }
     func_001105E0(ghost->model, &m, 0);
     if (ghost->state != 0 && ghost->state != 9 && ghost->state != 10 && ghost->state != 11 && ghost->state != 12) {
-        GhostMtx root;
-        GhostVec3 center;
         GhostVec3 hit;
         char query[0x970];
         func_00110060(ghost->model, &root);
-        center = ghost->center;
-        func_0012F7A0(&center, &root);
-        root.pos = center;
-        func_000696A0(&center, 50.0f, query, ghost);
+        dir.set(ghost->center.x, ghost->center.y, ghost->center.z);
+        func_0012F7A0(&dir, &root);
+        root.pos.set(dir.x, dir.y, dir.z);
+        func_000696A0(&dir, 50.0f, query, ghost);
         func_0006A4A0(ghost, &root, (char *)ghost + 0xf4, query, &hit, 1, 0, func_000C0AB0);
     }
 }
