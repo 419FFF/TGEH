@@ -343,7 +343,7 @@ short _func_0011B990(int param_1)
   int func_00116FB0(...);
   void func_0013AF50(int);
   short func_0013AF70(int);
-  extern int D_003278A8;
+  static int D_003278A8;
   extern volatile unsigned int D_003268E8;
   extern int D_00326900, D_00326904;
   int iVar5 = func_0011B690(*(int *)(param_1 + 0x1c));
@@ -366,9 +366,8 @@ short _func_0011B990(int param_1)
       }
       func_0011C3E0(param_1);
       func_00116FB0(param_1);
-      return func_0013AF70(D_003278A8);
-    }
-    *(unsigned char *)(param_1 + 0x18) = 0;
+    } else
+      *(unsigned char *)(param_1 + 0x18) = 0;
     return func_0013AF70(D_003278A8);
   case 2:
   case 4:
