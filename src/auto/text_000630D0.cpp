@@ -6,39 +6,38 @@ void func_000630D0(void)
 {
   extern int D_002EEC00, D_003080AC, D_002EF494, D_002EF47C, D_002EF41C;
   extern char D_002EF470, D_002EF4C8;
-  extern float D_002EF4D0, D_002EF4D4, D_001D54D8, D_001D2800, D_001D27D0, D_001D54D4;
+  extern float D_002EF4D0, D_002EF4D4;
   int func_0011FED0(...);
   int func_00133F30(...);
   int func_001383B0(...);
-  int func_0011E4A0(float, float, float, float, void *, void *, int, int);
+  int func_0011E4A0(float, float, float, float, float *, float *, int, float);
   __declspec(align(16)) float m[16];
-  float v[2];
-  float b[4];
-  int s[22];
+  struct { float x, y; } pos; float px, py;
+  float uv[4];
+  int cfg[21];
+  float x;
 
   if (D_002EEC00 == 4 && D_002EF470 != 0 && D_003080AC != 2) {
     func_0011FED0(D_002EF494, m);
-    s[2] = 1;
-    s[3] = 1;
-    v[0] = (float)(((double)D_002EF4D0 + m[12] - D_001D54D8) + D_001D2800);
-    b[0] = 0;
-    b[1] = 0;
-    *(int *)&b[2] = 0x3f800000;
-    *(int *)&b[3] = 0x3f800000;
-    v[1] = (float)(((double)D_002EF4D4 + m[13] - D_001D54D8) + D_001D27D0);
-    if (D_002EF4C8 != 0)
-      s[2] = D_002EF41C;
-    else
-      s[2] = D_002EF47C;
-    s[6] = 3;
-    s[10] = 4;
-    s[11] = 5;
-    s[12] = 0;
-    s[18] = 6;
-    s[17] = 0;
-    s[19] = 0;
-    func_00133F30(s);
+    px = D_002EF4D0 + m[12]; py = D_002EF4D4 + m[13]; pos.x = px - 32.0f + 320.0f;
+    pos.y = py - 32.0f + 240.0f;
+    uv[0] = 0.0f;
+    uv[1] = 0.0f;
+    uv[2] = 1.0f;
+    uv[3] = 1.0f;
+    cfg[0] = 1;
+    cfg[1] = 1;
+    cfg[2] = D_002EF4C8 ? D_002EF41C : D_002EF47C;
+    cfg[6] = 3;
+    cfg[10] = 4;
+    cfg[11] = 5;
+    cfg[12] = 0;
+    cfg[18] = 6;
+    cfg[17] = 0;
+    cfg[19] = 0;
+    func_00133F30(cfg);
     func_001383B0();
-    func_0011E4A0((float)(((double)v[0] + D_001D54D8) - D_001D54D8), v[1], (float)(((double)v[0] + D_001D54D8) + D_001D54D8), (float)((double)v[1] + D_001D54D4), &b[0], &b[2], 0, 0x3f800000);
+    x = pos.x + 32.0f;
+    func_0011E4A0(x - 32.0f, pos.y, x + 32.0f, pos.y + 64.0f, uv, uv + 2, 0, 1.0f);
   }
 }
