@@ -507,9 +507,9 @@ void __stdcall func_0010D3D1(Heap *heap, HeapFreeEntry *block, unsigned long fre
           InsertHeapFreeEntry(heap, block, (unsigned short) leading);
         }
         else
-          if (block - block->PreviousSize)
+          if (before)
         {
-          (block - block->PreviousSize)->Flags |= 0x10;
+          before->Flags |= 0x10;
           seg->LastEntry = before;
         }
         else
@@ -532,11 +532,21 @@ void __stdcall func_0010D3D1(Heap *heap, HeapFreeEntry *block, unsigned long fre
         {
           after->PreviousSize = 0;
         }
-        return;
+      }
+      else
+      {
+        func_0010CBE9(heap, block, freeSize);
       }
     }
+    else
+    {
+      func_0010CBE9(heap, block, freeSize);
+    }
   }
-  func_0010CBE9(heap, block, freeSize);
+  else
+  {
+    func_0010CBE9(heap, block, freeSize);
+  }
 }
 #pragma optimize("", on)
 
