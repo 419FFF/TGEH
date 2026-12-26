@@ -192,6 +192,12 @@ static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned
   func_0013BF80();
 }
 
+void func_001238E0_callers_stand_in7(ShadowSlot *s)
+{
+  __declspec(align(16)) float dir[16];
+  func_0012F6D0(dir, 1);
+  func_00116FB0((int)s->verts);
+}
 /* STAND-IN, not in the game: the static above only takes its slot in ebx, as in the original, with a caller that passes
    it straight through. Its real caller is _func_00123F90 below; remove this function once that one matches. */
 void func_001238E0_callers_stand_in(float *a, unsigned int n, float *b, char c, ShadowSlot *s)
