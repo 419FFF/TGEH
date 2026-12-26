@@ -123,14 +123,14 @@ bool func_0006EA30(Bitmap6EA30 *bm, unsigned int n, unsigned int *out)
         p = bm->data;
         do {
             if (*p != 0xffffffff) {
-                                  unsigned __int64 cur = *(unsigned __int64 *)p;
-                  j = 0;
-                  do {
-                      if (((((unsigned __int64)(0xffffffffu >> (0x20 - n))) << j) & cur) == 0) {
+                unsigned int mask = 0xffffffffu >> (0x20 - n);
+                unsigned long long cur = ((unsigned long long)p[1] << 32) | p[0];
+                for (j = 0; j < 0x20; j++) {
+                    if ((((unsigned long long)mask << j) & cur) == 0) {
                         *out = i * 0x20 + j;
                         return true;
                     }
-                } while (++j < 0x20);
+                }
             }
             i++;
             p++;
@@ -139,14 +139,14 @@ bool func_0006EA30(Bitmap6EA30 *bm, unsigned int n, unsigned int *out)
     {
         unsigned int *q = (unsigned int *)((char *)bm->data + i * 4);
         if (*q != 0xffffffff) {
-                          unsigned __int64 cur = *(unsigned __int64 *)q;
-            j = 0;
-                do {
-                if ((((0xffffffffu >> (0x20 - n)) << j) & cur) == 0) {
+            unsigned int mask = 0xffffffffu >> (0x20 - n);
+            unsigned long long cur = ((unsigned long long)q[1] << 32) | q[0];
+            for (j = 0; j < 0x20; j++) {
+                if (((mask << j) & cur) == 0) {
                     *out = i * 0x20 + j;
                     return true;
                 }
-            } while (++j < 0x20);
+            }
         }
     }
     return false;
