@@ -621,6 +621,9 @@
   "src/auto/text_000B6640.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_000B6AF0.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_000B7160.cpp": [
     "-/arch:SSE"
   ],
