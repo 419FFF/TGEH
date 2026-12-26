@@ -13,12 +13,12 @@ struct PathPoint {
   int pad30[12];
 };
 struct PathNode {
-  char pad00[0x30];
+  char pad00[0x40];
   E2080Vec4 pos;
-  char pad40[0xd0];
+  char pad50[0xd0];
   signed char links[6];
   signed char choice;
-  char pad117[0x19];
+  char pad127[9];
 };
 struct PathHub {
   signed char target;
