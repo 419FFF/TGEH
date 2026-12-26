@@ -333,8 +333,6 @@ static __forceinline bool float_differs(const float &a, const float &b) { return
 
 void __cdecl _func_0002E300(int param_1)
 {
-    __declspec(align(16)) float m[16];
-    __declspec(align(16)) float v[4];
     int state = *(int *)(D_00307DF8 + 0x110);
     int other = *(int *)(*(int *)(param_1 + 4) + 4);
     if (other != 0) {
@@ -370,7 +368,7 @@ void __cdecl _func_0002E300(int param_1)
         } else
             scale = 1.0f;
         if (scale != 0.0f && _func_0007D5B0(obj)) {
-            HIT_BEGIN(0)
+            HIT_START_V(0)
             *(float *)(D_00307DF8 + 0x16c) = scale;
             HIT_SEND()
         }
@@ -382,14 +380,15 @@ void __cdecl _func_0002E300(int param_1)
             break;
         if (*(float *)(state + 0xa8) < 0.0f) {
             float *m1, *m2;
-            float diff[3], v2[3];
+            float diff[3];
+            V4_2E300 v2, v;
             _func_001100A0(*(int *)(D_00307DF8 + 0x2c), &m1);
-            VEC(v, D_00307DF8)
-            _func_0012F7A0(v, m1);
-            VEC(v2, obj)
+            COPY_XYZ(v, D_00307DF8)
+            _func_0012F7A0(&v.x, m1);
+            COPY_XYZ(v2, obj)
             _func_001100A0(*(int *)(obj + 0x2c), &m2);
-            _func_0012F7A0(v2, m2);
-            _func_0012E6D0(diff, v, v2);
+            _func_0012F7A0(&v2.x, m2);
+            _func_0012E6D0(diff, &v.x, &v2.x);
             if (diff[1] > 0.0f) {
                 *st = 1;
                 _func_000120B0(obj + 0x150, 0.25f, 0, 0);
@@ -402,7 +401,7 @@ void __cdecl _func_0002E300(int param_1)
     case 0x26:
         if (_func_00011D20(D_00307DF8) || _func_00011D20(obj))
             break;
-        HIT_BEGIN(0)
+        HIT_START_V(0)
         if (_func_0009C7A0(obj, &D_001D3BF4, 0))
             *(float *)(D_00307DF8 + 0x16c) = 1.0f;
         HIT_SEND()
@@ -411,7 +410,7 @@ void __cdecl _func_0002E300(int param_1)
         break;
     case 0x4d:
         if (!_func_00011D20(D_00307DF8)) {
-            HIT_BEGIN(1)
+            HIT_START_V(1)
             int *p = _func_0009C7A0(obj, &D_001D3BF4, 0);
             if (p)
                 *(int *)(D_00307DF8 + 0x16c) = *p;
@@ -420,7 +419,7 @@ void __cdecl _func_0002E300(int param_1)
     case 0x22:
         if (_func_00011D20(D_00307DF8))
             break;
-        HIT_BEGIN(0)
+        HIT_START_V(0)
         *(float *)(D_00307DF8 + 0x16c) = 1.0f;
         HIT_SEND()
         break;
