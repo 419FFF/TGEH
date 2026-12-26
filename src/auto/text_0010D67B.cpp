@@ -269,7 +269,7 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
             return 0;
     }
     if (D_0037C072 & 0x20)
-        flags |= 0x80;
+        *(volatile unsigned long *)&flags |= 0x80;
     if (temp.SegmentReserve == 0)
         temp.SegmentReserve = D_001E6760;
     if (temp.SegmentCommit == 0)
@@ -299,9 +299,9 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
         }
     }
     headerSize = sizeof(Heap);
-    if (!(flags & 1)) {
+    if (!(*(volatile unsigned long *)&flags & 1)) {
         if (lock) {
-            flags |= 0x80000000;
+            *(volatile unsigned long *)&flags |= 0x80000000;
         } else {
             headerSize += 0x1c;
             lock = (void *)-1;
@@ -384,10 +384,8 @@ Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned lon
     heap->Size = (unsigned short)(headerSize >> 4);
     heap->EntryFlags = 1;
     heap->Signature = 0xeeffeeff;
-    newHeap = heap;
-    heapFlags = *(volatile unsigned long *)&flags;
-    newHeap->Flags = heapFlags;
-    heap->ForceFlags = heapFlags & 0x6001007d;
+    heap->Flags = flags;
+    heap->ForceFlags = flags & 0x6001007d;
     heap->FreeListsInUseTerminate = 0xffff;
     heap->HeaderValidateLength = (unsigned short)(nextHeader - (char *)heap);
     heap->HeaderValidateCopy = 0;
@@ -582,7 +580,7 @@ LookInNonDedicatedList:
             status = 0xc0000017;
         } else if (heap->Flags & 2) {
             virtualBlock = 0;
-            allocationSize += 0x20;
+            if (exceptionRecord.NumberParameters & 1) allocationSize += 0x20; else allocationSize += 0x20;
             status = NtAllocateVirtualMemory((void **)&virtualBlock, 0, &allocationSize,
                                              0x1000 | ((flags & 8) ? 0 : 0x800000), 4);
             if (status >= 0) {
@@ -612,8 +610,11 @@ LookInNonDedicatedList:
             RtlLeaveCriticalSection(heap->LockVariable);
     }
     if (returnValue != 0) {
-        HeapEvent event = { returnValue, size, 0 };
-        int *hook = *(int **)(__readfsdword(0x20) + 0x250);
+        HeapEvent event;
+        event.mem = returnValue;
+        event.flags = size;
+        int *hook;
+        if (event.size & 1) { event.size = 0; _ReadWriteBarrier(); hook = *(int **)(__readfsdword(0x20) + 0x250); } else { event.size = 0; _ReadWriteBarrier(); hook = *(int **)(__readfsdword(0x20) + 0x250); }
         if (hook != 0)
             ((void (__stdcall *)(int, void *))hook[5])(10, &event);
     }
