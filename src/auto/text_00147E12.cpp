@@ -59,7 +59,94 @@ extern int* __imp__HalBootSMCVideoMode;
 
 #pragma optimize("s", on)
 
-int __stdcall func_00147E12(unsigned int *param_1, char *param_2, int param_3)
+int __stdcall func_00147E12(unsigned int *hdr, char *name, int asTexture)
+{
+  extern char D_001E299C[];
+  int func_0013E469(...);
+  extern int __stdcall func_001647DD(int, int, int, int, int, int, unsigned char, unsigned char, unsigned int *, unsigned int *);
+  unsigned int type = hdr[0] & 0x70000;
+  if (type != 0x40000 && type != 0x50000)
+    return 0x80004005;
+  int size;
+  unsigned int *format = &hdr[3];
+  {
+    int w, h, d, levels;
+    unsigned int dim = (*format & 0xf0) >> 4;
+    unsigned char cube = (*format & 4) != 0;
+    unsigned char volume = dim == 3 && !cube;
+    if (hdr[4] == 0)
+    {
+      levels = (*format & 0xf0000) >> 16;
+      w = 1 << ((*format & 0xf00000) >> 20);
+      h = 1 << ((*format & 0xf000000) >> 24);
+      d = 1 << ((*format & 0xf0000000) >> 28);
+    }
+    else
+    {
+      w = (hdr[4] & 0xfff) + 1;
+      h = ((hdr[4] & 0xfff000) >> 12) + 1;
+      d = 1;
+      levels = 1;
+    }
+    {
+      unsigned int junk;
+      size = func_001647DD(w, h, d, levels, (*format & 0xff00) >> 8, 0, cube, volume, &junk, &junk);
+    }
+  }
+  unsigned int written;
+  int file = func_0010BF49((int)name, 0x40000000, 0, 0, 2, 0, 0);
+  if (file == -1)
+  {
+    char msg[0x100];
+    func_0013E469(msg, D_001E299C, name, func_0010AA7B());
+    return 0x80004005;
+  }
+  int xhdr[3];
+  xhdr[0] = 0x30525058;
+  xhdr[1] = size + 0x800;
+  xhdr[2] = 0x800;
+  func_0010BB8D(file, xhdr, 0xc, &written, 0);
+  unsigned int word = hdr[0];
+  if (type == 0x50000 && asTexture)
+    word = (word & 0xfffcffff) | 0x40000;
+  word &= 0xffffff;
+  func_0010BB8D(file, &word, 4, &written, 0);
+  int zero = 0;
+  func_0010BB8D(file, &zero, 4, &written, 0);
+  zero = 0;
+  func_0010BB8D(file, &zero, 4, &written, 0);
+  func_0010BB8D(file, format, 8, &written, 0);
+  char *data = (char *)(hdr[1] | 0x80000000);
+  char pad[0x800];
+  if (type != 0x40000 && !asTexture)
+  {
+    zero = 0;
+    func_0010BB8D(file, &zero, 4, &written, 0);
+    zero = -1;
+    func_0010BB8D(file, &zero, 4, &written, 0);
+    func_0010BB8D(file, pad, 0x7d8, &written, 0);
+  }
+  else
+  {
+    zero = -1;
+    func_0010BB8D(file, &zero, 4, &written, 0);
+    func_0010BB8D(file, pad, 0x7dc, &written, 0);
+  }
+  while (size > 0)
+  {
+    int chunk = 0x800;
+    if (size <= 0x800)
+      chunk = size;
+    memcpy(pad, data, chunk);
+    func_0010BB8D(file, pad, chunk, &written, 0);
+    size -= chunk;
+    data += chunk;
+  }
+  func_0010B7F8(file);
+  return 0;
+}
+
+static int __stdcall old_147E12(unsigned int *param_1, char *param_2, int param_3)
 {
   unsigned int *new_var2;
   extern char D_001E299C[];
