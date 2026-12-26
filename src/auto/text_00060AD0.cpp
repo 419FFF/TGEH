@@ -20,6 +20,29 @@ struct ListSwap60 {
 };
 struct Point60 { float x,y,z,w; void set(const Pos60 &o) { x = o.x; y = o.y; z = o.z; } };
 struct Ent60 { char a[16]; char b[16]; char c[28]; int kind; };
+/* The global hit collector: filled while the object lives, cleared when it goes. */
+struct Collector60 {
+  Collector60() {
+    extern Ent60 *D_00313B1C, *D_0032F710;
+    extern int D_0032F724, D_0032F72C, D_0032F718, D_0032F71C;
+    extern unsigned int D_0032F714;
+    extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
+    extern bool D_0032F720, D_0032F728, D_0032F730;
+    D_0032F720 = 1; D_0032F724 = 0; D_0032F728 = 0; D_0032F72C = 0; D_0032F730 = 0;
+    D_0032F710 = D_00313B1C; D_0032F718 = 1000; D_0032F71C = 0x40; D_0032F714 = 0;
+    D_0032F73C = 0; D_0032F738 = 0; D_0032F734 = 0; D_0032F740 = 0;
+  }
+  ~Collector60() {
+    extern Ent60 *D_0032F710;
+    extern int D_0032F724, D_0032F72C, D_0032F718, D_0032F71C;
+    extern unsigned int D_0032F714;
+    extern float D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
+    extern bool D_0032F720, D_0032F728, D_0032F730;
+    D_0032F720 = 0; D_0032F724 = 0; D_0032F728 = 0; D_0032F72C = 0; D_0032F730 = 0;
+    D_0032F710 = 0; D_0032F718 = 0; D_0032F71C = 0; D_0032F714 = 0;
+    D_0032F73C = 0; D_0032F738 = 0; D_0032F734 = 0; D_0032F740 = 0;
+  }
+};
 
 struct Entry61 { int a, b; float t0; int d, c0, c1; float t1; int z0, s0, s1; float t2; int z1, one; };
 static inline bool FEq61(const float &a, const float &b) { return a == b; }
