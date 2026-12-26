@@ -470,6 +470,9 @@
   "src/auto/text_0007ADC0.cpp": [
     "-/arch:SSE"
   ],
+  "src/auto/text_0007CC50.cpp": [
+    "-/arch:SSE"
+  ],
   "src/auto/text_0007D780.cpp": [
     "/Oa"
   ],
