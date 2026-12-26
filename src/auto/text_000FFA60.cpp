@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 #include <xmmintrin.h>
+#include "sweep.h"
 
 void func_000FFA60(void) {
     extern int D_00324BA4;
