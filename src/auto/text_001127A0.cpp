@@ -95,6 +95,10 @@ static __forceinline bool AxisSeparatesOn(float x, float y, float z, float aMin,
     return func_00110940(aMin, aMax, bMin, bMax);
 }
 
+/* the same test, with some of the bounds passed as their bits */
+#define SEPARATES(T1, T2, T3, T4, a, b, c, d) \
+    ((bool (*)(T1, T2, T3, T4))func_00110940)(*(T1*)&a, *(T2*)&b, *(T3*)&c, *(T4*)&d)
+
 bool func_001127A0(float* inverse, float* extents, float* pose)
 {
     extern float D_00326150, D_001D29F4;
