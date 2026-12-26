@@ -291,7 +291,6 @@ void func_000708D0()
   extern int D_00313A80;
   extern int D_00313B38;
   extern int D_00313AC0;
-  extern int D_002FA310;
   extern float D_002FA2E8;
   extern float D_002FA2FC;
   extern float D_002FA308;
@@ -340,22 +339,19 @@ void func_000708D0()
   func_0009A1E0();
   func_00120BA0();
   unsigned int lastTick = func_0013B380(D_00313B00);
+  unsigned int elapsed = D_001E4618 * lastTick;
   unsigned int limit = (D_00307D64 + D_001E4620) * D_001E46B4;
-  if ((D_001E4618 * lastTick) > limit)
+  if (elapsed > limit)
   {
     lastTick = (limit / D_001E4618) - 1;
     func_0013B3F0(D_00313B00, lastTick);
   }
-  if ((D_001E46B4 * D_00307D64) <= (D_001E4618 * lastTick))
-  {
-    do
+  for (; D_00307D64 * D_001E46B4 <= lastTick * D_001E4618; ++D_00307D64)
     {
       func_0011FE30(D_00307D64);
       func_0011FE60(0.0f);
       D_002FA310 = func_000B06B0();
-      int active = func_000707B0(0xff);
-      int mode = D_002FA2EC;
-      if (active == 0)
+      if (func_000707B0(0xff) == 0)
       {
         D_002FA308 += D_001D27B0 / D_001E4618;
         if (D_002FA308 > D_001D313C)
@@ -366,7 +362,7 @@ void func_000708D0()
           {
             D_002FA2FC = 0.94f;
           }
-          if ((D_002FA2F0 && (D_002FA308 > D_001D5D00)) && (mode == 1))
+          if ((D_002FA2F0 && (D_002FA308 > D_001D5D00)) && (D_002FA2EC == 1))
           {
             D_002FA2F4 = 2;
             float step = D_001D27B0 / D_001E3EF8;
@@ -381,23 +377,21 @@ void func_000708D0()
         D_002FA2FC = 0.0f;
         D_002FA308 = 0.0f;
       }
-      if (mode != D_002FA2F4)
+      if (D_002FA2EC != D_002FA2F4)
       {
         if (D_002FA2E8 >= D_001D27B0)
         {
-          void (*exit)() = D_001E3F00[mode].exit;
+          void (*exit)() = D_001E3F00[D_002FA2EC].exit;
           if (exit)
           {
             exit();
-            mode = D_002FA2EC;
           }
           void (*enter)() = D_001E3F00[D_002FA2F4].enter;
           if (enter)
           {
             enter();
-            mode = D_002FA2EC;
           }
-          if (mode == 3)
+          if (D_002FA2EC == 3)
           {
             func_00109650();
           }
@@ -411,7 +405,7 @@ void func_000708D0()
       }
       else
       {
-        void (*update)() = D_001E3F00[mode].update;
+        void (*update)() = D_001E3F00[D_002FA2EC].update;
         if (update)
         {
           update();
@@ -431,8 +425,6 @@ void func_000708D0()
         }
       }
     }
-    while ((D_001E46B4 * (++D_00307D64)) <= (D_001E4618 * lastTick));
-  }
   unsigned int fraction = (D_001E4618 * lastTick) % D_001E46B4;
   func_0011FE60(((float) fraction) / ((float) D_001E46B4));
   func_00100DA0();
