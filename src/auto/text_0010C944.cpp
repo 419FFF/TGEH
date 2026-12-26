@@ -310,11 +310,10 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
     split->SegmentIndex = busy->SegmentIndex;
     if (freeFlags & 0x10)
     {
-      heap->Segments[new_var = split->SegmentIndex]->LastEntry = split;
+      heap->Segments[split->SegmentIndex]->LastEntry = split;
       split->Flags = freeFlags;
       split->Size = (unsigned short) freeSize;
       InsertHeapFreeBlock(heap, split, freeSize);
-      ;
       heap->TotalFreeSize += freeSize;
     }
     else
