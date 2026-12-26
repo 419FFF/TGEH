@@ -18,6 +18,36 @@ struct Vec3_3CCC0 {
   Vec3_3CCC0(const Vec3_3CCC0 &o) { x = o.x; y = o.y; z = o.z; }
   void operator=(const Vec3_3CCC0 &o) { x = o.x; y = o.y; z = o.z; }
 };
+struct LimboVec { float x, y, z; };
+struct LimboAnim { unsigned int start, end; float rate; };
+struct LimboAxis { float value; char pad4[0xc]; unsigned short pressed; char pad12[6]; };
+struct LimboInput { char pad0[0x10]; LimboAxis *axes; };
+/* The movement query func_0006D7A0 runs: what to try, and what it hit. */
+struct LimboQuery {
+  int type;
+  LimboVec move;
+  float radius;
+  char pad14[0x2c];
+  int hits;
+  char pad44[0x58];
+  LimboVec normal;
+  char padA8[0xa4];
+  char *ignored;
+  char pad150[0x10];
+};
+struct LimboState {
+  int mode;
+  char pad4[0xc];
+  char matrix[0x20];
+  LimboVec forward;
+  char pad3C[0x208];
+  int animStart, animLow, animHigh, animCycle, animFall, animGetUp;
+  char pad25C[0xb4];
+  int anim;
+  int phase;
+  char pad318[4];
+  float balance;
+};
 static inline void set_path(char *s, Vec3_3CCC0 from, Vec3_3CCC0 to, float rate)
 {
   *(float *)(s + 0x1e0) = 0.0f;
