@@ -45,10 +45,6 @@ extern "C++" void func_00110060(int, void *);
 extern "C++" void func_001105E0(int, void *, int);
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-extern "C" void _WriteBarrier(void);
-#pragma intrinsic(_WriteBarrier)
-extern "C" void *__cdecl _alloca(unsigned int);
-#pragma intrinsic(_alloca)
 extern "C++" void func_00110000(int);
 
 /* The minigame's state from its root model on: one object, so a horse's store may alias the root. */
