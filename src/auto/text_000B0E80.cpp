@@ -311,6 +311,8 @@ void func_000B16E0(void)
     extern char *D_00313BAC;
     extern char D_002FA5B7;
     extern char D_00313B7C;
+    void func_000B15D0(void);
+    void _func_000B1650(int);
     int _func_001387D0(...);
     int _func_001387F0(...);
     int _func_00138950(...);
