@@ -33,8 +33,6 @@ static __declspec(noinline) void box_corners(float *src, float *dst)
     dst[21] = -x; dst[22] = y; dst[23] = z;
 }
 
-#pragma optimize("", on)
-#pragma optimize("y", on)
 #pragma optimize("p", off)
 bool func_0006A4A0(int owner, float *matrix, float *extent, ContactList6A4A0 *list, float *delta, unsigned iterations, float angle, void (*notify)(ContactEvent6A4A0 *))
 {
