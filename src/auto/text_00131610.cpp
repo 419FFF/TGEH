@@ -45,57 +45,47 @@ extern "C" double __cdecl fmod(double, double);
 #pragma optimize("", on)
 
 static __inline float Absf(float f) { return (float)fabs((double)f); }
+static __inline void AbsInPlace(float &f) { f = (float)fabs(f); }
+static __inline float AbsParam(float f) { f = (float)fabs(f); return f; }
+#pragma optimize("p", on)
 float func_00131610(float a, float b)
 {
-  volatile int new_var2;
   extern float *D_00331B2C;
   int func_00131460(float);
-  int i;
-  volatile float x = a;
-  float new_var;
   volatile float y = b;
-  new_var = a * 4096.0f;
-  x = (float) fabs(x);
-  if (!y)
-  {
-  }
   y = (float) fabs(y);
-  if (x > y)
+  volatile float x = a;
+  x = (float) fabs(x);
+  if (y > x)
   {
-    new_var2 = func_00131460(new_var / b);
-    i = new_var2;
+    int i = func_00131460(a * 4096.0f / b);
     if (i >= 0)
     {
       if (b >= 0.0f)
-      {
         return D_00331B2C[i];
-      }
       return D_00331B2C[i] - 3.14159274f;
     }
     else
     {
       if (b >= 0.0f)
-      {
         return -D_00331B2C[-i];
-      }
       return 3.14159274f - D_00331B2C[-i];
     }
   }
-  i = func_00131460((b * 4096.0) / a);
-  if (i >= 0)
-  {
-    if (a >= 0.0f)
-    {
-      return 1.57079637f - D_00331B2C[i];
-    }
-    return (-1.57079637f) - D_00331B2C[i];
-  }
   else
   {
-    if (a >= 0.0f)
+    int i = func_00131460(b * 4096.0f / a);
+    if (i >= 0)
     {
-      return D_00331B2C[-i] + 1.57079637f;
+      if (a >= 0.0f)
+        return 1.57079637f - D_00331B2C[i];
+      return -1.57079637f - D_00331B2C[i];
     }
-    return D_00331B2C[-i] - 1.57079637f;
+    else
+    {
+      if (a >= 0.0f)
+        return D_00331B2C[-i] + 1.57079637f;
+      return D_00331B2C[-i] - 1.57079637f;
+    }
   }
 }
