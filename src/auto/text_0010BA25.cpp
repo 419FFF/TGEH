@@ -457,6 +457,8 @@ int __stdcall func_0010C2B9(unsigned int flags, unsigned char *s1, int n1, unsig
 {
     extern unsigned int _D_001E6330[];
     extern int _D_001E6730[];
+    extern unsigned char _D_00010000; /* the constant 0x10000 (a type bit), which the analysis took for an address */
+    const unsigned int symbolType = (unsigned int)&_D_00010000;
     unsigned int result = 0;
     int wordSort = !(flags & 0x1000);
     int ignoreCase = flags & 1;
@@ -465,7 +467,12 @@ int __stdcall func_0010C2B9(unsigned int flags, unsigned char *s1, int n1, unsig
         func_0010AAA3(0x57);
         return 0;
     }
-    while (n1 != 0 && n2 != 0) {
+    if (n1 == 0)
+        goto done;
+again:
+    {
+        if (n2 == 0)
+            goto done;
         unsigned char c1, c2;
         unsigned short w1, w2;
         unsigned int t1, t2;
@@ -483,8 +490,8 @@ int __stdcall func_0010C2B9(unsigned int flags, unsigned char *s1, int n1, unsig
         t1 = _D_001E6330[w1];
         t2 = _D_001E6330[w2];
         if (wordSort) {
-            if (t1 & 0x10000) {
-                if (t2 & 0x10000) {
+            if (t1 & symbolType) {
+                if (t2 & symbolType) {
                     if (t1 < t2)
                         result = 7;
                     else if (t1 > t2)
@@ -500,27 +507,30 @@ int __stdcall func_0010C2B9(unsigned int flags, unsigned char *s1, int n1, unsig
                     s1++;
                     n1--;
                 }
-                continue;
+                if (w2)
+                    goto next;
+                else
+                    goto next;
             }
-            if (t2 & 0x10000) {
+            if (t2 & symbolType) {
                 if (result == 0)
                     result = 8;
                 result |= 2;
                 s2++;
                 n2--;
-                continue;
+                goto next;
             }
         }
         if (ignoreSymbols) {
             if (t1 & 0x20000) {
                 s1++;
                 n1--;
-                continue;
+                goto next;
             }
             if (t2 & 0x20000) {
                 s2++;
                 n2--;
-                continue;
+                goto next;
             }
         }
         if (ignoreCase) {
@@ -537,7 +547,11 @@ int __stdcall func_0010C2B9(unsigned int flags, unsigned char *s1, int n1, unsig
         n1--;
         s2++;
         n2--;
+next:
+        if (n1 != 0)
+            goto again;
     }
+done:
     if (n1 == 0 && n2 == 0)
         return _D_001E6730[result];
     return n1 == 0 ? 3 : 1;
