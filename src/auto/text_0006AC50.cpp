@@ -71,20 +71,6 @@ struct Obstacle6AC50 {
     float height;
 };
 
-template<class A> struct ContactListT6AC50 { A entries; unsigned count; };
-template<class A> struct MotionT6AC50 {
-    int owner;
-    float *matrix;
-    float extent[3];
-    ContactListT6AC50<A> *list;
-    float delta[3];
-    unsigned iterations;
-    float angle;
-    void (*notify)(ContactEvent6AC50 *);
-    float *contact;
-    unsigned char *item;
-};
-
 /* The eight corners of a box from its half extents. Static, so its arguments travel in registers. */
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
