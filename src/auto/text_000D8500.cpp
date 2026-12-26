@@ -18,11 +18,9 @@ uint func_000D8500(int param_1, char x, char y)
 {
   int *grid = (int *)param_1;
   uint r = 0;
-  char x1 = x + 1;
-  if (func_000D8500_blocked(grid, x1, y)) r = 1;
-  y++;
-  if (func_000D8500_blocked(grid, x, y)) r |= 2;
-  if (func_000D8500_blocked(grid, x1, y)) r |= 4;
+  if (func_000D8500_blocked(grid, x + 1, y)) r = 1;
+  if (func_000D8500_blocked(grid, x, y + 1)) r |= 2;
+  if (func_000D8500_blocked(grid, x + 1, y + 1)) r |= 4;
   return r;
 }
 
