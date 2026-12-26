@@ -11,7 +11,48 @@ void vec3_rotate(float*, float);
 void func_0012F6D0(float*, int);
 float func_00131210(float);
 extern float D_001E7D68;
-void func_001238E0(float *a, unsigned int n, float *b, char c)
+struct Caster {
+  int object;
+  int unk_0x4;
+  float maxDist;
+  int unk_0xC;
+  unsigned short size;
+  char unk_0x12;
+  unsigned char flags;
+  float unk_0x14[4];
+  float center[4];
+  float radius;
+};
+struct ShadowSlot {
+  int owner;
+  int object;
+  int frame;
+  int texture;
+  float matrix[16];
+  float radius;
+  Caster *caster;
+  float pos[3];
+  float dist;
+  float fade;
+  char unk_0x6C;
+  char unk_0x6D;
+  unsigned short triCount;
+  float *verts;
+  float savedPos[3];
+};
+extern float D_00332738, D_0033273C, D_00332740;
+void func_00137A20(void);
+void func_00137A60(int);
+inline void EmitVertex(float x, float y, float z, int color)
+{
+  func_00137A20();
+  D_00332738 = x;
+  D_0033273C = y;
+  D_00332740 = z;
+  func_00137A60(color);
+}
+
+static __declspec(noinline) void func_001238E0(ShadowSlot *s, float *a, unsigned int n, float *b, char c)
 {
   void func_00137AB0(void);
   void func_0013BF80(void);
