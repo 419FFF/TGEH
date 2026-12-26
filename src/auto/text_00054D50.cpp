@@ -5,6 +5,8 @@
 
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
+template<int N> struct Barriers { static __forceinline void Put() { _ReadWriteBarrier(); Barriers<N - 1>::Put(); } };
+template<> struct Barriers<0> { static __forceinline void Put() {} };
 static __forceinline void set_vector(int* out, int z, int y, int x)
 {
     _ReadWriteBarrier();
