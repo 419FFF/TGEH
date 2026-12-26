@@ -236,7 +236,6 @@ struct CollisionList123 {
   void Begin(int b, int c) { buffer = b; capacity = c; active = 1; used = 0; f18 = 0; f1c = 0; f20 = 0; stride = 0x40; count = 0; normal[0] = normal[1] = normal[2] = 0; depth = 0; }
 };
 
-#pragma optimize("y", on)
 void _func_00123F90(int param_1)
 {
   float func_0012EA60(...);
