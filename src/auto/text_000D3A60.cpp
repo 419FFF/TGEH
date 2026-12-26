@@ -65,8 +65,9 @@ static __forceinline void place_model_000D3A60(int model)
   world[12] = root[12];
   world[13] = root[13] - D_001D3418;
   world[14] = root[14];
-  func_001105E0(model, world, 0);
-  func_00110000(model);
+      extern void func_001105E0(int, void *, bool);
+    func_001105E0(model, world, false);
+    func_00110000(model);
 }
 
 #pragma optimize("y", on)
