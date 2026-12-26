@@ -88,6 +88,14 @@ static __forceinline char *KeGetCurrentThread(void)
 {
   return (char *)__readfsdword(0x28);
 }
+extern "C" unsigned __int64 __emulu(unsigned int, unsigned int);
+#pragma intrinsic(__emulu)
+/* the result is left in eax, as the XDK's accessor does */
+#pragma warning(disable:4716 4035)
+static __forceinline int CurrentThreadInEax(void)
+{
+  __readfsdword(0x28);
+}
 static __forceinline int *GetTlsArray(void)
 {
   return (int *)__readfsdword(4);
