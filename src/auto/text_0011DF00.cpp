@@ -474,7 +474,7 @@ int func_0011E9E0(int *param_1)
   count = *param_1;
   *(int *)(obj + 0x50) = count;
   *(int *)(obj + 0xec) = func_00116A90(count * 0x18, 1, 1);
-  CurveSetterB<13>::Set(obj, (int)param_1);
+  CurveSetterB<13, 6>::Set(obj, (int)param_1);
   *(char *)(obj + 0x4c) = 1;
   return obj;
 }
