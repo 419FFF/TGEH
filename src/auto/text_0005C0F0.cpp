@@ -68,8 +68,8 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
   extern unsigned int D_0032F724;
   extern unsigned int D_0032F718;
   extern unsigned int D_0032F71C;
-  extern short D_0032F714;
-  extern unsigned short D_0032F72C;
+  extern unsigned int D_0032F714;
+  extern unsigned int D_0032F72C;
   extern float D_0032F73C;
   extern float D_0032F738;
   extern float D_0032F734;
