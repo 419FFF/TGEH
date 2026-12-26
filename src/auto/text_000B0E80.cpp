@@ -301,8 +301,6 @@ void func_000B15D0(void)
 
 void _func_000B1650(int p){extern int D_00313D80,D_00313D74,D_00313D78,D_00313B00,D_00313DB4;int _func_00138DC0(...),_func_000688D0(...),_func_0013B380(...);void _func_001008C0(void),_func_00100DA0(void);int pair[2];if(p==0&&_func_00138DC0(D_00313D80,0,0,pair)==0){D_00313D74=pair[0];D_00313D78=pair[1];}_func_000688D0(D_00313D80);unsigned int n=_func_0013B380(D_00313B00)-D_00313DB4;if(n<=500)do{_func_001008C0();_func_00100DA0();n=_func_0013B380(D_00313B00)-D_00313DB4;}while(n<=500);}
 
-extern "C" void *memcpy(void *, const void *, unsigned int);
-#pragma intrinsic(memcpy)
 void func_000B16E0(void)
 {
     extern int D_00313B88, D_00313DAC, D_00313D80, D_00313B78, D_00313B90, D_00313B54;
