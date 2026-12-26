@@ -132,6 +132,28 @@ static __forceinline int GetPose(Skeleton *skel, Anim *anim, AnimClip *clip, con
     return pose->buffer;
 }
 
+static __forceinline Pose *UsePose(Skeleton *skel, Anim *anim, AnimClip *clip, const int &frame, int *data, FramePair *layers,
+                                   float blend, char *flags, float (*mats)[16])
+{
+    Pose *pose;
+    if (!data[0] && !data[1] && !flags)
+        pose = FindClipPose(clip, frame);
+    else
+        pose = FindAnimPose(anim, frame);
+    if (!pose) {
+        if (!data[0] && !data[1] && !flags)
+            pose = NewClipPose(clip, frame, D_0032923C);
+        else
+            pose = NewAnimPose(anim, frame, D_0032923C);
+        _func_0013AF70(D_0032615C);
+        _func_00113F50(skel, clip->data, frame, data, layers, blend, flags, mats, pose->buffer);
+        _func_0013AF50(D_0032615C);
+    }
+    _func_0011C3E0(pose);
+    _func_0011C3B0(D_00326178, pose, pose);
+    return pose;
+}
+
 static __forceinline int GetPose(Skeleton *skel, Anim *anim, AnimClip *clip, const FramePair &pair, int which, int *data,
                                  FramePair *layers, float blend, char *flags, float (*mats)[16])
 {
@@ -258,8 +280,6 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
         }
     }
     total = 0.0f;
-    float *w1 = &out->w[1];
-    float *w0 = &out->w[0];
     for (AnimLink *link = self->first; link != (AnimLink *)&self->end; link = link->next) {
         if (n >= 8)
             break;
@@ -277,18 +297,19 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
         out->ofs[n] = GetPose(skel, anim, clip, pair.frame[0], data, layers, blend, flags, mats);
         out->ofs[n + 1] = GetPose(skel, anim, clip, pair.frame[1], data, layers, blend, flags, mats);
         _func_0013AF70(D_0032615C);
-        *(int *)w0 = *(int *)&pair.weight[0];
-        *(int *)w1 = *(int *)&pair.weight[1];
+        *(int *)&out->w[n] = *(int *)&pair.weight[0];
+        *(int *)&out->w[n + 1] = *(int *)&pair.weight[1];
         if (anim->fadeLength < 0.0f) {
             float f = -anim->fadeLength;
             if (f > remain)
                 f = remain;
             float a = pair.weight[0] * f;
-            *w0 = a;
+            out->w[n] = a;
             float b = pair.weight[1] * f;
-            *w1 = b;
+            out->w[n + 1] = b;
             total += a + b;
             remain -= f;
+            n += 2;
         } else {
             float f = D_0032923C - anim->fadeStart;
             if (f >= anim->fadeLength) {
@@ -301,15 +322,13 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
             }
             f /= anim->fadeLength;
             float a = pair.weight[0] * f * remain;
-            *w0 = a;
+            out->w[n] = a;
             float b = pair.weight[1] * f * remain;
-            *w1 = b;
+            out->w[n + 1] = b;
             total += a + b;
             remain *= 1.0f - f;
+            n += 2;
         }
-        w0 += 2;
-        n += 2;
-        w1 += 2;
         anim->handle->refs--;
     }
     if (total == 0.0f) {
