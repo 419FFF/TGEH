@@ -243,11 +243,11 @@ int func_00046730(char *self, float *target)
   const float &scale = *(int *)(self + 0xc) * *(float *)(*(int *)(self + 8) + 0x74) * 0.5f;
   const float &roll = func_00131760() + 1.0f;
   nearest = 3.4028235e+38f;
-  radius = roll * scale * 0.5f;
+  *(volatile float *)&radius = roll * scale * 0.5f;
   cells = *(char **)(*(int *)(self + 0x28) + 4);
   index = 0;
-  best = -1;
-  for (row = 0; row != *(int *)(self + 0xc); row++) {
+  *(volatile int *)&best = -1;
+  for (*(volatile int *)&row = 0; row != *(int *)(self + 0xc); row++) {
     for (col = 0; col != *(int *)(self + 0xc); col++) {
       if ((cells[2] & 0x50) == 0x50) {
         cell[0] = col;
