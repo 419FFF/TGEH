@@ -367,52 +367,41 @@ int _func_0013C9A0(void)
 void _func_0013CA40(void)
 {
     extern unsigned char _D_003351D0;
-    extern char _D_00334F5C[];
-    extern char _D_00335028[];
+    extern PadPacket D_00334F58[4];
+    extern PadSlot D_00334FB0[4];
     extern void __stdcall _func_001CD42B(int, unsigned int*, unsigned int*);
     extern void __stdcall _func_001CD158(int);
     extern int __stdcall _func_001CD102(int, int, int, int);
     extern void __stdcall _func_001CD164(int, void*);
     extern void __stdcall _func_001CD33C(int, void*);
-    unsigned int removed, inserted;
+    unsigned int inserted, removed;
     int i, n;
-    char *p;
-    char *q;
-    if (_D_003351D0) {
-        _func_001CD42B(0x1cc34c, &inserted, &removed);
-        p = _D_00335028;
-        q = _D_00334F5C;
-        i = 0;
-        n = 4;
-        do {
-            unsigned int bit = 1u << i;
-            *(int*)(p + 8) = (bit & removed) != 0;
-            if (*(int*)(p + 8)) {
-                if (*(int*)p) _func_001CD158(*(int*)p);
-                *(int*)p = 0;
-                *(short*)(p - 0x20) = 0;
-                *(short*)(p - 0x1e) = 0;
+    if (!_D_003351D0) return;
+    _func_001CD42B(0x1cc34c, &inserted, &removed);
+    i = 0;
+    n = 4;
+    do {
+        D_00334FB0[i].removed = (removed & (1 << i)) != 0;
+        if (D_00334FB0[i].removed) {
+            if (D_00334FB0[i].handle) _func_001CD158(D_00334FB0[i].handle);
+            D_00334FB0[i].handle = 0;
+            D_00334FB0[i].rumble[0] = 0;
+            D_00334FB0[i].rumble[1] = 0;
+        }
+        D_00334FB0[i].inserted = (inserted & (1 << i)) != 0;
+        if (D_00334FB0[i].inserted) {
+            D_00334FB0[i].handle = _func_001CD102(0x1cc34c, i, 0, 0);
+            if (D_00334FB0[i].handle) _func_001CD164(D_00334FB0[i].handle, D_00334FB0[i].caps);
+        }
+        if (D_00334FB0[i].handle) {
+            _func_001CD33C(D_00334FB0[i].handle, &D_00334F58[i]);
+            memcpy(&D_00334FB0[i].input, &D_00334F58[i].input, sizeof(PadInput));
+            for (unsigned int j = 0; j < 8; j++) {
+                if (D_00334FB0[i].input.analog[j] > -0x20 && D_00334FB0[i].input.analog[j] < 0x20)
+                    D_00334FB0[i].input.analog[j] = 0;
             }
-            *(int*)(p + 4) = (bit & inserted) != 0;
-            if (*(int*)(p + 4)) {
-                int h = _func_001CD102(0x1cc34c, i, 0, 0);
-                *(int*)p = h;
-                if (h) _func_001CD164(h, p - 0x1c);
-            }
-            if (*(int*)p) {
-                unsigned int j;
-                char *d = p - 0x78;
-                _func_001CD33C(*(int*)p, q - 4);
-                memcpy(d, q, 18);
-                for (j = 0; j < 8; j++) {
-                    unsigned char c = (unsigned char)p[j - 0x76];
-                    if ((int)c > -0x20 && c < 0x20) p[j - 0x76] = 0;
-                }
-            }
-            i++;
-            q += 0x16;
-            p += 0x88;
-        } while (--n);
-    }
+        }
+        i++;
+    } while (--n);
 }
 #pragma optimize("", on)
