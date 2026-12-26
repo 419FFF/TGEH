@@ -205,6 +205,13 @@ void func_001238E0_callers_stand_in3(ShadowSlot *s)
   func_001238E0(0, 0, dir, 1, s);
   func_00116FB0((int)s->verts);
 }
+void func_001238E0_callers_stand_in4(ShadowSlot *s)
+{
+  float dir[16];
+  func_0012F6D0(dir, 1);
+  func_001238E0(0, 0, dir, 1, s);
+  func_00116FB0((int)s->verts);
+}
 void func_001238E0_callers_stand_in5(ShadowSlot *s)
 {
   int func_00123760(int, int *, unsigned, float *, float *, float);
