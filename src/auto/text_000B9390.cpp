@@ -191,7 +191,239 @@ void func_000B9390(void)
   }
 }
 
-void func_000B9690(void){ volatile char buffer[0x234]; for(int i=0;i<0x234;i++)buffer[i]=0; int x=func_0009CBE0(D_001D904C); func_001105E0(*(int*)((char*)x+0x2c),D_003142A0,0); x=func_0009CBE0(D_001D9040); func_001105E0(*(int*)((char*)x+0x2c),D_00313F30,0); x=func_0009CBE0(D_001D9034); func_001105E0(*(int*)((char*)x+0x2c),D_00314130,0); int*a=(int*)buffer; for(int i=0;i<3;i++){ func_0013E469(a,D_001D9024,1); x=func_0009CBE0((int)&a[2]); func_001105E0(*(int*)((char*)x+0x2c),D_003142A0,0); func_0009D280(x); func_0001B3F0(x); func_0013E469(a,D_001D9014,1); x=func_0009CBE0((int)&a[2]); func_001105E0(*(int*)((char*)x+0x2c),D_00313F90,0); func_0009D280(x); func_0001B3F0(x); func_0013E469(a,D_001D9004,1); x=func_0009CBE0((int)&a[2]); func_001105E0(*(int*)((char*)x+0x2c),D_00314180,0); func_0009D280(x); func_0001B3F0(x);} if(i==10) buffer[0]=10; }
+void func_000B9690(void)
+{
+  __declspec(align(16)) struct Matrix { float right[4], up[4], at[4]; float x, y, z, w; };
+  struct Vec3 { float x, y, z; };
+  struct Part { int object; int model; int pad8[2]; Matrix local; Matrix world; };
+  struct Totem {
+    Part body;
+    Part emitter;
+    int revsPerSecond;
+    int shotsPerRev;
+    int unk128, unk12c, unk130;
+    int angle;
+    int unk138, unk13c, unk140, state;
+    float startTime;
+    int unk14c;
+    float stateTime;
+    char active;
+  };
+  struct Pillar { int object; int unk4, unk8; int height; int unk10; };
+  struct Mallet { Part body; float angle; float unk94; float unk98; float speed; int state; };
+  struct Room {
+    char paused;
+    Totem totems[3];
+    char pad430[0x1130];
+    Pillar pillars[3][3];
+    char pad1614[0x28c];
+    Mallet mallet;
+    Part bomb;
+    char bombActive;
+    int unk19e4;
+    char pad19e8[8];
+    Part laser;
+    char unk1a80, unk1a81;
+    char pad1a82[0x9e];
+    char unk1b20, unk1b21, unk1b22;
+    char pad1b23[0xc8d];
+    int current;
+    float unk27b4;
+    char pad27b8[0x48];
+    char unk2800, unk2801, unk2802;
+  };
+  int root;
+  Vec3 spot;
+  Matrix malletMatrix;
+  Matrix pillarMatrix;
+  char name[256];
+  Part position;
+  int i;
+  int object;
+
+  object = func_0009CBE0(D_001D904C);
+  func_001105E0(*(int *)(object + 0x2c), D_003142A0, 0);
+  object = func_0009CBE0(D_001D9040);
+  func_001105E0(*(int *)(object + 0x2c), D_00313F30, 0);
+  object = func_0009CBE0(D_001D9034);
+  func_001105E0(*(int *)(object + 0x2c), D_00314130, 0);
+  for (i = 0; i < 3; i++) {
+    func_0013E469(name, D_001D9024, i + 1);
+    object = func_0009CBE0(name);
+    func_001105E0(*(int *)(object + 0x2c), D_00314060[i], 0);
+    func_0009D280(object);
+    func_0001B3F0(object);
+    *(char *)(object + 0x14) = 2;
+    func_0013E469(name, D_001D9014, i + 1);
+    object = func_0009CBE0(name);
+    func_001105E0(*(int *)(object + 0x2c), D_00313F90[i], 0);
+    func_0009D280(object);
+    func_0001B3F0(object);
+    *(char *)(object + 0x14) = 2;
+    func_0013E469(name, D_001D9004, i + 1);
+    object = func_0009CBE0(name);
+    func_001105E0(*(int *)(object + 0x2c), D_00314180[i], 0);
+    func_0009D280(object);
+    func_0001B3F0(object);
+    *(char *)(object + 0x14) = 2;
+  }
+  D_003142F0 = 0;
+  D_003142F8 = 0;
+  D_003142E8 = 0;
+  Room *room = (Room *)func_00116A90(0x2810, 1, 1);
+  D_00314240 = (int)room;
+
+  Totem *totem = &room->totems[0];
+  D_0031428C = totem->body.object = func_0009CBE0(D_001D904C);
+  func_000D52C0(&totem->body.object, D_001D915C, &totem->body.object);
+  totem->emitter.object = func_0009CBE0(D_001D9144);
+  func_000D52C0(&totem->emitter.object, D_001D5814, &totem->emitter.object);
+  totem->revsPerSecond = *object_get_property(totem->body.object, D_001D8F94, 0);
+  totem->shotsPerRev = *object_get_property(totem->body.object, D_001D8F88, 0);
+  totem->active = 1;
+
+  totem = &room->totems[1];
+  D_00314290 = totem->body.object = func_0009CBE0(D_001D9040);
+  func_000D52C0(&totem->body.object, D_001D9138, &totem->body.object);
+  totem->emitter.object = func_0009CBE0(D_001D9120);
+  func_000D52C0(&totem->emitter.object, D_001D5814, &totem->emitter.object);
+  totem->revsPerSecond = *object_get_property(totem->body.object, D_001D8F94, 0);
+  totem->shotsPerRev = *object_get_property(totem->body.object, D_001D8F88, 0);
+  totem->active = 1;
+  func_001100A0(*(int *)(totem->body.object + 0x2c), &root);
+  float *start = (float *)(totem->body.object + 0x40);
+  D_00313F70[0] = start[0];
+  D_00313F70[1] = start[1];
+  D_00313F70[2] = start[2];
+  func_0012F7A0(D_00313F70, root);
+
+  totem = &room->totems[2];
+  D_00314294 = totem->body.object = func_0009CBE0(D_001D9034);
+  func_000D52C0(&totem->body.object, D_001D9034, &totem->body.object);
+  totem->emitter.object = func_0009CBE0(D_001D910C);
+  func_000D52C0(&totem->emitter.object, D_001D5814, &totem->emitter.object);
+  totem->revsPerSecond = *object_get_property(totem->body.object, D_001D8F94, 0);
+  totem->shotsPerRev = *object_get_property(totem->body.object, D_001D8F88, 0);
+  totem->active = 1;
+
+  Mallet *mallet = &room->mallet;
+  mallet->body.object = func_0009CBE0(D_001D9100);
+  func_000D52C0(&mallet->body.object, D_001D90F0, &mallet->body.object);
+  position.object = func_0009CBE0(D_001D90E0);
+  func_000D52C0(&position.object, D_001D5814, &position.object);
+  room->mallet.unk94 = -1.5707964f;
+  room->mallet.angle = -1.5707964f;
+  room->mallet.state = 5;
+  D_00313F80 = -1.0f;
+  func_00110060(room->mallet.body.model, &malletMatrix);
+  malletMatrix.x = position.local.x;
+  malletMatrix.y = position.local.y;
+  malletMatrix.z = position.local.z;
+  func_0012FE20((float *)&malletMatrix, 0.0f, 0.0f, room->mallet.angle);
+  func_001105E0(room->mallet.body.model, &malletMatrix, 0);
+  func_00110000(room->mallet.body.model);
+
+  for (i = 0; i < 3; i++) {
+    func_0013E469(name, D_001D9024, i + 1);
+    object = func_0009CBE0(name);
+    Pillar *row = room->pillars[i];
+    row[0].object = object;
+    row[0].unk4 = 0;
+    row[0].unk8 = 0;
+    row[0].height = 0;
+    func_00110060(*(int *)(object + 0x2c), &pillarMatrix);
+    func_0013E469(name, D_001D9014, i + 1);
+    object = func_0009CBE0(name);
+    row[1].object = object;
+    row[1].unk4 = 0;
+    row[1].unk8 = 0;
+    row[1].height = *(int *)&pillarMatrix.y;
+    func_00110060(*(int *)(object + 0x2c), &pillarMatrix);
+    func_0013E469(name, D_001D9004, i + 1);
+    object = func_0009CBE0(name);
+    row[2].object = object;
+    row[2].unk4 = 0;
+    row[2].unk8 = 0;
+    row[2].height = *(int *)&pillarMatrix.y;
+  }
+
+  Part *bomb = &room->bomb;
+  bomb->object = func_0009CBE0(D_001D90D4);
+  func_000D52C0(&bomb->object, D_001D2B20, &bomb->object);
+  room->bombActive = 0;
+  room->unk19e4 = 0;
+  object = func_0009CBE0(D_001D90CC);
+  room->laser.object = object;
+  *(char *)(object + 0x14) = 0;
+  func_000D52C0(&room->laser.object, D_001D90C0, &room->laser.object);
+  room->unk1a80 = 0;
+
+  object = func_0009C590(D_001D8F64);
+  func_000F9C00(object, D_001D8F58);
+  object = func_0009C590(D_001D8FB8);
+  func_000F9C00(object, D_001D8F58);
+  object = func_0009C590(D_001D8FD4);
+  func_000F9C00(object, D_001D8F58);
+  Room *current = (Room *)D_00314240;
+  current->unk1a81 = 0;
+  func_00110330(current->laser.model, 0);
+  func_00102E80(D_003142E0);
+  room->unk1b20 = 0;
+  room->unk1b21 = 0;
+  room->unk1b22 = 0;
+
+  for (char n = 0; n < 3; n++) {
+    totem = &room->totems[n];
+    totem->unk140 = 0;
+    totem->unk130 = 0;
+    totem->unk12c = 0;
+    totem->unk128 = 0;
+    totem->state = 0;
+    totem->stateTime = D_00307DB4;
+    totem->startTime = D_00307DB4;
+    D_00313F28 = -1.0f;
+  }
+  room->totems[0].state = 8;
+  room->totems[0].angle = 0;
+  room->totems[1].angle = 0;
+  room->totems[2].angle = 0;
+  room->unk2802 = func_000B8850();
+  room->unk2801 = 0;
+  room->unk2800 = 0;
+  room->current = 0;
+  room->unk27b4 = D_00307DB4;
+  room->paused = 0;
+
+  D_00314050 = func_00103210(D_001D90B0);
+  D_00313F24 = func_00103210(D_001D90A4);
+  D_0031429C = func_00103210(D_001D9098);
+  D_00313F20 = func_00103210(D_001D9098);
+  D_003142E0 = func_00103210(D_001D908C);
+  D_00314174 = func_00103210(D_001D9080);
+  sound_play(D_00314174, 1);
+  func_001031A0(D_00314174, 0);
+
+  spot.x = 0.0f;
+  spot.y = 0.0f;
+  spot.z = 100.0f;
+  object = func_0009C590(D_001D8F20);
+  func_00044C90(object, &spot.x);
+  **(int **)(g_player + 0x110) = 2;
+  D_003142E4 = 0;
+  D_00314054 = -3.0f;
+  D_00314170 = 0.0f;
+  D_00314058 = 0.0f;
+  D_00314298 = 0.0f;
+  func_0005CCC0(0xf);
+  func_000B7190();
+  D_002EEE40 = 60.0f;
+  object = func_0009C590(D_001D8FF4);
+  func_001007B0(*(int *)(object + 0x2c));
+  func_000B5520(1);
+  func_000B54A0(1);
+  func_000B54B0(1);
+  func_000687C0(D_001D9078);
+}
 
 void func_000B9E10(void) {
  int *p=(int*)D_00314240;
