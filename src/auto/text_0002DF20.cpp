@@ -137,11 +137,41 @@ static __forceinline float hit_amount_2E300(int obj)
     }
     return 1.0f;
 }
+extern int D_00307DF8, D_00313B54, D_002EEC00, D_003251B8, D_00325200, D_00325150;
+extern int *D_002EAF84, *D_002EAF88;
+extern char D_001D3BF4;
+char _func_000B5650(int);
+void _func_0005CCC0(int);
+char _func_00011D20(int);
+char _func_0007D5B0(int);
+void _func_00110060(int, void *);
+void _func_001100A0(int, float **);
+void _func_0012F7A0(float *, float *);
+void _func_0012F730(int, float *, void *);
+void _func_0012E6D0(float *, float *, float *);
+void _func_000120B0(int, float, int, int);
+int *_func_0009C7A0(int, char *, int);
+void _func_00107C40(int, int, int);
+#define COPY_POS(d, s) d[0] = *(float *)((s) + 0xe8); d[1] = *(float *)((s) + 0xec); d[2] = *(float *)((s) + 0xf0);
+#define HIT_START(kind) \
+    memset((void *)(D_00307DF8 + 0x150), 0, 0x2c); \
+    *(char *)(D_00307DF8 + 0x174) = 1; \
+    *(int *)(D_00307DF8 + 0x160) = obj; \
+    *(int *)(D_00307DF8 + 0x178) = kind; \
+    COPY_POS(v, D_00307DF8) \
+    _func_00110060(*(int *)(D_00307DF8 + 0x2c), m); \
+    _func_0012F730(D_00307DF8 + 0x150, v, m);
+#define HIT_NOTIFY() \
+    _func_00107C40(D_003251B8, D_00307DF8, obj); \
+    _func_00107C40(D_00325200, D_00307DF8, obj); \
+    _func_00107C40(D_00325150, D_00307DF8, obj);
+#pragma optimize("p", on)
 void __cdecl _func_0002E300(int param_1)
 {
     extern int D_00307DF8, D_00313B54, D_002EEC00, D_003251B8, D_00325200, D_00325150;
     extern int *D_002EAF84, *D_002EAF88;
     extern char D_001D3BF4;
+    extern float D_001D27B8;
     char _func_000B5650(int);
     void _func_0005CCC0(int);
     char _func_00011D20(int);
@@ -195,7 +225,7 @@ void __cdecl _func_0002E300(int param_1)
         if (_func_00011D20(D_00307DF8) || _func_00011D20(obj))
             break;
         float scale = hit_amount_2E300(obj);
-        if (scale != 0.0f && _func_0007D5B0(obj)) {
+        if (D_001D27B8 != scale && _func_0007D5B0(obj)) {
             HIT_BEGIN(0)
             *(float *)(D_00307DF8 + 0x16c) = scale;
             HIT_SEND()
@@ -255,6 +285,7 @@ void __cdecl _func_0002E300(int param_1)
 #undef HIT_BEGIN
 #undef HIT_SEND
 }
+#pragma optimize("p", off)
 void func_0002E990(int param_1, char param_2)
 {
   extern char D_002EEABC;
