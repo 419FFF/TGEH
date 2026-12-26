@@ -149,7 +149,7 @@
     } \
     if (IS1(DOOR5)) { \
       FADE(D_0031FE14, D_0031FD44, 0); \
-      FADE(D_0031FE08, D_0031FD38, FLAG5); \
+      FADE(D_0031FE08, D_0031FD38, FLAGB); \
     } \
   } while (0)
 #else
