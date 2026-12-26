@@ -11,6 +11,9 @@ struct ContactEntry6AC50 {
 struct ContactArray6AC50 {
     ContactEntry6AC50 items[201];
     __forceinline ContactEntry6AC50 &operator[](unsigned i) { return *(ContactEntry6AC50 *)(i * sizeof(ContactEntry6AC50) + (char *)items); }
+    /* The null test makes no code, but it keeps `base` a variable of its own: Visual C++ 7.1 then addresses the
+       entry as [offset + base], the original's order, instead of [base + offset]. */
+    __forceinline ContactEntry6AC50 &at(unsigned i) { ContactEntry6AC50 *base = items; if (base == 0) base = items; return base[i]; }
 };
 
 extern "C" void _ReadWriteBarrier(void);
