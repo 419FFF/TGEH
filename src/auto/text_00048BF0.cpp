@@ -38,158 +38,195 @@ struct Walker_48BF0 {
     int state;
 };
 
-int func_000492F0(int param_1, unsigned int *param_2, unsigned int *param_3) {
-    int func_00048BF0(...);
-    char func_00047260(...);
-    int vec3_sub(...);
-    float func_0012EA60(...);
-    float func_0012E8C0(...);
-    extern float D_001D2A28;
-    unsigned int saved[3];
-    char temp[12];
-    unsigned int saved3;
-    int result;
-    saved[0] = param_2[0];
-    saved[1] = param_2[1];
-    saved[2] = param_2[2];
-    saved3 = *param_3;
-    result = func_00048BF0(param_1, param_2, param_3);
-    if (func_00047260(*(int *)(param_1 + 4), *(int *)(param_1 + 8), param_2, param_1 + 0x608)) {
-        vec3_sub(temp, param_2, saved);
-        func_0012EA60(temp);
-        if (func_0012E8C0(param_1 + 0x608, temp) < D_001D2A28) {
-            param_2[0] = saved[0];
-            param_2[1] = saved[1];
-            param_2[2] = saved[2];
-            *param_3 = saved3;
-            *(int *)(param_1 + 0x604) = 3;
-            return 3;
+int func_00048BF0(Walker_48BF0 *w, float *pos, float *ang)
+{
+    extern float D_001E461C;
+    void func_00130DD0(float *, float *, float *, float);
+    void func_00059610(void *, float *);
+    void func_00058890(void *, float *);
+    char func_00047100(int, void *);
+    char func_00047050(int, void *);
+    void func_00106080(int, int, int *);
+    int func_00106070(int, int *);
+    void func_00105F20(int, int, float *);
+    void func_00059630(void *, float, float *);
+    void func_00058B80(void *, float, float *);
+    float func_00047510(float, float);
+    void func_00106AC0(int *, float *, int *);
+    unsigned char func_000471B0(Walker_48BF0 *, float *, char);
+    bool expired;
+    float target;
+    float v;
+    int i;
+
+    if (w->state != 0)
+        return w->state;
+    expired = false;
+    if (w->delay != 0.0f) {
+        w->timer += D_001E461C;
+        if (w->timer > w->delay)
+            expired = true;
+    }
+    if (*(int *)&w->t == 0xbf800000) {
+        w->index++;
+        if (w->index == w->count) {
+            w->index = -1;
+            w->state = 2;
+            return 2;
+        }
+        if (w->index == w->count - 1 && w->turnAtEnd) {
+            float rec[9];
+            rec[0] = pos[0];
+            rec[1] = pos[2];
+            rec[2] = w->endX;
+            rec[3] = w->endZ;
+            {
+                float fwd[3], up[3], out[3];
+                up[0] = 0.0f; up[1] = 0.0f; up[2] = 1.0f;
+                fwd[0] = 0.0f; fwd[1] = 1.0f; fwd[2] = 0.0f;
+                func_00130DD0(out, up, fwd, *ang);
+                rec[4] = out[0];
+                rec[5] = out[2];
+            }
+            rec[6] = w->dirX;
+            rec[7] = w->dirZ;
+            rec[8] = w->rate;
+            i = 10;
+            do {
+                func_00059610(&w->last, rec);
+                if (func_00047100(w->obj, &w->last))
+                    goto found;
+                i--;
+                rec[8] = i * w->rate * 0.1f;
+            } while (i);
+            rec[8] = 5.0f;
+            func_00059610(&w->last, rec);
+found:
+            w->onLast = 1;
+        } else {
+            float rec[9];
+            int cell[2];
+            int sum[2];
+            float pt[2];
+            rec[0] = pos[0];
+            rec[1] = pos[2];
+            func_00106080(w->map, w->nodes[w->index], cell);
+            sum[0] = w->ox + cell[0];
+            sum[1] = w->oy + cell[1];
+            func_00105F20(w->obj, func_00106070(*(int *)(w->obj + 0x68), sum), pt);
+            float *m = (float *)(w->obj + 0x80);
+            rec[2] = pt[0] * m[0] + pt[1] * m[8];
+            rec[3] = pt[0] * m[2] + pt[1] * m[10];
+            rec[2] += m[12];
+            rec[3] += m[14];
+            if (w->index == w->count - 1) {
+                rec[2] = w->endX;
+                rec[3] = w->endZ;
+            }
+            {
+                float fwd[3], up[3], out[3];
+                up[0] = 0.0f; up[1] = 0.0f; up[2] = 1.0f;
+                fwd[0] = 0.0f; fwd[1] = 1.0f; fwd[2] = 0.0f;
+                func_00130DD0(out, up, fwd, *ang);
+                rec[5] = out[0];
+                rec[6] = out[2];
+            }
+            rec[4] = w->rate;
+            i = 10;
+            do {
+                func_00058890(&w->path, rec);
+                if (func_00047050(w->obj, &w->path))
+                    goto found2;
+                i--;
+                rec[4] = i * w->rate * 0.1f;
+            } while (i);
+            rec[4] = 5.0f;
+            func_00058890(&w->path, rec);
+found2:;
+        }
+        w->t = 0.0f;
+    }
+    if (w->onLast) {
+        if (w->t < w->last.t0 || w->t > w->last.t1)
+            target = w->last.len / w->rate;
+        else
+            target = 1.0f;
+        if (target > w->cur) {
+            v = w->cur + 0.1f;
+            if (v < target)
+                w->cur = v;
+            else
+                w->cur = target;
+        } else {
+            v = w->cur - 0.2f;
+            if (v > target)
+                w->cur = v;
+            else
+                w->cur = target;
+        }
+        if (target < 0.25f)
+            w->cur = w->last.len / w->speed * 6.2831855f;
+        w->t += w->speed / w->last.total * w->cur * D_001E461C;
+        if (w->t > 1.0f) {
+            float rec[9];
+            w->t = 1.0f;
+            w->index = -1;
+            w->state = 2;
+            func_00059630(&w->last, w->t, rec);
+            pos[0] = rec[6];
+            pos[2] = rec[7];
+            *ang = func_00047510(rec[3], rec[4]);
+            return 2;
+        } else {
+            float rec[9];
+            func_00059630(&w->last, w->t, rec);
+            pos[0] = rec[6];
+            pos[2] = rec[7];
+            *ang = func_00047510(rec[3], rec[4]);
+        }
+    } else {
+        float rec[9];
+        if (w->t < w->path.slow)
+            target = w->path.len / w->rate;
+        else
+            target = 1.0f;
+        v = w->cur + 0.1f;
+        if (target >= w->cur && target > v)
+            w->cur = v;
+        else
+            w->cur = target;
+        if (target < 0.25f)
+            w->cur = w->path.len / w->speed * 6.2831855f;
+        w->t += w->speed / w->path.total * w->cur * D_001E461C;
+        func_00058B80(&w->path, w->t, rec);
+        if (w->t > 1.0f) {
+            float p[3];
+            int cell[2];
+            p[0] = rec[6];
+            p[2] = rec[7];
+            p[1] = 0.0f;
+            func_00106AC0(&w->grid, p, cell);
+            if ((*(unsigned char *)(*(int *)(w->tiles + 4) + func_00106070(w->map, cell) * 4 + 2) & 0x50) == 0x50) {
+                pos[0] = rec[6];
+                pos[2] = rec[7];
+                *ang = func_00047510(rec[3], rec[4]);
+            }
+            w->t = -1.0f;
+            if (w->index == w->count - 1) {
+                w->index = -1;
+                w->state = 2;
+                return 2;
+            }
+        } else {
+            pos[0] = rec[6];
+            pos[2] = rec[7];
+            *ang = func_00047510(rec[3], rec[4]);
         }
     }
-    return result;
+    if (expired && w->t > -1.0f && func_000471B0(w, pos, 0)) {
+        w->state = 1;
+        return 1;
+    }
+    w->state = 0;
+    return 0;
 }
-
-int func_0013E469(...);
-int func_0009CBE0(...);
-int func_00012D60(...);
-extern "C" char *strcpy(char *, const char *);
-#pragma intrinsic(strcpy)
-void _func_000493C0(void){int func_0013E469(...);int func_0009CBE0(...);int func_00012D60(...);char local[256];int i=0;do{int q=i/3,r=i%3,p;char *s;if(q!=0)func_0013E469(local,"jason_%i",i-2);else func_0013E469(local,"freddie_%i",i+1);p=func_0009CBE0(local);s=(char*)(p+0x130);if(q!=0)strcpy(s,"jasonshed");else strcpy(s,"fredshed");*(int*)(s+0xc)=r;func_00012D60(p,0x1f);i++;}while(i!=6);}
-void func_00049480(void) {
-    extern int D_002EEB78;
-    extern int D_002EEB7C;
-    int func_00116FB0(...);
-    D_002EEB7C = 0;
-    func_00116FB0(D_002EEB78);
-    D_002EEB78 = 0;
-}
-
-void func_000494B0(int param_1) {
-int func_00116A90(...), func_001060A0(...), func_00106150(...), func_0004FA80(...), func_0013E469(...), func_00110300(...), func_0013F2E9(...), func_00048720(...);
-extern char D_001D4E94,D_001D4E88,D_001D4E8C,D_001D4E74,D_001D4E7C,D_001D4E60;
-extern int D_002EEB78,D_001D4E50,D_001D4E54,D_001D4E58,D_001D4E5C,D_00307D10;
-struct Entry { int v[11]; };
-char local[256]; int *p; int v=param_1+0x130;
-p=(int*)func_00116A90(0x268,1,1);
-*(int**)(param_1+0x110)=p;
-func_00106150(func_001060A0(&D_001D4E94),param_1,1);func_0004FA80(param_1,p+1);
-if(!D_002EEB78)D_002EEB78=func_00116A90(0x108,1,1);
-p[0x96]=(int)&((Entry*)D_002EEB78)[D_002EEB7C++];
-if(*(int*)(v+0xc))func_0013E469(local,&D_001D4E8C,v,*(int*)(v+0xc));else func_0013E469(local,&D_001D4E88,v);
-*(int*)p[0x96]=func_00110300(**(int**)(*(int*)(param_1+0x2c)+0x2c),local,0);
-if(*(int*)(v+0xc))func_0013E469(local,&D_001D4E7C,v,*(int*)(v+0xc));else func_0013E469(local,&D_001D4E74,v);
-if(!func_0013F2E9(local,&D_001D4E60)){((int*)local)[0]=D_001D4E50;((int*)local)[1]=D_001D4E54;((int*)local)[2]=D_001D4E58;((int*)local)[3]=D_001D4E5C;}
-((int*)p[0x96])[1]=func_00110300(*(int*)p[0x96],local,0);((int*)p[0x96])[2]=0;*p=0;
-p[0x1b]=func_00048720(D_00307D10,0x19,func_001060A0(&D_001D4E94),param_1);*(char*)(p+0x99)=1;
-}
-
-void func_00049660(int param_1, int param_2)
-{
-  int func_001100A0(...);
-  int func_0012F7A0(...);
-  int func_00110060(...);
-  int vec3_sub(...);
-  float func_0012EA60(...);
-  int func_0012EE00(...);
-  float func_00131760(...);
-  int vec3_scale(void *, void *, float);
-  int func_00103210(...);
-  int func_00103960(...);
-  extern float D_001D286C, D_001D2868, D_001E461C, D_001D4EB0, D_001D41D4;
-  extern char D_001D4EA4;
-  int *p;
-  int mp;
-  int r;
-  float c[3];
-  float up[3];
-  float a[4];
-  float b[4];
-  __declspec(align(16)) float m[16];
-
-  a[0] = *(float *)(param_1 + 0xe8);
-  a[2] = *(float *)(param_1 + 0xf0);
-  a[1] = 0.0f;
-  func_001100A0(*(int *)(param_1 + 0x2c), &mp);
-  func_0012F7A0(a, mp);
-  *(int *)(param_2 + 8) = 1;
-  *(int *)(param_2 + 0x28) = 0;
-  func_00110060(*(int *)(param_2 + 4), m);
-  p = *(int **)(param_2 + 4);
-  ((int *)b)[0] = p[0];
-  ((int *)b)[1] = p[1];
-  ((int *)b)[2] = p[2];
-  func_0012F7A0(b, m);
-  vec3_sub(c, b, a);
-  c[1] += 100.0f;
-  func_0012EA60(c);
-  up[0] = 0.0f;
-  up[1] = 1.0f;
-  up[2] = 0.0f;
-  func_0012EE00(param_2 + 0x18, up, c);
-  func_0012EA60(param_2 + 0x18);
-  *(float *)(param_2 + 0x24) = (func_00131760() * D_001D286C + D_001D2868) * D_001E461C;
-  vec3_scale((void *)(param_2 + 0xc), c, func_00131760() * D_001D4EB0 + D_001D41D4);
-  r = func_00103210(&D_001D4EA4);
-  func_00103960(r, param_1, 0);
-}
-
-void func_000497B0(int param_1)
-{
-  int func_00110060(...);
-  int vec3_scale(void *, void *, float);
-  extern float D_001E461C, D_001D341C, D_001D27F4, D_001D27B0;
-  int vec3_add_to(...);
-  int func_0012F7A0(...);
-  int func_00068DA0(...);
-  int func_001105E0(...);
-  int func_00088A50(int, float, int);
-  int func_00110330(...);
-  int v[4];
-  char a[12];
-  float f;
-  int *p;
-  __declspec(align(16)) float m[16];
-
-  func_00110060(*(int *)(param_1 + 4), m);
-  vec3_scale(a, (void *)(param_1 + 0xc), D_001E461C);
-  *(float *)(param_1 + 0x10) -= D_001D341C * D_001E461C;
-  vec3_add_to(&m[12], a);
-  p = *(int **)(param_1 + 4);
-  v[0] = p[0];
-  v[1] = p[1];
-  v[2] = p[2];
-  func_0012F7A0(v, m);
-  func_00068DA0(m, param_1 + 0x18, v);
-  func_001105E0(*(int *)(param_1 + 4), m, 0);
-  if (*(float *)(param_1 + 0x28) > D_001D27B0) {
-    *(int *)(param_1 + 8) = 2;
-    func_00088A50(*(int *)(param_1 + 4), 1.0f, 1);
-    func_00110330(*(int *)(param_1 + 4), 0);
-  } else {
-    f = (D_001D27B0 - *(float *)(param_1 + 0x28)) * D_001D27F4;
-    if (f < D_001D27B0)
-      func_00088A50(*(int *)(param_1 + 4), f, 1);
-  }
-  *(float *)(param_1 + 0x28) += D_001E461C;
-}
-
