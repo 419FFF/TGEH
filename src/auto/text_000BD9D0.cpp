@@ -149,7 +149,8 @@ void func_000BDE10(void)
 {
   extern int D_00314E58;
   extern int D_00314DB8;
-  extern int *D_00314E54;
+  struct V { float x, y, z; };
+  static int *D_00314E54;
   extern float D_001D9788;
   extern float D_001D286C;
   extern float D_001D27EC;
@@ -166,7 +167,6 @@ void func_000BDE10(void)
     D_00314E54 = (int *) func_00116A90(0xde0, 1, 1);
     *D_00314E54 = 0;
     int i = 1;
-    int k = 0xf0;
     do
     {
       float a = ((((float) i) * D_001D9788) * D_001D286C) * D_001D27EC;
@@ -177,18 +177,17 @@ void func_000BDE10(void)
       {
         float b = (((float) j) * D_001D2BF4) * D_001D2868;
         float x = (func_00131230(b) * s) * 120.0f;
-        char *base = (char *) D_00314E54;
-        float *p = (float *) (base + k);
-        *(float *) (base + k - 0x78) = x;
-        p[-29] = (func_00131250(b) * s) * 180.0f;
-        *(int *) &p[-28] = *(int *) &c;
+        ((V *) D_00314E54)[i * 20 + j - 10].x = x;
+        V *p = &((V *) D_00314E54)[i * 20 + j];
+        float y = (func_00131250(b) * s) * 180.0f;
+        *(volatile int *)&p[-10].z = *(int *)&c;
+        *(volatile float *)&p[-10].y = y;
         j++;
-        k += 0xc;
       }
       while (j < 0x14);
       i++;
     }
-    while (k < 0xd20);
+    while (i < 14);
     func_0012F120(D_00314E54 + 0x368);
   }
 }
