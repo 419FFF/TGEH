@@ -456,8 +456,11 @@
           LIGHT(D_0031FCF1, D_0031FD7C, 1);
           LIGHT(D_0031FCF4, D_0031FD88, 1);
           LIGHT(D_0031FCF5, D_0031FD8C, 0);
-          LIGHT(D_0031FCF6, D_0031FD90, 1);
-          func_000DEC50(0, 0, 3, 9);
+          #ifndef FIRST_DOOR4
+#define FIRST_DOOR4 FADE_DOOR(d4, D_0031FE04, D_0031FD34, D_0031FE10, D_0031FD40, D_0031FCED)
+#endif
+            LIGHT(D_0031FCF6, D_0031FD90, 1);
+            func_000DEC50(0, 0, 3, 9);
 #if K & 64
           func_000DEC50(1, 1, 4, 10);
           func_000DEC50(2, 5, 2, 11);
