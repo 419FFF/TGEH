@@ -110,7 +110,7 @@ void *func_0013EB10(void *, const void *, unsigned int);
     HeapList *_HEAD; \
     HeapList *_NEXT; \
     HeapFreeEntry *_FB1; \
-    (block)->Flags &= 0xf8; \
+    (block)->Flags &= ~7; \
     if ((size) < 0x80) { \
         _HEAD = &(heap)->FreeLists[(size)]; \
         if (_HEAD->Flink == _HEAD) { \
