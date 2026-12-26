@@ -39,6 +39,8 @@ struct V4i { int x, y, z, w; };
 struct CollisionTri { V3 a; float pad0; V3 b; float pad1; V3 c; float pad2; float pad3[4]; };
 
 #pragma optimize("y", on)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 char func_0005DE30(void)
 {
   extern CollisionList D_0032F710;
@@ -96,7 +98,8 @@ char func_0005DE30(void)
         func_0012EA60(&v154);
         func_0012ECA0(&v154, D_001D314C + D_002EEE68);
         func_0012E650(&g_cameraPosition, &v154);
-        moved = changed = 1;
+        changed |= 1;
+        moved = changed;
       }
     }
     D_0032F710.End();
