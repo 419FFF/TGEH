@@ -290,6 +290,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   if (freeSize <= 2)
   {
     index += freeSize;
+    freeSize = 0;
   }
   if (entryFlags & 2)
   {
