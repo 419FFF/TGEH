@@ -221,8 +221,19 @@ void *func_00104B70(void *src)
  return p;
 }
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 void func_00104D10()
 {
+    struct Bin { char pad[0xc4]; float gain; };
+    struct Mixer { int unk0, unk4; Bin* bins; char pad[0xc]; short numBins; char pad1a[0x142]; float level; };
+    struct Voice {
+        char pad0[0x2c]; int handle; char pad30[0xe0]; int bank; char pad114[8];
+        float fade; int unk120; float distanceGain; float volume; float gain;
+        signed char bin[8]; char paused; char pending; char pad13a[2]; unsigned int priority;
+        float minDistance; float maxDistance;
+    };
+    struct Node { Node* next; Voice* voice; };
     extern int D_00324BE8, D_00324F78, D_00324D34, D_00324BD4;
     extern unsigned char D_00324D45, D_001E6231, D_001E6232, D_001E6233, D_001E6234;
     extern float D_00324D20, D_00324D10, D_00324D30, D_001D2B60;
@@ -234,136 +245,106 @@ void func_00104D10()
     void func_001100A0(int, int*);
     void vec3_sub(float*, int, int);
     float vec3_length(float*);
+#define MIXER (*(Mixer**)&D_00324BE8)
+#define HAS_BIN(n) (voice->bin[n] > 0 && voice->bin[n] <= MIXER->numBins)
+#define BIN_GAIN(n) MIXER->bins[*(volatile signed char*)&voice->bin[n] - 1].gain
 
-    int mixer = D_00324BE8;
-    if (mixer == 0)
+    unsigned int i;
+    if (!MIXER)
         return;
-    *(float*)(mixer + 0x15c) = D_00324D20 * D_00324D10;
+    MIXER->level = D_00324D20 * D_00324D10;
     if (D_00324D45)
-        *(int*)(D_00324BE8 + 0x15c) = 0;
+        MIXER->level = 0.0f;
 
-    unsigned int i = 0;
-    int offset;
-    if (i < (unsigned int)*(short*)(D_00324BE8 + 0x18)) {
-        offset = 0;
-        do {
-            *(int*)(*(int*)(D_00324BE8 + 8) + offset + 0xc4) = 0;
-            ++i;
-            offset += 0xc8;
-        } while (i < (unsigned int)*(short*)(D_00324BE8 + 0x18));
-    }
+    for (i = 0; i < (unsigned int)MIXER->numBins; i++)
+        MIXER->bins[i].gain = 0.0f;
 
-    for (int* node = (int*)D_00324F78; node; node = (int*)node[0]) {
-        int object = node[1];
-        if (!*(int*)(object + 0x110))
-            *(int*)(object + 0x110) = func_000F8F40(*(int*)(object + 0x2c));
-        if (*(char*)(object + 0x138))
+    for (Node* node = (Node*)D_00324F78; node; node = node->next) {
+        Voice* voice = node->voice;
+        if (!voice->bank)
+            voice->bank = func_000F8F40(voice->handle);
+        if (voice->paused)
             continue;
-        if (*(char*)(object + 0x139)) {
-            int handle = *(int*)(object + 0x2c);
+        if (voice->pending) {
+            int handle = voice->handle;
             if (!func_0011BDD0(*(int*)(handle + 0xec), 0))
                 continue;
             --*(short*)(*(int*)(handle + 0xec) + 0x2a);
-            *(char*)(object + 0x139) = 0;
-            func_00128840(*(int*)(object + 0x2c), 0.0f);
-            func_00128A80(*(int*)(object + 0x2c), 1, 0.0f);
+            voice->pending = 0;
+            func_00128840(voice->handle, 0.0f);
+            func_00128A80(voice->handle, 1, 0.0f);
         }
         unsigned int count = *(unsigned int*)(D_00324D34 + 0xe4);
         unsigned int* entry = (unsigned int*)D_00324D34;
-        for (unsigned int j = 0; j < count && entry[0x3b] <= *(unsigned int*)(object + 0x13c); ++j, entry += 2) {
-            if (*(unsigned int*)(object + 0x110) == entry[0x3a]) {
-                if ((*(float*)(object + 0x11c) = *(volatile float*)(object + 0x11c) + D_001D2B60) > D_001D27B0)
-                    *(float*)(object + 0x11c) = 1.0f;
+        for (unsigned int j = 0; j < count && entry[0x3b] <= voice->priority; ++j, entry += 2) {
+            if (voice->bank == entry[0x3a]) {
+                if ((voice->fade = *(volatile float*)&voice->fade + D_001D2B60) > D_001D27B0)
+                    voice->fade = 1.0f;
                 goto spatial;
             }
         }
-        if ((*(float*)(object + 0x11c) -= D_001D2B60) < D_001D27B8)
-            *(int*)(object + 0x11c) = 0;
+        if ((voice->fade -= D_001D2B60) < D_001D27B8)
+            voice->fade = 0.0f;
     spatial:
         int listenerMatrix, objMatrix;
         float delta[4];
-        func_001100A0(*(int*)(object + 0x2c), &objMatrix);
+        func_001100A0(voice->handle, &objMatrix);
         func_001100A0(D_00324BD4, &listenerMatrix);
         vec3_sub(delta, objMatrix + 0x30, listenerMatrix + 0x30);
         float distance = vec3_length(delta);
-        if (distance >= *(float*)(object + 0x144))
-            *(int*)(object + 0x124) = 0;
-        else if (distance <= *(float*)(object + 0x140))
-            *(float*)(object + 0x124) = 1.0f;
+        if (distance >= voice->maxDistance)
+            voice->distanceGain = 0.0f;
+        else if (distance <= voice->minDistance)
+            voice->distanceGain = 1.0f;
         else
-            *(float*)(object + 0x124) = D_001D27B0 - (distance - *(float*)(object + 0x140)) / (*(float*)(object + 0x144) - *(float*)(object + 0x140));
-        float mix = (*(volatile float*)(object + 0x128) * *(float*)(object + 0x124)) * *(float*)(object + 0x11c);
-        *(int*)(object + 0x12c) = *(int*)&mix;
+            voice->distanceGain = D_001D27B0 - (distance - voice->minDistance) / (voice->maxDistance - voice->minDistance);
+        float gain = voice->volume * voice->distanceGain * voice->fade;
+        voice->gain = gain;
+        _ReadWriteBarrier();
 
-        if (*(signed char*)(object + 0x130) > 0 &&
-            (short)*(signed char*)(object + 0x130) <= *(short*)(D_00324BE8 + 0x18)) {
-            int offset = *(volatile signed char*)(object + 0x130) * 0xc8;
-            float& gain = *(float*)(*(int*)(D_00324BE8 + 8) + offset - 4);
-            gain = mix + gain;
+        if (HAS_BIN(0))
+            BIN_GAIN(0) += gain;
+        if (HAS_BIN(1)) {
+            float& binGain = BIN_GAIN(1);
+            binGain = *(volatile float*)&binGain + voice->gain;
         }
-        if (*(signed char*)(object + 0x131) > 0 &&
-            (short)*(signed char*)(object + 0x131) <= *(short*)(D_00324BE8 + 0x18)) {
-            int offset = *(volatile signed char*)(object + 0x131) * 0xc8;
-            float& gain = *(float*)(offset + *(int*)(D_00324BE8 + 8) - 4);
-            gain += *(float*)(object + 0x12c);
+        if (HAS_BIN(2)) {
+            float& binGain = BIN_GAIN(2);
+            binGain = *(volatile float*)&binGain + voice->gain;
         }
-        if (*(signed char*)(object + 0x132) > 0 &&
-            (short)*(signed char*)(object + 0x132) <= *(short*)(D_00324BE8 + 0x18)) {
-            register int offset = *(volatile signed char*)(object + 0x132) * 0xc8;
-            float& gain = *(float*)(offset + *(int*)(D_00324BE8 + 8) - 4);
-            gain += *(float*)(object + 0x12c);
+        if (HAS_BIN(3))
+            BIN_GAIN(3) += *(volatile float*)&voice->gain;
+        if (HAS_BIN(4)) {
+            float& binGain = BIN_GAIN(4);
+            binGain = *(volatile float*)&binGain + voice->gain;
         }
-        if (*(signed char*)(object + 0x133) > 0 &&
-            (short)*(signed char*)(object + 0x133) <= *(short*)(D_00324BE8 + 0x18)) {
-            int offset = *(volatile signed char*)(object + 0x133) * 0xc8;
-            float& gain = *(float*)(offset + *(int*)(D_00324BE8 + 8) - 4);
-            gain = *(volatile float*)(object + 0x12c) + gain;
+        if (HAS_BIN(5)) {
+            float& binGain = BIN_GAIN(5);
+            binGain = *(volatile float*)&binGain + voice->gain;
         }
-        if (*(signed char*)(object + 0x134) > 0 &&
-            (short)*(signed char*)(object + 0x134) <= *(short*)(D_00324BE8 + 0x18)) {
-            int offset = *(volatile signed char*)(object + 0x134) * 0xc8;
-            float& gain = *(float*)(offset + *(int*)(D_00324BE8 + 8) - 4);
-            gain += *(float*)(object + 0x12c);
+        if (HAS_BIN(6)) {
+            float& binGain = BIN_GAIN(6);
+            binGain = *(volatile float*)&binGain + voice->gain;
         }
-        if (*(signed char*)(object + 0x135) > 0 &&
-            (short)*(signed char*)(object + 0x135) <= *(short*)(D_00324BE8 + 0x18)) {
-            int offset = *(volatile signed char*)(object + 0x135) * 0xc8;
-            float& gain = *(float*)(offset + *(int*)(D_00324BE8 + 8) - 4);
-            gain += *(float*)(object + 0x12c);
-        }
-        if (*(signed char*)(object + 0x136) > 0 &&
-            (short)*(signed char*)(object + 0x136) <= *(short*)(D_00324BE8 + 0x18)) {
-            int offset = *(volatile signed char*)(object + 0x136) * 0xc8;
-            float& gain = *(float*)(offset + *(int*)(D_00324BE8 + 8) - 4);
-            gain += *(float*)(object + 0x12c);
-        }
-        if (*(signed char*)(object + 0x137) > 0 &&
-            (short)*(signed char*)(object + 0x137) <= *(short*)(D_00324BE8 + 0x18)) {
-            int offset = *(volatile signed char*)(object + 0x137) * 0xc8;
-            float& gain = *(float*)(offset + *(int*)(D_00324BE8 + 8) - 4);
-            gain = *(volatile float*)(object + 0x12c) + gain;
-        }
+        if (HAS_BIN(7))
+            BIN_GAIN(7) += *(volatile float*)&voice->gain;
     }
 
-    mixer = D_00324BE8;
-    if (!mixer)
+    if (!MIXER)
         return;
-    i = 0;
-    if (i < (unsigned int)*(short*)(mixer + 0x18)) {
-        offset = 0;
-        do {
-            if (i == (unsigned int)(signed char)D_001E6231 ||
-                i == (unsigned int)(signed char)D_001E6232 ||
-                i == (unsigned int)(signed char)D_001E6233 ||
-                i == (unsigned int)(signed char)D_001E6234)
-                *(float*)(*(int*)(D_00324BE8 + 8) + offset + 0xc4) = (D_001D27B0 - D_00324D30) * D_001D29D8 + D_001D314C;
-            else
-                *(float*)(*(int*)(D_00324BE8 + 8) + offset + 0xc4) = D_00324D30 * *(float*)(*(int*)(D_00324BE8 + 8) + offset + 0xc4);
-            offset += 0xc8;
-        } while (++i < (unsigned int)*(short*)(D_00324BE8 + 0x18));
+    for (i = 0; i < (unsigned int)MIXER->numBins; i++) {
+        if (i == (unsigned int)(signed char)D_001E6231 ||
+            i == (unsigned int)(signed char)D_001E6232 ||
+            i == (unsigned int)(signed char)D_001E6233 ||
+            i == (unsigned int)(signed char)D_001E6234)
+            MIXER->bins[i].gain = (D_001D27B0 - D_00324D30) * D_001D29D8 + D_001D314C;
+        else
+            MIXER->bins[i].gain *= D_00324D30;
     }
+#undef BIN_GAIN
+#undef HAS_BIN
+#undef MIXER
 }
-
 void _func_001051F0(void)
 {
     extern int D_00313B54, D_00324F80, D_00324F78;
