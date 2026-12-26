@@ -465,21 +465,21 @@ void func_0006E3F0(void)
     int func_00110140(...);
     int func_0012F2E0(...);
     int func_0010FF70(...);
-#define STATE(i) (((unsigned char *)&D_002F9FA0)[i])
     unsigned int i;
+    unsigned char *state = (unsigned char *)&D_002F9FA0;
 
     for (i = 0; i < (unsigned int)D_002FA004; i++) {
         int obj = ((int *)&D_002F9E10)[i];
         if (obj != 0) {
             int anim = **(int **)(**(int **)(obj + 0x2c) + 0x2c);
-            switch (STATE(i)) {
+            switch (state[i]) {
             case 2:
                 func_0010FC60(anim);
-                STATE(i) = 3;
+                state[i] = 3;
                 break;
             case 0:
                 func_0010FC60(anim);
-                STATE(i) = 1;
+                state[i] = 1;
                 break;
             }
             if ((*(unsigned char *)(obj + 0x20) & 1) == 0) {
@@ -489,7 +489,7 @@ void func_0006E3F0(void)
                 __declspec(align(16)) float m1[16];
                 __declspec(align(16)) float m2[16];
 
-                if (STATE(i) == 1) {
+                if (state[i] == 1) {
                     func_001100A0(D_00313B60, &node);
                     angle = func_00131610(*(int *)(node + 0x20), *(int *)(node + 0x28)) + D_001D286C;
                     func_0012F120(m1);
@@ -505,14 +505,15 @@ void func_0006E3F0(void)
                     m2[9] = m1[9];
                     m2[10] = m1[10];
                     func_001105E0(obj, m2, 0);
-                } else if (STATE(i) == 3 && (*(unsigned char *)(anim + 0x20) & 1) == 0) {
+                } else if (state[i] == 3 && (*(unsigned char *)(anim + 0x20) & 1) == 0) {
                     float diff;
 
                     func_0006E360(obj);
                     func_001100A0(D_00313B60, &node);
                     angle = -func_00131610(*(int *)(node + 0x20), *(int *)(node + 0x28));
                     func_001100A0(**(int **)(obj + 0x2c), &node);
-                    diff = -func_00131610(*(int *)(node + 0x20), *(int *)(node + 0x28)) - angle;
+                    diff = -func_00131610(*(int *)(node + 0x20), *(int *)(node + 0x28));
+                    diff -= angle;
                     angle = D_001E3CCC + diff;
                     func_00110140(obj, &pos);
                     func_0012F120(m1);
