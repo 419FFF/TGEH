@@ -5,6 +5,7 @@
 float func_001219C0(const char *);
 void func_00070FD0(void);
 
+#pragma optimize("y", on)
 /* The same code as the func_000598D0 of text_00059610.cpp: this file has its own static copy, which the linker
    folded with that one. */
 static __declspec(noinline) void func_000598D0(const char *a, const char *b, const char *c, const char *d,
