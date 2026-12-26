@@ -43,6 +43,40 @@ struct PathWalker {
   char curve[0x40];
   float curveLength;
 };
+static __forceinline WalkPath *startWalkPath(PathWalker *s, float *node, int nearest)
+{
+  s->node = *node = (float)nearest;
+  return s->path;
+}
+static __forceinline float *setWalkNode(PathWalker *s, float *node, int nearest)
+{
+  s->node = *node = (float)nearest;
+  return node;
+}
+static __forceinline float findWalkNode(PathWalker *s)
+{
+  float func_0012E7B0(WalkVec4 *, WalkVec3 *);
+  int nearest = -1;
+  if (!s->path->closed) {
+    nearest = 0;
+  } else {
+    float best = 3.4028235e+38f;
+    float scale = 2.0f;
+    for (;;) {
+      for (int i = 0; i != s->path->count; i++) {
+        float dist = func_0012E7B0(&s->path->nodes[i], &s->position);
+        if (dist < best && dist > scale * s->radius) {
+          best = dist;
+          nearest = i;
+        }
+      }
+      if (nearest != -1)
+        break;
+      scale = scale * 0.5f;
+    }
+  }
+  return (float)nearest;
+}
 
 void func_0002CF30(undefined4 param_1)
 {
@@ -500,9 +534,8 @@ void func_0002DA10(int a, PathWalker *s)
     facing.x = *(float *)(a + 0xf4);
     facing.y = *(float *)(a + 0xfc);
     float radius = func_0012E910(&facing);
-    nearest = -1;
     s->radius = radius * 2.0f;
-    if (!s->path->closed) {
+    if (nearest = -1, !s->path->closed) {
       nearest = 0;
     } else {
       float best = 3.4028235e+38f;
@@ -520,10 +553,9 @@ void func_0002DA10(int a, PathWalker *s)
         scale = scale * 0.5f;
       }
     }
-    node = (float)nearest;
-    WalkPath *path = s->path;
-    s->node = node;
-    func_00048430(path, &node, &pos, &dir, 0, 3);
+    float *n = &node;
+    s->node = *n = (float)nearest;
+    func_00048430(s->path, n, &pos, &dir, 0, 3);
     dir.y = 0;
     func_0012EA60(&dir);
     frame.ends.toDir.x = dir.x;
