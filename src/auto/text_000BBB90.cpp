@@ -87,6 +87,37 @@ extern int D_003251A8;
   } \
   TAIL \
 }
+#define C1(a, b, c, d, e, f, g, h, l) \
+    a(SLOT(D_00314428, i)) = b(m1[12]); \
+    c(SLOT(D_0031442C, i)) = d(m1[13]); \
+    e(SLOT(D_00314430, i)) = f(m1[14]); \
+    g(SLOT(D_00314434, i)) = h(m1[15]); \
+    func_001100D0(*(int *)(l(SLOT(D_00314424, i)) + 0x2c), m1);
+#define C1B \
+    SLOT(D_00314428, i) = INT(m1[12]); \
+    SLOT(D_0031442C, i) = INT(m1[13]); \
+    SLOT(D_00314430, i) = INT(m1[14]); \
+    SLOT(D_00314434, i) = INT(m1[15]); \
+    B \
+    func_001100D0(*(int *)(SLOT(D_00314424, i) + 0x2c), m1);
+#define C2(a, b, c, d, e, f, g, h, l, sep) \
+    a(SLOT(D_00314438, i)) = b(m1[12]); \
+    c(SLOT(D_0031443C, i)) = d(m1[13]); \
+    e(SLOT(D_00314440, i)) = f(m1[14]); \
+    g(SLOT(D_00314444, i)) = h(m1[15]); \
+    sep \
+    SLOT(D_00314448, i) = func_00110300(*(int *)(l(SLOT(D_00314418, i)) + 0x2c), &D_001D9338, 0x18);
+#define ALLC(x, y) \
+{ \
+  FIRST \
+  for (i = 0; i < 4; i++) { \
+    HEAD \
+    x \
+    y \
+    MIDDLE \
+  } \
+  TAIL \
+}
 #define ONE \
     SLOT(D_00314428, i) = INT(m1[12]); \
     SLOT(D_0031442C, i) = INT(m1[13]); \
