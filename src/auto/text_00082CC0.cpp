@@ -85,10 +85,11 @@ void func_00082CC0(int param_1)
   *(int *)&pos[2] = *(int *)&local_50[14];
   func_00090180(color, pos, 0x43c80000, 0x3f19999a, 0xffaae7ee, 1);
   int state = D_003080F4;
-  x = (volatile int *)D_002FBB1C;
+  volatile int *effect = (volatile int *)*(volatile int *)&D_002FBB1C;
   switch (state) {
   case 1:
-    x += 0x14;
+    x = effect + 0x14;
+    if ((int)effect & (int)x) _ReadWriteBarrier(); else _ReadWriteBarrier();
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+0)=func_00131760()*D_001D29E0+D_001D2C00;
     *(int *)(*(int *)(*(int *)(*x+0x2c)+0x14)+4)=0x3f800000;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+8)=func_00131760()*D_001D29E0+D_001D28C0;
@@ -96,14 +97,16 @@ void func_00082CC0(int param_1)
     break;
   case 2:
   case 10:
-    x += 0x14;
+    x = effect + 0x14;
+    if ((int)effect & (int)x) _ReadWriteBarrier(); else _ReadWriteBarrier();
     *(int *)(*(int *)(*(int *)(*x+0x2c)+0x14)+0)=0x3f800000;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+4)=func_00131760()*D_001D29E0+D_001D29D8;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+8)=func_00131760()*D_001D29E0+D_001D27EC;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+12)=func_00131760()*D_001D2C00+D_001D29E0;
     break;
   default:
-    x += 0x14;
+    x = effect + 0x14;
+    if ((int)effect & (int)x) _ReadWriteBarrier(); else _ReadWriteBarrier();
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+0)=func_00131760()*D_001D2C00+D_001D27EC;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+4)=func_00131760()*D_001D2C00+D_001D27EC;
     *(float *)(*(int *)(*(int *)(*x+0x2c)+0x14)+8)=func_00131760()*D_001D2C00+D_001D27EC;
@@ -144,6 +147,7 @@ char *x=(char*)D_002FBB1C;
 D_002FBB14=1;
 switch(D_003080F4) { case 1: {
  pp=(int*)(x+0x50);
+ if(pp)_ReadWriteBarrier();else _ReadWriteBarrier();
  double a=func_00131760()*D_001D29E0;
  float *dest=*(float**)(*(int*)(*pp+0x2c)+0x14);
  *dest=(float)(a+D_001D2C00);
@@ -152,12 +156,14 @@ switch(D_003080F4) { case 1: {
  (*(float**)(*(int*)(*pp+0x2c)+0x14))[3]=(func_00131760()+D_001D27B0)*D_001D29E0;
  } break; case 2: case 10:
  pp=(int*)(x+0x50);
+ if(pp)_ReadWriteBarrier();else _ReadWriteBarrier();
  (*(float**)(*(int*)(*pp+0x2c)+0x14))[0]=1.0f;
  (*(float**)(*(int*)(*pp+0x2c)+0x14))[1]=func_00131760()*D_001D29E0+D_001D29D8;
  (*(float**)(*(int*)(*pp+0x2c)+0x14))[2]=func_00131760()*D_001D29E0+D_001D27EC;
  (*(float**)(*(int*)(*pp+0x2c)+0x14))[3]=func_00131760()*D_001D2C00+D_001D29E0;
  break; default:
  pp=(int*)(x+0x50);
+ if(pp)_ReadWriteBarrier();else _ReadWriteBarrier();
  (*(float**)(*(int*)(*pp+0x2c)+0x14))[0]=func_00131760()*D_001D2C00+D_001D27EC;
  (*(float**)(*(int*)(*pp+0x2c)+0x14))[1]=func_00131760()*D_001D2C00+D_001D27EC;
  (*(float**)(*(int*)(*pp+0x2c)+0x14))[2]=func_00131760()*D_001D2C00+D_001D27EC;
