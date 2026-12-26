@@ -49,7 +49,8 @@ void func_0009F370()
     if (i < D_003104B4) do {
         int entry = D_0030C630[i];
         if (entry && *(int*)object_get_property(entry, &D_001D74D4, 0) == 0x40800000) {
-            int status = *(int*)(D_0030C630[i] + 0x114);
+            int current = *(int volatile*)&D_0030C630[i];
+            int status = *(int*)(current + 0x114);
             if (status == 4 || status == 3)
                 record[0x25c + (bit >> 3)] |= (unsigned char)(1 << (bit & 7));
             ++bit;
@@ -85,10 +86,8 @@ void func_0009F370()
 
     unsigned char* packed = record + 0x2a8;
     memset(packed, 0, 9);
-    int level = D_00313B54;
-    int pair = ((level - 3) * 9) << 3;
-    int base = level * 9;
-    packed[0] = D_002F9C18[pair] | D_002F9C1C[pair] << 2;
+    record[0x2a8] = D_002F9C18[((D_00313B54 - 3) * 9) << 3] | D_002F9C1C[((D_00313B54 - 3) * 9) << 3] << 2;
+    int base = D_00313B54 * 9;
     record[0x2a9] = D_002F9B48[base * 8] | D_002F9B4C[base * 8] << 2;
     record[0x2aa] = D_002F9B50[base * 8] | D_002F9B54[base * 8] << 2;
     record[0x2ab] = D_002F9B58[base * 8] | D_002F9B5C[base * 8] << 2;
