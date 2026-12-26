@@ -3,16 +3,13 @@
 #include "thrown.h"
 
 #pragma optimize("y", on)
-
-#pragma optimize("y", on)
-
-#pragma optimize("t", on)
+#pragma optimize("w", on)
 
 void func_00014DD0(char *obj)
 {
   extern char *D_00307DF8;
   extern int D_0030809C;
-  extern float D_001E461C, D_001D27B8;
+  extern float D_001E461C;
   void func_00110060(int, void *);
   void func_001105E0(int, void *, int);
   void func_00110000(int);
@@ -39,6 +36,7 @@ void func_00014DD0(char *obj)
   void func_0012F910(void *, float);
   void func_0012F610(void *, void *);
   float func_0012EB70(void *, void *);
+  float func_00014C40(int, int, bool);
   Thrown *s = *(Thrown **)(obj + 0x110);
   Mat44 m;
   Mat44 m2;
@@ -52,9 +50,8 @@ void func_00014DD0(char *obj)
     func_00110060(*(int *)(obj + 0x2c), &m);
     s->state = 3;
     func_00110060(*(int *)(D_00307DF8 + 0x2c), &m2);
-    m2.m[3][1] += 100.0f;
     {
-      float t = func_00014A30((int)m.m[3], (int)m2.m[3], (float *)(*(char **)(D_00307DF8 + 0x110) + 0xa4), s->angle, (float *)&s->vel, s->gravity);
+      float t = func_00014A30((int)m.m[3], (m2.m[3][1] += 100.0f, (int)m2.m[3]), (float *)(*(char **)(D_00307DF8 + 0x110) + 0xa4), s->angle, (float *)&s->vel, s->gravity);
       s->timer = t * 0.33333334f;
       s->life = t * 2;
       s->scale = 1.0f;
@@ -63,7 +60,13 @@ void func_00014DD0(char *obj)
     func_00130590(&m);
     func_001105E0(*(int *)(obj + 0x2c), &m, 0);
     func_00110000(*(int *)(obj + 0x2c));
-    *(V3 *)&s->pos = *(V3 *)m.m[3];
+    {
+      V3 p = *(V3 *)m.m[3];
+      V3 *to = (V3 *)&s->pos;
+      to->x = p.x;
+      to->y = p.y;
+      to->z = p.z;
+    }
     func_0012E750(&s->rot);
     s->spin.Set(func_00131760() - 0.5f, func_00131760() - 0.5f, func_00131760() - 0.5f);
   case 3:
@@ -86,7 +89,7 @@ void func_00014DD0(char *obj)
       func_0012ED20(&dstep, &step, 1.0f / (float)n);
       for (int i = 0; i < n; i++) {
         func_0012E590(m3.m[3], &dstep);
-        if (D_001D27B8 != func_00014C40((int)obj, (int)&m3, s->flag)) {
+        if (func_00014C40((int)obj, (int)&m3, s->flag) != 0.0f) {
           func_00078BC0(obj);
           if (s->sound != 0) func_00103990(s->sound, 0);
           func_00110420(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
@@ -104,10 +107,10 @@ void func_00014DD0(char *obj)
     func_0012F120(&m4);
     func_0012ED20(m4.m[3], *(void **)(obj + 0x2c), -1.0f);
     func_0012F120(&m5);
-    func_0012E590((void *)&s->rot, &s->spin);
+    func_0012E590(&s->rot, &s->spin);
     func_0012FE20(&m5, s->rot.x, s->rot.y, s->rot.z);
     func_0012F120(&m2);
-    *(V3 *)m2.m[3] = *(V3 *)&s->pos;
+    ((Vec3f *)m2.m[3])->Copy(s->pos);
     func_0012F250(&m, &m4, &m5);
     func_0012F2E0(&m, &m2);
     func_00130590(&m);
@@ -127,7 +130,7 @@ void func_00014DD0(char *obj)
         s->state = 4;
         return;
       }
-      *(V3 *)&s->vel = *(V3 *)&o->vel;
+      s->vel.Copy(o->vel);
       s->timer = o->timer;
       s->life = o->life;
     } else {
@@ -139,7 +142,8 @@ void func_00014DD0(char *obj)
       float len = func_0012E940(&step);
       func_0012ED20(&s->vel, &step, 2000.0f / len);
       s->timer = 0.025f;
-      s->life = len * 0.0005f * 2;
+      len *= 0.0005f;
+      s->life = len * 2;
     }
     s->scale = 1.0f;
     s->scaleStep = (s->maxScale - 1.0f) * D_001E461C * 8.0f;
@@ -190,7 +194,7 @@ void func_00014DD0(char *obj)
       func_0012ED20(&dstep, &step, 1.0f / (float)n);
       for (int i = 0; i < n; i++) {
         func_0012E590(m4.m[3], &dstep);
-        if (D_001D27B8 != func_00014C40((int)obj, (int)&m4, s->flag)) {
+        if (func_00014C40((int)obj, (int)&m4, s->flag) != 0.0f) {
           func_00078BC0(obj);
           if (s->sound != 0) func_00103990(s->sound, 0);
           func_00110420(*(int *)(obj + 0x2c), **(int **)(*(char **)(obj + 0x2c) + 0x2c));
