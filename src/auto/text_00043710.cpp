@@ -326,6 +326,7 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
   float func_0012E940(void *);
   char func_00106150(Grid *, int, int);
   void func_00047040(Level *);
+  void func_00043A00(int, int);
   Actor *actor = (Actor *)actorAddr;
   Vec3 diff;
   Vec3 step;
