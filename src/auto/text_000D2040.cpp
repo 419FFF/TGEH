@@ -64,23 +64,15 @@ void _func_000D2040(void)
   int k;
   bool done;
   float vec[3];
-  float m50[19];
-  float m90[16];
-  float md0[16];
-  float me0[4];
-  __declspec(align(16)) float m110[12];
+  __declspec(align(16)) float m50[16];
+  __declspec(align(16)) float m90[16];
+  __declspec(align(16)) float md0[16];
+  __declspec(align(16)) float m110[16];
   if (D_00318D1C)
   {
-    if (p || D_00307D08)
-    {
-      D_0031A954 = 1;
-      return;
-    }
-    else
-    {
-      D_0031A954 = 1;
-      return;
-    }
+    _ReadWriteBarrier();
+    D_0031A954 = 1;
+    return;
   }
   D_0031A954 = D_00318DF4 != 3;
   switch (D_00318DF4)
@@ -107,7 +99,7 @@ void _func_000D2040(void)
     {
       done = false;
       i = 0;
-      p = (&D_00318D40) + 1;
+      p = &D_00318D44;
       do
       {
         if ((((!done) && (0 != p[-1])) && _func_000CC4F0(p[-1])) && ((*p) != (-1)))
@@ -172,7 +164,7 @@ void _func_000D2040(void)
     }
       _func_0012E6D0(vec, D_00318E14, D_00318E08);
       _func_0012ECA0(vec, D_00318E04);
-      _func_0012E5F0(me0, D_00318E08, vec);
+      _func_0012E5F0(m110 + 12, D_00318E08, vec);
       _func_0012F2E0(m110, md0);
       _func_001105E0(obj, m110, 1);
       return;
