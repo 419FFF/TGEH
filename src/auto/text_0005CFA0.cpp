@@ -1,5 +1,8 @@
 /* 15 functions from 0x0005CFA0 to 0x0005DE21, found by Ghidra. */
 #include "common.h"
+
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include "ghidra.h"
 
 static float D_002EEE44;
