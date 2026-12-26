@@ -47,6 +47,8 @@ extern "C" double __cdecl fmod(double, double);
 static __inline float Absf(float f) { return (float)fabs((double)f); }
 static __inline void AbsInPlace(float &f) { f = (float)fabs(f); }
 static __inline float AbsParam(float f) { f = (float)fabs(f); return f; }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #pragma optimize("p", on)
 float func_00131610(float a, float b)
 {
