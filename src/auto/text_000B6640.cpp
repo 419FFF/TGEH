@@ -6,10 +6,30 @@ struct InputAxis { float value; char pad[0x14]; };
 struct InputState { char pad[0x10]; InputAxis *axes; };
 struct LevelVec { float x, y, z; };
 
+static __forceinline void finishLevel(void)
+{
+  extern int D_00313ED8;
+  extern volatile bool D_00313F14;
+  void func_000B54D0(int);
+  void func_000B65E0(int);
+  void func_000B6600(int);
+  func_000B54D0(0);
+  func_000B65E0(D_00313ED8);
+  D_00313F14 = false;
+  func_000B6600(D_00313ED8);
+}
+
+static __forceinline bool isLevelLost(void)
+{
+  extern bool D_00313F0D;
+  return D_00313F0D;
+}
+
 void func_000B6640(void)
 {
   extern int D_00313EE8, D_00313EF4, D_00313ED8, D_00313EE0, D_00313EEC, D_00313AD0, D_00313AF8;
-  extern bool D_001E4740, D_00308150, D_00313F0D, D_00313F0C, D_00313F14;
+  extern bool D_00313F0D;
+  extern volatile bool D_001E4740, D_00308150, D_00313F0C, D_00313F14;
   extern float D_00313EF8, D_001E461C, D_00313F08;
   extern InputState *D_00307D08;
   void func_000B5430(void);
@@ -129,7 +149,7 @@ void func_000B6640(void)
       D_00313EF4 = 1;
       if (D_00313F0C) {
         int level = D_00313ED8;
-        func_000B6600(level);
+        func_000B6600(D_00313ED8);
         func_000B6510(level, D_00313EE0);
         return;
       }
