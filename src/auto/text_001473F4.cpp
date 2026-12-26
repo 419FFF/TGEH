@@ -384,10 +384,12 @@ int __stdcall func_00147986(unsigned char *src, int len, int used, int max)
     }
     while (used < len);
   }
-  if ((max != 0) && (max < count))
+  if (max == 0)
+    return count;
+  if (max < count)
   {
     func_0010AAA3(0x7a);
-    count = 0;
+    return 0;
   }
   return count;
 }
