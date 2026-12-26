@@ -2,6 +2,8 @@
 #ifndef THROWN_H
 #define THROWN_H
 
+#include <xmmintrin.h>
+
 struct V3 { int x, y, z; };
 struct Vec3f {
   float x, y, z;
