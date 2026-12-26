@@ -34,6 +34,17 @@ static __forceinline void vertex_000863E0(const Vec3_000863E0 *pos, int color, f
     _func_00137A90(u, v);
 }
 
+extern float _D_0033273C, _D_00332740;
+static __forceinline void vert_000863E0(const Vec3_000863E0 &pos, int color, float u, float v)
+{
+    _func_00137A20();
+    *(float *)&_D_00332738 = pos.x;
+    _D_0033273C = pos.y;
+    _D_00332740 = pos.z;
+    _func_00137A60(color);
+    _func_00137A90(u, v);
+}
+
 void func_000863E0(Model_000863E0 *model)
 {
     Matrix_000863E0 world;
