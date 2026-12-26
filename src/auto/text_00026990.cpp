@@ -9,7 +9,11 @@ static inline unsigned short PathIndex(unsigned char *grid, unsigned char x, uns
 static inline PathCell *PathGetCell(unsigned char *grid, unsigned int i) { return &(*(PathCell **)(grid + 4))[i]; }
 struct ScaleVec { float x, y, z; };
 static __forceinline void MatrixScaleRows(float *m, const ScaleVec &v) { m[0] *= v.x; m[1] *= v.y; m[2] *= v.z; m[4] *= v.x; m[5] *= v.y; m[6] *= v.z; m[8] *= v.x; m[9] *= v.y; m[10] *= v.z; }
-struct PathVec2 { float x, y; };
+struct PathVec2 { float x, y; PathVec2() {} PathVec2(float px, float py) : x(px), y(py) {} PathVec2 operator-(const PathVec2 &o) const { return PathVec2(x - o.x, y - o.y); } };
+static inline PathVec2 PathCellPos(unsigned char *grid, int i) { return PathVec2((float)(i % *grid), (float)(i / *grid)); }
+static inline void PathCellPosTo(unsigned char *grid, int i, PathVec2 *out) { out->x = (float)(i % *grid); out->y = (float)(i / *grid); }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 static inline int PathTest(unsigned char *bits, unsigned int n) { return bits[n >> 3] & (1 << (n & 7)); }
 static inline void PathSet(unsigned char *bits, int n) { bits[n >> 3] |= 1 << (n & 7); }
 static inline void PathSetU(unsigned char *bits, unsigned int n) { bits[n >> 3] |= 1 << (n & 7); }
@@ -143,41 +147,27 @@ unsigned char func_00026990(PathGrid *obj, unsigned char x, unsigned char y)
 
 unsigned char func_00026D90(unsigned char *m, int a, int b)
 {
-  extern float D_001D2B64;
-  extern float D_001D27B0;
-  extern float D_001D27EC;
   float func_00131220(float);
-  int w = *m;
-  float ax = (float) ((double) (a % w));
-  float ay = (float) ((double) (a / w));
-  float dx = (float) (((double) (b % w)) - ((double) ax));
-  float dy = (float) (((double) (b / w)) - ((double) ay));
-  int n = (int) (((double) func_00131220((float) ((((double) dy) * dy) + (((double) dx) * dx)))) * D_001D2B64);
-  float step = (float) (((double) D_001D27B0) / ((double) n));
+  PathVec2 p, d;
+  p.x = (float)(a % *m);
+  p.y = (float)(a / *m);
+  PathVec2 e;
+  e.x = (float)(b % *m);
+  e.y = (float)(b / *m);
+  d.x = e.x - p.x;
+  d.y = e.y - p.y;
   float t = 0;
-  int i;
-  for (i = 0; i != n; i++)
+  int n = (int)(func_00131220(d.y * d.y + d.x * d.x) * 5.0f);
+  float step = 1.0f / (float)n;
+  for (int i = 0; i != n; i++)
   {
-    float X;
-    float Y;
-    if (m)
-    {
-      t = (float) (((double) t) + step);
-      X = (float) ((((double) dx) * t) + ax);
-      Y = (float) ((((double) t) * dy) + ay);
-    }
-    else
-    {
-      t = (float) (((double) t) + step);
-      X = (float) ((((double) dx) * t) + ax);
-      Y = (float) ((((double) t) * dy) + ay);
-    }
-    if (!((*((unsigned char *) (((*((int *) (m + 4))) + (((((int) (((double) Y) + D_001D27EC)) * (*m)) + ((int) (((double) X) + D_001D27EC))) * 4)) + 2))) & 0x10))
-    {
+    PathVec2 q;
+    t += step;
+    q.x = d.x * t + p.x;
+    q.y = t * d.y + p.y;
+    if (!(((PathGrid *)m)->cells[(int)(q.y + 0.5f) * *m + (int)(q.x + 0.5f)].flags & 0x10))
       return 0;
-    }
   }
-
   return 1;
 }
 
