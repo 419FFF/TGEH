@@ -158,12 +158,20 @@ static __forceinline Pose *UsePose(Skeleton *skel, Anim *anim, AnimClip *clip, c
                                    FramePair *layers, float blend, char *flags, float (*mats)[16])
 {
     Pose *pose;
-    if (!data[0] && !data[1] && !flags)
-        pose = FindClipPose(clip, frame);
-    else
-        pose = FindAnimPose(anim, frame);
+    PoseLink *link;
+    if (!data[0] && !data[1] && !flags) {
+        for (link = clip->poses.first; link; link = link->next) {
+            pose = link->obj;
+            if (pose->frame == frame)
+                goto found;
+        }
+        goto create;
+    }
+    pose = FindAnimPose(anim, frame);
+found:
     if (!pose) {
         if (!data[0] && !data[1] && !flags)
+        create:
             pose = NewClipPose(clip, frame, D_0032923C);
         else
             pose = NewAnimPose(anim, frame, D_0032923C);
@@ -220,17 +228,16 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
     float blend;
     float total;
     float sum;
-    int data[2];
+    volatile int data[2];
     FramePair layers[2];
     char set[64];
     __declspec(align(16)) float mats[64][16];
 
     if (self->overrides) {
         for (i = 0; i < skel->count; i++) {
-            BoneOverride *bone = &self->overrides[i];
-            char disabled = bone->disabled;
+            BoneOverride *bone = (BoneOverride *)((int)&self->overrides[i] + (int)&D_00329238 - (int)&D_00329238);
             set[i] = 0;
-            if (!disabled) {
+            if (!bone->disabled) {
                 if (bone->stamp != D_00329238)
                     _func_00011CB0(mats[i], bone->mats[bone->current]);
                 else
@@ -288,8 +295,9 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
                 float weight = fadeIn[k] * fadeOut[k];
                 if (weight > 0.0f) {
                     AnimClip *clip = _func_0011BDD0(anim->handle, 0);
+                    int d = clip->data;
                     clips[k] = clip;
-                    data[k] = clip->data;
+                    data[k] = d;
                     _func_00116490(anim, 10000000, &layers[k]);
                     layers[k].weight[0] *= weight;
                     layers[k].weight[1] *= weight;
@@ -316,7 +324,7 @@ void func_001144B0(Animator *self, Skeleton *skel, struct BlendOut *out)
         }
         _func_00116490(anim, clip->frames, &pair);
         _func_0013AF50(D_0032615C);
-        out->ofs[n] = GetPose(skel, anim, clip, pair.frame[0], data, layers, blend, flags, mats);
+        out->ofs[n] = UsePose(skel, anim, clip, pair.frame[0], data, layers, blend, flags, mats)->buffer;
         Pose *pose = UsePose(skel, anim, clip, pair.frame[1], data, layers, blend, flags, mats);
         _func_0013AF70(D_0032615C);
         out->ofs[n + 1] = pose->buffer;
