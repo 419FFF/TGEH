@@ -125,6 +125,17 @@ extern "C" void _WriteBarrier(void);
     e(SLOT(D_00314440, i)) = f(m1[14]); s2 \
     g(SLOT(D_00314444, i)) = h(m1[15]); s3 \
     SLOT(D_00314448, i) = func_00110300(*(int *)(l(SLOT(D_00314418, i)) + 0x2c), &D_001D9338, 0x18);
+struct V4 { float x, y, z, w; };
+struct I4 { int x, y, z, w; };
+struct VC { float x, y, z, w; VC &operator=(const VC &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
+#define T1(T) *(T *)&SLOT(D_00314428, i) = *(T *)&m1[12]; \
+    func_001100D0(*(int *)(SLOT(D_00314424, i) + 0x2c), m1);
+#define T2(T) *(T *)&SLOT(D_00314438, i) = *(T *)&m1[12]; \
+    SLOT(D_00314448, i) = func_00110300(*(int *)(SLOT(D_00314418, i) + 0x2c), &D_001D9338, 0x18);
+#define F1 vec4_copy((float *)&SLOT(D_00314428, i), &m1[12]); \
+    func_001100D0(*(int *)(SLOT(D_00314424, i) + 0x2c), m1);
+#define F2 vec4_copy((float *)&SLOT(D_00314438, i), &m1[12]); \
+    SLOT(D_00314448, i) = func_00110300(*(int *)(SLOT(D_00314418, i) + 0x2c), &D_001D9338, 0x18);
 #define X4 B B B B
 #define FLT(x) (*(float *)&(x))
 #define S1 C1(VOL, INT, VOL, INT, VOL, INT, VOL, INT, VOL)
