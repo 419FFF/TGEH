@@ -5,6 +5,10 @@
 struct MeshObj { char pad0[0xf4]; struct MeshData *mesh; int vbuf; int *ibuf; int h1; int h2; int total; char pad1[0xc]; int val; };
 extern "C" void (__stdcall *__imp__RtlEnterCriticalSection)(void *);
 extern "C" void (__stdcall *__imp__RtlLeaveCriticalSection)(void *);
+extern "C" void (__stdcall *_imp__RtlEnterCriticalSection)(void *);
+extern "C" void (__stdcall *_imp__RtlLeaveCriticalSection)(void *);
+#define RtlEnterCriticalSection (*_imp__RtlEnterCriticalSection)
+#define RtlLeaveCriticalSection (*_imp__RtlLeaveCriticalSection)
 struct MeshEntry { int pad0[8]; unsigned short *indices; unsigned int count; int pad1[2]; };
 struct MeshData { MeshEntry *entries; int pad0; unsigned int entryCount; unsigned int vertCount; int pad1; int *verts; };
 
