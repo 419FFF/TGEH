@@ -115,8 +115,9 @@ void func_0010F970(int p0, int p1, int t0, int f0, int t1, int f1, int *m0, int 
     int func_00116A90(...), func_0012F120(...);
     extern int D_00329238;
     struct Node { int obj; short type; unsigned short flags; Node *other; int next; int x; int time; int cur; int pad; float m[4][4]; float m2[4][4]; };
-    int type[2], flags[2], objects[2], owners[2];
-    Node *result[2];
+    int kinds[2][2], links[3][2];
+    int (&type)[2] = kinds[0], (&flags)[2] = kinds[1], (&objects)[2] = links[0], (&owners)[2] = links[1];
+    Node *(&result)[2] = *(Node *(*)[2])links[2];
     owners[0] = p0;
     objects[0] = p1;
     type[0] = t0;
@@ -124,19 +125,21 @@ void func_0010F970(int p0, int p1, int t0, int f0, int t1, int f1, int *m0, int 
     owners[1] = p1;
     objects[1] = p0;
     type[1] = t1;
-    flags[1] = f1;
+    int c = *(volatile int *)&f1;
     int size = t0 == 1 ? 0xa0 : 0x10;
     if (t1 == 1) {
-        flags[0] = a;
+        *(volatile int *)&flags[0] = a;
+        *(volatile int *)&flags[1] = c;
         size += 0xa0;
     } else {
-        flags[0] = a;
+        *(volatile int *)&flags[0] = a;
+        *(volatile int *)&flags[1] = c;
         size += 0x10;
     }
     char *next = (char *)func_00116A90(size, 1, 1);
     for (unsigned int i = 0; i < 2; i++) {
         Node *node = (Node *)next;
-        if (type[i] == 1) {
+        if (*(volatile int *)&type[i] == 1) {
             next += 0xa0;
             node->x = 0;
             node->time = D_00329238;
