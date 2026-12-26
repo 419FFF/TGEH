@@ -83,22 +83,46 @@ void _func_000D85F0(char *param_1, char param_2)
     DigPos *pos = (DigPos *)param_1;
     DigWorld *world = (DigWorld *)D_0031E508;
     DigRoom *room = &world->rooms[0][pos->row * 6 + pos->col];
+    DigCell *c;
     char x, y;
 
-    if (param_2)
-        room->cells[pos->x][pos->y].tile = _D_001E5468[(char)func_000D8500((int)room, pos->x, pos->y)];
+    if (param_2) {
+        char y0 = pos->y;
+        room->cells[pos->x][y0].tile = _D_001E5468[(char)func_000D8500((int)room, pos->x, pos->y)];
+    }
     x = pos->x;
     y = pos->y - 1;
-    if (dig_open_at(room, x, y))
-        room->cells[x][y].tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
+    if (dig_inside(x, y)) {
+        c = &room->cells[x][y];
+        if (c->tile != 0x14 && !(char)func_000D74D0(c)) {
+            if ((int)c & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            if ((int)c & 2) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            if ((int)c & 4) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            c->tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
+        }
+    }
     x = pos->x - 1;
     y = pos->y;
-    if (dig_open_at(room, x, y))
-        room->cells[x][y].tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
+    if (dig_inside(x, y)) {
+        c = &room->cells[x][y];
+        if (c->tile != 0x14 && !(char)func_000D74D0(c)) {
+            if ((int)c & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            if ((int)c & 2) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            if ((int)c & 4) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            c->tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
+        }
+    }
     x = pos->x - 1;
     y = pos->y - 1;
-    if (dig_open_at(room, x, y))
-        room->cells[x][y].tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
+    if (dig_inside(x, y)) {
+        c = &room->cells[x][y];
+        if (c->tile != 0x14 && !(char)func_000D74D0(c)) {
+            if ((int)c & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            if ((int)c & 2) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            if ((int)c & 4) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            c->tile = _D_001E5468[(char)func_000D8500((int)room, x, y)];
+        }
+    }
     if (param_2)
         world->player = *pos;
 }
