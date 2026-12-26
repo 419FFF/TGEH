@@ -38,6 +38,15 @@ static inline CameraPoint triangle_plane_normal(const CameraVec *a, const Camera
     func_0012EA60(&normal);
     return normal;
 }
+static inline bool keep_nearest(float distance, int candidate, float *nearest, int *index)
+{
+    if (distance < *nearest && distance > 0.0f) {
+        *nearest = distance;
+        *index = candidate;
+        return true;
+    }
+    return false;
+}
 static inline void point_set(CameraPoint *p, float x, float y, float z)
 {
     p->x = x;
