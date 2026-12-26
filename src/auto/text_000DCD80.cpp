@@ -41,11 +41,11 @@ void func_000DCD80(void)
   float bx = p->x;
   float ax = D_0031EA74;
   float ay = D_0031EA78;
-  float by = *(volatile float *) &p->y;
-  *(volatile float *) &b[0] = bx;
+  double by = *(float *) ((int) &p->y + (int) b - (int) b);
+  b[0] = bx;
   b[1] = by;
-  *(volatile float *) &a[0] = ax;
-  *(volatile float *) &a[1] = ay;
+  a[0] = ax;
+  a[1] = ay;
   if (((func_0012E780(b, a) < 70.0f) && (D_0031EA78 > p->y)) && D_0031EA90)
   {
     D_0031FB50 = p;
