@@ -86,7 +86,7 @@ void func_00021500(int o)
         *(Vector21500 *) (m + 12) = s->position;
         func_001105E0(*(int *) (o + 0x2c), m, 1);
         func_0012ED20(w, (void *) (o + 0x30), 1.05f);
-        if (hit21500(o, m, *s->radius))
+        if (func_00012360(o, (Vector21500 *) (o + 0xe8), *(int *) (o + 0xf4), m, (unsigned char) *s->radius))
         {
           *(int *) (D_00307DF8 + 0x178) = 1;
           if (s->bank)
