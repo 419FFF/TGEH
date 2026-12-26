@@ -44,12 +44,138 @@ extern bool func_00131A10(char*);
 extern void func_00117100(void);
 extern int func_00126120(char*);
 extern void *func_00126180(int);
-char* func_00118240(char *arg) {
-    char local[267];
-    char *d=local;
-    char *s=arg;
-    while ((*d++=*s++) != 0) {}
-    return arg;
+Model *func_00118240(char *name)
+{
+  void func_00117130(void);
+  void *func_00116A90(int, int, int);
+  void func_00116FB0(void *);
+  int func_001295D0(int);
+  int func_00117650(MeshPart *);
+  int func_00132B80(int, int);
+  void func_00126300(int);
+  void func_00117710(MeshPart *, ModelEnt *);
+  void func_00125E80(char *, MeshModel **);
+  void func_001177F0(MeshModel *);
+  int func_00117C70(MeshModel *);
+  int func_001329E0(MeshPart *);
+  void func_00117460(MeshModel *);
+  MeshModel *mesh;
+  Model *model;
+  unsigned int i, j, k;
+  char path[256];
+
+  strcpy(path, name);
+  path[strlen(path) - 3] = 0;
+  strcat(path, "bmsh");
+  if (func_00131A10(path)) {
+    func_00117100();
+    int file = func_00126120(path);
+    MeshModel *data = (MeshModel *)func_00126180(file);
+    func_00117130();
+    mesh = data;
+    mesh->parts = (MeshPart *)func_00126180(file);
+    model = (Model *)func_00116A90(sizeof(Model), 1, 1);
+    model->x24 = mesh->x18;
+    model->x10 = mesh->x24;
+    model->x20 = mesh->x30;
+    model->flags = mesh->flags;
+    model->count = mesh->partCount;
+    model->opaqueCount = mesh->opaqueCount;
+    model->ents = (ModelEnt *)func_00116A90(model->count * sizeof(ModelEnt), 1, 1);
+    for (i = 0; i < mesh->partCount; i++) {
+      MeshPart *part = &mesh->parts[i];
+      part->shader = (MeshShader *)func_00126180(file);
+      for (j = 0; j < part->layerCount; j++) {
+        part->shader->layers[j].tex[0] = func_00126180(file);
+        part->shader->layers[j].tex[1] = func_00126180(file);
+        part->shader->layers[j].tex[2] = func_00126180(file);
+        part->shader->layers[j].tex[3] = func_00126180(file);
+      }
+    }
+    if (mesh->welded > 0)
+      model->collision = func_001295D0(file);
+    for (i = 0; i < model->count; i++) {
+      model->ents[i].texture = func_00117650(&mesh->parts[i]);
+      model->ents[i].x8 = mesh->parts[i].x88;
+      model->ents[i].x10 = mesh->parts[i].x90;
+      model->ents[i].x18 = mesh->parts[i].x98;
+      model->ents[i].x20 = mesh->parts[i].xa0;
+      model->ents[i].x2c = func_00132B80(file, model->ents[i].texture);
+    }
+    func_00126300(file);
+    for (i = 0; i < model->count; i++)
+      func_00117710(&mesh->parts[i], &model->ents[i]);
+    func_00116FB0(data);
+    return model;
+  }
+
+  func_00125E80(name, &mesh);
+  for (i = 0; i < mesh->partCount; i++) {
+    if (mesh->parts[i].geom->indexCount == 0) {
+      if (mesh->parts[i].shader->blend == 0)
+        mesh->opaqueCount--;
+      func_00116FB0(mesh->parts[i].geom->indices);
+      if (mesh->parts[i].geom->vertices) func_00116FB0(mesh->parts[i].geom->vertices);
+      if (mesh->parts[i].geom->x14) func_00116FB0(mesh->parts[i].geom->x14);
+      if (mesh->parts[i].geom->x18) func_00116FB0(mesh->parts[i].geom->x18);
+      if (mesh->parts[i].geom->x1c) func_00116FB0(mesh->parts[i].geom->x1c);
+      if (mesh->parts[i].geom->x20) func_00116FB0(mesh->parts[i].geom->x20);
+      if (mesh->parts[i].geom->x24) func_00116FB0(mesh->parts[i].geom->x24);
+      if (mesh->parts[i].geom->x28) func_00116FB0(mesh->parts[i].geom->x28);
+      if (mesh->parts[i].geom->x30) func_00116FB0(mesh->parts[i].geom->x30);
+      for (j = 0; j < mesh->parts[i].layerCount; j++) {
+        for (k = 0; k < 4; k++) {
+          if (mesh->parts[i].shader->layers[j].tex[k])
+            func_00116FB0(mesh->parts[i].shader->layers[j].tex[k]);
+        }
+      }
+      if (mesh->parts[i].geom->strips) {
+        for (j = 0; j < mesh->parts[i].geom->stripCount; j++)
+          func_00116FB0(mesh->parts[i].geom->strips[j]);
+        func_00116FB0(mesh->parts[i].geom->strips);
+      }
+      func_00116FB0(mesh->parts[i].geom);
+      func_00116FB0(mesh->parts[i].shader);
+      for (j = i + 1; j < mesh->partCount; j++)
+        mesh->parts[j - 1] = mesh->parts[j];
+      mesh->partCount--;
+      i--;
+    }
+  }
+  func_001177F0(mesh);
+  int collision;
+  if (D_003268D4 == 1)
+    collision = 0;
+  else
+    collision = func_00117C70(mesh);
+  model = (Model *)func_00116A90(sizeof(Model), 1, 1);
+  model->x24 = mesh->x18;
+  model->x10 = mesh->x24;
+  model->x20 = mesh->x30;
+  model->flags = mesh->flags;
+  model->collision = collision;
+  if (mesh->flags & 4) {
+    model->count = 0;
+    model->opaqueCount = 0;
+    model->ents = 0;
+  } else {
+    model->count = mesh->partCount;
+    model->opaqueCount = mesh->opaqueCount;
+    model->ents = (ModelEnt *)func_00116A90(model->count * sizeof(ModelEnt), 1, 1);
+    for (i = 0; i < model->count; i++) {
+      func_00117710(&mesh->parts[i], &model->ents[i]);
+      model->ents[i].texture = func_00117650(&mesh->parts[i]);
+      mesh->parts[i].geom->texture = model->ents[i].texture;
+      model->ents[i].x8 = mesh->parts[i].x88;
+      model->ents[i].x10 = mesh->parts[i].x90;
+      model->ents[i].x18 = mesh->parts[i].x98;
+      model->ents[i].x20 = mesh->parts[i].xa0;
+    }
+    for (i = 0; i < model->count; i++)
+      model->ents[i].x2c = func_001329E0(&mesh->parts[i]);
+  }
+  func_00117460(mesh);
+  return model;
 }
 
 #pragma optimize("y", on)
@@ -265,12 +391,3 @@ void func_00118DC0(char *self, char **list)
 #undef T
   (*(int *)(self + 0xa8))++;
 }
-
-void func_001191B0(int param_1, unsigned char *param_2)
-{
-  int p = *(int *)(param_1 + 0xb0);
-  if (p) {
-    *(float *)(p + 0x50) = (float)(unsigned int)*param_2;
-  }
-}
-

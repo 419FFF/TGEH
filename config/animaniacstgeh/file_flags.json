@@ -1001,8 +1001,7 @@
   ],
   "src/auto/text_001127A0.cpp": [
     "/Ob1",
-    "-/arch:SSE",
-    "/EHa"
+    "-/arch:SSE"
   ],
   "src/auto/text_00112BF0.cpp": [
     "/Ob1",
@@ -1021,6 +1020,9 @@
     "-/arch:SSE"
   ],
   "src/auto/text_00118240.cpp": [
+    "/GS"
+  ],
+  "src/auto/text_001191B0.cpp": [
     "/GS"
   ],
   "src/auto/text_001191E0.cpp": [
