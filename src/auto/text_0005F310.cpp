@@ -48,7 +48,6 @@ void func_0005F310(char param_1)
   int func_0012E760(...);
   extern undefined D_002EEECC;
   extern undefined D_002EEEB0;
-  void camera_update(char);
   void _func_0005F110(void);
   int func_00060980(...);
   char func_0005DE30(void);
@@ -211,7 +210,8 @@ LAB_00002c2c:
     D_002EEE88 = 0.0f;
     for (uVar12 = 0; uVar12 < (uint)D_002EEF78; ) {
       {
-        iVar11 = *(int *)(D_002EEF74 + uVar12 * 4);
+        int *list = *(int *volatile *)&D_002EEF74;
+        iVar11 = list[uVar12];
         piVar1 = *(int **)(iVar11 + 0x2c);
         if (((piVar1 == (int *)0x0) || ((*(byte *)(*piVar1 + 0x20) & 1) == 0)) &&
            (iVar11 = func_000F8F40(iVar11),
