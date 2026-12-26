@@ -330,7 +330,6 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
       else
       {
         freeFlags = split2->Flags;
-        new_var = new_var;
         RemoveHeapFreeEntry(heap, split2);
         heap->TotalFreeSize -= split2->Size;
         freeSize += split2->Size;
