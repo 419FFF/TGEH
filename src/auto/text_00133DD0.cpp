@@ -630,7 +630,7 @@ static __forceinline void SetTextureStageState(int stage, int type, int value)
 }
 
 #undef func_00133F30_SetState
-#define func_00133F30_SetState(stage, idx, value) SetTextureStageStateAuto(stage, (idx) + 12, value)
+#define func_00133F30_SetState(stage, idx, value) func_001339F0(stage, (idx) + 12, value)
 
 void _func_00133F30(S_00133F30 *p)
 {
