@@ -422,28 +422,27 @@ void func_0005CCF0(unsigned int *p)
     extern int D_002EEC00, D_002EECA0;
     extern int D_00307DF8;
     extern float D_001D4270;
-    Vec3 old;
-    Matrix camera, joint;
-    Offset offset;
+    struct Frame { Vec4 old; Matrix camera; Offset offset; Matrix joint; } f;
+    Vec4 &old = f.old; Matrix &camera = f.camera; Matrix &joint = f.joint; Offset &offset = f.offset;
 
-    old = *(Vec3 *)p;
+    ((int *)&old)[0] = p[0]; ((int *)&old)[1] = p[1]; ((int *)&old)[2] = p[2];
     func_00110060(((Player *)D_002EED64)->model, &camera);
     func_00115170(((Player *)D_002EED64)->anim, 0, &joint);
     func_0012F2E0(&joint, &camera);
-    *(Vec4 *)p = joint.pos;
+    p[0] = *(int *)&joint.pos.x; p[1] = *(int *)&joint.pos.y; p[2] = *(int *)&joint.pos.z; p[3] = *(int *)&joint.pos.w;
     int *obj = *(int **)(D_00307DF8 + 0x110);
     switch (obj[0]) {
     case 5:
         if (obj[0xc4] != 5 && obj[0xc4] != 6) {
             ((float *)p)[0] = camera.pos.x;
-            ((float *)p)[2] = camera.pos.z;
             ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
-            if (old.y - D_001D4270 < ((float *)p)[1])
+            ((float *)p)[2] = camera.pos.z;
+            if (old.y - D_001D4270 < *(volatile float *)&p[1])
                 ((float *)p)[1] = old.y;
         } else {
             ((float *)p)[0] = camera.pos.x;
-            ((float *)p)[2] = camera.pos.z;
             ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
+            ((float *)p)[2] = camera.pos.z;
         }
         break;
     case 0x12:
@@ -454,7 +453,7 @@ void func_0005CCF0(unsigned int *p)
         break;
     case 0x15:
     case 0x17:
-        *(Vec3 *)p = old;
+        p[0] = ((int *)&old)[0]; p[1] = ((int *)&old)[1]; p[2] = ((int *)&old)[2];
         break;
     case 0xf:
         ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
@@ -480,8 +479,8 @@ void func_0005CCF0(unsigned int *p)
         break;
     default:
         ((float *)p)[0] = camera.pos.x;
-        ((float *)p)[2] = camera.pos.z;
         ((float *)p)[1] = ((Player *)D_002EED64)->height * 2.0f + camera.pos.y;
+        ((float *)p)[2] = camera.pos.z;
         break;
     }
     if (D_002EEC00 == 5 || D_002EECA0 == 5)
