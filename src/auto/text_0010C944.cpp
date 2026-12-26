@@ -330,53 +330,51 @@ int __stdcall func_0010D0FD(int a,int b,int c) { unsigned char f=*(unsigned char
 #pragma optimize("s", on)
 unsigned char __stdcall func_0010D12C(Heap *heap, char *segment, unsigned char index, unsigned long flags, char *base, char *commit, char *reserveEnd)
 {
+    HeapFreeEntry *first;
     unsigned short prevSize;
+    unsigned short headerUnits;
     int pages;
-    volatile int headerUnits;
-    int pageSize = 0x1000;
-    char *seg;
-    char *first;
-    char *cmt;
     int uncommitted;
+    unsigned long commitSize;
 
-    pages = ((int)reserveEnd - (int)base) / pageSize;
-    seg = segment;
-    first = (char *)(((unsigned int)seg + 0x57) & 0xfffffff0);
+    pages = (reserveEnd - base) / 0x1000;
+    first = (HeapFreeEntry *)(((unsigned int)segment + 0x57) & 0xfffffff0);
     if ((char *)heap == base)
         prevSize = *(unsigned short *)heap;
     else
         prevSize = 0;
-    headerUnits = ((int)first - (int)seg) >> 4;
-    cmt = commit;
-    if (first + 0x10 >= cmt) {
-        if (first + 0x10 >= reserveEnd)
+    headerUnits = (unsigned short)(((char *)first - segment) >> 4);
+    if ((char *)(first + 1) >= commit) {
+        if ((char *)(first + 1) >= reserveEnd)
             return 0;
-        segment = (char *)((first - cmt) + 0x10);
-        if (NtAllocateVirtualMemory(&commit, 0, (unsigned long *)&segment, pageSize, 4) < 0)
+        commitSize = (char *)(first + 1) - commit;
+        if (NtAllocateVirtualMemory(&commit, 0, &commitSize, 0x1000, 4) < 0)
             return 0;
-        cmt = commit + (int)segment;
+        commit = commit + commitSize;
     }
-    uncommitted = ((int)reserveEnd - (int)cmt) / pageSize;
-    *(unsigned short *)(seg + 2) = prevSize;
-    *(unsigned short *)seg = (unsigned short)headerUnits;
-    *(unsigned long *)(seg + 0x14) = flags;
-    *(Heap **)(seg + 0x18) = heap;
-    *(char **)(seg + 0x20) = base;
-    *(unsigned char *)(seg + 5) = 1;
-    *(char **)(seg + 0x2c) = base + (pages << 12);
-    *(unsigned char *)(seg + 4) = index;
-    *(unsigned long *)(seg + 0x10) = 0xffeeffee;
-    *(char **)(seg + 0x28) = first;
-    *(int *)(seg + 0x24) = pages;
-    *(int *)(seg + 0x30) = uncommitted;
+    uncommitted = (reserveEnd - commit) / 0x1000;
+    ((HeapFreeEntry *)segment)->PreviousSize = prevSize;
+    ((HeapFreeEntry *)segment)->Size = headerUnits;
+    *(unsigned long *)(segment + 0x14) = flags;
+    *(Heap **)(segment + 0x18) = heap;
+    *(char **)(segment + 0x20) = base;
+    ((HeapFreeEntry *)segment)->Flags = 1;
+    ((HeapSegment *)segment)->LastValidEntry = (HeapFreeEntry *)(*(char *volatile *)&base + (*(volatile int *)&pages << 12));
+    ((HeapFreeEntry *)segment)->SegmentIndex = index;
+    *(unsigned long *)(segment + 0x10) = 0xffeeffee;
+    *(HeapFreeEntry **)(segment + 0x28) = first;
+    *(int *)(segment + 0x24) = pages;
+    ((HeapSegment *)segment)->UnCommittedPages = uncommitted;
     if (uncommitted != 0)
-        func_0010C726(seg, (unsigned int)cmt, (unsigned int)(uncommitted << 12));
-    heap->Segments[index] = (HeapSegment *)seg;
-    *(unsigned char *)(first + 5) = 0x10;
-    *(char **)(seg + 0x40) = first;
-    *(unsigned short *)(first + 2) = *(unsigned short *)seg;
-    *(unsigned char *)(first + 4) = index;
-    func_0010CBE9(heap, (HeapFreeEntry *)first, (unsigned long)((cmt - first) >> 4));
+        func_0010C726(segment, (unsigned int)commit, uncommitted << 12);
+    unsigned int slot = index;
+    heap->Segments[slot] = (HeapSegment *)segment;
+    unsigned short segSize = *(volatile unsigned short *)segment;
+    first->Flags = 0x10;
+    ((HeapSegment *)segment)->LastEntry = first;
+    first->PreviousSize = segSize;
+    first->SegmentIndex = index;
+    func_0010CBE9(heap, first, (commit - (char *)first) >> 4);
     return 1;
 }
 
