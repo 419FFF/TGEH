@@ -77,10 +77,10 @@ template <int P> static __forceinline void SetCurvesPinned(int param_1, int para
   PIN(32)
   QuadraticCoefficients((float *)(param_1 + 0xd0), *(float *)(param_2 + 0x68), *(float *)(param_2 + 0x6c), *(float *)(param_2 + 0x70));
   PIN(64)
-  *(int *)(param_1 + 0x58) = 0;
-  *(int *)(param_1 + 0x5c) = 0;
+  if (P & 512) *(volatile int *)(param_1 + 0x58) = 0; else *(int *)(param_1 + 0x58) = 0;
+  if (P & 1024) *(volatile int *)(param_1 + 0x5c) = 0; else *(int *)(param_1 + 0x5c) = 0;
   PIN(128)
-  *(char *)(param_1 + 0x54) = 1;
+  if (P & 2048) *(volatile char *)(param_1 + 0x54) = 1; else *(char *)(param_1 + 0x54) = 1;
   PIN(256)
 }
 struct Blk100 { int d[25]; };
