@@ -553,9 +553,9 @@ void func_0002DA10(int a, PathWalker *s)
         scale = scale * 0.5f;
       }
     }
-    float *n = &node;
-    s->node = *n = (float)nearest;
-    func_00048430(s->path, n, &pos, &dir, 0, 3);
+    double start = nearest;
+    s->node = node = (float)start;
+    func_00048430(s->path, &node, &pos, &dir, 0, 3);
     dir.y = 0;
     func_0012EA60(&dir);
     frame.ends.toDir.x = dir.x;
