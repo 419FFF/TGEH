@@ -8,7 +8,7 @@ struct Vec3_000863E0 { float x, y, z; };
 struct Vec2_000863E0 { float u, v; };
 struct Mesh_000863E0 { int *data; int unk4; unsigned int count; int unkC; int unk10; Vec3_000863E0 *verts; };
 struct Model_000863E0 { char unk0[0xf8]; Mesh_000863E0 *mesh; int unkFC; int unk100; int unk104; float *heights; Vec2_000863E0 *uv; int unk110; int texture; };
-extern Model_000863E0 *_D_002FDDBC;
+static Model_000863E0 *_D_002FDDBC;
 extern int _D_002FDDC4, _D_002FDDC8, _D_00313B60;
 extern float _D_002FDDD0, _D_002FDDD4;
 extern Vec3_000863E0 _D_00332738;
@@ -34,4 +34,92 @@ static __forceinline void vertex_000863E0(const Vec3_000863E0 *pos, int color, f
     _func_00137A90(u, v);
 }
 
-void func_000863E0(int param_1) { if (param_1 == 1234567) param_1++; }
+void func_000863E0(Model_000863E0 *model)
+{
+    Matrix_000863E0 world;
+    char *node;
+    int opts[21];
+    _D_002FDDBC = model;
+    model->unkFC = _D_002FDDC4;
+    model->unk104 = _D_002FDDC8;
+    _func_001383B0();
+    _func_0012F120(world.m);
+    _func_001364D0(world.m);
+    _func_001100A0(_D_00313B60, &node);
+    int color = _func_00137870(0.0f, 0.0f, 0.0f, 1.0f);
+    Vec3_000863E0 *verts = _D_002FDDBC->mesh->verts;
+    memset(opts, 0, sizeof(opts));
+    opts[0] = 1;
+    opts[1] = 0;
+    opts[2] = _D_002FDDBC->texture;
+    opts[3] = 0;
+    opts[6] = 0;
+    opts[7] = 0;
+    opts[10] = 1;
+    opts[11] = 0;
+    opts[12] = 0;
+    opts[18] = 0;
+    opts[17] = 1;
+    opts[19] = 2;
+    _func_00133F30(opts);
+    _func_001378E0(3, 7);
+    unsigned int i;
+    for (i = 0; i < _D_002FDDBC->mesh->count; i++) {
+        int k = i * 12 + _func_00136F80(node + 0x30, i);
+        for (unsigned int j = 0; j < (unsigned int)_D_002FDDBC->mesh->data[k + 11]; j++) {
+            int n = ((unsigned short *)_D_002FDDBC->mesh->data[k + 10])[j];
+            _D_002FDDBC->heights[n] = _D_002FDDBC->mesh->verts[n].y;
+        }
+        unsigned short *p = (unsigned short *)_D_002FDDBC->mesh->data[k + 8];
+        unsigned int tris = (unsigned int)_D_002FDDBC->mesh->data[k + 9] / 3;
+        for (; tris != 0; tris--) {
+            unsigned short a = *p++;
+            unsigned short b = *p++;
+            unsigned short c = *p++;
+            Vec2_000863E0 *uv = _D_002FDDBC->uv;
+            float ax = _D_002FDDD0 + uv[a].u;
+            float ay = _D_002FDDD4 + uv[a].v;
+            float bx = _D_002FDDD0 + uv[b].u;
+            float by = _D_002FDDD4 + uv[b].v;
+            float cx = _D_002FDDD0 + uv[c].u;
+            float cy = _D_002FDDD4 + uv[c].v;
+            float fx = (float)_func_001313C0(ax);
+            float fy = (float)_func_001313C0(ay);
+            vertex_000863E0(&verts[a], color, ax - fx, ay - fy);
+            vertex_000863E0(&verts[b], color, bx - fx, by - fy);
+            vertex_000863E0(&verts[c], color, cx - fx, cy - fy);
+        }
+    }
+    _func_00137AB0();
+    opts[10] = 1;
+    opts[11] = 1;
+    _func_00133F30(opts);
+    _func_001378E0(3, 7);
+    for (i = 0; i < _D_002FDDBC->mesh->count; i++) {
+        int k = i * 12 + _func_00136F80(node + 0x30, i);
+        for (unsigned int j = 0; j < (unsigned int)_D_002FDDBC->mesh->data[k + 11]; j++) {
+            int n = ((unsigned short *)_D_002FDDBC->mesh->data[k + 10])[j];
+            _D_002FDDBC->heights[n] = _D_002FDDBC->mesh->verts[n].y;
+        }
+        unsigned short *p = (unsigned short *)_D_002FDDBC->mesh->data[k + 8];
+        unsigned int tris = (unsigned int)_D_002FDDBC->mesh->data[k + 9] / 3;
+        for (; tris != 0; tris--) {
+            unsigned short a = *p++;
+            unsigned short b = *p++;
+            unsigned short c = *p++;
+            Vec2_000863E0 *uv = _D_002FDDBC->uv;
+            float ax = uv[a].u * 0.5f + (_D_002FDDD4 + 0.5f);
+            float ay = uv[a].v * 0.5f + (_D_002FDDD0 + 0.5f);
+            float bx = uv[b].u * 0.5f + (_D_002FDDD4 + 0.5f);
+            float by = uv[b].v * 0.5f + (_D_002FDDD0 + 0.5f);
+            float cx = uv[c].u * 0.5f + (_D_002FDDD4 + 0.5f);
+            float cy = uv[c].v * 0.5f + (_D_002FDDD0 + 0.5f);
+            float fx = (float)_func_001313C0(ax);
+            float fy = (float)_func_001313C0(ay);
+            vertex_000863E0(&verts[a], color, ax - fx, ay - fy);
+            vertex_000863E0(&verts[b], color, bx - fx, by - fy);
+            vertex_000863E0(&verts[c], color, cx - fx, cy - fy);
+        }
+    }
+    _func_00137AB0();
+}
