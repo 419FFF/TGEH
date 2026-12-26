@@ -106,11 +106,12 @@ void func_00094CB0(void)
   for (i = j; i != -1; i = D_00306ED0[i].next)
     D_00306ED0[i].life -= D_001D29E0;
   prev = &D_00307BC8;
+  Part (&pool)[100] = D_00306ED0;
   if (j != -1) {
     do {
       i = prev->next;
       q = &D_00306ED0[i];
-      if (D_00306ED0[i].life < D_001D27B8) {
+      if (pool[i].life < D_001D27B8) {
         D_00307B60[i] = 0;
         prev->next = q->next;
       } else
