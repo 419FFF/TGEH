@@ -107,6 +107,8 @@ extern int D_003251A8;
     g(SLOT(D_00314444, i)) = h(m1[15]); \
     sep \
     SLOT(D_00314448, i) = func_00110300(*(int *)(l(SLOT(D_00314418, i)) + 0x2c), &D_001D9338, 0x18);
+#define S1 C1(VOL, INT, VOL, INT, VOL, INT, VOL, INT, VOL)
+#define S2 C2(VOL, INT, VOL, INT, VOL, INT, VOL, INT, VOL, )
 #define ALLC(x, y) \
 { \
   FIRST \
