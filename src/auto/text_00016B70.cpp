@@ -8,6 +8,50 @@
 extern int D_00313B60;
 extern void func_00110060(void*,void*);
 extern int vec3_sub(void*,void*,void*);
+struct Vec3_16B70 { float x, y, z; };
+struct Vec4_16B70 { float x, y, z, w; };
+struct Matrix_16B70 { __declspec(align(16)) float m[16]; };
+
+/* An actor, as far as the falling chandelier code reads it */
+struct Actor_16B70 {
+  char unk_0x00[0xC];
+  char *name;
+  char unk_0x10[2];
+  unsigned char kind;
+  unsigned char unk_0x13;
+  unsigned char unk_0x14;
+  char unk_0x15[0x17];
+  int node;
+  char unk_0x30[0xB8];
+  Vec4_16B70 pos;
+  char unk_0xF8[0x58];
+  Vec3_16B70 hitPos;
+  char unk_0x15C[4];
+  Actor_16B70 *hitBy;
+  char unk_0x164[4];
+  float hitForce;
+  char unk_0x16C[8];
+  char hit;
+  char unk_0x175[3];
+  int hitType;
+};
+
+struct ActorLink_16B70 { ActorLink_16B70 *next; int unk_0x04; Actor_16B70 *actor; };
+
+/* An object about to drop: where it hangs, when it goes and its warning lights */
+struct Dropper_16B70 {
+  Actor_16B70 *actor;
+  float dropTime;
+  int sway;
+  float speed;
+  char unk_0x10[0x14];
+  char dropSound;
+  char unk_0x25[3];
+  int lights[4];
+  int sound;
+  char unk_0x3C;
+  char breaksPillars;
+};
 __declspec(noinline) void func_00016B70(void *p) {
     volatile char frame[0x124];
     void *obj=*(void**)p;
