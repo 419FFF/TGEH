@@ -113,8 +113,16 @@ int stand_in_00044350(int entity)
   __declspec(align(16)) float m[16];
   float target[4];
   float radius;
+#if _MSC_VER >= 1310
+  int state = *(int *)(entity + 0x110);
+  func_00043A40(&radius, state, target);
+  func_0012F120(m, target, entity, state);
+  func_0012F120(m, target, entity, state);
+  *(char *)(entity + 0x174) = 0;
+#else
   func_00043A40(&radius, *(int *)(entity + 0x110), target);
   func_0012F120(m, target);
+#endif
   return radius > m[0];
 }
 
