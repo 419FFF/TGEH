@@ -6285,7 +6285,9 @@
     "offset": 23984,
     "size": 27,
     "relocs": []
-   },
+   }
+  ],
+  "text_00014DD0": [
    {
     "name": "_func_00014DD0",
     "addr": 85456,
