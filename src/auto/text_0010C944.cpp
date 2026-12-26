@@ -298,17 +298,14 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
     *newExtra = *oldExtra;
   }
   busy->Size = (unsigned short) index;
-  freeFlags = (index << 4) - size;
-  busy->unk6[0] = (unsigned char) freeFlags;
+  busy->unk6[0] = (unsigned char) ((index << 4) - size);
   if (freeSize == 0)
   {
-    busy->Size = (unsigned short) index;
     freeFlags &= 0x10;
     busy->Flags |= freeFlags;
-    new_var = index;
     if (!freeFlags)
     {
-      (busy + index)->PreviousSize = (unsigned short) new_var;
+      (busy + busy->Size)->PreviousSize = busy->Size;
     }
     else
     {
