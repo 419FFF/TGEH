@@ -399,16 +399,16 @@ float func_0012EE40(const volatile V3 *a, const V3 *d, const volatile V3 *c)
     return LenSq3(sx, c->y - a->y, c->z - a->z);
   float len2 = LenSq3(d->x, d->y, d->z);
   if (len2 <= dot) {
-    float px = a->x + d->x, py = d->y + a->y, pz = d->z + a->z;
+    float px = a->x + d->x, py = *(const volatile float *)&d->y + a->y, pz = *(const volatile float *)&d->z + *(const float *)&a->z;
     return LenSq3(c->x - px, c->y - py, c->z - pz);
   }
   float t = dot / len2;
   {
     float px = t * d->x + a->x, py = t * d->y + a->y, pz = t * d->z + a->z;
-    dz = c->z - pz;
-    dy = c->y - py;
+    dy = c->z - pz;
+    dz = c->y - py;
     dx = c->x - px;
-    return dy * dy + dz * dz + dx * dx;
+    return dz * dz + dy * dy + dx * dx;
   }
 }
 /* */
