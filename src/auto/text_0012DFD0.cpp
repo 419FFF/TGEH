@@ -17,6 +17,10 @@ struct Vec3e {
     float Dot(const Vec3e &o) const { return x * o.x + y * o.y + z * o.z; }
     float LengthSq() const { return x * x + y * y + z * z; }
 };
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+template<int N> struct Barriers { static __forceinline void Put() { _ReadWriteBarrier(); Barriers<N - 1>::Put(); } };
+template<> struct Barriers<0> { static __forceinline void Put() {} };
 struct S9_0012DFD0 { int a[9]; };
 struct BmpFile_0012DFD0 { unsigned char bfType[2]; unsigned int bfSize; unsigned short bfReserved1; unsigned short bfReserved2; unsigned int bfOffBits; };
 struct BmpInfo_0012DFD0 { unsigned int biSize; int biWidth; int biHeight; int biPlanes; int biBitCount; unsigned int biCompression; unsigned int biSizeImage; int biXPelsPerMeter; int biYPelsPerMeter; unsigned int biClrUsed; unsigned int biClrImportant; };
