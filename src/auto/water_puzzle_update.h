@@ -288,14 +288,11 @@
       f = 0.005f + f;
       D_0031FD18[i] = f;
       if (f > D_001DB3CC) {
-        D_0031FD18[i] = 0.5f;
-        D_0031FDE8[i] = 2;
-        if (i == 0) {
-          LIGHT(D_0031FCEC, D_0031FD68, 1);
-          func_000DEC50(3, 6, 9, 0);
-          FADE_DOOR4();
-          FADE_DOOR5();
-        } else if (i == 1) {
+#ifndef ON1
+#define ON1 D_0031FD18[i] = 0.5f; D_0031FDE8[i] = 2; if (i == 0) { \
+          LIGHT(D_0031FCEC, D_0031FD68, 1); func_000DEC50(3, 6, 9, 0); FADE_DOOR4(); FADE_DOOR5(); } else if (i == 1) {
+#endif
+        ON1
           LIGHT(D_0031FCEE, D_0031FD70, 1);
           FADE_DOOR5();
         } else if (i == 2) {
