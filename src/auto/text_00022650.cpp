@@ -27,57 +27,41 @@ void func_00022650(int param_1)
   return;
 }
 
-void _func_00022680(unsigned int *out, unsigned int *src, int param3, unsigned int param4)
+void _func_00022680(float *out, float *src, float *axis, float angle)
 {
-  int _func_0012EA60(int);
-  int _func_00131270(unsigned int, float *, float *);
-  int _func_0012E8C0(unsigned int *, int);
-  void _func_0012EE00(float *, float *, int);
+  float _func_0012EA60(float *);
+  void _func_00131270(float, float *, float *);
+  float _func_0012E8C0(float *, float *);
+  void _func_0012EE00(float *, float *, float *);
   extern float _D_001D27B8;
-  float *new_var2;
-  float *pf;
+  float proj[3];
+  float cross[3];
+  float rej[3];
+  struct { float sn, cs; } rot;
+  float d;
   int i;
-  int j;
-  long double scale;
-  long double t;
-  long double new_var4;
-  float a;
-  int new_var;
-  float b;
-  float local[9];
-  char *new_var3;
-  _func_0012EA60(param3);
-  _func_00131270(param4, &a, &b);
-  scale = (long double) _func_0012E8C0(src, param3);
+  _func_0012EA60(axis);
+  _func_00131270(angle, &rot.sn, &rot.cs);
+  d = _func_0012E8C0(src, axis);
   i = 0;
-  new_var = *src;
-  new_var4 = (long double) local[0];
-  do
-  {
-    pf = (float *) ((((char *) local) + i) + 12);
-    t = scale * ((long double) (*((float *) (((char *) param3) + i))));
-    i = (j = i + 4);
-    *pf = (float) t;
-    *((float *) ((((char *) local) + i) + 24)) = (float) (((long double) (*((float *) ((((char *) src) + i) + 12)))) - t);
-  }
-  while (j != 12);
-  new_var3 = (char *) out;
-  _func_0012EE00(local, local + 6, param3);
-  if (((((long double) _D_001D27B8) == new_var4) && (((long double) _D_001D27B8) == ((long double) local[1]))) && (((long double) _D_001D27B8) == ((long double) local[2])))
-  {
-    *out = new_var;
+  do {
+    float v = d * axis[i];
+    proj[i] = v;
+    rej[i] = src[i] - v;
+    i++;
+  } while (i != 3);
+  _func_0012EE00(cross, rej, axis);
+  if ((long double)_D_001D27B8 == (long double)cross[0] && (long double)_D_001D27B8 == (long double)cross[1] && (long double)_D_001D27B8 == (long double)cross[2]) {
+    out[0] = src[0];
     out[1] = src[1];
     out[2] = src[2];
     return;
   }
   i = 0;
-  do
-  {
-    i = (j = i + 4);
-    new_var2 = (float *) (((char *) local) + i);
-    *((float *) (new_var3 + i)) = (float) (((((long double) b) * ((long double) (*((float *) ((((char *) local) + i) + 24))))) + (((long double) a) * ((long double) (*new_var2)))) + ((long double) (*((float *) ((((char *) local) + i) + 12)))));
-  }
-  while (j != 12);
+  do {
+    out[i] = rot.cs * rej[i] + rot.sn * cross[i] + proj[i];
+    i++;
+  } while (i != 3);
 }
 
 void func_00022780(int a,int b,int c,int d){int func_00022680(...);int func_0012EE00(...);float func_0012EA60(...);int vec3_sub(...);int vec3_add(...);char tmp[12];func_00022680(a,a,c,d);func_00022680(a+16,a+16,c,d);func_0012EE00(a+32,a,a+16);(void)func_0012EA60(a+32);vec3_sub(tmp,a+48,b);func_00022680(tmp,tmp,c,d);vec3_add(a+48,tmp,b);}
