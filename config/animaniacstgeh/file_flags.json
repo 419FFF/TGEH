@@ -679,8 +679,7 @@
     "/Oy-"
   ],
   "src/auto/text_000BBB90.cpp": [
-    "/Oy-",
-    "-/arch:SSE"
+    "/Oy-"
   ],
   "src/auto/text_000BC190.cpp": [
     "/Oy-"
@@ -704,6 +703,9 @@
     "-/arch:SSE"
   ],
   "src/auto/text_000BF200.cpp": [
+    "/Oy-"
+  ],
+  "src/auto/text_000BF860.cpp": [
     "/Oy-"
   ],
   "src/auto/text_000BFCD0.cpp": [
