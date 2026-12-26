@@ -404,18 +404,22 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
     HeapFreeEntry *newExtra = busy + index - 1;
     *newExtra = *oldExtra;
   }
-  busy->Size = (unsigned short)index;
-  busy->unk6[0] = (unsigned char)((index << 4) - size);
   if (freeSize == 0)
   {
+    busy->Size = (unsigned short)index;
+    busy->unk6[0] = (unsigned char)((index << 4) - size);
+    WEIGH(index)
     busy->Flags |= (freeFlags & 0x10);
     if (!(freeFlags & 0x10))
-      (busy + busy->Size)->PreviousSize = busy->Size;
+      (busy + index)->PreviousSize = (unsigned short)index;
     else
       heap->Segments[busy->SegmentIndex]->LastEntry = busy;
   }
   else
   {
+    busy->Size = (unsigned short)index;
+    busy->unk6[0] = (unsigned char)((index << 4) - size);
+    WEIGH(index & 1)
     split = busy + index;
     split->PreviousSize = (unsigned short)index;
     split->SegmentIndex = busy->SegmentIndex;
