@@ -44,80 +44,49 @@ struct GuardState {
 
 char func_0004F9B0(int param_1, int param_2, unsigned char param_3)
 {
-  int new_var;
-  int func_00131310(...);
-  int new_var2;
-  int func_000A22B0(...);
-  char alt = 0;
-  unsigned int n;
-  unsigned int r;
-  int *v;
-  new_var = 2;
-  if ((param_3 & 0x10) && ((alt = 1, (*((int *) (param_2 + 0x38))) != 0)))
-  {
-    n = 1;
-    if ((*((int *) (param_2 + 0x3c))) != 0)
-    {
-      n = new_var;
-      {
-        n = 3;
+  struct Anims { int unk0[2]; int *normal[3]; int unk14[9]; int *alt[3]; };
+  unsigned int func_00131310(void);
+  int func_000A22B0(int, int, int, int, int, int);
+  Anims *anims = (Anims *)param_2;
+  bool alt = false;
+  unsigned int n = 0;
+
+  if (param_3 & 0x10) {
+    alt = true;
+    if (anims->alt[0]) {
+      n++;
+      if (anims->alt[1]) {
+        n++;
+        if (anims->alt[2])
+          n++;
       }
     }
   }
-  else
-  {
-    if ((*((int *) (param_2 + 8))) == 0)
-    {
-      return 0;
-    }
-    n = 1;
-    if ((*((int *) (param_2 + 0xc))) != 0)
-    {
-      n = 2;
-      if ((*((int *) (param_2 + 0x10))) != 0)
-      {
-        n = 3;
+  if (n == 0) {
+    if (anims->normal[0]) {
+      n++;
+      if (anims->normal[1]) {
+        n++;
+        if (anims->normal[2])
+          n++;
       }
     }
   }
-  v = 0;
-  r = ((unsigned int) func_00131310()) % n;
-  if (alt)
-  {
-    if (r == 0)
-    {
-      v = *((int **) (param_2 + 0x38));
-    }
-    else
-      if (r == 1)
-    {
-      new_var2 = param_2;
-      v = *((int **) (new_var2 + 0x3c));
-    }
-    else
-      if (r == 2)
-    {
-      v = *((int **) (new_var2 + 0x40));
-    }
+  if (n == 0)
+    return 0;
+  int *anim = 0;
+  unsigned int pick = func_00131310() % n;
+  if (alt) {
+    if (pick == 0) anim = anims->alt[0];
+    else if (pick == 1) anim = anims->alt[1];
+    else if (pick == 2) anim = anims->alt[2];
   }
-  if (v == 0)
-  {
-    if (r == 0)
-    {
-      v = *((int **) (param_2 + 8));
-    }
-    else
-      if (r == 1)
-    {
-      v = *((int **) (param_2 + 0xc));
-    }
-    else
-      if (r == new_var)
-    {
-      v = *((int **) (param_2 + 0x10));
-    }
+  if (anim == 0) {
+    if (pick == 0) anim = anims->normal[0];
+    else if (pick == 1) anim = anims->normal[1];
+    else if (pick == 2) anim = anims->normal[2];
   }
-  func_000A22B0(param_1 + 100, 1, v[0], v[1], v[new_var], 0x3e4ccccd);
+  func_000A22B0(param_1 + 0x64, 1, anim[0], anim[1], anim[2], 0x3e4ccccd);
   return 1;
 }
 
