@@ -57,6 +57,10 @@ extern int D_003251A8;
 #define VOL(x) (*(volatile int *)&(x))
 #define INT(x) (*(int *)&(x))
 #define B _ReadWriteBarrier();
+#define P460 P460X(INT, INT, INT, INT)
+#define P460X(a, b, c, d) \
+    a(SLOT(D_00314460, i)) = func_00110300(*(int *)(b(SLOT(D_00314418, i)) + 0x2c), &D_001D9328, 0x18); \
+    c(SLOT(D_0031444C, i)) = func_0009C6A0(d(SLOT(D_00314418, i)), &D_001D9318);
 #define BARRIER_ONE
 #define BARRIER_TWO _ReadWriteBarrier();
 #define ALL(b0, b1, b2, b3, b4) \
