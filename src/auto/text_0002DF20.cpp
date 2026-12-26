@@ -3,6 +3,8 @@
 /* 8 functions from 0x0002DF20 to 0x0002ED28, found by Ghidra. */
 
 struct V3_2E070 { float x, y, z; };
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
 struct V4_2E300 { float x, y, z, w; };
 #define HIT_START_V(kind) \
     memset((void *)(D_00307DF8 + 0x150), 0, 0x2c); \
