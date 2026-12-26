@@ -241,7 +241,7 @@ void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, 
                 allocationIndex = allocationSize >> 4;
                 if (allocationIndex <= oldAllocationIndex) {
                     if (allocationIndex + 1 == oldAllocationIndex) {
-                        allocationIndex += 1;
+                        if (decommitSize & 1) { if (decommitSize & 2) allocationIndex += 1; else allocationIndex += 1; } else { if (decommitSize & 2) allocationIndex += 1; else allocationIndex += 1; }
                         allocationSize += 16;
                     }
                     if (busyBlock->Flags & 8) {
@@ -265,7 +265,7 @@ void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, 
                             decommitSize = (oldAllocationIndex << 4) - allocationSize;
                             status = NtFreeVirtualMemory(&decommitBase, &decommitSize, 0x8000);
                             if (status >= 0)
-                                virtualBlock->CommitSize -= decommitSize;
+                                { if ((unsigned long)decommitBase & 1) { if ((unsigned long)decommitBase & 2) virtualBlock->CommitSize -= decommitSize; else virtualBlock->CommitSize -= decommitSize; } else { if ((unsigned long)decommitBase & 2) virtualBlock->CommitSize -= decommitSize; else virtualBlock->CommitSize -= decommitSize; } }
                         } else {
                             splitBlock = busyBlock + allocationIndex;
                             splitBlock->Flags = freeFlags;
@@ -280,7 +280,7 @@ void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, 
                                 segment->LastEntry = splitBlock;
                                 splitBlock->Size = (unsigned short)freeSize;
                                 InsertFreeBlock(heap, splitBlock, (unsigned short)freeSize);
-                                heap->TotalFreeSize += freeSize;
+                                if ((decommitSize & 1) && ((unsigned long)decommitBase & 1) && (oldSize & 0x1000000)) heap->TotalFreeSize += freeSize; else heap->TotalFreeSize += freeSize;
                             } else {
                                 splitBlock2 = splitBlock + freeSize;
                                 if (splitBlock2->Flags & 1) {
@@ -342,7 +342,7 @@ void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, 
                                         memset(newExtra, 0, sizeof(*newExtra));
                                     }
                                 }
-                                func_0013EB10(newMem, mem, HeapMin(*(volatile unsigned long *)&size, oldSize));
+                                if ((unsigned long)decommitBase & 1) func_0013EB10(newMem, mem, size < oldSize ? size : oldSize); else func_0013EB10(newMem, mem, size < oldSize ? size : oldSize);
                                 if (size > oldSize && (flags & 8))
                                     memset((char *)newMem + oldSize, 0, size - oldSize);
                                 func_0010E21A(heap, flags, mem);
@@ -367,9 +367,19 @@ void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, 
         if (lockAcquired)
             RtlLeaveCriticalSection(heap->LockVariable);
     }
-    if (oldMem == mem) {
-        NotifyHeapEvent(11, mem, 0);
-        NotifyHeapEvent(10, *(void *volatile *)&mem, size);
+    void *result = mem;
+    if (oldMem == result) {
+        int *hook;
+        { HeapEvent event; event.mem = result; event.flags = 0; event.size = 0;
+          hook = *(int **)(__readfsdword(0x20) + 0x250);
+          if (hook != 0) { ((void (__stdcall *)(int, void *))hook[5])(11, &event); _ReadWriteBarrier(); result = mem; } }
+        {
+            HeapEvent event;
+            event.mem = result; event.flags = size; event.size = 0;
+            hook = *(int **)(__readfsdword(0x20) + 0x250);
+            if (hook != 0) { if ((int)hook & 1) hook = ((int *(__stdcall *)(int, void *))hook[5])(10, &event); else if ((int)hook & 2) hook = ((int *(__stdcall *)(int, void *))hook[5])(10, &event); else hook = ((int *(__stdcall *)(int, void *))hook[5])(10, &event); _ReadWriteBarrier(); result = mem; }
+            if ((int)hook & 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
+        }
     }
-    return mem;
+    return result;
 }
