@@ -121,6 +121,31 @@ void func_0012BCF0(XmChannel *);
 void func_0012BD40(XmChannel *, XmSample *, XmModule *);
 void func_0012BE70(XmChannel *, XmSample *);
 
+/* The volume change a retriggered note gets. */
+static __forceinline void XmRetrigVolume(XmChannel *chan)
+{
+  int volume;
+  switch (chan->retrigVolume)
+  {
+    case 1: volume = chan->volume + -1; break;
+    case 2: volume = chan->volume + -2; break;
+    case 3: volume = chan->volume + -4; break;
+    case 4: volume = chan->volume + -8; break;
+    case 5: volume = chan->volume + -16; break;
+    case 6: volume = chan->volume * 2 / 3; break;
+    case 7: volume = chan->volume >> 1; break;
+    case 9: volume = chan->volume + 1; break;
+    case 10: volume = chan->volume + 2; break;
+    case 11: volume = chan->volume + 4; break;
+    case 12: volume = chan->volume + 8; break;
+    case 13: volume = chan->volume + 16; break;
+    case 14: volume = chan->volume * 3 / 2; break;
+    case 15: volume = chan->volume * 2; break;
+    default: return;
+  }
+  chan->volume = volume;
+}
+
 /* How far a note's period moves when it's raised by some semitones. */
 static __forceinline int XmArpeggio(int offset, int note, int finetune)
 {
@@ -170,7 +195,10 @@ void func_0012C8A0(XmModule *mod)
       int k;
       ins = &mod->instruments[chan->instrument];
       k = ins->keymap[chan->note];
-      smp = k < ins->sampleCount ? &ins->samples[k] : 0;
+      if (k < ins->sampleCount)
+        smp = &ins->samples[k];
+      else
+        smp = 0;
     }
     if (smp == 0)
       smp = &D_00331964;
@@ -239,7 +267,7 @@ void func_0012C8A0(XmModule *mod)
     switch (effect)
     {
       case 0:
-        if (note->param)
+        if (note->param > 0)
         {
           switch (mod->tick % 3)
           {
@@ -247,13 +275,13 @@ void func_0012C8A0(XmModule *mod)
               if (mod->flags & 1)
                 chan->periodDelta = hi * 64;
               else
-                chan->periodDelta = func_0012BC90(hi + chan->realNote, smp->finetune) - func_0012BC90(chan->realNote, smp->finetune);
+                chan->periodDelta = XmArpeggio(hi, chan->realNote, smp->finetune);
               break;
             case 2:
               if (mod->flags & 1)
                 chan->periodDelta = lo * 64;
               else
-                chan->periodDelta = func_0012BC90(lo + chan->realNote, smp->finetune) - func_0012BC90(chan->realNote, smp->finetune);
+                chan->periodDelta = XmArpeggio(lo, chan->realNote, smp->finetune);
               break;
           }
           chan->flags |= 1;
@@ -261,7 +289,7 @@ void func_0012C8A0(XmModule *mod)
         break;
       case 1:
         chan->periodDelta = 0;
-        chan->period -= chan->portaUp * 4;
+        chan->period -= chan->portaUp << 2;
         if (chan->period < 0x38)
           chan->period = 0x38;
         chan->flags |= 1;
@@ -375,24 +403,27 @@ void func_0012C8A0(XmModule *mod)
         {
           if (chan->retrigVolume)
           {
+            int volume;
             switch (chan->retrigVolume)
             {
-              case 1: chan->volume -= 1; break;
-              case 2: chan->volume -= 2; break;
-              case 3: chan->volume -= 4; break;
-              case 4: chan->volume -= 8; break;
-              case 5: chan->volume -= 16; break;
-              case 6: chan->volume = chan->volume * 2 / 3; break;
-              case 7: chan->volume >>= 1; break;
-              case 8: break;
-              case 9: chan->volume += 1; break;
-              case 10: chan->volume += 2; break;
-              case 11: chan->volume += 4; break;
-              case 12: chan->volume += 8; break;
-              case 13: chan->volume += 16; break;
-              case 14: chan->volume = chan->volume * 3 / 2; break;
-              case 15: chan->volume *= 2; break;
+              case 1: volume = chan->volume - 1; break;
+              case 2: volume = chan->volume - 2; break;
+              case 3: volume = chan->volume - 4; break;
+              case 4: volume = chan->volume - 8; break;
+              case 5: volume = chan->volume - 16; break;
+              case 6: volume = chan->volume * 2 / 3; break;
+              case 7: volume = chan->volume >> 1; break;
+              case 8: volume = chan->volume; break;
+              case 9: volume = chan->volume + 1; break;
+              case 10: volume = chan->volume + 2; break;
+              case 11: volume = chan->volume + 4; break;
+              case 12: volume = chan->volume + 8; break;
+              case 13: volume = chan->volume + 16; break;
+              case 14: volume = chan->volume * 3 / 2; break;
+              case 15: volume = chan->volume * 2; break;
+              default: volume = chan->volume; break;
             }
+            chan->volume = volume;
             if (chan->volume > 0x40)
               chan->volume = 0x40;
             if (chan->volume < 0)
