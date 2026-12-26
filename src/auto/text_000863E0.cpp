@@ -9,8 +9,9 @@ struct Vec2_000863E0 { float u, v; };
 struct Mesh_000863E0 { int *data; int unk4; unsigned int count; int unkC; int unk10; Vec3_000863E0 *verts; };
 struct Model_000863E0 { char unk0[0xf8]; Mesh_000863E0 *mesh; int unkFC; int unk100; int unk104; float *heights; Vec2_000863E0 *uv; int unk110; int texture; };
 static Model_000863E0 *_D_002FDDBC;
-extern int _D_002FDDC4, _D_002FDDC8, _D_00313B60;
-extern float _D_002FDDD0, _D_002FDDD4;
+static int _D_002FDDC4, _D_002FDDC8;
+extern int _D_00313B60;
+static float _D_002FDDD0, _D_002FDDD4;
 extern Vec3_000863E0 _D_00332738;
 void _func_001383B0(void);
 void _func_0012F120(float *);
@@ -83,22 +84,21 @@ void func_000863E0(Model_000863E0 *model)
         }
         unsigned short *p = (unsigned short *)_D_002FDDBC->mesh->data[k + 8];
         unsigned int tris = (unsigned int)_D_002FDDBC->mesh->data[k + 9] / 3;
-        for (; tris != 0; tris--) {
+        for (unsigned int t = 0; t < tris; t++) {
             unsigned short a = *p++;
             unsigned short b = *p++;
             unsigned short c = *p++;
-            Vec2_000863E0 *uv = _D_002FDDBC->uv;
-            float ax = _D_002FDDD0 + uv[a].u;
-            float ay = _D_002FDDD4 + uv[a].v;
-            float bx = _D_002FDDD0 + uv[b].u;
-            float by = _D_002FDDD4 + uv[b].v;
-            float cx = _D_002FDDD0 + uv[c].u;
-            float cy = _D_002FDDD4 + uv[c].v;
+            float ax = _D_002FDDD0 + _D_002FDDBC->uv[a].u;
+            float ay = _D_002FDDD4 + _D_002FDDBC->uv[a].v;
+            float bx = _D_002FDDD0 + _D_002FDDBC->uv[b].u;
+            float by = _D_002FDDD4 + _D_002FDDBC->uv[b].v;
+            float cx = _D_002FDDD0 + _D_002FDDBC->uv[c].u;
+            float cy = _D_002FDDD4 + _D_002FDDBC->uv[c].v;
             float fx = (float)_func_001313C0(ax);
             float fy = (float)_func_001313C0(ay);
-            vertex_000863E0(&verts[a], color, ax - fx, ay - fy);
-            vertex_000863E0(&verts[b], color, bx - fx, by - fy);
-            vertex_000863E0(&verts[c], color, cx - fx, cy - fy);
+            vert_000863E0(verts[a], color, ax - fx, ay - fy);
+            vert_000863E0(verts[b], color, bx - fx, by - fy);
+            vert_000863E0(verts[c], color, cx - fx, cy - fy);
         }
     }
     _func_00137AB0();
@@ -114,22 +114,21 @@ void func_000863E0(Model_000863E0 *model)
         }
         unsigned short *p = (unsigned short *)_D_002FDDBC->mesh->data[k + 8];
         unsigned int tris = (unsigned int)_D_002FDDBC->mesh->data[k + 9] / 3;
-        for (; tris != 0; tris--) {
+        for (unsigned int t = 0; t < tris; t++) {
             unsigned short a = *p++;
             unsigned short b = *p++;
             unsigned short c = *p++;
-            Vec2_000863E0 *uv = _D_002FDDBC->uv;
-            float ax = uv[a].u * 0.5f + (_D_002FDDD4 + 0.5f);
-            float ay = uv[a].v * 0.5f + (_D_002FDDD0 + 0.5f);
-            float bx = uv[b].u * 0.5f + (_D_002FDDD4 + 0.5f);
-            float by = uv[b].v * 0.5f + (_D_002FDDD0 + 0.5f);
-            float cx = uv[c].u * 0.5f + (_D_002FDDD4 + 0.5f);
-            float cy = uv[c].v * 0.5f + (_D_002FDDD0 + 0.5f);
+            float ax = _D_002FDDBC->uv[a].u * 0.5f + (_D_002FDDD4 + 0.5f);
+            float ay = _D_002FDDBC->uv[a].v * 0.5f + (_D_002FDDD0 + 0.5f);
+            float bx = _D_002FDDBC->uv[b].u * 0.5f + (_D_002FDDD4 + 0.5f);
+            float by = _D_002FDDBC->uv[b].v * 0.5f + (_D_002FDDD0 + 0.5f);
+            float cx = _D_002FDDBC->uv[c].u * 0.5f + (_D_002FDDD4 + 0.5f);
+            float cy = _D_002FDDBC->uv[c].v * 0.5f + (_D_002FDDD0 + 0.5f);
             float fx = (float)_func_001313C0(ax);
             float fy = (float)_func_001313C0(ay);
-            vertex_000863E0(&verts[a], color, ax - fx, ay - fy);
-            vertex_000863E0(&verts[b], color, bx - fx, by - fy);
-            vertex_000863E0(&verts[c], color, cx - fx, cy - fy);
+            vert_000863E0(verts[a], color, ax - fx, ay - fy);
+            vert_000863E0(verts[b], color, bx - fx, by - fy);
+            vert_000863E0(verts[c], color, cx - fx, cy - fy);
         }
     }
     _func_00137AB0();
