@@ -146,26 +146,47 @@ static __forceinline void XmRetrigVolume(XmChannel *chan)
   chan->volume = volume;
 }
 
-static __forceinline int XmRetrig(int kind, int volume)
+static __forceinline int XmRetrig(XmChannel *chan)
 {
-  switch (kind)
+  switch (chan->retrigVolume)
   {
-    case 1: return volume - 1;
-    case 2: return volume - 2;
-    case 3: return volume - 4;
-    case 4: return volume - 8;
-    case 5: return volume - 16;
-    case 6: return volume * 2 / 3;
-    case 7: return volume >> 1;
-    case 9: return volume + 1;
-    case 10: return volume + 2;
-    case 11: return volume + 4;
-    case 12: return volume + 8;
-    case 13: return volume + 16;
-    case 14: return volume * 3 / 2;
-    case 15: return volume * 2;
+    case 1: return chan->volume - 1;
+    case 2: return chan->volume - 2;
+    case 3: return chan->volume - 4;
+    case 4: return chan->volume - 8;
+    case 5: return chan->volume - 16;
+    case 6: return chan->volume * 2 / 3;
+    case 7: return chan->volume >> 1;
+    case 9: return chan->volume + 1;
+    case 10: return chan->volume + 2;
+    case 11: return chan->volume + 4;
+    case 12: return chan->volume + 8;
+    case 13: return chan->volume + 16;
+    case 14: return chan->volume * 3 / 2;
+    case 15: return chan->volume * 2;
   }
-  return volume;
+  return chan->volume;
+}
+static __forceinline void XmRetrigP(XmChannel *chan)
+{
+  int *volume = &chan->volume;
+  switch (chan->retrigVolume)
+  {
+    case 1: *volume -= 1; break;
+    case 2: *volume -= 2; break;
+    case 3: *volume -= 4; break;
+    case 4: *volume -= 8; break;
+    case 5: *volume -= 16; break;
+    case 6: *volume = *volume * 2 / 3; break;
+    case 7: *volume >>= 1; break;
+    case 9: *volume += 1; break;
+    case 10: *volume += 2; break;
+    case 11: *volume += 4; break;
+    case 12: *volume += 8; break;
+    case 13: *volume += 16; break;
+    case 14: *volume = *volume * 3 / 2; break;
+    case 15: *volume *= 2; break;
+  }
 }
 static __forceinline void XmRetrigU(XmChannel *chan)
 {
