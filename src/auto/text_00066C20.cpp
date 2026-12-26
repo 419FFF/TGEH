@@ -15,19 +15,6 @@ static __forceinline float EaseOut(float v)
     return 1.0f - v;
 }
 
-static inline double EaseOutD(double v)
-{
-    if (v > 1.0f)
-        v = 1.0f;
-    else if (v < 0.0f)
-        v = 0.0f;
-    v = 1.0f - v;
-    v = v * v;
-    return 1.0f - v;
-}
-
-struct NameBuffer { char text[32]; };
-
 #pragma optimize("y", on)
 extern float D_001D27B0, D_00329234, D_002F7790, D_002F7788, D_001D4210, D_002F77A4, D_002F7780, D_001D5724, D_001D29E0, D_001D27B8;
 void func_00066C20(void)
