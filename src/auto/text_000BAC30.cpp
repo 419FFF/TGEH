@@ -119,15 +119,27 @@ void func_000BAC30(EventBA3A0 *event)
     D_00314338.karts[D_00314338.current].dragged = 1;
   func_000BAAF0(D_00314338.current, event->source->id != D_00314338.player);
   hit = -1;
-  for (i = 0; i < 4; i++) {
-    if (event->source->id == D_00314338.karts[i].id)
+  i = 0;
+  int target = event->source->id;
+  int *id = &D_00314338.karts[0].id;
+  do {
+    if (target == *id)
       hit = i;
-  }
+    id += sizeof(KartBA3A0) / 4;
+    i++;
+  } while ((int)id < (int)&D_00314338.karts[4].id);
   if (hit != -1)
     func_000BAB70(D_00314338.current, hit);
   for (i = 0; i < 4; i++) {
-    if (event->source->id == D_00314338.karts[i].id)
-      HitKart(i, 1);
+    KartBA3A0 *kart = &D_00314338.karts[i];
+    if (event->source->id == kart->id && !kart->hitTimer) {
+      extern int D_001D91D4;
+      int func_001031C0(...), func_00103990(...);
+      kart->vel.x *= 0.9f;
+      kart->hitTimer = 1.0f;
+      kart->vel.z *= 0.9f;
+      func_00103990(func_001031C0(D_00314338.karts[D_00314338.current].id, &D_001D91D4), 0);
+    }
   }
 }
 
