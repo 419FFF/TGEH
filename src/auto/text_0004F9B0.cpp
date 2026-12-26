@@ -2,48 +2,122 @@
 #include "common.h"
 #include "ghidra.h"
 
+struct GuardVec { float x, y, z; };
+struct GuardMatrix { float m[16]; };
+struct GuardAnim { int start, end; float rate; };
+struct GuardPath { char pad0[0x600]; int step; char pad604[4]; GuardVec dir; };
+struct GuardObject {
+  char pad0[0x10];
+  unsigned char flags;
+  char pad11[0x1b];
+  int model;
+  char pad30[0x34];
+  char anim[0x84];
+  GuardVec pos;
+  char padF4[0x80];
+  char shadow;
+};
+struct GuardState {
+  int pad0;
+  GuardAnim *idleAnim;
+  char pad8[0x40];
+  GuardAnim *walkAnim;
+  float *speed;
+  char pad50[0x18];
+  GuardPath *path;
+  char pad6C[0xc];
+  float waitRange, waitMin;
+  char pad80[8];
+  float turnRate;
+  char pad8C[0xc];
+  int state;
+  char pad9C[0x91];
+  char fastTurn;
+  char pad12E[2];
+  float targetHeading;
+  int pad134;
+  GuardVec goal;
+  GuardVec offset;
+  float timer, wait;
+  float heading;
+};
+
 char func_0004F9B0(int param_1, int param_2, unsigned char param_3)
 {
+  int new_var;
   int func_00131310(...);
+  int new_var2;
   int func_000A22B0(...);
   char alt = 0;
-  unsigned int n = 0;
+  unsigned int n;
   unsigned int r;
   int *v;
-  if (param_3 & 0x10) {
-    alt = 1;
-    if (*(int *)(param_2 + 0x38) != 0) {
-      n = 1;
-      if (*(int *)(param_2 + 0x3c) != 0) {
-        n = 2;
-        if (*(int *)(param_2 + 0x40) != 0)
-          n = 3;
+  new_var = 2;
+  if ((param_3 & 0x10) && ((alt = 1, (*((int *) (param_2 + 0x38))) != 0)))
+  {
+    n = 1;
+    if ((*((int *) (param_2 + 0x3c))) != 0)
+    {
+      n = new_var;
+      {
+        n = 3;
       }
     }
   }
-  if (n == 0) {
-    if (*(int *)(param_2 + 8) == 0)
+  else
+  {
+    if ((*((int *) (param_2 + 8))) == 0)
+    {
       return 0;
+    }
     n = 1;
-    if (*(int *)(param_2 + 0xc) != 0) {
+    if ((*((int *) (param_2 + 0xc))) != 0)
+    {
       n = 2;
-      if (*(int *)(param_2 + 0x10) != 0)
+      if ((*((int *) (param_2 + 0x10))) != 0)
+      {
         n = 3;
+      }
     }
   }
   v = 0;
-  r = (unsigned int)func_00131310() % n;
-  if (alt) {
-    if (r == 0) v = *(int **)(param_2 + 0x38);
-    else if (r == 1) v = *(int **)(param_2 + 0x3c);
-    else if (r == 2) v = *(int **)(param_2 + 0x40);
+  r = ((unsigned int) func_00131310()) % n;
+  if (alt)
+  {
+    if (r == 0)
+    {
+      v = *((int **) (param_2 + 0x38));
+    }
+    else
+      if (r == 1)
+    {
+      new_var2 = param_2;
+      v = *((int **) (new_var2 + 0x3c));
+    }
+    else
+      if (r == 2)
+    {
+      v = *((int **) (new_var2 + 0x40));
+    }
   }
-  if (v == 0) {
-    if (r == 0) v = *(int **)(param_2 + 8);
-    else if (r == 1) v = *(int **)(param_2 + 0xc);
-    else if (r == 2) v = *(int **)(param_2 + 0x10);
+  if (v == 0)
+  {
+    if (r == 0)
+    {
+      v = *((int **) (param_2 + 8));
+    }
+    else
+      if (r == 1)
+    {
+      v = *((int **) (param_2 + 0xc));
+    }
+    else
+      if (r == new_var)
+    {
+      v = *((int **) (param_2 + 0x10));
+    }
   }
-  func_000A22B0(param_1 + 100, 1, v[0], v[1], v[2], 0x3e4ccccd);
+  func_000A22B0(param_1 + 100, 1, v[0], v[1], v[new_var], 0x3e4ccccd);
   return 1;
 }
 
