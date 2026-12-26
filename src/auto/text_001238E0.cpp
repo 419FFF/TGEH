@@ -310,7 +310,7 @@ void _func_00123F90(ShadowSlot *s)
       D_0032F72C = none;
       D_0032F730 = (char)none;
       D_0032F71C = 0x40;
-      D_0032F714 = none;
+      D_0032F710.count = none;
       *(int *)&D_0032F73C = none;
       *(int *)&D_0032F738 = none;
       *(int *)&D_0032F734 = none;
@@ -322,7 +322,9 @@ void _func_00123F90(ShadowSlot *s)
       items[num] = none;
       mtx.d[13] = py;
       mtx.d[14] = pz;
-      for (unsigned int j = 0; j < num;) {
+      unsigned int j = 0;
+      if (j < num) {
+       do {
         if (items[j]) {
           func_0011FED0(items[j], hit);
           int item = items[j];
@@ -336,9 +338,11 @@ void _func_00123F90(ShadowSlot *s)
           }
         }
         j++;
+       } while (j < num);
+       none = D_0032F710.count;
       }
-      if (D_0032F710.count > 0)
-        func_001238E0((float *)D_0032F710.buffer, D_0032F710.count, (float *)&dir, 0, s);
+      if ((unsigned int)none > 0)
+        func_001238E0((float *)D_0032F710.buffer, none, (float *)&dir, 0, s);
       D_0032F710.active = 0;
     }
     if (s->verts) {
