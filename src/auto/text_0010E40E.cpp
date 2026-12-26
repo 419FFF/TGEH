@@ -162,7 +162,10 @@ static __forceinline void NotifyHeapEvent(int type, void *mem, unsigned long siz
     if (hook != 0)
         ((void (__stdcall *)(int, void *))hook[5])(type, &event);
 }
-struct HeapDecommit { void *base; unsigned long size; };
+static __forceinline unsigned long HeapMin(unsigned long a, unsigned long b)
+{
+    return a < b ? a : b;
+}
 void *__stdcall func_0010E40E(void *heapHandle, unsigned long flags, void *mem, unsigned long size)
 {
     Heap *heap = (Heap *)heapHandle;
