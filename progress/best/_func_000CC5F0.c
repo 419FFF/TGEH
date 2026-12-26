@@ -1,4 +1,4 @@
-/* _func_000CC5F0: the closest attempt so far, 97.0% match, by claude-opus-5-6-low-2; it belongs in src/auto/text_000CBAB0.cpp */
+/* _func_000CC5F0: the closest attempt so far, 97.3% match, by claude-opus-5-6-low-4; it belongs in src/auto/text_000CBAB0.cpp */
 
 char _func_000CC5F0(float *out)
 {
@@ -20,14 +20,16 @@ char _func_000CC5F0(float *out)
     for (lo = 0, hi = 1; hi < 10; lo -= 3, hi += 3) {
         for (i = lo; i < hi; i += 3) {
             for (j = lo; j < hi; j += 3) {
-                float x = ((i + D_0031AA0C) * 0.003125f - 1.0f) / *(float *)(cam + 0xe4);
+                float sx = (i + D_0031AA0C) * 0.003125f;
+                p[2] = 1.0f;
+                q[2] = 10000.0f;
+                p[0] = sx;
+                float x = (sx - 1.0f) / *(float *)(cam + 0xe4);
                 float y = (1.0f - (j + D_0031AA10) * 0.004166667f) / *(float *)(cam + 0xe8);
                 p[0] = x;
                 p[1] = y;
-                p[2] = 1.0f;
                 q[0] = x * 10000.0f;
                 q[1] = y * 10000.0f;
-                q[2] = 10000.0f;
                 _func_0012F7A0(p, &m1);
                 _func_0012F7A0(q, &m1);
                 _func_00110060(*(int *)(D_00318D10 + 0x2c), &m2);

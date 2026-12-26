@@ -317,7 +317,7 @@ void func_0001F710(EnemyObject *obj)
     }
     break;
   case 0x81:
-    obj->vanishing = 1;
+    obj->flags |= 0x80;
     func_000A1D10(s->vanish, 1, 0, 0xffff, 24.0f, 0.2f);
     func_000120B0(obj->fader, (float)(*s->vanish->clip)->frames * (1.0f / 24.0f), 0, 0);
     s->state = 0x82;

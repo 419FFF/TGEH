@@ -100,8 +100,7 @@ void func_0009BF40(int o)
     extern char D_001D3CC4;
     struct __declspec(align(16)) Vec4 { float x, y, z, w; };
     struct __declspec(align(16)) Mat { float m[16]; };
-    struct Box { Mat matrix; int unk40; int type; float center[3]; float extent[3]; char unk60[0x10]; };
-    struct Model { char unk0[0x24]; unsigned int count; Box *boxes; };
+    struct Model { char unk0[0x24]; unsigned int count; float *boxes; };
     Vec4 corner;
     Vec4 lo;
     Vec4 hi;
@@ -123,22 +122,16 @@ void func_0009BF40(int o)
     case 4:
         model = *(Model **)(o + 0x1c);
         for (i = 0; i < model->count; i++) {
-            if (model->boxes[i].type == 3) {
+            if (((int *)model->boxes)[i * 28 + 17] == 3) {
                 corner.w = 1.0f;
                 for (k = 0; k < 8; k++) {
-                    if (k & 1)
-                        corner.x = model->boxes[i].extent[0] + model->boxes[i].center[0];
-                    else
-                        corner.x = model->boxes[i].center[0] - model->boxes[i].extent[0];
-                    if (k & 2)
-                        corner.y = model->boxes[i].extent[1] + model->boxes[i].center[1];
-                    else
-                        corner.y = model->boxes[i].center[1] - model->boxes[i].extent[1];
-                    if (k & 4)
-                        corner.z = model->boxes[i].extent[2] + model->boxes[i].center[2];
-                    else
-                        corner.z = model->boxes[i].center[2] - model->boxes[i].extent[2];
-                    func_0012F7A0(&corner, &model->boxes[i]);
+                    corner.x = (k & 1) ? model->boxes[i * 28 + 21] + model->boxes[i * 28 + 18]
+                                       : model->boxes[i * 28 + 18] - model->boxes[i * 28 + 21];
+                    corner.y = (k & 2) ? model->boxes[i * 28 + 22] + model->boxes[i * 28 + 19]
+                                       : model->boxes[i * 28 + 19] - model->boxes[i * 28 + 22];
+                    corner.z = (k & 4) ? model->boxes[i * 28 + 23] + model->boxes[i * 28 + 20]
+                                       : model->boxes[i * 28 + 20] - model->boxes[i * 28 + 23];
+                    func_0012F7A0(&corner, &model->boxes[i * 28]);
                     if (hi.x < corner.x)
                         hi.x = corner.x;
                     if (hi.y < corner.y)

@@ -41,8 +41,9 @@ void func_00037220(int a, int* s)
     float* timers = (float*)(s + 0xcb);
     struct Timer { float t; } off;
     memset(&off, 0, sizeof(off));
-    for (int j = 0; j < 10; j++)
+    for (int j = 0; j < 9; j++)
         ((Timer*)timers)[j] = off;
+    timers[9] = timers[8];
     s[200] = s[0x104];
     s[0xca] = func_00110300(*(int*)(a + 0x2c), &D_001D3BC4, 0);
     func_00110330(s[0xca], 1);
@@ -77,6 +78,7 @@ void func_00037220(int a, int* s)
         char (&m3)[64] = f.targetMatrix, (&m1)[64] = f.actorMatrix, (&m2)[64] = f.otherMatrix, (&m4)[64] = f.itemMatrix;
         Vec4i &pos = f.pos, &c = f.target, &g = f.self, &d1 = f.local, &d2 = f.otherPos, &d3 = f.itemPos, &r = f.local;
         Best hit;
+        int o;
         V3* t = object_get_property(a, &D_001D4364, 0);
         s[0xc9] = 0;
         anim_play((char*)a + 100, 1, t->x, t->y, t->z, 0x3e4ccccd);
@@ -124,7 +126,7 @@ void func_00037220(int a, int* s)
                 }
                 Vec4i* q = e->item;
                 if (q != 0) {
-                    int o = e->actor;
+                    o = e->actor;
                     func_00110060((int)q, m4);
                     d3.x = q->x;
                     d3.y = q->y;
@@ -159,8 +161,8 @@ void func_00037220(int a, int* s)
             func_0012F7A0(&g, s + 4);
             vec3_sub(&r, &c, &g);
             *(float*)&r.y = 0.0f;
-            float angle = func_00047510(r.x, r.z);
-            float diff = func_00012070(*(int*)&angle, s[199]);
+            *(float*)&o = func_00047510(r.x, r.z);
+            float diff = func_00012070(o, s[199]);
             if (func_00131210(*(int*)&diff) > 1.0472f) {
                 hit.obj = 0;
                 hit.vec = 0;

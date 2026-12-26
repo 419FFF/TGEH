@@ -15,12 +15,10 @@ void func_0011F270(int *s, float t, float *pos, float *dir)
    if(t>(float)(count-1)) t=(float)(count-1);
  }
  int n=func_001313C0(t);
- if(n) _ReadWriteBarrier(); else _ReadWriteBarrier();
- if(n) _ReadWriteBarrier(); else _ReadWriteBarrier();
  t=t-(float)n;
- int i;
- int a=n-1,b=n+1,c=n+2;
+ int a=n-1,i,b=n+1,c=n+2;
  if(!*(char*)(s+2)) {
+ i=n;
  if(a<0)a=0;
  if(b>count-1)b=count-1;
  if(c>count-1)c=count-1;
@@ -29,15 +27,18 @@ void func_0011F270(int *s, float t, float *pos, float *dir)
  if(a<0)a+=count;if(i<0)i+=count;if(b<0)b+=count;if(c<0)c+=count;
  }
  if(pos){
- int bb=b*4,ii=i*4,aa=a*4,cc=c*4;
+ int bb=b*4,aa=a*4,cc=c*4,ii=i*4;
  float t2=t*t,t3=t*t2;
- float wa=(t3+t3)-t2*3.0f+1.0f;
- float wb=t2*3.0f-(t3+t3);
+ float w[2];
+ float &wa=w[0],&wb=w[1];
+ wa=(t3+t3)-t2*3.0f+1.0f;
+ wb=t2*3.0f-(t3+t3);
  float wc=t3-(t2+t2)+t;
  float wd=t3-t2;
  pos[0]=((((float*)s[1])[bb+0]-((float*)s[1])[aa+0])*wc+(((float*)s[1])[cc+0]-((float*)s[1])[ii+0])*wd)*0.5f+wb*((float*)s[1])[bb+0]+wa*((float*)s[1])[ii+0];
 pos[1]=((((float*)s[1])[bb+1]-((float*)s[1])[aa+1])*wc+(((float*)s[1])[cc+1]-((float*)s[1])[ii+1])*wd)*0.5f+wb*((float*)s[1])[bb+1]+wa*((float*)s[1])[ii+1];
 pos[2]=((((float*)s[1])[bb+2]-((float*)s[1])[aa+2])*wc+(((float*)s[1])[cc+2]-((float*)s[1])[ii+2])*wd)*0.5f+wa*((float*)s[1])[ii+2]+wb*((float*)s[1])[bb+2];
+ _ReadWriteBarrier();
  pos[3]=0;
  }
  if(dir){
@@ -51,6 +52,7 @@ pos[2]=((((float*)s[1])[bb+2]-((float*)s[1])[aa+2])*wc+(((float*)s[1])[cc+2]-((f
  dir[0]=((((float*)s[1])[bb+0]-((float*)s[1])[aa+0])*wc+(((float*)s[1])[cc+0]-((float*)s[1])[ii+0])*wd)*0.5f+wb*((float*)s[1])[bb+0]+wa*((float*)s[1])[ii+0];
 dir[1]=((((float*)s[1])[bb+1]-((float*)s[1])[aa+1])*wc+(((float*)s[1])[cc+1]-((float*)s[1])[ii+1])*wd)*0.5f+wb*((float*)s[1])[bb+1]+wa*((float*)s[1])[ii+1];
 dir[2]=((((float*)s[1])[bb+2]-((float*)s[1])[aa+2])*wc+(((float*)s[1])[cc+2]-((float*)s[1])[ii+2])*wd)*0.5f+wb*((float*)s[1])[bb+2]+wa*((float*)s[1])[ii+2];
+ _ReadWriteBarrier();
  dir[3]=0;
  }
 }

@@ -1,11 +1,10 @@
-/* _func_0010CCFF@20: the closest attempt so far, 90.9% match, by deep-permuter; it belongs in src/auto/text_0010C944.cpp */
+/* _func_0010CCFF@20: the closest attempt so far, 96.6% match, by deep-permuter; it belongs in src/auto/text_0010C944.cpp */
 
 unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeEntry *busy, unsigned long size, unsigned long index)
 {
-  unsigned char freeFlags;
   unsigned char entryFlags;
   unsigned char new_var;
-  unsigned char unusedByte;
+  unsigned char freeFlags;
   unsigned long freeSize;
   unsigned long oldSize;
   HeapFreeEntry *freeBlock;
@@ -27,6 +26,7 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
     if (freeBlock == 0)
     {
       return 0;
+      freeSize = 0;
     }
     freeSize >>= 4;
     freeBlock = (HeapFreeEntry *) func_0010C944(heap, freeBlock, &freeSize, 0);
@@ -42,11 +42,14 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
   else
   {
     freeFlags = freeBlock->Flags;
-    if (freeFlags & 1)
+    if (1)
     {
-      return 0;
+      if (freeFlags & 1)
+      {
+        return 0;
+      }
+      freeSize = busy->Size + freeBlock->Size;
     }
-    freeSize = freeBlock->Size + busy->Size;
     if (freeSize < index)
     {
       return 0;
@@ -54,27 +57,30 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
     RemoveHeapFreeEntry(heap, freeBlock);
     heap->TotalFreeSize -= freeBlock->Size;
   }
+  freeSize -= index;
   oldSize = (busy->Size << 4) - busy->unk6[0];
-  if ((freeSize -= index) <= 2)
+  if (freeSize <= 2)
   {
     index += freeSize;
-    freeSize = 0;
   }
   if (entryFlags & 2)
   {
-    oldExtra = (busy + busy->Size) - 1;
+    oldExtra = (busy + (*((volatile unsigned short *) (&busy->Size)))) - 1;
     newExtra = (busy + index) - 1;
     *newExtra = *oldExtra;
   }
   busy->Size = (unsigned short) index;
-  busy->unk6[0] = (unsigned char) ((((unsigned char) index) << 4) - ((unsigned char) size));
+  freeFlags = (index << 4) - size;
+  busy->unk6[0] = (unsigned char) freeFlags;
   if (freeSize == 0)
   {
-    new_var = freeFlags;
-    busy->Flags |= new_var & 0x10;
-    if (!(new_var & 0x10))
+    busy->Size = (unsigned short) index;
+    freeFlags &= 0x10;
+    busy->Flags |= freeFlags;
+    new_var = index;
+    if (!freeFlags)
     {
-      (busy + busy->Size)->PreviousSize = busy->Size;
+      (busy + index)->PreviousSize = (unsigned short) new_var;
     }
     else
     {
@@ -86,47 +92,52 @@ unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeE
     split = busy + index;
     split->PreviousSize = (unsigned short) index;
     split->SegmentIndex = busy->SegmentIndex;
-    if (new_var & 0x10)
+    if (freeFlags & 0x10)
     {
-      heap->Segments[split->SegmentIndex]->LastEntry = split;
-      split->Flags = new_var;
-      split->Size = (unsigned short) freeSize;
-      InsertHeapFreeEntry(heap, split, (unsigned short) freeSize);
-      heap->TotalFreeSize += freeSize;
-    }
-    else
-      if ((split2 = split + freeSize)->Flags & 1)
-    {
-      split->Flags = new_var & 0xef;
-      split->Size = (unsigned short) freeSize;
-      (split + freeSize)->PreviousSize = (unsigned short) freeSize;
-      InsertHeapFreeEntry(heap, split, (unsigned short) freeSize);
-      heap->TotalFreeSize += freeSize;
-    }
-    else
-    {
-      freeFlags = split2->Flags;
-      RemoveHeapFreeEntry(heap, split2);
-      heap->TotalFreeSize -= split2->Size;
-      freeSize += split2->Size;
+      heap->Segments[new_var = split->SegmentIndex]->LastEntry = split;
       split->Flags = freeFlags;
-      if (freeSize <= ((unsigned long) (&D_0000FF00)))
+      split->Size = (unsigned short) freeSize;
+      InsertHeapFreeBlock(heap, split, freeSize);
+      ;
+      heap->TotalFreeSize += freeSize;
+    }
+    else
+    {
+      split2 = split + freeSize;
+      if (split2->Flags & 1)
       {
+        split->Flags = freeFlags & (~0x10);
         split->Size = (unsigned short) freeSize;
-        if (!(freeFlags & 0x10))
-        {
-          (split + freeSize)->PreviousSize = (unsigned short) freeSize;
-        }
-        else
-        {
-          heap->Segments[split->SegmentIndex]->LastEntry = split;
-        }
-        InsertHeapFreeEntry(heap, split, (unsigned short) freeSize);
+        (split + freeSize)->PreviousSize = (unsigned short) freeSize;
+        InsertHeapFreeBlock(heap, split, freeSize);
         heap->TotalFreeSize += freeSize;
       }
       else
       {
-        func_0010CBE9(heap, split, freeSize);
+        freeFlags = split2->Flags;
+        new_var = new_var;
+        RemoveHeapFreeEntry(heap, split2);
+        heap->TotalFreeSize -= split2->Size;
+        freeSize += split2->Size;
+        split->Flags = freeFlags;
+        if (freeSize <= 0xff00)
+        {
+          split->Size = (unsigned short) freeSize;
+          if (!(freeFlags & 0x10))
+          {
+            (split + freeSize)->PreviousSize = (unsigned short) freeSize;
+          }
+          else
+          {
+            heap->Segments[new_var]->LastEntry = split;
+          }
+          InsertHeapFreeBlock(heap, split, freeSize);
+          heap->TotalFreeSize += freeSize;
+        }
+        else
+        {
+          func_0010CBE9(heap, split, freeSize);
+        }
       }
     }
   }

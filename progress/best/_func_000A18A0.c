@@ -1,4 +1,4 @@
-/* _func_000A18A0: the closest attempt so far, 99.5% match, by claude-sonnet-5-6-medium-5; it belongs in src/auto/text_000A16A0.cpp */
+/* _func_000A18A0: the closest attempt so far, 99.7% match, by claude-opus-5-6-low-1; it belongs in src/auto/text_000A16A0.cpp */
 
 AnimSet *_func_000A18A0(AnimArchive *arc, char *suffix, int type)
 {
@@ -24,20 +24,20 @@ AnimSet *_func_000A18A0(AnimArchive *arc, char *suffix, int type)
         case 1:
             strcpy(file, path);
             strcat(file, ".banb");
-            if (!func_00131A10(file))
+            if (func_00131A10(file) <= 0)
                 valid[i] = 0;
             break;
         case 2:
         case 3:
             strcpy(file, path);
             strcat(file, ".banr");
-            if (!func_00131A10(file))
+            if (func_00131A10(file) <= 0)
                 valid[i] = 0;
             break;
         case 5:
             strcpy(file, path);
             strcat(file, ".anm");
-            if (!func_00131A10(file))
+            if (func_00131A10(file) <= 0)
                 valid[i] = 0;
             break;
         }

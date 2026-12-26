@@ -1,4 +1,4 @@
-/* _func_00130AC0: the closest attempt so far, 95.6% match, by claude-sonnet-5-6-medium-1; it belongs in src/auto/text_0012FF40.cpp */
+/* _func_00130AC0: the closest attempt so far, 98.7% match, by claude-opus-5-6-low-2; it belongs in src/auto/text_0012DFD0.cpp */
 
 void func_00130AC0(float *m, float *axis, float *pivot, float angle)
 {
@@ -10,12 +10,14 @@ void func_00130AC0(float *m, float *axis, float *pivot, float angle)
   void func_0012EF70(float *, float *);
   void __stdcall func_0010F29B(float *, float *, float *);
   float c = func_00131250(angle);
-  float s = func_00131230(angle);
-  __declspec(align(16)) float r[4][4];
-  __declspec(align(16)) float a[4][4];
+  float n[4];
+  float &s = n[3];
+  s = func_00131230(angle);
+  __declspec(align(16)) float ra[2][4][4];
+  float (&r)[4][4] = ra[0];
+  float (&a)[4][4] = ra[1];
   __declspec(align(16)) float u[4][4];
   __declspec(align(16)) float t[4][4];
-  float n[3];
   a[3][2] = 0.0f; a[3][1] = 0.0f; a[3][0] = 0.0f; a[2][3] = 0.0f; a[1][3] = 0.0f; a[0][3] = 0.0f; a[3][3] = 1.0f;
   r[3][2] = 0.0f; r[3][1] = 0.0f; r[3][0] = 0.0f; r[2][3] = 0.0f; r[1][3] = 0.0f; r[0][3] = 0.0f; r[3][3] = 1.0f;
   func_0012EB70(n, axis);

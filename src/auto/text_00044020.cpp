@@ -22,12 +22,62 @@ static __declspec(noinline) void func_00043A00(int a, int b)
 
 unsigned char _func_00044020(int owner, int actorAddr, float *target)
 {
-  struct Vec3 { float x, y, z; };
-  struct Vec4 { float x, y, z, w; };
-  struct Cell { int x, y; };
-  struct Grid { char pad0[0x68]; int width; int height; char pad70[4]; float cellSize; char pad78[0xb0 - 0x78]; Vec3 origin; char padBC[0xc4 - 0xbc]; unsigned char *flags; char padC8[0xf4 - 0xc8]; int numLinks; Grid **links; };
-  struct Level { char pad0[8]; Grid *grid; char padC[0x110 - 0xc]; Cell cell; };
-  struct Actor { char pad0[0x6c]; Level *level; char pad70[0x130 - 0x70]; signed char anim; char pad131[0x13c - 0x131]; Vec3 pos; char pad148[0x25c - 0x148]; int follower; char pad260[0x71c - 0x260]; Vec4 dir; int unk72C; Grid *prevGrid; signed char prevAnim; };
+  struct Vec3
+  {
+    float x;
+    float y;
+    float z;
+  };
+  struct Vec4
+  {
+    float x;
+    float y;
+    float z;
+    float w;
+  };
+  struct Cell
+  {
+    int x;
+    int y;
+  };
+  struct Grid
+  {
+    char pad0[0x68];
+    int width;
+    int height;
+    char pad70[4];
+    float cellSize;
+    char pad78[0xb0 - 0x78];
+    Vec3 origin;
+    char padBC[0xc4 - 0xbc];
+    unsigned char *flags;
+    char padC8[0xf4 - 0xc8];
+    int numLinks;
+    Grid **links;
+  };
+  struct Level
+  {
+    char pad0[8];
+    Grid *grid;
+    char padC[0x110 - 0xc];
+    Cell cell;
+  };
+  struct Actor
+  {
+    char pad0[0x6c];
+    Level *level;
+    char pad70[0x130 - 0x70];
+    signed char anim;
+    char pad131[0x13c - 0x131];
+    Vec3 pos;
+    char pad148[0x25c - 0x148];
+    int follower;
+    char pad260[0x71c - 0x260];
+    Vec4 dir;
+    int unk72C;
+    Grid *prevGrid;
+    signed char prevAnim;
+  };
   char func_000471B0(Level *, Vec3 *, int);
   int func_00106070(int, Cell *);
   void func_00106410(Grid *, float *, Cell *);
@@ -40,7 +90,7 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
   float func_0012E940(void *);
   char func_00106150(Grid *, int, int);
   void func_00047040(Level *);
-  Actor *actor = (Actor *)actorAddr;
+  Actor *actor = (Actor *) actorAddr;
   Vec3 diff;
   Vec3 step;
   Cell cell;
@@ -50,43 +100,59 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
   int i;
   bool tried;
   float length;
-
-  if (func_000471B0(actor->level, &actor->pos, 0)) {
+  if (func_000471B0(actor->level, &actor->pos, 0))
+  {
     grid = actor->level->grid;
-    if (grid->flags[func_00106070(grid->width, &actor->level->cell)] & 0x40) {
+    if (grid->flags[func_00106070(grid->width, &actor->level->cell)] & 0x40)
+    {
       func_00106410(grid, target, &cell);
       index = func_00106070(grid->width, &cell);
-      if (index < 0 || index >= grid->width * grid->height || (grid->flags[index] & 3) != 3) {
-        for (i = 0; i < grid->numLinks; i++) {
+      if (((index < 0) || (index >= (grid->width * grid->height))) || ((grid->flags[index] & 3) != 3))
+      {
+        for (i = 0; i < grid->numLinks; i++)
+        {
           func_00106410(grid->links[i], target, &cell);
-          if (cell.x >= 0 && cell.x < grid->links[i]->width && cell.y >= 0 && cell.y < grid->links[i]->height) {
+          if ((((cell.x >= 0) && (cell.x < grid->links[i]->width)) && (cell.y >= 0)) && (cell.y < grid->links[i]->height))
+          {
             grid = grid->links[i];
             break;
+            tried = false;
           }
         }
-        if (actor->level->grid != grid) {
+
+        if (actor->level->grid != grid)
+        {
           func_0012E6D0(&diff, &grid->origin, &actor->level->grid->origin);
-          tried = false;
-          while (1) {
-            if (func_00131210(diff.x) > func_00131210(diff.z)) {
-              if (diff.x > 0.0f) {
+          while (1)
+          {
+            if (func_00131210(diff.x) > func_00131210(diff.z))
+            {
+              if (diff.x > 0.0f)
+              {
                 step.x = 1.0f;
                 step.y = 0.0f;
                 step.z = 0.0f;
                 offset = 1;
-              } else {
+              }
+              else
+              {
                 step.x = -1.0f;
                 step.y = 0.0f;
                 step.z = 0.0f;
                 offset = -1;
               }
-            } else {
+            }
+            else
+            {
               offset = grid->width;
-              if (diff.z > 0.0f) {
+              if (diff.z > 0.0f)
+              {
                 step.x = 0.0f;
                 step.y = 0.0f;
                 step.z = 1.0f;
-              } else {
+              }
+              else
+              {
                 step.x = 0.0f;
                 step.y = 0.0f;
                 step.z = -1.0f;
@@ -100,9 +166,12 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
             func_0012E590(target, &actor->pos);
             func_00106410(grid, target, &cell);
             index = func_00106070(grid->width, &cell);
-            if (index < 0 || index >= grid->width * grid->height || !(grid->flags[index] & 0x40))
+            if (((index < 0) || (index >= (grid->width * grid->height))) || (!(grid->flags[index] & 0x40)))
+            {
               index += offset;
-            if (index >= 0 && index < grid->width * grid->height && (grid->flags[index] & 0x40)) {
+            }
+            if (((index >= 0) && (index < (grid->width * grid->height))) && (grid->flags[index] & 0x40))
+            {
               func_00106080(grid->width, index, &cell);
               func_00106340(grid, &cell, target);
               func_0012E6D0(&actor->dir, target, &actor->pos);
@@ -111,25 +180,35 @@ unsigned char _func_00044020(int owner, int actorAddr, float *target)
               actor->dir.w = length;
               actor->unk72C = 0;
               func_0012ECA0(&actor->dir, 1.0f / length);
-              if (actor->anim != -1) {
+              if (actor->anim != (-1))
+              {
                 actor->prevGrid = actor->level->grid;
                 actor->prevAnim = actor->anim;
                 actor->anim = func_00106150(grid, owner, 1);
               }
               if (actor->follower != 0)
+              {
                 func_00043A00(owner, actor->follower);
+              }
               func_00047040(actor->level);
               actor->level->grid = grid;
               return 1;
             }
             if (tried)
+            {
               break;
+            }
             tried = true;
             if (step.x != 0.0f)
+            {
               diff.x = 0.0f;
+            }
             else
+            {
               diff.z = 0.0f;
+            }
           }
+
         }
       }
     }

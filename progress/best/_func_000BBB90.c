@@ -1,4 +1,4 @@
-/* _func_000BBB90: the closest attempt so far, 95.7% match, by permuter; it belongs in src/auto/text_000BBB90.cpp */
+/* _func_000BBB90: the closest attempt so far, 99.9% match, by deep-permuter; it belongs in src/auto/text_000BBB90.cpp */
 
 void func_000BBB90(void)
 {
@@ -12,9 +12,9 @@ void func_000BBB90(void)
   extern int D_00314420;
   extern int D_00314424;
   extern int D_00314428;
-  extern int D_0031442C;
   extern int D_00314430;
   extern int D_00314434;
+  extern int D_0031442C;
   extern int D_00314438;
   extern int D_0031443C;
   extern int D_00314440;
@@ -90,7 +90,7 @@ void func_000BBB90(void)
   int func_001100D0(int, void *);
   int func_00110300(...);
   int func_00110330(int, int);
-  int func_0012E6D0(void *, void *, void *);
+  int vec3_sub(void *, void *, void *);
   float func_00131220(float);
   int func_00131990(...);
   int func_000A1BB0(int, void *);
@@ -101,6 +101,7 @@ void func_000BBB90(void)
   int func_0009CC90(int, void *);
   int func_00116820(void);
   int root;
+  int n;
   int i;
   int *p;
   __declspec(align(16)) float v[4];
@@ -128,21 +129,20 @@ void func_000BBB90(void)
     SLOT(D_00314428, i) = *((int *) (&m1[12]));
     SLOT(D_0031442C, i) = *((int *) (&m1[13]));
     SLOT(D_00314430, i) = *((int *) (&m1[14]));
-    SLOT(D_00314434, i) = *((int *) (&m1[15]));
-    func_001100D0(*((int *) (SLOT(D_00314424, i) + 0x2c)), m1);
+    *((volatile int *) (&SLOT(D_00314434, i))) = *((int *) (&m1[15]));
+    func_001100D0(*((int *) ((*((volatile int *) (&SLOT(D_00314424, i)))) + 0x2c)), m1);
     SLOT(D_00314438, i) = *((int *) (&m1[12]));
-    SLOT(D_0031443C, i) = *((int *) (&m1[13]));
-    SLOT(D_00314440, i) = *((int *) (&m1[14]));
-    SLOT(D_00314444, i) = *((int *) (&m1[15]));
-    SLOT(D_00314448, i) = func_00110300(*((int *) (SLOT(D_00314418, i) + 0x2c)), &D_001D9338, 0x18);
+    SLOT(D_0031443C, i) = *((volatile int *) (&m1[13]));
+    *((volatile int *) (&SLOT(D_00314440, i))) = *((volatile int *) (&m1[14]));
+    *((volatile int *) (&SLOT(D_00314444, i))) = *((int *) (&m1[15]));
+    SLOT(D_00314448, i) = func_00110300(*((int *) ((*((volatile int *) (&SLOT(D_00314418, i)))) + 0x2c)), &D_001D9338, 0x18);
     SLOT(D_00314460, i) = func_00110300(*((int *) (SLOT(D_00314418, i) + 0x2c)), &D_001D9328, 0x18);
     SLOT(D_0031444C, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9318);
     SLOT(D_00314464, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9304);
     func_00110060(*((int *) (SLOT(D_00314424, i) + 0x2c)), m2);
     func_00110060(*((int *) (SLOT(D_0031441C, i) + 0x2c)), m3);
-    D_001D9240 = 12;
-    func_0012E6D0(v, &m3[D_001D9240], &m2[D_001D9240]);
-    *((float *) (((char *) (&D_00314504)) + ((2 * i) * 248))) = 0.0f;
+    vec3_sub(v, &m3[12], &m2[12]);
+    *((float *) (((char *) (&D_00314504)) + (i * 0x1f0))) = 0.0f;
     SLOT(D_00314508, i) = *((int *) (&v[1]));
     *((float *) (((char *) (&D_0031450C)) + (i * 0x1f0))) = -func_00131220((v[0] * v[0]) + (v[2] * v[2]));
     if (i == 0)
@@ -192,13 +192,15 @@ void func_000BBB90(void)
   D_003147A0 = 1300.0f;
   D_00314990 = 1200.0f;
   D_00314B30 = func_00110300(*((int *) (D_00314B2C + 0x2c)), &D_001D9254, 0x18);
+  i = 1;
   p = D_00314B48;
-  for (i = 1; i < 4; i++)
+  for (n = 3; n != 0; n--)
   {
     func_0013E469(buf, &D_001D9240, i);
     p[-3] = func_0009CBE0(buf);
     func_0013E469(buf, &D_001D922C, i);
     *p = func_0009CBE0(buf);
+    i++;
     p++;
   }
 

@@ -25,9 +25,9 @@
   ],
   "rebuild": {
     "identical": true,
-    "detail": "identical: the whole program (3,046,141 bytes); its 6,027 functions (1,792,580 bytes of code), 3,610 of them from C",
+    "detail": "identical: the whole program (3,046,141 bytes); its 6,034 functions (1,792,580 bytes of code), 3,822 of them from C",
     "what": "The game's program, rebuilt from the project,",
-    "t": 1798234540.4290028
+    "t": 1798269498.6247845
   },
   "ltcg_detected": {
     "ltcg": false,

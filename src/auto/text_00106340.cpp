@@ -71,12 +71,27 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma optimize("y", on)
 void func_001064C0(int self, int object, unsigned char clear, unsigned char set, unsigned char mapClear, unsigned char mapSet, float scale, int transform)
 {
-  typedef NavVec Vec;
+  struct Vec {
+    float x, y, z;
+    void operator*=(float s) { x *= s; y *= s; z *= s; }
+  };
+  struct Vec4 { float x, y, z, w; };
+  struct Grid { char unk0[0x68]; int width; int height; char unk70[0x54]; unsigned char *flags; };
+  struct Cell { unsigned short id; unsigned char flags; unsigned char pad; };
+  struct Cells { int unk0; Cell *data; };
+  struct Map {
+    int unk0; Grid *grid; int size; int x; int y; int x0; int y0; int x1; int y1; Cells *cells;
+    void ToCell(int cx, int cy, int *out) { out[0] = cx - x0; out[1] = cy - y0; }
+    bool GridContains(int cx, int cy) { return cx >= 0 && cx < grid->width && cy >= 0 && cy < grid->height; }
+    bool Contains(int cx, int cy) { return cx >= 0 && cx < size && cy >= 0 && cy < size; }
+    unsigned char *GridFlags(int index) { return *(unsigned char **)(*(volatile int *)&grid + 0xc4) + index; }
+    unsigned char *CellFlags(int index) { return *(unsigned char **)(*(volatile int *)&cells + 4) + index * 4 + 2; }
+  };
   int func_00110060(...), func_00011CB0(...);
   __declspec(align(16)) float matrix[16];
-  NavVec corners[4];
-  NavVec4 position;
-  NavMap *map = (NavMap *)self;
+  Vec corners[4];
+  Vec4 position;
+  Map *map = (Map *)self;
 
   if (!transform)
     func_00110060(*(int *)(object + 0x2c), matrix);
@@ -117,22 +132,28 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
     if (xy[1] < miny) miny = xy[1];
     if (xy[1] > maxy) maxy = xy[1];
   }
-  for (int x = minx; x != maxx + 1; x++) {
+  maxx++;
+  for (int x = minx; x != maxx; x++) {
     for (int y = miny; y != maxy + 1; y++) {
-      if (mapSet && ((NavMap *)map)->grid->Contains(x, y)) {
-        int index = ((NavMap *)map)->grid->width * y + x;
-        if (((NavMap *)map)->grid->Has(index, mapClear)) {
-          (*(NavGrid *volatile *)&map->grid)->Flags(index) -= mapClear;
-          (*(NavGrid *volatile *)&map->grid)->Flags(index) |= mapSet;
+      if (mapSet && map->GridContains(x, y)) {
+        Grid *grid = map->grid;
+        int index = grid->width * y + x;
+        if ((grid->flags[index] & mapClear) == mapClear) {
+          *map->GridFlags(index) -= mapClear;
+          *map->GridFlags(index) |= mapSet;
         }
       }
       int cell[2];
-      ((NavMap *)map)->ToCell(x, y, cell);
-      if (((NavMap *)map)->Contains(cell)) {
+      map->ToCell(x, y, cell);
+      if (map->Contains(cell[0], cell[1])) {
         int index = map->size * cell[1] + cell[0];
-        if (((NavMap *)map)->cells->Has(index, clear)) {
-          (*(NavCells *volatile *)&map->cells)->Flags(index) -= clear;
-          (*(NavCells *volatile *)&map->cells)->Flags(index) |= set;
+        Cells *cells = map->cells;
+        if ((cells->data[index].flags & clear) == clear) {
+          int data = *(int *)(*(volatile int *)&map->cells + 4);
+          unsigned char value = *(volatile unsigned char *)(data + index * 4 + 2);
+          value -= clear;
+          *(unsigned char *)(data + index * 4 + 2) = value;
+          *map->CellFlags(index) |= set;
         }
       }
     }

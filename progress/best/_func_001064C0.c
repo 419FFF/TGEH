@@ -1,4 +1,4 @@
-/* _func_001064C0: the closest attempt so far, 87.2% match, by claude-opus-5-6-low-2; it belongs in src/auto/text_00106340.cpp */
+/* _func_001064C0: the closest attempt so far, 92.8% match, by claude-opus-5-6-low-1; it belongs in src/auto/text_00106340.cpp */
 
 void func_001064C0(int self, int object, unsigned char clear, unsigned char set, unsigned char mapClear, unsigned char mapSet, float scale, int transform)
 {
@@ -15,8 +15,8 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
     void ToCell(int cx, int cy, int *out) { out[0] = cx - x0; out[1] = cy - y0; }
     bool GridContains(int cx, int cy) { return cx >= 0 && cx < grid->width && cy >= 0 && cy < grid->height; }
     bool Contains(int cx, int cy) { return cx >= 0 && cx < size && cy >= 0 && cy < size; }
-    unsigned char *GridFlags(int index) { return &grid->flags[index]; }
-    unsigned char *CellFlags(int index) { return &cells->data[index].flags; }
+    unsigned char *GridFlags(int index) { return *(unsigned char **)(*(volatile int *)&grid + 0xc4) + index; }
+    unsigned char *CellFlags(int index) { return *(unsigned char **)(*(volatile int *)&cells + 4) + index * 4 + 2; }
   };
   int func_00110060(...), func_00011CB0(...);
   __declspec(align(16)) float matrix[16];
@@ -80,7 +80,10 @@ void func_001064C0(int self, int object, unsigned char clear, unsigned char set,
         int index = map->size * cell[1] + cell[0];
         Cells *cells = map->cells;
         if ((cells->data[index].flags & clear) == clear) {
-          *map->CellFlags(index) -= clear;
+          int data = *(int *)(*(volatile int *)&map->cells + 4);
+          unsigned char value = *(volatile unsigned char *)(data + index * 4 + 2);
+          value -= clear;
+          *(unsigned char *)(data + index * 4 + 2) = value;
           *map->CellFlags(index) |= set;
         }
       }

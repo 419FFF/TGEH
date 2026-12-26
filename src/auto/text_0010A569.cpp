@@ -366,9 +366,9 @@ int __stdcall func_0010ACD5(int a0, char *path, int n, int a3)
 }
 extern "C" char * __cdecl strcpy(char *, const char *);
 #pragma intrinsic(strlen, strcpy)
-int __stdcall func_0010ADBC(void *dev, XSTR_0010A86C *sp, int sub, int share, short *p4, int stamp)
+int __stdcall func_0010ADBC(void *dev, XSTR_0010A86C *sp, char *sub, int share, short *p4, int stamp)
 {
-  extern char D_001DEF34[], D_001DEF28[], D_001DEF1C[], D_001DEE30[], D_001DEED4[], D_001DEEFC[], D_001DEE90[], D_001DEE44[], D_001DEE58[], D_0000FEFF[];
+  extern char D_001DEF34[], D_001DEF28[], D_001DEF1C[], D_001DEE30[], D_001DEED4[], D_001DEEFC[], D_001DEE90[], D_001DEE44[], D_001DEE58[];
   unsigned int __stdcall func_0010C510(char *);
   int func_0013F32C(...);
   void *h;
@@ -388,7 +388,7 @@ int __stdcall func_0010ADBC(void *dev, XSTR_0010A86C *sp, int sub, int share, sh
   strcpy(buf, sp->Buffer);
   if (buf[sp->Length - 1] != '\\') buf[sp->Length] = '\\';
   else sp->Length--;
-  strcpy(buf + 1 + sp->Length, (char *)sub);
+  strcpy(buf + 1 + sp->Length, sub);
   __imp__RtlInitAnsiString(&as1, buf);
   oba.name = &as1;
   oba.root = 0;
@@ -402,10 +402,11 @@ int __stdcall func_0010ADBC(void *dev, XSTR_0010A86C *sp, int sub, int share, sh
     __imp__NtSetInformationFile(h, iosb, bi, 0x28, 4);
   }
   if (p4) {
-    sub = func_0010C510(D_001DEF34);
-    stamp = func_0010C510(D_001DEF28);
+    int a, b;
+    a = func_0010C510(D_001DEF34);
+    b = func_0010C510(D_001DEF28);
     c = func_0010C510(D_001DEF1C);
-    if (sub != -1 || *p4 != 0) {
+    if (a != -1 || *p4 != 0) {
       int len = strlen(buf);
       char *e = buf + len;
       func_0010AA16(e, D_001DEE30, 0x104 - len);
@@ -420,12 +421,12 @@ int __stdcall func_0010ADBC(void *dev, XSTR_0010A86C *sp, int sub, int share, sh
         status = __imp__NtQueryInformationFile((void *)share, iosb, info, 0x38, 0x22);
         if (status >= 0 && info[10] == 0 && info[11] == 0) {
           void *m;
-          if (sub != -1 && (m = func_0010C577(sub)) != 0) {
-            status = __imp__NtWriteFile((void *)share, 0, 0, 0, iosb, m, func_0010C5B6(sub), 0);
-            func_0010C598(sub);
+          if (a != -1 && (m = func_0010C577(a)) != 0) {
+            status = __imp__NtWriteFile((void *)share, 0, 0, 0, iosb, m, func_0010C5B6(a), 0);
+            func_0010C598(a);
           } else {
             char wbuf[0x11c];
-            len = func_0013F32C(wbuf, 0x8e, (int)D_001DEEFC, (int)D_0000FEFF, (int)D_001DEE90, 0x3d, p4, (int)D_001DEED4);
+            len = func_0013F32C(wbuf, 0x8e, (int)D_001DEEFC, 0xfeff, (int)D_001DEE90, 0x3d, p4, (int)D_001DEED4);
             status = __imp__NtWriteFile((void *)share, 0, 0, 0, iosb, wbuf, len *= 2, 0);
           }
         }
@@ -433,7 +434,7 @@ int __stdcall func_0010ADBC(void *dev, XSTR_0010A86C *sp, int sub, int share, sh
       } else if (status == 0xc0000035) status = 0;
     }
     if (status >= 0) {
-      if (stamp != -1) status = func_0010ACD5(stamp, buf, 0x104, (int)D_001DEE44);
+      if (b != -1) status = func_0010ACD5(b, buf, 0x104, (int)D_001DEE44);
       if (status >= 0 && c != -1) status = func_0010ACD5(c, buf, 0x104, (int)D_001DEE58);
     }
   }

@@ -64,19 +64,87 @@ struct Racer {
 #pragma optimize("y", on)
 void func_000BBB90(void)
 {
-  extern int D_00307D04, D_00314410, D_00314600, D_003147F0, D_003149E0, D_0031441C, D_00314418, D_00314420, D_00314424;
-  extern int D_00314428, D_0031442C, D_00314430, D_00314434, D_00314438, D_0031443C, D_00314440, D_00314444;
-  extern int D_00314448, D_00314460, D_0031444C, D_00314464, D_00314504, D_00314508, D_00314510, D_00314514, D_00314518;
+  extern int D_00307D04;
+  extern int D_00314410;
+  extern int D_00314600;
+  extern int D_003147F0;
+  extern int D_003149E0;
+  extern int D_0031441C;
+  extern int D_00314418;
+  extern int D_00314420;
+  extern int D_00314424;
+  extern int D_00314428;
+  extern int D_00314430;
+  extern int D_00314434;
+  extern int D_0031442C;
+  extern int D_00314438;
+  extern int D_0031443C;
+  extern int D_00314440;
+  extern int D_00314444;
+  extern int D_00314448;
+  extern int D_00314460;
+  extern int D_0031444C;
+  extern int D_00314464;
+  extern int D_00314504;
+  extern int D_00314508;
+  extern int D_00314510;
+  extern int D_00314514;
+  extern int D_00314518;
   extern float D_0031450C;
-  extern int D_0031460C, D_003147FC, D_00314B20, D_00314B30, D_00314B2C;
-  extern float D_003143C0, D_003145B0, D_003147A0, D_00314990;
-  extern int D_00314B3C[3], D_00314B48[3], D_00314310[10];
+  extern int D_0031460C;
+  extern int D_003147FC;
+  extern int D_00314B20;
+  extern int D_00314B30;
+  extern int D_00314B2C;
+  extern float D_003143C0;
+  extern float D_003145B0;
+  extern float D_003147A0;
+  extern float D_00314990;
+  extern int D_00314B3C[3];
+  extern int D_00314B48[3];
+  extern int D_00314310[10];
   extern char D_003143D0;
-  extern char D_001D93B0, D_001D9398, D_001D9380, D_001D9368, D_001D9360, D_001D9358, D_001D9350, D_001D9348;
-  extern char D_001D9338, D_001D9328, D_001D9318, D_001D9304, D_001D92F0, D_001D92DC, D_001D92C8, D_001D92B4;
-  extern char D_001D92A4, D_001D9294, D_001D9284, D_001D29C7, D_001D3BB0, D_001D3BC4, D_001D3BBC, D_001D3BA4, D_001D3B94;
-  extern char D_001D3B84, D_001D2B20, D_001D3B8C, D_001D3B74, D_001D3B64, D_001D3B54, D_001D3B44, D_001D3B3C;
-  extern char D_001D9278, D_001D926C, D_001D9264, D_001D925C, D_001D9254, D_001D9240, D_001D922C, D_001D9220;
+  extern char D_001D93B0;
+  extern char D_001D9398;
+  extern char D_001D9380;
+  extern char D_001D9368;
+  extern char D_001D9360;
+  extern char D_001D9358;
+  extern char D_001D9350;
+  extern char D_001D9348;
+  extern char D_001D9338;
+  extern char D_001D9328;
+  extern char D_001D9318;
+  extern char D_001D9304;
+  extern char D_001D92F0;
+  extern char D_001D92DC;
+  extern char D_001D92C8;
+  extern char D_001D92B4;
+  extern char D_001D92A4;
+  extern char D_001D9294;
+  extern char D_001D9284;
+  extern char D_001D29C7;
+  extern char D_001D3BB0;
+  extern char D_001D3BC4;
+  extern char D_001D3BBC;
+  extern char D_001D3BA4;
+  extern char D_001D3B94;
+  extern char D_001D3B84;
+  extern char D_001D2B20;
+  extern char D_001D3B8C;
+  extern char D_001D3B74;
+  extern char D_001D3B64;
+  extern char D_001D3B54;
+  extern char D_001D3B44;
+  extern char D_001D3B3C;
+  extern char D_001D9278;
+  extern char D_001D926C;
+  extern char D_001D9264;
+  extern char D_001D925C;
+  extern char D_001D9254;
+  extern char D_001D9240;
+  extern char D_001D922C;
+  extern char D_001D9220;
   int func_00116800(int);
   int func_0009C590(void *);
   int func_0009C6A0(int, void *);
@@ -103,7 +171,6 @@ void func_000BBB90(void)
   float m2[16];
   float m3[16];
   char buf[256];
-
   func_00116800(D_00307D04);
   root = func_0009C590(&D_001D918C);
   D_00314B2C = root;
@@ -111,52 +178,65 @@ void func_000BBB90(void)
   D_00314600 = func_0009C590(&D_001D9398);
   D_003147F0 = func_0009C590(&D_001D9380);
   D_003149E0 = func_0009C590(&D_001D9368);
-  for (i = 0; i < 4; i++) {
+  for (i = 0; i < 4; i++)
+  {
     SLOT(D_0031441C, i) = func_0009C6A0(SLOT(D_00314410, i), &D_001D9360);
     SLOT(D_00314414, i) = func_0009C6A0(SLOT(D_00314410, i), &D_001D9358);
     SLOT(D_00314418, i) = func_0009C6A0(SLOT(D_00314410, i), &D_001D9350);
     SLOT(D_00314420, i) = func_0009C6A0(SLOT(D_00314414, i), &D_001D9348);
     SLOT(D_00314424, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9348);
-    func_00110060(*(int *)(SLOT(D_00314414, i) + 0x2c), &D_003143D0 + i * 0x1f0);
-    *(char *)(SLOT(D_0031441C, i) + 0x14) = 0;
-    func_001100D0(*(int *)(SLOT(D_00314420, i) + 0x2c), m1);
-    SLOT(D_00314428, i) = *(int *)&m1[12];
-    SLOT(D_0031442C, i) = *(int *)&m1[13];
-    SLOT(D_00314430, i) = *(int *)&m1[14];
-    *(volatile int *)&SLOT(D_00314434, i) = *(int *)&m1[15];
-    func_001100D0(*(int *)(*(volatile int *)&SLOT(D_00314424, i) + 0x2c), m1);
-    SLOT(D_00314438, i) = *(int *)&m1[12];
-    SLOT(D_0031443C, i) = *(volatile int *)&m1[13];
-    *(volatile int *)&SLOT(D_00314440, i) = *(volatile int *)&m1[14];
-    *(volatile int *)&SLOT(D_00314444, i) = *(int *)&m1[15];
-    SLOT(D_00314448, i) = func_00110300(*(int *)(*(volatile int *)&SLOT(D_00314418, i) + 0x2c), &D_001D9338, 0x18);
-    SLOT(D_00314460, i) = func_00110300(*(int *)(SLOT(D_00314418, i) + 0x2c), &D_001D9328, 0x18);
+    func_00110060(*((int *) (SLOT(D_00314414, i) + 0x2c)), (&D_003143D0) + (i * 0x1f0));
+    *((char *) (SLOT(D_0031441C, i) + 0x14)) = 0;
+    func_001100D0(*((int *) (SLOT(D_00314420, i) + 0x2c)), m1);
+    SLOT(D_00314428, i) = *((int *) (&m1[12]));
+    SLOT(D_0031442C, i) = *((int *) (&m1[13]));
+    SLOT(D_00314430, i) = *((int *) (&m1[14]));
+    *((volatile int *) (&SLOT(D_00314434, i))) = *((int *) (&m1[15]));
+    func_001100D0(*((int *) ((*((volatile int *) (&SLOT(D_00314424, i)))) + 0x2c)), m1);
+    SLOT(D_00314438, i) = *((int *) (&m1[12]));
+    SLOT(D_0031443C, i) = *((volatile int *) (&m1[13]));
+    *((volatile int *) (&SLOT(D_00314440, i))) = *((volatile int *) (&m1[14]));
+    *((volatile int *) (&SLOT(D_00314444, i))) = *((int *) (&m1[15]));
+    SLOT(D_00314448, i) = func_00110300(*((int *) ((*((volatile int *) (&SLOT(D_00314418, i)))) + 0x2c)), &D_001D9338, 0x18);
+    SLOT(D_00314460, i) = func_00110300(*((int *) (SLOT(D_00314418, i) + 0x2c)), &D_001D9328, 0x18);
     SLOT(D_0031444C, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9318);
     SLOT(D_00314464, i) = func_0009C6A0(SLOT(D_00314418, i), &D_001D9304);
-    func_00110060(*(int *)(SLOT(D_00314424, i) + 0x2c), m2);
-    func_00110060(*(int *)(SLOT(D_0031441C, i) + 0x2c), m3);
+    func_00110060(*((int *) (SLOT(D_00314424, i) + 0x2c)), m2);
+    func_00110060(*((int *) (SLOT(D_0031441C, i) + 0x2c)), m3);
     vec3_sub(v, &m3[12], &m2[12]);
-    *(float *)((char *)&D_00314504 + i * 0x1f0) = 0.0f;
-    SLOT(D_00314508, i) = *(int *)&v[1];
-    *(float *)((char *)&D_0031450C + i * 0x1f0) = -func_00131220(v[0] * v[0] + v[2] * v[2]);
+    *((float *) (((char *) (&D_00314504)) + (i * 0x1f0))) = 0.0f;
+    SLOT(D_00314508, i) = *((int *) (&v[1]));
+    *((float *) (((char *) (&D_0031450C)) + (i * 0x1f0))) = -func_00131220((v[0] * v[0]) + (v[2] * v[2]));
     if (i == 0)
+    {
       func_00131990(&D_001D92F0);
-    else if (i == 1)
+    }
+    else
+      if (i == 1)
+    {
       func_00131990(&D_001D92DC);
-    else if (i == 2)
+    }
+    else
+      if (i == 2)
+    {
       func_00131990(&D_001D92C8);
-    else if (i == 3)
+    }
+    else
+      if (i == 3)
+    {
       func_00131990(&D_001D92B4);
+    }
     SLOT(D_00314510, i) = func_000A1BB0(SLOT(D_0031441C, i), &D_001D92A4);
     SLOT(D_00314514, i) = func_000A1BB0(SLOT(D_0031441C, i), &D_001D9294);
     SLOT(D_00314518, i) = func_000A1BB0(SLOT(D_0031441C, i), &D_001D9284);
     func_00131990(&D_001D29C7);
   }
-  func_00110330(func_00110300(*(int *)(D_0031441C + 0x2c), &D_001D3BB0, 0), 0);
-  func_00110330(func_00110300(*(int *)(D_0031441C + 0x2c), &D_001D3BC4, 0), 0);
-  func_00110330(func_00110300(*(int *)(D_0031441C + 0x2c), &D_001D3BBC, 0), 0);
-  func_00110330(func_00110300(*(int *)(D_0031441C + 0x2c), &D_001D3BA4, 0), 0);
-  func_00110330(func_00110300(*(int *)(D_0031441C + 0x2c), &D_001D3B94, 0), 0);
+
+  func_00110330(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BB0, 0), 0);
+  func_00110330(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BC4, 0), 0);
+  func_00110330(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BBC, 0), 0);
+  func_00110330(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3BA4, 0), 0);
+  func_00110330(func_00110300(*((int *) (D_0031441C + 0x2c)), &D_001D3B94, 0), 0);
   func_0009D3E0(func_0009C6A0(D_0031441C, &D_001D3B84));
   func_0009D3E0(func_0009C6A0(D_0031441C, &D_001D2B20));
   func_0009D3E0(func_0009C6A0(D_0031441C, &D_001D3B8C));
@@ -165,18 +245,19 @@ void func_000BBB90(void)
   func_0009D3E0(func_0009C6A0(D_0031441C, &D_001D3B54));
   func_0009D3E0(func_0009C6A0(D_0031441C, &D_001D3B44));
   func_0009D3E0(func_0009C6A0(D_0031441C, &D_001D3B3C));
-  func_00110330(func_00110300(*(int *)(D_0031460C + 0x2c), &D_001D9278, 0), 0);
-  func_00110330(func_00110300(*(int *)(D_0031460C + 0x2c), &D_001D926C, 0), 0);
-  func_00110330(func_00110300(*(int *)(D_003147FC + 0x2c), &D_001D9264, 0), 0);
+  func_00110330(func_00110300(*((int *) (D_0031460C + 0x2c)), &D_001D9278, 0), 0);
+  func_00110330(func_00110300(*((int *) (D_0031460C + 0x2c)), &D_001D926C, 0), 0);
+  func_00110330(func_00110300(*((int *) (D_003147FC + 0x2c)), &D_001D9264, 0), 0);
   D_00314B20 = func_0009CBF0(root, &D_001D925C) + 4;
   D_003143C0 = 1500.0f;
   D_003145B0 = 1400.0f;
   D_003147A0 = 1300.0f;
   D_00314990 = 1200.0f;
-  D_00314B30 = func_00110300(*(int *)(D_00314B2C + 0x2c), &D_001D9254, 0x18);
+  D_00314B30 = func_00110300(*((int *) (D_00314B2C + 0x2c)), &D_001D9254, 0x18);
   i = 1;
   p = D_00314B48;
-  for (n = 3; n != 0; n--) {
+  for (n = 3; n != 0; n--)
+  {
     func_0013E469(buf, &D_001D9240, i);
     p[-3] = func_0009CBE0(buf);
     func_0013E469(buf, &D_001D922C, i);
@@ -184,10 +265,13 @@ void func_000BBB90(void)
     i++;
     p++;
   }
-  for (i = 0; i < 10; i++) {
+
+  for (i = 0; i < 10; i++)
+  {
     func_0013E469(buf, &D_001D9220, i + 1);
     D_00314310[i] = func_0009CC90(root, buf);
   }
+
   func_00116820();
-  *(float *)&D_00314B28 = 0.0f;
+  *((float *) (&D_00314B28)) = 0.0f;
 }

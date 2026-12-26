@@ -196,8 +196,7 @@ void func_000D3A60(void)
     int actor = func_0009CBE0(name);
     horse->actor = actor;
     int model = *(int *)(actor + 0x2c);
-    horse->model = model;
-    _ReadWriteBarrier();
+    *(volatile int *)&horse->model = model;
     place_model_000D3A60(model);
   }
 

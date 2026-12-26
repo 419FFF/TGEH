@@ -1,294 +1,133 @@
-/* _func_000E2080: the closest attempt so far, 85.0% match, by deep-permuter; it belongs in src/auto/text_000E2080.cpp */
+/* _func_000E2080: the closest attempt so far, 88.0% match, by claude-opus-5-6-low-3; it belongs in src/auto/text_000E2080.cpp */
 
-void func_000E2080(void *pv, int flag)
+void func_000E2080(PathHub *hub, volatile char flag)
 {
   extern char *D_00322478;
-  int new_var;
   extern int D_0031FEF0;
-  extern int D_0031FEF8[];
-  extern float D_001D35FC;
-  extern int D_001E5594;
+  extern PathPoint D_0031FEF8[];
+  extern float D_001E5594;
   extern int D_001E5598[7];
   extern int D_001E55B4[8];
   extern int D_001E55D4[11];
   void func_001383B0(void);
   int func_0011BDD0(int, int);
   void func_00133F30(void *);
-  void func_000E1910(void *, void *, int, int, int, int, float, void *);
-  char *param_1 = (char *) pv;
-  char *g;
-  volatile char done;
-  int zero[4];
-  int cfg[21];
-  int *src;
-  int *t;
-  char *e;
-  int type;
-  int n;
-  int count;
-  int i;
-  int *pos;
-  int *col;
-  float *f;
-  float *pf;
-  g = D_00322478;
-  done = 0;
-  *((float *) (&zero[0])) = 0.0f;
-  *((float *) (&zero[1])) = 0.0f;
-  *((float *) (&zero[2])) = 0.0f;
-  *((float *) (&zero[3])) = 0.0f;
+  void func_000E1910(void *, void *, float, float, int, float, float, void *);
+  char *map = D_00322478;
+  volatile bool done = false;
+  E2080Vec4 clear = { 0.0f, 0.0f, 0.0f, 0.0f };
+  PathState state;
+  int type, count, n, i;
+  float *y;
+
   func_001383B0();
-  for (i = 0; i < 21; i++)
-  {
-    cfg[i] = 0;
+  memset(&state, 0, sizeof(state));
+  state.v28 = 1;
+  if (!flag) {
+    state.v00 = 0;
+    state.v04 = 0;
+    state.v2C = 1;
+    state.v30 = 0;
+    state.v48 = 0;
+    state.v44 = 0;
+    state.v4C = 0;
+    state.v08 = func_0011BDD0(D_0031FEF0, 0);
+    state.v18 = 0;
+    func_00133F30(&state);
+  } else {
+    state.v00 = 0;
+    state.v04 = 0;
+    state.v2C = 0;
+    state.v30 = 0;
+    state.v48 = 0;
+    state.v44 = 0;
+    state.v4C = 0;
+    func_00133F30(&state);
   }
-
-  cfg[10] = 1;
-  if (((char) flag) == 0)
+  type = hub->target;
+  hub->reached = 0;
   {
-    cfg[0] = 0;
-    cfg[1] = 0;
-    cfg[11] = 1;
-    cfg[12] = 0;
-    cfg[18] = 0;
-    cfg[17] = 0;
-    cfg[19] = 0;
-    cfg[2] = func_0011BDD0(D_0031FEF0, 0);
-    cfg[6] = 0;
-    func_00133F30(cfg);
+    E2080Vec4 *color = &clear;
+    if (!flag)
+      color = &hub->color;
+    D_0031FEF8[0].color.Set(*color);
   }
-  else
-  {
-    cfg[0] = 0;
-    cfg[1] = 0;
-    cfg[11] = 0;
-    cfg[12] = 0;
-    cfg[18] = 0;
-    cfg[17] = 0;
-    cfg[19] = 0;
-    func_00133F30(cfg);
-  }
-  type = *param_1;
-  param_1[0x21] = 0;
-  src = zero;
-  if (((char) flag) == 0)
-  {
-    src = (int *) (param_1 + 4);
-  }
-  D_0031FEF8[8] = src[0];
-  D_0031FEF8[9] = src[1];
-  D_0031FEF8[10] = src[2];
-  D_0031FEF8[11] = src[3];
-  D_0031FEF8[0] = *((int *) (g + 0x20bc));
-  D_0031FEF8[1] = *((int *) (g + 0x20c0));
-  D_0031FEF8[2] = *((int *) (g + 0x20c4));
-  D_0031FEF8[3] = *((int *) (g + 0x20c8));
-  pos = &D_0031FEF8[32];
+  D_0031FEF8[0].pos.Set(*(E2080Vec4 *)(map + 0x20bc));
   n = 1;
+  y = &D_0031FEF8[0].pos.y;
   count = 99;
-  col = &D_0031FEF8[24];
-  f = (float *) (&D_0031FEF8[25]);
-  pf = (float *) (&D_0031FEF8[1]);
-  do
-  {
-    count--;
-    if (done)
-    {
-      break;
-    }
-    src = zero;
-    if (((char) flag) == 0)
-    {
-      src = (int *) (param_1 + 4);
-    }
-    pos[0] = src[0];
-    pos[1] = src[1];
-    pos[2] = src[2];
-    pos[3] = src[3];
-    *f = (*f) + 200.0f;
-    if ((type > 0) && (type < 0x1b))
-    {
-      if ((param_1 == (g + 0x1ef0)) || (param_1 == (g + 0x1f38)))
-      {
-        if (D_001E5598[0] == type)
-        {
-          done = 1;
-        }
-        if (D_001E5598[1] == type)
-        {
-          done = 1;
-        }
-        if (D_001E5598[2] == type)
-        {
-          done = 1;
-        }
-        if (D_001E5598[3] == type)
-        {
-          done = 1;
-        }
-        if (D_001E5598[4] == type)
-        {
-          done = 1;
-        }
-        if (D_001E5598[5] == type)
-        {
-          done = 1;
-        }
-        if (D_001E5598[6] == type)
-        {
-          done = 1;
-        }
+  while (count-- > 0 && !done) {
+    const E2080Vec4 &color = flag ? clear : hub->color;
+    D_0031FEF8[n].color.Set(color);
+    D_0031FEF8[n].pos.y += 200.0f;
+    if (type > 0 && type < 0x1b) {
+      if (hub == &((PathMap *)map)->hubs[0] || hub == &((PathMap *)map)->hubs[1]) {
+        if (D_001E5598[0] == type) done = true;
+        if (D_001E5598[1] == type) done = true;
+        if (D_001E5598[2] == type) done = true;
+        if (D_001E5598[3] == type) done = true;
+        if (D_001E5598[4] == type) done = true;
+        if (D_001E5598[5] == type) done = true;
+        if (D_001E5598[6] == type) done = true;
       }
-      if ((param_1 == (g + 0x1ef0)) || (param_1 == (g + 0x1f80)))
-      {
-        if (D_001E55B4[0] == type)
-        {
-          done = 1;
-        }
-        if (D_001E55B4[1] == type)
-        {
-          done = 1;
-        }
-        if (D_001E55B4[2] == type)
-        {
-          done = 1;
-        }
-        if (D_001E55B4[3] == type)
-        {
-          done = 1;
-        }
-        if (D_001E55B4[4] == type)
-        {
-          done = 1;
-        }
-        if (D_001E55B4[5] == type)
-        {
-          done = 1;
-        }
-        if (D_001E55B4[6] == type)
-        {
-          done = 1;
-        }
-        if (D_001E55B4[7] == type)
-        {
-          done = 1;
-        }
+      if (hub == &((PathMap *)map)->hubs[0] || hub == &((PathMap *)map)->hubs[2]) {
+        if (D_001E55B4[0] == type) done = true;
+        if (D_001E55B4[1] == type) done = true;
+        if (D_001E55B4[2] == type) done = true;
+        if (D_001E55B4[3] == type) done = true;
+        if (D_001E55B4[4] == type) done = true;
+        if (D_001E55B4[5] == type) done = true;
+        if (D_001E55B4[6] == type) done = true;
+        if (D_001E55B4[7] == type) done = true;
       }
-      if ((param_1 == (g + 0x1f38)) || (param_1 == (g + 0x1f80)))
-      {
-        for (t = D_001E55D4; t < (D_001E55D4 + 11); t++)
-        {
-          if ((*t) == type)
-          {
-            done = 1;
-          }
-        }
-
+      if (hub == &((PathMap *)map)->hubs[1] || hub == &((PathMap *)map)->hubs[2]) {
+        for (i = 0; i < 11; i++)
+          if (D_001E55D4[i] == type)
+            done = true;
       }
-      new_var = 2;
-      e = (g + (type * 0x130)) - 0x120;
-      col[0] = *((int *) (e + 0x40));
-      col[1] = *((int *) (e + 0x44));
-      col[new_var] = *((int *) (e + 0x48));
-      col[3] = *((int *) (e + 0x4c));
+      PathNode *node = &((PathMap *)map)->nodes[type - 1];
+      D_0031FEF8[n].pos.Set(node->pos);
+      y += 24;
+      *y += 200.0f;
       n++;
-      pos += 24;
-      f += 24;
-      col += 24;
-      pf += 24;
-      *pf = 200.0f;
-      *pf = (*pf) + (*pf);
-      type = e[0x120 + e[0x126]];
-    }
-    else
-      if ((type >= 0x1b) && (type <= 0x1d))
-    {
-      if (param_1[0x20] == type)
-      {
-        switch (type)
-        {
-          case 0x1b:
-            col[0] = *((int *) (g + 0x1f04));
-            col[1] = *((int *) (g + 0x1f08));
-            col[2] = *((int *) (g + 0x1f0c));
-            col[3] = *((int *) (g + 0x1f10));
-            break;
-
-          case 0x1c:
-            col[0] = *((int *) (g + 0x1f4c));
-            col[1] = *((int *) (g + 0x1f50));
-            col[2] = *((int *) (g + 0x1f54));
-            col[3] = *((int *) (g + 0x1f58));
-            break;
-
-          case 0x1d:
-            col[0] = *((int *) (g + 0x1f94));
-            col[1] = *((int *) (g + 0x1f98));
-            col[2] = *((int *) (g + 0x1f9c));
-            col[3] = *((int *) (g + 0x1fa0));
-            break;
-
-          default:
-            goto skip;
-
+      type = node->links[node->choice];
+    } else if (type >= 0x1b && type <= 0x1d) {
+      if (hub->id == type) {
+        switch (type) {
+        case 0x1b:
+          D_0031FEF8[n].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[0].pos);
+          n++;
+          y += 24;
+          break;
+        case 0x1c:
+          D_0031FEF8[n].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[1].pos);
+          n++;
+          y += 24;
+          break;
+        case 0x1d:
+          D_0031FEF8[n].pos.Set(*(E2080Vec4 *)&((PathMap *)map)->hubs[2].pos);
+          n++;
+          y += 24;
+          break;
         }
-
-        n++;
-        pos += 24;
-        f += 24;
-        col += 24;
-        pf += 24;
-        skip:
-        param_1[0x21] = 1;
-
+        hub->reached = 1;
       }
-      done = 1;
-    }
-    else
-      if (type >= 0x1f)
-    {
-      t = (int *) (g + (((type * 3) + 0x795) * 4));
-      col[0] = t[0];
-      col[1] = t[1];
-      col[2] = t[2];
-      col[3] = t[3];
-      pos += 24;
+      done = true;
+    } else if (type >= 0x1f) {
+      D_0031FEF8[n].pos.Set(*(E2080Vec4 *)&((E2080Vec3 *)(map + 0x1fc8))[type - 0x1f]);
       n++;
-      f += 24;
-      col += 24;
-      pf += 24;
-      done = 1;
-    }
-    else
-      if (type == 0)
-    {
-      col[0] = *((int *) (g + 0x20bc));
-      col[1] = *((int *) (g + 0x20c0));
-      col[2] = *((int *) (g + 0x20c4));
-      col[3] = *((int *) (g + 0x20c8));
-      pf[24] = pf[24] + 200.0f;
-      pos += 24;
-      f += 24;
+      y += 24;
+      done = true;
+    } else if (type == 0) {
+      D_0031FEF8[n].pos.Set(*(E2080Vec4 *)(map + 0x20bc));
+      y[24] += 200.0f;
       n++;
-      col += 24;
-      pf += 24;
-      done = 1;
+      y += 24;
+      done = true;
     }
   }
-  while (count > 0);
-  n--;
-  if (n > 0)
-  {
-    col = &D_0031FEF8[24];
-    do
-    {
-      func_000E1910(col - 24, col, D_001E5594, D_001E5594, 6, 0, 6.2831855f, col - 16);
-      col += 24;
-    }
-    while (--n);
-  }
-  if (((char) flag) == 0)
-  {
-    (*((short *) (D_0031FEF0 + 0x2a)))--;
-  }
+  for (i = 0; i < n - 1; i++)
+    func_000E1910(&D_0031FEF8[i], &D_0031FEF8[i + 1], D_001E5594, D_001E5594, 6, 0.0f, 6.2831855f, &D_0031FEF8[i].color);
+  if (!flag)
+    (*(short *)(D_0031FEF0 + 0x2a))--;
 }

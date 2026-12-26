@@ -1,18 +1,19 @@
-/* _func_00045F80: the closest attempt so far, 82.8% match, by claude-sonnet-5-6-medium-4; it belongs in src/auto/text_000452F0.cpp */
+/* _func_00045F80: the closest attempt so far, 99.6% match, by claude-opus-5-6-low-4; it belongs in src/auto/text_000452F0.cpp */
 
 int func_00045F80(char *param_1, int param_2)
 {
+  struct Cell2 { int x, y; };
+  struct Flt2 { float x, y; };
+  struct Flt3 { float x, y, z; };
   int func_00106830(...);
   int func_00106080(...);
-  int func_00106070(int, int *);
-  float func_0012E840(float *, float *);
+  int func_00106070(int, Cell2 *);
+  float func_0012E840(...);
   int func_00105F20(...);
   int func_00026F50(...);
   int func_00026EA0(...);
-  int pt[2], best[2], ref[2];
-  float a[2], b[2];
-  float out[3];
-  int tile, idx, i, row, col;
+  Cell2 best;
+  int tile, idx, i, row, col, count;
   unsigned char *p;
   float bestd;
 
@@ -20,53 +21,59 @@ int func_00045F80(char *param_1, int param_2)
     return 3;
   tile = func_00106830(*(int *)(param_1 + 8), param_2);
   if (tile != -1) {
-    func_00106080(*(int *)(*(int *)(param_1 + 8) + 0x68), tile, ref);
-    pt[0] = ref[0] - *(int *)(param_1 + 0x18);
-    pt[1] = ref[1] - *(int *)(param_1 + 0x1c);
-    if (pt[0] >= 0 && pt[0] < *(int *)(param_1 + 0xc) && pt[1] >= 0 && pt[1] < *(int *)(param_1 + 0xc)) {
-      func_00106070(*(int *)(param_1 + 0xc), pt);
-      p = *(unsigned char **)(*(int *)(param_1 + 0x28) + 4);
+    Cell2 pt;
+    Cell2 dst;
+    {
+      Cell2 &ref = dst;
+      func_00106080(*(int *)(*(int *)(param_1 + 8) + 0x68), tile, &ref);
+      pt.x = ref.x - *(int *)(param_1 + 0x18);
+      *(volatile int *)&pt.y = ref.y - *(int *)(param_1 + 0x1c);
+    }
+    int v;
+    if (pt.x >= 0 && pt.x < *(int *)(param_1 + 0xc) && (v = pt.y, v >= 0) && v < *(int *)(param_1 + 0xc)) {
+      func_00106070(*(int *)(param_1 + 0xc), &pt);
+      i = 0;
       bestd = 0.0f;
       idx = -1;
-      i = 0;
+      p = *(unsigned char **)(*(int *)(param_1 + 0x28) + 4);
       for (row = 0; row != *(int *)(param_1 + 0xc); row++) {
         for (col = 0; col != *(int *)(param_1 + 0xc); col++) {
           if ((p[2] & 0x50) == 0x50) {
-            float d;
-            a[0] = (float)pt[0];
-            a[1] = (float)pt[1];
-            b[0] = (float)col;
-            b[1] = (float)row;
-            d = func_0012E840(a, b);
+            Flt2 a, b;
+            a.x = (float)pt.x;
+            a.y = (float)pt.y;
+            b.x = (float)col;
+            b.y = (float)row;
+            float d = func_0012E840(&a, &b);
             if (d > bestd) {
               bestd = d;
               idx = i;
-              best[0] = col;
-              best[1] = row;
+              best.x = col;
+              best.y = row;
             }
           }
-          p += 4;
           i++;
+          p += 4;
         }
       }
-      if (idx != -1) {
-        int count;
-        ref[0] = *(int *)(param_1 + 0x18) + best[0];
-        ref[1] = *(int *)(param_1 + 0x1c) + best[1];
-        func_00105F20(*(int *)(param_1 + 8), func_00106070(*(int *)(*(int *)(param_1 + 8) + 0x68), ref), out);
-        out[0] += *(float *)(*(int *)(param_1 + 8) + 0xb0);
-        out[2] += *(float *)(*(int *)(param_1 + 8) + 0xb8);
-        *(int *)(param_1 + 0x5d8) = 0;
-        out[1] = 0.0f;
-        *(float *)(param_1 + 0x5d4) = out[0];
-        *(float *)(param_1 + 0x5dc) = out[2];
-        count = func_00026F50(*(int *)(param_1 + 0x28), idx, param_1 + 0x118, 300);
-        if (count < 3)
-          return 2;
-        *(int *)(param_1 + 0x5c8) = func_00026EA0(*(int *)(param_1 + 0x28), param_1 + 0x118, count);
-        return 0;
-      }
-      return 2;
+      if (idx == -1)
+        return 2;
+      Flt3 out;
+      dst.x = *(int *)(param_1 + 0x18) + best.x;
+      dst.y = *(int *)(param_1 + 0x1c) + best.y;
+      func_00105F20(*(int *)(param_1 + 8), func_00106070(*(int *)(*(int *)(param_1 + 8) + 0x68), &dst), &out);
+      out.x += *(float *)(*(int *)(param_1 + 8) + 0xb0);
+      out.z = out.y + *(float *)(*(int *)(param_1 + 8) + 0xb8);
+      out.y = 0.0f;
+      Flt3 *pos = (Flt3 *)(param_1 + 0x5d4);
+      pos->x = out.x;
+      pos->y = out.y;
+      pos->z = out.z;
+      count = func_00026F50(*(int *)(param_1 + 0x28), idx, param_1 + 0x118, 300);
+      if (count < 3)
+        return 2;
+      *(int *)(param_1 + 0x5c8) = func_00026EA0(*(int *)(param_1 + 0x28), param_1 + 0x118, count);
+      return 0;
     }
   }
   return 1;

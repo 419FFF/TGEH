@@ -100,9 +100,11 @@ void _func_000AA9D0(void)
     func_00136480(D_00313B60, mat);
     func_0012F120(mat);
     func_001364D0(mat);
+    float y = p[1];
     z = p[2];
     v[0][2] = z; v[3][2] = z; v[1][2] = z; v[2][2] = z;
-    v[0][1] = bottom = p[1] - D_003130EC[5]; v[0][0] = left = p[0] - D_003130EC[4];
+    _ReadWriteBarrier();
+    v[0][1] = bottom = y - D_003130EC[5]; v[0][0] = left = p[0] - D_003130EC[4];
     v[1][1] = top = p[1] + D_003130EC[5]; v[1][0] = left;
     v[2][1] = bottom; v[3][1] = top; v[2][0] = right = p[0] + D_003130EC[4];
     v[3][0] = right;

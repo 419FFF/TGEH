@@ -1,4 +1,4 @@
-/* _func_0005C0F0: the closest attempt so far, 95.8% match, by deep-permuter; it belongs in src/auto/text_0005C0F0.cpp */
+/* _func_0005C0F0: the closest attempt so far, 98.3% match, by deep-permuter; it belongs in src/auto/text_0005C0F0.cpp */
 
 void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
 {
@@ -20,10 +20,10 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
   extern unsigned char D_0032F728;
   extern unsigned char D_0032F730;
   extern unsigned int D_0032F724;
-  extern unsigned short D_0032F72C;
   extern unsigned int D_0032F718;
   extern unsigned int D_0032F71C;
-  extern unsigned int D_0032F714;
+  extern short D_0032F714;
+  extern unsigned short D_0032F72C;
   extern float D_0032F73C;
   extern float D_0032F738;
   extern float D_0032F734;
@@ -74,18 +74,20 @@ void func_0005C0F0(CameraMotion *motion, CameraBits *position, float range)
     for (unsigned int pass = 0; pass < 10; ++pass)
     {
       float nearest = range;
-      volatile int index = -1;
-      CameraTriangle *triangle = triangles;
+      int index = -1;
+      CameraTriangle *triangle;
       for (unsigned int j = 0; j < count; ++j)
       {
         CameraVec *last = &triangles[j].vertices[2];
         triangle = &triangles[j];
         vec3_sub(&edgeA, last - 1, triangle);
         vec3_sub(&edgeB, last, triangle);
+        triangle = triangles;
         func_0012EE00(&normal, &edgeA, &edgeB);
         func_0012EA60(&normal);
         vec3_sub(&delta, position, triangle);
         float distance = func_0012E8C0(&delta, &normal);
+        D_0032F724 = 0;
         if ((distance < nearest) && (distance > 0.0f))
         {
           nearest = distance;

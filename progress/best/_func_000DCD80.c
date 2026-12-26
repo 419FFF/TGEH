@@ -1,4 +1,4 @@
-/* _func_000DCD80: the closest attempt so far, 86.6% match, by deep-permuter; it belongs in src/auto/text_000DCD80.cpp */
+/* _func_000DCD80: the closest attempt so far, 97.3% match, by claude-opus-5-6-low-6; it belongs in src/auto/text_000DCD80.cpp */
 
 void func_000DCD80(void)
 {
@@ -28,10 +28,11 @@ void func_000DCD80(void)
   float bx = p->x;
   float ax = D_0031EA74;
   float ay = D_0031EA78;
-  b[0] = bx;
-  b[1] = (float) ((float) (((double) p->y) * 1.0));
-  a[0] = ax;
-  a[1] = ay;
+  float by = *(volatile float *) &p->y;
+  *(volatile float *) &b[0] = bx;
+  b[1] = by;
+  *(volatile float *) &a[0] = ax;
+  *(volatile float *) &a[1] = ay;
   if (((func_0012E780(b, a) < 70.0f) && (D_0031EA78 > p->y)) && D_0031EA90)
   {
     D_0031FB50 = p;
