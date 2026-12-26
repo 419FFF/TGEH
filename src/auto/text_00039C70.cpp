@@ -109,11 +109,11 @@ void func_00039D30(int a,int *p) {
  if(*(short*)(D_00307D08[4]+D_00313A68*24+16)!=0)p[0]=24;
  ((float*)p)[0x27]-=D_001E461C*D_001D39B4;
  if(((float*)p)[0x27]<D_001D3B18)p[0x27]=0xc53b8000;
- vi[0]=0;v[1]=0.0f;v[2]=0.0f;
+ v[0]=0.0f;v[1]=0.0f;v[2]=0.0f;
  ((float*)p)[0xc6]+=D_001E461C;
  if(((float*)p)[0xc6]<((float*)p)[0xc7]){
  func_0012ED20(v,p+12,(float)((((float*)p)[0xc6]*((float*)p)[0xc5]+((float*)p)[0xc4])*D_001E461C));
- } else if(*(float*)(D_00307D08[4]+D_00313B34*24)!=D_001D27B8 || *(float*)(D_00307D08[4]+D_00313AD0*24)!=D_001D27B8)goto stop;
+ } else if(*(float*)(D_00307D08[4]+D_00313B34*24)!=D_001D27B8 || *(float*)(D_00307D08[4]+D_00313AD0*24)!=D_001D27B8){p[0x27]=0;goto stopped;}
  if(func_000A2370(a+100)){
  float y=D_001E461C*((float*)p)[0x27]+v[1];
  for(int i=0;i<0x58;++i)s[i]=0;
@@ -123,10 +123,10 @@ void func_00039D30(int a,int *p) {
  unsigned char flags=((char*)s)[0x40];
  memcpy(D_003080B8,s+42,64);
  if(flags&2)return;
- p[0]=8;memcpy(p+4,p+20,64);
- for(int k=3;k!=0;--k)p[0x4a-k]=p[0x13-k];return;
+ p[0]=8;_ReadWriteBarrier();memcpy(p+4,p+20,64);
+ p[0x47]=p[0x10];_ReadWriteBarrier();p[0x48]=p[0x11];_ReadWriteBarrier();p[0x49]=p[0x12];return;
  }
- stop:p[0x27]=0;p[0]=2;for(int k=0;k<3;++k)p[0x47+k]=p[0x20+k];
+ stop:p[0x27]=0;stopped:p[0]=2;_ReadWriteBarrier();p[0x47]=p[0x20];_ReadWriteBarrier();p[0x48]=p[0x21];_ReadWriteBarrier();p[0x49]=p[0x22];
 }
 #pragma optimize("y", on)
 void func_00039F90(int a, int *p)
