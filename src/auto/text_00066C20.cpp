@@ -33,6 +33,19 @@ static __forceinline void CountStars(const LevelSave_66C20 *level, int &count) {
     if (level->flags & (1 << bit))
       count++;
 }
+static __forceinline void CountStarsRef(const int &level, int &count) {
+  extern unsigned char D_00310776[];
+  unsigned short flags = *(unsigned short *)(D_00310776 + level * 0x2b4);
+  for (int bit = 0; bit < 8; bit++)
+    if (flags & (1 << bit))
+      count++;
+}
+static __forceinline unsigned short &LevelFlags(const int *level) {
+  extern unsigned char D_00310776[];
+  return *(unsigned short *)(D_00310776 + *level * 0x2b4);
+}
+static __forceinline void AddTo(int &total, const int &count) { total += count; }
+static __forceinline void Next(int &i) { i++; }
 static __forceinline void CountStarsAt(int level, int &count) {
   extern LevelSave_66C20 D_00310776[];
   for (int bit = 0; bit < 8; bit++)
@@ -79,13 +92,18 @@ void func_00066C20(void)
   int i;
 
   mix = (D_002F7790 * (1.0f - D_00329234) + D_002F7788 * D_00329234) * 0.025f;
-  t[0] = (D_002F77A4 * (1.0f - D_00329234) + D_002F7780 * D_00329234) * D_001D5724;
+  t[0] = (D_002F77A4 * (1.0f - D_00329234) + D_00329234 * D_002F7780) * D_001D5724;
   t[1] = t[0] - 0.1f;
   t[2] = t[1] - 0.1f;
   t[3] = t[2] - 0.1f;
   t[4] = t[3] - 0.1f;
   t[5] = t[4] - 0.1f;
-  EASE_C(0) EASE_C(1) EASE_C(2) EASE_C(3) EASE_C(4) EASE_C(5)
+  ClampEase(t[0]);
+  ClampEase(t[1]);
+  ClampEase(t[2]);
+  ClampEase(t[3]);
+  ClampEase(t[4]);
+  ClampEase(t[5]);
   memset(state, 0, sizeof(state));
   state[0] = 1;
   state[1] = 1;
@@ -153,8 +171,8 @@ void func_00066C20(void)
   func_00120F80(2.0f, 2.0f);
   count = 1;
   total = 0;
-  for (i = 0; i < 6; i++) {
-    int flags = *(unsigned short *)(D_00310776 + i * 0x2b4);
+  for (int i = 0; i < 6; ++i) {
+    unsigned short flags = *(unsigned short *)(D_00310776 + i * 0x2b4);
     if (flags & 1) count++;
     if (flags & 2) count++;
     if (flags & 4) count++;
