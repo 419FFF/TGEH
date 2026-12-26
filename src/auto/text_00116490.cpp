@@ -96,24 +96,29 @@ extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 void func_00116490(int obj, unsigned int n, unsigned int *out)
 {
+  struct H {
+    static __forceinline void split(int obj, unsigned int *out, float a, float b) {
+      float f;
+      out[0] = func_001313C0(a);
+      out[1] = func_001313C0(b);
+      f = D_001D27B0 - (a - (float)out[0]);
+      *(float *)&out[2] = f;
+      if (*(int *)(obj + 0x10) == 4 || *(int *)(obj + 0x10) == 5 || (*(int *)(obj + 0x10) == 3 && a > b))
+        *(float *)&out[2] = D_001D27B0 - f;
+      *(float *)&out[3] = D_001D27B0 - *(float *)&out[2];
+    }
+  };
   float a;
   memset(out, 0, 16);
   a = func_001161D0(obj, 0);
   if (a == D_001D2D4C) {
     out[0] = 0xffffffff;
     out[1] = 0xffffffff;
-  } else {
-    float b = func_001161D0(obj, 1);
-    out[0] = func_001313C0(a);
-    out[1] = func_001313C0(b);
-    float f = D_001D27B0 - (a - (float)out[0]);
-    *(float *)&out[2] = f;
-    if (*(int *)(obj + 0x10) == 4 || *(int *)(obj + 0x10) == 5 || (*(int *)(obj + 0x10) == 3 && a > b))
-      *(float *)&out[2] = D_001D27B0 - f;
-    *(float *)&out[3] = D_001D27B0 - *(float *)&out[2];
-    if (out[0] >= n) out[0] = n - 1;
-    if (out[1] >= n) out[1] = n - 1;
+    return;
   }
+  H::split(obj, out, a, func_001161D0(obj, 1));
+  if (out[0] >= n) out[0] = n - 1;
+  if (out[1] >= n) out[1] = n - 1;
 }
 void _func_00116590(void *p, unsigned int value)
 {
@@ -234,7 +239,7 @@ HNode *_func_00116960(HHeap *h, unsigned int size, unsigned int align, HNode *ou
         unsigned int rem;
         if (blk->addr + blk->size < h->mark)
             break;
-        rem = blk->addr + blk->size - ((blk->addr + align - 1) & ~(align - 1));
+        rem = blk->addr - ((blk->addr + align - 1) & ~(align - 1)) + blk->size;
         if (rem >= size && rem < best) {
             found = blk;
             best = rem;
@@ -255,7 +260,10 @@ HNode *_func_00116960(HHeap *h, unsigned int size, unsigned int align, HNode *ou
         h->head2 = out;
     h->tail2 = out;
     if (out->addr + size < found->addr + found->size) {
-        HNode *n = HAlloc(h);
+        HNode *n = h->freeList;
+        h->freeList = n->next;
+        memset(n, 0, sizeof(HNode));
+        h->freeCount--;
         _func_001166D0((int *)h, (int *)n, (int)found->next);
         n->addr = out->addr + out->size;
         n->size = found->size - n->addr + found->addr;
