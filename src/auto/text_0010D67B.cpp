@@ -237,10 +237,6 @@ void *func_0013EB10(void *, const void *, unsigned int);
 #pragma optimize("s", on)
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
-extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
-#pragma intrinsic(memcpy)
-static __forceinline unsigned long ReadFlags(const unsigned long *p) { _ReadWriteBarrier(); return *p; }
-static __forceinline Heap *CurrentHeap(Heap **p) { Heap *h = *p; _ReadWriteBarrier(); return h; }
 Heap * __stdcall func_0010D67B(unsigned long flags, void *heapBase, unsigned long reserveSize, unsigned long commitSize, void *lock, HeapParameters *parameters)
 {
     unsigned long headerSize;
