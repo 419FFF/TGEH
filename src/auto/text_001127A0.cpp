@@ -35,6 +35,24 @@ static __forceinline void ProjectBox(float (*verts)[3], const void* axis, float&
     } while (--remaining);
 }
 
+struct TriVec { float x, y, z; };
+struct TriVec4 { float x, y, z, w; };
+/* Interval covered by a point set when projected on an axis. */
+static __forceinline void tri_project(int count, TriVec *points, TriVec *axis, float *min, float *max)
+{
+    float func_0012E8C0(const void*, const void*);
+    float d = func_0012E8C0(points, axis);
+    *min = d;
+    *max = d;
+    for (int i = 1; i < count; i++) {
+        d = func_0012E8C0(&points[i], axis);
+        if (d > *max)
+            *max = d;
+        else if (d < *min)
+            *min = d;
+    }
+}
+
 /* true when the two projections don't overlap on the current axis */
 static __forceinline bool AxisSeparates(float aMin, float aMax, float bMin, float bMax)
 {
