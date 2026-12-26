@@ -42,6 +42,7 @@ struct ShadowSlot {
 };
 extern float D_00332738, D_0033273C, D_00332740;
 extern "C" void *memset(void *, int, unsigned int);
+extern "C" void *memcpy(void *, const void *, unsigned int);
 void func_00137A20(void);
 void func_00137A60(int);
 struct ShadowTri { float v[4][4]; };
@@ -314,13 +315,14 @@ void _func_00123F90(ShadowSlot *s)
       *(int *)&D_0032F738 = none;
       *(int *)&D_0032F734 = none;
       *(int *)&D_0032F740 = none;
+      int py = *(volatile int *)&pos.y;
       mtx = *src;
       *(float *)&mtx.d[12] = pos.x;
       int pz = *(volatile int *)&pos.z;
       items[num] = none;
-      *(float *)&mtx.d[13] = pos.y;
+      mtx.d[13] = py;
       mtx.d[14] = pz;
-      for (unsigned int j = 0; j < num; j++) {
+      for (unsigned int j = 0; j < num;) {
         if (items[j]) {
           func_0011FED0(items[j], hit);
           int item = items[j];
@@ -329,8 +331,11 @@ void _func_00123F90(ShadowSlot *s)
             if (*(int *)(r + 0xc))
               func_00110930(&mtx, ext, *(int *)(r + 0xc), hit);
             --(*(short **)(item + 0xe0))[0x15];
+            j++;
+            continue;
           }
         }
+        j++;
       }
       if (D_0032F710.count > 0)
         func_001238E0((float *)D_0032F710.buffer, D_0032F710.count, (float *)&dir, 0, s);
