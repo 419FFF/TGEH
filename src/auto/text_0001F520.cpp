@@ -58,10 +58,7 @@ struct EnemyState {
 };
 struct EnemyObject {
   char pad0[0x10];
-  union {
-    unsigned int flags;
-    struct { unsigned int lowFlags : 7; unsigned int vanishing : 1; };
-  };
+  unsigned short flags, vanishing;
   char pad14[0x18];
   int model;
   char pad30[0x34];
@@ -320,7 +317,7 @@ void func_0001F710(EnemyObject *obj)
     }
     break;
   case 0x81:
-    obj->flags |= 0x80;
+    obj->vanishing = 1;
     func_000A1D10(s->vanish, 1, 0, 0xffff, 24.0f, 0.2f);
     func_000120B0(obj->fader, (float)(*s->vanish->clip)->frames * (1.0f / 24.0f), 0, 0);
     s->state = 0x82;
