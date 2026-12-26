@@ -1,5 +1,7 @@
     __declspec(align(16)) float m[16];
-    __declspec(align(16)) float v[4];
+    __declspec(align(16)) float pos[2][4];
+#define v2 pos[0]
+#define v pos[1]
     int state = *(int *)(D_00307DF8 + 0x110);
     int other = *(int *)(*(int *)(param_1 + 4) + 4);
     if (other != 0) {
