@@ -363,7 +363,6 @@ int _func_0013C9A0(void)
 }
 
 #pragma intrinsic(memcpy)
-#pragma optimize("s", on)
 #pragma optimize("y", on)
 void _func_0013CA40(void)
 {
