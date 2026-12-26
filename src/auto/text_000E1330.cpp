@@ -49,7 +49,7 @@ void func_000E1330(void)
   __declspec(align(16)) float mB[16];
 
   found = 0;
-  if (!(*func_0009C7A0(D_00308158, D_001DBBE0, 0) == (double)D_001D27B8))
+  if (!(*func_0009C7A0(D_00308158, D_001DBBE0, 0) == 0.0f))
     return;
   D_0031FEBC = D_001E461C + D_0031FEBC;
   func_00110060(*(int *)(D_00307DF8 + 0x2c), mA);
@@ -132,8 +132,8 @@ void func_000E1330(void)
     switch (D_0031FEC8) {
     case 1:
       func_00103960(D_0031FEDC, D_0031FEEC, 0);
-      D_0031FE8C = 2;
-      func_00110330(D_0031FE94[D_0031FECC], 0);
+      *(volatile int *)&D_0031FE8C = 2;
+      func_00110330(((volatile int *)D_0031FE94)[D_0031FECC], 0);
       D_0031FECC++;
       func_000E12E0();
       if (D_0031FECC == 4) {
