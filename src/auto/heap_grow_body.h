@@ -1,0 +1,152 @@
+/* The body of func_0010CCFF while it is worked on: the macros pick variants to measure. */
+#ifndef STORE_ONCE
+#define STORE_ONCE
+#endif
+#ifndef STORE_LAST
+#define STORE_LAST
+#endif
+#ifndef STORE_SPLIT
+#define STORE_SPLIT
+#endif
+#ifndef W1
+#define W1
+#endif
+#ifndef W2
+#define W2
+#endif
+#ifndef W3
+#define W3
+#endif
+#ifndef W4
+#define W4
+#endif
+#ifndef LAST_LINK
+#define LAST_LINK (busy + busy->Size)->PreviousSize = busy->Size;
+#endif
+#define SET_SIZE busy->Size = (unsigned short)index;
+#ifndef SET_UNUSED
+#define SET_UNUSED busy->unk6[0] = (unsigned char)((index << 4) - size);
+#endif
+  unsigned char entryFlags;
+  unsigned char freeFlags;
+  unsigned long freeSize;
+  unsigned long oldSize;
+  HeapFreeEntry *freeBlock;
+  HeapFreeEntry *split;
+  HeapFreeEntry *split2;
+  HeapFreeEntry *oldExtra;
+  HeapFreeEntry *newExtra;
+  if (index > *(unsigned long *)((char *)heap + 0x1c))
+    return 0;
+  entryFlags = busy->Flags;
+  freeBlock = busy + busy->Size;
+  if (entryFlags & 0x10)
+  {
+    freeSize = (index - busy->Size) << 4;
+    freeSize = (freeSize + 0xfff) & ~0xfff;
+    freeBlock = (HeapFreeEntry *)func_0010C7B9(heap, heap->Segments[busy->SegmentIndex], &freeSize, (int)freeBlock);
+    if (freeBlock == 0)
+      return 0;
+    freeSize >>= 4;
+    freeBlock = (HeapFreeEntry *)func_0010C944(heap, freeBlock, &freeSize, 0);
+    freeFlags = freeBlock->Flags;
+    if (freeSize + busy->Size < index)
+    {
+      func_0010CBE9(heap, freeBlock, freeSize);
+      heap->TotalFreeSize += freeSize;
+      return 0;
+    }
+    freeSize += busy->Size;
+  }
+  else
+  {
+    freeFlags = freeBlock->Flags;
+    if (freeFlags & 1)
+      return 0;
+    freeSize = busy->Size + freeBlock->Size;
+    if (freeSize < index)
+      return 0;
+    W1
+    RemoveHeapFreeEntry(heap, freeBlock);
+    heap->TotalFreeSize -= freeBlock->Size;
+  }
+  freeSize -= index;
+  oldSize = (busy->Size << 4) - busy->unk6[0];
+  if (freeSize <= 2)
+  {
+    index += freeSize;
+    freeSize = 0;
+  }
+  W2
+  if (entryFlags & 2)
+  {
+    oldExtra = busy + *(volatile unsigned short *)&busy->Size - 1;
+    newExtra = busy + index - 1;
+    *newExtra = *oldExtra;
+  }
+  STORE_ONCE
+  if (freeSize == 0)
+  {
+    STORE_LAST
+    freeFlags &= 0x10;
+    busy->Flags |= freeFlags;
+    W3
+    if (!freeFlags)
+    {
+      LAST_LINK
+    }
+    else
+      heap->Segments[busy->SegmentIndex]->LastEntry = busy;
+    W4
+  }
+  else
+  {
+    STORE_SPLIT
+    split = busy + index;
+    split->PreviousSize = (unsigned short)index;
+    split->SegmentIndex = busy->SegmentIndex;
+    if (freeFlags & 0x10)
+    {
+      heap->Segments[split->SegmentIndex]->LastEntry = split;
+      split->Flags = freeFlags;
+      split->Size = (unsigned short)freeSize;
+      InsertHeapFreeBlock(heap, split, freeSize);
+      heap->TotalFreeSize += freeSize;
+    }
+    else
+    {
+      split2 = split + freeSize;
+      if (split2->Flags & 1)
+      {
+        split->Flags = freeFlags & ~0x10;
+        split->Size = (unsigned short)freeSize;
+        (split + freeSize)->PreviousSize = (unsigned short)freeSize;
+        InsertHeapFreeBlock(heap, split, freeSize);
+        heap->TotalFreeSize += freeSize;
+      }
+      else
+      {
+        freeFlags = split2->Flags;
+        RemoveHeapFreeEntry(heap, split2);
+        heap->TotalFreeSize -= split2->Size;
+        freeSize += split2->Size;
+        split->Flags = freeFlags;
+        if (freeSize <= 0xff00)
+        {
+          split->Size = (unsigned short)freeSize;
+          if (!(freeFlags & 0x10))
+            (split + freeSize)->PreviousSize = (unsigned short)freeSize;
+          else
+            heap->Segments[split->SegmentIndex]->LastEntry = split;
+          InsertHeapFreeBlock(heap, split, freeSize);
+          heap->TotalFreeSize += freeSize;
+        }
+        else
+          func_0010CBE9(heap, split, freeSize);
+      }
+    }
+  }
+  if ((flags & 8) && size > oldSize)
+    memset((char *)(busy + 1) + oldSize, 0, size - oldSize);
+  busy->Flags = (busy->Flags & 0x1f) | ((unsigned char)(flags >> 4) & 0xe0);
+  return 1;
