@@ -139,6 +139,63 @@ static __declspec(noinline) void func_00043A40(float *radius, int state, float *
   }
 }
 
+struct PathVec4 { float x, y, z, w; };
+struct PathCell { int x, y; };
+struct PathPoint { float x, y; };
+struct PathGrid { char unk_0x0[0x68]; int width; };
+struct PathLevel { char unk_0x0[8]; PathGrid *grid; };
+struct PathActor;
+struct PathObject { char unk_0x0[0x110]; PathActor *actor; };
+/* An actor that walks; the ones in a group follow each other (leader, follower) along the leader's cells. */
+struct PathActor {
+  char unk_0x0[0x6c];
+  PathLevel *level;
+  float radius;
+  char unk_0x74[4];
+  float reach;
+  char unk_0x7C[0xc0];
+  PathVec4 pos;
+  char unk_0x14C[0x10c];
+  PathObject *leader;
+  PathObject *follower;
+  int cells[300];
+  int head;
+  int tail;
+  float speed;
+};
+struct PathMap { int unk_0x0[2]; int width; int unk_0xC[2]; PathCell origin; };
+struct Path {
+  int unk_0x0;
+  PathMap map;
+  int unk_0x20[2];
+  int unk_0x28;
+  int unk_0x2C[59];
+  int cells[300];
+  int count;
+  int unk_0x5CC[2];
+  float x;
+  int unk_0x5D8;
+  float z;
+};
+void func_00047040(PathLevel *);
+/* func_00043A00, inlined. */
+static __forceinline void DetachFollower(PathObject *a, PathObject *b)
+{
+  PathActor *leader = a->actor;
+  PathActor *follower = b->actor;
+  leader->follower = 0;
+  leader->tail = 0;
+  leader->head = 0;
+  follower->leader = 0;
+  func_00047040(follower->level);
+}
+inline void SwapObjects(PathObject *&a, PathObject *&b) { PathObject *t = a; a = b; b = t; }
+inline void MapToLocal(PathMap *map, PathCell *cell, PathCell *out)
+{
+  out->x = cell->x - map->origin.x;
+  out->y = cell->y - map->origin.y;
+}
+
 /* NOT IN THE GAME: a stand-in for _func_00044350 (text_00044350.cpp), the other caller of
    func_00043A40, which was in this file originally. Its 16-byte aligned frame needs ebx, and that
    makes the compiler pass radius on the stack. Delete it once _func_00044350 is in this file. */
