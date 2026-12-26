@@ -53,12 +53,191 @@ struct Dropper_16B70 {
   char unk_0x3C;
   char breaksPillars;
 };
-__declspec(noinline) void func_00016B70(void *p) {
-    volatile char frame[0x124];
-    void *obj=*(void**)p;
-    func_00110060((char*)obj+0x2c, (char*)frame+0x70);
-    func_00110060((void*)D_00313B60, (char*)frame+0xf8);
-    vec3_sub((char*)frame+0x48,(char*)frame+0x134,(char*)frame+0xb0);
+void func_00016B70(void *param_1)
+{
+  extern float D_00307DB4;
+  extern int D_00324AFC, D_003251B8, D_00308158, D_00313B54, g_player;
+  float func_0012EA60(void *);
+  void func_0012EE00(void *, void *, void *);
+  void func_0012F0F0(void *);
+  void func_0012F7A0(void *, void *);
+  int func_000F8F40(int);
+  void func_0005C520(void *, void *, void *, int, int, float);
+  int func_0013E469(char *, const char *, ...);
+  int func_00103210(char *);
+  void func_001031A0(int, float);
+  int sound_find(void *, const char *);
+  void sound_play(int, int);
+  void func_0012F5B0(void *, void *, void *);
+  void func_0012E650(void *, void *);
+  void func_00102E80(int);
+  void func_001100A0(int, void *);
+  void func_0007F4C0(float, void *);
+  char func_00011D20(void *);
+  float func_0012E7B0(void *, void *);
+  void func_00107C40(int, void *, int);
+  void func_000ECB20(int, float, float);
+  short *func_0009CB40(int, const char *);
+  void func_00107BF0(void *, int);
+  void func_000688D0(void *);
+  void func_000ACE50(void *);
+  void func_00012D60(void *, int);
+  char func_000B5650(int);
+  void func_0001B520(void *, int, int);
+  int func_0013F2E9(char *, const char *);
+  void func_000B7810(void);
+  int func_001313C0(float);
+  void func_00110330(int, int);
+  void func_001105E0(int, void *, int);
+
+  Dropper_16B70 *p = (Dropper_16B70 *)param_1;
+  Matrix_16B70 matrix, camera;
+  Vec3_16B70 dir, up, right, moved;
+  float swing[2];
+  Vec4_16B70 local;
+
+  func_00110060((void *)p->actor->node, &matrix);
+  func_00110060((void *)D_00313B60, &camera);
+  vec3_sub(&dir, &camera.m[12], &matrix.m[12]);
+  dir.y = 0.0f;
+  func_0012EA60(&dir);
+  up.x = 0.0f;
+  up.y = 1.0f;
+  up.z = 0.0f;
+  func_0012EE00(&right, &up, &dir);
+  func_0012EA60(&right);
+  func_0012EE00(&up, &dir, &right);
+  func_0012EA60(&up);
+  func_0012F0F0(&matrix);
+  memset(swing, 0, sizeof(swing));
+  swing[0] = -5.0f;
+  Actor_16B70 *actor = p->actor;
+  *(Vec3_16B70 *)&local = *(Vec3_16B70 *)&actor->pos;
+  func_0012F7A0(&local, &matrix);
+  swing[1] = p->actor->pos.w;
+  func_0005C520(&p->sway, swing, &local, 1, func_000F8F40(p->actor->node), 200.0f);
+  if (p->speed > 0.0f) {
+    if (!p->dropSound) {
+      char name[50];
+      p->dropSound = 1;
+      func_0013E469(name, "%s.drop", p->actor->name);
+      int sound = func_00103210(name);
+      float volume = p->speed * 0.02f;
+      if (volume > 1.0f)
+        volume = 1.0f;
+      func_001031A0(sound, volume);
+      sound_play(sound, 0);
+    }
+  } else if (p->speed < 0.0f) {
+    p->dropSound = 0;
+  }
+  func_0012F5B0(&moved, &p->actor->pos, &matrix);
+  func_0012E650(&local, &moved);
+  *(Vec3_16B70 *)&matrix.m[12] = *(Vec3_16B70 *)&local;
+  if (p->dropTime < D_00307DB4) {
+    char *model;
+    char *other;
+    func_00102E80(p->sound);
+    int sound = sound_find(p->actor, "explode");
+    sound_play(sound, 0);
+    func_001100A0(p->actor->node, &model);
+    func_0007F4C0(300.0f, model + 0x30);
+    for (unsigned int i = 0; i < *(unsigned int *)(D_00324AFC + 0xe4); i++) {
+      for (ActorLink_16B70 *link = *(ActorLink_16B70 **)(*(int *)(D_00324AFC + i * 8 + 0xe8) + 0x294); link; link = link->next) {
+        Actor_16B70 *actor = link->actor;
+        if (actor->kind == 1) {
+          if ((actor->unk_0x14 == 2 || actor->unk_0x14 == 1) && !func_00011D20(actor)) {
+            if (!(*(unsigned char *)(actor->node + 0x20) & 1)) {
+              Vec4_16B70 pos;
+              func_001100A0(actor->node, &other);
+              if (actor->unk_0x14 == 1) {
+                Vec3_16B70 *at = (Vec3_16B70 *)actor->node;
+                pos.x = at->x;
+                pos.y = at->y;
+                pos.z = at->z;
+              } else {
+                pos.x = actor->pos.x;
+                pos.y = actor->pos.y;
+                pos.z = actor->pos.z;
+                pos.w = actor->pos.w;
+              }
+              func_0012F7A0(&pos, other);
+              float range = 300.0f;
+              if (actor->unk_0x13 == 0x57)
+                range = 800.0f;
+              if (func_0012E7B0(model + 0x30, &pos) < range) {
+                func_00107C40(D_003251B8, actor, g_player);
+                Vec3_16B70 *hit = &actor->hitPos;
+                memset(hit, 0, 0x2c);
+                actor->hit = 1;
+                actor->hitBy = p->actor;
+                actor->hitType = 8;
+                Vec3_16B70 *from = (Vec3_16B70 *)(other + 0x30);
+                hit->x = from->x;
+                hit->y = from->y;
+                hit->z = from->z;
+                actor->hitForce = 1.0f;
+                func_000ECB20(0, 60.0f, 0.2f);
+                if (actor->unk_0x13 == 0x57) {
+                  short *dangler = func_0009CB40(D_00308158, "MonkeyDangler");
+                  if (*dangler != 0)
+                    func_00107BF0(dangler, 0);
+                  *dangler = 0;
+                  memset(hit, 0, 0x2c);
+                }
+              }
+            }
+          }
+        } else if (actor->kind == 0xb) {
+          func_001100A0(actor->node, &other);
+          if (func_0012E7B0(model + 0x30, other + 0x30) < 300.0f) {
+            if (!func_000B5650(0xe)) {
+              func_00107C40(D_003251B8, actor, g_player);
+              func_0001B520(actor, 2, 8);
+            } else if (!func_0013F2E9(actor->name, "pillar1_stone") || !func_0013F2E9(actor->name, "pillar2_stone") ||
+                       !func_0013F2E9(actor->name, "pillar3_stone")) {
+              if (p->breaksPillars) {
+                func_00107C40(D_003251B8, actor, g_player);
+                func_0001B520(actor, 2, 8);
+                func_000B7810();
+              }
+            }
+          }
+        }
+      }
+    }
+    func_000688D0(model);
+    if (D_00313B54 == 8)
+      func_000ACE50(model + 0x30);
+    func_00012D60(p->actor, 0);
+  } else {
+    extern float D_001D27B4, D_001D2B64, D_001D2B60;
+    float left = p->dropTime - D_00307DB4;
+    float fade = left * D_001D27B4;
+    int ticks = func_001313C0(left * D_001D2B64 * D_001D2B60);
+    int period = 1;
+    while (period < ticks)
+      period += period;
+    period >>= 6;
+    if (period < 2)
+      period = 2;
+    if (ticks <= 200 && ticks % period == 0) {
+      if (p->lights[0]) func_00110330(p->lights[0], 0);
+      if (p->lights[2]) func_00110330(p->lights[2], 0);
+      if (p->lights[1]) func_00110330(p->lights[1], 1);
+      if (p->lights[3]) func_00110330(p->lights[3], 1);
+    } else {
+      if (p->lights[0]) func_00110330(p->lights[0], 1);
+      if (p->lights[2]) func_00110330(p->lights[2], 1);
+      if (p->lights[1]) func_00110330(p->lights[1], 0);
+      if (p->lights[3]) func_00110330(p->lights[3], 0);
+    }
+    func_001031A0(p->sound, 1.0f - fade);
+    *(Vec3_16B70 *)&matrix.m[0] = right;
+    *(Vec3_16B70 *)&matrix.m[4] = up;
+    *(Vec3_16B70 *)&matrix.m[8] = dir;
+    func_001105E0(p->actor->node, &matrix, 1);
+  }
 }
 
 #pragma optimize("y", on)
