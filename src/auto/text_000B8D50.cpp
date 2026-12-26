@@ -20,6 +20,8 @@ extern int D_00307DB4, D_00313F28;
 extern int D_001D8F64,D_001D8F58,D_001D8FB8,D_001D8FD4,D_00314240,D_003142E0;
 extern int func_0009C590(...),func_000F9C00(...),func_00110330(...),func_00102E80(...),func_000400C0(...),func_000687F0(...),func_00116FB0(...),func_001007B0(...);
 
+#pragma optimize("ty", on)
+
 typedef __declspec(align(16)) struct { float m[12]; float x, y, z, w; } SlideMtx;
 
 /* One of the three figures the machine moves up and down. */
@@ -119,7 +121,167 @@ static inline void slide_menu_start(void)
 
 void func_000B8D50(void)
 {
-  volatile int marker = 0;
- marker = 0; do { } while (marker);
+  SlideMenu *menu = (SlideMenu *)D_00314240;
+  bool done = true;
+  int i, j;
+
+  for (i = 0; i < 3; i++) {
+    SlideSlot *slot = &menu->slots[i];
+    SlideMtx m;
+    SlideMtx rel;
+    int root, parent, child;
+
+    if (D_003080FC == slot->object) {
+      func_001100A0(*(int *)(D_00307DF8 + 0x2c), &child);
+      func_001100A0(*(int *)(slot->object + 0x2c), &parent);
+      func_0012F4C0(&rel, child, parent);
+    }
+    if (!slot->active)
+      continue;
+
+    switch (slot->state) {
+    case 4:
+      slot->y = 0;
+      slot->state = 5;
+      break;
+    case 5:
+      slot->y += 2.0f;
+      func_00110060(slot->node, &m);
+      m.y += slot->y;
+      if (m.y > slot->limit) {
+        m.y = slot->limit;
+        slot->state = 6;
+      }
+      func_001105E0(slot->node, &m, 0);
+      break;
+    case 6:
+      if (menu->current == i) {
+        func_000B8C70(slot);
+        slot->state = 8;
+      } else {
+        slot->state = 0;
+      }
+      break;
+    case 7:
+      break;
+    case 8:
+      switch (menu->current) {
+      case 2:
+        for (j = 0; j < 3; j++) {
+          if (menu->rows[j].third != 1)
+            done = false;
+        }
+        if (done) {
+          D_00314298 += D_001E461C;
+          if (D_00314298 > 2.0f) {
+            SlideMtx target;
+            func_00110060(*(int *)(func_0009C590(&D_001D8EB8) + 0x2c), &target);
+            D_003142E4 = 8;
+            func_0005F310(0);
+            func_0005CCC0(1);
+          }
+        } else {
+          if (menu->unk1b20) {
+            if (menu->unk1b21 && func_000B7950(slot)) {
+              if (!menu->unk1b22) {
+                func_000F9C00(func_0009C590(&D_001D8FB8), &D_001D8FA4);
+                menu->unk1b22 = 1;
+                menu->unk1b24 = 0;
+              }
+              if (menu->unk1b22 && menu->unk1b24 > 0.2f && !func_00011D20(D_00307DF8)) {
+                SlideMtx a, b;
+                func_00110060(*(int *)(func_0009C590(&D_001D8FB8) + 0x2c), &a);
+                func_00110060(*(int *)(D_00307DF8 + 0x2c), &b);
+                if (a.y - b.y > 20.0f && !D_00307DF8[0x175]) {
+                  func_000F9C00(func_0009C590(&D_001D8FB8), &D_001D8F58);
+                  D_003142EC = 0;
+                  func_000F9C00(func_0009C590(&D_001D8FD4), &D_001D8F58);
+                  slide_anim_set(D_00307DF8, func_0009C590(&D_001D9034));
+                  menu->unk1b24 = 0;
+                  menu->unk1b22 = 0;
+                  menu->unk1b21 = 0;
+                }
+              }
+            }
+            menu->unk1b24 += D_001E461C;
+            if (menu->unk1b22) {
+              if (menu->unk1b24 > 2.0f) {
+                func_000F9C00(func_0009C590(&D_001D8FB8), &D_001D8F58);
+                D_003142EC = 0;
+                func_000F9C00(func_0009C590(&D_001D8FD4), &D_001D8F58);
+              }
+              if (menu->unk1b24 > 2.2f) {
+                menu->unk1b24 = 0;
+                menu->unk1b22 = 0;
+                menu->unk1b21 = 0;
+              }
+            } else if (menu->unk1b24 > 1.5f) {
+              menu->unk1b21 = 1;
+            }
+          }
+          if (!menu->unk1b20 && D_003142E4 == 7) {
+            slide_menu_start();
+            menu->unk1b21 = 1;
+          }
+        }
+        break;
+      case 1:
+        if (menu->unk1a80) {
+          if (menu->unk1a81)
+            func_000B7950(slot);
+          func_000B7C50(slot);
+        }
+        if (!menu->unk1a80 && D_003142E4 == 4)
+          func_000B8010(slot);
+        for (j = 0; j < 3; j++) {
+          if (menu->rows[j].second != 1)
+            done = false;
+        }
+        if (done) {
+          D_00314298 += D_001E461C;
+          if (D_00314298 > 2.0f) {
+            menu->unk1940 = 0;
+            slot->state = 9;
+            D_00314298 = 0;
+          }
+        }
+        break;
+      case 0:
+        if (!menu->unk19e0 && menu->unk19e4 >= 0.0f)
+          menu->unk19e4 -= D_001E461C;
+        for (j = 0; j < 3; j++) {
+          if (menu->rows[j].first != 1)
+            done = false;
+        }
+        if (done) {
+          D_00314298 += D_001E461C;
+          if (D_00314298 > 2.0f) {
+            menu->unk1940 = 0;
+            slot->state = 9;
+            D_00314298 = 0;
+          }
+        } else if (menu->unk19e4 < 0.0f) {
+          if (func_000B7950(slot)) {
+            func_000B7AE0(slot);
+            menu->unk19e4 = 1.0f;
+          }
+        }
+        break;
+      }
+      func_00110060(slot->node, &menu->unk27c0);
+      break;
+    }
+
+    func_00110060(slot->node, &m);
+    func_0012FE20(&m, 0, slot->angle, 0);
+    func_001105E0(slot->node, &m, 0);
+    func_000D5250(slot->node, slot->body);
+    if (D_003080FC == slot->object) {
+      SlideMtx world;
+      func_001100A0(*(int *)(slot->object + 0x2c), &root);
+      func_0012F250(&world, &rel, root);
+      func_001105E0(*(int *)(D_00307DF8 + 0x2c), &world, 0);
+    }
+  }
 }
 
