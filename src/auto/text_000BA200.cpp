@@ -75,7 +75,8 @@ struct KartBA3A0 {
     Vec3BA3A0 vel;              // 0x050
     float maxSpeed;             // 0x05c
     float baseSpeed;            // 0x060
-    char pad064[0x54];
+    char pad064[0x50];
+    int id;                     // 0x0b4
     void *model;                // 0x0b8
     char pad0bc[0x64];
     MtxBA3A0 leftAxle;          // 0x120
