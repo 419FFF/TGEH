@@ -11,9 +11,7 @@ static __forceinline float EaseOut(const float &x)
         v = 1.0f;
     else if (v < 0.0f)
         v = 0.0f;
-    v = 1.0f - v;
-    v = v * v;
-    return 1.0f - v;
+    return 1.0f - (1.0f - v) * (1.0f - v);
 }
 
 #pragma optimize("y", on)
