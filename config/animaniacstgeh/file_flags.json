@@ -108,6 +108,9 @@
   "src/auto/text_00028DB0.cpp": [
     "/Ob1"
   ],
+  "src/auto/text_000294F0.cpp": [
+    "/Ob1"
+  ],
   "src/auto/text_00029B60.cpp": [
     "/Ob1",
     "-/arch:SSE"
