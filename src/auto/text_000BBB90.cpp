@@ -24,6 +24,9 @@ extern int D_003251A8;
 
 #define SLOT(sym, i) (*(int *)((char *)&(sym) + (i) * 0x1f0))
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 /* one of the four racers func_000BBB90 sets up */
 struct RacerObject { char pad00[0x14]; char unk14; char pad15[0x17]; int node; };
 struct Racer {
