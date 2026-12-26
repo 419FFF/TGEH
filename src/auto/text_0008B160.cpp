@@ -35,10 +35,10 @@ void func_0008B160(int param_1, int param_2, int param_3) {
         idx = func_00115100(*(int *)((char *)pinky + 0x98), D_001D29E4);
         if (idx != -1) {
             func_00115170(*(int *)((char *)pinky + 0x98), idx, mat);
-            mat[12] = (float)((long double)mat[12] + *(float *)(*(int *)((char *)pinky + 0x2c) + 0x70));
-            mat[13] = (float)((long double)mat[13] + *(float *)(*(int *)((char *)pinky + 0x2c) + 0x74));
-            mat[14] = (float)((long double)mat[14] + *(float *)(*(int *)((char *)pinky + 0x2c) + 0x78));
-            mat[15] = (float)((long double)mat[15] + *(float *)(*(int *)((char *)pinky + 0x2c) + 0x7c));
+            mat[12] += *(float *)(*(int *)((char *)pinky + 0x2c) + 0x70);
+            mat[13] += *(float *)(*(int *)((char *)pinky + 0x2c) + 0x74);
+            mat[14] += *(float *)(*(int *)((char *)pinky + 0x2c) + 0x78);
+            mat[15] += *(float *)(*(int *)((char *)pinky + 0x2c) + 0x7c);
             func_001105E0(*(int *)((char *)sweat + 0x2c), mat, 1);
         }
         {
