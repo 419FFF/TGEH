@@ -132,7 +132,6 @@ void func_0003CB30(int param_1, int *param_2)
   int *v;
   int i;
   int tmp;
-  long double scale;
   for (i = 0; i < 0x58; i++) d[i] = 0;
   d[0] = 0x11;
   d[0x53] = (int)&D_002EDDE8;
@@ -145,11 +144,9 @@ void func_0003CB30(int param_1, int *param_2)
     func_00012D60(tmp, 0x1d);
     D_002EB038 = 0;
     v = func_0009C7A0(D_00307DF8, &D_001D2B40, 0);
-    scale = D_002EE8C0;
-    D_002EB03C = (float)(scale * (long double)*(float *)v);
+    D_002EB03C = D_002EE8C0 * *(float *)v;
     v = func_0009C7A0(D_00307DF8, &D_001D2B30, 0);
-    scale = D_002EE8C0;
-    D_002EB040 = (float)(scale * (long double)*(float *)v);
+    D_002EB040 = D_002EE8C0 * *(float *)v;
     func_00110060(*(int *)(D_00307DF8 + 0x2c), buf);
     func_0012F610(&D_002EB038, buf);
     *param_2 = 0x3e;
