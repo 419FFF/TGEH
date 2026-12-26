@@ -59,6 +59,7 @@ static __declspec(noinline) int _func_000B0F40(int input, int *out)
 int check_input_changed(int obj)
 {
     extern int D_00313DAC;
+    int _func_000B0F40(int, int *);
     int differs;
     int r = _func_000B0F40(obj, &differs);
     if (r == 0 && differs != 0)
