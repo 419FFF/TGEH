@@ -1,0 +1,21 @@
+/* Thrown objects: shared by text_00014A30.cpp and text_00014C40.cpp */
+#ifndef THROWN_H
+#define THROWN_H
+
+struct V3 { int x, y, z; };
+struct Vec3f {
+  float x, y, z;
+  void Set(float a, float b, float c) { x = a; y = b; z = c; }
+};
+struct __declspec(align(16)) Mat44 { float m[4][4]; };
+struct Thrown {
+  int state;
+  Vec3f vel, pos, rot, spin;
+  float life, timer, gravity, angle, scale, maxScale, scaleStep;
+  char *other;
+  int type;
+  int sound;
+  bool flag;
+};
+
+#endif
