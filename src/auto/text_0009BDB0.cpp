@@ -6,11 +6,15 @@ extern "C" void _ReadWriteBarrier(void);
 
 struct __declspec(align(16)) BoxMat { float m[16]; };
 struct Box { BoxMat matrix; int unk40; int type; float center[3]; float extent[3]; char unk60[0x10]; };
-struct BoxesA { int p; Box &operator[](unsigned int i) { return *(Box *)(i * sizeof(Box) + p); } };
-struct BoxesB { int p; Box &operator[](unsigned int i) { return ((Box *)(i * sizeof(Box)))[p / 1]; } };
-struct BoxesC { int p; Box &operator[](unsigned int i) { char *off = (char *)(i * sizeof(Box)); return *(Box *)&off[p]; } };
-struct BoxesD { Box *p; Box &operator[](unsigned int i) { return p[i]; } };
-struct BoxesE { Box *p; Box &operator[](unsigned int i) { Box *q = (Box *)0 + i; return *(Box *)((int)q + (int)p); } };
+struct BoxesA { Box *p; Box &operator[](unsigned int i) { Box *b = p; return b[i]; } };
+struct BoxesB { Box *p; Box &operator[](unsigned int i) { unsigned int off = i * sizeof(Box); char *b = (char *)p; return *(Box *)(off + b); } };
+struct BoxesC { float *p; Box &operator[](unsigned int i) { return *(Box *)(p + i * 28); } };
+struct BoxesD { int *p; Box &operator[](unsigned int i) { int b = *(volatile int *)&p; return *(Box *)(i * sizeof(Box) + b); } };
+struct BoxesE { Box *p; Box &operator[](unsigned int &i) { return p[i]; } };
+struct BoxModel {
+    char unk0[0x24]; unsigned int count; Box *boxes;
+    Box *box(unsigned int i) { return &boxes[i]; }
+};
 #include "ghidra.h"
 extern "C" void _WriteBarrier(void);
 #pragma intrinsic(_WriteBarrier)
