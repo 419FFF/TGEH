@@ -127,7 +127,7 @@ void __cdecl _func_0002E070(int param_1, int param_2)
 
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-static __inline float hit_amount_2E300(int obj)
+static __forceinline float hit_amount_2E300(int obj)
 {
     if (*(char *)(obj + 0x15) == 0x1a) {
         int n = *(int *)(*(int *)(obj + 0x110) + 0x31c);
@@ -194,16 +194,7 @@ void __cdecl _func_0002E300(int param_1)
     case 0x4b: {
         if (_func_00011D20(D_00307DF8) || _func_00011D20(obj))
             break;
-        float scale;
-        if (*(char *)(obj + 0x15) == 0x1a) {
-            int n = *(int *)(*(int *)(obj + 0x110) + 0x31c);
-            if (n != 0)
-                scale = (float)n;
-            else
-                scale = 0.0f;
-        } else {
-            scale = 1.0f;
-        }
+        float scale = hit_amount_2E300(obj);
         if (scale != 0.0f && _func_0007D5B0(obj)) {
             HIT_BEGIN(0)
             *(float *)(D_00307DF8 + 0x16c) = scale;
