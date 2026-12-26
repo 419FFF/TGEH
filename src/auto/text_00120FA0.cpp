@@ -153,7 +153,7 @@ void func_00121140(unsigned char *text)
     float width = *(float *)&D_001E7D2C * w;
     _D_0032B6EC -= width;
     min[0] = D_0032B6E4 + _D_0032B6EC;
-    min[1] = D_0032B6F0 + D_0032B6E8;
+    min[1] = D_0032B6E8 + D_0032B6F0;
     max[0] = min[0] + width;
     max[1] = *(float *)&D_001E7D30 * h + min[1];
     u[0] = (s + 0.5f) * du;
