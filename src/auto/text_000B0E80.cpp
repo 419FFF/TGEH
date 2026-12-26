@@ -79,6 +79,8 @@ extern "C" int D_00313BA8;
 extern "C" void func_00077180(void);
 extern "C" void _func_000B0FA0(int param_1)
 {
+  extern int D_00313DAC, D_00313D88, D_00313B90, D_00313B54, D_00313B88, D_00313BA8;
+  int _func_00077180(...);
   switch ((unsigned int)D_00313DAC) {
   case 3: case 29: case 40: case 41:
     switch (param_1) {
