@@ -234,20 +234,25 @@ int* func_001356B0(int a)
     int y;
     int x;
     int* p;
-    x = D_00331DB4;
-    x++;
+    int id = D_00331DB4;
+    id++;
+    D_00331DB4 = id;
     p = func_00126240(a, 0x80);
-    D_00331DB4 = x;
     if (p[3] == 11) {
+        if (id) _ReadWriteBarrier(); else _ReadWriteBarrier();
         x = (int)func_00126240(a, 0x80);
         y = (int)func_00126240(a, 0x80);
         RtlEnterCriticalSection(&D_003326AC);
         q = p + 18;
         if (x == 0) {
             x = func_0010C49A(0x400, -1, 0x1000, 0x404);
-            func_00164A0A(0, q, 0);
-            func_0014E060(q, x);
+            if (x) _ReadWriteBarrier(); else _ReadWriteBarrier();
         }
+        func_00164A0A(0, q, 0);
+        func_0014E060(q, x);
+        if (x) _ReadWriteBarrier(); else _ReadWriteBarrier();
+        if (x > 1) _ReadWriteBarrier(); else _ReadWriteBarrier();
+        if (x > 2) _ReadWriteBarrier(); else _ReadWriteBarrier();
         func_00133CF0(p[0], p[1], p[2], p[3], p, y);
         func_00136440();
         RtlLeaveCriticalSection(&D_003326AC);
