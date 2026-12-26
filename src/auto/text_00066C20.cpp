@@ -11,33 +11,6 @@ static __forceinline void Clamp(float &x) { if (x > 1.0f) x = 1.0f; else if (x <
 static __forceinline double SquareD(double x) { return x * x; }
 #define EASE_Q(k) { Clamp(t[k]); float u = (float)SquareD(1.0f - t[k]); t[k] = 1.0f - u; }
 #define EASE_R(k) { Clamp(t[k]); double d = 1.0f - t[k]; d *= d; float u = (float)d; t[k] = 1.0f - u; }
-#define EASE_P(k) { if (t[k] > 1.0f) t[k] = 1.0f; else if (t[k] < 0.0f) t[k] = 0.0f; t[k] = 1.0f - t[k]; } 
-#define EASE_P2(k) t[k] = t[k] * t[k];
-#define EASE_P3(k) t[k] = 1.0f - t[k];
-struct LevelProgress {
-    unsigned short b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1, rest : 8;
-    char pad[0x2b2];
-};
-#define EASE_D(k) { double v = t[k]; if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; v = 1.0f - v; v = v * v; t[k] = 1.0f - v; }
-
-struct LevelRecord {
-    unsigned short flags;
-    char pad[0x2b2];
-};
-#define EASE_W(k) { Clamp(t[k]); t[k] = (float)SquareD(1.0f - t[k]); t[k] = 1.0f - t[k]; }
-static __forceinline float EaseF(float x) { Clamp(x); float d = (float)SquareD(1.0f - x); return 1.0f - d; }
-#define EASE_X(k) { Clamp(t[k]); float u = 1.0f - t[k]; u = (float)((double)u * u); t[k] = 1.0f - u; }
-
-/* Clamps to 0..1 and eases out. */
-static __forceinline float EaseOut(const float &x)
-{
-    float v = x;
-    if (v > 1.0f)
-        v = 1.0f;
-    else if (v < 0.0f)
-        v = 0.0f;
-    return 1.0f - (1.0f - v) * (1.0f - v);
-}
 
 #pragma optimize("y", on)
 extern float D_001D27B0, D_00329234, D_002F7790, D_002F7788, D_001D4210, D_002F77A4, D_002F7780, D_001D5724, D_001D29E0, D_001D27B8;
