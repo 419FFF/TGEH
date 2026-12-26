@@ -396,7 +396,7 @@ void __cdecl _func_000EBB10(char *name, Loaded_000EBB10 *out)
         if (n > 0)
             _func_000A1480(out->set, n);
         if (scene->flag) {
-            char path[128];
+            char path[400];
             strcpy(path, name);
             char *ext = (char *)_func_0013E600(path, ".");
             if (ext)
@@ -428,11 +428,11 @@ void __cdecl _func_000EBB10(char *name, Loaded_000EBB10 *out)
         }
         _func_001105E0(desc->node, desc->matrix, 0);
         _func_00110000(desc->node);
-        desc->node->unkC0.v = desc->unk60;
+        desc->node->unkC0.v.set(desc->unk60);
         desc->node->unkC0.w = 1.0f;
-        desc->node->unk0.v = desc->unk6C;
+        desc->node->unk0.v.set(desc->unk6C);
         desc->node->unk0.w = 1.0f;
-        desc->node->unk10.v = desc->unk78;
+        desc->node->unk10.v.set(desc->unk78);
         desc->node->unk10.w = 1.0f;
         desc->node->unkD8 = desc->unk84;
         desc->node->flags |= desc->unk9C | 4;
@@ -443,60 +443,61 @@ void __cdecl _func_000EBB10(char *name, Loaded_000EBB10 *out)
 
     int anim = 0;
     for (i = 0; i < scene->count; i++) {
-        NodeDesc_000EBB10 *nodes = scene->nodes;
-        if (nodes[i].idx == -1) {
+        NodeDesc_000EBB10 *desc = &scene->nodes[i];
+        if (desc->idx == -1) {
             if (out->root)
-                _func_00110480(out->root, nodes[i].node, 0);
+                _func_00110480(out->root, desc->node, 0);
             else
-                out->root = nodes[i].node;
+                out->root = desc->node;
         } else {
-            _func_00110480(nodes[nodes[i].idx].node, nodes[i].node, 0);
+            _func_00110480(scene->nodes[desc->idx].node, desc->node, 0);
         }
         if (out->set) {
-            if (nodes[i].anim) {
-                _func_0010FBA0(nodes[i].node, (out->unk11
-                    ? _func_000A14A0(out->set, nodes[i].name, nodes[i].anim, nodes[i].flagA4 ? 3 : 4, 3)
-                    : _func_000A14A0(out->set, nodes[i].name, nodes[i].anim, nodes[i].flagA4 ? 3 : 4, 1))->unk10);
-            } else if (nodes[i].flagA4) {
-                _func_0010FBA0(nodes[i].node, (out->unk11
-                    ? _func_000A14A0(out->set, nodes[i].name, 0, 2, 3)
-                    : _func_000A14A0(out->set, nodes[i].name, 0, 2, 1))->unk10);
+            if (desc->anim) {
+                int type = desc->flagA4 ? 3 : 4;
+                _func_0010FBA0(desc->node, (out->unk11
+                    ? _func_000A14A0(out->set, desc->name, desc->anim, type, 3)
+                    : _func_000A14A0(out->set, desc->name, desc->anim, type, 1))->unk10);
+            } else if (desc->flagA4) {
+                _func_0010FBA0(desc->node, (out->unk11
+                    ? _func_000A14A0(out->set, desc->name, 0, 2, 3)
+                    : _func_000A14A0(out->set, desc->name, 0, 2, 1))->unk10);
             }
-            if (nodes[i].flagA5)
-                _func_0011AF40(nodes[i].node, _func_000A14A0(out->set, nodes[i].name, 0, 5, 3)->unk10);
+            if (desc->flagA5)
+                _func_0011AF40(desc->node, _func_000A14A0(out->set, desc->name, 0, 5, 3)->unk10);
         }
-        if (nodes[i].boneCount > 0) {
-            out->anims[anim] = _func_00127A10(nodes[i].boneCount, nodes[i].bones);
-            _func_0011AF50(nodes[i].node, out->anims[anim]);
+        if (desc->boneCount > 0) {
+            out->anims[anim] = _func_00127A10(desc->boneCount, desc->bones);
+            _func_0011AF50(desc->node, out->anims[anim]);
             anim++;
         }
     }
 
     for (i = 0; i < scene->linkCount; i++) {
+        char *list[100];
         LinkDesc_000EBB10 *link = &scene->links[i];
-        if (!link->done) {
-            char *list[100];
-            Node_000EBB10 *a = scene->nodes[link->idx1].node;
-            Node_000EBB10 *b = scene->nodes[link->idx2].node;
-            int n = 0;
-            for (unsigned int j = i; j < scene->linkCount; j++) {
-                LinkDesc_000EBB10 *other = &scene->links[j];
-                if (link->idx1 == other->idx1 && link->idx2 == other->idx2) {
-                    list[n++] = other->unk64;
-                    other->done = 1;
-                }
+        if (link->done)
+            continue;
+        Node_000EBB10 *a = scene->nodes[link->idx1].node;
+        Node_000EBB10 *b = scene->nodes[link->idx2].node;
+        int n = 0;
+        for (unsigned int j = i; j < scene->linkCount; j++) {
+            LinkDesc_000EBB10 *other = &scene->links[j];
+            if (link->idx1 == other->idx1 && link->idx2 == other->idx2) {
+                list[n++] = other->unk64;
+                other->done = 1;
             }
-            link->node = _func_0011C430(n, list, link->unk0);
-            _func_0010FB70(a, link->node, 2);
-            _func_0010FB70(link->node, b, 2);
-            _func_001105E0(link->node, link->matrix, 0);
-            _func_00110000(link->node);
-            _func_00110480(a, link->node, 0);
-            if (!(a->flags & 8))
-                a->flags |= 8;
-            if (!(b->flags & 8))
-                b->flags |= 8;
         }
+        link->node = _func_0011C430(n, list, link->unk0);
+        _func_0010FB70(a, link->node, 2);
+        _func_0010FB70(link->node, b, 2);
+        _func_001105E0(link->node, link->matrix, 0);
+        _func_00110000(link->node);
+        _func_00110480(a, link->node, 0);
+        if (!(a->flags & 8))
+            a->flags |= 8;
+        if (!(b->flags & 8))
+            b->flags |= 8;
     }
 
     ((Resource_000EBB10 *)file)->refs--;
