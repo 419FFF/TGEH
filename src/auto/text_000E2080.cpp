@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 struct ExitLinks { signed char number, mode, count; };
+struct E2080Vec4 { float x, y, z, w; };
 
 void func_0005CCC0(int);
 void func_000B56D0(void*,void*,void*,float);
