@@ -147,6 +147,26 @@ static __forceinline void RemoveHeapFreeBlockKeep(Heap *heap, HeapFreeEntry *ent
  }
 }
 
+/* the counterpart of InsertHeapFreeEntry */
+static __forceinline void RemoveHeapFreeUnits(Heap *heap, HeapFreeEntry *entry)
+{
+ HeapList *next=entry->FreeList.Flink;
+ HeapList *prev=entry->FreeList.Blink;
+ prev->Flink=next;
+ next->Blink=prev;
+ if(next==prev && entry->Size<0x80){
+  unsigned long index=entry->Size>>3;
+  unsigned long bit=1<<(entry->Size&7);
+  heap->FreeListsInUseBytes[index]^=(unsigned char)bit;
+ }
+ unsigned char flags=entry->Flags;
+ if(flags&4){
+  unsigned long bytes=(entry->Size<<4)-0x18;
+  if((flags&2) && bytes>4)bytes-=4;
+  RtlCompareMemoryUlong((char*)entry+0x18,bytes,0xfeeefeee);
+ }
+}
+
 /* RemoveHeapFreeBlock; `live` stays in a register over the bitmap's update only */
 static __forceinline void RemoveHeapFreeBlockArms(Heap *heap, HeapFreeEntry *entry, unsigned long &live)
 {
