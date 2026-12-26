@@ -4,6 +4,11 @@
 struct Slot { int a; int state; int obj; float t; int u; float f; };
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
+/* A thing in flight (24 bytes at D_00323B64) and the targets it can hit (0x60 bytes each at D_00323500). */
+struct HitTarget { int obj; int state; float t; int rest[21]; };
+struct __declspec(align(16)) Vec16 { float x, y, z, w; };
+struct Mat16 { Vec16 row[4]; };
+struct PlayerThrow { float x, y, z, w; int actor; int unk_0x14; int property; int unk_0x1C[2]; char active; int unk_0x28; };
 
 struct JointTrackingFrame {
     int reserved;
