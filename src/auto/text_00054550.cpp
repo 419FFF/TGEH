@@ -220,6 +220,7 @@ void func_000546E0(char *a, char *s)
     break;
   case 0x83:
     func_0004FF10(a, s);
+    break;
   }
   func_0012F120(mat);
   vec[0] = *(int *)(a + 0xe8);
