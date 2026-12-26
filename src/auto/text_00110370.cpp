@@ -435,6 +435,21 @@ bool func_00110E00(float *center, float radius, float *v0, float *v1, float *v2)
   if (!func_00110A20(min, max, -radius, radius, &depth)) return false;
   return true;
 }
+struct TriVec4 { float x, y, z, w; };
+/* Interval covered by a point set when projected on an axis. */
+static __forceinline void tri_project(int count, TriVec *points, TriVec *axis, float *min, float *max)
+{
+    float d = _func_0012E8C0(points, axis);
+    *max = d;
+    *min = d;
+    for (int i = 1; i < count; i++) {
+        d = _func_0012E8C0(&points[i], axis);
+        if (d > *max)
+            *max = d;
+        else if (d < *min)
+            *min = d;
+    }
+}
 bool func_00111380(undefined4 param_1, int param_2, undefined4 *param_3)
 {
   extern float D_00326150;
