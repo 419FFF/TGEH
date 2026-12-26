@@ -3,6 +3,33 @@
 
 extern "C" void* __cdecl memset(void*,int,unsigned int);
 
+static __forceinline void EaseA(float &r)
+{
+    float v = r;
+    if (v > 1.0f)
+        v = 1.0f;
+    else if (v < 0.0f)
+        v = 0.0f;
+    v = 1.0f - v;
+    v = v * v;
+    r = 1.0f - v;
+}
+
+static __forceinline float Clamp01(float v)
+{
+    if (v > 1.0f)
+        return 1.0f;
+    if (v < 0.0f)
+        return 0.0f;
+    return v;
+}
+
+static __forceinline int LevelFlags(int level)
+{
+    extern unsigned char D_00310776[];
+    return *(unsigned short *)(D_00310776 + level * 0x2b4);
+}
+
 /* Clamps to 0..1 and eases out. */
 static __forceinline float EaseOut(const float &x)
 {
@@ -40,7 +67,8 @@ void func_00066C20(void)
   extern int D_002F7784, D_002F7798, D_00313A74;
   extern unsigned char D_002F778C;
   extern unsigned char D_00310776[];
-  char name[32];
+  int nameWords[8];
+  char *const name = (char *)nameWords;
   int state[21];
   int state2[21];
   float rect[4];
