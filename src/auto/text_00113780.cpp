@@ -160,6 +160,7 @@ extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 /* Builds one mesh per 256 triangles of the frame being loaded. */
+static __forceinline __declspec(noreturn) void Unreachable(void) { _ReadWriteBarrier(); }
 static __forceinline void buildFrameMeshes(int *p)
 {
     for (unsigned int k = 0; k < (unsigned int)p[2]; k++) {
