@@ -176,7 +176,7 @@ void func_0001F710(EnemyObject *obj)
   __declspec(align(16)) EnemyMatrix matrix;
   EnemyState *s = obj->state;
   EnemyMatrix *node;
-  EnemyVec target;
+  EnemyVec4 target;
   EnemyAnim *anim;
   bool behind;
   bool sensed;
