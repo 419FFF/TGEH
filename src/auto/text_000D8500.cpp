@@ -87,8 +87,11 @@ void _func_000D85F0(char *param_1, char param_2)
     char x, y;
 
     if (param_2) {
+        int x0 = pos->x;
         char y0 = pos->y;
-        room->cells[pos->x][y0].tile = _D_001E5468[(char)func_000D8500((int)room, pos->x, pos->y)];
+        int mask = (char)func_000D8500(x0 ? (int)room : (int)room, pos->x, pos->y);
+        c = room->cells[pos->x];
+        c[y0].tile = _D_001E5468[mask];
     }
     x = pos->x;
     y = pos->y - 1;
