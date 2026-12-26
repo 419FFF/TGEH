@@ -145,103 +145,115 @@ float func_0005FE10(float *p, int n)
 
 float func_0005FFD0(float *p1, float *p2, float *p3, int p4)
 {
-    extern float D_001D2E24, D_001D27EC, D_001D27B0, D_001D2D4C, D_001D27B8;
-    extern unsigned char D_0032F720, D_0032F728, D_0032F730;
-    extern unsigned int D_0032F724, D_0032F72C, D_0032F710, D_00313B1C, D_0032F718, D_0032F71C, D_0032F714;
-    extern unsigned int D_0032F73C, D_0032F738, D_0032F734, D_0032F740;
+    extern SpanList D_0032F710;
+    extern SpanEntry *D_00313B1C;
     extern unsigned int D_002EEF78;
-    extern unsigned int *D_002EEF74;
+    extern SpanObj **D_002EEF74;
     float func_0012E7B0(float *, float *);
     void func_0012F120(void *);
-    void func_00130620(void *, float *, float *, int);
-    void vec3_add(float *, float *, float *);
-    void func_0012ECA0(float *, float);
-    void func_001100A0(unsigned int, unsigned int *);
-    void func_0011AFD0(unsigned int, void *, float *, unsigned int);
-    float func_0012EA00(float *);
-    char func_0005F8E0(void *, void *, float *, int);
+    void func_00130620(void *, float *, float *, float);
+    void func_0012E5F0(void *, float *, float *);
+    void func_0012ECA0(void *, float);
+    void func_001100A0(SpanObj *, int *);
+    void func_0011AFD0(SpanObj *, void *, float *, int);
+    float func_0012EA00(void *);
+    char func_0005F8E0(void *, void *, void *, int);
     char func_0005FAD0(float *, float *, float *);
     unsigned int func_0005FBC0(float *, unsigned int);
-    unsigned int func_0005FCE0(float *, unsigned int);
-    float func_0005FE10(float *, unsigned int);
+    int _func_0005FCE0(float *, unsigned int);
+    float func_0005FE10(float *, int);
 
-    float out[201];
-    float q[4];
-    float a[2], b[2], z[2];
-    float pl[7];
-    float vec[3];
-    unsigned char mat[48];
-    unsigned int tmp;
-    float f1, f2, f3, t, u;
-    unsigned int i, n, cnt, k;
-    char *ent;
+    SpanVec2 spans[100];
+    struct SpanMtx44 : SpanMtx { SpanVec3 pos; float w; };
+    SpanMtx44 mtx;
+    SpanSeg seg;
+    float ext[3];
+    SpanVec2 p0, p1v, n0, n1, n2;
+    int val;
+    float dist, depth, apex;
+    unsigned int i, n, count;
+    SpanEntry *entries;
 
-    f1 = func_0012E7B0(p2, p3);
-    f2 = func_0012E7B0(p1, p2) - D_001D2E24;
-    D_0032F720 = 1; D_0032F724 = 0; D_0032F728 = 0; D_0032F72C = 0; D_0032F730 = 0;
-    D_0032F710 = D_00313B1C; D_0032F718 = 1000; D_0032F71C = 0x40; D_0032F714 = 0;
-    D_0032F73C = 0; D_0032F738 = 0; D_0032F734 = 0; D_0032F740 = 0;
-    f3 = f2 * f1 / (f1 - D_001D2E24);
-    func_0012F120(mat);
-    func_00130620(mat, p2, p1, 0);
-    vec3_add(vec, p1, p2);
-    func_0012ECA0(vec, 0.5f);
-    U(pl[0]) = 0; U(pl[1]) = 0;
-    pl[p4] = f1;
-    pl[2] = f2 * D_001D27EC;
+    dist = func_0012E7B0(p2, p3);
+    depth = func_0012E7B0(p1, p2) - 30.0f;
+    float num = depth * dist;
+    float den = dist - 30.0f;
+    apex = num / den;
+    span_list_init(D_00313B1C, 0x40, 1000, 1);
+    func_0012F120(&mtx);
+    func_00130620(&mtx, p2, p1, 0.0f);
+    func_0012E5F0(&mtx.pos, p1, p2);
+    func_0012ECA0(&mtx.pos, 0.5f);
+    ext[0] = 0.0f;
+    ext[1] = 0.0f;
+    ext[p4] = dist;
+    ext[2] = depth * 0.5f;
     for (i = 0; i < D_002EEF78; i++) {
-        if ((*(unsigned char *)(D_002EEF74[i] + 0xd0) & 2) == 0) {
-            func_001100A0(D_002EEF74[i], &tmp);
-            func_0011AFD0(D_002EEF74[i], mat, pl, tmp);
+        if (!(D_002EEF74[i]->flags & 2)) {
+            func_001100A0(D_002EEF74[i], &val);
+            func_0011AFD0(D_002EEF74[i], &mtx, ext, val);
         }
     }
-    cnt = D_0032F714;
-    ent = (char *)D_0032F710;
-    if (cnt == 0) {
-        D_0032F720 = 0; D_0032F724 = 0; D_0032F728 = 0; D_0032F72C = 0; D_0032F730 = 0;
-        D_0032F710 = 0; D_0032F718 = 0; D_0032F71C = 0; D_0032F714 = 0;
-        D_0032F73C = 0; D_0032F738 = 0; D_0032F734 = 0; D_0032F740 = 0;
-        return D_001D27B8;
+    count = D_0032F710.count;
+    entries = D_0032F710.entries;
+    if (count == 0) {
+        span_list_init(0, 0, 0, 0);
+        return 0.0f;
     }
-    U(pl[5]) = 0; U(pl[6]) = U(f2); U(z[0]) = 0; U(z[1]) = 0; U(pl[3]) = 0; U(pl[4]) = 0x3f800000;
-    U(a[0]) = 0x3f000000; U(a[1]) = 0xbf800000;
-    func_0012EA00(a);
-    U(b[0]) = 0x3f000000; U(b[1]) = 0xbf800000;
-    func_0012EA00(b);
-    U(vec[0]) = U(p2[0]); U(vec[1]) = U(p2[1]); U(vec[2]) = U(p2[2]);
+    p0.x = 0.0f;
+    p0.y = depth;
+    p1v.x = 0.0f;
+    p1v.y = 0.0f;
+    n0.x = 0.0f;
+    n0.y = 1.0f;
+    n1.x = 0.5f;
+    n1.y = -1.0f;
+    func_0012EA00(&n1);
+    n2.x = 0.5f;
+    n2.y = -1.0f;
+    func_0012EA00(&n2);
+    mtx.pos = *(SpanVec3 *)p2;
     n = 0;
-    for (k = 0; k < cnt; k++, ent += 0x40) {
-        if (n >= 50) break;
-        if (*(int *)(ent + 0x3c) != 0x11
-            && func_0005F8E0(ent, mat, q, p4)
-            && func_0005FAD0(q, pl + 5, pl + 3)
-            && func_0005FAD0(q, z, a)
-            && func_0005FAD0(q, z, b)) {
-            float s = D_001D27B0 / f3;
-            t = q[0] / ((f3 - q[1]) * s * f1);
-            if (t < D_001D2D4C) t = -1.0f;
-            else if (t > D_001D27B0) t = 1.0f;
-            u = q[2] / ((f3 - q[3]) * s * f1);
-            if (u < D_001D2D4C) u = D_001D2D4C;
-            else if (u > D_001D27B0) u = D_001D27B0;
-            if ((t != D_001D2D4C || u != D_001D2D4C) && (t != D_001D27B0 || u != D_001D27B0)) {
-                if (t <= u) { out[n * 2] = t; out[n * 2 + 1] = u; }
-                else { out[n * 2] = u; out[n * 2 + 1] = t; }
+    for (i = 0; i < count; i++) {
+        if (n >= 50)
+            break;
+        if (entries[i].type != 0x11
+            && func_0005F8E0(&entries[i], &mtx, &seg, p4)
+            && func_0005FAD0(&seg.a.x, &p0.x, &n0.x)
+            && func_0005FAD0(&seg.a.x, &p1v.x, &n1.x)
+            && func_0005FAD0(&seg.a.x, &p1v.x, &n2.x)) {
+            float s = 1.0f / apex;
+            float t = seg.a.x / ((apex - seg.a.y) * s * dist);
+            if (t < -1.0f)
+                t = -1.0f;
+            else if (t > 1.0f)
+                t = 1.0f;
+            float u = seg.b.x / ((apex - seg.b.y) * s * dist);
+            if (u < -1.0f)
+                u = -1.0f;
+            else if (u > 1.0f)
+                u = 1.0f;
+            if (!(t == -1.0f && u == -1.0f) && !(t == 1.0f && u == 1.0f)) {
+                if (t > u) {
+                    spans[n].x = u;
+                    spans[n].y = t;
+                } else {
+                    spans[n].x = t;
+                    spans[n].y = u;
+                }
                 n++;
                 if (n == 50)
-                    n = func_0005FCE0(out, func_0005FBC0(out, n));
+                    n = _func_0005FCE0(&spans[0].x, func_0005FBC0(&spans[0].x, n));
             }
         }
     }
-    D_0032F720 = 0; D_0032F724 = 0; D_0032F728 = 0; D_0032F72C = 0; D_0032F730 = 0;
-    D_0032F710 = 0; D_0032F718 = 0; D_0032F71C = 0; D_0032F714 = 0;
-    D_0032F73C = 0; D_0032F738 = 0; D_0032F734 = 0; D_0032F740 = 0;
+    span_list_init(0, 0, 0, 0);
     if (n != 0) {
-        int r = func_0005FCE0(out, func_0005FBC0(out, n));
-        if (r != 0)
-            return func_0005FE10(out, r);
+        n = _func_0005FCE0(&spans[0].x, func_0005FBC0(&spans[0].x, n));
+        if (n != 0)
+            return func_0005FE10(&spans[0].x, n);
     }
-    return D_001D27B8;
+    return 0.0f;
 }
 
 char func_000604D0(float *p1, float *p2)
