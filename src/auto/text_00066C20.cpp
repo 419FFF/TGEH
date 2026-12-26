@@ -43,11 +43,13 @@ struct LevelProgress {
 };
 #define EASE_D(k) { double v = t[k]; if (v > 1.0f) v = 1.0f; else if (v < 0.0f) v = 0.0f; v = 1.0f - v; v = v * v; t[k] = 1.0f - v; }
 
-static __forceinline int LevelFlags(int level)
-{
-    extern unsigned char D_00310776[];
-    return *(unsigned short *)(D_00310776 + level * 0x2b4);
-}
+struct LevelRecord {
+    unsigned short flags;
+    char pad[0x2b2];
+};
+#define EASE_W(k) { Clamp(t[k]); t[k] = (float)SquareD(1.0f - t[k]); t[k] = 1.0f - t[k]; }
+static __forceinline float EaseF(float x) { Clamp(x); float d = (float)SquareD(1.0f - x); return 1.0f - d; }
+#define EASE_X(k) { Clamp(t[k]); float u = 1.0f - t[k]; u = (float)((double)u * u); t[k] = 1.0f - u; }
 
 /* Clamps to 0..1 and eases out. */
 static __forceinline float EaseOut(const float &x)
