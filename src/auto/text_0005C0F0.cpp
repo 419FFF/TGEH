@@ -7,9 +7,11 @@ struct CameraVec { float x,y,z,w; };
 struct CameraPoint { float x,y,z; };
 struct CameraBits { unsigned int x,y,z; };
 struct CameraVelocity {
-    float x,y,z;
-    CameraVelocity(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    int x,y,z;
+    CameraVelocity() { x = 0; y = 0; z = 0; }
 };
+static inline CameraBits camera_zero() { CameraBits v; v.x = 0; v.y = 0; v.z = 0; return v; }
+static inline CameraBits camera_clear() { CameraBits v = {0, 0, 0}; return v; }
 struct CameraMotion {
     CameraPoint velocity;
     int unk_0c;
