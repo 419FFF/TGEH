@@ -27,6 +27,33 @@ extern "C" int abs(int);
 extern "C" int strcmp(const char *, const char *);
 #pragma intrinsic(memcmp, memcpy, abs, strcmp)
 struct FileFound { bool found; };
+extern "C" char *strcpy(char *, const char *);
+/* true when the animation file <path><extension> is on the disc */
+static __forceinline bool AnimFileExists(char *file, const char *path, const char *extension)
+{
+    extern bool func_00131A10(char *);
+    strcpy(file, path);
+    strcat(file, extension);
+    return func_00131A10(file);
+}
+static __forceinline bool AnimFileMissing(char *file, const char *path, const char *extension)
+{
+    extern bool func_00131A10(char *);
+    strcpy(file, path);
+    strcat(file, extension);
+    if (func_00131A10(file))
+        return false;
+    return true;
+}
+static __forceinline void AnimFileCheck(bool &valid, const char *path, const char *extension)
+{
+    extern bool func_00131A10(char *);
+    char file[128];
+    strcpy(file, path);
+    strcat(file, extension);
+    if (!func_00131A10(file))
+        valid = false;
+}
 
 void func_000A1BB0(int param_1,int param_2) { int func_000A18A0(...);extern int _D_003080AC; unsigned char *p=(unsigned char*)param_1; int v; if(p[0x10]&8){ v=3; } else { v=(_D_003080AC!=0)+1; } func_000A18A0(p+0x64,param_2,v); }
 
