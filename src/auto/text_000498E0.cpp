@@ -282,53 +282,40 @@ void func_00049F90(int *p)
   q[0x16] = func_000A1BB0(p, D_001D4904);
   func_00131990(D_001D29C7);
 }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 void func_0004A460(int param_1, int param_2, char param_3)
 {
-  extern float D_001E461C, D_001D27B8, D_001D39B4, D_001D27FC;
+  struct Point { int x, y, z, w; };
+  struct Hit { char unused[0x4c]; float y; int pad; };
+  struct List { char data[0x96c]; int count; };
+  extern float D_001E461C;
   int func_000F8F40(...);
   int func_00069540(...);
   char func_00069E60(...);
   int func_000A1F80(...);
-  struct {
-    int start[3];
-    int padding1;
-    int end[3];
-    int padding2[1];
-    union {
-      char data[0x54];
-      struct { char unused[0x4c]; int y; } hit;
-    } result;
-    char candidates[0x96c];
-    volatile int count;
-  } query;
-  float *speed = (float *)(param_2 + 0x90);
-  volatile float *position = (volatile float *)(param_2 + 0x6c);
-  long double gravity;
-  if (param_3 && (long double)*speed < 0.0f)
-    gravity = (long double)D_001E461C * 0.04f;
+  Point start, end;
+  Hit hit;
+  List list;
+  if (param_3 && *(float *)(param_2 + 0x90) < 0.0f)
+    *(float *)(param_2 + 0x90) -= D_001E461C * D_001E461C * 4000.0f;
   else
-    gravity = (long double)D_001E461C * D_001D39B4;
-  *speed = (float)((long double)*speed - gravity);
-  *position = (float)((long double)D_001E461C * *speed + *position);
-  int x = *(int *)(param_2 + 0x68);
-  long double y = (long double)*position + D_001D27FC;
-  int z = *(int *)(param_2 + 0x70);
-  query.start[0] = x;
-  query.end[0] = x;
-  query.end[1] = *(int *)position;
-  *(float *)&query.start[1] = (float)y;
-  query.start[2] = z;
-  query.end[2] = z;
-  int scene = func_000F8F40(**(int **)(*(int *)(param_1 + 0x2c) + 0x2c));
-  int count = func_00069540(query.start, 0x43480000, query.candidates, scene);
-  query.count = count;
-  if (count && func_00069E60(query.start, query.end, query.candidates, query.result.data, 0)) {
-    *(int *)position = query.result.hit.y;
+    *(float *)(param_2 + 0x90) -= D_001E461C * 4000.0f;
+  *(float *)(param_2 + 0x6c) += D_001E461C * *(float *)(param_2 + 0x90);
+  _ReadWriteBarrier();
+  *(float *)&start.x = *(float *)(param_2 + 0x68);
+  *(float *)&start.z = *(float *)(param_2 + 0x70);
+  *(volatile float *)&end.x = *(float *)(param_2 + 0x68);
+  *(volatile float *)&start.y = *(float *)(param_2 + 0x6c) + 100.0f;
+  *(float *)&end.y = *(float *)(param_2 + 0x6c);
+  *(float *)&end.z = *(float *)(param_2 + 0x70);
+  list.count = func_00069540(&start, 0x43480000, &list, func_000F8F40(**(int **)(*(int *)(param_1 + 0x2c) + 0x2c)));
+  if (list.count && func_00069E60(&start, &end, &list, &hit, 0)) {
+    *(float *)(param_2 + 0x6c) = hit.y;
     *(char *)(param_2 + 0xa8) = 1;
     func_000A1F80(*(int *)(param_2 + 0x58), 0x41c00000);
   }
 }
-#pragma optimize("", on)
 
 /* 1 function from 0x0004A580 to 0x0004B5D8, found by Ghidra. */
 
