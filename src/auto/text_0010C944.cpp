@@ -287,6 +287,25 @@ static __forceinline void SetHeapEntrySize(HeapFreeEntry *entry, unsigned long u
   entry->Size = (unsigned short)units;
   entry->unk6[0] = (unsigned char)((units << 4) - size);
 }
+/* `last` is the segment's last-entry flag of the block that was joined on */
+static __forceinline void LinkAfterHeapEntry(Heap *heap, HeapFreeEntry *entry, unsigned char last)
+{
+  entry->Flags |= last;
+  if (!last)
+    (entry + entry->Size)->PreviousSize = entry->Size;
+  else
+    heap->Segments[entry->SegmentIndex]->LastEntry = entry;
+}
+static __forceinline void LinkAfterHeapEntryUnits(Heap *heap, HeapFreeEntry *entry, unsigned short units, unsigned long size, unsigned char last)
+{
+  entry->Size = units;
+  entry->unk6[0] = (unsigned char)((units << 4) - size);
+  entry->Flags |= last;
+  if (!last)
+    (entry + units)->PreviousSize = units;
+  else
+    heap->Segments[entry->SegmentIndex]->LastEntry = entry;
+}
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 unsigned char __stdcall func_0010CCFF(Heap *heap, unsigned long flags, HeapFreeEntry *busy, unsigned long size, unsigned long index)
