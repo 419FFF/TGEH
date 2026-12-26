@@ -97,11 +97,9 @@ void func_00037220(int a, int* s)
         break;
     }
     case 1: {
-        HitFrame f;
-        char (&m3)[64] = f.targetMatrix, (&m1)[64] = f.actorMatrix, (&m2)[64] = f.otherMatrix, (&m4)[64] = f.itemMatrix;
-        Vec4i &pos = f.pos, &c = f.target, &g = f.self, &d1 = f.local, &d2 = f.otherPos, &d3 = f.itemPos, &r = f.local;
+        Matrix m3, m2, m1, m4;
+        Point c, pos, g, d3, d2;
         Best hit;
-        int o;
         V3* t = object_get_property(a, &D_001D4364, 0);
         s[0xc9] = 0;
         anim_play((char*)a + 100, 1, t->x, t->y, t->z, 0x3e4ccccd);
@@ -119,11 +117,12 @@ void func_00037220(int a, int* s)
                 if ((*(char*)(e->actor + 0x13) == 4 && func_0013F2E9(&D_001D4354, **(void***)(e->actor + 0x1c)) == 0) ||
                     *(char*)(e->actor + 0x13) == 0x4f) {
                     int o = e->actor;
-                    func_00110060(*(int*)(o + 0x2c), m1);
+                    Point d1;
+                    func_00110060(*(int*)(o + 0x2c), &m1);
                     d1.x = *(int*)(o + 0xe8);
                     d1.y = *(int*)(o + 0xec);
                     d1.z = *(int*)(o + 0xf0);
-                    func_0012F7A0(&d1, m1);
+                    func_0012F7A0(&d1, &m1);
                     float dist = func_0012E870(&pos, &d1);
                     if (dist < hit.dist) {
                         hit.dist = dist;
@@ -134,11 +133,11 @@ void func_00037220(int a, int* s)
                 if (e->type == 1) {
                     int o = e->actor;
                     if (o != 0 && (*(char*)(o + 0x13) == 0x19 || *(char*)(o + 0x13) == 0x17)) {
-                        func_00110060(*(int*)(o + 0x2c), m2);
+                        func_00110060(*(int*)(o + 0x2c), &m2);
                         d2.x = *(int*)(o + 0xe8);
                         d2.y = *(int*)(o + 0xec);
                         d2.z = *(int*)(o + 0xf0);
-                        func_0012F7A0(&d2, m2);
+                        func_0012F7A0(&d2, &m2);
                         float dist = func_0012E870(&pos, &d2);
                         if (dist < hit.dist) {
                             hit.dist = dist;
@@ -149,12 +148,12 @@ void func_00037220(int a, int* s)
                 }
                 Vec4i* q = e->item;
                 if (q != 0) {
-                    o = e->actor;
-                    func_00110060((int)q, m4);
+                    int o = e->actor;
+                    func_00110060((int)q, &m4);
                     d3.x = q->x;
                     d3.y = q->y;
                     d3.z = q->z;
-                    func_0012F7A0(&d3, m4);
+                    func_0012F7A0(&d3, &m4);
                     float dist = func_0012E870(&pos, &d3);
                     if (dist < hit.dist) {
                         hit.dist = dist;
@@ -166,27 +165,28 @@ void func_00037220(int a, int* s)
         }
         *(float*)(s + 199) = func_00047510(s[0xc], s[0xe]);
         if (hit.vec != 0) {
-            func_00110060((int)hit.vec, m3);
+            func_00110060((int)hit.vec, &m3);
             c.x = hit.vec[0];
             c.y = hit.vec[1];
             c.z = hit.vec[2];
         } else if (hit.obj != 0) {
-            func_00110060(*(int*)(hit.obj + 0x2c), m3);
+            func_00110060(*(int*)(hit.obj + 0x2c), &m3);
             c.x = *(int*)(hit.obj + 0xe8);
             c.y = *(int*)(hit.obj + 0xec);
             c.z = *(int*)(hit.obj + 0xf0);
         }
         if (hit.obj != 0 || hit.vec != 0) {
-            func_0012F7A0(&c, m3);
+            Point r;
+            func_0012F7A0(&c, &m3);
             g.x = *(int*)(a + 0xe8);
             g.y = *(int*)(a + 0xec);
             g.z = *(int*)(a + 0xf0);
             func_0012F7A0(&g, s + 4);
             vec3_sub(&r, &c, &g);
             *(float*)&r.y = 0.0f;
-            *(float*)&o = func_00047510(r.x, r.z);
-            float diff = func_00012070(o, s[199]);
-            if (func_00131210(*(int*)&diff) > 1.0472f) {
+            float angle = func_00047510(r.x, r.z);
+            float diff = func_00012070(angle, *(float*)(s + 199));
+            if (func_00131210(diff) > 1.0472f) {
                 hit.obj = 0;
                 hit.vec = 0;
             }
