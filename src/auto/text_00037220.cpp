@@ -8,7 +8,8 @@ struct Vec4i { int x, y, z, w; };
 struct HitEntry { int type; Vec4i* item; int actor; };
 extern HitEntry D_002EDDE8[];
 extern "C" void* memset(void*, int, unsigned int);
-#pragma intrinsic(memset)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(memset, _ReadWriteBarrier)
 /* func_00037220's vectors and matrices. */
 struct __declspec(align(16)) HitFrame {
     Vec4i local, target, pos, self, itemPos, otherPos;
@@ -38,8 +39,10 @@ float func_00131210(int);
 void func_00037220(int a, int* s)
 {
     float* timers = (float*)(s + 0xcb);
-    for (unsigned int j = 0; j < 10; j++)
-        timers[j] = 0.0f;
+    struct Timer { float t; } off;
+    memset(&off, 0, sizeof(off));
+    for (int j = 0; j < 10; j++)
+        ((Timer*)timers)[j] = off;
     s[200] = s[0x104];
     s[0xca] = func_00110300(*(int*)(a + 0x2c), &D_001D3BC4, 0);
     func_00110330(s[0xca], 1);
@@ -70,11 +73,9 @@ void func_00037220(int a, int* s)
         break;
     }
     case 1: {
-        __declspec(align(16)) char m3[64];
-        __declspec(align(16)) char m1[64];
-        __declspec(align(16)) char m2[64];
-        __declspec(align(16)) char m4[64];
-        Vec4i pos, c, g, d1, d2, d3;
+        HitFrame f;
+        char (&m3)[64] = f.targetMatrix, (&m1)[64] = f.actorMatrix, (&m2)[64] = f.otherMatrix, (&m4)[64] = f.itemMatrix;
+        Vec4i &pos = f.pos, &c = f.target, &g = f.self, &d1 = f.local, &d2 = f.otherPos, &d3 = f.itemPos, &r = f.local;
         Best hit;
         V3* t = object_get_property(a, &D_001D4364, 0);
         s[0xc9] = 0;
@@ -151,7 +152,6 @@ void func_00037220(int a, int* s)
             c.z = *(int*)(hit.obj + 0xf0);
         }
         if (hit.obj != 0 || hit.vec != 0) {
-            Vec4i r;
             func_0012F7A0(&c, m3);
             g.x = *(int*)(a + 0xe8);
             g.y = *(int*)(a + 0xec);
@@ -160,8 +160,8 @@ void func_00037220(int a, int* s)
             vec3_sub(&r, &c, &g);
             *(float*)&r.y = 0.0f;
             float angle = func_00047510(r.x, r.z);
-            angle = func_00012070(*(int*)&angle, s[199]);
-            if (func_00131210(*(int*)&angle) > 1.0472f) {
+            float diff = func_00012070(*(int*)&angle, s[199]);
+            if (func_00131210(*(int*)&diff) > 1.0472f) {
                 hit.obj = 0;
                 hit.vec = 0;
             }
