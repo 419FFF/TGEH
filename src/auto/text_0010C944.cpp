@@ -125,6 +125,28 @@ static __forceinline void RemoveHeapFreeBlock(Heap *heap, HeapFreeEntry *entry)
  }
 }
 
+/* the same; `live` stays in a register other than the compare's result */
+static __forceinline void RemoveHeapFreeBlockKeep(Heap *heap, HeapFreeEntry *entry, unsigned long &live)
+{
+ HeapList *next=entry->FreeList.Flink;
+ HeapList *prev=entry->FreeList.Blink;
+ prev->Flink=next;
+ next->Blink=prev;
+ if(next==prev && entry->Size<0x80){
+  unsigned long size=entry->Size;
+  unsigned char *map=&heap->FreeListsInUseBytes[size>>3];
+  unsigned char bit=(unsigned char)(1<<(size&7));
+  *map^=bit;
+ }
+ unsigned char flags=entry->Flags;
+ if(flags&4){
+  unsigned long bytes=(entry->Size<<4)-0x18;
+  if((flags&2) && bytes>4)bytes-=4;
+  unsigned long equal=RtlCompareMemoryUlong((char*)entry+0x18,bytes,0xfeeefeee);
+  if((live&1) && (equal&1))_ReadWriteBarrier(); else _ReadWriteBarrier();
+ }
+}
+
 /* InsertHeapFreeBlock with the bitmap's byte and bit as locals */
 static __forceinline void InsertHeapFreeBlockBit(Heap *heap,HeapFreeEntry *entry,unsigned long &freeSize)
 {
