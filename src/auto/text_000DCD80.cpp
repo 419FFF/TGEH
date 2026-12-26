@@ -1180,52 +1180,44 @@ void func_000DEB50(void)
   int func_000DEA20(...);
   int func_000DCC40(...);
   int func_000DD050(...);
-
   int func_000DCFC0(...);
   int func_000DCE40(...);
   int func_000DD390(...);
   int func_000D5120(...);
-
   int func_000DD0D0(...);
   int func_000B6C80(...);
   int func_000B6BE0(...);
-  char cVar1;
-  undefined *puVar2;
-  int iVar3;
+  undefined *slot;
+  int i;
+
   func_000B54C0(1);
   func_000DD930();
   func_000DEA20();
   func_000DCC40();
   func_000DD050();
-  puVar2 = (undefined *) (&D_0031EC00);
-  iVar3 = 5;
-  do
+  slot = (undefined *)&D_0031EC00;
+  for (i = 5; i != 0; i--)
   {
-    func_000DCFC0(puVar2, puVar2 + 0x10);
-    puVar2 = puVar2 + 0x310;
-    iVar3 = iVar3 + (-1);
+    func_000DCFC0(slot, slot + 0x10);
+    slot += 0x310;
   }
-  while (iVar3 != 0);
   func_000DCE40();
   func_000DD390();
-  cVar1 = func_000D5120();
-  if (((cVar1 == '\0') && (D_0031E6C0 == '\0')) != 0U)
+  if ((char)func_000D5120() == '\0' && D_0031E6C0 == '\0')
   {
-    cVar1 = func_000DD0D0();
-    if (cVar1 != '\0')
+    if ((char)func_000DD0D0() != '\0')
     {
       D_0031E6C0 = 0;
-      if ((iVar3 && iVar3) && iVar3)
-      {
-      }
-      if (puVar2) func_000B6C80(); else func_000B6C80();
-      return;
+      WEIGH(slot)
+      WEIGH(i)
+      func_000B6C80();
     }
     return;
   }
   D_0031E6C0 = 1;
+  WEIGH(slot)
+  WEIGH(i)
   func_000B6BE0();
-  return;
 }
 #pragma optimize("", on)
 #pragma optimize("", on)
