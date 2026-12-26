@@ -57,6 +57,8 @@ extern int D_003251A8;
 #define VOL(x) (*(volatile int *)&(x))
 #define INT(x) (*(int *)&(x))
 #define B _ReadWriteBarrier();
+#define BARRIER_ONE
+#define BARRIER_TWO _ReadWriteBarrier();
 #define ALL(b0, b1, b2, b3, b4) \
 { \
   FIRST \
