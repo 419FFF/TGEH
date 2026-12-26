@@ -15,7 +15,6 @@ extern "C" char *strcat(char *, const char *);
 #pragma intrinsic(strcat)
 struct MeshVec2 {
   float x, y;
-  void operator=(const MeshVec2 &v) { x = v.x; y = v.y; }
 };
 struct MeshVec3 {
   float x, y, z;
@@ -74,7 +73,7 @@ Model *func_00118240(char *name)
   path[strlen(path) - 3] = 0;
   strcat(path, "bmsh");
   if (func_00131A10(path)) {
-    unsigned int i, j;
+    unsigned int i, j, k;
     func_00117100();
     int file = func_00126120(path);
     MeshModel *data = (MeshModel *)func_00126180(file);
@@ -103,10 +102,8 @@ Model *func_00118240(char *name)
       model->collision = func_001295D0(file);
     for (i = 0; i < model->count; i++) {
       model->ents[i].texture = func_00117650(&mesh->parts[i]);
-      model->ents[i].x8 = mesh->parts[i].x88;
-      model->ents[i].x10 = mesh->parts[i].x90;
-      model->ents[i].x18 = mesh->parts[i].x98;
-      model->ents[i].x20 = mesh->parts[i].xa0;
+      for (k = 0; k < 4; k++)
+        (&model->ents[i].x8)[k] = (&mesh->parts[i].x88)[k];
       model->ents[i].x2c = func_00132B80(file, model->ents[i].texture);
     }
     func_00126300(file);
@@ -174,10 +171,8 @@ Model *func_00118240(char *name)
       func_00117710(&mesh->parts[i], &model->ents[i]);
       model->ents[i].texture = func_00117650(&mesh->parts[i]);
       mesh->parts[i].geom->texture = model->ents[i].texture;
-      model->ents[i].x8 = mesh->parts[i].x88;
-      model->ents[i].x10 = mesh->parts[i].x90;
-      model->ents[i].x18 = mesh->parts[i].x98;
-      model->ents[i].x20 = mesh->parts[i].xa0;
+      for (k = 0; k < 4; k++)
+        (&model->ents[i].x8)[k] = (&mesh->parts[i].x88)[k];
     }
     for (i = 0; i < model->count; i++)
       model->ents[i].x2c = func_001329E0(&mesh->parts[i]);
