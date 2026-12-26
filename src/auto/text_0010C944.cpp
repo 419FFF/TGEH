@@ -323,30 +323,6 @@ void __stdcall func_0010CBE9(Heap *heap, HeapFreeEntry *block, unsigned long fre
 unsigned short *__stdcall func_0010CCE3(unsigned short *p) { if(*((unsigned char *)p+5)&8) return (unsigned short *)((char *)p-24); return (unsigned short *)((char *)p+(*p*16)-16); }
 #pragma optimize("y", off)
 
-static __forceinline void SetHeapEntrySize(HeapFreeEntry *entry, unsigned long units, unsigned long size)
-{
-  entry->Size = (unsigned short)units;
-  entry->unk6[0] = (unsigned char)((units << 4) - size);
-}
-/* `last` is the segment's last-entry flag of the block that was joined on */
-static __forceinline void LinkAfterHeapEntry(Heap *heap, HeapFreeEntry *entry, unsigned char last)
-{
-  entry->Flags |= last;
-  if (!last)
-    (entry + entry->Size)->PreviousSize = entry->Size;
-  else
-    heap->Segments[entry->SegmentIndex]->LastEntry = entry;
-}
-static __forceinline void LinkAfterHeapEntryUnits(Heap *heap, HeapFreeEntry *entry, unsigned short units, unsigned long size, unsigned char last)
-{
-  entry->Size = units;
-  entry->unk6[0] = (unsigned char)((units << 4) - size);
-  entry->Flags |= last;
-  if (!last)
-    (entry + units)->PreviousSize = units;
-  else
-    heap->Segments[entry->SegmentIndex]->LastEntry = entry;
-}
 /* InsertHeapFreeSplit, with the bitmap's index and bit as in InsertHeapFreeEntry */
 static __forceinline void InsertHeapFreeSplitBit(Heap *heap, HeapFreeEntry *entry, unsigned long &freeSize)
 {
